@@ -3693,6 +3693,30 @@ export function initScene(el, api) {
     const to = V(q.x + Math.sin(facing) * 1.2, q.y, q.z + Math.cos(facing) * 1.2); later(.02, () => fx.strip(q, to, .5, DARR.cone, .5, { a: .6, y: q.y }));
     fx.emit(24, { p: { x: pp.x, y: .1, z: pp.z }, r: .6, v: 2, up: .2, life: .5, size: .3, grow: 1.6, c: DARR.wind, smoke: true, a: .25, drag: 2, flat: true });
   }
+  // Flameblast's look (fire_flame_blast). Its channel (charge.pet, charge_body.pet): a ring on the ground at the radius of its
+  // stages (charge_ring 1.2/0.78/0.48) over a scorch (charge_scorch 1/0.48/0.1), a flash ring as each stage is gained
+  // (charge_flash, 0.35 s), embers rising (charge_embers, 1-2 s) and a hot core with sparks at the hand (charge_body_core
+  // 1/0.54/0.2). Its release (explode.pet): a flash (explode_flash 1.5/0.98/0.6, 0.15 s), a blur sphere (0.25 s), its core
+  // ring out to the radius (explode_core 1.2/0.71/0.36, 0.65 s), 64 flames (explode_flames 1/0.57/0.25, 0.2-0.5 s), 256
+  // embers (explode_ember, 2-4 s), a scorch (explode_scorch, 10 s) and flames left on the ground (explode_ground_flames,
+  // 8 s). note: the counts per second, speeds and sizes are the scene's; its shimmers are left out
+  const FBL = { ring: 0xffa666, scorch: 0xff7a1a, core: 0xff984c, flash: 0xffa666, flame: 0xff9040, ember: 0xff8038, body: 0xff8933 };
+  function fbCharge(b, c, dt) {
+    const n = Math.round(Math.min(1, c.s / 1.6) * b.dmg.stats.flameblast_maximum_stages), r = stageR({ ...b, stage: Math.min(1, c.s / 1.6) }), h = hand();
+    fx.ring(pp, r, r, FBL.ring, .05, { tex: 'outline', a: .3, k: 1.8 }); fx.disc(pp, r, 0x050302, .05, { dark: true, tex: 'patch', a: .3 });
+    if (n !== c.n) { c.n = n; fx.ring(pp, r * .8, r, FBL.flash, .35, { tex: 'outline', k: 2.4 }); fx.glow(h, .7, FBL.body, .2, 2.4); }
+    if (Math.random() < dt * 14 * r) { const a = rnd(TAU), d = r * Math.sqrt(Math.random()); fx.emit(1, { p: { x: pp.x + Math.sin(a) * d, y: .1, z: pp.z + Math.cos(a) * d }, v: .1, up: 1, life: rnd(1, 2), size: .05, c: FBL.ember, c2: 'white', k: 2.4, drag: 1 }); }
+    if (Math.random() < dt * 30) fx.emit(1, { p: h, r: .08, v: .6, life: .3, size: .12 + n * .015, c: FBL.body, c2: 'white', k: 2.4 });
+  }
+  function fbBlast(c, R) {
+    const q = { x: c.x, y: .6, z: c.z };
+    fx.flash(q, FBL.flash, 30 + R * 12, .15, 6 + R * 3); fx.glow(q, R * .6, FBL.flash, .15, 2.4); fx.ball(q, R * .3, FBL.core, .25);
+    fx.ring(c, .2, R, FBL.core, .65, { k: 2.4, a: .8 }); fx.disc(c, R, FBL.core, .3, { a: .12 }); shake = Math.max(shake, Math.min(.5, R * .06));
+    fx.emit(64 + R * R * 2, { p: { x: c.x, y: .1, z: c.z }, r: R * .9, v: .5, up: 3, life: .5, size: .5, grow: .3, c: FBL.flame, c2: 'ember', k: 1.6, drag: 2 });
+    fx.emit(Math.min(256, 40 + R * 30), { p: q, r: R * .6, v: R * 1.2, up: 2.5, life: 3, size: .05, c: FBL.ember, c2: 'white', k: 2.4, g: .6, drag: 1.2 });
+    fx.disc(c, R, 0x050302, 10, { dark: true, tex: 'patch', a: .7, hold: .7, y: .03 }); fx.disc(c, R * .95, FBL.scorch, 3, { tex: 'patch', a: .12, hold: .3, k: 1.2 });
+    for (let i = 1; i <= 16; i++) later(i * .5, () => fx.emit(Math.round(R * R * (1 - i / 17)), { p: { x: c.x, y: .05, z: c.z }, r: R * .85, v: .2, up: 1.6, life: .6, size: .55, grow: .3, c: FBL.flame, c2: 'ember', k: 1.6, drag: 2 }));   // its ground flames, 8 s
+  }
   function daBlast(c, R) {
     const q = { x: c.x, y: .8, z: c.z };
     fx.glow(q, R * .9, DARR.flash, .2, 3); fx.flash(q, DARR.flash, 30 + R * 10, .2, 6 + R * 3); shake = Math.max(shake, Math.min(.5, R * .09));
@@ -4514,7 +4538,7 @@ export function initScene(el, api) {
       if (fire) fwStart(at, c);
       thing(holder(c), dur, { wall: true, fire, volt, lit, near, name: S.name, label: S.label, S,
         tick(dt, e) {
-          if (fire) fwTick(at, L * 2, dt, lit); else for (let i = Math.ceil(dt * 100 * (ring ? 2 : 1)); i > 0; i--) { const q = at(rnd()); fx.emit(1, { p: { x: q.x, y: .05, z: q.z }, v: .3, up: fire ? 1.8 : 2.2, life: fire ? .8 : .6, size: fire ? .8 : .5, grow: fire ? .4 : .2, k: fire ? 1.6 : undefined, c: S.el, c2: fire ? 'ember' : 'white', drag: .5 }); }   // fire: a dense curtain, as Flame Wall's
+          if (fire) fwTick(at, L * 2, dt, lit); else for (let i = Math.ceil(dt * 100 * (ring ? 2 : 1)); i > 0; i--) { const q = at(rnd()); fx.emit(1, { p: { x: q.x, y: .05, z: q.z }, v: .3, up: 2.2, life: .6, size: .5, grow: .2, c: S.el, c2: 'white', drag: .5 }); }
           if ((tk -= dt) > 0) return; tk = burns ? .2 : VS ? VS / 1000 : .5;
           for (const d of dummies) if (!d.dead && near(d.pos) <= .7 + SIM.body) burns ? dot(d, { ...S, P: { ...S.P, dur: .3 } }) : hit(d, { ...S, self: e }, { mult: VS ? 1 : .3, noPay: true });
         }, off: () => { for (const s of strip) s.dur = Math.min(s.dur, s.t); } });   // a wall over the limit goes
@@ -4824,6 +4848,7 @@ export function initScene(el, api) {
       // its duration (afflict)
       const EN = S.dmg?.stats?.['new_shock_nova_distance_based_damage_+%_final'], r2 = EN != null && Math.min(R * .9, S.G?.radius2 || radOf(S));
       if (EN != null) enervLook(c, R, r2, dur);
+      else if (S.dmg?.stats?.flameblast_maximum_stages) fbBlast(c, R);
       else {
         fx.ring(c, .2, R, S.el, dur + .15, { k: 2.8 }); fx.disc(c, R, S.el, dur + .25, { a: S.el === 'cold' || S.el === 'lightning' ? .15 : .35 }); fx.flash(c, S.el, 30 + R * 10, .35, 6 + R * 2);   // cold and lightning: the shards and forks below are their look
         if (S.el === 'cold') fx.shards(c, R, dur); else if (S.el === 'lightning') fx.forks(c, R);
@@ -9177,6 +9202,7 @@ export function initScene(el, api) {
       const b = base(charge.i), h = hand();
       if (b?.name === 'Bonestorm') bstGrow(b, charge.s);
       else if (b?.name === 'Detonating Arrow') daCharge(charge, Math.min(1, charge.s / 1.6), dt);
+      else if (b?.dmg?.stats?.flameblast_maximum_stages) fbCharge(b, charge, dt);
       else if (b) fx.emit(2, { p: { x: h.x + rnd(-1, 1), y: h.y + rnd(-.6, .6), z: h.z + rnd(-1, 1) }, dir: V(0, 0, 0), v: .3, life: .3, size: .16 + Math.min(1, charge.s) * .16, c: b.el, c2: 'white' });
     } else if (held && !move && cd <= 0) fire(held.i);
 
