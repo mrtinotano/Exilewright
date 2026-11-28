@@ -3813,13 +3813,17 @@ export function initScene(el, api) {
         let stepLeft = Math.min(left, spd * dt); left -= fi ? Math.min(left, spd0 * dt) : stepLeft; trail += stepLeft; shardT += stepLeft;   // note: slowed by its Fire Infusion it still dissipates when it would have flown its range (its lifetime is not in the data; the game's video shows it so)
         while (stepLeft > 0 && !q.dead) {
           const s = Math.min(.3, stepLeft); stepLeft -= s; m.position.x += dx * s; m.position.z += dz * s;
-          if (!cur.fired) for (const w of objs) if (w.wall && w.fire && !w.dead && segDist(m.position, w.a, w.b) < .45) {   // through a wall of fire
-            // its added fire damage: Flame Wall's own hit as calc.js has it (note: with Flame Wall's modifiers, not the projectile's)
-            const add = w.S?.dmg?.hits?.fire, H = cur.dmg?.hits, F = H?.fire || [0, 0];
-            cur = { ...cur, els: [...new Set([...cur.els, 'fire'])], el: 'fire', ail: [...new Set([...cur.ail, 'ignite'])], fired: true, ...(add && H ? { dmg: { ...cur.dmg, hits: { ...H, fire: [F[0] + add[0], F[1] + add[1]] } } } : {}) }; tint(m, 'fire');
+          if (!cur.fired) for (const w of objs) if (w.wall && w.fire && !w.dead && w.near(m.position) < .45) {   // through a wall of fire
+            // its added fire damage, and lightning while the wall consumed a Lightning Infusion: the wall's own projectile part
+            // (FlameWallProjectileBuffPlayer, by its gem level). note: added as they are, the projectile's modifiers not applied
+            const B = w.S?.dmg?.parts?.FlameWallProjectileBuffPlayer?.stats || {}, H = { ...cur.dmg?.hits }, add = (el, lo, hi) => { if (B[lo]) H[el] = [(H[el]?.[0] || 0) + B[lo], (H[el]?.[1] || 0) + B[hi]]; };
+            add('fire', 'flame_wall_minimum_added_fire_damage', 'flame_wall_maximum_added_fire_damage');
+            if (w.lit) add('lightning', 'flame_wall_minimum_added_lightning_damage_to_add_to_projectile', 'flame_wall_maximum_added_lightning_damage_to_add_to_projectile');
+            const els = [...new Set([...cur.els, 'fire', ...(w.lit ? ['lightning'] : [])])];
+            cur = { ...cur, els, el: 'fire', ail: [...new Set([...cur.ail, 'ignite', ...(w.lit ? ['shock'] : [])])], fired: true, ...(cur.dmg ? { dmg: { ...cur.dmg, hits: H } } : {}) }; tint(m, 'fire');
             say(t('{0} gains fire through {1}', S.label, w.label), 'fire'); break;
           }
-          if (!cur.vb) for (const w of objs) if (w.volt && !w.dead && segDist(m.position, w.a, w.b) < .45) { cur = { ...cur, vb: { ...w.volt, mult: w.S.mult } }; tint(m, 'lightning'); say(t('{0} is energised by {1}', S.label, w.label), 'lightning'); break; }
+          if (!cur.vb) for (const w of objs) if (w.volt && !w.dead && w.near(m.position) < .45) { cur = { ...cur, vb: { ...w.volt, mult: w.S.mult } }; tint(m, 'lightning'); say(t('{0} is energised by {1}', S.label, w.label), 'lightning'); break; }
           if (cur.P.attack && !cur.copied) for (const w of objs) if (w.copy && !w.dead && dist(w.pos, m.position) <= w.R) { w.spit(cur, mult()); q.dead = true; break; }
           if (q.dead) break;
           if (cur.P.spell) for (const w of objs) if (w.mirror && !w.dead && dist(w.pos, m.position) <= cr + w.r) w.shatter(cur, o);
@@ -4481,14 +4485,21 @@ export function initScene(el, api) {
     wall(S) {
       const P = S.P, c = S.at, L = (sh(S).wall || SIM.wall) / 2, px = -S.dz, pz = S.dx, dur = P.dur || SIM.lifetime;   // across the aim
       const a = { x: c.x - px * L, z: c.z - pz * L }, b = { x: c.x + px * L, z: c.z + pz * L };
+      // Fortress (support): the wall in a circle instead, round where you aim, its length all the way round
+      const ring = 'support_wall_fortress_hit_damage_+%_final' in (S.dmg?.sup || {}), R = L * 2 / TAU;
+      const pts = ring ? Array.from({ length: 25 }, (_, i) => ({ x: c.x + Math.sin(i / 24 * TAU) * R, z: c.z + Math.cos(i / 24 * TAU) * R })) : [a, b];
+      const at = k => { const f = k * (pts.length - 1), i = Math.min(pts.length - 2, Math.floor(f)); return along(pts[i], pts[i + 1], f - i); };
+      const near = q => pts.slice(1).reduce((m, v, i) => Math.min(m, segDist(q, pts[i], v)), Infinity);
+      const strips = (w, col, o) => pts.slice(1).map((v, i) => fx.strip(pts[i], v, w, col, dur, o));
       if (P.crystal) {
         // Creeping Chill: the cast consumes its power charges if it can for Chilled Ground around each crystal, its area
         // growing by its share a second up to its most (area: the radius by its square root); its chill the scene's ground's
         const T = S.dmg?.trig?.find(T => T.stats?.['support_creeping_chill_cold_damage_equal_to_%_ice_crystal_maximum_life']), need = T?.support.support_creeping_chill_consume_X_power_charges_to_trigger_on_ice_crystals || 1;
         const X = T && charges.power >= need && (charges.power -= need, chargesSpent(need, 'power'), asTrig(S, T));
         if (X) say(X.label, X.el);
-        for (let i = 0; i < 6; i++) { const k = i / 5, p = { x: a.x + (b.x - a.x) * k, z: a.z + (b.z - a.z) * k }; later(i * .04, () => { crystal(S, p, dur); if (X) ground('chilled', p, X.A, 0, X, { per: X.dmg.stats['active_skill_ground_effect_area_of_effect_+%_final_per_second'], max: X.dmg.stats['active_skill_ground_effect_area_of_effect_+%_final_per_second_max'] }); }); }
-        for (const d of dummies) if (!d.dead && segDist(d.pos, a, b) <= .7 + SIM.body) hit(d, S);
+        const n = ring ? 12 : 6;
+        for (let i = 0; i < n; i++) { const p = at(ring ? i / n : i / (n - 1)); later(i * .04, () => { crystal(S, p, dur); if (X) ground('chilled', p, X.A, 0, X, { per: X.dmg.stats['active_skill_ground_effect_area_of_effect_+%_final_per_second'], max: X.dmg.stats['active_skill_ground_effect_area_of_effect_+%_final_per_second_max'] }); }); }
+        for (const d of dummies) if (!d.dead && near(d.pos) <= .7 + SIM.body) hit(d, S);
         return;
       }
       const fire = S.els.includes('fire'); let tk = 0;
@@ -4499,13 +4510,14 @@ export function initScene(el, api) {
       // projectiles fired through it (discharge)
       const VS = S.dmg?.stats?.voltaic_barrier_damage_interval_ms, volt = VS && partOf(S, 'VoltaicBarrierTriggeredChainLightningPlayer');
       if (VS) limit(o => o.wall && o.name === S.name, S.dmg.stats.voltaic_barrier_active_actions_limit, S);
-      const strip = fx.strip(a, b, 1.2, S.el, dur, { a: .6 }), burns = Object.keys(S.dmg?.dot || {}).length > 0;
-      thing(holder(c), dur, { wall: true, fire, volt, a, b, name: S.name, label: S.label, S,
+      const lit = S.infs?.includes('lightning'), strip = fire ? strips(.9, FWALL.base, { a: .35 }) : strips(1.2, S.el, { a: .6 }), burns = Object.keys(S.dmg?.dot || {}).length > 0;
+      if (fire) fwStart(at, c);
+      thing(holder(c), dur, { wall: true, fire, volt, lit, near, name: S.name, label: S.label, S,
         tick(dt, e) {
-          for (let i = Math.ceil(dt * (fire ? 40 * L : 100)); i > 0; i--) { const k = rnd(); fx.emit(1, { p: { x: a.x + (b.x - a.x) * k, y: .05, z: a.z + (b.z - a.z) * k }, v: .3, up: fire ? 1.8 : 2.2, life: fire ? .8 : .6, size: fire ? .8 : .5, grow: fire ? .4 : .2, k: fire ? 1.6 : undefined, c: S.el, c2: fire ? 'ember' : 'white', drag: .5 }); }   // fire: a dense curtain, as Flame Wall's
+          if (fire) fwTick(at, L * 2, dt, lit); else for (let i = Math.ceil(dt * 100 * (ring ? 2 : 1)); i > 0; i--) { const q = at(rnd()); fx.emit(1, { p: { x: q.x, y: .05, z: q.z }, v: .3, up: fire ? 1.8 : 2.2, life: fire ? .8 : .6, size: fire ? .8 : .5, grow: fire ? .4 : .2, k: fire ? 1.6 : undefined, c: S.el, c2: fire ? 'ember' : 'white', drag: .5 }); }   // fire: a dense curtain, as Flame Wall's
           if ((tk -= dt) > 0) return; tk = burns ? .2 : VS ? VS / 1000 : .5;
-          for (const d of dummies) if (!d.dead && segDist(d.pos, a, b) <= .7 + SIM.body) burns ? dot(d, { ...S, P: { ...S.P, dur: .3 } }) : hit(d, { ...S, self: e }, { mult: VS ? 1 : .3, noPay: true });
-        }, off: () => { strip.dur = Math.min(strip.dur, strip.t); } });   // a wall over the limit goes
+          for (const d of dummies) if (!d.dead && near(d.pos) <= .7 + SIM.body) burns ? dot(d, { ...S, P: { ...S.P, dur: .3 } }) : hit(d, { ...S, self: e }, { mult: VS ? 1 : .3, noPay: true });
+        }, off: () => { for (const s of strip) s.dur = Math.min(s.dur, s.t); } });   // a wall over the limit goes
     },
     curse(S) {
       const c = S.at, R = S.A;
@@ -5719,6 +5731,26 @@ export function initScene(el, api) {
   // under it. Its start (onACT): fire drawn into the mouth (FireSuck), a wing flap and the dust it kicks up; the jet
   // (flameBreath_01: beam core, flame ribbons, embers), each landing a heat wave (breathImpact_Wave) and a red ring
   // (pulse_AoERing); Empowered its _02 forms: the same blue (hue 215) and lightning along it (fireLightning)
+  // Flame Wall's look (flame_wall: fire_box_loop / _start, fire_point_start; fire_flame_wall: lightning_Infusion_01; its
+  // tutorial video): a curtain of tall flames that lick upward and thin out at their tips, smoke over them, embers; as it
+  // rises a flash (flash_rays) and a burst of sparks (32-64, 0.5-1.5 s) along it; with a Lightning Infusion short bolts
+  // (0.085-0.45 s) strike up and down along it
+  const FWALL = { base: 0xff5a1a, flame: 0xff7a30, tip: 0xffb050, spark: 0xff8535, flash: 0xff500f, bolt: 0x3239ff, smoke: 0x4d4a45 };
+  const along = (a, b, k) => ({ x: a.x + (b.x - a.x) * k, z: a.z + (b.z - a.z) * k });
+  function fwStart(at, c) {
+    fx.flash({ x: c.x, y: 1, z: c.z }, FWALL.flash, 30, .3, 9);
+    for (let i = 0; i < 48; i++) { const q = at(rnd()); fx.emit(1, { p: { x: q.x, y: .3, z: q.z }, r: .2, v: 2.5, up: 3, life: rnd(.5, 1.5), size: .05, c: FWALL.spark, c2: 'white', k: 2.4, g: 4, drag: .8 }); }
+  }
+  function fwTick(at, L, dt, lit) {   // at(k): a point k of the way along it, L its length
+    for (let i = Math.ceil(dt * 36 * L); i > 0; i--) {
+      const q = at(rnd()), h = rnd();
+      fx.emit(1, { p: { x: q.x, y: .1, z: q.z }, r: .12, v: .25, up: 3.6 + h * 2.2, life: rnd(.75, .85), size: .7 + h * .5, grow: .2, c: FWALL.flame, c2: FWALL.tip, k: 1.7, drag: .6 });   // its tongues of flame
+      if (Math.random() < .5) fx.emit(1, { p: { x: q.x, y: .2, z: q.z }, r: .1, v: .2, up: 2.2, life: .7, size: .7, grow: .5, c: FWALL.flame, c2: FWALL.base, smoke: true, k: 1.5, a: .55, drag: .6 });   // their body
+    }
+    if (Math.random() < dt * 4 * L) { const q = at(rnd()); fx.emit(1, { p: { x: q.x, y: 2.2, z: q.z }, r: .3, v: .2, up: 1, life: 1.4, size: .6, grow: 2.4, c: FWALL.smoke, smoke: true, a: .25, drag: .5 }); }
+    if (Math.random() < dt * 3 * L) { const q = at(rnd()); fx.emit(2, { p: { x: q.x, y: .6, z: q.z }, r: .2, v: .6, up: 2.6, life: rnd(.8, 1.6), size: .04, c: FWALL.spark, c2: 'white', k: 2.4, drag: .6 }); }
+    if (lit && Math.random() < dt * 6) { const q = at(rnd()), u = Math.random() < .5; fx.bolt(V(q.x + rnd(-.3, .3), u ? 2.6 : .1, q.z + rnd(-.3, .3)), V(q.x, u ? .1 : 2.4, q.z), FWALL.bolt, rnd(.085, .45), .04, .5); }
+  }
   const BREATH = { suck: 0xffbf59, core: 0xffe0a0, jet: 0xff7a30, jet2: 0xffb050, ember: 0xff662e, wave: 0xff8047, ring: 0xff1800, dust: 0xbfbfbf, smoke: 0x4d4a45,
     blue: { core: 0xd8ecff, jet: 0x3388ff, jet2: 0x66a8ff, ember: 0x66a8ff, wave: 0x5c9dff, ring: 0x1f5cff, smoke: 0x3a4250 } };
   K.breath = S => {

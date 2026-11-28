@@ -1250,12 +1250,12 @@ function mod(mods, kind, names, has) {
 }
 // product of the support "more" multipliers ending in <suffix>_final that fit this skill: the stat id may name a damage
 // type, skill tag or minion; if it names one this skill / damage type does not have, it does not apply
-function more(fin, suffix, tags, type) {
+function more(fin, suffix, tags, type, dot = false) {
   let m = 1;
   for (const [k, val] of Object.entries(fin)) {
     if (!k.endsWith(suffix + '_final')) continue;
     const words = k.slice(0, -(suffix + '_final').length).split('_');
-    if (words.includes('empowered')) continue;   // only on an Empowered use (Premeditation): the scene applies it then
+    if (words.includes('empowered') || dot && words.includes('hit')) continue;   // only on an Empowered use (Premeditation): the scene applies it then; a "less Hit damage" (Fortress) leaves its damage over time as it is
     if (DMG.some(d => words.includes(d) && d !== type) || words.includes('minion') && !tags.includes('minion')) continue;
     if (['spell', 'attack', 'projectile', 'melee', 'area'].some(x => words.includes(x) && !tags.includes(x))) continue;
     m *= 1 + val / 100;
@@ -1547,7 +1547,7 @@ export function skill(g, b, treeGear) {
   const rath = spell && !own.includes('channelling') && (sum['spell_damage_+%_per_100_max_life_with_non_channelling_skills'] || sum['spell_critical_strike_chance_+%_per_100_max_life_with_non_channelling_skills']) ? Math.floor((character(b, sum).life || 0) / 100) : 0;   // Rathpith Globe: per 100 maximum Life, Non-Channelling Spells
   const incOf = (t, dot = false) => inc(sum, 'damage_+%', dmgTags) + rath * v(sum, 'spell_damage_+%_per_100_max_life_with_non_channelling_skills') + (tags.includes('bow') && sum.arrow_speed_additive_modifiers_also_apply_to_bow_damage ? v(sum, 'base_projectile_speed_+%') : 0) + (tags.includes('projectile') && sum.projectile_speed_additive_modifiers_also_apply_to_projectile_damage ? projInc : 0) + compInc + borrowed + perTotem + perAttr + trigSpell + (spell && out.lifeCost > 0 ? v(sum, 'spell_damage_+%_with_spells_that_cost_life') : 0) + (attack && /^(Shields|Bucklers)$/.test(classOf(b.items?.offhand)) ? v(sum, 'attack_skills_damage_+%_while_holding_shield') : 0) + (dual ? v(sum, 'damage_while_dual_wielding_+%') : 0) + (spell && (weaponStats(b.items)?.tags || []).includes('weapon') && !weaponStats(b.items).tags.includes('ranged') ? v(sum, 'spell_damage_+%_while_wielding_melee_weapon') : 0) + v(sum, `${t}_damage_+%`) + inc(typed[t], 'damage_+%', dmgTags) + (t !== 'physical' && t !== 'chaos' ? v(sum, 'elemental_damage_+%') + (attack ? v(sum, 'elemental_damage_with_attack_skills_+%') : 0) : 0) + mod(mods, 'INC', dmgMods(t), has(dot));
   const dual = w && weaponStats({ weapon: b.items?.offhand });   // a weapon in each hand
-  const scale = (t, dot = false) => (1 + v(st, 'active_skill_damage_+%_final') / 100) * (1 + v(st, `active_skill_${t}_damage_+%_final`) / 100) * (1 + (dual ? v(st, 'active_skill_damage_+%_final_while_dual_wielding') : 0) / 100) * more(fin, 'damage_+%', tags, t) * mod(mods, 'MORE', dmgMods(t), has(dot)) * metaDmg * measured * (1 + perX('str', 'unique_facebreaker_unarmed_attack_damage_+1%_final_per_X_strength') / 100) * (wild ? 1.5 : 1) * (1 + rage * (100 + rageEffect) / 1e4)
+  const scale = (t, dot = false) => (1 + v(st, 'active_skill_damage_+%_final') / 100) * (1 + v(st, `active_skill_${t}_damage_+%_final`) / 100) * (1 + (dual ? v(st, 'active_skill_damage_+%_final_while_dual_wielding') : 0) / 100) * more(fin, 'damage_+%', tags, t, dot) * mod(mods, 'MORE', dmgMods(t), has(dot)) * metaDmg * measured * (1 + perX('str', 'unique_facebreaker_unarmed_attack_damage_+1%_final_per_X_strength') / 100) * (wild ? 1.5 : 1) * (1 + rage * (100 + rageEffect) / 1e4)
     * (1 + incOf(t, dot) / 100);
   const noEl = !!sum.deal_no_elemental_damage;   // Splinter of Lorrata
   for (const t of DMG) {
