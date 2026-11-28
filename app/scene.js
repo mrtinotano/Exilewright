@@ -328,7 +328,7 @@ export function initScene(el, api) {
   const inCone = (c, a0, half, p) => { const da = Math.atan2(p.z - c.z, p.x - c.x) - a0; return Math.abs(Math.atan2(Math.sin(da), Math.cos(da))) <= half; };
   const coneHalf = S => (S.cone / 2 || (S.kind === 'cone' ? SIM.cone / 2 : 65)) * Math.PI / 180;   // S.cone: the data's angle (Deadly Resolve)
   function aim(S, p) {
-    const max = S.kind === 'grenade' ? SIM.throwRange : S.kind === 'travel' ? sh(S).travel ?? SIM.travelRange : S.kind === 'slam' ? meleeR(S) : SIM.castRange * (S.kind === 'totem' ? 1 + sheet().totemRange / 100 : 1);   // the tree's increased totem placement range
+    const max = S.kind === 'grenade' ? SIM.throwRange : S.kind === 'travel' ? sh(S).travel ?? SIM.travelRange : S.kind === 'slam' ? meleeR(S) + (S.dmg?.stats?.['attack_maximum_action_distance_+'] || 0) / 10 : SIM.castRange * (S.kind === 'totem' ? 1 + sheet().totemRange / 100 : 1);   // the tree's increased totem placement range
     let dx = p.x - pp.x, dz = p.z - pp.z, l = Math.hypot(dx, dz);
     if (l < .001) { dx = Math.sin(facing); dz = Math.cos(facing); l = 0; } else { dx /= l; dz /= l; }
     const k = S.src ? l : Math.min(l, max);
@@ -555,8 +555,10 @@ export function initScene(el, api) {
     if (real) {
       // a mark adds to the critical damage bonus; the buff of a consumed Freezing / Voltaic Mark adds damage as extra cold / lightning
       const W = when(D, d, S);
-      const pc = (D.crit || 0) * W.crit * regulate('power', 'charge_mastery_crit_chance_+%_final_with_power_charges') + weakOf(d) + overHit; crit = Math.random() * 100 < pc * (!S.src && time < me.volPower?.until ? 1 + (sheet().volCrit || 0) * me.volPower.n / 100 : 1) * (o.pierced && sheet().critPierce ? 1 + sheet().critPierce * o.pierced / 100 : 1)   // Drillneck: more crit chance per pierce
+      const pc = (D.crit || 0) * W.crit * regulate('power', 'charge_mastery_crit_chance_+%_final_with_power_charges') + weakOf(d) + overHit; const ct = pc * (!S.src && time < me.volPower?.until ? 1 + (sheet().volCrit || 0) * me.volPower.n / 100 : 1) * (o.pierced && sheet().critPierce ? 1 + sheet().critPierce * o.pierced / 100 : 1)   // Drillneck: more crit chance per pierce
         * (o.went > 3.5 && D.arrowCrit ? 1 + D.arrowCrit * Math.min(1, (o.went - 3.5) / 3.5) * (D.critW || 1) / 100 : 1);   // Sniper: an arrow's increased crit chance, none within 3.5 metres up to all of it at 7 (as Far Shot's)
+      // Critical Hit chance is Lucky against Parried enemies (jewels): rolled twice, either counts
+      crit = Math.random() * 100 < ct || !!D.sum?.critical_chance_luck_against_parry_debuffed_enemies && time < d.parried?.until && Math.random() * 100 < ct;
       if (S.P.spell && !S.src && sheet().spellCritPer) { me.spellCrits = (me.spellCrits || []).filter(at => time - at <= RECENT); W.critBonus *= Math.max(0, 1 + sheet().spellCritPer * me.spellCrits.length / 100); if (crit) me.spellCrits.push(time); }   // Seed of Cataclysm: less bonus per spell crit recently
       // Oracle's Forced Outcome, Inevitable Critical Hits (KeywordPopups): a hit that could crit re-rolls until it does, its less
       // critical damage bonus for each re-roll
@@ -2703,20 +2705,54 @@ export function initScene(el, api) {
   const limit = (f, max, S) => { const T = S && max && sheet(); if (T) max += (T.limit || 0) + (S.kind === 'orb' ? T.orbLimit : 0) + (S.els?.some(e => ELEM.includes(e)) ? T.elLimit : 0);
     const mine = objs.filter(o => f(o) && !o.dead); while (max && mine.length >= max) mine.shift().dead = true; };
   const SPEAR = new THREE.CylinderGeometry(.03, .03, 1.3, 5), SPEAR_M = new THREE.MeshStandardMaterial({ color: 0x8a8070, metalness: .6, roughness: .5 });
-  const EARTH = { spike: new THREE.ConeGeometry(.35, 1.6, 6), hammer: new THREE.BoxGeometry(.7, .5, .4) };
+  const EARTH = { spike: new THREE.ConeGeometry(.35, 1.6, 6) };
+  // Forge Hammer's look (warrior_forgehammer): its hammer (HammerOfTheGods) hurled spinning on a trail of flames and 48-64
+  // embers (hammerHurl_Trail); its impact (hammer_Impact): a glowing burst for 0.45-0.6 s, its fire ring for 0.4-0.5 s,
+  // a grey ring for 0.3 s, 256-512 sparks for 0.1-0.3 s, 13-26 tufts of fire for 0.45-0.7 s, 32-64 embers for 2-4 s,
+  // 9-13 rocks for 4-8 s, 64 puffs of dust and 32 of smoke; lodged (hammerGround) the hammer stands in a crater (5-7 s)
+  // shedding embers (9-17, 1-4 s); recalled (hammerRecall) it tears out in fire tufts, dirt and rocks and flies back
+  // glowing (hammerObject_Recall); shattered (hammerExplode) a fire ring for 0.5-0.6 s, a flash, 32-48 tufts of fire,
+  // 48-72 embers and 64-256 sparks. note: its colours are its textures' (the scene's fire), the hammer's shape, sizes
+  // and speeds the scene's
+  const FHM = { head: new THREE.BoxGeometry(.6, .38, .38), haft: new THREE.CylinderGeometry(.045, .05, 1.1, 6), flame: 0xff8a2e, ember: 0xff6a1a, spark: 0xffb070, dust: 0x7a7672, ring: 0x2b2c2e, crater: 0x0a0806 };
+  function fhModel(glow) {
+    const g = new THREE.Group(), metal = new THREE.MeshStandardMaterial({ color: 0x3a3430, emissive: 0xff4a0a, emissiveIntensity: glow, metalness: .6, roughness: .5, flatShading: true });
+    const head = new THREE.Mesh(FHM.head, metal), haft = new THREE.Mesh(FHM.haft, new THREE.MeshStandardMaterial({ color: 0x4a3626, roughness: .9 }));
+    head.position.y = -.5; haft.position.y = .05; head.castShadow = haft.castShadow = true; g.add(head, haft); g.scale.setScalar(1.6); g.userData.metal = metal; return g;
+  }
+  function fhTrail(p) { if (Math.random() < .7) fx.emit(1, { p, r: .15, v: .4, up: .6, life: rnd(.625, 2), size: .06, c: FHM.ember, c2: 'white', k: 2.4, g: 1, drag: 1 }); fx.emit(1, { p, r: .1, v: .2, up: .5, life: rnd(.25, .6), size: .35, grow: .5, c: FHM.flame, c2: 'ember', k: 1.8, drag: 2 }); }
+  function fhImpact(c, R) {
+    const q = { x: c.x, y: .4, z: c.z };
+    fx.ball(q, R * .5, FHM.flame, .5, 2.4); fx.flash(q, FHM.flame, 25 + R * 10, .2, 6 + R * 2); fx.ring(c, .2, R, FHM.flame, .45, { k: 2.4 }); fx.ring(c, .2, R * 1.1, FHM.ring, .3, { a: .7, y: .3 });
+    fx.emit(Math.min(512, 150 + R * R * 40), { p: q, r: .2, v: R * 4, up: 2, life: rnd(.1, .3), size: .035, c: FHM.spark, c2: 'white', k: 2.8, drag: 2 });
+    fx.emit(20, { p: { x: c.x, y: .1, z: c.z }, r: R * .5, v: R * .6, up: 2.5, life: rnd(.45, .7), size: .5, grow: .4, c: FHM.flame, c2: 'ember', k: 1.8, drag: 2 });
+    fx.emit(48, { p: q, r: .3, v: R * 1.5, up: 3, life: rnd(2, 4), size: .05, c: FHM.ember, c2: 'white', k: 2.4, g: 2, drag: 1 });
+    fx.emit(11, { p: q, r: .3, v: R * 1.5, up: 3.5, life: rnd(4, 8), size: .09, c: 0x2b2a28, smoke: true, a: 1, g: 12, drag: .3 });
+    fx.emit(64, { p: { x: c.x, y: .2, z: c.z }, r: R * .4, v: R, up: .6, life: rnd(.5, 3), size: .5, grow: 2, c: FHM.dust, smoke: true, a: .35, drag: 1.5 });
+    shake = Math.max(shake, Math.min(.5, R * .09));
+  }
+  function fhExplode(c, R) {
+    const q = { x: c.x, y: .5, z: c.z };
+    fx.flash(q, FHM.flame, 30 + R * 12, .15, 6 + R * 3); fx.glow(q, R, FHM.spark, .15, 3); fx.ring(c, .2, R, FHM.flame, .55, { k: 2.4 });
+    fx.emit(40, { p: { x: c.x, y: .1, z: c.z }, r: R * .5, v: R * .8, up: 3, life: rnd(.65, 1), size: .55, grow: .4, c: FHM.flame, c2: 'ember', k: 1.8, drag: 2 });
+    fx.emit(60, { p: q, r: .3, v: R * 2, up: 3, life: rnd(2, 4), size: .05, c: FHM.ember, c2: 'white', k: 2.4, g: 2, drag: 1 });
+    fx.emit(160, { p: q, r: .2, v: R * 4, up: 2, life: rnd(.1, .3), size: .035, c: FHM.spark, c2: 'white', k: 2.8, drag: 2 });
+  }
   function earth(S, c, max, spike) {
     limit(o => o.earth && o.name === S.name, max, S);
-    const m = spike ? esSpikes() : new THREE.Mesh(EARTH.hammer, new THREE.MeshStandardMaterial({ color: 0x3a3430, emissive: S.els.includes('fire') ? 0x5a1a04 : 0, roughness: .9, flatShading: true }));
-    m.position.set(c.x, spike ? 0 : .35, c.z); m.rotation.set(spike ? 0 : .5, rnd(TAU), 0); m.castShadow = true;
-    if (spike) esRise(c); else pop(c, .6, 'dust');
+    const m = spike ? esSpikes() : fhModel(1.2);
+    m.position.set(c.x, spike ? 0 : 1.05, c.z); m.rotation.set(spike ? 0 : .25, rnd(TAU), spike ? 0 : rnd(-.2, .2)); m.castShadow = true;
+    if (spike) esRise(c); else fx.disc(c, .9, FHM.crater, S.P.dur || SIM.lifetime, { dark: true, tex: 'cracks', a: .85, hold: .9, y: .033 });
     const e = thing(m, S.P.dur || SIM.lifetime, { r: .4, name: S.name, earth: S, near: p => dist(p, c), off: () => { if (spike && !e.gone) esStep(c); },   // its spike sinks
+      tick(dt, e) { if (spike) return; m.userData.metal.emissiveIntensity = .35 + .85 * Math.max(0, 1 - e.s / 2); if (Math.random() < dt * 3) fx.emit(1, { p: { x: c.x, y: .2, z: c.z }, r: .3, v: .2, up: .6, life: rnd(1, 4), size: .05, c: FHM.ember, c2: 'white', k: 2.4, drag: 1 }); },
       // a warcry near it shatters it: the spike's explosion, or the hammer's Molten Fissures in a spiral (calc.js parts)
       shatter() {
-        e.dead = true; if (spike) e.gone = true; else pop(c, 1, 'dust'); const X = partOf(S, spike ? 'EarthshatterSpikePlayer' : 'ForgeHammerFissurePlayer'); if (!X) return;
+        e.dead = true; if (spike) e.gone = true; else fhExplode(c, 1.5); const X = partOf(S, spike ? 'EarthshatterSpikePlayer' : 'ForgeHammerFissurePlayer'); if (!X) return;
         say(t('{0} shatters', S.label), X.el);
         if (spike) { esShatter(c, X.A); return area(c, X.A, X); }
         const n = S.dmg.stats.base_number_of_fissures || 1, a0 = rnd(TAU);
-        for (let k = 0; k < n; k++) later(k * .08, () => fissure(X, c, a0 + k * TAU / n, 5, X.A, 1, { dur: X.dmg.stats.base_skill_effect_duration / 1000, max: S.dmg.stats.forge_hammer_base_maximum_number_of_fissures }));
+        // "in a spiral" (the gem): each curls round as it goes. note: how far round is not in the data: 0.4 rad a metre
+        for (let k = 0; k < n; k++) later(k * .08, () => fissure(X, c, a0 + k * TAU / n, 5, X.A, 1, { dur: X.dmg.stats.base_skill_effect_duration / 1000, max: S.dmg.stats.forge_hammer_base_maximum_number_of_fissures, curl: .4 }));
       } });
   }
   // the hammer flies back to you at its speed, hitting each enemy within its area on the way once (ponytail: the path
@@ -2725,11 +2761,12 @@ export function initScene(el, api) {
     const X = partOf(S, 'ForgeHammerRecallPlayer'), from = { x: h.pos.x, z: h.pos.z }, to = { x: pp.x, z: pp.z }, seen = new Set(), len = dist(from, to);
     h.dead = true; say(t('{0} returns', S.label), S.el); if (!X) return;
     nextCdX = 1 + (X.dmg.stats['supplementary_stat_container_attack_speed_+%_final'] || 0) / 100;
-    const m = new THREE.Mesh(EARTH.hammer, new THREE.MeshStandardMaterial({ color: 0x3a3430, emissive: 0x5a1a04, roughness: .9, flatShading: true }));
-    m.position.set(from.x, 1, from.z);
+    const m = fhModel(1.4); m.position.set(from.x, 1, from.z);
+    fx.emit(8, { p: { x: from.x, y: .1, z: from.z }, r: .4, v: .6, up: 2.5, life: rnd(.45, .7), size: .45, grow: .4, c: FHM.flame, c2: 'ember', k: 1.8, drag: 2 });
+    fx.emit(4, { p: { x: from.x, y: .1, z: from.z }, r: .3, v: 1, up: 1, life: rnd(.5, 3), size: .4, grow: 2, c: FHM.dust, smoke: true, a: .4, drag: 1.5 }); fx.emit(7, { p: { x: from.x, y: .3, z: from.z }, r: .2, v: 2, up: 3, life: rnd(4, 8), size: .08, c: 0x2b2a28, smoke: true, a: 1, g: 12, drag: .3 });
     thing(m, len / ((S.dmg.stats.forge_hammer_hammer_speed || 300) / 10), { tick(dt, e) {
       const k = Math.min(1, e.s / e.dur), p = { x: from.x + (to.x - from.x) * k, z: from.z + (to.z - from.z) * k };
-      m.position.set(p.x, 1, p.z); m.rotation.x += dt * 14;
+      m.position.set(p.x, 1, p.z); m.rotation.x += dt * 14; fhTrail({ x: p.x, y: 1, z: p.z });
       for (const d of inside(p, X.A)) if (!seen.has(d)) { seen.add(d); hit(d, X); }
     } });
   }
@@ -4276,23 +4313,29 @@ export function initScene(el, api) {
     // ponytail: once per use, its fissures within 0.5 s
     const AF = !o.branch && !o.extra && !(time - (S.fissAt ?? -9) < .5) && (S.dmg?.sum?.base_number_of_additional_fissures || 0) + (Math.random() * 100 < (S.dmg?.sum?.['skill_additional_fissure_chance_%'] || 0));
     if (AF) { S.fissAt = time; for (let k = 1; k <= AF; k++) later(.08 * k, () => fissure(S, from, ang + (k % 2 ? 1 : -1) * .5 * Math.ceil(k / 2), len, r, mult, { ...o, extra: true })); }
-    const dx = Math.sin(ang), dz = Math.cos(ang), b = { x: from.x + dx * len, z: from.z + dz * len }, seen = new Set();   // each enemy once
-    const decal = fx.strip(from, b, .9, 0x070605, o.dur || 4, { dark: true, tex: 'beam', a: .9, y: .033 });
+    // its path in 1 m steps, each o.curl radians round from the last (Forge Hammer's spiral; straight without it)
+    const seen = new Set(), N = Math.max(1, Math.round(len)), pts = [{ x: from.x, z: from.z, a: ang }];   // each enemy once
+    for (let k = 1; k <= N; k++) { const q = pts[k - 1], a = ang + (o.curl || 0) * (k - .5); pts.push({ x: q.x + Math.sin(a) * len / N, z: q.z + Math.cos(a) * len / N, a }); }
+    const g = {};
+    const segs = pts.slice(1).map((q, k) => ({ a: pts[k], b: q, decal: fx.strip(pts[k], q, .9, 0x070605, o.dur || 4, { dark: true, tex: 'beam', a: .9, y: .033 }),
+      glow: S.els?.includes('fire') && fx.strip(pts[k], q, .35, 'fire', o.dur || 4, { a: .55, k: 1.6, y: .036 }) }));   // molten: glowing in it
     if (o.dur) {
-      const mine = fissures.filter(f => f.S.name === S.name);
-      if (mine.length >= o.max + sheet().fissureLimit) { const old = mine[0]; old.decal.t = old.decal.dur; fissures.splice(fissures.indexOf(old), 1); }
-      fissures.push({ a: { x: from.x, z: from.z }, b, S, r, mult, decal, end: time + o.dur, next: 0 });
+      // up to its most (a curled one counts once, its stretches together). ponytail: an Aftershock hits per stretch, so
+      // an enemy where two stretches meet is hit by both
+      const mine = [...new Set(fissures.filter(f => f.S.name === S.name).map(f => f.g))];
+      if (mine.length >= o.max + sheet().fissureLimit) for (const old of fissures.filter(f => f.g === mine[0])) { old.decal.t = old.decal.dur; if (old.glow) old.glow.t = old.glow.dur; fissures.splice(fissures.indexOf(old), 1); }
+      for (const sg of segs) fissures.push({ ...sg, g, S, r, mult, end: time + o.dur, next: 0 });
     }
-    for (let k = 1; k <= len; k++) later(k * .06, () => {
-      const p = { x: from.x + dx * k, z: from.z + dz * k };
+    for (let k = 1; k <= N; k++) later(k * .06 * len / N, () => {
+      const p = pts[k], dx = Math.sin(p.a), dz = Math.cos(p.a);
       if (o.step) o.step(p, dx, dz); else if (o.own) esStep(p, k === 1); else { pop(p, r, S.el); fx.pillar(p, .25, 1.6, S.el, .25, 2.4); }
       for (const d of dummies) if (!d.dead && !seen.has(d) && dist(d.pos, p) <= r + SIM.body) { seen.add(d); hit(d, S, { mult, noPay: true }); }
     });
     // Branching Fissures: its number of secondary fissures off this one, with its less area and damage
     // note: where they branch, their angle and length are not in its data: evenly along it, alternating sides at 45°, half its length
     const BF = !o.branch && S.dmg?.finals, n = BF && S.dmg.sum?.number_of_branching_fissures || 0;
-    for (let k = 1; k <= n; k++) { const f = len * k / (n + 1), q = { x: from.x + dx * f, z: from.z + dz * f };
-      later(f * .06, () => fissure(S, q, ang + (k % 2 ? 1 : -1) * Math.PI / 4, len / 2, r * Math.sqrt(1 + BF['branching_fissure_area_of_effect_+%_final'] / 100), mult * (1 + BF['branching_fissure_damage_+%_final'] / 100), { branch: true })); }
+    for (let k = 1; k <= n; k++) { const f = len * k / (n + 1), q = pts[Math.round(f * N / len)];
+      later(f * .06, () => fissure(S, q, q.a + (k % 2 ? 1 : -1) * Math.PI / 4, len / 2, r * Math.sqrt(1 + BF['branching_fissure_area_of_effect_+%_final'] / 100), mult * (1 + BF['branching_fissure_damage_+%_final'] / 100), { branch: true })); }
   }
   const ccw = (p, q, r) => (q.x - p.x) * (r.z - p.z) - (q.z - p.z) * (r.x - p.x);
   const crosses = (f, g) => [segDist(g.a, f.a, f.b), segDist(g.b, f.a, f.b), segDist(f.a, g.a, g.b), segDist(f.b, g.a, g.b)].some(k => k < .3)
@@ -4886,6 +4929,8 @@ export function initScene(el, api) {
       if (SC) S = { ...S, mult: S.mult * (1 + cs * S.dmg.stats['channelled_slam_damage_+%_final_per_stage'] / 100) };
       const P = S.P, c = S.at, R = SC ? S.A : stageR(S), FT = S.name === 'Falling Thunder', FN = FT && S.spent * (S.dmg?.part?.lightning_strike_base_number_of_projectiles_per_power_charge || 0);
       if (FT) fx.glow(hand(), .5, FTH.charge, .14, 2.4);
+      const FH = S.dmg?.stats?.forge_hammer_maximum_hammers;
+      if (FH) { const h = hand(); lob(fhModel(1.4), V(h.x, h.y, h.z), V(c.x, .75, c.z), .12, 1, () => {}, { spin: true }); for (let k = 0; k < 4; k++) later(k * .03, () => fhTrail({ x: h.x + (c.x - h.x) * k / 4, y: 1.2, z: h.z + (c.z - h.z) * k / 4 })); }
       later(.12, () => {
         // Falling Thunder: its lightning projectiles forwards from the impact, its number per Power Charge spent
         for (let i = 0; i < FN; i++) { const a = Math.atan2(S.dx, S.dz) + (FN > 1 ? i / (FN - 1) - .5 : 0); shoot({ ...S, aoe: false, P: { ...P, attack: false, slams: false, fan: false, explodes: false } }, c, Math.sin(a), Math.cos(a), { speed: FTH.speed, ft: true }); }
@@ -4901,6 +4946,7 @@ export function initScene(el, api) {
         }); }
         else if (P.aftershock) { eqHit(c, R); area(c, R, S); }
         else if (FT) { ftSlam(c, R, S.spent); area(c, R, S); }
+        else if (FH) { fhImpact(c, R); area(c, R, S); }
         else if (!SPK) boom(c, R, S);   // Earthshatter: its fissure is its hit
         // Supercharged Slam: an Aftershock per stage, each its delay later and its radius larger per previous one
         const ps = S.dmg?.part || {};
@@ -4929,7 +4975,7 @@ export function initScene(el, api) {
           if (X) spendRage(FS);
           for (const sgn of [-1, 1]) later(st.aftershock_delay_ms / 1000, () => { const a = a0 + sgn * off, q = { x: c.x + Math.sin(a) * gap, z: c.z + Math.cos(a) * gap }; boom(q, r, W); if (X) ground('jagged', q, r, durOf(X), W); });
         }
-        slammed(S, c, R); if (S.chillFor) ground('chilled', c, R, S.chillFor, S); if (!P.aftershock && !SPK && !FT) fx.disc(c, R * 1.1, 0x0a0806, 5, { dark: true, tex: 'cracks', a: .85, hold: .6, y: .032, spin: 0 });
+        slammed(S, c, R); if (S.chillFor) ground('chilled', c, R, S.chillFor, S); if (!P.aftershock && !SPK && !FT && !FH) fx.disc(c, R * 1.1, 0x0a0806, 5, { dark: true, tex: 'cracks', a: .85, hold: .6, y: .032, spin: 0 });
         // Starborn Onslaught: its fissures, lasting its duration up to its limit, and its stars falling one after another
         // (its first delay, its delay) between its inner and outer radius around the impact (its explosion part)
         // note: the branching of its fissures is not drawn
@@ -4939,7 +4985,7 @@ export function initScene(el, api) {
         // duration up to its most (note: one per pound, the data gives no number; their length is the scene's)
         else if (st.fury_of_the_mountain_base_maximum_number_of_fissures) { const h = st.bear_fury_of_the_mountain_front_facing_cone_angle * Math.PI / 360; fissure(S, c, Math.atan2(S.dx, S.dz) + rnd(-h, h), 5, S.A, 1, { dur: durOf(S), max: st.fury_of_the_mountain_base_maximum_number_of_fissures }); }
         else if (SPK) fissure(S, c, Math.atan2(S.dx, S.dz), 5, R, 1, { own: true });   // Earthshatter: one fissure, its area, its damage
-        else if (P.fissure) for (let j = -1; j <= 1; j++) fissure(S, c, Math.atan2(S.dx, S.dz) + j * .5, 5);
+        else if (P.fissure && !FH) for (let j = -1; j <= 1; j++) fissure(S, c, Math.atan2(S.dx, S.dz) + j * .5, 5);   // Forge Hammer's only as it shatters
         if (X) for (let k = 0; k < stars; k++) later((st.empyrean_descent_secondary_explosions_initial_delay_ms + k * st.empyrean_descent_secondary_explosions_delay_ms) / 1000, () => {
           const a = rnd(TAU), r = rnd(st.empyrean_descent_secondary_explosions_inner_radius / 10, st.empyrean_descent_secondary_explosions_outer_radius / 10), q = V(c.x + Math.sin(a) * r, 0, c.z + Math.cos(a) * r);
           fx.streak(V(q.x + 2, 13, q.z - 1.5), q, 'cold', .16, .07, 1.8); later(.16, () => { pop(q, X.A, 'cold'); area(q, X.A, X); });
