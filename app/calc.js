@@ -1706,6 +1706,8 @@ export function skill(g, b, treeGear) {
   if (attack && sum['elemental_damage_with_attack_skills_+%_while_using_flask']) out.when.push({ stat: 'elemental_damage_with_attack_skills_+%_while_using_flask', cond: [{ type: 'Condition', var: 'FlaskEffect' }], val: sum['elemental_damage_with_attack_skills_+%_while_using_flask'], what: 'damage', w: Object.fromEntries(SRC.elemental.map(t => [t, out.incW[t]])) });   // Crystal Elixir
   out.areaWhile = AREA_WHILE.filter(([k, , two]) => sum[k] && (!two || w && weaponTags(w).includes('twohand') && !w.tags.includes('ranged'))).map(([k, cv]) => ({ cv, val: sum[k] }));
   out.areaIgnited = attack ? v(sum, 'attack_area_of_effect_+%_per_enemy_ignited_last_8_seconds') : 0;   // its text: up to 40%
+  // the jewels' "Critical Hit chance is Lucky against Parried enemies": its chance rolled twice, either
+  if (sum.critical_chance_luck_against_parry_debuffed_enemies) out.when.push({ stat: 'critical_chance_luck_against_parry_debuffed_enemies', cond: [{ type: 'ActorCondition', actor: 'enemy', var: 'Parried' }], val: 1, what: 'luckyCrit' });
   for (const [k, what, cv, en, need] of CRIT_WHILE) if (sum[k] && (!need || tags.includes(need))) out.when.push({ stat: k, cond: [en ? { type: 'ActorCondition', actor: 'enemy', var: cv } : { type: 'Condition', var: cv }], val: sum[k], what,
     w: what === 'crit' ? critW : cbW });
   // the build's penetration of the enemy's elemental resistances, by its hits (the supports', the tree's); the attacks' own.
@@ -1906,10 +1908,12 @@ export function skill(g, b, treeGear) {
       const n = c.type === 'Multiplier' ? Math.floor(+x / (c.div || 1)) : c.type === 'MultiplierThreshold' ? +(+x >= (c.threshold || 0)) : /Condition$/.test(c.type) ? +!!x : 0;
       return c.neg ? +!n : n; };
     const H = out.hits = Object.fromEntries(Object.entries(out.hits).map(([t, h]) => [t, [...h]])), ex = [];
+    let lucky = false;
     for (const w of out.when) {
       const n = w.cond.reduce((t, c) => t * met(c), 1); if (!n) continue;
       const p = w.val * Math.min(n, w.stacks || Infinity), pct = w.cap == null ? p : p < 0 ? Math.max(w.cap, p) : Math.min(w.cap, p);
-      if (w.what === 'damage') { for (const t in w.w) if (H[t]) H[t] = H[t].map(x => x * (1 + pct / 100 * w.w[t])); }
+      if (w.what === 'luckyCrit') lucky = true;
+      else if (w.what === 'damage') { for (const t in w.w) if (H[t]) H[t] = H[t].map(x => x * (1 + pct / 100 * w.w[t])); }
       else if (w.what === 'pen') out.pen[w.el] = (out.pen[w.el] || 0) + pct;
       else if (w.what === 'gain') ex.push([w.from, w.to, pct]);
       else if (w.what === 'duration' && out.shape?.duration) out.shape.duration *= 1 + pct / 100;
@@ -1920,6 +1924,10 @@ export function skill(g, b, treeGear) {
     for (const [from, to, p] of ex) if (H[from]) H[to] = H[from].map((x, i) => (H[to]?.[i] || 0) + x * p / 100);   // gained as extra: of the damage after the rest, as the scene's
     for (const t in H) H[t] = H[t].map(Math.round);
     if (out.crit != null) out.crit = Math.min(100, out.crit);
+    // Lucky: each roll twice, either (with Bifurcated Critical Hits, each of its two rolls: the bonus as it averages then)
+    if (lucky && out.crit > 0) { const p = (out.critRoll ?? out.crit) / 100, L = 1 - (1 - p) ** 2;
+      if (out.critRoll == null) Object.assign(out, { critRoll: p * 100, crit: L * 100 });
+      else { const b = out.critBonusRoll / 100, c = 1 - (1 - L) ** 2; Object.assign(out, { critTwice: L * L * 100, critBonus: (2 * L * (1 - L) * b + L * L * ((1 + b) ** 2 - 1)) / c * 100, crit: c * 100 }); } }
     if (out.avg != null) out.avg = Object.values(H).reduce((t, [lo, hi]) => t + (lo + hi) / 2, 0);
   }
   if (flags.has('global_cannot_crit')) out.crit = 0;
