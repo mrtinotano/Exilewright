@@ -11,10 +11,15 @@ import { GEM, SUPPORTS, colour } from './skills.js';
 
 // ---------- objectives
 // skill: needs a skill of the build. dec: decimals when shown. unit: printed after the number
+// short: its name under the skill's own name (the Optimizer's list of objectives); inv: the number shown is 1 / the score
+// (a cooldown: the shorter the better, so the searches raise its inverse)
 export const OBJECTIVES = {
-  dps: { label: 'Skill damage per second', skill: true },
+  dps: { label: 'Skill damage per second', short: 'Damage per Second', skill: true },
   mix: { label: 'Damage and toughness (balanced)', skill: true },
-  speed: { label: 'Skill uses per second', skill: true, dec: 2 },
+  speed: { label: 'Skill uses per second', short: 'Uses per second', skill: true, dec: 2 },
+  dur: { label: 'Skill duration', short: 'Duration', skill: true, dec: 2, unit: ' s' },
+  area: { label: 'Skill radius', short: 'Radius', skill: true, dec: 1, unit: ' m' },
+  cd: { label: 'Skill cooldown', short: 'Cooldown time', skill: true, dec: 2, unit: ' s', inv: true },
   tough: { label: 'Toughness', dec: 1 },
   life: { label: 'Life' }, es: { label: 'Energy Shield' }, pool: { label: 'Life + Energy Shield' },
   mana: { label: 'Mana' }, spirit: { label: 'Spirit' }, armour: { label: 'Armour' }, evasion: { label: 'Evasion' },
@@ -39,12 +44,28 @@ export function toughness(c) {
 export const damage = (s, g) => { const x = g?.sub && subsOf(g, s).find(y => y.key === g.sub)?.s, z = x || s, dot = dotSum(z);
   return z.noUse ? null : z.dps == null && !dot ? (x ? x.perHit ?? null : subDamage(s)?.v ?? null) : (z.dps || 0) + dot; };
 // the number an objective looks at, for build b with summed stats `sum` (g: the gem of b the skill objectives rate)
-export function score(key, b, sum, g) {
-  if (key === 'dps') return damage(skill(g, b, sum), g);
-  if (key === 'speed') return skill(g, b, sum).speed;
-  const c = character(b, sum);
+// The radius is app.js geo(g, sum, b) (the scene's): it sets it here
+let geoOf = null;
+export const useGeo = f => { geoOf = f; };
+// skill() of the one of g's skills the objective rates (g.sub, else the gem's own)
+const partOf = (g, s) => g?.sub && subsOf(g.of || g, s).find(y => y.key === g.sub)?.s || s;
+// box: shared by the calls for one build and sum with g or one of its skills (several objectives at once): the skill and
+// the character are worked out once (skill() does not look at g.sub)
+export function score(key, b, sum, g, box = {}) {
+  const sk = () => box.s ||= skill(g, b, sum);
+  if (key === 'dps') return damage(sk(), g);
+  // as the Skills tab's window: a skill the gem sets off has no uses per second when it is triggered, nor the gem's
+  // duration (only one of its own in the data)
+  if (key === 'speed') { const x = partOf(g, sk()); return g?.sub && x.triggered ? null : x.speed || null; }
+  if (key === 'dur') { const P = g?.sub && SK.skills[g.name]?.parts?.[g.sub], own = P && [P.constant, ...Object.values(P.levels || {})].some(l => l?.base_skill_effect_duration);
+    return g?.sub && !own ? null : partOf(g, sk()).shape?.duration || null; }
+  if (key === 'cd') { const c = partOf(g, sk()).cooldown; return c > 0 ? 1000 / c : null; }
+  if (key === 'area') { const raw = g.of || g, P = g.sub && SK.skills[g.name]?.parts?.[g.sub];   // the gem's hit (Volcanic Steps) has no radius in the data
+    if (g.sub && !P) return null;
+    const G = geoOf?.({ ...raw, supports: g.supports ?? raw.supports, ...P && { part: g.sub } }, sum, b); return G?.radiusFromData && G.radius > 0 ? G.radius : null; }
+  const c = box.c ||= character(b, sum);
   switch (key) {
-    case 'mix': { const d = damage(skill(g, b, sum), g); return d == null ? null : d * toughness(c); }
+    case 'mix': { const d = damage(sk(), g); return d == null ? null : d * toughness(c); }
     case 'tough': return toughness(c);
     case 'pool': return (c.life || 0) + c.es;
     case 'res': return Object.values(c.res).reduce((s, r) => s + r.capped, 0);
@@ -55,8 +76,9 @@ export function score(key, b, sum, g) {
 { const b = { gems: [], items: { weapon: newItem('Felled Greatclub') } }, A = sub => score('dps', b, {}, { name: 'Ancestral Cry', level: 10, supports: [], sub }), s = skill({ name: 'Ancestral Cry', level: 10, supports: [] }, b, {});
   console.assert(A('hit') === s.hitAs.perHit && A('AncestralCryProjectilePlayer') === Object.values(s.parts)[0].perHit && Math.abs(A() - A('hit') - A('AncestralCryProjectilePlayer')) < 1e-9, 'optimizer: a skill the gem sets off', A(), A('hit')); }
 // why a skill objective has no number (calc.js gives the reason), or null
+const NOPE = { dur: 'This skill has no duration', area: 'This skill has no radius in the game data', cd: 'This skill has no cooldown' };
 export const whyNot = (key, b, sum, g) => !OBJECTIVES[key].skill ? null : !g ? 'Add a skill to the build first'
-  : score(key, b, sum, g) == null ? skill(g, b, sum).reason || 'This skill does not deal direct damage' : null;
+  : score(key, b, sum, g) == null ? NOPE[key] || skill(g, b, sum).reason || 'This skill does not deal direct damage' : null;
 
 // ---------- passive tree
 const ATTR = { str: 'strength', dex: 'dexterity', int: 'intelligence' };
@@ -174,11 +196,12 @@ export const limitsUse = name => LIMITS.test(SK.supports?.[name]?.text || '');
 // without data to calculate), compatible, cap: {str,dex,int} sockets left per colour or null, stopped }, or { error }.
 // The combinations are rated a stretch at a time, so the page stays alive: tick({ done, of }) is awaited between
 // stretches and stop() ends the search.
-export async function bestSupports({ b, g, sum, key = 'dps', sockets = g.sockets ?? 2, lineage = false, limited = false, capacity = true, keep = 3, tick, stop }) {
+// rate(gem with those supports): another number to raise instead of `key` (the Optimizer's objectives together)
+export async function bestSupports({ b, g, sum, key = 'dps', rate: by, sockets = g.sockets ?? 2, lineage = false, limited = false, capacity = true, keep = 3, tick, stop }) {
   const G = GEM[g.name];
   if (!G || G.kind === 'support') return { error: 'Add a skill to the build first' };
   if (G.cannot_be_supported) return { error: 'Cannot be supported' };
-  const f = names => score(key, b, sum, { ...g, supports: names });
+  const f = names => by ? by({ ...g, supports: names }) : score(key, b, sum, { ...g, supports: names });
   const base = f([]);
   if (base == null) return { error: skill({ ...g, supports: [] }, b, sum).reason || 'This skill does not deal direct damage' };
   const types = typeSets(g.name, metaAdds(b, g));   // each of its skills', in a meta gem with the types it gives the skill

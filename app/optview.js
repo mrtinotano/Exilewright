@@ -26,9 +26,10 @@ const opt = (v, text, on) => `<option value="${esc(v)}"${on ? ' selected' : ''}>
 const chk = (k, on, text, tip = '') => `<label class="chk" title="${esc(tip)}"><input type="checkbox" data-c="${k}"${on ? ' checked' : ''}> ${esc(text)}</label>`;
 
 export function initOpt(el, ctx) {
-  const S = { key: 'dps', gem: {}, mode: 'add', pref: '', cap: true, lineage: false, limited: false, slot: 'weapon', cls: {}, league: '', state: 'securable', max: '', currency: '', how: 'best', like: {}, reqLvl: true, reqAttr: true,
+  const S = { goals: null, gem: {}, mode: 'add', pref: '', cap: true, lineage: false, limited: false, slot: 'weapon', cls: {}, league: '', state: 'securable', max: '', currency: '', how: 'best', like: {}, reqLvl: true, reqAttr: true,
     ...stored(KEY) };
-  if (!OBJECTIVES[S.key]) S.key = 'dps';
+  if (!Array.isArray(S.goals)) S.goals = [OBJECTIVES[S.key] ? S.key : 'dps'];   // one objective before: the list's first
+  delete S.key; delete S.sub;
   const keep = () => put(KEY, S);
   let at = null;                 // the build on screen
   let typed = {};                // numbers typed for this build (points, sockets, lvl); the rest follow the build
@@ -41,12 +42,6 @@ export function initOpt(el, ctx) {
   const wantMemo = { key: '', list: [] };
 
   // ---------- the build and the objective
-  // the skills of the gem whose damage the objectives can rate (its tabs in the Skills tab): none for a gem without them
-  const subPick = (b, g, sum) => {
-    if (!g || !['dps', 'mix'].includes(S.key)) return '';
-    const G = GEM[g.name], raw = g.of || g, s = skill(raw, b, sum), subs = subsOf(raw, s); if (!subs.length) return '';
-    return `<label>${t('Damage of')} <select data-sub>${opt('', dealt(s) ? tabName(SK.skills[g.name]?.tab, G) : t('Damage of the skills it sets off'), !g.sub)}${subs.map(x => opt(x.key, tabName(x.tab, G), x.key === g.sub)).join('')}</select></label>`;
-  };
   const skills = b => b.gems.filter(g => GEM[g.name] && GEM[g.name].kind !== 'support');
   // the skill picked for this build; none picked yet: the one that does the most damage (the first skill is often an aura
   // or a buff, and nothing raises the damage of a skill that does none)
@@ -60,15 +55,61 @@ export function initOpt(el, ctx) {
     }
     return main.g;
   };
-  // and the damage of which of its skills the objectives rate (S.sub, per build and gem: '' its own, or for a gem without
-  // damage of its own all the skills it sets off; else one of them, as calc.js subsOf: Ancestral Cry's Volcanic Steps)
-  const subKey = g => ctx.id() + '|' + g.name;
-  const gemOf = b => { const g = pickOf(b), k = g && S.sub?.[subKey(g)]; return k ? { ...g, sub: k, of: g } : g; };
+  // g as a skill objective rates it: sub '' the gem's own number (its damage: for a gem without damage of its own, that of
+  // all the skills it sets off), else that of one of the skills it sets off (calc.js subsOf: Ancestral Cry's Volcanic Steps)
+  const withSub = (g, sub) => g && sub ? { ...g, sub, of: g } : g;
   const rate = (key, b, g, sum = ctx.sumOf(b)) => whyNot(key, b, sum, g) ? null : score(key, b, sum, g);
-  const num = (v, key) => { const o = OBJECTIVES[key]; return v == null ? '—' : fmt(v, o.dec ?? (o.skill && Math.abs(v) < 100 ? 1 : 0)) + (o.unit || ''); };
+  const num = (v, key) => { const o = OBJECTIVES[key]; return v == null ? '—' : fmt(o.inv ? 1 / v : v, o.dec ?? (o.skill && Math.abs(v) < 100 ? 1 : 0)) + (o.unit || ''); };
   // the objective as text ("balanced" is a product: its two numbers say more)
   const show = (key, b, g, sum = ctx.sumOf(b)) => key === 'mix' ? `${num(rate('dps', b, g, sum), 'dps')} × ${num(rate('tough', b, g, sum), 'tough')}` : num(rate(key, b, g, sum), key);
-  const pct = (a, z) => !(a > 0) || z == null ? '' : `<i class="${z > a * (1 + 1e-9) ? 'up' : z < a * (1 - 1e-9) ? 'down' : ''}">${z >= a ? '+' : ''}${fmt((z / a - 1) * 100, 1)}%</i>`;
+  // the change from a to z, coloured by whether the objective got better (inv: the number shown is 1 / the score: a cooldown)
+  const pct = (a, z, inv) => { if (!(a > 0) || z == null) return ''; const c = inv ? a / z - 1 : z / a - 1;
+    return `<i class="${z > a * (1 + 1e-9) ? 'up' : z < a * (1 - 1e-9) ? 'down' : ''}">${c >= 0 ? '+' : ''}${fmt(c * 100, 1)}%</i>`; };
+
+  // ---------- the objectives (S.goals: ids "key" or "key|sub", several at once)
+  // what can be picked: for the skill picked, each of its skills (its own, those it sets off) with the numbers the
+  // calculation has for it (damage, uses per second, duration, radius, cooldown); then the character's
+  const SKILL_KEYS = Object.keys(OBJECTIVES).filter(k => OBJECTIVES[k].skill);
+  let goalMemo = { k: null };
+  function goalList(b, sum = ctx.sumOf(b)) {
+    const g = pickOf(b), k = [ctx.rev(), ctx.id(), skills(b).indexOf(g)].join('|');
+    if (goalMemo.k === k) return goalMemo.list;
+    const groups = [];
+    if (g) { const G = GEM[g.name], s = skill(g, b, sum);
+      for (const p of [{ key: '', tab: SK.skills[g.name]?.tab }, ...subsOf(g, s)]) {
+        const name = p.key ? tabName(p.tab, G) : tn(G);   // the gem's own: by its name (its tab says "Warcry")
+        const items = SKILL_KEYS.filter(key => rate(key, b, withSub(g, p.key), sum) != null)
+          .map(key => ({ id: p.key ? key + '|' + p.key : key, key, sub: p.key, label: t(OBJECTIVES[key].short || OBJECTIVES[key].label), text: `${name} · ${t(OBJECTIVES[key].short || OBJECTIVES[key].label)}`,
+            tip: key === 'dps' && !p.key && !dealt(s) ? t('Damage of the skills it sets off') : '' }));
+        if (items.length) groups.push({ name, items });
+      } }
+    groups.push({ name: t('Character'), items: Object.keys(OBJECTIVES).filter(k => !OBJECTIVES[k].skill).map(key => ({ id: key, key, sub: '', label: t(OBJECTIVES[key].label), text: t(OBJECTIVES[key].label) })) });
+    goalMemo = { k, list: groups };
+    return groups;
+  }
+  // the objectives picked that this build and skill have, in the order picked
+  const goalsNow = (b, sum) => { const all = new Map(goalList(b, sum).flatMap(x => x.items).map(x => [x.id, x])); return S.goals.map(id => all.get(id)).filter(Boolean); };
+  const val = (x, z, sum, g, box) => score(x.key, z, sum, withSub(g, x.sub), box);
+  // the objectives as one number for the searches: one by itself; several each as its change against `base` (their
+  // values on the build the search starts from), all weighted the same: the geometric mean of those changes. So +10% of
+  // one is worth as much as +10% of another, whatever their units, and giving one up for another only pays when it
+  // gains more than it loses, in proportion
+  const together = (gs, base) => (z, sum, g) => {
+    if (gs.length === 1) return val(gs[0], z, sum, g);
+    let p = 1; const box = {};
+    for (let i = 0; i < gs.length; i++) { const v = val(gs[i], z, sum, g, box); if (!(v > 0)) return 0; p *= v / base[i]; }
+    return p ** (1 / gs.length);
+  };
+  // several objectives need a number above 0 on the build they start from to be weighed against each other
+  const zeroOf = (gs, z, sum, g) => gs.length > 1 && gs.find(x => !(val(x, z, sum, g) > 0));
+  const zeroText = x => t('{0} is 0 now: it cannot be weighed against the other objectives. Optimise it by itself.', x.text);
+  // each objective before → after (z: the build changed), and all of them together
+  function goalsHtml(gs, b, z, g, gz = g) {
+    const sb = ctx.sumOf(b), sz = ctx.sumOf(z), rows = gs.map(x => { const o = OBJECTIVES[x.key], a = rate(x.key, b, withSub(g, x.sub), sb), y = rate(x.key, z, withSub(gz, x.sub), sz);
+      return `<div class="optval">${esc(x.text)}: ${show(x.key, b, withSub(g, x.sub), sb)} → <b>${show(x.key, z, withSub(gz, x.sub), sz)}</b> ${pct(a, y, o.inv)}</div>`; });
+    if (gs.length > 1) { const base = gs.map(x => val(x, b, sb, g)), F = together(gs, base); rows.push(`<div class="optval"><b>${t('All together')}</b> ${pct(1, F(z, sz, gz))}</div>`); }
+    return rows.join('');
+  }
   const gemName = name => esc(tn(GEM[name]) || name);
 
   // ---------- the special jewels the tree search may use: every unique jewel by its name, and Time-Lost jewels (rare ones
@@ -83,19 +124,19 @@ export function initOpt(el, ctx) {
     <p class="note">${t('Unticked: the search leaves those jewels out (as if their sockets were empty) and does not suggest them for the empty sockets.')}</p>
     <div class="optrow"><button data-do="jxAll">${t('Tick all')}</button><button data-do="jxNone">${t('Untick all')}</button></div>
     <div class="optjxl">${JX.map(k => `<label class="chk"><input type="checkbox" data-jx="${esc(k)}"${allowed(k) ? ' checked' : ''}> ${esc(jxName(k))}</label>`).join('')}</div></details>`;
-  // the unique jewels allowed and not in the build, each in the empty socket of build z where it raises objective `key`
-  // the most, as first equipped (best rolls; Prism of Belief for skill g). One whose effect needs a choice of yours
-  // (Megalomaniac, From Nothing...) adds nothing until picked, so it is not among them. Best first
-  function jewelsToBuy(z, key, g) {
+  // the unique jewels allowed and not in the build, each in the empty socket of build z where it raises the objectives
+  // (F(build, sum, g)) the most, as first equipped (best rolls; Prism of Belief for skill g). One whose effect needs a
+  // choice of yours (Megalomaniac, From Nothing...) adds nothing until picked, so it is not among them. Best first
+  function jewelsToBuy(z, F, g) {
     const has = new Set(Object.values(z.items || {}).map(it => it?.unique)), empty = ctx.sockets(z).filter(id => !z.items?.['jewel:' + id]);
-    const now = rate(key, z, g), out = [];
+    const rate = y => F(y, ctx.sumOf(y), g), now = rate(z), out = [];
     if (!empty.length || !(now > 0)) return out;
     for (const name of JEWEL_UNIQUES) {
       if (has.has(name) || !allowed(name)) continue;
       const it = pickSkill(newItem(name), GEM[g?.name]?.specific || 0);
       let best = null;
       for (const id of radiusOf(it) ? empty : empty.slice(0, 1)) {   // without a radius any socket is the same
-        const v = rate(key, { ...z, items: { ...z.items, ['jewel:' + id]: it } }, g);
+        const v = rate({ ...z, items: { ...z.items, ['jewel:' + id]: it } });
         if (v > now * (1 + 1e-9) && (!best || v > best.v)) best = { name, it, id, v };
       }
       if (best) out.push(best);
@@ -126,20 +167,23 @@ export function initOpt(el, ctx) {
     return { say: s => { v.querySelector('span').textContent = s.replace(/[….]+$/, ''); }, remove: () => v.remove() };
   }
   async function runTree() {
-    const b = ctx.build(), g = gemOf(b), fresh = S.mode === 'new', rev = ctx.rev(), key = S.key, b0 = withJewels(fresh ? freshOf(b) : b), pts = pointsFor(b);
-    const bL = { ...b0, level: Math.min(100, 1 + usedOf(b0) + pts) };
+    const b = ctx.build(), g = pickOf(b), fresh = S.mode === 'new', rev = ctx.rev(), gs = goalsNow(b, ctx.sumOf(b)), b0 = withJewels(fresh ? freshOf(b) : b), pts = pointsFor(b);
+    const bL = { ...b0, level: Math.min(100, 1 + usedOf(b0) + pts) }, s0 = ctx.sumOf(b0), zero = zeroOf(gs, bL, s0, g);
+    if (!gs.length) return;
+    if (zero) { msg.tree = zeroText(zero); return render(); }   // a new tree: what the class start has
+    const F = together(gs, gs.map(x => val(x, bL, s0, g)));
     const me = run = { stop: false, spent: 0, of: pts };
     T = null; render();
     const veil = veilOf(me, t('This can take several minutes.')); veil.say(runText());
     await new Promise(r => setTimeout(r, 30));   // the progress line gets on screen first
-    const r = await optimizeTree({ tree: ctx.tree, b: b0, base: ctx.sumOf(b0), root: ctx.rootOf(b), extra: ctx.splitRoots(b0), jewels: ctx.jewels(b0), f: s => score(key, bL, s, g), points: pts,
+    const r = await optimizeTree({ tree: ctx.tree, b: b0, base: s0, root: ctx.rootOf(b), extra: ctx.splitRoots(b0), jewels: ctx.jewels(b0), f: s => F(bL, s, g), points: pts,
       pref: S.pref || g && colour(GEM[g.name]) || 'str', stop: () => me.stop || ctx.rev() !== rev,
       tick: p => { me.spent = p.spent; veil.say(runText()); const o = el.querySelector('#optRun'); if (o) o.textContent = runText(); return breath(); } }).catch(e => { veil.remove(); throw e; });
     let buy = [];
-    if (ctx.rev() === rev && !me.stop) { veil.say(t('Trying jewels for the empty sockets')); await new Promise(r => setTimeout(r, 30)); buy = jewelsToBuy(withPath(b, r, fresh), key, g); }
+    if (ctx.rev() === rev && !me.stop) { veil.say(t('Trying jewels for the empty sockets')); await new Promise(r => setTimeout(r, 30)); buy = jewelsToBuy(withPath(b, r, fresh), F, g); }
     veil.remove();
     if (run === me) run = null;
-    if (ctx.rev() === rev) T = { rev, r, fresh, key, after: withPath(b, r, fresh), buy };
+    if (ctx.rev() === rev) T = { rev, r, fresh, gs, F, after: withPath(b, r, fresh), buy };
     render();
   }
   function treeCard(b, g, why) {
@@ -149,13 +193,13 @@ export function initOpt(el, ctx) {
     else if (T && !T.r.nodes.length) res = `<p class="note">${t('No passive within reach raises this objective.')}</p>`;
     else if (T) {
       const z = T.after, notables = T.r.nodes.filter(id => ctx.N[id].type === 'notable').map(id => tn(ctx.N[id]));
-      res = `<div class="optres"><div class="optval">${esc(t(OBJECTIVES[T.key].label))}: ${show(T.key, b, g)} → <b>${show(T.key, z, g)}</b> ${pct(rate(T.key, b, g), rate(T.key, z, g))}</div>
+      res = `<div class="optres">${goalsHtml(T.gs, b, z, g)}
         <div class="note">${t('{0} points placed, level {1}.', T.r.nodes.length, z.level)}${T.r.stopped ? ' ' + t('The search was stopped before the end.') : ''}${T.fresh ? ' ' + t('Applying it replaces the current tree and its weapon set points.') : ''}</div>
         ${notables.length ? `<div class="optlist"><span class="note">${t('Notables')}:</span> ${notables.map(esc).join(' · ')}</div>` : ''}
         ${impactHtml(t('What the path changes'), diff(ctx.snap(b), ctx.snap(z)))}
         <div class="optrow"><button class="optgo" data-do="applyTree">${t('Apply to the build')}</button>${T.fresh ? '' : `<button data-do="showTree">${t('Show on the tree')}</button>`}</div>
         ${T.buy?.length ? `<div class="optbuy"><div class="note">${t('Jewels for the empty sockets: unique jewels that would raise it further with the path taken, each in its best socket, as first equipped (best rolls). Those whose effect is a choice of yours (Megalomaniac, From Nothing...) are not tried.')}</div>
-          ${T.buy.map((x, i) => `<div class="optrow"><span class="optgem"><img src="${itemImg(x.it)}" alt=""><b>${esc(uniqueName(x.name))}</b></span> ${show(T.key, { ...z, items: { ...z.items, ['jewel:' + x.id]: x.it } }, g)} ${pct(rate(T.key, z, g), x.v)}
+          ${T.buy.map((x, i) => `<div class="optrow"><span class="optgem"><img src="${itemImg(x.it)}" alt=""><b>${esc(uniqueName(x.name))}</b></span> ${T.gs.length > 1 ? '' : show(T.gs[0].key, { ...z, items: { ...z.items, ['jewel:' + x.id]: x.it } }, withSub(g, T.gs[0].sub))} ${pct(T.F(z, ctx.sumOf(z), g), x.v, T.gs.length < 2 && OBJECTIVES[T.gs[0].key].inv)}
             <button data-do="buyJewel" data-i="${i}">${t('Put it in the socket')}</button><button data-do="showSock" data-i="${i}">${t('Show on the tree')}</button></div>`).join('')}</div>` : ''}</div>`;
     } else if (msg.tree) res = `<p class="optmsg">${esc(msg.tree)}</p>`;
     return `<section><h3>${t('Passive tree')}</h3>
@@ -170,39 +214,48 @@ export function initOpt(el, ctx) {
   }
 
   // ---------- support gems
-  const supKey = () => S.key === 'speed' ? 'speed' : 'dps';   // supports change a skill: any other objective rates them by its damage
+  // supports change a skill: the skill objectives picked rate them (balanced: by its damage, the toughness does not
+  // change); none picked, its damage per second
+  const supGoals = gs => { const l = [], seen = new Set();
+    for (const x of gs) { if (!OBJECTIVES[x.key].skill) continue; const y = x.key === 'mix' ? { ...x, key: 'dps', id: x.id.replace(/^mix/, 'dps'), text: x.text } : x; if (!seen.has(y.id)) { seen.add(y.id); l.push(y); } }
+    return l.length ? l : [{ id: 'dps', key: 'dps', sub: '', text: t(OBJECTIVES.dps.label) }]; };
   const socketsFor = g => Math.max(1, Math.min(SK.max_support_sockets || 5, typed.sockets ?? g?.sockets ?? 2));
   // between two stretches of the search: a message, since a timer waits a whole second in a window that is covered (the game over it)
   const breath = () => new Promise(r => { const c = new MessageChannel(); c.port1.onmessage = () => { c.port1.close(); r(); }; c.port2.postMessage(0); });
   async function runSup() {
-    const b = ctx.build(), g = gemOf(b), key = supKey(), sockets = socketsFor(g), rev = ctx.rev(), me = { stop: false };
+    const b = ctx.build(), g = pickOf(b), sum = ctx.sumOf(b), gs = supGoals(goalsNow(b, sum)), sockets = socketsFor(g), rev = ctx.rev(), me = { stop: false };
     if (!g) return;
+    // several: each against the skill with no supports
+    const none = { ...g, supports: [] }, zero = zeroOf(gs, b, sum, none), F = together(gs, gs.map(x => val(x, b, sum, none)));
+    if (zero) { msg.sup = zeroText(zero); return render(); }
     U = null; render();
     const veil = veilOf(me); veil.say(t('Calculating…'));
     await new Promise(r => setTimeout(r, 30));   // the veil gets on screen first
-    const r = await bestSupports({ b, g, sum: ctx.sumOf(b), key, sockets, lineage: S.lineage, limited: S.limited, capacity: S.cap, stop: () => me.stop,
+    const r = await bestSupports({ b, g, sum, key: gs[0].key, rate: gx => F(b, sum, gx), sockets, lineage: S.lineage, limited: S.limited, capacity: S.cap, stop: () => me.stop,
       tick: p => { veil.say(t('{0} of {1} combinations tried…', fmt(p.done), fmt(p.of))); return breath(); } }).finally(veil.remove);
-    if (!me.stop) U = { rev, key, sockets, r };
+    if (!me.stop) U = { rev, gs, F, sockets, r };
     render();
   }
   const chip = name => `<span class="optgem" title="${esc(supportText(GEM[name]) || '')}"><img src="${img(GEM[name].icon)}" alt=""><b style="color:${ATTR[colour(GEM[name])]?.[1] || '#ccc'}">${gemName(name)}</b></span>`;
   function supCard(b, g, sum) {
-    const key = supKey(), n = socketsFor(g);
+    const n = socketsFor(g), raw = pickOf(b);
     let res = '';
     if (U?.r.error) res = `<p class="note">${esc(t(U.r.error))}</p>`;
     else if (U) {
-      const r = U.r, cur = score(U.key, b, sum, g), has = (g.supports || []).some(Boolean);
+      const r = U.r, one = U.gs.length < 2, inv = one && OBJECTIVES[U.gs[0].key].inv, cur = U.F(b, sum, raw), has = (g.supports || []).some(Boolean);
+      // one objective: its number with them; several: each one's, and the change of them together
+      const nums = c => one ? `<b>${num(c.value, U.gs[0].key)}</b>` : U.gs.map(x => `${esc(x.text)}: <b>${show(x.key, b, withSub({ ...raw, supports: c.names }, x.sub), sum)}</b>`).join(' · ');
       res = `<div class="optres">${r.combos.length ? '' : `<p class="note">${t('No support the planner can calculate raises this.')}</p>`}
         ${r.combos.map((c, i) => `<div class="optcombo"><div class="optgems">${c.names.map(chip).join('')}</div>
-          <div class="optval"><b>${num(c.value, U.key)}</b> ${pct(r.base, c.value)} <small class="note">${t('against no supports')}</small>${has ? ` ${pct(cur, c.value)} <small class="note">${t('against the ones it has')}</small>` : ''}
+          <div class="optval">${nums(c)} ${pct(r.base, c.value, inv)} <small class="note">${t('against no supports')}</small>${has ? ` ${pct(cur, c.value, inv)} <small class="note">${t('against the ones it has')}</small>` : ''}
             <button${i ? '' : ' class="optgo"'} data-do="useSup" data-i="${i}">${t('Apply')}</button></div></div>`).join('')}
-        ${r.singles.length ? `<div class="optlist"><span class="note">${t('Each one by itself')}:</span> ${r.singles.slice(0, 12).map(x => `<span title="${esc(supportText(GEM[x.name]) || '')}">${gemName(x.name)} ${pct(r.base, x.value)}</span>`).join(' · ')}</div>` : ''}
+        ${r.singles.length ? `<div class="optlist"><span class="note">${t('Each one by itself')}:</span> ${r.singles.slice(0, 12).map(x => `<span title="${esc(supportText(GEM[x.name]) || '')}">${gemName(x.name)} ${pct(r.base, x.value, inv)}</span>`).join(' · ')}</div>` : ''}
         <p class="note">${t('{0} supports fit this skill; {1} of them have no data the planner can calculate yet and were left out.', r.compatible, r.unknown)}
           ${r.cap ? t('Support capacity left for this skill: {0} red, {1} green, {2} blue.', r.cap.str, r.cap.dex, r.cap.int) : ''}</p></div>`;
     } else if (msg.sup) res = `<p class="optmsg">${esc(msg.sup)}</p>`;
     return `<section><h3>${t('Support gems')}</h3>
       <p class="note">${t('Tries every support the skill can take, alone and then the best ones together (their multipliers stack), keeping the game\'s rules: skill types, one support of each family, and the support capacity your attributes give.')}
-        ${OBJECTIVES[S.key].skill && S.key !== 'mix' ? '' : t('Supports only change the skill, so here they are rated by its damage per second.')}</p>
+        ${goalsNow(b, sum).some(x => OBJECTIVES[x.key].skill && x.key !== 'mix') ? '' : t('Supports only change the skill, so here they are rated by its damage per second.')}</p>
       <div class="optrow"><label>${t('Sockets')} <select data-n="sockets">${Array.from({ length: SK.max_support_sockets || 5 }, (_, i) => opt(i + 1, i + 1, i + 1 === n)).join('')}</select></label>
         ${chk('cap', S.cap, t('Within the support capacity'), t('Each support needs capacity of its colour: 5 of the attribute give 1, and the supports of your other skills use it too.'))}
         ${chk('lineage', S.lineage, t('Lineage supports'), t('Rare supports that drop from specific bosses.'))}
@@ -235,8 +288,10 @@ export function initOpt(el, ctx) {
   // a price as the game shows it: the amount and the currency's art (its name when the art is missing)
   const priceHtml = p => { const m = MONEY.currency[p.currency];
     return `<b>${esc(fmt(p.amount, p.amount % 1 ? 2 : 0))}</b> ${m ? `<img src="${img(m.img)}" alt="" title="${esc(tn(m))}"> ${esc(tn(m))}` : esc(p.currency)}`; };
-  const gk = () => OBJECTIVES[S.gear] ? S.gear : S.key;   // what the gear search raises (Stat to improve; none picked: the objective)
-  const gearKey = (b, sel) => [ctx.id(), sel.slot, sel.cls, gk(), skills(b).indexOf(gemOf(b))].join('|');
+  // what the gear search raises (Stat to improve; none picked: the first objective), and the skill it rates (that objective's)
+  const gk = () => { if (OBJECTIVES[S.gear]) return S.gear; const b = ctx.build(); return goalsNow(b, ctx.sumOf(b))[0]?.key || 'dps'; };
+  const gearGem = b => withSub(pickOf(b), goalsNow(b, ctx.sumOf(b)).find(x => x.key === gk())?.sub);
+  const gearKey = (b, sel) => [ctx.id(), sel.slot, sel.cls, gk(), skills(b).indexOf(pickOf(b)), gearGem(b)?.sub || ''].join('|');
   function wantsFor(b, g, sel) {   // what a top roll of each modifier the slot can have adds, best first (kept while nothing changes)
     const key = ctx.rev() + '|' + gearKey(b, sel);
     if (wantMemo.key !== key) { wantMemo.key = key; wantMemo.list = wanted({ cls: sel.cls, slot: sel.slot, items: b.items || {}, value: valueOf(b, g, gk()) }); }
@@ -249,7 +304,7 @@ export function initOpt(el, ctx) {
       .then(() => { if (net !== me || el.hidden) return; render(); });
   }
   async function runGear() {
-    const b = ctx.build(), g = gemOf(b), sel = gearSel(b), id = gearKey(b, sel), league = leagueNow(), price = priceNow(), req = reqFor(b, sel.slot, useNow()), state = STATUS[S.state] ? S.state : 'securable';
+    const b = ctx.build(), g = gearGem(b), sel = gearSel(b), id = gearKey(b, sel), league = leagueNow(), price = priceNow(), req = reqFor(b, sel.slot, useNow()), state = STATUS[S.state] ? S.state : 'securable';
     const me = busy = { text: t('Searching the trade site ({0} of {1})…', 1, '…') };
     render();
     try {
@@ -264,7 +319,7 @@ export function initOpt(el, ctx) {
   const likeOf = slot => S.like[slot] ||= [];
   const wornLines = it => priceLines(it).filter(l => l.varies && l.text).map(({ hash, en, text, value }) => ({ hash, en, text, value: Math.round(value * 100) / 100 }));
   async function runLike() {
-    const b = ctx.build(), g = gemOf(b), sel = gearSel(b), id = gearKey(b, sel) + '|like', league = leagueNow(), price = priceNow(), req = reqFor(b, sel.slot, useNow()), state = STATUS[S.state] ? S.state : 'securable';
+    const b = ctx.build(), g = gearGem(b), sel = gearSel(b), id = gearKey(b, sel) + '|like', league = leagueNow(), price = priceNow(), req = reqFor(b, sel.slot, useNow()), state = STATUS[S.state] ? S.state : 'securable';
     const worn = b.items?.[sel.slot], same = worn?.unique && classOf(worn) === sel.cls && likeOf(sel.slot).every(l => [...wornLines(worn), ...uniqueLines(worn.unique)].some(w => w.hash === l.hash && w.en === l.en));   // the worn unique's lines (its Vaal ones too): that unique
     const me = busy = { text: t('Searching the trade site ({0} of {1})…', 1, 1) };
     render();
@@ -292,7 +347,7 @@ export function initOpt(el, ctx) {
         <div class="gmods">${modsOf(l).map(m => `<div class="mod${off.has(m) ? ' off' : ''}">${esc(m)}</div>`).join('')}${l.extra.map(m => `<div class="mod off">${esc(m)}</div>`).join('')}</div>
         ${impactList(diff(base, ctx.snap({ ...b, items: { ...items, [sel.slot]: l.item } })))}
         <div class="gfoot"><div class="gval">${fl ? `${esc(t(flaskLabel(fl)))}: <b>${fmt(fl.amount)}</b> ${pct(fw?.amount, fl.amount)}`
-          : own ? '' : `${esc(t(OBJECTIVES[key].label))}: ${key === 'mix' ? '' : `<b>${num(v, key)}</b> `}${pct(cur, v)}`}</div>
+          : own ? '' : `${esc(t(OBJECTIVES[key].label))}: ${key === 'mix' ? '' : `<b>${num(v, key)}</b> `}${pct(cur, v, OBJECTIVES[key].inv)}`}</div>
           <div class="gprice">${l.price ? priceHtml(l.price) : t('no price')}</div>
           ${l.seller ? `<div class="note">${t('Seller')}: ${esc(l.seller)}</div>` : ''}${unmet(l, lvl, s).map(x => `<div class="ddn">${esc(x)}</div>`).join('')}
           <div class="gbtns"><button data-do="equip" data-i="${i}">${t('Equip')}</button><a class="gsite" href="${esc(onSite(l))}" target="_blank" rel="noopener">${t('Trade')}</a></div></div></div>`;
@@ -355,14 +410,18 @@ export function initOpt(el, ctx) {
     if (T?.rev !== ctx.rev()) T = null;
     if (U?.rev !== ctx.rev()) U = null;
     netStart();
-    const g = gemOf(b), sum = ctx.sumOf(b), why = whyNot(S.key, b, sum, g), list = skills(b), top = el.scrollTop;
+    const g = pickOf(b), sum = ctx.sumOf(b), list = skills(b), top = el.scrollTop, groups = goalList(b, sum), gs = goalsNow(b, sum), on = new Set(gs.map(x => x.id));
+    // why the searches cannot run: no objective (none the skill has), or one of several at 0
+    const zero = zeroOf(gs, b, sum, g), why = !gs.length ? t(whyNot('dps', b, sum, g) || 'Pick at least one objective') : zero ? zeroText(zero) : null;
+    const keys = new Set(gs.map(x => x.key));
     el.innerHTML = `<div class="opt"><section class="opthead"><div class="optrow">
-        <label>${t('Objective')} <select data-s="key">${Object.entries(OBJECTIVES).map(([k, o]) => opt(k, t(o.label), k === S.key)).join('')}</select></label>
+        <div class="optgoalw">${t('Objectives')} <details class="optgoals"${S.goalsOpen ? ' open' : ''}><summary>${gs.length ? gs.map(x => esc(x.text)).join(' + ') : t('Pick at least one objective')}</summary>
+          <div class="optgoall">${groups.map(G => `<div><h4>${esc(G.name)}</h4>${G.items.map(x => `<label class="chk"${x.tip ? ` title="${esc(x.tip)}"` : ''}><input type="checkbox" data-goal="${esc(x.id)}"${on.has(x.id) ? ' checked' : ''}> ${esc(x.label)}</label>`).join('')}</div>`).join('')}</div></details></div>
         <label>${t('Skill')} ${list.length ? `<select data-gem>${list.map((x, i) => { const M = usedBy(b, b.gems.indexOf(x)); return opt(i, M ? t('{0} (in {1})', tn(GEM[x.name]), tn(GEM[M.name]) || M.name) : tn(GEM[x.name]), x === (g?.of || g)); }).join('')}</select>` : `<span class="note">${t('Add a skill to the build first')}</span>`}</label>
-        ${subPick(b, g, sum)}
-        <div class="optnow">${why ? (list.length ? `<span class="note">${esc(t(why))}</span>` : '') : `${t('Now')}: <b>${show(S.key, b, g, sum)}</b>`}</div></div>
-      ${NOTES[S.key] ? `<p class="note">${t(NOTES[S.key])}</p>` : ''}</section>
-      ${treeCard(b, g, why)}${supCard(b, g, sum)}${gearCard(b, g)}</div>`;
+        <div class="optnow">${why ? (list.length || gs.length ? `<span class="note">${esc(why)}</span>` : '') : `${t('Now')}: ${gs.map(x => `${gs.length > 1 ? esc(x.text) + ': ' : ''}<b>${show(x.key, b, withSub(g, x.sub), sum)}</b>`).join(' · ')}`}</div></div>
+      ${Object.keys(NOTES).filter(k => keys.has(k)).map(k => `<p class="note">${t(NOTES[k])}</p>`).join('')}
+      ${gs.length > 1 ? `<p class="note">${t('Several objectives: each counts as its change against the build it starts from, all weighted the same (the geometric mean of the changes), so +10% of one is worth as much as +10% of another.')}</p>` : ''}</section>
+      ${treeCard(b, g, why)}${supCard(b, g, sum)}${gearCard(b, gearGem(b))}</div>`;
     el.scrollTop = top;
   }
   el.oninput = e => {   // the search over the list of modifiers: only those with its words
@@ -370,17 +429,17 @@ export function initOpt(el, ctx) {
     const q = x.value.trim().toLowerCase().split(/\s+/).filter(Boolean);
     for (const o of el.querySelectorAll('.likeopts button')) o.hidden = !q.every(w => o.textContent.toLowerCase().includes(w));
   };
-  el.addEventListener('toggle', e => { if (e.target.classList?.contains('optjx')) { S.jxOpen = e.target.open; keep(); } }, true);   // the special jewels' list stays as left
+  el.addEventListener('toggle', e => { if (e.target.classList?.contains('optjx')) { S.jxOpen = e.target.open; keep(); } if (e.target.classList?.contains('optgoals')) { S.goalsOpen = e.target.open; keep(); } }, true);   // the special jewels' list stays as left
   el.onchange = e => {
     const x = e.target, d = x.dataset;
     let other = false;   // the tree search in progress is for something else now
     msg = {};
-    if (d.s) { S[d.s] = x.value; if (d.s === 'mode') delete typed.points; if (d.s === 'key' || d.s === 'mode' || d.s === 'pref') { T = null; other = true; } if (d.s === 'key') { U = null; delete S.gear; } }
+    if (d.s) { S[d.s] = x.value; if (d.s === 'mode') delete typed.points; if (d.s === 'mode' || d.s === 'pref') { T = null; other = true; } }
+    else if (d.goal) { S.goals = x.checked ? [...S.goals.filter(id => id !== d.goal), d.goal] : S.goals.filter(id => id !== d.goal); S.goalsOpen = true; T = U = null; other = true; delete S.gear; }
     else if (d.n) { if (x.value === '') delete typed[d.n]; else typed[d.n] = +x.value; if (d.n === 'lvl' && x.value === '') typed.lvl = 0; if (d.n === 'sockets') U = null; if (d.n === 'points') { T = null; other = true; } }
     else if (d.c) { S[d.c] = x.checked; U = null; }
     else if (d.jx) { S.jx = { ...S.jx, [d.jx]: !x.checked }; S.jxOpen = true; T = null; other = true; }
     else if ('gem' in d) { S.gem[ctx.id()] = +x.value; delete typed.sockets; T = U = null; other = true; }
-    else if ('sub' in d) { const g = pickOf(ctx.build()); S.sub = { ...S.sub, [subKey(g)]: x.value }; T = U = null; other = true; }
     else if ('cls' in d) S.cls[gearSel(ctx.build()).slot] = x.value;
     else if (d.like != null) { const l = likeOf(gearSel(ctx.build()).slot)[+d.like]; if (l) l.value = +x.value || 0; }
     else return;

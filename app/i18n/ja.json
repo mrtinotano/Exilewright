@@ -1035,5 +1035,16 @@
  "Estimated main hand Chance to Hit at {0}m": "{0}mでの推定メインハンドヒット率",
  "Pause": "一時停止",
  "Resume Game": "ゲームを続ける",
- "Game Paused": "ゲーム中断中"
+ "Game Paused": "ゲーム中断中",
+ "Skill duration": "スキルの持続時間",
+ "Skill radius": "スキルの半径",
+ "Skill cooldown": "スキルのクールダウン時間",
+ "This skill has no duration": "このスキルには持続時間がありません",
+ "This skill has no radius in the game data": "このスキルにはゲームデータ上の半径がありません",
+ "This skill has no cooldown": "このスキルにはクールダウンがありません",
+ "Objectives": "目標",
+ "Pick at least one objective": "目標を1つ以上選んでください",
+ "{0} is 0 now: it cannot be weighed against the other objectives. Optimise it by itself.": "{0}は現在0です: 他の目標と比較できません。単独で最適化してください。",
+ "All together": "すべて合わせて",
+ "Several objectives: each counts as its change against the build it starts from, all weighted the same (the geometric mean of the changes), so +10% of one is worth as much as +10% of another.": "複数の目標: それぞれ開始時のビルドに対する変化として数え、すべて同じ重み (変化の幾何平均) なので、ある目標の+10%は別の目標の+10%と同じ価値です。"
 }

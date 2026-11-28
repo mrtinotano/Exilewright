@@ -1035,5 +1035,16 @@
  "Estimated main hand Chance to Hit at {0}m": "Ожидаемый шанс нанесения удара оружием в правой руке на расстоянии {0} м",
  "Pause": "Пауза",
  "Resume Game": "Вернуться в игру",
- "Game Paused": "Игра приостановлена"
+ "Game Paused": "Игра приостановлена",
+ "Skill duration": "Длительность умения",
+ "Skill radius": "Радиус умения",
+ "Skill cooldown": "Время перезарядки умения",
+ "This skill has no duration": "У этого умения нет длительности",
+ "This skill has no radius in the game data": "У этого умения нет радиуса в данных игры",
+ "This skill has no cooldown": "У этого умения нет перезарядки",
+ "Objectives": "Цели",
+ "Pick at least one objective": "Выберите хотя бы одну цель",
+ "{0} is 0 now: it cannot be weighed against the other objectives. Optimise it by itself.": "{0} сейчас равно 0: его нельзя сопоставить с другими целями. Оптимизируйте его отдельно.",
+ "All together": "Все вместе",
+ "Several objectives: each counts as its change against the build it starts from, all weighted the same (the geometric mean of the changes), so +10% of one is worth as much as +10% of another.": "Несколько целей: каждая считается своим изменением относительно исходного билда, все с одинаковым весом (среднее геометрическое изменений), так что +10% одной стоит столько же, сколько +10% другой."
 }

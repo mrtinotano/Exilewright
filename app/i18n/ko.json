@@ -1035,5 +1035,16 @@
  "Estimated main hand Chance to Hit at {0}m": "{0}미터에서 예상 주 무기 명중 확률",
  "Pause": "일시 정지",
  "Resume Game": "게임 재개",
- "Game Paused": "게임 일시 정지 중"
+ "Game Paused": "게임 일시 정지 중",
+ "Skill duration": "스킬 지속시간",
+ "Skill radius": "스킬 반경",
+ "Skill cooldown": "스킬 재사용 대기시간",
+ "This skill has no duration": "이 스킬은 지속시간이 없습니다",
+ "This skill has no radius in the game data": "이 스킬은 게임 데이터에 반경이 없습니다",
+ "This skill has no cooldown": "이 스킬은 재사용 대기시간이 없습니다",
+ "Objectives": "목표",
+ "Pick at least one objective": "목표를 하나 이상 선택하세요",
+ "{0} is 0 now: it cannot be weighed against the other objectives. Optimise it by itself.": "{0}이(가) 지금 0입니다: 다른 목표와 비교할 수 없습니다. 따로 최적화하세요.",
+ "All together": "모두 합쳐서",
+ "Several objectives: each counts as its change against the build it starts from, all weighted the same (the geometric mean of the changes), so +10% of one is worth as much as +10% of another.": "여러 목표: 각각 시작 빌드 대비 변화로 계산하고 모두 같은 가중치(변화의 기하 평균)이므로, 한 목표의 +10%는 다른 목표의 +10%와 같은 가치입니다."
 }

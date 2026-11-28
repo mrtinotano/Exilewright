@@ -42,7 +42,7 @@ export function initLoot(el, ctx) {
   const gearOf = b => S.vs === 'build' ? b.items || {} : S.on;
   const slotName = slot => slot.startsWith('jewel:') ? `${t('Jewel')} (${ctx.sockets().find(j => 'jewel:' + j.id === slot)?.label || '?'})` : t(SLOTS[slot]);
   const nameOf = it => { const v = itemView(it); return it.name || (v ? v.name || v.base : it.base); };   // it.name: the one the game gave a worn item
-  const numOf = (v, key) => { const o = OBJECTIVES[key] || { skill: true }; return v == null ? '—' : fmt(v, o.dec ?? (o.skill && Math.abs(v) < 100 ? 1 : 0)) + (o.unit || ''); };
+  const numOf = (v, key) => { const o = OBJECTIVES[key] || { skill: true }; return v == null ? '—' : fmt(o.inv ? 1 / v : v, o.dec ?? (o.skill && Math.abs(v) < 100 ? 1 : 0)) + (o.unit || ''); };
   const share = (a, z) => !(a > 0) || z == null ? '' : (z >= a ? '+' : '') + fmt((z / a - 1) * 100, 1) + '%';
 
   // ---------- the verdict

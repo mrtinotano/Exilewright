@@ -1035,5 +1035,16 @@
  "Estimated main hand Chance to Hit at {0}m": "โอกาสปะทะ ของมือหลัก โดยประมาณ ในระยะ {0} ม.",
  "Pause": "หยุดชั่วคราว",
  "Resume Game": "เล่นเกมต่อ",
- "Game Paused": "หยุดเกมชั่วคราว"
+ "Game Paused": "หยุดเกมชั่วคราว",
+ "Skill duration": "ระยะเวลาของสกิล",
+ "Skill radius": "รัศมีของสกิล",
+ "Skill cooldown": "เวลาคูลดาวน์ของสกิล",
+ "This skill has no duration": "สกิลนี้ไม่มีระยะเวลา",
+ "This skill has no radius in the game data": "สกิลนี้ไม่มีรัศมีในข้อมูลเกม",
+ "This skill has no cooldown": "สกิลนี้ไม่มีคูลดาวน์",
+ "Objectives": "เป้าหมาย",
+ "Pick at least one objective": "เลือกเป้าหมายอย่างน้อยหนึ่งข้อ",
+ "{0} is 0 now: it cannot be weighed against the other objectives. Optimise it by itself.": "{0} เป็น 0 ในตอนนี้: ไม่สามารถชั่งกับเป้าหมายอื่นได้ ให้ปรับให้ดีที่สุดแยกต่างหาก",
+ "All together": "ทั้งหมดรวมกัน",
+ "Several objectives: each counts as its change against the build it starts from, all weighted the same (the geometric mean of the changes), so +10% of one is worth as much as +10% of another.": "หลายเป้าหมาย: แต่ละข้อนับเป็นการเปลี่ยนแปลงเทียบกับบิลด์ที่เริ่มต้น ทุกข้อมีน้ำหนักเท่ากัน (ค่าเฉลี่ยเรขาคณิตของการเปลี่ยนแปลง) ดังนั้น +10% ของข้อหนึ่งมีค่าเท่ากับ +10% ของอีกข้อ"
 }

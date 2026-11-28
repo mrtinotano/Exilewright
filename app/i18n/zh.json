@@ -1035,5 +1035,16 @@
  "Estimated main hand Chance to Hit at {0}m": "在{0}公尺距離時的主手命中機率估算值",
  "Pause": "暫停",
  "Resume Game": "繼續遊戲",
- "Game Paused": "遊戲已暫停"
+ "Game Paused": "遊戲已暫停",
+ "Skill duration": "技能持續時間",
+ "Skill radius": "技能半徑",
+ "Skill cooldown": "技能冷卻時間",
+ "This skill has no duration": "此技能沒有持續時間",
+ "This skill has no radius in the game data": "此技能在遊戲資料中沒有半徑",
+ "This skill has no cooldown": "此技能沒有冷卻時間",
+ "Objectives": "目標",
+ "Pick at least one objective": "請至少選擇一個目標",
+ "{0} is 0 now: it cannot be weighed against the other objectives. Optimise it by itself.": "{0} 目前為 0：無法與其他目標權衡。請單獨最佳化它。",
+ "All together": "全部合計",
+ "Several objectives: each counts as its change against the build it starts from, all weighted the same (the geometric mean of the changes), so +10% of one is worth as much as +10% of another.": "多個目標：每個以相對起始配置的變化計算，權重全部相同（變化的幾何平均），所以一個目標的 +10% 與另一個的 +10% 價值相同。"
 }

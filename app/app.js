@@ -8,7 +8,7 @@ import { PLACED, enemy, search as findEnemies, enemyStats, attacksOf, attackOf, 
 import { SLOTS, initItems, slotOpen, gearStats, wornItems, statsOf, radiusOf, itemView, setNames, flaskOf, charmOf, swapSet, pieceDef, isQuiver, isFocus, baseOf, known, parseWaystone, formsOf, radiusNamed, socketStats, SOCKETABLES, CHAKRA } from './items.js';
 import { initSkills } from './skills.js';
 import { initOpt } from './optview.js';
-import { toughness } from './optimize.js';
+import { toughness, useGeo } from './optimize.js';
 import { initLoot } from './loot.js';
 import { initSettings, watchUpdates, stored, put, ask } from './settings.js';
 import { initFilter } from './filter.js';
@@ -282,12 +282,13 @@ const whyOf = what => sourcesOf(B()).map(([label, st]) => [label, shownLines(Obj
 document.addEventListener('mouseover', e => { const x = e.target.closest?.('[data-why]'); if (!x || x.dataset.whyAt) return;
   const W = WHY[x.dataset.why] && whyOf(x.dataset.why); x.dataset.whyAt = 1; if (W) x.title = (x.title ? x.title + '\n\n' : '') + t('Where it comes from') + ':\n' + W; });
 // Scene geometry in metres (game units / 10). Everything comes from skills.json + the tree, except values the game data lacks.
-function geo(g) {
-  const d = SK.skills[g.name] || {}, gm = GEM[g.name], tags = [...gm?.tags || d.tags || [], ...g.name === 'Parry' ? ['parry'] : [], ...gm?.types?.includes('Offering') ? ['offering'] : []], T = { ...treeSum() };   // Parry's hit area (parry_area_of_effect_+%)
+// sum, b: another build's (the Optimizer's tries), else this one's
+function geo(g, sum0 = treeSum(), b0 = B()) {
+  const d = SK.skills[g.name] || {}, gm = GEM[g.name], tags = [...gm?.tags || d.tags || [], ...g.name === 'Parry' ? ['parry'] : [], ...gm?.types?.includes('Offering') ? ['offering'] : []], T = { ...sum0 };   // Parry's hit area (parry_area_of_effect_+%)
   for (const [k, n] of Object.entries(g.add || {})) T[k] = (T[k] || 0) + n;   // a buff the scene has on (g.add)
   const LR = T['light_radius_additive_modifiers_apply_to_area_%_value'];   // Cornathaum: increased Light Radius as area of effect at its share
   if (LR) T['base_skill_area_of_effect_+%'] = (T['base_skill_area_of_effect_+%'] || 0) + (T['light_radius_+%'] || 0) * LR / 100;
-  const FX = T['unarmed_attack_area_of_effect_+1%_per_X_intelligence'], b0 = B();   // Facebreaker: unarmed attacks' area per X Intelligence
+  const FX = T['unarmed_attack_area_of_effect_+1%_per_X_intelligence'];   // Facebreaker: unarmed attacks' area per X Intelligence
   if (FX && !b0.items?.weapon && tags.includes('attack')) T['attack_area_of_effect_+%'] = (T['attack_area_of_effect_+%'] || 0) + Math.floor((character(b0, T).attrs?.int || 0) / FX);
   const { sum, finals } = withSupports(g, T), gs = gemStats(g, sum), own = [...Object.entries(finals), ...Object.entries(gs)];  // supports' area / speed count; the gem's own (its quality's too)
   // the supports' more / less area (Concentrated Area 50% less, Echoing Cry, Spell Cascade...; not Branching Fissures', only its branches')
@@ -1593,6 +1594,7 @@ const renderItems = initItems($('items'), B, () => { keepSplit(); save(); render
   items => snap({ ...B(), items }), treeSum,
   { can: slot => SEARCH_SLOTS.includes(slot) || slot.startsWith('jewel:'), map: drawSocket, show: id => showOnTree([id]), money: () => renderOpt.money(), tough: items => { const b = { ...B(), items }; return toughness(character(b, sumOf(b))); }, find: (...a) => renderOpt.better(...a), price: p => renderOpt.price(p), site: siteQuery, item: (league, l, state) => siteQuery(league, listingQuery(l, state)) });
 const renderSkills = initSkills($('skills'), $('skillPanel'), B, () => { save(); renderSide(); }, treeSum, addGem, geo, () => builds[vsId] && vsId !== cur && { b: builds[vsId], sum: sumOf(builds[vsId]) });
+useGeo(geo);
 const renderOpt = initOpt($('opt'), { build: B, id: () => cur, rev: () => rev, sumOf, snap, tree, N, rootOf: b => classRoot(b.asc), splitRoots, jewels: optJewels, total: TOTAL.tree, sockets: b => [...sockOn(b)].filter(isSock), setNodes, showOnTree,
   change: fn => { fn(B()); save(); renderSide(); drawTree(); } });
 const lootEl = document.createElement('section');   // the equipment comparison: a section of Settings

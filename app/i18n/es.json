@@ -1035,5 +1035,16 @@
  "Estimated main hand Chance to Hit at {0}m": "Probabilidad estimada de la mano principal de impactar a {0} m",
  "Pause": "Pausar",
  "Resume Game": "Reanudar juego",
- "Game Paused": "Juego pausado"
+ "Game Paused": "Juego pausado",
+ "Skill duration": "Duración de la habilidad",
+ "Skill radius": "Radio de la habilidad",
+ "Skill cooldown": "Tiempo de recarga de la habilidad",
+ "This skill has no duration": "Esta habilidad no tiene duración",
+ "This skill has no radius in the game data": "Esta habilidad no tiene radio en los datos del juego",
+ "This skill has no cooldown": "Esta habilidad no tiene tiempo de recarga",
+ "Objectives": "Objetivos",
+ "Pick at least one objective": "Elige al menos un objetivo",
+ "{0} is 0 now: it cannot be weighed against the other objectives. Optimise it by itself.": "{0} es 0 ahora: no se puede sopesar con los otros objetivos. Optimízalo por sí solo.",
+ "All together": "Todos juntos",
+ "Several objectives: each counts as its change against the build it starts from, all weighted the same (the geometric mean of the changes), so +10% of one is worth as much as +10% of another.": "Varios objetivos: cada uno cuenta como su cambio respecto a la build de la que parte, todos con el mismo peso (la media geométrica de los cambios), así que +10% de uno vale lo mismo que +10% de otro."
 }
