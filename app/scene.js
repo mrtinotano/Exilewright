@@ -3306,6 +3306,30 @@ export function initScene(el, api) {
     const H = { ...S.dmg.hits }; if (H.physical) { const c = H.cold || [0, 0]; H.cold = [c[0] + H.physical[0], c[1] + H.physical[1]]; delete H.physical; }
     return { ...X, dmg: { ...X.dmg, hits: scale(H, X.dmg.stats._base_multiplier / (S.dmg.stats?._base_multiplier || 10000)) }, els: ['cold'], el: 'cold', ail: ailOf(['cold']) };
   }
+  // Escape Shot's look (ranger_frostescape; its tutorial video): you leap off a frosty blast at your feet (backBlast: a
+  // half-sphere for 0.5 s, 0.8 / 0.92 / 1); its arrow a glowing icy spear (projSpearGlow 0.75 / 0.88 / 1) trailing snow;
+  // where it lands (frostEscape_AOE) a flash (coreFlash 1.65 / 2.38 / 3.59, 0.34 s), a bright core (coreOomph 12 / 16 / 20,
+  // 0.9 s) and light spikes (flashSpikes 1.2 / 1.48 / 2, 0.33 s), a ring (instantAoERing 0 / 0.5 / 1, 0.4 s), a wave
+  // (impactWave 0.5 / 0.73 / 1, 0.55 s), a burst of snow (snowBurst: up to 2048 flakes for up to 6.25 s, 0.88 / 0.93 / 1
+  // and 0.6 / 0.76 / 1), smoke (smokeRing: 42 for 4 s, 0.32 / 0.34 / 0.4), a snowy patch on the ground (snowDecal 13 s,
+  // 0.9 / 0.96 / 1) and ice spikes standing for 6 s (iceSpikes: 128, Ice Nova's spike, 0.82 / 0.97 / 1). note: the flakes
+  // (250) and spikes (40) drawn are fewer, their sizes the scene's
+  const ESC = { blast: 0xcceaff, arrow: 0xbfe0ff, flash: 0x75a9ff, core: 0x99ccff, spikes: 0x99bdff, ring: 0x0080ff, wave: 0x80b9ff, snow: 0xdfecff, snow2: 0x99c1ff, smoke: 0x51576a, patch: 0xe6f5ff, ice: 0xd2e6ff };
+  function escBlast(p) {
+    fx.ball({ x: p.x, y: 0, z: p.z }, 1, ESC.blast, .5, 1.6);
+    fx.emit(24, { p: { x: p.x, y: .2, z: p.z }, r: .4, v: 2.5, up: .6, life: .8, size: .06, c: ESC.snow, c2: ESC.snow2, k: 2, drag: 2 });
+  }
+  function escBurst(c, R) {
+    const at = { x: c.x, y: .4, z: c.z };
+    fx.glow(at, 2.2, ESC.flash, .34, 3); fx.ball(at, R * .45, ESC.core, .9, 2.2); fx.flash(c, ESC.core, 40, .4, 8);
+    for (let i = 0; i < 8; i++) { const a = rnd(TAU), l = R * rnd(.6, 1.1); fx.streak(V(c.x, .3, c.z), V(c.x + Math.cos(a) * l, .3 + rnd(.4), c.z + Math.sin(a) * l), ESC.spikes, .33, .03, l * .6); }
+    fx.ring(c, .2, R, ESC.ring, .4, { k: 2.4 }); fx.ring(c, R * .3, R * 1.3, ESC.wave, .55, { a: .6 });
+    fx.emit(250, { p: at, r: R * .3, v: R * 2.2, up: 1, life: 3.5, size: .07, c: ESC.snow, c2: ESC.snow2, k: 2.2, drag: 2.2 });
+    fx.emit(14, { p: { x: c.x, y: .2, z: c.z }, r: R * .5, v: R * 1.2, up: .3, life: 4, size: .9, grow: 2.2, c: ESC.smoke, smoke: true, a: .4, drag: 1.5 });
+    const P = fx.decal(c, R, 'patch', ESC.patch, { a: .55, k: 1 }); later(12.5, () => P.remove());
+    fx.spikes(c, R * .9, { n: 40, h: .5, w: .06, c: ESC.ice, dark: true, glow: ESC.wave, dur: 6, inner: .1 });
+    shake = Math.max(shake, .25);
+  }
   function iceFrags(X, p, a0) {
     const st = X.dmg.stats, n = st.base_number_of_projectiles, cone = st.ballistic_ice_chunk_cone_angle / 10 * Math.PI / 180, once = new Set();
     for (let k = 0; k < n; k++) {
@@ -4108,8 +4132,8 @@ export function initScene(el, api) {
       // Chill and Freeze), its Ice Fragments scattering on from there (iceFrags)
       if (P.jump) {
         const o = { x: pp.x, z: pp.z }, l = (S.dmg?.stats?.projectile_distance_override || 20) / 10;
-        move = { from: o, to: { x: o.x - S.dx * l, z: o.z - S.dz * l }, k: 0, dur: .3, h: 1, S, seen: new Set() };
-        return later(.15, () => lob(fx.arrow(S.el), hand(), V(o.x, .1, o.z), .2, 1, () => { boom(o, R, S); if (S.icetip) iceFrags(S.icetip, o, Math.atan2(S.dx, S.dz)); }, { trail: S.el }));
+        move = { from: o, to: { x: o.x - S.dx * l, z: o.z - S.dz * l }, k: 0, dur: .3, h: 1, S, seen: new Set() }; escBlast(o);
+        return later(.15, () => lob(fx.arrow(ESC.arrow), hand(), V(o.x, .1, o.z), .2, 1, () => { escBurst(o, R); area(o, R, S); if (S.icetip) iceFrags(S.icetip, o, Math.atan2(S.dx, S.dz)); }, { trail: 'cold' }));
       }
       if (P.detonates && P.plant) return shot(() => pustules(S, c));
       if (P.detonates) {   // pods that burst after a moment (or at once when a detonator reaches them)
