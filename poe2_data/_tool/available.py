@@ -497,11 +497,14 @@ for g in sorted(gems, key=lambda g: g['source'] == 'gem_cutting'):   # skills go
             name = {'label': active_skills[x['ActiveSkill']]['DisplayedName'], **tr(active_skills_tr, x['ActiveSkill'], 'DisplayedName', 'label')}
         A = x['ActiveSkill'] if x is not e and x['ActiveSkill'] is not None and active_skills[x['ActiveSkill']]['Description'] else None   # a skill of its own: what it does (the gem's own is the gem's)
         return {**name, **({'description': active_skills[A]['Description'], **tr(active_skills_tr, A, 'Description', 'description', keep=True)} if A is not None else {}),
-                'types': types(active_skills[x['ActiveSkill']]['ActiveSkillTypes']) if x['ActiveSkill'] is not None else [], 'cast_time_ms': x['CastTime']}
+                'types': types(active_skills[x['ActiveSkill']]['ActiveSkillTypes']) if x['ActiveSkill'] is not None else [], 'cast_time_ms': x['CastTime'],
+                **({'csd': c.lower()} if x['ActiveSkill'] is not None and 'specific_skill' in (c := active_skills[x['ActiveSkill']]['StatDescription'] or '').lower() else {})}   # its own words (char_panel.json skill_own)
     # the skill whose damage the gem's numbers are when it is not the gem's own (Ancestral Cry's Volcanic Steps, Temper
     # Weapon's Combust): its tab, types and use time
     hit_set = next((i for i in sets if not idle(i)), None)
     hit = tab(hit_set) if hit_set is not None and (ge_of[hit_set] is not e or idle(e['StatSet'])) else None
+    if hit and (r := dict(zip(map(sid, ss_tab[hit_set]['ConstantStats']), ss_tab[hit_set]['ConstantStatsValues'])).get('active_skill_base_area_of_effect_radius')):
+        hit['radius'] = r   # its own (Volcanic Steps' 12), for the skill window's radius
     flags = sorted({k for x in allfx for i in [x['StatSet']] + x['AdditionalStatSets'] for k in map(sid, ss_tab[i]['ImplicitStats']) if PART_FLAG.search(k)})
     part, part_levels = {}, {}
     for i in more_sets:
@@ -569,6 +572,8 @@ for g in sorted(gems, key=lambda g: g['source'] == 'gem_cutting'):   # skills go
     # the skill's own stat texts (Berserk's Rage effect, Virtuous Barrier's Motes): ActiveSkills.StatDescription
     # (the gem's own skill's first, then those of the skills it sets off: Ancestral Cry's, then Volcanic Steps')
     own_act = [active_skills[e['ActiveSkill']]] if e['ActiveSkill'] is not None else []
+    if c := next((a['StatDescription'].lower() for a in own_act + acts if 'specific_skill' in (a['StatDescription'] or '').lower()), None):
+        skills[g['name']]['csd'] = c   # the .csd of the gem's own window (char_panel.json skill_own)
     csds = [a['StatDescription'] for a in own_act + acts + [active_skills[x['ActiveSkill']] for x in allfx if x['ActiveSkill'] is not None] if a['StatDescription']]
     csd = next((a['StatDescription'] for a in acts if a['StatDescription']), '')   # its radius rule (below): the skill whose numbers the gem's are
     own_csds = [c.lower() for c in csds if 'specific_skill_stat_descriptions' in c.lower()]
@@ -736,6 +741,45 @@ char_panel = {
               **{k: re.sub(r'<[^>]*>\{(.*)\}', r'\1', v) for k, v in {'name': plain(r['Text']), **tr(cp_langs, r['_index'], 'Text')}.items()}}   # "<size:22>{text}": a smaller font
              for r in load('CharacterPanelStats') if cp_tabs[r['CharacterPanelTabsKey']]['Id'] in CP_TABS and r['StatsKeys1'] and r['Text']],
 }
+# the skill window's sections (SkillOffence to SkillOnKill) and rows: the stats each shows (StatsKeys1), the ones it needs
+# (StatsKeys2: all of them) and the ones that hide it (StatsKeys3: any); its words are the row's own text with its mode,
+# else the stats' table_only row ("Label@{0}%") of skill_stat_descriptions.csd, or of the skill's own .csd ("[Slam] radius")
+SK_TABS = ('SkillOffence', 'SkillUsage', 'SkillProjectiles', 'SkillExtent', 'SkillCrit', 'SkillAccuracy', 'SkillAilments', 'SkillOnHit', 'SkillOnKill')
+CSD_LANG = {'English': 'en', **{l: c for c, l in LANGS.items()}}
+def table_only(d):   # {stats, en: rows, es: rows...}: the description's table_only rows, or None
+    out = {CSD_LANG[l]: [{**r, 'c': [x for x in r['c'] if x != 'table_only']} for r in rows if 'table_only' in r['c']] for l, rows in d['langs'].items() if l in CSD_LANG}
+    out = {c: rows for c, rows in out.items() if rows}
+    return out and {'stats': d['stats'], **out}
+tbl = {}   # stat -> the table_only description of it, skill_stat_descriptions.csd's first
+for f in ('skill_stat_descriptions.csd', 'stat_descriptions.csd', 'active_skill_gem_stat_descriptions.csd', 'gem_stat_descriptions.csd'):
+    ds = {}; parse_csd(os.path.join(sd, f), ds)
+    for d in ds.values():
+        if T := table_only(d):
+            for s in d['stats']: tbl.setdefault(s, T)
+# ponytail: the off hand's rows left out (the planner works out main hand hits); add them with off hand hits
+sk_ids = lambda L: [stats[i]['Id'] for i in ([L] if isinstance(L, int) else L or [])]
+sk_rows = [r for r in load('CharacterPanelStats') if cp_tabs[r['CharacterPanelTabsKey']]['Id'] in SK_TABS and r['StatsKeys1'] and not r['Id'].startswith('OH_')]
+char_panel['skill_sections'] = [{'id': t['Id'], 'name': plain(t['Text']), **tr(cp_tab_langs, t['_index'], 'Text')} for t in cp_tabs if t['Id'] in SK_TABS]
+def sk_row(r):
+    s = sk_ids(r['StatsKeys1'])
+    mode = cp_modes[r['CharacterPanelDescriptionModesKey']]['Id']   # FindActualDescription: the stat's own words, even with a text of its own
+    words = ({'desc': tbl[s[0]]} if s[0] in tbl and (mode == 'FindActualDescription' or not r['Text'])
+             else {k: re.sub(r'<[^>]*>\{(.*)\}', r'\1', v) for k, v in {'name': plain(r['Text']), **tr(cp_langs, r['_index'], 'Text')}.items()} if r['Text'] else {})
+    return {'section': cp_tabs[r['CharacterPanelTabsKey']]['Id'], 'id': r['Id'], 'stats': s, 'need': sk_ids(r['StatsKeys2']), 'not': sk_ids(r['StatsKeys3']),
+            'mode': cp_modes[r['CharacterPanelDescriptionModesKey']]['Id'], 'fn': [cp_fns[i]['Id'] for i in r['StatDescriptionFunctions']], **words}
+sk_all = list(map(sk_row, sk_rows))
+sk_first = {r['stats'][0] for r in sk_all}
+own_texts, own_rows = [], {}
+for csd in sorted(skill_csd):   # a skill's own words for a row, by its .csd ("[Slam] radius@{0}m": Ancestral Cry's Volcanic Steps)
+    if os.path.exists(p := os.path.join(ROOT, 'files', csd)):
+        own = {}; parse_csd(p, own)
+        for d in own.values():
+            if (T := table_only(d)) and (hit := sk_first & set(d['stats'])):
+                if T not in own_texts: own_texts.append(T)
+                for s in hit: own_rows.setdefault(csd, {})[s] = own_texts.index(T)
+char_panel['skill_own'], char_panel['skill_own_texts'] = own_rows, own_texts
+own_stats = {s for o in own_rows.values() for s in o}   # a row with words only in skills' own .csd files (AreaPrimary: "[Slam] radius")
+char_panel['skill_rows'] = [x for x in sk_all if 'name' in x or 'desc' in x or x['stats'][0] in own_stats]
 save('char_panel.json', char_panel)
 
 # --- equipment: bases (with tags inherited through the .it files), implicits and rollable affixes with spawn tags

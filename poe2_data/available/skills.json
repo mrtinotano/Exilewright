@@ -3867,10 +3867,12 @@
       "CreatesFissure",
       "ConsumesRage"
      ],
-     "cast_time_ms": 1400
+     "cast_time_ms": 1400,
+     "csd": "data/statdescriptions/specific_skill_stat_descriptions/molten_crash/statset_0.csd"
     }
    },
-   "meta_support": null
+   "meta_support": null,
+   "csd": "data/statdescriptions/specific_skill_stat_descriptions/molten_crash/statset_0.csd"
   },
   "Volatile Dead": {
    "quality": {
@@ -4127,7 +4129,8 @@
       "UsableWhileMoving",
       "TargetsDestructibleCorpses"
      ],
-     "cast_time_ms": 800
+     "cast_time_ms": 800,
+     "csd": "data/statdescriptions/specific_skill_stat_descriptions/volatile_dead/statset_0.csd"
     },
     "VolatileDeadIgniteAuraPlayer": {
      "constant": {
@@ -4321,10 +4324,12 @@
       "UsableWhileMoving",
       "TargetsDestructibleCorpses"
      ],
-     "cast_time_ms": 800
+     "cast_time_ms": 800,
+     "csd": "data/statdescriptions/specific_skill_stat_descriptions/volatile_dead/statset_0.csd"
     }
    },
-   "meta_support": null
+   "meta_support": null,
+   "csd": "data/statdescriptions/specific_skill_stat_descriptions/volatile_dead/statset_0.csd"
   },
   "Oisín's Oath": {
    "cast_time_ms": 0,
@@ -4675,7 +4680,8 @@
    "flags": [
     "base_lightning_damage_can_electrocute"
    ],
-   "meta_support": null
+   "meta_support": null,
+   "csd": "data/statdescriptions/specific_skill_stat_descriptions/enervating_nova.csd"
   },
   "His Vile Intrusion": {
    "quality": {
@@ -4943,7 +4949,8 @@
    "duration_ms": 4000,
    "projectile_collision": null,
    "weapons": null,
-   "meta_support": null
+   "meta_support": null,
+   "csd": "data/statdescriptions/specific_skill_stat_descriptions/vile_disruption.csd"
   },
   "Bloodlust": {
    "cast_time_ms": 0,
@@ -5185,7 +5192,8 @@
    "duration_ms": null,
    "projectile_collision": null,
    "weapons": null,
-   "meta_support": null
+   "meta_support": null,
+   "csd": "data/statdescriptions/specific_skill_stat_descriptions/power_siphon.csd"
   },
   "Discipline": {
    "quality": {
@@ -5324,7 +5332,8 @@
    "duration_ms": null,
    "projectile_collision": null,
    "weapons": null,
-   "meta_support": null
+   "meta_support": null,
+   "csd": "data/statdescriptions/specific_skill_stat_descriptions/discipline.csd"
   },
   "Valako's Charge": {
    "quality": {
@@ -5747,10 +5756,12 @@
       "Triggered",
       "NoAttackOrCastTime"
      ],
-     "cast_time_ms": 0
+     "cast_time_ms": 0,
+     "csd": "data/statdescriptions/specific_skill_stat_descriptions/valakos_charge.csd"
     }
    },
-   "meta_support": null
+   "meta_support": null,
+   "csd": "data/statdescriptions/specific_skill_stat_descriptions/valakos_charge.csd"
   },
   "Vilenta's Propulsion": {
    "cast_time_ms": 0,
@@ -5906,7 +5917,8 @@
    "duration_ms": null,
    "projectile_collision": null,
    "weapons": null,
-   "meta_support": null
+   "meta_support": null,
+   "csd": "data/statdescriptions/specific_skill_stat_descriptions/purity_of_fire.csd"
   },
   "Purity of Ice": {
    "quality": {
@@ -6045,7 +6057,8 @@
    "duration_ms": null,
    "projectile_collision": null,
    "weapons": null,
-   "meta_support": null
+   "meta_support": null,
+   "csd": "data/statdescriptions/specific_skill_stat_descriptions/purity_of_ice.csd"
   },
   "Purity of Lightning": {
    "quality": {
@@ -6184,7 +6197,8 @@
    "duration_ms": null,
    "projectile_collision": null,
    "weapons": null,
-   "meta_support": null
+   "meta_support": null,
+   "csd": "data/statdescriptions/specific_skill_stat_descriptions/purity_of_lightning.csd"
   },
   "Impurity": {
    "quality": {
@@ -6323,7 +6337,8 @@
    "duration_ms": null,
    "projectile_collision": null,
    "weapons": null,
-   "meta_support": null
+   "meta_support": null,
+   "csd": "data/statdescriptions/specific_skill_stat_descriptions/impurity.csd"
   },
   "Bhatair's Vengeance": {
    "cast_time_ms": 0,
@@ -6534,7 +6549,8 @@
    "flags": [
     "cannot_inflict_bloodstone_lance"
    ],
-   "meta_support": null
+   "meta_support": null,
+   "csd": "data/statdescriptions/specific_skill_stat_descriptions/shattering_spite.csd"
   },
   "Righteous Descent": {
    "quality": {
@@ -6873,10 +6889,12 @@
       "Slam",
       "Travel"
      ],
-     "cast_time_ms": 1000
+     "cast_time_ms": 1000,
+     "csd": "data/statdescriptions/specific_skill_stat_descriptions/righteous_descent/statset_0.csd"
     }
    },
-   "meta_support": null
+   "meta_support": null,
+   "csd": "data/statdescriptions/specific_skill_stat_descriptions/righteous_descent/statset_0.csd"
   },
   "Skeletal Sniper": {
    "quality": {
@@ -7139,7 +7157,8 @@
    "duration_ms": null,
    "projectile_collision": null,
    "weapons": null,
-   "meta_support": null
+   "meta_support": null,
+   "csd": "data/statdescriptions/specific_skill_stat_descriptions/summon_mist_raven.csd"
   },
   "Spiraling Conspiracy": {
    "quality": {
@@ -7284,7 +7303,8 @@
    "part": {
     "command_skill_consumes_x_stacks_of_tangmazu_raven_to_use": 10
    },
-   "meta_support": null
+   "meta_support": null,
+   "csd": "data/statdescriptions/specific_skill_stat_descriptions/summon_spiraling_conspiracy.csd"
   },
   "Zarokh's Revolt": {
    "cast_time_ms": 0,
@@ -7570,7 +7590,8 @@
    "duration_ms": null,
    "projectile_collision": null,
    "weapons": null,
-   "meta_support": null
+   "meta_support": null,
+   "csd": "data/statdescriptions/specific_skill_stat_descriptions/sigil_of_power.csd"
   },
   "Rite of Restoration": {
    "quality": {
@@ -7839,7 +7860,8 @@
    "duration_ms": null,
    "projectile_collision": null,
    "weapons": null,
-   "meta_support": null
+   "meta_support": null,
+   "csd": "data/statdescriptions/specific_skill_stat_descriptions/sigil_of_life.csd"
   },
   "Reap": {
    "quality": {
@@ -8104,7 +8126,8 @@
    "flags": [
     "cannot_cancel_skill_before_contact_point"
    ],
-   "meta_support": null
+   "meta_support": null,
+   "csd": "data/statdescriptions/specific_skill_stat_descriptions/reap.csd"
   },
   "Atalui's Bloodletting": {
    "cast_time_ms": 0,
@@ -8399,7 +8422,9 @@
      "Limit",
      "Sustained"
     ],
-    "cast_time_ms": 650
+    "cast_time_ms": 650,
+    "csd": "data/statdescriptions/specific_skill_stat_descriptions/galvanic_field.csd",
+    "radius": 19
    },
    "tab": {
     "label": "Buff",
@@ -8426,9 +8451,11 @@
      "Limit",
      "Sustained"
     ],
-    "cast_time_ms": 650
+    "cast_time_ms": 650,
+    "csd": "data/statdescriptions/specific_skill_stat_descriptions/galvanic_field.csd"
    },
-   "meta_support": null
+   "meta_support": null,
+   "csd": "data/statdescriptions/specific_skill_stat_descriptions/galvanic_field.csd"
   },
   "Ruthless": {
    "cast_time_ms": 0,
@@ -8649,7 +8676,8 @@
    "duration_ms": 8000,
    "projectile_collision": null,
    "weapons": null,
-   "meta_support": null
+   "meta_support": null,
+   "csd": "data/statdescriptions/specific_skill_stat_descriptions/consecrate.csd"
   },
   "Crushing Fear": {
    "quality": {
@@ -9068,10 +9096,12 @@
       "GeneratesCharges",
       "Palm"
      ],
-     "cast_time_ms": 1000
+     "cast_time_ms": 1000,
+     "csd": "data/statdescriptions/specific_skill_stat_descriptions/crushing_fear/statset_0.csd"
     }
    },
-   "meta_support": null
+   "meta_support": null,
+   "csd": "data/statdescriptions/specific_skill_stat_descriptions/crushing_fear/statset_0.csd"
   },
   "Cackling Companions": {
    "quality": {
@@ -9436,7 +9466,8 @@
    "duration_ms": null,
    "projectile_collision": null,
    "weapons": null,
-   "meta_support": null
+   "meta_support": null,
+   "csd": "data/statdescriptions/specific_skill_stat_descriptions/lightning_bolt.csd"
   },
   "Shock Siphon": {
    "cast_time_ms": 0,
@@ -10303,7 +10334,8 @@
    "duration_ms": null,
    "projectile_collision": 2,
    "weapons": null,
-   "meta_support": null
+   "meta_support": null,
+   "csd": "data/statdescriptions/specific_skill_stat_descriptions/firebolt.csd"
   },
   "Phantasmal Arrow": {
    "quality": {
@@ -10764,10 +10796,12 @@
       "Fire",
       "Bow"
      ],
-     "cast_time_ms": 1000
+     "cast_time_ms": 1000,
+     "csd": "data/statdescriptions/specific_skill_stat_descriptions/phantasmal_arrow.csd"
     }
    },
-   "meta_support": null
+   "meta_support": null,
+   "csd": "data/statdescriptions/specific_skill_stat_descriptions/phantasmal_arrow.csd"
   },
   "Solar Orb": {
    "quality": {
@@ -11189,10 +11223,12 @@
       "Sustained",
       "Unleashable"
      ],
-     "cast_time_ms": 800
+     "cast_time_ms": 800,
+     "csd": "data/statdescriptions/specific_skill_stat_descriptions/solar_orb/statset_0.csd"
     }
    },
-   "meta_support": null
+   "meta_support": null,
+   "csd": "data/statdescriptions/specific_skill_stat_descriptions/solar_orb/statset_0.csd"
   },
   "Raise Shield": {
    "cast_time_ms": 1000,
@@ -11231,7 +11267,8 @@
     "always_light_stun",
     "global_always_hit"
    ],
-   "meta_support": null
+   "meta_support": null,
+   "csd": "data/statdescriptions/specific_skill_stat_descriptions/shield_block.csd"
   },
   "Sanguine Revelry": {
    "quality": {
@@ -11413,7 +11450,8 @@
    "duration_ms": null,
    "projectile_collision": null,
    "weapons": null,
-   "meta_support": null
+   "meta_support": null,
+   "csd": "data/statdescriptions/specific_skill_stat_descriptions/sanguine_revelry.csd"
   },
   "Freezing Shards": {
    "quality": {
@@ -11900,10 +11938,12 @@
       "Triggered",
       "InbuiltTrigger"
      ],
-     "cast_time_ms": 800
+     "cast_time_ms": 800,
+     "csd": "data/statdescriptions/specific_skill_stat_descriptions/corpse_cloud/statset_0.csd"
     }
    },
-   "meta_support": null
+   "meta_support": null,
+   "csd": "data/statdescriptions/specific_skill_stat_descriptions/corpse_cloud/statset_0.csd"
   },
   "Ahn's Citadel": {
    "cast_time_ms": 0,
@@ -12383,7 +12423,8 @@
    "duration_ms": null,
    "projectile_collision": null,
    "weapons": null,
-   "meta_support": null
+   "meta_support": null,
+   "csd": "data/statdescriptions/specific_skill_stat_descriptions/mana_drain.csd"
   },
   "Bone Blast": {
    "quality": {
@@ -12609,7 +12650,8 @@
    "duration_ms": 1000,
    "projectile_collision": null,
    "weapons": null,
-   "meta_support": null
+   "meta_support": null,
+   "csd": "data/statdescriptions/specific_skill_stat_descriptions/bone_blast.csd"
   },
   "Black Powder Blitz": {
    "quality": {
@@ -12904,7 +12946,9 @@
      "Jumping",
      "AttackInPlace"
     ],
-    "cast_time_ms": 700
+    "cast_time_ms": 700,
+    "csd": "data/statdescriptions/specific_skill_stat_descriptions/black_powder_blitz.csd",
+    "radius": 24
    },
    "tab": {
     "label": "Buff",
@@ -12928,7 +12972,8 @@
     ],
     "cast_time_ms": 0
    },
-   "meta_support": null
+   "meta_support": null,
+   "csd": "data/statdescriptions/specific_skill_stat_descriptions/black_powder_blitz.csd"
   },
   "Malice": {
    "quality": {
@@ -13068,7 +13113,8 @@
    "duration_ms": 4000,
    "projectile_collision": null,
    "weapons": null,
-   "meta_support": null
+   "meta_support": null,
+   "csd": "data/statdescriptions/specific_skill_stat_descriptions/malice.csd"
   },
   "Untether": {
    "quality": {
@@ -13295,7 +13341,8 @@
    "duration_ms": 6000,
    "projectile_collision": null,
    "weapons": null,
-   "meta_support": null
+   "meta_support": null,
+   "csd": "data/statdescriptions/specific_skill_stat_descriptions/abyssal_living_bomb.csd"
   },
   "His Scattering Calamity": {
    "quality": {
@@ -13561,7 +13608,8 @@
    "duration_ms": 700,
    "projectile_collision": 2,
    "weapons": null,
-   "meta_support": null
+   "meta_support": null,
+   "csd": "data/statdescriptions/specific_skill_stat_descriptions/scattering_calamity/statset_0.csd"
   },
   "Uruk's Smelting": {
    "cast_time_ms": 0,
@@ -14415,10 +14463,12 @@
       "SkillConsumesFrenzyChargesOnUse",
       "Area"
      ],
-     "cast_time_ms": 1000
+     "cast_time_ms": 1000,
+     "csd": "data/statdescriptions/specific_skill_stat_descriptions/player_ranged_spear.csd"
     }
    },
-   "meta_support": null
+   "meta_support": null,
+   "csd": "data/statdescriptions/specific_skill_stat_descriptions/player_ranged_spear.csd"
   },
   "Bow Shot": {
    "cast_time_ms": 1000,
@@ -14890,7 +14940,8 @@
    "weapons": [
     "Crossbows"
    ],
-   "meta_support": null
+   "meta_support": null,
+   "csd": "data/statdescriptions/specific_skill_stat_descriptions/player_melee_grenade_launcher.csd"
   },
   "Life Remnants": {
    "quality": {
@@ -15032,7 +15083,8 @@
    "duration_ms": null,
    "projectile_collision": null,
    "weapons": null,
-   "meta_support": null
+   "meta_support": null,
+   "csd": "data/statdescriptions/specific_skill_stat_descriptions/life_remnants.csd"
   },
   "Explosive Concoction": {
    "quality": {
@@ -15455,10 +15507,12 @@
       "ProjectileNoCollision",
       "GroundTargetedProjectile"
      ],
-     "cast_time_ms": 1000
+     "cast_time_ms": 1000,
+     "csd": "data/statdescriptions/specific_skill_stat_descriptions/explosive_concoction.csd"
     }
    },
-   "meta_support": null
+   "meta_support": null,
+   "csd": "data/statdescriptions/specific_skill_stat_descriptions/explosive_concoction.csd"
   },
   "Fulminating Concoction": {
    "quality": {
@@ -15731,7 +15785,8 @@
    "weapons": [
     ""
    ],
-   "meta_support": null
+   "meta_support": null,
+   "csd": "data/statdescriptions/specific_skill_stat_descriptions/fulminating_concoction.csd"
   },
   "Shattering Concoction": {
    "quality": {
@@ -16002,7 +16057,8 @@
    "weapons": [
     ""
    ],
-   "meta_support": null
+   "meta_support": null,
+   "csd": "data/statdescriptions/specific_skill_stat_descriptions/shattering_concoction.csd"
   },
   "Acidic Concoction": {
    "quality": {
@@ -16281,7 +16337,8 @@
     "poison_concoction_poison_burst_physical_damage_equal_to_%_of_strongest_active_poison": 150,
     "poisonous_concoction_area_of_effect_+%_final_per_active_poison_consumed": 30
    },
-   "meta_support": null
+   "meta_support": null,
+   "csd": "data/statdescriptions/specific_skill_stat_descriptions/acidic_concoction.csd"
   },
   "Bleeding Concoction": {
    "quality": {
@@ -16554,7 +16611,8 @@
    "weapons": [
     ""
    ],
-   "meta_support": null
+   "meta_support": null,
+   "csd": "data/statdescriptions/specific_skill_stat_descriptions/bleeding_concoction.csd"
   },
   "Meditate": {
    "quality": {
@@ -17198,7 +17256,8 @@
       "Cold",
       "Lightning"
      ],
-     "cast_time_ms": 0
+     "cast_time_ms": 0,
+     "csd": "data/statdescriptions/specific_skill_stat_descriptions/elemental_storm.csd"
     },
     "ElementalStormLightningPlayer": {
      "constant": {},
@@ -17392,7 +17451,8 @@
       "Cold",
       "Lightning"
      ],
-     "cast_time_ms": 0
+     "cast_time_ms": 0,
+     "csd": "data/statdescriptions/specific_skill_stat_descriptions/elemental_storm.csd"
     },
     "ElementalStormColdPlayer": {
      "constant": {},
@@ -17586,10 +17646,12 @@
       "Cold",
       "Lightning"
      ],
-     "cast_time_ms": 0
+     "cast_time_ms": 0,
+     "csd": "data/statdescriptions/specific_skill_stat_descriptions/elemental_storm.csd"
     }
    },
-   "meta_support": null
+   "meta_support": null,
+   "csd": "data/statdescriptions/specific_skill_stat_descriptions/elemental_storm.csd"
   },
   "Unbound Avatar": {
    "quality": {
@@ -17735,7 +17797,8 @@
    "duration_ms": null,
    "projectile_collision": null,
    "weapons": null,
-   "meta_support": null
+   "meta_support": null,
+   "csd": "data/statdescriptions/specific_skill_stat_descriptions/unbound_avatar.csd"
   },
   "Summon Infernal Hound": {
    "quality": {
@@ -17797,7 +17860,8 @@
    "duration_ms": null,
    "projectile_collision": null,
    "weapons": null,
-   "meta_support": null
+   "meta_support": null,
+   "csd": "data/statdescriptions/specific_skill_stat_descriptions/summon_infernal_hound.csd"
   },
   "Navira, the Last Mirage": {
    "cast_time_ms": 0,
@@ -17933,7 +17997,8 @@
    "duration_ms": null,
    "projectile_collision": null,
    "weapons": null,
-   "meta_support": null
+   "meta_support": null,
+   "csd": "data/statdescriptions/specific_skill_stat_descriptions/summon_water_djinn.csd"
   },
   "Navira's Fracturing": {
    "cast_time_ms": 400,
@@ -18429,7 +18494,8 @@
    "duration_ms": null,
    "projectile_collision": null,
    "weapons": null,
-   "meta_support": null
+   "meta_support": null,
+   "csd": "data/statdescriptions/specific_skill_stat_descriptions/summon_fire_djinn.csd"
   },
   "Ruzhan's Trap": {
    "cast_time_ms": 400,
@@ -19888,7 +19954,8 @@
    "duration_ms": null,
    "projectile_collision": null,
    "weapons": null,
-   "meta_support": null
+   "meta_support": null,
+   "csd": "data/statdescriptions/specific_skill_stat_descriptions/corpse_beetles.csd"
   },
   "Align Fate": {
    "quality": {
@@ -20029,7 +20096,8 @@
    "duration_ms": null,
    "projectile_collision": null,
    "weapons": null,
-   "meta_support": null
+   "meta_support": null,
+   "csd": "data/statdescriptions/specific_skill_stat_descriptions/align_fate.csd"
   },
   "Moment of Vulnerability": {
    "quality": {
@@ -20415,7 +20483,8 @@
    "duration_ms": null,
    "projectile_collision": null,
    "weapons": null,
-   "meta_support": null
+   "meta_support": null,
+   "csd": "data/statdescriptions/specific_skill_stat_descriptions/moment_of_vulnerability.csd"
   },
   "Temporal Rift": {
    "quality": {
@@ -20558,7 +20627,8 @@
    "duration_ms": null,
    "projectile_collision": null,
    "weapons": null,
-   "meta_support": null
+   "meta_support": null,
+   "csd": "data/statdescriptions/specific_skill_stat_descriptions/temporal_rift.csd"
   },
   "Time Freeze": {
    "quality": {
@@ -20747,7 +20817,8 @@
    "flags": [
     "cannot_cancel_skill_before_contact_point"
    ],
-   "meta_support": null
+   "meta_support": null,
+   "csd": "data/statdescriptions/specific_skill_stat_descriptions/time_freeze.csd"
   },
   "Time Snap": {
    "quality": {
@@ -21031,7 +21102,8 @@
    "duration_ms": null,
    "projectile_collision": null,
    "weapons": null,
-   "meta_support": null
+   "meta_support": null,
+   "csd": "data/statdescriptions/specific_skill_stat_descriptions/encase_in_jade.csd"
   },
   "Demon Form": {
    "quality": {
@@ -21332,7 +21404,8 @@
    "duration_ms": null,
    "projectile_collision": null,
    "weapons": null,
-   "meta_support": null
+   "meta_support": null,
+   "csd": "data/statdescriptions/specific_skill_stat_descriptions/demon_form.csd"
   },
   "Sorcery Ward": {
    "quality": {
@@ -21473,7 +21546,8 @@
    "duration_ms": null,
    "projectile_collision": null,
    "weapons": null,
-   "meta_support": null
+   "meta_support": null,
+   "csd": "data/statdescriptions/specific_skill_stat_descriptions/sorcery_ward.csd"
   },
   "Into the Breach": {
    "quality": {
@@ -21658,7 +21732,8 @@
    "duration_ms": null,
    "projectile_collision": null,
    "weapons": null,
-   "meta_support": null
+   "meta_support": null,
+   "csd": "data/statdescriptions/specific_skill_stat_descriptions/into_the_breach.csd"
   },
   "Ancestral Spirits": {
    "quality": {
@@ -21863,7 +21938,8 @@
    "duration_ms": null,
    "projectile_collision": null,
    "weapons": null,
-   "meta_support": null
+   "meta_support": null,
+   "csd": "data/statdescriptions/specific_skill_stat_descriptions/ritual_sacrifice.csd"
   },
   "Blood Boil": {
    "quality": {
@@ -22048,7 +22124,8 @@
    "duration_ms": 5000,
    "projectile_collision": null,
    "weapons": null,
-   "meta_support": null
+   "meta_support": null,
+   "csd": "data/statdescriptions/specific_skill_stat_descriptions/blood_boil.csd"
   },
   "Vivid Stampede": {
    "quality": {
@@ -22249,7 +22326,8 @@
     "",
     "Talismans"
    ],
-   "meta_support": null
+   "meta_support": null,
+   "csd": "data/statdescriptions/specific_skill_stat_descriptions/vivid_stampede.csd"
   },
   "Wild Protector": {
    "quality": {
@@ -22463,12 +22541,14 @@
      "GamepadDoNotChannelSkillAtLocation",
      "UsableWhileShapeshifted"
     ],
-    "cast_time_ms": 1000
+    "cast_time_ms": 1000,
+    "csd": "data/statdescriptions/specific_skill_stat_descriptions/hollow_form.csd"
    },
    "meta_support": {
     "mantra_of_illusions_triggered_skill_attack_speed_+%_final": -30,
     "mantra_of_illusions_triggered_skill_damage_+%_final": -15
-   }
+   },
+   "csd": "data/statdescriptions/specific_skill_stat_descriptions/hollow_form.csd"
   },
   "Hollow Focus": {
    "quality": {
@@ -22732,7 +22812,9 @@
      "ToggleSpawnedObjectTargetable_DefaultOff",
      "AffectedByCooldownRate"
     ],
-    "cast_time_ms": 1000
+    "cast_time_ms": 1000,
+    "csd": "data/statdescriptions/specific_skill_stat_descriptions/hollow_focus.csd",
+    "radius": 23
    },
    "tab": {
     "label": "Bells",
@@ -22757,9 +22839,11 @@
      "ToggleSpawnedObjectTargetable_DefaultOff",
      "AffectedByCooldownRate"
     ],
-    "cast_time_ms": 1000
+    "cast_time_ms": 1000,
+    "csd": "data/statdescriptions/specific_skill_stat_descriptions/hollow_focus.csd"
    },
-   "meta_support": null
+   "meta_support": null,
+   "csd": "data/statdescriptions/specific_skill_stat_descriptions/hollow_focus.csd"
   },
   "Hollow Resonance": {
    "quality": {
@@ -22955,7 +23039,8 @@
     "Spears",
     "Flails"
    ],
-   "meta_support": null
+   "meta_support": null,
+   "csd": "data/statdescriptions/specific_skill_stat_descriptions/hollow_resonance.csd"
   },
   "Mirage Deadeye": {
    "quality": {
@@ -23151,7 +23236,8 @@
       }
      }
     }
-   }
+   },
+   "csd": "data/statdescriptions/specific_skill_stat_descriptions/mirage_deadeye.csd"
   },
   "Inevitable Agony": {
    "quality": {
@@ -23457,7 +23543,8 @@
    "duration_ms": 12000,
    "projectile_collision": null,
    "weapons": null,
-   "meta_support": null
+   "meta_support": null,
+   "csd": "data/statdescriptions/specific_skill_stat_descriptions/inevitable_agony.csd"
   },
   "Called Shots": {
    "quality": {
@@ -23563,7 +23650,8 @@
    "weapons": null,
    "meta_support": {
     "your_marks_spread_to_a_nearby_enemies_on_consume_%_chance": 100
-   }
+   },
+   "csd": "data/statdescriptions/specific_skill_stat_descriptions/meta_deadeye_marks.csd"
   },
   "Fire Spell on Hit": {
    "quality": {
@@ -23771,11 +23859,13 @@
      "Triggers",
      "AttackInPlace"
     ],
-    "cast_time_ms": 0
+    "cast_time_ms": 0,
+    "csd": "data/statdescriptions/specific_skill_stat_descriptions/cast_fire_spell_on_hit.csd"
    },
    "meta_support": {
     "generic_ongoing_trigger_1_maximum_energy_per_Xms_total_cast_time": 10
-   }
+   },
+   "csd": "data/statdescriptions/specific_skill_stat_descriptions/cast_fire_spell_on_hit.csd"
   },
   "Manifest Weapon": {
    "quality": {
@@ -24202,7 +24292,9 @@
      "NoAttackOrCastTime",
      "AttackInPlace"
     ],
-    "cast_time_ms": 0
+    "cast_time_ms": 0,
+    "csd": "data/statdescriptions/specific_skill_stat_descriptions/temper_weapon_combustion.csd",
+    "radius": 30
    },
    "tab": {
     "label": "Temper Weapon",
@@ -24223,7 +24315,8 @@
     ],
     "cast_time_ms": 1125
    },
-   "meta_support": null
+   "meta_support": null,
+   "csd": "data/statdescriptions/specific_skill_stat_descriptions/temper_weapon_combustion.csd"
   },
   "Supporting Fire": {
    "quality": {
@@ -24509,7 +24602,9 @@
      "UsedByClone",
      "UsedByProxy"
     ],
-    "cast_time_ms": 1000
+    "cast_time_ms": 1000,
+    "csd": "data/statdescriptions/specific_skill_stat_descriptions/create_void_illusion.csd",
+    "radius": 30
    },
    "tab": {
     "label": "Buff",
@@ -24663,7 +24758,8 @@
       }
      }
     }
-   }
+   },
+   "csd": "data/statdescriptions/specific_skill_stat_descriptions/create_void_illusion.csd"
   },
   "Paquate's Pact": {
    "cast_time_ms": 0,
@@ -24988,7 +25084,8 @@
       "AttackInPlace",
       "Damage"
      ],
-     "cast_time_ms": 1000
+     "cast_time_ms": 1000,
+     "csd": "data/statdescriptions/specific_skill_stat_descriptions/triggered_chaos_frog_explosion.csd"
     }
    },
    "meta_support": null
@@ -25474,7 +25571,8 @@
       "Chains",
       "AttackInPlace"
      ],
-     "cast_time_ms": 0
+     "cast_time_ms": 0,
+     "csd": "data/statdescriptions/specific_skill_stat_descriptions/elemental_expression/statset_0.csd"
     },
     "ElementalExpressionColdPlayer": {
      "constant": {
@@ -25669,7 +25767,8 @@
       "Chains",
       "AttackInPlace"
      ],
-     "cast_time_ms": 0
+     "cast_time_ms": 0,
+     "csd": "data/statdescriptions/specific_skill_stat_descriptions/elemental_expression/statset_0.csd"
     },
     "ElementalExpressionLightningPlayer": {
      "constant": {
@@ -25863,10 +25962,12 @@
       "Chains",
       "AttackInPlace"
      ],
-     "cast_time_ms": 0
+     "cast_time_ms": 0,
+     "csd": "data/statdescriptions/specific_skill_stat_descriptions/elemental_expression/statset_0.csd"
     }
    },
-   "meta_support": null
+   "meta_support": null,
+   "csd": "data/statdescriptions/specific_skill_stat_descriptions/elemental_expression/statset_0.csd"
   },
   "Font of Rage": {
    "cast_time_ms": 0,
@@ -27631,10 +27732,12 @@
       "Triggerable",
       "Totemable"
      ],
-     "cast_time_ms": 400
+     "cast_time_ms": 400,
+     "csd": "data/statdescriptions/specific_skill_stat_descriptions/ember_fusillade/statset_0.csd"
     }
    },
-   "meta_support": null
+   "meta_support": null,
+   "csd": "data/statdescriptions/specific_skill_stat_descriptions/ember_fusillade/statset_0.csd"
   },
   "Spark": {
    "quality": {
@@ -28297,10 +28400,12 @@
       "Invokable",
       "UsableWhileMoving"
      ],
-     "cast_time_ms": 700
+     "cast_time_ms": 700,
+     "csd": "data/statdescriptions/specific_skill_stat_descriptions/spark/statset_0.csd"
     }
    },
-   "meta_support": null
+   "meta_support": null,
+   "csd": "data/statdescriptions/specific_skill_stat_descriptions/spark/statset_0.csd"
   },
   "Tawhoa's Tending": {
    "cast_time_ms": 0,
@@ -28552,7 +28657,9 @@
      "Persistent",
      "AttackInPlace"
     ],
-    "cast_time_ms": 0
+    "cast_time_ms": 0,
+    "csd": "data/statdescriptions/specific_skill_stat_descriptions/herald_of_ash.csd",
+    "radius": 12
    },
    "tab": {
     "label": "Buff",
@@ -28578,9 +28685,11 @@
      "Persistent",
      "AttackInPlace"
     ],
-    "cast_time_ms": 0
+    "cast_time_ms": 0,
+    "csd": "data/statdescriptions/specific_skill_stat_descriptions/herald_of_ash.csd"
    },
-   "meta_support": null
+   "meta_support": null,
+   "csd": "data/statdescriptions/specific_skill_stat_descriptions/herald_of_ash.csd"
   },
   "Herald of Ice": {
    "quality": {
@@ -28807,7 +28916,9 @@
      "NoAttackOrCastTime",
      "AttackInPlace"
     ],
-    "cast_time_ms": 0
+    "cast_time_ms": 0,
+    "csd": "data/statdescriptions/specific_skill_stat_descriptions/herald_of_ice.csd",
+    "radius": 16
    },
    "tab": {
     "label": "Buff",
@@ -28832,9 +28943,11 @@
      "NoAttackOrCastTime",
      "AttackInPlace"
     ],
-    "cast_time_ms": 0
+    "cast_time_ms": 0,
+    "csd": "data/statdescriptions/specific_skill_stat_descriptions/herald_of_ice.csd"
    },
-   "meta_support": null
+   "meta_support": null,
+   "csd": "data/statdescriptions/specific_skill_stat_descriptions/herald_of_ice.csd"
   },
   "Herald of Thunder": {
    "quality": {
@@ -29101,7 +29214,9 @@
      "NoAttackOrCastTime",
      "AttackInPlace"
     ],
-    "cast_time_ms": 0
+    "cast_time_ms": 0,
+    "csd": "data/statdescriptions/specific_skill_stat_descriptions/herald_of_thunder/statset_0.csd",
+    "radius": 10
    },
    "tab": {
     "label": "Buff",
@@ -29126,9 +29241,11 @@
      "NoAttackOrCastTime",
      "AttackInPlace"
     ],
-    "cast_time_ms": 0
+    "cast_time_ms": 0,
+    "csd": "data/statdescriptions/specific_skill_stat_descriptions/herald_of_thunder/statset_0.csd"
    },
-   "meta_support": null
+   "meta_support": null,
+   "csd": "data/statdescriptions/specific_skill_stat_descriptions/herald_of_thunder/statset_0.csd"
   },
   "Withering Presence": {
    "quality": {
@@ -29271,7 +29388,8 @@
    "duration_ms": 6000,
    "projectile_collision": null,
    "weapons": null,
-   "meta_support": null
+   "meta_support": null,
+   "csd": "data/statdescriptions/specific_skill_stat_descriptions/withering_presence.csd"
   },
   "Parry": {
    "cast_time_ms": 1000,
@@ -29309,7 +29427,8 @@
     "always_light_stun",
     "global_always_hit"
    ],
-   "meta_support": null
+   "meta_support": null,
+   "csd": "data/statdescriptions/specific_skill_stat_descriptions/parry.csd"
   },
   "Companion: {0}": {
    "quality": {
@@ -29960,7 +30079,8 @@
       "CannotConsumeCharges",
       "AttackInPlace"
      ],
-     "cast_time_ms": 1000
+     "cast_time_ms": 1000,
+     "csd": "data/statdescriptions/specific_skill_stat_descriptions/elemental_surge.csd"
     },
     "AmazonTriggerLightningSurgePlayer": {
      "constant": {
@@ -30111,10 +30231,12 @@
       "CannotConsumeCharges",
       "AttackInPlace"
      ],
-     "cast_time_ms": 1000
+     "cast_time_ms": 1000,
+     "csd": "data/statdescriptions/specific_skill_stat_descriptions/elemental_surge.csd"
     }
    },
-   "meta_support": null
+   "meta_support": null,
+   "csd": "data/statdescriptions/specific_skill_stat_descriptions/elemental_surge.csd"
   },
   "Chaotic Surge": {
    "cast_time_ms": 1000,
@@ -30298,7 +30420,8 @@
    "flags": [
     "cannot_consume_power_frenzy_endurance_charges"
    ],
-   "meta_support": null
+   "meta_support": null,
+   "csd": "data/statdescriptions/specific_skill_stat_descriptions/chaos_surge.csd"
   },
   "Thundergod's Wrath": {
    "quality": {
@@ -30506,11 +30629,13 @@
      "Triggers",
      "AttackInPlace"
     ],
-    "cast_time_ms": 0
+    "cast_time_ms": 0,
+    "csd": "data/statdescriptions/specific_skill_stat_descriptions/cast_lightning_spell_on_hit.csd"
    },
    "meta_support": {
     "generic_ongoing_trigger_1_maximum_energy_per_Xms_total_cast_time": 10
-   }
+   },
+   "csd": "data/statdescriptions/specific_skill_stat_descriptions/cast_lightning_spell_on_hit.csd"
   },
   "Gemini Surge": {
    "quality": {
@@ -30846,10 +30971,12 @@
       "NoAttackOrCastTime",
       "AttackInPlace"
      ],
-     "cast_time_ms": 1000
+     "cast_time_ms": 1000,
+     "csd": "data/statdescriptions/specific_skill_stat_descriptions/elemental_surge.csd"
     }
    },
-   "meta_support": null
+   "meta_support": null,
+   "csd": "data/statdescriptions/specific_skill_stat_descriptions/elemental_surge.csd"
   },
   "Bursting Fen Toad": {
    "quality": {
@@ -31112,7 +31239,8 @@
    "duration_ms": null,
    "projectile_collision": null,
    "weapons": null,
-   "meta_support": null
+   "meta_support": null,
+   "csd": "data/statdescriptions/specific_skill_stat_descriptions/exploding_poison_toad.csd"
   },
   "Icestorm": {
    "quality": {
@@ -31663,10 +31791,12 @@
       "SkillConsumesFreeze",
       "Storm"
      ],
-     "cast_time_ms": 1200
+     "cast_time_ms": 1200,
+     "csd": "data/statdescriptions/specific_skill_stat_descriptions/icestorm.csd"
     }
    },
-   "meta_support": null
+   "meta_support": null,
+   "csd": "data/statdescriptions/specific_skill_stat_descriptions/icestorm.csd"
   },
   "Pinnacle of Power": {
    "quality": {
@@ -31692,7 +31822,8 @@
    "duration_ms": null,
    "projectile_collision": null,
    "weapons": null,
-   "meta_support": null
+   "meta_support": null,
+   "csd": "data/statdescriptions/specific_skill_stat_descriptions/pinnacle_of_power.csd"
   },
   "Requiem": {
    "quality": {
@@ -32039,7 +32170,9 @@
      "CrossbowSkill",
      "AttackInPlace"
     ],
-    "cast_time_ms": 1000
+    "cast_time_ms": 1000,
+    "csd": "data/statdescriptions/specific_skill_stat_descriptions/requiem.csd",
+    "radius": 16
    },
    "tab": {
     "label": "Compose Requiem",
@@ -32058,9 +32191,11 @@
      "UsableWhileMoving",
      "HasUsageCondition"
     ],
-    "cast_time_ms": 1000
+    "cast_time_ms": 1000,
+    "csd": "data/statdescriptions/specific_skill_stat_descriptions/requiem_ammo.csd"
    },
-   "meta_support": null
+   "meta_support": null,
+   "csd": "data/statdescriptions/specific_skill_stat_descriptions/requiem_ammo.csd"
   },
   "Heart of Ice": {
    "quality": {
@@ -32240,7 +32375,8 @@
    "duration_ms": null,
    "projectile_collision": null,
    "weapons": null,
-   "meta_support": null
+   "meta_support": null,
+   "csd": "data/statdescriptions/specific_skill_stat_descriptions/heart_of_ice.csd"
   },
   "Dominus' Grasp": {
    "cast_time_ms": 0,
@@ -32914,7 +33050,8 @@
    "flags": [
     "never_shock"
    ],
-   "meta_support": null
+   "meta_support": null,
+   "csd": "data/statdescriptions/specific_skill_stat_descriptions/fulmination.csd"
   },
   "Primal Bounty": {
    "quality": {
@@ -33280,7 +33417,8 @@
    "duration_ms": null,
    "projectile_collision": null,
    "weapons": null,
-   "meta_support": null
+   "meta_support": null,
+   "csd": "data/statdescriptions/specific_skill_stat_descriptions/feast_of_flesh.csd"
   },
   "Navira's Oasis": {
    "cast_time_ms": 400,
@@ -33963,7 +34101,9 @@
      "NoAttackOrCastTime",
      "AttackInPlace"
     ],
-    "cast_time_ms": 0
+    "cast_time_ms": 0,
+    "csd": "data/statdescriptions/specific_skill_stat_descriptions/crackling_palm/statset_0.csd",
+    "radius": 14
    },
    "tab": {
     "label": "Crackling Palm",
@@ -33987,9 +34127,11 @@
      "NoAttackOrCastTime",
      "AttackInPlace"
     ],
-    "cast_time_ms": 0
+    "cast_time_ms": 0,
+    "csd": "data/statdescriptions/specific_skill_stat_descriptions/crackling_palm/statset_0.csd"
    },
-   "meta_support": null
+   "meta_support": null,
+   "csd": "data/statdescriptions/specific_skill_stat_descriptions/crackling_palm/statset_0.csd"
   },
   "Future-Past": {
    "quality": {
@@ -34130,7 +34272,8 @@
    "duration_ms": 20000,
    "projectile_collision": null,
    "weapons": null,
-   "meta_support": null
+   "meta_support": null,
+   "csd": "data/statdescriptions/specific_skill_stat_descriptions/future_past.csd"
   },
   "Runic Tempering": {
    "cast_time_ms": 1125,
@@ -34394,7 +34537,8 @@
    "duration_ms": null,
    "projectile_collision": null,
    "weapons": null,
-   "meta_support": null
+   "meta_support": null,
+   "csd": "data/statdescriptions/specific_skill_stat_descriptions/runic_tempering.csd"
   },
   "His Winnowing Flame": {
    "quality": {
@@ -34625,7 +34769,8 @@
    "part": {
     "unique_flame_pillar_fire_damage_equal_to_%_of_remaining_ignite_damage": 30
    },
-   "meta_support": null
+   "meta_support": null,
+   "csd": "data/statdescriptions/specific_skill_stat_descriptions/his_winnowing_flame.csd"
   },
   "His Foul Emergence": {
    "quality": {
@@ -34932,7 +35077,8 @@
    "duration_ms": 8000,
    "projectile_collision": null,
    "weapons": null,
-   "meta_support": null
+   "meta_support": null,
+   "csd": "data/statdescriptions/specific_skill_stat_descriptions/his_foul_emergence.csd"
   },
   "His Grave Command": {
    "quality": {
@@ -35075,7 +35221,8 @@
    "duration_ms": null,
    "projectile_collision": null,
    "weapons": null,
-   "meta_support": null
+   "meta_support": null,
+   "csd": "data/statdescriptions/specific_skill_stat_descriptions/grave_command.csd"
   },
   "Abyssal Apparition": {
    "cast_time_ms": 0,
@@ -35804,7 +35951,8 @@
       "Physical",
       "Damage"
      ],
-     "cast_time_ms": 0
+     "cast_time_ms": 0,
+     "csd": "data/statdescriptions/specific_skill_stat_descriptions/the_stars_answer_comet.csd"
     }
    },
    "hit": {
@@ -35838,7 +35986,9 @@
      "Physical",
      "Damage"
     ],
-    "cast_time_ms": 0
+    "cast_time_ms": 0,
+    "csd": "data/statdescriptions/specific_skill_stat_descriptions/the_stars_answer_comet.csd",
+    "radius": 8
    },
    "tab": {
     "label": "The Stars Answer",
@@ -35861,9 +36011,11 @@
      "Physical",
      "UsableWhileShapeshifted"
     ],
-    "cast_time_ms": 2000
+    "cast_time_ms": 2000,
+    "csd": "data/statdescriptions/specific_skill_stat_descriptions/the_stars_answer.csd"
    },
-   "meta_support": null
+   "meta_support": null,
+   "csd": "data/statdescriptions/specific_skill_stat_descriptions/the_stars_answer.csd"
   },
   "Apocalypse": {
    "quality": {
@@ -36413,7 +36565,8 @@
       "InbuiltTrigger",
       "Fire"
      ],
-     "cast_time_ms": 0
+     "cast_time_ms": 0,
+     "csd": "data/statdescriptions/specific_skill_stat_descriptions/apocalypse_fire.csd"
     },
     "ApocalypseLightningPlayer": {
      "constant": {
@@ -36613,7 +36766,8 @@
       "InbuiltTrigger",
       "Lightning"
      ],
-     "cast_time_ms": 0
+     "cast_time_ms": 0,
+     "csd": "data/statdescriptions/specific_skill_stat_descriptions/apocalypse_lightning.csd"
     },
     "ApocalypseLightningFinalStrikePlayer": {
      "constant": {},
@@ -36808,7 +36962,8 @@
       "InbuiltTrigger",
       "Lightning"
      ],
-     "cast_time_ms": 0
+     "cast_time_ms": 0,
+     "csd": "data/statdescriptions/specific_skill_stat_descriptions/apocalypse_lightning.csd"
     }
    },
    "hit": {
@@ -36843,7 +36998,9 @@
      "Cold",
      "Storm"
     ],
-    "cast_time_ms": 0
+    "cast_time_ms": 0,
+    "csd": "data/statdescriptions/specific_skill_stat_descriptions/apocalypse_cold.csd",
+    "radius": 20
    },
    "tab": {
     "label": "Apocalypse",
@@ -36865,9 +37022,11 @@
      "UsableWhileMoving",
      "HasUsageCondition"
     ],
-    "cast_time_ms": 1000
+    "cast_time_ms": 1000,
+    "csd": "data/statdescriptions/specific_skill_stat_descriptions/apocalypse.csd"
    },
-   "meta_support": null
+   "meta_support": null,
+   "csd": "data/statdescriptions/specific_skill_stat_descriptions/apocalypse.csd"
   },
   "Mirror of Refraction": {
    "quality": {
@@ -37009,7 +37168,8 @@
    "duration_ms": 8000,
    "projectile_collision": null,
    "weapons": null,
-   "meta_support": null
+   "meta_support": null,
+   "csd": "data/statdescriptions/specific_skill_stat_descriptions/mirror_of_refraction.csd"
   },
   "Archon of Chayula": {
    "quality": {
@@ -37254,7 +37414,9 @@
      "Triggered",
      "InbuiltTrigger"
     ],
-    "cast_time_ms": 0
+    "cast_time_ms": 0,
+    "csd": "data/statdescriptions/specific_skill_stat_descriptions/archon_of_chayula_tornado.csd",
+    "radius": 28
    },
    "tab": {
     "label": "Archon of Chayula",
@@ -37275,7 +37437,8 @@
     ],
     "cast_time_ms": 1000
    },
-   "meta_support": null
+   "meta_support": null,
+   "csd": "data/statdescriptions/specific_skill_stat_descriptions/archon_of_chayula_tornado.csd"
   },
   "Wildwood's Gifts": {
    "quality": {
@@ -37460,7 +37623,8 @@
    "duration_ms": null,
    "projectile_collision": null,
    "weapons": null,
-   "meta_support": null
+   "meta_support": null,
+   "csd": "data/statdescriptions/specific_skill_stat_descriptions/ancient_gifts.csd"
   },
   "Starborn Onslaught": {
    "quality": {
@@ -37804,10 +37968,12 @@
       "CreatesFissure",
       "Duration"
      ],
-     "cast_time_ms": 1000
+     "cast_time_ms": 1000,
+     "csd": "data/statdescriptions/specific_skill_stat_descriptions/starborn_onslaught/statset_0.csd"
     }
    },
-   "meta_support": null
+   "meta_support": null,
+   "csd": "data/statdescriptions/specific_skill_stat_descriptions/starborn_onslaught/statset_0.csd"
   },
   "Azmerian Swarms": {
    "quality": {
@@ -37953,7 +38119,8 @@
    "duration_ms": 10000,
    "projectile_collision": null,
    "weapons": null,
-   "meta_support": null
+   "meta_support": null,
+   "csd": "data/statdescriptions/specific_skill_stat_descriptions/azmerian_swarm/statset_0.csd"
   },
   "Harbinger of Madness": {
    "cast_time_ms": 0,
@@ -38175,7 +38342,8 @@
    "duration_ms": null,
    "projectile_collision": null,
    "weapons": null,
-   "meta_support": null
+   "meta_support": null,
+   "csd": "data/statdescriptions/specific_skill_stat_descriptions/harbinger_of_madness.csd"
   },
   "Soaring Midnight": {
    "quality": {
@@ -38805,10 +38973,12 @@
       "Melee",
       "RequiresOffHandNotWeapon"
      ],
-     "cast_time_ms": 1000
+     "cast_time_ms": 1000,
+     "csd": "data/statdescriptions/specific_skill_stat_descriptions/nightfall_embrace_the_fall.csd"
     }
    },
-   "meta_support": null
+   "meta_support": null,
+   "csd": "data/statdescriptions/specific_skill_stat_descriptions/nightfall_soaring_midnight.csd"
   },
   "Spirit Vessel": {
    "quality": {
@@ -39147,7 +39317,8 @@
    "duration_ms": null,
    "projectile_collision": null,
    "weapons": null,
-   "meta_support": null
+   "meta_support": null,
+   "csd": "data/statdescriptions/specific_skill_stat_descriptions/midnight_star/statset_0.csd"
   },
   "Esh's Prowess": {
    "cast_time_ms": 0,
@@ -39537,7 +39708,8 @@
    "duration_ms": null,
    "projectile_collision": null,
    "weapons": null,
-   "meta_support": null
+   "meta_support": null,
+   "csd": "data/statdescriptions/specific_skill_stat_descriptions/virtuous_barrier.csd"
   },
   "Concussive Runes": {
    "cast_time_ms": 1000,
@@ -39824,7 +39996,8 @@
       "Area",
       "Melee"
      ],
-     "cast_time_ms": 1000
+     "cast_time_ms": 1000,
+     "csd": "data/statdescriptions/specific_skill_stat_descriptions/concussive_runes.csd"
     }
    },
    "meta_support": null
@@ -40055,7 +40228,8 @@
    "duration_ms": null,
    "projectile_collision": null,
    "weapons": null,
-   "meta_support": null
+   "meta_support": null,
+   "csd": "data/statdescriptions/specific_skill_stat_descriptions/leylines.csd"
   },
   "Frostflame Nova": {
    "quality": {
@@ -40433,7 +40607,8 @@
      "Cascadable",
      "Fire"
     ],
-    "cast_time_ms": 700
+    "cast_time_ms": 700,
+    "csd": "data/statdescriptions/specific_skill_stat_descriptions/frostflame_nova.csd"
    },
    "tab": {
     "label": "Wave",
@@ -40464,9 +40639,11 @@
      "Cascadable",
      "Fire"
     ],
-    "cast_time_ms": 700
+    "cast_time_ms": 700,
+    "csd": "data/statdescriptions/specific_skill_stat_descriptions/frostflame_nova.csd"
    },
-   "meta_support": null
+   "meta_support": null,
+   "csd": "data/statdescriptions/specific_skill_stat_descriptions/frostflame_nova.csd"
   },
   "Hollow Shell": {
    "quality": {
@@ -40813,7 +40990,8 @@
    "duration_ms": 6000,
    "projectile_collision": null,
    "weapons": null,
-   "meta_support": null
+   "meta_support": null,
+   "csd": "data/statdescriptions/specific_skill_stat_descriptions/hollow_shell.csd"
   },
   "Molten Shower": {
    "quality": {
@@ -41038,7 +41216,8 @@
    "duration_ms": null,
    "projectile_collision": 1,
    "weapons": null,
-   "meta_support": null
+   "meta_support": null,
+   "csd": "data/statdescriptions/specific_skill_stat_descriptions/triggered_molten_shower.csd"
   },
   "Runic Infusion": {
    "cast_time_ms": 0,
@@ -41691,7 +41870,8 @@
    "duration_ms": 4000,
    "projectile_collision": null,
    "weapons": null,
-   "meta_support": null
+   "meta_support": null,
+   "csd": "data/statdescriptions/specific_skill_stat_descriptions/refutation.csd"
   },
   "Repulsion": {
    "quality": {
@@ -42239,7 +42419,9 @@
      "NonWeaponAttack",
      "Cooldown"
     ],
-    "cast_time_ms": 0
+    "cast_time_ms": 0,
+    "csd": "data/statdescriptions/specific_skill_stat_descriptions/repulsion_shockwave.csd",
+    "radius": 15
    },
    "tab": {
     "label": "Repulsion",
@@ -42268,9 +42450,11 @@
      "AreaSpell",
      "UsableWhileMounted"
     ],
-    "cast_time_ms": 500
+    "cast_time_ms": 500,
+    "csd": "data/statdescriptions/specific_skill_stat_descriptions/repulsion.csd"
    },
-   "meta_support": null
+   "meta_support": null,
+   "csd": "data/statdescriptions/specific_skill_stat_descriptions/repulsion.csd"
   },
   "Triskelion Cascade": {
    "quality": {
@@ -42618,7 +42802,8 @@
    "duration_ms": 4000,
    "projectile_collision": null,
    "weapons": null,
-   "meta_support": null
+   "meta_support": null,
+   "csd": "data/statdescriptions/specific_skill_stat_descriptions/triskelion_cascade.csd"
   },
   "Gelid Palm": {
    "cast_time_ms": 0,
@@ -42904,7 +43089,9 @@
      "NoAttackOrCastTime",
      "AttackInPlace"
     ],
-    "cast_time_ms": 0
+    "cast_time_ms": 0,
+    "csd": "data/statdescriptions/specific_skill_stat_descriptions/gelid_palm/statset_0.csd",
+    "radius": 18
    },
    "tab": {
     "label": "Gelid Palm",
@@ -42928,9 +43115,11 @@
      "NoAttackOrCastTime",
      "AttackInPlace"
     ],
-    "cast_time_ms": 0
+    "cast_time_ms": 0,
+    "csd": "data/statdescriptions/specific_skill_stat_descriptions/gelid_palm/statset_0.csd"
    },
-   "meta_support": null
+   "meta_support": null,
+   "csd": "data/statdescriptions/specific_skill_stat_descriptions/gelid_palm/statset_0.csd"
   },
   "Skyfall": {
    "quality": {
@@ -43678,10 +43867,12 @@
       "Minion",
       "CreatesMinion"
      ],
-     "cast_time_ms": 1000
+     "cast_time_ms": 1000,
+     "csd": "data/statdescriptions/specific_skill_stat_descriptions/skyfall.csd"
     }
    },
-   "meta_support": null
+   "meta_support": null,
+   "csd": "data/statdescriptions/specific_skill_stat_descriptions/skyfall.csd"
   },
   "Detonate Living": {
    "quality": {
@@ -44218,10 +44409,12 @@
       "Physical",
       "UsableWhileMoving"
      ],
-     "cast_time_ms": 650
+     "cast_time_ms": 650,
+     "csd": "data/statdescriptions/specific_skill_stat_descriptions/detonate_living/statset_0.csd"
     }
    },
-   "meta_support": null
+   "meta_support": null,
+   "csd": "data/statdescriptions/specific_skill_stat_descriptions/detonate_living/statset_0.csd"
   },
   "Animus Exchange": {
    "quality": {
@@ -44488,7 +44681,8 @@
    "duration_ms": null,
    "projectile_collision": null,
    "weapons": null,
-   "meta_support": null
+   "meta_support": null,
+   "csd": "data/statdescriptions/specific_skill_stat_descriptions/animus_exchange.csd"
   },
   "Bitter Dead": {
    "quality": {
@@ -44989,7 +45183,8 @@
       "UsableWhileMoving",
       "TargetsDestructibleCorpses"
      ],
-     "cast_time_ms": 750
+     "cast_time_ms": 750,
+     "csd": "data/statdescriptions/specific_skill_stat_descriptions/bitter_dead/statset_0.csd"
     },
     "BitterDeadChillAuraPlayer": {
      "constant": {
@@ -45183,7 +45378,8 @@
       "UsableWhileMoving",
       "TargetsDestructibleCorpses"
      ],
-     "cast_time_ms": 750
+     "cast_time_ms": 750,
+     "csd": "data/statdescriptions/specific_skill_stat_descriptions/bitter_dead/statset_0.csd"
     },
     "BitterDeadRuneAuraPlayer": {
      "constant": {
@@ -45339,10 +45535,12 @@
       "UsableWhileMoving",
       "TargetsDestructibleCorpses"
      ],
-     "cast_time_ms": 750
+     "cast_time_ms": 750,
+     "csd": "data/statdescriptions/specific_skill_stat_descriptions/bitter_dead/statset_0.csd"
     }
    },
-   "meta_support": null
+   "meta_support": null,
+   "csd": "data/statdescriptions/specific_skill_stat_descriptions/bitter_dead/statset_0.csd"
   },
   "Eternal March": {
    "quality": {
@@ -46153,10 +46351,12 @@
       "Totemable",
       "Triggerable"
      ],
-     "cast_time_ms": 700
+     "cast_time_ms": 700,
+     "csd": "data/statdescriptions/specific_skill_stat_descriptions/grim_pillars/statset_0.csd"
     }
    },
-   "meta_support": null
+   "meta_support": null,
+   "csd": "data/statdescriptions/specific_skill_stat_descriptions/grim_pillars/statset_0.csd"
   },
   "Verisium Manifestations": {
    "quality": {
@@ -46419,7 +46619,8 @@
      "AttackInPlace",
      "Cooldown"
     ],
-    "cast_time_ms": 1000
+    "cast_time_ms": 1000,
+    "csd": "data/statdescriptions/specific_skill_stat_descriptions/manifest_rune.csd"
    },
    "tab": {
     "label": "Verisium Manifestations",
@@ -46444,9 +46645,11 @@
      "Duration",
      "UnlimitedTotems"
     ],
-    "cast_time_ms": 1000
+    "cast_time_ms": 1000,
+    "csd": "data/statdescriptions/specific_skill_stat_descriptions/verisium_manifestation.csd"
    },
-   "meta_support": null
+   "meta_support": null,
+   "csd": "data/statdescriptions/specific_skill_stat_descriptions/verisium_manifestation.csd"
   },
   "Remnants of Kalguur": {
    "quality": {
@@ -46593,7 +46796,8 @@
    "duration_ms": null,
    "projectile_collision": null,
    "weapons": null,
-   "meta_support": null
+   "meta_support": null,
+   "csd": "data/statdescriptions/specific_skill_stat_descriptions/remnants_of_kalguur.csd"
   },
   "Wardbound Minions": {
    "quality": {
@@ -46899,7 +47103,8 @@
    "duration_ms": 15000,
    "projectile_collision": null,
    "weapons": null,
-   "meta_support": null
+   "meta_support": null,
+   "csd": "data/statdescriptions/specific_skill_stat_descriptions/wardbound_minions.csd"
   },
   "Runic Extraction": {
    "cast_time_ms": 0,
@@ -47402,10 +47607,12 @@
       "Cold",
       "AttackInPlace"
      ],
-     "cast_time_ms": 1000
+     "cast_time_ms": 1000,
+     "csd": "data/statdescriptions/specific_skill_stat_descriptions/ice_fragments.csd"
     }
    },
-   "meta_support": null
+   "meta_support": null,
+   "csd": "data/statdescriptions/specific_skill_stat_descriptions/fragments_of_the_past/statset_0.csd"
   },
   "Conductive Runes": {
    "quality": {
@@ -47831,7 +48038,9 @@
      "Totemable",
      "UsableWhileShapeshifted"
     ],
-    "cast_time_ms": 1000
+    "cast_time_ms": 1000,
+    "csd": "data/statdescriptions/specific_skill_stat_descriptions/conductive_runes/statset_0.csd",
+    "radius": 14
    },
    "tab": {
     "label": "Conductive Runes",
@@ -47857,9 +48066,11 @@
      "Totemable",
      "UsableWhileShapeshifted"
     ],
-    "cast_time_ms": 1000
+    "cast_time_ms": 1000,
+    "csd": "data/statdescriptions/specific_skill_stat_descriptions/conductive_runes/statset_0.csd"
    },
-   "meta_support": null
+   "meta_support": null,
+   "csd": "data/statdescriptions/specific_skill_stat_descriptions/conductive_runes/statset_0.csd"
   },
   "Herald of the Royal Queen": {
    "quality": {
@@ -48072,7 +48283,9 @@
      "AttackInPlace",
      "NonWeaponAttack"
     ],
-    "cast_time_ms": 1000
+    "cast_time_ms": 1000,
+    "csd": "data/statdescriptions/specific_skill_stat_descriptions/atziri_herald.csd",
+    "radius": 15
    },
    "tab": {
     "label": "Buff",
@@ -48100,9 +48313,11 @@
      "AttackInPlace",
      "NonWeaponAttack"
     ],
-    "cast_time_ms": 1000
+    "cast_time_ms": 1000,
+    "csd": "data/statdescriptions/specific_skill_stat_descriptions/atziri_herald.csd"
    },
-   "meta_support": null
+   "meta_support": null,
+   "csd": "data/statdescriptions/specific_skill_stat_descriptions/atziri_herald.csd"
   },
   "Animus Splinters": {
    "quality": {
@@ -48650,7 +48865,8 @@
    "duration_ms": null,
    "projectile_collision": null,
    "weapons": null,
-   "meta_support": null
+   "meta_support": null,
+   "csd": "data/statdescriptions/specific_skill_stat_descriptions/runic_reprieve.csd"
   },
   "Fist Of Kalguur": {
    "cast_time_ms": 0,
@@ -49155,10 +49371,12 @@
       "Lightning",
       "Chains"
      ],
-     "cast_time_ms": 1000
+     "cast_time_ms": 1000,
+     "csd": "data/statdescriptions/specific_skill_stat_descriptions/voltaic_barrier_triggered_chain_lightning.csd"
     }
    },
-   "meta_support": null
+   "meta_support": null,
+   "csd": "data/statdescriptions/specific_skill_stat_descriptions/voltaic_barrier.csd"
   },
   "Healing Runes": {
    "cast_time_ms": 0,
@@ -49736,7 +49954,8 @@
       "Cooldown",
       "Damage"
      ],
-     "cast_time_ms": 0
+     "cast_time_ms": 0,
+     "csd": "data/statdescriptions/specific_skill_stat_descriptions/explosive_transmutation/statset_0.csd"
     },
     "ExplosiveTransmutationFirePlayer": {
      "constant": {
@@ -49929,7 +50148,8 @@
       "Cooldown",
       "Damage"
      ],
-     "cast_time_ms": 0
+     "cast_time_ms": 0,
+     "csd": "data/statdescriptions/specific_skill_stat_descriptions/explosive_transmutation/statset_0.csd"
     },
     "ExplosiveTransmutationLightningPlayer": {
      "constant": {
@@ -50122,7 +50342,8 @@
       "Cooldown",
       "Damage"
      ],
-     "cast_time_ms": 0
+     "cast_time_ms": 0,
+     "csd": "data/statdescriptions/specific_skill_stat_descriptions/explosive_transmutation/statset_0.csd"
     },
     "ExplosiveTransmutationChaosPlayer": {
      "constant": {
@@ -50315,7 +50536,8 @@
       "Cooldown",
       "Damage"
      ],
-     "cast_time_ms": 0
+     "cast_time_ms": 0,
+     "csd": "data/statdescriptions/specific_skill_stat_descriptions/explosive_transmutation/statset_0.csd"
     }
    },
    "hit": {
@@ -50344,7 +50566,9 @@
      "Cooldown",
      "Damage"
     ],
-    "cast_time_ms": 0
+    "cast_time_ms": 0,
+    "csd": "data/statdescriptions/specific_skill_stat_descriptions/explosive_transmutation/statset_0.csd",
+    "radius": 18
    },
    "tab": {
     "label": "Explosive Transmutation",
@@ -50363,9 +50587,11 @@
      "Persistent",
      "Buff"
     ],
-    "cast_time_ms": 1000
+    "cast_time_ms": 1000,
+    "csd": "data/statdescriptions/specific_skill_stat_descriptions/transmutation_reservation.csd"
    },
-   "meta_support": null
+   "meta_support": null,
+   "csd": "data/statdescriptions/specific_skill_stat_descriptions/transmutation_reservation.csd"
   },
   "Rain of Blades": {
    "quality": {
@@ -50714,7 +50940,9 @@
      "Area",
      "Cooldown"
     ],
-    "cast_time_ms": 1000
+    "cast_time_ms": 1000,
+    "csd": "data/statdescriptions/specific_skill_stat_descriptions/rain_of_blades_triggered_blade.csd",
+    "radius": 12
    },
    "tab": {
     "label": "Rain of Blades",
@@ -50736,9 +50964,11 @@
      "UsableWhileMoving",
      "UsableWhileShapeshifted"
     ],
-    "cast_time_ms": 1000
+    "cast_time_ms": 1000,
+    "csd": "data/statdescriptions/specific_skill_stat_descriptions/rain_of_blades.csd"
    },
-   "meta_support": null
+   "meta_support": null,
+   "csd": "data/statdescriptions/specific_skill_stat_descriptions/rain_of_blades.csd"
   },
   "Olroth's Hubris": {
    "cast_time_ms": 0,
@@ -50955,7 +51185,8 @@
     "",
     "Talismans"
    ],
-   "meta_support": null
+   "meta_support": null,
+   "csd": "data/statdescriptions/specific_skill_stat_descriptions/smash_to_smithereens.csd"
   },
   "Queen's Procession": {
    "cast_time_ms": 1000,
@@ -51301,7 +51532,8 @@
    "duration_ms": null,
    "projectile_collision": null,
    "weapons": null,
-   "meta_support": null
+   "meta_support": null,
+   "csd": "data/statdescriptions/specific_skill_stat_descriptions/queens_procession_reservation.csd"
   },
   "Ice Nova": {
    "quality": {
@@ -51929,10 +52161,12 @@
       "Duration",
       "CreatesGroundEffect"
      ],
-     "cast_time_ms": 1000
+     "cast_time_ms": 1000,
+     "csd": "data/statdescriptions/specific_skill_stat_descriptions/ice_nova/statset_0.csd"
     }
    },
-   "meta_support": null
+   "meta_support": null,
+   "csd": "data/statdescriptions/specific_skill_stat_descriptions/ice_nova/statset_0.csd"
   },
   "Leap Slam": {
    "quality": {
@@ -52289,7 +52523,8 @@
    "flags": [
     "cannot_break_armour"
    ],
-   "meta_support": null
+   "meta_support": null,
+   "csd": "data/statdescriptions/specific_skill_stat_descriptions/leap_slam.csd"
   },
   "Shield Charge": {
    "quality": {
@@ -52840,10 +53075,12 @@
       "NonWeaponAttack",
       "ActiveBlock"
      ],
-     "cast_time_ms": 1000
+     "cast_time_ms": 1000,
+     "csd": "data/statdescriptions/specific_skill_stat_descriptions/channel_shield_charge.csd"
     }
    },
-   "meta_support": null
+   "meta_support": null,
+   "csd": "data/statdescriptions/specific_skill_stat_descriptions/channel_shield_charge.csd"
   },
   "Detonate Dead": {
    "quality": {
@@ -53232,7 +53469,8 @@
    "duration_ms": null,
    "projectile_collision": null,
    "weapons": null,
-   "meta_support": null
+   "meta_support": null,
+   "csd": "data/statdescriptions/specific_skill_stat_descriptions/detonate_dead.csd"
   },
   "Fire Attunement": {
    "cast_time_ms": 0,
@@ -53796,7 +54034,8 @@
    "duration_ms": 20000,
    "projectile_collision": null,
    "weapons": null,
-   "meta_support": null
+   "meta_support": null,
+   "csd": "data/statdescriptions/specific_skill_stat_descriptions/raise_zombie.csd"
   },
   "Efficiency I": {
    "cast_time_ms": 0,
@@ -54949,10 +55188,12 @@
       "IceCrystal",
       "ToggleSpawnedObjectTargetable_DefaultOff"
      ],
-     "cast_time_ms": 800
+     "cast_time_ms": 800,
+     "csd": "data/statdescriptions/specific_skill_stat_descriptions/frost_wall_new/statset_0.csd"
     }
    },
-   "meta_support": null
+   "meta_support": null,
+   "csd": "data/statdescriptions/specific_skill_stat_descriptions/frost_wall_new/statset_0.csd"
   },
   "Heavy Swing": {
    "cast_time_ms": 0,
@@ -55448,7 +55689,8 @@
    "duration_ms": null,
    "projectile_collision": null,
    "weapons": null,
-   "meta_support": null
+   "meta_support": null,
+   "csd": "data/statdescriptions/specific_skill_stat_descriptions/temporal_chains.csd"
   },
   "Enfeeble": {
    "quality": {
@@ -55874,7 +56116,8 @@
    "duration_ms": null,
    "projectile_collision": null,
    "weapons": null,
-   "meta_support": null
+   "meta_support": null,
+   "csd": "data/statdescriptions/specific_skill_stat_descriptions/enfeeble.csd"
   },
   "Sniper's Mark": {
    "quality": {
@@ -56142,7 +56385,8 @@
    "duration_ms": 8000,
    "projectile_collision": null,
    "weapons": null,
-   "meta_support": null
+   "meta_support": null,
+   "csd": "data/statdescriptions/specific_skill_stat_descriptions/snipers_mark.csd"
   },
   "Despair": {
    "quality": {
@@ -56568,7 +56812,8 @@
    "duration_ms": null,
    "projectile_collision": null,
    "weapons": null,
-   "meta_support": null
+   "meta_support": null,
+   "csd": "data/statdescriptions/specific_skill_stat_descriptions/despair.csd"
   },
   "Lightning Warp": {
    "quality": {
@@ -56917,7 +57162,8 @@
    "duration_ms": 4000,
    "projectile_collision": null,
    "weapons": null,
-   "meta_support": null
+   "meta_support": null,
+   "csd": "data/statdescriptions/specific_skill_stat_descriptions/lightning_warp.csd"
   },
   "Armour Breaker": {
    "quality": {
@@ -57225,7 +57471,8 @@
     "One Hand Maces",
     "Two Hand Maces"
    ],
-   "meta_support": null
+   "meta_support": null,
+   "csd": "data/statdescriptions/specific_skill_stat_descriptions/armour_breaker.csd"
   },
   "Rain of Arrows": {
    "quality": {
@@ -57580,7 +57827,8 @@
    "weapons": [
     "Bows"
    ],
-   "meta_support": null
+   "meta_support": null,
+   "csd": "data/statdescriptions/specific_skill_stat_descriptions/rain_of_arrows_new.csd"
   },
   "Concentrated Area": {
    "cast_time_ms": 0,
@@ -58151,7 +58399,8 @@
       "Sustained",
       "Storm"
      ],
-     "cast_time_ms": 1400
+     "cast_time_ms": 1400,
+     "csd": "data/statdescriptions/specific_skill_stat_descriptions/firestorm/statset_0.csd"
     },
     "FirestormLightningInfusionPlayer": {
      "constant": {
@@ -58349,10 +58598,12 @@
       "Sustained",
       "Storm"
      ],
-     "cast_time_ms": 1400
+     "cast_time_ms": 1400,
+     "csd": "data/statdescriptions/specific_skill_stat_descriptions/firestorm/statset_0.csd"
     }
    },
-   "meta_support": null
+   "meta_support": null,
+   "csd": "data/statdescriptions/specific_skill_stat_descriptions/firestorm/statset_0.csd"
   },
   "Falling Thunder": {
    "quality": {
@@ -58670,7 +58921,8 @@
     "lightning_strike_damage_+%_final_when_charged": 100,
     "lightning_strike_damage_+%_final_per_power_charge": 50
    },
-   "meta_support": null
+   "meta_support": null,
+   "csd": "data/statdescriptions/specific_skill_stat_descriptions/falling_thunder.csd"
   },
   "Lightning Arrow": {
    "quality": {
@@ -59021,7 +59273,8 @@
    "weapons": [
     "Bows"
    ],
-   "meta_support": null
+   "meta_support": null,
+   "csd": "data/statdescriptions/specific_skill_stat_descriptions/lightning_arrow/statset_0.csd"
   },
   "Shockwave Totem": {
    "quality": {
@@ -59577,7 +59830,8 @@
       "AttackInPlace",
       "UsableWhileShapeshifted"
      ],
-     "cast_time_ms": 600
+     "cast_time_ms": 600,
+     "csd": "data/statdescriptions/specific_skill_stat_descriptions/totem_shockwave_quake.csd"
     }
    },
    "meta_support": null,
@@ -59585,7 +59839,8 @@
     "life_mult": 1.0,
     "ballista": false,
     "armour": 0
-   }
+   },
+   "csd": "data/statdescriptions/specific_skill_stat_descriptions/totem_shockwave_quake.csd"
   },
   "Blind I": {
    "cast_time_ms": 0,
@@ -60237,7 +60492,8 @@
    "duration_ms": null,
    "projectile_collision": null,
    "weapons": null,
-   "meta_support": null
+   "meta_support": null,
+   "csd": "data/statdescriptions/specific_skill_stat_descriptions/new_new_arctic_armour.csd"
   },
   "Fire Penetration I": {
    "cast_time_ms": 0,
@@ -60810,7 +61066,8 @@
    "duration_ms": null,
    "projectile_collision": null,
    "weapons": null,
-   "meta_support": null
+   "meta_support": null,
+   "csd": "data/statdescriptions/specific_skill_stat_descriptions/elemental_weakness.csd"
   },
   "Incinerate": {
    "quality": {
@@ -61319,10 +61576,12 @@
       "CreatesGroundEffect",
       "DamageOverTime"
      ],
-     "cast_time_ms": 250
+     "cast_time_ms": 250,
+     "csd": "data/statdescriptions/specific_skill_stat_descriptions/incinerate_player/statset_0.csd"
     }
    },
-   "meta_support": null
+   "meta_support": null,
+   "csd": "data/statdescriptions/specific_skill_stat_descriptions/incinerate_player/statset_0.csd"
   },
   "Spell Echo": {
    "cast_time_ms": 0,
@@ -61978,7 +62237,8 @@
     "Spears",
     "Bows"
    ],
-   "meta_support": null
+   "meta_support": null,
+   "csd": "data/statdescriptions/specific_skill_stat_descriptions/empower_barrage.csd"
   },
   "Ball Lightning": {
    "quality": {
@@ -62526,7 +62786,8 @@
       "CreatesGroundEffect",
       "Duration"
      ],
-     "cast_time_ms": 1000
+     "cast_time_ms": 1000,
+     "csd": "data/statdescriptions/specific_skill_stat_descriptions/ball_lightning/statset_0.csd"
     },
     "BallLightningIgnitedGround": {
      "constant": {
@@ -62725,10 +62986,12 @@
       "CreatesGroundEffect",
       "Duration"
      ],
-     "cast_time_ms": 1000
+     "cast_time_ms": 1000,
+     "csd": "data/statdescriptions/specific_skill_stat_descriptions/ball_lightning/statset_0.csd"
     }
    },
-   "meta_support": null
+   "meta_support": null,
+   "csd": "data/statdescriptions/specific_skill_stat_descriptions/ball_lightning/statset_0.csd"
   },
   "Bone Offering": {
    "quality": {
@@ -62996,7 +63259,8 @@
    "duration_ms": 8000,
    "projectile_collision": null,
    "weapons": null,
-   "meta_support": null
+   "meta_support": null,
+   "csd": "data/statdescriptions/specific_skill_stat_descriptions/bone_offering.csd"
   },
   "Blasphemy": {
    "quality": {
@@ -63535,7 +63799,8 @@
    "flags": [
     "cannot_cancel_skill_before_contact_point"
    ],
-   "meta_support": null
+   "meta_support": null,
+   "csd": "data/statdescriptions/specific_skill_stat_descriptions/infernal_cry.csd"
   },
   "Ice Bite I": {
    "cast_time_ms": 0,
@@ -64004,7 +64269,8 @@
    "weapons": [
     "Talismans"
    ],
-   "meta_support": null
+   "meta_support": null,
+   "csd": "data/statdescriptions/specific_skill_stat_descriptions/rolling_magma.csd"
   },
   "Frost Bomb": {
    "quality": {
@@ -64444,7 +64710,8 @@
    "flags": [
     "cannot_cancel_skill_before_contact_point"
    ],
-   "meta_support": null
+   "meta_support": null,
+   "csd": "data/statdescriptions/specific_skill_stat_descriptions/frost_bomb.csd"
   },
   "Orb of Storms": {
    "quality": {
@@ -64839,7 +65106,8 @@
    "duration_ms": 12000,
    "projectile_collision": null,
    "weapons": null,
-   "meta_support": null
+   "meta_support": null,
+   "csd": "data/statdescriptions/specific_skill_stat_descriptions/orb_of_storms.csd"
   },
   "Earthquake": {
    "quality": {
@@ -65378,10 +65646,12 @@
       "AttackInPlace",
       "Limit"
      ],
-     "cast_time_ms": 1000
+     "cast_time_ms": 1000,
+     "csd": "data/statdescriptions/specific_skill_stat_descriptions/earthquake/statset_0.csd"
     }
    },
-   "meta_support": null
+   "meta_support": null,
+   "csd": "data/statdescriptions/specific_skill_stat_descriptions/earthquake/statset_0.csd"
   },
   "Contagion": {
    "quality": {
@@ -65691,7 +65961,8 @@
    "duration_ms": 5000,
    "projectile_collision": null,
    "weapons": null,
-   "meta_support": null
+   "meta_support": null,
+   "csd": "data/statdescriptions/specific_skill_stat_descriptions/contagion.csd"
   },
   "Essence Drain": {
    "quality": {
@@ -66150,10 +66421,12 @@
       "Mineable",
       "UsableWhileMoving"
      ],
-     "cast_time_ms": 800
+     "cast_time_ms": 800,
+     "csd": "data/statdescriptions/specific_skill_stat_descriptions/essence_drain.csd"
     }
    },
-   "meta_support": null
+   "meta_support": null,
+   "csd": "data/statdescriptions/specific_skill_stat_descriptions/essence_drain.csd"
   },
   "Controlled Destruction": {
    "cast_time_ms": 0,
@@ -66641,10 +66914,12 @@
       "CreatesFissure",
       "Duration"
      ],
-     "cast_time_ms": 1000
+     "cast_time_ms": 1000,
+     "csd": "data/statdescriptions/specific_skill_stat_descriptions/new_sunder/statset_0.csd"
     }
    },
-   "meta_support": null
+   "meta_support": null,
+   "csd": "data/statdescriptions/specific_skill_stat_descriptions/new_sunder/statset_0.csd"
   },
   "Frostbolt": {
    "quality": {
@@ -67185,10 +67460,12 @@
       "Area",
       "UsableWhileMoving"
      ],
-     "cast_time_ms": 800
+     "cast_time_ms": 800,
+     "csd": "data/statdescriptions/specific_skill_stat_descriptions/frost_bolt.csd"
     }
    },
-   "meta_support": null
+   "meta_support": null,
+   "csd": "data/statdescriptions/specific_skill_stat_descriptions/frost_bolt.csd"
   },
   "Elemental Focus": {
    "cast_time_ms": 0,
@@ -68833,7 +69110,8 @@
    "duration_ms": null,
    "projectile_collision": null,
    "weapons": null,
-   "meta_support": null
+   "meta_support": null,
+   "csd": "data/statdescriptions/specific_skill_stat_descriptions/vulnerability.csd"
   },
   "Withering Touch": {
    "cast_time_ms": 0,
@@ -69176,7 +69454,9 @@
      "Damage",
      "UsableWhileShapeshifted"
     ],
-    "cast_time_ms": 1000
+    "cast_time_ms": 1000,
+    "csd": "data/statdescriptions/specific_skill_stat_descriptions/plague_bearer_nova.csd",
+    "radius": 18
    },
    "tab": {
     "label": "Plague Bearer",
@@ -69198,7 +69478,8 @@
     ],
     "cast_time_ms": 0
    },
-   "meta_support": null
+   "meta_support": null,
+   "csd": "data/statdescriptions/specific_skill_stat_descriptions/plague_bearer_nova.csd"
   },
   "Feeding Frenzy I": {
    "cast_time_ms": 0,
@@ -69821,7 +70102,8 @@
       "AttackInPlace",
       "Sustained"
      ],
-     "cast_time_ms": 1000
+     "cast_time_ms": 1000,
+     "csd": "data/statdescriptions/specific_skill_stat_descriptions/artillery_ballista_projectile.csd"
     }
    },
    "hit": {
@@ -69849,7 +70131,8 @@
      "AttackInPlace",
      "Sustained"
     ],
-    "cast_time_ms": 1000
+    "cast_time_ms": 1000,
+    "csd": "data/statdescriptions/specific_skill_stat_descriptions/artillery_ballista_projectile.csd"
    },
    "tab": {
     "label": "Ballista",
@@ -69880,7 +70163,8 @@
     "life_mult": 1.0,
     "ballista": true,
     "armour": 100
-   }
+   },
+   "csd": "data/statdescriptions/specific_skill_stat_descriptions/artillery_ballista_projectile.csd"
   },
   "Second Wind I": {
    "cast_time_ms": 0,
@@ -70298,7 +70582,8 @@
    "flags": [
     "cannot_cancel_skill_before_contact_point"
    ],
-   "meta_support": null
+   "meta_support": null,
+   "csd": "data/statdescriptions/specific_skill_stat_descriptions/seismic_cry.csd"
   },
   "Earthshatter": {
    "quality": {
@@ -70755,10 +71040,12 @@
       "CanCreateStoneElementals",
       "Limit"
      ],
-     "cast_time_ms": 1000
+     "cast_time_ms": 1000,
+     "csd": "data/statdescriptions/specific_skill_stat_descriptions/earthshatter/statset_0.csd"
     }
    },
-   "meta_support": null
+   "meta_support": null,
+   "csd": "data/statdescriptions/specific_skill_stat_descriptions/earthshatter/statset_0.csd"
   },
   "Flame Wall": {
    "quality": {
@@ -71187,7 +71474,8 @@
    "duration_ms": null,
    "projectile_collision": null,
    "weapons": null,
-   "meta_support": null
+   "meta_support": null,
+   "csd": "data/statdescriptions/specific_skill_stat_descriptions/flame_wall.csd"
   },
   "Impending Doom": {
    "cast_time_ms": 0,
@@ -71445,7 +71733,8 @@
       "InbuiltTrigger",
       "SkillGrantedBySupport"
      ],
-     "cast_time_ms": 1000
+     "cast_time_ms": 1000,
+     "csd": "data/statdescriptions/specific_skill_stat_descriptions/doom_blast.csd"
     }
    },
    "meta_support": null
@@ -71797,7 +72086,8 @@
    "duration_ms": null,
    "projectile_collision": null,
    "weapons": null,
-   "meta_support": null
+   "meta_support": null,
+   "csd": "data/statdescriptions/specific_skill_stat_descriptions/hexblast.csd"
   },
   "Lifetap": {
    "cast_time_ms": 0,
@@ -72317,10 +72607,12 @@
       "Area",
       "Totemable"
      ],
-     "cast_time_ms": 1000
+     "cast_time_ms": 1000,
+     "csd": "data/statdescriptions/specific_skill_stat_descriptions/boneshatter.csd"
     }
    },
-   "meta_support": null
+   "meta_support": null,
+   "csd": "data/statdescriptions/specific_skill_stat_descriptions/boneshatter.csd"
   },
   "Eye of Winter": {
    "quality": {
@@ -72631,7 +72923,8 @@
    "duration_ms": null,
    "projectile_collision": 2,
    "weapons": null,
-   "meta_support": null
+   "meta_support": null,
+   "csd": "data/statdescriptions/specific_skill_stat_descriptions/eye_of_winter_new.csd"
   },
   "Tornado": {
    "quality": {
@@ -72985,7 +73278,8 @@
    "duration_ms": 8000,
    "projectile_collision": null,
    "weapons": null,
-   "meta_support": null
+   "meta_support": null,
+   "csd": "data/statdescriptions/specific_skill_stat_descriptions/tornado.csd"
   },
   "Overcharge": {
    "cast_time_ms": 0,
@@ -73394,7 +73688,8 @@
    "flags": [
     "never_shock"
    ],
-   "meta_support": null
+   "meta_support": null,
+   "csd": "data/statdescriptions/specific_skill_stat_descriptions/lightning_conduit.csd"
   },
   "Volcanic Fissure": {
    "quality": {
@@ -73665,7 +73960,8 @@
     "One Hand Maces",
     "Two Hand Maces"
    ],
-   "meta_support": null
+   "meta_support": null,
+   "csd": "data/statdescriptions/specific_skill_stat_descriptions/volcanic_fissure.csd"
   },
   "Rapid Assault": {
    "quality": {
@@ -74082,7 +74378,8 @@
       "Duration",
       "AttackInPlace"
      ],
-     "cast_time_ms": 1000
+     "cast_time_ms": 1000,
+     "csd": "data/statdescriptions/specific_skill_stat_descriptions/rapid_assault.csd"
     },
     "RapidAssaultDetonation": {
      "constant": {
@@ -74231,10 +74528,12 @@
       "Duration",
       "AttackInPlace"
      ],
-     "cast_time_ms": 1000
+     "cast_time_ms": 1000,
+     "csd": "data/statdescriptions/specific_skill_stat_descriptions/rapid_assault.csd"
     }
    },
-   "meta_support": null
+   "meta_support": null,
+   "csd": "data/statdescriptions/specific_skill_stat_descriptions/rapid_assault.csd"
   },
   "Disengage": {
    "quality": {
@@ -74699,10 +74998,12 @@
       "GeneratesCharges",
       "SkillConsumesParried"
      ],
-     "cast_time_ms": 1000
+     "cast_time_ms": 1000,
+     "csd": "data/statdescriptions/specific_skill_stat_descriptions/disengage.csd"
     }
    },
-   "meta_support": null
+   "meta_support": null,
+   "csd": "data/statdescriptions/specific_skill_stat_descriptions/disengage.csd"
   },
   "Blood Hunt": {
    "quality": {
@@ -75287,10 +75588,12 @@
       "SkillConsumesBleeding",
       "AttackInPlace"
      ],
-     "cast_time_ms": 1000
+     "cast_time_ms": 1000,
+     "csd": "data/statdescriptions/specific_skill_stat_descriptions/blood_hunt.csd"
     }
    },
-   "meta_support": null
+   "meta_support": null,
+   "csd": "data/statdescriptions/specific_skill_stat_descriptions/blood_hunt.csd"
   },
   "Whirling Slash": {
    "quality": {
@@ -75712,10 +76015,12 @@
       "Wind",
       "InteractsWithElementalGround"
      ],
-     "cast_time_ms": 1000
+     "cast_time_ms": 1000,
+     "csd": "data/statdescriptions/specific_skill_stat_descriptions/whirling_slash.csd"
     }
    },
-   "meta_support": null
+   "meta_support": null,
+   "csd": "data/statdescriptions/specific_skill_stat_descriptions/whirling_slash.csd"
   },
   "Spearfield": {
    "quality": {
@@ -76088,7 +76393,8 @@
      "Duration",
      "AttackInPlace"
     ],
-    "cast_time_ms": 1000
+    "cast_time_ms": 1000,
+    "csd": "data/statdescriptions/specific_skill_stat_descriptions/spearfield/statset_0.csd"
    },
    "tab": {
     "label": "Spearfield",
@@ -76111,9 +76417,11 @@
      "Duration",
      "AttackInPlace"
     ],
-    "cast_time_ms": 1000
+    "cast_time_ms": 1000,
+    "csd": "data/statdescriptions/specific_skill_stat_descriptions/spearfield/statset_0.csd"
    },
-   "meta_support": null
+   "meta_support": null,
+   "csd": "data/statdescriptions/specific_skill_stat_descriptions/spearfield/statset_0.csd"
   },
   "Lightning Spear": {
    "quality": {
@@ -76588,10 +76896,12 @@
       "SkillConsumesFrenzyChargesOnUse",
       "MirageArcherCanUse"
      ],
-     "cast_time_ms": 1000
+     "cast_time_ms": 1000,
+     "csd": "data/statdescriptions/specific_skill_stat_descriptions/lightning_spear/statset_0.csd"
     }
    },
-   "meta_support": null
+   "meta_support": null,
+   "csd": "data/statdescriptions/specific_skill_stat_descriptions/lightning_spear/statset_0.csd"
   },
   "Glacial Lance": {
    "quality": {
@@ -77150,10 +77460,12 @@
       "ProjectilesNumberModifiersNotApplied",
       "MirageArcherCanUse"
      ],
-     "cast_time_ms": 1000
+     "cast_time_ms": 1000,
+     "csd": "data/statdescriptions/specific_skill_stat_descriptions/glacial_lance/statset_0.csd"
     }
    },
-   "meta_support": null
+   "meta_support": null,
+   "csd": "data/statdescriptions/specific_skill_stat_descriptions/glacial_lance/statset_0.csd"
   },
   "Whirling Assault": {
    "quality": {
@@ -77924,7 +78236,8 @@
       "Area",
       "Totemable"
      ],
-     "cast_time_ms": 1000
+     "cast_time_ms": 1000,
+     "csd": "data/statdescriptions/specific_skill_stat_descriptions/rolling_slam.csd"
     }
    },
    "hit": {
@@ -77945,7 +78258,9 @@
      "Area",
      "Totemable"
     ],
-    "cast_time_ms": 1000
+    "cast_time_ms": 1000,
+    "csd": "data/statdescriptions/specific_skill_stat_descriptions/rolling_slam.csd",
+    "radius": 14
    },
    "tab": {
     "label": "Rolling Slam",
@@ -77965,9 +78280,11 @@
      "Area",
      "Totemable"
     ],
-    "cast_time_ms": 1000
+    "cast_time_ms": 1000,
+    "csd": "data/statdescriptions/specific_skill_stat_descriptions/rolling_slam.csd"
    },
-   "meta_support": null
+   "meta_support": null,
+   "csd": "data/statdescriptions/specific_skill_stat_descriptions/rolling_slam.csd"
   },
   "Escape Shot": {
    "quality": {
@@ -78553,10 +78870,12 @@
       "Cold",
       "AttackInPlace"
      ],
-     "cast_time_ms": 1000
+     "cast_time_ms": 1000,
+     "csd": "data/statdescriptions/specific_skill_stat_descriptions/ice_fragments.csd"
     }
    },
-   "meta_support": null
+   "meta_support": null,
+   "csd": "data/statdescriptions/specific_skill_stat_descriptions/escape_shot.csd"
   },
   "Supercharged Slam": {
    "quality": {
@@ -78869,7 +79188,8 @@
     "aftershock_radius_+_per_previous_aftershock": 4,
     "aftershock_delay_ms": 250
    },
-   "meta_support": null
+   "meta_support": null,
+   "csd": "data/statdescriptions/specific_skill_stat_descriptions/supercharged_slam/statset_0.csd"
   },
   "Wind Blast": {
    "quality": {
@@ -79184,7 +79504,8 @@
    "weapons": [
     "Quarterstaves"
    ],
-   "meta_support": null
+   "meta_support": null,
+   "csd": "data/statdescriptions/specific_skill_stat_descriptions/wind_blast.csd"
   },
   "Wave of Frost": {
    "quality": {
@@ -79571,7 +79892,8 @@
    "weapons": [
     "Quarterstaves"
    ],
-   "meta_support": null
+   "meta_support": null,
+   "csd": "data/statdescriptions/specific_skill_stat_descriptions/wave_of_frost.csd"
   },
   "Ice Strike": {
    "quality": {
@@ -80710,10 +81032,12 @@
       "SkillConsumesFreeze",
       "CreatesFissure"
      ],
-     "cast_time_ms": 1000
+     "cast_time_ms": 1000,
+     "csd": "data/statdescriptions/specific_skill_stat_descriptions/glacial_cascade_attack.csd"
     }
    },
-   "meta_support": null
+   "meta_support": null,
+   "csd": "data/statdescriptions/specific_skill_stat_descriptions/glacial_cascade_attack.csd"
   },
   "Comet": {
    "quality": {
@@ -81332,10 +81656,12 @@
       "AreaSpell",
       "Invokable"
      ],
-     "cast_time_ms": 1000
+     "cast_time_ms": 1000,
+     "csd": "data/statdescriptions/specific_skill_stat_descriptions/comet.csd"
     }
    },
-   "meta_support": null
+   "meta_support": null,
+   "csd": "data/statdescriptions/specific_skill_stat_descriptions/comet.csd"
   },
   "Artillery Ballista": {
    "quality": {
@@ -81764,7 +82090,9 @@
      "UsedByProxy",
      "AttackInPlace"
     ],
-    "cast_time_ms": 1000
+    "cast_time_ms": 1000,
+    "csd": "data/statdescriptions/specific_skill_stat_descriptions/ripwire_arrow.csd",
+    "radius": 25
    },
    "tab": {
     "label": "Ballista",
@@ -81795,7 +82123,8 @@
     "life_mult": 1.0,
     "ballista": true,
     "armour": 100
-   }
+   },
+   "csd": "data/statdescriptions/specific_skill_stat_descriptions/ripwire_arrow.csd"
   },
   "Mana Tempest": {
    "quality": {
@@ -82028,7 +82357,8 @@
    "duration_ms": null,
    "projectile_collision": null,
    "weapons": null,
-   "meta_support": null
+   "meta_support": null,
+   "csd": "data/statdescriptions/specific_skill_stat_descriptions/mana_tempest.csd"
   },
   "Killing Palm": {
    "quality": {
@@ -82302,7 +82632,8 @@
    "flags": [
     "global_always_hit"
    ],
-   "meta_support": null
+   "meta_support": null,
+   "csd": "data/statdescriptions/specific_skill_stat_descriptions/killing_palm.csd"
   },
   "Shattering Palm": {
    "quality": {
@@ -82801,10 +83132,12 @@
       "InbuiltTrigger",
       "AttackInPlace"
      ],
-     "cast_time_ms": 1000
+     "cast_time_ms": 1000,
+     "csd": "data/statdescriptions/specific_skill_stat_descriptions/triggered_freezing_word_explosion.csd"
     }
    },
-   "meta_support": null
+   "meta_support": null,
+   "csd": "data/statdescriptions/specific_skill_stat_descriptions/shattering_palm.csd"
   },
   "Volcano": {
    "quality": {
@@ -83440,7 +83773,8 @@
       "Sustained",
       "GamepadDeflectable"
      ],
-     "cast_time_ms": 800
+     "cast_time_ms": 800,
+     "csd": "data/statdescriptions/specific_skill_stat_descriptions/volcano/statset_0.csd"
     },
     "VolcanoSlamPlayer": {
      "constant": {
@@ -83677,10 +84011,12 @@
       "Sustained",
       "GamepadDeflectable"
      ],
-     "cast_time_ms": 800
+     "cast_time_ms": 800,
+     "csd": "data/statdescriptions/specific_skill_stat_descriptions/volcano/statset_0.csd"
     }
    },
-   "meta_support": null
+   "meta_support": null,
+   "csd": "data/statdescriptions/specific_skill_stat_descriptions/volcano/statset_0.csd"
   },
   "Wolf Pack": {
    "quality": {
@@ -84152,7 +84488,8 @@
    "weapons": [
     "Bows"
    ],
-   "meta_support": null
+   "meta_support": null,
+   "csd": "data/statdescriptions/specific_skill_stat_descriptions/spiral_volley.csd"
   },
   "Pounce": {
    "quality": {
@@ -84628,7 +84965,8 @@
      "number_of_wolves_allowed": 8
     }
    },
-   "meta_support": null
+   "meta_support": null,
+   "csd": "data/statdescriptions/specific_skill_stat_descriptions/wolf_pounce/statset_0.csd"
   },
   "Rampage": {
    "quality": {
@@ -84980,7 +85318,8 @@
    "weapons": [
     "Talismans"
    ],
-   "meta_support": null
+   "meta_support": null,
+   "csd": "data/statdescriptions/specific_skill_stat_descriptions/bear_rampage.csd"
   },
   "Shock Conduction": {
    "cast_time_ms": 0,
@@ -85414,7 +85753,8 @@
    "duration_ms": 12000,
    "projectile_collision": null,
    "weapons": null,
-   "meta_support": null
+   "meta_support": null,
+   "csd": "data/statdescriptions/specific_skill_stat_descriptions/thunderstorm.csd"
   },
   "Ignite I": {
    "cast_time_ms": 0,
@@ -86037,10 +86377,12 @@
       "ConsumesRage",
       "Triggerable"
      ],
-     "cast_time_ms": 1000
+     "cast_time_ms": 1000,
+     "csd": "data/statdescriptions/specific_skill_stat_descriptions/furious_slam.csd"
     }
    },
-   "meta_support": null
+   "meta_support": null,
+   "csd": "data/statdescriptions/specific_skill_stat_descriptions/furious_slam.csd"
   },
   "Ferocious Roar": {
    "quality": {
@@ -86353,7 +86695,8 @@
    "meta_support": {
     "chance_to_cast_on_bear_warcry_%": 100,
     "base_skill_area_of_effect_+%": 50
-   }
+   },
+   "csd": "data/statdescriptions/specific_skill_stat_descriptions/ferocious_roar.csd"
   },
   "Cast on Elemental Ailment": {
    "quality": {
@@ -87394,7 +87737,8 @@
       }
      }
     }
-   }
+   },
+   "csd": "data/statdescriptions/specific_skill_stat_descriptions/create_illusion.csd"
   },
   "Ghost Dance": {
    "quality": {
@@ -87538,7 +87882,8 @@
    "duration_ms": null,
    "projectile_collision": null,
    "weapons": null,
-   "meta_support": null
+   "meta_support": null,
+   "csd": "data/statdescriptions/specific_skill_stat_descriptions/ghost_dance.csd"
   },
   "Bind Spectre": {
    "quality": {
@@ -87760,7 +88105,8 @@
    "duration_ms": null,
    "projectile_collision": null,
    "weapons": null,
-   "meta_support": null
+   "meta_support": null,
+   "csd": "data/statdescriptions/specific_skill_stat_descriptions/bind_spectre.csd"
   },
   "Ancestral Warrior Totem": {
    "quality": {
@@ -88076,7 +88422,8 @@
     "life_mult": 1.0,
     "ballista": false,
     "armour": 0
-   }
+   },
+   "csd": "data/statdescriptions/specific_skill_stat_descriptions/ancestral_warrior_totem.csd"
   },
   "Spell Totem": {
    "quality": {
@@ -88434,7 +88781,8 @@
     "life_mult": 1.0,
     "ballista": false,
     "armour": 100
-   }
+   },
+   "csd": "data/statdescriptions/specific_skill_stat_descriptions/summon_meta_totem_spell.csd"
   },
   "Explosive Grenade": {
    "quality": {
@@ -88793,7 +89141,8 @@
    "weapons": [
     "Crossbows"
    ],
-   "meta_support": null
+   "meta_support": null,
+   "csd": "data/statdescriptions/specific_skill_stat_descriptions/explosive_grenade.csd"
   },
   "Flash Grenade": {
    "quality": {
@@ -89150,7 +89499,8 @@
    "weapons": [
     "Crossbows"
    ],
-   "meta_support": null
+   "meta_support": null,
+   "csd": "data/statdescriptions/specific_skill_stat_descriptions/flash_grenade.csd"
   },
   "Oil Grenade": {
    "quality": {
@@ -89511,7 +89861,8 @@
    "part": {
     "skill_main_hand_total_attack_fire_damage_permyriad_to_add_as_unscalable_damage_to_oil_ground_ignite": 15000
    },
-   "meta_support": null
+   "meta_support": null,
+   "csd": "data/statdescriptions/specific_skill_stat_descriptions/oil_grenade/statset_0.csd"
   },
   "Gas Grenade": {
    "quality": {
@@ -90027,7 +90378,8 @@
       "DetonatesAfterTime",
       "MirageArcherCanUse"
      ],
-     "cast_time_ms": 1000
+     "cast_time_ms": 1000,
+     "csd": "data/statdescriptions/specific_skill_stat_descriptions/toxic_grenade/statset_0.csd"
     },
     "ToxicGrenadeCloudExplosionPlayer": {
      "constant": {
@@ -90183,10 +90535,12 @@
       "DetonatesAfterTime",
       "MirageArcherCanUse"
      ],
-     "cast_time_ms": 1000
+     "cast_time_ms": 1000,
+     "csd": "data/statdescriptions/specific_skill_stat_descriptions/toxic_grenade/statset_0.csd"
     }
    },
-   "meta_support": null
+   "meta_support": null,
+   "csd": "data/statdescriptions/specific_skill_stat_descriptions/toxic_grenade/statset_0.csd"
   },
   "Voltaic Grenade": {
    "quality": {
@@ -90586,7 +90940,8 @@
    "flags": [
     "base_lightning_damage_can_electrocute"
    ],
-   "meta_support": null
+   "meta_support": null,
+   "csd": "data/statdescriptions/specific_skill_stat_descriptions/shock_grenade.csd"
   },
   "Pain Offering": {
    "quality": {
@@ -90935,7 +91290,8 @@
    "duration_ms": 6000,
    "projectile_collision": null,
    "weapons": null,
-   "meta_support": null
+   "meta_support": null,
+   "csd": "data/statdescriptions/specific_skill_stat_descriptions/pain_offering.csd"
   },
   "Tempest Flurry": {
    "quality": {
@@ -91782,7 +92138,8 @@
      "cast_time_ms": 1000
     }
    },
-   "meta_support": null
+   "meta_support": null,
+   "csd": "data/statdescriptions/specific_skill_stat_descriptions/staggering_palm.csd"
   },
   "Charged Staff": {
    "quality": {
@@ -92237,10 +92594,12 @@
       "AttackInPlace",
       "Lightning"
      ],
-     "cast_time_ms": 750
+     "cast_time_ms": 750,
+     "csd": "data/statdescriptions/specific_skill_stat_descriptions/charged_staff_shockwave.csd"
     }
    },
-   "meta_support": null
+   "meta_support": null,
+   "csd": "data/statdescriptions/specific_skill_stat_descriptions/charged_staff.csd"
   },
   "Siphoning Strike": {
    "quality": {
@@ -92659,10 +93018,12 @@
       "GeneratesCharges",
       "CannotSpiritStrike"
      ],
-     "cast_time_ms": 1000
+     "cast_time_ms": 1000,
+     "csd": "data/statdescriptions/specific_skill_stat_descriptions/siphoning_strike.csd"
     }
    },
-   "meta_support": null
+   "meta_support": null,
+   "csd": "data/statdescriptions/specific_skill_stat_descriptions/siphoning_strike.csd"
   },
   "Tempest Bell": {
    "quality": {
@@ -93259,7 +93620,8 @@
       "AttackInPlace",
       "SpecialAncestralBoost"
      ],
-     "cast_time_ms": 1000
+     "cast_time_ms": 1000,
+     "csd": "data/statdescriptions/specific_skill_stat_descriptions/tempest_bell/statset_0.csd"
     }
    },
    "hit": {
@@ -93290,7 +93652,9 @@
      "AttackInPlace",
      "SpecialAncestralBoost"
     ],
-    "cast_time_ms": 1000
+    "cast_time_ms": 1000,
+    "csd": "data/statdescriptions/specific_skill_stat_descriptions/tempest_bell/statset_0.csd",
+    "radius": 21
    },
    "tab": {
     "label": "Tempest Bell",
@@ -93320,9 +93684,11 @@
      "AttackInPlace",
      "SpecialAncestralBoost"
     ],
-    "cast_time_ms": 1000
+    "cast_time_ms": 1000,
+    "csd": "data/statdescriptions/specific_skill_stat_descriptions/tempest_bell/statset_0.csd"
    },
-   "meta_support": null
+   "meta_support": null,
+   "csd": "data/statdescriptions/specific_skill_stat_descriptions/tempest_bell/statset_0.csd"
   },
   "Frozen Locus": {
    "quality": {
@@ -93737,7 +94103,9 @@
      "ToggleSpawnedObjectTargetable_DefaultOn",
      "Limit"
     ],
-    "cast_time_ms": 1000
+    "cast_time_ms": 1000,
+    "csd": "data/statdescriptions/specific_skill_stat_descriptions/frozen_locus/statset_0.csd",
+    "radius": 34
    },
    "tab": {
     "label": "Crystal",
@@ -93763,9 +94131,11 @@
      "ToggleSpawnedObjectTargetable_DefaultOn",
      "Limit"
     ],
-    "cast_time_ms": 1000
+    "cast_time_ms": 1000,
+    "csd": "data/statdescriptions/specific_skill_stat_descriptions/frozen_locus/statset_0.csd"
    },
-   "meta_support": null
+   "meta_support": null,
+   "csd": "data/statdescriptions/specific_skill_stat_descriptions/frozen_locus/statset_0.csd"
   },
   "Bonestorm": {
    "quality": {
@@ -94273,10 +94643,12 @@
       "Necrotic",
       "Totemable"
      ],
-     "cast_time_ms": 125
+     "cast_time_ms": 125,
+     "csd": "data/statdescriptions/specific_skill_stat_descriptions/bonestorm/statset_0.csd"
     }
    },
-   "meta_support": null
+   "meta_support": null,
+   "csd": "data/statdescriptions/specific_skill_stat_descriptions/bonestorm/statset_0.csd"
   },
   "Bone Cage": {
    "quality": {
@@ -94632,7 +95004,8 @@
    "flags": [
     "base_all_damage_can_pin"
    ],
-   "meta_support": null
+   "meta_support": null,
+   "csd": "data/statdescriptions/specific_skill_stat_descriptions/bone_cage.csd"
   },
   "Neural Overload": {
    "cast_time_ms": 0,
@@ -95139,7 +95512,8 @@
    "duration_ms": 15000,
    "projectile_collision": null,
    "weapons": null,
-   "meta_support": null
+   "meta_support": null,
+   "csd": "data/statdescriptions/specific_skill_stat_descriptions/unearth.csd"
   },
   "Detonating Arrow": {
    "quality": {
@@ -95450,7 +95824,8 @@
    "weapons": [
     "Bows"
    ],
-   "meta_support": null
+   "meta_support": null,
+   "csd": "data/statdescriptions/specific_skill_stat_descriptions/detonating_arrow.csd"
   },
   "Poisonburst Arrow": {
    "quality": {
@@ -95716,7 +96091,8 @@
    "weapons": [
     "Bows"
    ],
-   "meta_support": null
+   "meta_support": null,
+   "csd": "data/statdescriptions/specific_skill_stat_descriptions/poison_burst_arrow.csd"
   },
   "Toxic Growth": {
    "quality": {
@@ -96350,10 +96726,12 @@
       "Plant",
       "MirageArcherCanUse"
      ],
-     "cast_time_ms": 1000
+     "cast_time_ms": 1000,
+     "csd": "data/statdescriptions/specific_skill_stat_descriptions/toxic_growth/statset_0.csd"
     }
    },
-   "meta_support": null
+   "meta_support": null,
+   "csd": "data/statdescriptions/specific_skill_stat_descriptions/toxic_growth/statset_0.csd"
   },
   "Stormcaller Arrow": {
    "quality": {
@@ -96859,10 +97237,12 @@
       "Bow",
       "MirageArcherCanUse"
      ],
-     "cast_time_ms": 1000
+     "cast_time_ms": 1000,
+     "csd": "data/statdescriptions/specific_skill_stat_descriptions/stormcaller_arrow.csd"
     }
    },
-   "meta_support": null
+   "meta_support": null,
+   "csd": "data/statdescriptions/specific_skill_stat_descriptions/stormcaller_arrow.csd"
   },
   "Lightning Rod": {
    "quality": {
@@ -97175,7 +97555,8 @@
    "weapons": [
     "Bows"
    ],
-   "meta_support": null
+   "meta_support": null,
+   "csd": "data/statdescriptions/specific_skill_stat_descriptions/lightning_rod.csd"
   },
   "Snipe": {
    "quality": {
@@ -97600,7 +97981,8 @@
       "Cold",
       "SkillConsumesFreeze"
      ],
-     "cast_time_ms": 1000
+     "cast_time_ms": 1000,
+     "csd": "data/statdescriptions/specific_skill_stat_descriptions/snipe/statset_0.csd"
     },
     "SnipeFrozenExplosionPlayer": {
      "constant": {
@@ -97793,10 +98175,12 @@
       "Cold",
       "SkillConsumesFreeze"
      ],
-     "cast_time_ms": 1000
+     "cast_time_ms": 1000,
+     "csd": "data/statdescriptions/specific_skill_stat_descriptions/snipe/statset_0.csd"
     }
    },
-   "meta_support": null
+   "meta_support": null,
+   "csd": "data/statdescriptions/specific_skill_stat_descriptions/snipe/statset_0.csd"
   },
   "Gas Arrow": {
    "quality": {
@@ -98262,7 +98646,8 @@
       "Limit",
       "MirageArcherCanUse"
      ],
-     "cast_time_ms": 1000
+     "cast_time_ms": 1000,
+     "csd": "data/statdescriptions/specific_skill_stat_descriptions/gas_arrow/statset_0.csd"
     },
     "GasArrowGasExplosionPlayer": {
      "constant": {
@@ -98418,10 +98803,12 @@
       "Limit",
       "MirageArcherCanUse"
      ],
-     "cast_time_ms": 1000
+     "cast_time_ms": 1000,
+     "csd": "data/statdescriptions/specific_skill_stat_descriptions/gas_arrow/statset_0.csd"
     }
    },
-   "meta_support": null
+   "meta_support": null,
+   "csd": "data/statdescriptions/specific_skill_stat_descriptions/gas_arrow/statset_0.csd"
   },
   "Fireball": {
    "quality": {
@@ -98926,10 +99313,12 @@
       "Invokable",
       "UsableWhileMoving"
      ],
-     "cast_time_ms": 1200
+     "cast_time_ms": 1200,
+     "csd": "data/statdescriptions/specific_skill_stat_descriptions/fireball.csd"
     }
    },
-   "meta_support": null
+   "meta_support": null,
+   "csd": "data/statdescriptions/specific_skill_stat_descriptions/fireball.csd"
   },
   "Electrocuting Arrow": {
    "quality": {
@@ -99243,7 +99632,8 @@
    "flags": [
     "cannot_pierce"
    ],
-   "meta_support": null
+   "meta_support": null,
+   "csd": "data/statdescriptions/specific_skill_stat_descriptions/electrocuting_arrow.csd"
   },
   "Snap": {
    "quality": {
@@ -99803,7 +100193,8 @@
       "Cooldown",
       "ManualCooldownConsumption"
      ],
-     "cast_time_ms": 500
+     "cast_time_ms": 500,
+     "csd": "data/statdescriptions/specific_skill_stat_descriptions/snap.csd"
     },
     "SnapFirePlayer": {
      "constant": {
@@ -100005,10 +100396,12 @@
       "Cooldown",
       "ManualCooldownConsumption"
      ],
-     "cast_time_ms": 500
+     "cast_time_ms": 500,
+     "csd": "data/statdescriptions/specific_skill_stat_descriptions/snap.csd"
     }
    },
-   "meta_support": null
+   "meta_support": null,
+   "csd": "data/statdescriptions/specific_skill_stat_descriptions/snap.csd"
   },
   "Perfect Strike": {
    "quality": {
@@ -100865,7 +101258,8 @@
    "flags": [
     "cannot_be_empowered_by_warcries"
    ],
-   "meta_support": null
+   "meta_support": null,
+   "csd": "data/statdescriptions/specific_skill_stat_descriptions/resonating_shield.csd"
   },
   "Mana Remnants": {
    "quality": {
@@ -101010,7 +101404,8 @@
    "duration_ms": null,
    "projectile_collision": null,
    "weapons": null,
-   "meta_support": null
+   "meta_support": null,
+   "csd": "data/statdescriptions/specific_skill_stat_descriptions/mana_remnants.csd"
   },
   "Magma Barrier": {
    "quality": {
@@ -101308,7 +101703,9 @@
      "NonWeaponAttack",
      "NoAttackOrCastTime"
     ],
-    "cast_time_ms": 1000
+    "cast_time_ms": 1000,
+    "csd": "data/statdescriptions/specific_skill_stat_descriptions/magma_barrier_explosion.csd",
+    "radius": 28
    },
    "tab": {
     "label": "Buff",
@@ -101329,9 +101726,11 @@
      "Persistent",
      "GeneratesCharges"
     ],
-    "cast_time_ms": 0
+    "cast_time_ms": 0,
+    "csd": "data/statdescriptions/specific_skill_stat_descriptions/magma_barrier.csd"
    },
-   "meta_support": null
+   "meta_support": null,
+   "csd": "data/statdescriptions/specific_skill_stat_descriptions/magma_barrier.csd"
   },
   "Vine Arrow": {
    "quality": {
@@ -101884,10 +102283,12 @@
       "Plant",
       "MirageArcherCanUse"
      ],
-     "cast_time_ms": 1000
+     "cast_time_ms": 1000,
+     "csd": "data/statdescriptions/specific_skill_stat_descriptions/vine_arrow/statset_0.csd"
     }
    },
-   "meta_support": null
+   "meta_support": null,
+   "csd": "data/statdescriptions/specific_skill_stat_descriptions/vine_arrow/statset_0.csd"
   },
   "Rhoa Mount": {
    "quality": {
@@ -101952,7 +102353,8 @@
    "duration_ms": null,
    "projectile_collision": null,
    "weapons": null,
-   "meta_support": null
+   "meta_support": null,
+   "csd": "data/statdescriptions/specific_skill_stat_descriptions/summon_rhoa_mount.csd"
   },
   "Bursting Plague": {
    "cast_time_ms": 0,
@@ -102169,7 +102571,8 @@
    "duration_ms": 5000,
    "projectile_collision": null,
    "weapons": null,
-   "meta_support": null
+   "meta_support": null,
+   "csd": "data/statdescriptions/specific_skill_stat_descriptions/raging_spirits.csd"
   },
   "Biting Frost I": {
    "cast_time_ms": 0,
@@ -102602,7 +103005,8 @@
    "flags": [
     "always_pierce"
    ],
-   "meta_support": null
+   "meta_support": null,
+   "csd": "data/statdescriptions/specific_skill_stat_descriptions/twister.csd"
   },
   "Explosive Spear": {
    "quality": {
@@ -103078,7 +103482,8 @@
       "Detonator",
       "MirageArcherCanUse"
      ],
-     "cast_time_ms": 1000
+     "cast_time_ms": 1000,
+     "csd": "data/statdescriptions/specific_skill_stat_descriptions/explosive_spear/statset_0.csd"
     },
     "ExplosiveSpearInfusedExplodePlayer": {
      "constant": {
@@ -103282,10 +103687,12 @@
       "Detonator",
       "MirageArcherCanUse"
      ],
-     "cast_time_ms": 1000
+     "cast_time_ms": 1000,
+     "csd": "data/statdescriptions/specific_skill_stat_descriptions/explosive_spear/statset_0.csd"
     }
    },
-   "meta_support": null
+   "meta_support": null,
+   "csd": "data/statdescriptions/specific_skill_stat_descriptions/explosive_spear/statset_0.csd"
   },
   "Thunderous Leap": {
    "quality": {
@@ -103595,7 +104002,8 @@
    "weapons": [
     "Spears"
    ],
-   "meta_support": null
+   "meta_support": null,
+   "csd": "data/statdescriptions/specific_skill_stat_descriptions/thunderous_leap.csd"
   },
   "Wind Dancer": {
    "quality": {
@@ -103864,7 +104272,9 @@
      "NoAttackOrCastTime",
      "AttackInPlace"
     ],
-    "cast_time_ms": 1000
+    "cast_time_ms": 1000,
+    "csd": "data/statdescriptions/specific_skill_stat_descriptions/triggered_wind_dancer.csd",
+    "radius": 16
    },
    "tab": {
     "label": "Buff",
@@ -103885,9 +104295,11 @@
      "GainsStages",
      "AttackInPlace"
     ],
-    "cast_time_ms": 1000
+    "cast_time_ms": 1000,
+    "csd": "data/statdescriptions/specific_skill_stat_descriptions/wind_dancer.csd"
    },
-   "meta_support": null
+   "meta_support": null,
+   "csd": "data/statdescriptions/specific_skill_stat_descriptions/wind_dancer.csd"
   },
   "Deadly Herald": {
    "cast_time_ms": 0,
@@ -104379,7 +104791,8 @@
    "duration_ms": 2000,
    "projectile_collision": null,
    "weapons": null,
-   "meta_support": null
+   "meta_support": null,
+   "csd": "data/statdescriptions/specific_skill_stat_descriptions/profane_ritual.csd"
   },
   "Soul Offering": {
    "quality": {
@@ -104645,7 +105058,8 @@
    "duration_ms": 6000,
    "projectile_collision": null,
    "weapons": null,
-   "meta_support": null
+   "meta_support": null,
+   "csd": "data/statdescriptions/specific_skill_stat_descriptions/soul_offering.csd"
   },
   "Dark Effigy": {
    "quality": {
@@ -105083,7 +105497,8 @@
     "life_mult": 1.0,
     "ballista": false,
     "armour": 0
-   }
+   },
+   "csd": "data/statdescriptions/specific_skill_stat_descriptions/dark_effigy_projectile.csd"
   },
   "Bounty I": {
    "cast_time_ms": 0,
@@ -105506,7 +105921,8 @@
    "duration_ms": null,
    "projectile_collision": null,
    "weapons": null,
-   "meta_support": null
+   "meta_support": null,
+   "csd": "data/statdescriptions/specific_skill_stat_descriptions/grim_feast.csd"
   },
   "Innervate": {
    "cast_time_ms": 0,
@@ -105940,7 +106356,8 @@
    "duration_ms": 8000,
    "projectile_collision": null,
    "weapons": null,
-   "meta_support": null
+   "meta_support": null,
+   "csd": "data/statdescriptions/specific_skill_stat_descriptions/scavenged_plating.csd"
   },
   "Molten Blast": {
    "quality": {
@@ -106410,10 +106827,12 @@
       "AttackInPlace",
       "RangedAttack"
      ],
-     "cast_time_ms": 1000
+     "cast_time_ms": 1000,
+     "csd": "data/statdescriptions/specific_skill_stat_descriptions/molten_blast/statset_0.csd"
     }
    },
-   "meta_support": null
+   "meta_support": null,
+   "csd": "data/statdescriptions/specific_skill_stat_descriptions/molten_blast/statset_0.csd"
   },
   "Hammer of the Gods": {
    "quality": {
@@ -106730,7 +107149,8 @@
    "flags": [
     "global_always_hit"
    ],
-   "meta_support": null
+   "meta_support": null,
+   "csd": "data/statdescriptions/specific_skill_stat_descriptions/hammer_of_the_gods.csd"
   },
   "Living Bomb": {
    "quality": {
@@ -107081,7 +107501,8 @@
    "duration_ms": 15000,
    "projectile_collision": null,
    "weapons": null,
-   "meta_support": null
+   "meta_support": null,
+   "csd": "data/statdescriptions/specific_skill_stat_descriptions/living_bomb_player.csd"
   },
   "Stampede": {
    "quality": {
@@ -107549,10 +107970,12 @@
       "Jumping",
       "Totemable"
      ],
-     "cast_time_ms": 1000
+     "cast_time_ms": 1000,
+     "csd": "data/statdescriptions/specific_skill_stat_descriptions/stampede/statset_0.csd"
     }
    },
-   "meta_support": null
+   "meta_support": null,
+   "csd": "data/statdescriptions/specific_skill_stat_descriptions/stampede/statset_0.csd"
   },
   "Shield Wall": {
    "quality": {
@@ -107986,7 +108409,8 @@
    "weapons": [
     "Shields"
    ],
-   "meta_support": null
+   "meta_support": null,
+   "csd": "data/statdescriptions/specific_skill_stat_descriptions/shield_wall.csd"
   },
   "Fortifying Cry": {
    "quality": {
@@ -108536,10 +108960,12 @@
       "NoAttackOrCastTime",
       "AttackInPlace"
      ],
-     "cast_time_ms": 0
+     "cast_time_ms": 0,
+     "csd": "data/statdescriptions/specific_skill_stat_descriptions/fortifying_cry_shockwave.csd"
     }
    },
-   "meta_support": null
+   "meta_support": null,
+   "csd": "data/statdescriptions/specific_skill_stat_descriptions/fortifying_cry.csd"
   },
   "High Velocity Rounds": {
    "quality": {
@@ -108988,7 +109414,8 @@
       "Duration",
       "MirageArcherCanUse"
      ],
-     "cast_time_ms": 800
+     "cast_time_ms": 800,
+     "csd": "data/statdescriptions/specific_skill_stat_descriptions/high_velocity_rounds.csd"
     }
    },
    "hit": {
@@ -109027,7 +109454,8 @@
      "Duration",
      "MirageArcherCanUse"
     ],
-    "cast_time_ms": 800
+    "cast_time_ms": 800,
+    "csd": "data/statdescriptions/specific_skill_stat_descriptions/high_velocity_rounds.csd"
    },
    "tab": {
     "label": "Ammunition",
@@ -109050,7 +109478,8 @@
     ],
     "cast_time_ms": 1000
    },
-   "meta_support": null
+   "meta_support": null,
+   "csd": "data/statdescriptions/specific_skill_stat_descriptions/high_velocity_rounds.csd"
   },
   "Fragmentation Rounds": {
    "quality": {
@@ -109536,7 +109965,8 @@
       "Area",
       "MirageArcherCanUse"
      ],
-     "cast_time_ms": 1000
+     "cast_time_ms": 1000,
+     "csd": "data/statdescriptions/specific_skill_stat_descriptions/fragmentation_rounds/statset_0.csd"
     }
    },
    "hit": {
@@ -109574,7 +110004,8 @@
      "Area",
      "MirageArcherCanUse"
     ],
-    "cast_time_ms": 1000
+    "cast_time_ms": 1000,
+    "csd": "data/statdescriptions/specific_skill_stat_descriptions/fragmentation_rounds/statset_0.csd"
    },
    "tab": {
     "label": "Ammunition",
@@ -109595,7 +110026,8 @@
     ],
     "cast_time_ms": 800
    },
-   "meta_support": null
+   "meta_support": null,
+   "csd": "data/statdescriptions/specific_skill_stat_descriptions/fragmentation_rounds/statset_0.csd"
   },
   "Siege Cascade": {
    "quality": {
@@ -110078,7 +110510,8 @@
       "ProjectilesNumberModifiersNotApplied",
       "MirageArcherCanUse"
      ],
-     "cast_time_ms": 1000
+     "cast_time_ms": 1000,
+     "csd": "data/statdescriptions/specific_skill_stat_descriptions/siege_cascade.csd"
     }
    },
    "hit": {
@@ -110118,7 +110551,9 @@
      "ProjectilesNumberModifiersNotApplied",
      "MirageArcherCanUse"
     ],
-    "cast_time_ms": 1000
+    "cast_time_ms": 1000,
+    "csd": "data/statdescriptions/specific_skill_stat_descriptions/siege_cascade.csd",
+    "radius": 40
    },
    "tab": {
     "label": "Ammunition",
@@ -110140,7 +110575,8 @@
     ],
     "cast_time_ms": 1000
    },
-   "meta_support": null
+   "meta_support": null,
+   "csd": "data/statdescriptions/specific_skill_stat_descriptions/siege_cascade.csd"
   },
   "Armour Piercing Rounds": {
    "quality": {
@@ -110529,7 +110965,8 @@
      "Physical",
      "MirageArcherCanUse"
     ],
-    "cast_time_ms": 1000
+    "cast_time_ms": 1000,
+    "csd": "data/statdescriptions/specific_skill_stat_descriptions/armour_piercing_rounds.csd"
    },
    "tab": {
     "label": "Ammunition",
@@ -110550,7 +110987,8 @@
     ],
     "cast_time_ms": 600
    },
-   "meta_support": null
+   "meta_support": null,
+   "csd": "data/statdescriptions/specific_skill_stat_descriptions/armour_piercing_rounds.csd"
   },
   "Explosive Shot": {
    "quality": {
@@ -110866,7 +111304,8 @@
      "Detonator",
      "MirageArcherCanUse"
     ],
-    "cast_time_ms": 1000
+    "cast_time_ms": 1000,
+    "csd": "data/statdescriptions/specific_skill_stat_descriptions/explosive_shot.csd"
    },
    "tab": {
     "label": "Ammunition",
@@ -110888,7 +111327,8 @@
     ],
     "cast_time_ms": 1500
    },
-   "meta_support": null
+   "meta_support": null,
+   "csd": "data/statdescriptions/specific_skill_stat_descriptions/explosive_shot.csd"
   },
   "Incendiary Shot": {
    "quality": {
@@ -111254,7 +111694,9 @@
      "UsableWhileMoving",
      "MirageArcherCanUse"
     ],
-    "cast_time_ms": 1000
+    "cast_time_ms": 1000,
+    "csd": "data/statdescriptions/specific_skill_stat_descriptions/incendiary_shot.csd",
+    "radius": 19
    },
    "tab": {
     "label": "Ammunition",
@@ -111275,7 +111717,8 @@
     ],
     "cast_time_ms": 800
    },
-   "meta_support": null
+   "meta_support": null,
+   "csd": "data/statdescriptions/specific_skill_stat_descriptions/incendiary_shot.csd"
   },
   "Rapid Shot": {
    "quality": {
@@ -111625,7 +112068,8 @@
      "Fire",
      "MirageArcherCanUse"
     ],
-    "cast_time_ms": 1000
+    "cast_time_ms": 1000,
+    "csd": "data/statdescriptions/specific_skill_stat_descriptions/rapid_shot.csd"
    },
    "tab": {
     "label": "Ammunition",
@@ -111647,7 +112091,8 @@
     ],
     "cast_time_ms": 1200
    },
-   "meta_support": null
+   "meta_support": null,
+   "csd": "data/statdescriptions/specific_skill_stat_descriptions/rapid_shot.csd"
   },
   "Glacial Bolt": {
    "quality": {
@@ -112135,7 +112580,8 @@
       "Duration",
       "MirageArcherCanUse"
      ],
-     "cast_time_ms": 800
+     "cast_time_ms": 800,
+     "csd": "data/statdescriptions/specific_skill_stat_descriptions/glacial_bolt.csd"
     }
    },
    "hit": {
@@ -112176,7 +112622,8 @@
      "Duration",
      "MirageArcherCanUse"
     ],
-    "cast_time_ms": 800
+    "cast_time_ms": 800,
+    "csd": "data/statdescriptions/specific_skill_stat_descriptions/glacial_bolt.csd"
    },
    "tab": {
     "label": "Ammunition",
@@ -112199,7 +112646,8 @@
     ],
     "cast_time_ms": 1000
    },
-   "meta_support": null
+   "meta_support": null,
+   "csd": "data/statdescriptions/specific_skill_stat_descriptions/glacial_bolt.csd"
   },
   "Permafrost Bolts": {
    "quality": {
@@ -112677,7 +113125,9 @@
      "UsableWhileMoving",
      "MirageArcherCanUse"
     ],
-    "cast_time_ms": 1000
+    "cast_time_ms": 1000,
+    "csd": "data/statdescriptions/specific_skill_stat_descriptions/permafrost_bolts.csd",
+    "radius": 27
    },
    "tab": {
     "label": "Ammunition",
@@ -112699,7 +113149,8 @@
     ],
     "cast_time_ms": 800
    },
-   "meta_support": null
+   "meta_support": null,
+   "csd": "data/statdescriptions/specific_skill_stat_descriptions/permafrost_bolts.csd"
   },
   "Hailstorm Rounds": {
    "quality": {
@@ -113174,7 +113625,9 @@
      "Rain",
      "MirageArcherCanUse"
     ],
-    "cast_time_ms": 1000
+    "cast_time_ms": 1000,
+    "csd": "data/statdescriptions/specific_skill_stat_descriptions/hailstorm_rounds.csd",
+    "radius": 10
    },
    "tab": {
     "label": "Ammunition",
@@ -113194,9 +113647,11 @@
      "UsableWhileMoving",
      "MirageArcherCanUse"
     ],
-    "cast_time_ms": 1000
+    "cast_time_ms": 1000,
+    "csd": "data/statdescriptions/specific_skill_stat_descriptions/hailstorm_rounds_ammo.csd"
    },
-   "meta_support": null
+   "meta_support": null,
+   "csd": "data/statdescriptions/specific_skill_stat_descriptions/hailstorm_rounds_ammo.csd"
   },
   "Ice Shards": {
    "quality": {
@@ -113805,7 +114260,8 @@
       "CannotChain",
       "MirageArcherCanUse"
      ],
-     "cast_time_ms": 1000
+     "cast_time_ms": 1000,
+     "csd": "data/statdescriptions/specific_skill_stat_descriptions/ice_shards.csd"
     }
    },
    "hit": {
@@ -113846,7 +114302,8 @@
      "CannotChain",
      "MirageArcherCanUse"
     ],
-    "cast_time_ms": 1000
+    "cast_time_ms": 1000,
+    "csd": "data/statdescriptions/specific_skill_stat_descriptions/ice_shards.csd"
    },
    "tab": {
     "label": "Ammunition",
@@ -113867,7 +114324,8 @@
     ],
     "cast_time_ms": 600
    },
-   "meta_support": null
+   "meta_support": null,
+   "csd": "data/statdescriptions/specific_skill_stat_descriptions/ice_shards.csd"
   },
   "Plasma Blast": {
    "quality": {
@@ -114308,7 +114766,8 @@
       "UsableWhileMoving",
       "MirageArcherCanUse"
      ],
-     "cast_time_ms": 1000
+     "cast_time_ms": 1000,
+     "csd": "data/statdescriptions/specific_skill_stat_descriptions/plasma_blast.csd"
     }
    },
    "hit": {
@@ -114345,7 +114804,8 @@
      "UsableWhileMoving",
      "MirageArcherCanUse"
     ],
-    "cast_time_ms": 1000
+    "cast_time_ms": 1000,
+    "csd": "data/statdescriptions/specific_skill_stat_descriptions/plasma_blast.csd"
    },
    "tab": {
     "label": "Ammunition",
@@ -114367,7 +114827,8 @@
     ],
     "cast_time_ms": 1000
    },
-   "meta_support": null
+   "meta_support": null,
+   "csd": "data/statdescriptions/specific_skill_stat_descriptions/plasma_blast.csd"
   },
   "Galvanic Shards": {
    "quality": {
@@ -114809,7 +115270,8 @@
       "UsableWhileMoving",
       "MirageArcherCanUse"
      ],
-     "cast_time_ms": 1000
+     "cast_time_ms": 1000,
+     "csd": "data/statdescriptions/specific_skill_stat_descriptions/galvanic_shards.csd"
     }
    },
    "hit": {
@@ -114847,7 +115309,8 @@
      "UsableWhileMoving",
      "MirageArcherCanUse"
     ],
-    "cast_time_ms": 1000
+    "cast_time_ms": 1000,
+    "csd": "data/statdescriptions/specific_skill_stat_descriptions/galvanic_shards.csd"
    },
    "tab": {
     "label": "Ammunition",
@@ -114868,7 +115331,8 @@
     ],
     "cast_time_ms": 600
    },
-   "meta_support": null
+   "meta_support": null,
+   "csd": "data/statdescriptions/specific_skill_stat_descriptions/galvanic_shards.csd"
   },
   "Stormblast Bolts": {
    "quality": {
@@ -115348,7 +115812,8 @@
       "Rain",
       "MirageArcherCanUse"
      ],
-     "cast_time_ms": 1000
+     "cast_time_ms": 1000,
+     "csd": "data/statdescriptions/specific_skill_stat_descriptions/stormblast_bolts/statset_0.csd"
     }
    },
    "hit": {
@@ -115388,7 +115853,9 @@
      "Rain",
      "MirageArcherCanUse"
     ],
-    "cast_time_ms": 1000
+    "cast_time_ms": 1000,
+    "csd": "data/statdescriptions/specific_skill_stat_descriptions/stormblast_bolts/statset_0.csd",
+    "radius": 8
    },
    "tab": {
     "label": "Ammunition",
@@ -115410,7 +115877,8 @@
     ],
     "cast_time_ms": 1000
    },
-   "meta_support": null
+   "meta_support": null,
+   "csd": "data/statdescriptions/specific_skill_stat_descriptions/stormblast_bolts/statset_0.csd"
   },
   "Shockburst Rounds": {
    "quality": {
@@ -115891,7 +116359,8 @@
       "Lightning",
       "MirageArcherCanUse"
      ],
-     "cast_time_ms": 1000
+     "cast_time_ms": 1000,
+     "csd": "data/statdescriptions/specific_skill_stat_descriptions/shockburst_rounds.csd"
     }
    },
    "hit": {
@@ -115929,7 +116398,8 @@
      "Lightning",
      "MirageArcherCanUse"
     ],
-    "cast_time_ms": 1000
+    "cast_time_ms": 1000,
+    "csd": "data/statdescriptions/specific_skill_stat_descriptions/shockburst_rounds.csd"
    },
    "tab": {
     "label": "Ammunition",
@@ -115950,7 +116420,8 @@
     ],
     "cast_time_ms": 800
    },
-   "meta_support": null
+   "meta_support": null,
+   "csd": "data/statdescriptions/specific_skill_stat_descriptions/shockburst_rounds.csd"
   },
   "Raging Cry": {
    "cast_time_ms": 0,
@@ -116868,10 +117339,12 @@
       "Bow",
       "ObjectDurability"
      ],
-     "cast_time_ms": 1000
+     "cast_time_ms": 1000,
+     "csd": "data/statdescriptions/specific_skill_stat_descriptions/shockchain_arrow/statset_0.csd"
     }
    },
-   "meta_support": null
+   "meta_support": null,
+   "csd": "data/statdescriptions/specific_skill_stat_descriptions/shockchain_arrow/statset_0.csd"
   },
   "Vaulting Impact": {
    "quality": {
@@ -117186,7 +117659,8 @@
     "exploit_debuff_attack_damage_to_convert_to_magnitude_%": 10,
     "broken_stance_hit_limit": 10
    },
-   "meta_support": null
+   "meta_support": null,
+   "csd": "data/statdescriptions/specific_skill_stat_descriptions/vaulting_impact/statset_0.csd"
   },
   "Storm Wave": {
    "quality": {
@@ -117499,7 +117973,8 @@
    "weapons": [
     "Quarterstaves"
    ],
-   "meta_support": null
+   "meta_support": null,
+   "csd": "data/statdescriptions/specific_skill_stat_descriptions/storm_wave.csd"
   },
   "Mantra of Destruction": {
    "quality": {
@@ -117651,7 +118126,8 @@
    "weapons": [
     "Quarterstaves"
    ],
-   "meta_support": null
+   "meta_support": null,
+   "csd": "data/statdescriptions/specific_skill_stat_descriptions/mantra_of_destruction.csd"
   },
   "Swift Affliction I": {
    "cast_time_ms": 0,
@@ -118526,7 +119002,8 @@
    "weapons": [
     "Bows"
    ],
-   "meta_support": null
+   "meta_support": null,
+   "csd": "data/statdescriptions/specific_skill_stat_descriptions/ice_shot.csd"
   },
   "War Banner": {
    "quality": {
@@ -118715,7 +119192,8 @@
    "duration_ms": null,
    "projectile_collision": null,
    "weapons": null,
-   "meta_support": null
+   "meta_support": null,
+   "csd": "data/statdescriptions/specific_skill_stat_descriptions/war_banner.csd"
   },
   "Defiance Banner": {
    "quality": {
@@ -118903,7 +119381,8 @@
    "duration_ms": null,
    "projectile_collision": null,
    "weapons": null,
-   "meta_support": null
+   "meta_support": null,
+   "csd": "data/statdescriptions/specific_skill_stat_descriptions/defiance_banner.csd"
   },
   "Dread Banner": {
    "quality": {
@@ -119092,7 +119571,8 @@
    "duration_ms": null,
    "projectile_collision": null,
    "weapons": null,
-   "meta_support": null
+   "meta_support": null,
+   "csd": "data/statdescriptions/specific_skill_stat_descriptions/dread_banner.csd"
   },
   "Freezing Mark": {
    "quality": {
@@ -119362,7 +119842,8 @@
    "duration_ms": 8000,
    "projectile_collision": null,
    "weapons": null,
-   "meta_support": null
+   "meta_support": null,
+   "csd": "data/statdescriptions/specific_skill_stat_descriptions/freezing_mark.csd"
   },
   "Voltaic Mark": {
    "quality": {
@@ -119632,7 +120113,8 @@
    "duration_ms": 8000,
    "projectile_collision": null,
    "weapons": null,
-   "meta_support": null
+   "meta_support": null,
+   "csd": "data/statdescriptions/specific_skill_stat_descriptions/voltaic_mark.csd"
   },
   "Hand of Chayula": {
    "quality": {
@@ -119904,7 +120386,8 @@
    "flags": [
     "global_always_hit"
    ],
-   "meta_support": null
+   "meta_support": null,
+   "csd": "data/statdescriptions/specific_skill_stat_descriptions/hand_of_chayula.csd"
   },
   "Time of Need": {
    "quality": {
@@ -120086,7 +120569,8 @@
    "duration_ms": null,
    "projectile_collision": null,
    "weapons": null,
-   "meta_support": null
+   "meta_support": null,
+   "csd": "data/statdescriptions/specific_skill_stat_descriptions/time_of_need.csd"
   },
   "Elemental Invocation": {
    "quality": {
@@ -120453,7 +120937,8 @@
    "duration_ms": null,
    "projectile_collision": null,
    "weapons": null,
-   "meta_support": null
+   "meta_support": null,
+   "csd": "data/statdescriptions/specific_skill_stat_descriptions/attrition.csd"
   },
   "Elemental Conflux": {
    "quality": {
@@ -120596,7 +121081,8 @@
    "duration_ms": 8000,
    "projectile_collision": null,
    "weapons": null,
-   "meta_support": null
+   "meta_support": null,
+   "csd": "data/statdescriptions/specific_skill_stat_descriptions/elemental_conflux.csd"
   },
   "Emergency Reload": {
    "quality": {
@@ -120863,7 +121349,8 @@
    "weapons": [
     "Crossbows"
    ],
-   "meta_support": null
+   "meta_support": null,
+   "csd": "data/statdescriptions/specific_skill_stat_descriptions/emergency_reload.csd"
   },
   "Font of Blood": {
    "cast_time_ms": 0,
@@ -121432,10 +121919,12 @@
       "Projectile",
       "MirageArcherCanUse"
      ],
-     "cast_time_ms": 1000
+     "cast_time_ms": 1000,
+     "csd": "data/statdescriptions/specific_skill_stat_descriptions/cluster_grenade.csd"
     }
    },
-   "meta_support": null
+   "meta_support": null,
+   "csd": "data/statdescriptions/specific_skill_stat_descriptions/cluster_grenade.csd"
   },
   "Tornado Shot": {
    "quality": {
@@ -121990,10 +122479,12 @@
       "ObjectDurability",
       "Wind"
      ],
-     "cast_time_ms": 1000
+     "cast_time_ms": 1000,
+     "csd": "data/statdescriptions/specific_skill_stat_descriptions/tornado_shot/statset_0.csd"
     }
    },
-   "meta_support": null
+   "meta_support": null,
+   "csd": "data/statdescriptions/specific_skill_stat_descriptions/tornado_shot/statset_0.csd"
   },
   "Charge Regulation": {
    "quality": {
@@ -122216,7 +122707,8 @@
    "duration_ms": null,
    "projectile_collision": null,
    "weapons": null,
-   "meta_support": null
+   "meta_support": null,
+   "csd": "data/statdescriptions/specific_skill_stat_descriptions/charge_regulation.csd"
   },
   "Holy Descent": {
    "cast_time_ms": 0,
@@ -122405,7 +122897,8 @@
    "weapons": [
     "Crossbows"
    ],
-   "meta_support": null
+   "meta_support": null,
+   "csd": "data/statdescriptions/specific_skill_stat_descriptions/shard_scavenger.csd"
   },
   "Double Barrel I": {
    "cast_time_ms": 0,
@@ -122778,7 +123271,8 @@
    "duration_ms": null,
    "projectile_collision": null,
    "weapons": null,
-   "meta_support": null
+   "meta_support": null,
+   "csd": "data/statdescriptions/specific_skill_stat_descriptions/overwhelming_presence.csd"
   },
   "Alchemist's Boon": {
    "quality": {
@@ -122961,7 +123455,8 @@
    "duration_ms": null,
    "projectile_collision": null,
    "weapons": null,
-   "meta_support": null
+   "meta_support": null,
+   "csd": "data/statdescriptions/specific_skill_stat_descriptions/alchemists_boon.csd"
   },
   "Reaper's Invocation": {
    "quality": {
@@ -123282,7 +123777,8 @@
    "duration_ms": null,
    "projectile_collision": null,
    "weapons": null,
-   "meta_support": null
+   "meta_support": null,
+   "csd": "data/statdescriptions/specific_skill_stat_descriptions/sacrifice.csd"
   },
   "Archmage": {
    "quality": {
@@ -123426,7 +123922,8 @@
    "duration_ms": null,
    "projectile_collision": null,
    "weapons": null,
-   "meta_support": null
+   "meta_support": null,
+   "csd": "data/statdescriptions/specific_skill_stat_descriptions/archmage.csd"
   },
   "Magnetic Salvo": {
    "quality": {
@@ -123885,10 +124382,12 @@
       "GroundTargetedProjectile",
       "MirageArcherCanUse"
      ],
-     "cast_time_ms": 1000
+     "cast_time_ms": 1000,
+     "csd": "data/statdescriptions/specific_skill_stat_descriptions/magnetic_salvo/statset_0.csd"
     }
    },
-   "meta_support": null
+   "meta_support": null,
+   "csd": "data/statdescriptions/specific_skill_stat_descriptions/magnetic_salvo/statset_0.csd"
   },
   "Freezing Salvo": {
    "quality": {
@@ -124282,7 +124781,8 @@
    "weapons": [
     "Bows"
    ],
-   "meta_support": null
+   "meta_support": null,
+   "csd": "data/statdescriptions/specific_skill_stat_descriptions/freezing_salvo.csd"
   },
   "Berserk": {
    "quality": {
@@ -124425,7 +124925,8 @@
    "duration_ms": null,
    "projectile_collision": null,
    "weapons": null,
-   "meta_support": null
+   "meta_support": null,
+   "csd": "data/statdescriptions/specific_skill_stat_descriptions/berserk.csd"
   },
   "Herald of Plague": {
    "quality": {
@@ -124622,7 +125123,8 @@
     "Crossbows",
     "Talismans"
    ],
-   "meta_support": null
+   "meta_support": null,
+   "csd": "data/statdescriptions/specific_skill_stat_descriptions/herald_of_plague.csd"
   },
   "Herald of Blood": {
    "quality": {
@@ -124934,7 +125436,9 @@
      "AttackInPlace",
      "NonWeaponAttack"
     ],
-    "cast_time_ms": 1000
+    "cast_time_ms": 1000,
+    "csd": "data/statdescriptions/specific_skill_stat_descriptions/herald_of_blood.csd",
+    "radius": 15
    },
    "tab": {
     "label": "Buff",
@@ -124962,9 +125466,11 @@
      "AttackInPlace",
      "NonWeaponAttack"
     ],
-    "cast_time_ms": 1000
+    "cast_time_ms": 1000,
+    "csd": "data/statdescriptions/specific_skill_stat_descriptions/herald_of_blood.csd"
    },
-   "meta_support": null
+   "meta_support": null,
+   "csd": "data/statdescriptions/specific_skill_stat_descriptions/herald_of_blood.csd"
   },
   "Ravenous Swarm": {
    "quality": {
@@ -125150,7 +125656,8 @@
    "duration_ms": null,
    "projectile_collision": null,
    "weapons": null,
-   "meta_support": null
+   "meta_support": null,
+   "csd": "data/statdescriptions/specific_skill_stat_descriptions/ravenous_swarm.csd"
   },
   "Mirage Archer": {
    "quality": {
@@ -125349,7 +125856,8 @@
       }
      }
     }
-   }
+   },
+   "csd": "data/statdescriptions/specific_skill_stat_descriptions/mirage_archer.csd"
   },
   "Combat Frenzy": {
    "quality": {
@@ -125491,7 +125999,8 @@
    "duration_ms": null,
    "projectile_collision": null,
    "weapons": null,
-   "meta_support": null
+   "meta_support": null,
+   "csd": "data/statdescriptions/specific_skill_stat_descriptions/combat_frenzy.csd"
   },
   "Gathering Storm": {
    "quality": {
@@ -125956,7 +126465,8 @@
       "Duration",
       "CannotSpiritStrike"
      ],
-     "cast_time_ms": 1000
+     "cast_time_ms": 1000,
+     "csd": "data/statdescriptions/specific_skill_stat_descriptions/gathering_storm/statset_0.csd"
     },
     "GatheringStormExplodePlayer": {
      "constant": {
@@ -126107,7 +126617,8 @@
       "Duration",
       "CannotSpiritStrike"
      ],
-     "cast_time_ms": 1000
+     "cast_time_ms": 1000,
+     "csd": "data/statdescriptions/specific_skill_stat_descriptions/gathering_storm/statset_0.csd"
     },
     "GatheringStormExplodeBetterPlayer": {
      "constant": {
@@ -126259,10 +126770,12 @@
       "Duration",
       "CannotSpiritStrike"
      ],
-     "cast_time_ms": 1000
+     "cast_time_ms": 1000,
+     "csd": "data/statdescriptions/specific_skill_stat_descriptions/gathering_storm/statset_0.csd"
     }
    },
-   "meta_support": null
+   "meta_support": null,
+   "csd": "data/statdescriptions/specific_skill_stat_descriptions/gathering_storm/statset_0.csd"
   },
   "Branching Fissures I": {
    "cast_time_ms": 0,
@@ -129675,10 +130188,12 @@
       "InteractsWithElementalGround",
       "MirageArcherCanUse"
      ],
-     "cast_time_ms": 1000
+     "cast_time_ms": 1000,
+     "csd": "data/statdescriptions/specific_skill_stat_descriptions/whirlwind_lance.csd"
     }
    },
-   "meta_support": null
+   "meta_support": null,
+   "csd": "data/statdescriptions/specific_skill_stat_descriptions/whirlwind_lance.csd"
   },
   "Primal Strikes": {
    "quality": {
@@ -130148,7 +130663,8 @@
       "SkillConsumesShock",
       "AttackInPlace"
      ],
-     "cast_time_ms": 1000
+     "cast_time_ms": 1000,
+     "csd": "data/statdescriptions/specific_skill_stat_descriptions/primal_strikes.csd"
     },
     "PrimalStrikesStagWavePlayer": {
      "constant": {
@@ -130298,10 +130814,12 @@
       "SkillConsumesShock",
       "AttackInPlace"
      ],
-     "cast_time_ms": 1000
+     "cast_time_ms": 1000,
+     "csd": "data/statdescriptions/specific_skill_stat_descriptions/primal_strikes.csd"
     }
    },
-   "meta_support": null
+   "meta_support": null,
+   "csd": "data/statdescriptions/specific_skill_stat_descriptions/primal_strikes.csd"
   },
   "Cull The Weak": {
    "quality": {
@@ -131316,10 +131834,12 @@
       "CreatesGroundEffect",
       "AttackInPlace"
      ],
-     "cast_time_ms": 1000
+     "cast_time_ms": 1000,
+     "csd": "data/statdescriptions/specific_skill_stat_descriptions/fangs_of_frost.csd"
     }
    },
-   "meta_support": null
+   "meta_support": null,
+   "csd": "data/statdescriptions/specific_skill_stat_descriptions/fangs_of_frost.csd"
   },
   "Wind Serpent's Fury": {
    "quality": {
@@ -131781,10 +132301,12 @@
       "RequiresCharges",
       "Wind"
      ],
-     "cast_time_ms": 1000
+     "cast_time_ms": 1000,
+     "csd": "data/statdescriptions/specific_skill_stat_descriptions/wind_serpents_fury/statset_0.csd"
     }
    },
-   "meta_support": null
+   "meta_support": null,
+   "csd": "data/statdescriptions/specific_skill_stat_descriptions/wind_serpents_fury/statset_0.csd"
   },
   "Rake": {
    "quality": {
@@ -132056,7 +132578,8 @@
    "weapons": [
     "Spears"
    ],
-   "meta_support": null
+   "meta_support": null,
+   "csd": "data/statdescriptions/specific_skill_stat_descriptions/rake.csd"
   },
   "Bloodhound's Mark": {
    "quality": {
@@ -132487,7 +133010,9 @@
      "AttackInPlace",
      "NonWeaponAttack"
     ],
-    "cast_time_ms": 1000
+    "cast_time_ms": 1000,
+    "csd": "data/statdescriptions/specific_skill_stat_descriptions/bloodhounds_mark_explosion.csd",
+    "radius": 26
    },
    "tab": {
     "label": "Mark",
@@ -132514,9 +133039,11 @@
      "UsableWhileMounted",
      "Cooldown"
     ],
-    "cast_time_ms": 500
+    "cast_time_ms": 500,
+    "csd": "data/statdescriptions/specific_skill_stat_descriptions/bloodhounds_mark.csd"
    },
-   "meta_support": null
+   "meta_support": null,
+   "csd": "data/statdescriptions/specific_skill_stat_descriptions/bloodhounds_mark.csd"
   },
   "Tame Beast": {
    "quality": {
@@ -132782,7 +133309,8 @@
    "duration_ms": null,
    "projectile_collision": null,
    "weapons": null,
-   "meta_support": null
+   "meta_support": null,
+   "csd": "data/statdescriptions/specific_skill_stat_descriptions/tame_beast.csd"
   },
   "Spear of Solaris": {
    "quality": {
@@ -133251,7 +133779,8 @@
       "Rain",
       "HasUsageCondition"
      ],
-     "cast_time_ms": 1000
+     "cast_time_ms": 1000,
+     "csd": "data/statdescriptions/specific_skill_stat_descriptions/spear_of_solaris/statset_0.csd"
     },
     "SpearOfSolarisGroundPlayer": {
      "constant": {
@@ -133405,10 +133934,12 @@
       "Rain",
       "HasUsageCondition"
      ],
-     "cast_time_ms": 1000
+     "cast_time_ms": 1000,
+     "csd": "data/statdescriptions/specific_skill_stat_descriptions/spear_of_solaris/statset_0.csd"
     }
    },
-   "meta_support": null
+   "meta_support": null,
+   "csd": "data/statdescriptions/specific_skill_stat_descriptions/spear_of_solaris/statset_0.csd"
   },
   "Storm Lance": {
    "quality": {
@@ -133892,7 +134423,8 @@
       "CreatesGroundEffect",
       "MirageArcherCanUse"
      ],
-     "cast_time_ms": 1000
+     "cast_time_ms": 1000,
+     "csd": "data/statdescriptions/specific_skill_stat_descriptions/storm_lance/statset_0.csd"
     },
     "StormLanceBeamPlayer": {
      "constant": {
@@ -134091,7 +134623,8 @@
       "CreatesGroundEffect",
       "MirageArcherCanUse"
      ],
-     "cast_time_ms": 1000
+     "cast_time_ms": 1000,
+     "csd": "data/statdescriptions/specific_skill_stat_descriptions/storm_lance/statset_0.csd"
     },
     "StormLanceDetonatedBeamPlayer": {
      "constant": {
@@ -134249,10 +134782,12 @@
       "CreatesGroundEffect",
       "MirageArcherCanUse"
      ],
-     "cast_time_ms": 1000
+     "cast_time_ms": 1000,
+     "csd": "data/statdescriptions/specific_skill_stat_descriptions/storm_lance/statset_0.csd"
     }
    },
-   "meta_support": null
+   "meta_support": null,
+   "csd": "data/statdescriptions/specific_skill_stat_descriptions/storm_lance/statset_0.csd"
   },
   "Elemental Sundering": {
    "quality": {
@@ -134716,7 +135251,8 @@
       "SkillConsumesIgnite",
       "SkillConsumesShock"
      ],
-     "cast_time_ms": 1000
+     "cast_time_ms": 1000,
+     "csd": "data/statdescriptions/specific_skill_stat_descriptions/elemental_sundering/statset_0.csd"
     },
     "ElementalSunderingLightningPlayer": {
      "constant": {
@@ -134868,7 +135404,8 @@
       "SkillConsumesIgnite",
       "SkillConsumesShock"
      ],
-     "cast_time_ms": 1000
+     "cast_time_ms": 1000,
+     "csd": "data/statdescriptions/specific_skill_stat_descriptions/elemental_sundering/statset_0.csd"
     }
    },
    "hit": {
@@ -134895,7 +135432,9 @@
      "SkillConsumesIgnite",
      "SkillConsumesShock"
     ],
-    "cast_time_ms": 1000
+    "cast_time_ms": 1000,
+    "csd": "data/statdescriptions/specific_skill_stat_descriptions/elemental_sundering/statset_0.csd",
+    "radius": 16
    },
    "tab": {
     "label": "Pulse",
@@ -134921,9 +135460,11 @@
      "SkillConsumesIgnite",
      "SkillConsumesShock"
     ],
-    "cast_time_ms": 1000
+    "cast_time_ms": 1000,
+    "csd": "data/statdescriptions/specific_skill_stat_descriptions/elemental_sundering/statset_0.csd"
    },
-   "meta_support": null
+   "meta_support": null,
+   "csd": "data/statdescriptions/specific_skill_stat_descriptions/elemental_sundering/statset_0.csd"
   },
   "Trinity": {
    "quality": {
@@ -135416,7 +135957,9 @@
      "NoAttackOrCastTime",
      "AttackInPlace"
     ],
-    "cast_time_ms": 0
+    "cast_time_ms": 0,
+    "csd": "data/statdescriptions/specific_skill_stat_descriptions/triggered_caltrops_on_dodge.csd",
+    "radius": 5
    },
    "tab": {
     "label": "Trail of Caltrops",
@@ -135441,7 +135984,8 @@
     ],
     "cast_time_ms": 0
    },
-   "meta_support": null
+   "meta_support": null,
+   "csd": "data/statdescriptions/specific_skill_stat_descriptions/triggered_caltrops_on_dodge.csd"
   },
   "Convalescence": {
    "quality": {
@@ -135592,7 +136136,8 @@
    "duration_ms": null,
    "projectile_collision": null,
    "weapons": null,
-   "meta_support": null
+   "meta_support": null,
+   "csd": "data/statdescriptions/specific_skill_stat_descriptions/convalescence_active.csd"
   },
   "Wing Blast": {
    "quality": {
@@ -136059,10 +136604,12 @@
       "Wind",
       "Triggerable"
      ],
-     "cast_time_ms": 500
+     "cast_time_ms": 500,
+     "csd": "data/statdescriptions/specific_skill_stat_descriptions/wing_blast/statset_0.csd"
     }
    },
-   "meta_support": null
+   "meta_support": null,
+   "csd": "data/statdescriptions/specific_skill_stat_descriptions/wing_blast/statset_0.csd"
   },
   "Oil Barrage": {
    "quality": {
@@ -136575,10 +137122,12 @@
       "CreatesGroundEffect",
       "Sustained"
      ],
-     "cast_time_ms": 1000
+     "cast_time_ms": 1000,
+     "csd": "data/statdescriptions/specific_skill_stat_descriptions/oil_barrage/statset_0.csd"
     }
    },
-   "meta_support": null
+   "meta_support": null,
+   "csd": "data/statdescriptions/specific_skill_stat_descriptions/oil_barrage/statset_0.csd"
   },
   "Iron Ward": {
    "quality": {
@@ -136826,7 +137375,9 @@
      "Damage",
      "UsableWhileShapeshifted"
     ],
-    "cast_time_ms": 1000
+    "cast_time_ms": 1000,
+    "csd": "data/statdescriptions/specific_skill_stat_descriptions/warding_steel_nova.csd",
+    "radius": 60
    },
    "tab": {
     "label": "Iron Ward",
@@ -136848,7 +137399,8 @@
     ],
     "cast_time_ms": 1000
    },
-   "meta_support": null
+   "meta_support": null,
+   "csd": "data/statdescriptions/specific_skill_stat_descriptions/warding_steel_nova.csd"
   },
   "Flame Breath": {
    "quality": {
@@ -137209,7 +137761,8 @@
    "weapons": [
     "Talismans"
    ],
-   "meta_support": null
+   "meta_support": null,
+   "csd": "data/statdescriptions/specific_skill_stat_descriptions/wyvern_flame_breath.csd"
   },
   "Entangle": {
    "quality": {
@@ -137798,10 +138351,12 @@
       "Trappable",
       "Nature"
      ],
-     "cast_time_ms": 900
+     "cast_time_ms": 900,
+     "csd": "data/statdescriptions/specific_skill_stat_descriptions/entangle/statset_0.csd"
     }
    },
-   "meta_support": null
+   "meta_support": null,
+   "csd": "data/statdescriptions/specific_skill_stat_descriptions/entangle/statset_0.csd"
   },
   "Fury of the Mountain": {
    "quality": {
@@ -138116,7 +138671,8 @@
    "weapons": [
     "Talismans"
    ],
-   "meta_support": null
+   "meta_support": null,
+   "csd": "data/statdescriptions/specific_skill_stat_descriptions/bear_fury_of_the_mountain.csd"
   },
   "Cross Slash": {
    "quality": {
@@ -138577,10 +139133,12 @@
       "Area",
       "Triggerable"
      ],
-     "cast_time_ms": 1000
+     "cast_time_ms": 1000,
+     "csd": "data/statdescriptions/specific_skill_stat_descriptions/wolf_cross_slash.csd"
     }
    },
-   "meta_support": null
+   "meta_support": null,
+   "csd": "data/statdescriptions/specific_skill_stat_descriptions/wolf_cross_slash.csd"
   },
   "Lunar Assault": {
    "quality": {
@@ -139281,7 +139839,8 @@
    "weapons": [
     "Talismans"
    ],
-   "meta_support": null
+   "meta_support": null,
+   "csd": "data/statdescriptions/specific_skill_stat_descriptions/wyvern_devour.csd"
   },
   "Thrashing Vines": {
    "quality": {
@@ -139638,7 +140197,8 @@
    "duration_ms": 8000,
    "projectile_collision": null,
    "weapons": null,
-   "meta_support": null
+   "meta_support": null,
+   "csd": "data/statdescriptions/specific_skill_stat_descriptions/thrashing_vines.csd"
   },
   "Lunar Blessing": {
    "quality": {
@@ -140139,10 +140699,12 @@
       "Cold",
       "Cooldown"
      ],
-     "cast_time_ms": 1000
+     "cast_time_ms": 1000,
+     "csd": "data/statdescriptions/specific_skill_stat_descriptions/wolf_lunar_blessing_beam_attack.csd"
     }
    },
-   "meta_support": null
+   "meta_support": null,
+   "csd": "data/statdescriptions/specific_skill_stat_descriptions/wolf_lunar_blessing.csd"
   },
   "Arctic Howl": {
    "quality": {
@@ -140661,7 +141223,8 @@
    "flags": [
     "cannot_cancel_skill_before_contact_point"
    ],
-   "meta_support": null
+   "meta_support": null,
+   "csd": "data/statdescriptions/specific_skill_stat_descriptions/arctic_howl.csd"
   },
   "Living Lightning": {
    "cast_time_ms": 0,
@@ -141483,7 +142046,8 @@
       "Cooldown",
       "CanCreateStoneElementals"
      ],
-     "cast_time_ms": 1000
+     "cast_time_ms": 1000,
+     "csd": "data/statdescriptions/specific_skill_stat_descriptions/forge_hammer/statset_0.csd"
     },
     "ForgeHammerRecallPlayer": {
      "constant": {
@@ -141635,10 +142199,12 @@
       "Cooldown",
       "CanCreateStoneElementals"
      ],
-     "cast_time_ms": 1000
+     "cast_time_ms": 1000,
+     "csd": "data/statdescriptions/specific_skill_stat_descriptions/forge_hammer/statset_0.csd"
     }
    },
-   "meta_support": null
+   "meta_support": null,
+   "csd": "data/statdescriptions/specific_skill_stat_descriptions/forge_hammer/statset_0.csd"
   },
   "Mortar Cannon": {
    "quality": {
@@ -142460,7 +143026,8 @@
       "Cooldown",
       "AttackInPlace"
      ],
-     "cast_time_ms": 1000
+     "cast_time_ms": 1000,
+     "csd": "data/statdescriptions/specific_skill_stat_descriptions/ancestral_cry_projectile.csd"
     }
    },
    "hit": {
@@ -142496,7 +143063,9 @@
      "Melee",
      "AttackInPlace"
     ],
-    "cast_time_ms": 1000
+    "cast_time_ms": 1000,
+    "csd": "data/statdescriptions/specific_skill_stat_descriptions/ancestral_cry_shockwave.csd",
+    "radius": 12
    },
    "tab": {
     "label": "Warcry",
@@ -142523,9 +143092,11 @@
      "EmpowersOtherSkill",
      "UsableWhileMoving"
     ],
-    "cast_time_ms": 800
+    "cast_time_ms": 800,
+    "csd": "data/statdescriptions/specific_skill_stat_descriptions/ancestral_cry/statset_0.csd"
    },
-   "meta_support": null
+   "meta_support": null,
+   "csd": "data/statdescriptions/specific_skill_stat_descriptions/ancestral_cry/statset_0.csd"
   },
   "Toxic Domain": {
    "quality": {
@@ -143070,7 +143641,9 @@
      "Physical",
      "Plant"
     ],
-    "cast_time_ms": 1000
+    "cast_time_ms": 1000,
+    "csd": "data/statdescriptions/specific_skill_stat_descriptions/toxic_domain/statset_0.csd",
+    "radius": 16
    },
    "tab": {
     "label": "Toxic Bloom",
@@ -143095,9 +143668,11 @@
      "Physical",
      "Plant"
     ],
-    "cast_time_ms": 1000
+    "cast_time_ms": 1000,
+    "csd": "data/statdescriptions/specific_skill_stat_descriptions/toxic_domain/statset_0.csd"
    },
-   "meta_support": null
+   "meta_support": null,
+   "csd": "data/statdescriptions/specific_skill_stat_descriptions/toxic_domain/statset_0.csd"
   },
   "Ice-Tipped Arrows": {
    "quality": {
@@ -143488,10 +144063,12 @@
       "AttackInPlace",
       "Cooldown"
      ],
-     "cast_time_ms": 1000
+     "cast_time_ms": 1000,
+     "csd": "data/statdescriptions/specific_skill_stat_descriptions/ice_fragments.csd"
     }
    },
-   "meta_support": null
+   "meta_support": null,
+   "csd": "data/statdescriptions/specific_skill_stat_descriptions/ice_tipped_arrows.csd"
   },
   "Siphon Elements": {
    "quality": {
@@ -144136,7 +144713,8 @@
       "Area",
       "Totemable"
      ],
-     "cast_time_ms": 800
+     "cast_time_ms": 800,
+     "csd": "data/statdescriptions/specific_skill_stat_descriptions/frost_darts/statset_0.csd"
     },
     "FrostDartsIceMortarPlayer": {
      "constant": {
@@ -144328,10 +144906,12 @@
       "Area",
       "Totemable"
      ],
-     "cast_time_ms": 800
+     "cast_time_ms": 800,
+     "csd": "data/statdescriptions/specific_skill_stat_descriptions/frost_darts/statset_0.csd"
     }
    },
-   "meta_support": null
+   "meta_support": null,
+   "csd": "data/statdescriptions/specific_skill_stat_descriptions/frost_darts/statset_0.csd"
   },
   "Creeping Chill": {
    "cast_time_ms": 0,
@@ -144547,7 +145127,8 @@
    "duration_ms": 6000,
    "projectile_collision": null,
    "weapons": null,
-   "meta_support": null
+   "meta_support": null,
+   "csd": "data/statdescriptions/specific_skill_stat_descriptions/briarpatch.csd"
   },
   "Eternal Rage": {
    "quality": {
@@ -144689,7 +145270,8 @@
    "duration_ms": null,
    "projectile_collision": null,
    "weapons": null,
-   "meta_support": null
+   "meta_support": null,
+   "csd": "data/statdescriptions/specific_skill_stat_descriptions/eternal_rage.csd"
   },
   "Savage Fury": {
    "quality": {
@@ -144900,10 +145482,12 @@
       "AttackInPlace",
       "UsableWhileMoving"
      ],
-     "cast_time_ms": 600
+     "cast_time_ms": 600,
+     "csd": "data/statdescriptions/specific_skill_stat_descriptions/savage_fury.csd"
     }
    },
-   "meta_support": null
+   "meta_support": null,
+   "csd": "data/statdescriptions/specific_skill_stat_descriptions/savage_fury.csd"
   },
   "Walking Calamity": {
    "quality": {
@@ -145328,7 +145912,8 @@
       "Area",
       "Fire"
      ],
-     "cast_time_ms": 1000
+     "cast_time_ms": 1000,
+     "csd": "data/statdescriptions/specific_skill_stat_descriptions/walking_calamity_meteor.csd"
     }
    },
    "hit": {
@@ -145350,7 +145935,9 @@
      "Area",
      "Fire"
     ],
-    "cast_time_ms": 1000
+    "cast_time_ms": 1000,
+    "csd": "data/statdescriptions/specific_skill_stat_descriptions/walking_calamity_meteor.csd",
+    "radius": 8
    },
    "tab": {
     "label": "Walking Calamity",
@@ -145374,9 +145961,11 @@
      "Area",
      "Fire"
     ],
-    "cast_time_ms": 1000
+    "cast_time_ms": 1000,
+    "csd": "data/statdescriptions/specific_skill_stat_descriptions/walking_calamity.csd"
    },
-   "meta_support": null
+   "meta_support": null,
+   "csd": "data/statdescriptions/specific_skill_stat_descriptions/walking_calamity.csd"
   },
   "Mark of Siphoning": {
    "cast_time_ms": 0,
@@ -145737,7 +146326,8 @@
    "duration_ms": 6000,
    "projectile_collision": null,
    "weapons": null,
-   "meta_support": null
+   "meta_support": null,
+   "csd": "data/statdescriptions/specific_skill_stat_descriptions/barkskin.csd"
   },
   "Feral Invocation": {
    "quality": {

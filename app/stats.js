@@ -1,5 +1,5 @@
 // Turns {stat_id: value} into game text using poe2_data/available/stat_texts.json (parsed from the game's .csd files).
-import { lang } from './i18n.js';
+import { lang, fmt } from './i18n.js';
 // stat_texts.<lang>.json per translated language (written by _tool/available.py); English file as fallback
 const load = f => fetch('poe2_data/available/' + f).then(r => r.ok ? r.json() : Promise.reject());
 const index = descs => { const by = {}; for (const d of descs) for (const s of d.stats) (by[s] ||= []).push(d); return by; };
@@ -35,7 +35,9 @@ const inRange = (c, v) => {
   const [a, b] = c.split('|');
   return (a === '#' || v >= +a) && (b === '#' || v <= +b);
 };
-const num = v => typeof v === 'string' ? v : +v.toFixed(2);
+const plainNum = v => typeof v === 'string' ? v : +v.toFixed(2);
+// in the page's language ("177,4"), as the planner's own numbers next to it
+const localNum = v => { if (typeof v === 'string') return v; const n = +v.toFixed(2); return fmt(n, Number.isInteger(n) ? 0 : Number.isInteger(n * 10) ? 1 : 2); };
 const BY = byStat;
 
 export const statLinesEn = stats => statLines(stats, EN);
@@ -75,14 +77,24 @@ export function statLines(stats, byStat = BY, skill) {
     const row = d?.rows.find(r => r.c.every((c, i) => inRange(c, vals[i])));
     if (!row || !row.t) { out.push(`${id}: ${stats[id]}`); done.add(id); continue; }
     d.stats.forEach(s => done.add(s));
-    const v = [...vals];
-    for (let i = 0; i < row.h.length; i++) {
-      const k = +row.h[i + 1];
-      if (k) { v[k - 1] = apply(row.h[i], v[k - 1]); i++; }
-    }
-    out.push(unlink(row.t)
-      .replace(/\{(\d*)(?::\+?d)?\}/g, (m, i) => (m.includes('+') && v[+i || 0] >= 0 ? '+' : '') + num(v[+i || 0]))
-      .replace(/\\n/g, '\n'));
+    out.push(fill(row, vals));
   }
   return out;
+}
+// a row's text with its values, through its handlers (milliseconds to seconds...)
+function fill(row, vals, num = plainNum) {
+  const v = [...vals];
+  for (let i = 0; i < row.h.length; i++) {
+    const k = +row.h[i + 1];
+    if (k) { v[k - 1] = apply(row.h[i], v[k - 1]); i++; }
+  }
+  return unlink(row.t).replace(/\{(\d*)(?::\+?d)?\}/g, (m, i) => (m.includes('+') && v[+i || 0] >= 0 ? '+' : '') + num(v[+i || 0])).replace(/\\n/g, '\n');
+}
+// a line of the game's skill window from a table_only description (char_panel.json: { stats, en: rows, es: rows... }),
+// "Label@{0}%" -> [label, value]; null when no row's conditions hold ("No Main Hand Stun buildup" is a row too: [label, ''])
+export function tableLine(d, stats) {
+  const vals = d.stats.map(s => stats[s] ?? 0), row = (d[lang] || d.en).find(r => r.c.every((c, i) => inRange(c, vals[i])));
+  if (!row) return null;
+  const [label, value = ''] = fill(row, vals, localNum).split('@');
+  return [label, value];
 }
