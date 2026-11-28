@@ -4299,6 +4299,50 @@ export function initScene(el, api) {
   // ---------- how each kind of skill plays out. S carries the aim: S.from, S.at, S.dx, S.dz.
   // a storm's area and its strikes' radius: the larger and the smaller of its two radii (Firestorm's area is its
   // secondary, Thunderstorm's its main); with one, the scene's area around strikes of that radius
+  // Firestorm's look (fire_firestorm; its tutorial video): its bolts streak down slanting on a fiery trail (firebolt_fg
+  // 0.146 / 0.109 / 0.016) shedding embers (fireEmbers 1.15 / 0.58 / 0.25), each landing (firebolt_aoe) in 2-3 flashes for
+  // 0.16-0.29 s (aoeFlash 22.5 / 4.75 / 0.8), a ring for 0.2 s (aoeRingBG 25 / 4 / 0.25), a heat sphere for 0.3 s (20 / 5
+  // / 0.7), its impact ring and flash for 0.3-0.35 s (0.5 / 0.355 / 0.25), a gust for 0.325 s (impact_windwave 14 / 7.5 /
+  // 2.8), a scorch for 1 s and 10-32 embers for 0.5-2 s (explosionEmbers 2.3 / 0.66 / 0.35). Its Cold Infusion's bolts are
+  // Whispering Ice's (icebolt_aoe): a pale trail, a flash for 0.085 s, a frosted patch for 3-5 s (snow_decal 0.9 / 0.96 /
+  // 1), its flash ring (5.85 / 8.05 / 9), 2-6 ice debris for 1.5-3 s, 8-24 snowflakes drifting for 3.75-6.25 s (0.6 / 0.76 /
+  // 1), 4-10 smoke rings for 1.5-3 s and 6-18 frost embers for 0.45-1.55 s (0.875 / 0.93 / 1). Its Lightning Infusion's
+  // (lightbolt, lightning_impact): a blue trail (0.016 / 0.051 / 0.146), a glow for 0.165 s (0.2 / 0.27 / 1), its core for
+  // 0.3 s (0.144 / 0.176 / 1), a glowing wave for 0.6-1 s (0.48 / 0.57 / 1) and another for 1 s, arcs along the ground for
+  // 0.25-0.55 s (0.044 / 0.046 / 0.2), sparks for 3-10 s and cracks for 1.5-3 s. note: sizes and speeds the scene's
+  const FSTORM = { trail: 0xffbf1c, ember: 0xff662e, flash: 0xff3609, ringbg: 0xff2903, heat: 0xff4009, ring: 0xffb580, wind: 0xff8933, spark: 0xff4926,
+    ice: { trail: 0xdfedff, flash: 0xa6e5ff, patch: 0xe6f5ff, snow: 0x99c2ff, ember: 0xdfedff, debris: 0x9cc1ff, smoke: 0xc8d6e6 },
+    bolt: { trail: 0x1c59ff, glow: 0x3346ff, core: 0x252dff, wave: 0x7a90ff, arc: 0x383bff, spark: 0x6c80ff } };
+  function fsFall(q, el) {
+    q = V(q.x, 0, q.z); const L = el === 'cold' ? FSTORM.ice.trail : el === 'lightning' ? FSTORM.bolt.trail : FSTORM.trail, a = V(q.x + 2, 13, q.z - 1.5);
+    fx.streak(a, q, L, .16, .07, 1.8);
+    if (el === 'lightning') fx.bolt(a, q, FSTORM.bolt.wave, .16, .05, .4);
+    for (let i = 1; i < 4; i++) later(i * .04, () => { const k = i / 4; fx.emit(2, { p: { x: a.x + (q.x - a.x) * k, y: a.y * (1 - k), z: a.z + (q.z - a.z) * k }, r: .1, v: .3, life: rnd(1.5, 4), size: .04, c: el === 'cold' ? FSTORM.ice.ember : el === 'lightning' ? FSTORM.bolt.spark : FSTORM.ember, c2: 'white', k: 2.4, g: .6, drag: 1.2 }); });
+  }
+  function fsLand(q, R, el) {
+    const h = { x: q.x, y: .5, z: q.z };
+    if (el === 'cold') {
+      const I = FSTORM.ice;
+      fx.flash(h, I.flash, 10 + R * 8, .085, 4); fx.ring(q, .2, R, I.flash, .3, { a: .8, k: 2.2 });
+      fx.disc(q, R * .9, I.patch, rnd(3, 5), { tex: 'patch', a: .15, hold: .7, y: .02 });
+      fx.emit(4, { p: h, r: R * .2, v: R * 1.4, up: 2, life: rnd(1.5, 3), size: .1, c: I.debris, c2: 'white', k: 1.6, g: 6, drag: .8 });
+      fx.emit(16, { p: { x: q.x, y: 1.2, z: q.z }, r: R * .5, v: .2, up: -.1, life: rnd(3.75, 6.25), size: .04, c: I.snow, c2: 'white', k: 1.4, drag: 1 });
+      fx.emit(7, { p: h, r: R * .3, v: R * .8, flat: true, life: rnd(1.5, 3), size: R * .25, grow: 1.6, c: I.smoke, smoke: true, a: .12, drag: 1.4 });
+      fx.emit(12, { p: h, r: .2, v: R * 1.5, up: 1, life: rnd(.45, 1.55), size: .05, c: I.ember, c2: 'white', k: 2.4, drag: 1.5 });
+    } else if (el === 'lightning') {
+      const B = FSTORM.bolt;
+      fx.glow(h, R * 1.2, B.glow, .165, 3); fx.ball(h, R * .35, B.core, .3, 2.4);
+      fx.ring(q, .2, R, B.wave, rnd(.6, 1), { a: .7, k: 2.2 }); fx.ring(q, .2, R * 1.2, B.wave, 1, { a: .3 });
+      for (let i = 0; i < 4; i++) { const a = rnd(TAU); fx.bolt(V(q.x, .1, q.z), V(q.x + Math.cos(a) * R, .1, q.z + Math.sin(a) * R), B.arc, rnd(.25, .55), .03, .3); }
+      fx.emit(6, { p: h, r: .2, v: R * 2, up: 1.5, life: rnd(3, 9), size: .04, c: B.spark, c2: 'white', k: 2.6, g: 4, drag: 1.5 });
+      fx.disc(q, R * .7, B.arc, rnd(1.5, 3), { tex: 'cracks', a: .5, hold: .6, y: .02 });
+    } else {
+      fx.flash(h, FSTORM.flash, 14 + R * 10, rnd(.16, .29), 5); fx.ring(q, .2, R * .9, FSTORM.ringbg, .2, { a: .45, k: 2 });
+      fx.ball(h, R * .45, FSTORM.heat, .3, 2.4); fx.ring(q, .2, R, FSTORM.ring, .3, { a: .4, k: 1.8 }); fx.ring(q, .1, R * 1.1, FSTORM.wind, .325, { a: .4 });
+      fx.disc(q, R * .8, 0x0a0604, 1, { dark: true, tex: 'patch', a: .7, hold: .5, y: .02 });
+      fx.emit(20, { p: h, r: R * .3, v: R * 1.6, up: 2, life: rnd(.5, 2), size: .045, c: FSTORM.spark, c2: 'white', k: 2.4, g: 2, drag: 1.2 });
+    }
+  }
   const stormGeo = S => { const r2 = S.G?.radius2; return r2 ? { Z: Math.max(S.A, r2), R: Math.min(S.A, r2) } : { Z: Math.max(S.A * 2.4, SIM.stormArea), R: S.A }; };
   const K = {
     projectile(S) {
@@ -4967,8 +5011,8 @@ export function initScene(el, api) {
       limit(o => o.stormOf === S.name, max + (su['support_storm_skill_limit_+'] || 0), S);
       // Firestorm's consumed Infusions: Fire, a larger area and more frequent bolts; Cold and Lightning, their own bolts too
       const fi = S.infs?.includes('fire'), G0 = stormGeo(S), Z = (G0.Z + (fi ? (st['firestorm_secondary_radius_+_if_consumed_fire_infusion'] || 0) / 10 : 0)) * shrink, R = G0.R * shrink;
-      const extra = (S.infs || []).filter(e => e !== 'fire').map(e => infPart(S, e)).filter(Boolean);
-      const out = fx.decal(c, Z, 'outline', S.el, { a: .2, rot: 0 }), bolt = S.els.includes('lightning');
+      const extra = (S.infs || []).filter(e => e !== 'fire').map(e => { const X = infPart(S, e); return X && { ...X, inf: e }; }).filter(Boolean);   // inf: the Infusion it came of (its look)
+      const out = fx.decal(c, Z, 'outline', S.el, { a: .2, rot: 0 }), bolt = S.els.includes('lightning'), FS = S.name === 'Firestorm';
       // Thunderstorm drenches the enemies in it: more shock chance and freeze buildup against them while they stay
       const ws = st['thunderstorm_wet_debuff_shock_chance_on_+%_final'], wet = ws != null && { shock: ws, freeze: st['thunderstorm_wet_debuff_hit_damage_freeze_multiplier_+%_final'] || 0 };
       // Icestorm: the chill and freeze of the enemies in front of you are consumed, each improving its bolts (per chill;
@@ -4986,12 +5030,12 @@ export function initScene(el, api) {
           for (const o of objs) if (o.plant && dist(o.c, c) <= Z) overgrow(o);
           if (wet) for (const d of inside(c, Z)) if (!(d.level > (st.thunderstorm_wet_debuff_cannot_apply_to_targets_above_level || Infinity))) d.wet = { ...wet, until: time + .2 };   // not above its level limit (none at 0)
           if ((tk -= dt) > 0) return; tk = (every + rnd(-vary, vary)) / (fi ? 1 + (st['firestorm_bolt_frequency_+%_if_consumed_fire_infusion'] || 0) / 100 : 1);
-          for (const X of extra) { const q2 = around(c, Z); fx.bolt(V(q2.x, 12, q2.z), V(q2.x, 0, q2.z), X.el, .18, .05, .4); later(fall, () => { pop(q2, X.A, X.el); area(q2, X.A, { ...X, self: e }); }); }
+          for (const X of extra) { const b = rnd(TAU), rb = Math.sqrt(rnd()) * Z, q2 = { x: c.x + Math.cos(b) * rb, z: c.z + Math.sin(b) * rb }; if (FS) fsFall(q2, X.inf); else fx.bolt(V(q2.x, 12, q2.z), V(q2.x, 0, q2.z), X.el, .18, .05, .4); later(fall, () => { if (FS) fsLand(q2, X.A, X.inf); else pop(q2, X.A, X.el); area(q2, X.A, { ...X, self: e }); }); }   // the extra bolts spread over the area as its fire bolts
           const a = rnd(TAU), r = Math.sqrt(rnd()) * Z, q = V(c.x + Math.cos(a) * r, 0, c.z + Math.sin(a) * r);
-          if (bolt) fx.bolt(V(q.x + rnd(-1, 1), 12, q.z + rnd(-1, 1)), q, S.el, .2, .06, .5); else fx.streak(V(q.x + 2, 13, q.z - 1.5), q, S.el, .16, .07, 1.8);
+          if (bolt) fx.bolt(V(q.x + rnd(-1, 1), 12, q.z + rnd(-1, 1)), q, S.el, .2, .06, .5); else if (FS) fsFall(q, 'fire'); else fx.streak(V(q.x + 2, 13, q.z - 1.5), q, S.el, .16, .07, 1.8);
           const B = imp > 0 && imp-- ? IX : S, BR = B === S ? R : B.A;
           later(bolt ? 0 : fall, () => {
-            pop(q, BR, S.el);
+            if (FS) fsLand(q, BR, 'fire'); else pop(q, BR, S.el);
             for (const d of inside(q, BR)) if (time - (hitAt.get(d) ?? -99) >= again) { hitAt.set(d, time); hit(d, { ...B, self: e }); }
             touch(q, BR, { ...B, self: e });
           });
