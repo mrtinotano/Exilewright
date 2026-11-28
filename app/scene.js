@@ -6160,13 +6160,44 @@ export function initScene(el, api) {
       } });
   };
   // Feast of Flesh: consumes up to its number of corpses around you; each recovers its life and mana over its recovery duration
+  // Its look (staff_feastofflesh, feast_of_flesh; no tutorial video, its icon: green energy torn from a body). The staff
+  // charges (staffCharge_up: 8 lens flares for 0.075-0.2 s, a ring for 0.375 s, 64-128 sparks for 0.125-1.25 s, a
+  // shimmer wave for 0.3-0.35 s, 32 ribbons on the staff for 2 s); round you (suckWave): necrotic ground for 2 s and
+  // cursed ground for 1.5 s (0.015 / 0.03 / 0.016), a blur rising for 0.75 s, 64-128 sparks for 0.1-0.3 s and 96-128
+  // sucked in for 0.125-2.5 s. Each corpse (feast_of_Flesh.epk): 1-3 streams of energy to you for 0.75-1 s (0.093 / 0.1 /
+  // 0.1), 2-5 splashes of blood for 2-4 s (0.158 / 0 / 0), 29 bones for 3-7 s (0.3 / 0.241 / 0.113) and 15 gibs for 8-12 s
+  // (0.054 / 0.058 / 0.003); at 0.75 s you glow healed (player_mid: 8-16 sparks, two glows for 0.55-0.65 s) and ribbons
+  // rise from you through the recovery (recoveryRibbons: 2-4 for 0.75-1.5 s). note: the energy is drawn in the ground's
+  // green (the icon's: its own colour is in its texture); counts, speeds and sizes are the scene's
+  const FEAST = { green: 0x80ff87, energy: 0xedffff, blood: 0x8a0000, bone: 0xffcd60, gib: 0x4a4f03 };
+  function feastCast(R) {
+    const h = hand(), q = { x: pp.x, y: .1, z: pp.z };
+    fx.glow(h, .5, FEAST.green, .2, 2.4); fx.ring(h, .1, .7, FEAST.green, .375, { a: .7, y: h.y }); fx.ring(pp, .2, 1.2, FEAST.energy, .33, { a: .4, y: 1 });
+    fx.emit(64 + rnd(65) | 0, { p: h, r: .1, v: 2, life: rnd(.125, 1.25), size: .03, c: FEAST.green, c2: 'white', k: 2.4, drag: 2 });
+    fx.disc(q, R * .8, FEAST.green, 2, { tex: 'patch', a: .14, k: 1, hold: .5, y: .03, spin: .3 });
+    fx.emit(8, { p: q, r: R * .5, up: 1.5, life: .75, size: .35, grow: 1.4, c: FEAST.green, smoke: true, a: .08, drag: 2 });
+    fx.emit(64 + rnd(65) | 0, { p: q, r: R * .8, v: .5, up: 1, life: rnd(.1, .3), size: .04, c: FEAST.green, c2: 'white', k: 2.2 });
+    for (let i = 0, n = 96 + rnd(33) | 0; i < n; i++) { const a = rnd(TAU), l = R * rnd(.4, 1), p = { x: pp.x + Math.sin(a) * l, y: rnd(.1, .6), z: pp.z + Math.cos(a) * l }, t = rnd(.125, 2.5); fx.emit(1, { p, dir: V((pp.x - p.x) / t, .4, (pp.z - p.z) / t), v: .1, life: t, size: .03, c: FEAST.green, c2: 'white', k: 2.2 }); }
+  }
+  function feastCorpse(d) {
+    const c = { x: d.pos.x, y: .6, z: d.pos.z };
+    for (let i = 0, n = 1 + rnd(3) | 0; i < n; i++) later(i * .1, () => { fx.bolt(V(c.x, c.y, c.z), V(pp.x, 1.1, pp.z), FEAST.green, rnd(.75, 1), .025, .25); fx.streak(V(c.x, c.y, c.z), V(pp.x, 1.1, pp.z), FEAST.green, .8, .03, .5); });
+    fx.emit(2 + rnd(4) | 0, { p: c, r: .2, v: 1, up: 2, life: rnd(2, 4), size: .3, c: FEAST.blood, smoke: true, a: .9, g: 8, drag: .5 });
+    fx.disc(d.pos, .9, FEAST.blood, 4, { dark: true, a: .85, tex: 'patch', hold: .7, y: .033 });
+    fx.emit(29, { p: c, r: .2, v: 2.5, up: 3, life: rnd(3, 7), size: .07, c: FEAST.bone, g: 9, drag: .5, a: .95 });
+    fx.emit(15, { p: c, r: .2, v: 2, up: 2.5, life: rnd(8, 12), size: .1, c: FEAST.gib, smoke: true, a: .95, g: 9, drag: .5 });
+  }
+  function feastHealed(T) {
+    later(.75, () => { const q = { x: pp.x, y: 1, z: pp.z }; fx.glow(q, .9, FEAST.green, .65, 2); fx.glow(q, .6, FEAST.energy, .55, 2); fx.emit(8 + rnd(9) | 0, { p: q, r: .3, v: 1, up: 1, life: rnd(.35, .75), size: .04, c: FEAST.green, c2: 'white', k: 2.4 }); });
+    for (let t = .75; t < T; t += .4) later(t, () => fx.emit(2 + rnd(3) | 0, { p: { x: pp.x, y: .3, z: pp.z }, r: .35, up: 1.6, life: rnd(.75, 1.5), size: .06, c: FEAST.green, c2: FEAST.energy, k: 2.2, drag: 1 }));
+  }
   K.feast = S => {
     const st = S.dmg?.stats || {}, list = corpses(pp, S.A).slice(0, st.feast_of_flesh_number_of_corpses), T = st.feast_of_flesh_recovery_duration / 1000;
     if (!list.length) return toast(t('{0} needs a corpse: kill an enemy or press C', S.label));
-    for (const d of list) eat(d, 'blood');
+    feastCast(S.A); for (const d of list) { feastCorpse(d); eat(d); }
     const L = list.length * st.feast_of_flesh_recover_X_life_per_corpse_consumed / T, M = list.length * st.feast_of_flesh_recover_X_mana_per_corpse_consumed / T;
     thing(holder(pp), T, { tick: dt => { me.life = gain(me.life, me.maxL, L * dt); me.mana = gain(me.mana, me.maxM, M * dt); } });
-    fx.ring(pp, .2, S.A, 'blood', .5); say(`${S.label}: ${list.length}`, 'blood');
+    feastHealed(T); say(`${S.label}: ${list.length}`, FEAST.green);
   };
   // Temper Weapon: each strike of the hammer Empowers its number of your next melee attacks, up to its most
   // note: each use is one strike (the channel's strike rate is not in the data)
