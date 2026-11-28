@@ -1083,6 +1083,7 @@ export function initScene(el, api) {
     if (MD?.gain && (a === 'freeze' && MD.freeze || a === 'electrocute' && MD.electrocute)) {
       const M = d.mark; d.mark = null; trigger(M.S, 'mark', d); buffs = buffs.filter(b => !b.gain || b.sup);
       buffs.push({ label: M.label, name: M.name, c: css(MD.gain.el), s: MD.gain.time, gain: MD.gain }); say(t('{0} consumes {1}', S.label, M.label), 'mark');
+      if (M.name === 'Freezing Mark') { fmBreak(d); fmSurge(MD.gain.time); }
     }
     if (a === 'freeze') gainBuff(S, 'freeze');
     if (a === 'ignite') { d.ignBy = S; if (!S?.src) gainRage(S?.dmg?.sum?.gain_X_rage_on_ignite_hit || 0); }   // Fiery Death: the enemies the supported skill ignites
@@ -1359,7 +1360,7 @@ export function initScene(el, api) {
     const LB = S.dmg?.stats?.living_bomb_base_number_of_bombs_allowed ?? S.dmg?.stats?.number_of_marks_allowed_per_type;
     if (LB) { const on = dummies.filter(e => e !== d && e.mark?.name === S.name).sort((a, b) => a.mark.at - b.mark.at); while (on.length >= LB) on.shift().mark = null; }
     d.mark = { at: time, s: sh(S).duration || S.P.dur || 8, els: S.P.els, label: S.label, name: S.name, D: S.dmg?.mark, gain: S.P.gain, bomb: S.P.bomb, hits: 0, R: S.A, S: { ...S, src: 'mark', ail: ailOf(S.P.els) }, hound: S.dmg?.stats?.['hunters_mark_%_of_phys_damage_over_time_as_build_up'] != null && S };
-    if (MARK_RUNE[S.name]) fx.glow(runeAt(d), .8, HM.flash, .15, 3);   // its own flash as it lands
+    if (MARK_RUNE[S.name]) fx.glow(runeAt(d), .8, MARK_RUNE[S.name][2], S.name === 'Freezing Mark' ? 1 : .15, 3);   // its own flash as it lands
     else { fx.ring(d.pos, 2.2, .5, 'mark', .4); fx.bolt(hand(), V(d.pos.x, 2, d.pos.z), 'mark', .15, .02, .1); }
   }
   // Called Shots: while it is on, every five seconds a Mark placed in it marks its number of unmarked enemies within its
@@ -1575,7 +1576,28 @@ export function initScene(el, api) {
   // mist for 1-3 s (0.1 / 0 / 0) and 16 ribbons of blood for 10 s (0.03 / 0 / 0). note: the burst's colour, the embers'
   // and the rune's height over the head are the scene's; its ribbons are drawn as blood falling and staining the ground
   const HM = { rune: 0xff1218, flash: 0xff2626, core: 0xff0d0d, spark: 0xff8080, ember: 0xb01010, blast: 0xff1f0d, ring: 0xff1c05, spike: 0xff2213, burst: 0x5a0000, mist: 0x1a0000, ribbon: 0x0b0000 };
-  const MARK_RUNE = { "Bloodhound's Mark": ['huntersmark', HM.rune] };   // each Mark's own rune (curses_02/marks/mark_runes)
+  // Freezing Mark's look (curses_02/marks mark_freezing.ao): its snowflake rune over the marked enemy (mark_freezing,
+  // 1.6 / 2.26 / 3.5) under a blue flare for 1 s (mark_freezing_flare 2.74 / 3.88 / 6) as it lands; consumed
+  // (mark_freezing_break) a pale core for 0.2 s (1.4 / 1.64 / 2), a blur for 0.1 s, 32 sparks for 0.05-0.15 s and 32-64
+  // icy embers for 1-3 s (0.7 / 0.87 / 1.15 by 1 / 1.2 / 1); its buff on you (mark_freezing_surge) 25-35 flakes of snow
+  // for 1-2 s, 1-3 curls of smoke (0.56 / 0.61 / 0.71), a blur for 0.25 s, a ring and a flash for 0.35 s and a spark for
+  // 0.15 s, then while it lasts icy wisps off your weapon (mark_freezing_buff: 2-8 a 1.5 s, 0.7-1.3 s). note: the
+  // rune's height over the head and the sizes the scene's
+  const FMK = { rune: 0x74a5ff, flare: 0x74a5ff, core: 0xb3d1ff, spark: 0xb3d1ff, ember: 0x9ce6ff, snow: 0xdfecff, snow2: 0x99c1ff, smoke: 0x8f9ab5, wisp: 0xcfe2ff };
+  const MARK_RUNE = { "Bloodhound's Mark": ['huntersmark', HM.rune, HM.flash], 'Freezing Mark': ['freezingmark', FMK.rune, FMK.flare] };   // each Mark's own rune (curses_02/marks/mark_runes) and its flash
+  function fmBreak(d) {
+    const at = runeAt(d); fx.glow(at, 1.4, FMK.core, .2, 3); fx.glow(at, .9, FMK.snow, .1, 2);
+    fx.emit(32, { p: at, r: .1, v: 3, life: rnd(.05, .15), size: .04, c: FMK.spark, c2: 'white', k: 2.5, drag: 2 });
+    fx.emit(48, { p: at, r: .2, v: .8, up: .2, life: rnd(1, 3), size: .05, c: FMK.ember, c2: 'white', k: 2, g: .4, drag: 1 });
+  }
+  function fmSurge(s) {
+    const q = { x: pp.x, y: 1.1, z: pp.z };
+    fx.glow(q, 1.6, FMK.snow2, .25, 2); fx.ring(pp, .3, 1.4, FMK.snow2, .35, { a: .7, k: 2 }); fx.glow({ x: q.x, y: 1.4, z: q.z }, .6, 'white', .15, 3);
+    fx.emit(30, { p: q, r: .4, h: .8, v: .8, up: .6, life: rnd(1, 2), size: .04, c: FMK.snow, c2: FMK.snow2, k: 2, g: .3, drag: 1 });
+    fx.emit(2, { p: { x: pp.x, y: .6, z: pp.z }, r: .3, v: .3, up: 1, life: rnd(1, 2), size: .5, grow: 1.6, c: FMK.smoke, smoke: true, a: .35, drag: 1 });
+    const B = buffs[buffs.length - 1];
+    thing(new THREE.Group(), s, { tick(dt, e) { if (!buffs.includes(B)) { e.dur = e.s; return; } if (Math.random() < dt * 3.3) fx.emit(1, { p: hand(), r: .15, v: .2, up: .5, life: rnd(.7, 1.3), size: .09, grow: .8, c: FMK.wisp, c2: FMK.snow2, k: 2, drag: 1 }); } });
+  }
   const runeAt = d => d.fig.rune.getWorldPosition(V(0, 0, 0));
   function hmBreak(d) {
     const at = runeAt(d); fx.glow(at, 1.6, HM.core, .2, 3);
