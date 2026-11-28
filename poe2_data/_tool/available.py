@@ -381,9 +381,11 @@ proj_art = load('ProjectilesArtVariations')
 art_proj = {}   # ActiveSkill / GrantedEffect row -> its default projectile
 for r in sorted(load('SkillArtVariations'), key=lambda r: len(r['ActiveSkill'] or []) + len(r['GrantedEffect'] or [])):   # the most specific row first
     p = next((proj_tab[a['Projectiles'][0]] for a in (proj_art[i] for i in r['ProjectileArt']) if a['Variant'] == 0 and a['Projectiles']), None)
+    if not p:
+        continue
     for k in ('ActiveSkill', 'GrantedEffect'):
         for i in r[k] or []:
-            if p: art_proj.setdefault((k, i), p)
+            art_proj.setdefault((k, i), p)
 ge_lvl = {}
 for r in load('GrantedEffectsPerLevel'):
     ge_lvl.setdefault(id(ge_tab[r['GrantedEffect']]), []).append(r)
