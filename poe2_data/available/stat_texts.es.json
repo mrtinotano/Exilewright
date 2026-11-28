@@ -71390,6 +71390,22 @@
  },
  {
   "stats": [
+   "flame_wall_minimum_added_fire_damage",
+   "flame_wall_maximum_added_fire_damage"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#",
+     "#"
+    ],
+    "t": "Muro de fuego otorga de {0} a {1} de daño de fuego agregado a los proyectiles",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
    "flammability_no_reservation"
   ],
   "rows": [
@@ -119033,6 +119049,62 @@
      "milliseconds_to_seconds_2dp_if_required",
      "1"
     ]
+   }
+  ],
+  "skill": [
+   "Flame Wall"
+  ]
+ },
+ {
+  "stats": [
+   "flame_wall_minimum_added_fire_damage",
+   "flame_wall_maximum_added_fire_damage"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#",
+     "#",
+     "table_only"
+    ],
+    "t": "Daño de [Fire|fuego] agregado a los [Projectile|proyectiles]@{0}–{1}",
+    "h": []
+   },
+   {
+    "c": [
+     "#",
+     "#"
+    ],
+    "t": "Los [Projectile|proyectiles] que atraviesan el muro infligen de {0} a {1} de daño de [Fire|fuego] agregado",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Flame Wall"
+  ]
+ },
+ {
+  "stats": [
+   "flame_wall_minimum_added_lightning_damage_to_add_to_projectile",
+   "flame_wall_maximum_added_lightning_damage_to_add_to_projectile"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#",
+     "#",
+     "table_only"
+    ],
+    "t": "Daño de [ElementalInfusion|infusión] de [Lightning|rayo] agregado de los proyectiles@{0}–{1}",
+    "h": []
+   },
+   {
+    "c": [
+     "#",
+     "#"
+    ],
+    "t": "Los [Projectile|proyectiles] que atraviesan el muro [ElementalInfusion|infundido] infligen de {0} a {1} de daño de [Lightning|rayo] agregado",
+    "h": []
    }
   ],
   "skill": [

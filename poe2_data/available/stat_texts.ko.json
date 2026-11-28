@@ -71387,6 +71387,22 @@
  },
  {
   "stats": [
+   "flame_wall_minimum_added_fire_damage",
+   "flame_wall_maximum_added_fire_damage"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#",
+     "#"
+    ],
+    "t": "화염 벽이 투사체에 {0}~{1}의 화염 피해 추가",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
    "flammability_no_reservation"
   ],
   "rows": [
@@ -119011,6 +119027,61 @@
      "milliseconds_to_seconds_2dp_if_required",
      "1"
     ]
+   }
+  ],
+  "skill": [
+   "Flame Wall"
+  ]
+ },
+ {
+  "stats": [
+   "flame_wall_minimum_added_fire_damage",
+   "flame_wall_maximum_added_fire_damage"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#",
+     "#"
+    ],
+    "t": "벽을 통과하는 [Projectile|투사체]가 주는 [Fire|화염] 피해 {0}~{1} 추가",
+    "h": []
+   },
+   {
+    "c": [
+     "#",
+     "#"
+    ],
+    "t": "벽을 통과하는 [Projectile|투사체]가 주는 [Fire|화염] 피해 {0}~{1} 추가",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Flame Wall"
+  ]
+ },
+ {
+  "stats": [
+   "flame_wall_minimum_added_lightning_damage_to_add_to_projectile",
+   "flame_wall_maximum_added_lightning_damage_to_add_to_projectile"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#",
+     "#",
+     "table_only"
+    ],
+    "t": "[Projectile|투사체]에 추가되는 [Lightning|번개] [ElementalInfusion|주입] 피해@{0}~{1}",
+    "h": []
+   },
+   {
+    "c": [
+     "#",
+     "#"
+    ],
+    "t": "[ElementalInfusion|주입된] 벽을 통과하는 [Projectile|투사체]가 주는 [Lightning|번개] 피해 {0}~{1} 추가",
+    "h": []
    }
   ],
   "skill": [

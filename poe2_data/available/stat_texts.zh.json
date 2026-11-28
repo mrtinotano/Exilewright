@@ -71394,6 +71394,22 @@
  },
  {
   "stats": [
+   "flame_wall_minimum_added_fire_damage",
+   "flame_wall_maximum_added_fire_damage"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#",
+     "#"
+    ],
+    "t": "烈焰之牆使投射物附加{0}至{1}火焰傷害",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
    "flammability_no_reservation"
   ],
   "rows": [
@@ -119051,6 +119067,62 @@
      "milliseconds_to_seconds_2dp_if_required",
      "1"
     ]
+   }
+  ],
+  "skill": [
+   "Flame Wall"
+  ]
+ },
+ {
+  "stats": [
+   "flame_wall_minimum_added_fire_damage",
+   "flame_wall_maximum_added_fire_damage"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#",
+     "#",
+     "table_only"
+    ],
+    "t": "穿過牆壁的[Projectile|投射物]造成{0}到{1}附加[Fire|火焰]傷害",
+    "h": []
+   },
+   {
+    "c": [
+     "#",
+     "#"
+    ],
+    "t": "穿過牆壁的[Projectile|投射物]造成{0}到{1}附加[Fire|火焰]傷害",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Flame Wall"
+  ]
+ },
+ {
+  "stats": [
+   "flame_wall_minimum_added_lightning_damage_to_add_to_projectile",
+   "flame_wall_maximum_added_lightning_damage_to_add_to_projectile"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#",
+     "#",
+     "table_only"
+    ],
+    "t": "[Projectile|投射物]附加的[Lightning|閃電][ElementalInfusion|灌注]傷害@{0}–{1}",
+    "h": []
+   },
+   {
+    "c": [
+     "#",
+     "#"
+    ],
+    "t": "穿過[ElementalInfusion|灌注]之牆的[Projectile|投射物]造成{0}到{1}附加[Lightning|閃電]傷害",
+    "h": []
    }
   ],
   "skill": [

@@ -71399,6 +71399,22 @@
  },
  {
   "stats": [
+   "flame_wall_minimum_added_fire_damage",
+   "flame_wall_maximum_added_fire_damage"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#",
+     "#"
+    ],
+    "t": "Parede de Fogo concede de {0} a {1} de dano de fogo adicionado aos projéteis",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
    "flammability_no_reservation"
   ],
   "rows": [
@@ -119035,6 +119051,62 @@
      "milliseconds_to_seconds_2dp_if_required",
      "1"
     ]
+   }
+  ],
+  "skill": [
+   "Flame Wall"
+  ]
+ },
+ {
+  "stats": [
+   "flame_wall_minimum_added_fire_damage",
+   "flame_wall_maximum_added_fire_damage"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#",
+     "#",
+     "table_only"
+    ],
+    "t": "Dano de [Fire|fogo] adicionado aos [Projectile|projéteis]@{0} - {1}",
+    "h": []
+   },
+   {
+    "c": [
+     "#",
+     "#"
+    ],
+    "t": "[Projectile|Projéteis] que cruzam a parede causam de {0} a {1} de dano de [Fire|fogo] adicionado",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Flame Wall"
+  ]
+ },
+ {
+  "stats": [
+   "flame_wall_minimum_added_lightning_damage_to_add_to_projectile",
+   "flame_wall_maximum_added_lightning_damage_to_add_to_projectile"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#",
+     "#",
+     "table_only"
+    ],
+    "t": "Dano [Lightning|elétrico] adicionado de [ElementalInfusion|infusão] ao [Projectile|projétil]@{0} - {1}",
+    "h": []
+   },
+   {
+    "c": [
+     "#",
+     "#"
+    ],
+    "t": "[Projectile|Projéteis] que cruzam a parede [ElementalInfusion|infundida] causam de {0} a {1} de dano [Lightning|elétrico] adicionado",
+    "h": []
    }
   ],
   "skill": [

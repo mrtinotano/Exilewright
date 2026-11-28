@@ -71394,6 +71394,22 @@
  },
  {
   "stats": [
+   "flame_wall_minimum_added_fire_damage",
+   "flame_wall_maximum_added_fire_damage"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#",
+     "#"
+    ],
+    "t": "'Feuermauer' gewährt Projektilen {0} bis {1} zusätzlichen Feuerschaden",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
    "flammability_no_reservation"
   ],
   "rows": [
@@ -119038,6 +119054,62 @@
      "milliseconds_to_seconds_2dp_if_required",
      "1"
     ]
+   }
+  ],
+  "skill": [
+   "Flame Wall"
+  ]
+ },
+ {
+  "stats": [
+   "flame_wall_minimum_added_fire_damage",
+   "flame_wall_maximum_added_fire_damage"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#",
+     "#",
+     "table_only"
+    ],
+    "t": "Zusätzlicher [Fire|Feuer]schaden von [Projectile|Projektilen]@{0}–{1}",
+    "h": []
+   },
+   {
+    "c": [
+     "#",
+     "#"
+    ],
+    "t": "[Projectile|Projektile], die die Mauer durchqueren, verursachen {0} bis {1} zusätzlichen [Fire|Feuer]schaden",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Flame Wall"
+  ]
+ },
+ {
+  "stats": [
+   "flame_wall_minimum_added_lightning_damage_to_add_to_projectile",
+   "flame_wall_maximum_added_lightning_damage_to_add_to_projectile"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#",
+     "#",
+     "table_only"
+    ],
+    "t": "Zusätzlicher [Lightning|Blitz]schaden von [Projectile|Projektilen] durch [ElementalInfusion|Infusion]@{0}–{1}",
+    "h": []
+   },
+   {
+    "c": [
+     "#",
+     "#"
+    ],
+    "t": "[Projectile|Projektile], die die [ElementalInfusion|infusionierte] Mauer durchqueren, verursachen {0} bis {1} zusätzlichen [Lightning|Blitz]schaden",
+    "h": []
    }
   ],
   "skill": [

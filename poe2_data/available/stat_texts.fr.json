@@ -71392,6 +71392,22 @@
  },
  {
   "stats": [
+   "flame_wall_minimum_added_fire_damage",
+   "flame_wall_maximum_added_fire_damage"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#",
+     "#"
+    ],
+    "t": "Mur de flammes ajoute à vos Projectiles {0} à {1} Dégâts de feu supplémentaires",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
    "flammability_no_reservation"
   ],
   "rows": [
@@ -118975,6 +118991,62 @@
      "milliseconds_to_seconds_2dp_if_required",
      "1"
     ]
+   }
+  ],
+  "skill": [
+   "Flame Wall"
+  ]
+ },
+ {
+  "stats": [
+   "flame_wall_minimum_added_fire_damage",
+   "flame_wall_maximum_added_fire_damage"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#",
+     "#",
+     "table_only"
+    ],
+    "t": "Dégâts de [Fire|feu] ajoutés au [Projectile|projectile]@{0}—{1}",
+    "h": []
+   },
+   {
+    "c": [
+     "#",
+     "#"
+    ],
+    "t": "Les [Projectile|projectiles] qui traversent le mur infligent {0} à {1} dégâts de [Fire|feu] supplémentaires",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Flame Wall"
+  ]
+ },
+ {
+  "stats": [
+   "flame_wall_minimum_added_lightning_damage_to_add_to_projectile",
+   "flame_wall_maximum_added_lightning_damage_to_add_to_projectile"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#",
+     "#",
+     "table_only"
+    ],
+    "t": "Dégâts de [ElementalInfusion|Infusion élémentaire] de [Lightning|foudre] ajoutés au [Projectile|projectile] : {0}–{1}",
+    "h": []
+   },
+   {
+    "c": [
+     "#",
+     "#"
+    ],
+    "t": "Les [Projectile|projectiles] traversant le mur [ElementalInfusion|imprégné] infligent {0} à {1} dégâts de [Lightning|foudre] supplémentaires",
+    "h": []
    }
   ],
   "skill": [

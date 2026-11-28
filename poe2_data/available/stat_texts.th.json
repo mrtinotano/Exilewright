@@ -71393,6 +71393,22 @@
  },
  {
   "stats": [
+   "flame_wall_minimum_added_fire_damage",
+   "flame_wall_maximum_added_fire_damage"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#",
+     "#"
+    ],
+    "t": "กำแพงไฟ (Flame Wall) มอบม็อด: เสริมความเสียหาย ไฟ {0} ถึง {1} ให้กับ โพรเจกไทล์",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
    "flammability_no_reservation"
   ],
   "rows": [
@@ -119036,6 +119052,62 @@
      "milliseconds_to_seconds_2dp_if_required",
      "1"
     ]
+   }
+  ],
+  "skill": [
+   "Flame Wall"
+  ]
+ },
+ {
+  "stats": [
+   "flame_wall_minimum_added_fire_damage",
+   "flame_wall_maximum_added_fire_damage"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#",
+     "#",
+     "table_only"
+    ],
+    "t": "ความเสียหาย [Fire|ไฟ] เพิ่มเติม ของ[Projectile|โพรเจกไทล์]@{0}–{1}",
+    "h": []
+   },
+   {
+    "c": [
+     "#",
+     "#"
+    ],
+    "t": "[Projectile|โพรเจกไทล์]ที่ผ่านกำแพง สร้างความเสียหาย [Fire|ไฟ] เพิ่มเติม {0} ถึง {1}",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Flame Wall"
+  ]
+ },
+ {
+  "stats": [
+   "flame_wall_minimum_added_lightning_damage_to_add_to_projectile",
+   "flame_wall_maximum_added_lightning_damage_to_add_to_projectile"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#",
+     "#",
+     "table_only"
+    ],
+    "t": "ความเสียหาย [Lightning|สายฟ้า] เพิ่มเติม ของ[Projectile|โพรเจกไทล์]ที่[ElementalInfusion|ชุบพลัง]@{0}–{1}",
+    "h": []
+   },
+   {
+    "c": [
+     "#",
+     "#"
+    ],
+    "t": "[Projectile|โพรเจกไทล์]ที่ผ่านกำแพง[ElementalInfusion|ชุบพลัง] สร้างความเสียหาย [Lightning|สายฟ้า] เพิ่มเติม {0} ถึง {1}",
+    "h": []
    }
   ],
   "skill": [

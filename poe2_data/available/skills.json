@@ -71474,6 +71474,284 @@
    "duration_ms": null,
    "projectile_collision": null,
    "weapons": null,
+   "parts": {
+    "FlameWallProjectileBuffPlayer": {
+     "constant": {},
+     "levels": {
+      "1": {
+       "flame_wall_minimum_added_fire_damage": 2,
+       "flame_wall_maximum_added_fire_damage": 3,
+       "flame_wall_minimum_added_lightning_damage_to_add_to_projectile": 1,
+       "flame_wall_maximum_added_lightning_damage_to_add_to_projectile": 4
+      },
+      "2": {
+       "flame_wall_minimum_added_fire_damage": 2,
+       "flame_wall_maximum_added_fire_damage": 4,
+       "flame_wall_minimum_added_lightning_damage_to_add_to_projectile": 1,
+       "flame_wall_maximum_added_lightning_damage_to_add_to_projectile": 6
+      },
+      "3": {
+       "flame_wall_minimum_added_fire_damage": 3,
+       "flame_wall_maximum_added_fire_damage": 5,
+       "flame_wall_minimum_added_lightning_damage_to_add_to_projectile": 1,
+       "flame_wall_maximum_added_lightning_damage_to_add_to_projectile": 8
+      },
+      "4": {
+       "flame_wall_minimum_added_fire_damage": 4,
+       "flame_wall_maximum_added_fire_damage": 6,
+       "flame_wall_minimum_added_lightning_damage_to_add_to_projectile": 1,
+       "flame_wall_maximum_added_lightning_damage_to_add_to_projectile": 10
+      },
+      "5": {
+       "flame_wall_minimum_added_fire_damage": 5,
+       "flame_wall_maximum_added_fire_damage": 7,
+       "flame_wall_minimum_added_lightning_damage_to_add_to_projectile": 1,
+       "flame_wall_maximum_added_lightning_damage_to_add_to_projectile": 12
+      },
+      "6": {
+       "flame_wall_minimum_added_fire_damage": 6,
+       "flame_wall_maximum_added_fire_damage": 9,
+       "flame_wall_minimum_added_lightning_damage_to_add_to_projectile": 1,
+       "flame_wall_maximum_added_lightning_damage_to_add_to_projectile": 14
+      },
+      "7": {
+       "flame_wall_minimum_added_fire_damage": 7,
+       "flame_wall_maximum_added_fire_damage": 10,
+       "flame_wall_minimum_added_lightning_damage_to_add_to_projectile": 1,
+       "flame_wall_maximum_added_lightning_damage_to_add_to_projectile": 16
+      },
+      "8": {
+       "flame_wall_minimum_added_fire_damage": 8,
+       "flame_wall_maximum_added_fire_damage": 12,
+       "flame_wall_minimum_added_lightning_damage_to_add_to_projectile": 1,
+       "flame_wall_maximum_added_lightning_damage_to_add_to_projectile": 19
+      },
+      "9": {
+       "flame_wall_minimum_added_fire_damage": 9,
+       "flame_wall_maximum_added_fire_damage": 14,
+       "flame_wall_minimum_added_lightning_damage_to_add_to_projectile": 1,
+       "flame_wall_maximum_added_lightning_damage_to_add_to_projectile": 22
+      },
+      "10": {
+       "flame_wall_minimum_added_fire_damage": 10,
+       "flame_wall_maximum_added_fire_damage": 15,
+       "flame_wall_minimum_added_lightning_damage_to_add_to_projectile": 1,
+       "flame_wall_maximum_added_lightning_damage_to_add_to_projectile": 24
+      },
+      "11": {
+       "flame_wall_minimum_added_fire_damage": 12,
+       "flame_wall_maximum_added_fire_damage": 17,
+       "flame_wall_minimum_added_lightning_damage_to_add_to_projectile": 1,
+       "flame_wall_maximum_added_lightning_damage_to_add_to_projectile": 28
+      },
+      "12": {
+       "flame_wall_minimum_added_fire_damage": 13,
+       "flame_wall_maximum_added_fire_damage": 19,
+       "flame_wall_minimum_added_lightning_damage_to_add_to_projectile": 2,
+       "flame_wall_maximum_added_lightning_damage_to_add_to_projectile": 31
+      },
+      "13": {
+       "flame_wall_minimum_added_fire_damage": 14,
+       "flame_wall_maximum_added_fire_damage": 22,
+       "flame_wall_minimum_added_lightning_damage_to_add_to_projectile": 2,
+       "flame_wall_maximum_added_lightning_damage_to_add_to_projectile": 34
+      },
+      "14": {
+       "flame_wall_minimum_added_fire_damage": 16,
+       "flame_wall_maximum_added_fire_damage": 24,
+       "flame_wall_minimum_added_lightning_damage_to_add_to_projectile": 2,
+       "flame_wall_maximum_added_lightning_damage_to_add_to_projectile": 38
+      },
+      "15": {
+       "flame_wall_minimum_added_fire_damage": 18,
+       "flame_wall_maximum_added_fire_damage": 26,
+       "flame_wall_minimum_added_lightning_damage_to_add_to_projectile": 2,
+       "flame_wall_maximum_added_lightning_damage_to_add_to_projectile": 42
+      },
+      "16": {
+       "flame_wall_minimum_added_fire_damage": 19,
+       "flame_wall_maximum_added_fire_damage": 29,
+       "flame_wall_minimum_added_lightning_damage_to_add_to_projectile": 2,
+       "flame_wall_maximum_added_lightning_damage_to_add_to_projectile": 46
+      },
+      "17": {
+       "flame_wall_minimum_added_fire_damage": 21,
+       "flame_wall_maximum_added_fire_damage": 32,
+       "flame_wall_minimum_added_lightning_damage_to_add_to_projectile": 3,
+       "flame_wall_maximum_added_lightning_damage_to_add_to_projectile": 50
+      },
+      "18": {
+       "flame_wall_minimum_added_fire_damage": 23,
+       "flame_wall_maximum_added_fire_damage": 35,
+       "flame_wall_minimum_added_lightning_damage_to_add_to_projectile": 3,
+       "flame_wall_maximum_added_lightning_damage_to_add_to_projectile": 55
+      },
+      "19": {
+       "flame_wall_minimum_added_fire_damage": 25,
+       "flame_wall_maximum_added_fire_damage": 38,
+       "flame_wall_minimum_added_lightning_damage_to_add_to_projectile": 3,
+       "flame_wall_maximum_added_lightning_damage_to_add_to_projectile": 59
+      },
+      "20": {
+       "flame_wall_minimum_added_fire_damage": 27,
+       "flame_wall_maximum_added_fire_damage": 41,
+       "flame_wall_minimum_added_lightning_damage_to_add_to_projectile": 3,
+       "flame_wall_maximum_added_lightning_damage_to_add_to_projectile": 65
+      },
+      "21": {
+       "flame_wall_minimum_added_fire_damage": 29,
+       "flame_wall_maximum_added_fire_damage": 44,
+       "flame_wall_minimum_added_lightning_damage_to_add_to_projectile": 4,
+       "flame_wall_maximum_added_lightning_damage_to_add_to_projectile": 70
+      },
+      "22": {
+       "flame_wall_minimum_added_fire_damage": 32,
+       "flame_wall_maximum_added_fire_damage": 48,
+       "flame_wall_minimum_added_lightning_damage_to_add_to_projectile": 4,
+       "flame_wall_maximum_added_lightning_damage_to_add_to_projectile": 75
+      },
+      "23": {
+       "flame_wall_minimum_added_fire_damage": 34,
+       "flame_wall_maximum_added_fire_damage": 51,
+       "flame_wall_minimum_added_lightning_damage_to_add_to_projectile": 4,
+       "flame_wall_maximum_added_lightning_damage_to_add_to_projectile": 81
+      },
+      "24": {
+       "flame_wall_minimum_added_fire_damage": 37,
+       "flame_wall_maximum_added_fire_damage": 55,
+       "flame_wall_minimum_added_lightning_damage_to_add_to_projectile": 5,
+       "flame_wall_maximum_added_lightning_damage_to_add_to_projectile": 87
+      },
+      "25": {
+       "flame_wall_minimum_added_fire_damage": 40,
+       "flame_wall_maximum_added_fire_damage": 59,
+       "flame_wall_minimum_added_lightning_damage_to_add_to_projectile": 5,
+       "flame_wall_maximum_added_lightning_damage_to_add_to_projectile": 94
+      },
+      "26": {
+       "flame_wall_minimum_added_fire_damage": 42,
+       "flame_wall_maximum_added_fire_damage": 64,
+       "flame_wall_minimum_added_lightning_damage_to_add_to_projectile": 5,
+       "flame_wall_maximum_added_lightning_damage_to_add_to_projectile": 101
+      },
+      "27": {
+       "flame_wall_minimum_added_fire_damage": 45,
+       "flame_wall_maximum_added_fire_damage": 68,
+       "flame_wall_minimum_added_lightning_damage_to_add_to_projectile": 6,
+       "flame_wall_maximum_added_lightning_damage_to_add_to_projectile": 108
+      },
+      "28": {
+       "flame_wall_minimum_added_fire_damage": 49,
+       "flame_wall_maximum_added_fire_damage": 73,
+       "flame_wall_minimum_added_lightning_damage_to_add_to_projectile": 6,
+       "flame_wall_maximum_added_lightning_damage_to_add_to_projectile": 115
+      },
+      "29": {
+       "flame_wall_minimum_added_fire_damage": 52,
+       "flame_wall_maximum_added_fire_damage": 78,
+       "flame_wall_minimum_added_lightning_damage_to_add_to_projectile": 6,
+       "flame_wall_maximum_added_lightning_damage_to_add_to_projectile": 123
+      },
+      "30": {
+       "flame_wall_minimum_added_fire_damage": 55,
+       "flame_wall_maximum_added_fire_damage": 83,
+       "flame_wall_minimum_added_lightning_damage_to_add_to_projectile": 7,
+       "flame_wall_maximum_added_lightning_damage_to_add_to_projectile": 132
+      },
+      "31": {
+       "flame_wall_minimum_added_fire_damage": 59,
+       "flame_wall_maximum_added_fire_damage": 89,
+       "flame_wall_minimum_added_lightning_damage_to_add_to_projectile": 7,
+       "flame_wall_maximum_added_lightning_damage_to_add_to_projectile": 140
+      },
+      "32": {
+       "flame_wall_minimum_added_fire_damage": 63,
+       "flame_wall_maximum_added_fire_damage": 95,
+       "flame_wall_minimum_added_lightning_damage_to_add_to_projectile": 8,
+       "flame_wall_maximum_added_lightning_damage_to_add_to_projectile": 150
+      },
+      "33": {
+       "flame_wall_minimum_added_fire_damage": 67,
+       "flame_wall_maximum_added_fire_damage": 101,
+       "flame_wall_minimum_added_lightning_damage_to_add_to_projectile": 8,
+       "flame_wall_maximum_added_lightning_damage_to_add_to_projectile": 159
+      },
+      "34": {
+       "flame_wall_minimum_added_fire_damage": 71,
+       "flame_wall_maximum_added_fire_damage": 107,
+       "flame_wall_minimum_added_lightning_damage_to_add_to_projectile": 9,
+       "flame_wall_maximum_added_lightning_damage_to_add_to_projectile": 169
+      },
+      "35": {
+       "flame_wall_minimum_added_fire_damage": 76,
+       "flame_wall_maximum_added_fire_damage": 114,
+       "flame_wall_minimum_added_lightning_damage_to_add_to_projectile": 9,
+       "flame_wall_maximum_added_lightning_damage_to_add_to_projectile": 180
+      },
+      "36": {
+       "flame_wall_minimum_added_fire_damage": 80,
+       "flame_wall_maximum_added_fire_damage": 121,
+       "flame_wall_minimum_added_lightning_damage_to_add_to_projectile": 10,
+       "flame_wall_maximum_added_lightning_damage_to_add_to_projectile": 191
+      },
+      "37": {
+       "flame_wall_minimum_added_fire_damage": 85,
+       "flame_wall_maximum_added_fire_damage": 128,
+       "flame_wall_minimum_added_lightning_damage_to_add_to_projectile": 11,
+       "flame_wall_maximum_added_lightning_damage_to_add_to_projectile": 203
+      },
+      "38": {
+       "flame_wall_minimum_added_fire_damage": 91,
+       "flame_wall_maximum_added_fire_damage": 136,
+       "flame_wall_minimum_added_lightning_damage_to_add_to_projectile": 11,
+       "flame_wall_maximum_added_lightning_damage_to_add_to_projectile": 215
+      },
+      "39": {
+       "flame_wall_minimum_added_fire_damage": 96,
+       "flame_wall_maximum_added_fire_damage": 144,
+       "flame_wall_minimum_added_lightning_damage_to_add_to_projectile": 12,
+       "flame_wall_maximum_added_lightning_damage_to_add_to_projectile": 228
+      },
+      "40": {
+       "flame_wall_minimum_added_fire_damage": 102,
+       "flame_wall_maximum_added_fire_damage": 153,
+       "flame_wall_minimum_added_lightning_damage_to_add_to_projectile": 13,
+       "flame_wall_maximum_added_lightning_damage_to_add_to_projectile": 242
+      }
+     },
+     "label": "Projectile Damage",
+     "label_es": "Daño de proyectiles",
+     "label_pt": "Dano de Projétil",
+     "label_fr": "Dégâts de Projectile",
+     "label_de": "Projektilschaden",
+     "label_ru": "Урон от снарядов",
+     "label_ja": "投射物ダメージ",
+     "label_ko": "투사체 피해",
+     "label_th": "ความเสียหายโพรเจกไทล์",
+     "label_zh": "投射物傷害",
+     "types": [
+      "Spell",
+      "DamageOverTime",
+      "Area",
+      "Duration",
+      "Trappable",
+      "Mineable",
+      "Triggerable",
+      "AreaSpell",
+      "Totemable",
+      "Fire",
+      "Unleashable",
+      "Multicastable",
+      "Cascadable",
+      "CausesBurning",
+      "Wall",
+      "UsableWhileMoving",
+      "Damage"
+     ],
+     "cast_time_ms": 1000,
+     "csd": "data/statdescriptions/specific_skill_stat_descriptions/flame_wall.csd"
+    }
+   },
    "meta_support": null,
    "csd": "data/statdescriptions/specific_skill_stat_descriptions/flame_wall.csd"
   },
