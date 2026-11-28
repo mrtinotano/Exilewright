@@ -3750,13 +3750,31 @@ export function initScene(el, api) {
   // (0.7 / 0.9 / 1.15) and 6-24 wisps of dust rising for 0.35-1.2 s (0.37 / 0.39 / 0.46). note: the sizes the scene's
   const FSV = { arrow: 0xa6ccff, dust: 0xbfd5ff, ring: 0x9cbbff, swell: 0xa6ccff, wave: 0xbfd5ff, spark: 0xa9bfff, ember: 0x9cc8ff, frost: 0x9fb3c8, smoke: 0x2a2b2c, wisp: 0x5d6474 };
   const fsvSpread = S => S.A * S.dmg.stats.active_skill_base_secondary_area_of_effect_radius / S.dmg.stats.active_skill_base_area_of_effect_radius;
+  // its arrow's flight (the video): up off the bow on a streak of light, curling to one side high over the field and
+  // down onto its point, at its projectile speed (75: 7.5 m/s). note: the curve's height and sideways swing the scene's
+  function fsvFly(from, to, land) {
+    const m = fx.arrow(FSV.arrow), sd = rnd(-1, 1) * 3; m.children[1].scale.setScalar(.2); const up = rnd(4, 6), dx = to.x - from.x, dz = to.z - from.z, L = Math.hypot(dx, dz) || 1, px = -dz / L, pz = dx / L;
+    const P = [from, V(from.x + px * sd + dx * .1, from.y + up, from.z + pz * sd + dz * .1), V(to.x - px * sd * .6, up * .8, to.z - pz * sd * .6), to];
+    const at = k => { const u = 1 - k; return V(0, 0, 0).addScaledVector(P[0], u * u * u).addScaledVector(P[1], 3 * u * u * k).addScaledVector(P[2], 3 * u * k * k).addScaledVector(P[3], k * k * k); };
+    let len = 0; for (let i = 1; i <= 10; i++) len += at(i / 10).distanceTo(at((i - 1) / 10));
+    const dur = len / 7.5; let k = 0; m.position.copy(from); scene.add(m);
+    const e = { pos: m.position, dead: false,
+      update(dt) { k = Math.min(1, k + dt / dur); const was = m.position.clone(); m.position.copy(at(k)); m.lookAt(m.position.clone().multiplyScalar(2).sub(was));
+        for (let i = 0; i < 3; i++) fx.emit(1, { p: was.clone().lerp(m.position, i / 3), r: .01, v: 0, life: .6, size: .05, c: 'white', c2: FSV.arrow, k: 2.6 });
+        if (Math.random() < dt * 40) fx.emit(1, { p: m.position, r: .05, v: .2, life: rnd(.75, 1.6), size: .035, c: FSV.dust, c2: 'white', k: 2, g: .2, drag: 1 });
+        if (k >= 1) { e.dead = true; land(); } },
+      remove() { fx.drop(m); } };
+    objs.push(e);
+  }
   function fsvBlast(c, R) {
     const q = { x: c.x, y: .5, z: c.z };
     fx.emit(36, { p: q, r: .1, v: 4, up: 1, life: rnd(.1, .35), size: .04, c: FSV.spark, c2: 'white', k: 2.6, drag: 2 }); fx.glow(q, .6, 'white', .16, 1.6);
-    fx.ring(c, .2, R, FSV.wave, .28, { a: .7, k: 1.6 }); fx.ring(c, .1, R * 1.1, FSV.ring, .4, { a: .5, k: 1.4 }); fx.glow(q, R * 1.1, FSV.swell, 1, .6); fx.ball(q, R * .5, FSV.wave, .45, .9);
+    // its wave and swell over its whole radius, its dust filling it (the video: each blast a white swirl as wide as its area)
+    fx.ring(c, .2, R, FSV.wave, .28, { a: .7, k: 1.6 }); fx.ring(c, .1, R, FSV.ring, .4, { a: .5, k: 1.4 }); fx.glow(q, R * 1.6, FSV.swell, 1, .6);
+    fx.ball({ x: c.x, y: 0, z: c.z }, R, FSV.wave, .45, .45); fx.disc(c, R, FSV.wave, .6, { tex: 'soft', a: .5, k: 1.2, spin: 6 });
     fx.disc(c, R, FSV.frost, 3, { a: .35, tex: 'cracks', hold: .6, y: .033 });
-    fx.emit(90, { p: q, r: R * .4, v: R * 1.2, up: 1.2, life: rnd(1.5, 2.5), size: .04, c: FSV.dust, c2: 'white', k: 2, g: .3, drag: 1.2 });
-    fx.emit(14, { p: { x: c.x, y: .2, z: c.z }, r: R * .4, v: R * .8, up: .6, life: 1.5, size: .5, grow: 1.6, c: FSV.smoke, smoke: true, a: .35, drag: 1.4 });
+    fx.emit(160, { p: { x: c.x, y: .4, z: c.z }, r: R * .9, v: R * .5, up: .6, life: rnd(1.5, 2.5), size: .045, c: FSV.dust, c2: 'white', k: 2, g: .2, drag: 1.5 });
+    fx.emit(28, { p: { x: c.x, y: .3, z: c.z }, r: R * .8, v: R * .5, up: .4, life: 1.5, size: R * .5, grow: 1.6, c: FSV.smoke, smoke: true, a: .35, drag: 1.4 });
     fx.emit(24, { p: q, r: .2, v: R * 1.5, up: 1.5, life: rnd(.5, 2), size: .05, c: FSV.ember, c2: 'white', k: 2.2, g: 1, drag: 1 });
     fx.emit(12, { p: { x: c.x, y: .1, z: c.z }, r: R * .5, v: .4, up: 2, life: rnd(.35, 1.2), size: .3, grow: 1.4, c: FSV.wisp, smoke: true, a: .3, drag: 1.2 });
   }
@@ -4603,8 +4621,8 @@ export function initScene(el, api) {
       // Freezing Salvo: each arrow up and down onto a random point of its secondary area around the target (its
       // active_skill_base_secondary_area_of_effect_radius, grown with its area as its radius); one aimed at an Ice Fragment
       // lands on it and detonates it at once
-      if (S.name === 'Freezing Salvo') { const m = fx.arrow(FSV.arrow), q = S.frag ? S.at : around(c, fsvSpread(S));
-        return lob(m, h, V(q.x, .1, q.z), .42, 3.2, () => { fsvBlast(q, R); area(q, R, S); S.frag?.off(); }, { each: dt => { if (Math.random() < dt * 60) fx.emit(1, { p: m.position, r: .05, v: .2, life: rnd(.75, 1.6), size: .035, c: FSV.dust, c2: 'white', k: 2, g: .2, drag: 1 }); } }); }
+      if (S.name === 'Freezing Salvo') { const q = S.frag ? S.at : around(c, fsvSpread(S));
+        return fsvFly(h, V(q.x, .1, q.z), () => { fsvBlast(q, R); area(q, R, S); S.frag?.off(); }); }
       // Tornado Shot: its shot's hit (PoB2's main part) and its tornado (its own part) where it lands
       // note: its secondary radius taken as the tornado's
       const TX = partOf(S, 'Tornado');
