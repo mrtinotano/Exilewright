@@ -4460,23 +4460,23 @@ export function initScene(el, api) {
       const n = S.one ? 1 : (sh(S).projectiles || 1) + (time < me.fervour ? 1 : 0), o = S.origin || pp, dx = S.at.x - o.x, dz = S.at.z - o.z;
       if (n > 1) { for (let k = 0; k < n; k++) { const a = (k - (n - 1) / 2) * .13, cs = Math.cos(a), sn = Math.sin(a); K.grenade({ ...S, one: true, at: { x: o.x + dx * cs + dz * sn, z: o.z + dz * cs - dx * sn } }); } return; }
       const P = S.P, c = S.at;
-      const CL = partOf(S, 'ClusterGrenadeMiniPlayer'), EG = S.name === 'Explosive Grenade';
-      lob(CL ? clusterShell(.11) : fx.orb(EG ? EGR.body : S.el, .11), S.origin ? V(S.origin.x, 1.5, S.origin.z) : hand(), V(c.x, .15, c.z), .55, 2.6, () => {
+      const CL = partOf(S, 'ClusterGrenadeMiniPlayer'), EG = S.name === 'Explosive Grenade', FG = S.name === 'Flash Grenade', body = EG ? EGR.body : FG ? FGR.body : S.el;
+      lob(CL ? clusterShell(.11) : fx.orb(body, .11), S.origin ? V(S.origin.x, 1.5, S.origin.z) : hand(), V(c.x, .15, c.z), .55, 2.6, () => {
         if (P.ground === 'oil' || P.ground === 'gas') {   // bursts where it lands and leaves its ground: no fuse
           fx.explode(c, S.A, S.el, { soft: true });
           for (const d of inside(c, S.A)) { if (P.ground === 'oil') expo(d, ELEM, expoMag(S)); else inflict(d, 'poison', S); d.wob = .6; }
           ground(P.ground, c, S.A, P.dur, S);
           return;
         }
-        const m = CL ? clusterShell(.12) : fx.orb(EG ? EGR.body : S.el, .12); m.position.set(c.x, .15, c.z);
+        const m = CL ? clusterShell(.12) : fx.orb(body, .12); m.position.set(c.x, .15, c.z);
         const blow = (e, again) => {
           if (!again && Math.random() * 100 < (S.dmg?.sum?.['grenade_skill_%_chance_to_explode_twice'] || 0)) later(.3, () => blow(e, true));   // the tree's second activation
           const X = { ...S, self: e };
-          if (CL) { clusterMain(c, S.A); area(c, S.A, X); clusterMinis(S, CL, c, e); } else if (EG) { egBlast(c, S.A); area(c, S.A, X); } else boom(c, S.A, X);
+          if (CL) { clusterMain(c, S.A); area(c, S.A, X); clusterMinis(S, CL, c, e); } else if (EG) { egBlast(c, S.A); area(c, S.A, X); } else if (FG) { area(c, S.A, X); fgBlast(c, S.A); } else boom(c, S.A, X);
         };
         // its fuse counts from when it is fired (its 0.55 s flight off it); Explosive Fervour: it explodes where it lands
         thing(m, time < me.fervour ? .05 : sh(S).detonate ? Math.max(.05, sh(S).detonate - .55) : /Flash/.test(S.name) ? .7 : SIM.fuse, { r: .25, name: S.name,
-          tick(dt, e) { if (CL) return clusterFuse(m, dt); if (EG) return egFuse(m, dt); m.userData.glow.scale.setScalar(.7 + Math.sin(e.s * (6 + e.s * 9)) ** 2 * 1.3); },
+          tick(dt, e) { if (CL) return clusterFuse(m, dt); if (EG) return egFuse(m, dt); if (FG) return fgFuse(m, dt); m.userData.glow.scale.setScalar(.7 + Math.sin(e.s * (6 + e.s * 9)) ** 2 * 1.3); },
           touch(by) { if (by.P.detonator && !this.dead) { this.dead = true; say(t('{0} detonates {1}', by.label, S.label), 'fire'); later(.06, () => blow(this)); } },
           end: e => blow(e) });
       }, { spin: true, trail: CL ? CGR.ember : EG ? EGR.trail : S.el });
@@ -6894,6 +6894,23 @@ export function initScene(el, api) {
     fx.emit(24, { p: g, r: R * .5, v: R * 1.5, up: 3.5, life: 1.2, size: .08, c: EGR.rock, smoke: true, a: 1, g: 12 });
     for (let i = 0; i < 16; i++) { const a = rnd(TAU), r = Math.sqrt(rnd()) * R * .9; fx.disc({ x: c.x + Math.cos(a) * r, z: c.z + Math.sin(a) * r }, rnd(.15, .35), EGR.scorch, rnd(2, 4), { dark: true, a: .8, tex: 'patch', hold: .6, y: .03 }); }
     shake = Math.max(shake, Math.min(.5, R * .09));
+  }
+  // Flash Grenade (crossbow_stungrenade): its grenade glowing orange (grenade_stun Vibrance 4 / 2.47 / 0.6) burning its
+  // fuse (grenadeMatch.pet: 78 embers over 1.5 s, 1.15 / 0.79 / 0.46), then bursts (grenadeFlash.pet): a glow (glowRadius
+  // 2 / 1.74 / 1.5, 0.5 s), a blur (0.25 s), a white sphere of light (stunFlash 0.7 / 0.67 / 0.55, 1 s), an orange one
+  // (stunOomph 24 / 16.9 / 9.6, 0.35 s), 512-1280 sparks for 0.1-0.3 s, 22-32 embers for 0.5-2 s, a dark ring for 0.28 s
+  // and 32-256 embers on the ground for 1-4.75 s; the enemies it Blinds flash white (flashbang.epk: flashSkin) while
+  // Blinded. note: the sizes and speeds are the scene's, the flash on the skin a glint every half second
+  const FGR = { body: 0xff9d26, ember: 0xffae66, glow: 0xffddbf, light: 0xfff5ca, oomph: 0xffb466, ring: 0x20170f };
+  const fgFuse = (m, dt) => { if (Math.random() < dt * 52) fx.emit(1, { p: { x: m.position.x, y: m.position.y + .12, z: m.position.z }, r: .03, v: .5, up: .8, life: rnd(.125, .45), size: .05, c: FGR.ember, c2: 'white', k: 2.6, drag: 1 }); };
+  function fgBlast(c, R) {
+    const q = { x: c.x, y: .5, z: c.z };
+    fx.flash(q, FGR.light, 40 + R * 20, .5, 8 + R * 4); fx.glow({ x: c.x, y: 1.2, z: c.z }, R * .9, FGR.glow, .5, 3); fx.disc(c, R * 1.2, FGR.light, 1, { a: .6 }); fx.ball(q, R * .35, FGR.oomph, .35, 2.6);
+    fx.ring(c, .2, R, FGR.ring, .28, { a: .8 });
+    fx.emit(Math.min(1280, 300 + R * R * 60), { p: q, r: .2, v: R * 5, up: 1.5, life: rnd(.1, .3), size: .035, c: FGR.ember, c2: 'white', k: 2.8, drag: 2 });
+    fx.emit(28, { p: q, r: .2, v: R * 1.5, up: 2.5, life: rnd(.5, 2), size: .05, c: FGR.ember, c2: 'white', k: 2.4, g: 6, drag: 1 });
+    fx.emit(Math.min(256, 32 + R * R * 16), { p: { x: c.x, y: .05, z: c.z }, r: R * .3, v: R * 2, up: .2, life: rnd(1, 4.75), size: .05, c: FGR.ember, k: 2.6, drag: 4 });
+    for (const d of inside(c, R)) for (let k = 1; k <= 2 * BLIND.time; k++) later(k * .5, () => { if (!d.dead && d.st.blind > 0) fx.glow({ x: d.pos.x + rnd(-.2, .2), y: rnd(.8, 1.5), z: d.pos.z + rnd(-.2, .2) }, .5, 'white', .2, 3); });
   }
   // its mini grenades (the gem: "a ring of mini Grenades that explode when they come to a stop"): their number, radius
   // and detonation time from their part (the radius with the build's area modifiers as the grenade's own); thrown out in
