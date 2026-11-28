@@ -4648,6 +4648,7 @@ export function initScene(el, api) {
       if (BC) for (const d of corpses(c, R)) { const p = { x: d.pos.x, z: d.pos.z }, x = d.max * BC / 100; eat(d, 'blood'); boom(p, SIM.area, { ...S, dmg: { ...S.dmg, hits: { physical: [x, x] }, trig: [] }, els: ['physical'], el: 'physical', mult: 1, src: 'trigger' }); }
       if (S.name === 'Arctic Howl') howlLook(c, R);
       else if (S.name === 'Ferocious Roar') roarLook(c, R);
+      else if (S.dmg?.stats?.shielding_cry_grant_X_guard_per_5_mp) fcCry(c, R);
       else { fx.ring(c, .5, R, col, .55, { k: 2.8 }); fx.ring(c, .3, R * .7, 'white', .4, { a: .5 }); fx.emit(40, { p: { x: c.x, y: .3, z: c.z }, v: R * 2, flat: true, life: .4, size: .2, c: col, c2: 'white', drag: 1.5 }); }
       shake = Math.max(shake, .22);
       const list = inside(c, R);
@@ -4676,11 +4677,11 @@ export function initScene(el, api) {
       // Infernal Cry: its Empowered melee attacks gain its share of all their damage as fire
       else if (IC && uses) { empower = empower.filter(e => e.type !== 'fire'); empower.push({ type: 'fire', label: S.label, name: S.name, uses, s: durOf(S), pct: IC }); say(t('{0} gains {1} from {2}', t('Attack'), t('Fire'), S.label) + ` ×${uses}`, 'fire'); }
       else if (S.P.empowers && uses && !FG && !S.dmg?.stats?.ancestral_cry_triggers_shockwave_every_X_units_travelled) {   /* Ancestral Cry boosts through Kaom (below) */ empower = empower.filter(e => e.type !== 'echo'); empower.push({ type: 'echo', label: S.label, name: S.name, uses, s: 12, slam: ws.seismic_cry_slam_skill_additional_aftershocks || 0, slamX: 1 + (ws['seismic_cry_slam_skill_aftershock_damage_+%_final'] || 0) / 100 }); say(t('{0}: your next melee attacks repeat as an aftershock', S.label) + ` ×${uses}`, 'gold'); }
-      // Fortifying Cry: its Guard per 5 Power of the enemies in its area (up to its cap); its Empowered melee attacks (one
-      // per its Power, up to its cap) trigger its Shield Wave where they land. note: any melee attack, not only shield ones
+      // Fortifying Cry: its Guard per 5 Power of the enemies in its area (up to its cap); its Empowered Shield attacks (one
+      // per its Power, up to its cap) trigger its Shield Wave where they land
       if (FG) {
         const g = FG * Math.floor(Math.min(pw, ws.shielding_cry_grant_X_guard_per_5_mp_mp_cap) / 5) * (1 + (ws['fortifying_cry_guard_gained_+%_final'] || 0) / 100), n = Math.floor(Math.min(pw, ws.shielding_cry_an_additional_empowered_attack_per_X_mp_mp_cap) / ws.shielding_cry_an_additional_empowered_attack_per_X_mp);
-        guardFor(g, durOf(S));
+        guardFor(g, durOf(S)); if (g > 0) fcShell(durOf(S));
         if (n) { empower = empower.filter(e => e.type !== 'wave'); empower.push({ type: 'wave', label: S.label, name: S.name, uses: n, s: durOf(S), X: { ...partOf(S, 'FortifyingCryShockwavePlayer'), mult: S.mult } }); }
       }
       if (S.P.gain && list.length) chargeBy(S.P.gain, S);
@@ -6746,6 +6747,32 @@ export function initScene(el, api) {
   // skin 0.7 / 0.82 / 1, glitter 0.45 / 0.67 / 1), frost on the enemies it reaches; while it Empowers your attacks your
   // skin and paws glow pale blue with glitter and mist ribbons round you (wolfPackBuff skin and paws 0.7 / 0.85 / 1,
   // ribbons 0.94 / 0.96 / 1), and each Empowered attack leaves a trail of mist (exertedMist 0.7 / 0.87 / 1)
+  // Fortifying Cry's look (warcry_shielding): its cry (warcry.pet) a golden edge going out for 0.4 s, a blur on you for
+  // 0.2 s, 3 bursts of spikes for 0.25 s, a shimmer ring for 0.8 s and a ring of dust for 1.5 s; its Guard (shield_buff.pet)
+  // a shell of energy on you pulsing every 0.5 s (shield_energy) under a shimmer of 2 s; its Shield Wave (circle_aoe.pet)
+  // a ring for 0.35 s, a blur and a glow for 0.15-0.2 s, 64 spikes for 0.15-0.3 s and dust for 2 s. note: its colours the
+  // tutorial's gold (its .mat's carry only textures), the shell's shape and sizes the scene's
+  const FCRY = { gold: 0xffc65a, spark: 0xffe6a8, dust: 0xc9b49a, shell: new THREE.IcosahedronGeometry(1, 1) };
+  function fcCry(c, R) {
+    fx.ring(c, .4, R, FCRY.gold, .4, { k: 2.6 }); fx.ring(c, .3, R * .85, FCRY.spark, .8, { a: .25, k: 1.6 });
+    fx.glow({ x: pp.x, y: 1.3, z: pp.z }, 2, FCRY.gold, .2, 2.4);
+    for (let k = 0; k < 3; k++) later(k * .08, () => fx.emit(24, { p: { x: pp.x, y: 1, z: pp.z }, r: .3, v: R * 2.5, flat: true, life: .25, size: .1, c: FCRY.spark, c2: 'white', k: 2.6, drag: 1.5 }));
+    fx.emit(40, { p: { x: c.x, y: .25, z: c.z }, r: .5, v: R * 1.2, flat: true, life: 1.5, size: .8, grow: 2, c: FCRY.dust, smoke: true, a: .25, drag: 1.4 });
+  }
+  function fcShell(s) {
+    const g = new THREE.Group(), mat = o => new THREE.MeshBasicMaterial({ color: FCRY.gold, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, ...o });
+    const cage = new THREE.Mesh(FCRY.shell, mat({ wireframe: true, opacity: .55 })), skin = new THREE.Mesh(FCRY.shell, mat({ opacity: .12 }));
+    g.add(cage, skin); g.scale.set(.85, 1.15, .85);
+    thing(g, s, { tick(dt, e) { g.position.set(pp.x, 1, pp.z); cage.rotation.y += dt * .6;
+      const k = (e.s % .5) / .5; cage.material.opacity = .3 + .35 * (1 - k); skin.material.opacity = .08 + .08 * (1 - k);
+      if (!(me.guard > 0)) e.dur = e.s; } });
+  }
+  function fcWave(c, R) {
+    const q = { x: c.x, y: .5, z: c.z };
+    fx.ring(c, .3, R, FCRY.gold, .35, { k: 2.6 }); fx.glow(q, R * .8, FCRY.spark, .15, 2.4); fx.ball(q, R * .3, FCRY.gold, .2, 2);
+    fx.emit(64, { p: q, r: .2, v: R * 4, up: 1.5, life: rnd(.15, .3), size: .05, c: FCRY.spark, c2: 'white', k: 2.8, drag: 2 });
+    fx.emit(40, { p: { x: c.x, y: .2, z: c.z }, r: R * .3, v: R, flat: true, life: 2, size: .7, grow: 2, c: FCRY.dust, smoke: true, a: .3, drag: 1.5 });
+  }
   const HOWL = { wave: 0xb3d1ff, snow: 0xc8d0d6, glitter: 0x73abff, skin: 0xb3d9ff, mist: 0xeef5ff, trail: 0xb3deff };
   function howlLook(c, R) {
     me.skin = { at: time, hex: HOWL.skin, dur: .8 };
@@ -7068,6 +7095,8 @@ export function initScene(el, api) {
     let S = mk(i); if (!S) return false;
     const P = S.P, auto = !!o.src;
     if (!auto && stuck()) return false;   // frozen or heavily stunned, you cannot act
+    // as in the game, a skill the weapon in hand cannot use is not used (calc.js skill), before anything it would spend
+    if (S.dmg?.reason === 'This skill cannot be used with the weapon in hand') { toast(`${S.label}: ${t(S.dmg.reason)}`); return false; }
     if (!auto && S.kind === 'warcry' && sheet().uDef?.noWarcry) { toast(statLines({ cannot_use_warcries: 1 })[0] || S.label); return false; }   // The Empty Roar: Cannot use Warcries
     if (!auto && me.mounted && S.name !== 'Rhoa Mount' && !mountable(S)) { toast(t('{0} cannot be used while mounted', S.label)); return false; }
     // Forge Hammer: used again while its hammer is lodged, it recalls it (its Recall part, its more attack speed) and its
@@ -7217,7 +7246,7 @@ export function initScene(el, api) {
         else if (E.type === 'fate' && !auto && S.name === E.spell) { S.mult *= E.mult; empower.splice(k, 1); say(`${E.label}: ${S.label}`, FATE); fx.glow({ x: pp.x, y: 1.2, z: pp.z }, 2.4, FATE, .6, 2.4); fx.ring(pp, .3, 1.5, FATE, .5); fx.emit(20, { p: { x: pp.x, y: .3, z: pp.z }, r: .4, h: 1.4, up: 1.4, life: .7, size: .14, c: FATE, c2: 'white', k: 1.8, drag: 1.5 }); }
         else if (E.type === 'mantra' && P.attack && P.melee && hits) { S.mantra = E; if (spendEmp(E)) empower.splice(k, 1); }
         else if (E.type === 'temper' && P.attack && P.melee && hits) { S.combust = { T: E.T }; if (spendEmp(E)) empower.splice(k, 1); }
-        else if (E.type === 'wave' && P.attack && P.melee && hits) { const c = { ...S.at }; later(.15, () => boom(c, E.X.A, E.X)); if (spendEmp(E)) empower.splice(k, 1); }
+        else if (E.type === 'wave' && P.attack && P.shield && hits) { const c = { ...S.at }; later(.15, () => { fcWave(c, E.X.A); area(c, E.X.A, E.X); }); if (spendEmp(E)) empower.splice(k, 1); }
         // Ice-Tipped Arrows: its share of the attack's physical damage as cold (note: all of the hit's physical, its
         // modifiers kept: the weapon's base alone is not told apart here), its fragments on each hit (iceFrags)
         else if (E.type === 'icetip' && P.attack && P.ranged && hits && S.dmg) {
@@ -7339,9 +7368,7 @@ export function initScene(el, api) {
     const AA = !auto && S.dmg?.sum?.ancestral_aid_required_count_of_recent_blocks, AK = AA && (me.blockN || 0) - (me.aidAt?.[S.name] ?? 0);
     if (AA && AK < AA) { toast(t('{0} needs {1} Blocked Hits', S.label, AA - AK)); return false; }
     if (AA) (me.aidAt ||= {})[S.name] = me.blockN;
-    // as in the game, a skill the weapon in hand cannot use is not used (calc.js skill)
     if (!auto && S.name === 'Convalescence' && tog[S.name] && me.es >= me.maxE) { toast(t('{0} cannot be used while Energy Shield is full', S.label)); return false; }   // its text
-    if (S.dmg?.reason === 'This skill cannot be used with the weapon in hand') { toast(`${S.label}: ${t(S.dmg.reason)}`); return false; }
     if (!auto && me.maxM && !tog[S.name]) {
       let { cost, life } = costOf(S, o.held);
       if (P.channel && !S.dmg?.costPerSecond && chan0[S.name]?.t < time) cost = life = 0;   // an upfront cost (Flame Breath, Rampage: Mana, then Rage a second) paid as the channelling starts only

@@ -180,6 +180,7 @@ export function profile(gem, d = {}) {
     chains: has('Chains') || tag('chaining'),
     explodes: radius && ['projectile', 'rain', 'grenade'].includes(kind),
     fissure: has('CreatesFissure'),
+    shield: has('RequiresShield'),   // a Shield attack (Fortifying Cry's Shield Wave)
     absorbs: has('InteractsWithElementalGround'),
     crystal: has('IceCrystal'),
     object: has('ObjectDurability'), earthen: has('CanCreateStoneElementals'),
