@@ -3415,6 +3415,38 @@ export function initScene(el, api) {
     later(.025, () => fx.emit(4, { p: q, r: .15, v: .6, up: .4, life: .65, size: .4, grow: 2, c: XBOLT.smoke, smoke: true, a: .4, drag: 1.5 }));
     later(.05, () => fx.ring(q, .1, .7, XBOLT.ring, .2, { a: .5, y: q.y }));
   }
+  // Explosive Shot's bolt (crossbow_incendiary: IncendiaryBoltPowerShot, projectile.ao incendiary_POWER; muzzleflash.ao
+  // mFlashPower01_Fire; explosion.ao explosionAoE_POWER; its tutorial video). At the muzzle a flash for 0.175 s (2 / 1.47 /
+  // 0.95), a cone of flame for 0.5 s (2 / 1.76 / 0.72), 3 rings for 0.2-0.3 s (2 / 1.19 / 0.4), 2-3 bursts of flame for
+  // 0.45-0.65 s (1.28 / 0.79 / 0.34), 8 puffs of steam for 1.5-2 s and 16-32 embers for 1.5-4 s; the bolt's head burns
+  // (trailHead_Power 5 / 2.04 / 0.63) trailing flames (trailFlames 3 / 1.38 / 0.6) and shedding embers for 1.5-4 s (1.15 /
+  // 0.58 / 0.25). Its explosion: a flash for 0.425 s (15 / 10.08 / 3.75), a sphere for 0.325 s (windOomph 45 / 20.74 /
+  // 6.75), a wave for 0.415 s, a ring for 0.35 s (0.5 / 0.36 / 0.25), 18 billows of fire for 1.8-2.4 s turning to smoke
+  // (fireExplosion 1 / 0.62 / 0.3), 8-12 swirls of sparks for 0.2-0.8 s (1 / 0.34 / 0.09), 64-256 embers for 1.5-4 s,
+  // 1-4 fiery ribbons for 1-2 s (3 / 1.46 / 0.47), a ring of smoke for 3 s and its scorch for 3-3.2 s. note: the smoke is
+  // the scene's grey (the game's is lit), the counts, sizes and speeds the scene's
+  const XSHOT = { flash: 0xffbb79, cone: 0xffe05c, ring: 0xff9933, flame: 0xff9e45, steam: 0x524f4a, head: 0xff6820, trail: 0xff7533, ember: 0xff8038,
+    boom: 0xffab40, ball: 0xff7526, aoe: 0xffb580, fire: 0xff9d4d, spark: 0xff5616, ribbon: 0xff7c28, smoke: 0x4d4a45, scorch: 0x0a0604, shoot: xsMuzzle, hit: xbHit };
+  function xsMuzzle(dx, dz) {
+    const H = hand(), q = { x: H.x + dx * .4, y: H.y, z: H.z + dz * .4 };
+    fx.glow(q, .5, XSHOT.flash, .175, 2.4); fx.glow({ x: q.x + dx * .3, y: q.y, z: q.z + dz * .3 }, .4, XSHOT.cone, .5, 2);
+    for (let i = 0; i < 3; i++) later(i * .04, () => fx.ring(q, .05, .35 + i * .15, XSHOT.ring, rnd(.2, .3), { a: .6, y: q.y }));
+    fx.emit(3, { p: q, dir: V(dx * 2, .2, dz * 2), r: .05, v: .6, life: rnd(.45, .65), size: .3, grow: 1.5, c: XSHOT.flame, c2: XSHOT.cone, k: 2.2, drag: 2 });
+    fx.emit(8, { p: q, r: .1, v: .3, up: .4, life: 1.8, size: .3, grow: 2, c: XSHOT.steam, smoke: true, a: .3, drag: 1 });
+    fx.emit(24, { p: q, dir: V(dx * 2, .5, dz * 2), r: .1, v: 1.2, life: 2.5, size: .04, c: XSHOT.ember, c2: 'white', k: 2.4, g: 2, drag: 1.5 });
+  }
+  function xsBlast(c, R) {
+    const q = { x: c.x, y: .6, z: c.z };
+    fx.flash(q, XSHOT.boom, 30 + R * 20, .425, 8 + R * 3); fx.glow(q, R * .9, XSHOT.boom, .3, 3); fx.ball(q, R * .55, XSHOT.ball, .325, 2.4);
+    fx.ring(c, .2, R, XSHOT.aoe, .35, { a: .8 }); fx.ring(c, .1, R * .9, XSHOT.smoke, .415, { a: .4, y: .4 }); fx.ring(c, R * .3, R * 1.3, XSHOT.smoke, 3, { a: .5 });
+    fx.emit(18, { p: q, r: R * .3, v: R * .9, up: 1, life: .6, size: R * .45, grow: 1.6, c: XSHOT.fire, c2: XSHOT.boom, k: 2.2, drag: 2 });
+    later(.15, () => fx.emit(18, { p: q, r: R * .4, v: R * .6, up: .6, life: rnd(1.8, 2.4), size: R * .9, grow: 1.8, c: XSHOT.smoke, smoke: true, a: .85, drag: 1.2 }));
+    fx.emit(10, { p: q, r: .2, v: R * 2.5, up: 1.5, life: rnd(.2, .8), size: .06, c: XSHOT.spark, c2: 'white', k: 2.6, drag: 1.5 });
+    fx.emit(Math.min(256, 64 + R * R * 16), { p: q, r: R * .3, v: R * 2, up: 2.5, life: rnd(1.5, 4), size: .045, c: XSHOT.ember, c2: 'white', k: 2.4, g: 2, drag: 1.2 });
+    fx.emit(4, { p: q, r: .2, v: R * .8, up: 2, life: rnd(1, 2), size: .14, grow: 1.4, c: XSHOT.ribbon, c2: XSHOT.boom, k: 2.4, drag: 1.5 });   // its fiery ribbons
+    fx.disc(c, R, XSHOT.scorch, 3.1, { dark: true, a: .8, tex: 'patch', hold: .7, y: .02 });
+    shake = Math.max(shake, Math.min(.5, R * .09));
+  }
   // Bow Shot's arrow (default_ranged: DefaultArrow, base_arrow_attack arrow_base): its head glowing warm (basic_arrow_head
   // up to 1 / 0.61 / 0.25), a pale trail (basic_arrow_trail 0.35 / 0.32 / 0.3), stuck where it hits (arrow_base_stuck);
   // its shaft the mean colour of its texture (basearrow_clr: 87 / 79 / 72)
@@ -3589,7 +3621,7 @@ export function initScene(el, api) {
     const ED = S.name === 'Essence Drain'; if (ED) tint(m, EDR.body);
     const DA = S.name === 'Detonating Arrow' && DARR[S.detonate ? 'charged' : S.fireGain ? 'mid' : 'base']; if (DA) m.children[1].material.color.copy(fx.color(DA.head, 2));
     const CO = S.name === 'Coiling Bolts' && (S.dmg?.parts ? COIL.physical : COIL.chaos); if (CO) tint(m, CO.trail);   // the skill's own bolt is the physical one, its part the chaos one
-    const XS = S.name === 'Crossbow Shot', AP = S.name === 'Armour Piercing Rounds', ROUND = XS ? XBOLT : AP && APR; let xp = XS && m.position.clone();   // a crossbow's bolt: its colours, muzzle and hit
+    const XS = S.name === 'Crossbow Shot', AP = S.name === 'Armour Piercing Rounds', ES = S.name === 'Explosive Shot', ROUND = XS ? XBOLT : AP ? APR : ES && XSHOT; let xp = XS && m.position.clone();   // a crossbow's bolt: its colours, muzzle and hit
     if (ROUND) { tint(m, ROUND.trail); m.children[1].material.color.copy(fx.color(ROUND.head, 1.5)); m.children[1].scale.setScalar(.3); if (!o.forked && !o.split && !o.back) ROUND.shoot(dx, dz); }
     // Pierce, then Fork, then Chain (calc.js shape): a fractional pierce is a chance, rolled per projectile. The forks
     // part at an angle the data does not give (a look only); they keep the targets already hit and the less damage
@@ -3627,7 +3659,7 @@ export function initScene(el, api) {
       else if (P.explodes || S.aoe) {
         // Phantasmal Arrow: the arrow hits and sticks, and explodes after its duration (its explosion part)
         const PX = partOf(cur, 'PhantasmalArrowExplosionPlayer');
-        if (PX) { if (hitD) hit(hitD, cur, how()); later(durOf(cur), () => boom(p, PX.A, PX)); } else boom(p, S.A, cur);
+        if (PX) { if (hitD) hit(hitD, cur, how()); later(durOf(cur), () => boom(p, PX.A, PX)); } else if (ES) { xsBlast(p, S.A); area(p, S.A, cur); } else boom(p, S.A, cur);
         const X = cur.infs?.includes('fire') && infPart(cur, 'fire'), n = X && sh(X).projectiles;   // Fireball: a ring of smaller firebolts
         if (n) for (let k = 0; k < n; k++) shoot({ ...X, aoe: false, P: { ...X.P, explodes: false }, infs: [] }, p, Math.sin(k * TAU / n), Math.cos(k * TAU / n), { range: Math.max(1, (X.G.range || SIM.projRange) + (X.dmg.stats.projectile_maximum_range_override || 0) / 10) });
       }
@@ -3676,7 +3708,7 @@ export function initScene(el, api) {
         for (const s of surged) { const L = s.name !== 'Gemini Surge' && ESURGE[s.el]; if (L) { fx.emit(1, { p: m.position, r: .06, v: .2, life: rnd(.35, 1.2), size: .05, c: L.string, k: 2.4 }); fx.emit(1, { p: m.position, r: .02, v: .05, life: rnd(.4, .55), size: .1, c: L.ribbon, k: 2.2 }); } }   // Elemental and Chaotic Surge's
         const TB = CO || (CB && CBOLT) || (ED && EDR); if (ED && Math.random() < dt * 20) fx.emit(1, { p: m.position, r: .1, v: .2, life: .5, size: .35, grow: 1.6, c: EDR.dark, smoke: true, a: .5, drag: 1 });   // its darkness round the bolt
         if (TB) { fx.trail(m.position, TB.trail, slow); fx.emit(1, { p: m.position, r: .05, v: .3, life: CO ? .62 : .45, size: .05, c: TB.ember, k: 2.4 }); }
-        else if (XS) { fx.strip(xp, m.position, .07, XBOLT.trail, .6, { a: .7, k: 2, y: m.position.y }); xp = m.position.clone(); } else if (AP) fx.emit(3, { p: m.position, r: .02, v: .05, life: .22, size: .08, c: APR.trail, c2: APR.ring, k: 2.4 }); else if (BW) fx.emit(2, { p: m.position, r: .01, v: .05, life: .2, size: .06, c: BOW.trail, k: 1 }); else if (every) ballTrail(m, fi); else fx.trail(m.position, cur.el, slow);
+        else if (XS) { fx.strip(xp, m.position, .07, XBOLT.trail, .6, { a: .7, k: 2, y: m.position.y }); xp = m.position.clone(); } else if (AP) fx.emit(3, { p: m.position, r: .02, v: .05, life: .22, size: .08, c: APR.trail, c2: APR.ring, k: 2.4 }); else if (ES) { fx.emit(3, { p: m.position, r: .03, v: .1, life: .3, size: .14, c: XSHOT.trail, c2: XSHOT.head, k: 2.4, drag: 1 }); fx.emit(1, { p: m.position, r: .05, v: .3, life: rnd(1.5, 4), size: .035, c: XSHOT.ember, c2: 'white', k: 2.4, g: 1, drag: 1.5 }); } else if (BW) fx.emit(2, { p: m.position, r: .01, v: .05, life: .2, size: .06, c: BOW.trail, k: 1 }); else if (every) ballTrail(m, fi); else fx.trail(m.position, cur.el, slow);
         if (S.expr && Math.random() < dt * 40) { const p = m.position; fx.emit(1, { p, r: .1, v: .2, life: 2, size: .12, c: EXPR.ice, c2: 'white', k: 2, drag: 1 }); fx.emit(1, { p, r: .2, v: .3, up: .2, life: 3, size: .03, c: 'white', g: 1, drag: 1 }); fx.emit(1, { p: { x: p.x, y: .1, z: p.z }, r: .2, v: .5, up: .3, life: .7, size: .4, grow: 1.6, c: EXPR.kick, smoke: true, a: .3, drag: 1.5 }); }   // Elemental Expression's Icy Wave
         if (DA?.ember) fx.emit(DA.lick ? 3 : 1, { p: m.position, r: .06, v: .3, life: DA.lick ? .5 : 1.2, size: DA.lick ? .14 : .04, c: DA.ember, c2: 'white', k: 2.4, drag: 1 });
         if (slow) {
@@ -4136,7 +4168,7 @@ export function initScene(el, api) {
       const n = S.P.single ? 1 : (sh(S).projectiles || S.P.count || 1) + S.spent * 2 + (S.addProj || 0) + moreProj(S), a0 = Math.atan2(S.dx, S.dz), spread = S.circle ? TAU / n : S.P.wander ? .45 : .13, h = hand();
       for (let i = 0; i < n; i++) { const a = a0 + (i - (n - 1) / 2) * spread; shoot(S, S.from, Math.sin(a), Math.cos(a)); }
       const CB = partOf(S, 'CoilingBoltsChaosPlayer'); if (CB) shoot(CB, S.from, Math.sin(a0 + spread), Math.cos(a0 + spread));   // Coiling Bolts: its Chaos projectile, fired with its Physical one
-      if (!['Armour Piercing Rounds', 'Crossbow Shot', 'Bow Shot'].includes(S.name)) fx.glow(h, .9, S.el, .2);   // its own muzzle flash (aprMuzzle, xbMuzzle); Bow Shot's arrow has none (arrow_base)
+      if (!['Armour Piercing Rounds', 'Crossbow Shot', 'Explosive Shot', 'Bow Shot'].includes(S.name)) fx.glow(h, .9, S.el, .2);   // its own muzzle flash (aprMuzzle, xbMuzzle); Bow Shot's arrow has none (arrow_base)
     },
     chain(S) {
       const d = near(S.at, SIM.snap) || near(S.at, 6, e => dist(e.pos, S.from) <= SIM.castRange), h = hand(), n = (sh(S).chains || 0) + (S.addChains || 0);   // Arc's chains from a Lightning Infusion
