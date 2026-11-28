@@ -1627,7 +1627,8 @@ export function skill(g, b, treeGear) {
   // Bifurcated Critical Hits (keywords.json ForksCrit: Tangletongue): the weapon's hits roll their chance twice: a critical
   // hit if either succeeds, and with both the Critical Damage Bonus applies twice -> that chance, and the bonus a critical
   // hit has on average
-  if (attack && w?.forkCrit && out.crit) { const p = out.crit / 100, b = out.critBonus / 100, c = 1 - (1 - p) ** 2; out.critBonus = (2 * p * (1 - p) * b + p * p * ((1 + b) ** 2 - 1)) / c * 100; out.crit = c * 100; }
+  // (the skill window: the chance of a roll, critRoll, of both, critTwice, and a critical hit's bonus, critBonusRoll)
+  if (attack && w?.forkCrit && out.crit) { const p = out.crit / 100, b = out.critBonus / 100, c = 1 - (1 - p) ** 2; out.critBonus = (2 * p * (1 - p) * b + p * p * ((1 + b) ** 2 - 1)) / c * 100; Object.assign(out, { critRoll: out.crit, critTwice: p * p * 100, critBonusRoll: b * 100, crit: c * 100 }); }
   // supports' damage and crit that count only under a condition (PoB2's tags, pob2.py): the 3D scene checks it on each hit
   // (scene.js when()). w: what one point of it is worth to that damage type, 1 for "more", 1 / (1 + the skill's
   // increased) for "increased"; cap: the support's own most (Dauntless 45%, Burgeon 40%) or most stacks (Arakaali's 40).
@@ -2003,8 +2004,11 @@ function hand(P, s, b, h) {
   const types = Object.keys(H).filter(t => H[t][1] > 0);
   for (const t of types) [P[`${h}_minimum_${t}_damage`], P[`${h}_maximum_${t}_damage`]] = H[t].map(Math.round);
   if (types.length) [P[`${h}_minimum_total_damage`], P[`${h}_maximum_total_damage`]] = [0, 1].map(i => Math.round(types.reduce((a, t) => a + H[t][i], 0)));
-  if (s.crit != null && types.length) {   // its chance in hundredths of a % (the game's), as the planner works it out (no lucky rolls)
-    if (s.crit > 0) { P[`${h}_critical_strike_chance`] = P[`${h}_effetive_total_chance_permyriad_for_hit_to_be_critical`] = Math.round(s.crit * 100); P[`${h}_critical_hit_damage_bonus`] = Math.round(s.critBonus || 0); }
+  // its chance in hundredths of a % (the game's): a roll's, and the effective one with the rolls it has (Bifurcated
+  // Critical Hits roll twice: either; both, a Twice-Critical Hit)
+  if (s.crit != null && types.length) {
+    if (s.crit > 0) { Object.assign(P, { [`${h}_critical_strike_chance`]: Math.round((s.critRoll ?? s.crit) * 100), [`${h}_effetive_total_chance_permyriad_for_hit_to_be_critical`]: Math.round(s.crit * 100), [`${h}_critical_hit_damage_bonus`]: Math.round(s.critBonusRoll ?? s.critBonus ?? 0) });
+      if (s.critTwice) P[`${h}_effetive_total_chance_permyriad_for_hit_to_be_double_critical`] = Math.round(s.critTwice * 100); }
     else P.virtual_global_cannot_crit = 1;
   }
   if (h.endsWith('_hand') && s.accuracy) {
