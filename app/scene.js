@@ -3665,6 +3665,60 @@ export function initScene(el, api) {
     fx.emit(12, { p: q, r: .3, v: R * 1.5, up: 2, life: .6, size: .12, c: 'ice', c2: 'white', k: 1.6, g: 8, drag: 1 });
     fx.emit(6, { p: q, r: .3, v: .8, up: .3, life: rnd(.5, .8), size: .4, grow: 1.6, c: FRG.smoke, smoke: true, a: .45, drag: 1.5 });
   }
+  // Fragments Of The Past's look (supports/RunicSupports/FragmentsofthePast): used, 15 flakes of snow off you for 1-3 s
+  // (onact_body); its volcano (volcano.ao) a mound (volcano_base) bursting up for 0.8 s with 7-13 ribbons for 0.55-1.65
+  // s and cold flames for 1.5 s (volcano_burst), its eruption (volcano_burst_AOE) frost on the ground for 2-4 s, an icy
+  // ring for 1 s, up to 512 flakes of snow for 1-5 s (0.88 / 0.93 / 1 to 0.6 / 0.76 / 1), a blur for 0.75-1 s, 32 + 8
+  // puffs of a smoke ring for 1-4 s (0.32 / 0.35 / 0.43), 48 rocks of ice for 2-4 s (0.72 / 0.89 / 1) and 10 shards of
+  // ground for 3-5 s; while it stands (volcano_idle) ribbons and cold flames rising, mist for 4-8 s (0.2 / 0.23 / 0.25),
+  // 12-32 rocks of ice for 1.25-5 s (0.45 / 0.51 / 0.51) and snow; it melts (volcano_melt) in 32-64 rocks for 1.5-3.5 s,
+  // ribbons, mist and frost for 4 s. Each fragment (mortar.ao) a crystal on a trail; its explosion (mortar_explosion)
+  // frost for 5 s (0.71 / 0.78 / 0.88), a blur for 0.3 s, a blue flash for 0.4 s (0.4 / 0.55 / 0.83), a shockwave for
+  // 0.34-0.36 s, a smoke ring for 1.3 s, 28 puffs of smoke for 2.5 s, 100-150 flakes of snow for 3.75-6.25 s, 17
+  // splashes for 3 s, 8-16 strings and 4-12 rocks of ice for 6-8 s. note: the mound's and crystals' shapes and the sizes
+  // the scene's; the counts of snow capped
+  const FOP = { snow: 0xdfecff, snow2: 0x99c1ff, flash: 0x668cd4, ice: 0x5c80a0, mist: 0x323b3f, ring: 0x515a6d, frost: 0xb4c6e1, crystal: 0x9fc4ff, rock: 0x3a4650,
+    cone: new THREE.ConeGeometry(1, 1, 7), gem: new THREE.OctahedronGeometry(1, 0) };
+  function fopModel() {
+    const g = new THREE.Group(), base = new THREE.Mesh(FOP.cone, new THREE.MeshStandardMaterial({ color: FOP.rock, emissive: 0x10203a, roughness: .8, flatShading: true }));
+    base.scale.set(.9, .9, .9); base.position.y = .45; base.castShadow = true; g.add(base);
+    const gm = new THREE.MeshStandardMaterial({ color: FOP.crystal, emissive: 0x3d6fd0, emissiveIntensity: 1.4, roughness: .2, metalness: .3, flatShading: true });
+    for (let k = 0; k < 3; k++) { const m = new THREE.Mesh(FOP.gem, gm), a = k * TAU / 3; m.scale.set(.11, .32, .11); m.position.set(Math.cos(a) * .18, .95, Math.sin(a) * .18); m.rotation.set(Math.cos(a) * .4, 0, Math.sin(a) * .4); g.add(m); }
+    return g;
+  }
+  function fopErupt(c, R) {
+    const q = { x: c.x, y: .6, z: c.z };
+    fx.pillar(c, .5, 3, FOP.snow2, .8, 2); fx.glow(q, R, FOP.flash, .75, 2.4); fx.ring(c, .3, R, FOP.snow2, 1, { k: 2 });
+    fx.disc(c, R, FOP.frost, rnd(2, 4), { a: .45, hold: .7, y: .033 });
+    fx.emit(10, { p: { x: c.x, y: .8, z: c.z }, r: .3, v: .6, up: 4, life: rnd(.55, 1.65), size: .14, c: FOP.snow2, c2: 'white', k: 2.2, drag: 1 });
+    fx.emit(140, { p: q, r: .4, v: R * 1.6, up: 2.5, life: rnd(1, 5), size: .04, c: FOP.snow, c2: FOP.snow2, k: 2, g: .6, drag: 1.2 });
+    fx.emit(40, { p: { x: c.x, y: .2, z: c.z }, r: .5, v: R * 1.1, flat: true, life: rnd(1, 4), size: .8, grow: 2, c: FOP.ring, smoke: true, a: .3, drag: 1.4 });
+    fx.emit(48, { p: q, r: .3, v: R * 1.4, up: 3, life: rnd(2, 4), size: .08, c: FOP.ice, k: 1.2, g: 9, drag: .5 });
+    fx.emit(10, { p: { x: c.x, y: .1, z: c.z }, r: R * .4, v: R * .6, up: 1.5, life: rnd(3, 5), size: .12, c: FOP.rock, k: 1, g: 9, drag: .5 });
+    shake = Math.max(shake, .25);
+  }
+  function fopIdle(c, dt) {
+    const top = { x: c.x, y: 1, z: c.z };
+    if (Math.random() < dt * 10) fx.emit(1, { p: top, r: .2, v: .2, up: 1.6, life: rnd(.35, 1.25), size: .22, grow: .6, c: FOP.snow2, c2: 'white', k: 1.8, drag: 1 });
+    if (Math.random() < dt * 1.5) fx.emit(1, { p: { x: c.x, y: .3, z: c.z }, r: .6, v: .2, up: .2, life: rnd(4, 8), size: .9, grow: 2, c: FOP.mist, smoke: true, a: .3, drag: 1 });
+    if (Math.random() < dt * 5) fx.emit(1, { p: top, r: .2, v: .8, up: 2.5, life: rnd(1.25, 5), size: .06, c: FOP.ice, k: 1.2, g: 9, drag: .5 });
+    if (Math.random() < dt * 8) fx.emit(1, { p: top, r: .4, v: .6, up: 1, life: rnd(1, 5), size: .035, c: FOP.snow, c2: FOP.snow2, k: 2, g: .4, drag: 1 });
+  }
+  function fopMelt(c) {
+    fx.emit(48, { p: { x: c.x, y: .5, z: c.z }, r: .5, v: 1.5, up: 2, life: rnd(1.5, 3.5), size: .08, c: FOP.ice, k: 1.2, g: 9, drag: .5 });
+    fx.emit(6, { p: { x: c.x, y: .3, z: c.z }, r: .5, v: .4, up: .3, life: rnd(.875, 1.125), size: .7, grow: 1.6, c: FOP.frost, smoke: true, a: .35, drag: 1.5 });
+    fx.disc(c, 1.2, FOP.frost, 4, { a: .4, hold: .6, y: .034 });
+  }
+  function fopBurst(c, R) {
+    const q = { x: c.x, y: .4, z: c.z };
+    fx.disc(c, R, FOP.frost, 5, { a: .07, hold: .4, y: .033 }); fx.glow(q, R * .5, FOP.flash, .3, 1.4);   // note: its frost faint: four land a second
+    fx.ring(c, .2, R * 1.1, FOP.snow2, .35, { a: .5, k: 1.6 }); fx.ring(c, .3, R, FOP.ring, 1.3, { a: .25 });
+    fx.emit(14, { p: q, r: R * .3, v: R * .8, up: .8, life: 2.5, size: .6, grow: 2, c: FOP.mist, smoke: true, a: .35, drag: 1.4 });
+    fx.emit(10, { p: q, r: .3, v: R * 2, up: 2, life: rnd(3.75, 6.25), size: .035, c: FOP.snow, c2: FOP.snow2, k: 2, g: .4, drag: 1.2 });
+    fx.emit(17, { p: q, r: .2, v: R * 1.5, up: 3.5, life: 1, size: .1, c: FOP.crystal, c2: 'white', k: 2, g: 9, drag: .6 });
+    fx.emit(12, { p: q, r: .2, v: R * 3, up: 1, life: rnd(.44, 1.96), size: .03, c: FOP.snow2, c2: 'white', k: 2.6, drag: 2 });
+    fx.emit(Math.floor(rnd(4, 13)), { p: q, r: .2, v: R * 1.2, up: 2.5, life: rnd(6, 8), size: .08, c: FOP.ice, k: 1.2, g: 9, drag: .5 });
+  }
   function aprMuzzle(dx, dz) {
     const H = hand(), q = { x: H.x + dx * .3, y: H.y, z: H.z + dz * .3 };
     fx.glow(q, .3, APR.muzzle, .08, 1.5); fx.glow(q, .45, APR.ring, .1, 1.6);
@@ -5434,22 +5488,25 @@ export function initScene(el, api) {
     },
     // Fragments Of The Past: a Verisium volcano at the target, its own limit, hitting its area on the eruption; it fires its
     // Ice Fragments (their part's number) every its interval for its duration, and its additional ones on the eruption.
-    // A fragment lands between its least and most distance of the volcano, on the nearest enemy there if one is (its
-    // auto-aim), and detonates after its time over its area. note: the cone the fragments fly in is not followed
+    // A fragment lands at random between its least and most distance of the volcano, drawn onto an enemy within its
+    // auto-aim radius of there if one is, and detonates after its time over its area. note: the cone the fragments fly
+    // in is not followed
     fragments(S) {
       const st = S.dmg?.stats || {}, c = S.at, X = partOf(S, 'FragmentsOfThePastFragmentPlayer'), xs = X?.dmg?.stats || {}, n = sh(X || S).projectiles || 1;
       const lo = (xs.ice_fragment_min_chunk_distance || 0) / 10, hi = (xs.ice_fragment_max_chunk_distance || 0) / 10, wait = (xs.base_skill_detonation_time || 0) / 1000;
       limit(o => o.fragments, st.base_number_of_ice_volcanos_allowed, S);
       const fire = k => { for (let j = 0; j < k; j++) {
-        const d = near(c, hi), a = rnd(TAU), r = lo + Math.sqrt(rnd()) * (hi - lo), q = d && dist(d.pos, c) >= lo ? { x: d.pos.x, z: d.pos.z } : { x: c.x + Math.cos(a) * r, z: c.z + Math.sin(a) * r };
-        lob(fx.orb('cold', .14), V(c.x, 1.2, c.z), V(q.x, .1, q.z), .5, 2.4, () => { const m = fx.decal(q, .35, 'ring', 'cold', { a: .8 }); later(wait, () => { m.remove(); boom(q, X.A, { ...X, mult: S.mult }, { soft: true }); }); }, { trail: 'cold' }); } };
-      boom(c, S.A, S); fx.pillar(c, .4, 2.4, 'gold', .5, 2);
+        const a = rnd(TAU), r = lo + Math.sqrt(rnd()) * (hi - lo), p = { x: c.x + Math.cos(a) * r, z: c.z + Math.sin(a) * r }, d = near(p, (xs.ice_fragment_auto_aim_radius || 0) / 10 + SIM.body), q = d ? { x: d.pos.x, z: d.pos.z } : p;
+        const gem = new THREE.Mesh(FOP.gem, new THREE.MeshStandardMaterial({ color: FOP.crystal, emissive: 0x3d6fd0, emissiveIntensity: 1.6, flatShading: true })); gem.scale.set(.12, .22, .12);
+        lob(gem, V(c.x, 1.2, c.z), V(q.x, .15, q.z), .5, 2.4, () => { const m = fx.decal(q, .35, 'ring', FOP.snow2, { a: .5 }); later(wait, () => { m.remove(); fopBurst(q, X.A); area(q, X.A, { ...X, mult: S.mult }); }); }, { trail: 'cold', spin: true }); } };
+      fx.emit(15, { p: { x: pp.x, y: 1.2, z: pp.z }, r: .4, h: .8, v: .3, up: .4, life: rnd(1, 3), size: .04, c: FOP.snow, c2: FOP.snow2, k: 2, drag: 1 });
+      fopErupt(c, S.A); area(c, S.A, S);
       if (X) fire(n + (st.ice_volcano_eruption_additional_ice_fragment_projectiles || 0));
-      const dec = fx.decal(c, S.A, 'cracks', 'gold', { a: .7 }), every = st.ice_volcano_fires_projectiles_every_x_ms / 1000; let tk = every;
-      thing(holder(c), durOf(S), { name: S.name, fragments: true, r: S.A,
-        tick(dt) { if (Math.random() < dt * 6) fx.emit(1, { p: { x: c.x, y: .4, z: c.z }, r: S.A * .5, v: .4, up: 2, life: .8, size: .3, c: 'cold', c2: 'gold' });
+      const every = st.ice_volcano_fires_projectiles_every_x_ms / 1000, vm = fopModel(); let tk = every; vm.position.set(c.x, 0, c.z);
+      thing(vm, durOf(S), { name: S.name, fragments: true, r: S.A,
+        tick(dt, e) { vm.scale.setScalar(Math.min(1, e.s / .3)); fopIdle(c, dt);
           if (X && (tk -= dt) <= 0) { tk = every; fire(n); } },
-        off: () => dec.remove() });
+        off: () => fopMelt(c) });
     },
     beam(S) {
       const L = S.R || 10, c = S.from, b = { x: c.x + S.dx * L, z: c.z + S.dz * L };   // note: 1 m wide, the scene's: the data gives no width
