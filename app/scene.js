@@ -3606,7 +3606,7 @@ export function initScene(el, api) {
     if (big && Math.random() < dt * 30) fx.emit(1, { p, r: .1, v: .4, life: rnd(.2, .3), size: .3, grow: 1.5, c: FIREB.flame, c2: FIREB.flash, k: 2.2, drag: 2 });
     if (inf && Math.random() < dt * 24) { const a = rnd(TAU); fx.emit(1, { p: { x: p.x + Math.cos(a) * .3, y: p.y + Math.sin(a) * .3, z: p.z }, r: .04, v: .2, life: 1, size: .12, c: FIREB.ribbon, c2: FIREB.flame, k: 2.4, drag: 1 }); }
   }
-  function fbBlast(c, R, small) {
+  function fireboltBlast(c, R, small) {
     const q = { x: c.x, y: .7, z: c.z };
     fx.flash(q, FIREB.flash, small ? 8 : 20 + R * 15, .12, small ? 3 : 6 + R * 2); fx.ball(q, R * .5, FIREB.flame, .2, 2.4);
     fx.ring(c, .2, R, FIREB.flame, .35, { a: .8, k: 2.2 }); fx.ring(c, .2, R * 1.1, FIREB.flash, 1.2, { a: .25 });
@@ -3754,12 +3754,10 @@ export function initScene(el, api) {
   // down onto its point, at its projectile speed (75: 7.5 m/s). note: the curve's height and sideways swing the scene's
   function fsvFly(from, to, land) {
     const m = fx.arrow(FSV.arrow), sd = rnd(-1, 1) * 3; m.children[1].scale.setScalar(.2); const up = rnd(4, 6), dx = to.x - from.x, dz = to.z - from.z, L = Math.hypot(dx, dz) || 1, px = -dz / L, pz = dx / L;
-    const P = [from, V(from.x + px * sd + dx * .1, from.y + up, from.z + pz * sd + dz * .1), V(to.x - px * sd * .6, up * .8, to.z - pz * sd * .6), to];
-    const at = k => { const u = 1 - k; return V(0, 0, 0).addScaledVector(P[0], u * u * u).addScaledVector(P[1], 3 * u * u * k).addScaledVector(P[2], 3 * u * k * k).addScaledVector(P[3], k * k * k); };
-    let len = 0; for (let i = 1; i <= 10; i++) len += at(i / 10).distanceTo(at((i - 1) / 10));
-    const dur = len / 7.5; let k = 0; m.position.copy(from); scene.add(m);
+    const P = new THREE.CubicBezierCurve3(from.clone(), V(from.x + px * sd + dx * .1, from.y + up, from.z + pz * sd + dz * .1), V(to.x - px * sd * .6, up * .8, to.z - pz * sd * .6), to);
+    const dur = P.getLength() / 7.5; let k = 0; m.position.copy(from); scene.add(m);
     const e = { pos: m.position, dead: false,
-      update(dt) { k = Math.min(1, k + dt / dur); const was = m.position.clone(); m.position.copy(at(k)); m.lookAt(m.position.clone().multiplyScalar(2).sub(was));
+      update(dt) { k = Math.min(1, k + dt / dur); const was = m.position.clone(); P.getPoint(k, m.position); m.lookAt(P.getPoint(Math.min(1, k + .01)));
         for (let i = 0; i < 3; i++) fx.emit(1, { p: was.clone().lerp(m.position, i / 3), r: .01, v: 0, life: .6, size: .05, c: 'white', c2: FSV.arrow, k: 2.6 });
         if (Math.random() < dt * 40) fx.emit(1, { p: m.position, r: .05, v: .2, life: rnd(.75, 1.6), size: .035, c: FSV.dust, c2: 'white', k: 2, g: .2, drag: 1 });
         if (k >= 1) { e.dead = true; land(); } },
@@ -3777,6 +3775,47 @@ export function initScene(el, api) {
     fx.emit(28, { p: { x: c.x, y: .3, z: c.z }, r: R * .8, v: R * .5, up: .4, life: 1.5, size: R * .5, grow: 1.6, c: FSV.smoke, smoke: true, a: .35, drag: 1.4 });
     fx.emit(24, { p: q, r: .2, v: R * 1.5, up: 1.5, life: rnd(.5, 2), size: .05, c: FSV.ember, c2: 'white', k: 2.2, g: 1, drag: 1 });
     fx.emit(12, { p: { x: c.x, y: .1, z: c.z }, r: R * .5, v: .4, up: 2, life: rnd(.35, 1.2), size: .3, grow: 1.4, c: FSV.wisp, smoke: true, a: .3, drag: 1.2 });
+  }
+  // Frost Bomb's look (spells/cold_frostbomb): its bomb an ice crystal on the ground (frostBomb_Core) glowing up to 1.9
+  // times at each pulse (bombPulsingGlow); cast (frostBomb_Start) a cone of frost for 1.1 s (0.65 / 0.69 / 1 to 0.9 / 0.92
+  // / 1), 8 rising streams for 1 s and frost smoke for 4 s (0.42 / 0.43 / 0.47); each pulse (frostBomb_PulseWave) an icy
+  // wave out to its radius for 0.85 s (0.94 / 0.97 / 1.1) with a gust (0.5 / 0.73 / 1) over frozen ground for 3 s (0.8 /
+  // 0.92 / 1); while it stands (frostBomb_Idle) frost smoke and rising streams; its blast (frostBomb_AoE) a blue flash for
+  // 0.33 s, a spike of light for 0.24 s, a swell for 0.25 s (0.8 / 0.84 / 1), a gust up for 0.55 s, 4 streaks up for 0.62
+  // s (2.96 / 3.49 / 4.02), 512-1024 flakes of snow for 3.75-6.25 s (0.88 / 0.93 / 1 to 0.6 / 0.76 / 1), 32-64 shards of
+  // ice for 6-10 s, a smoke wave for 1.3 s (0.35 / 0.4 / 0.45), 34 puffs of a smoke ring for 4 s (0.23) and a crater for 10
+  // s. note: the crystal's shape and the sizes the scene's; the snow capped
+  const FBM = { cast: 0xa6afff, wave: 0xd8e1ff, gust: 0x80b9ff, frost: 0xcceaff, smoke: 0x6b6e77, flash: 0x1c63ff, spike: 0x6c9fff, swell: 0xccd7ff, streak: 0xbbddff, snow: 0xdfecff, snow2: 0x99c1ff, shard: 0xb8e2ff, ring: 0x393b3f, wave2: 0x5a6672 };
+  function frbModel() {
+    const g = new THREE.Group(), m = new THREE.Mesh(new THREE.OctahedronGeometry(1, 0), new THREE.MeshStandardMaterial({ color: FBM.frost, emissive: 0x6f9fe0, emissiveIntensity: 1.6, roughness: .15, metalness: .2, flatShading: true, transparent: true, opacity: .9 }));
+    m.scale.set(.22, .4, .22); m.position.y = .4; m.userData.own = true; g.add(m);
+    const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: fx.T.glow, color: 0xffffff, blending: THREE.AdditiveBlending, depthWrite: false, transparent: true })); s.position.y = .4; s.scale.setScalar(.8); g.add(s);
+    g.userData.glow = s; g.userData.core = m; return g;
+  }
+  function frbPulse(c, R) {
+    fx.ring(c, .2, R, FBM.wave, .85, { tex: 'soft', a: .12, k: 1 }); fx.ring(c, .2, R, FBM.wave, .85, { a: .4, k: 1.4 });
+    fx.emit(6, { p: { x: c.x, y: .2, z: c.z }, r: .3, v: R * 1.2, flat: true, life: .85, size: .5, grow: 1.5, c: FBM.gust, smoke: true, a: .2, drag: 1.5 });
+  }
+  function frbCast(c) {
+    fx.pillar(c, .5, 2, FBM.cast, 1.1, 1.6);
+    fx.emit(8, { p: { x: c.x, y: .2, z: c.z }, r: .4, v: .2, up: 3, life: 1, size: .12, c: FBM.streak, c2: 'white', k: 2, drag: 1 });
+    fx.emit(4, { p: { x: c.x, y: .4, z: c.z }, r: .4, v: .3, up: .3, life: 4, size: .7, grow: 1.6, c: FBM.smoke, smoke: true, a: .3, drag: 1 });
+  }
+  function frbIdle(c, dt) {
+    if (Math.random() < dt * 2) fx.emit(1, { p: { x: c.x, y: .3, z: c.z }, r: .3, v: .2, up: .3, life: 6, size: .6, grow: 1.6, c: FBM.smoke, smoke: true, a: .2, drag: 1 });
+    if (Math.random() < dt * 4) fx.emit(1, { p: { x: c.x, y: .3, z: c.z }, r: .25, v: .1, up: 1.5, life: rnd(1.5, 2), size: .06, c: FBM.streak, c2: 'white', k: 2, drag: 1 });
+  }
+  function frbBlast(c, R) {
+    const q = { x: c.x, y: .5, z: c.z };
+    fx.flash(q, FBM.flash, 20 + R * 6, .33, 5 + R * 2); fx.glow(q, R * .8, FBM.spike, .24, 3); fx.ball(q, R * .7, FBM.swell, .25, 1.2);
+    fx.pillar(c, R * .5, 3, FBM.gust, .55, 1.6); fx.ring(c, .3, R * 1.1, FBM.wave, .4, { a: .8, k: 2 });
+    fx.emit(4, { p: q, r: R * .3, v: .3, up: 6, life: .62, size: .14, c: FBM.streak, c2: 'white', k: 2.6, drag: 1 });
+    fx.emit(260, { p: q, r: R * .5, v: R * 1.3, up: 2, life: rnd(3.75, 6.25), size: .04, c: FBM.snow, c2: FBM.snow2, k: 2, g: .4, drag: 1.3 });
+    fx.emit(48, { p: q, r: .3, v: R * 1.6, up: 3, life: rnd(6, 10), size: .09, c: FBM.shard, k: 1.4, g: 9, drag: .5 });
+    fx.emit(10, { p: { x: c.x, y: .3, z: c.z }, r: R * .3, v: R * .8, up: .5, life: 1.3, size: R * .5, grow: 1.8, c: FBM.wave2, smoke: true, a: .35, drag: 1.4 });
+    fx.emit(34, { p: { x: c.x, y: .2, z: c.z }, r: R * .5, v: R * .9, flat: true, life: 4, size: .8, grow: 2, c: FBM.ring, smoke: true, a: .3, drag: 1.4 });
+    fx.disc(c, R * .8, FBM.frost, 10, { a: .35, tex: 'cracks', hold: .8, y: .034 });
+    shake = Math.max(shake, .3);
   }
   function aprMuzzle(dx, dz) {
     const H = hand(), q = { x: H.x + dx * .3, y: H.y, z: H.z + dz * .3 };
@@ -4019,7 +4058,7 @@ export function initScene(el, api) {
         const X = cur.infs?.includes('fire') && infPart(cur, 'fire'), n = X && sh(X).projectiles;   // Fireball: a ring of smaller firebolts
         if (n) for (let k = 0; k < n; k++) shoot({ ...X, aoe: false, P: { ...X.P, explodes: false }, infs: [] }, p, Math.sin(k * TAU / n), Math.cos(k * TAU / n), { range: Math.max(1, (X.G.range || SIM.projRange) + (X.dmg.stats.projectile_maximum_range_override || 0) / 10), fb: FB });
       }
-      else if (hitD) { hit(hitD, cur, how()); touch(p, .5, cur); if (ED) edHit(m.position); else if (FS) fbBlast(m.position, .7, true); else if (!CB && !CO) fx.flash(m.position, cur.el, 8, .15, 4); darts(cur, hitD); spearBurst(cur, hitD); }
+      else if (hitD) { hit(hitD, cur, how()); touch(p, .5, cur); if (ED) edHit(m.position); else if (FS) fireboltBlast(m.position, .7, true); else if (!CB && !CO) fx.flash(m.position, cur.el, 8, .15, 4); darts(cur, hitD); spearBurst(cur, hitD); }
       else fx.emit(6, { p: m.position, v: 1.5, life: .3, size: .14, c: cur.el });
     };
     const q = { pos: m.position, r: cr, dead: false, proj: true, name: S.name,
@@ -4717,19 +4756,23 @@ export function initScene(el, api) {
       // one at a time (Frost Bomb: its limit); Frost Bomb's exposure grows each pulse (its compounding magnitude) up to its cap
       const st = S.dmg?.stats || {}, cmp = st.active_skill_all_elemental_exposure_compounding_magnitude, eff = S.dmg?.ail?.expo.effect ?? 1;
       limit(o => o.orbOf === S.name, st.base_maximum_number_of_frost_bombs || st.orb_of_storms_base_maximum_number_of_orbs || st.solar_orb_base_maximum_number_of_orbs || 1, S);   // Frost Bomb, Orb of Storms, Solar Orb: their most
-      const m = fx.orb(S.el, .3), range = fx.decal(c, R, 'outline', S.el, { a: .35, rot: 0 }); m.position.set(c.x, 1.3, c.z);
-      fx.ring(c, .2, 1.4, S.el, .4);
-      let tk = .4;
+      const FB = S.name === 'Frost Bomb', m = FB ? frbModel() : fx.orb(S.el, .3), range = fx.decal(c, R, 'outline', S.el, { a: .35, rot: 0 }); m.position.set(c.x, FB ? 0 : 1.3, c.z);
+      const ice = FB && fx.decal(c, R, 'cracks', FBM.frost, { a: .3 });
+      if (FB) { frbCast(c); frbPulse(c, R); } else fx.ring(c, .2, 1.4, S.el, .4);
+      let tk = S.name === 'Frost Bomb' ? 1 / 3 : .4, tk0 = tk;
       const e = thing(m, dur, { r: R, orbOf: S.name, name: S.name, bolts: 0,
         tick(dt, e) {
-          m.position.y = 1.3 + Math.sin(e.s * 3) * .08; if (P.detonates) m.userData.core.scale.setScalar(.3 * (1 + e.s / dur * .7));
+          if (FB) { frbIdle(c, dt); m.userData.glow.scale.setScalar(.8 * (1 + .9 * Math.max(0, 1 - (tk0 - tk) / .25))); }
+          else { m.position.y = 1.3 + Math.sin(e.s * 3) * .08; if (P.detonates) m.userData.core.scale.setScalar(.3 * (1 + e.s / dur * .7)); }
           if ((tk -= dt) > 0) return;
-          if (P.detonates) { tk = .6; fx.ring(c, .3, R, S.el, .5, { a: .55 }); for (const d of inside(c, R)) { if (!(d.level > st.frost_bomb_exposure_does_not_apply_to_enemies_of_level_higher_than_X)) expo(d, ELEM, cmp && d.st.expo > 0 && d.expo ? Math.min(st.active_skill_all_elemental_exposure_compounding_magnitude_cap * eff, d.expo.mag + cmp * eff) : expoMag(S)); inflict(d, 'chill', S); } }   // pulses of exposure, then the blast
+          // Frost Bomb: a pulse every 1/3 s, quickening to every 1/6 s as it nears its detonation (as the tutorial video
+          // times them: no interval in the game's tables)
+          if (P.detonates) { tk = tk0 = FB ? 1 / 3 - e.s / dur / 6 : .6; if (FB) frbPulse(c, R); else fx.ring(c, .3, R, S.el, .5, { a: .55 }); for (const d of inside(c, R)) { if (!(d.level > st.frost_bomb_exposure_does_not_apply_to_enemies_of_level_higher_than_X)) expo(d, ELEM, cmp && d.st.expo > 0 && d.expo ? Math.min(st.active_skill_all_elemental_exposure_compounding_magnitude_cap * eff, d.expo.mag + cmp * eff) : expoMag(S), st.base_secondary_skill_effect_duration / 1000 || undefined); inflict(d, 'chill', S); } }   // pulses of exposure ("Exposure duration is 8 seconds": its secondary duration), then the blast
           else if (P.chains) { tk = sh(S).bolts || .9; e.zap(); }
           else { tk = (st.solar_orb_base_pulse_frequency_ms || 1000) / 1000; fx.ring(c, .3, R, S.el, .5); area(c, R, { ...S, self: e, src: 'orb' }, { mult: st.solar_orb_base_pulse_frequency_ms ? 1 : .5 }); }   // Solar Orb: its whole hit every its pulse interval
         },
-        end: e => { if (P.detonates) boom(c, R, { ...S, self: e }); },
-        off: () => { range.remove(); if (P.leaves) infRemnant(P.leaves, c); } });   // Frost Bomb's, Orb of Storms' Infusion
+        end: e => { if (FB) { frbBlast(c, R); area(c, R, { ...S, self: e }); } else if (P.detonates) boom(c, R, { ...S, self: e }); },
+        off: () => { range.remove(); ice?.remove?.(); if (P.leaves) infRemnant(P.leaves, c); } });   // Frost Bomb's, Orb of Storms' Infusion
       if (P.chains) e.zap = extra => {
         const d = near(c, R); if (!d) return;
         if (extra) say(t('{0} fires an extra bolt', S.label), S.el);
