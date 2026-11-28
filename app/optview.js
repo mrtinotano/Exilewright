@@ -88,7 +88,9 @@ export function initOpt(el, ctx) {
     return groups;
   }
   // the objectives picked that this build and skill have, in the order picked
-  const goalsNow = (b, sum) => { const all = new Map(goalList(b, sum).flatMap(x => x.items).map(x => [x.id, x])); return S.goals.map(id => all.get(id)).filter(Boolean); };
+  // none of them (another skill picked, or all unticked): the list's first, the skill's damage when it has it
+  const goalsNow = (b, sum) => { const L = goalList(b, sum), all = new Map(L.flatMap(x => x.items).map(x => [x.id, x])), gs = S.goals.map(id => all.get(id)).filter(Boolean);
+    return gs.length ? gs : L[0].items.slice(0, 1); };
   const val = (x, z, sum, g, box) => score(x.key, z, sum, withSub(g, x.sub), box);
   // the objectives as one number for the searches: one by itself; several each as its change against `base` (their
   // values on the build the search starts from), all weighted the same: the geometric mean of those changes. So +10% of
@@ -414,11 +416,14 @@ export function initOpt(el, ctx) {
     // why the searches cannot run: no objective (none the skill has), or one of several at 0
     const zero = zeroOf(gs, b, sum, g), why = !gs.length ? t(whyNot('dps', b, sum, g) || 'Pick at least one objective') : zero ? zeroText(zero) : null;
     const keys = new Set(gs.map(x => x.key));
-    el.innerHTML = `<div class="opt"><section class="opthead"><div class="optrow">
-        <div class="optgoalw">${t('Objectives')} <details class="optgoals"${S.goalsOpen ? ' open' : ''}><summary>${gs.length ? gs.map(x => esc(x.text)).join(' + ') : t('Pick at least one objective')}</summary>
-          <div class="optgoall">${groups.map(G => `<div><h4>${esc(G.name)}</h4>${G.items.map(x => `<label class="chk"${x.tip ? ` title="${esc(x.tip)}"` : ''}><input type="checkbox" data-goal="${esc(x.id)}"${on.has(x.id) ? ' checked' : ''}> ${esc(x.label)}</label>`).join('')}</div>`).join('')}</div></details></div>
-        <label>${t('Skill')} ${list.length ? `<select data-gem>${list.map((x, i) => { const M = usedBy(b, b.gems.indexOf(x)); return opt(i, M ? t('{0} (in {1})', tn(GEM[x.name]), tn(GEM[M.name]) || M.name) : tn(GEM[x.name]), x === (g?.of || g)); }).join('')}</select>` : `<span class="note">${t('Add a skill to the build first')}</span>`}</label>
-        <div class="optnow">${why ? (list.length || gs.length ? `<span class="note">${esc(why)}</span>` : '') : `${t('Now')}: ${gs.map(x => `${gs.length > 1 ? esc(x.text) + ': ' : ''}<b>${show(x.key, b, withSub(g, x.sub), sum)}</b>`).join(' · ')}`}</div></div>
+    // the same order whatever the skill: the skill, the objectives (its skills on the left, the character's on the right),
+    // then the numbers now and the notes
+    const box = G => `<div class="optgoalg"><h4>${esc(G.name)}</h4>${G.items.map(x => `<label class="chk"${x.tip ? ` title="${esc(x.tip)}"` : ''}><input type="checkbox" data-goal="${esc(x.id)}"${on.has(x.id) ? ' checked' : ''}> ${esc(x.label)}</label>`).join('')}</div>`;
+    el.innerHTML = `<div class="opt"><section class="opthead">
+      <div class="optrow"><label>${t('Skill')} ${list.length ? `<select data-gem>${list.map((x, i) => { const M = usedBy(b, b.gems.indexOf(x)); return opt(i, M ? t('{0} (in {1})', tn(GEM[x.name]), tn(GEM[M.name]) || M.name) : tn(GEM[x.name]), x === (g?.of || g)); }).join('')}</select>` : `<span class="note">${t('Add a skill to the build first')}</span>`}</label></div>
+      <details class="optgoals"${S.goalsOpen ? ' open' : ''}><summary><span>${t('Objectives')}:</span> <b>${gs.length ? gs.map(x => esc(x.text)).join(' + ') : t('Pick at least one objective')}</b></summary>
+        <div class="optgoall"><div class="optgoals-skill">${groups.slice(0, -1).map(box).join('')}</div>${box(groups[groups.length - 1])}</div></details>
+      <div class="optnow">${why ? (list.length || gs.length ? `<span class="note">${esc(why)}</span>` : '') : `${t('Now')}: ${gs.map(x => `${gs.length > 1 ? esc(x.text) + ': ' : ''}<b>${show(x.key, b, withSub(g, x.sub), sum)}</b>`).join(' · ')}`}</div>
       ${Object.keys(NOTES).filter(k => keys.has(k)).map(k => `<p class="note">${t(NOTES[k])}</p>`).join('')}
       ${gs.length > 1 ? `<p class="note">${t('Several objectives: each counts as its change against the build it starts from, all weighted the same (the geometric mean of the changes), so +10% of one is worth as much as +10% of another.')}</p>` : ''}</section>
       ${treeCard(b, g, why)}${supCard(b, g, sum)}${gearCard(b, gearGem(b))}</div>`;
@@ -435,7 +440,7 @@ export function initOpt(el, ctx) {
     let other = false;   // the tree search in progress is for something else now
     msg = {};
     if (d.s) { S[d.s] = x.value; if (d.s === 'mode') delete typed.points; if (d.s === 'mode' || d.s === 'pref') { T = null; other = true; } }
-    else if (d.goal) { S.goals = x.checked ? [...S.goals.filter(id => id !== d.goal), d.goal] : S.goals.filter(id => id !== d.goal); S.goalsOpen = true; T = U = null; other = true; delete S.gear; }
+    else if (d.goal) { const b = ctx.build(), now = goalsNow(b, ctx.sumOf(b)).map(x => x.id).filter(id => id !== d.goal); S.goals = x.checked ? [...now, d.goal] : now; S.goalsOpen = true; T = U = null; other = true; delete S.gear; }
     else if (d.n) { if (x.value === '') delete typed[d.n]; else typed[d.n] = +x.value; if (d.n === 'lvl' && x.value === '') typed.lvl = 0; if (d.n === 'sockets') U = null; if (d.n === 'points') { T = null; other = true; } }
     else if (d.c) { S[d.c] = x.checked; U = null; }
     else if (d.jx) { S.jx = { ...S.jx, [d.jx]: !x.checked }; S.jxOpen = true; T = null; other = true; }
