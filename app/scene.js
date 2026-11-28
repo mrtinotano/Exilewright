@@ -4482,6 +4482,7 @@ export function initScene(el, api) {
       const BC = !S.echoK && sheet().bellow.corpse;
       if (BC) for (const d of corpses(c, R)) { const p = { x: d.pos.x, z: d.pos.z }, x = d.max * BC / 100; eat(d, 'blood'); boom(p, SIM.area, { ...S, dmg: { ...S.dmg, hits: { physical: [x, x] }, trig: [] }, els: ['physical'], el: 'physical', mult: 1, src: 'trigger' }); }
       if (S.name === 'Arctic Howl') howlLook(c, R);
+      else if (S.name === 'Ferocious Roar') roarLook(c, R);
       else { fx.ring(c, .5, R, col, .55, { k: 2.8 }); fx.ring(c, .3, R * .7, 'white', .4, { a: .5 }); fx.emit(40, { p: { x: c.x, y: .3, z: c.z }, v: R * 2, flat: true, life: .4, size: .2, c: col, c2: 'white', drag: 1.5 }); }
       shake = Math.max(shake, .22);
       const list = inside(c, R);
@@ -6533,6 +6534,21 @@ export function initScene(el, api) {
     fx.glow({ x: pp.x, y: 1.4, z: pp.z }, 2.2, HOWL.wave, .35, 2);
     fx.emit(14, { p: { x: pp.x, y: 1.2, z: pp.z }, r: .5, h: .8, v: .6, life: 1.2, size: .08, c: HOWL.glitter, c2: 'white', k: 2.4, drag: 1 });
     for (const d of inside(c, R)) fx.emit(5, { p: { x: d.pos.x, y: .9, z: d.pos.z }, r: .35, h: 1, v: .3, up: .3, life: 1, size: .3, grow: 1.5, c: HOWL.mist, smoke: true, a: .45, drag: 1 });
+  }
+  // Ferocious Roar's look (warcry_ferocious: warcry_roar.pet, ferocious_aoe.pet, rage_gain.pet): its roar a red shockwave
+  // and blur at your mouth for 0.15-0.3 s (roar_wave 0.2 / 0.05 / 0.03), then out over its area an orange edge of fire
+  // for 0.5 s (ferocious_edge's boost 7 / 4.86 / 2.5) with its ring (1 s) and heat shimmer (1.2 s) and a wave of dust
+  // (0.7 s, ferocious_wave 0.45 / 0.45 / 0.45); its Rage a burst of 32 sparks (0.075-0.2 s) and 128 embers off you
+  // (0.12-0.75 s) as your skin flushes for its 0.35 s (rage_gain_pass)
+  const ROAR = { wave: 0xff4026, edge: 0xffb05c, dust: 0xe6e5e3 };
+  function roarLook(c, R) {
+    const H = { x: pp.x, y: 1.6, z: pp.z };
+    me.skin = { at: time, hex: ROAR.wave, dur: .35 };
+    fx.glow(H, 1.4, ROAR.wave, .15, 2.4); fx.ring(c, .2, 1.4, ROAR.wave, .3, { a: .6, k: 2 });
+    fx.ring(c, .4, R, ROAR.edge, .5, { a: .5, k: 2.2 }); fx.ring(c, .3, R * .92, ROAR.wave, 1, { a: .15, k: 1.4 });
+    fx.emit(40, { p: { x: c.x, y: .3, z: c.z }, r: .6, v: R * 1.3, flat: true, life: .7, size: 1, grow: 2, c: ROAR.dust, smoke: true, a: .22, drag: 1.4 });
+    fx.emit(32, { p: { x: pp.x, y: 1, z: pp.z }, r: .4, h: .6, v: 3, life: rnd(.075, .2), size: .08, c: ROAR.edge, c2: 'white', k: 2.6, drag: 2 });
+    fx.emit(128, { p: { x: pp.x, y: 1, z: pp.z }, r: .5, h: 1.2, v: .8, up: 1.2, life: rnd(.12, .75), size: .07, c: ROAR.edge, c2: ROAR.wave, k: 3, drag: 1 });
   }
   function howlTrail(S) {
     const H = hand(), to = S.at || { x: pp.x + S.dx * 2, z: pp.z + S.dz * 2 };
