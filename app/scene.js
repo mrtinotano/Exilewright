@@ -3431,7 +3431,7 @@ export function initScene(el, api) {
   function shrapnel(S, d) {
     const X = has(d, 'freeze') && partOf(S, 'FragmentationRoundsFreezeShatterPlayer'); if (!X) return;
     consume(d, S, 'freeze'); const p = { x: d.pos.x, z: d.pos.z };
-    pop(p, X.A, 'ice'); boom(p, X.A, { ...X, gm: (X.gm ?? 1) * uniqueMore(d, X.dmg.stats['frag_rounds_damage_+%_final_if_created_from_unique']) }, { noPay: true });
+    frgBurst(p, X.A); area(p, X.A, { ...X, gm: (X.gm ?? 1) * uniqueMore(d, X.dmg.stats['frag_rounds_damage_+%_final_if_created_from_unique']) }, { noPay: true });
   }
   // Ice Fragments lying on the ground till they explode after their detonation time: { p, R, go (its explosion), dec }.
   // Kept so a skill can set them off sooner (Cross Slash pulls them in)
@@ -3627,6 +3627,44 @@ export function initScene(el, api) {
     fx.emit(10, { p: c, r: .1, v: 2, life: .4, size: .05, c: L.ember, k: 2.4, drag: 2 });
   }
   const APR = { muzzle: 0xbfcfff, ring: 0xff5c36, head: 0xabdcff, trail: 0xff3e24, flash: 0xff784f, ember: 0xff825c, steel: 0xff4d1f, pierce: 0x9fbfff, shatter: 0xff9426, shard: 0xff8c33, shoot: aprMuzzle, hit: aprHit };
+  // Fragmentation Rounds' look (crossbow_armour_piercing: ArmourPiercingBoltBurstShot, burst_01 and impact_burst_01;
+  // muzzle_burst, burst_shot, burst_impact): at the muzzle 12-16 pale blue sparks for 0.075-0.195 s (0.82 / 0.87 / 1
+  // by 1.5 / 1.15 / 1.5), a dark red-orange cone of fire for 0.32-0.39 s (subsurface 0.26 / 0.11 / 0.06, hue 1 / 0.35 /
+  // 0.2), a pale flash for 0.1 s (0.84 / 0.88 / 1) and 8 wisps of grey steam for 1.5-2 s (0.3 / 0.29 / 0.27); each bolt
+  // sprays orange splinters (6-8, 0.13-0.17 s, 1 / 0.57 / 0.5 by 1.2 / 1.2 / 1) and 16-24 dark metal shards (0.2 s,
+  // 0.28 / 0.31 / 0.35) as it leaves; where it hits an orange-red burst for 0.06-0.08 s (1 / 0.49 / 0.4 by 1.2 / 1.2 / 1),
+  // 16-32 orange embers for 0.4-1.2 s (1.15 / 0.71 / 0.63 by 1.25 / 1.2 / 1), 4 puffs of smoke for 0.5-0.8 s and 1-4
+  // shards of shrapnel lying 3 s. note: its sizes the scene's
+  const FRG = { spark: 0xc8d4ff, cone: 0xff5a33, flash: 0xd6e0ff, steam: 0x4d4a46, head: 0xffae80, trail: 0xff7d55, metal: 0x484e5a, burst: 0xff7d55, ember: 0xff9770, smoke: 0x4d4a45, shoot: frgMuzzle, hit: frgHit };
+  let frgAt = -1;
+  function frgMuzzle(dx, dz) {
+    if (time - frgAt < .05) return; frgAt = time;   // its bolts leave together: one muzzle burst
+    const H = hand(), q = { x: H.x + dx * .4, y: H.y, z: H.z + dz * .4 };
+    fx.glow(q, .5, FRG.flash, .1, 2.4); fx.glow({ x: q.x + dx * .35, y: q.y, z: q.z + dz * .35 }, .55, FRG.cone, .35, 2);
+    fx.emit(14, { p: q, dir: V(dx * 6, .4, dz * 6), r: .05, v: 2, life: rnd(.075, .195), size: .05, c: FRG.spark, c2: 'white', k: 2.5, drag: 3 });
+    fx.emit(8, { p: q, dir: V(dx * .8, .3, dz * .8), r: .1, v: .3, up: .3, life: rnd(1.5, 2), size: .25, grow: 2, c: FRG.steam, smoke: true, a: .35, drag: 1.5 });
+  }
+  function frgFly(m) {
+    fx.emit(1, { p: m.position, r: .03, v: .6, life: rnd(.13, .17), size: .05, c: FRG.head, c2: 'white', k: 2.4, drag: 2 });
+    if (Math.random() < .5) fx.emit(1, { p: m.position, r: .05, v: 1, life: .2, size: .04, c: FRG.metal, k: 1, drag: 2 });
+  }
+  function frgHit(p) {
+    const q = { x: p.x, y: 1.05, z: p.z };
+    fx.glow(q, .7, FRG.burst, .08, 2.6);
+    fx.emit(Math.floor(rnd(16, 33)), { p: q, r: .1, v: 2.6, up: .8, life: rnd(.4, 1.2), size: .05, c: FRG.ember, c2: 'white', k: 2.4, drag: 2, g: 5 });
+    fx.emit(4, { p: q, r: .15, v: .5, up: .3, life: rnd(.5, .8), size: .25, grow: 1.6, c: FRG.smoke, smoke: true, a: .45, drag: 1.5 });
+    fx.emit(Math.floor(rnd(1, 5)), { p: q, r: .1, v: 1.6, up: 1.5, life: 3, size: .06, c: FRG.metal, k: 1, g: 9, drag: .5 });
+  }
+  // its explosion of shrapnel off a Frozen enemy. note: no effect of its own in the game's files: its bolts' impact
+  // (burst_impact) spread over its area, with the Freeze's ice breaking
+  function frgBurst(p, R) {
+    const q = { x: p.x, y: .9, z: p.z };
+    fx.glow(q, R * .6, FRG.burst, .12, 2.4); fx.ring(p, .2, R, FRG.burst, .3, { a: .7, k: 2 });
+    fx.emit(48, { p: q, r: .2, v: R * 4, up: 1, life: rnd(.4, 1.2), size: .05, c: FRG.ember, c2: 'white', k: 2.4, drag: 2, g: 5 });
+    fx.emit(16, { p: q, r: .2, v: R * 2.5, up: 2, life: 3, size: .07, c: FRG.metal, k: 1, g: 9, drag: .5 });
+    fx.emit(12, { p: q, r: .3, v: R * 1.5, up: 2, life: .6, size: .12, c: 'ice', c2: 'white', k: 1.6, g: 8, drag: 1 });
+    fx.emit(6, { p: q, r: .3, v: .8, up: .3, life: rnd(.5, .8), size: .4, grow: 1.6, c: FRG.smoke, smoke: true, a: .45, drag: 1.5 });
+  }
   function aprMuzzle(dx, dz) {
     const H = hand(), q = { x: H.x + dx * .3, y: H.y, z: H.z + dz * .3 };
     fx.glow(q, .3, APR.muzzle, .08, 1.5); fx.glow(q, .45, APR.ring, .1, 1.6);
@@ -3826,7 +3864,7 @@ export function initScene(el, api) {
     const ED = S.name === 'Essence Drain'; if (ED) tint(m, EDR.body);
     const DA = S.name === 'Detonating Arrow' && DARR[S.detonate ? 'charged' : S.fireGain ? 'mid' : 'base']; if (DA) m.children[1].material.color.copy(fx.color(DA.head, 2));
     const CO = S.name === 'Coiling Bolts' && (S.dmg?.parts ? COIL.physical : COIL.chaos); if (CO) tint(m, CO.trail);   // the skill's own bolt is the physical one, its part the chaos one
-    const XS = S.name === 'Crossbow Shot', AP = S.name === 'Armour Piercing Rounds', ES = S.name === 'Explosive Shot', ROUND = XS ? XBOLT : AP ? APR : ES && XSHOT; let xp = (XS || EI && !EW || FTP) && m.position.clone();   // a crossbow's bolt: its colours, muzzle and hit
+    const XS = S.name === 'Crossbow Shot', AP = S.name === 'Armour Piercing Rounds', ES = S.name === 'Explosive Shot', FRB = S.name === 'Fragmentation Rounds', ROUND = XS ? XBOLT : AP ? APR : FRB ? FRG : ES && XSHOT; let xp = (XS || EI && !EW || FTP) && m.position.clone();   // a crossbow's bolt: its colours, muzzle and hit
     if (ROUND) { tint(m, ROUND.trail); m.children[1].material.color.copy(fx.color(ROUND.head, 1.5)); m.children[1].scale.setScalar(.3); if (!o.forked && !o.split && !o.back) ROUND.shoot(dx, dz); }
     // Pierce, then Fork, then Chain (calc.js shape): a fractional pierce is a chance, rolled per projectile. The forks
     // part at an angle the data does not give (a look only); they keep the targets already hit and the less damage
@@ -3917,7 +3955,7 @@ export function initScene(el, api) {
         for (const s of surged) { const L = s.name !== 'Gemini Surge' && ESURGE[s.el]; if (L) { fx.emit(1, { p: m.position, r: .06, v: .2, life: rnd(.35, 1.2), size: .05, c: L.string, k: 2.4 }); fx.emit(1, { p: m.position, r: .02, v: .05, life: rnd(.4, .55), size: .1, c: L.ribbon, k: 2.2 }); } }   // Elemental and Chaotic Surge's
         const TB = CO || (CB && CBOLT) || (ED && EDR); if (ED && Math.random() < dt * 20) fx.emit(1, { p: m.position, r: .1, v: .2, life: .5, size: .35, grow: 1.6, c: EDR.dark, smoke: true, a: .5, drag: 1 });   // its darkness round the bolt
         if (TB) { fx.trail(m.position, TB.trail, slow); fx.emit(1, { p: m.position, r: .05, v: .3, life: CO ? .62 : .45, size: .05, c: TB.ember, k: 2.4 }); }
-        else if (XS) { fx.strip(xp, m.position, .07, XBOLT.trail, .6, { a: .7, k: 2, y: m.position.y }); xp = m.position.clone(); } else if (AP) fx.emit(3, { p: m.position, r: .02, v: .05, life: .22, size: .08, c: APR.trail, c2: APR.ring, k: 2.4 }); else if (ES) { fx.emit(3, { p: m.position, r: .03, v: .1, life: .3, size: .14, c: XSHOT.trail, c2: XSHOT.head, k: 2.4, drag: 1 }); fx.emit(1, { p: m.position, r: .05, v: .3, life: rnd(1.5, 4), size: .035, c: XSHOT.ember, c2: 'white', k: 2.4, g: 1, drag: 1.5 }); } else if (BW) fx.emit(2, { p: m.position, r: .01, v: .05, life: .2, size: .06, c: BOW.trail, k: 1 }); else if (every) ballTrail(m, fi); else if (EW) eowFly(m, dt); else if (FTP) { if (dist(xp, m.position) > .4) { const b = V(m.position.x + rnd(-.25, .25), 0, m.position.z + rnd(-.25, .25)); fx.strip(xp, b, .18, FTH.hot, 8, { a: .6, k: 1.8, y: .03 }); xp = b; } if (Math.random() < dt * 25) fx.bolt(m.position.clone(), V(m.position.x + rnd(-.5, .5), rnd(.2, 1.4), m.position.z + rnd(-.5, .5)), FTH.trail, .1, .02, .25); } else if (EI) { fx.strip(xp, m.position, .05, EOW.core, .2, { a: .9, k: 2.4, y: m.position.y }); xp = m.position.clone(); if (Math.random() < dt * 20) fx.emit(1, { p: m.position, r: .03, v: .2, life: rnd(1.2, 1.8), size: .03, c: EOW.spark, c2: 'white', k: 2.2, drag: 1.5 }); } else if (FB || FS) fbFly(m, dt, FB, FBI); else fx.trail(m.position, cur.el, slow);
+        else if (XS) { fx.strip(xp, m.position, .07, XBOLT.trail, .6, { a: .7, k: 2, y: m.position.y }); xp = m.position.clone(); } else if (AP) fx.emit(3, { p: m.position, r: .02, v: .05, life: .22, size: .08, c: APR.trail, c2: APR.ring, k: 2.4 }); else if (FRB) frgFly(m); else if (ES) { fx.emit(3, { p: m.position, r: .03, v: .1, life: .3, size: .14, c: XSHOT.trail, c2: XSHOT.head, k: 2.4, drag: 1 }); fx.emit(1, { p: m.position, r: .05, v: .3, life: rnd(1.5, 4), size: .035, c: XSHOT.ember, c2: 'white', k: 2.4, g: 1, drag: 1.5 }); } else if (BW) fx.emit(2, { p: m.position, r: .01, v: .05, life: .2, size: .06, c: BOW.trail, k: 1 }); else if (every) ballTrail(m, fi); else if (EW) eowFly(m, dt); else if (FTP) { if (dist(xp, m.position) > .4) { const b = V(m.position.x + rnd(-.25, .25), 0, m.position.z + rnd(-.25, .25)); fx.strip(xp, b, .18, FTH.hot, 8, { a: .6, k: 1.8, y: .03 }); xp = b; } if (Math.random() < dt * 25) fx.bolt(m.position.clone(), V(m.position.x + rnd(-.5, .5), rnd(.2, 1.4), m.position.z + rnd(-.5, .5)), FTH.trail, .1, .02, .25); } else if (EI) { fx.strip(xp, m.position, .05, EOW.core, .2, { a: .9, k: 2.4, y: m.position.y }); xp = m.position.clone(); if (Math.random() < dt * 20) fx.emit(1, { p: m.position, r: .03, v: .2, life: rnd(1.2, 1.8), size: .03, c: EOW.spark, c2: 'white', k: 2.2, drag: 1.5 }); } else if (FB || FS) fbFly(m, dt, FB, FBI); else fx.trail(m.position, cur.el, slow);
         if (S.expr && Math.random() < dt * 40) { const p = m.position; fx.emit(1, { p, r: .1, v: .2, life: 2, size: .12, c: EXPR.ice, c2: 'white', k: 2, drag: 1 }); fx.emit(1, { p, r: .2, v: .3, up: .2, life: 3, size: .03, c: 'white', g: 1, drag: 1 }); fx.emit(1, { p: { x: p.x, y: .1, z: p.z }, r: .2, v: .5, up: .3, life: .7, size: .4, grow: 1.6, c: EXPR.kick, smoke: true, a: .3, drag: 1.5 }); }   // Elemental Expression's Icy Wave
         if (DA?.ember) fx.emit(DA.lick ? 3 : 1, { p: m.position, r: .06, v: .3, life: DA.lick ? .5 : 1.2, size: DA.lick ? .14 : .04, c: DA.ember, c2: 'white', k: 2.4, drag: 1 });
         if (slow) {
@@ -4442,9 +4480,18 @@ export function initScene(el, api) {
       if (X && X.dmg.stats.base_number_of_projectiles) S = { ...X, circle: true };
       { const SS = S.P.spell && !S.src && S.dmg?.sum, WS = SS?.['spell_skill_%_chance_to_fire_8_additional_projectiles_in_nova_per_wildshard_stack'], N = SS && (SS.spell_projectile_skills_fire_X_additional_projectiles_in_a_circle || (Math.random() * 100 < (SS['spell_skill_%_chance_to_fire_8_additional_projectiles_in_nova'] || 0) + (WS ? WS * (me.wildshard || 0) : 0) ? 8 : 0)); if (N) { S = { ...S, circle: true, addProj: (S.addProj || 0) + N }; if (WS) me.wildshard = 0; } }   // Sire of Shards, Seed of Cataclysm: spells' additional projectiles in a circle; Sione's Temper: its chance per Wildshard, all lost on the circle
       const n = S.P.single ? 1 : (sh(S).projectiles || S.P.count || 1) + S.spent * 2 + (S.addProj || 0) + moreProj(S), a0 = Math.atan2(S.dx, S.dz), spread = S.circle ? TAU / n : S.P.wander ? .45 : .13, h = hand();
-      for (let i = 0; i < n; i++) { const a = a0 + (i - (n - 1) / 2) * spread; shoot(S, S.from, Math.sin(a), Math.cos(a)); }
+      // a scatter (Fragmentation Rounds): each projectile's direction off the aim by a normal distribution of its standard
+      // deviation, its speed varying by its % either way and its range by its distance variance. note: the variances read
+      // as a % either way, evenly
+      const ps = S.dmg?.stats || {}, SD = ps.projectiles_normal_distribution_spread_standard_deviation;
+      const gauss = () => Math.sqrt(-2 * Math.log(1 - Math.random())) * Math.cos(TAU * Math.random());
+      for (let i = 0; i < n; i++) {
+        if (!SD) { const a = a0 + (i - (n - 1) / 2) * spread; shoot(S, S.from, Math.sin(a), Math.cos(a)); continue; }
+        const a = a0 + gauss() * SD * Math.PI / 180, vs = 1 + rnd(-1, 1) * (ps['active_skill_projectile_speed_+%_variation_final'] || 0) / 100, vr = 1 + rnd(-1, 1) * (ps.projectile_distance_variance || 0) / 100;
+        shoot(S, S.from, Math.sin(a), Math.cos(a), { speed: (S.G.speed || SIM.projSpeed) * (S.dmg?.projSpeed || 1) * vs, range: (S.G.speed ? S.G.range : SIM.projRange) * vr });
+      }
       const CB = partOf(S, 'CoilingBoltsChaosPlayer'); if (CB) shoot(CB, S.from, Math.sin(a0 + spread), Math.cos(a0 + spread));   // Coiling Bolts: its Chaos projectile, fired with its Physical one
-      if (!['Armour Piercing Rounds', 'Crossbow Shot', 'Explosive Shot', 'Bow Shot'].includes(S.name)) fx.glow(h, .9, S.el, .2);   // its own muzzle flash (aprMuzzle, xbMuzzle); Bow Shot's arrow has none (arrow_base)
+      if (!['Armour Piercing Rounds', 'Crossbow Shot', 'Explosive Shot', 'Fragmentation Rounds', 'Bow Shot'].includes(S.name)) fx.glow(h, .9, S.el, .2);   // its own muzzle flash (aprMuzzle, xbMuzzle); Bow Shot's arrow has none (arrow_base)
     },
     chain(S) {
       const d = near(S.at, SIM.snap) || near(S.at, 6, e => dist(e.pos, S.from) <= SIM.castRange), h = hand(), n = (sh(S).chains || 0) + (S.addChains || 0);   // Arc's chains from a Lightning Infusion
