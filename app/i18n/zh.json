@@ -1044,5 +1044,12 @@
  "Pick at least one objective": "請至少選擇一個目標",
  "{0} is 0 now: it cannot be weighed against the other objectives. Optimise it by itself.": "{0} 目前為 0：無法與其他目標權衡。請單獨最佳化它。",
  "All together": "全部合計",
- "Several objectives: each counts as its change against the build it starts from, all weighted the same (the geometric mean of the changes), so +10% of one is worth as much as +10% of another.": "多個目標：每個以相對起始配置的變化計算，權重全部相同（變化的幾何平均），所以一個目標的 +10% 與另一個的 +10% 價值相同。"
+ "Several objectives: each counts as its change against the build it starts from, all weighted the same (the geometric mean of the changes), so +10% of one is worth as much as +10% of another.": "多個目標：每個以相對起始配置的變化計算，權重全部相同（變化的幾何平均），所以一個目標的 +10% 與另一個的 +10% 價值相同。",
+ "Endurance Charges": "耐力球",
+ "Frenzy Charges": "狂怒球",
+ "Power Charges": "暴擊球",
+ "{0} is counted as consuming {1}: the most the character can hold. The passives do not give them: you have to gain them while you play.": "{0} 以消耗 {1} 計算：角色可持有的最大數量。天賦不會給予它們：你必須在遊戲中獲得。",
+ "Count the charges the skill consumes as the most you can hold": "將技能消耗的能量球計為你可持有的最大數量",
+ "Unticked: as many as the Conditions of the Skills tab say.": "未勾選：依技能分頁「條件」中填的數量。",
+ "Skills without a damage per second the planner can work out, so not among the changes:": "規劃器無法計算每秒傷害的技能，因此不在變化之中："
 }

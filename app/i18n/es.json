@@ -1044,5 +1044,12 @@
  "Pick at least one objective": "Elige al menos un objetivo",
  "{0} is 0 now: it cannot be weighed against the other objectives. Optimise it by itself.": "{0} es 0 ahora: no se puede sopesar con los otros objetivos. Optimízalo por sí solo.",
  "All together": "Todos juntos",
- "Several objectives: each counts as its change against the build it starts from, all weighted the same (the geometric mean of the changes), so +10% of one is worth as much as +10% of another.": "Varios objetivos: cada uno cuenta como su cambio respecto a la build de la que parte, todos con el mismo peso (la media geométrica de los cambios), así que +10% de uno vale lo mismo que +10% de otro."
+ "Several objectives: each counts as its change against the build it starts from, all weighted the same (the geometric mean of the changes), so +10% of one is worth as much as +10% of another.": "Varios objetivos: cada uno cuenta como su cambio respecto a la build de la que parte, todos con el mismo peso (la media geométrica de los cambios), así que +10% de uno vale lo mismo que +10% de otro.",
+ "Endurance Charges": "cargas de aguante",
+ "Frenzy Charges": "cargas de frenesí",
+ "Power Charges": "cargas de poder",
+ "{0} is counted as consuming {1}: the most the character can hold. The passives do not give them: you have to gain them while you play.": "{0} se cuenta consumiendo {1}: las máximas que puede tener el personaje. Las pasivas no las dan: tienes que conseguirlas mientras juegas.",
+ "Count the charges the skill consumes as the most you can hold": "Contar las cargas que consume la habilidad como las máximas que puedes tener",
+ "Unticked: as many as the Conditions of the Skills tab say.": "Sin marcar: tantas como digan las Condiciones de la pestaña Habilidades.",
+ "Skills without a damage per second the planner can work out, so not among the changes:": "Habilidades sin un daño por segundo que el planificador pueda calcular, así que no están entre los cambios:"
 }

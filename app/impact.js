@@ -22,9 +22,10 @@ function row(label, x, y, dec = 0, unit = '', dps = false) {
   return Math.abs(d) < .5 / 10 ** dec ? null : { label, d, pct: unit || !x ? null : d / Math.abs(x) * 100, dec, unit, dps };
 }
 // rows that differ between two snapshots: skills first (what a change is usually taken for), then the panel order
-export function diff(a, z) {
+// max: skills listed at most (the Optimizer's path: all of them)
+export function diff(a, z, max = MAX_SKILLS) {
   const skills = a.dps.map(([name, x], i) => { const y = z.dps[i]?.[1]; return row(t('{0} DPS', name), x, y, Math.max(x || 0, y || 0) < 100 ? 1 : 0, '', true); })
-    .filter(Boolean).sort((p, q) => Math.abs(q.d) - Math.abs(p.d)).slice(0, MAX_SKILLS);
+    .filter(Boolean).sort((p, q) => Math.abs(q.d) - Math.abs(p.d)).slice(0, max);
   return [...skills, ...ROWS.map(([k, label, dec, unit]) => row(t(label), a[k], z[k], dec, unit)).filter(Boolean)];
 }
 // DPS of one skill before and after (support picker)

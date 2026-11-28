@@ -1044,5 +1044,12 @@
  "Pick at least one objective": "เลือกเป้าหมายอย่างน้อยหนึ่งข้อ",
  "{0} is 0 now: it cannot be weighed against the other objectives. Optimise it by itself.": "{0} เป็น 0 ในตอนนี้: ไม่สามารถชั่งกับเป้าหมายอื่นได้ ให้ปรับให้ดีที่สุดแยกต่างหาก",
  "All together": "ทั้งหมดรวมกัน",
- "Several objectives: each counts as its change against the build it starts from, all weighted the same (the geometric mean of the changes), so +10% of one is worth as much as +10% of another.": "หลายเป้าหมาย: แต่ละข้อนับเป็นการเปลี่ยนแปลงเทียบกับบิลด์ที่เริ่มต้น ทุกข้อมีน้ำหนักเท่ากัน (ค่าเฉลี่ยเรขาคณิตของการเปลี่ยนแปลง) ดังนั้น +10% ของข้อหนึ่งมีค่าเท่ากับ +10% ของอีกข้อ"
+ "Several objectives: each counts as its change against the build it starts from, all weighted the same (the geometric mean of the changes), so +10% of one is worth as much as +10% of another.": "หลายเป้าหมาย: แต่ละข้อนับเป็นการเปลี่ยนแปลงเทียบกับบิลด์ที่เริ่มต้น ทุกข้อมีน้ำหนักเท่ากัน (ค่าเฉลี่ยเรขาคณิตของการเปลี่ยนแปลง) ดังนั้น +10% ของข้อหนึ่งมีค่าเท่ากับ +10% ของอีกข้อ",
+ "Endurance Charges": "Endurance Charge",
+ "Frenzy Charges": "Frenzy Charge",
+ "Power Charges": "Power Charge",
+ "{0} is counted as consuming {1}: the most the character can hold. The passives do not give them: you have to gain them while you play.": "{0} คำนวณโดยใช้ {1}: จำนวนสูงสุดที่ตัวละครมีได้ พาสซีฟไม่ได้ให้สิ่งนี้: คุณต้องหามาเองระหว่างเล่น",
+ "Count the charges the skill consumes as the most you can hold": "นับ Charge ที่สกิลใช้เป็นจำนวนสูงสุดที่คุณมีได้",
+ "Unticked: as many as the Conditions of the Skills tab say.": "ไม่เลือก: ตามจำนวนในเงื่อนไขของแท็บสกิล",
+ "Skills without a damage per second the planner can work out, so not among the changes:": "สกิลที่ตัววางแผนคำนวณความเสียหายต่อวินาทีไม่ได้ จึงไม่อยู่ในรายการการเปลี่ยนแปลง:"
 }

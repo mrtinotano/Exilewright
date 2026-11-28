@@ -1044,5 +1044,12 @@
  "Pick at least one objective": "목표를 하나 이상 선택하세요",
  "{0} is 0 now: it cannot be weighed against the other objectives. Optimise it by itself.": "{0}이(가) 지금 0입니다: 다른 목표와 비교할 수 없습니다. 따로 최적화하세요.",
  "All together": "모두 합쳐서",
- "Several objectives: each counts as its change against the build it starts from, all weighted the same (the geometric mean of the changes), so +10% of one is worth as much as +10% of another.": "여러 목표: 각각 시작 빌드 대비 변화로 계산하고 모두 같은 가중치(변화의 기하 평균)이므로, 한 목표의 +10%는 다른 목표의 +10%와 같은 가치입니다."
+ "Several objectives: each counts as its change against the build it starts from, all weighted the same (the geometric mean of the changes), so +10% of one is worth as much as +10% of another.": "여러 목표: 각각 시작 빌드 대비 변화로 계산하고 모두 같은 가중치(변화의 기하 평균)이므로, 한 목표의 +10%는 다른 목표의 +10%와 같은 가치입니다.",
+ "Endurance Charges": "인내 충전",
+ "Frenzy Charges": "격분 충전",
+ "Power Charges": "권능 충전",
+ "{0} is counted as consuming {1}: the most the character can hold. The passives do not give them: you have to gain them while you play.": "{0}은(는) {1}을(를) 소모하는 것으로 계산됩니다: 캐릭터가 가질 수 있는 최대치입니다. 패시브는 이를 주지 않습니다: 플레이하면서 얻어야 합니다.",
+ "Count the charges the skill consumes as the most you can hold": "스킬이 소모하는 충전을 보유 가능한 최대치로 계산",
+ "Unticked: as many as the Conditions of the Skills tab say.": "선택 해제: 스킬 탭의 조건에 적힌 만큼.",
+ "Skills without a damage per second the planner can work out, so not among the changes:": "플래너가 초당 피해를 계산할 수 없어 변화에 포함되지 않은 스킬:"
 }

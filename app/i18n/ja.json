@@ -1044,5 +1044,12 @@
  "Pick at least one objective": "目標を1つ以上選んでください",
  "{0} is 0 now: it cannot be weighed against the other objectives. Optimise it by itself.": "{0}は現在0です: 他の目標と比較できません。単独で最適化してください。",
  "All together": "すべて合わせて",
- "Several objectives: each counts as its change against the build it starts from, all weighted the same (the geometric mean of the changes), so +10% of one is worth as much as +10% of another.": "複数の目標: それぞれ開始時のビルドに対する変化として数え、すべて同じ重み (変化の幾何平均) なので、ある目標の+10%は別の目標の+10%と同じ価値です。"
+ "Several objectives: each counts as its change against the build it starts from, all weighted the same (the geometric mean of the changes), so +10% of one is worth as much as +10% of another.": "複数の目標: それぞれ開始時のビルドに対する変化として数え、すべて同じ重み (変化の幾何平均) なので、ある目標の+10%は別の目標の+10%と同じ価値です。",
+ "Endurance Charges": "エンデュランスチャージ",
+ "Frenzy Charges": "フレンジーチャージ",
+ "Power Charges": "パワーチャージ",
+ "{0} is counted as consuming {1}: the most the character can hold. The passives do not give them: you have to gain them while you play.": "{0}は{1}を消費するものとして計算されます: キャラクターが持てる最大数です。パッシブはそれを与えません: プレイ中に獲得する必要があります。",
+ "Count the charges the skill consumes as the most you can hold": "スキルが消費するチャージを持てる最大数として数える",
+ "Unticked: as many as the Conditions of the Skills tab say.": "チェックなし: スキルタブの条件で指定した数。",
+ "Skills without a damage per second the planner can work out, so not among the changes:": "プランナーが秒間ダメージを計算できないため、変化に含まれないスキル:"
 }

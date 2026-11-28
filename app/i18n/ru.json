@@ -1044,5 +1044,12 @@
  "Pick at least one objective": "Выберите хотя бы одну цель",
  "{0} is 0 now: it cannot be weighed against the other objectives. Optimise it by itself.": "{0} сейчас равно 0: его нельзя сопоставить с другими целями. Оптимизируйте его отдельно.",
  "All together": "Все вместе",
- "Several objectives: each counts as its change against the build it starts from, all weighted the same (the geometric mean of the changes), so +10% of one is worth as much as +10% of another.": "Несколько целей: каждая считается своим изменением относительно исходного билда, все с одинаковым весом (среднее геометрическое изменений), так что +10% одной стоит столько же, сколько +10% другой."
+ "Several objectives: each counts as its change against the build it starts from, all weighted the same (the geometric mean of the changes), so +10% of one is worth as much as +10% of another.": "Несколько целей: каждая считается своим изменением относительно исходного билда, все с одинаковым весом (среднее геометрическое изменений), так что +10% одной стоит столько же, сколько +10% другой.",
+ "Endurance Charges": "зарядов выносливости",
+ "Frenzy Charges": "зарядов ярости",
+ "Power Charges": "зарядов энергии",
+ "{0} is counted as consuming {1}: the most the character can hold. The passives do not give them: you have to gain them while you play.": "{0} считается с расходом {1}: максимум, который может иметь персонаж. Пассивные умения их не дают: их нужно получать во время игры.",
+ "Count the charges the skill consumes as the most you can hold": "Считать заряды, расходуемые умением, как максимум, который вы можете иметь",
+ "Unticked: as many as the Conditions of the Skills tab say.": "Без отметки: столько, сколько указано в Условиях на вкладке Умения.",
+ "Skills without a damage per second the planner can work out, so not among the changes:": "Умения без урона в секунду, который планировщик может рассчитать, поэтому их нет среди изменений:"
 }
