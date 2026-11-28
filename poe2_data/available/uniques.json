@@ -611,19 +611,6 @@
   "hidden_in_stash_tab": false
  },
  {
-  "name": "Bluetongue",
-  "name_es": "Lengua azul",
-  "name_pt": "Língua Azul",
-  "name_fr": "Languebleue",
-  "name_de": "Blauzunge",
-  "name_ru": "Синее жало",
-  "name_ja": "青い舌",
-  "name_ko": "푸른혀",
-  "name_th": "Bluetongue",
-  "name_zh": "藍舌",
-  "hidden_in_stash_tab": false
- },
- {
   "name": "Bones of Ullr",
   "name_es": "Huesos de Ullr",
   "name_pt": "Ossos de Ullr",
@@ -3783,19 +3770,6 @@
   "hidden_in_stash_tab": false
  },
  {
-  "name": "Redbeak",
-  "name_es": "Pico rojo",
-  "name_pt": "Ponta Vermelha",
-  "name_fr": "Rougebec",
-  "name_de": "Rotspitze",
-  "name_ru": "Красный клюв",
-  "name_ja": "レッドビーク",
-  "name_ko": "붉은 부리",
-  "name_th": "Redbeak",
-  "name_zh": "赤紅短刃",
-  "hidden_in_stash_tab": false
- },
- {
   "name": "Redblade Banner",
   "name_es": "Estandarte de los Cuchilla roja",
   "name_pt": "Estandarte da Lâmina Vermelha",
@@ -4833,19 +4807,6 @@
   "name_ko": "계약",
   "name_th": "The Covenant",
   "name_zh": "血誓",
-  "hidden_in_stash_tab": false
- },
- {
-  "name": "The Dancing Dervish",
-  "name_es": "El derviche bailarín",
-  "name_pt": "O Dervixe Dançarino",
-  "name_fr": "Le Derviche dansant",
-  "name_de": "Der tanzende Derwisch",
-  "name_ru": "Танцующий дервиш",
-  "name_ja": "ダルヴィーシュの舞",
-  "name_ko": "춤추는 수도승",
-  "name_th": "The Dancing Dervish",
-  "name_zh": "狂舞德爾維希",
   "hidden_in_stash_tab": false
  },
  {
@@ -5977,19 +5938,6 @@
   "name_ko": "카일린의 날개",
   "name_th": "Wings of Caelyn",
   "name_zh": "凱林之翼",
-  "hidden_in_stash_tab": false
- },
- {
-  "name": "Winter's Bite",
-  "name_es": "Mordisco de invierno",
-  "name_pt": "Mordida do Inverno",
-  "name_fr": "Morsure de l'hiver",
-  "name_de": "Winterbiss",
-  "name_ru": "Укус зимы",
-  "name_ja": "冬の牙",
-  "name_ko": "겨울의 추위",
-  "name_th": "Winter's Bite",
-  "name_zh": "寒冬嚙蝕",
   "hidden_in_stash_tab": false
  },
  {

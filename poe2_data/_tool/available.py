@@ -102,7 +102,6 @@ granted_by_unique = {s for x in load('SkillGemsForUniqueStat') for s in x['Skill
 # a cannon's own attack is Grenade (its implicit local_crossbow_no_ammo_skills_and_give_alternate_grenade_default_attack)
 GRENADE_STAT = 'local_crossbow_no_ammo_skills_and_give_alternate_grenade_default_attack'
 grenade_ids = {i for i, g in enumerate(skill_gems) if bases[g['BaseItemType']]['Id'].endswith('/SkillGemPlayerDefaultGrenadeLauncher')}
-weapon_default = {s for x in load('CharacterMeleeSkills') for s in x['SkillGems']} | grenade_ids
 
 # what exists in the live patch: GGG's official trade list. Downloaded again on every run so removed gems/uniques/bases
 # drop out after a patch; the cached copy is only used when offline.
@@ -117,6 +116,14 @@ try:
 except Exception as e:
     print('trade list download failed, using cached copy:', e)
 trade = {c['id']: c['entries'] for c in json.load(open(trade_file, encoding='utf8'))['result']}
+# weapon classes the trade list has but the live patch does not (poe2wiki: "unreleased content"; their uniques are
+# INCOMPLETE or "Drop disabled" on poe2db): their bases and uniques are left out. Take a class off once it is released.
+UNRELEASED = {'Claws', 'Daggers', 'Flails', 'One Hand Axes', 'Two Hand Axes', 'One Hand Swords', 'Two Hand Swords'}
+_ic = load('ItemClasses'); _cls_of = {x['Name']: _ic[x['ItemClass']]['Name'] for x in bases if x['ItemClass'] is not None}
+trade = {k: [e for e in v if _cls_of.get(e['type']) not in UNRELEASED] for k, v in trade.items()}
+# a weapon's own attack (Mace Strike, Punch...), while one pair of hands it is used with is all live classes (or unarmed)
+_wc = load('WieldableClasses'); _hand = lambda k: _ic[_wc[k]['ItemClass']]['Name'] if k is not None and _wc[k]['ItemClass'] is not None else None
+weapon_default = {s for x in load('CharacterMeleeSkills') if not {_hand(x['MainHand']), _hand(x['OffHand'])} & UNRELEASED for s in x['SkillGems']} | grenade_ids
 trade_types = {e['type'] for c in trade.values() for e in c}
 trade_gems = {e['type'] for e in trade['gem']}
 # a base's own skill only counts while that base is in the live patch (Abyssal Pact's [DNT] Driftwood Oar, Dark Pact's
@@ -1244,7 +1251,7 @@ assert skills['Mortar Cannon']['meta_support']['support_grenade_ballista_attack_
 assert skills['Mortar Cannon']['totem'] == {'life_mult': 1, 'ballista': True, 'armour': 100} and skills['Shockwave Totem']['totem']['armour'] == 0 and skills['Ancestral Warrior Totem']['totem'] == {'life_mult': 1, 'ballista': False, 'armour': 0} and minion_level[17] == 36, 'SkillTotemVariations / MinionGemLevelScaling'
 assert any('Berserk' in d.get('skill', ()) and 'skill_base_rage_effect_+%_to_apply' in d['stats'] for d in kept), 'ActiveSkills.StatDescription'
 assert skills['Rolling Slam']['weapons'] == ['One Hand Maces', 'Two Hand Maces'] and not skills['Fireball']['weapons'], 'ActiveSkillWeaponRequirement'
-assert {'One Hand Axes', 'Two Hand Axes'} <= set(skills['Axe Slash']['weapons']), 'Axe Slash: the weapons of all its gems'
+assert {'One Hand Maces', 'Two Hand Maces'} <= set(skills['Mace Strike']['weapons']), 'Mace Strike: the weapons of all its gems'
 assert len(monsters) > 1000 and any(m.get('areas') for m in monsters) and any(s.get('proj_speed') for s in map(monster_skill, ge_tab[:2000]))
 assert skills['Orb of Storms']['levels'][20]['_cost'] == {'Mana': 129} and skills['Runic Tempering']['levels'][20]['_cost'] == {'ManaPerSecond': 19.6}, 'GrantedEffectsPerLevel.CostAmounts'
 assert any(s.get('constant', {}).get('_cost_multiplier') == 120 or any(L.get('_cost_multiplier') == 120 for L in s.get('levels', {}).values()) for s in skills.values()) and '_cost_multiplier' not in str(skills['Mortar Cannon']), 'GrantedEffectsPerLevel.CostMultiplier'
