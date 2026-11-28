@@ -5714,6 +5714,36 @@ export function initScene(el, api) {
   // lands and leaving Oil Ground; with a Power Charge to consume (one every its interval while you keep using it) the
   // electrified oil instead (its empowered part), with no ground
   // note: its secondary explosions are not simulated (where they happen is not in the data)
+  // Flame Breath (wyvern_flame_breath; its effects, no tutorial video): as a Wyvern in the air you breathe a jet of fire on
+  // the ground you aim at, each pulse its immolation radius there (2 m), out to its own radius (7 m), its Ignited Ground
+  // under it. Its start (onACT): fire drawn into the mouth (FireSuck), a wing flap and the dust it kicks up; the jet
+  // (flameBreath_01: beam core, flame ribbons, embers), each landing a heat wave (breathImpact_Wave) and a red ring
+  // (pulse_AoERing); Empowered its _02 forms: the same blue (hue 215) and lightning along it (fireLightning)
+  const BREATH = { suck: 0xffbf59, core: 0xffe0a0, jet: 0xff7a30, jet2: 0xffb050, ember: 0xff662e, wave: 0xff8047, ring: 0xff1800, dust: 0xbfbfbf, smoke: 0x4d4a45,
+    blue: { core: 0xd8ecff, jet: 0x3388ff, jet2: 0x66a8ff, ember: 0x66a8ff, wave: 0x5c9dff, ring: 0x1f5cff, smoke: 0x3a4250 } };
+  K.breath = S => {
+    const st = S.dmg?.stats || {}, l = Math.min((st.active_skill_base_area_of_effect_radius || 0) / 10, dist(S.at, pp)), q = { x: pp.x + S.dx * l, z: pp.z + S.dz * l };
+    const E = !!S.breath, C = E ? { ...BREATH, ...BREATH.blue } : BREATH, m = V(pp.x + S.dx * .7, 2.6, pp.z + S.dz * .7), Q = V(q.x, .1, q.z);
+    if (S.fresh) {
+      fx.emit(14, { p: m, r: 1.4, v: -2.6, life: rnd(.6, 1), size: .05, c: E ? C.ember : C.suck, c2: 'white', k: 2.2, drag: .5 });
+      fx.ring(pp, .3, 2.6, C.dust, .6, { a: .25 }); fx.emit(16, { p: { x: pp.x, y: .15, z: pp.z }, r: 1, v: 2.4, flat: true, life: rnd(1.25, 2), size: .5, grow: 1.6, c: 'dust', smoke: true, a: .25, drag: 1.4 });
+    }
+    // a flamethrower: puffs of flame that leave the mouth small and bright, swell as they fly and reach the ground in about
+    // 0.4 s, a hot core near the mouth, smoke where they die; on the ground they splash out over its radius
+    const go = V(Q.x - m.x, Q.y - m.y, Q.z - m.z).multiplyScalar(1 / .4), hot = V(go.x * .9, go.y * .9, go.z * .9);
+    for (let j = 0; j < 4; j++) later(j * .04, () => {   // a steady stream over the pulse, widening as it goes
+      fx.emit(3, { p: m, dir: go, r: .08, v: 1.6, life: .42, size: .25, grow: 5, c: C.jet, c2: C.ember, smoke: true, k: 1.8, a: .7, drag: .3 });   // its body
+      fx.emit(6, { p: m, dir: go, r: .08, v: 1.8, life: .4, size: .3, grow: 4, c: C.jet, c2: C.jet2, k: 2, drag: .3 });   // its glow
+      fx.emit(2, { p: m, dir: hot, r: .05, v: .6, life: .2, size: .22, grow: 2.4, c: C.core, c2: C.jet2, k: 2.4, drag: .3 });
+    });
+    fx.emit(2, { p: { x: (m.x + Q.x) / 2, y: (m.y + Q.y) / 2 + .3, z: (m.z + Q.z) / 2 }, dir: go.clone().multiplyScalar(.3), r: .4, v: .3, up: .8, life: 1, size: .5, grow: 3, c: C.smoke, smoke: true, a: .3, drag: .8 });
+    if (E && Math.random() < .5) fx.bolt(m, Q, C.jet2, .12, .03, .5);
+    fx.emit(5, { p: { x: q.x, y: .25, z: q.z }, r: S.A * .3, v: S.A * 1.6, flat: true, life: .4, size: .35, grow: 2.2, c: C.jet, c2: C.jet2, k: 1.4, drag: 2 });
+    fx.emit(3, { p: { x: q.x, y: .3, z: q.z }, r: S.A * .5, v: 1.6, up: 1.4, life: rnd(.25, 1.2), size: .045, c: C.ember, c2: 'white', k: 2.4, g: 2, drag: 1.2 });
+    fx.glow({ x: q.x, y: .4, z: q.z }, S.A, C.jet, .2, 1.4); if (S.fresh || Math.random() < .25) fx.ring(q, .2, S.A, C.wave, .4, { a: .25, k: 1.6 });
+    area(q, S.A, S);
+    if (S.P.ground && !(time < me.breathGround)) { me.breathGround = time + .5; ground(S.P.ground, q, S.A, S.P.dur, S); }
+  };
   K.oil = S => {
     const st = S.dmg?.stats || {}, n = sh(S).projectiles || st.base_number_of_projectiles || 1, arc = (st.barrage_base_spread_arc_override || 0) * Math.PI / 180, a0 = Math.atan2(S.dx, S.dz), l = Math.max(st['minimum_projectile_target_distance_+'] / 10 || 0, dist(S.at, pp));
     if (!(time < me.oilUntil) && charges.power > 0) { charges.power--; chargesSpent(1, 'power'); me.oilUntil = time + st.electric_spit_empowered_channel_consume_power_charge_per_X_ms / 1000; }
@@ -6914,7 +6944,7 @@ export function initScene(el, api) {
       for (const [k, M, r] of [['life', me.maxL, 'recover_%_of_life_over_2_seconds_when_consuming_a_divine_fragment'], ['mana', me.maxM, 'recover_%_of_mana_over_2_seconds_when_consuming_a_divine_fragment']]) { const n = M * (st[r] || 0) / 100; if (n) me.recoup.push({ k, left: n, rate: n / 2 }); } }
     // Demon Form (ManualCooldownConsumption): used again in it, it reverts you; its cooldown starts as you revert (demonOff), not as you shift. note: without cooldown recovery there
     if (!auto && S.name === 'Demon Form' && me.demon) { demonOff(); return true; }
-    const C = !auto && !FB && !(S.kind === 'warcry' && sheet().bellow.free) && !(S.kind === 'grenade' && time < me.fervour) /* Explosive Fervour: no cooldown */ && S.dmg?.cooldown, ready = C && (cdReady[S.name] = (cdReady[S.name] || []).filter(at => at > time));
+    const C = !auto && !FB && !(S.kind === 'warcry' && sheet().bellow.free) && !(S.kind === 'grenade' && time < me.fervour) /* Explosive Fervour: no cooldown */ && !(S.P?.channel && time - (chanAt[S.name] ?? -9) <= SIM.channelTick * 2) /* a channelling going on (Flame Breath): its cooldown was paid as it started */ && S.dmg?.cooldown, ready = C && (cdReady[S.name] = (cdReady[S.name] || []).filter(at => at > time));
     // one whose game text says a charge can bypass its cooldown (Ice-Tipped Arrows a Frenzy Charge, Fortifying Cry an
     // Endurance Charge: the charge its types say it consumes) spends one instead of waiting
     // (its only use of charges: none spent otherwise)
@@ -7176,6 +7206,7 @@ export function initScene(el, api) {
     if (S.dmg?.reason === 'This skill cannot be used with the weapon in hand') { toast(`${S.label}: ${t(S.dmg.reason)}`); return false; }
     if (!auto && me.maxM && !tog[S.name]) {
       let { cost, life } = costOf(S, o.held);
+      if (P.channel && !S.dmg?.costPerSecond && chan0[S.name]?.t < time) cost = life = 0;   // an upfront cost (Flame Breath, Rampage: Mana, then Rage a second) paid as the channelling starts only
       if (sheet().divCost) { me.div ??= sheet().divinity || 0; if (cost + life > me.div) { toast(t('Not enough Divinity for {0}', S.label) + ` (${Math.ceil(cost + life)})`); return false; } me.div -= cost + life; cost = life = 0; }   // Immaculate Adherence: skills cost Divinity instead of mana or life
       if (cost > me.mana && !sheet().flame) { toast(t('Not enough mana for {0}', S.label) + ` (${Math.ceil(cost)})`); return false; }
       // a Runic Ward cost (Conductive Runes); Scouring Flame, Runic Extraction, Olroth's Conviction: its share of the life
