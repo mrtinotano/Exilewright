@@ -3630,13 +3630,31 @@ export function initScene(el, api) {
     later(.1, () => fx.ring(c, R * .3, R, DARR.wave, .35, { a: .8 }));
     fx.emit(30, { p: q, r: .3, v: R * 1.5, up: 2, life: 2.8, size: .04, c: DARR.flame, c2: 'white', k: 2.4, g: 2, drag: 1 });
   }
+  // Eye of Winter's look (cold_eye_of_winter; its tutorial video). The Eye (projectile.pet): a swirl ring round it, 16
+  // spiral ribbons for 0.8 s (0.868 / 0.896 / 1), snow for 1.5-2.5 s (0.875 / 0.927 / 1 and 0.6 / 0.757 / 1) and a flash.
+  // Its shards (shard.pet): an ice core (0.868 / 0.935 / 1) and sparks for 1.2-1.8 s (0.56 / 0.697 / 0.933). Where it
+  // ends (proj_end.pet): a shimmer for 0.5 s, a shockwave for 0.4 s (0.8 / 0.88 / 1) and 128 snow for 1.5-2.5 s.
+  // Speeds: Projectiles FrozenSphere 225 and FrozenSphereShard 1000 (/ 100: m/s; skills.json misses them, the gem's name
+  // is not its projectile's). note: Frost Bolt's smoke behind it, the infused trails and auras are left out; counts, speeds and sizes are the scene's
+  const EOW = { speed: 2.25, shard: 10, ribbon: 0xdde4ff, snow: 0xdfecff, snow2: 0x99c1ff, core: 0xddeeff, spark: 0x99beff, wave: 0xcce0ff };
+  function eowFly(m, dt) {
+    const p = m.position, t = time * 9;
+    for (let i = 0; i < 4; i++) { const a = t + i * Math.PI / 2, r = .3 + .15 * Math.sin(t * .7 + i); fx.emit(2, { p: { x: p.x + Math.cos(a) * r, y: p.y + Math.sin(a) * r * .6, z: p.z + Math.sin(a) * r }, r: .03, v: .1, life: .8, size: .1, c: EOW.ribbon, c2: 'white', k: 2.2, drag: 1 }); }
+    if (Math.random() < dt * 30) fx.emit(1, { p, r: .3, v: .3, life: rnd(1.5, 2.5), size: .04, c: Math.random() < .5 ? EOW.snow : EOW.snow2, c2: 'white', k: 2, g: .4, drag: 1 });
+    if (Math.random() < dt * 6) fx.glow(p, .6, EOW.ribbon, .12, 1.6);
+  }
+  function eowEnd(p) {
+    const q = { x: p.x, y: 1.1, z: p.z };
+    fx.glow(q, 1, EOW.ribbon, .5, 1.8); fx.ring(p, .2, 2.2, EOW.wave, .4, { a: .8, y: 1.1 });
+    fx.emit(128, { p: q, r: .2, v: 3, up: .5, life: rnd(1.5, 2.5), size: .05, c: EOW.snow, c2: EOW.snow2, k: 2, g: .6, drag: 1.5 });
+  }
   function shoot(S, from, dx, dz, o = {}) {
     // Shockchain Arrow homes in on enemies with a lightning ailment: a fresh arrow flies at the nearest such one ahead within
     // its range. ponytail: aimed when fired, the game's turn rate is in none of the data; steer per frame if it ever is
     const HM = !o.forked && !o.back && S.dmg?.stats?.shockchain_arrow_X_additional_chains_on_first_hitting_shocked_or_electrocuted_enemy
       && near(from, o.range || S.G.range || SIM.projRange, e => litUp(e) && inCone(from, Math.atan2(dz, dx), Math.PI / 2, e.pos));
     if (HM) { const l = dist(HM.pos, from) || 1; dx = (HM.pos.x - from.x) / l; dz = (HM.pos.z - from.z) / l; }
-    const G = S.G, P = S.P, speed = o.speed || G.speed || SIM.projSpeed, slow = !o.speed && (speed < 5.5 || P.spiral || P.wind);
+    const G = S.G, P = S.P, speed = o.speed || G.speed || (P.spiral && !o.shard ? EOW.speed : SIM.projSpeed), slow = !o.speed && (speed < 5.5 || P.spiral || P.wind);
     const cr = Math.max(.15, G.collision || 0), m = P.attack && !P.wind ? fx.arrow(S.el) : fx.orb(S.el, slow ? .26 : .14);
     let left = o.range || (G.speed ? G.range : SIM.projRange), pulse = .2, cur = S, a0 = Math.atan2(dx, dz), trail = 0, spd = speed * (o.speed ? 1 : S.dmg?.projSpeed || 1), burn = 0, spd0 = spd;
     // Ball Lightning: its hits on the enemies around it at its frequency; with a Fire Infusion consumed it slows down over
@@ -3648,6 +3666,7 @@ export function initScene(el, api) {
     // enemy's first shard hit of the use deals its more damage (hit). note: the shards' speed and range are the scene's
     const EW = P.spiral && !o.shard && bst['eye_of_winter_first_hit_damage_+%_final'] != null, EN = EW ? sh(S).projectiles || bst.base_number_of_projectiles : 0, gap = EW && left / EN;
     let shot = 0, shardT = 0; if (EW) cur = { ...S, first: new Set() };
+    const EI = EW || o.shard && S.first; if (EW) tint(m, EOW.ribbon); else if (EI) { tint(m, EOW.core); m.scale.setScalar(.35); }
     m.position.set(from.x, 1.1, from.z); m.rotation.y = a0; scene.add(m);
     if (every) { ballOrb(m); if (fi && !S.src) ballCharge(); }
     const BW = S.name === 'Bow Shot'; if (BW) { m.children[0].material.color.copy(fx.color(BOW.shaft, 1)); m.children[1].material.color.copy(fx.color(BOW.head, 1.2)); m.children[1].scale.setScalar(.3); }
@@ -3655,7 +3674,7 @@ export function initScene(el, api) {
     const ED = S.name === 'Essence Drain'; if (ED) tint(m, EDR.body);
     const DA = S.name === 'Detonating Arrow' && DARR[S.detonate ? 'charged' : S.fireGain ? 'mid' : 'base']; if (DA) m.children[1].material.color.copy(fx.color(DA.head, 2));
     const CO = S.name === 'Coiling Bolts' && (S.dmg?.parts ? COIL.physical : COIL.chaos); if (CO) tint(m, CO.trail);   // the skill's own bolt is the physical one, its part the chaos one
-    const XS = S.name === 'Crossbow Shot', AP = S.name === 'Armour Piercing Rounds', ES = S.name === 'Explosive Shot', ROUND = XS ? XBOLT : AP ? APR : ES && XSHOT; let xp = XS && m.position.clone();   // a crossbow's bolt: its colours, muzzle and hit
+    const XS = S.name === 'Crossbow Shot', AP = S.name === 'Armour Piercing Rounds', ES = S.name === 'Explosive Shot', ROUND = XS ? XBOLT : AP ? APR : ES && XSHOT; let xp = (XS || EI && !EW) && m.position.clone();   // a crossbow's bolt: its colours, muzzle and hit
     if (ROUND) { tint(m, ROUND.trail); m.children[1].material.color.copy(fx.color(ROUND.head, 1.5)); m.children[1].scale.setScalar(.3); if (!o.forked && !o.split && !o.back) ROUND.shoot(dx, dz); }
     // Pierce, then Fork, then Chain (calc.js shape): a fractional pierce is a chance, rolled per projectile. The forks
     // part at an angle the data does not give (a look only); they keep the targets already hit and the less damage
@@ -3738,11 +3757,11 @@ export function initScene(el, api) {
           }
         }
         if (q.dead) return;
-        for (; EW && shardT >= gap && shot < EN; shardT -= gap) { const a = a0 + shot++ * 2.4; shoot({ ...cur, P: { ...cur.P, spiral: false, absorbs: false } }, m.position, Math.sin(a), Math.cos(a), { speed: SIM.projSpeed, shard: true }); }
+        for (; EW && shardT >= gap && shot < EN; shardT -= gap) { const a = a0 + shot++ * 2.4; shoot({ ...cur, P: { ...cur.P, spiral: false, absorbs: false } }, m.position, Math.sin(a), Math.cos(a), { speed: EOW.shard, shard: true }); }
         for (const s of surged) { const L = s.name !== 'Gemini Surge' && ESURGE[s.el]; if (L) { fx.emit(1, { p: m.position, r: .06, v: .2, life: rnd(.35, 1.2), size: .05, c: L.string, k: 2.4 }); fx.emit(1, { p: m.position, r: .02, v: .05, life: rnd(.4, .55), size: .1, c: L.ribbon, k: 2.2 }); } }   // Elemental and Chaotic Surge's
         const TB = CO || (CB && CBOLT) || (ED && EDR); if (ED && Math.random() < dt * 20) fx.emit(1, { p: m.position, r: .1, v: .2, life: .5, size: .35, grow: 1.6, c: EDR.dark, smoke: true, a: .5, drag: 1 });   // its darkness round the bolt
         if (TB) { fx.trail(m.position, TB.trail, slow); fx.emit(1, { p: m.position, r: .05, v: .3, life: CO ? .62 : .45, size: .05, c: TB.ember, k: 2.4 }); }
-        else if (XS) { fx.strip(xp, m.position, .07, XBOLT.trail, .6, { a: .7, k: 2, y: m.position.y }); xp = m.position.clone(); } else if (AP) fx.emit(3, { p: m.position, r: .02, v: .05, life: .22, size: .08, c: APR.trail, c2: APR.ring, k: 2.4 }); else if (ES) { fx.emit(3, { p: m.position, r: .03, v: .1, life: .3, size: .14, c: XSHOT.trail, c2: XSHOT.head, k: 2.4, drag: 1 }); fx.emit(1, { p: m.position, r: .05, v: .3, life: rnd(1.5, 4), size: .035, c: XSHOT.ember, c2: 'white', k: 2.4, g: 1, drag: 1.5 }); } else if (BW) fx.emit(2, { p: m.position, r: .01, v: .05, life: .2, size: .06, c: BOW.trail, k: 1 }); else if (every) ballTrail(m, fi); else fx.trail(m.position, cur.el, slow);
+        else if (XS) { fx.strip(xp, m.position, .07, XBOLT.trail, .6, { a: .7, k: 2, y: m.position.y }); xp = m.position.clone(); } else if (AP) fx.emit(3, { p: m.position, r: .02, v: .05, life: .22, size: .08, c: APR.trail, c2: APR.ring, k: 2.4 }); else if (ES) { fx.emit(3, { p: m.position, r: .03, v: .1, life: .3, size: .14, c: XSHOT.trail, c2: XSHOT.head, k: 2.4, drag: 1 }); fx.emit(1, { p: m.position, r: .05, v: .3, life: rnd(1.5, 4), size: .035, c: XSHOT.ember, c2: 'white', k: 2.4, g: 1, drag: 1.5 }); } else if (BW) fx.emit(2, { p: m.position, r: .01, v: .05, life: .2, size: .06, c: BOW.trail, k: 1 }); else if (every) ballTrail(m, fi); else if (EW) eowFly(m, dt); else if (EI) { fx.strip(xp, m.position, .05, EOW.core, .2, { a: .9, k: 2.4, y: m.position.y }); xp = m.position.clone(); if (Math.random() < dt * 20) fx.emit(1, { p: m.position, r: .03, v: .2, life: rnd(1.2, 1.8), size: .03, c: EOW.spark, c2: 'white', k: 2.2, drag: 1.5 }); } else fx.trail(m.position, cur.el, slow);
         if (S.expr && Math.random() < dt * 40) { const p = m.position; fx.emit(1, { p, r: .1, v: .2, life: 2, size: .12, c: EXPR.ice, c2: 'white', k: 2, drag: 1 }); fx.emit(1, { p, r: .2, v: .3, up: .2, life: 3, size: .03, c: 'white', g: 1, drag: 1 }); fx.emit(1, { p: { x: p.x, y: .1, z: p.z }, r: .2, v: .5, up: .3, life: .7, size: .4, grow: 1.6, c: EXPR.kick, smoke: true, a: .3, drag: 1.5 }); }   // Elemental Expression's Icy Wave
         if (DA?.ember) fx.emit(DA.lick ? 3 : 1, { p: m.position, r: .06, v: .3, life: DA.lick ? .5 : 1.2, size: DA.lick ? .14 : .04, c: DA.ember, c2: 'white', k: 2.4, drag: 1 });
         if (slow) {
@@ -3751,7 +3770,7 @@ export function initScene(el, api) {
           if (S.R && (pulse -= dt) <= 0) { pulse = every || .35; if (every) ballZap(m.position, S.R); else fx.ring(m.position, .2, S.R, cur.el, .3, { a: .6 }); area(m.position, S.R, cur, { mult: every ? 1 : .5 }); }
           if (BG && (burn -= dt) <= 0) { burn = bst.ball_lightning_infused_burning_ground_interval_ms / 1000; ground('burning', m.position, radOf(BG, 'tertiary'), BG.dmg.shape?.duration || 4, BG); }
         }
-        if (left <= 0) { end(null); caltrops(S, m.position); if (BX) { const p = { x: m.position.x, z: m.position.z }; ballBlast(p, radOf(BX)); area(p, radOf(BX), BX); } }
+        if (left <= 0) { end(null); if (EW) eowEnd(m.position); caltrops(S, m.position); if (BX) { const p = { x: m.position.x, z: m.position.z }; ballBlast(p, radOf(BX)); area(p, radOf(BX), BX); } }
       },
       remove() { fx.drop(m); } };
     objs.push(q); return q;
