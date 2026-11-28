@@ -4047,12 +4047,12 @@ export function initScene(el, api) {
     if (every) { ballOrb(m); if (fi && !S.src) ballCharge(); }
     const BW = S.name === 'Bow Shot'; if (BW) { m.children[0].material.color.copy(fx.color(BOW.shaft, 1)); m.children[1].material.color.copy(fx.color(BOW.head, 1.2)); m.children[1].scale.setScalar(.3); }
     const CB = S.name === 'Chaos Bolt'; if (CB) tint(m, CBOLT.trail);
-    const FD = S.name === 'Frost Darts'; let fdp = null; if (FD) { tint(m, FDT.ice); m.scale.set(.5, .5, 1.6); fdp = m.position.clone(); }
+    const FD = S.name === 'Frost Darts'; if (FD) { tint(m, FDT.ice); m.scale.set(.5, .5, 1.6); }
     const FB = S.name === 'Fireball' && !o.fb, FBI = FB && S.infs?.includes('fire'), FS = o.fb || S.name === 'Firebolt'; if (FB) m.scale.setScalar(2);
     const ED = S.name === 'Essence Drain'; if (ED) tint(m, EDR.body);
     const DA = S.name === 'Detonating Arrow' && DARR[S.detonate ? 'charged' : S.fireGain ? 'mid' : 'base']; if (DA) m.children[1].material.color.copy(fx.color(DA.head, 2));
     const CO = S.name === 'Coiling Bolts' && (S.dmg?.parts ? COIL.physical : COIL.chaos); if (CO) tint(m, CO.trail);   // the skill's own bolt is the physical one, its part the chaos one
-    const XS = S.name === 'Crossbow Shot', AP = S.name === 'Armour Piercing Rounds', ES = S.name === 'Explosive Shot', FRB = S.name === 'Fragmentation Rounds', ROUND = XS ? XBOLT : AP ? APR : FRB ? FRG : ES && XSHOT; let xp = (XS || EI && !EW || FTP) && m.position.clone();   // a crossbow's bolt: its colours, muzzle and hit
+    const XS = S.name === 'Crossbow Shot', AP = S.name === 'Armour Piercing Rounds', ES = S.name === 'Explosive Shot', FRB = S.name === 'Fragmentation Rounds', ROUND = XS ? XBOLT : AP ? APR : FRB ? FRG : ES && XSHOT; let xp = (XS || EI && !EW || FTP || FD) && m.position.clone();   // a crossbow's bolt: its colours, muzzle and hit
     if (ROUND) { tint(m, ROUND.trail); m.children[1].material.color.copy(fx.color(ROUND.head, 1.5)); m.children[1].scale.setScalar(.3); if (!o.forked && !o.split && !o.back) ROUND.shoot(dx, dz); }
     // Pierce, then Fork, then Chain (calc.js shape): a fractional pierce is a chance, rolled per projectile. The forks
     // part at an angle the data does not give (a look only); they keep the targets already hit and the less damage
@@ -4143,7 +4143,7 @@ export function initScene(el, api) {
         for (const s of surged) { const L = s.name !== 'Gemini Surge' && ESURGE[s.el]; if (L) { fx.emit(1, { p: m.position, r: .06, v: .2, life: rnd(.35, 1.2), size: .05, c: L.string, k: 2.4 }); fx.emit(1, { p: m.position, r: .02, v: .05, life: rnd(.4, .55), size: .1, c: L.ribbon, k: 2.2 }); } }   // Elemental and Chaotic Surge's
         const TB = CO || (CB && CBOLT) || (ED && EDR); if (ED && Math.random() < dt * 20) fx.emit(1, { p: m.position, r: .1, v: .2, life: .5, size: .35, grow: 1.6, c: EDR.dark, smoke: true, a: .5, drag: 1 });   // its darkness round the bolt
         if (TB) { fx.trail(m.position, TB.trail, slow); fx.emit(1, { p: m.position, r: .05, v: .3, life: CO ? .62 : .45, size: .05, c: TB.ember, k: 2.4 }); }
-        else if (XS) { fx.strip(xp, m.position, .07, XBOLT.trail, .6, { a: .7, k: 2, y: m.position.y }); xp = m.position.clone(); } else if (AP) fx.emit(3, { p: m.position, r: .02, v: .05, life: .22, size: .08, c: APR.trail, c2: APR.ring, k: 2.4 }); else if (FRB) frgFly(m); else if (FD) { fdFly(m, fdp); fdp = m.position.clone(); } else if (ES) { fx.emit(3, { p: m.position, r: .03, v: .1, life: .3, size: .14, c: XSHOT.trail, c2: XSHOT.head, k: 2.4, drag: 1 }); fx.emit(1, { p: m.position, r: .05, v: .3, life: rnd(1.5, 4), size: .035, c: XSHOT.ember, c2: 'white', k: 2.4, g: 1, drag: 1.5 }); } else if (BW) fx.emit(2, { p: m.position, r: .01, v: .05, life: .2, size: .06, c: BOW.trail, k: 1 }); else if (every) ballTrail(m, fi); else if (EW) eowFly(m, dt); else if (FTP) { if (dist(xp, m.position) > .4) { const b = V(m.position.x + rnd(-.25, .25), 0, m.position.z + rnd(-.25, .25)); fx.strip(xp, b, .18, FTH.hot, 8, { a: .6, k: 1.8, y: .03 }); xp = b; } if (Math.random() < dt * 25) fx.bolt(m.position.clone(), V(m.position.x + rnd(-.5, .5), rnd(.2, 1.4), m.position.z + rnd(-.5, .5)), FTH.trail, .1, .02, .25); } else if (EI) { fx.strip(xp, m.position, .05, EOW.core, .2, { a: .9, k: 2.4, y: m.position.y }); xp = m.position.clone(); if (Math.random() < dt * 20) fx.emit(1, { p: m.position, r: .03, v: .2, life: rnd(1.2, 1.8), size: .03, c: EOW.spark, c2: 'white', k: 2.2, drag: 1.5 }); } else if (FB || FS) fbFly(m, dt, FB, FBI); else fx.trail(m.position, cur.el, slow);
+        else if (XS) { fx.strip(xp, m.position, .07, XBOLT.trail, .6, { a: .7, k: 2, y: m.position.y }); xp = m.position.clone(); } else if (AP) fx.emit(3, { p: m.position, r: .02, v: .05, life: .22, size: .08, c: APR.trail, c2: APR.ring, k: 2.4 }); else if (FRB) frgFly(m); else if (FD) { fdFly(m, xp); xp = m.position.clone(); } else if (ES) { fx.emit(3, { p: m.position, r: .03, v: .1, life: .3, size: .14, c: XSHOT.trail, c2: XSHOT.head, k: 2.4, drag: 1 }); fx.emit(1, { p: m.position, r: .05, v: .3, life: rnd(1.5, 4), size: .035, c: XSHOT.ember, c2: 'white', k: 2.4, g: 1, drag: 1.5 }); } else if (BW) fx.emit(2, { p: m.position, r: .01, v: .05, life: .2, size: .06, c: BOW.trail, k: 1 }); else if (every) ballTrail(m, fi); else if (EW) eowFly(m, dt); else if (FTP) { if (dist(xp, m.position) > .4) { const b = V(m.position.x + rnd(-.25, .25), 0, m.position.z + rnd(-.25, .25)); fx.strip(xp, b, .18, FTH.hot, 8, { a: .6, k: 1.8, y: .03 }); xp = b; } if (Math.random() < dt * 25) fx.bolt(m.position.clone(), V(m.position.x + rnd(-.5, .5), rnd(.2, 1.4), m.position.z + rnd(-.5, .5)), FTH.trail, .1, .02, .25); } else if (EI) { fx.strip(xp, m.position, .05, EOW.core, .2, { a: .9, k: 2.4, y: m.position.y }); xp = m.position.clone(); if (Math.random() < dt * 20) fx.emit(1, { p: m.position, r: .03, v: .2, life: rnd(1.2, 1.8), size: .03, c: EOW.spark, c2: 'white', k: 2.2, drag: 1.5 }); } else if (FB || FS) fbFly(m, dt, FB, FBI); else fx.trail(m.position, cur.el, slow);
         if (S.expr && Math.random() < dt * 40) { const p = m.position; fx.emit(1, { p, r: .1, v: .2, life: 2, size: .12, c: EXPR.ice, c2: 'white', k: 2, drag: 1 }); fx.emit(1, { p, r: .2, v: .3, up: .2, life: 3, size: .03, c: 'white', g: 1, drag: 1 }); fx.emit(1, { p: { x: p.x, y: .1, z: p.z }, r: .2, v: .5, up: .3, life: .7, size: .4, grow: 1.6, c: EXPR.kick, smoke: true, a: .3, drag: 1.5 }); }   // Elemental Expression's Icy Wave
         if (DA?.ember) fx.emit(DA.lick ? 3 : 1, { p: m.position, r: .06, v: .3, life: DA.lick ? .5 : 1.2, size: DA.lick ? .14 : .04, c: DA.ember, c2: 'white', k: 2.4, drag: 1 });
         if (slow) {
@@ -4440,28 +4440,69 @@ export function initScene(el, api) {
     for (const e of nearest(d.pos, S.dmg?.stats?.contagion_number_of_additional_targets || 0, e => e !== d && dist(e.pos, d.pos) <= S.A)) { dot(e, S); wisps(hand(), chest(e), 6); }   // its quality's more targets: the nearest in its area
     later(.25, () => { ctFlash(q); fx.emit(8, { p: q, r: .3, v: .4, up: .5, life: rnd(.88, 1.05), size: .2, c: CONTAGION.wisp, k: 1.8, drag: 1 }); });
   }
+  // Frost Wall's look (cold_frostwall frostwall_segment.ao): each segment 4-6 spikes of ice (frostWall_Spike, translucent
+  // 1.3 / 2.8 / 3) along its 0.76 m line across the wall, growing for 0.5 s on snow (frostWall_Base) for 14-18 s; as it
+  // emerges (iceWall_EMERGE) a wave of blue light for 0.1 s (1.8 / 3.3 / 8), 16-32 flakes of snow for 3.75-6.25 s (0.88 /
+  // 0.93 / 1 to 0.6 / 0.76 / 1) and 2-6 puffs of smoke for 4 s (0.36 / 0.37 / 0.4); hit (iceWall_HIT) 4-16 shards of ice
+  // for 3-6 s; at its end (iceWall_END) 8-32 shards; its explosion (iceWall_Explosion) a flash for 0.41-0.49 s (1.65 /
+  // 2.38 / 3.5), spikes of light for 0.26-0.39 s (1.3 / 1.54 / 2), a gust for 0.55 s, 16-128 flakes of snow, 4-16 shards
+  // and a ring for 0.3 s, the screen shaking for 0.1 s. Infused with lightning (infusion_LIGHT) 16-24 bolts through it for
+  // 0.09-0.45 s (0.05 / 0.06 / 0.28); its explosion (infusion_LIGHT_Explode) a blur for 0.18 s, a ring and 3 shockwaves for
+  // 0.3 s, 32-38 bolts for 0.07-0.18 s and a blast for 0.63 s. note: the spikes' heights and the sizes the scene's
+  const FWL = { spike: 0xa9bfd4, glow: 0x1d3f6e, base: 0xe6eef5, wave: 0x396aff, snow: 0xdfecff, snow2: 0x99c1ff, smoke: 0x5c5f66, shard: 0xa8d4ff, flash: 0x78adff, light: 0xa6c5ff, volt: 0x4a55ff };
+  function fwSegment(S, p) {
+    const g = new THREE.Group(), mat = new THREE.MeshStandardMaterial({ color: FWL.spike, emissive: FWL.glow, emissiveIntensity: .6, roughness: .15, metalness: .1, transparent: true, opacity: .9, flatShading: true }), n = 4 + Math.floor(rnd(3));
+    for (let k = 0; k < n; k++) { const m = new THREE.Mesh(ICE, mat), h = rnd(.55, 1.2); m.scale.set(rnd(.4, .7), h, rnd(.4, .7)); m.position.set(rnd(-.28, .28), .7 * h, (k / (n - 1) - .5) * .76 + rnd(-.08, .08)); m.rotation.set(rnd(-.35, .35), rnd(TAU), rnd(-.35, .35)); m.castShadow = true; g.add(m); }
+    g.position.set(p.x, 0, p.z); g.rotation.y = Math.atan2(S.dx, S.dz);
+    const q = { x: p.x, y: .3, z: p.z };
+    fx.ring(p, .1, .8, FWL.wave, .1, { a: .8, k: 2.4 }); fx.glow(q, .9, FWL.wave, .3, 2);
+    fx.emit(Math.floor(rnd(16, 33)), { p: q, r: .4, v: 1, up: 1.2, life: rnd(3.75, 6.25), size: .035, c: FWL.snow, c2: FWL.snow2, k: 2, g: .3, drag: 1.2 });
+    fx.emit(Math.floor(rnd(2, 7)), { p: { x: p.x, y: .2, z: p.z }, r: .4, v: .4, up: .3, life: 4, size: .7, grow: 1.8, c: FWL.smoke, smoke: true, a: .3, drag: 1.2 });
+    const base = fx.decal(p, .7, 'soft', FWL.base, { a: .3 }); later(rnd(14, 18), () => base.remove());
+    return g;
+  }
+  const fwShards = (p, n) => fx.emit(n, { p: { x: p.x, y: .8, z: p.z }, r: .35, h: .6, v: 1.6, up: 1.5, life: rnd(3, 6), size: .09, c: FWL.shard, c2: 'white', k: 1.4, g: 9, drag: .5 });
+  function fwBlast(p, R) {
+    const q = { x: p.x, y: .6, z: p.z };
+    fx.flash(q, FWL.flash, 10, .45, 3 + R); fx.glow(q, R * .8, FWL.flash, .45, 2.4); fx.glow({ x: p.x, y: 1, z: p.z }, R * .5, FWL.light, .32, 3);
+    fx.ring(p, .2, R, FWL.light, .3, { k: 2.4 }); fx.ring(p, .3, R * 1.1, FWL.snow2, .55, { a: .45 });
+    fx.emit(60, { p: q, r: .3, v: R * 1.4, up: 1.6, life: rnd(3.75, 6.25), size: .035, c: FWL.snow, c2: FWL.snow2, k: 2, g: .3, drag: 1.2 });
+    fwShards(p, Math.floor(rnd(4, 17))); shake = Math.max(shake, .15);
+  }
+  function fwVolt(p, R) {   // its Lightning Infusion's explosion
+    const q = { x: p.x, y: .8, z: p.z };
+    fx.glow(q, R, FWL.volt, .18, 2); fx.ring(p, .2, R, FWL.light, .3, { k: 2.4 }); for (let k = 0; k < 3; k++) fx.ring(p, .3, R * (.8 + k * .15), FWL.volt, .3, { a: .6, y: .3 + k * .3 });
+    for (let k = 0; k < 10; k++) { const a = rnd(TAU), r = rnd(R * .3, R); fx.bolt(V(p.x, rnd(.4, 1.4), p.z), V(p.x + Math.cos(a) * r, rnd(.1, 1.2), p.z + Math.sin(a) * r), FWL.light, rnd(.07, .18), .03, .35); }
+    fx.ball(q, R * .6, FWL.volt, .63, 2);
+  }
   function crystal(S, p, dur, B = S, life = crystalLife(S)) {   // B: the skill its burst is (Grim Pillars' explosion part)
-    const full = life;
+    const full = life, FW = S.name === 'Frost Wall', VOLT = FW && S.infs?.includes('lightning');
+    if (FW) { const m = fwSegment(S, p); m.scale.set(1, .01, 1);
+      return crystalThing(S, p, dur, B, life, full, m, (dt, e) => { m.scale.y = ease(Math.min(1, e.s * 2));
+        if (VOLT && Math.random() < dt * 20) fx.bolt(V(p.x + rnd(-.3, .3), rnd(.2, 1.3), p.z + rnd(-.3, .3)), V(p.x + rnd(-.3, .3), rnd(.2, 1.3), p.z + rnd(-.3, .3)), FWL.light, rnd(.09, .45), .025, .3); }); }
     const m = new THREE.Mesh(ICE, new THREE.MeshStandardMaterial({ color: 0xbfe8ff, emissive: 0x2a6f9f, roughness: .1, transparent: true, opacity: .85, flatShading: true }));
     m.position.set(p.x, .75, p.z); m.rotation.set(rnd(-.15, .15), rnd(TAU), rnd(-.15, .15)); m.scale.setScalar(.01); m.castShadow = true;
     fx.emit(8, { p: { x: p.x, y: .2, z: p.z }, r: .3, v: 1, up: 2, life: .5, size: .16, c: 'ice' });
     const h = rnd(.8, 1.2);
-    const e = thing(m, dur, { r: .4, name: S.name, ice: true,
-      tick(dt, e) { const s = ease(Math.min(1, e.s * 5)); m.scale.set(s, s * h, s); },
+    return crystalThing(S, p, dur, B, life, full, m, (dt, e) => { const s = ease(Math.min(1, e.s * 5)); m.scale.set(s, s * h, s); });
+  }
+  function crystalThing(S, p, dur, B, life, full, m, tick) {
+    const FW = S.name === 'Frost Wall';
+    const e = thing(m, dur, { r: .4, name: S.name, ice: true, tick,
       touch(by) {   // hit by anything: it bursts, and the burst reaches the next crystals
         // a skill that Consumes Freeze shatters it at once: its more damage and area if Shattered (keywords.json IceCrystals)
         const SH = (by.P?.consumes?.includes('freeze') || by.dmg?.ail?.consume?.freeze) && (B.dmg?.stats || {}), XA = SH ? Math.sqrt(1 + (SH['ice_crystal_shatter_detonation_area_of_effect_+%_final'] || 0) / 100) : 1, XM = SH ? 1 + (SH['ice_crystal_shatter_detonation_damage_+%_final'] || 0) / 100 : 1;
-        if (!SH && !by.breaks && life > 0 && (life -= avgHit(by)) > 0) return;   // by.breaks: destroyed outright (Vruun's Aftermath)
+        if (!SH && !by.breaks && life > 0 && (life -= avgHit(by)) > 0) { if (FW) fwShards(p, Math.floor(rnd(4, 17))); return; }   // by.breaks: destroyed outright (Vruun's Aftermath)
         e.dead = true;
         // burst in its first half second it deals its less damage (Frost Wall's own stat, Glacial Bolt's wall part's)
         const EK = 'ice_crystals_damage_+%_final_for_first_500_ms_when_not_killed_by_self', EA = e.s < .5 ? 1 + (S.dmg?.stats?.[EK] ?? Object.values(S.dmg?.parts || {}).find(q => q.stats?.[EK])?.stats[EK] ?? 0) / 100 : 1;
         const VG = by.dmg?.sum?.['support_crystalshatter_buff_damage_%_gained_as_extra_cold_per_2000_crystal_life'];   // Verglas: the destroying skill's cold gain, per 2000 of the crystal's life
         if (VG) (me.verglas ||= {})[by.name] = { pct: VG * Math.floor(full / 2000), until: time + by.dmg.sum.support_crystalshatter_buff_duration / 1000 };
-        later(rnd(.04, .14), () => { if (by.src !== 'crystal') say(t('{0}: the ice crystals explode ({1})', S.label, by.label), 'ice'); const IC = S.dmg?.sum?.['ice_crystal_explosion_impale_chance_%'], BD = IC && B.dmg ? { ...B.dmg, ail: { ...B.dmg.ail, impale: { n: 1, mag: 1, ...B.dmg.ail?.impale, chance: (B.dmg.ail?.impale?.chance || 0) + IC } } } : B.dmg; boom(p, B.A * XA, { ...B, dmg: BD, mult: (B.mult || 1) * XM * EA, self: e, src: 'crystal' });   // Crystalline Shards: its chance to Impale
+        later(rnd(.04, .14), () => { if (by.src !== 'crystal') say(t('{0}: the ice crystals explode ({1})', S.label, by.label), 'ice'); const IC = S.dmg?.sum?.['ice_crystal_explosion_impale_chance_%'], BD = IC && B.dmg ? { ...B.dmg, ail: { ...B.dmg.ail, impale: { n: 1, mag: 1, ...B.dmg.ail?.impale, chance: (B.dmg.ail?.impale?.chance || 0) + IC } } } : B.dmg; const BS = { ...B, dmg: BD, mult: (B.mult || 1) * XM * EA, self: e, src: 'crystal' }; if (FW) { fwBlast(p, B.A * XA); area(p, B.A * XA, BS); } else boom(p, B.A * XA, BS);   // Crystalline Shards: its chance to Impale
           const X = S.infs?.includes('lightning') && partOf(S, 'FrostWallInfusedPlayer');   // Frost Wall's Lightning Infusion: another explosion
-          if (X) boom(p, radOf(X), { ...X, self: e, src: 'crystal' }); });
+          if (X) { fwVolt(p, radOf(X)); area(p, radOf(X), { ...X, self: e, src: 'crystal' }); } });
       },
-      end: () => fx.emit(14, { p: { x: p.x, y: .7, z: p.z }, r: .2, h: .6, v: 2, life: .6, size: .14, c: 'ice', g: 9 }) });
+      end: () => FW ? fwShards(p, Math.floor(rnd(8, 33))) : fx.emit(14, { p: { x: p.x, y: .7, z: p.z }, r: .2, h: .6, v: 2, life: .6, size: .14, c: 'ice', g: 9 }) });
   }
   // Tornado's own: up to its limit; it pulls the enemies inside toward its centre (its strength every interval) and deals
   // its damage over time to them while they are in it, with its damage of each absorbed element on top
@@ -4836,7 +4877,8 @@ export function initScene(el, api) {
         const X = T && charges.power >= need && (charges.power -= need, chargesSpent(need, 'power'), asTrig(S, T));
         if (X) say(X.label, X.el);
         const n = ring ? 12 : 6;
-        for (let i = 0; i < n; i++) { const p = at(ring ? i / n : i / (n - 1)); later(i * .04, () => { crystal(S, p, dur); if (X) ground('chilled', p, X.A, 0, X, { per: X.dmg.stats['active_skill_ground_effect_area_of_effect_+%_final_per_second'], max: X.dmg.stats['active_skill_ground_effect_area_of_effect_+%_final_per_second_max'] }); }); }
+        const ex = (S.dmg?.stats?.wall_expand_delay_ms ?? 200) / 1000;   // note: wall_expand_delay read as the time it takes to reach its ends from its middle (else the scene's 0.2 s)
+        for (let i = 0; i < n; i++) { const p = at(ring ? i / n : i / (n - 1)); later(ring ? i * .04 : Math.abs(i / (n - 1) - .5) * 2 * ex, () => { crystal(S, p, dur); if (X) ground('chilled', p, X.A, 0, X, { per: X.dmg.stats['active_skill_ground_effect_area_of_effect_+%_final_per_second'], max: X.dmg.stats['active_skill_ground_effect_area_of_effect_+%_final_per_second_max'] }); }); }
         for (const d of dummies) if (!d.dead && near(d.pos) <= .7 + SIM.body) hit(d, S);
         return;
       }
