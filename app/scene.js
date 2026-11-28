@@ -2518,7 +2518,41 @@ export function initScene(el, api) {
   }
   // Explosive Transmutation, while on: picking up a Remnant explodes there, its part of the Remnant's element (an
   // Infusion's, or a skill's Remnant of an element's colour). ponytail: other Remnants (life, mana...) set off none
-  function transmute(c, el) { const S = onS('Explosive Transmutation'), X = S && partOf(S, `ExplosiveTransmutation${cap(el)}Player`); if (X?.dmg) boom(c, X.A, X); }
+  function transmute(c, el) { const S = onS('Explosive Transmutation'), X = S && partOf(S, `ExplosiveTransmutation${cap(el)}Player`); if (X?.dmg) { transLook(c, el, X.A); transSurge(); area(c, X.A, X); } }
+  // and on you (attached/surge.ao, surge.pet): a Kalguuran rune for 1 s, a wave for 0.25 s, 5-10 rune embers rising for
+  // 0.5-1.5 s and 1-2 wisps spiralling up for 1.5-2.5 s, in Eternal March's blue (their colour is their texture's)
+  function transSurge() {
+    const p = { x: pp.x, z: pp.z }, d = fx.decal(p, .7, marchRune('017'), MARCH.string, { a: .9, k: 2 }); later(.5, () => d.remove());
+    fx.ring(p, .1, .8, MARCH.string, .25, { a: .7, y: .1 });
+    fx.emit(8, { p: { x: p.x, y: .4, z: p.z }, r: .35, v: .2, up: 1.5, life: rnd(.5, 1.5), size: .1, c: MARCH.string, c2: 'white', k: 2.4, drag: 1 });
+    fx.emit(2, { p: { x: p.x, y: .2, z: p.z }, r: .3, v: .2, up: 1.2, life: rnd(1.5, 2.5), size: .3, grow: 1.6, c: MARCH.ember, k: 1.8, drag: .8 });
+  }
+  // its look (runicsupports/explosivetransmutation aoe_<element>.ao): each element a ring for 0.25 s, a wave for 0.3 s, a
+  // sphere for 0.35 s, a flash for 0.15 s and a blur for 0.2 s, with fire 128 sparks for 0.5-1.5 s; cold 128 flakes of snow
+  // (0.88 / 0.93 / 1); lightning 64 sparks (0.46 / 0.53 / 1.15) and 32 bolts dropping (0.044 / 0.054 / 0.2); chaos its
+  // sphere (0.76 / 0.65 / 1), flash (1.14 / 0.98 / 1.5), 4 flares (0.59 / 0.4 / 1), 64 embers (0.76 / 0.58 / 1.15) and
+  // swirls (0.82 / 0.67 / 1) (its physical one is in none of the gem's parts); and over each the Kalguurans' (Add_Kalguuran.pet): 15-30 tufts of glow for 0.2-0.4
+  // s, 2-6 curls of smoke spiralling up for 1-2 s and a glowing ring for 0.35 s, drawn in Eternal March's blue (their
+  // colour is their texture's). note: fire's and cold's rings are their textures' (the scene's element), the sizes the scene's
+  const TRANS = { lightning: 0x6675ff, bolt: 0x3845ff, chaos: 0xc2a6ff, flare: 0x9766ff, cember: 0xa880ff, swirl: 0xd0abff, snow: 0xdfecff };
+  function transLook(c, el, R) {
+    const q = { x: c.x, y: .5, z: c.z }, C = { fire: 'fire', cold: 'cold', lightning: TRANS.lightning, chaos: TRANS.chaos }[el] || el;
+    fx.ring(c, .2, R, C, .25, { a: .8 }); later(.03, () => fx.ring(c, R * .3, R * 1.1, C, .3, { a: .5, y: .3 })); fx.ball(q, R * .5, C, .35, 2);
+    fx.flash(q, C, 12 + R * 12, .15, 5 + R * 2); fx.glow(q, R * .6, C, .2, 2.6);
+    if (el === 'fire') fx.emit(128, { p: q, r: .2, v: R * 2.5, up: 2, life: rnd(.5, 1.5), size: .04, c: 'fire', c2: 'white', k: 2.4, g: 4, drag: 1.2 });
+    else if (el === 'cold') fx.emit(128, { p: q, r: R * .3, v: R * 1.5, up: 1.5, life: rnd(.8, 1.6), size: .05, c: TRANS.snow, c2: 'white', k: 2, g: 1, drag: 1.5 });
+    else if (el === 'lightning') {
+      fx.emit(64, { p: q, r: .2, v: R * 3, up: 1, life: rnd(.3, .8), size: .04, c: TRANS.lightning, c2: 'white', k: 2.6, drag: 2 });
+      for (let i = 0; i < 6; i++) { const a = rnd(TAU), r = rnd(R), b = V(c.x + Math.cos(a) * r, 0, c.z + Math.sin(a) * r); later(rnd(.15), () => fx.bolt(V(b.x, 2.5, b.z), b, TRANS.bolt, .15, .03, .3)); }
+    } else if (el === 'chaos') {
+      for (let i = 0; i < 4; i++) fx.ring(c, .1, R * rnd(.5, 1), TRANS.flare, rnd(.2, .4), { a: .6, y: rnd(.2, .8) });
+      fx.emit(64, { p: q, r: R * .3, v: R * 1.5, up: 1.5, life: rnd(.5, 1.5), size: .045, c: TRANS.cember, c2: 'white', k: 2.4, drag: 1.5 });
+      fx.emit(12, { p: q, r: R * .4, v: .6, up: 1, life: .8, size: .3, grow: 1.6, c: TRANS.swirl, k: 2.2, drag: 1 });
+    }
+    fx.emit(22, { p: q, r: R * .4, v: .4, up: 1.5, life: rnd(.2, .4), size: .12, c: MARCH.string, c2: 'white', k: 2.6, drag: 1 });
+    for (let i = 0; i < 4; i++) { const a = i * TAU / 4; fx.emit(1, { p: { x: c.x + Math.cos(a) * .3, y: .3, z: c.z + Math.sin(a) * .3 }, dir: V(-Math.sin(a) * .8, 1.5, Math.cos(a) * .8), life: rnd(1, 2), size: .25, grow: 2, c: 0x1a2840, smoke: true, a: .5, drag: .5 }); }
+    later(.05, () => fx.ring(c, .2, R * .8, MARCH.ember, .35, { a: .8, y: .2 }));
+  }
   function collect(S, R, c) {
     transmute(c, R.c);
     const s = rstats(S), k = 1 + (s['remnant_effect_+%'] || 0) / 100;
@@ -5652,8 +5686,8 @@ export function initScene(el, api) {
   // Align Fate: while it is on, a visage of you every its delay (more often per Spell it could cast, and by your cooldown
   // recovery) casts one of your Spells (by hand, not channelled, without a cooldown) at the nearest enemy; casting that
   // Spell yourself before the next visage Empowers it for its more damage (use)
-  const NOMARK = new Set(["Alchemist's Boon", 'Align Fate', 'Archmage', 'Arctic Armour', 'Attrition', 'Azmerian Swarms', 'Barkskin', 'Berserk', 'Black Powder Blitz', 'Blasphemy', 'Blink', 'Blood Boil', 'Called Shots', 'Charge Regulation', 'Combat Frenzy', 'Convalescence', 'Crackling Palm', 'Defiance Banner', 'Dread Banner', 'Elemental Conflux', 'Eternal Rage']);   // persistent skills with nothing of theirs on you in the game (K.toggle; Elemental Conflux: its element's burst, confluxLook)
-  const SILENT = new Set(['Attrition', 'Azmerian Swarms', 'Azmerian Wolf', 'Barkskin', 'Berserk', 'Eternal Rage', 'Cackling Companions', 'Called Shots', 'Elemental Conflux', 'Spectre: {0}']);   // persistent skills with no flash of theirs as they are turned on (K.toggle; Elemental Conflux: its element's burst, confluxLook)
+  const NOMARK = new Set(["Alchemist's Boon", 'Align Fate', 'Archmage', 'Arctic Armour', 'Attrition', 'Azmerian Swarms', 'Barkskin', 'Berserk', 'Black Powder Blitz', 'Blasphemy', 'Blink', 'Blood Boil', 'Called Shots', 'Charge Regulation', 'Combat Frenzy', 'Convalescence', 'Crackling Palm', 'Defiance Banner', 'Dread Banner', 'Elemental Conflux', 'Eternal Rage', 'Explosive Transmutation']);   // persistent skills with nothing of theirs on you in the game (K.toggle; Elemental Conflux: its element's burst, confluxLook)
+  const SILENT = new Set(['Attrition', 'Azmerian Swarms', 'Azmerian Wolf', 'Barkskin', 'Berserk', 'Eternal Rage', 'Explosive Transmutation', 'Cackling Companions', 'Called Shots', 'Elemental Conflux', 'Spectre: {0}']);   // persistent skills with no flash of theirs as they are turned on (K.toggle; Elemental Conflux: its element's burst, confluxLook)
   // Animus Splinters' cost: Runic Ward, its share of the total base costs of the skills socketed in it
   // (meta_skill_base_costs_equals_%...; its CostTypes: Ward). note: those skills' costs as the build has them
   const SPLINTER = 0x58c8ff, splinterCost = S => (S.dmg?.stats?.['meta_skill_base_costs_equals_%_total_base_costs_from_all_socketed_skills'] ?? 100) / 100
