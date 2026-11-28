@@ -5601,8 +5601,8 @@ export function initScene(el, api) {
   // Align Fate: while it is on, a visage of you every its delay (more often per Spell it could cast, and by your cooldown
   // recovery) casts one of your Spells (by hand, not channelled, without a cooldown) at the nearest enemy; casting that
   // Spell yourself before the next visage Empowers it for its more damage (use)
-  const NOMARK = new Set(["Alchemist's Boon", 'Align Fate', 'Archmage', 'Arctic Armour', 'Attrition', 'Azmerian Swarms', 'Barkskin', 'Berserk', 'Black Powder Blitz', 'Blasphemy', 'Blink', 'Blood Boil', 'Called Shots', 'Charge Regulation', 'Combat Frenzy', 'Convalescence', 'Crackling Palm', 'Defiance Banner', 'Dread Banner', 'Elemental Conflux']);   // persistent skills with nothing of theirs on you in the game (K.toggle; Elemental Conflux: its element's burst, confluxLook)
-  const SILENT = new Set(['Attrition', 'Azmerian Swarms', 'Azmerian Wolf', 'Barkskin', 'Berserk', 'Cackling Companions', 'Called Shots', 'Elemental Conflux', 'Spectre: {0}']);   // persistent skills with no flash of theirs as they are turned on (K.toggle; Elemental Conflux: its element's burst, confluxLook)
+  const NOMARK = new Set(["Alchemist's Boon", 'Align Fate', 'Archmage', 'Arctic Armour', 'Attrition', 'Azmerian Swarms', 'Barkskin', 'Berserk', 'Black Powder Blitz', 'Blasphemy', 'Blink', 'Blood Boil', 'Called Shots', 'Charge Regulation', 'Combat Frenzy', 'Convalescence', 'Crackling Palm', 'Defiance Banner', 'Dread Banner', 'Elemental Conflux', 'Eternal Rage']);   // persistent skills with nothing of theirs on you in the game (K.toggle; Elemental Conflux: its element's burst, confluxLook)
+  const SILENT = new Set(['Attrition', 'Azmerian Swarms', 'Azmerian Wolf', 'Barkskin', 'Berserk', 'Eternal Rage', 'Cackling Companions', 'Called Shots', 'Elemental Conflux', 'Spectre: {0}']);   // persistent skills with no flash of theirs as they are turned on (K.toggle; Elemental Conflux: its element's burst, confluxLook)
   // Animus Splinters' cost: Runic Ward, its share of the total base costs of the skills socketed in it
   // (meta_skill_base_costs_equals_%...; its CostTypes: Ward). note: those skills' costs as the build has them
   const SPLINTER = 0x58c8ff, splinterCost = S => (S.dmg?.stats?.['meta_skill_base_costs_equals_%_total_base_costs_from_all_socketed_skills'] ?? 100) / 100
@@ -6305,12 +6305,14 @@ export function initScene(el, api) {
   // rage_berserk_override, reservation_bloodrage/rage_override.epk): while it is on and you have Rage, a red glow over you
   // (rage_buff_pass 1 / 0.08 / 0.02 x25 through caustic noise), red ribbons off your upper body (rage_buff.pet: rage_ribbons
   // 1 / 0.05 / 0.02), orange embers off your body (bloodRage_Xtra: rage_XTRA_R 1 / 0.32 / 0.1) and ribbons of blood
-  // (bloodRage_Blood: bloodRibbons_R, its subsurface 0.23 / 0 / 0). note: Rage's own look without Berserk is not drawn yet
+  // (bloodRage_Blood: bloodRibbons_R, its subsurface 0.23 / 0 / 0). Rage's own look without Berserk (BuffVisuals rage,
+  // berserk_bloodrage/rage.epk, all Eternal Rage shows: its ceaseless_rage_reservation has none): the glow and the ribbons
   const BERSERK = { skin: 0xff1405, ribbon: 0xff0d05, ember: 0xff501a, blood: 0x3b0000 };
   function berserkLook() {
-    const rg = tog.Berserk && me.rage > 0 ? Math.min(1, me.rage / Math.max(1, rageMax())) : 0; if (!rg) return 0;
+    const rg = me.rage > 0 ? Math.min(1, me.rage / Math.max(1, rageMax())) : 0; if (!rg) return 0;
     const at = y => ({ x: pp.x, y, z: pp.z });
     if (Math.random() < .15 + .3 * rg) fx.emit(1, { p: at(rnd(1.2, 1.6)), r: .3, v: .2, up: .8, life: 1.6, size: .1, grow: 1.4, c: BERSERK.ribbon, c2: BERSERK.skin, k: 1.8, drag: 1 });
+    if (!tog.Berserk) return (.2 * rg) * (.8 + .2 * Math.sin(time * 9));
     if (Math.random() < .3 + .6 * rg) fx.emit(1, { p: at(rnd(.3, 1.7)), r: .3, v: .3, up: .5, life: 2, size: .05, c: BERSERK.ember, c2: 'white', k: 2.4, drag: 1.5 });
     if (Math.random() < .25 * rg) fx.emit(1, { p: at(rnd(.8, 1.6)), r: .3, v: .4, up: .6, life: 1.2, size: .1, c: BERSERK.blood, smoke: true, a: .9, g: 5 });
     return (.2 + .2 * rg) * (.8 + .2 * Math.sin(time * 9));
