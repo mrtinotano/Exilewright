@@ -662,7 +662,7 @@ export function initScene(el, api) {
       // Fangs of Frost: a hit on a Parried enemy Consumes the Parried debuff (its quality: a chance not to) for its frost
       // burst (its part) where it stands and Chilled Ground for that part's duration
       const FoF = !S.src && time < d.parried?.until && D?.parts?.FangsOfFrostBurstPlayer && partOf(S, 'FangsOfFrostBurstPlayer');
-      if (FoF) { if (!(Math.random() * 100 < (D.stats['chance_to_not_consume_parried_%'] || 0))) d.parried = null; const c = { x: d.pos.x, z: d.pos.z }; later(0, () => { boom(c, FoF.A, FoF); ground('chilled', c, FoF.A, durOf(FoF), FoF); }); }
+      if (FoF) { if (!(Math.random() * 100 < (D.stats['chance_to_not_consume_parried_%'] || 0))) d.parried = null; const c = { x: d.pos.x, z: d.pos.z }; later(0, () => { fofBlast(c, FoF.A); area(c, FoF.A, FoF); ground('chilled', c, FoF.A, durOf(FoF), FoF); }); }
       // Electrocuting Arrow: its hit attaches its Electrocuting Rod for its duration (all lightning damage then builds
       // Electrocution; removed when Electrocuted); hits against the target gain its quality's extra lightning, and it
       // takes its Gemling quality's increased damage
@@ -2254,6 +2254,39 @@ export function initScene(el, api) {
   // 1 / 0.3); a cull (culling_impact.ao: frenzyImpact) the same, brighter, with a 0.075 s shake. note: the counts,
   // speeds and sizes are the scene's
   const CTW = { wind: 0xa1ff61, gust: 0x75ff33, boom: 0xe6ecf2, spike: 0xa0ff40, cone: 0xdbff4d, core: 0xffd98c, hit: 0xd6ff80, wave: 0xe8ff59, ember: 0x87ff4d };
+  // Fangs of Frost's look (spear_frost_whirl). Its stab (melee_stab.pet): a thrust and its blur for 0.8 s, an ice spike for
+  // 1.2 s, 64 crystal dust for 1.5-2.5 s (0.19 / 0.239 / 0.256, lit 0.6 / 0.8 / 1), 16 streaks for 0.45-0.55 s, a wind cone
+  // for 0.5 s (0.35 / 0.41 / 0.5) and wind along the ground for 0.35-0.45 s. Its hit (hit_cold.pet): a piercing streak for
+  // 0.1 s, a shimmer for 0.35 s, a flash for 0.15 s, 32 crystal dust for 1-2 s, 4 mist for 0.3-0.5 s and 6 waves for
+  // 0.1-0.23 s. Its frost burst (fangs_explosion.pet, fang_spikes.epk): a flash for 0.15 s, a sharp ring for 0.35 s and a
+  // ring for 0.18 s, a blur for 0.3 s, 32-64 strings for 0.125-1.65 s, 256-512 crystal dust for 1.5-2.5 s, 16 puffs of
+  // dust for 1-1.5 s (0.366 / 0.393 / 0.456), 11-13 ice thorns for 2.75-3.2 s and 12 ice spikes for 4 s (0.279 / 0.396 /
+  // 0.612). note: the thorns and spikes are drawn as shards on the ground; the counts, speeds and sizes are the scene's
+  const FOF = { wind: 0xb3d1ff, dust: 0xbdeeff, lit: 0x99ccff, puff: 0xcddbff, spike: 0x74a5ff };
+  function fofStab(from, dx, dz) {
+    const q = { x: from.x + dx * .4, y: 1.05, z: from.z + dz * .4 }, tip = V(from.x + dx * 2.4, 1.05, from.z + dz * 2.4);
+    fx.streak(V(q.x, q.y, q.z), tip, FOF.dust, .2, .03, .8); fx.strip(q, tip, .3, FOF.wind, .5, { a: .25, k: 1.1, y: 1.05 });
+    later(.03, () => fx.streak(V(q.x, q.y, q.z), tip, FOF.spike, .3, .025, .6));
+    for (let i = 0; i < 16; i++) { const k = rnd(.2, 1), p = V(q.x + dx * 2 * k + rnd(-.2, .2), rnd(.8, 1.3), q.z + dz * 2 * k + rnd(-.2, .2)); fx.streak(p, V(p.x + dx * .7, p.y, p.z + dz * .7), FOF.wind, rnd(.45, .55), .008, .35); }
+    fx.emit(64, { p: tip, r: .4, dir: V(dx * 2, 0, dz * 2), v: .8, life: rnd(1.5, 2.5), size: .04, c: FOF.dust, c2: FOF.lit, k: 2, g: .5, drag: 1.5 });
+    fx.emit(6, { p: { x: q.x + dx, y: .1, z: q.z + dz }, r: .3, dir: V(dx * 3, 0, dz * 3), v: .5, life: .4, size: .3, grow: 1.6, c: FOF.wind, smoke: true, a: .3, drag: 2, flat: true });
+  }
+  function fofHit(p) {
+    const q = { x: p.x, y: 1, z: p.z };
+    fx.flash(p, FOF.lit, 8, .15, 4); fx.glow(q, .5, FOF.dust, .35, 2);
+    for (let i = 0; i < 6; i++) later(rnd(0, .1), () => fx.ring(q, .1, rnd(.5, .9), FOF.wind, rnd(.1, .23), { a: .6, y: 1 }));
+    fx.emit(32, { p: q, r: .2, v: 2, up: .5, life: rnd(1, 2), size: .04, c: FOF.dust, c2: FOF.lit, k: 2, g: 1, drag: 1.5 });
+    fx.emit(4, { p: q, r: .2, v: .4, life: .4, size: .5, grow: 1.5, c: FOF.puff, smoke: true, a: .35, drag: 1 });
+  }
+  function fofBlast(c, R) {
+    const q = { x: c.x, y: .8, z: c.z }; shake = Math.max(shake, Math.min(.4, R * .08));
+    fx.flash(c, FOF.lit, 8 + R * 3, .15, 3); fx.glow(q, R * .5, FOF.lit, .3, 1.6); fx.ring(c, .2, R, FOF.wind, .35, { a: .9, y: .5 }); fx.ring(c, .2, R * .7, 'white', .18, { a: .8, y: .8 });
+    for (let i = 0, n = 32 + rnd(33) | 0; i < n; i++) { const a = rnd(TAU), l = R * rnd(.5, 1.1); fx.streak(V(c.x, rnd(.4, 1.2), c.z), V(c.x + Math.sin(a) * l, rnd(.2, 2), c.z + Math.cos(a) * l), FOF.dust, rnd(.125, 1.65), .008, .45); }
+    fx.emit(256 + rnd(257) | 0, { p: q, r: R * .3, v: R * 1.2, up: 1, life: rnd(1.5, 2.5), size: .04, c: FOF.dust, c2: FOF.lit, k: 2, g: .6, drag: 1.5 });
+    fx.emit(16, { p: q, r: R * .4, v: R * .6, up: .4, life: rnd(1, 1.5), size: R * .5, grow: 1.6, c: FOF.puff, smoke: true, a: .45, drag: 1.5 });
+    fx.disc(c, R * .8, FOF.dust, 3, { tex: 'patch', a: .5, k: 1.3, hold: .8, y: .031, spin: 0 });
+    for (let i = 0, n = 23 + rnd(3) | 0; i < n; i++) { const a = rnd(TAU), l = R * rnd(.15, .8), b = { x: c.x + Math.sin(a) * l, z: c.z + Math.cos(a) * l }, e = { x: b.x + Math.sin(a) * rnd(.2, .45), z: b.z + Math.cos(a) * rnd(.2, .45) }; fx.strip(b, e, rnd(.08, .16), i < 12 ? FOF.spike : FOF.dust, i < 12 ? 4 : rnd(2.75, 3.2), { a: .85, k: 1.8, y: .04 }); }
+  }
   function ctwLunge(a, b) {
     const l = dist(a, b) || 1, dx = (b.x - a.x) / l, dz = (b.z - a.z) / l;
     fx.strip(a, b, .35, CTW.boom, .25, { a: .4, k: 1.4, y: 1 });
@@ -4802,9 +4835,10 @@ export function initScene(el, api) {
           pp.x = q.x; pp.z = q.z;
         }
         const dx = d.pos.x - pp.x, dz = d.pos.z - pp.z, l = Math.hypot(dx, dz) || 1;
-        facing = Math.atan2(dx, dz); castAt = time; me.act = actMove(S); if (S.name === 'Blood Hunt') bhStab(d, dx / l, dz / l); else if (S.name === 'Cull The Weak') ctwStab(pp, dx / l, dz / l); else if (!['Axe Slash', 'Dagger Stab'].includes(S.name)) slash(S, dx / l, dz / l); if (S.name === 'Boneshatter') bsSurge(d); if (S.name === 'Crushing Fear') cfHit(d.pos); if (S.name === 'Armour Breaker' && !S.src) breakLook(d, dx / l, dz / l);
+        facing = Math.atan2(dx, dz); castAt = time; me.act = actMove(S); if (S.name === 'Blood Hunt') bhStab(d, dx / l, dz / l); else if (S.name === 'Cull The Weak') ctwStab(pp, dx / l, dz / l); else if (S.name === 'Fangs of Frost') fofStab(pp, dx / l, dz / l); else if (!['Axe Slash', 'Dagger Stab'].includes(S.name)) slash(S, dx / l, dz / l); if (S.name === 'Boneshatter') bsSurge(d); if (S.name === 'Crushing Fear') cfHit(d.pos); if (S.name === 'Armour Breaker' && !S.src) breakLook(d, dx / l, dz / l);
         if (S.R) { pop(d.pos, S.R, S.el); area(d.pos, S.R, S); } else { hit(d, S); touch(d.pos, .6, S); if (!S.src && Math.random() * 100 < (sheet().splash || 0)) for (const e of inside(d.pos, 1.5)) if (e !== d) hit(e, { ...S, src: 'splash' }); }   // Splash Damage: a hit to the others within 1.5 m (keywords.json)
         if (S.name === 'Cull The Weak') ctwHit(d.pos, d.dead);   // after its hit: culled or not
+        if (S.name === 'Fangs of Frost') fofHit(d.pos);
         if (k + 1 < n) later(.13, () => go(near(d.pos, 6, e => e !== d) || d, k + 1));
       };
       // Staggering Palm: its strike Heavy Stuns an enemy Primed for Stun (keywords.json PrimedStun) and, if it did, dashes on
