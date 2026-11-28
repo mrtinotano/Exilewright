@@ -3741,6 +3741,25 @@ export function initScene(el, api) {
     fx.emit(12, { p: q, r: .2, v: R * 3, up: 1, life: rnd(.44, 1.96), size: .03, c: FOP.snow2, c2: 'white', k: 2.6, drag: 2 });
     fx.emit(Math.floor(rnd(4, 13)), { p: q, r: .2, v: R * 1.2, up: 2.5, life: rnd(6, 8), size: .08, c: FOP.ice, k: 1.2, g: 9, drag: .5 });
   }
+  // Freezing Salvo's look (bow_freezingsalvo): its arrow (projectile.ao) shedding 64-96 motes of crystal dust for 0.75-1.6 s
+  // (0.19 / 0.24 / 0.26 by 1 / 1 / 1.94) up and down onto the target; where it lands (freezingSalvo_Impact) 8-64 sparks
+  // for 0.1-0.35 s (0.61 / 0.86 / 1.15 by 1.25 / 1 / 1) and a point flash for 0.13-0.2 s, then its blast (freezingSalvo_AoE)
+  // a ring for 0.28 s with a blue ground ring for 0.4 s (2.8 / 3.4 / 4.6), a blue swell for 1 s (9.1 / 11.2 / 14), a
+  // wave for 0.4-0.45 s (13.5 / 15 / 18) and a gust for 0.5-0.73 s (29 / 35 / 45), frozen ground for 3 s (0.46 / 0.51 /
+  // 0.5), 64-256 motes of crystal dust for 1.5-2.5 s, 24-32 puffs of smoke for 1.5 s (0.13), 4-64 icy embers for 0.5-2 s
+  // (0.7 / 0.9 / 1.15) and 6-24 wisps of dust rising for 0.35-1.2 s (0.37 / 0.39 / 0.46). note: the sizes the scene's
+  const FSV = { arrow: 0xa6ccff, dust: 0xbfd5ff, ring: 0x9cbbff, swell: 0xa6ccff, wave: 0xbfd5ff, spark: 0xa9bfff, ember: 0x9cc8ff, frost: 0x9fb3c8, smoke: 0x2a2b2c, wisp: 0x5d6474 };
+  const fsvSpread = S => S.A * S.dmg.stats.active_skill_base_secondary_area_of_effect_radius / S.dmg.stats.active_skill_base_area_of_effect_radius;
+  function fsvBlast(c, R) {
+    const q = { x: c.x, y: .5, z: c.z };
+    fx.emit(36, { p: q, r: .1, v: 4, up: 1, life: rnd(.1, .35), size: .04, c: FSV.spark, c2: 'white', k: 2.6, drag: 2 }); fx.glow(q, .6, 'white', .16, 1.6);
+    fx.ring(c, .2, R, FSV.wave, .28, { a: .7, k: 1.6 }); fx.ring(c, .1, R * 1.1, FSV.ring, .4, { a: .5, k: 1.4 }); fx.glow(q, R * 1.1, FSV.swell, 1, .6); fx.ball(q, R * .5, FSV.wave, .45, .9);
+    fx.disc(c, R, FSV.frost, 3, { a: .35, tex: 'cracks', hold: .6, y: .033 });
+    fx.emit(90, { p: q, r: R * .4, v: R * 1.2, up: 1.2, life: rnd(1.5, 2.5), size: .04, c: FSV.dust, c2: 'white', k: 2, g: .3, drag: 1.2 });
+    fx.emit(14, { p: { x: c.x, y: .2, z: c.z }, r: R * .4, v: R * .8, up: .6, life: 1.5, size: .5, grow: 1.6, c: FSV.smoke, smoke: true, a: .35, drag: 1.4 });
+    fx.emit(24, { p: q, r: .2, v: R * 1.5, up: 1.5, life: rnd(.5, 2), size: .05, c: FSV.ember, c2: 'white', k: 2.2, g: 1, drag: 1 });
+    fx.emit(12, { p: { x: c.x, y: .1, z: c.z }, r: R * .5, v: .4, up: 2, life: rnd(.35, 1.2), size: .3, grow: 1.4, c: FSV.wisp, smoke: true, a: .3, drag: 1.2 });
+  }
   function aprMuzzle(dx, dz) {
     const H = hand(), q = { x: H.x + dx * .3, y: H.y, z: H.z + dz * .3 };
     fx.glow(q, .3, APR.muzzle, .08, 1.5); fx.glow(q, .45, APR.ring, .1, 1.6);
@@ -4581,6 +4600,11 @@ export function initScene(el, api) {
       if (fn > 1) { const o = pp, dx = c.x - o.x, dz = c.z - o.z; for (let k = 0; k < fn; k++) { const a = (k - (fn - 1) / 2) * .25, cs = Math.cos(a), sn = Math.sin(a); K.rain({ ...S, one: true, at: { x: o.x + dx * cs + dz * sn, z: o.z + dz * cs - dx * sn } }); } return; }
       const XC = S.name === 'Explosive Concoction', FC = FT === 4 ? 'acid' : FT === 3 ? BLD.flask : XC ? XCON.flask : S.el;   // Bleeding Concoction (type 3), Explosive (no type): their red flasks
       const shot = land => lob(FT || XC ? fx.flask(FC) : P.attack ? fx.arrow(S.el) : fx.orb(S.el, .13), h, V(c.x, .1, c.z), .42, 3.2, land, XC ? { spin: true, trail: XCON.trail } : FT ? { spin: true, drip: FC } : { trail: S.el });
+      // Freezing Salvo: each arrow up and down onto a random point of its secondary area around the target (its
+      // active_skill_base_secondary_area_of_effect_radius, grown with its area as its radius); one aimed at an Ice Fragment
+      // lands on it and detonates it at once
+      if (S.name === 'Freezing Salvo') { const m = fx.arrow(FSV.arrow), q = S.frag ? S.at : around(c, fsvSpread(S));
+        return lob(m, h, V(q.x, .1, q.z), .42, 3.2, () => { fsvBlast(q, R); area(q, R, S); S.frag?.off(); }, { each: dt => { if (Math.random() < dt * 60) fx.emit(1, { p: m.position, r: .05, v: .2, life: rnd(.75, 1.6), size: .035, c: FSV.dust, c2: 'white', k: 2, g: .2, drag: 1 }); } }); }
       // Tornado Shot: its shot's hit (PoB2's main part) and its tornado (its own part) where it lands
       // note: its secondary radius taken as the tornado's
       const TX = partOf(S, 'Tornado');
@@ -4643,9 +4667,11 @@ export function initScene(el, api) {
       });
     },
     grenade(S) {
-      // its projectiles land apart in a fan (note: the spread is the scene's projectiles'), one more in Explosive Fervour
+      // its projectiles land apart in a fan across its fixed_projectile_spread (30, Cluster Grenade's 50), one more in
+      // Explosive Fervour. note: the spread read as degrees across the whole fan, evenly
       const n = S.one ? 1 : (sh(S).projectiles || 1) + (time < me.fervour ? 1 : 0), o = S.origin || pp, dx = S.at.x - o.x, dz = S.at.z - o.z;
-      if (n > 1) { for (let k = 0; k < n; k++) { const a = (k - (n - 1) / 2) * .13, cs = Math.cos(a), sn = Math.sin(a); K.grenade({ ...S, one: true, at: { x: o.x + dx * cs + dz * sn, z: o.z + dz * cs - dx * sn } }); } return; }
+      if (n > 1) { const fs = (S.dmg?.stats?.fixed_projectile_spread || 0) * Math.PI / 180 / (n - 1);
+        for (let k = 0; k < n; k++) { const a = (k - (n - 1) / 2) * fs, cs = Math.cos(a), sn = Math.sin(a); K.grenade({ ...S, one: true, at: { x: o.x + dx * cs + dz * sn, z: o.z + dz * cs - dx * sn } }); } return; }
       const P = S.P, c = S.at;
       const CL = partOf(S, 'ClusterGrenadeMiniPlayer'), EG = S.name === 'Explosive Grenade', FG = S.name === 'Flash Grenade', body = EG ? EGR.body : FG ? FGR.body : S.el;
       lob(CL ? clusterShell(.11) : fx.orb(body, .11), S.origin ? V(S.origin.x, 1.5, S.origin.z) : hand(), V(c.x, .15, c.z), .55, 2.6, () => {
@@ -7417,8 +7443,8 @@ export function initScene(el, api) {
       const ES = !S.icetip && partOf(S, 'EscapeShotIceFragmentPlayer'); if (ES) S.icetip = fragsOf(S, ES);
       // Unleash (Zarokh's Revolt): a spell gains a Seal every its % of its cast time (sooner with increased Seal gain frequency), up to its most; casting it breaks them,
       // each repeating it its times with its less damage. Salvo: a Seal every its interval, each an additional projectile.
-      // Tul's Avalanche: a Seal every its number of hits you block, each an Echo of the skill
-      const SU = S.dmg?.sum, SL = !auto && SU?.base_maximum_seals_for_skill;
+      // Tul's Avalanche: a Seal every its number of hits you block, each an Echo of the skill (its Seals the gem's own stats, Freezing Salvo's, or a support's)
+      const SU = S.dmg && { ...S.dmg.stats, ...S.dmg.sum }, SL = !auto && SU?.base_maximum_seals_for_skill;
       if (SL) {
         const XB = SU.skill_gain_seal_every_x_hits_blocked, every = (SU.base_skill_seal_gain_interval_ms ? SU.base_skill_seal_gain_interval_ms / 1000 : SU['support_%_of_total_cast_time_as_base_skill_seal_gain_interval'] / 100 / (S.dmg.speed || 1 / SIM.castTime)) / (1 + (SU['seal_gain_frequency_+%'] || 0) / 100);
         const n = Math.min(SL, XB ? Math.floor(((me.blockN || 0) - (me.sealBlk?.[S.name] ?? 0)) / XB) : Math.floor((time - (me.sealAt[S.name] ?? -Infinity)) / every));
@@ -7693,7 +7719,12 @@ export function initScene(el, api) {
     const NA = !auto && S.P.spell && S.dmg?.sum, NT = NA && S.g && api.info(S.g).gem?.types || [];
     if (NT.includes('Unleashable') && Math.random() * 100 < (NA['ascendancy_spell_deja_vu_spell_%_chance_to_reoccur_an_additional_time'] || 0)) { S.rep = (S.rep || 0) + 1; S.repBy ||= S.label; S.repX ||= 1; }
     if (NT.includes('Cascadable') && Math.random() * 100 < (NA['ascendancy_spell_deja_vu_skill_echo_chance_%'] || 0)) { echoed(); later(.25, () => run({ ...S, rep: 0 })); }
-    if (S.rep) { say(t('{0} repeats {1} times ({2})', S.label, S.rep, S.repBy), 'gold'); if (S.barrage) barrageMuzzle(); for (let k = 1; k <= S.rep; k++) later(k * .16, () => { player.act(clipOf(P, S.kind, player.family()), .16); if (S.barrage) barrageMuzzle(); run({ ...S, rep: 0, mult: S.mult * S.repX, from: { x: pp.x, z: pp.z } }); }); }
+    if (S.rep) { say(t('{0} repeats {1} times ({2})', S.label, S.rep, S.repBy), 'gold'); if (S.barrage) barrageMuzzle(); const aimed = new Set();
+      for (let k = 1; k <= S.rep; k++) later(k * .16, () => { player.act(clipOf(P, S.kind, player.family()), .16); if (S.barrage) barrageMuzzle(); run({ ...S, rep: 0, mult: S.mult * S.repX, from: { x: pp.x, z: pp.z } });
+        // Freezing Salvo (its description): each time it Repeats, it Repeats again at a different Ice Fragment in its area
+        // if one is, detonating it at once. note: its area read as the one its arrows land in (its secondary area)
+        const F = S.name === 'Freezing Salvo' && frags.find(f => !aimed.has(f) && dist(f.p, S.at) <= fsvSpread(S));
+        if (F) { aimed.add(F); run({ ...S, rep: 0, mult: S.mult * S.repX, from: { x: pp.x, z: pp.z }, at: { x: F.p.x, z: F.p.z }, frag: F }); } }); }
     // an Orb of Storms nearby answers your spells with a bolt of its own ("when you cast a Spell near the Orb")
     if (!auto && S.P.spell) for (const ob of objs) if (ob.zap && !ob.dead && ob.name !== S.name && dist(ob.pos, pp) <= ob.r) ob.zap(true);
     return true;
