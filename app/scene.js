@@ -3433,12 +3433,47 @@ export function initScene(el, api) {
   // Frost Darts: a dart that hits a chilled or frozen enemy drops chunks of ice that hit where they land (its mortar part);
   // with a Cold Infusion consumed each dart lodges in the enemy and explodes (its explosion part), creating its mortars
   // note: how long a dart stays lodged and where the chunks land the data does not say: half a second, around the enemy
+  // Its darts' look (spells/cold_frostdarts): conjured at the hand (frostDart_Summon) in a flare for 0.08-0.3 s, a ring for
+  // 0.49 s and 16-32 shards of ice for 0.2-0.25 s; each dart a sliver of ice (frostDart_Projectile, its ice absorbing red: 2.5
+  // / 0.98 / 0.73) on two ribbons for 0.5 s and 2-9 strings for 0.22-0.63 s; each hit (frostDart_Impact_01) a blue-violet
+  // flash (the video's), a wave back for 0.09-0.19 s, 2-32 sparks for 0.35-1.25 s, 1-12 strings, 24-64 motes of snow for
+  // 0.5-3 s and 8 puffs of smoke for 1.25-2.25 s (0.84 / 0.9 / 1); its chunks of ice (shard_Mortar_01) land 1 s after they
+  // leave (its contact) on a trail. note: the sizes the scene's
+  const FDT = { ice: 0x4ab8ff, core: 0xd6f0ff, flare: 0xbfe6ff, flash: 0x8a8cff, spark: 0xc8e4ff, snow: 0xdfecff, smoke: 0xd7e6ff, chunk: 0x9fd4ff };
+  function fdSummon(h) {
+    fx.glow(h, .7, FDT.flare, .3, 2.6); fx.ball(h, .35, FDT.ice, .49, 1.2);
+    fx.emit(24, { p: h, r: .1, v: 2, life: rnd(.2, .25), size: .04, c: FDT.chunk, c2: 'white', k: 2, drag: 2 });
+  }
+  function fdFly(m, xp) {
+    fx.strip(xp, m.position, .05, FDT.core, .5, { a: .9, k: 2.4, y: m.position.y });
+    if (Math.random() < .4) fx.emit(1, { p: m.position, r: .03, v: .3, life: rnd(.22, .63), size: .03, c: 'white', c2: FDT.ice, k: 2.4, drag: 2 });
+  }
+  function fdHit(p) {
+    const q = { x: p.x, y: 1.1, z: p.z };
+    fx.flash(q, FDT.flash, 12, .15, 4); fx.glow(q, .9, FDT.flash, .19, 2.6); fx.ball(q, .5, FDT.core, .19, 1.6);
+    fx.emit(20, { p: q, r: .1, v: 4, up: .5, life: rnd(.35, 1.25), size: .035, c: FDT.spark, c2: 'white', k: 2.6, drag: 2 });
+    fx.emit(40, { p: q, r: .2, v: 1.2, up: .3, life: rnd(.5, 3), size: .035, c: FDT.snow, c2: 'white', k: 2, g: .3, drag: 1.2 });
+    fx.emit(8, { p: q, r: .2, v: .5, up: .2, life: rnd(1.25, 2.25), size: .4, grow: 1.8, c: FDT.smoke, smoke: true, a: .3, drag: 1.2 });
+  }
+  // a chunk landing, and a lodged dart's explosion (no effect of their own in its files: its impact's, over their area)
+  function fdBurst(p, R, big) {
+    const q = { x: p.x, y: big ? .9 : .2, z: p.z };
+    fx.glow(q, R * .8, FDT.flash, .19, big ? 2.2 : 1.6); fx.ring(p, .1, R, FDT.core, .3, { a: .6, k: 1.6 });
+    fx.emit(big ? 40 : 12, { p: q, r: .1, v: R * 4, up: 1, life: rnd(.35, 1.25), size: .035, c: FDT.spark, c2: 'white', k: 2.4, drag: 2 });
+    fx.emit(big ? 30 : 10, { p: q, r: R * .3, v: R, up: .5, life: rnd(.5, 3), size: .035, c: FDT.snow, c2: 'white', k: 2, g: .3, drag: 1.2 });
+    fx.emit(big ? 8 : 3, { p: q, r: R * .3, v: R * .4, up: .2, life: rnd(1.25, 2.25), size: R * .4, grow: 1.6, c: FDT.smoke, smoke: true, a: .25, drag: 1.2 });
+    fx.disc(p, R, FDT.chunk, 1.5, { a: .3, tex: 'cracks', hold: .5, y: .034 });
+  }
   function darts(S, d) {
     const M = partOf(S, 'FrostDartsIceMortarPlayer'); if (!M) return;
-    const mortar = () => { const q = around(d.pos, 1.2); lob(fx.orb('ice', .1), V(d.pos.x, 1.4, d.pos.z), V(q.x, .1, q.z), .4, 1.5, () => boom(q, M.A, M, { soft: true })); };
-    if (has(d, 'chill') || has(d, 'freeze')) mortar();
+    // its chunks of ice: each off in a random direction between its least and most distance, landing after 1 s
+    const ms = M.dmg.stats, mortar = () => { const a = rnd(TAU), r = rnd(ms.skill_mortar_minimum_projectile_distance, ms.skill_mortar_maximum_projectile_distance) / 10, q = { x: d.pos.x + Math.sin(a) * r, z: d.pos.z + Math.cos(a) * r };
+      const g = new THREE.Mesh(FOP.gem, new THREE.MeshStandardMaterial({ color: FDT.chunk, emissive: 0x2a6fb0, emissiveIntensity: 1.2, flatShading: true })); g.scale.set(.1, .16, .1);
+      lob(g, V(d.pos.x, 1.4, d.pos.z), V(q.x, .1, q.z), 1, 1.5, () => { fdBurst(q, M.A); area(q, M.A, M); }, { spin: true, trail: FDT.chunk }); };
+    // "Each dart creates 2 ice chunks" when it hits a Chilled or Frozen enemy
+    if (has(d, 'chill') || has(d, 'freeze')) for (let k = ms.base_number_of_projectiles || 1; k > 0; k--) mortar();
     const X = S.infs?.includes('cold') && partOf(S, 'FrostDartsExplodePlayer');
-    if (X) later(.5, () => { if (d.dead) return; boom(d.pos, X.A, X); for (let k = X.dmg.stats.frost_darts_explode_creates_X_mortars || 0; k > 0; k--) mortar(); });
+    if (X) later(.5, () => { if (d.dead) return; const p = { x: d.pos.x, z: d.pos.z }; fdBurst(p, X.A, true); area(p, X.A, X); for (let k = X.dmg.stats.frost_darts_explode_creates_X_mortars || 0; k > 0; k--) mortar(); });
   }
   // Snipe released with Perfect Timing: its arrow explodes where it lands (its part); a direct hit on a Frozen enemy
   // Consumes the Freeze for its enhanced explosion instead (its other part, more from a Unique)
@@ -3606,7 +3641,7 @@ export function initScene(el, api) {
     if (big && Math.random() < dt * 30) fx.emit(1, { p, r: .1, v: .4, life: rnd(.2, .3), size: .3, grow: 1.5, c: FIREB.flame, c2: FIREB.flash, k: 2.2, drag: 2 });
     if (inf && Math.random() < dt * 24) { const a = rnd(TAU); fx.emit(1, { p: { x: p.x + Math.cos(a) * .3, y: p.y + Math.sin(a) * .3, z: p.z }, r: .04, v: .2, life: 1, size: .12, c: FIREB.ribbon, c2: FIREB.flame, k: 2.4, drag: 1 }); }
   }
-  function fireboltBlast(c, R, small) {
+  function fireballBlast(c, R, small) {
     const q = { x: c.x, y: .7, z: c.z };
     fx.flash(q, FIREB.flash, small ? 8 : 20 + R * 15, .12, small ? 3 : 6 + R * 2); fx.ball(q, R * .5, FIREB.flame, .2, 2.4);
     fx.ring(c, .2, R, FIREB.flame, .35, { a: .8, k: 2.2 }); fx.ring(c, .2, R * 1.1, FIREB.flash, 1.2, { a: .25 });
@@ -3790,7 +3825,7 @@ export function initScene(el, api) {
     const g = new THREE.Group(), m = new THREE.Mesh(new THREE.OctahedronGeometry(1, 0), new THREE.MeshStandardMaterial({ color: FBM.frost, emissive: 0x6f9fe0, emissiveIntensity: 1.6, roughness: .15, metalness: .2, flatShading: true, transparent: true, opacity: .9 }));
     m.scale.set(.22, .4, .22); m.position.y = .4; m.userData.own = true; g.add(m);
     const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: fx.T.glow, color: 0xffffff, blending: THREE.AdditiveBlending, depthWrite: false, transparent: true })); s.position.y = .4; s.scale.setScalar(.8); g.add(s);
-    g.userData.glow = s; g.userData.core = m; return g;
+    g.userData.glow = s; return g;
   }
   function frbPulse(c, R) {
     fx.ring(c, .2, R, FBM.wave, .85, { tex: 'soft', a: .12, k: 1 }); fx.ring(c, .2, R, FBM.wave, .85, { a: .4, k: 1.4 });
@@ -4012,6 +4047,7 @@ export function initScene(el, api) {
     if (every) { ballOrb(m); if (fi && !S.src) ballCharge(); }
     const BW = S.name === 'Bow Shot'; if (BW) { m.children[0].material.color.copy(fx.color(BOW.shaft, 1)); m.children[1].material.color.copy(fx.color(BOW.head, 1.2)); m.children[1].scale.setScalar(.3); }
     const CB = S.name === 'Chaos Bolt'; if (CB) tint(m, CBOLT.trail);
+    const FD = S.name === 'Frost Darts'; let fdp = null; if (FD) { tint(m, FDT.ice); m.scale.set(.5, .5, 1.6); fdp = m.position.clone(); }
     const FB = S.name === 'Fireball' && !o.fb, FBI = FB && S.infs?.includes('fire'), FS = o.fb || S.name === 'Firebolt'; if (FB) m.scale.setScalar(2);
     const ED = S.name === 'Essence Drain'; if (ED) tint(m, EDR.body);
     const DA = S.name === 'Detonating Arrow' && DARR[S.detonate ? 'charged' : S.fireGain ? 'mid' : 'base']; if (DA) m.children[1].material.color.copy(fx.color(DA.head, 2));
@@ -4054,11 +4090,11 @@ export function initScene(el, api) {
       else if (P.explodes || S.aoe) {
         // Phantasmal Arrow: the arrow hits and sticks, and explodes after its duration (its explosion part)
         const PX = partOf(cur, 'PhantasmalArrowExplosionPlayer');
-        if (PX) { if (hitD) hit(hitD, cur, how()); later(durOf(cur), () => boom(p, PX.A, PX)); } else if (ES) { xsBlast(p, S.A); area(p, S.A, cur); } else if (FB || FS) { fbBlast(p, S.A, FS); area(p, S.A, cur); } else boom(p, S.A, cur);
+        if (PX) { if (hitD) hit(hitD, cur, how()); later(durOf(cur), () => boom(p, PX.A, PX)); } else if (ES) { xsBlast(p, S.A); area(p, S.A, cur); } else if (FB || FS) { fireballBlast(p, S.A, FS); area(p, S.A, cur); } else boom(p, S.A, cur);
         const X = cur.infs?.includes('fire') && infPart(cur, 'fire'), n = X && sh(X).projectiles;   // Fireball: a ring of smaller firebolts
         if (n) for (let k = 0; k < n; k++) shoot({ ...X, aoe: false, P: { ...X.P, explodes: false }, infs: [] }, p, Math.sin(k * TAU / n), Math.cos(k * TAU / n), { range: Math.max(1, (X.G.range || SIM.projRange) + (X.dmg.stats.projectile_maximum_range_override || 0) / 10), fb: FB });
       }
-      else if (hitD) { hit(hitD, cur, how()); touch(p, .5, cur); if (ED) edHit(m.position); else if (FS) fireboltBlast(m.position, .7, true); else if (!CB && !CO) fx.flash(m.position, cur.el, 8, .15, 4); darts(cur, hitD); spearBurst(cur, hitD); }
+      else if (hitD) { hit(hitD, cur, how()); touch(p, .5, cur); if (ED) edHit(m.position); else if (FS) fireballBlast(m.position, .7, true); else if (FD) fdHit(m.position); else if (!CB && !CO) fx.flash(m.position, cur.el, 8, .15, 4); darts(cur, hitD); spearBurst(cur, hitD); }
       else fx.emit(6, { p: m.position, v: 1.5, life: .3, size: .14, c: cur.el });
     };
     const q = { pos: m.position, r: cr, dead: false, proj: true, name: S.name,
@@ -4107,7 +4143,7 @@ export function initScene(el, api) {
         for (const s of surged) { const L = s.name !== 'Gemini Surge' && ESURGE[s.el]; if (L) { fx.emit(1, { p: m.position, r: .06, v: .2, life: rnd(.35, 1.2), size: .05, c: L.string, k: 2.4 }); fx.emit(1, { p: m.position, r: .02, v: .05, life: rnd(.4, .55), size: .1, c: L.ribbon, k: 2.2 }); } }   // Elemental and Chaotic Surge's
         const TB = CO || (CB && CBOLT) || (ED && EDR); if (ED && Math.random() < dt * 20) fx.emit(1, { p: m.position, r: .1, v: .2, life: .5, size: .35, grow: 1.6, c: EDR.dark, smoke: true, a: .5, drag: 1 });   // its darkness round the bolt
         if (TB) { fx.trail(m.position, TB.trail, slow); fx.emit(1, { p: m.position, r: .05, v: .3, life: CO ? .62 : .45, size: .05, c: TB.ember, k: 2.4 }); }
-        else if (XS) { fx.strip(xp, m.position, .07, XBOLT.trail, .6, { a: .7, k: 2, y: m.position.y }); xp = m.position.clone(); } else if (AP) fx.emit(3, { p: m.position, r: .02, v: .05, life: .22, size: .08, c: APR.trail, c2: APR.ring, k: 2.4 }); else if (FRB) frgFly(m); else if (ES) { fx.emit(3, { p: m.position, r: .03, v: .1, life: .3, size: .14, c: XSHOT.trail, c2: XSHOT.head, k: 2.4, drag: 1 }); fx.emit(1, { p: m.position, r: .05, v: .3, life: rnd(1.5, 4), size: .035, c: XSHOT.ember, c2: 'white', k: 2.4, g: 1, drag: 1.5 }); } else if (BW) fx.emit(2, { p: m.position, r: .01, v: .05, life: .2, size: .06, c: BOW.trail, k: 1 }); else if (every) ballTrail(m, fi); else if (EW) eowFly(m, dt); else if (FTP) { if (dist(xp, m.position) > .4) { const b = V(m.position.x + rnd(-.25, .25), 0, m.position.z + rnd(-.25, .25)); fx.strip(xp, b, .18, FTH.hot, 8, { a: .6, k: 1.8, y: .03 }); xp = b; } if (Math.random() < dt * 25) fx.bolt(m.position.clone(), V(m.position.x + rnd(-.5, .5), rnd(.2, 1.4), m.position.z + rnd(-.5, .5)), FTH.trail, .1, .02, .25); } else if (EI) { fx.strip(xp, m.position, .05, EOW.core, .2, { a: .9, k: 2.4, y: m.position.y }); xp = m.position.clone(); if (Math.random() < dt * 20) fx.emit(1, { p: m.position, r: .03, v: .2, life: rnd(1.2, 1.8), size: .03, c: EOW.spark, c2: 'white', k: 2.2, drag: 1.5 }); } else if (FB || FS) fbFly(m, dt, FB, FBI); else fx.trail(m.position, cur.el, slow);
+        else if (XS) { fx.strip(xp, m.position, .07, XBOLT.trail, .6, { a: .7, k: 2, y: m.position.y }); xp = m.position.clone(); } else if (AP) fx.emit(3, { p: m.position, r: .02, v: .05, life: .22, size: .08, c: APR.trail, c2: APR.ring, k: 2.4 }); else if (FRB) frgFly(m); else if (FD) { fdFly(m, fdp); fdp = m.position.clone(); } else if (ES) { fx.emit(3, { p: m.position, r: .03, v: .1, life: .3, size: .14, c: XSHOT.trail, c2: XSHOT.head, k: 2.4, drag: 1 }); fx.emit(1, { p: m.position, r: .05, v: .3, life: rnd(1.5, 4), size: .035, c: XSHOT.ember, c2: 'white', k: 2.4, g: 1, drag: 1.5 }); } else if (BW) fx.emit(2, { p: m.position, r: .01, v: .05, life: .2, size: .06, c: BOW.trail, k: 1 }); else if (every) ballTrail(m, fi); else if (EW) eowFly(m, dt); else if (FTP) { if (dist(xp, m.position) > .4) { const b = V(m.position.x + rnd(-.25, .25), 0, m.position.z + rnd(-.25, .25)); fx.strip(xp, b, .18, FTH.hot, 8, { a: .6, k: 1.8, y: .03 }); xp = b; } if (Math.random() < dt * 25) fx.bolt(m.position.clone(), V(m.position.x + rnd(-.5, .5), rnd(.2, 1.4), m.position.z + rnd(-.5, .5)), FTH.trail, .1, .02, .25); } else if (EI) { fx.strip(xp, m.position, .05, EOW.core, .2, { a: .9, k: 2.4, y: m.position.y }); xp = m.position.clone(); if (Math.random() < dt * 20) fx.emit(1, { p: m.position, r: .03, v: .2, life: rnd(1.2, 1.8), size: .03, c: EOW.spark, c2: 'white', k: 2.2, drag: 1.5 }); } else if (FB || FS) fbFly(m, dt, FB, FBI); else fx.trail(m.position, cur.el, slow);
         if (S.expr && Math.random() < dt * 40) { const p = m.position; fx.emit(1, { p, r: .1, v: .2, life: 2, size: .12, c: EXPR.ice, c2: 'white', k: 2, drag: 1 }); fx.emit(1, { p, r: .2, v: .3, up: .2, life: 3, size: .03, c: 'white', g: 1, drag: 1 }); fx.emit(1, { p: { x: p.x, y: .1, z: p.z }, r: .2, v: .5, up: .3, life: .7, size: .4, grow: 1.6, c: EXPR.kick, smoke: true, a: .3, drag: 1.5 }); }   // Elemental Expression's Icy Wave
         if (DA?.ember) fx.emit(DA.lick ? 3 : 1, { p: m.position, r: .06, v: .3, life: DA.lick ? .5 : 1.2, size: DA.lick ? .14 : .04, c: DA.ember, c2: 'white', k: 2.4, drag: 1 });
         if (slow) {
@@ -4637,6 +4673,10 @@ export function initScene(el, api) {
       // as a % either way, evenly
       const ps = S.dmg?.stats || {}, SD = ps.projectiles_normal_distribution_spread_standard_deviation;
       const gauss = () => Math.sqrt(-2 * Math.log(1 - Math.random())) * Math.cos(TAU * Math.random());
+      // Frost Darts (its video): its darts conjured side by side at the hand, each flying at the target. note: how far apart
+      // they are conjured the scene's
+      if (S.name === 'Frost Darts' && !S.circle) { fdSummon(h); for (let i = 0; i < n; i++) { const o = (i - (n - 1) / 2) * .35, f = { x: S.from.x + Math.cos(a0) * o, z: S.from.z - Math.sin(a0) * o }, l = dist(f, S.at) || 1;
+        shoot(S, f, (S.at.x - f.x) / l, (S.at.z - f.z) / l); } return; }
       for (let i = 0; i < n; i++) {
         if (!SD) { const a = a0 + (i - (n - 1) / 2) * spread; shoot(S, S.from, Math.sin(a), Math.cos(a)); continue; }
         const a = a0 + gauss() * SD * Math.PI / 180, vs = 1 + rnd(-1, 1) * (ps['active_skill_projectile_speed_+%_variation_final'] || 0) / 100, vr = 1 + rnd(-1, 1) * (ps.projectile_distance_variance || 0) / 100;
@@ -4757,9 +4797,9 @@ export function initScene(el, api) {
       const st = S.dmg?.stats || {}, cmp = st.active_skill_all_elemental_exposure_compounding_magnitude, eff = S.dmg?.ail?.expo.effect ?? 1;
       limit(o => o.orbOf === S.name, st.base_maximum_number_of_frost_bombs || st.orb_of_storms_base_maximum_number_of_orbs || st.solar_orb_base_maximum_number_of_orbs || 1, S);   // Frost Bomb, Orb of Storms, Solar Orb: their most
       const FB = S.name === 'Frost Bomb', m = FB ? frbModel() : fx.orb(S.el, .3), range = fx.decal(c, R, 'outline', S.el, { a: .35, rot: 0 }); m.position.set(c.x, FB ? 0 : 1.3, c.z);
-      const ice = FB && fx.decal(c, R, 'cracks', FBM.frost, { a: .3 });
+      const ice = FB ? fx.decal(c, R, 'cracks', FBM.frost, { a: .3 }) : null;
       if (FB) { frbCast(c); frbPulse(c, R); } else fx.ring(c, .2, 1.4, S.el, .4);
-      let tk = S.name === 'Frost Bomb' ? 1 / 3 : .4, tk0 = tk;
+      let tk = FB ? 1 / 3 : .4, tk0 = tk;
       const e = thing(m, dur, { r: R, orbOf: S.name, name: S.name, bolts: 0,
         tick(dt, e) {
           if (FB) { frbIdle(c, dt); m.userData.glow.scale.setScalar(.8 * (1 + .9 * Math.max(0, 1 - (tk0 - tk) / .25))); }
@@ -4772,7 +4812,7 @@ export function initScene(el, api) {
           else { tk = (st.solar_orb_base_pulse_frequency_ms || 1000) / 1000; fx.ring(c, .3, R, S.el, .5); area(c, R, { ...S, self: e, src: 'orb' }, { mult: st.solar_orb_base_pulse_frequency_ms ? 1 : .5 }); }   // Solar Orb: its whole hit every its pulse interval
         },
         end: e => { if (FB) { frbBlast(c, R); area(c, R, { ...S, self: e }); } else if (P.detonates) boom(c, R, { ...S, self: e }); },
-        off: () => { range.remove(); ice?.remove?.(); if (P.leaves) infRemnant(P.leaves, c); } });   // Frost Bomb's, Orb of Storms' Infusion
+        off: () => { range.remove(); ice?.remove(); if (P.leaves) infRemnant(P.leaves, c); } });   // Frost Bomb's, Orb of Storms' Infusion
       if (P.chains) e.zap = extra => {
         const d = near(c, R); if (!d) return;
         if (extra) say(t('{0} fires an extra bolt', S.label), S.el);
