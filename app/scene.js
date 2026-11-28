@@ -4477,17 +4477,16 @@ export function initScene(el, api) {
   }
   function crystal(S, p, dur, B = S, life = crystalLife(S)) {   // B: the skill its burst is (Grim Pillars' explosion part)
     const full = life, FW = S.name === 'Frost Wall', VOLT = FW && S.infs?.includes('lightning');
-    if (FW) { const m = fwSegment(S, p); m.scale.set(1, .01, 1);
-      return crystalThing(S, p, dur, B, life, full, m, (dt, e) => { m.scale.y = ease(Math.min(1, e.s * 2));
-        if (VOLT && Math.random() < dt * 20) fx.bolt(V(p.x + rnd(-.3, .3), rnd(.2, 1.3), p.z + rnd(-.3, .3)), V(p.x + rnd(-.3, .3), rnd(.2, 1.3), p.z + rnd(-.3, .3)), FWL.light, rnd(.09, .45), .025, .3); }); }
-    const m = new THREE.Mesh(ICE, new THREE.MeshStandardMaterial({ color: 0xbfe8ff, emissive: 0x2a6f9f, roughness: .1, transparent: true, opacity: .85, flatShading: true }));
-    m.position.set(p.x, .75, p.z); m.rotation.set(rnd(-.15, .15), rnd(TAU), rnd(-.15, .15)); m.scale.setScalar(.01); m.castShadow = true;
-    fx.emit(8, { p: { x: p.x, y: .2, z: p.z }, r: .3, v: 1, up: 2, life: .5, size: .16, c: 'ice' });
-    const h = rnd(.8, 1.2);
-    return crystalThing(S, p, dur, B, life, full, m, (dt, e) => { const s = ease(Math.min(1, e.s * 5)); m.scale.set(s, s * h, s); });
-  }
-  function crystalThing(S, p, dur, B, life, full, m, tick) {
-    const FW = S.name === 'Frost Wall';
+    let m, tick;
+    if (FW) { m = fwSegment(S, p); m.scale.set(1, .01, 1);
+      tick = (dt, e) => { m.scale.y = ease(Math.min(1, e.s * 2));
+        if (VOLT && Math.random() < dt * 20) fx.bolt(V(p.x + rnd(-.3, .3), rnd(.2, 1.3), p.z + rnd(-.3, .3)), V(p.x + rnd(-.3, .3), rnd(.2, 1.3), p.z + rnd(-.3, .3)), FWL.light, rnd(.09, .45), .025, .3); };
+    } else {
+      m = new THREE.Mesh(ICE, new THREE.MeshStandardMaterial({ color: 0xbfe8ff, emissive: 0x2a6f9f, roughness: .1, transparent: true, opacity: .85, flatShading: true }));
+      m.position.set(p.x, .75, p.z); m.rotation.set(rnd(-.15, .15), rnd(TAU), rnd(-.15, .15)); m.scale.setScalar(.01); m.castShadow = true;
+      fx.emit(8, { p: { x: p.x, y: .2, z: p.z }, r: .3, v: 1, up: 2, life: .5, size: .16, c: 'ice' });
+      const h = rnd(.8, 1.2); tick = (dt, e) => { const s = ease(Math.min(1, e.s * 5)); m.scale.set(s, s * h, s); };
+    }
     const e = thing(m, dur, { r: .4, name: S.name, ice: true, tick,
       touch(by) {   // hit by anything: it bursts, and the burst reaches the next crystals
         // a skill that Consumes Freeze shatters it at once: its more damage and area if Shattered (keywords.json IceCrystals)
