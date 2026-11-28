@@ -4297,8 +4297,6 @@ export function initScene(el, api) {
   }
 
   // ---------- how each kind of skill plays out. S carries the aim: S.from, S.at, S.dx, S.dz.
-  // a storm's area and its strikes' radius: the larger and the smaller of its two radii (Firestorm's area is its
-  // secondary, Thunderstorm's its main); with one, the scene's area around strikes of that radius
   // Firestorm's look (fire_firestorm; its tutorial video): its bolts streak down slanting on a fiery trail (firebolt_fg
   // 0.146 / 0.109 / 0.016) shedding embers (fireEmbers 1.15 / 0.58 / 0.25), each landing (firebolt_aoe) in 2-3 flashes for
   // 0.16-0.29 s (aoeFlash 22.5 / 4.75 / 0.8), a ring for 0.2 s (aoeRingBG 25 / 4 / 0.25), a heat sphere for 0.3 s (20 / 5
@@ -4343,6 +4341,8 @@ export function initScene(el, api) {
       fx.emit(20, { p: h, r: R * .3, v: R * 1.6, up: 2, life: rnd(.5, 2), size: .045, c: FSTORM.spark, c2: 'white', k: 2.4, g: 2, drag: 1.2 });
     }
   }
+  // a storm's area and its strikes' radius: the larger and the smaller of its two radii (Firestorm's area is its
+  // secondary, Thunderstorm's its main); with one, the scene's area around strikes of that radius
   const stormGeo = S => { const r2 = S.G?.radius2; return r2 ? { Z: Math.max(S.A, r2), R: Math.min(S.A, r2) } : { Z: Math.max(S.A * 2.4, SIM.stormArea), R: S.A }; };
   const K = {
     projectile(S) {
