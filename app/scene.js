@@ -1399,6 +1399,14 @@ export function initScene(el, api) {
   const energyOf = (T, js) => { T.energy = T.E[js[0]] || 0; T.need = T.N[js[0]] || 0; };
   function metaFire(T, js, at = near(pp, 30)?.pos || { x: pp.x, z: pp.z }) {   // a meta gem triggers these spells
     say(t('{0} triggers {1}', T.label, [...new Set(js)].map(j => base(j).label).join(', ')), T.el);
+    // Feral Invocation: each attack by a visage of you (Clone: the attack's own, no flash of the gem's) at its distance from
+    // the target, one after another by its spawn delay. Its look (BuffVisuals feral_invocation_clone_buff: ancestral_call_feral.epk):
+    // a see-through spectre (ancestorStrike_Spectre_Skin 0.45 / 0.835 / 1) trailing 3-4 wisps for 0.85-2.75 s
+    if (T.manaPer) return js.forEach((j, q) => later(q * T.clone, () => {
+      const a = rnd(TAU), p = { x: at.x + Math.sin(a) * T.cloneAt, z: at.z + Math.cos(a) * T.cloneAt }, F = base(j);
+      visage(p, at, { name: T.label, c: SPECTRE, body: 0xcfefff, glow: .7, a: .55, back: { x: 0, z: 0 }, look: api.look?.(), spawn: p => fx.emit(3 + rnd(2) | 0, { p: { x: p.x, y: 1, z: p.z }, r: .4, h: 1.2, v: .3, up: .6, life: rnd(.85, 2.75), size: .14, c: SPECTRE, c2: 'white', k: 1.6, drag: 1 }) },
+        () => use(j, { at: { x: at.x, z: at.z }, src: 'meta', rand: T.rand, here: true }), F.P, F);
+    }));
     if (CAST_ON[T.name]) metaTrig(T.name); else fx.glow({ x: pp.x, y: 2.2, z: pp.z }, 1.4, T.el, .4);
     js.forEach((j, q) => later(.12 + q * .25, () => use(j, { at: { x: at.x, z: at.z }, src: 'meta', rand: T.rand })));
   }
@@ -2857,7 +2865,13 @@ export function initScene(el, api) {
     // ponytail: the Mirage attacks from where it stands by moving you there for the use (aim reads your position), as Hollow Form's images
     thing(f.group, (X.levels[M.g.level] || X.levels[1]).base_skill_effect_duration / 1000, { name, tick(dt) {
       if ((wait -= dt) > 0) return; const j = js[k++ % js.length], d = near(p, SIM.projRange); wait = 1 / base(j).dmg.speed; if (!d) return;
-      const o = { x: pp.x, z: pp.z }; pp.x = p.x; pp.z = p.z; use(j, { at: { x: d.pos.x, z: d.pos.z }, src: 'meta', more }); pp.x = o.x; pp.z = o.z; } });
+      asImage(p, () => use(j, { at: { x: d.pos.x, z: d.pos.z }, src: 'meta', more })); } });
+  }
+  // a use by an image of you standing at p (aim reads your position): a leap or dash it starts lands at once where it
+  // goes, never carrying you there
+  function asImage(p, f) {
+    const o = { x: pp.x, z: pp.z }, m0 = move; pp.x = p.x; pp.z = p.z; f(); pp.x = o.x; pp.z = o.z;
+    if (move !== m0) { const m = move; move = m0; m.land?.(m.to); }
   }
   // Abyssal Apparition (the Lich's): a damaging spell you cast consumes a Power Charge and an Apparition casts that spell
   // too, with its less damage (skills.json). Not channelled, cooldown, triggered or item-granted spells, nor those that
@@ -2894,7 +2908,7 @@ export function initScene(el, api) {
         if (Math.random() < a * .25) fx.emit(1, { p: { x: p.x, y: rnd(.2, 1.7), z: p.z }, r: .45, v: .4, up: .8, life: .35, size: .1, c: o.c, k: 1.4, drag: 1 });
         if (wait > 0 && (wait -= dt) <= 0) {
           G.act(clipOf(P, S.kind, G.family()), .5);
-          const q = { x: pp.x, z: pp.z }; pp.x = p.x; pp.z = p.z; cast(); pp.x = q.x; pp.z = q.z;
+          asImage(p, cast);
         }
         if (e.s > .9 && Math.random() < .5) fx.emit(2, { p: { x: p.x, y: rnd(.3, 1.6), z: p.z }, r: .35, dir: V(o.back?.x || 0, .6, o.back?.z || 0), v: 1.5, life: .3, size: .2, c: o.c, k: 1.6, drag: 1.5 });   // the fade's ribbons
       },
@@ -4539,7 +4553,7 @@ export function initScene(el, api) {
         for (const [ev, v] of [['dodge', st.cast_on_dodge_roll_gain_X_centienergy_per_unit_travelled_while_dodge_rolling], ['cast', st.spellslinger_invocation_gain_X_centienergy_per_10ms_base_cast_time * 10], ['charm', st.cast_on_using_charm_gain_X_centienergy_per_charm_charge_used_on_using_charm],
           ['eshit', 100 / st.barrier_invocation_gain_1_energy_per_X_energy_shield_damage_taken_when_hit], ['miniondeath', 1e4 / st['cast_on_minion_death_gain_1_energy_per_X_minion_relative_defensiveness_%']]]) if (v) per[ev] = v;
         if (st['support_randomise_higher_damage_+%_final'] != null) T.rand = st;
-        if (Object.keys(per).length || st.feral_invocation_gain_1_energy_per_X_mana_spent) Object.assign(T, { per, perMs: st.generic_ongoing_trigger_1_maximum_energy_per_Xms_total_cast_time || 10, more: (1 + ((S.dmg?.stats?.['energy_generated_+%'] || 0) + (su['energy_generated_+%'] || 0)) / 100) * (1 + (st['ascendancy_energy_generated_+%_final'] || 0) / 100) * (sheet().energyX2 ? 2 : 1),   /* Invoker: more */ cap: (st.generic_ongoing_trigger_maximum_energy || 0) * (1 + ((sheet().invokeMax || 0) + (su['skill_maximum_energy_+%'] || 0)) / 100), manaPer: st.feral_invocation_gain_1_energy_per_X_mana_spent });
+        if (Object.keys(per).length || st.feral_invocation_gain_1_energy_per_X_mana_spent) Object.assign(T, { per, perMs: st.generic_ongoing_trigger_1_maximum_energy_per_Xms_total_cast_time || 10, more: (1 + ((S.dmg?.stats?.['energy_generated_+%'] || 0) + (su['energy_generated_+%'] || 0)) / 100) * (1 + (st['ascendancy_energy_generated_+%_final'] || 0) / 100) * (sheet().energyX2 ? 2 : 1),   /* Invoker: more */ cap: (st.generic_ongoing_trigger_maximum_energy || 0) * (1 + ((sheet().invokeMax || 0) + (su['skill_maximum_energy_+%'] || 0)) / 100), manaPer: st.feral_invocation_gain_1_energy_per_X_mana_spent, clone: st.feral_invocation_clone_spawn_delay_ms / 1000, cloneAt: st.feral_invocation_distance_from_target / 10 });
         if (per.hit && st.cast_lightning_spell_on_hit_gain_X_centienergy_per_monster_power_on_hit) { per.melee_hit = per.hit; delete per.hit; }   // Thundergod's Wrath: on Melee Hit (its text)
         if (T.per) gainEnergy(T, 0);   // its maximum from the start (the buff shows its Energy as a % of it)
       }
@@ -5462,8 +5476,8 @@ export function initScene(el, api) {
       payMana(mc);
       const p = around(S.at, 1.5), f = makeMinion(fx, 'arcane'); f.group.position.set(p.x, 0, p.z); thing(f.group, .7, { name: S.name });
       // ponytail: the image attacks from where it stands by moving you there for the use (aim reads your position)
-      later(.1 * k, () => { const d = nearest(p, 1, () => true)[0], o = { x: pp.x, z: pp.z }; pp.x = p.x; pp.z = p.z;
-        use(j, { at: d ? { x: d.pos.x, z: d.pos.z } : S.at, src: 'meta', more: 1 + st['mantra_of_illusions_triggered_skill_damage_+%_final'] / 100 }); pp.x = o.x; pp.z = o.z; });
+      later(.1 * k, () => { const d = nearest(p, 1, () => true)[0];
+        asImage(p, () => use(j, { at: d ? { x: d.pos.x, z: d.pos.z } : S.at, src: 'meta', more: 1 + st['mantra_of_illusions_triggered_skill_damage_+%_final'] / 100 })); });
     }
   };
   K.pillars = S => {
