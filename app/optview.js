@@ -416,13 +416,13 @@ export function initOpt(el, ctx) {
     // why the searches cannot run: no objective (none the skill has), or one of several at 0
     const zero = zeroOf(gs, b, sum, g), why = !gs.length ? t(whyNot('dps', b, sum, g) || 'Pick at least one objective') : zero ? zeroText(zero) : null;
     const keys = new Set(gs.map(x => x.key));
-    // the same order whatever the skill: the skill, the objectives (its skills on the left, the character's on the right),
+    // the same order whatever the skill: the skill, the objectives (its skills side by side, the character's under them),
     // then the numbers now and the notes
     const box = G => `<div class="optgoalg"><h4>${esc(G.name)}</h4>${G.items.map(x => `<label class="chk"${x.tip ? ` title="${esc(x.tip)}"` : ''}><input type="checkbox" data-goal="${esc(x.id)}"${on.has(x.id) ? ' checked' : ''}> ${esc(x.label)}</label>`).join('')}</div>`;
     el.innerHTML = `<div class="opt"><section class="opthead">
       <div class="optrow"><label>${t('Skill')} ${list.length ? `<select data-gem>${list.map((x, i) => { const M = usedBy(b, b.gems.indexOf(x)); return opt(i, M ? t('{0} (in {1})', tn(GEM[x.name]), tn(GEM[M.name]) || M.name) : tn(GEM[x.name]), x === (g?.of || g)); }).join('')}</select>` : `<span class="note">${t('Add a skill to the build first')}</span>`}</label></div>
       <details class="optgoals"${S.goalsOpen ? ' open' : ''}><summary><span>${t('Objectives')}:</span> <b>${gs.length ? gs.map(x => esc(x.text)).join(' + ') : t('Pick at least one objective')}</b></summary>
-        <div class="optgoall"><div class="optgoals-skill">${groups.slice(0, -1).map(box).join('')}</div>${box(groups[groups.length - 1])}</div></details>
+        <div class="optgoals-skill">${groups.slice(0, -1).map(box).join('')}</div><div class="optgoalc">${box(groups.at(-1))}</div></details>
       <div class="optnow">${why ? (list.length || gs.length ? `<span class="note">${esc(why)}</span>` : '') : `${t('Now')}: ${gs.map(x => `${gs.length > 1 ? esc(x.text) + ': ' : ''}<b>${show(x.key, b, withSub(g, x.sub), sum)}</b>`).join(' · ')}`}</div>
       ${Object.keys(NOTES).filter(k => keys.has(k)).map(k => `<p class="note">${t(NOTES[k])}</p>`).join('')}
       ${gs.length > 1 ? `<p class="note">${t('Several objectives: each counts as its change against the build it starts from, all weighted the same (the geometric mean of the changes), so +10% of one is worth as much as +10% of another.')}</p>` : ''}</section>
