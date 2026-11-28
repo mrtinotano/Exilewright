@@ -3647,6 +3647,21 @@ export function initScene(el, api) {
     fx.glow(q, 1, EOW.ribbon, .5, 1.8); fx.ring(p, .2, 2.2, EOW.wave, .4, { a: .8, y: 1.1 });
     fx.emit(128, { p: q, r: .2, v: 3, up: .5, life: rnd(1.5, 2.5), size: .05, c: EOW.snow, c2: EOW.snow2, k: 2, g: .6, drag: 1.5 });
   }
+  // Falling Thunder's look (monk_lightningstrike; its tutorial video). The staff charges (lightningWeaponForks: 0.133 /
+  // 0.164 / 0.615); its slam (lightningStrike_impact_01, _02 with Power Charges spent): a dividing flash for 0.4 s (0.6 /
+  // 0.732 / 1), an impact flash for 0.2 s (1 / 1.25 / 5), 8-12 lightning forks (12-24) for 0.125-0.425 s (0.009 / 0.012 /
+  // 0.186), 32-64 sparks (64-128) for 1.5-2.5 s and a glowing scorch for 4 s (1 / 0.583 / 0.288), the screen shaking. Its
+  // projectiles per Power Charge (LightningSlash: 1600, 16 m/s) trail lightning (0.028 / 0.036 / 0.112) and break the
+  // ground behind them for 8 s (groundBreaking, the scorch's colour). note: counts, sizes and the sparks' colour (a
+  // gradient) are the scene's; its area is drawn round where the game's is a cone, and its projectiles fan out over a radian (its tutorial video)
+  const FTH = { charge: 0x3744ff, divide: 0x99bbff, flash: 0x3340ff, fork: 0x0c11ff, spark: 0xc8d4ff, hot: 0xff944a, trail: 0x4052ff, speed: 16 };
+  function ftSlam(c, R, n) {
+    const q = { x: c.x, y: .6, z: c.z }, k = n ? 2 : 1; shake = Math.max(shake, .3);
+    fx.glow(q, R * .7, FTH.divide, .4, 2.4); fx.flash(q, FTH.flash, 20 + R * 8, .2, 5); fx.ball(q, R * .45, FTH.flash, .2, 2.4);
+    for (let i = 0, m = (8 + rnd(5) | 0) * k; i < m; i++) { const a = rnd(TAU), l = R * rnd(.4, 1); fx.bolt(V(c.x, .3, c.z), V(c.x + Math.sin(a) * l, rnd(.1, 1.4), c.z + Math.cos(a) * l), FTH.fork, rnd(.125, .425), .04, .3); }
+    fx.emit((32 + rnd(33) | 0) * k, { p: q, r: .3, v: R * 2, up: 1.5, life: rnd(1.5, 2.5), size: .04, c: FTH.spark, c2: 'white', k: 2.4, g: 2, drag: 1.5 });
+    fx.disc(c, R * .45, FTH.hot, 4, { tex: 'patch', a: .3, k: 1.4, hold: .7, y: .032, spin: 0 });
+  }
   function shoot(S, from, dx, dz, o = {}) {
     // Shockchain Arrow homes in on enemies with a lightning ailment: a fresh arrow flies at the nearest such one ahead within
     // its range. ponytail: aimed when fired, the game's turn rate is in none of the data; steer per frame if it ever is
@@ -3665,6 +3680,7 @@ export function initScene(el, api) {
     // enemy's first shard hit of the use deals its more damage (hit). note: the shards' speed and range are the scene's
     const EW = P.spiral && !o.shard && bst['eye_of_winter_first_hit_damage_+%_final'] != null, EN = EW ? sh(S).projectiles || bst.base_number_of_projectiles : 0, gap = EW && left / EN;
     let shot = 0, shardT = 0; if (EW) cur = { ...S, first: new Set() };
+    const FTP = o.ft; if (FTP) { tint(m, FTH.trail); m.children[1]?.material.color.copy(fx.color(FTH.divide, 2)); }
     const EI = EW || o.shard && S.first; if (EW) tint(m, EOW.ribbon); else if (EI) { tint(m, EOW.core); m.scale.setScalar(.35); }
     m.position.set(from.x, 1.1, from.z); m.rotation.y = a0; scene.add(m);
     if (every) { ballOrb(m); if (fi && !S.src) ballCharge(); }
@@ -3673,7 +3689,7 @@ export function initScene(el, api) {
     const ED = S.name === 'Essence Drain'; if (ED) tint(m, EDR.body);
     const DA = S.name === 'Detonating Arrow' && DARR[S.detonate ? 'charged' : S.fireGain ? 'mid' : 'base']; if (DA) m.children[1].material.color.copy(fx.color(DA.head, 2));
     const CO = S.name === 'Coiling Bolts' && (S.dmg?.parts ? COIL.physical : COIL.chaos); if (CO) tint(m, CO.trail);   // the skill's own bolt is the physical one, its part the chaos one
-    const XS = S.name === 'Crossbow Shot', AP = S.name === 'Armour Piercing Rounds', ES = S.name === 'Explosive Shot', ROUND = XS ? XBOLT : AP ? APR : ES && XSHOT; let xp = (XS || EI && !EW) && m.position.clone();   // a crossbow's bolt: its colours, muzzle and hit
+    const XS = S.name === 'Crossbow Shot', AP = S.name === 'Armour Piercing Rounds', ES = S.name === 'Explosive Shot', ROUND = XS ? XBOLT : AP ? APR : ES && XSHOT; let xp = (XS || EI && !EW || FTP) && m.position.clone();   // a crossbow's bolt: its colours, muzzle and hit
     if (ROUND) { tint(m, ROUND.trail); m.children[1].material.color.copy(fx.color(ROUND.head, 1.5)); m.children[1].scale.setScalar(.3); if (!o.forked && !o.split && !o.back) ROUND.shoot(dx, dz); }
     // Pierce, then Fork, then Chain (calc.js shape): a fractional pierce is a chance, rolled per projectile. The forks
     // part at an angle the data does not give (a look only); they keep the targets already hit and the less damage
@@ -3760,7 +3776,7 @@ export function initScene(el, api) {
         for (const s of surged) { const L = s.name !== 'Gemini Surge' && ESURGE[s.el]; if (L) { fx.emit(1, { p: m.position, r: .06, v: .2, life: rnd(.35, 1.2), size: .05, c: L.string, k: 2.4 }); fx.emit(1, { p: m.position, r: .02, v: .05, life: rnd(.4, .55), size: .1, c: L.ribbon, k: 2.2 }); } }   // Elemental and Chaotic Surge's
         const TB = CO || (CB && CBOLT) || (ED && EDR); if (ED && Math.random() < dt * 20) fx.emit(1, { p: m.position, r: .1, v: .2, life: .5, size: .35, grow: 1.6, c: EDR.dark, smoke: true, a: .5, drag: 1 });   // its darkness round the bolt
         if (TB) { fx.trail(m.position, TB.trail, slow); fx.emit(1, { p: m.position, r: .05, v: .3, life: CO ? .62 : .45, size: .05, c: TB.ember, k: 2.4 }); }
-        else if (XS) { fx.strip(xp, m.position, .07, XBOLT.trail, .6, { a: .7, k: 2, y: m.position.y }); xp = m.position.clone(); } else if (AP) fx.emit(3, { p: m.position, r: .02, v: .05, life: .22, size: .08, c: APR.trail, c2: APR.ring, k: 2.4 }); else if (ES) { fx.emit(3, { p: m.position, r: .03, v: .1, life: .3, size: .14, c: XSHOT.trail, c2: XSHOT.head, k: 2.4, drag: 1 }); fx.emit(1, { p: m.position, r: .05, v: .3, life: rnd(1.5, 4), size: .035, c: XSHOT.ember, c2: 'white', k: 2.4, g: 1, drag: 1.5 }); } else if (BW) fx.emit(2, { p: m.position, r: .01, v: .05, life: .2, size: .06, c: BOW.trail, k: 1 }); else if (every) ballTrail(m, fi); else if (EW) eowFly(m, dt); else if (EI) { fx.strip(xp, m.position, .05, EOW.core, .2, { a: .9, k: 2.4, y: m.position.y }); xp = m.position.clone(); if (Math.random() < dt * 20) fx.emit(1, { p: m.position, r: .03, v: .2, life: rnd(1.2, 1.8), size: .03, c: EOW.spark, c2: 'white', k: 2.2, drag: 1.5 }); } else fx.trail(m.position, cur.el, slow);
+        else if (XS) { fx.strip(xp, m.position, .07, XBOLT.trail, .6, { a: .7, k: 2, y: m.position.y }); xp = m.position.clone(); } else if (AP) fx.emit(3, { p: m.position, r: .02, v: .05, life: .22, size: .08, c: APR.trail, c2: APR.ring, k: 2.4 }); else if (ES) { fx.emit(3, { p: m.position, r: .03, v: .1, life: .3, size: .14, c: XSHOT.trail, c2: XSHOT.head, k: 2.4, drag: 1 }); fx.emit(1, { p: m.position, r: .05, v: .3, life: rnd(1.5, 4), size: .035, c: XSHOT.ember, c2: 'white', k: 2.4, g: 1, drag: 1.5 }); } else if (BW) fx.emit(2, { p: m.position, r: .01, v: .05, life: .2, size: .06, c: BOW.trail, k: 1 }); else if (every) ballTrail(m, fi); else if (EW) eowFly(m, dt); else if (FTP) { if (dist(xp, m.position) > .4) { const b = V(m.position.x + rnd(-.25, .25), 0, m.position.z + rnd(-.25, .25)); fx.strip(xp, b, .18, FTH.hot, 8, { a: .6, k: 1.8, y: .03 }); xp = b; } if (Math.random() < dt * 25) fx.bolt(m.position.clone(), V(m.position.x + rnd(-.5, .5), rnd(.2, 1.4), m.position.z + rnd(-.5, .5)), FTH.trail, .1, .02, .25); } else if (EI) { fx.strip(xp, m.position, .05, EOW.core, .2, { a: .9, k: 2.4, y: m.position.y }); xp = m.position.clone(); if (Math.random() < dt * 20) fx.emit(1, { p: m.position, r: .03, v: .2, life: rnd(1.2, 1.8), size: .03, c: EOW.spark, c2: 'white', k: 2.2, drag: 1.5 }); } else fx.trail(m.position, cur.el, slow);
         if (S.expr && Math.random() < dt * 40) { const p = m.position; fx.emit(1, { p, r: .1, v: .2, life: 2, size: .12, c: EXPR.ice, c2: 'white', k: 2, drag: 1 }); fx.emit(1, { p, r: .2, v: .3, up: .2, life: 3, size: .03, c: 'white', g: 1, drag: 1 }); fx.emit(1, { p: { x: p.x, y: .1, z: p.z }, r: .2, v: .5, up: .3, life: .7, size: .4, grow: 1.6, c: EXPR.kick, smoke: true, a: .3, drag: 1.5 }); }   // Elemental Expression's Icy Wave
         if (DA?.ember) fx.emit(DA.lick ? 3 : 1, { p: m.position, r: .06, v: .3, life: DA.lick ? .5 : 1.2, size: DA.lick ? .14 : .04, c: DA.ember, c2: 'white', k: 2.4, drag: 1 });
         if (slow) {
@@ -4697,8 +4713,11 @@ export function initScene(el, api) {
       // Supercharged Slam: a stage per its share of the channel, each its more damage (its own area, not the scene's growth)
       const SC = S.dmg?.stats?.channelled_slam_max_stages, cs = SC ? Math.round((S.stage || 0) * SC) : 0;
       if (SC) S = { ...S, mult: S.mult * (1 + cs * S.dmg.stats['channelled_slam_damage_+%_final_per_stage'] / 100) };
-      const P = S.P, c = S.at, R = SC ? S.A : stageR(S);
+      const P = S.P, c = S.at, R = SC ? S.A : stageR(S), FT = S.name === 'Falling Thunder', FN = FT && S.spent * (S.dmg?.part?.lightning_strike_base_number_of_projectiles_per_power_charge || 0);
+      if (FT) fx.glow(hand(), .5, FTH.charge, .14, 2.4);
       later(.12, () => {
+        // Falling Thunder: its lightning projectiles forwards from the impact, its number per Power Charge spent
+        for (let i = 0; i < FN; i++) { const a = Math.atan2(S.dx, S.dz) + (FN > 1 ? i / (FN - 1) - .5 : 0); shoot({ ...S, aoe: false, P: { ...P, attack: false, slams: false, fan: false, explodes: false } }, c, Math.sin(a), Math.cos(a), { speed: FTH.speed, ft: true }); }
         // Sunder: a sequence of its areas in front of you, each larger by its step, up to its number of enemies in each
         // releasing its shockwave (its part); a hit on fully broken armour Sunders it (its more physical damage taken)
         const SW = S.dmg?.stats?.sunder_wave_max_steps, SPK = S.dmg?.stats?.spike_slam_max_spikes;
@@ -4710,6 +4729,7 @@ export function initScene(el, api) {
           boom(q, r, S);
         }); }
         else if (P.aftershock) { eqHit(c, R); area(c, R, S); }
+        else if (FT) { ftSlam(c, R, S.spent); area(c, R, S); }
         else if (!SPK) boom(c, R, S);   // Earthshatter: its fissure is its hit
         // Supercharged Slam: an Aftershock per stage, each its delay later and its radius larger per previous one
         const ps = S.dmg?.part || {};
@@ -4738,7 +4758,7 @@ export function initScene(el, api) {
           if (X) spendRage(FS);
           for (const sgn of [-1, 1]) later(st.aftershock_delay_ms / 1000, () => { const a = a0 + sgn * off, q = { x: c.x + Math.sin(a) * gap, z: c.z + Math.cos(a) * gap }; boom(q, r, W); if (X) ground('jagged', q, r, durOf(X), W); });
         }
-        slammed(S, c, R); if (S.chillFor) ground('chilled', c, R, S.chillFor, S); if (!P.aftershock && !SPK) fx.disc(c, R * 1.1, 0x0a0806, 5, { dark: true, tex: 'cracks', a: .85, hold: .6, y: .032, spin: 0 });
+        slammed(S, c, R); if (S.chillFor) ground('chilled', c, R, S.chillFor, S); if (!P.aftershock && !SPK && !FT) fx.disc(c, R * 1.1, 0x0a0806, 5, { dark: true, tex: 'cracks', a: .85, hold: .6, y: .032, spin: 0 });
         // Starborn Onslaught: its fissures, lasting its duration up to its limit, and its stars falling one after another
         // (its first delay, its delay) between its inner and outer radius around the impact (its explosion part)
         // note: the branching of its fissures is not drawn
