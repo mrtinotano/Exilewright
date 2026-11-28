@@ -2,7 +2,7 @@
 // Everything from gems.json / skills.json (game tables): support compatibility (skill types, RPN with OR/AND/NOT),
 // support families, max sockets (Jeweller's Orb actions) and support gem capacity (ClientStrings: 5 attribute = 1).
 import { t, esc, tn, fmt, lang, kwPlain, kwHtml, fold } from './i18n.js';
-import { attributes, skill, reservation, totem, usedBy, nthOfName, metasFor, linkMetas, condKey, GEM, gemName, subsOf, subDamage, typeSets, fitsGem, skillWindow, windowStats } from './calc.js';
+import { attributes, skill, reservation, totem, usedBy, nthOfName, metasFor, linkMetas, condKey, GEM, gemName, subsOf, subDamage, typeSets, fitsGem, skillWindow, windowStats, offHand } from './calc.js';
 import { BINDABLE, enemy } from './enemies.js';
 // a bindable monster as the picker lists it: varieties of one name (their skills differ) by the tail of their game id
 const spLabel = m => m ? m.variant ? `${m.name} (${m.variant})` : m.name : '';
@@ -52,10 +52,10 @@ export const tabName = (x, G) => x?.['label_' + lang] || x?.label || tn(G);
 function details(g, b, sum, geo, view) {
   const G = GEM[g.name] || {}, main = skill(g, b, sum), subs = subsOf(g, main, true), sub = subs.find(x => x.key === view), s = sub?.s || main, st = s.stats, P = sub && SK.skills[g.name]?.parts?.[sub.key], geom = geo?.(sub ? { ...g, part: sub.key } : g) || {};   // a part's own radius, the gem's hit's (Volcanic Steps')
   // the game's own sections of the window (calc.js skillWindow), with the planner's rows the game words otherwise after them
-  const W = skillWindow(windowStats(s, b, geom), sub ? sub.tab?.csd : SK.skills[g.name]?.csd);   // in the words of the tab's own skill (Volcanic Steps': "Slam radius")
-  const gsec = (id, more = []) => { const [, name, rows] = W.find(w => w[0] === id) || [], all = [...rows || [], ...more.filter(Boolean).map(([k, v]) => [t(k), v])];
-    return all.length ? `<h4>${esc(name)}</h4>${all.map(([k, v]) => `<div class="kv"><span>${esc(k)}</span><b>${esc(String(v))}</b></div>`).join('')}` : ''; };
-  const shown = id => W.some(w => w[2].some(r => r[2] === id));
+  const W = skillWindow(windowStats(s, b, geom, sub ? {} : { oh: offHand(g, b, sum, main), spirit: reservation(g, sum, b) }), sub ? sub.tab?.csd : SK.skills[g.name]?.csd);   // in the words of the tab's own skill (Volcanic Steps': "Slam radius")
+  const gsec = (id, more = []) => { const [, name, rows] = W.find(w => w[0] === id) || [], all = [...rows || [], ...more.filter(x => x && x[1] !== '—').map(([k, v]) => [t(k), v])];   // the planner's with no number: none, as the game's
+    return all.length ? `<h4>${esc(name)}</h4>${all.map(([k, v, id]) => `<div class="kv"${id === 'SkillDPS' || k === t('Damage per Second') ? ' data-why="dps"' : ''}><span>${esc(k)}</span><b>${esc(String(v))}</b></div>`).join('')}` : ''; };
+  const shown = id => W.some(w => w[2].some(r => id.test ? id.test(r[2]) : r[2] === id));   // a row id, or a pattern of them
   const desc = sub ? sub.tab?.['description_' + lang] || sub.tab?.description || '' : descOf(G);
   const tabs = subs.length ? `<div class="dtabs">${[{ key: '', tab: SK.skills[g.name]?.tab }, ...subs].map(x => `<button data-dtab="${esc(x.key)}"${(sub?.key || '') === x.key ? ' class="on"' : ''}>${esc(tabName(x.tab, G))}</button>`).join('')}</div>` : '';
   const sec = (title, rows) => (rows = rows.filter(Boolean)).length
@@ -64,42 +64,43 @@ function details(g, b, sum, geo, view) {
   const cost = st._cost && Object.entries(st._cost).map(([k, v]) => t(/life/i.test(k) ? '{0} life' : /es|energy/i.test(k) ? '{0} energy shield' : '{0} mana', v)).join(', ');
   const sups = (g.supports || []).filter(n => GEM[n]);
   const lines = P ? shownLines({ ...P.constant, ...P.levels?.[st._level] }, sub.key) : shownLines({ ...st, ...st._mods, ...Object.fromEntries(Object.entries({ ...SK.skills[g.name]?.part, ...SK.skills[g.name]?.part_levels?.[st._level] }).filter(([k]) => st[k] ?? st._mods?.[k]).map(([k, v]) => [k, v + (st[k] ?? st._mods[k])])) }, g.name), spirit = reservation(g, sum, b), T = totem(g, sum);   // at the level and quality the character uses it with (calc.js gemStats); the part's stats with what quality adds to them (Vaulting Impact's Broken Stance hits: 10 + 2)
-  return `<div class="dhead"><img src="${img(G.icon)}" alt=""><div><b>${esc(gemName(g))}</b><small>${t('Level')} ${st._level}${st._quality ? ` · ${t('Quality')} ${st._quality}%` : ''}</small></div></div>
-    ${tabs}${desc ? `<p class="ddesc">${kwHtml(desc)}</p>` : ''}
-    ${sec('Damage', [
-      s.perHit != null && ['Average Damage per Hit', fmt(s.perHit, 1)],
-      !s.triggered && ['Damage per Second', s.dps != null ? fmt(s.dps, 1) : '—'],
-      ['Total Combined Damage', hits.length ? `${fmt(lo)} – ${fmt(hi)}` : '—'],
-      ...hits.map(([k, [a, z]]) => [DTYPE[k], `${fmt(a)} – ${fmt(z)}`]),
+  // the planner's rows for what the game's window has no row of here, after the game's in its section
+  const MORE = {
+    SkillOffence: [
+      !shown('SkillDamagePerUse') && s.perHit != null && ['Average Damage per Hit', fmt(s.perHit, 1)],
+      !shown('SkillDPS') && !s.triggered && ['Damage per Second', s.dps != null ? fmt(s.dps, 1) : '—'],
+      ...shown(/TotalDamage$/) ? [] : [['Total Combined Damage', hits.length ? `${fmt(lo)} – ${fmt(hi)}` : '—'], ...hits.map(([k, [a, z]]) => [DTYPE[k], `${fmt(a)} – ${fmt(z)}`])],
       s.totems > 0 && ['Active totems', s.totems],
       s.rage > 0 && ['Rage (more attack damage)', s.rage],
       s.rage > 0 && s.rageEffect > 0 && ['Increased Rage effect (Berserk)', s.rageEffect + '%'],
-    ])}
-    ${sub && s.triggered ? sec('Speed', [s.cooldown && ['Cooldown time', fmt(s.cooldown / 1000, 2) + ' s']]) : sec('Speed', [
-      !s.attack && ['Cast time', s.castTime ? fmt(s.castTime / 1000, 2) + ' s' : '—'],
-      s.attack && s.useTime && ['Attack time', fmt(s.useTime, 2) + ' s'],
-      [s.attack ? 'Attacks per second' : 'Uses per second', s.speed ? fmt(s.speed, 2) : '—'],
-      s.cooldown && ['Cooldown time', fmt(s.cooldown / 1000, 2) + ' s'],
-      s.uses > 1 && ['Cooldown uses', s.uses],
-    ])}
-    ${gsec('SkillProjectiles', [!sub && geom.speed && ['Projectile speed', fmt(geom.speed, 1) + ' m/s']])}
-    ${gsec('SkillExtent', [
+    ],
+    SkillUsage: [
+      !(sub && s.triggered) && !shown(/^(AttackTime|CastTime|UseTime)$/) && (s.attack ? s.useTime && ['Attack time', fmt(s.useTime, 2) + ' s'] : ['Cast time', s.castTime ? fmt(s.castTime / 1000, 2) + ' s' : '—']),
+      !(sub && s.triggered) && [s.attack ? 'Attacks per second' : 'Uses per second', s.speed ? fmt(s.speed, 2) : '—'],
+      !shown('Cooldown') && s.cooldown && ['Cooldown time', fmt(s.cooldown / 1000, 2) + ' s'],
+      !shown('CooldownCount') && s.uses > 1 && ['Cooldown uses', s.uses],
+    ],
+    SkillProjectiles: [!sub && geom.speed && ['Projectile speed', fmt(geom.speed, 1) + ' m/s']],
+    SkillExtent: [
       !shown('AreaPrimary') && !shown('AreaSecondary') && geom.radiusFromData && ['Radius', fmt(geom.radius, 1) + ' m'],
       !sub && !shown('DurationPrimary') && (d => d && ['Duration', fmt(d, 2) + ' s'])(s.shape?.duration || SK.skills[g.name]?.duration_ms / 1000),   // with its modifiers and the charges it consumes (Conditions)
-    ])}
-    ${sec('Critical Hits', [
+    ],
+    SkillCrit: shown(/Crit/) ? [] : [
       ['Critical hit chance', s.crit != null ? fmt(s.crit, 2) + '%' : '—'],
       ['Critical Damage Bonus', s.critBonus != null ? '+' + fmt(s.critBonus) + '%' : '—'],
-    ])}
-    ${sec('Accuracy', s.hitAt ? [['Main Hand Accuracy Rating', fmt(s.accuracy)], ...s.hitAt.map(([m, h]) => [t('Estimated main hand Chance to Hit at {0}m', m), h + '%'])] : [])}
-    ${gsec('SkillAilments')}${gsec('SkillOnHit')}${gsec('SkillOnKill')}
-    ${(c => c ? `<h4>${t('Conditions')}</h4><p class="note">${t('Tick what holds while you fight: its bonuses count in the damage of every skill. The simulator checks them on its own.')}</p><div class="conds">${c}</div>` : '')(condRows(s, b, sum))}
-    ${sub ? '' : sec('Cost & Reservation', [cost && ['Cost', cost], spirit && ['Reservation', t('{0} spirit', spirit)]])}
-    ${T ? sec('Totem', [
+    ],
+    SkillAccuracy: shown(/Accuracy$/) || !s.hitAt ? [] : [['Main Hand Accuracy Rating', fmt(s.accuracy)], ...s.hitAt.map(([m, h]) => [t('Estimated main hand Chance to Hit at {0}m', m), h + '%'])],
+    SkillTotem: T ? [
       ['Totem level', T.level], T.limit && ['Totem limit', T.limit], T.duration && ['Totem duration', fmt(T.duration, 1) + ' s'],
       ['Maximum Life', fmt(T.life)], ['Armour', fmt(T.armour)], ['Evasion Rating', fmt(T.evasion)], ['Ailment Threshold', fmt(T.ailment)],
       ['Elemental Resistances', T.res.fire + '%'], ['Chaos Resistance', T.res.chaos + '%'],
-    ]) : ''}
+    ] : [],
+  };
+  return `<div class="dhead"><img src="${img(G.icon)}" alt=""><div><b>${esc(gemName(g))}</b><small>${t('Level')} ${st._level}${st._quality ? ` · ${t('Quality')} ${st._quality}%` : ''}</small></div></div>
+    ${tabs}${desc ? `<p class="ddesc">${kwHtml(desc)}</p>` : ''}
+    ${W.map(([id]) => gsec(id, MORE[id])).join('')}
+    ${(c => c ? `<h4>${t('Conditions')}</h4><p class="note">${t('Tick what holds while you fight: its bonuses count in the damage of every skill. The simulator checks them on its own.')}</p><div class="conds">${c}</div>` : '')(condRows(s, b, sum))}
+    ${sub ? '' : sec('Cost & Reservation', [cost && ['Cost', cost], spirit && !shown('SpiritReservation') && ['Reservation', t('{0} spirit', spirit)]])}
     ${s.reason ? `<p class="note">${esc(t(s.reason))}</p>` : ''}
     <h4>${t('Skill Stats')}</h4>${lines.length ? `<div class="dlines">${lines.map(esc).join('<br>')}</div>` : `<p class="note">—</p>`}
     <h4>${t('Supports')}</h4>${sups.length ? sups.map(n => {

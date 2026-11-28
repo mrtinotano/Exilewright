@@ -741,10 +741,11 @@ char_panel = {
               **{k: re.sub(r'<[^>]*>\{(.*)\}', r'\1', v) for k, v in {'name': plain(r['Text']), **tr(cp_langs, r['_index'], 'Text')}.items()}}   # "<size:22>{text}": a smaller font
              for r in load('CharacterPanelStats') if cp_tabs[r['CharacterPanelTabsKey']]['Id'] in CP_TABS and r['StatsKeys1'] and r['Text']],
 }
-# the skill window's sections (SkillOffence to SkillOnKill) and rows: the stats each shows (StatsKeys1), the ones it needs
+# the skill window's sections (SkillOffence to SkillSpecific) and rows: the stats each shows (StatsKeys1), the ones it needs
 # (StatsKeys2: all of them) and the ones that hide it (StatsKeys3: any); its words are the row's own text with its mode,
 # else the stats' table_only row ("Label@{0}%") of skill_stat_descriptions.csd, or of the skill's own .csd ("[Slam] radius")
-SK_TABS = ('SkillOffence', 'SkillUsage', 'SkillProjectiles', 'SkillExtent', 'SkillCrit', 'SkillAccuracy', 'SkillAilments', 'SkillOnHit', 'SkillOnKill')
+SK_TABS = ('SkillOffence', 'SkillUsage', 'SkillProjectiles', 'SkillExtent', 'SkillCrit', 'SkillAccuracy', 'SkillAilments', 'SkillOnHit', 'SkillOnKill',
+           'SkillMinion', 'SkillTotem', 'SkillTrap', 'SkillBuff', 'SkillMisc', 'SkillSpecific')
 CSD_LANG = {'English': 'en', **{l: c for c, l in LANGS.items()}}
 def table_only(d):   # {stats, en: rows, es: rows...}: the description's table_only rows, or None
     out = {CSD_LANG[l]: [{**r, 'c': [x for x in r['c'] if x != 'table_only']} for r in rows if 'table_only' in r['c']] for l, rows in d['langs'].items() if l in CSD_LANG}
@@ -756,9 +757,8 @@ for f in ('skill_stat_descriptions.csd', 'stat_descriptions.csd', 'active_skill_
     for d in ds.values():
         if T := table_only(d):
             for s in d['stats']: tbl.setdefault(s, T)
-# ponytail: the off hand's rows left out (the planner works out main hand hits); add them with off hand hits
 sk_ids = lambda L: [stats[i]['Id'] for i in ([L] if isinstance(L, int) else L or [])]
-sk_rows = [r for r in load('CharacterPanelStats') if cp_tabs[r['CharacterPanelTabsKey']]['Id'] in SK_TABS and r['StatsKeys1'] and not r['Id'].startswith('OH_')]
+sk_rows = [r for r in load('CharacterPanelStats') if cp_tabs[r['CharacterPanelTabsKey']]['Id'] in SK_TABS and r['StatsKeys1']]
 char_panel['skill_sections'] = [{'id': t['Id'], 'name': plain(t['Text']), **tr(cp_tab_langs, t['_index'], 'Text')} for t in cp_tabs if t['Id'] in SK_TABS]
 def sk_row(r):
     s = sk_ids(r['StatsKeys1'])

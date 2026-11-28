@@ -3,7 +3,7 @@
 // what the calculation (calc.js) says is best, so they only see what the planner calculates: a passive or support
 // whose effect is conditional or not modelled counts as nothing.
 // No DOM here: optview.js is the screen, app.js owns the build.
-import { skill, character, attributes, supportKnown, metaAdds, subDamage, subsOf, dotSum, typeSets, fitsGem } from './calc.js';
+import { skill, character, attributes, supportKnown, metaAdds, subDamage, subsOf, dotSum, typeSets, fitsGem, skillWindow, windowStats, offHand, reservation } from './calc.js';
 import { typical, hitChanceExact, playerTakes, K, TYPES } from './enemies.js';
 import { SK } from './skilldata.js';
 import { newItem } from './items.js';
@@ -54,6 +54,7 @@ const partOf = (g, s) => g?.sub && subsOf(g.of || g, s).find(y => y.key === g.su
 export function score(key, b, sum, g, box = {}) {
   const sk = () => box.s ||= skill(g, b, sum);
   if (key === 'dps') return damage(sk(), g);
+  if (key.startsWith('w:')) { const n = winRows(g, b, sum, sk()).find(r => r[2] === key.slice(2))?.[3]; return !n ? null : OBJECTIVES[key]?.inv ? 1 / n : n; }
   // as the Skills tab's window: a skill the gem sets off has no uses per second when it is triggered, nor the gem's
   // duration (only one of its own in the data)
   if (key === 'speed') { const x = partOf(g, sk()); return g?.sub && x.triggered ? null : x.speed || null; }
@@ -71,6 +72,23 @@ export function score(key, b, sum, g, box = {}) {
     case 'res': return Object.values(c.res).reduce((s, r) => s + r.capped, 0);
     default: return c[key] ?? 0;
   }
+}
+// the rows of the skill window of g (g.sub: of that one of its skills), as the Skills tab shows them (calc.js skillWindow)
+function winRows(g, b, sum, s) {
+  const raw = g.of || g, sub = g.sub && subsOf(raw, s).find(y => y.key === g.sub);
+  if (g.sub && !sub) return [];
+  const geom = geoOf?.({ ...raw, supports: g.supports ?? raw.supports, ...g.sub && { part: g.sub } }, sum, b) || {};
+  return skillWindow(windowStats(sub ? sub.s : s, b, geom, sub ? {} : { oh: offHand(raw, b, sum, s), spirit: reservation(raw, sum, b) }), sub ? sub.tab?.csd : SK.skills[g.name]?.csd).flatMap(w => w[2]);
+}
+// every row of g's skill window with a number is an objective of its own, "w:<row id>" (registered in OBJECTIVES here):
+// [{ key, label }]. A time, a cost or a reservation is better shorter (inv)
+const LESS = /Time$|Cooldown$|Reservation$|Delay|Interval|LifeLoss|Cost|Consumption|Spend/;
+export function windowGoals(g, b, sum) {
+  return winRows(g, b, sum, skill(g, b, sum)).filter(r => r[3]).map(([label, value, id]) => {
+    const u = String(value).match(/[^\d\s.,]*$/)[0], key = 'w:' + id;
+    OBJECTIVES[key] = { label, skill: true, unit: u === '%' ? '%' : u ? ' ' + u : '', ...LESS.test(id) && { inv: true, dec: 2 } };
+    return { key, label };
+  });
 }
 // self-check: Ancestral Cry's damage is its Volcanic Steps' and Eruption's per hit, or one of them (g.sub)
 { const b = { gems: [], items: { weapon: newItem('Felled Greatclub') } }, A = sub => score('dps', b, {}, { name: 'Ancestral Cry', level: 10, supports: [], sub }), s = skill({ name: 'Ancestral Cry', level: 10, supports: [] }, b, {});

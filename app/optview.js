@@ -4,7 +4,7 @@
 //   ctx: { build(), id(), rev(), sumOf(b), snap(b), tree, N, rootOf(b), total (tree points), setNodes(b, nodes), sockets(b) (its allocated jewel sockets),
 //          change(fn(b)) (edits the build, saves, redraws), showOnTree(ids) }
 import { t, esc, tn, fmt } from './i18n.js';
-import { OBJECTIVES, score, whyNot, optimizeTree, bestSupports } from './optimize.js';
+import { OBJECTIVES, score, whyNot, optimizeTree, bestSupports, windowGoals } from './optimize.js';
 import { GEM, colour, supportText, tabName } from './skills.js';
 import { SK } from './skilldata.js';
 import { usedBy, skill, subsOf, dealt, character } from './calc.js';
@@ -84,8 +84,10 @@ export function initOpt(el, ctx) {
 
   // ---------- the objectives (S.goals: ids "key" or "key|sub", several at once)
   // what can be picked: for the skill picked, each of its skills (its own, those it sets off) with the numbers the
-  // calculation has for it (damage, uses per second, duration, radius, cooldown); then the character's
+  // calculation has for it (damage, uses per second, duration, radius, cooldown) and every other number of its window
+  // in the Skills tab (Flammability, Critical Hit chance, projectiles...); then the character's
   const SKILL_KEYS = Object.keys(OBJECTIVES).filter(k => OBJECTIVES[k].skill);
+  const SAME = { SkillDPS: 'dps', DurationPrimary: 'dur', AreaPrimary: 'area', Cooldown: 'cd', AttackTime: 'speed', CastTime: 'speed', UseTime: 'speed' };   // window rows one of those already is
   let goalMemo = { k: null };
   function goalList(b, sum = ctx.sumOf(b)) {
     const g = pickOf(b), k = [ctx.rev(), ctx.id(), skills(b).indexOf(g)].join('|');
@@ -94,8 +96,9 @@ export function initOpt(el, ctx) {
     if (g) { const G = GEM[g.name], s = skill(g, b, sum);
       for (const p of [{ key: '', tab: SK.skills[g.name]?.tab }, ...subsOf(g, s)]) {
         const name = p.key ? tabName(p.tab, G) : tn(G);   // the gem's own: by its name (its tab says "Warcry")
-        const items = SKILL_KEYS.filter(key => rate(key, b, withSub(g, p.key), sum) != null)
-          .map(key => ({ key, label: t(OBJECTIVES[key].short || OBJECTIVES[key].label) })).map(({ key, label }) => ({ id: p.key ? key + '|' + p.key : key, key, sub: p.key, label, text: `${name} · ${label}`,
+        const own = SKILL_KEYS.filter(key => rate(key, b, withSub(g, p.key), sum) != null), z = charged(b, sum, withSub(g, p.key));
+        const items = [...own.map(key => ({ key, label: t(OBJECTIVES[key].short || OBJECTIVES[key].label) })),
+          ...windowGoals(withSub(g, p.key), z, sum).filter(x => !own.includes(SAME[x.key.slice(2)]))].map(({ key, label }) => ({ id: p.key ? key + '|' + p.key : key, key, sub: p.key, label, text: `${name} · ${label}`,
             tip: key === 'dps' && !p.key && !dealt(s) ? t('Damage of the skills it sets off') : '' }));
         if (items.length) groups.push({ name, items });
       } }

@@ -1051,9 +1051,10 @@ export function sheet(b, sum) {
 const PANEL = await fetch('poe2_data/available/char_panel.json').then(r => r.json()).catch(() => ({ sections: [], rows: [] }));
 const SHOWN = new Set(['FlatValue', 'PercentageValue', 'PercentModifier', 'PercentModifierFinal', 'Seconds', 'PercentageValueWithMax']);
 // a row's value in its mode's words (CharacterPanelDescriptionModes); both: the value, or [value, second value] ("{0}% (max {1}%)")
+const rowNum = (r, x) => { for (const f of r.fn) x = f === 'PerMinuteToPerSecond' ? x / 60 : f === 'Negate' ? -x : f.startsWith('DivideByOneHundred') ? x / 100 : f.startsWith('Milliseconds') ? x / 1000 : x; return x; };
 function rowText(r, both) {
   let [x, y] = Array.isArray(both) ? both : [both];
-  for (const f of r.fn) x = f === 'PerMinuteToPerSecond' ? x / 60 : f === 'Negate' ? -x : f.startsWith('DivideByOneHundred') ? x / 100 : f.startsWith('Milliseconds') ? x / 1000 : x;
+  x = rowNum(r, x);
   const [pos, neg] = PANEL.formats[r.mode][lang] || PANEL.formats[r.mode].en;
   const less = r.mode === 'PercentModifierFinal' && x < 0;
   return (less ? neg : pos).replace('{1}', fmt(y)).replace(/\{0(:\+d)?\}/, (m, sign) => (sign && x > 0 ? '+' : '') + fmt(less ? -x : x, r.fn.some(f => f.endsWith('1dp')) || !Number.isInteger(x) ? 1 : 0));
@@ -1061,13 +1062,14 @@ function rowText(r, both) {
 // The game's skill window (char_panel.json skill_rows, from CharacterPanelStats' skill sections), in its order and words:
 // a row shows when P (the skill's numbers under the game's stat ids) has one of its stats, all it needs and none that hide
 // it; its words are its own text in its mode, else its table_only description, the skill's own .csd's first (csd: the
-// tab's skill's, "[Slam] radius"). [[section id, its name, [[label, value, row id]...]]...]
+// tab's skill's, "[Slam] radius"). [[section id, its name, [[label, value, row id, its number or null]...]]...]
 export function skillWindow(P, csd) {
   const has = k => !!P[k], own = s => PANEL.skill_own?.[csd]?.[s];
-  return (PANEL.skill_sections || []).map(s => [s.id, tn(s), PANEL.skill_rows.filter(r => r.section === s.id && r.stats.some(has) && r.need.every(has) && !r.not.some(has)).map(r => {
+  // a section's name the game's own translation leaves in English (the Spanish "Damage"): the page's
+  return (PANEL.skill_sections || []).map(s => [s.id, lang !== 'en' && tn(s) === s.name ? t(s.name) : tn(s), PANEL.skill_rows.filter(r => r.section === s.id && r.stats.some(has) && r.need.every(has) && !r.not.some(has)).map(r => {
     const i = own(r.stats[0]), d = i != null ? PANEL.skill_own_texts[i] : r.desc;
-    const L = d ? tableLine(d, P) : SHOWN.has(r.mode) && [tn(r), rowText(r, r.stats.length > 1 ? r.stats.map(k => P[k]) : P[r.stats[0]])];   // a mode with no words of its own: none
-    return L && [L[0].trim(), L[1], r.id];
+    const L = d ? tableLine(d, P) : SHOWN.has(r.mode) && [tn(r), rowText(r, r.stats.length > 1 ? r.stats.map(k => P[k]) : P[r.stats[0]]), rowNum(r, P[r.stats[0]] || 0)];   // a mode with no words of its own: none
+    return L && [L[0].trim(), L[1], r.id, L[2]];
   }).filter(Boolean)]);
 }
 function panel(own, sum, used, derived, hide) {
@@ -1956,61 +1958,92 @@ export function subDamage(s) {
   return !L.length ? null : rate.length ? { v: rate.reduce((t, x) => t + (x.dps || 0) + dotSum(x), 0) } : { v: L.reduce((t, x) => t + (x.perHit || 0), 0), perHit: true };
 }
 
-// A skill() result's numbers under the stat ids of the game's skill window (skillWindow): the skill's, its supports' and the
-// build's own stats of the window's rows as they are, and what the planner works out: the kind of hit (main hand attack,
-// spell, other), ailments, buildups, leech, projectiles, area (geom: app.js geo(), in metres) and loot. The estimates are against a
-// monster of the character's level, 82 at most, as the game's window (the user's Volcanic Steps, 28/11: 3341-7339 fire
-// over 71303 ailment threshold x IgniteChanceMultiplier 20 = 1-2% Flammability)
+// The skill window's numbers (calc.js skillWindow) under the game's stat ids, for skill() result s of build b: the
+// build's own stats of the window's rows as they are, and what the planner works out: damage, use time, crits,
+// accuracy, ailments, buildups, leech (main hand, off hand, spell or other), projectiles, area (geom: app.js geo(), in
+// metres), minions and loot. x: { oh (offHand(): its off hand hits when dual wielding), spirit (its reservation) }.
+// The estimates are against a monster of the character's level, 82 at most, as the game's window (the user's Volcanic
+// Steps, 28/11: 3341-7339 fire over 71303 ailment threshold x IgniteChanceMultiplier 20 = 1-2% Flammability)
 const WINDOW = new Set((PANEL.skill_rows || []).flatMap(r => r.stats));
-export function windowStats(s, b, geom = {}) {
-  const P = {}, A = s.ail || {}, G = MON_K.game || {}, H = s.hits || {}, thr = estMonster(b?.level || 1, 'AilmentThreshold') || 1;
-  for (const k of WINDOW) { const x = v(s.sum || {}, k) + v(s.stats || {}, k) + (k in (s.sum || {}) ? 0 : v(s.finals || {}, k)); if (x) P[k] = x; }
+export function windowStats(s, b, geom = {}, x = {}) {
+  const P = {}, sum = s.sum || {};
+  for (const k of WINDOW) { const n = v(sum, k) + v(s.stats || {}, k) + (k in sum ? 0 : v(s.finals || {}, k)); if (n) P[k] = n; }
   // its area (a row needs the base one) and duration, in the game's tenths of a metre and milliseconds
   if (geom.radiusFromData && geom.radius) Object.assign(P, { active_skill_area_of_effect_radius: Math.round(geom.radius * 10), active_skill_base_area_of_effect_radius: 1 });
   if (geom.radius2) Object.assign(P, { active_skill_secondary_area_of_effect_radius: Math.round(geom.radius2 * 10), active_skill_base_secondary_area_of_effect_radius: 1 });
   if (s.shape?.duration) P.skill_effect_duration = s.shape.duration * 1000;
-  if (s.minion) return P;   // a minion's hits are its own: the window's minion section, not the planner's yet
-  const hand = s.attack ? 'main_hand' : s.spell ? 'spell' : 'secondary', other = hand === 'secondary' ? 'other' : hand;
+  if (x.spirit) P.spirit_reservation = x.spirit;
+  if (s.cooldown) { P.display_skill_cooldown_time_ms = s.cooldown; if (s.uses > 1) P.virtual_total_cooldown_count = s.uses; }
+  if (s.minion) { P.skill_creates_minions = 1; P['virtual_minion_damage_+%'] ||= v(sum, 'minion_damage_+%'); return P; }   // a minion's hits are its own
+  if (!s.triggered) {   // a skill the gem sets off has no use time of its own
+    const ct = s.attack ? s.useTime * 1000 : s.castTime;
+    if (!s.attack && !ct) P.skill_is_instant = 1;
+    else if (ct) P[s.attack ? 'attack_duration_ms' : s.spell ? 'spell_cast_duration_ms' : 'non_spell_cast_duration_ms'] = Math.round(ct);
+    if (s.dps) P.hundred_times_damage_per_second = Math.round(s.dps * 100);
+  }
+  if (s.perHit != null) P.hundred_times_average_damage_per_skill_use = Math.round(s.perHit * 100);
   Object.assign(P, s.attack ? { skill_uses_main_hand: 1, skill_is_attack: 1 } : s.spell ? { casting_spell: 1 } : { display_skill_deals_secondary_damage: 1 });
   if (s.avg == null) P.deal_no_damage = 1;
-  const est = (el, k) => (H[el] || [0, 0]).map(x => Math.round(x / thr * k));
-  for (const a of ['ignite', 'shock', 'chill', 'freeze']) { if (A.never?.[a]) P[`virtual_never_${a}`] = 1; if (A.always?.[a]) P[`virtual_always_${a}`] = 1; }
-  if (H.fire) {   // Ignite: its Flammability, damage per second (in the game's per minute) and duration
-    [P[`display_estimate_minimum_total_${hand}_ignite_chance_%`], P[`display_estimate_maximum_total_${hand}_ignite_chance_%`]] = est('fire', (G.IgniteChanceMultiplier || 0) * (A.igniteChance || 1));
-    P[`display_estimate_mitigated_total_maximum_igniting_${hand}_damage`] = H.fire[1];
-  }
-  if (s.ignite) {
-    [P[`display_minimum_roll_${hand}_ignite_damage_per_minute`], P[`display_maximum_roll_${hand}_ignite_damage_per_minute`]] = s.ignite.perSecond.map(x => x * (A.igniteEffect || 1) * 60);
-    P.display_total_ignite_duration = s.ignite.duration * (A.igniteTime || 1) * 1000;
-  }
-  if (H.lightning) {
-    [P[`display_estimate_minimum_total_${hand}_shock_chance_%`], P[`display_estimate_maximum_total_${hand}_shock_chance_%`]] = est('lightning', (G.ShockChanceMultiplier || 0) * (A.shockChance || 1));
-    P[`display_estimate_mitigated_total_maximum_shocking_${hand}_damage`] = H.lightning[1];
-    P.display_total_shock_magnitude = Math.round((G.BaseShockMagnitude || 0) * (A.shockEffect || 1));
-    P.display_total_shock_duration = (G.BaseShockDuration || 0) * (A.shockTime || 1) * 1000;
-  }
-  if (H.cold) {
-    [P[`display_estimate_minimum_roll_${hand}_chill_magnitude`], P[`display_estimate_maximum_roll_${hand}_chill_magnitude`]] = est('cold', (G.ChillEffectMultiplier || 0) * (A.chillEffect || 1) * (A.chillDamage || 1)).map(x => Math.min(G.ChillMaxEffect || 50, x));
-    P[`display_estimate_mitigated_total_maximum_chilling_${hand}_damage`] = H.cold[1];
-    P.display_total_chill_duration = (G.BaseChillDuration || 0) * (A.chillTime || 1) * 1000;
-    P[`combined_cold_${other}_hit_damage_freeze_multiplier_+%_including_final`] = Math.round(((A.freeze || 1) - 1) * 100);
-  }
-  // Bleeding and Poison: the chance on hit (with the increased chance to inflict ailments) and, when there is one, the duration
-  const bleed = Math.min(100, (A.bleed || 0) * (A.ailChance || 1)), poison = Math.min(100, (A.poison || 0) * (A.ailChance || 1));
-  if (A.never?.bleed) P.cannot_cause_bleeding = 1; else if (bleed) { P[`virtual_display_total_${hand}_chance_to_inflict_bleeding_on_hit_%`] = Math.round(bleed); P.display_total_bleeding_duration = (MON_K.bleed_duration || 0) * (A.bleedTime || 1) * 1000; }
-  if (A.never?.poison) P.virtual_cannot_poison = 1; else if (poison) { P[`virtual_display_total_${hand}_chance_to_inflict_poison_on_hit_%`] = Math.round(poison); P.display_total_poison_duration = (MON_K.poison_duration || 0) * (A.poisonTime || 1) * 1000; }
-  // Stun buildup of each type it deals
-  // (its modifiers alone: the game's window shows 50% for a melee slam with 50% increased, not every player's more from melee hits)
-  for (const t of ['physical', 'fire', 'lightning', 'chaos']) if (H[t]) P[`combined_${t}_${other}_hit_damage_stun_multiplier_+%_including_final`] = A.never?.stun ? -100 : Math.round(((A.stun || 1) - 1) * 100);
-  if (s.attack) for (const r of ['life', 'mana']) if (s.leech?.[r]?.phys) P[`main_hand_${r}_leech_from_physical_attack_damage_permyriad`] = Math.round(s.leech[r].phys * 100);
+  for (const a of ['ignite', 'shock', 'chill', 'freeze']) { if (s.ail?.never?.[a]) P[`virtual_never_${a}`] = 1; if (s.ail?.always?.[a]) P[`virtual_always_${a}`] = 1; }
+  if (s.ail?.never?.bleed) P.cannot_cause_bleeding = 1;
+  if (s.ail?.never?.poison) P.virtual_cannot_poison = 1;
+  hand(P, s, b, s.attack ? 'main_hand' : s.spell ? 'spell' : 'secondary');
+  if (s.attack && x.oh) { P.skill_uses_off_hand = 1; hand(P, x.oh, b, 'off_hand'); }
   const sh = s.shape || {};
   if (sh.projectiles) { P.total_number_of_projectiles_to_fire_from_stats = sh.projectiles; P.display_projectile_number_to_split = sh.split || 0;
     if (sh.pierce === Infinity) P.virtual_always_pierce = 1; else P.display_projectile_number_of_targets_to_pierce = Math.floor(sh.pierce || 0);
     P.virtual_projectiles_fork = +!!sh.forks; }
   P['projectile_speed_+%'] = Math.round(((s.projSpeed || 1) - 1) * 100);
-  P['display_skill_increased_item_rarity_+%'] = s.sum?.cannot_increase_rarity_of_dropped_items ? 0 : v(s.sum || {}, 'base_item_found_rarity_+%', 'unique_body_armour_item_rarity_only_+%', 'unique_gloves_item_rarity_only_+%');
+  P['display_skill_increased_item_rarity_+%'] = sum.cannot_increase_rarity_of_dropped_items ? 0 : v(sum, 'base_item_found_rarity_+%', 'unique_body_armour_item_rarity_only_+%', 'unique_gloves_item_rarity_only_+%');
   return P;
 }
+// one hand's numbers (h: main_hand, off_hand, spell, secondary: the game's prefixes)
+function hand(P, s, b, h) {
+  const A = s.ail || {}, G = MON_K.game || {}, H = s.hits || {}, thr = estMonster(b?.level || 1, 'AilmentThreshold') || 1, other = h === 'secondary' ? 'other' : h;
+  const types = Object.keys(H).filter(t => H[t][1] > 0);
+  for (const t of types) [P[`${h}_minimum_${t}_damage`], P[`${h}_maximum_${t}_damage`]] = H[t].map(Math.round);
+  if (types.length) [P[`${h}_minimum_total_damage`], P[`${h}_maximum_total_damage`]] = [0, 1].map(i => Math.round(types.reduce((a, t) => a + H[t][i], 0)));
+  if (s.crit != null && types.length) {   // its chance in hundredths of a % (the game's), as the planner works it out (no lucky rolls)
+    if (s.crit > 0) { P[`${h}_critical_strike_chance`] = P[`${h}_effetive_total_chance_permyriad_for_hit_to_be_critical`] = Math.round(s.crit * 100); P[`${h}_critical_hit_damage_bonus`] = Math.round(s.critBonus || 0); }
+    else P.virtual_global_cannot_crit = 1;
+  }
+  if (h.endsWith('_hand') && s.accuracy) {
+    P[`${h}_accuracy_rating`] = Math.round(s.accuracy);
+    for (const [i, r] of ['min', 'mid', 'max'].entries()) if (s.hitAt?.[i]) [P[`display_${h}_chance_to_hit_%_at_${r}_range`], P[`display_${h}_hit_chance_estimate_range_${r}`]] = [s.hitAt[i][1], s.hitAt[i][0] * 10];
+  }
+  const est = (el, k) => (H[el] || [0, 0]).map(x => Math.round(x / thr * k));
+  if (H.fire) {   // Ignite: its Flammability, damage per second (in the game's per minute) and duration
+    [P[`display_estimate_minimum_total_${h}_ignite_chance_%`], P[`display_estimate_maximum_total_${h}_ignite_chance_%`]] = est('fire', (G.IgniteChanceMultiplier || 0) * (A.igniteChance || 1));
+    P[`display_estimate_mitigated_total_maximum_igniting_${h}_damage`] = H.fire[1];
+  }
+  if (s.ignite) {
+    [P[`display_minimum_roll_${h}_ignite_damage_per_minute`], P[`display_maximum_roll_${h}_ignite_damage_per_minute`]] = s.ignite.perSecond.map(x => x * (A.igniteEffect || 1) * 60);
+    P.display_total_ignite_duration = s.ignite.duration * (A.igniteTime || 1) * 1000;
+  }
+  if (H.lightning) {
+    [P[`display_estimate_minimum_total_${h}_shock_chance_%`], P[`display_estimate_maximum_total_${h}_shock_chance_%`]] = est('lightning', (G.ShockChanceMultiplier || 0) * (A.shockChance || 1));
+    P[`display_estimate_mitigated_total_maximum_shocking_${h}_damage`] = H.lightning[1];
+    P.display_total_shock_magnitude = Math.round((G.BaseShockMagnitude || 0) * (A.shockEffect || 1));
+    P.display_total_shock_duration = (G.BaseShockDuration || 0) * (A.shockTime || 1) * 1000;
+  }
+  if (H.cold) {
+    [P[`display_estimate_minimum_roll_${h}_chill_magnitude`], P[`display_estimate_maximum_roll_${h}_chill_magnitude`]] = est('cold', (G.ChillEffectMultiplier || 0) * (A.chillEffect || 1) * (A.chillDamage || 1)).map(x => Math.min(G.ChillMaxEffect || 50, x));
+    P[`display_estimate_mitigated_total_maximum_chilling_${h}_damage`] = H.cold[1];
+    P.display_total_chill_duration = (G.BaseChillDuration || 0) * (A.chillTime || 1) * 1000;
+    P[`combined_cold_${other}_hit_damage_freeze_multiplier_+%_including_final`] = Math.round(((A.freeze || 1) - 1) * 100);
+  }
+  // Bleeding and Poison: the chance on hit (with the increased chance to inflict ailments) and, when there is one, the duration
+  const bleed = Math.min(100, (A.bleed || 0) * (A.ailChance || 1)), poison = Math.min(100, (A.poison || 0) * (A.ailChance || 1));
+  if (bleed && !A.never?.bleed) { P[`virtual_display_total_${h}_chance_to_inflict_bleeding_on_hit_%`] = Math.round(bleed); P.display_total_bleeding_duration = (MON_K.bleed_duration || 0) * (A.bleedTime || 1) * 1000; }
+  if (poison && !A.never?.poison) { P[`virtual_display_total_${h}_chance_to_inflict_poison_on_hit_%`] = Math.round(poison); P.display_total_poison_duration = (MON_K.poison_duration || 0) * (A.poisonTime || 1) * 1000; }
+  // Stun buildup of each type it deals (its modifiers alone: the game's window shows 50% for Volcanic Steps with 50%
+  // increased, not the player's more from melee or physical hits)
+  for (const t of ['physical', 'fire', 'lightning', 'chaos']) if (H[t]) P[`combined_${t}_${other}_hit_damage_stun_multiplier_+%_including_final`] = A.never?.stun ? -100 : Math.round(((A.stun || 1) - 1) * 100);
+  if (h.endsWith('_hand')) for (const r of ['life', 'mana']) if (s.leech?.[r]?.phys) P[`${h}_${r}_leech_from_physical_attack_damage_permyriad`] = Math.round(s.leech[r].phys * 100);
+}
+// the off hand's hits of an attack while dual wielding: the skill worked out with the off hand weapon in the main hand's place
+export const offHand = (g, b, sum, s = skill(g, b, sum)) => s.attack && weaponStats({ weapon: b.items?.weapon }) && weaponStats({ weapon: b.items?.offhand })
+  ? skill(g, { ...b, items: { ...b.items, weapon: b.items.offhand } }, sum) : null;
 
 // What the hits of a skill do with ailments, from the gem's own stats, its supports' and the tree's and gear's (sum): base
 // chances (bleeding and poison need one: the game's glossary), "increased" (inc) and "more" (more) chance, buildup, effect

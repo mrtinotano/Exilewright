@@ -82,19 +82,25 @@ export function statLines(stats, byStat = BY, skill) {
   return out;
 }
 // a row's text with its values, through its handlers (milliseconds to seconds...)
-function fill(row, vals, num = plainNum) {
+function handled(row, vals) {
   const v = [...vals];
   for (let i = 0; i < row.h.length; i++) {
     const k = +row.h[i + 1];
     if (k) { v[k - 1] = apply(row.h[i], v[k - 1]); i++; }
   }
+  return v;
+}
+function fill(row, vals, num = plainNum) {
+  const v = handled(row, vals);
   return unlink(row.t).replace(/\{(\d*)(?::\+?d)?\}/g, (m, i) => (m.includes('+') && v[+i || 0] >= 0 ? '+' : '') + num(v[+i || 0])).replace(/\\n/g, '\n');
 }
 // a line of the game's skill window from a table_only description (char_panel.json: { stats, en: rows, es: rows... }),
 // "Label@{0}%" -> [label, value]; null when no row's conditions hold ("No Main Hand Stun buildup" is a row too: [label, ''])
+// and the number it shows (the Optimizer's objective): the mean of the values after the '@' ("1% - 2%": 1.5), null if none
 export function tableLine(d, stats) {
   const vals = d.stats.map(s => stats[s] ?? 0), row = (d[lang] || d.en).find(r => r.c.every((c, i) => inRange(c, vals[i])));
   if (!row) return null;
-  const [label, value = ''] = fill(row, vals, localNum).split('@');
-  return [label, value];
+  const [label, value = ''] = fill(row, vals, localNum).split('@'), v = handled(row, vals);
+  const ix = [...(row.t.split('@')[1] || '').matchAll(/\{(\d*)(?::\+?d)?\}/g)].map(m => +m[1] || 0);
+  return [label, value, ix.length && ix.every(i => typeof v[i] === 'number') ? ix.reduce((a, i) => a + v[i], 0) / ix.length : null];
 }
