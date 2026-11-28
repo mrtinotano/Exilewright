@@ -6090,6 +6090,25 @@ export function initScene(el, api) {
     const thrust = T => { fx.strip(c, b, w * 2, T.el, .4, { a: .7 }); for (const d of dummies) if (!d.dead && segDist(d.pos, c, b) <= w + SIM.body) hit(d, T); };
     thrust(S); if (X) for (let k = 1; k <= S.spent; k++) later(.2 * k, () => thrust(X));
   };
+  // Its look (runicsupports/eternalmarch): used, Runic Ward's blue rises off you (AOE: 24 embers for 1.7 s, 0.12 / 0.42 / 1;
+  // 32 ember strings for 2.6 s and 6 curls of smoke spiralling up for 3 s, 0.42 / 0.88 / 1); each minion it Revives rises in
+  // a ring of Kalguuran runes for 2 s (spawn_ring: ring_runes, the runes KR_017 and KR_028) with a pulse for 1 s, a column
+  // for 1.5 s and 30 embers for 2 s. note: the runes' number round the ring is the scene's
+  const MARCH = { ember: 0x1e6aff, string: 0x6be1ff };
+  const marchRune = k => artTex('kr_' + k, `particles/fxlib/runes_n_sigils/kalgurran/kr_${k}_rgba`);
+  function marchCast() {
+    const c = { x: pp.x, y: .2, z: pp.z };
+    fx.emit(24, { p: c, r: .4, h: .8, v: .4, up: 1.2, life: 1.7, size: .06, c: MARCH.ember, c2: MARCH.string, k: 2.4, drag: 1 });
+    fx.emit(32, { p: c, r: .5, h: 1.2, v: .3, up: 1.6, life: 2.6, size: .035, c: MARCH.string, k: 2.6, drag: 1 });
+    for (let i = 0; i < 6; i++) { const a0 = i * TAU / 6; for (let j = 0; j < 10; j++) later(j * .08, () => { const a = a0 + j * .5, r = .6 - j * .03; fx.emit(1, { p: { x: pp.x + Math.cos(a) * r, y: .2 + j * .2, z: pp.z + Math.sin(a) * r }, v: .05, up: .3, life: 1.2, size: .3, grow: 1.6, c: MARCH.string, k: .8, drag: 1 }); }); }
+  }
+  function marchRing(p) {
+    const R = .9, ds = [];
+    for (let i = 0; i < 6; i++) { const a = i * TAU / 6; ds.push(fx.decal({ x: p.x + Math.cos(a) * R, z: p.z + Math.sin(a) * R }, .32, marchRune(i % 2 ? '028' : '017'), MARCH.string, { a: .9, k: 2.2, rot: -a + Math.PI / 2 })); }
+    later(1.5, () => ds.forEach(d => d.remove()));
+    fx.ring(p, .3, R * 1.3, MARCH.ember, 1, { k: 2.4 }); fx.pillar(p, .6, 2, MARCH.string, 1.5, 2);
+    fx.emit(30, { p: { x: p.x, y: .1, z: p.z }, r: R, v: .3, up: 1.2, life: 2, size: .05, c: MARCH.ember, c2: MARCH.string, k: 2.4, drag: 1 });
+  }
   // Eternal March: it spends up to its most Runic Ward to Revive your fallen minions, the most powerful first, with total
   // maximum life up to its multiple of the ward spent
   K.march = S => {
@@ -6097,7 +6116,8 @@ export function initScene(el, api) {
     me.fallen.sort((a, b) => b.life - a.life);
     const { used, k } = reviveFallen(Math.min(me.ward, st.skill_eternal_march_maximum_ward_cost) * x);
     if (used) spendWard(used / x);
-    fx.ring(pp, .3, 2, 'holy', .5); say(t('{0}: {1} Revived', S.label, k), 'holy');
+    marchCast(); for (const o of Object.values(tog).flatMap(g => g.objs || [])) if (o.revAt === time) marchRing(o.pos);
+    say(t('{0}: {1} Revived', S.label, k), 'holy');
   };
   // Entangle: a fissure crawling from you toward your aim, its radius long, hitting along it; a plant lasting its duration,
   // up to its most at once. Every its interval a vine (its part) lashes at an enemy within the part's radius of it, up to
