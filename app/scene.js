@@ -3405,6 +3405,20 @@ export function initScene(el, api) {
   // ribbon (chaosbolt_main.trl, main_trail.mat: Vibrance 0.77 / 0.56 / 1.25) and purple embers (chaosbolt.pet,
   // chaos_embers_R.mat: Vibrance 1.04 / 0.75 / 1.5) for 0.2-0.7 s; its impact is a sound only (no effect of its own)
   const CBOLT = { trail: 0x9e73ff, ember: 0xb07fff };
+  // Essence Drain's look (chaos_essencedrain; its tutorial video): a violet bolt trailing its ribbon 2.5 m long
+  // (essenceDrain_Trail: ED_mainBody 0.54 / 0.35 / 1) wrapped in darkness (ED_darknessEnvelop 0.49 / 0.38 / 1, its
+  // shadow nearly black); its impact (essenceDrain_impact) a dark orb for 0.4 s (impacShadowOrb), sparks for 0.3 s
+  // (shatterSparks: 256, 0.48 / 0.3 / 1), embers drifting for up to 4 s (impactEmbers: 256, 0.53 / 0.32 / 1) and dark
+  // wisps (8, 0.65 s); the enemy it drains glows violet, pulsing (essenceDecay: ED_decaySkin 3 / 1.6 / 8) with dark
+  // wisps rising off it (essenceWisp: 32 for 1.25 s). note: the sparks and embers drawn are fewer (40, 30)
+  const EDR = { body: 0x8a59ff, trail: 0x8a59ff, ember: 0x8752ff, spark: 0x7a4cff, dark: 0x0a0614, skin: [.375 * .3, .2 * .3, .3] };
+  function edHit(p) {
+    const c = { x: p.x, y: p.y, z: p.z };
+    fx.emit(6, { p: c, r: .15, v: .4, life: .4, size: .5, grow: 1.4, c: EDR.dark, smoke: true, a: .8, drag: 2 });
+    fx.emit(40, { p: c, r: .1, v: 3, life: .3, size: .05, c: EDR.spark, c2: 'white', k: 2.4, drag: 3 });
+    fx.emit(30, { p: c, r: .2, v: .6, up: .3, life: 3, size: .05, c: EDR.ember, k: 2.2, drag: 1.2 });
+    fx.emit(8, { p: c, r: .1, v: 1.2, up: .5, life: .65, size: .25, grow: 2, c: EDR.dark, smoke: true, a: .6, drag: 1.5 });
+  }
   // Coiling Bolts' look (coiling_bolts: WitchboltPhysical / WitchboltChaos, CoilOfUndoing ProjPhys.ao / ProjChaos.ao): each
   // bolt trails its ribbon (physbolt_main.trl, PhysMain_Trail's colour look-up top 1 / 0.92 / 0.7; chaosbolt_main.trl,
   // ChaosMain_Trail's 1.4 / 0.56 / 2) and embers for 0.5-0.75 s (PhysImpact_Embers 1 / 0.57 / 0.29, ChaosImpact_Embers
@@ -3554,6 +3568,7 @@ export function initScene(el, api) {
     if (every) { ballOrb(m); if (fi && !S.src) ballCharge(); }
     const BW = S.name === 'Bow Shot'; if (BW) { m.children[0].material.color.copy(fx.color(BOW.shaft, 1)); m.children[1].material.color.copy(fx.color(BOW.head, 1.2)); m.children[1].scale.setScalar(.3); }
     const CB = S.name === 'Chaos Bolt'; if (CB) tint(m, CBOLT.trail);
+    const ED = S.name === 'Essence Drain'; if (ED) tint(m, EDR.body);
     const DA = S.name === 'Detonating Arrow' && DARR[S.detonate ? 'charged' : S.fireGain ? 'mid' : 'base']; if (DA) m.children[1].material.color.copy(fx.color(DA.head, 2));
     const CO = S.name === 'Coiling Bolts' && (S.dmg?.parts ? COIL.physical : COIL.chaos); if (CO) tint(m, CO.trail);   // the skill's own bolt is the physical one, its part the chaos one
     const XS = S.name === 'Crossbow Shot', AP = S.name === 'Armour Piercing Rounds', ROUND = XS ? XBOLT : AP && APR; let xp = XS && m.position.clone();   // a crossbow's bolt: its colours, muzzle and hit
@@ -3598,7 +3613,7 @@ export function initScene(el, api) {
         const X = cur.infs?.includes('fire') && infPart(cur, 'fire'), n = X && sh(X).projectiles;   // Fireball: a ring of smaller firebolts
         if (n) for (let k = 0; k < n; k++) shoot({ ...X, aoe: false, P: { ...X.P, explodes: false }, infs: [] }, p, Math.sin(k * TAU / n), Math.cos(k * TAU / n), { range: Math.max(1, (X.G.range || SIM.projRange) + (X.dmg.stats.projectile_maximum_range_override || 0) / 10) });
       }
-      else if (hitD) { hit(hitD, cur, how()); touch(p, .5, cur); if (!CB && !CO) fx.flash(m.position, cur.el, 8, .15, 4); darts(cur, hitD); spearBurst(cur, hitD); }
+      else if (hitD) { hit(hitD, cur, how()); touch(p, .5, cur); if (ED) edHit(m.position); else if (!CB && !CO) fx.flash(m.position, cur.el, 8, .15, 4); darts(cur, hitD); spearBurst(cur, hitD); }
       else fx.emit(6, { p: m.position, v: 1.5, life: .3, size: .14, c: cur.el });
     };
     const q = { pos: m.position, r: cr, dead: false, proj: true, name: S.name,
@@ -3641,7 +3656,7 @@ export function initScene(el, api) {
         if (q.dead) return;
         for (; EW && shardT >= gap && shot < EN; shardT -= gap) { const a = a0 + shot++ * 2.4; shoot({ ...cur, P: { ...cur.P, spiral: false, absorbs: false } }, m.position, Math.sin(a), Math.cos(a), { speed: SIM.projSpeed, shard: true }); }
         for (const s of surged) { const L = s.name !== 'Gemini Surge' && ESURGE[s.el]; if (L) { fx.emit(1, { p: m.position, r: .06, v: .2, life: rnd(.35, 1.2), size: .05, c: L.string, k: 2.4 }); fx.emit(1, { p: m.position, r: .02, v: .05, life: rnd(.4, .55), size: .1, c: L.ribbon, k: 2.2 }); } }   // Elemental and Chaotic Surge's
-        const TB = CO || (CB && CBOLT);
+        const TB = CO || (CB && CBOLT) || (ED && EDR); if (ED && Math.random() < dt * 20) fx.emit(1, { p: m.position, r: .1, v: .2, life: .5, size: .35, grow: 1.6, c: EDR.dark, smoke: true, a: .5, drag: 1 });   // its darkness round the bolt
         if (TB) { fx.trail(m.position, TB.trail, slow); fx.emit(1, { p: m.position, r: .05, v: .3, life: CO ? .62 : .45, size: .05, c: TB.ember, k: 2.4 }); }
         else if (XS) { fx.strip(xp, m.position, .07, XBOLT.trail, .6, { a: .7, k: 2, y: m.position.y }); xp = m.position.clone(); } else if (AP) fx.emit(3, { p: m.position, r: .02, v: .05, life: .22, size: .08, c: APR.trail, c2: APR.ring, k: 2.4 }); else if (BW) fx.emit(2, { p: m.position, r: .01, v: .05, life: .2, size: .06, c: BOW.trail, k: 1 }); else if (every) ballTrail(m, fi); else fx.trail(m.position, cur.el, slow);
         if (S.expr && Math.random() < dt * 40) { const p = m.position; fx.emit(1, { p, r: .1, v: .2, life: 2, size: .12, c: EXPR.ice, c2: 'white', k: 2, drag: 1 }); fx.emit(1, { p, r: .2, v: .3, up: .2, life: 3, size: .03, c: 'white', g: 1, drag: 1 }); fx.emit(1, { p: { x: p.x, y: .1, z: p.z }, r: .2, v: .5, up: .3, life: .7, size: .4, grow: 1.6, c: EXPR.kick, smoke: true, a: .3, drag: 1.5 }); }   // Elemental Expression's Icy Wave
@@ -7502,6 +7517,7 @@ export function initScene(el, api) {
       }
     }
     d.flash = Math.max(0, d.flash - dt); d.wob = Math.max(0, d.wob - dt * 2.2);
+    const ed = d.dots.some(v => v.name === 'Essence Drain' && v.s > 0);   // Essence Drain's decay on it
     const frozen = st.freeze > 0, ct = d.dots.some(v => v.spread), e = f.sack.emissive, xd = d.dots.some(v => v.el !== 'physical'), pd = d.dots.length && !xd;   // a physical one (Corrupted Blood) has nothing on the body in the game (BuffVisuals corrupted_blood): its blood as Bleeding's
     if (!frozen) { let a = Math.atan2(pp.x - d.pos.x, pp.z - d.pos.z) - f.group.rotation.y; a = Math.atan2(Math.sin(a), Math.cos(a)); f.group.rotation.y += a * Math.min(1, dt * 5); }   // they watch you
     d.lunge = Math.max(0, d.lunge - dt * 3.2);
@@ -7515,7 +7531,7 @@ export function initScene(el, api) {
     const nb = Math.min(10, d.dots.reduce((n, v) => n + (v.el === 'physical' ? v.stacks || 1 : 0), 0)); f.blood.visible = nb > 0;   // Corrupted Blood's orbs, one a debuff
     f.blood.children.forEach((o, i) => { const a = time * 1.6 + i / nb * Math.PI * 2; o.visible = i < nb; o.position.set(Math.cos(a) * .45, Math.sin(time * 3 + i) * .05, Math.sin(a) * .45); });
     if (d.flash > 0) e.setRGB(.9, .3, .2).multiplyScalar(d.flash / .18);
-    else if (st.ignite > 0) e.setRGB(.45, .13, 0); else if (st.shock > 0) e.setRGB(.12, .15, .4); else if (ct) e.setRGB(...CONTAGION.skin); else if (st.poison > 0 || xd) e.setRGB(.1, .28, .04);
+    else if (st.ignite > 0) e.setRGB(.45, .13, 0); else if (st.shock > 0) e.setRGB(.12, .15, .4); else if (ct) e.setRGB(...CONTAGION.skin); else if (ed) e.setRGB(...EDR.skin).multiplyScalar(.7 + .3 * Math.sin(time * 4 + d.ph)); else if (st.poison > 0 || xd) e.setRGB(.1, .28, .04);
     else if (st.chill > 0) e.setRGB(.05, .2, .35); else if (d.boils > 0) e.setRGB(...BOIL.skin).multiplyScalar(Math.min(1, .4 + d.boils * .15)); else e.setRGB(0, 0, 0);
     const p = { x: d.pos.x, y: .9 * d.sc, z: d.pos.z };
     cullSoul(d, dt);
@@ -7525,7 +7541,8 @@ export function initScene(el, api) {
     if (ct && Math.random() < dt * 3) fx.emit(1, { p, r: .3, h: .8, v: .1, up: .2, life: rnd(3, 4), size: .18, c: CONTAGION.wisp, k: 1.6, drag: 1 });   // Contagion's oozing wisps
     if ((st.bleed > 0 || pd) && Math.random() < dt * 8) fx.emit(1, { p, r: .25, h: .6, v: .3, life: .6, size: .1, c: 'blood', g: 9, k: 1.2 });
     if ((st.chill > 0 || frozen) && Math.random() < dt * 6) fx.emit(1, { p, r: .4, h: 1.2, v: .1, up: -.3, life: 1, size: .12, c: 'ice' });
-    if (xd && Math.random() < dt * 9) fx.emit(1, { p, r: .3, h: 1, v: .2, up: .7, life: .8, size: .2, c: 'chaos' });
+    if (ed) { if (Math.random() < dt * 12) fx.emit(1, { p, r: .3, h: .9, v: .1, up: .6, life: 1.25, size: .3, grow: 1.6, c: EDR.dark, smoke: true, a: .5, drag: 1 }); if (Math.random() < dt * 6) fx.emit(1, { p, r: .3, h: 1, v: .1, up: .5, life: 1.2, size: .05, c: EDR.ember, k: 2.2, drag: 1 }); }   // its dark wisps
+    else if (xd && Math.random() < dt * 9) fx.emit(1, { p, r: .3, h: 1, v: .2, up: .7, life: .8, size: .2, c: 'chaos' });
     const top = d === topD, loss = (d.blood || 0) / d.max, sig = top ? 'top' : Math.ceil(d.life / d.max * 48) + ':' + (d.maxEs ? Math.ceil(d.es / d.maxEs * 48) : '') + ':' + Math.ceil(loss * 48);
     if (sig !== d.sig) { d.sig = sig; f.draw(top ? {} : { life: d.life / d.max, es: d.maxEs ? d.es / d.maxEs : null, loss }); }
   }
