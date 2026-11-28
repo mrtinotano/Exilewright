@@ -9733,10 +9733,10 @@
    },
    "radius": null,
    "projectile": true,
-   "projectile_speed": null,
+   "projectile_speed": 380.0,
    "projectile_range": null,
    "duration_ms": null,
-   "projectile_collision": null,
+   "projectile_collision": 2,
    "weapons": null,
    "meta_support": null
   },
@@ -9918,10 +9918,10 @@
    },
    "radius": null,
    "projectile": true,
-   "projectile_speed": null,
+   "projectile_speed": 380.0,
    "projectile_range": null,
    "duration_ms": null,
-   "projectile_collision": null,
+   "projectile_collision": 2,
    "weapons": null,
    "flags": [
     "always_chain_from_cursed_enemies"
@@ -10298,10 +10298,10 @@
    },
    "radius": null,
    "projectile": true,
-   "projectile_speed": null,
+   "projectile_speed": 104.0,
    "projectile_range": 100,
    "duration_ms": null,
-   "projectile_collision": null,
+   "projectile_collision": 2,
    "weapons": null,
    "meta_support": null
   },
@@ -10562,10 +10562,10 @@
    },
    "radius": null,
    "projectile": true,
-   "projectile_speed": null,
+   "projectile_speed": 540.0,
    "projectile_range": null,
    "duration_ms": 1500,
-   "projectile_collision": null,
+   "projectile_collision": 1,
    "weapons": [
     "Bows"
    ],
@@ -13556,10 +13556,10 @@
    },
    "radius": null,
    "projectile": true,
-   "projectile_speed": null,
+   "projectile_speed": 300.0,
    "projectile_range": null,
    "duration_ms": 700,
-   "projectile_collision": null,
+   "projectile_collision": 2,
    "weapons": null,
    "meta_support": null
   },
@@ -15233,10 +15233,10 @@
    },
    "radius": null,
    "projectile": true,
-   "projectile_speed": null,
+   "projectile_speed": 326.0,
    "projectile_range": null,
    "duration_ms": null,
-   "projectile_collision": null,
+   "projectile_collision": 1,
    "weapons": [
     "Bows"
    ],
@@ -15377,10 +15377,10 @@
    },
    "radius": null,
    "projectile": true,
-   "projectile_speed": null,
+   "projectile_speed": 600.0,
    "projectile_range": null,
    "duration_ms": null,
-   "projectile_collision": null,
+   "projectile_collision": 0,
    "weapons": [
     "Crossbows"
    ],
@@ -15567,10 +15567,10 @@
     "40": 15
    },
    "projectile": true,
-   "projectile_speed": null,
+   "projectile_speed": 80.0,
    "projectile_range": null,
    "duration_ms": null,
-   "projectile_collision": null,
+   "projectile_collision": 2,
    "weapons": [
     "Crossbows"
    ],
@@ -15980,10 +15980,10 @@
     "40": 18
    },
    "projectile": true,
-   "projectile_speed": null,
+   "projectile_speed": 120.0,
    "projectile_range": null,
    "duration_ms": null,
-   "projectile_collision": null,
+   "projectile_collision": 2,
    "weapons": [
     ""
    ],
@@ -16408,10 +16408,10 @@
     "40": 18
    },
    "projectile": true,
-   "projectile_speed": null,
+   "projectile_speed": 120.0,
    "projectile_range": null,
    "duration_ms": null,
-   "projectile_collision": null,
+   "projectile_collision": 2,
    "weapons": [
     ""
    ],
@@ -16679,10 +16679,10 @@
     "40": 18
    },
    "projectile": true,
-   "projectile_speed": null,
+   "projectile_speed": 120.0,
    "projectile_range": null,
    "duration_ms": null,
-   "projectile_collision": null,
+   "projectile_collision": 2,
    "weapons": [
     ""
    ],
@@ -16951,10 +16951,10 @@
     "40": 18
    },
    "projectile": true,
-   "projectile_speed": null,
+   "projectile_speed": 120.0,
    "projectile_range": null,
    "duration_ms": null,
-   "projectile_collision": null,
+   "projectile_collision": 2,
    "weapons": [
     ""
    ],
@@ -17231,10 +17231,10 @@
     "40": 18
    },
    "projectile": true,
-   "projectile_speed": null,
+   "projectile_speed": 120.0,
    "projectile_range": null,
    "duration_ms": null,
-   "projectile_collision": null,
+   "projectile_collision": 2,
    "weapons": [
     ""
    ],
@@ -28120,10 +28120,10 @@
    },
    "radius": null,
    "projectile": true,
-   "projectile_speed": null,
+   "projectile_speed": 300.0,
    "projectile_range": null,
    "duration_ms": 1300,
-   "projectile_collision": null,
+   "projectile_collision": 2,
    "weapons": null,
    "parts": {
     "EmberFusilladeBeamPlayer": {
@@ -32681,10 +32681,10 @@
     "40": 16
    },
    "projectile": true,
-   "projectile_speed": null,
+   "projectile_speed": 75.0,
    "projectile_range": null,
    "duration_ms": null,
-   "projectile_collision": null,
+   "projectile_collision": 2,
    "weapons": [
     "Crossbows"
    ],
@@ -39160,10 +39160,10 @@
    },
    "radius": null,
    "projectile": true,
-   "projectile_speed": null,
+   "projectile_speed": 120.0,
    "projectile_range": null,
    "duration_ms": null,
-   "projectile_collision": null,
+   "projectile_collision": 2,
    "weapons": [
     "Shields",
     ""
@@ -41717,10 +41717,10 @@
     "40": 10
    },
    "projectile": true,
-   "projectile_speed": null,
+   "projectile_speed": 40.0,
    "projectile_range": null,
    "duration_ms": null,
-   "projectile_collision": null,
+   "projectile_collision": 1,
    "weapons": null,
    "meta_support": null
   },
@@ -60649,10 +60649,10 @@
    },
    "radius": null,
    "projectile": true,
-   "projectile_speed": null,
+   "projectile_speed": 425.0,
    "projectile_range": null,
    "duration_ms": null,
-   "projectile_collision": null,
+   "projectile_collision": 2,
    "weapons": null,
    "meta_support": null
   },
@@ -64681,10 +64681,10 @@
     "40": 22
    },
    "projectile": true,
-   "projectile_speed": null,
+   "projectile_speed": 75.0,
    "projectile_range": null,
    "duration_ms": null,
-   "projectile_collision": null,
+   "projectile_collision": 2,
    "weapons": [
     "Talismans"
    ],
@@ -66676,10 +66676,10 @@
    },
    "radius": null,
    "projectile": true,
-   "projectile_speed": null,
+   "projectile_speed": 112.5,
    "projectile_range": null,
    "duration_ms": null,
-   "projectile_collision": null,
+   "projectile_collision": 2,
    "weapons": null,
    "parts": {
     "EssenceDrainDotPlayer": {
@@ -70346,10 +70346,10 @@
    },
    "radius": null,
    "projectile": true,
-   "projectile_speed": null,
+   "projectile_speed": 200.0,
    "projectile_range": null,
    "duration_ms": null,
-   "projectile_collision": null,
+   "projectile_collision": 2,
    "weapons": [
     "Crossbows"
    ],
@@ -73310,10 +73310,10 @@
    },
    "radius": null,
    "projectile": true,
-   "projectile_speed": null,
+   "projectile_speed": 22.5,
    "projectile_range": null,
    "duration_ms": null,
-   "projectile_collision": null,
+   "projectile_collision": 2,
    "weapons": null,
    "meta_support": null
   },
@@ -77662,10 +77662,10 @@
     "40": 12
    },
    "projectile": true,
-   "projectile_speed": null,
+   "projectile_speed": 325.0,
    "projectile_range": null,
    "duration_ms": 6000,
-   "projectile_collision": null,
+   "projectile_collision": 2,
    "weapons": [
     "Spears"
    ],
@@ -82411,10 +82411,10 @@
     "40": 25
    },
    "projectile": true,
-   "projectile_speed": null,
+   "projectile_speed": 326.0,
    "projectile_range": null,
    "duration_ms": null,
-   "projectile_collision": null,
+   "projectile_collision": 1,
    "weapons": [
     "Crossbows"
    ],
@@ -90542,10 +90542,10 @@
     "40": 27
    },
    "projectile": true,
-   "projectile_speed": null,
+   "projectile_speed": 80.0,
    "projectile_range": null,
    "duration_ms": null,
-   "projectile_collision": null,
+   "projectile_collision": 2,
    "weapons": [
     "Crossbows"
    ],
@@ -91260,10 +91260,10 @@
     "40": 27
    },
    "projectile": true,
-   "projectile_speed": null,
+   "projectile_speed": 80.0,
    "projectile_range": null,
    "duration_ms": null,
-   "projectile_collision": null,
+   "projectile_collision": 2,
    "weapons": [
     "Crossbows"
    ],
@@ -94756,10 +94756,10 @@
    },
    "radius": null,
    "projectile": true,
-   "projectile_speed": null,
+   "projectile_speed": 270.0,
    "projectile_range": null,
    "duration_ms": null,
-   "projectile_collision": null,
+   "projectile_collision": 2,
    "weapons": null,
    "part": {
     "bone_spear_power_charged_aoe_+": 7,
@@ -96872,10 +96872,10 @@
     "40": 8
    },
    "projectile": true,
-   "projectile_speed": null,
+   "projectile_speed": 326.0,
    "projectile_range": null,
    "duration_ms": null,
-   "projectile_collision": null,
+   "projectile_collision": 1,
    "weapons": [
     "Bows"
    ],
@@ -97300,10 +97300,10 @@
    },
    "radius": null,
    "projectile": true,
-   "projectile_speed": null,
+   "projectile_speed": 540.0,
    "projectile_range": null,
    "duration_ms": 1500,
-   "projectile_collision": null,
+   "projectile_collision": 1,
    "weapons": [
     "Bows"
    ],
@@ -97852,10 +97852,10 @@
     "40": 20
    },
    "projectile": true,
-   "projectile_speed": null,
+   "projectile_speed": 326.0,
    "projectile_range": null,
    "duration_ms": 20000,
-   "projectile_collision": null,
+   "projectile_collision": 1,
    "weapons": [
     "Bows"
    ],
@@ -98123,10 +98123,10 @@
    },
    "radius": null,
    "projectile": true,
-   "projectile_speed": null,
+   "projectile_speed": 326.0,
    "projectile_range": null,
    "duration_ms": null,
-   "projectile_collision": null,
+   "projectile_collision": 1,
    "weapons": [
     "Bows"
    ],
@@ -98780,10 +98780,10 @@
     "40": 18
    },
    "projectile": true,
-   "projectile_speed": null,
+   "projectile_speed": 326.0,
    "projectile_range": null,
    "duration_ms": null,
-   "projectile_collision": null,
+   "projectile_collision": 1,
    "weapons": [
     "Bows"
    ],
@@ -102359,10 +102359,10 @@
     "40": 8
    },
    "projectile": true,
-   "projectile_speed": null,
+   "projectile_speed": 326.0,
    "projectile_range": null,
    "duration_ms": 8000,
-   "projectile_collision": null,
+   "projectile_collision": 1,
    "weapons": [
     "Bows"
    ],
@@ -103589,10 +103589,10 @@
    },
    "radius": null,
    "projectile": true,
-   "projectile_speed": null,
+   "projectile_speed": 300.0,
    "projectile_range": null,
    "duration_ms": null,
-   "projectile_collision": null,
+   "projectile_collision": 2,
    "weapons": [
     "Spears"
    ],
@@ -109493,10 +109493,10 @@
    },
    "radius": null,
    "projectile": true,
-   "projectile_speed": null,
+   "projectile_speed": 420.0,
    "projectile_range": null,
    "duration_ms": null,
-   "projectile_collision": null,
+   "projectile_collision": 0,
    "weapons": [
     "Crossbows"
    ],
@@ -110044,10 +110044,10 @@
    },
    "radius": null,
    "projectile": true,
-   "projectile_speed": null,
+   "projectile_speed": 400.0,
    "projectile_range": null,
    "duration_ms": null,
-   "projectile_collision": null,
+   "projectile_collision": 0,
    "weapons": [
     "Crossbows"
    ],
@@ -110589,10 +110589,10 @@
     "40": 40
    },
    "projectile": true,
-   "projectile_speed": null,
+   "projectile_speed": 200.0,
    "projectile_range": null,
    "duration_ms": null,
-   "projectile_collision": null,
+   "projectile_collision": 2,
    "weapons": [
     "Crossbows"
    ],
@@ -111172,10 +111172,10 @@
    },
    "radius": null,
    "projectile": true,
-   "projectile_speed": null,
+   "projectile_speed": 325.0,
    "projectile_range": null,
    "duration_ms": null,
-   "projectile_collision": null,
+   "projectile_collision": 0,
    "weapons": [
     "Crossbows"
    ],
@@ -111504,10 +111504,10 @@
    },
    "radius": null,
    "projectile": true,
-   "projectile_speed": null,
+   "projectile_speed": 234.0,
    "projectile_range": null,
    "duration_ms": null,
-   "projectile_collision": null,
+   "projectile_collision": 0,
    "weapons": [
     "Crossbows"
    ],
@@ -111893,10 +111893,10 @@
     "40": 19
    },
    "projectile": true,
-   "projectile_speed": null,
+   "projectile_speed": 342.0,
    "projectile_range": null,
    "duration_ms": null,
-   "projectile_collision": null,
+   "projectile_collision": 0,
    "weapons": [
     "Crossbows"
    ],
@@ -112268,10 +112268,10 @@
    },
    "radius": null,
    "projectile": true,
-   "projectile_speed": null,
+   "projectile_speed": 325.0,
    "projectile_range": null,
    "duration_ms": null,
-   "projectile_collision": null,
+   "projectile_collision": 0,
    "weapons": [
     "Crossbows"
    ],
@@ -112598,10 +112598,10 @@
    },
    "radius": null,
    "projectile": true,
-   "projectile_speed": null,
+   "projectile_speed": 400.0,
    "projectile_range": null,
    "duration_ms": null,
-   "projectile_collision": null,
+   "projectile_collision": 0,
    "weapons": [
     "Crossbows"
    ],
@@ -113316,10 +113316,10 @@
     "40": 27
    },
    "projectile": true,
-   "projectile_speed": null,
+   "projectile_speed": 280.0,
    "projectile_range": null,
    "duration_ms": null,
-   "projectile_collision": null,
+   "projectile_collision": 0,
    "weapons": [
     "Crossbows"
    ],
@@ -113813,10 +113813,10 @@
     "40": 10
    },
    "projectile": true,
-   "projectile_speed": null,
+   "projectile_speed": 140.0,
    "projectile_range": null,
    "duration_ms": null,
-   "projectile_collision": null,
+   "projectile_collision": 2,
    "weapons": [
     "Crossbows"
    ],
@@ -114149,10 +114149,10 @@
    },
    "radius": null,
    "projectile": true,
-   "projectile_speed": null,
+   "projectile_speed": 292.5,
    "projectile_range": null,
    "duration_ms": null,
-   "projectile_collision": null,
+   "projectile_collision": 0,
    "weapons": [
     "Crossbows"
    ],
@@ -114821,10 +114821,10 @@
    },
    "radius": null,
    "projectile": true,
-   "projectile_speed": null,
+   "projectile_speed": 720.0,
    "projectile_range": null,
    "duration_ms": null,
-   "projectile_collision": null,
+   "projectile_collision": 1,
    "weapons": [
     "Crossbows"
    ],
@@ -115321,10 +115321,10 @@
    },
    "radius": null,
    "projectile": true,
-   "projectile_speed": null,
+   "projectile_speed": 500.0,
    "projectile_range": null,
    "duration_ms": null,
-   "projectile_collision": null,
+   "projectile_collision": 0,
    "weapons": [
     "Crossbows"
    ],
@@ -115861,10 +115861,10 @@
     "40": 8
    },
    "projectile": true,
-   "projectile_speed": null,
+   "projectile_speed": 200.0,
    "projectile_range": null,
    "duration_ms": 10000,
-   "projectile_collision": null,
+   "projectile_collision": 2,
    "weapons": [
     "Crossbows"
    ],
@@ -116403,10 +116403,10 @@
    },
    "radius": null,
    "projectile": true,
-   "projectile_speed": null,
+   "projectile_speed": 350.0,
    "projectile_range": null,
    "duration_ms": null,
-   "projectile_collision": null,
+   "projectile_collision": 0,
    "weapons": [
     "Crossbows"
    ],
@@ -117383,10 +117383,10 @@
    },
    "radius": null,
    "projectile": true,
-   "projectile_speed": null,
+   "projectile_speed": 326.0,
    "projectile_range": null,
    "duration_ms": 20000,
-   "projectile_collision": null,
+   "projectile_collision": 2,
    "weapons": [
     "Bows"
    ],
@@ -122464,10 +122464,10 @@
     "40": 10
    },
    "projectile": true,
-   "projectile_speed": null,
+   "projectile_speed": 217.3,
    "projectile_range": null,
    "duration_ms": null,
-   "projectile_collision": null,
+   "projectile_collision": 1,
    "weapons": [
     "Bows"
    ],
@@ -130187,10 +130187,10 @@
    },
    "radius": null,
    "projectile": true,
-   "projectile_speed": null,
+   "projectile_speed": 300.0,
    "projectile_range": null,
    "duration_ms": null,
-   "projectile_collision": null,
+   "projectile_collision": 3,
    "weapons": [
     "Spears"
    ],
@@ -134402,10 +134402,10 @@
     "40": 20
    },
    "projectile": true,
-   "projectile_speed": null,
+   "projectile_speed": 300.0,
    "projectile_range": null,
    "duration_ms": 6000,
-   "projectile_collision": null,
+   "projectile_collision": 2,
    "weapons": [
     "Spears"
    ],
@@ -136057,10 +136057,10 @@
     "40": 5
    },
    "projectile": true,
-   "projectile_speed": null,
+   "projectile_speed": 40.0,
    "projectile_range": null,
    "duration_ms": 8000,
-   "projectile_collision": null,
+   "projectile_collision": 1,
    "weapons": null,
    "hit": {
     "label": "Caltrops",
@@ -137099,10 +137099,10 @@
     "40": 21
    },
    "projectile": true,
-   "projectile_speed": null,
+   "projectile_speed": 150.0,
    "projectile_range": null,
    "duration_ms": 6000,
-   "projectile_collision": null,
+   "projectile_collision": 2,
    "weapons": [
     "Talismans"
    ],

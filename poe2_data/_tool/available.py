@@ -368,7 +368,8 @@ mods = load('Mods')
 
 # --- skill geometry for the 3D scene. Units are game units (10 = 1 m).
 # radius: active_skill_base_area_of_effect_radius per gem level. Projectile speed: Projectiles.ProjectileSpeed / 10 = units/s
-# (poedb: Fireball 1040 -> 104 units/s); only exact name matches, there is no table linking a player skill to its projectile.
+# (poedb: Fireball 1040 -> 104 units/s). The projectile is the one named as the gem, else the first default (Variant 0)
+# of the gem's skill's SkillArtVariations.ProjectileArt (Eye of Winter: FrozenSphere; the art table is the only link).
 # Player base speed: Pathfinding.base_speed in metadata/characters/character.ot (units/s).
 ge_tab, gfx, ss_tab = load('GrantedEffects'), load('GemEffects'), load('GrantedEffectStatSets')
 ss_lvl = {}
@@ -376,6 +377,13 @@ for r in load('GrantedEffectStatSetsPerLevel'):
     ss_lvl.setdefault(r['StatSet'], []).append(r)
 proj_tab = load('Projectiles')
 proj_by_id = {p['Id'].lower(): p for p in proj_tab}
+proj_art = load('ProjectilesArtVariations')
+art_proj = {}   # ActiveSkill / GrantedEffect row -> its default projectile
+for r in sorted(load('SkillArtVariations'), key=lambda r: len(r['ActiveSkill'] or []) + len(r['GrantedEffect'] or [])):   # the most specific row first
+    p = next((proj_tab[a['Projectiles'][0]] for a in (proj_art[i] for i in r['ProjectileArt']) if a['Variant'] == 0 and a['Projectiles']), None)
+    for k in ('ActiveSkill', 'GrantedEffect'):
+        for i in r[k] or []:
+            if p: art_proj.setdefault((k, i), p)
 ge_lvl = {}
 for r in load('GrantedEffectsPerLevel'):
     ge_lvl.setdefault(id(ge_tab[r['GrantedEffect']]), []).append(r)
@@ -509,7 +517,8 @@ for g in sorted(gems, key=lambda g: g['source'] == 'gem_cutting'):   # skills go
                 for lv in part_levels.values():
                     del lv[k]
         part_levels = {l: x for l, x in part_levels.items() if x}
-    p = proj_by_id.get('metadata/projectiles/' + g['name'].replace(' ', '').replace("'", '').lower())
+    p = proj_by_id.get('metadata/projectiles/' + g['name'].replace(' ', '').replace("'", '').lower()) or next(
+        (art_proj[k] for x in effects for k in (('GrantedEffect', x['_index']), ('ActiveSkill', x['ActiveSkill'])) if k in art_proj), None)
     # the quality of the first of the gem's skills that has one, and the Gemling's of the first that has one (Blasphemy's
     # is its curses', Bloodhound's Mark's its explosion's)
     qs = [quality_tab[i] for i in [fx['GrantedEffect'], *fx['AdditionalGrantedEffects']] if i in quality_tab]

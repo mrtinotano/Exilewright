@@ -3634,9 +3634,8 @@ export function initScene(el, api) {
   // spiral ribbons for 0.8 s (0.868 / 0.896 / 1), snow for 1.5-2.5 s (0.875 / 0.927 / 1 and 0.6 / 0.757 / 1) and a flash.
   // Its shards (shard.pet): an ice core (0.868 / 0.935 / 1) and sparks for 1.2-1.8 s (0.56 / 0.697 / 0.933). Where it
   // ends (proj_end.pet): a shimmer for 0.5 s, a shockwave for 0.4 s (0.8 / 0.88 / 1) and 128 snow for 1.5-2.5 s.
-  // Speeds: Projectiles FrozenSphere 225 and FrozenSphereShard 1000 (/ 100: m/s; skills.json misses them, the gem's name
-  // is not its projectile's). note: Frost Bolt's smoke behind it, the infused trails and auras are left out; counts, speeds and sizes are the scene's
-  const EOW = { speed: 2.25, shard: 10, ribbon: 0xdde4ff, snow: 0xdfecff, snow2: 0x99c1ff, core: 0xddeeff, spark: 0x99beff, wave: 0xcce0ff };
+  // Its shards' speed: Projectiles FrozenSphereShard 1000 (/ 100: m/s; the Eye's own, FrozenSphere, is in skills.json). note: Frost Bolt's smoke behind it, the infused trails and auras are left out; counts, speeds and sizes are the scene's
+  const EOW = { shard: 10, ribbon: 0xdde4ff, snow: 0xdfecff, snow2: 0x99c1ff, core: 0xddeeff, spark: 0x99beff, wave: 0xcce0ff };
   function eowFly(m, dt) {
     const p = m.position, t = time * 9;
     for (let i = 0; i < 4; i++) { const a = t + i * Math.PI / 2, r = .3 + .15 * Math.sin(t * .7 + i); fx.emit(2, { p: { x: p.x + Math.cos(a) * r, y: p.y + Math.sin(a) * r * .6, z: p.z + Math.sin(a) * r }, r: .03, v: .1, life: .8, size: .1, c: EOW.ribbon, c2: 'white', k: 2.2, drag: 1 }); }
@@ -3654,7 +3653,7 @@ export function initScene(el, api) {
     const HM = !o.forked && !o.back && S.dmg?.stats?.shockchain_arrow_X_additional_chains_on_first_hitting_shocked_or_electrocuted_enemy
       && near(from, o.range || S.G.range || SIM.projRange, e => litUp(e) && inCone(from, Math.atan2(dz, dx), Math.PI / 2, e.pos));
     if (HM) { const l = dist(HM.pos, from) || 1; dx = (HM.pos.x - from.x) / l; dz = (HM.pos.z - from.z) / l; }
-    const G = S.G, P = S.P, speed = o.speed || G.speed || (P.spiral && !o.shard ? EOW.speed : SIM.projSpeed), slow = !o.speed && (speed < 5.5 || P.spiral || P.wind);
+    const G = S.G, P = S.P, speed = o.speed || G.speed || SIM.projSpeed, slow = !o.speed && (speed < 5.5 || P.spiral || P.wind);
     const cr = Math.max(.15, G.collision || 0), m = P.attack && !P.wind ? fx.arrow(S.el) : fx.orb(S.el, slow ? .26 : .14);
     let left = o.range || (G.speed ? G.range : SIM.projRange), pulse = .2, cur = S, a0 = Math.atan2(dx, dz), trail = 0, spd = speed * (o.speed ? 1 : S.dmg?.projSpeed || 1), burn = 0, spd0 = spd;
     // Ball Lightning: its hits on the enemies around it at its frequency; with a Fire Infusion consumed it slows down over
