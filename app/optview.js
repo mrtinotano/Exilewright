@@ -79,7 +79,7 @@ export function initOpt(el, ctx) {
       for (const p of [{ key: '', tab: SK.skills[g.name]?.tab }, ...subsOf(g, s)]) {
         const name = p.key ? tabName(p.tab, G) : tn(G);   // the gem's own: by its name (its tab says "Warcry")
         const items = SKILL_KEYS.filter(key => rate(key, b, withSub(g, p.key), sum) != null)
-          .map(key => ({ id: p.key ? key + '|' + p.key : key, key, sub: p.key, label: t(OBJECTIVES[key].short || OBJECTIVES[key].label), text: `${name} · ${t(OBJECTIVES[key].short || OBJECTIVES[key].label)}`,
+          .map(key => ({ key, label: t(OBJECTIVES[key].short || OBJECTIVES[key].label) })).map(({ key, label }) => ({ id: p.key ? key + '|' + p.key : key, key, sub: p.key, label, text: `${name} · ${label}`,
             tip: key === 'dps' && !p.key && !dealt(s) ? t('Damage of the skills it sets off') : '' }));
         if (items.length) groups.push({ name, items });
       } }
@@ -217,7 +217,7 @@ export function initOpt(el, ctx) {
   // supports change a skill: the skill objectives picked rate them (balanced: by its damage, the toughness does not
   // change); none picked, its damage per second
   const supGoals = gs => { const l = [], seen = new Set();
-    for (const x of gs) { if (!OBJECTIVES[x.key].skill) continue; const y = x.key === 'mix' ? { ...x, key: 'dps', id: x.id.replace(/^mix/, 'dps'), text: x.text } : x; if (!seen.has(y.id)) { seen.add(y.id); l.push(y); } }
+    for (const x of gs) { if (!OBJECTIVES[x.key].skill) continue; const y = x.key === 'mix' ? { ...x, key: 'dps', id: x.id.replace(/^mix/, 'dps'), text: x.text.replace(t(OBJECTIVES.mix.label), t(OBJECTIVES.dps.short)) } : x; if (!seen.has(y.id)) { seen.add(y.id); l.push(y); } }
     return l.length ? l : [{ id: 'dps', key: 'dps', sub: '', text: t(OBJECTIVES.dps.label) }]; };
   const socketsFor = g => Math.max(1, Math.min(SK.max_support_sockets || 5, typed.sockets ?? g?.sockets ?? 2));
   // between two stretches of the search: a message, since a timer waits a whole second in a window that is covered (the game over it)
@@ -231,7 +231,7 @@ export function initOpt(el, ctx) {
     U = null; render();
     const veil = veilOf(me); veil.say(t('Calculating…'));
     await new Promise(r => setTimeout(r, 30));   // the veil gets on screen first
-    const r = await bestSupports({ b, g, sum, key: gs[0].key, rate: gx => F(b, sum, gx), sockets, lineage: S.lineage, limited: S.limited, capacity: S.cap, stop: () => me.stop,
+    const r = await bestSupports({ b, g, sum, rate: gx => F(b, sum, gx), sockets, lineage: S.lineage, limited: S.limited, capacity: S.cap, stop: () => me.stop,
       tick: p => { veil.say(t('{0} of {1} combinations tried…', fmt(p.done), fmt(p.of))); return breath(); } }).finally(veil.remove);
     if (!me.stop) U = { rev, gs, F, sockets, r };
     render();

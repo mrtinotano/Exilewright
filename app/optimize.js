@@ -188,7 +188,7 @@ const TOP = 22;   // supports that go into the combinations: the best by themsel
 const LIMITS = /gain a (long )?cooldown|can only be used|cannot be used (until|unless)/i;
 export const limitsUse = name => LIMITS.test(SK.supports?.[name]?.text || '');
 
-// The supports that raise objective `key` (dps / speed) of gem g of build b the most, for `sockets` sockets:
+// The supports that raise rate(gem) (the Optimizer's objectives) of gem g of build b the most, for `sockets` sockets:
 // every compatible support the data can calculate is tried alone, then every combination of the best ones, since
 // their multipliers stack with each other. Game rules kept: supported skill types, one support per family in a
 // skill, and (capacity: true) the support gem capacity the attributes give, minus what the other skills use.
@@ -196,12 +196,12 @@ export const limitsUse = name => LIMITS.test(SK.supports?.[name]?.text || '');
 // without data to calculate), compatible, cap: {str,dex,int} sockets left per colour or null, stopped }, or { error }.
 // The combinations are rated a stretch at a time, so the page stays alive: tick({ done, of }) is awaited between
 // stretches and stop() ends the search.
-// rate(gem with those supports): another number to raise instead of `key` (the Optimizer's objectives together)
-export async function bestSupports({ b, g, sum, key = 'dps', rate: by, sockets = g.sockets ?? 2, lineage = false, limited = false, capacity = true, keep = 3, tick, stop }) {
+// rate(gem with those supports): the number to raise (the Optimizer's objectives together)
+export async function bestSupports({ b, g, sum, rate: by, sockets = g.sockets ?? 2, lineage = false, limited = false, capacity = true, keep = 3, tick, stop }) {
   const G = GEM[g.name];
   if (!G || G.kind === 'support') return { error: 'Add a skill to the build first' };
   if (G.cannot_be_supported) return { error: 'Cannot be supported' };
-  const f = names => by ? by({ ...g, supports: names }) : score(key, b, sum, { ...g, supports: names });
+  const f = names => by({ ...g, supports: names });
   const base = f([]);
   if (base == null) return { error: skill({ ...g, supports: [] }, b, sum).reason || 'This skill does not deal direct damage' };
   const types = typeSets(g.name, metaAdds(b, g));   // each of its skills', in a meta gem with the types it gives the skill
