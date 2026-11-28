@@ -1431,6 +1431,7 @@ export function initScene(el, api) {
   const SURGE = { lightning: 0xb6daff, chaos: 0xa262ff, fire: 0xffccaa, necro: 0xb3ffba }, STAR = 0x8080ff;
   const CAST_ON = { 'Cast on Block': ['lightning', 'lightning'], 'Cast on Charm Use': ['lightning', 'lightning'], "Thundergod's Wrath": ['lightning', 'lightning'],
     'Cast on Critical': ['INT', 'chaos'], 'Cast on Dodge': ['DEX', 'chaos'], 'Cast on Elemental Ailment': ['elemental', 'fire'], 'Cast on Minion Death': ['necro', 'necro'],
+    'Fire Spell on Hit': ['fire', 'fire'],   // cast_fire_spell_on_hit: activate_fire.epk, crit_activate, fire_surge
     'Barrier Invocation': ['eshield', 'chaos'], 'Elemental Invocation': ['elemental', 'chaos'], "Reaper's Invocation": ['STR', 'chaos'], Spellslinger: ['eshield', 'chaos'] };
   // other persistent skills with an activation of this family and nothing else: Charge Regulation (charge_mastery_activation:
   // activate_silver.epk, activationSilver_skin 1.23 / 1.33 / 2), Combat Frenzy (combat_frenzy_activation: activate_DEX.epk)
@@ -1440,6 +1441,7 @@ export function initScene(el, api) {
     fx.flash(pp, col, 8, .3, 5); fx.glow(c, 1.6, col, .35, 2.5);
     fx.emit(24, { p: c, r: .35, h: 1, v: 1.6, life: .75, size: .05, c: col, c2: 'white', k: 2.4, drag: 2 });   // its strings
     if (a === 'lightning') for (let j = 0; j < 16; j++) { const q = rnd(TAU); fx.bolt(c, V(c.x + Math.cos(q) * 1.3, c.y + rnd(-.7, .9), c.z + Math.sin(q) * 1.3), col, rnd(.09, .45), .03); }
+    if (a === 'fire') fx.emit(4, { p: c, r: .25, v: .8, up: 1, life: rnd(.25, .65), size: .35, grow: 1.6, c: SKIN.fire, k: 2.2, drag: 2 });   // activate_fire_Core: 4 flames
     if (a === 'elemental') {
       fx.emit(4, { p: c, r: .3, v: 1.2, up: 1, life: .65, size: .35, grow: 1.6, c: SKIN.fire, k: 2.2, drag: 2 });
       fx.emit(6, { p: c, r: .3, v: 2, up: .5, life: 1.1, size: .08, c: SKIN.cold, k: 2.2, g: 4, drag: 1 });
