@@ -5735,6 +5735,54 @@ export function initScene(el, api) {
     fx.emit(24, { p: at, r: .3, v: r * 2.5, up: 1.5, life: 1.3, size: .07, c: BST.spark, c2: 0xffffff, k: 2.2, drag: 1 });
     shake = Math.max(shake, Math.min(.4, r * .08));
   }
+  // Explosive Spear's look (spear_mine: projectile_01.ao, explosion_01.ao midup.pet; its tutorial video). The spear flies
+  // trailing flame, its head hot (base_head 0.53 / 0.47 / 0.42), and lodges (firey_blade.pet): a flash of flame on the
+  // ground for 0.1 s, a ring and a shockwave for 0.35 s, a burst for 0.25 s (stunOomph 42 / 9.28 / 2.1), 16 spikes for
+  // 0.075-0.175 s, 32 sparks for 0.8-1 s, 32 more for 0.5-1 s, 8 puffs of dust and 8 small rocks for 4-8 s; while it waits
+  // flames lick its blade (chargedSpear, 0.6-0.8 s each) over its glowing ball (spearPrimed_GlowBall, 3 s), drawn as the
+  // pulsing glow on the ground the video shows. It explodes (midup.pet): a blurred sphere for 0.3 s, a flash for 0.15 s, a
+  // ring for 0.3 s, 2 streaks shooting up for 0.35 s and a spike for 0.2 s, 32 flames for 0.25-0.35 s, 8 puffs of dark
+  // smoke for 0.8-1.2 s, 128 sparks for 1-2 s and its scorch for 4 s (0.009 grey). note: the flames' and sparks' colour is
+  // their texture's (the scene's fire), the counts, sizes and speeds the scene's
+  const ESPR = { head: 0xffe2c9, ember: 0xff7038, flame: 0xff8a2e, spark: 0xffb070, oomph: 0xff380d, glow: 0xff6a1a, dust: 0x5a5650, rock: 0x2b2a28, smoke: 0x1a1a1a, scorch: 0x020202 };
+  function espLand(c) {
+    const q = { x: c.x, y: .3, z: c.z };
+    fx.flash(q, ESPR.flame, 10, .1, 4); fx.ring(c, .1, .9, ESPR.flame, .35, { a: .8 }); fx.ball(q, .4, ESPR.oomph, .25, 2.2);
+    fx.emit(16, { p: q, r: .05, v: 4, up: 1, life: rnd(.075, .175), size: .05, c: ESPR.spark, c2: 'white', k: 2.8, drag: 2 });
+    fx.emit(48, { p: q, r: .1, v: 2.5, up: 2, life: rnd(.5, 1), size: .035, c: ESPR.spark, c2: 'white', k: 2.4, g: 6, drag: 1 });
+    fx.emit(8, { p: { x: c.x, y: .1, z: c.z }, r: .2, v: .8, up: .6, life: rnd(.25, 1), size: .35, grow: 1.8, c: ESPR.dust, smoke: true, a: .4, drag: 1.5 });
+    fx.emit(8, { p: q, r: .1, v: 1.5, up: 2.5, life: 1, size: .06, c: ESPR.rock, smoke: true, a: 1, g: 12 });
+  }
+  function espBlast(c, R) {
+    const q = { x: c.x, y: .5, z: c.z };
+    fx.ball(q, R * .5, ESPR.flame, .3, 2.4); fx.flash(q, ESPR.flame, 30 + R * 20, .15, 8 + R * 3); fx.glow(q, R * .8, ESPR.spark, .15, 3);
+    fx.ring(c, .2, R, ESPR.flame, .3, { a: .8 }); fx.pillar(c, .25, 4, ESPR.spark, .35, 2.6);
+    fx.emit(32, { p: q, r: R * .3, v: R * 1.5, up: 2.5, life: rnd(.25, .35), size: .4, grow: 1.5, c: ESPR.flame, c2: ESPR.spark, k: 2.4, drag: 2 });
+    fx.emit(8, { p: q, r: R * .3, v: R * .6, up: 1, life: 1, size: R * .4, grow: 1.8, c: ESPR.smoke, smoke: true, a: .6, drag: 1.2 });
+    fx.emit(128, { p: q, r: .2, v: R * 2.5, up: 4, life: rnd(1, 2), size: .04, c: ESPR.spark, c2: 'white', k: 2.4, g: 6, drag: 1 });
+    fx.disc(c, R, ESPR.scorch, 4, { dark: true, a: .8, tex: 'patch', hold: .7, y: .02 });
+    shake = Math.max(shake, Math.min(.5, R * .09));
+  }
+  // Its Frenzy-infused explosion (explosion_cross.ao, empowered.ao): at the spear the explosion empowered (midup's, its
+  // smoke 16 puffs) and along each arm of its cross bursts (cross.pet): half-spheres of fire for 0.5 s, the ground cracked
+  // with fire for 1 s, 8 flames for 0.55-0.65 s, 5-7 more for 1-1.5 s, 32 sparks for 1-2 s and 16 embers for 0.5-3 s (1.15
+  // / 0.51 / 0.22). note: a burst every metre of each arm, a look only
+  function espCross(c, arms, w) {
+    espBlast(c, w * 2); fx.emit(8, { p: { x: c.x, y: .5, z: c.z }, r: w, v: w * 1.2, up: 1, life: 1, size: w, grow: 1.8, c: ESPR.smoke, smoke: true, a: .6, drag: 1.2 });
+    for (const [p, q] of arms) {
+      const L = dist(p, q), n = Math.max(2, Math.round(L));
+      for (let i = 0; i <= n; i++) {
+        const f = i / n, b = { x: p.x + (q.x - p.x) * f, z: p.z + (q.z - p.z) * f }, at = { x: b.x, y: .3, z: b.z };
+        later(Math.abs(f - .5) * .15, () => {
+          fx.ball(at, w * .4, ESPR.flame, .5, 1.6); fx.disc(b, w, ESPR.glow, 1, { a: .7, tex: 'cracks', hold: .5, y: .03, k: 2 });
+          fx.emit(8, { p: at, r: w * .5, v: 1, up: 2, life: rnd(.55, .65), size: .35, grow: 1.5, c: ESPR.flame, c2: ESPR.spark, k: 2.4, drag: 2 });
+          fx.emit(6, { p: at, r: w * .5, v: .3, up: 1.2, life: rnd(1, 1.5), size: .25, grow: 1.4, c: ESPR.flame, c2: ESPR.spark, k: 2.2, drag: 1 });
+          fx.emit(32, { p: at, r: .1, v: 2.5, up: 3, life: rnd(1, 2), size: .035, c: ESPR.spark, c2: 'white', k: 2.4, g: 6, drag: 1 });
+          fx.emit(16, { p: at, r: w * .5, v: .6, up: 1, life: rnd(.5, 3), size: .045, c: ESPR.ember, c2: 'white', k: 2.4, drag: 1.5 });
+        });
+      }
+    }
+  }
   // Explosive Spear: its spear lodges where it lands (up to its most) and explodes in its part at the end of its
   // detonation time, or at once when Detonated; a Frenzy Charge consumed explodes it on landing in its infused part: a
   // cross of its arms (its radius long, its secondary width), with Ignited Ground (its tertiary radius, its duration).
@@ -5743,19 +5791,25 @@ export function initScene(el, api) {
     const st = S.dmg.stats, c = { x: S.at.x, z: S.at.z }, X = partOf(S, 'ExplosiveSpearExplodePlayer') || S, I = S.spent && partOf(S, 'ExplosiveSpearInfusedExplodePlayer');
     const a = { x: pp.x, z: pp.z }, len = dist(a, c) || 1, cr = Math.max(.15, S.G.collision || 0);
     for (const d of dummies) if (!d.dead && segDist(d.pos, a, c) <= cr + SIM.body * d.sc) later(dist(d.pos, a) / len * .35, () => hit(d, S));
-    lob(fx.arrow(S.el), hand(), V(c.x, .1, c.z), .35, 1.2, () => {
+    const sp = fx.arrow(ESPR.flame); sp.children[1]?.material.color.copy(fx.color(ESPR.head, 2));
+    lob(sp, hand(), V(c.x, .1, c.z), .35, 1.2, () => {
+      espLand(c);
       if (I) {
-        const is = I.dmg.stats, L = I.A, w = is.active_skill_base_secondary_area_of_effect_radius / 10, a0 = Math.atan2(S.dx, S.dz);
+        const is = I.dmg.stats, L = I.A, w = is.active_skill_base_secondary_area_of_effect_radius / 10, a0 = Math.atan2(S.dx, S.dz), arms = [];
         for (const a of [a0, a0 + Math.PI / 2]) {
           const u = { x: Math.sin(a) * L, z: Math.cos(a) * L }, p = { x: c.x - u.x, z: c.z - u.z }, q = { x: c.x + u.x, z: c.z + u.z };
-          fx.strip(p, q, w * 2, 'fire', .4, { a: .8 }); for (const d of dummies) if (!d.dead && segDist(d.pos, p, q) <= w) hit(d, I);
+          arms.push([p, q]); for (const d of dummies) if (!d.dead && segDist(d.pos, p, q) <= w) hit(d, I);
         }
+        espCross(c, arms, w);
         return ground('burning', c, is.active_skill_base_tertiary_area_of_effect_radius / 10, durOf(I), I);
       }
       limit(o => o.espear, st.base_number_of_remote_spear_mines_allowed, S);
-      const m = fx.arrow(S.el); m.position.set(c.x, .4, c.z); m.rotation.x = -1.1;
-      const e = thing(m, st.base_skill_detonation_time / 1000, { name: S.name, espear: true, r: .4, touch(by) { if (by.P.detonator && by.name !== S.name) e.s = e.dur; }, end: () => { pop(c, X.A, 'fire'); boom(c, X.A, X); } });
-    });
+      const m = fx.arrow(ESPR.flame); m.position.set(c.x, .4, c.z); m.rotation.x = -1.1;
+      const glow = fx.decal(c, .8, 'soft', ESPR.glow, { a: .8, k: 2, pulse: 8 });
+      const e = thing(m, st.base_skill_detonation_time / 1000, { name: S.name, espear: true, r: .4, touch(by) { if (by.P.detonator && by.name !== S.name) e.s = e.dur; },
+        tick(dt) { if (Math.random() < dt * 20) fx.emit(1, { p: { x: c.x, y: rnd(.3, .9), z: c.z }, r: .05, v: .1, up: .8, life: rnd(.6, .8), size: .12, grow: 1.4, c: ESPR.flame, c2: ESPR.spark, k: 2.4, drag: 1 }); },
+        end: () => { glow.remove(); espBlast(c, X.A); area(c, X.A, X); } });
+    }, { trail: ESPR.flame });
   };
   // Tempest Bell: dropped at the target (its impact hit), it stays its duration, up to its most; your hits on it set off
   // its shockwave part around it (at most once every its cooldown, up to its hit limit), each elemental ailment it has
