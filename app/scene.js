@@ -4319,6 +4319,23 @@ export function initScene(el, api) {
   }
   // (Axe Slash and Dagger Stab, the axes' and daggers' default attacks: none of this, as the game's: its default_attack
   // melee trails are empty and they have none of their own, only the swing or stab and the hit)
+  // Flicker Strike's look (monk_flickerstrike): a beam from where you were to where you strike (FlickerStrikeBeam:
+  // flicker_beam, emissive 0.03 / 0.14 / 1) and an afterimage left behind (flicker_afterimage 0.4 / 0.51 / 1), your weapon
+  // glowing blue with a trail (flicker_weapon_pass 0.37 / 0.55 / 1, flicker_blade_trail 0.05 / 0.2 / 1, 0.5 s), your chest
+  // as it spends power charges (surge_glow 0.25 / 0.34 / 1, 0.4 s); each hit (FlickerStrikeHit: flicker_hit.pet) a core
+  // for 0.1 s (0.26 / 0.41 / 1), a star for 0.075 s (0.15 / 0.23 / 1), a ring for 0.2 s (0.5 / 0.67 / 1) and 8 sparks for
+  // 0.3 s (0.06 / 0.13 / 1). note: the beam's width, the afterimage's shape and the sizes are the scene's
+  const FLK = { beam: 0x0825ff, after: 0x6582ff, trail: 0x0c33ff, surge: 0x4056ff, core: 0x4169ff, star: 0x253aff, ring: 0x80acff, spark: 0x1020ff };
+  function flkFlick(a, q) {
+    fx.strip(a, q, .3, FLK.beam, .25, { a: .9, y: 1 }); fx.bolt(V(a.x, 1, a.z), V(q.x, 1, q.z), FLK.trail, .15, .05, .08);
+    fx.glow({ x: a.x, y: 1, z: a.z }, 1.6, FLK.after, .35, 2); fx.emit(12, { p: { x: a.x, y: 1, z: a.z }, r: .25, h: 1.6, v: .3, up: .4, life: .35, size: .12, c: FLK.after, c2: 'white', k: 2.2, drag: 1 });
+  }
+  function flkHit(p, dx, dz) {
+    const q = { x: p.x, y: 1, z: p.z };
+    fx.ball(q, .55, FLK.core, .1, 2.6); fx.glow(q, 1.4, FLK.star, .075, 3); fx.ring(p, .2, 1.3, FLK.ring, .2, { y: 1, a: .9 });
+    fx.emit(8, { p: q, r: .1, v: 5, life: .3, size: .06, c: FLK.spark, c2: 'white', k: 2.8, drag: 2 });
+    fx.arc(pp, dx, dz, 2, .95, FLK.trail); fx.sector(pp, dx, dz, 2, .95, FLK.trail, .5, { a: .3, grow: true });
+  }
   function slash(S, dx, dz, r = 2, half = .95) {
     fx.arc(pp, dx, dz, r, half, S.el); fx.sector(pp, dx, dz, r, half, S.el, .2, { a: .25, grow: true });
     fx.emit(8, { p: { x: pp.x + dx, y: 1.1, z: pp.z + dz }, dir: V(dx * 4, 0, dz * 4), v: 2, life: .25, size: .16, c: S.el, c2: 'white', drag: 2 });
@@ -4947,16 +4964,17 @@ export function initScene(el, api) {
       const first = S.src ? near(S.at, 1) : near(S.at, SIM.snap, e => dist(e.pos, pp) <= reach);
       if (!first) return slash(S, S.dx, S.dz);   // nothing in reach: swings at the air
       if (flagOf(S.name, 'cannot_gain_power_charges_during_skill')) me.noPower = time + n * .13;   // Flicker Strike, for its strikes
+      if (FL && S.spent) fx.glow({ x: pp.x, y: 1.2, z: pp.z }, 1.4, FLK.surge, .4, 2.4);
       const go = (d, k) => {
         if (d.dead) return;
         const past = dist(d.pos, pp) - meleeR(S) - SIM.body;
         if (P.dash || past > 0) {   // strikes that carry you to the target, or step to it
           const a = Math.atan2(pp.x - d.pos.x, pp.z - d.pos.z) + (k ? rnd(-2, 2) : 0), q = { x: d.pos.x + Math.sin(a) * 1.1, z: d.pos.z + Math.cos(a) * 1.1 };
-          if (S.name === 'Crushing Fear') cfDash(pp, q); else if (S.name === 'Cull The Weak') ctwLunge(pp, q); else if (P.dash || past > stepR(S)) fx.bolt(V(pp.x, 1, pp.z), V(q.x, 1, q.z), S.el, .2, .04, .1);
+          if (S.name === 'Crushing Fear') cfDash(pp, q); else if (S.name === 'Cull The Weak') ctwLunge(pp, q); else if (FL) flkFlick(pp, q); else if (P.dash || past > stepR(S)) fx.bolt(V(pp.x, 1, pp.z), V(q.x, 1, q.z), S.el, .2, .04, .1);
           pp.x = q.x; pp.z = q.z;
         }
         const dx = d.pos.x - pp.x, dz = d.pos.z - pp.z, l = Math.hypot(dx, dz) || 1;
-        facing = Math.atan2(dx, dz); castAt = time; me.act = actMove(S); if (S.name === 'Blood Hunt') bhStab(d, dx / l, dz / l); else if (S.name === 'Cull The Weak') ctwStab(pp, dx / l, dz / l); else if (S.name === 'Fangs of Frost') fofStab(pp, dx / l, dz / l); else if (!['Axe Slash', 'Dagger Stab'].includes(S.name)) slash(S, dx / l, dz / l); if (S.name === 'Boneshatter') bsSurge(d); if (S.name === 'Crushing Fear') cfHit(d.pos); if (S.name === 'Armour Breaker' && !S.src) breakLook(d, dx / l, dz / l);
+        facing = Math.atan2(dx, dz); castAt = time; me.act = actMove(S); if (FL) flkHit(d.pos, dx / l, dz / l); else if (S.name === 'Blood Hunt') bhStab(d, dx / l, dz / l); else if (S.name === 'Cull The Weak') ctwStab(pp, dx / l, dz / l); else if (S.name === 'Fangs of Frost') fofStab(pp, dx / l, dz / l); else if (!['Axe Slash', 'Dagger Stab'].includes(S.name)) slash(S, dx / l, dz / l); if (S.name === 'Boneshatter') bsSurge(d); if (S.name === 'Crushing Fear') cfHit(d.pos); if (S.name === 'Armour Breaker' && !S.src) breakLook(d, dx / l, dz / l);
         if (S.R) { pop(d.pos, S.R, S.el); area(d.pos, S.R, S); } else { hit(d, S); touch(d.pos, .6, S); if (!S.src && Math.random() * 100 < (sheet().splash || 0)) for (const e of inside(d.pos, 1.5)) if (e !== d) hit(e, { ...S, src: 'splash' }); }   // Splash Damage: a hit to the others within 1.5 m (keywords.json)
         if (S.name === 'Cull The Weak') ctwHit(d.pos, d.dead);   // after its hit: culled or not
         if (S.name === 'Fangs of Frost') fofHit(d.pos);
