@@ -4148,7 +4148,7 @@ export function initScene(el, api) {
       // a Concoction's projectiles (Multishot) each a flask of its own, landing apart in a fan as a grenade's (note: the spread is the scene's)
       const fn = FT && !S.one ? sh(S).projectiles || 1 : 1;
       if (fn > 1) { const o = pp, dx = c.x - o.x, dz = c.z - o.z; for (let k = 0; k < fn; k++) { const a = (k - (fn - 1) / 2) * .25, cs = Math.cos(a), sn = Math.sin(a); K.rain({ ...S, one: true, at: { x: o.x + dx * cs + dz * sn, z: o.z + dz * cs - dx * sn } }); } return; }
-      const XC = S.name === 'Explosive Concoction', FC = FT === 4 ? 'acid' : FT === 3 || XC ? BLD.flask : S.el;   // Bleeding Concoction (type 3), Explosive (no type): their red flask
+      const XC = S.name === 'Explosive Concoction', FC = FT === 4 ? 'acid' : FT === 3 ? BLD.flask : XC ? XCON.flask : S.el;   // Bleeding Concoction (type 3), Explosive (no type): their red flasks
       const shot = land => lob(FT || XC ? fx.flask(FC) : P.attack ? fx.arrow(S.el) : fx.orb(S.el, .13), h, V(c.x, .1, c.z), .42, 3.2, land, XC ? { spin: true, trail: XCON.trail } : FT ? { spin: true, drip: FC } : { trail: S.el });
       // Tornado Shot: its shot's hit (PoB2's main part) and its tornado (its own part) where it lands
       // note: its secondary radius taken as the tornado's
@@ -4207,7 +4207,7 @@ export function initScene(el, api) {
         // note: how near is not in the data: the scene's projectile range
         const EC = partOf(S, 'ExplosiveConcoctionSecondPlayer');
         if (EC) later(.05, () => { for (const d of nearest(c, EC.dmg.stats.explosive_concoction_number_of_secondary_projectiles, e => e.st.ignite > 0 && dist(e.pos, c) <= SIM.projRange)) {
-          const q = { x: d.pos.x, z: d.pos.z }; const f = fx.flask(XCON.flask); f.scale.setScalar(.9); lob(f, V(c.x, .6, c.z), V(q.x, .1, q.z), .35, 1.6, () => { fireConc(q, EC.A); area(q, EC.A, EC); }, { spin: true, trail: XCON.trail });
+          const q = { x: d.pos.x, z: d.pos.z }; lob(fx.flask(XCON.flask), V(c.x, .6, c.z), V(q.x, .1, q.z), .35, 1.6, () => { fireConc(q, EC.A); area(q, EC.A, EC); }, { spin: true, trail: XCON.trail });
         } });
       });
     },
