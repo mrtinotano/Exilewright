@@ -4864,6 +4864,11 @@ export function initScene(el, api) {
   // o.dur: a fissure that lasts (Crater's), up to o.max of them (the oldest gives way). A Slam that reaches one sets off an
   // Aftershock along it, as keywords.json MoltenFissure has it (the rule the game states for its long-lasting fissures):
   // its damage again to those on it, on to the fissures it crosses, each at most once per 0.2 s
+  function fisPath(from, ang, len, o = {}) {
+    const N = Math.max(1, Math.round(len)), pts = [{ x: from.x, z: from.z, a: ang }];
+    for (let k = 1; k <= N; k++) { const q = pts[k - 1], w = o.wiggle ? q.a + rnd(-o.wiggle, o.wiggle) : ang, a = (o.cone ? Math.min(o.cone[1], Math.max(o.cone[0], w)) : w) + (o.curl || 0) * (k - .5); pts.push({ x: q.x + Math.sin(a) * len / N, z: q.z + Math.cos(a) * len / N, a }); }
+    return pts;
+  }
   function fissure(S, from, ang, len, r = .8, mult = .5, o = {}) {
     // more fissures fanned beside the first: Upheaval and Kaom's Madness's additional ones, the tree's chance of another.
     // ponytail: once per use, its fissures within 0.5 s
@@ -4871,8 +4876,7 @@ export function initScene(el, api) {
     if (AF) { S.fissAt = time; for (let k = 1; k <= AF; k++) later(.08 * k, () => fissure(S, from, ang + (k % 2 ? 1 : -1) * .5 * Math.ceil(k / 2), len, r, mult, { ...o, extra: true })); }
     // its path in 1 m steps, each o.curl radians round from the last (Forge Hammer's spiral; straight without it);
     // o.wiggle wanders it, o.cone keeps it within its cone
-    const seen = new Set(), N = Math.max(1, Math.round(len)), pts = [{ x: from.x, z: from.z, a: ang }];   // each enemy once
-    for (let k = 1; k <= N; k++) { const q = pts[k - 1], w = o.wiggle ? q.a + rnd(-o.wiggle, o.wiggle) : ang, a = (o.cone ? Math.min(o.cone[1], Math.max(o.cone[0], w)) : w) + (o.curl || 0) * (k - .5); pts.push({ x: q.x + Math.sin(a) * len / N, z: q.z + Math.cos(a) * len / N, a }); }
+    const seen = new Set(), pts = fisPath(from, ang, len, o);   // each enemy once
     const g = {};
     const segs = pts.slice(1).map((q, k) => ({ a: pts[k], b: q, decal: fx.strip(pts[k], q, o.lava ? .5 : .9, 0x070605, o.dur || 4, { dark: true, tex: 'beam', a: .9, y: .033 }),
       glow: (o.lava || S.els?.includes('fire')) && fx.strip(pts[k], q, o.lava ? .2 : .35, o.lava || 'fire', o.dur || 4, { a: o.lava ? .9 : .55, k: o.lava ? 2.2 : 1.6, y: .036 }) }));   // molten: glowing in it
@@ -5165,10 +5169,8 @@ export function initScene(el, api) {
       // Ahn's Citadel (support): the wall along a fissure instead, out from you toward where you aim, its whole length, the
       // crack lasting as long. note: the fissure in 1 m steps wandering up to 0.35 rad each (as the scene's other
       // fissures) and kept within 0.5 rad of the aim
-      const ahn = !ring && S.g?.supports?.includes("Ahn's Citadel"), fis = ahn && [{ x: pp.x, z: pp.z }];
-      if (ahn) { const a0 = Math.atan2(S.dx, S.dz), N = Math.max(1, Math.round(L * 2)); let w = a0;
-        for (let k = 1; k <= N; k++) { const q = fis[k - 1]; w = Math.min(a0 + .5, Math.max(a0 - .5, w + rnd(-.35, .35))); fis.push({ x: q.x + Math.sin(w) * L * 2 / N, z: q.z + Math.cos(w) * L * 2 / N }); }
-        fis.slice(1).forEach((q, k) => fx.strip(fis[k], q, .6, 0x070605, dur, { dark: true, tex: 'beam', a: .9, y: .033 })); }
+      const a0 = Math.atan2(S.dx, S.dz), fis = !ring && S.g?.supports?.includes("Ahn's Citadel") && fisPath(pp, a0, L * 2, { wiggle: .35, cone: [a0 - .5, a0 + .5] });
+      if (fis) fis.slice(1).forEach((q, k) => fx.strip(fis[k], q, .6, 0x070605, dur, { dark: true, tex: 'beam', a: .9, y: .033 }));
       const pts = ring ? Array.from({ length: 25 }, (_, i) => ({ x: c.x + Math.sin(i / 24 * TAU) * R, z: c.z + Math.cos(i / 24 * TAU) * R })) : fis || [a, b];
       const at = k => { const f = k * (pts.length - 1), i = Math.min(pts.length - 2, Math.floor(f)); return along(pts[i], pts[i + 1], f - i); };
       const near = q => pts.slice(1).reduce((m, v, i) => Math.min(m, segDist(q, pts[i], v)), Infinity);
