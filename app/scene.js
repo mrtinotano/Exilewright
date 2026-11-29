@@ -1802,7 +1802,56 @@ export function initScene(el, api) {
     const k = 1 + st['harbinger_of_madness_damage_+%_final_per_power_of_source_enemy'] * pow(d) / 100, add = slain ? d.max * st['harbinger_of_madness_additional_damage_from_%_source_enemy_life'] / 100 : 0;
     const X = { ...H, mult: 1, dmg: { ...H.dmg, hits: { physical: [st.secondary_minimum_base_physical_damage * k + add, st.secondary_maximum_base_physical_damage * k + add] } } };
     const from = { x: d.pos.x, z: d.pos.z }, e = near(from, 12, e => e !== d), to = e ? { x: e.pos.x, z: e.pos.z } : around(from, 3);
-    lob(fx.orb('chaos', .2), V(from.x, 1, from.z), V(to.x, .4, to.z), .5, .5, () => boom(to, X.A, X), { trail: 'chaos' });
+    hmSpawn(from); hmDemon(from, to, () => { hmBlast(to, X.A, slain); area(to, X.A, X); });
+  }
+  // the Apparition: the shadow of a demon that charges its enemy and slams its hands on the ground (MurkmawSpirit:
+  // spellcast_aoe's contact). note: its shape, its 3 m and its timing the scene's, from the game's screenshots
+  const HMG = new THREE.SphereGeometry(1, 12, 8);
+  function hmDemon(from, to, slam) {
+    const g = new THREE.Group(), mat = new THREE.MeshBasicMaterial({ color: HMAD.shadow, transparent: true, opacity: 0, depthWrite: false });
+    const part = (geo, x, y, z, sx, sy, sz, par = g) => { const m = new THREE.Mesh(geo, mat); m.position.set(x, y, z); m.scale.set(sx, sy, sz); par.add(m); return m; };
+    part(HMG, 0, 1.7, 0, .55, .95, .4); part(HMG, 0, 2.75, .15, .3, .32, .3); part(HMG, 0, .8, 0, .35, .7, .3);   // its body, head, tail of smoke
+    const arms = [-1, 1].map(k => { const a = new THREE.Group(); a.position.set(k * .55, 2.3, 0); g.add(a);
+      part(HMG, 0, -.8, 0, .14, .85, .14, a); for (let f = -1; f <= 1; f++) part(HMG, f * .1, -1.75, .1, .04, .25, .04, a); return a; });   // long arms, clawed hands
+    g.position.set(from.x, 0, from.z); g.rotation.y = Math.atan2(to.x - from.x, to.z - from.z); let hit = false;
+    thing(g, 1.6, { tick(dt, e) {
+      const t = e.s, k = Math.min(1, t / .5);
+      g.position.set(from.x + (to.x - from.x) * ease(k), 0, from.z + (to.z - from.z) * ease(k));
+      mat.opacity = .8 * Math.min(1, t * 5) * (t > 1.1 ? Math.max(0, 1 - (t - 1.1) / .5) : 1);
+      const up = t < .5 ? t / .5 : t < .75 ? 1 : Math.max(0, 1 - (t - .75) / .1);   // raised as it charges, slammed down
+      for (const a of arms) a.rotation.x = -2.6 * up + .5 * (1 - up);
+      if (Math.random() < .6) hmFly({ x: g.position.x + rnd(-.5, .5), y: rnd(.5, 2.5), z: g.position.z + rnd(-.5, .5) });
+      if (!hit && t >= .85) { hit = true; slam(); }
+    } });
+  }
+  // its look (Murkmaw: MurkmawSpirit.ao, murkmaw_spawn / start / projectile / explosion(_weak) .pet): it emerges in a cone
+  // for 0.4 s, 10 flashes for 0.1 s and 15 shards of glass, a shimmer for 0.5 s, a wave for 0.8 s and 15 embers for 2 s;
+  // flies a core with shrieking faces (20 a second, 1 s), glass ribbons (30, 1.5 s) and embers; explodes in a flash for
+  // 0.2 s, a shadow for 0.55-0.7 s, a sphere for 0.4 s, 15-20 embers for 3 s; a slain enemy's (murkmaw_explosion_empowered)
+  // more: 15-20 glass shards, a glass wave for 0.6 s, 40-50 embers, a shimmer ring for 0.6 s, a mark for 5 s, a wave up for
+  // 0.8 s and 30 puffs of smoke for 2 s. note: its glass's colours (scattering 0.65 grey, clarity 0.2 / 0.315 / 0.5), its
+  // sphere's deep blue (0.009 / 0.023 / 0.589), the smoke's grey 0.5; the embers' white and the sizes the scene's
+  const HMAD = { core: 0xb3d0ff, glass: 0x66a1ff, scatter: 0xa6a6a6, deep: 0x0409ff, smoke: 0x808080, ember: 0xe6eeff, shadow: 0x05060a };
+  function hmSpawn(p) {
+    const q = { x: p.x, y: 1, z: p.z };
+    fx.glow({ x: p.x, y: .5, z: p.z }, .8, HMAD.glass, .4, 2); fx.glow(q, .9, HMAD.core, .1, 3); fx.glow(q, 1.3, HMAD.scatter, .5, 1.6); fx.ring(p, .2, 1.4, HMAD.glass, .8, { a: .5 });
+    fx.emit(15, { p: q, r: .2, v: 2.5, up: 1, life: rnd(.4, 1.5), size: .07, c: HMAD.glass, c2: HMAD.scatter, k: 1.4, g: 6, drag: .5 });
+    fx.emit(15, { p: q, r: .3, v: .6, up: .5, life: 2, size: .035, c: HMAD.ember, k: 2.4, drag: 1.5 });
+  }
+  function hmFly(p) {
+    if (Math.random() < .6) fx.emit(1, { p, r: .25, v: .2, life: 1, size: .35, grow: 1.6, c: HMAD.scatter, smoke: true, a: .35, drag: 1 });   // its faces, as wisps
+    if (Math.random() < .8) fx.emit(1, { p, r: .15, v: .6, life: 1.5, size: .06, c: HMAD.glass, c2: HMAD.scatter, k: 1.4, g: 2, drag: 1 });
+    if (Math.random() < .5) fx.emit(1, { p, r: .1, v: .3, life: 1.5, size: .03, c: HMAD.ember, k: 2.4, drag: 1.5 });
+  }
+  function hmBlast(c, R, big) {
+    const q = { x: c.x, y: .8, z: c.z };
+    fx.flash(q, HMAD.core, 15 + R * 10, .2, 5 + R * 2); fx.glow(q, R * .9, HMAD.shadow, big ? .7 : .55, 1); fx.ball(q, R * .6, HMAD.deep, .4, 2.2);
+    fx.emit(Math.floor(rnd(big ? 40 : 15, big ? 51 : 21)), { p: q, r: .3, v: R * 1.5, up: 1, life: rnd(1, 3), size: .035, c: HMAD.ember, k: 2.4, drag: 1.5 });
+    if (!big) return;
+    fx.emit(Math.floor(rnd(15, 21)), { p: q, r: .3, v: R * 2, up: 2, life: rnd(.6, 1.5), size: .08, c: HMAD.glass, c2: HMAD.scatter, k: 1.4, g: 9, drag: .4 });
+    fx.ring(c, .2, R, HMAD.glass, .6, { a: .6 }); fx.ring(c, R * .5, R * 1.2, HMAD.scatter, .6, { a: .35, y: .3 }); fx.disc(c, R * .8, HMAD.shadow, 5, { dark: true, a: .5, tex: 'patch', hold: .7 });
+    fx.glow({ x: c.x, y: 1.4, z: c.z }, R * .6, HMAD.scatter, .8, 1.4);
+    fx.emit(30, { p: { x: c.x, y: .4, z: c.z }, r: R * .4, v: R, up: .5, life: 2, size: .7, grow: 1.8, c: HMAD.smoke, smoke: true, a: .35, drag: 1.5 });
   }
   // Azmerian Swarms: killing an enemy with an Elemental Ailment (its chance), or hitting a Rare or Unique one with one (its
   // chance), summons a Swarm for its duration, up to its most; their hits deal their more damage per type of Elemental
