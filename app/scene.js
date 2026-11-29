@@ -2312,6 +2312,18 @@ export function initScene(el, api) {
     fx.emit(Math.floor(rnd(128, 257)), { p: q, r: .2, v: R * 1.4, up: 1.6, life: rnd(.5, 2.5), size: .035, c: GAR.drop, c2: 'white', k: 2, g: 4, drag: 1.5 });
     fx.emit(16, { p: q, r: R * .4, v: .8, up: .4, life: rnd(1.5, 2), size: .7, grow: 1.8, c: GAS.smoke, smoke: true, a: .35, drag: 1.5 });
   }
+  // a Poison Cloud (Gas Arrow's, Gas Grenade's: D its cloud part) for its duration, its area growing its % a second up
+  // to its most, up to its number of clouds; fire that touches it sets off its explosion part (XI)
+  function poisonCloud(S, c, R, D, XI) {
+    if (!D) return;
+    const ds = D.dmg.stats, mine = grounds.filter(g => !g.dead && g.type === 'gas' && g.S?.name === S.name);
+    if (mine.length >= ds.number_of_poison_cloud_allowed) mine[0].dead = true;
+    ground('gas', c, R, durOf(D), D, { per: ds['active_skill_ground_effect_area_of_effect_+%_final_per_second'], max: ds['active_skill_ground_effect_area_of_effect_+%_final_per_second_max'] }).boomX = partOf(S, XI);
+  }
+  // Gas Grenade's grenade (crossbow_toxic_grenade toxic_grenade.ao: the grenade model, its timer light blinking) trailing
+  // olive smoke (grenadeSmoke.trl, 0.85 m: subsurface 0.223 / 0.275 / 0.138); at the end of its fuse it bursts as
+  // Decompose's gas (toxic_explosion: gasBurst) and leaves its cloud. note: its body's colour the scene's
+  const GGR = { body: 0x7a9a3a, smoke: 0x6a7d3f };
   // Dark Effigy's look (chaos_dark_effigy; its tutorial video). Its totem rises in a violet wave (dark_effigy_start:
   // summon_wave for 1 s, 0.76 / 0.7 / 1, and 128 embers for 0.5-1.2 s, 0.66 / 0.6 / 1) and stands in its ground glow
   // (effigy_ground, 0.74 / 0.7 / 1) with violet ribbons rising for 3-4 s (0.72 / 0.7 / 1) and embers for 1.5-4 s. Each
@@ -4999,13 +5011,9 @@ export function initScene(el, api) {
       // (its degen part) for its duration, its area growing its % a second up to its most, up to its number of clouds;
       // fire that touches the cloud sets off its Explosion part
       if (S.name === 'Gas Arrow') {
-        const l = Math.max(.1, dist(h, c)), m = fx.arrow(GAR.head), D = partOf(S, 'GasArrowGasDegenPlayer'), ds = D?.dmg.stats || {};
+        const l = Math.max(.1, dist(h, c)), m = fx.arrow(GAR.head), D = partOf(S, 'GasArrowGasDegenPlayer');
         return lob(m, h, V(c.x, .4, c.z), l / ((S.G?.speed || SIM.projSpeed) * (S.dmg?.projSpeed || 1)), .3, () => {
-          gaBurst(c, R); area(c, R, S);
-          if (!D) return;
-          const mine = grounds.filter(g => !g.dead && g.type === 'gas' && g.S?.name === S.name);
-          if (mine.length >= ds.number_of_poison_cloud_allowed) mine[0].dead = true;
-          ground('gas', c, R, durOf(D), D, { per: ds['active_skill_ground_effect_area_of_effect_+%_final_per_second'], max: ds['active_skill_ground_effect_area_of_effect_+%_final_per_second_max'] }).boomX = partOf(S, 'GasArrowGasExplosionPlayer');
+          gaBurst(c, R); area(c, R, S); poisonCloud(S, c, R, D, 'GasArrowGasExplosionPlayer');
         }, { aim: true, trail: GAR.trail });
       }
       // Electrocuting Arrow: its arrow flies low at its speed, blue with lightning behind it, and explodes as its own (eaBlast)
@@ -5071,9 +5079,9 @@ export function initScene(el, api) {
       if (n > 1) { const fs = (S.dmg?.stats?.fixed_projectile_spread || 0) * Math.PI / 180 / (n - 1);
         for (let k = 0; k < n; k++) { const a = (k - (n - 1) / 2) * fs, cs = Math.cos(a), sn = Math.sin(a); K.grenade({ ...S, one: true, at: { x: o.x + dx * cs + dz * sn, z: o.z + dz * cs - dx * sn } }); } return; }
       const P = S.P, c = S.at;
-      const CL = partOf(S, 'ClusterGrenadeMiniPlayer'), EG = S.name === 'Explosive Grenade', FG = S.name === 'Flash Grenade', body = EG ? EGR.body : FG ? FGR.body : S.el;
+      const CL = partOf(S, 'ClusterGrenadeMiniPlayer'), EG = S.name === 'Explosive Grenade', FG = S.name === 'Flash Grenade', GG = S.name === 'Gas Grenade', body = EG ? EGR.body : FG ? FGR.body : GG ? GGR.body : S.el;
       lob(CL ? clusterShell(.11) : fx.orb(body, .11), S.origin ? V(S.origin.x, 1.5, S.origin.z) : hand(), V(c.x, .15, c.z), .55, 2.6, () => {
-        if (P.ground === 'oil' || P.ground === 'gas') {   // bursts where it lands and leaves its ground: no fuse
+        if (P.ground === 'oil') {   // bursts where it lands and leaves its ground: no fuse
           fx.explode(c, S.A, S.el, { soft: true });
           for (const d of inside(c, S.A)) { if (P.ground === 'oil') expo(d, ELEM, expoMag(S)); else inflict(d, 'poison', S); d.wob = .6; }
           ground(P.ground, c, S.A, P.dur, S);
@@ -5083,14 +5091,14 @@ export function initScene(el, api) {
         const blow = (e, again) => {
           if (!again && Math.random() * 100 < (S.dmg?.sum?.['grenade_skill_%_chance_to_explode_twice'] || 0)) later(.3, () => blow(e, true));   // the tree's second activation
           const X = { ...S, self: e };
-          if (CL) { clusterMain(c, S.A); area(c, S.A, X); clusterMinis(S, CL, c, e); } else if (EG) { egBlast(c, S.A); area(c, S.A, X); } else if (FG) { area(c, S.A, X); fgBlast(c, S.A); } else boom(c, S.A, X);
+          if (CL) { clusterMain(c, S.A); area(c, S.A, X); clusterMinis(S, CL, c, e); } else if (EG) { egBlast(c, S.A); area(c, S.A, X); } else if (FG) { area(c, S.A, X); fgBlast(c, S.A); } else if (GG) { gasBurst(c, S.A); area(c, S.A, X); poisonCloud(S, c, S.A, partOf(S, 'ToxicGrenadeCloudPlayer'), 'ToxicGrenadeCloudExplosionPlayer'); } else boom(c, S.A, X);
         };
         // its fuse counts from when it is fired (its 0.55 s flight off it); Explosive Fervour: it explodes where it lands
         thing(m, time < me.fervour ? .05 : sh(S).detonate ? Math.max(.05, sh(S).detonate - .55) : /Flash/.test(S.name) ? .7 : SIM.fuse, { r: .25, name: S.name,
           tick(dt, e) { if (CL) return clusterFuse(m, dt); if (EG) return egFuse(m, dt); if (FG) return fgFuse(m, dt); m.userData.glow.scale.setScalar(.7 + Math.sin(e.s * (6 + e.s * 9)) ** 2 * 1.3); },
           touch(by) { if (by.P.detonator && !this.dead) { this.dead = true; say(t('{0} detonates {1}', by.label, S.label), 'fire'); later(.06, () => blow(this)); } },
           end: e => blow(e) });
-      }, { spin: true, trail: CL ? CGR.ember : EG ? EGR.trail : S.el });
+      }, { spin: true, trail: CL ? CGR.ember : EG ? EGR.trail : GG ? GGR.smoke : S.el });
     },
     orb(S) {
       const P = S.P, c = S.at, R = S.A, dur = P.detonates ? sh(S).detonate || SIM.orbFuse : P.dur || SIM.lifetime;
