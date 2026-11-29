@@ -3937,15 +3937,16 @@ export function initScene(el, api) {
   // sparks for 0.2 s and shimmer for 0.5 s; on its final target it burns a small cone behind it (its radius, its
   // burst_shot_cone_angle read as tenths of a degree: 22°) (its description). note: its range (8 m) is the game's
   // screenshots'; the muzzle is Explosive Shot's (the same folder), the colours its textures' (the scene's fire)
-  const INC = { head: 0xffd27a, trail: 0xff7533, ember: 0xff8038, spark: 0xff5616, cone: 0xff9e45, shoot: (dx, dz) => { if (time - frgAt >= .05) { frgAt = time; xsMuzzle(dx, dz); } }, hit: () => {} };
+  const INC = { head: 0xffd27a, trail: 0xff7533, ember: 0xff8038, spark: 0xff5616, cone: 0xff9e45, emberLife: [.8, 1.5], emberG: 2, muzzle: XSHOT, shoot(dx, dz) { if (time - frgAt >= .05) { frgAt = time; xsMuzzle(dx, dz, this.muzzle); } }, hit: () => {} };
   // Permafrost Bolts: the same as Incendiary Shot, its bolts icy (crossbow_permafrost projectile.ao burst_01:
   // projectileBURST.pet, 22-32 shards of ice for 0.075-0.145 s at a time, snow for 3.75-6.25 s and 128 puffs of mist
   // for 2.5 s; impact_burst.pet: a flash, sparks, slices and snow); its cone the same reading of its angle (4°)
-  const PFB = { ...INC, head: 0xbfd2ff, trail: 0x99bbff, ember: 0xdfecff, spark: 0x99bbff, cone: 0xd9e7ff, mist: 0xa1a3a9, shoot: (dx, dz) => { if (time - frgAt >= .05) { frgAt = time; xsMuzzle(dx, dz, PFM); } } };
-  const PFM = { flash: 0xb2d1ff, cone: 0xb3d1ff, ring: 0x99bbff, flame: 0xb3d1ff, steam: 0xa1a3a9, ember: 0xdfecff };   // its muzzle (mflashBurst01_permafrost.pet: its flash, cone, sparks, steam and embers)
+  const BURST = new Set(['Incendiary Shot', 'Permafrost Bolts']);
+  const PFB = { ...INC, head: 0xbfd2ff, trail: 0x99bbff, ember: 0xdfecff, spark: 0x99bbff, cone: 0xd9e7ff, mist: 0xa1a3a9, emberLife: [3.75, 6.25], emberG: .3,
+    muzzle: { flash: 0xb2d1ff, cone: 0xb3d1ff, ring: 0x99bbff, flame: 0xb3d1ff, steam: 0xa1a3a9, ember: 0xdfecff } };   // its muzzle (mflashBurst01_permafrost.pet: its flash, cone, sparks, steam and embers)
   function incFly(m, dx, dz, R = INC) {   // its shrapnel flies on with it, spreading (fieryShrapnel: 8+ at a time)
     fx.emit(4, { p: m.position, dir: V(dx * 14, rnd(-.5, .5), dz * 14), r: .05, v: 2.5, life: rnd(.12, .28), size: .15, c: R.head, c2: R.trail, k: 3, drag: 3 });
-    if (Math.random() < .4) fx.emit(1, { p: m.position, r: .05, v: .5, up: .4, life: R.mist ? rnd(3.75, 6.25) : rnd(.8, 1.5), size: .03, c: R.ember, c2: 'white', k: 2.4, g: R.mist ? .3 : 2, drag: 1.5 });
+    if (Math.random() < .4) fx.emit(1, { p: m.position, r: .05, v: .5, up: .4, life: rnd(...R.emberLife), size: .03, c: R.ember, c2: 'white', k: 2.4, g: R.emberG, drag: 1.5 });
     if (R.mist && Math.random() < .5) fx.emit(1, { p: m.position, r: .2, v: .3, life: 2.5, size: .7, grow: 1.8, c: R.mist, smoke: true, a: .18, drag: 1.5 });
   }
   function incCone(S, d, dx, dz, R = INC) {
@@ -4313,7 +4314,7 @@ export function initScene(el, api) {
     const ED = S.name === 'Essence Drain'; if (ED) tint(m, EDR.body);
     const DA = S.name === 'Detonating Arrow' && DARR[S.detonate ? 'charged' : S.fireGain ? 'mid' : 'base']; if (DA) m.children[1].material.color.copy(fx.color(DA.head, 2));
     const CO = S.name === 'Coiling Bolts' && (S.dmg?.parts ? COIL.physical : COIL.chaos); if (CO) tint(m, CO.trail);   // the skill's own bolt is the physical one, its part the chaos one
-    const XS = S.name === 'Crossbow Shot', AP = S.name === 'Armour Piercing Rounds', ES = S.name === 'Explosive Shot', FRB = S.name === 'Fragmentation Rounds', GS = S.name === 'Galvanic Shards', PFR = S.name === 'Permafrost Bolts', INS = S.name === 'Incendiary Shot' || PFR, ROUND = XS ? XBOLT : AP ? APR : FRB ? FRG : GS ? GSH : PFR ? PFB : INS ? INC : ES && XSHOT; let xp = (XS || EI && !EW || FTP || FD || FZ) && m.position.clone();   // a crossbow's bolt: its colours, muzzle and hit
+    const XS = S.name === 'Crossbow Shot', AP = S.name === 'Armour Piercing Rounds', ES = S.name === 'Explosive Shot', FRB = S.name === 'Fragmentation Rounds', GS = S.name === 'Galvanic Shards', PFR = S.name === 'Permafrost Bolts', INS = BURST.has(S.name), ROUND = XS ? XBOLT : AP ? APR : FRB ? FRG : GS ? GSH : PFR ? PFB : INS ? INC : ES && XSHOT; let xp = (XS || EI && !EW || FTP || FD || FZ) && m.position.clone();   // a crossbow's bolt: its colours, muzzle and hit
     if (ROUND) { tint(m, ROUND.trail); m.children[1].material.color.copy(fx.color(ROUND.head, 1.5)); m.children[1].scale.setScalar(.3); if (INS) m.scale.set(.6, .6, 1.8); if (!o.forked && !o.split && !o.back) ROUND.shoot(dx, dz); }
     // Pierce, then Fork, then Chain (calc.js shape): a fractional pierce is a chance, rolled per projectile. The forks
     // part at an angle the data does not give (a look only); they keep the targets already hit and the less damage
@@ -4854,8 +4855,8 @@ export function initScene(el, api) {
     fx.disc(c, R * 1.1, HOG.crater, 3, { dark: true, a: .6, tex: 'patch', hold: .5 }); fx.disc(c, R * .9, HOG.crater, 8, { dark: true, a: .85, tex: 'patch', hold: .8 });
     shake = Math.max(shake, .6);
   }
-  function hogShatter(c, R, hammer) {
-    hammer.visible = false; const g = new THREE.Group(), mat = new THREE.MeshStandardMaterial({ color: HOG.metal, metalness: .5, roughness: .6, flatShading: true }); g.position.set(c.x, 0, c.z);
+  function hogShatter(c, R) {
+    const g = new THREE.Group(), mat = new THREE.MeshStandardMaterial({ color: HOG.metal, metalness: .5, roughness: .6, flatShading: true }); g.position.set(c.x, 0, c.z);
     for (let i = 0; i < 114; i++) {   // its 114 pieces, flung out to lie spiking from the crater
       const a = rnd(TAU), r = R * Math.sqrt(rnd(.02, 1)), l = rnd(.25, .9) * (1.2 - r / R * .6), b = new THREE.Mesh(ICE, mat);
       b.scale.set(rnd(.15, .4), l, rnd(.15, .4)); b.position.set(Math.sin(a) * r, l * .4, Math.cos(a) * r); b.rotation.set(Math.cos(a) * rnd(.9, 1.4), rnd(TAU), -Math.sin(a) * rnd(.9, 1.4)); b.castShadow = true; g.add(b);
@@ -4868,7 +4869,7 @@ export function initScene(el, api) {
     later(Math.max(0, delay - HOG_FALL), () => {
       const h = hogHammer(); h.position.set(c.x, 12, c.z); h.rotation.y = rnd(TAU);
       thing(h, HOG_FALL + .65, { tick(dt, e) { const k = Math.min(1, e.s / HOG_FALL); h.position.y = 12 * (1 - k * k); if (k < 1 && Math.random() < .6) fx.emit(1, { p: h.position, r: .3, h: 1.5, v: .2, life: .4, size: .05, c: HOG.glow, k: 2.4 }); },
-        end() { hogShatter(c, R, h); } });
+        end() { hogShatter(c, R); } });
       later(HOG_FALL, () => { hogImpact(c, R); area(c, R, S); });
     });
   }
@@ -5268,7 +5269,7 @@ export function initScene(el, api) {
         shoot(S, f, (S.at.x - f.x) / l, (S.at.z - f.z) / l); } return; }
       // Glacial Bolt: its bolt flies to where you aim (its projectile's UseTargetLocation), stopped by an enemy in its way, and
       // at the end of its flight its wall part's two walls of Ice Crystals rise in a V opening away from you (its video)
-      const R0 = S.name === 'Incendiary Shot' || S.name === 'Permafrost Bolts' ? 8 /* its screenshots' range */ : S.G.speed ? S.G.range : SIM.projRange, GW = partOf(S, 'GlacialBoltWallPlayer'), GO = GW ? { range: Math.max(1, Math.min(dist(S.from, S.at), R0)),
+      const R0 = BURST.has(S.name) ? 8 /* its screenshots' range */ : S.G.speed ? S.G.range : SIM.projRange, GW = partOf(S, 'GlacialBoltWallPlayer'), GO = GW ? { range: Math.max(1, Math.min(dist(S.from, S.at), R0)),
         land: p => K.wall({ ...GW, at: p, dx: Math.sin(a0), dz: Math.cos(a0), vee: true, P: { ...GW.P, crystal: true, dur: durOf(GW) } }) }
         : S.name === 'Glacial Lance' ? { wake: { every: S.A, at: p => glForm(S, p, GX, seen) } } : {}, GX = S.spent && !S.rk && partOf(S, 'GlacialLanceWallsPlayer'), seen = new Set();   // only the first projectile's fragments explode
       for (let i = 0; i < n; i++) {
