@@ -4529,13 +4529,45 @@ export function initScene(el, api) {
     for (let k = 0; k < 10; k++) { const a = rnd(TAU), r = rnd(R * .3, R); fx.bolt(V(p.x, rnd(.4, 1.4), p.z), V(p.x + Math.cos(a) * r, rnd(.1, 1.2), p.z + Math.sin(a) * r), FWL.light, rnd(.07, .18), .03, .35); }
     fx.ball(q, R * .6, FWL.volt, .63, 2);
   }
+  // Frozen Locus's look (monk_iceambush): its crystal (ambushCore core.pet) a star of ice spikes (frozenLocus_Spike,
+  // translucent 1.3 / 2.8 / 3) with 32 spikes at its foot for 2 s, a wave of blue light for 0.5 s (1.8 / 3.3 / 8), 16-32
+  // flakes of snow for 3.75-6.25 s and 2-6 puffs of smoke for 4 s (0.36 / 0.37 / 0.4); the strike (ambushAoE_01) a flash
+  // for 0.41-0.49 s (1.65 / 2.38 / 3.59), spikes of light for 0.26-0.39 s (1.3 / 1.54 / 2), a gust for 0.55 s, a ring for
+  // 0.3 s, 5 whirls for 0.25-0.49 s (1.2 / 1.48 / 2), 512-1024 flakes of snow lying for 3.75-6.25 s, 16-64 shards of ice
+  // for 2-2.85 s (0.58 / 0.98 / 2.03), an impact wave for 0.55 s (0.5 / 0.73 / 1), 48 puffs of a smoke ring for 2 s (0.49 /
+  // 0.51 / 0.55) and 256-512 sparks for 0.28-0.33 s (0.69 / 1.04 / 1.15). note: its explosion drawn as the strike's
+  // smaller set (ambushAoE_02: 320-768 flakes, 8-32 shards, 44 puffs); the star's spikes and the sizes the scene's
+  const FLC = { ice: 0xb6d4ee, glow: 0x3b6fb0, wave: 0x396aff, flash: 0x7aa9ff, light: 0xa6c5ff, snow: 0xdfecff, snow2: 0x99c1ff, smoke: 0x5c5e66, shard: 0x9cc8ff, puff: 0x7c8190, spark: 0x99e6ff };
+  function flCore(p) {
+    const g = new THREE.Group(), mat = new THREE.MeshStandardMaterial({ color: FLC.ice, emissive: FLC.glow, emissiveIntensity: .8, roughness: .12, metalness: .1, transparent: true, opacity: .9, flatShading: true }), n = 11;
+    for (let k = 0; k < n; k++) { const m = new THREE.Mesh(ICE, mat), a = k / n * TAU + rnd(-.2, .2), t = rnd(.5, 1.25), h = rnd(.6, 1.1);
+      m.scale.set(rnd(.45, .75), h, rnd(.45, .75)); m.rotation.set(Math.sin(a) * t, 0, -Math.cos(a) * t, 'YXZ'); m.position.set(-Math.cos(a) * Math.sin(t) * .55 * h, .55 * h * Math.cos(t), Math.sin(a) * Math.sin(t) * .55 * h); m.castShadow = true; g.add(m); }
+    g.position.set(p.x, 0, p.z);
+    const q = { x: p.x, y: .3, z: p.z };
+    fx.spikes(p, .9, { n: 32, h: .35, w: .06, c: FLC.ice, dark: true, glow: FLC.glow, dur: 2, inner: .3 });
+    fx.ring(p, .1, 1.1, FLC.wave, .5, { a: .8, k: 2.4 }); fx.glow(q, 1, FLC.wave, .5, 2);
+    fx.emit(Math.floor(rnd(16, 33)), { p: q, r: .4, v: 1, up: 1.2, life: rnd(3.75, 6.25), size: .035, c: FLC.snow, c2: FLC.snow2, k: 2, g: .3, drag: 1.2 });
+    fx.emit(Math.floor(rnd(2, 7)), { p: { x: p.x, y: .2, z: p.z }, r: .4, v: .4, up: .3, life: 4, size: .7, grow: 1.8, c: FLC.smoke, smoke: true, a: .3, drag: 1.2 });
+    return g;
+  }
+  function flBlast(c, R, small) {   // its strike, and (smaller) its explosion
+    const q = { x: c.x, y: .6, z: c.z }, k = small ? .6 : 1;
+    fx.flash(q, FLC.flash, 10, .45, 3 + R); fx.glow(q, R * .5, FLC.flash, .45, 2.2); fx.ring(c, .2, R, FLC.light, .3, { k: 2.4 }); fx.ring(c, .3, R * 1.05, FLC.snow2, .55, { a: .5, y: .3 });
+    if (!small) { fx.glow({ x: c.x, y: 1, z: c.z }, R * .3, FLC.light, .32, 3); fx.emit(60, { p: q, r: .2, v: R * 3, up: .8, life: rnd(.28, .33), size: .03, c: FLC.spark, c2: 'white', k: 2.6, drag: 2 }); }
+    fx.disc(c, R, FLC.snow, rnd(3.75, 6.25), { a: .22 * k, tex: 'soft', hold: .7, y: .032 });   // its snow lying over its area
+    fx.emit(Math.round(140 * k), { p: q, r: R * .4, v: R * .8, up: .6, life: rnd(3.75, 6.25), size: .035, c: FLC.snow, c2: FLC.snow2, k: 2, g: .6, drag: 1.4 });
+    fx.emit(Math.floor(rnd(16, 65) * k), { p: q, r: .3, v: R * 1.3, up: 2.5, life: rnd(2, 2.85), size: .08, c: FLC.shard, c2: 'white', k: 1.4, g: 9, drag: .5 });
+    fx.emit(Math.round(48 * k), { p: { x: c.x, y: .2, z: c.z }, r: .3, v: R * 1.1, flat: true, life: 2, size: .6, grow: 1.8, c: FLC.puff, smoke: true, a: .3, drag: 1.4 });
+    shake = Math.max(shake, small ? .12 : .2);
+  }
   function crystal(S, p, dur, B = S, life = crystalLife(S)) {   // B: the skill its burst is (Grim Pillars' explosion part)
-    const full = life, FW = S.name === 'Frost Wall', VOLT = FW && S.infs?.includes('lightning');
+    const full = life, FW = S.name === 'Frost Wall', FL = S.name === 'Frozen Locus', VOLT = FW && S.infs?.includes('lightning');
     let m, tick;
     if (FW) { m = fwSegment(S, p); m.scale.set(1, .01, 1);
       tick = (dt, e) => { m.scale.y = ease(Math.min(1, e.s * 2));
         if (VOLT && Math.random() < dt * 20) fx.bolt(V(p.x + rnd(-.3, .3), rnd(.2, 1.3), p.z + rnd(-.3, .3)), V(p.x + rnd(-.3, .3), rnd(.2, 1.3), p.z + rnd(-.3, .3)), FWL.light, rnd(.09, .45), .025, .3); };
-    } else {
+    } else if (FL) { m = flCore(p); m.scale.setScalar(.01); tick = (dt, e) => m.scale.setScalar(1.4 * ease(Math.min(1, Math.max(.01, (e.s - .1) * 5)))); }   // it rises 0.1 s in (ambushCore)
+    else {
       m = new THREE.Mesh(ICE, new THREE.MeshStandardMaterial({ color: 0xbfe8ff, emissive: 0x2a6f9f, roughness: .1, transparent: true, opacity: .85, flatShading: true }));
       m.position.set(p.x, .75, p.z); m.rotation.set(rnd(-.15, .15), rnd(TAU), rnd(-.15, .15)); m.scale.setScalar(.01); m.castShadow = true;
       fx.emit(8, { p: { x: p.x, y: .2, z: p.z }, r: .3, v: 1, up: 2, life: .5, size: .16, c: 'ice' });
@@ -4551,7 +4583,7 @@ export function initScene(el, api) {
         const EK = 'ice_crystals_damage_+%_final_for_first_500_ms_when_not_killed_by_self', EA = e.s < .5 ? 1 + (S.dmg?.stats?.[EK] ?? Object.values(S.dmg?.parts || {}).find(q => q.stats?.[EK])?.stats[EK] ?? 0) / 100 : 1;
         const VG = by.dmg?.sum?.['support_crystalshatter_buff_damage_%_gained_as_extra_cold_per_2000_crystal_life'];   // Verglas: the destroying skill's cold gain, per 2000 of the crystal's life
         if (VG) (me.verglas ||= {})[by.name] = { pct: VG * Math.floor(full / 2000), until: time + by.dmg.sum.support_crystalshatter_buff_duration / 1000 };
-        later(rnd(.04, .14), () => { if (by.src !== 'crystal') say(t('{0}: the ice crystals explode ({1})', S.label, by.label), 'ice'); const IC = S.dmg?.sum?.['ice_crystal_explosion_impale_chance_%'], BD = IC && B.dmg ? { ...B.dmg, ail: { ...B.dmg.ail, impale: { n: 1, mag: 1, ...B.dmg.ail?.impale, chance: (B.dmg.ail?.impale?.chance || 0) + IC } } } : B.dmg; const BS = { ...B, dmg: BD, mult: (B.mult || 1) * XM * EA, self: e, src: 'crystal' }; if (FW) { fwBlast(p, B.A * XA); area(p, B.A * XA, BS); } else boom(p, B.A * XA, BS);   // Crystalline Shards: its chance to Impale
+        later(rnd(.04, .14), () => { if (by.src !== 'crystal') say(t('{0}: the ice crystals explode ({1})', S.label, by.label), 'ice'); const IC = S.dmg?.sum?.['ice_crystal_explosion_impale_chance_%'], BD = IC && B.dmg ? { ...B.dmg, ail: { ...B.dmg.ail, impale: { n: 1, mag: 1, ...B.dmg.ail?.impale, chance: (B.dmg.ail?.impale?.chance || 0) + IC } } } : B.dmg; const BS = { ...B, dmg: BD, mult: (B.mult || 1) * XM * EA, self: e, src: 'crystal' }; if (FW || FL) { (FW ? fwBlast : flBlast)(p, B.A * XA, true); area(p, B.A * XA, BS); } else boom(p, B.A * XA, BS);   // Crystalline Shards: its chance to Impale
           const X = S.infs?.includes('lightning') && partOf(S, 'FrostWallInfusedPlayer');   // Frost Wall's Lightning Infusion: another explosion
           if (X) { fwVolt(p, radOf(X)); area(p, radOf(X), { ...X, self: e, src: 'crystal' }); } });
       },
@@ -5986,9 +6018,10 @@ export function initScene(el, api) {
     }
   };
   // Grim Pillars: its pillars of ice erupt in a ring around you (its area), each hitting the enemies at it (its secondary
-  // area), up to its most; your hits break them for its explosion part. Frozen Locus: one Ice Crystal where you aim (its
-  // reach), its strike hitting around it; breaking it explodes with the strike. note: Frozen Locus's leap back is not
-  // simulated; enemies do not attack the crystals
+  // area), up to its most; your hits break them for its explosion part. Frozen Locus: one Ice Crystal where your staff
+  // strikes the ground, 0.95 m in front of you whatever you aim at (its timeline's contact: 0 / -95.4 / 0), its strike
+  // hitting around it; breaking it explodes with the strike. note: its leap back is its animation's root motion, not in
+  // the data: not simulated; enemies do not attack the crystals
   // Hollow Form: channelled, fleeting images of you near the target, each performing a socketed melee attack (another of
   // your melee attacks, neither channelled nor conditional) once at the enemy closest to it, with its less damage; a set
   // per the attack's use time at its less attack speed, a Power Charge consumed adds its images
@@ -6007,11 +6040,11 @@ export function initScene(el, api) {
   };
   K.pillars = S => {
     const st = S.dmg.stats, n = st.grim_pillars_number_of_pillars_to_create || 1, X = partOf(S, 'GrimPillarsExplodePlayer');
-    const r = n > 1 ? S.A : 0, c = n > 1 ? pp : around(S.at, 0), hr = n > 1 ? st.active_skill_base_secondary_area_of_effect_radius / 10 : S.A;
+    const r = n > 1 ? S.A : 0, c = n > 1 ? pp : S.name === 'Frozen Locus' ? { x: pp.x + S.dx * .954, z: pp.z + S.dz * .954 } : around(S.at, 0), hr = n > 1 ? st.active_skill_base_secondary_area_of_effect_radius / 10 : S.A;
     for (let k = 0; k < n; k++) {
       limit(o => o.ice && o.name === S.name, st.base_number_of_grim_pillars_allowed ?? st.base_number_of_frozen_locus_allowed, S);
       const a = k * TAU / n, p = { x: c.x + Math.sin(a) * r, z: c.z + Math.cos(a) * r };
-      crystal(S, p, durOf(S), X || S); for (const d of inside(p, hr)) hit(d, S);
+      crystal(S, p, durOf(S), X || S); if (S.name === 'Frozen Locus') flBlast(p, hr); for (const d of inside(p, hr)) hit(d, S);
     }
   };
   K.twister = S => {
