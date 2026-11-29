@@ -2139,13 +2139,27 @@ export function initScene(el, api) {
   // its delay, hitting the enemies within its radius for its own damage. Crackling Palm's look (thunder_bolt.ao: its
   // lightning_bolt ribbons falling from 15 m above for 0.35-0.55 s, impact.pet: a flash 0.12 s, sparks, rings and a ring out
   // to its area 0.35-0.55 s, small bolts drawn in for 0.4-0.8 s; their Lightning Color 0.05 / 0.06 / 0.2, the flash
-  // 2.3 / 3.11 / 15); Gelid Palm's is its element's
+  // 2.3 / 3.11 / 15). Gelid Palm's icy wind is Herald of Ice's explosion (gelid_palm's art: cold_herald_of_ice
+  // ice_explosion, explosion_fwd.pet): flash spikes for 0.325 s (1.2 / 1.478 / 2), a shockwave for 0.25 s (1.6 / 1.76 / 2)
+  // and a second for 0.6 s (0.8 / 0.88 / 1), 16 ice spikes for 0.13-0.23 s (0.824 / 0.972 / 1.115), a shimmer ring for
+  // 0.7 s, 128 flakes of snow for 1.5-2.5 s (0.875 / 0.927 / 1, 0.6 / 0.757 / 1) and 32-64 puffs of smoke for 1-2.5 s
+  // (0.485 / 0.52 / 0.612); it destroys the Ice Crystals in its area outright (its description)
+  // note: the spikes' length, the speeds and the sizes are the scene's
   const TFIST = { bolt: 0x404cff, flash: 0x2735ff, ring: 0x3340ff, hand: 0x3126ff };
+  const GELID = { flash: 0x99bdff, wave: 0xcce0ff, spike: 0xbcdeff, snow: 0xdfecff, snow2: 0x99c1ff, smoke: 0x7c859c };
+  function gelidBurst(c, R) {
+    const q = { x: c.x, y: .5, z: c.z };
+    fx.glow(q, R * 1.1, GELID.flash, .325, 2.6); fx.ring(c, .2, R, GELID.wave, .25, { a: .9, k: 2.4 }); fx.ring(c, .3, R * 1.1, GELID.wave, .6, { a: .6 }); fx.ring(c, R * .5, R, GELID.snow, .7, { a: .4 });
+    for (let j = 0; j < 16; j++) { const a = rnd(TAU), r = R * rnd(.5, 1); fx.streak(V(c.x, .3, c.z), V(c.x + Math.cos(a) * r, rnd(.2, .8), c.z + Math.sin(a) * r), GELID.spike, rnd(.13, .23), .04, 1); }
+    fx.emit(128, { p: q, r: R * .3, v: R * 1.5, up: 1, life: rnd(1.5, 2.5), size: .04, c: GELID.snow, c2: GELID.snow2, g: .6, drag: 2 });
+    fx.emit(Math.round(rnd(32, 64)), { p: q, r: R * .4, v: R, up: .3, life: rnd(1, 2.5), size: .5, grow: 1.6, c: GELID.smoke, smoke: true, a: .5, drag: 2 });
+  }
   function palmBolt(X, d) {
     const st = X.dmg?.stats || {}, k = 'palm' + X.name, L = me[k] = (me[k] || []).filter(t0 => time - t0 < st.thunderfist_bolt_delay_ms / 1000);
     if (L.length >= st.thunderfist_number_of_bolts_delays) return;
     L.push(time);
-    const c = { x: d.pos.x, z: d.pos.z }, C = X.name === 'Crackling Palm' ? TFIST : { bolt: X.el, flash: X.el, ring: X.el };
+    const c = { x: d.pos.x, z: d.pos.z }, C = TFIST;
+    if (X.name === 'Gelid Palm') { gelidBurst(c, X.A); area(c, X.A, { ...X, src: 'palm', breaks: true }); return; }
     for (let j = 0; j < 3; j++) fx.bolt(V(c.x + rnd(-.3, .3), 15, c.z + rnd(-.3, .3)), V(c.x, 0, c.z), C.bolt, rnd(.35, .55), j ? .05 : .09, .5);
     later(.1, () => {
       fx.glow({ x: c.x, y: .4, z: c.z }, 1.8, C.flash, .12, 3);
@@ -6737,8 +6751,8 @@ export function initScene(el, api) {
   // note: the flip's length and height, the dash's speed and the counts and sizes drawn are the scene's
   const GST = { ember: 0x668aff, spark: 0x8f99ff, bolt: 0x2833ff, flare: 0x4053ff };
   function gsFlip() {
-    const l = Math.hypot(cursor.x - pp.x, cursor.z - pp.z) || 1, b = 1;
-    move = { from: { x: pp.x, z: pp.z }, to: { x: pp.x - (cursor.x - pp.x) / l * b, z: pp.z - (cursor.z - pp.z) / l * b }, k: 0, dur: .25, h: .5, seen: new Set() };
+    const l = Math.hypot(cursor.x - pp.x, cursor.z - pp.z) || 1;
+    move = { from: { x: pp.x, z: pp.z }, to: { x: pp.x - (cursor.x - pp.x) / l, z: pp.z - (cursor.z - pp.z) / l }, k: 0, dur: .25, h: .5, seen: new Set() };
   }
   function gsCharge(c, dt) {
     const h = hand(), at = () => V(h.x + rnd(-.7, .7), h.y + rnd(-.8, .5), h.z + rnd(-.7, .7));
@@ -6759,20 +6773,20 @@ export function initScene(el, api) {
     fx.emit(8, { p: q, r: .3, v: 1.2, up: 1, life: 1.2, size: .07, c: GST.ember, c2: 'white', k: 2, drag: 1 });
   }
   function gStorm(S) {
-    const PD = S.perfect && partOf(S, 'GatheringStormPerfectPlayer'), D = PD ? { ...PD, mult: S.mult } : S, st = S.dmg.stats;
+    const own = P => P && { ...P, mult: S.mult }, PD = S.perfect && own(partOf(S, 'GatheringStormPerfectPlayer')), D = PD || S, st = S.dmg.stats;
     const from = { x: pp.x, z: pp.z }, l = Math.min(dist(from, S.at), (D.dmg.stats.base_melee_dash_range || 0) / 10), to = { x: from.x + S.dx * l, z: from.z + S.dz * l };
-    const X = PD && partOf(S, 'GatheringStormExplodePlayer'), XB = PD && partOf(S, 'GatheringStormExplodeBetterPlayer');
+    const X = PD && own(partOf(S, 'GatheringStormExplodePlayer')), XB = PD && own(partOf(S, 'GatheringStormExplodeBetterPlayer'));
     if (PD) { fx.text({ x: pp.x, y: 2.6, z: pp.z }, t('Perfect timing!'), css('gold')); for (let i = 0; i < 3; i++) fx.bolt(V(from.x, 1, from.z), V(to.x, 1, to.z), GST.bolt, .25, .05, .35); }
     else for (let k = 0; k <= 8; k++) later(k * .22 / 8, () => fx.emit(3, { p: { x: from.x + (to.x - from.x) * k / 8, y: .9, z: from.z + (to.z - from.z) * k / 8 }, r: .3, v: .6, life: .3, size: .06, c: GST.spark, c2: 'white', k: 2 }));
     move = { from, to, k: 0, dur: .22, h: 0, seen: new Set(), land() {
       let n = 0;
       for (const d of dummies) if (!d.dead && segDist(d.pos, from, to) <= S.A + SIM.body) {
         hit(d, D); const c = { x: d.pos.x, z: d.pos.z };
-        if (X && n++ < st.gathering_storm_perfect_aoe_limit) { gsBlast(c, X.A); area(c, X.A, { ...X, mult: S.mult }); }
+        if (X && n++ < st.gathering_storm_perfect_aoe_limit) { gsBlast(c, X.A); area(c, X.A, X); }
       }
       if (XB) for (const o of objs) if (o.tbell && !o.dead && segDist(o.pos, from, to) <= S.A + o.r) {
         o.dead = true; const c = { x: o.pos.x, z: o.pos.z };
-        gsBlast(c, XB.A); boom(c, XB.A, { ...XB, mult: S.mult }); ground('shocked', c, XB.A, durOf(XB), XB);
+        gsBlast(c, XB.A); boom(c, XB.A, XB); ground('shocked', c, XB.A, durOf(XB), XB);
       }
     } };
   }
