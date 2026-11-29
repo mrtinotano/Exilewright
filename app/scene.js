@@ -2196,6 +2196,26 @@ export function initScene(el, api) {
     fx.emit(Math.ceil(R * 12), { p: g, r: R * .8, v: .2, up: .6, life: 2.5, size: .25, c: XCON.flame, c2: XCON.spark, k: 2, drag: 1 });
     fx.disc(c, R, XCON.scorch, 7, { dark: true, a: .8, tex: 'patch', hold: .8, y: .02 });
   }
+  // Fulminating Concoction's flask (MiscProjectileMod FulminatingConcoctionProjectile: pathfinder flask_lightning_proj, a
+  // mana flask whose liquid glows by its colour look-up 0.022 / 0.569 / 1 (flask_lightning_R.mat; its red 1 / 0 / 0 is only
+  // the glass's specular, desaturated), trailing lightning 1 / 1 / 20 and grey smoke 0.6) bursting into lightning
+  // (FlaskExplodeLightning: explosion_lightning.pet): a flash for 0.15 s, an afterglow for 0.45 s (0.7 / 0.8 / 4), a ring
+  // for 0.25 s, 2 blue gusts for 0.53 s (0 / 0.008 / 0.256), 8-12 shockwaves of lightning for 0.17-0.33 s (0.014 / 0.02 /
+  // 0.13), 4-8 flares for 0.37-0.55 s, 256 sparks for 0.2-0.4 s, 22-32 embers for 0.5-2 s, a ring of light for 0.53 s, bolts
+  // dropping for 0.15-0.55 s (0.05 / 0.065 / 0.2) and its scorch for 1.5-3.5 s. note: the sparks', flares' and embers'
+  // colour is their texture's (the scene's lightning), the sizes the scene's
+  const FCON = { flask: 0x0591ff, trail: 0x0d0dff, smoke: 0x9a9a9a, glow: 0x2d33ff, gust: 0x0008ff, bolt: 0x4053ff, light: 0xa8b8ff, spark: 0xc8d4ff, scorch: 0x05060a };
+  function voltConc(c, R) {
+    const q = { x: c.x, y: .5, z: c.z };
+    fx.flash(q, FCON.light, 20 + R * 10, .15, 6 + R * 3); fx.glow(q, R * .9, FCON.glow, .45, 2.4); fx.glow(q, R * .5, FCON.gust, .53, 2);
+    fx.ring(c, .2, R, FCON.light, .25, { k: 2.4 }); fx.ring(c, .3, R * 1.1, FCON.glow, .53, { a: .7, y: .3 });
+    for (let k = 0; k < 10; k++) { const a = rnd(TAU), r = rnd(R * .3, R); fx.bolt(V(c.x, rnd(.3, 1), c.z), V(c.x + Math.cos(a) * r, rnd(0, .6), c.z + Math.sin(a) * r), FCON.light, rnd(.17, .33), .035, .35); }   // its shockwaves
+    for (let k = 0; k < 4; k++) { const p = around(c, R * .7); later(rnd(0, .2), () => fx.bolt(V(p.x, 3, p.z), V(p.x, 0, p.z), FCON.bolt, rnd(.15, .55), .05, .4)); }   // its bolts dropping
+    fx.emit(6, { p: q, r: R * .3, v: .5, life: rnd(.37, .55), size: .5, c: FCON.light, c2: 'white', k: 2.6, drag: 2 });   // its flares
+    fx.emit(Math.min(256, 64 + R * R * 16), { p: q, r: .2, v: R * 4, up: 1.5, life: rnd(.2, .4), size: .035, c: FCON.spark, c2: 'white', k: 2.6, drag: 2 });
+    fx.emit(Math.floor(rnd(22, 33)), { p: q, r: R * .3, v: 1.2, up: 1.5, life: rnd(.5, 2), size: .05, c: FCON.light, c2: 'white', k: 2.4, g: 1, drag: 1 });
+    fx.disc(c, R, FCON.scorch, rnd(1.5, 3.5), { dark: true, a: .7, tex: 'patch', hold: .7, y: .02 });
+  }
   // Acidic Concoction: its flask Consumes the Poisons of each enemy it hits, which bursts there (its secondary radius,
   // more area per Poison consumed): the enemies in the burst lose its % of the expected remaining damage of the
   // strongest Poison consumed (its description: Life lost, not a hit). note: the tree's increased area is not on the burst
@@ -4821,8 +4841,8 @@ export function initScene(el, api) {
       // a Concoction's projectiles (Multishot) each a flask of its own, landing apart in a fan as a grenade's (note: the spread is the scene's)
       const fn = FT && !S.one ? sh(S).projectiles || 1 : 1;
       if (fn > 1) { const o = pp, dx = c.x - o.x, dz = c.z - o.z; for (let k = 0; k < fn; k++) { const a = (k - (fn - 1) / 2) * .25, cs = Math.cos(a), sn = Math.sin(a); K.rain({ ...S, one: true, at: { x: o.x + dx * cs + dz * sn, z: o.z + dz * cs - dx * sn } }); } return; }
-      const XC = S.name === 'Explosive Concoction', FC = FT === 4 ? 'acid' : FT === 3 ? BLD.flask : XC ? XCON.flask : S.el;   // Bleeding Concoction (type 3), Explosive (no type): their red flasks
-      const shot = land => lob(FT || XC ? fx.flask(FC) : P.attack ? fx.arrow(S.el) : fx.orb(S.el, .13), h, V(c.x, .1, c.z), .42, 3.2, land, XC ? { spin: true, trail: XCON.trail } : FT ? { spin: true, drip: FC } : { trail: S.el });
+      const XC = S.name === 'Explosive Concoction', FUL = S.name === 'Fulminating Concoction', FC = FT === 4 ? 'acid' : FT === 3 ? BLD.flask : XC ? XCON.flask : FUL ? FCON.flask : S.el;   // Bleeding Concoction (type 3), Explosive (no type), Fulminating: their flasks (red; blue)
+      const shot = land => lob(FT || XC ? fx.flask(FC) : P.attack ? fx.arrow(S.el) : fx.orb(S.el, .13), h, V(c.x, .1, c.z), .42, 3.2, land, XC || FUL ? { spin: true, trail: XC ? XCON.trail : FCON.trail } : FT ? { spin: true, drip: FC } : { trail: S.el });
       // Freezing Salvo: each arrow up and down onto a random point of its secondary area around the target (its
       // active_skill_base_secondary_area_of_effect_radius, grown with its area as its radius); one aimed at an Ice Fragment
       // lands on it and detonates it at once
@@ -4880,7 +4900,7 @@ export function initScene(el, api) {
         if (FT === 4) { fx.acid(c, R); area(c, R, S); return acidBurst(S, c, R); }
         if (FT === 3) { bloodBurst(c, R); return area(c, R, S); }
         if (P.plant && P.dur) return K.zone({ ...S, at: c });
-        if (XC) { fireConc(c, R); area(c, R, S); } else boom(c, R, S); if (P.ground) ground(P.ground, c, R, P.dur, S);
+        if (XC || FUL) { (XC ? fireConc : voltConc)(c, R); area(c, R, S); } else boom(c, R, S); if (P.ground) ground(P.ground, c, R, P.dur, S);
         // Explosive Concoction: its smaller flasks (its part, its number) thrown at the Ignited enemies nearest the explosion
         // note: how near is not in the data: the scene's projectile range
         const EC = partOf(S, 'ExplosiveConcoctionSecondPlayer');
