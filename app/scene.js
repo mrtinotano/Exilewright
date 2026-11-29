@@ -2185,7 +2185,7 @@ export function initScene(el, api) {
       if (g.type === 'gas') {
         g.dead = true; say(t('{0}: the gas cloud explodes', S.label), 'fire');
         // Decompose's: its explosion part after its delay, and its permillage of the corpse's life as chaos damage
-        const X = partOf(g.S, 'CorpsewadeCorpseCloudExplosionPlayer'), gs = g.S.dmg?.stats || {}, n = (g.corpse || 0) * (gs.corpse_explosion_monster_life_permillage_chaos || 0) / 1000;
+        const X = g.boomX || partOf(g.S, 'CorpsewadeCorpseCloudExplosionPlayer'), gs = g.S.dmg?.stats || {}, n = (g.corpse || 0) * (gs.corpse_explosion_monster_life_permillage_chaos || 0) / 1000;
         later(X ? (gs.explosion_delay_ms || 0) / 1000 : .08, () => {
           gasIgnite(g, g.r); area(g, g.r, X ? { ...X, mult: g.S.mult, src: 'cloud' } : { ...g.S, els: ['fire'], el: 'fire', ail: ['ignite'], src: 'ground' });
           lifeBlast(g, g.r, g.S, 'chaos', n);
@@ -2288,10 +2288,29 @@ export function initScene(el, api) {
     const q = { x: c.x, y: .7, z: c.z };
     fx.glow(q, R * 1.1, GAS.white, .08, 3); later(.03, () => fx.glow(q, R * .9, GAS.hot, .35, 2.4));
     fx.disc(c, R * 1.1, GAS.fire, 1, { a: .7 }); fx.flash(c, GAS.fire, 30 + R * 15, .4, 8 + R * 3);
+    // its burning edge, a wheel of fire round the cloud (Gas Arrow's video). note: its width the scene's
+    fx.ring(c, R * .85, R * 1.1, GAS.flame, .6, { a: .9, k: 2.4 });
+    for (let k = 0, n = Math.ceil(R * 12); k < n; k++) { const a = k * TAU / n; fx.emit(1, { p: { x: c.x + Math.sin(a) * R, y: .2, z: c.z + Math.cos(a) * R }, r: .1, v: .3, up: 2, life: rnd(.3, .5), size: .4, c: GAS.flame, c2: GAS.fire, k: 2.4 }); }
     fx.emit(Math.ceil(R * 20), { p: q, r: R * .8, v: 2, up: 1.5, life: .2, size: .45, c: GAS.flame, c2: GAS.fire, k: 2.4 });
     fx.emit(Math.ceil(R * 25), { p: q, r: R * .7, v: 3, up: 2.5, life: 2.5, size: .05, c: GAS.ember, k: 2.2, g: 1.5, drag: 1 });
     fx.emit(Math.ceil(R * 5), { p: q, r: R * .6, v: .8, up: 1, life: 1.2, size: 1, grow: 1.6, c: GAS.char, smoke: true, a: .45, drag: 1 });
     shake = Math.max(shake, Math.min(.5, R * .09));
+  }
+  // Gas Arrow's look (bow_poison_burst: PoisonBurstArrow): a pale yellow arrowhead (poison_head: 1 / 1 / 0.5) trailing a
+  // yellow streak (main_trail, 0.999 / 1 / 0.5); where it lands (explosion.pet) a yellow flash for 0.15 s (toxic_flash:
+  // 0.957 / 1 / 0.144), 4-16 flashes of 0.1-0.15 s (impact_flash 1 / 0.99 / 0.35), a ring for 0.35 s and another rising for
+  // 0.5 s, 16 yellow ribbons whipping out for 1.5-2 s (explode_poison 1 / 0.995 / 0.5), 128-256 droplets for 0.5-2.5 s
+  // (poison_droplet 0.977 / 1 / 0.543), a dark puff for 0.25 s (poison_oomph 0.2 / 0.2 / 0.08) and 16 wisps of smoke for
+  // 1.5-2 s; then its cloud (Decompose's hanging smoke), growing. note: the counts, speeds and sizes are the scene's
+  const GAR = { head: 0xffff80, trail: 0xffff80, flash: 0xf4ff25, spark: 0xfffd59, ribbon: 0xfffe80, drop: 0xf9ff8a, oomph: 0x333314 };
+  function gaBurst(c, R) {
+    const q = { x: c.x, y: .5, z: c.z };
+    fx.glow(q, R * .8, GAR.flash, .15, 2.6); fx.glow(q, R * .5, GAR.oomph, .25, 1.2);
+    for (let k = 0, n = Math.floor(rnd(4, 17)); k < n; k++) fx.glow({ x: c.x + rnd(-.4, .4), y: rnd(.2, .8), z: c.z + rnd(-.4, .4) }, rnd(.3, .6), GAR.spark, rnd(.1, .15), 2.4);
+    fx.ring(c, .2, R * .8, GAR.flash, .35, { a: .7 }); fx.ring(c, .2, R * .6, GAR.ribbon, .5, { a: .4, y: .6 });
+    for (let k = 0; k < 16; k++) { const a = rnd(TAU), l = rnd(.5, 1) * R; fx.streak(V(c.x, .3, c.z), V(c.x + Math.sin(a) * l, rnd(.2, 1.4), c.z + Math.cos(a) * l), GAR.ribbon, rnd(1.5, 2), .015, .8); }
+    fx.emit(Math.floor(rnd(128, 257)), { p: q, r: .2, v: R * 1.4, up: 1.6, life: rnd(.5, 2.5), size: .035, c: GAR.drop, c2: 'white', k: 2, g: 4, drag: 1.5 });
+    fx.emit(16, { p: q, r: R * .4, v: .8, up: .4, life: rnd(1.5, 2), size: .7, grow: 1.8, c: GAS.smoke, smoke: true, a: .35, drag: 1.5 });
   }
   // Dark Effigy's look (chaos_dark_effigy; its tutorial video). Its totem rises in a violet wave (dark_effigy_start:
   // summon_wave for 1 s, 0.76 / 0.7 / 1, and 128 embers for 0.5-1.2 s, 0.66 / 0.6 / 1) and stands in its ground glow
@@ -2501,7 +2520,7 @@ export function initScene(el, api) {
     if (g.type === 'burning') fx.emit(1, { p, r, v: .2, up: 2, life: .6, size: .4, c: 'fire', c2: 'ember' });
     else if (g.type === 'chilled') fx.emit(1, { p, r, v: .1, up: .5, life: 1, size: .22, c: 'ice', k: 1.2 });
     else if (g.type === 'shocked') fx.emit(2, { p, r, v: 1.5, life: .2, size: .14, c: 'lightning', c2: 'white', k: 3 });
-    else if (g.type === 'gas') fx.emit(1, { p, r, h: .8, v: .15, up: .15, life: 5, size: 1.1, grow: 1.6, c: GAS.smoke, smoke: true, a: .2 });   // its smoke hanging (Decompose's look)
+    else if (g.type === 'gas') fx.emit(3, { p, r, h: .8, v: .15, up: .15, life: 1.6, size: 1.1, grow: 1.4, c: GAS.smoke, smoke: true, a: .2 });   // its smoke hanging (Decompose's look), gone soon after the cloud (burnt up, as Gas Arrow's video shows)
     else if (g.type === 'caustic') fx.emit(1, { p, r, v: .1, up: .7, life: .9, size: .2, c: 'poison' });
     else if (g.type === 'consecrated') fx.emit(1, { p, r, v: .1, up: .8, life: .8, size: .5, c: 0xffa74c, k: 1.4, a: .5 });   // its warm wisps rising (ground_effects holy cyl.pet: smoke_whisp, 0.8 s)
   }
@@ -3831,7 +3850,7 @@ export function initScene(el, api) {
   // (0.06-0.22 s, 0.781 / 0.835 / 0.987) and violet-blue sparks that linger 1.5-4 s (hue 0.525 / 0.545 / 1.15); where one
   // hits an enemy a beam of lightning leaps off it to another (StormblastBoltZapBeam: Arc's arc_beam). note: its sizes the
   // scene's, and its fragments do not Merge here
-  const GSH = { spark: 0x5680ff, cone: 0x3b51ff, flash: 0x5474ff, fork: 0x8ca4ff, steam: 0x4d4a46, head: 0xc7d5fc, trail: 0x7579ff, ember: 0x7579ff, shoot: gsMuzzle, hit: () => {} };
+  const GSH = { spark: 0x5680ff, cone: 0x3b51ff, flash: 0x5474ff, fork: 0x8ca4ff, steam: 0x4d4a46, head: 0xc7d5fc, trail: 0x7579ff, ember: 0x7579ff, shoot: gsMuzzle, hit: (p, more, S, d) => gsBeam(S, d) };
   let gsAt = -1;
   function gsMuzzle(dx, dz) {
     if (time - gsAt < .05) return; gsAt = time;   // its bolts leave together: one muzzle burst
@@ -4278,7 +4297,7 @@ export function initScene(el, api) {
           if (cur.P.spell) for (const w of objs) if (w.mirror && !w.dead && dist(w.pos, m.position) <= cr + w.r) w.shatter(cur, o);
           if (FR) for (const w of objs) if (w.ice && !w.dead && dist(w.pos, m.position) <= cr + w.r) w.touch(cur);
           for (const d of dummies) if (!EW && UL !== 3 && !d.dead && !seen.has(d) && dist(d.pos, m.position) <= cr + SIM.body) {
-            seen.add(d); shrapnel(cur, d); if (ROUND) ROUND.hit(m.position, pierced < pierceN); if (GS) gsBeam(cur, d); if (CO) coilHit(m.position, CO); if (cur.icetip) iceFrags(cur.icetip, { x: d.pos.x, z: d.pos.z }, a0);
+            seen.add(d); shrapnel(cur, d); if (ROUND) ROUND.hit(m.position, pierced < pierceN, cur, d); if (CO) coilHit(m.position, CO); if (cur.icetip) iceFrags(cur.icetip, { x: d.pos.x, z: d.pos.z }, a0);
             // Split: its first hit splits it toward that many other enemies around; the split ones split no more
             const N = !o.split && (D.split || 0) + (empowered(S)?.dmg.stats.mana_tempest_empowered_spells_split_to_X_additional_targets || 0);   // Mana Tempest
             if (N) {
@@ -4976,6 +4995,19 @@ export function initScene(el, api) {
       const TX = partOf(S, 'Tornado');
       if (TX) return shot(() => { boom(c, R, S); vortex(TX, c, radOf(TX), durOf(TX), { copy: TX.dmg.stats }); });
       if (P.object) return shot(() => rod(S, c));
+      // Gas Arrow: its arrow flies low at its speed to where you aim, bursts there (its hit) and leaves its Poison Cloud
+      // (its degen part) for its duration, its area growing its % a second up to its most, up to its number of clouds;
+      // fire that touches the cloud sets off its Explosion part
+      if (S.name === 'Gas Arrow') {
+        const l = Math.max(.1, dist(h, c)), m = fx.arrow(GAR.head), D = partOf(S, 'GasArrowGasDegenPlayer'), ds = D?.dmg.stats || {};
+        return lob(m, h, V(c.x, .4, c.z), l / ((S.G?.speed || SIM.projSpeed) * (S.dmg?.projSpeed || 1)), .3, () => {
+          gaBurst(c, R); area(c, R, S);
+          if (!D) return;
+          const mine = grounds.filter(g => !g.dead && g.type === 'gas' && g.S?.name === S.name);
+          if (mine.length >= ds.number_of_poison_cloud_allowed) mine[0].dead = true;
+          ground('gas', c, R, durOf(D), D, { per: ds['active_skill_ground_effect_area_of_effect_+%_final_per_second'], max: ds['active_skill_ground_effect_area_of_effect_+%_final_per_second_max'] }).boomX = partOf(S, 'GasArrowGasExplosionPlayer');
+        }, { aim: true, trail: GAR.trail });
+      }
       // Electrocuting Arrow: its arrow flies low at its speed, blue with lightning behind it, and explodes as its own (eaBlast)
       if (S.name === 'Electrocuting Arrow') {
         const l = Math.max(.1, dist(h, c)), ux = (c.x - h.x) / l, uz = (c.z - h.z) / l, m = fx.arrow(EAR.glow);
