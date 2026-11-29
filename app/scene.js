@@ -5162,7 +5162,14 @@ export function initScene(el, api) {
       const a = { x: c.x - px * L, z: c.z - pz * L }, b = { x: c.x + px * L, z: c.z + pz * L };
       // Fortress (support): the wall in a circle instead, round where you aim, its length all the way round
       const ring = 'support_wall_fortress_hit_damage_+%_final' in (S.dmg?.sup || {}), R = L * 2 / TAU;
-      const pts = ring ? Array.from({ length: 25 }, (_, i) => ({ x: c.x + Math.sin(i / 24 * TAU) * R, z: c.z + Math.cos(i / 24 * TAU) * R })) : [a, b];
+      // Ahn's Citadel (support): the wall along a fissure instead, out from you toward where you aim, its whole length, the
+      // crack lasting as long. note: the fissure in 1 m steps wandering up to 0.35 rad each (as the scene's other
+      // fissures) and kept within 0.5 rad of the aim
+      const ahn = !ring && S.g?.supports?.includes("Ahn's Citadel"), fis = ahn && [{ x: pp.x, z: pp.z }];
+      if (ahn) { const a0 = Math.atan2(S.dx, S.dz), N = Math.max(1, Math.round(L * 2)); let w = a0;
+        for (let k = 1; k <= N; k++) { const q = fis[k - 1]; w = Math.min(a0 + .5, Math.max(a0 - .5, w + rnd(-.35, .35))); fis.push({ x: q.x + Math.sin(w) * L * 2 / N, z: q.z + Math.cos(w) * L * 2 / N }); }
+        fis.slice(1).forEach((q, k) => fx.strip(fis[k], q, .6, 0x070605, dur, { dark: true, tex: 'beam', a: .9, y: .033 })); }
+      const pts = ring ? Array.from({ length: 25 }, (_, i) => ({ x: c.x + Math.sin(i / 24 * TAU) * R, z: c.z + Math.cos(i / 24 * TAU) * R })) : fis || [a, b];
       const at = k => { const f = k * (pts.length - 1), i = Math.min(pts.length - 2, Math.floor(f)); return along(pts[i], pts[i + 1], f - i); };
       const near = q => pts.slice(1).reduce((m, v, i) => Math.min(m, segDist(q, pts[i], v)), Infinity);
       const strips = (w, col, o) => pts.slice(1).map((v, i) => fx.strip(pts[i], v, w, col, dur, o));
