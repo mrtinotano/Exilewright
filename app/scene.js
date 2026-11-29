@@ -1441,8 +1441,17 @@ export function initScene(el, api) {
     'Fire Spell on Hit': ['fire', 'fire'],   // cast_fire_spell_on_hit: activate_fire.epk, crit_activate, fire_surge
     'Barrier Invocation': ['eshield', 'chaos'], 'Elemental Invocation': ['elemental', 'chaos'], "Reaper's Invocation": ['STR', 'chaos'], Spellslinger: ['eshield', 'chaos'] };
   // other persistent skills with an activation of this family and nothing else: Charge Regulation (charge_mastery_activation:
-  // activate_silver.epk, activationSilver_skin 1.23 / 1.33 / 2), Combat Frenzy (combat_frenzy_activation: activate_DEX.epk)
-  const ACTIVATE = { 'Charge Regulation': 'silver', 'Combat Frenzy': 'DEX' };
+  // activate_silver.epk, activationSilver_skin 1.23 / 1.33 / 2), Combat Frenzy (combat_frenzy_activation: activate_DEX.epk),
+  // Ghost Dance (ghost_dance_reserve: activate_eshield.epk)
+  const ACTIVATE = { 'Charge Regulation': 'silver', 'Combat Frenzy': 'DEX', 'Ghost Dance': 'eshield' };
+  // Ghost Dance losing a Ghost Shroud (GhostDanceRecover: ES_restoration.epk, its skin 0.33 / 0.66 / 1): a zoom for
+  // 0.15 s, a sphere for 0.18 s and its core drawn in for 0.3 s at your chest. note: sizes and counts are the scene's
+  const GHOST = 0x54a8ff;
+  function ghostLost() {
+    const c = V(pp.x, 1.2, pp.z);
+    fx.flash(pp, GHOST, 6, .18, 4); fx.glow(c, 1.4, GHOST, .3, 2.5); fx.ring(pp, 1.2, .1, GHOST, .3, { a: .7, y: 1.2 });
+    fx.emit(14, { p: c, r: .9, v: -3, life: .3, size: .05, c: GHOST, c2: 'white', k: 2.4 });
+  }
   function metaOn(k) {
     const a = CAST_ON[k]?.[0] || ACTIVATE[k], col = SKIN[a], c = V(pp.x, 1.2, pp.z);
     fx.flash(pp, col, 8, .3, 5); fx.glow(c, 1.6, col, .35, 2.5);
@@ -9209,7 +9218,7 @@ export function initScene(el, api) {
       if (AD && ELEM.includes(el)) got *= (1 + AD.less / 100) * (1 + AD.per * me.adapt.filter(u => u.el === el).length / 100);   // Adaptations: less of a type per matching one
       dealt[el] = got; total += got; if (el === 'chaos') chaos += got; if (got > best) { best = got; top = el; }
     }
-    if (me.ghost >= 1) { me.ghost--; me.ghostAt = time; }   // Ghost Dance
+    if (me.ghost >= 1) { me.ghost--; me.ghostAt = time; ghostLost(); }   // Ghost Dance
     // a monster modifier's Armour Break: its share of the physical damage it deals; at all of your armour, Fully Broken
     const AB = a.ail?.['armour_break_physical_damage_%_dealt_as_armour_break'];
     if (AB && dealt.physical > 0 && !(time < me.armBroken) && sheet().armour > 0 && (me.armCut = (me.armCut || 0) + dealt.physical * AB / 100 * (1 + (sheet().armBreakTaken || 0) / 100)) >= sheet().armour) { me.armCut = 0; me.armBroken = time + BROKEN.player; say(t('Broken Armour'), 'physical'); }
