@@ -3937,7 +3937,7 @@ export function initScene(el, api) {
   // sparks for 0.2 s and shimmer for 0.5 s; on its final target it burns a small cone behind it (its radius, its
   // burst_shot_cone_angle read as tenths of a degree: 22°) (its description). note: its range (8 m) is the game's
   // screenshots'; the muzzle is Explosive Shot's (the same folder), the colours its textures' (the scene's fire)
-  const INC = { head: 0xffd27a, trail: 0xff7533, ember: 0xff8038, spark: 0xff5616, cone: 0xff9e45, shoot: (dx, dz) => { if (time - frgAt >= .05) { frgAt = time; xsMuzzle(dx, dz); } }, hit: () => {} }, INC_RANGE = 8;
+  const INC = { head: 0xffd27a, trail: 0xff7533, ember: 0xff8038, spark: 0xff5616, cone: 0xff9e45, shoot: (dx, dz) => { if (time - frgAt >= .05) { frgAt = time; xsMuzzle(dx, dz); } }, hit: () => {} };
   function incFly(m, dx, dz) {   // its shrapnel flies on with it, spreading (fieryShrapnel: 8+ at a time)
     fx.emit(4, { p: m.position, dir: V(dx * 14, rnd(-.5, .5), dz * 14), r: .05, v: 2.5, life: rnd(.12, .28), size: .15, c: INC.head, c2: INC.trail, k: 3, drag: 3 });
     if (Math.random() < .4) fx.emit(1, { p: m.position, r: .05, v: .5, up: .4, life: rnd(.8, 1.5), size: .03, c: INC.ember, c2: 'white', k: 2.4, g: 2, drag: 1.5 });
@@ -4284,7 +4284,7 @@ export function initScene(el, api) {
       && near(from, o.range || S.G.range || SIM.projRange, e => litUp(e) && inCone(from, Math.atan2(dz, dx), Math.PI / 2, e.pos));
     if (HM) { const l = dist(HM.pos, from) || 1; dx = (HM.pos.x - from.x) / l; dz = (HM.pos.z - from.z) / l; }
     const G = S.G, P = S.P, speed = o.speed || G.speed || SIM.projSpeed, slow = !o.speed && (speed < 5.5 || P.spiral || P.wind);
-    const cr = Math.max(.15, G.collision || 0), m = S.name === 'Freezing Shards' ? fzShard() : P.attack && !P.wind ? fx.arrow(S.el) : fx.orb(S.el, slow ? .26 : .14);
+    const FZ = S.name === 'Freezing Shards', cr = Math.max(.15, G.collision || 0), m = FZ ? fzShard() : P.attack && !P.wind ? fx.arrow(S.el) : fx.orb(S.el, slow ? .26 : .14);
     let left = o.range || (G.speed ? G.range : SIM.projRange), wk = 0, pulse = .2, cur = S, a0 = Math.atan2(dx, dz), trail = 0, spd = speed * (o.speed ? 1 : S.dmg?.projSpeed || 1), burn = 0, spd0 = spd;
     // Ball Lightning: its hits on the enemies around it at its frequency; with a Fire Infusion consumed it slows down over
     // time, leaves Ignited Ground at its interval and explodes where it ends (its infused parts)
@@ -4303,7 +4303,6 @@ export function initScene(el, api) {
     const CB = S.name === 'Chaos Bolt'; if (CB) tint(m, CBOLT.trail);
     const FTB = S.name === 'Frostbolt'; let ftT = 0; if (FTB) { tint(m, FBT.sphere); m.scale.setScalar(.7); if (!S.src) fbtLaunch(m.position.clone()); }
     const FD = S.name === 'Frost Darts'; if (FD) { tint(m, FDT.ice); m.scale.set(.5, .5, 1.6); }
-    const FZ = S.name === 'Freezing Shards';
     const FB = S.name === 'Fireball' && !o.fb, FBI = FB && S.infs?.includes('fire'), FS = o.fb || S.name === 'Firebolt'; if (FB) m.scale.setScalar(2);
     const ED = S.name === 'Essence Drain'; if (ED) tint(m, EDR.body);
     const DA = S.name === 'Detonating Arrow' && DARR[S.detonate ? 'charged' : S.fireGain ? 'mid' : 'base']; if (DA) m.children[1].material.color.copy(fx.color(DA.head, 2));
@@ -5214,7 +5213,7 @@ export function initScene(el, api) {
         shoot(S, f, (S.at.x - f.x) / l, (S.at.z - f.z) / l); } return; }
       // Glacial Bolt: its bolt flies to where you aim (its projectile's UseTargetLocation), stopped by an enemy in its way, and
       // at the end of its flight its wall part's two walls of Ice Crystals rise in a V opening away from you (its video)
-      const R0 = S.name === 'Incendiary Shot' ? INC_RANGE : S.G.speed ? S.G.range : SIM.projRange, GW = partOf(S, 'GlacialBoltWallPlayer'), GO = GW ? { range: Math.max(1, Math.min(dist(S.from, S.at), R0)),
+      const R0 = S.name === 'Incendiary Shot' ? 8 /* its screenshots' range */ : S.G.speed ? S.G.range : SIM.projRange, GW = partOf(S, 'GlacialBoltWallPlayer'), GO = GW ? { range: Math.max(1, Math.min(dist(S.from, S.at), R0)),
         land: p => K.wall({ ...GW, at: p, dx: Math.sin(a0), dz: Math.cos(a0), vee: true, P: { ...GW.P, crystal: true, dur: durOf(GW) } }) }
         : S.name === 'Glacial Lance' ? { wake: { every: S.A, at: p => glForm(S, p, GX, seen) } } : {}, GX = S.spent && !S.rk && partOf(S, 'GlacialLanceWallsPlayer'), seen = new Set();   // only the first projectile's fragments explode
       for (let i = 0; i < n; i++) {
