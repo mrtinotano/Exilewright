@@ -4249,7 +4249,7 @@ export function initScene(el, api) {
     if (HM) { const l = dist(HM.pos, from) || 1; dx = (HM.pos.x - from.x) / l; dz = (HM.pos.z - from.z) / l; }
     const G = S.G, P = S.P, speed = o.speed || G.speed || SIM.projSpeed, slow = !o.speed && (speed < 5.5 || P.spiral || P.wind);
     const cr = Math.max(.15, G.collision || 0), m = P.attack && !P.wind ? fx.arrow(S.el) : fx.orb(S.el, slow ? .26 : .14);
-    let left = o.range || (G.speed ? G.range : SIM.projRange), pulse = .2, cur = S, a0 = Math.atan2(dx, dz), trail = 0, spd = speed * (o.speed ? 1 : S.dmg?.projSpeed || 1), burn = 0, spd0 = spd;
+    let left = o.range || (G.speed ? G.range : SIM.projRange), wk = 0, pulse = .2, cur = S, a0 = Math.atan2(dx, dz), trail = 0, spd = speed * (o.speed ? 1 : S.dmg?.projSpeed || 1), burn = 0, spd0 = spd;
     // Ball Lightning: its hits on the enemies around it at its frequency; with a Fire Infusion consumed it slows down over
     // time, leaves Ignited Ground at its interval and explodes where it ends (its infused parts)
     const bst = S.dmg?.stats || {}, every = bst.ball_lightning_base_hit_frequency_ms / 1000, fi = S.infs?.includes('fire') && bst.ball_lightning_infused_acceleration != null;
@@ -4322,7 +4322,7 @@ export function initScene(el, api) {
         if (fi) spd = Math.max(.3, spd * (1 + bst.ball_lightning_infused_acceleration / 100 * dt));
         let stepLeft = Math.min(left, spd * dt); left -= fi ? Math.min(left, spd0 * dt) : stepLeft; trail += stepLeft; shardT += stepLeft;   // note: slowed by its Fire Infusion it still dissipates when it would have flown its range (its lifetime is not in the data; the game's video shows it so)
         while (stepLeft > 0 && !q.dead) {
-          const s = Math.min(.3, stepLeft); stepLeft -= s; m.position.x += dx * s; m.position.z += dz * s;
+          const s = Math.min(.3, stepLeft); stepLeft -= s; if (o.wake && (wk += s) >= o.wake.every) { wk -= o.wake.every; o.wake.at({ x: m.position.x, z: m.position.z }); } m.position.x += dx * s; m.position.z += dz * s;
           if (!cur.fired) for (const w of objs) if (w.wall && w.fire && !w.dead && w.near(m.position) < .45) {   // through a wall of fire
             // its added fire damage, and lightning while the wall consumed a Lightning Infusion: the wall's own projectile part
             // (FlameWallProjectileBuffPlayer, by its gem level). note: added as they are, the projectile's modifiers not applied
@@ -5008,17 +5008,58 @@ export function initScene(el, api) {
   // (spireWaveUp), 32-64 flakes, 2-4 wisps and a flash (spireExplodeFlash 18.8 / 21 / 25). note: the spikes' sizes, how
   // they lean and the chips' colour are the scene's
   const GCASC = { spike: 0xd2f8ff, glow: 0x6eaeff, ground: 0xe6f5ff, snow: 0xdfecff, snow2: 0x99c1ff, smoke: 0x7c859c, rock: 0x8fa3b8, flash: 0xc0d7ff };
-  function gcSpikes(p, R, n, h, dur, spire) {
+  function gcSpikes(p, R, n, h, dur, spire, dust = true) {   // dust: its snow, smoke and chips (Glacial Cascade's)
     const g = new THREE.Group(), mat = new THREE.MeshStandardMaterial({ color: GCASC.spike, emissive: GCASC.glow, emissiveIntensity: .45, roughness: .1, metalness: .1, transparent: true, opacity: .88, flatShading: true });
     if (spire) { const m = new THREE.Mesh(ICE, mat); m.scale.set(1.6, h * 2.2, 1.6); m.position.y = .75 * h * 2.2; g.add(m); }
     for (let k = 0; k < n; k++) { const a = rnd(TAU), r = R * Math.sqrt(Math.random()), m = new THREE.Mesh(ICE, mat), hh = h * rnd(.35, 1) * (1 - r / R * .5);
       m.scale.set(rnd(.25, .5), hh, rnd(.25, .5)); m.position.set(Math.sin(a) * r, .7 * hh, Math.cos(a) * r); m.rotation.set(Math.cos(a) * r / R * .6, rnd(TAU), -Math.sin(a) * r / R * .6); g.add(m); }
     g.position.set(p.x, 0, p.z); g.scale.y = .01;
-    thing(g, dur, { tick: (dt, e) => { g.scale.y = Math.max(.01, e.s < .25 ? ease(e.s / .25) : e.s > dur - .5 ? (dur - e.s) / .5 : 1); } });
+    const e = thing(g, dur, { tick: (dt, e) => { g.scale.y = Math.max(.01, e.s < .25 ? ease(e.s / .25) : e.s > e.dur - .5 ? (e.dur - e.s) / .5 : 1); } });
     const mul = spire ? 2 : 1, q = { x: p.x, y: .3, z: p.z }, base = fx.decal(p, R * 1.2, 'soft', GCASC.ground, { a: .1, k: 1 }); later(dur + 2, () => base.remove());   // frozen ground, not a glow
+    if (!dust) return e;
     fx.emit(Math.floor(rnd(16, 33) * mul), { p: q, r: R * .6, v: 1, up: 1.2, life: rnd(3.75, 6.25), size: .035, c: GCASC.snow, c2: GCASC.snow2, k: 2, g: .3, drag: 1.2 });
     fx.emit(Math.floor(rnd(1, 3) * mul), { p: { x: p.x, y: .2, z: p.z }, r: R * .5, v: .4, up: .3, life: rnd(2, 4), size: R + .4, grow: 1.8, c: GCASC.smoke, smoke: true, a: .3, drag: 1.2 });
     fx.emit(Math.floor(rnd(2, 17)), { p: q, r: R * .5, v: 2.5, up: 3, life: rnd(6, 10), size: .06, c: GCASC.rock, k: 1, g: 9, drag: .5 });
+    return e;
+  }
+  // Glacial Lance (spear_glaciallance): the lance leaves icy fragments in its wake (iceFormation_01.ao: ice shards rising in
+  // 0.25 s, mist puffing out for 0.55-1.8 s, 0.77 / 0.84 / 1) for its duration, chilling the enemies in its area round each;
+  // with a Frenzy Charge consumed, the first lance's fragments build up (bombBuildUp: frost sparks, its pulses coming faster)
+  // and explode after its secondary duration (glacial_Explosion_01.ao: a wave for 0.2-0.35 s, 8-12 puffs of mist, 16-256 motes
+  // of snow for 0.5-3 s, its shrapnel; the screen shaking 0.115 s) as its Explosion part. note: a formation every its area's
+  // radius along the flight, and its ice drawn as Glacial Cascade's spikes, are the scene's
+  const GLAN = { mist: 0xc5d6ff, spark: 0xb8d6ff, pulse: 0x9cc4ff, snow: 0xdfecff, wind: 0x8cbaff };
+  // its throw (ice_spear.atl, every throw): the lance leaves at its contact, 0.99 s of the 1.26 s its action lasts (its
+  // lock on cancelling), all of it fit to your attack time; till then the spear charges: its surge glow growing (surgeTime
+  // 0 to 1), wind gathering round it till 0.825 s (windGather_01: 24 ribbons, 8.8 / 11.7 / 16), ice forming on it till
+  // 0.99 s (weapon_Ice: 32 shards over 0.5 s, 7 at its head) and dust kicked up from the ground at 0.954 s (grdDust).
+  // note: the action's end read from its lock on cancelling
+  const GL_CONTACT = .99 / 1.2626;
+  function glCharge(T) {
+    const at = k => k * T / .99;   // the timeline's seconds to the scene's
+    thing(new THREE.Group(), T, { tick(dt, e) { const h = hand(), k = e.s / T;
+      if (Math.random() < dt * 30) fx.glow(h, .15 + .35 * k, GLAN.pulse, .08, 2.2);
+      if (e.s < at(.825) && Math.random() < dt * 24 / at(.825) * 3) { const a = rnd(TAU); fx.emit(1, { p: { x: h.x + Math.sin(a) * .5, y: h.y, z: h.z + Math.cos(a) * .5 }, r: .05, dir: V(-Math.sin(a) * 1.5, rnd(-.3, .3), -Math.cos(a) * 1.5), v: .2, life: .5, size: .12, c: GLAN.wind, c2: 'white', k: 2.4, drag: 1 }); }
+      if (e.s > at(.49) && Math.random() < dt * 64 / at(.5)) fx.emit(1, { p: h, r: .25, v: .05, life: .8, size: .06, c: GCASC.spike, c2: 'white', k: 1.8 });
+    } });
+    later(at(.49), () => fx.emit(7, { p: hand(), r: .08, v: .05, life: 1, size: .09, c: GCASC.spike, c2: 'white', k: 2 }));
+    later(at(.954), () => fx.emit(Math.floor(rnd(8, 13)), { p: { x: pp.x, y: .2, z: pp.z }, r: .5, v: 1.2, up: .2, life: rnd(.55, 1.8), size: .5, grow: 1.6, c: GLAN.mist, smoke: true, a: .25, drag: 1.5 }));
+  }
+  function glForm(S, p, X, seen) {   // seen: the enemies its lance's explosions have hit (once each. note: the scene's)
+    const e = gcSpikes(p, S.A, 14, .55, durOf(S), false, false);
+    fx.emit(Math.floor(rnd(8, 13)), { p: { x: p.x, y: .3, z: p.z }, r: S.A * .6, v: .6, up: .3, life: rnd(.55, 1.8), size: .45, grow: 1.4, c: GLAN.mist, smoke: true, a: .2, drag: 1.5 });
+    let tk = 0; thing(new THREE.Group(), durOf(S), { tick(dt) { if (e.dead || (tk -= dt) > 0) return; tk = .2; for (const d of inside(p, S.A)) inflict(d, 'chill', S); } });
+    if (!X) return;
+    const T = (S.dmg.stats.base_secondary_skill_effect_duration || 1000) / 1000, q = { x: p.x, y: .5, z: p.z };
+    fx.emit(24, { p: q, r: S.A * .6, v: .4, up: .6, life: rnd(.25, 2), size: .05, c: GLAN.spark, k: 2.4, drag: 1 });
+    for (const k of [.25, 1.3, 1.84, 2.18, 2.4, 2.52]) later(k / 3 * T, () => fx.glow(q, S.A * .6, GLAN.pulse, .4, 2.2));   // its pulses at its 3 s build-up's times, fit to its duration
+    later(T, () => {
+      e.dead = true; fx.ring(p, .2, X.A, GLAN.mist, .3, { a: .7, k: 2.4 }); fx.glow(q, X.A * .6, GLAN.pulse, .25, 2.6);
+      fx.emit(Math.floor(rnd(8, 13)), { p: q, r: X.A * .4, v: 2, up: .4, life: rnd(.55, 1.8), size: 1, grow: 1.6, c: GLAN.mist, smoke: true, a: .35, drag: 1.5 });
+      fx.emit(Math.floor(rnd(16, 257)), { p: q, r: .3, v: X.A * 2, up: 1, life: rnd(.5, 3), size: .04, c: GLAN.snow, k: 2, g: 2, drag: 1.2 });
+      fx.emit(20, { p: q, r: .2, v: X.A * 3, up: .8, life: .5, size: .07, c: GCASC.spike, c2: 'white', k: 1.6, g: 6, drag: .8 });
+      shake = Math.max(shake, .06); for (const d of inside(p, X.A)) if (!seen.has(d)) { seen.add(d); hit(d, X); } touch(p, X.A, X);
+    });
   }
   function gcBurst(p, R, i, n) {
     gcSpikes(p, R, Math.floor(rnd(32, 47) / 3), .45 + .5 * i / n, 4);   // a third of its spikes: the scene draws each as its own mesh
@@ -5033,11 +5074,13 @@ export function initScene(el, api) {
   }
   const K = {
     projectile(S) {
+      // a repeat (Barrage) is thrown after the first, its charge the first's
+      if (S.name === 'Glacial Lance' && !S.src && !S.thrown) { const T = GL_CONTACT * useTime(S); if (!S.rk) glCharge(T); later(T, () => K.projectile({ ...S, thrown: true, from: { x: pp.x, z: pp.z } })); return; }
       S.vol = {};   // its volley (Merging)
       const X = S.infs?.length && !(S.P.explodes || S.aoe) && infPart(S, S.infs[0]);   // Spark: many sparks in a circle (its part's number)
       if (X && X.dmg.stats.base_number_of_projectiles) S = { ...X, circle: true };
       { const SS = S.P.spell && !S.src && S.dmg?.sum, WS = SS?.['spell_skill_%_chance_to_fire_8_additional_projectiles_in_nova_per_wildshard_stack'], N = SS && (SS.spell_projectile_skills_fire_X_additional_projectiles_in_a_circle || (Math.random() * 100 < (SS['spell_skill_%_chance_to_fire_8_additional_projectiles_in_nova'] || 0) + (WS ? WS * (me.wildshard || 0) : 0) ? 8 : 0)); if (N) { S = { ...S, circle: true, addProj: (S.addProj || 0) + N }; if (WS) me.wildshard = 0; } }   // Sire of Shards, Seed of Cataclysm: spells' additional projectiles in a circle; Sione's Temper: its chance per Wildshard, all lost on the circle
-      const n = S.P.single ? 1 : (sh(S).projectiles || S.P.count || 1) + S.spent * 2 + (S.addProj || 0) + moreProj(S), a0 = Math.atan2(S.dx, S.dz), spread = S.circle ? TAU / n : S.P.wander ? .45 : .13, h = hand();
+      const n = S.P.single || S.P.fixed ? 1 : (sh(S).projectiles || S.P.count || 1) + S.spent * 2 + (S.addProj || 0) + moreProj(S), a0 = Math.atan2(S.dx, S.dz), spread = S.circle ? TAU / n : S.P.wander ? .45 : .13, h = hand();
       // a scatter (Fragmentation Rounds): each projectile's direction off the aim by a normal distribution of its standard
       // deviation, its speed varying by its % either way and its range by its distance variance. note: the variances read
       // as a % either way, evenly
@@ -5050,7 +5093,8 @@ export function initScene(el, api) {
       // Glacial Bolt: its bolt flies to where you aim (its projectile's UseTargetLocation), stopped by an enemy in its way, and
       // at the end of its flight its wall part's two walls of Ice Crystals rise in a V opening away from you (its video)
       const R0 = S.G.speed ? S.G.range : SIM.projRange, GW = partOf(S, 'GlacialBoltWallPlayer'), GO = GW ? { range: Math.max(1, Math.min(dist(S.from, S.at), R0)),
-        land: p => K.wall({ ...GW, at: p, dx: Math.sin(a0), dz: Math.cos(a0), vee: true, P: { ...GW.P, crystal: true, dur: durOf(GW) } }) } : {};
+        land: p => K.wall({ ...GW, at: p, dx: Math.sin(a0), dz: Math.cos(a0), vee: true, P: { ...GW.P, crystal: true, dur: durOf(GW) } }) }
+        : S.name === 'Glacial Lance' ? { wake: { every: S.A, at: p => glForm(S, p, GX, seen) } } : {}, GX = S.spent && !S.rk && partOf(S, 'GlacialLanceWallsPlayer')   /* only the first projectile's fragments explode */, seen = new Set();
       for (let i = 0; i < n; i++) {
         if (!SD) { const a = a0 + (i - (n - 1) / 2) * spread; shoot(S, S.from, Math.sin(a), Math.cos(a), GO); continue; }
         const a = a0 + gauss() * SD * Math.PI / 180, vs = 1 + rnd(-1, 1) * (ps['active_skill_projectile_speed_+%_variation_final'] || 0) / 100, vr = 1 + rnd(-1, 1) * (ps.projectile_distance_variance || 0) / 100;
@@ -8292,7 +8336,7 @@ export function initScene(el, api) {
     if (NT.includes('Unleashable') && Math.random() * 100 < (NA['ascendancy_spell_deja_vu_spell_%_chance_to_reoccur_an_additional_time'] || 0)) { S.rep = (S.rep || 0) + 1; S.repBy ||= S.label; S.repX ||= 1; }
     if (NT.includes('Cascadable') && Math.random() * 100 < (NA['ascendancy_spell_deja_vu_skill_echo_chance_%'] || 0)) { echoed(); later(.25, () => run({ ...S, rep: 0 })); }
     if (S.rep) { say(t('{0} repeats {1} times ({2})', S.label, S.rep, S.repBy), 'gold'); if (S.barrage) barrageMuzzle(); const aimed = new Set();
-      for (let k = 1; k <= S.rep; k++) later(k * .16, () => { player.act(clipOf(P, S.kind, player.family()), .16); if (S.barrage) barrageMuzzle(); run({ ...S, rep: 0, mult: S.mult * S.repX, from: { x: pp.x, z: pp.z } });
+      for (let k = 1; k <= S.rep; k++) later(k * .16, () => { player.act(clipOf(P, S.kind, player.family()), .16); if (S.barrage) barrageMuzzle(); run({ ...S, rep: 0, rk: k, mult: S.mult * S.repX, from: { x: pp.x, z: pp.z } });   // rk: which repeat it is
         // Freezing Salvo (its description): each time it Repeats, it Repeats again at a different Ice Fragment in its area
         // if one is, detonating it at once. note: its area read as the one its arrows land in (its secondary area)
         const F = S.name === 'Freezing Salvo' && frags.find(f => !aimed.has(f) && dist(f.p, S.at) <= fsvSpread(S));
