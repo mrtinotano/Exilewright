@@ -481,8 +481,16 @@ export function initScene(el, api) {
   // A multiplier of the scene (stages, channelling, a consumed state the data gives no number for) marks it "~", like the hits
   // whose damage the data does not give (minions, totems, an attack without a weapon...): those take 1/8 of the pool.
   const falloff = d => accLoss(dist(pp, d.pos));   // accuracy's loss with distance (calc.js accLoss)
+  // Merging (keywords.json): a crossbow bolt's fragments that hit the same enemy at the same time combine their damage into a
+  // single hit (one volley: S.vol, as each fragment carries its own copy of the skill). note: "at the same time" read as
+  // in the same frame
+  const merging = new Map();
   function hit(d, S, o = {}) {
     if (d.dead) return false;
+    if (S.P?.merges && !o.merged) {
+      const V0 = S.vol || S; let M = merging.get(V0); if (!M) { merging.set(V0, M = new Map()); later(0, () => { merging.delete(V0); for (const [e, q] of M) hit(e, S, { ...q.o, mult: (q.o.mult ?? 1) * q.n, merged: true }); }); }
+      const q = M.get(d); if (q) q.n++; else M.set(d, { n: 1, o }); return true;
+    }
     const FF = S.dmg?.stats?.[FROSTFLAME];   // Frostflame Nova: its wave touches only the Ignited, and deals them no damage (afflict)
     if (FF != null && !(d.st.ignite > 0)) return false;
     if (S.dmg?.stats?.['time_rip_damage_share_%']) ripVisage(d, S);
@@ -3882,8 +3890,7 @@ export function initScene(el, api) {
   // 0.32-0.39 s (subsurface 0.058 / 0.081 / 0.256), a blue flash for 0.1 s (0.329 / 0.454 / 1), 16 forks of lightning for
   // 0.15-0.25 s and 8 wisps of grey steam for 1.5-2 s (0.3 / 0.288 / 0.272); each bolt sheds white-blue shrapnel
   // (0.06-0.22 s, 0.781 / 0.835 / 0.987) and violet-blue sparks that linger 1.5-4 s (hue 0.525 / 0.545 / 1.15); where one
-  // hits an enemy a beam of lightning leaps off it to another (StormblastBoltZapBeam: Arc's arc_beam). note: its sizes the
-  // scene's, and its fragments do not Merge here
+  // hits an enemy a beam of lightning leaps off it to another (StormblastBoltZapBeam: Arc's arc_beam). note: its sizes the scene's
   const GSH = { spark: 0x5680ff, cone: 0x3b51ff, flash: 0x5474ff, fork: 0x8ca4ff, steam: 0x4d4a46, head: 0xc7d5fc, trail: 0x7579ff, ember: 0x7579ff, shoot: gsMuzzle, hit: (p, more, S, d) => gsBeam(S, d) };
   let gsAt = -1;
   function gsMuzzle(dx, dz) {
@@ -4986,6 +4993,7 @@ export function initScene(el, api) {
   const stormGeo = S => { const r2 = S.G?.radius2; return r2 ? { Z: Math.max(S.A, r2), R: Math.min(S.A, r2) } : { Z: Math.max(S.A * 2.4, SIM.stormArea), R: S.A }; };
   const K = {
     projectile(S) {
+      S.vol = {};   // its volley (Merging)
       const X = S.infs?.length && !(S.P.explodes || S.aoe) && infPart(S, S.infs[0]);   // Spark: many sparks in a circle (its part's number)
       if (X && X.dmg.stats.base_number_of_projectiles) S = { ...X, circle: true };
       { const SS = S.P.spell && !S.src && S.dmg?.sum, WS = SS?.['spell_skill_%_chance_to_fire_8_additional_projectiles_in_nova_per_wildshard_stack'], N = SS && (SS.spell_projectile_skills_fire_X_additional_projectiles_in_a_circle || (Math.random() * 100 < (SS['spell_skill_%_chance_to_fire_8_additional_projectiles_in_nova'] || 0) + (WS ? WS * (me.wildshard || 0) : 0) ? 8 : 0)); if (N) { S = { ...S, circle: true, addProj: (S.addProj || 0) + N }; if (WS) me.wildshard = 0; } }   // Sire of Shards, Seed of Cataclysm: spells' additional projectiles in a circle; Sione's Temper: its chance per Wildshard, all lost on the circle
