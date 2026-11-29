@@ -762,7 +762,7 @@ export function initScene(el, api) {
     // Fulmination: a use's first hit on a shocked enemy in your Presence also hits the other shocked enemies there, for its
     // less damage. note: its most other enemies is not in the data, all of them here
     const FU = !S.src && !S.fulm && has(d, 'shock') && dist(d.pos, pp) <= sheet().overgrow.r && onS('Fulmination')?.dmg.stats;
-    if (FU) { S.fulm = true; for (const e of inside(pp, sheet().overgrow.r)) if (e !== d && has(e, 'shock')) hit(e, { ...S, src: 'fulmination' }, { mult: 1 + FU['skill_wrath_aura_shared_damage_+%_to_other_shocked_enemies_in_presence'] / 100 }); }
+    if (FU) { S.fulm = true; for (const e of inside(pp, sheet().overgrow.r)) if (e !== d && has(e, 'shock')) { wrathBeam(d.pos, e.pos); hit(e, { ...S, src: 'fulmination' }, { mult: 1 + FU['skill_wrath_aura_shared_damage_+%_to_other_shocked_enemies_in_presence'] / 100 }); } }
     if (!S.src && time < me.chayula?.until && Math.random() * 100 < me.chayula.wither) withers(d, 4);   // its "for 4 seconds"
     // Withering Touch: its chance per 100% of the enemy's ailment threshold dealt as chaos, for its duration
     const WT = !S.src && raw.chaos && S.dmg?.sum?.['withered_on_hit_chance_%_for_every_100%_target_ailment_threshold_dealt_as_chaos_damage'];
@@ -2069,8 +2069,10 @@ export function initScene(el, api) {
   // in its colour (its AuraMesh: Noise_006 masking it, turning) and sparks streaking up off it, 32 a second for 0.35-1.5 s.
   // Discipline's blue (aura_discipline: disciplineBase 0.15 / 0.59 / 1, its sparks 0.03 / 0.12 / 1). note: the ring's size
   // (about 1 m, as the game shows it) and its texture (the noise read round a circle) are the scene's; the counts, speeds
-  // and sizes too
-  const AURA_LOOK = { Discipline: { base: 0x2696ff, spark: 0x081fff } }, AURA_R = 1;
+  // and sizes too. Fulmination's (sceptre_wrath lightning_Aura_01: lightningAura.pet) its ring in purityLight_Base's
+  // 0.065 / 0.439 / 1 and, instead of sparks, bolts along it (beamHit_Tendrils) 79 a second for the first 0.125 s of
+  // each second, for 0.3-0.7 s. note: the bolts' colour is their texture's (the scene's lightning), their size the scene's
+  const AURA_LOOK = { Discipline: { base: 0x2696ff, spark: 0x081fff }, Fulmination: { base: 0x1170ff, bolt: 0x404eff } }, AURA_R = 1;
   const auraD = {};
   // Elemental Conflux: while on, one element at random, again every its duration. Its look (reservation_elementalconflux,
   // its element's .ao, 1.3 m up on you): on changing a flash for 0.45-0.65 s (lightning's 0.12-0.25
@@ -2102,8 +2104,21 @@ export function initScene(el, api) {
       const D = auraD[k]; if (!D) continue;
       if (!on) { D.remove(); delete auraD[k]; continue; }
       D.move(pp);
+      if (L.bolt) { if (time % 1 < .125 && Math.random() < dt * 79) { const a = rnd(TAU), b = a + rnd(.4, .9); fx.bolt(V(pp.x + Math.cos(a) * AURA_R, rnd(.05, .4), pp.z + Math.sin(a) * AURA_R), V(pp.x + Math.cos(b) * AURA_R, rnd(.05, .4), pp.z + Math.sin(b) * AURA_R), L.bolt, rnd(.3, .7), .015, .25); } continue; }
       if (Math.random() < dt * 32) { const a = rnd(TAU), p = V(pp.x + Math.cos(a) * AURA_R * .88, .05, pp.z + Math.sin(a) * AURA_R * .88); fx.streak(p, V(p.x, .6, p.z), L.spark, rnd(.35, 1.5), .012, .15); }
     }
+  }
+  // Fulmination's hit shared to another shocked enemy (WrathAuraLightningBeam, lightningHit_Beam_01.ao): a beam of
+  // lightning from the enemy hit to it for 0.5 s (beamLightning: its Lightning Color 0.05 / 0.061 / 0.2) and there
+  // (lightningBeam_hit.pet) a blue gust for 0.25 s, 24-32 sparks for 0.1-0.3 s, an afterglow for 0.3 s (0.696 / 0.913 / 4),
+  // a flash for 0.15 s and a ring of light for 0.35 s. note: the sizes are the scene's, the sparks' colour their texture's
+  const WRATH = { beam: 0x404eff, glow: 0x2c3aff, spark: 0xc8d4ff };
+  function wrathBeam(a, b) {
+    const q = V(b.x, 1, b.z), g = { x: b.x, z: b.z };
+    fx.bolt(V(a.x, 1, a.z), q.clone(), WRATH.beam, .5, .05, .3);
+    fx.glow(q, .7, WRATH.beam, .25, 2.2); fx.glow(q, .9, WRATH.glow, .3, 2.4); fx.flash(q, WRATH.spark, 10, .15, 4);
+    fx.emit(Math.floor(rnd(24, 33)), { p: q, r: .1, v: 3, up: 1, life: rnd(.1, .3), size: .03, c: WRATH.spark, c2: 'white', k: 2.6, drag: 2 });
+    fx.ring(g, .1, .8, WRATH.glow, .35, { a: .8, y: .3, k: 2.4 });
   }
   // Crackling Palm, Gelid Palm: an unarmed melee attack hit calls down a bolt on the enemy, no more than its number every
   // its delay, hitting the enemies within its radius for its own damage. Crackling Palm's look (thunder_bolt.ao: its
@@ -2204,7 +2219,7 @@ export function initScene(el, api) {
   // 0.13), 4-8 flares for 0.37-0.55 s, 256 sparks for 0.2-0.4 s, 22-32 embers for 0.5-2 s, a ring of light for 0.53 s, bolts
   // dropping for 0.15-0.55 s (0.05 / 0.065 / 0.2) and its scorch for 1.5-3.5 s. note: the sparks', flares' and embers'
   // colour is their texture's (the scene's lightning), the sizes the scene's
-  const FCON = { flask: 0x0591ff, trail: 0x0d0dff, smoke: 0x9a9a9a, glow: 0x2d33ff, gust: 0x0008ff, bolt: 0x4053ff, light: 0xa8b8ff, spark: 0xc8d4ff, scorch: 0x05060a };
+  const FCON = { flask: 0x0591ff, trail: 0x0d0dff, glow: 0x2d33ff, gust: 0x0008ff, bolt: 0x4053ff, light: 0xa8b8ff, spark: 0xc8d4ff, scorch: 0x05060a };
   function voltConc(c, R) {
     const q = { x: c.x, y: .5, z: c.z };
     fx.flash(q, FCON.light, 20 + R * 10, .15, 6 + R * 3); fx.glow(q, R * .9, FCON.glow, .45, 2.4); fx.glow(q, R * .5, FCON.gust, .53, 2);
