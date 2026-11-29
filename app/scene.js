@@ -4339,8 +4339,8 @@ export function initScene(el, api) {
           if (cur.P.spell) for (const w of objs) if (w.mirror && !w.dead && dist(w.pos, m.position) <= cr + w.r) w.shatter(cur, o);
           // an Ice Crystal is attackable and blocking (FrostWallBase.ot): a projectile that reaches one hits it and stops there;
           // Fragmentation Rounds' bolts burst those they reach and fly on
-          if (FR) for (const w of objs) if (w.ice && !w.dead && dist(w.pos, m.position) <= cr + w.r) w.touch(cur);
-          if (!FR && !o.back) { const w = objs.find(w => w.ice && !w.dead && dist(w.pos, m.position) <= cr + w.r); if (w) { w.touch(cur); end(null); break; } }
+          for (const w of objs) if (w.ice && !w.dead && (FR || !o.back) && dist(w.pos, m.position) <= cr + w.r) { w.touch(cur); if (!FR) { end(null); break; } }
+          if (q.dead) break;
           for (const d of dummies) if (!EW && UL !== 3 && !d.dead && !seen.has(d) && dist(d.pos, m.position) <= cr + SIM.body) {
             seen.add(d); shrapnel(cur, d); if (ROUND) ROUND.hit(m.position, pierced < pierceN, cur, d); if (CO) coilHit(m.position, CO); if (cur.icetip) iceFrags(cur.icetip, { x: d.pos.x, z: d.pos.z }, a0);
             // Split: its first hit splits it toward that many other enemies around; the split ones split no more
@@ -5017,12 +5017,12 @@ export function initScene(el, api) {
         shoot(S, f, (S.at.x - f.x) / l, (S.at.z - f.z) / l); } return; }
       // Glacial Bolt: its bolt flies to where you aim (its projectile's UseTargetLocation), stopped by an enemy in its way, and
       // at the end of its flight its wall part's two walls of Ice Crystals rise in a V opening away from you (its video)
-      const GW = partOf(S, 'GlacialBoltWallPlayer'), GO = GW ? { range: Math.max(1, Math.min(dist(S.from, S.at), S.G.speed ? S.G.range : SIM.projRange)),
+      const R0 = S.G.speed ? S.G.range : SIM.projRange, GW = partOf(S, 'GlacialBoltWallPlayer'), GO = GW ? { range: Math.max(1, Math.min(dist(S.from, S.at), R0)),
         land: p => K.wall({ ...GW, at: p, dx: Math.sin(a0), dz: Math.cos(a0), vee: true, P: { ...GW.P, crystal: true, dur: durOf(GW) } }) } : {};
       for (let i = 0; i < n; i++) {
         if (!SD) { const a = a0 + (i - (n - 1) / 2) * spread; shoot(S, S.from, Math.sin(a), Math.cos(a), GO); continue; }
         const a = a0 + gauss() * SD * Math.PI / 180, vs = 1 + rnd(-1, 1) * (ps['active_skill_projectile_speed_+%_variation_final'] || 0) / 100, vr = 1 + rnd(-1, 1) * (ps.projectile_distance_variance || 0) / 100;
-        shoot(S, S.from, Math.sin(a), Math.cos(a), { speed: (S.G.speed || SIM.projSpeed) * (S.dmg?.projSpeed || 1) * vs, range: (S.G.speed ? S.G.range : SIM.projRange) * vr });
+        shoot(S, S.from, Math.sin(a), Math.cos(a), { speed: (S.G.speed || SIM.projSpeed) * (S.dmg?.projSpeed || 1) * vs, range: R0 * vr });
       }
       const CB = partOf(S, 'CoilingBoltsChaosPlayer'); if (CB) shoot(CB, S.from, Math.sin(a0 + spread), Math.cos(a0 + spread));   // Coiling Bolts: its Chaos projectile, fired with its Physical one
       if (!['Armour Piercing Rounds', 'Crossbow Shot', 'Explosive Shot', 'Fragmentation Rounds', 'Galvanic Shards', 'Bow Shot'].includes(S.name)) fx.glow(h, .9, S.el, .2);   // its own muzzle flash (aprMuzzle, xbMuzzle); Bow Shot's arrow has none (arrow_base)
@@ -5194,7 +5194,7 @@ export function initScene(el, api) {
         if (X) say(X.label, X.el);
         // its segments side by side along it (FrostWallBase.ot object_size 4, Glacial Bolt's CrossbowPermafrostWall.ot at its
         // scale 85%. note: read as a radius in tenths of a metre, as the data's areas)
-        const n = Math.max(2, Math.round(L * (S.vee ? 2 : 1) / (S.vee ? .34 : .4)));
+        const n = Math.max(2, Math.round(S.vee ? L * 2 / .34 : L / .4));
         const ex = (S.dmg?.stats?.wall_expand_delay_ms ?? 200) / 1000;   // note: wall_expand_delay read as the time it takes to reach its ends from its middle (else the scene's 0.2 s)
         for (let i = 0; i < n; i++) { const p = at(ring ? i / n : i / (n - 1)); later(ring ? i * .04 : Math.abs(i / (n - 1) - .5) * 2 * ex, () => { crystal(S, p, dur); if (X) ground('chilled', p, X.A, 0, X, { per: X.dmg.stats['active_skill_ground_effect_area_of_effect_+%_final_per_second'], max: X.dmg.stats['active_skill_ground_effect_area_of_effect_+%_final_per_second_max'] }); }); }
         for (const d of dummies) if (!d.dead && near(d.pos) <= .7 + SIM.body) hit(d, S);
