@@ -2127,7 +2127,7 @@ export function initScene(el, api) {
     fx.emit(64, { p: { x: c.x, y: .3, z: c.z }, r: R * .8, v: R * .6, up: .3, life: rnd(2.5, 3), size: .5, grow: 2, c: HOB.smoke, smoke: true, a: .4, drag: 1.5 });
     fx.disc(c, R * 1.1, HOB.splat, 3.9, { dark: true, a: .9, tex: 'patch', hold: .7, y: .03 });
   }
-  function herald(T, p, blood = 0, d = null) {
+  function herald(T, p, blood = 0, d) {
     const i = byName(T.name), b = i >= 0 && mk(i); if (!b) return;
     const S = { ...b, src: 'herald', ail: ailOf(T.P.els) };
     say(t('{0} explodes on the kill', T.label), T.el);
