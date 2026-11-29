@@ -3486,7 +3486,7 @@ export function initScene(el, api) {
   // A Slam reaching the ground: it sets off the Crater fissures it reaches; Brambleslam leaves its brambles in the slam's
   // area (where in it the data does not say), Hazards that arm and deal less if set off early, and Maim; its cooldown
   function slammed(S, c, R) {
-    quake(c, R);
+    quake(c, R, S);
     for (const o of objs) if (o.volcano && !o.dead && dist(o.pos, c) <= R + o.r) o.volcano();   // a Volcano slammed sprays again
     const T = !S.src && S.dmg?.trig?.find(T => T.stats?.['triggered_by_briarpatch_support_on_slam_%']), ts = T?.stats; if (!T) return;
     if (!spend(T)) return;
@@ -4725,6 +4725,41 @@ export function initScene(el, api) {
       if (n) { const X = asTrig(S, T), a0 = Math.atan2(S.dx, S.dz); say(X.label, X.el); for (let j = 0; j < n; j++) fissure(X, c, a0 + (j - (n - 1) / 2) * .5, 5, X.A, 1, { dur: sh(X).duration || T.stats.base_skill_effect_duration / 1000, max: T.stats.support_fissure_on_landing_maximum_fissure_count }); }
     }
   }
+  // Fury of the Mountain's look (druid_mountain_fury; its tutorial video). Each pound (fury_slam.ao: slam.pet): a pool of
+  // lava for 3 s, a blast down for 0.2 s, a flash for 0.15 s, 2 streaks up for 0.35 s, a ring for 0.28 s, a wave for
+  // 0.4-0.55 s, 32-64 embers for 1.5-4 s (1.15 / 0.58 / 0.25), 16-32 strings of lava for 1-3 s (1 / 0.57 / 0.33), 4-8
+  // rocks for 4-8 s and dust. Its Molten Fissures (warrior_volcanic_fissure fissure_01: a crack of glowing lava in 1 m
+  // pieces, 1 / 0.87 / 0.79 boosted 1 / 0.3 / 0.1, fading out over 3 s): each piece opening with 16 rocks for 4-8 s, 4
+  // rings for 0.3 s (0.26 / 0.19 / 0.13), dust for 2 s (0.19), 64 embers for 1-2 s and 64 strings of lava for 1-3 s. note:
+  // the counts drawn, the speeds, the sizes and how much each piece turns ("travel randomly") are the scene's
+  const FMT = { lava: 0xff4214, ember: 0xff8038, string: 0xff9153, ring: 0xffbe7d, flash: 0xffb49d, dust: 0x2f2f2f };
+  function fmPound(c, R) {
+    const q = { x: c.x, y: .4, z: c.z }, g = { x: c.x, y: .1, z: c.z };
+    fx.disc(c, R * .8, FMT.lava, 3, { a: .7, k: 1.8, hold: .5, tex: 'cracks', y: .034 });
+    fx.glow(q, R * .5, FMT.flash, .15, 2.6); fx.glow(q, R * .35, FMT.lava, .2, 2.4); fx.ring(c, .1, R, FMT.ring, .28, { a: .7 }); fx.ring(c, R * .3, R * 1.2, 0x737270, .5, { a: .35, y: .3 });
+    for (let k = 0; k < 2; k++) fx.streak(V(c.x, 0, c.z), V(c.x + rnd(-.2, .2), 2, c.z + rnd(-.2, .2)), FMT.string, .35, .05, 1);
+    fx.emit(Math.floor(rnd(32, 65)), { p: q, r: R * .3, v: 2, up: 2.5, life: rnd(1.5, 4), size: .04, c: FMT.ember, c2: 'white', k: 2.4, g: 2, drag: 1 });
+    fx.emit(Math.floor(rnd(16, 33)), { p: g, r: .2, v: 2.5, up: 3, life: rnd(1, 3), size: .07, c: FMT.string, c2: FMT.lava, k: 2.2, g: 9, drag: .4 });
+    fx.emit(Math.floor(rnd(4, 9)), { p: g, r: .3, v: 2, up: 2.5, life: rnd(4, 8), size: .08, c: ESH.rock, smoke: true, a: .9, g: 9, drag: .4 });
+    fx.emit(6, { p: g, r: .3, v: 1, up: .8, life: .6, size: .4, grow: 1.6, c: FMT.dust, smoke: true, a: .35, drag: 1.5 });
+  }
+  function fmPiece(p) {
+    const q = { x: p.x, y: .1, z: p.z };
+    fx.ring(p, .05, .5, FMT.ring, .3, { a: .6 }); fx.glow({ x: p.x, y: .3, z: p.z }, .5, FMT.lava, .2, 2.2);
+    fx.emit(12, { p: q, r: .3, v: 1.5, up: 2, life: rnd(1, 2), size: .035, c: FMT.ember, c2: 'white', k: 2.4, g: 2, drag: 1 });
+    fx.emit(8, { p: q, r: .2, v: 1.5, up: 2.5, life: rnd(1, 3), size: .05, c: FMT.string, c2: FMT.lava, k: 2.2, g: 9, drag: .4 });
+    fx.emit(3, { p: q, r: .3, v: 1.5, up: 2, life: rnd(4, 8), size: .06, c: ESH.rock, smoke: true, a: .9, g: 9, drag: .4 });
+    fx.emit(3, { p: q, r: .3, v: .6, up: .5, life: 2, size: .4, grow: 1.6, c: FMT.dust, smoke: true, a: .35, drag: 1.5 });
+  }
+  // a Molten Fissure's Aftershock (fissure_erupt_01: midup.pet): its lava flaring, 100 embers for 1-2 s, a flash for 0.15
+  // s, a shimmer for 0.3 s and 128 strings of lava for 1-3 s along it, and flames as its tutorial video shows
+  function fmErupt(f) {
+    const m = { x: (f.a.x + f.b.x) / 2, y: .2, z: (f.a.z + f.b.z) / 2 }, L = dist(f.a, f.b);
+    fx.strip(f.a, f.b, .45, f.lava, .3, { a: .8, k: 1.8, y: .04 }); fx.glow({ ...m, y: .4 }, .7, FMT.flash, .15, 2.2);
+    fx.emit(10, { p: m, r: L * .45, v: .4, up: 2.2, life: rnd(.4, .7), size: .35, grow: .4, c: 'fire', c2: 'ember', k: 1.8, drag: 1.5 });
+    fx.emit(12, { p: m, r: L * .45, v: 1.5, up: 2.5, life: rnd(1, 2), size: .035, c: FMT.ember, c2: 'white', k: 2.4, g: 2, drag: 1 });
+    fx.emit(8, { p: m, r: L * .45, v: 1.5, up: 3, life: rnd(1, 3), size: .05, c: FMT.string, c2: FMT.lava, k: 2.2, g: 9, drag: .4 });
+  }
   // o.dur: a fissure that lasts (Crater's), up to o.max of them (the oldest gives way). A Slam that reaches one sets off an
   // Aftershock along it, as keywords.json MoltenFissure has it (the rule the game states for its long-lasting fissures):
   // its damage again to those on it, on to the fissures it crosses, each at most once per 0.2 s
@@ -4733,18 +4768,19 @@ export function initScene(el, api) {
     // ponytail: once per use, its fissures within 0.5 s
     const AF = !o.branch && !o.extra && !(time - (S.fissAt ?? -9) < .5) && (S.dmg?.sum?.base_number_of_additional_fissures || 0) + (Math.random() * 100 < (S.dmg?.sum?.['skill_additional_fissure_chance_%'] || 0));
     if (AF) { S.fissAt = time; for (let k = 1; k <= AF; k++) later(.08 * k, () => fissure(S, from, ang + (k % 2 ? 1 : -1) * .5 * Math.ceil(k / 2), len, r, mult, { ...o, extra: true })); }
-    // its path in 1 m steps, each o.curl radians round from the last (Forge Hammer's spiral; straight without it)
+    // its path in 1 m steps, each o.curl radians round from the last (Forge Hammer's spiral; straight without it);
+    // o.wiggle wanders it, o.cone keeps it within its cone
     const seen = new Set(), N = Math.max(1, Math.round(len)), pts = [{ x: from.x, z: from.z, a: ang }];   // each enemy once
-    for (let k = 1; k <= N; k++) { const q = pts[k - 1], a = ang + (o.curl || 0) * (k - .5); pts.push({ x: q.x + Math.sin(a) * len / N, z: q.z + Math.cos(a) * len / N, a }); }
+    for (let k = 1; k <= N; k++) { const q = pts[k - 1], w = o.wiggle ? q.a + rnd(-o.wiggle, o.wiggle) : ang, a = (o.cone ? Math.min(o.cone[1], Math.max(o.cone[0], w)) : w) + (o.curl || 0) * (k - .5); pts.push({ x: q.x + Math.sin(a) * len / N, z: q.z + Math.cos(a) * len / N, a }); }
     const g = {};
-    const segs = pts.slice(1).map((q, k) => ({ a: pts[k], b: q, decal: fx.strip(pts[k], q, .9, 0x070605, o.dur || 4, { dark: true, tex: 'beam', a: .9, y: .033 }),
-      glow: S.els?.includes('fire') && fx.strip(pts[k], q, .35, 'fire', o.dur || 4, { a: .55, k: 1.6, y: .036 }) }));   // molten: glowing in it
+    const segs = pts.slice(1).map((q, k) => ({ a: pts[k], b: q, decal: fx.strip(pts[k], q, o.lava ? .5 : .9, 0x070605, o.dur || 4, { dark: true, tex: 'beam', a: .9, y: .033 }),
+      glow: (o.lava || S.els?.includes('fire')) && fx.strip(pts[k], q, o.lava ? .2 : .35, o.lava || 'fire', o.dur || 4, { a: o.lava ? .9 : .55, k: o.lava ? 2.2 : 1.6, y: .036 }) }));   // molten: glowing in it
     if (o.dur) {
       // up to its most (a curled one counts once, its stretches together). ponytail: an Aftershock hits per stretch, so
       // an enemy where two stretches meet is hit by both
       const mine = [...new Set(fissures.filter(f => f.S.name === S.name).map(f => f.g))];
       if (mine.length >= o.max + sheet().fissureLimit) for (const old of fissures.filter(f => f.g === mine[0])) { old.decal.t = old.decal.dur; if (old.glow) old.glow.t = old.glow.dur; fissures.splice(fissures.indexOf(old), 1); }
-      for (const sg of segs) fissures.push({ ...sg, g, S, r, mult, end: time + o.dur, next: 0 });
+      for (const sg of segs) fissures.push({ ...sg, g, S, r, mult, end: time + o.dur, next: 0, lava: o.lava, ch: S.P?.channel ? chan0[S.name] : null });
     }
     for (let k = 1; k <= N; k++) later(k * .06 * len / N, () => {
       const p = pts[k], dx = Math.sin(p.a), dz = Math.cos(p.a);
@@ -4760,10 +4796,12 @@ export function initScene(el, api) {
   const ccw = (p, q, r) => (q.x - p.x) * (r.z - p.z) - (q.z - p.z) * (r.x - p.x);
   const crosses = (f, g) => [segDist(g.a, f.a, f.b), segDist(g.b, f.a, f.b), segDist(f.a, g.a, g.b), segDist(f.b, g.a, g.b)].some(k => k < .3)
     || ccw(f.a, f.b, g.a) * ccw(f.a, f.b, g.b) < 0 && ccw(g.a, g.b, f.a) * ccw(g.a, g.b, f.b) < 0;
-  function quake(c, R) { for (const f of [...fissures]) if (segDist(c, f.a, f.b) <= R) aftershock(f); }
+  // not those of the channel it is part of (Fury of the Mountain's pounds leave the fissures they open be, as its tutorial
+  // video shows; another Slam sets them off)
+  function quake(c, R, S) { const ch = S && chan0[S.name]; for (const f of [...fissures]) if (!(ch && f.ch === ch) && segDist(c, f.a, f.b) <= R) aftershock(f); }
   function aftershock(f) {
     if (time < f.next || !fissures.includes(f)) return; f.next = time + .2;
-    say(t('Aftershock of {0}', f.S.label), f.S.el); fx.strip(f.a, f.b, f.r * 2, f.S.el, .3, { a: .8 });
+    say(t('Aftershock of {0}', f.S.label), f.S.el); if (f.lava) fmErupt(f); else fx.strip(f.a, f.b, f.r * 2, f.S.el, .3, { a: .8 });
     for (const d of dummies) if (!d.dead && segDist(d.pos, f.a, f.b) <= f.r + SIM.body) hit(d, f.S, { mult: f.mult, noPay: true });
     for (const g of fissures) if (g !== f && time >= g.next && crosses(f, g)) later(.05, () => aftershock(g));
   }
@@ -5395,6 +5433,7 @@ export function initScene(el, api) {
         else if (FT) { ftSlam(c, R, S.spent); area(c, R, S); }
         else if (FH) { fhImpact(c, R); area(c, R, S); }
         else if (S.name === 'Furious Slam') { fsSlam(c, R); area(c, R, S); }
+        else if (S.name === 'Fury of the Mountain') { fmPound(c, R); area(c, R, S); }
         else if (!SPK) boom(c, R, S);   // Earthshatter: its fissure is its hit
         // Supercharged Slam: an Aftershock per stage, each its delay later and its radius larger per previous one
         const ps = S.dmg?.part || {};
@@ -5424,15 +5463,15 @@ export function initScene(el, api) {
           if (X) spendRage(FS);
           for (const sgn of [-1, 1]) later(st.aftershock_delay_ms / 1000, () => { const a = a0 + sgn * off, q = { x: o.x + Math.sin(a) * gap, z: o.z + Math.cos(a) * gap }; fsSlam(q, r, !!X); area(q, r, W); if (X) ground('jagged', q, r, durOf(X), W); });
         }
-        slammed(S, c, R); if (S.chillFor) ground('chilled', c, R, S.chillFor, S); if (!P.aftershock && !SPK && !FT && !FH && !FS) fx.disc(c, R * 1.1, 0x0a0806, 5, { dark: true, tex: 'cracks', a: .85, hold: .6, y: .032, spin: 0 });
+        slammed(S, c, R); if (S.chillFor) ground('chilled', c, R, S.chillFor, S); if (!P.aftershock && !SPK && !FT && !FH && !FS && S.name !== 'Fury of the Mountain') fx.disc(c, R * 1.1, 0x0a0806, 5, { dark: true, tex: 'cracks', a: .85, hold: .6, y: .032, spin: 0 });
         // Starborn Onslaught: its fissures, lasting its duration up to its limit, and its stars falling one after another
         // (its first delay, its delay) between its inner and outer radius around the impact (its explosion part)
         // note: the branching of its fissures is not drawn
         const st = S.dmg?.stats || {}, stars = st.empyrean_descent_number_of_explosions, X = stars && partOf(S, 'StarbornOnslaughtExplosions');
         if (stars) for (let k = 0; k < (st.base_number_of_fissures || 1); k++) fissure(S, c, Math.atan2(S.dx, S.dz) + k * TAU / st.base_number_of_fissures, 5, .8, .5, { dur: sh(S).duration || st.base_skill_effect_duration / 1000, max: st.volcanic_fissure_base_maximum_number_of_fissures });
         // Fury of the Mountain: each pound a Molten Fissure off at random within its cone in front of you, lasting its
-        // duration up to its most (note: one per pound, the data gives no number; their length is the scene's)
-        else if (st.fury_of_the_mountain_base_maximum_number_of_fissures) { const h = st.bear_fury_of_the_mountain_front_facing_cone_angle * Math.PI / 360; fissure(S, c, Math.atan2(S.dx, S.dz) + rnd(-h, h), 5, S.A, 1, { dur: durOf(S), max: st.fury_of_the_mountain_base_maximum_number_of_fissures }); }
+        // duration up to its most (note: one per pound, the data gives no number; their 8 m read off its video)
+        else if (st.fury_of_the_mountain_base_maximum_number_of_fissures) { const h = st.bear_fury_of_the_mountain_front_facing_cone_angle * Math.PI / 360, m = Math.atan2(S.dx, S.dz); fissure(S, c, m + rnd(-h, h), 8, S.A, 1, { cone: [m - h, m + h], dur: durOf(S), max: st.fury_of_the_mountain_base_maximum_number_of_fissures, lava: FMT.lava, wiggle: .35, step: fmPiece }); }
         else if (SPK) fissure(S, c, Math.atan2(S.dx, S.dz), 5, R, 1, { own: true });   // Earthshatter: one fissure, its area, its damage
         else if (P.fissure && !FH) for (let j = -1; j <= 1; j++) fissure(S, c, Math.atan2(S.dx, S.dz) + j * .5, 5);   // Forge Hammer's only as it shatters
         if (X) for (let k = 0; k < stars; k++) later((st.empyrean_descent_secondary_explosions_initial_delay_ms + k * st.empyrean_descent_secondary_explosions_delay_ms) / 1000, () => {
@@ -7563,7 +7602,7 @@ export function initScene(el, api) {
       for (const [k, M, r] of [['life', me.maxL, 'recover_%_of_life_over_2_seconds_when_consuming_a_divine_fragment'], ['mana', me.maxM, 'recover_%_of_mana_over_2_seconds_when_consuming_a_divine_fragment']]) { const n = M * (st[r] || 0) / 100; if (n) me.recoup.push({ k, left: n, rate: n / 2 }); } }
     // Demon Form (ManualCooldownConsumption): used again in it, it reverts you; its cooldown starts as you revert (demonOff), not as you shift. note: without cooldown recovery there
     if (!auto && S.name === 'Demon Form' && me.demon) { demonOff(); return true; }
-    const C = !auto && !FB && !(S.kind === 'warcry' && sheet().bellow.free) && !(S.kind === 'grenade' && time < me.fervour) /* Explosive Fervour: no cooldown */ && !(S.P?.channel && time - (chanAt[S.name] ?? -9) <= SIM.channelTick * 2) /* a channelling going on (Flame Breath): its cooldown was paid as it started */ && S.dmg?.cooldown, ready = C && (cdReady[S.name] = (cdReady[S.name] || []).filter(at => at > time));
+    const C = !auto && !FB && !(S.kind === 'warcry' && sheet().bellow.free) && !(S.kind === 'grenade' && time < me.fervour) /* Explosive Fervour: no cooldown */ && !(S.P?.channel && time - (chanAt[S.name] ?? -9) <= chanGap(S)) /* a channelling going on (Flame Breath): its cooldown was paid as it started */ && S.dmg?.cooldown, ready = C && (cdReady[S.name] = (cdReady[S.name] || []).filter(at => at > time));
     // one whose game text says a charge can bypass its cooldown (Ice-Tipped Arrows a Frenzy Charge, Fortifying Cry an
     // Endurance Charge: the charge its types say it consumes) spends one instead of waiting
     // (its only use of charges: none spent otherwise)
@@ -7620,7 +7659,7 @@ export function initScene(el, api) {
       if (inhib) S.mult *= 1 + inhib * (Object.values(charges).filter(Boolean).length + Object.keys(me.inf).filter(e => infNow(e).length).length) / 100;
       // the Infusions it can consume: one of each kind it names (Firestorm all three)
       // (a channelled skill once as its channelling starts, keeping them while it goes on: Incinerate)
-      const going = P.channel && time - (chanAt[S.name] ?? -9) <= SIM.channelTick * 2; if (P.channel) chanAt[S.name] = time;
+      const going = P.channel && time - (chanAt[S.name] ?? -9) <= chanGap(S); if (P.channel) chanAt[S.name] = time;
       S.infs = going ? chanInf[S.name] || [] : !inhib && P.infuses.length ? P.infuses.filter(e => infTake(S, e)) : [];
       if (P.channel && !going) { chanInf[S.name] = S.infs; S.fresh = true; chan0[S.name] = { t: time }; }
       if (going && sheet().chanUncurse && !chan0[S.name].unc && time - chan0[S.name].t >= 2) { chan0[S.name].unc = true; for (let k = sheet().chanUncurse; k > 0; k--) uncurse(); }   // Draiocht Cleansing: after channelling for 2 seconds
@@ -8058,12 +8097,15 @@ export function initScene(el, api) {
   }
   function fire(i) {
     const b = base(i);
-    if (b && use(i)) { cd = b.P.channel && !b.P.stages ? SIM.channelTick : useTime(b); player.pace(cd); } else { cd = .3; held = null; }
+    // a channelled Slam (Fury of the Mountain) pounds again at its attack time, not the scene's channel tick
+    if (b && use(i)) { cd = b.P.channel && !b.P.stages && b.kind !== 'slam' ? SIM.channelTick : useTime(b); player.pace(cd); } else { cd = .3; held = null; }
   }
   // seconds between uses: the attack / cast speed of the build when calc.js knows it, else the scene default
   let nextCdX = 1;   // Ferocity: more skill speed for the use that consumed a frenzy charge
   // a crossbow fires its clip at its firing rate and reloads when the last bolt is gone (Ammo Conservation may keep one)
   const clips = {}, cdReady = {};
+  // how long between two uses of a channel still counts as one channelling (a channelled Slam's pounds: its attack time)
+  const chanGap = S => SIM.channelTick * 2 + (S.kind === 'slam' && !S.P?.stages ? useTime(S) : 0);
   const useTime = b => {
     if (b.kind === 'totem' && b.dmg?.placeTime) return b.dmg.placeTime;
     const c = b.dmg?.clip, sp = c ? c.fire : b.dmg?.useTime ? 1 / b.dmg.useTime : b.dmg?.speed;   // with a cooldown: its own speed, the uses limit it
