@@ -2104,7 +2104,7 @@ export function initScene(el, api) {
       const D = auraD[k]; if (!D) continue;
       if (!on) { D.remove(); delete auraD[k]; continue; }
       D.move(pp);
-      if (L.bolt) { if (time % 1 < .125 && Math.random() < dt * 79) { const a = rnd(TAU), b = a + rnd(.4, .9); fx.bolt(V(pp.x + Math.cos(a) * AURA_R, rnd(.05, .4), pp.z + Math.sin(a) * AURA_R), V(pp.x + Math.cos(b) * AURA_R, rnd(.05, .4), pp.z + Math.sin(b) * AURA_R), L.bolt, rnd(.3, .7), .015, .25); } continue; }
+      if (L.bolt) { if (time % 1 < .125 && Math.random() < dt * 79) { const on = a => V(pp.x + Math.cos(a) * AURA_R, rnd(.05, .4), pp.z + Math.sin(a) * AURA_R), a = rnd(TAU); fx.bolt(on(a), on(a + rnd(.4, .9)), L.bolt, rnd(.3, .7), .015, .25); } continue; }
       if (Math.random() < dt * 32) { const a = rnd(TAU), p = V(pp.x + Math.cos(a) * AURA_R * .88, .05, pp.z + Math.sin(a) * AURA_R * .88); fx.streak(p, V(p.x, .6, p.z), L.spark, rnd(.35, 1.5), .012, .15); }
     }
   }
@@ -2114,11 +2114,11 @@ export function initScene(el, api) {
   // a flash for 0.15 s and a ring of light for 0.35 s. note: the sizes are the scene's, the sparks' colour their texture's
   const WRATH = { beam: 0x404eff, glow: 0x2c3aff, spark: 0xc8d4ff };
   function wrathBeam(a, b) {
-    const q = V(b.x, 1, b.z), g = { x: b.x, z: b.z };
-    fx.bolt(V(a.x, 1, a.z), q.clone(), WRATH.beam, .5, .05, .3);
+    const q = V(b.x, 1, b.z);
+    fx.bolt(V(a.x, 1, a.z), q, WRATH.beam, .5, .05, .3);
     fx.glow(q, .7, WRATH.beam, .25, 2.2); fx.glow(q, .9, WRATH.glow, .3, 2.4); fx.flash(q, WRATH.spark, 10, .15, 4);
     fx.emit(Math.floor(rnd(24, 33)), { p: q, r: .1, v: 3, up: 1, life: rnd(.1, .3), size: .03, c: WRATH.spark, c2: 'white', k: 2.6, drag: 2 });
-    fx.ring(g, .1, .8, WRATH.glow, .35, { a: .8, y: .3, k: 2.4 });
+    fx.ring(q, .1, .8, WRATH.glow, .35, { a: .8, y: .3, k: 2.4 });
   }
   // Crackling Palm, Gelid Palm: an unarmed melee attack hit calls down a bolt on the enemy, no more than its number every
   // its delay, hitting the enemies within its radius for its own damage. Crackling Palm's look (thunder_bolt.ao: its
@@ -2758,6 +2758,34 @@ export function initScene(el, api) {
     fx.emit(24, { p: q, r: .3, v: 4, up: 3, life: 2.5, size: .04, c: ESH.ember, c2: 'white', k: 2.4, g: 2, drag: 1 });
     fx.emit(24, { p: q, r: .3, v: 5, up: 3, life: 8, size: .09, c: ESH.spike, smoke: true, a: .95, g: 9, drag: .3 });
     later(.1, () => fx.disc(c, R * 1.1, 0x0a0806, 5, { dark: true, tex: 'cracks', a: .85, hold: .6, y: .032 }));
+  }
+  // Furious Slam's look (druid_bearslam; its tutorial video: an orange burst at the bear's paws). Without Rage
+  // (waveSlam.ao: furiousSlam_NoRage.pet): a blast down for 0.13 s (8 / 2.65 / 1.45), a flash for 0.33-0.35 s (1 / 0.71 /
+  // 0.62, its ring 1 / 0.35 / 0.23), 10-18 embers for 1.85-3.5 s (red: 6 / 1 / 1), a wave of dust for 0.55 s (0.45), a
+  // half sphere of wind for 0.43 s (4 / 2.79 / 1.8), 16-64 sparks for 0.09-2.3 s, a ring for 0.3 s (0.3 / 0.2 / 0.09), 28
+  // puffs of smoke for 1-2 s (0.61), its crater for 10 s and 5-10 rocks for 4-8 s. Enraged (waveSlam_Rage.ao: waveSlam_01
+  // and waveSlam_Central.pet) a flash for 0.33 s and wind for 0.28 s (15 / 11.4 / 6.75), a ring for 1 s (0.5 / 0.4 / 0.31),
+  // 128-256 rocks for 5-7 s, 128 puffs of dust rising for 2-2.5 s (0.064), 64-256 embers, waves for 0.73 and 1 s, smoke
+  // waves for 2 and 3 s (0.2), its ground shattered for 7-10 s and revealed for 15 s. note: the counts of puffs and rocks
+  // drawn, their speeds and the sizes are the scene's
+  const FSL = { blast: 0xff5430, flash: 0xffb49d, ring: 0xff5839, wind: 0xffb273, ember: 0xff2b2b, aoe: 0xffa64f, dust: 0x737270, smoke: 0x9c9c9c, core: 0xffc273, rring: 0xffce9d };
+  function fsSlam(c, R, rage) {
+    const q = { x: c.x, y: .5, z: c.z }, g = { x: c.x, y: .1, z: c.z };
+    fx.glow(q, R * .3, FSL.blast, .13, 3); fx.glow(q, R * .4, FSL.flash, rnd(.33, .35), 2.4); fx.ring(c, .2, R * .8, FSL.ring, .33, { a: .7, k: 2.4 });
+    fx.glow(q, R * .45, FSL.wind, .43, 1.8); fx.ring(c, .1, R, FSL.aoe, .3, { a: .5 });
+    for (let k = 0; k < 14; k++) { const a = rnd(TAU), l = rnd(.5, 1) * R; fx.streak(V(c.x, rnd(.2, .6), c.z), V(c.x + Math.cos(a) * l, rnd(.2, 1.4), c.z + Math.sin(a) * l), k % 2 ? FSL.wind : FSL.ring, rnd(.2, .35), .04, .6); }   // its flash's spikes (glow_flare) fx.ring(c, R * .3, R * 1.2, FSL.dust, .55, { a: .4, y: .3 });
+    fx.emit(Math.floor(rnd(16, 65)), { p: q, r: .2, v: R * 3, up: 2, life: rnd(.09, 1.2), size: .035, c: FSL.wind, c2: 'white', k: 2.6, g: 3, drag: 1.5 });
+    fx.emit(Math.floor(rage ? rnd(64, 129) : rnd(10, 19)), { p: q, r: R * .3, v: 2, up: 2.5, life: rnd(1.85, 3.5), size: .05, c: FSL.ember, c2: FSL.wind, k: 2.4, g: 2, drag: 1 });
+    fx.emit(28, { p: g, r: R * .5, v: 1.2, up: .4, life: rnd(1, 2), size: .5, grow: 1.6, c: FSL.smoke, smoke: true, a: .3, drag: 1.5 });
+    fx.emit(Math.floor(rnd(5, 11)), { p: g, r: .3, v: 2, up: 2.5, life: rnd(4, 8), size: .08, c: ESH.rock, smoke: true, a: .9, g: 9, drag: .4 });
+    shake = Math.max(shake, Math.min(.5, R * (rage ? .2 : .12)));
+    if (!rage) return fx.disc(c, R * 1.1, 0x0a0806, 10, { dark: true, tex: 'cracks', a: .85, hold: .6, y: .032 });
+    fx.flash(q, FSL.core, 20 + R * 8, .33, 4 + R * 2); fx.glow(q, R * .4, FSL.core, .28, 2.6); fx.ring(c, .2, R * 1.1, FSL.rring, 1, { a: .5, k: 2.2 });
+    fx.ring(c, R * .4, R * 1.4, FSL.dust, .73, { a: .45, y: .3 }); later(.1, () => fx.ring(c, R * .6, R * 1.8, FSL.dust, 1, { a: .3, y: .5 }));
+    fx.emit(40, { p: g, r: R * .8, v: 1.2, up: 1.6, life: rnd(2, 2.5), size: .6, grow: 1.6, c: ESH.dust, smoke: true, a: .35, drag: 1.2 });
+    fx.emit(24, { p: g, r: R * .4, v: R * 2.5, up: .2, life: rnd(2, 3), size: .6, grow: 1.8, c: FSL.dust, smoke: true, a: .3, drag: 2, flat: true });
+    fx.emit(40, { p: g, r: R * .6, v: 2.5, up: 2.5, life: rnd(5, 7), size: .08, c: ESH.rock, smoke: true, a: .9, g: 9, drag: .4 });
+    fx.disc(c, R * 1.2, 0x0a0806, 15, { dark: true, tex: 'cracks', a: .9, hold: .6, y: .032 });
   }
   // earthen objects (Earthshatter's spikes, Forge Hammer's hammer, Shield Wall's walls): up to the skill's limit, the oldest
   // goes; for its duration
@@ -5365,6 +5393,7 @@ export function initScene(el, api) {
         else if (P.aftershock) { eqHit(c, R); area(c, R, S); }
         else if (FT) { ftSlam(c, R, S.spent); area(c, R, S); }
         else if (FH) { fhImpact(c, R); area(c, R, S); }
+        else if (S.name === 'Furious Slam') { fsSlam(c, R); area(c, R, S); }
         else if (!SPK) boom(c, R, S);   // Earthshatter: its fissure is its hit
         // Supercharged Slam: an Aftershock per stage, each its delay later and its radius larger per previous one
         const ps = S.dmg?.part || {};
@@ -5385,15 +5414,16 @@ export function initScene(el, api) {
           const su = S.dmg.sum, r = R * Math.sqrt(1 + su['aftershock_area_of_effect_+%_final_from_support_dual_cascade_aftershocks'] / 100), W = { ...S, mult: S.mult * (1 + su['aftershock_damage_+%_final_from_support_dual_cascade_aftershocks'] / 100) };
           for (const a of [0, Math.PI / 2, -Math.PI / 2]) for (let k = 1; k <= TC; k++) { const q = Math.atan2(S.dx, S.dz) + a, l = R + r * (2 * k - 1); boom({ x: c.x + Math.sin(q) * l, z: c.z + Math.cos(q) * l }, r, W, { soft: true }); }
         }
-        // Furious Slam: its pair of shockwaves after its delay, each its angle off your aim, its spacing of its area away;
+        // Furious Slam: its pair of shockwaves after its delay where you slam, as the game shows it: from where you stood,
+        // each its angle off your aim, at its spacing (its % of the slam's distance);
         // with its Rage to spend, its enraged part instead, larger, leaving Jagged Ground for its duration
         const FS = S.dmg?.stats?.bear_slam_spend_X_rage_for_stronger_slam;
         if (FS) {
-          const st = S.dmg.stats, X = !S.src && me.rage >= FS && partOf(S, 'FuriousSlamEnragedPlayer'), W = X ? { ...X, mult: S.mult } : S, r = X ? X.A : R, a0 = Math.atan2(S.dx, S.dz), off = st.cascade_aftershock_angle_offset_override * Math.PI / 180, gap = r * 2 * st['cascade_aftershock_spacing_area_%_override'] / 100;
+          const st = S.dmg.stats, X = !S.src && me.rage >= FS && partOf(S, 'FuriousSlamEnragedPlayer'), W = X ? { ...X, mult: S.mult } : S, r = X ? X.A : R, a0 = Math.atan2(S.dx, S.dz), off = st.cascade_aftershock_angle_offset_override * Math.PI / 180, o = S.from || c, gap = dist(o, c) * st['cascade_aftershock_spacing_area_%_override'] / 100;
           if (X) spendRage(FS);
-          for (const sgn of [-1, 1]) later(st.aftershock_delay_ms / 1000, () => { const a = a0 + sgn * off, q = { x: c.x + Math.sin(a) * gap, z: c.z + Math.cos(a) * gap }; boom(q, r, W); if (X) ground('jagged', q, r, durOf(X), W); });
+          for (const sgn of [-1, 1]) later(st.aftershock_delay_ms / 1000, () => { const a = a0 + sgn * off, q = { x: o.x + Math.sin(a) * gap, z: o.z + Math.cos(a) * gap }; fsSlam(q, r, !!X); area(q, r, W); if (X) ground('jagged', q, r, durOf(X), W); });
         }
-        slammed(S, c, R); if (S.chillFor) ground('chilled', c, R, S.chillFor, S); if (!P.aftershock && !SPK && !FT && !FH) fx.disc(c, R * 1.1, 0x0a0806, 5, { dark: true, tex: 'cracks', a: .85, hold: .6, y: .032, spin: 0 });
+        slammed(S, c, R); if (S.chillFor) ground('chilled', c, R, S.chillFor, S); if (!P.aftershock && !SPK && !FT && !FH && !FS) fx.disc(c, R * 1.1, 0x0a0806, 5, { dark: true, tex: 'cracks', a: .85, hold: .6, y: .032, spin: 0 });
         // Starborn Onslaught: its fissures, lasting its duration up to its limit, and its stars falling one after another
         // (its first delay, its delay) between its inner and outer radius around the impact (its explosion part)
         // note: the branching of its fissures is not drawn
