@@ -3475,6 +3475,38 @@ export function initScene(el, api) {
     fx.emit(128, { p: q, r: .2, v: R * 1.6, up: 1, life: rnd(1.5, 2.5), size: .035, c: FBT.snow, c2: FBT.snow2, k: 2, g: .3, drag: 1.3 });
     fx.emit(Math.floor(rnd(14, 24)), { p: { x: c.x, y: .4, z: c.z }, r: R * .3, v: R * .8, up: .4, life: rnd(1.1, 2.5), size: .6, grow: 1.8, c: FBT.smoke, smoke: true, a: .4, drag: 1.4 });
   }
+  // Frostflame Nova's look (supports/RunicSupports/FrostFireNova): cast, 4 flares for 0.75 s (0.7 / 0.76 / 1), a cold
+  // glow for 1 s and 256 flakes of snow for 0.88 s at your hand (OnAct_Charge); its wave (Nova.pet) a ring of light for 0.35
+  // s (0 / 0.5 / 1 to 0.77 / 0.9 / 1), an impact wave for 0.45 s (0.5 / 0.73 / 1), spikes of light for 0.25 s (1.2 / 1.48 /
+  // 2), a shockwave for 0.75 s, a smoke wave for 1.3 s (0.35 / 0.4 / 0.45) and a ring of 32 puffs for 2.5 s (0.24 / 0.25 /
+  // 0.28), frost on the ground for 1.5-3.5 s (0.9 / 0.96 / 1), 24-32 spikes of ice for 1.2-3.2 s (iceNova_Spike), a flame
+  // core for 0.6 s, 32-64 cold flames for 1.5-2 s and 512-1024 flakes of snow for 1.75-4.25 s. On an Ignited enemy it
+  // reaches (debuff_Convert) its flames turn for 0.4-0.6 s with 2-3 ribbons and runes, then while its Ignite lasts
+  // (debuff_Ignite) its skin frozen and 12-18 + 24-32 cold flames and 24-32 embers (0.25 / 0.56 / 1.15) on it.
+  // note: the flames' colour is their texture's, not in the files: the embers' blue; the snow capped, the sizes the scene's
+  const FFN = { flare: 0xb3c1ff, glow: 0xd0e0ff, ring: 0x0080ff, ring2: 0xc5e6ff, wave: 0x80baff, spike: 0x99bdff, smoke: 0x5a6672, puff: 0x3d4047, frost: 0xe6f5ff, flame: 0x418eff, ember: 0x3a7dff, snow: 0xdfecff, snow2: 0x99c1ff };
+  function ffnCast() {
+    const q = hand(); fx.glow(q, .6, FFN.glow, 1, 2); for (let k = 0; k < 4; k++) fx.glow({ x: q.x + rnd(-.15, .15), y: q.y + rnd(-.15, .15), z: q.z + rnd(-.15, .15) }, .35, FFN.flare, .75, 2.6);
+    fx.emit(60, { p: q, r: .3, v: .6, up: .3, life: .88, size: .03, c: FFN.snow, c2: FFN.snow2, k: 2, drag: 1.5 });
+  }
+  function ffnWave(c, R, dur) {
+    const q = { x: c.x, y: .4, z: c.z };
+    fx.ring(c, .2, R, FFN.ring2, .35, { a: .7, k: 2 }); fx.ring(c, .3, R, FFN.wave, .45, { a: .7, y: .2 }); fx.ring(c, .5, R * 1.1, FFN.ring, .75, { a: .45, y: .05 });
+    fx.glow(q, R * .2, FFN.spike, .25, 2.4); fx.glow(q, R * .2, FFN.flame, .6, 2); fx.disc(c, R, FFN.frost, rnd(1.5, 3.5), { a: .3, tex: 'cracks', hold: .5, y: .033 });
+    fx.spikes(c, R * .85, { n: 28, h: .6, w: .07, c: FFN.frost, dark: true, glow: FFN.spike, dur: rnd(1.2, 3.2), inner: .3 });
+    fx.emit(32, { p: { x: c.x, y: .2, z: c.z }, r: .3, v: R / dur * .6, flat: true, life: 2.5, size: .6, grow: 1.8, c: FFN.puff, smoke: true, a: .3, drag: 1.4 });
+    fx.emit(Math.floor(rnd(32, 65)), { p: { x: c.x, y: .2, z: c.z }, r: .2, v: R / dur * .7, flat: true, life: rnd(1.5, 2), size: .3, grow: .5, c: FFN.flame, c2: 'white', k: 2.2, drag: 1.6 });
+    fx.emit(160, { p: q, r: .3, v: R * 1.2, up: .8, life: rnd(1.75, 4.25), size: .035, c: FFN.snow, c2: FFN.snow2, k: 2, g: .3, drag: 1.3 });
+  }
+  function ffnTouch(d) {   // an Ignited enemy the wave reaches: its flames turn cold while its Ignite lasts
+    const q = chest(d); fx.glow(q, .8, FFN.flame, .5, 2.4); fx.emit(3, { p: q, r: .2, v: .4, up: 1.5, life: rnd(.5, 1), size: .25, c: FFN.flame, c2: 'white', k: 2.2, drag: 1 });
+    fx.emit(15, { p: q, r: .3, h: .6, v: .5, up: .3, life: rnd(1, 2), size: .035, c: FFN.snow, c2: FFN.snow2, k: 2, g: .3, drag: 1 });
+    if (d.ffn) return; d.ffn = true;
+    thing(new THREE.Group(), 60, { tick(dt, e) { if (d.dead || !(d.st.ignite > 0)) { d.ffn = false; e.dur = e.s; return; }
+      if (Math.random() < dt * 45) fx.emit(1, { p: { x: d.pos.x, y: rnd(.2, 1.4), z: d.pos.z }, r: .3, v: .2, up: 1.6, life: rnd(.5, 1), size: .32, grow: .5, c: FFN.flame, c2: 'white', k: 2.4, drag: 1 });
+      if (Math.random() < dt * 4) fx.glow(chest(d), .7, FFN.flame, .5, 1.8);
+      if (Math.random() < dt * 20) fx.emit(1, { p: { x: d.pos.x, y: rnd(.4, 1.4), z: d.pos.z }, r: .3, v: .3, up: 1, life: rnd(1, 2), size: .04, c: FFN.ember, c2: 'white', k: 2.4, drag: 1 }); } });
+  }
   // a chunk landing, and a lodged dart's explosion (no effect of their own in its files: its impact's, over their area)
   function fdBurst(p, R, big) {
     const q = { x: p.x, y: big ? .9 : .2, z: p.z };
@@ -4115,7 +4147,7 @@ export function initScene(el, api) {
         const X = cur.infs?.includes('fire') && infPart(cur, 'fire'), n = X && sh(X).projectiles;   // Fireball: a ring of smaller firebolts
         if (n) for (let k = 0; k < n; k++) shoot({ ...X, aoe: false, P: { ...X.P, explodes: false }, infs: [] }, p, Math.sin(k * TAU / n), Math.cos(k * TAU / n), { range: Math.max(1, (X.G.range || SIM.projRange) + (X.dmg.stats.projectile_maximum_range_override || 0) / 10), fb: FB });
       }
-      else if (hitD) { hit(hitD, cur, how()); touch(p, .5, cur); if (ED) edHit(m.position); else if (FS) fireballBlast(m.position, .7, true); else if (FD) fdHit(m.position); else if (FTB) fx.flash(m.position, FBT.flash, 8, .15, 3); else if (!CB && !CO) fx.flash(m.position, cur.el, 8, .15, 4); darts(cur, hitD); spearBurst(cur, hitD); }
+      else if (hitD) { hit(hitD, cur, how()); touch(p, .5, cur); if (ED) edHit(m.position); else if (FS) fireballBlast(m.position, .7, true); else if (FD) fdHit(m.position); else if (!CB && !CO) fx.flash(m.position, FTB ? FBT.flash : cur.el, 8, .15, FTB ? 3 : 4); darts(cur, hitD); spearBurst(cur, hitD); }
       else fx.emit(6, { p: m.position, v: 1.5, life: .3, size: .14, c: cur.el });
     };
     const q = { pos: m.position, r: cr, dead: false, proj: true, name: S.name,
@@ -5227,6 +5259,7 @@ export function initScene(el, api) {
       const EN = S.dmg?.stats?.['new_shock_nova_distance_based_damage_+%_final'], r2 = EN != null && Math.min(R * .9, S.G?.radius2 || radOf(S));
       if (EN != null) enervLook(c, R, r2, dur);
       else if (S.dmg?.stats?.flameblast_maximum_stages) fbBlast(c, R);
+      else if (S.name === 'Frostflame Nova') { ffnCast(); ffnWave(c, R, dur); }
       else {
         fx.ring(c, .2, R, S.el, dur + .15, { k: 2.8 }); fx.disc(c, R, S.el, dur + .25, { a: S.el === 'cold' || S.el === 'lightning' ? .15 : .35 }); fx.flash(c, S.el, 30 + R * 10, .35, 6 + R * 2);   // cold and lightning: the shards and forks below are their look
         if (S.el === 'cold') fx.shards(c, R, dur); else if (S.el === 'lightning') fx.forks(c, R);
@@ -5234,7 +5267,7 @@ export function initScene(el, api) {
       }
       for (const d of inside(c, R)) {   // the wave reaches the near ones first
         const dd = dist(d.pos, c); if (EN != null && dd < r2) continue;
-        later(dd / R * dur, () => { if (EN == null) return hit(d, S); if (hit(d, S, { mult: 1 + EN / 100 * clamp((dd - r2) / (R - r2), 0, 1) })) d.enerv = time + durOf(S); });
+        later(dd / R * dur, () => { if (EN == null) { if (hit(d, S) && S.name === 'Frostflame Nova') ffnTouch(d); return; } if (hit(d, S, { mult: 1 + EN / 100 * clamp((dd - r2) / (R - r2), 0, 1) })) d.enerv = time + durOf(S); });
       }
       later(dur * .5, () => touch(c, R, S));
       if (P.ground) later(dur, () => ground(P.ground, c, R, Math.min(P.dur || GROUND_TIME[P.ground] || SIM.groundTime, 8), S));
