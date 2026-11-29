@@ -4583,7 +4583,7 @@ export function initScene(el, api) {
         const EK = 'ice_crystals_damage_+%_final_for_first_500_ms_when_not_killed_by_self', EA = e.s < .5 ? 1 + (S.dmg?.stats?.[EK] ?? Object.values(S.dmg?.parts || {}).find(q => q.stats?.[EK])?.stats[EK] ?? 0) / 100 : 1;
         const VG = by.dmg?.sum?.['support_crystalshatter_buff_damage_%_gained_as_extra_cold_per_2000_crystal_life'];   // Verglas: the destroying skill's cold gain, per 2000 of the crystal's life
         if (VG) (me.verglas ||= {})[by.name] = { pct: VG * Math.floor(full / 2000), until: time + by.dmg.sum.support_crystalshatter_buff_duration / 1000 };
-        later(rnd(.04, .14), () => { if (by.src !== 'crystal') say(t('{0}: the ice crystals explode ({1})', S.label, by.label), 'ice'); const IC = S.dmg?.sum?.['ice_crystal_explosion_impale_chance_%'], BD = IC && B.dmg ? { ...B.dmg, ail: { ...B.dmg.ail, impale: { n: 1, mag: 1, ...B.dmg.ail?.impale, chance: (B.dmg.ail?.impale?.chance || 0) + IC } } } : B.dmg; const BS = { ...B, dmg: BD, mult: (B.mult || 1) * XM * EA, self: e, src: 'crystal' }; if (FW || FL) { (FW ? fwBlast : flBlast)(p, B.A * XA, true); area(p, B.A * XA, BS); } else boom(p, B.A * XA, BS);   // Crystalline Shards: its chance to Impale
+        later(rnd(.04, .14), () => { if (by.src !== 'crystal') say(t('{0}: the ice crystals explode ({1})', S.label, by.label), 'ice'); const IC = S.dmg?.sum?.['ice_crystal_explosion_impale_chance_%'], BD = IC && B.dmg ? { ...B.dmg, ail: { ...B.dmg.ail, impale: { n: 1, mag: 1, ...B.dmg.ail?.impale, chance: (B.dmg.ail?.impale?.chance || 0) + IC } } } : B.dmg; const BS = { ...B, dmg: BD, mult: (B.mult || 1) * XM * EA, self: e, src: 'crystal' }; if (FW || FL) { if (FW) fwBlast(p, B.A * XA); else flBlast(p, B.A * XA, true); area(p, B.A * XA, BS); } else boom(p, B.A * XA, BS);   // Crystalline Shards: its chance to Impale
           const X = S.infs?.includes('lightning') && partOf(S, 'FrostWallInfusedPlayer');   // Frost Wall's Lightning Infusion: another explosion
           if (X) { fwVolt(p, radOf(X)); area(p, radOf(X), { ...X, self: e, src: 'crystal' }); } });
       },
@@ -6020,8 +6020,8 @@ export function initScene(el, api) {
   // Grim Pillars: its pillars of ice erupt in a ring around you (its area), each hitting the enemies at it (its secondary
   // area), up to its most; your hits break them for its explosion part. Frozen Locus: one Ice Crystal where your staff
   // strikes the ground, 0.95 m in front of you whatever you aim at (its timeline's contact: 0 / -95.4 / 0), its strike
-  // hitting around it; breaking it explodes with the strike. note: its leap back is its animation's root motion, not in
-  // the data: not simulated; enemies do not attack the crystals
+  // hitting around it; breaking it explodes with the strike. You stay where you are (its tutorial video: no leap back,
+  // whatever its description says). note: enemies do not attack the crystals
   // Hollow Form: channelled, fleeting images of you near the target, each performing a socketed melee attack (another of
   // your melee attacks, neither channelled nor conditional) once at the enemy closest to it, with its less damage; a set
   // per the attack's use time at its less attack speed, a Power Charge consumed adds its images
@@ -6039,12 +6039,12 @@ export function initScene(el, api) {
     }
   };
   K.pillars = S => {
-    const st = S.dmg.stats, n = st.grim_pillars_number_of_pillars_to_create || 1, X = partOf(S, 'GrimPillarsExplodePlayer');
-    const r = n > 1 ? S.A : 0, c = n > 1 ? pp : S.name === 'Frozen Locus' ? { x: pp.x + S.dx * .954, z: pp.z + S.dz * .954 } : around(S.at, 0), hr = n > 1 ? st.active_skill_base_secondary_area_of_effect_radius / 10 : S.A;
+    const st = S.dmg.stats, n = st.grim_pillars_number_of_pillars_to_create || 1, X = partOf(S, 'GrimPillarsExplodePlayer'), FL = S.name === 'Frozen Locus';
+    const r = n > 1 ? S.A : 0, c = n > 1 ? pp : FL ? { x: pp.x + S.dx * .954, z: pp.z + S.dz * .954 } : around(S.at, 0), hr = n > 1 ? st.active_skill_base_secondary_area_of_effect_radius / 10 : S.A;
     for (let k = 0; k < n; k++) {
       limit(o => o.ice && o.name === S.name, st.base_number_of_grim_pillars_allowed ?? st.base_number_of_frozen_locus_allowed, S);
       const a = k * TAU / n, p = { x: c.x + Math.sin(a) * r, z: c.z + Math.cos(a) * r };
-      crystal(S, p, durOf(S), X || S); if (S.name === 'Frozen Locus') flBlast(p, hr); for (const d of inside(p, hr)) hit(d, S);
+      crystal(S, p, durOf(S), X || S); if (FL) flBlast(p, hr); for (const d of inside(p, hr)) hit(d, S);
     }
   };
   K.twister = S => {
