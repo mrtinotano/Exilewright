@@ -4754,17 +4754,16 @@ export function initScene(el, api) {
   const GPIL = { ice: 0xe8f4ff, glow: 0x4e93ff, flash: 0x75aaff, pulse: 0x576bff, deep: 0x040aff, chunk: 0x497bff, snow: 0xdfecff, snow2: 0x99c1ff, smoke: 0x3d4047, wave: 0x7d8189, up: 0x8993b4, rock: 0xb8e2ff, ground: 0xe6f5ff, mound: 0x2a2018 };   // note: the mound's colour the scene's (earth)
   const GP_CONTACT = .254, GP_H = 4;
   // note: the shards' number, sizes and lean are the scene's, from the screenshots
-  function gpSpike(p, dur) {
+  function gpSpike(p) {
     const m = new THREE.Group(), mat = new THREE.MeshStandardMaterial({ color: GPIL.ice, emissive: GPIL.glow, emissiveIntensity: .12, roughness: .1, transparent: true, opacity: .72, flatShading: true });
     const shard = (x, z, w, h, lean, a) => { const q = new THREE.Mesh(ICE, mat); q.scale.set(w, h / 1.5, w); q.position.set(x, h / 2 * Math.cos(lean), z); q.rotation.set(Math.cos(a) * lean, rnd(TAU), -Math.sin(a) * lean); q.castShadow = true; m.add(q); };
     shard(0, 0, .8, GP_H, rnd(.06), rnd(TAU));   // its spire
     for (let k = 0, n = 5 + Math.floor(rnd(4)); k < n; k++) { const a = k / n * TAU + rnd(.5), r = rnd(.15, .35); shard(Math.sin(a) * r, Math.cos(a) * r, rnd(.3, .55), GP_H * rnd(.2, .55), rnd(.1, .35), a); }
     m.position.set(p.x, 0, p.z);
-    const hole = fx.decal(p, .7, 'soft', GPIL.ground, { a: .15, k: 1 }); later(6, () => hole.remove()); fx.glow({ x: p.x, y: .3, z: p.z }, .8, GPIL.glow, 1, 2);
+    const hole = fx.decal(p, .7, 'soft', GPIL.ground, { a: .15, k: 1 }); const q = { x: p.x, y: .3, z: p.z }; later(6, () => hole.remove()); fx.glow(q, .8, GPIL.glow, 1, 2);
     const mound = fx.decal(p, .85, 'patch', GPIL.mound, { a: .9, dark: true }), foot = fx.decal(p, .6, 'soft', GPIL.glow, { a: .55, k: 2 }); m.userData.off = () => { mound.remove(); foot.remove(); };
     for (let i = 0; i < 8; i++) fx.disc(around(p, .6), rnd(.15, .3), GPIL.ground, 3, { a: .2, tex: 'patch', hold: .6, y: .03 });
     const rune = fx.decal(p, .9, marchRune('017'), GPIL.glow, { a: .8, k: 2 }); later(3, () => rune.remove());
-    const q = { x: p.x, y: .3, z: p.z };
     fx.pillar(p, .3, GP_H * .8, GPIL.up, 1, .5);
     fx.emit(Math.floor(rnd(32, 65)), { p: q, r: .6, v: 1, up: 1.2, life: rnd(3.75, 6.25), size: .035, c: GPIL.snow, c2: GPIL.snow2, k: 2, g: .3, drag: 1.2 });
     fx.emit(Math.floor(rnd(3, 6)), { p: { x: p.x, y: .2, z: p.z }, r: .4, v: .4, up: .3, life: rnd(2, 4), size: 1, grow: 1.8, c: GPIL.smoke, smoke: true, a: .35, drag: 1.2 });
@@ -4793,7 +4792,7 @@ export function initScene(el, api) {
       tick = (dt, e) => { m.scale.y = ease(Math.min(1, e.s * 2));
         if (VOLT && Math.random() < dt * 20) fx.bolt(V(p.x + rnd(-.3, .3), rnd(.2, 1.3), p.z + rnd(-.3, .3)), V(p.x + rnd(-.3, .3), rnd(.2, 1.3), p.z + rnd(-.3, .3)), FWL.light, rnd(.09, .45), .025, .3); };
     } else if (FL) { m = flCore(p); m.scale.setScalar(.01); tick = (dt, e) => m.scale.setScalar(1.4 * ease(Math.min(1, Math.max(.01, (e.s - .1) * 5)))); }   // it rises 0.1 s in (ambushCore)
-    else if (GP) { m = gpSpike(p, dur); m.scale.y = .01; tick = (dt, e) => { m.scale.y = Math.max(.01, ease(Math.min(1, e.s / GP_CONTACT))); }; }
+    else if (GP) { m = gpSpike(p); m.scale.y = .01; tick = (dt, e) => { m.scale.y = Math.max(.01, ease(Math.min(1, e.s / GP_CONTACT))); }; }
     else {
       m = new THREE.Mesh(ICE, new THREE.MeshStandardMaterial({ color: 0xbfe8ff, emissive: 0x2a6f9f, roughness: .1, transparent: true, opacity: .85, flatShading: true }));
       m.position.set(p.x, .75, p.z); m.rotation.set(rnd(-.15, .15), rnd(TAU), rnd(-.15, .15)); m.scale.setScalar(.01); m.castShadow = true;
@@ -6419,7 +6418,7 @@ export function initScene(el, api) {
     const r = n > 1 ? S.A : 0, c = n > 1 ? pp : FL ? { x: pp.x + S.dx * .954, z: pp.z + S.dz * .954 } : around(S.at, 0), hr = n > 1 ? st.active_skill_base_secondary_area_of_effect_radius / 10 : S.A;
     // Grim Pillars: each where it falls in its area at random (the game's screenshots), not at you nor at another.
     // note: the gap (its secondary radius) is the scene's
-    const at = [], spot = () => { let q; for (let t = 0; t < 30; t++) { const a = rnd(TAU), d = r * Math.sqrt(rnd()); q = { x: c.x + Math.sin(a) * d, z: c.z + Math.cos(a) * d }; if (dist(q, c) >= hr && at.every(o => dist(o, q) >= hr)) break; } at.push(q); return q; };
+    const at = [], spot = () => { let q; for (let i = 0; i < 30; i++) { const a = rnd(TAU), d = r * Math.sqrt(rnd()); q = { x: c.x + Math.sin(a) * d, z: c.z + Math.cos(a) * d }; if (dist(q, c) >= hr && at.every(o => dist(o, q) >= hr)) break; } at.push(q); return q; };
     for (let k = 0; k < n; k++) {
       limit(o => o.ice && o.name === S.name, st.base_number_of_grim_pillars_allowed ?? st.base_number_of_frozen_locus_allowed, S);
       const p = n > 1 ? spot() : c;
