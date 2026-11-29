@@ -2158,14 +2158,14 @@ export function initScene(el, api) {
     const st = X.dmg?.stats || {}, k = 'palm' + X.name, L = me[k] = (me[k] || []).filter(t0 => time - t0 < st.thunderfist_bolt_delay_ms / 1000);
     if (L.length >= st.thunderfist_number_of_bolts_delays) return;
     L.push(time);
-    const c = { x: d.pos.x, z: d.pos.z }, C = TFIST;
+    const c = { x: d.pos.x, z: d.pos.z };
     if (X.name === 'Gelid Palm') { gelidBurst(c, X.A); area(c, X.A, { ...X, src: 'palm', breaks: true }); return; }
-    for (let j = 0; j < 3; j++) fx.bolt(V(c.x + rnd(-.3, .3), 15, c.z + rnd(-.3, .3)), V(c.x, 0, c.z), C.bolt, rnd(.35, .55), j ? .05 : .09, .5);
+    for (let j = 0; j < 3; j++) fx.bolt(V(c.x + rnd(-.3, .3), 15, c.z + rnd(-.3, .3)), V(c.x, 0, c.z), TFIST.bolt, rnd(.35, .55), j ? .05 : .09, .5);
     later(.1, () => {
-      fx.glow({ x: c.x, y: .4, z: c.z }, 1.8, C.flash, .12, 3);
-      fx.emit(24, { p: { x: c.x, y: .2, z: c.z }, r: .2, v: 6, up: 2, life: rnd(.2, .4), size: .05, c: C.ring, c2: 'white', k: 2.6, drag: 2 });
-      fx.ring(c, .2, X.A, C.ring, rnd(.35, .55), { a: .8 });
-      for (let j = 0; j < 8; j++) { const a = rnd(TAU), r = rnd(.5, 1) * X.A; fx.bolt(V(c.x + Math.cos(a) * r, .1, c.z + Math.sin(a) * r), V(c.x, .3, c.z), C.bolt, rnd(.4, .8), .025, .25); }
+      fx.glow({ x: c.x, y: .4, z: c.z }, 1.8, TFIST.flash, .12, 3);
+      fx.emit(24, { p: { x: c.x, y: .2, z: c.z }, r: .2, v: 6, up: 2, life: rnd(.2, .4), size: .05, c: TFIST.ring, c2: 'white', k: 2.6, drag: 2 });
+      fx.ring(c, .2, X.A, TFIST.ring, rnd(.35, .55), { a: .8 });
+      for (let j = 0; j < 8; j++) { const a = rnd(TAU), r = rnd(.5, 1) * X.A; fx.bolt(V(c.x + Math.cos(a) * r, .1, c.z + Math.sin(a) * r), V(c.x, .3, c.z), TFIST.bolt, rnd(.4, .8), .025, .25); }
       area(c, X.A, { ...X, src: 'palm' });
     });
   }
@@ -3202,7 +3202,7 @@ export function initScene(el, api) {
   }
   const around = (c, r) => { const a = rnd(TAU), k = rnd(r); return { x: c.x + Math.sin(a) * k, z: c.z + Math.cos(a) * k }; };
   // Surges (keywords.json Surge): consuming a charge (Elemental Surge, Chaotic Surge) or reloading (Gemini Surge, cold and
-  // fire in turn) triggers that skill to give your weapon its Surges, up to its most of each kind, for its duration. A
+  // fire in turn; its Surges are the same Instilled buffs as Elemental Surge's, so its look is theirs) triggers that skill to give your weapon its Surges, up to its most of each kind, for its duration. A
   // non-melee projectile attack consumes one of each kind: its projectiles (Gemini Surge's: its number per use; not the
   // ones that split or fork) burst at the end of their flight with that skill's hit of the kind (its part, else its own).
   // note: the level of the triggered skill is not in the data: the attack's own
@@ -3214,7 +3214,7 @@ export function initScene(el, api) {
     surges = surges.filter(s => s.until > time);
     for (let have = surges.filter(s => s.name === name && s.el === el).length; n > 0 && have < st.maximum_number_of_instilling_stacks; n--, have++)
       surges.push({ name, el, until: time + st.base_skill_effect_duration / 1000 });
-    const L = ESURGE[el], q = hand(); if (L && name !== 'Gemini Surge') { fx.ball(q, .12, L.crystal, .3, 2.4); fx.glow(q, .6, L.gain, .5, 2.2); }   // its gain on your weapon (Elemental Surge's look)
+    const L = ESURGE[el], q = hand(); if (L) { fx.ball(q, .12, L.crystal, .3, 2.4); fx.glow(q, .6, L.gain, .5, 2.2); }   // its gain on your weapon (Elemental Surge's look)
     hudT = 0;
   }
   // charges of a type consumed: the surges they grant, when (for "if you've consumed a ... Charge Recently") and what the
@@ -3236,7 +3236,6 @@ export function initScene(el, api) {
   function surgeBlast(S, s, p) {
     const D = granted(s.name, S.g?.level); if (!D) return;
     const B = asTrig(S, { ...D, id: s.name }), id = Object.keys(D.parts || {}).find(k => k.toLowerCase().includes(s.el)), X = id ? { ...partOf(B, id), A: B.A } : B;
-    if (s.name === 'Gemini Surge') { fx.ring(p, .2, X.A, s.el, .3); boom(p, X.A, X); return; }
     if (s.el === 'chaos') chaosBurst(p, X.A); else elemBurst(p, X.A, s.el);
     area(p, X.A, X);
   }
@@ -4343,7 +4342,7 @@ export function initScene(el, api) {
         }
         if (q.dead) return;
         for (; EW && shardT >= gap && shot < EN; shardT -= gap) { const a = a0 + shot++ * 2.4; shoot({ ...cur, P: { ...cur.P, spiral: false, absorbs: false } }, m.position, Math.sin(a), Math.cos(a), { speed: EOW.shard, shard: true }); }
-        for (const s of surged) { const L = s.name !== 'Gemini Surge' && ESURGE[s.el]; if (L) { fx.emit(1, { p: m.position, r: .06, v: .2, life: rnd(.35, 1.2), size: .05, c: L.string, k: 2.4 }); fx.emit(1, { p: m.position, r: .02, v: .05, life: rnd(.4, .55), size: .1, c: L.ribbon, k: 2.2 }); } }   // Elemental and Chaotic Surge's
+        for (const s of surged) { const L = ESURGE[s.el]; if (L) { fx.emit(1, { p: m.position, r: .06, v: .2, life: rnd(.35, 1.2), size: .05, c: L.string, k: 2.4 }); fx.emit(1, { p: m.position, r: .02, v: .05, life: rnd(.4, .55), size: .1, c: L.ribbon, k: 2.2 }); } }   // Elemental and Chaotic Surge's
         const TB = CO || (CB && CBOLT) || (ED && EDR); if (ED && Math.random() < dt * 20) fx.emit(1, { p: m.position, r: .1, v: .2, life: .5, size: .35, grow: 1.6, c: EDR.dark, smoke: true, a: .5, drag: 1 });   // its darkness round the bolt
         if (TB) { fx.trail(m.position, TB.trail, slow); fx.emit(1, { p: m.position, r: .05, v: .3, life: CO ? .62 : .45, size: .05, c: TB.ember, k: 2.4 }); }
         else if (XS) { fx.strip(xp, m.position, .07, XBOLT.trail, .6, { a: .7, k: 2, y: m.position.y }); xp = m.position.clone(); } else if (AP) fx.emit(3, { p: m.position, r: .02, v: .05, life: .22, size: .08, c: APR.trail, c2: APR.ring, k: 2.4 }); else if (FRB) frgFly(m); else if (GS) gsFly(m); else if (FD) { fdFly(m, xp); xp = m.position.clone(); } else if (FTB) fbtFly(m, dt, ftT += dt); else if (ES) { fx.emit(3, { p: m.position, r: .03, v: .1, life: .3, size: .14, c: XSHOT.trail, c2: XSHOT.head, k: 2.4, drag: 1 }); fx.emit(1, { p: m.position, r: .05, v: .3, life: rnd(1.5, 4), size: .035, c: XSHOT.ember, c2: 'white', k: 2.4, g: 1, drag: 1.5 }); } else if (BW) fx.emit(2, { p: m.position, r: .01, v: .05, life: .2, size: .06, c: BOW.trail, k: 1 }); else if (every) ballTrail(m, fi); else if (EW) eowFly(m, dt); else if (FTP) { if (dist(xp, m.position) > .4) { const b = V(m.position.x + rnd(-.25, .25), 0, m.position.z + rnd(-.25, .25)); fx.strip(xp, b, .18, FTH.hot, 8, { a: .6, k: 1.8, y: .03 }); xp = b; } if (Math.random() < dt * 25) fx.bolt(m.position.clone(), V(m.position.x + rnd(-.5, .5), rnd(.2, 1.4), m.position.z + rnd(-.5, .5)), FTH.trail, .1, .02, .25); } else if (EI) { fx.strip(xp, m.position, .05, EOW.core, .2, { a: .9, k: 2.4, y: m.position.y }); xp = m.position.clone(); if (Math.random() < dt * 20) fx.emit(1, { p: m.position, r: .03, v: .2, life: rnd(1.2, 1.8), size: .03, c: EOW.spark, c2: 'white', k: 2.2, drag: 1.5 }); } else if (FB || FS) fbFly(m, dt, FB, FBI); else fx.trail(m.position, cur.el, slow);
