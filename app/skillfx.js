@@ -80,6 +80,7 @@ const NAMED = {
   'Grim Pillars': { kind: 'pillars' }, 'Hollow Form': { kind: 'hollow' }, 'Tempest Bell': { kind: 'tbell' }, 'Explosive Spear': { kind: 'espear' }, 'Stormblast Bolts': { kind: 'stormblast' }, 'Ice Shards': { kind: 'shards' }, 'Encase in Jade': { kind: 'jade' }, 'Wardbound Minions': { kind: 'wardbound', ranged: true }, 'Bonestorm': { kind: 'bonestorm', stages: true }, 'Frozen Locus': { kind: 'pillars' },
   'Earthquake': { aftershock: true },
   'Volcano': { kind: 'volcano', stages: true, ownStages: true },
+  'Gathering Storm': { kind: 'travel', ownStages: true },   // its Perfect Timing is its own part (scene.js gStorm)
   'Snap': { kind: 'snap', consumes: ['freeze', 'shock', 'ignite'] },
   'Ember Fusillade': { kind: 'ember' },
   'Skyfall': { kind: 'meteor' },

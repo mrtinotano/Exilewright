@@ -2312,10 +2312,10 @@ export function initScene(el, api) {
     fx.emit(Math.floor(rnd(128, 257)), { p: q, r: .2, v: R * 1.4, up: 1.6, life: rnd(.5, 2.5), size: .035, c: GAR.drop, c2: 'white', k: 2, g: 4, drag: 1.5 });
     fx.emit(16, { p: q, r: R * .4, v: .8, up: .4, life: rnd(1.5, 2), size: .7, grow: 1.8, c: GAS.smoke, smoke: true, a: .35, drag: 1.5 });
   }
-  // a Poison Cloud (Gas Arrow's, Gas Grenade's: D its cloud part) for its duration, its area growing its % a second up
+  // a Poison Cloud (Gas Arrow's, Gas Grenade's: DI its cloud part) for its duration, its area growing its % a second up
   // to its most, up to its number of clouds; fire that touches it sets off its explosion part (XI)
-  function poisonCloud(S, c, R, D, XI) {
-    if (!D) return;
+  function poisonCloud(S, c, R, DI, XI) {
+    const D = partOf(S, DI); if (!D) return;
     const ds = D.dmg.stats, mine = grounds.filter(g => !g.dead && g.type === 'gas' && g.S?.name === S.name);
     if (mine.length >= ds.number_of_poison_cloud_allowed) mine[0].dead = true;
     ground('gas', c, R, durOf(D), D, { per: ds['active_skill_ground_effect_area_of_effect_+%_final_per_second'], max: ds['active_skill_ground_effect_area_of_effect_+%_final_per_second_max'] }).boomX = partOf(S, XI);
@@ -5011,9 +5011,9 @@ export function initScene(el, api) {
       // (its degen part) for its duration, its area growing its % a second up to its most, up to its number of clouds;
       // fire that touches the cloud sets off its Explosion part
       if (S.name === 'Gas Arrow') {
-        const l = Math.max(.1, dist(h, c)), m = fx.arrow(GAR.head), D = partOf(S, 'GasArrowGasDegenPlayer');
+        const l = Math.max(.1, dist(h, c)), m = fx.arrow(GAR.head);
         return lob(m, h, V(c.x, .4, c.z), l / ((S.G?.speed || SIM.projSpeed) * (S.dmg?.projSpeed || 1)), .3, () => {
-          gaBurst(c, R); area(c, R, S); poisonCloud(S, c, R, D, 'GasArrowGasExplosionPlayer');
+          gaBurst(c, R); area(c, R, S); poisonCloud(S, c, R, 'GasArrowGasDegenPlayer', 'GasArrowGasExplosionPlayer');
         }, { aim: true, trail: GAR.trail });
       }
       // Electrocuting Arrow: its arrow flies low at its speed, blue with lightning behind it, and explodes as its own (eaBlast)
@@ -5083,7 +5083,7 @@ export function initScene(el, api) {
       lob(CL ? clusterShell(.11) : fx.orb(body, .11), S.origin ? V(S.origin.x, 1.5, S.origin.z) : hand(), V(c.x, .15, c.z), .55, 2.6, () => {
         if (P.ground === 'oil') {   // bursts where it lands and leaves its ground: no fuse
           fx.explode(c, S.A, S.el, { soft: true });
-          for (const d of inside(c, S.A)) { if (P.ground === 'oil') expo(d, ELEM, expoMag(S)); else inflict(d, 'poison', S); d.wob = .6; }
+          for (const d of inside(c, S.A)) { expo(d, ELEM, expoMag(S)); d.wob = .6; }
           ground(P.ground, c, S.A, P.dur, S);
           return;
         }
@@ -5091,7 +5091,7 @@ export function initScene(el, api) {
         const blow = (e, again) => {
           if (!again && Math.random() * 100 < (S.dmg?.sum?.['grenade_skill_%_chance_to_explode_twice'] || 0)) later(.3, () => blow(e, true));   // the tree's second activation
           const X = { ...S, self: e };
-          if (CL) { clusterMain(c, S.A); area(c, S.A, X); clusterMinis(S, CL, c, e); } else if (EG) { egBlast(c, S.A); area(c, S.A, X); } else if (FG) { area(c, S.A, X); fgBlast(c, S.A); } else if (GG) { gasBurst(c, S.A); area(c, S.A, X); poisonCloud(S, c, S.A, partOf(S, 'ToxicGrenadeCloudPlayer'), 'ToxicGrenadeCloudExplosionPlayer'); } else boom(c, S.A, X);
+          if (CL) { clusterMain(c, S.A); area(c, S.A, X); clusterMinis(S, CL, c, e); } else if (EG) { egBlast(c, S.A); area(c, S.A, X); } else if (FG) { area(c, S.A, X); fgBlast(c, S.A); } else if (GG) { gasBurst(c, S.A); area(c, S.A, X); poisonCloud(S, c, S.A, 'ToxicGrenadeCloudPlayer', 'ToxicGrenadeCloudExplosionPlayer'); } else boom(c, S.A, X);
         };
         // its fuse counts from when it is fired (its 0.55 s flight off it); Explosive Fervour: it explodes where it lands
         thing(m, time < me.fervour ? .05 : sh(S).detonate ? Math.max(.05, sh(S).detonate - .55) : /Flash/.test(S.name) ? .7 : SIM.fuse, { r: .25, name: S.name,
@@ -5379,6 +5379,7 @@ export function initScene(el, api) {
       if (AS?.dmg) e.spirit = minion(AS, around(c, 1.4), durOf(AS) || Infinity, { kind: AS.name, spirit: ['turtle', 'hulk', 'caster', 'horn'][Math.floor(rnd(4))], from: c });   // no duration in the data: as long as the totem
     },
     travel(S) {
+      if (S.name === 'Gathering Storm') return gStorm(S);
       // Shield Charge: it crashes into the first enemy on its path and stops there, its more damage from the distance
       // travelled (up to its most at its full range), its final cone part too; it runs on its extra distance past where
       // you aimed (note: as a straight run on, its slowing down is not simulated)
@@ -6725,6 +6726,56 @@ export function initScene(el, api) {
         end: () => { glow.remove(); espBlast(c, X.A); area(c, X.A, X); } });
     }, { trail: ESPR.flame });
   };
+  // Gathering Storm (monk_chargeddash; its tutorial video): you flip backward and channel, lightning about you and your
+  // staff, bursting out as its Perfect Timing comes (chargeMax_Indicator: maxCharge_LightningBurst); released, you dash
+  // toward the target up to its dash range, hitting the enemies along the way (within its area of the path). With
+  // Perfect Timing it is its Perfect Dash part (its own dash range and lightning), and each enemy dashed through
+  // releases its Shockwave part around it (hit_AoE: a flare 0.215-0.4 s, 0.25 / 0.325 / 1, embers 0.5-2 s,
+  // 0.46 / 0.62 / 1.15, sparks 0.1-0.3 s, 0.516 / 0.687 / 1.15, a ring 0.275 s and 8-12 bolts 0.085-0.25 s,
+  // 0.027 / 0.035 / 0.173), up to its gathering_storm_perfect_aoe_limit; each Tempest Bell it hits explodes as its
+  // Tempest Shockwave part, leaving Shocked Ground of its area for its duration.
+  // note: the flip's length and height, the dash's speed and the counts and sizes drawn are the scene's
+  const GST = { ember: 0x668aff, spark: 0x8f99ff, bolt: 0x2833ff, flare: 0x4053ff };
+  function gsFlip() {
+    const l = Math.hypot(cursor.x - pp.x, cursor.z - pp.z) || 1, b = 1;
+    move = { from: { x: pp.x, z: pp.z }, to: { x: pp.x - (cursor.x - pp.x) / l * b, z: pp.z - (cursor.z - pp.z) / l * b }, k: 0, dur: .25, h: .5, seen: new Set() };
+  }
+  function gsCharge(c, dt) {
+    const h = hand(), at = () => V(h.x + rnd(-.7, .7), h.y + rnd(-.8, .5), h.z + rnd(-.7, .7));
+    if (Math.random() < dt * 14) fx.bolt(V(h.x, h.y, h.z), at(), GST.bolt, .12, .025, .12);
+    fx.emit(1, { p: { x: h.x, y: h.y, z: h.z }, r: .3, v: .6, life: .3, size: .05, c: GST.spark, c2: 'white', k: 2 });
+    if (!c.burst && c.s >= .8) {   // the Perfect Timing window opening (its base window)
+      c.burst = true; const q = V(pp.x, 1.1, pp.z);
+      fx.glow(q, 2.2, GST.flare, .4, 2.4);
+      for (let i = 0; i < 10; i++) { const a = rnd(0, 6.283); fx.bolt(q, V(pp.x + Math.cos(a) * rnd(1, 2), rnd(.2, 2), pp.z + Math.sin(a) * rnd(1, 2)), GST.bolt, rnd(.1, .4), .04, .3); }
+      fx.emit(30, { p: q, r: .2, v: 5, life: .5, size: .05, c: GST.spark, c2: 'white', k: 2.4, drag: 2 });
+    }
+  }
+  function gsBlast(c, R) {
+    const q = V(c.x, .8, c.z);
+    fx.glow(q, R * 1.2, GST.flare, .3, 2.4); fx.ring(c, .2, R, GST.spark, .275, { a: .9, k: 2.4 });
+    for (let i = 0; i < 10; i++) { const a = rnd(0, 6.283); fx.bolt(q, V(c.x + Math.cos(a) * R * rnd(.6, 1), rnd(.1, 1.2), c.z + Math.sin(a) * R * rnd(.6, 1)), GST.bolt, rnd(.085, .25), .04, .3); }
+    fx.emit(40, { p: q, r: .2, v: R * 4, life: .2, size: .04, c: GST.spark, c2: 'white', k: 2.4, drag: 3 });
+    fx.emit(8, { p: q, r: .3, v: 1.2, up: 1, life: 1.2, size: .07, c: GST.ember, c2: 'white', k: 2, drag: 1 });
+  }
+  function gStorm(S) {
+    const PD = S.perfect && partOf(S, 'GatheringStormPerfectPlayer'), D = PD ? { ...PD, mult: S.mult } : S, st = S.dmg.stats;
+    const from = { x: pp.x, z: pp.z }, l = Math.min(dist(from, S.at), (D.dmg.stats.base_melee_dash_range || 0) / 10), to = { x: from.x + S.dx * l, z: from.z + S.dz * l };
+    const X = PD && partOf(S, 'GatheringStormExplodePlayer'), XB = PD && partOf(S, 'GatheringStormExplodeBetterPlayer');
+    if (PD) { fx.text({ x: pp.x, y: 2.6, z: pp.z }, t('Perfect timing!'), css('gold')); for (let i = 0; i < 3; i++) fx.bolt(V(from.x, 1, from.z), V(to.x, 1, to.z), GST.bolt, .25, .05, .35); }
+    else for (let k = 0; k <= 8; k++) later(k * .22 / 8, () => fx.emit(3, { p: { x: from.x + (to.x - from.x) * k / 8, y: .9, z: from.z + (to.z - from.z) * k / 8 }, r: .3, v: .6, life: .3, size: .06, c: GST.spark, c2: 'white', k: 2 }));
+    move = { from, to, k: 0, dur: .22, h: 0, seen: new Set(), land() {
+      let n = 0;
+      for (const d of dummies) if (!d.dead && segDist(d.pos, from, to) <= S.A + SIM.body) {
+        hit(d, D); const c = { x: d.pos.x, z: d.pos.z };
+        if (X && n++ < st.gathering_storm_perfect_aoe_limit) { gsBlast(c, X.A); area(c, X.A, { ...X, mult: S.mult }); }
+      }
+      if (XB) for (const o of objs) if (o.tbell && !o.dead && segDist(o.pos, from, to) <= S.A + o.r) {
+        o.dead = true; const c = { x: o.pos.x, z: o.pos.z };
+        gsBlast(c, XB.A); boom(c, XB.A, { ...XB, mult: S.mult }); ground('shocked', c, XB.A, durOf(XB), XB);
+      }
+    } };
+  }
   // Tempest Bell: dropped at the target (its impact hit), it stays its duration, up to its most; your hits on it set off
   // its shockwave part around it (at most once every its cooldown, up to its hit limit), each elemental ailment it has
   // taken adding its % of the damage as that element. note: a hit of an element is an ailment of it on the bell (its
@@ -8229,7 +8280,7 @@ export function initScene(el, api) {
   function press(i, key) {
     const b = slots().includes(i) && base(i); if (!b || move) return;   // what has a slot: by hand, Banners, Temporal Rift, Iron Ward
     held = null;
-    if (b.P.stages && b.P.channel) { charge = { i, s: 0 }; held = { i, key }; return; }   // charge while held, release to fire
+    if (b.P.stages && b.P.channel) { charge = { i, s: 0 }; held = { i, key }; if (b.name === 'Gathering Storm') gsFlip(); return; }   // charge while held, release to fire
     if (b.P.toggle || b.kind === 'field') { use(i); return; }
     if (ONCE.has(b.kind)) { if (cd <= 0 && use(i)) { cd = useTime(b); player.pace(cd); } return; }
     held = { i, key };
@@ -9909,6 +9960,7 @@ export function initScene(el, api) {
       if (b?.name === 'Bonestorm') bstGrow(b, charge.s);
       else if (b?.name === 'Detonating Arrow') daCharge(charge, Math.min(1, charge.s / 1.6), dt);
       else if (b?.dmg?.stats?.flameblast_maximum_stages) fbCharge(b, charge, dt);
+      else if (b?.name === 'Gathering Storm') gsCharge(charge, dt);
       else if (b) fx.emit(2, { p: { x: h.x + rnd(-1, 1), y: h.y + rnd(-.6, .6), z: h.z + rnd(-1, 1) }, dir: V(0, 0, 0), v: .3, life: .3, size: .16 + Math.min(1, charge.s) * .16, c: b.el, c2: 'white' });
     } else if (held && !move && cd <= 0) fire(held.i);
 
