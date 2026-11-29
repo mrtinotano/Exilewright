@@ -3821,13 +3821,13 @@ export function initScene(el, api) {
   // the scene's grey (the game's is lit), the counts, sizes and speeds the scene's
   const XSHOT = { flash: 0xffbb79, cone: 0xffe05c, ring: 0xff9933, flame: 0xff9e45, steam: 0x524f4a, head: 0xff6820, trail: 0xff7533, ember: 0xff8038,
     boom: 0xffab40, ball: 0xff7526, aoe: 0xffb580, fire: 0xff9d4d, spark: 0xff5616, ribbon: 0xff7c28, smoke: 0x4d4a45, scorch: 0x0a0604, shoot: xsMuzzle, hit: xbHit };
-  function xsMuzzle(dx, dz) {
+  function xsMuzzle(dx, dz, X = XSHOT) {
     const H = hand(), q = { x: H.x + dx * .4, y: H.y, z: H.z + dz * .4 };
-    fx.glow(q, .5, XSHOT.flash, .175, 2.4); fx.glow({ x: q.x + dx * .3, y: q.y, z: q.z + dz * .3 }, .4, XSHOT.cone, .5, 2);
-    for (let i = 0; i < 3; i++) later(i * .04, () => fx.ring(q, .05, .35 + i * .15, XSHOT.ring, rnd(.2, .3), { a: .6, y: q.y }));
-    fx.emit(3, { p: q, dir: V(dx * 2, .2, dz * 2), r: .05, v: .6, life: rnd(.45, .65), size: .3, grow: 1.5, c: XSHOT.flame, c2: XSHOT.cone, k: 2.2, drag: 2 });
-    fx.emit(8, { p: q, r: .1, v: .3, up: .4, life: 1.8, size: .3, grow: 2, c: XSHOT.steam, smoke: true, a: .3, drag: 1 });
-    fx.emit(24, { p: q, dir: V(dx * 2, .5, dz * 2), r: .1, v: 1.2, life: 2.5, size: .04, c: XSHOT.ember, c2: 'white', k: 2.4, g: 2, drag: 1.5 });
+    fx.glow(q, .5, X.flash, .175, 2.4); fx.glow({ x: q.x + dx * .3, y: q.y, z: q.z + dz * .3 }, .4, X.cone, .5, 2);
+    for (let i = 0; i < 3; i++) later(i * .04, () => fx.ring(q, .05, .35 + i * .15, X.ring, rnd(.2, .3), { a: .6, y: q.y }));
+    fx.emit(3, { p: q, dir: V(dx * 2, .2, dz * 2), r: .05, v: .6, life: rnd(.45, .65), size: .3, grow: 1.5, c: X.flame, c2: X.cone, k: 2.2, drag: 2 });
+    fx.emit(8, { p: q, r: .1, v: .3, up: .4, life: 1.8, size: .3, grow: 2, c: X.steam, smoke: true, a: .3, drag: 1 });
+    fx.emit(24, { p: q, dir: V(dx * 2, .5, dz * 2), r: .1, v: 1.2, life: 2.5, size: .04, c: X.ember, c2: 'white', k: 2.4, g: 2, drag: 1.5 });
   }
   function xsBlast(c, R) {
     const q = { x: c.x, y: .6, z: c.z };
@@ -3938,14 +3938,20 @@ export function initScene(el, api) {
   // burst_shot_cone_angle read as tenths of a degree: 22°) (its description). note: its range (8 m) is the game's
   // screenshots'; the muzzle is Explosive Shot's (the same folder), the colours its textures' (the scene's fire)
   const INC = { head: 0xffd27a, trail: 0xff7533, ember: 0xff8038, spark: 0xff5616, cone: 0xff9e45, shoot: (dx, dz) => { if (time - frgAt >= .05) { frgAt = time; xsMuzzle(dx, dz); } }, hit: () => {} };
-  function incFly(m, dx, dz) {   // its shrapnel flies on with it, spreading (fieryShrapnel: 8+ at a time)
-    fx.emit(4, { p: m.position, dir: V(dx * 14, rnd(-.5, .5), dz * 14), r: .05, v: 2.5, life: rnd(.12, .28), size: .15, c: INC.head, c2: INC.trail, k: 3, drag: 3 });
-    if (Math.random() < .4) fx.emit(1, { p: m.position, r: .05, v: .5, up: .4, life: rnd(.8, 1.5), size: .03, c: INC.ember, c2: 'white', k: 2.4, g: 2, drag: 1.5 });
+  // Permafrost Bolts: the same as Incendiary Shot, its bolts icy (crossbow_permafrost projectile.ao burst_01:
+  // projectileBURST.pet, 22-32 shards of ice for 0.075-0.145 s at a time, snow for 3.75-6.25 s and 128 puffs of mist
+  // for 2.5 s; impact_burst.pet: a flash, sparks, slices and snow); its cone the same reading of its angle (4°)
+  const PFB = { ...INC, head: 0xbfd2ff, trail: 0x99bbff, ember: 0xdfecff, spark: 0x99bbff, cone: 0xd9e7ff, mist: 0xa1a3a9, shoot: (dx, dz) => { if (time - frgAt >= .05) { frgAt = time; xsMuzzle(dx, dz, PFM); } } };
+  const PFM = { flash: 0xb2d1ff, cone: 0xb3d1ff, ring: 0x99bbff, flame: 0xb3d1ff, steam: 0xa1a3a9, ember: 0xdfecff };   // its muzzle (mflashBurst01_permafrost.pet: its flash, cone, sparks, steam and embers)
+  function incFly(m, dx, dz, R = INC) {   // its shrapnel flies on with it, spreading (fieryShrapnel: 8+ at a time)
+    fx.emit(4, { p: m.position, dir: V(dx * 14, rnd(-.5, .5), dz * 14), r: .05, v: 2.5, life: rnd(.12, .28), size: .15, c: R.head, c2: R.trail, k: 3, drag: 3 });
+    if (Math.random() < .4) fx.emit(1, { p: m.position, r: .05, v: .5, up: .4, life: R.mist ? rnd(3.75, 6.25) : rnd(.8, 1.5), size: .03, c: R.ember, c2: 'white', k: 2.4, g: R.mist ? .3 : 2, drag: 1.5 });
+    if (R.mist && Math.random() < .5) fx.emit(1, { p: m.position, r: .2, v: .3, life: 2.5, size: .7, grow: 1.8, c: R.mist, smoke: true, a: .18, drag: 1.5 });
   }
-  function incCone(S, d, dx, dz) {
+  function incCone(S, d, dx, dz, R = INC) {
     const half = S.dmg.stats.burst_shot_cone_angle / 20 * Math.PI / 180, a0 = Math.atan2(dz, dx);
-    fx.sector(d.pos, dx, dz, S.A, half, INC.cone, .3, { a: .55 });
-    fx.emit(8, { p: { x: d.pos.x, y: 1, z: d.pos.z }, dir: V(dx * 4, .3, dz * 4), r: .1, v: .6, life: rnd(.2, .4), size: .2, grow: 1.4, c: INC.cone, c2: INC.head, k: 2.2, drag: 3 });
+    fx.sector(d.pos, dx, dz, S.A, half, R.cone, .3, { a: .55 });
+    fx.emit(8, { p: { x: d.pos.x, y: 1, z: d.pos.z }, dir: V(dx * 4, .3, dz * 4), r: .1, v: .6, life: rnd(.2, .4), size: .2, grow: 1.4, c: R.cone, c2: R.head, k: 2.2, drag: 3 });
     for (const e of dummies) if (e !== d && !e.dead && dist(e.pos, d.pos) <= S.A + SIM.body && inCone(d.pos, a0, half, e.pos)) hit(e, S);
   }
   function frgMuzzle(dx, dz) {
@@ -4307,7 +4313,7 @@ export function initScene(el, api) {
     const ED = S.name === 'Essence Drain'; if (ED) tint(m, EDR.body);
     const DA = S.name === 'Detonating Arrow' && DARR[S.detonate ? 'charged' : S.fireGain ? 'mid' : 'base']; if (DA) m.children[1].material.color.copy(fx.color(DA.head, 2));
     const CO = S.name === 'Coiling Bolts' && (S.dmg?.parts ? COIL.physical : COIL.chaos); if (CO) tint(m, CO.trail);   // the skill's own bolt is the physical one, its part the chaos one
-    const XS = S.name === 'Crossbow Shot', AP = S.name === 'Armour Piercing Rounds', ES = S.name === 'Explosive Shot', FRB = S.name === 'Fragmentation Rounds', GS = S.name === 'Galvanic Shards', INS = S.name === 'Incendiary Shot', ROUND = XS ? XBOLT : AP ? APR : FRB ? FRG : GS ? GSH : INS ? INC : ES && XSHOT; let xp = (XS || EI && !EW || FTP || FD || FZ) && m.position.clone();   // a crossbow's bolt: its colours, muzzle and hit
+    const XS = S.name === 'Crossbow Shot', AP = S.name === 'Armour Piercing Rounds', ES = S.name === 'Explosive Shot', FRB = S.name === 'Fragmentation Rounds', GS = S.name === 'Galvanic Shards', PFR = S.name === 'Permafrost Bolts', INS = S.name === 'Incendiary Shot' || PFR, ROUND = XS ? XBOLT : AP ? APR : FRB ? FRG : GS ? GSH : PFR ? PFB : INS ? INC : ES && XSHOT; let xp = (XS || EI && !EW || FTP || FD || FZ) && m.position.clone();   // a crossbow's bolt: its colours, muzzle and hit
     if (ROUND) { tint(m, ROUND.trail); m.children[1].material.color.copy(fx.color(ROUND.head, 1.5)); m.children[1].scale.setScalar(.3); if (INS) m.scale.set(.6, .6, 1.8); if (!o.forked && !o.split && !o.back) ROUND.shoot(dx, dz); }
     // Pierce, then Fork, then Chain (calc.js shape): a fractional pierce is a chance, rolled per projectile. The forks
     // part at an angle the data does not give (a look only); they keep the targets already hit and the less damage
@@ -4378,7 +4384,7 @@ export function initScene(el, api) {
           for (const w of objs) if (w.ice && !w.dead && (FR || !o.back) && dist(w.pos, m.position) <= cr + w.r) { w.touch(cur); if (!FR) { end(null); break; } }
           if (q.dead) break;
           for (const d of dummies) if (!EW && UL !== 3 && !d.dead && !seen.has(d) && dist(d.pos, m.position) <= cr + SIM.body) {
-            seen.add(d); shrapnel(cur, d); if (ROUND) ROUND.hit(m.position, pierced < pierceN, cur, d); if (INS && !(pierced < pierceN)) incCone(cur, d, dx, dz); if (CO) coilHit(m.position, CO); if (cur.icetip) iceFrags(cur.icetip, { x: d.pos.x, z: d.pos.z }, a0);
+            seen.add(d); shrapnel(cur, d); if (ROUND) ROUND.hit(m.position, pierced < pierceN, cur, d); if (INS && !(pierced < pierceN)) incCone(cur, d, dx, dz, ROUND); if (CO) coilHit(m.position, CO); if (cur.icetip) iceFrags(cur.icetip, { x: d.pos.x, z: d.pos.z }, a0);
             // Split: its first hit splits it toward that many other enemies around; the split ones split no more
             const N = !o.split && (D.split || 0) + (empowered(S)?.dmg.stats.mana_tempest_empowered_spells_split_to_X_additional_targets || 0);   // Mana Tempest
             if (N) {
@@ -4402,7 +4408,7 @@ export function initScene(el, api) {
         const TB = CO || (CB && CBOLT) || (ED && EDR); if (ED && Math.random() < dt * 20) fx.emit(1, { p: m.position, r: .1, v: .2, life: .5, size: .35, grow: 1.6, c: EDR.dark, smoke: true, a: .5, drag: 1 });   // its darkness round the bolt
         if (TB) { fx.trail(m.position, TB.trail, slow); fx.emit(1, { p: m.position, r: .05, v: .3, life: CO ? .62 : .45, size: .05, c: TB.ember, k: 2.4 }); }
         else if (XS) { fx.strip(xp, m.position, .07, XBOLT.trail, .6, { a: .7, k: 2, y: m.position.y }); xp = m.position.clone(); }
-        else if (FZ) { fx.strip(xp, m.position, .06, FZS.trail, .15, { a: .6, k: 1.6, y: m.position.y }); xp = m.position.clone(); if (Math.random() < .6) fx.emit(1, { p: m.position, r: .08, v: .05, life: rnd(1.2, 1.8), size: .035, c: FZS.spark, c2: 'white', k: 2.4, drag: 2 }); } else if (AP) fx.emit(3, { p: m.position, r: .02, v: .05, life: .22, size: .08, c: APR.trail, c2: APR.ring, k: 2.4 }); else if (FRB) frgFly(m); else if (INS) incFly(m, dx, dz); else if (GS) gsFly(m); else if (FD) { fdFly(m, xp); xp = m.position.clone(); } else if (FTB) fbtFly(m, dt, ftT += dt); else if (ES) { fx.emit(3, { p: m.position, r: .03, v: .1, life: .3, size: .14, c: XSHOT.trail, c2: XSHOT.head, k: 2.4, drag: 1 }); fx.emit(1, { p: m.position, r: .05, v: .3, life: rnd(1.5, 4), size: .035, c: XSHOT.ember, c2: 'white', k: 2.4, g: 1, drag: 1.5 }); } else if (BW) fx.emit(2, { p: m.position, r: .01, v: .05, life: .2, size: .06, c: BOW.trail, k: 1 }); else if (every) ballTrail(m, fi); else if (EW) eowFly(m, dt); else if (FTP) { if (dist(xp, m.position) > .4) { const b = V(m.position.x + rnd(-.25, .25), 0, m.position.z + rnd(-.25, .25)); fx.strip(xp, b, .18, FTH.hot, 8, { a: .6, k: 1.8, y: .03 }); xp = b; } if (Math.random() < dt * 25) fx.bolt(m.position.clone(), V(m.position.x + rnd(-.5, .5), rnd(.2, 1.4), m.position.z + rnd(-.5, .5)), FTH.trail, .1, .02, .25); } else if (EI) { fx.strip(xp, m.position, .05, EOW.core, .2, { a: .9, k: 2.4, y: m.position.y }); xp = m.position.clone(); if (Math.random() < dt * 20) fx.emit(1, { p: m.position, r: .03, v: .2, life: rnd(1.2, 1.8), size: .03, c: EOW.spark, c2: 'white', k: 2.2, drag: 1.5 }); } else if (FB || FS) fbFly(m, dt, FB, FBI); else fx.trail(m.position, cur.el, slow);
+        else if (FZ) { fx.strip(xp, m.position, .06, FZS.trail, .15, { a: .6, k: 1.6, y: m.position.y }); xp = m.position.clone(); if (Math.random() < .6) fx.emit(1, { p: m.position, r: .08, v: .05, life: rnd(1.2, 1.8), size: .035, c: FZS.spark, c2: 'white', k: 2.4, drag: 2 }); } else if (AP) fx.emit(3, { p: m.position, r: .02, v: .05, life: .22, size: .08, c: APR.trail, c2: APR.ring, k: 2.4 }); else if (FRB) frgFly(m); else if (INS) incFly(m, dx, dz, ROUND); else if (GS) gsFly(m); else if (FD) { fdFly(m, xp); xp = m.position.clone(); } else if (FTB) fbtFly(m, dt, ftT += dt); else if (ES) { fx.emit(3, { p: m.position, r: .03, v: .1, life: .3, size: .14, c: XSHOT.trail, c2: XSHOT.head, k: 2.4, drag: 1 }); fx.emit(1, { p: m.position, r: .05, v: .3, life: rnd(1.5, 4), size: .035, c: XSHOT.ember, c2: 'white', k: 2.4, g: 1, drag: 1.5 }); } else if (BW) fx.emit(2, { p: m.position, r: .01, v: .05, life: .2, size: .06, c: BOW.trail, k: 1 }); else if (every) ballTrail(m, fi); else if (EW) eowFly(m, dt); else if (FTP) { if (dist(xp, m.position) > .4) { const b = V(m.position.x + rnd(-.25, .25), 0, m.position.z + rnd(-.25, .25)); fx.strip(xp, b, .18, FTH.hot, 8, { a: .6, k: 1.8, y: .03 }); xp = b; } if (Math.random() < dt * 25) fx.bolt(m.position.clone(), V(m.position.x + rnd(-.5, .5), rnd(.2, 1.4), m.position.z + rnd(-.5, .5)), FTH.trail, .1, .02, .25); } else if (EI) { fx.strip(xp, m.position, .05, EOW.core, .2, { a: .9, k: 2.4, y: m.position.y }); xp = m.position.clone(); if (Math.random() < dt * 20) fx.emit(1, { p: m.position, r: .03, v: .2, life: rnd(1.2, 1.8), size: .03, c: EOW.spark, c2: 'white', k: 2.2, drag: 1.5 }); } else if (FB || FS) fbFly(m, dt, FB, FBI); else fx.trail(m.position, cur.el, slow);
         if (S.expr && Math.random() < dt * 40) { const p = m.position; fx.emit(1, { p, r: .1, v: .2, life: 2, size: .12, c: EXPR.ice, c2: 'white', k: 2, drag: 1 }); fx.emit(1, { p, r: .2, v: .3, up: .2, life: 3, size: .03, c: 'white', g: 1, drag: 1 }); fx.emit(1, { p: { x: p.x, y: .1, z: p.z }, r: .2, v: .5, up: .3, life: .7, size: .4, grow: 1.6, c: EXPR.kick, smoke: true, a: .3, drag: 1.5 }); }   // Elemental Expression's Icy Wave
         if (DA?.ember) fx.emit(DA.lick ? 3 : 1, { p: m.position, r: .06, v: .3, life: DA.lick ? .5 : 1.2, size: DA.lick ? .14 : .04, c: DA.ember, c2: 'white', k: 2.4, drag: 1 });
         if (slow) {
@@ -4817,6 +4823,55 @@ export function initScene(el, api) {
       });
     }
   }
+  // Hammer of the Gods (warrior_hammerfall): its marker (hammerFall_Marker.ao: a core and a ring border, the golden arcs
+  // closing in its video's) for its duration; the hammer (HammerOfTheGods.fmt, 2.15 tall) falls from the sky, its whoosh
+  // 0.45 s before it lands; hammerFall_Impact.pet: a glow for 0.55 s, 64-256 embers on the ground for 1-4.75 s, the
+  // shattered hammer's 114 pieces for 10 s, smoke on the ground for 3 s, its crater for 8 s; it crumbles 0.65 s after
+  // (hammerCrumble.pet, 32 sparks along three lines); impact_AoE.pet: a ring for 0.5 s, 3 waves of wind for 0.25-0.35 s,
+  // 256-512 sparks for 0.5-3 s, 100 puffs of smoke for 3.5-4 s, 32-64 rocks for 10 s and an orange blast for 1.5 s.
+  // note: the sizes, speeds, the arcs and the hammer's shape and colour (its video's) are the scene's
+  const HOG = { glow: 0xffddbf, ember: 0xffae66, blast: 0xff6f26, smoke: 0x525252, metal: 0x5a4330, gold: 0xffc46b, crater: 0x1e1712 };
+  const HOG_FALL = .45;
+  function hogHammer() {
+    const g = new THREE.Group(), mat = new THREE.MeshStandardMaterial({ color: HOG.metal, emissive: HOG.gold, emissiveIntensity: .06, metalness: .7, roughness: .4, flatShading: true });
+    const head = new THREE.Mesh(new THREE.BoxGeometry(1.3, .7, .7), mat), shaft = new THREE.Mesh(new THREE.CylinderGeometry(.13, .16, 1.45, 8), mat), band = new THREE.Mesh(new THREE.BoxGeometry(1.4, .12, .8), new THREE.MeshStandardMaterial({ color: HOG.gold, emissive: HOG.gold, emissiveIntensity: .3, metalness: .8, roughness: .3 }));
+    head.position.y = .35; shaft.position.y = .7 + .72; band.position.y = .35; head.castShadow = shaft.castShadow = true; g.add(head, shaft, band); return g;
+  }
+  function hogMarker(c, R, dur) {   // only its arcs of fire round the area's edge, turning and brightening (its video: no disc)
+    const arcs = new THREE.Group(), m = fx.glowMat(HOG.ember, 3, 0); arcs.position.set(c.x, .08, c.z);
+    for (let i = 0; i < 4; i++) { const a = new THREE.Mesh(new THREE.TorusGeometry(1, .02, 4, 24, 1), m); a.rotation.set(Math.PI / 2, 0, i * TAU / 4); arcs.add(a); }
+    thing(arcs, dur, { tick(dt, e) { const k = e.s / dur, r = R * (1.15 - k * .15); arcs.scale.set(r, 1, r); arcs.rotation.y += dt * .6; m.opacity = (.35 + .65 * k) * (.85 + .15 * Math.random());
+      if (Math.random() < dt * 30) { const a = Math.floor(rnd(4)) * TAU / 4 + rnd(1) - arcs.rotation.y, q = { x: c.x + Math.cos(a) * r, y: .1, z: c.z + Math.sin(a) * r }; fx.emit(1, { p: q, r: .05, v: .2, up: .5, life: rnd(.3, .6), size: .12, c: HOG.glow, c2: HOG.blast, k: 2.4, drag: 1 }); } } });
+  }
+  function hogImpact(c, R) {
+    const q = { x: c.x, y: .4, z: c.z };
+    fx.flash(q, HOG.glow, 25 + R * 15, .55, 6 + R * 2); fx.glow(q, R * .6, HOG.blast, .5, 2.2); fx.ring(c, .2, R, HOG.glow, .5, { a: .8 });
+    for (let i = 0; i < 3; i++) later(i * .05, () => fx.ring(c, .3, R * 1.3, HOG.smoke, rnd(.25, .35), { a: .4, y: .2 }));
+    fx.emit(Math.floor(rnd(64, 257)), { p: { x: c.x, y: .1, z: c.z }, r: R * .6, v: R * .6, up: .3, life: rnd(1, 4.75), size: .04, c: HOG.ember, c2: HOG.blast, k: 2.4, drag: 2 });
+    fx.emit(Math.floor(rnd(256, 513)), { p: q, r: .3, v: R * 2.5, up: 2, life: rnd(.5, 3), size: .03, c: HOG.glow, c2: HOG.ember, k: 2.4, g: 3, drag: 1.5 });
+    fx.emit(100, { p: { x: c.x, y: .3, z: c.z }, r: R * .5, v: R * 1.2, up: .3, life: rnd(3.5, 4), size: .9, grow: 1.8, c: HOG.smoke, smoke: true, a: .4, drag: 1.8 });
+    fx.emit(Math.floor(rnd(32, 65)), { p: q, r: .4, v: R * 1.5, up: 3, life: 10, size: .12, c: HOG.crater, k: 1, g: 9, drag: .5 });
+    fx.disc(c, R * 1.1, HOG.crater, 3, { dark: true, a: .6, tex: 'patch', hold: .5 }); fx.disc(c, R * .9, HOG.crater, 8, { dark: true, a: .85, tex: 'patch', hold: .8 });
+    shake = Math.max(shake, .6);
+  }
+  function hogShatter(c, R, hammer) {
+    hammer.visible = false; const g = new THREE.Group(), mat = new THREE.MeshStandardMaterial({ color: HOG.metal, metalness: .5, roughness: .6, flatShading: true }); g.position.set(c.x, 0, c.z);
+    for (let i = 0; i < 114; i++) {   // its 114 pieces, flung out to lie spiking from the crater
+      const a = rnd(TAU), r = R * Math.sqrt(rnd(.02, 1)), l = rnd(.25, .9) * (1.2 - r / R * .6), b = new THREE.Mesh(ICE, mat);
+      b.scale.set(rnd(.15, .4), l, rnd(.15, .4)); b.position.set(Math.sin(a) * r, l * .4, Math.cos(a) * r); b.rotation.set(Math.cos(a) * rnd(.9, 1.4), rnd(TAU), -Math.sin(a) * rnd(.9, 1.4)); b.castShadow = true; g.add(b);
+    }
+    thing(g, 10, { tick(dt, e) { if (e.s > 9) g.position.y = -(e.s - 9) * .5; } });
+    for (let i = 0; i < 3; i++) { const a = i * TAU / 3; fx.emit(11, { p: { x: c.x + Math.sin(a) * 1.05, y: .4, z: c.z + Math.cos(a) * 1.05 }, r: .5, v: 1.5, up: 1.5, life: rnd(.25, 2), size: .04, c: HOG.glow, c2: HOG.ember, k: 2.4, g: 2, drag: 1 }); }
+  }
+  function hog(c, R, S, delay) {
+    hogMarker(c, R, delay);
+    later(Math.max(0, delay - HOG_FALL), () => {
+      const h = hogHammer(); h.position.set(c.x, 12, c.z); h.rotation.y = rnd(TAU);
+      thing(h, HOG_FALL + .65, { tick(dt, e) { const k = Math.min(1, e.s / HOG_FALL); h.position.y = 12 * (1 - k * k); if (k < 1 && Math.random() < .6) fx.emit(1, { p: h.position, r: .3, h: 1.5, v: .2, life: .4, size: .05, c: HOG.glow, k: 2.4 }); },
+        end() { hogShatter(c, R, h); } });
+      later(HOG_FALL, () => { hogImpact(c, R); area(c, R, S); });
+    });
+  }
   function gpSpike(p) {
     const m = new THREE.Group(), mat = new THREE.MeshStandardMaterial({ color: GPIL.ice, emissive: GPIL.glow, emissiveIntensity: .12, roughness: .1, transparent: true, opacity: .72, flatShading: true });
     const shard = (x, z, w, h, lean, a) => { const q = new THREE.Mesh(ICE, mat); q.scale.set(w, h / 1.5, w); q.position.set(x, h / 2 * Math.cos(lean), z); q.rotation.set(Math.cos(a) * lean, rnd(TAU), -Math.sin(a) * lean); q.castShadow = true; m.add(q); };
@@ -5213,7 +5268,7 @@ export function initScene(el, api) {
         shoot(S, f, (S.at.x - f.x) / l, (S.at.z - f.z) / l); } return; }
       // Glacial Bolt: its bolt flies to where you aim (its projectile's UseTargetLocation), stopped by an enemy in its way, and
       // at the end of its flight its wall part's two walls of Ice Crystals rise in a V opening away from you (its video)
-      const R0 = S.name === 'Incendiary Shot' ? 8 /* its screenshots' range */ : S.G.speed ? S.G.range : SIM.projRange, GW = partOf(S, 'GlacialBoltWallPlayer'), GO = GW ? { range: Math.max(1, Math.min(dist(S.from, S.at), R0)),
+      const R0 = S.name === 'Incendiary Shot' || S.name === 'Permafrost Bolts' ? 8 /* its screenshots' range */ : S.G.speed ? S.G.range : SIM.projRange, GW = partOf(S, 'GlacialBoltWallPlayer'), GO = GW ? { range: Math.max(1, Math.min(dist(S.from, S.at), R0)),
         land: p => K.wall({ ...GW, at: p, dx: Math.sin(a0), dz: Math.cos(a0), vee: true, P: { ...GW.P, crystal: true, dur: durOf(GW) } }) }
         : S.name === 'Glacial Lance' ? { wake: { every: S.A, at: p => glForm(S, p, GX, seen) } } : {}, GX = S.spent && !S.rk && partOf(S, 'GlacialLanceWallsPlayer'), seen = new Set();   // only the first projectile's fragments explode
       for (let i = 0; i < n; i++) {
@@ -6115,6 +6170,7 @@ export function initScene(el, api) {
       const P = S.P, R = S.A, fall = S.dmg?.stats?.comet_fall_time_ms, delay = fall ? fall / 1000 : P.delay ?? (P.dur && P.dur <= 4 ? P.dur : SIM.meteor);
       const d = P.attack ? near(S.at, SIM.snap) : null, c = d ? { x: d.pos.x, z: d.pos.z } : S.at;
       if (CM) return comet(c, R, S, delay, !!X);
+      if (S.name === 'Hammer of the Gods') return hog(c, R, S, delay);
       fx.telegraph(c, R, S.el, delay);
       // Skyfall: where it lands, its Temporary Minions (more with a Verisium Infusion consumed: its infused part's),
       // up to its limit, for its duration
