@@ -537,6 +537,7 @@ for g in sorted(gems, key=lambda g: g['source'] == 'gem_cutting'):   # skills go
     q = {**next(iter(qs), {}), **next(({'AltStats': x['AltStats'], 'AltStatValuesPermille': x['AltStatValuesPermille']} for x in qs if x.get('AltStats')), {})}
     acts = [active_skills[x['ActiveSkill']] for x in effects if x['ActiveSkill'] is not None]
     prev = skills.get(g['name'])   # one name for several gems (Axe Slash: one hand axes, two axes, two hand axes)
+    sup = [ge_tab[x] for x in fx['AdditionalGrantedEffects'] if ge_tab[x]['Id'].startswith('Support')]   # a meta gem's own support part
     skills[g['name']] = {
         **{k: {sid(a): v for a, v in zip(q[s], q[s + 'ValuesPermille'] if k == 'quality' else q['AltStatValuesPermille'])}
            for k, s in (('quality', 'Stats'), ('alt_quality', 'AltStats')) if q.get(s)},
@@ -556,12 +557,10 @@ for g in sorted(gems, key=lambda g: g['source'] == 'gem_cutting'):   # skills go
         # the skill a support sets off (Fiery Death's explosion: TriggeredFieryDeathPlayer), its own constant stats
         **({'triggers': t} if g['kind'] == 'support' and (t := {ge_tab[x]['Id']: {sid(a): v for a, v in zip(ss_tab[ge_tab[x]['StatSet']]['ConstantStats'], ss_tab[ge_tab[x]['StatSet']]['ConstantStatsValues'])}
                                                                   for x in fx['AdditionalGrantedEffects'] if ge_tab[x]['Id'].startswith('Triggered')}) else {}),
-        'meta_support': {sid(a): v for x in fx['AdditionalGrantedEffects'] if ge_tab[x]['Id'].startswith('Support')
-                         for a, v in zip(ss_tab[ge_tab[x]['StatSet']]['ConstantStats'], ss_tab[ge_tab[x]['StatSet']]['ConstantStatsValues'])} or None,
+        'meta_support': {sid(a): v for x in sup for a, v in zip(ss_tab[x['StatSet']]['ConstantStats'], ss_tab[x['StatSet']]['ConstantStatsValues'])} or None,
         # ...and its stats per gem level (Hand of Chayula's increased effect of the Marks in it, duration of the Curses in it)
         **({'meta_support_levels': ml} if (ml := {r['GemLevel']: {sid(a): v for a, v in zip(r['AdditionalStats'], r['AdditionalStatsValues'])}
-                                                  for x in fx['AdditionalGrantedEffects'] if ge_tab[x]['Id'].startswith('Support')
-                                                  for r in ss_lvl.get(ge_tab[x]['StatSet'], []) if r['AdditionalStats']}) else {}),
+                                                  for x in sup for r in ss_lvl.get(x['StatSet'], []) if r['AdditionalStats']}) else {}),
         # the skill a meta gem itself uses for the skills in it (Mirage Archer's Mirage: its duration, its cooldown)
         **({'meta_skill': m} if (m := {ge_tab[x]['Id']: dict(zip(('constant', 'levels'), stat_levels([ge_tab[x]], [ge_tab[x]['StatSet']])))
                                       for x in fx['AdditionalGrantedEffects'] if ge_tab[x]['Id'].endswith('SpawnPlayer')}) else {}),

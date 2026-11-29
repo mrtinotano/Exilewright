@@ -1388,9 +1388,10 @@ export function initScene(el, api) {
     const q = chest(d);
     fx.streak(V(q.x - dx * .6, q.y, q.z - dz * .6), V(q.x + dx * 1.4, q.y, q.z + dz * 1.4), HOC.pierce, .1, .1, 2); fx.glow(q, .9, HOC.flash, .265, 2.4); fx.glow(q, 1.2, HOC.dark, .3, 1.6);
     fx.ring(d.pos, .2, 1.3, HOC.ring, .3, { a: .8, y: .6 }); fx.emit(32, { p: q, r: .1, v: 4, life: rnd(.15, .25), size: .06, c: HOC.pierce, c2: HOC.flash, k: 2.6, drag: 2 });
+    if (d.dead) return;
     const all = api.build().gems.map((g, i) => g.meta === 'Hand of Chayula' && base(i)).filter(Boolean), M = all.find(x => x.kind === 'mark');
-    if (M && !d.dead) markOn(d, M);
-    for (const C of all) if (C.kind === 'curse' && !d.dead) hexOn(d, C);
+    if (M) markOn(d, M);
+    for (const C of all) if (C.kind === 'curse') hexOn(d, C);
   }
   function markOn(d, S) {
     // Living Bomb, Untether: up to their most seeds at a time, the oldest gives way (and the Marks that have a limit of marked targets)
