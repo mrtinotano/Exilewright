@@ -2070,7 +2070,7 @@ export function initScene(el, api) {
     // heralds: an enemy that dies with the ailment of their element explodes
     for (const k in tog) {
       const T = tog[k], a = T.kind === 'herald' && !['Herald of Ash', 'Herald of Plague'].includes(k) && (k !== 'Herald of Thunder' || S?.P?.attack) && AILMENT[T.P.el];   // Herald of Ash: ash(); Herald of Thunder: attack kills
-      if (a && st[a] > 0) { const bl = d.blood; later(.1, () => herald(T, p, bl)); }   // its Blood Loss, before the corpse is cleaned
+      if (a && (k === 'Herald of Blood' ? d.blood > 0 : st[a] > 0)) { const bl = d.blood; later(.1, () => herald(T, p, bl, d)); }   // its Blood Loss, before the corpse is cleaned (Herald of Blood: an enemy with Blood Loss, its text)
     }
     // Herald of Plague: a poisoned enemy killed spreads its poison to the enemies within its radius, its chance to Hinder them
     const hs = st.poison > 0 && onS('Herald of Plague')?.dmg.stats;
@@ -2112,14 +2112,35 @@ export function initScene(el, api) {
     } else if (S && !S.src && !dot && sheet().killDestroys) { pop(p, .8, 'blood'); f.group.visible = false; d.corpse = 0; d.back = SIM.respawn;   // hand wraps: "Enemies killed by your Hits are destroyed": no corpse either
     } else { d.corpse = SIM.corpseTime; d.fall = 0; }
   }
-  function herald(T, p, blood = 0) {
+  // Herald of Blood's look (reservation_herald_of_blood): while on, your weapon coated in blood (0.05-0.15 red) drips
+  // drops for 3-7 s with dark motes (weapon_pt.pet); its explosion (blood_explosion.ao: hob_Explosion_01.pet) a shockwave
+  // ring for 1 s, a red blast (its emissive 32 / 11.6 / 9.6) for 0.55 s and a push for 0.25 s, 3-5 spheres of blood for
+  // 0.3-0.5 s, 16-24 gushes (0.229 red) for 0.75-1.5 s, 64 puffs of grey smoke (0.122) round it for 2.5-3 s and 22-32
+  // splats (0.116 red) left for 3.75-4 s. note: their sizes and speeds the scene's
+  const HOB = { blast: 0xff5c4c, ring: 0x7f7f7f, gush: 0x3a0000, splat: 0x1e0000, smoke: 0x1f1f1f, drop: 0x8c0000, mote: 0x260000 };
+  function hobBurst(c, R) {
+    const at = { x: c.x, y: .6, z: c.z };
+    fx.ring(c, .2, R, HOB.ring, 1, { a: .6 }); fx.flash(at, HOB.blast, 14 + R * 8, .25, 6); fx.glow(at, R * 1.3, HOB.blast, .55, 3);
+    for (let k = Math.floor(rnd(3, 6)); k > 0; k--) fx.ball({ x: c.x + rnd(-.3, .3) * R, y: rnd(.4, 1), z: c.z + rnd(-.3, .3) * R }, R * rnd(.35, .55), HOB.drop, rnd(.3, .5), 1.6);   // its spheres of blood
+    fx.emit(Math.floor(rnd(16, 25)), { p: at, r: R * .2, v: R * 2.5, up: 3.5, life: rnd(.75, 1.5), size: .3, grow: 1.5, c: HOB.gush, smoke: true, a: .95, g: 10, drag: .4 });   // its gushes
+    fx.emit(60, { p: at, r: R * .2, v: R * 3, up: 4, life: rnd(.75, 1.5), size: .08, c: HOB.drop, c2: HOB.gush, k: 1.4, g: 12, drag: .3 });   // note: their drops, the scene's
+    fx.emit(64, { p: { x: c.x, y: .3, z: c.z }, r: R * .8, v: R * .6, up: .3, life: rnd(2.5, 3), size: .5, grow: 2, c: HOB.smoke, smoke: true, a: .4, drag: 1.5 });
+    fx.disc(c, R * 1.1, HOB.splat, 3.9, { dark: true, a: .9, tex: 'patch', hold: .7, y: .03 });
+  }
+  function herald(T, p, blood = 0, d = null) {
     const i = byName(T.name), b = i >= 0 && mk(i); if (!b) return;
     const S = { ...b, src: 'herald', ail: ailOf(T.P.els) };
     say(t('{0} explodes on the kill', T.label), T.el);
-    // Herald of Blood, Herald of the Royal Queen: its % of the Blood Loss the enemy took, as physical that nothing scales,
-    // over its area, with its chance to Aggravate the bleeding it inflicts (hit)
+    // Herald of Blood, Herald of the Royal Queen: its own attack's hit, and its % of the Blood Loss the enemy took as
+    // physical that nothing scales, over its area, with its chance to Aggravate the bleeding (hit); it destroys a Normal
+    // or Magic enemy's corpse (its text)
     const BL = b.dmg?.stats?.['skill_herald_bleeding_enemies_explode_for_%_blood_loss_as_unscalable_physical_damage'];
-    if (BL) { pop(p, b.A, 'blood'); return lifeBlast(p, b.A, { ...S, aggX: b.dmg.stats['skill_herald_of_blood_explosion_aggravate_bleeding_chance_%'] }, 'physical', blood * BL / 100); }
+    if (BL) {
+      const X = { ...S, ail: [], aggX: b.dmg.stats['skill_herald_of_blood_explosion_aggravate_bleeding_chance_%'] };   // it cannot cause Bleeding (its flag): it only Aggravates
+      hobBurst(p, b.A); if (d && POWER[d.stat.rarity] < POWER.rare && d.corpse > 0) eat(d);
+      if (Object.keys(b.dmg.hits || {}).length) area(p, b.A, X);
+      return lifeBlast(p, b.A, X, 'physical', blood * BL / 100);
+    }
     if (T.P.el === 'lightning') {   // bolts on the enemies around instead of one blast
       nearest(p, b.dmg?.stats?.herald_of_thunder_storm_max_hits ?? 3, e => dist(e.pos, p) <= 7).forEach((e, k) => later(k * .08, () => {
         fx.bolt(V(e.pos.x + rnd(-1.5, 1.5), 13, e.pos.z + rnd(-1.5, 1.5)), V(e.pos.x, 0, e.pos.z), 'lightning', .22, .07, .5); pop(e.pos, 1.1, 'lightning'); area(e.pos, 1.1, S);
@@ -5678,7 +5699,7 @@ export function initScene(el, api) {
       }
       else if (S.kind === 'minion' && !S.dmg?.stats?.skill_raging_spirits_max_per_action && !S.dmg?.stats?.max_azmerian_swarms && !S.dmg?.stats?.maximum_corpse_beetles_allowed && !S.dmg?.stats?.base_number_of_verisium_runes_allowed) for (let i = 0; i < (k === 'Rhoa Mount' || k === 'Spectre: {0}' || S.dmg.cmd ? 1 : S.dmg.stats?.skill_wolf_pack_size || S.dmg.stats?.skill_hyena_cackle_size || S.dmg.stats?.skill_desired_amount_override || 2); i++) T.objs.push(minion(S, { x: pp.x + rnd(-1.5, 1.5), z: pp.z + rnd(-1.5, 1.5) }, Infinity, k === 'Azmerian Wolf' ? { look: wolfLook() } : k === 'Wolf Pack' ? { look: wolfLook(WOLFC, 1.2, wolfIn) } : k === 'Cackling Companions' ? { look: hyenaLook(S) } : {}));
       // (Alchemist's Boon, Align Fate: nothing on you while they are on, as the game's: only what they do, fx.boon, visage)
-      else if (k === 'Herald of Ash');   // its look: its weapon's embers (hoaBurst)
+      else if (k === 'Herald of Ash' || k === 'Herald of Blood');   // their look: their weapon's embers, its blood (hoaBurst, hobBurst)
       else if (S.kind === 'herald') T.decal = fx.decal(pp, .9, 'rune', S.el, { a: .7, spin: 1.5 });
       // Heart of Ice: a frosted ring round your Presence (aura_chilling.pet's one ring, its colour 1.3 / 1.58 / 2)
       else if (k === 'Heart of Ice') T.decal = fx.decal(pp, sheet().overgrow.r, 'ring', 0xa6c9ff, { a: .6, rot: 0 });
@@ -10405,7 +10426,8 @@ export function initScene(el, api) {
       // spells' 50% less Energy is not played: with no Energy gained there is none to spend
       if (T.cap && sheet().ritual && time - T.last >= 2) { const js = trigsOf(T); T.last = time;
         if (js.length) metaFire(T, js); }
-      if (k === 'Herald of Ash') { if (Math.random() < dt * 20) fx.emit(1, { p: hand(), r: .15, v: .15, up: .4, life: rnd(1.8, 2.5), size: .035, c: HOA.ember, k: 2.4, drag: 1 }); }
+      if (k === 'Herald of Blood') { if (Math.random() < dt * 4) fx.emit(1, { p: hand(), r: .1, v: .1, life: rnd(3, 7) / 4, size: .05, c: HOB.drop, g: 6, drag: .5 }); if (Math.random() < dt * 20) fx.emit(1, { p: hand(), r: .15, v: .2, up: .3, life: rnd(.5, 1.3), size: .04, c: HOB.mote, smoke: true, a: .8, drag: 1 }); }   // note: its drops' life shortened, they fall
+      else if (k === 'Herald of Ash') { if (Math.random() < dt * 20) fx.emit(1, { p: hand(), r: .15, v: .15, up: .4, life: rnd(1.8, 2.5), size: .035, c: HOA.ember, k: 2.4, drag: 1 }); }
       else if (T.kind === 'herald' && Math.random() < dt * 14) { const a = time * 3 + rnd(TAU); fx.emit(1, { p: { x: pp.x + Math.cos(a) * .8, y: rnd(.2, 1.8), z: pp.z + Math.sin(a) * .8 }, v: .1, up: .8, life: .6, size: .16, c: T.el }); }
       if (T.kind === 'field') for (const d of dummies) if (!d.dead && dist(d.pos, pp) <= T.R + SIM.body) d.flash = Math.max(d.flash, .06);
     }
