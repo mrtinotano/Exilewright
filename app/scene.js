@@ -2643,6 +2643,16 @@ export function initScene(el, api) {
   // ---------- Remnants (keywords.json Remnant): your persistent skills drop them where their condition is met, for their
   // duration; walking over one collects it. Its effect +%, chance for one more, delay and pickup range are the gem's stats
   // with its supports' (Remnant Potency, Harmonic / Magnetic Remnants); Selfless Remnants gives it to your allies instead
+  // Grim Feast's look (reservation_grimfeast): its Remnant is the minion's soul over its corpse (proxyCorpse.ao,
+  // exposedSoul_01.pet: a green ribbon, exposedSoul_R2 1.35 / 9 / 3.951, for 0.375-0.625 s, anew every 1 s); while the
+  // life you hold is at its most, dark souls about you (soulArmor_Souls01.pet: 6-8 ribbons a second for 3-4 s, soulWard
+  // Vibrance 0.9 / 1.04 / 1.5). note: the ribbons as the scene's rising specks, their sizes and speeds the scene's
+  const GRIM = { soul: 0x26ff70, ward: 0x99b1ff };
+  function grimFull(dt) {
+    const G = onS('Grim Feast'); if (!G || me.grim < rstats(G).grim_remnant_max_health_stored || Math.random() > dt * 7) return;
+    const a = rnd(TAU);
+    fx.emit(1, { p: { x: pp.x + Math.cos(a) * .45, y: rnd(.3, 1.4), z: pp.z + Math.sin(a) * .45 }, dir: V(-Math.sin(a) * .5, .3, Math.cos(a) * .5), life: rnd(3, 4), size: .12, grow: 1.5, c: GRIM.ward, k: 1.6, a: .6, drag: .3 });
+  }
   const REMNANT = {
     'Lingering Illusion': { c: 'arcane', get: (s, k, S) => gainCharge('power', S.label) },   // its copy's Remnant
     'Life Remnants': { c: 'blood', kill: s => s['life_remnants_chance_to_spawn_orb_on_killing_enemy_%'], every: s => s.life_remnants_spawn_remnant_on_hit_vs_enemy_every_X_ms,
@@ -2671,7 +2681,7 @@ export function initScene(el, api) {
     // collected, its faster life regeneration for its duration
     // Grim Feast: a Reviving minion slain in your Presence (its chance) leaves a Grim Remnant storing its % of the minion's
     // maximum life; collected, it adds to the life you hold, up to its most (see grim)
-    'Grim Feast': { c: 'chaos', get: (s, k, S) => { me.grim = Math.min(s.grim_remnant_max_health_stored, me.grim + S.store * k); } },
+    'Grim Feast': { c: 'chaos', soul: GRIM.soul, get: (s, k, S) => { me.grim = Math.min(s.grim_remnant_max_health_stored, me.grim + S.store * k); } },
     Rip: { c: 'blood', get: (s, k, S) => { const su = S.dmg.sum; me.rip = { rate: su['rip_support_life_regeneration_rate_+%'] * k, until: time + su.rip_support_buff_base_duration / 1000 }; } },
   };
   const leechIn = (r, n) => { const q = me.leech[r]; q.left += n; q.rate = q.left; };   // over one second, as Leech
@@ -2693,9 +2703,9 @@ export function initScene(el, api) {
     const s = rstats(S), R = REMNANT[S.name], n = 1 + (Math.random() * 100 < (s['chance_%_to_create_additional_remnant'] || 0) ? 1 : 0);
     const reach = SIM.pickup * (1 + (s['remnant_pickup_range_+%'] || 0) / 100);
     const drop = (V, c, again) => { const m = new THREE.Mesh(ORB, new THREE.MeshBasicMaterial({ color: fx.color(V.c, 2.2), fog: false }));
-      m.position.set(c.x, .5, c.z);
+      m.position.set(c.x, .5, c.z); if (V.soul) { m.scale.setScalar(.45); m.material.color = fx.color(V.soul, 2.2); }
       thing(m, (s.base_remnant_duration_ms || SIM.lifetime * 1000) / 1000, { name: S.name, c,
-        tick(dt, e) { m.position.y = .5 + Math.sin(e.s * 4) * .08; if (dist(pp, c) <= reach) { e.dead = true; collect(S, V, c); if (!again && s.remnants_you_create_reappear_X_ms_after_being_collected) later(s.remnants_you_create_reappear_X_ms_after_being_collected / 1000, () => drop(V, c, true)); } } });   // Stormweaver's reappearing once
+        tick(dt, e) { m.position.y = .5 + Math.sin(e.s * 4) * .08; if (V.soul && Math.random() < dt * 8) fx.emit(1, { p: { x: c.x + rnd(-.1, .1), y: .5, z: c.z + rnd(-.1, .1) }, r: .05, v: .1, up: 1.6, life: rnd(.375, .625), size: .16, grow: 1.4, c: V.soul, k: 2.4, drag: 1 }); if (dist(pp, c) <= reach) { e.dead = true; collect(S, V, c); if (!again && s.remnants_you_create_reappear_X_ms_after_being_collected) later(s.remnants_you_create_reappear_X_ms_after_being_collected / 1000, () => drop(V, c, true)); } } });   // Stormweaver's reappearing once
     };
     const only = ['red', 'blue', 'purple'].findIndex(c => s[`can_only_spawn_${c}_flame_of_chayula_remnants`]);   // Acolyte of Chayula's Choice of Life / Mana / Power: every Flame is that one
     for (let j = 0; j < n; j++) drop(R.kinds ? R.kinds[only >= 0 && S.name === 'Into the Breach' ? only : Math.floor(rnd(R.kinds.length))] : R, j ? around(p, SIM.pickup) : { x: p.x, z: p.z });
@@ -2740,10 +2750,10 @@ export function initScene(el, api) {
   function collect(S, R, c) {
     transmute(c, R.c);
     const s = rstats(S), k = 1 + (s['remnant_effect_+%'] || 0) / 100;
-    fx.ring(c, .15, .8, R.c, .3); fx.emit(10, { p: { x: c.x, y: .5, z: c.z }, r: .2, v: 1.2, up: 1.5, life: .5, size: .14, c: R.c, c2: 'white' });
+    const RC = R.soul || R.c; fx.ring(c, .15, .8, RC, .3); fx.emit(10, { p: { x: c.x, y: .5, z: c.z }, r: .2, v: 1.2, up: 1.5, life: .5, size: .14, c: RC, c2: 'white' });
     if (s.remnants_affect_allies_in_presence_instead) return say(t('{0}: the Remnant affects your allies', S.label), R.c);   // the scene's minions have no life of their own
     const RP = sheet().remnantPick; me.life = Math.min(me.maxL, me.life + me.maxL * RP.life / 100); me.mana = Math.min(me.maxM, me.mana + me.maxM * RP.mana / 100);   // the tree's life and mana on collecting one
-    later((s.remnant_delay_X_ms || 0) / 1000, () => { R.get(s, k, S); if (Math.random() * 100 < (sheet().remnantTwice || 0)) R.get(s, k, S); hudT = 0; fx.glow({ x: pp.x, y: 1.2, z: pp.z }, .9, R.c, .35); });
+    later((s.remnant_delay_X_ms || 0) / 1000, () => { R.get(s, k, S); if (Math.random() * 100 < (sheet().remnantTwice || 0)) R.get(s, k, S); hudT = 0; fx.glow({ x: pp.x, y: 1.2, z: pp.z }, .9, RC, .35); });   // on you (Grim Feast: collect_flash)
   }
   // a hit of yours (each skill no more than once in its time; Mana Remnants on a critical hit on an enemy with an elemental
   // ailment, Sanguine Revelry on a bleeding one), a kill (its chance, under the same condition), a heavy stun (Kalguur's
@@ -9866,7 +9876,7 @@ export function initScene(el, api) {
     const VS = sheet().vivid; if (VS) { me.vmov = (me.vmov || 0) + Math.hypot(pp.x - (me.vp?.x ?? pp.x), pp.z - (me.vp?.z ?? pp.z)); me.vp = { x: pp.x, z: pp.z };   // a Vivid Wisp per its metres moved
       if (me.vmov >= VS.per) { me.wisps = Math.min(VS.max, (me.wisps || 0) + Math.floor(me.vmov / VS.per)); me.vmov %= VS.per; } }
     if (me.fallen.length && time >= me.reviveAt) { me.reviveAt = Infinity; reviveFallen(Infinity); }
-    beetles(); clerics();
+    beetles(); clerics(); grimFull(dt);
     const RU = sheet().rareGlory; if (RU) { me.rg = (me.rg || 0) + dt * dummies.filter(d => !d.dead && ['rare', 'unique'].includes(d.stat.rarity) && dist(d.pos, pp) <= sheet().overgrow.r).length / RU; if (me.rg >= 1) { for (const S of gloryOf()) gloryAdd(S, Math.floor(me.rg)); me.rg %= 1; } }   // Glory per rare or unique monster in your Presence
     const DX = 1 + (sheet().debuffTime || 0) / 100;   // debuffs on you expire faster (the tree's Debuff Expiry Rate)
     for (const a in me.st) if (me.st[a] > 0) me.st[a] -= dt * DX;
