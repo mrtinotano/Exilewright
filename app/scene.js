@@ -4739,30 +4739,78 @@ export function initScene(el, api) {
     fx.emit(Math.round(48 * k), { p: { x: c.x, y: .2, z: c.z }, r: .3, v: R * 1.1, flat: true, life: 2, size: .6, grow: 1.8, c: FLC.puff, smoke: true, a: .3, drag: 1.4 });
     shake = Math.max(shake, small ? .12 : .2);
   }
+  // Grim Pillars' look (runicsupports/grimpillars): each pillar a spire of ice 4 m tall (pillars_icespike.ao: its spire to
+  // 401 cm, frostSpike, Intrinsic Color 0.08 / 0.134 / 0.194), a cluster of shards pale above and glowing blue at its
+  // foot on a mound of earth (the game's screenshots), rising by its contact (0.254 s) out of a hole in the frozen
+  // ground (6 s) with a glow at its foot (1 s); as it rises (pillars_emerge.pet) 3-5 puffs of smoke for 2-4 s (0.241 /
+  // 0.252 / 0.279), 32-64 flakes of snow for 3.75-6.25 s, 2-16 rocks for 6-10 s, a wave going up for 1 s (0.537 / 0.576 /
+  // 0.705), a ring of Kalguuran runes for 3 s (KR_017) and 30-40 embers for 1-1.5 s, over its marker of frozen ground
+  // (pillars_spawn.pet: 8 bits for 3 s); its hit a ring for 0.7 s and 32 puffs of smoke for 1.3 s (pillars_wave.pet,
+  // 0.49 / 0.506 / 0.55); broken, it explodes (pillars_explosion.pet): a flash for 0.41-0.49 s (0.305 / 0.576 / 1), a
+  // pulse for 0.3 s (0.341 / 0.422 / 1), a deep blue sphere for 0.5 s (0.009 / 0.023 / 0.589), 200-400 flakes of snow,
+  // 4-16 chunks of ice for 2-2.85 s (0.58 / 0.98 / 2.03), 32 puffs of smoke for 1.25 s, 20 embers for 0.6-2.6 s and 13
+  // patches of frozen ground for 7-9 s. note: the sizes and speeds are the scene's; the runes' and embers' colour (their
+  // textures') the glow's
+  const GPIL = { ice: 0xe8f4ff, glow: 0x4e93ff, flash: 0x75aaff, pulse: 0x576bff, deep: 0x040aff, chunk: 0x497bff, snow: 0xdfecff, snow2: 0x99c1ff, smoke: 0x3d4047, wave: 0x7d8189, up: 0x8993b4, rock: 0xb8e2ff, ground: 0xe6f5ff, mound: 0x2a2018 };   // note: the mound's colour the scene's (earth)
+  const GP_CONTACT = .254, GP_H = 4;
+  // note: the shards' number, sizes and lean are the scene's, from the screenshots
+  function gpSpike(p, dur) {
+    const m = new THREE.Group(), mat = new THREE.MeshStandardMaterial({ color: GPIL.ice, emissive: GPIL.glow, emissiveIntensity: .12, roughness: .1, transparent: true, opacity: .72, flatShading: true });
+    const shard = (x, z, w, h, lean, a) => { const q = new THREE.Mesh(ICE, mat); q.scale.set(w, h / 1.5, w); q.position.set(x, h / 2 * Math.cos(lean), z); q.rotation.set(Math.cos(a) * lean, rnd(TAU), -Math.sin(a) * lean); q.castShadow = true; m.add(q); };
+    shard(0, 0, .8, GP_H, rnd(.06), rnd(TAU));   // its spire
+    for (let k = 0, n = 5 + Math.floor(rnd(4)); k < n; k++) { const a = k / n * TAU + rnd(.5), r = rnd(.15, .35); shard(Math.sin(a) * r, Math.cos(a) * r, rnd(.3, .55), GP_H * rnd(.2, .55), rnd(.1, .35), a); }
+    m.position.set(p.x, 0, p.z);
+    const hole = fx.decal(p, .7, 'soft', GPIL.ground, { a: .15, k: 1 }); later(6, () => hole.remove()); fx.glow({ x: p.x, y: .3, z: p.z }, .8, GPIL.glow, 1, 2);
+    const mound = fx.decal(p, .85, 'patch', GPIL.mound, { a: .9, dark: true }), foot = fx.decal(p, .6, 'soft', GPIL.glow, { a: .55, k: 2 }); m.userData.off = () => { mound.remove(); foot.remove(); };
+    for (let i = 0; i < 8; i++) fx.disc(around(p, .6), rnd(.15, .3), GPIL.ground, 3, { a: .2, tex: 'patch', hold: .6, y: .03 });
+    const rune = fx.decal(p, .9, marchRune('017'), GPIL.glow, { a: .8, k: 2 }); later(3, () => rune.remove());
+    const q = { x: p.x, y: .3, z: p.z };
+    fx.pillar(p, .3, GP_H * .8, GPIL.up, 1, .5);
+    fx.emit(Math.floor(rnd(32, 65)), { p: q, r: .6, v: 1, up: 1.2, life: rnd(3.75, 6.25), size: .035, c: GPIL.snow, c2: GPIL.snow2, k: 2, g: .3, drag: 1.2 });
+    fx.emit(Math.floor(rnd(3, 6)), { p: { x: p.x, y: .2, z: p.z }, r: .4, v: .4, up: .3, life: rnd(2, 4), size: 1, grow: 1.8, c: GPIL.smoke, smoke: true, a: .35, drag: 1.2 });
+    fx.emit(Math.floor(rnd(2, 17)), { p: q, r: .4, v: 2.5, up: 3, life: rnd(6, 10), size: .06, c: GPIL.rock, k: 1, g: 9, drag: .5 });
+    fx.emit(35, { p: q, r: .3, h: GP_H * .6, v: .5, up: 1.2, life: rnd(1, 1.5), size: .045, c: GPIL.glow, c2: 'white', k: 2.4, drag: 1 });
+    return m;
+  }
+  function gpWave(p, R) {
+    fx.ring(p, .2, R, GPIL.glow, .7, { a: .6 });
+    fx.emit(32, { p: { x: p.x, y: .2, z: p.z }, r: R * .5, v: R * 1.2, up: .3, life: 1.3, size: .5, grow: 1.6, c: GPIL.wave, smoke: true, a: .35, drag: 2 });
+  }
+  function gpBlast(p, R) {
+    const q = { x: p.x, y: 1, z: p.z };
+    fx.flash(q, GPIL.flash, 20 + R * 15, .45, 6 + R * 2); fx.glow(q, R * .7, GPIL.flash, .45, 2.6); fx.ring(p, .2, R, GPIL.pulse, .3, { a: .8, y: .3 }); fx.ball(q, R * .5, GPIL.deep, .5, 2.4);
+    fx.emit(Math.floor(rnd(200, 401)), { p: q, r: R * .3, v: R * 2, up: 1.5, life: rnd(3.75, 6.25), size: .035, c: GPIL.snow, c2: GPIL.snow2, k: 2, g: .3, drag: 1.5 });
+    fx.emit(Math.floor(rnd(4, 17)), { p: q, r: .4, h: 2, v: R * 2, up: 3, life: rnd(2, 2.85), size: .14, c: GPIL.chunk, k: 1.4, g: 9, drag: .4 });
+    fx.emit(32, { p: { x: p.x, y: .4, z: p.z }, r: R * .4, v: R, up: .6, life: 1.25, size: R * .4, grow: 1.8, c: GPIL.wave, smoke: true, a: .4, drag: 1.5 });
+    fx.emit(20, { p: q, r: .3, v: R * 1.5, up: 1.5, life: rnd(.6, 2.6), size: .045, c: GPIL.glow, c2: 'white', k: 2.4, drag: 1 });
+    for (let i = 0; i < 13; i++) fx.disc(around(p, R * .9), rnd(.2, .45), GPIL.ground, rnd(7, 9), { a: .2, tex: 'patch', hold: .6, y: .03 });
+    shake = Math.max(shake, Math.min(.4, R * .08));
+  }
   function crystal(S, p, dur, B = S, life = crystalLife(S)) {   // B: the skill its burst is (Grim Pillars' explosion part)
-    const full = life, FW = S.name === 'Frost Wall', FL = S.name === 'Frozen Locus', VOLT = FW && S.infs?.includes('lightning');
+    const full = life, FW = S.name === 'Frost Wall', FL = S.name === 'Frozen Locus', GP = S.name === 'Grim Pillars', VOLT = FW && S.infs?.includes('lightning');
     let m, tick;
     if (FW) { m = fwSegment(S, p); m.scale.set(1, .01, 1);
       tick = (dt, e) => { m.scale.y = ease(Math.min(1, e.s * 2));
         if (VOLT && Math.random() < dt * 20) fx.bolt(V(p.x + rnd(-.3, .3), rnd(.2, 1.3), p.z + rnd(-.3, .3)), V(p.x + rnd(-.3, .3), rnd(.2, 1.3), p.z + rnd(-.3, .3)), FWL.light, rnd(.09, .45), .025, .3); };
     } else if (FL) { m = flCore(p); m.scale.setScalar(.01); tick = (dt, e) => m.scale.setScalar(1.4 * ease(Math.min(1, Math.max(.01, (e.s - .1) * 5)))); }   // it rises 0.1 s in (ambushCore)
+    else if (GP) { m = gpSpike(p, dur); m.scale.y = .01; tick = (dt, e) => { m.scale.y = Math.max(.01, ease(Math.min(1, e.s / GP_CONTACT))); }; }
     else {
       m = new THREE.Mesh(ICE, new THREE.MeshStandardMaterial({ color: 0xbfe8ff, emissive: 0x2a6f9f, roughness: .1, transparent: true, opacity: .85, flatShading: true }));
       m.position.set(p.x, .75, p.z); m.rotation.set(rnd(-.15, .15), rnd(TAU), rnd(-.15, .15)); m.scale.setScalar(.01); m.castShadow = true;
       fx.emit(8, { p: { x: p.x, y: .2, z: p.z }, r: .3, v: 1, up: 2, life: .5, size: .16, c: 'ice' });
       const h = rnd(.8, 1.2); tick = (dt, e) => { const s = ease(Math.min(1, e.s * 5)); m.scale.set(s, s * h, s); };
     }
-    const e = thing(m, dur, { r: .4, name: S.name, ice: true, tick,
+    const e = thing(m, dur, { r: .4, name: S.name, ice: true, tick, off: () => m.userData.off?.(),
       touch(by) {   // hit by anything: it bursts, and the burst reaches the next crystals
         // a skill that Consumes Freeze shatters it at once: its more damage and area if Shattered (keywords.json IceCrystals)
         const SH = (by.P?.consumes?.includes('freeze') || by.dmg?.ail?.consume?.freeze) && (B.dmg?.stats || {}), XA = SH ? Math.sqrt(1 + (SH['ice_crystal_shatter_detonation_area_of_effect_+%_final'] || 0) / 100) : 1, XM = SH ? 1 + (SH['ice_crystal_shatter_detonation_damage_+%_final'] || 0) / 100 : 1;
         if (!SH && !by.breaks && life > 0 && (life -= avgHit(by)) > 0) { if (FW) fwShards(p, Math.floor(rnd(4, 17))); return; }   // by.breaks: destroyed outright (Vruun's Aftermath)
         e.dead = true;
-        // burst in its first half second it deals its less damage (Frost Wall's own stat, Glacial Bolt's wall part's)
-        const EK = 'ice_crystals_damage_+%_final_for_first_500_ms_when_not_killed_by_self', EA = e.s < .5 ? 1 + (S.dmg?.stats?.[EK] ?? Object.values(S.dmg?.parts || {}).find(q => q.stats?.[EK])?.stats[EK] ?? 0) / 100 : 1;
+        // burst in its first half second it deals its less damage (Frost Wall's own stat, Grim Pillars' hazard one, Glacial Bolt's wall part's)
+        const EK = 'ice_crystals_damage_+%_final_for_first_500_ms_when_not_killed_by_self', EA = e.s < .5 ? 1 + (S.dmg?.stats?.[EK] ?? S.dmg?.stats?.['hazard_damage_+%_final_for_first_500_ms_when_not_killed_by_self'] ?? Object.values(S.dmg?.parts || {}).find(q => q.stats?.[EK])?.stats[EK] ?? 0) / 100 : 1;
         const VG = by.dmg?.sum?.['support_crystalshatter_buff_damage_%_gained_as_extra_cold_per_2000_crystal_life'];   // Verglas: the destroying skill's cold gain, per 2000 of the crystal's life
         if (VG) (me.verglas ||= {})[by.name] = { pct: VG * Math.floor(full / 2000), until: time + by.dmg.sum.support_crystalshatter_buff_duration / 1000 };
-        later(rnd(.04, .14), () => { if (by.src !== 'crystal') say(t('{0}: the ice crystals explode ({1})', S.label, by.label), 'ice'); const IC = S.dmg?.sum?.['ice_crystal_explosion_impale_chance_%'], BD = IC && B.dmg ? { ...B.dmg, ail: { ...B.dmg.ail, impale: { n: 1, mag: 1, ...B.dmg.ail?.impale, chance: (B.dmg.ail?.impale?.chance || 0) + IC } } } : B.dmg; const BS = { ...B, dmg: BD, mult: (B.mult || 1) * XM * EA, self: e, src: 'crystal' }; if (FW || FL) { if (FW) fwBlast(p, B.A * XA); else flBlast(p, B.A * XA, true); area(p, B.A * XA, BS); } else boom(p, B.A * XA, BS);   // Crystalline Shards: its chance to Impale
+        later(rnd(.04, .14), () => { if (by.src !== 'crystal') say(t('{0}: the ice crystals explode ({1})', S.label, by.label), 'ice'); const IC = S.dmg?.sum?.['ice_crystal_explosion_impale_chance_%'], BD = IC && B.dmg ? { ...B.dmg, ail: { ...B.dmg.ail, impale: { n: 1, mag: 1, ...B.dmg.ail?.impale, chance: (B.dmg.ail?.impale?.chance || 0) + IC } } } : B.dmg; const BS = { ...B, dmg: BD, mult: (B.mult || 1) * XM * EA, self: e, src: 'crystal' }; if (FW || FL || GP) { if (FW) fwBlast(p, B.A * XA); else if (GP) gpBlast(p, B.A * XA); else flBlast(p, B.A * XA, true); area(p, B.A * XA, BS); } else boom(p, B.A * XA, BS);   // Crystalline Shards: its chance to Impale
           const X = S.infs?.includes('lightning') && partOf(S, 'FrostWallInfusedPlayer');   // Frost Wall's Lightning Infusion: another explosion
           if (X) { fwVolt(p, radOf(X)); area(p, radOf(X), { ...X, self: e, src: 'crystal' }); } });
       },
@@ -6369,10 +6417,14 @@ export function initScene(el, api) {
   K.pillars = S => {
     const st = S.dmg.stats, n = st.grim_pillars_number_of_pillars_to_create || 1, X = partOf(S, 'GrimPillarsExplodePlayer'), FL = S.name === 'Frozen Locus';
     const r = n > 1 ? S.A : 0, c = n > 1 ? pp : FL ? { x: pp.x + S.dx * .954, z: pp.z + S.dz * .954 } : around(S.at, 0), hr = n > 1 ? st.active_skill_base_secondary_area_of_effect_radius / 10 : S.A;
+    // Grim Pillars: each where it falls in its area at random (the game's screenshots), not at you nor at another.
+    // note: the gap (its secondary radius) is the scene's
+    const at = [], spot = () => { let q; for (let t = 0; t < 30; t++) { const a = rnd(TAU), d = r * Math.sqrt(rnd()); q = { x: c.x + Math.sin(a) * d, z: c.z + Math.cos(a) * d }; if (dist(q, c) >= hr && at.every(o => dist(o, q) >= hr)) break; } at.push(q); return q; };
     for (let k = 0; k < n; k++) {
       limit(o => o.ice && o.name === S.name, st.base_number_of_grim_pillars_allowed ?? st.base_number_of_frozen_locus_allowed, S);
-      const a = k * TAU / n, p = { x: c.x + Math.sin(a) * r, z: c.z + Math.cos(a) * r };
-      crystal(S, p, durOf(S), X || S); if (FL) flBlast(p, hr); for (const d of inside(p, hr)) hit(d, S);
+      const p = n > 1 ? spot() : c;
+      crystal(S, p, durOf(S), X || S); if (FL) { flBlast(p, hr); for (const d of inside(p, hr)) hit(d, S); }
+      else later(GP_CONTACT, () => { gpWave(p, hr); for (const d of inside(p, hr)) hit(d, S); });   // Grim Pillars: each spear hits as it reaches its full height (its contact)
     }
   };
   K.twister = S => {
