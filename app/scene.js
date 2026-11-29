@@ -4293,7 +4293,7 @@ export function initScene(el, api) {
     const how = x => ({ mult: mult(), went: went(), ...x });   // a hit of this projectile: its damage and how far it has flown
     const mult = () => far() * (pierced ? (1 + (D.pierceMore || 0) / 100) * Math.max(0, 1 + (D.perPierce || 0) * pierced / 100) : 1) * (forked ? 1 + (D.forkMore || 0) / 100 : 1);
     const end = hitD => {
-      q.dead = true; const p = { x: m.position.x, z: m.position.z }; if (BW && hitD) fx.stuck({ ...p, y: 1 }, BOW.shaft); for (const s of surged) surgeBlast(cur, s, p);
+      q.dead = true; const p = { x: m.position.x, z: m.position.z }; o.land?.(p); if (BW && hitD) fx.stuck({ ...p, y: 1 }, BOW.shaft); for (const s of surged) surgeBlast(cur, s, p);
       if (cur.detonate) { daBlast(p, cur.detonate); area(p, cur.detonate, { ...cur, detonate: 0 }); }   // Detonating Arrow at maximum stages
       const RS = cur.P.attack && !o.back && cur.dmg?.sum, DR = RS?.attack_projectiles_return_after_piercing_X_times, IB = brokeP && RS?.arrow_projectiles_return_if_they_have_pierced_a_fully_armour_broken_target, RC = !o.back && !o.shard && Math.random() * 100 < (cur.dmg?.stats?.['projectile_return_%_chance'] || 0); if (DR && pierced >= DR || IB || RC || CG === 2) { const l = dist(pp, m.position) || 1; shoot(cur, m.position, (pp.x - m.position.x) / l, (pp.z - m.position.z) / l, { speed, range: l, pierced, back: true }); }   // Ironbound: so if it pierced a target with fully broken armour. Drillneck: it returns to you after piercing that many times
       const SC = hitD && (has(hitD, 'shock') && cur.dmg?.sum?.always_chain_from_shocked_enemies || hitD.curse && flagOf(cur.name, 'always_chain_from_cursed_enemies')) ? 1 : 0;   // Stormchain: it always chains from a Shocked enemy it first hits (once, at least)
@@ -4337,7 +4337,10 @@ export function initScene(el, api) {
           if (cur.P.attack && !cur.copied) for (const w of objs) if (w.copy && !w.dead && dist(w.pos, m.position) <= w.R) { w.spit(cur, mult()); q.dead = true; break; }
           if (q.dead) break;
           if (cur.P.spell) for (const w of objs) if (w.mirror && !w.dead && dist(w.pos, m.position) <= cr + w.r) w.shatter(cur, o);
+          // an Ice Crystal is attackable and blocking (FrostWallBase.ot): a projectile that reaches one hits it and stops there;
+          // Fragmentation Rounds' bolts burst those they reach and fly on
           if (FR) for (const w of objs) if (w.ice && !w.dead && dist(w.pos, m.position) <= cr + w.r) w.touch(cur);
+          if (!FR && !o.back) { const w = objs.find(w => w.ice && !w.dead && dist(w.pos, m.position) <= cr + w.r); if (w) { w.touch(cur); end(null); break; } }
           for (const d of dummies) if (!EW && UL !== 3 && !d.dead && !seen.has(d) && dist(d.pos, m.position) <= cr + SIM.body) {
             seen.add(d); shrapnel(cur, d); if (ROUND) ROUND.hit(m.position, pierced < pierceN, cur, d); if (CO) coilHit(m.position, CO); if (cur.icetip) iceFrags(cur.icetip, { x: d.pos.x, z: d.pos.z }, a0);
             // Split: its first hit splits it toward that many other enemies around; the split ones split no more
@@ -5012,8 +5015,12 @@ export function initScene(el, api) {
       // they are conjured the scene's
       if (S.name === 'Frost Darts' && !S.circle) { fdSummon(h); for (let i = 0; i < n; i++) { const o = (i - (n - 1) / 2) * .35, f = { x: S.from.x + Math.cos(a0) * o, z: S.from.z - Math.sin(a0) * o }, l = dist(f, S.at) || 1;
         shoot(S, f, (S.at.x - f.x) / l, (S.at.z - f.z) / l); } return; }
+      // Glacial Bolt: its bolt flies to where you aim (its projectile's UseTargetLocation), stopped by an enemy in its way, and
+      // at the end of its flight its wall part's two walls of Ice Crystals rise in a V opening away from you (its video)
+      const GW = partOf(S, 'GlacialBoltWallPlayer'), GO = GW ? { range: Math.max(1, Math.min(dist(S.from, S.at), S.G.speed ? S.G.range : SIM.projRange)),
+        land: p => K.wall({ ...GW, at: p, dx: Math.sin(a0), dz: Math.cos(a0), vee: true, P: { ...GW.P, crystal: true, dur: durOf(GW) } }) } : {};
       for (let i = 0; i < n; i++) {
-        if (!SD) { const a = a0 + (i - (n - 1) / 2) * spread; shoot(S, S.from, Math.sin(a), Math.cos(a)); continue; }
+        if (!SD) { const a = a0 + (i - (n - 1) / 2) * spread; shoot(S, S.from, Math.sin(a), Math.cos(a), GO); continue; }
         const a = a0 + gauss() * SD * Math.PI / 180, vs = 1 + rnd(-1, 1) * (ps['active_skill_projectile_speed_+%_variation_final'] || 0) / 100, vr = 1 + rnd(-1, 1) * (ps.projectile_distance_variance || 0) / 100;
         shoot(S, S.from, Math.sin(a), Math.cos(a), { speed: (S.G.speed || SIM.projSpeed) * (S.dmg?.projSpeed || 1) * vs, range: (S.G.speed ? S.G.range : SIM.projRange) * vr });
       }
@@ -5172,7 +5179,10 @@ export function initScene(el, api) {
       // fissures) and kept within 0.5 rad of the aim
       const a0 = Math.atan2(S.dx, S.dz), fis = !ring && S.g?.supports?.includes("Ahn's Citadel") && fisPath(pp, a0, L * 2, { wiggle: .35, cone: [a0 - .5, a0 + .5] });
       if (fis) fis.slice(1).forEach((q, k) => fx.strip(fis[k], q, .6, 0x070605, dur, { dark: true, tex: 'beam', a: .9, y: .033 }));
-      const pts = ring ? Array.from({ length: 25 }, (_, i) => ({ x: c.x + Math.sin(i / 24 * TAU) * R, z: c.z + Math.cos(i / 24 * TAU) * R })) : fis || [a, b];
+      // Glacial Bolt's (vee): its two walls, each its length, from where the bolt ended, out at 45° either side of its flight.
+      // note: the 45° from its video
+      const arm = w => ({ x: c.x + Math.sin(a0 + w) * L * 2, z: c.z + Math.cos(a0 + w) * L * 2 });
+      const pts = ring ? Array.from({ length: 25 }, (_, i) => ({ x: c.x + Math.sin(i / 24 * TAU) * R, z: c.z + Math.cos(i / 24 * TAU) * R })) : S.vee ? [arm(Math.PI / 4), c, arm(-Math.PI / 4)] : fis || [a, b];
       const at = k => { const f = k * (pts.length - 1), i = Math.min(pts.length - 2, Math.floor(f)); return along(pts[i], pts[i + 1], f - i); };
       const near = q => pts.slice(1).reduce((m, v, i) => Math.min(m, segDist(q, pts[i], v)), Infinity);
       const strips = (w, col, o) => pts.slice(1).map((v, i) => fx.strip(pts[i], v, w, col, dur, o));
@@ -5182,8 +5192,9 @@ export function initScene(el, api) {
         const T = S.dmg?.trig?.find(T => T.stats?.['support_creeping_chill_cold_damage_equal_to_%_ice_crystal_maximum_life']), need = T?.support.support_creeping_chill_consume_X_power_charges_to_trigger_on_ice_crystals || 1;
         const X = T && charges.power >= need && (charges.power -= need, chargesSpent(need, 'power'), asTrig(S, T));
         if (X) say(X.label, X.el);
-        // its segments side by side along it (FrostWallBase.ot object_size 4. note: read as a radius in tenths of a metre, as the data's areas)
-        const n = Math.max(2, Math.round(L / .4));
+        // its segments side by side along it (FrostWallBase.ot object_size 4, Glacial Bolt's CrossbowPermafrostWall.ot at its
+        // scale 85%. note: read as a radius in tenths of a metre, as the data's areas)
+        const n = Math.max(2, Math.round(L * (S.vee ? 2 : 1) / (S.vee ? .34 : .4)));
         const ex = (S.dmg?.stats?.wall_expand_delay_ms ?? 200) / 1000;   // note: wall_expand_delay read as the time it takes to reach its ends from its middle (else the scene's 0.2 s)
         for (let i = 0; i < n; i++) { const p = at(ring ? i / n : i / (n - 1)); later(ring ? i * .04 : Math.abs(i / (n - 1) - .5) * 2 * ex, () => { crystal(S, p, dur); if (X) ground('chilled', p, X.A, 0, X, { per: X.dmg.stats['active_skill_ground_effect_area_of_effect_+%_final_per_second'], max: X.dmg.stats['active_skill_ground_effect_area_of_effect_+%_final_per_second_max'] }); }); }
         for (const d of dummies) if (!d.dead && near(d.pos) <= .7 + SIM.body) hit(d, S);
