@@ -317,7 +317,7 @@ export function initScene(el, api) {
   const NONE = { P: profile(null), name: '', label: '', el: 'physical', els: [], ail: [], mult: 1, src: 'none' };
   // Flameblast: its stages (the charge's share of its most), each its radius more and its more damage
   // a stage per use time while channelled, so its most in that many uses. note: other charges fill in the scene's 1.6 s
-  const fullT = b => b?.P?.perfect ? 1 : b?.dmg?.stats?.flameblast_maximum_stages ? b.dmg.stats.flameblast_maximum_stages * useTime(b) : 1.6;
+  const fill = (b, t) => { const m = b?.dmg?.stats?.flameblast_maximum_stages; return Math.min(1, t / (b?.P?.perfect ? 1 : m ? m * useTime(b) : 1.6)); };
   const blast = S => Math.round((S.stage || 0) * S.dmg.stats.flameblast_maximum_stages);
   const stageR = S => S.stage == null ? S.A : S.dmg?.stats?.flameblast_maximum_stages ? S.A + blast(S) * S.dmg.stats['vaal_flameblast_radius_+_per_stage'] / 10
     : S.R ? S.A * (.4 + .8 * S.stage) : S.A * (1 + 2 * S.stage);
@@ -4186,7 +4186,7 @@ export function initScene(el, api) {
   // 8 s). note: the counts per second, speeds and sizes are the scene's; its shimmers are left out
   const FBL = { ring: 0xffa666, scorch: 0xff7a1a, core: 0xff984c, flash: 0xffa666, flame: 0xff9040, ember: 0xff8038, body: 0xff8933 };
   function fbCharge(b, c, dt) {
-    const k = Math.min(1, c.s / fullT(b)), n = Math.round(k * b.dmg.stats.flameblast_maximum_stages), r = stageR({ ...b, stage: k }), h = hand();
+    const k = fill(b, c.s), n = Math.round(k * b.dmg.stats.flameblast_maximum_stages), r = stageR({ ...b, stage: k }), h = hand();
     fx.ring(pp, r, r, FBL.ring, .05, { tex: 'outline', a: .3, k: 1.8 }); fx.disc(pp, r, 0x050302, .05, { dark: true, tex: 'patch', a: .3 });
     if (n !== c.n) { c.n = n; fx.ring(pp, r * .8, r, FBL.flash, .35, { tex: 'outline', k: 2.4 }); fx.glow(h, .7, FBL.body, .2, 2.4); }
     if (Math.random() < dt * 14 * r) { const a = rnd(TAU), d = r * Math.sqrt(Math.random()); fx.emit(1, { p: { x: pp.x + Math.sin(a) * d, y: .1, z: pp.z + Math.cos(a) * d }, v: .1, up: 1, life: rnd(1, 2), size: .05, c: FBL.ember, c2: 'white', k: 2.4, drag: 1 }); }
@@ -8333,7 +8333,7 @@ export function initScene(el, api) {
     const SU = base(c.i).dmg?.sum || {}, TR = SU.gain_X_tasalios_perfection_on_perfect_timing, win = .2 * (1 + ((sheet().perfectWin || 0) + (SU['perfect_timing_window_ms_+%'] || 0) + flaskOn('perfectWin')) / 100) * (TR ? (1 - TASALIO.win / 100) ** (me.tasalio || 0) : 1);
     const perfect = P.perfect && Math.abs(c.s - 1) < win;
     if (perfect) flasks().forEach((f, n) => f?.onPerfect && drink(n, true));   // Opportunity: used when you release a skill with Perfect Timing
-    if (use(c.i, { stage: Math.min(1, c.s / fullT(base(c.i))), perfect, held: c.s })) { cd = useTime(base(c.i)); player.pace(cd); }
+    if (use(c.i, { stage: fill(base(c.i), c.s), perfect, held: c.s })) { cd = useTime(base(c.i)); player.pace(cd); }
     // Perfection, Tasalio's Rhythm: a stack on Perfect Timing, all lost on failing one
     if (P.perfect && perfect) { const PF = SU.gain_X_perfection_on_successful_perfect_timing; if (PF) me.perf = { n: Math.min(PERFECTION.max, (time < me.perf?.until ? me.perf.n : 0) + PF), until: time + PERFECTION.time }; if (TR) me.tasalio = Math.min(TASALIO.max, (me.tasalio || 0) + TR); }
     else if (P.perfect) { me.perf = null; me.tasalio = 0; }
@@ -8562,7 +8562,7 @@ export function initScene(el, api) {
   function peek() {
     const b = base(sel); if (!b) return null;
     if (pk?.b !== b) pk = { b, S: { ...b } };
-    aim(pk.S, cursor); pk.S.stage = charge && charge.i === sel ? Math.min(1, charge.s / fullT(b)) : null;
+    aim(pk.S, cursor); pk.S.stage = charge && charge.i === sel ? fill(b, charge.s) : null;
     return pk.S;
   }
   function reticle() {
@@ -8716,7 +8716,7 @@ export function initScene(el, api) {
     if (me.ghost >= 1) b.push(one(icon('Ghost Dance'), css('ice'), t('Ghost Shroud'), Math.floor(me.ghost)));
     if (me.aegis > 0) b.push(one(icon('Sorcery Ward'), css('arcane'), api.info({ name: 'Sorcery Ward' }).label, Math.round(me.aegis)));
     for (const u of me.cu) if (u) b.push(one(u.c.icon, css('gold'), u.c.name, '', u.s));
-    if (charge) { const P = base(charge.i)?.P, k = Math.min(1, charge.s / fullT(base(charge.i))); b.push(`<span class="s-txt" style="--c:${P?.perfect && Math.abs(charge.s - 1) < .2 ? '#fff' : css('gold')}">${t('Charging {0}%', Math.round(k * 100))}</span>`); }
+    if (charge) { const P = base(charge.i)?.P, k = fill(base(charge.i), charge.s); b.push(`<span class="s-txt" style="--c:${P?.perfect && Math.abs(charge.s - 1) < .2 ? '#fff' : css('gold')}">${t('Charging {0}%', Math.round(k * 100))}</span>`); }
     return b.join('');
   }
   // the ailments on you, under them with a red frame: the game's icon, its magnitude and the seconds left. A buildup (freeze,
@@ -10043,7 +10043,7 @@ export function initScene(el, api) {
     if (moving && !move && (powderStep -= dt) <= 0 && onS('Black Powder Blitz')) { powderStep = .3; const p = { x: pp.x, y: .05, z: pp.z };
       fx.emit(6, { p, r: .1, v: 1.5, up: 1.2, life: .3, size: .06, c: BP.spark, c2: BP.ember, k: 2.5, g: 6, drag: 1.5 }); fx.emit(2, { p, r: .1, v: .4, up: .2, life: .6, size: .3, grow: 1.5, c: BP.smoke, smoke: true, a: .35 }); }
     cstaffBlades(dt);
-    player.update(dt, { moving: moving && !move, speed: spd(), hold: !!held, charge: charge ? Math.min(1, charge.s / fullT(base(charge.i))) : null,
+    player.update(dt, { moving: moving && !move, speed: spd(), hold: !!held, charge: charge ? fill(base(charge.i), charge.s) : null,
       roll: move?.roll && !move.powder && !move.blink ? move.k : null, leap: move && !move.own && (move.powder || !move.roll && move.h) ? move.k : null, dash: move && !move.own && !move.roll && !move.h ? move.k : null });
     reticle(); arena.update(dt, pp); fx.update(dt);
     if (toastT > 0 && (toastT -= dt) <= 0) toastEl.classList.remove('on');
