@@ -5182,7 +5182,8 @@ export function initScene(el, api) {
         const T = S.dmg?.trig?.find(T => T.stats?.['support_creeping_chill_cold_damage_equal_to_%_ice_crystal_maximum_life']), need = T?.support.support_creeping_chill_consume_X_power_charges_to_trigger_on_ice_crystals || 1;
         const X = T && charges.power >= need && (charges.power -= need, chargesSpent(need, 'power'), asTrig(S, T));
         if (X) say(X.label, X.el);
-        const n = ring ? 12 : 6;
+        // its segments side by side along it (FrostWallBase.ot object_size 4. note: read as a radius in tenths of a metre, as the data's areas)
+        const n = Math.max(2, Math.round(L * 2 / .8));
         const ex = (S.dmg?.stats?.wall_expand_delay_ms ?? 200) / 1000;   // note: wall_expand_delay read as the time it takes to reach its ends from its middle (else the scene's 0.2 s)
         for (let i = 0; i < n; i++) { const p = at(ring ? i / n : i / (n - 1)); later(ring ? i * .04 : Math.abs(i / (n - 1) - .5) * 2 * ex, () => { crystal(S, p, dur); if (X) ground('chilled', p, X.A, 0, X, { per: X.dmg.stats['active_skill_ground_effect_area_of_effect_+%_final_per_second'], max: X.dmg.stats['active_skill_ground_effect_area_of_effect_+%_final_per_second_max'] }); }); }
         for (const d of dummies) if (!d.dead && near(d.pos) <= .7 + SIM.body) hit(d, S);
