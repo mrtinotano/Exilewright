@@ -558,6 +558,10 @@ for g in sorted(gems, key=lambda g: g['source'] == 'gem_cutting'):   # skills go
                                                                   for x in fx['AdditionalGrantedEffects'] if ge_tab[x]['Id'].startswith('Triggered')}) else {}),
         'meta_support': {sid(a): v for x in fx['AdditionalGrantedEffects'] if ge_tab[x]['Id'].startswith('Support')
                          for a, v in zip(ss_tab[ge_tab[x]['StatSet']]['ConstantStats'], ss_tab[ge_tab[x]['StatSet']]['ConstantStatsValues'])} or None,
+        # ...and its stats per gem level (Hand of Chayula's increased effect of the Marks in it, duration of the Curses in it)
+        **({'meta_support_levels': ml} if (ml := {r['GemLevel']: {sid(a): v for a, v in zip(r['AdditionalStats'], r['AdditionalStatsValues'])}
+                                                  for x in fx['AdditionalGrantedEffects'] if ge_tab[x]['Id'].startswith('Support')
+                                                  for r in ss_lvl.get(ge_tab[x]['StatSet'], []) if r['AdditionalStats']}) else {}),
         # the skill a meta gem itself uses for the skills in it (Mirage Archer's Mirage: its duration, its cooldown)
         **({'meta_skill': m} if (m := {ge_tab[x]['Id']: dict(zip(('constant', 'levels'), stat_levels([ge_tab[x]], [ge_tab[x]['StatSet']])))
                                       for x in fx['AdditionalGrantedEffects'] if ge_tab[x]['Id'].endswith('SpawnPlayer')}) else {}),
@@ -1292,6 +1296,7 @@ assert all(e['rolls'] and set(e['rolls']) <= {'low', 'medium', 'high', 'highest'
 assert rarity['unique']['life'] > rarity['rare']['life'] > rarity['magic']['life'] > 0 and rarity['unique']['damage'] < 0, ('monster rarity mods', rarity)
 assert skills['Orb of Storms']['radius'][12] == 36, 'the radius of a table_only row'
 assert skills['Mortar Cannon']['meta_support']['support_grenade_ballista_attack_speed_+%_final'] == -50, 'meta_support'
+assert skills['Hand of Chayula']['meta_support_levels'][20] == {'base_curse_duration_+%': 100, 'mark_effect_+%': 29}, 'meta_support_levels'
 assert skills['Mortar Cannon']['totem'] == {'life_mult': 1, 'ballista': True, 'armour': 100} and skills['Shockwave Totem']['totem']['armour'] == 0 and skills['Ancestral Warrior Totem']['totem'] == {'life_mult': 1, 'ballista': False, 'armour': 0} and minion_level[17] == 36, 'SkillTotemVariations / MinionGemLevelScaling'
 assert any('Berserk' in d.get('skill', ()) and 'skill_base_rage_effect_+%_to_apply' in d['stats'] for d in kept), 'ActiveSkills.StatDescription'
 assert skills['Rolling Slam']['weapons'] == ['One Hand Maces', 'Two Hand Maces'] and not skills['Fireball']['weapons'], 'ActiveSkillWeaponRequirement'

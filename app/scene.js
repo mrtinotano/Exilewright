@@ -1362,7 +1362,35 @@ export function initScene(el, api) {
   function wolfMark(d, S) {
     const P = S.dmg.part, st = S.dmg.stats, k = "skill_wolf_mark_damage_taken_+%_";
     d.mark = { at: time, s: 8, els: [], label: t("Predator's Mark"), name: "Predator's Mark", hits: 0, R: S.A, S: { ...S, src: 'mark' }, wolf: { per: P[k + 'per_nearby_enemy'] + (st[k + 'per_nearby_enemy'] || 0), cap: P[k + 'cap'] + (st[k + 'cap'] || 0) } };
-    fx.ring(d.pos, 2.2, .5, 'mark', .4);
+    fx.glow(runeAt(d), .8, MARK_RUNE["Predator's Mark"][2], .15, 3);
+  }
+  // a curse on an enemy (K.curse; Hand of Chayula's socketed curses): false if it cannot be cursed
+  function hexOn(d, S, quiet) {
+    const C = S.dmg?.curse, L = CURSE_LOOK[S.name];
+    if (d.noRepulse > time && S.name === 'Repulsion') return false;
+    if (C?.maxLevel && d.level > C.maxLevel) { if (!quiet) say(t('{0} cannot curse enemies above level {1}', S.label, C.maxLevel), 'curse'); return false; }
+    const s = sheet().curseForever ? Infinity : (sh(S).duration || SIM.curseTime) * (S.curseX || 1);   // Lich: curses never expire
+    hexOld(d, S.name, S.dmg?.sum?.curse_ignores_curse_limit);
+    if (sheet().cursed?.hinder) d.slows.push({ until: time + s, pct: -sheet().cursed.hinder * slowK(S) });   // the tree's: Hindered while cursed
+    d.curse = { s, full: s, label: S.label, name: S.name, S, C, k: (C?.effect ?? 1) * d.stat.curseEffect * (1 + (sheet().coil?.zero || 0) / 100) }; hexMe(S.name, C, s); trigger(S, 'curse', d); if (L) { const q = { x: d.pos.x, y: 2.05 * d.sc + .9, z: d.pos.z }; fx.ball(q, .2, L.orb, 2, .5); fx.glow(q, .9, L.glow ?? L.orb, .35, 2.4); } else fx.emit(6, { p: chest(d), r: .3, v: .4, up: -1, life: .6, size: .2, c: 'curse' });
+    return true;
+  }
+  // Hand of Chayula (monk_hand_of_chayula): its dash a ghost of you (palmDash.epk dashGhost); its palm's impact
+  // (palm_impact.pet): a piercing streak for 0.1 s, a flash for 0.265 s, a dark flare for 0.3 s, a ring for 0.27-0.33 s
+  // and 32 spikes for 0.15-0.25 s; then the Marks socketed in it (one per enemy) and its Curses on the enemy it hits
+  // (their increased effect and duration: its support part, calc.js). note: the sizes are the scene's
+  const HOC = { ghost: 0xae99ff, flash: 0x8c74ff, dark: 0x5338ff, pierce: 0xae9cff, ring: 0x5337ff };
+  function hocDash(a, b) {
+    fx.strip(a, b, .6, HOC.ghost, .3, { a: .25, k: 1.6, y: 1 });
+    for (let i = 1; i <= 3; i++) { const k = i / 4; fx.glow({ x: a.x + (b.x - a.x) * k, y: 1.1, z: a.z + (b.z - a.z) * k }, .9, HOC.ghost, .2 + k * .15, 2); }
+  }
+  function hocHit(d, dx, dz) {
+    const q = chest(d);
+    fx.streak(V(q.x - dx * .6, q.y, q.z - dz * .6), V(q.x + dx * 1.4, q.y, q.z + dz * 1.4), HOC.pierce, .1, .1, 2); fx.glow(q, .9, HOC.flash, .265, 2.4); fx.glow(q, 1.2, HOC.dark, .3, 1.6);
+    fx.ring(d.pos, .2, 1.3, HOC.ring, .3, { a: .8, y: .6 }); fx.emit(32, { p: q, r: .1, v: 4, life: rnd(.15, .25), size: .06, c: HOC.pierce, c2: HOC.flash, k: 2.6, drag: 2 });
+    const all = api.build().gems.map((g, i) => g.meta === 'Hand of Chayula' && base(i)).filter(Boolean), M = all.find(x => x.kind === 'mark');
+    if (M && !d.dead) markOn(d, M);
+    for (const C of all) if (C.kind === 'curse' && !d.dead) hexOn(d, C);
   }
   function markOn(d, S) {
     // Living Bomb, Untether: up to their most seeds at a time, the oldest gives way (and the Marks that have a limit of marked targets)
@@ -1602,7 +1630,11 @@ export function initScene(el, api) {
   // 0.15 s, then while it lasts icy wisps off your weapon (mark_freezing_buff: 2-8 a 1.5 s, 0.7-1.3 s). note: the
   // rune's height over the head and the sizes the scene's
   const FMK = { rune: 0x74a5ff, flare: 0x74a5ff, core: 0xb3d1ff, spark: 0xb3d1ff, ember: 0x9ce6ff, snow: 0xdfecff, snow2: 0x99c1ff, smoke: 0x8f9ab5, wisp: 0xcfe2ff };
-  const MARK_RUNE = { "Bloodhound's Mark": ['huntersmark', HM.rune, HM.flash], 'Freezing Mark': ['freezingmark', FMK.rune, FMK.flare] };   // each Mark's own rune (curses_02/marks/mark_runes) and its flash
+  // each Mark's own rune over the marked enemy's head (curses_02/marks/mark_runes) and its flash as it lands: Voltaic
+  // Mark's (mark_thaumaturgist: its rune 0.466 / 0.634 / 3.5, its flare 0.799 / 1.087 / 6), Sniper's Mark's (mark_sniper:
+  // 1.25 / 3.5 / 0.75, 3.108 / 6 / 1.25), Pounce's Predator's Mark's (mark_preying, WolfCrossSlashMark: 1 / 1 / 1, 6 / 3.473 / 1.95)
+  const MARK_RUNE = { "Bloodhound's Mark": ['huntersmark', HM.rune, HM.flash], 'Freezing Mark': ['freezingmark', FMK.rune, FMK.flare], 'Voltaic Mark': ['thaumaturgistsmark', 0x222eff, 0x222eff],
+    "Sniper's Mark": ['snipersmark_msk_dxt1', 0x5bff37, 0x84ff35], "Predator's Mark": ['preyingmark', 0xffffff, 0xff9453] };
   function fmBreak(d) {
     const at = runeAt(d); fx.glow(at, 1.4, FMK.core, .2, 3); fx.glow(at, .9, FMK.snow, .1, 2);
     fx.emit(32, { p: at, r: .1, v: 3, life: rnd(.05, .15), size: .04, c: FMK.spark, c2: 'white', k: 2.5, drag: 2 });
@@ -5477,16 +5509,8 @@ export function initScene(el, api) {
       if (L) hexArea(L, c, R, wait); else fx.telegraph(c, R, 'curse', wait);
       later(wait, () => {
         if (!L) { fx.disc(c, R, 'curse', .7, { tex: 'rune', a: .8, spin: 1 }); fx.ring(c, R * .3, R, 'curse', .5); }
-        const C = S.dmg?.curse; let n = 0;
-        const curseOn = (d, quiet) => {
-          if (d.noRepulse > time && S.name === 'Repulsion') return;
-          if (C?.maxLevel && d.level > C.maxLevel) { if (!quiet) say(t('{0} cannot curse enemies above level {1}', S.label, C.maxLevel), 'curse'); return; }
-          n++;
-          const s = sheet().curseForever ? Infinity : (sh(S).duration || SIM.curseTime) * (S.curseX || 1);   // Lich: curses never expire
-          hexOld(d, S.name, S.dmg?.sum?.curse_ignores_curse_limit);
-          if (sheet().cursed?.hinder) d.slows.push({ until: time + s, pct: -sheet().cursed.hinder * slowK(S) });   // the tree's: Hindered while cursed
-          d.curse = { s, full: s, label: S.label, name: S.name, S, C, k: (C?.effect ?? 1) * d.stat.curseEffect * (1 + (sheet().coil?.zero || 0) / 100) }; hexMe(S.name, C, s); trigger(S, 'curse', d); if (L) { const q = { x: d.pos.x, y: 2.05 * d.sc + .9, z: d.pos.z }; fx.ball(q, .2, L.orb, 2, .5); fx.glow(q, .9, L.glow ?? L.orb, .35, 2.4); } else fx.emit(6, { p: chest(d), r: .3, v: .4, up: -1, life: .6, size: .2, c: 'curse' });
-        };
+        let n = 0;
+        const curseOn = (d, quiet) => { if (hexOn(d, S, quiet)) n++; };
         inside(c, R).forEach(d => curseOn(d));
         if (n) say(t('{0}: {1} enemies cursed', S.label, n), 'curse');
         if (S.dmg?.sum?.max_toads_per_doedre_cursed_ground) doedre(S, c, R, curseOn);
@@ -5889,13 +5913,14 @@ export function initScene(el, api) {
         const past = dist(d.pos, pp) - meleeR(S) - SIM.body;
         if (P.dash || past > 0) {   // strikes that carry you to the target, or step to it
           const a = Math.atan2(pp.x - d.pos.x, pp.z - d.pos.z) + (k ? rnd(-2, 2) : 0), q = { x: d.pos.x + Math.sin(a) * 1.1, z: d.pos.z + Math.cos(a) * 1.1 };
-          if (S.name === 'Crushing Fear') cfDash(pp, q); else if (S.name === 'Cull The Weak') ctwLunge(pp, q); else if (FL) flkFlick(pp, q); else if (P.dash || past > stepR(S)) fx.bolt(V(pp.x, 1, pp.z), V(q.x, 1, q.z), S.el, .2, .04, .1);
+          if (S.name === 'Crushing Fear') cfDash(pp, q); else if (S.name === 'Cull The Weak') ctwLunge(pp, q); else if (FL) flkFlick(pp, q); else if (S.name === 'Hand of Chayula') hocDash(pp, q); else if (P.dash || past > stepR(S)) fx.bolt(V(pp.x, 1, pp.z), V(q.x, 1, q.z), S.el, .2, .04, .1);
           pp.x = q.x; pp.z = q.z;
         }
         const dx = d.pos.x - pp.x, dz = d.pos.z - pp.z, l = Math.hypot(dx, dz) || 1;
-        facing = Math.atan2(dx, dz); castAt = time; me.act = actMove(S); if (FL) flkHit(d.pos, dx / l, dz / l); else if (S.name === 'Blood Hunt') bhStab(d, dx / l, dz / l); else if (S.name === 'Cull The Weak') ctwStab(pp, dx / l, dz / l); else if (S.name === 'Fangs of Frost') fofStab(pp, dx / l, dz / l); else if (!['Axe Slash', 'Dagger Stab'].includes(S.name)) slash(S, dx / l, dz / l); if (S.name === 'Boneshatter') bsSurge(d); if (S.name === 'Crushing Fear') cfHit(d.pos); if (S.name === 'Armour Breaker' && !S.src) breakLook(d, dx / l, dz / l);
+        facing = Math.atan2(dx, dz); castAt = time; me.act = actMove(S); if (FL) flkHit(d.pos, dx / l, dz / l); else if (S.name === 'Blood Hunt') bhStab(d, dx / l, dz / l); else if (S.name === 'Cull The Weak') ctwStab(pp, dx / l, dz / l); else if (S.name === 'Fangs of Frost') fofStab(pp, dx / l, dz / l); else if (!['Axe Slash', 'Dagger Stab', 'Hand of Chayula'].includes(S.name)) slash(S, dx / l, dz / l); if (S.name === 'Boneshatter') bsSurge(d); if (S.name === 'Crushing Fear') cfHit(d.pos); if (S.name === 'Armour Breaker' && !S.src) breakLook(d, dx / l, dz / l);
         if (S.R) { pop(d.pos, S.R, S.el); area(d.pos, S.R, S); } else { hit(d, S); touch(d.pos, .6, S); if (!S.src && Math.random() * 100 < (sheet().splash || 0)) for (const e of inside(d.pos, 1.5)) if (e !== d) hit(e, { ...S, src: 'splash' }); }   // Splash Damage: a hit to the others within 1.5 m (keywords.json)
         if (S.name === 'Cull The Weak') ctwHit(d.pos, d.dead);   // after its hit: culled or not
+        if (S.name === 'Hand of Chayula' && !S.src) hocHit(d, dx / l, dz / l);
         if (S.name === 'Fangs of Frost') fofHit(d.pos);
         if (k + 1 < n) later(.13, () => go(near(d.pos, 6, e => e !== d) || d, k + 1));
       };
@@ -9126,7 +9151,8 @@ export function initScene(el, api) {
     const st = ['ignite', 'chill', 'freeze', 'shock', 'electrocute', 'poison', 'bleed', 'maim', 'blind'].filter(a => d.st[a] > 0);
     if (d.st.expo > 0 && d.expo) st.push(d.expo.els.length === 1 && ['fire', 'cold', 'lightning'].includes(d.expo.els[0]) ? 'expo_' + d.expo.els[0] : 'expo');
     if (d.st.armour > 0) st.push('armour'); else if (d.cut > 0) st.push('armourBreak');
-    const icons = st.map(a => api.ailmentIcon?.(a)).filter(Boolean).map(s => `<img src="${esc(s)}">`).join('');
+    const hex = [d.mark, d.curse, ...d.hexes || []].filter(Boolean).map(x => api.info?.({ name: x.name })?.buff);   // and its Mark and Curses (their buff icons), as the game's
+    const icons = [...new Set([...st.map(a => api.ailmentIcon?.(a)), ...hex])].filter(Boolean).map(s => `<img src="${esc(s)}">`).join('');
     put(tgtEl, `<div style="color:${RARE[d.stat.rarity] || RARE.normal}">${esc(d.mon.name)}</div><div class="s-tbar"><i style="width:${p(d.life, d.max)}%"></i>${d.blood > 0 ? `<b style="left:${p(d.life, d.max)}%;width:${p(Math.min(d.blood, d.max - d.life), d.max)}%"></b>` : ''}${d.maxEs > 0 ? `<u style="width:${p(d.es, d.maxEs)}%"></u>` : ''}<span>${short(Math.ceil(d.life + d.es))}/${short(d.max + d.maxEs)}</span></div>${icons ? `<div class="s-ticons">${icons}</div>` : ''}<small>${t('Lv. {0}', d.level)}</small>`);
   }
   // Infernalist's Pyromantic Pact: a mana cost adds its share as Infernal Flame instead (up to your maximum mana); at the

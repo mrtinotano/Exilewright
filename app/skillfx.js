@@ -72,6 +72,7 @@ const NAMED = {
   'Contagion': { spread: true },
   'Living Bomb': { kind: 'mark', bomb: true }, Untether: { kind: 'mark', bomb: true },
   'Flicker Strike': { dash: true },
+  'Hand of Chayula': { dash: true },   // it dashes to the enemy (its base_melee_dash_range)
   'Lightning Spear': { explodes: false, aoe: false },   // its radius is where its bolts seek (scene.js spearBurst)
   'Incendiary Shot': { aoe: false, explodes: false },
   'Permafrost Bolts': { aoe: false, explodes: false },   // its area is the cone behind its final target (scene.js incCone)

@@ -23865,6 +23865,128 @@
    "meta_support": {
     "generic_ongoing_trigger_1_maximum_energy_per_Xms_total_cast_time": 10
    },
+   "meta_support_levels": {
+    "1": {
+     "damage_+%": 10
+    },
+    "2": {
+     "damage_+%": 20
+    },
+    "3": {
+     "damage_+%": 30
+    },
+    "4": {
+     "damage_+%": 40
+    },
+    "5": {
+     "damage_+%": 50
+    },
+    "6": {
+     "damage_+%": 60
+    },
+    "7": {
+     "damage_+%": 70
+    },
+    "8": {
+     "damage_+%": 80
+    },
+    "9": {
+     "damage_+%": 90
+    },
+    "10": {
+     "damage_+%": 100
+    },
+    "11": {
+     "damage_+%": 110
+    },
+    "12": {
+     "damage_+%": 120
+    },
+    "13": {
+     "damage_+%": 130
+    },
+    "14": {
+     "damage_+%": 140
+    },
+    "15": {
+     "damage_+%": 150
+    },
+    "16": {
+     "damage_+%": 160
+    },
+    "17": {
+     "damage_+%": 170
+    },
+    "18": {
+     "damage_+%": 180
+    },
+    "19": {
+     "damage_+%": 190
+    },
+    "20": {
+     "damage_+%": 200
+    },
+    "21": {
+     "damage_+%": 210
+    },
+    "22": {
+     "damage_+%": 220
+    },
+    "23": {
+     "damage_+%": 230
+    },
+    "24": {
+     "damage_+%": 240
+    },
+    "25": {
+     "damage_+%": 250
+    },
+    "26": {
+     "damage_+%": 260
+    },
+    "27": {
+     "damage_+%": 270
+    },
+    "28": {
+     "damage_+%": 280
+    },
+    "29": {
+     "damage_+%": 290
+    },
+    "30": {
+     "damage_+%": 300
+    },
+    "31": {
+     "damage_+%": 310
+    },
+    "32": {
+     "damage_+%": 320
+    },
+    "33": {
+     "damage_+%": 330
+    },
+    "34": {
+     "damage_+%": 340
+    },
+    "35": {
+     "damage_+%": 350
+    },
+    "36": {
+     "damage_+%": 360
+    },
+    "37": {
+     "damage_+%": 370
+    },
+    "38": {
+     "damage_+%": 380
+    },
+    "39": {
+     "damage_+%": 390
+    },
+    "40": {
+     "damage_+%": 400
+    }
+   },
    "csd": "data/statdescriptions/specific_skill_stat_descriptions/cast_fire_spell_on_hit.csd"
   },
   "Manifest Weapon": {
@@ -30634,6 +30756,128 @@
    },
    "meta_support": {
     "generic_ongoing_trigger_1_maximum_energy_per_Xms_total_cast_time": 10
+   },
+   "meta_support_levels": {
+    "1": {
+     "damage_+%": 10
+    },
+    "2": {
+     "damage_+%": 20
+    },
+    "3": {
+     "damage_+%": 30
+    },
+    "4": {
+     "damage_+%": 40
+    },
+    "5": {
+     "damage_+%": 50
+    },
+    "6": {
+     "damage_+%": 60
+    },
+    "7": {
+     "damage_+%": 70
+    },
+    "8": {
+     "damage_+%": 80
+    },
+    "9": {
+     "damage_+%": 90
+    },
+    "10": {
+     "damage_+%": 100
+    },
+    "11": {
+     "damage_+%": 110
+    },
+    "12": {
+     "damage_+%": 120
+    },
+    "13": {
+     "damage_+%": 130
+    },
+    "14": {
+     "damage_+%": 140
+    },
+    "15": {
+     "damage_+%": 150
+    },
+    "16": {
+     "damage_+%": 160
+    },
+    "17": {
+     "damage_+%": 170
+    },
+    "18": {
+     "damage_+%": 180
+    },
+    "19": {
+     "damage_+%": 190
+    },
+    "20": {
+     "damage_+%": 200
+    },
+    "21": {
+     "damage_+%": 210
+    },
+    "22": {
+     "damage_+%": 220
+    },
+    "23": {
+     "damage_+%": 230
+    },
+    "24": {
+     "damage_+%": 240
+    },
+    "25": {
+     "damage_+%": 250
+    },
+    "26": {
+     "damage_+%": 260
+    },
+    "27": {
+     "damage_+%": 270
+    },
+    "28": {
+     "damage_+%": 280
+    },
+    "29": {
+     "damage_+%": 290
+    },
+    "30": {
+     "damage_+%": 300
+    },
+    "31": {
+     "damage_+%": 310
+    },
+    "32": {
+     "damage_+%": 320
+    },
+    "33": {
+     "damage_+%": 330
+    },
+    "34": {
+     "damage_+%": 340
+    },
+    "35": {
+     "damage_+%": 350
+    },
+    "36": {
+     "damage_+%": 360
+    },
+    "37": {
+     "damage_+%": 370
+    },
+    "38": {
+     "damage_+%": 380
+    },
+    "39": {
+     "damage_+%": 390
+    },
+    "40": {
+     "damage_+%": 400
+    }
    },
    "csd": "data/statdescriptions/specific_skill_stat_descriptions/cast_lightning_spell_on_hit.csd"
   },
@@ -63484,7 +63728,169 @@
     ],
     "cast_time_ms": 0
    },
-   "meta_support": null
+   "meta_support": null,
+   "meta_support_levels": {
+    "1": {
+     "support_blasphemy_curse_effect_+%_final": -50,
+     "active_skill_base_area_of_effect_radius": 10
+    },
+    "2": {
+     "support_blasphemy_curse_effect_+%_final": -50,
+     "active_skill_base_area_of_effect_radius": 10
+    },
+    "3": {
+     "support_blasphemy_curse_effect_+%_final": -49,
+     "active_skill_base_area_of_effect_radius": 10
+    },
+    "4": {
+     "support_blasphemy_curse_effect_+%_final": -49,
+     "active_skill_base_area_of_effect_radius": 10
+    },
+    "5": {
+     "support_blasphemy_curse_effect_+%_final": -48,
+     "active_skill_base_area_of_effect_radius": 10
+    },
+    "6": {
+     "support_blasphemy_curse_effect_+%_final": -48,
+     "active_skill_base_area_of_effect_radius": 10
+    },
+    "7": {
+     "support_blasphemy_curse_effect_+%_final": -47,
+     "active_skill_base_area_of_effect_radius": 10
+    },
+    "8": {
+     "support_blasphemy_curse_effect_+%_final": -47,
+     "active_skill_base_area_of_effect_radius": 10
+    },
+    "9": {
+     "support_blasphemy_curse_effect_+%_final": -46,
+     "active_skill_base_area_of_effect_radius": 10
+    },
+    "10": {
+     "support_blasphemy_curse_effect_+%_final": -46,
+     "active_skill_base_area_of_effect_radius": 10
+    },
+    "11": {
+     "support_blasphemy_curse_effect_+%_final": -45,
+     "active_skill_base_area_of_effect_radius": 10
+    },
+    "12": {
+     "support_blasphemy_curse_effect_+%_final": -45,
+     "active_skill_base_area_of_effect_radius": 10
+    },
+    "13": {
+     "support_blasphemy_curse_effect_+%_final": -44,
+     "active_skill_base_area_of_effect_radius": 10
+    },
+    "14": {
+     "support_blasphemy_curse_effect_+%_final": -44,
+     "active_skill_base_area_of_effect_radius": 10
+    },
+    "15": {
+     "support_blasphemy_curse_effect_+%_final": -43,
+     "active_skill_base_area_of_effect_radius": 10
+    },
+    "16": {
+     "support_blasphemy_curse_effect_+%_final": -43,
+     "active_skill_base_area_of_effect_radius": 10
+    },
+    "17": {
+     "support_blasphemy_curse_effect_+%_final": -42,
+     "active_skill_base_area_of_effect_radius": 10
+    },
+    "18": {
+     "support_blasphemy_curse_effect_+%_final": -42,
+     "active_skill_base_area_of_effect_radius": 10
+    },
+    "19": {
+     "support_blasphemy_curse_effect_+%_final": -41,
+     "active_skill_base_area_of_effect_radius": 10
+    },
+    "20": {
+     "support_blasphemy_curse_effect_+%_final": -41,
+     "active_skill_base_area_of_effect_radius": 10
+    },
+    "21": {
+     "support_blasphemy_curse_effect_+%_final": -40,
+     "active_skill_base_area_of_effect_radius": 10
+    },
+    "22": {
+     "support_blasphemy_curse_effect_+%_final": -40,
+     "active_skill_base_area_of_effect_radius": 10
+    },
+    "23": {
+     "support_blasphemy_curse_effect_+%_final": -39,
+     "active_skill_base_area_of_effect_radius": 10
+    },
+    "24": {
+     "support_blasphemy_curse_effect_+%_final": -39,
+     "active_skill_base_area_of_effect_radius": 10
+    },
+    "25": {
+     "support_blasphemy_curse_effect_+%_final": -38,
+     "active_skill_base_area_of_effect_radius": 10
+    },
+    "26": {
+     "support_blasphemy_curse_effect_+%_final": -38,
+     "active_skill_base_area_of_effect_radius": 10
+    },
+    "27": {
+     "support_blasphemy_curse_effect_+%_final": -37,
+     "active_skill_base_area_of_effect_radius": 10
+    },
+    "28": {
+     "support_blasphemy_curse_effect_+%_final": -37,
+     "active_skill_base_area_of_effect_radius": 10
+    },
+    "29": {
+     "support_blasphemy_curse_effect_+%_final": -36,
+     "active_skill_base_area_of_effect_radius": 10
+    },
+    "30": {
+     "support_blasphemy_curse_effect_+%_final": -36,
+     "active_skill_base_area_of_effect_radius": 10
+    },
+    "31": {
+     "support_blasphemy_curse_effect_+%_final": -36,
+     "active_skill_base_area_of_effect_radius": 10
+    },
+    "32": {
+     "support_blasphemy_curse_effect_+%_final": -35,
+     "active_skill_base_area_of_effect_radius": 10
+    },
+    "33": {
+     "support_blasphemy_curse_effect_+%_final": -35,
+     "active_skill_base_area_of_effect_radius": 10
+    },
+    "34": {
+     "support_blasphemy_curse_effect_+%_final": -35,
+     "active_skill_base_area_of_effect_radius": 10
+    },
+    "35": {
+     "support_blasphemy_curse_effect_+%_final": -35,
+     "active_skill_base_area_of_effect_radius": 10
+    },
+    "36": {
+     "support_blasphemy_curse_effect_+%_final": -34,
+     "active_skill_base_area_of_effect_radius": 10
+    },
+    "37": {
+     "support_blasphemy_curse_effect_+%_final": -34,
+     "active_skill_base_area_of_effect_radius": 10
+    },
+    "38": {
+     "support_blasphemy_curse_effect_+%_final": -34,
+     "active_skill_base_area_of_effect_radius": 10
+    },
+    "39": {
+     "support_blasphemy_curse_effect_+%_final": -34,
+     "active_skill_base_area_of_effect_radius": 10
+    },
+    "40": {
+     "support_blasphemy_curse_effect_+%_final": -33,
+     "active_skill_base_area_of_effect_radius": 10
+    }
+   }
   },
   "Infernal Cry": {
    "quality": {
@@ -86973,6 +87379,168 @@
    "meta_support": {
     "chance_to_cast_on_bear_warcry_%": 100,
     "base_skill_area_of_effect_+%": 50
+   },
+   "meta_support_levels": {
+    "1": {
+     "warcry_grant_damage_+%_to_exerted_attacks": 30,
+     "damage_+%": 30
+    },
+    "2": {
+     "warcry_grant_damage_+%_to_exerted_attacks": 33,
+     "damage_+%": 33
+    },
+    "3": {
+     "warcry_grant_damage_+%_to_exerted_attacks": 36,
+     "damage_+%": 36
+    },
+    "4": {
+     "warcry_grant_damage_+%_to_exerted_attacks": 39,
+     "damage_+%": 39
+    },
+    "5": {
+     "warcry_grant_damage_+%_to_exerted_attacks": 42,
+     "damage_+%": 42
+    },
+    "6": {
+     "warcry_grant_damage_+%_to_exerted_attacks": 45,
+     "damage_+%": 45
+    },
+    "7": {
+     "warcry_grant_damage_+%_to_exerted_attacks": 48,
+     "damage_+%": 48
+    },
+    "8": {
+     "warcry_grant_damage_+%_to_exerted_attacks": 51,
+     "damage_+%": 51
+    },
+    "9": {
+     "warcry_grant_damage_+%_to_exerted_attacks": 54,
+     "damage_+%": 54
+    },
+    "10": {
+     "warcry_grant_damage_+%_to_exerted_attacks": 57,
+     "damage_+%": 57
+    },
+    "11": {
+     "warcry_grant_damage_+%_to_exerted_attacks": 60,
+     "damage_+%": 60
+    },
+    "12": {
+     "warcry_grant_damage_+%_to_exerted_attacks": 63,
+     "damage_+%": 63
+    },
+    "13": {
+     "warcry_grant_damage_+%_to_exerted_attacks": 66,
+     "damage_+%": 66
+    },
+    "14": {
+     "warcry_grant_damage_+%_to_exerted_attacks": 69,
+     "damage_+%": 69
+    },
+    "15": {
+     "warcry_grant_damage_+%_to_exerted_attacks": 72,
+     "damage_+%": 72
+    },
+    "16": {
+     "warcry_grant_damage_+%_to_exerted_attacks": 75,
+     "damage_+%": 75
+    },
+    "17": {
+     "warcry_grant_damage_+%_to_exerted_attacks": 78,
+     "damage_+%": 78
+    },
+    "18": {
+     "warcry_grant_damage_+%_to_exerted_attacks": 81,
+     "damage_+%": 81
+    },
+    "19": {
+     "warcry_grant_damage_+%_to_exerted_attacks": 84,
+     "damage_+%": 84
+    },
+    "20": {
+     "warcry_grant_damage_+%_to_exerted_attacks": 87,
+     "damage_+%": 87
+    },
+    "21": {
+     "warcry_grant_damage_+%_to_exerted_attacks": 90,
+     "damage_+%": 90
+    },
+    "22": {
+     "warcry_grant_damage_+%_to_exerted_attacks": 93,
+     "damage_+%": 93
+    },
+    "23": {
+     "warcry_grant_damage_+%_to_exerted_attacks": 96,
+     "damage_+%": 96
+    },
+    "24": {
+     "warcry_grant_damage_+%_to_exerted_attacks": 99,
+     "damage_+%": 99
+    },
+    "25": {
+     "warcry_grant_damage_+%_to_exerted_attacks": 102,
+     "damage_+%": 102
+    },
+    "26": {
+     "warcry_grant_damage_+%_to_exerted_attacks": 105,
+     "damage_+%": 105
+    },
+    "27": {
+     "warcry_grant_damage_+%_to_exerted_attacks": 108,
+     "damage_+%": 108
+    },
+    "28": {
+     "warcry_grant_damage_+%_to_exerted_attacks": 111,
+     "damage_+%": 111
+    },
+    "29": {
+     "warcry_grant_damage_+%_to_exerted_attacks": 114,
+     "damage_+%": 114
+    },
+    "30": {
+     "warcry_grant_damage_+%_to_exerted_attacks": 117,
+     "damage_+%": 117
+    },
+    "31": {
+     "warcry_grant_damage_+%_to_exerted_attacks": 118,
+     "damage_+%": 118
+    },
+    "32": {
+     "warcry_grant_damage_+%_to_exerted_attacks": 120,
+     "damage_+%": 120
+    },
+    "33": {
+     "warcry_grant_damage_+%_to_exerted_attacks": 121,
+     "damage_+%": 121
+    },
+    "34": {
+     "warcry_grant_damage_+%_to_exerted_attacks": 123,
+     "damage_+%": 123
+    },
+    "35": {
+     "warcry_grant_damage_+%_to_exerted_attacks": 124,
+     "damage_+%": 124
+    },
+    "36": {
+     "warcry_grant_damage_+%_to_exerted_attacks": 126,
+     "damage_+%": 126
+    },
+    "37": {
+     "warcry_grant_damage_+%_to_exerted_attacks": 127,
+     "damage_+%": 127
+    },
+    "38": {
+     "warcry_grant_damage_+%_to_exerted_attacks": 129,
+     "damage_+%": 129
+    },
+    "39": {
+     "warcry_grant_damage_+%_to_exerted_attacks": 130,
+     "damage_+%": 130
+    },
+    "40": {
+     "warcry_grant_damage_+%_to_exerted_attacks": 132,
+     "damage_+%": 132
+    }
    },
    "csd": "data/statdescriptions/specific_skill_stat_descriptions/ferocious_roar.csd"
   },
@@ -120665,6 +121233,168 @@
     "global_always_hit"
    ],
    "meta_support": null,
+   "meta_support_levels": {
+    "1": {
+     "base_curse_duration_+%": 100,
+     "mark_effect_+%": 20
+    },
+    "2": {
+     "base_curse_duration_+%": 100,
+     "mark_effect_+%": 20
+    },
+    "3": {
+     "base_curse_duration_+%": 100,
+     "mark_effect_+%": 21
+    },
+    "4": {
+     "base_curse_duration_+%": 100,
+     "mark_effect_+%": 21
+    },
+    "5": {
+     "base_curse_duration_+%": 100,
+     "mark_effect_+%": 22
+    },
+    "6": {
+     "base_curse_duration_+%": 100,
+     "mark_effect_+%": 22
+    },
+    "7": {
+     "base_curse_duration_+%": 100,
+     "mark_effect_+%": 23
+    },
+    "8": {
+     "base_curse_duration_+%": 100,
+     "mark_effect_+%": 23
+    },
+    "9": {
+     "base_curse_duration_+%": 100,
+     "mark_effect_+%": 24
+    },
+    "10": {
+     "base_curse_duration_+%": 100,
+     "mark_effect_+%": 24
+    },
+    "11": {
+     "base_curse_duration_+%": 100,
+     "mark_effect_+%": 25
+    },
+    "12": {
+     "base_curse_duration_+%": 100,
+     "mark_effect_+%": 25
+    },
+    "13": {
+     "base_curse_duration_+%": 100,
+     "mark_effect_+%": 26
+    },
+    "14": {
+     "base_curse_duration_+%": 100,
+     "mark_effect_+%": 26
+    },
+    "15": {
+     "base_curse_duration_+%": 100,
+     "mark_effect_+%": 27
+    },
+    "16": {
+     "base_curse_duration_+%": 100,
+     "mark_effect_+%": 27
+    },
+    "17": {
+     "base_curse_duration_+%": 100,
+     "mark_effect_+%": 28
+    },
+    "18": {
+     "base_curse_duration_+%": 100,
+     "mark_effect_+%": 28
+    },
+    "19": {
+     "base_curse_duration_+%": 100,
+     "mark_effect_+%": 29
+    },
+    "20": {
+     "base_curse_duration_+%": 100,
+     "mark_effect_+%": 29
+    },
+    "21": {
+     "base_curse_duration_+%": 100,
+     "mark_effect_+%": 30
+    },
+    "22": {
+     "base_curse_duration_+%": 100,
+     "mark_effect_+%": 30
+    },
+    "23": {
+     "base_curse_duration_+%": 100,
+     "mark_effect_+%": 31
+    },
+    "24": {
+     "base_curse_duration_+%": 100,
+     "mark_effect_+%": 31
+    },
+    "25": {
+     "base_curse_duration_+%": 100,
+     "mark_effect_+%": 32
+    },
+    "26": {
+     "base_curse_duration_+%": 100,
+     "mark_effect_+%": 32
+    },
+    "27": {
+     "base_curse_duration_+%": 100,
+     "mark_effect_+%": 33
+    },
+    "28": {
+     "base_curse_duration_+%": 100,
+     "mark_effect_+%": 33
+    },
+    "29": {
+     "base_curse_duration_+%": 100,
+     "mark_effect_+%": 34
+    },
+    "30": {
+     "base_curse_duration_+%": 100,
+     "mark_effect_+%": 34
+    },
+    "31": {
+     "base_curse_duration_+%": 100,
+     "mark_effect_+%": 35
+    },
+    "32": {
+     "base_curse_duration_+%": 100,
+     "mark_effect_+%": 35
+    },
+    "33": {
+     "base_curse_duration_+%": 100,
+     "mark_effect_+%": 36
+    },
+    "34": {
+     "base_curse_duration_+%": 100,
+     "mark_effect_+%": 36
+    },
+    "35": {
+     "base_curse_duration_+%": 100,
+     "mark_effect_+%": 37
+    },
+    "36": {
+     "base_curse_duration_+%": 100,
+     "mark_effect_+%": 37
+    },
+    "37": {
+     "base_curse_duration_+%": 100,
+     "mark_effect_+%": 38
+    },
+    "38": {
+     "base_curse_duration_+%": 100,
+     "mark_effect_+%": 38
+    },
+    "39": {
+     "base_curse_duration_+%": 100,
+     "mark_effect_+%": 39
+    },
+    "40": {
+     "base_curse_duration_+%": 100,
+     "mark_effect_+%": 39
+    }
+   },
    "csd": "data/statdescriptions/specific_skill_stat_descriptions/hand_of_chayula.csd"
   },
   "Time of Need": {

@@ -1331,6 +1331,11 @@ export function skill(g, b, treeGear) {
   const T = [...PT ? PT.types || [] : [...G.types || [], ...!g.asHit && d.hit?.types || []], ...own.includes('meta') ? [] : metaAdds(b, g)];
   const sp = (g.supports || []).filter((n, i, a) => !T.length || GEM[n] && canSupport(GEM[n], new Set([...T, ...a.flatMap((m, j) => j === i ? [] : GEM[m]?.adds || [])])));   // those that apply to it
   const { sum, fin, mods, finals, twice = new Set(), own: supOwn = {} } = withSupports({ ...g, supports: sp }, treeGear, b?.wset);
+  // the meta gem's own support part, per its level, for the skills in it (Hand of Chayula: increased effect of its Marks
+  // and duration of its Curses; Cast on Hit's increased damage). Its "more" and Blasphemy's radius are read elsewhere
+  const gi = (b.gems || []).indexOf(g), meta = usedBy(b, gi >= 0 ? gi : (b.gems || []).findIndex(x => x.name === g.name));
+  const ML = meta && SK.skills[meta.name]?.meta_support_levels, MS = ML && (ML[meta.level || 1] || Object.values(ML).at(-1));
+  for (const [k, x] of Object.entries(MS || {})) if (!k.endsWith('_final') && k !== 'active_skill_base_area_of_effect_radius') sum[k] = (sum[k] || 0) + x;
   const st = { ...gemStats(g, sum, true), ...g.base };   // g.base: a triggered skill's base damage that comes from elsewhere (out.trig)
   for (const [k, x] of Object.entries(st._mods)) if (k.endsWith('_final')) { fin[k] = (fin[k] || 0) + x; finals[k] = (finals[k] || 0) + x; } else sum[k] = (sum[k] || 0) + x;   // its quality's modifiers
   // a totem that is not a meta gem uses the gem's own attack or spell itself (Shockwave Totem's quake, Artillery
@@ -1377,7 +1382,7 @@ export function skill(g, b, treeGear) {
   // Mortar Cannon placed, no Rage (16/11): 2.7% under this. Your Rage is not the totem's (below). note: the gem before it,
   // a link of its own if a build breaks it
   // g may be a copy with other supports (the Optimizer's): the build's gem of that name then
-  const gi = (b.gems || []).indexOf(g), meta = usedBy(b, gi >= 0 ? gi : (b.gems || []).findIndex(x => x.name === g.name)), byTotem = meta && SK.skills[meta.name]?.totem || ownTotem;
+  const byTotem = meta && SK.skills[meta.name]?.totem || ownTotem;
   // a part or the hit has the gem's tags its own types have: Ancestral Cry's Volcanic Steps is no projectile, its
   // Eruption no melee attack (Pursuit's "cannot deal projectile damage" is not for the steps)
   const KT = { projectile: 'Projectile', melee: 'Melee', attack: 'Attack', spell: 'Spell' }, mine = PT?.types?.length ? own.filter(x => !KT[x] || PT.types.includes(KT[x])) : own;
