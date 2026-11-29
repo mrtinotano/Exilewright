@@ -2104,8 +2104,7 @@ export function initScene(el, api) {
   // drawn as a lilac glow, the scene having no copy of you; the ribbons' heights are the scene's
   const FPL = { copy: 0xcbb3ff, wisp: 0x0a0a10, sheen: 0xccccff };
   function fpSave() {
-    const c = { x: pp.x, y: 1.1, z: pp.z };
-    fx.glow(c, 1.3, FPL.copy, .35, 1.6); fx.ring(pp, .3, 2.2, FPL.copy, .35, { a: .7 });
+    fx.glow({ x: pp.x, y: 1.1, z: pp.z }, 1.3, FPL.copy, .35, 1.6); fx.ring(pp, .3, 2.2, FPL.copy, .35, { a: .7 });
     for (let k = 0; k < 4; k++) { const a = k * TAU / 4 + rnd(-.4, .4); fx.streak(V(pp.x + Math.sin(a) * .4, rnd(.2, .6), pp.z + Math.cos(a) * .4), V(pp.x + Math.sin(a) * 1.4, rnd(2, 3), pp.z + Math.cos(a) * 1.4), FPL.copy, rnd(.5, .7), .05, 1.6); }
   }
   function fpLook(dt) {
@@ -2476,7 +2475,7 @@ export function initScene(el, api) {
   function chain(from, d, S, n, seen = new Set(), mult = 1) {
     const to = chest(d), R = sh(S).chainRange || SIM.chainRange;
     if (!seen.size && S.els?.includes('lightning') && Math.random() * 100 < (S.dmg?.sum?.['lightning_skill_additional_chain_chance_%'] || 0)) n++;   // the tree's chance for Lightning skills to chain once more
-    if (S.name === 'Arc' && S.el === 'lightning') arcLook(from, to, !seen.size); else if (S.expr) exBolt(from, to); else { fx.bolt(from, to, S.el, .18); fx.flash(to, S.el, 12, .2, 6); }
+    if (S.name === 'Arc' && S.el === 'lightning') arcLook(from, to, !seen.size); else if (S.expr) exBolt(from, to); else if (S.name === 'Galvanic Field') galvBeam(from, to); else { fx.bolt(from, to, S.el, .18); fx.flash(to, S.el, 12, .2, 6); }
     const cst = S.dmg?.stats || {}, RC = cst['active_skill_projectile_damage_+%_final_for_each_remaining_chain'] || 0;   // Arc's quality: more per chain it has left
     seen.add(d); hit(d, S, { mult: mult * (1 + (S.perChain || 0) * (S.chained || 0) / 100) * (1 + RC * Math.max(0, n) / 100) });   // Crescendo Arrows: per time it has Chained
     const free = d.curse && flagOf(S.name, 'always_chain_from_cursed_enemies');   // Coiling Bolts: through any number of Cursed targets
@@ -7371,7 +7370,7 @@ export function initScene(el, api) {
   function kaomLook(dt) {
     const on = me.kaom && time < me.kaom.until, k = kaomK = Math.max(0, Math.min(1, kaomK + (on ? dt * 4 : -dt * 2))), sk = me.skin, ch = time < (me.chayula?.until ?? -9);
     let w = sk ? Math.max(0, 1 - (time - sk.at) / sk.dur) : 0;
-    const bz = berserkLook(); convLook(dt); palmLook(dt); auraLook(dt); fpLook(dt); confluxLook(dt); eaRods(dt);
+    const bz = berserkLook(); convLook(dt); palmLook(dt); auraLook(dt); fpLook(dt); galvLook(dt); confluxLook(dt); eaRods(dt);
     if (w) WG.set(sk.hex); else if (ch) { w = .6; WG.set(CHAYULA.skin); }   // Archon of Chayula's
     else if (bz) { w = bz; WG.set(BERSERK.skin); }   // Berserk: red over you while you have Rage
     const BR = empower.find(e => e.type === 'repeat' && e.name === 'Barrage');   // Barrage Empowering: your weapon glows
@@ -7560,14 +7559,32 @@ export function initScene(el, api) {
   // Galvanic Field: a buff that raises your shock chance; shocking an enemy consumes it to attach its orb to that enemy,
   // which fires a chaining bolt at an enemy within its secondary radius every beam delay until it expires
   // note: the buff's own duration is not in its data, it lasts until a shock consumes it
+  // its look (lightning_galvanic_field, shock_plasmacharge): while you have the buff, little blue bolts dropping off your
+  // hands with a glow (hand_buffs: hands_dropbolt, Lightning Color 0.049 / 0.063 / 0.284, 0.25-0.45 s; sphere_glow
+  // 0.26 / 0.299 / 0.65); as a shock consumes it a surge leaves you (player_Surge, 0.6 s) and the orb bursts out on the enemy
+  // in a flash and a ring of light (sphere_flash, sphere_flare: hue 0.25 / 0.325 / 1), then hangs over it, its glows
+  // flickering (8 of 0.1-0.25 s) and bolts dropping from it (sphere_dropbolt 0.15-0.55 s), tendrils of lightning on the
+  // enemy (plasmaShock's shockBolts, about 2 a second); its bolts a white-blue beam (lightning_strike, 0.45 s).
+  // note: one hand, the scene's player having one
+  const GALV = { bolt: 0x2e3bff, glow: 0x6675ff, flare: 0x4053ff, beam: 0xc8d0ff };
+  function galvLook(dt) {
+    if (!me.galv || Math.random() > dt * 8) return;
+    const h = hand(); fx.bolt(h, V(h.x + rnd(-.15, .15), h.y - rnd(.2, .45), h.z + rnd(-.15, .15)), GALV.bolt, rnd(.25, .45), .012); fx.glow(h, .25, GALV.glow, rnd(.1, .25), 2);
+  }
+  function galvBeam(from, to) { fx.bolt(from, to, GALV.beam, .45, .03); fx.bolt(from, to, GALV.bolt, .3, .06); fx.flash(to, GALV.glow, 12, .2, 6); }
   K.galvanic = S => { me.galv = S; say(t('{0} active', S.label), 'lightning'); };
   function galvanic(d) {
-    const S = me.galv, st = S.dmg.stats, m = fx.orb('lightning', .2); me.galv = null;
+    const S = me.galv, st = S.dmg.stats, m = fx.orb(GALV.glow, .2); me.galv = null;
+    fx.glow(V(pp.x, 1.2, pp.z), 1, GALV.glow, .6, 1.6); fx.flash(V(d.pos.x, 2.4, d.pos.z), 'white', 14, .1, 8); fx.ring(V(d.pos.x, 2.4, d.pos.z), .2, 1.2, GALV.flare, .25, { a: .8 });
     limit(o => o.galvOf, st.galvanic_field_maximum_number_of_spheres, S);
     let tk = 0;
     thing(m, durOf(S), { galvOf: 1, name: S.name, tick(dt, e) {
       if (d.dead) { e.dead = true; return; }
-      m.position.set(d.pos.x, 2.4, d.pos.z); if ((tk -= dt) > 0) return;
+      m.position.set(d.pos.x, 2.4, d.pos.z);
+      if (Math.random() < dt * 32) fx.glow(m.position, rnd(.3, .6), GALV.glow, rnd(.1, .25), 2);
+      if (Math.random() < dt * 6) fx.bolt(m.position.clone(), V(d.pos.x + rnd(-.4, .4), rnd(.6, 1.6), d.pos.z + rnd(-.4, .4)), GALV.bolt, rnd(.15, .55), .015);
+      if (Math.random() < dt * 2) { const c = chest(d); fx.bolt(c, V(c.x + rnd(-.5, .5), c.y + rnd(-.5, .5), c.z + rnd(-.5, .5)), GALV.beam, .25, .012); }
+      if ((tk -= dt) > 0) return;
       const q = near(d.pos, radOf(S)); if (!q) return;
       tk = st.base_galvanic_field_beam_delay_ms / 1000; chain(m.position.clone(), q, { ...S, self: e, src: 'orb' }, chainsOf(S));
     } });
