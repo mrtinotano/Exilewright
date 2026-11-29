@@ -5197,24 +5197,24 @@ export function initScene(el, api) {
       if (n > 1) { const fs = (S.dmg?.stats?.fixed_projectile_spread || 0) * Math.PI / 180 / (n - 1);
         for (let k = 0; k < n; k++) { const a = (k - (n - 1) / 2) * fs, cs = Math.cos(a), sn = Math.sin(a); K.grenade({ ...S, one: true, at: { x: o.x + dx * cs + dz * sn, z: o.z + dz * cs - dx * sn } }); } return; }
       const P = S.P, c = S.at;
-      const CL = partOf(S, 'ClusterGrenadeMiniPlayer'), EG = S.name === 'Explosive Grenade', FG = S.name === 'Flash Grenade', GG = S.name === 'Gas Grenade', body = EG ? EGR.body : FG ? FGR.body : GG ? GGR.body : S.el;
-      lob(CL ? clusterShell(.11) : fx.orb(body, .11), S.origin ? V(S.origin.x, 1.5, S.origin.z) : hand(), V(c.x, .15, c.z), .55, 2.6, () => {
+      const CL = partOf(S, 'ClusterGrenadeMiniPlayer'), EG = S.name === 'Explosive Grenade', FG = S.name === 'Flash Grenade', GG = S.name === 'Gas Grenade', GR = S.name === 'Grenade', CS = CL || GR, body = EG ? EGR.body : FG ? FGR.body : GG ? GGR.body : S.el;
+      lob(CS ? clusterShell(.11) : fx.orb(body, .11), S.origin ? V(S.origin.x, 1.5, S.origin.z) : hand(), V(c.x, .15, c.z), .55, 2.6, () => {
         // Oil Grenade: it bursts in its spray of oil when its fuse runs out or when it lands on an enemy (its description)
         // note: its bounce is not simulated
         const OIL = P.ground === 'oil', oil = () => { fx.explode(c, S.A, S.el, { soft: true }); for (const d of inside(c, S.A)) { expo(d, ELEM, expoMag(S)); d.wob = .6; } ground(P.ground, c, S.A, P.dur, S); };
         if (OIL && inside(c, .25).length) return oil();
-        const m = CL ? clusterShell(.12) : fx.orb(body, .12); m.position.set(c.x, .15, c.z);
+        const m = CS ? clusterShell(.12) : fx.orb(body, .12); m.position.set(c.x, .15, c.z);
         const blow = (e, again) => {
           if (!again && Math.random() * 100 < (S.dmg?.sum?.['grenade_skill_%_chance_to_explode_twice'] || 0)) later(.3, () => blow(e, true));   // the tree's second activation
           const X = { ...S, self: e };
-          if (CL) { clusterMain(c, S.A); area(c, S.A, X); clusterMinis(S, CL, c, e); } else if (EG) { egBlast(c, S.A); area(c, S.A, X); } else if (FG) { area(c, S.A, X); fgBlast(c, S.A); } else if (OIL) oil(); else if (GG) { gasBurst(c, S.A); area(c, S.A, X); poisonCloud(S, c, S.A, 'ToxicGrenadeCloudPlayer', 'ToxicGrenadeCloudExplosionPlayer'); } else boom(c, S.A, X);
+          if (CL) { clusterMain(c, S.A); area(c, S.A, X); clusterMinis(S, CL, c, e); } else if (EG) { egBlast(c, S.A); area(c, S.A, X); } else if (FG) { area(c, S.A, X); fgBlast(c, S.A); } else if (OIL) oil(); else if (GG) { gasBurst(c, S.A); area(c, S.A, X); poisonCloud(S, c, S.A, 'ToxicGrenadeCloudPlayer', 'ToxicGrenadeCloudExplosionPlayer'); } else if (GR) { clusterMini(c, S.A); area(c, S.A, X); } else boom(c, S.A, X);   // Grenade (the Trarthan Cannon's): Cluster Grenade's grenade, its mini grenades' blast (PlayerMeleeGrenadeExplosion)
         };
         // its fuse counts from when it is fired (its 0.55 s flight off it); Explosive Fervour: it explodes where it lands
         thing(m, time < me.fervour ? .05 : sh(S).detonate ? Math.max(.05, sh(S).detonate - .55) : /Flash/.test(S.name) ? .7 : SIM.fuse, { r: .25, name: S.name,
-          tick(dt, e) { if (CL) return clusterFuse(m, dt); if (EG) return egFuse(m, dt); if (FG) return fgFuse(m, dt); m.userData.glow.scale.setScalar(.7 + Math.sin(e.s * (6 + e.s * 9)) ** 2 * 1.3); },
+          tick(dt, e) { if (CS) return clusterFuse(m, dt); if (EG) return egFuse(m, dt); if (FG) return fgFuse(m, dt); m.userData.glow.scale.setScalar(.7 + Math.sin(e.s * (6 + e.s * 9)) ** 2 * 1.3); },
           touch(by) { if (by.P.detonator && !this.dead) { this.dead = true; say(t('{0} detonates {1}', by.label, S.label), 'fire'); later(.06, () => blow(this)); } },
           end: e => blow(e) });
-      }, { spin: true, trail: CL ? CGR.ember : EG ? EGR.trail : GG ? GGR.smoke : S.el });
+      }, { spin: true, trail: CS ? CGR.ember : EG ? EGR.trail : GG ? GGR.smoke : S.el });
     },
     orb(S) {
       const P = S.P, c = S.at, R = S.A, dur = P.detonates ? sh(S).detonate || SIM.orbFuse : P.dur || SIM.lifetime;
