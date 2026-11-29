@@ -460,15 +460,28 @@ export function initScene(el, api) {
     if (d.life <= 0) { ash(d, -d.life, S); const TO = S?.src !== 'trample' && sheet().uEv?.overkill; if (TO) for (const e of inside(d.pos, 2)) if (e !== d) damage(e, takes(e, 'physical', -d.life * TO / 100), { ...S, src: 'trample' }); kill(d, S, quiet); }   // Trampletoe: its share of the overkill as physical within 2 m
   }
   // Herald of Ash: an attack (not a herald's) that overkills an enemy by its share of its maximum life explodes there,
-  // its area Burning the other enemies in it for its share of the overkill per minute, for its duration
+  // its area Igniting the other enemies in it for its share of the overkill per minute as the Ignite's base, for its
+  // duration (herald_of_ash.csd)
   function ash(d, over, S) {
     const H = S?.P?.attack && S.src !== 'herald' && onS('Herald of Ash'), st = H && H.dmg.stats;
     if (!st || over < d.max * st['herald_of_ash_overkill_threshold_%'] / 100) return;
-    const p = { x: d.pos.x, z: d.pos.z }; pop(p, H.A, 'fire'); say(t('{0} explodes on the kill', H.label), 'fire');
-    for (const e of inside(p, H.A)) if (e !== d) {
-      const v = { s: durOf(H), name: H.name, label: H.label, S: H, el: 'fire', dps: takes(e, 'fire', over * st['herald_of_ash_burning_%_overkill_damage_per_minute'] / 100 / 60, false) };
-      const o = e.dots.find(x => x.name === H.name); if (o) Object.assign(o, v); else e.dots.push(v);
-    }
+    const p = { x: d.pos.x, z: d.pos.z }; hoaBurst(p, H.A); say(t('{0} explodes on the kill', H.label), 'fire');
+    const fire = over * st['herald_of_ash_burning_%_overkill_damage_per_minute'] / GAME.ignite_per_minute;   // as a hit's fire damage, so that ailDps gives its share
+    for (const e of inside(p, H.A)) if (e !== d) inflict(e, 'ignite', H, 1, { fire }, { dur: durOf(H), eff: H.dmg.ail?.igniteEffect || 1 });
+  }
+  // its look (fire_heraldofash, herald_of_fire): while on, your weapon sheds embers (ash_blade_flames.pet: its hue
+  // 1.15 / 0.576 / 0.253, 1.8-2.5 s) over a shimmer; the explosion (onkill_AoE_01: hof_onkill_aoe01.pet) a burst of
+  // flames over its area rising and growing for 0.5 s (fireBurst_01, additive), a heat haze for 0.35 s, embers thrown
+  // every way for 1.5 s, and wisps of ash glowing 1 / 0.675 / 0.407 for 0.7-1.3 s. note: how many flames, embers and
+  // wisps, and the flames' colours (its texture's, from the game's screenshot), the scene's
+  const HOA = { ember: 0xff7f37, ash: 0xffac68, soot: 0x050404, flame: 0xffc04a, flame2: 0xff4510 };
+  function hoaBurst(p, R) {
+    const q = { x: p.x, y: .6, z: p.z };
+    fx.flash(q, HOA.flame, 10 + R * 8, .25, 5); fx.glow(q, R * 1.2, HOA.flame2, .5, 2.5);
+    fx.emit(Math.round(30 + R * 30), { p: { x: p.x, y: .2, z: p.z }, r: R * .9, v: .4, up: 2.4, life: rnd(.4, .7), size: .45 + R * .25, grow: 1.4, c: HOA.flame, c2: HOA.flame2, k: 2.2, drag: 2 });
+    fx.emit(40, { p: q, r: R * .3, v: R * 2, up: 1.5, life: 1.5, size: .05, c: HOA.ember, c2: HOA.flame2, k: 2.4, g: 1, drag: 1 });
+    fx.emit(10, { p: q, r: R * .4, v: R * .5, up: 1.5, life: rnd(.7, 1.3), size: .5, grow: 1.8, c: HOA.soot, smoke: true, a: .5, drag: 1.2 });
+    fx.emit(16, { p: q, r: R * .4, v: R, up: 1.5, life: rnd(.7, 1.3), size: .08, c: HOA.ash, c2: HOA.ember, k: 2.4, g: -.5, drag: 1.2 });
   }
   function pay(d, S, s, consumed) {
     const c = PIP[s];
@@ -5665,6 +5678,7 @@ export function initScene(el, api) {
       }
       else if (S.kind === 'minion' && !S.dmg?.stats?.skill_raging_spirits_max_per_action && !S.dmg?.stats?.max_azmerian_swarms && !S.dmg?.stats?.maximum_corpse_beetles_allowed && !S.dmg?.stats?.base_number_of_verisium_runes_allowed) for (let i = 0; i < (k === 'Rhoa Mount' || k === 'Spectre: {0}' || S.dmg.cmd ? 1 : S.dmg.stats?.skill_wolf_pack_size || S.dmg.stats?.skill_hyena_cackle_size || S.dmg.stats?.skill_desired_amount_override || 2); i++) T.objs.push(minion(S, { x: pp.x + rnd(-1.5, 1.5), z: pp.z + rnd(-1.5, 1.5) }, Infinity, k === 'Azmerian Wolf' ? { look: wolfLook() } : k === 'Wolf Pack' ? { look: wolfLook(WOLFC, 1.2, wolfIn) } : k === 'Cackling Companions' ? { look: hyenaLook(S) } : {}));
       // (Alchemist's Boon, Align Fate: nothing on you while they are on, as the game's: only what they do, fx.boon, visage)
+      else if (k === 'Herald of Ash');   // its look: its weapon's embers (hoaBurst)
       else if (S.kind === 'herald') T.decal = fx.decal(pp, .9, 'rune', S.el, { a: .7, spin: 1.5 });
       // Heart of Ice: a frosted ring round your Presence (aura_chilling.pet's one ring, its colour 1.3 / 1.58 / 2)
       else if (k === 'Heart of Ice') T.decal = fx.decal(pp, sheet().overgrow.r, 'ring', 0xa6c9ff, { a: .6, rot: 0 });
@@ -10391,7 +10405,8 @@ export function initScene(el, api) {
       // spells' 50% less Energy is not played: with no Energy gained there is none to spend
       if (T.cap && sheet().ritual && time - T.last >= 2) { const js = trigsOf(T); T.last = time;
         if (js.length) metaFire(T, js); }
-      if (T.kind === 'herald' && Math.random() < dt * 14) { const a = time * 3 + rnd(TAU); fx.emit(1, { p: { x: pp.x + Math.cos(a) * .8, y: rnd(.2, 1.8), z: pp.z + Math.sin(a) * .8 }, v: .1, up: .8, life: .6, size: .16, c: T.el }); }
+      if (k === 'Herald of Ash') { if (Math.random() < dt * 20) fx.emit(1, { p: hand(), r: .15, v: .15, up: .4, life: rnd(1.8, 2.5), size: .035, c: HOA.ember, k: 2.4, drag: 1 }); }
+      else if (T.kind === 'herald' && Math.random() < dt * 14) { const a = time * 3 + rnd(TAU); fx.emit(1, { p: { x: pp.x + Math.cos(a) * .8, y: rnd(.2, 1.8), z: pp.z + Math.sin(a) * .8 }, v: .1, up: .8, life: .6, size: .16, c: T.el }); }
       if (T.kind === 'field') for (const d of dummies) if (!d.dead && dist(d.pos, pp) <= T.R + SIM.body) d.flash = Math.max(d.flash, .06);
     }
     for (let i = empower.length - 1; i >= 0; i--) if (empower[i].s != null && (empower[i].s -= dt) <= 0) empower.splice(i, 1);
