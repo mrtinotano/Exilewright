@@ -2773,19 +2773,20 @@ export function initScene(el, api) {
     const q = { x: c.x, y: .5, z: c.z }, g = { x: c.x, y: .1, z: c.z };
     fx.glow(q, R * .3, FSL.blast, .13, 3); fx.glow(q, R * .4, FSL.flash, rnd(.33, .35), 2.4); fx.ring(c, .2, R * .8, FSL.ring, .33, { a: .7, k: 2.4 });
     fx.glow(q, R * .45, FSL.wind, .43, 1.8); fx.ring(c, .1, R, FSL.aoe, .3, { a: .5 });
-    for (let k = 0; k < 14; k++) { const a = rnd(TAU), l = rnd(.5, 1) * R; fx.streak(V(c.x, rnd(.2, .6), c.z), V(c.x + Math.cos(a) * l, rnd(.2, 1.4), c.z + Math.sin(a) * l), k % 2 ? FSL.wind : FSL.ring, rnd(.2, .35), .04, .6); }   // its flash's spikes (glow_flare) fx.ring(c, R * .3, R * 1.2, FSL.dust, .55, { a: .4, y: .3 });
+    for (let k = 0; k < 14; k++) { const a = rnd(TAU), l = rnd(.5, 1) * R; fx.streak(V(c.x, rnd(.2, .6), c.z), V(c.x + Math.cos(a) * l, rnd(.2, 1.4), c.z + Math.sin(a) * l), k % 2 ? FSL.wind : FSL.ring, rnd(.2, .35), .04, .6); }   // its flash's spikes (glow_flare)
+    fx.ring(c, R * .3, R * 1.2, FSL.dust, .55, { a: .4, y: .3 });
     fx.emit(Math.floor(rnd(16, 65)), { p: q, r: .2, v: R * 3, up: 2, life: rnd(.09, 1.2), size: .035, c: FSL.wind, c2: 'white', k: 2.6, g: 3, drag: 1.5 });
     fx.emit(Math.floor(rage ? rnd(64, 129) : rnd(10, 19)), { p: q, r: R * .3, v: 2, up: 2.5, life: rnd(1.85, 3.5), size: .05, c: FSL.ember, c2: FSL.wind, k: 2.4, g: 2, drag: 1 });
     fx.emit(28, { p: g, r: R * .5, v: 1.2, up: .4, life: rnd(1, 2), size: .5, grow: 1.6, c: FSL.smoke, smoke: true, a: .3, drag: 1.5 });
     fx.emit(Math.floor(rnd(5, 11)), { p: g, r: .3, v: 2, up: 2.5, life: rnd(4, 8), size: .08, c: ESH.rock, smoke: true, a: .9, g: 9, drag: .4 });
     shake = Math.max(shake, Math.min(.5, R * (rage ? .2 : .12)));
-    if (!rage) return fx.disc(c, R * 1.1, 0x0a0806, 10, { dark: true, tex: 'cracks', a: .85, hold: .6, y: .032 });
+    fx.disc(c, R * (rage ? 1.2 : 1.1), 0x0a0806, rage ? 15 : 10, { dark: true, tex: 'cracks', a: rage ? .9 : .85, hold: .6, y: .032 });
+    if (!rage) return;
     fx.flash(q, FSL.core, 20 + R * 8, .33, 4 + R * 2); fx.glow(q, R * .4, FSL.core, .28, 2.6); fx.ring(c, .2, R * 1.1, FSL.rring, 1, { a: .5, k: 2.2 });
     fx.ring(c, R * .4, R * 1.4, FSL.dust, .73, { a: .45, y: .3 }); later(.1, () => fx.ring(c, R * .6, R * 1.8, FSL.dust, 1, { a: .3, y: .5 }));
     fx.emit(40, { p: g, r: R * .8, v: 1.2, up: 1.6, life: rnd(2, 2.5), size: .6, grow: 1.6, c: ESH.dust, smoke: true, a: .35, drag: 1.2 });
     fx.emit(24, { p: g, r: R * .4, v: R * 2.5, up: .2, life: rnd(2, 3), size: .6, grow: 1.8, c: FSL.dust, smoke: true, a: .3, drag: 2, flat: true });
     fx.emit(40, { p: g, r: R * .6, v: 2.5, up: 2.5, life: rnd(5, 7), size: .08, c: ESH.rock, smoke: true, a: .9, g: 9, drag: .4 });
-    fx.disc(c, R * 1.2, 0x0a0806, 15, { dark: true, tex: 'cracks', a: .9, hold: .6, y: .032 });
   }
   // earthen objects (Earthshatter's spikes, Forge Hammer's hammer, Shield Wall's walls): up to the skill's limit, the oldest
   // goes; for its duration
