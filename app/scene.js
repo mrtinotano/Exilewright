@@ -3455,6 +3455,26 @@ export function initScene(el, api) {
     fx.emit(40, { p: q, r: .2, v: 1.2, up: .3, life: rnd(.5, 3), size: .035, c: FDT.snow, c2: 'white', k: 2, g: .3, drag: 1.2 });
     fx.emit(8, { p: q, r: .2, v: .5, up: .2, life: rnd(1.25, 2.25), size: .4, grow: 1.8, c: FDT.smoke, smoke: true, a: .3, drag: 1.2 });
   }
+  // Frostbolt's look (cold_frost_bolt projectile.ao): a white sphere (proj_sphere 0.9 / 0.93 / 1 by 6 / 7.1 / 10) in a
+  // spinning ring (proj_swirl) and a cloud, a ribbon spiralling round it for 1-1.4 s (0.87 / 0.9 / 1), 64 shards of ice
+  // as it leaves, snow for 1.5 s and smoke for 2-2.5 s (0.17 / 0.18 / 0.2) behind it, on an 8 m trail (trail_main 0.7 /
+  // 0.77 / 1); its explosion at the end of its flight (explosion.ao) 128 flakes of snow for 1.5-2.5 s, a ring for 0.3 s,
+  // 32-64 puffs of smoke for 1.1-2.5 s, a flash for 0.33 s (1.2 / 1.48 / 2), a glow for 0.41-0.49 s (1.65 / 2.38 / 3.59)
+  // and a gust for 0.55 s. note: the sizes the scene's
+  const FBT = { sphere: 0xe6edff, ribbon: 0xdee4ff, trail: 0xb3c4ff, shard: 0xdcefff, snow: 0xdfecff, snow2: 0x99c1ff, smoke: 0x2c2e33, flash: 0x99bdff, glow: 0x75a9ff };
+  function fbtLaunch(p) { fx.emit(64, { p, r: .1, v: 2.5, up: .4, life: rnd(.3, .8), size: .05, c: FBT.shard, c2: 'white', k: 2.4, g: 4, drag: 2 }); }
+  function fbtFly(m, dt, e) {
+    const p = m.position; fx.trail(p, FBT.trail, true);
+    if (Math.random() < dt * 30) { const a = e * 14; fx.emit(1, { p: { x: p.x + Math.cos(a) * .3, y: p.y + Math.sin(a) * .3, z: p.z }, r: .02, v: .1, life: rnd(1, 1.4) * .4, size: .1, c: FBT.ribbon, c2: 'white', k: 2.4, drag: 2 }); }
+    if (Math.random() < dt * 40) fx.emit(1, { p, r: .2, v: .3, life: 1.5, size: .035, c: FBT.snow, c2: FBT.snow2, k: 2, g: .3, drag: 1 });
+    if (Math.random() < dt * 12) fx.emit(1, { p, r: .15, v: .2, life: rnd(2, 2.5), size: .45, grow: 1.8, c: FBT.smoke, smoke: true, a: .35, drag: 1 });
+  }
+  function fbtBlast(c, R) {
+    const q = { x: c.x, y: .8, z: c.z };
+    fx.flash(q, FBT.flash, 10, .33, 3 + R); fx.glow(q, R * .8, FBT.glow, .45, 2.4); fx.ring(c, .2, R, FBT.sphere, .3, { k: 2.4 }); fx.ring(c, .3, R * 1.1, FBT.snow2, .55, { a: .5, y: .4 });
+    fx.emit(128, { p: q, r: .2, v: R * 1.6, up: 1, life: rnd(1.5, 2.5), size: .035, c: FBT.snow, c2: FBT.snow2, k: 2, g: .3, drag: 1.3 });
+    fx.emit(Math.floor(rnd(14, 24)), { p: { x: c.x, y: .4, z: c.z }, r: R * .3, v: R * .8, up: .4, life: rnd(1.1, 2.5), size: .6, grow: 1.8, c: FBT.smoke, smoke: true, a: .4, drag: 1.4 });
+  }
   // a chunk landing, and a lodged dart's explosion (no effect of their own in its files: its impact's, over their area)
   function fdBurst(p, R, big) {
     const q = { x: p.x, y: big ? .9 : .2, z: p.z };
@@ -4047,6 +4067,7 @@ export function initScene(el, api) {
     if (every) { ballOrb(m); if (fi && !S.src) ballCharge(); }
     const BW = S.name === 'Bow Shot'; if (BW) { m.children[0].material.color.copy(fx.color(BOW.shaft, 1)); m.children[1].material.color.copy(fx.color(BOW.head, 1.2)); m.children[1].scale.setScalar(.3); }
     const CB = S.name === 'Chaos Bolt'; if (CB) tint(m, CBOLT.trail);
+    const FTB = S.name === 'Frostbolt'; let ftT = 0; if (FTB) { tint(m, FBT.sphere); m.scale.setScalar(.7); if (!S.src) fbtLaunch(m.position.clone()); }
     const FD = S.name === 'Frost Darts'; if (FD) { tint(m, FDT.ice); m.scale.set(.5, .5, 1.6); }
     const FB = S.name === 'Fireball' && !o.fb, FBI = FB && S.infs?.includes('fire'), FS = o.fb || S.name === 'Firebolt'; if (FB) m.scale.setScalar(2);
     const ED = S.name === 'Essence Drain'; if (ED) tint(m, EDR.body);
@@ -4094,7 +4115,7 @@ export function initScene(el, api) {
         const X = cur.infs?.includes('fire') && infPart(cur, 'fire'), n = X && sh(X).projectiles;   // Fireball: a ring of smaller firebolts
         if (n) for (let k = 0; k < n; k++) shoot({ ...X, aoe: false, P: { ...X.P, explodes: false }, infs: [] }, p, Math.sin(k * TAU / n), Math.cos(k * TAU / n), { range: Math.max(1, (X.G.range || SIM.projRange) + (X.dmg.stats.projectile_maximum_range_override || 0) / 10), fb: FB });
       }
-      else if (hitD) { hit(hitD, cur, how()); touch(p, .5, cur); if (ED) edHit(m.position); else if (FS) fireballBlast(m.position, .7, true); else if (FD) fdHit(m.position); else if (!CB && !CO) fx.flash(m.position, cur.el, 8, .15, 4); darts(cur, hitD); spearBurst(cur, hitD); }
+      else if (hitD) { hit(hitD, cur, how()); touch(p, .5, cur); if (ED) edHit(m.position); else if (FS) fireballBlast(m.position, .7, true); else if (FD) fdHit(m.position); else if (FTB) fx.flash(m.position, FBT.flash, 8, .15, 3); else if (!CB && !CO) fx.flash(m.position, cur.el, 8, .15, 4); darts(cur, hitD); spearBurst(cur, hitD); }
       else fx.emit(6, { p: m.position, v: 1.5, life: .3, size: .14, c: cur.el });
     };
     const q = { pos: m.position, r: cr, dead: false, proj: true, name: S.name,
@@ -4143,7 +4164,7 @@ export function initScene(el, api) {
         for (const s of surged) { const L = s.name !== 'Gemini Surge' && ESURGE[s.el]; if (L) { fx.emit(1, { p: m.position, r: .06, v: .2, life: rnd(.35, 1.2), size: .05, c: L.string, k: 2.4 }); fx.emit(1, { p: m.position, r: .02, v: .05, life: rnd(.4, .55), size: .1, c: L.ribbon, k: 2.2 }); } }   // Elemental and Chaotic Surge's
         const TB = CO || (CB && CBOLT) || (ED && EDR); if (ED && Math.random() < dt * 20) fx.emit(1, { p: m.position, r: .1, v: .2, life: .5, size: .35, grow: 1.6, c: EDR.dark, smoke: true, a: .5, drag: 1 });   // its darkness round the bolt
         if (TB) { fx.trail(m.position, TB.trail, slow); fx.emit(1, { p: m.position, r: .05, v: .3, life: CO ? .62 : .45, size: .05, c: TB.ember, k: 2.4 }); }
-        else if (XS) { fx.strip(xp, m.position, .07, XBOLT.trail, .6, { a: .7, k: 2, y: m.position.y }); xp = m.position.clone(); } else if (AP) fx.emit(3, { p: m.position, r: .02, v: .05, life: .22, size: .08, c: APR.trail, c2: APR.ring, k: 2.4 }); else if (FRB) frgFly(m); else if (FD) { fdFly(m, xp); xp = m.position.clone(); } else if (ES) { fx.emit(3, { p: m.position, r: .03, v: .1, life: .3, size: .14, c: XSHOT.trail, c2: XSHOT.head, k: 2.4, drag: 1 }); fx.emit(1, { p: m.position, r: .05, v: .3, life: rnd(1.5, 4), size: .035, c: XSHOT.ember, c2: 'white', k: 2.4, g: 1, drag: 1.5 }); } else if (BW) fx.emit(2, { p: m.position, r: .01, v: .05, life: .2, size: .06, c: BOW.trail, k: 1 }); else if (every) ballTrail(m, fi); else if (EW) eowFly(m, dt); else if (FTP) { if (dist(xp, m.position) > .4) { const b = V(m.position.x + rnd(-.25, .25), 0, m.position.z + rnd(-.25, .25)); fx.strip(xp, b, .18, FTH.hot, 8, { a: .6, k: 1.8, y: .03 }); xp = b; } if (Math.random() < dt * 25) fx.bolt(m.position.clone(), V(m.position.x + rnd(-.5, .5), rnd(.2, 1.4), m.position.z + rnd(-.5, .5)), FTH.trail, .1, .02, .25); } else if (EI) { fx.strip(xp, m.position, .05, EOW.core, .2, { a: .9, k: 2.4, y: m.position.y }); xp = m.position.clone(); if (Math.random() < dt * 20) fx.emit(1, { p: m.position, r: .03, v: .2, life: rnd(1.2, 1.8), size: .03, c: EOW.spark, c2: 'white', k: 2.2, drag: 1.5 }); } else if (FB || FS) fbFly(m, dt, FB, FBI); else fx.trail(m.position, cur.el, slow);
+        else if (XS) { fx.strip(xp, m.position, .07, XBOLT.trail, .6, { a: .7, k: 2, y: m.position.y }); xp = m.position.clone(); } else if (AP) fx.emit(3, { p: m.position, r: .02, v: .05, life: .22, size: .08, c: APR.trail, c2: APR.ring, k: 2.4 }); else if (FRB) frgFly(m); else if (FD) { fdFly(m, xp); xp = m.position.clone(); } else if (FTB) fbtFly(m, dt, ftT += dt); else if (ES) { fx.emit(3, { p: m.position, r: .03, v: .1, life: .3, size: .14, c: XSHOT.trail, c2: XSHOT.head, k: 2.4, drag: 1 }); fx.emit(1, { p: m.position, r: .05, v: .3, life: rnd(1.5, 4), size: .035, c: XSHOT.ember, c2: 'white', k: 2.4, g: 1, drag: 1.5 }); } else if (BW) fx.emit(2, { p: m.position, r: .01, v: .05, life: .2, size: .06, c: BOW.trail, k: 1 }); else if (every) ballTrail(m, fi); else if (EW) eowFly(m, dt); else if (FTP) { if (dist(xp, m.position) > .4) { const b = V(m.position.x + rnd(-.25, .25), 0, m.position.z + rnd(-.25, .25)); fx.strip(xp, b, .18, FTH.hot, 8, { a: .6, k: 1.8, y: .03 }); xp = b; } if (Math.random() < dt * 25) fx.bolt(m.position.clone(), V(m.position.x + rnd(-.5, .5), rnd(.2, 1.4), m.position.z + rnd(-.5, .5)), FTH.trail, .1, .02, .25); } else if (EI) { fx.strip(xp, m.position, .05, EOW.core, .2, { a: .9, k: 2.4, y: m.position.y }); xp = m.position.clone(); if (Math.random() < dt * 20) fx.emit(1, { p: m.position, r: .03, v: .2, life: rnd(1.2, 1.8), size: .03, c: EOW.spark, c2: 'white', k: 2.2, drag: 1.5 }); } else if (FB || FS) fbFly(m, dt, FB, FBI); else fx.trail(m.position, cur.el, slow);
         if (S.expr && Math.random() < dt * 40) { const p = m.position; fx.emit(1, { p, r: .1, v: .2, life: 2, size: .12, c: EXPR.ice, c2: 'white', k: 2, drag: 1 }); fx.emit(1, { p, r: .2, v: .3, up: .2, life: 3, size: .03, c: 'white', g: 1, drag: 1 }); fx.emit(1, { p: { x: p.x, y: .1, z: p.z }, r: .2, v: .5, up: .3, life: .7, size: .4, grow: 1.6, c: EXPR.kick, smoke: true, a: .3, drag: 1.5 }); }   // Elemental Expression's Icy Wave
         if (DA?.ember) fx.emit(DA.lick ? 3 : 1, { p: m.position, r: .06, v: .3, life: DA.lick ? .5 : 1.2, size: DA.lick ? .14 : .04, c: DA.ember, c2: 'white', k: 2.4, drag: 1 });
         if (slow) {
@@ -4152,6 +4173,7 @@ export function initScene(el, api) {
           if (S.R && (pulse -= dt) <= 0) { pulse = every || .35; if (every) ballZap(m.position, S.R); else fx.ring(m.position, .2, S.R, cur.el, .3, { a: .6 }); area(m.position, S.R, cur, { mult: every ? 1 : .5 }); }
           if (BG && (burn -= dt) <= 0) { burn = bst.ball_lightning_infused_burning_ground_interval_ms / 1000; ground('burning', m.position, radOf(BG, 'tertiary'), BG.dmg.shape?.duration || 4, BG); }
         }
+        if (left <= 0 && FTB) { const X = partOf(cur, 'FrostboltExplosionPlayer'), p = { x: m.position.x, z: m.position.z }; if (X) { fbtBlast(p, X.A); area(p, X.A, X); } }   // it explodes at the end of its flight (the scene has no terrain)
         if (left <= 0) { end(null); if (EW) eowEnd(m.position); caltrops(S, m.position); if (BX) { const p = { x: m.position.x, z: m.position.z }; ballBlast(p, radOf(BX)); area(p, radOf(BX), BX); } }
       },
       remove() { fx.drop(m); } };

@@ -73,6 +73,7 @@ const NAMED = {
   'Living Bomb': { kind: 'mark', bomb: true }, Untether: { kind: 'mark', bomb: true },
   'Flicker Strike': { dash: true },
   'Lightning Spear': { explodes: false, aoe: false },   // its radius is where its bolts seek (scene.js spearBurst)
+  'Frostbolt': { aoe: false, explodes: false },   // it pierces; its explosion is its part's, at the end of its flight (scene.js)
   'Frost Darts': { aoe: false },   // its darts hit one enemy; its areas are its parts' (the explosion, the ice chunks: scene.js darts)
   'Volatile Dead': { kind: 'volatile' }, 'Bitter Dead': { kind: 'volatile' },
   'Temper Weapon': { kind: 'temper' },
