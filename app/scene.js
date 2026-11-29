@@ -4999,6 +4999,38 @@ export function initScene(el, api) {
   // a storm's area and its strikes' radius: the larger and the smaller of its two radii (Firestorm's area is its
   // secondary, Thunderstorm's its main); with one, the scene's area around strikes of that radius
   const stormGeo = S => { const r2 = S.G?.radius2; return r2 ? { Z: Math.max(S.A, r2), R: Math.min(S.A, r2) } : { Z: Math.max(S.A * 2.4, SIM.stormArea), R: S.A }; };
+  // Glacial Cascade's look (monk_glacialcascade: glacialCascade.ao, cascadeBase_01.pet). Each burst raises 32-46 ice
+  // spikes over 0.25 s that stand for 4 s (cascadeBaseSpike: pale ice, its core 0.82 / 0.97 / 1.1) in frozen ground
+  // (cascadeSpikeGRD 0.9 / 0.96 / 1), a wave rising for 0.55-0.6 s (cascadeWaveUp, its glow 2.2 / 3.4 / 5), 16-32 flakes
+  // of snow for 3.75-6.25 s (0.88 / 0.93 / 1 to 0.6 / 0.76 / 1), 1-2 wisps of smoke for 2-4 s (0.24 / 0.25 / 0.28, brightened
+  // as the scene's smoke is unlit) and 2-16 chips of icy rock for 6-10 s, the screen shaking 0.125 s. Its final burst
+  // (glacialCascadeFinal.ao, cascadeFinal_01.pet) a great spire of ice for 5 s with 32-48 spikes round it, 4-5 waves
+  // (spireWaveUp), 32-64 flakes, 2-4 wisps and a flash (spireExplodeFlash 18.8 / 21 / 25). note: the spikes' sizes, how
+  // they lean and the chips' colour are the scene's
+  const GCASC = { spike: 0xd2f8ff, glow: 0x6eaeff, ground: 0xe6f5ff, wave: 0x6eaeff, snow: 0xdfecff, snow2: 0x99c1ff, smoke: 0x7c859c, rock: 0x8fa3b8, flash: 0xc0d7ff };
+  function gcSpikes(p, R, n, h, dur, spire) {
+    const g = new THREE.Group(), mat = new THREE.MeshStandardMaterial({ color: GCASC.spike, emissive: GCASC.glow, emissiveIntensity: .45, roughness: .1, metalness: .1, transparent: true, opacity: .88, flatShading: true });
+    if (spire) { const m = new THREE.Mesh(ICE, mat); m.scale.set(1.6, h * 2.2, 1.6); m.position.y = .75 * h * 2.2; g.add(m); }
+    for (let k = 0; k < n; k++) { const a = rnd(TAU), r = R * Math.sqrt(Math.random()), m = new THREE.Mesh(ICE, mat), hh = h * rnd(.35, 1) * (1 - r / R * .5);
+      m.scale.set(rnd(.25, .5), hh, rnd(.25, .5)); m.position.set(Math.sin(a) * r, .7 * hh, Math.cos(a) * r); m.rotation.set(Math.cos(a) * r / R * .6, rnd(TAU), -Math.sin(a) * r / R * .6); g.add(m); }
+    g.position.set(p.x, 0, p.z); g.scale.y = .01;
+    thing(g, dur, { tick: (dt, e) => { g.scale.y = e.s < .25 ? Math.max(.01, ease(e.s / .25)) : e.s > dur - .5 ? Math.max(.01, (dur - e.s) / .5) : 1; } });
+    const q = { x: p.x, y: .3, z: p.z }, base = fx.decal(p, R * 1.2, 'soft', GCASC.ground, { a: .1, k: 1 });   // frozen ground, not a glow later(dur + 2, () => base.remove());
+    fx.emit(Math.floor(rnd(16, 33) * (spire ? 2 : 1)), { p: q, r: R * .6, v: 1, up: 1.2, life: rnd(3.75, 6.25), size: .035, c: GCASC.snow, c2: GCASC.snow2, k: 2, g: .3, drag: 1.2 });
+    fx.emit(Math.floor(rnd(1, 3) * (spire ? 2 : 1)), { p: { x: p.x, y: .2, z: p.z }, r: R * .5, v: .4, up: .3, life: rnd(2, 4), size: R + .4, grow: 1.8, c: GCASC.smoke, smoke: true, a: .3, drag: 1.2 });
+    fx.emit(Math.floor(rnd(2, 17)), { p: q, r: R * .5, v: 2.5, up: 3, life: rnd(6, 10), size: .06, c: GCASC.rock, k: 1, g: 9, drag: .5 });
+  }
+  function gcBurst(p, R, i, n) {
+    gcSpikes(p, R, Math.floor(rnd(32, 47) / 3), .45 + .5 * i / n, 4);   // a third of its spikes: the scene draws each as its own mesh
+    fx.ring(p, .1, R * 1.1, GCASC.wave, .57, { a: .6, k: 2.4 }); fx.glow({ x: p.x, y: .4, z: p.z }, R, GCASC.wave, .3, 2);
+    shake = Math.max(shake, .065);
+  }
+  function gcFinal(p, R) {
+    gcSpikes(p, R, Math.floor(rnd(32, 49) / 3), 1, 5, true);
+    for (let k = Math.floor(rnd(4, 6)); k > 0; k--) fx.ring(p, .1, R * rnd(.8, 1.3), GCASC.wave, .7, { a: .5, k: 2.4 });
+    fx.flash({ x: p.x, y: 1, z: p.z }, GCASC.flash, 14, .35, 4); fx.glow({ x: p.x, y: 1, z: p.z }, R * .8, GCASC.flash, .3, 2.6);
+    shake = Math.max(shake, .2);
+  }
   const K = {
     projectile(S) {
       S.vol = {};   // its volley (Merging)
@@ -5706,9 +5738,14 @@ export function initScene(el, api) {
       } else if (S.dmg?.stats?.upheaval_number_of_spikes) {   // Glacial Cascade: its bursts from its offset over its length,
         // closer together at first (its ease-in), each larger by its radius per stage, the last its final spike (its part)
         const gs = S.dmg.stats, n = gs.upheaval_number_of_spikes, off = gs.cascade_attack_starting_distance_offset / 10, len = gs.cascade_attack_base_total_distance / 10, X = partOf(S, 'GlacialCascadeLastSpikePlayer');
-        for (let i = 1; i <= n; i++) later(i * .07, () => {
-          const k = off + (len - off) * (i / n) ** (gs['cascade_attack_ease_in_exponent_%'] / 100), p = { x: c.x + S.dx * k, z: c.z + S.dz * k }, last = i === n && X;
-          fx.pillar(p, R * .5, 1.5 + i * .25, S.el, .3, 2.4); boom(p, last ? X.A : R + i * gs['cascade_attack_radius_per_stage_+1_per_100'] / 1000, last || S, { soft: !last });
+        // the final spike hits in its rectangle (its length, its radius either side), centred on the last burst. note: where the
+        // rectangle sits the scene's
+        // note: the whole line in 0.25 s, from its video (the data has no time for it)
+        for (let i = 1; i <= n; i++) later(i * .25 / n, () => {
+          const k = off + (len - off) * (i / n) ** (gs['cascade_attack_ease_in_exponent_%'] / 100), p = { x: c.x + S.dx * k, z: c.z + S.dz * k }, r = R + i * gs['cascade_attack_radius_per_stage_+1_per_100'] / 1000;
+          if (i < n || !X) { gcBurst(p, r, i, n); area(p, r, S); return; }
+          const h = X.dmg.stats.glacial_cascade_attack_final_spike_rect_length / 20, a = { x: p.x - S.dx * h, z: p.z - S.dz * h }, b = { x: p.x + S.dx * h, z: p.z + S.dz * h };
+          gcFinal(p, Math.max(r, X.A)); for (const d of dummies) if (!d.dead && segDist(d.pos, a, b) <= X.A + SIM.body) hit(d, X); touch(p, h, X);
         });
       } else {   // eruptions that walk away from you; the last one is the big one
         const n = 6, st = Math.max(1, R * 2);
