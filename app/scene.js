@@ -5007,27 +5007,27 @@ export function initScene(el, api) {
   // (glacialCascadeFinal.ao, cascadeFinal_01.pet) a great spire of ice for 5 s with 32-48 spikes round it, 4-5 waves
   // (spireWaveUp), 32-64 flakes, 2-4 wisps and a flash (spireExplodeFlash 18.8 / 21 / 25). note: the spikes' sizes, how
   // they lean and the chips' colour are the scene's
-  const GCASC = { spike: 0xd2f8ff, glow: 0x6eaeff, ground: 0xe6f5ff, wave: 0x6eaeff, snow: 0xdfecff, snow2: 0x99c1ff, smoke: 0x7c859c, rock: 0x8fa3b8, flash: 0xc0d7ff };
+  const GCASC = { spike: 0xd2f8ff, glow: 0x6eaeff, ground: 0xe6f5ff, snow: 0xdfecff, snow2: 0x99c1ff, smoke: 0x7c859c, rock: 0x8fa3b8, flash: 0xc0d7ff };
   function gcSpikes(p, R, n, h, dur, spire) {
     const g = new THREE.Group(), mat = new THREE.MeshStandardMaterial({ color: GCASC.spike, emissive: GCASC.glow, emissiveIntensity: .45, roughness: .1, metalness: .1, transparent: true, opacity: .88, flatShading: true });
     if (spire) { const m = new THREE.Mesh(ICE, mat); m.scale.set(1.6, h * 2.2, 1.6); m.position.y = .75 * h * 2.2; g.add(m); }
     for (let k = 0; k < n; k++) { const a = rnd(TAU), r = R * Math.sqrt(Math.random()), m = new THREE.Mesh(ICE, mat), hh = h * rnd(.35, 1) * (1 - r / R * .5);
       m.scale.set(rnd(.25, .5), hh, rnd(.25, .5)); m.position.set(Math.sin(a) * r, .7 * hh, Math.cos(a) * r); m.rotation.set(Math.cos(a) * r / R * .6, rnd(TAU), -Math.sin(a) * r / R * .6); g.add(m); }
     g.position.set(p.x, 0, p.z); g.scale.y = .01;
-    thing(g, dur, { tick: (dt, e) => { g.scale.y = e.s < .25 ? Math.max(.01, ease(e.s / .25)) : e.s > dur - .5 ? Math.max(.01, (dur - e.s) / .5) : 1; } });
-    const q = { x: p.x, y: .3, z: p.z }, base = fx.decal(p, R * 1.2, 'soft', GCASC.ground, { a: .1, k: 1 });   // frozen ground, not a glow later(dur + 2, () => base.remove());
-    fx.emit(Math.floor(rnd(16, 33) * (spire ? 2 : 1)), { p: q, r: R * .6, v: 1, up: 1.2, life: rnd(3.75, 6.25), size: .035, c: GCASC.snow, c2: GCASC.snow2, k: 2, g: .3, drag: 1.2 });
-    fx.emit(Math.floor(rnd(1, 3) * (spire ? 2 : 1)), { p: { x: p.x, y: .2, z: p.z }, r: R * .5, v: .4, up: .3, life: rnd(2, 4), size: R + .4, grow: 1.8, c: GCASC.smoke, smoke: true, a: .3, drag: 1.2 });
+    thing(g, dur, { tick: (dt, e) => { g.scale.y = Math.max(.01, e.s < .25 ? ease(e.s / .25) : e.s > dur - .5 ? (dur - e.s) / .5 : 1); } });
+    const mul = spire ? 2 : 1, q = { x: p.x, y: .3, z: p.z }, base = fx.decal(p, R * 1.2, 'soft', GCASC.ground, { a: .1, k: 1 }); later(dur + 2, () => base.remove());   // frozen ground, not a glow
+    fx.emit(Math.floor(rnd(16, 33) * mul), { p: q, r: R * .6, v: 1, up: 1.2, life: rnd(3.75, 6.25), size: .035, c: GCASC.snow, c2: GCASC.snow2, k: 2, g: .3, drag: 1.2 });
+    fx.emit(Math.floor(rnd(1, 3) * mul), { p: { x: p.x, y: .2, z: p.z }, r: R * .5, v: .4, up: .3, life: rnd(2, 4), size: R + .4, grow: 1.8, c: GCASC.smoke, smoke: true, a: .3, drag: 1.2 });
     fx.emit(Math.floor(rnd(2, 17)), { p: q, r: R * .5, v: 2.5, up: 3, life: rnd(6, 10), size: .06, c: GCASC.rock, k: 1, g: 9, drag: .5 });
   }
   function gcBurst(p, R, i, n) {
     gcSpikes(p, R, Math.floor(rnd(32, 47) / 3), .45 + .5 * i / n, 4);   // a third of its spikes: the scene draws each as its own mesh
-    fx.ring(p, .1, R * 1.1, GCASC.wave, .57, { a: .6, k: 2.4 }); fx.glow({ x: p.x, y: .4, z: p.z }, R, GCASC.wave, .3, 2);
+    fx.ring(p, .1, R * 1.1, GCASC.glow, .57, { a: .6, k: 2.4 }); fx.glow({ x: p.x, y: .4, z: p.z }, R, GCASC.glow, .3, 2);
     shake = Math.max(shake, .065);
   }
   function gcFinal(p, R) {
     gcSpikes(p, R, Math.floor(rnd(32, 49) / 3), 1, 5, true);
-    for (let k = Math.floor(rnd(4, 6)); k > 0; k--) fx.ring(p, .1, R * rnd(.8, 1.3), GCASC.wave, .7, { a: .5, k: 2.4 });
+    for (let k = Math.floor(rnd(4, 6)); k > 0; k--) fx.ring(p, .1, R * rnd(.8, 1.3), GCASC.glow, .7, { a: .5, k: 2.4 });
     fx.flash({ x: p.x, y: 1, z: p.z }, GCASC.flash, 14, .35, 4); fx.glow({ x: p.x, y: 1, z: p.z }, R * .8, GCASC.flash, .3, 2.6);
     shake = Math.max(shake, .2);
   }
