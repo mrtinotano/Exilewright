@@ -2702,8 +2702,8 @@ export function initScene(el, api) {
   function remnant(S, p) {
     const s = rstats(S), R = REMNANT[S.name], n = 1 + (Math.random() * 100 < (s['chance_%_to_create_additional_remnant'] || 0) ? 1 : 0);
     const reach = SIM.pickup * (1 + (s['remnant_pickup_range_+%'] || 0) / 100);
-    const drop = (V, c, again) => { const m = new THREE.Mesh(ORB, new THREE.MeshBasicMaterial({ color: fx.color(V.c, 2.2), fog: false }));
-      m.position.set(c.x, .5, c.z); if (V.soul) { m.scale.setScalar(.45); m.material.color = fx.color(V.soul, 2.2); }
+    const drop = (V, c, again) => { const m = new THREE.Mesh(ORB, new THREE.MeshBasicMaterial({ color: fx.color(V.soul || V.c, 2.2), fog: false }));
+      m.position.set(c.x, .5, c.z); if (V.soul) m.scale.setScalar(.45);
       thing(m, (s.base_remnant_duration_ms || SIM.lifetime * 1000) / 1000, { name: S.name, c,
         tick(dt, e) { m.position.y = .5 + Math.sin(e.s * 4) * .08; if (V.soul && Math.random() < dt * 8) fx.emit(1, { p: { x: c.x + rnd(-.1, .1), y: .5, z: c.z + rnd(-.1, .1) }, r: .05, v: .1, up: 1.6, life: rnd(.375, .625), size: .16, grow: 1.4, c: V.soul, k: 2.4, drag: 1 }); if (dist(pp, c) <= reach) { e.dead = true; collect(S, V, c); if (!again && s.remnants_you_create_reappear_X_ms_after_being_collected) later(s.remnants_you_create_reappear_X_ms_after_being_collected / 1000, () => drop(V, c, true)); } } });   // Stormweaver's reappearing once
     };
