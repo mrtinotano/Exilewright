@@ -2097,6 +2097,22 @@ export function initScene(el, api) {
     fx.glow(q, .9, L.halo, L.bolt ? rnd(.15, .75) : L.life, 2.2);
     if (L.bolt) for (let i = 0; i < 2; i++) { const a = rnd(TAU), h = rnd(.6, 1.9); fx.bolt(V(pp.x + Math.cos(a) * .35, h, pp.z + Math.sin(a) * .35), V(pp.x - Math.cos(a) * .35, h + rnd(-.4, .4), pp.z - Math.sin(a) * .35), L.bolt, rnd(.08, .65), .015, .12); }
   }
+  // Future-Past's look (Hinekora's Sight: HinekorasSight clone.epk, end_beam.ao; Sight Beyond Sight's avenging_shade.epk).
+  // As it saves you: her lilac copy of you (main_skin.mat's RGB 0.796 / 0.7 / 1) pulsing in a ring (afterimage_pulse, 0.35 s)
+  // and her ribbons of light (end_ribbon: 4, 0.5-0.7 s); while Sight Beyond Sight lasts, black wisps about you (center_wisp,
+  // shadow_wisp: about 21 a second, 0.5 s) under a pale blue sheen (avenging_shade pass0 0.8 / 0.8 / 1.1). note: her copy is
+  // drawn as a lilac glow, the scene having no copy of you; the ribbons' heights are the scene's
+  const FPL = { copy: 0xcbb3ff, wisp: 0x0a0a10, sheen: 0xccccff };
+  function fpSave() {
+    const c = { x: pp.x, y: 1.1, z: pp.z };
+    fx.glow(c, 1.3, FPL.copy, .35, 1.6); fx.ring(pp, .3, 2.2, FPL.copy, .35, { a: .7 });
+    for (let k = 0; k < 4; k++) { const a = k * TAU / 4 + rnd(-.4, .4); fx.streak(V(pp.x + Math.sin(a) * .4, rnd(.2, .6), pp.z + Math.cos(a) * .4), V(pp.x + Math.sin(a) * 1.4, rnd(2, 3), pp.z + Math.cos(a) * 1.4), FPL.copy, rnd(.5, .7), .05, 1.6); }
+  }
+  function fpLook(dt) {
+    if (!(time < me.sight)) return;
+    if (Math.random() < dt * 21) fx.emit(1, { p: V(pp.x, rnd(.4, 1.8), pp.z), r: .35, v: .3, up: .6, life: .5, size: .5, grow: 1.5, c: FPL.wisp, smoke: true, a: .8 });
+    if (Math.random() < dt * 4) fx.glow(V(pp.x, 1, pp.z), .9, FPL.sheen, .5, .6);
+  }
   function auraLook(dt) {
     for (const k in AURA_LOOK) {
       const L = AURA_LOOK[k], on = !!tog[k];
@@ -4798,7 +4814,7 @@ export function initScene(el, api) {
     || ccw(f.a, f.b, g.a) * ccw(f.a, f.b, g.b) < 0 && ccw(g.a, g.b, f.a) * ccw(g.a, g.b, f.b) < 0;
   // not those of the channel it is part of (Fury of the Mountain's pounds leave the fissures they open be, as its tutorial
   // video shows; another Slam sets them off)
-  function quake(c, R, S) { const ch = S && chan0[S.name]; for (const f of [...fissures]) if (!(ch && f.ch === ch) && segDist(c, f.a, f.b) <= R) aftershock(f); }
+  function quake(c, R, S) { const ch = chan0[S.name]; for (const f of [...fissures]) if (!(ch && f.ch === ch) && segDist(c, f.a, f.b) <= R) aftershock(f); }
   function aftershock(f) {
     if (time < f.next || !fissures.includes(f)) return; f.next = time + .2;
     say(t('Aftershock of {0}', f.S.label), f.S.el); if (f.lava) fmErupt(f); else fx.strip(f.a, f.b, f.r * 2, f.S.el, .3, { a: .8 });
@@ -7355,7 +7371,7 @@ export function initScene(el, api) {
   function kaomLook(dt) {
     const on = me.kaom && time < me.kaom.until, k = kaomK = Math.max(0, Math.min(1, kaomK + (on ? dt * 4 : -dt * 2))), sk = me.skin, ch = time < (me.chayula?.until ?? -9);
     let w = sk ? Math.max(0, 1 - (time - sk.at) / sk.dur) : 0;
-    const bz = berserkLook(); convLook(dt); palmLook(dt); auraLook(dt); confluxLook(dt); eaRods(dt);
+    const bz = berserkLook(); convLook(dt); palmLook(dt); auraLook(dt); fpLook(dt); confluxLook(dt); eaRods(dt);
     if (w) WG.set(sk.hex); else if (ch) { w = .6; WG.set(CHAYULA.skin); }   // Archon of Chayula's
     else if (bz) { w = bz; WG.set(BERSERK.skin); }   // Berserk: red over you while you have Rage
     const BR = empower.find(e => e.type === 'repeat' && e.name === 'Barrage');   // Barrage Empowering: your weapon glows
@@ -8998,7 +9014,7 @@ export function initScene(el, api) {
     // Hindsight again. note: her copy (foresight_clone_duration_ms) is a look the scene does not have
     const FP = onS('Future-Past'), foresight = seen();
     if (move && !move.S && (!a.area || move.roll && sheet().uDef?.rollAll) && !foresight && !sheet().bulwark) return fx.text(above(), t('Dodged'), GREY, .32), record('avoid', d.mon.name, t('Dodged'), 0, GREY);   // the dodge roll avoids strikes and projectiles
-    if (move && !move.S && foresight) { me.life = me.maxL; me.sight = time + FP.dmg.stats.base_secondary_skill_effect_duration / 1000; me.fpAt = time; say(FP.label, 'gold'); fx.glow({ x: pp.x, y: 1.2, z: pp.z }, 1.2, 'gold', .5); }
+    if (move && !move.S && foresight) { me.life = me.maxL; me.sight = time + FP.dmg.stats.base_secondary_skill_effect_duration / 1000; me.fpAt = time; say(FP.label, FPL.copy); fpSave(); }
     if (!a.unblockable && activeBlock(d, a)) return;
     // Runic Reprieve's bubble Blocks the hit: you take its share of the damage, also taken off your Runic Ward, and are not
     // Light Stunned by it (nor its ailments here); it builds up Heavy Stun as any hit you block yourself
