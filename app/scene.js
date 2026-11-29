@@ -5094,7 +5094,7 @@ export function initScene(el, api) {
       // at the end of its flight its wall part's two walls of Ice Crystals rise in a V opening away from you (its video)
       const R0 = S.G.speed ? S.G.range : SIM.projRange, GW = partOf(S, 'GlacialBoltWallPlayer'), GO = GW ? { range: Math.max(1, Math.min(dist(S.from, S.at), R0)),
         land: p => K.wall({ ...GW, at: p, dx: Math.sin(a0), dz: Math.cos(a0), vee: true, P: { ...GW.P, crystal: true, dur: durOf(GW) } }) }
-        : S.name === 'Glacial Lance' ? { wake: { every: S.A, at: p => glForm(S, p, GX, seen) } } : {}, GX = S.spent && !S.rk && partOf(S, 'GlacialLanceWallsPlayer')   /* only the first projectile's fragments explode */, seen = new Set();
+        : S.name === 'Glacial Lance' ? { wake: { every: S.A, at: p => glForm(S, p, GX, seen) } } : {}, GX = S.spent && !S.rk && partOf(S, 'GlacialLanceWallsPlayer'), seen = new Set();   // only the first projectile's fragments explode
       for (let i = 0; i < n; i++) {
         if (!SD) { const a = a0 + (i - (n - 1) / 2) * spread; shoot(S, S.from, Math.sin(a), Math.cos(a), GO); continue; }
         const a = a0 + gauss() * SD * Math.PI / 180, vs = 1 + rnd(-1, 1) * (ps['active_skill_projectile_speed_+%_variation_final'] || 0) / 100, vr = 1 + rnd(-1, 1) * (ps.projectile_distance_variance || 0) / 100;

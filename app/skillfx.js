@@ -189,8 +189,8 @@ export function profile(gem, d = {}) {
     object: has('ObjectDurability'), earthen: has('CanCreateStoneElementals'),
     rainy: has('Rain'),
     spiral: has('ProjectileSpiral'),
-    single: has('SingleMainProjectile'),
-    fixed: has('ProjectilesNumberModifiersNotApplied'),   // its number of projectiles not changed by modifiers (Glacial Lance)   // one main projectile (Eye of Winter: its projectiles are its shards)
+    single: has('SingleMainProjectile'),   // one main projectile (Eye of Winter: its projectiles are its shards)
+    fixed: has('ProjectilesNumberModifiersNotApplied'),   // its number of projectiles not changed by modifiers (Glacial Lance)
     dotHit: has('DamageOverTime') && !has('CreatesGroundEffect'),
     empowers: has('EmpowersOtherSkill', 'ModifiesNextSkill'),
     needsCharges: has('RequiresCharges'),
