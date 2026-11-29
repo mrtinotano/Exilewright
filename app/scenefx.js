@@ -6,7 +6,7 @@ import * as THREE from 'three';
 export const COL = {
   fire: 0xff6a1e, cold: 0x7fd2ff, lightning: 0xa9b9ff, chaos: 0xb44be6, physical: 0xd9c3a0, arcane: 0x6f9cff,
   poison: 0x74d43c, acid: 0x6eff12, blood: 0xd42a20, holy: 0xffe2a0, ice: 0xcdf1ff, gold: 0xffc45a, white: 0xffffff, ember: 0xffb040,
-  smoke: 0x2c2926, dust: 0x7d6f5e, oil: 0x0b0805, gas: 0x9bc43a, curse: 0x9a3ad6, mark: 0xff4030,
+  smoke: 0x2c2926, dust: 0x7d6f5e, oil: 0x0b0805, gas: 0x8c8c4d /* toxic_smoke's albedo, brightened as GAS.smoke */, curse: 0x9a3ad6, mark: 0xff4030,
 };
 export const hex = c => typeof c === 'number' ? c : COL[c] ?? COL.arcane;
 export const css = c => '#' + hex(c).toString(16).padStart(6, '0');
