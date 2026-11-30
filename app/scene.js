@@ -3493,8 +3493,8 @@ export function initScene(el, api) {
   // 0.35 s (its emissive 82 / 28.33 / 5.33) and a ring for 0.28 s from 0.05 s. note: where each Ember waits over you, the
   // counts, sizes and speeds are the scene's
   const EMB = { core: 0xff6624, string: 0xffab4d, flame: 0xff6e1c, ribbon: 0xff8a2b, mark: 0xff5912, burst: 0xff5811, impact: 0xff611c, bolt: 0x1a26ff, glow: 0x1a30ff };
-  const emberOff = (F, i) => { const a = i * 1.3, r = F.hs ? .6 : .8; return [Math.sin(a) * r, (F.hs ? 1 : 2.4) + (i % 3) * (F.hs ? .12 : .15), Math.cos(a) * r]; };   // His Scattering Calamity's Wellsprites low beside you, at your hips (the user's video of the game)
-  const emberAt = (F, i) => { const [x, y, z] = emberOff(F, i), c = Math.cos(F.g.rotation.y), s = Math.sin(F.g.rotation.y); return V(pp.x + x * c + z * s, y, pp.z - x * s + z * c); };
+  const emberOff = (F, i, rot = 0) => { const a = i * 1.3 + rot, r = F.hs ? .6 : .8; return [Math.sin(a) * r, (F.hs ? 1 : 2.4) + (i % 3) * (F.hs ? .12 : .15), Math.cos(a) * r]; };   // His Scattering Calamity's Wellsprites low beside you, at your hips (the user's video of the game)
+  const emberAt = (F, i) => { const [x, y, z] = emberOff(F, i, F.g.rotation.y); return V(pp.x + x, y, pp.z + z); };
   function emberMark(d) {
     const q = chest(d);
     later(.15, () => fx.ring(d.pos, .1, .6, EMB.mark, .15, { a: .8, y: q.y }));
