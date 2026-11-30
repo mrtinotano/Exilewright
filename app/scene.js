@@ -3493,7 +3493,8 @@ export function initScene(el, api) {
   // 0.35 s (its emissive 82 / 28.33 / 5.33) and a ring for 0.28 s from 0.05 s. note: where each Ember waits over you, the
   // counts, sizes and speeds are the scene's
   const EMB = { core: 0xff6624, string: 0xffab4d, flame: 0xff6e1c, ribbon: 0xff8a2b, mark: 0xff5912, burst: 0xff5811, impact: 0xff611c, bolt: 0x1a26ff, glow: 0x1a30ff };
-  const emberAt = (F, i) => { const a = i * 1.3 + F.g.rotation.y; return V(pp.x + Math.sin(a) * .8, 2.4 + (i % 3) * .15, pp.z + Math.cos(a) * .8); };
+  const emberOff = (F, i) => { const a = i * 1.3, r = F.hs ? .6 : .8; return [Math.sin(a) * r, (F.hs ? 1 : 2.4) + (i % 3) * (F.hs ? .12 : .15), Math.cos(a) * r]; };   // His Scattering Calamity's Wellsprites low beside you, at your hips (the user's video of the game)
+  const emberAt = (F, i) => { const [x, y, z] = emberOff(F, i), c = Math.cos(F.g.rotation.y), s = Math.sin(F.g.rotation.y); return V(pp.x + x * c + z * s, y, pp.z - x * s + z * c); };
   function emberMark(d) {
     const q = chest(d);
     later(.15, () => fx.ring(d.pos, .1, .6, EMB.mark, .15, { a: .8, y: q.y }));
@@ -6477,7 +6478,7 @@ export function initScene(el, api) {
       const st = S.dmg?.stats || {}, HS = S.name === 'His Scattering Calamity'; let F = fus[S.name];   // His Scattering Calamity: the same, its Wellsprites (hscHit)
       if (!F || !objs.includes(F.e)) {
         const g = new THREE.Group();
-        F = fus[S.name] = { g, n: 0, beam: false, e: thing(g, Infinity, { name: S.name, tick(dt, e) {
+        F = fus[S.name] = { g, n: 0, beam: false, hs: HS, e: thing(g, Infinity, { name: S.name, tick(dt, e) {
           g.position.set(pp.x, 0, pp.z); g.rotation.y += dt * 1.5;
           for (let i = 0; i < F.n; i++) if (Math.random() < dt * 6) { const q = emberAt(F, i); if (HS) { fx.emit(1, { p: q, r: .08, v: .4, up: .3, life: rnd(.5, 1.3), size: .03, c: HSC.spark, c2: 'white', k: 2.4, drag: 1 }); if (Math.random() < .4) hscBolts(q, .25, 1, .25, .45); continue; } fx.emit(1, { p: q, r: .06, v: .2, up: .6, life: rnd(.5, .8), size: .16, c: EMB.flame, c2: EMB.string, k: 2.2, drag: 1 }); if (Math.random() < .5) fx.emit(1, { p: q, r: .05, v: .5, up: .4, life: rnd(.5, 1.25), size: .03, c: EMB.string, c2: 'white', k: 2.4, drag: 1 }); }   // its idle flames and sparks
           if (time < F.at) return; e.dead = true;
@@ -6489,7 +6490,7 @@ export function initScene(el, api) {
             if (HS) { fx.glow(from, .5, HSC.flash, .25, 2.4); hscBolts(from, .4, 3, .19, .37); }
             else { fx.emit(6, { p: from, r: .1, v: .6, up: .5, life: rnd(.25, .75), size: .2, c: EMB.flame, c2: EMB.string, k: 2.2, drag: 1 }); fx.emit(10, { p: from, r: .05, v: 1.2, up: .5, life: rnd(.25, 1.25), size: .03, c: EMB.string, c2: 'white', k: 2.4, drag: 1.5 }); }   // as it leaves
             const m = fx.orb(HS ? HSC.flash : F.beam ? EMB.glow : EMB.core, .16);
-            lob(m, from, V(to.x, .2, to.z), .35, 1.2, () => {
+            lob(m, from, V(to.x, HS ? .6 : .2, to.z), HS ? Math.max(.08, dist(pp, to) / ((S.G?.speed || SIM.projSpeed) * (S.dmg?.projSpeed || 1))) : .35, HS ? 0 : 1.2, () => {
               if (HS) { hscHit(to, S.A); area(to, S.A, Y); hscChain(to, Y, chainsOf(Y), new Set(d ? [d] : [])); return; }
               emberHit(to, S.A); area(to, S.A, Y);
               const e2 = X && near(to, 6); if (e2) chain(V(to.x, 1, to.z), e2, X, sh(X).chains || 0);
@@ -6499,12 +6500,12 @@ export function initScene(el, api) {
         } }) };
       }
       if (F.n < (st.blazing_cluster_maximum_number_of_projectiles_allowed || 1)) {
-        const m = fx.orb(HS ? HSC.flash : EMB.core, .16), a = F.n * 1.3; m.position.set(Math.sin(a) * .8, 2.4 + (F.n % 3) * .15, Math.cos(a) * .8); m.visible = false; F.g.add(m);
-        const H = hand(), q = emberAt(F, F.n); fx.streak(H, q, HS ? HSC.spark : EMB.string, rnd(.15, .45), .02, .6); later(.125, () => { m.visible = true; if (HS) hscBolts(q, .3, 2, .25, .45); else fx.emit(6, { p: q, r: .2, v: -.8, life: rnd(.3, .6), size: .2, c: EMB.flame, c2: EMB.string, k: 2.2, drag: 1 }); });   // summoned in its strings
+        const m = fx.orb(HS ? HSC.flash : EMB.core, HS ? .1 : .16); m.position.set(...emberOff(F, F.n)); m.visible = false; F.g.add(m);
+        const H = hand(), q = emberAt(F, F.n); fx.streak(H, q, HS ? HSC.abyss : EMB.string, rnd(.15, .45), .02, .6); later(.125, () => { m.visible = true; if (HS) hscBolts(q, .3, 2, .25, .45); else fx.emit(6, { p: q, r: .2, v: -.8, life: rnd(.3, .6), size: .2, c: EMB.flame, c2: EMB.string, k: 2.2, drag: 1 }); });   // summoned in its strings
         F.n++;
       }
       fx.glow(hand(), .5, HS ? HSC.flash : EMB.flame, .51, 2.2);   // fire flowing in your hand
-      if (HS) { for (let k = 0; k < 5; k++) later(k * .1, () => hscBolts(hand(), .25, 2, .1, .2)); later(.51, () => { const h = hand(); fx.glow(h, .6, HSC.flash, .25, 2.6); hscBolts(h, .5, 4, .19, .37); }); }   // its lightning flowing round its core, its flash
+      if (HS) { for (let k = 0; k < 5; k++) later(k * .1, () => hscBolts(hand(), .25, 2, .1, .2)); later(.51, () => { const h = hand(); fx.glow(h, 1.2, HSC.flash, .25, 2.6); hscBolts(h, .9, 6, .19, .37); for (const k of [-1, 1]) fx.streak(h, V(h.x + S.dz * k * 1.6, h.y, h.z - S.dx * k * 1.6), HSC.flash, .15, .04, .8); }); }   // its lightning flowing round its core, its flash (wide, its spikes sideways: the video)
       F.at = time + (sh(S).duration || 1.3); F.at0 = { x: S.at.x, z: S.at.z }; F.S = S; if (S.infs?.includes('lightning')) F.beam = true;
     },
     // Snap: consumes the freeze, shock or ignite of the enemy at the cursor for a blast of that element (its cold hit, or
