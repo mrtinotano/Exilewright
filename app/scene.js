@@ -339,6 +339,7 @@ export function initScene(el, api) {
   // ---------- enemies: monsters of the game placed with a click, with their stats at the chosen level (enemies.js)
   // sources the damage of the build does not describe (a totem or minion with its own damage hits as 'totemHit' / 'minionHit')
   const APPROX = new Set(['minion', 'totem', 'ground', 'mark', 'herald', 'none']);
+  const HERALD = /^herald/;   // a Herald's hit or explosion (src 'herald', Herald of Thunder's bolt 'heraldHit'): "non-Herald" attacks are the others
   const MAXE = 60;
   function arm(d, level, key, rarity = tpl.rarity, mods = tpl.mods) {
     const m = d.mon, list = attacksOf(m), fresh = d.level !== level || d.rarity !== rarity || d.modKey !== mods.join();
@@ -463,7 +464,7 @@ export function initScene(el, api) {
   // its area Igniting the other enemies in it for its share of the overkill per minute as the Ignite's base, for its
   // duration (herald_of_ash.csd)
   function ash(d, over, S) {
-    const H = S?.P?.attack && S.src !== 'herald' && onS('Herald of Ash'), st = H && H.dmg.stats;
+    const H = S?.P?.attack && !HERALD.test(S.src) && onS('Herald of Ash'), st = H && H.dmg.stats;
     if (!st || over < d.max * st['herald_of_ash_overkill_threshold_%'] / 100) return;
     const p = { x: d.pos.x, z: d.pos.z }; hoaBurst(p, H.A); say(t('{0} explodes on the kill', H.label), 'fire');
     const fire = over * st['herald_of_ash_burning_%_overkill_damage_per_minute'] / GAME.ignite_per_minute;   // as a hit's fire damage, so that ailDps gives its share
@@ -690,6 +691,7 @@ export function initScene(el, api) {
       // Fangs of Frost: a hit on a Parried enemy Consumes the Parried debuff (its quality: a chance not to) for its frost
       // burst (its part) where it stands and Chilled Ground for that part's duration
       const FoF = !S.src && time < d.parried?.until && D?.parts?.FangsOfFrostBurstPlayer && partOf(S, 'FangsOfFrostBurstPlayer');
+      if (!S.src && S.P.attack && me.storm?.n > 0) { me.storm.n--; const c = { x: d.pos.x, z: d.pos.z }, T = me.storm.T; later(0, () => hotBolt(T, c)); }   // Herald of Thunder's storm (hotBolt)
       if (FoF) { if (!(Math.random() * 100 < (D.stats['chance_to_not_consume_parried_%'] || 0))) d.parried = null; const c = { x: d.pos.x, z: d.pos.z }; later(0, () => { fofBlast(c, FoF.A); area(c, FoF.A, FoF); ground('chilled', c, FoF.A, durOf(FoF), FoF); }); }
       // Electrocuting Arrow: its hit attaches its Electrocuting Rod for its duration (all lightning damage then builds
       // Electrocution; removed when Electrocuted); hits against the target gain its quality's extra lightning, and it
@@ -2070,8 +2072,9 @@ export function initScene(el, api) {
     // heralds: an enemy that dies with the ailment of their element explodes
     for (const k in tog) {
       const T = tog[k], a = T.kind === 'herald' && !['Herald of Ash', 'Herald of Plague'].includes(k) && (k !== 'Herald of Thunder' || S?.P?.attack) && AILMENT[T.P.el];   // Herald of Ash: ash(); Herald of Thunder: attack kills
-      const ok = k === 'Herald of Blood' || k === 'Herald of the Royal Queen' ? d.blood > 0 : k === 'Herald of Ice' ? frozen && S?.P?.attack && S.src !== 'herald' && !dot : st[a] > 0;   // Herald of Ice: an enemy Shattered by a non-Herald attack hit (its text)
-      if (a && ok) { const bl = d.blood; later(.1, () => herald(T, p, bl, d)); }   // its Blood Loss, before the corpse is cleaned (Herald of Blood: an enemy with Blood Loss, its text)
+      const ok = k === 'Herald of Blood' || k === 'Herald of the Royal Queen' ? d.blood > 0 : k === 'Herald of Ice' ? frozen && S?.P?.attack && !HERALD.test(S.src) && !dot : st[a] > 0;   // Herald of Ice: an enemy Shattered by a non-Herald attack hit (its text)
+      if (a && ok && k === 'Herald of Thunder') { if (!HERALD.test(S?.src) && !dot) hotStorm(T); }   // a Shocked enemy killed by a non-Herald attack hit (its text)
+      else if (a && ok) { const bl = d.blood; later(.1, () => herald(T, p, bl, d)); }   // its Blood Loss, before the corpse is cleaned (Herald of Blood: an enemy with Blood Loss, its text)
     }
     // Herald of Plague: a poisoned enemy killed spreads its poison to the enemies within its radius, its chance to Hinder them
     const hs = st.poison > 0 && onS('Herald of Plague')?.dmg.stats;
@@ -2153,6 +2156,27 @@ export function initScene(el, api) {
     for (let i = 0; i < 10; i++) { const k = i / 10; fx.emit(1, { p: { x: a.x + (b.x - a.x) * k, y: a.y + (b.y - a.y) * k + Math.sin(k * Math.PI) * .4, z: a.z + (b.z - a.z) * k }, r: .05, v: .2, life: rnd(2, 3) / 3, size: .09, c: HPL.drip, c2: HPL.flow, k: 1.4, g: 1, drag: 1 }); }
     fx.glow(b, .7, HPL.skin, .5, 2.5); e.flash = Math.max(e.flash, .3);
   }
+  // Herald of Thunder (its stat text): killing a Shocked enemy with a non-Herald attack hit makes Lightning Bolts strike
+  // the targets of your next herald_of_thunder_storm_max_hits attack hits, each its own attack in its impact radius (all
+  // its physical converted to lightning; it never Shocks, its flag). note: a kill while the storm is up sets it back to
+  // its full count, it does not add to it. Its look (lightning_herald_of_thunder): while on, sparks on your weapon
+  // (weapon_buff.pet: 0.065-0.715 s, 0.079 / 0.093 / 0.25); with the storm up, bolts drawn to it (storm_weapon.pet: 0.4-0.8
+  // s, 0.06 / 0.078 / 0.34) and the weapon lit (weapon_storm_pass: 1 / 1.4 / 5); the bolt (lightning_bolt.pet: a ribbon
+  // for 0.35-0.55 s, bolt_main 0.05 / 0.06 / 0.2) and its impact (impact.pet: a flash for 0.12 s, light beams for
+  // 0.14-0.2 s, sparks for 0.2-0.4 s, a ring for 0.35-0.55 s, a shimmer for 0.4 s, bolts drawn in for 0.4-0.8 s
+  // (0.1 / 0.118 / 0.34)). note: their counts, sizes and the white of the flash and sparks the scene's
+  const HOT = { spark: 0x505fff, attract: 0x2d3aff, lit: 0x3347ff, bolt: 0x404dff, ring: 0x4c58ff, flash: 0xdfe4ff };
+  function hotStorm(T) { me.storm = { n: base(byName(T.name))?.dmg?.stats?.herald_of_thunder_storm_max_hits ?? 0, T }; }
+  function hotBolt(T, c) {
+    const i = byName(T.name), b = tog[T.name] && i >= 0 && mk(i); if (!b) return;
+    const at = { x: c.x, y: .1, z: c.z }, R = b.A;
+    fx.bolt(V(c.x + rnd(-1, 1), 13, c.z + rnd(-1, 1)), V(c.x, 0, c.z), HOT.bolt, rnd(.35, .55), .09, .5);
+    fx.flash(at, HOT.flash, 18 + R * 8, .12, 6); fx.glow({ x: c.x, y: 1, z: c.z }, R * 1.2, HOT.flash, .2, 3);
+    fx.ring(c, .1, R, HOT.ring, rnd(.35, .55), { a: .8 }); fx.ring(c, R * .5, R * 1.1, HOT.spark, .4, { a: .4 });
+    fx.emit(30, { p: at, r: R * .2, v: R * 4, up: 2, life: rnd(.2, .4), size: .05, c: HOT.flash, c2: HOT.spark, k: 2.4, drag: 2 });
+    for (let k = 0; k < 4; k++) { const a = rnd(TAU); fx.bolt(V(c.x + Math.cos(a) * R * 1.5, rnd(.2, 1), c.z + Math.sin(a) * R * 1.5), V(c.x, .5, c.z), HOT.ring, rnd(.4, .8), .03, .4); }
+    area(c, R, { ...b, src: 'heraldHit', ail: [] });   // its own attack's hit (not the heralds' stand-in, APPROX); never_shock: no ailment of its own (all lightning)
+  }
   function herald(T, p, blood = 0, d) {
     const i = byName(T.name), b = i >= 0 && mk(i); if (!b) return;
     const S = { ...b, src: 'herald', ail: ailOf(T.P.els) };
@@ -2167,11 +2191,7 @@ export function initScene(el, api) {
       if (Object.keys(b.dmg.hits || {}).length) area(p, b.A, X);
       return lifeBlast(p, b.A, X, 'physical', blood * BL / 100);
     }
-    if (T.P.el === 'lightning') {   // bolts on the enemies around instead of one blast
-      nearest(p, b.dmg?.stats?.herald_of_thunder_storm_max_hits ?? 3, e => dist(e.pos, p) <= 7).forEach((e, k) => later(k * .08, () => {
-        fx.bolt(V(e.pos.x + rnd(-1.5, 1.5), 13, e.pos.z + rnd(-1.5, 1.5)), V(e.pos.x, 0, e.pos.z), 'lightning', .22, .07, .5); pop(e.pos, 1.1, 'lightning'); area(e.pos, 1.1, S);
-      }));
-    } else if (T.name === 'Herald of Ice') { hoiBurst(p, b.A); area(p, b.A, { ...S, ail: [] }); }   // its own radius; it cannot Freeze (its flag)
+    if (T.name === 'Herald of Ice') { hoiBurst(p, b.A); area(p, b.A, { ...S, ail: [] }); }   // its own radius; it cannot Freeze (its flag)
     else boom(p, SIM.heraldR, S);
   }
   const revive = d => { restore(d); fx.ring(d.pos, 1.2 * d.sc, .3, 'gold', .4, { a: .5 }); };
@@ -5726,7 +5746,7 @@ export function initScene(el, api) {
       }
       else if (S.kind === 'minion' && !S.dmg?.stats?.skill_raging_spirits_max_per_action && !S.dmg?.stats?.max_azmerian_swarms && !S.dmg?.stats?.maximum_corpse_beetles_allowed && !S.dmg?.stats?.base_number_of_verisium_runes_allowed) for (let i = 0; i < (k === 'Rhoa Mount' || k === 'Spectre: {0}' || S.dmg.cmd ? 1 : S.dmg.stats?.skill_wolf_pack_size || S.dmg.stats?.skill_hyena_cackle_size || S.dmg.stats?.skill_desired_amount_override || 2); i++) T.objs.push(minion(S, { x: pp.x + rnd(-1.5, 1.5), z: pp.z + rnd(-1.5, 1.5) }, Infinity, k === 'Azmerian Wolf' ? { look: wolfLook() } : k === 'Wolf Pack' ? { look: wolfLook(WOLFC, 1.2, wolfIn) } : k === 'Cackling Companions' ? { look: hyenaLook(S) } : {}));
       // (Alchemist's Boon, Align Fate: nothing on you while they are on, as the game's: only what they do, fx.boon, visage)
-      else if (['Herald of Ash', 'Herald of Blood', 'Herald of Ice', 'Herald of Plague', 'Herald of the Royal Queen'].includes(k));   // their look: their weapons' embers, blood, frost and venom (hoaBurst, hobBurst, hoiBurst, hpSpread); the Royal Queen's buff (atziri_herald) has none, only Herald of Blood's explosion
+      else if (['Herald of Ash', 'Herald of Blood', 'Herald of Ice', 'Herald of Plague', 'Herald of the Royal Queen', 'Herald of Thunder'].includes(k));   // their look: their weapons' embers, blood, frost and venom (hoaBurst, hobBurst, hoiBurst, hpSpread); the Royal Queen's buff (atziri_herald) has none, only Herald of Blood's explosion
       else if (S.kind === 'herald') T.decal = fx.decal(pp, .9, 'rune', S.el, { a: .7, spin: 1.5 });
       // Heart of Ice: a frosted ring round your Presence (aura_chilling.pet's one ring, its colour 1.3 / 1.58 / 2)
       else if (k === 'Heart of Ice') T.decal = fx.decal(pp, sheet().overgrow.r, 'ring', 0xa6c9ff, { a: .6, rot: 0 });
@@ -10454,6 +10474,10 @@ export function initScene(el, api) {
       if (T.cap && sheet().ritual && time - T.last >= 2) { const js = trigsOf(T); T.last = time;
         if (js.length) metaFire(T, js); }
       if (k === 'Herald of Blood') { if (Math.random() < dt * 4) fx.emit(1, { p: hand(), r: .1, v: .1, life: rnd(3, 7) / 4, size: .05, c: HOB.drop, g: 6, drag: .5 }); if (Math.random() < dt * 20) fx.emit(1, { p: hand(), r: .15, v: .2, up: .3, life: rnd(.5, 1.3), size: .04, c: HOB.mote, smoke: true, a: .8, drag: 1 }); }   // note: its drops' life shortened, they fall
+      else if (k === 'Herald of Thunder') {   // sparks on your weapon; with its storm up, bolts drawn to it and the weapon lit (hotStorm)
+        const h = hand(); if (Math.random() < dt * 20) fx.bolt(V(h.x + rnd(-.2, .2), h.y + rnd(-.2, .2), h.z + rnd(-.2, .2)), V(h.x + rnd(-.2, .2), h.y + rnd(-.2, .2), h.z + rnd(-.2, .2)), HOT.spark, rnd(.065, .715) / 3, .015, .3);
+        if (me.storm?.n > 0 && Math.random() < dt * 8) { const a = rnd(TAU); fx.bolt(V(h.x + Math.cos(a) * 1.2, h.y + rnd(-.4, .8), h.z + Math.sin(a) * 1.2), V(h.x, h.y, h.z), HOT.attract, rnd(.4, .8) / 2, .025, .35); fx.glow(h, .5, HOT.lit, .2, 3); }
+      }
       else if (k === 'Herald of the Royal Queen');   // nothing on your weapon (its buff visual has no weapon effect)
       else if (k === 'Herald of Plague') { if (Math.random() < dt * 10) fx.emit(1, { p: hand(), r: .1, v: .05, life: rnd(.5, 1), size: .04, c: HPL.drip, k: 1.6, g: 4, drag: .5 }); }   // its venom dripping
       else if (k === 'Herald of Ice') { if (Math.random() < dt * 16) fx.emit(1, { p: hand(), r: .15, v: .15, up: .3, life: rnd(1, 2), size: .04, c: HOI.snow, c2: HOI.snow2, k: 2.4, drag: 1 }); if (Math.random() < dt * 8) fx.emit(1, { p: hand(), r: .1, v: 0, life: 1, size: .07, c: HOI.shard, k: 2 }); }   // its embers and shards
