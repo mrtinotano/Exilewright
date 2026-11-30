@@ -3269,7 +3269,7 @@ export function initScene(el, api) {
       if (seq) { const X = part(0), c = { x: CL.pos.x, z: CL.pos.z }; kelBlast(c, r0); kelShatter(c); area(c, r0, { ...X, mult: X.mult * (1 + sets[0].const['djinn_damage_+%_final_per_teleport_in_sequence'] * seq / 100) }); CL.dead = true; }
       sets.forEach((s, i) => { const X = part(i), n = s.const?.base_number_of_projectiles; if (!X) return;
         if (n > 1) { for (let k = 0; k < n; k++) later(k < n / 2 ? 0 : .35, () => { const a = Math.atan2(at.x - e.pos.x, at.z - e.pos.z) + rnd(-.35, .35); shoot(X, { x: e.pos.x, z: e.pos.z }, Math.sin(a), Math.cos(a)); }); return; }
-        later(i * .4, () => { if (key === 'ChilledGroundBurstWaterDjinn') { for (const d of inside(e.pos, r0)) if (grounds.some(g => !g.dead && g.type === 'chilled' && dist(g, d.pos) <= g.r)) { fx.explode(d.pos, 1, X.el, {}); hit(d, X); } } else if (TP) { kelBlast(at, r0); area(at, r0, X); } else if (KJ) { const R = r0 * Math.sqrt(1 + KJ.area / 100); kjSlam(at, R); area(at, R, { ...X, mult: X.mult * KJ.more }); } else boom(at, Math.max(rad(s), r0) || SIM.area, X); }); });
+        later(i * .4, () => { if (key === 'ChilledGroundBurstWaterDjinn') { for (const d of inside(e.pos, r0)) if (grounds.some(g => !g.dead && g.type === 'chilled' && dist(g, d.pos) <= g.r)) { fx.explode(d.pos, 1, X.el, {}); hit(d, X); } } else if (TP) { kelBlast(at, r0); area(at, r0, X); } else if (KJ) kjSlam(at, r0 * Math.sqrt(1 + KJ.area / 100), { ...X, mult: X.mult * KJ.more }); else boom(at, Math.max(rad(s), r0) || SIM.area, X); }); });
       if (key === 'MeteorFireDjinn') { e.pos.x = at.x; e.pos.z = at.z; }   // Ruzhan's Reckoning: he teleports there
     });
     say(S.label, S.el);
@@ -8803,39 +8803,49 @@ export function initScene(el, api) {
     f.group.position.set(p.x, 0, p.z);
     return thing(f.group, dur, { name, end: e => kelShatter(e.pos), off: () => m.dispose() });
   }
-  // Kelari's Judgment (HandSlamSandDjinn): channelled with her, a stage each her cast time up to its most; a curved blade of
-  // hers (sandknife_clr: steel 0.41) hangs over the target for each, glowing at its edge (daggerCrusher: 2.5 / 1.78 / 1.12),
-  // a ring of obsidian sand swirling under them its shockwaves' length and golden ribbons (daggerCrusher_01.pet: 1024 of
-  // it for 0.5-1 s, 16 ribbons in two trails); on release they plunge (crush_01: contact at 0.16 s) and each sends out its
-  // shockwave: its more damage per stage after the first, and its area from its least to its most, more per stage
-  const KJF = .16, KJC = { steel: 0xa8a6a6, glow: 0xffb673, sand: 0x18181a };
+  // Kelari's Judgment (HandSlamSandDjinn): channelled with her, a stage each her cast time up to its most. Her curved blades
+  // (sandknife_clr: steel 0.41, glowing at their edge: daggerCrusher 2.5 / 1.78 / 1.12) appear in a ring about the target,
+  // lying with their points outward (three a stage: as many as a player's video of it shows at its most), over a ring of
+  // obsidian sand swirling (daggerCrusher_01.pet: 1024 of it for 0.5-1 s) and golden ribbons; on release they turn
+  // points down and plunge (crush_01: contact at 0.16 s) and each sends a shockwave outward in a line, its length the
+  // skill's (Shockwave length), a golden streak left glowing on the ground: each enemy on a line hit once, with its more
+  // damage per stage after the first, its length from its least to its most, more per stage.
+  // note: the ring's radius (1.5 m) and the lines' width (an enemy's body) are read from that video, not the data
+  const KJF = .16, KJR = 1.5, KJC = { steel: 0xa8a6a6, glow: 0xffb673, sand: 0x18181a };
   const kjStage = S => { const st = monSkill('HandSlamSandDjinn').sets[0].const, n = Math.min(st.sand_djinn_hand_slam_maximum_number_of_stages || 1, 1 + Math.floor((S.held || 0) / S.dmg.cmd.cast));
     return { n, more: 1 + st['djinn_hand_slam_damage_+%_final_per_additional_stage'] * (n - 1) / 100, area: Math.min(st['djinn_hand_slam_maximum_area_of_effect_+%_final'], st['djinn_hand_slam_minimum_area_of_effect_+%_final'] + st['djinn_hand_slam_area_of_effect_+%_final_per_additional_stage'] * (n - 1)) }; };
   function kjHold(b, s) {
-    const K = me.kj ||= { blades: [] }, n = kjStage({ ...b, held: s }).n, R = (monSkill('HandSlamSandDjinn').sets[0].const.active_skill_base_area_of_effect_radius / 10) * Math.sqrt(1 + kjStage({ ...b, held: s }).area / 100);
-    K.at = { x: cursor.x, z: cursor.z }; K.until = time + .15; K.R = R;
+    const K = me.kj ||= { blades: [], a0: rnd(TAU) }, n = 3 * kjStage({ ...b, held: s }).n;
+    K.at = { x: cursor.x, z: cursor.z }; K.until = time + .15;
     while (K.blades.length < n) {
-      const g = new THREE.Group(), m = new THREE.Mesh(new THREE.ConeGeometry(.11, 1.3, 4), new THREE.MeshStandardMaterial({ color: KJC.steel, metalness: .8, roughness: .3, emissive: KJC.glow, emissiveIntensity: .25 }));
-      m.scale.set(1, 1, .25); m.rotation.x = Math.PI; m.rotation.z = .18; g.add(m); g.add(fx.orb(KJC.glow, .05)); const k = K.blades.length;
-      fx.flash({ x: K.at.x, y: 2.4, z: K.at.z }, KJC.glow, 1.2, .2, 2);
+      const g = new THREE.Group(), m = new THREE.Mesh(new THREE.ConeGeometry(.1, 1.1, 4), new THREE.MeshStandardMaterial({ color: KJC.steel, metalness: .8, roughness: .3, emissive: KJC.glow, emissiveIntensity: .45 }));
+      m.scale.set(1, 1, .25); g.add(m); const k = K.blades.length;
       K.blades.push(thing(g, Infinity, { tick: (dt, e) => {
-        const T = me.kj, a = k * TAU / Math.max(4, n) + time * .3, d = k ? T.R * .45 : 0;
-        if (!T || time > T.until) { e.dead = true; return; }
-        const f = T.fall ? Math.min(1, (time - T.fall) / KJF) : 0;
-        g.position.set(T.at.x + Math.sin(a) * d, (2.4 + Math.sin(time * 3 + k) * .08) * (1 - f) + .5 * f, T.at.z + Math.cos(a) * d);
+        const T = me.kj; if (!T || time > T.until) { e.dead = true; return; }
+        const N = T.blades.length, a = T.a0 + k * TAU / N, f = T.fall ? Math.min(1, (time - T.fall) / KJF) : 0;
+        e.dir = { x: Math.sin(a), z: Math.cos(a) };
+        g.position.set(T.at.x + e.dir.x * KJR, (1.3 + Math.sin(time * 3 + k) * .06) * (1 - f) + .45 * f, T.at.z + e.dir.z * KJR);
+        g.rotation.set(0, a, 0); m.rotation.set(Math.PI / 2 + f * Math.PI / 2, 0, .25 * (1 - f));   // points outward, then down
       }, off: () => { m.geometry.dispose(); m.material.dispose(); } }));
+      fx.flash({ x: K.at.x + Math.sin(K.a0 + k) * KJR, y: 1.3, z: K.at.z + Math.cos(K.a0 + k) * KJR }, KJC.glow, .8, .2, 2);
     }
     if (!K.fall) {
-      for (let i = 0; i < 6; i++) { const a = rnd(TAU); fx.emit(1, { p: { x: K.at.x + Math.sin(a) * R, y: .15, z: K.at.z + Math.cos(a) * R }, r: .15, v: .6, up: .4, life: rnd(.5, 1), size: .35, grow: 1.4, c: KJC.sand, smoke: true, a: .7, drag: 1 }); }
-      if (Math.random() < .5) { const a = rnd(TAU); fx.emit(1, { p: { x: K.at.x + Math.sin(a) * R * .7, y: rnd(.2, 2.2), z: K.at.z + Math.cos(a) * R * .7 }, v: .8, life: 1, size: .07, c: KJC.glow, k: 2, drag: .5 }); }
+      for (let i = 0; i < 6; i++) { const a = rnd(TAU); fx.emit(1, { p: { x: K.at.x + Math.sin(a) * KJR, y: .15, z: K.at.z + Math.cos(a) * KJR }, r: .25, v: .6, up: .4, life: rnd(.5, 1), size: .35, grow: 1.4, c: KJC.sand, smoke: true, a: .7, drag: 1 }); }
+      if (Math.random() < .5) { const a = rnd(TAU); fx.emit(1, { p: { x: K.at.x + Math.sin(a) * KJR, y: rnd(.4, 1.8), z: K.at.z + Math.cos(a) * KJR }, v: .8, life: 1, size: .07, c: KJC.glow, k: 2, drag: .5 }); }
     }
   }
-  function kjSlam(c, R) {
-    const K = me.kj; me.kj = null;
-    for (const e of K?.blades || []) { const p = e.pos; e.dead = true; fx.flash({ x: p.x, y: .3, z: p.z }, KJC.glow, 1.6, .2, 2.4);
-      fx.ring(p, .2, R, KJC.glow, .35, { a: .7, k: 1.8 }); fx.ring(p, .2, R * .9, KJC.sand, .9, { a: .8, k: 1 });
-      fx.emit(40, { p: { x: p.x, y: .2, z: p.z }, r: .3, v: R * 1.6, flat: true, up: .6, life: rnd(.5, 1), size: .45, grow: 1.6, c: KJC.sand, smoke: true, a: .7, drag: 1.6 });
-      fx.emit(14, { p: { x: p.x, y: .4, z: p.z }, r: .2, v: R * 2, up: 2, life: .6, size: .06, c: KJC.glow, k: 2.4, drag: 1 }); }
+  function kjSlam(c, L, X) {
+    const K = me.kj; me.kj = null; const seen = new Set();
+    for (const e of K?.blades || []) {
+      const p = { x: e.pos.x, z: e.pos.z }, d = e.dir, q = { x: p.x + d.x * L, z: p.z + d.z * L }; e.dead = true;
+      fx.flash({ x: p.x, y: .3, z: p.z }, KJC.glow, 1.2, .2, 2.4);
+      fx.emit(10, { p: { x: p.x, y: .2, z: p.z }, r: .2, v: 1.5, up: .6, life: rnd(.5, 1), size: .4, grow: 1.5, c: KJC.sand, smoke: true, a: .7, drag: 1.6 });
+      const w = new THREE.Mesh(new THREE.PlaneGeometry(.12, 1), new THREE.MeshBasicMaterial({ color: new THREE.Color(KJC.glow).multiplyScalar(2.2), transparent: true, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide }));
+      w.rotation.set(-Math.PI / 2, 0, Math.atan2(d.x, d.z) + Math.PI); w.position.set(p.x, .06, p.z);
+      thing(w, 1.4, { tick: (dt, o) => { const k = Math.min(1, o.s / .15); w.scale.y = L * k; w.position.set(p.x + d.x * L * k / 2, .06, p.z + d.z * L * k / 2); w.material.opacity = o.s < .3 ? 1 : 1 - (o.s - .3) / 1.1;
+        if (o.s < .15) fx.emit(2, { p: { x: p.x + d.x * L * k, y: .25, z: p.z + d.z * L * k }, r: .1, v: .8, up: .8, life: .4, size: .06, c: KJC.glow, k: 2.4, drag: 1 }); }, off: () => { w.geometry.dispose(); w.material.dispose(); } });
+      for (const t of dummies) if (!t.dead && !seen.has(t) && segDist(t.pos, p, q) <= SIM.body * t.sc) { seen.add(t); hit(t, X); }
+    }
     shake = Math.max(shake, .25);
   }
   // Time Freeze: time stops for the enemies in its area, for its duration, halved for each time it was stopped for them
