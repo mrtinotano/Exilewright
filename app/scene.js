@@ -7224,9 +7224,9 @@ export function initScene(el, api) {
   };
   // Leylines: while it is on, its ground units lie scattered over the ground (its density, its least distance apart),
   // shown within its reveal radius of you; standing over one with Runic Ward, your spells deal its more damage and the
-  // Ward drains at its rate; running out of it dissipates them for its reappearance time (the user's video of the game:
+  // Ward drains at its rate; running out of it dissipates that one for its reappearance time (the user's video of the game:
   // separate patches about the area, 3-4 within the radius; the one you stand on grows, ground_Small to ground_Large;
-  // dissipated, they come back where they were)
+  // only the one you stand on dissipates, and comes back where it was)
   // note: how much smaller a patch is when no one stands on it is not in the data: 0.7 of its radius here
   // note: the ground cell its density counts is not in the data: 1 square metre here (60 a myriad: about 4 within 15 m)
   // Its look (supports/RunicSupports/Leylines; no tutorial video). Each ground unit (ground_effect.ao, ground.pet): the
@@ -7315,17 +7315,17 @@ export function initScene(el, api) {
   }
   function leylines(dt) {
     const L = onS('Leylines')?.dmg?.stats, Y = me.ley ||= { units: [], cells: new Set(), back: 0 };
-    const r = (L?.active_skill_base_area_of_effect_radius ?? 16) / 10, clear = ward => { Y.units.forEach(u => u.decal && leyGone(u, r, ward)); if (!ward) { Y.units = []; Y.cells.clear(); } Y.more = 0; };   // run out of Ward: they come back where they were
+    const r = (L?.active_skill_base_area_of_effect_radius ?? 16) / 10, clear = () => { Y.units.forEach(u => u.decal && leyGone(u, r)); Y.units = []; Y.cells.clear(); Y.more = 0; };
     if (!L) return clear();
     const rev = L.skill_leylines_reveal_radius / 10, gap = L.skill_leylines_minimum_distance_between_leyline_ground_units / 10;
-    if (time >= Y.back) {   // the ground about you in cells of 10 m, each its share of leylines when first near
+    {   // the ground about you in cells of 10 m, each its share of leylines when first near
       const C = 10, n = L.skill_leylines_density_per_myriad / 1e4 * C * C;
       for (let i = Math.floor((pp.x - rev) / C); i <= Math.floor((pp.x + rev) / C); i++) for (let j = Math.floor((pp.z - rev) / C); j <= Math.floor((pp.z + rev) / C); j++) {
         const key = i + ',' + j; if (Y.cells.has(key)) continue; Y.cells.add(key);
         for (let k = 0, m = Math.floor(n) + (Math.random() < n % 1 ? 1 : 0); k < m; k++) { const u = { x: (i + rnd()) * C, z: (j + rnd()) * C }; if (Y.units.every(o => dist(o, u) >= gap)) Y.units.push(u); }
       }
     }
-    for (const u of Y.units) { const seen = time >= Y.back && dist(u, pp) <= rev; if (seen && !u.decal) leyUnit(u, r); else if (!seen && u.decal) leyHide(u); }
+    for (const u of Y.units) { const seen = time >= (u.back ?? 0) && dist(u, pp) <= rev; if (seen && !u.decal) leyUnit(u, r); else if (!seen && u.decal) leyHide(u); }
     const shown = Y.units.filter(u => u.decal), on = me.ward > 0 && shown.find(u => dist(u, pp) <= r);
     Y.more = on ? L['skill_leylines_spell_damage_+%_final'] : 0;
     for (const u of shown) {   // its embers, streaks and runes rising
@@ -7340,7 +7340,7 @@ export function initScene(el, api) {
       if (Math.random() < dt * 4) fx.emit(1, { p: { x: pp.x, y: 1, z: pp.z }, r: .5, h: .6, up: .3, life: 1.5, size: .1, c: LEY.blue, k: 5, drag: 1 });
       if (Math.random() < dt * 10) fx.emit(1, { p: hand(), r: .05, v: .3, up: -1.2, life: .75, size: .05, c: LEY.drain, k: 3, drag: 1 });
     }
-    if (Y.more && (me.ward -= L.skill_leylines_ward_degeneration_per_minute / 60 * dt) <= 0) { me.ward = 0; clear(true); Y.back = time + L.skill_leylines_respawn_time_ms / 1000; }
+    if (Y.more && (me.ward -= L.skill_leylines_ward_degeneration_per_minute / 60 * dt) <= 0) { me.ward = 0; leyGone(on, r, true); on.back = time + L.skill_leylines_respawn_time_ms / 1000; Y.more = 0; }   // only that one dissipates, back where it was
   }
   // Rite of Restoration, Sigil of Power: its Sigil (its limit, its duration); standing in it you regenerate its life and
   // have its more armour, evasion and energy shield per stage (Sigil of Power: its more spell damage per stage); the mana you spend in it gains a stage for each its % of your maximum,
