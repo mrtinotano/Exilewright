@@ -2064,7 +2064,7 @@ export function initScene(el, api) {
     deathBlast(d, frozen, S);
     // Infernal Cry's Combust: a destabilised enemy's corpse explodes after its delay, more fire per its Power
     const DS = d.destab; d.destab = null;
-    if (DS && time < DS.until) later(DS.wait, () => { icBoom(p, DS.X.A); boom(p, DS.X.A, { ...DS.X, gm: DS.X.gm * (1 + DS.X.dmg.stats['infernal_cry_explosion_fire_damage_+%_final_per_corpse_power'] * pow(d) / 100) }); });
+    if (DS && time < DS.until) later(DS.wait, () => { const q = { x: p.x, y: .8, z: p.z }; fx.flash(q, 'white', 12, .2, 4); fx.glow(q, DS.X.A * 1.6, 'white', .15, 3); boom(p, DS.X.A, { ...DS.X, gm: DS.X.gm * (1 + DS.X.dmg.stats['infernal_cry_explosion_fire_damage_+%_final_per_corpse_power'] * pow(d) / 100) }); });
     // the tree's explosions on kill: a cursed enemy for a quarter of its maximum life as chaos, any for all of it as physical.
     // Zealous Inquisition's chance doubled against Undead and Demons (its text). note: their radius is not in the data (a herald's here)
     const XB = S && sheet().blast, R = () => Math.random() * 100, XK = XB && (d.curse && R() < XB.cursed + (/^minion/.test(S.src) ? XB.allyCursed : 0) ? [.25, 'chaos'] : R() < XB.any * (['Undead', 'Demon'].includes(d.mon?.category) ? 2 : 1) ? [1, 'physical']
@@ -8541,16 +8541,10 @@ export function initScene(el, api) {
   const ICRY = { skin: 0xff1a06, ring: 0xff8a3a, haze: 0xff3a10, flame: 0xffa040, dark: 0xff2a00 };
   function icLook(c, R) {
     me.skin = { at: time, hex: ICRY.skin, dur: .9 };
-    const scream = artTex('ic_scream', 'particles/warcries/infernal_cry/scream_shockwave_bc7');
-    fx.ring(c, .4, R, ICRY.ring, .6, { k: 3 }); fx.ring(c, .3, R * .95, ICRY.haze, .7, { tex: scream, a: .7, k: 1.8 });
+    fx.ring(c, .4, R, ICRY.ring, .6, { k: 3 }); fx.ring(c, .3, R * .95, ICRY.haze, .7, { tex: artTex('ic_scream', 'particles/warcries/infernal_cry/scream_shockwave_bc7'), a: .7, k: 1.8 });
     fx.disc(c, R, ICRY.haze, .8, { a: .3, k: 1.4 });
     fx.emit(34, { p: { x: pp.x, y: 1.2, z: pp.z }, r: .3, v: 4, life: rnd(.5, .65), size: .3, c: ICRY.flame, c2: ICRY.dark, k: 2.2, drag: 3 });
     fx.emit(48, { p: { x: c.x, y: .2, z: c.z }, r: R * .9, v: .3, up: 1.2, life: rnd(.4, .9), size: .1, c: ICRY.flame, c2: 'white', k: 2.6, drag: 1 });
-  }
-  function icBoom(p, R) {
-    const q = { x: p.x, y: .8, z: p.z };
-    fx.flash(q, 'white', 12, .2, 4); fx.glow(q, R * 1.6, 'white', .15, 3);
-    fx.explode(p, R, 'fire');
   }
   const HOWL = { wave: 0xb3d1ff, snow: 0xc8d0d6, glitter: 0x73abff, skin: 0xb3d9ff, mist: 0xeef5ff, trail: 0xb3deff };
   function howlLook(c, R) {
@@ -9957,12 +9951,13 @@ export function initScene(el, api) {
     if (d.mark) { f.mark.rotation.y += dt * 2.5; f.mark.scale.setScalar(1 + Math.sin(time * 5) * .08); }
     const nb = Math.min(10, d.dots.reduce((n, v) => n + (v.el === 'physical' ? v.stacks || 1 : 0), 0)); f.blood.visible = nb > 0;   // Corrupted Blood's orbs, one a debuff
     f.blood.children.forEach((o, i) => { const a = time * 1.6 + i / nb * Math.PI * 2; o.visible = i < nb; o.position.set(Math.cos(a) * .45, Math.sin(time * 3 + i) * .05, Math.sin(a) * .45); });
+    const DZ = d.destab && time < d.destab.until;   // Infernal Cry: destabilised, aflame
     if (d.flash > 0) e.setRGB(.9, .3, .2).multiplyScalar(d.flash / .18);
-    else if (st.ignite > 0 || d.destab && time < d.destab.until) e.setRGB(.45, .13, 0); else if (st.shock > 0) e.setRGB(.12, .15, .4); else if (ct) e.setRGB(...CONTAGION.skin); else if (ed) e.setRGB(...EDR.skin).multiplyScalar(.7 + .3 * Math.sin(time * 4 + d.ph)); else if (st.poison > 0 || xd) e.setRGB(.1, .28, .04);
+    else if (st.ignite > 0 || DZ) e.setRGB(.45, .13, 0); else if (st.shock > 0) e.setRGB(.12, .15, .4); else if (ct) e.setRGB(...CONTAGION.skin); else if (ed) e.setRGB(...EDR.skin).multiplyScalar(.7 + .3 * Math.sin(time * 4 + d.ph)); else if (st.poison > 0 || xd) e.setRGB(.1, .28, .04);
     else if (st.chill > 0) e.setRGB(.05, .2, .35); else if (d.boils > 0) e.setRGB(...BOIL.skin).multiplyScalar(Math.min(1, .4 + d.boils * .15)); else e.setRGB(0, 0, 0);
     const p = { x: d.pos.x, y: .9 * d.sc, z: d.pos.z };
     cullSoul(d, dt);
-    if (d.destab && time < d.destab.until) { if (Math.random() < dt * 60) fx.emit(1, { p, r: .3, h: 1.2 * d.sc, v: .2, up: 1.8, life: rnd(.3, .55), size: .45, c: ICRY.flame, c2: ICRY.dark, k: 2.6 }); if (Math.random() < dt * 4) fx.glow({ x: p.x, y: 1.1 * d.sc, z: p.z }, 1.3, ICRY.dark, .35, 2); }   // Infernal Cry: destabilised, aflame
+    if (DZ) { if (Math.random() < dt * 60) fx.emit(1, { p, r: .3, h: 1.2 * d.sc, v: .2, up: 1.8, life: rnd(.3, .55), size: .45, c: ICRY.flame, c2: ICRY.dark, k: 2.6 }); if (Math.random() < dt * 4) fx.glow({ x: p.x, y: 1.1 * d.sc, z: p.z }, 1.3, ICRY.dark, .35, 2); }   // Infernal Cry: destabilised, aflame
     if (st.ignite > 0 && Math.random() < dt * 22) fx.emit(1, { p, r: .25, h: .8, v: .2, up: 1.8, life: .5, size: .32, c: 'fire', c2: 'ember' });
     if (d.agony && (d.agony.pulse = (d.agony.pulse ?? 0) - dt) <= 0) { d.agony.pulse = .5; fx.glow({ x: p.x, y: 2.1 * d.sc, z: p.z }, .55, IAG.orb, .5, 2.2); }   // Inevitable Agony's orb
     if (st.shock > 0 && Math.random() < dt * 9) fx.emit(2, { p, r: .3, h: 1, v: 1.6, life: .18, size: .13, c: 'lightning', c2: 'white', k: 3 });
