@@ -2014,6 +2014,7 @@ export function initScene(el, api) {
   const onsl = () => time < me.wildUntil || time < me.onsUntil || !!sheet().onsAlways || me.cu.some(u => u?.c.ons);   // Onslaught (Savage Fury's frenzy, the tree's on kill)
   function kill(d, S, dot) {   // dot: damage over time did it, not a hit
     if (d.spectral) spectralBlow(d);
+    if (d.grave > time) { d.grave = 0; hgcCatch(d); }   // His Grave Command: killed while Hindered by it, captured
     const HS = d.curse && sheet().uEv?.hexSpread; if (HS) for (const e of inside(d.pos, 3).filter(e => e !== d && !e.curse).slice(0, HS)) e.curse = { ...d.curse };   // Veilpiercer: the curse spreads to that many enemies within its text's 3 m
     const KU = sheet().uDef || {}; if (Math.random() * 100 < (KU.esKill || 0)) me.hurt = -99; if (KU.wardKill && me.maxW) me.ward = Math.min(me.maxW, me.ward + me.maxW * KU.wardKill / 100);   // uniques: energy shield recharge starts, Runic Ward
     if (S && !S.src && S.P?.attack && Math.random() * 100 < (sheet().axeOns || 0)) me.onsUntil = time + ONSLAUGHT.time;   // with an axe
@@ -7871,13 +7872,42 @@ export function initScene(el, api) {
       vineGrasp(d); hit(d, X);
     } }));
   };
-  // Tame Beast: its wisps engulf the Rare Beast nearest your aim, Hindering it by its % for its duration. note: capturing
-  // the beast is not simulated
+  // Tame Beast: its wisps engulf the Rare Beast nearest your aim, Hindering it by its % for its duration. His Grave
+  // Command the same on a Rare Undead (its text). note: capturing the beast is not simulated; His Grave Command's capture
+  // is only its look (hgcCatch): its Soul Crystal and the Companion it summons are not
   K.tame = S => {
-    const [d] = nearest(S.at, 1, e => e.mon.category === 'Beast' && (e.stat.rarity === 'rare' || sheet().tameUnique && e.stat.rarity === 'unique'));   // the tree's: Unique Beasts too
+    const GC = S.name === 'His Grave Command', [d] = nearest(S.at, 1, e => e.mon.category === (GC ? 'Undead' : 'Beast') && (e.stat.rarity === 'rare' || !GC && sheet().tameUnique && e.stat.rarity === 'unique'));   // the tree's: Unique Beasts too
     if (!d) return;
-    d.slows.push({ until: time + durOf(S), pct: -S.dmg.stats['tame_beast_hinder_%'] * slowK(S) }); fx.ring(d.pos, .2, 1, 'poison', .5, { a: .5 });
+    d.slows.push({ until: time + durOf(S), pct: -S.dmg.stats['tame_beast_hinder_%'] * slowK(S) });
+    if (GC) { d.grave = time + durOf(S); hgcCast(d); } else fx.ring(d.pos, .2, 1, 'poison', .5, { a: .5 });
   };
+  // His Grave Command's look (misc/uniques/kulemaksbirth, the staff's: tame_target.epk, tame_success.epk,
+  // abyss_captured_beam.ao). Its cast: an abyssal rune burnt into the ground under the Undead for 1.5 s (rune_burntMark:
+  // abyssal_runes) and smoke curling for 1.5-5.5 s. While it is Hindered: wisps rising off it for 0.5-2.5 s, dark energy
+  // for 0.5-1.25 s and abyssal ghost flames for 1-1.5 s (abyss_tameTarget_Wisps), its skin glowing (tameTarget_Glow_Skin, not drawn).
+  // Killed so, it is captured (abyss_tameSuccess): sucked in for 1 s, ribbons for 0.3-0.5 s, ghost flames for 1.25-1.75
+  // s; then its orb flies to you along a trail of embers for 0.7-2.3 s (captureBeam_Dust), reaching you at 1 s
+  // (captured_Orb_GET: a wave and a ring for 0.3 s, a flash for 0.15 s, sparks for 1-2 s, smoke for 2-3 s). Colours: its
+  // ring's abyssal green (impact_ring_01 1.137 / 3 / 0.357); the rest are vertex colours, not in the files: the staff's
+  // violet (His Foul Emergence's). note: counts, sizes and the orb's path the scene's
+  const HGC = { green: 0x61ff1e, violet: 0x7a4cff, dark: 0x0d0612, ghost: 0x5718ff, wisp: 0xb6ff9a };
+  function hgcCast(d) {
+    const c = { x: d.pos.x, z: d.pos.z };
+    fx.disc(c, 1.4 * d.sc, HGC.dark, 1.5, { dark: true, a: .85, tex: 'rune', hold: .6, y: .04 }); fx.disc(c, 1.4 * d.sc, HGC.green, 1.5, { a: .5, tex: 'rune', hold: .6, k: 2, y: .045 });
+    fx.emit(10, { p: { x: c.x, y: .2, z: c.z }, r: .8 * d.sc, v: .2, up: .4, life: rnd(1.5, 5.5), size: .6, grow: 2, c: 0x1a1522, smoke: true, a: .4, drag: 1 });
+  }
+  function hgcCatch(d) {
+    const q = chest(d), at = { x: q.x, y: q.y, z: q.z };
+    fx.ball(at, .9 * d.sc, HGC.dark, 1, 1); fx.glow(at, 1.4 * d.sc, HGC.violet, 1, 2.4);   // sucked in
+    for (let k = 0; k < 8; k++) { const a = rnd(TAU); fx.streak(V(q.x + Math.cos(a) * 1.4, q.y + rnd(-.6, .8), q.z + Math.sin(a) * 1.4), V(q.x, q.y, q.z), HGC.ghost, rnd(.3, .5), .05, 1); }   // its ribbons
+    fx.emit(20, { p: at, r: .5 * d.sc, v: .3, up: 1.5, life: rnd(1.25, 1.75), size: .35, c: HGC.ghost, c2: HGC.violet, k: 2.2, drag: 1 });   // its ghost flames
+    const orb = fx.orb(HGC.green, .22), from = V(q.x, q.y, q.z);
+    thing(orb, 1, { tick: (dt, e) => { const k = Math.min(1, e.s), h = hand(), y = from.y + (h.y - from.y) * k + Math.sin(k * Math.PI) * 1.2;
+      orb.position.set(from.x + (h.x - from.x) * k, y, from.z + (h.z - from.z) * k);
+      fx.emit(2, { p: orb.position, r: .08, v: .2, up: .3, life: rnd(.7, 2.3), size: .05, c: HGC.wisp, c2: HGC.green, k: 2.4, drag: 1.5 }); },   // its trail of embers
+      end: () => { const h = hand(); fx.ring(h, .1, .9, HGC.green, .3, { a: .9, y: h.y }); fx.flash(h, HGC.green, 10, .15, 4); fx.glow(h, .9, HGC.green, .3, 2.6);
+        fx.emit(16, { p: h, r: .2, v: 1.5, up: .6, life: rnd(1, 2), size: .04, c: HGC.wisp, k: 2.4, drag: 2, g: 2 }); fx.emit(6, { p: h, r: .2, v: .2, up: .4, life: rnd(2, 3), size: .3, grow: 1.8, c: 0x1a1522, smoke: true, a: .35, drag: 1 }); } });
+  }
   // Temporal Rift: an afterimage of you every its interval, up to its most (vitals); used, you go back to the oldest, with
   // the life, mana and energy shield you had then
   K.trift = S => {
@@ -9323,6 +9353,9 @@ export function initScene(el, api) {
     if ((d.calm += dt) * 1000 > GAME.poise_decay_delay_ms) for (const k in d.bar) d.bar[k] = Math.max(0, d.bar[k] - GAME.poise_decay_per_second * dt);
     if (d.curse && (d.curse.s -= dt) <= 0) { const KC = d.curse.S?.dmg?.sum?.apply_unaffected_by_pacifying_curses_for_x_ms_on_curse_expiry; if (KC) d.noPac = time + KC / 1000; d.curse = d.hexes?.pop() || null; }   // Kalisa's Crescendo: not Pacified again for its time
     if (d.hexes?.length) d.hexes = d.hexes.filter(u => (u.s -= dt) > 0);
+    if (!d.dead && d.grave > time && Math.random() < dt * 22) { const q = chest(d), r = .45 * d.sc;   // His Grave Command's wisps and ghost flames on it (hgcCatch)
+      fx.emit(1, { p: q, r, h: d.sc, v: .2, up: .8, life: rnd(.5, 2.5), size: .045, c: HGC.wisp, c2: HGC.green, k: 2.4, drag: 1 });
+      fx.emit(1, { p: { x: q.x, y: .3, z: q.z }, r, v: .1, up: 1.2, life: rnd(1, 1.5), size: .5, c: HGC.ghost, c2: HGC.violet, k: 2.2, drag: 1 }); }
     if (!d.dead && hxReady(d) && Math.random() < dt * 6 && byName('Hexblast') >= 0) { const q = { x: d.pos.x, y: 2.05 * d.sc + .6, z: d.pos.z }; fx.emit(1, { p: q, r: .08, v: .05, life: 1, size: .35, c: HEX.orb, smoke: true, a: .9, drag: 2 }); fx.emit(1, { p: q, r: .15, v: .1, life: .6, size: .06, c: HEX.wave, k: 2, drag: 1 }); }   // Hexblast's curse_ready orb
     if (d.mark && !(d.mark.hound && st.bleed > 0) && (d.mark.s -= dt) <= 0) {   // Bloodhound's Mark lasts while they bleed
       if (d.mark.hound) hmBreak(d); if (d.mark.bomb) markOff(d); else d.mark = null; }
