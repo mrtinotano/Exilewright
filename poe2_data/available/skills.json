@@ -35138,7 +35138,10 @@
     "never_ignite"
    ],
    "part": {
-    "unique_flame_pillar_fire_damage_equal_to_%_of_remaining_ignite_damage": 30
+    "unique_flame_pillar_fire_damage_equal_to_%_of_remaining_ignite_damage": 30,
+    "pillar_radius": 20,
+    "pillar_spread": 10,
+    "pillar_delay_ms": 750
    },
    "meta_support": null,
    "csd": "data/statdescriptions/specific_skill_stat_descriptions/his_winnowing_flame.csd"

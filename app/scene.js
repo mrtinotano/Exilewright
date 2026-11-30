@@ -546,13 +546,15 @@ export function initScene(el, api) {
     // Savage Fury, while on and not in its frenzy: Fury on an attack's hit, once per use, up to its most
     const SF = !S.src && P.attack && !S.wildGot && tog['Savage Fury'] && !(time < me.wildUntil) && onS('Savage Fury')?.dmg.stats;
     if (SF) { S.wildGot = true; me.wild = Math.min(SF.wild_beast_maximum_energy, (me.wild || 0) + SF.wild_beast_energy_per_hit); }
-    // His Winnowing Flame: its sweep consumes an enemy's Ignite for its pillars of flame (up to its most per use), each that
-    // share of the Ignite's remaining damage as fire. note: the pillar's area is not in the data (the enemy alone), nor
-    // an aggravated Ignite's extra pillars
+    // His Winnowing Flame: its sweep consumes an enemy's Ignite for its pillars of flame (more for an aggravated one; up to
+    // its most per use), each within its spread of the enemy, erupting after its duration over its area with that share
+    // of the Ignite's remaining damage as fire (its pillar part)
     const WF = !S.src && D?.stats?.unique_pillar_of_flame_consume_ignite_to_create_X_pillars, WS = WF && SK.skills[S.name]?.part;
-    if (WS && d.st.ignite > 0 && (S.pillars = (S.pillars || 0) + WF) <= D.stats.flame_pillar_unique_maximum_pillars_per_skill_use) {
-      const n = (d.burn.ignite?.dps || 0) * d.st.ignite * WS['unique_flame_pillar_fire_damage_equal_to_%_of_remaining_ignite_damage'] / 100, c = { x: d.pos.x, z: d.pos.z };
-      clear(d, 'ignite'); fx.pillar(c, .4, 2.6, 'fire', .5, 1); later(.1, () => lifeBlast(c, 0, S, 'fire', n));
+    const WN = WS && d.st.ignite > 0 && Math.min(WF + (d.burn.ignite?.agg ? D.stats.unique_pillar_of_flame_X_additional_pillars_on_consuming_aggravated_ignite || 0 : 0), D.stats.flame_pillar_unique_maximum_pillars_per_skill_use - (S.pillars || 0));
+    if (WN > 0) {
+      const n = (d.burn.ignite?.dps || 0) * d.st.ignite * WS['unique_flame_pillar_fire_damage_equal_to_%_of_remaining_ignite_damage'] / 100, c = { x: d.pos.x, z: d.pos.z }, PR = WS.pillar_radius / 10;
+      S.pillars = (S.pillars || 0) + WN; clear(d, 'ignite');
+      for (let k = 0; k < WN; k++) { const q = around(c, WS.pillar_spread / 10); hwfPillar(q, PR, WS.pillar_delay_ms / 1000, () => lifeBlast(q, PR, S, 'fire', n)); }
     }
     if (!o.noPay) {
       const C = A?.consume || {}, uniq = d.stat.rarity === 'unique';
@@ -7945,6 +7947,55 @@ export function initScene(el, api) {
       if (underCull(d, S)) hviBurst(d, S); else { d.vile = { until: time + durOf(S), S }; hviMark(d); }
     });
   };
+  // His Winnowing Flame (its text): an abyssal scythe sweeps across the targeted area; at its contact (kulemak_reap.atl:
+  // 0.527 s) its fire damage over its area (its Ignites consumed for pillars: hit()). Each use sweeps the other way
+  // (sweep_left / sweep_right)
+  let hwfSide = 1;
+  K.winnow = S => {
+    const c = { x: S.at.x, z: S.at.z }, side = hwfSide = -hwfSide;
+    hwfSurge(); later(.45, () => hwfSweep(c, S.A, side)); later(.527, () => area(c, S.A, S));
+  };
+  // His Winnowing Flame's look (misc/uniques/kulemaksbirth, the staff's; no tutorial video, none on poe2db), all in its
+  // abyssal green (their colour curves: 0.61 / 1 / 0.17). The staff surges from the start (reap_staff_surge, its trail),
+  // its wave at 0.25 s (reap_surge_wave: a burst for 0.3 s, embers for 0.8-1.2 s); the scythe (scythe_blade: dark,
+  // 0.044 / 0.071 / 0.015 through it) sweeps 180 degrees at the area's radius from 0.45 to 0.6 s (its melee_trail),
+  // trailing for 0.25 s (reap_trail: its segment duration) and shedding embers for 0.8-2 s (reap_slash). A pillar
+  // (flame_pillar.ao: building up to its boom at 1.5 s of its animation; here over its duration, 0.75 s): a beam, a cone,
+  // ribbons rising for 0.3-0.7 s, a glow and a shimmer (pillar_buildup); then a cylinder for 0.8 s (here its streaks), its centre for 0.3 s,
+  // a ring for 1 s, flames for 0.4-0.6 s (0.35 / 0.6 / 0.06), embers for 1.5-2 s, smoke curling for 1.25-5.25 s and the
+  // ground scorched for 2-4 s (pillar_explode). The user's video of the game: the scythe a big hook standing up, the
+  // build-up faint, the pillar tall streaks of green flame. note: counts and sizes the scene's
+  const HWF = { glow: 0x9cff2b, blade: 0x0b1204, flame: 0x5a9a0f, smoke: 0x1e2416, scorch: 0x0e1a05 };
+  function hwfSurge() {
+    for (let k = 0; k < 5; k++) later(k * .09, () => fx.glow(hand(), .4, HWF.glow, .15, 2.2));
+    later(.25, () => { const h = hand(); fx.glow(h, .9, HWF.glow, .3, 2.6); fx.emit(10, { p: h, r: .1, v: 1.2, up: .4, life: rnd(.8, 1.2), size: .03, c: HWF.glow, c2: 'white', k: 2.4, drag: 1.5 }); });
+  }
+  function hwfSweep(c, R, side) {
+    const a0 = Math.atan2(c.z - pp.z, c.x - pp.x) + side * Math.PI / 2, r = R * .8, at = a => V(c.x + Math.cos(a) * r, 1, c.z + Math.sin(a) * r);
+    HWF.geo ||= new THREE.RingGeometry(.8, 1, 20, 1, .2, 1.9);   // standing, its hook up (the user's video of the game)
+    const m = new THREE.Mesh(HWF.geo, new THREE.MeshStandardMaterial({ color: HWF.blade, emissive: HWF.glow, emissiveIntensity: 1.1, side: THREE.DoubleSide, transparent: true }));
+    m.scale.setScalar(2.2); let last = at(a0);
+    thing(m, .3, { tick(dt, e) {
+      const k = Math.min(1, e.s / .15), a = a0 - side * Math.PI * k, q = at(a);
+      m.position.set(q.x, 0, q.z); m.rotation.y = -a; m.material.opacity = e.s < .15 ? 1 : 1 - (e.s - .15) / .15;
+      if (k < 1) { fx.bolt(last, q, HWF.glow, .25, .1, 0); fx.bolt(V(c.x + (last.x - c.x) * .6, 1, c.z + (last.z - c.z) * .6), V(c.x + (q.x - c.x) * .6, 1, c.z + (q.z - c.z) * .6), HWF.glow, .25, .05, 0);
+        fx.emit(3, { p: q, r: .3, v: .5, up: .3, life: rnd(.8, 2), size: .03, c: HWF.glow, c2: 'white', k: 2.4, g: 2, drag: 1 }); }
+      last = q;
+    } });
+  }
+  function hwfPillar(p, R, T, boom) {
+    const g = { x: p.x, y: .2, z: p.z };
+    fx.pillar(p, .04, 3, HWF.glow, T, 1);   // its build-up, faint (the user's video)
+    for (let k = 0; k < 4; k++) later(k * T / 4, () => fx.emit(4, { p: g, r: R * .3, v: .2, up: 3, life: rnd(.3, .7), size: .06, c: HWF.glow, c2: 'white', k: 2.4, drag: .5 }));
+    later(T, () => {
+      boom(); shake = Math.max(shake, .25);
+      for (let k = 0; k < 9; k++) { const q = around(p, R * .45); fx.bolt(V(q.x, 0, q.z), V(q.x + rnd(-.3, .3), rnd(3, 5.5), q.z + rnd(-.3, .3)), k % 3 ? HWF.glow : HWF.flame, rnd(.3, .6), rnd(.03, .07), .15); }   // its flames in streaks (the user's video) fx.ball({ x: p.x, y: .8, z: p.z }, R * .2, HWF.glow, .3, 1.4); fx.ring(p, R * .2, R, HWF.glow, 1, { a: .4 });
+      fx.emit(14, { p: g, r: R * .3, v: .5, up: 2.5, life: rnd(.4, .6), size: .45, c: HWF.flame, c2: HWF.glow, k: 2.2, drag: 1 });
+      fx.emit(20, { p: g, r: R * .2, v: R * 1.5, up: 3, life: rnd(1.5, 2), size: .035, c: HWF.glow, c2: 'white', k: 2.4, g: 4, drag: 1.5 });
+      fx.emit(6, { p: g, r: R * .4, v: .3, up: .8, life: rnd(1.25, 5.25), size: .5, grow: 1.8, c: HWF.smoke, smoke: true, a: .35, drag: 1 });
+      fx.disc(p, R * .7, HWF.scorch, rnd(2, 4), { dark: true, tex: 'cracks', a: .8, hold: .6, y: .03 });
+    });
+  }
   function hviBurst(d, S) {
     const c = { x: d.pos.x, z: d.pos.z }; d.vile = null;
     hviWarp({ x: pp.x, z: pp.z }); pp.x = c.x; pp.z = c.z;   // into its body

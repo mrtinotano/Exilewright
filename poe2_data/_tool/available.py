@@ -531,6 +531,11 @@ for g in sorted(gems, key=lambda g: g['source'] == 'gem_cutting'):   # skills go
     for i in more_sets:
         r = not radius and ss_tab[i]['Id'] not in parts and 'is_area_damage' in {sid(a) for a in ss_tab[i]['ImplicitStats']} and dict(zip(map(sid, ss_tab[i]['ConstantStats']), ss_tab[i]['ConstantStatsValues'])).get('active_skill_base_area_of_effect_radius')
         if r: const['active_skill_base_area_of_effect_radius'] = r; radius = rad('active_skill_base_area_of_effect_radius')
+    # His Winnowing Flame's pillars (a part of their own, no damage but the Ignite's): their area, spread and delay
+    for i in more_sets:
+        c = dict(zip(map(sid, ss_tab[i]['ConstantStats']), ss_tab[i]['ConstantStatsValues']))
+        if 'unique_pillar_of_flame_creation_radius' in c:
+            part.update(pillar_radius=c['active_skill_base_area_of_effect_radius'], pillar_spread=c['unique_pillar_of_flame_creation_radius'], pillar_delay_ms=c['base_skill_effect_duration'])
     if part_levels:
         one = next(iter(part_levels.values()))
         for k in set.intersection(*map(set, part_levels.values())):
