@@ -3265,11 +3265,43 @@ export function initScene(el, api) {
   // Lightning Spear: where it hits it bursts, its bolts (its secondary part's projectiles) striking as many other enemies
   // in its area; with a Frenzy Charge spent it first splits into its more copies, each hitting another enemy there and
   // bursting too. note: the bolts strike at once (their flight is a look only)
+  // Its look (its tutorial video; spear_lightningspear: weaponsurge_spear, lightningspear_01 / _02, lightning_bolt,
+  // secondaryprojectile_impact and their pets and trails): lightning surges over your spear as you throw (onACT_spearSurge:
+  // bolts for 0.09-0.31 s, a flare for 0.1-0.4 s, 56-64 strings drawn in for 0.35-1.2 s); the spear flies as a streak of
+  // light, lightning bouncing off it (mainProjectile: forks for 0.15-1 s, 8 waves for 0.1-0.23 s; spent a Frenzy Charge
+  // 10 waves and lightning dropping off it); where it hits a burst (mainImpact: 7 half spheres for 0.14-0.22 s, a flash for
+  // 0.2 s, 28-32 sparks for 0.08-0.22 s, 7-12 spikes for 0.06-0.14 s, 7-11 forks for 0.06-0.4 s, 64-128 welding sparks for
+  // 0.75-2 s); each bolt a line of lightning to its enemy and there a smaller one (secondaryImpact: 7 half spheres for
+  // 0.1-0.2 s, 28-32 sparks, 7-12 spikes, 3-7 forks). note: its colours are Lightning Bolt's, the sizes the scene's
+  const LSP = { core: 0xc8d0ff, wave: 0x3a4bff };
+  function lsSurge(spent) {
+    const h = hand();
+    fx.glow(h, .6, LBT.flash, rnd(.1, .4), 2.4);
+    for (let i = 0; i < 6; i++) fx.bolt(h, h.clone().add(V(rnd(-.5, .5), rnd(-.3, .6), rnd(-.5, .5))), LBT.arc, rnd(.09, .31), .02, .25);
+    fx.emit(rnd(56, 65) | 0, { p: h, r: .5, v: .3, life: rnd(.35, 1.2), size: .03, c: LBT.spark, c2: 'white', k: 2.4, drag: 3 });
+    if (spent) fx.glow(h, 1, LSP.wave, .3, 2);
+  }
+  function lsFly(a, b, spent) {
+    fx.strip(a, b, .07, LSP.core, .3, { a: .85, k: 2.4, y: b.y });
+    if (Math.random() < .5) { const q = b.clone(); fx.bolt(q, q.clone().add(V(rnd(-.6, .6), rnd(-.4, .4), rnd(-.6, .6))), LBT.arc, rnd(.15, 1) * .3, .02, .3); }
+    if (Math.random() < .3) fx.ball(b, .25, LSP.wave, rnd(.1, .23), 2);
+    if (spent && Math.random() < .4) fx.emit(1, { p: b, r: .1, v: .2, life: rnd(.09, .45), size: .05, c: LBT.bolt, c2: 'white', k: 2.4, g: 6 });
+  }
+  function lsHit(q, main, dark) {   // dark: no light of its own (the copies: their lights together light the floor in squares)
+    if (main && !dark) fx.flash(q, LBT.flash, 8, .2, 4);
+    for (let i = 0; i < 3; i++) fx.ball(q, main ? rnd(.5, .8) : rnd(.3, .5), LSP.wave, main ? rnd(.14, .22) : rnd(.1, .2), 2);
+    for (let i = 0, n = rnd(7, 13) | 0; i < n; i++) { const a = rnd(TAU), l = main ? rnd(.6, 1.2) : rnd(.4, .8); fx.bolt(q, V(q.x + Math.sin(a) * l, q.y + rnd(-.4, .6), q.z + Math.cos(a) * l), LBT.flash, rnd(.06, .14), .025, .03); }
+    for (let i = 0, n = main ? rnd(7, 12) | 0 : rnd(3, 8) | 0; i < n; i++) { const a = rnd(TAU), l = main ? rnd(1.2, 2.5) : rnd(.6, 1.4); fx.bolt(q, V(q.x + Math.sin(a) * l, rnd(0, 1.6), q.z + Math.cos(a) * l), LBT.arc, rnd(.06, .4), .025, .35); }
+    fx.emit(rnd(28, 33) | 0, { p: q, r: .1, v: 5, up: 1, life: main ? rnd(.08, .22) : rnd(.08, .17), size: .04, c: LBT.spark, c2: 'white', k: 2.6, drag: 2 });
+    if (main) fx.emit(rnd(64, 129) | 0, { p: q, r: .15, v: 3, up: 2.5, life: rnd(.75, 2), size: .03, c: LBT.spark, c2: 'white', k: 2.4, g: 6, drag: 1 });
+    shake = Math.max(shake, main ? .03 : .01);
+  }
   function spearBurst(S, d) {
     const X = partOf(S, 'LightningSpearSecondaryProjectilePlayer'); if (!X) return;
+    lsHit(chest(d), true);
     const copies = nearest(d.pos, S.spent ? S.dmg.stats.lightning_spear_additional_number_to_split_when_charged : 0, e => e !== d && dist(e.pos, d.pos) <= S.A);
-    for (const e of copies) { fx.bolt(chest(d), chest(e), S.el, .18); hit(e, S); }
-    for (const c of [d, ...copies]) for (const e of nearest(c.pos, sh(X).projectiles || 1, e => e !== c && dist(e.pos, c.pos) <= S.A)) { fx.bolt(chest(c), chest(e), 'lightning', .18); hit(e, X); }
+    for (const e of copies) { fx.strip(chest(d), chest(e), .07, LSP.core, .3, { a: .85, k: 2.4, y: 1.2 }); lsHit(chest(e), true, true); hit(e, S); }
+    for (const c of [d, ...copies]) for (const e of nearest(c.pos, sh(X).projectiles || 1, e => e !== c && dist(e.pos, c.pos) <= S.A)) { fx.bolt(chest(c), chest(e), LBT.bolt, .25, .04, .3); lsHit(chest(e), false); hit(e, X); }
   }
   // the part a consumed Infusion of that kind brings (Spark's cold-infused sparks, Comet's blast, Firestorm's ice and
   // lightning bolts, Fireball's firebolts...): the one named after it, else the skill's one infused or secondary part
@@ -4842,6 +4874,7 @@ export function initScene(el, api) {
     if (every) { ballOrb(m); if (fi && !S.src) ballCharge(); }
     const BW = S.name === 'Bow Shot'; if (BW) { m.children[0].material.color.copy(fx.color(BOW.shaft, 1)); m.children[1].material.color.copy(fx.color(BOW.head, 1.2)); m.children[1].scale.setScalar(.3); }
     const CB = S.name === 'Chaos Bolt'; if (CB) tint(m, CBOLT.trail);
+    const LS = S.name === 'Lightning Spear'; if (LS) { tint(m, LSP.core); m.scale.set(.9, .9, 2.4); if (!S.src && !o.forked && !o.split && !o.back) lsSurge(S.spent); }
     const LA = S.name === 'Lightning Arrow'; if (LA) { tint(m, LAR.arrow); if (!S.src && !o.forked && !o.split && !o.back) fx.glow({ x: from.x, y: 1.1, z: from.z }, .5, LAR.light, .15, 2.6); }
     const FTB = S.name === 'Frostbolt'; let ftT = 0; if (FTB) { tint(m, FBT.sphere); m.scale.setScalar(.7); if (!S.src) fbtLaunch(m.position.clone()); }
     const FD = S.name === 'Frost Darts'; if (FD) { tint(m, FDT.ice); m.scale.set(.5, .5, 1.6); }
@@ -4850,7 +4883,7 @@ export function initScene(el, api) {
     const ED = S.name === 'Essence Drain'; if (ED) tint(m, EDR.body);
     const DA = S.name === 'Detonating Arrow' && DARR[S.detonate ? 'charged' : S.fireGain ? 'mid' : 'base']; if (DA) m.children[1].material.color.copy(fx.color(DA.head, 2));
     const CO = S.name === 'Coiling Bolts' && (S.dmg?.parts ? COIL.physical : COIL.chaos); if (CO) tint(m, CO.trail);   // the skill's own bolt is the physical one, its part the chaos one
-    const XS = S.name === 'Crossbow Shot', AP = S.name === 'Armour Piercing Rounds', ES = S.name === 'Explosive Shot', FRB = S.name === 'Fragmentation Rounds', GS = S.name === 'Galvanic Shards', HV = S.name === 'High Velocity Rounds', PFR = S.name === 'Permafrost Bolts', INS = BURST.has(S.name), ROUND = XS ? XBOLT : AP ? APR : HV ? HVR : FRB ? FRG : GS ? GSH : PFR ? PFB : INS ? INC : ES && XSHOT; let xp = (XS || HV || EI && !EW || FTP || FD || FZ || ISO || LA) && m.position.clone(), sp = HV && [0, 1].map(() => m.position.clone());   // a crossbow's bolt: its colours, muzzle and hit
+    const XS = S.name === 'Crossbow Shot', AP = S.name === 'Armour Piercing Rounds', ES = S.name === 'Explosive Shot', FRB = S.name === 'Fragmentation Rounds', GS = S.name === 'Galvanic Shards', HV = S.name === 'High Velocity Rounds', PFR = S.name === 'Permafrost Bolts', INS = BURST.has(S.name), ROUND = XS ? XBOLT : AP ? APR : HV ? HVR : FRB ? FRG : GS ? GSH : PFR ? PFB : INS ? INC : ES && XSHOT; let xp = (XS || HV || EI && !EW || FTP || FD || FZ || ISO || LA || LS) && m.position.clone(), sp = HV && [0, 1].map(() => m.position.clone());   // a crossbow's bolt: its colours, muzzle and hit
     if (ROUND) { tint(m, ROUND.trail); m.children[1].material.color.copy(fx.color(ROUND.head, 1.5)); m.children[1].scale.setScalar(.3); if (INS) m.scale.set(.6, .6, 1.8); if (!o.forked && !o.split && !o.back) ROUND.shoot(dx, dz); }
     // Pierce, then Fork, then Chain (calc.js shape): a fractional pierce is a chance, rolled per projectile. The forks
     // part at an angle the data does not give (a look only); they keep the targets already hit and the less damage
@@ -4954,6 +4987,7 @@ export function initScene(el, api) {
           if (Math.random() < .5) fx.emit(1, { p: P0, r: .08, v: .3, life: rnd(.25, .35), size: .035, c: HVR.head, c2: 'white', k: 2.4, drag: 2 });
         }
         else if (LA) { fx.bolt(xp.clone(), m.position.clone(), LAR.light, rnd(.25, .75), .05, .25); xp = m.position.clone(); }
+        else if (LS) { lsFly(xp, m.position, cur.spent); xp = m.position.clone(); }
         else if (ISO) { fx.strip(xp, m.position, o.shard ? .03 : .06, ISHOT.trail, o.shard ? .2 : .5, { a: .8, k: 2.2, y: m.position.y }); xp = m.position.clone(); if (!o.shard && Math.random() < .6) fx.emit(1, { p: m.position, r: .08, v: .2, life: rnd(1, 1.6), size: .035, c: ISHOT.snow, c2: 'white', k: 2, g: .4, drag: 1.5 }); }
         else if (FZ) { fx.strip(xp, m.position, .06, FZS.trail, .15, { a: .6, k: 1.6, y: m.position.y }); xp = m.position.clone(); if (Math.random() < .6) fx.emit(1, { p: m.position, r: .08, v: .05, life: rnd(1.2, 1.8), size: .035, c: FZS.spark, c2: 'white', k: 2.4, drag: 2 }); } else if (AP) fx.emit(3, { p: m.position, r: .02, v: .05, life: .22, size: .08, c: APR.trail, c2: APR.ring, k: 2.4 }); else if (FRB) frgFly(m); else if (INS) incFly(m, dx, dz, ROUND); else if (GS) gsFly(m); else if (FD) { fdFly(m, xp); xp = m.position.clone(); } else if (FTB) fbtFly(m, dt, ftT += dt); else if (ES) { fx.emit(3, { p: m.position, r: .03, v: .1, life: .3, size: .14, c: XSHOT.trail, c2: XSHOT.head, k: 2.4, drag: 1 }); fx.emit(1, { p: m.position, r: .05, v: .3, life: rnd(1.5, 4), size: .035, c: XSHOT.ember, c2: 'white', k: 2.4, g: 1, drag: 1.5 }); } else if (BW) fx.emit(2, { p: m.position, r: .01, v: .05, life: .2, size: .06, c: BOW.trail, k: 1 }); else if (every) ballTrail(m, fi); else if (EW) eowFly(m, dt); else if (FTP) { if (dist(xp, m.position) > .4) { const b = V(m.position.x + rnd(-.25, .25), 0, m.position.z + rnd(-.25, .25)); fx.strip(xp, b, .18, FTH.hot, 8, { a: .6, k: 1.8, y: .03 }); xp = b; } if (Math.random() < dt * 25) fx.bolt(m.position.clone(), V(m.position.x + rnd(-.5, .5), rnd(.2, 1.4), m.position.z + rnd(-.5, .5)), FTH.trail, .1, .02, .25); } else if (EI) { fx.strip(xp, m.position, .05, EOW.core, .2, { a: .9, k: 2.4, y: m.position.y }); xp = m.position.clone(); if (Math.random() < dt * 20) fx.emit(1, { p: m.position, r: .03, v: .2, life: rnd(1.2, 1.8), size: .03, c: EOW.spark, c2: 'white', k: 2.2, drag: 1.5 }); } else if (FB || FS) fbFly(m, dt, FB, FBI); else fx.trail(m.position, cur.el, slow);
         if (cur.icetip) { fx.emit(2, { p: m.position, r: .06, v: .4, life: rnd(.2, .4), size: .045, c: ICF.spark, c2: 'white', k: 2.4, drag: 1.5 }); fx.emit(1, { p: m.position, r: .02, v: .05, life: .4, size: .1, c: ICF.glow, c2: ICF.crystal, k: 2, drag: 1 }); }   // Ice-Tipped Arrows' empowered projectile (exert_buff_ice_projectile: cold shards, ice ribbons for 0.4 s)
