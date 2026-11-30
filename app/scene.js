@@ -4762,11 +4762,12 @@ export function initScene(el, api) {
   // shock_lightningbolt): lightning gathers at your hand over the cast (chargingCore_Lightning_03: forks for 0.1-0.2 s,
   // flares) and crawls over the ground about your feet (its zaps, 0.32-0.43 s), a surge rising about you from 0.68 of its
   // 2.03 s (surgeWave_Lightning_01: 4-5 cones for 0.73-1.65 s); at its contact (1.985 s) a nova of 12 zaps for 0.33-0.44 s
-  // (releaseNova_Lightning_01) and lightning falls on each enemy in the cone, crackling over it (hit_volts: bolts for 0.3 s).
+  // (releaseNova_Lightning_01) and its wave (cast_wave, 1 s) sends lightning running over the ground out through the cone, each
+  // enemy in it crackling as it reaches it (hit_volts: bolts for 0.3 s).
   // Its jump back: with the target within range_backflip_conditional_distance (3 m) you move 2 m away from it over 1.40
   // to 2.249 s of its 2.03 (its timeline's move); the scene ends it with the use. Its additional bolts are Lightning
   // Bolt's (bolt_weak, impact_weak, its size the scene's). note: its cone's angle is not in the data (the scene's 55
-  // degrees); the length of the ground's lightning is the capture's; the surge's colours are Lightning Bolt's
+  // degrees); the length of the ground's lightning is the capture's, the number of strands over the cone and their 0.4 s to its end the scene's; the surge's colours are Lightning Bolt's
   const LCD = { wave: 0x263dff, contact: 1.985 / 2.03, len: 2.03, back: [1.40, 2.249], away: 2 };
   function lcCharge(T, U, back) {   // T: its contact, U: its use time, back: the way it jumps (or none)
     const k = U / LCD.len, b0 = LCD.back[0] * k, b1 = Math.min(U, LCD.back[1] * k);
@@ -4780,10 +4781,16 @@ export function initScene(el, api) {
       if (o.s > T * .34 && Math.random() < dt * 3) { fx.ring({ x: pp.x, z: pp.z }, .2, .9, LBT.spark, rnd(.73, 1.65), { a: .35, k: 1.6, y: rnd(.1, 1.6) }); fx.emit(1, { p: { x: pp.x, y: .1, z: pp.z }, r: .4, v: .2, up: .3, life: 1, size: .8, grow: 1.5, c: LBT.arc, smoke: true, a: .2, drag: 1 }); }
     } });
   }
-  function lcWave(c, list) {
-    const q = { x: c.x, y: 1.2, z: c.z };
+  function lcWave(c, dx, dz, R, list) {
+    const q = { x: c.x, y: 1.2, z: c.z }, a0 = Math.atan2(dx, dz), half = SIM.cone / 2 * Math.PI / 180;
     for (let i = 0; i < 12; i++) { const a = rnd(TAU); fx.bolt(V(q.x, q.y, q.z), V(q.x + Math.sin(a) * 1.4, rnd(.2, 2), q.z + Math.cos(a) * 1.4), LBT.bolt, rnd(.33, .44), .02, .35); }
-    for (const d of list) { const p = d.pos; fx.bolt(V(p.x + rnd(-1, 1), 14, p.z + rnd(-1, 1)), V(p.x, 0, p.z), LBT.bolt, rnd(.35, .55), .04, .6); fx.flash({ x: p.x, y: .3, z: p.z }, LBT.flash, 10, .17, 4); lcVolts(d); }
+    // its wave (cast_wave: 1 s): lightning running over the ground out through the cone
+    for (let i = 0; i < 12; i++) {
+      const a = a0 + rnd(-half, half), L = R * rnd(.6, 1), n = 8; let from = V(c.x, .05, c.z);
+      for (let k = 1; k <= n; k++) later(k * .4 / n, () => { const r = L * k / n, b = a + rnd(-.08, .08), to = V(c.x + Math.sin(b) * r, .05, c.z + Math.cos(b) * r); fx.bolt(from, to, k % 3 ? LBT.bolt : LBT.arc, rnd(.25, .45), .025, .4); from = to; });
+    }
+    fx.sector(c, dx, dz, R, half, LCD.wave, 1, { grow: true, a: .06 });
+    for (const d of list) later(dist(d.pos, c) / R * .4, () => lcVolts(d));
     shake = Math.max(shake, .1);
   }
   function lcVolts(d) { const q = chest(d); for (let i = 0; i < 3; i++) fx.bolt(q.clone().add(V(rnd(-.4, .4), rnd(-.6, .4), rnd(-.4, .4))), q.clone().add(V(rnd(-.4, .4), rnd(-.6, .4), rnd(-.4, .4))), LBT.arc, .3, .02, .3); fx.glow(q, .8, LCD.wave, .3, 2); }
@@ -6812,7 +6819,7 @@ export function initScene(el, api) {
       if (S.name === 'Lightning Conduit' && !S.src && !S.lc) {
         const U = useTime(S), T = LCD.contact * U, BF = (S.dmg?.stats?.range_backflip_conditional_distance ?? 0) / 10, back = BF && dist(S.at, pp) <= BF ? { x: -S.dx, z: -S.dz } : null;
         lcCharge(T, U, back);
-        later(T, () => { const c = { x: pp.x, z: pp.z }; lcWave(c, inside(c, S.R).filter(d => inCone(c, Math.atan2(S.dz, S.dx), SIM.cone / 2 * Math.PI / 180, d.pos))); K.sweep({ ...S, lc: true, from: c, own: true, cone: SIM.cone }); });
+        later(T, () => { const c = { x: pp.x, z: pp.z }; lcWave(c, S.dx, S.dz, S.R, inside(c, S.R).filter(d => inCone(c, Math.atan2(S.dz, S.dx), SIM.cone / 2 * Math.PI / 180, d.pos))); K.sweep({ ...S, lc: true, from: c, own: true, cone: SIM.cone }); });
         return;
       }
       const P = S.P, R = S.A; let c = S.at;
