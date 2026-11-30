@@ -2264,12 +2264,10 @@ export function initScene(el, api) {
   // peak at 35 % of its width, its outer quarter) through noise_crater_01's craters, in its 0.575 / 0.15 / 1
   // Into the Breach's Breach around you (BreachWalkRing: breachVision_Aura.pet, its aura mesh through noise_caustic_05 in
   // breachVision_Aura_R1's 0.36 / 0.2 / 1) out to its breach_walk_base_visibility_range (50: 5 m)
-  const AURA_LOOK = { Discipline: { base: 0x2696ff, spark: 0x081fff }, Fulmination: { base: 0x1170ff, bolt: 0x404eff }, Impurity: { base: 0x9326ff, tex: craterRing },
-    'Into the Breach': { base: 0x5c33ff, tex: breachRing, r: 5, spin: .08 } }, AURA_R = 1;
+  const AURA_LOOK = { Discipline: { base: 0x2696ff, spark: 0x081fff }, Fulmination: { base: 0x1170ff, bolt: 0x404eff }, Impurity: { base: 0x9326ff, tex: () => bandTex('crater_ring', 'noise_crater_01_bc7') },
+    'Into the Breach': { base: 0x5c33ff, tex: () => bandTex('breach_ring', 'noise_caustic_05_uncompressed', .12), r: 5, spin: .08 } }, AURA_R = 1;
   // a noise texture read through a band round the edge of a circle (its outer quarter, else its `w`), rising to its peak
   // at 35 % of its width: Impurity's craters, the Breach's caustics
-  function craterRing() { return bandTex('crater_ring', 'noise_crater_01_bc7'); }
-  function breachRing() { return bandTex('breach_ring', 'noise_caustic_05_uncompressed', .12); }
   function bandTex(key, file, w = .25) {
     if (fx.T[key]) return key;
     const N = 256, cv = Object.assign(document.createElement('canvas'), { width: N, height: N }), img = new Image();
