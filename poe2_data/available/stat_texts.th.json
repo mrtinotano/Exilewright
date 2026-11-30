@@ -20383,6 +20383,28 @@
  },
  {
   "stats": [
+   "infernal_cry_explosion_fire_damage_+%_final_per_corpse_power"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#",
+     "table_only"
+    ],
+    "t": "ความเสียหาย [Fire|ไฟ] ที่เพิ่มขึ้น อีก ต่อ[Power|พลัง]ของ[Corpse|ศพ]@{0}%",
+    "h": []
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "สร้างความเสียหาย [Fire|ไฟ] เพิ่มขึ้น อีก {0}% ต่อ[Power|พลัง] 1 ระดับของ [Corpse|ศพ]ที่ระเบิด",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
    "inflict_exposure_on_hit_%_chance"
   ],
   "rows": [
@@ -35230,6 +35252,22 @@
      "#"
     ],
     "t": "สร้างความเสียหาย [Physical|กายภาพ] {0} ถึง {1}",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
+   "secondary_minimum_base_fire_damage",
+   "secondary_maximum_base_fire_damage"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#",
+     "#"
+    ],
+    "t": "สร้างความเสียหาย [Fire|ไฟ] {0} ถึง {1}",
     "h": []
    }
   ]

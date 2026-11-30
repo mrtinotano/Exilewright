@@ -64517,8 +64517,212 @@
    "projectile_collision": null,
    "weapons": null,
    "flags": [
-    "cannot_cancel_skill_before_contact_point"
+    "cannot_cancel_skill_before_contact_point",
+    "warcry_minimum_benefit_if_monster_power_present"
    ],
+   "parts": {
+    "InfernalCryCorpseExplosionPlayer": {
+     "constant": {
+      "active_skill_base_area_of_effect_radius": 16,
+      "infernal_cry_explosion_fire_damage_+%_final_per_corpse_power": 10,
+      "_spell_crit": 700
+     },
+     "levels": {
+      "1": {
+       "secondary_minimum_base_fire_damage": 3,
+       "secondary_maximum_base_fire_damage": 5
+      },
+      "2": {
+       "secondary_minimum_base_fire_damage": 4,
+       "secondary_maximum_base_fire_damage": 7
+      },
+      "3": {
+       "secondary_minimum_base_fire_damage": 6,
+       "secondary_maximum_base_fire_damage": 9
+      },
+      "4": {
+       "secondary_minimum_base_fire_damage": 8,
+       "secondary_maximum_base_fire_damage": 12
+      },
+      "5": {
+       "secondary_minimum_base_fire_damage": 10,
+       "secondary_maximum_base_fire_damage": 15
+      },
+      "6": {
+       "secondary_minimum_base_fire_damage": 12,
+       "secondary_maximum_base_fire_damage": 19
+      },
+      "7": {
+       "secondary_minimum_base_fire_damage": 15,
+       "secondary_maximum_base_fire_damage": 23
+      },
+      "8": {
+       "secondary_minimum_base_fire_damage": 18,
+       "secondary_maximum_base_fire_damage": 27
+      },
+      "9": {
+       "secondary_minimum_base_fire_damage": 22,
+       "secondary_maximum_base_fire_damage": 32
+      },
+      "10": {
+       "secondary_minimum_base_fire_damage": 26,
+       "secondary_maximum_base_fire_damage": 38
+      },
+      "11": {
+       "secondary_minimum_base_fire_damage": 30,
+       "secondary_maximum_base_fire_damage": 45
+      },
+      "12": {
+       "secondary_minimum_base_fire_damage": 35,
+       "secondary_maximum_base_fire_damage": 53
+      },
+      "13": {
+       "secondary_minimum_base_fire_damage": 41,
+       "secondary_maximum_base_fire_damage": 61
+      },
+      "14": {
+       "secondary_minimum_base_fire_damage": 47,
+       "secondary_maximum_base_fire_damage": 71
+      },
+      "15": {
+       "secondary_minimum_base_fire_damage": 55,
+       "secondary_maximum_base_fire_damage": 82
+      },
+      "16": {
+       "secondary_minimum_base_fire_damage": 64,
+       "secondary_maximum_base_fire_damage": 95
+      },
+      "17": {
+       "secondary_minimum_base_fire_damage": 73,
+       "secondary_maximum_base_fire_damage": 110
+      },
+      "18": {
+       "secondary_minimum_base_fire_damage": 84,
+       "secondary_maximum_base_fire_damage": 127
+      },
+      "19": {
+       "secondary_minimum_base_fire_damage": 97,
+       "secondary_maximum_base_fire_damage": 146
+      },
+      "20": {
+       "secondary_minimum_base_fire_damage": 112,
+       "secondary_maximum_base_fire_damage": 167
+      },
+      "21": {
+       "secondary_minimum_base_fire_damage": 128,
+       "secondary_maximum_base_fire_damage": 192
+      },
+      "22": {
+       "secondary_minimum_base_fire_damage": 147,
+       "secondary_maximum_base_fire_damage": 221
+      },
+      "23": {
+       "secondary_minimum_base_fire_damage": 169,
+       "secondary_maximum_base_fire_damage": 254
+      },
+      "24": {
+       "secondary_minimum_base_fire_damage": 194,
+       "secondary_maximum_base_fire_damage": 291
+      },
+      "25": {
+       "secondary_minimum_base_fire_damage": 223,
+       "secondary_maximum_base_fire_damage": 335
+      },
+      "26": {
+       "secondary_minimum_base_fire_damage": 256,
+       "secondary_maximum_base_fire_damage": 385
+      },
+      "27": {
+       "secondary_minimum_base_fire_damage": 295,
+       "secondary_maximum_base_fire_damage": 442
+      },
+      "28": {
+       "secondary_minimum_base_fire_damage": 339,
+       "secondary_maximum_base_fire_damage": 508
+      },
+      "29": {
+       "secondary_minimum_base_fire_damage": 390,
+       "secondary_maximum_base_fire_damage": 585
+      },
+      "30": {
+       "secondary_minimum_base_fire_damage": 449,
+       "secondary_maximum_base_fire_damage": 674
+      },
+      "31": {
+       "secondary_minimum_base_fire_damage": 518,
+       "secondary_maximum_base_fire_damage": 777
+      },
+      "32": {
+       "secondary_minimum_base_fire_damage": 597,
+       "secondary_maximum_base_fire_damage": 896
+      },
+      "33": {
+       "secondary_minimum_base_fire_damage": 690,
+       "secondary_maximum_base_fire_damage": 1035
+      },
+      "34": {
+       "secondary_minimum_base_fire_damage": 797,
+       "secondary_maximum_base_fire_damage": 1196
+      },
+      "35": {
+       "secondary_minimum_base_fire_damage": 923,
+       "secondary_maximum_base_fire_damage": 1384
+      },
+      "36": {
+       "secondary_minimum_base_fire_damage": 1069,
+       "secondary_maximum_base_fire_damage": 1603
+      },
+      "37": {
+       "secondary_minimum_base_fire_damage": 1239,
+       "secondary_maximum_base_fire_damage": 1859
+      },
+      "38": {
+       "secondary_minimum_base_fire_damage": 1439,
+       "secondary_maximum_base_fire_damage": 2159
+      },
+      "39": {
+       "secondary_minimum_base_fire_damage": 1673,
+       "secondary_maximum_base_fire_damage": 2510
+      },
+      "40": {
+       "secondary_minimum_base_fire_damage": 1948,
+       "secondary_maximum_base_fire_damage": 2922
+      }
+     },
+     "label": "Combust",
+     "label_es": "Combustión",
+     "label_pt": "Combustão",
+     "label_fr": "Flambée",
+     "label_de": "Einäschern",
+     "label_ru": "Сожжение",
+     "label_ja": "コンバスト",
+     "label_ko": "발화",
+     "label_th": "เผาไหม้",
+     "label_zh": "戰燃",
+     "description": "The enemy's [Corpse|Corpse] violently explodes, dealing [Fire|Fire] damage in an area around it.",
+     "description_es": "El [Corpse|cadáver] del enemigo explota violentamente para infligir daño de [Fire|fuego] en un área a su alrededor.",
+     "description_pt": "O [Corpse|cadáver] do inimigo explode violentamente, causando dano de [Fire|fogo] em uma área ao redor dele.",
+     "description_fr": "Fait violemment exploser le [Corpse|Cadavre] d'un ennemi, infligeant des dégâts de [Fire|Feu] dans une zone autour de lui.",
+     "description_de": "Die [Corpse|Leiche] des Gegners explodiert und verursacht in einem Bereich um ihn herum [Fire|Feuer]schaden.",
+     "description_ru": "Вражеский [Corpse|труп] резко взрывается, нанося урон от [Fire|огня] по области вокруг.",
+     "description_ja": "敵の[Corpse|死体]が激しく爆発し、その周囲の範囲に[Fire|火]ダメージを与える。",
+     "description_ko": "적의 [Corpse|시신]이 격렬하게 폭발하여 주위 범위에 [Fire|화염] 피해를 줍니다.",
+     "description_th": "[Corpse|ศพ]ของศัตรูระเบิดอย่างรุนแรงเพื่อสร้างความเสียหาย [Fire|ไฟ] ในพื้นที่รอบศพนั้น",
+     "description_zh": "敵人的[Corpse|屍體]猛烈爆炸，對周圍的敵人造成[Fire|火焰]傷害。",
+     "types": [
+      "Fire",
+      "Triggered",
+      "Area",
+      "Triggerable",
+      "InbuiltTrigger",
+      "NoAttackOrCastTime",
+      "Damage",
+      "AttackInPlace"
+     ],
+     "cast_time_ms": 1000,
+     "csd": "data/statdescriptions/specific_skill_stat_descriptions/infernal_cry_corpse_explosion.csd"
+    }
+   },
    "meta_support": null,
    "csd": "data/statdescriptions/specific_skill_stat_descriptions/infernal_cry.csd"
   },
@@ -71300,7 +71504,8 @@
    "projectile_collision": null,
    "weapons": null,
    "flags": [
-    "cannot_cancel_skill_before_contact_point"
+    "cannot_cancel_skill_before_contact_point",
+    "warcry_minimum_benefit_if_monster_power_present"
    ],
    "meta_support": null,
    "csd": "data/statdescriptions/specific_skill_stat_descriptions/seismic_cry.csd"
@@ -87689,6 +87894,9 @@
    "projectile_collision": null,
    "weapons": [
     "Talismans"
+   ],
+   "flags": [
+    "warcry_minimum_benefit_if_monster_power_present"
    ],
    "meta_support": {
     "chance_to_cast_on_bear_warcry_%": 100,
@@ -109931,7 +110139,8 @@
     "Shields"
    ],
    "flags": [
-    "cannot_cancel_skill_before_contact_point"
+    "cannot_cancel_skill_before_contact_point",
+    "warcry_minimum_benefit_if_monster_power_present"
    ],
    "parts": {
     "FortifyingCryShockwavePlayer": {
@@ -142723,7 +142932,8 @@
     "Talismans"
    ],
    "flags": [
-    "cannot_cancel_skill_before_contact_point"
+    "cannot_cancel_skill_before_contact_point",
+    "warcry_minimum_benefit_if_monster_power_present"
    ],
    "meta_support": null,
    "csd": "data/statdescriptions/specific_skill_stat_descriptions/arctic_howl.csd"

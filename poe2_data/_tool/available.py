@@ -420,7 +420,7 @@ for r in (r for r in load('MonsterVarietiesArtVariations') if r['MonsterVarietie
     art_variety.setdefault(r['Id'], varieties[r['MonsterVarietiesKeys'][0]])
 skills, skill_csd = {}, {}
 labels, labels_tr = load('GrantedEffectLabels'), load_langs('GrantedEffectLabels')
-PART_FLAG = re.compile(r'^(never_|always_|active_skill_never_|cannot_|projectiles_fork|support_double_number_of_cooldown_uses|base_consume_|global_always_hit|global_cannot_crit|base_lightning_damage_can_electrocute|base_all_damage_can_pin|minions_are_gigantic|companions_are_gigantic)')
+PART_FLAG = re.compile(r'^(never_|always_|active_skill_never_|cannot_|projectiles_fork|support_double_number_of_cooldown_uses|base_consume_|global_always_hit|global_cannot_crit|base_lightning_damage_can_electrocute|base_all_damage_can_pin|minions_are_gigantic|companions_are_gigantic|warcry_minimum_benefit_if_monster_power_present)')
 PART_RULE = re.compile(r'consume|_vs_|against_|exposure|curse|freeze|shock|ignite|chill|stun|bleed|poison|electrocut|pins?_|armour_break|charge|exploit_debuff|broken_stance|wolf_mark|wolves')
 def stat_levels(effects, sets):
     """the constant stats of these stat sets and every other one per gem level (the effects' cooldown, uses, cost...)"""
@@ -520,7 +520,7 @@ for g in sorted(gems, key=lambda g: g['source'] == 'gem_cutting'):   # skills go
     # the gem's other parts with damage of their own (Earthshatter's spike, Forge Hammer's fissures): every stat of the
     # part and its multiplier per level, as the skill's (stat_levels)
     parts = {ss_tab[i]['Id']: {'constant': c, 'levels': lv, **tab(i)} for i in more_sets for c, lv in [stat_levels([] if ge_of[i] in effects else [ge_of[i]], [i])]
-             if any('_base_multiplier' in x or 'wild_beast_damage_+%_final' in x or any(k.startswith(('spell_minimum_base_', 'flame_wall_minimum_added_')) or k.endswith('_damage_to_deal_per_minute') for k in x) for x in lv.values())}   # an attack's multiplier or a spell's own damage (Volcano's projectiles); Savage Fury's frenzy; what Flame Wall adds to the projectiles through it
+             if any('_base_multiplier' in x or 'wild_beast_damage_+%_final' in x or any(k.startswith(('spell_minimum_base_', 'flame_wall_minimum_added_')) or k.startswith('secondary_minimum_base_') and ge_of[i] not in effects or k.endswith('_damage_to_deal_per_minute') for k in x) for x in lv.values())}   # an attack's multiplier or a spell's own damage (Volcano's projectiles); Savage Fury's frenzy; a skill it sets off (Infernal Cry's Combust); what Flame Wall adds to the projectiles through it
     # the secondary radius of a part without damage of its own, as the skill's (Detonating Arrow's explosion: the arrow's damage)
     R2 = 'active_skill_base_secondary_area_of_effect_radius'
     for i in more_sets:

@@ -20386,6 +20386,28 @@
  },
  {
   "stats": [
+   "infernal_cry_explosion_fire_damage_+%_final_per_corpse_power"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#",
+     "table_only"
+    ],
+    "t": "Mais dano de [Fire|fogo] por [Power|Poder] do [Corpse|cadáver]@{0}%",
+    "h": []
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Causa +{0}% de dano de [Fire|fogo] por 1 de [Power|poder] do [Corpse|cadáver] explodido",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
    "inflict_exposure_on_hit_%_chance"
   ],
   "rows": [
@@ -35233,6 +35255,22 @@
      "#"
     ],
     "t": "Causa de {0} a {1} de dano [Physical|físico]",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
+   "secondary_minimum_base_fire_damage",
+   "secondary_maximum_base_fire_damage"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#",
+     "#"
+    ],
+    "t": "Causa de {0} a {1} de dano de [Fire|fogo]",
     "h": []
    }
   ]

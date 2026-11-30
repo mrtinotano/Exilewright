@@ -20384,6 +20384,28 @@
  },
  {
   "stats": [
+   "infernal_cry_explosion_fire_damage_+%_final_per_corpse_power"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#",
+     "table_only"
+    ],
+    "t": "[Corpse|屍體]每1[Power|強度]，造成的更多[Fire|火焰]傷害@{0}%",
+    "h": []
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "爆炸的[Corpse|屍體]每1[Power|強度]，會造成{0}%更多[Fire|火焰]傷害",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
    "inflict_exposure_on_hit_%_chance"
   ],
   "rows": [
@@ -35231,6 +35253,22 @@
      "#"
     ],
     "t": "造成{0}至{1}[Physical|物理]傷害",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
+   "secondary_minimum_base_fire_damage",
+   "secondary_maximum_base_fire_damage"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#",
+     "#"
+    ],
+    "t": "造成{0}至{1}[Fire|火焰]傷害",
     "h": []
    }
   ]

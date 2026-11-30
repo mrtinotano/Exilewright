@@ -20386,6 +20386,28 @@
  },
  {
   "stats": [
+   "infernal_cry_explosion_fire_damage_+%_final_per_corpse_power"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#",
+     "table_only"
+    ],
+    "t": "Множитель урона от [Fire|огня] за уровень [Power|силы] [Corpse|трупа]@{0}%",
+    "h": []
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Наносит на {0}% больше урона от огня за каждую единицу [Power|силы] взорванного трупа",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
    "inflict_exposure_on_hit_%_chance"
   ],
   "rows": [
@@ -35233,6 +35255,22 @@
      "#"
     ],
     "t": "Наносит от {0} до {1} [Physical|физического] урона",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
+   "secondary_minimum_base_fire_damage",
+   "secondary_maximum_base_fire_damage"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#",
+     "#"
+    ],
+    "t": "Наносит от {0} до {1} урона от [Fire|огня]",
     "h": []
    }
   ]

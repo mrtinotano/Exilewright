@@ -362,7 +362,7 @@ export function initScene(el, api) {
     hudT = 0; return d;
   }
   // what an enemy carries from the fight: states, ailment bars, curse and mark, damage over time
-  const clean = d => { d.impales = []; d.burnX = null; d.slows = []; d.gm = d.riven = d.erod = d.spears = d.rfc = d.spectral = null; d.blood = 0; d.dazed = d.smelt = d.attr = d.vile = d.wasting = d.inc = d.halt = d.crushed = d.intim = 0; d.agony = null; d.weak = []; d.shards = null; d.pustule = null; d.st = {}; d.burn = {}; d.dots = []; d.curse = d.mark = d.hexes = d.focusMax = d.mag2 = d.burn2 = d.gaps = null; d.frz = d.brk = 0; d.flam = []; d.bar = {}; d.lock = {}; d.imm = {}; d.mag = {}; d.cut = 0; };
+  const clean = d => { d.impales = []; d.burnX = null; d.slows = []; d.gm = d.riven = d.erod = d.spears = d.rfc = d.spectral = null; d.blood = 0; d.dazed = d.smelt = d.attr = d.vile = d.wasting = d.inc = d.halt = d.crushed = d.intim = 0; d.agony = d.destab = null; d.weak = []; d.shards = null; d.pustule = null; d.st = {}; d.burn = {}; d.dots = []; d.curse = d.mark = d.hexes = d.focusMax = d.mag2 = d.burn2 = d.gaps = null; d.frz = d.brk = 0; d.flam = []; d.bar = {}; d.lock = {}; d.imm = {}; d.mag = {}; d.cut = 0; };
   const restore = d => {
     const f = d.fig; d.pos.set(d.home.x, 0, d.home.z); d.aggro = false; d.dead = false; d.life = d.max; d.es = d.maxEs; d.fall = d.corpse = d.back = d.lances = d.ignSec = 0; d.by = null; d.sig = ''; d.wind = null; d.wait = rnd(.6, 1.2);
     clean(d);
@@ -2062,6 +2062,9 @@ export function initScene(el, api) {
     const FT = S?.src ? -1 : byName('Bursting Fen Toad'), T = FT >= 0 && base(FT);
     if (T && Math.random() * 100 < T.dmg.stats['trigger_toad_spawn_chance_%']) fenToad(T, p);
     deathBlast(d, frozen, S);
+    // Infernal Cry's Combust: a destabilised enemy's corpse explodes after its delay, more fire per its Power
+    const DS = d.destab; d.destab = null;
+    if (DS && time < DS.until) later(DS.wait, () => { icBoom(p, DS.X.A); boom(p, DS.X.A, { ...DS.X, gm: DS.X.gm * (1 + DS.X.dmg.stats['infernal_cry_explosion_fire_damage_+%_final_per_corpse_power'] * pow(d) / 100) }); });
     // the tree's explosions on kill: a cursed enemy for a quarter of its maximum life as chaos, any for all of it as physical.
     // Zealous Inquisition's chance doubled against Undead and Demons (its text). note: their radius is not in the data (a herald's here)
     const XB = S && sheet().blast, R = () => Math.random() * 100, XK = XB && (d.curse && R() < XB.cursed + (/^minion/.test(S.src) ? XB.allyCursed : 0) ? [.25, 'chaos'] : R() < XB.any * (['Undead', 'Demon'].includes(d.mon?.category) ? 2 : 1) ? [1, 'physical']
@@ -5971,9 +5974,13 @@ export function initScene(el, api) {
       if (S.name === 'Arctic Howl') howlLook(c, R);
       else if (S.name === 'Ferocious Roar') roarLook(c, R);
       else if (S.dmg?.stats?.shielding_cry_grant_X_guard_per_5_mp) fcCry(c, R);
+      else if (S.name === 'Infernal Cry') icLook(c, R);
       else { fx.ring(c, .5, R, col, .55, { k: 2.8 }); fx.ring(c, .3, R * .7, 'white', .4, { a: .5 }); fx.emit(40, { p: { x: c.x, y: .3, z: c.z }, v: R * 2, flat: true, life: .4, size: .2, c: col, c2: 'white', drag: 1.5 }); }
       shake = Math.max(shake, .22);
       const list = inside(c, R);
+      // Infernal Cry: the enemies in its area are destabilised for its duration and Combust on death (its part's own hit)
+      const ICX = partOf(S, 'InfernalCryCorpseExplosionPlayer');
+      if (ICX) for (const d of list) d.destab = { X: ICX, until: time + durOf(S), wait: (S.dmg.stats.infernal_cry_explosion_delay_ms || 0) / 1000 };
       for (const o of [...objs]) if (o.earth && o.shatter && !o.dead && !o.segs && o.near(c) <= R) o.shatter('warcry');   // earthen objects near it
       // Vruun's Aftermath: it destroys the Ice Crystals and Ice Fragments in its area; five or more, and it Empowers its additional attacks
       const VR = S.dmg?.sum?.support_warcries_empower_x_additional_per_5_total_ice_crystals_or_fragments_destroyed; let gone = 0;
@@ -5984,9 +5991,10 @@ export function initScene(el, api) {
       for (const d of list) { d.wob = 1; if (real) hit(d, S);   // one that does not hit inflicts no ailment (Ancestral Cry's fire: none)
         if (PR && !d.dead && (d.bar[PR] || 0) >= PRIMED[d.stat.rarity]) { d.bar[PR] = 0; if (PR === 'stun') d.lock.stun = GC.HeavyStunModifierDuration; inflict(d, PR, S, 1, null, { dur: DUR[PR] }); }
         trigger(S, 'warcry', d); daze(d, S.dmg.sum?.support_dazed_cry_duration_ms / 1000); if (CY.debil) d.debil = time + DEBIL.time; if (CY.weak) weaken(d, CY.weak); }   // Dazing Cry; the tree's Debilitate and Critical Weakness
-      // the attacks it Empowers: one per its Power of the enemies in its area, up to its cap (else the scene's 2); a Slam
+      // the attacks it Empowers: one per its Power of the enemies in its area, up to its cap (else the scene's 2), at least
+      // one with any enemy there for the cries that say so (warcry_minimum_benefit_if_monster_power_present); a Slam
       // performs Seismic Cry's additional Aftershocks
-      const ws = S.dmg?.stats || {}, per = ws.warcry_empowers_per_X_monster_power, pw = Math.max(CY.min || 0, list.reduce((n, d) => n + pow(d), 0) * (1 + (S.dmg?.finals?.['support_echoing_cry_warcry_monster_power_+%_final'] || 0) / 100) * (1 + (S.dmg?.sum?.['warcry_monster_power_+%'] || 0) / 100)), mp = Math.min(ws.warcry_empowers_per_X_monster_power_mp_cap, pw), FG = ws.shielding_cry_grant_X_guard_per_5_mp, uses = (per ? Math.floor(mp / per) : 2) + (CY.more || 0) + (Math.random() * 100 < (S.dmg?.sum?.['chance_to_gain_3_additional_exerted_attacks_%'] || 0) ? 3 : 0) + (gone >= 5 ? VR : 0);
+      const ws = S.dmg?.stats || {}, per = ws.warcry_empowers_per_X_monster_power, pw = Math.max(CY.min || 0, list.reduce((n, d) => n + pow(d), 0) * (1 + (S.dmg?.finals?.['support_echoing_cry_warcry_monster_power_+%_final'] || 0) / 100) * (1 + (S.dmg?.sum?.['warcry_monster_power_+%'] || 0) / 100)), mp = Math.min(ws.warcry_empowers_per_X_monster_power_mp_cap, pw), FG = ws.shielding_cry_grant_X_guard_per_5_mp, uses = (per ? Math.max(pw > 0 && flagOf(S.name, 'warcry_minimum_benefit_if_monster_power_present') ? 1 : 0, Math.floor(mp / per)) : 2) + (CY.more || 0) + (Math.random() * 100 < (S.dmg?.sum?.['chance_to_gain_3_additional_exerted_attacks_%'] || 0) ? 3 : 0) + (gone >= 5 ? VR : 0);
       // Arctic Howl: its Empowered attacks gain its cold damage per 5 Power (up to its cap) instead, a Slam leaving Chilled
       // Ground for its secondary duration
       // note: that added damage as the gem gives it, without your modifiers
@@ -8527,6 +8535,23 @@ export function initScene(el, api) {
     fx.emit(64, { p: q, r: .2, v: R * 4, up: 1.5, life: rnd(.15, .3), size: .05, c: FCRY.spark, c2: 'white', k: 2.8, drag: 2 });
     fx.emit(40, { p: { x: c.x, y: .2, z: c.z }, r: R * .3, v: R, flat: true, life: 2, size: .7, grow: 2, c: FCRY.dust, smoke: true, a: .3, drag: 1.5 });
   }
+  // Infernal Cry's look (warcries/infernal_cry: infernal_cry_character.pet, fire_bits 341/s for 0.1 s, 0.65 s; the
+  // infernalCrySkin fresnel glow 25 / 2.5 / 0.35; scream_shockwave): as the tutorial shows, your body flares and a
+  // bright orange ring of fire runs out over its area with a red haze inside; its Combust a white flash and a fireball
+  const ICRY = { skin: 0xff1a06, ring: 0xff8a3a, haze: 0xff3a10, flame: 0xffa040, dark: 0xff2a00 };
+  function icLook(c, R) {
+    me.skin = { at: time, hex: ICRY.skin, dur: .9 };
+    const scream = artTex('ic_scream', 'particles/warcries/infernal_cry/scream_shockwave_bc7');
+    fx.ring(c, .4, R, ICRY.ring, .6, { k: 3 }); fx.ring(c, .3, R * .95, ICRY.haze, .7, { tex: scream, a: .7, k: 1.8 });
+    fx.disc(c, R, ICRY.haze, .8, { a: .3, k: 1.4 });
+    fx.emit(34, { p: { x: pp.x, y: 1.2, z: pp.z }, r: .3, v: 4, life: rnd(.5, .65), size: .3, c: ICRY.flame, c2: ICRY.dark, k: 2.2, drag: 3 });
+    fx.emit(48, { p: { x: c.x, y: .2, z: c.z }, r: R * .9, v: .3, up: 1.2, life: rnd(.4, .9), size: .1, c: ICRY.flame, c2: 'white', k: 2.6, drag: 1 });
+  }
+  function icBoom(p, R) {
+    const q = { x: p.x, y: .8, z: p.z };
+    fx.flash(q, 'white', 12, .2, 4); fx.glow(q, R * 1.6, 'white', .15, 3);
+    fx.explode(p, R, 'fire');
+  }
   const HOWL = { wave: 0xb3d1ff, snow: 0xc8d0d6, glitter: 0x73abff, skin: 0xb3d9ff, mist: 0xeef5ff, trail: 0xb3deff };
   function howlLook(c, R) {
     me.skin = { at: time, hex: HOWL.skin, dur: .8 };
@@ -8624,6 +8649,7 @@ export function initScene(el, api) {
     else if (bz) { w = bz; WG.set(BERSERK.skin); }   // Berserk: red over you while you have Rage
     const BR = empower.find(e => e.type === 'repeat' && e.name === 'Barrage');   // Barrage Empowering: your weapon glows
     if (BR) { const H = hand(), c = BR.charged ? BARRAGE.charged : BARRAGE.core; fx.emit(2, { p: H, r: .15, v: .2, up: .15, life: .4, size: .13, c, c2: 'white', k: 2.4, drag: 1 }); if (Math.random() < .25) fx.glow(H, .7, c, .2, 2); }
+    if (empower.some(e => e.type === 'fire')) { const H = hand(); fx.emit(2, { p: H, r: .18, v: .15, up: 1.4, life: rnd(.25, .45), size: .3, c: ICRY.flame, c2: ICRY.dark, k: 2.6 }); if (Math.random() < .2) fx.glow(H, .9, ICRY.dark, .2, 2); }   // Infernal Cry Empowering: your weapon aflame
     const howl = empower.some(e => e.type === 'cold');   // Arctic Howl Empowering your attacks
     if (!w && howl) { w = .3; WG.set(HOWL.skin); }
     if (howl) {
@@ -9932,10 +9958,11 @@ export function initScene(el, api) {
     const nb = Math.min(10, d.dots.reduce((n, v) => n + (v.el === 'physical' ? v.stacks || 1 : 0), 0)); f.blood.visible = nb > 0;   // Corrupted Blood's orbs, one a debuff
     f.blood.children.forEach((o, i) => { const a = time * 1.6 + i / nb * Math.PI * 2; o.visible = i < nb; o.position.set(Math.cos(a) * .45, Math.sin(time * 3 + i) * .05, Math.sin(a) * .45); });
     if (d.flash > 0) e.setRGB(.9, .3, .2).multiplyScalar(d.flash / .18);
-    else if (st.ignite > 0) e.setRGB(.45, .13, 0); else if (st.shock > 0) e.setRGB(.12, .15, .4); else if (ct) e.setRGB(...CONTAGION.skin); else if (ed) e.setRGB(...EDR.skin).multiplyScalar(.7 + .3 * Math.sin(time * 4 + d.ph)); else if (st.poison > 0 || xd) e.setRGB(.1, .28, .04);
+    else if (st.ignite > 0 || d.destab && time < d.destab.until) e.setRGB(.45, .13, 0); else if (st.shock > 0) e.setRGB(.12, .15, .4); else if (ct) e.setRGB(...CONTAGION.skin); else if (ed) e.setRGB(...EDR.skin).multiplyScalar(.7 + .3 * Math.sin(time * 4 + d.ph)); else if (st.poison > 0 || xd) e.setRGB(.1, .28, .04);
     else if (st.chill > 0) e.setRGB(.05, .2, .35); else if (d.boils > 0) e.setRGB(...BOIL.skin).multiplyScalar(Math.min(1, .4 + d.boils * .15)); else e.setRGB(0, 0, 0);
     const p = { x: d.pos.x, y: .9 * d.sc, z: d.pos.z };
     cullSoul(d, dt);
+    if (d.destab && time < d.destab.until) { if (Math.random() < dt * 60) fx.emit(1, { p, r: .3, h: 1.2 * d.sc, v: .2, up: 1.8, life: rnd(.3, .55), size: .45, c: ICRY.flame, c2: ICRY.dark, k: 2.6 }); if (Math.random() < dt * 4) fx.glow({ x: p.x, y: 1.1 * d.sc, z: p.z }, 1.3, ICRY.dark, .35, 2); }   // Infernal Cry: destabilised, aflame
     if (st.ignite > 0 && Math.random() < dt * 22) fx.emit(1, { p, r: .25, h: .8, v: .2, up: 1.8, life: .5, size: .32, c: 'fire', c2: 'ember' });
     if (d.agony && (d.agony.pulse = (d.agony.pulse ?? 0) - dt) <= 0) { d.agony.pulse = .5; fx.glow({ x: p.x, y: 2.1 * d.sc, z: p.z }, .55, IAG.orb, .5, 2.2); }   // Inevitable Agony's orb
     if (st.shock > 0 && Math.random() < dt * 9) fx.emit(2, { p, r: .3, h: 1, v: 1.6, life: .18, size: .13, c: 'lightning', c2: 'white', k: 3 });

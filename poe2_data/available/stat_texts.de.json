@@ -20384,6 +20384,28 @@
  },
  {
   "stats": [
+   "infernal_cry_explosion_fire_damage_+%_final_per_corpse_power"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#",
+     "table_only"
+    ],
+    "t": "Mehr [Fire|Feuer]schaden pro 1 [Power|Stärkegrad] der [Corpse|Leichen]@{0}%",
+    "h": []
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Verursacht {0}% mehr [Fire|Feuer]schaden pro 1 [Power|Stärkegrad] der explodierenden [Corpse|Leiche]",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
    "inflict_exposure_on_hit_%_chance"
   ],
   "rows": [
@@ -35231,6 +35253,22 @@
      "#"
     ],
     "t": "Verursacht {0} bis {1} [Physical|physischen] Schaden",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
+   "secondary_minimum_base_fire_damage",
+   "secondary_maximum_base_fire_damage"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#",
+     "#"
+    ],
+    "t": "Verursacht {0} bis {1} [Fire|Feuer]schaden",
     "h": []
    }
   ]

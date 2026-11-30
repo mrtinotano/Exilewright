@@ -20384,6 +20384,28 @@
  },
  {
   "stats": [
+   "infernal_cry_explosion_fire_damage_+%_final_per_corpse_power"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#",
+     "table_only"
+    ],
+    "t": "More [Fire] Damage per [Corpse] [Power]@{0}%",
+    "h": []
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Deals {0}% more [Fire] Damage per 1 [Power] of exploding [Corpse]",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
    "inflict_exposure_on_hit_%_chance"
   ],
   "rows": [
@@ -35231,6 +35253,22 @@
      "#"
     ],
     "t": "Deals {0} to {1} [Physical|Physical] Damage",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
+   "secondary_minimum_base_fire_damage",
+   "secondary_maximum_base_fire_damage"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#",
+     "#"
+    ],
+    "t": "Deals {0} to {1} [Fire|Fire] Damage",
     "h": []
    }
   ]

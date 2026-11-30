@@ -20384,6 +20384,28 @@
  },
  {
   "stats": [
+   "infernal_cry_explosion_fire_damage_+%_final_per_corpse_power"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#",
+     "table_only"
+    ],
+    "t": "[Corpse|死体]の[Power|パワー]ごとの[Fire|火]ダメージ上昇@{0}%",
+    "h": []
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "爆破する[Corpse|死体]の[Power|パワー]1ごとに[Fire|火]ダメージが{0}%上昇する",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
    "inflict_exposure_on_hit_%_chance"
   ],
   "rows": [
@@ -35231,6 +35253,22 @@
      "#"
     ],
     "t": "{0}から{1}の[Physical|物理]ダメージを与える",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
+   "secondary_minimum_base_fire_damage",
+   "secondary_maximum_base_fire_damage"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#",
+     "#"
+    ],
+    "t": "{0}から{1}の[Fire|火]ダメージを与える",
     "h": []
    }
   ]

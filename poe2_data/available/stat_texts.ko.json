@@ -20383,6 +20383,27 @@
  },
  {
   "stats": [
+   "infernal_cry_explosion_fire_damage_+%_final_per_corpse_power"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "폭발하는 시신의 [Power|위세] 1당 주는 [Fire|화염] 피해 {0}% 증폭",
+    "h": []
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "폭발하는 시신의 [Power|위세] 1당 주는 [Fire|화염] 피해 {0}% 증폭",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
    "inflict_exposure_on_hit_%_chance"
   ],
   "rows": [
@@ -35224,6 +35245,22 @@
      "#"
     ],
     "t": "{0}~{1} [Physical|물리] 피해",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
+   "secondary_minimum_base_fire_damage",
+   "secondary_maximum_base_fire_damage"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#",
+     "#"
+    ],
+    "t": "{0}~{1} [Fire|화염] 피해",
     "h": []
    }
   ]
