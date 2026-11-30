@@ -7111,7 +7111,38 @@ export function initScene(el, api) {
   // duration, brought back near you past its recall distance. Your hits on one set off its shockwave around it (at most
   // once every its cooldown), Heavy Stunning the enemies there Primed for Stun; its hits beyond its limit destroy it
   // note: the Primed for Stun thresholds are keywords.json PrimedStun's text
-  const PRIMED = { normal: 40, magic: 50, rare: 60, unique: 70 }, BELL = new THREE.ConeGeometry(.28, .55, 10, 1, true);
+  const PRIMED = { normal: 40, magic: 50, rare: 60, unique: 70 };
+  // Its look (ascendancy_classes/martialartist/spectralbell; no tutorial video): a bell of spectral glass (bell_glass: its
+  // light 0.5 / 1.24 / 2) assembling from its pieces as it appears (BellEmerge: wisps for 1.6-2 s, a blur sphere for
+  // 0.5 s, a shimmer wave for 0.75 s, a flare on the ground for 0.5 s, a ring glow for 1.25 s, smoke curling up for
+  // 1.25-1.75 s), wisps round it while it lasts (BellStart); struck, its sound wave (soundwave_aoe: Bell_AOE and Nova): a
+  // ring for 0.4 s and a burning one for 0.5 s (0.64 / 0.77 / 0.93), a push wave for 0.4-0.5 s, a flash for 0.125 s,
+  // sparks for 0.25-0.75 s, sand and smoke ribbons for 0.55-1.25 s, dust for 1.1-1.9 s (0.92 grey), a stun burst for
+  // 0.525 s (its emissive 11.5 / 16.5 / 20), a shockwave for 0.2-0.6 s and glass shards for 2.5-3.5 s; destroyed, it
+  // shatters (end: glass shards for 2.5-3.5 s, a shimmer and a blur rising for 0.35-0.65 s, smoke for 0.6-1.2 s, wisps
+  // for 0.75-1.75 s, a flare wave for 1.25 s). note: the bell's profile, counts and sizes the scene's
+  const BLL = { glass: 0x80c4ff, wave: 0xa3c4ed, oomph: 0x93d3ff, dust: 0xebebeb, smoke: 0x4f4f4f };
+  const BELL = new THREE.LatheGeometry([[0, .62], [.08, .61], [.14, .55], [.17, .42], [.19, .28], [.23, .14], [.3, .04], [.34, 0]].map(([x, y]) => new THREE.Vector2(x, y)), 18);
+  function bellOut(p) {   // its emerging
+    const q = { x: p.x, y: 1.6, z: p.z };
+    fx.ball(q, .3, BLL.glass, .5, 1); fx.ring(p, .2, 1, BLL.glass, .75, { a: .5 }); fx.disc(p, .5, BLL.glass, .5, { a: .3 }); fx.glow(q, .5, BLL.glass, 1.25, 1);
+    fx.emit(10, { p: q, r: .4, v: .3, up: .8, life: rnd(1.6, 2), size: .05, c: BLL.glass, c2: 'white', k: 2, drag: 1 });
+    fx.emit(4, { p: { x: p.x, y: .2, z: p.z }, r: .3, v: .2, up: 1.2, life: rnd(1.25, 1.75), size: .35, grow: 1.5, c: BLL.smoke, smoke: true, a: .25, drag: 1 });
+  }
+  function bellWave(p, R) {   // struck: its sound wave
+    const q = { x: p.x, y: 1.4, z: p.z }, g = { x: p.x, y: .3, z: p.z };
+    fx.flash(q, BLL.wave, 6, .125, 4); fx.ring(p, .3, R, BLL.wave, .4, { a: .9 }); later(.05, () => fx.ring(p, .4, R * 1.05, BLL.glass, .5, { a: .45 }));
+    fx.ring(p, .2, R * .8, BLL.dust, rnd(.4, .5), { a: .3 }); fx.ball(q, .45, BLL.oomph, .525, 1.2);
+    fx.emit(20, { p: q, r: .2, v: R * 2, up: 1, life: rnd(.25, .75), size: .035, c: BLL.wave, c2: 'white', k: 2.6, drag: 1.5 });
+    fx.emit(8, { p: g, r: R * .3, v: R, up: .4, life: rnd(1.1, 1.9), size: .4, grow: 1.6, c: BLL.dust, smoke: true, a: .2, drag: 1.5, flat: true });
+    fx.emit(10, { p: q, r: .2, v: 2.2, up: 2, life: rnd(2.5, 3.5), size: .07, c: BLL.glass, c2: 'white', k: 1.4, g: 9, drag: .5 });
+  }
+  function bellBreak(p) {   // destroyed: it shatters
+    const q = { x: p.x, y: 1.6, z: p.z };
+    fx.shatter({ x: p.x, y: 1.3, z: p.z }, { n: 30, c: BLL.glass, e: BLL.glass, life: [2.5, 3.5] }); fx.pillar(p, .15, 2.2, BLL.glass, .65, 1); fx.ring(p, .2, 1.4, BLL.glass, 1.25, { a: .4 });
+    fx.emit(8, { p: q, r: .3, v: .6, up: .8, life: rnd(.75, 1.75), size: .05, c: BLL.glass, c2: 'white', k: 2, drag: 1 });
+    fx.emit(4, { p: q, r: .3, v: .3, up: .6, life: rnd(.6, 1.2), size: .35, grow: 1.5, c: BLL.smoke, smoke: true, a: .25, drag: 1 });
+  }
   // Withering Presence: while on, every its interval it Withers the enemies in your Presence, for its duration
   function withering(dt) {
     const S = onS('Withering Presence'); if (!S || (me.witherIn = (me.witherIn ?? 0) - dt) > 0) return;
@@ -7122,12 +7153,15 @@ export function initScene(el, api) {
     for (const o of objs) if (o.bell && !o.dead && dist(o.pos, pp) > st.bell_distance_limit_for_recall / 10) { const q = around(pp, 2); o.pos.set(q.x, 0, q.z); }
     if ((me.bellIn = (me.bellIn ?? 0) - dt) > 0) return;
     me.bellIn = st.base_cooldown_modifiable_repeat_interval_ms / 1000; limit(o => o.bell, st.spectral_bells_maximum_active_bells);
-    const g = holder(around(pp, 2)), m = new THREE.Mesh(BELL, new THREE.MeshStandardMaterial({ color: 0xd8c690, emissive: 0x3a3020, side: THREE.DoubleSide })); m.position.y = 1.4; g.add(m);
+    const g = holder(around(pp, 2)), m = new THREE.Mesh(BELL, new THREE.MeshStandardMaterial({ color: 0x9fd0ff, emissive: 0x3c86d4, emissiveIntensity: 1, roughness: .2, metalness: .3, transparent: true, opacity: .8, side: THREE.DoubleSide, depthWrite: false }));
+    m.position.y = 1.1; m.scale.setScalar(1.6); g.add(m); bellOut(g.position);
     let hits = 0, next = 0;
-    const e = thing(g, st.base_secondary_skill_effect_duration / 1000, { name: S.name, bell: true, r: .4, tick(dt) { m.rotation.z = Math.sin(time * 3) * .2; },
+    const e = thing(g, st.base_secondary_skill_effect_duration / 1000, { name: S.name, bell: true, r: .4,
+      tick(dt, e) { m.rotation.z = Math.sin(time * 3) * .12; m.scale.setScalar(1.6 * Math.min(1, .3 + e.s / .5 * .7)); if (Math.random() < dt * 3) fx.emit(1, { p: { x: g.position.x, y: 1.6, z: g.position.z }, r: .4, v: .2, up: .5, life: rnd(1.6, 2), size: .04, c: BLL.glass, c2: 'white', k: 2, drag: 1 }); },
+      off() { bellBreak(g.position); },   // however it goes: its time, its hits or a newer bell
       touch(by) {
         if (by.src || by.name === S.name || time < next) return; next = time + st.bell_shockwave_cooldown_ms / 1000;
-        const p = { x: e.pos.x, z: e.pos.z }; fx.ring(p, .3, S.A, 'gold', .35); boom(p, S.A, { ...S, self: e }, { soft: true });
+        const p = { x: e.pos.x, z: e.pos.z }; bellWave(p, S.A); boom(p, S.A, { ...S, self: e }, { soft: true });
         for (const d of inside(p, S.A)) if ((d.bar.stun || 0) >= PRIMED[d.stat.rarity]) { d.bar.stun = 0; d.lock.stun = GC.HeavyStunModifierDuration; inflict(d, 'stun', S, 1, null, { dur: DUR.stun }); }
         if (++hits >= st.bell_hit_limit + lasts(S)) e.dead = true;
       } });
