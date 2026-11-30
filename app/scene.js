@@ -6403,11 +6403,25 @@ export function initScene(el, api) {
         fx.num({ x: pp.x - .5, y: 1.4, z: pp.z }, '−' + short(n), css('blood'), .46); fx.num({ x: pp.x + .5, y: 1.7, z: pp.z }, '+' + short(n * AX / 100), '#5a9bff', .52, true);   // what it paid and what it gave
         me.skin = { at: time, hex: WARD, dur: 1.5 }; return say(`${S.label}: +${Math.round(n * AX / 100)} ${t('Runic Ward')}`, WARD); }
       // Hollow Shell: its pulse spends all your Runic Ward (on top of its cost) for its share of it as Guard, for its duration
-      // (the higher Guard stays, up to 200% of your life), on you no more than once every its per-target cooldown
+      // (the higher Guard stays, up to 200% of your life), on you no more than once every its per-target cooldown.
+      // Its look (supports/runicsupports/hollowshell; no tutorial video): as you cast your hands glow and pull in runes
+      // (onAct: 0.6-1.4 s, 0.42 / 0.88 / 1) and your Ward drains off your skin (IronSkin_Drain, Ward_Drain: 0.5-1 s); at its
+      // contact (hollow_shell.atl: 0.48 s) its pulse over its radius (AOE: a blue ring on the ground for 0.75 s, runes for
+      // 2 s, a blur for 0.35-0.5 s); whoever gains Guard glows with iron skin, Ward rising off their head (IronSkin,
+      // Ward_Gain: 0.25-0.75 s, 0.64 / 0.77 / 0.93)
       const HS = st['skill_hollow_shell_spent_ward_%_to_grant_as_guard'];
       if (HS) { const w = (S.wardPaid || 0) + me.ward; spendWard(me.ward);
-        if (time < me.hollowAt) return; me.hollowAt = time + st.hollow_shell_per_target_cooldown_ms / 1000;
-        const g = w * HS / 100; fx.ring(pp, .3, S.A, 'holy', .45); guardFor(g, durOf(S)); return say(`${S.label}: ${Math.round(g)}`, 'holy'); }
+        const h = hand(); fx.glow(h, .35, HSH.hand, .5, 2.2); fx.emit(10, { p: h, r: .7, v: -1.2, life: rnd(.6, 1.4), size: .06, c: HSH.rune, c2: HSH.hand, k: 2, drag: .5 });
+        fx.emit(14, { p: { x: pp.x, y: 1, z: pp.z }, r: .35, h: 1.4, v: .5, up: .8, life: rnd(.5, 1), size: .07, c: HSH.ward, c2: 'white', k: 1.8, drag: 1.2 });   // your Ward drains off you
+        later(.48, () => {
+          fx.ring(pp, .3, S.A, HSH.hand, .75, { a: .8 }); fx.disc(pp, S.A * .6, HSH.ward, .5, { a: .3 });
+          const RN = fx.decal(pp, S.A, 'rune', HSH.hand, { a: .7, spin: .4 }); later(2, () => RN.remove());
+          if (time < me.shellAt) return; me.shellAt = time + st.hollow_shell_per_target_cooldown_ms / 1000;
+          const g = w * HS / 100; guardFor(g, durOf(S)); me.skin = { at: time, hex: HSH.hand, dur: .75 };
+          fx.emit(12, { p: { x: pp.x, y: 1.8, z: pp.z }, r: .2, v: .3, up: 1.2, life: rnd(.25, .75), size: .06, c: HSH.ward, c2: 'white', k: 2, drag: 1 });
+          say(`${S.label}: ${Math.round(g)}`, HSH.hand);
+        });
+        return; }
       // Refutation: spends all your Runic Ward; for its duration you Block every blockable hit and Parry its attacker
       // (activeBlock), with its less Stun Threshold, less by its more per 10 Ward spent (hurt)
       if (st['runic_fortress_stun_threshold_+%_final'] != null) { const w = me.ward; spendWard(w); me.refute = { until: time + durOf(S), st, stun: (1 + st['runic_fortress_stun_threshold_+%_final'] / 100) * (1 + Math.floor(w / 10) * (st['runic_fortress_stun_threshold_+%_final_per_10_ward_spent'] || 0) / 100) }; return say(t('{0} active', S.label), 'gold'); }
@@ -8366,6 +8380,7 @@ export function initScene(el, api) {
     if (Math.random() < dt * 6) fx.emit(1, { p: { x: pp.x, y: rnd(.6, 1.6), z: pp.z }, r: .35, v: .1, up: 1.5, life: .3, size: .1, c: CONV.flare, c2: 'white', k: 2.4 });
   }
   const WARD = 0x125eff, WG = new THREE.Color();
+  const HSH = { hand: 0x6be0ff, ward: 0xa3c4ed, rune: 0x083dff };   // Hollow Shell's (its effects' colours)
   function kaomLook(dt) {
     const on = me.kaom && time < me.kaom.until, k = kaomK = Math.max(0, Math.min(1, kaomK + (on ? dt * 4 : -dt * 2))), sk = me.skin, ch = time < (me.chayula?.until ?? -9);
     let w = sk ? Math.max(0, 1 - (time - sk.at) / sk.dur) : 0;
