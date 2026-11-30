@@ -2076,7 +2076,7 @@ export function initScene(el, api) {
     // Herald of Plague: a poisoned enemy killed spreads its poison to the enemies within its radius, its chance to Hinder them
     const hs = st.poison > 0 && onS('Herald of Plague')?.dmg.stats;
     if (hs) for (const e of inside(p, hs.herald_of_agony_poison_spread_on_kill_radius_base_magnitude_to_grant / 10)) {
-      e.st.poison = Math.max(e.st.poison || 0, st.poison); e.burn.poison = { ...d.burn.poison }; fx.bolt(V(p.x, 1, p.z), chest(e), 'poison', .2, .03, .4);
+      e.st.poison = Math.max(e.st.poison || 0, st.poison); e.burn.poison = { ...d.burn.poison }; if (e !== d) hpSpread(p, e);
       if (Math.random() * 100 < hs['hinder_chance_%_on_spreading_poioson']) e.slows.push({ until: time + HINDER.time * (sheet().hinderTime || 1), pct: -HINDER.slow * slowK(onS('Herald of Plague')) });
     }
     if (M?.bomb) { trigger(M.S, 'mark', d); later(.06, () => { say(t('{0} explodes on the kill', M.label), 'mark'); bombed(M, p); }); }
@@ -2141,6 +2141,17 @@ export function initScene(el, api) {
     for (let i = 0; i < 16; i++) { const a = rnd(TAU), l = R * rnd(.5, 1); fx.strip(c, { x: c.x + Math.sin(a) * l, z: c.z + Math.cos(a) * l }, .12, HOI.shard, rnd(.13, .23), { a: .9, k: 2, y: .6 }); }
     fx.emit(128, { p: at, r: R * .3, v: R * 2, up: 2, life: rnd(1.5, 2.5), size: .05, c: HOI.snow, c2: HOI.snow2, k: 2, g: .5, drag: 1.5 });
     fx.emit(Math.floor(rnd(32, 65)), { p: { x: c.x, y: .4, z: c.z }, r: R * .5, v: R * .8, up: .4, life: rnd(1, 2.5), size: .5, grow: 2, c: HOI.mist, smoke: true, a: .35, drag: 1.5 });
+  }
+  // Herald of Plague's look (reservation_heraldagony): while on, your weapon drips venom (weaponDrip.pet: 0.777 / 1 /
+  // 0.047, 0.5-1 s, falling); a poison it spreads flows from the slain enemy to each other one (poison_spread.pet: 1-2
+  // streams drawn to it, 0.306 / 0.364 / 0.026, for 2-3 s) and its skin glows (poisonSpread_Skin: 0.485 / 0.468 / 0.023).
+  // note: the streams' drops and their speed the scene's
+  const HPL = { drip: 0xc6ff0c, flow: 0x4e5d07, skin: 0x7c7706 };
+  function hpSpread(p, e) {
+    const a = { x: p.x, y: .9, z: p.z }, b = chest(e);
+    fx.strip(p, e.pos, .14, HPL.flow, .5, { a: .8, k: 1.4, y: .9 });
+    for (let i = 0; i < 10; i++) { const k = i / 10; fx.emit(1, { p: { x: a.x + (b.x - a.x) * k, y: a.y + (b.y - a.y) * k + Math.sin(k * Math.PI) * .4, z: a.z + (b.z - a.z) * k }, r: .05, v: .2, life: rnd(2, 3) / 3, size: .09, c: HPL.drip, c2: HPL.flow, k: 1.4, g: 1, drag: 1 }); }
+    fx.glow(b, .7, HPL.skin, .5, 2.5); e.flash = Math.max(e.flash, .3);
   }
   function herald(T, p, blood = 0, d) {
     const i = byName(T.name), b = i >= 0 && mk(i); if (!b) return;
@@ -5715,7 +5726,7 @@ export function initScene(el, api) {
       }
       else if (S.kind === 'minion' && !S.dmg?.stats?.skill_raging_spirits_max_per_action && !S.dmg?.stats?.max_azmerian_swarms && !S.dmg?.stats?.maximum_corpse_beetles_allowed && !S.dmg?.stats?.base_number_of_verisium_runes_allowed) for (let i = 0; i < (k === 'Rhoa Mount' || k === 'Spectre: {0}' || S.dmg.cmd ? 1 : S.dmg.stats?.skill_wolf_pack_size || S.dmg.stats?.skill_hyena_cackle_size || S.dmg.stats?.skill_desired_amount_override || 2); i++) T.objs.push(minion(S, { x: pp.x + rnd(-1.5, 1.5), z: pp.z + rnd(-1.5, 1.5) }, Infinity, k === 'Azmerian Wolf' ? { look: wolfLook() } : k === 'Wolf Pack' ? { look: wolfLook(WOLFC, 1.2, wolfIn) } : k === 'Cackling Companions' ? { look: hyenaLook(S) } : {}));
       // (Alchemist's Boon, Align Fate: nothing on you while they are on, as the game's: only what they do, fx.boon, visage)
-      else if (['Herald of Ash', 'Herald of Blood', 'Herald of Ice'].includes(k));   // their look: their weapon's embers, its blood (hoaBurst, hobBurst)
+      else if (['Herald of Ash', 'Herald of Blood', 'Herald of Ice', 'Herald of Plague'].includes(k));   // their look: their weapon's embers, its blood (hoaBurst, hobBurst)
       else if (S.kind === 'herald') T.decal = fx.decal(pp, .9, 'rune', S.el, { a: .7, spin: 1.5 });
       // Heart of Ice: a frosted ring round your Presence (aura_chilling.pet's one ring, its colour 1.3 / 1.58 / 2)
       else if (k === 'Heart of Ice') T.decal = fx.decal(pp, sheet().overgrow.r, 'ring', 0xa6c9ff, { a: .6, rot: 0 });
@@ -10443,6 +10454,7 @@ export function initScene(el, api) {
       if (T.cap && sheet().ritual && time - T.last >= 2) { const js = trigsOf(T); T.last = time;
         if (js.length) metaFire(T, js); }
       if (k === 'Herald of Blood') { if (Math.random() < dt * 4) fx.emit(1, { p: hand(), r: .1, v: .1, life: rnd(3, 7) / 4, size: .05, c: HOB.drop, g: 6, drag: .5 }); if (Math.random() < dt * 20) fx.emit(1, { p: hand(), r: .15, v: .2, up: .3, life: rnd(.5, 1.3), size: .04, c: HOB.mote, smoke: true, a: .8, drag: 1 }); }   // note: its drops' life shortened, they fall
+      else if (k === 'Herald of Plague') { if (Math.random() < dt * 10) fx.emit(1, { p: hand(), r: .1, v: .05, life: rnd(.5, 1), size: .04, c: HPL.drip, k: 1.6, g: 4, drag: .5 }); }   // its venom dripping
       else if (k === 'Herald of Ice') { if (Math.random() < dt * 16) fx.emit(1, { p: hand(), r: .15, v: .15, up: .3, life: rnd(1, 2), size: .04, c: HOI.snow, c2: HOI.snow2, k: 2.4, drag: 1 }); if (Math.random() < dt * 8) fx.emit(1, { p: hand(), r: .1, v: 0, life: 1, size: .07, c: HOI.shard, k: 2 }); }   // its embers and shards
       else if (k === 'Herald of Ash') { if (Math.random() < dt * 20) fx.emit(1, { p: hand(), r: .15, v: .15, up: .4, life: rnd(1.8, 2.5), size: .035, c: HOA.ember, k: 2.4, drag: 1 }); }
       else if (T.kind === 'herald' && Math.random() < dt * 14) { const a = time * 3 + rnd(TAU); fx.emit(1, { p: { x: pp.x + Math.cos(a) * .8, y: rnd(.2, 1.8), z: pp.z + Math.sin(a) * .8 }, v: .1, up: .8, life: .6, size: .16, c: T.el }); }
