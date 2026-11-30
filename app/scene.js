@@ -2262,21 +2262,28 @@ export function initScene(el, api) {
   // each second, for 0.3-0.7 s. note: the bolts' colour is their texture's (the scene's lightning), their size the scene's
   // Impurity's (aura_purity_chaos: aura_zone_chaos.pet) only its ring, no sparks: a band (puritychaos_base: rising to its
   // peak at 35 % of its width, its outer quarter) through noise_crater_01's craters, in its 0.575 / 0.15 / 1
-  const AURA_LOOK = { Discipline: { base: 0x2696ff, spark: 0x081fff }, Fulmination: { base: 0x1170ff, bolt: 0x404eff }, Impurity: { base: 0x9326ff, tex: craterRing } }, AURA_R = 1;
-  function craterRing() {
-    if (fx.T.crater_ring) return 'crater_ring';
+  // Into the Breach's Breach around you (BreachWalkRing: breachVision_Aura.pet, its aura mesh through noise_caustic_05 in
+  // breachVision_Aura_R1's 0.36 / 0.2 / 1) out to its breach_walk_base_visibility_range (50: 5 m)
+  const AURA_LOOK = { Discipline: { base: 0x2696ff, spark: 0x081fff }, Fulmination: { base: 0x1170ff, bolt: 0x404eff }, Impurity: { base: 0x9326ff, tex: craterRing },
+    'Into the Breach': { base: 0x5c33ff, tex: breachRing, r: 5, spin: .08 } }, AURA_R = 1;
+  // a noise texture read through a band round the edge of a circle (its outer quarter, else its `w`), rising to its peak
+  // at 35 % of its width: Impurity's craters, the Breach's caustics
+  function craterRing() { return bandTex('crater_ring', 'noise_crater_01_bc7'); }
+  function breachRing() { return bandTex('breach_ring', 'noise_caustic_05_uncompressed', .12); }
+  function bandTex(key, file, w = .25) {
+    if (fx.T[key]) return key;
     const N = 256, cv = Object.assign(document.createElement('canvas'), { width: N, height: N }), img = new Image();
-    fx.T.crater_ring = new THREE.CanvasTexture(cv);
+    fx.T[key] = new THREE.CanvasTexture(cv);
     img.onload = () => {
       const g = cv.getContext('2d'); g.drawImage(img, 0, 0, N, N); const d = g.getImageData(0, 0, N, N), D = d.data;
       for (let i = 0; i < N * N; i++) {
-        const u = (Math.hypot((i % N) / N * 2 - 1, (i / N | 0) / N * 2 - 1) - .75) / .25, m = u < 0 || u > 1 ? 0 : u < .35 ? u / .35 : (1 - u) / .65;
-        D[i * 4] = D[i * 4 + 2] = D[i * 4 + 3] = D[i * 4 + 1] = D[i * 4 + 1] * m;   // its craters (green) through the band
+        const u = (Math.hypot((i % N) / N * 2 - 1, (i / N | 0) / N * 2 - 1) - 1 + w) / w, m = u < 0 || u > 1 ? 0 : u < .35 ? u / .35 : (1 - u) / .65;
+        D[i * 4] = D[i * 4 + 2] = D[i * 4 + 3] = D[i * 4 + 1] = D[i * 4 + 1] * m;   // its noise (green) through the band
       }
-      g.putImageData(d, 0, 0); fx.T.crater_ring.needsUpdate = true;
+      g.putImageData(d, 0, 0); fx.T[key].needsUpdate = true;
     };
-    img.src = 'poe2_data/available/img/art/particles/fxlib/tileables/noise_crater_01_bc7.webp';
-    return 'crater_ring';
+    img.src = `poe2_data/available/img/art/particles/fxlib/tileables/${file}.webp`;
+    return key;
   }
   const auraD = {};
   // Elemental Conflux: while on, one element at random, again every its duration. Its look (reservation_elementalconflux,
@@ -2320,7 +2327,7 @@ export function initScene(el, api) {
   function auraLook(dt) {
     for (const k in AURA_LOOK) {
       const L = AURA_LOOK[k], on = !!tog[k];
-      if (on && !auraD[k]) auraD[k] = fx.decal(pp, AURA_R, L.tex ? L.tex() : artTex('aura_ring', 'particles/fxlib/tileables/aura_ring_006'), L.base, { a: .9, k: 2.4, spin: .4 });
+      if (on && !auraD[k]) auraD[k] = fx.decal(pp, L.r || AURA_R, L.tex ? L.tex() : artTex('aura_ring', 'particles/fxlib/tileables/aura_ring_006'), L.base, { a: .9, k: 2.4, spin: L.spin ?? .4 });
       const D = auraD[k]; if (!D) continue;
       if (!on) { D.remove(); delete auraD[k]; continue; }
       D.move(pp);
@@ -2841,6 +2848,23 @@ export function initScene(el, api) {
     const a = rnd(TAU);
     fx.emit(1, { p: { x: pp.x + Math.cos(a) * .45, y: rnd(.3, 1.4), z: pp.z + Math.sin(a) * .45 }, dir: V(-Math.sin(a) * .5, .3, Math.cos(a) * .5), life: rnd(3, 4), size: .12, grow: 1.5, c: GRIM.ward, k: 1.6, a: .6, drag: .3 });
   }
+  // The Flames of Chayula (BreachFlameRed / Blue / Purple: acolyte life / mana / chaos.pet): each its flame (Flame_Life_R
+  // 1 / 0.09 / 0.09, Flame_Mana_R 0.2 / 0.52 / 1, Flame_Chaos_R 0.77 / 0.59 / 1) over a violet one behind it
+  // (Flame_Breach_Back_R 0.3 / 0.15 / 0.89); collected (collect_beam_*: its trail to you; *_end.pet: 0.2 s of sparks for
+  // 0.35-1.5 s and flames for 0.45-1 s, a sphere for 0.5 s; Recover_*_Pass: you flash in its colour). note: the counts and
+  // sizes are the scene's
+  const ITB = { life: 0xff1717, mana: 0x3385ff, chaos: 0xc397ff, back: 0x4c26e4 };
+  function itbFlame(c, col, dt) {
+    if (Math.random() < dt * 40) fx.emit(1, { p: { x: c.x, y: .3, z: c.z }, r: .1, v: .1, up: 1.6, life: rnd(.35, .6), size: .5, c: col, k: 2.8, drag: 1 });
+    if (Math.random() < dt * 10) fx.emit(1, { p: { x: c.x, y: .3, z: c.z }, r: .15, v: .1, up: 1.2, life: rnd(.5, .8), size: .6, grow: 1.3, c: ITB.back, k: 1.2, a: .5, drag: 1 });
+  }
+  function itbPick(c, col) {
+    const a = V(c.x, .6, c.z), b = V(pp.x, 1, pp.z);
+    fx.streak(a, b, col, .25, .05, .2);
+    fx.emit(Math.floor(rnd(16, 25)), { p: a, r: .1, v: 3, life: rnd(.35, 1.5), size: .05, c: col, c2: 'white', k: 2.6, drag: 2 });
+    fx.emit(12, { p: a, r: .15, v: .5, up: 1.6, life: rnd(.45, 1), size: .3, c: col, c2: ITB.back, k: 2.2, drag: 1 });
+    fx.ball(a, .6, col, .5, 1.6); me.skin = { at: time, hex: col, dur: .5 };
+  }
   const REMNANT = {
     'Lingering Illusion': { c: 'arcane', get: (s, k, S) => gainCharge('power', S.label) },   // its copy's Remnant
     'Life Remnants': { c: 'blood', kill: s => s['life_remnants_chance_to_spawn_orb_on_killing_enemy_%'], every: s => s.life_remnants_spawn_remnant_on_hit_vs_enemy_every_X_ms,
@@ -2858,9 +2882,9 @@ export function initScene(el, api) {
     // your charms, your mana flask or your life flask
     // note: the chaos buff's 8 s and 10 stacks are the keyword's text; which kind appears is random here
     'Into the Breach': { spawn: s => s.breach_flame_spawn_rate_ms, kinds: [
-      { c: 'blood', get: (s, k) => leechIn('life', me.maxL * s['breach_flame_life_leech_%'] / 100 * k) },
-      { c: 'cold', get: (s, k) => leechIn('mana', me.maxM * s['breach_flame_mana_leech_%'] / 100 * k) },
-      { c: 'chaos', get: (s, k) => { const n = Math.min(10, (buffs.find(b => b.name === 'chayulaFlame')?.n || 0) + 1); setBuff({ label: t('Flame of Chayula'), name: 'chayulaFlame', n, c: css('chaos'), s: 8, gain: { el: 'chaos', pct: n * s['breach_flame_chaos_addition_%'] * k } }); } }] },
+      { c: 'blood', fl: ITB.life, get: (s, k) => leechIn('life', me.maxL * s['breach_flame_life_leech_%'] / 100 * k) },
+      { c: 'cold', fl: ITB.mana, get: (s, k) => leechIn('mana', me.maxM * s['breach_flame_mana_leech_%'] / 100 * k) },
+      { c: 'chaos', fl: ITB.chaos, get: (s, k) => { const n = Math.min(10, (buffs.find(b => b.name === 'chayulaFlame')?.n || 0) + 1); setBuff({ label: t('Flame of Chayula'), name: 'chayulaFlame', n, c: css('chaos'), s: 8, gain: { el: 'chaos', pct: n * s['breach_flame_chaos_addition_%'] * k } }); } }] },
     "Wildwood's Gifts": { spawn: s => s.breach_flame_spawn_rate_ms, kinds: [
       { c: 'gold', get: (s, k) => charms().forEach((f, n) => { if (f) me.cc[n] = Math.min(f.max, charmLeft(n) + s.ancient_gifts_charm_charges_restored * k); }) },
       { c: 'cold', get: (s, k) => flaskGain(1, s.ancient_gifts_mana_flask_charges_restored * k) },
@@ -2890,10 +2914,10 @@ export function initScene(el, api) {
   function remnant(S, p) {
     const s = rstats(S), R = REMNANT[S.name], n = 1 + (Math.random() * 100 < (s['chance_%_to_create_additional_remnant'] || 0) ? 1 : 0);
     const reach = SIM.pickup * (1 + (s['remnant_pickup_range_+%'] || 0) / 100);
-    const drop = (V, c, again) => { const m = new THREE.Mesh(ORB, new THREE.MeshBasicMaterial({ color: fx.color(V.soul || V.c, 2.2), fog: false }));
-      m.position.set(c.x, .5, c.z); if (V.soul) m.scale.setScalar(.45);
+    const drop = (V, c, again) => { const m = new THREE.Mesh(ORB, new THREE.MeshBasicMaterial({ color: fx.color(V.fl || V.soul || V.c, 2.2), fog: false }));
+      m.position.set(c.x, .5, c.z); if (V.soul) m.scale.setScalar(.45); if (V.fl) m.scale.set(.6, 1, .6);
       thing(m, (s.base_remnant_duration_ms || SIM.lifetime * 1000) / 1000, { name: S.name, c,
-        tick(dt, e) { m.position.y = .5 + Math.sin(e.s * 4) * .08; if (V.soul && Math.random() < dt * 8) fx.emit(1, { p: { x: c.x + rnd(-.1, .1), y: .5, z: c.z + rnd(-.1, .1) }, r: .05, v: .1, up: 1.6, life: rnd(.375, .625), size: .16, grow: 1.4, c: V.soul, k: 2.4, drag: 1 }); if (dist(pp, c) <= reach) { e.dead = true; collect(S, V, c); if (!again && s.remnants_you_create_reappear_X_ms_after_being_collected) later(s.remnants_you_create_reappear_X_ms_after_being_collected / 1000, () => drop(V, c, true)); } } });   // Stormweaver's reappearing once
+        tick(dt, e) { m.position.y = .5 + Math.sin(e.s * 4) * .08; if (V.fl) itbFlame(c, V.fl, dt); if (V.soul && Math.random() < dt * 8) fx.emit(1, { p: { x: c.x + rnd(-.1, .1), y: .5, z: c.z + rnd(-.1, .1) }, r: .05, v: .1, up: 1.6, life: rnd(.375, .625), size: .16, grow: 1.4, c: V.soul, k: 2.4, drag: 1 }); if (dist(pp, c) <= reach) { e.dead = true; collect(S, V, c); if (!again && s.remnants_you_create_reappear_X_ms_after_being_collected) later(s.remnants_you_create_reappear_X_ms_after_being_collected / 1000, () => drop(V, c, true)); } } });   // Stormweaver's reappearing once
     };
     const only = ['red', 'blue', 'purple'].findIndex(c => s[`can_only_spawn_${c}_flame_of_chayula_remnants`]);   // Acolyte of Chayula's Choice of Life / Mana / Power: every Flame is that one
     for (let j = 0; j < n; j++) drop(R.kinds ? R.kinds[only >= 0 && S.name === 'Into the Breach' ? only : Math.floor(rnd(R.kinds.length))] : R, j ? around(p, SIM.pickup) : { x: p.x, z: p.z });
@@ -2938,7 +2962,7 @@ export function initScene(el, api) {
   function collect(S, R, c) {
     transmute(c, R.c);
     const s = rstats(S), k = 1 + (s['remnant_effect_+%'] || 0) / 100;
-    const RC = R.soul || R.c; fx.ring(c, .15, .8, RC, .3); fx.emit(10, { p: { x: c.x, y: .5, z: c.z }, r: .2, v: 1.2, up: 1.5, life: .5, size: .14, c: RC, c2: 'white' });
+    const RC = R.fl || R.soul || R.c; if (R.fl) itbPick(c, R.fl); else { fx.ring(c, .15, .8, RC, .3); fx.emit(10, { p: { x: c.x, y: .5, z: c.z }, r: .2, v: 1.2, up: 1.5, life: .5, size: .14, c: RC, c2: 'white' }); }
     if (s.remnants_affect_allies_in_presence_instead) return say(t('{0}: the Remnant affects your allies', S.label), R.c);   // the scene's minions have no life of their own
     const RP = sheet().remnantPick; me.life = Math.min(me.maxL, me.life + me.maxL * RP.life / 100); me.mana = Math.min(me.maxM, me.mana + me.maxM * RP.mana / 100);   // the tree's life and mana on collecting one
     later((s.remnant_delay_X_ms || 0) / 1000, () => { R.get(s, k, S); if (Math.random() * 100 < (sheet().remnantTwice || 0)) R.get(s, k, S); hudT = 0; fx.glow({ x: pp.x, y: 1.2, z: pp.z }, .9, RC, .35); });   // on you (Grim Feast: collect_flash)
