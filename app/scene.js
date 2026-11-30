@@ -386,7 +386,7 @@ export function initScene(el, api) {
     grounds.forEach(g => g.decal.remove()); grounds = [];
     hazards.forEach(h => h.decal.remove()); hazards = [];
     divine.forEach(f => f.dec.remove()); divine = [];
-    frags.forEach(f => f.dec.remove()); frags = [];
+    frags.forEach(f => f.dec && f.dec.remove()); frags = [];
     timers = []; empower = []; buffs = []; fissures = []; surges = []; archonAt = -Infinity; charge = held = move = null; for (const m of bst) fx.drop(m); bst = []; pp.y = 0; me.pup = []; me.uarch = me.uarchOff = -9;
     for (const k in charges) charges[k] = 0;
     stats.kills = stats.dealt = stats.taken = stats.deaths = 0; clog = []; byS = {}; lastHit = null; dummies.forEach(restore); heal(); hudT = 0;
@@ -3904,9 +3904,10 @@ export function initScene(el, api) {
   }
   // Ice Fragments lying on the ground till they explode after their detonation time: { p, R, go (its explosion), dec }.
   // Kept so a skill can set them off sooner (Cross Slash pulls them in)
-  function frag(p, R, delay, go) {
-    const F = { p, R, go, dec: fx.decal(p, R, 'patch', 'cold', { a: .6, k: 1 }) };
-    F.off = () => { if (!frags.includes(F)) return; frags = frags.filter(f => f !== F); F.dec.remove(); pop(F.p, F.R, 'ice'); F.go(F.p); };
+  // (look: its own crystal lying there, a thing removed when it goes off, its explosion drawn by go)
+  function frag(p, R, delay, go, look) {
+    const F = { p, R, go, look, dec: !look && fx.decal(p, R, 'patch', 'cold', { a: .6, k: 1 }) };
+    F.off = () => { if (!frags.includes(F)) return; frags = frags.filter(f => f !== F); if (look) look.dead = true; else { F.dec.remove(); pop(F.p, F.R, 'ice'); } F.go(F.p); };
     frags.push(F); later(delay, F.off);
   }
   // Ice-Tipped Arrows, Escape Shot: where an empowered (its) projectile hits, its number of ice fragments scatter forward
@@ -3962,12 +3963,49 @@ export function initScene(el, api) {
     if (inf) { fx.ring(c, .2, R, ESC.ring, .7, { k: 2.4 }); fx.ball({ x: c.x, y: .5, z: c.z }, R * .3, ESC.core, .8, 2.2); }
     for (let k = 0; k < 4; k++) later(k * .1, () => fx.spikes(c, R * (k + 1) / 4, { n: 8 * (2 * k + 1), h: inf ? 1.3 : 1, w: inf ? .13 : .08, lean: 2.2, c: inf ? 0x9fd8ff : ESC.ice, dark: true, glow: ESC.wave, dur: 6 - k * .1, inner: (k / (k + 1)) ** 2 }));   // band by band, with the wave
   }
+  // The fragments' look (BallisticIceChunk: druid_crystalrain crystal_object_01, explosion_01; Ice-Tipped Arrows' tutorial
+  // video): each a crystal flying on a trail of ice (chunkTrail), landing with chips of ice and a glow for 0.1-0.18 s
+  // (iceChipping), lying there glinting (staticCrystal), charging up (chargeup_01: a glow, sparks, a blur, cold mist and a
+  // ray of light; when, not in the data: here its last second) and exploding
+  // (explosion_AoE_01, explode_01): a flash, strings, crystal dust, a shockwave, a burst of light, mist and crystal debris.
+  // note: the colours (white to pale blue) the video's; sizes and counts the scene's
+  const ICF = { crystal: 0xd6ebff, glow: 0x8fc4ff, spark: 0xe6f3ff, mist: 0xc5d0dc, ray: 0xdfeeff, debris: 0xb8d8ff }, ICF_GEO = new THREE.OctahedronGeometry(.12, 0).scale(1, 2.4, 1);
+  const icfCrystal = () => new THREE.Mesh(ICF_GEO, new THREE.MeshStandardMaterial({ color: ICF.crystal, emissive: ICF.glow, emissiveIntensity: .9, roughness: .15, metalness: .1, transparent: true, opacity: .9 }));
+  function icfLie(p, T) {
+    const m = icfCrystal(); m.position.set(p.x, .22, p.z); m.rotation.set(rnd(-.5, .5), rnd(TAU), rnd(-.5, .5));
+    const q = { x: p.x, y: .3, z: p.z };
+    fx.emit(8, { p: q, r: .1, v: 1.2, up: .8, life: rnd(.3, .6), size: .04, c: ICF.spark, c2: 'white', k: 2.4, g: 4, drag: 1.5 }); fx.glow(q, .5, ICF.glow, .18, 2.2);
+    return thing(m, T, { tick(dt, e) {
+      const c = Math.max(0, e.s - (T - 1));   // charging up over its last second
+      m.material.emissiveIntensity = .9 + 2.5 * c;
+      if (Math.random() < dt * (1.5 + 10 * c)) fx.glow({ x: p.x, y: .35, z: p.z }, .35 + .4 * c, c ? ICF.ray : ICF.spark, .15, 2.6);   // its glint
+      if (c && Math.random() < dt * 12) fx.emit(1, { p: q, r: .4 * (1 - c) + .05, v: .3, up: .6, life: .5, size: .035, c: ICF.spark, c2: 'white', k: 2.4, drag: 1 });
+      if (c && Math.random() < dt * 4) fx.emit(1, { p: { x: p.x, y: .15, z: p.z }, r: .3, v: .2, up: .2, life: 1, size: .4, grow: 1.6, c: ICF.mist, smoke: true, a: .25, drag: 1.5 });
+    } });
+  }
+  function icfBoom(p, R) {
+    const q = { x: p.x, y: .5, z: p.z };
+    fx.flash(q, ICF.ray, 14 + R * 6, .15, 4); fx.glow(q, R * .8, ICF.glow, .3, 2.4); fx.ring(p, .2, R, ICF.crystal, .3, { a: .35, k: 1.6 });
+    for (let k = 0; k < 8; k++) { const a = rnd(TAU), l = R * rnd(.6, 1); fx.streak(V(p.x, .4, p.z), V(p.x + Math.cos(a) * l, rnd(.2, 1), p.z + Math.sin(a) * l), ICF.spark, .2, .03, .4); }   // its strings
+    fx.emit(20, { p: q, r: .15, v: R * 3, up: 1.2, life: rnd(.6, 1.2), size: .06, c: ICF.debris, k: 1.6, g: 8, drag: .8 });   // crystal debris
+    fx.emit(24, { p: q, r: .2, v: R * 1.6, up: .6, life: rnd(1, 1.8), size: .035, c: ICF.spark, c2: 'white', k: 2.2, drag: 1.5 });   // crystal dust
+    fx.emit(6, { p: { x: p.x, y: .2, z: p.z }, r: R * .3, v: R * .6, up: .2, life: rnd(1, 1.6), size: .7, grow: 1.8, c: ICF.mist, smoke: true, a: .35, drag: 1.5 });
+  }
+  // Ice-Tipped Arrows used: your bow or spear flashes icy (exert_buff_ice(_spear): buff_flash_pass on the weapon, its core,
+  // a glow and a ring)
+  function itaReady() {
+    const h = hand();
+    fx.glow(h, .8, ICF.ray, .35, 2.6); fx.ball(h, .25, ICF.glow, .4, 2); fx.ring({ x: h.x, z: h.z }, .1, .9, ICF.crystal, .4, { a: .7, y: h.y });
+    fx.emit(14, { p: h, r: .3, v: .6, up: .4, life: rnd(.4, .8), size: .04, c: ICF.spark, c2: 'white', k: 2.4, drag: 1.5 });
+  }
   function iceFrags(X, p, a0) {
     const st = X.dmg.stats, n = st.base_number_of_projectiles, cone = st.ballistic_ice_chunk_cone_angle / 10 * Math.PI / 180, once = new Set();
     for (let k = 0; k < n; k++) {
       const a = a0 + (n > 1 ? k / (n - 1) - .5 : 0) * cone, r = rnd(st.ice_fragment_min_chunk_distance, st.ice_fragment_max_chunk_distance) / 10, to = { x: p.x + Math.sin(a) * r, z: p.z + Math.cos(a) * r };
-      lob(fx.orb('cold', .1), new THREE.Vector3(p.x, .8, p.z), new THREE.Vector3(to.x, .1, to.z), .3, .6, () =>
-        frag(to, X.A, Math.max(0, st.base_skill_detonation_time / 1000 - .3), q => boom(q, X.A, { ...X, once }, { noPay: true })));
+      const T = Math.max(0, st.base_skill_detonation_time / 1000 - .3), m = icfCrystal();
+      lob(m, new THREE.Vector3(p.x, .8, p.z), new THREE.Vector3(to.x, .15, to.z), .3, .6, () =>
+        frag(to, X.A, T, q => { icfBoom(q, X.A); area(q, X.A, { ...X, once }, { noPay: true }); }, icfLie(to, T)),
+        { spin: true, each: () => fx.emit(1, { p: m.position, r: .03, v: .1, life: .3, size: .07, c: ICF.crystal, c2: ICF.glow, k: 2, drag: 1 }) });
     }
   }
   // Emergency Reload's look (crossbow_emergencyreload; its tutorial video): used, your crossbow glows gold (weaponGlow_Skin
@@ -4692,6 +4730,7 @@ export function initScene(el, api) {
         }
         else if (ISO) { fx.strip(xp, m.position, o.shard ? .03 : .06, ISHOT.trail, o.shard ? .2 : .5, { a: .8, k: 2.2, y: m.position.y }); xp = m.position.clone(); if (!o.shard && Math.random() < .6) fx.emit(1, { p: m.position, r: .08, v: .2, life: rnd(1, 1.6), size: .035, c: ISHOT.snow, c2: 'white', k: 2, g: .4, drag: 1.5 }); }
         else if (FZ) { fx.strip(xp, m.position, .06, FZS.trail, .15, { a: .6, k: 1.6, y: m.position.y }); xp = m.position.clone(); if (Math.random() < .6) fx.emit(1, { p: m.position, r: .08, v: .05, life: rnd(1.2, 1.8), size: .035, c: FZS.spark, c2: 'white', k: 2.4, drag: 2 }); } else if (AP) fx.emit(3, { p: m.position, r: .02, v: .05, life: .22, size: .08, c: APR.trail, c2: APR.ring, k: 2.4 }); else if (FRB) frgFly(m); else if (INS) incFly(m, dx, dz, ROUND); else if (GS) gsFly(m); else if (FD) { fdFly(m, xp); xp = m.position.clone(); } else if (FTB) fbtFly(m, dt, ftT += dt); else if (ES) { fx.emit(3, { p: m.position, r: .03, v: .1, life: .3, size: .14, c: XSHOT.trail, c2: XSHOT.head, k: 2.4, drag: 1 }); fx.emit(1, { p: m.position, r: .05, v: .3, life: rnd(1.5, 4), size: .035, c: XSHOT.ember, c2: 'white', k: 2.4, g: 1, drag: 1.5 }); } else if (BW) fx.emit(2, { p: m.position, r: .01, v: .05, life: .2, size: .06, c: BOW.trail, k: 1 }); else if (every) ballTrail(m, fi); else if (EW) eowFly(m, dt); else if (FTP) { if (dist(xp, m.position) > .4) { const b = V(m.position.x + rnd(-.25, .25), 0, m.position.z + rnd(-.25, .25)); fx.strip(xp, b, .18, FTH.hot, 8, { a: .6, k: 1.8, y: .03 }); xp = b; } if (Math.random() < dt * 25) fx.bolt(m.position.clone(), V(m.position.x + rnd(-.5, .5), rnd(.2, 1.4), m.position.z + rnd(-.5, .5)), FTH.trail, .1, .02, .25); } else if (EI) { fx.strip(xp, m.position, .05, EOW.core, .2, { a: .9, k: 2.4, y: m.position.y }); xp = m.position.clone(); if (Math.random() < dt * 20) fx.emit(1, { p: m.position, r: .03, v: .2, life: rnd(1.2, 1.8), size: .03, c: EOW.spark, c2: 'white', k: 2.2, drag: 1.5 }); } else if (FB || FS) fbFly(m, dt, FB, FBI); else fx.trail(m.position, cur.el, slow);
+        if (cur.icetip) { fx.emit(2, { p: m.position, r: .06, v: .4, life: rnd(.2, .4), size: .045, c: ICF.spark, c2: 'white', k: 2.4, drag: 1.5 }); fx.emit(1, { p: m.position, r: .02, v: .05, life: .4, size: .1, c: ICF.glow, c2: ICF.crystal, k: 2, drag: 1 }); }   // Ice-Tipped Arrows' empowered projectile (exert_buff_ice_projectile: cold shards, ice ribbons for 0.4 s)
         if (S.expr && Math.random() < dt * 40) { const p = m.position; fx.emit(1, { p, r: .1, v: .2, life: 2, size: .12, c: EXPR.ice, c2: 'white', k: 2, drag: 1 }); fx.emit(1, { p, r: .2, v: .3, up: .2, life: 3, size: .03, c: 'white', g: 1, drag: 1 }); fx.emit(1, { p: { x: p.x, y: .1, z: p.z }, r: .2, v: .5, up: .3, life: .7, size: .4, grow: 1.6, c: EXPR.kick, smoke: true, a: .3, drag: 1.5 }); }   // Elemental Expression's Icy Wave
         if (DA?.ember) fx.emit(DA.lick ? 3 : 1, { p: m.position, r: .06, v: .3, life: DA.lick ? .5 : 1.2, size: DA.lick ? .14 : .04, c: DA.ember, c2: 'white', k: 2.4, drag: 1 });
         if (slow) {
@@ -6513,7 +6552,7 @@ export function initScene(el, api) {
       // Barrage: repeats from its stats (else the scene's 2, one more per charge spent: Unleash), each with its less damage
       // Ice-Tipped Arrows: its number of your next projectile attacks are empowered, for its duration (icetip)
       const IT = partOf(S, 'IceTippedArrowsIceFragmentPlayer');
-      if (IT) { const uses = S.dmg.stats.shearing_bolts_number_of_empowered_attacks; empower = empower.filter(e => e.type !== 'icetip'); empower.push({ type: 'icetip', label: S.label, name: S.name, el: 'cold', uses, s: durOf(S), X: IT, cv: S.dmg.stats['shearing_bolts_non_skill_base_physical_damage_%_to_convert_to_cold'] }); say(t('{0} active', S.label) + ` ×${uses}`, 'cold'); }
+      if (IT) { itaReady(); const uses = S.dmg.stats.shearing_bolts_number_of_empowered_attacks; empower = empower.filter(e => e.type !== 'icetip'); empower.push({ type: 'icetip', label: S.label, name: S.name, el: 'cold', uses, s: durOf(S), X: IT, cv: S.dmg.stats['shearing_bolts_non_skill_base_physical_damage_%_to_convert_to_cold'] }); say(t('{0} active', S.label) + ` ×${uses}`, 'cold'); }
       else if (P.repeats) { const st = S.dmg?.stats || {}, n = (st.empower_barrage_base_number_of_barrage_repeats ?? 2) + (st.empower_barrage_number_of_barrage_repeats_per_frenzy_charge ?? 1) * S.spent;
         empower = empower.filter(e => e.type !== 'repeat'); empower.push({ type: 'repeat', flag: P.repeats, n, charged: S.spent > 0, less: st['empower_barrage_damage_-%_final_with_repeated_projectiles'] || 0, cd: st['empower_barrage_cooldown_%_of_attack_time'], max: st.empowered_barrage_maximum_cooldown_ms / 1000, label: S.label, name: S.name, s: sh(S).duration || 12 }); say(t('{0}: your next skill repeats {1} times', S.label, n), 'gold'); }
       else if (P.empowers && P.els.length) { empower = empower.filter(e => e.type !== 'infuse'); empower.push({ type: 'infuse', el: P.els[0], label: S.label, name: S.name, s: 12 }); say(t('{0}: your next attack gains {1}', S.label, t(cap(P.els[0]))), P.els[0]); }
@@ -7725,8 +7764,8 @@ export function initScene(el, api) {
       }
       for (const [d, n] of both) if (n === 2 && d.mark && !d.dead) { markOff(d); if (X) later(st.wolf_pounce_mark_shockwave_delay_ms / 1000, () => boom({ x: d.pos.x, z: d.pos.z }, X.A, X)); }
       for (const F of pulled.filter(F => frags.includes(F))) {
-        frags = frags.filter(f => f !== F); F.dec.remove();
-        lob(fx.orb('cold', .1), new THREE.Vector3(F.p.x, .3, F.p.z), new THREE.Vector3(mid.x, .1, mid.z), .2, .5, () => { pop(mid, F.R, 'ice'); F.go(mid); });
+        frags = frags.filter(f => f !== F); if (F.look) F.look.dead = true; else F.dec.remove();   // its crystal pulled in with it (iceFrags' look)
+        lob(F.look ? icfCrystal() : fx.orb('cold', .1), new THREE.Vector3(F.p.x, .3, F.p.z), new THREE.Vector3(mid.x, .1, mid.z), .2, .5, () => { if (!F.look) pop(mid, F.R, 'ice'); F.go(mid); }, { spin: !!F.look });
       }
     });
     move = { from: c, to: { x: c.x - S.dx * 4.5, z: c.z - S.dz * 4.5 }, k: 0, dur: T, h: .6, S, seen: new Set(), own: true };   // its own clip in the air (CLIP_OF), not the leap's
