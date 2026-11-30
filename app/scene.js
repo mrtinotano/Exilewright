@@ -3948,14 +3948,13 @@ export function initScene(el, api) {
   // a snowy patch for 3 s (snowDecal) and 128 ice spikes leaning out, coming up with the wave over 0.4 s and standing for
   // 6 s (iceSpikes). Consuming a Cold Infusion (iceNova_02.pet): a burning ring for 0.7 s (explode_flamecore) and a bright
   // sphere for 0.8 s (impact_bluroomph). The spikes' size and lean (about a metre, almost lying down) from its video
-  const INV = { smoke: 0x5a6672 };
-  function iceNova(c, R, dur) {
+  function iceNova(c, R) {
     const at = { x: c.x, y: .9, z: c.z };
     for (let i = 0; i < 10; i++) { const a = i * TAU / 10 + rnd(-.2, .2), l = rnd(.5, 1.1); fx.streak(V(c.x, at.y, c.z), V(c.x + Math.cos(a) * l, at.y + rnd(-.4, .4), c.z + Math.sin(a) * l), ESC.spikes, .325, .04, l); }
     fx.glow(at, 1.6, ESC.flash, .325, 3);
     fx.ring(c, .2, R, ESC.ring, .4, { k: 2.4 }); fx.ring(c, R * .3, R * 1.05, ESC.wave, .55, { a: .6 });
     fx.ring(c, .3, R, ESC.snow, 1, { a: .3 }); fx.ring(c, .2, R * 1.1, ESC.snow2, 1.15, { a: .15 });
-    fx.emit(30, { p: { x: c.x, y: .3, z: c.z }, r: .3, v: R / 1.3 * 1.6, flat: true, life: 1.3, size: .8, grow: 2, c: INV.smoke, smoke: true, a: .45, drag: 1.2 });
+    fx.emit(30, { p: { x: c.x, y: .3, z: c.z }, r: .3, v: R / 1.3 * 1.6, flat: true, life: 1.3, size: .8, grow: 2, c: 0x5a6672, smoke: true, a: .45, drag: 1.2 });
     fx.emit(75, { p: at, r: R * .3, v: R * 1.6, up: 1, life: rnd(3.75, 6.25), size: .06, c: ESC.snow, c2: ESC.snow2, k: 2.2, drag: 2.2 });
     fx.emit(25, { p: { x: c.x, y: .2, z: c.z }, r: R * .5, v: R, up: .3, life: 4, size: .9, grow: 2.2, c: ESC.smoke, smoke: true, a: .35, drag: 1.5 });
     const D = fx.decal(c, R, 'patch', ESC.patch, { a: .8, k: 1.2 }); later(3, () => D.remove());
@@ -6089,7 +6088,7 @@ export function initScene(el, api) {
       if (EN != null) enervLook(c, R, r2, dur);
       else if (S.dmg?.stats?.flameblast_maximum_stages) fbBlast(c, R);
       else if (S.name === 'Frostflame Nova') { ffnCast(); ffnWave(c, R, dur); }
-      else if (S.name === 'Ice Nova') iceNova(c, R, dur);
+      else if (S.name === 'Ice Nova') iceNova(c, R);
       else {
         fx.ring(c, .2, R, S.el, dur + .15, { k: 2.8 }); fx.disc(c, R, S.el, dur + .25, { a: S.el === 'cold' || S.el === 'lightning' ? .15 : .35 }); fx.flash(c, S.el, 30 + R * 10, .35, 6 + R * 2);   // cold and lightning: the shards and forks below are their look
         if (S.el === 'cold') fx.shards(c, R, dur); else if (S.el === 'lightning') fx.forks(c, R);
