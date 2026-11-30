@@ -4027,6 +4027,28 @@ export function initScene(el, api) {
     fx.emit(big ? 22 : 15, { p: { x: q.x, y: .25, z: q.z }, r: .1, v: 6.8 * (big ? 1.2 : 1), up: .6, life: .8, size: big ? .2 : .15, c: ICST.chunk, k: 1.3, g: 20, drag: .5 });
     fx.glow({ x: q.x, y: .3, z: q.z }, R * .5, ICST.glow, .12, 2);
   }
+  // Incinerate's look (fire_incinerate: incinerate.ao, along a 5 m line from your hand; its tutorial video): its flames
+  // (incinerateFlamethrower: ribbons for 0.3-0.9 s, dark red 0.25 / 0.025 / 0 to orange to a white-hot 5 / 2.2 / 1) streaming
+  // from your hand and billowing out at its end, its embers (fireEmbers: 24 a second rising to 240 over its first second, for
+  // 0.25-2 s, orange 8 / 2.6 / 0.6), a flare at your hand (beamCore: 0.075-0.2 s, 8 / 4.08 / 1.24). Its stage reached
+  // (incinerate_Level_02) its stronger flames and a second flare (onAct_lv2Hand 8 / 3.85 / 0.84), with a burst of embers
+  // (512) and of flames for 0.4-0.8 s (incinerateLevel_02_Burst). note: counts, sizes and speeds the scene's
+  const INCN = { core: 0xffd27a, flame: 0xff7033, dark: 0xff1a00, ember: 0xff5313, flare: 0xff8227, flare2: 0xff7a1b };
+  function incLook(S, R, half) {
+    const st = S.dmg.stats, h = hand(), t = time - me.fuelFrom, lv2 = st.incinerate_maximum_stages > 0 && t >= st.incinerate_gain_stage_every_x_ms / 1000, v = R / .6, dt = SIM.channelTick;
+    const along = k => ({ p: h, r: .05, dir: V(S.dx * v * k, 0, S.dz * v * k), v: v * k * Math.tan(half) });
+    for (let j = 0, n = lv2 ? 40 : 30; j < n; j++) {   // its flames all along the stream, widening to a plume at its end
+      const f = (j + Math.random()) / n, q = { x: h.x + S.dx * R * f, y: h.y * (1 - f * .45), z: h.z + S.dz * R * f };
+      fx.emit(1, { p: q, r: .04 + R * f * Math.tan(half) * .5, dir: V(S.dx * 2, .3 * f, S.dz * 2), v: .4, life: rnd(.22, .4), size: .22 + f * f * (lv2 ? 1.1 : .9), grow: 1.5, c: f < .5 ? INCN.core : INCN.flame, c2: INCN.flame, k: lv2 ? 1.9 : 1.6, drag: 1 });
+    }
+    fx.emit(Math.round((24 + 216 * Math.min(1, t)) * dt), { ...along(.8), life: rnd(.25, 2), size: .05, c: INCN.ember, c2: 'white', k: 2.4, g: -.5, drag: 1.4 });   // its embers
+    fx.glow(h, .5, INCN.flare, rnd(.075, .2), 2); if (lv2) fx.glow(h, .8, INCN.flare2, rnd(.075, .2), 2.4);
+    if (lv2 && me.incBurst !== me.fuelFrom) {   // the stage reached: its burst
+      me.incBurst = me.fuelFrom;
+      fx.emit(90, { p: h, r: .1, dir: V(S.dx * v * .6, .3, S.dz * v * .6), v: v * .5, life: rnd(.25, 2), size: .05, c: INCN.ember, c2: 'white', k: 2.6, g: -.5, drag: 1.2 });
+      fx.emit(16, { ...along(1.2), life: rnd(.4, .8), size: .3, grow: 4, c: INCN.flame, c2: INCN.dark, k: 1.6, drag: .8 });
+    }
+  }
   // Ice-Tipped Arrows used: your bow or spear flashes icy (exert_buff_ice(_spear): buff_flash_pass on the weapon, its core,
   // a glow and a ring)
   function itaReady() {
@@ -6384,9 +6406,12 @@ export function initScene(el, api) {
     },
     sweep(S) {
       const half = coneHalf(S), R = S.R || meleeR(S), c = S.from, a0 = Math.atan2(S.dz, S.dx), ch = S.P.channel;
+      if (S.dmg?.stats?.incinerate_maximum_fuel) incLook(S, R, half);
+      else {
       if (!S.own) fx.sector(c, S.dx, S.dz, R, half, S.el, ch ? .22 : .35, { grow: !ch, a: ch ? .2 : .7 });   // own: the skill draws its own look
       if (!S.own) fx.emit(ch ? 7 : 24, { p: { x: c.x + S.dx * .8, y: 1, z: c.z + S.dz * .8 }, dir: V(S.dx * R * 2.2, .2, S.dz * R * 2.2), v: R * half * 1.1, life: .42, size: .32, c: S.el, c2: 'white', drag: .9 });
-      if (ch) fx.emit(36, { p: { x: c.x + S.dx * .6, y: 1, z: c.z + S.dz * .6 }, r: .1, dir: V(S.dx * R * 1.7, .3, S.dz * R * 1.7), v: R * half * 1.3, life: .5, size: .2, grow: 4, k: 1.6, c: S.el, c2: S.el === 'fire' ? 'ember' : 'white', drag: .8 });   // a jet widening from the hand, as Incinerate's
+      if (ch) fx.emit(36, { p: { x: c.x + S.dx * .6, y: 1, z: c.z + S.dz * .6 }, r: .1, dir: V(S.dx * R * 1.7, .3, S.dz * R * 1.7), v: R * half * 1.3, life: .5, size: .2, grow: 4, k: 1.6, c: S.el, c2: S.el === 'fire' ? 'ember' : 'white', drag: .8 });   // a jet widening from the hand
+      }
       for (const d of inside(c, R)) if (inCone(c, a0, half, d.pos) && hit(d, S) && S.parries) d.parried = S.parries;
       touch({ x: c.x + S.dx * R * .55, z: c.z + S.dz * R * .55 }, R * .5, S);
       // Incinerate's Fire Infusion: Ignited Ground in front of you as its channelling starts (its ground part)
