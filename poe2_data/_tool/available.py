@@ -99,6 +99,8 @@ lineage_ids = {s['SkillGem'] for s in supports if s['IsLineage']}
 granted_by_passive = {p['GrantedSkill'] for p in load('PassiveSkills') if p['GrantedSkill'] is not None}
 granted_by_mod = {x['Skill'] for x in load('ModGrantedSkills')}
 granted_by_unique = {s for x in load('SkillGemsForUniqueStat') for s in x['SkillGems']}
+# a gem a skill makes when it captures a monster (His Grave Command's Soul Crystal, its gem's text): there while that skill is
+made_by = {'Metadata/Items/Gems/SkillGemSoulCrystal': 'Metadata/Items/Gems/SkillGemGraveCommand'}
 # a cannon's own attack is Grenade (its implicit local_crossbow_no_ammo_skills_and_give_alternate_grenade_default_attack)
 GRENADE_STAT = 'local_crossbow_no_ammo_skills_and_give_alternate_grenade_default_attack'
 grenade_ids = {i for i, g in enumerate(skill_gems) if bases[g['BaseItemType']]['Id'].endswith('/SkillGemPlayerDefaultGrenadeLauncher')}
@@ -172,6 +174,8 @@ for i, g in enumerate(skill_gems):
         source = 'item_base'             # e.g. sceptre/talisman base skills
     elif i in weapon_default:
         source = 'weapon_default'
+    elif b['Id'] in made_by:
+        source = 'captured'
     elif b['Name'] in trade_gems:
         source = 'tradeable'             # no source found in the tables, but GGG's trade site lists it
     else:
@@ -238,6 +242,7 @@ for f in os.listdir(os.path.join(ROOT, 'poe2db_cache')):
 _uq_text = ' '.join(_uq_pages)
 gems = [g for g in gems if not any(b in (g.get('description') or '') for b in BAD) and (g['source'] != 'item_mod'
         or _grant_mods.get(g['skill_gems_index'], set()) & _uq_mods or re.search(r'Grants Skill:\s*(?:Level \d+ )?' + re.escape(g['name']), _uq_text))]
+gems = [g for g in gems if g['source'] != 'captured' or made_by[g['id']] in {x['id'] for x in gems}]
 save('gems.json', gems)
 # what the keywords of those descriptions mean (KeywordPopups: the game's help on hovering "[Ignite|ignited]"), the
 # ones they use: {id: {term, def, term_<code>, def_<code>}}

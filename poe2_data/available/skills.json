@@ -35468,6 +35468,148 @@
    "meta_support": null,
    "csd": "data/statdescriptions/specific_skill_stat_descriptions/grave_command.csd"
   },
+  "Soul Crystal: {0}": {
+   "quality": {
+    "active_skill_minion_life_+%_final": 1000
+   },
+   "cast_time_ms": 1000,
+   "constant": {
+    "minion_base_resummon_time_ms": 12000,
+    "skill_desired_initial_amount": 1
+   },
+   "levels": {
+    "1": {
+     "active_skill_minion_damage_+%_final": 8
+    },
+    "2": {
+     "active_skill_minion_damage_+%_final": 12
+    },
+    "3": {
+     "active_skill_minion_damage_+%_final": 16
+    },
+    "4": {
+     "active_skill_minion_damage_+%_final": 20
+    },
+    "5": {
+     "active_skill_minion_damage_+%_final": 24
+    },
+    "6": {
+     "active_skill_minion_damage_+%_final": 28
+    },
+    "7": {
+     "active_skill_minion_damage_+%_final": 32
+    },
+    "8": {
+     "active_skill_minion_damage_+%_final": 36
+    },
+    "9": {
+     "active_skill_minion_damage_+%_final": 40
+    },
+    "10": {
+     "active_skill_minion_damage_+%_final": 44
+    },
+    "11": {
+     "active_skill_minion_damage_+%_final": 48
+    },
+    "12": {
+     "active_skill_minion_damage_+%_final": 52
+    },
+    "13": {
+     "active_skill_minion_damage_+%_final": 56
+    },
+    "14": {
+     "active_skill_minion_damage_+%_final": 60
+    },
+    "15": {
+     "active_skill_minion_damage_+%_final": 64
+    },
+    "16": {
+     "active_skill_minion_damage_+%_final": 68
+    },
+    "17": {
+     "active_skill_minion_damage_+%_final": 72
+    },
+    "18": {
+     "active_skill_minion_damage_+%_final": 76
+    },
+    "19": {
+     "active_skill_minion_damage_+%_final": 80
+    },
+    "20": {
+     "active_skill_minion_damage_+%_final": 84
+    },
+    "21": {
+     "active_skill_minion_damage_+%_final": 88
+    },
+    "22": {
+     "active_skill_minion_damage_+%_final": 92
+    },
+    "23": {
+     "active_skill_minion_damage_+%_final": 96
+    },
+    "24": {
+     "active_skill_minion_damage_+%_final": 100
+    },
+    "25": {
+     "active_skill_minion_damage_+%_final": 104
+    },
+    "26": {
+     "active_skill_minion_damage_+%_final": 108
+    },
+    "27": {
+     "active_skill_minion_damage_+%_final": 112
+    },
+    "28": {
+     "active_skill_minion_damage_+%_final": 116
+    },
+    "29": {
+     "active_skill_minion_damage_+%_final": 120
+    },
+    "30": {
+     "active_skill_minion_damage_+%_final": 124
+    },
+    "31": {
+     "active_skill_minion_damage_+%_final": 128
+    },
+    "32": {
+     "active_skill_minion_damage_+%_final": 132
+    },
+    "33": {
+     "active_skill_minion_damage_+%_final": 136
+    },
+    "34": {
+     "active_skill_minion_damage_+%_final": 140
+    },
+    "35": {
+     "active_skill_minion_damage_+%_final": 144
+    },
+    "36": {
+     "active_skill_minion_damage_+%_final": 148
+    },
+    "37": {
+     "active_skill_minion_damage_+%_final": 152
+    },
+    "38": {
+     "active_skill_minion_damage_+%_final": 156
+    },
+    "39": {
+     "active_skill_minion_damage_+%_final": 160
+    },
+    "40": {
+     "active_skill_minion_damage_+%_final": 164
+    }
+   },
+   "radius": null,
+   "projectile": false,
+   "projectile_speed": null,
+   "projectile_range": null,
+   "duration_ms": null,
+   "projectile_collision": null,
+   "weapons": [
+    "Staves"
+   ],
+   "meta_support": null
+  },
   "Abyssal Apparition": {
    "cast_time_ms": 0,
    "constant": {
