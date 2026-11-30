@@ -561,7 +561,7 @@ export function initScene(el, api) {
         const c = C[s];
         // High Velocity Rounds: against Fully Broken Armour its own stronger damage (its part), and Riven Armour for its duration
         const RV = s === 'armour' && D?.parts?.HighVelocityRoundsArmourBrokenPlayer;
-        if (RV) { g *= RV.avg / D.avg; riven = RV.stats; continue; }
+        if (RV) { g *= RV.avg / D.avg; riven = RV.stats; d.hvrAt = time; continue; }   // hvrAt: its broken-armour impact (hvrHit)
         if (!c) { m += SIM.consume; continue; }
         g *= 1 + ((c.any || 0) + (c[uniq ? 'unique' : 'non_unique'] || 0)) / 100; stunX *= 1 + (c.stun || 0) / 100;
       }
@@ -4056,6 +4056,38 @@ export function initScene(el, api) {
     fx.glow(c, .9, L.spiral, .2, 2.6); fx.ring(c, .1, .6, L.spiral, .3, { a: .8, y: p.y });
     fx.emit(10, { p: c, r: .1, v: 2, life: .4, size: .05, c: L.ember, k: 2.4, drag: 2 });
   }
+  // High Velocity Rounds' look (crossbow_armour_piercing: ArmourPiercingBoltPowerShot, bolt_armour_piercing.ao power_01,
+  // its tutorial video). At the muzzle (muzzle_power.pet) a white-blue flash for 0.15 s (1.8 / 1.95 / 2), a red-orange
+  // cone of fire for 0.37-0.44 s (its subsurface 0.26 / 0.11 / 0.06), quick sparks for 0.075-0.195 s, a ring for 0.2-0.3 s
+  // (2 / 0.85 / 0.55) and steam for 1.5-2 s. The bolt a pale head (power_head 0.86 / 0.94 / 1) trailing a white-blue
+  // streak for 0.8 s (power_shot.trl, 0.93 / 0.98 / 1), two side trails spiralling round it for 0.8 s (spiral_trail.trl,
+  // 1 / 0.57 / 0.5, red as in the video) and smoke for 1.2 s (power_smoke_trail 0.25 / 0.21 / 0.18), with pale sparks
+  // for 0.25-0.35 s. Where it hits (power_impact.pet) a flash for 0.05 s (1.13 / 1.23 / 1.5), embers for 0.4-1.2 s (1.15
+  // / 0.61 / 0.52), smoke for 0.5-0.8 s, a shimmering ring for 0.2 s and a splash for 0.06-0.08 s; piercing (power_pierce)
+  // a pale flash (0.76 / 0.83 / 1), sparks for 0.15-0.3 s and embers. Against Fully Broken Armour
+  // (power_impact_armour_broken) a flash for 0.2 s and a white-blue burst for 0.15 s (3.5 / 4.1 / 5), a shimmer for 0.3 s,
+  // orange sparks for 0.1-0.3 s (2 / 0.74 / 0.4) and embers for 1.2-2 s. note: the counts, sizes, the spirals' radius and
+  // turns the scene's
+  const HVR = { flash: 0xe6f9ff, cone: 0xff7139, ring: 0xff6d47, steam: 0x8a8580, head: 0xdbeeff, trail: 0xeef9ff, spiral: 0xff5040, smoke: 0x3f3630, impact: 0xc0d2ff, ember: 0xff8873, splash: 0xff9c84, pierce: 0xc3d4ff, burst: 0xb3d1ff, spark: 0xff5e33, shoot: hvrMuzzle, hit: hvrHit };
+  function hvrMuzzle(dx, dz) {
+    const H = hand(), q = { x: H.x + dx * .3, y: H.y, z: H.z + dz * .3 };
+    fx.glow(q, .6, HVR.flash, .15, 2.4); fx.ring(q, .1, .5, HVR.ring, rnd(.2, .3), { a: .8, y: q.y });
+    for (let k = 0; k < 6; k++) fx.streak(V(q.x, q.y, q.z), V(q.x + dx * rnd(.6, 1.1) + rnd(-.2, .2), q.y + rnd(-.15, .15), q.z + dz * rnd(.6, 1.1) + rnd(-.2, .2)), HVR.cone, rnd(.37, .44), .06, 1);   // its cone of fire
+    fx.emit(10, { p: q, dir: V(dx * 5, .2, dz * 5), r: .05, v: 2, life: rnd(.075, .195), size: .04, c: HVR.flash, c2: 'white', k: 2.5, drag: 3 });
+    fx.emit(6, { p: q, r: .1, v: .3, up: .4, life: rnd(1.5, 2), size: .2, grow: 2, c: HVR.steam, smoke: true, a: .3, drag: 1.5 });
+  }
+  function hvrHit(p, through, S, d) {
+    const q = { x: p.x, y: 1.05, z: p.z };
+    if (d?.hvrAt === time) {   // it consumed the enemy's Fully Broken Armour
+      fx.flash(q, HVR.burst, 18, .2, 6); fx.glow(q, 1.6, HVR.burst, .15, 3); fx.ring(q, .2, 1.2, HVR.burst, .3, { a: .6, y: q.y });
+      for (let k = 0; k < 10; k++) { const a = rnd(TAU), l = rnd(.5, 1.1); fx.streak(V(q.x, q.y, q.z), V(q.x + Math.cos(a) * l, q.y + rnd(-.4, .8), q.z + Math.sin(a) * l), HVR.spark, rnd(.1, .3), .03, 1); }
+      fx.emit(16, { p: q, r: .2, v: 1.5, up: .6, life: rnd(1.2, 2), size: .05, c: HVR.ember, c2: 'white', k: 2.2, drag: 1.5, g: 2 });
+    }
+    fx.glow(q, .8, through ? HVR.pierce : HVR.impact, through ? .08 : .05, 2.5);
+    fx.emit(through ? 6 : 10, { p: q, r: .1, v: 3, up: .5, life: rnd(.4, 1.2), size: .05, c: HVR.ember, c2: 'white', k: 2.4, drag: 2, g: 4 });
+    fx.emit(4, { p: q, r: .1, v: 2.5, life: .07, size: .1, c: HVR.splash, k: 2 });
+    if (!through) { fx.emit(4, { p: q, r: .15, v: .3, up: .3, life: rnd(.5, .8), size: .25, grow: 1.8, c: HVR.smoke, smoke: true, a: .4, drag: 1.5 }); fx.ring(q, .1, .7, HVR.impact, .2, { a: .4, y: q.y }); }
+  }
   const APR = { muzzle: 0xbfcfff, ring: 0xff5c36, head: 0xabdcff, trail: 0xff3e24, flash: 0xff784f, ember: 0xff825c, steel: 0xff4d1f, pierce: 0x9fbfff, shatter: 0xff9426, shard: 0xff8c33, shoot: aprMuzzle, hit: aprHit };
   // Fragmentation Rounds' look (crossbow_armour_piercing: ArmourPiercingBoltBurstShot, burst_01 and impact_burst_01;
   // muzzle_burst, burst_shot, burst_impact): at the muzzle 12-16 pale blue sparks for 0.075-0.195 s (0.82 / 0.87 / 1
@@ -4474,7 +4506,7 @@ export function initScene(el, api) {
     const ED = S.name === 'Essence Drain'; if (ED) tint(m, EDR.body);
     const DA = S.name === 'Detonating Arrow' && DARR[S.detonate ? 'charged' : S.fireGain ? 'mid' : 'base']; if (DA) m.children[1].material.color.copy(fx.color(DA.head, 2));
     const CO = S.name === 'Coiling Bolts' && (S.dmg?.parts ? COIL.physical : COIL.chaos); if (CO) tint(m, CO.trail);   // the skill's own bolt is the physical one, its part the chaos one
-    const XS = S.name === 'Crossbow Shot', AP = S.name === 'Armour Piercing Rounds', ES = S.name === 'Explosive Shot', FRB = S.name === 'Fragmentation Rounds', GS = S.name === 'Galvanic Shards', PFR = S.name === 'Permafrost Bolts', INS = BURST.has(S.name), ROUND = XS ? XBOLT : AP ? APR : FRB ? FRG : GS ? GSH : PFR ? PFB : INS ? INC : ES && XSHOT; let xp = (XS || EI && !EW || FTP || FD || FZ) && m.position.clone();   // a crossbow's bolt: its colours, muzzle and hit
+    const XS = S.name === 'Crossbow Shot', AP = S.name === 'Armour Piercing Rounds', ES = S.name === 'Explosive Shot', FRB = S.name === 'Fragmentation Rounds', GS = S.name === 'Galvanic Shards', HV = S.name === 'High Velocity Rounds', PFR = S.name === 'Permafrost Bolts', INS = BURST.has(S.name), ROUND = XS ? XBOLT : AP ? APR : HV ? HVR : FRB ? FRG : GS ? GSH : PFR ? PFB : INS ? INC : ES && XSHOT; let xp = (XS || HV || EI && !EW || FTP || FD || FZ) && m.position.clone(), sp = HV && [0, 1].map(() => m.position.clone());   // a crossbow's bolt: its colours, muzzle and hit
     if (ROUND) { tint(m, ROUND.trail); m.children[1].material.color.copy(fx.color(ROUND.head, 1.5)); m.children[1].scale.setScalar(.3); if (INS) m.scale.set(.6, .6, 1.8); if (!o.forked && !o.split && !o.back) ROUND.shoot(dx, dz); }
     // Pierce, then Fork, then Chain (calc.js shape): a fractional pierce is a chance, rolled per projectile. The forks
     // part at an angle the data does not give (a look only); they keep the targets already hit and the less damage
@@ -4569,6 +4601,12 @@ export function initScene(el, api) {
         const TB = CO || (CB && CBOLT) || (ED && EDR); if (ED && Math.random() < dt * 20) fx.emit(1, { p: m.position, r: .1, v: .2, life: .5, size: .35, grow: 1.6, c: EDR.dark, smoke: true, a: .5, drag: 1 });   // its darkness round the bolt
         if (TB) { fx.trail(m.position, TB.trail, slow); fx.emit(1, { p: m.position, r: .05, v: .3, life: CO ? .62 : .45, size: .05, c: TB.ember, k: 2.4 }); }
         else if (XS) { fx.strip(xp, m.position, .07, XBOLT.trail, .6, { a: .7, k: 2, y: m.position.y }); xp = m.position.clone(); }
+        else if (HV) {   // its streak, its two spiralling side trails, its smoke and sparks
+          const P0 = m.position, a = went() * 2.2;
+          fx.strip(xp, P0, .07, HVR.trail, .8, { a: .8, k: 2.2, y: P0.y }); fx.strip(xp, P0, .16, HVR.smoke, 1.2, { dark: true, a: .25, y: P0.y - .02 }); xp = P0.clone();
+          sp.forEach((v, i) => { const t = a + i * Math.PI, n = V(P0.x - dz * Math.cos(t) * .22, P0.y + Math.sin(t) * .22, P0.z + dx * Math.cos(t) * .22); fx.strip(v, n, .05, HVR.spiral, .8, { a: .8, k: 2.2, y: (v.y + n.y) / 2 }); sp[i] = n; });
+          if (Math.random() < .5) fx.emit(1, { p: P0, r: .08, v: .3, life: rnd(.25, .35), size: .035, c: HVR.head, c2: 'white', k: 2.4, drag: 2 });
+        }
         else if (FZ) { fx.strip(xp, m.position, .06, FZS.trail, .15, { a: .6, k: 1.6, y: m.position.y }); xp = m.position.clone(); if (Math.random() < .6) fx.emit(1, { p: m.position, r: .08, v: .05, life: rnd(1.2, 1.8), size: .035, c: FZS.spark, c2: 'white', k: 2.4, drag: 2 }); } else if (AP) fx.emit(3, { p: m.position, r: .02, v: .05, life: .22, size: .08, c: APR.trail, c2: APR.ring, k: 2.4 }); else if (FRB) frgFly(m); else if (INS) incFly(m, dx, dz, ROUND); else if (GS) gsFly(m); else if (FD) { fdFly(m, xp); xp = m.position.clone(); } else if (FTB) fbtFly(m, dt, ftT += dt); else if (ES) { fx.emit(3, { p: m.position, r: .03, v: .1, life: .3, size: .14, c: XSHOT.trail, c2: XSHOT.head, k: 2.4, drag: 1 }); fx.emit(1, { p: m.position, r: .05, v: .3, life: rnd(1.5, 4), size: .035, c: XSHOT.ember, c2: 'white', k: 2.4, g: 1, drag: 1.5 }); } else if (BW) fx.emit(2, { p: m.position, r: .01, v: .05, life: .2, size: .06, c: BOW.trail, k: 1 }); else if (every) ballTrail(m, fi); else if (EW) eowFly(m, dt); else if (FTP) { if (dist(xp, m.position) > .4) { const b = V(m.position.x + rnd(-.25, .25), 0, m.position.z + rnd(-.25, .25)); fx.strip(xp, b, .18, FTH.hot, 8, { a: .6, k: 1.8, y: .03 }); xp = b; } if (Math.random() < dt * 25) fx.bolt(m.position.clone(), V(m.position.x + rnd(-.5, .5), rnd(.2, 1.4), m.position.z + rnd(-.5, .5)), FTH.trail, .1, .02, .25); } else if (EI) { fx.strip(xp, m.position, .05, EOW.core, .2, { a: .9, k: 2.4, y: m.position.y }); xp = m.position.clone(); if (Math.random() < dt * 20) fx.emit(1, { p: m.position, r: .03, v: .2, life: rnd(1.2, 1.8), size: .03, c: EOW.spark, c2: 'white', k: 2.2, drag: 1.5 }); } else if (FB || FS) fbFly(m, dt, FB, FBI); else fx.trail(m.position, cur.el, slow);
         if (S.expr && Math.random() < dt * 40) { const p = m.position; fx.emit(1, { p, r: .1, v: .2, life: 2, size: .12, c: EXPR.ice, c2: 'white', k: 2, drag: 1 }); fx.emit(1, { p, r: .2, v: .3, up: .2, life: 3, size: .03, c: 'white', g: 1, drag: 1 }); fx.emit(1, { p: { x: p.x, y: .1, z: p.z }, r: .2, v: .5, up: .3, life: .7, size: .4, grow: 1.6, c: EXPR.kick, smoke: true, a: .3, drag: 1.5 }); }   // Elemental Expression's Icy Wave
         if (DA?.ember) fx.emit(DA.lick ? 3 : 1, { p: m.position, r: .06, v: .3, life: DA.lick ? .5 : 1.2, size: DA.lick ? .14 : .04, c: DA.ember, c2: 'white', k: 2.4, drag: 1 });
@@ -5438,7 +5476,7 @@ export function initScene(el, api) {
         shoot(S, S.from, Math.sin(a), Math.cos(a), { speed: (S.G.speed || SIM.projSpeed) * (S.dmg?.projSpeed || 1) * vs, range: R0 * vr });
       }
       const CB = partOf(S, 'CoilingBoltsChaosPlayer'); if (CB) shoot(CB, S.from, Math.sin(a0 + spread), Math.cos(a0 + spread));   // Coiling Bolts: its Chaos projectile, fired with its Physical one
-      if (!['Armour Piercing Rounds', 'Crossbow Shot', 'Explosive Shot', 'Fragmentation Rounds', 'Galvanic Shards', 'Bow Shot'].includes(S.name)) fx.glow(h, .9, S.el, .2);   // its own muzzle flash (aprMuzzle, xbMuzzle); Bow Shot's arrow has none (arrow_base)
+      if (!['Armour Piercing Rounds', 'Crossbow Shot', 'Explosive Shot', 'Fragmentation Rounds', 'Galvanic Shards', 'High Velocity Rounds', 'Bow Shot'].includes(S.name)) fx.glow(h, .9, S.el, .2);   // its own muzzle flash (aprMuzzle, xbMuzzle); Bow Shot's arrow has none (arrow_base)
     },
     chain(S) {
       const d = near(S.at, SIM.snap) || near(S.at, 6, e => dist(e.pos, S.from) <= SIM.castRange), h = hand(), n = (sh(S).chains || 0) + (S.addChains || 0);   // Arc's chains from a Lightning Infusion
