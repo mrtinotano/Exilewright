@@ -5463,6 +5463,31 @@ export function initScene(el, api) {
     fx.emit(8, { p: q, r: .1, v: 5, life: .3, size: .06, c: FLK.spark, c2: 'white', k: 2.8, drag: 2 });
     fx.arc(pp, dx, dz, 2, .95, FLK.trail); fx.sector(pp, dx, dz, 2, .95, FLK.trail, .5, { a: .3, grow: true });
   }
+  // Ice Strike's look (monk_quarterstaffcombo; its tutorial video). Its first strike (cold_slash): an icy trail along the
+  // swing (ice_trail_initial) shedding sparkles; its second (cold_kick) a trail of ice shards; its Final Strike
+  // (cold_finisher: attack_270) a wide sweeping trail of ice (ice_trail) shedding sparkles and mist, its staff coated in
+  // icicles (weaponBeam); where a strike hits, sparkles, and the Final Strike's (finisher_hit, finisher_blast) a flash, a
+  // splash of sparkles, a cone of icicles blasting on from it and a cloud of mist. note: the colours (white edged with
+  // blue) the video's; sizes and counts the scene's
+  const IST = { trail: 0xd6ebff, edge: 0x7fb6ff, spark: 0xe6f3ff, mist: 0xc9d5e2, flash: 0xeef7ff };
+  function istSwing(dx, dz, n) {
+    const fin = n === 3, r = fin ? 2.8 : 1.9, half = fin ? 2.36 : .95, a0 = Math.atan2(dz, dx), h = { x: pp.x, y: 1.2, z: pp.z };
+    fx.arc(pp, dx, dz, r, half, IST.trail); later(.04, () => fx.arc(pp, dx, dz, r * .9, half, IST.edge));
+    for (let k = 0; k < (fin ? 14 : 7); k++) { const a = a0 + rnd(-half, half), q = { x: pp.x + Math.cos(a) * r * rnd(.8, 1), y: 1, z: pp.z + Math.sin(a) * r * rnd(.8, 1) };
+      fx.emit(1, { p: q, r: .1, v: .4, up: .3, life: rnd(.4, .9), size: .04, c: IST.spark, c2: 'white', k: 2.4, drag: 1.5 });
+      if (n === 2) fx.emit(1, { p: q, r: .05, v: 1, up: .8, life: rnd(.5, .9), size: .07, c: IST.trail, k: 1.6, g: 6, drag: .5 });
+      if (fin) fx.emit(1, { p: { ...q, y: .5 }, r: .3, v: .3, up: .2, life: rnd(1, 1.6), size: .7, grow: 1.8, c: IST.mist, smoke: true, a: .35, drag: 1.5 }); }
+    if (fin) { fx.glow(h, .9, IST.flash, .4, 2.2); fx.emit(10, { p: h, r: .5, v: .2, up: .4, life: rnd(.4, .8), size: .05, c: IST.trail, c2: 'white', k: 2.4, drag: 1.5 }); }   // the staff coated in icicles
+  }
+  function istHit(p, dx, dz, fin) {
+    const q = { x: p.x, y: 1, z: p.z };
+    fx.emit(fin ? 24 : 10, { p: q, r: .2, v: fin ? 3.5 : 2, up: .6, life: rnd(.3, .7), size: .05, c: IST.spark, c2: 'white', k: 2.6, drag: 2 });
+    if (!fin) return fx.glow(q, .5, IST.flash, .1, 2.4);
+    fx.flash(q, IST.flash, 16, .15, 5); fx.glow(q, 1.3, IST.flash, .2, 3);
+    fx.sector(p, dx, dz, 2.4, .45, IST.trail, .3, { a: .45, grow: true });
+    for (let k = 0; k < 10; k++) { const a = Math.atan2(dz, dx) + rnd(-.45, .45), l = rnd(1.4, 2.6); fx.streak(V(q.x, rnd(.6, 1.4), q.z), V(q.x + Math.cos(a) * l, rnd(.4, 1.6), q.z + Math.sin(a) * l), IST.trail, rnd(.15, .25), .04, .5); }
+    fx.emit(10, { p: q, dir: V(dx * 1.5, .3, dz * 1.5), r: .4, v: .6, up: .3, life: rnd(1.2, 1.8), size: .9, grow: 2, c: IST.mist, smoke: true, a: .45, drag: 1.5 });
+  }
   function slash(S, dx, dz, r = 2, half = .95) {
     fx.arc(pp, dx, dz, r, half, S.el); fx.sector(pp, dx, dz, r, half, S.el, .2, { a: .25, grow: true });
     fx.emit(8, { p: { x: pp.x + dx, y: 1.1, z: pp.z + dz }, dir: V(dx * 4, 0, dz * 4), v: 2, life: .25, size: .16, c: S.el, c2: 'white', drag: 2 });
@@ -6223,7 +6248,8 @@ export function initScene(el, api) {
     strike(S) {
       const P = S.P, reach = strikeR(S), FL = S.dmg?.stats?.flicker_strike_additional_flickers_from_power_charges, n = S.times || (FL ? 1 + S.spent * FL : P.dash ? Math.max(1, S.spent) : 1);   // Flicker Strike: its more strikes per Power Charge
       const first = S.src ? near(S.at, 1) : near(S.at, SIM.snap, e => dist(e.pos, pp) <= reach);
-      if (!first) return slash(S, S.dx, S.dz);   // nothing in reach: swings at the air
+      const IS = S.name === 'Ice Strike' && (S.final ? 3 : me.seq?.[S.name]?.n || 1);
+      if (!first) return IS ? istSwing(S.dx, S.dz, IS) : slash(S, S.dx, S.dz);   // nothing in reach: swings at the air
       if (flagOf(S.name, 'cannot_gain_power_charges_during_skill')) me.noPower = time + n * .13;   // Flicker Strike, for its strikes
       if (FL && S.spent) fx.glow({ x: pp.x, y: 1.2, z: pp.z }, 1.4, FLK.surge, .4, 2.4);
       const go = (d, k) => {
@@ -6235,11 +6261,12 @@ export function initScene(el, api) {
           pp.x = q.x; pp.z = q.z;
         }
         const dx = d.pos.x - pp.x, dz = d.pos.z - pp.z, l = Math.hypot(dx, dz) || 1;
-        facing = Math.atan2(dx, dz); castAt = time; me.act = actMove(S); if (FL) flkHit(d.pos, dx / l, dz / l); else if (S.name === 'Blood Hunt') bhStab(d, dx / l, dz / l); else if (S.name === 'Cull The Weak') ctwStab(pp, dx / l, dz / l); else if (S.name === 'Fangs of Frost') fofStab(pp, dx / l, dz / l); else if (!['Axe Slash', 'Dagger Stab', 'Hand of Chayula'].includes(S.name)) slash(S, dx / l, dz / l); if (S.name === 'Boneshatter') bsSurge(d); if (S.name === 'Crushing Fear') cfHit(d.pos); if (S.name === 'Armour Breaker' && !S.src) breakLook(d, dx / l, dz / l);
+        facing = Math.atan2(dx, dz); castAt = time; me.act = actMove(S); if (FL) flkHit(d.pos, dx / l, dz / l); else if (S.name === 'Blood Hunt') bhStab(d, dx / l, dz / l); else if (S.name === 'Cull The Weak') ctwStab(pp, dx / l, dz / l); else if (S.name === 'Fangs of Frost') fofStab(pp, dx / l, dz / l); else if (IS) istSwing(dx / l, dz / l, IS); else if (!['Axe Slash', 'Dagger Stab', 'Hand of Chayula'].includes(S.name)) slash(S, dx / l, dz / l); if (S.name === 'Boneshatter') bsSurge(d); if (S.name === 'Crushing Fear') cfHit(d.pos); if (S.name === 'Armour Breaker' && !S.src) breakLook(d, dx / l, dz / l);
         if (S.R) { pop(d.pos, S.R, S.el); area(d.pos, S.R, S); } else { hit(d, S); touch(d.pos, .6, S); if (!S.src && Math.random() * 100 < (sheet().splash || 0)) for (const e of inside(d.pos, 1.5)) if (e !== d) hit(e, { ...S, src: 'splash' }); }   // Splash Damage: a hit to the others within 1.5 m (keywords.json)
         if (S.name === 'Cull The Weak') ctwHit(d.pos, d.dead);   // after its hit: culled or not
         if (S.name === 'Hand of Chayula' && !S.src) hocHit(d, dx / l, dz / l);
         if (S.name === 'Fangs of Frost') fofHit(d.pos);
+        if (IS) istHit(d.pos, dx / l, dz / l, IS === 3);
         if (k + 1 < n) later(.13, () => go(near(d.pos, 6, e => e !== d) || d, k + 1));
       };
       // Staggering Palm: its strike Heavy Stuns an enemy Primed for Stun (keywords.json PrimedStun) and, if it did, dashes on
