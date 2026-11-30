@@ -4546,16 +4546,16 @@ export function initScene(el, api) {
   // white flash, sparks, a flash and steam in a cone and snow; each shard a short white streak with its trail
   // (secondary_proj_trail). note: their range (4 m) is the video's; their damage the arrow's (their 20% more converted
   // to cold, 100% in all, not applied); counts and sizes the scene's
-  const ISHOT = { arrow: 0xe8f3ff, trail: 0xcfe4ff, snow: 0xdfecff, flash: 0xeef6ff, spark: 0xd8ecff, steam: 0xc8d2dc, speed: 21, range: 4 };
+  const ISHOT = { arrow: 0xe8f3ff, trail: 0xcfe4ff, snow: 0xdfecff, flash: 0xeef6ff, spark: 0xd8ecff, steam: 0xc8d2dc, range: 4 };
   function isoHit(S, d, p, dx, dz) {
-    const q = { x: p.x, y: p.y, z: p.z }, a0 = Math.atan2(dx, dz), half = S.dmg.part.shard_spread_angle / 20 * Math.PI / 180, n = sh(S).shards || S.dmg.part.shard_projectiles;
+    const q = { x: p.x, y: p.y, z: p.z }, a0 = Math.atan2(dx, dz), half = S.dmg.part.shard_spread_angle / 20 * Math.PI / 180, n = sh(S).shards;
     fx.glow(q, 1.1, ISHOT.flash, .15, 3); fx.flash(q, ISHOT.flash, 14, .15, 5);
     fx.emit(24, { p: q, dir: V(dx * 7, .4, dz * 7), r: .1, v: 2.5, life: rnd(.15, .35), size: .05, c: ISHOT.spark, c2: 'white', k: 2.6, drag: 3 });
     fx.emit(10, { p: q, dir: V(dx * 1.5, .3, dz * 1.5), r: .25, v: .5, up: .2, life: rnd(1, 1.5), size: .8, grow: 2, c: ISHOT.steam, smoke: true, a: .55, drag: 1.5 });
     fx.emit(20, { p: q, r: .3, v: 1.2, up: .4, life: rnd(1.2, 2), size: .035, c: ISHOT.snow, c2: 'white', k: 2, g: .5, drag: 1.5 });
     for (let k = 0; k < n; k++) {
       const a = a0 + (n > 1 ? -half + 2 * half * k / (n - 1) : 0), r = rnd(0, .45), b = rnd(TAU), from = { x: p.x + Math.sin(b) * r, z: p.z + Math.cos(b) * r };
-      shoot(S, from, Math.sin(a), Math.cos(a), { speed: ISHOT.speed * (1 + rnd(-1, 1) * S.dmg.part.shard_speed_variation / 100), range: ISHOT.range, seen: [d], shard: true });
+      shoot(S, from, Math.sin(a), Math.cos(a), { speed: S.dmg.part.shard_speed / 10 * (1 + rnd(-1, 1) * S.dmg.part.shard_speed_variation / 100), range: ISHOT.range, seen: [d], shard: true });
     }
   }
   function shoot(S, from, dx, dz, o = {}) {
