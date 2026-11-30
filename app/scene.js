@@ -7989,7 +7989,8 @@ export function initScene(el, api) {
     for (let k = 0; k < 4; k++) later(k * T / 4, () => fx.emit(4, { p: g, r: R * .3, v: .2, up: 3, life: rnd(.3, .7), size: .06, c: HWF.glow, c2: 'white', k: 2.4, drag: .5 }));
     later(T, () => {
       boom(); shake = Math.max(shake, .25);
-      for (let k = 0; k < 9; k++) { const q = around(p, R * .45); fx.bolt(V(q.x, 0, q.z), V(q.x + rnd(-.3, .3), rnd(3, 5.5), q.z + rnd(-.3, .3)), k % 3 ? HWF.glow : HWF.flame, rnd(.3, .6), rnd(.03, .07), .15); }   // its flames in streaks (the user's video) fx.ball({ x: p.x, y: .8, z: p.z }, R * .2, HWF.glow, .3, 1.4); fx.ring(p, R * .2, R, HWF.glow, 1, { a: .4 });
+      for (let k = 0; k < 9; k++) { const q = around(p, R * .45); fx.bolt(V(q.x, 0, q.z), V(q.x + rnd(-.3, .3), rnd(3, 5.5), q.z + rnd(-.3, .3)), k % 3 ? HWF.glow : HWF.flame, rnd(.3, .6), rnd(.03, .07), .15); }   // its flames in streaks (the user's video)
+      fx.ball({ x: p.x, y: .8, z: p.z }, R * .2, HWF.glow, .3, 1.4); fx.ring(p, R * .2, R, HWF.glow, 1, { a: .4 });
       fx.emit(14, { p: g, r: R * .3, v: .5, up: 2.5, life: rnd(.4, .6), size: .45, c: HWF.flame, c2: HWF.glow, k: 2.2, drag: 1 });
       fx.emit(20, { p: g, r: R * .2, v: R * 1.5, up: 3, life: rnd(1.5, 2), size: .035, c: HWF.glow, c2: 'white', k: 2.4, g: 4, drag: 1.5 });
       fx.emit(6, { p: g, r: R * .4, v: .3, up: .8, life: rnd(1.25, 5.25), size: .5, grow: 1.8, c: HWF.smoke, smoke: true, a: .35, drag: 1 });
