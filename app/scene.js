@@ -6630,7 +6630,7 @@ export function initScene(el, api) {
   // 0.215-0.4 s, a ring for 0.275 s (its emissive 0.157 / 0.09 / 0.3), embers for 1.5-2.5 s, the ground scorched for 4-6 s
   // and the enemy's skin lit (hit_Skin: 0.83 / 0.72 / 1). note: the counts, sizes, speeds, the sphere's dark core and the
   // orb's colour the scene's, from the video
-  const HEX = { wave: 0xc2a6ff, flash: 0xc2a6ff, ring: 0x854cff, dark: 0x1c0838, skin: 0xd3b8ff, scorch: 0x0a0412, orb: 0x2a0d55 };
+  const HEX = { wave: 0xc2a6ff, ring: 0x854cff, dark: 0x1c0838, skin: 0xd3b8ff, scorch: 0x0a0412, orb: 0x2a0d55 };
   const hxReady = d => d.curse && d.curse.s <= d.curse.full / 2;   // at least half its duration run (its text)
   function hxCast(c, R) {
     fx.ring(c, .3, R, HEX.wave, .6, { a: .8 }); fx.disc(c, R, HEX.dark, .6, { dark: true, a: .35 });
@@ -6638,9 +6638,9 @@ export function initScene(el, api) {
   }
   function hxBlast(c, R, d) {
     const at = { x: c.x, y: 1, z: c.z };
-    fx.ring(c, .2, R, HEX.wave, .8, { a: .7 }); fx.ring(c, R * .3, R * 1.1, HEX.ring, .275, { a: .9 }); fx.ring(c, .1, R * .8, HEX.flash, .115, { a: 1 });
+    fx.ring(c, .2, R, HEX.wave, .8, { a: .7 }); fx.ring(c, R * .3, R * 1.1, HEX.ring, .275, { a: .9 }); fx.ring(c, .1, R * .8, HEX.wave, .115, { a: 1 });
     fx.emit(24, { p: at, r: R * .35, v: R * .4, up: .3, life: .4, size: R * .45, grow: 1.6, c: HEX.dark, smoke: true, a: .9, drag: 2 });   // its sphere, dark in the video
-    fx.ball(at, R * .8, HEX.wave, .4, 2); fx.flash(at, HEX.flash, 16 + R * 8, .15, 6); fx.glow(at, R * 1.4, HEX.flash, .3, 3);
+    fx.ball(at, R * .8, HEX.wave, .4, 2); fx.flash(at, HEX.wave, 16 + R * 8, .15, 6); fx.glow(at, R * 1.4, HEX.wave, .3, 3);
     for (let k = 0; k < 14; k++) { const a = rnd(TAU), e = rnd(-.2, .9), l = R * rnd(.7, 1.3); fx.bolt(V(c.x, 1, c.z), V(c.x + Math.cos(a) * l * Math.cos(e), 1 + Math.sin(e) * l, c.z + Math.sin(a) * l * Math.cos(e)), HEX.skin, rnd(.215, .4), .03, .05); }   // its flares
     fx.emit(48, { p: at, r: R * .3, v: R * 1.2, up: 1, life: rnd(1.5, 2.5), size: .05, c: HEX.skin, c2: HEX.ring, k: 2.4, drag: 1.2 });
     fx.disc(c, R * .9, HEX.scorch, rnd(4, 6), { dark: true, a: .7, tex: 'patch', hold: .6, y: .03 });
