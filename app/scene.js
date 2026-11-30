@@ -2257,7 +2257,24 @@ export function initScene(el, api) {
   // and sizes too. Fulmination's (sceptre_wrath lightning_Aura_01: lightningAura.pet) its ring in purityLight_Base's
   // 0.065 / 0.439 / 1 and, instead of sparks, bolts along it (beamHit_Tendrils) 79 a second for the first 0.125 s of
   // each second, for 0.3-0.7 s. note: the bolts' colour is their texture's (the scene's lightning), their size the scene's
-  const AURA_LOOK = { Discipline: { base: 0x2696ff, spark: 0x081fff }, Fulmination: { base: 0x1170ff, bolt: 0x404eff } }, AURA_R = 1;
+  // Impurity's (aura_purity_chaos: aura_zone_chaos.pet) only its ring, no sparks: a band (puritychaos_base: rising to its
+  // peak at 35 % of its width, its outer quarter) through noise_crater_01's craters, in its 0.575 / 0.15 / 1
+  const AURA_LOOK = { Discipline: { base: 0x2696ff, spark: 0x081fff }, Fulmination: { base: 0x1170ff, bolt: 0x404eff }, Impurity: { base: 0x9326ff, tex: craterRing } }, AURA_R = 1;
+  function craterRing() {
+    if (fx.T.crater_ring) return 'crater_ring';
+    const N = 256, cv = Object.assign(document.createElement('canvas'), { width: N, height: N }), img = new Image();
+    fx.T.crater_ring = new THREE.CanvasTexture(cv);
+    img.onload = () => {
+      const g = cv.getContext('2d'); g.drawImage(img, 0, 0, N, N); const d = g.getImageData(0, 0, N, N), D = d.data;
+      for (let i = 0; i < N * N; i++) {
+        const u = (Math.hypot((i % N) / N * 2 - 1, (i / N | 0) / N * 2 - 1) - .75) / .25, m = u < 0 || u > 1 ? 0 : u < .35 ? u / .35 : (1 - u) / .65;
+        D[i * 4] = D[i * 4 + 2] = D[i * 4 + 3] = D[i * 4 + 1] = D[i * 4 + 1] * m;   // its craters (green) through the band
+      }
+      g.putImageData(d, 0, 0); fx.T.crater_ring.needsUpdate = true;
+    };
+    img.src = 'poe2_data/available/img/art/particles/fxlib/tileables/noise_crater_01_bc7.webp';
+    return 'crater_ring';
+  }
   const auraD = {};
   // Elemental Conflux: while on, one element at random, again every its duration. Its look (reservation_elementalconflux,
   // its element's .ao, 1.3 m up on you): on changing a flash for 0.45-0.65 s (lightning's 0.12-0.25
@@ -2300,12 +2317,12 @@ export function initScene(el, api) {
   function auraLook(dt) {
     for (const k in AURA_LOOK) {
       const L = AURA_LOOK[k], on = !!tog[k];
-      if (on && !auraD[k]) auraD[k] = fx.decal(pp, AURA_R, artTex('aura_ring', 'particles/fxlib/tileables/aura_ring_006'), L.base, { a: .9, k: 2.4, spin: .4 });
+      if (on && !auraD[k]) auraD[k] = fx.decal(pp, AURA_R, L.tex ? L.tex() : artTex('aura_ring', 'particles/fxlib/tileables/aura_ring_006'), L.base, { a: .9, k: 2.4, spin: .4 });
       const D = auraD[k]; if (!D) continue;
       if (!on) { D.remove(); delete auraD[k]; continue; }
       D.move(pp);
       if (L.bolt) { if (time % 1 < .125 && Math.random() < dt * 79) { const on = a => V(pp.x + Math.cos(a) * AURA_R, rnd(.05, .4), pp.z + Math.sin(a) * AURA_R), a = rnd(TAU); fx.bolt(on(a), on(a + rnd(.4, .9)), L.bolt, rnd(.3, .7), .015, .25); } continue; }
-      if (Math.random() < dt * 32) { const a = rnd(TAU), p = V(pp.x + Math.cos(a) * AURA_R * .88, .05, pp.z + Math.sin(a) * AURA_R * .88); fx.streak(p, V(p.x, .6, p.z), L.spark, rnd(.35, 1.5), .012, .15); }
+      if (L.spark && Math.random() < dt * 32) { const a = rnd(TAU), p = V(pp.x + Math.cos(a) * AURA_R * .88, .05, pp.z + Math.sin(a) * AURA_R * .88); fx.streak(p, V(p.x, .6, p.z), L.spark, rnd(.35, 1.5), .012, .15); }
     }
   }
   // Fulmination's hit shared to another shocked enemy (WrathAuraLightningBeam, lightningHit_Beam_01.ao): a beam of
