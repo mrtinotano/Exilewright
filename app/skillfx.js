@@ -69,7 +69,8 @@ const NAMED = {
   'His Foul Emergence': { kind: 'meteor', ground: 'withering' },
   'Staggering Palm': { kind: 'strike' },   // its projectiles are its buff's, not the skill
   'Spark': { count: 4, wander: true },
-  'Ice Nova': { from: 'Frostbolt' },
+  'Ball Lightning': { ground: false },   // its ground is its Fire Infusion's Ignited Ground only (its own part, in the scene)
+  'Ice Nova': { from: 'Frostbolt', ground: false },   // its ground is its Cold Infusion's Chilled Ground only (its own part, in the scene)
   'Contagion': { spread: true },
   'Living Bomb': { kind: 'mark', bomb: true }, Untether: { kind: 'mark', bomb: true },
   'Flicker Strike': { dash: true },
@@ -136,9 +137,7 @@ export function profile(gem, d = {}) {
     : !radius && (tag('buff') || has('EmpowersOtherSkill', 'ModifiesNextSkill', 'Instant', 'Guard', 'CommandsMinions', 'Offering')) ? 'buff'
     : 'area');
 
-  // Ball Lightning's ground is its Fire Infusion's Ignited Ground only, Ice Nova's its Cold Infusion's Chilled Ground
-  // (their own parts, in the scene)
-  const ground = N.ground ?? (!['Ball Lightning', 'Ice Nova'].includes(name) && has('CreatesGroundEffect', 'CausesBurning')
+  const ground = N.ground ?? (has('CreatesGroundEffect', 'CausesBurning')
     ? (/Oil/.test(name) ? 'oil' : G.has('chaos') && G.has('fire') ? 'gas' : G.has('fire') ? 'burning' : G.has('cold') ? 'chilled'
       : G.has('lightning') ? 'shocked' : G.has('chaos') ? 'caustic' : attack || G.has('physical') ? 'jagged' : 'consecrated')
     : null);
