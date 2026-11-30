@@ -86,7 +86,7 @@ const NAMED = {
   'Volcano': { kind: 'volcano', stages: true, ownStages: true },
   'Gathering Storm': { kind: 'travel', ownStages: true },   // its Perfect Timing is its own part (scene.js gStorm)
   'Snap': { kind: 'snap', consumes: ['freeze', 'shock', 'ignite'] },
-  'Ember Fusillade': { kind: 'ember' },
+  'Ember Fusillade': { kind: 'ember' }, 'His Scattering Calamity': { kind: 'ember' },
   'Skyfall': { kind: 'meteor' },
   'Spear of Solaris': { kind: 'solaris' },
   'Walking Calamity': { kind: 'calamity' },

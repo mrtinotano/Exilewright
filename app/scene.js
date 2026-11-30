@@ -3505,6 +3505,36 @@ export function initScene(el, api) {
     later(.05, () => { fx.emit(32, { p: q, r: .15, v: R * 3, up: 2, life: rnd(.35, 1.25), size: .04, c: EMB.string, c2: 'white', k: 2.6, g: 5, drag: 1.5 }); fx.emit(8, { p: q, r: .1, v: R * 2.5, up: 1, life: rnd(.35, .9), size: .06, c: EMB.string, k: 2.4, drag: 2.5 }); });
     fx.ball(q, R * .4, EMB.burst, .35, 2.2); later(.05, () => fx.ring(p, R * .3, R, EMB.burst, .28, { a: .7 }));
   }
+  // His Scattering Calamity's look (misc/uniques/kulemaksbirth, the staff's; no tutorial video): Ember Fusillade's
+  // Embers (its rig, fire_blazingcluster) as Wellsprites of blue lightning with the Abyss's green. Casting
+  // (scattering_calamity.atl), lightning flows in both hands for 0.51 s (L/R_Flow_LightningAbyss) round a core of blue and
+  // green forks for 0.1-0.2 s each (chargingCore_LightningAbyss_02: 0.016 / 0.02 / 0.077, abyss 0.054 / 0.074 / 0.031);
+  // at 0.51 s a muzzle flash for 0.25 s (0.64 / 0.785 / 2) with blue and green bolts for 0.19-0.37 s (0.009 / 0.012 /
+  // 0.186, abyss 0.074 / 0.13 / 0.017; abyss_muzzleFlash). Each Wellsprite is summoned in strings for 0.15-0.45 s, then
+  // crackles over you (lightning_proj_line: sparks for 0.5-1.3 s, blue and green bolts for 0.25-0.45 s) and flies trailing
+  // its lightning (lightning_proj, lightning_abyss_proj, lightning_proj_main); leaving, a flash and bolts
+  // (projectile_end). Its impact (projectile_impact, projetile_explosion_AoE): a flash for 0.175 s, a cone flash for 0.5 s
+  // (0.115 / 0.152 / 0.512), a ring for 0.2-0.3 s (0.275 / 0.296 / 0.5), blue and green forks for 0.125-0.35 s, a sphere
+  // for 0.5 s, its green burst (impact_stunOomph 29.5 / 42 / 6.3), sparks for 0.35-1.85 s, motes of light for 0.5-1.7 s
+  // and steam for 1.5-2 s (0.3 / 0.288 / 0.272). note: counts, sizes and speeds the scene's; sparks white where their
+  // colour is their texture's
+  const HSC = { bolt: 0x0c10ff, abyss: 0x91ff21, fork: 0xbaff6b, flash: 0x5164ff, cone: 0x394bff, ring: 0x8c97ff, oomph: 0xb3ff26, steam: 0x4d4a45, spark: 0xdfe6ff };
+  const hscBolts = (p, r, n, a, b) => { for (let k = 0; k < n; k++) fx.bolt(p, V(p.x + rnd(-r, r), p.y + rnd(-r, r), p.z + rnd(-r, r)), k % 2 ? HSC.abyss : HSC.bolt, rnd(a, b), .02, .3); };
+  function hscHit(p, R) {
+    const q = { x: p.x, y: .4, z: p.z }, v = V(q.x, q.y, q.z);
+    fx.flash(q, HSC.flash, 14, .175, 6); fx.glow(q, R * .7, HSC.cone, .5, 2.2); fx.ball(q, R * .4, HSC.oomph, .5, 2.2);
+    fx.ring(p, R * .2, R, HSC.ring, rnd(.2, .3), { a: .8 }); hscBolts(v, R * .6, 6, .125, .35);
+    fx.emit(24, { p: q, r: .15, v: R * 3, up: 2, life: rnd(.35, 1.85), size: .04, c: HSC.spark, c2: 'white', k: 2.6, g: 5, drag: 1.5 });
+    fx.emit(10, { p: q, r: R * .4, v: .6, up: .8, life: rnd(.5, 1.7), size: .05, c: HSC.fork, c2: 'white', k: 2.4, drag: 1 });
+    fx.emit(5, { p: { x: p.x, y: .2, z: p.z }, r: R * .4, v: .3, up: .5, life: rnd(1.5, 2), size: .5, grow: 1.8, c: HSC.steam, smoke: true, a: .3, drag: 1 });
+  }
+  // a Wellsprite Chains (its number_of_chains): it flies on to the nearest enemy it has not hit and explodes there again
+  function hscChain(p, S, n, seen) {
+    const e = n > 0 && near(p, sh(S).chainRange || SIM.chainRange, x => !seen.has(x)); if (!e) return; seen.add(e);
+    const to = { x: e.pos.x, z: e.pos.z }, m = fx.orb(HSC.flash, .16);
+    lob(m, V(p.x, .6, p.z), V(to.x, .2, to.z), Math.max(.1, dist(p, to) / ((S.G?.speed || SIM.projSpeed) * (S.dmg?.projSpeed || 1))), .3, () => { hscHit(to, S.A); area(to, S.A, S); hscChain(to, S, n - 1, seen); },
+      { trail: HSC.bolt, each() { if (Math.random() < .3) hscBolts(m.position.clone(), .3, 1, .25, .45); } });
+  }
   // Elemental Expression's look (its elemental_strike effects, with the Invoker's materials; no tutorial video). Fiery
   // Explosion (fire_explode.ao, midline.pet): a flash for 0.12 s, a column of flame for 0.6 s (1 / 0.58 / 0.16), tufts of
   // flame for 0.4-0.8 s, a ring of dark smoke for 1.25-1.75 s, 128 sparks for 0.15-0.55 s and more for 1.5-2.5 s (1 / 0.28 /
@@ -6444,34 +6474,37 @@ export function initScene(el, api) {
     // next at different ones within its targeting radius, each exploding in its area with its more damage per Ember fired
     // before it. A Lightning Infusion consumed makes the Fusillade's impacts send beams that Chain (its beam part)
     ember(S) {
-      const st = S.dmg?.stats || {}; let F = fus[S.name];
+      const st = S.dmg?.stats || {}, HS = S.name === 'His Scattering Calamity'; let F = fus[S.name];   // His Scattering Calamity: the same, its Wellsprites (hscHit)
       if (!F || !objs.includes(F.e)) {
         const g = new THREE.Group();
         F = fus[S.name] = { g, n: 0, beam: false, e: thing(g, Infinity, { name: S.name, tick(dt, e) {
           g.position.set(pp.x, 0, pp.z); g.rotation.y += dt * 1.5;
-          for (let i = 0; i < F.n; i++) if (Math.random() < dt * 6) { const q = emberAt(F, i); fx.emit(1, { p: q, r: .06, v: .2, up: .6, life: rnd(.5, .8), size: .16, c: EMB.flame, c2: EMB.string, k: 2.2, drag: 1 }); if (Math.random() < .5) fx.emit(1, { p: q, r: .05, v: .5, up: .4, life: rnd(.5, 1.25), size: .03, c: EMB.string, c2: 'white', k: 2.4, drag: 1 }); }   // its idle flames and sparks
+          for (let i = 0; i < F.n; i++) if (Math.random() < dt * 6) { const q = emberAt(F, i); if (HS) { fx.emit(1, { p: q, r: .08, v: .4, up: .3, life: rnd(.5, 1.3), size: .03, c: HSC.spark, c2: 'white', k: 2.4, drag: 1 }); if (Math.random() < .4) hscBolts(q, .25, 1, .25, .45); continue; } fx.emit(1, { p: q, r: .06, v: .2, up: .6, life: rnd(.5, .8), size: .16, c: EMB.flame, c2: EMB.string, k: 2.2, drag: 1 }); if (Math.random() < .5) fx.emit(1, { p: q, r: .05, v: .5, up: .4, life: rnd(.5, 1.25), size: .03, c: EMB.string, c2: 'white', k: 2.4, drag: 1 }); }   // its idle flames and sparks
           if (time < F.at) return; e.dead = true;
-          const first = near(F.at0, SIM.snap) || near(pp, SIM.castRange), seen = new Set(), every = (st.blazing_cluster_delay_between_projectiles_ms || 100) / 1000, R2 = (st.blazing_cluster_subsequent_targeting_radius || 0) / 10;
+          const first = near(F.at0, SIM.snap) || near(pp, SIM.castRange), seen = new Set(), every = (st.blazing_cluster_delay_between_projectiles_ms || st.base_secondary_skill_effect_duration || 100) / 1000, R2 = (st.blazing_cluster_subsequent_targeting_radius || 0) / 10;
           const X = F.beam && partOf(F.S, 'EmberFusilladeBeamPlayer'), at = Array.from({ length: F.n }, (_, i) => emberAt(F, i));
           for (let k = 0; k < F.n; k++) later(k * every, () => {
-            const d = k && first ? dummies.find(e => !e.dead && !seen.has(e) && dist(e.pos, first.pos) <= R2) || first : first; if (d) { seen.add(d); emberMark(d); }
+            const d = k && first ? dummies.find(e => !e.dead && !seen.has(e) && dist(e.pos, first.pos) <= R2) || first : first; if (d) { seen.add(d); if (!HS) emberMark(d); }
             const to = d ? { x: d.pos.x, z: d.pos.z } : around(pp, 4), Y = { ...F.S, mult: F.S.mult * (1 + (st['ember_fusillade_damage_+%_final_per_ember_fired'] || 0) * k / 100) }, from = at[k];
-            fx.emit(6, { p: from, r: .1, v: .6, up: .5, life: rnd(.25, .75), size: .2, c: EMB.flame, c2: EMB.string, k: 2.2, drag: 1 }); fx.emit(10, { p: from, r: .05, v: 1.2, up: .5, life: rnd(.25, 1.25), size: .03, c: EMB.string, c2: 'white', k: 2.4, drag: 1.5 });   // as it leaves
-            const m = fx.orb(F.beam ? EMB.glow : EMB.core, .16);
+            if (HS) { fx.glow(from, .5, HSC.flash, .25, 2.4); hscBolts(from, .4, 3, .19, .37); }
+            else { fx.emit(6, { p: from, r: .1, v: .6, up: .5, life: rnd(.25, .75), size: .2, c: EMB.flame, c2: EMB.string, k: 2.2, drag: 1 }); fx.emit(10, { p: from, r: .05, v: 1.2, up: .5, life: rnd(.25, 1.25), size: .03, c: EMB.string, c2: 'white', k: 2.4, drag: 1.5 }); }   // as it leaves
+            const m = fx.orb(HS ? HSC.flash : F.beam ? EMB.glow : EMB.core, .16);
             lob(m, from, V(to.x, .2, to.z), .35, 1.2, () => {
+              if (HS) { hscHit(to, S.A); area(to, S.A, Y); hscChain(to, Y, chainsOf(Y), new Set(d ? [d] : [])); return; }
               emberHit(to, S.A); area(to, S.A, Y);
               const e2 = X && near(to, 6); if (e2) chain(V(to.x, 1, to.z), e2, X, sh(X).chains || 0);
-            }, { trail: EMB.ribbon, each() { if (Math.random() < .5) fx.emit(1, { p: m.position, r: .05, v: .4, life: rnd(.5, 1.25), size: .03, c: EMB.string, c2: 'white', k: 2.4, drag: 1 });
+            }, { trail: HS ? HSC.bolt : EMB.ribbon, each() { if (HS) { if (Math.random() < .3) hscBolts(m.position.clone(), .3, 1, .25, .45); return; } if (Math.random() < .5) fx.emit(1, { p: m.position, r: .05, v: .4, life: rnd(.5, 1.25), size: .03, c: EMB.string, c2: 'white', k: 2.4, drag: 1 });
               if (F.beam && Math.random() < .3) fx.bolt(m.position.clone(), m.position.clone().add(V(rnd(-.4, .4), rnd(-.4, .4), rnd(-.4, .4))), EMB.bolt, rnd(.15, .5), .02, .15); } });
           });
         } }) };
       }
       if (F.n < (st.blazing_cluster_maximum_number_of_projectiles_allowed || 1)) {
-        const m = fx.orb(EMB.core, .16), a = F.n * 1.3; m.position.set(Math.sin(a) * .8, 2.4 + (F.n % 3) * .15, Math.cos(a) * .8); m.visible = false; F.g.add(m);
-        const H = hand(), q = emberAt(F, F.n); fx.streak(H, q, EMB.string, rnd(.15, .45), .02, .6); later(.125, () => { m.visible = true; fx.emit(6, { p: q, r: .2, v: -.8, life: rnd(.3, .6), size: .2, c: EMB.flame, c2: EMB.string, k: 2.2, drag: 1 }); });   // summoned in its strings
+        const m = fx.orb(HS ? HSC.flash : EMB.core, .16), a = F.n * 1.3; m.position.set(Math.sin(a) * .8, 2.4 + (F.n % 3) * .15, Math.cos(a) * .8); m.visible = false; F.g.add(m);
+        const H = hand(), q = emberAt(F, F.n); fx.streak(H, q, HS ? HSC.spark : EMB.string, rnd(.15, .45), .02, .6); later(.125, () => { m.visible = true; if (HS) hscBolts(q, .3, 2, .25, .45); else fx.emit(6, { p: q, r: .2, v: -.8, life: rnd(.3, .6), size: .2, c: EMB.flame, c2: EMB.string, k: 2.2, drag: 1 }); });   // summoned in its strings
         F.n++;
       }
-      fx.glow(hand(), .5, EMB.flame, .51, 2.2);   // fire flowing in your hand
+      fx.glow(hand(), .5, HS ? HSC.flash : EMB.flame, .51, 2.2);   // fire flowing in your hand
+      if (HS) { for (let k = 0; k < 5; k++) later(k * .1, () => hscBolts(hand(), .25, 2, .1, .2)); later(.51, () => { const h = hand(); fx.glow(h, .6, HSC.flash, .25, 2.6); hscBolts(h, .5, 4, .19, .37); }); }   // its lightning flowing round its core, its flash
       F.at = time + (sh(S).duration || 1.3); F.at0 = { x: S.at.x, z: S.at.z }; F.S = S; if (S.infs?.includes('lightning')) F.beam = true;
     },
     // Snap: consumes the freeze, shock or ignite of the enemy at the cursor for a blast of that element (its cold hit, or

@@ -1,6 +1,7 @@
 {
  "quality_generic": [
   "active_skill_attack_speed_+%_final",
+  "active_skill_base_area_of_effect_radius",
   "active_skill_base_physical_damage_%_to_convert_to_cold",
   "active_skill_base_physical_damage_%_to_convert_to_fire",
   "active_skill_bleeding_effect_+%_final",
@@ -10163,7 +10164,8 @@
     "movement_speed_while_performing_action_locked_duration_%": 50,
     "projectile_maximum_range_override": 100,
     "projectile_maximum_downwards_angle_degrees": 25,
-    "_spell_crit": 800
+    "_spell_crit": 800,
+    "active_skill_base_area_of_effect_radius": 7
    },
    "levels": {
     "1": {
@@ -10327,7 +10329,48 @@
      "spell_maximum_base_fire_damage": 5827
     }
    },
-   "radius": null,
+   "radius": {
+    "1": 7,
+    "2": 7,
+    "3": 7,
+    "4": 7,
+    "5": 7,
+    "6": 7,
+    "7": 7,
+    "8": 7,
+    "9": 7,
+    "10": 7,
+    "11": 7,
+    "12": 7,
+    "13": 7,
+    "14": 7,
+    "15": 7,
+    "16": 7,
+    "17": 7,
+    "18": 7,
+    "19": 7,
+    "20": 7,
+    "21": 7,
+    "22": 7,
+    "23": 7,
+    "24": 7,
+    "25": 7,
+    "26": 7,
+    "27": 7,
+    "28": 7,
+    "29": 7,
+    "30": 7,
+    "31": 7,
+    "32": 7,
+    "33": 7,
+    "34": 7,
+    "35": 7,
+    "36": 7,
+    "37": 7,
+    "38": 7,
+    "39": 7,
+    "40": 7
+   },
    "projectile": true,
    "projectile_speed": 104.0,
    "projectile_range": 100,
@@ -13357,7 +13400,8 @@
     "movement_speed_while_performing_action_locked_duration_%": 50,
     "blazing_cluster_subsequent_targeting_radius": 90,
     "ember_fusillade_damage_+%_final_per_ember_fired": 10,
-    "_spell_crit": 1100
+    "_spell_crit": 1100,
+    "active_skill_base_area_of_effect_radius": 14
    },
    "levels": {
     "1": {
@@ -13601,7 +13645,48 @@
      "spell_maximum_base_lightning_damage": 6537
     }
    },
-   "radius": null,
+   "radius": {
+    "1": 14,
+    "2": 14,
+    "3": 14,
+    "4": 14,
+    "5": 14,
+    "6": 14,
+    "7": 14,
+    "8": 14,
+    "9": 14,
+    "10": 14,
+    "11": 14,
+    "12": 14,
+    "13": 14,
+    "14": 14,
+    "15": 14,
+    "16": 14,
+    "17": 14,
+    "18": 14,
+    "19": 14,
+    "20": 14,
+    "21": 14,
+    "22": 14,
+    "23": 14,
+    "24": 14,
+    "25": 14,
+    "26": 14,
+    "27": 14,
+    "28": 14,
+    "29": 14,
+    "30": 14,
+    "31": 14,
+    "32": 14,
+    "33": 14,
+    "34": 14,
+    "35": 14,
+    "36": 14,
+    "37": 14,
+    "38": 14,
+    "39": 14,
+    "40": 14
+   },
    "projectile": true,
    "projectile_speed": 300.0,
    "projectile_range": null,
@@ -27333,7 +27418,8 @@
     "movement_speed_while_performing_action_locked_duration_%": 50,
     "blazing_cluster_subsequent_targeting_radius": 30,
     "ember_fusillade_damage_+%_final_per_ember_fired": 5,
-    "_spell_crit": 700
+    "_spell_crit": 700,
+    "active_skill_base_area_of_effect_radius": 9
    },
    "levels": {
     "1": {
@@ -27657,7 +27743,48 @@
      }
     }
    },
-   "radius": null,
+   "radius": {
+    "1": 9,
+    "2": 9,
+    "3": 9,
+    "4": 9,
+    "5": 9,
+    "6": 9,
+    "7": 9,
+    "8": 9,
+    "9": 9,
+    "10": 9,
+    "11": 9,
+    "12": 9,
+    "13": 9,
+    "14": 9,
+    "15": 9,
+    "16": 9,
+    "17": 9,
+    "18": 9,
+    "19": 9,
+    "20": 9,
+    "21": 9,
+    "22": 9,
+    "23": 9,
+    "24": 9,
+    "25": 9,
+    "26": 9,
+    "27": 9,
+    "28": 9,
+    "29": 9,
+    "30": 9,
+    "31": 9,
+    "32": 9,
+    "33": 9,
+    "34": 9,
+    "35": 9,
+    "36": 9,
+    "37": 9,
+    "38": 9,
+    "39": 9,
+    "40": 9
+   },
    "projectile": true,
    "projectile_speed": 300.0,
    "projectile_range": null,
@@ -39572,7 +39699,8 @@
     "skill_desired_amount_override": 1,
     "unique_nattblom_crystals_per_trigger": 5,
     "unique_nattblom_crystal_radius": 8,
-    "midnight_star_attempt_to_consume_x_ice_seeds_to_create_an_ice_crystal_each_time_you_gain_ice_seeds": 10
+    "midnight_star_attempt_to_consume_x_ice_seeds_to_create_an_ice_crystal_each_time_you_gain_ice_seeds": 10,
+    "active_skill_base_area_of_effect_radius": 22
    },
    "levels": {
     "1": {
@@ -39696,7 +39824,48 @@
      "midnight_star_gain_x_ice_seeds_when_you_critically_hit_a_rare_or_unique_enemy": 7
     }
    },
-   "radius": null,
+   "radius": {
+    "1": 22,
+    "2": 22,
+    "3": 22,
+    "4": 22,
+    "5": 22,
+    "6": 22,
+    "7": 22,
+    "8": 22,
+    "9": 22,
+    "10": 22,
+    "11": 22,
+    "12": 22,
+    "13": 22,
+    "14": 22,
+    "15": 22,
+    "16": 22,
+    "17": 22,
+    "18": 22,
+    "19": 22,
+    "20": 22,
+    "21": 22,
+    "22": 22,
+    "23": 22,
+    "24": 22,
+    "25": 22,
+    "26": 22,
+    "27": 22,
+    "28": 22,
+    "29": 22,
+    "30": 22,
+    "31": 22,
+    "32": 22,
+    "33": 22,
+    "34": 22,
+    "35": 22,
+    "36": 22,
+    "37": 22,
+    "38": 22,
+    "39": 22,
+    "40": 22
+   },
    "projectile": false,
    "projectile_speed": null,
    "projectile_range": null,
@@ -99811,7 +99980,8 @@
     "movement_speed_acceleration_+%_per_second_while_performing_action": 160,
     "movement_speed_while_performing_action_locked_duration_%": 50,
     "projectile_maximum_range_override": 120,
-    "_spell_crit": 700
+    "_spell_crit": 700,
+    "active_skill_base_area_of_effect_radius": 17
    },
    "levels": {
     "1": {
@@ -100095,7 +100265,48 @@
      }
     }
    },
-   "radius": null,
+   "radius": {
+    "1": 17,
+    "2": 17,
+    "3": 17,
+    "4": 17,
+    "5": 17,
+    "6": 17,
+    "7": 17,
+    "8": 17,
+    "9": 17,
+    "10": 17,
+    "11": 17,
+    "12": 17,
+    "13": 17,
+    "14": 17,
+    "15": 17,
+    "16": 17,
+    "17": 17,
+    "18": 17,
+    "19": 17,
+    "20": 17,
+    "21": 17,
+    "22": 17,
+    "23": 17,
+    "24": 17,
+    "25": 17,
+    "26": 17,
+    "27": 17,
+    "28": 17,
+    "29": 17,
+    "30": 17,
+    "31": 17,
+    "32": 17,
+    "33": 17,
+    "34": 17,
+    "35": 17,
+    "36": 17,
+    "37": 17,
+    "38": 17,
+    "39": 17,
+    "40": 17
+   },
    "projectile": true,
    "projectile_speed": 104.0,
    "projectile_range": 120,
@@ -103349,12 +103560,15 @@
    "constant": {
     "support_bursting_plague_store_%_poison_applied_magnitude_towards_burst": 100,
     "support_bursting_plague_max_value_%_of_max_life": 20,
-    "_cost_multiplier": 120
+    "_cost_multiplier": 120,
+    "active_skill_base_area_of_effect_radius": 18
    },
    "levels": {
     "1": {}
    },
-   "radius": null,
+   "radius": {
+    "1": 18
+   },
    "projectile": false,
    "projectile_speed": null,
    "projectile_range": null,
@@ -117501,11 +117715,15 @@
   },
   "Armour Explosion": {
    "cast_time_ms": 0,
-   "constant": {},
+   "constant": {
+    "active_skill_base_area_of_effect_radius": 14
+   },
    "levels": {
     "1": {}
    },
-   "radius": null,
+   "radius": {
+    "1": 14
+   },
    "projectile": false,
    "projectile_speed": null,
    "projectile_range": null,
@@ -117522,11 +117740,15 @@
   },
   "Stomping Ground": {
    "cast_time_ms": 0,
-   "constant": {},
+   "constant": {
+    "active_skill_base_area_of_effect_radius": 20
+   },
    "levels": {
     "1": {}
    },
-   "radius": null,
+   "radius": {
+    "1": 20
+   },
    "projectile": false,
    "projectile_speed": null,
    "projectile_range": null,

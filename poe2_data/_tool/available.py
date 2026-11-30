@@ -526,6 +526,11 @@ for g in sorted(gems, key=lambda g: g['source'] == 'gem_cutting'):   # skills go
     for i in more_sets:
         r = ss_tab[i]['Id'] not in parts and dict(zip(map(sid, ss_tab[i]['ConstantStats']), ss_tab[i]['ConstantStatsValues'])).get(R2)
         if r: const.setdefault(R2, r)
+    # ...and the radius of an area part without damage of its own when the skill has none (Ember Fusillade's and His
+    # Scattering Calamity's explosions: their projectiles' damage)
+    for i in more_sets:
+        r = not radius and ss_tab[i]['Id'] not in parts and 'is_area_damage' in {sid(a) for a in ss_tab[i]['ImplicitStats']} and dict(zip(map(sid, ss_tab[i]['ConstantStats']), ss_tab[i]['ConstantStatsValues'])).get('active_skill_base_area_of_effect_radius')
+        if r: const['active_skill_base_area_of_effect_radius'] = r; radius = rad('active_skill_base_area_of_effect_radius')
     if part_levels:
         one = next(iter(part_levels.values()))
         for k in set.intersection(*map(set, part_levels.values())):
