@@ -4888,12 +4888,12 @@ export function initScene(el, api) {
   // screen shaking. Its Withering Ground (grd_withering01): dark streaks for 1.5-4 s (0.004 / 0.004 / 0.008) and embers for
   // 0.65-0.75 s. note: the skull's shape, the counts, sizes and the ground's colours the scene's. Its jump back when
   // targeting within its range_backflip_conditional_distance is not simulated (Comet's)
-  const HFE = { flame: 0x00a801, chaos: 0x2d04ff, blast: 0x3dff00, shock: 0x5718ff, ring: 0x61ff1e, bone: 0x9c8f74, skin: 0x5a3ed4, smoke: 0x1e2638, crack: 0x0a0d08, wither: 0x150a22, mote: 0x7a4cff };
+  const HFE = { flame: 0x00a801, chaos: 0x2d04ff, blast: 0x3dff00, shock: 0x5718ff, ring: 0x61ff1e, bone: BONE.bone, skin: 0x5a3ed4, smoke: 0x1e2638, crack: 0x0a0d08, wither: 0x150a22, mote: 0x7a4cff };
   const SKULL = new THREE.SphereGeometry(1, 14, 10), SOCKET = new THREE.SphereGeometry(.22, 8, 6), TOOTH = new THREE.BoxGeometry(.08, .2, .08);
   function hfe(c, R, S) {
     const p = { x: c.x, y: .2, z: c.z };
     fx.disc(c, R * .8, HFE.crack, 1.2, { dark: true, a: .8, tex: 'cracks', hold: .5 });
-    fx.emit(24, { p, r: R * .6, v: .3, up: 3, life: rnd(.2, .3), size: .4, c: HFE.flame, k: 2.2, drag: 1 }); fx.emit(16, { p, r: R * .6, v: .3, up: 3, life: rnd(.2, .3), size: .4, c: HFE.chaos, k: 2.2, drag: 1 });
+    for (const [n, col] of [[24, HFE.flame], [16, HFE.chaos]]) fx.emit(n, { p, r: R * .6, v: .3, up: 3, life: rnd(.2, .3), size: .4, c: col, k: 2.2, drag: 1 });   // its green and violet flames
     fx.emit(20, { p, r: R * .7, v: .5, up: 1.5, life: rnd(1, 2), size: .05, c: HFE.ring, k: 2.4, drag: 1 });
     for (let k = 0; k < 6; k++) { const a = rnd(TAU); fx.streak(V(c.x + Math.cos(a) * R, .1, c.z + Math.sin(a) * R), V(c.x, 1, c.z), HFE.shock, rnd(.8, 1.2) * .5, .05, 1); }   // its ribbons drawn in
     later(.47, () => {
@@ -4920,7 +4920,7 @@ export function initScene(el, api) {
       for (let k = 0; k < 6; k++) { const a = rnd(TAU); fx.streak(V(c.x, .3, c.z), V(c.x + Math.cos(a) * R * .5, R * 1.4, c.z + Math.sin(a) * R * .5), HFE.chaos, rnd(.6, 1), .07, 1); }   // its fire ribbons
       fx.disc(c, R * .9, HFE.crack, 4, { dark: true, a: .7, tex: 'patch', hold: .6, y: .032 });
       area(c, R, S); shake = Math.max(shake, .5);
-      ground('withering', c, R, durOf(S), S);
+      ground(S.P.ground, c, R, durOf(S), S);
     });
   }
   // Consecrate's look (consecrate_nova.ao: holyWave, lightBeams on its ring of 24 bones): a wave out to its area for 1 s
