@@ -3949,7 +3949,7 @@ export function initScene(el, api) {
   // 6 s (iceSpikes). Consuming a Cold Infusion (iceNova_02.pet): its spikes bluish ice crystals (iceSpikes_U), a burning ring
   // for 0.7 s (explode_flamecore) and a bright sphere for 0.8 s (impact_bluroomph). The spikes' size and lean (about a
   // metre, almost lying down; infused, thicker and bluer) from its video and the user's screenshots
-  function iceNova(c, R, inf, dur) {
+  function iceNova(c, R, inf) {
     const at = { x: c.x, y: .9, z: c.z };
     for (let i = 0; i < 10; i++) { const a = i * TAU / 10 + rnd(-.2, .2), l = rnd(.5, 1.1); fx.streak(V(c.x, at.y, c.z), V(c.x + Math.cos(a) * l, at.y + rnd(-.4, .4), c.z + Math.sin(a) * l), ESC.spikes, .325, .04, l); }
     fx.glow(at, 1.6, ESC.flash, .325, 3);
@@ -3959,7 +3959,7 @@ export function initScene(el, api) {
     fx.emit(75, { p: at, r: R * .3, v: R * 1.6, up: 1, life: rnd(3.75, 6.25), size: .06, c: ESC.snow, c2: ESC.snow2, k: 2.2, drag: 2.2 });
     fx.emit(25, { p: { x: c.x, y: .2, z: c.z }, r: R * .5, v: R, up: .3, life: 4, size: .9, grow: 2.2, c: ESC.smoke, smoke: true, a: .35, drag: 1.5 });
     const D = fx.decal(c, R, 'patch', ESC.patch, { a: .8, k: 1.2 }); later(3, () => D.remove());
-    if (inf) later(dur, () => { fx.ring(c, .2, inf, ESC.ring, .7, { k: 2.4 }); fx.ball({ x: c.x, y: .5, z: c.z }, inf * .6, ESC.core, .8, 2.2); });   // inf: its explosion's radius
+    if (inf) { fx.ring(c, .2, R, ESC.ring, .7, { k: 2.4 }); fx.ball({ x: c.x, y: .5, z: c.z }, R * .3, ESC.core, .8, 2.2); }
     for (let k = 0; k < 4; k++) later(k * .1, () => fx.spikes(c, R * (k + 1) / 4, { n: 8 * (2 * k + 1), h: inf ? 1.3 : 1, w: inf ? .13 : .08, lean: 2.2, c: inf ? 0x9fd8ff : ESC.ice, dark: true, glow: ESC.wave, dur: 6 - k * .1, inner: (k / (k + 1)) ** 2 }));   // band by band, with the wave
   }
   function iceFrags(X, p, a0) {
@@ -6033,9 +6033,13 @@ export function initScene(el, api) {
     nova(S) {
       const P = S.P; let c = S.src && !S.here ? S.at : S.from;   // here: cast as by hand where it stands (an Abyssal Apparition)
       if (P.from) { const q = objs.find(o => o.proj && o.name === P.from && !o.dead); if (q) { c = { x: q.pos.x, z: q.pos.z }; say(t('{0} erupts from {1}', S.label, labelOf(P.from)), S.el); } }
-      // Ice Nova consuming a Cold Infusion: its nova, then its Cold-Infused part (448-672 at 20) as an explosion and Chilled
-      // Ground for its duration (its text: "Explosion and Chilled Ground radius are 1.6 metres", 8 s; PoB2 the same)
+      // Ice Nova consuming a Cold Infusion: its Cold-Infused statset for the whole nova (its explosion): its damage its own
+      // (448-672 at 20; the nova's 0 in it), its radius the nova's plus its own (32 + 16: 4.8 m, grown as the nova's: the
+      // statset has both; the user's video of the game: the infused nova about 1.5 times the plain one. PoB2 keeps only
+      // the last, 1.6 m), leaving Chilled Ground over it for its duration (its text: "Explosion and Chilled Ground radius
+      // are {0} metres", 8 s)
       const ICE = S.name === 'Ice Nova' && S.infs?.includes('cold') && infPart(S, 'cold');
+      if (ICE) S = { ...ICE, A: S.A * (1 + ICE.dmg.stats.active_skill_base_area_of_effect_radius / S.dmg.stats.active_skill_base_area_of_effect_radius) };
       const R = stageR(S), dur = Math.min(.5, .12 + R * .045);
       if (S.name === 'Consecrate') { consecrate(c, R); ground('consecrated', c, R, durOf(S), S); return; }   // only its ground, for its duration
       // Elemental Sundering: its pulse deals nothing; it Consumes the Freeze, Shock and Ignite of the enemies in it, nearest
@@ -6093,7 +6097,7 @@ export function initScene(el, api) {
       if (EN != null) enervLook(c, R, r2, dur);
       else if (S.dmg?.stats?.flameblast_maximum_stages) fbBlast(c, R);
       else if (S.name === 'Frostflame Nova') { ffnCast(); ffnWave(c, R, dur); }
-      else if (S.name === 'Ice Nova') iceNova(c, R, ICE && ICE.A, dur);
+      else if (S.name === 'Ice Nova') iceNova(c, R, !!ICE);
       else {
         fx.ring(c, .2, R, S.el, dur + .15, { k: 2.8 }); fx.disc(c, R, S.el, dur + .25, { a: S.el === 'cold' || S.el === 'lightning' ? .15 : .35 }); fx.flash(c, S.el, 30 + R * 10, .35, 6 + R * 2);   // cold and lightning: the shards and forks below are their look
         if (S.el === 'cold') fx.shards(c, R, dur); else if (S.el === 'lightning') fx.forks(c, R);
@@ -6105,7 +6109,7 @@ export function initScene(el, api) {
       }
       later(dur * .5, () => touch(c, R, S));
       if (P.ground) later(dur, () => ground(P.ground, c, R, Math.min(P.dur || GROUND_TIME[P.ground] || SIM.groundTime, 8), S));
-      if (ICE) later(dur, () => { boom(c, ICE.A, ICE, { soft: true }); ground('chilled', c, ICE.A, durOf(ICE), ICE); });
+      if (ICE) later(dur, () => ground('chilled', c, R, durOf(S), S));
     },
     slam(S) {
       // Supercharged Slam: a stage per its share of the channel, each its more damage (its own area, not the scene's growth)
