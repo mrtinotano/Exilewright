@@ -6620,9 +6620,32 @@ export function initScene(el, api) {
   // explosions: each its hit in its secondary area around that enemy, the curse removed
   K.hexblast = S => {
     const st = S.dmg.stats, r = S.A * st.active_skill_base_secondary_area_of_effect_radius / st.active_skill_base_area_of_effect_radius;
-    fx.ring(S.at, .3, S.A, 'curse', .35);
-    for (const d of inside(S.at, S.A).filter(d => d.curse && d.curse.s <= d.curse.full / 2).slice(0, st.hexblast_maximum_number_of_explosions)) { const m = 1 + (st['hexblast_damage_+%_final_per_second_remaining_curse_duration'] || 0) * Math.floor(d.curse.s) / 100; d.curse = d.hexes?.pop() || null; boom({ x: d.pos.x, z: d.pos.z }, r, { ...S, mult: S.mult * m }); }   // its quality's more per second the curse had left
+    hxCast(S.at, S.A);
+    for (const d of inside(S.at, S.A).filter(hxReady).slice(0, st.hexblast_maximum_number_of_explosions)) { const m = 1 + (st['hexblast_damage_+%_final_per_second_remaining_curse_duration'] || 0) * Math.floor(d.curse.s) / 100; d.curse = d.hexes?.pop() || null; const c = { x: d.pos.x, z: d.pos.z }; hxBlast(c, r, d); area(c, r, { ...S, mult: S.mult * m }); }   // its quality's more per second the curse had left
   };
+  // Hexblast's look (chaos_hexblast; its tutorial video). Its cast (hexblast_cast.pet): a wave over its area and a blur
+  // for 0.6 s (0.762 / 0.65 / 1). An enemy whose curse it can detonate shows a dark orb over its head while you have
+  // Hexblast (curse_ready.pet, looping, 1 s each). Each explosion (hexblast_aoe.ao: fwdline.pet): a wave for 0.8 s, a
+  // sphere for 0.4 s (0.762 / 0.65 / 1), a shockwave for 0.115 s, a flash for 0.15 s (1.14 / 0.98 / 1.5), flares for
+  // 0.215-0.4 s, a ring for 0.275 s (its emissive 0.157 / 0.09 / 0.3), embers for 1.5-2.5 s, the ground scorched for 4-6 s
+  // and the enemy's skin lit (hit_Skin: 0.83 / 0.72 / 1). note: the counts, sizes, speeds, the sphere's dark core and the
+  // orb's colour the scene's, from the video
+  const HEX = { wave: 0xc2a6ff, flash: 0xc2a6ff, ring: 0x854cff, dark: 0x1c0838, skin: 0xd3b8ff, scorch: 0x0a0412, orb: 0x2a0d55 };
+  const hxReady = d => d.curse && d.curse.s <= d.curse.full / 2;   // at least half its duration run (its text)
+  function hxCast(c, R) {
+    fx.ring(c, .3, R, HEX.wave, .6, { a: .8 }); fx.disc(c, R, HEX.dark, .6, { dark: true, a: .35 });
+    fx.emit(40, { p: { x: c.x, y: .3, z: c.z }, r: R * .9, v: .5, up: .6, life: .6, size: .12, c: HEX.wave, k: 2, drag: 1 });
+  }
+  function hxBlast(c, R, d) {
+    const at = { x: c.x, y: 1, z: c.z };
+    fx.ring(c, .2, R, HEX.wave, .8, { a: .7 }); fx.ring(c, R * .3, R * 1.1, HEX.ring, .275, { a: .9 }); fx.ring(c, .1, R * .8, HEX.flash, .115, { a: 1 });
+    fx.emit(24, { p: at, r: R * .35, v: R * .4, up: .3, life: .4, size: R * .45, grow: 1.6, c: HEX.dark, smoke: true, a: .9, drag: 2 });   // its sphere, dark in the video
+    fx.ball(at, R * .8, HEX.wave, .4, 2); fx.flash(at, HEX.flash, 16 + R * 8, .15, 6); fx.glow(at, R * 1.4, HEX.flash, .3, 3);
+    for (let k = 0; k < 14; k++) { const a = rnd(TAU), e = rnd(-.2, .9), l = R * rnd(.7, 1.3); fx.bolt(V(c.x, 1, c.z), V(c.x + Math.cos(a) * l * Math.cos(e), 1 + Math.sin(e) * l, c.z + Math.sin(a) * l * Math.cos(e)), HEX.skin, rnd(.215, .4), .03, .05); }   // its flares
+    fx.emit(48, { p: at, r: R * .3, v: R * 1.2, up: 1, life: rnd(1.5, 2.5), size: .05, c: HEX.skin, c2: HEX.ring, k: 2.4, drag: 1.2 });
+    fx.disc(c, R * .9, HEX.scorch, rnd(4, 6), { dark: true, a: .7, tex: 'patch', hold: .6, y: .03 });
+    if (d?.fig) { fx.glow(chest(d), 1.2, HEX.skin, .4, 2.5); d.flash = Math.max(d.flash, .4); }
+  }
   // Volatile / Bitter Dead: consumes its corpses (up to its number) where you aim, each a core for its duration that seeks
   // the nearest enemy, its aura part chilling (Bitter) or igniting (Volatile) those around it - the aura deals no damage,
   // its hit only the size of that ailment - and explodes at its end (its explosion part). Bitter Dead's explosion leaves a
@@ -9201,6 +9224,7 @@ export function initScene(el, api) {
     if ((d.calm += dt) * 1000 > GAME.poise_decay_delay_ms) for (const k in d.bar) d.bar[k] = Math.max(0, d.bar[k] - GAME.poise_decay_per_second * dt);
     if (d.curse && (d.curse.s -= dt) <= 0) { const KC = d.curse.S?.dmg?.sum?.apply_unaffected_by_pacifying_curses_for_x_ms_on_curse_expiry; if (KC) d.noPac = time + KC / 1000; d.curse = d.hexes?.pop() || null; }   // Kalisa's Crescendo: not Pacified again for its time
     if (d.hexes?.length) d.hexes = d.hexes.filter(u => (u.s -= dt) > 0);
+    if (!d.dead && hxReady(d) && Math.random() < dt * 6 && byName('Hexblast') >= 0) { const q = { x: d.pos.x, y: 2.05 * d.sc + .6, z: d.pos.z }; fx.emit(1, { p: q, r: .08, v: .05, life: 1, size: .35, c: HEX.orb, smoke: true, a: .9, drag: 2 }); fx.emit(1, { p: q, r: .15, v: .1, life: .6, size: .06, c: HEX.wave, k: 2, drag: 1 }); }   // Hexblast's curse_ready orb
     if (d.mark && !(d.mark.hound && st.bleed > 0) && (d.mark.s -= dt) <= 0) {   // Bloodhound's Mark lasts while they bleed
       if (d.mark.hound) hmBreak(d); if (d.mark.bomb) markOff(d); else d.mark = null; }
     for (let i = d.dots.length - 1; i >= 0; i--) if ((d.dots[i].s -= dt) <= 0) d.dots.splice(i, 1);
