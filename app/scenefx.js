@@ -205,13 +205,13 @@ export function createFx(scene) {
     },
     // spikes bursting out of the ground around p within r, leaning outwards, that stand for `dur` seconds and sink.
     // o: { n, h (height), w (base radius), c, dark (a solid, lit material instead of a glowing one), glow (its emissive
-    // colour), dur, inner (share of r left free in the middle) }
+    // colour), dur, inner (share of r left free in the middle), lean (how far they lean out, 1 the usual) }
     spikes(p, r, o = {}) {
       const n = o.n ?? Math.round(6 + r * 4), dur = o.dur ?? 1.2, y = p.y || 0, g = new THREE.Group();
       const mat = o.dark ? new THREE.MeshStandardMaterial({ color: hex(o.c), roughness: .35, metalness: .15, emissive: hex(o.glow ?? 0), emissiveIntensity: o.glow ? .5 : 0, transparent: true })
         : glowMat(o.c, o.k ?? 1.6, .95);
       for (let i = 0; i < n; i++) {
-        const a = rnd(TAU), d = r * Math.sqrt(rnd(o.inner ?? .15, 1)), tilt = rnd(.2, .6) * (d / r), m = new THREE.Mesh(SPIKE, mat);
+        const a = rnd(TAU), d = r * Math.sqrt(rnd(o.inner ?? .15, 1)), tilt = Math.min(1.4, rnd(.2, .6) * (d / r) * (o.lean ?? 1)), m = new THREE.Mesh(SPIKE, mat);
         m.position.set(p.x + Math.cos(a) * d, y, p.z + Math.sin(a) * d); m.castShadow = !!o.dark;
         m.quaternion.setFromUnitVectors(UP, tv.set(Math.sin(tilt) * Math.cos(a), Math.cos(tilt), Math.sin(tilt) * Math.sin(a)));
         m.userData.h = (o.h ?? r * .7) * rnd(.6, 1.15); m.userData.w = (o.w ?? .09) * rnd(.7, 1.3); m.userData.at = rnd(0, .08);   // each a moment apart
