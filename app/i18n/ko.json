@@ -506,6 +506,7 @@
  "Replace the current tree? {0} allocated points will be removed.": "현재 트리를 대체할까요? 할당된 포인트 {0}개가 제거됩니다.",
  "Replace": "대체",
  "{0} passives added to the tree.": "트리에 패시브 {0}개 추가됨.",
+ "The character level was changed to {0} to fit these points.": "이 포인트에 맞추어 캐릭터 레벨을 {0}(으)로 변경했습니다.",
  "Support gems": "보조 젬",
  "Tries every support the skill can take, alone and then the best ones together (their multipliers stack), keeping the game's rules: skill types, one support of each family, and the support capacity your attributes give.": "스킬에 장착 가능한 모든 보조 젬을 하나씩, 그리고 가장 좋은 것들을 함께 시험하며 (배율이 중첩됨) 게임 규칙을 지킵니다: 스킬 유형, 계열당 보조 젬 1개, 능력치로 얻는 보조 젬 수용량.",
  "Supports only change the skill, so here they are rated by its damage per second.": "보조 젬은 스킬만 바꾸므로 여기서는 스킬의 초당 피해로 평가합니다.",

@@ -506,6 +506,7 @@
  "Replace the current tree? {0} allocated points will be removed.": "แทนที่ทรีปัจจุบันหรือไม่? แต้มที่จัดสรรไว้ {0} แต้มจะถูกนำออก",
  "Replace": "แทนที่",
  "{0} passives added to the tree.": "เพิ่มพาสซีฟ {0} รายการในทรีแล้ว",
+ "The character level was changed to {0} to fit these points.": "เปลี่ยนเลเวลตัวละครเป็น {0} ให้ตรงกับแต้มเหล่านี้แล้ว",
  "Support gems": "หินเสริม",
  "Tries every support the skill can take, alone and then the best ones together (their multipliers stack), keeping the game's rules: skill types, one support of each family, and the support capacity your attributes give.": "ลองหินเสริมทุกอันที่สกิลรับได้ ทีละอันแล้วนำอันที่ดีที่สุดมารวมกัน (ตัวคูณซ้อนกัน) โดยยึดกฎของเกม: ประเภทสกิล หินเสริมตระกูลละหนึ่งอัน และความจุหินเสริมที่ได้จากค่าคุณสมบัติของคุณ",
  "Supports only change the skill, so here they are rated by its damage per second.": "หินเสริมเปลี่ยนแค่สกิล ที่นี่จึงวัดจากความเสียหายต่อวินาทีของสกิล",

@@ -506,6 +506,7 @@
  "Replace the current tree? {0} allocated points will be removed.": "現在のツリーを置き換えますか？割り振った{0}ポイントが削除されます。",
  "Replace": "置き換える",
  "{0} passives added to the tree.": "{0}個のパッシブをツリーに追加しました。",
+ "The character level was changed to {0} to fit these points.": "これらのポイントに合わせて、キャラクターレベルを{0}に変更しました。",
  "Support gems": "サポートジェム",
  "Tries every support the skill can take, alone and then the best ones together (their multipliers stack), keeping the game's rules: skill types, one support of each family, and the support capacity your attributes give.": "スキルに装着できるすべてのサポートを単体で、次に上位のものを組み合わせて試します (倍率は重複します)。ゲームのルールに従います: スキルタイプ、系統ごとに1つのサポート、能力値によるサポートジェム枠。",
  "Supports only change the skill, so here they are rated by its damage per second.": "サポートはスキルのみを変更するため、ここではスキルの秒間ダメージで評価します。",

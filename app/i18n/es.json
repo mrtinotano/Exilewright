@@ -506,6 +506,7 @@
  "Replace the current tree? {0} allocated points will be removed.": "¿Sustituir el árbol actual? Se quitarán {0} puntos asignados.",
  "Replace": "Sustituir",
  "{0} passives added to the tree.": "{0} pasivas añadidas al árbol.",
+ "The character level was changed to {0} to fit these points.": "El nivel del personaje se ha cambiado a {0} para ajustarlo a estos puntos.",
  "Support gems": "Gemas de soporte",
  "Tries every support the skill can take, alone and then the best ones together (their multipliers stack), keeping the game's rules: skill types, one support of each family, and the support capacity your attributes give.": "Prueba todos los soportes que admite la habilidad, solos y después los mejores juntos (sus multiplicadores se acumulan), respetando las reglas del juego: tipos de habilidad, un soporte de cada familia y la capacidad de soportes que dan tus atributos.",
  "Supports only change the skill, so here they are rated by its damage per second.": "Los soportes solo cambian la habilidad, así que aquí se valoran por su daño por segundo.",

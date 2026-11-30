@@ -506,6 +506,7 @@
  "Replace the current tree? {0} allocated points will be removed.": "Заменить текущее дерево? Будет снято распределённых очков: {0}.",
  "Replace": "Заменить",
  "{0} passives added to the tree.": "Добавлено пассивных умений в дерево: {0}.",
+ "The character level was changed to {0} to fit these points.": "Уровень персонажа изменён на {0} в соответствии с этими очками.",
  "Support gems": "Камни поддержки",
  "Tries every support the skill can take, alone and then the best ones together (their multipliers stack), keeping the game's rules: skill types, one support of each family, and the support capacity your attributes give.": "Пробует каждую поддержку, которую может принять умение, по одной, а затем лучшие вместе (их множители складываются), соблюдая правила игры: типы умений, одна поддержка из каждого семейства и вместимость поддержек, которую дают ваши характеристики.",
  "Supports only change the skill, so here they are rated by its damage per second.": "Поддержки меняют только умение, поэтому здесь они оцениваются по его урону в секунду.",

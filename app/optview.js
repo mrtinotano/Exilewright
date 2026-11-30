@@ -7,7 +7,7 @@ import { t, esc, tn, fmt } from './i18n.js';
 import { OBJECTIVES, score, whyNot, optimizeTree, bestSupports, windowGoals } from './optimize.js';
 import { GEM, colour, supportText, tabName } from './skills.js';
 import { SK } from './skilldata.js';
-import { usedBy, skill, subsOf, dealt, character } from './calc.js';
+import { usedBy, skill, subsOf, dealt, character, requiredLevel } from './calc.js';
 import { SLOTS, classOf, slotClasses, slotOpen, flaskOf, flaskLabel, wear, priceLines, affixLines, uniqueLines, modsOf, unmet, radiusOf, newItem, uniqueName, pickSkill, itemImg, JEWEL_UNIQUES } from './items.js';
 import { diff, impactHtml, impactList } from './impact.js';
 import { stored, put, ask } from './settings.js';
@@ -229,7 +229,7 @@ export function initOpt(el, ctx) {
         ${T.buy?.length ? `<div class="optbuy"><div class="note">${t('Jewels for the empty sockets: unique jewels that would raise it further with the path taken, each in its best socket, as first equipped (best rolls). Those whose effect is a choice of yours (Megalomaniac, From Nothing...) are not tried.')}</div>
           ${T.buy.map((x, i) => `<div class="optrow"><span class="optgem"><img src="${itemImg(x.it)}" alt=""><b>${esc(uniqueName(x.name))}</b></span> ${T.gs.length > 1 ? '' : show(T.gs[0].key, { ...z, items: { ...z.items, ['jewel:' + x.id]: x.it } }, withSub(g, T.gs[0].sub))} ${pct(T.F(z, ctx.sumOf(z), g), x.v, T.gs.length < 2 && OBJECTIVES[T.gs[0].key].inv)}
             <button data-do="buyJewel" data-i="${i}">${t('Put it in the socket')}</button><button data-do="showSock" data-i="${i}">${t('Show on the tree')}</button></div>`).join('')}</div>` : ''}</div>`;
-    } else if (msg.tree) res = `<p class="optmsg">${esc(msg.tree)}</p>`;
+    } else if (msg.tree) res = `<p class="optmsg">${esc(msg.tree)}</p>${msg.lvl ? `<p class="disc">${esc(msg.lvl)}</p>` : ''}`;
     return `<section><h3>${t('Passive tree')}</h3>
       <p class="note">${t('Spends the points on the passives that raise the objective the most, one step at a time: good paths, not a proven best one. Keystones and effects the planner does not calculate are never a reason to walk somewhere.')}</p>
       ${jxBox()}
@@ -522,8 +522,11 @@ export function initOpt(el, ctx) {
       const { r, fresh } = T, had = usedOf(b) + (b.set1?.length || 0) + (b.set2?.length || 0);
       if (fresh && had && await ask(t('Replace the current tree? {0} allocated points will be removed.', had), t('Replace')) !== 0) return;
       if (T?.r !== r) return;   // the build changed while the question was open
+      // a level typed or imported (Manual) too low for the points spent goes up to the level they need, with a warning
+      const z = withPath(b, r, fresh), need = requiredLevel(usedOf(z)), up = b.lvl && b.lvl < need ? need : 0;
       msg.tree = t('{0} passives added to the tree.', r.nodes.length);
-      ctx.change(b => { const z = withPath(b, r, fresh); Object.assign(b, { nodes: z.nodes, set1: z.set1, set2: z.set2, attrs: z.attrs }); });
+      if (up) msg.lvl = t('The character level was changed to {0} to fit these points.', up);
+      ctx.change(b => { Object.assign(b, { nodes: z.nodes, set1: z.set1, set2: z.set2, attrs: z.attrs }); if (up) b.lvl = up; });
     }
     if (what === 'useSup' && U) {
       const names = U.r.combos[+btn.dataset.i]?.names, i = skills(b).indexOf(pickOf(b)); if (!names) return;

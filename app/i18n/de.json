@@ -506,6 +506,7 @@
  "Replace the current tree? {0} allocated points will be removed.": "Aktuellen Baum ersetzen? {0} verteilte Punkte werden entfernt.",
  "Replace": "Ersetzen",
  "{0} passives added to the tree.": "{0} Passive zum Baum hinzugefügt.",
+ "The character level was changed to {0} to fit these points.": "Die Charakterstufe wurde auf {0} geändert, damit sie zu diesen Punkten passt.",
  "Support gems": "Unterstützungsgemmen",
  "Tries every support the skill can take, alone and then the best ones together (their multipliers stack), keeping the game's rules: skill types, one support of each family, and the support capacity your attributes give.": "Probiert jede Unterstützung, die die Fertigkeit aufnehmen kann, einzeln und dann die besten zusammen (ihre Multiplikatoren stapeln sich), nach den Regeln des Spiels: Fertigkeitstypen, eine Unterstützung pro Familie und die Unterstützungskapazität, die deine Attribute geben.",
  "Supports only change the skill, so here they are rated by its damage per second.": "Unterstützungen ändern nur die Fertigkeit, daher werden sie hier nach ihrem Schaden pro Sekunde bewertet.",

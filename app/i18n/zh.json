@@ -506,6 +506,7 @@
  "Replace the current tree? {0} allocated points will be removed.": "取代目前的天賦樹？將移除 {0} 個已配置的點數。",
  "Replace": "取代",
  "{0} passives added to the tree.": "已將 {0} 個天賦加入天賦樹。",
+ "The character level was changed to {0} to fit these points.": "已將角色等級改為 {0} 以符合這些點數。",
  "Support gems": "輔助寶石",
  "Tries every support the skill can take, alone and then the best ones together (their multipliers stack), keeping the game's rules: skill types, one support of each family, and the support capacity your attributes give.": "嘗試技能可使用的每個輔助寶石，先單獨測試，再將最佳的組合在一起（其加成會疊加），並遵守遊戲規則：技能類型、每個系列一個輔助寶石，以及你的屬性提供的輔助寶石容量。",
  "Supports only change the skill, so here they are rated by its damage per second.": "輔助寶石只會改變技能，因此這裡以技能的每秒傷害評分。",
