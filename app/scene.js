@@ -759,6 +759,7 @@ export function initScene(el, api) {
     damage(d, total, S);
     if (FO && d.focusMax > 0) { d.focus = Math.max(0, d.focus - total * FO.drain / 100); d.focusAt = time; }
     if (crit && own && S.name !== 'Midnight Zenith') zenith(d);
+    if (crit && own && S.name !== 'Hollow Resonance') resonate();   // Hollow Resonance: your critical hits with other skills ring its bell
     if (crit && !S.src && Math.random() * 100 < (sheet().arcaneSurge?.crit || 0)) arcaneSurge(SK.skills['Arcane Surge'].constant.support_arcane_surge_base_duration_ms / 1000);   // the tree's chance (note: the support's duration)
     if (Math.random() * 100 < D?.stats?.['%_chance_to_apply_hounded_by_wisps_on_hit']) d.ff = [...(d.ff || []).filter(u => u > time).slice(1 - FAERIE.max), time + FAERIE.time];   // Azmerian Swarms: a Swarm's hit inflicts Faerie Fire
     if (!S.src && sheet().wasting) d.wasting = time + WASTING.time;   // Grip of Kulemak: Abyssal Wasting on hit
@@ -7187,6 +7188,26 @@ export function initScene(el, api) {
         if (++hits >= st.bell_hit_limit + lasts(S)) e.dead = true;
       } });
   }
+  // Hollow Resonance (its text): an ethereal bell on your back; your critical hits with other skills ring it, its
+  // shockwave damaging the enemies within its radius (2 m) around it, with its cooldown and stored uses (0.5 s, 3).
+  // Its look (carriedspectralbell; no tutorial video): the bell hung on your back (BellBackAttachment, its glass 0.5 /
+  // 1.55 / 2), wisps round it (bell_constant: 1.6-2 s); rung, the bell flashes (bell_hit) and its sound wave is Hollow
+  // Focus's (soundwave_aoe: Bell_AOE and Nova, the same parts and colours). note: the bell's size the scene's
+  let resBell = null; const resUsed = [];
+  const resAt = () => resBell.getWorldPosition(new THREE.Vector3());
+  function resonance(dt) {   // the bell on your back while the skill is in the build
+    const gs = api.build().gems, i = byName('Hollow Resonance'), on = i >= 0 && gs[i].enabled !== false && onSet(api.build(), gs[i]);
+    if (on && !resBell) { resBell = new THREE.Mesh(BELL, new THREE.MeshStandardMaterial({ color: 0x9fd0ff, emissive: 0x3c86d4, emissiveIntensity: 1, roughness: .2, metalness: .3, transparent: true, opacity: .8, side: THREE.DoubleSide, depthWrite: false })); resBell.scale.setScalar(.75); resBell.position.set(0, .95, -.3); player.group.add(resBell); }
+    if (resBell) resBell.visible = on;
+    if (on && Math.random() < dt * 2) { const q = resAt(); fx.emit(1, { p: { x: q.x, y: q.y + .3, z: q.z }, r: .2, v: .15, up: .4, life: rnd(1.6, 2), size: .03, c: BLL.glass, c2: 'white', k: 2, drag: 1 }); }
+  }
+  function resonate() {   // a critical hit of yours with another skill
+    const i = byName('Hollow Resonance'), S = resBell?.visible && i >= 0 && base(i); if (!S?.dmg) return;
+    const now = resUsed.filter(at => at > time); if (now.length >= (S.dmg.uses || 1)) return;
+    resUsed.length = 0; resUsed.push(...now, time + (S.dmg.cooldown || 0) / 1000);
+    const q = resAt(), p = { x: q.x, z: q.z };
+    fx.glow({ x: q.x, y: q.y + .3, z: q.z }, .5, BLL.glass, .3, 2); bellWave(p, S.A); boom(p, S.A, { ...S, src: 'resonance' }, { soft: true });
+  }
   // Jade (Jade Heritage): a stack every its interval while you have no Guard, up to its most. Encase in Jade consumes
   // them all for its Guard, its % of your maximum life per stack, for its duration
   function jade(dt) {
@@ -10496,7 +10517,7 @@ export function initScene(el, api) {
     const W = c.ward || 0; if (W !== me.maxW) { me.ward = me.maxW ? me.ward / me.maxW * W : W; me.maxW = W; }
     if (me.ward < W && !(time < me.reprieve?.until)) me.ward = Math.min(W, me.ward + W * WARD_REGEN / 100 * dt);   // none while Runic Reprieve is on; overflowed ward stays
     if (me.heat && time - me.heatAt > c.heat.delay) me.heat = Math.max(0, me.heat - dt / c.heat.rate);   // Heat cools off
-    leylines(dt); bells(dt); withering(dt); mirrors(dt); fate(); jade(dt); if (me.locust && !me.sprint && time - me.locustAt > 4) me.locust = 0; boils(); heartIce(); attrition(dt); malice(); regulation();
+    leylines(dt); bells(dt); resonance(dt); withering(dt); mirrors(dt); fate(); jade(dt); if (me.locust && !me.sprint && time - me.locustAt > 4) me.locust = 0; boils(); heartIce(); attrition(dt); malice(); regulation();
     if (time < me.wildUntil) me.life = Math.max(1, me.life - me.maxL * me.wildLoss / 100 / 60 * dt);   // Savage Fury's frenzy
     const TRF = onS('Temporal Rift')?.dmg?.stats;
     if (TRF && time - (me.riftAt ?? -99) >= TRF.temporal_rift_snapshot_interval / 1000) {
