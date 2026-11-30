@@ -8653,12 +8653,44 @@ export function initScene(el, api) {
   K.demon = S => { if (me.demon) return demonOff(); const sm = S.dmg.sum || {}; me.demon = { st: S.dmg.stats, at: time, label: S.label, name: S.name, max: sm.demon_form_has_no_max_stacks ? Infinity : sm.max_demon_form_stacks || 10, grow: useTime(S), cd: S.dmg.cooldown || 0 }; demonIn(me.demon.grow); say(t('{0} on', S.label), 'fire'); };
   // Inevitable Agony: the enemies in its area record its share of the damage hits deal them, for its duration; once it
   // ends, or once what it recorded could kill them, they lose that much life at once
+  // Its look (chronomancer time_curse: time_curse_aoe.ao, Chrono_doom_end / Chrono_doom_cyl / Chrono_edge): cast, a white
+  // ring for 0.65 s, the ground darkened for 2 s, its clock rune (InnerRune, 0.5 / 0.7 / 1) on the ground for 5 s over a
+  // pale blue glow for 3 s (0.4 / 0.5 / 1), a blur for 0.7 s, 128 embers rising for 1-1.4 s and 32 black shadows for about
+  // 1 s; at 0.12 s its edge, a wall of light for 0.75 s (0.7 / 0.82 / 1) and sparks along it for 1.5-2.5 s. Each enemy it
+  // holds its hourglass (curse_runes Chrono) over its head with a violet orb pulsing every 0.5 s (Chrono_orb: 0.71 / 0.47 /
+  // 0.97 in a 5 / 7 / 10 ball); what it recorded lost, a small explosion (Explode.ao expode_small: a flash for 0.2 s, a
+  // sphere for 0.35 s, blue fire for 0.3-0.5 s (0.54 / 0.73 / 1), its rune for 2 s, a wall for 0.5 s, shadows, a push wave
+  // for 0.19-0.31 s and sparks for 0.75-1.25 s). note: its explode_large (a beam) left out, the data not saying when it
+  // plays; the explosion's size, the counts and the speeds the scene's
+  const IAG = { rune: 0x80b3ff, glow: 0x6680ff, wall: 0xb3d1ff, orb: 0xb57cf8, ball: 0x80b3ff, fire: 0x8abaff, shadow: 0x050508 };
+  const iaRune = () => artTex('ia_rune', 'particles/ascendancy_classes/chronomancer/time_curse/tex/innerrune');
+  function iaWall(c, R, dur, n) {
+    fx.pillar(c, R, 1, IAG.wall, dur, .7);
+    for (let k = 0; k < n; k++) { const a = rnd(TAU); fx.emit(1, { p: { x: c.x + Math.cos(a) * R, y: rnd(.1, 1.2), z: c.z + Math.sin(a) * R }, r: .05, v: .3, up: .5, life: rnd(1.5, 2.5), size: .035, c: IAG.wall, c2: 'white', k: 2.4, drag: 1.2 }); }
+  }
+  function iaCast(c, R) {
+    fx.ring(c, .2, R, 'white', .65, { a: .8, k: 2 }); fx.disc(c, R, IAG.shadow, 2, { dark: true, tex: 'patch', a: .6, hold: .5, y: .02 });
+    const D = fx.decal(c, R, iaRune(), IAG.rune, { a: .9, k: 1.96, rot: 0 }); later(4.5, () => D.remove());
+    fx.disc(c, R, IAG.glow, 3, { a: .1, hold: .6, y: .03 }); fx.glow({ x: c.x, y: .5, z: c.z }, R * 1.2, IAG.ball, .7, 1.2);
+    fx.emit(64, { p: { x: c.x, y: .1, z: c.z }, r: R, v: .2, up: 1.5, life: rnd(1, 1.4), size: .04, c: IAG.rune, c2: 'white', k: 2.4, drag: 1 });
+    fx.emit(16, { p: { x: c.x, y: .2, z: c.z }, r: R * .8, v: .3, up: .8, life: rnd(.9, 1.1), size: .6, grow: 1.6, c: IAG.shadow, smoke: true, a: .5, drag: 1 });
+    later(.12, () => iaWall(c, R, .75, 24));
+  }
+  function iaBoom(p) {
+    const R = 1.2, q = { x: p.x, y: 1, z: p.z };
+    fx.flash(q, IAG.ball, 10, .2, 3); fx.glow(q, R, IAG.ball, .35, 1.8); iaWall(p, R * .6, .5, 10);
+    const D = fx.decal(p, R, iaRune(), IAG.rune, { a: .9, k: 1.96, rot: 0 }); later(1.5, () => D.remove());
+    fx.emit(12, { p: q, r: .3, v: 1.2, up: 1, life: rnd(.3, .5), size: .35, grow: 1.5, c: IAG.fire, k: 2, drag: 1.5 });
+    fx.emit(24, { p: q, r: .2, v: R * 2.5, up: 1, life: rnd(.75, 1.25), size: .04, c: IAG.wall, c2: 'white', k: 2.4, drag: 1.5 });
+    fx.emit(8, { p: { x: p.x, y: .3, z: p.z }, r: .3, v: .6, up: .5, life: rnd(.65, .85), size: .5, grow: 1.6, c: IAG.shadow, smoke: true, a: .5, drag: 1 });
+    fx.ring(p, .2, R * 1.3, IAG.wall, rnd(.19, .31), { a: .6, k: 1.8 });
+  }
   K.agony = S => {
     const pct = S.dmg.stats['curse_pain_synchronisation_base_recorded_damage_%_to_apply'], until = time + durOf(S);
     for (const d of inside(S.at, S.A)) d.agony = { S, pct, until, n: 0 };
-    fx.ring(S.at, .3, S.A, 'chaos', .5);
+    iaCast(S.at, S.A);
   };
-  function agonyEnds(d) { const A = d.agony; d.agony = null; if (A.n > 0) { fx.ring(d.pos, .2, 1.2, 'chaos', .4); damage(d, A.n, { ...A.S, src: 'agony' }, false, true); } }
+  function agonyEnds(d) { const A = d.agony; d.agony = null; if (A.n > 0) { iaBoom(d.pos); damage(d, A.n, { ...A.S, src: 'agony' }, false, true); } }
   // Ritual Sacrifice: a Rare (or Unique) monster's corpse at the cursor is consumed, else you stab yourself for its share
   // of your life; either way its buff, for its duration: the monster's modifiers, or a single random monster modifier
   // (as Headhunter's, shrineOn)
@@ -9892,7 +9924,7 @@ export function initScene(el, api) {
     d.lunge = Math.max(0, d.lunge - dt * 3.2);
     f.upper.rotation.x = frozen ? 0 : Math.sin(time * 22 + d.ph) * d.wob * .16 + Math.sin(d.lunge * Math.PI) * .42; f.upper.rotation.z = frozen ? 0 : Math.cos(time * 17 + d.ph) * d.wob * .1;
     // over its head: its Mark's rune, else its curse's symbol (one with its own look: no ring under it then)
-    const MR = d.mark && MARK_RUNE[d.mark.name], CK = d.curse && CURSE_LOOK[d.curse.name], CL = !MR && CK, RN = MR ? [artTex('rune_' + MR[0], `particles/curses_02/marks/mark_runes/${MR[0]}`), MR[1]] : CL ? [curseTex(CL.rune), CL.sym ?? CL.orb] : null;
+    const MR = d.mark && MARK_RUNE[d.mark.name], CK = d.curse && CURSE_LOOK[d.curse.name], CL = !MR && CK, RN = MR ? [artTex('rune_' + MR[0], `particles/curses_02/marks/mark_runes/${MR[0]}`), MR[1]] : CL ? [curseTex(CL.rune), CL.sym ?? CL.orb] : d.agony ? [artTex('rune_chrono', 'particles/curses_02/area/curse_runes/chrono'), IAG.ball] : null;   // Inevitable Agony's hourglass
     f.ice.visible = frozen; f.curse.visible = !!d.curse && !CK; f.mark.visible = !!d.mark && !MR; f.rune.visible = !!RN;
     if (RN) { const m = f.rune.material, T = fx.T[RN[0]]; if (m.map !== T) { m.map = T; m.color.set(RN[1]).multiplyScalar(2.5); m.needsUpdate = true; } m.opacity = .8 + Math.sin(time * 4) * .2; }
     if (d.curse) f.curse.rotation.y += dt * .8;
@@ -9905,6 +9937,7 @@ export function initScene(el, api) {
     const p = { x: d.pos.x, y: .9 * d.sc, z: d.pos.z };
     cullSoul(d, dt);
     if (st.ignite > 0 && Math.random() < dt * 22) fx.emit(1, { p, r: .25, h: .8, v: .2, up: 1.8, life: .5, size: .32, c: 'fire', c2: 'ember' });
+    if (d.agony && (d.agony.pulse = (d.agony.pulse ?? 0) - dt) <= 0) { d.agony.pulse = .5; fx.glow({ x: p.x, y: 2.1 * d.sc, z: p.z }, .55, IAG.orb, .5, 2.2); }   // Inevitable Agony's orb
     if (st.shock > 0 && Math.random() < dt * 9) fx.emit(2, { p, r: .3, h: 1, v: 1.6, life: .18, size: .13, c: 'lightning', c2: 'white', k: 3 });
     if (st.poison > 0 && Math.random() < dt * 8) fx.emit(1, { p, r: .3, h: .8, v: .1, up: .8, life: .9, size: .16, c: 'poison' });
     if (ct && Math.random() < dt * 3) fx.emit(1, { p, r: .3, h: .8, v: .1, up: .2, life: rnd(3, 4), size: .18, c: CONTAGION.wisp, k: 1.6, drag: 1 });   // Contagion's oozing wisps
