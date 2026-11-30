@@ -7699,16 +7699,61 @@ export function initScene(el, api) {
     thing(holder(c), durOf(S), { name: S.name, banner: { life_regeneration_per_minute: st['toxic_domain_healing_per_minute_+'], 'toxic_domain_mana_cost_+%': st['toxic_domain_mana_cost_+%'] }, domain: S, R: S.A, c, linger: (st.toxic_domain_buff_linger_duration_ms || 0) / 1000, off: () => ring.remove() });
     fx.ring(c, .2, S.A, 'poison', .45); say(t('{0} active', S.label), 'poison');
   };
-  // Ice Shards: each bolt of its clip strikes the ground at the target (its hit there) and leaves a shard, up to the
-  // shards' limit, that arms after its time and explodes (its part) when an enemy comes within its detection radius;
-  // armed longer, more damage, up to its more after its bonus delay. note: the data has no time a shard lasts (the
-  // scene's) nor how its more grows (here evenly over the delay), and the bolt's hit covers the scene's half metre
+  // Ice Shards (its text): each bolt of its clip flies at its speed (29.25 m/s) to the ground at the target (its hit
+  // there) and leaves a shard, up to the shards' limit (16), that arms after its time (1.5 s) and explodes (its part:
+  // 2.5 m) when an enemy comes within its detection radius (0.8 m); armed longer, more damage, up to its more (400%)
+  // after its bonus delay (2 s). Its 80% less damage if destroyed within 0.5 s by something else: never here, as only
+  // enemies set it off and it is not armed before 1.5 s. note: the data has no time a shard lasts (the scene's) nor how
+  // its more grows (here evenly over the delay); the bolt's hit covers the scene's half metre; its knockback and its
+  // recoil (crossbow_barrage_recoil: the aim drifting shot by shot, units not in the data) are not simulated
+  // Its look (crossbow_permafrost; its tutorial video): its muzzle (mflashRapid01: a flash for 0.085 s, a ring for
+  // 0.065-0.125 s, sparks for 0.075-0.125 s, 1.4 / 1.64 / 2); its bolt a glowing crystal (crystalBullet_Chain, emissive
+  // 1 / 2.2 / 4) trailing snow (projectileSnow_RAPID 11 / 12 / 15, 3.75-6.25 s); where it lands (permafrostMine_impact) a
+  // flash (0.07-0.13 s, 1.7 / 1.81 / 2), mist (1.5-2 s, 0.36 / 0.37 / 0.4) and snow (1.5-4 s), the shard growing (its
+  // mineGrowth: 0.15 s) a cluster of ice spikes (iceMine_Spikes, frostMineSpike01) on frosty ground (iceMine_Ground);
+  // it explodes (permafrostMine_AoE) in a blur for 0.135 s, a bright core for 0.55 s (21 / 28 / 35), a flash for
+  // 0.21-0.29 s (0.92 / 1.33 / 2), a ring for 0.3 s (0.76 / 0.77 / 0.8), ice debris for 3-6 s, snow for 1.5-4 s, a smoke
+  // wave for 1.3 s and 25 puffs for 3 s. note: the cluster's spikes (9, up to about a metre: its video) the scene's
+  const ISH = { bolt: 0x408dff, snow: 0xbfd1ff, muzzle: 0xb3d1ff, flash: 0xd9e8ff, mist: 0x5c5f66, snow2: 0x99c1ff, ice: 0xd2e6ff, glow: 0x6ab0ff, ring: 0xc2c5cc, core: 0x99ccff, burst: 0x75a9ff, smoke: 0x5a6672, puff: 0x6f7483 };
+  function ishCluster() {
+    ISH.geo ||= new THREE.ConeGeometry(.07, 1, 5).translate(0, .5, 0);
+    ISH.mat ||= new THREE.MeshStandardMaterial({ color: ISH.ice, roughness: .25, metalness: .1, emissive: ISH.glow, emissiveIntensity: .4, transparent: true, opacity: .9 });
+    const g = new THREE.Group(), up = new THREE.Vector3(0, 1, 0);
+    for (let k = 0; k < 9; k++) {
+      const m = new THREE.Mesh(ISH.geo, ISH.mat), a = rnd(TAU), t = k ? rnd(.35, .9) : rnd(.15); m.castShadow = true;
+      m.position.set(Math.cos(a) * .06, 0, Math.sin(a) * .06); m.quaternion.setFromUnitVectors(up, new THREE.Vector3(Math.sin(t) * Math.cos(a), Math.cos(t), Math.sin(t) * Math.sin(a)));
+      m.scale.set(1, k ? rnd(.45, .8) : rnd(.8, 1), 1); g.add(m);
+    }
+    g.scale.setScalar(.01); thing(new THREE.Group(), .15, { tick(dt, e) { g.scale.setScalar(Math.max(.01, Math.min(1, e.s / .15))); }, end() { g.scale.setScalar(1); } });   // its growth
+    return g;
+  }
+  function ishLand(c) {
+    const q = { x: c.x, y: .3, z: c.z };
+    fx.glow(q, .9, ISH.flash, rnd(.07, .13), 3);
+    fx.emit(5, { p: q, r: .2, v: .4, up: .4, life: rnd(1.5, 2), size: .4, grow: 1.6, c: ISH.mist, smoke: true, a: .35, drag: 1.5 });
+    fx.emit(12, { p: q, r: .2, v: 1.5, up: 1.2, life: rnd(1.5, 4), size: .04, c: ISH.snow, c2: ISH.snow2, k: 2, g: .4, drag: 1.5 });
+  }
+  function ishBoom(p, R) {
+    const q = { x: p.x, y: .5, z: p.z };
+    fx.ball(q, R * .5, ISH.flash, .135, 1.6); fx.ball(q, R * .3, ISH.core, .55, 2.4); fx.glow(q, R * .8, ISH.burst, rnd(.21, .29), 2.4);
+    fx.ring(p, .2, R, ISH.ring, .3, { a: .8 }); fx.shatter({ x: p.x, y: .4, z: p.z }, { n: 14, c: ISH.ice, e: ISH.glow, life: [3, 6] });
+    fx.emit(30, { p: q, r: .3, v: R * 1.5, up: 1.5, life: rnd(1.5, 4), size: .05, c: ISH.snow, c2: ISH.snow2, k: 2, g: .4, drag: 2 });
+    fx.emit(12, { p: { x: p.x, y: .2, z: p.z }, r: .3, v: R / 1.3 * 1.5, flat: true, life: 1.3, size: .6, grow: 2, c: ISH.smoke, smoke: true, a: .4, drag: 1.2 });
+    fx.emit(25, { p: { x: p.x, y: .2, z: p.z }, r: R * .5, v: R * .6, up: .3, life: 3, size: .7, grow: 2, c: ISH.puff, smoke: true, a: .3, drag: 1.5 });
+  }
   K.shards = S => {
     const X = partOf(S, 'IceShardsShardPlayer'), xs = X?.dmg.stats, c = around(S.at, .5); if (!X) return;
-    fx.streak(hand(), V(c.x, .1, c.z), 'cold', .1, .04, 1); boom(c, .5, S, { soft: true });
-    limit(o => o.hazard && o.name === S.name, xs.permafrost_shard_limit, S);
-    hazardAt({ ...X, mult: S.mult }, c, SIM.lifetime, { arm: xs.permafrost_shard_arming_time_ms / 1000, reach: xs.permafrost_shard_detection_base_area_of_effect_radius / 10, c: 'cold',
-      more: t => 1 + xs['permafrost_shard_damage_+%_final_after_1_second'] / 100 * Math.min(1, t / (xs.permafrost_shard_bonus_damage_delay_ms / 1000)) });
+    const h = hand(), t = dist(h, c) / (S.G?.speed || SIM.projSpeed);
+    fx.glow(h, .5, ISH.muzzle, .085, 2.6); fx.ring({ x: h.x, z: h.z }, .05, .35, ISH.muzzle, rnd(.065, .125), { y: h.y, k: 2.4 });
+    fx.emit(6, { p: h, dir: V(S.dx * 5, .2, S.dz * 5), r: .04, v: 1.5, life: rnd(.075, .125), size: .04, c: ISH.muzzle, c2: 'white', k: 2.5, drag: 3 });
+    fx.streak(V(h.x, h.y, h.z), V(c.x, .1, c.z), ISH.bolt, t + .05, .05, 1.2);
+    for (let k = 1; k <= 4; k++) { const f = k / 5; fx.emit(2, { p: { x: h.x + (c.x - h.x) * f, y: h.y + (.1 - h.y) * f, z: h.z + (c.z - h.z) * f }, r: .05, v: .2, life: rnd(3.75, 6.25), size: .03, c: ISH.snow, c2: 'white', k: 2.2, g: .3, drag: 1.5 }); }
+    later(t, () => {
+      ishLand(c); boom(c, .5, S, { soft: true });
+      limit(o => o.hazard && o.name === S.name, xs.permafrost_shard_limit, S);
+      hazardAt({ ...X, mult: S.mult }, c, SIM.lifetime, { arm: xs.permafrost_shard_arming_time_ms / 1000, reach: xs.permafrost_shard_detection_base_area_of_effect_radius / 10, c: ISH.ice, mesh: ishCluster(), boom: p => ishBoom(p, X.A),
+        more: t => 1 + xs['permafrost_shard_damage_+%_final_after_1_second'] / 100 * Math.min(1, t / (xs.permafrost_shard_bonus_damage_delay_ms / 1000)) });
+    });
   };
   // Stormblast Bolts: its bolts land within its secondary radius of the target, each hitting its area there, and lie there
   // charged for its duration (up to its most); a detonator explodes them in its part
