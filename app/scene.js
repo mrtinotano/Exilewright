@@ -710,7 +710,7 @@ export function initScene(el, api) {
       if (LC && !S.src) clear(d, 'shock');
       const LX = LC && !S.src && !S.conduit && S.dmg.stats.lightning_conduit_x_additional_strikes_if_consumed_a_shock;
       if (LX) { S.conduit = true; const L = inside(S.at, S.A); L.length || L.push(d);
-        for (let k = 0; k < LX; k++) { const e = L[k % L.length]; later(.1 * (k + 1), () => { if (!e.dead) { fx.bolt(V(e.pos.x, 12, e.pos.z), V(e.pos.x, 0, e.pos.z), S.el, .2, .06, .5); hit(e, { ...S, src: 'conduit' }); } }); } }
+        for (let k = 0; k < LX; k++) { const e = L[k % L.length]; later(.1 * (k + 1), () => { if (!e.dead) { lcWeak(e.pos); hit(e, { ...S, src: 'conduit' }); } }); } }
       // Font of Blood, Font of Mana: a totem's hit leeches its share of its physical damage to you within its radius
       const FT = /totem/.test(S.src || '') && dealt.physical && S.dmg?.sum;
       if (FT) for (const [r, k, R] of [['life', 'allies_in_font_of_blood_radius_leech_%_of_my_physical_damage_as_life', 'font_of_blood_radius'], ['mana', 'allies_in_font_of_mana_radius_leech_%_of_my_physical_damage_as_mana', 'font_of_mana_radius']])
@@ -4743,17 +4743,50 @@ export function initScene(el, api) {
     const h = { x: pp.x, y: 2.2, z: pp.z };
     fx.bolt(V(pp.x, 1.6, pp.z), V(pp.x + rnd(-.3, .3), 5, pp.z + rnd(-.3, .3)), LBT.bolt, rnd(.35, .55), .04, .3); fx.flash(h, LBT.flash, 8, .12, 4);
     for (let i = 0; i < 3; i++) later(i * .05 / 3, () => fx.bolt(V(c.x + rnd(-1.5, 1.5), 14, c.z + rnd(-1.5, 1.5)), V(c.x, 0, c.z), LBT.bolt, rnd(.35, .55), i ? .03 : .05, .6));
-    later(delay, () => {
+    later(delay, () => { lbHit(c, R); area(c, R, S); });
+  }
+  function lbHit(c, R, weak) {   // weak: Lightning Conduit's additional bolts (impact_weak: no scorch, 32-128 sparks)
+    {
       const q = { x: c.x, y: .3, z: c.z };
       fx.flash(q, LBT.flash, 18 + R * 8, .17, 6); fx.ball(q, R * .6, LBT.flash, .3, 2.4); fx.glow({ x: c.x, y: .8, z: c.z }, R * 2, LBT.bolt, .75, 2);
       fx.ring(c, .1, R * 1.6, LBT.spark, rnd(.6, 1), { a: .6, k: 1.6 });
       for (let i = 0, n = rnd(8, 17) | 0; i < n; i++) { const a = rnd(TAU), l = R * rnd(.8, 2); fx.bolt(V(c.x, .2, c.z), V(c.x + Math.sin(a) * l, rnd(0, .6), c.z + Math.cos(a) * l), LBT.arc, rnd(.25, .55), .025, .3); }
       fx.emit(rnd(64, 129) | 0, { p: q, r: R * .3, v: R * 5, up: 2.5, life: rnd(.5, 2), size: .035, c: LBT.spark, c2: 'white', k: 2.6, g: 4, drag: 1.5 });
       fx.emit(rnd(4, 9) | 0, { p: q, r: R * .4, v: 2, up: 3, life: rnd(.5, 2.5), size: .07, c: LBT.dirt, smoke: true, a: 1, g: 9, drag: .3 });
-      fx.disc(c, R * 1.3, LBT.scorch, rnd(7.5, 12.5), { tex: 'cracks', dark: true, a: .6, hold: .8 });
-      shake = Math.max(shake, .04); area(c, R, S);
-    });
+      if (!weak) fx.disc(c, R * 1.3, LBT.scorch, rnd(7.5, 12.5), { tex: 'cracks', dark: true, a: .6, hold: .8 });
+      shake = Math.max(shake, .04);
+    }
   }
+  // Lightning Conduit (its text: lightning on all enemies in a cone in front of you). Its look (its tutorial video;
+  // lightning_conduit.atl, spell_surges, shock_lightningbolt): lightning gathers at your hand over the cast
+  // (chargingCore_Lightning_03: forks for 0.1-0.2 s, zaps for 0.32-0.43 s, flares), a surge rises about you from 0.68 of
+  // its 2.03 s (surgeWave_Lightning_01: 4-5 cones for 0.73-1.65 s), and at its contact (1.985 s) a nova of 12 zaps for
+  // 0.33-0.44 s (releaseNova_Lightning_01) as its wave sweeps the cone for 1 s (cast_wave: a half ring, 0.15 / 0.24 / 1)
+  // and lightning falls over it; each enemy hit crackles (hit_volts: bolts for 0.3 s). Its additional bolts are
+  // Lightning Bolt's (bolt_weak, impact_weak, its size the scene's). note: its cone's angle is not in the data (the scene's 55 degrees); the
+  // bolts falling over the cone and their number are the video's; the surge's colours are Lightning Bolt's; the jump back
+  // when targeting close to you (range_backflip_conditional_distance) is not simulated
+  const LCD = { wave: 0x263dff, contact: 1.985 / 2.03 };
+  function lcCharge(T) {
+    thing(new THREE.Group(), T, { tick: (dt, o) => {
+      const h = hand();
+      if (Math.random() < dt * 14) fx.bolt(h, h.clone().add(V(rnd(-.35, .35), rnd(-.35, .35), rnd(-.35, .35))), LBT.arc, rnd(.1, .2), .015, .2);
+      if (Math.random() < dt * 5) fx.bolt(h, V(pp.x + rnd(-.8, .8), rnd(0, .4), pp.z + rnd(-.8, .8)), LBT.bolt, rnd(.32, .43), .02, .35);
+      if (Math.random() < dt * 8) fx.glow(h, .35, LBT.flash, .06, 2.6);
+      if (o.s > T * .34 && Math.random() < dt * 3) fx.ring({ x: pp.x, z: pp.z }, .2, .9, LBT.spark, rnd(.73, 1.65), { a: .35, k: 1.6, y: rnd(.1, 1.6) });
+    } });
+  }
+  function lcWave(c, dx, dz, R) {
+    const q = { x: c.x, y: 1.2, z: c.z };
+    for (let i = 0; i < 12; i++) { const a = rnd(TAU); fx.bolt(V(q.x, q.y, q.z), V(q.x + Math.sin(a) * 1.4, rnd(.2, 2), q.z + Math.cos(a) * 1.4), LBT.bolt, rnd(.33, .44), .02, .35); }
+    fx.sector(c, dx, dz, R, SIM.cone / 2 * Math.PI / 180, LCD.wave, 1, { grow: true, a: .15 });
+    const a0 = Math.atan2(dx, dz), half = SIM.cone / 2 * Math.PI / 180;
+    for (let i = 0; i < 10; i++) later(rnd(0, .25), () => { const a = a0 + rnd(-half, half), r = R * Math.sqrt(rnd(.05, 1)), p = { x: c.x + Math.sin(a) * r, z: c.z + Math.cos(a) * r };
+      fx.bolt(V(p.x + rnd(-1, 1), 14, p.z + rnd(-1, 1)), V(p.x, 0, p.z), LBT.bolt, rnd(.35, .55), .04, .6); fx.flash({ x: p.x, y: .3, z: p.z }, LBT.flash, 10, .17, 4); });
+    shake = Math.max(shake, .1);
+  }
+  function lcVolts(d) { const q = chest(d); for (let i = 0; i < 3; i++) fx.bolt(q.clone().add(V(rnd(-.4, .4), rnd(-.6, .4), rnd(-.4, .4))), q.clone().add(V(rnd(-.4, .4), rnd(-.6, .4), rnd(-.4, .4))), LBT.arc, .3, .02, .3); fx.glow(q, .8, LCD.wave, .3, 2); }
+  function lcWeak(p) { fx.bolt(V(p.x + rnd(-1.5, 1.5), 14, p.z + rnd(-1.5, 1.5)), V(p.x, 0, p.z), LBT.bolt, rnd(.35, .55), .04, .6); later(.05, () => lbHit(p, .8, true)); }
   // Ice Shot (its text): an icy arrow that sprays a cone of ice shards when it hits a target. Its Shards (a stat set of
   // their own): their number per gem level plus the added projectiles (calc.js shards), over a total spread of 30°
   // (total_projectile_spread_angle_override read as tenths of a degree, as Incendiary Shot's cone), from where the arrow
@@ -6775,6 +6808,7 @@ export function initScene(el, api) {
       else { setBuff({ label: S.label, name: S.name, c: css(S.el), s: P.dur || 6 }); say(t('{0} active', S.label), S.el); }
     },
     area(S) {
+      if (S.name === 'Lightning Conduit' && !S.src && !S.lc) { const T = LCD.contact * useTime(S); lcCharge(T); later(T, () => { const c = { x: pp.x, z: pp.z }; lcWave(c, S.dx, S.dz, S.R); for (const d of inside(c, S.R)) if (inCone(c, Math.atan2(S.dz, S.dx), SIM.cone / 2 * Math.PI / 180, d.pos)) lcVolts(d); K.sweep({ ...S, lc: true, from: c, own: true, cone: SIM.cone }); }); return; }
       const P = S.P, R = S.A; let c = S.at;
       if (P.corpse) { c = useCorpse(S); if (!c) return; }
       // Detonate Dead: the corpse explodes after its delay, its spell damage and its permillage of the corpse's
