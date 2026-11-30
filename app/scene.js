@@ -7193,7 +7193,7 @@ export function initScene(el, api) {
   // Its look (carriedspectralbell; no tutorial video): the bell hung on your back (BellBackAttachment, its glass 0.5 /
   // 1.55 / 2), wisps round it (bell_constant: 1.6-2 s); rung, the bell flashes (bell_hit) and its sound wave is Hollow
   // Focus's (soundwave_aoe: Bell_AOE and Nova, the same parts and colours). note: the bell's size the scene's
-  let resBell = null; const resUsed = [];
+  let resBell = null;
   const resAt = () => resBell.getWorldPosition(new THREE.Vector3());
   function resonance(dt) {   // the bell on your back while the skill is in the build
     const gs = api.build().gems, i = byName('Hollow Resonance'), on = i >= 0 && gs[i].enabled !== false && onSet(api.build(), gs[i]);
@@ -7203,8 +7203,7 @@ export function initScene(el, api) {
   }
   function resonate() {   // a critical hit of yours with another skill
     const i = byName('Hollow Resonance'), S = resBell?.visible && i >= 0 && base(i); if (!S?.dmg) return;
-    const now = resUsed.filter(at => at > time); if (now.length >= (S.dmg.uses || 1)) return;
-    resUsed.length = 0; resUsed.push(...now, time + (S.dmg.cooldown || 0) / 1000);
+    if (!spend({ id: S.name, cooldown: S.dmg.cooldown, uses: S.dmg.uses })) return;
     const q = resAt(), p = { x: q.x, z: q.z };
     fx.glow({ x: q.x, y: q.y + .3, z: q.z }, .5, BLL.glass, .3, 2); bellWave(p, S.A); boom(p, S.A, { ...S, src: 'resonance' }, { soft: true });
   }
