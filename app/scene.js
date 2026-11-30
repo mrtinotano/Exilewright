@@ -6837,18 +6837,35 @@ export function initScene(el, api) {
   // whatever its description says). note: enemies do not attack the crystals
   // Hollow Form: channelled, fleeting images of you near the target, each performing a socketed melee attack (another of
   // your melee attacks, neither channelled nor conditional) once at the enemy closest to it, with its less damage; a set
-  // per the attack's use time at its less attack speed, a Power Charge consumed adds its images
+  // per the attack's use time at its less attack speed, a Power Charge consumed adds its images. Its text: images can be
+  // created within its radius of you (6 m).
+  // Its look (ascendancy_classes/martialartist/mantraofillusions; no tutorial video): each image a copy of you in a
+  // cracked mirror's glass (Mantra_Skin: DLRM_CrackedMirror, its light 0.5 / 1.39 / 2), appearing in a blur sphere for
+  // 0.2 s and a spiral curling up for 0.95-1.45 s (Mantra_Spawn), wisps round it for 0.85-2.75 s (Mantra_wisps, 0.54 /
+  // 0.79 / 1); as you channel your hand glows (MantraOnAct: a curl for 0.75-1.25 s, a flash for 0.25 s, a flare on the
+  // ground for 1 s; MantraActivate over you, 0.66 / 1.45 / 2). note: how near the target, and when it strikes and fades
+  // (visage()), the scene's
+  const HFM = { glass: 0x40b1ff, wisp: 0x8ac9ff, body: 0xb8d6e6 };
+  const hfmSpawn = p => {
+    fx.ball({ x: p.x, y: 1, z: p.z }, .5, HFM.glass, .2, 1.4);
+    fx.emit(14, { p: { x: p.x, y: .1, z: p.z }, r: .4, v: .3, up: 2.2, life: rnd(.95, 1.45), size: .05, c: HFM.wisp, c2: 'white', k: 2, drag: 1 });
+    fx.emit(10, { p: { x: p.x, y: 1, z: p.z }, r: .4, h: 1.4, v: .4, up: .5, life: rnd(.85, 2.75), size: .04, c: HFM.wisp, c2: 'white', k: 1.8, drag: 1.2 });
+  };
   K.hollow = S => {
     const st = S.dmg.stats, j = api.build().gems.findIndex((g, j) => { const b = g.name !== S.name && base(j); return b && b.P.melee && b.P.attack && !b.P.channel && !api.info(g).gem?.types?.includes('HasUsageCondition'); });
     if (j < 0 || time - (me.hollowAt ?? -9) < useTime(base(j)) / (1 + st['mantra_of_illusions_triggered_skill_attack_speed_+%_final'] / 100)) return;
     me.hollowAt = time;
     const mc = costOf(base(j)).cost * st['mantra_of_illusions_cloned_skill_mana_cost_%'] / 100;   // an image spends its share of the socketed skill's cost
+    const h = hand(); fx.glow(h, .35, HFM.glass, .25, 2.2); fx.emit(4, { p: h, r: .1, v: .2, up: .8, life: rnd(.75, 1.25), size: .04, c: HFM.wisp, c2: 'white', k: 2, drag: 1 }); fx.disc(pp, .8, HFM.glass, 1, { a: .25 });   // your hand as you channel
+    const B = base(j), R = S.A;
     for (let k = 1 + (S.spent ? st.mantra_of_illusions_bonus_illusions_when_consuming_power_charge : 0); k > 0 && me.mana >= mc; k--) {
       payMana(mc);
-      const p = around(S.at, 1.5), f = makeMinion(fx, 'arcane'); f.group.position.set(p.x, 0, p.z); thing(f.group, .7, { name: S.name });
-      // ponytail: the image attacks from where it stands by moving you there for the use (aim reads your position)
-      later(.1 * k, () => { const d = nearest(p, 1, () => true)[0];
-        asImage(p, () => use(j, { at: d ? { x: d.pos.x, z: d.pos.z } : S.at, src: 'meta', more: 1 + st['mantra_of_illusions_triggered_skill_damage_+%_final'] / 100 })); });
+      let p = around(S.at, 1.5); const l = dist(p, pp); if (l > R) p = { x: pp.x + (p.x - pp.x) * R / l, z: pp.z + (p.z - pp.z) * R / l };   // within its radius of you
+      const d0 = nearest(p, 1, () => true)[0], at = d0 ? { x: d0.pos.x, z: d0.pos.z } : S.at;
+      // the image attacks from where it stands by moving you there for the use (aim reads your position)
+      later(.1 * k, () => visage(p, at, { name: S.name, c: HFM.glass, body: HFM.body, glow: .5, a: .7, dark: HFM.wisp, spawn: hfmSpawn, back: { x: 0, z: 0 }, look: api.look?.() }, () => {
+        const d = nearest(p, 1, () => true)[0];
+        use(j, { at: d ? { x: d.pos.x, z: d.pos.z } : at, src: 'meta', more: 1 + st['mantra_of_illusions_triggered_skill_damage_+%_final'] / 100 }); }, B.P, B));
     }
   };
   K.pillars = S => {
