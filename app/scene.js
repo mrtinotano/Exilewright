@@ -7226,6 +7226,16 @@ export function initScene(el, api) {
   // you; standing over one with Runic Ward, your spells deal its more damage and the Ward drains at its rate; running
   // out of it dissipates them for its reappearance time
   // note: how many leylines there are and how they lie is not in the data; one straight line through you here
+  // Its look (supports/RunicSupports/Leylines; no tutorial video). Each ground unit (ground_effect.ao, ground.pet): the
+  // ground cracked and glowing cyan (Ground_Decal: crkRadial03, 0.42 / 0.88 / 1 by 2), runes (the Kalguuran rune atlas),
+  // embers and streaks of light rising for 1.5-4 s (ground_Large / ground_Small); as it appears (ground_Start) a beam of
+  // light for 1 s, a ring for 0.5 s and rocks flung out for 4-8 s (rock_01, 70 / 69 / 66); as it goes (ground_end) a
+  // ring and rocks again. The one you stand on drains (Ground_Drain_decal 0.64 / 0.77 / 0.93 by 3.5), and you glow
+  // (leylines.epk): ribbons of light rise about your legs for 1.2 s (Drain_ribbons, the cyan by 14), runes about you
+  // (0.07 / 0.37 / 1) and your Ward drains from your wrists (Ward_Drain, 0.64 / 0.77 / 0.93). Running out of Ward
+  // (ground_ward_end) each unit bursts: a wave for 0.3 s, 128 blue motes for 1-2 s and 5-13 runes for 1-1.5 s (0.07 /
+  // 0.37 / 1 by 5), 15 puffs of grey smoke for 1.5-2.5 s (0.57) and 8 cyan curls spiralling up for 1.5-2.5 s. note: its
+  // shimmers (distortions) are left out; the runes are drawn as glowing motes, their counts and speeds the scene's
   // Blood Boil: while it is on, each enemy in your Presence gains a boil every its interval; one that dies with boils
   // pops after its delay, Corrupted Blood (its % of that enemy's life a minute, physical) on the enemies in its area,
   // larger per boil. note: whose life it takes is not in the data, the scene takes the slain enemy's
@@ -7284,17 +7294,46 @@ export function initScene(el, api) {
       for (const e of inside(p, R)) dot(e, { ...S, mult: 1, els: ['physical'], dmg: { ...S.dmg, dot: { physical: dps } }, P: { ...S.P, dur: durOf(S) } });
     });
   }
+  const LEY = { cyan: 0x6be0ff, blue: 0x125eff, drain: 0xa3c4ed, smoke: 0x919191, rock: 0x464542 };
+  function leyUnit(p, r) {
+    fx.pillar(p, .2, 3, LEY.cyan, 1, .7); fx.ring(p, .2, r, LEY.cyan, .5, { a: .7 });
+    fx.shatter({ x: p.x, z: p.z }, { n: 6, c: LEY.rock, e: 0, life: [4, 8] });
+    return { ...p, decal: fx.decal(p, r, 'cracks', LEY.cyan, { a: .55, k: 1.8 }), rune: fx.decal(p, r * .6, 'rune', LEY.cyan, { a: .3, k: 1.6, spin: .3 }) };
+  }
+  function leyGone(u, r, ward) {
+    u.decal.remove(); u.rune.remove(); u.drain?.remove();
+    fx.ring(u, .2, r, LEY.cyan, ward ? .3 : .5, { a: .7 });
+    if (!ward) return fx.shatter({ x: u.x, z: u.z }, { n: 4, c: LEY.rock, e: 0, life: [4, 8] });
+    const q = { x: u.x, y: .3, z: u.z };
+    fx.emit(40, { p: q, r: r * .6, h: .5, v: 1.2, up: 1.5, life: 1.5, size: .05, c: LEY.blue, c2: LEY.cyan, k: 5, drag: 1.5 });   // its motes
+    fx.emit(9, { p: q, r: r * .5, v: .6, up: 1.8, life: 1.25, size: .14, c: LEY.blue, k: 5, drag: 1.5 });   // its runes
+    fx.emit(15, { p: q, r: r * .5, v: .8, up: .8, life: 2, size: .7, grow: 1.8, c: LEY.smoke, smoke: true, a: .3, drag: 1.2 });
+    for (let k = 0; k < 8; k++) { const a = k * TAU / 8; fx.emit(1, { p: { x: u.x + Math.sin(a) * r * .4, y: .2, z: u.z + Math.cos(a) * r * .4 }, v: .4, up: 2.5, life: 2, size: .25, grow: 2, c: LEY.cyan, k: 3.6, drag: 1 }); }
+  }
   function leylines(dt) {
-    const L = onS('Leylines')?.dmg?.stats, Y = me.ley ||= { units: [], back: 0 }, clear = () => { Y.units.forEach(u => u.decal.remove()); Y.units = []; Y.more = 0; };
+    const L = onS('Leylines')?.dmg?.stats, Y = me.ley ||= { units: [], back: 0 };
+    const r = (L?.active_skill_base_area_of_effect_radius ?? 16) / 10, clear = ward => { Y.units.forEach(u => leyGone(u, r, ward)); Y.units = []; Y.more = 0; };
     if (!L) return clear();
-    const rev = L.skill_leylines_reveal_radius / 10, r = L.active_skill_base_area_of_effect_radius / 10, gap = L.skill_leylines_minimum_distance_between_leyline_ground_units / 10;
+    const rev = L.skill_leylines_reveal_radius / 10, gap = L.skill_leylines_minimum_distance_between_leyline_ground_units / 10;
     if (Y.units.length && dist(Y.c, pp) > rev) clear();
     if (!Y.units.length && time >= Y.back) {
       const a = rnd(TAU); Y.c = { x: pp.x, z: pp.z };
-      for (let k = -rev; k <= rev; k += gap) { const p = { x: pp.x + Math.sin(a) * k, z: pp.z + Math.cos(a) * k }; Y.units.push({ ...p, decal: fx.decal(p, r, 'patch', 'cold', { a: .35, k: 1 }) }); }
+      for (let k = -rev; k <= rev; k += gap) Y.units.push(leyUnit({ x: pp.x + Math.sin(a) * k, z: pp.z + Math.cos(a) * k }, r));
     }
-    Y.more = me.ward > 0 && Y.units.some(u => dist(u, pp) <= r) ? L['skill_leylines_spell_damage_+%_final'] : 0;
-    if (Y.more && (me.ward -= L.skill_leylines_ward_degeneration_per_minute / 60 * dt) <= 0) { me.ward = 0; clear(); Y.back = time + L.skill_leylines_respawn_time_ms / 1000; }
+    const on = me.ward > 0 && Y.units.find(u => dist(u, pp) <= r);
+    Y.more = on ? L['skill_leylines_spell_damage_+%_final'] : 0;
+    for (const u of Y.units) {   // its embers, streaks and runes rising
+      if (Math.random() < dt * 3) fx.emit(1, { p: { x: u.x, y: .1, z: u.z }, r: r * .8, up: .8, v: .2, life: rnd(1.5, 2.5), size: .05, c: LEY.cyan, c2: 'white', k: 3, drag: .5 });
+      if (Math.random() < dt * 1.5) { const q = around(u, r * .8); fx.streak(V(q.x, .05, q.z), V(q.x, rnd(.5, 1.2), q.z), LEY.cyan, rnd(.6, 1.2), .03, 1); }
+      if (Math.random() < dt * 1.2) fx.emit(1, { p: { x: u.x, y: .2, z: u.z }, r: r * .6, up: .6, life: 2, size: .12, c: LEY.cyan, k: 2, drag: .5 });
+      if (u === on) u.drain ||= fx.decal(u, r, 'disc', LEY.drain, { a: .3, k: 1.6, pulse: 6 }); else if (u.drain) { u.drain.remove(); u.drain = null; }
+    }
+    if (on) {   // you glow: ribbons about your legs, your Ward draining from your wrists
+      if (Math.random() < dt * 12) { const a = rnd(TAU); fx.streak(V(pp.x + Math.sin(a) * .3, .05, pp.z + Math.cos(a) * .3), V(pp.x + Math.sin(a) * .25, rnd(.7, 1.1), pp.z + Math.cos(a) * .25), LEY.cyan, 1.2, .025, 1); }
+      if (Math.random() < dt * 4) fx.emit(1, { p: { x: pp.x, y: 1, z: pp.z }, r: .5, h: .6, up: .3, life: 1.5, size: .1, c: LEY.blue, k: 5, drag: 1 });
+      if (Math.random() < dt * 10) { const h = hand(); fx.emit(1, { p: { x: h.x, y: h.y, z: h.z }, r: .05, v: .3, up: -1.2, life: .75, size: .05, c: LEY.drain, k: 3, drag: 1 }); }
+    }
+    if (Y.more && (me.ward -= L.skill_leylines_ward_degeneration_per_minute / 60 * dt) <= 0) { me.ward = 0; clear(true); Y.back = time + L.skill_leylines_respawn_time_ms / 1000; }
   }
   // Rite of Restoration, Sigil of Power: its Sigil (its limit, its duration); standing in it you regenerate its life and
   // have its more armour, evasion and energy shield per stage (Sigil of Power: its more spell damage per stage); the mana you spend in it gains a stage for each its % of your maximum,
