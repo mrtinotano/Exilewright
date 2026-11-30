@@ -1613,9 +1613,12 @@ export function initScene(el, api) {
     });
     later(.2, () => fx.ring(g, R * .2, R, DLIV.ring, .45, { a: .8, y: .3 }));
   }
+  function culled(d, S) {   // a Culling Strike: it dies, as culled (Horror's Flight, Culling Strike II)
+    me.culledAt = time; cullUp(S); if (sheet().uEv?.fearCull) me.fear = { n: Math.min(FEAR.max, (time < me.fear?.until ? me.fear.n : 0) + sheet().uEv.fearCull), until: time + FEAR.time };   /* Horror's Flight */ fx.text(over(d), t('Culling Strike'), css('blood'), .4); damage(d, d.life + d.es, S);
+  }
   function detonate(d, S) {
     const X = partOf(S, 'DetonateLivingExplodePlayer'), c = { x: d.pos.x, z: d.pos.z }, n = d.max * (X?.dmg.stats.corpse_explosion_monster_life_permillage_physical || 0) / 1000;
-    me.culledAt = time; cullUp(S); if (sheet().uEv?.fearCull) me.fear = { n: Math.min(FEAR.max, (time < me.fear?.until ? me.fear.n : 0) + sheet().uEv.fearCull), until: time + FEAR.time };   /* Horror's Flight */ fx.text(over(d), t('Culling Strike'), css('blood'), .4); damage(d, d.life + d.es, S);
+    culled(d, S);
     if (X) later(.05, () => { dlBlast(c, X.A); area(c, X.A, { ...X, mult: S.mult, src: 'detonate' }); lifeBlast(c, X.A, X, 'physical', n); });
     return true;
   }
@@ -1624,7 +1627,7 @@ export function initScene(el, api) {
     // Thrill of the Kill: culling a shocked enemy, its buff: its share of attack damage as extra lightning and its shock chance
     const TS = X.support_thrill_of_the_kill_buff_base_duration_ms / 1000;
     if (TS && d.st.shock > 0) { me.thrill = { X, until: time + TS }; setBuff({ label: api.info({ name: S.g.supports.find(n => /^Thrill of the Kill/.test(n)) }).label, c: css('lightning'), s: TS }); }
-    me.culledAt = time; cullUp(S); if (sheet().uEv?.fearCull) me.fear = { n: Math.min(FEAR.max, (time < me.fear?.until ? me.fear.n : 0) + sheet().uEv.fearCull), until: time + FEAR.time };   /* Horror's Flight */ fx.text(over(d), t('Culling Strike'), css('blood'), .4); damage(d, d.life + d.es, S);
+    culled(d, S);
     me.life = Math.min(me.maxL, me.life + me.maxL * (X['recover_%_maximum_life_on_cull'] || 0) / 100 + (X.active_skill_life_gained_on_cull || 0)); me.mana = Math.min(me.maxM, me.mana + me.maxM * (X['recover_%_maximum_mana_on_cull'] || 0) / 100);
     return true;
   }
@@ -7931,6 +7934,78 @@ export function initScene(el, api) {
     fx.disc(c, 1.2 * d.sc, HGC.dark, 1.5, { dark: true, a: .7, tex: 'soft', hold: .6, y: .04 }); fx.disc(c, 1.4 * d.sc, HGC.green, 1.5, { a: .35, tex: artTex('graveRune', RN + 'a'), hold: .6, k: 1.2, y: .045 }); fx.disc(c, 1.4 * d.sc, HGC.green, 1.5, { a: .7, tex: artTex('graveGlow', RN + 'e'), hold: .6, k: 2, y: .05 });   // its scorch (no alpha in its texture: a soft one), the rune, its glow
     fx.emit(10, { p: { x: c.x, y: .2, z: c.z }, r: .8 * d.sc, v: .2, up: .4, life: rnd(1.5, 5.5), size: .6, grow: 2, c: 0x1a1522, smoke: true, a: .4, drag: 1 });
   }
+  // His Vile Intrusion (its text): at its contact (vile_disruption.atl: 0.425 s) the enemy nearest your aim, if under the
+  // Culling Strike threshold, you teleport into and it explodes: destroyed, its physical hit over its area round it
+  // (Impaling, its stats); otherwise it takes its debuff for its duration, doing the same if it falls under the threshold
+  // meanwhile (tickDummy). With no enemy there, only its whiff
+  K.vile = S => {
+    const d = near(S.at, SIM.snap); hviSurge();
+    later(.425, () => {
+      if (!d || d.dead) return hviWhiff(d ? d.pos : S.at);
+      if (underCull(d, S)) hviBurst(d, S); else { d.vile = { until: time + durOf(S), S }; hviMark(d); }
+    });
+  };
+  function hviBurst(d, S) {
+    const c = { x: d.pos.x, z: d.pos.z }; d.vile = null;
+    hviWarp({ x: pp.x, z: pp.z }); pp.x = c.x; pp.z = c.z;   // into its body
+    culled(d, S); hviBlast(c, S.A); area(c, S.A, S);
+  }
+  // His Vile Intrusion's look (misc/uniques/weapons/twohandweapons/staves/viledisruption, The Unborn Lich's; no tutorial
+  // video). Casting, a surge in both hands for 0.44 s (surge.pet: ribbons for 0.8-1.2 s, soul ribbons for 0.3-0.5 s,
+  // sparks for 0.35-1.25 s), released till 0.65 s (surge_release: strings of sparks, smoke curling for 0.5-2.5 s). Its
+  // debuff (marker.pet): blood splashing for 1 s, a ring for 0.75 s and a shimmering one for 0.6 s, a flash for 0.125 s,
+  // a burst for 0.4 s, sparks for 1.1-1.5 s and smoke curling for 1.5-2.5 s. A whiff (whiff.pet): the same with no ring.
+  // Leaving (warp_up, 10 m tall): blood thrown up for 2 s, a burst for 0.25 s, a ring of blood on the ground for 2 s
+  // (0.004 / 0.029 / 0.001), ribbons for 0.6-1 s, smoke for 1.5-3.5 s and strings of sparks for 1.55-2.45 s. Landing
+  // (warp_down, explosion, explosion_aoe): a column of force for 0.13 s (10 / 6.08 / 1.65 emissive: its abyssal green), a
+  // flash for 0.33 s, ember strings for 0.6-2.6 s, a wave of dust for 0.55 s (0.45 grey); the body bursts: a half sphere of
+  // wind for 0.425 s (4 / 2.79 / 1.8), sparks for 0.085-2.3 s, a ring for 0.3 s, a ring of smoke for 2-4 s (0.037 / 0.048 /
+  // 0.074), blood (0.207 / 0.003 / 0.003) splashing for 1.5-2.5 s and in a wave for 1 s, its splash on the ground for 4 s,
+  // gibs for 4-8 s, debris for 3.5-6.5 s, abyssal flames for 0.2-1 s, spikes standing 5 s (Spike_3_Grp; green, tall
+  // and thin in the user's video of the game), the ground burnt dark green for 5 s (0.004 / 0.029 / 0.001); over its area a green glow for 1 s
+  // (0.651 / 5 / 0), a shockwave for 0.4 s, rings and a ripple for 0.5 s and embers for 0.7-4 s. note: counts, sizes and
+  // the spikes' shape the scene's; ribbons, sparks and smoke the staff's abyssal green where their colour is not in the files
+  const VIL = { glow: 0x21ff00, sss: 0x80ff30, force: 0x9bff2a, wind: 0xffb273, decal: 0x041d02, blood: 0x6a0505, smoke: 0x1e2537, dust: 0x737271, spike: 0x3f9a1c, meat: 0x6b1f1c, blade: new THREE.ConeGeometry(.06, 1.6, 4).translate(0, .8, 0) };
+  function hviSurge() {
+    for (let k = 0; k < 4; k++) later(k * .11, () => { const h = hand(); fx.glow(h, .45, VIL.sss, .15, 2.2); fx.emit(4, { p: h, r: .2, v: .6, up: .4, life: rnd(.35, 1.25), size: .03, c: VIL.sss, c2: 'white', k: 2.4, drag: 1 }); });
+    later(.44, () => { const h = hand(); fx.emit(10, { p: h, r: .1, v: 1.4, up: .5, life: rnd(.35, 1.25), size: .03, c: VIL.sss, c2: 'white', k: 2.4, drag: 1.5 }); fx.emit(4, { p: h, r: .1, v: .3, up: .6, life: rnd(.5, 2.5), size: .25, grow: 1.6, c: VIL.smoke, smoke: true, a: .3, drag: 1 }); });
+  }
+  function hviPuff(p, ring) {
+    const q = { x: p.x, y: 1, z: p.z };
+    if (ring) { fx.ring(p, .2, 1, VIL.glow, .75, { a: .8 }); later(.05, () => fx.ring(p, .3, 1.2, VIL.sss, .6, { a: .4 })); }
+    fx.flash(q, VIL.glow, 8, .125, 4); fx.glow(q, .6, VIL.sss, .4, 2.2);
+    fx.emit(8, { p: q, r: .2, v: 1.5, up: 1, life: 1, size: .12, c: VIL.blood, k: 1, g: 6, drag: 1 });
+    fx.emit(12, { p: q, r: .3, v: 1.2, up: .8, life: rnd(1.1, 1.5), size: .03, c: VIL.sss, c2: 'white', k: 2.4, drag: 1.5 });
+    fx.emit(3, { p: { x: p.x, y: .3, z: p.z }, r: .3, v: .2, up: .7, life: rnd(1.5, 2.5), size: .4, grow: 1.8, c: VIL.smoke, smoke: true, a: .35, drag: 1 });
+  }
+  const hviMark = d => hviPuff(d.pos, true), hviWhiff = p => hviPuff(p, false);
+  function hviWarp(p) {
+    const g = { x: p.x, y: .2, z: p.z };
+    for (let k = 0; k < 6; k++) fx.streak(V(p.x + rnd(-.3, .3), .2, p.z + rnd(-.3, .3)), V(p.x + rnd(-.6, .6), rnd(6, 10), p.z + rnd(-.6, .6)), k % 2 ? VIL.blood : VIL.sss, rnd(.6, 1), .06, .8);
+    fx.ball({ x: p.x, y: 1, z: p.z }, .8, VIL.sss, .25, 2); fx.ring(p, .2, 1.2, VIL.glow, .25, { a: .8 });
+    fx.disc(p, 1, VIL.decal, 2, { dark: true, tex: 'patch', a: .8, hold: .6 });
+    fx.emit(5, { p: g, r: .4, v: .3, up: 1, life: rnd(1.5, 3.5), size: .4, grow: 1.8, c: VIL.smoke, smoke: true, a: .35, drag: 1 });
+    fx.emit(20, { p: g, r: .4, v: 1.5, up: 3, life: rnd(1.55, 2.45), size: .03, c: VIL.sss, c2: 'white', k: 2.4, drag: 1.5 });
+  }
+  function hviBlast(c, R) {
+    const q = { x: c.x, y: .8, z: c.z }, g = { x: c.x, y: .2, z: c.z };
+    fx.pillar(c, .5, 4, VIL.force, .13, 3); fx.flash(q, VIL.glow, 30, .33, 8); fx.ring(c, .3, R * .6, VIL.dust, .55, { a: .5 }); shake = Math.max(shake, .5);   // landing
+    fx.emit(25, { p: q, r: .3, v: 2.5, up: 2, life: rnd(.6, 2.6), size: .03, c: VIL.sss, c2: 'white', k: 2.4, drag: 1.5 });
+    fx.ball(q, R * .35, VIL.wind, .425, 2); fx.ring(c, R * .2, R * .7, VIL.wind, .3, { a: .7 });   // the body bursts
+    fx.emit(40, { p: q, r: .2, v: R * 2, up: 3, life: rnd(.085, 2.3), size: .04, c: VIL.wind, c2: 'white', k: 2.6, g: 5, drag: 1.5 });
+    fx.emit(10, { p: g, r: .5, v: R * .6, up: .3, life: rnd(2, 4), size: .7, grow: 2, c: VIL.smoke, smoke: true, a: .4, drag: 1.5, flat: true });
+    fx.emit(24, { p: q, r: .3, v: 3, up: 3, life: rnd(1.5, 2.5), size: .14, c: VIL.blood, k: 1, g: 9, drag: .5 });   // blood
+    fx.emit(14, { p: q, r: .3, v: 2.5, up: 3.5, life: rnd(4, 8), size: .16, c: VIL.meat, k: 1, g: 9, drag: .5 });   // gibs
+    fx.emit(12, { p: g, r: .4, v: 2, up: 2, life: rnd(3.5, 6.5), size: .1, c: 0x3a3430, k: 1, g: 9, drag: .5 });   // debris
+    fx.emit(14, { p: g, r: R * .3, v: .4, up: 2.5, life: rnd(.2, 1), size: .4, c: VIL.glow, c2: VIL.sss, k: 2.2, drag: 1 });   // abyssal flames
+    fx.disc(c, R * .7, VIL.decal, 5, { dark: true, tex: 'cracks', a: .85, hold: .7, y: .03 }); fx.disc(c, R * .35, VIL.blood, 4, { dark: true, tex: 'patch', a: .8, hold: .7, y: .032 });
+    fx.ball(q, R, VIL.glow, .4, 2); fx.glow(q, R * .8, VIL.glow, 1, 2.2); later(.05, () => { fx.ring(c, R * .3, R, VIL.glow, .4, { a: .8 }); fx.ring(c, R * .5, R, VIL.sss, .5, { a: .4 }); });   // over its area
+    fx.emit(20, { p: g, r: R * .8, v: .4, up: 1, life: rnd(.7, 4), size: .04, c: VIL.sss, c2: 'white', k: 2.4, drag: 1 });
+    const sp = new THREE.Group(), mat = new THREE.MeshStandardMaterial({ color: VIL.spike, emissive: VIL.glow, emissiveIntensity: .25, roughness: .7, flatShading: true });   // its spikes, green (the user's video of the game)
+    for (let k = 0; k < 16; k++) { const a = rnd(TAU), r = rnd(.1, 1) * R * .35, m = new THREE.Mesh(VIL.blade, mat); m.position.set(Math.cos(a) * r, 0, Math.sin(a) * r); m.rotation.set(Math.sin(a) * r * .5, 0, -Math.cos(a) * r * .5); m.scale.setScalar(rnd(.6, 1.3)); m.castShadow = true; sp.add(m); }
+    sp.position.set(c.x, -1.6, c.z);
+    thing(sp, 5, { tick(dt, e) { sp.position.y = e.s < .15 ? -1.6 * (1 - e.s / .15) : e.s > 4.6 ? -(e.s - 4.6) * 4 : 0; } });
+  }
   function hgcCatch(d) {
     const q = chest(d);
     fx.ball(q, .9 * d.sc, HGC.dark, 1, 1); fx.glow(q, 1.4 * d.sc, HGC.violet, 1, 2.4);   // sucked in
@@ -9388,6 +9463,7 @@ export function initScene(el, api) {
     if ((d.calm += dt) * 1000 > GAME.poise_decay_delay_ms) for (const k in d.bar) d.bar[k] = Math.max(0, d.bar[k] - GAME.poise_decay_per_second * dt);
     if (d.curse && (d.curse.s -= dt) <= 0) { const KC = d.curse.S?.dmg?.sum?.apply_unaffected_by_pacifying_curses_for_x_ms_on_curse_expiry; if (KC) d.noPac = time + KC / 1000; d.curse = d.hexes?.pop() || null; }   // Kalisa's Crescendo: not Pacified again for its time
     if (d.hexes?.length) d.hexes = d.hexes.filter(u => (u.s -= dt) > 0);
+    if (d.vile && !d.dead) { if (time > d.vile.until) d.vile = null; else if (underCull(d, d.vile.S)) hviBurst(d, d.vile.S); }   // His Vile Intrusion's debuff
     if (!d.dead && d.grave > time && Math.random() < dt * 22) { const q = chest(d), r = .45 * d.sc;   // His Grave Command's wisps and ghost flames on it (hgcCatch)
       fx.emit(1, { p: q, r, h: d.sc, v: .2, up: .8, life: rnd(.5, 2.5), size: .045, c: HGC.wisp, c2: HGC.green, k: 2.4, drag: 1 });
       fx.emit(1, { p: { x: q.x, y: .3, z: q.z }, r, v: .1, up: 1.2, life: rnd(1, 1.5), size: .5, c: HGC.ghost, c2: HGC.violet, k: 2.2, drag: 1 }); }
