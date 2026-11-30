@@ -7121,9 +7121,10 @@ export function initScene(el, api) {
   // 0.525 s (its emissive 11.5 / 16.5 / 20), a shockwave for 0.2-0.6 s and glass shards for 2.5-3.5 s; destroyed, it
   // shatters (end: glass shards for 2.5-3.5 s, a shimmer and a blur rising for 0.35-0.65 s, smoke for 0.6-1.2 s, wisps
   // for 0.75-1.75 s, a flare wave for 1.25 s). note: the bell's profile, counts and sizes the scene's
-  // The user's video of the game: each bell appears in front of you, towards where you face, a couple of metres away,
-  // standing on the ground, a block of icy glass about your waist's height. note: the distance and spread the video's
-  const ahead = () => { const a = facing + rnd(-.8, .8), r = rnd(1.6, 2.6); return { x: pp.x + Math.sin(a) * r, z: pp.z + Math.cos(a) * r }; };
+  // The user's video of the game: each bell appears in front of you, towards where you face, 3-5 m away (from its
+  // secondary radius, 3 m, out to half as far again), standing on the ground, a block of icy glass about your waist's
+  // height. note: the half again and the spread the video's
+  const ahead = st => { const a = facing + rnd(-.8, .8), r = st.active_skill_base_secondary_area_of_effect_radius / 10 * rnd(1, 1.5); return { x: pp.x + Math.sin(a) * r, z: pp.z + Math.cos(a) * r }; };
   const BLL = { glass: 0x80c4ff, wave: 0xa3c4ed, oomph: 0x93d3ff, dust: 0xebebeb, smoke: 0x4f4f4f };
   const BELL = new THREE.LatheGeometry([[0, .62], [.08, .61], [.14, .55], [.17, .42], [.19, .28], [.23, .14], [.3, .04], [.34, 0]].map(([x, y]) => new THREE.Vector2(x, y)), 18);
   function bellOut(p) {   // its emerging
@@ -7153,10 +7154,10 @@ export function initScene(el, api) {
   }
   function bells(dt) {
     const S = onS('Hollow Focus'), st = S?.dmg?.stats; if (!st) return;
-    for (const o of objs) if (o.bell && !o.dead && dist(o.pos, pp) > st.bell_distance_limit_for_recall / 10) { const q = ahead(); o.pos.set(q.x, 0, q.z); }
+    for (const o of objs) if (o.bell && !o.dead && dist(o.pos, pp) > st.bell_distance_limit_for_recall / 10) { const q = ahead(st); o.pos.set(q.x, 0, q.z); }
     if ((me.bellIn = (me.bellIn ?? 0) - dt) > 0) return;
     me.bellIn = st.base_cooldown_modifiable_repeat_interval_ms / 1000; limit(o => o.bell, st.spectral_bells_maximum_active_bells);
-    const g = holder(ahead()), m = new THREE.Mesh(BELL, new THREE.MeshStandardMaterial({ color: 0x9fd0ff, emissive: 0x3c86d4, emissiveIntensity: 1, roughness: .2, metalness: .3, transparent: true, opacity: .8, side: THREE.DoubleSide, depthWrite: false }));
+    const g = holder(ahead(st)), m = new THREE.Mesh(BELL, new THREE.MeshStandardMaterial({ color: 0x9fd0ff, emissive: 0x3c86d4, emissiveIntensity: 1, roughness: .2, metalness: .3, transparent: true, opacity: .8, side: THREE.DoubleSide, depthWrite: false }));
     m.position.y = .1; m.scale.setScalar(1.6); g.add(m); bellOut(g.position);
     let hits = 0, next = 0;
     const e = thing(g, st.base_secondary_skill_effect_duration / 1000, { name: S.name, bell: true, r: .4,
