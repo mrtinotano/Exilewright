@@ -2192,7 +2192,6 @@ export function initScene(el, api) {
       return lifeBlast(p, b.A, X, 'physical', blood * BL / 100);
     }
     if (T.name === 'Herald of Ice') { hoiBurst(p, b.A); area(p, b.A, { ...S, ail: [] }); }   // its own radius; it cannot Freeze (its flag)
-    else boom(p, SIM.heraldR, S);
   }
   const revive = d => { restore(d); fx.ring(d.pos, 1.2 * d.sc, .3, 'gold', .4, { a: .5 }); };
   const corpses = (p, r) => dummies.filter(d => d.corpse > 0 && dist(d.pos, p) <= r);
@@ -5746,8 +5745,7 @@ export function initScene(el, api) {
       }
       else if (S.kind === 'minion' && !S.dmg?.stats?.skill_raging_spirits_max_per_action && !S.dmg?.stats?.max_azmerian_swarms && !S.dmg?.stats?.maximum_corpse_beetles_allowed && !S.dmg?.stats?.base_number_of_verisium_runes_allowed) for (let i = 0; i < (k === 'Rhoa Mount' || k === 'Spectre: {0}' || S.dmg.cmd ? 1 : S.dmg.stats?.skill_wolf_pack_size || S.dmg.stats?.skill_hyena_cackle_size || S.dmg.stats?.skill_desired_amount_override || 2); i++) T.objs.push(minion(S, { x: pp.x + rnd(-1.5, 1.5), z: pp.z + rnd(-1.5, 1.5) }, Infinity, k === 'Azmerian Wolf' ? { look: wolfLook() } : k === 'Wolf Pack' ? { look: wolfLook(WOLFC, 1.2, wolfIn) } : k === 'Cackling Companions' ? { look: hyenaLook(S) } : {}));
       // (Alchemist's Boon, Align Fate: nothing on you while they are on, as the game's: only what they do, fx.boon, visage)
-      else if (['Herald of Ash', 'Herald of Blood', 'Herald of Ice', 'Herald of Plague', 'Herald of the Royal Queen', 'Herald of Thunder'].includes(k));   // their look: their weapons' embers, blood, frost and venom (hoaBurst, hobBurst, hoiBurst, hpSpread); the Royal Queen's buff (atziri_herald) has none, only Herald of Blood's explosion
-      else if (S.kind === 'herald') T.decal = fx.decal(pp, .9, 'rune', S.el, { a: .7, spin: 1.5 });
+      else if (S.kind === 'herald');   // their look: their weapons' embers, blood, frost, venom and sparks (hoaBurst, hobBurst, hoiBurst, hpSpread, hotBolt); the Royal Queen's buff (atziri_herald) has none, only Herald of Blood's explosion
       // Heart of Ice: a frosted ring round your Presence (aura_chilling.pet's one ring, its colour 1.3 / 1.58 / 2)
       else if (k === 'Heart of Ice') T.decal = fx.decal(pp, sheet().overgrow.r, 'ring', 0xa6c9ff, { a: .6, rot: 0 });
       else if (!NOMARK.has(k)) { T.R = S.kind === 'field' ? S.A : S.R; T.decal = fx.decal(pp, T.R || 1.1, T.R ? 'outline' : 'ring', S.el, { a: .45, rot: 0 }); }
@@ -10478,11 +10476,9 @@ export function initScene(el, api) {
         const h = hand(); if (Math.random() < dt * 20) fx.bolt(V(h.x + rnd(-.2, .2), h.y + rnd(-.2, .2), h.z + rnd(-.2, .2)), V(h.x + rnd(-.2, .2), h.y + rnd(-.2, .2), h.z + rnd(-.2, .2)), HOT.spark, rnd(.065, .715) / 3, .015, .3);
         if (me.storm?.n > 0 && Math.random() < dt * 8) { const a = rnd(TAU); fx.bolt(V(h.x + Math.cos(a) * 1.2, h.y + rnd(-.4, .8), h.z + Math.sin(a) * 1.2), V(h.x, h.y, h.z), HOT.attract, rnd(.4, .8) / 2, .025, .35); fx.glow(h, .5, HOT.lit, .2, 3); }
       }
-      else if (k === 'Herald of the Royal Queen');   // nothing on your weapon (its buff visual has no weapon effect)
       else if (k === 'Herald of Plague') { if (Math.random() < dt * 10) fx.emit(1, { p: hand(), r: .1, v: .05, life: rnd(.5, 1), size: .04, c: HPL.drip, k: 1.6, g: 4, drag: .5 }); }   // its venom dripping
       else if (k === 'Herald of Ice') { if (Math.random() < dt * 16) fx.emit(1, { p: hand(), r: .15, v: .15, up: .3, life: rnd(1, 2), size: .04, c: HOI.snow, c2: HOI.snow2, k: 2.4, drag: 1 }); if (Math.random() < dt * 8) fx.emit(1, { p: hand(), r: .1, v: 0, life: 1, size: .07, c: HOI.shard, k: 2 }); }   // its embers and shards
       else if (k === 'Herald of Ash') { if (Math.random() < dt * 20) fx.emit(1, { p: hand(), r: .15, v: .15, up: .4, life: rnd(1.8, 2.5), size: .035, c: HOA.ember, k: 2.4, drag: 1 }); }
-      else if (T.kind === 'herald' && Math.random() < dt * 14) { const a = time * 3 + rnd(TAU); fx.emit(1, { p: { x: pp.x + Math.cos(a) * .8, y: rnd(.2, 1.8), z: pp.z + Math.sin(a) * .8 }, v: .1, up: .8, life: .6, size: .16, c: T.el }); }
       if (T.kind === 'field') for (const d of dummies) if (!d.dead && dist(d.pos, pp) <= T.R + SIM.body) d.flash = Math.max(d.flash, .06);
     }
     for (let i = empower.length - 1; i >= 0; i--) if (empower[i].s != null && (empower[i].s -= dt) <= 0) empower.splice(i, 1);
