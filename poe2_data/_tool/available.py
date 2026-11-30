@@ -1065,7 +1065,7 @@ save('bulk.json', bulk)
 # --- monsters of the 3D scene (enemies.js): every monster with its own multipliers, resistances and skills, and the
 # per-level tables that turn the multipliers into life, armour, evasion, accuracy and damage
 ELEMENTS = ('physical', 'fire', 'cold', 'lightning', 'chaos')
-KEEP = re.compile(r'area_of_effect|radius|number_of_(?:additional_)?projectiles|number_of_chains|base_skill_effect_duration|'
+KEEP = re.compile(r'area_of_effect|radius|number_of_(?:additional_)?projectiles|number_of_chains|base_skill_effect_duration|maximum_number_of_stages|'
                   r'chance_to_(?:poison|bleed)|ignite_chance|shock_chance|freeze|maim|knockback|_damage_\+%_final|'
                   r'^(?:active_skill_|melee_)?hit_damage_stun_multiplier_\+%(?:_final)?$|^base_stun_duration_\+%$')
 filled = lambda d: {k: v for k, v in d.items() if v not in (None, {}, [], '', 0, False)}

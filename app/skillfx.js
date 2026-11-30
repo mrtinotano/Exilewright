@@ -79,6 +79,7 @@ const NAMED = {
   'Incendiary Shot': { aoe: false, explodes: false },
   'Permafrost Bolts': { aoe: false, explodes: false },   // its area is the cone behind its final target (scene.js incCone)
   'Frostbolt': { aoe: false, explodes: false },   // it pierces; its explosion is its part's, at the end of its flight (scene.js)
+  "Kelari's Judgment": { stages: true, ownStages: true },   // channelled to its stages, released to slam (scene.js kjHold)
   'Frost Darts': { aoe: false },   // its darts hit one enemy; its areas are its parts' (the explosion, the ice chunks: scene.js darts)
   'Volatile Dead': { kind: 'volatile' }, 'Bitter Dead': { kind: 'volatile' },
   'Temper Weapon': { kind: 'temper' },

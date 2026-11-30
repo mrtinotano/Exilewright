@@ -3250,8 +3250,7 @@ export function initScene(el, api) {
   // starts your energy shield's recharge at once; a Command to Navira grants her gem's increased mana regeneration for
   // her wave's duration (Navira's Calming); Ruzhan deals his gem's more damage per damaging skill you used Recently.
   // note: not in the data, so left out: the delay of Ruzhan's Brand (it explodes as it is placed), how many runes Ruzhan's
-  // Trap spreads and knives Kelari's Brutality throws (one hit each over the area), the stages of Kelari's Judgment
-  // (one), what Navira's Embrace absorbs, Navira's Oasis, the recharge rate of Navira's Well, whether Navira's Fracturing
+  // Trap spreads and knives Kelari's Brutality throws (one hit each over the area), what Navira's Embrace absorbs, Navira's Oasis, the recharge rate of Navira's Well, whether Navira's Fracturing
   // uses up the ground (it stays)
   const damaging = S => Object.keys({ ...S.dmg?.hits, ...S.dmg?.dot }).length > 0;
   const djMore = st => 1 + (st['djinn_damage_+%_final_per_number_of_damaging_skills_my_parent_has_used_recently'] || 0) * used.filter(u => u.dmg && !u.cmd && time - u.t <= RECENT).length / 100;   // Ruzhan's
@@ -3260,7 +3259,8 @@ export function initScene(el, api) {
     if (!e) return toast(t('{0} needs a minion', S.label));
     const ost = onS(C.owner)?.dmg?.stats || {}, rad = s => (s?.const?.active_skill_base_area_of_effect_radius || s?.const?.active_skill_base_secondary_area_of_effect_radius || 0) / 10, r0 = rad(sets[0]);
     const part = i => { const h = C.hits[i] || {}, els = Object.keys(h); return els.length ? { ...S, src: 'minionHit', els, el: els[0], aoe: true, A: rad(sets[i + 1]) || SIM.area, dmg: { ...S.dmg, hits: h, ail: C.ail[i], stats: ost, trig: [] }, mult: S.mult * djMore(ost) } : null; };
-    const TP = key === 'ExplosiveTeleportSandDjinn', CL = TP && me.djClone, seq = CL && !CL.dead ? CL.n + 1 : 0;
+    const KJ = key === 'HandSlamSandDjinn' && kjStage(S), TP = key === 'ExplosiveTeleportSandDjinn', CL = TP && me.djClone, seq = CL && !CL.dead ? CL.n + 1 : 0;
+    if (KJ && me.kj) { me.kj.until = time + C.cast + .2; later(Math.max(0, C.cast - KJF), () => { if (me.kj) me.kj.fall = time; }); }
     if (TP) later(C.cast * .35, () => { if (e.dead) return; const o = { x: e.pos.x, z: e.pos.z }; kelWarp(o); me.djClone = kelClone(o, sets[0].const.base_skill_effect_duration / 1000, S.name); me.djClone.n = seq; e.pos.x = at.x; e.pos.z = at.z; kelWarp(at); });   // Kelari's Deception: she teleports to the target, her clone left where she stood
     if (C.owner === 'Navira, the Last Mirage') { me.navira = { until: time + monSkill('PassiveTriggeredManaWaveWaterDjinn').sets[0].const.base_skill_effect_duration / 1000, v: ost['water_djinn_mana_wave_mana_regeneration_rate_+%'] || 0 }; fx.ring(e.pos, .3, 2.5, 'cold', .5); }
     later(C.cast, () => {
@@ -3269,7 +3269,7 @@ export function initScene(el, api) {
       if (seq) { const X = part(0), c = { x: CL.pos.x, z: CL.pos.z }; kelBlast(c, r0); kelShatter(c); area(c, r0, { ...X, mult: X.mult * (1 + sets[0].const['djinn_damage_+%_final_per_teleport_in_sequence'] * seq / 100) }); CL.dead = true; }
       sets.forEach((s, i) => { const X = part(i), n = s.const?.base_number_of_projectiles; if (!X) return;
         if (n > 1) { for (let k = 0; k < n; k++) later(k < n / 2 ? 0 : .35, () => { const a = Math.atan2(at.x - e.pos.x, at.z - e.pos.z) + rnd(-.35, .35); shoot(X, { x: e.pos.x, z: e.pos.z }, Math.sin(a), Math.cos(a)); }); return; }
-        later(i * .4, () => { if (key === 'ChilledGroundBurstWaterDjinn') { for (const d of inside(e.pos, r0)) if (grounds.some(g => !g.dead && g.type === 'chilled' && dist(g, d.pos) <= g.r)) { fx.explode(d.pos, 1, X.el, {}); hit(d, X); } } else if (TP) { kelBlast(at, r0); area(at, r0, X); } else boom(at, Math.max(rad(s), r0) || SIM.area, X); }); });
+        later(i * .4, () => { if (key === 'ChilledGroundBurstWaterDjinn') { for (const d of inside(e.pos, r0)) if (grounds.some(g => !g.dead && g.type === 'chilled' && dist(g, d.pos) <= g.r)) { fx.explode(d.pos, 1, X.el, {}); hit(d, X); } } else if (TP) { kelBlast(at, r0); area(at, r0, X); } else if (KJ) { const R = r0 * Math.sqrt(1 + KJ.area / 100); kjSlam(at, R); area(at, R, { ...X, mult: X.mult * KJ.more }); } else boom(at, Math.max(rad(s), r0) || SIM.area, X); }); });
       if (key === 'MeteorFireDjinn') { e.pos.x = at.x; e.pos.z = at.z; }   // Ruzhan's Reckoning: he teleports there
     });
     say(S.label, S.el);
@@ -8803,6 +8803,41 @@ export function initScene(el, api) {
     f.group.position.set(p.x, 0, p.z);
     return thing(f.group, dur, { name, end: e => kelShatter(e.pos), off: () => m.dispose() });
   }
+  // Kelari's Judgment (HandSlamSandDjinn): channelled with her, a stage each her cast time up to its most; a curved blade of
+  // hers (sandknife_clr: steel 0.41) hangs over the target for each, glowing at its edge (daggerCrusher: 2.5 / 1.78 / 1.12),
+  // a ring of obsidian sand swirling under them its shockwaves' length and golden ribbons (daggerCrusher_01.pet: 1024 of
+  // it for 0.5-1 s, 16 ribbons in two trails); on release they plunge (crush_01: contact at 0.16 s) and each sends out its
+  // shockwave: its more damage per stage after the first, and its area from its least to its most, more per stage
+  const KJF = .16, KJC = { steel: 0xa8a6a6, glow: 0xffb673, sand: 0x18181a };
+  const kjStage = S => { const st = monSkill('HandSlamSandDjinn').sets[0].const, n = Math.min(st.sand_djinn_hand_slam_maximum_number_of_stages || 1, 1 + Math.floor((S.held || 0) / S.dmg.cmd.cast));
+    return { n, more: 1 + st['djinn_hand_slam_damage_+%_final_per_additional_stage'] * (n - 1) / 100, area: Math.min(st['djinn_hand_slam_maximum_area_of_effect_+%_final'], st['djinn_hand_slam_minimum_area_of_effect_+%_final'] + st['djinn_hand_slam_area_of_effect_+%_final_per_additional_stage'] * (n - 1)) }; };
+  function kjHold(b, s) {
+    const K = me.kj ||= { blades: [] }, n = kjStage({ ...b, held: s }).n, R = (monSkill('HandSlamSandDjinn').sets[0].const.active_skill_base_area_of_effect_radius / 10) * Math.sqrt(1 + kjStage({ ...b, held: s }).area / 100);
+    K.at = { x: cursor.x, z: cursor.z }; K.until = time + .15; K.R = R;
+    while (K.blades.length < n) {
+      const g = new THREE.Group(), m = new THREE.Mesh(new THREE.ConeGeometry(.11, 1.3, 4), new THREE.MeshStandardMaterial({ color: KJC.steel, metalness: .8, roughness: .3, emissive: KJC.glow, emissiveIntensity: .25 }));
+      m.scale.set(1, 1, .25); m.rotation.x = Math.PI; m.rotation.z = .18; g.add(m); g.add(fx.orb(KJC.glow, .05)); const k = K.blades.length;
+      fx.flash({ x: K.at.x, y: 2.4, z: K.at.z }, KJC.glow, 1.2, .2, 2);
+      K.blades.push(thing(g, Infinity, { tick: (dt, e) => {
+        const T = me.kj, a = k * TAU / Math.max(4, n) + time * .3, d = k ? T.R * .45 : 0;
+        if (!T || time > T.until) { e.dead = true; return; }
+        const f = T.fall ? Math.min(1, (time - T.fall) / KJF) : 0;
+        g.position.set(T.at.x + Math.sin(a) * d, (2.4 + Math.sin(time * 3 + k) * .08) * (1 - f) + .5 * f, T.at.z + Math.cos(a) * d);
+      }, off: () => { m.geometry.dispose(); m.material.dispose(); } }));
+    }
+    if (!K.fall) {
+      for (let i = 0; i < 6; i++) { const a = rnd(TAU); fx.emit(1, { p: { x: K.at.x + Math.sin(a) * R, y: .15, z: K.at.z + Math.cos(a) * R }, r: .15, v: .6, up: .4, life: rnd(.5, 1), size: .35, grow: 1.4, c: KJC.sand, smoke: true, a: .7, drag: 1 }); }
+      if (Math.random() < .5) { const a = rnd(TAU); fx.emit(1, { p: { x: K.at.x + Math.sin(a) * R * .7, y: rnd(.2, 2.2), z: K.at.z + Math.cos(a) * R * .7 }, v: .8, life: 1, size: .07, c: KJC.glow, k: 2, drag: .5 }); }
+    }
+  }
+  function kjSlam(c, R) {
+    const K = me.kj; me.kj = null;
+    for (const e of K?.blades || []) { const p = e.pos; e.dead = true; fx.flash({ x: p.x, y: .3, z: p.z }, KJC.glow, 1.6, .2, 2.4);
+      fx.ring(p, .2, R, KJC.glow, .35, { a: .7, k: 1.8 }); fx.ring(p, .2, R * .9, KJC.sand, .9, { a: .8, k: 1 });
+      fx.emit(40, { p: { x: p.x, y: .2, z: p.z }, r: .3, v: R * 1.6, flat: true, up: .6, life: rnd(.5, 1), size: .45, grow: 1.6, c: KJC.sand, smoke: true, a: .7, drag: 1.6 });
+      fx.emit(14, { p: { x: p.x, y: .4, z: p.z }, r: .2, v: R * 2, up: 2, life: .6, size: .06, c: KJC.glow, k: 2.4, drag: 1 }); }
+    shake = Math.max(shake, .25);
+  }
   // Time Freeze: time stops for the enemies in its area, for its duration, halved for each time it was stopped for them
   // within its resistance duration (its text). note: their ailments do not pause here
   K.tfreeze = S => {
@@ -11229,6 +11264,7 @@ export function initScene(el, api) {
       else if (b?.name === 'Detonating Arrow') daCharge(charge, Math.min(1, charge.s / 1.6), dt);
       else if (b?.dmg?.stats?.flameblast_maximum_stages) fbCharge(b, charge, dt);
       else if (b?.name === 'Gathering Storm') gsCharge(charge, dt);
+      else if (b?.dmg?.cmd?.key === 'HandSlamSandDjinn') kjHold(b, charge.s);
       else if (b) fx.emit(2, { p: { x: h.x + rnd(-1, 1), y: h.y + rnd(-.6, .6), z: h.z + rnd(-1, 1) }, dir: V(0, 0, 0), v: .3, life: .3, size: .16 + Math.min(1, charge.s) * .16, c: b.el, c2: 'white' });
     } else if (held && !move && cd <= 0) fire(held.i);
 
