@@ -3269,7 +3269,7 @@ export function initScene(el, api) {
       if (seq) { const X = part(0), c = { x: CL.pos.x, z: CL.pos.z }; kelBlast(c, r0); kelShatter(c); area(c, r0, { ...X, mult: X.mult * (1 + sets[0].const['djinn_damage_+%_final_per_teleport_in_sequence'] * seq / 100) }); CL.dead = true; }
       sets.forEach((s, i) => { const X = part(i), n = s.const?.base_number_of_projectiles; if (!X) return;
         if (n > 1) { for (let k = 0; k < n; k++) later(k < n / 2 ? 0 : .35, () => { const a = Math.atan2(at.x - e.pos.x, at.z - e.pos.z) + rnd(-.35, .35); shoot(X, { x: e.pos.x, z: e.pos.z }, Math.sin(a), Math.cos(a)); }); return; }
-        later(i * .4, () => { if (key === 'ChilledGroundBurstWaterDjinn') { for (const d of inside(e.pos, r0)) if (grounds.some(g => !g.dead && g.type === 'chilled' && dist(g, d.pos) <= g.r)) { fx.explode(d.pos, 1, X.el, {}); hit(d, X); } } else if (TP) { kelBlast(at, r0); area(at, r0, X); } else if (KJ) kjSlam(at, r0 * Math.sqrt(1 + KJ.area / 100), { ...X, mult: X.mult * KJ.more }); else boom(at, Math.max(rad(s), r0) || SIM.area, X); }); });
+        later(i * .4, () => { if (key === 'ChilledGroundBurstWaterDjinn') { for (const d of inside(e.pos, r0)) if (grounds.some(g => !g.dead && g.type === 'chilled' && dist(g, d.pos) <= g.r)) { fx.explode(d.pos, 1, X.el, {}); hit(d, X); } } else if (TP) { kelBlast(at, r0); area(at, r0, X); } else if (KJ) kjSlam(r0 * Math.sqrt(1 + KJ.area / 100), { ...X, mult: X.mult * KJ.more }); else boom(at, Math.max(rad(s), r0) || SIM.area, X); }); });
       if (key === 'MeteorFireDjinn') { e.pos.x = at.x; e.pos.z = at.z; }   // Ruzhan's Reckoning: he teleports there
     });
     say(S.label, S.el);
@@ -8827,14 +8827,14 @@ export function initScene(el, api) {
         g.position.set(T.at.x + e.dir.x * KJR, (1.3 + Math.sin(time * 3 + k) * .06) * (1 - f) + .45 * f, T.at.z + e.dir.z * KJR);
         g.rotation.set(0, a, 0); m.rotation.set(Math.PI / 2 + f * Math.PI / 2, 0, .25 * (1 - f));   // points outward, then down
       }, off: () => { m.geometry.dispose(); m.material.dispose(); } }));
-      fx.flash({ x: K.at.x + Math.sin(K.a0 + k) * KJR, y: 1.3, z: K.at.z + Math.cos(K.a0 + k) * KJR }, KJC.glow, .8, .2, 2);
+      fx.flash({ x: K.at.x + Math.sin(K.a0 + k * TAU / n) * KJR, y: 1.3, z: K.at.z + Math.cos(K.a0 + k * TAU / n) * KJR }, KJC.glow, .8, .2, 2);
     }
     if (!K.fall) {
       for (let i = 0; i < 6; i++) { const a = rnd(TAU); fx.emit(1, { p: { x: K.at.x + Math.sin(a) * KJR, y: .15, z: K.at.z + Math.cos(a) * KJR }, r: .25, v: .6, up: .4, life: rnd(.5, 1), size: .35, grow: 1.4, c: KJC.sand, smoke: true, a: .7, drag: 1 }); }
       if (Math.random() < .5) { const a = rnd(TAU); fx.emit(1, { p: { x: K.at.x + Math.sin(a) * KJR, y: rnd(.4, 1.8), z: K.at.z + Math.cos(a) * KJR }, v: .8, life: 1, size: .07, c: KJC.glow, k: 2, drag: .5 }); }
     }
   }
-  function kjSlam(c, L, X) {
+  function kjSlam(L, X) {
     const K = me.kj; me.kj = null; const seen = new Set();
     for (const e of K?.blades || []) {
       const p = { x: e.pos.x, z: e.pos.z }, d = e.dir, q = { x: p.x + d.x * L, z: p.z + d.z * L }; e.dead = true;
