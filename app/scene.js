@@ -7947,13 +7947,18 @@ export function initScene(el, api) {
       if (underCull(d, S)) hviBurst(d, S); else { d.vile = { until: time + durOf(S), S }; hviMark(d); }
     });
   };
-  // His Winnowing Flame (its text): an abyssal scythe sweeps across the targeted area; at its contact (kulemak_reap.atl:
-  // 0.527 s) its fire damage over its area (its Ignites consumed for pillars: hit()). Each use sweeps the other way
-  // (sweep_left / sweep_right)
+  // His Winnowing Flame (its text): an abyssal scythe sweeps from you across the targeted side, 180 degrees at its area's
+  // radius (its melee_trail: attack_180, PrimaryRadius); at its contact (kulemak_reap.atl: 0.527 s) its fire damage to
+  // the enemies in that half (its Ignites consumed for pillars: hit()). Each use sweeps the other way (sweep_left /
+  // sweep_right). Aimed past its reach you hop forward first (its _dash animations; the user's video).
+  // ponytail: the hop's length is in its animation, not in the data: here what brings the aim within reach, at most its
+  // radius
   let hwfSide = 1;
   K.winnow = S => {
-    const c = { x: S.at.x, z: S.at.z }, side = hwfSide = -hwfSide;
-    hwfSurge(); later(.45, () => hwfSweep(c, S.A, side)); later(.527, () => area(c, S.A, S));
+    const side = hwfSide = -hwfSide, R = S.A, hop = Math.min(R, Math.max(0, dist(pp, S.at) - R)), dir = Math.atan2(S.dz, S.dx);
+    if (hop > .1) { const from = { x: pp.x, z: pp.z }; move = { from, to: { x: from.x + S.dx * hop, z: from.z + S.dz * hop }, k: 0, dur: .35, h: .5, seen: new Set(), land() {} }; }
+    hwfSurge(); later(.45, () => hwfSweep({ x: pp.x, z: pp.z }, R, side, dir));
+    later(.527, () => { for (const d of dummies) if (!d.dead && dist(d.pos, pp) <= R + SIM.body && (d.pos.x - pp.x) * S.dx + (d.pos.z - pp.z) * S.dz >= -SIM.body) hit(d, S); });
   };
   // His Winnowing Flame's look (misc/uniques/kulemaksbirth, the staff's; no tutorial video, none on poe2db), all in its
   // abyssal green (their colour curves: 0.61 / 1 / 0.17). The staff surges from the start (reap_staff_surge, its trail),
@@ -7970,16 +7975,16 @@ export function initScene(el, api) {
     for (let k = 0; k < 5; k++) later(k * .09, () => fx.glow(hand(), .4, HWF.glow, .15, 2.2));
     later(.25, () => { const h = hand(); fx.glow(h, .9, HWF.glow, .3, 2.6); fx.emit(10, { p: h, r: .1, v: 1.2, up: .4, life: rnd(.8, 1.2), size: .03, c: HWF.glow, c2: 'white', k: 2.4, drag: 1.5 }); });
   }
-  // the slash: a horizontal crescent at the area's radius, drawn from one side to the other over 0.15 s, each part fading
+  // the slash: a horizontal crescent round you at the area's radius, drawn from one side to the other over 0.15 s, each part fading
   // after its 0.25 s (reap_trail's segment duration), shedding embers (the user's video: a scythe's slash)
-  function hwfSweep(c, R, side) {
-    const a0 = Math.atan2(c.z - pp.z, c.x - pp.x) + side * Math.PI / 2, N = 24, g = new THREE.Group();
+  function hwfSweep(c, R, side, dir) {
+    const a0 = dir + side * Math.PI / 2, N = 24, g = new THREE.Group();
     const band = (r0, r1, k) => new THREE.Mesh(new THREE.RingGeometry(r0, r1, N, 1, 0, Math.PI).rotateX(-Math.PI / 2), new THREE.MeshBasicMaterial({ color: new THREE.Color(HWF.glow).multiplyScalar(k), transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, side: THREE.DoubleSide }));
-    g.add(band(.9, 1, 2.2), band(.55, .9, .6)); g.position.set(c.x, 1, c.z); g.scale.set(R, 1, -R * side); g.rotation.y = -a0;   // across its near side
+    g.add(band(.9, 1, 2.2), band(.55, .9, .6)); g.position.set(c.x, 1, c.z); g.scale.set(R, 1, R * side); g.rotation.y = -a0;   // through the side you aim at
     thing(g, .4, { tick(dt, e) {
       const k = Math.min(1, e.s / .15), s0 = Math.max(0, Math.min(N, N * (e.s - .25) / .15)), s1 = Math.ceil(N * k);
       for (const m of g.children) m.geometry.setDrawRange(6 * Math.floor(s0), 6 * Math.max(0, s1 - Math.floor(s0)));
-      if (k < 1) { const a = a0 + side * Math.PI * k; fx.emit(3, { p: { x: c.x + Math.cos(a) * R, y: 1, z: c.z + Math.sin(a) * R }, r: .3, v: .5, up: .3, life: rnd(.8, 2), size: .03, c: HWF.glow, c2: 'white', k: 2.4, g: 2, drag: 1 }); }
+      if (k < 1) { const a = a0 - side * Math.PI * k; fx.emit(3, { p: { x: c.x + Math.cos(a) * R, y: 1, z: c.z + Math.sin(a) * R }, r: .3, v: .5, up: .3, life: rnd(.8, 2), size: .03, c: HWF.glow, c2: 'white', k: 2.4, g: 2, drag: 1 }); }
     }, end() { for (const m of g.children) { m.geometry.dispose(); m.material.dispose(); } } });
   }
   // a pillar: faint while it builds up, then a column of green fire rising from the ground for 0.8 s (the user's video)
