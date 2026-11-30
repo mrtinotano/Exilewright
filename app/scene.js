@@ -3260,16 +3260,16 @@ export function initScene(el, api) {
     if (!e) return toast(t('{0} needs a minion', S.label));
     const ost = onS(C.owner)?.dmg?.stats || {}, rad = s => (s?.const?.active_skill_base_area_of_effect_radius || s?.const?.active_skill_base_secondary_area_of_effect_radius || 0) / 10, r0 = rad(sets[0]);
     const part = i => { const h = C.hits[i] || {}, els = Object.keys(h); return els.length ? { ...S, src: 'minionHit', els, el: els[0], aoe: true, A: rad(sets[i + 1]) || SIM.area, dmg: { ...S.dmg, hits: h, ail: C.ail[i], stats: ost, trig: [] }, mult: S.mult * djMore(ost) } : null; };
-    const CL = key === 'ExplosiveTeleportSandDjinn' && me.djClone, seq = CL && !CL.dead ? CL.n + 1 : 0;
+    const TP = key === 'ExplosiveTeleportSandDjinn', CL = TP && me.djClone, seq = CL && !CL.dead ? CL.n + 1 : 0;
+    if (TP) later(C.cast * .35, () => { if (e.dead) return; const o = { x: e.pos.x, z: e.pos.z }; kelWarp(o); me.djClone = kelClone(o, sets[0].const.base_skill_effect_duration / 1000, S.name); me.djClone.n = seq; e.pos.x = at.x; e.pos.z = at.z; kelWarp(at); });   // Kelari's Deception: she teleports to the target, her clone left where she stood
     if (C.owner === 'Navira, the Last Mirage') { me.navira = { until: time + monSkill('PassiveTriggeredManaWaveWaterDjinn').sets[0].const.base_skill_effect_duration / 1000, v: ost['water_djinn_mana_wave_mana_regeneration_rate_+%'] || 0 }; fx.ring(e.pos, .3, 2.5, 'cold', .5); }
     later(C.cast, () => {
       if (e.dead) return;
       if (key === 'ESRechargeForceRestartWaterDjinn') { me.esEarly = 1e9; fx.pillar(pp, .5, 2.6, 'arcane', .4, 2); }
-      if (seq) { const X = part(0); boom({ x: CL.pos.x, z: CL.pos.z }, r0, { ...X, mult: X.mult * (1 + sets[0].const['djinn_damage_+%_final_per_teleport_in_sequence'] * seq / 100) }); CL.dead = true; }
+      if (seq) { const X = part(0), c = { x: CL.pos.x, z: CL.pos.z }; kelBlast(c, r0); kelShatter(c); area(c, r0, { ...X, mult: X.mult * (1 + sets[0].const['djinn_damage_+%_final_per_teleport_in_sequence'] * seq / 100) }); CL.dead = true; }
       sets.forEach((s, i) => { const X = part(i), n = s.const?.base_number_of_projectiles; if (!X) return;
         if (n > 1) { for (let k = 0; k < n; k++) later(k < n / 2 ? 0 : .35, () => { const a = Math.atan2(at.x - e.pos.x, at.z - e.pos.z) + rnd(-.35, .35); shoot(X, { x: e.pos.x, z: e.pos.z }, Math.sin(a), Math.cos(a)); }); return; }
-        later(i * .4, () => { if (key === 'ChilledGroundBurstWaterDjinn') { for (const d of inside(e.pos, r0)) if (grounds.some(g => !g.dead && g.type === 'chilled' && dist(g, d.pos) <= g.r)) { fx.explode(d.pos, 1, X.el, {}); hit(d, X); } } else boom(at, Math.max(rad(s), r0) || SIM.area, X); }); });
-      if (key === 'ExplosiveTeleportSandDjinn') { const f = makeMinion(fx, 'physical'); f.group.position.set(at.x, 0, at.z); me.djClone = thing(f.group, sets[0].const.base_skill_effect_duration / 1000, { name: S.name }); me.djClone.n = seq; }
+        later(i * .4, () => { if (key === 'ChilledGroundBurstWaterDjinn') { for (const d of inside(e.pos, r0)) if (grounds.some(g => !g.dead && g.type === 'chilled' && dist(g, d.pos) <= g.r)) { fx.explode(d.pos, 1, X.el, {}); hit(d, X); } } else if (TP) { kelBlast(at, r0); area(at, r0, X); } else boom(at, Math.max(rad(s), r0) || SIM.area, X); }); });
       if (key === 'MeteorFireDjinn') { e.pos.x = at.x; e.pos.z = at.z; }   // Ruzhan's Reckoning: he teleports there
     });
     say(S.label, S.el);
@@ -8769,6 +8769,39 @@ export function initScene(el, api) {
     fx.disc(c, R * .5, IRON.ring, .2, { a: .8, k: 2, tex: artTex('sw_impact02', 'particles/fxlib/shockwave/shockwave_impact_02_bc7') });
     fx.emit(64, { p: { x: c.x, y: .2, z: c.z }, r: R * .25, v: R * .9, flat: true, life: rnd(2.5, 3), size: .8, grow: 2, c: IRON.dust, smoke: true, a: .3, drag: 1.6 });
     shake = Math.max(shake, Math.min(.4, R * .08));
+  }
+  // Kelari's Deception (marakethsanddjinn.ao djinn_sand_explode_01, of its 0.8 s: teleport_warp.epk at 0.12, she teleports
+  // and teleport_warp_in.epk at 0.35, her stab at 0.67): a shimmer of caustics where she leaves and lands (Clone_Warp:
+  // noise_caustic_012); her clone of obsidian (ObsidianSkin.mat: rock_01, violet beneath 0.055 / 0.029 / 0.126) shatters
+  // into 76 shards for 3-5 s (teleport_clone.pet); the blast and the clone's explosion (teleport_explode.pet): a glow
+  // (11.3 / 6.7 / 2.5) and a flash for 0.25 s (shockwave_impact_02), a push wave of fire for 0.2 s, a torus of sand for 1 s,
+  // 64-128 sparks for 1-2 s, 8-16 ember strings, 32-64 rock shards for 2-4 s, 32 puffs of dark dust for 1-2 s, 6 spheres
+  // and 15 grains of sand, a molten decal (1 / 0.69 / 0.42) and a dark one of sand for 5 s; fire 5 / 3.88 / 2.12
+  const KEL = { fire: 0xffc66b, glow: 0xff9739, decal: 0xffb06b, sand: 0x3d3833, dark: 0x211f1f, obs: 0x461f9f, shard: 0x2a2430 };
+  function kelWarp(p) {
+    fx.disc(p, 1.1, 'white', .35, { a: .35, k: 1.2, tex: artTex('caustic012', 'particles/fxlib/tileables/noise_caustic_012_bc7'), spin: 3 });
+    fx.emit(20, { p: { x: p.x, y: .3, z: p.z }, r: .45, v: 1.2, up: 1.4, life: .7, size: .55, grow: 1.6, c: KEL.sand, smoke: true, a: .5, drag: 1.2 });
+  }
+  function kelBlast(c, R) {
+    const y = { x: c.x, y: .6, z: c.z }, n = (a, b) => Math.floor(rnd(a, b + 1));
+    fx.glow(y, R * .8, KEL.glow, .25, 3); fx.flash(y, KEL.fire, R * 2, .25, 3);
+    fx.disc(c, R * .6, KEL.fire, .25, { a: .9, k: 2.2, tex: artTex('sw_impact02', 'particles/fxlib/shockwave/shockwave_impact_02_bc7') });
+    fx.ring(c, .3, R, KEL.fire, .2, { a: .8, k: 2 }); fx.ring(c, .2, R * .7, KEL.sand, 1, { a: .7, k: 1 });
+    fx.emit(n(64, 128), { p: y, r: .3, v: R * 3, up: 3, life: 1.5, size: .05, c: KEL.fire, c2: KEL.glow, k: 2.4, g: 6, drag: .6 });
+    fx.emit(n(8, 16), { p: y, r: .2, v: R * 4, up: 2, life: 1, size: .03, c: KEL.fire, k: 3, drag: 1 });
+    fx.emit(n(32, 64), { p: y, r: .3, v: R * 2, up: 5, life: 3, size: .14, grow: 1, c: KEL.shard, smoke: true, g: 12, drag: .3 });
+    fx.emit(32, { p: { x: c.x, y: .3, z: c.z }, r: R * .4, v: R * .8, up: .8, life: 1.5, size: 1, grow: 2, c: KEL.sand, smoke: true, a: .45, drag: 1.4 });
+    fx.emit(6, { p: { x: c.x, y: .5, z: c.z }, r: R * .3, v: R * .5, up: .5, life: 1, size: 1.4, grow: 1.5, c: KEL.dark, smoke: true, a: .6, drag: 1.5 });
+    fx.emit(15, { p: y, r: .3, v: R * 1.5, up: 3, life: 1, size: .08, grow: 1, c: KEL.dark, smoke: true, g: 10 });
+    fx.disc(c, R * .6, KEL.decal, 5, { a: .12, k: 1.3, hold: .8 }); fx.disc(c, R * .85, KEL.dark, 5, { a: .35, dark: true, hold: .8 });
+    shake = Math.max(shake, Math.min(.35, R * .1));
+  }
+  function kelShatter(p) { fx.emit(76, { p: { x: p.x, y: .9, z: p.z }, r: .35, v: 2.5, up: 2, life: 4, size: .12, grow: 1, c: KEL.shard, c2: 0x3d3040, smoke: true, g: 12, drag: .3 }); }
+  function kelClone(p, dur, name) {
+    const f = makeMinion(fx, 'physical'), m = new THREE.MeshStandardMaterial({ map: fx.T[artTex('rock01', 'particles/fxlib/pbr/rock_01_clr_bc7')], color: 0x3e3a44, roughness: .25, metalness: .5, emissive: KEL.obs, emissiveIntensity: .12 });
+    f.group.traverse(o => { if (o.isMesh && o.material?.isMeshStandardMaterial) o.material = m; });
+    f.group.position.set(p.x, 0, p.z);
+    return thing(f.group, dur, { name, end: e => kelShatter(e.pos), off: () => m.dispose() });
   }
   // Time Freeze: time stops for the enemies in its area, for its duration, halved for each time it was stopped for them
   // within its resistance duration (its text). note: their ailments do not pause here
