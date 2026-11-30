@@ -7505,7 +7505,7 @@ export function initScene(el, api) {
   // Align Fate: while it is on, a visage of you every its delay (more often per Spell it could cast, and by your cooldown
   // recovery) casts one of your Spells (by hand, not channelled, without a cooldown) at the nearest enemy; casting that
   // Spell yourself before the next visage Empowers it for its more damage (use)
-  const NOMARK = new Set(["Alchemist's Boon", 'Align Fate', 'Archmage', 'Arctic Armour', 'Attrition', 'Azmerian Swarms', 'Barkskin', 'Berserk', 'Black Powder Blitz', 'Blasphemy', 'Blink', 'Blood Boil', 'Called Shots', 'Charge Regulation', 'Combat Frenzy', 'Convalescence', 'Crackling Palm', 'Defiance Banner', 'Dread Banner', 'Elemental Conflux', 'Eternal Rage', 'Explosive Transmutation']);   // persistent skills with nothing of theirs on you in the game (K.toggle; Elemental Conflux: its element's burst, confluxLook)
+  const NOMARK = new Set(["Alchemist's Boon", 'Align Fate', 'Archmage', 'Arctic Armour', 'Attrition', 'Azmerian Swarms', 'Barkskin', 'Berserk', 'Black Powder Blitz', 'Blasphemy', 'Blink', 'Blood Boil', 'Called Shots', 'Charge Regulation', 'Combat Frenzy', 'Convalescence', 'Crackling Palm', 'Defiance Banner', 'Dread Banner', 'Elemental Conflux', 'Eternal Rage', 'Explosive Transmutation', 'Iron Ward']);   // persistent skills with nothing of theirs on you in the game (K.toggle; Elemental Conflux: its element's burst, confluxLook)
   const SILENT = new Set(['Attrition', 'Azmerian Swarms', 'Azmerian Wolf', 'Barkskin', 'Berserk', 'Eternal Rage', 'Explosive Transmutation', 'Cackling Companions', 'Called Shots', 'Elemental Conflux', 'Spectre: {0}']);   // persistent skills with no flash of theirs as they are turned on (K.toggle; Elemental Conflux: its element's burst, confluxLook)
   // Animus Splinters' cost: Runic Ward, its share of the total base costs of the skills socketed in it
   // (meta_skill_base_costs_equals_%...; its CostTypes: Ward). note: those skills' costs as the build has them
@@ -8666,6 +8666,7 @@ export function initScene(el, api) {
     const BR = empower.find(e => e.type === 'repeat' && e.name === 'Barrage');   // Barrage Empowering: your weapon glows
     if (BR) { const H = hand(), c = BR.charged ? BARRAGE.charged : BARRAGE.core; fx.emit(2, { p: H, r: .15, v: .2, up: .15, life: .4, size: .13, c, c2: 'white', k: 2.4, drag: 1 }); if (Math.random() < .25) fx.glow(H, .7, c, .2, 2); }
     if (empower.some(e => e.type === 'fire')) { const H = hand(); fx.emit(2, { p: H, r: .18, v: .15, up: 1.4, life: rnd(.25, .45), size: .3, c: ICRY.flame, c2: ICRY.dark, k: 2.6 }); if (Math.random() < .2) fx.glow(H, .9, ICRY.dark, .2, 2); }   // Infernal Cry Empowering: your weapon aflame
+    ironShards(dt);
     const howl = empower.some(e => e.type === 'cold');   // Arctic Howl Empowering your attacks
     if (!w && howl) { w = .3; WG.set(HOWL.skin); }
     if (howl) {
@@ -8748,8 +8749,27 @@ export function initScene(el, api) {
   K.iron = S => {
     const st = S.dmg.stats, n = me.iron || 0; if (!n) return toast(t('{0}: nothing stored', S.label));
     const R = S.A * Math.sqrt(1 + st['warding_steel_area_of_effect_+%_final_per_charge_%'] * n / st.warding_steel_maximum_stored_mitigated_physical_damage);
-    me.iron = 0; boom({ x: pp.x, z: pp.z }, R, { ...S, els: ['physical'], el: 'physical', dmg: { ...S.dmg, hits: { physical: [n, n] } } });
+    me.iron = 0; ironNova({ x: pp.x, z: pp.z }, R); area({ x: pp.x, z: pp.z }, R, { ...S, els: ['physical'], el: 'physical', dmg: { ...S.dmg, hits: { physical: [n, n] } } });
   };
+  // its look (reservation_wardingsteel): while on, its steel shards about you (wardingSteel.pet: 64 for 0.75-3 s, as many
+  // shown as it is full: revealparticles' wardingsteel_energy_levels; wardingSteel_Shards_R1 0.6 / 0.76 / 1); used, a surge
+  // in your hands (surge.pet, 0.85 / 0.91 / 1) and its nova (explosionAoE.pet): a ring for 0.3 s (shockwave_ring_04), a push of wind for
+  // 0.25 s, 64-96 shrapnel flying out for 0.21-0.23 s (0.86 / 0.88 / 1), a core blast for 0.2 s (shockwave_impact_02) and 64 puffs of dust
+  // for 2.5-3 s. note: the sizes are the scene's
+  const IRON = { shard: 0x99c2ff, surge: 0xd9e8ff, shrap: 0xdce1ff, ring: 0x9ea6b8, dust: 0x8c8c8c };
+  function ironShards(dt) {
+    const S = onS('Iron Ward'), st = S?.dmg?.stats; if (!st) return;
+    const n = 64 * Math.min(1, (me.iron || 0) / st.warding_steel_maximum_stored_mitigated_physical_damage);
+    if (Math.random() < dt * n / 1.875) { const a = rnd(TAU), r = rnd(.45, .9); fx.emit(1, { p: { x: pp.x + Math.cos(a) * r, y: rnd(.3, 1.8), z: pp.z + Math.sin(a) * r }, dir: V(-Math.sin(a) * .4, rnd(-.1, .1), Math.cos(a) * .4), life: rnd(.75, 3), size: .13, c: IRON.shard, c2: 'white', k: 3, drag: .3 }); }
+  }
+  function ironNova(c, R) {
+    const H = hand(); fx.glow(H, .9, IRON.surge, .3, 2.4); fx.flash(H, IRON.surge, 8, .2, 3);
+    fx.ring(c, .3, R, IRON.ring, .3, { a: .8, k: 2, tex: artTex('sw_ring04', 'particles/fxlib/shockwave/shockwave_ring_04_bc7') }); fx.ring(c, .5, R * 1.05, 'white', .25, { a: .35, k: 1.4 });
+    fx.emit(Math.floor(rnd(64, 97)), { p: { x: c.x, y: .8, z: c.z }, r: .2, v: R / .22, flat: true, life: rnd(.207, .233), size: .08, c: IRON.shrap, c2: 'white', k: 2.6 });
+    fx.disc(c, R * .5, IRON.ring, .2, { a: .8, k: 2, tex: artTex('sw_impact02', 'particles/fxlib/shockwave/shockwave_impact_02_bc7') });
+    fx.emit(64, { p: { x: c.x, y: .2, z: c.z }, r: R * .25, v: R * .9, flat: true, life: rnd(2.5, 3), size: .8, grow: 2, c: IRON.dust, smoke: true, a: .3, drag: 1.6 });
+    shake = Math.max(shake, Math.min(.4, R * .08));
+  }
   // Time Freeze: time stops for the enemies in its area, for its duration, halved for each time it was stopped for them
   // within its resistance duration (its text). note: their ailments do not pause here
   K.tfreeze = S => {
