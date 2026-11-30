@@ -2649,6 +2649,39 @@ export function initScene(el, api) {
     fx.ring(q, .1, .8 * k, CTW.wave, .2, { a: .6, y: 1 }); fx.emit(culled ? 16 : 9, { p: q, r: .15, v: 2, up: .6, life: .9, size: .05, c: CTW.ember, k: 2.2, g: 2, drag: 1.5 });
     if (culled) shake = Math.max(shake, .1);
   }
+  // Killing Palm's look (monk_killingpalm; its tutorial video). Its palm surges blue as you strike (palmChargeSurge:
+  // palmChargeARM 0.48 / 0.64 / 3 for 0.634 s), a dark blue ghost of you along its dash (palmDash: dashGhost,
+  // palmCharged_dash 0.019 / 0.038 / 0.159). Its hit (hit_impact.ao, killingPalm_hit.pet) a blue-white star flash for
+  // 0.2 s (glow_star_015 by 0.8 / 1 / 5) over a dark halo for 0.17 s (negaImpact), a 2-strength shake; a Cull
+  // (culling_impact.ao, killingPalm_hitCull.pet) a beam piercing the enemy for 0.09-0.12 s (0.8 / 1 / 3), its star for
+  // 0.26 s, 3-10 spikes for 0.12-0.17 s (1.02 / 1.16 / 3), its dark halo for 0.3 s and a deep blue ring behind it for
+  // 0.27-0.33 s (CULL_backRing 0.5 / 1 / 15), a 4-strength shake. Swung at the air (palm_empty.ao, killingPalm_whiff.pet):
+  // its energy dissipates in a blue sphere for 1 s (0.25 / 0.35 / 1) with a shimmer for 0.5 s.
+  const KP = { arm: 0x2836ff, ghost: 0x1e3dff, star: 0x2933ff, pierce: 0x4455ff, spike: 0x5763ff, ring: 0x0812ff, nega: 0x00001a, fade: 0x4059ff };
+  function kpPalm(dx, dz) {
+    const h = { x: pp.x + dx * .5, y: 1.2, z: pp.z + dz * .5 };
+    fx.glow(h, .7, KP.arm, .3, 2.4); fx.emit(8, { p: h, r: .12, v: .6, life: .35, size: .07, c: KP.arm, c2: 'white', k: 2.4, drag: 2 });
+  }
+  function kpDash(a, b) {
+    const l = dist(a, b) || 1, dx = (b.x - a.x) / l, dz = (b.z - a.z) / l;
+    for (let i = 0; i < 4; i++) { const k = i / 4, q = { x: a.x + (b.x - a.x) * k, z: a.z + (b.z - a.z) * k };
+      fx.strip({ x: q.x - dx * .15, z: q.z - dz * .15 }, { x: q.x + dx * .15, z: q.z + dz * .15 }, .35, KP.ghost, .25 + k * .15, { a: .18, k: 1.4, y: 1 });
+      fx.emit(3, { p: { x: q.x, y: 1, z: q.z }, r: .25, h: .6, v: .3, life: .4, size: .08, c: KP.ghost, c2: 'white', k: 2, drag: 2 }); }
+    fx.strip(a, b, .2, KP.ghost, .3, { a: .15, k: 1.4, y: 1 });
+  }
+  function kpHit(p, dx, dz, culled) {
+    const q = { x: p.x - dx * .3, y: 1.1, z: p.z - dz * .3 };
+    fx.flash(q, KP.star, culled ? 1.8 : 1.2, culled ? .26 : .2, 2.6); fx.emit(1, { p: q, r: 0, v: 0, life: culled ? .3 : .17, size: culled ? 1.4 : 1, c: KP.nega, smoke: true, a: .45 });
+    if (!culled) { shake = Math.max(shake, .04); return; }
+    fx.streak(V(q.x - dx * .3, 1.1, q.z - dz * .3), V(p.x + dx * 1.6, 1.1, p.z + dz * 1.6), KP.pierce, .11, .12, 1);
+    for (let i = 0, n = rnd(3, 10) | 0; i < n; i++) { const a = rnd(TAU), r = rnd(.6, 1.2); fx.streak(V(q.x, q.y, q.z), V(q.x + Math.sin(a) * r, q.y + rnd(-.5, .7), q.z + Math.cos(a) * r), KP.spike, rnd(.12, .17), .05, 1); }
+    fx.ring({ x: p.x + dx * .3, z: p.z + dz * .3 }, .1, 1.1, KP.ring, rnd(.27, .33), { a: .8, k: 2, y: 1.1 });
+    shake = Math.max(shake, .08);
+  }
+  function kpWhiff(dx, dz) {
+    const h = { x: pp.x + dx * .7, y: 1.2, z: pp.z + dz * .7 };
+    fx.glow(h, 1.1, KP.fade, 1, 1.8); fx.emit(10, { p: h, r: .3, v: .4, life: .5, size: .1, c: KP.fade, c2: 'white', k: 1.8, drag: 2 });
+  }
   // Killing Palm, Crushing Fear, Cull The Weak: the enemies around you they can Cull are highlighted (their description),
   // a blue soul over each (monk_killingpalm culling_indicator.ao: cullSoul.pet's core 0.35 / 0.65 / 4, its flames rising
   // 0.33 / 0.45 / 1, its sparks 1 / 1.25 / 3 for 1.85-3.5 s, a white flash for 0.32 s as it shows). note: how far around
@@ -6378,7 +6411,7 @@ export function initScene(el, api) {
       const P = S.P, reach = strikeR(S), FL = S.dmg?.stats?.flicker_strike_additional_flickers_from_power_charges, n = S.times || (FL ? 1 + S.spent * FL : P.dash ? Math.max(1, S.spent) : 1);   // Flicker Strike: its more strikes per Power Charge
       const first = S.src ? near(S.at, 1) : near(S.at, SIM.snap, e => dist(e.pos, pp) <= reach);
       const IS = S.name === 'Ice Strike' && (S.final ? 3 : me.seq?.[S.name]?.n || 1);
-      if (!first) return IS ? istSwing(S.dx, S.dz, IS) : slash(S, S.dx, S.dz);   // nothing in reach: swings at the air
+      if (!first) return IS ? istSwing(S.dx, S.dz, IS) : S.name === 'Killing Palm' ? kpWhiff(S.dx, S.dz) : slash(S, S.dx, S.dz);   // nothing in reach: swings at the air
       if (flagOf(S.name, 'cannot_gain_power_charges_during_skill')) me.noPower = time + n * .13;   // Flicker Strike, for its strikes
       if (FL && S.spent) fx.glow({ x: pp.x, y: 1.2, z: pp.z }, 1.4, FLK.surge, .4, 2.4);
       const go = (d, k) => {
@@ -6386,15 +6419,16 @@ export function initScene(el, api) {
         const past = dist(d.pos, pp) - meleeR(S) - SIM.body;
         if (P.dash || past > 0) {   // strikes that carry you to the target, or step to it
           const a = Math.atan2(pp.x - d.pos.x, pp.z - d.pos.z) + (k ? rnd(-2, 2) : 0), q = { x: d.pos.x + Math.sin(a) * 1.1, z: d.pos.z + Math.cos(a) * 1.1 };
-          if (S.name === 'Crushing Fear') cfDash(pp, q); else if (S.name === 'Cull The Weak') ctwLunge(pp, q); else if (FL) flkFlick(pp, q); else if (S.name === 'Hand of Chayula') hocDash(pp, q); else if (P.dash || past > stepR(S)) fx.bolt(V(pp.x, 1, pp.z), V(q.x, 1, q.z), S.el, .2, .04, .1);
+          if (S.name === 'Crushing Fear') cfDash(pp, q); else if (S.name === 'Cull The Weak') ctwLunge(pp, q); else if (FL) flkFlick(pp, q); else if (S.name === 'Hand of Chayula') hocDash(pp, q); else if (S.name === 'Killing Palm') kpDash(pp, q); else if (P.dash || past > stepR(S)) fx.bolt(V(pp.x, 1, pp.z), V(q.x, 1, q.z), S.el, .2, .04, .1);
           pp.x = q.x; pp.z = q.z;
         }
         const dx = d.pos.x - pp.x, dz = d.pos.z - pp.z, l = Math.hypot(dx, dz) || 1;
-        facing = Math.atan2(dx, dz); castAt = time; me.act = actMove(S); if (FL) flkHit(d.pos, dx / l, dz / l); else if (S.name === 'Blood Hunt') bhStab(d, dx / l, dz / l); else if (S.name === 'Cull The Weak') ctwStab(pp, dx / l, dz / l); else if (S.name === 'Fangs of Frost') fofStab(pp, dx / l, dz / l); else if (IS) istSwing(dx / l, dz / l, IS); else if (!['Axe Slash', 'Dagger Stab', 'Hand of Chayula'].includes(S.name)) slash(S, dx / l, dz / l); if (S.name === 'Boneshatter') bsSurge(d); if (S.name === 'Crushing Fear') cfHit(d.pos); if (S.name === 'Armour Breaker' && !S.src) breakLook(d, dx / l, dz / l);
+        facing = Math.atan2(dx, dz); castAt = time; me.act = actMove(S); if (FL) flkHit(d.pos, dx / l, dz / l); else if (S.name === 'Blood Hunt') bhStab(d, dx / l, dz / l); else if (S.name === 'Cull The Weak') ctwStab(pp, dx / l, dz / l); else if (S.name === 'Fangs of Frost') fofStab(pp, dx / l, dz / l); else if (S.name === 'Killing Palm') kpPalm(dx / l, dz / l); else if (IS) istSwing(dx / l, dz / l, IS); else if (!['Axe Slash', 'Dagger Stab', 'Hand of Chayula'].includes(S.name)) slash(S, dx / l, dz / l); if (S.name === 'Boneshatter') bsSurge(d); if (S.name === 'Crushing Fear') cfHit(d.pos); if (S.name === 'Armour Breaker' && !S.src) breakLook(d, dx / l, dz / l);
         if (S.R) { pop(d.pos, S.R, S.el); area(d.pos, S.R, S); } else { hit(d, S); touch(d.pos, .6, S); if (!S.src && Math.random() * 100 < (sheet().splash || 0)) for (const e of inside(d.pos, 1.5)) if (e !== d) hit(e, { ...S, src: 'splash' }); }   // Splash Damage: a hit to the others within 1.5 m (keywords.json)
         if (S.name === 'Cull The Weak') ctwHit(d.pos, d.dead);   // after its hit: culled or not
         if (S.name === 'Hand of Chayula' && !S.src) hocHit(d, dx / l, dz / l);
         if (S.name === 'Fangs of Frost') fofHit(d.pos);
+        if (S.name === 'Killing Palm') kpHit(d.pos, dx / l, dz / l, d.dead);   // after its hit: culled or not
         if (IS) istHit(d.pos, dx / l, dz / l, IS === 3);
         if (k + 1 < n) later(.13, () => go(near(d.pos, 6, e => e !== d) || d, k + 1));
       };
