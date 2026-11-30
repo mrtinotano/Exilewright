@@ -266,7 +266,7 @@ export function initScene(el, api) {
   // scene turns them on in the build's order while the build's Spirit covers them (the game starts none it cannot reserve)
   const always = g => (api.info(g).gem?.types || []).includes('Persistent'), unpaid = new Set();
   // a Banner too: on while its Spirit is reserved, building its Glory, and placed by hand
-  const slots = () => api.build().gems.flatMap((g, i) => api.byHand(i) || (api.info(g).gem?.types || []).some(x => x === 'Banner' || x === 'PersistentShowsCastTime') || ['Iron Ward', 'Grim Feast', 'Rhoa Mount', 'Convalescence'].includes(g.name) || /Djinn$/.test(SK.minions[g.name]?.[0] || '') ? [i] : []);   // Temporal Rift, Iron Ward, Grim Feast (its Grim Resurrection), Rhoa Mount (mounting), a djinn (its own Command): on, and used
+  const slots = () => api.build().gems.flatMap((g, i) => api.byHand(i) || (api.info(g).gem?.types || []).some(x => x === 'Banner' || x === 'PersistentShowsCastTime') || ['Iron Ward', 'Grim Feast', 'Rhoa Mount', 'Convalescence', "Kelari's Malediction"].includes(g.name) || /Djinn$/.test(SK.minions[g.name]?.[0] || '') ? [i] : []);   // Temporal Rift, Iron Ward, Grim Feast (its Grim Resurrection), Rhoa Mount (mounting), a djinn and Kelari's Malediction (their Command): on, and used
   // the skill bar, as the game's: left, middle and right mouse button, then Q W E R T (Q E R T F moving with W A S D), each
   // with the skill put on it (click its slot to choose); a skill new to the build takes the first free slot, as in the game.
   // Move is one of them, on left click to begin with: a skill put there replaces it, and you walk only with the slot that
@@ -4933,7 +4933,7 @@ export function initScene(el, api) {
         const MI = S.dmg?.sum?.['explode_on_low_life_%_maximum_life_to_deal'], low = q0 && q0.life > 0 && q0.life <= q0.max * LOW;
         if (MI && low && !e.blew) { const x = q0.max * MI / 100; boom({ x: e.pos.x, z: e.pos.z }, SIM.area, { ...MS, dmg: { ...S.dmg, hits: { fire: [x, x] }, trig: [] }, els: ['fire'], el: 'fire', mult: 1, src: 'trigger' }); }
         if (q0) e.blew = low;
-        const d = near(e.pos, ranged ? 12 : 9), goal = d ? d.pos : pp, k = dist(goal, e.pos), stop = d ? SP?.stop?.() ?? (ranged ? 7 : 1.1) : 2.4;
+        const g0 = o.goal?.(e), d = o.idle ? null : near(e.pos, ranged ? 12 : 9), goal = g0 || (d ? d.pos : pp), k = dist(goal, e.pos), stop = g0 ? 0 : d ? SP?.stop?.() ?? (ranged ? 7 : 1.1) : 2.4;   // o.idle: it only follows you; o.goal: where it is sent
         if (k > .05) f.group.rotation.y = Math.atan2(goal.x - e.pos.x, goal.z - e.pos.z);
         const ON = e.companion && (time < (me.compOns ?? -9) || sheet().compShiftOns && (me.form || me.demon) && dist(e.pos, pp) <= sheet().overgrow.r);   // Companions' Onslaught (the tree's on kill)
         // (a hair past where it stops: walking exactly up to it leaves it a rounding error short, never in reach)
@@ -8138,13 +8138,73 @@ export function initScene(el, api) {
     if (s && dist(pp, e.pos) <= sheet().overgrow.r && Math.random() * 100 < s['grim_remnant_chance_to_spawn_orb_on_minion_death_in_presence_%']) remnant({ ...G, store: e.segs[0].max * s['grim_remnant_health_stored_in_globe_%'] / 100 }, e.pos);
   }
   // Kelari's Malediction, while on: every its secondary duration it Consumes a corpse in your Presence for its Corpse
-  // Beetles (its description mode's number), while fewer than its most (its quality's more); a Beetle rushes the
-  // nearest enemy and explodes (its monster's Sandblast, once). ponytail: Commanded at once, the scene has no Command for them
+  // Beetles (its description mode's number), while fewer than its most (its quality's more). They follow you until
+  // Commanded (using the skill again): then each rushes the target at its monster's speed (CorpseBeetlePlayerSummoned 90:
+  // 9 m/s), landing within its placement variance (7: 0.7 m) of it, and explodes (CorpseBeetleExplode, Sandblast: its
+  // radius 15, 1.5 m, its more damage vs Unique enemies). The target: the enemy of highest rarity within its
+  // prioritisation radius (20: 2 m) of the cursor, else the cursor.
+  // Its look (corpsebeetle.ao; SmallEtchedBeetleArmoured, 0.82 m wide, 0.78 m long, 0.55 m tall; its texture's mean
+  // 90 / 74 / 55): the corpse withers into sand (corpsewither.pet: 32 sand 0.85-1.5 s, 24 dark dust 1-3 s) and the beetles
+  // burst from it (corpseemerge.pet: 12-16 sandy bits 0.5-2.5 s, 6-8 obsidian bits, its decal 4 s). At the target its
+  // wind-up (beetleWindUp.pet, SpikeyRays 0.45 s, 1 / 0.92 / 0.7; its explode_01 contact at 0.377 s), then its
+  // explosion (beetleexplosion.pet: a flash decal ring 0.2 s in the same light, a blur, its shockwave ring 0.22 s, 8-12
+  // sandy bits 0.5-1.5 s, an ember ring 0.3 / 0.195 / 0.09). Its sandy bits and the emerge decal: G_KGB_DrySand01's mean
+  // 106 / 107 / 106. note: the beetle is drawn from spheres and cylinders
+  const KM = { shell: 0x5a4a37, dark: 0x2b2219, ray: 0xffebb3, ember: 0x4d3217, sand: 0x6a6b6a, R: 1.5, wind: .377, speed: 9 };
+  function beetleLook() {
+    let G, last, legs = [];
+    return {
+      start(f, p) {
+        f.group.children.forEach(c => { c.visible = false; });
+        const sh = new THREE.MeshStandardMaterial({ color: KM.shell, roughness: .45, metalness: .35 }), dk = new THREE.MeshStandardMaterial({ color: KM.dark, roughness: .7 });
+        G = new THREE.Group(); f.group.add(G);
+        const add = (geo, m, x, y, z) => { const o = new THREE.Mesh(geo, m); o.position.set(x, y, z); o.castShadow = true; G.add(o); return o; };
+        add(new THREE.SphereGeometry(1, 14, 10), sh, 0, .3, -.04).scale.set(.38, .24, .33);   // its shell
+        add(new THREE.SphereGeometry(1, 10, 8), dk, 0, .26, .3).scale.set(.17, .12, .12);    // its head
+        for (const s of [-1, 1]) add(new THREE.ConeGeometry(.035, .2, 5), dk, s * .08, .22, .43).rotation.set(Math.PI / 2, 0, s * .4);   // its mandibles
+        for (const s of [-1, 1]) for (const z of [-.18, 0, .18]) { const l = add(new THREE.CylinderGeometry(.02, .015, .42, 4), dk, s * .3, .16, z); l.rotation.z = s * 1.05; l.userData = { s, z }; legs.push(l); }
+        fx.emit(32, { p: { x: p.x, y: .3, z: p.z }, r: .5, v: 1.2, up: 1.5, life: rnd(.85, 1.5), size: .14, c: KEL.sand, smoke: true, a: .9, g: 4, drag: 1 });   // the corpse withers
+        fx.emit(24, { p: { x: p.x, y: .3, z: p.z }, r: .5, v: .5, up: .8, life: 2, size: .45, grow: 1.6, c: KEL.dark, smoke: true, a: .6, drag: 1 });
+        fx.emit(14, { p: { x: p.x, y: .2, z: p.z }, r: .3, v: 2, up: 3, life: 1.5, size: .07, c: KM.sand, g: 9, drag: .3 });   // its emerge
+        fx.emit(7, { p: { x: p.x, y: .2, z: p.z }, r: .3, v: 1.5, up: 2.5, life: 5, size: .09, c: KEL.shard, smoke: true, a: 1, g: 9, drag: .3 });
+        fx.disc(p, .8, KM.sand, 4, { a: .35, dark: true, hold: .7 });
+      },
+      tick(dt, e) {
+        const mv = last && dist(e.pos, last) > dt * .3; last = { x: e.pos.x, z: e.pos.z };
+        for (const l of legs) l.rotation.x = mv ? Math.sin(e.s * 26 + l.userData.z * 20 + (l.userData.s > 0 ? Math.PI : 0)) * .45 : 0;
+        if (G) G.position.y = -e.pos.y;   // (it scuttles: no bob)
+      } };
+  }
+  function kmBlast(c) {
+    fx.flash({ x: c.x, y: .4, z: c.z }, KM.ray, 2, .2, 2.2); fx.glow({ x: c.x, y: .4, z: c.z }, 2.2, KM.ray, .25, 2);
+    fx.ring(c, .2, KM.R, KM.ray, .2, { a: .8, k: 1.6 }); fx.ring(c, .3, KM.R * 1.1, KM.ember, .22, { a: .9, k: 1.4 });
+    fx.emit(10, { p: { x: c.x, y: .3, z: c.z }, r: .3, v: 4, up: 3, life: rnd(.5, 1.5), size: .08, c: KM.sand, g: 9, drag: .4 });
+    fx.emit(14, { p: { x: c.x, y: .3, z: c.z }, r: .4, v: 1.5, up: 1, life: 1.2, size: .4, grow: 1.6, c: KEL.sand, smoke: true, a: .55, drag: 1.5 });
+  }
   function beetles() {
     const S = onS("Kelari's Malediction"), st = S?.dmg.stats; if (!st || time < (me.kmAt ?? 0)) return;
     const T = tog[S.name], c = corpses(pp, sheet().overgrow.r)[0]; me.kmAt = time + st.base_secondary_skill_effect_duration / 1000;
     if (!c || T.objs.filter(o => !o.dead).length >= st.maximum_corpse_beetles_allowed) return;
-    eat(c, S.el); for (let k = 0; k < st.skill_specific_stat_description_mode; k++) T.objs.push(minion(S, around(c.pos, 1), Infinity, { kind: S.name, attacks: 1 }));
+    eat(c); for (let k = 0; k < st.skill_specific_stat_description_mode; k++) {
+      let to = null, at = 0; const L = beetleLook();
+      const b = minion(S, around(c.pos, .6), Infinity, { kind: S.name, idle: true, speed: KM.speed / 5.5, look: { ...L,
+        tick(dt, e) { L.tick(dt, e);
+          if (!e.go) return;
+          const g = e.go.d && !e.go.d.dead ? { x: e.go.d.pos.x + e.go.off.x, z: e.go.d.pos.z + e.go.off.z } : e.go.p;
+          if (!at && dist(e.pos, g) < .05) { at = time; e.go.p = g; e.go.d = null; fx.glow({ x: e.pos.x, y: .4, z: e.pos.z }, 1.2, KM.ray, .45, 2.4); fx.emit(10, { p: { x: e.pos.x, y: .35, z: e.pos.z }, r: .1, v: 2.5, life: .3, size: .05, c: KM.ray, c2: 'white', k: 2.4, drag: 3 }); }
+          if (at && time - at >= KM.wind) { const X = { ...S, src: 'minionHit', aoe: true, A: KM.R }, U = monSkill('CorpseBeetleExplode').sets[0].const['active_skill_damage_+%_final_vs_unique_enemies'] || 0;
+            kmBlast(e.pos); for (const d of inside(e.pos, KM.R)) hit(d, POWER[d.stat.rarity] === POWER.unique ? { ...X, mult: X.mult * (1 + U / 100) } : X); e.dead = true; }
+        } },
+        goal: e => e.go && (e.go.d && !e.go.d.dead ? { x: e.go.d.pos.x + e.go.off.x, z: e.go.d.pos.z + e.go.off.z } : e.go.p) });
+      b.decoy = false; T.objs.push(b);   // (its gem: MinionsAreUndamagable, enemies leave it be)
+    }
+  }
+  function kmCommand(S) {
+    const st = S.dmg.stats, T = tog[S.name], bs = (T?.objs || []).filter(o => !o.dead && !o.go);
+    if (!bs.length) return toast(t('{0} needs a minion', S.label));
+    const R = st.command_target_rarity_prioritisation_radius / 10, V0 = st.command_location_placement_variance / 10;
+    const d = inside(S.at, R).sort((a, b) => POWER[b.stat.rarity] - POWER[a.stat.rarity] || dist(a.pos, S.at) - dist(b.pos, S.at))[0];
+    for (const e of bs) { const o = around({ x: 0, z: 0 }, V0); e.go = { d, off: o, p: d ? null : { x: S.at.x + o.x, z: S.at.z + o.z } }; }
   }
   // Verisium Manifestations, while on: an attack hit of yours spends its Runic Ward cost (its cost efficiency) to summon a
   // Verisium Manifestation by the enemy for its duration (its quality's more), up to its limit (its Gemling quality's
@@ -9436,7 +9496,7 @@ export function initScene(el, api) {
     const su = S.dmg?.sum, VO = !auto && su?.support_static_charge_maximum_charge;
     S.volt = VO && Math.floor(Math.min(VO, (me.trav - (me.voltAt[S.name] ?? 0)) * su.support_static_charge_charge_gain_per_metre) / 10) * su['support_static_charge_%_damage_gained_as_lightning_per_10_charge'];
     if (VO) me.voltAt[S.name] = me.trav;
-    const run = S.name === 'Bind Spectre' ? () => toast(t('{0}: choose its monster in the Skills tab', S.label)) : S.dmg?.cmd && (!P.toggle || tog[S.name]) ? djinnCast : K[S.kind] || K.area;
+    const run = S.name === 'Bind Spectre' ? () => toast(t('{0}: choose its monster in the Skills tab', S.label)) : S.dmg?.cmd && (!P.toggle || tog[S.name]) ? djinnCast : S.name === "Kelari's Malediction" && tog[S.name] ? kmCommand : K[S.kind] || K.area;
     run(S); whirl(S);
     if (!auto) zealotry(S);
     if (archmage(S)) archLook(S);
