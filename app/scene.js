@@ -7222,10 +7222,13 @@ export function initScene(el, api) {
       if (L) { M.hang.scale.y = Math.min(1, (time - t0) / .4); M.hang.rotation.x = Math.sin(time * 2) * .05; bannerAura(e, L, dt); } else flag.rotation.y = Math.sin(time * 2) * .15;   // its pennant unrolls (unroll_01)
       if (RX) { const x = Math.min(80, RX * Math.floor(withCharms(sheet()).armour / 1000)); if (x) for (const d of inside(c, R)) expo(d, ELEM, x, .5); } } });
   };
-  // Leylines: while it is on, a leyline of its ground units (its least distance apart) across its reveal radius around
-  // you; standing over one with Runic Ward, your spells deal its more damage and the Ward drains at its rate; running
-  // out of it dissipates them for its reappearance time
-  // note: how many leylines there are and how they lie is not in the data; one straight line through you here
+  // Leylines: while it is on, its ground units lie scattered over the ground (its density, its least distance apart),
+  // shown within its reveal radius of you; standing over one with Runic Ward, your spells deal its more damage and the
+  // Ward drains at its rate; running out of it dissipates them for its reappearance time (the user's video of the game:
+  // separate patches about the area, 3-4 within the radius; the one you stand on grows, ground_Small to ground_Large;
+  // dissipated, they come back where they were)
+  // note: how much smaller a patch is when no one stands on it is not in the data: 0.7 of its radius here
+  // note: the ground cell its density counts is not in the data: 1 square metre here (60 a myriad: about 4 within 15 m)
   // Its look (supports/RunicSupports/Leylines; no tutorial video). Each ground unit (ground_effect.ao, ground.pet): the
   // ground cracked and glowing cyan (Ground_Decal: crkRadial03, 0.42 / 0.88 / 1 by 2), runes (the Kalguuran rune atlas),
   // embers and streaks of light rising for 1.5-4 s (ground_Large / ground_Small); as it appears (ground_Start) a beam of
@@ -7295,43 +7298,47 @@ export function initScene(el, api) {
     });
   }
   const LEY = { cyan: 0x6be0ff, blue: 0x125eff, drain: 0xa3c4ed, smoke: 0x919191, rock: 0x464542 };
-  function leyUnit(p, r) {
-    fx.pillar(p, .2, 3, LEY.cyan, 1, .7); fx.ring(p, .2, r, LEY.cyan, .5, { a: .7 });
-    fx.shatter({ x: p.x, z: p.z }, { n: 6, c: LEY.rock, e: 0, life: [4, 8] });
-    return { ...p, decal: fx.decal(p, r, 'cracks', LEY.cyan, { a: .55, k: 1.8 }), rune: fx.decal(p, r * .6, 'rune', LEY.cyan, { a: .3, k: 1.6, spin: .3 }) };
+  function leyUnit(u, r) {
+    fx.pillar(u, .2, 3, LEY.cyan, 1, .7); fx.ring(u, .2, r, LEY.cyan, .5, { a: .7 });
+    fx.shatter({ x: u.x, z: u.z }, { n: 6, c: LEY.rock, e: 0, life: [4, 8] });
+    u.k = .7; u.decal = fx.decal(u, r * u.k, 'cracks', LEY.cyan, { a: .55, k: 1.8 }); u.rune = fx.decal(u, r * .6 * u.k, 'rune', LEY.cyan, { a: .3, k: 1.6, spin: .3 });
   }
+  function leyHide(u) { u.decal.remove(); u.rune.remove(); u.drain?.remove(); u.decal = u.rune = u.drain = null; }
   function leyGone(u, r, ward) {
-    u.decal.remove(); u.rune.remove(); u.drain?.remove();
-    fx.ring(u, .2, r, LEY.cyan, ward ? .3 : .5, { a: .7 });
+    leyHide(u); fx.ring(u, .2, r, LEY.cyan, ward ? .3 : .5, { a: .7 });
     if (!ward) return fx.shatter({ x: u.x, z: u.z }, { n: 4, c: LEY.rock, e: 0, life: [4, 8] });
     const q = { x: u.x, y: .3, z: u.z };
     fx.emit(40, { p: q, r: r * .6, h: .5, v: 1.2, up: 1.5, life: 1.5, size: .05, c: LEY.blue, c2: LEY.cyan, k: 5, drag: 1.5 });   // its motes
     fx.emit(9, { p: q, r: r * .5, v: .6, up: 1.8, life: 1.25, size: .14, c: LEY.blue, k: 5, drag: 1.5 });   // its runes
-    fx.emit(15, { p: q, r: r * .5, v: .8, up: .8, life: 2, size: .7, grow: 1.8, c: LEY.smoke, smoke: true, a: .3, drag: 1.2 });
+    fx.emit(15, { p: q, r: r * .6, v: 1, up: .8, life: 2, size: 1.2, grow: 1.8, c: LEY.smoke, smoke: true, a: .45, drag: 1.2 });   // its smoke (the video's: a large cloud)
     for (let k = 0; k < 8; k++) { const a = k * TAU / 8; fx.emit(1, { p: { x: u.x + Math.sin(a) * r * .4, y: .2, z: u.z + Math.cos(a) * r * .4 }, v: .4, up: 2.5, life: 2, size: .25, grow: 2, c: LEY.cyan, k: 3.6, drag: 1 }); }
   }
   function leylines(dt) {
-    const L = onS('Leylines')?.dmg?.stats, Y = me.ley ||= { units: [], back: 0 };
-    const r = (L?.active_skill_base_area_of_effect_radius ?? 16) / 10, clear = ward => { Y.units.forEach(u => leyGone(u, r, ward)); Y.units = []; Y.more = 0; };
+    const L = onS('Leylines')?.dmg?.stats, Y = me.ley ||= { units: [], cells: new Set(), back: 0 };
+    const r = (L?.active_skill_base_area_of_effect_radius ?? 16) / 10, clear = ward => { Y.units.forEach(u => u.decal && leyGone(u, r, ward)); if (!ward) { Y.units = []; Y.cells.clear(); } Y.more = 0; };   // run out of Ward: they come back where they were
     if (!L) return clear();
     const rev = L.skill_leylines_reveal_radius / 10, gap = L.skill_leylines_minimum_distance_between_leyline_ground_units / 10;
-    if (Y.units.length && dist(Y.c, pp) > rev) clear();
-    if (!Y.units.length && time >= Y.back) {
-      const a = rnd(TAU); Y.c = { x: pp.x, z: pp.z };
-      for (let k = -rev; k <= rev; k += gap) Y.units.push(leyUnit({ x: pp.x + Math.sin(a) * k, z: pp.z + Math.cos(a) * k }, r));
+    if (time >= Y.back) {   // the ground about you in cells of 10 m, each its share of leylines when first near
+      const C = 10, n = L.skill_leylines_density_per_myriad / 1e4 * C * C;
+      for (let i = Math.floor((pp.x - rev) / C); i <= Math.floor((pp.x + rev) / C); i++) for (let j = Math.floor((pp.z - rev) / C); j <= Math.floor((pp.z + rev) / C); j++) {
+        const key = i + ',' + j; if (Y.cells.has(key)) continue; Y.cells.add(key);
+        for (let k = 0, m = Math.floor(n) + (Math.random() < n % 1 ? 1 : 0); k < m; k++) { const u = { x: (i + rnd()) * C, z: (j + rnd()) * C }; if (Y.units.every(o => dist(o, u) >= gap)) Y.units.push(u); }
+      }
     }
-    const on = me.ward > 0 && Y.units.find(u => dist(u, pp) <= r);
+    for (const u of Y.units) { const seen = time >= Y.back && dist(u, pp) <= rev; if (seen && !u.decal) leyUnit(u, r); else if (!seen && u.decal) leyHide(u); }
+    const shown = Y.units.filter(u => u.decal), on = me.ward > 0 && shown.find(u => dist(u, pp) <= r);
     Y.more = on ? L['skill_leylines_spell_damage_+%_final'] : 0;
-    for (const u of Y.units) {   // its embers, streaks and runes rising
+    for (const u of shown) {   // its embers, streaks and runes rising
       if (Math.random() < dt * 3) fx.emit(1, { p: { x: u.x, y: .1, z: u.z }, r: r * .8, up: .8, v: .2, life: rnd(1.5, 2.5), size: .05, c: LEY.cyan, c2: 'white', k: 3, drag: .5 });
       if (Math.random() < dt * 1.5) { const q = around(u, r * .8); fx.streak(V(q.x, .05, q.z), V(q.x, rnd(.5, 1.2), q.z), LEY.cyan, rnd(.6, 1.2), .03, 1); }
       if (Math.random() < dt * 1.2) fx.emit(1, { p: { x: u.x, y: .2, z: u.z }, r: r * .6, up: .6, life: 2, size: .12, c: LEY.cyan, k: 2, drag: .5 });
+      u.k += ((u === on ? 1 : .7) - u.k) * Math.min(1, dt * 4); u.decal.set(r * u.k); u.rune.set(r * .6 * u.k);   // the one you stand on grows
       if (u === on) u.drain ||= fx.decal(u, r, 'disc', LEY.drain, { a: .3, k: 1.6, pulse: 6 }); else if (u.drain) { u.drain.remove(); u.drain = null; }
     }
     if (on) {   // you glow: ribbons about your legs, your Ward draining from your wrists
       if (Math.random() < dt * 12) { const a = rnd(TAU); fx.streak(V(pp.x + Math.sin(a) * .3, .05, pp.z + Math.cos(a) * .3), V(pp.x + Math.sin(a) * .25, rnd(.7, 1.1), pp.z + Math.cos(a) * .25), LEY.cyan, 1.2, .025, 1); }
       if (Math.random() < dt * 4) fx.emit(1, { p: { x: pp.x, y: 1, z: pp.z }, r: .5, h: .6, up: .3, life: 1.5, size: .1, c: LEY.blue, k: 5, drag: 1 });
-      if (Math.random() < dt * 10) { const h = hand(); fx.emit(1, { p: { x: h.x, y: h.y, z: h.z }, r: .05, v: .3, up: -1.2, life: .75, size: .05, c: LEY.drain, k: 3, drag: 1 }); }
+      if (Math.random() < dt * 10) fx.emit(1, { p: hand(), r: .05, v: .3, up: -1.2, life: .75, size: .05, c: LEY.drain, k: 3, drag: 1 });
     }
     if (Y.more && (me.ward -= L.skill_leylines_ward_degeneration_per_minute / 60 * dt) <= 0) { me.ward = 0; clear(true); Y.back = time + L.skill_leylines_respawn_time_ms / 1000; }
   }
