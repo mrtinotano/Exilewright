@@ -100,7 +100,7 @@ const DUR = { ignite: GAME.ignite_duration || SIM.ignite, chill: GC.BaseChillDur
   poison: GAME.poison_duration || SIM.poison, bleed: GAME.bleed_duration || SIM.bleed, armour: BROKEN.time, stun: GAME.heavy_stun_ms / 1000, expo: EXPO.time,
   electrocute: GC.ElectrocuteDuration / 1000, pin: GC.PinDuration };
 const GFX = { burning: ['fire', 'patch'], chilled: ['cold', 'patch'], shocked: ['lightning', 'patch'], oil: [0x050403, 'patch', true], gas: ['gas', 'patch'],
-  jagged: [0x070605, 'cracks', true], caustic: ['poison', 'patch'], consecrated: ['holy', 'rune'], withering: [0x14081f, 'patch', true] };
+  jagged: [0x070605, 'cracks', true], caustic: ['poison', 'patch'], consecrated: ['holy', 'rune'], withering: [0x24102c, 'patch', true] };
 const GAIL = { burning: 'ignite', chilled: 'chill', shocked: 'shock', gas: 'poison', caustic: 'poison' };
 const CHC = { frenzy: 'poison', power: 'arcane', endurance: 'fire' };
 
@@ -2726,7 +2726,7 @@ export function initScene(el, api) {
     else if (g.type === 'shocked') fx.emit(2, { p, r, v: 1.5, life: .2, size: .14, c: 'lightning', c2: 'white', k: 3 });
     else if (g.type === 'gas') fx.emit(3, { p, r, h: .8, v: .15, up: .15, life: 1.6, size: 1.1, grow: 1.4, c: GAS.smoke, smoke: true, a: .2 });   // its smoke hanging (Decompose's look), gone soon after the cloud (burnt up, as Gas Arrow's video shows)
     else if (g.type === 'caustic') fx.emit(1, { p, r, v: .1, up: .7, life: .9, size: .2, c: 'poison' });
-    else if (g.type === 'withering') { fx.emit(1, { p, r, v: .05, up: .6, life: rnd(1.5, 4), size: .5, grow: 1.5, c: HFE.wither, smoke: true, a: .5 }); fx.emit(1, { p, r, v: .1, up: .5, life: rnd(.65, .75), size: .05, c: HFE.mote, k: 2, drag: 1 }); }   // grd_withering01: its dark streaks rising, its embers
+    else if (g.type === 'withering') { fx.emit(1, { p, r, v: .05, up: .6, life: rnd(1.5, 4), size: .5, grow: 1.5, c: HFE.wither, smoke: true, a: .5 }); fx.emit(3, { p, r, v: .1, up: .3, life: rnd(.65, .75), size: .06, c: HFE.mote, k: 2.4, drag: 1 }); }   // grd_withering01: its dark streaks rising, its embers
     else if (g.type === 'consecrated') fx.emit(1, { p, r, v: .1, up: .8, life: .8, size: .5, c: 0xffa74c, k: 1.4, a: .5 });   // its warm wisps rising (ground_effects holy cyl.pet: smoke_whisp, 0.8 s)
   }
   // S with element e added, as the one it now deals most (got: the one it picked up)
@@ -4877,8 +4877,11 @@ export function initScene(el, api) {
     }
     area(c, R, S); shake = Math.max(shake, .5);
   }
-  // His Foul Emergence (its text): a skull rises at the target and bites, its area's hit at its contact (buildup.ao: 0.47
-  // s), leaving Withering Ground over its area for its duration. Its look (misc/uniques/.../screamingdevastation): as you
+  // His Foul Emergence (its text): a skull rises at the target and bites, its area's hit at its contact (its timeline,
+  // screaming_devastation.atl: contact at 1.985 of its 2.5 s, 79% of its use time), leaving Withering Ground over its area
+  // for its duration. Targeting within its range_backflip_conditional_distance you jump back as you cast: 2.1 m away from
+  // the target from 38% of the use for 0.3 s (measured on a video of the game against its area, no area modifiers
+  // assumed; the distance is its animation's, not in the tables). The target marked grey through the cast (the video). Its look (misc/uniques/.../screamingdevastation): as you
   // cast, the ground cracking (buildup_decal) with green and violet flames (buildup_flame 0 / 0.66 / 0, buildup_flame_chaos
   // 0.175 / 0.016 / 1) for 0.2-0.3 s, embers for 1-2 s and abyssal ribbons for 0.8-1.2 s; at its contact (impact.pet) the
   // skull rising (impact_skull: bone, its subsurface 0.353 / 0.244 / 0.833) for 2.5-3.5 s with fire ribbons round it for
@@ -4886,42 +4889,55 @@ export function initScene(el, api) {
   // 0.828), a green ring for 0.45 s (impact_aoering 1.137 / 3 / 0.357), a flash for 0.33 s, flame tufts for 0.15-0.55 s,
   // ember strings for 0.6-2.6 s, smoke for 1.5-3.5 s (0.037 / 0.048 / 0.074), debris for 4-8 s, its scorch for 4 s and the
   // screen shaking. Its Withering Ground (grd_withering01): dark streaks for 1.5-4 s (0.004 / 0.004 / 0.008) and embers for
-  // 0.65-0.75 s. note: the skull's shape, the counts, sizes and the ground's colours the scene's. Its jump back when
-  // targeting within its range_backflip_conditional_distance is not simulated (Comet's)
-  const HFE = { flame: 0x00a801, chaos: 0x2d04ff, blast: 0x3dff00, shock: 0x5718ff, ring: 0x61ff1e, bone: BONE.bone, skin: 0x5a3ed4, smoke: 0x1e2638, crack: 0x0a0d08, wither: 0x150a22, mote: 0x7a4cff };
+  // 0.65-0.75 s, over dark purple flesh (groundzone_withering_01: guts_01, dark as in the video). The video: violet flames
+  // burning over its area for about 2 s. note: the skull's shape, the counts and sizes the scene's
+  const HFE = { flame: 0x00a801, chaos: 0x2d04ff, blast: 0x3dff00, shock: 0x5718ff, ring: 0x61ff1e, bone: BONE.bone, skin: 0x5a3ed4, smoke: 0x1e2638, crack: 0x0a0d08, wither: 0x150a22, mote: 0x7a4cff, mark: 0x15161a };
+  const HFE_JUMP = 2.1;   // m: its jump back (above)
   const SKULL = new THREE.SphereGeometry(1, 14, 10), SOCKET = new THREE.SphereGeometry(.22, 8, 6), TOOTH = new THREE.BoxGeometry(.08, .2, .08);
   function hfe(c, R, S) {
+    const p = { x: c.x, y: .2, z: c.z }, T = S.dmg?.useTime || (S.dmg?.speed > 0 ? 1 / S.dmg.speed : SIM.castTime), at = .79 * T;
+    if (dist(pp, c) <= (S.dmg?.stats?.range_backflip_conditional_distance || 0) / 10) later(.38 * T, () => {
+      const l = dist(pp, c), dx = l > .1 ? (pp.x - c.x) / l : -S.dx, dz = l > .1 ? (pp.z - c.z) / l : -S.dz;
+      move = { from: { x: pp.x, z: pp.z }, to: { x: pp.x + dx * HFE_JUMP, z: pp.z + dz * HFE_JUMP }, k: 0, dur: .3, h: .8, seen: new Set() };
+    });
+    fx.disc(c, R * .5, HFE.mark, at, { dark: true, a: .55, tex: 'soft', hold: .85 });   // the target, grey
+    later(at - .47, () => hfeBuild(c, R));
+    later(at, () => hfeHit(c, R, S));
+  }
+  function hfeBuild(c, R) {
     const p = { x: c.x, y: .2, z: c.z };
     fx.disc(c, R * .8, HFE.crack, 1.2, { dark: true, a: .8, tex: 'cracks', hold: .5 });
     for (const [n, col] of [[24, HFE.flame], [16, HFE.chaos]]) fx.emit(n, { p, r: R * .6, v: .3, up: 3, life: rnd(.2, .3), size: .4, c: col, k: 2.2, drag: 1 });   // its green and violet flames
     fx.emit(20, { p, r: R * .7, v: .5, up: 1.5, life: rnd(1, 2), size: .05, c: HFE.ring, k: 2.4, drag: 1 });
     for (let k = 0; k < 6; k++) { const a = rnd(TAU); fx.streak(V(c.x + Math.cos(a) * R, .1, c.z + Math.sin(a) * R), V(c.x, 1, c.z), HFE.shock, rnd(.8, 1.2) * .5, .05, 1); }   // its ribbons drawn in
-    later(.47, () => {
-      // the skull: rises out of the ground, jaws open, bites and sinks back
-      const g = new THREE.Group(), M = new THREE.MeshStandardMaterial({ color: HFE.bone, emissive: HFE.skin, emissiveIntensity: .2, roughness: .85, flatShading: true });
-      const hole = new THREE.MeshBasicMaterial({ color: 0x030105 }), glow = new THREE.MeshBasicMaterial({ color: HFE.ring });
-      const head = new THREE.Mesh(SKULL, M), hinge = new THREE.Group(), jaw = new THREE.Mesh(SKULL, M), part = (geo, m, x, y, z, sx = 1, sy = sx, sz = sx, to = head) => { const o = new THREE.Mesh(geo, m); o.position.set(x, y, z); o.scale.set(sx, sy, sz); to.add(o); };
-      head.scale.set(1, .95, 1.15);
-      for (const x of [-.38, .38]) { part(SOCKET, hole, x, .12, .86, 1.3, 1.1, .7); part(SOCKET, glow, x, .1, .97, .25); }   // its sockets, a green spark deep in each
-      part(SOCKET, hole, 0, -.22, .97, .5, .8, .5);   // its nose
-      for (let k = 0; k < 8; k++) { const x = (k - 3.5) * .11; part(TOOTH, M, x, -.5, .8 - Math.abs(x) * .35, 1); part(TOOTH, M, x, .15, .55 - Math.abs(x) * .35, 1, 1, 1, jaw); }   // its teeth, upper and lower
-      jaw.scale.set(.8, .3, .95); jaw.position.set(0, -.15, .45); hinge.position.set(0, -.55, -.35); hinge.add(jaw);
-      g.add(head, hinge); g.scale.setScalar(R * .32); g.rotation.set(-.6, camS.yaw, 0, 'YXZ');   // its face up towards the view as it rises
-      g.position.set(c.x, -R, c.z);
-      thing(g, 3, { tick: (dt, e) => { const s = e.s, up = Math.min(1, s / .25), down = Math.max(0, (s - 2.2) / .8);
-        g.position.y = -R + (R + 1.2) * up - (R + 1.5) * down; hinge.rotation.x = s < .25 ? .8 * up : s < .35 ? .8 * (1 - (s - .25) / .1) : 0;   // jaws open as it rises, then the bite
-        if (s < 2) fx.emit(1, { p: { x: c.x + rnd(-1, 1) * R * .3, y: g.position.y + R * .25, z: c.z + rnd(-1, 1) * R * .3 }, r: .1, v: .2, up: 1, life: rnd(.8, 1.2), size: .07, c: HFE.ring, k: 2.4, drag: 1 }); } });   // its embers
-      fx.ball({ x: c.x, y: 1, z: c.z }, R * .5, HFE.blast, .85, 2); fx.ring(c, .2, R, HFE.shock, .3, { a: .9, y: .3 }); fx.ring(c, R * .3, R * 1.05, HFE.ring, .45, { a: .8 });
-      fx.flash(p, HFE.blast, 14, .33, R * 1.5); fx.glow({ x: c.x, y: 1, z: c.z }, R * 1.2, HFE.ring, .33, 2.6);
-      fx.emit(30, { p, r: R * .5, v: 1, up: 2, life: rnd(.15, .55), size: .5, c: HFE.flame, k: 2.2, drag: 1 });   // its flame tufts
-      fx.emit(40, { p, r: R * .4, v: R * 1.5, up: 3, life: rnd(.6, 2.6), size: .05, c: HFE.ring, c2: HFE.mote, k: 2.4, g: 3, drag: 1.5 });   // its ember strings
-      fx.emit(30, { p, r: R * .6, v: R * .5, up: .6, life: rnd(1.5, 3.5), size: .9, grow: 2, c: HFE.smoke, smoke: true, a: .45, drag: 1.5 });
-      fx.emit(20, { p, r: R * .5, v: R * 1.2, up: 4, life: rnd(1, 2), size: .12, c: 0x2a2620, smoke: true, a: .95, g: 12, drag: .3 });   // its debris
-      for (let k = 0; k < 6; k++) { const a = rnd(TAU); fx.streak(V(c.x, .3, c.z), V(c.x + Math.cos(a) * R * .5, R * 1.4, c.z + Math.sin(a) * R * .5), HFE.chaos, rnd(.6, 1), .07, 1); }   // its fire ribbons
-      fx.disc(c, R * .9, HFE.crack, 4, { dark: true, a: .7, tex: 'patch', hold: .6, y: .032 });
-      area(c, R, S); shake = Math.max(shake, .5);
-      ground(S.P.ground, c, R, durOf(S), S);
-    });
+  }
+  function hfeHit(c, R, S) {
+    const p = { x: c.x, y: .2, z: c.z };
+    // the skull: rises out of the ground, jaws open, bites and sinks back
+    const g = new THREE.Group(), M = new THREE.MeshStandardMaterial({ color: HFE.bone, emissive: HFE.skin, emissiveIntensity: .2, roughness: .85, flatShading: true });
+    const hole = new THREE.MeshBasicMaterial({ color: 0x030105 }), glow = new THREE.MeshBasicMaterial({ color: HFE.ring });
+    const head = new THREE.Mesh(SKULL, M), hinge = new THREE.Group(), jaw = new THREE.Mesh(SKULL, M), part = (geo, m, x, y, z, sx = 1, sy = sx, sz = sx, to = head) => { const o = new THREE.Mesh(geo, m); o.position.set(x, y, z); o.scale.set(sx, sy, sz); to.add(o); };
+    head.scale.set(1, .95, 1.15);
+    for (const x of [-.38, .38]) { part(SOCKET, hole, x, .12, .86, 1.3, 1.1, .7); part(SOCKET, glow, x, .1, .97, .25); }   // its sockets, a green spark deep in each
+    part(SOCKET, hole, 0, -.22, .97, .5, .8, .5);   // its nose
+    for (let k = 0; k < 8; k++) { const x = (k - 3.5) * .11; part(TOOTH, M, x, -.5, .8 - Math.abs(x) * .35, 1); part(TOOTH, M, x, .15, .55 - Math.abs(x) * .35, 1, 1, 1, jaw); }   // its teeth, upper and lower
+    jaw.scale.set(.8, .3, .95); jaw.position.set(0, -.15, .45); hinge.position.set(0, -.55, -.35); hinge.add(jaw);
+    g.add(head, hinge); g.scale.setScalar(R * .32); g.rotation.set(-.6, camS.yaw, 0, 'YXZ');   // its face up towards the view as it rises
+    g.position.set(c.x, -R, c.z);
+    thing(g, 3, { tick: (dt, e) => { const s = e.s, up = Math.min(1, s / .25), down = Math.max(0, (s - 2.2) / .8);
+      g.position.y = -R + (R + 1.2) * up - (R + 1.5) * down; hinge.rotation.x = s < .25 ? .8 * up : s < .35 ? .8 * (1 - (s - .25) / .1) : 0;   // jaws open as it rises, then the bite
+      if (s < 2) fx.emit(1, { p: { x: c.x + rnd(-1, 1) * R * .3, y: g.position.y + R * .25, z: c.z + rnd(-1, 1) * R * .3 }, r: .1, v: .2, up: 1, life: rnd(.8, 1.2), size: .07, c: HFE.ring, k: 2.4, drag: 1 }); } });   // its embers
+    fx.ball({ x: c.x, y: 1, z: c.z }, R * .5, HFE.blast, .85, 2); fx.ring(c, .2, R, HFE.shock, .3, { a: .9, y: .3 }); fx.ring(c, R * .3, R * 1.05, HFE.ring, .45, { a: .8 });
+    fx.flash(p, HFE.blast, 14, .33, R * 1.5); fx.glow({ x: c.x, y: 1, z: c.z }, R * 1.2, HFE.ring, .33, 2.6);
+    fx.emit(30, { p, r: R * .5, v: 1, up: 2, life: rnd(.15, .55), size: .5, c: HFE.flame, k: 2.2, drag: 1 });   // its flame tufts
+    fx.emit(40, { p, r: R * .4, v: R * 1.5, up: 3, life: rnd(.6, 2.6), size: .05, c: HFE.ring, c2: HFE.mote, k: 2.4, g: 3, drag: 1.5 });   // its ember strings
+    fx.emit(30, { p, r: R * .6, v: R * .5, up: .6, life: rnd(1.5, 3.5), size: .9, grow: 2, c: HFE.smoke, smoke: true, a: .45, drag: 1.5 });
+    fx.emit(20, { p, r: R * .5, v: R * 1.2, up: 4, life: rnd(1, 2), size: .12, c: 0x2a2620, smoke: true, a: .95, g: 12, drag: .3 });   // its debris
+    for (let k = 0; k < 6; k++) { const a = rnd(TAU); fx.streak(V(c.x, .3, c.z), V(c.x + Math.cos(a) * R * .5, R * 1.4, c.z + Math.sin(a) * R * .5), HFE.chaos, rnd(.6, 1), .07, 1); }   // its fire ribbons
+    fx.disc(c, R * .9, HFE.crack, 4, { dark: true, a: .7, tex: 'patch', hold: .6, y: .032 });
+    for (let k = 0; k < 10; k++) later(k * .2, () => fx.emit(14, { p, r: R * .85, v: .2, up: 2.5, life: rnd(.3, .6), size: .45, c: HFE.chaos, c2: HFE.mote, k: 2.2, drag: 1 }));   // its violet flames burning on
+    area(c, R, S); shake = Math.max(shake, .5);
+    ground(S.P.ground, c, R, durOf(S), S);
   }
   // Consecrate's look (consecrate_nova.ao: holyWave, lightBeams on its ring of 24 bones): a wave out to its area for 1 s
   // with a glowing ring for 0.4 s (ringGlow boost 1 / 1 / 0.55), beams of light rising round it for 0.1-0.35 s and sparks
@@ -6064,7 +6080,7 @@ export function initScene(el, api) {
         for (let k = 1; k <= cs; k++) later(k * ps.aftershock_delay_ms / 1000, () => boom(c, R + k * ps['aftershock_radius_+_per_previous_aftershock'] / 10, S));
         // Tremors (and Titan's Earthbreaker): its independent chances for one, two and three more Aftershocks, each the slam's damage in its area after it (keywords.json)
         // Reverberate: those chances increased per 250 ms of its attack time
-        const TR = !S.src && S.dmg?.sum, RV = TR ? 1 + (TR['chance_to_aftershock_+%_per_250_ms_attack_time'] || 0) * Math.floor((S.dmg.speed ? 1 / S.dmg.speed : 0) / .25) / 100 : 1, n = TR ? [['support_slam_chance_for_one_additional_aftershock_%', 1], ['support_slam_chance_for_two_additional_aftershocks_%', 2], ['support_slam_chance_for_three_additional_aftershocks_%', 3], ['your_slam_aftershock_chance_%', 1]].reduce((n, [w, k]) => n + (Math.random() * 100 < (TR[w] || 0) * RV ? k : 0), 0) + (Math.random() * 100 < (sh(S).aftershock || 0) * RV ? 1 : 0) : 0;
+        const TR = !S.src && S.dmg?.sum, RV = TR ? 1 + (TR['chance_to_aftershock_+%_per_250_ms_attack_time'] || 0) * Math.floor((S.dmg.useTime || 0) / .25) / 100 : 1, n = TR ? [['support_slam_chance_for_one_additional_aftershock_%', 1], ['support_slam_chance_for_two_additional_aftershocks_%', 2], ['support_slam_chance_for_three_additional_aftershocks_%', 3], ['your_slam_aftershock_chance_%', 1]].reduce((n, [w, k]) => n + (Math.random() * 100 < (TR[w] || 0) * RV ? k : 0), 0) + (Math.random() * 100 < (sh(S).aftershock || 0) * RV ? 1 : 0) : 0;
         // the tree's increased Aftershock area of the Slams you use yourself
         const AR = TR ? Math.sqrt(1 + (TR['your_aftershock_area_of_effect_+%'] || 0) / 100) : 1;
         for (let k = 1; k <= n; k++) later(.42 * k, () => { say(t('Aftershock of {0}', S.label), S.el); boom(c, R * AR, S); });
@@ -6484,7 +6500,7 @@ export function initScene(el, api) {
     // lands within its secondary radius and hits there (its projectile part, a smaller area).
     // note: the data gives no base number of projectiles: one per spray, as a skill without one has
     volcano(S) {
-      const st = S.dmg?.stats || {}, c = S.at, step = (S.dmg?.speed ? 1 / S.dmg.speed : SIM.castTime) * (st['volcano_gain_stage_every_%_of_cast_time'] || 100) / 100;
+      const st = S.dmg?.stats || {}, c = S.at, step = (S.dmg?.useTime || SIM.castTime) * (st['volcano_gain_stage_every_%_of_cast_time'] || 100) / 100;
       const n = Math.min(st.volcano_maximum_number_of_stages || 1, 1 + Math.floor((S.held || 0) / step)), X = partOf(S, 'VolcanoProjectilePlayer'), XS = partOf(S, 'VolcanoSlamPlayer');
       const one = sh(X || S).projectiles || 1, spread = S.G?.radius2 || 3;
       limit(o => o.volcano && o.name === S.name, st.volcano_base_number_of_geysers_allowed || 1, S);
@@ -7464,7 +7480,7 @@ export function initScene(el, api) {
   // Thrashing Vines: its growth area at the target (its limit, its duration), a vine crashing in it every its share of the
   // cast time, onto an enemy in it if there is one, hitting its secondary area
   K.vines = S => {
-    const st = S.dmg?.stats || {}, c = { ...S.at }, R = S.A, r = radOf(S), every = (S.dmg?.speed ? 1 / S.dmg.speed : SIM.castTime) * st['awakened_forest_spawn_vines_per_X%_cast_time'] / 100;
+    const st = S.dmg?.stats || {}, c = { ...S.at }, R = S.A, r = radOf(S), every = (S.dmg?.useTime || SIM.castTime) * st['awakened_forest_spawn_vines_per_X%_cast_time'] / 100;
     const was = objs.find(o => o.forest && o.name === S.name && !o.dead && dist(o.c, c) <= R); if (was) { was.s = 0; return; }   // sustained: the same area goes on
     limit(o => o.forest && o.name === S.name, st.base_number_of_awakened_forests_allowed, S);
     const ring = fx.decal(c, R, 'outline', 'poison', { a: .35, rot: 0 }); let k = 0;
@@ -8446,7 +8462,7 @@ export function initScene(el, api) {
       // an Instant skill (its gem's type: Emergency Reload, Pinnacle of Power...) has no use time: it neither stops nor turns you
       const instant = api.info(S.g)?.gem?.types?.includes('Instant');
       if (!instant) { facing = Math.atan2(S.dx, S.dz); castAt = time; me.act = actMove(S); goal = null; walk = false; }
-      if (!auto && !instant) { const T = S.dmg?.speed > 0 ? 1 / S.dmg.speed : SIM.castTime; me.actEnd = time + T; player.act(CLIP_OF[S.name] || clipOf(P, S.kind, player.family()), T); player.setColor(S.el); }   // what you use yourself is what the figure plays
+      if (!auto && !instant) { const T = S.dmg?.useTime || (S.dmg?.speed > 0 ? 1 / S.dmg.speed : SIM.castTime); me.actEnd = time + T; player.act(CLIP_OF[S.name] || clipOf(P, S.kind, player.family()), T); player.setColor(S.el); }   // what you use yourself is what the figure plays
       if (P.absorbs) S = absorb(S, pp, 1);
       // what was waiting for this skill: an element from a buff, the aftershock of a warcry, the repeats of Barrage / Unleash
       // Triskelion Cascade, Barrage: their share of the empowered skill's use time added to their last use's cooldown (up to its most)
