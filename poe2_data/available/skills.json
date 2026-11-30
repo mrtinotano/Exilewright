@@ -120215,6 +120215,133 @@
    "weapons": [
     "Bows"
    ],
+   "part": {
+    "shard_spread_angle": 300,
+    "shard_speed_variation": 50,
+    "shard_speed": 210.0
+   },
+   "part_levels": {
+    "1": {
+     "shard_projectiles": 8
+    },
+    "2": {
+     "shard_projectiles": 8
+    },
+    "3": {
+     "shard_projectiles": 8
+    },
+    "4": {
+     "shard_projectiles": 8
+    },
+    "5": {
+     "shard_projectiles": 8
+    },
+    "6": {
+     "shard_projectiles": 9
+    },
+    "7": {
+     "shard_projectiles": 9
+    },
+    "8": {
+     "shard_projectiles": 9
+    },
+    "9": {
+     "shard_projectiles": 9
+    },
+    "10": {
+     "shard_projectiles": 9
+    },
+    "11": {
+     "shard_projectiles": 10
+    },
+    "12": {
+     "shard_projectiles": 10
+    },
+    "13": {
+     "shard_projectiles": 10
+    },
+    "14": {
+     "shard_projectiles": 10
+    },
+    "15": {
+     "shard_projectiles": 10
+    },
+    "16": {
+     "shard_projectiles": 11
+    },
+    "17": {
+     "shard_projectiles": 11
+    },
+    "18": {
+     "shard_projectiles": 11
+    },
+    "19": {
+     "shard_projectiles": 11
+    },
+    "20": {
+     "shard_projectiles": 11
+    },
+    "21": {
+     "shard_projectiles": 12
+    },
+    "22": {
+     "shard_projectiles": 12
+    },
+    "23": {
+     "shard_projectiles": 12
+    },
+    "24": {
+     "shard_projectiles": 12
+    },
+    "25": {
+     "shard_projectiles": 12
+    },
+    "26": {
+     "shard_projectiles": 13
+    },
+    "27": {
+     "shard_projectiles": 13
+    },
+    "28": {
+     "shard_projectiles": 13
+    },
+    "29": {
+     "shard_projectiles": 13
+    },
+    "30": {
+     "shard_projectiles": 13
+    },
+    "31": {
+     "shard_projectiles": 14
+    },
+    "32": {
+     "shard_projectiles": 14
+    },
+    "33": {
+     "shard_projectiles": 14
+    },
+    "34": {
+     "shard_projectiles": 14
+    },
+    "35": {
+     "shard_projectiles": 14
+    },
+    "36": {
+     "shard_projectiles": 15
+    },
+    "37": {
+     "shard_projectiles": 15
+    },
+    "38": {
+     "shard_projectiles": 15
+    },
+    "39": {
+     "shard_projectiles": 15
+    },
+    "40": {
+     "shard_projectiles": 15
+    }
+   },
    "meta_support": null,
    "csd": "data/statdescriptions/specific_skill_stat_descriptions/ice_shot.csd"
   },

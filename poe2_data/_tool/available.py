@@ -536,6 +536,15 @@ for g in sorted(gems, key=lambda g: g['source'] == 'gem_cutting'):   # skills go
         c = dict(zip(map(sid, ss_tab[i]['ConstantStats']), ss_tab[i]['ConstantStatsValues']))
         if 'unique_pillar_of_flame_creation_radius' in c:
             part.update(pillar_radius=c['active_skill_base_area_of_effect_radius'], pillar_spread=c['unique_pillar_of_flame_creation_radius'], pillar_delay_ms=c['base_skill_effect_duration'])
+    # Ice Shot's shards (a part of their own without damage: the arrow's): their spread, speed and number per gem level
+    for i in more_sets:
+        c = dict(zip(map(sid, ss_tab[i]['ConstantStats']), ss_tab[i]['ConstantStatsValues']))
+        if 'total_projectile_spread_angle_override' in c:
+            sp = proj_by_id.get('metadata/projectiles/' + g['name'].replace(' ', '').lower() + 'shard')
+            part.update(shard_spread_angle=c['total_projectile_spread_angle_override'], shard_speed_variation=c.get('active_skill_projectile_speed_+%_variation_final', 0), **({'shard_speed': sp['ProjectileSpeed'] / 10} if sp else {}))
+            for r in ss_lvl.get(i, []):
+                if n := dict(zip(map(sid, r['AdditionalStats']), r['AdditionalStatsValues'])).get('base_number_of_projectiles'):
+                    part_levels.setdefault(r['GemLevel'], {})['shard_projectiles'] = n
     if part_levels:
         one = next(iter(part_levels.values()))
         for k in set.intersection(*map(set, part_levels.values())):

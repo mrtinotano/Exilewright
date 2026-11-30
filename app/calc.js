@@ -1762,6 +1762,7 @@ export function skill(g, b, treeGear) {
   out.shape = { chains: (spProj && sum.projectiles_from_spells_cannot_chain ? 0 : 1) * (both('number_of_chains') + (spProj ? v(sum, 'number_of_additional_chains_for_spell_projectiles') : 0) + (attack ? v(sum, 'attacks_num_of_additional_chains') : 0) + (own.includes('lightning') ? v(sum, 'lightning_skill_additional_chains') : 0)) * (1 + (finals['support_dominus_grasp_chain_count_+%_final'] || 0) / 100),   // Dominus' Grasp: 100% more times
     ground: 1 + v(sum, 'ground_effect_duration_+%') / 100,   // Persistent / Lasting Ground
     projectiles: st.base_number_of_projectiles ? st.base_number_of_projectiles + both('number_of_additional_projectiles') + (own.includes('grenade') ? v(sum, 'grenade_skill_number_of_additional_projectiles') : 0) : null,   // Cluster Bombs
+    shards: part.shard_projectiles ? part.shard_projectiles + both('number_of_additional_projectiles') : null,   // Ice Shot's shards: their own number, plus the added projectiles (PoB2: a stat set of their own)
     // the tree's chances for more projectiles: "Surpassing" (each full 100% one more, the rest a chance), with bow
     // attacks too; spells' chance for 2 more. Hand wraps: "Melee Attacks fire an additional Projectile" (a full 100% each)
     // the tree's chance for another Aftershock with Mace Slams or Shapeshift Slams (as "your_slam_aftershock_chance_%", by the scene)
