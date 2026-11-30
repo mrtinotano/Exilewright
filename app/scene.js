@@ -5485,6 +5485,30 @@ export function initScene(el, api) {
         if ((tk -= dt) <= 0) { tk = DOT ? .4 : o.every || .4; if (!L) fx.ring(p, R * .3, R, col, .35, { a: .45 }); if (!DOT) area(p, R, { ...cur, self: e }, { mult: o.mult ?? .4 }); }
       } });
   }
+  // Leap Slam's landing (slam_leap: leapslam_aoe.ao; its tutorial video). leapslam_impact_AoE.pet: a white flash for
+  // 0.075 s (glow_coreFlash 10 / 5.2 / 2.3 by 1.75), a sphere of heat for 0.23 s (glow_heatWave 1 / 0.95 / 0.62), a glow
+  // at its area's edge for 0.85 s (glow_AoERadius 1 / 0.98 / 0.88), a dome of wind-blown dust for 0.625 s and another for
+  // 0.2 s (impact_AoEUpWind, tile_wind's mean 79 / 79 / 79), spikes of light for 0.2 s (hit_SpikeShatter), loose bits for
+  // 1.75 s, a cylinder of dust for 0.4 s; from 0.1 s the ground cracked for 3 s (impactCrater: Impact_Cracks_04, its mean
+  // 93 / 80 / 72) and 22-64 rocks flung out for 6-10 s (rockDebris: rock_01, 70 / 69 / 66). leapslam_impact_Debris.pet: dust
+  // filling the area for 2 s (dirt_Charge's mean 47 / 43 / 35), a wave of smoke for 3 s, dust racing out along the ground
+  // for 1.5 s and a flare up for 0.2 s; a 3-strength shake for 0.25 s. note: its shimmers (distortions) are left out; the
+  // counts, speeds and sizes are the scene's, the rocks the shatter's tumbling chunks
+  const LSL = { flash: 0xffffff, heat: 0xfff29e, edge: 0xfffae0, wind: 0x4f4f4f, dust: 0x2f2b23, crack: 0x5d5048, rock: 0x464542 };
+  function lsLand(c, R) {
+    const q = { x: c.x, y: .5, z: c.z }, g = { x: c.x, y: .1, z: c.z };
+    fx.glow(q, R * .7, LSL.flash, .075, 2.2); fx.flash(q, LSL.flash, 20 + R * 8, .2, 6 + R * 2); fx.ball(q, R * .3, LSL.heat, .23, .5);
+    fx.ring(c, R * .6, R * 1.05, LSL.edge, .85, { a: .3, k: 1 });
+    fx.emit(Math.ceil(R * 10), { p: g, r: R * .4, v: R * 2, up: 2, life: .625, size: .7, grow: 1.8, c: LSL.wind, smoke: true, a: .3, drag: 2.5 });   // its dome of dust
+    fx.emit(Math.ceil(R * 4), { p: g, r: .3, v: 1, up: 3, life: .4, size: .5, grow: 1.6, c: LSL.wind, smoke: true, a: .45, drag: 2 });   // its cylinder
+    for (let i = 0; i < 8; i++) { const a = rnd(TAU), l = R * rnd(.4, .8); fx.streak(V(c.x, .3, c.z), V(c.x + Math.sin(a) * l, rnd(.3, 1.2), c.z + Math.cos(a) * l), LSL.flash, rnd(.1, .2), .04, 1); }
+    fx.emit(Math.ceil(R * 12), { p: g, r: .4, v: 3.5, up: 3, life: 1.75, size: .05, c: LSL.dust, smoke: true, a: 1, g: 9, drag: .4 });   // its loose bits
+    fx.emit(Math.ceil(R * 8), { p: g, r: R * .7, v: .5, up: .6, life: 2, size: .9, grow: 1.6, c: LSL.dust, smoke: true, a: .4, drag: 1 });   // its dust filling the area
+    fx.emit(20, { p: { x: c.x, y: .05, z: c.z }, r: .3, v: R * 4, up: .1, life: 1.5, size: .5, grow: 2, c: LSL.dust, smoke: true, a: .45, drag: 2.5, flat: true });   // racing out along the ground
+    fx.emit(14, { p: { x: c.x, y: .15, z: c.z }, r: .3, v: R * 1.5, up: .2, life: 3, size: .8, grow: 1.8, c: LSL.wind, smoke: true, a: .25, drag: 1.5, flat: true });   // its wave of smoke
+    shake = Math.max(shake, .06);
+    later(.1, () => { fx.disc(c, R, LSL.crack, 3, { dark: true, tex: 'cracks', a: .85, hold: .6, y: .032 }); fx.shatter(q, { n: rnd(22, 64) | 0, c: LSL.rock, e: 0, life: [6, 10] }); });
+  }
   // Landing a jump: Xibaqua's Rending sets off the corpses within its secondary radius (up to its most) after its delay, each
   // for that share of its life as fire in its area; Crater opens its fissures, a hit of its own each (their length and
   // spread the slam's: the data gives none) that last its duration
@@ -6215,7 +6239,7 @@ export function initScene(el, api) {
         const k = Math.min(1, dist(from, at) / ((sh(S).travel ?? SIM.travelRange) + SE)), Y = crash ? { ...S, mult: S.mult * (1 + far * k / 100) } : S, X = partOf(S, 'ShieldChargeFinalConePlayer');
         // fully charged (its whole range run): its more stun buildup
         const FS = k >= 1 && S.dmg?.stats?.['shield_charge_hit_damage_stun_multiplier_when_fully_charged_+%_final'], so = FS ? { stunX: 1 + FS / 100 } : {};
-        if (S.R || P.attack) boom(at, S.A, Y, so); else fx.ring(at, .2, 1.6, S.el, .4);
+        if (S.name === 'Leap Slam') { lsLand(at, S.A); area(at, S.A, Y, so); } else if (S.R || P.attack) boom(at, S.A, Y, so); else fx.ring(at, .2, 1.6, S.el, .4);
         if (X) boom(at, X.A, { ...X, mult: Y.mult }, so);
         if (P.ground) ground(P.ground, at, S.A, P.dur, S);
         if (P.slams) slammed(S, at, S.A);
