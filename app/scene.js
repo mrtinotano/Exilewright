@@ -4731,6 +4731,29 @@ export function initScene(el, api) {
     fx.emit((32 + rnd(33) | 0) * k, { p: q, r: .3, v: R * 2, up: 1.5, life: rnd(1.5, 2.5), size: .04, c: FTH.spark, c2: 'white', k: 2.4, g: 2, drag: 1.5 });
     fx.disc(c, R * .45, FTH.hot, 4, { tex: 'patch', a: .3, k: 1.4, hold: .7, y: .032, spin: 0 });
   }
+  // Lightning Bolt's look (lightning_lightningbolt: no tutorial video). As it leaves your staff a bolt shoots up from it
+  // (bolt_upwards: a ribbon for 0.35-0.55 s, a flash for 0.12 s); the bolt falls on the target (bolt.ao:
+  // bow_shocking_arrow's bolt.pet, 3 ribbons for 0.35-0.55 s, bolt_main 0.05 / 0.06 / 0.2) and 0.05 s on strikes
+  // (impact.pet): a flash for 0.17 s, a core for 0.3 s, a shimmer for 0.75 s, a wave for 0.6-1 s, 8-16 arcs for 0.25-0.55
+  // s (bolt_arcs 0.044 / 0.046 / 0.2), 64-128 sparks for 0.5-2 s (bolt_sparks 0.216 / 0.3 / 0.918), 4-8 clods of dirt for
+  // 0.5-2.5 s, a shadow for 1 s and a scorch for 7.5-12.5 s. note: sizes are the scene's; the white of the flash, the core
+  // and the wave, and the colour of its scorch (radcrack_02), are assumed
+  const LBT = { bolt: 0x404dff, arc: 0x383bff, spark: 0x3c53ff, flash: 0xdfe4ff, dirt: 0x3a3229, scorch: 0x15151c };
+  function lbBolt(c, R, S, delay) {
+    const h = { x: pp.x, y: 2.2, z: pp.z };
+    fx.bolt(V(pp.x, 1.6, pp.z), V(pp.x + rnd(-.3, .3), 5, pp.z + rnd(-.3, .3)), LBT.bolt, rnd(.35, .55), .04, .3); fx.flash(h, LBT.flash, 8, .12, 4);
+    for (let i = 0; i < 3; i++) later(i * .05 / 3, () => fx.bolt(V(c.x + rnd(-1.5, 1.5), 14, c.z + rnd(-1.5, 1.5)), V(c.x, 0, c.z), LBT.bolt, rnd(.35, .55), i ? .03 : .05, .6));
+    later(delay, () => {
+      const q = { x: c.x, y: .3, z: c.z };
+      fx.flash(q, LBT.flash, 18 + R * 8, .17, 6); fx.ball(q, R * .6, LBT.flash, .3, 2.4); fx.glow({ x: c.x, y: .8, z: c.z }, R * 2, LBT.bolt, .75, 2);
+      fx.ring(c, .1, R * 1.6, LBT.spark, rnd(.6, 1), { a: .6, k: 1.6 });
+      for (let i = 0, n = rnd(8, 17) | 0; i < n; i++) { const a = rnd(TAU), l = R * rnd(.8, 2); fx.bolt(V(c.x, .2, c.z), V(c.x + Math.sin(a) * l, rnd(0, .6), c.z + Math.cos(a) * l), LBT.arc, rnd(.25, .55), .025, .3); }
+      fx.emit(rnd(64, 129) | 0, { p: q, r: R * .3, v: R * 5, up: 2.5, life: rnd(.5, 2), size: .035, c: LBT.spark, c2: 'white', k: 2.6, g: 4, drag: 1.5 });
+      fx.emit(rnd(4, 9) | 0, { p: q, r: R * .4, v: 2, up: 3, life: rnd(.5, 2.5), size: .07, c: LBT.dirt, smoke: true, a: 1, g: 9, drag: .3 });
+      fx.disc(c, R * 1.3, LBT.scorch, rnd(7.5, 12.5), { tex: 'cracks', dark: true, a: .6, hold: .8 });
+      shake = Math.max(shake, .04); area(c, R, S);
+    });
+  }
   // Ice Shot (its text): an icy arrow that sprays a cone of ice shards when it hits a target. Its Shards (a stat set of
   // their own): their number per gem level plus the added projectiles (calc.js shards), over a total spread of 30°
   // (total_projectile_spread_angle_override read as tenths of a degree, as Incendiary Shot's cone), from where the arrow
@@ -6789,6 +6812,7 @@ export function initScene(el, api) {
       if (CM) return comet(c, R, S, delay, !!X);
       if (S.name === 'Hammer of the Gods') return hog(c, R, S, delay);
       if (S.name === 'His Foul Emergence') return hfe(c, R, S);
+      if (S.name === 'Lightning Bolt') return lbBolt(c, R, S, delay);
       fx.telegraph(c, R, S.el, delay);
       // Skyfall: where it lands, its Temporary Minions (more with a Verisium Infusion consumed: its infused part's),
       // up to its limit, for its duration

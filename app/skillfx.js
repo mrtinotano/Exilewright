@@ -64,7 +64,7 @@ export const CHARGE = { frenzy: 'Frenzy', power: 'Power', endurance: 'Endurance'
 const NAMED = {
   'Comet': { kind: 'meteor' },
   'Hammer of the Gods': { kind: 'meteor' },
-  'Lightning Bolt': { kind: 'meteor', delay: 0.25 },
+  'Lightning Bolt': { kind: 'meteor', delay: 0.05 },   // its impact 0.05 s after the bolt (lightning_lightningbolt/bolt.ao)
   'Hexblast': { kind: 'hexblast' },
   'His Foul Emergence': { kind: 'meteor', ground: 'withering' },
   'Staggering Palm': { kind: 'strike' },   // its projectiles are its buff's, not the skill
