@@ -4891,25 +4891,22 @@ export function initScene(el, api) {
   // screen shaking. Its Withering Ground (grd_withering01): dark streaks for 1.5-4 s (0.004 / 0.004 / 0.008) and embers for
   // 0.65-0.75 s, over dark purple flesh (groundzone_withering_01: guts_01, dark as in the video). The video: violet flames
   // burning over its area for about 2 s. note: the skull's shape, the counts and sizes the scene's
-  const HFE = { flame: 0x00a801, chaos: 0x2d04ff, blast: 0x3dff00, shock: 0x5718ff, ring: 0x61ff1e, bone: BONE.bone, skin: 0x5a3ed4, smoke: 0x1e2638, crack: 0x0a0d08, wither: 0x150a22, mote: 0x7a4cff, mark: 0x15161a };
-  const HFE_JUMP = 2.1;   // m: its jump back (above)
+  const HFE = { flame: 0x00a801, chaos: 0x2d04ff, blast: 0x3dff00, shock: 0x5718ff, ring: 0x61ff1e, bone: BONE.bone, skin: 0x5a3ed4, smoke: 0x1e2638, crack: 0x0a0d08, wither: 0x150a22, mote: 0x7a4cff, mark: 0x15161a, jump: 2.1 };   // jump: m, its jump back (above)
   const SKULL = new THREE.SphereGeometry(1, 14, 10), SOCKET = new THREE.SphereGeometry(.22, 8, 6), TOOTH = new THREE.BoxGeometry(.08, .2, .08);
   function hfe(c, R, S) {
     const p = { x: c.x, y: .2, z: c.z }, T = S.dmg?.useTime || (S.dmg?.speed > 0 ? 1 / S.dmg.speed : SIM.castTime), at = .79 * T;
     if (dist(pp, c) <= (S.dmg?.stats?.range_backflip_conditional_distance || 0) / 10) later(.38 * T, () => {
       const l = dist(pp, c), dx = l > .1 ? (pp.x - c.x) / l : -S.dx, dz = l > .1 ? (pp.z - c.z) / l : -S.dz;
-      move = { from: { x: pp.x, z: pp.z }, to: { x: pp.x + dx * HFE_JUMP, z: pp.z + dz * HFE_JUMP }, k: 0, dur: .3, h: .8, seen: new Set() };
+      move = { from: { x: pp.x, z: pp.z }, to: { x: pp.x + dx * HFE.jump, z: pp.z + dz * HFE.jump }, k: 0, dur: .3, h: .8, seen: new Set() };
     });
     fx.disc(c, R * .5, HFE.mark, at, { dark: true, a: .55, tex: 'soft', hold: .85 });   // the target, grey
-    later(at - .47, () => hfeBuild(c, R));
+    later(at - .47, () => {   // its buildup, ending at its contact
+      fx.disc(c, R * .8, HFE.crack, 1.2, { dark: true, a: .8, tex: 'cracks', hold: .5 });
+      for (const [n, col] of [[24, HFE.flame], [16, HFE.chaos]]) fx.emit(n, { p, r: R * .6, v: .3, up: 3, life: rnd(.2, .3), size: .4, c: col, k: 2.2, drag: 1 });   // its green and violet flames
+      fx.emit(20, { p, r: R * .7, v: .5, up: 1.5, life: rnd(1, 2), size: .05, c: HFE.ring, k: 2.4, drag: 1 });
+      for (let k = 0; k < 6; k++) { const a = rnd(TAU); fx.streak(V(c.x + Math.cos(a) * R, .1, c.z + Math.sin(a) * R), V(c.x, 1, c.z), HFE.shock, rnd(.8, 1.2) * .5, .05, 1); }   // its ribbons drawn in
+    });
     later(at, () => hfeHit(c, R, S));
-  }
-  function hfeBuild(c, R) {
-    const p = { x: c.x, y: .2, z: c.z };
-    fx.disc(c, R * .8, HFE.crack, 1.2, { dark: true, a: .8, tex: 'cracks', hold: .5 });
-    for (const [n, col] of [[24, HFE.flame], [16, HFE.chaos]]) fx.emit(n, { p, r: R * .6, v: .3, up: 3, life: rnd(.2, .3), size: .4, c: col, k: 2.2, drag: 1 });   // its green and violet flames
-    fx.emit(20, { p, r: R * .7, v: .5, up: 1.5, life: rnd(1, 2), size: .05, c: HFE.ring, k: 2.4, drag: 1 });
-    for (let k = 0; k < 6; k++) { const a = rnd(TAU); fx.streak(V(c.x + Math.cos(a) * R, .1, c.z + Math.sin(a) * R), V(c.x, 1, c.z), HFE.shock, rnd(.8, 1.2) * .5, .05, 1); }   // its ribbons drawn in
   }
   function hfeHit(c, R, S) {
     const p = { x: c.x, y: .2, z: c.z };
