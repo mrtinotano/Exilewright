@@ -48,7 +48,7 @@ export const STATE = {
 };
 export const GROUND = {
   burning: 'Ignited Ground', chilled: 'Chilled Ground', shocked: 'Shocked Ground', oil: 'Oil', gas: 'Gas cloud',
-  jagged: 'Jagged Ground', caustic: 'Caustic Ground', consecrated: 'Consecrated Ground',
+  jagged: 'Jagged Ground', caustic: 'Caustic Ground', consecrated: 'Consecrated Ground', withering: 'Withering Ground',
 };
 export const GROUND_EL = { burning: 'fire', chilled: 'cold', shocked: 'lightning', gas: 'chaos', caustic: 'chaos' };
 export const KIND = {
@@ -66,6 +66,7 @@ const NAMED = {
   'Hammer of the Gods': { kind: 'meteor' },
   'Lightning Bolt': { kind: 'meteor', delay: 0.25 },
   'Hexblast': { kind: 'hexblast' },
+  'His Foul Emergence': { kind: 'meteor', ground: 'withering' },
   'Staggering Palm': { kind: 'strike' },   // its projectiles are its buff's, not the skill
   'Spark': { count: 4, wander: true },
   'Ice Nova': { from: 'Frostbolt' },
@@ -136,10 +137,10 @@ export function profile(gem, d = {}) {
     : 'area');
 
   // Ball Lightning's ground is its Fire Infusion's Ignited Ground only (its own part, in the scene)
-  const ground = name !== 'Ball Lightning' && has('CreatesGroundEffect', 'CausesBurning')
+  const ground = N.ground ?? (name !== 'Ball Lightning' && has('CreatesGroundEffect', 'CausesBurning')
     ? (/Oil/.test(name) ? 'oil' : G.has('chaos') && G.has('fire') ? 'gas' : G.has('fire') ? 'burning' : G.has('cold') ? 'chilled'
       : G.has('lightning') ? 'shocked' : G.has('chaos') ? 'caustic' : attack || G.has('physical') ? 'jagged' : 'consecrated')
-    : null;
+    : null);
 
   const consumes = [...(N.consumes || [])];
   has('SkillConsumesFreeze') && consumes.push('freeze');

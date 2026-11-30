@@ -100,7 +100,7 @@ const DUR = { ignite: GAME.ignite_duration || SIM.ignite, chill: GC.BaseChillDur
   poison: GAME.poison_duration || SIM.poison, bleed: GAME.bleed_duration || SIM.bleed, armour: BROKEN.time, stun: GAME.heavy_stun_ms / 1000, expo: EXPO.time,
   electrocute: GC.ElectrocuteDuration / 1000, pin: GC.PinDuration };
 const GFX = { burning: ['fire', 'patch'], chilled: ['cold', 'patch'], shocked: ['lightning', 'patch'], oil: [0x050403, 'patch', true], gas: ['gas', 'patch'],
-  jagged: [0x070605, 'cracks', true], caustic: ['poison', 'patch'], consecrated: ['holy', 'rune'] };
+  jagged: [0x070605, 'cracks', true], caustic: ['poison', 'patch'], consecrated: ['holy', 'rune'], withering: [0x14081f, 'patch', true] };
 const GAIL = { burning: 'ignite', chilled: 'chill', shocked: 'shock', gas: 'poison', caustic: 'poison' };
 const CHC = { frenzy: 'poison', power: 'arcane', endurance: 'fire' };
 
@@ -1719,7 +1719,7 @@ export function initScene(el, api) {
   // embers for 1.5-4 s. note: the runes are the scene's rune texture (the game draws its own), the spikes' number and the
   // bone's and embers' colours are the scene's; the dark wave and its blood ribbons (10 s) are not drawn
   const BBL = { rune: 0x66ff91, wave: 0x4dff77, skin: 0x99ffb7, glow: 0x80ffa4, bone: 0xe6d6b0, dark: 0x020604, blood: 0x5a0006 };
-  const BONE = { bone: 0xd8ccb0, glow: 0x7affb8 };   // the necromancer's bone (bone_ringwall_02 boneStake01, its green 0.6 / 1.25 / 0.9)
+  const BONE = { bone: 0x9c8f74, glow: 0x7affb8 };   // the necromancer's bone (bone_ringwall_02 boneStake01, its green 0.6 / 1.25 / 0.9)
   function boneBlast(S) {
     const c = S.at, R = S.A, D = S.P.dur || 1, dec = fx.decal(c, R, 'rune', BBL.rune, { a: .85, k: 1.6, spin: .4 });
     fx.emit(6, { p: c, r: R * .6, v: .2, up: .6, life: 1, size: .5, grow: 2, c: BBL.dark, smoke: true, a: .6, drag: 1 });
@@ -2726,6 +2726,7 @@ export function initScene(el, api) {
     else if (g.type === 'shocked') fx.emit(2, { p, r, v: 1.5, life: .2, size: .14, c: 'lightning', c2: 'white', k: 3 });
     else if (g.type === 'gas') fx.emit(3, { p, r, h: .8, v: .15, up: .15, life: 1.6, size: 1.1, grow: 1.4, c: GAS.smoke, smoke: true, a: .2 });   // its smoke hanging (Decompose's look), gone soon after the cloud (burnt up, as Gas Arrow's video shows)
     else if (g.type === 'caustic') fx.emit(1, { p, r, v: .1, up: .7, life: .9, size: .2, c: 'poison' });
+    else if (g.type === 'withering') { fx.emit(1, { p, r, v: .05, up: .6, life: rnd(1.5, 4), size: .5, grow: 1.5, c: HFE.wither, smoke: true, a: .5 }); fx.emit(1, { p, r, v: .1, up: .5, life: rnd(.65, .75), size: .05, c: HFE.mote, k: 2, drag: 1 }); }   // grd_withering01: its dark streaks rising, its embers
     else if (g.type === 'consecrated') fx.emit(1, { p, r, v: .1, up: .8, life: .8, size: .5, c: 0xffa74c, k: 1.4, a: .5 });   // its warm wisps rising (ground_effects holy cyl.pet: smoke_whisp, 0.8 s)
   }
   // S with element e added, as the one it now deals most (got: the one it picked up)
@@ -4876,6 +4877,52 @@ export function initScene(el, api) {
     }
     area(c, R, S); shake = Math.max(shake, .5);
   }
+  // His Foul Emergence (its text): a skull rises at the target and bites, its area's hit at its contact (buildup.ao: 0.47
+  // s), leaving Withering Ground over its area for its duration. Its look (misc/uniques/.../screamingdevastation): as you
+  // cast, the ground cracking (buildup_decal) with green and violet flames (buildup_flame 0 / 0.66 / 0, buildup_flame_chaos
+  // 0.175 / 0.016 / 1) for 0.2-0.3 s, embers for 1-2 s and abyssal ribbons for 0.8-1.2 s; at its contact (impact.pet) the
+  // skull rising (impact_skull: bone, its subsurface 0.353 / 0.244 / 0.833) for 2.5-3.5 s with fire ribbons round it for
+  // 1.5-2.5 s, a green blast up for 0.85 s (impact_up_blast 0.967 / 4 / 0), a violet shockwave for 0.3 s (0.28 / 0.077 /
+  // 0.828), a green ring for 0.45 s (impact_aoering 1.137 / 3 / 0.357), a flash for 0.33 s, flame tufts for 0.15-0.55 s,
+  // ember strings for 0.6-2.6 s, smoke for 1.5-3.5 s (0.037 / 0.048 / 0.074), debris for 4-8 s, its scorch for 4 s and the
+  // screen shaking. Its Withering Ground (grd_withering01): dark streaks for 1.5-4 s (0.004 / 0.004 / 0.008) and embers for
+  // 0.65-0.75 s. note: the skull's shape, the counts, sizes and the ground's colours the scene's. Its jump back when
+  // targeting within its range_backflip_conditional_distance is not simulated (Comet's)
+  const HFE = { flame: 0x00a801, chaos: 0x2d04ff, blast: 0x3dff00, shock: 0x5718ff, ring: 0x61ff1e, bone: 0x9c8f74, skin: 0x5a3ed4, smoke: 0x1e2638, crack: 0x0a0d08, wither: 0x150a22, mote: 0x7a4cff };
+  const SKULL = new THREE.SphereGeometry(1, 14, 10), SOCKET = new THREE.SphereGeometry(.22, 8, 6), TOOTH = new THREE.BoxGeometry(.08, .2, .08);
+  function hfe(c, R, S) {
+    const p = { x: c.x, y: .2, z: c.z };
+    fx.disc(c, R * .8, HFE.crack, 1.2, { dark: true, a: .8, tex: 'cracks', hold: .5 });
+    fx.emit(24, { p, r: R * .6, v: .3, up: 3, life: rnd(.2, .3), size: .4, c: HFE.flame, k: 2.2, drag: 1 }); fx.emit(16, { p, r: R * .6, v: .3, up: 3, life: rnd(.2, .3), size: .4, c: HFE.chaos, k: 2.2, drag: 1 });
+    fx.emit(20, { p, r: R * .7, v: .5, up: 1.5, life: rnd(1, 2), size: .05, c: HFE.ring, k: 2.4, drag: 1 });
+    for (let k = 0; k < 6; k++) { const a = rnd(TAU); fx.streak(V(c.x + Math.cos(a) * R, .1, c.z + Math.sin(a) * R), V(c.x, 1, c.z), HFE.shock, rnd(.8, 1.2) * .5, .05, 1); }   // its ribbons drawn in
+    later(.47, () => {
+      // the skull: rises out of the ground, jaws open, bites and sinks back
+      const g = new THREE.Group(), M = new THREE.MeshStandardMaterial({ color: HFE.bone, emissive: HFE.skin, emissiveIntensity: .2, roughness: .85, flatShading: true });
+      const hole = new THREE.MeshBasicMaterial({ color: 0x030105 }), glow = new THREE.MeshBasicMaterial({ color: HFE.ring });
+      const head = new THREE.Mesh(SKULL, M), hinge = new THREE.Group(), jaw = new THREE.Mesh(SKULL, M), part = (geo, m, x, y, z, sx = 1, sy = sx, sz = sx, to = head) => { const o = new THREE.Mesh(geo, m); o.position.set(x, y, z); o.scale.set(sx, sy, sz); to.add(o); };
+      head.scale.set(1, .95, 1.15);
+      for (const x of [-.38, .38]) { part(SOCKET, hole, x, .12, .86, 1.3, 1.1, .7); part(SOCKET, glow, x, .1, .97, .25); }   // its sockets, a green spark deep in each
+      part(SOCKET, hole, 0, -.22, .97, .5, .8, .5);   // its nose
+      for (let k = 0; k < 8; k++) { const x = (k - 3.5) * .11; part(TOOTH, M, x, -.5, .8 - Math.abs(x) * .35, 1); part(TOOTH, M, x, .15, .55 - Math.abs(x) * .35, 1, 1, 1, jaw); }   // its teeth, upper and lower
+      jaw.scale.set(.8, .3, .95); jaw.position.set(0, -.15, .45); hinge.position.set(0, -.55, -.35); hinge.add(jaw);
+      g.add(head, hinge); g.scale.setScalar(R * .32); g.rotation.set(-.6, camS.yaw, 0, 'YXZ');   // its face up towards the view as it rises
+      g.position.set(c.x, -R, c.z);
+      thing(g, 3, { tick: (dt, e) => { const s = e.s, up = Math.min(1, s / .25), down = Math.max(0, (s - 2.2) / .8);
+        g.position.y = -R + (R + 1.2) * up - (R + 1.5) * down; hinge.rotation.x = s < .25 ? .8 * up : s < .35 ? .8 * (1 - (s - .25) / .1) : 0;   // jaws open as it rises, then the bite
+        if (s < 2) fx.emit(1, { p: { x: c.x + rnd(-1, 1) * R * .3, y: g.position.y + R * .25, z: c.z + rnd(-1, 1) * R * .3 }, r: .1, v: .2, up: 1, life: rnd(.8, 1.2), size: .07, c: HFE.ring, k: 2.4, drag: 1 }); } });   // its embers
+      fx.ball({ x: c.x, y: 1, z: c.z }, R * .5, HFE.blast, .85, 2); fx.ring(c, .2, R, HFE.shock, .3, { a: .9, y: .3 }); fx.ring(c, R * .3, R * 1.05, HFE.ring, .45, { a: .8 });
+      fx.flash(p, HFE.blast, 14, .33, R * 1.5); fx.glow({ x: c.x, y: 1, z: c.z }, R * 1.2, HFE.ring, .33, 2.6);
+      fx.emit(30, { p, r: R * .5, v: 1, up: 2, life: rnd(.15, .55), size: .5, c: HFE.flame, k: 2.2, drag: 1 });   // its flame tufts
+      fx.emit(40, { p, r: R * .4, v: R * 1.5, up: 3, life: rnd(.6, 2.6), size: .05, c: HFE.ring, c2: HFE.mote, k: 2.4, g: 3, drag: 1.5 });   // its ember strings
+      fx.emit(30, { p, r: R * .6, v: R * .5, up: .6, life: rnd(1.5, 3.5), size: .9, grow: 2, c: HFE.smoke, smoke: true, a: .45, drag: 1.5 });
+      fx.emit(20, { p, r: R * .5, v: R * 1.2, up: 4, life: rnd(1, 2), size: .12, c: 0x2a2620, smoke: true, a: .95, g: 12, drag: .3 });   // its debris
+      for (let k = 0; k < 6; k++) { const a = rnd(TAU); fx.streak(V(c.x, .3, c.z), V(c.x + Math.cos(a) * R * .5, R * 1.4, c.z + Math.sin(a) * R * .5), HFE.chaos, rnd(.6, 1), .07, 1); }   // its fire ribbons
+      fx.disc(c, R * .9, HFE.crack, 4, { dark: true, a: .7, tex: 'patch', hold: .6, y: .032 });
+      area(c, R, S); shake = Math.max(shake, .5);
+      ground('withering', c, R, durOf(S), S);
+    });
+  }
   // Consecrate's look (consecrate_nova.ao: holyWave, lightBeams on its ring of 24 bones): a wave out to its area for 1 s
   // with a glowing ring for 0.4 s (ringGlow boost 1 / 1 / 0.55), beams of light rising round it for 0.1-0.35 s and sparks
   // hanging in the air for 1-8 s (waveSparks boost 4 / 2.5 / 1); its Consecrated Ground is the holy ground's (below).
@@ -6365,6 +6412,7 @@ export function initScene(el, api) {
       const d = P.attack ? near(S.at, SIM.snap) : null, c = d ? { x: d.pos.x, z: d.pos.z } : S.at;
       if (CM) return comet(c, R, S, delay, !!X);
       if (S.name === 'Hammer of the Gods') return hog(c, R, S, delay);
+      if (S.name === 'His Foul Emergence') return hfe(c, R, S);
       fx.telegraph(c, R, S.el, delay);
       // Skyfall: where it lands, its Temporary Minions (more with a Verisium Infusion consumed: its infused part's),
       // up to its limit, for its duration
@@ -7638,7 +7686,7 @@ export function initScene(el, api) {
   // (bone_armour_buff_effect: boneArmor, 16 + 8 bone pieces round each), bursting when a shield breaks (boneArmor_Explode:
   // a ring 0.8 / 0.68 / 0.44 for 0.3 s, shrapnel and bone debris). note: the spike's and the pieces' shapes, sizes and
   // how they circle are the scene's (cones and shards)
-  const BOF = { bone: 0xd8ccb0, energy: 0x8cffc5, flash: 0xc0c2ff, ring: 0xffd9a0 };
+  const BOF = { bone: 0x9c8f74, energy: 0x8cffc5, flash: 0xc0c2ff, ring: 0xffd9a0 };
   function boneOffer(c, g, R) {
     const mat = new THREE.MeshStandardMaterial({ color: BOF.bone, roughness: .6, flatShading: true }), sp = new THREE.Mesh(EARTH.spike, mat);
     sp.position.y = 1.15; sp.scale.set(.45, 1.45, .45); sp.castShadow = true; g.add(sp);
@@ -10519,6 +10567,7 @@ export function initScene(el, api) {
       if (g.type === 'jagged') { const U = g.S?.dmg?.sum || {}, T = U['jagged_ground_enemy_damage_taken_+%'];
         standSlow(g.slow ||= new Map(), g, g.r, -JAGGED.slow * (1 + (U['jagged_ground_effect_+%'] || 0) / 100) * slowK(g.S), .6);
         if (T) for (const d of inside(g, g.r)) { d.jag = time + .6; d.jagPct = T; } }
+      if (g.type === 'withering' && (g.wt = (g.wt ?? 0) - .5) <= 0) { g.wt = 1; for (const d of inside(g, g.r)) withers(d, g.S.dmg.stats.active_skill_withered_base_duration_ms / 1000); }   // Withered every second (keywords.json), its duration
       const a = GAIL[g.type]; if (!a) continue;
       for (const d of dummies) if (!d.dead && dist(d.pos, g) <= g.r + SIM.body) inflict(d, a, g.S, 1, g.S?.raw);   // raw: a ground with a damage of its own (Burning Inscription)
     }
