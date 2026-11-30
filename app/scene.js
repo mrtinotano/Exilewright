@@ -2789,7 +2789,7 @@ export function initScene(el, api) {
     if (n <= 0 && !free) return;
     later(.07, () => {
       // a lightning rod within reach takes the bolt and pulses over its whole area
-      if (S.els.includes('lightning')) for (const o of objs) if (o.rod && !o.dead && !seen.has(o) && o !== S.self && dist(o.pos, d.pos) <= R) { seen.add(o); fx.bolt(to, V(o.pos.x, 1.7, o.pos.z), S.el, .18); o.pulse(S); break; }
+      if (S.els.includes('lightning')) for (const o of objs) if (o.rod && !o.dead && !seen.has(o) && o !== S.self && dist(o.pos, d.pos) <= R) { seen.add(o); fx.bolt(to, V(o.pos.x, LRD.top, o.pos.z), S.el, .18); o.pulse(S); break; }
       const e = near(d.pos, R, e => !seen.has(e));
       if (e) chain(to, e, S.perChain ? { ...S, chained: (S.chained || 0) + 1 } : S, free ? n : n - 1, seen, mult);
     });
@@ -4883,6 +4883,8 @@ export function initScene(el, api) {
         for (const e of nearest(hitD.pos, D.extraTargets || 0, e => !seen.has(e) && dist(e.pos, hitD.pos) <= S.A)) {
           seen.add(e); const k = mult(); laArc(by, chest(e)); later(LAR.contact, () => { if (!e.dead) { laHit(chest(e), e, true); hit(e, cur, { mult: k }); } });
         }
+        // and to the Lightning Rods in its area (its burst sooner: Lightning Rod's text). note: on top of its extra targets
+        if (D.extraTargets) for (const o of objs) if (o.rod && !o.dead && dist(o.pos, hitD.pos) <= S.A) { const q = V(o.pos.x, LRD.top, o.pos.z); laArc(by, q); later(LAR.contact, () => { if (!o.dead) { laHit(q, null, true); o.pulse(cur); } }); }
       }
       else if (cur.perfect && cur.dmg?.parts?.SnipeExplosionPlayer) snipeBlast(cur, hitD, p, mult());
       else if (P.explodes || S.aoe) {
@@ -5159,25 +5161,78 @@ export function initScene(el, api) {
   // Pain Offering: skewers your nearest minion on a bone spike; the minions within its area attack and cast faster and
   // deal more damage for its duration. note: its increased speed and damage are applied as more here
   const painOn = m => objs.find(o => o.pain && !o.dead && dist(o.pos, m.pos) <= o.R)?.pain;
-  function rod(S, c) {   // Lightning Rod: stays planted and pulses over its area whenever lightning reaches it
+  // Lightning Rod (its text: an arrow dropping from above makes a lightning burst and stays in the ground; lightning
+  // that chains can chain to it, and chained to it charges up briefly before another burst, Lightning Arrow's sooner).
+  // Its look (its tutorial video; bow_lightning_rod_rain: projectile_01.ao, lightning_nova.ao and their pets): the arrow
+  // shoots up off the bow and drops straight down on its point, lightning behind it (bck_line); where it lands its impact
+  // (a flash for 0.12 s, 1-4 forks for 0.08-0.3 s, 8-16 sparks for 2 s, a blast sphere for 0.25-0.35 s) and its burst
+  // (lightning_nova: a sphere of light for 0.15 s, a blast sphere for 0.15-0.25 s, a flash for 0.2 s, 8-16 forks for
+  // 0.05-0.15 s, 8 beams for 0.95-1.05 s, 16-32 sparks for 1.75-2.25 s, 8-16 clods, a shimmering ring for 1 s, a scorch
+  // for 5 s, its light 1.5 m for 0.2-0.38 s); stuck in the ground it glows and crackles (proj_rod: 2-4 forks at a time for
+  // 0.05-0.15 s, beams for 0.32-0.43 s); chained to, light rays gather on it (rod_trigger_charge: 0.8-1 s) and it bursts
+  // again; gone, it shatters into 6 pieces (proj_destroy). note: its charge delay is not in the data: the scene's 1 s from
+  // its trigger (1 s of its timeline, its rays 0.8-1 s); Lightning Arrow's is its own
+  // (skill_lightning_rod_burst_delay_ms_override_on_damaging_lightning_rod); the arrow's flight, the clods' life and the
+  // sizes are the scene's; Shockchain Arrow's rods look the same. Its landing burst over its radius (2 m; was 1 m)
+  const LRD = { light: 0x2635ff, delay: 1, top: .8 };
+  function lrFly(from, to, land) {
+    const m = fx.arrow(LBT.bolt), top = V(from.x, from.y + 7, from.z), sky = V(to.x, 8, to.z), end = V(to.x, .3, to.z); let k = 0;
+    m.position.copy(from); scene.add(m);
+    const e = { pos: m.position, dead: false,
+      update(dt) {
+        const was = m.position.clone(), up = k < .15; k += dt;
+        if (k < .15) { m.position.lerpVectors(from, top, k / .15); m.lookAt(top.x, top.y + 1, top.z); }
+        else { m.position.lerpVectors(sky, end, Math.min(1, (k - .15) / .25)); m.lookAt(to.x, -1, to.z); }
+        if (up === k < .15) fx.bolt(was, m.position.clone(), LBT.bolt, .12, .03, .15);
+        if (k >= .4) { e.dead = true; land(); }
+      },
+      remove() { fx.drop(m); } };
+    objs.push(e);
+  }
+  function lrImpact(c) {
+    const q = { x: c.x, y: .3, z: c.z };
+    fx.flash(q, LBT.flash, 10, .12, 4); fx.ball(q, .5, LRD.light, rnd(.25, .35), 2);
+    for (let i = 0, n = rnd(1, 5) | 0; i < n; i++) { const a = rnd(TAU), l = rnd(.4, .9); fx.bolt(V(c.x, .3, c.z), V(c.x + Math.sin(a) * l, rnd(0, .5), c.z + Math.cos(a) * l), LBT.arc, rnd(.08, .3), .02, .3); }
+    fx.emit(rnd(8, 17) | 0, { p: q, r: .1, v: 2, up: 3, life: 2, size: .035, c: LBT.spark, c2: 'white', k: 2.6, g: 6, drag: 1 });
+  }
+  function lrNova(c, R) {
+    const q = { x: c.x, y: .5, z: c.z };
+    fx.flash(q, LBT.flash, 12, .2, 6); fx.ball(q, R * .3, LBT.flash, .15, 2.4); fx.ball(q, R, LRD.light, rnd(.15, .25), 2); fx.glow(q, 1.5, LRD.light, rnd(.2, .38), 1.6);
+    for (let i = 0, n = rnd(8, 17) | 0; i < n; i++) later(rnd(0, .2), () => { const a = rnd(TAU), l = R * rnd(.5, 1); fx.bolt(V(c.x, .5, c.z), V(c.x + Math.sin(a) * l, rnd(0, 1), c.z + Math.cos(a) * l), LBT.arc, rnd(.05, .15), .025, .3); });
+    for (let i = 0; i < 8; i++) { const a = rnd(TAU), l = R * rnd(.6, 1); fx.bolt(V(c.x, LRD.top, c.z), V(c.x + Math.sin(a) * l, .05, c.z + Math.cos(a) * l), LBT.bolt, rnd(.95, 1.05), .015, .35); }
+    fx.emit(rnd(16, 33) | 0, { p: q, r: R * .2, v: R * 3, up: 2, life: rnd(1.75, 2.25), size: .035, c: LBT.spark, c2: 'white', k: 2.6, g: 4, drag: 1.5 });
+    fx.emit(rnd(8, 17) | 0, { p: q, r: R * .3, v: 2, up: 3, life: 1.5, size: .07, c: LBT.dirt, smoke: true, a: 1, g: 9, drag: .3 });
+    fx.ring(c, .1, R, LBT.spark, 1, { a: .4, k: 1.6 });
+    fx.disc(c, R * .8, LBT.scorch, 5, { tex: 'cracks', dark: true, a: .6, hold: .8 });
+    shake = Math.max(shake, .03);
+  }
+  function rod(S, c) {   // Lightning Rod: stays planted and bursts over its area whenever lightning chains to it
     const g = holder(c), R = S.A, range = fx.decal(c, R, 'outline', S.el, { a: .3, rot: 0 });
-    const pin = new THREE.Mesh(new THREE.CylinderGeometry(.03, .03, 1.8, 6), new THREE.MeshBasicMaterial({ color: fx.color(S.el, 2.4), fog: false }));
-    pin.position.y = .9; pin.userData.own = true; g.add(pin);
-    const tip = fx.orb(S.el, .07); tip.position.y = 1.8; g.add(tip);
-    let last = -9;
+    const arrow = fx.arrow(LBT.bolt); arrow.position.y = LRD.top / 2; g.add(arrow); arrow.lookAt(c.x + .2, -5, c.z + .3);
+    const tip = V(c.x, LRD.top, c.z);
     const e = thing(g, S.P.dur || SIM.lifetime, { r: .3, rod: true, name: S.name, chained: 0,
+      tick(dt) {
+        if (Math.random() < dt * 4) for (let i = 0, n = rnd(2, 5) | 0; i < n; i++) fx.bolt(tip, tip.clone().add(V(rnd(-.3, .3), rnd(-.4, .3), rnd(-.3, .3))), LBT.arc, rnd(.05, .15), .015, .2);
+        if (Math.random() < dt * 1.25) { const a = rnd(TAU), l = rnd(.3, .7); fx.bolt(tip, V(c.x + Math.sin(a) * l, .05, c.z + Math.cos(a) * l), LBT.bolt, rnd(.32, .43), .015, .3); }
+        if (Math.random() < dt * 3) fx.glow(tip, .5, LRD.light, .3, 2);
+      },
       pulse(by) {
-        if (time - last < .5 || by.src === 'rod') return; last = time;
-        if (++e.chained >= (S.dmg?.stats?.lightning_rod_number_of_chains_allowed || Infinity) + lasts(S)) e.dead = true;   // gone after its most chains to it. note: every lightning that reaches it counts
+        if (e.charging || by.src === 'rod') return; e.charging = true;
+        const D = (by.dmg?.stats?.skill_lightning_rod_burst_delay_ms_override_on_damaging_lightning_rod ?? LRD.delay * 1000) / 1000;
         say(t('{0} pulses: struck by {1}', S.label, by.label), S.el);
-        fx.bolt(V(c.x, 11, c.z), V(c.x, 1.8, c.z), S.el, .2, .06, .4); fx.ring(c, .3, R, S.el, .4, { k: 2.8 }); fx.flash(c, S.el, 30, .3, 9);
-        fx.emit(30, { p: { x: c.x, y: .4, z: c.z }, v: R * 3, flat: true, life: .3, size: .16, c: S.el, c2: 'white', drag: 2, k: 3 });
-        area(c, R, { ...S, self: e, src: 'rod' });
+        for (let i = 0; i < 6; i++) later(rnd(0, D * .5), () => { const a = rnd(TAU), l = rnd(.6, 1.2); fx.bolt(V(c.x + Math.sin(a) * l, rnd(.2, 1.5), c.z + Math.cos(a) * l), tip, LBT.flash, rnd(.2, D * .5 + .05), .02, .1); });   // its rays gathering
+        fx.glow(tip, 1, LBT.flash, D, 2);
+        later(D, () => {
+          e.charging = false; if (e.dead) return;
+          lrNova(c, R); area(c, R, { ...S, self: e, src: 'rod' });
+          if (++e.chained >= (S.dmg?.stats?.lightning_rod_number_of_chains_allowed || Infinity) + lasts(S)) e.dead = true;   // gone after its most chains to it. note: every lightning that reaches it counts
+        });
       },
       touch(by) { if (by.els.includes('lightning') && by.name !== S.name) e.pulse(by); },
-      off: () => range.remove() });
-    pop(c, 1, S.el); area(c, 1, { ...S, self: e }, { noTouch: true });
-    if (Math.random() * 100 < (S.dmg?.stats?.['lightning_rod_%_chance_for_additional_burst_on_landing'] || 0)) later(.25, () => { pop(c, 1, S.el); area(c, 1, { ...S, self: e }, { noTouch: true }); });   // its quality: another burst where it lands
+      off: () => { range.remove(); fx.ball({ x: c.x, y: .4, z: c.z }, .4, LRD.light, .15, 2);
+        fx.emit(6, { p: { x: c.x, y: .4, z: c.z }, r: .1, v: 1.5, up: 2, life: 1.5, size: .08, c: LBT.bolt, g: 9, drag: .5 }); } });
+    lrImpact(c); lrNova(c, R); area(c, R, { ...S, self: e }, { noTouch: true });
+    if (Math.random() * 100 < (S.dmg?.stats?.['lightning_rod_%_chance_for_additional_burst_on_landing'] || 0)) later(.25, () => { lrNova(c, R); area(c, R, { ...S, self: e }, { noTouch: true }); });   // its quality: another burst where it lands
   }
   const ICE = new THREE.ConeGeometry(.32, 1.5, 5);
   // life: a crystal with its own (Midnight Zenith's) takes the average of each hit's damage and bursts at none left
@@ -5955,7 +6010,7 @@ export function initScene(el, api) {
       // note: its secondary radius taken as the tornado's
       const TX = partOf(S, 'Tornado');
       if (TX) return shot(() => { boom(c, R, S); vortex(TX, c, radOf(TX), durOf(TX), { copy: TX.dmg.stats }); });
-      if (P.object) return shot(() => rod(S, c));
+      if (P.object) return lrFly(h, c, () => rod(S, c));
       // Gas Arrow: its arrow flies low at its speed to where you aim, bursts there (its hit) and leaves its Poison Cloud
       // (its degen part) for its duration, its area growing its % a second up to its most, up to its number of clouds;
       // fire that touches the cloud sets off its Explosion part
