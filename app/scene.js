@@ -3274,11 +3274,20 @@ export function initScene(el, api) {
   // 0.75-2 s); each bolt a line of lightning to its enemy and there a smaller one (secondaryImpact: 7 half spheres for
   // 0.1-0.2 s, 28-32 sparks, 7-12 spikes, 3-7 forks). note: its colours are Lightning Bolt's, the sizes the scene's
   const LSP = { core: 0xc8d0ff, wave: 0x3a4bff };
+  // its throw (storm_spear.atl, as Glacial Lance's): the spear leaves at its contact, 0.99 s of the 1.26 s its action lasts,
+  // fit to your attack time; till then lightning surges over it (weaponSurge_Spear over 0 to 1 s, its surgeTime 0 to 1:
+  // the glow growing, its bolts, strings drawn in to it), a flare as it leaves
+  function lsCharge(T) {
+    thing(new THREE.Group(), T, { tick(dt, e) { const h = hand(), k = e.s / T;
+      if (Math.random() < dt * 30) fx.glow(h, .15 + .4 * k, LBT.bolt, .08, 2.2);
+      if (Math.random() < dt * (6 + 18 * k)) fx.bolt(h, h.clone().add(V(rnd(-.5, .5), rnd(-.3, .6), rnd(-.5, .5))), LBT.arc, rnd(.09, .31), .02, .25);
+      if (Math.random() < dt * 60) { const a = rnd(TAU), r = rnd(.6, 1.2); fx.bolt(h.clone().add(V(Math.sin(a) * r, rnd(-.4, .6), Math.cos(a) * r)), h, LBT.spark, rnd(.35, 1.2) * .3, .008, .1); }
+    } });
+  }
   function lsSurge(spent) {
     const h = hand();
     fx.glow(h, .6, LBT.flash, rnd(.1, .4), 2.4);
     for (let i = 0; i < 6; i++) fx.bolt(h, h.clone().add(V(rnd(-.5, .5), rnd(-.3, .6), rnd(-.5, .5))), LBT.arc, rnd(.09, .31), .02, .25);
-    fx.emit(rnd(56, 65) | 0, { p: h, r: .5, v: .3, life: rnd(.35, 1.2), size: .03, c: LBT.spark, c2: 'white', k: 2.4, drag: 3 });
     if (spent) fx.glow(h, 1, LSP.wave, .3, 2);
   }
   function lsFly(a, b, spent) {
@@ -5995,6 +6004,7 @@ export function initScene(el, api) {
     projectile(S) {
       if (S.name === 'Hailstorm Rounds' && !S.src) return hail(S);
       // a repeat (Barrage) is thrown after the first, its charge the first's
+      if (S.name === 'Lightning Spear' && !S.src && !S.thrown) { const T = GL_CONTACT * useTime(S); if (!S.rk) lsCharge(T); later(T, () => K.projectile({ ...S, thrown: true, from: { x: pp.x, z: pp.z } })); return; }
       if (S.name === 'Glacial Lance' && !S.src && !S.thrown) { const T = GL_CONTACT * useTime(S); if (!S.rk) glCharge(T); later(T, () => K.projectile({ ...S, thrown: true, from: { x: pp.x, z: pp.z } })); return; }
       S.vol = {};   // its volley (Merging)
       const X = S.infs?.length && !(S.P.explodes || S.aoe) && infPart(S, S.infs[0]);   // Spark: many sparks in a circle (its part's number)
