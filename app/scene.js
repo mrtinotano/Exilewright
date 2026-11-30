@@ -7729,7 +7729,7 @@ export function initScene(el, api) {
   }
   function ishLand(c) {
     const q = { x: c.x, y: .3, z: c.z };
-    fx.glow(q, .9, ISH.flash, rnd(.07, .13), 3);
+    fx.glow(q, .6, ISH.flash, rnd(.07, .13), 2.2);
     fx.emit(5, { p: q, r: .2, v: .4, up: .4, life: rnd(1.5, 2), size: .4, grow: 1.6, c: ISH.mist, smoke: true, a: .35, drag: 1.5 });
     fx.emit(12, { p: q, r: .2, v: 1.5, up: 1.2, life: rnd(1.5, 4), size: .04, c: ISH.snow, c2: ISH.snow2, k: 2, g: .4, drag: 1.5 });
   }
@@ -7741,13 +7741,24 @@ export function initScene(el, api) {
     fx.emit(12, { p: { x: p.x, y: .2, z: p.z }, r: .3, v: R / 1.3 * 1.5, flat: true, life: 1.3, size: .6, grow: 2, c: ISH.smoke, smoke: true, a: .4, drag: 1.2 });
     fx.emit(25, { p: { x: p.x, y: .2, z: p.z }, r: R * .5, v: R * .6, up: .3, life: 3, size: .7, grow: 2, c: ISH.puff, smoke: true, a: .3, drag: 1.5 });
   }
+  // its bolt: a short glowing crystal flying to the ground, shedding a broken trail of ice shards that fade at once
+  // (crystalBullet_XTRA: 0.025-0.245 s) and snow (its tutorial video: no beam, the bolt seen in flight)
+  function ishBolt(a, b, t) {
+    ISH.bullet ||= new THREE.ConeGeometry(.05, .45, 5).rotateX(Math.PI / 2);
+    ISH.bmat ||= new THREE.MeshBasicMaterial({ color: fx.color(ISH.snow, 2.4), blending: THREE.AdditiveBlending, transparent: true, depthWrite: false });
+    const m = new THREE.Mesh(ISH.bullet, ISH.bmat); m.position.copy(a); m.lookAt(b);
+    thing(m, t, { tick(dt, e) {
+      m.position.lerpVectors(a, b, Math.min(1, e.s / t));
+      fx.emit(6, { p: m.position, r: .06, v: .6, life: rnd(.025, .245), size: .045, c: ISH.snow, c2: ISH.bolt, k: 2.6, drag: 3 });
+      if (Math.random() < .5) fx.emit(1, { p: m.position, r: .05, v: .2, life: rnd(3.75, 6.25), size: .03, c: ISH.snow, c2: 'white', k: 2.2, g: .3, drag: 1.5 });
+    } });
+  }
   K.shards = S => {
     const X = partOf(S, 'IceShardsShardPlayer'), xs = X?.dmg.stats, c = around(S.at, .5); if (!X) return;
     const h = hand(), t = dist(h, c) / (S.G?.speed || SIM.projSpeed);
     fx.glow(h, .5, ISH.muzzle, .085, 2.6); fx.ring({ x: h.x, z: h.z }, .05, .35, ISH.muzzle, rnd(.065, .125), { y: h.y, k: 2.4 });
     fx.emit(6, { p: h, dir: V(S.dx * 5, .2, S.dz * 5), r: .04, v: 1.5, life: rnd(.075, .125), size: .04, c: ISH.muzzle, c2: 'white', k: 2.5, drag: 3 });
-    fx.streak(V(h.x, h.y, h.z), V(c.x, .1, c.z), ISH.bolt, t + .05, .05, 1.2);
-    for (let k = 1; k <= 4; k++) { const f = k / 5; fx.emit(2, { p: { x: h.x + (c.x - h.x) * f, y: h.y + (.1 - h.y) * f, z: h.z + (c.z - h.z) * f }, r: .05, v: .2, life: rnd(3.75, 6.25), size: .03, c: ISH.snow, c2: 'white', k: 2.2, g: .3, drag: 1.5 }); }
+    ishBolt(h, V(c.x, .1, c.z), t);
     later(t, () => {
       ishLand(c); boom(c, .5, S, { soft: true });
       limit(o => o.hazard && o.name === S.name, xs.permafrost_shard_limit, S);
