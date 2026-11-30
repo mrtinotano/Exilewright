@@ -7878,8 +7878,8 @@ export function initScene(el, api) {
   K.tame = S => {
     const GC = S.name === 'His Grave Command', [d] = nearest(S.at, 1, e => e.mon.category === (GC ? 'Undead' : 'Beast') && (e.stat.rarity === 'rare' || !GC && sheet().tameUnique && e.stat.rarity === 'unique'));   // the tree's: Unique Beasts too
     if (!d) return;
-    d.slows.push({ until: time + durOf(S), pct: -S.dmg.stats['tame_beast_hinder_%'] * slowK(S) });
-    if (GC) { d.grave = time + durOf(S); hgcCast(d); } else fx.ring(d.pos, .2, 1, 'poison', .5, { a: .5 });
+    const until = time + durOf(S); d.slows.push({ until, pct: -S.dmg.stats['tame_beast_hinder_%'] * slowK(S) });
+    if (GC) { d.grave = until; hgcCast(d); } else fx.ring(d.pos, .2, 1, 'poison', .5, { a: .5 });
   };
   // His Grave Command's look (misc/uniques/kulemaksbirth, the staff's: tame_target.epk, tame_success.epk,
   // abyss_captured_beam.ao). Its cast: an abyssal rune burnt into the ground under the Undead for 1.5 s (rune_burntMark:
@@ -7897,11 +7897,11 @@ export function initScene(el, api) {
     fx.emit(10, { p: { x: c.x, y: .2, z: c.z }, r: .8 * d.sc, v: .2, up: .4, life: rnd(1.5, 5.5), size: .6, grow: 2, c: 0x1a1522, smoke: true, a: .4, drag: 1 });
   }
   function hgcCatch(d) {
-    const q = chest(d), at = { x: q.x, y: q.y, z: q.z };
-    fx.ball(at, .9 * d.sc, HGC.dark, 1, 1); fx.glow(at, 1.4 * d.sc, HGC.violet, 1, 2.4);   // sucked in
-    for (let k = 0; k < 8; k++) { const a = rnd(TAU); fx.streak(V(q.x + Math.cos(a) * 1.4, q.y + rnd(-.6, .8), q.z + Math.sin(a) * 1.4), V(q.x, q.y, q.z), HGC.ghost, rnd(.3, .5), .05, 1); }   // its ribbons
-    fx.emit(20, { p: at, r: .5 * d.sc, v: .3, up: 1.5, life: rnd(1.25, 1.75), size: .35, c: HGC.ghost, c2: HGC.violet, k: 2.2, drag: 1 });   // its ghost flames
-    const orb = fx.orb(HGC.green, .22), from = V(q.x, q.y, q.z);
+    const q = chest(d);
+    fx.ball(q, .9 * d.sc, HGC.dark, 1, 1); fx.glow(q, 1.4 * d.sc, HGC.violet, 1, 2.4);   // sucked in
+    for (let k = 0; k < 8; k++) { const a = rnd(TAU); fx.streak(V(q.x + Math.cos(a) * 1.4, q.y + rnd(-.6, .8), q.z + Math.sin(a) * 1.4), q, HGC.ghost, rnd(.3, .5), .05, 1); }   // its ribbons
+    fx.emit(20, { p: q, r: .5 * d.sc, v: .3, up: 1.5, life: rnd(1.25, 1.75), size: .35, c: HGC.ghost, c2: HGC.violet, k: 2.2, drag: 1 });   // its ghost flames
+    const orb = fx.orb(HGC.green, .22), from = q;
     thing(orb, 1, { tick: (dt, e) => { const k = Math.min(1, e.s), h = hand(), y = from.y + (h.y - from.y) * k + Math.sin(k * Math.PI) * 1.2;
       orb.position.set(from.x + (h.x - from.x) * k, y, from.z + (h.z - from.z) * k);
       fx.emit(2, { p: orb.position, r: .08, v: .2, up: .3, life: rnd(.7, 2.3), size: .05, c: HGC.wisp, c2: HGC.green, k: 2.4, drag: 1.5 }); },   // its trail of embers
