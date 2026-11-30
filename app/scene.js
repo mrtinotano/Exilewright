@@ -3250,7 +3250,7 @@ export function initScene(el, api) {
   // starts your energy shield's recharge at once; a Command to Navira grants her gem's increased mana regeneration for
   // her wave's duration (Navira's Calming); Ruzhan deals his gem's more damage per damaging skill you used Recently.
   // note: not in the data, so left out: the delay of Ruzhan's Brand (it explodes as it is placed), how many runes Ruzhan's
-  // Trap spreads and knives Kelari's Brutality throws (one hit each over the area), what Navira's Embrace absorbs, Navira's Oasis, the recharge rate of Navira's Well, whether Navira's Fracturing
+  // Trap spreads, what Navira's Embrace absorbs, Navira's Oasis, the recharge rate of Navira's Well, whether Navira's Fracturing
   // uses up the ground (it stays)
   const damaging = S => Object.keys({ ...S.dmg?.hits, ...S.dmg?.dot }).length > 0;
   const djMore = st => 1 + (st['djinn_damage_+%_final_per_number_of_damaging_skills_my_parent_has_used_recently'] || 0) * used.filter(u => u.dmg && !u.cmd && time - u.t <= RECENT).length / 100;   // Ruzhan's
@@ -3265,6 +3265,7 @@ export function initScene(el, api) {
     if (C.owner === 'Navira, the Last Mirage') { me.navira = { until: time + monSkill('PassiveTriggeredManaWaveWaterDjinn').sets[0].const.base_skill_effect_duration / 1000, v: ost['water_djinn_mana_wave_mana_regeneration_rate_+%'] || 0 }; fx.ring(e.pos, .3, 2.5, 'cold', .5); }
     later(C.cast, () => {
       if (e.dead) return;
+      if (key === 'KnifeThrowSandDjinn') return kbThrow(e, at, r0, part(0), part(1), rad(sets[1]), sets[0].const.djinn_knife_throw_number_of_knives_created);
       if (key === 'ESRechargeForceRestartWaterDjinn') { me.esEarly = 1e9; fx.pillar(pp, .5, 2.6, 'arcane', .4, 2); }
       if (seq) { const X = part(0), c = { x: CL.pos.x, z: CL.pos.z }; kelBlast(c, r0); kelShatter(c); area(c, r0, { ...X, mult: X.mult * (1 + sets[0].const['djinn_damage_+%_final_per_teleport_in_sequence'] * seq / 100) }); CL.dead = true; }
       sets.forEach((s, i) => { const X = part(i), n = s.const?.base_number_of_projectiles; if (!X) return;
@@ -4904,6 +4905,7 @@ export function initScene(el, api) {
     // gem's level (calc.js minionOf), using each of its monster's skills (spectre().blow). note: its ghost is a humanoid
     // (the scene's monsters are training dummies); its warp to you (spectre_warping) is not simulated
     if (S.name === 'Spectre: {0}') o = { ...o, spirit: 'bound' };
+    if (S.dmg?.cmd) o = { ...o, idle: true };   // a djinn acts only on Command: it follows you, never walking to enemies
     const f = makeMinion(fx, S.el), real = !!S.dmg?.minion && Object.keys(S.dmg.hits).length > 0, comp = !!S.g && !!api.info(S.g).gem?.types?.includes('Companion'), MS = real ? { ...S, src: 'minionHit', comp } : { ...S, src: 'minion', mult: .5 * S.mult, comp }, ranged = o.spirit ? o.spirit === 'caster' : S.P.ranged;
     f.group.position.set(p.x, 0, p.z); scene.add(f.group); if (S.dmg?.minion?.gigantic) f.group.scale.multiplyScalar(1.2);
     const SP = o.spirit && spectre(f, o.spirit, p, o.from, S.dmg?.spectre);
@@ -8907,6 +8909,43 @@ export function initScene(el, api) {
       for (const t of dummies) if (!t.dead && !seen.has(t) && segDist(t.pos, p, q) <= SIM.body * t.sc) { seen.add(t); hit(t, X); }
     }
     shake = Math.max(shake, .25);
+  }
+  // Kelari's Brutality (KnifeThrowSandDjinn, Kelari's own Command): her volley of knives (its number of knives created)
+  // falls over its area about the target (Metadata/Projectiles/SandDjinnKnife: 2500 a second, 25 m/s, to the target
+  // location, its collision radius 1), each steel knife (AssassinApparitionKnife, its texture's mean 105 / 103 / 103) with
+  // its golden tip (dagger_tip: 1 / 0.834 / 0.407) trailing gold (dagger_throw_trail: 1 / 0.847 / 0.453, 7.5 m, 0.7 s).
+  // Where it lands it hits (its Projectile part) in a golden flare (dagger_proj_grd_hit: a core 0.2 s, a ring 0.35 s,
+  // 16-32 tufts 0.3-0.75 s) and stays in the ground; 0.367 s on (daggerthrow_burst's burst) it erupts in its
+  // Eruption's area, Maiming (dagger_burst.pet: 6-12 puffs of sand 0.75-1.75 s, a wave of dark sand 0.3 s (0.1 / 0.08
+  // / 0.07), 256 grains (0.93) 2.2-3.8 s, 32 dust 1.5-2.5 s, 32 pebbles (rock_01 by 0.96 / 1 / 0.88) 2-4 s, a ring of
+  // blur 0.8 s, a glowing scorch 3 s (1 / 0.712 / 0.28)). note: the knife's size and the arc of its flight are the scene's
+  const KB = { steel: 0x696767, gold: 0xffd468, trail: 0xffd874, sand: 0xededed, wave: 0x1b1513, dust: 0x808080, pebble: 0x42453a, decal: 0xffb547, speed: 25, burst: .367 };
+  function kbThrow(e, at, R, X0, X1, R1, n) {
+    const steel = new THREE.MeshStandardMaterial({ color: KB.steel, roughness: .3, metalness: .8 }), tipM = new THREE.MeshBasicMaterial({ color: new THREE.Color(KB.gold).multiplyScalar(2), transparent: true, blending: THREE.AdditiveBlending, depthWrite: false });
+    const blade = new THREE.BoxGeometry(.06, .015, .42), tipG = new THREE.ConeGeometry(.03, .14, 5); tipG.rotateX(Math.PI / 2);
+    let left = n;
+    for (let k = 0; k < n; k++) {
+      const p = around(at, R), h = { x: e.pos.x, y: 1.6, z: e.pos.z }, D = Math.max(.5, dist(h, p)), T = D / KB.speed, g = new THREE.Group();
+      g.add(new THREE.Mesh(blade, steel)); const tip = new THREE.Mesh(tipG, tipM); tip.position.z = .26; g.add(tip); g.position.set(h.x, h.y, h.z);
+      const where = f => V(h.x + (p.x - h.x) * f, h.y * (1 - f) + Math.sin(Math.PI * f) * D * .08, h.z + (p.z - h.z) * f);
+      let landed = false;
+      thing(g, T + KB.burst, { tick: (dt, o) => {
+        if (o.s < T) { g.position.copy(where(o.s / T)); g.lookAt(where(Math.min(1, o.s / T + .05))); fx.emit(2, { p: { x: g.position.x, y: g.position.y, z: g.position.z }, r: .02, v: .1, life: .35, size: .06, c: KB.trail, k: 2.4, drag: 2 }); return; }
+        if (!landed) { landed = true; g.position.set(p.x, .12, p.z); g.lookAt(p.x + (p.x - h.x) / D, -.6, p.z + (p.z - h.z) / D);
+          fx.glow({ x: p.x, y: .2, z: p.z }, .9, KB.gold, .2, 2.4); fx.ring(p, .05, .6, KB.gold, .35, { a: .8, k: 2 });
+          fx.emit(rnd(16, 32) | 0, { p: { x: p.x, y: .1, z: p.z }, r: .12, v: 1, up: 1.4, life: rnd(.3, .75), size: .09, c: KB.gold, c2: 'white', k: 2.4, drag: 2 });
+          if (X0) for (const d of inside(p, .1)) hit(d, X0); }
+      }, end: () => {
+        fx.emit(rnd(6, 12) | 0, { p: { x: p.x, y: .3, z: p.z }, r: .2, v: 1.6, up: 1.5, life: rnd(.75, 1.75), size: .45, grow: 1.8, c: KB.sand, smoke: true, a: .55, drag: 1.5 });
+        fx.emit(10, { p: { x: p.x, y: .2, z: p.z }, r: .15, v: 2.5, up: 3.5, life: .3, size: .35, c: KB.wave, smoke: true, a: .9, drag: 3 });
+        fx.emit(60, { p: { x: p.x, y: .3, z: p.z }, r: .3, v: 3, up: 5, life: rnd(2.2, 3.8), size: .035, c: KB.sand, g: 9, drag: .3 });
+        fx.emit(20, { p: { x: p.x, y: .2, z: p.z }, r: R1 * .6, v: .6, up: .4, life: rnd(1.5, 2.5), size: .6, grow: 1.6, c: KB.dust, smoke: true, a: .35, drag: 1 });
+        fx.emit(16, { p: { x: p.x, y: .2, z: p.z }, r: .2, v: 2.5, up: 4, life: rnd(2, 4), size: .06, c: KB.pebble, smoke: true, a: 1, g: 9, drag: .3 });
+        fx.ring(p, .1, R1 * 1.3, 0xd0c8b8, .8, { a: .3 }); fx.disc(p, R1, KB.decal, 3, { a: .2, k: 1.15, hold: .3 });
+        if (X1) area(p, R1, X1);
+        shake = Math.max(shake, .08);
+      }, off: () => { if (--left > 0) return; blade.dispose(); tipG.dispose(); steel.dispose(); tipM.dispose(); } });
+    }
   }
   // Time Freeze: time stops for the enemies in its area, for its duration, halved for each time it was stopped for them
   // within its resistance duration (its text). note: their ailments do not pause here
