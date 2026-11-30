@@ -3907,7 +3907,8 @@ export function initScene(el, api) {
   // (look: its own crystal lying there, a thing removed when it goes off, its explosion drawn by go)
   function frag(p, R, delay, go, look) {
     const F = { p, R, go, look, dec: !look && fx.decal(p, R, 'patch', 'cold', { a: .6, k: 1 }) };
-    F.off = () => { if (!frags.includes(F)) return; frags = frags.filter(f => f !== F); if (look) look.dead = true; else { F.dec.remove(); pop(F.p, F.R, 'ice'); } F.go(F.p); };
+    F.take = () => { frags = frags.filter(f => f !== F); if (look) look.dead = true; else F.dec.remove(); };   // gone from the ground (Cross Slash pulls it in)
+    F.off = () => { if (!frags.includes(F)) return; F.take(); if (!look) pop(F.p, F.R, 'ice'); F.go(F.p); };
     frags.push(F); later(delay, F.off);
   }
   // Ice-Tipped Arrows, Escape Shot: where an empowered (its) projectile hits, its number of ice fragments scatter forward
@@ -3978,7 +3979,7 @@ export function initScene(el, api) {
     return thing(m, T, { tick(dt, e) {
       const c = Math.max(0, e.s - (T - 1));   // charging up over its last second
       m.material.emissiveIntensity = .9 + 2.5 * c;
-      if (Math.random() < dt * (1.5 + 10 * c)) fx.glow({ x: p.x, y: .35, z: p.z }, .35 + .4 * c, c ? ICF.ray : ICF.spark, .15, 2.6);   // its glint
+      if (Math.random() < dt * (1.5 + 10 * c)) fx.glow(q, .35 + .4 * c, c ? ICF.ray : ICF.spark, .15, 2.6);   // its glint
       if (c && Math.random() < dt * 12) fx.emit(1, { p: q, r: .4 * (1 - c) + .05, v: .3, up: .6, life: .5, size: .035, c: ICF.spark, c2: 'white', k: 2.4, drag: 1 });
       if (c && Math.random() < dt * 4) fx.emit(1, { p: { x: p.x, y: .15, z: p.z }, r: .3, v: .2, up: .2, life: 1, size: .4, grow: 1.6, c: ICF.mist, smoke: true, a: .25, drag: 1.5 });
     } });
@@ -7764,7 +7765,7 @@ export function initScene(el, api) {
       }
       for (const [d, n] of both) if (n === 2 && d.mark && !d.dead) { markOff(d); if (X) later(st.wolf_pounce_mark_shockwave_delay_ms / 1000, () => boom({ x: d.pos.x, z: d.pos.z }, X.A, X)); }
       for (const F of pulled.filter(F => frags.includes(F))) {
-        frags = frags.filter(f => f !== F); if (F.look) F.look.dead = true; else F.dec.remove();   // its crystal pulled in with it (iceFrags' look)
+        F.take();   // its crystal pulled in with it (iceFrags' look)
         lob(F.look ? icfCrystal() : fx.orb('cold', .1), new THREE.Vector3(F.p.x, .3, F.p.z), new THREE.Vector3(mid.x, .1, mid.z), .2, .5, () => { if (!F.look) pop(mid, F.R, 'ice'); F.go(mid); }, { spin: !!F.look });
       }
     });
