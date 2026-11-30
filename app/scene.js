@@ -3992,6 +3992,24 @@ export function initScene(el, api) {
     fx.emit(24, { p: q, r: .2, v: R * 1.6, up: .6, life: rnd(1, 1.8), size: .035, c: ICF.spark, c2: 'white', k: 2.2, drag: 1.5 });   // crystal dust
     fx.emit(6, { p: { x: p.x, y: .2, z: p.z }, r: R * .3, v: R * .6, up: .2, life: rnd(1, 1.6), size: .7, grow: 1.8, c: ICF.mist, smoke: true, a: .35, drag: 1.5 });
   }
+  // Icestorm's look (ice_storm, icestorm_03 / icestorm_04: no tutorial video): each bolt a crystal of ice (frozen_colour,
+  // pale blue glowing ice) falling slanting for 0.63 s on a pale trail (proj3_trail: 0.84 / 0.91 / 1 fading over 0.25 s,
+  // 8 to 4 wide), landing in a burst of ice chunks flung out at 6.8 m/s and dropping for 0.8 s (proj3_impact). The improved
+  // bolt (icestorm_04, our reading: the larger of the two) its larger crystal and a trail twice as wide and brighter for
+  // 0.3 s (projectile_trail). note: the crystal's size and the chunks' count the scene's
+  const ICST = { trail: 0xd6e8ff, trail2: 0xb4daff, chunk: 0xc4dcff, glow: 0x9bd9ff }, ICST_GEO = new THREE.OctahedronGeometry(.1, 0).scale(1, 4, 1);
+  function icstFall(q, T, big) {
+    const a = V(q.x + 2, 13, q.z - 1.5), b = V(q.x, .2, q.z), m = new THREE.Mesh(ICST_GEO, new THREE.MeshStandardMaterial({ color: ICF.crystal, emissive: ICST.glow, emissiveIntensity: .7, roughness: .15, transparent: true, opacity: .85 }));
+    m.scale.setScalar(big ? 1.7 : 1); m.quaternion.setFromUnitVectors(V(0, 1, 0), a.clone().sub(b).normalize()); m.position.copy(a);
+    thing(m, T, { tick(dt, e) {
+      m.position.lerpVectors(a, b, Math.min(1, e.s / T));
+      fx.emit(2, { p: m.position, r: .03, v: .05, life: big ? .3 : .25, size: big ? .24 : .12, c: big ? ICST.trail2 : ICST.trail, c2: 0x46505a, k: big ? 2.2 : 1.8, drag: 1 });
+    } });
+  }
+  function icstLand(q, R, big) {
+    fx.emit(big ? 22 : 15, { p: { x: q.x, y: .25, z: q.z }, r: .1, v: 6.8 * (big ? 1.2 : 1), up: .6, life: .8, size: big ? .2 : .15, c: ICST.chunk, k: 1.3, g: 20, drag: .5 });
+    fx.glow({ x: q.x, y: .3, z: q.z }, R * .5, ICST.glow, .12, 2);
+  }
   // Ice-Tipped Arrows used: your bow or spear flashes icy (exert_buff_ice(_spear): buff_flash_pass on the weapon, its core,
   // a glow and a ring)
   function itaReady() {
@@ -6395,7 +6413,7 @@ export function initScene(el, api) {
       // its own limit, impact interval (and variance), fall time and re-hit interval on one enemy (Firestorm, Icestorm,
       // Thunderstorm); the scene's when a storm gives none
       const max = Object.entries(st).find(([k]) => /_max(?:imum)?_number_of_storms$/.test(k))?.[1] || 2, every = (st.fire_storm_fireball_delay_ms ?? st.lightning_storm_hit_frequency_ms ?? 170) / 1000,
-        vary = (st.lightning_storm_hit_frequency_variance_ms || 0) / 1000, fall = (st.firestorm_fall_time_ms ?? 160) / 1000,
+        vary = (st.lightning_storm_hit_frequency_variance_ms || 0) / 1000, IS = S.name === 'Icestorm', fall = (st.firestorm_fall_time_ms ?? (IS ? 633 : 160)) / 1000,   // Icestorm's: its bolt's fall in icestorm_03
         again = (st.rain_hit_delay_ms ?? st.lightning_storm_hit_prevention_duration_ms ?? 0) / 1000, hitAt = new Map();
       limit(o => o.stormOf === S.name, max + (su['support_storm_skill_limit_+'] || 0), S);
       // Firestorm's consumed Infusions: Fire, a larger area and more frequent bolts; Cold and Lightning, their own bolts too
@@ -6421,10 +6439,10 @@ export function initScene(el, api) {
           if ((tk -= dt) > 0) return; tk = (every + rnd(-vary, vary)) / (fi ? 1 + (st['firestorm_bolt_frequency_+%_if_consumed_fire_infusion'] || 0) / 100 : 1);
           for (const X of extra) { const b = rnd(TAU), rb = Math.sqrt(rnd()) * Z, q2 = { x: c.x + Math.cos(b) * rb, z: c.z + Math.sin(b) * rb }; if (FS) fsFall(q2, X.inf); else fx.bolt(V(q2.x, 12, q2.z), V(q2.x, 0, q2.z), X.el, .18, .05, .4); later(fall, () => { if (FS) fsLand(q2, X.A, X.inf); else pop(q2, X.A, X.el); area(q2, X.A, { ...X, self: e }); }); }   // the extra bolts spread over the area as its fire bolts
           const a = rnd(TAU), r = Math.sqrt(rnd()) * Z, q = V(c.x + Math.cos(a) * r, 0, c.z + Math.sin(a) * r);
-          if (bolt) fx.bolt(V(q.x + rnd(-1, 1), 12, q.z + rnd(-1, 1)), q, S.el, .2, .06, .5); else if (FS) fsFall(q, 'fire'); else fx.streak(V(q.x + 2, 13, q.z - 1.5), q, S.el, .16, .07, 1.8);
           const B = imp > 0 && imp-- ? IX : S, BR = B === S ? R : B.A;
+          if (bolt) fx.bolt(V(q.x + rnd(-1, 1), 12, q.z + rnd(-1, 1)), q, S.el, .2, .06, .5); else if (FS) fsFall(q, 'fire'); else if (IS) icstFall(q, fall, B === IX); else fx.streak(V(q.x + 2, 13, q.z - 1.5), q, S.el, .16, .07, 1.8);
           later(bolt ? 0 : fall, () => {
-            if (FS) fsLand(q, BR, 'fire'); else pop(q, BR, S.el);
+            if (FS) fsLand(q, BR, 'fire'); else if (IS) icstLand(q, BR, B === IX); else pop(q, BR, S.el);
             for (const d of inside(q, BR)) if (time - (hitAt.get(d) ?? -99) >= again) { hitAt.set(d, time); hit(d, { ...B, self: e }); }
             touch(q, BR, { ...B, self: e });
           });
