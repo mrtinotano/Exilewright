@@ -7958,7 +7958,7 @@ export function initScene(el, api) {
     const side = hwfSide = -hwfSide, R = S.A, hop = Math.min(R, Math.max(0, dist(pp, S.at) - R)), dir = Math.atan2(S.dz, S.dx);
     if (hop > .1) { const from = { x: pp.x, z: pp.z }; move = { from, to: { x: from.x + S.dx * hop, z: from.z + S.dz * hop }, k: 0, dur: .35, h: .5, seen: new Set(), land() {} }; }
     hwfSurge(); later(.45, () => hwfSweep({ x: pp.x, z: pp.z }, R, side, dir));
-    later(.527, () => { for (const d of dummies) if (!d.dead && dist(d.pos, pp) <= R + SIM.body && (d.pos.x - pp.x) * S.dx + (d.pos.z - pp.z) * S.dz >= -SIM.body) hit(d, S); });
+    later(.527, () => { for (const d of dummies) if (!d.dead && dist(d.pos, pp) <= R + SIM.body && (d.pos.x - pp.x) * S.dx + (d.pos.z - pp.z) * S.dz >= -SIM.body) hit(d, S); touch(pp, R, S); });   // touch: as area()'s (fire on Oil and the like)
   };
   // His Winnowing Flame's look (misc/uniques/kulemaksbirth, the staff's; no tutorial video, none on poe2db), all in its
   // abyssal green (their colour curves: 0.61 / 1 / 0.17). The staff surges from the start (reap_staff_surge, its trail),
