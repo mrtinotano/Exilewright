@@ -7893,7 +7893,8 @@ export function initScene(el, api) {
   const HGC = { green: 0x61ff1e, violet: 0x7a4cff, dark: 0x0d0612, ghost: 0x5718ff, wisp: 0xb6ff9a };
   function hgcCast(d) {
     const c = { x: d.pos.x, z: d.pos.z };
-    fx.disc(c, 1.4 * d.sc, HGC.dark, 1.5, { dark: true, a: .85, tex: 'rune', hold: .6, y: .04 }); fx.disc(c, 1.4 * d.sc, HGC.green, 1.5, { a: .5, tex: 'rune', hold: .6, k: 2, y: .045 });
+    const RN = 'microtransactions/misc/uniques/kulemaksbirth/tex/abyssal_runes_combined_';   // the game's rune, burnt and glowing
+    fx.disc(c, 1.2 * d.sc, HGC.dark, 1.5, { dark: true, a: .7, tex: 'soft', hold: .6, y: .04 }); fx.disc(c, 1.4 * d.sc, HGC.green, 1.5, { a: .35, tex: artTex('graveRune', RN + 'a'), hold: .6, k: 1.2, y: .045 }); fx.disc(c, 1.4 * d.sc, HGC.green, 1.5, { a: .7, tex: artTex('graveGlow', RN + 'e'), hold: .6, k: 2, y: .05 });   // its scorch (no alpha in its texture: a soft one), the rune, its glow
     fx.emit(10, { p: { x: c.x, y: .2, z: c.z }, r: .8 * d.sc, v: .2, up: .4, life: rnd(1.5, 5.5), size: .6, grow: 2, c: 0x1a1522, smoke: true, a: .4, drag: 1 });
   }
   function hgcCatch(d) {
