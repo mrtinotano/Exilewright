@@ -8345,7 +8345,18 @@ export function initScene(el, api) {
       fx.emit(24, { p: q, r: .5, h: 1.2, v: .8, up: .6, life: rnd(.9, 1.5), size: .03, c: 'white', c2: MED.full, k: 2.6, drag: 1 });
     } else fx.ball(q, 1.1, MED.aura, .5, .7);   // let go: it swells and fades
   }
-  K.parry = S => { me.parry = { S, until: time + PARRY_WAIT }; fx.ring(pp, .3, .9, 'white', .3, { a: .5 }); };
+  K.parry = S => { me.parry = { S, until: time + PARRY_WAIT }; };   // readied: no effect of its own (buckler_parry.atl: the buckler raised, its sound)
+  // a parry's look (FX_buckler_parry_base_01): its shield glowing (parry_shield_glow.epk), 64 sparks for 1-1.5 s
+  // (parry_sparks, 2 / 0.606 / 0.3), a ring for 0.2 s and a shimmer for 0.35 s (parry_ring, parry_shimmer: from 0.5 /
+  // 0.025 / 0.025 to 1 / 0.37 / 0.1) and a screen shake. note: the sizes and speeds are the scene's
+  const PRY = { glow: 0xff5e1a, deep: 0x800606, spark: 0xff4d26 };
+  function parryFx() {
+    const q = player.shield(V()) || hand();
+    fx.glow(q, .6, PRY.glow, .3, 3);
+    fx.emit(64, { p: q, r: .1, v: 3, up: 1.2, life: rnd(1, 1.5), size: .04, c: PRY.spark, c2: 'white', k: 2.4, g: 6, drag: 1 });
+    fx.ring({ x: q.x, z: q.z }, .1, .8, PRY.glow, .2, { a: .8, y: q.y, k: 2 }); fx.ring({ x: q.x, z: q.z }, .3, 1.2, PRY.deep, .35, { a: .5, y: q.y });
+    shake = Math.max(shake, .15);
+  }
   // Eyes of the Runefather: Runefather's Challenge on the enemies in front of you when you raise it, no more than once every 2 seconds (its text)
   K.shield = S => { const RF = sheet().runefather?.r;
     if (RF && !(time < me.raised?.until) && time - (me.rfAt ?? -9) >= 2) { me.rfAt = time; for (const d of dummies) if (!d.dead && dist(d.pos, pp) <= RF && (d.pos.x - pp.x) * Math.sin(facing) + (d.pos.z - pp.z) * Math.cos(facing) > 0) d.rfc = true; }
@@ -11618,6 +11629,7 @@ export function initScene(el, api) {
     if (d.st.expo > 0 && d.expo) st.push(d.expo.els.length === 1 && ['fire', 'cold', 'lightning'].includes(d.expo.els[0]) ? 'expo_' + d.expo.els[0] : 'expo');
     if (d.st.armour > 0) st.push('armour'); else if (d.cut > 0) st.push('armourBreak');
     if (d.oil > time) st.push('oil');
+    if (time < d.parried?.until) st.push('parried');
     const hex = [d.mark, d.curse, ...d.hexes || [], awed(d) && { name: 'Overwhelming Presence' }].filter(Boolean).map(x => api.info?.({ name: x.name })?.buff);   // and its Mark and Curses (their buff icons), as the game's
     const icons = [...new Set([...st.map(a => api.ailmentIcon?.(a)), ...hex])].filter(Boolean).map(s => `<img src="${esc(s)}">`).join('');
     put(tgtEl, `<div style="color:${RARE[d.stat.rarity] || RARE.normal}">${esc(d.mon.name)}</div><div class="s-tbar"><i style="width:${p(d.life, d.max)}%"></i>${d.blood > 0 ? `<b style="left:${p(d.life, d.max)}%;width:${p(Math.min(d.blood, d.max - d.life), d.max)}%"></b>` : ''}${d.maxEs > 0 ? `<u style="width:${p(d.es, d.maxEs)}%"></u>` : ''}<span>${short(Math.ceil(d.life + d.es))}/${short(d.max + d.maxEs)}</span></div>${icons ? `<div class="s-ticons">${icons}</div>` : ''}<small>${t('Lv. {0}', d.level)}</small>`);
@@ -11880,7 +11892,7 @@ export function initScene(el, api) {
       hexOld(d, 'Enfeeble');
       d.curse = { s: SIM.curseTime, full: SIM.curseTime, label: api.info({ name: 'Enfeeble' }).label, name: 'Enfeeble', C: E.C, k: E.C.effect * d.stat.curseEffect * (1 + (sheet().coil?.zero || 0) / 100) }; hexMe('Enfeeble', E.C, SIM.curseTime); }
   }
-  const blocked = d => { blockU(d); me.blockAt = time; me.blockN = (me.blockN || 0) + 1; me.life = Math.min(me.maxL, me.life + recOn('block') + me.maxL * recOn('blockPct') / 100); fx.ring(pp, .4, 1.1, 'white', .25, { a: .6 }); fx.text(above(), t('Blocked'), GREY, .32); event('block', pp, {}); record('avoid', d.mon.name, t('Blocked'), 0, GREY); };   // Cast / Curse on Block: its energy per block
+  const blocked = (d, P) => { blockU(d); me.blockAt = time; me.blockN = (me.blockN || 0) + 1; me.life = Math.min(me.maxL, me.life + recOn('block') + me.maxL * recOn('blockPct') / 100); if (!P) fx.ring(pp, .4, 1.1, 'white', .25, { a: .6 });   /* a parry has its own look */ fx.text(above(), t('Blocked'), GREY, .32); event('block', pp, {}); record('avoid', d.mon.name, t('Blocked'), 0, GREY); };   // Cast / Curse on Block: its energy per block
   // Charge Regulation: while on, each kind of charge you have grants its buff (frenzy: its skill speed, power: its more
   // critical hit chance, endurance: its more armour, evasion and energy shield), and it consumes one of each every its interval.
   // note: its increased skill speed is applied as more here
@@ -11943,15 +11955,15 @@ export function initScene(el, api) {
     if (!P && !R) return false;
     if (P) {
       const st = P.dmg.stats, far = (a.shape === 'projectile' ? st.base_maximum_active_block_distance_for_projectiles : st.base_maximum_active_block_distance_for_non_projectiles) / 10 * (1 + (sheet().parryRange || 0) / 100), l = dist(d.pos, pp) || 1;
-      if (l > far + SIM.body * d.sc) return false;
+      if (l > far + SIM.body * (1 + d.sc)) return false;   // between your body's edge and its
       const PN = sheet().parryNext; if (PN) me.parryNext = a.shape === 'projectile' ? PN.melee && { melee: PN.melee } : a.melee && PN.ranged ? { ranged: PN.ranged } : me.parryNext;   // the tree's: your next attack of the other kind
-      me.parry = null; K.sweep({ ...P, from: { x: pp.x, z: pp.z }, dx: (d.pos.x - pp.x) / l, dz: (d.pos.z - pp.z) / l });
+      me.parry = null; parryFx(); K.sweep({ ...P, from: { x: pp.x, z: pp.z }, dx: (d.pos.x - pp.x) / l, dz: (d.pos.z - pp.z) / l });
       me.parryAt = time; d.parried = { more: st['base_parry_buff_damage_taken_+%_final_to_apply'] * (1 + (sheet().parryMag || 0) / 100), until: time + st.base_parry_duration_ms / 1000 * (sheet().parryTime || 1) };
     } else { R.blocked = me.rblockAt = time; spray(d); if (Math.random() * 100 < (sheet().blockDaze || 0)) daze(d, DAZE.time); }   // the tree's Daze on blocking with a raised shield
     const SM = (P || R.S).dmg?.sum?.['knights_legacy_non_active_blocking_melee_skill_damage_+%_final_to_grant_if_active_blocked_with_supported_skills_recently']; if (SM) me.styrn = { more: SM, until: time + RECENT };   // Styrn's Mountain
     // the stun of a hit you block yourself (keywords.json Block, HeavyStunPlayer): Heavy Stun buildup, and behind a raised
     // shield its Light Stun too (Raise Shield's own light stun threshold while blocking)
-    blocked(d); { const est = wouldTake(sheet(), a); ailed(d, est, est, P ? 'heavy' : true, P || R.S); } return true;
+    blocked(d, P); { const est = wouldTake(sheet(), a); ailed(d, est, est, P ? 'heavy' : true, P || R.S); } return true;
   }
   const seen = () => { const st = onS('Future-Past')?.dmg.stats; return !!st && time - me.fpAt >= st.base_skill_effect_duration / 1000; };   // Future-Past's Foresight
   // Kalisa's Crescendo: an enemy in the final share of its curse's duration is Pacified and deals no damage (keywords.json Pacify)

@@ -181,6 +181,7 @@
   "expo_lightning": "Art/2DArt/BuffIcons/resistlightning.dds",
   "expo": "Art/2DArt/BuffIcons/GenericElementalExposure.dds",
   "oil": "Art/2DArt/BuffIcons/CoveredInOilDebuff.dds",
+  "parried": "Art/2DArt/BuffIcons/OffBalanceBuff.dds",
   "freeze": "Art/2DArt/BuffIcons/StatusFrozen.dds",
   "electrocute": "Art/2DArt/BuffIcons/StatusElectrocuted.dds"
  },
