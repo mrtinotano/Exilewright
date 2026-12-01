@@ -7882,7 +7882,36 @@ export function initScene(el, api) {
       lob(fx.orb(E ? 'lightning' : 'dust', .12), hand(), V(q.x, .1, q.z), .4, 2.4, () => { boom(q, X.A, X); if (!E) ground('oil', q, X.A, X.P.dur, X); }, { trail: E ? 'lightning' : 'dust' });
     });
   };
-  K.meditate = () => fx.ring(pp, .2, .9, 'holy', .25, { a: .4 });   // its recharge: update
+  K.meditate = () => {};   // its recharge: update; its look: medLook
+  // Meditate's look (invoker/meditate; no tutorial video): while you channel it a shell of pale blue energy round your body
+  // (MeditateAura aura_pass: 0.26 / 0.48 / 0.64, its edge 0 / 0.1 / 0.24), sparkles rising off you for 1.7-2.3 s and
+  // energy gathering into you for 1.4 s (MeditateAuraChest meditate.pet), a blur and dust hovering over the ground for 1-2 s.
+  // It ends: fully Overflowed, a shockwave sphere for 0.6 s and sparkles for 0.9-1.5 s over you (MeditateAuraEndFull:
+  // full_es_pulse, its shell 0.35 / 0.75 / 1); Hit, the shell shatters into shards for 0.075-0.325 s and sparkles for 1.7-2.3 s
+  // (MeditateAuraEndHit: es_break, its glow 0.19 / 0.62 / 1); else the shell swells and fades (MeditateAuraEnd).
+  // note: the counts, sizes and the shell's shape are the scene's
+  const MED = { aura: 0x66bfff, edge: 0x006cff, full: 0x5ac0ff, glow: 0x309dff, energy: 0xd6e2ff };
+  let medShell = null, medT = 0, medDust = 0;
+  function medLook(dt) {
+    const on = !!held && base(held.i)?.kind === 'meditate';
+    if (on) {
+      if (!medShell) { medShell = new THREE.Mesh(new THREE.SphereGeometry(1, 24, 16), new THREE.MeshBasicMaterial({ color: MED.aura, transparent: true, opacity: 0, blending: THREE.AdditiveBlending, depthWrite: false })); medShell.scale.set(.6, 1.05, .6); scene.add(medShell); medT = medDust = 0; }
+      medT += dt; medShell.position.set(pp.x, .95, pp.z); medShell.material.opacity = Math.min(1, medT / .4) * (.2 + .06 * Math.sin(time * 5));
+      if (Math.random() < dt * 16) fx.emit(1, { p: { x: pp.x, y: rnd(.2, 1.7), z: pp.z }, r: .5, v: .1, up: .5, life: rnd(1.7, 2.3), size: .025, c: 'white', c2: MED.aura, k: 2.6, drag: 1 });   // its sparkles
+      if (Math.random() < dt * 5) { const a = rnd(TAU), r = rnd(.9, 1.3); fx.streak(V(pp.x + Math.cos(a) * r, rnd(.1, .4), pp.z + Math.sin(a) * r), V(pp.x, 1.2, pp.z), MED.energy, .7, .03, .8); }   // energy gathering into you
+      if ((medDust -= dt) <= 0) { medDust = 1; fx.disc(pp, 1.2, MED.edge, 2, { tex: 'soft', a: .25 }); fx.disc(pp, 1.4, 0x8a8f96, 1, { tex: 'patch', dark: true, a: .2, spin: .5 }); }
+      return;
+    }
+    if (!medShell) return;
+    const q = { x: medShell.position.x, y: .95, z: medShell.position.z }; scene.remove(medShell); medShell.geometry.dispose(); medShell.material.dispose(); medShell = null;
+    if (time - (me.hurt ?? -99) < .1) {   // Hit: it shatters
+      fx.glow(q, 1.4, MED.glow, .3, 2); fx.emit(18, { p: q, r: .5, h: 1, v: 3, up: 1, life: rnd(.075, .325), size: .07, c: MED.glow, c2: 'white', k: 2.4, g: 4, drag: 1 });
+      fx.emit(20, { p: q, r: .5, h: 1, v: .6, up: .4, life: rnd(1.7, 2.3), size: .025, c: 'white', c2: MED.glow, k: 2.6, drag: 1 });
+    } else if (me.es >= (me.maxE || 0) * OVERFLOW * .999) {   // fully Overflowed: its pulse
+      fx.ball(q, 1.6, MED.full, .6, 1.4); fx.ring({ x: q.x, z: q.z }, .3, 2, MED.full, .6, { a: .6, y: .9 }); me.skin = { at: time, hex: MED.full, dur: .6 };
+      fx.emit(24, { p: q, r: .5, h: 1.2, v: .8, up: .6, life: rnd(.9, 1.5), size: .03, c: 'white', c2: MED.full, k: 2.6, drag: 1 });
+    } else fx.ball(q, 1.1, MED.aura, .5, .7);   // let go: it swells and fades
+  }
   K.parry = S => { me.parry = { S, until: time + PARRY_WAIT }; fx.ring(pp, .3, .9, 'white', .3, { a: .5 }); };
   // Eyes of the Runefather: Runefather's Challenge on the enemies in front of you when you raise it, no more than once every 2 seconds (its text)
   K.shield = S => { const RF = sheet().runefather?.r;
@@ -9577,7 +9606,7 @@ export function initScene(el, api) {
   function kaomLook(dt) {
     const on = me.kaom && time < me.kaom.until, k = kaomK = Math.max(0, Math.min(1, kaomK + (on ? dt * 4 : -dt * 2))), sk = me.skin, ch = time < (me.chayula?.until ?? -9);
     let w = sk ? Math.max(0, 1 - (time - sk.at) / sk.dur) : 0;
-    const bz = berserkLook(); convLook(dt); palmLook(dt); auraLook(dt); fpLook(dt); galvLook(dt); confluxLook(dt); eaRods(dt); drainLook(dt); modLook(dt);
+    const bz = berserkLook(); convLook(dt); palmLook(dt); auraLook(dt); fpLook(dt); galvLook(dt); confluxLook(dt); eaRods(dt); drainLook(dt); modLook(dt); medLook(dt);
     if (w) WG.set(sk.hex); else if (ch) { w = .6; WG.set(CHAYULA.skin); }   // Archon of Chayula's
     else if (bz) { w = bz; WG.set(BERSERK.skin); }   // Berserk: red over you while you have Rage
     const BR = empower.find(e => e.type === 'repeat' && e.name === 'Barrage');   // Barrage Empowering: your weapon glows
