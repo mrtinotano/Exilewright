@@ -8550,16 +8550,45 @@ export function initScene(el, api) {
     fx.emit(22, { p: H, dir: V(S.dx, .1, S.dz), v: 3.2, life: .35, size: .1, c: ARCHMAGE.dust, c2: 'white', k: 2.5, drag: 2 });
     fx.emit(8, { p: H, r: .25, v: 1.2, life: .5, size: .2, c: ARCHMAGE.ribbon, k: 2, drag: 1.5 });
   }
+  // Mana Tempest's look (lightning_manatempest mana_tempest.ao; its tutorial video). Cast (manaTempest_Start): a pale
+  // wave rising for 1.5 s and its shimmer for 1.7 s (upWaveCast 0.75 / 0.75 / 1) and a torus of lightning for
+  // 0.075-1.25 s (electricTorus 0.05 / 0.068 / 0.18). While it lasts (manaTempest_Core, looping): rings of grey storm cloud
+  // swirling round its area for 1.75-2.25 s each, growing as they go (grdSmokeRings: cloud lit pale blue 0.68 / 0.73 / 1),
+  // lightning forking through them for 0.115-0.65 s (grdSmokeLightning 0.04 / 0.048 / 0.1), dark dust over the ground
+  // for 3 s (grdDust 0.026 / 0.028 / 0.035) and a pale wave rising for 1.5 s. While it Empowers you (stormCharged.epk):
+  // your arms glow blue (tempestArms 0.83 / 0.91 / 4) with lightning forking off them for 0.125-0.5 s and 0.45-1.65 s
+  // (lightningForks 0.016 / 0.02 / 0.077). Gone, its cloud thins out. note: the counts, sizes and how fast the cloud
+  // turns are the scene's; the outline of its area the game does not show is gone
+  const MTP = { wave: 0xbfbfff, torus: 0x4a60ff, cloud: 0x6a7080, lit: 0xadbaff, fork: 0x6678ff, dust: 0x07070a, arm: 0x3542ff, skin: 0x353aff };
+  function tmStart(c, R) {
+    fx.ring(c, .2, R * .5, MTP.wave, 1.5, { a: .35, k: 1.4, y: .3 }); fx.glow({ x: c.x, y: .6, z: c.z }, R * .6, MTP.wave, 1.7, 1.2);
+    for (let i = 0; i < 10; i++) { const a = i * TAU / 10, b = a + TAU / 10, r = R * .45; later(rnd(0, .3), () => fx.bolt(V(c.x + Math.cos(a) * r, .8, c.z + Math.sin(a) * r), V(c.x + Math.cos(b) * r, .8, c.z + Math.sin(b) * r), MTP.torus, rnd(.075, 1.25), .03, .3)); }
+  }
+  function tmLoop(c, R, dt, e) {
+    for (let i = 0, n = Math.random() < dt * 30 ? 1 : 0; i < n; i++) { const a = rnd(TAU), r = R * rnd(.55, .95), sp = 1.2;   // its swirling cloud
+      fx.emit(1, { p: { x: c.x + Math.cos(a) * r, y: rnd(.3, 1.3), z: c.z + Math.sin(a) * r }, dir: V(-Math.sin(a) * sp, .05, Math.cos(a) * sp), life: rnd(1.75, 2.25), size: rnd(1.2, 1.8), grow: 1.5, c: MTP.cloud, smoke: true, a: .8, drag: .3 }); }
+    if (Math.random() < dt * 3) { const a = rnd(TAU), r = R * rnd(.5, .9); fx.glow({ x: c.x + Math.cos(a) * r, y: rnd(.5, 1.2), z: c.z + Math.sin(a) * r }, rnd(.6, 1), MTP.lit, .4, 1.4); }   // lit from within
+    if (Math.random() < dt * 7) { const a = rnd(TAU), r = R * rnd(.4, .95), b = a + rnd(.3, .9), q = R * rnd(.4, .95);   // its lightning
+      fx.bolt(V(c.x + Math.cos(a) * r, rnd(.3, 1.3), c.z + Math.sin(a) * r), V(c.x + Math.cos(b) * q, rnd(.2, 1.3), c.z + Math.sin(b) * q), MTP.fork, rnd(.115, .65), .025, .35); }
+    if ((e.dust = (e.dust ?? 0) - dt) <= 0) { e.dust = 1.5; fx.disc(c, R, MTP.dust, 3, { dark: true, a: .35, tex: 'patch', hold: .5 }); }
+    if ((e.wave = (e.wave ?? 0) - dt) <= 0) { e.wave = 1.5; fx.ring(c, .2, R * .4, MTP.wave, 1.5, { a: .2, k: 1.2, y: .3 }); }
+    if (!tempest()) return;
+    const h = hand();   // your arms charged
+    if (Math.random() < dt * 8) fx.bolt(h, h.clone().add(V(rnd(-.35, .35), rnd(-.4, .2), rnd(-.35, .35))), MTP.arm, rnd(.125, .5), .015, .25);
+    if (Math.random() < dt * 2) fx.bolt(h, h.clone().add(V(rnd(-.5, .5), rnd(-.6, .3), rnd(-.5, .5))), MTP.fork, rnd(.45, 1.65), .012, .3);
+    if (Math.random() < dt * 3) me.skin = { at: time, hex: MTP.skin, dur: .35 };
+  }
+  function tmEnd(c, R) { for (let i = 0; i < 12; i++) { const a = rnd(TAU), r = R * rnd(.5, .95); fx.emit(1, { p: { x: c.x + Math.cos(a) * r, y: rnd(.3, 1.2), z: c.z + Math.sin(a) * r }, dir: V(Math.cos(a) * .6, .3, Math.sin(a) * .6), life: rnd(1, 1.5), size: 1.2, grow: 1.8, c: MTP.cloud, smoke: true, a: .4, drag: .5 }); } }
   const empowered = S => S.P.spell && !S.src && S.dmg?.cost > 0 && tempest() || null;   // a mana-costing spell of yours in its storm
   const tempest = () => { const o = me.tempest; return o && !o.dead && (dist(o.c, pp) <= o.R || time - o.outAt < o.linger) && o.S; };
   K.tempest = S => {
-    const st = S.dmg.stats, c = { x: pp.x, z: pp.z }, ring = fx.decal(c, S.A, 'outline', 'lightning', { a: .45, rot: .3 });
+    const st = S.dmg.stats, c = { x: pp.x, z: pp.z };
     if (me.tempest) me.tempest.dead = true;
-    fx.ring(c, .2, S.A, 'lightning', .5); say(t('{0} active', S.label), 'lightning');
-    me.tempest = thing(holder(c), Infinity, { S, c, R: S.A, per: 0, outAt: time, linger: st.mana_tempest_effects_linger_X_ms / 1000, off: () => ring.remove(),
+    tmStart(c, S.A); say(t('{0} active', S.label), 'lightning');
+    me.tempest = thing(holder(c), Infinity, { S, c, R: S.A, per: 0, outAt: time, linger: st.mana_tempest_effects_linger_X_ms / 1000, off: () => tmEnd(c, S.A),
       spend(n) { this.per += n * st['mana_tempest_mana_cost_%_to_add_to_cost_per_second'] / 100; },
       tick(dt, e) {
-        if (dist(c, pp) <= e.R) e.outAt = time;
+        if (dist(c, pp) <= e.R) e.outAt = time; tmLoop(c, e.R, dt, e);
         me.mana -= (me.maxM * (st._cost?.ManaPercentPerSecond || 0) / 100 + e.per) * dt;
         if (me.mana <= 0 || time - e.outAt >= e.linger) { me.mana = Math.max(0, me.mana); e.dead = true; }
       } });
