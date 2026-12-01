@@ -10857,7 +10857,7 @@ export function initScene(el, api) {
     f.blood.children.forEach((o, i) => { const a = time * 1.6 + i / nb * Math.PI * 2; o.visible = i < nb; o.position.set(Math.cos(a) * .45, Math.sin(time * 3 + i) * .05, Math.sin(a) * .45); });
     const DZ = d.destab && time < d.destab.until;   // Infernal Cry: destabilised, aflame
     if (d.flash > 0) e.setRGB(.9, .3, .2).multiplyScalar(d.flash / .18);
-    else if (st.ignite > 0 || DZ) e.setRGB(.45, .13, 0); else if (st.shock > 0) e.setRGB(.12, .15, .4); else if (ct) e.setRGB(...CONTAGION.skin); else if (ed) e.setRGB(...EDR.skin).multiplyScalar(.7 + .3 * Math.sin(time * 4 + d.ph)); else if (time < (d.drained || 0)) e.setRGB(...MDR.skin).multiplyScalar(.5);   // Mana Drain's Leech else if (st.poison > 0 || xd) e.setRGB(.1, .28, .04);
+    else if (st.ignite > 0 || DZ) e.setRGB(.45, .13, 0); else if (st.shock > 0) e.setRGB(.12, .15, .4); else if (ct) e.setRGB(...CONTAGION.skin); else if (ed) e.setRGB(...EDR.skin).multiplyScalar(.7 + .3 * Math.sin(time * 4 + d.ph)); else if (time < (d.drained || 0)) e.setRGB(...MDR.skin).multiplyScalar(.5); else if (st.poison > 0 || xd) e.setRGB(.1, .28, .04);   // (Mana Drain's Leech: MDR.skin)
     else if (st.chill > 0) e.setRGB(.05, .2, .35); else if (d.boils > 0) e.setRGB(...BOIL.skin).multiplyScalar(Math.min(1, .4 + d.boils * .15)); else e.setRGB(0, 0, 0);
     const p = { x: d.pos.x, y: .9 * d.sc, z: d.pos.z };
     cullSoul(d, dt);
