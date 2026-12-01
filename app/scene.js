@@ -566,6 +566,7 @@ export function initScene(el, api) {
     if (!o.noPay) {
       const C = A?.consume || {}, uniq = d.stat.rarity === 'unique';
       for (const s of new Set([...P.consumes, ...Object.keys(C)])) if (has(d, s)) {
+        if (s === 'shock' && S.chain0 && !S.final) continue;   // Primal Strikes: only its final consumes the Shock (its first two refresh it)
         consume(d, S, s);
         const c = C[s];
         // High Velocity Rounds: against Fully Broken Armour its own stronger damage (its part), and Riven Armour for its duration
@@ -6635,6 +6636,44 @@ export function initScene(el, api) {
     });
     const T = rnd(6, 8); thing(g, T, { tick(dt, e) { if (e.s > T - 1) g.position.y = -(e.s - T + 1) * .6; }, off() { mat.dispose(); } });
   }
+  // Primal Strikes' look (spear_perfectcombo; its tutorial video). Its stabs (stabCombo_01 / _02.pet): a bulb of light at
+  // the spear's point for 0.25 s and its core (stabCore 2 / 1.69 / 1.1, its spike 4 / 2.62 / 1), a shaft of light for 0.5 s
+  // and a thin one for 0.175 s, a sphere wave for 0.25 s, a plane for 0.13 s, its cone of wind blue (windCone 2 / 3.28 / 10)
+  // and drops of lightning for 0.075-0.35 s (0.45 s the second's; 0.054 / 0.063 / 0.277). Its final a wide swipe
+  // (slashCombo_melee.trl). Each charging spirit (lightningStag.ao: an Azmeri stag of lightning) bolts from its antlers
+  // for 0.165-0.65 s, its hooves trailing energy for 0.5-1.25 s (stag_EnergyTrail 2.4 / 3.04 / 8) and strings for 0.5-1.7 s
+  // (stag_SpawnStrings 1 / 2.54 / 8); the stampede (lightningWave.ao) a dome for 1 s (stagWave_Sphere 1.25 / 1.85 / 5),
+  // lightning and 32 puffs of grey dust for 2.5-3 s. note: the stag is not modelled (its glowing head and its trails);
+  // the counts and sizes are the scene's
+  const PRS = { core: 0xffd88c, spike: 0xffa840, wind: 0x3354ff, bolt: 0x323aff, stag: 0x4c61ff, string: 0x2051ff, wave: 0x3f5eff, dust: 0x7e7e7e };
+  function prsStrike(S, p, dx, dz) {
+    const h = hand(), q = { x: p.x, y: 1.1, z: p.z };
+    if (S.final) {   // its wide swipe
+      const R = strikeR(S) + .4; fx.arc(pp, dx, dz, R, 1.2, PRS.wave); fx.arc(pp, dx, dz, R * .85, 1.1, 'white'); fx.sector(pp, dx, dz, R, 1.2, PRS.wind, .3, { a: .3, grow: true });
+      fx.emit(18, { p: q, r: .6, v: 2.5, life: rnd(.075, .35), size: .05, c: PRS.wave, c2: 'white', k: 2.6, drag: 2 });
+      for (let k = 0; k < 4; k++) fx.bolt(V(q.x, q.y, q.z), V(q.x + rnd(-1.2, 1.2), rnd(.1, .4), q.z + rnd(-1.2, 1.2)), PRS.bolt, rnd(.075, .35), .025, .35);
+      return;
+    }
+    const tip = V(q.x, q.y, q.z);
+    fx.glow(q, .5, PRS.core, .25, 2.8); fx.glow(q, .3, PRS.spike, .13, 3);
+    fx.strip(h, q, .1, PRS.core, .175, { a: 1, k: 2.6, y: q.y }); fx.strip(h, q, .35, PRS.wind, .5, { a: .45, k: 2, y: q.y });   // its shafts, its cone of wind
+    fx.ring({ x: q.x, z: q.z }, .1, .7, PRS.core, .25, { a: .7, k: 2, y: q.y });
+    for (let k = 0; k < 3; k++) fx.bolt(tip.clone(), V(q.x + rnd(-.5, .5) + dx * .4, rnd(.1, .6), q.z + rnd(-.5, .5) + dz * .4), PRS.bolt, rnd(.075, me.seq?.[S.name]?.n === 2 ? .45 : .35), .022, .3);   // drops of lightning
+  }
+  function prsStag(a, b) {
+    const m = fx.orb(PRS.stag, .2); let xp = V(a.x, 1, a.z);
+    lob(m, V(a.x, 1, a.z), V(b.x, 1, b.z), .35, 0, () => {}, { each: () => {
+      const y = m.position.y; fx.strip(xp, m.position, .5, PRS.stag, rnd(.5, 1.25), { a: .55, k: 2.2, y: .3 }); fx.strip(xp, m.position, .15, 'white', .35, { a: .6, k: 2.4, y: y + .5 });   // its hooves' energy, its antlers'
+      if (Math.random() < .6) fx.bolt(V(m.position.x, y + .6, m.position.z), V(m.position.x + rnd(-.6, .6), y + rnd(.3, 1), m.position.z + rnd(-.6, .6)), PRS.bolt, rnd(.165, .65), .022, .3);
+      fx.emit(2, { p: m.position, r: .3, v: .4, up: .3, life: rnd(.5, 1.7), size: .06, c: PRS.string, c2: 'white', k: 2.4, drag: 1.5 });
+      xp = m.position.clone(); } });
+  }
+  function prsWave(c) {
+    const q = { x: c.x, y: 0, z: c.z };
+    fx.ball(q, 2.2, PRS.wave, 1, .5); fx.ring(c, .3, 2.6, PRS.wave, .6, { a: .6, k: 2 });
+    for (let k = 0; k < 6; k++) fx.bolt(V(c.x, 2, c.z), V(c.x + rnd(-2, 2), .05, c.z + rnd(-2, 2)), PRS.bolt, rnd(.075, .35), .03, .35);
+    fx.emit(32, { p: { x: c.x, y: .1, z: c.z }, r: 1.2, v: 1.6, up: .3, life: rnd(2.5, 3), size: .7, grow: 1.8, c: PRS.dust, smoke: true, a: .3, drag: 2, flat: true });
+  }
   function slash(S, dx, dz, r = 2, half = .95) {
     fx.arc(pp, dx, dz, r, half, S.el); fx.sector(pp, dx, dz, r, half, S.el, .2, { a: .25, grow: true });
     fx.emit(8, { p: { x: pp.x + dx, y: 1.1, z: pp.z + dz }, dir: V(dx * 4, 0, dz * 4), v: 2, life: .25, size: .16, c: S.el, c2: 'white', drag: 2 });
@@ -7467,7 +7506,7 @@ export function initScene(el, api) {
       const P = S.P, reach = strikeR(S), FL = S.dmg?.stats?.flicker_strike_additional_flickers_from_power_charges, n = S.times || (FL ? 1 + S.spent * FL : P.dash ? Math.max(1, S.spent) : 1);   // Flicker Strike: its more strikes per Power Charge
       const first = S.src ? near(S.at, 1) : near(S.at, SIM.snap, e => dist(e.pos, pp) <= reach);
       const IS = S.name === 'Ice Strike' && (S.final ? 3 : me.seq?.[S.name]?.n || 1);
-      if (!first) return IS ? istSwing(S.dx, S.dz, IS) : S.name === 'Killing Palm' ? kpWhiff(S.dx, S.dz) : slash(S, S.dx, S.dz);   // nothing in reach: swings at the air
+      if (!first) return IS ? istSwing(S.dx, S.dz, IS) : S.name === 'Killing Palm' ? kpWhiff(S.dx, S.dz) : S.name === 'Primal Strikes' ? prsStrike(S, { x: pp.x + S.dx * reach, z: pp.z + S.dz * reach }, S.dx, S.dz) : slash(S, S.dx, S.dz);   // nothing in reach: swings at the air
       if (flagOf(S.name, 'cannot_gain_power_charges_during_skill')) me.noPower = time + n * .13;   // Flicker Strike, for its strikes
       if (FL && S.spent) fx.glow({ x: pp.x, y: 1.2, z: pp.z }, 1.4, FLK.surge, .4, 2.4);
       const go = (d, k) => {
@@ -7479,7 +7518,7 @@ export function initScene(el, api) {
           pp.x = q.x; pp.z = q.z;
         }
         const dx = d.pos.x - pp.x, dz = d.pos.z - pp.z, l = Math.hypot(dx, dz) || 1;
-        facing = Math.atan2(dx, dz); castAt = time; me.act = actMove(S); if (FL) flkHit(d.pos, dx / l, dz / l); else if (S.name === 'Blood Hunt') bhStab(d, dx / l, dz / l); else if (S.name === 'Cull The Weak') ctwStab(pp, dx / l, dz / l); else if (S.name === 'Fangs of Frost') fofStab(pp, dx / l, dz / l); else if (S.name === 'Killing Palm') kpPalm(dx / l, dz / l); else if (IS) istSwing(dx / l, dz / l, IS); else if (S.name === 'Mace Strike') maceSwing(S, dx / l, dz / l); else if (!['Axe Slash', 'Dagger Stab', 'Hand of Chayula'].includes(S.name)) slash(S, dx / l, dz / l); if (S.name === 'Boneshatter') bsSurge(d); if (S.name === 'Crushing Fear') cfHit(d.pos); if (S.name === 'Armour Breaker' && !S.src) breakLook(d, dx / l, dz / l);
+        facing = Math.atan2(dx, dz); castAt = time; me.act = actMove(S); if (FL) flkHit(d.pos, dx / l, dz / l); else if (S.name === 'Blood Hunt') bhStab(d, dx / l, dz / l); else if (S.name === 'Cull The Weak') ctwStab(pp, dx / l, dz / l); else if (S.name === 'Fangs of Frost') fofStab(pp, dx / l, dz / l); else if (S.name === 'Killing Palm') kpPalm(dx / l, dz / l); else if (IS) istSwing(dx / l, dz / l, IS); else if (S.name === 'Mace Strike') maceSwing(S, dx / l, dz / l); else if (S.name === 'Primal Strikes') prsStrike(S, d.pos, dx / l, dz / l); else if (!['Axe Slash', 'Dagger Stab', 'Hand of Chayula'].includes(S.name)) slash(S, dx / l, dz / l); if (S.name === 'Boneshatter') bsSurge(d); if (S.name === 'Crushing Fear') cfHit(d.pos); if (S.name === 'Armour Breaker' && !S.src) breakLook(d, dx / l, dz / l);
         if (S.R) { pop(d.pos, S.R, S.el); area(d.pos, S.R, S); } else { hit(d, S); touch(d.pos, .6, S); if (!S.src && Math.random() * 100 < (sheet().splash || 0)) for (const e of inside(d.pos, 1.5)) if (e !== d) hit(e, { ...S, src: 'splash' }); }   // Splash Damage: a hit to the others within 1.5 m (keywords.json)
         if (S.name === 'Cull The Weak') ctwHit(d.pos, d.dead);   // after its hit: culled or not
         if (S.name === 'Hand of Chayula' && !S.src) hocHit(d, dx / l, dz / l);
@@ -7507,11 +7546,11 @@ export function initScene(el, api) {
       const W = S.chain0 && partOf({ ...S, dmg: S.chain0 }, 'PrimalStrikesStagWavePlayer');
       if (W && shocked0) {
         const ws = S.chain0.stats, len = W.A, half = radOf(W), m = S.final ? 1 + ws['primal_strikes_stag_stampede_damage_+%_final'] / 100 : 1;
-        first.st.shock = S.final ? 0 : Math.max(first.st.shock, DUR.shock);
+        first.st.shock = S.final ? 0 : Math.max(first.st.shock, DUR.shock); if (S.final) prsWave(pp);
         const k = S.final ? S.dmg.stats.primal_strikes_number_of_stags : ws.primal_strikes_number_of_stags, gap = ws.primal_strikes_stag_volley_spacing / 10;
         for (let j = 0; j < k; j++) later(j * ws.primal_strikes_stag_volley_delay_ms / 1000, () => {
           const o = (j - (k - 1) / 2) * gap, a = { x: pp.x - S.dz * o, z: pp.z + S.dx * o }, b = { x: a.x + S.dx * len, z: a.z + S.dz * len };
-          fx.strip(a, b, half * 2, 'lightning', .45, { a: .6 });
+          prsStag(a, b);
           for (const d of dummies) if (!d.dead && segDist(d.pos, a, b) <= half + SIM.body) later(dist(d.pos, a) / len * .35, () => hit(d, { ...W, mult: S.mult * m }));
         });
       }
