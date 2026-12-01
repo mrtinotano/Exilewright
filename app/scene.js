@@ -2937,7 +2937,7 @@ export function initScene(el, api) {
     for (let i = 0, n = Math.floor(rnd(9, 13)); i < n; i++) { const a = rnd(TAU), y = rnd(.2, 1.7), l = rnd(.25, .5); fx.streak(V(pp.x + Math.sin(a) * .15, y, pp.z + Math.cos(a) * .15), V(pp.x + Math.sin(a) * l, y + rnd(-.2, .3), pp.z + Math.cos(a) * l), LREM.flare, rnd(.26, .57), .025, .25); }
   }
   const REMNANT = {
-    'Lingering Illusion': { c: 'arcane', get: (s, k, S) => gainCharge('power', S.label) },   // its copy's Remnant
+    'Lingering Illusion': { c: 'arcane', orb: 0x214aff, pow: true, get: (s, k, S) => gainCharge('power', S.label) },   // its copy's Remnant (liLoop, liPick)
     'Life Remnants': { c: 'blood', life: true, kill: s => s['life_remnants_chance_to_spawn_orb_on_killing_enemy_%'], every: s => s.life_remnants_spawn_remnant_on_hit_vs_enemy_every_X_ms,
       get: (s, k) => { me.life = overflow(me.life, me.maxL, s.life_remnants_gain_per_globe * k); } },
     'Mana Remnants': { c: 'lightning', ail: true, kill: s => s['mana_remnants_chance_to_spawn_orb_on_killing_enemy_with_elemental_ailment_%'], crit: true,
@@ -2985,10 +2985,10 @@ export function initScene(el, api) {
   function remnant(S, p) {
     const s = rstats(S), R = REMNANT[S.name], n = 1 + (Math.random() * 100 < (s['chance_%_to_create_additional_remnant'] || 0) ? 1 : 0);
     const reach = SIM.pickup * (1 + (s['remnant_pickup_range_+%'] || 0) / 100);
-    const drop = (V, c, again) => { const m = new THREE.Mesh(ORB, V.life ? new THREE.MeshStandardMaterial({ color: LREM.core, emissive: LREM.core, emissiveIntensity: .6, roughness: .12, metalness: .1 }) : new THREE.MeshBasicMaterial({ color: fx.color(V.fl || V.soul || V.c, 2.2), fog: false }));
+    const drop = (V, c, again) => { const m = new THREE.Mesh(ORB, V.life ? new THREE.MeshStandardMaterial({ color: LREM.core, emissive: LREM.core, emissiveIntensity: .6, roughness: .12, metalness: .1 }) : new THREE.MeshBasicMaterial({ color: fx.color(V.fl || V.soul || V.orb || V.c, 2.2), fog: false }));
       m.position.set(c.x, .5, c.z); if (V.soul) m.scale.setScalar(.45); if (V.fl) m.scale.set(.6, 1, .6);
       thing(m, (s.base_remnant_duration_ms || SIM.lifetime * 1000) / 1000, { name: S.name, c,
-        tick(dt, e) { m.position.y = .5 + Math.sin(e.s * 4) * .08; if (V.fl) itbFlame(c, V.fl, dt); if (V.life) lremLoop(m.position, e.s, dt); if (V.soul && Math.random() < dt * 8) fx.emit(1, { p: { x: c.x + rnd(-.1, .1), y: .5, z: c.z + rnd(-.1, .1) }, r: .05, v: .1, up: 1.6, life: rnd(.375, .625), size: .16, grow: 1.4, c: V.soul, k: 2.4, drag: 1 }); if (dist(pp, c) <= reach) { e.dead = true; collect(S, V, c); if (!again && s.remnants_you_create_reappear_X_ms_after_being_collected) later(s.remnants_you_create_reappear_X_ms_after_being_collected / 1000, () => drop(V, c, true)); } } });   // Stormweaver's reappearing once
+        tick(dt, e) { m.position.y = .5 + Math.sin(e.s * 4) * .08; if (V.fl) itbFlame(c, V.fl, dt); if (V.life) lremLoop(m.position, e.s, dt); if (V.pow) liLoop(m.position, dt); if (V.soul && Math.random() < dt * 8) fx.emit(1, { p: { x: c.x + rnd(-.1, .1), y: .5, z: c.z + rnd(-.1, .1) }, r: .05, v: .1, up: 1.6, life: rnd(.375, .625), size: .16, grow: 1.4, c: V.soul, k: 2.4, drag: 1 }); if (dist(pp, c) <= reach) { e.dead = true; collect(S, V, c); if (!again && s.remnants_you_create_reappear_X_ms_after_being_collected) later(s.remnants_you_create_reappear_X_ms_after_being_collected / 1000, () => drop(V, c, true)); } } });   // Stormweaver's reappearing once
     };
     const only = ['red', 'blue', 'purple'].findIndex(c => s[`can_only_spawn_${c}_flame_of_chayula_remnants`]);   // Acolyte of Chayula's Choice of Life / Mana / Power: every Flame is that one
     for (let j = 0; j < n; j++) drop(R.kinds ? R.kinds[only >= 0 && S.name === 'Into the Breach' ? only : Math.floor(rnd(R.kinds.length))] : R, j ? around(p, SIM.pickup) : { x: p.x, z: p.z });
@@ -3033,7 +3033,7 @@ export function initScene(el, api) {
   function collect(S, R, c) {
     transmute(c, R.c);
     const s = rstats(S), k = 1 + (s['remnant_effect_+%'] || 0) / 100;
-    const RC = R.fl || R.soul || R.c; if (R.fl) itbPick(c, R.fl); else if (R.life) lremPick(c); else { fx.ring(c, .15, .8, RC, .3); fx.emit(10, { p: { x: c.x, y: .5, z: c.z }, r: .2, v: 1.2, up: 1.5, life: .5, size: .14, c: RC, c2: 'white' }); }
+    const RC = R.fl || R.soul || R.orb || R.c; if (R.fl) itbPick(c, R.fl); else if (R.life) lremPick(c); else if (R.pow) liPick(c); else { fx.ring(c, .15, .8, RC, .3); fx.emit(10, { p: { x: c.x, y: .5, z: c.z }, r: .2, v: 1.2, up: 1.5, life: .5, size: .14, c: RC, c2: 'white' }); }
     if (s.remnants_affect_allies_in_presence_instead) return say(t('{0}: the Remnant affects your allies', S.label), R.c);   // the scene's minions have no life of their own
     const RP = sheet().remnantPick; me.life = Math.min(me.maxL, me.life + me.maxL * RP.life / 100); me.mana = Math.min(me.maxM, me.mana + me.maxM * RP.mana / 100);   // the tree's life and mana on collecting one
     later((s.remnant_delay_X_ms || 0) / 1000, () => { R.get(s, k, S); if (Math.random() * 100 < (sheet().remnantTwice || 0)) R.get(s, k, S); hudT = 0; if (R.life) lremYou(); else fx.glow({ x: pp.x, y: 1.2, z: pp.z }, .9, RC, .35); });   // on you (Grim Feast: collect_flash)
@@ -3343,12 +3343,45 @@ export function initScene(el, api) {
     for (const o of objs) if (o.segs && !o.dead && !(o.rhoa && me.mounted)) for (const q of o.segs) if (q.life > 0 && dist(d.pos, q.p) < k && (o.decoy || segDist(q.p, d.pos, pp) < q.r + SIM.body)) { best = q; k = dist(d.pos, q.p); }
     return best; };
   // Lingering Illusion: while it is on, a roll leaves a copy of you where it began, for its duration, with its share of
-  // your maximum life; enemies nearer to it than to you attack it, and one they destroy drops its Remnant (a power charge)
+  // your maximum life; enemies nearer to it than to you attack it, and one they destroy drops its Remnant (a power charge).
+  // Its look (monk_lingering_illusion: afterimage.epk, character_flash.epk, dodge_trail.trl; skill_charges remnant_power):
+  // the copy is your figure in a deep blue glow at its edges (main_skin.mat: fresnel, caustics, 0 / 0.1 / 1 x 20) and a
+  // flowing blur, a ring pulsing out from its chest every 0.35 s (afterimage_pulse: blue to white at its peak); it appears
+  // in a flash of blue (flash_pass 0.2 / 0.28 / 1) and your roll leaves a blue trail for 0.8 s (dodge_trail, the same
+  // colours x 5). Its Remnant (remnant_power.pet): a blue sphere (0.38 / 0.87 / 3), 16 strings about it for 1.5-4 s;
+  // picked up, a beam of light to you for 0.5 s and 3-5 sparks of it for 0.4-1.1 s (remnant_power_beam, 0.55 / 1.26 / 5).
+  // note: it stands as you stood, facing where you rolled; the fresnel is drawn as a translucent glowing figure; which
+  // of its parts plays on the roll and which on the copy is assumed from their names; the sizes are the scene's
+  const LIL = { skin: 0x001a99, glow: 0x0019ff, pulse: 0x4d7dff, flash: 0x3347ff, trail: 0x3348ff, orb: 0x214aff, beam: 0x1c40ff };
   function illusion(S, p) {
-    const st = S.dmg.stats, f = makeMinion(fx, 'arcane'); f.group.position.set(p.x, 0, p.z);
+    const st = S.dmg.stats, G = makeHumanoid(fx); G.group.position.set(p.x, 0, p.z); G.group.rotation.y = facing;
+    const dye = () => G.group.traverse(m => { if (!m.isMesh || !m.material?.color || m.userData.dyed) return; m.userData.dyed = true;   // its model loads after: dyed as it comes
+      m.material = m.material.clone(); m.material.color.set(LIL.skin); m.material.emissive?.set(LIL.glow); m.material.emissiveIntensity = .9; m.material.transparent = true; m.material.opacity = .55; m.material.depthWrite = false; m.castShadow = false; });
+    const chest = { x: p.x, y: 1.2, z: p.z };
+    fx.glow(chest, 1.2, LIL.flash, .2, 2.2); fx.emit(16, { p: chest, r: .3, h: 1.4, v: .6, up: .3, life: .4, size: .1, c: LIL.flash, c2: 'white', k: 2, drag: 2 });
+    liTrail(p);
+    let beat = 0;
     const q = { p, r: .3, life: Math.max(1, me.maxL * st['lingering_illusion_clone_base_maximum_life_%_of_owner_maximum_life'] / 100),
-      hurt(n) { if (q.life > 0 && (q.life -= n) <= 0) { e.dead = true; pop(p, .6, 'arcane'); remnant(S, p); } } };
-    const e = thing(f.group, durOf(S), { name: S.name, decoy: true, segs: [q] });
+      hurt(n) { if (q.life > 0 && (q.life -= n) <= 0) { e.dead = true; pop(p, .6, LIL.glow); remnant(S, p); } } };
+    const e = thing(G.group, durOf(S), { name: S.name, decoy: true, segs: [q],
+      tick(dt) { G.update(dt, {}); dye();
+        if ((beat -= dt) <= 0) { beat = .35; fx.ring(p, .15, .8, LIL.pulse, .35, { a: .55, y: 1.2, k: 2 }); }
+        if (Math.random() < dt * 6) fx.emit(1, { p: { x: p.x, y: rnd(.2, 1.7), z: p.z }, r: .3, v: .2, up: .3, life: .4, size: .08, c: LIL.glow, c2: 'white', k: 2, drag: 1 });
+      },
+      off() { G.dispose(); } });
+  }
+  function liTrail(from) {   // your roll's trail, behind you as you roll (0.8 s)
+    let last = { x: from.x, z: from.z };
+    thing(new THREE.Group(), .3, { tick() { fx.strip(last, { x: pp.x, z: pp.z }, .5, LIL.trail, .8, { a: .35, k: 1.8, y: .8 }); last = { x: pp.x, z: pp.z }; } });
+  }
+  function liLoop(q, dt) {   // its Remnant: strings about it
+    if (Math.random() < dt * 6) { const a = rnd(TAU), l = rnd(.25, .45); fx.streak(V(q.x + Math.sin(a) * l, q.y + rnd(-.3, .3), q.z + Math.cos(a) * l), V(q.x, q.y, q.z), LIL.orb, rnd(1.5, 4) * .25, .012, .2); }
+    if (Math.random() < dt * 3) fx.glow(q, .5, LIL.orb, .3, 2);
+  }
+  function liPick(c) {   // picked up: its beam to you
+    fx.strip(c, { x: pp.x, z: pp.z }, .12, LIL.beam, .5, { a: .9, k: 2.4, y: .8 });
+    for (let i = 0, n = rnd(3, 6) | 0; i < n; i++) fx.emit(1, { p: { x: c.x, y: .5, z: c.z }, r: .1, v: 1, up: 1.2, life: rnd(.4, 1.1), size: .1, c: LIL.beam, c2: 'white', k: 2.4, drag: 1 });
+    fx.glow({ x: c.x, y: .5, z: c.z }, .8, LIL.beam, .3, 2.2);
   }
   // Mirage Archer (a dodge roll), Mirage Deadeye (a ranged projectile attack of yours): a Mirage where you stood that uses
   // the ranged attacks placed in it, in turn, for its duration, with its less damage, once every its cooldown (skills.json
