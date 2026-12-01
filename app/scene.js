@@ -4517,6 +4517,52 @@ export function initScene(el, api) {
     fx.emit(small ? 64 : 128, { p: q, r: R * .3, v: R * 1.6, up: 2, life: rnd(1.5, 4), size: .045, c: FIREB.ember, c2: 'white', k: 2.4, g: 2, drag: 1.2 });
     shake = Math.max(shake, Math.min(.5, R * .09));
   }
+  // Molten Blast's look (warrior_molten_blast; its tutorial video). Your weapon surges with heat (weapon_surge.pet: an orb
+  // for 0.1 s 1 / 0.59 / 0.3, ribbons for 1.1-1.3 s, embers for 1.5-2 s, a glow for 0.8 s 1 / 0.71 / 0.5). Its molten rock
+  // (molten_projectile.pet: a glowing sphere and its lead 1 / 0.71 / 0.5, ribbons for 1-1.7 s, embers for 1.5-4 s) explodes
+  // (molten_impact + molten_AoE): a glow for 0.12 s (1 / 0.65 / 0.4), a cone of flash for 0.5-0.6 s (red 0.26 / 0.06 /
+  // 0.06), flames for 0.2-0.55 s, embers for 1.5-4 s, a shimmer for 0.185 s, a ring for 0.2 s (0.5 / 0.29 / 0.2), a sphere
+  // for 0.25 s (oomph 45 / 20.74 / 6.75), a flash for 0.175-0.225 s and a scorch for 2 s. Its shrapnel (its Shrapnel part:
+  // 8 in a cone behind the explosion, their speed varying 50%) small hot balls (secondary_projectile: 1 / 0.44 / 0.2 for
+  // 0.25 s) on fiery trails shedding embers for 1.5-4 s; each lands (secondary_impact) in a glow for 0.08 s, flames for
+  // 0.2-0.35 s (2.61 / 1.44 / 0.69), embers and a small scorch for 2 s.
+  // note: the cone's width is the scene's (none in the data); the shrapnel misses the enemy the rock hit (it flies on
+  // behind it); the counts and sizes are the scene's
+  const MBL = { rock: 0xffb57f, orb: 0xff974c, sec: 0xff7032, glow: 0xffa666, cone: 0xff3a3a, ring: 0xff9466, oomph: 0xff7626, flame: 0xff8c44, ember: 0xff7a30, scorch: 0x050302, smoke: 0x4d4a45 };
+  function mbSurge() {
+    const H = hand();
+    fx.ball(H, .25, MBL.orb, .1, 2.4); fx.glow(H, .6, MBL.rock, .8, 2.2);
+    fx.emit(10, { p: H, r: .15, v: .5, up: .6, life: rnd(1.1, 1.3), size: .1, c: MBL.orb, c2: MBL.rock, k: 2.2, drag: 2 });   // its ribbons
+    fx.emit(16, { p: H, r: .15, v: .8, up: 1, life: rnd(1.5, 2), size: .035, c: MBL.ember, c2: 'white', k: 2.4, g: 1.5, drag: 1.5 });
+  }
+  function mbFly(m, dt, small) {
+    const p = m.position; fx.trail(p, 'fire', !small);
+    if (Math.random() < dt * (small ? 15 : 40)) fx.emit(1, { p, r: small ? .04 : .12, v: .25, up: .3, life: rnd(1.5, 4), size: small ? .03 : .045, c: MBL.ember, c2: 'white', k: 2.4, g: 1, drag: 1.2 });
+    if (!small && Math.random() < dt * 20) fx.emit(1, { p, r: .1, v: .3, life: rnd(1, 1.7), size: .16, grow: 1.3, c: MBL.orb, c2: MBL.rock, k: 2.2, drag: 2 });   // its ribbons
+  }
+  function mbBlast(c, R, dx, dz) {
+    const q = { x: c.x, y: .6, z: c.z };
+    fx.glow(q, R * .8, MBL.glow, .12, 3); fx.flash(q, MBL.glow, 12 + R * 8, rnd(.175, .225), 5 + R * 2); fx.ball(q, R * .5, MBL.oomph, .25, 2.4);
+    fx.ring(c, .2, R, MBL.ring, .2, { a: .8, k: 2 });
+    fx.emit(5, { p: q, dir: V(dx * 3, .6, dz * 3), r: .15, v: .8, life: rnd(.5, .6), size: R * .35, grow: 1.5, c: MBL.cone, c2: MBL.glow, k: 2.2, drag: 2 });   // its cone of flash, on behind
+    fx.emit(24, { p: q, r: R * .3, v: R * 1.2, up: 1, life: rnd(.2, .55), size: R * .3, grow: 1.6, c: MBL.flame, c2: MBL.glow, k: 2.2, drag: 2 });
+    later(.1, () => fx.emit(10, { p: q, r: R * .4, v: R * .5, up: .6, life: rnd(1.2, 2), size: R * .6, grow: 1.8, c: MBL.smoke, smoke: true, a: .5, drag: 1.2 }));
+    fx.emit(Math.min(160, 48 + R * R * 12), { p: q, r: R * .3, v: R * 1.6, up: 2, life: rnd(1.5, 4), size: .045, c: MBL.ember, c2: 'white', k: 2.4, g: 2, drag: 1.2 });
+    fx.disc(c, R, MBL.scorch, 2, { dark: true, a: .8, tex: 'patch', hold: .6, y: .02 });
+    shake = Math.max(shake, Math.min(.4, R * .08));
+  }
+  function mbLand(c) {
+    const q = { x: c.x, y: .3, z: c.z };
+    fx.glow(q, .5, MBL.glow, .08, 2.6); fx.emit(5, { p: q, r: .1, v: .6, up: .8, life: rnd(.2, .35), size: .22, grow: 1.4, c: MBL.flame, c2: MBL.glow, k: 2.2, drag: 2 });
+    fx.emit(10, { p: q, r: .1, v: 1, up: 1.5, life: rnd(1.5, 4), size: .035, c: MBL.ember, c2: 'white', k: 2.4, g: 2, drag: 1.2 });
+    fx.disc(c, .45, MBL.scorch, 2, { dark: true, a: .7, tex: 'patch', hold: .6, y: .02 });
+  }
+  function mbShrapnel(S, c, dx, dz, d) {
+    const X = partOf(S, 'MoltenBlastSecondaryPlayer'), n = X && sh(X).projectiles; if (!n) return;
+    const xs = X.dmg.stats, a0 = Math.atan2(dx, dz), v = (xs['active_skill_projectile_speed_+%_variation_final'] || 0) / 100, range = Math.max(1, (X.G.range || SIM.projRange) + (xs.projectile_maximum_range_override || 0) / 10);
+    for (let k = 0; k < n; k++) { const a = a0 + (n > 1 ? (k / (n - 1) - .5) : 0) * 1.1 + rnd(-.06, .06);   // the scene's cone, about 63 degrees
+      shoot({ ...X, aoe: false, P: { ...X.P, explodes: false }, infs: [] }, c, Math.sin(a), Math.cos(a), { mb: true, seen: d ? [d] : [], range, speed: (X.G.speed || SIM.projSpeed) * (X.dmg?.projSpeed || 1) * (1 + rnd(-1, 1) * v) }); }
+  }
   // Bow Shot's arrow (default_ranged: DefaultArrow, base_arrow_attack arrow_base): its head glowing warm (basic_arrow_head
   // up to 1 / 0.61 / 0.25), a pale trail (basic_arrow_trail 0.35 / 0.32 / 0.3), stuck where it hits (arrow_base_stuck);
   // its shaft the mean colour of its texture (basearrow_clr: 87 / 79 / 72)
@@ -5086,6 +5132,7 @@ export function initScene(el, api) {
     const FTB = S.name === 'Frostbolt'; let ftT = 0; if (FTB) { tint(m, FBT.sphere); m.scale.setScalar(.7); if (!S.src) fbtLaunch(m.position.clone()); }
     const FD = S.name === 'Frost Darts'; if (FD) { tint(m, FDT.ice); m.scale.set(.5, .5, 1.6); }
     const ISO = S.name === 'Ice Shot' && S.dmg?.part?.shard_spread_angle != null; if (ISO) { tint(m, ISHOT.arrow); if (o.shard) m.scale.set(.4, .4, .7); else fx.glow({ x: from.x, y: 1.1, z: from.z }, .5, ISHOT.flash, .12, 2.2); }
+    const MB = S.name === 'Molten Blast'; if (MB) { tint(m, o.mb ? MBL.sec : MBL.rock); m.scale.setScalar(o.mb ? .45 : 1.6); if (!o.mb && !S.src && !o.forked && !o.split && !o.back) mbSurge(); }
     const FB = S.name === 'Fireball' && !o.fb, FBI = FB && S.infs?.includes('fire'), FS = o.fb || S.name === 'Firebolt'; if (FB) m.scale.setScalar(2);
     const ED = S.name === 'Essence Drain'; if (ED) tint(m, EDR.body);
     const DA = S.name === 'Detonating Arrow' && DARR[S.detonate ? 'charged' : S.fireGain ? 'mid' : 'base']; if (DA) m.children[1].material.color.copy(fx.color(DA.head, 2));
@@ -5127,10 +5174,11 @@ export function initScene(el, api) {
         if (D.extraTargets) for (const o of objs) if (o.rod && !o.dead && dist(o.pos, hitD.pos) <= S.A) { const q = V(o.pos.x, LRD.top, o.pos.z); laArc(by, q); later(LAR.contact, () => { if (!o.dead) { laHit(q, null, true); o.pulse(cur); } }); }
       }
       else if (cur.perfect && cur.dmg?.parts?.SnipeExplosionPlayer) snipeBlast(cur, hitD, p, mult());
+      else if (MB && o.mb) { if (hitD) hit(hitD, cur, how()); mbLand(p); }
       else if (P.explodes || S.aoe) {
         // Phantasmal Arrow: the arrow hits and sticks, and explodes after its duration (its explosion part)
         const PX = partOf(cur, 'PhantasmalArrowExplosionPlayer');
-        if (PX) { if (hitD) hit(hitD, cur, how()); later(durOf(cur), () => boom(p, PX.A, PX)); } else if (ES) { xsBlast(p, S.A); area(p, S.A, cur); } else if (FB || FS) { fireballBlast(p, S.A, FS); area(p, S.A, cur); } else boom(p, S.A, cur);
+        if (PX) { if (hitD) hit(hitD, cur, how()); later(durOf(cur), () => boom(p, PX.A, PX)); } else if (MB) { mbBlast(p, S.A, dx, dz); area(p, S.A, cur); mbShrapnel(cur, p, dx, dz, hitD); } else if (ES) { xsBlast(p, S.A); area(p, S.A, cur); } else if (FB || FS) { fireballBlast(p, S.A, FS); area(p, S.A, cur); } else boom(p, S.A, cur);
         const X = cur.infs?.includes('fire') && infPart(cur, 'fire'), n = X && sh(X).projectiles;   // Fireball: a ring of smaller firebolts
         if (n) for (let k = 0; k < n; k++) shoot({ ...X, aoe: false, P: { ...X.P, explodes: false }, infs: [] }, p, Math.sin(k * TAU / n), Math.cos(k * TAU / n), { range: Math.max(1, (X.G.range || SIM.projRange) + (X.dmg.stats.projectile_maximum_range_override || 0) / 10), fb: FB });
       }
@@ -5196,7 +5244,7 @@ export function initScene(el, api) {
         else if (LA) { fx.bolt(xp.clone(), m.position.clone(), LAR.light, rnd(.25, .75), .05, .25); xp = m.position.clone(); }
         else if (LS) { lsFly(xp, m.position, cur.spent); xp = m.position.clone(); }
         else if (ISO) { fx.strip(xp, m.position, o.shard ? .03 : .06, ISHOT.trail, o.shard ? .2 : .5, { a: .8, k: 2.2, y: m.position.y }); xp = m.position.clone(); if (!o.shard && Math.random() < .6) fx.emit(1, { p: m.position, r: .08, v: .2, life: rnd(1, 1.6), size: .035, c: ISHOT.snow, c2: 'white', k: 2, g: .4, drag: 1.5 }); }
-        else if (FZ) { fx.strip(xp, m.position, .06, FZS.trail, .15, { a: .6, k: 1.6, y: m.position.y }); xp = m.position.clone(); if (Math.random() < .6) fx.emit(1, { p: m.position, r: .08, v: .05, life: rnd(1.2, 1.8), size: .035, c: FZS.spark, c2: 'white', k: 2.4, drag: 2 }); } else if (AP) fx.emit(3, { p: m.position, r: .02, v: .05, life: .22, size: .08, c: APR.trail, c2: APR.ring, k: 2.4 }); else if (FRB) frgFly(m); else if (INS) incFly(m, dx, dz, ROUND); else if (GS) gsFly(m); else if (FD) { fdFly(m, xp); xp = m.position.clone(); } else if (FTB) fbtFly(m, dt, ftT += dt); else if (ES) { fx.emit(3, { p: m.position, r: .03, v: .1, life: .3, size: .14, c: XSHOT.trail, c2: XSHOT.head, k: 2.4, drag: 1 }); fx.emit(1, { p: m.position, r: .05, v: .3, life: rnd(1.5, 4), size: .035, c: XSHOT.ember, c2: 'white', k: 2.4, g: 1, drag: 1.5 }); } else if (BW) fx.emit(2, { p: m.position, r: .01, v: .05, life: .2, size: .06, c: BOW.trail, k: 1 }); else if (every) ballTrail(m, fi); else if (EW) eowFly(m, dt); else if (FTP) { if (dist(xp, m.position) > .4) { const b = V(m.position.x + rnd(-.25, .25), 0, m.position.z + rnd(-.25, .25)); fx.strip(xp, b, .18, FTH.hot, 8, { a: .6, k: 1.8, y: .03 }); xp = b; } if (Math.random() < dt * 25) fx.bolt(m.position.clone(), V(m.position.x + rnd(-.5, .5), rnd(.2, 1.4), m.position.z + rnd(-.5, .5)), FTH.trail, .1, .02, .25); } else if (EI) { fx.strip(xp, m.position, .05, EOW.core, .2, { a: .9, k: 2.4, y: m.position.y }); xp = m.position.clone(); if (Math.random() < dt * 20) fx.emit(1, { p: m.position, r: .03, v: .2, life: rnd(1.2, 1.8), size: .03, c: EOW.spark, c2: 'white', k: 2.2, drag: 1.5 }); } else if (FB || FS) fbFly(m, dt, FB, FBI); else fx.trail(m.position, cur.el, slow);
+        else if (FZ) { fx.strip(xp, m.position, .06, FZS.trail, .15, { a: .6, k: 1.6, y: m.position.y }); xp = m.position.clone(); if (Math.random() < .6) fx.emit(1, { p: m.position, r: .08, v: .05, life: rnd(1.2, 1.8), size: .035, c: FZS.spark, c2: 'white', k: 2.4, drag: 2 }); } else if (AP) fx.emit(3, { p: m.position, r: .02, v: .05, life: .22, size: .08, c: APR.trail, c2: APR.ring, k: 2.4 }); else if (FRB) frgFly(m); else if (INS) incFly(m, dx, dz, ROUND); else if (GS) gsFly(m); else if (FD) { fdFly(m, xp); xp = m.position.clone(); } else if (FTB) fbtFly(m, dt, ftT += dt); else if (ES) { fx.emit(3, { p: m.position, r: .03, v: .1, life: .3, size: .14, c: XSHOT.trail, c2: XSHOT.head, k: 2.4, drag: 1 }); fx.emit(1, { p: m.position, r: .05, v: .3, life: rnd(1.5, 4), size: .035, c: XSHOT.ember, c2: 'white', k: 2.4, g: 1, drag: 1.5 }); } else if (BW) fx.emit(2, { p: m.position, r: .01, v: .05, life: .2, size: .06, c: BOW.trail, k: 1 }); else if (every) ballTrail(m, fi); else if (EW) eowFly(m, dt); else if (FTP) { if (dist(xp, m.position) > .4) { const b = V(m.position.x + rnd(-.25, .25), 0, m.position.z + rnd(-.25, .25)); fx.strip(xp, b, .18, FTH.hot, 8, { a: .6, k: 1.8, y: .03 }); xp = b; } if (Math.random() < dt * 25) fx.bolt(m.position.clone(), V(m.position.x + rnd(-.5, .5), rnd(.2, 1.4), m.position.z + rnd(-.5, .5)), FTH.trail, .1, .02, .25); } else if (EI) { fx.strip(xp, m.position, .05, EOW.core, .2, { a: .9, k: 2.4, y: m.position.y }); xp = m.position.clone(); if (Math.random() < dt * 20) fx.emit(1, { p: m.position, r: .03, v: .2, life: rnd(1.2, 1.8), size: .03, c: EOW.spark, c2: 'white', k: 2.2, drag: 1.5 }); } else if (FB || FS) fbFly(m, dt, FB, FBI); else if (MB) mbFly(m, dt, o.mb); else fx.trail(m.position, cur.el, slow);
         if (cur.icetip) { fx.emit(2, { p: m.position, r: .06, v: .4, life: rnd(.2, .4), size: .045, c: ICF.spark, c2: 'white', k: 2.4, drag: 1.5 }); fx.emit(1, { p: m.position, r: .02, v: .05, life: .4, size: .1, c: ICF.glow, c2: ICF.crystal, k: 2, drag: 1 }); }   // Ice-Tipped Arrows' empowered projectile (exert_buff_ice_projectile: cold shards, ice ribbons for 0.4 s)
         if (S.expr && Math.random() < dt * 40) { const p = m.position; fx.emit(1, { p, r: .1, v: .2, life: 2, size: .12, c: EXPR.ice, c2: 'white', k: 2, drag: 1 }); fx.emit(1, { p, r: .2, v: .3, up: .2, life: 3, size: .03, c: 'white', g: 1, drag: 1 }); fx.emit(1, { p: { x: p.x, y: .1, z: p.z }, r: .2, v: .5, up: .3, life: .7, size: .4, grow: 1.6, c: EXPR.kick, smoke: true, a: .3, drag: 1.5 }); }   // Elemental Expression's Icy Wave
         if (DA?.ember) fx.emit(DA.lick ? 3 : 1, { p: m.position, r: .06, v: .3, life: DA.lick ? .5 : 1.2, size: DA.lick ? .14 : .04, c: DA.ember, c2: 'white', k: 2.4, drag: 1 });
