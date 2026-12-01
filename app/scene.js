@@ -3239,20 +3239,6 @@ export function initScene(el, api) {
       infRemnant(el, d.pos, { range: st['remnant_pickup_range_+%'] });
   }
   const bombed = (M, p) => { if (M.S.name === 'Living Bomb') { lbBlast(p, M.R); area(p, M.R, M.S); } else boom(p, M.R, M.S); if (M.S.P.leaves) infRemnant(M.S.P.leaves, p); };   // Living Bomb's seed
-  // Powered by Verisium's look (RunicSupports/VerisiumInfusion: verisium_onact, verisium_surge): a ring of light on the
-  // ground under you for 1 s (verisuim_onact: its caustics 0.15 / 0.31 / 0.93 to 0.42 / 0.88 / 1), a rune for 1 s
-  // (MaskedRuneProtective, 0.12 / 0.49 / 0.99), embers off it for 0.5-1.5 s, a wave for 0.5 s, wisps spiralling up for
-  // 1.5-2.5 s and 8 ribbons for 0.3-0.5 s (verisium_surge_charge). note: the counts and sizes are the scene's
-  const PBV = { rune: 0x1f7dfc, light: 0x6be0ff, deep: 0x264feb };
-  function pbvCast() {
-    const c = { x: pp.x, z: pp.z }, q = { x: pp.x, y: 1, z: pp.z };
-    fx.disc(c, 1.6, PBV.deep, 1, { tex: 'soft', a: .5, k: 1.4, spin: 2 }); fx.ring(c, .3, 1.6, PBV.light, 1, { a: .6, k: 1.8 });
-    fx.disc(c, 1, PBV.rune, 1, { tex: 'rune', a: .9, k: 2.2, hold: .5, y: .04 });
-    fx.ring(c, .2, 2.2, PBV.light, .5, { a: .5, y: .6 });
-    fx.emit(20, { p: { x: c.x, y: .1, z: c.z }, r: .8, v: .3, up: 1.4, life: rnd(.5, 1.5), size: .06, c: PBV.light, c2: 'white', k: 2.4, drag: 1 });   // its embers
-    fx.emit(10, { p: q, r: .5, v: .2, up: 1, life: rnd(1.5, 2.5), size: .3, grow: 1.4, c: PBV.deep, c2: PBV.light, k: 1.6, drag: 1.5 });   // its wisps
-    for (let k = 0; k < 8; k++) { const a = k * TAU / 8 + rnd(-.3, .3); fx.streak(V(c.x + Math.sin(a) * 1.2, .2, c.z + Math.cos(a) * 1.2), V(c.x + Math.sin(a + 1) * .3, 1.4, c.z + Math.cos(a + 1) * .3), PBV.light, rnd(.3, .5), .03, 1); }   // its ribbons
-  }
   function infGain(el, c, k = 1) {
     const I = sheet().infusion, max = el === 'verisium' ? Math.max(...Object.values(I.max)) : I.max[el], q = infNow(el);
     const until = time + INF_TIME * I.time * k; q.push(until); if (Math.random() * 100 < I.more) q.push(until);
@@ -9055,6 +9041,20 @@ export function initScene(el, api) {
     later(.6, () => fx.emit(10, { p: q, r: .3, v: 1.5, up: 2, life: 5, size: .08, c: DEVOUR.bone, g: 9, drag: .4 }));
     for (let i = 0; i < 16; i++) later(.6 + i / 4, () => fx.emit(1, { p: { x: pp.x, y: 1.7, z: pp.z }, r: .12, v: .1, life: 1, size: .05, c: DEVOUR.blood, smoke: true, a: .9, g: 9 }));
   }
+  // Powered by Verisium's look (RunicSupports/VerisiumInfusion: verisium_onact, verisium_surge): a ring of light on the
+  // ground under you for 1 s (verisuim_onact: its caustics 0.15 / 0.31 / 0.93 to 0.42 / 0.88 / 1), a rune for 1 s
+  // (MaskedRuneProtective, 0.12 / 0.49 / 0.99), embers off it for 0.5-1.5 s, a wave for 0.5 s, wisps spiralling up for
+  // 1.5-2.5 s and 8 ribbons for 0.3-0.5 s (verisium_surge_charge). note: the counts and sizes are the scene's
+  const PBV = { light: 0x6be0ff, deep: 0x264feb };
+  K.verisium = () => {   // its Infusions: in use() (verisium_infusion_skill_number_of_verisium_infusion_to_grant)
+    const c = { x: pp.x, z: pp.z };
+    fx.disc(c, 1.6, PBV.deep, 1, { tex: 'soft', a: .5, k: 1.4, spin: 2 }); fx.ring(c, .3, 1.6, PBV.light, 1, { a: .6, k: 1.8 });
+    fx.disc(c, 1, INF_C.verisium, 1, { tex: 'rune', a: .9, k: 2.2, hold: .5, y: .04 });
+    fx.ring(c, .2, 2.2, PBV.light, .5, { a: .5, y: .6 });
+    fx.emit(20, { p: { x: c.x, y: .1, z: c.z }, r: .8, v: .3, up: 1.4, life: rnd(.5, 1.5), size: .06, c: PBV.light, c2: 'white', k: 2.4, drag: 1 });   // its embers
+    fx.emit(10, { p: { x: c.x, y: 1, z: c.z }, r: .5, v: .2, up: 1, life: rnd(1.5, 2.5), size: .3, grow: 1.4, c: PBV.deep, c2: PBV.light, k: 1.6, drag: 1.5 });   // its wisps
+    for (let k = 0; k < 8; k++) { const a = k * TAU / 8 + rnd(-.3, .3); fx.streak(V(c.x + Math.sin(a) * 1.2, .2, c.z + Math.cos(a) * 1.2), V(c.x + Math.sin(a + 1) * .3, 1.4, c.z + Math.cos(a + 1) * .3), PBV.light, rnd(.3, .5), .03, 1); }   // its ribbons
+  };
   // Power Siphon: it can only target an enemy within Culling range (its description): its bolt flies from your wand to the
   // one nearest where you aim, hits it and culls it, granting its Power Charge (and its chance of one more). Its look
   // (wand_power_siphon, its colours blue: their hue 0.15 / 0.33 / 1): its bolt trailing lightning (projectile.ao:
@@ -9063,7 +9063,6 @@ export function initScene(el, api) {
   // (siphoning.pet: wisps for 1.9-2.1 s, body wisps for 0.9-1.1 s) and into you (siphon.ao: absorb.trl), you glowing as it
   // does (siphonApply_skin). note: its bolt's speed is the scene's (not in the data); the counts and sizes are the scene's
   const PSC = { bolt: 0x2654ff, core: 0x9fb4ff, wave: 0x0d1fff, soul: 0x5c7cff };
-  K.verisium = () => pbvCast();   // Powered by Verisium: its Infusions in use() (verisium_infusion_skill_number_of_verisium_infusion_to_grant)
   K.siphon = S => {
     const d = near(S.at, SIM.snap, e => cullable(e, S) && dist(e.pos, pp) <= SIM.castRange);
     if (!d) return toast(t('{0} needs an enemy in Culling range', S.label));

@@ -82,7 +82,7 @@ const NAMED = {
   "Kelari's Judgment": { stages: true, ownStages: true },   // channelled to its stages, released to slam (scene.js kjHold)
   'Frost Darts': { aoe: false },   // its darts hit one enemy; its areas are its parts' (the explosion, the ice chunks: scene.js darts)
   'Poisonburst Arrow': { aoe: false },   // its arrow hits one enemy; its area is its burst of poison (scene.js pbaBurst)
-  'Powered by Verisium': { kind: 'verisium', aoe: false },   // on you: its Verisium Infusions (scene.js pbvCast)
+  'Powered by Verisium': { kind: 'verisium', aoe: false },   // on you: its Verisium Infusions (scene.js K.verisium)
   'Power Siphon': { kind: 'siphon', aoe: false },   // its bolt at an enemy in Culling range (scene.js K.siphon)
   'Volatile Dead': { kind: 'volatile' }, 'Bitter Dead': { kind: 'volatile' },
   'Temper Weapon': { kind: 'temper' },
