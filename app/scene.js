@@ -6627,6 +6627,23 @@ export function initScene(el, api) {
   // its edge 1 / 0.9 / 0.8) over 180 degrees, 220 two-handed, in fast (its alpha at its height at 0.1 of its life) and
   // fading, a blur of air behind it. note: its width and life the scene's (the trail's shape follows the swing)
   // Quarterstaff Strike's the same (DefaultStaffTrail220, 2h_staff.trl: the mace's colours, over 220 degrees)
+  // Rain of Arrows' look (bow_rain_of_arrows): its shot (shoot_01) a white flash for 0.125 s, a cone of light for
+  // 0.1-0.2 s (1 / 0.96 / 0.89) and 6 lines for 0.2 s; its arrows rise and fall glowing warm white (arrow_skin 1 / 0.93 /
+  // 0.86) trailing pale streaks (proj_trail, 0.2 s); each landing (impact_01) a white flash for 0.125 s, a blast for
+  // 0.1 s (1 / 0.93 / 0.89), 8 embers for 0.25-0.35 s and dust for 1.85-2.15 s, the arrow left stuck. No marker on the
+  // ground. note: the volley up drawn as 5 streaks; sizes the scene's
+  const ROA = { flash: 0xffffff, cone: 0xfff4e4, arrow: 0xffeedb, trail: 0xffebe0, blast: 0xffede2 };
+  function roaShoot(h, S) {
+    fx.glow(h, .2, ROA.flash, .125, 2); fx.streak(h, V(h.x + S.dx * .3, h.y + 1.2, h.z + S.dz * .3), ROA.cone, rnd(.1, .2), .05, 1);
+    for (let k = 0; k < 6; k++) fx.streak(h, V(h.x + rnd(-.4, .4), h.y + rnd(.3, .8), h.z + rnd(-.4, .4)), ROA.cone, .2, .015, 1);
+    for (let k = 0; k < 5; k++) fx.streak(h, V(h.x + S.dx * 2 + rnd(-.6, .6), 15, h.z + S.dz * 2 + rnd(-.6, .6)), ROA.trail, .25, .025, 2);
+  }
+  function roaLand(q) {
+    const p = { x: q.x, y: .1, z: q.z };
+    fx.glow(p, .3, ROA.flash, .125, 2.4); fx.glow(p, .2, ROA.blast, .1, 2);
+    fx.emit(8, { p, r: .05, v: 2, up: 1.2, life: rnd(.25, .35), size: .05, c: ROA.blast, c2: 'ember', k: 2.2, g: 6, drag: 1 });
+    fx.emit(1, { p, r: .1, v: .2, up: .3, life: 2, size: .5, grow: 2, c: 'dust', smoke: true, a: .3, drag: 1 });
+  }
   const MACE = { glow: 0xffbb80, edge: 0xffe6cc };
   function maceSwing(S, dx, dz) {
     const r = meleeR(S) + SIM.body, half = (S.name === 'Quarterstaff Strike' || player.family() === 'two' ? 220 : 180) * Math.PI / 360;
@@ -7040,19 +7057,20 @@ export function initScene(el, api) {
         });
       }
       if (P.rainy && S.R >= 1.5) {   // a volley goes up and comes down over the whole area
-        fx.streak(h, V(h.x + S.dx * 2, 15, h.z + S.dz * 2), S.el, .25, .04, 2); fx.telegraph(c, R, S.el, .5);
-        // Rain of Arrows: its arrows (more per frenzy charge spent by its multiplier), its delay between them and the
-        // radius of each, each a hit of its own; else the scene's volley
-        // one rain at a time (its own limit): a new one ends the arrows the last has left to fall
+        // Rain of Arrows: its arrows (more per frenzy charge spent by its multiplier), its delay between them (shorter by
+        // your projectile speed: "Modifiers to Projectile speed apply to arrow landing frequency") and the radius of
+        // each, each a hit of its own; else the scene's volley. One rain at a time (its own limit): a new one ends the
+        // arrows the last has left to fall. note: the 0.42 s before the first lands is the scene's
         const rs = S.dmg?.stats || {}, RA = rs.rain_of_arrows_delay_per_arrow, ar = RA ? radOf(S) : .75, id = {};
+        if (RA) roaShoot(h, S); else { fx.streak(h, V(h.x + S.dx * 2, 15, h.z + S.dz * 2), S.el, .25, .04, 2); fx.telegraph(c, R, S.el, .5); }
         if (rs.base_number_of_arrow_rains_allowed === 1) rains[S.name] = id;
         const n = RA ? Math.round((sh(S).projectiles || rs.base_number_of_projectiles) * (1 + S.spent * rs.rain_of_arrows_projectile_count_multiplier_per_frenzy_charge / 100)) : 22 + S.spent * 8;
-        for (let i = 0; i < n; i++) later(.42 + i * (RA ? RA / 1000 : .034), () => {
+        for (let i = 0; i < n; i++) later(.42 + i * (RA ? RA / 1000 / (S.dmg.projSpeed || 1) : .034), () => {
           if (rains[S.name] && rains[S.name] !== id) return;
           const a = rnd(TAU), r = Math.sqrt(rnd()) * R, q = { x: c.x + Math.cos(a) * r, z: c.z + Math.sin(a) * r };
           const fall = .13 / (1 + (rs['rain_of_arrows_arrow_speed_+%'] || 0) / 100);   // its quality: arrows fall faster
-          fx.streak(V(q.x + 1.5, 12, q.z - 1), V(q.x, 0, q.z), S.el, fall, .025, 1.6);
-          later(fall, () => { fx.ring(q, .1, ar, S.el, .25, { a: .3 }); fx.stuck(q, S.el); area(q, ar, S, { mult: RA ? 1 : .5, noTouch: i % 4 > 0 }); });   // arrows left stuck in the ground
+          fx.streak(V(q.x + 1.5, 12, q.z - 1), V(q.x, 0, q.z), RA ? ROA.arrow : S.el, fall, .025, 1.6);
+          later(fall, () => { if (RA) roaLand(q); else fx.ring(q, .1, ar, S.el, .25, { a: .3 }); fx.stuck(q, RA ? ROA.arrow : S.el); area(q, ar, S, { mult: RA ? 1 : .5, noTouch: i % 4 > 0 }); });   // arrows left stuck in the ground
         });
         return;
       }
