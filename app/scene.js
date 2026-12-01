@@ -5696,7 +5696,7 @@ export function initScene(el, api) {
         }
       },
       remove() {
-        if (SP) fx.emit(16, { p: { x: e.pos.x, y: .8, z: e.pos.z }, r: .4, v: 1.2, up: 1.5, life: .7, size: .16, c: SPECTRE, k: 1.4, drag: 1 }); else fx.emit(16, { p: { x: e.pos.x, y: .8, z: e.pos.z }, r: .3, v: 1.5, up: 1, life: .6, size: .14, c: 0xd8d0b8, g: 8, k: 1 }); SP?.off(); if (e.impaled) e.impaled(f); else f.dispose();   // an Offering's Skeleton stays on its spike
+        if (o.look?.end) o.look.end(e); else if (SP) fx.emit(16, { p: { x: e.pos.x, y: .8, z: e.pos.z }, r: .4, v: 1.2, up: 1.5, life: .7, size: .16, c: SPECTRE, k: 1.4, drag: 1 }); else fx.emit(16, { p: { x: e.pos.x, y: .8, z: e.pos.z }, r: .3, v: 1.5, up: 1, life: .6, size: .14, c: 0xd8d0b8, g: 8, k: 1 }); SP?.off(); if (e.impaled) e.impaled(f); else f.dispose();   // an Offering's Skeleton stays on its spike
         if (e.keep && e.slain) event('miniondeath', e.pos, MS, null, 1);   // Cast on Minion Death: a Persistent Minion killed (its text)
         if (e.keep && e.slain) fallen(S, e);
         if (e.slain) { me.minionDiedAt = time; const H = sheet().uDef?.minionDeath; if (H) hurt(H, 0, 'physical'); }   /* Heartbound Loop: physical damage taken on Minion death */   // the tree's "if one of your Minions has died Recently"
@@ -5707,7 +5707,7 @@ export function initScene(el, api) {
     const L = S.dmg?.minionLife;
     // Spirit Walker's Sacred Unity: the Bear Spirit (Wild Protector) takes its share of your damage before you, as Loyalty, and regenerates its life
     const SU = S.dmg?.sum || {}, FN = S.dmg?.finals || {}, bear = S.name === 'Wild Protector';
-    if (L > 0) Object.assign(e, { decoy: true, recoupLoyal: SU['loyalty_%_of_redirected_damage_recouped_as_life_for_owner'] || 0, loyal: (SU['companion_takes_%_damage_before_you_from_support'] || 0) + (bear && SU['ascendancy_bear_companion_takes_%_damage_before_you'] || 0) + (e.companion && SU['companion_takes_%_damage_before_you'] || 0),   /* the tree's Trusted Partner */
+    if (L > 0 && !o.ghost) Object.assign(e, { decoy: true, recoupLoyal: SU['loyalty_%_of_redirected_damage_recouped_as_life_for_owner'] || 0, loyal: (SU['companion_takes_%_damage_before_you_from_support'] || 0) + (bear && SU['ascendancy_bear_companion_takes_%_damage_before_you'] || 0) + (e.companion && SU['companion_takes_%_damage_before_you'] || 0),   /* the tree's Trusted Partner */
       regen: (bear && SU['ascendancy_bear_companion_life_regeneration_rate_per_minute_%'] || 0) + (S.dmg?.minion?.regen || 0), rc: [], segs: [{ p: e.pos, r: .3, life: L, max: L, es: L * (S.dmg?.minion?.es || 0) / 100, esMax: L * (S.dmg?.minion?.es || 0) / 100, res: S.dmg?.minion?.res, hurt(n) { if (time < e.immune) return;   // a Skeleton a Skeletal Cleric Revived (its quality)
       // Bone Offering: while its spike stands its shield takes its less damage from hits; a hit above its % of the minion's
       // maximum life is absorbed whole and the shield explodes (after that, its quality's less damage). note: the
@@ -5984,18 +5984,55 @@ export function initScene(el, api) {
     });
     later(at, () => hfeHit(c, R, S));
   }
-  function hfeHit(c, R, S) {
-    const p = { x: c.x, y: .2, z: c.z };
-    // the skull: rises out of the ground, jaws open, bites and sinks back
-    const g = new THREE.Group(), M = new THREE.MeshStandardMaterial({ color: HFE.bone, emissive: HFE.skin, emissiveIntensity: .2, roughness: .85, flatShading: true });
-    const hole = new THREE.MeshBasicMaterial({ color: 0x030105 }), glow = new THREE.MeshBasicMaterial({ color: HFE.ring });
+  // a skull of radius 1 facing +z, its jaw on a hinge (opened by turning it on x), a spark of eye's colour deep in each socket
+  function skullMesh(M, eye) {
+    const g = new THREE.Group(), hole = new THREE.MeshBasicMaterial({ color: 0x030105 });
     const head = new THREE.Mesh(SKULL, M), hinge = new THREE.Group(), jaw = new THREE.Mesh(SKULL, M), part = (geo, m, x, y, z, sx = 1, sy = sx, sz = sx, to = head) => { const o = new THREE.Mesh(geo, m); o.position.set(x, y, z); o.scale.set(sx, sy, sz); to.add(o); };
     head.scale.set(1, .95, 1.15);
-    for (const x of [-.38, .38]) { part(SOCKET, hole, x, .12, .86, 1.3, 1.1, .7); part(SOCKET, glow, x, .1, .97, .25); }   // its sockets, a green spark deep in each
+    for (const x of [-.38, .38]) { part(SOCKET, hole, x, .12, .86, 1.3, 1.1, .7); part(SOCKET, eye, x, .1, .97, .25); }   // its sockets
     part(SOCKET, hole, 0, -.22, .97, .5, .8, .5);   // its nose
     for (let k = 0; k < 8; k++) { const x = (k - 3.5) * .11; part(TOOTH, M, x, -.5, .8 - Math.abs(x) * .35, 1); part(TOOTH, M, x, .15, .55 - Math.abs(x) * .35, 1, 1, 1, jaw); }   // its teeth, upper and lower
     jaw.scale.set(.8, .3, .95); jaw.position.set(0, -.15, .45); hinge.position.set(0, -.55, -.35); hinge.add(jaw);
-    g.add(head, hinge); g.scale.setScalar(R * .32); g.rotation.set(-.6, camS.yaw, 0, 'YXZ');   // its face up towards the view as it rises
+    g.add(head, hinge); return { g, hinge };
+  }
+  // Raging Spirits' look (SummonedRagingSpiritAshen.ao): a floating skull of ashen bone (its colour map's lightest
+  // 0.57 / 0.46 / 0.31, its glow map's 0.36 / 0.21 / 0.06) in flames (skull_flames.pet: flames for 0.4-0.8 s, 1 / 0.71 /
+  // 0.5; 2 ribbons for 0.5-1 s, 1 / 0.6 / 0.35; embers for 1-2 s) trailing fire (skull_trail: 0.2 s, 1 / 0.68 / 0.45);
+  // each attack (attack_01) a lunge of 1.14 m in 0.17 s, its bite at 0.28 s; it fades out over 1.1 s (death: FadeFloat)
+  // in its flames. note: the skull's shape is the scene's (His Foul Emergence's); its hit lands as the lunge starts
+  const RSP = { bone: 0x91764e, glow: 0x5b3510, flame: 0xffb57f, ribbon: 0xff9958, trail: 0xffad73 };
+  function rsFlames(p, dt, k = 1) {
+    if (Math.random() < dt * 40 * k) fx.emit(1, { p, r: .08, v: .15, up: 1.4, life: rnd(.4, .8), size: .22, grow: .3, c: RSP.flame, c2: 'fire', k: 2, drag: 1 });
+    if (Math.random() < dt * 8 * k) fx.emit(1, { p, r: .12, v: .4, up: .8, life: rnd(1, 2), size: .05, c: 'ember', c2: RSP.flame, k: 2.4, drag: 1 });
+    if (Math.random() < dt * 3 * k) fx.streak(p, V(p.x + rnd(-.25, .25), p.y + rnd(.4, .7), p.z + rnd(-.25, .25)), RSP.ribbon, rnd(.5, 1), .03, 1);
+  }
+  function rsLook() {
+    let sk, at = -9;
+    return {
+      start(f, p) {
+        f.group.children.forEach(c => { c.visible = false; });
+        sk = skullMesh(new THREE.MeshStandardMaterial({ color: RSP.bone, emissive: RSP.glow, roughness: .85, flatShading: true }), new THREE.MeshBasicMaterial({ color: RSP.flame }));
+        sk.g.scale.setScalar(.26); sk.g.position.y = 1.1; f.group.add(sk.g);
+        fx.glow({ x: p.x, y: 1.1, z: p.z }, .8, RSP.flame, .3, 2.2); fx.emit(12, { p: { x: p.x, y: 1.1, z: p.z }, r: .15, v: 1, up: 1, life: .5, size: .2, c: RSP.flame, c2: 'fire', k: 2, drag: 1.5 });
+      },
+      tick(dt, e) {
+        const s = time - at; sk.g.position.z = s < .17 ? 1.14 * s / .17 : s < .28 ? 1.14 : Math.max(0, 1.14 * (1 - (s - .28) / .22));   // its lunge and back
+        sk.hinge.rotation.x = s < .28 ? .7 * Math.min(1, s / .1) : 0;   // jaws open, then the bite
+        const w = sk.g.getWorldPosition(V()), top = V(w.x, w.y + .15, w.z);
+        rsFlames(top, dt); fx.emit(1, { p: w, v: 0, life: .2, size: .18, c: RSP.trail, k: 1.4 });   // its trail
+      },
+      hit(e, d) { at = time; later(.28, () => { if (d.dead) return; const q = chest(d); fx.glow(q, .5, RSP.flame, .15, 2.4); fx.emit(8, { p: q, r: .1, v: 2, life: .35, size: .08, c: RSP.flame, c2: 'ember', k: 2.2, drag: 2 }); }); },
+      end(e) {
+        const g = sk.g; g.getWorldPosition(g.position); g.scale.multiplyScalar(e.fig.group.scale.x); g.rotation.y = e.fig.group.rotation.y;
+        const mats = []; g.traverse(m => { if (m.material) { m.material.transparent = true; mats.push(m.material); } });
+        thing(g, 1.1, { tick: (dt, x) => { const k = 1 - x.s / 1.1; for (const M of mats) M.opacity = k; rsFlames(V(g.position.x, g.position.y + .15, g.position.z), dt, k); } });
+      } };
+  }
+  function hfeHit(c, R, S) {
+    const p = { x: c.x, y: .2, z: c.z };
+    // the skull: rises out of the ground, jaws open, bites and sinks back
+    const { g, hinge } = skullMesh(new THREE.MeshStandardMaterial({ color: HFE.bone, emissive: HFE.skin, emissiveIntensity: .2, roughness: .85, flatShading: true }), new THREE.MeshBasicMaterial({ color: HFE.ring }));   // a green spark deep in each socket
+    g.scale.setScalar(R * .32); g.rotation.set(-.6, camS.yaw, 0, 'YXZ');   // its face up towards the view as it rises
     g.position.set(c.x, -R, c.z);
     thing(g, 3, { tick: (dt, e) => { const s = e.s, up = Math.min(1, s / .25), down = Math.max(0, (s - 2.2) / .8);
       g.position.y = -R + (R + 1.2) * up - (R + 1.5) * down; hinge.rotation.x = s < .25 ? .8 * up : s < .35 ? .8 * (1 - (s - .25) / .1) : 0;   // jaws open as it rises, then the bite
@@ -8872,7 +8909,7 @@ export function initScene(el, api) {
   // Align Fate: while it is on, a visage of you every its delay (more often per Spell it could cast, and by your cooldown
   // recovery) casts one of your Spells (by hand, not channelled, without a cooldown) at the nearest enemy; casting that
   // Spell yourself before the next visage Empowers it for its more damage (use)
-  const NOMARK = new Set(['Overwhelming Presence', "Queen's Procession", "Alchemist's Boon", 'Align Fate', 'Archmage', 'Arctic Armour', 'Attrition', 'Azmerian Swarms', 'Barkskin', 'Berserk', 'Black Powder Blitz', 'Blasphemy', 'Blink', 'Blood Boil', 'Called Shots', 'Charge Regulation', 'Combat Frenzy', 'Convalescence', 'Crackling Palm', 'Defiance Banner', 'Dread Banner', 'Elemental Conflux', 'Eternal Rage', 'Explosive Transmutation', 'Iron Ward', 'Plague Bearer']);   // persistent skills with nothing of theirs on you in the game (K.toggle; Elemental Conflux: its element's burst, confluxLook)
+  const NOMARK = new Set(['Overwhelming Presence', "Queen's Procession", 'Raging Spirits', "Alchemist's Boon", 'Align Fate', 'Archmage', 'Arctic Armour', 'Attrition', 'Azmerian Swarms', 'Barkskin', 'Berserk', 'Black Powder Blitz', 'Blasphemy', 'Blink', 'Blood Boil', 'Called Shots', 'Charge Regulation', 'Combat Frenzy', 'Convalescence', 'Crackling Palm', 'Defiance Banner', 'Dread Banner', 'Elemental Conflux', 'Eternal Rage', 'Explosive Transmutation', 'Iron Ward', 'Plague Bearer']);   // persistent skills with nothing of theirs on you in the game (K.toggle; Elemental Conflux: its element's burst, confluxLook)
   const SILENT = new Set(['Attrition', 'Azmerian Swarms', 'Azmerian Wolf', 'Barkskin', 'Berserk', 'Eternal Rage', 'Explosive Transmutation', 'Cackling Companions', 'Called Shots', 'Elemental Conflux', 'Spectre: {0}']);   // persistent skills with no flash of theirs as they are turned on (K.toggle; Elemental Conflux: its element's burst, confluxLook)
   // Animus Splinters' cost: Runic Ward, its share of the total base costs of the skills socketed in it
   // (meta_skill_base_costs_equals_%...; its CostTypes: Ward). note: those skills' costs as the build has them
@@ -11326,7 +11363,7 @@ export function initScene(el, api) {
     // most per use and its limit, for its duration
     const RS = !auto && S.P.spell && S.els.includes('fire') && onS('Raging Spirits'), rs = RS && RS.dmg.stats;
     if (RS) for (let k = Math.min(rs.skill_raging_spirits_max_per_action, Math.max(1, Math.floor(S.A * 10 / rs.skill_raging_spirit_per_x_radius))); k > 0; k--) {
-      limit(o => o.kind === RS.name, tmpN(rs.base_number_of_raging_spirits_allowed)); minion(RS, around(pp, 1), durOf(RS), { kind: RS.name });
+      limit(o => o.kind === RS.name, tmpN(rs.base_number_of_raging_spirits_allowed)); minion(RS, around(pp, 1), durOf(RS), { kind: RS.name, look: rsLook(), ghost: true });   // enemies neither engage them nor are stopped by them (its text)
     }
     if (!auto && (P.slams || S.kind === 'warcry' || S.name === 'Shield Charge')) for (const o of [...objs]) if (o.segs && o.shatter && !o.dead) o.shatter(P.slams ? 'slam' : 'warcry');
     // Trickster's Shard: a spell you cast leaves a Fractured Mimic where you cast it, for its duration; at their limit they
