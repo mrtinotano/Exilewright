@@ -9184,9 +9184,9 @@ export function initScene(el, api) {
   function offer(S, tag, max) {
     const m = objs.filter(o => o.minion && !o.dead && o.skeleton).sort((a, b) => dist(a.pos, pp) - dist(b.pos, pp))[0];
     if (!m) return toast(t('{0} needs a Skeleton', S.label));
-    // the Skeleton dies on its spike and hangs there while it stands (their videos); its area drawn round it (note: the
+    // the Skeleton dies on its spike and hangs there while it stands (their videos); its area drawn round it in green, a buff (note: the
     // scene's, the game draws none)
-    const c = { x: m.pos.x, z: m.pos.z }, ring = tag !== 'bone' && fx.decal(c, S.A, 'outline', 'blood', { a: .4, rot: 0 }); let body = null;
+    const c = { x: m.pos.x, z: m.pos.z }, ring = tag !== 'bone' && fx.decal(c, S.A, 'outline', 0x3cff6a, { a: .4, rot: 0 }); let body = null;
     m.impaled = f => { body = f; f.group.position.y = 1.2; f.group.rotation.set(-1.1, f.group.rotation.y, .3); };   // run through, hanging off its tip
     m.dead = m.slain = true;   // slain: it Revives like any of your fallen minions
     limit(o => o[tag], max);
