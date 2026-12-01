@@ -8354,7 +8354,7 @@ export function initScene(el, api) {
     const q = player.shield(V()) || hand();
     fx.glow(q, .6, PRY.glow, .3, 3);
     fx.emit(64, { p: q, r: .1, v: 3, up: 1.2, life: rnd(1, 1.5), size: .04, c: PRY.spark, c2: 'white', k: 2.4, g: 6, drag: 1 });
-    fx.ring({ x: q.x, z: q.z }, .1, .8, PRY.glow, .2, { a: .8, y: q.y, k: 2 }); fx.ring({ x: q.x, z: q.z }, .3, 1.2, PRY.deep, .35, { a: .5, y: q.y });
+    fx.ring(q, .1, .8, PRY.glow, .2, { a: .8, y: q.y, k: 2 }); fx.ring(q, .3, 1.2, PRY.deep, .35, { a: .5, y: q.y });
     shake = Math.max(shake, .15);
   }
   // Eyes of the Runefather: Runefather's Challenge on the enemies in front of you when you raise it, no more than once every 2 seconds (its text)
