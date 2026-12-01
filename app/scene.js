@@ -5611,11 +5611,46 @@ export function initScene(el, api) {
   // Plague Bearer: while on, stores its % of the poison damage you deal, up to its most; used again, it unleashes the
   // stored damage around you, its area larger by its % per percent of its most it holds (its incubation)
   // note: the nova deals the stored amount as one chaos hit (how the game turns it into a hit is not in its data)
-  function plagueStore(n) { const st = onS('Plague Bearer')?.dmg.stats; if (st) me.plague = Math.min(st.plague_bearer_maximum_stored_poison_damage, (me.plague || 0) + n * st['plague_bearer_gains_%_of_damage_from_inflicted_poisons'] / 100); }
+  // Its look (poison_plague_bearer): a flash over you as you turn it on (activate.epk); while it stores, a sickly green
+  // sheen on you (plague_buff.epk: charging_plague_pass 0.195 / 0.2 / 0.1) and two shimmering rings for 0.2-0.25 s as it
+  // gains (gain_charge.pet); full, a wave and rings at your chest every 0.5 s (fully_charged.pet: charged_wave 1.45 /
+  // 1.5 / 0.45). Unleashed (nova.ao: nova.pet) a flash for 0.1 s, a poison ring for 0.35 s (1.5 / 1.5 / 0.75), a blur and
+  // a shimmer for 0.3 s, a wave and a shockwave for 0.4 s (0.29 / 0.3 / 0.09; 4.77 / 5 / 0.5), a dark smoke ring for 1.5 s
+  // (0.097 / 0.1 / 0.04), droplets for 0.5-2.5 s (0.98 / 1 / 0.5) and 64 motes of grey dust for 1.5-3 s (0.5 / 0.48 /
+  // 0.47); with nothing stored it fizzles at your head instead (out_of_plague.pet: a sphere for 0.5 s, 0.48 / 0.5 / 0.2,
+  // flares for 0.2 s, 32 black embers for 0.7-1.7 s). note: the counts and sizes are the scene's
+  const PB = { sheen: 0x8a9a33, gain: 0xd8e04a, full: 0xc8ff4a, ring: 0xe8ff6a, wave: 0x9aa030, shock: 0xf0ff60, smoke: 0x25280f, drop: 0xf6ff80, dust: 0x807b78, oop: 0x7a8033 };
+  function plagueStore(n) {
+    const st = onS('Plague Bearer')?.dmg.stats; if (!st) return;
+    me.plague = Math.min(st.plague_bearer_maximum_stored_poison_damage, (me.plague || 0) + n * st['plague_bearer_gains_%_of_damage_from_inflicted_poisons'] / 100);
+    if (n > 0 && !(time - (me.pbGain ?? -9) < .25)) { me.pbGain = time; const q = { x: pp.x, z: pp.z }; fx.ring(q, .2, .7, PB.gain, .2, { a: .6, y: 1.1, k: 2 }); fx.ring(q, .1, .5, PB.gain, .25, { a: .5, y: 1.3, k: 2 }); }   // gaining
+  }
+  // while on (tog's loop): its sheen as it stores, its wave and rings when full
+  function pbIdle(dt) {
+    const st = onS('Plague Bearer')?.dmg.stats, f = st ? (me.plague || 0) / st.plague_bearer_maximum_stored_poison_damage : 0;
+    if (f > 0 && Math.random() < dt * 18) fx.emit(1, { p: { x: pp.x, y: rnd(.3, 1.6), z: pp.z }, r: .3, v: .05, up: .2, life: rnd(.6, 1), size: .16, grow: 1.5, c: PB.sheen, k: 1.6, a: .5, drag: 1 });
+    if (f >= 1 && !(time - (me.pbFull ?? -9) < .5)) { me.pbFull = time; const q = { x: pp.x, z: pp.z }; fx.ring(q, .2, 1, PB.full, .5, { a: .55, y: 1.2, k: 2.4 }); fx.ring(q, .1, .7, PB.full, .8, { a: .3, y: 1.2, k: 2 }); fx.glow({ x: pp.x, y: 1.2, z: pp.z }, .7, PB.full, .3, 2); }
+  }
+  function pbNova(R) {
+    const at = { x: pp.x, y: .6, z: pp.z };
+    fx.glow(at, 1.2, PB.shock, .1, 2);   // its flash
+    fx.ring(pp, .2, R, PB.ring, .35, { a: .8, k: 2.4 }); fx.ring(pp, .3, R * .9, PB.wave, .4, { a: .6, y: .8, k: 2 });   // its poison ring, its wave
+    fx.ball({ x: pp.x, y: .5, z: pp.z }, R * .8, PB.wave, .4, .5);   // its shockwave
+    fx.emit(24, { p: { x: pp.x, y: .3, z: pp.z }, r: .3, v: R * 1.4, flat: true, life: 1.5, size: .5, grow: 2, c: PB.smoke, smoke: true, a: .5, drag: 1.5 });   // its smoke ring
+    fx.emit(Math.round(24 + R * 8), { p: at, r: .3, v: R * 1.8, up: 2, life: rnd(.5, 2.5), size: .06, c: PB.drop, c2: PB.ring, k: 2, g: 6, drag: .8 });   // its droplets
+    fx.emit(64, { p: at, r: R * .5, v: R * .6, up: .4, life: rnd(1.5, 3), size: .12, grow: 1.5, c: PB.dust, smoke: true, a: .35, drag: 1.2 });   // its dust
+    shake = Math.max(shake, .12);
+  }
+  function pbFizzle() {
+    const h = { x: pp.x, y: 1.8, z: pp.z };
+    fx.ball(h, .35, PB.oop, .5, 1.6); fx.glow(h, .4, PB.oop, .2, 2);
+    fx.emit(32, { p: h, r: .2, v: .5, up: .6, life: rnd(.7, 1.7), size: .06, c: PB.smoke, smoke: true, a: .9, drag: 1 });
+  }
   function plague(S) {
     const st = S.dmg.stats, n = me.plague || 0, R = S.A * Math.sqrt(1 + n / st.plague_bearer_maximum_stored_poison_damage * st['plague_bearer_nova_area_+%_final_per_incubation_%']);
-    me.plague = 0; fx.ring(pp, .2, R, 'poison', .55); say(S.label, 'poison');
-    if (n > 0) area(pp, R, { ...S, el: 'chaos', els: ['chaos'], dmg: { ...S.dmg, hits: { chaos: [n, n] } } });
+    me.plague = 0; say(S.label, 'poison');
+    if (!(n > 0)) return pbFizzle();
+    pbNova(R); area(pp, R, { ...S, el: 'chaos', els: ['chaos'], dmg: { ...S.dmg, hits: { chaos: [n, n] } } });
   }
   // Briarpatch: while on, stores its permyriad of the physical attack damage you deal, up to its most; a spell you cast
   // spends it on its Thorny Ground at the spell's target (its area, duration and limit), once per its creation delay,
@@ -7039,6 +7074,7 @@ export function initScene(el, api) {
       if (SILENT.has(k)) return;   // always on while equipped, nothing of them seen on you (the wolf: its own summoning, wolfLook; Barkskin: its bark, Berserk: its Rage, kaomLook)
       if (k === 'Blasphemy') { const d = fx.decal(pp, Math.max(S.A, 1.5), artTex('blasSymbol', 'particles/supports/blasphemy/textures/blasphemy_bc1'), 0x1f2bff, { a: .9, k: 1.8, spin: .8 }); later(.8, () => d.remove()); fx.pillar(pp, .6, 2.6, 0x1f2bff, .5, 2); }   // its symbol (BLAS)
       else if (CAST_ON[k] || ACTIVATE[k]) metaOn(k);
+      else if (k === 'Plague Bearer') { fx.glow({ x: pp.x, y: 1, z: pp.z }, 1, PB.full, .4, 2.4); fx.emit(20, { p: { x: pp.x, y: 1, z: pp.z }, r: .4, v: .4, up: .8, life: rnd(.4, .8), size: .06, c: PB.gain, k: 2, drag: 1 }); }   // activate.epk: a flash over you
       else { fx.ring(pp, .3, 2, S.el, .5); fx.pillar(pp, .5, 2.6, S.el, .35, 2); }
       say(t('{0} on', S.label), S.el);
     },
@@ -8620,7 +8656,7 @@ export function initScene(el, api) {
   // Align Fate: while it is on, a visage of you every its delay (more often per Spell it could cast, and by your cooldown
   // recovery) casts one of your Spells (by hand, not channelled, without a cooldown) at the nearest enemy; casting that
   // Spell yourself before the next visage Empowers it for its more damage (use)
-  const NOMARK = new Set(['Overwhelming Presence', "Alchemist's Boon", 'Align Fate', 'Archmage', 'Arctic Armour', 'Attrition', 'Azmerian Swarms', 'Barkskin', 'Berserk', 'Black Powder Blitz', 'Blasphemy', 'Blink', 'Blood Boil', 'Called Shots', 'Charge Regulation', 'Combat Frenzy', 'Convalescence', 'Crackling Palm', 'Defiance Banner', 'Dread Banner', 'Elemental Conflux', 'Eternal Rage', 'Explosive Transmutation', 'Iron Ward']);   // persistent skills with nothing of theirs on you in the game (K.toggle; Elemental Conflux: its element's burst, confluxLook)
+  const NOMARK = new Set(['Overwhelming Presence', "Alchemist's Boon", 'Align Fate', 'Archmage', 'Arctic Armour', 'Attrition', 'Azmerian Swarms', 'Barkskin', 'Berserk', 'Black Powder Blitz', 'Blasphemy', 'Blink', 'Blood Boil', 'Called Shots', 'Charge Regulation', 'Combat Frenzy', 'Convalescence', 'Crackling Palm', 'Defiance Banner', 'Dread Banner', 'Elemental Conflux', 'Eternal Rage', 'Explosive Transmutation', 'Iron Ward', 'Plague Bearer']);   // persistent skills with nothing of theirs on you in the game (K.toggle; Elemental Conflux: its element's burst, confluxLook)
   const SILENT = new Set(['Attrition', 'Azmerian Swarms', 'Azmerian Wolf', 'Barkskin', 'Berserk', 'Eternal Rage', 'Explosive Transmutation', 'Cackling Companions', 'Called Shots', 'Elemental Conflux', 'Spectre: {0}']);   // persistent skills with no flash of theirs as they are turned on (K.toggle; Elemental Conflux: its element's burst, confluxLook)
   // Animus Splinters' cost: Runic Ward, its share of the total base costs of the skills socketed in it
   // (meta_skill_base_costs_equals_%...; its CostTypes: Ward). note: those skills' costs as the build has them
@@ -11538,7 +11574,7 @@ export function initScene(el, api) {
     const b = [], icon = n => { const g = gemBy(n), inf = g && api.info(g); return inf ? inf.buff || inf.icon : ''; };
     for (const c in charges) if (charges[c]) b.push(one(api.chargeIcon?.(c), css(CHC[c]), `${t(CHARGE[c])} ${charges[c]}/${maxC(c)}`, charges[c]));
     for (const e in me.inf) { const q = infNow(e), I = api.infusion?.(e); if (q.length) b.push(one(I?.icon, css(INF_C[e]), I?.name || e, q.length, q[0] - time)); }
-    for (const k in tog) { const T = tog[k], Q = (T.objs || []).filter(o => !o.dead && o.segs).map(o => o.segs[0]); b.push(one(icon(k), css(T.el), T.kind === 'meta' ? `${T.label}: ${Math.floor(T.energy)}/${Math.ceil(T.need)}` : T.label, T.kind === 'meta' ? `${Math.floor(100 * T.energy / (T.need || 1))}%` : k === 'Trinity' ? ELEM.map(e => Math.floor(me.aff[e])).join('/') : k === 'Arctic Armour' ? Math.floor(me.arctic) : k === 'Wind Dancer' ? Math.floor(me.wind) : '', null, false, Q.length ? Q.reduce((t, q) => t + Math.max(0, q.life), 0) / Q.reduce((t, q) => t + q.max, 0) : null)); }   // a meta gem: its Energy as a % of its maximum, as the game shows it (the Energy itself in its tooltip); Trinity: its Affinity, fire / cold / lightning
+    for (const k in tog) { const T = tog[k], Q = (T.objs || []).filter(o => !o.dead && o.segs).map(o => o.segs[0]); b.push(one(icon(k), css(T.el), T.kind === 'meta' ? `${T.label}: ${Math.floor(T.energy)}/${Math.ceil(T.need)}` : T.label, T.kind === 'meta' ? `${Math.floor(100 * T.energy / (T.need || 1))}%` : k === 'Trinity' ? ELEM.map(e => Math.floor(me.aff[e])).join('/') : k === 'Arctic Armour' ? Math.floor(me.arctic) : k === 'Wind Dancer' ? Math.floor(me.wind) : k === 'Plague Bearer' ? Math.floor(me.plague || 0) : '', null, false, Q.length ? Q.reduce((t, q) => t + Math.max(0, q.life), 0) / Q.reduce((t, q) => t + q.max, 0) : null)); }   // a meta gem: its Energy as a % of its maximum, as the game shows it (the Energy itself in its tooltip); Trinity: its Affinity, fire / cold / lightning
     const sg = {}; for (const s of surges) if (s.until > time) (sg[s.name + s.el] ??= { s, n: 0 }).n++;
     for (const { s, n } of Object.values(sg)) { const I = api.info({ name: s.name }); b.push(one(I.icon, css(s.el), `${I.label}: ${t(s.el[0].toUpperCase() + s.el.slice(1))}`, n, s.until - time)); }
     if (sheet().owl) { const I = api.info({ name: 'Primal Bounty' }); b.push(one(I.icon, css('gold'), I.label, me.owls || 0)); }   // its Owl Feathers
@@ -12943,6 +12979,7 @@ export function initScene(el, api) {
         const h = hand(); if (Math.random() < dt * 20) fx.bolt(V(h.x + rnd(-.2, .2), h.y + rnd(-.2, .2), h.z + rnd(-.2, .2)), V(h.x + rnd(-.2, .2), h.y + rnd(-.2, .2), h.z + rnd(-.2, .2)), HOT.spark, rnd(.065, .715) / 3, .015, .3);
         if (me.storm?.n > 0 && Math.random() < dt * 8) { const a = rnd(TAU); fx.bolt(V(h.x + Math.cos(a) * 1.2, h.y + rnd(-.4, .8), h.z + Math.sin(a) * 1.2), V(h.x, h.y, h.z), HOT.attract, rnd(.4, .8) / 2, .025, .35); fx.glow(h, .5, HOT.lit, .2, 3); }
       }
+      else if (k === 'Plague Bearer') pbIdle(dt);
       else if (k === 'Herald of Plague') { if (Math.random() < dt * 10) fx.emit(1, { p: hand(), r: .1, v: .05, life: rnd(.5, 1), size: .04, c: HPL.drip, k: 1.6, g: 4, drag: .5 }); }   // its venom dripping
       else if (k === 'Herald of Ice') { if (Math.random() < dt * 16) fx.emit(1, { p: hand(), r: .15, v: .15, up: .3, life: rnd(1, 2), size: .04, c: HOI.snow, c2: HOI.snow2, k: 2.4, drag: 1 }); if (Math.random() < dt * 8) fx.emit(1, { p: hand(), r: .1, v: 0, life: 1, size: .07, c: HOI.shard, k: 2 }); }   // its embers and shards
       else if (k === 'Herald of Ash') { if (Math.random() < dt * 20) fx.emit(1, { p: hand(), r: .15, v: .15, up: .4, life: rnd(1.8, 2.5), size: .035, c: HOA.ember, k: 2.4, drag: 1 }); }
