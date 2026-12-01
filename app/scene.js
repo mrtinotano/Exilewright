@@ -3688,14 +3688,14 @@ export function initScene(el, api) {
   // the scene's
   const PHA = { core: 0x6affd5, ribbon: 0x23ff8f, flame: 0x4affc2, dark: 0x006330 };
   function paSurge(from, dx, dz) {
-    fx.emit(24, { p: { x: from.x + dx * .4, y: 1.1, z: from.z + dz * .4 }, dir: V(dx * 2, .3, dz * 2), r: .1, v: 1.2, life: rnd(.35, .7), size: .12, c: PHA.flame, c2: PHA.dark, k: 2.2, drag: 2 });
-    fx.glow({ x: from.x + dx * .4, y: 1.1, z: from.z + dz * .4 }, .8, PHA.core, .1, 2.4);
+    const q = { x: from.x + dx * .4, y: 1.1, z: from.z + dz * .4 };
+    fx.emit(24, { p: q, dir: V(dx * 2, .3, dz * 2), r: .1, v: 1.2, life: rnd(.35, .7), size: .12, c: PHA.flame, c2: PHA.dark, k: 2.2, drag: 2 }); fx.glow(q, .8, PHA.core, .1, 2.4);
   }
   function paStick(p, dx, dz, inEnemy, dur, end) {
-    const m = fx.arrow(PHA.core), y = inEnemy ? 1 : .25; m.position.set(p.x - dx * .25, y, p.z - dz * .25); m.rotation.set(inEnemy ? 0 : .5, Math.atan2(dx, dz), 0);
+    const m = fx.arrow(PHA.core), y = inEnemy ? 1 : .25, q = { x: p.x, y, z: p.z }; m.position.set(p.x - dx * .25, y, p.z - dz * .25); m.rotation.set(inEnemy ? 0 : .5, Math.atan2(dx, dz), 0);
     thing(m, dur, { name: 'Phantasmal Arrow', tick(dt) {
-      if (Math.random() < dt * 24) fx.emit(1, { p: { x: p.x, y, z: p.z }, r: .1, v: .2, up: .9, life: rnd(.35, .6), size: .12, grow: 1.4, c: PHA.flame, c2: PHA.dark, k: 2.2 });
-      if (Math.random() < dt * 4) fx.glow({ x: p.x, y, z: p.z }, .7, PHA.ribbon, 1, 1.6); }, end });
+      if (Math.random() < dt * 24) fx.emit(1, { p: q, r: .1, v: .2, up: .9, life: rnd(.35, .6), size: .12, grow: 1.4, c: PHA.flame, c2: PHA.dark, k: 2.2 });
+      if (Math.random() < dt * 4) fx.glow(q, .7, PHA.ribbon, 1, 1.6); }, end });
   }
   function paBoom(p, R) {
     const q = { x: p.x, y: .4, z: p.z };
@@ -5370,7 +5370,7 @@ export function initScene(el, api) {
       else if (P.explodes || S.aoe) {
         // Phantasmal Arrow: the arrow hits and sticks, and explodes after its duration (its explosion part)
         const PX = partOf(cur, 'PhantasmalArrowExplosionPlayer');
-        if (PX) { if (hitD) hit(hitD, cur, how()); paStick(p, dx, dz, !!hitD, durOf(cur), () => { paBoom(p, PX.A); area(p, PX.A, PX); }); } else if (ES) { xsBlast(p, S.A); area(p, S.A, cur); } else if (FB || FS) { fireballBlast(p, S.A, FS); area(p, S.A, cur); } else boom(p, S.A, cur);
+        if (PX) { if (hitD) hit(hitD, cur, how()); paStick(p, dx, dz, hitD, durOf(cur), () => { paBoom(p, PX.A); area(p, PX.A, PX); }); } else if (ES) { xsBlast(p, S.A); area(p, S.A, cur); } else if (FB || FS) { fireballBlast(p, S.A, FS); area(p, S.A, cur); } else boom(p, S.A, cur);
         const X = cur.infs?.includes('fire') && infPart(cur, 'fire'), n = X && sh(X).projectiles;   // Fireball: a ring of smaller firebolts
         if (n) for (let k = 0; k < n; k++) shoot({ ...X, aoe: false, P: { ...X.P, explodes: false }, infs: [] }, p, Math.sin(k * TAU / n), Math.cos(k * TAU / n), { range: Math.max(1, (X.G.range || SIM.projRange) + (X.dmg.stats.projectile_maximum_range_override || 0) / 10), fb: FB });
       }
