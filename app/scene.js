@@ -322,9 +322,9 @@ export function initScene(el, api) {
   // has none, with its modifiers). Perfect Strike's moment is its max stage, 1.6 s into its 2 s channel loop
   // (perfect_strike.atl GP_perfectstrike_loop_base), which it releases on its own at its end, the loop as long as its
   // attack. note: the window centred on the moment is the scene's; the other skills' moment is the scene's 1 s
-  const PS_AT = 1.6 / 2;
-  const perfAt = b => b?.name === 'Perfect Strike' ? PS_AT * useTime(b) : 1;
+  const perfAt = b => b?.name === 'Perfect Strike' ? 1.6 / 2 * useTime(b) : 1;
   const perfWin = b => { const SU = b.dmg?.sum || {}, TR = SU.gain_X_tasalios_perfection_on_perfect_timing; return (b.dmg?.stats?.perfect_strike_timing_window_base_ms ?? 400) / 2000 * (1 + ((sheet().perfectWin || 0) + (SU['perfect_timing_window_ms_+%'] || 0) + flaskOn('perfectWin')) / 100) * (TR ? (1 - TASALIO.win / 100) ** (me.tasalio || 0) : 1); };
+  const onTime = (b, t) => b?.P?.perfect && Math.abs(t - perfAt(b)) < perfWin(b);
   const blast = S => Math.round((S.stage || 0) * S.dmg.stats.flameblast_maximum_stages);
   const stageR = S => S.stage == null ? S.A : S.dmg?.stats?.flameblast_maximum_stages ? S.A + blast(S) * S.dmg.stats['vaal_flameblast_radius_+_per_stage'] / 10
     : S.R ? S.A * (.4 + .8 * S.stage) : S.A * (1 + 2 * S.stage);
@@ -11127,7 +11127,7 @@ export function initScene(el, api) {
     const P = c && base(c.i)?.P; if (!P) return;
     // Assailum, Tasalio's Rhythm: a longer Perfect Timing window; each stack of the Rhythm a shorter one. note: its 30% shorter as less
     const SU = base(c.i).dmg?.sum || {}, TR = SU.gain_X_tasalios_perfection_on_perfect_timing;
-    const perfect = P.perfect && Math.abs(c.s - perfAt(base(c.i))) < perfWin(base(c.i));
+    const perfect = onTime(base(c.i), c.s);
     if (perfect) flasks().forEach((f, n) => f?.onPerfect && drink(n, true));   // Opportunity: used when you release a skill with Perfect Timing
     if (use(c.i, { stage: fill(base(c.i), c.s), perfect, held: c.s })) { cd = useTime(base(c.i)); player.pace(cd); }
     // Perfection, Tasalio's Rhythm: a stack on Perfect Timing, all lost on failing one
@@ -11513,7 +11513,7 @@ export function initScene(el, api) {
     if (me.ghost >= 1) b.push(one(icon('Ghost Dance'), css('ice'), t('Ghost Shroud'), Math.floor(me.ghost)));
     if (me.aegis > 0) b.push(one(icon('Sorcery Ward'), css('arcane'), api.info({ name: 'Sorcery Ward' }).label, Math.round(me.aegis)));
     for (const u of me.cu) if (u) b.push(one(u.c.icon, css('gold'), u.c.name, '', u.s));
-    if (charge) { const P = base(charge.i)?.P, k = fill(base(charge.i), charge.s); b.push(`<span class="s-txt" style="--c:${P?.perfect && Math.abs(charge.s - perfAt(base(charge.i))) < perfWin(base(charge.i)) ? '#fff' : css('gold')}">${t('Charging {0}%', Math.round(k * 100))}</span>`); }
+    if (charge) { const P = base(charge.i)?.P, k = fill(base(charge.i), charge.s); b.push(`<span class="s-txt" style="--c:${onTime(base(charge.i), charge.s) ? '#fff' : css('gold')}">${t('Charging {0}%', Math.round(k * 100))}</span>`); }
     return b.join('');
   }
   // the ailments on you, under them with a red frame: the game's icon, its magnitude and the seconds left. A buildup (freeze,
