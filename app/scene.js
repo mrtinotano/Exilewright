@@ -2385,14 +2385,56 @@ export function initScene(el, api) {
     fx.disc(g, R, DDEAD.scorch, 7, { dark: true, a: .7, tex: 'patch', hold: .8, y: .02 });
   }
   // Corpse skills act on a corpse near the cursor; without one they do nothing.
-  function useCorpse(S) {
+  // Profane Ritual's look (chaos_ritualofpower: ritual_of_power.ao, its colours read from linear to the screen's): as it is cast
+  // (ritualCast.pet) 42 ribbons twirling for 0.35-0.45 s and a ring of cursed ground for 1.25 s, its rune engraved under the
+  // corpse (ritual_rune.pet, ritualRunes 1.15 / 0.36 / 8); from 0.65 s (ritual_Loop.pet) its wisps rising, 8 at a time for
+  // 0.8-1.5 s, and on each enemy in it (damageOverTime.epk: chaosWisps.pet) wisps for 0.5-1.5 s; the corpse glowing
+  // (wheyZombie.epk: zombieBuff_Skin 0.75 / 0.98 / 15) with its power wisps for 1-2 s. Complete (ritualSuccess_Burst.pet):
+  // a ring for 1.25 s, a wave for 1 s, 16 wisps surging for 0.75-2 s and 16 sparks for 2-4 s, and its Power Charge's orb
+  // flying to you trailing for 0.5 s (beam.ao: powerBeam.pet, beamTrail.trl). note: the counts and sizes are the scene's,
+  // as is the orb's speed
+  const PRR = { rune: 0x6a3eff, wisp: 0x856bff, ribbon: 0x8c70ff, surge: 0x5975ff, skin: 0x414aff };
+  function prCast(c, R) {
+    fx.ring(c, .2, R, PRR.ribbon, 1.25, { a: .6, k: 1.8 });
+    for (let k = 0; k < 42; k++) { const a = rnd(TAU), r = rnd(.3, R); fx.streak(V(c.x + Math.sin(a) * r, .1, c.z + Math.cos(a) * r), V(c.x + Math.sin(a + 1.2) * r * .5, rnd(.3, 1.2), c.z + Math.cos(a + 1.2) * r * .5), PRR.ribbon, rnd(.35, .45), .03, 1); }
+  }
+  function prLoop(c, R, dt) {
+    if (Math.random() < dt * 7) fx.emit(1, { p: { x: c.x, y: .1, z: c.z }, r: R * .8, v: .2, up: 1.2, life: rnd(.8, 1.5), size: .25, grow: 1.4, c: PRR.wisp, k: 1.8, drag: 1.5 });
+    for (const d of inside(c, R)) if (Math.random() < dt * 4) fx.emit(1, { p: chest(d), r: .3, v: .2, up: .8, life: rnd(.5, 1.5), size: .2, grow: 1.4, c: PRR.wisp, k: 1.8, drag: 1.5 });
+    if (Math.random() < dt * 3) fx.emit(1, { p: { x: c.x, y: .4, z: c.z }, r: .3, v: .2, up: .8, life: rnd(1, 2), size: .15, c: PRR.surge, c2: 'white', k: 2, drag: 1.5 });   // the corpse's power wisps
+    c.d.fig.sack.emissive.setHex(PRR.skin).multiplyScalar(.5 + .25 * Math.sin(time * 6));
+  }
+  function prDone(c, R) {
+    const q = { x: c.x, y: .5, z: c.z };
+    fx.ring(c, .2, R, PRR.rune, 1.25, { a: .7, k: 2 }); fx.ring(c, .3, R * 1.3, 'white', 1, { a: .25 });
+    fx.emit(16, { p: q, r: .5, v: .8, up: 1.6, life: rnd(.75, 2), size: .3, grow: 1.5, c: PRR.surge, c2: PRR.wisp, k: 1.8, drag: 1.5 });
+    fx.emit(16, { p: q, r: .4, v: 1.2, up: 1, life: rnd(2, 4), size: .05, c: PRR.surge, c2: 'white', k: 2.4, drag: 1 });
+    const m = fx.orb(PRR.surge, .12), a = V(c.x, .8, c.z), b = V(pp.x, 1.2, pp.z); let xp = a.clone();
+    lob(m, a, b, Math.max(.2, a.distanceTo(b) / 12), .8, () => fx.glow(V(pp.x, 1.2, pp.z), .6, PRR.surge, .4, 2.2),
+      { each: () => { fx.strip(xp, m.position, .1, PRR.surge, .5, { a: .8, k: 2.2, y: m.position.y }); xp = m.position.clone(); } });
+  }
+  // Profane Ritual: its rune on the corpse for its duration, its damage over time on the enemies in it while they stay (up
+  // to its most rituals: the oldest give way, unfinished); complete, the corpse is consumed and you gain its Power Charge
+  function ritual(S, c, R) {
+    limit(o => o.name === S.name, S.dmg?.stats?.ritual_of_power_maximum_number_of_rituals, S);
+    prCast(c, R); const dec = fx.decal(c, R, 'rune', PRR.rune, { a: .55 }); let tk = 0;
+    thing(holder(c), durOf(S), { name: S.name,
+      tick(dt, e) { prLoop(c, R, dt); if ((tk -= dt) > 0) return; tk = .5; for (const d of inside(c, R)) dot(d, { ...S, P: { ...S.P, dur: Math.max(.05, Math.min(.6, e.dur - e.s)) } }); },
+      end: () => { spendCorpse(c.d, S); prDone(c, R); },
+      off: () => { dec.remove(); c.d.fig.sack.emissive.setRGB(0, 0, 0); } });
+  }
+  // late: a skill that consumes it and grants its charge only when it completes (Profane Ritual: spendCorpse at its end)
+  function useCorpse(S, late) {
     const d = corpseAt(S.at, Math.max(S.A, SIM.snap));
     if (!d) { toast(t('{0} needs a corpse: kill an enemy or press C', S.label)); return null; }
     const p = { x: d.pos.x, z: d.pos.z, life: d.max, d }; me.corpseAt = time;   // life: the corpse's monster's
-    if (!(Math.random() * 100 < (S.dmg?.sum?.['base_chance_to_not_consume_corpse_%'] || 0))) eat(d, S.P.ground === 'gas' ? GAS.bloat : S.el);   // the tree's chance to not destroy it
     flaskGain(0, S.dmg?.sum?.support_grants_X_life_flask_charges_on_using_corpse || 0); flaskGain(1, S.dmg?.sum?.support_grants_X_mana_flask_charges_on_using_corpse || 0);   // Gorge
-    if (S.P.gain) chargeBy(S.P.gain, S);
+    if (!late) spendCorpse(d, S);
     return p;
+  }
+  function spendCorpse(d, S) {
+    if (d.corpse > 0 && !(Math.random() * 100 < (S.dmg?.sum?.['base_chance_to_not_consume_corpse_%'] || 0))) eat(d, S.P.ground === 'gas' ? GAS.bloat : S.el);   // the tree's chance to not destroy it
+    if (S.P.gain) chargeBy(S.P.gain, S);
   }
 
   // A Sceptre's aura as the game's (aura_<name>.ao: aura_zone.pet, looping each second): a thin broken ring at your feet
@@ -7671,7 +7713,7 @@ export function initScene(el, api) {
       if (P.ground) { ground(P.ground, c, R, dur, S, gr && { per: gr, max: zs['active_skill_ground_effect_area_of_effect_+%_final_per_second_max'] }).corpse = c.life; area(c, R, S, { mult: .5 }); return; }
       const dec = fx.decal(c, R, P.plant ? 'cracks' : 'rune', S.el, { a: .55, spin: P.plant ? 0 : .3 }); let tk = 0;
       if (P.plant) limit(o => o.plant && o.name === S.name, S.dmg?.stats?.number_of_vine_arrow_pod_allowed, S);
-      limit(o => o.name === S.name && !o.plant, S.dmg?.stats?.ritual_of_power_maximum_number_of_rituals ?? S.dmg?.stats?.number_of_poison_cloud_allowed, S);   // Profane Ritual, Decompose: up to their most
+      limit(o => o.name === S.name && !o.plant, S.dmg?.stats?.number_of_poison_cloud_allowed, S);   // Decompose: up to its most
       // Vine Arrow: its plant's vines latch onto the enemies in their radius (its flower part): its chaos damage over time
       // and slow; a hit of yours that Poisons the plant stores that poison, the vines dealing its share of it (the
       // part's less, its quality's more) as chaos per second for the poison's duration
@@ -7699,7 +7741,7 @@ export function initScene(el, api) {
     dot(S) {
       if (S.P.spread) return contagion(S);
       const R = S.A; let c = S.at;
-      if (S.P.corpse) { c = useCorpse(S); if (!c) return; }
+      if (S.P.corpse) { c = useCorpse(S, true); return c && ritual(S, c, R); }
       fx.disc(c, R, S.el, .6, { tex: 'patch', a: .7 }); fx.ring(c, .2, R, S.el, .45);
       fx.emit(30, { p: { x: c.x, y: .3, z: c.z }, r: R * .8, v: .6, up: 1.6, life: 1, size: .3, c: S.el, c2: 'poison' });
       for (const d of inside(c, R)) { dot(d, S); d.wob = .5; }
