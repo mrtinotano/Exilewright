@@ -710,10 +710,22 @@ export function makeBanner(fx, L) {
   return { group: g, hang, dispose() { g.parent?.remove(g); if (!L.img) map.dispose(); flag.material.dispose(); } };
 }
 
-export function makeTotem(fx, c, ballista, up) {   // up: an upward ballista (Artillery Ballista), its bow raised on a round base
+// cannon: Mortar Cannon's (BallistaCannon.sm; its tutorial video): a squat barrel raised towards the sky in a frame on a
+// wheel lying flat on the ground, its spokes crossed. note: its sizes are the video's, by eye; muzzle: where it fires from
+export function makeTotem(fx, c, ballista, up, cannon) {   // up: an upward ballista (Artillery Ballista), its bow raised on a round base
   const M = mats(), g = new THREE.Group();
   const mesh = (geo, m, x, y, z) => { const o = new THREE.Mesh(geo, m); o.position.set(x, y, z); g.add(o); return o; };
-  if (ballista) {
+  let muzzle = null;
+  if (cannon) {
+    mesh(new THREE.TorusGeometry(.72, .07, 6, 28), M.darkwood, 0, .08, 0).rotation.x = Math.PI / 2;
+    for (const r of [0, Math.PI / 2]) mesh(new THREE.BoxGeometry(1.44, .07, .1), M.darkwood, 0, .08, 0).rotation.y = r;
+    for (const x of [-.24, .24]) mesh(new THREE.BoxGeometry(.08, .5, .55), M.wood, x, .35, 0);
+    const b = new THREE.Group(); b.position.set(0, .55, 0); b.rotation.x = .8; g.add(b);
+    const add = (geo, m, y) => { const o = new THREE.Mesh(geo, m); o.position.y = y; b.add(o); return o; };
+    add(new THREE.CylinderGeometry(.17, .21, 1, 12), M.metal, .3); add(new THREE.TorusGeometry(.18, .04, 6, 16), M.metal, .8).rotation.x = Math.PI / 2;
+    add(new THREE.SphereGeometry(.22, 12, 8), M.metal, -.2);
+    muzzle = new THREE.Object3D(); muzzle.position.y = .85; b.add(muzzle);
+  } else if (ballista) {
     mesh(new THREE.CylinderGeometry(.06, .3, .9, 6), M.darkwood, 0, .45, 0);
     const bow = [mesh(new THREE.BoxGeometry(.16, .14, 1.1), M.wood, 0, 1, 0), mesh(new THREE.BoxGeometry(1.3, .07, .09), M.wood, 0, 1.05, .35), mesh(new THREE.BoxGeometry(.1, .1, .3), M.metal, 0, 1.08, .5)];
     if (up) {
@@ -725,7 +737,7 @@ export function makeTotem(fx, c, ballista, up) {   // up: an upward ballista (Ar
     mesh(new THREE.BoxGeometry(.46, .3, .12), M.darkwood, 0, 1.25, .24); mesh(new THREE.ConeGeometry(.2, .4, 6), M.darkwood, 0, 2.05, 0);
   }
   shadow(g);
-  const eye = fx.orb(c, ballista ? .05 : .08); eye.position.set(0, ballista ? 1.15 : 1.3, ballista ? .5 : .32); g.add(eye);
+  const eye = fx.orb(c, ballista ? .05 : .08); eye.position.set(0, ballista ? 1.15 : 1.3, ballista ? .5 : .32); if (!cannon) g.add(eye);
   const P = lifePlate(g, ballista ? 1.6 : 2.55, 1.8);
-  return { group: g, draw: P.draw, dispose() { g.parent?.remove(g); eye.traverse(m => m.material?.dispose()); P.dispose(); } };
+  return { group: g, draw: P.draw, muzzle, dispose() { g.parent?.remove(g); eye.traverse(m => m.material?.dispose()); P.dispose(); } };
 }

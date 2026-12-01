@@ -6499,6 +6499,23 @@ export function initScene(el, api) {
     }, { each: dt => { fx.trail(m.position, 'fire', true); if (Math.random() < dt * 25) fx.emit(1, { p: m.position, r: .05, v: .2, life: rnd(.5, 1), size: .07, c: VER.lava, c2: VER.rock, k: 2.2, g: 8, drag: .5 }); } });   // its lava shed
     }
   }
+  // Mortar Cannon's look (cannonballista.ao; its tutorial video). It emerges (emerge_01) in dust for 0.25-1.2 s
+  // (emerge_dust), a pulse at 0.35 s for 0.1 s (emerge_pulse) and a flash over it (emerge_flash.epk: red in the video);
+  // each grenade it fires (attack_01-04 contact) with its muzzle flash (cb_muzzleFlash: mFlash01 / Burst / Quick / Power
+  // _Phys, crossbow_basic's warm flash and smoke) from the barrel's mouth, lobbed from there.
+  // note: the emerge flash's red and the cannon's sizes are the video's by eye; the counts and sizes the scene's
+  const MCN = { dust: 0x8a7f70, flash: 0xc0392b, pulse: 0xffffff };
+  function mcnRise(c) {
+    fx.emit(16, { p: { x: c.x, y: .1, z: c.z }, r: .6, v: 1.4, up: .8, life: rnd(.25, 1.2), size: .5, grow: 2, c: MCN.dust, smoke: true, a: .45, drag: 1.5 });
+    fx.glow({ x: c.x, y: .6, z: c.z }, 1.1, MCN.flash, .35, 2);
+    later(.35, () => fx.ring(c, .2, 1.1, MCN.pulse, .1, { a: .35, y: .3 }));
+  }
+  function mcnFire(m, a) {
+    const dx = Math.sin(a), dz = Math.cos(a);
+    fx.glow(m, .45, XBOLT.head, .1, 2); fx.ring(m, .05, .5, XBOLT.ring, .2, { a: .5, y: m.y });
+    fx.emit(8, { p: m, dir: V(dx * .6, 1, dz * .6), r: .1, v: 1.5, life: rnd(.5, .8), size: .3, grow: 2, c: XBOLT.smoke, smoke: true, a: .45, drag: 1.5 });
+    fx.emit(8, { p: m, dir: V(dx * .6, 1, dz * .6), r: .05, v: 3, life: rnd(.4, 1.2), size: .04, c: XBOLT.ember, c2: 'white', k: 2.2, g: 3, drag: 1.5 });
+  }
   const K = {
     projectile(S) {
       if (S.name === 'Molten Shower') return veMortar(S.at, S);   // from the enemy hit
@@ -6630,7 +6647,7 @@ export function initScene(el, api) {
         for (let k = 0; k < n; k++) { const a = (k - (n - 1) / 2) * fs, cs = Math.cos(a), sn = Math.sin(a); K.grenade({ ...S, one: true, at: { x: o.x + dx * cs + dz * sn, z: o.z + dz * cs - dx * sn } }); } return; }
       const P = S.P, c = S.at;
       const CL = partOf(S, 'ClusterGrenadeMiniPlayer'), EG = S.name === 'Explosive Grenade', FG = S.name === 'Flash Grenade', GG = S.name === 'Gas Grenade', GR = S.name === 'Grenade', CS = CL || GR, body = EG ? EGR.body : FG ? FGR.body : GG ? GGR.body : S.el;
-      lob(CS ? clusterShell(.11) : fx.orb(body, .11), S.origin ? V(S.origin.x, 1.5, S.origin.z) : hand(), V(c.x, .15, c.z), .55, 2.6, () => {
+      lob(CS ? clusterShell(.11) : fx.orb(body, .11), S.origin ? V(S.origin.x, S.origin.y ?? 1.5, S.origin.z) : hand(), V(c.x, .15, c.z), .55, 2.6, () => {
         // Oil Grenade: it bursts in its spray of oil when its fuse runs out or when it lands on an enemy (its description)
         // note: its bounce is not simulated
         const OIL = P.ground === 'oil', oil = () => { fx.explode(c, S.A, S.el, { soft: true }); for (const d of inside(c, S.A)) { expo(d, ELEM, expoMag(S)); d.wob = .6; } ground(P.ground, c, S.A, P.dur, S); };
@@ -6881,8 +6898,13 @@ export function initScene(el, api) {
       const su = S.dmg?.sum || {}, SPL = su.support_splinter_totem_X_times, gen = S.gen || 0, less = k => (1 + (su[k] || 0) / 100) ** gen;
       const mine = objs.filter(o => o.totemOf === S.name && !o.dead);
       if (SPL) { if (!gen) mine.forEach(o => o.die()); } else if (mine.length >= (F.dmg?.totems || 2)) mine[0].die();
-      const DE = S.name === 'Dark Effigy', c = S.at, f = DE ? makeEffigy(fx, DEFF.core) : makeTotem(fx, S.el, S.P.ballista, S.name === 'Artillery Ballista'), TS0 = { ...F, src: real ? 'totemHit' : 'totem', mult: F.mult * (S.totemMult || 1) * less('support_splinter_totem_damage_+%_final_each_splinter') }, R0 = (F.R || S.R || SIM.totemArea) * Math.sqrt(less('support_splinter_totem_area_of_effect_+%_final_each_splinter')), far = S.P.ballista || S.P.ranged;
-      const every = (real && F.dmg.speed ? 1 / F.dmg.speed : far ? 1 : 1.3) / less('support_splinter_totem_skill_speed_+%_final_each_splinter');
+      const DE = S.name === 'Dark Effigy', c = S.at, f = DE ? makeEffigy(fx, DEFF.core) : makeTotem(fx, S.el, S.P.ballista, S.name === 'Artillery Ballista', S.name === 'Mortar Cannon'), TS0 = { ...F, src: real ? 'totemHit' : 'totem', mult: F.mult * (S.totemMult || 1) * less('support_splinter_totem_damage_+%_final_each_splinter') }, R0 = (F.R || S.R || SIM.totemArea) * Math.sqrt(less('support_splinter_totem_area_of_effect_+%_final_each_splinter')), far = S.P.ballista || S.P.ranged;
+      // a grenade in a meta totem (Mortar Cannon): fired every its attack time while one of its stored uses is left, each
+      // recovering over its cooldown, recovered faster by the meta gem's own increased rate (its grenade_skill_cooldown
+      // _speed_+%, kept out of calc.js: the game's window leaves it out)
+      const GX = real && F.kind === 'grenade' && F.dmg.cooldown ? SK.skills[S.name]?.meta_support?.['grenade_skill_cooldown_speed_+%'] || 0 : null;
+      const GCD = GX != null && { id: 'totem' + rnd(1e9), cooldown: F.dmg.cooldown * (1 + F.dmg.cdInc / 100) / (1 + (F.dmg.cdInc + GX) / 100), uses: F.dmg.uses };
+      const every = (GCD ? F.dmg.useTime : real && F.dmg.speed ? 1 / F.dmg.speed : far ? 1 : 1.3) / less('support_splinter_totem_skill_speed_+%_final_each_splinter');
       if (gen) f.group.scale.setScalar(.8 ** gen);
       let acts = 0;
       const GT = su.support_greatwood_number_of_active_totems_in_base_radius_to_track, gwN = () => GT ? Math.min(su.support_greatwood_maximum_number_of_active_totems_in_radius_for_effects, objs.filter(o => o.totemOf && o !== e && !o.dead && dist(o.pos, e.pos) <= GT / 10).length) : 0;
@@ -6893,7 +6915,7 @@ export function initScene(el, api) {
       // you would, from where it stands) and fades. note: where the warrior stands is not in the data: up to 1.5 m out
       const AW = S.name === 'Ancestral Warrior Totem' && real && j >= 0;
       if (AW) f.group.traverse(m => { if (m.isMesh && m.material?.emissive) { m.material = m.material.clone(); m.material.emissive.set(SPECTRE); m.material.emissiveIntensity = .12; } });
-      if (DE) deRise(c); else { fx.ring(c, .2, 1.3, S.el, .4); fx.emit(18, { p: { x: c.x, y: .1, z: c.z }, r: .5, v: 1.5, up: 1.5, life: .6, size: .5, grow: 2, c: 'dust', smoke: true, a: .4 }); }
+      if (DE) deRise(c); else if (f.muzzle) mcnRise(c); else { fx.ring(c, .2, 1.3, S.el, .4); fx.emit(18, { p: { x: c.x, y: .1, z: c.z }, r: .5, v: 1.5, up: 1.5, life: .6, size: .5, grow: 2, c: 'dust', smoke: true, a: .4 }); }
       let wait = .5;
       me.totemAt = time;
       const e = { pos: f.group.position, fig: f, r: .4, dead: false, s: 0, shot: time, totemOf: S.name, embank: EMBANK[S.name] ? S.name : F.P?.spell ? 'Spell Totem' : null,
@@ -6905,12 +6927,13 @@ export function initScene(el, api) {
           if ((wait -= dt) > 0) return;
           if (sheet().totemOnShot && !(me.shotAt > e.shot)) return;   // Cannons, Ready!: it only uses its skill when you fire an Attack Projectile (once for each, no faster than it can)
           const d = DE ? near(e.pos, R0, chaosDotOn) : near(e.pos, far ? 12 : R0 + 1); if (!d) { wait = .2; return; }
+          if (GCD && !spend(GCD)) { wait = .1; return; }
           e.shot = time; wait = every / (F.P?.spell && sheet().totemCast ? 1 + sheet().totemCast * objs.filter(o => o.totemOf && !o.dead).length / 100 : 1);   // the tree's totem cast speed per summoned totem
           const k = dist(d.pos, e.pos) || 1, a0 = f.group.rotation.y = Math.atan2(d.pos.x - e.pos.x, d.pos.z - e.pos.z), n = far ? sh(F).projectiles || 1 : 1;
           const gw = gwN();
           const TS = gw ? { ...TS0, mult: TS0.mult * (1 + gw * su['damage_+%_final_per_totem_in_radius_from_support_greatwood'] / 100) } : TS0, R = R0 * Math.sqrt(1 + gw * (su['area_of_effect_+%_per_totem_in_radius_from_support_greatwood'] || 0) / 100);
           if (DE) effigyVolley(TS, e, R, every);
-          else if (F.kind === 'grenade') K.grenade({ ...TS, origin: { x: e.pos.x, z: e.pos.z }, at: { x: d.pos.x, z: d.pos.z } });
+          else if (F.kind === 'grenade') { const m = f.muzzle && (f.group.updateMatrixWorld(true), f.muzzle.getWorldPosition(V())); if (m) mcnFire(m, a0); K.grenade({ ...TS, origin: m ? { x: m.x, y: m.y, z: m.z } : { x: e.pos.x, z: e.pos.z }, at: { x: d.pos.x, z: d.pos.z } }); }
           else if (S.name === 'Artillery Ballista') artillery(TS, e, d, n, R);
           else if (far) for (let i = 0; i < n; i++) { const a = a0 + (i - (n - 1) / 2) * .12; shoot(TS, e.pos, Math.sin(a), Math.cos(a), { speed: 22, range: 13 }); }
           else if (AW) {
