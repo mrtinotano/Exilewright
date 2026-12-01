@@ -752,7 +752,8 @@ export function initScene(el, api) {
     if (!S.src && H) {
       if (crit && H.loseRageOnCrit) me.rage = Math.max(0, me.rage - rageMax() * H.loseRageOnCrit / 100);
       if (S.perfect && Math.random() * 100 < H.perfectEndurance) chargeBy('endurance', S);
-      if (D.combo?.strike && !(time < me.finality)) { me.combo = comboNow() + 1 + (D.combo.more || 0) + (Math.random() * 100 < D.combo.extra ? 1 : 0); me.comboAt = time; }
+      if (D.combo?.strike && !(time < me.finality)) { const c0 = comboNow(); me.combo = c0 + 1 + (D.combo.more || 0) + (Math.random() * 100 < D.combo.extra ? 1 : 0); me.comboAt = time;
+        const MJ = api.build().gems.findIndex(g => g.name === 'Mantra of Destruction'), MN = MJ >= 0 && base(MJ)?.dmg?.combo?.need; if (MN && c0 < MN && me.combo >= MN) modReady(); }   // Mantra of Destruction ready
     }
     const full = d.life >= d.max; d.by = S;
     if (full && own && D?.sum?.decimating_strike) { damage(d, d.max * rnd(.05, .3), S, true, true); fx.text(over(d), t('Decimating Strike'), css('physical'), .36); }   // Decimating Strike (KeywordPopups): a hit on a full life enemy removes 5-30% of its life before its damage
@@ -8642,8 +8643,42 @@ export function initScene(el, api) {
   };
   // Mantra of Destruction: its Empowered melee attacks (its number) gain its share of damage as extra chaos; each kill
   // with one grants a Purple Flame of Chayula (keywords.json: its share as extra chaos, stacking up to 10) for its secondary duration
+  // Its look (mantra_criticalbuff; its tutorial video): your Combo reaching what it needs, a violet flash on you
+  // (MantraOfDestructionReady comboReady: a ring glow for 0.65 s 0.1 / 0.05 / 1, a flash for 0.15 s, a blur for 0.25 s and
+  // lens flares for 0.125-0.5 s 0.17 / 0.1 / 1); used, at 0.375 of its action (its timeline) violet strings rising off you
+  // for 0.35-1 s and off your weapon for 0.35-1.25 s (silverStrings 0.28 / 0.1 / 1), a wave up for 0.25-0.35 s (waveUp
+  // 0.35 / 0.15 / 1), a half sphere blast for 0.625 s, a mark and dust on the ground for 3-4 s and your body flashing violet
+  // (criticalBuff_Gain_Skin 0.22 / 0.15 / 1); while it Empowers you a violet aura round you for 0.175-0.375 s at a time
+  // (criticalAura 0.44 / 0.3 / 1, its ribbons 0.28 / 0.1 / 1) and chaos ribbons off your weapon for 0.25-0.5 s
+  // (weaponChaos 0.27 / 0.15 / 1, its skin 0.27 / 0.15 / 1); the Empowered hit a flare at your weapon for 0.065-0.115 s
+  // and ribbons for 0.5 s (MantraOfDestructionBeam weaponCharge 0.23 / 0.1 / 1, 1 / 0.23 / 1). note: the counts and sizes
+  // are the scene's; the Purple Flames of Chayula it grants show only as their buff
+  const MOD = { ring: 0x180cff, flare: 0x2b19ff, string: 0x4719ff, wave: 0x5826ff, skin: 0x3726ff, aura: 0x704cff, chaos: 0x4426ff, charge: 0x3919ff, rib: 0xff3bff, dust: 0x2a2433 };
+  function modReady() {
+    const q = { x: pp.x, y: 1.1, z: pp.z };
+    fx.ring(pp, .3, 1.4, MOD.ring, .65, { a: .7, k: 2.2, y: 1 }); fx.flash(q, 0xffffff, 8, .15, 4); fx.ball(q, .7, MOD.flare, .25, 1.6);
+    for (let i = 0; i < 4; i++) fx.streak(V(q.x - rnd(.6, 1.2), q.y, q.z), V(q.x + rnd(.6, 1.2), q.y, q.z), MOD.flare, rnd(.125, .5), .04, .2);   // its lens flares
+  }
+  function modGain() {
+    const c = { x: pp.x, z: pp.z }, h = hand();
+    fx.emit(30, { p: { x: c.x, y: .2, z: c.z }, r: .4, h: 1.4, v: .3, up: 2.2, life: rnd(.35, 1), size: .035, c: MOD.string, c2: 'white', k: 2.6, drag: 1 });
+    fx.emit(14, { p: h, r: .12, v: .3, up: 1.6, life: rnd(.35, 1.25), size: .03, c: MOD.string, c2: 'white', k: 2.6, drag: 1 });
+    fx.ring(c, .2, 1.2, MOD.wave, rnd(.25, .35), { a: .6, k: 1.8, y: .4 }); fx.ball({ x: c.x, y: .3, z: c.z }, 1.2, MOD.wave, .625, .7);
+    fx.disc(c, 1.3, MOD.chaos, 3, { tex: 'cracks', a: .45, hold: .6 }); fx.emit(10, { p: { x: c.x, y: .2, z: c.z }, r: .8, v: .6, up: .3, life: rnd(3, 4), size: .5, grow: 1.6, c: MOD.dust, smoke: true, a: .4, drag: 1 });
+    me.skin = { at: time, hex: MOD.skin, dur: .5 };
+  }
+  function modLook(dt) {
+    if (!empower.some(e => e.type === 'mantra')) return;
+    if (Math.random() < dt * 4) fx.pillar(pp, rnd(.5, .65), 1.9, MOD.aura, rnd(.175, .375), .8);   // its aura (a cylinder round you)
+    if (Math.random() < dt * 24) fx.emit(1, { p: { x: pp.x, y: rnd(.3, 1.5), z: pp.z }, r: .3, v: .4, up: 1, life: rnd(.25, .5), size: .05, c: MOD.string, c2: 'white', k: 2.6, drag: 1 });
+    if (Math.random() < dt * 24) fx.emit(1, { p: hand(), r: .15, v: .3, up: .6, life: rnd(.25, .5), size: .09, c: MOD.chaos, c2: MOD.rib, k: 2.4, drag: 1 });   // its weapon
+  }
+  function modCharge() {
+    const h = hand(); fx.glow(h, 1.4, MOD.charge, rnd(.065, .115), 3); fx.flash(h, MOD.charge, 6, .1, 3);
+    fx.emit(12, { p: h, r: .15, v: 2.2, up: .5, life: .5, size: .04, c: MOD.rib, c2: MOD.charge, k: 2.6, drag: 2 });
+  }
   K.mantra = S => {
-    const st = S.dmg.stats; empower = empower.filter(e => e.type !== 'mantra');
+    const st = S.dmg.stats; empower = empower.filter(e => e.type !== 'mantra'); later(.375 * useTime(S), modGain);
     empower.push({ type: 'mantra', label: S.label, name: S.name, uses: st.skill_empowers_next_x_melee_attacks, s: durOf(S), pct: st['mantra_of_destruction_grant_all_damage_%_to_gain_as_chaos_with_attacks'], flame: st['mantra_of_destruction_purple_flame_all_damage_%_gained_as_chaos'], flameFor: st.base_secondary_skill_effect_duration / 1000 });
     say(t('{0} active', S.label), 'chaos');
   };
@@ -9542,7 +9577,7 @@ export function initScene(el, api) {
   function kaomLook(dt) {
     const on = me.kaom && time < me.kaom.until, k = kaomK = Math.max(0, Math.min(1, kaomK + (on ? dt * 4 : -dt * 2))), sk = me.skin, ch = time < (me.chayula?.until ?? -9);
     let w = sk ? Math.max(0, 1 - (time - sk.at) / sk.dur) : 0;
-    const bz = berserkLook(); convLook(dt); palmLook(dt); auraLook(dt); fpLook(dt); galvLook(dt); confluxLook(dt); eaRods(dt); drainLook(dt);
+    const bz = berserkLook(); convLook(dt); palmLook(dt); auraLook(dt); fpLook(dt); galvLook(dt); confluxLook(dt); eaRods(dt); drainLook(dt); modLook(dt);
     if (w) WG.set(sk.hex); else if (ch) { w = .6; WG.set(CHAYULA.skin); }   // Archon of Chayula's
     else if (bz) { w = bz; WG.set(BERSERK.skin); }   // Berserk: red over you while you have Rage
     const BR = empower.find(e => e.type === 'repeat' && e.name === 'Barrage');   // Barrage Empowering: your weapon glows
@@ -10109,7 +10144,7 @@ export function initScene(el, api) {
         else if (E.type === 'trisk' && P.spell && api.info(S.g).gem?.types?.includes('Cascadable')) { S.trisk = E; S.at = { x: pp.x, z: pp.z }; S.mult *= E.mult; S.A *= E.area; empower.splice(k, 1);
           lengthen(E, S); say(`${E.label}: ${S.label}`, 'fire'); }
         else if (E.type === 'fate' && !auto && S.name === E.spell) { S.mult *= E.mult; empower.splice(k, 1); say(`${E.label}: ${S.label}`, FATE); fx.glow({ x: pp.x, y: 1.2, z: pp.z }, 2.4, FATE, .6, 2.4); fx.ring(pp, .3, 1.5, FATE, .5); fx.emit(20, { p: { x: pp.x, y: .3, z: pp.z }, r: .4, h: 1.4, up: 1.4, life: .7, size: .14, c: FATE, c2: 'white', k: 1.8, drag: 1.5 }); }
-        else if (E.type === 'mantra' && P.attack && P.melee && hits) { S.mantra = E; if (spendEmp(E)) empower.splice(k, 1); }
+        else if (E.type === 'mantra' && P.attack && P.melee && hits) { S.mantra = E; modCharge(); if (spendEmp(E)) empower.splice(k, 1); }
         else if (E.type === 'temper' && P.attack && P.melee && hits) { S.combust = { T: E.T }; if (spendEmp(E)) empower.splice(k, 1); }
         else if (E.type === 'wave' && P.attack && P.shield && hits) { const c = { ...S.at }; later(.15, () => { fcWave(c, E.X.A); area(c, E.X.A, E.X); }); if (spendEmp(E)) empower.splice(k, 1); }
         // Ice-Tipped Arrows: its share of the attack's physical damage as cold (note: all of the hit's physical, its
