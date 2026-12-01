@@ -11447,6 +11447,7 @@ export function initScene(el, api) {
     if (sheet().owl) { const I = api.info({ name: 'Primal Bounty' }); b.push(one(I.icon, css('gold'), I.label, me.owls || 0)); }   // its Owl Feathers
     for (const E of empower) b.push(one(icon(E.name), css(E.el || 'gold'), E.label, E.uses > 1 ? E.uses : '', E.s));
     for (const B of buffs) b.push(one(B.img || icon(B.name), B.c, B.label, '', B.s));
+    if (me.fallen.length && me.reviveAt < Infinity) b.push(one(api.revive?.icon, css('gold'), api.revive?.name || '', '', me.reviveAt - time));   // Reforming Minions: your fallen Reviving Minions come back when it ends
     if (pup()) b.push(one(null, css('chaos'), t('Puppet Master'), me.pup.length, Math.max(...me.pup) - time));
     if (me.demon) b.push(one(icon(me.demon.name), css('fire'), me.demon.label, demon()));
     if (me.jade) b.push(one(icon('Encase in Jade'), css('cold'), t('Jade'), me.jade));

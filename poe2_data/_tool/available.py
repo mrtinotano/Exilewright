@@ -692,11 +692,14 @@ _generic = ({sid(m[f'Stat{i}']) for m in mods for i in range(1, 7) if m.get(f'St
             | {sid(x) for p in passives for x in p['Stats']}
             | {k for g in gems if g['kind'] == 'support' for d in [skills.get(g['name']) or {}] for k in [*d.get('constant', {}), *(k for lv in d.get('levels', {}).values() for k in lv)]})
 quality_generic = sorted({k for d in skills.values() for q in ('quality', 'alt_quality') for k in d.get(q, {}) if k in _generic})
+_rv = next(i for i, r in enumerate(buff_defs) if r['Id'] == 'minion_resummon_timer')
 save('skills.json', {'quality_generic': quality_generic, 'move_icon': 'Art/2DArt/SkillIcons/iconmoveonly.dds',   # the bar's Move, on left click by default (the game's icon; no table names it)
                      'charge_icons': {c: _buff_icon[c + '_charge'] for c in ('frenzy', 'power', 'endurance')},
                      # the Elemental Infusions you have: their buff's icon and name (BuffDefinitions), in every language
                      'infusions': {e: {'icon': _buff_icon[e + '_infusion'], 'name': buff_defs[k]['Name'], **tr(load_langs('BuffDefinitions'), k)}
                                    for e in ('fire', 'cold', 'lightning', 'verisium') for k in [next(i for i, r in enumerate(buff_defs) if r['Id'] == e + '_infusion')]},
+                     # Reforming Minions: the buff on you while your fallen Reviving Minions wait to Revive, its icon and name
+                     'revive': {'icon': _buff_icon['minion_resummon_timer'], 'name': buff_defs[_rv]['Name'], **tr(load_langs('BuffDefinitions'), _rv)},
                      # the icons of the ailments on you; frozen and electrocuted have none in BuffVisuals: the game's StatusFrozen /
                      # StatusElectrocuted art (no table names them; the PoE2 Wiki's status icons are the same)
                      # (and on an enemy, under its bar: Armour Break building up and Fully Broken Armour, Blinded, an Exposure, Covered in Oil)

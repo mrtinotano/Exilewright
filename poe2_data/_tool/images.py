@@ -12,7 +12,7 @@ paths |= {b['charm']['icon'] for b in items['bases'] if b.get('charm', {}).get('
 gems = json.load(open(os.path.join(ROOT, 'available', 'gems.json'), encoding='utf8'))
 paths |= {g['icon'] for g in gems if g.get('icon')} | {g['socket_icon'] for g in gems if g.get('socket_icon')} | {g['buff_icon'] for g in gems if g.get('buff_icon')}
 _sk = json.load(open(os.path.join(ROOT, 'available', 'skills.json'), encoding='utf8'))
-paths |= set(_sk.get('charge_icons', {}).values()) | {x['icon'] for x in _sk.get('infusions', {}).values()} | set(_sk.get('ailment_icons', {}).values()) | {_sk['move_icon'], _sk['archon_nature_icon']}   # the simulator's buffs and debuffs
+paths |= set(_sk.get('charge_icons', {}).values()) | {x['icon'] for x in _sk.get('infusions', {}).values()} | {_sk['revive']['icon']} | set(_sk.get('ailment_icons', {}).values()) | {_sk['move_icon'], _sk['archon_nature_icon']}   # the simulator's buffs and debuffs
 paths |= {f'art/textures/interface/2d/2dart/uiimages/ingame/hud/4k/orb_ward{k}.dds' for k in ('bg', 'fill')}   # the simulator's life orb: the rune of your Runic Ward over it, empty and lit
 paths.add('art/particles/fxlib/pbr/bark_clr.dds')   # the simulator's Barkskin: the bark over you
 paths.add('art/models/effects/supports/runicsupports/markofrepulsion/tex/maskedrunerarepower.dds')   # the simulator's Bitter Dead: the rune its cores leave

@@ -153,6 +153,19 @@
    "name_zh": "維里西姆灌注"
   }
  },
+ "revive": {
+  "icon": "Art/2DArt/BuffIcons/MinionReviveBuffIcon.dds",
+  "name": "Reforming Minions",
+  "name_es": "Esbirros reformados",
+  "name_pt": "Lacaios Reconstituídos",
+  "name_fr": "Reconstitution des Créatures",
+  "name_de": "Kreaturen wiederbeleben",
+  "name_ru": "Преобразование приспешников",
+  "name_ja": "ミニオン再構築中",
+  "name_ko": "소환수 재구성",
+  "name_th": "มิเนียนคืนร่าง",
+  "name_zh": "重組召喚物"
+ },
  "ailment_icons": {
   "ignite": "Art/2DArt/BuffIcons/buffonfire.dds",
   "chill": "Art/2DArt/BuffIcons/buffchilled.dds",
