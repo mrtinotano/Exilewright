@@ -3518,17 +3518,45 @@ export function initScene(el, api) {
     me.zealAt = time + K.cooldown; const els = Object.keys(K.hits), at = { x: S.at.x, z: S.at.z };
     later(monSkill(K.key).cast, () => { boom(at, SIM.area, { ...Z, src: 'minionHit', els, el: els[0], at, dmg: { ...Z.dmg, hits: K.hits, trig: [] }, mult: djMore(Z.dmg.stats) }); for (const d of inside(at, SIM.area)) expo(d, ELEM); });
   }
+  // the Mirage's look (mirage_archer; Mirage Archer's tutorial video): a see-through lime green figure of you (mirage_archer.epk:
+  // its edges glowing, light off its body for 0.3-0.7 s, sparks off its arms for 0.8 s and off its weapon; the green is the
+  // video's and its area ring's 0.5 / 1.15 / 0.25), a green ring under it every 1.5 s (mirage_area poison_ringwave). It
+  // appears in a burst of particles for 1.5 s, rings for 0.45 s, a shockwave for 0.25 s and a cloud for 0.7 s (appear_fx);
+  // it goes in a shimmer for 0.3 s, sparks for 1 s, particles for 0.8 s and rings for 0.6 s (disappear_fx).
+  // note: the counts and sizes are the scene's
+  const MIR = { body: 0x6fff37, glow: 0xb6ff8a, dark: 0x2f8f1a };
+  function mirIn(p) {
+    const q = { x: p.x, y: 1, z: p.z };
+    fx.emit(18, { p: q, r: .4, h: 1.4, v: 1.4, life: 1.5, size: .08, c: MIR.glow, c2: MIR.body, k: 2, drag: 2 });
+    fx.ring(p, 1.8, .1, MIR.body, .45, { a: .7, y: .2 }); fx.ring(p, 1.3, .1, MIR.glow, .45, { a: .5, y: .9 }); fx.ring(p, .2, 1.6, MIR.glow, .25, { a: .6, y: .3 });
+    fx.emit(8, { p: { x: p.x, y: .5, z: p.z }, r: .4, h: .8, v: .6, up: .3, life: .7, size: .6, grow: 1.6, c: MIR.dark, smoke: true, a: .35, drag: 1.5 });
+  }
+  function mirOut(p) {
+    fx.glow({ x: p.x, y: 1, z: p.z }, 1, MIR.glow, .3, 1.4);
+    fx.emit(20, { p: { x: p.x, y: 1, z: p.z }, r: .3, h: 1.4, v: .6, up: .6, life: 1, size: .04, c: MIR.glow, c2: 'white', k: 2.4, drag: 1 });
+    fx.emit(14, { p: { x: p.x, y: 1, z: p.z }, r: .3, h: 1.2, v: 1.8, life: .8, size: .07, c: MIR.body, k: 2, drag: 2 });
+    fx.ring(p, .1, 1.2, MIR.body, .6, { a: .6, y: .3 }); fx.ring(p, .1, .9, MIR.glow, .6, { a: .5, y: 1 });
+  }
   function mirage(name) {
     const M = onS(name), D = M && SK.skills[name], X = D && Object.values(D.meta_skill)[0];
     const js = M ? api.build().gems.map((_, j) => j).filter(j => api.usedBy(j) === M.g && base(j)?.dmg?.speed) : [];
     if (!js.length || time < me.mirAt?.[name]) return;
     (me.mirAt ||= {})[name] = time + X.constant._cooldown_ms / 1000;
-    const p = { x: pp.x, z: pp.z }, f = makeMinion(fx, 'arcane'), more = 1 + D.meta_support['support_lingering_mirage_damage_+%_final'] / 100; f.group.position.set(p.x, 0, p.z);
-    let wait = .3, k = 0;
+    const p = { x: pp.x, z: pp.z }, G = makeHumanoid(fx), more = 1 + D.meta_support['support_lingering_mirage_damage_+%_final'] / 100; G.group.position.set(p.x, 0, p.z); G.group.rotation.y = player.group.rotation.y;
+    G.setLook(api.look?.());
+    const dye = () => G.group.traverse(m => { if (!m.isMesh || m.userData.dyed || !m.material?.color) return; m.userData.dyed = true; m.material = m.material.clone(); m.material.color.set(MIR.body); m.material.emissive?.set(MIR.body); m.material.emissiveIntensity = .6; m.material.transparent = true; m.material.opacity = .55; m.castShadow = false; });   // its body loads later
+    mirIn(p);
+    let wait = .3, k = 0, ring = 0;
     // ponytail: the Mirage attacks from where it stands by moving you there for the use (aim reads your position), as Hollow Form's images
-    thing(f.group, (X.levels[M.g.level] || X.levels[1]).base_skill_effect_duration / 1000, { name, tick(dt) {
-      if ((wait -= dt) > 0) return; const j = js[k++ % js.length], d = near(p, SIM.projRange); wait = 1 / base(j).dmg.speed; if (!d) return;
-      asImage(p, () => use(j, { at: { x: d.pos.x, z: d.pos.z }, src: 'meta', more })); } });
+    thing(G.group, (X.levels[M.g.level] || X.levels[1]).base_skill_effect_duration / 1000, { name, tick(dt) {
+      G.update(dt, {}); dye();
+      if (Math.random() < dt * 12) fx.emit(1, { p: { x: p.x, y: rnd(.2, 1.7), z: p.z }, r: .3, v: .2, up: .3, life: rnd(.3, .7), size: .14, c: MIR.body, k: 1.6, a: .5, drag: 1 });   // its glow
+      if (Math.random() < dt * 8) fx.emit(1, { p: { x: p.x, y: rnd(1, 1.4), z: p.z }, r: .3, v: .3, up: .2, life: .8, size: .03, c: MIR.glow, c2: 'white', k: 2.4, drag: 1 });   // sparks off its arms
+      if ((ring -= dt) <= 0) { ring = 1.5; fx.ring(p, .4, .9, MIR.body, 1.5, { a: .35, y: .05 }); }
+      if ((wait -= dt) > 0) return; const j = js[k++ % js.length], d = near(p, SIM.projRange), b = base(j); wait = 1 / b.dmg.speed; if (!d) return;
+      G.group.rotation.y = Math.atan2(d.pos.x - p.x, d.pos.z - p.z); G.act(clipOf(b.P, b.kind, G.family()), .5);
+      asImage(p, () => use(j, { at: { x: d.pos.x, z: d.pos.z }, src: 'meta', more })); },
+      off() { mirOut(p); G.dispose(); } });
   }
   // a use by an image of you standing at p (aim reads your position): a leap or dash it starts lands at once where it
   // goes, never carrying you there
