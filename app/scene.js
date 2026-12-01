@@ -453,7 +453,7 @@ export function initScene(el, api) {
   // noEs: bleeding and poison, which bypass energy shield (keywords.json)
   function damage(d, n, S, quiet, noEs) {
     if (d.dead || !(n > 0)) return;
-    if (d.visage) { d.flash = .18; return damage(d.visage, n * d.share / 100, S, quiet, noEs); }
+    if (d.visage) { d.flash = .18; if (!quiet) floatN(d.visage, n * d.share / 100, S?.el || 'physical', { low: true }); return damage(d.visage, n * d.share / 100, S, quiet, noEs); }   // its share, shown on the original
     const got = Math.min(n, d.life + (noEs ? 0 : d.es)), src = S?.label || '?', B = byS[src] ||= { n: 0, x: 0 };
     stats.dealt += got; B.n += got; B.x++; lastHit = d; record('hit', src, d.mon.name, got, css(S?.el || 'physical'));
     d.flash = .18; if (!quiet) d.wob = Math.min(1, d.wob + .25 + 2 * Math.min(1, n / (d.max + d.maxEs)));
@@ -2137,7 +2137,8 @@ export function initScene(el, api) {
     const v = place(d.pos.x + rnd(-1, 1), d.pos.z + rnd(-1, 1), d.mon, d.level); if (!v) return;
     Object.assign(v, { visage: d, share: st['time_rip_damage_share_%'], until: time + DUR[a] * (a === 'freeze' ? S.dmg.ail.freezeTime : 1) });
     d.ripped = v.until;
-    const k = v.fig.sack; k.color.set(MOV.image); k.emissive.set(MOV.glow).multiplyScalar(.7); k.transparent = true; k.opacity = .65; v.fig.plate.visible = false;
+    v.gm = new THREE.MeshStandardMaterial({ color: MOV.image, emissive: MOV.glow, emissiveIntensity: .9, transparent: true, opacity: .6, depthWrite: false });   // the whole figure the image's glowing blue
+    v.fig.group.traverse(o => { if (o.isMesh && !o.material.transparent) o.material = v.gm; }); v.fig.plate.visible = false;
     mvWisps(v, 14, MOV.glow, rnd(.2, .4), .14);
   }
   const onsl = () => time < me.wildUntil || time < me.onsUntil || !!sheet().onsAlways || me.cu.some(u => u?.c.ons);   // Onslaught (Savage Fury's frenzy, the tree's on kill)
@@ -11298,7 +11299,7 @@ export function initScene(el, api) {
   function tickDummy(d, dt) {
     const f = d.fig, st = d.st;
     if (d.visage) {
-      if (time > d.until || d.visage.dead) { mvWisps(d, 12, MOV.fade, rnd(.725, 1.25), .14); mvWisps(d, 16, MOV.mote, rnd(.3, 3), .035); d.visage.ripped = 0; f.dispose(); dummies.splice(dummies.indexOf(d), 1); }   // fading
+      if (time > d.until || d.visage.dead) { mvWisps(d, 12, MOV.fade, rnd(.725, 1.25), .14); mvWisps(d, 16, MOV.mote, rnd(.3, 3), .035); d.visage.ripped = 0; d.gm.dispose(); f.dispose(); dummies.splice(dummies.indexOf(d), 1); }   // fading
       else if (Math.random() < dt * 6) mvWisps(d, 1, MOV.glow, rnd(.5, 1), .1);
       return;
     }
@@ -11370,7 +11371,7 @@ export function initScene(el, api) {
     const DZ = d.destab && time < d.destab.until;   // Infernal Cry: destabilised, aflame
     if (d.flash > 0) e.setRGB(.9, .3, .2).multiplyScalar(d.flash / .18);
     else if (st.ignite > 0 || DZ) e.setRGB(.45, .13, 0); else if (st.shock > 0) e.setRGB(.12, .15, .4); else if (ct) e.setRGB(...CONTAGION.skin); else if (ed) e.setRGB(...EDR.skin).multiplyScalar(.7 + .3 * Math.sin(time * 4 + d.ph)); else if (time < (d.drained || 0)) e.setRGB(...MDR.skin).multiplyScalar(.5); else if (st.poison > 0 || xd) e.setRGB(.1, .28, .04);   // (Mana Drain's Leech: MDR.skin)
-    else if (time < (d.ripped || 0)) e.setRGB(.06, .14, .4).multiplyScalar(.8 + .2 * Math.sin(time * 6 + d.ph));   // Moment of Vulnerability's: its visage stands
+    else if (time < (d.ripped || 0)) e.setRGB(.09, .22, .6).multiplyScalar(.8 + .2 * Math.sin(time * 6 + d.ph));   // Moment of Vulnerability's: its visage stands
     else if (st.chill > 0) e.setRGB(.05, .2, .35); else if (d.boils > 0) e.setRGB(...BOIL.skin).multiplyScalar(Math.min(1, .4 + d.boils * .15)); else e.setRGB(0, 0, 0);
     const p = { x: d.pos.x, y: .9 * d.sc, z: d.pos.z };
     cullSoul(d, dt);
