@@ -8794,7 +8794,7 @@ export function initScene(el, api) {
   const QPL = { locust: 0x4b2b13, bite: 0x18160a, blood: 0x8a0a0a, glow: 0xff0000 };
   let qpK = 1, qpCloud = null;
   function qpLook(dt) {
-    const on = !!onS("Queen's Procession") && !!(me.sprint || move?.roll);
+    const on = onS("Queen's Procession") && (me.sprint || move?.roll);
     qpK = on ? Math.max(0, qpK - dt / .5) : Math.min(1, qpK + dt / .75);
     if (on && !qpCloud) qpCloud = moths.add({ n: 260, r: .8, s: 1.5, wing: QPL.locust, grow: .25, from: time, at: () => ({ x: pp.x, y: .9, z: pp.z }), done: () => { const x = qpK >= 1; if (x) qpCloud = null; return x; } });
     if (qpK > 0 && qpK < 1 && Math.random() < dt * 30) fx.emit(1, { p: { x: pp.x, y: .3, z: pp.z }, r: .25, h: 1.4, v: .8, life: 1.2, size: .08, c: QPL.locust, smoke: true, a: .9, drag: 1 });
