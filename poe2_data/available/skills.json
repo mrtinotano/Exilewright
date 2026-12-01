@@ -97474,6 +97474,131 @@
    "weapons": [
     "Bows"
    ],
+   "part": {
+    "burst_poison_duration_ms": 3000
+   },
+   "part_levels": {
+    "1": {
+     "burst_radius": 15
+    },
+    "2": {
+     "burst_radius": 15
+    },
+    "3": {
+     "burst_radius": 16
+    },
+    "4": {
+     "burst_radius": 16
+    },
+    "5": {
+     "burst_radius": 17
+    },
+    "6": {
+     "burst_radius": 17
+    },
+    "7": {
+     "burst_radius": 18
+    },
+    "8": {
+     "burst_radius": 18
+    },
+    "9": {
+     "burst_radius": 19
+    },
+    "10": {
+     "burst_radius": 19
+    },
+    "11": {
+     "burst_radius": 20
+    },
+    "12": {
+     "burst_radius": 20
+    },
+    "13": {
+     "burst_radius": 21
+    },
+    "14": {
+     "burst_radius": 21
+    },
+    "15": {
+     "burst_radius": 22
+    },
+    "16": {
+     "burst_radius": 22
+    },
+    "17": {
+     "burst_radius": 23
+    },
+    "18": {
+     "burst_radius": 23
+    },
+    "19": {
+     "burst_radius": 24
+    },
+    "20": {
+     "burst_radius": 24
+    },
+    "21": {
+     "burst_radius": 25
+    },
+    "22": {
+     "burst_radius": 25
+    },
+    "23": {
+     "burst_radius": 26
+    },
+    "24": {
+     "burst_radius": 26
+    },
+    "25": {
+     "burst_radius": 27
+    },
+    "26": {
+     "burst_radius": 27
+    },
+    "27": {
+     "burst_radius": 28
+    },
+    "28": {
+     "burst_radius": 28
+    },
+    "29": {
+     "burst_radius": 29
+    },
+    "30": {
+     "burst_radius": 29
+    },
+    "31": {
+     "burst_radius": 30
+    },
+    "32": {
+     "burst_radius": 30
+    },
+    "33": {
+     "burst_radius": 31
+    },
+    "34": {
+     "burst_radius": 31
+    },
+    "35": {
+     "burst_radius": 32
+    },
+    "36": {
+     "burst_radius": 32
+    },
+    "37": {
+     "burst_radius": 33
+    },
+    "38": {
+     "burst_radius": 33
+    },
+    "39": {
+     "burst_radius": 34
+    },
+    "40": {
+     "burst_radius": 34
+    }
+   },
    "meta_support": null,
    "csd": "data/statdescriptions/specific_skill_stat_descriptions/poison_burst_arrow.csd"
   },

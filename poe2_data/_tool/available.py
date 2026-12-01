@@ -531,6 +531,14 @@ for g in sorted(gems, key=lambda g: g['source'] == 'gem_cutting'):   # skills go
     for i in more_sets:
         r = not radius and ss_tab[i]['Id'] not in parts and 'is_area_damage' in {sid(a) for a in ss_tab[i]['ImplicitStats']} and dict(zip(map(sid, ss_tab[i]['ConstantStats']), ss_tab[i]['ConstantStatsValues'])).get('active_skill_base_area_of_effect_radius')
         if r: const['active_skill_base_area_of_effect_radius'] = r; radius = rad('active_skill_base_area_of_effect_radius')
+    # Poisonburst Arrow's burst (a part without damage of its own: it poisons the enemies in its area as the arrow's hit
+    # would): its radius per gem level and its poison's duration (poison_duration_is_skill_duration)
+    for i in more_sets:
+        if ss_tab[i]['Id'].startswith('PoisonBurstArrowCloud'):
+            part.update(burst_poison_duration_ms=dict(zip(map(sid, ss_tab[i]['ConstantStats']), ss_tab[i]['ConstantStatsValues']))['base_skill_effect_duration'])
+            for r in ss_lvl.get(i, []):
+                v = dict(zip(map(sid, r['AdditionalStats']), r['AdditionalStatsValues'])).get('active_skill_base_area_of_effect_radius')
+                if v: part_levels.setdefault(r['GemLevel'], {})['burst_radius'] = v
     # His Winnowing Flame's pillars (a part of their own, no damage but the Ignite's): their area, spread and delay
     for i in more_sets:
         c = dict(zip(map(sid, ss_tab[i]['ConstantStats']), ss_tab[i]['ConstantStatsValues']))

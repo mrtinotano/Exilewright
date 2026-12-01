@@ -810,6 +810,7 @@ export function initScene(el, api) {
     if (d.dead) return true;
     const wasHeavy = d.st.stun > 0;
     if (real) afflict(d, S, raw, { crit, stunX, full }); else for (const a of S.ail) if (!A?.never?.[a]) inflict(d, a, S);
+    if (real && S.name === 'Poisonburst Arrow' && S.dmg?.part?.burst_radius) pbaBurst(d, S, raw, crit);
     if (real && !S.src && !wasHeavy && d.st.stun > 0 && sheet().cullHeavy && cull(d, S, true)) return true;   // the tree's: a hit that Heavy Stuns has Culling Strike
     const OX = crit && !S.src && D?.sum?.daze_self_on_critical_hit_for_X_ms; if (OX) { if (!(time < me.dazed)) say(t('Daze'), 'gold'); me.dazed = time + OX / 1000; }   // Overextend: a critical hit Dazes you
     if (crit && d.st.ignite > 0 && Math.random() * 100 < (D?.sum?.['refresh_ignite_duration_on_critical_strike_chance_%'] || 0)) d.st.ignite = Math.max(d.st.ignite, d.full?.ignite ?? DUR.ignite);   // Eternal Flame III: a critical hit refreshes its Ignite
@@ -1235,6 +1236,14 @@ export function initScene(el, api) {
     const EAx = S.P.spell && !S.src && time < me.earch ? 1 + EARCHON.ail / 100 : 1;   // Elemental Archon: more Flammability, Shock chance and Freeze buildup
     // the tree's ailments against a state of this enemy (calc.js ailVs): more magnitude ('eff') or duration ('dur')
     const VS = (a, w) => vsAil(A, a, w, d, S), IC = d.mon?.category === 'Construct' ? A.immobConstruct || 1 : 1;
+    // Tacati's Ire: its poison deals its damage faster per Rage you have (as much damage over a shorter time)
+    const PF = 1 + (S.dmg?.sum?.['faster_poison_%_per_current_rage'] || 0) * me.rage / 100;
+    // Escalating Toxins: Poison lasts longer per Poison you inflicted Recently, with its other increased duration
+    const PR = A.poisonRecent, PD = PR ? (1 + (PR.inc + Math.min(100, PR.per * (me.poisAt = (me.poisAt || []).filter(u => time - u <= RECENT)).length)) / 100) / (1 + PR.inc / 100) : 1;
+    // the poison the hit inflicts (its chance; below, with the other ailments); a burst's (o.burst: its base duration,
+    // Poisonburst Arrow's) sure, and nothing else of the hit
+    const poison = (sure, base) => { if (!N.poison && xa('poison', 'physical') + x('chaos') && (sure || roll((A.poison + (d.st.poison > 0 ? 0 : A.poisonFirst || 0) + (o.crit ? A.poisonCrit || 0 : 0)) * AC))) { inflict(d, 'poison', S, 1, can('poison') ? { physical: allD } : raw, { dur: base * A.poisonTime * VS('poison', 'dur') * PD / PF, eff: (A.poisonEffect + (d.st.poison > 0 ? 0 : (sheet().firstPoison || 0) / 100)) * VS('poison', 'eff') * PF * (d.st.bleed > 0 ? 1 + (S.dmg?.sum?.['mixed_maladies_poison_effect_+%_final_vs_bleeding'] || 0) / 100 : 1) }); me.poisAt?.push(time); } };   // Admixture, Poison III against the Bleeding
+    if (o.burst) return poison(true, o.burst);
     const AR = (['rare', 'unique'].includes(d.stat.rarity) ? A.ailRare || 1 : 1) * (!S.src && meIs.ShapeshiftedRecently() ? A.ailShift || 1 : 1) * (d.st.expo > 0 ? A.ailExpo || 1 : 1), AC = (A.ailChance || 1) * AR;   // the tree's increased chance to inflict ailments (bleeding, poison; ignite and shock have it in theirs)
     if (xa('ignite', 'fire') && (S.els.includes('fire') || can('ignite') || adds('ignite').length) && !N.ignite && !(d.noIgn > time)) {   // flammability: each hit adds some for a while, the total is the chance to ignite
       // Incendiary Shot: its ignite lasts longer for each of its pellets that hit this enemy
@@ -1298,11 +1307,7 @@ export function initScene(el, api) {
       + (!wasPinned && d.st.pin > 0 ? S.dmg?.sum?.['aggravate_bleeding_on_pin_chance_%'] || 0 : 0) + (d.curse && S.dmg?.sum?.aggravate_bleeding_when_inflicted_vs_cursed_enemy ? 100 : 0) + (d.st.pin > 0 && SU.aggravate_bleeding_when_inflicted_vs_pinned_enemy ? 100 : 0) + (A.bleedAgg ? 100 : 0) + (S.P.attack && o.crit ? S.dmg?.sum?.['aggravate_bleeding_on_attack_crit_chance_%'] || 0 : 0) + (S.empd ? S.dmg?.sum?.['aggravate_bleeding_on_exerted_attack_hit_chance_%'] || 0 : 0) + (d.jag > time ? S.dmg?.sum?.['aggravate_bleeding_when_inflicted_vs_enemies_on_jagged_ground_chance_%'] || 0 : 0);   // Blood Mage's Blood Barbs: on Cursed enemies; the tree's on attack critical hits
     if (AG && d.st.bleed > 0 && d.burn.bleed && !d.burn.bleed.agg && roll(AG)) { d.burn.bleed.agg = true; fx.text(over(d), t('Aggravated Bleeding'), css('blood'), .32);
       if (S.dmg?.wHit?.aggIgn && d.st.ignite > 0 && d.burn.ignite && !d.burn.ignite.agg) { d.burn.ignite.agg = true; fx.text(over(d), t('Aggravated Ignite'), css('fire'), .32); } }   // Saitha's Spear: the Ignites on the target too
-    // Tacati's Ire: its poison deals its damage faster per Rage you have (as much damage over a shorter time)
-    const PF = 1 + (S.dmg?.sum?.['faster_poison_%_per_current_rage'] || 0) * me.rage / 100;
-    // Escalating Toxins: Poison lasts longer per Poison you inflicted Recently, with its other increased duration
-    const PR = A.poisonRecent, PD = PR ? (1 + (PR.inc + Math.min(100, PR.per * (me.poisAt = (me.poisAt || []).filter(u => time - u <= RECENT)).length)) / 100) / (1 + PR.inc / 100) : 1;
-    if (!N.poison && xa('poison', 'physical') + x('chaos') && roll((A.poison + (d.st.poison > 0 ? 0 : A.poisonFirst || 0) + (o.crit ? A.poisonCrit || 0 : 0)) * AC)) inflict(d, 'poison', S, 1, can('poison') ? { physical: allD } : raw, { dur: DUR.poison * A.poisonTime * VS('poison', 'dur') * PD / PF, eff: (A.poisonEffect + (d.st.poison > 0 ? 0 : (sheet().firstPoison || 0) / 100)) * VS('poison', 'eff') * PF * (d.st.bleed > 0 ? 1 + (S.dmg?.sum?.['mixed_maladies_poison_effect_+%_final_vs_bleeding'] || 0) / 100 : 1) }), me.poisAt?.push(time);   // Admixture, Poison III against the Bleeding
+    poison(false, DUR.poison);
     if (roll(A.maim + (d.st.poison > 0 ? A.maimPoisoned : 0) + (d.st.bleed > 0 ? A.maimBleeding : 0)) || o.crit && A.maimCrit) inflict(d, 'maim', S, 1, null, { dur: MAIM.time, mag: MAIM.move + (A.maimMore || 0) });
     if (A.maimAfterPin && d.st.pin > 0) d.unpin = { s: A.maimAfterPin, S };   // maimed for a while once this Pin ends
     if (E.hit) expo(d, ELEM, E.hit * E.effect, (E.hitMs || DUR.expo * 1000) / 1000);
@@ -2674,6 +2679,15 @@ export function initScene(el, api) {
     for (let k = 0; k < 16; k++) { const a = rnd(TAU), l = rnd(.5, 1) * R; fx.streak(V(c.x, .3, c.z), V(c.x + Math.sin(a) * l, rnd(.2, 1.4), c.z + Math.cos(a) * l), GAR.ribbon, rnd(1.5, 2), .015, .8); }
     fx.emit(Math.floor(rnd(128, 257)), { p: q, r: .2, v: R * 1.4, up: 1.6, life: rnd(.5, 2.5), size: .035, c: GAR.drop, c2: 'white', k: 2, g: 4, drag: 1.5 });
     fx.emit(16, { p: q, r: R * .4, v: .8, up: .4, life: rnd(1.5, 2), size: .7, grow: 1.8, c: GAS.smoke, smoke: true, a: .35, drag: 1.5 });
+  }
+  // Poisonburst Arrow: the arrow's hit bursts (its burst part, keywords: "creates a burst of Poison on hit"), poisoning every
+  // enemy in its radius for its duration as the arrow's hit would (sure, its hit's damage), with nothing else of the hit.
+  // Its look is Gas Arrow's burst (both are bow_poison_burst's, its tutorial video). note: its radius without the build's
+  // area (a part's radius, as radOf)
+  function pbaBurst(d, S, raw, crit) {
+    const c = { x: d.pos.x, z: d.pos.z }, R = S.dmg.part.burst_radius / 10;
+    gaBurst(c, R);
+    for (const e of inside(c, R)) afflict(e, S, raw, { crit, burst: S.dmg.part.burst_poison_duration_ms / 1000 });
   }
   // a Poison Cloud (Gas Arrow's, Gas Grenade's: DI its cloud part) for its duration, its area growing its % a second up
   // to its most, up to its number of clouds; fire that touches it sets off its explosion part (XI)
