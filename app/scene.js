@@ -11120,11 +11120,46 @@ export function initScene(el, api) {
   // Magma Barrier: while on, its increased block chance (withCharms), and its lava fills over its charge-up time; a
   // block with your shield raised once it is full spends it on Magma Spray, its cone toward the attacker, and an
   // Endurance Charge
+  // Its look (shield_igneous_shield; no tutorial video): while the lava fills, your shield glows with it (igneous_charge
+  // pass, 1 / 0.37 / 0.1, as it fills here); full, it glows hot (block_Charge skin 1 / 0.61 / 0.2) and flares as it
+  // fills (IgneousShieldChargedFlare: streaks for 0.13-0.38 s, 1 / 0.33 / 0.08, strings for 0.12-1.25 s, 1 / 0.31 /
+  // 0.05). Its Magma Spray (explode.ao, from 1 m in front of you): a fiery spike out along its cone for 0.3 s (1 / 0.4
+  // / 0.15, stretched as it goes) and flames for 0.2-0.35 s, embers for 1-4 s, shimmering heat for 1.5-3 s, rocks for 2-4
+  // s, dust for 1.5-2.5 s and ribbons for 1.3-1.7 s, the ground scorched in its cone for 8 s (explosion_decal: near
+  // black, in at once and fading), a gust. note: the counts, sizes and the glow's growth with the lava are the scene's
+  const MAG = { charge: 0xff5e19, full: 0xff9b32, flare: 0xff5415, string: 0xff4e0c, spike: 0xff6726, flame: 0xff7a30, ember: 0xff6a1a, scorch: 0x0a0807, dust: 0x6a5a4a, rock: 0x3a2a20 };
   const magma = () => onS('Magma Barrier');
+  function magmaLook(dt) {
+    const q = magma() && player.shield(V()); if (!q) return void (me.lavaFull = false);
+    const full = me.lava >= 1;
+    if (full && !me.lavaFull) {   // its flare as it fills
+      fx.glow(q, 1.2, MAG.full, .3, 2.6);
+      fx.emit(14, { p: q, r: .1, v: 2.5, up: .5, life: rnd(.13, .38), size: .05, c: MAG.flare, c2: 'white', k: 2.6, drag: 2 });
+      fx.emit(10, { p: q, r: .1, v: 1, up: .6, life: rnd(.12, 1.25), size: .03, c: MAG.string, c2: MAG.full, k: 2.4, drag: 1.5 });
+    }
+    me.lavaFull = full;
+    const k = full ? 1 : me.lava || 0;
+    if (Math.random() < dt * (4 + 10 * k)) fx.glow(q, .25 + .35 * k, full ? MAG.full : MAG.charge, .2, 1 + 1.4 * k);
+    if (full && Math.random() < dt * 8) fx.emit(1, { p: q, r: .12, v: .1, up: .3, life: rnd(.4, .9), size: .03, c: MAG.ember, c2: MAG.full, k: 2.4, g: 1, drag: 1 });
+  }
+  function magmaBlast(dx, dz, R, half) {
+    const f = { x: pp.x + dx, z: pp.z + dz }, q = { x: f.x, y: .7, z: f.z }, a0 = Math.atan2(dz, dx);
+    const m = new THREE.Mesh(new THREE.CircleGeometry(1, 24, -half, 2 * half).rotateX(-Math.PI / 2), fx.darkMat(MAG.scorch, .75));   // its scorch
+    m.position.set(pp.x, .04, pp.z); m.rotation.y = Math.atan2(-dz, dx); m.scale.set(R, 1, R);
+    thing(m, 8, { tick(dt, e) { m.material.opacity = .75 * (1 - e.s / 8); }, off() { m.geometry.dispose(); m.material.dispose(); } });
+    fx.sector(pp, dx, dz, R, half, MAG.spike, .3, { a: .8, k: 2.4, grow: true }); fx.glow(q, 2.2, MAG.full, .3, 2.6); shake = Math.max(shake, .3);
+    for (let i = 0; i < 9; i++) { const a = a0 + rnd(-half, half) * .8, l = R * rnd(.6, 1); fx.streak(V(f.x, .6, f.z), V(pp.x + Math.cos(a) * l, rnd(.4, 1.2), pp.z + Math.sin(a) * l), MAG.spike, .3, .06, 1.2); }   // its spike
+    for (let i = 0; i < 24; i++) { const a = a0 + rnd(-half, half), l = R * Math.sqrt(rnd(.05, 1)); later(l / R * .12, () => fx.emit(2, { p: { x: pp.x + Math.cos(a) * l, y: .4, z: pp.z + Math.sin(a) * l }, r: .15, v: .6, up: 1.4, life: rnd(.2, .35), size: .4, grow: 1.6, c: MAG.flame, c2: MAG.full, k: 2.2, drag: 1 })); }
+    fx.emit(40, { p: q, dir: V(dx * R * 2, 1, dz * R * 2), r: .4, v: R * 1.2, up: 1.5, life: rnd(1, 4), size: .035, c: MAG.ember, c2: 'white', k: 2.6, g: 2, drag: 1.4 });
+    fx.emit(10, { p: { x: f.x, y: .3, z: f.z }, dir: V(dx * R, .3, dz * R), r: .5, v: .8, up: .4, life: rnd(1.5, 2.5), size: .7, grow: 2, c: MAG.dust, smoke: true, a: .35, drag: 1.5 });
+    fx.emit(6, { p: q, r: .6, v: .3, up: .6, life: rnd(1.5, 3), size: .8, grow: 1.5, c: MAG.flame, smoke: true, a: .08, drag: 1 });   // its shimmer of heat
+    for (let i = 0; i < 5; i++) { const a = a0 + rnd(-half, half) * .7, l = R * rnd(.4, .8); fx.streak(V(f.x, .8, f.z), V(pp.x + Math.cos(a) * l, rnd(1, 2), pp.z + Math.sin(a) * l), 'white', rnd(1.3, 1.7) * .4, .015, .6); }   // its ribbons
+    fx.shatter(f, { n: 8, c: MAG.rock, e: 0x551800, life: [2, 4] });
+  }
   function spray(d) {
     const S = magma(); if (!S || !(me.lava >= 1)) return;
     me.lava = 0; const l = dist(d.pos, pp) || 1, dx = (d.pos.x - pp.x) / l, dz = (d.pos.z - pp.z) / l, half = S.dmg.stats.igneous_shield_explosion_angle_degrees * Math.PI / 360;
-    fx.sector(pp, dx, dz, S.A, half, 'fire', .35, { grow: true, a: .7 }); for (const e of inside(pp, S.A)) if (inCone(pp, Math.atan2(dz, dx), half, e.pos)) hit(e, S);
+    magmaBlast(dx, dz, S.A, half); for (const e of inside(pp, S.A)) if (inCone(pp, Math.atan2(dz, dx), half, e.pos)) hit(e, S);
     chargeBy('endurance', S); say(S.label, 'fire');
   }
   const wouldTake = (c, a) => Object.fromEntries(Object.entries(a.hits).map(([el, [lo, hi]]) => [el, playerTakes(c, el, lo + Math.random() * (hi - lo), true, true, a.pen)]));   // a hit's damage as it would be after your defences
@@ -11744,7 +11779,7 @@ export function initScene(el, api) {
     // Primal Bounty (Spirit Walker, OWL): an Owl Feather every 4 s (its % faster), up to 3 ("Gain a Primal Owl Feather every
     // 4 seconds, up to a maximum of 3", stat_texts owl_feather_max_bonus_to_stack)
     const OW = sheet().owl; if (OW) { me.owlT = (me.owlT || 0) + dt * (1 + OW.faster / 100); if (me.owlT >= OWL.every) { me.owlT = 0; if ((me.owls || 0) < OWL.max) { me.owls = (me.owls || 0) + 1; hudT = 0; } } }
-    const MB = magma()?.dmg.stats; me.lava = MB ? Math.min(1, (me.lava || 0) + dt * 1000 / (MB.igneous_shield_charge_up_time_ms * (1 + MB['igneous_shield_charge_up_time_+%'] / 100))) : 0;
+    const MB = magma()?.dmg.stats; me.lava = MB ? Math.min(1, (me.lava || 0) + dt * 1000 / (MB.igneous_shield_charge_up_time_ms * (1 + MB['igneous_shield_charge_up_time_+%'] / 100))) : 0; magmaLook(dt);
     for (const S of remnantSkills()) { const R = REMNANT[S.name], s = rstats(S); if (R.spawn && time - (remnantAt[S.name] ?? -99) >= R.spawn(s) / 1000) { remnantAt[S.name] = time; remnant(S, around(pp, s.breach_flame_spawn_radius / 10)); } }   // Flames, Blooms
     const SP = me.spectral; if (SP && time - SP.at >= SP.wait) { me.spectral = null; for (let k = 0; k < SP.n; k++) later(k * SP.every, () => { const X = { ...SP.S, spent: 0 }; aim(X, near(pp, 15)?.pos ?? { x: pp.x + SP.S.dx, z: pp.z + SP.S.dz }); K.projectile(X); }); }   // Spectral Volley
     const LR = banner('life_regeneration_per_minute'); if (LR) me.life = gain(me.life, me.maxL, LR / 60 * dt);

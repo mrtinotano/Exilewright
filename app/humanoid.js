@@ -240,7 +240,7 @@ export function makeHumanoid(fx) {
   const PALM = .085, hip0 = jt.hips.position.clone();   // wrist to the middle of the palm; where the hips stand
   let UPPER = .27, FORE = .27 + PALM;   // shoulder to elbow, elbow to palm: the mannequin's once it is loaded
   const tip = new THREE.Object3D(), butt = new THREE.Object3D(), grip2 = new THREE.Object3D(), nock = new THREE.Object3D();
-  let made = [], orbs = [], fam = 'unarmed', stance = STANCE.unarmed, glow = null, string = null, lookKey = null, rig = null;
+  let shieldM = null, made = [], orbs = [], fam = 'unarmed', stance = STANCE.unarmed, glow = null, string = null, lookKey = null, rig = null;
 
   const put = (parent, geo, mat, x = 0, y = 0, z = 0) => { const m = new THREE.Mesh(geo, mat); m.position.set(x, y, z); m.castShadow = true; parent.add(m); made.push(m); return m; };
   const group = (parent, x = 0, y = 0, z = 0) => { const g = new THREE.Group(); g.position.set(x, y, z); parent.add(g); made.push(g); return g; };
@@ -383,7 +383,7 @@ export function makeHumanoid(fx) {
     // the other hand: a shield on the forearm, a focus over the palm, a quiver on the back
     if (off === 'Shields' || off === 'Bucklers') {
       const r = off === 'Shields' ? .3 : .19;
-      put(jt.elL, cyl(r, r, .035, 16).rotateZ(Math.PI / 2), off === 'Shields' ? M.wood : M.metal, .07, -.15, 0); put(jt.elL, ball(.07, 8, 6), M.metal, .09, -.15, 0);
+      shieldM = put(jt.elL, cyl(r, r, .035, 16).rotateZ(Math.PI / 2), off === 'Shields' ? M.wood : M.metal, .07, -.15, 0); put(jt.elL, ball(.07, 8, 6), M.metal, .09, -.15, 0);
     } else if (off === 'Foci') { const o = fx.orb('arcane', .05); o.position.set(0, -.12, .1); jt.haL.add(o); orbs.push(o); glow ||= o; }
     grips = { R: f !== 'unarmed' && !left, L: left || TWO_HANDS[f] || f === 'staff' && !off || off === 'Shields' || off === 'Bucklers' };
     if (left || off === 'Quivers') { const q = put(jt.chest, cyl(.05, .04, .5, 8), M.leather, -.1, .16, -.16); q.rotation.z = .5; for (let i = 0; i < 3; i++) put(jt.chest, cyl(.006, .006, .2, 4), M.metal, -.2 + i * .02, .42, -.16).rotation.z = .5; }
@@ -395,7 +395,7 @@ export function makeHumanoid(fx) {
     const key = [weapon, offhand].join();
     if (key === lookKey) return;
     lookKey = key;
-    for (const m of made) { m.parent?.remove(m); m.geometry?.dispose(); }
+    for (const m of made) { m.parent?.remove(m); m.geometry?.dispose(); } shieldM = null;
     for (const o of orbs) { o.parent?.remove(o); o.traverse(m => m.material?.dispose()); }   // their geometry is the effects' own
     string?.material.dispose(); made = []; orbs = [];
     equip(weapon, offhand);
@@ -447,6 +447,7 @@ export function makeHumanoid(fx) {
     // a second figure (Abyssal Apparition) takes its weapon trail out of the scene with it
     dispose() { root.parent?.remove(root); trail.parent?.remove(trail); trail.geometry.dispose(); trail.material.dispose(); },
     hand(v) { return tip.getWorldPosition(v); },
+    shield(v) { return shieldM ? shieldM.getWorldPosition(v) : null; },   // the shield's middle, if one is worn
     palms(a, b) { jt.haL.localToWorld(a.set(0, -PALM, 0)); jt.haR.localToWorld(b.set(0, -PALM, 0)); },   // the middle of the left and right palms
     ends(a, b) { tip.getWorldPosition(a); butt.getWorldPosition(b); },   // a quarterstaff's two ends
     eye(v, s) { return jt.head.localToWorld(v.set(s * .035, .09, .1)); },   // left (-1) or right (1) eye, roughly
