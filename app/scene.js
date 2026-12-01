@@ -3538,10 +3538,11 @@ export function initScene(el, api) {
   // that explode in the next part's area (Ruzhan's Fury).
   // Kelari's Deception leaves a clone for its duration, which explodes when it is used again, with its more damage per use
   // in a row; Navira's Fracturing hits the enemies standing on Chilled Ground within its radius of her; Navira's Well
-  // starts your energy shield's recharge at once; a Command to Navira grants her gem's increased mana regeneration for
-  // her wave's duration (Navira's Calming); Ruzhan deals his gem's more damage per damaging skill you used Recently.
+  // starts your energy shield's recharge at once; a Command to Navira grants you her gem's increased mana regeneration for
+  // her wave's duration if you stand within its radius of her (Navira's Calming); Navira's Embrace raises a bubble about
+  // you (navBubble); Ruzhan deals his gem's more damage per damaging skill you used Recently.
   // note: not in the data, so left out: the delay of Ruzhan's Brand (it explodes as it is placed), how many runes Ruzhan's
-  // Trap spreads, what Navira's Embrace absorbs, whether Navira's Fracturing
+  // Trap spreads, whether Navira's Fracturing
   // uses up the ground (it stays)
   // Navira's Fracturing's look (chilled_grd_burst.pet): each patch of Chilled Ground it fractures bursts over its area,
   // a white flash for 0.25-0.45 s, a pale cyan ring for 0.7 s (nova_ring_glow 0.65 / 1 / 1), aqua splashes for 1-1.6 s
@@ -3579,6 +3580,47 @@ export function initScene(el, api) {
       fx.ring(o, o.r * .6, o.r, OAS.drip, .5, { a: .6 }); fx.emit(Math.round(10 + o.r * 6), { p: { x: o.x, y: .1, z: o.z }, r: o.r, v: .3, up: 1, life: rnd(.5, 2), size: .06, c: OAS.spark, c2: 'white', k: 2, drag: 1 });
     }
   }
+  // Navira's Calming: a Command to Navira sends out her wave in its radius about her; standing in it you gain her gem's
+  // increased mana regeneration for its duration. Its look (water_nova.pet): a ring for 1 s (nova_ring 0.885 / 1 / 1),
+  // droplets for 0.5-1 s (nova_driplets 0.9 / 1 / 1) and blue sparkles for 0.5-2 s (nova_sparkles 2 / 3.47 / 5); on you
+  // (regeneration_buff.epk, regen_buff.pet) a deep blue restoring glow for 0.3-0.5 s (regen_restore 0.1 / 0.215 / 1.25)
+  // and sparkles at your chest while it lasts. note: the counts and sizes are the scene's
+  const NAV = { ring: 0xe1ffff, drip: 0xe5ffff, spark: 0x65b0ff, restore: 0x142bff, water: 0x49ffcc, bubble: 0x72f3ff };
+  function navCalm(e, ost) {
+    const W = monSkill('PassiveTriggeredManaWaveWaterDjinn').sets[0].const, R = W.active_skill_base_area_of_effect_radius / 10, c = { x: e.pos.x, z: e.pos.z };
+    fx.ring(c, .2, R, NAV.ring, 1, { a: .7, k: 2 }); fx.emit(16, { p: { x: c.x, y: .3, z: c.z }, r: .3, v: R * 1.6, flat: true, life: rnd(.5, 1), size: .05, c: NAV.drip, k: 1.4 });
+    fx.emit(12, { p: { x: c.x, y: .5, z: c.z }, r: R * .6, v: .5, up: .6, life: rnd(.5, 2), size: .04, c: NAV.spark, c2: 'white', k: 2.4, drag: 1.5 });
+    if (dist(pp, c) > R + SIM.body) return;
+    me.navira = { until: time + W.base_skill_effect_duration / 1000, v: ost['water_djinn_mana_wave_mana_regeneration_rate_+%'] || 0 };
+    fx.glow({ x: pp.x, y: 1.1, z: pp.z }, .9, NAV.restore, rnd(.3, .5), 2);
+    const U = me.navira.until; for (let t = .25; t < W.base_skill_effect_duration / 1000; t += .25) later(t, () => me.navira?.until === U && fx.emit(1, { p: { x: pp.x, y: 1.2, z: pp.z }, r: .25, v: .3, up: .4, life: rnd(.5, 2), size: .04, c: NAV.spark, c2: 'white', k: 2.4, drag: 1 }));   // its sparkles at your chest
+  }
+  // Navira's Embrace: Navira raises a bubble in its radius about you for its duration (its base and its level's, added);
+  // while you stand in it, it takes its share of the damage of each hit from an enemy outside it, up to its life (its share
+  // per 100 of your maximum mana). Broken by damage, it collapses into Chilled Ground of its secondary radius for its
+  // secondary duration. Its look (water_bubble.ao: the temporal bubble's sphere, bubble_02 / bubble_add 0.45 / 0.956 / 1):
+  // it opens in a splash of water ribbons for 0.8-1.2 s (bubble_open: water_splash 0.86 / 3 / 2.4), water runs over it
+  // with sparkles (bubble_idle), it fades over 1.5 s at its end, and bursts in a splash (bubble_burst).
+  // note: where it stands is the scene's (where you are as Navira finishes); the counts and sizes are the scene's
+  function navBubble(s, ost) {
+    const K = s.const, R = K.active_skill_base_area_of_effect_radius / 10, c = { x: pp.x, z: pp.z }, dur = (K.base_skill_effect_duration + djScale(s, 'base_skill_effect_duration', ost)) / 1000;
+    const m = new THREE.Mesh(new THREE.SphereGeometry(R, 32, 16, 0, TAU, 0, Math.PI / 2), new THREE.MeshBasicMaterial({ color: NAV.bubble, transparent: true, opacity: .16, depthWrite: false, blending: THREE.AdditiveBlending, side: THREE.DoubleSide }));
+    m.position.set(c.x, 0, c.z);
+    const splash = n => fx.emit(n, { p: { x: c.x, y: R * .6, z: c.z }, r: R * .8, v: 2, up: 2, life: rnd(.8, 1.2), size: .08, c: NAV.water, k: 1.4, g: 6, drag: .5 });
+    splash(30); fx.ring(c, .3, R, NAV.water, .6, { a: .6 });
+    if (me.bubble) me.bubble.e.dead = true;
+    const B = me.bubble = { c, R, hp: me.maxM * K['water_djinn_water_bubble_health_per_100_mana_on_target'] / 100, share: K['water_djinn_water_bubble_absorb_damage_%_enemy_outside_bubble'] / 100,
+      pop() { if (me.bubble !== B) return; me.bubble = null; B.e.dead = true; splash(40); fx.glow({ x: c.x, y: 1, z: c.z }, R, NAV.water, .2, 2); ground('chilled', c, K.active_skill_base_secondary_area_of_effect_radius / 10, K.base_secondary_skill_effect_duration / 1000, null); } };
+    B.e = thing(m, dur, { name: "Navira's Embrace", tick(dt, e) {
+      m.material.opacity = .16 * clamp((e.dur - e.s) / 1.5, 0, 1);   // fading at its end
+      if (Math.random() < dt * 10) { const a = rnd(TAU), h = rnd(Math.PI / 2); fx.emit(1, { p: { x: c.x + Math.cos(a) * Math.cos(h) * R, y: Math.sin(h) * R, z: c.z + Math.sin(a) * Math.cos(h) * R }, v: .2, life: rnd(.5, 2), size: .05, c: Math.random() < .5 ? NAV.spark : NAV.water, c2: 'white', k: 2, g: 1 }); } },
+      off() { if (me.bubble === B) me.bubble = null; } });
+  }
+  // the share of a hit's damage from enemy d that your bubble takes (Navira's Embrace), its life spent
+  function bubbleTakes(d, n) {
+    const B = me.bubble; if (!B || !(n > 0) || dist(pp, B.c) > B.R || dist(d.pos, B.c) <= B.R) return 0;
+    const x = Math.min(B.hp, n * B.share); B.hp -= x; if (B.hp <= 0) B.pop(); return x;
+  }
   const damaging = S => Object.keys({ ...S.dmg?.hits, ...S.dmg?.dot }).length > 0;
   const djMore = st => 1 + (st['djinn_damage_+%_final_per_number_of_damaging_skills_my_parent_has_used_recently'] || 0) * used.filter(u => u.dmg && !u.cmd && time - u.t <= RECENT).length / 100;   // Ruzhan's
   function djinnCast(S) {
@@ -3590,11 +3632,12 @@ export function initScene(el, api) {
     const KJ = key === 'HandSlamSandDjinn' && kjStage(S), TP = key === 'ExplosiveTeleportSandDjinn', CL = TP && me.djClone, seq = CL && !CL.dead ? CL.n + 1 : 0;
     if (KJ && me.kj) { me.kj.until = time + C.cast + .2; later(Math.max(0, C.cast - KJF), () => { if (me.kj) me.kj.fall = time; }); }
     if (TP) later(C.cast * .35, () => { if (e.dead) return; const o = { x: e.pos.x, z: e.pos.z }; kelWarp(o); me.djClone = kelClone(o, sets[0].const.base_skill_effect_duration / 1000, S.name); me.djClone.n = seq; e.pos.x = at.x; e.pos.z = at.z; kelWarp(at); });   // Kelari's Deception: she teleports to the target, her clone left where she stood
-    if (C.owner === 'Navira, the Last Mirage') { me.navira = { until: time + monSkill('PassiveTriggeredManaWaveWaterDjinn').sets[0].const.base_skill_effect_duration / 1000, v: ost['water_djinn_mana_wave_mana_regeneration_rate_+%'] || 0 }; fx.ring(e.pos, .3, 2.5, 'cold', .5); }
+    if (C.owner === 'Navira, the Last Mirage') navCalm(e, ost);
     later(C.cast, () => {
       if (e.dead) return;
       if (key === 'KnifeThrowSandDjinn') return kbThrow(e, at, r0, part(0), part(1), rad(sets[1]), sets[0].const.djinn_knife_throw_number_of_knives_created);
       if (key === 'ChilledGroundOasisConvertWaterDjinn') navOasis(e, sets[0], ost);
+      if (key === 'WaterBubbleWaterDjinn') navBubble(sets[0], ost);
       if (key === 'ESRechargeForceRestartWaterDjinn') { me.esEarly = 1e9; me.navWell = { until: time + sets[0].const.base_skill_effect_duration / 1000, v: djScale(sets[0], 'djinn_granted_energy_shield_recharge_rate_+%', ost) }; }   // Navira's Well: your energy shield recharging at once, its increased rate for its duration
       if (seq) { const X = part(0), c = { x: CL.pos.x, z: CL.pos.z }; kelBlast(c, r0); kelShatter(c); area(c, r0, { ...X, mult: X.mult * (1 + sets[0].const['djinn_damage_+%_final_per_teleport_in_sequence'] * seq / 100) }); CL.dead = true; }
       sets.forEach((s, i) => { const X = part(i), n = s.const?.base_number_of_projectiles; if (!X) return;
@@ -11917,7 +11960,7 @@ export function initScene(el, api) {
     // (KeywordPopups MountainsTeachings); the hit loses one
     const MO = time < me.mountUntil && me.mount > 0 && sheet().mountain; if (MO && --me.mount <= 0) me.mountUntil = 0;
     { const FW = dfl && sheet().uDef?.wardenDefl, o = FW && objs.find(o => o.companion && !o.dead && o.segs?.[0].life > 0); if (o) { const k = FW / 100; o.segs[0].hurt(total * k); total *= 1 - k; chaos *= 1 - k; } }   // Forgotten Warden: its share of a deflected hit from your Companion's life first
-    const RT = tempered(d), DH = sheet().delayHit, k = (1 + (DH?.less || 0) / 100) * (MO && total <= me.maxL * MO.upTo / 100 ? 1 + MO.taken / 100 : 1); hurt(total * RT * k, chaos * RT * k, top, crit, d, true);
+    const RT = tempered(d), DH = sheet().delayHit, k0 = (1 + (DH?.less || 0) / 100) * (MO && total <= me.maxL * MO.upTo / 100 ? 1 + MO.taken / 100 : 1), BT = bubbleTakes(d, total * RT * k0), k = k0 * (BT ? 1 - BT / (total * RT * k0) : 1); hurt(total * RT * k, chaos * RT * k, top, crit, d, true);   // less what Navira's Embrace takes
     if (DH?.later) later(4, () => !(me.safe > 0) && hurt(total * RT * DH.later / 100, chaos * RT * DH.later / 100, top, false, d, true));
     // Recoup: its shares of what the hit dealt you (of the physical damage your armour prevented), over its time
     const RC = sheet().recoup, el = ELEM.reduce((t, e) => t + (dealt[e] || 0), 0);
