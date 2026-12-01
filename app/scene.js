@@ -3542,6 +3542,23 @@ export function initScene(el, api) {
   // note: not in the data, so left out: the delay of Ruzhan's Brand (it explodes as it is placed), how many runes Ruzhan's
   // Trap spreads, what Navira's Embrace absorbs, Navira's Oasis, the recharge rate of Navira's Well, whether Navira's Fracturing
   // uses up the ground (it stays)
+  // Navira's Fracturing's look (chilled_grd_burst.pet): each patch of Chilled Ground it fractures bursts over its area,
+  // a white flash for 0.25-0.45 s, a pale cyan ring for 0.7 s (nova_ring_glow 0.65 / 1 / 1), aqua splashes for 1-1.6 s
+  // (water_splash 0.86 / 3 / 2.4), droplets for 0.75-1.25 s (nova_driplets 0.9 / 1 / 1), blue sparkles for 0.5-2 s
+  // (nova_sparkles 2 / 3.47 / 5), threads of ice for 0.6-2.6 s, snow for 1-5 s, smoke for 2-3 s and ice shards
+  // lying on the ground for 2-6 s (impact_debris: mp_grdShatter). note: the counts and sizes are the scene's
+  const NFR = { ring: 0xa5ffff, splash: 0x49ffcc, drip: 0xe5ffff, spark: 0x65b0ff, snow: 0xf2faff, smoke: 0xdfe9f2 };
+  function nfBurst(g) {
+    const c = { x: g.x, z: g.z }, R = g.r, at = { x: c.x, y: .4, z: c.z };
+    fx.glow(at, R * .45, 0xffffff, rnd(.25, .45), 1.4); fx.ring(c, .2, R, NFR.ring, .7, { a: .8, k: 2.2 }); fx.shards(c, R * .9, .3);
+    fx.emit(14, { p: at, r: R * .5, v: 2.5, up: 4, life: rnd(1, 1.6), size: .08, c: NFR.splash, k: 1.3, g: 6, drag: 1 });
+    fx.emit(20, { p: at, r: R * .5, v: 2, up: 3, life: rnd(.75, 1.25), size: .04, c: NFR.drip, k: 1.2, g: 6, drag: 1 });
+    fx.emit(16, { p: at, r: R * .6, v: 1, up: 1, life: rnd(.5, 2), size: .04, c: NFR.spark, c2: 'white', k: 2.4, drag: 1.5 });
+    fx.emit(10, { p: at, r: R * .4, v: 3, up: 1.5, life: rnd(.6, 2.6), size: .03, c: NFR.ring, k: 1.4, drag: 2 });
+    fx.emit(24, { p: at, r: R * .7, v: .6, up: .4, life: rnd(1, 5), size: .05, c: NFR.snow, k: 1, g: .3, drag: 1 });
+    fx.emit(8, { p: { x: c.x, y: .2, z: c.z }, r: R * .6, v: .5, up: .3, life: rnd(2, 3), size: .8, grow: 2, c: NFR.smoke, smoke: true, a: .3, drag: 1.5 });
+    fx.shatter({ x: c.x, z: c.z }, { n: Math.round(6 + R * 4), life: [2, 6] });
+  }
   const damaging = S => Object.keys({ ...S.dmg?.hits, ...S.dmg?.dot }).length > 0;
   const djMore = st => 1 + (st['djinn_damage_+%_final_per_number_of_damaging_skills_my_parent_has_used_recently'] || 0) * used.filter(u => u.dmg && !u.cmd && time - u.t <= RECENT).length / 100;   // Ruzhan's
   function djinnCast(S) {
@@ -3560,7 +3577,7 @@ export function initScene(el, api) {
       if (seq) { const X = part(0), c = { x: CL.pos.x, z: CL.pos.z }; kelBlast(c, r0); kelShatter(c); area(c, r0, { ...X, mult: X.mult * (1 + sets[0].const['djinn_damage_+%_final_per_teleport_in_sequence'] * seq / 100) }); CL.dead = true; }
       sets.forEach((s, i) => { const X = part(i), n = s.const?.base_number_of_projectiles; if (!X) return;
         if (n > 1) { for (let k = 0; k < n; k++) later(k < n / 2 ? 0 : .35, () => { const a = Math.atan2(at.x - e.pos.x, at.z - e.pos.z) + rnd(-.35, .35); shoot(X, { x: e.pos.x, z: e.pos.z }, Math.sin(a), Math.cos(a)); }); return; }
-        later(i * .4, () => { if (key === 'ChilledGroundBurstWaterDjinn') { for (const d of inside(e.pos, r0)) if (grounds.some(g => !g.dead && g.type === 'chilled' && dist(g, d.pos) <= g.r)) { fx.explode(d.pos, 1, X.el, {}); hit(d, X); } } else if (TP) { kelBlast(at, r0); area(at, r0, X); } else if (KJ) kjSlam(r0 * Math.sqrt(1 + KJ.area / 100), { ...X, mult: X.mult * KJ.more }); else boom(at, Math.max(rad(s), r0) || SIM.area, X); }); });
+        later(i * .4, () => { if (key === 'ChilledGroundBurstWaterDjinn') { const ds = inside(e.pos, r0), done = new Set(); for (const g of grounds) { const on = !g.dead && g.type === 'chilled' && ds.filter(d => !d.dead && dist(g, d.pos) <= g.r); if (on?.length) { nfBurst(g); for (const d of on) if (!done.has(d)) { done.add(d); hit(d, X); } } } } else if (TP) { kelBlast(at, r0); area(at, r0, X); } else if (KJ) kjSlam(r0 * Math.sqrt(1 + KJ.area / 100), { ...X, mult: X.mult * KJ.more }); else boom(at, Math.max(rad(s), r0) || SIM.area, X); }); });
       if (key === 'MeteorFireDjinn') { e.pos.x = at.x; e.pos.z = at.z; }   // Ruzhan's Reckoning: he teleports there
     });
     say(S.label, S.el);
