@@ -8680,6 +8680,83 @@ export function initScene(el, api) {
       if (underCull(d, S)) hviBurst(d, S); else { d.vile = { until: time + durOf(S), S }; hviMark(d); }
     });
   };
+  // Lightning Warp (its text): at its contact (lightning_warp.atl: 0.425 of its 0.5 s, fit to its cast time) the enemy
+  // nearest your aim, if under the Culling Strike threshold, you teleport into and it explodes: destroyed, its lightning
+  // hit over its area round it and Shocked Ground there for its secondary duration; otherwise it takes its debuff for its
+  // duration, doing the same if it falls under the threshold meanwhile (tickDummy). Either way it leaves a Lightning
+  // Infusion (note: where, not in its text: at the enemy). With no enemy there, only its whiff. note: its use on Ball
+  // Lightning's projectiles is not simulated
+  K.lwarp = S => {
+    const d = near(S.at, SIM.snap), T = .85 * useTime(S); lwSurge(T);
+    later(T, () => {
+      if (!d || d.dead) return lwWhiff(d ? d.pos : S.at);
+      infRemnant('lightning', around(d.pos, 1));
+      if (underCull(d, S)) lwBurst(d, S); else { d.lwarp = { until: time + durOf(S), S }; lwMark(d); }
+    });
+  };
+  function lwBurst(d, S) {
+    const c = { x: d.pos.x, z: d.pos.z }, from = { x: pp.x, z: pp.z }; d.lwarp = null;
+    lwUp(from, c); pp.x = c.x; pp.z = c.z;   // into its body
+    culled(d, S); lwBlast(c, S.A); area(c, S.A, S);
+    ground('shocked', c, S.A, (S.dmg?.stats?.base_secondary_skill_effect_duration || 0) / 1000 || GROUND_TIME.shocked, S);
+  }
+  // Lightning Warp's look (its tutorial video; lightning_lightning_warp and lightning_warp_02: their .ao and pets).
+  // Casting, lightning gathers at your hands and a surge rises about you till its contact (surgeChargingCore, surgeWave).
+  // Its debuff (marker.pet): a spinning flash for 0.2 s, a shimmering ring for 0.4 s, a ring for 0.35 s, a blur for 0.25 s,
+  // 16 bolts dropping for 0.15-0.55 s and a flash for 0.17 s; a blue light over the enemy while it lasts (the video). A
+  // whiff (whiff.pet): 64-128 sparks and 8-16 strings for 0.35-1.25 s, 8 bolts dropping for 0.15-0.35 s. Leaving (warp_up):
+  // a beam of light up for 0.35 s, caustics for 0.3 s, sparkles rising for 0.5-1 s, a line of lightning to where you land,
+  // dust blown out for 1.5 s. Landing (warp_down): a blast for 0.12 s, two bolts for 0.2 s, beams of light for 0.35-0.5 s,
+  // dust; its body bursts (explosion.pet: blood, 3 gibs for 6-10 s, a ring of blood) and its lightning explodes
+  // (lightning_explosion.pet: a shimmering ring for 0.4-0.8 s, caustics for 1.5 s, a blur for 0.25 s, a glowing wave for
+  // 0.6-1 s and a multiple wave for 1 s, a boom glow for 0.17 s, 64-128 sparks for 1.5-3 s, 2 rings for 0.32-0.38 s, a
+  // sphere for 0.5 s, 16-32 bolts dropping for 0.15-0.55 s, 8 flares for 0.25-0.55 s, its decal for 7.5-12.5 s: the
+  // video's dark scorched ground with cracks out to its area), then its Shocked Ground. note: its colours are Lightning
+  // Bolt's, counts and sizes the scene's
+  function lwSurge(T) {
+    thing(new THREE.Group(), T, { tick(dt, e) { const h = hand(), k = e.s / T;
+      if (Math.random() < dt * 25) fx.glow(h, .2 + .3 * k, LBT.bolt, .08, 2.2);
+      if (Math.random() < dt * 12) fx.bolt(h, h.clone().add(V(rnd(-.4, .4), rnd(-.4, .4), rnd(-.4, .4))), LBT.arc, rnd(.1, .2), .015, .2);
+      if (k > .3 && Math.random() < dt * 4) fx.ring({ x: pp.x, z: pp.z }, .2, .8, LBT.spark, rnd(.4, .7), { a: .35, k: 1.6, y: rnd(.2, 1.6) });
+    } });
+  }
+  function lwDrops(p, n, life) {
+    for (let i = 0; i < n; i++) { const a = rnd(TAU), l = rnd(.2, 1.2); fx.bolt(V(p.x + Math.sin(a) * l, rnd(1.5, 3), p.z + Math.cos(a) * l), V(p.x + Math.sin(a) * l * .6, 0, p.z + Math.cos(a) * l * .6), LBT.bolt, rnd(...life), .02, .3); }
+  }
+  function lwMark(d) {
+    const p = d.pos, q = chest(d);
+    fx.flash(q, LBT.flash, 8, .17, 4); fx.ball(q, .5, LSP.wave, .25, 2);
+    fx.ring(p, .2, 1, LBT.spark, .35, { a: .8, y: 1 }); later(.05, () => fx.ring(p, .3, 1.2, LBT.flash, .4, { a: .35, y: 1 }));
+    lwDrops(p, 16, [.15, .55]);
+  }
+  function lwWhiff(p) {
+    const q = { x: p.x, y: 1, z: p.z };
+    fx.emit(rnd(64, 129) | 0, { p: q, r: .2, v: 2, up: 1, life: rnd(.35, 1.25), size: .03, c: LBT.spark, c2: 'white', k: 2.4, drag: 1.5 });
+    for (let i = 0, n = rnd(8, 17) | 0; i < n; i++) fx.bolt(V(q.x, q.y, q.z), V(q.x + rnd(-1, 1), rnd(.2, 1.8), q.z + rnd(-1, 1)), LBT.arc, rnd(.35, 1.25) * .4, .01, .4);
+    lwDrops(p, 8, [.15, .35]);
+  }
+  function lwUp(a, b) {
+    fx.pillar(a, .3, 5, LBT.bolt, .35, 2); fx.ball({ x: a.x, y: 1, z: a.z }, .6, LSP.wave, .3, 2);
+    fx.emit(24, { p: { x: a.x, y: .5, z: a.z }, r: .4, v: .3, up: 4, life: rnd(.5, 1), size: .03, c: LBT.spark, c2: 'white', k: 2.4, drag: 1 });
+    fx.emit(10, { p: { x: a.x, y: .1, z: a.z }, r: .5, v: 3, up: .2, life: 1.5, size: .5, grow: 2, c: LBT.dirt, smoke: true, a: .25, drag: 2, flat: true });
+    fx.bolt(V(a.x, 1, a.z), V(b.x, 1, b.z), LBT.flash, .25, .06, .3); fx.bolt(V(a.x, 1, a.z), V(b.x, 1, b.z), LBT.bolt, .35, .03, .5);
+  }
+  function lwBlast(c, R) {
+    const q = { x: c.x, y: .8, z: c.z }, g = { x: c.x, y: .2, z: c.z };
+    fx.ball(q, .8, LBT.flash, .12, 2.4); fx.pillar(c, .4, 4, LBT.flash, .4, 2);   // landing
+    for (let i = 0; i < 2; i++) fx.bolt(V(c.x + rnd(-.5, .5), 8, c.z + rnd(-.5, .5)), V(c.x, 0, c.z), LBT.flash, rnd(.2, .35), .05, .5);
+    fx.flash(q, LBT.flash, 14, .17, 6); shake = Math.max(shake, .15);
+    fx.emit(16, { p: q, r: .3, v: 3, up: 3, life: rnd(.7, 1.2), size: .12, c: VIL.blood, k: 1, g: 9, drag: .5 });   // the body bursts
+    fx.emit(3, { p: q, r: .3, v: 2.5, up: 3.5, life: rnd(6, 10), size: .16, c: VIL.meat, k: 1, g: 9, drag: .5 });
+    fx.ring(c, .3, R * .5, VIL.blood, .5, { a: .5 });
+    fx.ring(c, R * .2, R, LBT.flash, rnd(.4, .8), { a: .5, k: 1.6 }); fx.ring(c, .1, R, LBT.spark, 1, { a: .35 });   // its lightning explodes
+    for (let i = 0; i < 2; i++) fx.ring(c, .2, R * .7, LSP.wave, rnd(.32, .38), { a: .8, k: 2.2 });
+    fx.ball(q, R * .35, LSP.wave, .5, 2); fx.glow(q, 2, LBT.bolt, .17, 2);
+    fx.emit(rnd(64, 129) | 0, { p: q, r: .3, v: R * 2, up: 2, life: rnd(1.5, 3), size: .035, c: LBT.spark, c2: 'white', k: 2.6, g: 3, drag: 1.5 });
+    for (let i = 0; i < 8; i++) later(rnd(0, .1), () => fx.glow({ x: c.x + rnd(-R, R) * .5, y: rnd(.3, 1.5), z: c.z + rnd(-R, R) * .5 }, .6, LBT.flash, rnd(.25, .55), 2.2));
+    for (let i = 0, n = rnd(16, 33) | 0; i < n; i++) later(rnd(0, .3), () => { const a = rnd(TAU), l = R * Math.sqrt(rnd(.02, 1)); const x = c.x + Math.sin(a) * l, z = c.z + Math.cos(a) * l; fx.bolt(V(x + rnd(-.3, .3), rnd(2, 3.5), z + rnd(-.3, .3)), V(x, 0, z), LBT.bolt, rnd(.15, .55), .025, .35); });
+    fx.disc(c, R, LBT.scorch, rnd(7.5, 12.5), { tex: 'cracks', dark: true, a: .75, hold: .8 });
+  }
   // His Winnowing Flame (its text): an abyssal scythe sweeps from you across the targeted side, 180 degrees at its area's
   // radius (its melee_trail: attack_180, PrimaryRadius); at its contact (kulemak_reap.atl: 0.527 s) its fire damage to
   // the enemies in that half (its Ignites consumed for pillars: hit()). Each use sweeps the other way (sweep_left /
@@ -10443,6 +10520,7 @@ export function initScene(el, api) {
     if ((d.calm += dt) * 1000 > GAME.poise_decay_delay_ms) for (const k in d.bar) d.bar[k] = Math.max(0, d.bar[k] - GAME.poise_decay_per_second * dt);
     if (d.curse && (d.curse.s -= dt) <= 0) { const KC = d.curse.S?.dmg?.sum?.apply_unaffected_by_pacifying_curses_for_x_ms_on_curse_expiry; if (KC) d.noPac = time + KC / 1000; d.curse = d.hexes?.pop() || null; }   // Kalisa's Crescendo: not Pacified again for its time
     if (d.hexes?.length) d.hexes = d.hexes.filter(u => (u.s -= dt) > 0);
+    if (d.lwarp && !d.dead) { if (time > d.lwarp.until) d.lwarp = null; else { if (Math.random() < dt * 6) fx.glow({ x: d.pos.x, y: 2 * d.sc, z: d.pos.z }, .5, LBT.bolt, .2, 2.4); if (underCull(d, d.lwarp.S)) lwBurst(d, d.lwarp.S); } }   // Lightning Warp's debuff
     if (d.vile && !d.dead) { if (time > d.vile.until) d.vile = null; else if (underCull(d, d.vile.S)) hviBurst(d, d.vile.S); }   // His Vile Intrusion's debuff
     if (!d.dead && d.grave > time && Math.random() < dt * 22) { const q = chest(d), r = .45 * d.sc;   // His Grave Command's wisps and ghost flames on it (hgcCatch)
       fx.emit(1, { p: q, r, h: d.sc, v: .2, up: .8, life: rnd(.5, 2.5), size: .045, c: HGC.wisp, c2: HGC.green, k: 2.4, drag: 1 });
