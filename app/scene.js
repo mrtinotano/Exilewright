@@ -6342,8 +6342,7 @@ export function initScene(el, api) {
   // counts, speeds and sizes are the scene's
   const PNC = { claw: 0xff8a2a, flash: 0xfff0c8, spark: 0xffa040, gold: 0xffc870, dust: 0x3a3128, crack: 0x2a2018, rock: 0x4a4540 };
   function pnTakeoff(c) {
-    { const L = V(), R = V(); player.palms(L, R); for (const h of [L, R]) fx.glow(h, .45, PNC.claw, .42, 2.6); }
-    const g = { x: c.x, y: .1, z: c.z };
+    const L = V(), R = V(), g = { x: c.x, y: .1, z: c.z }; player.palms(L, R); for (const h of [L, R]) fx.glow(h, .45, PNC.claw, .42, 2.6);
     fx.emit(32, { p: g, r: .5, v: 1.2, up: .6, life: rnd(1.25, 2), size: .5, grow: 1.8, c: PNC.dust, smoke: true, a: .4, drag: 1.5 });
     fx.emit(14, { p: g, r: .3, v: 2, up: 1.5, life: rnd(.5, 3), size: .05, c: PNC.dust, smoke: true, a: 1, g: 9, drag: .5 });
   }
@@ -7265,7 +7264,8 @@ export function initScene(el, api) {
         const k = Math.min(1, dist(from, at) / ((sh(S).travel ?? SIM.travelRange) + SE)), Y = crash ? { ...S, mult: S.mult * (1 + far * k / 100) } : S, X = partOf(S, 'ShieldChargeFinalConePlayer');
         // fully charged (its whole range run): its more stun buildup
         const FS = k >= 1 && S.dmg?.stats?.['shield_charge_hit_damage_stun_multiplier_when_fully_charged_+%_final'], so = FS ? { stunX: 1 + FS / 100 } : {};
-        if (S.name === 'Molten Crash') { mcSlam(at, S.A); area(at, S.A, Y, so); } else if (S.name === 'Leap Slam') { lsLand(at, S.A); area(at, S.A, Y, so); } else if (S.name === 'Pounce') { pnLand(at, S.A); area(at, S.A, Y, so); } else if (S.R || P.attack) boom(at, S.A, Y, so); else fx.ring(at, .2, 1.6, S.el, .4);
+        const LF = { 'Molten Crash': mcSlam, 'Leap Slam': lsLand, Pounce: pnLand }[S.name];   // a leap's own landing look
+        if (LF) { LF(at, S.A); area(at, S.A, Y, so); } else if (S.R || P.attack) boom(at, S.A, Y, so); else fx.ring(at, .2, 1.6, S.el, .4);
         if (X) boom(at, X.A, { ...X, mult: Y.mult }, so);
         if (P.ground) ground(P.ground, at, S.A, P.dur, S);
         if (P.slams) slammed(S, at, S.A);
