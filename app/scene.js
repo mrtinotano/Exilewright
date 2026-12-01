@@ -5430,6 +5430,7 @@ export function initScene(el, api) {
     };
     const q = { pos: m.position, r: cr, dead: false, proj: true, name: S.name,
       update(dt) {
+        if (S.bounty) pbyTrail(m.position, dt);   // Primal Bounty's empowered projectiles
         if (P.wander) { a0 += rnd(-1, 1) * 9 * dt; dx = Math.sin(a0); dz = Math.cos(a0); m.rotation.y = a0; }
         if (fi) spd = Math.max(.3, spd * (1 + bst.ball_lightning_infused_acceleration / 100 * dt));
         let stepLeft = Math.min(left, spd * dt); left -= fi ? Math.min(left, spd0 * dt) : stepLeft; trail += stepLeft; shardT += stepLeft;   // note: slowed by its Fire Infusion it still dissipates when it would have flown its range (its lifetime is not in the data; the game's video shows it so)
@@ -10948,7 +10949,7 @@ export function initScene(el, api) {
           S.icetip = fragsOf(S, E.X);
           say(t('{0} gains {1} from {2}', S.label, t('Cold'), E.label), 'cold'); if (spendEmp(E)) empower.splice(k, 1);
         }
-        else if (E.type === 'bounty' && S.kind === 'projectile') { S.addProj = E.add; S.G = { ...S.G, speed: (S.G?.speed || SIM.projSpeed) * (1 + E.speed / 100) }; empower.splice(k, 1); say(`${E.label}: ${S.label}`, 'gold'); }
+        else if (E.type === 'bounty' && S.kind === 'projectile') { S.addProj = E.add; S.bounty = true; S.G = { ...S.G, speed: (S.G?.speed || SIM.projSpeed) * (1 + E.speed / 100) }; empower.splice(k, 1); say(`${E.label}: ${S.label}`, 'gold'); }
         else if (E.type === 'spark' && P.attack) { K.projectile({ ...E.X, from: S.from, dx: S.dx, dz: S.dz, P: { ...E.X.P, wander: true } }); if (spendEmp(E)) empower.splice(k, 1); }
       }
       // Empowered (it took something waiting for it): Premeditation's more damage, Unerring Power's less cost and more Accuracy
@@ -11432,6 +11433,36 @@ export function initScene(el, api) {
     castAt = time; later(S.dmg?.speed ? 1 / S.dmg.speed : 1, () => { if (tog[S.name] && sheet().mountOk) { me.mounted = true; say(t('{0}: mounted', S.label), 'gold'); } });
   }
   const OWL = { every: 4, max: 3, proj: 2 };   // Primal Bounty's Owl Feathers (step, roll)
+  // Primal Bounty's look (ascendancy_classes/wildspeaker): as a dodge spends its Feathers a spirit owl beats its wings
+  // (primalowl.ao, feather_consume_01: ~1 s; primalowl_wing_flap.pet): 16 feathers for 0.6-1.4 s, 16 puffs of dust for
+  // 2.25-6.25 s, a blur sphere for 0.5 s, a ring for 0.7 s (its hue 1 / 0.69 / 0.51), 10 motes for 0.6-2.2 s and a flash for
+  // ~1 s, its spirit's wisps (primalowl_body_01: 1-2 s); while empowered (primalowl_buff: SacredOwlBuff_FX at your right
+  // forearm and head) sparks for 1-2 s, feathers for 1.75-4 s and energy for 1.2-1.8 s; its empowered projectiles
+  // (projectile_effect.epk) a glowing core, embers for 1-2 s, motes for 3-4 s and feathers for 1-3 s behind them.
+  // note: the owl itself is not drawn (one generic figure); its colours warm gold (its ring's hue, its feathers' 3 / 1.48);
+  // the counts and sizes are the scene's
+  const PBY = { ring: 0xffb082, feather: 0xffb34a, spark: 0xffd9a0, dust: 0x5a5146 };
+  function pbyOwl() {
+    const q = { x: pp.x, y: 1.4, z: pp.z }, c = { x: pp.x, z: pp.z };
+    fx.glow(q, 1.4, PBY.ring, 1, 1.6); fx.ball(q, 1.1, PBY.spark, .5, .5); fx.ring(c, .3, 2.4, PBY.ring, .7, { a: .7, k: 2, y: .5 });
+    fx.emit(16, { p: { x: c.x, y: 2, z: c.z }, r: .8, v: 1.2, up: .4, life: rnd(.6, 1.4), size: .12, c: PBY.feather, c2: 'white', k: 1.8, g: 1.5, drag: 2 });   // its feathers drifting down
+    fx.emit(16, { p: { x: c.x, y: .1, z: c.z }, r: .6, v: 1.6, up: .3, life: rnd(2.25, 6.25), size: .6, grow: 1.8, c: PBY.dust, smoke: true, a: .3, drag: 2, flat: true });
+    fx.emit(10, { p: q, r: .6, v: .6, up: .8, life: rnd(.6, 2.2), size: .07, c: PBY.spark, c2: 'white', k: 2.4, drag: 1 });
+    fx.emit(12, { p: q, r: .4, v: .4, up: 1.2, life: rnd(1, 2), size: .25, grow: 1.4, c: PBY.ring, c2: PBY.spark, k: 1.8, drag: 1.5 });   // its spirit's wisps
+  }
+  function pbyIdle(dt) {
+    const L = V(), R = V(); player.palms(L, R); const H = { x: pp.x, y: pp.y + 1.75, z: pp.z };
+    for (const p of [R, H]) {
+      if (Math.random() < dt * 8) fx.emit(1, { p, r: .1, v: .2, up: .3, life: rnd(1, 2), size: .04, c: PBY.spark, c2: 'white', k: 2.4, drag: 1 });
+      if (Math.random() < dt * 2) fx.emit(1, { p, r: .1, v: .2, up: .1, life: rnd(1.75, 4), size: .08, c: PBY.feather, k: 1.6, g: .8, drag: 2 });
+      if (Math.random() < dt * 4) fx.emit(1, { p, r: .08, v: .1, up: .5, life: rnd(1.2, 1.8), size: .14, grow: 1.4, c: PBY.ring, k: 1.6, drag: 1.5 });
+    }
+  }
+  function pbyTrail(at, dt) {
+    if (Math.random() < dt * 30) fx.emit(1, { p: at, r: .05, v: .2, life: rnd(1, 2), size: .05, c: PBY.spark, c2: 'white', k: 2.6, drag: 2 });
+    if (Math.random() < dt * 10) fx.emit(1, { p: at, r: .1, v: .2, life: rnd(1, 3), size: .09, c: PBY.feather, k: 1.6, g: .8, drag: 2 });
+    if (Math.random() < dt * 8) fx.emit(1, { p: at, r: .1, v: .05, life: rnd(3, 4) * .5, size: .05, c: PBY.ring, k: 2, drag: 1 });
+  }
   // Blink's look (MiscEffectPacks BlinkTeleportCharacterEffect: reservation_blink dodge_blink.epk, on you where you vanish and
   // where you appear): a blue flash at your core for 0.1 s (blinkCore_Flash, its colour 1.6 / 5.07 / 10), blue sparks off
   // your body for 0.5-1 s (chronoSparks 7.2 / 9.53 / 38), your body lit blue as it warps (warpSkin 0.89 / 3.85 / 8) and a
@@ -11524,7 +11555,7 @@ export function initScene(el, api) {
       const n = Math.min(me.owls, OW.stack >= 2 ? OW.stack + 1 : 1); me.owls -= n;
       empower = empower.filter(e => e.type !== 'bounty');
       empower.push({ type: 'bounty', label, name: 'Primal Bounty', el: 'gold', s: PB.owl_feather_buff_timer_ms / 1000, add: OWL.proj * n, speed: PB['multishot_empowered_projectile_speed_+%'] * n });
-      say(t('{0} active', label) + (n > 1 ? ` ×${n}` : ''), 'gold');
+      say(t('{0} active', label) + (n > 1 ? ` ×${n}` : ''), 'gold'); pbyOwl();
     }
     // Trail of Caltrops: its number of drops, the first at its share of the dodge and the others at its interval after it
     const TC = onS('Trail of Caltrops'), st = TC?.dmg.stats;
@@ -12824,6 +12855,7 @@ export function initScene(el, api) {
     // Primal Bounty (Spirit Walker, OWL): an Owl Feather every 4 s (its % faster), up to 3 ("Gain a Primal Owl Feather every
     // 4 seconds, up to a maximum of 3", stat_texts owl_feather_max_bonus_to_stack)
     const OW = sheet().owl; if (OW) { me.owlT = (me.owlT || 0) + dt * (1 + OW.faster / 100); if (me.owlT >= OWL.every) { me.owlT = 0; if ((me.owls || 0) < OWL.max) { me.owls = (me.owls || 0) + 1; hudT = 0; } } }
+    if (empower.some(e => e.type === 'bounty')) pbyIdle(dt);   // Primal Bounty: empowered
     const MB = magma()?.dmg.stats; me.lava = MB ? Math.min(1, (me.lava || 0) + dt * 1000 / (MB.igneous_shield_charge_up_time_ms * (1 + MB['igneous_shield_charge_up_time_+%'] / 100))) : 0; magmaLook(dt);
     for (const S of remnantSkills()) { const R = REMNANT[S.name], s = rstats(S); if (R.spawn && time - (remnantAt[S.name] ?? -99) >= R.spawn(s) / 1000) { remnantAt[S.name] = time; remnant(S, around(pp, s.breach_flame_spawn_radius / 10)); } }   // Flames, Blooms
     const SP = me.spectral; if (SP && time - SP.at >= SP.wait) { me.spectral = null; for (let k = 0; k < SP.n; k++) later(k * SP.every, () => { const X = { ...SP.S, spent: 0 }; aim(X, near(pp, 15)?.pos ?? { x: pp.x + SP.S.dx, z: pp.z + SP.S.dz }); K.projectile(X); }); }   // Spectral Volley
