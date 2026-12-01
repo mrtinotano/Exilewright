@@ -5768,14 +5768,62 @@ export function initScene(el, api) {
     for (let i = 0; i < 13; i++) fx.disc(around(p, R * .9), rnd(.2, .45), GPIL.ground, rnd(7, 9), { a: .2, tex: 'patch', hold: .6, y: .03 });
     shake = Math.max(shake, Math.min(.4, R * .08));
   }
+  // Midnight Zenith's look (crystal_bloom, Nattblom's; no tutorial video). Its crystal is a flower of ice (MidnightStar.ot:
+  // CrystalBloom.ao rose.pet: frozenCereus 0.83 / 0.96 / 1), ice spikes round it for 2 s, frost on the ground for 4-8 s
+  // (iceground) and snow drifting off it for 3.75-6.25 s; hit, ice shards for 2-2.85 s and snow (rose_hit); gone, it
+  // shatters for 1.5 s (rose_end). Its explosion (CrystalBloom_Explosion explode.pet): a flash for 0.41-0.49 s (0.9 / 0.95 / 1),
+  // spikes of light for 0.26-0.39 s (0.43 / 0.72 / 1), a sphere of wind for 0.55 s, a ring for 0.3 s (0.76 / 0.77 / 0.8), a
+  // wave for 0.45 s, a ring of smoke for 2 s (0.49 / 0.51 / 0.55), ice shards for 2-2.85 s (0.16 / 0.47 / 1), snow for
+  // 3.75-6.25 s and ice on the ground for 2-4 s (0.66 / 0.83 / 1). Crystals made: a burst on you and where each one grows
+  // (player_BloomTrigger: a wave for 0.6 s, cold lines for 0.25 s, a glow for 0.8 s 0.7 / 0.82 / 1, snow for 0.35-1.65 s, a
+  // sphere's edge for 0.325 s 0.66 / 0.83 / 1). While you hold its petals (petalBuff): petals of ice floating round you
+  // for 1.5 s, ice spikes on your forearms for 1 s (0.67 / 0.93 / 1) and wisps for 0.7-1.3 s (0.54 / 0.82 / 1).
+  // note: the counts, sizes and the flower's shape are the scene's
+  const MZ = { rose: 0xd4f4ff, ground: 0xa7d2ff, glow: 0xb2d1ff, edge: 0xa8d3ff, spike: 0xaaedff, wisp: 0x8ad2ff, flash: 0xe5f2ff, light: 0x6eb8ff, ring: 0xc2c5cc, smoke: 0x7d8190, shard: 0x2877ff, snow: 0xdfedff };
+  const MZP = new THREE.SphereGeometry(.22, 6, 4);
+  function mzRose(p) {
+    const g = new THREE.Group(), mat = new THREE.MeshStandardMaterial({ color: MZ.rose, emissive: 0x3a7fb0, roughness: .1, transparent: true, opacity: .85, flatShading: true });
+    for (const [n, tilt, sc, off] of [[6, 1.15, 1.1, 0], [5, .75, .9, .6], [4, .35, .7, .3]])
+      for (let i = 0; i < n; i++) { const piv = new THREE.Group(), m = new THREE.Mesh(MZP, mat); m.scale.set(.6 * sc, 1.7 * sc, .25 * sc); m.position.y = .32 * sc; m.castShadow = true; piv.add(m); piv.position.y = .12; piv.rotation.set(tilt, i * TAU / n + off, 0, 'YXZ'); g.add(piv); }
+    g.position.set(p.x, 0, p.z); g.rotation.y = rnd(TAU); g.scale.setScalar(.01);
+    g.userData.off = () => mat.dispose();
+    return g;
+  }
+  function mzBloom(q) {   // player_BloomTrigger
+    fx.ring(q, .2, 1.4, MZ.glow, .6, { a: .5, y: q.y ?? .3 }); fx.glow(q, 1, MZ.glow, .8, 1.6); fx.ball(q, .7, MZ.edge, .325, 1.2);
+    for (let i = 0; i < 6; i++) { const a = rnd(TAU); fx.streak(V(q.x, q.y ?? .3, q.z), V(q.x + Math.cos(a) * 1.2, (q.y ?? .3) + rnd(-.3, .4), q.z + Math.sin(a) * 1.2), MZ.light, .25, .02, .4); }   // its cold lines
+    fx.emit(24, { p: q, r: .3, v: 1.6, up: .6, life: rnd(.35, 1.65), size: .03, c: MZ.snow, c2: 'white', k: 2, g: .4, drag: 1.5 });
+  }
+  function mzShards(p, n, c) { fx.emit(n, { p: { x: p.x, y: .6, z: p.z }, r: .3, h: .5, v: 2.2, up: 2.2, life: rnd(2, 2.85), size: .09, c, k: 1.4, g: 9, drag: .4 }); }
+  function mzBlast(p, R) {
+    const q = { x: p.x, y: .6, z: p.z };
+    fx.flash(q, MZ.flash, 14, rnd(.41, .49), R * 1.5); fx.glow(q, R * .8, MZ.light, rnd(.26, .39), 2.6); fx.ball(q, R * .6, MZ.flash, .55, .8); fx.ball(q, R * .3, 0xffffff, .135, 1);
+    fx.ring(p, .2, R, MZ.ring, .3, { a: .8 }); fx.ring(p, .3, R * 1.2, MZ.edge, .45, { a: .5, y: .3 });
+    fx.emit(24, { p: { x: p.x, y: .3, z: p.z }, r: R * .3, v: R, up: .3, life: 2, size: R * .3, grow: 1.8, c: MZ.smoke, smoke: true, a: .35, drag: 1.5 });   // its ring of smoke
+    mzShards(p, Math.floor(rnd(8, 17)), MZ.shard);
+    fx.emit(60, { p: q, r: R * .3, v: R * 1.5, up: 1.2, life: rnd(3.75, 6.25), size: .035, c: MZ.snow, c2: 'white', k: 2, g: .3, drag: 1.5 });
+    fx.disc(p, R * .9, MZ.ground, rnd(2, 4), { tex: 'patch', a: .4, hold: .5 });
+    shake = Math.max(shake, Math.min(.3, R * .08));
+  }
+  function mzLook(dt) {
+    if (!(me.seeds > 0) || !onS('Midnight Zenith')) return;
+    if (Math.random() < dt * 6) { const a = rnd(TAU), r = rnd(.5, .8); fx.emit(1, { p: { x: pp.x + Math.cos(a) * r, y: rnd(.4, 1.6), z: pp.z + Math.sin(a) * r }, dir: V(-Math.sin(a) * .5, .15, Math.cos(a) * .5), life: 1.5, size: .07, c: MZ.rose, c2: MZ.spike, k: 2, drag: .3 }); }   // its petals
+    if (Math.random() < dt * 5) fx.emit(1, { p: hand(), r: .12, v: .2, up: .3, life: 1, size: .05, c: MZ.spike, k: 2.2, drag: 1 });   // ice on your forearm
+    if (Math.random() < dt * 8) fx.emit(1, { p: hand(), r: .15, v: .4, up: .6, life: rnd(.7, 1.3), size: .025, c: MZ.wisp, c2: 'white', k: 2.4, drag: 1 });
+  }
   function crystal(S, p, dur, B = S, life = crystalLife(S)) {   // B: the skill its burst is (Grim Pillars' explosion part)
-    const full = life, FW = S.name === 'Frost Wall', FL = S.name === 'Frozen Locus', GP = S.name === 'Grim Pillars', VOLT = FW && S.infs?.includes('lightning');
+    const full = life, FW = S.name === 'Frost Wall', FL = S.name === 'Frozen Locus', GP = S.name === 'Grim Pillars', MZN = S.name === 'Midnight Zenith', VOLT = FW && S.infs?.includes('lightning');
     let m, tick;
     if (FW) { m = fwSegment(S, p); m.scale.set(1, .01, 1);
       tick = (dt, e) => { m.scale.y = ease(Math.min(1, e.s * 2));
         if (VOLT && Math.random() < dt * 20) fx.bolt(V(p.x + rnd(-.3, .3), rnd(.2, 1.3), p.z + rnd(-.3, .3)), V(p.x + rnd(-.3, .3), rnd(.2, 1.3), p.z + rnd(-.3, .3)), FWL.light, rnd(.09, .45), .025, .3); };
     } else if (FL) { m = flCore(p); m.scale.setScalar(.01); tick = (dt, e) => m.scale.setScalar(1.4 * ease(Math.min(1, Math.max(.01, (e.s - .1) * 5)))); }   // it rises 0.1 s in (ambushCore)
     else if (GP) { m = gpSpike(p); m.scale.y = .01; tick = (dt, e) => { m.scale.y = Math.max(.01, ease(Math.min(1, e.s / GP_CONTACT))); }; }
+    else if (MZN) {
+      m = mzRose(p); mzBloom({ x: p.x, y: .4, z: p.z }); fx.shards(p, .7); fx.disc(p, 1.1, MZ.ground, rnd(4, 8), { tex: 'patch', a: .35, hold: .6 });
+      tick = (dt, e) => { m.scale.setScalar(Math.max(.01, ease(Math.min(1, e.s * 3))));
+        if (Math.random() < dt * 4) fx.emit(1, { p: { x: p.x, y: rnd(.3, .9), z: p.z }, r: .4, v: .15, up: .25, life: rnd(3.75, 6.25), size: .03, c: MZ.snow, c2: 'white', k: 1.8, g: .1, drag: 1 }); };   // its snow
+    }
     else {
       m = new THREE.Mesh(ICE, new THREE.MeshStandardMaterial({ color: 0xbfe8ff, emissive: 0x2a6f9f, roughness: .1, transparent: true, opacity: .85, flatShading: true }));
       m.position.set(p.x, .75, p.z); m.rotation.set(rnd(-.15, .15), rnd(TAU), rnd(-.15, .15)); m.scale.setScalar(.01); m.castShadow = true;
@@ -5785,18 +5833,19 @@ export function initScene(el, api) {
     const e = thing(m, dur, { r: .4, name: S.name, ice: true, tick, off: () => m.userData.off?.(),
       touch(by) {   // hit by anything: it bursts, and the burst reaches the next crystals
         // a skill that Consumes Freeze shatters it at once: its more damage and area if Shattered (keywords.json IceCrystals)
+        if (MZN && !e.s) return;   // Midnight Zenith's: not hit by the hit that made it
         const SH = (by.P?.consumes?.includes('freeze') || by.dmg?.ail?.consume?.freeze) && (B.dmg?.stats || {}), XA = SH ? Math.sqrt(1 + (SH['ice_crystal_shatter_detonation_area_of_effect_+%_final'] || 0) / 100) : 1, XM = SH ? 1 + (SH['ice_crystal_shatter_detonation_damage_+%_final'] || 0) / 100 : 1;
-        if (!SH && !by.breaks && life > 0 && (life -= avgHit(by)) > 0) { if (FW) fwShards(p, Math.floor(rnd(4, 17))); return; }   // by.breaks: destroyed outright (Vruun's Aftermath)
+        if (!SH && !by.breaks && life > 0 && (life -= avgHit(by)) > 0) { if (FW) fwShards(p, Math.floor(rnd(4, 17))); else if (MZN) { mzShards(p, 6, MZ.shard); fx.emit(12, { p: { x: p.x, y: .6, z: p.z }, r: .3, v: 1, up: .5, life: rnd(1.75, 4.25), size: .03, c: MZ.snow, k: 2, g: .3, drag: 1.5 }); } return; }   // by.breaks: destroyed outright (Vruun's Aftermath)
         e.dead = true;
         // burst in its first half second it deals its less damage (Frost Wall's own stat, Grim Pillars' hazard one, Glacial Bolt's wall part's)
         const EK = 'ice_crystals_damage_+%_final_for_first_500_ms_when_not_killed_by_self', EA = e.s < .5 ? 1 + (S.dmg?.stats?.[EK] ?? S.dmg?.stats?.['hazard_damage_+%_final_for_first_500_ms_when_not_killed_by_self'] ?? Object.values(S.dmg?.parts || {}).find(q => q.stats?.[EK])?.stats[EK] ?? 0) / 100 : 1;
         const VG = by.dmg?.sum?.['support_crystalshatter_buff_damage_%_gained_as_extra_cold_per_2000_crystal_life'];   // Verglas: the destroying skill's cold gain, per 2000 of the crystal's life
         if (VG) (me.verglas ||= {})[by.name] = { pct: VG * Math.floor(full / 2000), until: time + by.dmg.sum.support_crystalshatter_buff_duration / 1000 };
-        later(rnd(.04, .14), () => { if (by.src !== 'crystal') say(t('{0}: the ice crystals explode ({1})', S.label, by.label), 'ice'); const IC = S.dmg?.sum?.['ice_crystal_explosion_impale_chance_%'], BD = IC && B.dmg ? { ...B.dmg, ail: { ...B.dmg.ail, impale: { n: 1, mag: 1, ...B.dmg.ail?.impale, chance: (B.dmg.ail?.impale?.chance || 0) + IC } } } : B.dmg; const BS = { ...B, dmg: BD, mult: (B.mult || 1) * XM * EA, self: e, src: 'crystal' }; if (FW || FL || GP) { if (FW) fwBlast(p, B.A * XA); else if (GP) gpBlast(p, B.A * XA); else flBlast(p, B.A * XA, true); area(p, B.A * XA, BS); } else boom(p, B.A * XA, BS);   // Crystalline Shards: its chance to Impale
+        later(rnd(.04, .14), () => { if (by.src !== 'crystal') say(t('{0}: the ice crystals explode ({1})', S.label, by.label), 'ice'); const IC = S.dmg?.sum?.['ice_crystal_explosion_impale_chance_%'], BD = IC && B.dmg ? { ...B.dmg, ail: { ...B.dmg.ail, impale: { n: 1, mag: 1, ...B.dmg.ail?.impale, chance: (B.dmg.ail?.impale?.chance || 0) + IC } } } : B.dmg; const BS = { ...B, dmg: BD, mult: (B.mult || 1) * XM * EA, self: e, src: 'crystal' }; if (FW || FL || GP) { if (FW) fwBlast(p, B.A * XA); else if (GP) gpBlast(p, B.A * XA); else flBlast(p, B.A * XA, true); area(p, B.A * XA, BS); } else if (MZN) { mzBlast(p, B.A * XA); area(p, B.A * XA, BS); } else boom(p, B.A * XA, BS);   // Crystalline Shards: its chance to Impale
           const X = S.infs?.includes('lightning') && partOf(S, 'FrostWallInfusedPlayer');   // Frost Wall's Lightning Infusion: another explosion
           if (X) { fwVolt(p, radOf(X)); area(p, radOf(X), { ...X, self: e, src: 'crystal' }); } });
       },
-      end: () => FW ? fwShards(p, Math.floor(rnd(8, 33))) : fx.emit(14, { p: { x: p.x, y: .7, z: p.z }, r: .2, h: .6, v: 2, life: .6, size: .14, c: 'ice', g: 9 }) });
+      end: () => FW ? fwShards(p, Math.floor(rnd(8, 33))) : MZN ? mzShards(p, 14, 0x3b8cff) : fx.emit(14, { p: { x: p.x, y: .7, z: p.z }, r: .2, h: .6, v: 2, life: .6, size: .14, c: 'ice', g: 9 }) });
   }
   // Tornado's own: up to its limit; it pulls the enemies inside toward its centre (its strength every interval) and deals
   // its damage over time to them while they are in it, with its damage of each absorbed element on top
@@ -8071,6 +8120,7 @@ export function initScene(el, api) {
     if (!n || (me.seeds = (me.seeds || 0) + n) < need) return;
     me.seeds -= need;
     const X = partOf(S, 'Crystal'), xs = X?.dmg.stats; if (!X) return;
+    mzBloom({ x: pp.x, y: 1.2, z: pp.z });   // MidnightStarTriggered on your chest
     for (let k = 0; k < st.unique_nattblom_crystals_per_trigger; k++) { limit(o => o.ice && o.name === S.name, xs.midnight_star_max_ice_crystals, S); crystal(S, around(d.pos, st.unique_nattblom_crystal_radius / 10), durOf(X), X, xs.frost_wall_maximum_life); }
   }
   // Mirror of Refraction: while it is on, a mirror appears in your Presence every its interval, up to its most, for its
@@ -9606,7 +9656,7 @@ export function initScene(el, api) {
   function kaomLook(dt) {
     const on = me.kaom && time < me.kaom.until, k = kaomK = Math.max(0, Math.min(1, kaomK + (on ? dt * 4 : -dt * 2))), sk = me.skin, ch = time < (me.chayula?.until ?? -9);
     let w = sk ? Math.max(0, 1 - (time - sk.at) / sk.dur) : 0;
-    const bz = berserkLook(); convLook(dt); palmLook(dt); auraLook(dt); fpLook(dt); galvLook(dt); confluxLook(dt); eaRods(dt); drainLook(dt); modLook(dt); medLook(dt);
+    const bz = berserkLook(); convLook(dt); palmLook(dt); auraLook(dt); fpLook(dt); galvLook(dt); confluxLook(dt); eaRods(dt); drainLook(dt); modLook(dt); medLook(dt); mzLook(dt);
     if (w) WG.set(sk.hex); else if (ch) { w = .6; WG.set(CHAYULA.skin); }   // Archon of Chayula's
     else if (bz) { w = bz; WG.set(BERSERK.skin); }   // Berserk: red over you while you have Rage
     const BR = empower.find(e => e.type === 'repeat' && e.name === 'Barrage');   // Barrage Empowering: your weapon glows
