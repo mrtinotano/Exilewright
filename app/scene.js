@@ -5913,25 +5913,31 @@ export function initScene(el, api) {
   // (its damage pattern: a circle of length 268 and angle 3.25 rad, its centre offset 149 ahead, 1.148 times as wide)
   // from one side to the other between 51% and 71% of the swing (its key frames), each enemy in it hit as the sweep
   // reaches it; the claws charge till then (onACT_ChargeUp, to 0.405 of 0.5 s). One swing from each side in turn (its
-  // a / b animations). Your video: one swing each 0.8 s (its attack time), the sweep about 0.14 s, the sides alternating,
-  // the crescent well ahead of you. note: the pattern's numbers are taken as world units, 10.87 to the tenth of a metre
-  // (2.47 m round a centre 1.37 m ahead: it reaches 3.84 m), not in the data; its key frames as fractions of the swing,
-  // and its sideways offset (-5) and rotation are not applied
-  const LUN_WU = 108.7, LUN_R = 268 / LUN_WU, LUN_OFF = 149 / LUN_WU, LUN_X = 1.148, LUN_HALF = 3.2463 / 2, LUN_KEY = [.508, .709];
+  // a / b animations). Each swing carries you forward 1 m over its first two thirds (its move event: 0 to 0.333 of
+  // 0.5 s, its 10 tenths of a metre), the crescent where you are as it sweeps. Your video (attack time 0.8 s): one swing
+  // each 0.80 s, you move about 86 pixels a swing over its first 0.5 s, the arc sweeps from 54% to 71% of it, the sides
+  // alternating, the crescent reaching about 330 pixels ahead (3.84 m at 86 pixels a metre). note: the pattern's numbers
+  // taken as world units, 108.7 a metre (2.47 m round a centre 1.37 m ahead), not in the data; its sideways offset (-5)
+  // and rotation are not applied; the move stops where it touches an enemy ahead
+  const LUN_WU = 108.7, LUN_R = 268 / LUN_WU, LUN_OFF = 149 / LUN_WU, LUN_X = 1.148, LUN_HALF = 3.2463 / 2, LUN_KEY = [.508, .709], LUN_MOVE = [1, .333 / .5];
   function lunStrike(S) {
     const T = useTime(S), d = near(S.at, SIM.snap, e => dist(e.pos, pp) <= strikeR(S));
     if (d) { const l = dist(d.pos, pp), past = l - (LUN_OFF + LUN_R) * .8; if (past > 0) { const k = Math.min(past, stepR(S)) / l; pp.x += (d.pos.x - pp.x) * k; pp.z += (d.pos.z - pp.z) * k; } }   // its step
     let dx = S.dx, dz = S.dz; if (d) { const l = dist(d.pos, pp) || 1; dx = (d.pos.x - pp.x) / l; dz = (d.pos.z - pp.z) / l; }
     facing = Math.atan2(dx, dz); castAt = time; me.act = actMove(S);
-    const side = (me.lunSide = -(me.lunSide || 1)), c = { x: pp.x + dx * LUN_OFF, z: pp.z + dz * LUN_OFF }, [k0, k1] = LUN_KEY;
+    const side = (me.lunSide = -(me.lunSide || 1)), [k0, k1] = LUN_KEY, [D, km] = LUN_MOVE;
+    let went = 0; thing(new THREE.Group(), T * km, { tick(dt, e) { if (dummies.some(d => !d.dead && dist(d.pos, pp) < 2 * SIM.body && (d.pos.x - pp.x) * dx + (d.pos.z - pp.z) * dz > 0)) return void (e.dur = e.s);   // stops at an enemy's body
+      const k = Math.min(1, e.s / (T * km)), to = D * (1 - Math.cos(k * Math.PI)) / 2; pp.x += dx * (to - went); pp.z += dz * (to - went); went = to; } });   // its move
     lunCharge(T * k0);
-    later(T * k0, () => lunSwing(c, dx, dz, side, T * (k1 - k0)));
-    for (const e of dummies) {   // each one as the sweep reaches it: ahead of its centre and within it, its width stretched
-      if (e.dead) continue;
-      const ox = e.pos.x - c.x, oz = e.pos.z - c.z, fw = ox * dx + oz * dz, lat = (oz * dx - ox * dz) / LUN_X, a = Math.atan2(lat, fw);
-      if (Math.hypot(fw, lat) > LUN_R + SIM.body || Math.abs(a) > LUN_HALF) continue;
-      later(T * (k0 + (k1 - k0) * (side * a + LUN_HALF) / (2 * LUN_HALF)), () => { if (!e.dead) { hit(e, S); fx.emit(6, { p: chest(e), r: .2, v: 2, up: .5, life: rnd(.3, .6), size: .04, c: LUN.ember, c2: 'white', k: 2.6, drag: 2 }); } });
-    }
+    later(T * k0, () => {
+      const c = { x: pp.x + dx * LUN_OFF, z: pp.z + dz * LUN_OFF }; lunSwing(c, dx, dz, side, T * (k1 - k0));
+      for (const e of dummies) {   // each one as the sweep reaches it: ahead of its centre and within it, its width stretched
+        if (e.dead) continue;
+        const ox = e.pos.x - c.x, oz = e.pos.z - c.z, fw = ox * dx + oz * dz, lat = (oz * dx - ox * dz) / LUN_X, px = e.pos.x - pp.x, pz = e.pos.z - pp.z, a = Math.atan2(pz * dx - px * dz, px * dx + pz * dz);
+        if (Math.hypot(fw, lat) > LUN_R + SIM.body || Math.abs(a) > LUN_HALF) continue;   // its angle about you (note: about the centre, an enemy at your feet was behind it)
+        later(T * (k1 - k0) * (side * a + LUN_HALF) / (2 * LUN_HALF), () => { if (!e.dead) { hit(e, S); fx.emit(6, { p: chest(e), r: .2, v: 2, up: .5, life: rnd(.3, .6), size: .04, c: LUN.ember, c2: 'white', k: 2.6, drag: 2 }); } });
+      }
+    });
   }
   // Its look (its tutorial video; werewolf_frozenclaws: lunarAssault_ChargeUp.ao, onACT_clawGlow, frozenclaw_01.ao and its
   // trails, slash_crystals_l / _r). Till the sweep your claws glow (clawGlow 0.59 / 0.95 / 1.25), light drawn in to them
