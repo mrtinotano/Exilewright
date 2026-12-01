@@ -100,7 +100,7 @@ const DUR = { ignite: GAME.ignite_duration || SIM.ignite, chill: GC.BaseChillDur
   poison: GAME.poison_duration || SIM.poison, bleed: GAME.bleed_duration || SIM.bleed, armour: BROKEN.time, stun: GAME.heavy_stun_ms / 1000, expo: EXPO.time,
   electrocute: GC.ElectrocuteDuration / 1000, pin: GC.PinDuration };
 const GFX = { burning: ['fire', 'patch'], chilled: ['cold', 'patch'], shocked: ['lightning', 'patch'], oil: [0x050403, 'patch', true], gas: ['gas', 'patch'],
-  jagged: [0x070605, 'cracks', true], caustic: ['poison', 'patch'], consecrated: ['holy', 'rune'], withering: [0x24102c, 'patch', true] };
+  jagged: [0x070605, 'cracks', true], caustic: ['poison', 'patch'], consecrated: ['holy', 'rune'], withering: [0x24102c, 'patch', true], oasis: [0x26ffca, 'patch'] };   // Navira's Oasis: its water's teal (groundZone_OASIS_01 subsurface 0.038 / 0.256 / 0.203)
 const GAIL = { burning: 'ignite', chilled: 'chill', shocked: 'shock', gas: 'poison', caustic: 'poison' };
 const CHC = { frenzy: 'poison', power: 'arcane', endurance: 'fire' };
 
@@ -2938,6 +2938,7 @@ export function initScene(el, api) {
     else if (g.type === 'gas') fx.emit(3, { p, r, h: .8, v: .15, up: .15, life: 1.6, size: 1.1, grow: 1.4, c: GAS.smoke, smoke: true, a: .2 });   // its smoke hanging (Decompose's look), gone soon after the cloud (burnt up, as Gas Arrow's video shows)
     else if (g.type === 'caustic') fx.emit(1, { p, r, v: .1, up: .7, life: .9, size: .2, c: 'poison' });
     else if (g.type === 'withering') { fx.emit(1, { p, r, v: .05, up: .6, life: rnd(1.5, 4), size: .5, grow: 1.5, c: HFE.wither, smoke: true, a: .5 }); fx.emit(3, { p, r, v: .1, up: .3, life: rnd(.65, .75), size: .06, c: HFE.mote, k: 2.4, drag: 1 }); }   // grd_withering01: its dark streaks rising, its embers
+    else if (g.type === 'oasis') { const a = rnd(TAU), q = { x: g.x + Math.cos(a) * g.r, y: .1, z: g.z + Math.sin(a) * g.r }; fx.emit(1, { p: q, r: .15, v: .2, up: .5, life: rnd(.5, 2), size: .06, c: OAS.spark, c2: 'white', k: 2, drag: 1 }); fx.emit(1, { p: q, r: .1, v: .3, up: 1.2, life: 1, size: .05, c: OAS.drip, k: 1.3, g: 2 }); }   // its ring of water: sparkles and droplets along its edge
     else if (g.type === 'consecrated') fx.emit(1, { p, r, v: .1, up: .8, life: .8, size: .5, c: 0xffa74c, k: 1.4, a: .5 });   // its warm wisps rising (ground_effects holy cyl.pet: smoke_whisp, 0.8 s)
   }
   // S with element e added, as the one it now deals most (got: the one it picked up)
@@ -3540,7 +3541,7 @@ export function initScene(el, api) {
   // starts your energy shield's recharge at once; a Command to Navira grants her gem's increased mana regeneration for
   // her wave's duration (Navira's Calming); Ruzhan deals his gem's more damage per damaging skill you used Recently.
   // note: not in the data, so left out: the delay of Ruzhan's Brand (it explodes as it is placed), how many runes Ruzhan's
-  // Trap spreads, what Navira's Embrace absorbs, Navira's Oasis, the recharge rate of Navira's Well, whether Navira's Fracturing
+  // Trap spreads, what Navira's Embrace absorbs, the recharge rate of Navira's Well, whether Navira's Fracturing
   // uses up the ground (it stays)
   // Navira's Fracturing's look (chilled_grd_burst.pet): each patch of Chilled Ground it fractures bursts over its area,
   // a white flash for 0.25-0.45 s, a pale cyan ring for 0.7 s (nova_ring_glow 0.65 / 1 / 1), aqua splashes for 1-1.6 s
@@ -3559,6 +3560,23 @@ export function initScene(el, api) {
     fx.emit(8, { p: { x: c.x, y: .2, z: c.z }, r: R * .6, v: .5, up: .3, life: rnd(2, 3), size: .8, grow: 2, c: NFR.smoke, smoke: true, a: .3, drag: 1.5 });
     fx.shatter({ x: c.x, z: c.z }, { n: Math.round(6 + R * 4), life: [2, 6] });
   }
+  // Navira's Oasis: Navira turns the Chilled Ground within its radius of her into Oasis for its duration; standing in it
+  // you gain its flask charges a minute for your life and mana flasks and Recoup its share of the damage you take as life
+  // and as mana (monsters.json: its share by Navira's level, the djinn's gem's minion level, in between linear). Its look
+  // (oasis_grdzone_01: the water fading in over 0.5 s, a ring of water round its edge, oasis_WaterRing.pet: droplets and
+  // ribbons 0.9 / 1 / 1 for 4 s, sparkles 2 / 3.47 / 5 for 0.5-2 s). note: left out: its plants made Overgrown, your
+  // allies' share; the counts and sizes are the scene's
+  const OAS = { drip: 0xe1ffff, spark: 0x65b0ff };
+  const oasisAt = () => grounds.find(g => g.type === 'oasis' && !g.dead && dist(g, pp) <= g.r)?.oasis;
+  function navOasis(e, s, ost) {
+    const L = SK.minion_level?.[(ost._level || 1) - 1] || 1, at = k => { const P = s.scale?.[k]; if (!P) return 0; const [a, x] = P[0], [b, y] = P[P.length - 1]; return b > a ? x + (y - x) * clamp((L - a) / (b - a), 0, 1) : x; };
+    const R = s.const.active_skill_base_area_of_effect_radius / 10, dur = s.const.base_skill_effect_duration / 1000;
+    const O = { ch: s.const.oasis_x_charges_for_life_and_mana_flasks_per_minute || 0, life: at('oasis_damage_recouped_as_life_%'), mana: at('oasis_damage_recouped_as_mana_%') };
+    for (const g of [...grounds]) if (!g.dead && g.type === 'chilled' && dist(g, e.pos) <= R + g.r) {
+      g.dead = true; const o = ground('oasis', g, g.r, dur, null); o.oasis = O;
+      fx.ring(o, o.r * .6, o.r, OAS.drip, .5, { a: .6 }); fx.emit(Math.round(10 + o.r * 6), { p: { x: o.x, y: .1, z: o.z }, r: o.r, v: .3, up: 1, life: rnd(.5, 2), size: .06, c: OAS.spark, c2: 'white', k: 2, drag: 1 });
+    }
+  }
   const damaging = S => Object.keys({ ...S.dmg?.hits, ...S.dmg?.dot }).length > 0;
   const djMore = st => 1 + (st['djinn_damage_+%_final_per_number_of_damaging_skills_my_parent_has_used_recently'] || 0) * used.filter(u => u.dmg && !u.cmd && time - u.t <= RECENT).length / 100;   // Ruzhan's
   function djinnCast(S) {
@@ -3573,6 +3591,7 @@ export function initScene(el, api) {
     later(C.cast, () => {
       if (e.dead) return;
       if (key === 'KnifeThrowSandDjinn') return kbThrow(e, at, r0, part(0), part(1), rad(sets[1]), sets[0].const.djinn_knife_throw_number_of_knives_created);
+      if (key === 'ChilledGroundOasisConvertWaterDjinn') navOasis(e, sets[0], ost);
       if (key === 'ESRechargeForceRestartWaterDjinn') { me.esEarly = 1e9; fx.pillar(pp, .5, 2.6, 'arcane', .4, 2); }
       if (seq) { const X = part(0), c = { x: CL.pos.x, z: CL.pos.z }; kelBlast(c, r0); kelShatter(c); area(c, r0, { ...X, mult: X.mult * (1 + sets[0].const['djinn_damage_+%_final_per_teleport_in_sequence'] * seq / 100) }); CL.dead = true; }
       sets.forEach((s, i) => { const X = part(i), n = s.const?.base_number_of_projectiles; if (!X) return;
@@ -11904,6 +11923,7 @@ export function initScene(el, api) {
     { const p = Math.max(0, (raw.chaos || 0) - (dealt.chaos || 0)) * me.cu.reduce((t, u) => t + (u?.c.bangle || 0), 0) / 100; add('life', p); add('mana', p); }   // Forsaken Bangle: the chaos damage prevented, during its effect
     if (RC) { add('life', ((dealt.physical || 0) * RC.phys + el * RC.el + total * (RC.all + RC.lme + flasks().reduce((t, f, n) => t + (f?.recoup && me.drink[n] ? f.recoup : 0), 0) + Math.floor((me.rage || 0) / 5) * (RC.perRage || 0) + (dfl ? RC.deflect : 0) + (meIs.Channelling() ? RC.channel : 0))) * RT / 100
       + Math.max(0, (raw.physical || 0) - (dealt.physical || 0)) * RC.prevented / 100); add('es', (el * RC.es + total * RC.lme) * RT / 100 + Math.max(0, (raw.physical || 0) - (dealt.physical || 0)) * RC.scarred * pow(d) / 100); add('mana', total * RT * (RC.mana + RC.lme) / 100); }
+    { const O = oasisAt(); if (O) { add('life', total * RT * O.life / 100); add('mana', total * RT * O.mana / 100); } }   // Navira's Oasis
     if (RR) { me.ward = Math.max(0, me.ward - total * RT); return; }
     if (me.sprint) { me.sprint = null; if (!sheet().noFall) suffer('stun', sheet().ailments?.heavy || DUR.stun, { heavy: true }); }   // hit while sprinting, you fall over (SprintTutorialContent)
     if (me.safe > 0) return;   // not after the hit killed you
@@ -12409,8 +12429,8 @@ export function initScene(el, api) {
     // Dread Banner's flask charges, Alchemist's Boon's while it is on
     const FC = banner('flask_charge_per_min') + (onS("Alchemist's Boon")?.dmg.stats.skill_alchemists_boon_generate_x_charges_for_any_flask_per_minute || 0); const GN = sheet().chargeGen || [];
     const RG2 = sheet().griefIgnite; if (RG2 && time - (me.griefAt ?? -9) >= 1) { me.griefAt = time; const X = thornX({ hits: {} }, 'Radiant Grief'); for (const d of inside(pp, sheet().overgrow.r)) inflict(d, 'ignite', X, 1, { fire: RG2 }, {}); }   // Radiant Grief: enemies in your Presence Ignited as though dealt its base fire damage (note: once a second here)
-    const FD = shrineOn()?.generate_x_charges_for_any_flask_per_minute || 0;   // a monster's aura draining them
-    flasks().forEach((f, n) => { const g = FC + FD + (GN[n] || 0) + (f?.regen || 0); if (f && g) me.fl[n] = Math.max(0, Math.min(f.max, flaskLeft(n) + g / 60 * dt)); });   // with the tree's per flask, a flask's own (Sanguis Heroum)
+    const FD = shrineOn()?.generate_x_charges_for_any_flask_per_minute || 0, OC = oasisAt()?.ch || 0;   // a monster's aura draining them; Navira's Oasis' for life and mana flasks
+    flasks().forEach((f, n) => { const g = FC + FD + (GN[n] || 0) + (f?.regen || 0) + (n < 2 ? OC : 0); if (f && g) me.fl[n] = Math.max(0, Math.min(f.max, flaskLeft(n) + g / 60 * dt)); });   // with the tree's per flask, a flask's own (Sanguis Heroum)
     if (GN[2]) charms().forEach((f, n) => { if (f) me.cc[n] = Math.min(f.max, charmLeft(n) + GN[2] / 60 * dt); });   // and per charm
     const WD = onS('Wind Dancer')?.dmg.stats; if (WD) me.wind = Math.min(WD.wind_dancer_maximum_number_of_stages, me.wind + dt * 1000 / WD.wind_dancer_stages_gained_every_x_ms);
     const AA = arcticS()?.dmg.stats; if (AA && time - (me.movedAt ?? -99) > .1) me.arctic = Math.min(AA.maximum_number_of_arctic_armour_stationary_stacks, me.arctic + dt * 1000 / AA.base_active_skill_buff_stack_gain_frequency_ms);

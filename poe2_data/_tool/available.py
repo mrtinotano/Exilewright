@@ -1067,7 +1067,7 @@ save('bulk.json', bulk)
 ELEMENTS = ('physical', 'fire', 'cold', 'lightning', 'chaos')
 KEEP = re.compile(r'area_of_effect|radius|number_of_(?:additional_)?projectiles|number_of_chains|base_skill_effect_duration|maximum_number_of_stages|number_of_knives_created|'
                   r'chance_to_(?:poison|bleed)|ignite_chance|shock_chance|freeze|maim|knockback|_damage_\+%_final|'
-                  r'^(?:active_skill_|melee_)?hit_damage_stun_multiplier_\+%(?:_final)?$|^base_stun_duration_\+%$')
+                  r'^(?:active_skill_|melee_)?hit_damage_stun_multiplier_\+%(?:_final)?$|^base_stun_duration_\+%$|^oasis_')
 filled = lambda d: {k: v for k, v in d.items() if v not in (None, {}, [], '', 0, False)}
 
 
@@ -1102,6 +1102,10 @@ def monster_skill(e):
             'no_damage': 'base_deal_no_damage' in on, 'area': 'is_area_damage' in on,
             'unblockable': 'base_cannot_be_blocked' in on or not ('base_skill_can_be_blocked' in on or 'attack' in flags),
             'const': {k: v for k, v in const.items() if KEEP.search(k)},
+            # a stat that grows with the monster's level (Navira's Oasis' Recoup): its value at each level row's actor
+            # level, in between linear
+            'scale': {k: [[r['ActorLevel'], r['AdditionalStatsValues'][j]] for r in ss_lvl.get(i, [])]
+                      for j, k in enumerate(map(sid, lv.get('AdditionalStats', []))) if KEEP.search(k)},
         }) | {'flags': flags})
     lv, gl = (ss_lvl.get(e['StatSet']) or [{}])[0], (ge_lvl.get(id(e)) or [{}])[0]
     return filled({
