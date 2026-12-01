@@ -11513,7 +11513,7 @@ export function initScene(el, api) {
     if (me.ghost >= 1) b.push(one(icon('Ghost Dance'), css('ice'), t('Ghost Shroud'), Math.floor(me.ghost)));
     if (me.aegis > 0) b.push(one(icon('Sorcery Ward'), css('arcane'), api.info({ name: 'Sorcery Ward' }).label, Math.round(me.aegis)));
     for (const u of me.cu) if (u) b.push(one(u.c.icon, css('gold'), u.c.name, '', u.s));
-    if (charge) { const P = base(charge.i)?.P, k = fill(base(charge.i), charge.s); b.push(`<span class="s-txt" style="--c:${onTime(base(charge.i), charge.s) ? '#fff' : css('gold')}">${t('Charging {0}%', Math.round(k * 100))}</span>`); }
+    if (charge) { const k = fill(base(charge.i), charge.s); b.push(`<span class="s-txt" style="--c:${onTime(base(charge.i), charge.s) ? '#fff' : css('gold')}">${t('Charging {0}%', Math.round(k * 100))}</span>`); }
     return b.join('');
   }
   // the ailments on you, under them with a red frame: the game's icon, its magnitude and the seconds left. A buildup (freeze,
