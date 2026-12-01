@@ -81,7 +81,7 @@ export const typeSets = (name, adds = []) => { const d = SK.skills[name] || {};
 export const fitsGem = (s, sets) => sets.some(T => canSupport(s, T));
 // a gem used by hand: not a persistent skill (auras, heralds, persistent buffs and minions, Cast on X: on while their
 // spirit is reserved) nor one placed in a meta gem (Mortar Cannon's grenade: the meta gem uses it)
-export const byHand = (b, i) => { const g = b.gems?.[i]; return !!g && !(GEM[g.name]?.types || []).includes('Persistent') && !usedBy(b, i); };
+export const byHand = (b, i) => { const g = b.gems?.[i], t = GEM[g?.name]?.types || []; return !!g && !t.includes('Persistent') && !t.includes('InbuiltTrigger') && !usedBy(b, i); };   // InbuiltTrigger: set off by its item or ascendancy (Molten Shower on a mace hit), never by hand
 // what a meta gem holds, as the game has it: its sockets hold the skills put in it and the supports, and those
 // supports are the skills' (each skill in it keeps a copy, which the calculation reads). Run before every save.
 export function linkMetas(b) {
@@ -537,7 +537,7 @@ export function character(b, sum) {
     regrow: sum.base_maximum_fragile_regrowth ? { max: sum.base_maximum_fragile_regrowth, gain: v(sum, 'gain_x_fragile_regrowth_per_second'), life: v(sum, 'life_regeneration_rate_per_minute_%_per_fragile_regrowth'), mana: v(sum, 'mana_regeneration_rate_+%_per_fragile_regrowth'), lose: !!v(sum, 'lose_all_fragile_regrowth_when_hit') } : null,   // Dustbloom
     prowess: v(sum, 'gain_druidic_prowess_per_X_rage_spent'),   // Amor Mandragora
     volCold: v(sum, 'volatility_physical_damage_taken_%_as_cold'),   // Dream Fragments
-    molten: v(sum, 'local_%_chance_to_trigger_molten_shower_on_hit_with_this_weapon_per_25_strength') * Math.floor((at.str || 0) / 25),   // Brutus' Lead Sprinkler: its chance per 25 Strength
+    molten: Math.max(0, ...['weapon', 'offhand'].map(k => statsOf(wornItems(b, sum)?.[k])['local_%_chance_to_trigger_molten_shower_on_hit_with_this_weapon_per_25_strength'] || 0)) * Math.floor((at.str || 0) / 25),   // Brutus' Lead Sprinkler: its chance per 25 Strength (a local stat: the weapon's own, not in sum). note: either hand's, whichever hits
     furyGround: v(sum, 'unique_boots_secondary_ground_ignite_while_moving_base_fire_damage_%_of_life'),   // Birth of Fury
     shockTrail: !!sum.unique_boots_secondary_ground_shock_while_moving, holyStill: !!sum.gifts_from_above_consecrated_ground_while_stationary,   // Wake of Destruction, Gifts from Above
     presAggr: !!sum.aggravate_bleeding_on_enemies_when_they_enter_your_presence, killDestroys: !!sum.enemies_explode_on_kill,   // Beetlebite; hand wraps: "Enemies killed by your Hits are destroyed"
