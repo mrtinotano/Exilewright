@@ -6128,8 +6128,10 @@ export function initScene(el, api) {
   // (1 / 0.42 / 0.29), embers for 1.85-3.5 s, a ring of smoke for 1-2 s, a ring at its core for 0.35 s (1 / 0.7 / 0.54), a
   // wave of lava for 0.7 s (5 / 2.15 / 0.75), ribbons of lava for 0.65-1.35 s, small rocks for 4-8 s (1 / 0.44 / 0.21) and
   // the ground glowing for 10 s (5 / 2.32 / 1).
-  // note: the monstrosity itself is not drawn (the scene's mannequin); the counts and sizes are the scene's
-  const MCR = { skin: 0xff953f, ember: 0xffcca4, fire: 0xff7e3f, ash: 0xff820d, spark: 0xff6b4a, core: 0xffb189, lava: 0xff6d26, rock: 0xff6e36, ground: 0xff7632, smoke: 0x4d4a45 };
+  // The user's video of the game: shifted, a dark monstrosity with red glowing veins; landing, a crater of lava cracks round
+  // it and its fissures fanned across the half circle ahead (left, ahead and right with Rage), each branching.
+  // note: the monstrosity itself is not drawn (the scene's mannequin, lit red while shifted); the counts and sizes are the scene's
+  const MCR = { vein: 0xd8300e, skin: 0xff953f, ember: 0xffcca4, fire: 0xff7e3f, ash: 0xff820d, spark: 0xff6b4a, core: 0xffb189, lava: 0xff6d26, rock: 0xff6e36, ground: 0xff7632, smoke: 0x4d4a45 };
   function mcShift() {
     const q = { x: pp.x, y: 1, z: pp.z }; me.skin = { at: time, hex: MCR.skin, dur: 1 };
     fx.emit(30, { p: q, r: .4, h: 1.4, v: 1.5, up: 1, life: rnd(.35, 1.25), size: .045, c: MCR.ember, c2: 'white', k: 2.4, drag: 1.5 });
@@ -6151,7 +6153,8 @@ export function initScene(el, api) {
     fx.emit(40, { p: q, r: R * .4, v: R * 1.2, up: 2.5, life: rnd(1.85, 3.5), size: .04, c: MCR.ember, c2: 'white', k: 2.4, g: 1.5, drag: 1.2 });
     fx.emit(10, { p: { x: c.x, y: .2, z: c.z }, r: R * .5, v: R * .8, up: .3, life: rnd(1, 2), size: R * .4, grow: 1.6, c: MCR.smoke, smoke: true, a: .45, drag: 1.5 });
     if (!second) { fx.emit(14, { p: q, r: R * .3, v: R * 1.2, up: 3, life: rnd(4, 8), size: .08, c: MCR.rock, c2: 0x2a1a12, k: 1.2, g: 9, drag: .5 });   // its small rocks
-      fx.disc(c, R, MCR.ground, 10, { tex: 'patch', a: .45, hold: .8, y: .03 }); }
+      fx.disc(c, R, MCR.ground, 10, { tex: 'patch', a: .45, hold: .8, y: .03 });
+      for (let i = 0; i < 9; i++) { const a = rnd(TAU), l = rnd(.6, 1.3) * R * .7, b = a + rnd(-.5, .5); fx.strip({ x: c.x, z: c.z }, { x: c.x + Math.sin(b) * l, z: c.z + Math.cos(b) * l }, .12, FMT.lava, 8, { a: .9, k: 2.2, y: .04 }); } }   // its crater of lava cracks (the video)
     shake = Math.max(shake, Math.min(.5, R * .1));
   }
   function fissure(S, from, ang, len, r = .8, mult = .5, o = {}) {
@@ -6162,14 +6165,14 @@ export function initScene(el, api) {
     // its path in 1 m steps, each o.curl radians round from the last (Forge Hammer's spiral; straight without it);
     // o.wiggle wanders it, o.cone keeps it within its cone
     const seen = new Set(), pts = fisPath(from, ang, len, o), N = pts.length - 1;   // each enemy once; N its steps
-    const g = {};
+    const g = o.g || {};   // a branch counts with its fissure toward the limit
     const segs = pts.slice(1).map((q, k) => ({ a: pts[k], b: q, decal: fx.strip(pts[k], q, o.lava ? .5 : .9, 0x070605, o.dur || 4, { dark: true, tex: 'beam', a: .9, y: .033 }),
       glow: (o.lava || S.els?.includes('fire')) && fx.strip(pts[k], q, o.lava ? .2 : .35, o.lava || 'fire', o.dur || 4, { a: o.lava ? .9 : .55, k: o.lava ? 2.2 : 1.6, y: .036 }) }));   // molten: glowing in it
     if (o.dur) {
       // up to its most (a curled one counts once, its stretches together). ponytail: an Aftershock hits per stretch, so
       // an enemy where two stretches meet is hit by both
       const mine = [...new Set(fissures.filter(f => f.S.name === S.name).map(f => f.g))];
-      if (mine.length >= o.max + sheet().fissureLimit) for (const old of fissures.filter(f => f.g === mine[0])) { old.decal.t = old.decal.dur; if (old.glow) old.glow.t = old.glow.dur; fissures.splice(fissures.indexOf(old), 1); }
+      if (!o.branch && mine.length >= o.max + sheet().fissureLimit) for (const old of fissures.filter(f => f.g === mine[0])) { old.decal.t = old.decal.dur; if (old.glow) old.glow.t = old.glow.dur; fissures.splice(fissures.indexOf(old), 1); }
       for (const sg of segs) fissures.push({ ...sg, g, S, r, mult, end: time + o.dur, next: 0, lava: o.lava, ch: S.P?.channel ? chan0[S.name] : null });
     }
     for (let k = 1; k <= N; k++) later(k * .06 * len / N, () => {
@@ -6179,9 +6182,10 @@ export function initScene(el, api) {
     });
     // Branching Fissures: its number of secondary fissures off this one, with its less area and damage
     // note: where they branch, their angle and length are not in its data: evenly along it, alternating sides at 45°, half its length
-    const BF = !o.branch && S.dmg?.finals, n = BF && S.dmg.sum?.number_of_branching_fissures || 0;
+    // (a support's, and a skill's own: Molten Crash's 2)
+    const BF = S.dmg?.finals || {}, n = o.branch ? 0 : (S.dmg?.sum?.number_of_branching_fissures || 0) + (S.dmg?.stats?.number_of_branching_fissures || 0);
     for (let k = 1; k <= n; k++) { const f = len * k / (n + 1), q = pts[Math.round(f * N / len)];
-      later(f * .06, () => fissure(S, q, q.a + (k % 2 ? 1 : -1) * Math.PI / 4, len / 2, r * Math.sqrt(1 + BF['branching_fissure_area_of_effect_+%_final'] / 100), mult * (1 + BF['branching_fissure_damage_+%_final'] / 100), { branch: true })); }
+      later(f * .06, () => fissure(S, q, q.a + (k % 2 ? 1 : -1) * Math.PI / 4, len / 2, r * Math.sqrt(1 + (BF['branching_fissure_area_of_effect_+%_final'] || 0) / 100), mult * (1 + (BF['branching_fissure_damage_+%_final'] || 0) / 100), { ...o, branch: true, g })); }
   }
   const ccw = (p, q, r) => (q.x - p.x) * (r.z - p.z) - (q.z - p.z) * (r.x - p.x);
   const crosses = (f, g) => [segDist(g.a, f.a, f.b), segDist(g.b, f.a, f.b), segDist(f.a, g.a, g.b), segDist(f.b, g.a, g.b)].some(k => k < .3)
@@ -6907,13 +6911,14 @@ export function initScene(el, api) {
         if (SS) { boom(at, SS.A, { ...SS, mult: S.mult }); slammed(SS, at, SS.A); for (const g of grounds) if (!g.dead && !stays(g) && g.type === 'jagged' && dist(g, at) <= SS.A + g.r) { g.dead = true; boom(g, g.r, S, { soft: true }); } }
         // Molten Crash: its Molten Fissures (its part, up to its limit, lasting its duration), one more for the Rage it
         // consumes on landing if you have it, then its second slam setting them off (0.113 s after: moltencrash.atl)
-        // note: one fissure without Rage is the description's plural read at its least; their length is not in the data
+        // note: two fissures without Rage (three with it, fanned left, ahead and right across the half circle, as in the
+        // user's video of the game; the data gives only the one more for Rage); their length is not in the data
         const ms = S.dmg?.stats, mc = ms?.molten_crash_max_number_of_fissures;
         if (mc) {
           const X = partOf(S, 'MoltenCrashFissurePlayer') || S, cost = ms.molten_crash_optionally_consume_X_rage_for_fissures, more = me.rage >= cost ? ms.molten_crash_number_of_additional_fissures_from_rage_consumption : 0;
           if (more) spendRage(cost);
-          const n = 1 + more, a0 = Math.atan2(S.dx, S.dz);
-          for (let j = 0; j < n; j++) fissure(X, at, a0 + (j - (n - 1) / 2) * .5, 5, X.A, 1, { dur: sh(S).duration || ms.base_skill_effect_duration / 1000, max: mc });
+          const n = 2 + more, a0 = Math.atan2(S.dx, S.dz);
+          for (let j = 0; j < n; j++) fissure(X, at, a0 + (j / (n - 1) - .5) * Math.PI, 5, X.A, 1, { dur: sh(S).duration || ms.base_skill_effect_duration / 1000, max: mc, wiggle: .3 });   // jagged, as in the video (how much the scene's)
           later(.113, () => { mcSlam(at, S.A, true); area(at, S.A, Y); slammed(S, at, S.A); });
         }
       };
@@ -9870,6 +9875,7 @@ export function initScene(el, api) {
     const howl = empower.some(e => e.type === 'cold');   // Arctic Howl Empowering your attacks
     if (!w && howl) { w = .3; WG.set(HOWL.skin); }
     const lb = time < (me.lunar?.until ?? -9); if (lb) { lbLook(dt); if (!w) { w = .55; WG.set(LBL.fur); } }   // Lunar Blessing's fur
+    if (!w && me.form === 'Molten Crash') { w = .45; WG.set(MCR.vein); }   // its monstrosity's red veins
     if (howl) {
       if (Math.random() < .4) fx.emit(1, { p: { x: pp.x, y: rnd(.3, 1.8), z: pp.z }, r: .45, v: .15, up: .2, life: 1.4, size: .06, c: HOWL.glitter, c2: 'white', k: 2.2, drag: 1 });
       if (Math.random() < .15) fx.emit(1, { p: { x: pp.x, y: rnd(.2, 1.2), z: pp.z }, r: .5, v: .2, up: .4, life: 1.6, size: .35, grow: 1.5, c: HOWL.mist, smoke: true, a: .25, drag: 1 });
