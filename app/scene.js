@@ -6914,7 +6914,7 @@ export function initScene(el, api) {
           if (more) spendRage(cost);
           const n = 1 + more, a0 = Math.atan2(S.dx, S.dz);
           for (let j = 0; j < n; j++) fissure(X, at, a0 + (j - (n - 1) / 2) * .5, 5, X.A, 1, { dur: sh(S).duration || ms.base_skill_effect_duration / 1000, max: mc });
-          later(.113, () => { if (S.name === 'Molten Crash') { mcSlam(at, S.A, true); area(at, S.A, Y); } else boom(at, S.A, Y); slammed(S, at, S.A); });
+          later(.113, () => { mcSlam(at, S.A, true); area(at, S.A, Y); slammed(S, at, S.A); });
         }
       };
       if (P.blink && !P.jump) {
