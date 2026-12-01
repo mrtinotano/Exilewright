@@ -6119,6 +6119,41 @@ export function initScene(el, api) {
     for (let k = 1; k <= N; k++) { const q = pts[k - 1], w = o.wiggle ? q.a + rnd(-o.wiggle, o.wiggle) : ang, a = (o.cone ? Math.min(o.cone[1], Math.max(o.cone[0], w)) : w) + (o.curl || 0) * (k - .5); pts.push({ x: q.x + Math.sin(a) * len / N, z: q.z + Math.cos(a) * len / N, a }); }
     return pts;
   }
+  // Molten Crash's look (Vessel of Wrath's: no tutorial video). You shift into a burning monstrosity (VesselOfWrathIN
+  // ShapeShift_IN.epk: your skin lit 5 / 2.94 / 1.25, embers for 0.35-1.25 s 5 / 4 / 3.22, ribbons of fire for 0.4-1.25 s
+  // 5 / 2.49 / 1.25, ash for 1.75-2.25 s 1 / 0.51 / 0.05) and smoulder while shifted (VesselOfWrathPersistent: flames for
+  // 0.5-1 s, embers for 0.25-0.75 s, ash for 0.75-1.25 s, a shimmer round you). Each of its two slams (MoltenCrash.ao
+  // SlamImpact.pet; moltencrash.atl: hit_ground_first 0.744 s, hit_ground_second 0.857 s) a force down for 0.13 s, a flash
+  // for 0.325-0.35 s, a wave for 0.55 s, a wave of wind for 0.425 s, a blur for 0.275-0.3 s, sparks for 0.085-2.3 s
+  // (1 / 0.42 / 0.29), embers for 1.85-3.5 s, a ring of smoke for 1-2 s, a ring at its core for 0.35 s (1 / 0.7 / 0.54), a
+  // wave of lava for 0.7 s (5 / 2.15 / 0.75), ribbons of lava for 0.65-1.35 s, small rocks for 4-8 s (1 / 0.44 / 0.21) and
+  // the ground glowing for 10 s (5 / 2.32 / 1).
+  // note: the monstrosity itself is not drawn (the scene's mannequin); the counts and sizes are the scene's
+  const MCR = { skin: 0xff953f, ember: 0xffcca4, fire: 0xff7e3f, ash: 0xff820d, spark: 0xff6b4a, core: 0xffb189, lava: 0xff6d26, rock: 0xff6e36, ground: 0xff7632, smoke: 0x4d4a45 };
+  function mcShift() {
+    const q = { x: pp.x, y: 1, z: pp.z }; me.skin = { at: time, hex: MCR.skin, dur: 1 };
+    fx.emit(30, { p: q, r: .4, h: 1.4, v: 1.5, up: 1, life: rnd(.35, 1.25), size: .045, c: MCR.ember, c2: 'white', k: 2.4, drag: 1.5 });
+    fx.emit(14, { p: q, r: .4, h: 1.2, v: 1.2, up: 1.5, life: rnd(.4, 1.25), size: .2, grow: 1.4, c: MCR.fire, c2: MCR.skin, k: 2.2, drag: 2 });   // its ribbons of fire
+    fx.emit(16, { p: q, r: .5, h: 1.2, v: .6, up: 1.2, life: rnd(1.75, 2.25), size: .05, c: MCR.ash, c2: MCR.smoke, k: 1.4, drag: 1 });
+  }
+  function mcLook(dt) {
+    if (me.form !== 'Molten Crash') return;
+    if (Math.random() < dt * 10) fx.emit(1, { p: { x: pp.x, y: rnd(.4, 1.6), z: pp.z }, r: .3, v: .3, up: .8, life: rnd(.5, 1), size: .16, grow: 1.3, c: MCR.fire, c2: MCR.skin, k: 2.2, drag: 1.5 });   // its flames
+    if (Math.random() < dt * 14) fx.emit(1, { p: { x: pp.x, y: rnd(.4, 1.6), z: pp.z }, r: .35, v: .4, up: 1, life: rnd(.25, .75), size: .035, c: MCR.ember, c2: 'white', k: 2.4, drag: 1 });
+    if (Math.random() < dt * 6) fx.emit(1, { p: { x: pp.x, y: rnd(.6, 1.8), z: pp.z }, r: .4, v: .2, up: .6, life: rnd(.75, 1.25), size: .04, c: MCR.ash, c2: MCR.smoke, k: 1.4, drag: 1 });
+  }
+  function mcSlam(c, R, second) {
+    const q = { x: c.x, y: .4, z: c.z };
+    fx.pillar(c, R * .3, 3, MCR.core, .13); fx.flash(q, MCR.core, 8 + R * 3, rnd(.325, .35), 4 + R * 1.5); fx.ball(q, R * .5, MCR.fire, .3, 2);
+    fx.ring(c, .2, R, MCR.core, .35, { a: .8, k: 2.2 }); fx.ring(c, .2, R * 1.1, MCR.lava, .7, { a: .6, k: 2, y: .3 }); fx.ring(c, .3, R * 1.3, 0xffffff, .425, { a: .12, y: .6 });   // its core, its wave of lava, its wave of wind
+    fx.emit(12, { p: q, r: R * .3, v: R * 1.2, up: 1.8, life: rnd(.65, 1.35), size: .18, grow: 1.3, c: MCR.skin, c2: MCR.lava, k: 2.2, g: 3, drag: 1.5 });   // its ribbons of lava
+    fx.emit(24, { p: q, r: .2, v: R * 2.5, up: 2, life: rnd(.085, 2.3), size: .05, c: MCR.spark, c2: 'white', k: 2.4, g: 4, drag: 1.2 });
+    fx.emit(40, { p: q, r: R * .4, v: R * 1.2, up: 2.5, life: rnd(1.85, 3.5), size: .04, c: MCR.ember, c2: 'white', k: 2.4, g: 1.5, drag: 1.2 });
+    fx.emit(10, { p: { x: c.x, y: .2, z: c.z }, r: R * .5, v: R * .8, up: .3, life: rnd(1, 2), size: R * .4, grow: 1.6, c: MCR.smoke, smoke: true, a: .45, drag: 1.5 });
+    if (!second) { fx.emit(14, { p: q, r: R * .3, v: R * 1.2, up: 3, life: rnd(4, 8), size: .08, c: MCR.rock, c2: 0x2a1a12, k: 1.2, g: 9, drag: .5 });   // its small rocks
+      fx.disc(c, R, MCR.ground, 10, { tex: 'patch', a: .45, hold: .8, y: .03 }); }
+    shake = Math.max(shake, Math.min(.5, R * .1));
+  }
   function fissure(S, from, ang, len, r = .8, mult = .5, o = {}) {
     // more fissures fanned beside the first: Upheaval and Kaom's Madness's additional ones, the tree's chance of another.
     // ponytail: once per use, its fissures within 0.5 s
@@ -6851,6 +6886,7 @@ export function initScene(el, api) {
     },
     travel(S) {
       if (S.name === 'Gathering Storm') return gStorm(S);
+      if (S.name === 'Molten Crash' && !S.src && me.form !== S.name) mcShift();   // shifting into its monstrosity
       // Shield Charge: it crashes into the first enemy on its path and stops there, its more damage from the distance
       // travelled (up to its most at its full range), its final cone part too; it runs on its extra distance past where
       // you aimed (note: as a straight run on, its slowing down is not simulated)
@@ -6861,7 +6897,7 @@ export function initScene(el, api) {
         const k = Math.min(1, dist(from, at) / ((sh(S).travel ?? SIM.travelRange) + SE)), Y = crash ? { ...S, mult: S.mult * (1 + far * k / 100) } : S, X = partOf(S, 'ShieldChargeFinalConePlayer');
         // fully charged (its whole range run): its more stun buildup
         const FS = k >= 1 && S.dmg?.stats?.['shield_charge_hit_damage_stun_multiplier_when_fully_charged_+%_final'], so = FS ? { stunX: 1 + FS / 100 } : {};
-        if (S.name === 'Leap Slam') { lsLand(at, S.A); area(at, S.A, Y, so); } else if (S.R || P.attack) boom(at, S.A, Y, so); else fx.ring(at, .2, 1.6, S.el, .4);
+        if (S.name === 'Molten Crash') { mcSlam(at, S.A); area(at, S.A, Y, so); } else if (S.name === 'Leap Slam') { lsLand(at, S.A); area(at, S.A, Y, so); } else if (S.R || P.attack) boom(at, S.A, Y, so); else fx.ring(at, .2, 1.6, S.el, .4);
         if (X) boom(at, X.A, { ...X, mult: Y.mult }, so);
         if (P.ground) ground(P.ground, at, S.A, P.dur, S);
         if (P.slams) slammed(S, at, S.A);
@@ -6870,7 +6906,7 @@ export function initScene(el, api) {
         const SS = partOf(S, 'StampedeSlamPlayer');
         if (SS) { boom(at, SS.A, { ...SS, mult: S.mult }); slammed(SS, at, SS.A); for (const g of grounds) if (!g.dead && !stays(g) && g.type === 'jagged' && dist(g, at) <= SS.A + g.r) { g.dead = true; boom(g, g.r, S, { soft: true }); } }
         // Molten Crash: its Molten Fissures (its part, up to its limit, lasting its duration), one more for the Rage it
-        // consumes on landing if you have it, then its second slam setting them off
+        // consumes on landing if you have it, then its second slam setting them off (0.113 s after: moltencrash.atl)
         // note: one fissure without Rage is the description's plural read at its least; their length is not in the data
         const ms = S.dmg?.stats, mc = ms?.molten_crash_max_number_of_fissures;
         if (mc) {
@@ -6878,7 +6914,7 @@ export function initScene(el, api) {
           if (more) spendRage(cost);
           const n = 1 + more, a0 = Math.atan2(S.dx, S.dz);
           for (let j = 0; j < n; j++) fissure(X, at, a0 + (j - (n - 1) / 2) * .5, 5, X.A, 1, { dur: sh(S).duration || ms.base_skill_effect_duration / 1000, max: mc });
-          later(.3, () => { boom(at, S.A, Y); slammed(S, at, S.A); });
+          later(.113, () => { if (S.name === 'Molten Crash') { mcSlam(at, S.A, true); area(at, S.A, Y); } else boom(at, S.A, Y); slammed(S, at, S.A); });
         }
       };
       if (P.blink && !P.jump) {
@@ -9824,7 +9860,7 @@ export function initScene(el, api) {
   function kaomLook(dt) {
     const on = me.kaom && time < me.kaom.until, k = kaomK = Math.max(0, Math.min(1, kaomK + (on ? dt * 4 : -dt * 2))), sk = me.skin, ch = time < (me.chayula?.until ?? -9);
     let w = sk ? Math.max(0, 1 - (time - sk.at) / sk.dur) : 0;
-    const bz = berserkLook(); convLook(dt); palmLook(dt); auraLook(dt); fpLook(dt); galvLook(dt); confluxLook(dt); eaRods(dt); drainLook(dt); modLook(dt); medLook(dt); mzLook(dt); mirReady(dt);
+    const bz = berserkLook(); convLook(dt); palmLook(dt); auraLook(dt); fpLook(dt); galvLook(dt); confluxLook(dt); eaRods(dt); drainLook(dt); modLook(dt); medLook(dt); mzLook(dt); mirReady(dt); mcLook(dt);
     if (w) WG.set(sk.hex); else if (ch) { w = .6; WG.set(CHAYULA.skin); }   // Archon of Chayula's
     else if (bz) { w = bz; WG.set(BERSERK.skin); }   // Berserk: red over you while you have Rage
     const BR = empower.find(e => e.type === 'repeat' && e.name === 'Barrage');   // Barrage Empowering: your weapon glows
