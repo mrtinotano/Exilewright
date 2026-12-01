@@ -2534,7 +2534,7 @@ export function initScene(el, api) {
     const P = PURITY.filter(k => auraD[k]);
     P.forEach((k, i) => { const D = auraD[k], m = P.length > 1 ? sectorTex(P.length, i) : null; if (D.mat.alphaMap !== m) { D.mat.alphaMap = m; D.mat.needsUpdate = true; } D.mesh.rotation.y = time * .4;
       if (AURA_LOOK[k].drops && Math.random() < dt * AURA_LOOK[k].drops) {   // its bolts on its share of the ring
-        const on = a => V(pp.x + Math.cos(a) * AURA_R, rnd(.05, .3), pp.z + Math.sin(a) * AURA_R), a = (i + rnd()) * TAU / P.length - time * .4;
+        const on = a => V(pp.x + Math.cos(a) * AURA_R, rnd(.05, .3), pp.z + Math.sin(a) * AURA_R), a = (i + rnd()) * TAU / P.length - D.mesh.rotation.y;
         fx.bolt(on(a), on(a + rnd(-.4, .4)), 'lightning', rnd(.1, .75), .015, .25); } });
   }
   // Fulmination's hit shared to another shocked enemy (WrathAuraLightningBeam, lightningHit_Beam_01.ao): a beam of
