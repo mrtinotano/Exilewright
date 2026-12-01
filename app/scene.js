@@ -1797,19 +1797,79 @@ export function initScene(el, api) {
   // extra cold. While on, a melee hit of yours calls down Moonbeams (its part) after its delay: the first on the enemy
   // hit, its extra ones on enemies within its secondary radius, each its time apart.
   // note: one volley at a time here (its same-target prevention is 0); the werewolf form itself is not simulated
+  // Its look (werewolf_lunarblessing: lunar_blessing.atl, lunarBeam.ao, moonbeam.ao, their .pet and .mat; its tutorial
+  // video): its howl's contact at 0.25 of the action (howl_01: 0.22 of 0.87 s), when the blessing is yours; its blast at
+  // 0.31 (howl_Blast: a blur for 0.5 s, moon embers for 0.13-5 s, 0.6 / 0.6 / 1). Then a shaft of moonlight on you out
+  // of the sky for 3.5 s (moon_GodRay 0.6 / 0.78 / 1, from 25 m up), its light on from 0.1 to 0.6 s and off by 1.4 s, a
+  // moonlit circle on the ground for 3 s (moonDecal 0.75 / 0.87 / 1) with embers rising off it for 0.5-2 s (moonEmbers
+  // 0.6 / 0.6 / 1) and the world darkened (envDark: in by 0.3 s, held to 1.5 s, gone by 3 s). While it lasts your fur
+  // pale blue-white (arcticSkin: 0.6 / 0.76 / 1) with blue embers off you for 0.3-3 s (arcticWolf_Embers 0.5 / 0.7 / 1),
+  // mist ribbons for 2.5-3 s and white fur drifting for 3-5 s (lunarBuff.pet). Each Moonbeam: a thin beam of light
+  // growing down from 10 m up and a glow gathering on the ground (moonBeam_buildup: 1.2 s), landing after its delay in a
+  // white flash for 0.25 s, a ring over its area for 0.275 s and a wider one for 0.8 s, snow for 0.25-3.75 s, rocks
+  // thrown up for 2-6 s, a frosted circle for 3 s, mist and embers, and a shake (moonBeam_ImpactAoE). note: the sizes,
+  // counts and the cool tint of the darkening are the scene's; your figure takes the werewolf's colours
+  const LBL = { ray: 0x99c7ff, moon: 0xbfdeff, ember: 0x9999ff, fur: 0x99c1ff, wolf: 0x7fb2ff, blur: 0x9fc5ff, ribbon: 0xeef5ff, mist: 0x798496, beam: 0xe8f0ff, rock: 0x5d5a57 };
+  const LB_BEAM = new THREE.CylinderGeometry(.07, .07, 1, 6).translate(0, -.5, 0), LB_RAY = new THREE.CylinderGeometry(1.1, 1.6, 25, 20, 1, true).translate(0, 12.5, 0);
   function lunar(S) {
-    const st = S.dmg.stats, n = me.rage, dur = durOf(S) + n * st.skill_lunar_blessing_extend_buff_by_X_ms_per_rage / 1000;
-    me.rage = 0; me.lunar = { until: time + dur, S, busy: 0 };
-    setBuff({ label: S.label, name: 'lunar', c: css('cold'), s: dur, gain: { el: 'cold', pct: st['wolf_lunar_blessing_all_damage_%_to_gain_as_cold_damage'] } });
-    fx.ring(pp, .3, S.A, 'cold', .5); fx.pillar(pp, .5, 4, 'cold', .5, 2); say(t('{0} active', S.label), 'cold');
+    const T = useTime(S);
+    later(.305 * T, lbHowl);
+    later(.253 * T, () => {
+      const st = S.dmg.stats, n = me.rage, dur = durOf(S) + n * st.skill_lunar_blessing_extend_buff_by_X_ms_per_rage / 1000;
+      me.rage = 0; me.lunar = { until: time + dur, S, busy: 0, at: time };
+      setBuff({ label: S.label, name: 'lunar', c: css('cold'), s: dur, gain: { el: 'cold', pct: st['wolf_lunar_blessing_all_damage_%_to_gain_as_cold_damage'] } });
+      lbRay(S.A); say(t('{0} active', S.label), 'cold');
+    });
+  }
+  function lbHowl() {
+    const q = { x: pp.x, y: 1.3, z: pp.z };
+    fx.ball(q, 2.4, LBL.blur, .5, .5); fx.glow(q, 2.6, LBL.ray, .4, 2); shake = Math.max(shake, .25);
+    fx.emit(30, { p: q, r: .3, v: 3, up: .6, life: rnd(.13, .6), size: .04, c: LBL.ember, c2: 'white', k: 2.4, drag: 2 });
+    fx.emit(20, { p: q, r: .4, v: 1.5, up: .8, life: rnd(2, 5), size: .03, c: LBL.ember, c2: 'white', k: 2.2, g: .2, drag: 1.5 });
+  }
+  function lbRay(R) {
+    const c = { x: pp.x, z: pp.z }, m = new THREE.Mesh(LB_RAY, fx.glowMat(LBL.ray, .8, 0)); m.position.set(c.x, 0, c.z);
+    fx.disc(c, R, LBL.moon, 3, { a: .16, k: 1.2, hold: .5 });
+    thing(m, 3.5, { tick(dt, e) { const t = e.s, lit = t < .1 ? t / .1 : t < .6 ? 1 : Math.max(0, 1 - (t - .6) / .8);
+      m.material.opacity = (.04 + .12 * lit) * Math.min(1, (3.5 - t) / 1);
+      if (t < 3 && Math.random() < dt * 40) { const a = rnd(TAU), l = R * Math.sqrt(rnd()); fx.emit(1, { p: { x: c.x + Math.cos(a) * l, y: .1, z: c.z + Math.sin(a) * l }, r: .1, v: .1, up: rnd(.5, 1.5), life: rnd(.5, 2), size: .035, c: LBL.ember, c2: 'white', k: 2.4, drag: .5 }); }
+      if (t < 1.4 && Math.random() < dt * 12) fx.glow({ x: c.x, y: rnd(.5, 2.5), z: c.z }, 1.2 * (.4 + lit), LBL.ray, .2, 1.2);
+    }, off() { m.material.dispose(); } });
+  }
+  function lbDark() {   // the world darkened from its contact: in by 0.3 s, held to 1.5 s, gone by 3 s
+    const t = time - (me.lunar?.at ?? -9);
+    return t < 0 || t > 2.985 ? 0 : .8 * (t < .3 ? t / .3 : t < 1.5 ? 1 : 1 - (t - 1.5) / 1.485);
+  }
+  function lbLook(dt) {   // while it lasts: blue embers, mist ribbons and white fur off you
+    if (Math.random() < dt * 25) fx.emit(1, { p: { x: pp.x, y: rnd(.3, 1.8), z: pp.z }, r: .4, v: .2, up: .8, life: rnd(.3, 3), size: .035, c: LBL.wolf, c2: 'white', k: 2.4, drag: 1 });
+    if (Math.random() < dt * 5) fx.emit(1, { p: { x: pp.x, y: rnd(.4, 1.6), z: pp.z }, r: .35, v: .1, up: .4, life: rnd(2.5, 3), size: .4, grow: 1.5, c: LBL.ribbon, smoke: true, a: .18, drag: 1 });
+    if (Math.random() < dt * 4) fx.emit(1, { p: { x: pp.x, y: rnd(.6, 1.6), z: pp.z }, r: .3, v: .3, up: .2, life: rnd(3, 5), size: .04, c: 'white', k: 1.2, g: .3, drag: 1.5 });
+  }
+  function lbFall(c, T) {   // its beam growing down from 10 m up as the glow gathers on the ground
+    const m = new THREE.Mesh(LB_BEAM, fx.glowMat(LBL.beam, 3, 0)); m.position.set(c.x, 10, c.z); m.scale.set(1, .001, 1);
+    thing(m, 1.2, { tick(dt, e) { const k = Math.min(1, e.s / T);
+      m.scale.y = Math.max(.001, 10 * k * k); m.material.opacity = e.s < T ? .3 + .7 * k : Math.max(0, 1 - (e.s - T) / (1.2 - T));
+      if (e.s < T && Math.random() < dt * 20) fx.glow({ x: c.x, y: .25, z: c.z }, .3 + .9 * k, LBL.ray, .1, 2);
+    }, off() { m.material.dispose(); } });
+  }
+  function lbLand(c, A) {
+    const q = { x: c.x, y: .6, z: c.z };
+    fx.ball(q, A * .5, 'white', .25, 2.2); fx.flash(q, LBL.beam, 10, .2, 4); fx.glow({ x: c.x, y: 1, z: c.z }, A * 1.6, LBL.ray, .3, 2.4);
+    fx.ring(c, .2, A, 'white', .275, { a: .9, k: 2.6 }); fx.ring(c, .3, A * 1.6, LBL.ray, .8, { a: .5, k: 2 });
+    fx.disc(c, A, LBL.moon, 3, { a: .14, k: 1.2, hold: .5 });
+    fx.emit(24, { p: q, r: A * .4, v: 2, up: 1.5, life: rnd(.25, 3.75), size: .03, c: 'white', c2: LBL.ray, k: 1.6, g: .8, drag: 1.5 });   // snow
+    fx.emit(12, { p: q, r: A * .3, v: 1.5, up: 1.2, life: rnd(.5, 2), size: .035, c: LBL.ember, c2: 'white', k: 2.4, drag: 1.5 });
+    fx.emit(6, { p: { x: c.x, y: .3, z: c.z }, r: A * .4, v: .6, up: .3, life: rnd(.5, 2.5), size: .6, grow: 1.8, c: LBL.mist, smoke: true, a: .3, drag: 1.5 });
+    fx.shatter(c, { n: 6, c: LBL.rock, e: 0x111111, life: [2, 6] }); shake = Math.max(shake, .15);
   }
   function moonbeams(d) {
     const L = me.lunar, X = partOf(L.S, 'WolfLunarBlessingBeamAttackPlayer'); if (!X || time < L.busy) return;
     const xs = X.dmg.stats, wait = xs.wolf_lunar_blessing_beam_attack_delay_ms / 1000, step = xs.wolf_lunar_blessing_beam_attack_delay_between_beams_ms / 1000, R2 = radOf(X, 'secondary');
     L.busy = time + wait + step * xs.wolf_lunar_blessing_beam_attack_extra_beams_to_trigger;
-    for (let k = 0; k <= xs.wolf_lunar_blessing_beam_attack_extra_beams_to_trigger; k++) later(wait + k * step, () => {
+    for (let k = 0; k <= xs.wolf_lunar_blessing_beam_attack_extra_beams_to_trigger; k++) later(k * step, () => {   // each picked as it starts, landing its delay later where it began
       const e = k ? nearest(d.pos, 9, e => dist(e.pos, d.pos) <= R2)[Math.floor(rnd(3))] || d : d; if (e.dead) return;
-      const c = { x: e.pos.x, z: e.pos.z }; fx.streak(V(c.x, 9, c.z), V(c.x, .1, c.z), 'cold', .2, .1, 1); boom(c, X.A, { ...X, mult: L.S.mult, src: 'moonbeam' }, { soft: true });
+      const c = { x: e.pos.x, z: e.pos.z }; lbFall(c, wait);
+      later(wait, () => { lbLand(c, X.A); area(c, X.A, { ...X, mult: L.S.mult, src: 'moonbeam' }); });
     });
   }
   // Harbinger of Madness: an enemy your melee hits kill (no more than once every its time) and a Rare or Unique one your
@@ -9272,6 +9332,7 @@ export function initScene(el, api) {
     ironShards(dt);
     const howl = empower.some(e => e.type === 'cold');   // Arctic Howl Empowering your attacks
     if (!w && howl) { w = .3; WG.set(HOWL.skin); }
+    const lb = time < (me.lunar?.until ?? -9); if (lb) { lbLook(dt); if (!w) { w = .55; WG.set(LBL.fur); } }   // Lunar Blessing's fur
     if (howl) {
       if (Math.random() < .4) fx.emit(1, { p: { x: pp.x, y: rnd(.3, 1.8), z: pp.z }, r: .45, v: .15, up: .2, life: 1.4, size: .06, c: HOWL.glitter, c2: 'white', k: 2.2, drag: 1 });
       if (Math.random() < .15) fx.emit(1, { p: { x: pp.x, y: rnd(.2, 1.2), z: pp.z }, r: .5, v: .2, up: .4, life: 1.6, size: .35, grow: 1.5, c: HOWL.mist, smoke: true, a: .25, drag: 1 });
@@ -11893,7 +11954,7 @@ export function initScene(el, api) {
     // you. note: how near is not in the data: the scene's targeting reach around you
     const CW = step > 1e-4 && sheet().corpsewade ? byName('Decompose') : -1;
     if (CW >= 0 && (me.cwWalked = (me.cwWalked || 0) + step) >= (base(CW)?.dmg?.stats?.trigger_on_X_units_travelled || Infinity) / 10) { me.cwWalked = 0; const d = corpseAt(pp, SIM.snap); if (d) use(CW, { at: { x: d.pos.x, z: d.pos.z }, src: 'meta' }); }
-    kaomLook(dt); arcticLook(dt); rain.update(); faerieLook(); moths.update(); apoK = Math.max(0, Math.min(1, apoK + (time < (me.apo?.until ?? -9) ? dt * 2 : -dt))); arena.dim(apoK);
+    kaomLook(dt); arcticLook(dt); rain.update(); faerieLook(); moths.update(); apoK = Math.max(0, Math.min(1, apoK + (time < (me.apo?.until ?? -9) ? dt * 2 : -dt))); { const lk = lbDark(); arena.dim(Math.max(apoK, lk), lk > apoK); }
     let da = facing - player.group.rotation.y; da = Math.atan2(Math.sin(da), Math.cos(da)); player.group.rotation.y += da * Math.min(1, dt * 16);
 
     // camera and cursor
