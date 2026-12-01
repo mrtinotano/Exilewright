@@ -5378,6 +5378,46 @@ export function initScene(el, api) {
     lrImpact(c); lrNova(c, R); area(c, R, { ...S, self: e }, { noTouch: true });
     if (Math.random() * 100 < (S.dmg?.stats?.['lightning_rod_%_chance_for_additional_burst_on_landing'] || 0)) later(.25, () => { lrNova(c, R); area(c, R, { ...S, self: e }, { noTouch: true }); });   // its quality: another burst where it lands
   }
+  // Magnetic Salvo (its text): aimed skyward, its missiles (its number) fly at the lingering bolts and arrows of other
+  // Lightning attacks in front of you (here the Lightning Rods'), nearest your aim first; one that lands on one explodes
+  // (its Explosion part, its larger area) and destroys it, the rest land about your aim in its Impact (its own area).
+  // Its look (bow_magnetic_salvo; its tutorial video): a blue half ring at the bow as it fires (magnetic_cast: 0.5 s,
+  // 0.15 / 0.24 / 1); each missile a blue light (projectile_main 0.1 / 0.19 / 1) shedding sparks for 1.5-3 s, a blue trail
+  // and lightning behind it (magnetic_trail, lightning_trail: 0.2 s, 0.1 / 0.14 / 1), at 0.85 of its flight a surge (a
+  // sphere for 0.5 s, its head 0.15 / 0.29 / 1.5 for 0.15 s); its explosion (magnetic_AoE): a white spike for 0.2 s, a
+  // sphere and a flash for 0.15-0.2 s (0.23 / 0.35 / 1.5), a shimmering ring for 0.45 s, bolts dropping for 0.15-0.55 s,
+  // a blur for 0.25 s, sparks for 1.5-3 s, a scorch for 3 s, rocks for 4.5-5.5 s (0.21 / 0.29 / 1) and a shake for 0.3 s;
+  // its impact (magnetic_AoE_weak) the same without the spike, scorch, rocks and shake.
+  // note: where the missiles with no bolt to aim at land is not in the data: within its Explosion's radius of your aim;
+  // which bolts count beyond Lightning Rod's, how far in front, the flight's height, the gap between missiles, the
+  // counts and sizes are the scene's
+  const MSV = { cast: 0x263bff, main: 0x1930ff, trail: 0x1922ff, head: 0x4a73ff, flash: 0x3a5aff, spike: 0xe6e8ff, rock: 0x364aff };
+  function msvBurst(c, R, strong) {
+    const q = { x: c.x, y: .4, z: c.z };
+    if (strong) { fx.pillar(c, R * .25, 2, MSV.spike, .2); fx.disc(c, R * .7, LBT.scorch, 3, { tex: 'cracks', dark: true, a: .6, hold: .5 }); shake = Math.max(shake, .3);
+      fx.shatter(c, { n: 6, c: LBT.dirt, e: MSV.rock, life: [4.5, 5.5] }); }
+    fx.ball(q, R * .5, MSV.flash, rnd(.15, .2), 2.4); fx.flash(q, LBT.flash, strong ? 14 : 8, .15, R * 3); fx.glow(q, R * 1.2, MSV.cast, .25, 1.6);
+    fx.ring(c, .1, R, MSV.flash, .45, { a: .5, k: 1.6 });
+    for (let i = 0, n = strong ? 6 : 3; i < n; i++) { const a = rnd(TAU), l = R * rnd(.3, 1); later(rnd(0, .1), () => fx.bolt(V(c.x + Math.sin(a) * l * .3, rnd(1.5, 2.5), c.z + Math.cos(a) * l * .3), V(c.x + Math.sin(a) * l, .05, c.z + Math.cos(a) * l), LBT.bolt, rnd(.15, .55), .02, .3)); }
+    fx.emit(strong ? 24 : 10, { p: q, r: R * .2, v: R * 2.5, up: 2, life: rnd(1.5, 3), size: .035, c: LBT.spark, c2: 'white', k: 2.6, g: 4, drag: 1.5 });
+  }
+  function magneticSalvo(S, h, c) {
+    const EX = partOf(S, 'MagneticSalvoEmpoweredPlayer'), n = sh(S).projectiles || 8, l0 = Math.hypot(S.dx, S.dz) || 1, fx0 = S.dx / l0, fz0 = S.dz / l0;
+    const rods = objs.filter(o => o.rod && !o.dead && dist(o.pos, pp) <= SIM.castRange && (o.pos.x - pp.x) * fx0 + (o.pos.z - pp.z) * fz0 > 0).sort((a, b) => dist(a.pos, c) - dist(b.pos, c)).slice(0, n);
+    fx.ring(pp, .3, 1.2, MSV.cast, .5, { a: .6, y: 1.2 }); fx.glow(h, .8, MSV.cast, .3, 2);
+    for (let i = 0; i < n; i++) later(i * .04, () => {
+      const o = rods[i], q = o ? { x: o.pos.x, z: o.pos.z } : around(c, EX?.A || S.A), from = hand(), dur = Math.max(.3, dist(from, q) / ((S.G?.speed || SIM.projSpeed) * (S.dmg?.projSpeed || 1)));
+      let t = 0, surged = false; const m = fx.orb(MSV.main, .1), was = from.clone();
+      lob(m, from, V(q.x, .1, q.z), dur, 3, () => {
+        if (o && !o.dead && EX) { o.dead = true; msvBurst(q, EX.A, true); area(q, EX.A, EX); }   // on its bolt: its Explosion, the bolt gone
+        else { msvBurst(q, S.A, false); area(q, S.A, S); }
+      }, { each: dt => { t += dt; const p = m.position;
+        if (Math.random() < dt * 20) { fx.bolt(was.clone(), p.clone(), LBT.bolt, .2, .02, .2); was.copy(p); }   // its lightning trail
+        if (Math.random() < dt * 30) fx.emit(1, { p, v: .3, life: rnd(1.5, 3), size: .03, c: LBT.spark, c2: 'white', k: 2.4, g: 1, drag: 1 });
+        if (!surged && t >= dur * .85) { surged = true; fx.ball(p, .35, MSV.main, .5, 2); fx.glow(p, .6, MSV.head, .15, 3); }
+      }, trail: MSV.trail });
+    });
+  }
   const ICE = new THREE.ConeGeometry(.32, 1.5, 5);
   // life: a crystal with its own (Midnight Zenith's) takes the average of each hit's damage and bursts at none left
   // (note: what its defences take off is not in the data); else any hit bursts it
@@ -6224,6 +6264,7 @@ export function initScene(el, api) {
       // note: its secondary radius taken as the tornado's
       const TX = partOf(S, 'Tornado');
       if (TX) return shot(() => { boom(c, R, S); vortex(TX, c, radOf(TX), durOf(TX), { copy: TX.dmg.stats }); });
+      if (S.name === 'Magnetic Salvo') return magneticSalvo(S, h, c);
       if (P.object) return lrFly(h, c, () => rod(S, c));
       // Gas Arrow: its arrow flies low at its speed to where you aim, bursts there (its hit) and leaves its Poison Cloud
       // (its degen part) for its duration, its area growing its % a second up to its most, up to its number of clouds;
