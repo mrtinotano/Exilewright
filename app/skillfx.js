@@ -81,8 +81,8 @@ const NAMED = {
   'Frostbolt': { aoe: false, explodes: false },   // it pierces; its explosion is its part's, at the end of its flight (scene.js)
   "Kelari's Judgment": { stages: true, ownStages: true },   // channelled to its stages, released to slam (scene.js kjHold)
   'Frost Darts': { aoe: false },   // its darts hit one enemy; its areas are its parts' (the explosion, the ice chunks: scene.js darts)
-  'Poisonburst Arrow': { aoe: false },
-  'Power Siphon': { kind: 'siphon', aoe: false },   // its bolt at an enemy in Culling range (scene.js K.siphon)   // its arrow hits one enemy; its area is its burst of poison (scene.js pbaBurst)
+  'Poisonburst Arrow': { aoe: false },   // its arrow hits one enemy; its area is its burst of poison (scene.js pbaBurst)
+  'Power Siphon': { kind: 'siphon', aoe: false },   // its bolt at an enemy in Culling range (scene.js K.siphon)
   'Volatile Dead': { kind: 'volatile' }, 'Bitter Dead': { kind: 'volatile' },
   'Temper Weapon': { kind: 'temper' },
   'Grim Pillars': { kind: 'pillars' }, 'Hollow Form': { kind: 'hollow' }, 'Tempest Bell': { kind: 'tbell' }, 'Explosive Spear': { kind: 'espear' }, 'Stormblast Bolts': { kind: 'stormblast' }, 'Ice Shards': { kind: 'shards' }, 'Encase in Jade': { kind: 'jade' }, 'Wardbound Minions': { kind: 'wardbound', ranged: true }, 'Bonestorm': { kind: 'bonestorm', stages: true }, 'Frozen Locus': { kind: 'pillars' },
