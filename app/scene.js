@@ -1417,6 +1417,7 @@ export function initScene(el, api) {
     if (LB) { const on = dummies.filter(e => e !== d && e.mark?.name === S.name).sort((a, b) => a.mark.at - b.mark.at); while (on.length >= LB) on.shift().mark = null; }
     d.mark = { at: time, s: sh(S).duration || S.P.dur || 8, els: S.P.els, label: S.label, name: S.name, D: S.dmg?.mark, gain: S.P.gain, bomb: S.P.bomb, hits: 0, R: S.A, S: { ...S, src: 'mark', ail: ailOf(S.P.els) }, hound: S.dmg?.stats?.['hunters_mark_%_of_phys_damage_over_time_as_build_up'] != null && S };
     if (MARK_RUNE[S.name]) fx.glow(runeAt(d), .8, MARK_RUNE[S.name][2], S.name === 'Freezing Mark' ? 1 : .15, 3);   // its own flash as it lands
+    else if (S.name === 'Living Bomb') lbSeed(d);
     else { fx.ring(d.pos, 2.2, .5, 'mark', .4); fx.bolt(hand(), V(d.pos.x, 2, d.pos.z), 'mark', .15, .02, .1); }
   }
   // Called Shots: while it is on, every five seconds a Mark placed in it marks its number of unmarked enemies within its
@@ -3071,7 +3072,7 @@ export function initScene(el, api) {
     if (Math.random() * 100 < (st[`infusion_remnants_%_chance_to_spawn_${el}_infusion_on_${v}_an_enemy`] || 0) * (a === 'freeze' ? pow(d) : 1))
       infRemnant(el, d.pos, { range: st['remnant_pickup_range_+%'] });
   }
-  const bombed = (M, p) => { boom(p, M.R, M.S); if (M.S.P.leaves) infRemnant(M.S.P.leaves, p); };   // Living Bomb's seed
+  const bombed = (M, p) => { if (M.S.name === 'Living Bomb') { lbBlast(p, M.R); area(p, M.R, M.S); } else boom(p, M.R, M.S); if (M.S.P.leaves) infRemnant(M.S.P.leaves, p); };   // Living Bomb's seed
   function infGain(el, c, k = 1) {
     const I = sheet().infusion, max = el === 'verisium' ? Math.max(...Object.values(I.max)) : I.max[el], q = infNow(el);
     const until = time + INF_TIME * I.time * k; q.push(until); if (Math.random() * 100 < I.more) q.push(until);
@@ -3357,8 +3358,8 @@ export function initScene(el, api) {
     const st = S.dmg.stats, G = makeHumanoid(fx); G.group.position.set(p.x, 0, p.z); G.group.rotation.y = facing;
     const dye = () => G.group.traverse(m => { if (!m.isMesh || !m.material?.color || m.userData.dyed) return; m.userData.dyed = true;   // its model loads after: dyed as it comes
       m.material = m.material.clone(); m.material.color.set(LIL.skin); m.material.emissive?.set(LIL.glow); m.material.emissiveIntensity = .9; m.material.transparent = true; m.material.opacity = .55; m.material.depthWrite = false; m.castShadow = false; });
-    const chest = { x: p.x, y: 1.2, z: p.z };
-    fx.glow(chest, 1.2, LIL.flash, .2, 2.2); fx.emit(16, { p: chest, r: .3, h: 1.4, v: .6, up: .3, life: .4, size: .1, c: LIL.flash, c2: 'white', k: 2, drag: 2 });
+    const at = { x: p.x, y: 1.2, z: p.z };
+    fx.glow(at, 1.2, LIL.flash, .2, 2.2); fx.emit(16, { p: at, r: .3, h: 1.4, v: .6, up: .3, life: .4, size: .1, c: LIL.flash, c2: 'white', k: 2, drag: 2 });
     liTrail(p);
     let beat = 0;
     const q = { p, r: .3, life: Math.max(1, me.maxL * st['lingering_illusion_clone_base_maximum_life_%_of_owner_maximum_life'] / 100),
@@ -6275,7 +6276,9 @@ export function initScene(el, api) {
       });
     },
     mark(S) {
-      const d = near(S.at, SIM.snap); if (!d) return toast(t('No enemy at the cursor'));
+      const d = near(S.at, SIM.snap);
+      if (S.name === 'Living Bomb' && !S.cast) { const T = .3 * useTime(S); lbSurge(T); return later(T, () => d && !d.dead ? K.mark({ ...S, cast: true }) : lbWhiff(d ? d.pos : S.at)); }   // its contact (living_bomb.atl: 0.3 of its 1 s)
+      if (!d) return toast(t('No enemy at the cursor'));
       for (const e of dummies) if (e.mark && !e.mark.S.called) e.mark = null;   // one mark at a time (besides Called Shots')
       markOn(d, S); say(t('{0} marks the target', S.label), 'mark');
     },
@@ -8713,6 +8716,57 @@ export function initScene(el, api) {
       if (underCull(d, S)) hviBurst(d, S); else { d.vile = { until: time + durOf(S), S }; hviMark(d); }
     });
   };
+  // Living Bomb's look (its tutorial video; fire_livingbomb: livingbomb.ao bombObject.pet, livingbomb_explode.ao,
+  // whiff.ao; living_bomb.atl's fire surge). Casting, fire surges at your hand till its contact (surgeChargingCore,
+  // L_Channel_Fire) and a wave of flames rises about you (surgeWave_Fire_01, 0.4-0.79 of its 1 s). Its seed (bombObject):
+  // a core of fire in the enemy (cellCore 5 / 2 / 0.7), flames rising from it, 35 a second for 0.5-0.8 s (idleFlames
+  // 16 / 6.8 / 1.7), ribbons of flame and sparks about it for 0.5-1.25 s; planted, a burst of flames for 0.3-0.6 s and
+  // strings of fire drawn in for 0.3-0.8 s (16 / 10.7 / 4.8). It explodes (livingBomb_Explosion.pet): a blur for 0.25 s,
+  // a ring for 0.28 s, a sphere for 0.35 s, a push of air for 0.3 s, 13-18 flashes for 0.12-0.16 s (10 / 4.7 / 1.6), a
+  // ring for 0.25 s, 64-128 sparks for 1-2 s (16 / 4.4 / 1.3), 3-4 waves of fire for 0.55-0.9 s (16 / 8.1 / 5) and its
+  // star of fire on the ground for 0.75-1.25 s (living6pt 12 / 4 / 1.6). With no enemy there, its whiff (whifferson.pet):
+  // 8-16 flames for 0.5-0.75 s, 64-128 sparks and 8-16 strings for 0.35-1.25 s. note: the sizes are the scene's
+  const LBM = { core: 0xff6624, flame: 0xff6d1a, string: 0xffab4c, flash: 0xff7729, spark: 0xff4714, wave: 0xff824f, star: 0xff5521 };
+  function lbSurge(T) {
+    thing(new THREE.Group(), T, { tick(dt, e) { const h = hand(), k = e.s / T;
+      if (Math.random() < dt * 25) fx.glow(h, .15 + .35 * k, LBM.flame, .08, 2.2);
+      if (Math.random() < dt * 20) fx.emit(1, { p: h, r: .08, v: .3, up: 1, life: rnd(.2, .4), size: .12, grow: 1.4, c: LBM.flame, c2: LBM.string, k: 2, drag: 1 });
+    } });
+    later(T * 4 / 3, () => { const p = { x: pp.x, z: pp.z };   // its surge wave: 0.4 of the action, after the contact at 0.3
+      fx.ring(p, .3, 1.3, LBM.flame, .4, { a: .6, k: 2 });
+      for (let i = 0; i < 14; i++) { const a = i * TAU / 14 + rnd(-.2, .2), l = rnd(.7, 1); fx.emit(2, { p: { x: p.x + Math.sin(a) * l, y: .2, z: p.z + Math.cos(a) * l }, r: .1, v: .3, up: 2, life: rnd(.25, .4), size: .25, grow: 1.6, c: LBM.flame, c2: LBM.string, k: 2.2, drag: 1 }); }
+    });
+  }
+  function lbSeed(d) {
+    const q = chest(d);
+    fx.flash(q, LBM.flash, 8, .2, 4); fx.glow(q, .9, LBM.core, .3, 2.4);
+    fx.emit(16, { p: q, r: .2, v: 1.2, up: 1, life: rnd(.3, .6), size: .2, grow: 1.5, c: LBM.flame, c2: LBM.string, k: 2.2, drag: 1.5 });
+    for (let i = 0; i < 10; i++) { const a = rnd(TAU), l = rnd(.6, 1.1); fx.streak(V(q.x + Math.sin(a) * l, q.y + rnd(-.5, .6), q.z + Math.cos(a) * l), q.clone(), LBM.string, rnd(.3, .82), .02, .25); }
+  }
+  function lbIdle(d, dt) {
+    const q = chest(d);
+    if (Math.random() < dt * 10) fx.glow(q, rnd(.35, .5), LBM.core, .12, 2.4);
+    if (Math.random() < dt * 35) fx.emit(1, { p: q, r: .15, v: .15, up: 1.2, life: rnd(.5, .8), size: .14, grow: 1.3, c: LBM.flame, c2: LBM.string, k: 2.2, drag: 1 });
+    if (Math.random() < dt * 8) fx.emit(1, { p: q, r: .25, v: .6, up: .8, life: rnd(.5, 1.25), size: .03, c: LBM.spark, c2: 'white', k: 2.4, drag: 1 });
+    if (Math.random() < dt * 3) { const a = rnd(TAU); fx.streak(V(q.x + Math.sin(a) * .35, q.y + rnd(-.3, .3), q.z + Math.cos(a) * .35), V(q.x + Math.sin(a + 1.4) * .35, q.y + rnd(-.2, .4), q.z + Math.cos(a + 1.4) * .35), LBM.flame, .4, .03, .25); }
+  }
+  function lbBlast(c, R) {
+    const q = { x: c.x, y: 1, z: c.z };
+    fx.ball(q, R * .3, LBM.flash, .25, 2); fx.ball(q, R * .12, LBM.string, .12, 2.4); fx.glow(q, R * .8, LBM.core, .35, 2.4);
+    fx.flash(q, LBM.flash, 14 + R * 6, .25, 6); shake = Math.max(shake, Math.min(.4, R * .08));
+    fx.ring(c, .3, R, LBM.wave, .28, { a: .8, k: 2 }); fx.ring(c, .2, R * 1.1, 'white', .3, { a: .25, y: .4 });   // its ring, its push of air
+    for (let i = 0, n = rnd(13, 19) | 0; i < n; i++) later(rnd(0, .08), () => fx.glow({ x: c.x + rnd(-R, R) * .45, y: rnd(.3, 1.6), z: c.z + rnd(-R, R) * .45 }, rnd(.5, .9), LBM.flash, rnd(.12, .16), 2.4));
+    fx.emit(rnd(64, 129) | 0, { p: q, r: .3, v: R * 3, up: 2, life: rnd(1, 2), size: .035, c: LBM.spark, c2: 'white', k: 2.6, g: 4, drag: 1.4 });
+    for (let i = 0, n = rnd(3, 5) | 0; i < n; i++) later(i * .06, () => fx.ring(c, .2, R * rnd(.7, 1), LBM.wave, rnd(.55, .9), { a: .5, k: 1.8, y: rnd(.2, .8) }));
+    fx.emit(20, { p: q, r: R * .2, v: R * 1.2, up: 1.2, life: rnd(.4, .7), size: .3, grow: 1.8, c: LBM.flame, c2: LBM.string, k: 2.2, drag: 1.5 });
+    fx.disc(c, R * .7, LBM.star, rnd(.75, 1.25), { tex: 'cracks', a: .7, k: 1.8 });
+  }
+  function lbWhiff(p) {
+    const q = { x: p.x, y: .8, z: p.z };
+    fx.emit(rnd(8, 17) | 0, { p: q, r: .3, v: .4, up: 1.2, life: rnd(.5, .75), size: .2, grow: 1.5, c: LBM.flame, c2: LBM.string, k: 2.2, drag: 1 });
+    fx.emit(rnd(64, 129) | 0, { p: q, r: .2, v: 2, up: 1, life: rnd(.35, 1.25), size: .03, c: LBM.spark, c2: 'white', k: 2.4, drag: 1.5 });
+    for (let i = 0, n = rnd(8, 17) | 0; i < n; i++) { const a = rnd(TAU), l = rnd(.4, 1); fx.streak(V(q.x, q.y, q.z), V(q.x + Math.sin(a) * l, q.y + rnd(-.3, .6), q.z + Math.cos(a) * l), LBM.string, rnd(.35, 1.25) * .5, .015, .25); }
+  }
   // Lightning Warp (its text): at its contact (lightning_warp.atl: 0.425 of its 0.5 s, fit to its cast time) the enemy
   // nearest your aim, if under the Culling Strike threshold, you teleport into and it explodes: destroyed, its lightning
   // hit over its area round it and Shocked Ground there for its secondary duration; otherwise it takes its debuff for its
@@ -10553,6 +10607,7 @@ export function initScene(el, api) {
     if ((d.calm += dt) * 1000 > GAME.poise_decay_delay_ms) for (const k in d.bar) d.bar[k] = Math.max(0, d.bar[k] - GAME.poise_decay_per_second * dt);
     if (d.curse && (d.curse.s -= dt) <= 0) { const KC = d.curse.S?.dmg?.sum?.apply_unaffected_by_pacifying_curses_for_x_ms_on_curse_expiry; if (KC) d.noPac = time + KC / 1000; d.curse = d.hexes?.pop() || null; }   // Kalisa's Crescendo: not Pacified again for its time
     if (d.hexes?.length) d.hexes = d.hexes.filter(u => (u.s -= dt) > 0);
+    if (d.mark?.name === 'Living Bomb' && !d.dead) lbIdle(d, dt);   // its seed burning in it
     if (d.lwarp && !d.dead) { if (time > d.lwarp.until) d.lwarp = null; else { if (Math.random() < dt * 6) fx.glow({ x: d.pos.x, y: 2 * d.sc, z: d.pos.z }, .5, LBT.bolt, .2, 2.4); if (underCull(d, d.lwarp.S)) lwBurst(d, d.lwarp.S); } }   // Lightning Warp's debuff
     if (d.vile && !d.dead) { if (time > d.vile.until) d.vile = null; else if (underCull(d, d.vile.S)) hviBurst(d, d.vile.S); }   // His Vile Intrusion's debuff
     if (!d.dead && d.grave > time && Math.random() < dt * 22) { const q = chest(d), r = .45 * d.sc;   // His Grave Command's wisps and ghost flames on it (hgcCatch)
@@ -10592,7 +10647,7 @@ export function initScene(el, api) {
     f.upper.rotation.x = frozen ? 0 : Math.sin(time * 22 + d.ph) * d.wob * .16 + Math.sin(d.lunge * Math.PI) * .42; f.upper.rotation.z = frozen ? 0 : Math.cos(time * 17 + d.ph) * d.wob * .1;
     // over its head: its Mark's rune, else its curse's symbol (one with its own look: no ring under it then)
     const MR = d.mark && MARK_RUNE[d.mark.name], CK = d.curse && CURSE_LOOK[d.curse.name], CL = !MR && CK, RN = MR ? [artTex('rune_' + MR[0], `particles/curses_02/marks/mark_runes/${MR[0]}`), MR[1]] : CL ? [curseTex(CL.rune), CL.sym ?? CL.orb] : d.agony ? [artTex('rune_chrono', 'particles/curses_02/area/curse_runes/chrono'), IAG.ball] : null;   // Inevitable Agony's hourglass
-    f.ice.visible = frozen; f.curse.visible = !!d.curse && !CK; f.mark.visible = !!d.mark && !MR; f.rune.visible = !!RN;
+    f.ice.visible = frozen; f.curse.visible = !!d.curse && !CK; f.mark.visible = !!d.mark && !MR && d.mark.name !== 'Living Bomb'; f.rune.visible = !!RN;
     if (RN) { const m = f.rune.material, T = fx.T[RN[0]]; if (m.map !== T) { m.map = T; m.color.set(RN[1]).multiplyScalar(2.5); m.needsUpdate = true; } m.opacity = .8 + Math.sin(time * 4) * .2; }
     if (d.curse) f.curse.rotation.y += dt * .8;
     if (d.mark) { f.mark.rotation.y += dt * 2.5; f.mark.scale.setScalar(1 + Math.sin(time * 5) * .08); }
