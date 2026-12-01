@@ -1976,18 +1976,18 @@ export function initScene(el, api) {
     const M = new THREE.Matrix4(), Q = new THREE.Quaternion(), E = new THREE.Euler(), P = new THREE.Vector3(), S1 = new THREE.Vector3(), clouds = new Set();
     m.count = 0; m.frustumCulled = false; scene.add(m);
     return {
-      add(o) { o.c = W.clone().lerp(new THREE.Color(o.col), .3); o.seed = Array.from({ length: o.n }, () => [rnd(TAU), rnd(-1, 1), rnd(.6, 1.6) * (Math.random() < .5 ? 1 : -1), rnd(.35, 1), rnd(TAU)]); clouds.add(o); return o; },
+      add(o) { o.c = o.wing != null ? new THREE.Color(o.wing) : W.clone().lerp(new THREE.Color(o.col), .3); o.seed = Array.from({ length: o.n }, () => [rnd(TAU), rnd(-1, 1), rnd(.6, 1.6) * (Math.random() < .5 ? 1 : -1), rnd(.35, 1), rnd(TAU)]); clouds.add(o); return o; },
       update() {
         let i = 0;
         for (const o of clouds) {
           if (o.done()) { clouds.delete(o); continue; }
-          const c = o.at(), k = o.grow ? Math.min(1, (time - o.from) / o.grow) : 1;
+          const c = o.at(), k = o.grow ? Math.min(1, (time - o.from) / o.grow) : 1, z = o.s || .75;
           for (const [a, y, w, l, f] of o.seed) {
             if (i >= N) break;
             const ang = a + time * w * 2, rr = o.r * l * k;
             P.set(c.x + Math.cos(ang) * rr, c.y + y * o.r * .6 * k + Math.sin(time * 3 + f) * .07, c.z + Math.sin(ang) * rr);
             Q.setFromEuler(E.set(Math.sin(time * 2 + f) * .4, -ang - Math.sign(w) * Math.PI / 2, 0, 'YXZ'));
-            m.setMatrixAt(i, M.compose(P, Q, S1.set((.2 + .8 * Math.abs(Math.cos(time * 26 + f))) * .75, .75, .75)));   // wings beating
+            m.setMatrixAt(i, M.compose(P, Q, S1.set((.2 + .8 * Math.abs(Math.cos(time * 26 + f))) * z, z, z)));   // wings beating
             m.setColorAt(i++, o.c);
           }
         }
@@ -8783,14 +8783,37 @@ export function initScene(el, api) {
     for (let k = 0; k < n; k++) { limit(o => o.kind === S.name, tmpN(st.base_number_of_wardbound_minions_allowed)); minion(S, around(pp, 2), durOf(S), { kind: S.name, attacks: st.wardbound_minion_maximum_number_of_casts }); }
   };
   // Queen's Procession: while it is on and you sprint, the swarm hits everything in its area every its interval, its more
-  // damage per Swarm's Advance; a use that hits grants one (up to its most) and hits you for its self damage. note: losing
-  // them all 4 s after the sprint ends is poe2db's text (the data has no number for it)
+  // damage per Swarm's Advance; a use that hits grants one (up to its most) and hits you for its self damage. All are
+  // lost its delay after the sprint ends (active_skill_heavy_stun_decay_after_action_delay_ms: "Lose all Swarm's Advance
+  // 4 seconds after you finish sprinting")
+  // Its look (queeninthemists: the Ritualist's dodge roll and sprint timelines): rolling or sprinting you fade out (0.5 s;
+  // back in 0.75 s once it ends) into a swarm of locusts round you (Swarm.ao: base_swarm, attract_swarm; Locust_Color_4x4
+  // by its RGB Multiplier 1 / 0.574 / 0.25), locusts leaving your body as you fade (body_locusts); its hit on an enemy
+  // (hitImpact) a red flash (glow 1 / 0 / 0, 0.175 s), blood (0.3-0.5 s) and darker locusts on it for 2 s (hit_locusts).
+  // note: the locusts are the moths' shape in the locusts' colour; their counts and the ring of each hit the scene's
+  const QPL = { locust: 0x4b2b13, bite: 0x18160a, blood: 0x8a0a0a, glow: 0xff0000 };
+  let qpK = 1, qpCloud = null;
+  function qpLook(dt) {
+    const on = !!onS("Queen's Procession") && !!(me.sprint || move?.roll);
+    qpK = on ? Math.max(0, qpK - dt / .5) : Math.min(1, qpK + dt / .75);
+    if (on && !qpCloud) qpCloud = moths.add({ n: 260, r: .8, s: 1.5, wing: QPL.locust, grow: .25, from: time, at: () => ({ x: pp.x, y: .9, z: pp.z }), done: () => { const x = qpK >= 1; if (x) qpCloud = null; return x; } });
+    if (qpK > 0 && qpK < 1 && Math.random() < dt * 30) fx.emit(1, { p: { x: pp.x, y: .3, z: pp.z }, r: .25, h: 1.4, v: .8, life: 1.2, size: .08, c: QPL.locust, smoke: true, a: .9, drag: 1 });
+    if (qpK === (player.qpK ?? 1)) return; player.qpK = qpK;
+    player.group.traverse(m => { for (const M of [].concat(m.material || [])) { const u = M.userData; if (u.o0 == null) { u.o0 = M.opacity; u.t0 = M.transparent; }
+      if (M.transparent !== (qpK < 1 || u.t0)) { M.transparent = qpK < 1 || u.t0; M.needsUpdate = true; } M.opacity = u.o0 * qpK; } });
+    player.group.visible = qpK > 0;
+  }
+  function qpBite(d) {
+    const c = { x: d.pos.x, y: 1.1 * (d.sc || 1), z: d.pos.z }, until = time + 2;
+    fx.glow(c, .5, QPL.glow, .175, 2); fx.emit(6, { p: c, r: .2, v: 2.5, up: 1, life: .4, size: .12, c: QPL.blood, smoke: true, g: 6, a: .9 });
+    moths.add({ n: 24, r: .45 * (d.sc || 1), s: 1.2, wing: QPL.bite, at: () => c, done: () => time > until || d.dead });
+  }
   function locusts(S, dt) {
-    const st = S.dmg.stats; me.locustAt = time;
+    const st = S.dmg.stats, once = new Set(); me.locustAt = time;
     if ((me.locustIn = (me.locustIn ?? 0) - dt) > 0) return;
-    me.locustIn = st.base_cooldown_modifiable_repeat_interval_ms / 1000; fx.ring(pp, .3, S.A, 'physical', .3, { a: .5 });
-    if (!area({ x: pp.x, z: pp.z }, S.A, { ...S, mult: S.mult * (1 + (me.locust || 0) * st['locust_dash_damage_+%_final_per_stack'] / 100) })) return;
-    me.locust = Math.min(st.maximum_locust_stacks, (me.locust || 0) + 1);
+    me.locustIn = st.base_cooldown_modifiable_repeat_interval_ms / 1000; fx.ring(pp, .3, S.A, QPL.locust, .3, { a: .35 });
+    if (!area({ x: pp.x, z: pp.z }, S.A, { ...S, once, mult: S.mult * (1 + (me.locust || 0) * st['locust_dash_damage_+%_final_per_stack'] / 100) })) return;
+    once.forEach(qpBite); me.locust = Math.min(st.maximum_locust_stacks, (me.locust || 0) + 1);
     hurt(rnd(st.active_skill_minimum_physical_self_damage_to_take, st.active_skill_maximum_physical_self_damage_to_take), 0, 'physical', false, null);
   }
   // Midnight Zenith: while it is on, your critical hits on Rare and Unique enemies grant its petals, and a killing one its
@@ -8849,7 +8872,7 @@ export function initScene(el, api) {
   // Align Fate: while it is on, a visage of you every its delay (more often per Spell it could cast, and by your cooldown
   // recovery) casts one of your Spells (by hand, not channelled, without a cooldown) at the nearest enemy; casting that
   // Spell yourself before the next visage Empowers it for its more damage (use)
-  const NOMARK = new Set(['Overwhelming Presence', "Alchemist's Boon", 'Align Fate', 'Archmage', 'Arctic Armour', 'Attrition', 'Azmerian Swarms', 'Barkskin', 'Berserk', 'Black Powder Blitz', 'Blasphemy', 'Blink', 'Blood Boil', 'Called Shots', 'Charge Regulation', 'Combat Frenzy', 'Convalescence', 'Crackling Palm', 'Defiance Banner', 'Dread Banner', 'Elemental Conflux', 'Eternal Rage', 'Explosive Transmutation', 'Iron Ward', 'Plague Bearer']);   // persistent skills with nothing of theirs on you in the game (K.toggle; Elemental Conflux: its element's burst, confluxLook)
+  const NOMARK = new Set(['Overwhelming Presence', "Queen's Procession", "Alchemist's Boon", 'Align Fate', 'Archmage', 'Arctic Armour', 'Attrition', 'Azmerian Swarms', 'Barkskin', 'Berserk', 'Black Powder Blitz', 'Blasphemy', 'Blink', 'Blood Boil', 'Called Shots', 'Charge Regulation', 'Combat Frenzy', 'Convalescence', 'Crackling Palm', 'Defiance Banner', 'Dread Banner', 'Elemental Conflux', 'Eternal Rage', 'Explosive Transmutation', 'Iron Ward', 'Plague Bearer']);   // persistent skills with nothing of theirs on you in the game (K.toggle; Elemental Conflux: its element's burst, confluxLook)
   const SILENT = new Set(['Attrition', 'Azmerian Swarms', 'Azmerian Wolf', 'Barkskin', 'Berserk', 'Eternal Rage', 'Explosive Transmutation', 'Cackling Companions', 'Called Shots', 'Elemental Conflux', 'Spectre: {0}']);   // persistent skills with no flash of theirs as they are turned on (K.toggle; Elemental Conflux: its element's burst, confluxLook)
   // Animus Splinters' cost: Runic Ward, its share of the total base costs of the skills socketed in it
   // (meta_skill_base_costs_equals_%...; its CostTypes: Ward). note: those skills' costs as the build has them
@@ -12876,7 +12899,7 @@ export function initScene(el, api) {
     const W = c.ward || 0; if (W !== me.maxW) { me.ward = me.maxW ? me.ward / me.maxW * W : W; me.maxW = W; }
     if (me.ward < W && !(time < me.reprieve?.until)) me.ward = Math.min(W, me.ward + W * WARD_REGEN / 100 * dt);   // none while Runic Reprieve is on; overflowed ward stays
     if (me.heat && time - me.heatAt > c.heat.delay) me.heat = Math.max(0, me.heat - dt / c.heat.rate);   // Heat cools off
-    leylines(dt); bells(dt); resonance(dt); withering(dt); mirrors(dt); fate(); jade(dt); if (me.locust && !me.sprint && time - me.locustAt > 4) me.locust = 0; boils(); heartIce(); attrition(dt); malice(); regulation();
+    leylines(dt); bells(dt); resonance(dt); withering(dt); mirrors(dt); fate(); jade(dt); if (me.locust && !me.sprint && time - me.locustAt > (onS("Queen's Procession")?.dmg.stats.active_skill_heavy_stun_decay_after_action_delay_ms ?? 0) / 1000) me.locust = 0; qpLook(dt); boils(); heartIce(); attrition(dt); malice(); regulation();
     if (time < me.wildUntil) me.life = Math.max(1, me.life - me.maxL * me.wildLoss / 100 / 60 * dt);   // Savage Fury's frenzy
     const TRF = onS('Temporal Rift')?.dmg?.stats;
     if (TRF && time - (me.riftAt ?? -99) >= TRF.temporal_rift_snapshot_interval / 1000) {
