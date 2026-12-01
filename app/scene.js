@@ -8282,7 +8282,8 @@ export function initScene(el, api) {
     const st = S.dmg?.stats || {}, n = sh(S).projectiles || st.base_number_of_projectiles || 1, arc = (st.barrage_base_spread_arc_override || 0) * Math.PI / 180, a0 = Math.atan2(S.dx, S.dz), l = Math.max(st['minimum_projectile_target_distance_+'] / 10 || 0, dist(S.at, pp));
     if (!(time < me.oilUntil) && charges.power > 0) { charges.power--; chargesSpent(1, 'power'); me.oilUntil = time + st.electric_spit_empowered_channel_consume_power_charge_per_X_ms / 1000; }
     const E = time < me.oilUntil && partOf(S, 'OilBarrageEmpoweredPlayer'), X = E ? { ...E, mult: S.mult } : S;
-    for (let k = 0; k < n; k++) later(k * .08, () => {
+    const gap = E ? .08 : useTime(S) * (st['channel_start_duration_as_%_of_attack_time'] || 0) / 100 / n || .08;   // electrified: a sustained barrage
+    for (let k = 0; k < n; k++) later(k * gap, () => {
       const a = a0 + (n > 1 ? k / (n - 1) - .5 : 0) * arc, q = { x: pp.x + Math.sin(a) * l, z: pp.z + Math.cos(a) * l }, h0 = hand(), m = new THREE.Mesh(OIL_BLOB, new THREE.MeshBasicMaterial({ color: OILC.oil }));
       m.scale.setScalar(.13); fx.emit(6, { p: h0, dir: V(Math.sin(a) * 3, .6, Math.cos(a) * 3), r: .05, v: .8, life: rnd(1, 2), size: .07, c: OILC.oil, smoke: true, a: .95, g: 9, drag: .6 });   // spat from the mouth
       if (E) for (let i = 0; i < 2; i++) fx.bolt(h0.clone(), V(h0.x + rnd(-.4, .4), h0.y + rnd(-.3, .3), h0.z + rnd(-.4, .4)), OILC.bolt, rnd(.075, .3), .025, .3);
@@ -10463,11 +10464,11 @@ export function initScene(el, api) {
   // ---------- using a skill
   // what a use costs: mana (a channel's for one tick, or `held` s), and life
   function costOf(S, held) {
-    const AM = archmage(S), per = S.dmg?.costPerSecond ? held ?? (paced(S) ? useTime(S) : SIM.channelTick) : 1, LP = S.dmg?.lifePerRecent;
+    const OU = oilUse(S), AM = archmage(S), per = S.dmg?.costPerSecond && !OU ? held ?? (paced(S) ? useTime(S) : SIM.channelTick) : 1, LP = S.dmg?.lifePerRecent;
     // mana cost efficiency during a mana flask (Uhtred's Rite; attacks': Lavianga's Brew) and on Low Mana (Mental Toughness);
     // of skills from Corrupted gems during any flask (Zerphi's Genesis)
     const CS = S.dmg?.sum || {}, UE = (me.drink[1] ? (CS['base_mana_cost_efficiency_+%_during_mana_flask'] || 0) + (S.P?.attack ? CS['attack_mana_cost_efficiency_+%_during_mana_flask'] || 0 : 0) : 0) + (lowMana() ? CS['base_mana_cost_efficiency_+%_while_on_low_mana'] || 0 : 0) + (S.g?.corrupted && (me.drink[0] || me.drink[1]) ? CS['corrupted_skills_have_+%_increased_skill_cost_efficiency_during_flask_effect'] || 0 : 0), ue = S.dmg?.manaEff || 1;
-    const mana = (S.dmg?.cost || 0) * per * (S.costX || 1) * (1 + (sheet().uDef?.indigonCost || 0) * spent200() / 100) * (UE ? ue / (ue + UE / 100) : 1) * (1 + banner('toxic_domain_mana_cost_+%') / 100) + (AM ? me.maxM * AM.archmage_max_mana_permyriad_to_add_to_non_channelled_spell_mana_cost / 1e4 : 0);
+    const mana = (OU ? S.dmg.costUse : S.dmg?.cost || 0) * per * (S.costX || 1) * (1 + (sheet().uDef?.indigonCost || 0) * spent200() / 100) * (UE ? ue / (ue + UE / 100) : 1) * (1 + banner('toxic_domain_mana_cost_+%') / 100) + (AM ? me.maxM * AM.archmage_max_mana_permyriad_to_add_to_non_channelled_spell_mana_cost / 1e4 : 0);
     const toLife = me.drink[0] ? mana * Math.min(100, sheet().flaskLifeCost || 0) / 100 : 0;   // the tree's share of mana costs paid with life during a life flask
     return { cost: mana - toLife, life: (S.dmg?.lifeCost || 0) * per + toLife + (LP ? me.maxL * Math.min(LP.max, LP.pct * used.filter(u => u.name === S.name && time - u.t <= RECENT).length) / 100 : 0) };
   }
@@ -10998,7 +10999,7 @@ export function initScene(el, api) {
   function fire(i) {
     const b = base(i);
     // a channelled Slam (Fury of the Mountain) pounds again at its attack time, not the scene's channel tick (and Oil Barrage spits)
-    if (b && use(i)) { cd = b.P.channel && !b.P.stages && !paced(b) ? SIM.channelTick : useTime(b); player.pace(cd); } else { cd = .3; held = null; }
+    if (b && use(i)) { cd = b.P.channel && !b.P.stages && !paced(b) ? SIM.channelTick : useTime(b) * (oilUse(b) ? 1 + (b.dmg.stats['display_attack_time_+%'] || 0) / 100 : 1); player.pace(cd); } else { cd = .3; held = null; }
   }
   // seconds between uses: the attack / cast speed of the build when calc.js knows it, else the scene default
   let nextCdX = 1;   // Ferocity: more skill speed for the use that consumed a frenzy charge
@@ -11006,6 +11007,9 @@ export function initScene(el, api) {
   const clips = {}, cdReady = {};
   // how long between two uses of a channel still counts as one channelling (a channelled Slam's pounds: its attack time)
   const paced = S => S.kind === 'slam' && !S.P?.stages || S.kind === 'oil';   // a channel that repeats at its attack time
+  // Oil Barrage without a Power Charge: each use one group of its projectiles (its channelling ends after it), spat over its
+  // channel start (its share of its attack time), the use as long as its displayed attack time, its upfront mana cost
+  const oilUse = S => S.kind === 'oil' && S.dmg?.costUse != null && !(time < me.oilUntil) && !(charges.power > 0);
   const chanGap = S => SIM.channelTick * 2 + (paced(S) ? useTime(S) : 0);
   const useTime = b => {
     if (b.kind === 'totem' && b.dmg?.placeTime) return b.dmg.placeTime;
