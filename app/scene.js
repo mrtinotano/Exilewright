@@ -3622,6 +3622,25 @@ export function initScene(el, api) {
     const B = me.bubble; if (!B || !(n > 0) || dist(pp, B.c) > B.R || dist(d.pos, B.c) <= B.R) return 1;
     const x = Math.min(B.hp, n * B.share); B.hp -= x; if (B.hp <= 0) B.pop(); return 1 - x / n;
   }
+  // Orb of Storms: placed where you aim, between its least and its most placing range (its share of its radius) from you,
+  // so you stand in it. note: those shares read as of its radius. Its look (StormCloud: storm_cloud rig.ao, its blue light
+  // 0.152 / 0.207 / 1.141; StormCloudRangeIndicator aoe_marker.ao: a ring at its radius every 0.5 s, aoe_mid orb_ring, and
+  // its swirl, ring.pet, a vortex): its bolts Arc's (OrbOfStormsBeam orb_beam.ao: lightning_arc arcLightning, arcImpact);
+  // made to fire by a spell near it, a shockwave (StormCloudCharged stormcharged.ao: charged_shockwave); at its end its light
+  // goes out over 0.5 s (storm_end). note: the counts and sizes are the scene's
+  const OOS = { light: 0x222eff, core: 0xdfe8ff, ring: 0x4a5cff, spark: 0x8fa8ff };
+  function osPlace(S) {
+    const st = S.dmg?.stats || {}, l = dist(pp, S.at), k = clamp(l, S.A * (st['orb_of_storms_minimum_placement_range_%'] || 0) / 100, S.A * (st['orb_of_storms_maximum_placement_range_%'] || 100) / 100);
+    const dx = l > .001 ? (S.at.x - pp.x) / l : Math.sin(facing), dz = l > .001 ? (S.at.z - pp.z) / l : Math.cos(facing);
+    return { x: pp.x + dx * k, z: pp.z + dz * k };
+  }
+  const osModel = () => { const m = fx.orb(OOS.light, .3); m.userData.core.material.color.set(OOS.core); return m; };
+  function osIdle(c, R, m, dt, e) {
+    if ((e.ring = (e.ring || 0) - dt) <= 0) { e.ring = .5; fx.ring(c, R * .97, R, OOS.ring, .5, { a: .12, k: 1.2 }); }
+    if (Math.random() < dt * 16) { const a = rnd(TAU); fx.emit(1, { p: { x: c.x + Math.cos(a) * R, y: .08, z: c.z + Math.sin(a) * R }, dir: V(-Math.sin(a), 0, Math.cos(a)), v: 1.2, life: rnd(.3, .7), size: .06, c: OOS.spark, c2: 'white', k: 2.4, drag: 1 }); }   // its swirl
+    if (Math.random() < dt * 10) fx.bolt(m.position.clone(), V(m.position.x + rnd(-.5, .5), m.position.y + rnd(-.4, .4), m.position.z + rnd(-.5, .5)), OOS.spark, rnd(.05, .15), .02, .3);
+  }
+  const osCharged = p => { fx.ring({ x: p.x, z: p.z }, .2, 1.4, OOS.ring, .35, { a: .7 }); fx.glow(p.clone(), 1.2, OOS.light, .3, 2.4); };
   const damaging = S => Object.keys({ ...S.dmg?.hits, ...S.dmg?.dot }).length > 0;
   const djMore = st => 1 + (st['djinn_damage_+%_final_per_number_of_damaging_skills_my_parent_has_used_recently'] || 0) * used.filter(u => u.dmg && !u.cmd && time - u.t <= RECENT).length / 100;   // Ruzhan's
   function djinnCast(S) {
@@ -6751,18 +6770,18 @@ export function initScene(el, api) {
       }, { spin: true, trail: OG ? null : CS ? CGR.ember : EG ? EGR.trail : GG ? GGR.smoke : S.el, each: OG ? dt => ogTrail(sm, dt) : null });
     },
     orb(S) {
-      const P = S.P, c = S.at, R = S.A, dur = P.detonates ? sh(S).detonate || SIM.orbFuse : P.dur || SIM.lifetime;
+      const OS = S.name === 'Orb of Storms', P = S.P, c = OS ? osPlace(S) : S.at, R = S.A, dur = P.detonates ? sh(S).detonate || SIM.orbFuse : P.dur || SIM.lifetime;
       // one at a time (Frost Bomb: its limit); Frost Bomb's exposure grows each pulse (its compounding magnitude) up to its cap
       const st = S.dmg?.stats || {}, cmp = st.active_skill_all_elemental_exposure_compounding_magnitude, eff = S.dmg?.ail?.expo.effect ?? 1;
       limit(o => o.orbOf === S.name, st.base_maximum_number_of_frost_bombs || st.orb_of_storms_base_maximum_number_of_orbs || st.solar_orb_base_maximum_number_of_orbs || 1, S);   // Frost Bomb, Orb of Storms, Solar Orb: their most
-      const FB = S.name === 'Frost Bomb', m = FB ? frbModel() : fx.orb(S.el, .3), range = fx.decal(c, R, 'outline', S.el, { a: .35, rot: 0 }); m.position.set(c.x, FB ? 0 : 1.3, c.z);
+      const FB = S.name === 'Frost Bomb', m = FB ? frbModel() : OS ? osModel() : fx.orb(S.el, .3), range = fx.decal(c, R, 'outline', S.el, { a: .35, rot: 0 }); m.position.set(c.x, FB ? 0 : 1.3, c.z);
       const ice = FB ? fx.decal(c, R, 'cracks', FBM.frost, { a: .3 }) : null;
       if (FB) { frbCast(c); frbPulse(c, R); } else fx.ring(c, .2, 1.4, S.el, .4);
       let tk = FB ? 1 / 3 : .4, tk0 = tk;
       const e = thing(m, dur, { r: R, orbOf: S.name, name: S.name, bolts: 0,
         tick(dt, e) {
           if (FB) { frbIdle(c, dt); m.userData.glow.scale.setScalar(.8 * (1 + .9 * Math.max(0, 1 - (tk0 - tk) / .25))); }
-          else { m.position.y = 1.3 + Math.sin(e.s * 3) * .08; if (P.detonates) m.userData.core.scale.setScalar(.3 * (1 + e.s / dur * .7)); }
+          else { m.position.y = 1.3 + Math.sin(e.s * 3) * .08; if (OS) osIdle(c, R, m, dt, e); if (P.detonates) m.userData.core.scale.setScalar(.3 * (1 + e.s / dur * .7)); }
           if ((tk -= dt) > 0) return;
           // Frost Bomb: a pulse every 1/3 s, quickening to every 1/6 s as it nears its detonation (as the tutorial video
           // times them: no interval in the game's tables)
@@ -6770,12 +6789,12 @@ export function initScene(el, api) {
           else if (P.chains) { tk = sh(S).bolts || .9; e.zap(); }
           else { tk = (st.solar_orb_base_pulse_frequency_ms || 1000) / 1000; fx.ring(c, .3, R, S.el, .5); area(c, R, { ...S, self: e, src: 'orb' }, { mult: st.solar_orb_base_pulse_frequency_ms ? 1 : .5 }); }   // Solar Orb: its whole hit every its pulse interval
         },
-        end: e => { if (FB) { frbBlast(c, R); area(c, R, { ...S, self: e }); } else if (P.detonates) boom(c, R, { ...S, self: e }); },
+        end: e => { if (FB) { frbBlast(c, R); area(c, R, { ...S, self: e }); } else if (P.detonates) boom(c, R, { ...S, self: e }); else if (OS) fx.glow(m.position.clone(), 1.6, OOS.light, .5, 2); },   // Orb of Storms: its light going out
         off: () => { range.remove(); ice?.remove(); if (P.leaves) infRemnant(P.leaves, c); } });   // Frost Bomb's, Orb of Storms' Infusion
       if (P.chains) e.zap = extra => {
         const d = near(c, R); if (!d) return;
-        if (extra) say(t('{0} fires an extra bolt', S.label), S.el);
-        chain(V(c.x, m.position.y, c.z), d, { ...S, self: e, src: 'orb' }, sh(S).chains ?? 2);
+        if (extra) { say(t('{0} fires an extra bolt', S.label), S.el); if (OS) osCharged(m.position); }
+        chain(V(c.x, m.position.y, c.z), d, { ...S, self: e, src: 'orb', arcBeam: OS }, sh(S).chains ?? 2);
         if (++e.bolts >= (sh(S).maxBolts || Infinity)) e.dead = true;   // "Orb expires after firing 6 bolts"
       };
     },
