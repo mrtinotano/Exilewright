@@ -1317,6 +1317,9 @@ export function initScene(el, api) {
   // again for a while (GameConstants <name>ThresholdModifier / <name>ModifierDuration)
   const BAR = { freeze: 'Freeze', stun: 'HeavyStun', electrocute: 'Electrocute', pin: 'Pin' };
   // Overwhelming Presence: the enemies in your Presence have its less stun and ailment thresholds
+  // its look on them (overwhelming_pressure: debuff_Debilitation.epk, debilitate_Skin: a red glow, 1 / 0.34 / 0.34 at its
+  // brightest, 0.15-0.3 opaque, rising up them) and its buff icon under the bar. note: the glow's wisps are the scene's
+  const AWE = 0xff5757, awed = d => onS('Overwhelming Presence') && dist(d.pos, pp) <= sheet().overgrow.r;
   const awe = (d, k) => { const D = onS('Overwhelming Presence')?.dmg, st = D?.stats; return st && dist(d.pos, pp) <= sheet().overgrow.r ? 1 + st[`skill_overwhelming_pressure_aura_enemy_${k}_threshold_+%`] * (1 + (D.sum['aura_effect_+%'] || 0) / 100) / 100 : 1; };   // its magnitude with the build's aura effect
   // Daze: for its time the enemy takes more stun buildup
   const daze = (d, s, S) => { if (!(s > 0) || S && [S.name, ...(S.g?.supports || [])].some(n => flagOf(n, 'cannot_daze'))) return;   /* S: the skill that would Daze: not Vaulting Impact, nor one with Dazzle */ if (d.riven?.hits) return; if (!(d.dazed > time)) fx.text(over(d), t('Daze'), css('gold'), .3); d.dazed = Math.max(d.dazed || 0, time + s); };
@@ -1500,9 +1503,10 @@ export function initScene(el, api) {
     'Fire Spell on Hit': ['fire', 'fire'],   // cast_fire_spell_on_hit: activate_fire.epk, crit_activate, fire_surge
     'Barrier Invocation': ['eshield', 'chaos'], 'Elemental Invocation': ['elemental', 'chaos'], "Reaper's Invocation": ['STR', 'chaos'], Spellslinger: ['eshield', 'chaos'] };
   // other persistent skills with an activation of this family and nothing else: Charge Regulation (charge_mastery_activation:
-  // activate_silver.epk, activationSilver_skin 1.23 / 1.33 / 2), Combat Frenzy (combat_frenzy_activation: activate_DEX.epk),
+  // activate_silver.epk, activationSilver_skin 1.23 / 1.33 / 2), Overwhelming Presence (OverwhelmingPressureActivation:
+  // activate_silver.epk), Combat Frenzy (combat_frenzy_activation: activate_DEX.epk),
   // Ghost Dance (ghost_dance_reserve: activate_eshield.epk)
-  const ACTIVATE = { 'Charge Regulation': 'silver', 'Combat Frenzy': 'DEX', 'Ghost Dance': 'eshield' };
+  const ACTIVATE = { 'Charge Regulation': 'silver', 'Overwhelming Presence': 'silver', 'Combat Frenzy': 'DEX', 'Ghost Dance': 'eshield' };
   // Ghost Dance losing a Ghost Shroud (GhostDanceRecover: ES_restoration.epk, its skin 0.33 / 0.66 / 1): a zoom for
   // 0.15 s, a sphere for 0.18 s and its core drawn in for 0.3 s at your chest. note: sizes and counts are the scene's
   const GHOST = 0x54a8ff;
@@ -8544,7 +8548,7 @@ export function initScene(el, api) {
   // Align Fate: while it is on, a visage of you every its delay (more often per Spell it could cast, and by your cooldown
   // recovery) casts one of your Spells (by hand, not channelled, without a cooldown) at the nearest enemy; casting that
   // Spell yourself before the next visage Empowers it for its more damage (use)
-  const NOMARK = new Set(["Alchemist's Boon", 'Align Fate', 'Archmage', 'Arctic Armour', 'Attrition', 'Azmerian Swarms', 'Barkskin', 'Berserk', 'Black Powder Blitz', 'Blasphemy', 'Blink', 'Blood Boil', 'Called Shots', 'Charge Regulation', 'Combat Frenzy', 'Convalescence', 'Crackling Palm', 'Defiance Banner', 'Dread Banner', 'Elemental Conflux', 'Eternal Rage', 'Explosive Transmutation', 'Iron Ward']);   // persistent skills with nothing of theirs on you in the game (K.toggle; Elemental Conflux: its element's burst, confluxLook)
+  const NOMARK = new Set(['Overwhelming Presence', "Alchemist's Boon", 'Align Fate', 'Archmage', 'Arctic Armour', 'Attrition', 'Azmerian Swarms', 'Barkskin', 'Berserk', 'Black Powder Blitz', 'Blasphemy', 'Blink', 'Blood Boil', 'Called Shots', 'Charge Regulation', 'Combat Frenzy', 'Convalescence', 'Crackling Palm', 'Defiance Banner', 'Dread Banner', 'Elemental Conflux', 'Eternal Rage', 'Explosive Transmutation', 'Iron Ward']);   // persistent skills with nothing of theirs on you in the game (K.toggle; Elemental Conflux: its element's burst, confluxLook)
   const SILENT = new Set(['Attrition', 'Azmerian Swarms', 'Azmerian Wolf', 'Barkskin', 'Berserk', 'Eternal Rage', 'Explosive Transmutation', 'Cackling Companions', 'Called Shots', 'Elemental Conflux', 'Spectre: {0}']);   // persistent skills with no flash of theirs as they are turned on (K.toggle; Elemental Conflux: its element's burst, confluxLook)
   // Animus Splinters' cost: Runic Ward, its share of the total base costs of the skills socketed in it
   // (meta_skill_base_costs_equals_%...; its CostTypes: Ward). note: those skills' costs as the build has them
@@ -11559,6 +11563,7 @@ export function initScene(el, api) {
     if (d.agony && (d.agony.pulse = (d.agony.pulse ?? 0) - dt) <= 0) { d.agony.pulse = .5; fx.glow({ x: p.x, y: 2.1 * d.sc, z: p.z }, .55, IAG.orb, .5, 2.2); }   // Inevitable Agony's orb
     if (st.shock > 0 && Math.random() < dt * 9) fx.emit(2, { p, r: .3, h: 1, v: 1.6, life: .18, size: .13, c: 'lightning', c2: 'white', k: 3 });
     if (st.poison > 0 && Math.random() < dt * 8) fx.emit(1, { p, r: .3, h: .8, v: .1, up: .8, life: .9, size: .16, c: 'poison' });
+    if (awed(d) && Math.random() < dt * 18) fx.emit(1, { p, r: .28, h: 1.4, v: .05, up: .9, life: rnd(.4, .8), size: .34, grow: 1.4, c: AWE, a: .3, k: 2 });   // Overwhelming Presence: its red glow rising up it
     if (d.oil > time && Math.random() < dt * 10) fx.emit(1, { p, r: .3, h: 1, v: .05, life: rnd(.75, 1.5), size: .07, c: OILC.oil, smoke: true, a: .95, g: 6 });   // Covered in Oil: oil dripping off it
     if (ct && Math.random() < dt * 3) fx.emit(1, { p, r: .3, h: .8, v: .1, up: .2, life: rnd(3, 4), size: .18, c: CONTAGION.wisp, k: 1.6, drag: 1 });   // Contagion's oozing wisps
     if ((st.bleed > 0 || pd) && Math.random() < dt * 8) fx.emit(1, { p, r: .25, h: .6, v: .3, life: .6, size: .1, c: 'blood', g: 9, k: 1.2 });
@@ -11604,7 +11609,7 @@ export function initScene(el, api) {
     if (d.st.expo > 0 && d.expo) st.push(d.expo.els.length === 1 && ['fire', 'cold', 'lightning'].includes(d.expo.els[0]) ? 'expo_' + d.expo.els[0] : 'expo');
     if (d.st.armour > 0) st.push('armour'); else if (d.cut > 0) st.push('armourBreak');
     if (d.oil > time) st.push('oil');
-    const hex = [d.mark, d.curse, ...d.hexes || []].filter(Boolean).map(x => api.info?.({ name: x.name })?.buff);   // and its Mark and Curses (their buff icons), as the game's
+    const hex = [d.mark, d.curse, ...d.hexes || [], awed(d) && { name: 'Overwhelming Presence' }].filter(Boolean).map(x => api.info?.({ name: x.name })?.buff);   // and its Mark and Curses (their buff icons), as the game's
     const icons = [...new Set([...st.map(a => api.ailmentIcon?.(a)), ...hex])].filter(Boolean).map(s => `<img src="${esc(s)}">`).join('');
     put(tgtEl, `<div style="color:${RARE[d.stat.rarity] || RARE.normal}">${esc(d.mon.name)}</div><div class="s-tbar"><i style="width:${p(d.life, d.max)}%"></i>${d.blood > 0 ? `<b style="left:${p(d.life, d.max)}%;width:${p(Math.min(d.blood, d.max - d.life), d.max)}%"></b>` : ''}${d.maxEs > 0 ? `<u style="width:${p(d.es, d.maxEs)}%"></u>` : ''}<span>${short(Math.ceil(d.life + d.es))}/${short(d.max + d.maxEs)}</span></div>${icons ? `<div class="s-ticons">${icons}</div>` : ''}<small>${t('Lv. {0}', d.level)}</small>`);
   }
