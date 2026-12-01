@@ -4789,18 +4789,6 @@ export function initScene(el, api) {
     fx.glow(c, .9, L.spiral, .2, 2.6); fx.ring(c, .1, .6, L.spiral, .3, { a: .8, y: p.y });
     fx.emit(10, { p: c, r: .1, v: 2, life: .4, size: .05, c: L.ember, k: 2.4, drag: 2 });
   }
-  // High Velocity Rounds' look (crossbow_armour_piercing: ArmourPiercingBoltPowerShot, bolt_armour_piercing.ao power_01,
-  // its tutorial video). At the muzzle (muzzle_power.pet) a white-blue flash for 0.15 s (1.8 / 1.95 / 2), a red-orange
-  // cone of fire for 0.37-0.44 s (its subsurface 0.26 / 0.11 / 0.06), quick sparks for 0.075-0.195 s, a ring for 0.2-0.3 s
-  // (2 / 0.85 / 0.55) and steam for 1.5-2 s. The bolt a pale head (power_head 0.86 / 0.94 / 1) trailing a white-blue
-  // streak for 0.8 s (power_shot.trl, 0.93 / 0.98 / 1), two side trails spiralling round it for 0.8 s (spiral_trail.trl,
-  // 1 / 0.57 / 0.5, red as in the video) and smoke for 1.2 s (power_smoke_trail 0.25 / 0.21 / 0.18), with pale sparks
-  // for 0.25-0.35 s. Where it hits (power_impact.pet) a flash for 0.05 s (1.13 / 1.23 / 1.5), embers for 0.4-1.2 s (1.15
-  // / 0.61 / 0.52), smoke for 0.5-0.8 s, a shimmering ring for 0.2 s and a splash for 0.06-0.08 s; piercing (power_pierce)
-  // a pale flash (0.76 / 0.83 / 1), sparks for 0.15-0.3 s and embers. Against Fully Broken Armour
-  // (power_impact_armour_broken) a flash for 0.2 s and a white-blue burst for 0.15 s (3.5 / 4.1 / 5), a shimmer for 0.3 s,
-  // orange sparks for 0.1-0.3 s (2 / 0.74 / 0.4) and embers for 1.2-2 s. note: the counts, sizes, the spirals' radius and
-  // turns the scene's
   // Plasma Blast: channelled, it fires only fully charged (its description), at its share of its attack time (its
   // channel_end share is the release); its use goes on for the rest of its attack time, then its reload.
   // Its look (crossbow_stormblast's railGun): its charge at your crossbow (charge.pet: a glow for 0.95 s, forks of lightning
@@ -4841,6 +4829,18 @@ export function initScene(el, api) {
     for (let k = 0; k < 4; k++) fx.bolt(V(q.x, q.y, q.z), V(q.x + rnd(-1, 1), q.y + rnd(-.6, .6), q.z + rnd(-1, 1)), PLB.bolt, rnd(.065, .275), .025, .35);
   }
   const PLBR = { trail: PLB.trail, head: PLB.head, shoot: plbMuzzle, hit: plbHit };
+  // High Velocity Rounds' look (crossbow_armour_piercing: ArmourPiercingBoltPowerShot, bolt_armour_piercing.ao power_01,
+  // its tutorial video). At the muzzle (muzzle_power.pet) a white-blue flash for 0.15 s (1.8 / 1.95 / 2), a red-orange
+  // cone of fire for 0.37-0.44 s (its subsurface 0.26 / 0.11 / 0.06), quick sparks for 0.075-0.195 s, a ring for 0.2-0.3 s
+  // (2 / 0.85 / 0.55) and steam for 1.5-2 s. The bolt a pale head (power_head 0.86 / 0.94 / 1) trailing a white-blue
+  // streak for 0.8 s (power_shot.trl, 0.93 / 0.98 / 1), two side trails spiralling round it for 0.8 s (spiral_trail.trl,
+  // 1 / 0.57 / 0.5, red as in the video) and smoke for 1.2 s (power_smoke_trail 0.25 / 0.21 / 0.18), with pale sparks
+  // for 0.25-0.35 s. Where it hits (power_impact.pet) a flash for 0.05 s (1.13 / 1.23 / 1.5), embers for 0.4-1.2 s (1.15
+  // / 0.61 / 0.52), smoke for 0.5-0.8 s, a shimmering ring for 0.2 s and a splash for 0.06-0.08 s; piercing (power_pierce)
+  // a pale flash (0.76 / 0.83 / 1), sparks for 0.15-0.3 s and embers. Against Fully Broken Armour
+  // (power_impact_armour_broken) a flash for 0.2 s and a white-blue burst for 0.15 s (3.5 / 4.1 / 5), a shimmer for 0.3 s,
+  // orange sparks for 0.1-0.3 s (2 / 0.74 / 0.4) and embers for 1.2-2 s. note: the counts, sizes, the spirals' radius and
+  // turns the scene's
   const HVR = { flash: 0xe6f9ff, cone: 0xff7139, ring: 0xff6d47, steam: 0x8a8580, head: 0xdbeeff, trail: 0xeef9ff, spiral: 0xff5040, smoke: 0x3f3630, impact: 0xc0d2ff, ember: 0xff8873, splash: 0xff9c84, pierce: 0xc3d4ff, burst: 0xb3d1ff, spark: 0xff5e33, shoot: hvrMuzzle, hit: hvrHit };
   function hvrMuzzle(dx, dz) {
     const H = hand(), q = { x: H.x + dx * .3, y: H.y, z: H.z + dz * .3 };
