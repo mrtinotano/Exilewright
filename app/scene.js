@@ -5997,14 +5997,15 @@ export function initScene(el, api) {
   }
   // Raging Spirits' look (SummonedRagingSpiritAshen.ao): a floating skull of ashen bone (its colour map's lightest
   // 0.57 / 0.46 / 0.31, its glow map's 0.36 / 0.21 / 0.06) in flames (skull_flames.pet: flames for 0.4-0.8 s, 1 / 0.71 /
-  // 0.5; 2 ribbons for 0.5-1 s, 1 / 0.6 / 0.35; embers for 1-2 s) trailing fire (skull_trail: 0.2 s, 1 / 0.68 / 0.45);
+  // 0.5; embers for 1-2 s) trailing fire (skull_trail: 0.2 s, 1 / 0.68 / 0.45);
   // each attack (attack_01) a lunge of 1.14 m in 0.17 s, its bite at 0.28 s; it fades out over 1.1 s (death: FadeFloat)
-  // in its flames. note: the skull's shape is the scene's (His Foul Emergence's); its hit lands as the lunge starts
-  const RSP = { bone: 0x91764e, glow: 0x5b3510, flame: 0xffb57f, ribbon: 0xff9958, trail: 0xffad73 };
+  // in its flames. note: its flames a round ball round the skull, without its 2 ribbons (they read as lines here: the
+  // user's ask, 2026-12-01); the skull's shape is the scene's (His Foul Emergence's); its hit lands as the lunge starts
+  const RSP = { bone: 0x91764e, glow: 0x5b3510, flame: 0xffb57f, trail: 0xffad73 };
   function rsFlames(p, dt, k = 1) {
-    if (Math.random() < dt * 40 * k) fx.emit(1, { p, r: .08, v: .15, up: 1.4, life: rnd(.4, .8), size: .22, grow: .3, c: RSP.flame, c2: 'fire', k: 2, drag: 1 });
+    if (Math.random() < dt * 60 * k) fx.emit(1, { p: V(p.x, p.y - .15, p.z), r: .22, h: .3, v: .35, up: .25, life: rnd(.4, .8), size: .3, grow: .4, c: RSP.flame, c2: 'fire', k: 2, drag: 2 });
     if (Math.random() < dt * 8 * k) fx.emit(1, { p, r: .12, v: .4, up: .8, life: rnd(1, 2), size: .05, c: 'ember', c2: RSP.flame, k: 2.4, drag: 1 });
-    if (Math.random() < dt * 3 * k) fx.streak(p, V(p.x + rnd(-.25, .25), p.y + rnd(.4, .7), p.z + rnd(-.25, .25)), RSP.ribbon, rnd(.5, 1), .03, 1);
+    if (Math.random() < dt * 12 * k) fx.glow(p, .45, RSP.flame, .15, 2);
   }
   function rsLook() {
     let sk, at = -9;
@@ -6018,14 +6019,14 @@ export function initScene(el, api) {
       tick(dt, e) {
         const s = time - at; sk.g.position.z = s < .17 ? 1.14 * s / .17 : s < .28 ? 1.14 : Math.max(0, 1.14 * (1 - (s - .28) / .22));   // its lunge and back
         sk.hinge.rotation.x = s < .28 ? .7 * Math.min(1, s / .1) : 0;   // jaws open, then the bite
-        const w = sk.g.getWorldPosition(V()), top = V(w.x, w.y + .15, w.z);
-        rsFlames(top, dt); fx.emit(1, { p: w, v: 0, life: .2, size: .18, c: RSP.trail, k: 1.4 });   // its trail
+        const w = sk.g.getWorldPosition(V());
+        rsFlames(w, dt); fx.emit(1, { p: w, v: 0, life: .2, size: .18, c: RSP.trail, k: 1.4 });   // its trail
       },
       hit(e, d) { at = time; later(.28, () => { if (d.dead) return; const q = chest(d); fx.glow(q, .5, RSP.flame, .15, 2.4); fx.emit(8, { p: q, r: .1, v: 2, life: .35, size: .08, c: RSP.flame, c2: 'ember', k: 2.2, drag: 2 }); }); },
       end(e) {
         const g = sk.g; g.getWorldPosition(g.position); g.scale.multiplyScalar(e.fig.group.scale.x); g.rotation.y = e.fig.group.rotation.y;
         const mats = []; g.traverse(m => { if (m.material) { m.material.transparent = true; mats.push(m.material); } });
-        thing(g, 1.1, { tick: (dt, x) => { const k = 1 - x.s / 1.1; for (const M of mats) M.opacity = k; rsFlames(V(g.position.x, g.position.y + .15, g.position.z), dt, k); } });
+        thing(g, 1.1, { tick: (dt, x) => { const k = 1 - x.s / 1.1; for (const M of mats) M.opacity = k; rsFlames(g.position, dt, k); } });
       } };
   }
   function hfeHit(c, R, S) {
