@@ -2451,7 +2451,9 @@ export function initScene(el, api) {
   // Malice's red (MiscAnimated CriticalWeaknessAuraEffect: aura_pride aura_zone.pet; prideBase 12 / 2.5 / 3, its sparks
   // 32 / 1.15 / 0.9 for 0.25-0.5 s); the Critical Weakness it inflicts shows nothing on the enemy (its BuffVisual has no
   // effect)
-  const AURA_LOOK = { Discipline: { base: 0x2696ff, spark: 0x081fff }, Malice: { base: 0xff353f, spark: 0xff0907, life: [.25, .5] }, Fulmination: { base: 0x1170ff, bolt: 0x404eff }, Impurity: { base: 0x9326ff, tex: () => bandTex('crater_ring', 'noise_crater_01_bc7') },
+  // Purity of Fire's (aura_purity.ao purity_Fire: aura_zone_fire.pet) only its ring, no sparks: its aura mesh through
+  // noise_caustic_01's caustics in purityFire_Base's 8 / 3 / 1.5
+  const AURA_LOOK = { Discipline: { base: 0x2696ff, spark: 0x081fff }, Malice: { base: 0xff353f, spark: 0xff0907, life: [.25, .5] }, Fulmination: { base: 0x1170ff, bolt: 0x404eff }, Impurity: { base: 0x9326ff, tex: () => bandTex('crater_ring', 'noise_crater_01_bc7') }, 'Purity of Fire': { base: 0xff6030, tex: () => bandTex('caustic_ring', 'noise_caustic_01_bc7') },
     'Into the Breach': { base: 0x5c33ff, tex: () => bandTex('breach_ring', 'noise_caustic_05_uncompressed', .12), r: 5, spin: .08 } }, AURA_R = 1;
   // a noise texture read through a band round the edge of a circle (its outer quarter, else its `w`), rising to its peak
   // at 35 % of its width: Impurity's craters, the Breach's caustics
@@ -7244,12 +7246,12 @@ export function initScene(el, api) {
       else if (S.kind === 'herald');   // their look: their weapons' embers, blood, frost, venom and sparks (hoaBurst, hobBurst, hoiBurst, hpSpread, hotBolt); the Royal Queen's buff (atziri_herald) has none, only Herald of Blood's explosion
       // Heart of Ice: a frosted ring round your Presence (aura_chilling.pet's one ring, its colour 1.3 / 1.58 / 2)
       else if (k === 'Heart of Ice') T.decal = fx.decal(pp, sheet().overgrow.r, 'ring', 0xa6c9ff, { a: .6, rot: 0 });
-      else if (!NOMARK.has(k)) { T.R = S.kind === 'field' ? S.A : S.R; T.decal = fx.decal(pp, T.R || 1.1, T.R ? 'outline' : 'ring', S.el, { a: .45, rot: 0 }); }
+      else if (!NOMARK.has(k) && !AURA_LOOK[k]) { T.R = S.kind === 'field' ? S.A : S.R; T.decal = fx.decal(pp, T.R || 1.1, T.R ? 'outline' : 'ring', S.el, { a: .45, rot: 0 }); }
       if (SILENT.has(k)) return;   // always on while equipped, nothing of them seen on you (the wolf: its own summoning, wolfLook; Barkskin: its bark, Berserk: its Rage, kaomLook)
       if (k === 'Blasphemy') { const d = fx.decal(pp, Math.max(S.A, 1.5), artTex('blasSymbol', 'particles/supports/blasphemy/textures/blasphemy_bc1'), 0x1f2bff, { a: .9, k: 1.8, spin: .8 }); later(.8, () => d.remove()); fx.pillar(pp, .6, 2.6, 0x1f2bff, .5, 2); }   // its symbol (BLAS)
       else if (CAST_ON[k] || ACTIVATE[k]) metaOn(k);
       else if (k === 'Plague Bearer') { fx.glow({ x: pp.x, y: 1, z: pp.z }, 1, PB.full, .4, 2.4); fx.emit(20, { p: { x: pp.x, y: 1, z: pp.z }, r: .4, v: .4, up: .8, life: rnd(.4, .8), size: .06, c: PB.gain, k: 2, drag: 1 }); }   // activate.epk: a flash over you
-      else { fx.ring(pp, .3, 2, S.el, .5); fx.pillar(pp, .5, 2.6, S.el, .35, 2); }
+      else if (!AURA_LOOK[k]) { fx.ring(pp, .3, 2, S.el, .5); fx.pillar(pp, .5, 2.6, S.el, .35, 2); }   // an aura of its own look: only its ring (auraLook)
       say(t('{0} on', S.label), S.el);
     },
     // Raise Zombie: for its duration, up to its limit; without a corpse it consumes a Power Charge for an Empowered Zombie
