@@ -6126,7 +6126,7 @@ export function initScene(el, api) {
     if (AF) { S.fissAt = time; for (let k = 1; k <= AF; k++) later(.08 * k, () => fissure(S, from, ang + (k % 2 ? 1 : -1) * .5 * Math.ceil(k / 2), len, r, mult, { ...o, extra: true })); }
     // its path in 1 m steps, each o.curl radians round from the last (Forge Hammer's spiral; straight without it);
     // o.wiggle wanders it, o.cone keeps it within its cone
-    const seen = new Set(), pts = fisPath(from, ang, len, o);   // each enemy once
+    const seen = new Set(), pts = fisPath(from, ang, len, o), N = pts.length - 1;   // each enemy once; N its steps
     const g = {};
     const segs = pts.slice(1).map((q, k) => ({ a: pts[k], b: q, decal: fx.strip(pts[k], q, o.lava ? .5 : .9, 0x070605, o.dur || 4, { dark: true, tex: 'beam', a: .9, y: .033 }),
       glow: (o.lava || S.els?.includes('fire')) && fx.strip(pts[k], q, o.lava ? .2 : .35, o.lava || 'fire', o.dur || 4, { a: o.lava ? .9 : .55, k: o.lava ? 2.2 : 1.6, y: .036 }) }));   // molten: glowing in it
