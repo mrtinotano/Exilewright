@@ -3007,11 +3007,27 @@ export function initScene(el, api) {
     fx.glow({ x: pp.x, y: 1.3, z: pp.z }, .8, LREM.flare, rnd(.08, .2), 2);
     for (let i = 0, n = Math.floor(rnd(9, 13)); i < n; i++) { const a = rnd(TAU), y = rnd(.2, 1.7), l = rnd(.25, .5); fx.streak(V(pp.x + Math.sin(a) * .15, y, pp.z + Math.cos(a) * .15), V(pp.x + Math.sin(a) * l, y + rnd(-.2, .3), pp.z + Math.cos(a) * l), LREM.flare, rnd(.26, .57), .025, .25); }
   }
+  // Mana Remnants' look (lightning_energyremnants: remnant.ao; no tutorial video): a pale blue core (remnant_core, its
+  // colour 0.5 / 0.55 / 1, 0.3 s at a time) with pulses of light off it for 0.5-0.7 s (up at 0.17 of their life, then
+  // fading); collected (remnant_end, ManaRemnantsPickUpBeam collect_beam.ao) a pulse for 0.5 s, a star flash for 0.12 s
+  // and its light streaking to you (collect_trail 0.75 / 0.83 / 1.5, 0.2 s), and on you a flash over your body
+  // (ManaRemnantsCharacterEffect collect_flash). note: the pulses' sizes and rate and the flash's length are the scene's
+  const MREM = { core: 0x808cff, trail: 0x7f8cff };
+  function mremLoop(q, dt) {
+    if (Math.random() < dt * 3.3) fx.glow(q, .35, MREM.core, .3, 2.2);
+    if (Math.random() < dt * 1.6) fx.ring({ x: q.x, z: q.z }, .1, .45, MREM.core, rnd(.5, .7), { a: .5, k: 2, y: q.y });
+  }
+  function mremPick(c) {
+    const q = { x: c.x, y: .5, z: c.z };
+    fx.ring(c, .1, .5, MREM.core, .5, { a: .6, k: 2, y: .5 }); fx.glow(q, 1, MREM.core, .12, 3);
+    fx.streak(V(q.x, q.y, q.z), V(pp.x, 1, pp.z), MREM.trail, .2, .05, .6);
+  }
+  function mremYou() { me.skin = { at: time, hex: MREM.trail, dur: .4 }; }
   const REMNANT = {
     'Lingering Illusion': { c: 'arcane', orb: 0x214aff, pow: true, get: (s, k, S) => gainCharge('power', S.label) },   // its copy's Remnant (liLoop, liPick)
     'Life Remnants': { c: 'blood', life: true, kill: s => s['life_remnants_chance_to_spawn_orb_on_killing_enemy_%'], every: s => s.life_remnants_spawn_remnant_on_hit_vs_enemy_every_X_ms,
       get: (s, k) => { me.life = overflow(me.life, me.maxL, s.life_remnants_gain_per_globe * k); } },
-    'Mana Remnants': { c: 'lightning', ail: true, kill: s => s['mana_remnants_chance_to_spawn_orb_on_killing_enemy_with_elemental_ailment_%'], crit: true,
+    'Mana Remnants': { c: 'lightning', orb: MREM.core, mana: true, ail: true, kill: s => s['mana_remnants_chance_to_spawn_orb_on_killing_enemy_with_elemental_ailment_%'], crit: true,
       every: s => s.mana_remnants_spawn_remnant_on_crit_vs_elemental_ailment_enemy_every_X_ms, get: (s, k) => { me.mana = gain(me.mana, me.maxM, s.mana_remnants_mana_gain_per_globe * k); } },
     'Sanguine Revelry': { c: 'fire', bleed: true, kill: s => s['sanguine_revelry_%_change_to_create_remnant_on_killing_bleeding_enemy'], every: s => s.create_furious_remnant_when_hitting_bleeding_enemies_once_every_x_ms,
       get: (s, k) => { gainRage(s.sanguine_revelry_rage_gain_per_pickup * k);   // the life by the Rage you have once it is granted
@@ -3059,7 +3075,7 @@ export function initScene(el, api) {
     const drop = (V, c, again) => { const m = new THREE.Mesh(ORB, V.life ? new THREE.MeshStandardMaterial({ color: LREM.core, emissive: LREM.core, emissiveIntensity: .6, roughness: .12, metalness: .1 }) : new THREE.MeshBasicMaterial({ color: fx.color(V.fl || V.soul || V.orb || V.c, 2.2), fog: false }));
       m.position.set(c.x, .5, c.z); if (V.soul) m.scale.setScalar(.45); if (V.fl) m.scale.set(.6, 1, .6);
       thing(m, (s.base_remnant_duration_ms || SIM.lifetime * 1000) / 1000, { name: S.name, c,
-        tick(dt, e) { m.position.y = .5 + Math.sin(e.s * 4) * .08; if (V.fl) itbFlame(c, V.fl, dt); if (V.life) lremLoop(m.position, e.s, dt); if (V.pow) liLoop(m.position, dt); if (V.soul && Math.random() < dt * 8) fx.emit(1, { p: { x: c.x + rnd(-.1, .1), y: .5, z: c.z + rnd(-.1, .1) }, r: .05, v: .1, up: 1.6, life: rnd(.375, .625), size: .16, grow: 1.4, c: V.soul, k: 2.4, drag: 1 }); if (dist(pp, c) <= reach) { e.dead = true; collect(S, V, c); if (!again && s.remnants_you_create_reappear_X_ms_after_being_collected) later(s.remnants_you_create_reappear_X_ms_after_being_collected / 1000, () => drop(V, c, true)); } } });   // Stormweaver's reappearing once
+        tick(dt, e) { m.position.y = .5 + Math.sin(e.s * 4) * .08; if (V.fl) itbFlame(c, V.fl, dt); if (V.life) lremLoop(m.position, e.s, dt); if (V.pow) liLoop(m.position, dt); if (V.mana) mremLoop(m.position, dt); if (V.soul && Math.random() < dt * 8) fx.emit(1, { p: { x: c.x + rnd(-.1, .1), y: .5, z: c.z + rnd(-.1, .1) }, r: .05, v: .1, up: 1.6, life: rnd(.375, .625), size: .16, grow: 1.4, c: V.soul, k: 2.4, drag: 1 }); if (dist(pp, c) <= reach) { e.dead = true; collect(S, V, c); if (!again && s.remnants_you_create_reappear_X_ms_after_being_collected) later(s.remnants_you_create_reappear_X_ms_after_being_collected / 1000, () => drop(V, c, true)); } } });   // Stormweaver's reappearing once
     };
     const only = ['red', 'blue', 'purple'].findIndex(c => s[`can_only_spawn_${c}_flame_of_chayula_remnants`]);   // Acolyte of Chayula's Choice of Life / Mana / Power: every Flame is that one
     for (let j = 0; j < n; j++) drop(R.kinds ? R.kinds[only >= 0 && S.name === 'Into the Breach' ? only : Math.floor(rnd(R.kinds.length))] : R, j ? around(p, SIM.pickup) : { x: p.x, z: p.z });
@@ -3104,10 +3120,10 @@ export function initScene(el, api) {
   function collect(S, R, c) {
     transmute(c, R.c);
     const s = rstats(S), k = 1 + (s['remnant_effect_+%'] || 0) / 100;
-    const RC = R.fl || R.soul || R.orb || R.c; if (R.fl) itbPick(c, R.fl); else if (R.life) lremPick(c); else if (R.pow) liPick(c); else { fx.ring(c, .15, .8, RC, .3); fx.emit(10, { p: { x: c.x, y: .5, z: c.z }, r: .2, v: 1.2, up: 1.5, life: .5, size: .14, c: RC, c2: 'white' }); }
+    const RC = R.fl || R.soul || R.orb || R.c; if (R.fl) itbPick(c, R.fl); else if (R.life) lremPick(c); else if (R.pow) liPick(c); else if (R.mana) mremPick(c); else { fx.ring(c, .15, .8, RC, .3); fx.emit(10, { p: { x: c.x, y: .5, z: c.z }, r: .2, v: 1.2, up: 1.5, life: .5, size: .14, c: RC, c2: 'white' }); }
     if (s.remnants_affect_allies_in_presence_instead) return say(t('{0}: the Remnant affects your allies', S.label), R.c);   // the scene's minions have no life of their own
     const RP = sheet().remnantPick; me.life = Math.min(me.maxL, me.life + me.maxL * RP.life / 100); me.mana = Math.min(me.maxM, me.mana + me.maxM * RP.mana / 100);   // the tree's life and mana on collecting one
-    later((s.remnant_delay_X_ms || 0) / 1000, () => { R.get(s, k, S); if (Math.random() * 100 < (sheet().remnantTwice || 0)) R.get(s, k, S); hudT = 0; if (R.life) lremYou(); else fx.glow({ x: pp.x, y: 1.2, z: pp.z }, .9, RC, .35); });   // on you (Grim Feast: collect_flash)
+    later((s.remnant_delay_X_ms || 0) / 1000, () => { R.get(s, k, S); if (Math.random() * 100 < (sheet().remnantTwice || 0)) R.get(s, k, S); hudT = 0; if (R.life) lremYou(); else if (R.mana) mremYou(); else fx.glow({ x: pp.x, y: 1.2, z: pp.z }, .9, RC, .35); });   // on you (Grim Feast: collect_flash)
   }
   // a hit of yours (each skill no more than once in its time; Mana Remnants on a critical hit on an enemy with an elemental
   // ailment, Sanguine Revelry on a bleeding one), a kill (its chance, under the same condition), a heavy stun (Kalguur's
