@@ -1430,8 +1430,9 @@ export function skill(g, b, treeGear) {
     // rounded, with the generic and the life cost modifiers; the mana cost keeps the rest, rounded down)
     const toLife = sum.keystone_blood_magic ? 1 : Math.min(100, v(sum, 'base_skill_cost_life_instead_of_mana_%') + (own.includes('spell') ? v(sum, 'spells_cost_life_instead_of_mana_%') : 0) + (g.corrupted ? v(sum, 'skills_from_corrupted_gems_cost_life_instead_of_%_mana_cost') : 0)) / 100;   // Blood Magic: all of it; Atziri's Splendour: of the skills from corrupted gems
     out.manaEff = eff;   // its mana cost efficiency (Uhtred's Rite adds to it in the scene)
-    out.cost = perSec ? Math.max(0, raw * inc1 * more1 * moreCost / eff) : Math.max(0, Math.round(step(step(step(Math.floor(raw), inc1), more1), moreCost) / eff));
-    if (perSec && st._cost.Mana) out.costUse = Math.max(0, Math.round(step(step(step(Math.floor(st._cost.Mana * supMult + v(sum, 'base_mana_cost_+')), inc1), more1), moreCost) / eff));   // a sustained skill's upfront cost too (Oil Barrage without Power Charges)
+    const upfront = x => Math.max(0, Math.round(step(step(step(Math.floor(x), inc1), more1), moreCost) / eff));
+    out.cost = perSec ? Math.max(0, raw * inc1 * more1 * moreCost / eff) : upfront(raw);
+    if (perSec && st._cost.Mana) out.costUse = upfront(st._cost.Mana * supMult + v(sum, 'base_mana_cost_+'));   // a sustained skill's upfront cost too (Oil Barrage without Power Charges)
     if (toLife) {
       const life = perSec ? raw * toLife : Math.round(Math.floor(raw) * toLife), inc2 = 1 + (v(sum, 'base_cost_+%') + v(sum, 'base_life_cost_+%')) / 100, more2 = (1 + (finals['blood_magic_skill_life_cost_+%_final'] || 0) / 100) * (sum.keystone_tecrods_brutality ? 1.2 : 1);   // Tecrod's Brutality: 20% more
       const eff2 = 1 + (effAll + v(sum, 'base_life_cost_efficiency_+%')) / 100;
