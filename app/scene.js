@@ -5933,6 +5933,16 @@ export function initScene(el, api) {
   }
   // (Axe Slash and Dagger Stab, the axes' and daggers' default attacks: none of this, as the game's: its default_attack
   // melee trails are empty and they have none of their own, only the swing or stab and the hit)
+  // Mace Strike's look (the Melee table: its weapon's trail, DefaultMaceTrail180 with a one-hand mace, DefaultMaulTrail220
+  // with a two-hand one; 1h_mace.trl, 2h_maul.trl): nothing of its own but a warm white swing (emissive 1 / 0.73 / 0.5,
+  // its edge 1 / 0.9 / 0.8) over 180 degrees, 220 two-handed, in fast (its alpha at its height at 0.1 of its life) and
+  // fading, a blur of air behind it. note: its width and life the scene's (the trail's shape follows the swing)
+  const MACE = { glow: 0xffbb80, edge: 0xffe6cc };
+  function maceSwing(S, dx, dz) {
+    const r = meleeR(S) + SIM.body, half = (player.family() === 'two' ? 220 : 180) * Math.PI / 360;
+    fx.arc(pp, dx, dz, r, half, MACE.glow); later(.03, () => fx.arc(pp, dx, dz, r * .9, half * .95, MACE.edge));
+    fx.sector(pp, dx, dz, r, half, MACE.edge, .25, { a: .1, k: 1.2, grow: true });   // its blur
+  }
   // Flicker Strike's look (monk_flickerstrike): a beam from where you were to where you strike (FlickerStrikeBeam:
   // flicker_beam, emissive 0.03 / 0.14 / 1) and an afterimage left behind (flicker_afterimage 0.4 / 0.51 / 1), your weapon
   // glowing blue with a trail (flicker_weapon_pass 0.37 / 0.55 / 1, flicker_blade_trail 0.05 / 0.2 / 1, 0.5 s), your chest
@@ -6816,7 +6826,7 @@ export function initScene(el, api) {
           pp.x = q.x; pp.z = q.z;
         }
         const dx = d.pos.x - pp.x, dz = d.pos.z - pp.z, l = Math.hypot(dx, dz) || 1;
-        facing = Math.atan2(dx, dz); castAt = time; me.act = actMove(S); if (FL) flkHit(d.pos, dx / l, dz / l); else if (S.name === 'Blood Hunt') bhStab(d, dx / l, dz / l); else if (S.name === 'Cull The Weak') ctwStab(pp, dx / l, dz / l); else if (S.name === 'Fangs of Frost') fofStab(pp, dx / l, dz / l); else if (S.name === 'Killing Palm') kpPalm(dx / l, dz / l); else if (IS) istSwing(dx / l, dz / l, IS); else if (!['Axe Slash', 'Dagger Stab', 'Hand of Chayula'].includes(S.name)) slash(S, dx / l, dz / l); if (S.name === 'Boneshatter') bsSurge(d); if (S.name === 'Crushing Fear') cfHit(d.pos); if (S.name === 'Armour Breaker' && !S.src) breakLook(d, dx / l, dz / l);
+        facing = Math.atan2(dx, dz); castAt = time; me.act = actMove(S); if (FL) flkHit(d.pos, dx / l, dz / l); else if (S.name === 'Blood Hunt') bhStab(d, dx / l, dz / l); else if (S.name === 'Cull The Weak') ctwStab(pp, dx / l, dz / l); else if (S.name === 'Fangs of Frost') fofStab(pp, dx / l, dz / l); else if (S.name === 'Killing Palm') kpPalm(dx / l, dz / l); else if (IS) istSwing(dx / l, dz / l, IS); else if (S.name === 'Mace Strike') maceSwing(S, dx / l, dz / l); else if (!['Axe Slash', 'Dagger Stab', 'Hand of Chayula'].includes(S.name)) slash(S, dx / l, dz / l); if (S.name === 'Boneshatter') bsSurge(d); if (S.name === 'Crushing Fear') cfHit(d.pos); if (S.name === 'Armour Breaker' && !S.src) breakLook(d, dx / l, dz / l);
         if (S.R) { pop(d.pos, S.R, S.el); area(d.pos, S.R, S); } else { hit(d, S); touch(d.pos, .6, S); if (!S.src && Math.random() * 100 < (sheet().splash || 0)) for (const e of inside(d.pos, 1.5)) if (e !== d) hit(e, { ...S, src: 'splash' }); }   // Splash Damage: a hit to the others within 1.5 m (keywords.json)
         if (S.name === 'Cull The Weak') ctwHit(d.pos, d.dead);   // after its hit: culled or not
         if (S.name === 'Hand of Chayula' && !S.src) hocHit(d, dx / l, dz / l);
