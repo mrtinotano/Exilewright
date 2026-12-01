@@ -1865,6 +1865,15 @@ export function skill(g, b, treeGear) {
   const gsum = mid && (flags.has('minions_are_gigantic') || flags.has('companions_are_gigantic')) ? { ...msum, minions_are_gigantic: 1 } : msum;   // Hulking Minions, Tangmazu's Thurible
   const mst = host ? skill(host, b, treeGear).stats : st, djPart = (key, si) => attacksOf(DJ).some(a => a.key === key) && monSkill(key).sets[si]?.label !== 'Hidden' ? minionOf(mst, gsum, fin, mid, attributes(sum, b?.asc), wAdd, key, si) : null;
   const mn = out.minion = DJ ? djPart(ckey, 0) : mid ? minionOf(st, gsum, { ...fin, 'support_minion_damage_with_non_command_skills_+%_final': finals['support_minion_damage_with_non_command_skills_+%_final'] }, mid, attributes(sum, b?.asc), wAdd) : null;
+  // Manifest Weapon: a copy of your main hand weapon (its class shapes it in the scene) with, besides its Strikes, the
+  // additional Attack of its weapon's type, its monster's skills (AnimatedWeaponPlayerSummoned): Slam with a Mace (6 s
+  // cooldown), Lunge with a Spear (3 s; its Impact deals the damage), Sweep with a Quarterstaff (6 s), Rake with a
+  // Talisman (3 s); the other weapon types have none
+  if (g.name === 'Manifest Weapon' && mn) {
+    const cls = classOf(b.items?.weapon), XK = { 'One Hand Maces': 'GAAnimateWeaponMaceSlam', 'Two Hand Maces': 'GAAnimateWeaponMaceSlam', Spears: 'DTTAnimateWeaponSpearDashStabImpact', Quarterstaves: 'GAAnimateWeaponQuarterstaffSweep', Talismans: 'GAManifestWeaponTalismanRake' }[cls];
+    const x = XK && minionOf(st, gsum, fin, mid, attributes(sum, b?.asc), wAdd, XK), cd = XK && monSkill(XK === 'DTTAnimateWeaponSpearDashStabImpact' ? 'DTTAnimateWeaponSpearDashStab' : XK).cooldown;
+    out.manifest = { cls, extra: x ? { key: XK, hits: x.hits, crit: x.crit, critBonus: x.critBonus, cooldown: cd } : null };
+  }
   // a Spectre (Bind Spectre's monster) uses every skill of its monster that deals damage, each with its own hits, speed
   // (its cooldown) and how it reaches (enemies.js attackOf: melee, slam, projectile, bolt, area). note: the DPS shown is
   // its first skill's; how often the game's monster picks each skill is not in the data (the scene picks at random among those off cooldown)

@@ -6573,7 +6573,7 @@ export function initScene(el, api) {
         if (per.hit && st.cast_lightning_spell_on_hit_gain_X_centienergy_per_monster_power_on_hit) { per.melee_hit = per.hit; delete per.hit; }   // Thundergod's Wrath: on Melee Hit (its text)
         if (T.per) gainEnergy(T, 0);   // its maximum from the start (the buff shows its Energy as a % of it)
       }
-      else if (S.kind === 'minion' && !S.dmg?.stats?.skill_raging_spirits_max_per_action && !S.dmg?.stats?.max_azmerian_swarms && !S.dmg?.stats?.maximum_corpse_beetles_allowed && !S.dmg?.stats?.base_number_of_verisium_runes_allowed) for (let i = 0; i < (k === 'Rhoa Mount' || k === 'Spectre: {0}' || k === 'Soul Crystal: {0}' || S.dmg.cmd ? 1 : S.dmg.stats?.skill_wolf_pack_size || S.dmg.stats?.skill_hyena_cackle_size || S.dmg.stats?.skill_desired_amount_override || 2); i++) T.objs.push(minion(S, { x: pp.x + rnd(-1.5, 1.5), z: pp.z + rnd(-1.5, 1.5) }, Infinity, k === 'Azmerian Wolf' ? { look: wolfLook() } : k === 'Wolf Pack' ? { look: wolfLook(WOLFC, 1.2, wolfIn) } : k === 'Cackling Companions' ? { look: hyenaLook(S) } : {}));
+      else if (S.kind === 'minion' && !S.dmg?.stats?.skill_raging_spirits_max_per_action && !S.dmg?.stats?.max_azmerian_swarms && !S.dmg?.stats?.maximum_corpse_beetles_allowed && !S.dmg?.stats?.base_number_of_verisium_runes_allowed) for (let i = 0; i < (k === 'Rhoa Mount' || k === 'Spectre: {0}' || k === 'Soul Crystal: {0}' || S.dmg.cmd ? 1 : S.dmg.stats?.skill_wolf_pack_size || S.dmg.stats?.skill_hyena_cackle_size || S.dmg.stats?.skill_desired_amount_override || 2); i++) T.objs.push(minion(S, { x: pp.x + rnd(-1.5, 1.5), z: pp.z + rnd(-1.5, 1.5) }, Infinity, k === 'Azmerian Wolf' ? { look: wolfLook() } : k === 'Wolf Pack' ? { look: wolfLook(WOLFC, 1.2, wolfIn) } : k === 'Cackling Companions' ? { look: hyenaLook(S) } : k === 'Manifest Weapon' ? { look: mwLook(S) } : {}));
       // (Alchemist's Boon, Align Fate: nothing on you while they are on, as the game's: only what they do, fx.boon, visage)
       else if (S.kind === 'herald');   // their look: their weapons' embers, blood, frost, venom and sparks (hoaBurst, hobBurst, hoiBurst, hpSpread, hotBolt); the Royal Queen's buff (atziri_herald) has none, only Herald of Blood's explosion
       // Heart of Ice: a frosted ring round your Presence (aura_chilling.pet's one ring, its colour 1.3 / 1.58 / 2)
@@ -8786,6 +8786,99 @@ export function initScene(el, api) {
     const R = st.command_target_rarity_prioritisation_radius / 10, V0 = st.command_location_placement_variance / 10;
     const d = inside(S.at, R).sort((a, b) => POWER[b.stat.rarity] - POWER[a.stat.rarity] || dist(a.pos, S.at) - dist(b.pos, S.at))[0];
     for (const e of bs) { const o = around({ x: 0, z: 0 }, V0); e.go = { d, off: o, p: d ? null : { x: S.at.x + o.x, z: S.at.z + o.z } }; }
+  }
+  // Manifest Weapon's look (Smith of Kitava's animate_weapon; no tutorial video): a copy of your main hand weapon floating
+  // by you (its class's shape), its metal burning (animate_weapon_skin: weapon_dissolve_skin 1 / 0.405 / 0.15 and a
+  // fresnel pass 1 / 0.335 / 0.06), flames off its handle for 0.8-1 s (weapon_flames: weapon_flame_ribbons 1 / 0.37 / 0.1)
+  // and its blade's trail as it strikes (base_trail: blade_trail 1 / 0.335 / 0.06). Its additional Attack by its weapon's
+  // type (calc.js manifest), on its cooldown: Slam (mace_slam_surge, then mace_slam: the weapon glowing (weapon_surge_glow
+  // 1 / 0.405 / 0.15), a glow for 1 s, a ring gathering for 0.8 s and sparks; then a flash for 0.15 s, a cross for 0.3 s,
+  // an upward streak for 0.35 s, a shimmering ring for 0.45 s, dirt thrown up for 0.6-1 s, smoke for 1-2 s, embers for
+  // 1.5-4 s, glowing rocks for 4-8 s and a glowing scar for 5 s), Lunge (spear_dash: it darts at the enemy from 3 m up to
+  // 20 m away (its minimum and maximum travel), a spike for 0.55 s, its thrust for 0.45 s, a cone of wind for 0.35 s,
+  // shards for 0.15-0.25 s, a shake; its Impact there), Sweep (quarterstaff_spin: a full turn, its trail 1 / 0.314 / 0.06)
+  // and Rake (clawslash: claw marks for 1.5-2 s, sparks for 0.75-4 s and dust for 0.75-1 s, 1 / 0.66 / 0.19).
+  // note: their areas (the data gives none), the time between the Slam's surge and its blow, the Lunge's speed, the
+  // weapons' shapes and how it floats are the scene's; its summoning look is not in the files
+  const MW = { skin: 0xff6726, edge: 0xff550f, flame: 0xff5e19, gather: 0xff4219, glow: 0xff5a14, up: 0xff7032, rock: 0xff1b0c, claw: 0xffa82f, spark: 0xffc56c, dirt: 0x3a3229, smoke: 0x2a2624,
+    R: { slam: 2.2, impact: 1.6, sweep: 2, rake: 2 } };
+  function mwLook(S) {
+    const M = S.dmg?.manifest || {}, cls = M.cls || '', X = M.extra;
+    let G, W, mat, sw = 0, spin = 0, surge = 0, cd = X ? rnd(1, 2) : Infinity, dash = null;
+    const XS = R => ({ ...S, src: 'minionHit', comp: true, aoe: true, A: R, dmg: { ...S.dmg, hits: X.hits, crit: X.crit, critBonus: X.critBonus } });
+    const tip = () => W.localToWorld(V(0, .5, 0)), grip = () => W.localToWorld(V(0, -.4, 0));
+    function slam(e, d) {
+      surge = .8; fx.glow(tip(), .9, MW.glow, 1, 2); fx.ring({ x: e.pos.x, z: e.pos.z }, 1.3, .2, MW.gather, .8, { a: .6, y: 1.2 });
+      fx.emit(10, { p: tip(), r: .1, v: 1.5, life: rnd(.13, .17), size: .03, c: MW.edge, c2: 'white', k: 2.6, drag: 2 });
+      later(.8, () => {
+        const q = d.dead ? { x: e.pos.x, z: e.pos.z } : { x: d.pos.x, z: d.pos.z }, R = MW.R.slam; sw = 1.4;
+        fx.flash({ x: q.x, y: .4, z: q.z }, 0xffffff, 10, .15, R * 2.5);
+        for (const a of [.6, -.6]) fx.strip({ x: q.x - Math.cos(a) * R * .7, z: q.z - Math.sin(a) * R * .7 }, { x: q.x + Math.cos(a) * R * .7, z: q.z + Math.sin(a) * R * .7 }, .35, MW.edge, .3, { a: .8 });   // its cross
+        fx.pillar(q, .35, 2.2, MW.up, .35); fx.ring(q, .2, R, MW.edge, .45, { a: .5, k: 1.6 });
+        fx.emit(14, { p: { x: q.x, y: .2, z: q.z }, r: .4, v: 2, up: 3, life: rnd(.6, 1), size: .1, c: MW.dirt, g: 9, drag: .5 });
+        fx.emit(8, { p: { x: q.x, y: .3, z: q.z }, r: R * .4, v: .4, up: .5, life: rnd(1, 2), size: .6, grow: 1.6, c: MW.smoke, smoke: true, a: .5, drag: 1 });
+        fx.emit(24, { p: { x: q.x, y: .3, z: q.z }, r: .4, v: 3, up: 2.5, life: rnd(1.5, 4), size: .035, c: MW.edge, c2: 'white', k: 2.6, g: 3, drag: 1 });
+        fx.shatter(q, { n: 6, c: MW.dirt, e: MW.rock, life: [4, 8] }); fx.disc(q, R * .8, MW.edge, 5, { tex: 'cracks', a: .6, hold: .6 }); shake = Math.max(shake, .3);
+        area(q, R, XS(R));
+      });
+    }
+    function lunge(e, d) {
+      const a = { x: e.pos.x, z: e.pos.z }, k = dist(a, d.pos) || 1, b = { x: d.pos.x - (d.pos.x - a.x) / k * .8, z: d.pos.z - (d.pos.z - a.z) / k * .8 };
+      dash = { a, b, t: 0, T: .25, d }; fx.strip(a, b, .5, MW.flame, .35, { a: .5 });   // its cone of wind
+    }
+    function lunged(D) {
+      const q = { x: D.d.pos.x, z: D.d.pos.z }, R = MW.R.impact, l = dist(D.a, D.b) || 1; sw = 1;
+      fx.strip(D.b, { x: D.b.x + (D.b.x - D.a.x) / l * 1.6, z: D.b.z + (D.b.z - D.a.z) / l * 1.6 }, .25, MW.skin, .55, { a: .9, y: .9 });   // its spike
+      fx.ball({ x: q.x, y: .9, z: q.z }, .7, MW.skin, .45, 2); fx.ring(q, .2, R, MW.flame, .35, { a: .6, y: .9 });
+      fx.emit(12, { p: { x: q.x, y: .9, z: q.z }, r: .2, v: 4, up: 1, life: rnd(.15, .25), size: .05, c: MW.flame, c2: 'white', k: 2.6, drag: 2 }); shake = Math.max(shake, .2);
+      area(q, R, XS(R));
+    }
+    function sweep(e) {
+      const R = MW.R.sweep; spin = 1;
+      fx.sector(e.pos, 1, 0, R, Math.PI, MW.edge, .35, { a: .5, grow: true, y: .9 }); fx.ring(e.pos, .3, R, MW.edge, .35, { a: .7, y: 1 });
+      area({ x: e.pos.x, z: e.pos.z }, R, XS(R));
+    }
+    function rake(e, d) {
+      const q = { x: d.pos.x, z: d.pos.z }, R = MW.R.rake, dx = d.pos.x - e.pos.x, dz = d.pos.z - e.pos.z, l = Math.hypot(dx, dz) || 1, ux = dx / l, uz = dz / l; sw = 1;
+      for (const o of [-.35, 0, .35]) fx.strip({ x: q.x - ux * R * .6 - uz * o, z: q.z - uz * R * .6 + ux * o }, { x: q.x + ux * R * .6 - uz * o, z: q.z + uz * R * .6 + ux * o }, .12, MW.claw, rnd(1.5, 2), { a: .9 });
+      fx.emit(18, { p: { x: q.x, y: .5, z: q.z }, r: .5, v: 2.5, up: 1.5, life: rnd(.75, 4), size: .03, c: MW.spark, c2: 'white', k: 2.6, g: 3, drag: 1.5 });
+      fx.emit(8, { p: { x: q.x, y: .2, z: q.z }, r: .6, v: .8, up: .4, life: rnd(.75, 1), size: .4, grow: 1.5, c: MW.dirt, smoke: true, a: .5, drag: 1 });
+      area(q, R, XS(R));
+    }
+    return {
+      start(f, p) {
+        f.group.children.forEach(c => { c.visible = false; });
+        G = new THREE.Group(); f.group.add(G); W = new THREE.Group(); W.position.set(.3, 1.1, 0); G.add(W);
+        mat = new THREE.MeshStandardMaterial({ color: 0x6b6460, roughness: .35, metalness: .7, emissive: MW.skin, emissiveIntensity: .6 });
+        const add = (geo, y) => { const o = new THREE.Mesh(geo, mat); o.position.y = y; o.castShadow = true; W.add(o); return o; };
+        if (/Maces/.test(cls)) { add(new THREE.CylinderGeometry(.03, .035, .8, 6), 0); add(new THREE.SphereGeometry(.15, 8, 6), .45).scale.set(1, 1.25, 1); }
+        else if (cls === 'Spears') { add(new THREE.CylinderGeometry(.025, .025, 1.6, 6), 0); add(new THREE.ConeGeometry(.06, .35, 6), .97); }
+        else if (cls === 'Quarterstaves') { add(new THREE.CylinderGeometry(.03, .03, 1.8, 6), 0); for (const y of [-.85, .85]) add(new THREE.CylinderGeometry(.045, .045, .12, 6), y); }
+        else if (cls === 'Talismans') { add(new THREE.CylinderGeometry(.03, .035, .6, 6), 0); add(new THREE.OctahedronGeometry(.13), .38); }
+        else { add(new THREE.CylinderGeometry(.025, .025, .25, 6), -.38); add(new THREE.BoxGeometry(.25, .04, .05), -.24); add(new THREE.BoxGeometry(.08, .85, .015), .2); }   // a blade (swords, axes, daggers, claws, flails)
+        fx.glow({ x: p.x, y: 1.1, z: p.z }, 1.2, MW.skin, .5, 2); fx.emit(16, { p: { x: p.x, y: .8, z: p.z }, r: .3, h: .6, v: .6, up: 1, life: rnd(.8, 1), size: .05, c: MW.flame, c2: 'white', k: 2.4, drag: 1 });
+      },
+      tick(dt, e) {
+        if (!G) return;
+        sw = Math.max(0, sw - dt * 3.5); spin = Math.max(0, spin - dt * 2.5); surge = Math.max(0, surge - dt);
+        G.position.y = -e.pos.y + Math.sin(e.s * 2) * .08; G.rotation.y = spin ? (1 - spin) * TAU : 0;
+        W.rotation.x = dash ? Math.PI / 2 : .25 + Math.sin(Math.min(1, sw) * Math.PI) * 1.4; W.rotation.z = Math.sin(e.s * 1.3) * .08;
+        mat.emissiveIntensity = .5 + .15 * Math.sin(e.s * 6) + (surge ? 1.5 : 0);
+        if (Math.random() < dt * 22) fx.emit(1, { p: grip(), r: .04, v: .1, up: .8, life: rnd(.8, 1), size: .06, grow: .4, c: MW.flame, c2: MW.gather, k: 2.2, drag: 1 });   // its flames
+        if (dash) {   // its Lunge
+          dash.t += dt; const k = Math.min(1, dash.t / dash.T); e.pos.x = dash.a.x + (dash.b.x - dash.a.x) * k; e.pos.z = dash.a.z + (dash.b.z - dash.a.z) * k;
+          if (Math.random() < dt * 40) fx.emit(1, { p: tip(), r: .1, v: .3, life: .3, size: .25, grow: 1.4, c: MW.flame, k: 1.6, a: .5, drag: 2 });
+          if (k >= 1) { const D = dash; dash = null; if (!D.d.dead) lunged(D); }
+          return;
+        }
+        if (!X || (cd -= dt) > 0) return;
+        const lu = X.key === 'DTTAnimateWeaponSpearDashStabImpact', d = near(e.pos, lu ? 20 : X.key === 'GAAnimateWeaponQuarterstaffSweep' ? MW.R.sweep : 2.5);   // a Sweep round itself: with an enemy in its area
+        if (!d || lu && dist(d.pos, e.pos) < 3) return;   // a Lunge travels at least its minimum distance
+        cd = X.cooldown || 3;
+        if (X.key === 'GAAnimateWeaponMaceSlam') slam(e, d); else if (lu) lunge(e, d); else if (X.key === 'GAAnimateWeaponQuarterstaffSweep') sweep(e); else rake(e, d);
+      },
+      hit(e, d) { sw = 1; fx.arc(e.pos, d.pos.x - e.pos.x, d.pos.z - e.pos.z, 1.2, .9, MW.edge); },
+    };
   }
   // Verisium Manifestations, while on: an attack hit of yours spends its Runic Ward cost (its cost efficiency) to summon a
   // Verisium Manifestation by the enemy for its duration (its quality's more), up to its limit (its Gemling quality's
