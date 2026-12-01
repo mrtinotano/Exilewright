@@ -317,7 +317,14 @@ export function initScene(el, api) {
   const NONE = { P: profile(null), name: '', label: '', el: 'physical', els: [], ail: [], mult: 1, src: 'none' };
   // Flameblast: its stages (the charge's share of its most), each its radius more and its more damage
   // a stage per use time while channelled, so its most in that many uses. note: other charges fill in the scene's 1.6 s
-  const fill = (b, t) => { const m = b?.dmg?.stats?.flameblast_maximum_stages; return Math.min(1, t / (b?.P?.perfect ? 1 : m ? m * useTime(b) : 1.6)); };
+  const fill = (b, t) => { const m = b?.dmg?.stats?.flameblast_maximum_stages; return Math.min(1, t / (b?.P?.perfect ? perfAt(b) : m ? m * useTime(b) : 1.6)); };
+  // a skill's Perfect Timing: its moment into the channel and half its window (its base window, the scene's 0.4 s if it
+  // has none, with its modifiers). Perfect Strike's moment is its max stage, 1.6 s into its 2 s channel loop
+  // (perfect_strike.atl GP_perfectstrike_loop_base), which it releases on its own at its end, the loop as long as its
+  // attack. note: the window centred on the moment is the scene's; the other skills' moment is the scene's 1 s
+  const PS_AT = 1.6 / 2;
+  const perfAt = b => b?.name === 'Perfect Strike' ? PS_AT * useTime(b) : 1;
+  const perfWin = b => { const SU = b.dmg?.sum || {}, TR = SU.gain_X_tasalios_perfection_on_perfect_timing; return (b.dmg?.stats?.perfect_strike_timing_window_base_ms ?? 400) / 2000 * (1 + ((sheet().perfectWin || 0) + (SU['perfect_timing_window_ms_+%'] || 0) + flaskOn('perfectWin')) / 100) * (TR ? (1 - TASALIO.win / 100) ** (me.tasalio || 0) : 1); };
   const blast = S => Math.round((S.stage || 0) * S.dmg.stats.flameblast_maximum_stages);
   const stageR = S => S.stage == null ? S.A : S.dmg?.stats?.flameblast_maximum_stages ? S.A + blast(S) * S.dmg.stats['vaal_flameblast_radius_+_per_stage'] / 10
     : S.R ? S.A * (.4 + .8 * S.stage) : S.A * (1 + 2 * S.stage);
@@ -3645,6 +3652,34 @@ export function initScene(el, api) {
     if (Math.random() < dt * 10) fx.bolt(m.position.clone(), V(m.position.x + rnd(-.5, .5), m.position.y + rnd(-.4, .4), m.position.z + rnd(-.5, .5)), OOS.spark, rnd(.05, .15), .02, .3);
   }
   const osCharged = p => { fx.ring({ x: p.x, z: p.z }, .2, 1.4, OOS.ring, .35, { a: .7 }); fx.glow(p.clone(), 1.2, OOS.light, .3, 2.4); };
+  // Perfect Strike: channelled, your weapon charges with fire (charge.pet: its flame and shimmer for 1.6 s, glow, sparks);
+  // as its Perfect Timing comes a flash (charge_ready 0.15 s, critwindow: a blur for 0.22 s). Released, it strikes in
+  // flames (swing.pet: 8 for 0.3-0.6 s; swing_perfect: 32 and 16 streaks); with Perfect Timing also its shockwave
+  // (its part) in front of you, its weapon's reach and its part's further 3.5 m (melee_range_+), a wave of fire
+  // (wave.pet: its core for 0.3 s, 1 / 0.356 / 0.08, 48 flames for 0.1-0.35 s, 128 embers for 1.5-4
+  // s). note: its wave's angle is the scene's cone; the counts drawn, sizes and speeds are the scene's
+  const PSK = { flame: 0xff5b14, deep: 0x4c0802, ember: 0xff7a1c, white: 0xfff1d6 };
+  function psCharge(b, c, dt) {
+    const h = hand(), k = Math.min(1, c.s / perfAt(b));
+    if (Math.random() < dt * 30) fx.emit(1, { p: h, r: .08, v: .3, up: .8, life: rnd(.3, .6), size: .08 + k * .12, c: PSK.flame, c2: PSK.deep, k: 2, drag: 1 });
+    if (Math.random() < dt * 12) fx.emit(1, { p: h, r: .15, v: 1.2, up: .6, life: .3, size: .03, c: PSK.ember, c2: 'white', k: 2.4, g: 2 });
+    if (Math.random() < dt * 8) fx.glow(h, .4 + k * .5, PSK.flame, .6, 1.6);
+    if (!c.ready && c.s >= perfAt(b) - perfWin(b)) { c.ready = true; fx.glow(h, 1.2, PSK.white, .15, 3); fx.ball(h, .6, PSK.white, .22, 1.2); }   // its window opening
+  }
+  function psRelease(S) {
+    const h = hand(), n = S.perfect ? 32 : 8, dx = Math.sin(facing), dz = Math.cos(facing);
+    fx.emit(n, { p: h, r: .3, v: 1.4, up: 1, life: rnd(.3, .6), size: .12, c: PSK.flame, c2: PSK.deep, k: 2, drag: 1.5 });
+    if (!S.perfect) return;
+    fx.text({ x: pp.x, y: 2.6, z: pp.z }, t('Perfect timing!'), css('gold'));
+    for (let i = 0; i < 16; i++) fx.bolt(h.clone(), V(h.x + dx * rnd(.5, 1.5) + rnd(-.4, .4), h.y + rnd(-.3, .3), h.z + dz * rnd(.5, 1.5) + rnd(-.4, .4)), PSK.white, rnd(.05, .25), .02, .2);
+    const X = { ...partOf(S, 'PerfectStrikeShockwavePlayer'), mult: S.mult }, R = meleeR(S) + (X.dmg.stats?.['melee_range_+'] || 0) / 10, c = { x: pp.x, z: pp.z }, a0 = Math.atan2(dz, dx), half = SIM.cone / 2 * Math.PI / 180;
+    fx.glow({ x: c.x + dx, y: .8, z: c.z + dz }, 2.4, PSK.flame, .3, 2.4);
+    for (let j = 1; j <= 6; j++) later(.3 * (j - 1) / 6, () => {   // its front going out over its 0.3 s
+      for (let i = 0; i < 8; i++) { const a = a0 + rnd(-half, half), l = R * j / 6 * rnd(.85, 1); fx.emit(1, { p: { x: c.x + Math.cos(a) * l, y: .4, z: c.z + Math.sin(a) * l }, r: .2, v: .6, up: 1.6, life: rnd(.1, .35), size: .6, grow: 1.6, c: PSK.flame, c2: PSK.deep, k: 2.4 }); }
+      const l = R * j / 6; fx.glow({ x: c.x + dx * l, y: .6, z: c.z + dz * l }, 1 + l * .5, PSK.flame, .25, 2); });
+    for (let i = 0; i < 128; i++) { const a = a0 + rnd(-half, half); fx.emit(1, { p: { x: c.x + dx * .8, y: .7, z: c.z + dz * .8 }, dir: V(Math.cos(a) * 6, .6, Math.sin(a) * 6), v: rnd(.6, 1.4) * R / 2, life: rnd(1.5, 4) * .5, size: .06, c: PSK.ember, c2: 'white', k: 2.6, g: 1, drag: 1.2 }); }
+    for (const d of inside(c, R + SIM.body)) if (inCone(c, a0, half, d.pos)) hit(d, X);
+  }
   const damaging = S => Object.keys({ ...S.dmg?.hits, ...S.dmg?.dot }).length > 0;
   const djMore = st => 1 + (st['djinn_damage_+%_final_per_number_of_damaging_skills_my_parent_has_used_recently'] || 0) * used.filter(u => u.dmg && !u.cmd && time - u.t <= RECENT).length / 100;   // Ruzhan's
   function djinnCast(S) {
@@ -7278,6 +7313,7 @@ export function initScene(el, api) {
     },
     strike(S) {
       if (S.name === 'Lunar Assault' && !S.src) return lunStrike(S);
+      if (S.name === 'Perfect Strike' && !S.src) psRelease(S);
       const P = S.P, reach = strikeR(S), FL = S.dmg?.stats?.flicker_strike_additional_flickers_from_power_charges, n = S.times || (FL ? 1 + S.spent * FL : P.dash ? Math.max(1, S.spent) : 1);   // Flicker Strike: its more strikes per Power Charge
       const first = S.src ? near(S.at, 1) : near(S.at, SIM.snap, e => dist(e.pos, pp) <= reach);
       const IS = S.name === 'Ice Strike' && (S.final ? 3 : me.seq?.[S.name]?.n || 1);
@@ -10625,8 +10661,9 @@ export function initScene(el, api) {
       // flight (its explosion part: the arrow's damage as area damage in its secondary radius)
       const DA = st.detonating_arrow_max_number_of_stages, DN = DA && S.stage != null ? Math.round(S.stage * DA) : 0;
       S.fireGain = DN * (st['detonating_arrow_all_damage_%_to_gain_as_fire_per_stage'] || 0); S.detonate = DA && DN >= DA ? S.G?.radius2 || 0 : 0;
-      if (S.stage != null && !P.ownStages) { S.mult *= st.flameblast_maximum_stages ? 1 + blast(S) * st['charged_blast_spell_damage_+%_final_per_stack'] / 100 : DA ? 1 : 1 + 2 * S.stage; if (S.perfect) { if (!S.dmg?.parts?.SnipeExplosionPlayer) { S.mult *= 1.5; S.aoe = true; } fx.text({ x: pp.x, y: 2.6, z: pp.z }, t('Perfect timing!'), css('gold')); } }
+      if (S.stage != null && !P.ownStages && S.name !== 'Perfect Strike') { S.mult *= st.flameblast_maximum_stages ? 1 + blast(S) * st['charged_blast_spell_damage_+%_final_per_stack'] / 100 : DA ? 1 : 1 + 2 * S.stage; if (S.perfect) { if (!S.dmg?.parts?.SnipeExplosionPlayer) { S.mult *= 1.5; S.aoe = true; } fx.text({ x: pp.x, y: 2.6, z: pp.z }, t('Perfect timing!'), css('gold')); } }
       if (P.channel && !P.stages) S.mult *= SIM.channelHit;
+      if (S.perfect) S.mult *= 1 + (S.dmg?.sum?.['support_window_of_opportunity_perfect_timing_damage_+%_final'] || 0) / 100;   // Window of Opportunity
       if (time < me.perf?.until) S.mult *= 1 + PERFECTION.more * me.perf.n / 100;   // Perfection: all your skills
       if (P.spell && time < me.pmag?.until) S.mult *= 1 + me.pmag.inc / 100;   // Practical Magic's increased spell damage. note: as more here
       if (time < me.fang?.until && me.fang.pct) S.gains = [...(S.gains || []), { el: 'cold', pct: me.fang.pct }];   // Bhatair's Vengeance. note: yours only, not your allies'
@@ -11089,8 +11126,8 @@ export function initScene(el, api) {
     if (RS && time - (RS.blocked ?? -9) <= RS.S.dmg.stats.raise_shield_base_retaliation_duration_ms / 1000 && near(pp, meleeR(RS.S) + SIM.body)) K.sweep({ ...RS.S, from: { x: pp.x, z: pp.z }, parries: sheet().raiseParry && { more: RS.S.dmg.stats['base_parry_buff_damage_taken_+%_final_to_apply'] * (1 + (sheet().parryMag || 0) / 100), until: time + sheet().raiseParry * (sheet().parryTime || 1) } });   // Bastion of Light: Parried on Hit
     const P = c && base(c.i)?.P; if (!P) return;
     // Assailum, Tasalio's Rhythm: a longer Perfect Timing window; each stack of the Rhythm a shorter one. note: its 30% shorter as less
-    const SU = base(c.i).dmg?.sum || {}, TR = SU.gain_X_tasalios_perfection_on_perfect_timing, win = .2 * (1 + ((sheet().perfectWin || 0) + (SU['perfect_timing_window_ms_+%'] || 0) + flaskOn('perfectWin')) / 100) * (TR ? (1 - TASALIO.win / 100) ** (me.tasalio || 0) : 1);
-    const perfect = P.perfect && Math.abs(c.s - 1) < win;
+    const SU = base(c.i).dmg?.sum || {}, TR = SU.gain_X_tasalios_perfection_on_perfect_timing;
+    const perfect = P.perfect && Math.abs(c.s - perfAt(base(c.i))) < perfWin(base(c.i));
     if (perfect) flasks().forEach((f, n) => f?.onPerfect && drink(n, true));   // Opportunity: used when you release a skill with Perfect Timing
     if (use(c.i, { stage: fill(base(c.i), c.s), perfect, held: c.s })) { cd = useTime(base(c.i)); player.pace(cd); }
     // Perfection, Tasalio's Rhythm: a stack on Perfect Timing, all lost on failing one
@@ -11476,7 +11513,7 @@ export function initScene(el, api) {
     if (me.ghost >= 1) b.push(one(icon('Ghost Dance'), css('ice'), t('Ghost Shroud'), Math.floor(me.ghost)));
     if (me.aegis > 0) b.push(one(icon('Sorcery Ward'), css('arcane'), api.info({ name: 'Sorcery Ward' }).label, Math.round(me.aegis)));
     for (const u of me.cu) if (u) b.push(one(u.c.icon, css('gold'), u.c.name, '', u.s));
-    if (charge) { const P = base(charge.i)?.P, k = fill(base(charge.i), charge.s); b.push(`<span class="s-txt" style="--c:${P?.perfect && Math.abs(charge.s - 1) < .2 ? '#fff' : css('gold')}">${t('Charging {0}%', Math.round(k * 100))}</span>`); }
+    if (charge) { const P = base(charge.i)?.P, k = fill(base(charge.i), charge.s); b.push(`<span class="s-txt" style="--c:${P?.perfect && Math.abs(charge.s - perfAt(base(charge.i))) < perfWin(base(charge.i)) ? '#fff' : css('gold')}">${t('Charging {0}%', Math.round(k * 100))}</span>`); }
     return b.join('');
   }
   // the ailments on you, under them with a red frame: the game's icon, its magnitude and the seconds left. A buildup (freeze,
@@ -12815,6 +12852,7 @@ export function initScene(el, api) {
       else if (b?.name === 'Detonating Arrow') daCharge(charge, Math.min(1, charge.s / 1.6), dt);
       else if (b?.dmg?.stats?.flameblast_maximum_stages) fbCharge(b, charge, dt);
       else if (b?.name === 'Gathering Storm') gsCharge(charge, dt);
+      else if (b?.name === 'Perfect Strike') { psCharge(b, charge, dt); if (charge.s >= useTime(b)) release(); }
       else if (b?.dmg?.cmd?.key === 'HandSlamSandDjinn') kjHold(b, charge.s);
       else if (b) fx.emit(2, { p: { x: h.x + rnd(-1, 1), y: h.y + rnd(-.6, .6), z: h.z + rnd(-1, 1) }, dir: V(0, 0, 0), v: .3, life: .3, size: .16 + Math.min(1, charge.s) * .16, c: b.el, c2: 'white' });
     } else if (held && !move && cd <= 0) fire(held.i);
