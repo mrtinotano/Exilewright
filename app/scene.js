@@ -5908,29 +5908,54 @@ export function initScene(el, api) {
     for (let k = 0; k < 10; k++) { const a = Math.atan2(dz, dx) + rnd(-.45, .45), l = rnd(1.4, 2.6); fx.streak(V(q.x, rnd(.6, 1.4), q.z), V(q.x + Math.cos(a) * l, rnd(.4, 1.6), q.z + Math.sin(a) * l), IST.trail, rnd(.15, .25), .04, .5); }
     fx.emit(10, { p: q, dir: V(dx * 1.5, .3, dz * 1.5), r: .4, v: .6, up: .3, life: rnd(1.2, 1.8), size: .9, grow: 2, c: IST.mist, smoke: true, a: .45, drag: 1.5 });
   }
-  // Lunar Assault's look (its tutorial video; werewolf_frozenclaws: lunarAssault_ChargeUp.ao, onACT_clawGlow, frozenclaw_01.ao
-  // and its trails, slash_crystals_l / _r). As you swing, your claws glow (clawGlow 0.59 / 0.95 / 1.25), light drawn in to
-  // them for 0.3 s (onAct_EnergyTrails 2 / 3.2 / 5) and 96-128 snowflakes for 0.35-1.65 s (2.4 / 2.4 / 4); the swing an arc
-  // of moonlight (frozenClaw_Slash 0.6 / 0.68 / 1, white-edged, 1 s; its base 1.75 s), and along it, from one claw then the
-  // other, icicles in the ground for 6-8 s, frosted dust for 0.75-2 s (0.67 / 0.72 / 0.79), moon embers for 1-2 s and moon
-  // sparks for 0.75-3 s. note: the crescent's size is the video's (about your reach and a half, wide), counts the scene's;
-  // the werewolf form itself is not simulated, and its hit is its target's alone (the crescent's area is not in the data)
+  // Lunar Assault (lunar_assault.atl: cleave_01-04, the faster the more your attack speed; their melee_data): it steps to
+  // the enemy you aim at if beyond its reach (melee_conditional_step_distance), then sweeps a crescent of 186 degrees and
+  // 2.68 m (its damage pattern: a circle of length 268, angle 3.25) from one side to the other between 51% and 71% of the
+  // swing (its key frames), each enemy in it hit as the sweep reaches it; the claws charge till then (onACT_ChargeUp,
+  // to 0.405 of 0.5 s). note: the pattern's offset (149, -5) and its x scale (1.148) are not applied: the crescent is
+  // round and about you; one swing from each side in turn (its a / b animations)
+  const LUN_R = 2.68, LUN_HALF = 3.2463 / 2, LUN_KEY = [.508, .709];
+  function lunStrike(S) {
+    const T = useTime(S), d = near(S.at, SIM.snap, e => dist(e.pos, pp) <= strikeR(S));
+    if (d) { const l = dist(d.pos, pp), past = l - LUN_R * .8; if (past > 0) { const k = Math.min(past, stepR(S)) / l; pp.x += (d.pos.x - pp.x) * k; pp.z += (d.pos.z - pp.z) * k; } }   // its step
+    let dx = S.dx, dz = S.dz; if (d) { const l = dist(d.pos, pp) || 1; dx = (d.pos.x - pp.x) / l; dz = (d.pos.z - pp.z) / l; }
+    facing = Math.atan2(dx, dz); castAt = time; me.act = actMove(S);
+    const side = (me.lunSide = -(me.lunSide || 1)), a0 = Math.atan2(dz, dx), c = { x: pp.x, z: pp.z }, [k0, k1] = LUN_KEY;
+    lunCharge(T * k0);
+    later(T * k0, () => lunSwing(c, dx, dz, side, T * (k1 - k0)));
+    for (const e of dummies) {   // each one as the sweep reaches it
+      if (e.dead || dist(e.pos, c) > LUN_R + SIM.body) continue;
+      let a = Math.atan2(e.pos.z - c.z, e.pos.x - c.x) - a0; a = Math.atan2(Math.sin(a), Math.cos(a));
+      if (Math.abs(a) > LUN_HALF) continue;
+      later(T * (k0 + (k1 - k0) * (side * a + LUN_HALF) / (2 * LUN_HALF)), () => { if (!e.dead) { hit(e, S); fx.emit(6, { p: chest(e), r: .2, v: 2, up: .5, life: rnd(.3, .6), size: .04, c: LUN.ember, c2: 'white', k: 2.6, drag: 2 }); } });
+    }
+  }
+  // Its look (its tutorial video; werewolf_frozenclaws: lunarAssault_ChargeUp.ao, onACT_clawGlow, frozenclaw_01.ao and its
+  // trails, slash_crystals_l / _r). Till the sweep your claws glow (clawGlow 0.59 / 0.95 / 1.25), light drawn in to them
+  // (onAct_EnergyTrails 2 / 3.2 / 5); 96-128 snowflakes for 0.35-1.65 s (2.4 / 2.4 / 4); the sweep an arc of moonlight
+  // (frozenClaw_Slash 0.6 / 0.68 / 1, white-edged, 1 s; its base 1.75 s), and along it, as it goes, icicles in the ground
+  // for 6-8 s, frosted dust for 0.75-2 s (0.67 / 0.72 / 0.79), moon embers for 1-2 s and moon sparks for 0.75-3 s. note:
+  // the counts are the scene's; the werewolf form itself is not simulated
   const LUN = { claw: 0x78c2ff, trail: 0x6699ff, snow: 0x9999ff, slash: 0x99adff, base: 0xa6b8ff, ice: 0xdbe6f5, dust: 0xabb7ca, ember: 0xb3b3ff };
-  function lunSwing(dx, dz) {
-    const h = hand(), r = 2.4, half = 1.3, a0 = Math.atan2(dz, dx), side = (me.lunSide = -(me.lunSide || 1));
-    fx.glow(h, .6, LUN.claw, .3, 2.4);
-    for (let i = 0; i < 6; i++) { const a = rnd(TAU), l = rnd(.5, .9); fx.streak(h.clone().add(V(Math.sin(a) * l, rnd(-.3, .5), Math.cos(a) * l)), h.clone(), LUN.trail, .3, .02, .2); }
-    fx.emit(rnd(96, 129) | 0, { p: { x: pp.x, y: 1, z: pp.z }, r: .6, h: 1.2, v: .5, up: .2, life: rnd(.35, 1.65), size: .025, c: LUN.snow, c2: 'white', k: 2.2, g: .4, drag: 1.5 });
-    fx.arc(pp, dx, dz, r, half, 'white'); later(.03, () => fx.arc(pp, dx, dz, r * .92, half, LUN.slash)); later(.06, () => fx.arc(pp, dx, dz, r * .8, half * .9, LUN.base));
-    fx.sector(pp, dx, dz, r, half, LUN.base, .5, { a: .15, grow: true });
+  function lunCharge(T) {
+    thing(new THREE.Group(), T, { tick(dt, e) { const h = hand(), k = e.s / T;
+      if (Math.random() < dt * 30) fx.glow(h, .2 + .4 * k, LUN.claw, .08, 2.4);
+      if (Math.random() < dt * 25) { const a = rnd(TAU), l = rnd(.5, .9); fx.streak(h.clone().add(V(Math.sin(a) * l, rnd(-.3, .5), Math.cos(a) * l)), h.clone(), LUN.trail, .3, .02, .2); }
+    } });
+  }
+  function lunSwing(c, dx, dz, side, dur) {
+    const r = LUN_R, half = LUN_HALF, a0 = Math.atan2(dz, dx);
+    fx.emit(rnd(96, 129) | 0, { p: { x: c.x, y: 1, z: c.z }, r: .6, h: 1.2, v: .5, up: .2, life: rnd(.35, 1.65), size: .025, c: LUN.snow, c2: 'white', k: 2.2, g: .4, drag: 1.5 });
+    fx.arc(c, dx, dz, r, half, 'white'); later(.03, () => fx.arc(c, dx, dz, r * .92, half, LUN.slash)); later(.06, () => fx.arc(c, dx, dz, r * .8, half * .9, LUN.base));
+    fx.sector(c, dx, dz, r, half, LUN.base, .5, { a: .15, grow: true });
     const g = new THREE.Group(), mat = new THREE.MeshStandardMaterial({ color: LUN.ice, emissive: LUN.claw, emissiveIntensity: .35, roughness: .15, transparent: true, opacity: .85, flatShading: true });
-    for (let i = 0; i < 14; i++) {   // its crystals along the crescent, from the claw that swung
-      const a = a0 + side * (i / 13 - .5) * half * 2 + rnd(-.08, .08), l = r * rnd(.75, 1.05), x = pp.x + Math.cos(a) * l, z = pp.z + Math.sin(a) * l, ht = rnd(.25, .7), b = new THREE.Mesh(ICE, mat);
+    for (let i = 0; i < 14; i++) later(dur * i / 13, () => {   // its crystals along the crescent, as the sweep goes
+      const a = a0 + side * (i / 13 - .5) * half * 2 + rnd(-.08, .08), l = r * rnd(.75, 1.05), x = c.x + Math.cos(a) * l, z = c.z + Math.sin(a) * l, ht = rnd(.25, .7), b = new THREE.Mesh(ICE, mat);
       b.scale.set(rnd(.15, .3), ht / 1.5, rnd(.15, .3)); b.position.set(x, ht * .3, z); b.rotation.set(Math.cos(a) * rnd(.3, .7), rnd(TAU), -Math.sin(a) * rnd(.3, .7)); g.add(b);
       if (i % 2) fx.emit(3, { p: { x, y: .3, z }, r: .3, v: .4, up: .3, life: rnd(.75, 2), size: .5, grow: 1.8, c: LUN.dust, smoke: true, a: .3, drag: 1.5 });
       fx.emit(2, { p: { x, y: .6, z }, r: .2, v: .3, up: .6, life: rnd(1, 2), size: .03, c: LUN.ember, c2: 'white', k: 2.4, drag: 1 });
       if (i % 3 === 0) fx.emit(1, { p: { x, y: .4, z }, r: .2, v: .6, up: 1, life: rnd(.75, 3), size: .025, c: LUN.ember, c2: 'white', k: 2.6, g: 1, drag: 1 });
-    }
+    });
     const T = rnd(6, 8); thing(g, T, { tick(dt, e) { if (e.s > T - 1) g.position.y = -(e.s - T + 1) * .6; }, off() { mat.dispose(); } });
   }
   function slash(S, dx, dz, r = 2, half = .95) {
@@ -6699,10 +6724,11 @@ export function initScene(el, api) {
       });
     },
     strike(S) {
+      if (S.name === 'Lunar Assault' && !S.src) return lunStrike(S);
       const P = S.P, reach = strikeR(S), FL = S.dmg?.stats?.flicker_strike_additional_flickers_from_power_charges, n = S.times || (FL ? 1 + S.spent * FL : P.dash ? Math.max(1, S.spent) : 1);   // Flicker Strike: its more strikes per Power Charge
       const first = S.src ? near(S.at, 1) : near(S.at, SIM.snap, e => dist(e.pos, pp) <= reach);
       const IS = S.name === 'Ice Strike' && (S.final ? 3 : me.seq?.[S.name]?.n || 1);
-      if (!first) return IS ? istSwing(S.dx, S.dz, IS) : S.name === 'Lunar Assault' ? lunSwing(S.dx, S.dz) : S.name === 'Killing Palm' ? kpWhiff(S.dx, S.dz) : slash(S, S.dx, S.dz);   // nothing in reach: swings at the air
+      if (!first) return IS ? istSwing(S.dx, S.dz, IS) : S.name === 'Killing Palm' ? kpWhiff(S.dx, S.dz) : slash(S, S.dx, S.dz);   // nothing in reach: swings at the air
       if (flagOf(S.name, 'cannot_gain_power_charges_during_skill')) me.noPower = time + n * .13;   // Flicker Strike, for its strikes
       if (FL && S.spent) fx.glow({ x: pp.x, y: 1.2, z: pp.z }, 1.4, FLK.surge, .4, 2.4);
       const go = (d, k) => {
@@ -6714,7 +6740,7 @@ export function initScene(el, api) {
           pp.x = q.x; pp.z = q.z;
         }
         const dx = d.pos.x - pp.x, dz = d.pos.z - pp.z, l = Math.hypot(dx, dz) || 1;
-        facing = Math.atan2(dx, dz); castAt = time; me.act = actMove(S); if (FL) flkHit(d.pos, dx / l, dz / l); else if (S.name === 'Blood Hunt') bhStab(d, dx / l, dz / l); else if (S.name === 'Cull The Weak') ctwStab(pp, dx / l, dz / l); else if (S.name === 'Fangs of Frost') fofStab(pp, dx / l, dz / l); else if (S.name === 'Killing Palm') kpPalm(dx / l, dz / l); else if (IS) istSwing(dx / l, dz / l, IS); else if (S.name === 'Lunar Assault') lunSwing(dx / l, dz / l); else if (!['Axe Slash', 'Dagger Stab', 'Hand of Chayula'].includes(S.name)) slash(S, dx / l, dz / l); if (S.name === 'Boneshatter') bsSurge(d); if (S.name === 'Crushing Fear') cfHit(d.pos); if (S.name === 'Armour Breaker' && !S.src) breakLook(d, dx / l, dz / l);
+        facing = Math.atan2(dx, dz); castAt = time; me.act = actMove(S); if (FL) flkHit(d.pos, dx / l, dz / l); else if (S.name === 'Blood Hunt') bhStab(d, dx / l, dz / l); else if (S.name === 'Cull The Weak') ctwStab(pp, dx / l, dz / l); else if (S.name === 'Fangs of Frost') fofStab(pp, dx / l, dz / l); else if (S.name === 'Killing Palm') kpPalm(dx / l, dz / l); else if (IS) istSwing(dx / l, dz / l, IS); else if (!['Axe Slash', 'Dagger Stab', 'Hand of Chayula'].includes(S.name)) slash(S, dx / l, dz / l); if (S.name === 'Boneshatter') bsSurge(d); if (S.name === 'Crushing Fear') cfHit(d.pos); if (S.name === 'Armour Breaker' && !S.src) breakLook(d, dx / l, dz / l);
         if (S.R) { pop(d.pos, S.R, S.el); area(d.pos, S.R, S); } else { hit(d, S); touch(d.pos, .6, S); if (!S.src && Math.random() * 100 < (sheet().splash || 0)) for (const e of inside(d.pos, 1.5)) if (e !== d) hit(e, { ...S, src: 'splash' }); }   // Splash Damage: a hit to the others within 1.5 m (keywords.json)
         if (S.name === 'Cull The Weak') ctwHit(d.pos, d.dead);   // after its hit: culled or not
         if (S.name === 'Hand of Chayula' && !S.src) hocHit(d, dx / l, dz / l);
