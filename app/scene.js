@@ -1804,13 +1804,17 @@ export function initScene(el, api) {
   // moonlit circle on the ground for 3 s (moonDecal 0.75 / 0.87 / 1) with embers rising off it for 0.5-2 s (moonEmbers
   // 0.6 / 0.6 / 1) and the world darkened (envDark: in by 0.3 s, held to 1.5 s, gone by 3 s). While it lasts your fur
   // pale blue-white (arcticSkin: 0.6 / 0.76 / 1) with blue embers off you for 0.3-3 s (arcticWolf_Embers 0.5 / 0.7 / 1),
-  // mist ribbons for 2.5-3 s and white fur drifting for 3-5 s (lunarBuff.pet). Each Moonbeam: a thin beam of light
-  // growing down from 10 m up and a glow gathering on the ground (moonBeam_buildup: 1.2 s), landing after its delay in a
+  // mist ribbons for 2.5-3 s and white fur drifting for 3-5 s (lunarBuff.pet). Each Moonbeam: a beam of light
+  // out of the sky and a glow gathering on the ground (moonBeam_buildup: 1.2 s), landing after its delay in a
   // white flash for 0.25 s, a ring over its area for 0.275 s and a wider one for 0.8 s, snow for 0.25-3.75 s, rocks
   // thrown up for 2-6 s, a frosted circle for 3 s, mist and embers, and a shake (moonBeam_ImpactAoE). note: the sizes,
   // counts and the cool tint of the darkening are the scene's; your figure takes the werewolf's colours
+  // Its tutorial video (30 fps): while the delay runs only a white glow sparkles on the ground; in its last 0.1 s a comet
+  // streaks down from the upper right, a bright head on a tapering trail that fades in about 0.15 s after it lands; the
+  // shaft of moonlight slants the same way. note: the slant (from 0.9 m aside and 0.25 m back per metre of height) is
+  // the video's, the data's beams are straight up from the effect
   const LBL = { ray: 0x99c7ff, moon: 0xbfdeff, ember: 0x9999ff, fur: 0x99c1ff, wolf: 0x7fb2ff, blur: 0x9fc5ff, ribbon: 0xeef5ff, mist: 0x798496, beam: 0xe8f0ff, rock: 0x5d5a57 };
-  const LB_BEAM = new THREE.CylinderGeometry(.07, .07, 1, 6).translate(0, -.5, 0), LB_RAY = new THREE.CylinderGeometry(1.1, 1.6, 25, 20, 1, true).translate(0, 12.5, 0);
+  const LB_TRAIL = new THREE.CylinderGeometry(.015, .11, 1, 8, 1, true).translate(0, .5, 0), LB_SLANT = new THREE.Vector3(.9, 1, -.25).normalize(), LB_RAY = new THREE.CylinderGeometry(1.1, 1.6, 25, 20, 1, true).translate(0, 12.5, 0);
   function lunar(S) {
     const T = useTime(S);
     later(.305 * T, lbHowl);
@@ -1828,7 +1832,7 @@ export function initScene(el, api) {
     fx.emit(20, { p: q, r: .4, v: 1.5, up: .8, life: rnd(2, 5), size: .03, c: LBL.ember, c2: 'white', k: 2.2, g: .2, drag: 1.5 });
   }
   function lbRay(R) {
-    const c = { x: pp.x, z: pp.z }, m = new THREE.Mesh(LB_RAY, fx.glowMat(LBL.ray, .8, 0)); m.position.set(c.x, 0, c.z);
+    const c = { x: pp.x, z: pp.z }, m = new THREE.Mesh(LB_RAY, fx.glowMat(LBL.ray, .8, 0)); m.position.set(c.x, 0, c.z); m.quaternion.setFromUnitVectors(V(0, 1, 0), LB_SLANT);
     fx.disc(c, R, LBL.moon, 3, { a: .16, k: 1.2, hold: .5 });
     thing(m, 3.5, { tick(dt, e) { const t = e.s, lit = t < .1 ? t / .1 : t < .6 ? 1 : Math.max(0, 1 - (t - .6) / .8);
       m.material.opacity = (.04 + .12 * lit) * Math.min(1, (3.5 - t) / 1);
@@ -1845,11 +1849,14 @@ export function initScene(el, api) {
     if (Math.random() < dt * 5) fx.emit(1, { p: { x: pp.x, y: rnd(.4, 1.6), z: pp.z }, r: .35, v: .1, up: .4, life: rnd(2.5, 3), size: .4, grow: 1.5, c: LBL.ribbon, smoke: true, a: .18, drag: 1 });
     if (Math.random() < dt * 4) fx.emit(1, { p: { x: pp.x, y: rnd(.6, 1.6), z: pp.z }, r: .3, v: .3, up: .2, life: rnd(3, 5), size: .04, c: 'white', k: 1.2, g: .3, drag: 1.5 });
   }
-  function lbFall(c, T) {   // its beam growing down from 10 m up as the glow gathers on the ground
-    const m = new THREE.Mesh(LB_BEAM, fx.glowMat(LBL.beam, 3, 0)); m.position.set(c.x, 10, c.z); m.scale.set(1, .001, 1);
-    thing(m, 1.2, { tick(dt, e) { const k = Math.min(1, e.s / T);
-      m.scale.y = Math.max(.001, 10 * k * k); m.material.opacity = e.s < T ? .3 + .7 * k : Math.max(0, 1 - (e.s - T) / (1.2 - T));
-      if (e.s < T && Math.random() < dt * 20) fx.glow({ x: c.x, y: .25, z: c.z }, .3 + .9 * k, LBL.ray, .1, 2);
+  function lbFall(c, T) {   // the glow on the ground while it waits, then its comet in the last 0.1 s
+    const L = 11, F = .1, m = new THREE.Mesh(LB_TRAIL, fx.glowMat(LBL.beam, 3, 0)); m.position.set(c.x, 0, c.z); m.quaternion.setFromUnitVectors(V(0, 1, 0), LB_SLANT); m.visible = false;
+    thing(m, T + .15, { tick(dt, e) { const t = e.s;
+      if (t < T && Math.random() < dt * 14) fx.glow({ x: c.x + rnd(-.15, .15), y: rnd(.2, .6), z: c.z + rnd(-.15, .15) }, rnd(.25, .5) * (.5 + t / T), 'white', .12, 2.6);   // its sparkle
+      if (t < T - F) return;
+      const k = Math.min(1, (t - T + F) / F), d = L * (1 - k), out = t > T ? 1 - (t - T) / .15 : 1;   // the head d metres up its slant
+      m.visible = true; m.position.set(c.x + LB_SLANT.x * d, LB_SLANT.y * d, c.z + LB_SLANT.z * d); m.scale.set(1, Math.max(.01, Math.min(L - d, 6) * out), 1); m.material.opacity = Math.max(0, out);
+      if (t <= T) fx.glow({ x: m.position.x, y: m.position.y, z: m.position.z }, .7, 'white', .05, 3);   // its head
     }, off() { m.material.dispose(); } });
   }
   function lbLand(c, A) {
