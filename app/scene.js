@@ -10395,11 +10395,10 @@ export function initScene(el, api) {
   // 0.15-0.7 s; flames 1.5 / 0.717 / 0.15, dust 1 / 1.4 / 2); then its buff at your chest (elemental_buff.pet): a blue ring
   // as you gain it (buff_gain 0.05 / 0.145 / 1, 0.5 s) and, while it lasts, rings of blue, orange and pale blue every
   // 0.5 s (buff_core 0.075 / 0.175 / 1.5, 1.5 / 0.761 / 0.225, 0.75 / 1.05 / 1.5). note: the counts, sizes and paths are the scene's
-  const PIN = { fire: 0xff7a26, cold: 0x8fd8ff, lightning: 0xfff07a, flame: 0xffb726, dust: 0x80b3ff, gain: 0x0d25ff, core: [0x1330ff, 0xff8f26, 0xbfdfff] };
+  const PIN = { el: [0xff7a26, 0x8fd8ff, 0xfff07a], flame: 0xffb726, dust: 0x80b3ff, gain: 0x0d25ff, core: [0x1330ff, 0xff8f26, 0xbfdfff] };
   function pinSiphon(n) {
-    const els = ['fire', 'cold', 'lightning'];
     for (let i = 0; i < n * 3; i++) {
-      const a = i / (n * 3) * TAU + rnd(.3), r = rnd(1.4, 1.8), h = rnd(.6, 2), c = PIN[els[i % 3]], sw = rnd(-1, 1), d0 = rnd(.15);
+      const a = i / (n * 3) * TAU + rnd(.3), r = rnd(1.4, 1.8), h = rnd(.6, 2), c = PIN.el[i % 3], sw = rnd(-1, 1), d0 = rnd(.15);
       for (let k = 0; k <= 16; k++) later(d0 + k * .025, () => {
         const u = k / 16, w = a + sw * u * 1.4, l = r * (1 - u), q = { x: pp.x + Math.cos(w) * l, y: h + (1.2 - h) * u + Math.sin(u * Math.PI) * .4, z: pp.z + Math.sin(w) * l };
         fx.emit(6, { p: q, r: .04, v: .1, life: .2, size: .16, c, c2: 'white', k: 3, drag: 2 });   // its trail
