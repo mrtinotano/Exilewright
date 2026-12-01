@@ -748,7 +748,7 @@ export function initScene(el, api) {
     if (!S.src && real) { const O = sheet(); if (Math.random() * 100 < (O.onsHit || 0)) me.onsUntil = time + ONSLAUGHT.time; if (Math.random() * 100 < (O.powerHit || 0) + (crit ? O.powerCrit || 0 : 0)) gainCharge('power', S.label); }   // uniques' Onslaught and Power Charge on hit
     if (!S.src && real && S.dmg?.attack) { const O = sheet(), PH = O.perHit || {}, pl = (PH.life || 0) + (meIs.CritRecently() ? PH.lifeCrit || 0 : 0) + (d.curse ? PH.lifeCursed || 0 : 0), pm = (PH.mana || 0) + (d.curse ? PH.manaCursed || 0 : 0); if (pl || pm) { me.life = gain(me.life, me.maxL, pl); me.mana = gain(me.mana, me.maxM, pm); }   // The Lethal Draw, Thief's Torment
       if (O.olro) me.olro = [...(me.olro || []).filter(u => u.until > time), { v: pow(d), until: time + 20 }];   // Olrovasara: the enemy's Power for 20 s
-      if (Math.random() * 100 < (O.molten || 0)) { const j = api.build().gems.findIndex(g => g.name === 'Molten Shower'); if (j >= 0) later(.05, () => use(j, { at: { x: d.pos.x, z: d.pos.z }, src: 'meta' })); } }   // Brutus' Lead Sprinkler: hits trigger its Molten Shower
+      if (Math.random() * 100 < (O.molten || 0)) { const j = api.build().gems.findIndex(g => g.name === 'Molten Shower'), D = j >= 0 && base(j)?.dmg; if (D && spend({ id: 'Molten Shower', cooldown: D.cooldown, uses: D.uses })) later(.05, () => use(j, { at: { x: d.pos.x, z: d.pos.z }, src: 'meta' })); } }   // Brutus' Lead Sprinkler: hits trigger its Molten Shower, within its cooldown
     if (!S.src && H) {
       if (crit && H.loseRageOnCrit) me.rage = Math.max(0, me.rage - rageMax() * H.loseRageOnCrit / 100);
       if (S.perfect && Math.random() * 100 < H.perfectEndurance) chargeBy('endurance', S);
