@@ -2453,9 +2453,10 @@ export function initScene(el, api) {
   // effect)
   // Purity of Fire's (aura_purity.ao purity_Fire: aura_zone_fire.pet) only its ring, no sparks: its aura mesh through
   // noise_caustic_01's caustics in purityFire_Base's 8 / 3 / 1.5; Purity of Ice's (aura_zone_cold.pet) through Noise_006
-  // in purityCold_Base's 3.2 / 5 / 8. Two Purities on share the ring, half each (aura_180_*: Aura Angle 180°), all three a
+  // in purityCold_Base's 3.2 / 5 / 8; Purity of Lightning's (aura_zone_light.pet) through Noise_006 in purityLight_Base's
+  // 1.2 / 4.7 / 8 and bolts on it, 8 a second for 0.1-0.75 s (purityLight_Bolts: strike02, their colour its own). Two Purities on share the ring, half each (aura_180_*: Aura Angle 180°), all three a
   // third each (aura_120_*), turning together: fire, cold, lightning in that order (purity_ColdLight its cold flipped)
-  const AURA_LOOK = { Discipline: { base: 0x2696ff, spark: 0x081fff }, Malice: { base: 0xff353f, spark: 0xff0907, life: [.25, .5] }, Fulmination: { base: 0x1170ff, bolt: 0x404eff }, Impurity: { base: 0x9326ff, tex: () => bandTex('crater_ring', 'noise_crater_01_bc7') }, 'Purity of Fire': { base: 0xff6030, tex: () => bandTex('caustic_ring', 'noise_caustic_01_bc7'), spin: 0 }, 'Purity of Ice': { base: 0x66a0ff, spin: 0 },
+  const AURA_LOOK = { Discipline: { base: 0x2696ff, spark: 0x081fff }, Malice: { base: 0xff353f, spark: 0xff0907, life: [.25, .5] }, Fulmination: { base: 0x1170ff, bolt: 0x404eff }, Impurity: { base: 0x9326ff, tex: () => bandTex('crater_ring', 'noise_crater_01_bc7') }, 'Purity of Fire': { base: 0xff6030, tex: () => bandTex('caustic_ring', 'noise_caustic_01_bc7'), spin: 0 }, 'Purity of Ice': { base: 0x66a0ff, spin: 0 }, 'Purity of Lightning': { base: 0x2696ff, spin: 0, drops: 8 },
     'Into the Breach': { base: 0x5c33ff, tex: () => bandTex('breach_ring', 'noise_caustic_05_uncompressed', .12), r: 5, spin: .08 } }, AURA_R = 1;
   // a noise texture read through a band round the edge of a circle (its outer quarter, else its `w`), rising to its peak
   // at 35 % of its width: Impurity's craters, the Breach's caustics
@@ -2531,7 +2532,10 @@ export function initScene(el, api) {
       if (L.spark && Math.random() < dt * 32) { const a = rnd(TAU), p = V(pp.x + Math.cos(a) * AURA_R * .88, .05, pp.z + Math.sin(a) * AURA_R * .88); fx.streak(p, V(p.x, .6, p.z), L.spark, rnd(...(L.life || [.35, 1.5])), .012, .15); }
     }
     const P = PURITY.filter(k => auraD[k]);
-    P.forEach((k, i) => { const D = auraD[k], m = P.length > 1 ? sectorTex(P.length, i) : null; if (D.mat.alphaMap !== m) { D.mat.alphaMap = m; D.mat.needsUpdate = true; } D.mesh.rotation.y = time * .4; });
+    P.forEach((k, i) => { const D = auraD[k], m = P.length > 1 ? sectorTex(P.length, i) : null; if (D.mat.alphaMap !== m) { D.mat.alphaMap = m; D.mat.needsUpdate = true; } D.mesh.rotation.y = time * .4;
+      if (AURA_LOOK[k].drops && Math.random() < dt * AURA_LOOK[k].drops) {   // its bolts on its share of the ring
+        const on = a => V(pp.x + Math.cos(a) * AURA_R, rnd(.05, .3), pp.z + Math.sin(a) * AURA_R), a = (i + rnd()) * TAU / P.length - time * .4;
+        fx.bolt(on(a), on(a + rnd(-.4, .4)), 'lightning', rnd(.1, .75), .015, .25); } });
   }
   // Fulmination's hit shared to another shocked enemy (WrathAuraLightningBeam, lightningHit_Beam_01.ao): a beam of
   // lightning from the enemy hit to it for 0.5 s (beamLightning: its Lightning Color 0.05 / 0.061 / 0.2) and there
