@@ -448,6 +448,7 @@
  "{0} killed you": "{0} hat dich getötet",
  "{0} more: type to narrow the list": "{0} weitere: tippe, um die Liste einzugrenzen",
  "{0} needs a corpse: kill an enemy or press C": "{0} braucht eine Leiche: töte einen Gegner oder drücke C",
+ "{0} needs an enemy in Culling range": "{0} braucht einen Gegner in Todesstoß-Reichweite",
  "{0} needs a minion": "{0} benötigt eine Kreatur",
  "{0} needs missing Energy Shield": "{0} benötigt fehlenden Energieschild",
  "{0} per second": "{0} pro Sekunde",

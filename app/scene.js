@@ -9041,6 +9041,39 @@ export function initScene(el, api) {
     later(.6, () => fx.emit(10, { p: q, r: .3, v: 1.5, up: 2, life: 5, size: .08, c: DEVOUR.bone, g: 9, drag: .4 }));
     for (let i = 0; i < 16; i++) later(.6 + i / 4, () => fx.emit(1, { p: { x: pp.x, y: 1.7, z: pp.z }, r: .12, v: .1, life: 1, size: .05, c: DEVOUR.blood, smoke: true, a: .9, g: 9 }));
   }
+  // Power Siphon: it can only target an enemy within Culling range (its description): its bolt flies from your wand to the
+  // one nearest where you aim, hits it and culls it, granting its Power Charge (and its chance of one more). Its look
+  // (wand_power_siphon, its colours blue: their hue 0.15 / 0.33 / 1): its bolt trailing lightning (projectile.ao:
+  // main_trail), where it hits (impact.pet) a core glow for 0.25 s, a blur for 0.15 s, a ball for 0.3-0.4 s, a wave for
+  // 0.32 s, 8 sparks for 0.04-0.1 s, a flash for 0.05 s and tendrils for 0.37-0.43 s; its soul drawn out of the dead
+  // (siphoning.pet: wisps for 1.9-2.1 s, body wisps for 0.9-1.1 s) and into you (siphon.ao: absorb.trl), you glowing as it
+  // does (siphonApply_skin). note: its bolt's speed is the scene's (not in the data); the counts and sizes are the scene's
+  const PSC = { bolt: 0x2654ff, core: 0x9fb4ff, wave: 0x0d1fff, soul: 0x5c7cff };
+  K.siphon = S => {
+    const d = near(S.at, SIM.snap, e => cullable(e, S) && dist(e.pos, pp) <= SIM.castRange);
+    if (!d) return toast(t('{0} needs an enemy in Culling range', S.label));
+    const h = hand(), to = chest(d), m = fx.orb(PSC.bolt, .1); let xp = h.clone();
+    fx.glow(h, .4, PSC.core, .15, 2.4);
+    lob(m, h, to, Math.max(.08, h.distanceTo(to) / 30), 0, () => {
+      psHit(to);
+      if (!d.dead) { hit(d, S); if (d.dead || cull(d, S)) psSoul(to); }   // killed by its hit, or culled
+    }, { each: () => { fx.strip(xp, m.position, .12, PSC.bolt, .25, { a: .9, k: 2.4, y: m.position.y }); if (Math.random() < .5) fx.bolt(xp.clone(), m.position.clone(), PSC.bolt, .1, .02, .25); xp = m.position.clone(); } });
+  };
+  function psHit(q) {
+    fx.glow(q, .6, PSC.core, .25, 2.6); fx.glow(q, .9, 'white', .05, 3); fx.ball(q, .45, PSC.bolt, rnd(.3, .4), 1.4);
+    fx.ring({ x: q.x, z: q.z }, .1, 1.1, PSC.wave, .32, { a: .7, k: 2, y: q.y });
+    fx.emit(8, { p: q, r: .05, v: 4, life: rnd(.04, .1), size: .06, c: PSC.core, c2: 'white', k: 2.6, drag: 2 });
+    for (let k = 0; k < 4; k++) fx.bolt(q.clone(), V(q.x + rnd(-.8, .8), q.y + rnd(-.6, .6), q.z + rnd(-.8, .8)), PSC.bolt, rnd(.37, .43), .02, .3);   // its tendrils
+  }
+  function psSoul(q) {
+    fx.emit(6, { p: q, r: .3, v: .3, up: .8, life: rnd(1.9, 2.1), size: .25, grow: 1.4, c: PSC.soul, c2: PSC.bolt, k: 1.8, drag: 1.5 });   // its wisps
+    fx.emit(10, { p: q, r: .35, v: .2, up: .6, life: rnd(.9, 1.1), size: .12, c: PSC.soul, k: 2, drag: 1 });
+    later(.3, () => {
+      const m = fx.orb(PSC.soul, .08), me0 = V(pp.x, 1.2, pp.z); let xp = q.clone();
+      lob(m, q.clone(), me0, Math.max(.15, q.distanceTo(me0) / 14), .6, () => { fx.glow(V(pp.x, 1.2, pp.z), .8, PSC.soul, .4, 2.2); },
+        { each: () => { fx.strip(xp, m.position, .08, PSC.soul, .2, { a: .8, k: 2.2, y: m.position.y }); xp = m.position.clone(); } });
+    });
+  }
   // Devour: a corpse or a Cullable enemy (culled) at the target and up to its number of other corpses within its area
   // there, each restoring its life and granting a Power Charge; one beyond your reach and within its dash range you leap
   // to, hitting its area where you land

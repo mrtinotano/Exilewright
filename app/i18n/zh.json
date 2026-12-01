@@ -448,6 +448,7 @@
  "{0} killed you": "{0}擊殺了你",
  "{0} more: type to narrow the list": "還有 {0} 個：輸入以縮小清單",
  "{0} needs a corpse: kill an enemy or press C": "{0}需要一具屍體：擊殺一名敵人或按 C",
+ "{0} needs an enemy in Culling range": "{0}需要一名處於撲殺範圍內的敵人",
  "{0} needs a minion": "{0}需要一個召喚物",
  "{0} needs missing Energy Shield": "{0} 需要損失的能量護盾",
  "{0} per second": "每秒 {0}",

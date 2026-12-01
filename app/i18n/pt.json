@@ -448,6 +448,7 @@
  "{0} killed you": "{0} matou você",
  "{0} more: type to narrow the list": "Mais {0}: digite para filtrar a lista",
  "{0} needs a corpse: kill an enemy or press C": "{0} precisa de um cadáver: mate um inimigo ou pressione C",
+ "{0} needs an enemy in Culling range": "{0} precisa de um inimigo ao alcance do Golpe Aniquilador",
  "{0} needs a minion": "{0} precisa de um lacaio",
  "{0} needs missing Energy Shield": "{0} requer Escudo de Energia faltante",
  "{0} per second": "{0} por segundo",
