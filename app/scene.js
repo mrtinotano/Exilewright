@@ -2973,7 +2973,7 @@ export function initScene(el, api) {
     objs.push(e); return e;
   }
   const holder = c => { const g = new THREE.Group(); g.position.set(c.x, 0, c.z); return g; };
-  // Overgrowth (keywords.json): never from the plant's own skill; Thunderstorm's area, a passive's chance as the plant is
+  // Overgrowth (keywords.json): never from the plant's own skill; Thunderstorm's area, Navira's Oasis, a passive's chance as the plant is
   // created, an item's as it enters your Presence (calc.js character() overgrow). Accelerated Growth then explodes there
   // after its delay, its own damage and area (calc.js trig)
   function overgrow(o) {
@@ -3564,8 +3564,8 @@ export function initScene(el, api) {
   // you gain its flask charges a minute for your life and mana flasks and Recoup its share of the damage you take as life
   // and as mana (monsters.json: its share by Navira's level, the djinn's gem's minion level, in between linear). Its look
   // (oasis_grdzone_01: the water fading in over 0.5 s, a ring of water round its edge, oasis_WaterRing.pet: droplets and
-  // ribbons 0.9 / 1 / 1 for 4 s, sparkles 2 / 3.47 / 5 for 0.5-2 s). note: left out: its plants made Overgrown, your
-  // allies' share; the counts and sizes are the scene's
+  // ribbons 0.9 / 1 / 1 for 4 s, sparkles 2 / 3.47 / 5 for 0.5-2 s). The plants in it are Overgrown (the grounds' tick).
+  // note: left out: your allies' share; the counts and sizes are the scene's
   const OAS = { drip: 0xe1ffff, spark: 0x65b0ff };
   const oasisAt = () => grounds.find(g => g.type === 'oasis' && !g.dead && dist(g, pp) <= g.r)?.oasis;
   function navOasis(e, s, ost) {
@@ -12686,6 +12686,7 @@ export function initScene(el, api) {
         standSlow(g.slow ||= new Map(), g, g.r, -JAGGED.slow * (1 + (U['jagged_ground_effect_+%'] || 0) / 100) * slowK(g.S), .6);
         if (T) for (const d of inside(g, g.r)) { d.jag = time + .6; d.jagPct = T; } }
       if (g.type === 'withering' && (g.wt = (g.wt ?? 0) - .5) <= 0) { g.wt = 1; for (const d of inside(g, g.r)) withers(d, g.S.dmg.stats.active_skill_withered_base_duration_ms / 1000); }   // Withered every second (keywords.json), its duration
+      if (g.type === 'oasis') for (const o of objs) if (o.plant && !o.overgrown && dist(o.c, g) <= g.r) overgrow(o);   // Navira's Oasis: the plants in it Overgrown
       const a = GAIL[g.type]; if (!a) continue;
       for (const d of dummies) if (!d.dead && dist(d.pos, g) <= g.r + SIM.body) inflict(d, a, g.S, 1, g.S?.raw);   // raw: a ground with a damage of its own (Burning Inscription)
     }
