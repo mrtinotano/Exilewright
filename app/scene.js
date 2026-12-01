@@ -2332,7 +2332,10 @@ export function initScene(el, api) {
   // peak at 35 % of its width, its outer quarter) through noise_crater_01's craters, in its 0.575 / 0.15 / 1
   // Into the Breach's Breach around you (BreachWalkRing: breachVision_Aura.pet, its aura mesh through noise_caustic_05 in
   // breachVision_Aura_R1's 0.36 / 0.2 / 1) out to its breach_walk_base_visibility_range (50: 5 m)
-  const AURA_LOOK = { Discipline: { base: 0x2696ff, spark: 0x081fff }, Fulmination: { base: 0x1170ff, bolt: 0x404eff }, Impurity: { base: 0x9326ff, tex: () => bandTex('crater_ring', 'noise_crater_01_bc7') },
+  // Malice's red (MiscAnimated CriticalWeaknessAuraEffect: aura_pride aura_zone.pet; prideBase 12 / 2.5 / 3, its sparks
+  // 32 / 1.15 / 0.9 for 0.25-0.5 s); the Critical Weakness it inflicts shows nothing on the enemy (its BuffVisual has no
+  // effect)
+  const AURA_LOOK = { Discipline: { base: 0x2696ff, spark: 0x081fff }, Malice: { base: 0xff353f, spark: 0xff0907, life: [.25, .5] }, Fulmination: { base: 0x1170ff, bolt: 0x404eff }, Impurity: { base: 0x9326ff, tex: () => bandTex('crater_ring', 'noise_crater_01_bc7') },
     'Into the Breach': { base: 0x5c33ff, tex: () => bandTex('breach_ring', 'noise_caustic_05_uncompressed', .12), r: 5, spin: .08 } }, AURA_R = 1;
   // a noise texture read through a band round the edge of a circle (its outer quarter, else its `w`), rising to its peak
   // at 35 % of its width: Impurity's craters, the Breach's caustics
@@ -2398,7 +2401,7 @@ export function initScene(el, api) {
       if (!on) { D.remove(); delete auraD[k]; continue; }
       D.move(pp);
       if (L.bolt) { if (time % 1 < .125 && Math.random() < dt * 79) { const on = a => V(pp.x + Math.cos(a) * AURA_R, rnd(.05, .4), pp.z + Math.sin(a) * AURA_R), a = rnd(TAU); fx.bolt(on(a), on(a + rnd(.4, .9)), L.bolt, rnd(.3, .7), .015, .25); } continue; }
-      if (L.spark && Math.random() < dt * 32) { const a = rnd(TAU), p = V(pp.x + Math.cos(a) * AURA_R * .88, .05, pp.z + Math.sin(a) * AURA_R * .88); fx.streak(p, V(p.x, .6, p.z), L.spark, rnd(.35, 1.5), .012, .15); }
+      if (L.spark && Math.random() < dt * 32) { const a = rnd(TAU), p = V(pp.x + Math.cos(a) * AURA_R * .88, .05, pp.z + Math.sin(a) * AURA_R * .88); fx.streak(p, V(p.x, .6, p.z), L.spark, rnd(...(L.life || [.35, 1.5])), .012, .15); }
     }
   }
   // Fulmination's hit shared to another shocked enemy (WrathAuraLightningBeam, lightningHit_Beam_01.ao): a beam of
