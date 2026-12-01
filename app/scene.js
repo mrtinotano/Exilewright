@@ -2115,12 +2115,30 @@ export function initScene(el, api) {
   // bar by rarity) leaves a visage of it there for as long as that immobilisation would last; its share of the damage
   // the visage takes is dealt to the enemy too. The enemy cannot be ripped again for its delay
   // note: the visage stands still and takes no damage of its own, it only passes the share on
+  // Its look (moment_of_vulnerability; no tutorial video). Its nova (ripFromTime_Nova_01: nova.pet) a wave rippling over the
+  // ground for 0.5 s (ripWave 0.23 / 0.61 / 1, 0.4 / 0.68 / 1), a blurred ring for 0.34-0.36 s and a lens of warped air for
+  // 0.125-0.6 s (0.35 / 0.61 / 1). The visage (RipFromTimeCloneSkin: parallel_monster.epk) a glowing blue image of the
+  // enemy (imageBase 1 / 1.4 / 2, imageGlow 0.94 / 1.28 / 2.5) appearing in wisps for 0.2-0.4 s (imageSpawn, 1 / 1.55 / 2)
+  // and fading in wisps for 0.725-1.25 s and motes for 0.3-3 s (0.35 / 0.57 / 1, 0.2 / 0.52 / 1); the enemy itself lit
+  // blue while it lasts (RipFromTimeTargetSkin: affectTarget 0.3 / 0.725 / 2). An enemy hit without one (its miss:
+  // whiff.ao) gives off wisps for 1 s and threads of sparks for 0.35-1.25 s (0.2 / 0.52 / 1, 0.2 / 0.57 / 1).
+  // note: the counts and sizes are the scene's; the image is the enemy's figure tinted (no image of its own)
+  const MOV = { wave: 0x3a9aff, wave2: 0x65acff, lens: 0x599bff, image: 0x7fb2ff, glow: 0x7fc5ff, fade: 0x5991ff, mote: 0x3284ff, spark: 0x3290ff };
+  function mvNova(c, R) {
+    fx.ring(c, .2, R, MOV.wave, .5, { a: .7, k: 2.2 }); fx.ring(c, .2, R * .9, MOV.wave2, .5, { a: .4, k: 2, y: .05 });
+    fx.ring(c, .3, R * 1.05, 0xffffff, rnd(.34, .36), { a: .2, y: .6 });   // its blurred ring
+    fx.glow({ x: c.x, y: .8, z: c.z }, R * .5, MOV.lens, rnd(.125, .6), 1.6); fx.flash({ x: c.x, y: 1, z: c.z }, MOV.lens, 10 + R * 4, .3, 4 + R);
+  }
+  function mvWisps(d, n, c, life, size) { fx.emit(n, { p: { x: d.pos.x, y: 1, z: d.pos.z }, r: .35, h: 1.4, v: .4, up: .6, life, size, c, c2: 'white', k: 2.2, drag: 1.5 }); }
   function ripVisage(d, S) {   // (not visage, Abyssal Apparition's figure below: one declaration hid the other)
     const st = S.dmg.stats, a = !d.visage && !(d.ripAt > time) && ['stun', 'electrocute', 'freeze'].find(a => (d.bar[a] || 0) >= PRIMED[d.stat.rarity]);
-    if (!a) return;
+    if (!a) { if (!d.visage) { mvWisps(d, 8, MOV.mote, 1, .12); fx.emit(12, { p: { x: d.pos.x, y: 1, z: d.pos.z }, r: .3, v: 2, up: 1, life: rnd(.35, 1.25), size: .03, c: MOV.spark, c2: 'white', k: 2.4, drag: 2 }); } return; }   // its miss
     d.ripAt = time + st.rip_from_time_immunity_duration_ms / 1000;
     const v = place(d.pos.x + rnd(-1, 1), d.pos.z + rnd(-1, 1), d.mon, d.level); if (!v) return;
     Object.assign(v, { visage: d, share: st['time_rip_damage_share_%'], until: time + DUR[a] * (a === 'freeze' ? S.dmg.ail.freezeTime : 1) });
+    d.ripped = v.until;
+    const k = v.fig.sack; k.color.set(MOV.image); k.emissive.set(MOV.glow).multiplyScalar(.7); k.transparent = true; k.opacity = .65; v.fig.plate.visible = false;
+    mvWisps(v, 14, MOV.glow, rnd(.2, .4), .14);
   }
   const onsl = () => time < me.wildUntil || time < me.onsUntil || !!sheet().onsAlways || me.cu.some(u => u?.c.ons);   // Onslaught (Savage Fury's frenzy, the tree's on kill)
   function kill(d, S, dot) {   // dot: damage over time did it, not a hit
@@ -7027,6 +7045,7 @@ export function initScene(el, api) {
       else if (S.dmg?.stats?.flameblast_maximum_stages) fbBlast(c, R);
       else if (S.name === 'Frostflame Nova') { ffnCast(); ffnWave(c, R, dur); }
       else if (S.name === 'Ice Nova') iceNova(c, R, !!ICE);
+      else if (S.name === 'Moment of Vulnerability') mvNova(c, R);
       else {
         fx.ring(c, .2, R, S.el, dur + .15, { k: 2.8 }); fx.disc(c, R, S.el, dur + .25, { a: S.el === 'cold' || S.el === 'lightning' ? .15 : .35 }); fx.flash(c, S.el, 30 + R * 10, .35, 6 + R * 2);   // cold and lightning: the shards and forks below are their look
         if (S.el === 'cold') fx.shards(c, R, dur); else if (S.el === 'lightning') fx.forks(c, R);
@@ -11278,7 +11297,11 @@ export function initScene(el, api) {
   // ---------- frame
   function tickDummy(d, dt) {
     const f = d.fig, st = d.st;
-    if (d.visage) { if (time > d.until || d.visage.dead) { f.dispose(); dummies.splice(dummies.indexOf(d), 1); } return; }
+    if (d.visage) {
+      if (time > d.until || d.visage.dead) { mvWisps(d, 12, MOV.fade, rnd(.725, 1.25), .14); mvWisps(d, 16, MOV.mote, rnd(.3, 3), .035); d.visage.ripped = 0; f.dispose(); dummies.splice(dummies.indexOf(d), 1); }   // fading
+      else if (Math.random() < dt * 6) mvWisps(d, 1, MOV.glow, rnd(.5, 1), .1);
+      return;
+    }
     if (d.dead) {
       if (d.corpse > 0) {
         d.fall = Math.min(1, d.fall + dt * 3.5); f.upper.rotation.x = -1.42 * ease(d.fall); f.upper.rotation.z = 0;
@@ -11347,6 +11370,7 @@ export function initScene(el, api) {
     const DZ = d.destab && time < d.destab.until;   // Infernal Cry: destabilised, aflame
     if (d.flash > 0) e.setRGB(.9, .3, .2).multiplyScalar(d.flash / .18);
     else if (st.ignite > 0 || DZ) e.setRGB(.45, .13, 0); else if (st.shock > 0) e.setRGB(.12, .15, .4); else if (ct) e.setRGB(...CONTAGION.skin); else if (ed) e.setRGB(...EDR.skin).multiplyScalar(.7 + .3 * Math.sin(time * 4 + d.ph)); else if (time < (d.drained || 0)) e.setRGB(...MDR.skin).multiplyScalar(.5); else if (st.poison > 0 || xd) e.setRGB(.1, .28, .04);   // (Mana Drain's Leech: MDR.skin)
+    else if (time < (d.ripped || 0)) e.setRGB(.06, .14, .4).multiplyScalar(.8 + .2 * Math.sin(time * 6 + d.ph));   // Moment of Vulnerability's: its visage stands
     else if (st.chill > 0) e.setRGB(.05, .2, .35); else if (d.boils > 0) e.setRGB(...BOIL.skin).multiplyScalar(Math.min(1, .4 + d.boils * .15)); else e.setRGB(0, 0, 0);
     const p = { x: d.pos.x, y: .9 * d.sc, z: d.pos.z };
     cullSoul(d, dt);
