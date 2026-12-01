@@ -7068,9 +7068,9 @@ export function initScene(el, api) {
         for (let i = 0; i < n; i++) later(.42 + i * (RA ? RA / 1000 / (S.dmg.projSpeed || 1) : .034), () => {
           if (rains[S.name] && rains[S.name] !== id) return;
           const a = rnd(TAU), r = Math.sqrt(rnd()) * R, q = { x: c.x + Math.cos(a) * r, z: c.z + Math.sin(a) * r };
-          const fall = .13 / (1 + (rs['rain_of_arrows_arrow_speed_+%'] || 0) / 100);   // its quality: arrows fall faster
-          fx.streak(V(q.x + 1.5, 12, q.z - 1), V(q.x, 0, q.z), RA ? ROA.arrow : S.el, fall, .025, 1.6);
-          later(fall, () => { if (RA) roaLand(q); else fx.ring(q, .1, ar, S.el, .25, { a: .3 }); fx.stuck(q, RA ? ROA.arrow : S.el); area(q, ar, S, { mult: RA ? 1 : .5, noTouch: i % 4 > 0 }); });   // arrows left stuck in the ground
+          const fall = .13 / (1 + (rs['rain_of_arrows_arrow_speed_+%'] || 0) / 100), ac = RA ? ROA.arrow : S.el;   // its quality: arrows fall faster
+          fx.streak(V(q.x + 1.5, 12, q.z - 1), V(q.x, 0, q.z), ac, fall, .025, 1.6);
+          later(fall, () => { if (RA) roaLand(q); else fx.ring(q, .1, ar, S.el, .25, { a: .3 }); fx.stuck(q, ac); area(q, ar, S, { mult: RA ? 1 : .5, noTouch: i % 4 > 0 }); });   // arrows left stuck in the ground
         });
         return;
       }
