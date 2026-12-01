@@ -1320,7 +1320,7 @@ export function initScene(el, api) {
   // its look on them (overwhelming_pressure: debuff_Debilitation.epk, debilitate_Skin: a red glow, 1 / 0.34 / 0.34 at its
   // brightest, 0.15-0.3 opaque, rising up them) and its buff icon under the bar. note: the glow's wisps are the scene's
   const AWE = 0xff5757, awed = d => onS('Overwhelming Presence') && dist(d.pos, pp) <= sheet().overgrow.r;
-  const awe = (d, k) => { const D = onS('Overwhelming Presence')?.dmg, st = D?.stats; return st && dist(d.pos, pp) <= sheet().overgrow.r ? 1 + st[`skill_overwhelming_pressure_aura_enemy_${k}_threshold_+%`] * (1 + (D.sum['aura_effect_+%'] || 0) / 100) / 100 : 1; };   // its magnitude with the build's aura effect
+  const awe = (d, k) => { const D = onS('Overwhelming Presence')?.dmg, st = D?.stats; return st && awed(d) ? 1 + st[`skill_overwhelming_pressure_aura_enemy_${k}_threshold_+%`] * (1 + (D.sum['aura_effect_+%'] || 0) / 100) / 100 : 1; };   // its magnitude with the build's aura effect
   // Daze: for its time the enemy takes more stun buildup
   const daze = (d, s, S) => { if (!(s > 0) || S && [S.name, ...(S.g?.supports || [])].some(n => flagOf(n, 'cannot_daze'))) return;   /* S: the skill that would Daze: not Vaulting Impact, nor one with Dazzle */ if (d.riven?.hits) return; if (!(d.dazed > time)) fx.text(over(d), t('Daze'), css('gold'), .3); d.dazed = Math.max(d.dazed || 0, time + s); };
   function build(d, a, n, S, A) {
