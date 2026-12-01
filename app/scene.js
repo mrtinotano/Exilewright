@@ -810,7 +810,7 @@ export function initScene(el, api) {
     if (d.dead) return true;
     const wasHeavy = d.st.stun > 0;
     if (real) afflict(d, S, raw, { crit, stunX, full }); else for (const a of S.ail) if (!A?.never?.[a]) inflict(d, a, S);
-    if (real && S.name === 'Poisonburst Arrow' && S.dmg?.part?.burst_radius) pbaBurst(d, S, raw, crit);
+    if (real && S.dmg?.part?.burst_radius) pbaBurst(d, S, raw, crit);
     if (real && !S.src && !wasHeavy && d.st.stun > 0 && sheet().cullHeavy && cull(d, S, true)) return true;   // the tree's: a hit that Heavy Stuns has Culling Strike
     const OX = crit && !S.src && D?.sum?.daze_self_on_critical_hit_for_X_ms; if (OX) { if (!(time < me.dazed)) say(t('Daze'), 'gold'); me.dazed = time + OX / 1000; }   // Overextend: a critical hit Dazes you
     if (crit && d.st.ignite > 0 && Math.random() * 100 < (D?.sum?.['refresh_ignite_duration_on_critical_strike_chance_%'] || 0)) d.st.ignite = Math.max(d.st.ignite, d.full?.ignite ?? DUR.ignite);   // Eternal Flame III: a critical hit refreshes its Ignite
@@ -2680,10 +2680,7 @@ export function initScene(el, api) {
     fx.emit(Math.floor(rnd(128, 257)), { p: q, r: .2, v: R * 1.4, up: 1.6, life: rnd(.5, 2.5), size: .035, c: GAR.drop, c2: 'white', k: 2, g: 4, drag: 1.5 });
     fx.emit(16, { p: q, r: R * .4, v: .8, up: .4, life: rnd(1.5, 2), size: .7, grow: 1.8, c: GAS.smoke, smoke: true, a: .35, drag: 1.5 });
   }
-  // Poisonburst Arrow: the arrow's hit bursts (its burst part, keywords: "creates a burst of Poison on hit"), poisoning every
-  // enemy in its radius for its duration as the arrow's hit would (sure, its hit's damage), with nothing else of the hit.
-  // Its look is Gas Arrow's burst (both are bow_poison_burst's, its tutorial video). note: its radius without the build's
-  // area (a part's radius, as radOf)
+  // Poisonburst Arrow: its burst poisons every enemy in its radius (sure; its radius without the build's area), Gas Arrow's look
   function pbaBurst(d, S, raw, crit) {
     const c = { x: d.pos.x, z: d.pos.z }, R = S.dmg.part.burst_radius / 10;
     gaBurst(c, R);
