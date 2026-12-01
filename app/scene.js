@@ -5909,24 +5909,27 @@ export function initScene(el, api) {
     fx.emit(10, { p: q, dir: V(dx * 1.5, .3, dz * 1.5), r: .4, v: .6, up: .3, life: rnd(1.2, 1.8), size: .9, grow: 2, c: IST.mist, smoke: true, a: .45, drag: 1.5 });
   }
   // Lunar Assault (lunar_assault.atl: cleave_01-04, the faster the more your attack speed; their melee_data): it steps to
-  // the enemy you aim at if beyond its reach (melee_conditional_step_distance), then sweeps a crescent of 186 degrees and
-  // 2.68 m (its damage pattern: a circle of length 268, angle 3.25) from one side to the other between 51% and 71% of the
-  // swing (its key frames), each enemy in it hit as the sweep reaches it; the claws charge till then (onACT_ChargeUp,
-  // to 0.405 of 0.5 s). note: the pattern's offset (149, -5) and its x scale (1.148) are not applied: the crescent is
-  // round and about you; one swing from each side in turn (its a / b animations)
-  const LUN_R = 2.68, LUN_HALF = 3.2463 / 2, LUN_KEY = [.508, .709];
+  // the enemy you aim at if beyond its reach (melee_conditional_step_distance), then sweeps a crescent projected forward
+  // (its damage pattern: a circle of length 268 and angle 3.25 rad, its centre offset 149 ahead, 1.148 times as wide)
+  // from one side to the other between 51% and 71% of the swing (its key frames), each enemy in it hit as the sweep
+  // reaches it; the claws charge till then (onACT_ChargeUp, to 0.405 of 0.5 s). One swing from each side in turn (its
+  // a / b animations). Your video: one swing each 0.8 s (its attack time), the sweep about 0.14 s, the sides alternating,
+  // the crescent well ahead of you. note: the pattern's numbers are taken as world units, 10.87 to the tenth of a metre
+  // (2.47 m round a centre 1.37 m ahead: it reaches 3.84 m), not in the data; its key frames as fractions of the swing,
+  // and its sideways offset (-5) and rotation are not applied
+  const LUN_WU = 108.7, LUN_R = 268 / LUN_WU, LUN_OFF = 149 / LUN_WU, LUN_X = 1.148, LUN_HALF = 3.2463 / 2, LUN_KEY = [.508, .709];
   function lunStrike(S) {
     const T = useTime(S), d = near(S.at, SIM.snap, e => dist(e.pos, pp) <= strikeR(S));
-    if (d) { const l = dist(d.pos, pp), past = l - LUN_R * .8; if (past > 0) { const k = Math.min(past, stepR(S)) / l; pp.x += (d.pos.x - pp.x) * k; pp.z += (d.pos.z - pp.z) * k; } }   // its step
+    if (d) { const l = dist(d.pos, pp), past = l - (LUN_OFF + LUN_R) * .8; if (past > 0) { const k = Math.min(past, stepR(S)) / l; pp.x += (d.pos.x - pp.x) * k; pp.z += (d.pos.z - pp.z) * k; } }   // its step
     let dx = S.dx, dz = S.dz; if (d) { const l = dist(d.pos, pp) || 1; dx = (d.pos.x - pp.x) / l; dz = (d.pos.z - pp.z) / l; }
     facing = Math.atan2(dx, dz); castAt = time; me.act = actMove(S);
-    const side = (me.lunSide = -(me.lunSide || 1)), a0 = Math.atan2(dz, dx), c = { x: pp.x, z: pp.z }, [k0, k1] = LUN_KEY;
+    const side = (me.lunSide = -(me.lunSide || 1)), c = { x: pp.x + dx * LUN_OFF, z: pp.z + dz * LUN_OFF }, [k0, k1] = LUN_KEY;
     lunCharge(T * k0);
     later(T * k0, () => lunSwing(c, dx, dz, side, T * (k1 - k0)));
-    for (const e of dummies) {   // each one as the sweep reaches it
-      if (e.dead || dist(e.pos, c) > LUN_R + SIM.body) continue;
-      let a = Math.atan2(e.pos.z - c.z, e.pos.x - c.x) - a0; a = Math.atan2(Math.sin(a), Math.cos(a));
-      if (Math.abs(a) > LUN_HALF) continue;
+    for (const e of dummies) {   // each one as the sweep reaches it: ahead of its centre and within it, its width stretched
+      if (e.dead) continue;
+      const ox = e.pos.x - c.x, oz = e.pos.z - c.z, fw = ox * dx + oz * dz, lat = (oz * dx - ox * dz) / LUN_X, a = Math.atan2(lat, fw);
+      if (Math.hypot(fw, lat) > LUN_R + SIM.body || Math.abs(a) > LUN_HALF) continue;
       later(T * (k0 + (k1 - k0) * (side * a + LUN_HALF) / (2 * LUN_HALF)), () => { if (!e.dead) { hit(e, S); fx.emit(6, { p: chest(e), r: .2, v: 2, up: .5, life: rnd(.3, .6), size: .04, c: LUN.ember, c2: 'white', k: 2.6, drag: 2 }); } });
     }
   }
@@ -5945,7 +5948,7 @@ export function initScene(el, api) {
   }
   function lunSwing(c, dx, dz, side, dur) {
     const r = LUN_R, half = LUN_HALF, a0 = Math.atan2(dz, dx);
-    fx.emit(rnd(96, 129) | 0, { p: { x: c.x, y: 1, z: c.z }, r: .6, h: 1.2, v: .5, up: .2, life: rnd(.35, 1.65), size: .025, c: LUN.snow, c2: 'white', k: 2.2, g: .4, drag: 1.5 });
+    fx.emit(rnd(96, 129) | 0, { p: { x: pp.x, y: 1, z: pp.z }, r: .6, h: 1.2, v: .5, up: .2, life: rnd(.35, 1.65), size: .025, c: LUN.snow, c2: 'white', k: 2.2, g: .4, drag: 1.5 });
     fx.arc(c, dx, dz, r, half, 'white'); later(.03, () => fx.arc(c, dx, dz, r * .92, half, LUN.slash)); later(.06, () => fx.arc(c, dx, dz, r * .8, half * .9, LUN.base));
     fx.sector(c, dx, dz, r, half, LUN.base, .5, { a: .15, grow: true });
     const g = new THREE.Group(), mat = new THREE.MeshStandardMaterial({ color: LUN.ice, emissive: LUN.claw, emissiveIntensity: .35, roughness: .15, transparent: true, opacity: .85, flatShading: true });
