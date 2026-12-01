@@ -362,7 +362,7 @@ export function initScene(el, api) {
     hudT = 0; return d;
   }
   // what an enemy carries from the fight: states, ailment bars, curse and mark, damage over time
-  const clean = d => { d.impales = []; d.burnX = null; d.slows = []; d.gm = d.riven = d.erod = d.spears = d.rfc = d.spectral = null; d.blood = 0; d.dazed = d.smelt = d.attr = d.vile = d.wasting = d.inc = d.halt = d.crushed = d.intim = 0; d.agony = d.destab = null; d.weak = []; d.shards = null; d.pustule = null; d.st = {}; d.burn = {}; d.dots = []; d.curse = d.mark = d.hexes = d.focusMax = d.mag2 = d.burn2 = d.gaps = null; d.frz = d.brk = 0; d.flam = []; d.bar = {}; d.lock = {}; d.imm = {}; d.mag = {}; d.cut = 0; };
+  const clean = d => { d.impales = []; d.burnX = null; d.slows = []; d.gm = d.riven = d.erod = d.spears = d.rfc = d.spectral = null; d.blood = 0; d.dazed = d.smelt = d.attr = d.vile = d.wasting = d.inc = d.halt = d.crushed = d.intim = 0; d.agony = d.destab = null; d.weak = []; d.shards = null; d.pustule = null; d.st = {}; d.burn = {}; d.dots = []; d.curse = d.mark = d.hexes = d.focusMax = d.mag2 = d.burn2 = d.gaps = null; d.frz = d.brk = 0; d.flam = []; d.oil = 0; d.oilSlow = null; d.bar = {}; d.lock = {}; d.imm = {}; d.mag = {}; d.cut = 0; };
   const restore = d => {
     const f = d.fig; d.pos.set(d.home.x, 0, d.home.z); d.aggro = false; d.dead = false; d.life = d.max; d.es = d.maxEs; d.fall = d.corpse = d.back = d.lances = d.ignSec = 0; d.by = null; d.sig = ''; d.wind = null; d.wait = rnd(.6, 1.2);
     clean(d);
@@ -1033,6 +1033,7 @@ export function initScene(el, api) {
     if (d.dead || d.imm[a] > 0 || sheet().noEleAil && !S.src && ['ignite', 'chill', 'freeze', 'shock'].includes(a)) return;   // Plaguefinger: no elemental ailments of yours
     if (sheet().noImmob && !/minion|totem/.test(S?.src || '') && ['freeze', 'stun', 'electrocute', 'pin'].includes(a)) return;   // The Prisoner's Manacles: cannot Immobilise
     if (a === 'poison' && !S.src && sheet().blindPoison && !S.dmg?.sum?.cannot_inflict_blind) d.st.blind = BLIND.time;   // Murkshaft: Blind when you poison
+    if (a === 'ignite' && d.oil > time) { d.oil = 0; if (d.oilSlow) d.oilSlow.until = time; later(0, () => { if (d.st.ignite > 0) d.st.expo = Math.max(d.st.expo || 0, d.st.ignite); }); }   // Covered in Oil, Ignited: the Oil gone, its Exposure as long as the Ignite
     if (o) { if (a === 'chill' && d.st.freeze > 0) return; if (a === 'freeze') d.st.chill = 0; }
     else if (a === 'freeze') {   // freeze builds up over several cold hits
       if (d.st.freeze > 0) return;
@@ -1231,7 +1232,7 @@ export function initScene(el, api) {
     if (xa('ignite', 'fire') && (S.els.includes('fire') || can('ignite') || adds('ignite').length) && !N.ignite && !(d.noIgn > time)) {   // flammability: each hit adds some for a while, the total is the chance to ignite
       // Incendiary Shot: its ignite lasts longer for each of its pellets that hit this enemy
       const PH = S.dmg.stats['ignite_duration_+%_per_shotgun_pellet_hit'], pellets = PH ? 1 + PH * (S.pellets ??= new Map()).set(d, (S.pellets.get(d) || 0) + 1).get(d) / 100 : 1;
-      d.flam.push({ v: xa('ignite', 'fire') / thr * GC.IgniteChanceMultiplier * A.igniteChance * EAx * AR, s: GC.BaseFlammabilityDuration });
+      d.flam.push({ v: xa('ignite', 'fire') / thr * GC.IgniteChanceMultiplier * A.igniteChance * EAx * AR * (d.oil > time ? OIL_FLAM : 1), s: GC.BaseFlammabilityDuration });   // Covered in Oil: its more flammability
       // Frostfire: on a Frozen enemy its more ignite effect (more still on a unique), Consuming the Freeze
       const FF = d.st.freeze > 0 && SU['ignite_effect_+%_final_against_frozen_enemies'] ? (1 + SU['ignite_effect_+%_final_against_frozen_enemies'] / 100) * (d.stat.rarity === 'unique' ? 1 + (SU['support_frostfire_ignite_effect_+%_final_vs_frozen_unique_enemies'] || 0) / 100 : 1) : 1;
       if (AL.ignite || eroll(d.flam.reduce((t, f) => t + f.v, 0))) { if (FF > 1) clear(d, 'freeze'); inflict(d, 'ignite', S, 1, { ...raw, fire: xa('ignite', 'fire') }, { dur: DUR.ignite * A.igniteTime * pellets * VS('ignite', 'dur'), eff: FF * A.igniteEffect * VS('ignite', 'eff') * (S.heated ? 1 + (S.dmg.stats['ignite_effect_+%_final_if_heat_is_consumed'] || 0) / 100 : 1) }); ex(['fire'], E.onIgnite); if (SU.inflict_cold_exposure_on_ignite) expo(d, ['cold'], EXPO.res * E.effect); }   // Blessed Bonds: cold exposure on ignite   // Incendiary Shot's Heat
@@ -8196,9 +8197,35 @@ export function initScene(el, api) {
     }
   };
   // Oil Barrage: its projectiles one after another across its spread arc to where you aim, each hitting its area where it
-  // lands and leaving Oil Ground; with a Power Charge to consume (one every its interval while you keep using it) the
-  // electrified oil instead (its empowered part), with no ground
-  // note: its secondary explosions are not simulated (where they happen is not in the data)
+  // lands, covering the enemies there in Oil for its duration and leaving Oil Ground; with a Power Charge to consume (one
+  // every its interval while you keep using it) the electrified oil instead (its empowered part), with no ground.
+  // Its look (wyvern_electricspit): oil spat from the mouth (onAct_SpitBurst 1-2 s), a blob of black oil flying, dripping
+  // as it goes (projectileGoop: blobProjectile, blobDrip 2-3 s; its subsurface 0.010 / 0.004 / 0), landing in a cone of
+  // oil splashed 3.5 m on along its way (coneBlast_01: coneOil 0.275-0.4 s, oilSplash 0.5-1 s) and splashes of oil up
+  // (mortarImpact_Oil 0.75-1.5 s). Electrified (its _charged forms): bolts at the mouth (onAct_SpitShock 0.075-0.8 s) and
+  // about the blob (projLightning 0.085-0.45 s, 0.053 / 0.062 / 0.277), and where it lands blue sparks for 0.75-2 s
+  // (coneImpact_Sparks 0.215 / 0.3 / 0.917), a wave for 0.1-0.2 s and bolts for 0.2-0.8 s.
+  // note: its secondary explosions are not simulated (where they happen is not in the data); the counts and sizes are the scene's
+  const OILC = { oil: 0x1a0e05, sheen: 0x5a4a32, bolt: 0x3a44ff, spark: 0x5a78ff }, OIL_BLOB = new THREE.SphereGeometry(1, 12, 8);
+  function oilLand(q, dx, dz, A, E) {
+    const at = { x: q.x, y: .2, z: q.z };
+    fx.emit(14, { p: at, dir: V(dx * 5, 1.2, dz * 5), r: A * .3, v: 1.4, life: rnd(.275, .4), size: .14, c: OILC.oil, smoke: true, a: .95, g: 6, drag: 1 });   // the cone of oil on along its way
+    fx.emit(10, { p: at, r: A * .4, v: 1.6, up: 2.4, life: rnd(.75, 1.5), size: .1, c: OILC.oil, c2: OILC.sheen, smoke: true, a: .95, g: 9, drag: .5 });   // splashes up
+    fx.emit(8, { p: at, r: A * .5, v: 2.2, flat: true, life: rnd(.5, 1), size: .16, c: OILC.oil, smoke: true, a: .9, drag: 2 });
+    if (!E) return;
+    fx.ball({ x: q.x, y: .4, z: q.z }, A * .4, OILC.bolt, rnd(.1, .2), 1.2);
+    fx.emit(6, { p: at, r: A * .4, v: 2.4, up: 1.6, life: rnd(.75, 2), size: .04, c: OILC.spark, k: 2, g: 3, drag: 1 });
+    for (let i = 0; i < 2; i++) { const a = rnd(TAU), l = rnd(.5, 1) * A; fx.bolt(V(q.x, .3, q.z), V(q.x + Math.cos(a) * l, rnd(.1, .8), q.z + Math.sin(a) * l), OILC.bolt, rnd(.2, .8), .04, .4); }
+  }
+  // Covered in Oil (keywords.json Oil): Slowed by its skill's slow, its Exposure, 200% more Magnitude of Flammability
+  // inflicted on it, for its duration; Ignited, the Oil is gone but its Exposure lasts as long as the Ignite. Its look
+  // (covered_in_oil: oil_Splatted, oil_Drip 0.75-1.5 s): oil dripping off it
+  const OIL_FLAM = 3, OIL_GROUND = new Map();
+  function oilOn(d, S, dur) {
+    const st = S.dmg?.stats || {}, until = time + dur, sl = st['skill_base_oil_movement_speed_+%_final_to_apply'];
+    if (sl) { if (!(d.oilSlow && d.slows.includes(d.oilSlow))) d.slows.push(d.oilSlow = { pct: sl * slowK(S) }); d.oilSlow.until = Math.max(d.oilSlow.until || 0, until); }
+    d.oil = Math.max(d.oil || 0, until); expo(d, ELEM, expoMag(S), dur);
+  }
   // Flame Breath (wyvern_flame_breath; its effects, no tutorial video): as a Wyvern in the air you breathe a jet of fire on
   // the ground you aim at, each pulse its immolation radius there (2 m), out to its own radius (7 m), its Ignited Ground
   // under it. Its start (onACT): fire drawn into the mouth (FireSuck), a wing flap and the dust it kicks up; the jet
@@ -8254,8 +8281,12 @@ export function initScene(el, api) {
     if (!(time < me.oilUntil) && charges.power > 0) { charges.power--; chargesSpent(1, 'power'); me.oilUntil = time + st.electric_spit_empowered_channel_consume_power_charge_per_X_ms / 1000; }
     const E = time < me.oilUntil && partOf(S, 'OilBarrageEmpoweredPlayer'), X = E ? { ...E, mult: S.mult } : S;
     for (let k = 0; k < n; k++) later(k * .08, () => {
-      const a = a0 + (n > 1 ? k / (n - 1) - .5 : 0) * arc, q = { x: pp.x + Math.sin(a) * l, z: pp.z + Math.cos(a) * l };
-      lob(fx.orb(E ? 'lightning' : 'dust', .12), hand(), V(q.x, .1, q.z), .4, 2.4, () => { boom(q, X.A, X); if (!E) ground('oil', q, X.A, X.P.dur, X); }, { trail: E ? 'lightning' : 'dust' });
+      const a = a0 + (n > 1 ? k / (n - 1) - .5 : 0) * arc, q = { x: pp.x + Math.sin(a) * l, z: pp.z + Math.cos(a) * l }, h0 = hand(), m = new THREE.Mesh(OIL_BLOB, new THREE.MeshBasicMaterial({ color: OILC.oil }));
+      m.scale.setScalar(.13); fx.emit(6, { p: h0, dir: V(Math.sin(a) * 3, .6, Math.cos(a) * 3), r: .05, v: .8, life: rnd(1, 2), size: .07, c: OILC.oil, smoke: true, a: .95, g: 9, drag: .6 });   // spat from the mouth
+      if (E) for (let i = 0; i < 2; i++) fx.bolt(h0.clone(), V(h0.x + rnd(-.4, .4), h0.y + rnd(-.3, .3), h0.z + rnd(-.4, .4)), OILC.bolt, rnd(.075, .3), .025, .3);
+      lob(m, h0, V(q.x, .1, q.z), .4, 2.4, () => { area(q, X.A, X); oilLand(q, Math.sin(a), Math.cos(a), X.A, E); for (const d of inside(q, X.A)) oilOn(d, S, durOf(S)); if (!E) ground('oil', q, X.A, X.P.dur, X); }, {
+        each: () => { if (Math.random() < .5) fx.emit(1, { p: m.position, r: .05, v: .1, life: rnd(2, 3) * .3, size: .06, c: OILC.oil, smoke: true, a: .95, g: 9 });   // its drips
+          if (E && Math.random() < .3) { const a2 = rnd(TAU); fx.bolt(m.position.clone(), V(m.position.x + Math.cos(a2) * .4, m.position.y + rnd(-.3, .3), m.position.z + Math.sin(a2) * .4), OILC.bolt, rnd(.085, .45) * .4, .02, .25); } } });
     });
   };
   K.meditate = () => {};   // its recharge: update; its look: medLook
@@ -10413,7 +10444,7 @@ export function initScene(el, api) {
   // ---------- using a skill
   // what a use costs: mana (a channel's for one tick, or `held` s), and life
   function costOf(S, held) {
-    const AM = archmage(S), per = S.dmg?.costPerSecond ? held ?? SIM.channelTick : 1, LP = S.dmg?.lifePerRecent;
+    const AM = archmage(S), per = S.dmg?.costPerSecond ? held ?? (paced(S) ? useTime(S) : SIM.channelTick) : 1, LP = S.dmg?.lifePerRecent;
     // mana cost efficiency during a mana flask (Uhtred's Rite; attacks': Lavianga's Brew) and on Low Mana (Mental Toughness);
     // of skills from Corrupted gems during any flask (Zerphi's Genesis)
     const CS = S.dmg?.sum || {}, UE = (me.drink[1] ? (CS['base_mana_cost_efficiency_+%_during_mana_flask'] || 0) + (S.P?.attack ? CS['attack_mana_cost_efficiency_+%_during_mana_flask'] || 0 : 0) : 0) + (lowMana() ? CS['base_mana_cost_efficiency_+%_while_on_low_mana'] || 0 : 0) + (S.g?.corrupted && (me.drink[0] || me.drink[1]) ? CS['corrupted_skills_have_+%_increased_skill_cost_efficiency_during_flask_effect'] || 0 : 0), ue = S.dmg?.manaEff || 1;
@@ -10518,9 +10549,9 @@ export function initScene(el, api) {
       if (arc && S.infs.includes('lightning')) { S.mult *= 1 + arc / 100; S.addChains = st.arc_chains_gained_from_infusion_consumption || 0; }
       if (fs && S.infs.includes('fire')) S.mult *= 1 + fs / 100 * (S.dmg.incW?.fire ?? 1);   // "increased", against the skill's own
       // Flame Breath: it consumes its Power Charge as its channelling starts, Empowered for all of it: its share of damage
-      // gained as lightning, its less Rage a second
+      // gained as lightning, its less Rage a second; Oil Barrage spends its own, one every its interval (K.oil)
       const FE = st['wyvern_devour_empowered_flame_breath_base_all_damage_%_to_gain_as_lightning'];
-      if (!inhib && !byCharge && !(FE && going)) for (const c of P.spend) if (charges[c]) { const n = P.spendOne ? 1 : charges[c], as = n + (c === 'power' && S.dmg?.staffPower || 0); S.gm *= 1 + ((ch[c]?.per || 0) * as + (ch[c]?.when || 0)) / 100; S.spent += as; chargesSpent(n, c); charges[c] -= n; }   // as: One with the Storm, a Quarterstaff skill's power charges count as one more
+      if (!inhib && !byCharge && !(FE && going) && S.kind !== 'oil') for (const c of P.spend) if (charges[c]) { const n = P.spendOne ? 1 : charges[c], as = n + (c === 'power' && S.dmg?.staffPower || 0); S.gm *= 1 + ((ch[c]?.per || 0) * as + (ch[c]?.when || 0)) / 100; S.spent += as; chargesSpent(n, c); charges[c] -= n; }   // as: One with the Storm, a Quarterstaff skill's power charges count as one more
       if (S.spent) { say(t('{0} spends {1} charges', S.label, S.spent), 'gold'); }
       if (S.spent && st.spiral_volley_X_chains_per_frenzy_charge_consumed) S.addChains += S.spent * st.spiral_volley_X_chains_per_frenzy_charge_consumed;   // Spiral Volley: its chains per frenzy charge consumed (its more damage: ch's)
       if (FE) { if (!going) chan0[S.name].emp = S.spent > 0; if (chan0[S.name]?.emp) S.breath = FE; }
@@ -10947,15 +10978,16 @@ export function initScene(el, api) {
   }
   function fire(i) {
     const b = base(i);
-    // a channelled Slam (Fury of the Mountain) pounds again at its attack time, not the scene's channel tick
-    if (b && use(i)) { cd = b.P.channel && !b.P.stages && b.kind !== 'slam' ? SIM.channelTick : useTime(b); player.pace(cd); } else { cd = .3; held = null; }
+    // a channelled Slam (Fury of the Mountain) pounds again at its attack time, not the scene's channel tick (and Oil Barrage spits)
+    if (b && use(i)) { cd = b.P.channel && !b.P.stages && !paced(b) ? SIM.channelTick : useTime(b); player.pace(cd); } else { cd = .3; held = null; }
   }
   // seconds between uses: the attack / cast speed of the build when calc.js knows it, else the scene default
   let nextCdX = 1;   // Ferocity: more skill speed for the use that consumed a frenzy charge
   // a crossbow fires its clip at its firing rate and reloads when the last bolt is gone (Ammo Conservation may keep one)
   const clips = {}, cdReady = {};
   // how long between two uses of a channel still counts as one channelling (a channelled Slam's pounds: its attack time)
-  const chanGap = S => SIM.channelTick * 2 + (S.kind === 'slam' && !S.P?.stages ? useTime(S) : 0);
+  const paced = S => S.kind === 'slam' && !S.P?.stages || S.kind === 'oil';   // a channel that repeats at its attack time
+  const chanGap = S => SIM.channelTick * 2 + (paced(S) ? useTime(S) : 0);
   const useTime = b => {
     if (b.kind === 'totem' && b.dmg?.placeTime) return b.dmg.placeTime;
     const c = b.dmg?.clip, sp = c ? c.fire : b.dmg?.useTime ? 1 / b.dmg.useTime : b.dmg?.speed;   // with a cooldown: its own speed, the uses limit it
@@ -11485,6 +11517,7 @@ export function initScene(el, api) {
     if (d.agony && (d.agony.pulse = (d.agony.pulse ?? 0) - dt) <= 0) { d.agony.pulse = .5; fx.glow({ x: p.x, y: 2.1 * d.sc, z: p.z }, .55, IAG.orb, .5, 2.2); }   // Inevitable Agony's orb
     if (st.shock > 0 && Math.random() < dt * 9) fx.emit(2, { p, r: .3, h: 1, v: 1.6, life: .18, size: .13, c: 'lightning', c2: 'white', k: 3 });
     if (st.poison > 0 && Math.random() < dt * 8) fx.emit(1, { p, r: .3, h: .8, v: .1, up: .8, life: .9, size: .16, c: 'poison' });
+    if (d.oil > time && Math.random() < dt * 10) fx.emit(1, { p, r: .3, h: 1, v: .05, life: rnd(.75, 1.5), size: .07, c: OILC.oil, smoke: true, a: .95, g: 6 });   // Covered in Oil: oil dripping off it
     if (ct && Math.random() < dt * 3) fx.emit(1, { p, r: .3, h: .8, v: .1, up: .2, life: rnd(3, 4), size: .18, c: CONTAGION.wisp, k: 1.6, drag: 1 });   // Contagion's oozing wisps
     if ((st.bleed > 0 || pd) && Math.random() < dt * 8) fx.emit(1, { p, r: .25, h: .6, v: .3, life: .6, size: .1, c: 'blood', g: 9, k: 1.2 });
     if ((st.chill > 0 || frozen) && Math.random() < dt * 6) fx.emit(1, { p, r: .4, h: 1.2, v: .1, up: -.3, life: 1, size: .12, c: 'ice' });
@@ -11528,6 +11561,7 @@ export function initScene(el, api) {
     const st = ['ignite', 'chill', 'freeze', 'shock', 'electrocute', 'poison', 'bleed', 'maim', 'blind'].filter(a => d.st[a] > 0);
     if (d.st.expo > 0 && d.expo) st.push(d.expo.els.length === 1 && ['fire', 'cold', 'lightning'].includes(d.expo.els[0]) ? 'expo_' + d.expo.els[0] : 'expo');
     if (d.st.armour > 0) st.push('armour'); else if (d.cut > 0) st.push('armourBreak');
+    if (d.oil > time) st.push('oil');
     const hex = [d.mark, d.curse, ...d.hexes || []].filter(Boolean).map(x => api.info?.({ name: x.name })?.buff);   // and its Mark and Curses (their buff icons), as the game's
     const icons = [...new Set([...st.map(a => api.ailmentIcon?.(a)), ...hex])].filter(Boolean).map(s => `<img src="${esc(s)}">`).join('');
     put(tgtEl, `<div style="color:${RARE[d.stat.rarity] || RARE.normal}">${esc(d.mon.name)}</div><div class="s-tbar"><i style="width:${p(d.life, d.max)}%"></i>${d.blood > 0 ? `<b style="left:${p(d.life, d.max)}%;width:${p(Math.min(d.blood, d.max - d.life), d.max)}%"></b>` : ''}${d.maxEs > 0 ? `<u style="width:${p(d.es, d.maxEs)}%"></u>` : ''}<span>${short(Math.ceil(d.life + d.es))}/${short(d.max + d.maxEs)}</span></div>${icons ? `<div class="s-ticons">${icons}</div>` : ''}<small>${t('Lv. {0}', d.level)}</small>`);
@@ -12733,6 +12767,7 @@ export function initScene(el, api) {
         if (T) for (const d of inside(g, g.r)) { d.jag = time + .6; d.jagPct = T; } }
       if (g.type === 'withering' && (g.wt = (g.wt ?? 0) - .5) <= 0) { g.wt = 1; for (const d of inside(g, g.r)) withers(d, g.S.dmg.stats.active_skill_withered_base_duration_ms / 1000); }   // Withered every second (keywords.json), its duration
       if (g.type === 'oasis') for (const o of objs) if (o.plant && !o.overgrown && dist(o.c, g) <= g.r) overgrow(o);   // Navira's Oasis: the plants in it Overgrown
+      if (g.type === 'oil' && g.S) { const sl = g.S.dmg?.stats?.['skill_base_oil_movement_speed_+%_final_to_apply']; if (sl) standSlow(OIL_GROUND, g, g.r, sl * slowK(g.S), .6); for (const d of inside(g, g.r)) expo(d, ELEM, expoMag(g.S), .6); }   // Oil Ground (keywords.json): Slowed and Exposed while in it, one debuff however many patches (BuffDefinitions ground_oil)
       const a = GAIL[g.type]; if (!a) continue;
       for (const d of dummies) if (!d.dead && dist(d.pos, g) <= g.r + SIM.body) inflict(d, a, g.S, 1, g.S?.raw);   // raw: a ground with a damage of its own (Burning Inscription)
     }
