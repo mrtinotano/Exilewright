@@ -6458,23 +6458,31 @@ export function initScene(el, api) {
   // trail 0.26 / 0.14 / 0.06) is lobbed from the enemy hit (Projectiles VolcanicEruptionProjectile: UseTargetLocation, speed
   // 4 m/s) to land between its least and most distance; it explodes (volcanic_eruption_mortar_AoE: mortarExplosion.pet) in
   // a flash for 0.27-0.33 s, a ring for 0.3 s, lava spilling for 1.35-1.65 s, embers for 1.85-3.5 s and a scorch for 1 s.
-  // note: its colours are its trail's and the scene's lava (its textures not read); the arc's height and the counts are the scene's
+  // The user's video of the game: a burst of sparks where they leave the enemy, each rock shot high on a long fiery trail
+  // and falling about 0.8 s later (its mortar's contact at 1 s of its animation), splashing lava on the ground.
+  // note: its colours are its trail's and the scene's lava (its textures not read); the arc's height (3 m) and the counts
+  // are the scene's, from that video
   const VER = { rock: 0xff8b40, lava: 0xff6d26, ember: 0xffcca4, flash: 0xffb189, ring: 0xffa04b, scorch: 0x050302 };
   function veMortar(c, X) {
-    const xs = X.dmg.stats, a = rnd(TAU), r = rnd(xs.skill_mortar_minimum_projectile_distance, xs.skill_mortar_maximum_projectile_distance) / 10, q = { x: c.x + Math.sin(a) * r, z: c.z + Math.cos(a) * r };
+    const xs = X.dmg.stats;
+    fx.emit(30, { p: { x: c.x, y: 1, z: c.z }, r: .2, v: 1.5, up: 4, life: rnd(.6, 1.2), size: .045, c: VER.ember, c2: 'white', k: 2.4, g: 6, drag: .8 });   // its sparks leaving the enemy
+    for (let k = sh(X).projectiles || xs.base_number_of_projectiles || 1; k > 0; k--) {
+    const a = rnd(TAU), r = rnd(xs.skill_mortar_minimum_projectile_distance, xs.skill_mortar_maximum_projectile_distance) / 10, q = { x: c.x + Math.sin(a) * r, z: c.z + Math.cos(a) * r };
     const m = fx.orb('fire', .15); tint(m, VER.rock);
-    lob(m, V(c.x, 1, c.z), V(q.x, .1, q.z), Math.max(.25, r / 4), 1.2, () => {
+    lob(m, V(c.x, 1, c.z), V(q.x, .1, q.z), rnd(.7, .9), 3, () => {
       const p = { x: q.x, y: .3, z: q.z }, R = X.A;
       fx.flash(p, VER.flash, 10 + R * 6, rnd(.27, .33), 3 + R * 2); fx.ball(p, R * .45, VER.rock, .3, 2.2); fx.ring(q, .1, R, VER.ring, .3, { a: .8, k: 2.2 });
       fx.emit(10, { p, r: R * .3, v: R * 1.2, up: 1.5, life: rnd(1.35, 1.65), size: .14, grow: 1.2, c: VER.lava, c2: VER.rock, k: 2.2, g: 6, drag: 1 });   // its lava spilling
       fx.emit(24, { p, r: R * .3, v: R * 1.5, up: 2, life: rnd(1.85, 3.5), size: .04, c: VER.ember, c2: 'white', k: 2.4, g: 2, drag: 1.2 });
       fx.disc(q, R, VER.scorch, 1, { dark: true, a: .8, tex: 'patch', hold: .6, y: .02 });
+      fx.disc(q, R * .8, VER.lava, rnd(1.35, 1.65), { tex: 'patch', a: .7, hold: .5, y: .03 });   // its lava splashed on the ground
       shake = Math.max(shake, .05); area(q, R, X);
-    }, { each: dt => { fx.trail(m.position, 'fire'); if (Math.random() < dt * 25) fx.emit(1, { p: m.position, r: .05, v: .2, life: rnd(.5, 1), size: .07, c: VER.lava, c2: VER.rock, k: 2.2, g: 8, drag: .5 }); } });   // its lava shed
+    }, { each: dt => { fx.trail(m.position, 'fire', true); if (Math.random() < dt * 25) fx.emit(1, { p: m.position, r: .05, v: .2, life: rnd(.5, 1), size: .07, c: VER.lava, c2: VER.rock, k: 2.2, g: 8, drag: .5 }); } });   // its lava shed
+    }
   }
   const K = {
     projectile(S) {
-      if (S.name === 'Molten Shower') { for (let k = sh(S).projectiles || 1; k > 0; k--) veMortar(S.at, S); return; }   // from the enemy hit
+      if (S.name === 'Molten Shower') return veMortar(S.at, S);   // from the enemy hit
       if (S.name === 'Hailstorm Rounds' && !S.src) return hail(S);
       // a repeat (Barrage) is thrown after the first, its charge the first's
       if (S.name === 'Lightning Spear' && !S.src && !S.thrown) { const T = GL_CONTACT * useTime(S); if (!S.rk) lsCharge(T); later(T, () => K.projectile({ ...S, thrown: true, from: { x: pp.x, z: pp.z } })); return; }
@@ -7175,10 +7183,7 @@ export function initScene(el, api) {
       // Ancestrally Boosted: it targets its additional enemies in reach too; Kaom's Strikes trigger Volcanic Eruption, its
       // projectiles landing between their least and most distance around the target
       for (const e of dummies.filter(e => !e.dead && e !== first && dist(e.pos, pp) <= reach + SIM.body).slice(0, S.addTargets || 0)) { const l = dist(e.pos, pp) || 1; slash(S, (e.pos.x - pp.x) / l, (e.pos.z - pp.z) / l); hit(e, S); }
-      const X = S.kaom?.X, xs = X?.dmg.stats;
-      if (X) for (let k = sh(X).projectiles || xs.base_number_of_projectiles || 1; k > 0; k--) {
-        veMortar(first.pos, X);
-      }
+      if (S.kaom?.X) veMortar(first.pos, S.kaom.X);
     },
     sweep(S) {
       const half = coneHalf(S), R = S.R || meleeR(S), c = S.from, a0 = Math.atan2(S.dz, S.dx), ch = S.P.channel;
