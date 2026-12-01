@@ -10389,10 +10389,36 @@ export function initScene(el, api) {
     fx.ring(pp, .3, S.A, 'white', .7, { k: 2 }); say(t('{0} active', S.label), 'white');
   };
   // Pinnacle of Power: for its duration per power charge consumed, its more elemental damage per charge, and its
-  // elemental ailments from every damage type (afflict)
+  // elemental ailments from every damage type (afflict). Its look (Courtly Discord's, the wand that grants it:
+  // elemental_siphon.ao) each charge drawn into you as a fire, a cold and a lightning trail curling in (elemental_trail.trl,
+  // segments of 0.1 s, its curl noise), each led by an orb of flames, lightning drops and crystal dust (elemental_charge.pet,
+  // 0.15-0.7 s; flames 1.5 / 0.717 / 0.15, dust 1 / 1.4 / 2); then its buff at your chest (elemental_buff.pet): a blue ring
+  // as you gain it (buff_gain 0.05 / 0.145 / 1, 0.5 s) and, while it lasts, rings of blue, orange and pale blue every
+  // 0.5 s (buff_core 0.075 / 0.175 / 1.5, 1.5 / 0.761 / 0.225, 0.75 / 1.05 / 1.5). note: the counts, sizes and paths are the scene's
+  const PIN = { fire: 0xff7a26, cold: 0x8fd8ff, lightning: 0xfff07a, flame: 0xffb726, dust: 0x80b3ff, gain: 0x0d25ff, core: [0x1330ff, 0xff8f26, 0xbfdfff] };
+  function pinSiphon(n) {
+    const els = ['fire', 'cold', 'lightning'];
+    for (let i = 0; i < n * 3; i++) {
+      const a = i / (n * 3) * TAU + rnd(.3), r = rnd(1.4, 1.8), h = rnd(.6, 2), c = PIN[els[i % 3]], sw = rnd(-1, 1), d0 = rnd(.15);
+      for (let k = 0; k <= 16; k++) later(d0 + k * .025, () => {
+        const u = k / 16, w = a + sw * u * 1.4, l = r * (1 - u), q = { x: pp.x + Math.cos(w) * l, y: h + (1.2 - h) * u + Math.sin(u * Math.PI) * .4, z: pp.z + Math.sin(w) * l };
+        fx.emit(6, { p: q, r: .04, v: .1, life: .2, size: .16, c, c2: 'white', k: 3, drag: 2 });   // its trail
+        if (k % 3 === 0) fx.emit(2, { p: q, r: .05, v: .2, life: rnd(.5, .65), size: .06, c: PIN.dust, c2: 'white', k: 2.4, drag: 1 });
+        if (k === 16) fx.glow(q, .35, c, .15, 2.4);
+      });
+    }
+    later(.55, () => { const q = { x: pp.x, y: 1.2, z: pp.z }; fx.ring(q, .1, .9, PIN.gain, .5, { a: .8, y: 1.2, k: 2.4 }); fx.glow(q, .8, PIN.flame, .3, 2); });   // gained
+  }
+  function pinAura(U) {
+    if (me.pinn?.until !== U || time >= U) return;
+    fx.ring({ x: pp.x, z: pp.z }, .15, .6, PIN.core[rnd(3) | 0], .5, { a: .55, y: 1.2, k: 2.2 });
+    fx.emit(2, { p: { x: pp.x, y: 1.2, z: pp.z }, r: .3, v: .2, up: .3, life: rnd(.5, .65), size: .04, c: PIN.dust, c2: 'white', k: 2.4, drag: 1 });
+    later(.5, () => pinAura(U));
+  }
   K.pinnacle = S => {
     const st = S.dmg.stats, n = S.spent, dur = n * st.elemental_power_buff_duration_per_power_charge_ms / 1000;
     me.pinn = { until: time + dur, more: n * st['elemental_power_elemental_damage_+%_final_per_power_charge'] }; setBuff({ label: S.label, name: S.name, c: css('gold'), s: dur });
+    pinSiphon(n); const U = me.pinn.until; later(.55, () => pinAura(U));
   };
   // Cluster Grenade (crossbow_cluster_grenade): its grenade lands and burns its fuse (grenade_match.pet: sparks for
   // 0.12-0.45 s; grenade_cluster.mat Vibrance 4 / 2.6 / 2), then explodes (main_explode.pet: a fireball for 0.35 s,
