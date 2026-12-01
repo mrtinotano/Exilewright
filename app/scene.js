@@ -5519,7 +5519,7 @@ export function initScene(el, api) {
         }
       },
       remove() {
-        if (SP) fx.emit(16, { p: { x: e.pos.x, y: .8, z: e.pos.z }, r: .4, v: 1.2, up: 1.5, life: .7, size: .16, c: SPECTRE, k: 1.4, drag: 1 }); else fx.emit(16, { p: { x: e.pos.x, y: .8, z: e.pos.z }, r: .3, v: 1.5, up: 1, life: .6, size: .14, c: 0xd8d0b8, g: 8, k: 1 }); SP?.off(); f.dispose();
+        if (SP) fx.emit(16, { p: { x: e.pos.x, y: .8, z: e.pos.z }, r: .4, v: 1.2, up: 1.5, life: .7, size: .16, c: SPECTRE, k: 1.4, drag: 1 }); else fx.emit(16, { p: { x: e.pos.x, y: .8, z: e.pos.z }, r: .3, v: 1.5, up: 1, life: .6, size: .14, c: 0xd8d0b8, g: 8, k: 1 }); SP?.off(); if (e.impaled) e.impaled(f); else f.dispose();   // an Offering's Skeleton stays on its spike
         if (e.keep && e.slain) event('miniondeath', e.pos, MS, null, 1);   // Cast on Minion Death: a Persistent Minion killed (its text)
         if (e.keep && e.slain) fallen(S, e);
         if (e.slain) { me.minionDiedAt = time; const H = sheet().uDef?.minionDeath; if (H) hurt(H, 0, 'physical'); }   /* Heartbound Loop: physical damage taken on Minion death */   // the tree's "if one of your Minions has died Recently"
@@ -9184,7 +9184,11 @@ export function initScene(el, api) {
   function offer(S, tag, max) {
     const m = objs.filter(o => o.minion && !o.dead && o.skeleton).sort((a, b) => dist(a.pos, pp) - dist(b.pos, pp))[0];
     if (!m) return toast(t('{0} needs a Skeleton', S.label));
-    const c = { x: m.pos.x, z: m.pos.z }, ring = tag === 'soul' && fx.decal(c, S.A, 'outline', 'blood', { a: .4, rot: 0 }); m.dead = true;
+    // the Skeleton dies on its spike and hangs there while it stands (their videos); its area drawn round it (note: the
+    // scene's, the game draws none)
+    const c = { x: m.pos.x, z: m.pos.z }, ring = tag !== 'bone' && fx.decal(c, S.A, 'outline', 'blood', { a: .4, rot: 0 }); let body = null;
+    m.impaled = f => { body = f; f.group.position.y = 1.2; f.group.rotation.set(-1.1, f.group.rotation.y, .3); };   // run through, hanging off its tip
+    m.dead = m.slain = true;   // slain: it Revives like any of your fallen minions
     limit(o => o[tag], max);
     if (Math.random() * 100 < sheet().undeath.offer) undeathGo();   // the tree's chance of Archon of Undeath
     const OH = sheet().offerHeal; if (OH) me.life = Math.min(me.maxL, me.life + me.maxL * OH / 100);   // the tree's life recovered when you create an Offering
@@ -9195,7 +9199,7 @@ export function initScene(el, api) {
     const DM = S.dmg?.sup?.['offering_spells_effect_+%_if_consumed_additional_skeleton'], m2 = DM && objs.find(o => o.minion && !o.dead && o.skeleton); if (m2) m2.dead = true;
     const X = 1 + ((GA['offering_spells_effect_+%'] || 0) + (m2 ? DM : 0)) / 100;
     const g = holder(c), L = tag !== 'soul' && boneOffer(c, g, S.A, tag); if (!L) fx.pillar(c, .3, 2.2, 'blood', .5, 2);
-    thing(g, durOf(S), { [tag]: { ...S.dmg.stats, _x: X }, R: S.A, off: () => { if (ring) ring.remove(); if (L) L.off(); },
+    thing(g, durOf(S), { [tag]: { ...S.dmg.stats, _x: X }, R: S.A, off: () => { if (ring) ring.remove(); if (L) L.off(); body?.dispose(); },
       tick(dt, e) { if (L) L.tick(dt, e); if (PC && Math.floor(e.s / PC) > Math.floor((e.s - dt) / PC)) gainCharge('power', S.label); },
       end(e) { if (RG) for (const [k, M] of [['life', me.maxL], ['mana', me.maxM]]) me.recoup.push({ k, left: M * RG * e.s, rate: M * RG }); } }); say(t('{0} active', S.label), 'blood');
   }
