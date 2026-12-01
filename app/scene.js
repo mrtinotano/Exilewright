@@ -9244,8 +9244,7 @@ export function initScene(el, api) {
   K.bone = S => offer(S, 'bone', S.dmg.stats.base_number_of_bone_offerings_allowed);
   // Grim Feast: a slain persistent minion waits to be Revived; in your Presence, while Grim Feast is on, it leaves its
   // Grim Remnant. Used again (Grim Resurrection), the life you hold Revives the dead minions, oldest first, up to that
-  // much total life of theirs; it is all consumed. note: the game's own Revive after a delay is not in the data
-  // (PoB2 MinionRevivalTimeBase), so the scene's minions come back only this way or by using their skill again
+  // much total life of theirs; it is all consumed. They also Revive on their own after their delay (below)
   const volBlow = () => { if (!sheet().volImmune) { const VN = me.vol * VOLATILITY.dmg, VC = VN * Math.min(100, sheet().volCold || 0) / 100; hurt(VN - VC + (VC ? playerTakes(sheet(), 'cold', VC, false) : 0), 0, VC ? 'cold' : 'physical', false, null); }   /* Dream Fragments: its share taken as cold */
     me.volPower = { n: me.vol, until: time + VOLATILITY.time }; me.vol = Math.random() * 100 < (sheet().volRefresh || 0) ? me.vol : 0; me.volAt = time; };   // Volatility explodes (keywords.json Volatility)
   const gainVol = n => { me.vol = Math.min(sheet().volMax || VOLATILITY.max, (me.vol || 0) + n); me.volAt = time; };   // Volatility on you, up to its most, its fuse anew
