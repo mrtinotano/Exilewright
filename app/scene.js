@@ -2452,8 +2452,10 @@ export function initScene(el, api) {
   // 32 / 1.15 / 0.9 for 0.25-0.5 s); the Critical Weakness it inflicts shows nothing on the enemy (its BuffVisual has no
   // effect)
   // Purity of Fire's (aura_purity.ao purity_Fire: aura_zone_fire.pet) only its ring, no sparks: its aura mesh through
-  // noise_caustic_01's caustics in purityFire_Base's 8 / 3 / 1.5
-  const AURA_LOOK = { Discipline: { base: 0x2696ff, spark: 0x081fff }, Malice: { base: 0xff353f, spark: 0xff0907, life: [.25, .5] }, Fulmination: { base: 0x1170ff, bolt: 0x404eff }, Impurity: { base: 0x9326ff, tex: () => bandTex('crater_ring', 'noise_crater_01_bc7') }, 'Purity of Fire': { base: 0xff6030, tex: () => bandTex('caustic_ring', 'noise_caustic_01_bc7') },
+  // noise_caustic_01's caustics in purityFire_Base's 8 / 3 / 1.5; Purity of Ice's (aura_zone_cold.pet) through Noise_006
+  // in purityCold_Base's 3.2 / 5 / 8. Two Purities on share the ring, half each (aura_180_*: Aura Angle 180°), all three a
+  // third each (aura_120_*), turning together: fire, cold, lightning in that order (purity_ColdLight its cold flipped)
+  const AURA_LOOK = { Discipline: { base: 0x2696ff, spark: 0x081fff }, Malice: { base: 0xff353f, spark: 0xff0907, life: [.25, .5] }, Fulmination: { base: 0x1170ff, bolt: 0x404eff }, Impurity: { base: 0x9326ff, tex: () => bandTex('crater_ring', 'noise_crater_01_bc7') }, 'Purity of Fire': { base: 0xff6030, tex: () => bandTex('caustic_ring', 'noise_caustic_01_bc7'), spin: 0 }, 'Purity of Ice': { base: 0x66a0ff, spin: 0 },
     'Into the Breach': { base: 0x5c33ff, tex: () => bandTex('breach_ring', 'noise_caustic_05_uncompressed', .12), r: 5, spin: .08 } }, AURA_R = 1;
   // a noise texture read through a band round the edge of a circle (its outer quarter, else its `w`), rising to its peak
   // at 35 % of its width: Impurity's craters, the Breach's caustics
@@ -2472,7 +2474,14 @@ export function initScene(el, api) {
     img.src = `poe2_data/available/img/art/particles/fxlib/tileables/${file}.webp`;
     return key;
   }
-  const auraD = {};
+  const auraD = {}, PURITY = ['Purity of Fire', 'Purity of Ice', 'Purity of Lightning'];
+  // the share i of n of a circle, white in black: a Purity's part of the ring (its alpha map)
+  function sectorTex(n, i) {
+    const key = `sector${n}_${i}`; if (fx.T[key]) return fx.T[key];
+    const N = 64, cv = Object.assign(document.createElement('canvas'), { width: N, height: N }), g = cv.getContext('2d');
+    g.fillStyle = '#000'; g.fillRect(0, 0, N, N); g.fillStyle = '#fff'; g.beginPath(); g.moveTo(N / 2, N / 2); g.arc(N / 2, N / 2, N, i * TAU / n, (i + 1) * TAU / n); g.fill();
+    return fx.T[key] = new THREE.CanvasTexture(cv);
+  }
   // Elemental Conflux: while on, one element at random, again every its duration. Its look (reservation_elementalconflux,
   // its element's .ao, 1.3 m up on you): on changing a flash for 0.45-0.65 s (lightning's 0.12-0.25
   // s and bolts for 0.08-0.4 s) and 256 sparks for 0.25-1 s (confluxBurst), then its halo while it lasts (confluxActive:
@@ -2521,6 +2530,8 @@ export function initScene(el, api) {
       if (L.bolt) { if (time % 1 < .125 && Math.random() < dt * 79) { const on = a => V(pp.x + Math.cos(a) * AURA_R, rnd(.05, .4), pp.z + Math.sin(a) * AURA_R), a = rnd(TAU); fx.bolt(on(a), on(a + rnd(.4, .9)), L.bolt, rnd(.3, .7), .015, .25); } continue; }
       if (L.spark && Math.random() < dt * 32) { const a = rnd(TAU), p = V(pp.x + Math.cos(a) * AURA_R * .88, .05, pp.z + Math.sin(a) * AURA_R * .88); fx.streak(p, V(p.x, .6, p.z), L.spark, rnd(...(L.life || [.35, 1.5])), .012, .15); }
     }
+    const P = PURITY.filter(k => auraD[k]);
+    P.forEach((k, i) => { const D = auraD[k], m = P.length > 1 ? sectorTex(P.length, i) : null; if (D.mat.alphaMap !== m) { D.mat.alphaMap = m; D.mat.needsUpdate = true; } D.mesh.rotation.y = time * .4; });
   }
   // Fulmination's hit shared to another shocked enemy (WrathAuraLightningBeam, lightningHit_Beam_01.ao): a beam of
   // lightning from the enemy hit to it for 0.5 s (beamLightning: its Lightning Color 0.05 / 0.061 / 0.2) and there
