@@ -8166,8 +8166,35 @@ export function initScene(el, api) {
   }
   // Mirror of Refraction: while it is on, a mirror appears in your Presence every its interval, up to its most, for its
   // duration. A spell projectile that hits one shatters it, copying the projectile in a nova of its number around it;
-  // the copies can shatter other mirrors in turn
-  const MIRROR = new THREE.BoxGeometry(.5, .9, .05);
+  // the copies can shatter other mirrors in turn.
+  // Its look (Atziri's Rule's: MirrorOfRefraction.ot AtzirisMirror.ao; no tutorial video): a mirror of glass in a gold frame
+  // with a red crystal (Mirror_glass / Frame / Crystal 0.31 / 0.25 / 0.16 lit gold, Emerge_Gem_glow 5 / 0.64 / 0.51),
+  // hovering. It appears in 0.5 s (emerge.pet): a blur for 0.3 s, red rays for 0.75-1.25 s, a ring of smoke for 1-2 s, a
+  // shimmering wave for 1 s, a glow for 0.35 s, flames for 0.25-1.25 s, red particles for 1 s (1 / 0 / 0), a blur rising
+  // for 1 s, beams for 0.46 s, a flare on the ground for 1.2 s and glass shards. Hit, it shatters (hit.pet): a shimmer for
+  // 0.75 s, a core for 0.3 s, a flash for 0.165 s, a wave, a shockwave for 0.2-0.6 s, pink sparks for 0.5-2 s (1 / 0.79 /
+  // 0.79), smoke for 0.6-1.2 s and gold glass shards for 2.5-3.5 s (1 / 0.8 / 0.55); the copied projectiles carry shards of
+  // mirror and gem (MirrorOfRefractionProjectileEffect, 1-3 s). Gone, it breaks (end.pet): smoke, a shimmering wave for
+  // 1.5 s, a flare for 1.6 s, flames, pink particles for 1 s and gold shards for 2.5-3.5 s.
+  // note: the mirror's shape and the counts and sizes are the scene's
+  const MRR = { gold: 0xffcd83, gem: 0xff2019, red: 0xff0000, pink: 0xffc8c8, shard: 0xffcb8c, smoke: 0x4a4540 };
+  const MIRROR = new THREE.CircleGeometry(.32, 24), MIRROR_F = new THREE.TorusGeometry(.32, .04, 6, 24), MIRROR_G = new THREE.OctahedronGeometry(.07);
+  function mrrShards(q, n, v) { fx.emit(n, { p: q, r: .25, h: .4, v, up: 1.2, life: rnd(2.5, 3.5), size: .06, c: MRR.shard, c2: MRR.gold, k: 1.6, g: 9, drag: .4 }); }
+  function mrrIn(p) {
+    const q = { x: p.x, y: 1, z: p.z };
+    fx.ball(q, .6, 0xffffff, .3, .6); fx.glow(q, .9, MRR.gem, .35, 2); fx.ring(p, .2, 1.2, MRR.gold, 1, { a: .5, y: .3 }); fx.disc(p, 1, MRR.gold, 1.2, { tex: 'soft', a: .35 });
+    for (let i = 0; i < 6; i++) { const a = rnd(TAU); fx.streak(V(q.x, q.y, q.z), V(q.x + Math.cos(a) * .9, q.y + rnd(-.4, .6), q.z + Math.sin(a) * .9), MRR.gem, rnd(.75, 1.25), .03, .5); }   // its red rays
+    fx.emit(14, { p: q, r: .3, h: .6, v: .8, up: .8, life: 1, size: .05, c: MRR.red, c2: MRR.pink, k: 2.4, drag: 1.5 });
+    fx.emit(6, { p: { x: p.x, y: .3, z: p.z }, r: .4, v: .5, up: .2, life: rnd(1, 2), size: .5, grow: 1.6, c: MRR.smoke, smoke: true, a: .3, drag: 1.5 });
+  }
+  function mrrOut(p, hit) {
+    const q = { x: p.x, y: 1, z: p.z };
+    if (hit) { fx.flash(V(q.x, q.y, q.z), 'white', 10, .165, 5); fx.ball(q, .5, 0xffffff, .3, 1.4); fx.ring(p, .2, 1.6, 0xffffff, rnd(.2, .6), { a: .8, y: 1 }); fx.glow(q, 1.2, MRR.pink, .75, 1.6); }
+    else { fx.ring(p, .2, 1.2, MRR.gold, 1.5, { a: .4, y: .3 }); fx.disc(p, 1, MRR.gold, 1.6, { tex: 'soft', a: .3 }); }
+    fx.emit(hit ? 20 : 12, { p: q, r: .3, v: hit ? 3 : 1, up: .8, life: hit ? rnd(.5, 2) : 1, size: .04, c: MRR.pink, c2: 'white', k: 2.4, g: 2, drag: 1.5 });
+    fx.emit(5, { p: q, r: .3, v: .4, up: .3, life: rnd(.6, 1.2), size: .45, grow: 1.6, c: MRR.smoke, smoke: true, a: .3, drag: 1.5 });
+    mrrShards(q, hit ? 24 : 14, hit ? 2.5 : 1.2);
+  }
   // Savage Fury's frenzy: its duration per Fury released, its more damage (by its level) and Onslaught, losing its % of
   // your maximum life per minute (not below 1). note: the animal form it forces you into is not simulated
   function frenzy(S) {
@@ -8204,12 +8231,19 @@ export function initScene(el, api) {
     const S = onS('Mirror of Refraction'), st = S?.dmg?.stats; if (!st) return;
     if ((me.mirrorIn = (me.mirrorIn ?? 0) - dt) > 0) return;
     me.mirrorIn = st.base_cooldown_modifiable_repeat_interval_ms / 1000; limit(o => o.mirror, st.base_mirror_of_refraction_limit);
-    const g = holder(around(pp, sheet().overgrow.r * .8)), m = new THREE.Mesh(MIRROR, new THREE.MeshStandardMaterial({ color: 0xbfe3ff, emissive: 0x204060, metalness: .9, roughness: .1 }));
-    m.position.y = 1; g.add(m);
-    const e = thing(g, st.base_skill_effect_duration / 1000, { name: S.name, mirror: true, r: .35, tick() { m.rotation.y = time * .8; },
+    const c = around(pp, sheet().overgrow.r * .8), g = holder(c), m = new THREE.Group(), gm = new THREE.MeshStandardMaterial({ color: MRR.gold, emissive: 0x6b4a1a, metalness: .9, roughness: .3 }),
+      glass = new THREE.MeshStandardMaterial({ color: 0xd8e4ec, emissive: 0x7d8a96, metalness: .3, roughness: .08, transparent: true, opacity: .85, side: THREE.DoubleSide }), rm = new THREE.MeshStandardMaterial({ color: MRR.gem, emissive: MRR.gem, emissiveIntensity: 1.5, flatShading: true });
+    m.add(new THREE.Mesh(MIRROR, glass), new THREE.Mesh(MIRROR_F, gm)); const gem = new THREE.Mesh(MIRROR_G, rm); gem.position.y = .4; m.add(gem);
+    m.scale.set(1, 1.4, 1); m.position.y = 1; g.add(m); mrrIn(c);
+    let broke = false;
+    const e = thing(g, st.base_skill_effect_duration / 1000, { name: S.name, mirror: true, r: .35,
+      tick(dt, e) { m.rotation.y = time * .8; m.position.y = 1 + .06 * Math.sin(time * 2); const k = Math.min(1, e.s * 2); m.scale.set(k, 1.4 * k, k);
+        if (Math.random() < dt * 3) fx.glow({ x: e.pos.x, y: 1.55, z: e.pos.z }, .3, MRR.gem, 1, 1.6); },   // its crystal's glow
+      off() { if (!broke) mrrOut(e.pos); },
       shatter(by, o) {
-        e.dead = true; const p = { x: e.pos.x, z: e.pos.z }, n = st.base_number_of_projectiles; fx.flash(V(p.x, 1, p.z), 'white', 10, .2, 5);
-        for (let k = 0; k < n; k++) shoot(by, p, Math.sin(k * TAU / n), Math.cos(k * TAU / n), { seen: o.seen });
+        e.dead = broke = true; const p = { x: e.pos.x, z: e.pos.z }, n = st.base_number_of_projectiles; mrrOut(p, true);
+        for (let k = 0; k < n; k++) { const dx = Math.sin(k * TAU / n), dz = Math.cos(k * TAU / n); shoot(by, p, dx, dz, { seen: o.seen });
+          fx.emit(3, { p: { x: p.x + dx * .4, y: 1, z: p.z + dz * .4 }, dir: V(dx * 6, 0, dz * 6), r: .1, life: rnd(.3, .5), size: .05, c: k % 2 ? MRR.gem : MRR.gold, k: 2, drag: 1 }); }   // the copies' shards of mirror and gem
       } });
   }
   // Bonestorm: channelled, it conjures bone spikes (note: one per the scene's channel tick, the data has no rate), up to
