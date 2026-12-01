@@ -9170,13 +9170,33 @@ export function initScene(el, api) {
     pp.x = o.x; pp.z = o.z; Object.assign(me, { life: o.life, mana: o.mana, es: o.es }); me.rifts = [];
     fx.ring(pp, 1.5, .2, S.el, .4); say(t('{0} active', S.label), S.el);
   };
-  // Mana Drain: Leeches its amount of mana from the enemy at your aim, at its leech rate, and Hinders it
+  // Mana Drain: Leeches its amount of mana from the enemy at your aim, at its leech rate, and Hinders it, at its contact
+  // (0.456 of its action, its timeline)
+  // Its look (wand_manadrain; no tutorial video): from 0.061 to 0.732 of its action a stream of blue steam from the enemy
+  // to your wand (manaweave.ao: manaStream.trl, manaSteam 1.6 / 2.2 / 8, its segments 0.65 s); while it Leeches (MiscEffectPacks
+  // ManaDrainLeech, ManaDrainBuff) the enemy's body blue (manaLeeched_Skin 0.32 / 0.95 / 8) with sparks off it for 0.5-1 s
+  // (manaSparks_Drain 7.2 / 9.5 / 38) and yours blue too (manaGain_Skin) with sparks off your hand (manaSparks_Hand).
+  // note: the stream's width and the counts are the scene's; both glows last as long as the Leech
+  const MDR = { steam: 0x3246ff, spark: 0x303fff, skin: [.04, .12, 1], glow: 0x0a1eff };
   K.drain = S => {
     const st = S.dmg.stats, d = near(S.at, 2); if (!d) return;
-    fx.streak(chest(d), V(pp.x, 1.2, pp.z), 'lightning', .4, .05, 1);
-    const q = me.leech.mana; q.left += st.mana_drain_base_mana_leech_amount * (1 - (d.stat.leechRes || 0)); q.rate = q.left * (1 + st['base_mana_leech_rate_+%'] / 100);
-    d.slows.push({ until: time + HINDER.time * (sheet().hinderTime || 1), pct: -HINDER.slow * slowK(S) });
+    const T = useTime(S), a = .061 * T, b = .732 * T;
+    later(a, () => thing(new THREE.Group(), b - a, { tick(dt) {
+      if (d.dead) return; const from = chest(d), to = hand();
+      for (let i = 0, n = Math.random() < dt * 40 ? 2 : 0; i < n; i++) fx.streak(from.clone().add(V(rnd(-.15, .15), rnd(-.2, .2), rnd(-.15, .15))), to, MDR.steam, rnd(.2, .3), .04, .5);   // its steam
+      if (Math.random() < dt * 10) fx.glow(to, .35, MDR.steam, .15, 2);
+    } }));
+    later(.456 * T, () => {
+      if (d.dead) return;
+      const q = me.leech.mana; q.left += st.mana_drain_base_mana_leech_amount * (1 - (d.stat.leechRes || 0)); q.rate = q.left * (1 + st['base_mana_leech_rate_+%'] / 100);
+      d.slows.push({ until: time + HINDER.time * (sheet().hinderTime || 1), pct: -HINDER.slow * slowK(S) });
+      const L = q.rate > 0 ? q.left / q.rate : 0; d.drained = time + L; me.skin = { at: time, hex: MDR.glow, dur: L }; me.drainedTo = time + L;   // its glows while it Leeches
+    });
   };
+  function drainLook(dt) {
+    if (time < (me.drainedTo || 0) && Math.random() < dt * 20) fx.emit(1, { p: hand(), r: .08, v: .4, up: .3, life: rnd(.5, 1), size: .03, c: MDR.spark, c2: 'white', k: 2.6, drag: 1.5 });
+    for (const d of dummies) if (!d.dead && time < (d.drained || 0) && Math.random() < dt * 25) fx.emit(1, { p: { x: d.pos.x, y: rnd(.3, 1.6) * d.sc, z: d.pos.z }, r: .3 * d.sc, v: .3, up: .4, life: rnd(.5, 1), size: .035, c: MDR.spark, c2: 'white', k: 2.6, drag: 1.5 });
+  }
   // Ancestral Cry's Kaom (ancestralcrykaom*.ao: Kaom's skin on you): the figure a fifth larger, its skin dark red
   // glowing as embers (warcry_ancestral's red-orange) and sparks rising off it, while it lasts
   const KAOM_SKIN = new THREE.Color(0x6e2414), KAOM_GLOW = 0xff5a1e, KG = new THREE.Color(KAOM_GLOW);
@@ -9384,7 +9404,7 @@ export function initScene(el, api) {
   function kaomLook(dt) {
     const on = me.kaom && time < me.kaom.until, k = kaomK = Math.max(0, Math.min(1, kaomK + (on ? dt * 4 : -dt * 2))), sk = me.skin, ch = time < (me.chayula?.until ?? -9);
     let w = sk ? Math.max(0, 1 - (time - sk.at) / sk.dur) : 0;
-    const bz = berserkLook(); convLook(dt); palmLook(dt); auraLook(dt); fpLook(dt); galvLook(dt); confluxLook(dt); eaRods(dt);
+    const bz = berserkLook(); convLook(dt); palmLook(dt); auraLook(dt); fpLook(dt); galvLook(dt); confluxLook(dt); eaRods(dt); drainLook(dt);
     if (w) WG.set(sk.hex); else if (ch) { w = .6; WG.set(CHAYULA.skin); }   // Archon of Chayula's
     else if (bz) { w = bz; WG.set(BERSERK.skin); }   // Berserk: red over you while you have Rage
     const BR = empower.find(e => e.type === 'repeat' && e.name === 'Barrage');   // Barrage Empowering: your weapon glows
@@ -10837,7 +10857,7 @@ export function initScene(el, api) {
     f.blood.children.forEach((o, i) => { const a = time * 1.6 + i / nb * Math.PI * 2; o.visible = i < nb; o.position.set(Math.cos(a) * .45, Math.sin(time * 3 + i) * .05, Math.sin(a) * .45); });
     const DZ = d.destab && time < d.destab.until;   // Infernal Cry: destabilised, aflame
     if (d.flash > 0) e.setRGB(.9, .3, .2).multiplyScalar(d.flash / .18);
-    else if (st.ignite > 0 || DZ) e.setRGB(.45, .13, 0); else if (st.shock > 0) e.setRGB(.12, .15, .4); else if (ct) e.setRGB(...CONTAGION.skin); else if (ed) e.setRGB(...EDR.skin).multiplyScalar(.7 + .3 * Math.sin(time * 4 + d.ph)); else if (st.poison > 0 || xd) e.setRGB(.1, .28, .04);
+    else if (st.ignite > 0 || DZ) e.setRGB(.45, .13, 0); else if (st.shock > 0) e.setRGB(.12, .15, .4); else if (ct) e.setRGB(...CONTAGION.skin); else if (ed) e.setRGB(...EDR.skin).multiplyScalar(.7 + .3 * Math.sin(time * 4 + d.ph)); else if (time < (d.drained || 0)) e.setRGB(...MDR.skin).multiplyScalar(.5);   // Mana Drain's Leech else if (st.poison > 0 || xd) e.setRGB(.1, .28, .04);
     else if (st.chill > 0) e.setRGB(.05, .2, .35); else if (d.boils > 0) e.setRGB(...BOIL.skin).multiplyScalar(Math.min(1, .4 + d.boils * .15)); else e.setRGB(0, 0, 0);
     const p = { x: d.pos.x, y: .9 * d.sc, z: d.pos.z };
     cullSoul(d, dt);
