@@ -6333,6 +6333,38 @@ export function initScene(el, api) {
     shake = Math.max(shake, .06);
     later(.1, () => { fx.disc(c, R, LSL.crack, 3, { dark: true, tex: 'cracks', a: .85, hold: .6, y: .032 }); fx.shatter(q, { n: rnd(22, 64) | 0, c: LSL.rock, e: 0, life: [6, 10] }); });
   }
+  // Pounce's look (werewolf_wildleap; its tutorial video): as you leap your claws glow (onACT_PounceClawGlow, 0.42 s) and
+  // dust kicks up where you leave (onACT_grdKickup: powder 0.5-3 s, 32 puffs of dust 1.25-2 s), its trail behind you
+  // (onACT_moveTrail); where you land (pounceSlam_01.pet) 2 flashes of 0.275-0.325 s (pounce_Impact), a ring for 0.3 s
+  // (landing_AoERing), a blur wave for 0.5 s and a dome of wind for 0.425 s, sparks for 0.085-1.85 s and 0.1-0.3 s, powder
+  // for 0.5-3 s, 32 puffs of dust for 1.25-2 s, the ground shattered for 4-6 s, rocks for 4-8 s and its mark on the
+  // ground for 8 s (pouce_Decal). note: the colours are the video's (warm gold light, orange sparks, brown dust); the
+  // counts, speeds and sizes are the scene's
+  const PNC = { claw: 0xff8a2a, flash: 0xfff0c8, spark: 0xffa040, gold: 0xffc870, dust: 0x3a3128, crack: 0x2a2018, rock: 0x4a4540 };
+  function pnTakeoff(c) {
+    { const L = V(), R = V(); player.palms(L, R); for (const h of [L, R]) fx.glow(h, .45, PNC.claw, .42, 2.6); }
+    const g = { x: c.x, y: .1, z: c.z };
+    fx.emit(32, { p: g, r: .5, v: 1.2, up: .6, life: rnd(1.25, 2), size: .5, grow: 1.8, c: PNC.dust, smoke: true, a: .4, drag: 1.5 });
+    fx.emit(14, { p: g, r: .3, v: 2, up: 1.5, life: rnd(.5, 3), size: .05, c: PNC.dust, smoke: true, a: 1, g: 9, drag: .5 });
+  }
+  function pnTrail() {
+    const L = V(), R = V(); player.palms(L, R);
+    for (const h of [L, R]) fx.emit(1, { p: h, r: .05, v: .1, life: .3, size: .18, c: PNC.claw, c2: PNC.gold, k: 2.2, drag: 2 });
+    fx.emit(1, { p: { x: pp.x, y: pp.y + .7, z: pp.z }, r: .25, v: .2, life: .4, size: .5, grow: 1.5, c: PNC.dust, smoke: true, a: .25, drag: 2 });
+  }
+  function pnLand(c, R) {
+    const q = { x: c.x, y: .5, z: c.z }, g = { x: c.x, y: .1, z: c.z };
+    for (let k = 0; k < 2; k++) fx.glow(q, R * rnd(.6, .8), PNC.flash, rnd(.275, .325), 2.4);
+    fx.ring(c, .3, R * .95, PNC.gold, .3, { a: .8, k: 2 });
+    fx.ball(q, R * .5, PNC.flash, .5, .6); fx.ring(c, R * .4, R * 1.1, PNC.gold, .425, { a: .35, y: .5 });   // its blur wave, its dome of wind
+    for (let i = 0; i < 14; i++) { const a = rnd(TAU), l = R * rnd(.5, 1.1); fx.streak(V(c.x, .3, c.z), V(c.x + Math.sin(a) * l, rnd(.2, 1), c.z + Math.cos(a) * l), PNC.spark, rnd(.1, .3), .04, 1); }
+    fx.emit(Math.ceil(R * 16), { p: q, r: R * .3, v: R * 2.5, up: 2.5, life: rnd(.085, 1.85), size: .05, c: PNC.spark, c2: 'white', k: 2.6, g: 5, drag: 1 });
+    fx.emit(32, { p: g, r: R * .5, v: R * 1.2, up: .8, life: rnd(1.25, 2), size: .7, grow: 1.8, c: PNC.dust, smoke: true, a: .4, drag: 1.5 });
+    fx.emit(Math.ceil(R * 8), { p: g, r: R * .3, v: 3, up: 2.5, life: rnd(.5, 3), size: .05, c: PNC.dust, smoke: true, a: 1, g: 9, drag: .4 });
+    fx.disc(c, R * .9, PNC.crack, 8, { dark: true, tex: 'cracks', a: .85, hold: .6, y: .032 });
+    fx.shatter(q, { n: 24, c: PNC.rock, e: 0, life: [4, 8] });
+    shake = Math.max(shake, .08);
+  }
   // Landing a jump: Xibaqua's Rending sets off the corpses within its secondary radius (up to its most) after its delay, each
   // for that share of its life as fire in its area; Crater opens its fissures, a hit of its own each (their length and
   // spread the slam's: the data gives none) that last its duration
@@ -7233,7 +7265,7 @@ export function initScene(el, api) {
         const k = Math.min(1, dist(from, at) / ((sh(S).travel ?? SIM.travelRange) + SE)), Y = crash ? { ...S, mult: S.mult * (1 + far * k / 100) } : S, X = partOf(S, 'ShieldChargeFinalConePlayer');
         // fully charged (its whole range run): its more stun buildup
         const FS = k >= 1 && S.dmg?.stats?.['shield_charge_hit_damage_stun_multiplier_when_fully_charged_+%_final'], so = FS ? { stunX: 1 + FS / 100 } : {};
-        if (S.name === 'Molten Crash') { mcSlam(at, S.A); area(at, S.A, Y, so); } else if (S.name === 'Leap Slam') { lsLand(at, S.A); area(at, S.A, Y, so); } else if (S.R || P.attack) boom(at, S.A, Y, so); else fx.ring(at, .2, 1.6, S.el, .4);
+        if (S.name === 'Molten Crash') { mcSlam(at, S.A); area(at, S.A, Y, so); } else if (S.name === 'Leap Slam') { lsLand(at, S.A); area(at, S.A, Y, so); } else if (S.name === 'Pounce') { pnLand(at, S.A); area(at, S.A, Y, so); } else if (S.R || P.attack) boom(at, S.A, Y, so); else fx.ring(at, .2, 1.6, S.el, .4);
         if (X) boom(at, X.A, { ...X, mult: Y.mult }, so);
         if (P.ground) ground(P.ground, at, S.A, P.dur, S);
         if (P.slams) slammed(S, at, S.A);
@@ -7259,7 +7291,7 @@ export function initScene(el, api) {
         fx.pillar(from, .5, 3, S.el, .3); fx.emit(20, { p: { x: from.x, y: 1, z: from.z }, r: .3, v: 2, life: .4, size: .2, c: S.el, c2: 'white' });
         fx.bolt(V(from.x, 1, from.z), V(to.x, 1, to.z), S.el, .2, .05, .15);
         pp.x = to.x; pp.z = to.z; fx.pillar(to, .6, 3.5, S.el, .35); land();
-      } else move = { from, to, k: 0, dur: P.jump ? .45 : .22, h: P.jump ? 2.6 : 0, S, land, seen: new Set(), crash, jag: S.dmg?.stats?.skill_jagged_ground_base_duration_ms / 1000, step: 0 };
+      } else { if (S.name === 'Pounce') pnTakeoff(from); move = { from, to, k: 0, dur: P.jump ? .45 : .22, h: P.jump ? 2.6 : 0, S, land, seen: new Set(), crash, jag: S.dmg?.stats?.skill_jagged_ground_base_duration_ms / 1000, step: 0 }; }
     },
     nova(S) {
       const P = S.P; let c = S.src && !S.here ? S.at : S.from;   // here: cast as by hand where it stands (an Abyssal Apparition)
@@ -12937,7 +12969,7 @@ export function initScene(el, api) {
         fx.emit(2, { p: { x: pp.x, y: pp.y + .3, z: pp.z }, r: .06, v: .3, up: .4, life: .25, size: .22, c: BP.fire, c2: BP.glow, k: 1.8, drag: 2 });
       }
       if (m.S) {
-        fx.emit(2, { p: { x: pp.x, y: pp.y + .8, z: pp.z }, r: .3, v: .5, life: .35, size: .3, c: m.S.el, c2: 'white' });
+        if (m.S.name === 'Pounce') pnTrail(); else fx.emit(2, { p: { x: pp.x, y: pp.y + .8, z: pp.z }, r: .3, v: .5, life: .35, size: .3, c: m.S.el, c2: 'white' });
         if (m.jag && (m.step -= dt) <= 0) { m.step = .06; ground('jagged', pp, m.S.A, m.jag, m.S); }   // Stampede's footsteps (note: their spacing is the scene's)
         if (!m.h) for (const d of dummies) if (!d.dead && !m.seen.has(d) && dist(d.pos, pp) <= 1 + SIM.body) { if (m.crash) { m.k = 1; m.to = { x: pp.x, z: pp.z }; break; } m.seen.add(d); hit(d, m.S, { mult: .6, noPay: true }); }
       }
