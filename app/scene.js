@@ -6654,11 +6654,10 @@ export function initScene(el, api) {
       for (let k = 0; k < 4; k++) fx.bolt(V(q.x, q.y, q.z), V(q.x + rnd(-1.2, 1.2), rnd(.1, .4), q.z + rnd(-1.2, 1.2)), PRS.bolt, rnd(.075, .35), .025, .35);
       return;
     }
-    const tip = V(q.x, q.y, q.z);
     fx.glow(q, .5, PRS.core, .25, 2.8); fx.glow(q, .3, PRS.spike, .13, 3);
     fx.strip(h, q, .1, PRS.core, .175, { a: 1, k: 2.6, y: q.y }); fx.strip(h, q, .35, PRS.wind, .5, { a: .45, k: 2, y: q.y });   // its shafts, its cone of wind
     fx.ring({ x: q.x, z: q.z }, .1, .7, PRS.core, .25, { a: .7, k: 2, y: q.y });
-    for (let k = 0; k < 3; k++) fx.bolt(tip.clone(), V(q.x + rnd(-.5, .5) + dx * .4, rnd(.1, .6), q.z + rnd(-.5, .5) + dz * .4), PRS.bolt, rnd(.075, me.seq?.[S.name]?.n === 2 ? .45 : .35), .022, .3);   // drops of lightning
+    for (let k = 0; k < 3; k++) fx.bolt(V(q.x, q.y, q.z), V(q.x + rnd(-.5, .5) + dx * .4, rnd(.1, .6), q.z + rnd(-.5, .5) + dz * .4), PRS.bolt, rnd(.075, me.seq?.[S.name]?.n === 2 ? .45 : .35), .022, .3);   // drops of lightning
   }
   function prsStag(a, b) {
     const m = fx.orb(PRS.stag, .2); let xp = V(a.x, 1, a.z);
@@ -6669,8 +6668,7 @@ export function initScene(el, api) {
       xp = m.position.clone(); } });
   }
   function prsWave(c) {
-    const q = { x: c.x, y: 0, z: c.z };
-    fx.ball(q, 2.2, PRS.wave, 1, .5); fx.ring(c, .3, 2.6, PRS.wave, .6, { a: .6, k: 2 });
+    fx.ball({ x: c.x, y: 0, z: c.z }, 2.2, PRS.wave, 1, .5); fx.ring(c, .3, 2.6, PRS.wave, .6, { a: .6, k: 2 });
     for (let k = 0; k < 6; k++) fx.bolt(V(c.x, 2, c.z), V(c.x + rnd(-2, 2), .05, c.z + rnd(-2, 2)), PRS.bolt, rnd(.075, .35), .03, .35);
     fx.emit(32, { p: { x: c.x, y: .1, z: c.z }, r: 1.2, v: 1.6, up: .3, life: rnd(2.5, 3), size: .7, grow: 1.8, c: PRS.dust, smoke: true, a: .3, drag: 2, flat: true });
   }
