@@ -3522,9 +3522,21 @@ export function initScene(el, api) {
   // its edges glowing, light off its body for 0.3-0.7 s, sparks off its arms for 0.8 s and off its weapon; the green is the
   // video's and its area ring's 0.5 / 1.15 / 0.25), a green ring under it every 1.5 s (mirage_area poison_ringwave). It
   // appears in a burst of particles for 1.5 s, rings for 0.45 s, a shockwave for 0.25 s and a cloud for 0.7 s (appear_fx);
-  // it goes in a shimmer for 0.3 s, sparks for 1 s, particles for 0.8 s and rings for 0.6 s (disappear_fx).
+  // it goes in a shimmer for 0.3 s, sparks for 1 s, particles for 0.8 s and rings for 0.6 s (disappear_fx). Mirage Archer's
+  // and Mirage Deadeye's own (reservation_lingering_mirage): its skin green (mirage.epk main_skin 0.39 / 1 / 0.1) with white
+  // pulses off its chest for 0.35 s (afterimage_pulse); its cooldown over, you flash green (mirage_ready_flash 0.42 / 1 / 0.15)
+  // and green ribbons wind round your chest for 2 s at a time while it is ready (mirage_ready 0.32 / 0.75 / 0.11, 0.11 / 0.75 / 0.18).
   // note: the counts and sizes are the scene's
-  const MIR = { body: 0x6fff37, glow: 0xb6ff8a, dark: 0x2f8f1a };
+  const MIR = { body: 0x62ff19, glow: 0xb6ff8a, dark: 0x2f8f1a, flash: 0x6bff26, rib: 0x26ff3b };
+  function mirReady(dt) {
+    for (const name of ['Mirage Archer', 'Mirage Deadeye']) {
+      const M = onS(name), ok = M && !(time < me.mirAt?.[name]) && api.build().gems.some((_, j) => api.usedBy(j) === M.g && base(j)?.dmg?.speed);
+      const was = (me.mirReady ||= {})[name]; me.mirReady[name] = !!ok; if (!ok) continue;
+      if (!was) me.skin = { at: time, hex: MIR.flash, dur: .4 };
+      if (Math.random() < dt * 16) { const a = rnd(TAU); fx.emit(1, { p: { x: pp.x + Math.cos(a) * .35, y: rnd(.9, 1.4), z: pp.z + Math.sin(a) * .35 }, dir: V(-Math.sin(a) * .8, .2, Math.cos(a) * .8), life: rnd(.6, 1), size: .12, c: Math.random() < .5 ? MIR.flash : MIR.rib, k: 2.2, drag: .5 }); }
+      if (Math.random() < dt * 4) fx.ring(pp, .35, .6, MIR.rib, .6, { a: .7, k: 2, y: rnd(.9, 1.4) });   // its ribbons round your chest
+    }
+  }
   function mirIn(p) {
     const q = { x: p.x, y: 1, z: p.z };
     fx.emit(18, { p: q, r: .4, h: 1.4, v: 1.4, life: 1.5, size: .08, c: MIR.glow, c2: MIR.body, k: 2, drag: 2 });
@@ -3553,6 +3565,7 @@ export function initScene(el, api) {
       if (Math.random() < dt * 12) fx.emit(1, { p: { x: p.x, y: rnd(.2, 1.7), z: p.z }, r: .3, v: .2, up: .3, life: rnd(.3, .7), size: .14, c: MIR.body, k: 1.6, a: .5, drag: 1 });   // its glow
       if (Math.random() < dt * 8) fx.emit(1, { p: { x: p.x, y: rnd(1, 1.4), z: p.z }, r: .3, v: .3, up: .2, life: .8, size: .03, c: MIR.glow, c2: 'white', k: 2.4, drag: 1 });   // sparks off its arms
       if ((ring -= dt) <= 0) { ring = 1.5; fx.ring(p, .4, .9, MIR.body, 1.5, { a: .35, y: .05 }); }
+      if (Math.random() < dt * 2) fx.ring(p, .1, .5, 0xffffff, .35, { a: .4, y: 1.2 });   // its afterimage pulse
       if ((wait -= dt) > 0) return; const j = js[k++ % js.length], d = near(p, SIM.projRange), b = base(j); wait = 1 / b.dmg.speed; if (!d) return;
       G.group.rotation.y = Math.atan2(d.pos.x - p.x, d.pos.z - p.z); G.act(clipOf(b.P, b.kind, G.family()), .5);
       asImage(p, () => use(j, { at: { x: d.pos.x, z: d.pos.z }, src: 'meta', more })); },
@@ -9684,7 +9697,7 @@ export function initScene(el, api) {
   function kaomLook(dt) {
     const on = me.kaom && time < me.kaom.until, k = kaomK = Math.max(0, Math.min(1, kaomK + (on ? dt * 4 : -dt * 2))), sk = me.skin, ch = time < (me.chayula?.until ?? -9);
     let w = sk ? Math.max(0, 1 - (time - sk.at) / sk.dur) : 0;
-    const bz = berserkLook(); convLook(dt); palmLook(dt); auraLook(dt); fpLook(dt); galvLook(dt); confluxLook(dt); eaRods(dt); drainLook(dt); modLook(dt); medLook(dt); mzLook(dt);
+    const bz = berserkLook(); convLook(dt); palmLook(dt); auraLook(dt); fpLook(dt); galvLook(dt); confluxLook(dt); eaRods(dt); drainLook(dt); modLook(dt); medLook(dt); mzLook(dt); mirReady(dt);
     if (w) WG.set(sk.hex); else if (ch) { w = .6; WG.set(CHAYULA.skin); }   // Archon of Chayula's
     else if (bz) { w = bz; WG.set(BERSERK.skin); }   // Berserk: red over you while you have Rage
     const BR = empower.find(e => e.type === 'repeat' && e.name === 'Barrage');   // Barrage Empowering: your weapon glows
