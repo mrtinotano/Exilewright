@@ -2046,6 +2046,42 @@ export function initScene(el, api) {
   // (HyenaCompanionMelee maim_on_hit_%). The hyena is the scene's wolf (wolf.glb, Quaternius CC0) in its colour.
   // note: the whoop Hinders within its howl's ring (the data gives no radius); its belly is its fur's colour too
   const HYE = { fur: 0x7c706b, light: 0x7c706b, spirit: 0, smoke: 0x030304, dust: 0x707070, ring: 0x9b6540, hi: 0xff4b19, R: 2.8 };
+  // Mist Raven's look (MistRavenCompanion: The Auspex's JudgementBird; no tutorial video): a dark raven flying over the
+  // ground, flapping, violet trails off its wings for 0.4 s (mistraven_trail.trl, trail_core 0.82 / 0.57 / 1), its life bar
+  // hidden (base_hide_mini_life_bar); summoned, a violet pulse for 0.4-0.5 s and feathers swirling for 1-3 s
+  // (mistraven_summon_pulse: glass_pulse 0.72 / 0.52 / 1). Its drive-by attack (attack_01): it swoops 1.33 m in 0.33 s then
+  // 10 m over 0.67 s through the enemy, contact at 0.376 s, and climbs back. note: its body's shape, how high it flies and
+  // the counts are the scene's; its Command (dive bomb through a mirror) is not simulated: the Command skill is not in the data
+  const MRV = { body: 0x231c2e, glow: 0x6d2dff, trail: 0xd28fff, pulse: 0xb685ff, feather: 0xc57fff };
+  function ravenLook(S) {
+    let G, L, R, sw = 0, far = 3;
+    return {
+      start(f, p) {
+        f.group.children.forEach(c => { c.visible = false; });
+        const m = new THREE.MeshStandardMaterial({ color: MRV.body, emissive: MRV.glow, emissiveIntensity: .25, roughness: .6, flatShading: true });
+        G = new THREE.Group(); G.position.y = 1.9; f.group.add(G);
+        const body = new THREE.Mesh(new THREE.SphereGeometry(.18, 8, 6), m); body.scale.set(.8, .7, 1.6); G.add(body);
+        const head = new THREE.Mesh(new THREE.SphereGeometry(.1, 8, 6), m); head.position.set(0, .07, .28); G.add(head);
+        const beak = new THREE.Mesh(new THREE.ConeGeometry(.035, .14, 5).rotateX(Math.PI / 2), m); beak.position.set(0, .05, .42); G.add(beak);
+        const tail = new THREE.Mesh(new THREE.ConeGeometry(.12, .3, 4).rotateX(-Math.PI / 2), m); tail.scale.y = .25; tail.position.set(0, 0, -.38); G.add(tail);
+        const wing = sx => { const w = new THREE.Group(), x = new THREE.Mesh(new THREE.ConeGeometry(.16, .75, 4).rotateZ(sx * Math.PI / 2), m); x.scale.y = .2; x.position.x = sx * .38; w.add(x); w.position.set(sx * .08, .03, 0); G.add(w); return w; };
+        L = wing(1); R = wing(-1);
+        const q = { x: p.x, y: 1.9, z: p.z };
+        fx.ball(q, .8, MRV.pulse, .45, 1.2); fx.ring(p, .2, 1.2, MRV.pulse, .5, { a: .5, y: 1.9 });
+        fx.emit(22, { p: q, r: .5, v: 1.2, up: .4, life: rnd(1, 3), size: .07, c: MRV.feather, c2: MRV.body, k: 1.6, g: .5, drag: 1.5 });   // its feathers
+      },
+      tick(dt, e) {
+        const a = Math.sin(time * (sw > 0 ? 20 : 11)) * .7; L.rotation.z = a; R.rotation.z = -a;
+        G.position.y = 1.9 + .08 * Math.sin(time * 2.3);
+        if (sw > 0) { sw = Math.max(0, sw - dt); const t = 1 - sw;   // its drive-by: there and back
+          G.position.z = far * Math.sin(Math.PI * Math.min(1, t / .9)); G.position.y = 1.9 - 1.1 * Math.sin(Math.PI * Math.min(1, t / .9)); } else G.position.z = 0;
+        if (Math.random() < dt * 30) for (const w of [L, R]) fx.emit(1, { p: w.children[0].localToWorld(V(0, 0, 0)), v: .05, life: .4, size: .05, c: MRV.trail, k: 2.2, drag: 2 });   // its wing trails
+      },
+      hit(e, d) {
+        far = Math.max(1.5, dist(e.pos, d.pos) + 1.3); sw = 1;
+        later(.376, () => { if (d.dead) return; const q = { x: d.pos.x, y: 1, z: d.pos.z }; fx.glow(q, .6, MRV.trail, .25, 2); fx.emit(8, { p: q, r: .3, v: 1.5, life: rnd(.5, 1), size: .06, c: MRV.feather, c2: MRV.body, k: 1.6, g: 1, drag: 1.5 }); });
+      } };
+  }
   function hyenaLook(S) {
     const MC = monSkill('HyenaCompanionMelee')?.sets[0].const['maim_on_hit_%'] || 0;
     const L = wolfLook(HYE, 1, p => {
@@ -6664,7 +6700,7 @@ export function initScene(el, api) {
         if (per.hit && st.cast_lightning_spell_on_hit_gain_X_centienergy_per_monster_power_on_hit) { per.melee_hit = per.hit; delete per.hit; }   // Thundergod's Wrath: on Melee Hit (its text)
         if (T.per) gainEnergy(T, 0);   // its maximum from the start (the buff shows its Energy as a % of it)
       }
-      else if (S.kind === 'minion' && !S.dmg?.stats?.skill_raging_spirits_max_per_action && !S.dmg?.stats?.max_azmerian_swarms && !S.dmg?.stats?.maximum_corpse_beetles_allowed && !S.dmg?.stats?.base_number_of_verisium_runes_allowed) for (let i = 0; i < (k === 'Rhoa Mount' || k === 'Spectre: {0}' || k === 'Soul Crystal: {0}' || S.dmg.cmd ? 1 : S.dmg.stats?.skill_wolf_pack_size || S.dmg.stats?.skill_hyena_cackle_size || S.dmg.stats?.skill_desired_amount_override || 2); i++) T.objs.push(minion(S, { x: pp.x + rnd(-1.5, 1.5), z: pp.z + rnd(-1.5, 1.5) }, Infinity, k === 'Azmerian Wolf' ? { look: wolfLook() } : k === 'Wolf Pack' ? { look: wolfLook(WOLFC, 1.2, wolfIn) } : k === 'Cackling Companions' ? { look: hyenaLook(S) } : k === 'Manifest Weapon' ? { look: mwLook(S) } : {}));
+      else if (S.kind === 'minion' && !S.dmg?.stats?.skill_raging_spirits_max_per_action && !S.dmg?.stats?.max_azmerian_swarms && !S.dmg?.stats?.maximum_corpse_beetles_allowed && !S.dmg?.stats?.base_number_of_verisium_runes_allowed) for (let i = 0; i < (k === 'Rhoa Mount' || k === 'Spectre: {0}' || k === 'Soul Crystal: {0}' || S.dmg.cmd ? 1 : S.dmg.stats?.skill_wolf_pack_size || S.dmg.stats?.skill_hyena_cackle_size || S.dmg.stats?.skill_desired_amount_override || 2); i++) T.objs.push(minion(S, { x: pp.x + rnd(-1.5, 1.5), z: pp.z + rnd(-1.5, 1.5) }, Infinity, k === 'Azmerian Wolf' ? { look: wolfLook() } : k === 'Wolf Pack' ? { look: wolfLook(WOLFC, 1.2, wolfIn) } : k === 'Cackling Companions' ? { look: hyenaLook(S) } : k === 'Manifest Weapon' ? { look: mwLook(S) } : k === 'Mist Raven' ? { look: ravenLook(S) } : {}));
       // (Alchemist's Boon, Align Fate: nothing on you while they are on, as the game's: only what they do, fx.boon, visage)
       else if (S.kind === 'herald');   // their look: their weapons' embers, blood, frost, venom and sparks (hoaBurst, hobBurst, hoiBurst, hpSpread, hotBolt); the Royal Queen's buff (atziri_herald) has none, only Herald of Blood's explosion
       // Heart of Ice: a frosted ring round your Presence (aura_chilling.pet's one ring, its colour 1.3 / 1.58 / 2)
