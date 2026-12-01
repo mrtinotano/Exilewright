@@ -6129,7 +6129,7 @@ export function initScene(el, api) {
   // wave of lava for 0.7 s (5 / 2.15 / 0.75), ribbons of lava for 0.65-1.35 s, small rocks for 4-8 s (1 / 0.44 / 0.21) and
   // the ground glowing for 10 s (5 / 2.32 / 1).
   // The user's video of the game: shifted, a dark monstrosity with red glowing veins; landing, a crater of lava cracks round
-  // it and its fissures off in random directions, each branching.
+  // it and its fissures fanned out ahead at random, each branching.
   // note: the monstrosity itself is not drawn (the scene's mannequin, lit red while shifted); the counts and sizes are the scene's
   const MCR = { vein: 0xd8300e, skin: 0xff953f, ember: 0xffcca4, fire: 0xff7e3f, ash: 0xff820d, spark: 0xff6b4a, core: 0xffb189, lava: 0xff6d26, rock: 0xff6e36, ground: 0xff7632, smoke: 0x4d4a45 };
   function mcShift() {
@@ -6184,10 +6184,10 @@ export function initScene(el, api) {
     // note: where they branch, their angle and length are not in its data: evenly along it, alternating sides at 45°, half its length
     // (a support's, and a skill's own: Molten Crash's 2)
     const BF = S.dmg?.finals || {}, n = o.branch ? 0 : (S.dmg?.sum?.number_of_branching_fissures || 0) + (S.dmg?.stats?.number_of_branching_fissures || 0);
-    // o.rand: Molten Crash's, random as in the user's video of the game: each branching near where it starts (8-35% along
-    // it), to either side at 17-52°, 60-90% of its length, so its cracks fan out as a ragged star (those ranges the scene's)
-    for (let k = 1; k <= n; k++) { const f = len * (o.rand ? rnd(.08, .35) : k / (n + 1)), q = pts[Math.max(1, Math.round(f * N / len))], side = o.rand ? (Math.random() < .5 ? 1 : -1) : k % 2 ? 1 : -1;
-      later(f * .06, () => fissure(S, q, q.a + side * (o.rand ? rnd(.3, .9) : Math.PI / 4), len * (o.rand ? rnd(.6, .9) : .5), r * Math.sqrt(1 + (BF['branching_fissure_area_of_effect_+%_final'] || 0) / 100), mult * (1 + (BF['branching_fissure_damage_+%_final'] || 0) / 100), { ...o, branch: true, g })); }
+    // o.rand: Molten Crash's, random as in the user's video and screenshots of the game: each branching anywhere from 10% to
+    // 55% along it, to either side at 11-34°, running on to about the same distance (those ranges the scene's)
+    for (let k = 1; k <= n; k++) { const f = len * (o.rand ? rnd(.1, .55) : k / (n + 1)), q = pts[Math.max(1, Math.round(f * N / len))], side = o.rand ? (Math.random() < .5 ? 1 : -1) : k % 2 ? 1 : -1;
+      later(f * .06, () => fissure(S, q, q.a + side * (o.rand ? rnd(.2, .6) : Math.PI / 4), o.rand ? (len - f) * rnd(.8, 1.1) : len / 2, r * Math.sqrt(1 + (BF['branching_fissure_area_of_effect_+%_final'] || 0) / 100), mult * (1 + (BF['branching_fissure_damage_+%_final'] || 0) / 100), { ...o, branch: true, g })); }
   }
   const ccw = (p, q, r) => (q.x - p.x) * (r.z - p.z) - (q.z - p.z) * (r.x - p.x);
   const crosses = (f, g) => [segDist(g.a, f.a, f.b), segDist(g.b, f.a, f.b), segDist(f.a, g.a, g.b), segDist(f.b, g.a, g.b)].some(k => k < .3)
@@ -6914,14 +6914,14 @@ export function initScene(el, api) {
         // Molten Crash: its Molten Fissures (its part, up to its limit, lasting its duration), one more for the Rage it
         // consumes on landing if you have it, then its second slam setting them off (0.113 s after: moltencrash.atl)
         // note: two fissures without Rage, three with it (the user's video of the game; the data gives only the one more
-        // for Rage), each off in a random direction (the user: random in the game): spread round the circle from a random
-        // start, each turned up to 0.9 rad either way, 6-8 m long (from the video: their length is not in the data)
+        // for Rage), each off in a random direction within the fan ahead of where you leapt, up to 80° either way, nearly
+        // straight, 6-8 m long (the user's video and screenshots of the game: their length is not in the data)
         const ms = S.dmg?.stats, mc = ms?.molten_crash_max_number_of_fissures;
         if (mc) {
           const X = partOf(S, 'MoltenCrashFissurePlayer') || S, cost = ms.molten_crash_optionally_consume_X_rage_for_fissures, more = me.rage >= cost ? ms.molten_crash_number_of_additional_fissures_from_rage_consumption : 0;
           if (more) spendRage(cost);
-          const n = 2 + more, a0 = rnd(TAU);
-          for (let j = 0; j < n; j++) fissure(X, at, a0 + j * TAU / n + rnd(-.9, .9), rnd(6, 8), X.A, 1, { dur: sh(S).duration || ms.base_skill_effect_duration / 1000, max: mc, wiggle: .35, rand: true, lava: FMT.lava });   // thin cracks of lava, jagged, as in the video (how much the scene's)
+          const n = 2 + more, a0 = Math.atan2(S.dx, S.dz);
+          for (let j = 0; j < n; j++) fissure(X, at, a0 + rnd(-1.4, 1.4), rnd(6, 8), X.A, 1, { dur: sh(S).duration || ms.base_skill_effect_duration / 1000, max: mc, wiggle: .15, rand: true, lava: FMT.lava });   // thin cracks of lava, jagged, as in the video (how much the scene's)
           later(.113, () => { mcSlam(at, S.A, true); area(at, S.A, Y); slammed(S, at, S.A); });
         }
       };
