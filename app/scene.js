@@ -4801,6 +4801,46 @@ export function initScene(el, api) {
   // (power_impact_armour_broken) a flash for 0.2 s and a white-blue burst for 0.15 s (3.5 / 4.1 / 5), a shimmer for 0.3 s,
   // orange sparks for 0.1-0.3 s (2 / 0.74 / 0.4) and embers for 1.2-2 s. note: the counts, sizes, the spirals' radius and
   // turns the scene's
+  // Plasma Blast: channelled, it fires only fully charged (its description), at its share of its attack time (its
+  // channel_end share is the release); its use goes on for the rest of its attack time, then its reload.
+  // Its look (crossbow_stormblast's railGun): its charge at your crossbow (charge.pet: a glow for 0.95 s, forks of lightning
+  // 0.1-0.2 s, a shimmer and a flash; chargeup 1.2 / 1.63 / 12), fully charged its loop (charge_loop.pet: the glow and its
+  // forks every 0.3 s). Its muzzle (muzzle_power.pet, railGun_Add.pet): a flash for 0.175 s, a cone of light 0.48-0.55 s,
+  // sparks 0.075-0.2 s, 3 rings 0.2-0.3 s, steam 1.5-2 s, 8 bolts 0.15-0.25 s and a blur for 0.35 s. Its bolt
+  // (projectile_POWER.ao: stormblast_POWER.pet) a drop of white-blue light (railGun_ProjHead 1.44 / 2.1 / 8) shedding glints
+  // that linger 0.1-1.5 s (2.4 / 4.56 / 24) and lightning ribbons 0.15-1 s (1.5 / 1.92 / 12); its trail (railGun_Trail.trl)
+  // a core lasting 1.5 s and a cylinder 0.5 s (its blur 1 s). Each enemy it pierces (power_impact_override.pet): flashes
+  // 0.075-0.2 s, sparks 0.075-0.11 s and bolts 0.065-0.275 s. note: its explosion on hitting terrain is not played (the
+  // scene has no terrain); the counts and sizes are the scene's
+  const PLB = { core: 0xe3e8ff, head: 0xb5c3ff, glint: 0x7084ff, bolt: 0x4a5cff, glow: 0x5a6aff, steam: 0x4d4a46, trail: 0x9aa6ff };
+  const plbAt = b => useTime({ ...b, dmg: { ...b.dmg, clip: null, useTime: b.dmg.clip ? 1 / b.dmg.clip.fire : b.dmg.useTime } }) * (1 - (b.dmg.stats['channel_end_duration_as_%_of_attack_time'] || 0) / 100);
+  function plbCharge(b, c, dt) {
+    if (c.s < 0) return;   // still releasing or reloading the last one (press)
+    const h = hand(), T = plbAt(b), k = Math.min(1, c.s / T), zap = () => fx.bolt(V(h.x, h.y, h.z), V(h.x + rnd(-.45, .45), h.y + rnd(-.35, .35), h.z + rnd(-.45, .45)), PLB.bolt, rnd(.1, .2), .022, .35);
+    if (!c.pb) { c.pb = 1; fx.glow(h, .5, PLB.glow, .95, 2); fx.glow(h, .3, 'white', .02, 3); }
+    if (Math.random() < dt * (4 + 10 * k)) zap();
+    if (Math.random() < dt * 20 * k) fx.emit(1, { p: h, r: .35, v: .1, life: .2, size: .05 + .05 * k, c: PLB.glint, c2: 'white', k: 2.4, drag: 2 });
+    if (k < 1) return;
+    if (!c.full) { c.full = 1; fx.glow(h, .7, PLB.core, .2, 3); fx.ring(h, .1, .6, PLB.glow, .25, { a: .8, y: h.y, k: 2.4 }); }   // fully charged
+    if ((c.loop = (c.loop ?? 0) - dt) <= 0) { c.loop = .3; fx.glow(h, .45, PLB.glow, .3, 2.4); zap(); zap(); }   // its loop
+  }
+  function plbMuzzle(dx, dz) {
+    const H = hand(), q = { x: H.x + dx * .3, y: H.y, z: H.z + dz * .3 };
+    fx.glow(q, .6, PLB.core, .175, 2.4); fx.glow(q, .9, PLB.glow, .35, 1.2);   // its flash, its blur
+    for (let k = 0; k < 3; k++) fx.ring(q, .1, .5 + k * .25, PLB.glow, rnd(.2, .315), { a: .8, y: q.y, k: 2.4 });
+    for (let k = 0; k < 6; k++) fx.streak(V(q.x, q.y, q.z), V(q.x + dx * rnd(.8, 1.4) + rnd(-.2, .2), q.y + rnd(-.15, .15), q.z + dz * rnd(.8, 1.4) + rnd(-.2, .2)), PLB.head, rnd(.475, .545), .07, 1);   // its cone of light
+    fx.emit(12, { p: q, dir: V(dx * 5, .2, dz * 5), r: .05, v: 2.4, life: rnd(.075, .195), size: .05, c: PLB.core, c2: 'white', k: 2.6, drag: 3 });
+    fx.emit(3, { p: q, r: .1, v: .3, up: .4, life: rnd(1.5, 2), size: .22, grow: 2, c: PLB.steam, smoke: true, a: .3, drag: 1.5 });
+    for (let k = 0; k < 8; k++) fx.bolt(V(q.x, q.y, q.z), V(q.x + dx * rnd(.3, 1.2) + rnd(-.5, .5), q.y + rnd(-.4, .4), q.z + dz * rnd(.3, 1.2) + rnd(-.5, .5)), PLB.bolt, rnd(.15, .25), .025, .35);
+    shake = Math.max(shake, .12);
+  }
+  function plbHit(p, through, S, d) {
+    const q = { x: d?.pos.x ?? p.x, y: 1, z: d?.pos.z ?? p.z };
+    fx.glow(q, .8, PLB.core, rnd(.075, .2), 3);
+    fx.emit(14, { p: q, r: .1, v: 4, life: rnd(.075, .11), size: .05, c: PLB.core, c2: 'white', k: 2.6, drag: 2 });
+    for (let k = 0; k < 4; k++) fx.bolt(V(q.x, q.y, q.z), V(q.x + rnd(-1, 1), q.y + rnd(-.6, .6), q.z + rnd(-1, 1)), PLB.bolt, rnd(.065, .275), .025, .35);
+  }
+  const PLBR = { trail: PLB.trail, head: PLB.head, shoot: plbMuzzle, hit: plbHit };
   const HVR = { flash: 0xe6f9ff, cone: 0xff7139, ring: 0xff6d47, steam: 0x8a8580, head: 0xdbeeff, trail: 0xeef9ff, spiral: 0xff5040, smoke: 0x3f3630, impact: 0xc0d2ff, ember: 0xff8873, splash: 0xff9c84, pierce: 0xc3d4ff, burst: 0xb3d1ff, spark: 0xff5e33, shoot: hvrMuzzle, hit: hvrHit };
   function hvrMuzzle(dx, dz) {
     const H = hand(), q = { x: H.x + dx * .3, y: H.y, z: H.z + dz * .3 };
@@ -5330,7 +5370,7 @@ export function initScene(el, api) {
     const ED = S.name === 'Essence Drain'; if (ED) tint(m, EDR.body);
     const DA = S.name === 'Detonating Arrow' && DARR[S.detonate ? 'charged' : S.fireGain ? 'mid' : 'base']; if (DA) m.children[1].material.color.copy(fx.color(DA.head, 2));
     const CO = S.name === 'Coiling Bolts' && (S.dmg?.parts ? COIL.physical : COIL.chaos); if (CO) tint(m, CO.trail);   // the skill's own bolt is the physical one, its part the chaos one
-    const XS = S.name === 'Crossbow Shot', AP = S.name === 'Armour Piercing Rounds', ES = S.name === 'Explosive Shot', FRB = S.name === 'Fragmentation Rounds', GS = S.name === 'Galvanic Shards', HV = S.name === 'High Velocity Rounds', PFR = S.name === 'Permafrost Bolts', PA = S.name === 'Phantasmal Arrow', INS = BURST.has(S.name), ROUND = XS ? XBOLT : AP ? APR : HV ? HVR : FRB ? FRG : GS ? GSH : PFR ? PFB : INS ? INC : ES && XSHOT; let xp = (XS || HV || EI && !EW || FTP || FD || FZ || ISO || LA || LS || PA) && m.position.clone(), sp = HV && [0, 1].map(() => m.position.clone());   // a crossbow's bolt: its colours, muzzle and hit
+    const XS = S.name === 'Crossbow Shot', AP = S.name === 'Armour Piercing Rounds', ES = S.name === 'Explosive Shot', FRB = S.name === 'Fragmentation Rounds', GS = S.name === 'Galvanic Shards', HV = S.name === 'High Velocity Rounds', PFR = S.name === 'Permafrost Bolts', PA = S.name === 'Phantasmal Arrow', PLS = S.name === 'Plasma Blast', INS = BURST.has(S.name), ROUND = XS ? XBOLT : AP ? APR : HV ? HVR : FRB ? FRG : GS ? GSH : PFR ? PFB : PLS ? PLBR : INS ? INC : ES && XSHOT; let xp = (XS || HV || EI && !EW || FTP || FD || FZ || ISO || LA || LS || PA || PLS) && m.position.clone(), sp = HV && [0, 1].map(() => m.position.clone());   // a crossbow's bolt: its colours, muzzle and hit
     if (ROUND) { tint(m, ROUND.trail); m.children[1].material.color.copy(fx.color(ROUND.head, 1.5)); m.children[1].scale.setScalar(.3); if (INS) m.scale.set(.6, .6, 1.8); if (!o.forked && !o.split && !o.back) ROUND.shoot(dx, dz); }
     // Pierce, then Fork, then Chain (calc.js shape): a fractional pierce is a chance, rolled per projectile. The forks
     // part at an angle the data does not give (a look only); they keep the targets already hit and the less damage
@@ -5436,6 +5476,11 @@ export function initScene(el, api) {
         else if (LA) { fx.bolt(xp.clone(), m.position.clone(), LAR.light, rnd(.25, .75), .05, .25); xp = m.position.clone(); }
         else if (LS) { lsFly(xp, m.position, cur.spent); xp = m.position.clone(); }
         else if (PA) { fx.strip(xp, m.position, .08, PHA.ribbon, rnd(.6, 1.35), { a: .7, k: 2.2, y: m.position.y }); xp = m.position.clone(); }
+        else if (PLS) {   // Plasma Blast: its trail's core and cylinder, its glints and its ribbons of lightning
+          const y = m.position.y; fx.strip(xp, m.position, .1, PLB.core, 1.525, { a: .8, k: 2.6, y }); fx.strip(xp, m.position, .4, PLB.glow, .5, { a: .45, k: 2, y }); fx.strip(xp, m.position, .7, PLB.glow, 1, { a: .15, k: 1.4, y });
+          fx.emit(3, { p: m.position, r: .2, v: .3, life: rnd(.1, 1.5), size: .05, c: PLB.glint, c2: 'white', k: 2.6, drag: 2 });
+          if (Math.random() < .7) fx.bolt(xp.clone(), V(m.position.x + rnd(-.5, .5), y + rnd(-.4, .4), m.position.z + rnd(-.5, .5)), PLB.bolt, rnd(.15, 1), .02, .4);
+          xp = m.position.clone(); }
         else if (ISO) { fx.strip(xp, m.position, o.shard ? .03 : .06, ISHOT.trail, o.shard ? .2 : .5, { a: .8, k: 2.2, y: m.position.y }); xp = m.position.clone(); if (!o.shard && Math.random() < .6) fx.emit(1, { p: m.position, r: .08, v: .2, life: rnd(1, 1.6), size: .035, c: ISHOT.snow, c2: 'white', k: 2, g: .4, drag: 1.5 }); }
         else if (FZ) { fx.strip(xp, m.position, .06, FZS.trail, .15, { a: .6, k: 1.6, y: m.position.y }); xp = m.position.clone(); if (Math.random() < .6) fx.emit(1, { p: m.position, r: .08, v: .05, life: rnd(1.2, 1.8), size: .035, c: FZS.spark, c2: 'white', k: 2.4, drag: 2 }); } else if (AP) fx.emit(3, { p: m.position, r: .02, v: .05, life: .22, size: .08, c: APR.trail, c2: APR.ring, k: 2.4 }); else if (FRB) frgFly(m); else if (INS) incFly(m, dx, dz, ROUND); else if (GS) gsFly(m); else if (FD) { fdFly(m, xp); xp = m.position.clone(); } else if (FTB) fbtFly(m, dt, ftT += dt); else if (ES) { fx.emit(3, { p: m.position, r: .03, v: .1, life: .3, size: .14, c: XSHOT.trail, c2: XSHOT.head, k: 2.4, drag: 1 }); fx.emit(1, { p: m.position, r: .05, v: .3, life: rnd(1.5, 4), size: .035, c: XSHOT.ember, c2: 'white', k: 2.4, g: 1, drag: 1.5 }); } else if (BW) fx.emit(2, { p: m.position, r: .01, v: .05, life: .2, size: .06, c: BOW.trail, k: 1 }); else if (every) ballTrail(m, fi); else if (EW) eowFly(m, dt); else if (FTP) { if (dist(xp, m.position) > .4) { const b = V(m.position.x + rnd(-.25, .25), 0, m.position.z + rnd(-.25, .25)); fx.strip(xp, b, .18, FTH.hot, 8, { a: .6, k: 1.8, y: .03 }); xp = b; } if (Math.random() < dt * 25) fx.bolt(m.position.clone(), V(m.position.x + rnd(-.5, .5), rnd(.2, 1.4), m.position.z + rnd(-.5, .5)), FTH.trail, .1, .02, .25); } else if (EI) { fx.strip(xp, m.position, .05, EOW.core, .2, { a: .9, k: 2.4, y: m.position.y }); xp = m.position.clone(); if (Math.random() < dt * 20) fx.emit(1, { p: m.position, r: .03, v: .2, life: rnd(1.2, 1.8), size: .03, c: EOW.spark, c2: 'white', k: 2.2, drag: 1.5 }); } else if (FB || FS) fbFly(m, dt, FB, FBI); else fx.trail(m.position, cur.el, slow);
         if (cur.icetip) { fx.emit(2, { p: m.position, r: .06, v: .4, life: rnd(.2, .4), size: .045, c: ICF.spark, c2: 'white', k: 2.4, drag: 1.5 }); fx.emit(1, { p: m.position, r: .02, v: .05, life: .4, size: .1, c: ICF.glow, c2: ICF.crystal, k: 2, drag: 1 }); }   // Ice-Tipped Arrows' empowered projectile (exert_buff_ice_projectile: cold shards, ice ribbons for 0.4 s)
@@ -6750,7 +6795,7 @@ export function initScene(el, api) {
         shoot(S, S.from, Math.sin(a), Math.cos(a), { speed: (S.G.speed || SIM.projSpeed) * (S.dmg?.projSpeed || 1) * vs, range: R0 * vr });
       }
       const CB = partOf(S, 'CoilingBoltsChaosPlayer'); if (CB) shoot(CB, S.from, Math.sin(a0 + spread), Math.cos(a0 + spread));   // Coiling Bolts: its Chaos projectile, fired with its Physical one
-      if (!['Armour Piercing Rounds', 'Crossbow Shot', 'Explosive Shot', 'Fragmentation Rounds', 'Galvanic Shards', 'High Velocity Rounds', 'Bow Shot', 'Phantasmal Arrow'].includes(S.name)) fx.glow(h, .9, S.el, .2);   // its own muzzle flash (aprMuzzle, xbMuzzle); Bow Shot's arrow has none (arrow_base), Phantasmal Arrow its surge
+      if (!['Armour Piercing Rounds', 'Crossbow Shot', 'Explosive Shot', 'Fragmentation Rounds', 'Galvanic Shards', 'High Velocity Rounds', 'Bow Shot', 'Phantasmal Arrow', 'Plasma Blast'].includes(S.name)) fx.glow(h, .9, S.el, .2);   // its own muzzle flash (aprMuzzle, xbMuzzle); Bow Shot's arrow has none (arrow_base), Phantasmal Arrow its surge
     },
     chain(S) {
       const d = near(S.at, SIM.snap) || near(S.at, 6, e => dist(e.pos, S.from) <= SIM.castRange), h = hand(), n = (sh(S).chains || 0) + (S.addChains || 0);   // Arc's chains from a Lightning Infusion
@@ -11200,7 +11245,7 @@ export function initScene(el, api) {
   function press(i, key) {
     const b = slots().includes(i) && base(i); if (!b || move) return;   // what has a slot: by hand, Banners, Temporal Rift, Iron Ward
     held = null;
-    if (b.P.stages && b.P.channel) { charge = { i, s: 0 }; held = { i, key }; if (b.name === 'Gathering Storm') gsFlip(); return; }   // charge while held, release to fire
+    if (b.P.stages && b.P.channel) { charge = { i, s: b.name === 'Plasma Blast' ? -Math.max(0, cd) : 0 }; held = { i, key }; if (b.name === 'Gathering Storm') gsFlip(); return; }   // charge while held, release to fire
     if (b.P.toggle || b.kind === 'field') { use(i); return; }
     if (ONCE.has(b.kind)) { if (cd <= 0 && use(i)) { cd = useTime(b); player.pace(cd); } return; }
     held = { i, key };
@@ -11211,11 +11256,12 @@ export function initScene(el, api) {
     const RS = me.raised; me.raised = null;   // Raise Shield: its Shield Bash when released soon after a block
     if (RS && time - (RS.blocked ?? -9) <= RS.S.dmg.stats.raise_shield_base_retaliation_duration_ms / 1000 && near(pp, meleeR(RS.S) + SIM.body)) K.sweep({ ...RS.S, from: { x: pp.x, z: pp.z }, parries: sheet().raiseParry && { more: RS.S.dmg.stats['base_parry_buff_damage_taken_+%_final_to_apply'] * (1 + (sheet().parryMag || 0) / 100), until: time + sheet().raiseParry * (sheet().parryTime || 1) } });   // Bastion of Light: Parried on Hit
     const P = c && base(c.i)?.P; if (!P) return;
+    const PB = base(c.i).name === 'Plasma Blast' && plbAt(base(c.i)); if (PB && c.s < PB) return;   // Plasma Blast: only fully charged
     // Assailum, Tasalio's Rhythm: a longer Perfect Timing window; each stack of the Rhythm a shorter one. note: its 30% shorter as less
     const SU = base(c.i).dmg?.sum || {}, TR = SU.gain_X_tasalios_perfection_on_perfect_timing;
     const perfect = onTime(base(c.i), c.s);
     if (perfect) flasks().forEach((f, n) => f?.onPerfect && drink(n, true));   // Opportunity: used when you release a skill with Perfect Timing
-    if (use(c.i, { stage: fill(base(c.i), c.s), perfect, held: c.s })) { cd = useTime(base(c.i)); player.pace(cd); }
+    if (use(c.i, { stage: fill(base(c.i), c.s), perfect, held: c.s })) { cd = useTime(base(c.i)) - (PB || 0); player.pace(cd); }   // Plasma Blast: the rest of its attack time, its release
     // Perfection, Tasalio's Rhythm: a stack on Perfect Timing, all lost on failing one
     if (P.perfect && perfect) { const PF = SU.gain_X_perfection_on_successful_perfect_timing; if (PF) me.perf = { n: Math.min(PERFECTION.max, (time < me.perf?.until ? me.perf.n : 0) + PF), until: time + PERFECTION.time }; if (TR) me.tasalio = Math.min(TASALIO.max, (me.tasalio || 0) + TR); }
     else if (P.perfect) { me.perf = null; me.tasalio = 0; }
@@ -12939,6 +12985,7 @@ export function initScene(el, api) {
       else if (b?.dmg?.stats?.flameblast_maximum_stages) fbCharge(b, charge, dt);
       else if (b?.name === 'Gathering Storm') gsCharge(charge, dt);
       else if (b?.name === 'Perfect Strike') { psCharge(b, charge, dt); if (charge.s >= useTime(b)) release(); }
+      else if (b?.name === 'Plasma Blast') plbCharge(b, charge, dt);
       else if (b?.dmg?.cmd?.key === 'HandSlamSandDjinn') kjHold(b, charge.s);
       else if (b) fx.emit(2, { p: { x: h.x + rnd(-1, 1), y: h.y + rnd(-.6, .6), z: h.z + rnd(-1, 1) }, dir: V(0, 0, 0), v: .3, life: .3, size: .16 + Math.min(1, charge.s) * .16, c: b.el, c2: 'white' });
     } else if (held && !move && cd <= 0) fire(held.i);
