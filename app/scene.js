@@ -11461,7 +11461,7 @@ export function initScene(el, api) {
   function pbyTrail(at, dt) {
     if (Math.random() < dt * 30) fx.emit(1, { p: at, r: .05, v: .2, life: rnd(1, 2), size: .05, c: PBY.spark, c2: 'white', k: 2.6, drag: 2 });
     if (Math.random() < dt * 10) fx.emit(1, { p: at, r: .1, v: .2, life: rnd(1, 3), size: .09, c: PBY.feather, k: 1.6, g: .8, drag: 2 });
-    if (Math.random() < dt * 8) fx.emit(1, { p: at, r: .1, v: .05, life: rnd(3, 4) * .5, size: .05, c: PBY.ring, k: 2, drag: 1 });
+    if (Math.random() < dt * 8) fx.emit(1, { p: at, r: .1, v: .05, life: rnd(3, 4), size: .05, c: PBY.ring, k: 2, drag: 1 });
   }
   // Blink's look (MiscEffectPacks BlinkTeleportCharacterEffect: reservation_blink dodge_blink.epk, on you where you vanish and
   // where you appear): a blue flash at your core for 0.1 s (blinkCore_Flash, its colour 1.6 / 5.07 / 10), blue sparks off
