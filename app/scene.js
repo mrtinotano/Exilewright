@@ -6729,24 +6729,26 @@ export function initScene(el, api) {
       if (n > 1) { const fs = (S.dmg?.stats?.fixed_projectile_spread || 0) * Math.PI / 180 / (n - 1);
         for (let k = 0; k < n; k++) { const a = (k - (n - 1) / 2) * fs, cs = Math.cos(a), sn = Math.sin(a); K.grenade({ ...S, one: true, at: { x: o.x + dx * cs + dz * sn, z: o.z + dz * cs - dx * sn } }); } return; }
       const P = S.P, c = S.at;
-      const CL = partOf(S, 'ClusterGrenadeMiniPlayer'), EG = S.name === 'Explosive Grenade', FG = S.name === 'Flash Grenade', GG = S.name === 'Gas Grenade', GR = S.name === 'Grenade', CS = CL || GR, body = EG ? EGR.body : FG ? FGR.body : GG ? GGR.body : S.el;
-      lob(CS ? clusterShell(.11) : fx.orb(body, .11), S.origin ? V(S.origin.x, S.origin.y ?? 1.5, S.origin.z) : hand(), V(c.x, .15, c.z), .55, 2.6, () => {
-        // Oil Grenade: it bursts in its spray of oil when its fuse runs out or when it lands on an enemy (its description)
+      const CL = partOf(S, 'ClusterGrenadeMiniPlayer'), EG = S.name === 'Explosive Grenade', FG = S.name === 'Flash Grenade', GG = S.name === 'Gas Grenade', GR = S.name === 'Grenade', OG = S.name === 'Oil Grenade', CS = CL || GR, body = EG ? EGR.body : FG ? FGR.body : GG ? GGR.body : S.el;
+      const shell = r => CS ? clusterShell(r) : OG ? ogShell(r) : fx.orb(body, r), sm = shell(.11);
+      lob(sm, S.origin ? V(S.origin.x, S.origin.y ?? 1.5, S.origin.z) : hand(), V(c.x, .15, c.z), .55, 2.6, () => {
+        // Oil Grenade: it bursts in its spray of oil when its fuse runs out or when it lands on an enemy (its description),
+        // hitting its area and covering the enemies in it in Oil for its Oil duration, and leaves its Oil Ground
         // note: its bounce is not simulated
-        const OIL = P.ground === 'oil', oil = () => { fx.explode(c, S.A, S.el, { soft: true }); for (const d of inside(c, S.A)) { expo(d, ELEM, expoMag(S)); d.wob = .6; } ground(P.ground, c, S.A, P.dur, S); };
-        if (OIL && inside(c, .25).length) return oil();
-        const m = CS ? clusterShell(.12) : fx.orb(body, .12); m.position.set(c.x, .15, c.z);
+        const OIL = P.ground === 'oil', oil = e => { ogBurst(c, S.A); area(c, S.A, { ...S, self: e }); const od = (S.dmg?.stats?.base_secondary_skill_effect_duration || 0) / 1000 || P.dur; for (const d of inside(c, S.A)) { oilOn(d, S, od); d.wob = .6; } ground(P.ground, c, S.A, od, S); };
+        if (OIL && inside(c, .25).length) return oil();   // on an enemy: at once
+        const m = shell(.12); m.position.set(c.x, .15, c.z);
         const blow = (e, again) => {
           if (!again && Math.random() * 100 < (S.dmg?.sum?.['grenade_skill_%_chance_to_explode_twice'] || 0)) later(.3, () => blow(e, true));   // the tree's second activation
           const X = { ...S, self: e };
-          if (CL) { clusterMain(c, S.A); area(c, S.A, X); clusterMinis(S, CL, c, e); } else if (EG) { egBlast(c, S.A); area(c, S.A, X); } else if (FG) { area(c, S.A, X); fgBlast(c, S.A); } else if (OIL) oil(); else if (GG) { gasBurst(c, S.A); area(c, S.A, X); poisonCloud(S, c, S.A, 'ToxicGrenadeCloudPlayer', 'ToxicGrenadeCloudExplosionPlayer'); } else if (GR) { clusterMini(c, S.A); area(c, S.A, X); } else boom(c, S.A, X);   // Grenade (the Trarthan Cannon's): Cluster Grenade's grenade, its mini grenades' blast (PlayerMeleeGrenadeExplosion)
+          if (CL) { clusterMain(c, S.A); area(c, S.A, X); clusterMinis(S, CL, c, e); } else if (EG) { egBlast(c, S.A); area(c, S.A, X); } else if (FG) { area(c, S.A, X); fgBlast(c, S.A); } else if (OIL) oil(e); else if (GG) { gasBurst(c, S.A); area(c, S.A, X); poisonCloud(S, c, S.A, 'ToxicGrenadeCloudPlayer', 'ToxicGrenadeCloudExplosionPlayer'); } else if (GR) { clusterMini(c, S.A); area(c, S.A, X); } else boom(c, S.A, X);   // Grenade (the Trarthan Cannon's): Cluster Grenade's grenade, its mini grenades' blast (PlayerMeleeGrenadeExplosion)
         };
         // its fuse counts from when it is fired (its 0.55 s flight off it); Explosive Fervour: it explodes where it lands
         thing(m, time < me.fervour ? .05 : sh(S).detonate ? Math.max(.05, sh(S).detonate - .55) : /Flash/.test(S.name) ? .7 : SIM.fuse, { r: .25, name: S.name,
-          tick(dt, e) { if (CS) return clusterFuse(m, dt); if (EG) return egFuse(m, dt); if (FG) return fgFuse(m, dt); m.userData.glow.scale.setScalar(.7 + Math.sin(e.s * (6 + e.s * 9)) ** 2 * 1.3); },
+          tick(dt, e) { if (CS) return clusterFuse(m, dt); if (EG) return egFuse(m, dt); if (FG) return fgFuse(m, dt); if (OG) return ogFuse(m, dt); m.userData.glow.scale.setScalar(.7 + Math.sin(e.s * (6 + e.s * 9)) ** 2 * 1.3); },
           touch(by) { if (by.P.detonator && !this.dead) { this.dead = true; say(t('{0} detonates {1}', by.label, S.label), 'fire'); later(.06, () => blow(this)); } },
           end: e => blow(e) });
-      }, { spin: true, trail: CS ? CGR.ember : EG ? EGR.trail : GG ? GGR.smoke : S.el });
+      }, { spin: true, trail: OG ? null : CS ? CGR.ember : EG ? EGR.trail : GG ? GGR.smoke : S.el, each: OG ? dt => ogTrail(sm, dt) : null });
     },
     orb(S) {
       const P = S.P, c = S.at, R = S.A, dur = P.detonates ? sh(S).detonate || SIM.orbFuse : P.dur || SIM.lifetime;
@@ -10324,6 +10326,23 @@ export function initScene(el, api) {
   // for 0.45-0.75 s, 256 sparks for 0.1-0.3 s, 24 puffs of smoke for 0.5-1.5 s, 128 embers for 2-4 s and 32-64 more for
   // 0.75-2.25 s, 16-32 bits of rock for 2-6 s and 16 small scorches for 2-4 s. note: the flames', sparks' and embers'
   // colours are their textures' (the scene's fire), the sizes and speeds the scene's
+  // Oil Grenade (crossbow_oilgrenade): its grenade black with oil (grenade_OIL), its fuse dripping oil for 0.75-1.25 s
+  // (grenadeMatch.pet: grenadeOil) and trailing dark brown smoke (grenadeSmoke.trl, its albedo 0.016 / 0.007 / 0.004,
+  // its subsurface 0.28 / 0.26 / 0.25); it bursts (oil_burst.ao: oilSpill.pet) in a spray of oil for 0.35-0.85 s (OIL),
+  // splats of oil for 0.5-2 s (oilSplats), a shadow for 0.235 s (impactShadow) and a blur for 0.2 s (blurOomph); its Oil
+  // Ground fades in over 0.5 s (grd_oil.ao). note: the counts, sizes and speeds are the scene's
+  const OGR = { body: 0x1a0e05, glow: 0x3a2a18, smoke: 0x2e2418, shade: 0x050302 };
+  const ogShell = r => { const m = fx.orb(OGR.glow, r); m.userData.core.material.color.set(OGR.body); m.userData.glow.material.opacity = .25; return m; };
+  const ogTrail = (m, dt) => { if (Math.random() < dt * 30) fx.emit(1, { p: m.position, r: .04, v: .2, up: .3, life: .7, size: .14, grow: 2, c: OGR.smoke, smoke: true, a: .5, drag: 1 }); };
+  const ogFuse = (m, dt) => { if (Math.random() < dt * 14) fx.emit(1, { p: { x: m.position.x, y: m.position.y + .12, z: m.position.z }, r: .03, v: .3, up: .6, life: rnd(.75, 1.25), size: .05, c: OILC.oil, smoke: true, a: .95, g: 6 }); if (Math.random() < dt * 8) fx.emit(1, { p: m.position, r: .05, v: .1, up: .5, life: .7, size: .12, grow: 2, c: OGR.smoke, smoke: true, a: .4, drag: 1 }); };
+  function ogBurst(c, R) {
+    const q = { x: c.x, y: .4, z: c.z };
+    fx.disc(c, R * .7, OGR.shade, .235, { dark: true, a: .8 });   // its shadow
+    fx.ring(c, .2, R * .8, OGR.glow, .2, { a: .3 });   // its blur
+    fx.emit(40, { p: q, r: .2, v: R * 2.2, up: 3, life: rnd(.35, .85), size: .16, c: OILC.oil, c2: OILC.sheen, smoke: true, a: .95, g: 9, drag: .6 });   // the spray
+    fx.emit(30, { p: q, r: R * .3, v: R * 1.4, up: 4, life: rnd(.5, 2), size: .09, c: OILC.oil, smoke: true, a: .95, g: 12, drag: .3 });   // splats falling back
+    fx.emit(10, { p: q, r: R * .3, v: .8, up: .6, life: 1.2, size: .5, grow: 2, c: OGR.smoke, smoke: true, a: .35, drag: 1.5 });
+  }
   const EGR = { body: 0xff7426, fuse: 0xffa858, trail: 0x46433f, ball: 0xff4c17, ring: 0xffe4c2, flame: 0xff8a2e, spark: 0xffb070, ember: 0xff3a14, smoke: 0x0c0c0c, rock: 0x2b2a28, scorch: 0x060403 };
   const egFuse = (m, dt) => { if (Math.random() < dt * 30) fx.emit(1, { p: { x: m.position.x, y: m.position.y + .12, z: m.position.z }, r: .03, v: .3, up: 1.2, life: rnd(.5, 1), size: .07, c: EGR.fuse, c2: 'white', k: 2.6, drag: 1 }); };
   function egBlast(c, R) {
