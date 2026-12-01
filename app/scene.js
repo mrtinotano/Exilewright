@@ -5623,13 +5623,13 @@ export function initScene(el, api) {
   function plagueStore(n) {
     const st = onS('Plague Bearer')?.dmg.stats; if (!st) return;
     me.plague = Math.min(st.plague_bearer_maximum_stored_poison_damage, (me.plague || 0) + n * st['plague_bearer_gains_%_of_damage_from_inflicted_poisons'] / 100);
-    if (n > 0 && !(time - (me.pbGain ?? -9) < .25)) { me.pbGain = time; const q = { x: pp.x, z: pp.z }; fx.ring(q, .2, .7, PB.gain, .2, { a: .6, y: 1.1, k: 2 }); fx.ring(q, .1, .5, PB.gain, .25, { a: .5, y: 1.3, k: 2 }); }   // gaining
+    if (n > 0 && time - (me.pbGain ?? -9) >= .25) { me.pbGain = time; fx.ring(pp, .2, .7, PB.gain, .2, { a: .6, y: 1.1, k: 2 }); fx.ring(pp, .1, .5, PB.gain, .25, { a: .5, y: 1.3, k: 2 }); }   // gaining
   }
   // while on (tog's loop): its sheen as it stores, its wave and rings when full
   function pbIdle(dt) {
     const st = onS('Plague Bearer')?.dmg.stats, f = st ? (me.plague || 0) / st.plague_bearer_maximum_stored_poison_damage : 0;
     if (f > 0 && Math.random() < dt * 18) fx.emit(1, { p: { x: pp.x, y: rnd(.3, 1.6), z: pp.z }, r: .3, v: .05, up: .2, life: rnd(.6, 1), size: .16, grow: 1.5, c: PB.sheen, k: 1.6, a: .5, drag: 1 });
-    if (f >= 1 && !(time - (me.pbFull ?? -9) < .5)) { me.pbFull = time; const q = { x: pp.x, z: pp.z }; fx.ring(q, .2, 1, PB.full, .5, { a: .55, y: 1.2, k: 2.4 }); fx.ring(q, .1, .7, PB.full, .8, { a: .3, y: 1.2, k: 2 }); fx.glow({ x: pp.x, y: 1.2, z: pp.z }, .7, PB.full, .3, 2); }
+    if (f >= 1 && time - (me.pbFull ?? -9) >= .5) { me.pbFull = time; fx.ring(pp, .2, 1, PB.full, .5, { a: .55, y: 1.2, k: 2.4 }); fx.ring(pp, .1, .7, PB.full, .8, { a: .3, y: 1.2, k: 2 }); fx.glow({ x: pp.x, y: 1.2, z: pp.z }, .7, PB.full, .3, 2); }
   }
   function pbNova(R) {
     const at = { x: pp.x, y: .6, z: pp.z };
