@@ -726,6 +726,7 @@ export function recovery(c, sum) {
     esRate, esDelay: Math.max(0, (sum.energy_shield_recharge_delay_override_ms || CHAR.energy_shield_delay_ms) - v(sum, 'energy_shield_recharge_starts_X_ms_sooner')) / 1000 / (1 + v(sum, 'energy_shield_delay_-%') / 100),   // Disciple of Varashta: sooner
     // energy shield recharge, none with Zealot's Oath, Scarred Faith or Eternal Youth (life recharges instead, at the same rate of its maximum)
     esRecharge: sum.keystone_zealots_oath || sum.keystone_alternate_es_recovery || sum.keystone_eternal_youth ? 0 : c.es * esRate * recMore * pct('energy_shield_recharge_rate_+%', ...(sum.additive_modifiers_to_mana_regeneration_also_apply_to_energy_shield_recharge_rate ? ['mana_regeneration_rate_+%'] : [])),
+    esInc: pct('energy_shield_recharge_rate_+%', ...(sum.additive_modifiers_to_mana_regeneration_also_apply_to_energy_shield_recharge_rate ? ['mana_regeneration_rate_+%'] : [])),   // its increases (the simulator adds Navira's Well's)
     // energy shield recharge starting sooner when not on full life: a factor on the delay, with its other increases
     esDelayHurt: esD('energy_shield_delay_-%_when_not_on_full_life'),
     esDelayStun: esD('energy_shield_delay_-%_if_stunned_recently'), esDelayArchon: esD('energy_shield_delay_-%_while_affected_by_archon'),

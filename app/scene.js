@@ -3541,7 +3541,7 @@ export function initScene(el, api) {
   // starts your energy shield's recharge at once; a Command to Navira grants her gem's increased mana regeneration for
   // her wave's duration (Navira's Calming); Ruzhan deals his gem's more damage per damaging skill you used Recently.
   // note: not in the data, so left out: the delay of Ruzhan's Brand (it explodes as it is placed), how many runes Ruzhan's
-  // Trap spreads, what Navira's Embrace absorbs, the recharge rate of Navira's Well, whether Navira's Fracturing
+  // Trap spreads, what Navira's Embrace absorbs, whether Navira's Fracturing
   // uses up the ground (it stays)
   // Navira's Fracturing's look (chilled_grd_burst.pet): each patch of Chilled Ground it fractures bursts over its area,
   // a white flash for 0.25-0.45 s, a pale cyan ring for 0.7 s (nova_ring_glow 0.65 / 1 / 1), aqua splashes for 1-1.6 s
@@ -3568,8 +3568,10 @@ export function initScene(el, api) {
   // note: left out: your allies' share; the counts and sizes are the scene's
   const OAS = { drip: 0xe1ffff, spark: 0x65b0ff };
   const oasisAt = () => grounds.find(g => g.type === 'oasis' && !g.dead && dist(g, pp) <= g.r)?.oasis;
+  // a djinn's skill's stat by the djinn's level (its gem's minion level; monsters.json scale: in between linear)
+  const djScale = (s, k, ost) => { const P = s.scale?.[k], L = SK.minion_level?.[(ost._level || 1) - 1] || 1; if (!P) return 0; const [a, x] = P[0], [b, y] = P[P.length - 1]; return b > a ? x + (y - x) * clamp((L - a) / (b - a), 0, 1) : x; };
   function navOasis(e, s, ost) {
-    const L = SK.minion_level?.[(ost._level || 1) - 1] || 1, at = k => { const P = s.scale?.[k]; if (!P) return 0; const [a, x] = P[0], [b, y] = P[P.length - 1]; return b > a ? x + (y - x) * clamp((L - a) / (b - a), 0, 1) : x; };
+    const at = k => djScale(s, k, ost);
     const R = s.const.active_skill_base_area_of_effect_radius / 10, dur = s.const.base_skill_effect_duration / 1000;
     const O = { ch: s.const.oasis_x_charges_for_life_and_mana_flasks_per_minute || 0, life: at('oasis_damage_recouped_as_life_%'), mana: at('oasis_damage_recouped_as_mana_%') };
     for (const g of [...grounds]) if (!g.dead && g.type === 'chilled' && dist(g, e.pos) <= R + g.r) {
@@ -3582,6 +3584,7 @@ export function initScene(el, api) {
   function djinnCast(S) {
     const C = S.dmg.cmd, e = objs.find(o => o.minion && o.ofS === C.owner && !o.dead), key = C.key, sets = monSkill(key).sets, at = { x: S.at.x, z: S.at.z };
     if (!e) return toast(t('{0} needs a minion', S.label));
+    if (key === 'ESRechargeForceRestartWaterDjinn' && !(me.es < me.maxE)) return toast(t('{0} needs missing Energy Shield', S.label));   // Navira's Well (command_skill_unusable_without_missing_es)
     const ost = onS(C.owner)?.dmg?.stats || {}, rad = s => (s?.const?.active_skill_base_area_of_effect_radius || s?.const?.active_skill_base_secondary_area_of_effect_radius || 0) / 10, r0 = rad(sets[0]);
     const part = i => { const h = C.hits[i] || {}, els = Object.keys(h); return els.length ? { ...S, src: 'minionHit', els, el: els[0], aoe: true, A: rad(sets[i + 1]) || SIM.area, dmg: { ...S.dmg, hits: h, ail: C.ail[i], stats: ost, trig: [] }, mult: S.mult * djMore(ost) } : null; };
     const KJ = key === 'HandSlamSandDjinn' && kjStage(S), TP = key === 'ExplosiveTeleportSandDjinn', CL = TP && me.djClone, seq = CL && !CL.dead ? CL.n + 1 : 0;
@@ -3592,7 +3595,7 @@ export function initScene(el, api) {
       if (e.dead) return;
       if (key === 'KnifeThrowSandDjinn') return kbThrow(e, at, r0, part(0), part(1), rad(sets[1]), sets[0].const.djinn_knife_throw_number_of_knives_created);
       if (key === 'ChilledGroundOasisConvertWaterDjinn') navOasis(e, sets[0], ost);
-      if (key === 'ESRechargeForceRestartWaterDjinn') { me.esEarly = 1e9; fx.pillar(pp, .5, 2.6, 'arcane', .4, 2); }
+      if (key === 'ESRechargeForceRestartWaterDjinn') { me.esEarly = 1e9; me.navWell = { until: time + sets[0].const.base_skill_effect_duration / 1000, v: djScale(sets[0], 'djinn_granted_energy_shield_recharge_rate_+%', ost) }; }   // Navira's Well: your energy shield recharging at once, its increased rate for its duration
       if (seq) { const X = part(0), c = { x: CL.pos.x, z: CL.pos.z }; kelBlast(c, r0); kelShatter(c); area(c, r0, { ...X, mult: X.mult * (1 + sets[0].const['djinn_damage_+%_final_per_teleport_in_sequence'] * seq / 100) }); CL.dead = true; }
       sets.forEach((s, i) => { const X = part(i), n = s.const?.base_number_of_projectiles; if (!X) return;
         if (n > 1) { for (let k = 0; k < n; k++) later(k < n / 2 ? 0 : .35, () => { const a = Math.atan2(at.x - e.pos.x, at.z - e.pos.z) + rnd(-.35, .35); shoot(X, { x: e.pos.x, z: e.pos.z }, Math.sin(a), Math.cos(a)); }); return; }
@@ -12513,7 +12516,7 @@ export function initScene(el, api) {
     const MD = held && base(held.i)?.kind === 'meditate' && base(held.i).dmg?.stats?.['meditate_energy_shield_recharge_rate_+%_final'];
     if (typeof MD === 'number' && E) { me.es = Math.min(E * OVERFLOW, me.es + (c.esRecharge || 0) * (1 + MD / 100) * dt); if (me.es >= E * OVERFLOW) held = null; }
     else if (c.lifeRecharge && !c.vaal && me.life < RL && time - me.hurt >= (c.esDelay ?? 4)) me.life = Math.min(RL, me.life + c.lifeRecharge * dt);   // Eternal Youth
-    else if (me.es < E && (time < (me.ebarT ?? -99) || time - Math.max(me.esHurt ?? me.hurt, me.esStop ?? -99) + (me.esEarly || 0) >= (c.esDelay ?? 4) * (shifted()?.esDelay || 1) * (me.life < me.maxL ? c.esDelayHurt || 1 : 1) * (time - (me.stunAt ?? -99) <= RECENT ? c.esDelayStun || 1 : 1) * (meIs.Archon() ? c.esDelayArchon || 1 : 1))) me.esRech ??= recharging(), me.es = Math.min(E, me.es + (c.esRecharge || 0) * (shifted()?.esRecharge || 1) * (me.es <= E * LOW ? 1 + (c.esLowMore || 0) / 100 : 1) * dt);
+    else if (me.es < E && (time < (me.ebarT ?? -99) || time - Math.max(me.esHurt ?? me.hurt, me.esStop ?? -99) + (me.esEarly || 0) >= (c.esDelay ?? 4) * (shifted()?.esDelay || 1) * (me.life < me.maxL ? c.esDelayHurt || 1 : 1) * (time - (me.stunAt ?? -99) <= RECENT ? c.esDelayStun || 1 : 1) * (meIs.Archon() ? c.esDelayArchon || 1 : 1))) me.esRech ??= recharging(), me.es = Math.min(E, me.es + (c.esRecharge || 0) * (shifted()?.esRecharge || 1) * (time < me.navWell?.until && c.esInc ? (c.esInc + me.navWell.v / 100) / c.esInc : 1) * (me.es <= E * LOW ? 1 + (c.esLowMore || 0) / 100 : 1) * dt);   // Navira's Well's increased rate, with the build's
     // mana regenerates; Rage regenerates from its gem while that is on, is lost once the delay passes without gaining
     // any, and Berserk costs life per Rage while Rage is not being lost
     const M = c.mana || 0;
