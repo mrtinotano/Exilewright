@@ -1534,7 +1534,7 @@ export function initScene(el, api) {
       if (ready && time - ringAt >= .5) { ringAt = time; fx.ring({ x: q.x, z: q.z }, .05, .3, C[3], .5, { a: .5, y: q.y }); }
     }, off: () => flare(m.position, .5, .7, false) }));
   }
-  const SKIN = { silver: 0x9daaff, lightning: 0x4d59ff, INT: 0x0e1fff, DEX: 0x32ff26, STR: 0xff2020, elemental: 0xa180ff, necro: 0xadff99, eshield: 0x59abff, fire: 0xff7426, cold: 0x73abff };
+  const SKIN = { silver: 0x9daaff, lightning: 0x4d59ff, INT: 0x0e1fff, DEX: 0x32ff26, STR: 0xff2020, elemental: 0xa180ff, necro: 0xadff99, eshield: 0x59abff, bloodrage: 0xff5959, fire: 0xff7426, cold: 0x73abff };
   const SURGE = { lightning: 0xb6daff, chaos: 0xa262ff, fire: 0xffccaa, necro: 0xb3ffba }, STAR = 0x8080ff;
   const CAST_ON = { 'Cast on Block': ['lightning', 'lightning'], 'Cast on Charm Use': ['lightning', 'lightning'], "Thundergod's Wrath": ['lightning', 'lightning'],
     'Cast on Critical': ['INT', 'chaos'], 'Cast on Dodge': ['DEX', 'chaos'], 'Cast on Elemental Ailment': ['elemental', 'fire'], 'Cast on Minion Death': ['necro', 'necro'],
@@ -1543,8 +1543,9 @@ export function initScene(el, api) {
   // other persistent skills with an activation of this family and nothing else: Charge Regulation (charge_mastery_activation:
   // activate_silver.epk, activationSilver_skin 1.23 / 1.33 / 2), Overwhelming Presence (OverwhelmingPressureActivation:
   // activate_silver.epk), Combat Frenzy (combat_frenzy_activation: activate_DEX.epk),
-  // Ghost Dance (ghost_dance_reserve: activate_eshield.epk), Sacrifice (HarvesterActivation: activate_necro.epk)
-  const ACTIVATE = { 'Charge Regulation': 'silver', 'Overwhelming Presence': 'silver', 'Combat Frenzy': 'DEX', 'Ghost Dance': 'eshield', Sacrifice: 'necro' };
+  // Ghost Dance (ghost_dance_reserve: activate_eshield.epk), Sacrifice (HarvesterActivation: activate_necro.epk),
+  // Savage Fury (WildBeastActivation: activate_bloodrage.epk, activationBloodRage_skin 2 / 0.2 / 0.2)
+  const ACTIVATE = { 'Charge Regulation': 'silver', 'Overwhelming Presence': 'silver', 'Combat Frenzy': 'DEX', 'Ghost Dance': 'eshield', Sacrifice: 'necro', 'Savage Fury': 'bloodrage' };
   // Ghost Dance losing a Ghost Shroud (GhostDanceRecover: ES_restoration.epk, its skin 0.33 / 0.66 / 1): a zoom for
   // 0.15 s, a sphere for 0.18 s and its core drawn in for 0.3 s at your chest. note: sizes and counts are the scene's
   const GHOST = 0x54a8ff;
@@ -9749,8 +9750,21 @@ export function initScene(el, api) {
     mrrShards(q, hit ? 24 : 14, hit ? 2.5 : 1.2);
   }
   // Savage Fury's frenzy: its duration per Fury released, its more damage (by its level) and Onslaught, losing its % of
-  // your maximum life per minute (not below 1). note: the animal form it forces you into is not simulated
+  // your maximum life per minute (not below 1). It forces you into animal form (you stay in yours; else its own, a form
+  // with no shape here: the scene draws none) and ends as you revert. Its look while it lasts (wild_beast_frenzy:
+  // wildBeast.epk, bloodRage.pet): ribbons of blood trailing off you for 2-3 s and of darkness for 0.75-2 s (bloodRage_Darkness
+  // 5 / 1 / 1); used, your skin flushes red (activationBloodRage_skin). note: their rates and sizes the scene's; its roar
+  // in animal form (savage_fury.atl) is not played
+  const SFL = { blood: 0x8a0000, dark: 0xff7c7c };
+  function sfLook(dt) {
+    if (!(time < me.wildUntil)) return;
+    if (Math.random() < dt * 10) { const a = rnd(TAU), y = rnd(.3, 1.6), q = V(pp.x + Math.sin(a) * .25, y, pp.z + Math.cos(a) * .25); fx.streak(q, V(q.x + Math.sin(a) * .3, y + rnd(.2, .5), q.z + Math.cos(a) * .3), SFL.blood, rnd(2, 3) * .3, .03, .1); }
+    if (Math.random() < dt * 12) fx.emit(1, { p: { x: pp.x, y: rnd(.3, 1.6), z: pp.z }, r: .3, v: .2, up: .6, life: rnd(.75, 2), size: .18, grow: 1.6, c: 0x1a0000, smoke: true, a: .45, drag: 1 });   // its darkness
+    if (Math.random() < dt * 6) fx.emit(1, { p: { x: pp.x, y: rnd(.3, 1.6), z: pp.z }, r: .3, v: .2, up: .4, life: rnd(.75, 2), size: .05, c: SFL.dark, k: 1.8, drag: 1 });
+  }
   function frenzy(S) {
+    if (!me.form) { me.form = S.name; me.shiftAt = time; }   // forced into animal form
+    me.skin = { at: time, hex: SKIN.bloodrage, dur: .5 };
     const F = SK.skills[S.name].parts.SavageFuryActivePlayer, lv = F.levels[S.g?.level || 1] || {}, d = me.wild * F.constant.base_skill_effect_duration / 1000;
     me.wildUntil = time + d; me.wildMore = 1 + (lv['wild_beast_damage_+%_final'] || 0) / 100; me.wildLoss = F.constant['wild_beast_life_lost_%_per_minute_nonlethal']; me.wild = 0;
     setBuff({ label: S.label, name: S.name, c: css('blood'), s: d }); say(t('{0} active', S.label), 'blood');
@@ -12260,7 +12274,7 @@ export function initScene(el, api) {
     // Shapeshifting: a Shapeshift skill turns you into its form (Demon Form is no animal), any other you use reverts you
     const HB = !auto && S.shape && S.dmg?.sum?.support_hide_of_helbrym_soak_duration_ms;   // Helbrym's Hide (keywords.json HelbrymsComposure)
     if (HB) { const U = S.dmg.sum, C = me.helb = { until: time + HB / 1000, n: 0 }; later(HB / 1000, () => { guardFor(C.n * U['support_hide_of_helbrym_gain_guard_from_%_of_damage_taken'] / 100, U.support_hide_of_helbrym_guard_duration_ms / 1000); gainRage(C.n * U['support_hide_of_helbrym_gain_rage_from_%_of_damage_taken'] / 100); }); }
-    if (!auto && S.shape) { if (me.form !== S.name && S.name !== 'Demon Form') { me.shiftAt = time; poppet(); } me.form = S.name; } else if (!auto && me.form && !['totem', 'minion', 'raise'].includes(S.kind)) { const SV = sheet().shiftMore?.surge; if (SV && time - (me.shiftAt ?? time) >= SV) arcaneSurge(SK.skills['Arcane Surge'].constant.support_arcane_surge_base_duration_ms / 1000); me.form = null; me.revertAt = time; const RV = sheet().revertRage; if (RV && me.rage > 0) { me.life = Math.min(me.maxL, me.life + me.maxL * RV * me.rage / 100); me.rage = 0; } }   // all Rage consumed for life on reverting
+    if (!auto && S.shape) { if (me.form !== S.name && S.name !== 'Demon Form') { me.shiftAt = time; poppet(); } me.form = S.name; } else if (!auto && me.form && !['totem', 'minion', 'raise'].includes(S.kind) && S.name !== 'Savage Fury') {   /* Savage Fury's frenzy keeps you in animal form */ const SV = sheet().shiftMore?.surge; if (SV && time - (me.shiftAt ?? time) >= SV) arcaneSurge(SK.skills['Arcane Surge'].constant.support_arcane_surge_base_duration_ms / 1000); me.form = null; me.revertAt = time; me.wildUntil = Math.min(me.wildUntil ?? 0, time); const RV = sheet().revertRage; if (RV && me.rage > 0) { me.life = Math.min(me.maxL, me.life + me.maxL * RV * me.rage / 100); me.rage = 0; } }   // all Rage consumed for life on reverting
     const CL = S.chaos && sheet().chaosLoss; if (CL) { me.life = Math.max(1, me.life - me.maxL * CL / 100); me.es = Math.max(0, me.es - me.maxE * CL / 100); }   // the tree's life and energy shield lost using a Chaos skill
     { const U = sheet().uDef || {}, q = me.leech.life;   // uniques on casting a spell / attacking: life leeched, life sacrificed for energy shield (Runic Ward at half)
       if (S.P.spell && U.spellLeech) { q.left += me.maxL * U.spellLeech / 100; q.rate = q.left; }
@@ -13950,7 +13964,7 @@ export function initScene(el, api) {
     const W = c.ward || 0; if (W !== me.maxW) { me.ward = me.maxW ? me.ward / me.maxW * W : W; me.maxW = W; }
     if (me.ward < W && !(time < me.reprieve?.until)) me.ward = Math.min(W, me.ward + W * WARD_REGEN / 100 * dt);   // none while Runic Reprieve is on; overflowed ward stays
     if (me.heat && time - me.heatAt > c.heat.delay) me.heat = Math.max(0, me.heat - dt / c.heat.rate);   // Heat cools off
-    leylines(dt); bells(dt); resonance(dt); withering(dt); mirrors(dt); fate(); jade(dt); if (me.locust && !me.sprint && time - me.locustAt > (onS("Queen's Procession")?.dmg.stats.active_skill_heavy_stun_decay_after_action_delay_ms ?? 0) / 1000) me.locust = 0; qpLook(dt); robLook(dt); rqLook(dt); rrLook(dt); rtLook(dt); rmTick(dt); boils(); heartIce(); attrition(dt); malice(); regulation();
+    leylines(dt); bells(dt); resonance(dt); withering(dt); mirrors(dt); fate(); jade(dt); if (me.locust && !me.sprint && time - me.locustAt > (onS("Queen's Procession")?.dmg.stats.active_skill_heavy_stun_decay_after_action_delay_ms ?? 0) / 1000) me.locust = 0; qpLook(dt); robLook(dt); rqLook(dt); rrLook(dt); rtLook(dt); sfLook(dt); rmTick(dt); boils(); heartIce(); attrition(dt); malice(); regulation();
     if (time < me.wildUntil) me.life = Math.max(1, me.life - me.maxL * me.wildLoss / 100 / 60 * dt);   // Savage Fury's frenzy
     const TRF = onS('Temporal Rift')?.dmg?.stats;
     if (TRF && time - (me.riftAt ?? -99) >= TRF.temporal_rift_snapshot_interval / 1000) {
