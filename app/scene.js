@@ -3730,20 +3730,40 @@ export function initScene(el, api) {
   function stores(st, U, pd, dt) { U.stored += pd * dt; return dt * pd * 60 / (st['toxic_pustule_duration_expires_1%_faster_per_x_stored_poison_damage_multiplied_by_sixty'] || Infinity) / 100; }
   const burst = (st, n) => ({ more: 1 + Math.min(st['toxic_pustule_max_burst_damage_+%_final_from_stored_poison'] || 0, n / (st['toxic_pustule_burst_1%_more_damage_per_x_stored_poison'] || Infinity)) / 100,
     r: Math.min(st['toxic_pustule_max_additional_burst_base_radius_+'] || 0, n / (st['toxic_pustule_burst_base_radius_+1_per_x_stored_poison'] || Infinity)) / 10 });
-  // Shockchain Arrow: its hit on an enemy with a lightning ailment releases its shockwave (its explosion part) there and
-  // consumes the Shock, then chains its more times on to such enemies near, each releasing a shockwave; after the last it
-  // lodges there as a Lightning Rod (up to its most). Its homing: shoot()
+  // Shockchain Arrow (its text): its hit on an enemy with a lightning ailment (Shock or Electrocution) releases its
+  // shockwave (its part, 2.5 m) and Chains its more times towards nearby targets, each Chaining hit releasing a shockwave
+  // too; it Consumes the Shock of those it hits (not Electrocution). After the final Chain it lodges in the ground there
+  // as a Lightning Rod (up to its most). Fired at such an enemy it homes in on it and Pierces the others on its way
+  // (always_pierce_non_shocked_enemies_if_targeting_shocked_enemy: shoot()). It never Shocks. note: hitting an enemy
+  // with no lightning ailment it releases nothing and lodges no Rod (its text ties the Rod to its final Chain)
+  // Its look (bow_trick_shot: TrickShot projectile.ao, lightning_aoe.ao; its tutorial video): a blue arrow (arrow_base
+  // 0.1 / 0.19 / 1) with a glowing head (proj_head 0.15 / 0.24 / 1) and its trail (trail_base 0.1 / 0.16 / 1); chaining,
+  // a deeper blue trail (trail_chain 0.05 / 0.09 / 1); each shockwave a ring for 0.3 s (0.7 / 0.73 / 1), a shimmering
+  // sphere for 0.5 s, a flash for 0.15 s (0.75 / 0.83 / 1.5) and 64 sparks for 1.5-3 s; its Rod Lightning Rod's
+  // (LightningRodRainPillar). note: the sizes are the scene's
+  const SCAL = { arrow: 0x5979ff, head: 0x6c85ff, trail: 0x5970ff, chain: 0x3f54ff, ring: 0xdadeff, flash: 0xbcc4ff, spark: 0xffe7e7 };
   const litUp = e => has(e, 'shock') || has(e, 'electrocute');   // an enemy with a lightning ailment
   function shockchain(S, d) {
-    const X = partOf(S, 'ShockchainArrowExplosionPlayer'); if (!X) return;
-    const st = S.dmg.stats, lit = litUp, seen = new Set([d]), wave = e => { boom({ x: e.pos.x, z: e.pos.z }, X.A, X); clear(e, 'shock'); };
-    let at = d, n = lit(d) ? st.shockchain_arrow_X_additional_chains_on_first_hitting_shocked_or_electrocuted_enemy : 0;
-    if (n) wave(d);
-    for (; n > 0; n--) {
-      const e = near(at.pos, sh(S).chainRange || SIM.chainRange, e => !seen.has(e) && lit(e)); if (!e) break;
-      seen.add(e); fx.bolt(chest(at), chest(e), 'lightning', .18); hit(e, S); wave(e); at = e;
+    const X = partOf(S, 'ShockchainArrowExplosionPlayer'); if (!X) return;   // d: hit while it had a lightning ailment
+    const st = S.dmg.stats, seen = new Set([d]), wave = e => { const c = { x: e.pos.x, z: e.pos.z }; scaWave(c, X.A); area(c, X.A, X); clear(e, 'shock'); };
+    let at = d, T = 0; wave(d);
+    for (let n = st.shockchain_arrow_X_additional_chains_on_first_hitting_shocked_or_electrocuted_enemy; n > 0; n--) {   // each Chain at the arrow's speed
+      const e = near(at.pos, sh(S).chainRange || SIM.chainRange, e => !seen.has(e)); if (!e) break;
+      const from = at; seen.add(e); T += dist(from.pos, e.pos) / (S.G.speed || SIM.projSpeed); at = e;
+      later(T, () => { scaChain(chest(from), chest(e)); if (!e.dead) { hit(e, S); wave(e); } });
     }
-    limit(o => o.rod && o.name === S.name, st.number_of_lightning_rods_allowed, S); rod(S, { x: at.pos.x, z: at.pos.z });
+    const c = { x: at.pos.x, z: at.pos.z };
+    later(T, () => { limit(o => o.rod && o.name === S.name, st.number_of_lightning_rods_allowed, S); rod(S, c, true); });
+  }
+  function scaFly(m) { fx.emit(1, { p: m.position, r: .02, v: .05, life: .15, size: .07, c: SCAL.trail, c2: SCAL.head, k: 2.6, drag: 1 }); }
+  function scaChain(a, b) {   // the arrow on to the next
+    fx.strip(a, b, .05, SCAL.chain, .3, { a: .8, k: 2.6, y: a.y }); fx.glow(b, .3, SCAL.head, .1, 2.6);
+  }
+  function scaWave(c, R) {
+    const q = { x: c.x, y: .9, z: c.z };
+    fx.ring(c, .2, R, SCAL.ring, .3, { a: .5, k: 1.6 }); fx.ball(q, R * .3, SCAL.head, .5, .3);
+    fx.glow(q, R * .25, SCAL.flash, .15, 2); fx.flash(q, SCAL.flash, 4, .15, 2 + R);
+    fx.emit(64, { p: q, r: .2, v: R * 2, up: 1.5, life: rnd(1.5, 3) * .5, size: .025, c: SCAL.spark, c2: SCAL.flash, k: 2.4, g: 3, drag: 1.5 });
   }
   // Lightning Spear: where it hits it bursts, its bolts (its secondary part's projectiles) striking as many other enemies
   // in its area; with a Frenzy Charge spent it first splits into its more copies, each hitting another enemy there and
@@ -5992,7 +6012,8 @@ export function initScene(el, api) {
     const ED = S.name === 'Essence Drain'; if (ED) tint(m, EDR.body);
     const DA = S.name === 'Detonating Arrow' && DARR[S.detonate ? 'charged' : S.fireGain ? 'mid' : 'base']; if (DA) m.children[1].material.color.copy(fx.color(DA.head, 2));
     const CO = S.name === 'Coiling Bolts' && (S.dmg?.parts ? COIL.physical : COIL.chaos); if (CO) tint(m, CO.trail);   // the skill's own bolt is the physical one, its part the chaos one
-    const XS = S.name === 'Crossbow Shot', SBR = S.name === 'Shockburst Rounds', AP = S.name === 'Armour Piercing Rounds', ES = S.name === 'Explosive Shot', FRB = S.name === 'Fragmentation Rounds', GS = S.name === 'Galvanic Shards', HV = S.name === 'High Velocity Rounds', PFR = S.name === 'Permafrost Bolts', PA = S.name === 'Phantasmal Arrow', PLS = S.name === 'Plasma Blast', INS = BURST.has(S.name), RPS = S.name === 'Rapid Shot', ROUND = XS ? XBOLT : SBR ? SBRL : RPS ? RSB : AP ? APR : HV ? HVR : FRB ? FRG : GS ? GSH : PFR ? PFB : PLS ? PLBR : INS ? INC : ES && XSHOT; let xp = (XS || HV || EI && !EW || FTP || FD || FZ || ISO || LA || LS || PA || PLS) && m.position.clone(), sp = HV && [0, 1].map(() => m.position.clone());   // a crossbow's bolt: its colours, muzzle and hit
+    const XS = S.name === 'Crossbow Shot', SBR = S.name === 'Shockburst Rounds', SCA = S.name === 'Shockchain Arrow', AP = S.name === 'Armour Piercing Rounds', ES = S.name === 'Explosive Shot', FRB = S.name === 'Fragmentation Rounds', GS = S.name === 'Galvanic Shards', HV = S.name === 'High Velocity Rounds', PFR = S.name === 'Permafrost Bolts', PA = S.name === 'Phantasmal Arrow', PLS = S.name === 'Plasma Blast', INS = BURST.has(S.name), RPS = S.name === 'Rapid Shot', ROUND = XS ? XBOLT : SBR ? SBRL : RPS ? RSB : AP ? APR : HV ? HVR : FRB ? FRG : GS ? GSH : PFR ? PFB : PLS ? PLBR : INS ? INC : ES && XSHOT; let xp = (XS || HV || EI && !EW || FTP || FD || FZ || ISO || LA || LS || PA || PLS) && m.position.clone(), sp = HV && [0, 1].map(() => m.position.clone());   // a crossbow's bolt: its colours, muzzle and hit
+    if (SCA) { tint(m, SCAL.arrow); m.children[1]?.material.color.copy(fx.color(SCAL.head, 1.5)); }
     if (ROUND) { tint(m, ROUND.trail); m.children[1].material.color.copy(fx.color(ROUND.head, 1.5)); m.children[1].scale.setScalar(.3); if (INS) m.scale.set(.6, .6, 1.8); if (!o.forked && !o.split && !o.back) ROUND.shoot(dx, dz); }
     // Pierce, then Fork, then Chain (calc.js shape): a fractional pierce is a chance, rolled per projectile. The forks
     // part at an angle the data does not give (a look only); they keep the targets already hit and the less damage
@@ -6018,7 +6039,8 @@ export function initScene(el, api) {
       if (cur.detonate) { daBlast(p, cur.detonate); area(p, cur.detonate, { ...cur, detonate: 0 }); }   // Detonating Arrow at maximum stages
       const RS = cur.P.attack && !o.back && cur.dmg?.sum, DR = RS?.attack_projectiles_return_after_piercing_X_times, IB = brokeP && RS?.arrow_projectiles_return_if_they_have_pierced_a_fully_armour_broken_target, RC = !o.back && !o.shard && Math.random() * 100 < (cur.dmg?.stats?.['projectile_return_%_chance'] || 0); if (DR && pierced >= DR || IB || RC || CG === 2) { const l = dist(pp, m.position) || 1; shoot(cur, m.position, (pp.x - m.position.x) / l, (pp.z - m.position.z) / l, { speed, range: l, pierced, back: true }); }   // Ironbound: so if it pierced a target with fully broken armour. Drillneck: it returns to you after piercing that many times
       const SC = hitD && (has(hitD, 'shock') && cur.dmg?.sum?.always_chain_from_shocked_enemies || hitD.curse && flagOf(cur.name, 'always_chain_from_cursed_enemies')) ? 1 : 0;   // Stormchain: it always chains from a Shocked enemy it first hits (once, at least)
-      if ((P.chains || cur.addChains || SC || UL === 1 && !P.explodes && !S.aoe) && hitD) {   // an exploding one explodes rather than chains here
+      if (SCA) { if (hitD) { const lit = litUp(hitD); hit(hitD, cur, how()); if (lit) shockchain(cur, hitD); } }   // its hit consumes the Shock
+      else if ((P.chains || cur.addChains || SC || UL === 1 && !P.explodes && !S.aoe) && hitD) {   // an exploding one explodes rather than chains here
         chain(m.position.clone(), hitD, cur, Math.max(SC, (D.chains || 0) + (cur.addChains || 0) + (UL === 1 ? 1 : 0)), seen, mult());
         // Lightning Arrow: bolts from the one hit to the nearest others in its area ("up to 2 extra targets")
         const by = chest(hitD);
@@ -6075,7 +6097,7 @@ export function initScene(el, api) {
               for (const e of nearest(d.pos, N, e => e !== d && dist(e.pos, d.pos) <= left)) { const l = dist(e.pos, m.position) || 1; shoot(cur, m.position, (e.pos.x - m.position.x) / l, (e.pos.z - m.position.z) / l, { speed, range: left, seen: [d], split: true }); }
             }
             if (slow) hit(d, cur);
-            else if (pierced < pierceN || forked && D.pierceForked || d.st.ignite > 0 && cur.dmg?.sum?.always_pierce_burning_enemies || d.st.ignite > 0 && Math.random() * 100 < (cur.dmg?.sum?.['chance_to_pierce_ignited_enemy_%'] || 0) || !cur.src && dist(d.pos, pp) <= 3 && Math.random() * 100 < (cur.dmg?.sum?.['projectile_chance_to_piece_vs_enemies_within_3m_distance_of_player'] || 0) || !cur.src && d.st.armour > 0 && sheet().pierceBroken) { brokeP ||= d.st.armour > 0; hit(d, cur, how({ pierced })); pierced++; fx.flash(m.position, cur.el, 6, .12, 3); }   // the tree's chance to Pierce enemies within 3 m of you
+            else if (pierced < pierceN || HM && d !== HM && !litUp(d) || forked && D.pierceForked || d.st.ignite > 0 && cur.dmg?.sum?.always_pierce_burning_enemies || d.st.ignite > 0 && Math.random() * 100 < (cur.dmg?.sum?.['chance_to_pierce_ignited_enemy_%'] || 0) || !cur.src && dist(d.pos, pp) <= 3 && Math.random() * 100 < (cur.dmg?.sum?.['projectile_chance_to_piece_vs_enemies_within_3m_distance_of_player'] || 0) || !cur.src && d.st.armour > 0 && sheet().pierceBroken) { brokeP ||= d.st.armour > 0; hit(d, cur, how({ pierced })); pierced++; fx.flash(m.position, cur.el, 6, .12, 3); }   // the tree's chance to Pierce enemies within 3 m of you
             else if (forked < (D.forks || 0) || !forked && Math.random() * 100 < (d.st.freeze > 0 ? cur.dmg?.sum?.['chance_to_fork_from_frozen_enemy_%'] || 0 : 0) + (cur.dmg?.sum?.['projectile_chance_to_fork_%'] || 0)) {   // Flamepierce (above), Freezefork: on Ignited / Frozen enemies
               hit(d, cur, how({ pierced })); q.dead = true; fx.flash(m.position, cur.el, 8, .15, 4);
               const fk = Math.random() * 100 < (cur.dmg?.sum?.['chance_to_fork_extra_projectile_%'] || 0) ? [-1, 0, 1] : [-1, 1];   // the tree's chance for one more when forking
@@ -6106,7 +6128,7 @@ export function initScene(el, api) {
           if (Math.random() < .7) fx.bolt(xp.clone(), V(m.position.x + rnd(-.5, .5), y + rnd(-.4, .4), m.position.z + rnd(-.5, .5)), PLB.bolt, rnd(.15, 1), .02, .4);
           xp = m.position.clone(); }
         else if (ISO) { fx.strip(xp, m.position, o.shard ? .03 : .06, ISHOT.trail, o.shard ? .2 : .5, { a: .8, k: 2.2, y: m.position.y }); xp = m.position.clone(); if (!o.shard && Math.random() < .6) fx.emit(1, { p: m.position, r: .08, v: .2, life: rnd(1, 1.6), size: .035, c: ISHOT.snow, c2: 'white', k: 2, g: .4, drag: 1.5 }); }
-        else if (FZ) { fx.strip(xp, m.position, .06, FZS.trail, .15, { a: .6, k: 1.6, y: m.position.y }); xp = m.position.clone(); if (Math.random() < .6) fx.emit(1, { p: m.position, r: .08, v: .05, life: rnd(1.2, 1.8), size: .035, c: FZS.spark, c2: 'white', k: 2.4, drag: 2 }); } else if (AP) fx.emit(3, { p: m.position, r: .02, v: .05, life: .22, size: .08, c: APR.trail, c2: APR.ring, k: 2.4 }); else if (RPS) rsFly(m); else if (SBR) sbrFly(m); else if (FRB) frgFly(m); else if (INS) incFly(m, dx, dz, ROUND); else if (GS) gsFly(m); else if (FD) { fdFly(m, xp); xp = m.position.clone(); } else if (FTB) fbtFly(m, dt, ftT += dt); else if (ES) { fx.emit(3, { p: m.position, r: .03, v: .1, life: .3, size: .14, c: XSHOT.trail, c2: XSHOT.head, k: 2.4, drag: 1 }); fx.emit(1, { p: m.position, r: .05, v: .3, life: rnd(1.5, 4), size: .035, c: XSHOT.ember, c2: 'white', k: 2.4, g: 1, drag: 1.5 }); } else if (BW) fx.emit(2, { p: m.position, r: .01, v: .05, life: .2, size: .06, c: BOW.trail, k: 1 }); else if (every) ballTrail(m, fi); else if (EW) eowFly(m, dt); else if (FTP) { if (dist(xp, m.position) > .4) { const b = V(m.position.x + rnd(-.25, .25), 0, m.position.z + rnd(-.25, .25)); fx.strip(xp, b, .18, FTH.hot, 8, { a: .6, k: 1.8, y: .03 }); xp = b; } if (Math.random() < dt * 25) fx.bolt(m.position.clone(), V(m.position.x + rnd(-.5, .5), rnd(.2, 1.4), m.position.z + rnd(-.5, .5)), FTH.trail, .1, .02, .25); } else if (EI) { fx.strip(xp, m.position, .05, EOW.core, .2, { a: .9, k: 2.4, y: m.position.y }); xp = m.position.clone(); if (Math.random() < dt * 20) fx.emit(1, { p: m.position, r: .03, v: .2, life: rnd(1.2, 1.8), size: .03, c: EOW.spark, c2: 'white', k: 2.2, drag: 1.5 }); } else if (FB || FS) fbFly(m, dt, FB, FBI); else fx.trail(m.position, cur.el, slow);
+        else if (FZ) { fx.strip(xp, m.position, .06, FZS.trail, .15, { a: .6, k: 1.6, y: m.position.y }); xp = m.position.clone(); if (Math.random() < .6) fx.emit(1, { p: m.position, r: .08, v: .05, life: rnd(1.2, 1.8), size: .035, c: FZS.spark, c2: 'white', k: 2.4, drag: 2 }); } else if (AP) fx.emit(3, { p: m.position, r: .02, v: .05, life: .22, size: .08, c: APR.trail, c2: APR.ring, k: 2.4 }); else if (RPS) rsFly(m); else if (SBR) sbrFly(m); else if (SCA) scaFly(m); else if (FRB) frgFly(m); else if (INS) incFly(m, dx, dz, ROUND); else if (GS) gsFly(m); else if (FD) { fdFly(m, xp); xp = m.position.clone(); } else if (FTB) fbtFly(m, dt, ftT += dt); else if (ES) { fx.emit(3, { p: m.position, r: .03, v: .1, life: .3, size: .14, c: XSHOT.trail, c2: XSHOT.head, k: 2.4, drag: 1 }); fx.emit(1, { p: m.position, r: .05, v: .3, life: rnd(1.5, 4), size: .035, c: XSHOT.ember, c2: 'white', k: 2.4, g: 1, drag: 1.5 }); } else if (BW) fx.emit(2, { p: m.position, r: .01, v: .05, life: .2, size: .06, c: BOW.trail, k: 1 }); else if (every) ballTrail(m, fi); else if (EW) eowFly(m, dt); else if (FTP) { if (dist(xp, m.position) > .4) { const b = V(m.position.x + rnd(-.25, .25), 0, m.position.z + rnd(-.25, .25)); fx.strip(xp, b, .18, FTH.hot, 8, { a: .6, k: 1.8, y: .03 }); xp = b; } if (Math.random() < dt * 25) fx.bolt(m.position.clone(), V(m.position.x + rnd(-.5, .5), rnd(.2, 1.4), m.position.z + rnd(-.5, .5)), FTH.trail, .1, .02, .25); } else if (EI) { fx.strip(xp, m.position, .05, EOW.core, .2, { a: .9, k: 2.4, y: m.position.y }); xp = m.position.clone(); if (Math.random() < dt * 20) fx.emit(1, { p: m.position, r: .03, v: .2, life: rnd(1.2, 1.8), size: .03, c: EOW.spark, c2: 'white', k: 2.2, drag: 1.5 }); } else if (FB || FS) fbFly(m, dt, FB, FBI); else fx.trail(m.position, cur.el, slow);
         if (cur.icetip) { fx.emit(2, { p: m.position, r: .06, v: .4, life: rnd(.2, .4), size: .045, c: ICF.spark, c2: 'white', k: 2.4, drag: 1.5 }); fx.emit(1, { p: m.position, r: .02, v: .05, life: .4, size: .1, c: ICF.glow, c2: ICF.crystal, k: 2, drag: 1 }); }   // Ice-Tipped Arrows' empowered projectile (exert_buff_ice_projectile: cold shards, ice ribbons for 0.4 s)
         if (S.expr && Math.random() < dt * 40) { const p = m.position; fx.emit(1, { p, r: .1, v: .2, life: 2, size: .12, c: EXPR.ice, c2: 'white', k: 2, drag: 1 }); fx.emit(1, { p, r: .2, v: .3, up: .2, life: 3, size: .03, c: 'white', g: 1, drag: 1 }); fx.emit(1, { p: { x: p.x, y: .1, z: p.z }, r: .2, v: .5, up: .3, life: .7, size: .4, grow: 1.6, c: EXPR.kick, smoke: true, a: .3, drag: 1.5 }); }   // Elemental Expression's Icy Wave
         if (DA?.ember) fx.emit(DA.lick ? 3 : 1, { p: m.position, r: .06, v: .3, life: DA.lick ? .5 : 1.2, size: DA.lick ? .14 : .04, c: DA.ember, c2: 'white', k: 2.4, drag: 1 });
@@ -6392,7 +6414,7 @@ export function initScene(el, api) {
     fx.disc(c, R * .8, LBT.scorch, 5, { tex: 'cracks', dark: true, a: .6, hold: .8 });
     shake = Math.max(shake, .03);
   }
-  function rod(S, c) {   // Lightning Rod: stays planted and bursts over its area whenever lightning chains to it
+  function rod(S, c, lodged) {   // lodged: Shockchain Arrow's, no landing burst   // Lightning Rod: stays planted and bursts over its area whenever lightning chains to it
     const g = holder(c), R = S.A, range = fx.decal(c, R, 'outline', S.el, { a: .3, rot: 0 });
     const arrow = fx.arrow(LBT.bolt); arrow.position.y = LRD.top / 2; g.add(arrow); arrow.lookAt(c.x + .2, -5, c.z + .3);
     const tip = V(c.x, LRD.top, c.z);
@@ -6417,6 +6439,7 @@ export function initScene(el, api) {
       touch(by) { if (by.els.includes('lightning') && by.name !== S.name) e.pulse(by); },
       off: () => { range.remove(); fx.ball({ x: c.x, y: .4, z: c.z }, .4, LRD.light, .15, 2);
         fx.emit(6, { p: { x: c.x, y: .4, z: c.z }, r: .1, v: 1.5, up: 2, life: 1.5, size: .08, c: LBT.bolt, g: 9, drag: .5 }); } });
+    if (lodged) return;
     lrImpact(c); lrNova(c, R); area(c, R, { ...S, self: e }, { noTouch: true });
     if (Math.random() * 100 < (S.dmg?.stats?.['lightning_rod_%_chance_for_additional_burst_on_landing'] || 0)) later(.25, () => { lrNova(c, R); area(c, R, { ...S, self: e }, { noTouch: true }); });   // its quality: another burst where it lands
   }
@@ -7947,7 +7970,7 @@ export function initScene(el, api) {
     },
     chain(S) {
       const d = near(S.at, SIM.snap) || near(S.at, 6, e => dist(e.pos, S.from) <= SIM.castRange), h = hand(), n = (sh(S).chains || 0) + (S.addChains || 0);   // Arc's chains from a Lightning Infusion
-      if (d) { chain(h, d, S, n); shockchain(S, d); }
+      if (d) chain(h, d, S, n);
       else { fx.bolt(h, V(S.at.x, .1, S.at.z), S.el, .18); pop(S.at, .6, S.el); touch(S.at, .6, S); }
     },
     rain(S) {
