@@ -407,7 +407,7 @@ export function initScene(el, api) {
     : s === 'immobilised' ? ['freeze', 'stun', 'electrocute', 'pin'].some(k => d.st[k] > 0) : d.st[s] > 0;
   const markOff = d => { const M = d.mark; d.mark = null; trigger(M.S, 'mark', d); if (M.bomb) bombed(M, d.pos); };   // a Mark activated
   const uniqueMore = (d, pct) => d.stat.rarity === 'unique' ? 1 + (pct || 0) / 100 : 1;   // a "more if created from a Unique" stat
-  const consume = (d, S, s) => { clear(d, s); d.imm[s] = IMMUNE; pay(d, S, s, true); };   // a state consumed
+  const consume = (d, S, s) => { clear(d, s); d.imm[s] = IMMUNE; pay(d, S, s, true); if (['freeze', 'shock', 'ignite', 'armour'].includes(s)) shardScav(); };   // a state consumed
   const clear = (d, s) => { if (s === 'curse') d.curse = d.hexes = null; else if (s === 'mark') d.mark = null; else d.st[s] = 0; };
   const chest = d => V(d.pos.x, 1.2 * d.sc, d.pos.z);
   const over = d => ({ x: d.pos.x, y: 2.05 * d.sc + 1.05, z: d.pos.z });   // above the name plate
@@ -1534,7 +1534,7 @@ export function initScene(el, api) {
       if (ready && time - ringAt >= .5) { ringAt = time; fx.ring({ x: q.x, z: q.z }, .05, .3, C[3], .5, { a: .5, y: q.y }); }
     }, off: () => flare(m.position, .5, .7, false) }));
   }
-  const SKIN = { silver: 0x9daaff, lightning: 0x4d59ff, INT: 0x0e1fff, DEX: 0x32ff26, STR: 0xff2020, elemental: 0xa180ff, necro: 0xadff99, eshield: 0x59abff, bloodrage: 0xff5959, fire: 0xff7426, cold: 0x73abff };
+  const SKIN = { phys: 0xff896c, silver: 0x9daaff, lightning: 0x4d59ff, INT: 0x0e1fff, DEX: 0x32ff26, STR: 0xff2020, elemental: 0xa180ff, necro: 0xadff99, eshield: 0x59abff, bloodrage: 0xff5959, fire: 0xff7426, cold: 0x73abff };
   const SURGE = { lightning: 0xb6daff, chaos: 0xa262ff, fire: 0xffccaa, necro: 0xb3ffba }, STAR = 0x8080ff;
   const CAST_ON = { 'Cast on Block': ['lightning', 'lightning'], 'Cast on Charm Use': ['lightning', 'lightning'], "Thundergod's Wrath": ['lightning', 'lightning'],
     'Cast on Critical': ['INT', 'chaos'], 'Cast on Dodge': ['DEX', 'chaos'], 'Cast on Elemental Ailment': ['elemental', 'fire'], 'Cast on Minion Death': ['necro', 'necro'],
@@ -1544,8 +1544,9 @@ export function initScene(el, api) {
   // activate_silver.epk, activationSilver_skin 1.23 / 1.33 / 2), Overwhelming Presence (OverwhelmingPressureActivation:
   // activate_silver.epk), Combat Frenzy (combat_frenzy_activation: activate_DEX.epk),
   // Ghost Dance (ghost_dance_reserve: activate_eshield.epk), Sacrifice (HarvesterActivation: activate_necro.epk),
-  // Savage Fury (WildBeastActivation: activate_bloodrage.epk, activationBloodRage_skin 2 / 0.2 / 0.2)
-  const ACTIVATE = { 'Charge Regulation': 'silver', 'Overwhelming Presence': 'silver', 'Combat Frenzy': 'DEX', 'Ghost Dance': 'eshield', Sacrifice: 'necro', 'Savage Fury': 'bloodrage' };
+  // Savage Fury (WildBeastActivation: activate_bloodrage.epk, activationBloodRage_skin 2 / 0.2 / 0.2), Shard Scavenger
+  // (ShardDespoilerActivation: activate_phys.epk, activationPhys_skin 2 / 0.5 / 0.3)
+  const ACTIVATE = { 'Charge Regulation': 'silver', 'Overwhelming Presence': 'silver', 'Combat Frenzy': 'DEX', 'Ghost Dance': 'eshield', Sacrifice: 'necro', 'Savage Fury': 'bloodrage', 'Shard Scavenger': 'phys' };
   // Ghost Dance losing a Ghost Shroud (GhostDanceRecover: ES_restoration.epk, its skin 0.33 / 0.66 / 1): a zoom for
   // 0.15 s, a sphere for 0.18 s and its core drawn in for 0.3 s at your chest. note: sizes and counts are the scene's
   const GHOST = 0x54a8ff;
@@ -1553,6 +1554,27 @@ export function initScene(el, api) {
     const c = V(pp.x, 1.2, pp.z);
     fx.flash(pp, GHOST, 6, .18, 4); fx.glow(c, 1.4, GHOST, .3, 2.5); fx.ring(pp, 1.2, .1, GHOST, .3, { a: .7, y: 1.2 });
     fx.emit(14, { p: c, r: .9, v: -3, life: .3, size: .05, c: GHOST, c2: 'white', k: 2.4 });
+  }
+  // Shard Scavenger: while it is on, Consuming Freeze, Shock, Ignite or Fully Broken Armour on an enemy, at most once per
+  // its secondary duration, reloads your crossbow, restores one cooldown use of each Grenade skill and for its duration
+  // your crossbow attacks consume no bolts (its description; shard_despoiler_crossbow_not_consume_bolts). Its look
+  // (reservation_ammoretrieve): 25 spent bolt casings springing off you for 0.3 s, bouncing for 0.5-1 s (ammoCartridge:
+  // boltShell, ammo_R 8 / 6.88 / 4, its glint ammo_R2 4 / 2.79 / 1.36), your weapon lit while it lasts (weaponGlow_Skin
+  // 6 / 4.52 / 1.6). note: its secondary duration taken as the gem gives it; the casings' size and spread the scene's
+  const SCAV = { shell: 0xffefbc, glint: 0xffd99e, glow: 0xffe18d };
+  function shardScav() {
+    const X = onS('Shard Scavenger'); if (!X || time < me.scavCd) return;
+    me.scavCd = time + (X.dmg?.stats?.base_secondary_skill_effect_duration || 0) / 1000;
+    for (const k in clips) delete clips[k];
+    api.build().gems.forEach((g, j) => { const R = base(j)?.kind === 'grenade' && cdReady[base(j).name]; if (R?.length) { R.sort((a, b) => a - b); R.shift(); } });
+    me.scavUntil = time + durOf(X); setBuff({ label: X.label, name: X.name, c: css(SCAV.glow), s: durOf(X) }); say(t('{0}: crossbow reloaded', X.label), SCAV.glow);
+    const H = hand(); fx.glow(H, .5, SCAV.glint, .3, 2.4);
+    for (let i = 0; i < 25; i++) later(rnd(0, .3), () => fx.emit(1, { p: { x: pp.x + rnd(-.15, .15), y: 1.1, z: pp.z + rnd(-.15, .15) }, r: .05, v: 1.6, up: 2.5, life: rnd(.5, 1), size: .09, c: SCAV.shell, c2: SCAV.glint, k: 2.6, g: 9, drag: .3 }));
+  }
+  function scavLook(dt) {
+    if (!(time < me.scavUntil)) return;
+    const H = hand(); if (Math.random() < dt * 12) fx.glow(H, .55, SCAV.glow, .25, 2.6);
+    if (Math.random() < dt * 6) fx.emit(1, { p: H, r: .12, v: .1, up: .2, life: .4, size: .05, c: SCAV.glow, c2: 'white', k: 2.6, drag: 1 });
   }
   function metaOn(k) {
     const a = CAST_ON[k]?.[0] || ACTIVATE[k], col = SKIN[a], c = V(pp.x, 1.2, pp.z);
@@ -12408,7 +12430,7 @@ export function initScene(el, api) {
       // Rapid Casting III: its cast speed per different spell you cast in the last eight seconds
       / (1 + new Set(used.filter(u => u.spell && time - u.t <= 8).map(u => u.name)).size * (b.P.spell && b.dmg?.sum?.['cast_speed_+%_per_num_unique_spells_cast_in_last_8_seconds'] || 0) / 100);
     const LL = sheet().lament?.life;   // The Last Lament: life sacrificed to not consume the last bolt
-    if (c && b.name !== 'Hailstorm Rounds' && !(Math.random() < c.keep) && (clips[b.name] = (clips[b.name] ?? c.bolts) - 1) <= 0 && !(LL && me.life > LL && (me.life -= LL, clips[b.name] = 1))) { clips[b.name] = c.bolts; t += c.reload; reloads.push({ t: time + t, n: c.bolts }); gemini(); while (reloads[0]?.t < time - 8) reloads.shift(); }
+    if (c && b.name !== 'Hailstorm Rounds' && !(time < me.scavUntil) /* Shard Scavenger's buff */ && !(Math.random() < c.keep) && (clips[b.name] = (clips[b.name] ?? c.bolts) - 1) <= 0 && !(LL && me.life > LL && (me.life -= LL, clips[b.name] = 1))) { clips[b.name] = c.bolts; t += c.reload; reloads.push({ t: time + t, n: c.bolts }); gemini(); while (reloads[0]?.t < time - 8) reloads.shift(); }
     // "up to +X seconds to Total Attack Time based on distance travelled" (Leap Slam, Molten Crash, Devour): by the share of
     // its range it just travelled; Devour's less attack speed on a near target, more on a far one
     // note: a leap's range is the scene's; Devour's near and far are not in the data: near within reach, far when it dashes
@@ -14022,7 +14044,7 @@ export function initScene(el, api) {
     const W = c.ward || 0; if (W !== me.maxW) { me.ward = me.maxW ? me.ward / me.maxW * W : W; me.maxW = W; }
     if (me.ward < W && !(time < me.reprieve?.until)) me.ward = Math.min(W, me.ward + W * WARD_REGEN / 100 * dt);   // none while Runic Reprieve is on; overflowed ward stays
     if (me.heat && time - me.heatAt > c.heat.delay) me.heat = Math.max(0, me.heat - dt / c.heat.rate);   // Heat cools off
-    leylines(dt); bells(dt); resonance(dt); withering(dt); mirrors(dt); fate(); jade(dt); if (me.locust && !me.sprint && time - me.locustAt > (onS("Queen's Procession")?.dmg.stats.active_skill_heavy_stun_decay_after_action_delay_ms ?? 0) / 1000) me.locust = 0; qpLook(dt); robLook(dt); rqLook(dt); rrLook(dt); rtLook(dt); sfLook(dt); spLook(dt); rmTick(dt); boils(); heartIce(); attrition(dt); malice(); regulation();
+    leylines(dt); bells(dt); resonance(dt); withering(dt); mirrors(dt); fate(); jade(dt); if (me.locust && !me.sprint && time - me.locustAt > (onS("Queen's Procession")?.dmg.stats.active_skill_heavy_stun_decay_after_action_delay_ms ?? 0) / 1000) me.locust = 0; qpLook(dt); robLook(dt); rqLook(dt); rrLook(dt); rtLook(dt); sfLook(dt); spLook(dt); scavLook(dt); rmTick(dt); boils(); heartIce(); attrition(dt); malice(); regulation();
     if (time < me.wildUntil) me.life = Math.max(1, me.life - me.maxL * me.wildLoss / 100 / 60 * dt);   // Savage Fury's frenzy
     const TRF = onS('Temporal Rift')?.dmg?.stats;
     if (TRF && time - (me.riftAt ?? -99) >= TRF.temporal_rift_snapshot_interval / 1000) {
