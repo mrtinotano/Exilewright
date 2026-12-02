@@ -6704,10 +6704,10 @@ export function initScene(el, api) {
   }
   // Raise Zombie's look (necromancer_raisezombie; its tutorial video). Each corpse consumed (corpseConsume_AoE, corpseConsumption):
   // cursed ground under it for 1.25 s (0.035 / 0 / 0), a blur wave for 0.6 s, chunks of meat for 2-6 s, bone pieces for
-  // 3-7 s (1 / 0.9 / 0.83) and blood dripping for 4-6 s; the zombie (ZombieSkinrework01's skin) climbs out of the ground
+  // 3-7 s (1 / 0.9 / 0.83) and blood dripping for 4-6 s; the zombie (ZombieSkinrework01's skin, its colour map's lightest) climbs out of the ground
   // dripping blood (zombieEmerge_bloodDrips: 12 drips for 2-3 s, its flesh forming for 0.6-1.15 s), and sinks back into it
   // when it goes (zombieSink). note: how fast it climbs and sinks, and the counts, are the scene's
-  const RZ = { cursed: 0x350000, blood: 0x390000, bone: 0xfff4ea, skin: 0x56403a, meat: 0x5a1612 };
+  const RZ = { cursed: 0x350000, blood: 0x390000, bone: 0xfff4ea, skin: 0x705552, meat: 0x5a1612 };
   function rzConsume(p) {
     fx.disc(p, 1.3, RZ.cursed, 1.25, { dark: true, a: .7, tex: 'patch', hold: .6, y: .03 }); fx.ring(p, .2, 1.3, 'white', .6, { a: .2 });
     fx.shatter(p, { n: 14, c: RZ.meat, e: 0, life: [2, 6] }); fx.shatter(p, { n: 4, c: RZ.bone, e: 0, life: [3, 7] });
@@ -6717,7 +6717,7 @@ export function initScene(el, api) {
     let skin;
     return {
       start(f) {
-        skin = new THREE.MeshStandardMaterial({ color: RZ.skin, roughness: .9, flatShading: true });
+        skin = new THREE.MeshStandardMaterial({ color: RZ.skin, emissive: RZ.skin, emissiveIntensity: .5, roughness: .9, flatShading: true });   // lit up a little to read on the dark ground (the user's ask, 2026-12-02)
         f.group.children.forEach(c => { if (c.isMesh && c.material?.metalness > .5) c.visible = false; else if (c.isMesh && !c.userData.plate) c.material = skin; c.userData.y0 ??= c.position.y; c.position.y = c.userData.y0 - 1.6; });   // flesh, no weapon, under the ground
         const q = { x: f.group.position.x, y: .4, z: f.group.position.z };
         fx.emit(10, { p: q, r: .25, v: .6, up: 1.2, life: rnd(.6, 1.15), size: .12, c: RZ.meat, c2: RZ.blood, drag: 1 });
