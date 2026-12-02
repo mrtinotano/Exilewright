@@ -3833,14 +3833,19 @@ export function initScene(el, api) {
       }
       m.position.set(p.x - c.x, 0, p.z - c.z); m.rotation.y = Math.atan2(-uz, ux); m.scale.y = .01; g.add(m);
       const q = { p, r, m, up: Math.abs(i - (n - 1) / 2) * ex, life: st.shield_wall_maximum_life || 1,
-        hurt(n) { shwHit(p); if ((this.life -= n) <= 0) blow(this, time - born < .5 ? 1 + (st['shield_wall_damage_+%_final_for_first_500_ms_when_not_killed_by_self'] || 0) / 100 : 1); } };
+        hurt(n) {
+          fx.emit(4, { p: { x: p.x, y: .8, z: p.z }, r: .4, v: 1.5, up: 1.5, life: rnd(.5, 1), size: .05, c: SHW.soil, k: 1, g: 9, drag: .5 });   // its debris and dust
+          fx.emit(2, { p: { x: p.x, y: .6, z: p.z }, r: .4, v: .3, up: .3, life: rnd(1.25, 3.25), size: .4, grow: 1.8, c: SHW.dust, smoke: true, a: .2, drag: 1.5 });
+          if ((this.life -= n) <= 0) blow(this, time - born < .5 ? 1 + (st['shield_wall_damage_+%_final_for_first_500_ms_when_not_killed_by_self'] || 0) / 100 : 1); } };
       later(q.up, () => shwRise(p, w));
       return q;
     });
     const blow = (q, mult) => { if (q.life === -1) return; q.life = -1; q.m.visible = false; shwBlow(q.p, r, nx, nz); area(q.p, r, { ...S, mult: S.mult * mult }); if (segs.every(x => x.life === -1)) e.dead = true; };
     const e = thing(g, dur, { name: S.name, earth: S, segs, a, b, near: p => segDist(p, a, b),
       tick() { for (const q of segs) q.m.scale.y = Math.min(1, Math.max(.01, (time - born - q.up) / .15)); },   // rising
-      end() { for (const q of segs) if (q.life !== -1) shwCrumble(q.p); },
+      end() { for (const { p, life } of segs) if (life !== -1) {   // crumbling
+        fx.emit(12, { p: { x: p.x, y: .3, z: p.z }, r: .8, h: .8, v: .4, up: .3, life: rnd(2, 4), size: .5, grow: 2, c: SHW.soil, smoke: true, a: .35, drag: 1.2 });
+        fx.shatter(p, { n: 8, c: SHW.stone, e: 0, life: [2, 4] }); } },
       shatter(how) { say(t('{0} shatters', S.label), 'dust'); for (const q of segs) blow(q, how === 'slam' ? 1 + (st['shield_wall_damage_+%_final_when_slammed'] || 0) / 100 : 1); } });
   }
   function shwRise(p, w) {
@@ -3848,14 +3853,6 @@ export function initScene(el, api) {
     fx.emit(10, { p: { x: p.x, y: .1, z: p.z }, r: w * .45, v: .8, flat: true, life: rnd(1.5, 2.75), size: .45, grow: 2, c: SHW.soil, smoke: true, a: .35, drag: 1.5 });
     fx.emit(6, { p: { x: p.x, y: .4, z: p.z }, r: w * .4, v: .3, up: .8, life: rnd(.5, 2), size: .35, grow: 1.8, c: SHW.dust, smoke: true, a: .25, drag: 1.2 });
     fx.shatter(p, { n: 6, c: SHW.stone, e: 0, life: [4, 8] });   // small rocks
-  }
-  function shwHit(p) {
-    fx.emit(4, { p: { x: p.x, y: .8, z: p.z }, r: .4, v: 1.5, up: 1.5, life: rnd(.5, 1), size: .05, c: SHW.soil, k: 1, g: 9, drag: .5 });   // its debris
-    fx.emit(2, { p: { x: p.x, y: .6, z: p.z }, r: .4, v: .3, up: .3, life: rnd(1.25, 3.25), size: .4, grow: 1.8, c: SHW.dust, smoke: true, a: .2, drag: 1.5 });
-  }
-  function shwCrumble(p) {
-    fx.emit(12, { p: { x: p.x, y: .3, z: p.z }, r: .8, h: .8, v: .4, up: .3, life: rnd(2, 4), size: .5, grow: 2, c: SHW.soil, smoke: true, a: .35, drag: 1.2 });
-    fx.shatter(p, { n: 8, c: SHW.stone, e: 0, life: [2, 4] });
   }
   function shwBlow(p, R, nx, nz) {
     const q = { x: p.x, y: .8, z: p.z }, f = { x: p.x + nx * .6, y: .8, z: p.z + nz * .6 };
