@@ -14094,7 +14094,6 @@ export function initScene(el, api) {
   });
 
   lay();
-  window.__sim = { ground, get grounds() { return grounds; }, infRemnant, press, release, get frags() { return frags; }, get logs() { return logs; }, defNow, hurt, barkOff() { barkK = 0; }, barkU, tog, roll, surgeGain, get objs() { return objs; }, size(w, h) { size.w = el.clientWidth; size.h = el.clientHeight; renderer.setSize(w, h, false); composer?.setSize(w, h); cam.aspect = w / h; cam.updateProjectionMatrix(); fx.setViewport(h, cam.fov); }, dom, player, go(x, z) { goal = { x, z }; }, charges, me, fx, K, cursor, pp, cam, camS, tpl, place, wipe, use, byName, base, get dummies() { return dummies; }, get time() { return time; }, tick(s, d = 1 / 60) { for (let k = 0; k < s / d; k++) { time += d; step(d); } ret.circle.visible = ret.strip.visible = ret.sector.visible = false; const vw = this.view; if (vw) { cam.position.x += vw.x; cam.position.z += vw.z; cam.lookAt(camT.x + vw.x, 1, camT.z + vw.z); cam.updateMatrixWorld(); } composer ? composer.render(0) : renderer.render(scene, cam); } };   // TEMP-DEBUG
   return {
     select: i => select(i, false),
     selected: () => sel,
