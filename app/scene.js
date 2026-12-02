@@ -3750,15 +3750,12 @@ export function initScene(el, api) {
     for (let n = st.shockchain_arrow_X_additional_chains_on_first_hitting_shocked_or_electrocuted_enemy; n > 0; n--) {   // each Chain at the arrow's speed
       const e = near(at.pos, sh(S).chainRange || SIM.chainRange, e => !seen.has(e)); if (!e) break;
       const from = at; seen.add(e); T += dist(from.pos, e.pos) / (S.G.speed || SIM.projSpeed); at = e;
-      later(T, () => { scaChain(chest(from), chest(e)); if (!e.dead) { hit(e, S); wave(e); } });
+      later(T, () => { const a = chest(from), b = chest(e); fx.strip(a, b, .05, SCAL.chain, .3, { a: .8, k: 2.6, y: a.y }); fx.glow(b, .3, SCAL.head, .1, 2.6); if (!e.dead) { hit(e, S); wave(e); } });
     }
     const c = { x: at.pos.x, z: at.pos.z };
     later(T, () => { limit(o => o.rod && o.name === S.name, st.number_of_lightning_rods_allowed, S); rod(S, c, true); });
   }
   function scaFly(m) { fx.emit(1, { p: m.position, r: .02, v: .05, life: .15, size: .07, c: SCAL.trail, c2: SCAL.head, k: 2.6, drag: 1 }); }
-  function scaChain(a, b) {   // the arrow on to the next
-    fx.strip(a, b, .05, SCAL.chain, .3, { a: .8, k: 2.6, y: a.y }); fx.glow(b, .3, SCAL.head, .1, 2.6);
-  }
   function scaWave(c, R) {
     const q = { x: c.x, y: .9, z: c.z };
     fx.ring(c, .2, R, SCAL.ring, .3, { a: .5, k: 1.6 }); fx.ball(q, R * .3, SCAL.head, .5, .3);
