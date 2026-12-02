@@ -788,7 +788,8 @@ export function initScene(el, api) {
     if (d.agony && S.src !== 'agony' && (d.agony.n += total * d.agony.pct / 100) >= d.life) agonyEnds(d);   // Inevitable Agony
     // Shattering Palm: its hit coats the enemies in its area with shards; once they take its threshold of damage, they
     // shatter in its explosion. note: how long the shards last is not in the data, until they shatter here
-    if (d.shards && (d.shards.left -= total) <= 0) { const X = partOf(d.shards.S, 'ShatteringPalmExplosionPlayer'); d.shards = null; boom({ x: d.pos.x, z: d.pos.z }, X.A, { ...X, src: 'trigger' }); }
+    if (d.shards && (d.shards.left -= total) <= 0) { const X = partOf(d.shards.S, 'ShatteringPalmExplosionPlayer'), c = { x: d.pos.x, z: d.pos.z }; d.shards = null; spaBomb(c, X.A); area(c, X.A, { ...X, src: 'trigger' }); }
+    else if (d.shards) spaCrack(d);
     const SP = !S.src && S.dmg?.stats?.shattering_palm_debuff_damage_threshold;
     if (SP) for (const e of inside(d.pos, S.A)) e.shards = { S, left: SP };
     // Living Bomb: its seed bursts once the damage dealt to the enemy reaches its share of the enemy's ailment threshold
@@ -3005,6 +3006,60 @@ export function initScene(el, api) {
   function kpWhiff(dx, dz) {
     const h = { x: pp.x + dx * .7, y: 1.2, z: pp.z + dz * .7 };
     fx.glow(h, 1.1, KP.fade, 1, 1.8); fx.emit(10, { p: h, r: .3, v: .4, life: .5, size: .1, c: KP.fade, c2: 'white', k: 1.8, drag: 2 });
+  }
+  // Shattering Palm's look (monk_shatteringpalm; its tutorial video). Its palm surges pale blue as you strike
+  // (ShatteringPalmSurge: palmChargeARM, palmCharged_Trail), a pale ghost of you along its dash (ShatteringPalmDash:
+  // dashGhost). Its hit (ShatteringPalmHit: shatteringPalm_Hit.pet) a flash for 0.2 s, 8 spikes for 0.115-0.165 s, an
+  // oomph for 0.675 s and 256 flakes of snow for 0.375-0.625 s. The enemies it coats (ShatteringPalmBomb: iceBomb.ao,
+  // shatteringBomb_SURFACE; ShatteringPalmChill: shatterBomb_ChillSkin01) carry a cluster of ice on their head and a
+  // chilled skin; hit while coated (ShatteringPalmImpact: bombHit.ao) mist for 2.65 s and splinters for 4-8 s. Shattered
+  // (ShatteringPalmExplode: shatteringBombExplosion.pet) a flash for 0.135-0.21 s, spikes for 0.4 s, a gust for 0.675 s, a
+  // blur for 0.235 s, shrapnel for 0.2 s, a cold burst for 0.49-0.56 s, 6 frost mists for 2.65 s, a smoke wave for 1.3 s
+  // and snow for 3.75-6.25 s. Swung at the air (ShatteringPalmEmpty: palm_Empty.ao) its energy dissipates for 1 s with a
+  // shimmer for 0.5 s and mist for 2.65 s. Colours: their look-ups. note: the cluster of ice is the scene's glow (no
+  // models here); sizes and counts the scene's
+  const SPALM = { arm: 0xced9ff, ghost: 0xe1e9ff, flash: 0xb5d5ff, spike: 0xd3e3ff, oomph: 0xdae7ff, spiky: 0xd3ddff, shrap: 0x77bbff, snow: 0xf0f7ff, mist: 0xb0b2b7, skin: [.03, .07, .12] };
+  function spaPalm(dx, dz) {
+    const h = { x: pp.x + dx * .5, y: 1.2, z: pp.z + dz * .5 };
+    fx.glow(h, .6, SPALM.arm, .3, 2.4); fx.emit(8, { p: h, r: .12, v: .6, life: .35, size: .06, c: SPALM.arm, c2: 'white', k: 2.4, drag: 2 });
+  }
+  function spaDash(a, b) {
+    const l = dist(a, b) || 1, dx = (b.x - a.x) / l, dz = (b.z - a.z) / l;
+    for (let i = 0; i < 4; i++) { const k = i / 4, q = { x: a.x + (b.x - a.x) * k, z: a.z + (b.z - a.z) * k };
+      fx.strip({ x: q.x - dx * .15, z: q.z - dz * .15 }, { x: q.x + dx * .15, z: q.z + dz * .15 }, .35, SPALM.ghost, .25 + k * .15, { a: .15, k: 1.4, y: 1 }); }
+    fx.strip(a, b, .2, SPALM.ghost, .3, { a: .12, k: 1.4, y: 1 });
+  }
+  function spaHit(p, dx, dz) {
+    const q = { x: p.x - dx * .3, y: 1.1, z: p.z - dz * .3 };
+    fx.flash(q, SPALM.flash, 3, .2, 3); fx.ball(q, .5, SPALM.oomph, .675, .6);
+    for (let i = 0; i < 8; i++) { const a = rnd(TAU), r = rnd(.6, 1.1); fx.streak(V(q.x, q.y, q.z), V(q.x + Math.sin(a) * r, q.y + rnd(-.4, .6), q.z + Math.cos(a) * r), SPALM.spiky, rnd(.115, .165), .04, 1); }
+    fx.emit(256, { p: q, r: .3, v: 2.5, up: .6, life: rnd(.375, .625), size: .025, c: SPALM.snow, c2: 'white', k: 2, drag: 2 });
+    shake = Math.max(shake, .04);
+  }
+  function spaWhiff(dx, dz) {
+    const h = { x: pp.x + dx * .7, y: 1.2, z: pp.z + dz * .7 };
+    fx.glow(h, .8, SPALM.arm, 1, 1.4); fx.ball(h, .3, SPALM.flash, .5, .6);
+    fx.emit(6, { p: h, r: .3, v: .2, up: .2, life: 2.65, size: .4, grow: 1.6, c: SPALM.mist, smoke: true, a: .25, drag: 1.5 });
+  }
+  function spaCoated(d, dt) {   // the cluster of ice on a coated enemy's head
+    const q = { x: d.pos.x, y: 1.75 * d.sc, z: d.pos.z };
+    if (Math.random() < dt * 20) fx.glow(q, .3, SPALM.spike, .15, 2.6);
+    if (Math.random() < dt * 6) fx.emit(1, { p: q, r: .12, v: .2, up: .1, life: rnd(.4, .8), size: .03, c: SPALM.snow, c2: 'white', k: 2.4, g: .5, drag: 1.5 });
+  }
+  function spaCrack(d) {   // hit while coated
+    const q = { x: d.pos.x, y: 1.6 * d.sc, z: d.pos.z };
+    fx.emit(3, { p: q, r: .2, v: .2, up: .2, life: 2.65, size: .3, grow: 1.6, c: SPALM.mist, smoke: true, a: .2, drag: 1.5 });
+    fx.emit(4, { p: q, r: .1, v: 1.2, up: 1, life: rnd(4, 8), size: .03, c: SPALM.shrap, c2: 'white', k: 2, g: 6, drag: .5 });
+  }
+  function spaBomb(c, R) {
+    const q = { x: c.x, y: 1, z: c.z };
+    fx.flash(q, SPALM.flash, 4 + R * 2, rnd(.135, .21), 3 + R); fx.glow(q, R * .35, SPALM.spike, .4, 2);
+    fx.ball(q, R * .4, SPALM.spike, .675, .7); fx.ball(q, R * .25, SPALM.flash, .235, .6); fx.ring(c, .2, R, SPALM.flash, rnd(.49, .56), { a: .7, y: .4 });
+    fx.emit(48, { p: q, r: .15, v: R * 5, up: 1, life: .2, size: .04, c: SPALM.shrap, c2: 'white', k: 2.6, drag: 2 });   // its shrapnel
+    fx.emit(6, { p: { x: c.x, y: .6, z: c.z }, r: R * .4, v: .3, up: .2, life: 2.65, size: R * .5, grow: 1.6, c: SPALM.mist, smoke: true, a: .35, drag: 1.5 });   // its frost mists
+    fx.emit(24, { p: { x: c.x, y: .3, z: c.z }, r: R * .3, v: R * .9, flat: true, life: 1.3, size: R * .3, grow: 1.6, c: SPALM.mist, smoke: true, a: .3, drag: 1.5 });   // its smoke wave
+    fx.emit(Math.ceil(R * 14), { p: q, r: R * .7, v: .3, up: .6, life: rnd(3.75, 6.25), size: .04, c: SPALM.snow, c2: 'white', k: 2, g: .3, drag: 1.5 });   // its snow
+    shake = Math.max(shake, .06);
   }
   // Killing Palm, Crushing Fear, Cull The Weak: the enemies around you they can Cull are highlighted (their description),
   // a blue soul over each (monk_killingpalm culling_indicator.ao: cullSoul.pet's core 0.35 / 0.65 / 4, its flames rising
@@ -8401,7 +8456,7 @@ export function initScene(el, api) {
       const P = S.P, reach = strikeR(S), FL = S.dmg?.stats?.flicker_strike_additional_flickers_from_power_charges, n = S.times || (FL ? 1 + S.spent * FL : P.dash ? Math.max(1, S.spent) : 1);   // Flicker Strike: its more strikes per Power Charge
       const first = S.src ? near(S.at, 1) : near(S.at, SIM.snap, e => dist(e.pos, pp) <= reach);
       const IS = S.name === 'Ice Strike' && (S.final ? 3 : me.seq?.[S.name]?.n || 1);
-      if (!first) return IS ? istSwing(S.dx, S.dz, IS) : S.name === 'Killing Palm' ? kpWhiff(S.dx, S.dz) : S.name === 'Primal Strikes' ? prsStrike(S, { x: pp.x + S.dx * reach, z: pp.z + S.dz * reach }, S.dx, S.dz) : S.name === 'Punch' ? punchJab({ x: pp.x + S.dx * reach, z: pp.z + S.dz * reach }, S.dx, S.dz) : ['Mace Strike', 'Quarterstaff Strike'].includes(S.name) ? maceSwing(S, S.dx, S.dz) : ['Axe Slash', 'Dagger Stab'].includes(S.name) ? null : slash(S, S.dx, S.dz);   // nothing in reach: swings at the air
+      if (!first) return IS ? istSwing(S.dx, S.dz, IS) : S.name === 'Killing Palm' ? kpWhiff(S.dx, S.dz) : S.name === 'Shattering Palm' ? spaWhiff(S.dx, S.dz) : S.name === 'Primal Strikes' ? prsStrike(S, { x: pp.x + S.dx * reach, z: pp.z + S.dz * reach }, S.dx, S.dz) : S.name === 'Punch' ? punchJab({ x: pp.x + S.dx * reach, z: pp.z + S.dz * reach }, S.dx, S.dz) : ['Mace Strike', 'Quarterstaff Strike'].includes(S.name) ? maceSwing(S, S.dx, S.dz) : ['Axe Slash', 'Dagger Stab'].includes(S.name) ? null : slash(S, S.dx, S.dz);   // nothing in reach: swings at the air
       if (flagOf(S.name, 'cannot_gain_power_charges_during_skill')) me.noPower = time + n * .13;   // Flicker Strike, for its strikes
       if (FL && S.spent) fx.glow({ x: pp.x, y: 1.2, z: pp.z }, 1.4, FLK.surge, .4, 2.4);
       // Rake: up to its more damage by the distance travelled, its whole at its dash range (its text)
@@ -8411,17 +8466,18 @@ export function initScene(el, api) {
         const past = dist(d.pos, pp) - meleeR(S) - SIM.body; let mv = 0;
         if (P.dash || past > 0) {   // strikes that carry you to the target, or step to it
           const a = Math.atan2(pp.x - d.pos.x, pp.z - d.pos.z) + (k ? rnd(-2, 2) : 0), q = { x: d.pos.x + Math.sin(a) * 1.1, z: d.pos.z + Math.cos(a) * 1.1 };
-          if (S.name === 'Crushing Fear') cfDash(pp, q); else if (S.name === 'Cull The Weak') ctwLunge(pp, q); else if (FL) flkFlick(pp, q); else if (S.name === 'Hand of Chayula') hocDash(pp, q); else if (S.name === 'Killing Palm') kpDash(pp, q); else if (S.name === 'Rake') rkDash(pp, q); else if (P.dash || past > stepR(S)) fx.bolt(V(pp.x, 1, pp.z), V(q.x, 1, q.z), S.el, .2, .04, .1);
+          if (S.name === 'Crushing Fear') cfDash(pp, q); else if (S.name === 'Cull The Weak') ctwLunge(pp, q); else if (FL) flkFlick(pp, q); else if (S.name === 'Hand of Chayula') hocDash(pp, q); else if (S.name === 'Killing Palm') kpDash(pp, q); else if (S.name === 'Shattering Palm') spaDash(pp, q); else if (S.name === 'Rake') rkDash(pp, q); else if (P.dash || past > stepR(S)) fx.bolt(V(pp.x, 1, pp.z), V(q.x, 1, q.z), S.el, .2, .04, .1);
           mv = dist(pp, q); pp.x = q.x; pp.z = q.z;
         }
         const dx = d.pos.x - pp.x, dz = d.pos.z - pp.z, l = Math.hypot(dx, dz) || 1, Y = FD ? { ...S, mult: S.mult * (1 + FD * Math.min(1, mv / (sh(S).dash || SIM.dashRange)) / 100) } : S;
         if (S.name === 'Rake') rkSlash(d, dx / l, dz / l);
-        facing = Math.atan2(dx, dz); castAt = time; me.act = actMove(S); if (FL) flkHit(d.pos, dx / l, dz / l); else if (S.name === 'Blood Hunt') bhStab(d, dx / l, dz / l); else if (S.name === 'Cull The Weak') ctwStab(pp, dx / l, dz / l); else if (S.name === 'Fangs of Frost') fofStab(pp, dx / l, dz / l); else if (S.name === 'Killing Palm') kpPalm(dx / l, dz / l); else if (IS) istSwing(dx / l, dz / l, IS); else if (S.name === 'Mace Strike' || S.name === 'Quarterstaff Strike') maceSwing(S, dx / l, dz / l); else if (S.name === 'Primal Strikes') prsStrike(S, d.pos, dx / l, dz / l); else if (S.name === 'Punch') punchJab(d.pos, dx / l, dz / l); else if (!['Axe Slash', 'Dagger Stab', 'Hand of Chayula'].includes(S.name)) slash(S, dx / l, dz / l); if (S.name === 'Boneshatter') bsSurge(d); if (S.name === 'Crushing Fear') cfHit(d.pos); if (S.name === 'Armour Breaker' && !S.src) breakLook(d, dx / l, dz / l);
+        facing = Math.atan2(dx, dz); castAt = time; me.act = actMove(S); if (FL) flkHit(d.pos, dx / l, dz / l); else if (S.name === 'Blood Hunt') bhStab(d, dx / l, dz / l); else if (S.name === 'Cull The Weak') ctwStab(pp, dx / l, dz / l); else if (S.name === 'Fangs of Frost') fofStab(pp, dx / l, dz / l); else if (S.name === 'Killing Palm') kpPalm(dx / l, dz / l); else if (S.name === 'Shattering Palm') spaPalm(dx / l, dz / l); else if (IS) istSwing(dx / l, dz / l, IS); else if (S.name === 'Mace Strike' || S.name === 'Quarterstaff Strike') maceSwing(S, dx / l, dz / l); else if (S.name === 'Primal Strikes') prsStrike(S, d.pos, dx / l, dz / l); else if (S.name === 'Punch') punchJab(d.pos, dx / l, dz / l); else if (!['Axe Slash', 'Dagger Stab', 'Hand of Chayula'].includes(S.name)) slash(S, dx / l, dz / l); if (S.name === 'Boneshatter') bsSurge(d); if (S.name === 'Crushing Fear') cfHit(d.pos); if (S.name === 'Armour Breaker' && !S.src) breakLook(d, dx / l, dz / l);
         if (S.R) { pop(d.pos, S.R, S.el); area(d.pos, S.R, Y); } else { hit(d, Y); touch(d.pos, .6, S); if (!S.src && Math.random() * 100 < (sheet().splash || 0)) for (const e of inside(d.pos, 1.5)) if (e !== d) hit(e, { ...S, src: 'splash' }); }   // Splash Damage: a hit to the others within 1.5 m (keywords.json)
         if (S.name === 'Cull The Weak') ctwHit(d.pos, d.dead);   // after its hit: culled or not
         if (S.name === 'Hand of Chayula' && !S.src) hocHit(d, dx / l, dz / l);
         if (S.name === 'Fangs of Frost') fofHit(d.pos);
         if (S.name === 'Killing Palm') kpHit(d.pos, dx / l, dz / l, d.dead);   // after its hit: culled or not
+        if (S.name === 'Shattering Palm' && !S.src) spaHit(d.pos, dx / l, dz / l);
         if (IS) istHit(d.pos, dx / l, dz / l, IS === 3);
         if (k + 1 < n) later(.13, () => go(near(d.pos, 6, e => e !== d) || d, k + 1));
       };
@@ -13055,9 +13111,9 @@ export function initScene(el, api) {
     if (d.flash > 0) e.setRGB(.9, .3, .2).multiplyScalar(d.flash / .18);
     else if (st.ignite > 0 || DZ) e.setRGB(.45, .13, 0); else if (st.shock > 0) e.setRGB(.12, .15, .4); else if (ct) e.setRGB(...CONTAGION.skin); else if (ed) e.setRGB(...EDR.skin).multiplyScalar(.7 + .3 * Math.sin(time * 4 + d.ph)); else if (time < (d.drained || 0)) e.setRGB(...MDR.skin).multiplyScalar(.5); else if (st.poison > 0 || xd) e.setRGB(.1, .28, .04);   // (Mana Drain's Leech: MDR.skin)
     else if (time < (d.ripped || 0)) e.setRGB(.09, .22, .6).multiplyScalar(.8 + .2 * Math.sin(time * 6 + d.ph));   // Moment of Vulnerability's: its visage stands
-    else if (st.chill > 0) e.setRGB(.05, .2, .35); else if (d.boils > 0) e.setRGB(...BOIL.skin).multiplyScalar(Math.min(1, .4 + d.boils * .15)); else e.setRGB(0, 0, 0);
+    else if (d.shards) e.setRGB(...SPALM.skin); else if (st.chill > 0) e.setRGB(.05, .2, .35); else if (d.boils > 0) e.setRGB(...BOIL.skin).multiplyScalar(Math.min(1, .4 + d.boils * .15)); else e.setRGB(0, 0, 0);
     const p = { x: d.pos.x, y: .9 * d.sc, z: d.pos.z };
-    cullSoul(d, dt);
+    cullSoul(d, dt); if (d.shards) spaCoated(d, dt);
     if (DZ) { if (Math.random() < dt * 60) fx.emit(1, { p, r: .3, h: 1.2 * d.sc, v: .2, up: 1.8, life: rnd(.3, .55), size: .45, c: ICRY.flame, c2: ICRY.dark, k: 2.6 }); if (Math.random() < dt * 4) fx.glow({ x: p.x, y: 1.1 * d.sc, z: p.z }, 1.3, ICRY.dark, .35, 2); }   // Infernal Cry: destabilised, aflame
     if (st.ignite > 0 && Math.random() < dt * 22) fx.emit(1, { p, r: .25, h: .8, v: .2, up: 1.8, life: .5, size: .32, c: 'fire', c2: 'ember' });
     if (d.agony && (d.agony.pulse = (d.agony.pulse ?? 0) - dt) <= 0) { d.agony.pulse = .5; fx.glow({ x: p.x, y: 2.1 * d.sc, z: p.z }, .55, IAG.orb, .5, 2.2); }   // Inevitable Agony's orb
