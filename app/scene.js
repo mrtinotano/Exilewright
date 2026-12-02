@@ -3476,15 +3476,15 @@ export function initScene(el, api) {
   // smoke for 3 s; the second one a glow upwards for 0.17 s and a flash for 0.6 s more, the screen shaking. Colours:
   // their look-ups (the ring's emission 2 / 0.75 / 0). note: its knockback is not simulated (its distance is not in its
   // data); the move is taken as even over the animation and stops at an enemy's body; dust's colour is the video's
-  const RSL = { ring: 0xffa500, flash: 0xfff3ad, up: 0xffe1aa, spike: 0xffb66c, heat: 0xfff283, dust: 0x8c7a66, MOVE: 3.729, AHEAD: 1.25, KEY: [.727 / 2, 1.491 / 2] };
+  const RSL = { ring: 0xffa500, flash: 0xfff3ad, up: 0xffe1aa, spike: 0xffb66c, heat: 0xfff283, dust: 0x8c7a66, MOVE: 3.729, AHEAD: 1.25, HIT1: .727 / 2, HIT2: 1.491 / 2 };
   function rslRoll(S) {
     const T = useTime(S), dx = S.dx, dz = S.dz, X = partOf(S, 'RollingSlamSecondSlamPlayer');
     facing = Math.atan2(dx, dz); castAt = time; me.act = actMove(S);
     let went = 0; thing(new THREE.Group(), T, { tick(dt, e) { if (dummies.some(d => !d.dead && dist(d.pos, pp) < 2 * SIM.body && (d.pos.x - pp.x) * dx + (d.pos.z - pp.z) * dz > 0)) return;   // held at an enemy's body
       const to = RSL.MOVE * Math.min(1, e.s / T); pp.x += dx * (to - went); pp.z += dz * (to - went); went = to; } });   // its move
     const at = () => ({ x: pp.x + dx * RSL.AHEAD, z: pp.z + dz * RSL.AHEAD });
-    later(RSL.KEY[0] * T, () => { const c = at(); rslSlam(c, S.A); area(c, S.A, S); slammed(S, c, S.A); });
-    if (X) later(RSL.KEY[1] * T, () => {
+    later(RSL.HIT1 * T, () => { const c = at(); rslSlam(c, S.A); area(c, S.A, S); slammed(S, c, S.A); });
+    if (X) later(RSL.HIT2 * T, () => {
       const c = at(), R = radOf(X), more = 1 + (X.dmg.stats['active_skill_damage_+%_final_against_heavy_stunned_enemies'] || 0) / 100;
       rslSlam(c, R, true);
       for (const d of inside(c, R)) hit(d, { ...X, mult: S.mult * (d.st.stun > 0 ? more : 1) });   // its more against the Heavy Stunned
