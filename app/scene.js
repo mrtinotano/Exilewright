@@ -13125,7 +13125,7 @@ export function initScene(el, api) {
   const SPL = { glow: 0xffb56a, metal: 0x5e4030, shrap: 0xffc995 };   // metal: scrapArmour_clr's rust
   let spShards = null;
   function spLook(dt) {
-    const on = tog['Scavenged Plating'] && plates() > 0;
+    const on = plating() && plates() > 0;
     if (on && !spShards) {
       const m = new THREE.MeshStandardMaterial({ color: SPL.metal, metalness: .8, roughness: .4, emissive: SPL.glow, emissiveIntensity: .08 });
       spShards = [...Array(18)].map(() => { const g = new THREE.Mesh(new THREE.BoxGeometry(rnd(.08, .16), rnd(.1, .2), .02), m); g.userData.o = [rnd(TAU), rnd(.45, 1.5), rnd(.2, .28), rnd(TAU)]; scene.add(g); return g; });
@@ -13311,7 +13311,7 @@ export function initScene(el, api) {
   }
   function retaliate(d) {
     const D = thornsOf(); if (!D || d.dead) return;
-    if (tog['Scavenged Plating'] && plates() > 0) spShrapnel(d);
+    if (plating() && plates() > 0) spShrapnel(d);
     fx.emit(10, { p: { x: pp.x, y: 1, z: pp.z }, dir: V(d.pos.x - pp.x, 0, d.pos.z - pp.z), v: 3, life: .25, size: .1, c: 'dust', c2: 'white', drag: 2 });
     hit(d, thornX(D, t('Thorns')), { noPay: true }); me.quill = me.barbs = 0;
     if (sheet().thornsLeech) leechIn('life', Object.values(D.hits).reduce((t, [a, b]) => t + (a + b) / 2, 0) * sheet().thornsLeech / 10000);   // Belly of the Beast: life leech from thorns
