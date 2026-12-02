@@ -6718,17 +6718,16 @@ export function initScene(el, api) {
     return {
       start(f) {
         skin = new THREE.MeshStandardMaterial({ color: RZ.skin, roughness: .9, flatShading: true });
-        f.group.children.forEach(c => { if (c.isMesh && c.material?.metalness > .5) c.visible = false; else if (c.isMesh && !c.userData.plate) c.material = skin; });   // flesh, no weapon
-        f.group.children.forEach(c => { c.userData.y0 ??= c.position.y; c.position.y = c.userData.y0 - 1.6; });
+        f.group.children.forEach(c => { if (c.isMesh && c.material?.metalness > .5) c.visible = false; else if (c.isMesh && !c.userData.plate) c.material = skin; c.userData.y0 ??= c.position.y; c.position.y = c.userData.y0 - 1.6; });   // flesh, no weapon, under the ground
         const q = { x: f.group.position.x, y: .4, z: f.group.position.z };
         fx.emit(10, { p: q, r: .25, v: .6, up: 1.2, life: rnd(.6, 1.15), size: .12, c: RZ.meat, c2: RZ.blood, drag: 1 });
       },
       tick(dt, e) {
-        const k = Math.min(1, e.s / .6);
-        e.fig.group.children.forEach(c => { if (c.userData.y0 != null) c.position.y = c.userData.y0 - 1.6 * (1 - k) ** 2; });
-        if (e.s < 2.5 && Math.random() < dt * 5) fx.emit(1, { p: { x: e.pos.x + rnd(-.15, .15), y: rnd(.6, 1.3) - 1.6 * (1 - k) ** 2, z: e.pos.z + rnd(-.15, .15) }, v: .1, life: rnd(2, 3), size: .05, c: RZ.blood, g: 4, smoke: true, a: .9 });
+        const dy = 1.6 * (1 - Math.min(1, e.s / .6)) ** 2;
+        e.fig.group.children.forEach(c => { if (c.userData.y0 != null) c.position.y = c.userData.y0 - dy; });
+        if (e.s < 2.5 && Math.random() < dt * 5) fx.emit(1, { p: { x: e.pos.x + rnd(-.15, .15), y: rnd(.6, 1.3) - dy, z: e.pos.z + rnd(-.15, .15) }, v: .1, life: rnd(2, 3), size: .05, c: RZ.blood, g: 4, smoke: true, a: .9 });
       },
-      hit() {},
+      hit(e, d) { fx.emit(6, { p: chest(d), r: .1, v: 1.5, up: .8, life: .4, size: .08, c: RZ.blood, g: 6, smoke: true, a: .9 }); },   // its blow: blood off what it hits
       end(e) {
         const g = new THREE.Group(); g.position.copy(e.pos); g.rotation.y = e.fig.group.rotation.y; g.scale.copy(e.fig.group.scale);
         e.fig.group.children.forEach(c => { if (c.material === skin && c.visible) g.add(c.clone()); });
