@@ -1369,13 +1369,12 @@ const saveScene = () => put(SCENE_KEY, sceneCfg);
 const BAR_KEY = SCENE_KEY + ':bar', sceneBars = stored(BAR_KEY);
 const enemyLevel = () => Math.max(1, Math.min(100, sceneCfg.level || B().level || 1));
 const syncEnemy = () => scene3d?.enemy(enemy(sceneCfg.enemy), enemyLevel(), sceneCfg.attack, sceneCfg.rarity, sceneCfg.mods);
-// the simulator's panels, one open at a time: its enemies, its map (a waystone) and its own options
+// the simulator's panels, one open at a time (their name): its enemies, its map (a waystone) and its own options
 const enWrap = Object.assign(document.createElement('div'), { className: 's-enwrap' });
-enWrap.innerHTML = [['Enemies', 'sceneEnemy'], ['Map', 'enMap'], ['Options', 'sceneOpts']].map(([n, id]) => `<details class="s-pane"><summary>${t(n)}</summary><div id="${id}" class="s-panel"></div></details>`).join('');
+enWrap.innerHTML = [['Enemies', 'sceneEnemy'], ['Map', 'enMap'], ['Options', 'sceneOpts']].map(([n, id]) => `<details class="s-pane" name="s-pane"><summary>${t(n)}</summary><div id="${id}" class="s-panel"></div></details>`).join('');
 $('scene').append(enWrap);
 enWrap.onchange = $('sceneSkills').onchange; enWrap.onclick = $('sceneSkills').onclick;
 enWrap.querySelectorAll('summary').forEach(s => { s.onmouseup = e => e.target.blur(); });   // Space rolls in the scene, it must not fold the panel
-enWrap.addEventListener('toggle', e => { if (e.target.open) enWrap.querySelectorAll('.s-pane').forEach(d => { if (d !== e.target) d.open = false; }); }, true);
 $('sceneEnemy').innerHTML = `<h3>${t('Enemies')} <small class="note">${t('{0} from the game', fmt(PLACED.length))}</small></h3>
   <div class="en-pick"><input id="enFind" type="search" placeholder="${esc(t('Search enemy…'))}" autocomplete="off" spellcheck="false"><div id="enList" hidden></div></div>
   <div id="enDetail"></div>`;
