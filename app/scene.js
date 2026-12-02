@@ -3821,7 +3821,7 @@ export function initScene(el, api) {
   const lasts = S => S.dmg?.sum?.support_number_of_additional_uses_before_expiry || 0;   // Durability: the additional Hits its object lasts
   const radOf = (X, k = 'secondary') => (X.dmg.stats[`active_skill_base_${k}_area_of_effect_radius`] || 10) / 10;   // a part's other radius, m
   // a part of the skill with its own damage (calc.js parts), as a skill of the scene
-  const partOf = (S, id) => { const D = S.dmg?.parts?.[id], els = Object.keys(D?.hits || {}), r = D?.stats.active_skill_base_area_of_effect_radius; return D && { ...S, dmg: { ...D, trig: [] }, A: r < 0 ? Math.max(.1, S.A + r / 10) : (r || 10) / 10, el: els.find(e => e !== 'physical') || els[0], els, ail: ailOf(els), mult: 1, gm: 1 }; };
+  const partOf = (S, id) => { const D = S.dmg?.parts?.[id], els = Object.keys(D?.hits || {}), r = D?.stats.active_skill_base_area_of_effect_radius; return D && { ...S, dmg: { ...D, trig: [] }, A: (r || 10) / 10, el: els.find(e => e !== 'physical') || els[0], els, ail: ailOf(els), mult: 1, gm: 1 }; };
   // Shield Wall: its wall of earth in segments (its secondary radius each), each with its life; enemies on their way to
   // you attack the one in front of them. Your Slams and warcries shatter them all; each explodes around itself, more
   // when slammed, less within its first 0.5 s when enemies break it.
@@ -4440,11 +4440,11 @@ export function initScene(el, api) {
       });
     }
   }
-  function sibSpiral(c, R) {   // where it will land, for its 1 s
-    const dur = 1, g = new THREE.Group(), m = fx.glowMat(SIB.spiral, 2.4, 0); g.position.set(c.x, .06, c.z);
+  function sibSpiral(c, R, col = SIB.spiral) {   // where it will land, for its 1 s (Siege Cascade's too)
+    const dur = 1, g = new THREE.Group(), m = fx.glowMat(col, 2.4, 0); g.position.set(c.x, .06, c.z);
     for (let i = 0; i < 3; i++) { const a = new THREE.Mesh(new THREE.TorusGeometry(1, .03, 4, 20, 1.6), m); a.rotation.set(Math.PI / 2, 0, i * TAU / 3); g.add(a); }
     thing(g, dur, { tick(dt, o) { const k = o.s / dur, r = R * (1.2 - .5 * k); g.scale.set(r, 1, r); g.rotation.y += dt * 3; m.opacity = Math.sin(k * Math.PI) * .9;
-      if (Math.random() < dt * 25) { const a = rnd(TAU); fx.emit(1, { p: { x: c.x + Math.cos(a) * r, y: .1, z: c.z + Math.sin(a) * r }, r: .03, v: .2, up: .4, life: rnd(.2, .4), size: .06, c: SIB.spiral, c2: 'white', k: 2.4, drag: 1 }); } } });
+      if (Math.random() < dt * 25) { const a = rnd(TAU); fx.emit(1, { p: { x: c.x + Math.cos(a) * r, y: .1, z: c.z + Math.sin(a) * r }, r: .03, v: .2, up: .4, life: rnd(.2, .4), size: .06, c: col, c2: 'white', k: 2.4, drag: 1 }); } } });
   }
   function sibLand(c, R) {
     const q = { x: c.x, y: .3, z: c.z };
@@ -6110,7 +6110,7 @@ export function initScene(el, api) {
         const PX = partOf(cur, 'PhantasmalArrowExplosionPlayer');
         if (PX) { if (hitD) hit(hitD, cur, how()); paStick(p, dx, dz, hitD, durOf(cur), () => { paBoom(p, PX.A); area(p, PX.A, PX); }); } else if (ES) { xsBlast(p, S.A); area(p, S.A, cur); } else if (RFY) { emberHit(p, S.A); area(p, S.A, cur); } else if (FB || FS) { fireballBlast(p, S.A, FS); area(p, S.A, cur); } else boom(p, S.A, cur);
         const X = cur.infs?.includes('fire') && infPart(cur, 'fire'), n = X && sh(X).projectiles;   // Fireball: a ring of smaller firebolts
-        if (n) for (let k = 0; k < n; k++) shoot({ ...X, aoe: false, P: { ...X.P, explodes: false }, infs: [] }, p, Math.sin(k * TAU / n), Math.cos(k * TAU / n), { range: Math.max(1, (X.G.range || SIM.projRange) + (X.dmg.stats.projectile_maximum_range_override || 0) / 10), fb: FB });
+        if (n) for (let k = 0; k < n; k++) shoot({ ...X, aoe: false, P: { ...X.P, explodes: false }, infs: [] }, p, Math.sin(k * TAU / n), Math.cos(k * TAU / n), { range: Math.max(1, (X.dmg.stats.projectile_maximum_range_override || 0) / 10 || X.G.range || SIM.projRange), fb: FB });
       }
       else if (hitD) { hit(hitD, cur, how()); touch(p, .5, cur); if (ED) edHit(m.position); else if (FS) fireballBlast(m.position, .7, true); else if (FD || FZ) fdHit(m.position); else if (ISO && !o.shard) isoHit(cur, hitD, m.position, dx, dz); else if (!CB && !CO) fx.flash(m.position, FTB ? FBT.flash : cur.el, 8, .15, FTB ? 3 : 4); darts(cur, hitD); spearBurst(cur, hitD); }
       else fx.emit(6, { p: m.position, v: 1.5, life: .3, size: .14, c: cur.el });
@@ -9021,7 +9021,7 @@ export function initScene(el, api) {
       // up to its limit, for its duration
       const st = S.dmg?.stats || {}, VM = st.verisium_comet_number_of_minions_to_create;
       if (VM) later(delay, () => {
-        const n = VM + (S.infs?.includes('verisium') ? partOf(S, 'SkyfallInfusedPlayer')?.dmg.stats.verisium_comet_number_of_minions_to_create || 0 : 0);
+        const n = S.infs?.includes('verisium') && partOf(S, 'SkyfallInfusedPlayer')?.dmg.stats.verisium_comet_number_of_minions_to_create || VM;   // the infused part's own (its stat laid over the skill's)
         for (let k = 0; k < n; k++) { limit(o => o.kind === S.name, tmpN(st.base_number_of_verisium_octopus_minions_allowed)); minion(S, around(c, R), durOf(S), { kind: S.name }); }
       });
       if (S.els.includes('lightning') && !S.els.includes('fire')) return later(delay, () => { fx.bolt(V(c.x + 1, 17, c.z - 1), V(c.x, 0, c.z), S.el, .28, .13, .6); boom(c, R, S); });
@@ -10639,6 +10639,55 @@ export function initScene(el, api) {
         more: t => 1 + xs['permafrost_shard_damage_+%_final_after_1_second'] / 100 * Math.min(1, t / (xs.permafrost_shard_bonus_damage_delay_ms / 1000)) });
     });
   };
+  // Siege Cascade (its text, its stats): its payload goes up into the sky and drops a bolt near every enemy within its
+  // radius of the target; each falls its fall time (siege_cascade_fall_time_ms), hits its secondary area where it lands
+  // (Impact), lodges in the ground and explodes a short time later in its part's (SiegeCascadeExplodePlayer). Its look
+  // (crossbow_armour_piercing: IncendiaryBoltSiegeCascade siege_01, siege_indicator.ao, siege_impact.ao,
+  // siege_aftershock.ao; its tutorial video): at the crossbow a flash up; under each enemy a spiral for 1 s (1 / 0.3 /
+  // 0.15); the bolt seen only in the last 30% of its fall (siege_cascade_visual_fall_time_delay_%: 70), a white head
+  // (siege_head 1 / 1.1 / 1.2); landing (siege_impact.pet) a flash for 0.2 s, sparks for 0.1-0.3 s (1.5 / 1.15 / 1.5), a
+  // blur, an oomph for 0.2 s (1 / 0.46 / 0.34), streaks up for 0.35 s and a glow up for 0.69-0.8 s (1.7 / 1.85 / 2), a
+  // wind for 0.55 s (0.5 / 0.73 / 1), dirt up for 0.6-1 s, rock debris for 2-4 s, a cloud of dust for 2.25-2.75 s and the
+  // ground cracked for 5 s; the bolt stays lodged till it explodes (siege_aftershock.pet): a blast up for 0.2 s, spikes
+  // for 0.05-0.15 s, a blur, sparks, dirt up, rock debris and dust again. note: how long after landing it explodes is not
+  // in the data: 0.6 s (its 0.3.0 patch notes); where near the enemy it lands within its secondary radius here; the
+  // sizes the scene's
+  const SCAS = { spiral: 0xff966c, head: 0xebf5ff, oomph: 0xffb59d, spark: 0xffe3ff, up: 0xedf6ff, wind: 0xbcddff, dust: 0x8a8580, rock: 0x6b5a48, crack: 0x1a1410, bolt: 0x4a3828 };
+  K.cascade = S => {
+    const st = S.dmg.stats, fall = st.siege_cascade_fall_time_ms / 1000, seen = 1 - st['siege_cascade_visual_fall_time_delay_%'] / 100, RA = radOf(S), X = partOf(S, 'SiegeCascadeExplodePlayer'), RX = X && radOf(X), h = hand();
+    fx.glow(h, .5, SCAS.head, .15, 2.4); fx.streak(h, V(h.x, 9, h.z), SCAS.head, .2, .04, 1.4);   // up into the sky
+    dummies.filter(d => !d.dead && dist(d.pos, S.at) <= S.A).forEach((d, k) => {
+      const c = around(d.pos, RA), first = k > 0;
+      sibSpiral(c, RX || RA, SCAS.spiral);
+      later(fall * (1 - seen), () => fx.streak(V(c.x, 6, c.z), V(c.x, .1, c.z), SCAS.head, fall * seen, .03, 1.6));
+      later(fall, () => {
+        scaLand(c, RA); boom(c, RA, S, { soft: true, noPay: first });
+        const m = new THREE.Mesh(new THREE.CylinderGeometry(.015, .015, .6, 5), new THREE.MeshStandardMaterial({ color: SCAS.bolt, roughness: .8 }));   // lodged
+        m.position.set(c.x, .25, c.z); m.rotation.set(rnd(-.3, .3), 0, rnd(-.3, .3));
+        thing(m, .6, { end() { scaBlast(c, RX); if (X) area(c, RX, { ...X, mult: S.mult }); } });
+      });
+    });
+  };
+  function scaLand(c, R) {
+    const q = { x: c.x, y: .3, z: c.z };
+    fx.glow(q, .3, SCAS.head, .2, 1.4); fx.ball(q, R, SCAS.oomph, .2, .4); fx.ring(c, .05, R * 2, SCAS.wind, .55, { a: .4, y: .2 });
+    fx.emit(10, { p: q, r: .05, v: 3, up: 2, life: rnd(.1, .3), size: .03, c: SCAS.spark, c2: 'white', k: 2.4, drag: 2 });
+    for (let i = 0; i < 3; i++) fx.streak(V(c.x, .1, c.z), V(c.x + rnd(-.2, .2), rnd(.8, 1.4), c.z + rnd(-.2, .2)), SCAS.up, .35, .015, .9);
+    fx.emit(6, { p: { x: c.x, y: .1, z: c.z }, r: .1, v: 1.5, up: 2.5, life: rnd(.6, 1), size: .05, c: 0x5c4026, k: 1, g: 9, drag: .5 });   // dirt up
+    fx.shatter(c, { n: 4, c: SCAS.rock, e: 0, life: [2, 4] });
+    fx.emit(4, { p: { x: c.x, y: .2, z: c.z }, r: R, v: .4, up: .3, life: rnd(2.25, 2.75), size: .4, grow: 1.8, c: SCAS.dust, smoke: true, a: .25, drag: 1.2 });
+    fx.disc(c, R * 1.6, SCAS.crack, 5, { dark: true, tex: 'cracks', a: .55, hold: .8, y: .03 });
+  }
+  function scaBlast(c, R) {
+    const q = { x: c.x, y: .3, z: c.z };
+    fx.pillar(c, R * .3, 1.4, SCAS.up, .2, 1); fx.ball(q, R * .6, SCAS.oomph, .15, .4); fx.glow(q, R * .5, SCAS.head, .15, 1.3);
+    for (let i = 0; i < 5; i++) { const a = rnd(TAU); fx.streak(V(c.x, .2, c.z), V(c.x + Math.cos(a) * R, rnd(.3, .9), c.z + Math.sin(a) * R), SCAS.up, rnd(.05, .15), .015, 1); }   // its spikes
+    fx.emit(12, { p: q, r: .1, v: R * 4, up: 2, life: rnd(.1, .3), size: .03, c: SCAS.spark, c2: 'white', k: 2.4, drag: 2 });
+    fx.emit(6, { p: { x: c.x, y: .1, z: c.z }, r: .1, v: 1.5, up: 2.5, life: rnd(.6, 1), size: .05, c: 0x5c4026, k: 1, g: 9, drag: .5 });
+    fx.shatter(c, { n: 5, c: SCAS.rock, e: 0, life: [2, 4] });
+    fx.emit(5, { p: { x: c.x, y: .2, z: c.z }, r: R, v: .5, up: .4, life: rnd(2.25, 2.75), size: .45, grow: 1.8, c: SCAS.dust, smoke: true, a: .25, drag: 1.2 });
+    shake = Math.max(shake, .04);
+  }
   // Stormblast Bolts: its bolts land within its secondary radius of the target, each hitting its area there, and lie there
   // charged for its duration (up to its most); a detonator explodes them in its part
   K.stormblast = S => {

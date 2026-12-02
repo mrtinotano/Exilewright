@@ -519,7 +519,16 @@ for g in sorted(gems, key=lambda g: g['source'] == 'gem_cutting'):   # skills go
     part_levels = {l: x for l, x in part_levels.items() if x}
     # the gem's other parts with damage of their own (Earthshatter's spike, Forge Hammer's fissures): every stat of the
     # part and its multiplier per level, as the skill's (stat_levels)
-    parts = {ss_tab[i]['Id']: {'constant': c, 'levels': lv, **tab(i)} for i in more_sets for c, lv in [stat_levels([] if ge_of[i] in effects else [ge_of[i]], [i])]
+    # an additional stat set of a granted effect is laid over its main one but for its IgnoredStats: a stat both have adds
+    # up (Volcano's -6 radius, Ice Nova's infused 3.2 + 1.6 m, Siege Ballista's 60% + 40% conversion; not Comet's
+    # infused radius nor Elemental Sundering's, which ignore the main one's)
+    def over(i, c):
+        if i != ge_of[i]['StatSet']:
+            base, skip = dict(zip(map(sid, ss_tab[ge_of[i]['StatSet']]['ConstantStats']), ss_tab[ge_of[i]['StatSet']]['ConstantStatsValues'])), set(map(sid, ss_tab[i]['IgnoredStats']))
+            for k in c:
+                if k in base and k not in skip: c[k] += base[k]
+        return c
+    parts = {ss_tab[i]['Id']: {'constant': over(i, c), 'levels': lv, **tab(i)} for i in more_sets for c, lv in [stat_levels([] if ge_of[i] in effects else [ge_of[i]], [i])]
              if any('_base_multiplier' in x or 'wild_beast_damage_+%_final' in x or any(k.startswith(('spell_minimum_base_', 'flame_wall_minimum_added_')) or k.startswith('secondary_minimum_base_') and ge_of[i] not in effects or k.endswith('_damage_to_deal_per_minute') for k in x) for x in lv.values())}   # an attack's multiplier or a spell's own damage (Volcano's projectiles); Savage Fury's frenzy; a skill it sets off (Infernal Cry's Combust); what Flame Wall adds to the projectiles through it
     # the secondary radius of a part without damage of its own, as the skill's (Detonating Arrow's explosion: the arrow's damage)
     R2 = 'active_skill_base_secondary_area_of_effect_radius'

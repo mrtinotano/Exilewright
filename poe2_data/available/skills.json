@@ -6757,7 +6757,7 @@
     "RighteousDescentPlayerBoosted": {
      "constant": {
       "active_skill_base_area_of_effect_radius": 40,
-      "active_skill_base_physical_damage_%_to_convert_to_lightning": 40,
+      "active_skill_base_physical_damage_%_to_convert_to_lightning": 80,
       "recover_%_of_mana_over_2_seconds_when_consuming_a_divine_fragment": 10,
       "recover_%_of_life_over_2_seconds_when_consuming_a_divine_fragment": 10
      },
@@ -10671,7 +10671,7 @@
    "parts": {
     "PhantasmalArrowExplosionPlayer": {
      "constant": {
-      "active_skill_base_physical_damage_%_to_convert_to_fire": 80,
+      "active_skill_base_physical_damage_%_to_convert_to_fire": 100,
       "active_skill_ignite_chance_+%_final": 200,
       "active_skill_ignite_proliferation_radius": 18
      },
@@ -44173,7 +44173,7 @@
    "parts": {
     "SkyfallInfusedPlayer": {
      "constant": {
-      "verisium_comet_number_of_minions_to_create": 3
+      "verisium_comet_number_of_minions_to_create": 6
      },
      "levels": {
       "1": {
@@ -52547,7 +52547,7 @@
    "parts": {
     "IceNovaColdInfusedPlayer": {
      "constant": {
-      "active_skill_base_area_of_effect_radius": 16
+      "active_skill_base_area_of_effect_radius": 48
      },
      "levels": {
       "1": {
@@ -70898,8 +70898,8 @@
    "parts": {
     "SiegeBallistaProjectileExplodePlayer": {
      "constant": {
-      "active_skill_base_secondary_area_of_effect_radius": 9,
-      "active_skill_base_physical_damage_%_to_convert_to_fire": 40
+      "active_skill_base_secondary_area_of_effect_radius": 14,
+      "active_skill_base_physical_damage_%_to_convert_to_fire": 100
      },
      "levels": {
       "1": {
@@ -71841,7 +71841,7 @@
    "parts": {
     "EarthshatterSpikePlayer": {
      "constant": {
-      "active_skill_base_area_of_effect_radius": 10
+      "active_skill_base_area_of_effect_radius": 20
      },
      "levels": {
       "1": {
@@ -75457,7 +75457,7 @@
    "parts": {
     "RapidAssaultFinalHitPlayer": {
      "constant": {
-      "melee_range_+": 6,
+      "melee_range_+": 12,
       "rapid_assault_attached_spear_limit": 5,
       "base_skill_effect_duration": 30000,
       "base_chance_to_inflict_bleeding_%": 100
@@ -77968,8 +77968,8 @@
    "parts": {
     "LightningSpearSecondaryProjectilePlayer": {
      "constant": {
-      "active_skill_base_physical_damage_%_to_convert_to_lightning": 20,
-      "active_skill_shock_chance_+%_final": 100,
+      "active_skill_base_physical_damage_%_to_convert_to_lightning": 100,
+      "active_skill_shock_chance_+%_final": 200,
       "base_number_of_projectiles": 5
      },
      "levels": {
@@ -78529,7 +78529,7 @@
    "parts": {
     "GlacialLanceWallsPlayer": {
      "constant": {
-      "active_skill_base_physical_damage_%_to_convert_to_cold": 20,
+      "active_skill_base_physical_damage_%_to_convert_to_cold": 100,
       "active_skill_base_area_of_effect_radius": 26,
       "active_skill_hit_damage_freeze_multiplier_+%_final": 50,
       "active_skill_chill_effect_+%_final": 50
@@ -82111,8 +82111,8 @@
       "glacial_cascade_attack_final_spike_rect_length": 20,
       "active_skill_consume_enemy_freeze_to_gain_damage_against_unique_+%_final": 425,
       "active_skill_consume_enemy_freeze_to_gain_damage_against_non_unique_+%_final": 250,
-      "active_skill_base_area_of_effect_radius": 3,
-      "active_skill_base_physical_damage_%_to_convert_to_cold": 20
+      "active_skill_base_area_of_effect_radius": 9,
+      "active_skill_base_physical_damage_%_to_convert_to_cold": 100
      },
      "levels": {
       "1": {
@@ -84766,7 +84766,7 @@
    "parts": {
     "VolcanoProjectilePlayer": {
      "constant": {
-      "active_skill_base_area_of_effect_radius": -6
+      "active_skill_base_area_of_effect_radius": 6
      },
      "levels": {
       "1": {
@@ -85003,8 +85003,8 @@
     },
     "VolcanoSlamPlayer": {
      "constant": {
-      "active_skill_base_area_of_effect_radius": -4,
-      "volcano_delay_between_slams_ms": 20
+      "active_skill_base_area_of_effect_radius": 8,
+      "volcano_delay_between_slams_ms": 50
      },
      "levels": {
       "1": {
@@ -91612,7 +91612,7 @@
    "parts": {
     "ToxicGrenadeCloudPlayer": {
      "constant": {
-      "action_allowed_queue_time_override_ms": 1000,
+      "action_allowed_queue_time_override_ms": 2000,
       "base_skill_effect_duration": 6000,
       "active_skill_ground_effect_area_of_effect_+%_final_per_second": 20,
       "active_skill_ground_effect_area_of_effect_+%_final_per_second_max": 80,
@@ -92958,9 +92958,9 @@
     "TempestFlurryPlayerFinalStrike": {
      "constant": {
       "supplementary_stat_container_attack_speed_+%_final": -45,
-      "active_skill_base_physical_damage_%_to_convert_to_lightning": 40,
+      "active_skill_base_physical_damage_%_to_convert_to_lightning": 100,
       "active_skill_shock_chance_+%_final": 100,
-      "melee_range_+": 2,
+      "melee_range_+": 6,
       "shock_effect_+%": 100
      },
      "levels": {
@@ -98523,7 +98523,7 @@
    "parts": {
     "StormcallerArrowBoltPlayer": {
      "constant": {
-      "active_skill_base_physical_damage_%_to_convert_to_lightning": 20,
+      "active_skill_base_physical_damage_%_to_convert_to_lightning": 100,
       "active_skill_shock_chance_+%_final": 500,
       "active_skill_shock_as_though_damage_+%_final": 50
      },
@@ -100678,7 +100678,7 @@
     "FireballSecondaryProjectilePlayer": {
      "constant": {
       "base_number_of_projectiles": 12,
-      "projectile_maximum_range_override": -60,
+      "projectile_maximum_range_override": 60,
       "active_skill_ignite_chance_+%_final": 100
      },
      "levels": {
@@ -102232,7 +102232,7 @@
    "parts": {
     "PerfectStrikeShockwavePlayer": {
      "constant": {
-      "active_skill_base_physical_damage_%_to_convert_to_fire": 40,
+      "active_skill_base_physical_damage_%_to_convert_to_fire": 80,
       "melee_range_+": 35
      },
      "levels": {
@@ -104886,7 +104886,7 @@
     "ExplosiveSpearExplodePlayer": {
      "constant": {
       "active_skill_base_area_of_effect_radius": 28,
-      "active_skill_base_physical_damage_%_to_convert_to_fire": 40
+      "active_skill_base_physical_damage_%_to_convert_to_fire": 100
      },
      "levels": {
       "1": {
@@ -105049,7 +105049,7 @@
      "constant": {
       "active_skill_base_secondary_area_of_effect_radius": 15,
       "active_skill_base_tertiary_area_of_effect_radius": 20,
-      "active_skill_base_physical_damage_%_to_convert_to_fire": 40,
+      "active_skill_base_physical_damage_%_to_convert_to_fire": 100,
       "base_skill_effect_duration": 8000,
       "base_ignite_effect_+%": 100
      },
@@ -108237,8 +108237,8 @@
     "MoltenBlastSecondaryPlayer": {
      "constant": {
       "base_number_of_projectiles": 8,
-      "active_skill_base_physical_damage_%_to_convert_to_fire": 40,
-      "projectile_maximum_range_override": -30,
+      "active_skill_base_physical_damage_%_to_convert_to_fire": 100,
+      "projectile_maximum_range_override": 30,
       "molten_blast_target_range": 48,
       "active_skill_projectile_speed_+%_variation_final": 50
      },
@@ -111911,7 +111911,7 @@
    "parts": {
     "SiegeCascadeExplodePlayer": {
      "constant": {
-      "active_skill_base_secondary_area_of_effect_radius": 4
+      "active_skill_base_secondary_area_of_effect_radius": 8
      },
      "levels": {
       "1": {
@@ -113933,7 +113933,7 @@
    "parts": {
     "GlacialBoltWallPlayer": {
      "constant": {
-      "active_skill_base_physical_damage_%_to_convert_to_cold": 40,
+      "active_skill_base_physical_damage_%_to_convert_to_cold": 100,
       "base_skill_effect_duration": 8000,
       "wall_maximum_length": 63,
       "freezing_bolt_wall_maximum_length": 231,
@@ -115613,7 +115613,7 @@
    "parts": {
     "IceShardsShardPlayer": {
      "constant": {
-      "active_skill_base_physical_damage_%_to_convert_to_cold": 40,
+      "active_skill_base_physical_damage_%_to_convert_to_cold": 100,
       "permafrost_shard_detection_base_area_of_effect_radius": 8,
       "active_skill_base_area_of_effect_radius": 25,
       "hazard_damage_+%_final_for_first_500_ms_when_not_killed_by_self": -80,
@@ -116169,7 +116169,7 @@
    "parts": {
     "PlasmaBlastExplosionPlayer": {
      "constant": {
-      "active_skill_base_physical_damage_%_to_convert_to_lightning": 20,
+      "active_skill_base_physical_damage_%_to_convert_to_lightning": 100,
       "active_skill_base_area_of_effect_radius": 32
      },
      "levels": {
@@ -116673,7 +116673,7 @@
     "GalvanicShardsBeamPlayer": {
      "constant": {
       "number_of_chains": 1,
-      "active_skill_base_physical_damage_%_to_convert_to_lightning": 40
+      "active_skill_base_physical_damage_%_to_convert_to_lightning": 100
      },
      "levels": {
       "1": {
@@ -117212,8 +117212,8 @@
    "parts": {
     "StormblastBoltsExplosionPlayer": {
      "constant": {
-      "active_skill_base_physical_damage_%_to_convert_to_lightning": 40,
-      "active_skill_base_area_of_effect_radius": 8
+      "active_skill_base_physical_damage_%_to_convert_to_lightning": 100,
+      "active_skill_base_area_of_effect_radius": 16
      },
      "levels": {
       "1": {
@@ -117761,7 +117761,7 @@
    "parts": {
     "ShockburstRoundsExplosionPlayer": {
      "constant": {
-      "active_skill_base_physical_damage_%_to_convert_to_lightning": 60,
+      "active_skill_base_physical_damage_%_to_convert_to_lightning": 100,
       "active_skill_base_area_of_effect_radius": 18
      },
      "levels": {
@@ -118754,7 +118754,7 @@
     "ShockchainArrowExplosionPlayer": {
      "constant": {
       "active_skill_base_area_of_effect_radius": 25,
-      "active_skill_base_physical_damage_%_to_convert_to_lightning": 20
+      "active_skill_base_physical_damage_%_to_convert_to_lightning": 100
      },
      "levels": {
       "1": {
@@ -123622,7 +123622,7 @@
    "parts": {
     "ClusterGrenadeMiniPlayer": {
      "constant": {
-      "action_allowed_queue_time_override_ms": 1000,
+      "action_allowed_queue_time_override_ms": 2000,
       "base_skill_detonation_time": 3000,
       "active_skill_base_area_of_effect_radius": 14,
       "base_number_of_projectiles": 18,
@@ -126092,8 +126092,8 @@
    "parts": {
     "MagneticSalvoEmpoweredPlayer": {
      "constant": {
-      "active_skill_base_area_of_effect_radius": 14,
-      "active_skill_base_physical_damage_%_to_convert_to_lightning": 20
+      "active_skill_base_area_of_effect_radius": 24,
+      "active_skill_base_physical_damage_%_to_convert_to_lightning": 100
      },
      "levels": {
       "1": {
@@ -128176,8 +128176,8 @@
    "parts": {
     "GatheringStormPerfectPlayer": {
      "constant": {
-      "base_melee_dash_range": 25,
-      "active_skill_base_physical_damage_%_to_convert_to_lightning": 50
+      "base_melee_dash_range": 100,
+      "active_skill_base_physical_damage_%_to_convert_to_lightning": 70
      },
      "levels": {
       "1": {
@@ -128329,7 +128329,7 @@
     "GatheringStormExplodePlayer": {
      "constant": {
       "active_skill_base_area_of_effect_radius": 22,
-      "active_skill_base_physical_damage_%_to_convert_to_lightning": 80
+      "active_skill_base_physical_damage_%_to_convert_to_lightning": 100
      },
      "levels": {
       "1": {
@@ -128481,7 +128481,7 @@
     "GatheringStormExplodeBetterPlayer": {
      "constant": {
       "active_skill_base_area_of_effect_radius": 32,
-      "active_skill_base_physical_damage_%_to_convert_to_lightning": 80,
+      "active_skill_base_physical_damage_%_to_convert_to_lightning": 100,
       "base_skill_effect_duration": 5000
      },
      "levels": {
@@ -132336,8 +132336,8 @@
     "PrimalStrikesFinalPlayer": {
      "constant": {
       "supplementary_stat_container_attack_speed_+%_final": -35,
-      "active_skill_base_physical_damage_%_to_convert_to_lightning": 20,
-      "primal_strikes_number_of_stags": 6,
+      "active_skill_base_physical_damage_%_to_convert_to_lightning": 60,
+      "primal_strikes_number_of_stags": 7,
       "all_exposure_on_hit_magnitude": 50
      },
      "levels": {
@@ -132528,7 +132528,7 @@
      "constant": {
       "active_skill_base_area_of_effect_radius": 86,
       "active_skill_base_secondary_area_of_effect_radius": 18,
-      "active_skill_base_physical_damage_%_to_convert_to_lightning": 60
+      "active_skill_base_physical_damage_%_to_convert_to_lightning": 100
      },
      "levels": {
       "1": {
@@ -133466,7 +133466,7 @@
    "parts": {
     "FangsOfFrostBurstPlayer": {
      "constant": {
-      "active_skill_base_physical_damage_%_to_convert_to_cold": 20,
+      "active_skill_base_physical_damage_%_to_convert_to_cold": 100,
       "active_skill_base_area_of_effect_radius": 22,
       "base_skill_effect_duration": 8000
      },
@@ -134013,7 +134013,7 @@
      "constant": {
       "active_skill_base_area_of_effect_radius": 100,
       "active_skill_base_secondary_area_of_effect_radius": 17,
-      "base_knockback_distance": -1000,
+      "base_knockback_distance": 500,
       "damage_hit_effect_index": 1019
      },
      "levels": {
@@ -135643,7 +135643,7 @@
     },
     "SpearOfSolarisGroundPlayer": {
      "constant": {
-      "active_skill_base_physical_damage_%_to_convert_to_fire": 25,
+      "active_skill_base_physical_damage_%_to_convert_to_fire": 100,
       "solaris_spear_ground_expands_to_+%_final_by_skill_end": 100
      },
      "levels": {
@@ -136127,7 +136127,7 @@
       "base_skill_effect_duration": 1500,
       "base_secondary_skill_effect_duration": 8000,
       "overcharged_spear_base_frequency_ms": 200,
-      "active_skill_base_physical_damage_%_to_convert_to_lightning": 70,
+      "active_skill_base_physical_damage_%_to_convert_to_lightning": 100,
       "active_skill_base_tertiary_area_of_effect_radius": 30
      },
      "levels": {
@@ -136288,7 +136288,7 @@
     "StormLanceBeamPlayer": {
      "constant": {
       "arc_chain_distance": 30,
-      "active_skill_base_physical_damage_%_to_convert_to_lightning": 70
+      "active_skill_base_physical_damage_%_to_convert_to_lightning": 100
      },
      "levels": {
       "1": {
@@ -136487,7 +136487,7 @@
     },
     "StormLanceDetonatedBeamPlayer": {
      "constant": {
-      "active_skill_base_physical_damage_%_to_convert_to_lightning": 70
+      "active_skill_base_physical_damage_%_to_convert_to_lightning": 100
      },
      "levels": {
       "1": {
@@ -143758,7 +143758,7 @@
      "constant": {
       "active_skill_base_area_of_effect_radius": 10,
       "base_skill_effect_duration": 8000,
-      "active_skill_base_physical_damage_%_to_convert_to_fire": 70
+      "active_skill_base_physical_damage_%_to_convert_to_fire": 100
      },
      "levels": {
       "1": {
