@@ -1828,9 +1828,9 @@ export function initScene(el, api) {
   function repulse(d) {
     const RS = d.curse.S, st = RS.dmg.stats, c = { x: d.pos.x, z: d.pos.z };
     d.curse = d.hexes?.pop() || null; d.noRepulse = time + st.repulsion_curse_when_detonated_prevent_curse_for_X_ms / 1000;
-    fx.ring(c, .3, RS.A, 'gold', .4);
+    rpzBreak(d); rpzBlast(c, RS.A);
     const D = granted('Repulsion Wave', RS.g?.level), X = D && { ...asTrig(RS, { ...D, id: 'Repulsion Wave' }), label: RS.label, src: 'repulsion' }; if (!X) return;
-    later(.05, () => boom(c, RS.A, X, { stunX: 1 + st['curse_repulsion_shockwave_hit_damage_stun_multiplier_+%_final_per_fragility_on_special_object'] * st.curse_repulsion_applies_X_fragility / 100 }));
+    later(.05, () => area(c, RS.A, X, { stunX: 1 + st['curse_repulsion_shockwave_hit_damage_stun_multiplier_+%_final_per_fragility_on_special_object'] * st.curse_repulsion_applies_X_fragility / 100 }));
   }
   // Voltaic Barrier: a projectile of yours through its wall is energised; its hit discharges the part's chaining
   // lightning to up to its most other enemies within its radius of the one hit, each beam chaining its number of times
@@ -7591,10 +7591,10 @@ export function initScene(el, api) {
     curse(S) {
       const c = S.at, R = S.A;
       const wait = sheet().noCurseDelay ? 0 : sh(S).curseDelay || SIM.curseDelay;
-      const L = CURSE_LOOK[S.name];
-      if (L) hexArea(L, c, R, wait); else fx.telegraph(c, R, 'curse', wait);
+      const L = CURSE_LOOK[S.name], RZ = S.name === 'Repulsion';
+      if (RZ) rpzArea(c, R, wait); else if (L) hexArea(L, c, R, wait); else fx.telegraph(c, R, 'curse', wait);
       later(wait, () => {
-        if (!L) { fx.disc(c, R, 'curse', .7, { tex: 'rune', a: .8, spin: 1 }); fx.ring(c, R * .3, R, 'curse', .5); }
+        if (RZ) rpzPulse(c, R); else if (!L) { fx.disc(c, R, 'curse', .7, { tex: 'rune', a: .8, spin: 1 }); fx.ring(c, R * .3, R, 'curse', .5); }
         let n = 0;
         const curseOn = (d, quiet) => { if (hexOn(d, S, quiet)) n++; };
         inside(c, R).forEach(d => curseOn(d));
@@ -12080,6 +12080,49 @@ export function initScene(el, api) {
   const CURSE_LOOK = { Despair: { rune: 'despair', ring: 0x4412ff, spark: 0x3928ff, orb: 0x7020ff, wave: 0xcc99ff },
     Enfeeble: { rune: 'enfeeble', tint: 0xb7ff55, ring: 0xa4ff12, spark: 0xccff33, orb: 0xdfff40, wave: 0xdfffbf },
     'Elemental Weakness': { rune: 'elementalweakness', area: 'eleweakness_area', tint: 0xffffff, ring: 0x1a40ff, orb: 0xff1f01, glow: 0x5966cc, sym: 0xffffff, wave: 0xff9466 } };
+  // Repulsion's look (runicsupports/markofrepulsion; no video): cast, your hand flashes blue with sparks and strings
+  // (onact.pet: 24 strings for 0.3-0.8 s, 16 sparks for 0.5-1.25 s, a wave for 0.25 s); its area a Verisium rune on the
+  // ground for its delay (AOE_Doom: aoe_doom_ground, maskedrunerarepower) with embers, runes and ribbons rising off it
+  // (aoe_doom_looping, its start burst); as it curses, its pulse: a splash ring for 1 s, a white ring for 0.65 s, the
+  // ground darkened for 2 s, sparks off its edge for 0.5-1.5 s and 26 splashes (aoe_doom_pulse, aoe_doom_end); each
+  // cursed enemy its rune over its head with sparks (Orb.ao: stage_01, curse_ready's floating runes); a hit breaks it
+  // (mark_break: 24 strings, a wave for 0.15 s) into its wave (AOE.ao: a sphere blast for 0.35 s, a ring and a burst of
+  // light for 0.25 s, its runes and a glowing decal on the ground for 4 s, embers for 0.25-1.7 s, strings for 0.6-2.6 s,
+  // 16 puffs of dust for 1-3 s, debris for 1.75-3.25 s, a smoke wave for 1.5 s). Colours: their look-ups. note: the
+  // Orb's three stages are drawn as one; the counts, sizes and speeds are the scene's; its knockback is not simulated
+  const RPZ = { rune: 0x4ca4ff, light: 0xadf2ff, spark: 0xaff2ff, wave: 0x5eb5ff, splash: 0x659bff, blast: 0x78bcff, ember: 0x61adff, debris: 0xa2ceff };
+  const rpzTex = () => artTex('rpzRune', 'models/effects/supports/runicsupports/markofrepulsion/tex/maskedrunerarepower');
+  function rpzArea(c, R, wait) {
+    const h = hand(); fx.flash(h, RPZ.rune, 8, .15, 4); fx.glow(h, .35, RPZ.wave, .25, 2.4);
+    fx.emit(16, { p: h, r: .1, v: 1.5, up: .3, life: rnd(.5, 1.25), size: .03, c: RPZ.spark, c2: 'white', k: 2.6, drag: 2 });
+    fx.emit(24, { p: h, r: .1, v: 2.5, life: rnd(.3, .825), size: .02, c: RPZ.spark, k: 2.6, drag: 3 });
+    const D = fx.decal(c, R, rpzTex(), RPZ.rune, { a: .9, k: 2, spin: .3 }); later(wait + .3, () => D.remove());
+    thing(holder(c), wait, { tick(dt) {
+      if (Math.random() < dt * 25) { const a = rnd(TAU), r = rnd(R); fx.emit(1, { p: { x: c.x + Math.cos(a) * r, y: .1, z: c.z + Math.sin(a) * r }, r: .05, v: .1, up: rnd(.4, 1), life: rnd(1.5, 2.5), size: .04, c: Math.random() < .5 ? RPZ.light : RPZ.rune, c2: 'white', k: 2.4, drag: 1 }); }
+      if (Math.random() < dt * 5) { const a = rnd(TAU), b = a + .6, r = R * rnd(.4, .9); fx.streak(V(c.x + Math.cos(a) * r, .2, c.z + Math.sin(a) * r), V(c.x + Math.cos(b) * r, rnd(.6, 1.2), c.z + Math.sin(b) * r), RPZ.rune, rnd(1, 2), .03, .6); }
+    } });
+  }
+  function rpzPulse(c, R) {
+    fx.ring(c, R * .2, R, RPZ.splash, 1, { a: .8 }); fx.ring(c, R * .5, R * 1.05, 'white', .65, { a: .6, y: .15 });
+    fx.disc(c, R, 0x000000, 2, { dark: true, a: .4 });
+    for (let i = 0; i < 26; i++) { const a = rnd(TAU); fx.emit(1, { p: { x: c.x + Math.cos(a) * R, y: .1, z: c.z + Math.sin(a) * R }, r: .05, v: .6, up: 1.2, life: rnd(.5, 1.5), size: .04, c: RPZ.light, c2: 'white', k: 2.4, g: 1, drag: 1.5 }); }
+  }
+  function rpzBreak(d) {
+    const q = { x: d.pos.x, y: 2.1 * d.sc, z: d.pos.z };
+    fx.glow(q, .5, RPZ.wave, .15, 2.6);
+    fx.emit(24, { p: q, r: .1, v: 2, life: rnd(.3, .825), size: .025, c: RPZ.spark, c2: 'white', k: 2.6, drag: 3 });
+  }
+  function rpzBlast(c, R) {
+    const q = { x: c.x, y: .6, z: c.z };
+    fx.ball(q, R * .5, RPZ.blast, .35, 2); fx.flash(q, RPZ.rune, 20 + R * 10, .25, 6 + R * 2); fx.ring(c, .2, R, RPZ.wave, .25, { a: .8 });
+    const D = fx.decal(c, R * .8, rpzTex(), RPZ.light, { a: .8, k: 2 }); later(4, () => D.remove());
+    fx.ring(c, R * .3, R * 1.2, 'white', 1.25, { a: .25, y: .2 });
+    fx.emit(40, { p: q, r: .3, v: R * 2, up: 1.2, life: rnd(.25, 1.7), size: .04, c: RPZ.ember, c2: 'white', k: 2.4, drag: 1.5 });
+    fx.emit(20, { p: q, r: .2, v: R * 2.5, up: .8, life: rnd(.6, 2.6), size: .02, c: RPZ.light, k: 2.4, drag: 2 });
+    fx.emit(16, { p: { x: c.x, y: .2, z: c.z }, r: R * .5, v: R, up: .4, life: rnd(1, 3), size: .5, grow: 2, c: 0x26303c, smoke: true, a: .5, drag: 1.5 });
+    fx.emit(10, { p: { x: c.x, y: .2, z: c.z }, r: R * .4, v: 2, up: 3, life: rnd(1.75, 3.25), size: .07, c: RPZ.debris, k: 1.6, g: 8, drag: .5 });
+    shake = Math.max(shake, Math.min(.5, R * .09));
+  }
   const curseTex = r => artTex('curse_' + r, `particles/curses_02/area/curse_runes/${r}_dxt1`);
   function hexArea(L, c, R, wait) {
     const H = hand(), l = dist(c, pp) || 1, dx = (c.x - pp.x) / l, dz = (c.z - pp.z) / l, to = { x: H.x + dx * 1.4, z: H.z + dz * 1.4 };
@@ -12415,10 +12458,11 @@ export function initScene(el, api) {
     d.lunge = Math.max(0, d.lunge - dt * 3.2);
     f.upper.rotation.x = frozen ? 0 : Math.sin(time * 22 + d.ph) * d.wob * .16 + Math.sin(d.lunge * Math.PI) * .42; f.upper.rotation.z = frozen ? 0 : Math.cos(time * 17 + d.ph) * d.wob * .1;
     // over its head: its Mark's rune, else its curse's symbol (one with its own look: no ring under it then)
-    const MR = d.mark && MARK_RUNE[d.mark.name], CK = d.curse && CURSE_LOOK[d.curse.name], CL = !MR && CK, RN = MR ? [artTex('rune_' + MR[0], `particles/curses_02/marks/mark_runes/${MR[0]}`), MR[1]] : CL ? [curseTex(CL.rune), CL.sym ?? CL.orb] : d.agony ? [artTex('rune_chrono', 'particles/curses_02/area/curse_runes/chrono'), IAG.ball] : null;   // Inevitable Agony's hourglass
+    const MR = d.mark && MARK_RUNE[d.mark.name], RZ = d.curse?.name === 'Repulsion', CK = d.curse && (CURSE_LOOK[d.curse.name] || RZ), CL = !MR && CK, RN = MR ? [artTex('rune_' + MR[0], `particles/curses_02/marks/mark_runes/${MR[0]}`), MR[1]] : RZ ? [rpzTex(), RPZ.rune] : CL ? [curseTex(CL.rune), CL.sym ?? CL.orb] : d.agony ? [artTex('rune_chrono', 'particles/curses_02/area/curse_runes/chrono'), IAG.ball] : null;   // Inevitable Agony's hourglass
     f.ice.visible = frozen; f.curse.visible = !!d.curse && !CK; f.mark.visible = !!d.mark && !MR && d.mark.name !== 'Living Bomb'; f.rune.visible = !!RN;
     if (RN) { const m = f.rune.material, T = fx.T[RN[0]]; if (m.map !== T) { m.map = T; m.color.set(RN[1]).multiplyScalar(2.5); m.needsUpdate = true; } m.opacity = .8 + Math.sin(time * 4) * .2; }
     if (d.curse) f.curse.rotation.y += dt * .8;
+    if (RZ && !MR && Math.random() < dt * 14) fx.emit(1, { p: { x: d.pos.x, y: 2.1 * d.sc, z: d.pos.z }, r: .25, v: .3, up: .2, life: rnd(.5, 1.25), size: .03, c: RPZ.spark, c2: 'white', k: 2.4, drag: 1.5 });   // Repulsion's rune: its sparks
     if (d.mark) { f.mark.rotation.y += dt * 2.5; f.mark.scale.setScalar(1 + Math.sin(time * 5) * .08); }
     const nb = Math.min(10, d.dots.reduce((n, v) => n + (v.el === 'physical' ? v.stacks || 1 : 0), 0)); f.blood.visible = nb > 0;   // Corrupted Blood's orbs, one a debuff
     f.blood.children.forEach((o, i) => { const a = time * 1.6 + i / nb * Math.PI * 2; o.visible = i < nb; o.position.set(Math.cos(a) * .45, Math.sin(time * 3 + i) * .05, Math.sin(a) * .45); });
