@@ -3925,6 +3925,7 @@ export function initScene(el, api) {
     if (TP) later(C.cast * .35, () => { if (e.dead) return; const o = { x: e.pos.x, z: e.pos.z }; kelWarp(o); me.djClone = kelClone(o, sets[0].const.base_skill_effect_duration / 1000, S.name); me.djClone.n = seq; e.pos.x = at.x; e.pos.z = at.z; kelWarp(at); });   // Kelari's Deception: she teleports to the target, her clone left where she stood
     if (C.owner === 'Navira, the Last Mirage') navCalm(e, ost);
     const RFU = key === 'MassFusilladeFireDjinn'; if (RFU) rfVolleys(e, at, part(0), C.cast / RFT.len, sets[0].const.base_number_of_projectiles);
+    const RTP = key === 'FireRuneFireDjinn'; if (RTP) rtpThrow(e, at, part(0), part(2), sets, C.cast / RTPT.len);
     const RKN = key === 'MeteorFireDjinn'; if (RKN) rkReckon(e, at, part(0), part(1), r0, rad(sets[1]), C.cast / RKT.len);
     later(C.cast, () => {
       if (e.dead) return;
@@ -3933,7 +3934,7 @@ export function initScene(el, api) {
       if (key === 'WaterBubbleWaterDjinn') navBubble(sets[0], ost);
       if (key === 'ESRechargeForceRestartWaterDjinn') { me.esEarly = 1e9; me.navWell = { until: time + sets[0].const.base_skill_effect_duration / 1000, v: djScale(sets[0], 'djinn_granted_energy_shield_recharge_rate_+%', ost) }; }   // Navira's Well: your energy shield recharging at once, its increased rate for its duration
       if (seq) { const X = part(0), c = { x: CL.pos.x, z: CL.pos.z }; kelBlast(c, r0); kelShatter(c); area(c, r0, { ...X, mult: X.mult * (1 + sets[0].const['djinn_damage_+%_final_per_teleport_in_sequence'] * seq / 100) }); CL.dead = true; }
-      sets.forEach((s, i) => { const X = part(i), n = s.const?.base_number_of_projectiles; if (!X || RKN) return;
+      sets.forEach((s, i) => { const X = part(i), n = s.const?.base_number_of_projectiles; if (!X || RKN || RTP) return;
         if (n > 1) { if (RFU) return; for (let k = 0; k < n; k++) later(k < n / 2 ? 0 : .35, () => { const a = Math.atan2(at.x - e.pos.x, at.z - e.pos.z) + rnd(-.35, .35); shoot(X, { x: e.pos.x, z: e.pos.z }, Math.sin(a), Math.cos(a)); }); return; }
         later(i * .4, () => { if (key === 'ChilledGroundBurstWaterDjinn') { const ds = inside(e.pos, r0), done = new Set(); for (const g of grounds) { const on = !g.dead && g.type === 'chilled' && ds.filter(d => !d.dead && dist(g, d.pos) <= g.r); if (on?.length) { nfBurst(g); for (const d of on) if (!done.has(d)) { done.add(d); hit(d, X); } } } } else if (TP) { kelBlast(at, r0); area(at, r0, X); } else if (KJ) kjSlam(r0 * Math.sqrt(1 + KJ.area / 100), { ...X, mult: X.mult * KJ.more }); else boom(at, Math.max(rad(s), r0) || SIM.area, X); }); });
     });
@@ -3962,6 +3963,66 @@ export function initScene(el, api) {
         shoot(X, { x: q.x, z: q.z }, Math.sin(b), Math.cos(b));
       }));
     }));
+  }
+  // Ruzhan's Trap: he hurls his greatsword (marakethfiredjinn.ao djinn_fire_sword_throw_emerge_01, of its 1.8 s: thrown
+  // at 1.175 s; played over the skill's cast time) at the target, no nearer than its minimum distance; it flies at its
+  // speed (Projectiles FireDjinnFireRune: 35 m/s) piercing what it passes, and where it lands it spreads its runes within
+  // its radius (up to its most at a time, the oldest going); each rune lasts its duration and the first enemy to step on
+  // it sets off a fiery tornado over its radius (its Ignite chance in the tornado part). Its look (projectile.ao,
+  // rune.ao, flame_tornado.ao): the sword trailing embers for 0.25-1.25 s; landing, a ring for 0.3-0.6 s, a glow for
+  // 0.4 s, a flash for 0.15 s, sparks, flames and embers for 0.5-1.5 s, and the ground rippling for 0.4 s (wave.pet);
+  // each rune a glowing glyph on the ground (rune_marker), appearing in a flash for 0.2 s and a ring for 0.35 s, with ash
+  // and sparks rising; the tornado appears in a flash for 0.25 s, a burst for 0.65 s and a shock ring for 1 s, then
+  // spins for its duration (fire_tornado: flames for 0.4-0.6 s, embers for 1-2 s, strings, ash and smoke) over its
+  // spiral scorch. Colours: their look-ups (the sword 5 / 2.04 / 0.58, its embers 1 / 0.28 / 0.13, the rune 1 / 0.73 /
+  // 0.61 and its ring 8 / 2.32 / 0.52, the tornado 16 / 6.84 / 1.69 and its flames 1 / 0.53 / 0.29, sparks 16 / 10.72 /
+  // 4.78). note: not in the data, so left out: whether the sword's landing deals damage over its radius (it hits what it
+  // passes) and how often the tornado hits while it lasts (once, as it erupts); the tornado's look and counts the scene's
+  const RTPT = { len: 1.8, throw: 1.175, speed: 35 };
+  const RTL2 = { sword: 0xffab5f, ember: 0xff9066, rune: 0xffdecd, ring: 0xff9248, nado: 0xffaf5b, flame: 0xffc193, spark: 0xffd695, flash: 0xff9e50 };
+  function rtpThrow(e, at, X0, XT, sets, k) {
+    const c = sets[0].const, min = c.djinn_fire_rune_minimum_target_distance / 10, R = c.active_skill_base_area_of_effect_radius / 10;
+    const rune = sets[1].const, rr = rune.active_skill_base_area_of_effect_radius / 10, dur = rune.base_skill_effect_duration / 1000, nadoDur = sets[2].const.base_skill_effect_duration / 1000;
+    later(RTPT.throw * k, () => {
+      if (e.dead) return;
+      const from = { x: e.pos.x, z: e.pos.z }; let dx = at.x - from.x, dz = at.z - from.z; const l = Math.hypot(dx, dz) || 1; dx /= l; dz /= l;
+      const L = Math.max(min, l), to = { x: from.x + dx * L, z: from.z + dz * L };
+      shoot({ ...X0, aoe: false, P: { ...X0.P, explodes: false }, dmg: { ...X0.dmg, shape: { ...sh(X0), pierce: Infinity } } }, from, dx, dz, { range: L, speed: RTPT.speed, land: p => {
+        rtpLand(p);
+        for (let i = 0; i < c.fire_djinn_number_of_flame_runes_placed; i++) later(i * .03, () => {
+          limit(o => o.hazard && o.name === XT.name, c.fire_djinn_maximum_flame_runes_allowed);
+          const q = i ? around(p, R) : p; rtpRune(q, rr);
+          hazardAt(XT, q, dur, { reach: rr, tex: 'rune', c: RTL2.ring, look: { a: .9, k: 2.2, pulse: 3 }, boom: g => rtpNado(g, XT.A, nadoDur) });
+        });
+      } });
+    });
+  }
+  function rtpLand(p) {
+    const q = { x: p.x, y: .3, z: p.z };
+    fx.ring(p, .2, 1.2, RTL2.ring, rnd(.3, .6), { a: .9 }); fx.ball(q, .6, RTL2.ember, .4, 2); fx.flash(q, RTL2.rune, 6, .15, 3);
+    fx.emit(16, { p: q, r: .2, v: 3, up: 1.5, life: rnd(.1, .3), size: .03, c: RTL2.spark, c2: 'white', k: 2.6, drag: 1.5 });
+    fx.emit(14, { p: q, r: .3, v: 1.5, up: 1.2, life: rnd(.5, 1.5), size: .035, c: RTL2.ember, c2: 'white', k: 2.6, g: 1, drag: 1 });
+    fx.emit(5, { p: q, r: .2, v: .8, up: .8, life: rnd(.25, .45), size: .3, grow: 1.4, c: RTL2.flame, c2: RTL2.sword, k: 2.2, drag: 1 });
+    fx.ring(p, .3, 2.2, RTL2.rune, .4, { a: .5 });   // the ground rippling
+  }
+  function rtpRune(p, r) {
+    const q = { x: p.x, y: .15, z: p.z };
+    fx.ball(q, r * .6, RTL2.rune, .2, 2); fx.ring(p, .1, r, RTL2.ring, .35, { a: .9 });
+    fx.emit(6, { p: q, r: r * .5, v: 1, up: 1, life: rnd(.4, 1.2), size: .025, c: RTL2.spark, c2: 'white', k: 2.6, drag: 1.5 });
+  }
+  function rtpNado(p, R, dur) {
+    const q = { x: p.x, y: .6, z: p.z };
+    fx.flash(q, RTL2.flash, 8, .25, 3); fx.ball(q, R * .6, RTL2.nado, .65, 1.8); fx.ring(p, .2, R * 1.4, RTL2.nado, 1, { a: .7 });
+    fx.emit(10, { p: q, r: R * .4, v: R * 2, up: 2, life: rnd(.4, .6), size: .03, c: RTL2.spark, c2: 'white', k: 2.6, g: 3, drag: 1.5 });
+    const D = fx.decal(p, R, 'rune', RTL2.ring, { a: .6, k: 1.6, spin: 2 }); later(dur, () => D.remove());
+    const g = new THREE.Group(); g.position.set(p.x, 0, p.z);
+    thing(g, dur, { tick(dt, o) {   // it spins
+      const f = Math.min(1, (dur - o.s) * 2);
+      for (let j = 0; j < 3; j++) if (Math.random() < dt * 14 * f) { const a = rnd(TAU), h = rnd(2.4), w = R * (.25 + h / 2.4 * .55);
+        fx.emit(1, { p: { x: p.x + Math.sin(a) * w, y: h, z: p.z + Math.cos(a) * w }, r: .05, v: .3, up: 1.4, life: rnd(.4, .6), size: .22 + h * .08, grow: 1.4, c: RTL2.flame, c2: RTL2.nado, k: 2.2, drag: 1 }); }
+      if (Math.random() < dt * 8 * f) fx.emit(1, { p: { x: p.x, y: rnd(.2, 2), z: p.z }, r: R * .5, v: 1, up: 1.5, life: rnd(1, 2), size: .03, c: RTL2.ember, c2: 'white', k: 2.6, drag: 1 });
+      if (Math.random() < dt * 2.5 * f) fx.emit(1, { p: { x: p.x, y: 2.4, z: p.z }, r: R * .4, v: .3, up: .6, life: 1, size: .6, grow: 1.8, c: 0x4a3a30, smoke: true, a: .3, drag: 1 });
+    } });
   }
   // Ruzhan's Reckoning: he sinks into the ground, teleports to the target, hits round him as he emerges (Emergence),
   // swings twice and slams his sword down in a wave of lava (Fire Wave), then sinks again (marakethfiredjinn.ao
@@ -4204,7 +4265,7 @@ export function initScene(el, api) {
   // o.more(t): its damage multiplier t s after arming (Ice Shards); o.mesh: what stands there; o.then(p): after it goes off
   function hazardAt(X, p, dur, o = {}) {
     const arm = o.arm || 0, hold = Math.max(arm, X.dmg?.sum?.hazards_cant_trigger_x_seconds_after_creation || 0), c = o.c || 'dust', reach = o.reach || X.A, g = holder(p);   // Controlled Hazard: not set off before its seconds
-    const decal = fx.decal(p, reach, 'patch', c, { a: .8, k: 1 }); if (o.mesh) g.add(o.mesh);
+    const decal = fx.decal(p, reach, o.tex || 'patch', c, { a: .8, k: 1, ...o.look }); if (o.mesh) g.add(o.mesh);
     const e = thing(g, dur, { name: X.name, hazard: true,
       tick() {
         if (e.set || e.s < hold || !dummies.some(d => !d.dead && dist(d.pos, p) <= reach + SIM.body)) return;
@@ -5721,6 +5782,7 @@ export function initScene(el, api) {
     const BW = S.name === 'Bow Shot'; if (BW) { m.children[0].material.color.copy(fx.color(BOW.shaft, 1)); m.children[1].material.color.copy(fx.color(BOW.head, 1.2)); m.children[1].scale.setScalar(.3); }
     const CB = S.name === 'Chaos Bolt'; if (CB) tint(m, CBOLT.trail);
     const RFY = S.name === "Ruzhan's Fury"; if (RFY) { tint(m, EMB.ribbon); m.children[1]?.material.color.copy(fx.color(EMB.core, 2)); }
+    const RTS = S.name === "Ruzhan's Trap"; if (RTS) { tint(m, RTL2.ember); m.children[1]?.material.color.copy(fx.color(RTL2.sword, 2)); m.scale.set(2.2, 2.2, 3); }
     if (S.name === 'Phantasmal Arrow') { tint(m, PHA.core); if (!S.src) paSurge(from, dx, dz); }
     const LS = S.name === 'Lightning Spear'; if (LS) { tint(m, LSP.core); m.scale.set(.9, .9, 2.4); if (!S.src && !o.forked && !o.split && !o.back) lsSurge(S.spent); }
     const LA = S.name === 'Lightning Arrow'; if (LA) { tint(m, LAR.arrow); if (!S.src && !o.forked && !o.split && !o.back) fx.glow({ x: from.x, y: 1.1, z: from.z }, .5, LAR.light, .15, 2.6); }
