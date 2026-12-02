@@ -491,7 +491,7 @@ $('notes').onchange = edit((e, b) => b.notes = e.target.value);
 $('notesBtn').onclick = () => { $('notesBox').hidden = !$('notesBox').hidden; if (!$('notesBox').hidden) $('notes').focus(); };
 $('sceneSkills').onchange = e => {
   const d = e.target.dataset;
-  if (d.en === 'still' || d.en === 'fight' || d.en === 'areas') { sceneCfg[d.en] = e.target.checked; saveScene(); }
+  if (['still', 'fight', 'areas'].includes(d.en)) { sceneCfg[d.en] = e.target.checked; saveScene(); }
   else if (d.enmod) { const L = (sceneCfg.mods || []).filter(x => x !== d.enmod); sceneCfg.mods = e.target.checked ? [...L, d.enmod] : L; saveScene(); syncEnemy(); renderEnemy(); }   // a magic or rare enemy's modifiers
   else if (d.map === 'tier') pickTier(+e.target.value);
   else if (d.mapmod) { const m = MAP.mods.find(x => x.id === d.mapmod), mods = { ...sceneCfg.map.mods }; if (e.target.checked) mods[m.id] = topRoll(m, sceneCfg.map.tier); else delete mods[m.id]; setSceneMap({ ...sceneCfg.map, mods }); }
