@@ -9673,22 +9673,47 @@ export function initScene(el, api) {
       }
     } };
   }
+  // Sigil of Power's look (CircleOfPower: lightning_sigil_of_power rune.ao, staff_charge.ao; circle_of_power
+  // four_player_buff.ao; no video: its textures): cast, a surge at your staff (weapon_surge.pet: a flash for 0.08 s, its
+  // core for 0.7 s, ribbons for 0.35-0.65 s, a surge down for 0.3 s onto a circle for 0.4 s, embers for 1.5-2 s; 0.05 /
+  // 0.26 / 1); while it lasts its rune engraved on the ground (sigil_rune 0.15 / 0.39 / 1), brighter by its stage
+  // (alphabysigilstages, SigilOfPower_Stages 0 / 0.33 / 0.66 / 1 eased over 0.3 s), with its waves for 0.3 s (0.2 / 0.42
+  // / 1), a shimmer for 0.5 s and embers for 1.5-2 s (0.1 / 0.35 / 1) each second (its loop); standing in it (buff.pet)
+  // a cone of light up about you for 0.25 s (0 / 0.56 / 2) and embers for 1.5-2 s. note: the rune is the scene's (its
+  // texture's shape), the counts and sizes the scene's
+  const SOP = { rune: 0x6ca7ff, wave: 0x7caeff, ember: 0x59a0ff, surge: 0x3f8bff, core: 0x5091ff, flash: 0x5994ff, cone: 0x0090ff };
+  function sopLook(c, R, e) {
+    const h = hand(); fx.glow(h, .4, SOP.flash, .08, 2.6); fx.glow(h, .3, SOP.core, .7, 2.2);
+    fx.emit(10, { p: h, r: .1, v: .8, up: .4, life: rnd(.35, .65), size: .03, c: SOP.surge, c2: 'white', k: 2.4, drag: 2 });   // its ribbons
+    fx.streak(h, V(pp.x, .05, pp.z), SOP.surge, .3, .04, 2); fx.ring(c, .1, R * .5, SOP.surge, .4, { a: .7, k: 2.2 });
+    fx.emit(12, { p: { x: c.x, y: .2, z: c.z }, r: R * .4, v: .4, up: .6, life: rnd(1.5, 2), size: .03, c: SOP.ember, c2: 'white', k: 2.4, drag: 1 });
+    const rune = fx.decal(c, R, 'rune', SOP.rune, { a: .7, spin: .1 }); let k = 0, loop = 0, cone = 0;
+    return { rune, tick(dt) {
+      k += ((e.stage - 1) / 3 - k) * Math.min(1, dt / .3);   // its stage, eased over 0.3 s
+      rune.mat.color.set(SOP.rune).multiplyScalar(.5 + 1.2 * k);
+      if ((loop -= dt) <= 0) { loop = 1;   // its loop
+        fx.ring(c, R * .9, R, SOP.wave, .3, { a: .35 + .4 * k, k: 2 }); fx.glow({ x: c.x, y: .2, z: c.z }, R * .5, SOP.rune, .5, .6 + k);
+        fx.emit(4 + 6 * k | 0, { p: { x: c.x, y: .1, z: c.z }, r: R * .8, v: .2, up: .6, life: rnd(1.5, 2), size: .03, c: SOP.ember, c2: 'white', k: 2.4, drag: 1 }); }
+      if (dist(pp, c) < R && (cone -= dt) <= 0) { cone = .5;   // its buff on you
+        fx.pillar({ x: pp.x, z: pp.z }, .45, 1.6, SOP.cone, .25, 1.6);
+        fx.emit(3, { p: { x: pp.x, y: .3, z: pp.z }, r: .35, h: .6, v: .1, up: .8, life: rnd(1.5, 2), size: .03, c: SOP.ember, c2: 'white', k: 2.4, drag: 1 }); }
+    } };
+  }
   K.sigil = S => {
     const st = S.dmg?.stats || {}, c = { x: pp.x, z: pp.z }, R = S.A, g = holder(c), ror = S.name === 'Rite of Restoration';
-    const ring = ror ? null : fx.decal(c, R, 'outline', 'gold', { a: .4, rot: 0 }), glow = ror ? null : fx.decal(c, R, 'patch', 'gold', { a: .12, k: 1 });
     limit(o => o.sigil && o.name === S.name, st.base_number_of_sigil_of_power_allowed, S);
     const AE = st['sacred_ground_armour_evasion_energy_shield_+%_final_per_stage'] || 0;
     const give = n => ({ 'armour_evasion_+%_final': n * AE, 'energy_shield_+%_final': n * AE, life_regeneration_per_minute: n * (st.sacred_ground_life_regeneration_for_allies_per_minute_per_stage || 0),
       'circle_of_power_spell_damage_+%_final': n * (st['circle_of_power_spell_damage_+%_final_per_stage'] || 0) });   // Sigil of Power: its more spell damage per stage (base)
-    if (!ror) fx.ring(c, .2, R, 'gold', .5); say(t('{0} active', S.label), 'gold');
+    say(t('{0} active', S.label), ror ? 'gold' : 'lightning');
     let L = null;
-    const e = thing(g, durOf(S), { name: S.name, sigil: true, banner: give(1), R, c, stage: 1, paid: 0, at: time, tick: dt => L?.tick(dt),
-      off: () => { ring?.remove(); glow?.remove(); L?.rune.remove(); },
+    const e = thing(g, durOf(S), { name: S.name, sigil: true, banner: give(1), R, c, stage: 1, paid: 0, at: time, tick: dt => L.tick(dt),
+      off: () => L.rune.remove(),
       spend(n) {
         e.paid += n; if (e.stage >= st.circle_of_power_max_stages || time - e.at < st.circle_of_power_minimum_time_between_stage_increases_ms / 1000 || e.paid < me.maxM * st['base_circle_of_power_mana_%_spend_per_upgrade'] / 100) return;
-        e.paid = 0; e.at = time; e.banner = give(++e.stage); if (ror) { fx.ring(c, .3, R, ROR.pulse, .7, { a: .9 }); fx.glow({ x: c.x, y: .3, z: c.z }, R, ROR.pulse, .7, 2.2); } else fx.ring(c, .3, R, 'gold', .4); say(`${S.label}: ${t('Stage {0}', e.stage)}`, 'gold');
+        e.paid = 0; e.at = time; e.banner = give(++e.stage); if (ror) { fx.ring(c, .3, R, ROR.pulse, .7, { a: .9 }); fx.glow({ x: c.x, y: .3, z: c.z }, R, ROR.pulse, .7, 2.2); } say(`${S.label}: ${t('Stage {0}', e.stage)}`, ror ? 'gold' : 'lightning');
       } });
-    if (ror) L = rorLook(c, R, e);
+    L = ror ? rorLook(c, R, e) : sopLook(c, R, e);
   };
   // Shattering Spite: the Bloodstone Lances on each enemy within its share of your Presence's area are destroyed, each
   // enemy's exploding around it for its more damage per lance; from 5 lances its increased area per lance, from 10 its
