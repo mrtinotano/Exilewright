@@ -3538,7 +3538,7 @@ export function initScene(el, api) {
   function remBeam(el, L, q) {   // picked up: from it to you
     const b = V(pp.x, 1.1, pp.z), dur = el === 'lightning' ? .4 : .5;
     fx.bolt(q.clone(), b, L.beam, dur, .04, el === 'lightning' ? .2 : 0);
-    for (let i = 0; i < 6; i++) { const k = i / 5; fx.emit(1, { p: { x: q.x + (b.x - q.x) * k, y: q.y + (b.y - q.y) * k, z: q.z + (b.z - q.z) * k }, r: .08, v: .3, up: .2, life: rnd(.35, .825), size: .03, c: el === 'fire' ? 0xff9248 : L.beam, c2: 'white', k: 2.4, drag: 1.5 }); }
+    for (let i = 0; i < 6; i++) { const k = i / 5; fx.emit(1, { p: q.clone().lerp(b, k), r: .08, v: .3, up: .2, life: rnd(.35, .825), size: .03, c: el === 'fire' ? L.bit : L.beam, c2: 'white', k: 2.4, drag: 1.5 }); }
   }
   function remSurge(el) {   // an Infusion consumed
     const L = REM[el]; if (!L) return;
