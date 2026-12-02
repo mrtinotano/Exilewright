@@ -5450,7 +5450,7 @@ export function initScene(el, api) {
   // (0.13 / 0.18 / 1), 4 forks of lightning for 0.25-0.41 s (0.04 / 0.05 / 0.17, glow 0.5 / 0.55 / 1), a blur and a
   // shimmering sphere for 0.35 s, a ring for 0.15 s (0.2 / 0.28 / 1), 16 sparks for 1.5-3 s and 16 bolts dropping for
   // 0.15-0.55 s. note: the trail's colour is the head's, the sizes the scene's
-  const SBRL = { flash: 0x6c77ff, spark: 0xffe3ff, ring: 0x0060ff, rim: 0xc4c9ff, head: 0x5979ff, trail: 0x5979ff, pulse: 0x6675ff, fork: 0x808dff, glow: 0xbcc4ff, wave: 0x7c90ff, sparks: 0xffe7e7, shoot: sbrMuzzle, hit() {} };
+  const SBRL = { flash: 0x6c77ff, spark: 0xffe3ff, rim: 0xc4c9ff, head: 0x5979ff, trail: 0x5979ff, pulse: 0x6675ff, fork: 0x808dff, glow: 0xbcc4ff, wave: 0x7c90ff, sparks: 0xffe7e7, shoot: sbrMuzzle, hit() {} };
   function sbrMuzzle(dx, dz) {
     const H = hand(), q = { x: H.x + dx * .4, y: H.y, z: H.z + dz * .4 };
     fx.glow(q, .35, SBRL.flash, .15, 2.6); fx.ring(q, .05, .3, SBRL.rim, rnd(.065, .125), { a: .7, y: q.y });
