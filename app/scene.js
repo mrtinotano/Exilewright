@@ -1566,9 +1566,9 @@ export function initScene(el, api) {
     const X = onS('Shard Scavenger'); if (!X || time < me.scavCd) return;
     me.scavCd = time + (X.dmg?.stats?.base_secondary_skill_effect_duration || 0) / 1000;
     for (const k in clips) delete clips[k];
-    api.build().gems.forEach((g, j) => { const R = base(j)?.kind === 'grenade' && cdReady[base(j).name]; if (R?.length) { R.sort((a, b) => a - b); R.shift(); } });
+    api.build().gems.forEach((g, j) => { const B = base(j), R = B?.kind === 'grenade' && cdReady[B.name]; if (R?.length) { R.sort((a, b) => a - b); R.shift(); } });
     me.scavUntil = time + durOf(X); setBuff({ label: X.label, name: X.name, c: css(SCAV.glow), s: durOf(X) }); say(t('{0}: crossbow reloaded', X.label), SCAV.glow);
-    const H = hand(); fx.glow(H, .5, SCAV.glint, .3, 2.4);
+    fx.glow(hand(), .5, SCAV.glint, .3, 2.4);
     for (let i = 0; i < 25; i++) later(rnd(0, .3), () => fx.emit(1, { p: { x: pp.x + rnd(-.15, .15), y: 1.1, z: pp.z + rnd(-.15, .15) }, r: .05, v: 1.6, up: 2.5, life: rnd(.5, 1), size: .09, c: SCAV.shell, c2: SCAV.glint, k: 2.6, g: 9, drag: .3 }));
   }
   function scavLook(dt) {
