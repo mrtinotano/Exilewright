@@ -140,7 +140,7 @@ export function initScene(el, api) {
   // ---------- state
   const tpl = { mon: null, level: 1, attack: null, rarity: null, mods: [] };   // the enemy the next click places
   let divine = [];   // Fragments of Divinity lying in your Presence: { p, until, dec }
-  const me = { life: 0, es: 0, maxL: 0, maxE: 0, widow: 0, hurt: -9, safe: 0, recoup: [], known: false, mana: 0, maxM: 0, rage: 0, raged: -99, heat: 0,
+  const me = { angAt: 0, requiem: 0, life: 0, es: 0, maxL: 0, maxE: 0, widow: 0, hurt: -9, safe: 0, recoup: [], known: false, mana: 0, maxM: 0, rage: 0, raged: -99, heat: 0,
     st: {}, mag: {}, burn: {}, flam: [], leech: noLeech(), bar: {}, lock: {}, stuns: [], calm: 0, tick: .5, by: null, fl: [null, null], drink: [], cc: [null, null, null], cu: [], guard: 0, ward: 0, jade: 0, maxW: 0, runes: [], mimics: [], fuel: {}, fuelAt: {}, inf: {}, infUsed: -99, glory: {}, gloryAt: {}, aff: { fire: 0, cold: 0, lightning: 0 }, affAt: {}, arctic: 0, travAt: {}, voltAt: {}, rifts: [], incs: [], bark: [], trav: 0, wind: 0, sealAt: {}, fallen: [], grim: 0 };   // your pools: life and energy shield against their attacks, mana for your skills, Rage; the ailments their hits put on you
   const camS = { yaw: 0, pitch: .93, dist: 16 }, camT = V(), cursor = V(0, 0, 6);
   const keys = {}, mouse = new THREE.Vector2(), ray = new THREE.Raycaster(), plane = new THREE.Plane(V(0, 1, 0), 0);
@@ -4916,6 +4916,42 @@ export function initScene(el, api) {
     fx.emit(10, { p: q, r: .1, v: 1, up: 1.5, life: rnd(1.5, 4), size: .035, c: MBL.ember, c2: 'white', k: 2.4, g: 2, drag: 1.2 });
     fx.disc(c, .45, MBL.scorch, 2, { dark: true, a: .7, tex: 'patch', hold: .6, y: .02 });
   }
+  // Requiem (crossbow_requiem: Projectiles RapidShotRequiem, a mortar with UseTargetLocation at 7.5 m/s): each shot a soul
+  // lobbed to a point within its secondary radius of where you aim, exploding there in its area. Its look: a ring, embers
+  // and a flash at the muzzle (muzzle.ao); the soul pale blue on a trail (SoulFlight.ao: projectile_pt.pet, its trail);
+  // its explosion (SoulExplode.ao: soul_expl_ptemit) a flash, a sphere, a half-sphere blast for 0.475-0.625 s, spikes,
+  // embers for 0.35-1.5 s and smoke for 1-3 s. Anguish full, your weapon charged (weapon_charged.epk: an overlay pulsing,
+  // ribbons); while it is active, flame tufts and ribbons along it (weapon_active.epk). Colours: their look-ups (embers
+  // and flash 0.83 / 0.93 / 1, ribbons 0.74 / 0.9 / 1, the soul 0.88 / 0.95 / 1). note: its souls' 8 motion curves are
+  // drawn as one arc; the counts, sizes and how often its weapon pulses are the scene's
+  const RQL = { ember: 0xd4edff, ribbon: 0xbde5ff, soul: 0xe1f2ff, wave: 0xbddbff, trail: 0xe2f2ff };
+  function rqShot(S) {
+    const h = hand(), l0 = dist(S.from, S.at) || 1, dx = (S.at.x - S.from.x) / l0, dz = (S.at.z - S.from.z) / l0, q0 = { x: h.x + dx * .4, y: h.y, z: h.z + dz * .4 };
+    fx.ring({ x: q0.x, z: q0.z }, .05, .35, RQL.ribbon, .25, { a: .8, y: q0.y }); fx.glow(q0, .4, RQL.ember, .12, 2.6);
+    fx.emit(8, { p: q0, dir: V(dx * 3, .3, dz * 3), r: .05, v: 1, life: rnd(.2, .5), size: .03, c: RQL.ember, c2: 'white', k: 2.5, drag: 3 });
+    const r2 = (S.dmg.stats.active_skill_base_secondary_area_of_effect_radius || 0) / 10, v = (S.G.speed || SIM.projSpeed) * (S.dmg?.projSpeed || 1);
+    for (let k = sh(S).projectiles || 1; k > 0; k--) {
+      const q = around(S.at, r2), l = dist(h, q) || 1, m = fx.orb('cold', .12); tint(m, RQL.soul);
+      lob(m, V(q0.x, q0.y, q0.z), V(q.x, .2, q.z), l / v, .6 + l * .15, () => { rqBlast(q, S.A); area(q, S.A, S); }, { trail: RQL.trail });
+    }
+  }
+  function rqBlast(c, R) {
+    const q = { x: c.x, y: .4, z: c.z };
+    fx.flash(q, RQL.ember, 12 + R * 8, .2, 4 + R * 2); fx.ball(q, R * .35, RQL.soul, .2, 1.6);
+    fx.ball({ x: c.x, y: 0, z: c.z }, R * .8, RQL.wave, rnd(.475, .625), .5);
+    fx.emit(12, { p: q, r: .1, v: R * 3, up: 1, life: .25, size: .1, c: RQL.soul, c2: 'white', k: 2.6, drag: 3 });   // its spikes
+    fx.emit(20, { p: q, r: .2, v: R * 1.5, up: 1, life: rnd(.35, 1.5), size: .035, c: RQL.ember, c2: 'white', k: 2.4, drag: 1.5 });
+    fx.emit(6, { p: { x: c.x, y: .2, z: c.z }, r: R * .4, v: .4, up: .5, life: rnd(1, 3), size: .4, grow: 1.8, c: 0x3a4250, smoke: true, a: .4, drag: 1 });
+  }
+  function rqLook(dt) {
+    const i = byName('Requiem'); if (i < 0) return;
+    const st = base(i)?.dmg?.stats; if (!st?.rapidshot_requiem_base_buff_count_requirement) return;
+    const on = time < me.requiem, full = !on && (time - me.angAt) * st.rapidshot_requiem_number_of_stacks_per_minute / 60 >= st.rapidshot_requiem_base_buff_count_requirement;
+    if (!on && !full) return;
+    const h = hand();
+    if (full && Math.random() < dt * 1.5) { fx.glow(h, .8, RQL.ribbon, .6, 2.4); fx.ring({ x: h.x, z: h.z }, .05, .3, RQL.wave, .6, { a: .5, y: h.y }); }   // charged: its pulse
+    if (Math.random() < dt * (on ? 30 : 8)) fx.emit(1, { p: h, r: .2, v: .15, up: on ? .5 : .3, life: rnd(.4, .9), size: on ? .07 : .04, c: on ? RQL.soul : RQL.ribbon, c2: 'white', k: 2.2, drag: 1 });   // its ribbons and flame tufts
+  }
   function mbThrow(S, h, a) {
     const st = S.dmg.stats, l = Math.max(.5, Math.min(dist(S.from, S.at), (st.molten_blast_target_range || 60) / 10)), dx = Math.sin(a), dz = Math.cos(a), q = { x: S.from.x + dx * l, z: S.from.z + dz * l };
     const m = fx.orb(S.el, .14); tint(m, MBL.rock); m.scale.setScalar(1.6);
@@ -7362,6 +7398,7 @@ export function initScene(el, api) {
   const K = {
     projectile(S) {
       if (S.name === 'Molten Shower') return veMortar(S.at, S);   // from the enemy hit
+      if (S.name === 'Requiem') return rqShot(S);
       if (S.name === 'Hailstorm Rounds' && !S.src) return hail(S);
       // a repeat (Barrage) is thrown after the first, its charge the first's
       if (S.name === 'Lightning Spear' && !S.src && !S.thrown) { const T = GL_CONTACT * useTime(S); if (!S.rk) lsCharge(T); later(T, () => K.projectile({ ...S, thrown: true, from: { x: pp.x, z: pp.z } })); return; }
@@ -13377,7 +13414,7 @@ export function initScene(el, api) {
     const W = c.ward || 0; if (W !== me.maxW) { me.ward = me.maxW ? me.ward / me.maxW * W : W; me.maxW = W; }
     if (me.ward < W && !(time < me.reprieve?.until)) me.ward = Math.min(W, me.ward + W * WARD_REGEN / 100 * dt);   // none while Runic Reprieve is on; overflowed ward stays
     if (me.heat && time - me.heatAt > c.heat.delay) me.heat = Math.max(0, me.heat - dt / c.heat.rate);   // Heat cools off
-    leylines(dt); bells(dt); resonance(dt); withering(dt); mirrors(dt); fate(); jade(dt); if (me.locust && !me.sprint && time - me.locustAt > (onS("Queen's Procession")?.dmg.stats.active_skill_heavy_stun_decay_after_action_delay_ms ?? 0) / 1000) me.locust = 0; qpLook(dt); robLook(dt); rmTick(dt); boils(); heartIce(); attrition(dt); malice(); regulation();
+    leylines(dt); bells(dt); resonance(dt); withering(dt); mirrors(dt); fate(); jade(dt); if (me.locust && !me.sprint && time - me.locustAt > (onS("Queen's Procession")?.dmg.stats.active_skill_heavy_stun_decay_after_action_delay_ms ?? 0) / 1000) me.locust = 0; qpLook(dt); robLook(dt); rqLook(dt); rmTick(dt); boils(); heartIce(); attrition(dt); malice(); regulation();
     if (time < me.wildUntil) me.life = Math.max(1, me.life - me.maxL * me.wildLoss / 100 / 60 * dt);   // Savage Fury's frenzy
     const TRF = onS('Temporal Rift')?.dmg?.stats;
     if (TRF && time - (me.riftAt ?? -99) >= TRF.temporal_rift_snapshot_interval / 1000) {
