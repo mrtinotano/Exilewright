@@ -100,7 +100,7 @@
   #scene { overflow:hidden; background:#07080b; user-select:none; container-type:inline-size; }
   #scene canvas { position:absolute; inset:0; cursor:crosshair; }
   /* the simulator's screen, laid out like the game's: effects top left, orbs in the bottom corners, skills by the mana orb */
-  .s-top, .s-log, .s-life, .s-mana, .s-bar, .s-tip, .s-toast { position:absolute; pointer-events:none; font-family:Georgia, serif; }
+  .s-top, .s-log, .s-life, .s-mana, .s-bar, .s-toast { position:absolute; pointer-events:none; font-family:Georgia, serif; }
   .s-top { left:10px; right:10px; top:10px; display:flex; justify-content:space-between; align-items:flex-start; gap:8px; }
   /* buffs as the game's: icons in a row, the count in the corner, the seconds left under it */
   .s-col { display:flex; flex-direction:column; gap:18px; max-width:calc(100% - 180px); }
@@ -181,17 +181,12 @@
   .s-slot:hover { border-color:#8a7a5c; }
   .s-slot.on { border-color:var(--c, #c9a85a); box-shadow:0 0 8px var(--c, #c9a85a); }
   .s-slot.act::after { content:''; position:absolute; inset:0; border:2px solid var(--c, #c9a85a); box-shadow:inset 0 0 12px var(--c, #c9a85a); }
-  .s-tip { z-index:3; width:max-content; max-width:260px; padding:7px 10px 8px; color:#a89878; background:#0b0a08f0; border:1px solid #5a4a30; border-top:2px solid var(--c, #c9a85a); }
-  .s-tip[hidden], .s-pick[hidden] { display:none; }
+  .s-pick[hidden] { display:none; }
   /* the skills to put on a slot, as the game's list over its bar */
   .s-pick { position:absolute; z-index:4; display:grid; grid-template-columns:repeat(auto-fill, 46px); gap:4px; width:max-content; max-width:min(260px, calc(100% - 12px)); padding:6px; background:#0b0a08f2; border:1px solid #5a4a30; box-shadow:0 4px 14px #000c; }
   .s-pick button { width:46px; height:46px; padding:0; background:#000; border:1px solid #4a3f2c; color:#c8b890; font:13px Georgia, serif; cursor:pointer; overflow:hidden; }
   .s-pick button:hover, .s-pick button.on { border-color:#c9a85a; box-shadow:0 0 6px #c9a85a; }
   .s-pick img { width:100%; height:100%; display:block; }
-  .s-tip b { display:block; font-weight:normal; font-size:16px; margin-bottom:2px; }
-  .s-tip span { display:block; font-size:12px; line-height:1.45; }
-  .s-tip span:first-of-type { color:#c8b890; font-variant:small-caps; font-size:13px; }
-  .s-tip small { display:block; margin-top:3px; font-size:11.5px; color:#ffd27a; }
   /* a scene too narrow for the bar between the orbs: the bar along the bottom, the orbs over it */
   @container (max-width:860px) { .s-orb { width:84px; height:84px; } .s-bar { bottom:8px; max-width:calc(100% - 16px); }
     .s-belt { margin-right:6px; padding-right:6px; } .s-flask { flex-basis:24px; width:24px; height:46px; } .s-charm { flex-basis:22px; width:22px; height:22px; } .s-life, .s-mana { bottom:82px; } .s-vtxt { font-size:13px; } .s-log { bottom:226px; } }
