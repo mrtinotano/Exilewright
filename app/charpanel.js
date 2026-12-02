@@ -76,7 +76,7 @@ export function skillTip(G, g, b, sum, geo) {
   const s = skill(g, b, sum), st = s.stats, G2 = geo?.(g) || {}, sp = reservation(g, sum, b);
   const tags = (G.tags || []).filter(t => !HIDDEN_TAGS.has(t)).map(x => TAGS[x] ? t(TAGS[x]) : x.replace(/_/g, ' ')).join(', ');
   const lines = shownLines(st, g.name);
-  const cost = st._cost && Object.entries(st._cost).map(([k, val]) => t(/life/i.test(k) ? '{0} life' : /es|energy/i.test(k) ? '{0} energy shield' : '{0} mana', val)).join(', ');
+  const cost = st._cost && Object.entries(st._cost).map(([k, val]) => (/ward|rage/i.test(k) ? `${val} ${t(/ward/i.test(k) ? 'Runic Ward' : 'Rage')}` : t(/life/i.test(k) ? '{0} life' : /es|energy/i.test(k) ? '{0} energy shield' : '{0} mana', val)) + (/PerSecond/.test(k) ? '/s' : '')).join(', ');   // Ward, Rage: the game's own words for them
   const props = [
     ['Level', st._level],
     st._quality && ['Quality', st._quality + '%'],
