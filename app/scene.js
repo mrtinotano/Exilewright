@@ -7762,7 +7762,7 @@ export function initScene(el, api) {
         if (per.hit && st.cast_lightning_spell_on_hit_gain_X_centienergy_per_monster_power_on_hit) { per.melee_hit = per.hit; delete per.hit; }   // Thundergod's Wrath: on Melee Hit (its text)
         if (T.per) gainEnergy(T, 0);   // its maximum from the start (the buff shows its Energy as a % of it)
       }
-      else if (S.kind === 'minion' && !['skill_raging_spirits_max_per_action', 'max_azmerian_swarms', 'maximum_corpse_beetles_allowed', 'base_number_of_verisium_runes_allowed', 'ravenous_swarm_maximum_swarm_count'].some(k => S.dmg?.stats?.[k])) for (let i = 0; i < (k === 'Rhoa Mount' || k === 'Spectre: {0}' || k === 'Soul Crystal: {0}' || S.dmg.cmd ? 1 : S.dmg.stats?.skill_wolf_pack_size || S.dmg.stats?.skill_hyena_cackle_size || S.dmg.stats?.skill_desired_amount_override || 2); i++) T.objs.push(minion(S, { x: pp.x + rnd(-1.5, 1.5), z: pp.z + rnd(-1.5, 1.5) }, Infinity, k === 'Azmerian Wolf' ? { look: wolfLook() } : k === 'Wolf Pack' ? { look: wolfLook(WOLFC, 1.2, wolfIn) } : k === 'Cackling Companions' ? { look: hyenaLook(S) } : k === 'Manifest Weapon' ? { look: mwLook(S) } : k === 'Mist Raven' ? { look: ravenLook(S) } : {}));
+      else if (S.kind === 'minion' && !['skill_raging_spirits_max_per_action', 'max_azmerian_swarms', 'maximum_corpse_beetles_allowed', 'base_number_of_verisium_runes_allowed', 'ravenous_swarm_maximum_swarm_count'].some(k => S.dmg?.stats?.[k])) for (let i = 0; i < (k === 'Rhoa Mount' || k === 'Spectre: {0}' || k === 'Soul Crystal: {0}' || S.dmg.cmd ? 1 : S.dmg.stats?.skill_wolf_pack_size || S.dmg.stats?.skill_hyena_cackle_size || S.dmg.stats?.skill_desired_amount_override || 2); i++) T.objs.push(minion(S, { x: pp.x + rnd(-1.5, 1.5), z: pp.z + rnd(-1.5, 1.5) }, Infinity, k === 'Azmerian Wolf' ? { look: wolfLook() } : k === 'Wolf Pack' ? { look: wolfLook(WOLFC, 1.2, wolfIn) } : k === 'Cackling Companions' ? { look: hyenaLook(S) } : k === 'Manifest Weapon' ? { look: mwLook(S) } : k === 'Mist Raven' ? { look: ravenLook(S) } : k === 'Rhoa Mount' ? { look: rhoaLook() } : {}));
       // (Alchemist's Boon, Align Fate: nothing on you while they are on, as the game's: only what they do, fx.boon, visage)
       else if (S.kind === 'herald');   // their look: their weapons' embers, blood, frost, venom and sparks (hoaBurst, hobBurst, hoiBurst, hpSpread, hotBolt); the Royal Queen's buff (atziri_herald) has none, only Herald of Blood's explosion
       // Heart of Ice: a frosted ring round your Presence (aura_chilling.pet's one ring, its colour 1.3 / 1.58 / 2)
@@ -12069,7 +12069,57 @@ export function initScene(el, api) {
   // Rhoa Mount (its description): used again you mount the Rhoa (after its cast time) while wielding a Bow or Spear, or
   // dismount; mounted, only Bow, thrown Spear and Mark skills are usable and the Rhoa neither attacks nor is hit.
   // note: the Heavy Stun buildup from being Hit while mounted and the Rhoa's own movement speed are not in the data: none, yours
-  const mountable = S => { const T = api.info(S.g).gem?.tags || []; return T.includes('bow') || T.includes('mark') || T.includes('spear') && T.includes('projectile'); };
+  // The Rhoa (RhoaMountPlayerSummoned: rhoamountplayersummoned.ao / .ot): it fades in (emerge_fade.epk: its body lit
+  // blue for 1 s, 32 wisps for 1-2 s, 8 strands of mist for 0.5-1.4 s) and out as it is gone (death_fade.epk), each step
+  // of its run (run_01: its left foot at 0.28, its right at 0.61) a footstep (footstep.ao: dust for 0.65-1.5 s, bits of
+  // rock for 2-4 s, a footprint for 3-5 s); it pecks with its beak (attack_01). Ridden, you sit on its back. Colours:
+  // their look-ups (the fade 0.15 / 0.388 / 1, mist 0.6 / 1.92 / 3, wisps 1 / 4 / 4). note: its body is the scene's,
+  // a flightless bird of simple shapes 2.2 m tall (no model of it here), its feathers' colours, its stride and how high
+  // you sit are the scene's
+  const RHOA = { feather: 0x6e5d4c, belly: 0x9a8a74, horn: 0xb8954f, fade: 0x6ba7ff, mist: 0x7cd1ff, wisp: 0x89ffff, dust: 0x6a625e, seat: .42, stride: 2.4 };
+  function rhoaFade(p) {
+    const q = { x: p.x, y: 1.1, z: p.z };
+    fx.glow(q, 2.2, RHOA.fade, 1, 2);
+    fx.emit(32, { p: q, r: .6, h: .8, v: .3, up: .6, life: rnd(1, 2), size: .04, c: RHOA.wisp, c2: 'white', k: 2.4, drag: 1 });
+    fx.emit(8, { p: q, r: .5, v: .4, up: .4, life: rnd(.5, 1.4), size: .5, grow: 1.6, c: RHOA.mist, k: 1.6, drag: 1.5 });
+  }
+  function rhoaLook() {
+    let g, legs, neck, last, phase = 0, step = 0, peck = 0, born = 0;
+    return {
+      start(f, p) {
+        f.group.children.forEach(c => { c.visible = false; }); born = time; rhoaFade(p);
+        const M = c => new THREE.MeshStandardMaterial({ color: c, roughness: .9, transparent: true, opacity: 0 }), F = M(RHOA.feather), B = M(RHOA.belly), H = M(RHOA.horn);
+        const mesh = (geo, m, x, y, z, par = g) => { const o = new THREE.Mesh(geo, m); o.position.set(x, y, z); o.castShadow = true; par.add(o); return o; };
+        g = new THREE.Group(); f.group.add(g);
+        mesh(new THREE.SphereGeometry(.5, 14, 10), F, 0, 1.15, -.05).scale.set(.85, .75, 1.25);   // its body
+        mesh(new THREE.SphereGeometry(.4, 12, 8), B, 0, 1.0, .1).scale.set(.8, .6, 1);
+        mesh(new THREE.ConeGeometry(.28, .7, 8), F, 0, 1.3, -.75).rotation.x = -2.2;   // its tail feathers
+        neck = new THREE.Group(); neck.position.set(0, 1.35, .45); g.add(neck);
+        mesh(new THREE.CylinderGeometry(.09, .14, .8, 8), F, 0, .35, .1, neck).rotation.x = .3;
+        mesh(new THREE.SphereGeometry(.16, 10, 8), F, 0, .78, .2, neck);
+        mesh(new THREE.ConeGeometry(.07, .38, 6), H, 0, .74, .48, neck).rotation.x = 1.75;   // its beak
+        legs = [-1, 1].map(s => { const L = new THREE.Group(); L.position.set(s * .2, .95, 0); g.add(L);
+          mesh(new THREE.CylinderGeometry(.08, .05, .5, 6), F, 0, -.25, 0, L); mesh(new THREE.CylinderGeometry(.035, .035, .5, 6), H, 0, -.7, .05, L); mesh(new THREE.BoxGeometry(.12, .04, .22), H, 0, -.93, .1, L); return L; });
+      },
+      tick(dt, e) {
+        if (!g) return;
+        const a = Math.min(1, (time - born) / 1); g.traverse(o => { if (o.material) o.material.opacity = a; });   // faded in
+        if (e.rhoa) player.ride(me.mounted ? RHOA.seat : 0);
+        const v = last ? dist(e.pos, last) / Math.max(dt, 1e-4) : 0; last = { x: e.pos.x, z: e.pos.z };
+        const w = Math.min(1, v / 2); phase += dt * v / RHOA.stride * TAU;
+        legs[0].rotation.x = Math.sin(phase) * .7 * w; legs[1].rotation.x = -Math.sin(phase) * .7 * w;
+        g.position.y = Math.abs(Math.sin(phase)) * .06 * w;
+        if (w > .2 && Math.floor(phase / Math.PI) !== step) { step = Math.floor(phase / Math.PI);   // a footstep
+          const s = step % 2 ? 1 : -1, yaw = e.fig.group.rotation.y, q = { x: e.pos.x + Math.cos(yaw) * s * .2, z: e.pos.z - Math.sin(yaw) * s * .2 };
+          fx.emit(4, { p: { x: q.x, y: .05, z: q.z }, r: .1, v: .4, up: .3, life: rnd(.65, 1.5), size: .25, grow: 1.6, c: RHOA.dust, smoke: true, a: .4, drag: 1.5 });
+          fx.emit(3, { p: { x: q.x, y: .05, z: q.z }, r: .1, v: .8, up: 1.5, life: rnd(2, 4), size: .03, c: RHOA.dust, k: 1, g: 9, drag: .5 });
+          const D = fx.decal(q, .14, 'soft', 0x000000, { dark: true, a: .35 }); later(rnd(3, 5), () => D.remove()); }
+        peck = Math.max(0, peck - dt * 3.5); neck.rotation.x = Math.sin(peck * Math.PI) * .9;
+      },
+      hit() { peck = 1; },
+      end(e) { if (e.rhoa) player.ride(0); rhoaFade(e.pos); } };
+  }
+  const mountable = S => { const T = api.info(S.g).gem?.types || []; return T.includes('Bow') || T.includes('UsableWhileMounted'); };   // its skill types (thrown Spear and Mark skills: UsableWhileMounted)
   function mount(S) {
     if (me.mounted) { me.mounted = false; say(t('{0}: dismounted', S.label), 'dust'); return; }
     if (!sheet().mountOk) { toast(t('{0} needs a Bow or a Spear', S.label)); return; }

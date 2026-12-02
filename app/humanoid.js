@@ -240,7 +240,7 @@ export function makeHumanoid(fx) {
   const PALM = .085, hip0 = jt.hips.position.clone();   // wrist to the middle of the palm; where the hips stand
   let UPPER = .27, FORE = .27 + PALM;   // shoulder to elbow, elbow to palm: the mannequin's once it is loaded
   const tip = new THREE.Object3D(), butt = new THREE.Object3D(), grip2 = new THREE.Object3D(), nock = new THREE.Object3D();
-  let shieldM = null, made = [], orbs = [], fam = 'unarmed', stance = STANCE.unarmed, glow = null, string = null, lookKey = null, rig = null;
+  let ride = 0, shieldM = null, made = [], orbs = [], fam = 'unarmed', stance = STANCE.unarmed, glow = null, string = null, lookKey = null, rig = null;
 
   const put = (parent, geo, mat, x = 0, y = 0, z = 0) => { const m = new THREE.Mesh(geo, mat); m.position.set(x, y, z); m.castShadow = true; parent.add(m); made.push(m); return m; };
   const group = (parent, x = 0, y = 0, z = 0) => { const g = new THREE.Group(); g.position.set(x, y, z); parent.add(g); made.push(g); return g; };
@@ -455,12 +455,13 @@ export function makeHumanoid(fx) {
     // a use of a skill: its clip from its moment on, lasting the time to the next use
     act(name, dur) { if (CLIPS[name] || HOLD[name]) { begin(name, dur); energy = 1; } },
     pace(dur) { if (act && act.t < .05) act.dur = Math.max(.12, dur); },
+    ride(h) { ride = h; },   // seated h metres up on a mount (0: on foot)
     flinch(k = 1) { flinch = Math.max(flinch, k); },
     fall() { down = 1e-4; act = null; },
     // s: { moving, speed (m/s), hold (the key is held: the next use follows), charge (0 to 1 while one builds), roll (0 to 1), leap (0 to 1), dash (0 to 1) }
     update(dt, s = {}) {
       time += dt;
-      runW += ((s.moving ? 1 : 0) - runW) * Math.min(1, dt * 10);
+      runW += ((s.moving ? 1 : 0) - runW) * Math.min(1, dt * 10); if (ride) runW = 0;   // riding: the mount runs, not you
       if (s.moving) phase += dt * (s.speed || 3.7) * TAU / STRIDE;
       // standing and running: the stance, and the free arms swinging with the stride (the legs are the clip's)
       tgt.set(stance);
@@ -510,6 +511,7 @@ export function makeHumanoid(fx) {
       for (let i = 0; i < N; i++) cur[i] += (tgt[i] - cur[i]) * a;
       if (!tgt[JI.x]) cur[JI.x] = 0;   // the string let go: at once, and the hand that held it with it
       apply(cur); jt.hips.position.copy(hip0);
+      if (ride) { jt.body.position.y += ride; for (const [S, s] of [['L', 1], ['R', -1]]) { jt['hip' + S].rotation.set(-1.3, 0, s * .45); jt['kn' + S].rotation.x = 1.5; } }   // astride its back
       // the roll goes on after its travel, unless something else is done by then
       if (rollT != null && ((rollT += dt) >= ROLL_TIME || s.roll == null && (s.moving || upper > 0))) rollT = null;
       const full = down > 0 || rollT != null;
