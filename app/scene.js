@@ -6799,14 +6799,14 @@ export function initScene(el, api) {
   function raStrike(S) {
     const T = useTime(S) / RA_LEN, d0 = near(S.at, SIM.snap, e => dist(e.pos, pp) <= strikeR(S)), X = { ...partOf(S, 'RapidAssaultFinalHitPlayer'), mult: S.mult, raFinal: S };
     if (d0) { const l = dist(d0.pos, pp), past = l - meleeR(S) - SIM.body; if (past > 0) { const k = Math.min(past, stepR(S)) / l; pp.x += (d0.pos.x - pp.x) * k; pp.z += (d0.pos.z - pp.z) * k; } }   // its step
-    let dx = S.dx, dz = S.dz; if (d0) { const l = dist(d0.pos, pp) || 1; dx = (d0.pos.x - pp.x) / l; dz = (d0.pos.z - pp.z) / l; }
-    facing = Math.atan2(dx, dz); castAt = time; me.act = actMove(S);
-    raSurge(RA_LEN * T, false); later(T, () => raSurge(.3, true));   // the red surge at 1 s of its timeline
+    let dx = S.dx, dz = S.dz; const aim = e => { const l = dist(e.pos, pp) || 1; dx = (e.pos.x - pp.x) / l; dz = (e.pos.z - pp.z) / l; };
+    if (d0) aim(d0); facing = Math.atan2(dx, dz); castAt = time; me.act = actMove(S);
+    raSurge(useTime(S), false); later(T, () => raSurge(.3, true));   // the red surge at 1 s of its timeline
     let d = d0;
     RA_HITS.forEach((h, k) => later(h * T, () => {
       const fin = k === RA_HITS.length - 1;
       if (!d || d.dead) d = near(pp, meleeR(S) + SIM.body);
-      if (d) { const l = dist(d.pos, pp) || 1; dx = (d.pos.x - pp.x) / l; dz = (d.pos.z - pp.z) / l; facing = Math.atan2(dx, dz); }
+      if (d) { aim(d); facing = Math.atan2(dx, dz); }
       raStab(dx, dz, fin);
       if (d && dist(d.pos, pp) <= meleeR(S) + SIM.body) { hit(d, fin ? X : S); touch(d.pos, .6, S); }
     }));
