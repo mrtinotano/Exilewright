@@ -6702,6 +6702,40 @@ export function initScene(el, api) {
     });
     later(.27, () => K.sweep({ ...X, dx, dz }));
   }
+  // Raise Zombie's look (necromancer_raisezombie; its tutorial video). Each corpse consumed (corpseConsume_AoE, corpseConsumption):
+  // cursed ground under it for 1.25 s (0.035 / 0 / 0), a blur wave for 0.6 s, chunks of meat for 2-6 s, bone pieces for
+  // 3-7 s (1 / 0.9 / 0.83) and blood dripping for 4-6 s; the zombie (ZombieSkinrework01's skin) climbs out of the ground
+  // dripping blood (zombieEmerge_bloodDrips: 12 drips for 2-3 s, its flesh forming for 0.6-1.15 s), and sinks back into it
+  // when it goes (zombieSink). note: how fast it climbs and sinks, and the counts, are the scene's
+  const RZ = { cursed: 0x350000, blood: 0x390000, bone: 0xfff4ea, skin: 0x56403a, meat: 0x5a1612 };
+  function rzConsume(p) {
+    fx.disc(p, 1.3, RZ.cursed, 1.25, { dark: true, a: .7, tex: 'patch', hold: .6, y: .03 }); fx.ring(p, .2, 1.3, 'white', .6, { a: .2 });
+    fx.shatter(p, { n: 14, c: RZ.meat, e: 0, life: [2, 6] }); fx.shatter(p, { n: 4, c: RZ.bone, e: 0, life: [3, 7] });
+    fx.emit(12, { p: { x: p.x, y: .6, z: p.z }, r: .3, v: .8, up: 1.5, life: rnd(4, 6), size: .07, c: RZ.blood, g: 6, drag: .5, smoke: true, a: .9 });
+  }
+  function rzLook() {
+    let skin;
+    return {
+      start(f) {
+        skin = new THREE.MeshStandardMaterial({ color: RZ.skin, roughness: .9, flatShading: true });
+        f.group.children.forEach(c => { if (c.isMesh && c.material?.metalness > .5) c.visible = false; else if (c.isMesh && !c.userData.plate) c.material = skin; });   // flesh, no weapon
+        f.group.children.forEach(c => { c.userData.y0 ??= c.position.y; c.position.y = c.userData.y0 - 1.6; });
+        const q = { x: f.group.position.x, y: .4, z: f.group.position.z };
+        fx.emit(10, { p: q, r: .25, v: .6, up: 1.2, life: rnd(.6, 1.15), size: .12, c: RZ.meat, c2: RZ.blood, drag: 1 });
+      },
+      tick(dt, e) {
+        const k = Math.min(1, e.s / .6);
+        e.fig.group.children.forEach(c => { if (c.userData.y0 != null) c.position.y = c.userData.y0 - 1.6 * (1 - k) ** 2; });
+        if (e.s < 2.5 && Math.random() < dt * 5) fx.emit(1, { p: { x: e.pos.x + rnd(-.15, .15), y: rnd(.6, 1.3) - 1.6 * (1 - k) ** 2, z: e.pos.z + rnd(-.15, .15) }, v: .1, life: rnd(2, 3), size: .05, c: RZ.blood, g: 4, smoke: true, a: .9 });
+      },
+      hit() {},
+      end(e) {
+        const g = new THREE.Group(); g.position.copy(e.pos); g.rotation.y = e.fig.group.rotation.y; g.scale.copy(e.fig.group.scale);
+        e.fig.group.children.forEach(c => { if (c.material === skin && c.visible) g.add(c.clone()); });
+        thing(g, 1, { tick: (dt, x) => { g.position.y = -1.6 * x.s; } });
+        fx.emit(8, { p: { x: e.pos.x, y: .1, z: e.pos.z }, r: .3, v: .4, up: .3, life: .8, size: .4, grow: 2, c: 'dust', smoke: true, a: .3 });
+      } };
+  }
   const MACE = { glow: 0xffbb80, edge: 0xffe6cc };
   function maceSwing(S, dx, dz) {
     const r = meleeR(S) + SIM.body, half = (S.name === 'Quarterstaff Strike' || player.family() === 'two' ? 220 : 180) * Math.PI / 360;
@@ -7389,11 +7423,11 @@ export function initScene(el, api) {
     raise(S) {
       const r = Math.max(S.A, SIM.snap), list = corpses(S.at, r).slice(0, S.R ? 4 : 1 + S.spent);
       const st = S.dmg?.stats || {}, life = durOf(S) || SIM.minionTime, ef = 1 + (st['raise_zombie_empowerment_effect_+%'] || 0) / 100, emp = st['power_charged_zombie_hit_damage_+%_final'];   // its quality: the empowerment's effect
-      const raise = (X, p, o) => { limit(o => o.kind === S.name, st.base_number_of_zombies_allowed); minion(X, p, life, { kind: S.name, ...o }); };
+      const raise = (X, p, o) => { limit(o => o.kind === S.name, st.base_number_of_zombies_allowed); minion(X, p, life, { kind: S.name, look: rzLook(), ...o }); };
       const E = { taken: 1 - st['power_charged_zombie_damage_taken_-%_final'] * ef / 100, speed: 1 + st['power_charged_zombie_movement_speed_+%_final'] * ef / 100 };
       if (!list.length && emp != null && charges.power > 0) { charges.power--; chargesSpent(1, 'power'); for (let k = 0; k < 3; k++) raise(k ? S : { ...S, mult: S.mult * (1 + emp * ef / 100) }, around(S.at, 1), k ? {} : E); return say(t('{0}: {1} raised from corpses', S.label, 3), S.el); }
       if (!list.length) return toast(t('{0} needs a corpse: kill an enemy or press C', S.label));
-      for (const d of list) { const p = { x: d.pos.x, z: d.pos.z }; eat(d, S.el); raise(S, p); }
+      for (const d of list) { const p = { x: d.pos.x, z: d.pos.z }; eat(d); rzConsume(p); raise(S, p); }
       say(t('{0}: {1} raised from corpses', S.label, list.length), S.el);
     },
     // A totem uses its gem's own attack or spell (Shockwave Totem, Artillery Ballista), or a meta totem the gem in it (Mortar
