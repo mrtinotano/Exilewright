@@ -6651,8 +6651,9 @@ export function initScene(el, api) {
   // a blue blast for 0.25 s (impact_Oomph 0.15 / 0.43 / 1), a ring for 0.35 s, sparks for 0.25-0.75 s, glowing cracks for
   // 3.5-4.5 s and a rune for 3-4 s, 16 rocks for 2-4 s, 5 puffs of dust for 0.65-0.85 s (0.7) and smoke curls for
   // 2.5-3.5 s; the blade stays stuck in the ground a moment. note: the blade's shape and how long it stays are the scene's,
-  // its rune the scene's rune; its debuff on enemies (monster_debuff) is left out: what puts it on is not in the data
-  const ROB = { glow: 0xacf1ff, blast: 0x266eff, smoke: 0x6e5236, dust: 0xdadada, steel: 0x8a9098 };
+  // its rune the scene's rune; its debuff on enemies (monster_debuff) is left out: what puts it on is not in the data. As in
+  // a recording of the game (2026-12-02): the blade a falling streak of light, its landing a starburst of spikes
+  const ROB = { glow: 0xacf1ff, blast: 0x266eff, smoke: 0x6e5236, dust: 0xdadada };
   const BLADE = new THREE.BoxGeometry(.07, 1.1, .015).translate(0, -.55, 0), GUARD = new THREE.BoxGeometry(.32, .045, .06), HILT = new THREE.CylinderGeometry(.022, .022, .28, 6).translate(0, .16, 0);
   function robBuff() {
     fx.glow({ x: pp.x, y: 1, z: pp.z }, 1, ROB.glow, .3, 2);
@@ -6660,13 +6661,14 @@ export function initScene(el, api) {
   }
   function robLook(dt) { if (time < me.blades?.until && Math.random() < dt * 10) fx.emit(1, { p: { x: pp.x, y: .3, z: pp.z }, r: .3, h: 1.4, v: .15, up: .7, life: rnd(.9, 1.1), size: .045, c: ROB.glow, c2: ROB.blast, k: 2.4, drag: 1 }); }
   function robBlade(c, delay, land) {
-    const g = new THREE.Group(), M = new THREE.MeshStandardMaterial({ color: ROB.steel, emissive: ROB.glow, emissiveIntensity: .7, metalness: .6, roughness: .35, transparent: true });
+    const g = new THREE.Group(), M = new THREE.MeshBasicMaterial({ color: ROB.glow, transparent: true, blending: THREE.AdditiveBlending, depthWrite: false });   // glowing, as in the game
     for (const G of [BLADE, GUARD, HILT]) g.add(new THREE.Mesh(G, M));
     g.rotation.set(rnd(-.15, .15), rnd(TAU), rnd(-.15, .15)); g.position.set(c.x, 9, c.z);
     thing(g, delay + .8, { tick: (dt, e) => {
       const k = Math.min(1, e.s / delay); g.position.y = 9 - (9 - .85) * k * k;   // its tip buried in the ground
       if (k < 1) {
         fx.emit(1, { p: g.position, r: .05, v: .2, life: rnd(.75, 1.25), size: .05, c: ROB.glow, k: 2.4, drag: 1 });
+        if (!e.tr) { e.tr = 1; fx.streak(V(c.x, 9, c.z), V(c.x, .3, c.z), ROB.glow, delay, .04, 2.5); }   // its light trail
         if (Math.random() < .5) fx.emit(1, { p: g.position, r: .05, v: .1, up: .3, life: rnd(.75, 2.25), size: .25, grow: 2, c: ROB.smoke, smoke: true, a: .4, drag: 1 });
       } else if (!e.hit) { e.hit = true; land(); }
       M.opacity = Math.min(1, (delay + .8 - e.s) / .3);
@@ -6674,10 +6676,14 @@ export function initScene(el, api) {
   }
   function robImpact(c, R) {
     const p = { x: c.x, y: .2, z: c.z };
-    fx.glow(p, R * .8, 'white', .15, 2.4); fx.ball(p, R * .6, ROB.blast, .25, 2.2); fx.ring(c, .2, R, ROB.glow, .35, { a: .8 });
+    fx.glow(p, R * .4, 'white', .15, 2.4); fx.glow(p, R * .4, ROB.blast, .25, 2); fx.ring(c, .2, R, ROB.glow, .35, { a: .8 });
+    for (let i = 0; i < 22; i++) {   // its spiky flash (impact_SpikyFlash, 0.195-0.305 s): spikes of light out every way
+      const a = rnd(TAU), u = rnd(-.2, 1), l = R * rnd(.7, 1.2), h = Math.sqrt(1 - u * u);
+      fx.streak(p, V(p.x + Math.cos(a) * h * l, p.y + u * l, p.z + Math.sin(a) * h * l), i % 3 ? ROB.glow : 'white', rnd(.195, .305), .03, 1);
+    }
     fx.emit(20, { p, r: .1, v: R * 3, up: 1.5, life: rnd(.25, .45), size: .05, c: ROB.glow, c2: 'white', k: 2.4, drag: 2 });
     fx.emit(12, { p, r: R * .4, v: .6, up: 1, life: rnd(.25, .75), size: .04, c: ROB.glow, k: 2.4, drag: 1 });
-    fx.emit(5, { p, r: R * .3, v: .8, up: .4, life: rnd(.65, .85), size: .5, grow: 2, c: ROB.dust, smoke: true, a: .35, drag: 1.5 });
+    fx.emit(5, { p, r: R * .3, v: 1.6, up: .4, life: rnd(.65, .85), size: .7, grow: 2.5, c: ROB.dust, smoke: true, a: .35, drag: 1.5 });
     fx.emit(4, { p, r: R * .3, v: .2, up: .6, life: rnd(2.5, 3.5), size: .3, grow: 2.5, c: ROB.smoke, smoke: true, a: .3, drag: 1 });
     fx.shatter(c, { n: 16, c: LEY.rock, e: 0, life: [2, 4] });
     const cr = fx.decal(c, R, 'cracks', ROB.glow, { a: .6, k: 1.8 }), ru = fx.decal(c, R * .6, 'rune', ROB.glow, { a: .5, k: 1.8 });
