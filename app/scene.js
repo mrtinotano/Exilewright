@@ -6904,44 +6904,51 @@ export function initScene(el, api) {
     for (let k = 0; k < 16; k++) { const a = rnd(TAU); fx.streak(V(p.x, p.y, p.z), V(p.x + Math.sin(a) * R * .8, rnd(.1, 1.5), p.z + Math.cos(a) * R * .8), RAC.blood, rnd(.4, .8), .03, .6); }
     shake = Math.max(shake, .15);
   }
-  // Reap (reap.atl: reap_staff_01a of 1 s, by its use time). Your staff surges blood red from the start until its
-  // contact (staff_surge.epk: its blade 1 / 0.04 / 0.04) and sends a wave at 0.25 (surge_wave: 0.3 s, 32 embers for
-  // 0.8-1.2 s); the conjured scythe sweeps the targeted area from 0.45 to 0.6, -130 to +100 degrees round its centre at
-  // its radius (melee_trail "-130 ... PrimaryRadius 0 230": ReapTrail, reap_trail.ao), a double trail of 0.25 s
-  // (reap_trail_main 1 / 0.1 / 0.1), 128 embers for 0.8-2 s (reap_embers 1 / 0.08 / 0.08) and 4 blood ribbons for
-  // 0.45-0.55 s; it hits at 0.527: its damage, its Culling Strike (its implicit) and Critical Weakness for its duration.
-  // note: one stack of Critical Weakness a hit (its count is not in the data); the blade's shape, the sizes and the
-  // blood on an enemy hit are the scene's
-  const RP = { blade: 0xff5959, ember: 0xff5050, surge: 0xff3838, blood: 0x810000 }, RP_HIT = .527;
+  // Reap (reap.atl: reap_staff_01a of 1 s, by its use time; the game's, the user's video). Your staff surges blood red from
+  // the start until its contact (staff_surge.epk: its blade 1 / 0.04 / 0.04) and sends a wave at 0.25 (surge_wave: 0.3 s,
+  // 32 embers for 0.8-1.2 s); from 0.45 to 0.6 you sweep it, a scythe of blood, round you towards where you aim at its
+  // radius, from +130 to -100 degrees (melee_trail "-130 ... PrimaryRadius 0 230": ReapTrail, reap_trail.ao; clockwise
+  // seen from above, as the video), a double trail of 0.25 s (reap_trail_main 1 / 0.1 / 0.1), 128 embers for 0.8-2 s
+  // (reap_embers 1 / 0.08 / 0.08) and 4 blood ribbons for 0.45-0.55 s; at 0.527 it hits the enemies in its sweep, a flash
+  // of sparks on each: its damage, its Culling Strike (its implicit) and Critical Weakness for its duration. note: one
+  // stack of Critical Weakness a hit (its count is not in the data); the blade's shape, the sizes and the blood and
+  // sparks on an enemy hit are the scene's
+  const RP = { blade: 0xff5959, ember: 0xff5050, surge: 0xff3838, blood: 0x810000 }, RP_HIT = .527, RP_FROM = 130 * Math.PI / 180, RP_TO = -100 * Math.PI / 180;
   function rpCast(S) {
-    const U = useTime(S), c = { x: S.at.x, z: S.at.z }, R = S.A, face = Math.atan2(S.dx, S.dz);
+    const U = useTime(S), R = S.A, face = Math.atan2(S.dx, S.dz);
     thing(new THREE.Group(), RP_HIT * U, { tick(dt) { const h = hand();   // its surge
       if (Math.random() < dt * 30) fx.emit(1, { p: h, r: .12, v: .2, up: .2, life: .15, size: .07, c: RP.surge, k: 2.4, drag: 1 });
       if (Math.random() < dt * 8) fx.glow(h, .3, RP.surge, .15, 2.2); } });
     later(.25 * U, () => { const h = hand();   // its wave
       fx.ring({ x: h.x, z: h.z }, .2, 1.2, RP.surge, .3, { a: .7, y: h.y });
       fx.emit(32, { p: h, r: .1, v: 1.5, up: .3, life: rnd(.8, 1.2), size: .04, c: RP.ember, k: 2.4, drag: 2 }); });
-    later(.45 * U, () => rpSweep(c, R, face - 130 * Math.PI / 180, 230 * Math.PI / 180, .15 * U));
+    later(.45 * U, () => rpSweep(R, face + RP_FROM, RP_TO - RP_FROM, .15 * U));
     later(RP_HIT * U, () => {
-      const list = inside(c, R);
-      area(c, R, S);
-      for (const d of list) { if (!d.dead) weaken(d, 1, durOf(S)); fx.emit(6, { p: chest(d), r: .15, v: 1.2, up: .6, life: rnd(.5, .75), size: .07, c: RP.blood, k: 1.6, g: 1, drag: 1 }); }
+      const c = { x: pp.x, z: pp.z }, swept = d => { const a = Math.atan2(d.pos.x - c.x, d.pos.z - c.z) - face, r = Math.atan2(Math.sin(a), Math.cos(a)); return r <= RP_FROM && r >= RP_TO; };
+      for (const d of dummies.filter(d => !d.dead && dist(d.pos, c) <= R + SIM.body && swept(d))) {
+        hit(d, S); const q = chest(d);
+        fx.glow(q, .35, 'white', .1, 2.6); fx.emit(6, { p: q, r: .1, v: 2.5, up: .5, life: rnd(.1, .2), size: .04, c: RP.ember, c2: 'white', k: 2.5, drag: 2 });
+        fx.emit(6, { p: q, r: .15, v: 1.2, up: .6, life: rnd(.5, .75), size: .07, c: RP.blood, k: 1.6, g: 1, drag: 1 });
+        if (!d.dead) weaken(d, 1, durOf(S));
+      }
+      touch(c, R, S);
     });
   }
-  const RP_BLADE = new THREE.RingGeometry(.72, 1, 10, 1, -Math.PI / 2 - .35, .35).rotateX(-Math.PI / 2);   // a scythe's blade, its tip leading
-  function rpSweep(c, R, a0, span, dur) {
-    const g = new THREE.Group(), y = .8, M = () => new THREE.MeshBasicMaterial({ color: RP.blade, transparent: true, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide });
-    const blade = new THREE.Mesh(RP_BLADE, M()); blade.scale.setScalar(R); g.add(blade); g.position.set(c.x, y, c.z);
-    for (let k = 0; k < 4; k++) { const a = a0 + rnd(span); fx.streak(V(c.x, y, c.z), V(c.x + Math.sin(a) * R, y + rnd(-.2, .3), c.z + Math.cos(a) * R), RP.blood, rnd(.45, .55), .04, .8); }
+  const RP_BLADE = new THREE.RingGeometry(.72, 1, 10, 1, -Math.PI / 2, .35).rotateX(-Math.PI / 2);   // the scythe's blade, its tip leading
+  function rpSweep(R, a0, span, dur) {
+    const g = new THREE.Group(), y = .9, M = () => new THREE.MeshBasicMaterial({ color: RP.blade, transparent: true, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide });
+    const blade = new THREE.Mesh(RP_BLADE, M()); blade.scale.setScalar(R); g.add(blade);
+    const shaft = new THREE.Mesh(new THREE.BoxGeometry(.05, .05, R * .8).translate(0, 0, R * .4), M()); shaft.userData.own = true; g.add(shaft);   // the staff it is
+    const at = a => V(pp.x + Math.sin(a) * R, y, pp.z + Math.cos(a) * R);
+    for (let k = 0; k < 4; k++) { const a = a0 + rnd(span); fx.streak(V(pp.x, y, pp.z), at(a).setY(y + rnd(-.2, .3)), RP.blood, rnd(.45, .55), .04, .8); }
     let last = a0;
     thing(g, dur, { tick(dt, e) {
-      const a = a0 + span * Math.min(1, e.s / dur); g.rotation.y = a;
-      if (a > last) for (const [r0, r1] of [[.8, 1], [.45, .6]]) {   // its double trail
-        const m = new THREE.Mesh(new THREE.RingGeometry(R * r0, R * r1, 3, 1, last - Math.PI / 2, a - last).rotateX(-Math.PI / 2), M()); m.position.set(c.x, y, c.z); m.userData.own = true;
+      const a = a0 + span * Math.min(1, e.s / dur); g.position.set(pp.x, y, pp.z); g.rotation.y = a;
+      if (a < last) for (const [r0, r1] of [[.8, 1], [.45, .6]]) {   // its double trail
+        const m = new THREE.Mesh(new THREE.RingGeometry(R * r0, R * r1, 3, 1, a - Math.PI / 2, last - a).rotateX(-Math.PI / 2), M()); m.position.set(pp.x, y, pp.z); m.userData.own = true;
         thing(m, .25, { tick(dt, f) { m.material.opacity = 1 - f.s / .25; } });
       }
-      const tip = V(c.x + Math.sin(a) * R, y, c.z + Math.cos(a) * R);
-      fx.emit(Math.round(128 * Math.min(1, dt / dur)), { p: tip, r: R * .3, v: .5, up: .4, life: rnd(.8, 2), size: .04, c: RP.ember, k: 2.4, drag: 1.5 });
+      fx.emit(Math.round(128 * Math.min(1, dt / dur)), { p: at(a), r: R * .3, v: .5, up: .4, life: rnd(.8, 2), size: .04, c: RP.ember, k: 2.4, drag: 1.5 });
       last = a;
     } });
   }
