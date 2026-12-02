@@ -6664,11 +6664,11 @@ export function initScene(el, api) {
     const g = new THREE.Group(), M = new THREE.MeshBasicMaterial({ color: ROB.glow, transparent: true, blending: THREE.AdditiveBlending, depthWrite: false });   // glowing, as in the game
     for (const G of [BLADE, GUARD, HILT]) g.add(new THREE.Mesh(G, M));
     g.rotation.set(rnd(-.15, .15), rnd(TAU), rnd(-.15, .15)); g.position.set(c.x, 9, c.z);
+    fx.streak(V(c.x, 9, c.z), V(c.x, .3, c.z), ROB.glow, delay, .04, 2.5);   // its light trail
     thing(g, delay + .8, { tick: (dt, e) => {
       const k = Math.min(1, e.s / delay); g.position.y = 9 - (9 - .85) * k * k;   // its tip buried in the ground
       if (k < 1) {
         fx.emit(1, { p: g.position, r: .05, v: .2, life: rnd(.75, 1.25), size: .05, c: ROB.glow, k: 2.4, drag: 1 });
-        if (!e.tr) { e.tr = 1; fx.streak(V(c.x, 9, c.z), V(c.x, .3, c.z), ROB.glow, delay, .04, 2.5); }   // its light trail
         if (Math.random() < .5) fx.emit(1, { p: g.position, r: .05, v: .1, up: .3, life: rnd(.75, 2.25), size: .25, grow: 2, c: ROB.smoke, smoke: true, a: .4, drag: 1 });
       } else if (!e.hit) { e.hit = true; land(); }
       M.opacity = Math.min(1, (delay + .8 - e.s) / .3);
