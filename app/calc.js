@@ -1901,7 +1901,7 @@ export function skill(g, b, treeGear) {
   // (Path of Building 2's minionList: WolfMinion), at the gem's level with the gem's supports, as hits the scene uses
   const WID = part.number_of_wolves_allowed && SK.minions['Wolf Pack']?.[0], wm = WID && minionOf(st, sum, fin, WID, attributes(sum, b?.asc));
   if (wm) out.wolf = { minion: wm, hits: wm.hits, speed: wm.speed, crit: wm.crit, critBonus: wm.critBonus, minionLife: minionLife(st, sum, WID, finals), stats: st, sum, finals, ail: { ...out.ail, stun: out.ail.stun * (1 + wm.stun / 100), breakPct: out.ail.breakPct + wm.breakPct } };
-  if (mn) out.ail = { ...out.ail, stun: out.ail.stun * (1 + mn.stun / 100), breakPct: out.ail.breakPct + mn.breakPct, poison: (out.ail.poison || 0) + (mn.onHit?.poison || 0), bleed: (out.ail.bleed || 0) + (mn.onHit?.bleed || 0) };   // the tree's Minions' Stun buildup and Armour Break
+  if (mn) out.ail = { ...out.ail, stun: out.ail.stun * (1 + mn.stun / 100), breakPct: out.ail.breakPct + mn.breakPct, poison: (out.ail.poison || 0) + (mn.ail?.['base_chance_to_poison_on_hit_%'] || 0), bleed: (out.ail.bleed || 0) + (mn.ail?.['local_chance_to_bleed_on_hit_%'] || 0) };   // the tree's Minions' Stun buildup and Armour Break
   out.minionUndead = !!mid && enemy(mid)?.category === 'Undead';   // monsters.json category (Kulemak's Sovereignty)
   if (mn && msum !== sum && sum['companion_chance_to_poison_on_hit_%']) out.ail = { ...out.ail, poison: (out.ail.poison || 0) + sum['companion_chance_to_poison_on_hit_%'] };   // the tree's Companions' chance to Poison
   if (mn) {
@@ -2276,7 +2276,7 @@ function minionOf(st, sum, fin, id, at = {}, wAdd = null, key0 = null, si = 0) {
   // what keeps it alive, for the scene: life regenerated a minute and damage taken Recouped (both %, with its life
   // recovery rate), its share of life as extra energy shield; its Stun buildup and Armour Break
   const rec = 1 + v(ms, 'life_recovery_rate_+%') / 100;
-  return { name: m.name, level, hits, res, onHit: { poison: a.ail?.['base_chance_to_poison_on_hit_%'] || 0, bleed: a.ail?.['local_chance_to_bleed_on_hit_%'] || 0 },   // its attack's own Poison / Bleeding on Hit (Ravenous Swarm's)
+  return { name: m.name, level, hits, res, ail: a.ail,   // its attack's own chances (Ravenous Swarm's Poison on Hit)
     gigantic: !!ms.is_gigantic, regen: v(ms, 'life_regeneration_rate_per_minute_%') * rec, recoup: v(ms, 'damage_taken_goes_to_life_over_4_seconds_%') * rec,
     es: v(ms, 'maximum_life_%_to_gain_as_maximum_energy_shield'), stun: v(ms, 'hit_damage_stun_multiplier_+%'), breakPct: v(ms, 'armour_break_physical_damage_%_dealt_as_armour_break'),
     speed: Math.min(speed / period, a.cooldown ? (1 + v(ms, 'base_cooldown_speed_+%') / 100) / a.cooldown : Infinity),

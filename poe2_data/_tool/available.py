@@ -1112,8 +1112,9 @@ def monster_skill(e):
             'convert': {el: const[k] for el in ELEMENTS if const.get(k := f'active_skill_base_physical_damage_%_to_convert_to_{el}')},
             'no_damage': 'base_deal_no_damage' in on, 'area': 'is_area_damage' in on,
             'unblockable': 'base_cannot_be_blocked' in on or not ('base_skill_can_be_blocked' in on or 'attack' in flags),
-            # with its Poison / Bleeding on Hit, implicit flags (Ravenous Swarm's attack: global_poison_on_hit)
-            'const': {k: v for k, v in const.items() if KEEP.search(k)} | {k: 1 for k in sorted(on) if k in ('global_poison_on_hit', 'global_bleed_on_hit')},
+            # with its Poison / Bleeding on Hit, implicit flags (Ravenous Swarm's attack: global_poison_on_hit), as the chances
+            'const': {k: v for k, v in const.items() if KEEP.search(k)} | ({'base_chance_to_poison_on_hit_%': 100} if 'global_poison_on_hit' in on else {})
+                     | ({'local_chance_to_bleed_on_hit_%': 100} if 'global_bleed_on_hit' in on else {}),
             # a stat that grows with the monster's level (Navira's Oasis' Recoup): its value at each level row's actor
             # level, in between linear
             'scale': {k: [[r['ActorLevel'], r['AdditionalStatsValues'][j]] for r in ss_lvl.get(i, [])]
