@@ -9461,7 +9461,7 @@ export function initScene(el, api) {
       const n = d.lances || 0; if (!n) continue; d.lances = 0;
       const p = { x: d.pos.x, z: d.pos.z }, A = S.A * (n >= 5 ? Math.sqrt(1 + st['shattering_spite_area_+%_per_lance_with_at_least_5_lances'] * n / 100) : 1), lf = S.dmg.leech?.life;
       const dmg = n >= 10 ? { ...S.dmg, leech: { ...S.dmg.leech, life: { all: 0, more: 1, rate: 1, of: ['physical'], ...lf, phys: (lf?.phys || 0) + L } } } : S.dmg;
-      spiteBoom(d, p, A, n); if (n >= 10) spiteBeam(d);
+      spiteBoom(d, p, A, n); if (n >= 10) fx.bolt(V(d.pos.x, 1.1 * d.sc, d.pos.z), V(pp.x, 1.1, pp.z), SPITE.beam, .8, .03, 0);   // its Leech's beam
       area(p, A, { ...S, dmg, mult: S.mult * (1 + st['damage_per_bloodstone_lance_+%_final'] * n / 100) });
     }
   };
@@ -9502,9 +9502,6 @@ export function initScene(el, api) {
     fx.emit(32, { p: q, r: R * .3, v: R * 1.5, up: 2, life: rnd(.5, 1.5), size: .03, c: SPITE.ember, c2: 'white', k: 2.4, g: 3, drag: 1.2 });
     fx.emit(Math.min(30, 6 + n), { p: { x: c.x, y: 1.1 * d.sc, z: c.z }, r: .2, v: 2.5, up: 2, life: rnd(2, 3.5), size: .05, c: SPITE.glass, c2: SPITE.lance, k: 2, g: 9, drag: .4 });   // the lances' pieces
     shake = Math.max(shake, Math.min(.3, R * .06));
-  }
-  function spiteBeam(d) {
-    fx.bolt(V(d.pos.x, 1.1 * d.sc, d.pos.z), V(pp.x, 1.1, pp.z), SPITE.beam, .8, .03, 0);
   }
   // Oil Barrage: its projectiles one after another across its spread arc to where you aim, each hitting its area where it
   // lands, covering the enemies there in Oil for its duration and leaving Oil Ground; with a Power Charge to consume (one
