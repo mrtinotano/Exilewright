@@ -10648,15 +10648,16 @@ export function initScene(el, api) {
   // (siege_head 1 / 1.1 / 1.2); landing (siege_impact.pet) a flash for 0.2 s, sparks for 0.1-0.3 s (1.5 / 1.15 / 1.5), a
   // blur, an oomph for 0.2 s (1 / 0.46 / 0.34), streaks up for 0.35 s and a glow up for 0.69-0.8 s (1.7 / 1.85 / 2), a
   // wind for 0.55 s (0.5 / 0.73 / 1), dirt up for 0.6-1 s, rock debris for 2-4 s, a cloud of dust for 2.25-2.75 s and the
-  // ground cracked for 5 s; the bolt stays lodged till it explodes (siege_aftershock.pet): a blast up for 0.2 s, spikes
+  // ground cracked for 5 s (the bolts one after another, from the nearest enemy outward: its video); the bolt stays lodged till it explodes (siege_aftershock.pet): a blast up for 0.2 s, spikes
   // for 0.05-0.15 s, a blur, sparks, dirt up, rock debris and dust again. note: how long after landing it explodes is not
   // in the data: 0.6 s (its 0.3.0 patch notes); where near the enemy it lands within its secondary radius here; the
   // sizes the scene's
+  const SCAS_STEP = .1;   // note: the time between one bolt and the next is not in the data: its video's (they fall from the nearest enemy outward)
   const SCAS = { spiral: 0xff966c, head: 0xebf5ff, oomph: 0xffb59d, spark: 0xffe3ff, up: 0xedf6ff, wind: 0xbcddff, dust: 0x8a8580, rock: 0x6b5a48, crack: 0x1a1410, bolt: 0x4a3828 };
   K.cascade = S => {
     const st = S.dmg.stats, fall = st.siege_cascade_fall_time_ms / 1000, seen = 1 - st['siege_cascade_visual_fall_time_delay_%'] / 100, RA = radOf(S), X = partOf(S, 'SiegeCascadeExplodePlayer'), RX = radOf(X), h = hand();
     fx.glow(h, .5, SCAS.head, .15, 2.4); fx.streak(h, V(h.x, 9, h.z), SCAS.head, .2, .04, 1.4);   // up into the sky
-    dummies.filter(d => !d.dead && dist(d.pos, S.at) <= S.A).forEach((d, k) => {
+    dummies.filter(d => !d.dead && dist(d.pos, S.at) <= S.A).sort((a, b) => dist(a.pos, pp) - dist(b.pos, pp)).forEach((d, k) => later(k * SCAS_STEP, () => {   // one after another, the nearest first
       const c = around(d.pos, RA);
       sibSpiral(c, RX, SCAS.spiral);
       later(fall * (1 - seen), () => fx.streak(V(c.x, 6, c.z), V(c.x, .1, c.z), SCAS.head, fall * seen, .03, 1.6));
@@ -10666,7 +10667,7 @@ export function initScene(el, api) {
         m.position.set(c.x, .25, c.z); m.rotation.set(rnd(-.3, .3), 0, rnd(-.3, .3));
         thing(m, .6, { end() { scaBlast(c, RX); area(c, RX, { ...X, mult: S.mult }); } });
       });
-    });
+    }));
   };
   function scaLand(c, R) {
     const q = { x: c.x, y: .3, z: c.z };
