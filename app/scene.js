@@ -11247,9 +11247,9 @@ export function initScene(el, api) {
     // fire or reload for its lockout (its description's stat: "Cannot fire or reload for 10 seconds on reaching maximum
     // Heat"). A skill that consumes its amount on use gains its fire (Explosive, Cluster Grenade) or its more ignite
     // effect (Incendiary Shot). note: one a bolt is poe2db's (0.3.0: "generates Heat once per attack")
-    const HS = S.dmg?.stats || {}, HC = HS.consume_X_heat_on_skill_use, HM = HS.maximum_number_of_crossbow_heat_stacks;
+    const HS = S.dmg?.stats || {}, HC = HS.consume_X_heat_on_skill_use, HM = HS.maximum_number_of_crossbow_heat_stacks, HL = HS.skill_specific_stat_description_mode / 1000;
     if (!S.src && HM) { me.heat = Math.min(HM, me.heat + 1); me.heatAt = time;
-      if (me.heat >= HM && HS.skill_specific_stat_description_mode) { me.heatLock = time + HS.skill_specific_stat_description_mode / 1000; say(t('Cannot fire or reload for {0} seconds on reaching maximum Heat', HS.skill_specific_stat_description_mode / 1000), 'fire'); } }
+      if (me.heat >= HM && HL) { me.heatLock = time + HL; say(t('Cannot fire or reload for {0} seconds on reaching maximum Heat', HL), 'fire'); } }
     S.heated = !S.src && HC > 0 && me.heat >= HC; if (S.heated) me.heat -= HC;
     S.surges = !S.src && S.P.attack && !S.P.melee && S.P.ranged && surges.length ? surgeTake() : null;
     // Uhtred's Constellation: more damage per different skill with a cooldown used in the last 8 seconds
