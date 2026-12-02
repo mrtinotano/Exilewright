@@ -4072,12 +4072,23 @@ export function initScene(el, api) {
     later(RKT.sink2 * k, () => { if (!e.dead) rkBurst(at, .8); });
   }
   // Ruzhan's Zealotry: when you use a damaging skill yourself he Strikes the enemies near your target, inflicting Exposure,
-  // once every its cooldown. note: its area is not in the data (the scene's)
+  // once every its cooldown. He emerges there and swings his greatsword round him (marakethfiredjinn.ao
+  // djinn_fire_slash_01, its time the animation's 1.733 s by its action_attack_or_cast_time_uses_animation_length: its
+  // damage pattern a full circle of length 280 between 0.3975 and 0.4648 of it, its blade's trails at 0.228-0.631 and
+  // 0.627-1.219 s, embers off the blade at 0.226-1.479 s, its emerging faded over all of it). Its look: his emerging and
+  // going (djinn_ground_burst.pet) and each swing (djinn_melee_swipe.pet) as Ruzhan's Reckoning's, embers off the blade
+  // (djinn_fire_blade_emit.pet) in its ember colour. note: the pattern's length taken as world units, 108.7 a metre
+  // (2.58 m round him), as Lunar Assault's; he hits at its first key frame
+  const RZT = { len: 1.733, hit: .3975, trail: [.228, .627], emit: [.226, 1.479], R: 280 / 108.7 };
   function zealotry(S) {
     const Z = onS('Ruzhan, the Blazing Sword'), K = Z?.dmg?.cmd?.strike, e = K?.hits && objs.find(o => o.minion && o.ofS === Z.name && !o.dead);
     if (!e || time < me.zealAt || !damaging(S) || S.dmg.cmd) return;
     me.zealAt = time + K.cooldown; const els = Object.keys(K.hits), at = { x: S.at.x, z: S.at.z };
-    later(monSkill(K.key).cast, () => { boom(at, SIM.area, { ...Z, src: 'minionHit', els, el: els[0], at, dmg: { ...Z.dmg, hits: K.hits, trig: [] }, mult: djMore(Z.dmg.stats) }); for (const d of inside(at, SIM.area)) expo(d, ELEM); });
+    const a = Math.atan2(at.x - e.pos.x, at.z - e.pos.z); e.pos.x = at.x; e.pos.z = at.z; e.holdT = time + RZT.len; rkBurst(at, .8);   // he emerges there and stays while he swings
+    RZT.trail.forEach((t, k) => later(t, () => { if (!e.dead) rkSwipe(e, a + (k ? -1 : 1) * 1.2); }));
+    for (let t = RZT.emit[0]; t < RZT.emit[1]; t += .1) later(t, () => { if (!e.dead) fx.emit(2, { p: { x: e.pos.x, y: 1.2, z: e.pos.z }, r: .6, v: .5, up: .8, life: rnd(.45, 1.2), size: .03, c: RKL.ember, c2: 'white', k: 2.6, drag: 1 }); });
+    later(RZT.hit * RZT.len, () => { if (e.dead) return; area(e.pos, RZT.R, { ...Z, src: 'minionHit', els, el: els[0], at: e.pos, dmg: { ...Z.dmg, hits: K.hits, trig: [] }, mult: djMore(Z.dmg.stats) }); for (const d of inside(e.pos, RZT.R)) expo(d, ELEM); });
+    later(RZT.len, () => { if (!e.dead) rkBurst(e.pos, .6); });   // and goes
   }
   // the Mirage's look (mirage_archer; Mirage Archer's tutorial video): a see-through lime green figure of you (mirage_archer.epk:
   // its edges glowing, light off its body for 0.3-0.7 s, sparks off its arms for 0.8 s and off its weapon; the green is the
@@ -6028,7 +6039,7 @@ export function initScene(el, api) {
         const MI = S.dmg?.sum?.['explode_on_low_life_%_maximum_life_to_deal'], low = q0 && q0.life > 0 && q0.life <= q0.max * LOW;
         if (MI && low && !e.blew) { const x = q0.max * MI / 100; boom({ x: e.pos.x, z: e.pos.z }, SIM.area, { ...MS, dmg: { ...S.dmg, hits: { fire: [x, x] }, trig: [] }, els: ['fire'], el: 'fire', mult: 1, src: 'trigger' }); }
         if (q0) e.blew = low;
-        const g0 = o.goal?.(e), d = o.idle ? null : near(e.pos, ranged ? 12 : 9), goal = g0 || (d ? d.pos : pp), k = dist(goal, e.pos), stop = g0 ? 0 : d ? SP?.stop?.() ?? (ranged ? 7 : 1.1) : 2.4;   // o.idle: it only follows you; o.goal: where it is sent
+        const g0 = time < e.holdT ? e.pos : o.goal?.(e), d = o.idle ? null : near(e.pos, ranged ? 12 : 9), goal = g0 || (d ? d.pos : pp), k = dist(goal, e.pos), stop = g0 ? 0 : d ? SP?.stop?.() ?? (ranged ? 7 : 1.1) : 2.4;   // o.idle: it only follows you; o.goal: where it is sent; e.holdT: it stays while it acts
         if (k > .05) f.group.rotation.y = Math.atan2(goal.x - e.pos.x, goal.z - e.pos.z);
         const ON = e.companion && (time < (me.compOns ?? -9) || sheet().compShiftOns && (me.form || me.demon) && dist(e.pos, pp) <= sheet().overgrow.r);   // Companions' Onslaught (the tree's on kill)
         // (a hair past where it stops: walking exactly up to it leaves it a rounding error short, never in reach)
