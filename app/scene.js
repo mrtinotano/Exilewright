@@ -2403,7 +2403,7 @@ export function initScene(el, api) {
   // life); one used is slain (it Revives, more slowly: fallen)
   const sacs = () => onS('Sacrifice') ? objs.filter(o => o.minion && o.undead && o.keep && !o.dead).map(o => Object.assign(o, { corpse: 1, max: o.segs?.[0]?.max || 1, stat: { rarity: 'normal' }, sc: 1 })) : [];
   const corpses = (p, r) => [...dummies, ...sacs()].filter(d => d.corpse > 0 && dist(d.pos, p) <= r);
-  const corpseAt = (p, r) => { let best = null, bd = r; for (const d of [...dummies, ...sacs()]) if (d.corpse > 0) { const k = dist(d.pos, p); if (k <= bd) { bd = k; best = d; } } return best; };
+  const corpseAt = (p, r) => corpses(p, r).reduce((b, d) => !b || dist(d.pos, p) < dist(b.pos, p) ? d : b, null);
   function eat(d, c) {
     if (d.minion) { d.corpse = 0; d.dead = d.slain = true; return; }   // Sacrifice: the minion used (the skill's own look)
     d.corpse = 0; d.back = SIM.respawn; d.fig.group.visible = false;
