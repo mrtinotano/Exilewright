@@ -1059,5 +1059,6 @@
  "Cannot fire or reload for {0} seconds on reaching maximum Heat": "최대 열기 도달 시 {0}초 동안 사격 또는 재장전 불가",
  "Show radii and areas": "반경과 범위 표시",
  "Map": "지도",
- "Options": "옵션"
+ "Options": "옵션",
+ "Report a problem": "문제 신고"
 }

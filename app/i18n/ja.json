@@ -1059,5 +1059,6 @@
  "Cannot fire or reload for {0} seconds on reaching maximum Heat": "ヒートが最大値に達した時に{0}秒間操作不能になる",
  "Show radii and areas": "半径と範囲を表示",
  "Map": "マップ",
- "Options": "オプション"
+ "Options": "オプション",
+ "Report a problem": "問題を報告"
 }

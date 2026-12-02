@@ -1059,5 +1059,6 @@
  "Cannot fire or reload for {0} seconds on reaching maximum Heat": "Не может стрелять или перезаряжаться в течение {0} секунд(-ы) при достижении максимума нагрева",
  "Show radii and areas": "Показывать радиусы и области",
  "Map": "Карта",
- "Options": "Настройки"
+ "Options": "Настройки",
+ "Report a problem": "Сообщить о проблеме"
 }

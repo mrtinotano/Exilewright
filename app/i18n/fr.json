@@ -1059,5 +1059,6 @@
  "Cannot fire or reload for {0} seconds on reaching maximum Heat": "Impossible de tirer ou de recharger pendant {0} secondes une fois la Chaleur maximale atteinte",
  "Show radii and areas": "Afficher les rayons et les zones",
  "Map": "Carte",
- "Options": "Options"
+ "Options": "Options",
+ "Report a problem": "Signaler un problème"
 }
