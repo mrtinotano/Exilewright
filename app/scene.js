@@ -7845,7 +7845,7 @@ export function initScene(el, api) {
         if (FT === 4) { fx.acid(c, R); area(c, R, S); return acidBurst(S, c, R); }
         if (FT === 3) { bloodBurst(c, R); return area(c, R, S); }
         if (P.plant && P.dur) return K.zone({ ...S, at: c });
-        if (XC || FUL || SHC) { (XC ? fireConc : FUL ? voltConc : iceConc)(c, R); area(c, R, S); if (SHC) for (const d of inside(c, R)) expo(d, ['cold']); } else boom(c, R, S);   // Shattering Concoction's Exposure (its description: Cold, the glossary's magnitude and time) if (P.ground) ground(P.ground, c, R, P.dur, S);
+        if (XC || FUL || SHC) { (XC ? fireConc : FUL ? voltConc : iceConc)(c, R); area(c, R, S); if (SHC) for (const d of inside(c, R)) expo(d, ['cold']); } else boom(c, R, S); if (P.ground) ground(P.ground, c, R, P.dur, S);   // Shattering Concoction's Exposure (its description: Cold, the glossary's magnitude and time)
         // Explosive Concoction: its smaller flasks (its part, its number) thrown at the Ignited enemies nearest the explosion
         // note: how near is not in the data: the scene's projectile range
         const EC = partOf(S, 'ExplosiveConcoctionSecondPlayer');
