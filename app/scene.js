@@ -2872,6 +2872,23 @@ export function initScene(el, api) {
     const h = { x: pp.x + dx * .5, y: 1.2, z: pp.z + dz * .5 };
     fx.glow(h, .7, KP.arm, .3, 2.4); fx.emit(8, { p: h, r: .12, v: .6, life: .35, size: .07, c: KP.arm, c2: 'white', k: 2.4, drag: 2 });
   }
+  // Rake's look (rake.atl; spear_bloodhunt; its tutorial video): red strings of power off your spear as it charges (weaponCharge:
+  // chargeUp_Strings 16 / 0.8 / 0.8, 0.35-2.25 s), a swirl of wind and dust along the dash (onACT_GrdDust, 0.75-1 s), and
+  // its lacerating slash a crescent of red light round the enemy (rakeSlash: red at its edge, 2 / 0 / 0, 5 / 1.43 / 1.08 at its hottest) with
+  // blood off what it cuts. note: the crescent's size and the counts are the scene's
+  const RK = { string: 0xff3f3f, slash: 0xff9280, edge: 0xff0000, dust: 0x8a8580, blood: 0x6a0808 };
+  function rkDash(a, b) {
+    const l = dist(a, b) || 1, dx = (b.x - a.x) / l, dz = (b.z - a.z) / l, h = { x: a.x + dx * .4, y: 1.1, z: a.z + dz * .4 };
+    fx.glow(h, .35, RK.string, .35, 2.4);
+    for (let i = 0; i < 5; i++) fx.streak(V(h.x, h.y, h.z), V(h.x + rnd(-.5, .5), h.y + rnd(-.3, .5), h.z + rnd(-.5, .5)), RK.string, rnd(.35, .6), .012, .5);
+    for (let i = 0; i < 6; i++) { const k = i / 5, q = { x: a.x + (b.x - a.x) * k, y: .2, z: a.z + (b.z - a.z) * k };
+      fx.emit(3, { p: q, r: .3, h: .3, v: .6, dir: V(dx * 1.5, .3, dz * 1.5), life: rnd(.75, 1), size: .45, grow: 2, c: RK.dust, smoke: true, a: .3, drag: 2 }); }
+  }
+  function rkSlash(d, dx, dz) {
+    const p = { x: d.pos.x - dx * .6, z: d.pos.z - dz * .6 }, at = chest(d);
+    fx.arc(p, dx, dz, 1.7, 1.4, RK.edge); fx.arc(p, dx, dz, 1.5, 1.2, RK.edge); fx.arc(p, dx, dz, 1.3, 1, RK.slash);
+    fx.emit(14, { p: at, r: .2, v: 2.5, dir: V(dx * 2, .5, dz * 2), life: rnd(.5, .9), size: .09, c: RK.blood, g: 7, smoke: true, a: .9 });
+  }
   function kpDash(a, b) {
     const l = dist(a, b) || 1, dx = (b.x - a.x) / l, dz = (b.z - a.z) / l;
     for (let i = 0; i < 4; i++) { const k = i / 4, q = { x: a.x + (b.x - a.x) * k, z: a.z + (b.z - a.z) * k };
@@ -7721,17 +7738,20 @@ export function initScene(el, api) {
       if (!first) return IS ? istSwing(S.dx, S.dz, IS) : S.name === 'Killing Palm' ? kpWhiff(S.dx, S.dz) : S.name === 'Primal Strikes' ? prsStrike(S, { x: pp.x + S.dx * reach, z: pp.z + S.dz * reach }, S.dx, S.dz) : S.name === 'Punch' ? punchJab({ x: pp.x + S.dx * reach, z: pp.z + S.dz * reach }, S.dx, S.dz) : ['Mace Strike', 'Quarterstaff Strike'].includes(S.name) ? maceSwing(S, S.dx, S.dz) : ['Axe Slash', 'Dagger Stab'].includes(S.name) ? null : slash(S, S.dx, S.dz);   // nothing in reach: swings at the air
       if (flagOf(S.name, 'cannot_gain_power_charges_during_skill')) me.noPower = time + n * .13;   // Flicker Strike, for its strikes
       if (FL && S.spent) fx.glow({ x: pp.x, y: 1.2, z: pp.z }, 1.4, FLK.surge, .4, 2.4);
+      // Rake: up to its more damage by the distance travelled, its whole at its dash range (its text)
+      const FD = S.dmg?.stats?.['base_additional_damage_from_distance_+%_final'];
       const go = (d, k) => {
         if (d.dead) return;
-        const past = dist(d.pos, pp) - meleeR(S) - SIM.body;
+        const past = dist(d.pos, pp) - meleeR(S) - SIM.body; let mv = 0;
         if (P.dash || past > 0) {   // strikes that carry you to the target, or step to it
           const a = Math.atan2(pp.x - d.pos.x, pp.z - d.pos.z) + (k ? rnd(-2, 2) : 0), q = { x: d.pos.x + Math.sin(a) * 1.1, z: d.pos.z + Math.cos(a) * 1.1 };
-          if (S.name === 'Crushing Fear') cfDash(pp, q); else if (S.name === 'Cull The Weak') ctwLunge(pp, q); else if (FL) flkFlick(pp, q); else if (S.name === 'Hand of Chayula') hocDash(pp, q); else if (S.name === 'Killing Palm') kpDash(pp, q); else if (P.dash || past > stepR(S)) fx.bolt(V(pp.x, 1, pp.z), V(q.x, 1, q.z), S.el, .2, .04, .1);
-          pp.x = q.x; pp.z = q.z;
+          if (S.name === 'Crushing Fear') cfDash(pp, q); else if (S.name === 'Cull The Weak') ctwLunge(pp, q); else if (FL) flkFlick(pp, q); else if (S.name === 'Hand of Chayula') hocDash(pp, q); else if (S.name === 'Killing Palm') kpDash(pp, q); else if (S.name === 'Rake') rkDash(pp, q); else if (P.dash || past > stepR(S)) fx.bolt(V(pp.x, 1, pp.z), V(q.x, 1, q.z), S.el, .2, .04, .1);
+          mv = dist(pp, q); pp.x = q.x; pp.z = q.z;
         }
-        const dx = d.pos.x - pp.x, dz = d.pos.z - pp.z, l = Math.hypot(dx, dz) || 1;
+        const dx = d.pos.x - pp.x, dz = d.pos.z - pp.z, l = Math.hypot(dx, dz) || 1, Y = FD ? { ...S, mult: S.mult * (1 + FD * Math.min(1, mv / (sh(S).dash || SIM.dashRange)) / 100) } : S;
+        if (S.name === 'Rake') rkSlash(d, dx / l, dz / l);
         facing = Math.atan2(dx, dz); castAt = time; me.act = actMove(S); if (FL) flkHit(d.pos, dx / l, dz / l); else if (S.name === 'Blood Hunt') bhStab(d, dx / l, dz / l); else if (S.name === 'Cull The Weak') ctwStab(pp, dx / l, dz / l); else if (S.name === 'Fangs of Frost') fofStab(pp, dx / l, dz / l); else if (S.name === 'Killing Palm') kpPalm(dx / l, dz / l); else if (IS) istSwing(dx / l, dz / l, IS); else if (S.name === 'Mace Strike' || S.name === 'Quarterstaff Strike') maceSwing(S, dx / l, dz / l); else if (S.name === 'Primal Strikes') prsStrike(S, d.pos, dx / l, dz / l); else if (S.name === 'Punch') punchJab(d.pos, dx / l, dz / l); else if (!['Axe Slash', 'Dagger Stab', 'Hand of Chayula'].includes(S.name)) slash(S, dx / l, dz / l); if (S.name === 'Boneshatter') bsSurge(d); if (S.name === 'Crushing Fear') cfHit(d.pos); if (S.name === 'Armour Breaker' && !S.src) breakLook(d, dx / l, dz / l);
-        if (S.R) { pop(d.pos, S.R, S.el); area(d.pos, S.R, S); } else { hit(d, S); touch(d.pos, .6, S); if (!S.src && Math.random() * 100 < (sheet().splash || 0)) for (const e of inside(d.pos, 1.5)) if (e !== d) hit(e, { ...S, src: 'splash' }); }   // Splash Damage: a hit to the others within 1.5 m (keywords.json)
+        if (S.R) { pop(d.pos, S.R, S.el); area(d.pos, S.R, Y); } else { hit(d, Y); touch(d.pos, .6, S); if (!S.src && Math.random() * 100 < (sheet().splash || 0)) for (const e of inside(d.pos, 1.5)) if (e !== d) hit(e, { ...S, src: 'splash' }); }   // Splash Damage: a hit to the others within 1.5 m (keywords.json)
         if (S.name === 'Cull The Weak') ctwHit(d.pos, d.dead);   // after its hit: culled or not
         if (S.name === 'Hand of Chayula' && !S.src) hocHit(d, dx / l, dz / l);
         if (S.name === 'Fangs of Frost') fofHit(d.pos);
