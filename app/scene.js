@@ -4952,6 +4952,23 @@ export function initScene(el, api) {
     if (full && Math.random() < dt * 1.5) { fx.glow(h, .8, RQL.ribbon, .6, 2.4); fx.ring({ x: h.x, z: h.z }, .05, .3, RQL.wave, .6, { a: .5, y: h.y }); }   // charged: its pulse
     if (Math.random() < dt * (on ? 30 : 8)) fx.emit(1, { p: h, r: .2, v: .15, up: on ? .5 : .3, life: rnd(.4, .9), size: on ? .07 : .04, c: on ? RQL.soul : RQL.ribbon, c2: 'white', k: 2.2, drag: 1 });   // its ribbons and flame tufts
   }
+  // Resonating Shield (resonating_shield.atl: GP_resonating_shield_base_01-04, looping): channelled, you hammer your shield
+  // at its attack time, each blow (its contact, at 0.2-0.34 of its loop) a shockwave around you in its area, its Hits
+  // breaking Armour; while you channel it your Shield is raised and you Block every blockable hit (activeBlock). Its look
+  // (its tutorial video; its timeline has sounds only): a spark off the shield, a cloud of dust rolling out over its area
+  // and a thin orange ring at its edge. note: the colours, counts and sizes are the scene's, from the video
+  const RSH = { dust: 0x6b6258, ring: 0xffa64d, spark: 0xffc070 };
+  function rshDrum(S) {
+    me.raised = { ...me.raised, S, until: time + chanGap(S) };
+    later(.3 * useTime(S), () => { if (!(time < me.raised?.until)) return;
+      const c = { x: pp.x, z: pp.z }, R = S.R || meleeR(S), q = player.shield(V()) || hand();
+      fx.glow(q, .5, RSH.spark, .15, 2.6); fx.emit(10, { p: q, r: .05, v: 2, up: .6, life: rnd(.2, .5), size: .03, c: RSH.spark, c2: 'white', k: 2.4, g: 4, drag: 2 });
+      fx.ring(c, .3, R, RSH.ring, .35, { a: .8, y: .15, tex: 'outline' });
+      fx.emit(24, { p: { x: c.x, y: .15, z: c.z }, r: .4, v: R * 2.2, flat: true, life: rnd(.6, 1.1), size: .45, grow: 2, c: RSH.dust, smoke: true, a: .5, drag: 2.5 });
+      for (const d of inside(c, R)) hit(d, S);
+      touch(c, R, S);
+    });
+  }
   function mbThrow(S, h, a) {
     const st = S.dmg.stats, l = Math.max(.5, Math.min(dist(S.from, S.at), (st.molten_blast_target_range || 60) / 10)), dx = Math.sin(a), dz = Math.cos(a), q = { x: S.from.x + dx * l, z: S.from.z + dz * l };
     const m = fx.orb(S.el, .14); tint(m, MBL.rock); m.scale.setScalar(1.6);
@@ -8120,6 +8137,7 @@ export function initScene(el, api) {
       if (S.kaom?.X) veMortar(first.pos, S.kaom.X);
     },
     sweep(S) {
+      if (S.name === 'Resonating Shield') return rshDrum(S);
       const half = coneHalf(S), R = S.R || meleeR(S), c = S.from, a0 = Math.atan2(S.dz, S.dx), ch = S.P.channel;
       if (S.dmg?.stats?.incinerate_maximum_fuel) incLook(S, R, half);
       else {
@@ -11508,7 +11526,7 @@ export function initScene(el, api) {
       const DA = st.detonating_arrow_max_number_of_stages, DN = DA && S.stage != null ? Math.round(S.stage * DA) : 0;
       S.fireGain = DN * (st['detonating_arrow_all_damage_%_to_gain_as_fire_per_stage'] || 0); S.detonate = DA && DN >= DA ? S.G?.radius2 || 0 : 0;
       if (S.stage != null && !P.ownStages && S.name !== 'Perfect Strike') { S.mult *= st.flameblast_maximum_stages ? 1 + blast(S) * st['charged_blast_spell_damage_+%_final_per_stack'] / 100 : DA ? 1 : 1 + 2 * S.stage; if (S.perfect) { if (!S.dmg?.parts?.SnipeExplosionPlayer) { S.mult *= 1.5; S.aoe = true; } fx.text({ x: pp.x, y: 2.6, z: pp.z }, t('Perfect timing!'), css('gold')); } }
-      if (P.channel && !P.stages) S.mult *= SIM.channelHit;
+      if (P.channel && !P.stages && !paced(S)) S.mult *= SIM.channelHit;   // a channel that repeats at its attack time hits in full
       if (S.perfect) S.mult *= 1 + (S.dmg?.sum?.['support_window_of_opportunity_perfect_timing_damage_+%_final'] || 0) / 100;   // Window of Opportunity
       if (time < me.perf?.until) S.mult *= 1 + PERFECTION.more * me.perf.n / 100;   // Perfection: all your skills
       if (P.spell && time < me.pmag?.until) S.mult *= 1 + me.pmag.inc / 100;   // Practical Magic's increased spell damage. note: as more here
@@ -11932,7 +11950,7 @@ export function initScene(el, api) {
   // a crossbow fires its clip at its firing rate and reloads when the last bolt is gone (Ammo Conservation may keep one)
   const clips = {}, cdReady = {};
   // how long between two uses of a channel still counts as one channelling (a channelled Slam's pounds: its attack time)
-  const paced = S => S.kind === 'slam' && !S.P?.stages || S.kind === 'oil';   // a channel that repeats at its attack time
+  const paced = S => S.kind === 'slam' && !S.P?.stages || S.kind === 'oil' || S.name === 'Resonating Shield';   // a channel that repeats at its attack time
   // Oil Barrage without a Power Charge: each use one group of its projectiles (its channelling ends after it), spat over its
   // channel start (its share of its attack time), the use as long as its displayed attack time, its upfront mana cost
   const oilUse = S => S.kind === 'oil' && S.dmg?.costUse != null && !(time < me.oilUntil) && !(charges.power > 0);
