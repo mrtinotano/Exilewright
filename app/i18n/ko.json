@@ -1055,5 +1055,6 @@
  "{0} is counted as consuming {1}: the most the character can hold. The passives do not give them: you have to gain them while you play.": "{0}은(는) {1}을(를) 소모하는 것으로 계산됩니다: 캐릭터가 가질 수 있는 최대치입니다. 패시브는 이를 주지 않습니다: 플레이하면서 얻어야 합니다.",
  "Count the charges the skill consumes as the most you can hold": "스킬이 소모하는 충전을 보유 가능한 최대치로 계산",
  "Unticked: as many as the Conditions of the Skills tab say.": "선택 해제: 스킬 탭의 조건에 적힌 만큼.",
- "Skills without a damage per second the planner can work out, so not among the changes:": "플래너가 초당 피해를 계산할 수 없어 변화에 포함되지 않은 스킬:"
+ "Skills without a damage per second the planner can work out, so not among the changes:": "플래너가 초당 피해를 계산할 수 없어 변화에 포함되지 않은 스킬:",
+ "Cannot fire or reload for {0} seconds on reaching maximum Heat": "최대 열기 도달 시 {0}초 동안 사격 또는 재장전 불가"
 }

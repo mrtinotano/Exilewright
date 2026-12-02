@@ -1055,5 +1055,6 @@
  "{0} is counted as consuming {1}: the most the character can hold. The passives do not give them: you have to gain them while you play.": "{0} คำนวณโดยใช้ {1}: จำนวนสูงสุดที่ตัวละครมีได้ พาสซีฟไม่ได้ให้สิ่งนี้: คุณต้องหามาเองระหว่างเล่น",
  "Count the charges the skill consumes as the most you can hold": "นับ Charge ที่สกิลใช้เป็นจำนวนสูงสุดที่คุณมีได้",
  "Unticked: as many as the Conditions of the Skills tab say.": "ไม่เลือก: ตามจำนวนในเงื่อนไขของแท็บสกิล",
- "Skills without a damage per second the planner can work out, so not among the changes:": "สกิลที่ตัววางแผนคำนวณความเสียหายต่อวินาทีไม่ได้ จึงไม่อยู่ในรายการการเปลี่ยนแปลง:"
+ "Skills without a damage per second the planner can work out, so not among the changes:": "สกิลที่ตัววางแผนคำนวณความเสียหายต่อวินาทีไม่ได้ จึงไม่อยู่ในรายการการเปลี่ยนแปลง:",
+ "Cannot fire or reload for {0} seconds on reaching maximum Heat": "ไม่สามารถยิงหรือรีโหลดได้ {0} วินาที เมื่อความร้อนเต็ม"
 }

@@ -377,7 +377,7 @@ export function initScene(el, api) {
   };
   function wipe() { dummies.forEach(d => d.fig.dispose()); dummies = []; hudT = 0; }
   function heal() { const c = sheet(); me.maxL = c.life || 0; me.maxE = c.es || 0; me.maxM = c.mana || 0; me.life = me.maxL; me.es = me.maxE; me.mana = me.maxM; me.rage = me.boast = me.rhythm = me.fervour = me.finality = 0; me.hexes = me.prev = me.whisp = me.drain = null; me.manaLog = null; me.armCut = me.armBroken = 0; me.hurt = -9; me.widow = 0; me.esHurt = me.esRech = null; me.ward = me.maxW = c.ward || 0;
-    Object.assign(me, { wounds: [], slams: 0, owls: 0, owlT: 0, mount: 0, mountUntil: 0, flame: 0, vol: 0, volPower: null, jade: 0, jadeIn: null, jadeOn: null, seeds: 0, locust: 0, pinn: null, iron: 0, heat: 0, angAt: time, requiem: 0, fpAt: null, sight: 0, kaom: null, calamity: null, chayula: null, demon: null, rifts: [], incs: [], bark: [], arctic: 0, wind: 0, travAt: {}, voltAt: {}, st: {}, mag: {}, burn: {}, flam: [], leech: noLeech(), bar: {}, lock: {}, stuns: [], fl: [null, null], drink: [], cc: [null, null, null], cu: [], guard: 0, quill: undefined, runes: [], mimics: [], fuel: {}, fuelAt: {}, inf: {}, infUsed: -99, glory: {}, gloryAt: {}, aff: { fire: 0, cold: 0, lightning: 0 }, affAt: {}, sealAt: {} }); }
+    Object.assign(me, { wounds: [], slams: 0, owls: 0, owlT: 0, mount: 0, mountUntil: 0, flame: 0, vol: 0, volPower: null, jade: 0, jadeIn: null, jadeOn: null, seeds: 0, locust: 0, pinn: null, iron: 0, heat: 0, heatLock: 0, angAt: time, requiem: 0, fpAt: null, sight: 0, kaom: null, calamity: null, chayula: null, demon: null, rifts: [], incs: [], bark: [], arctic: 0, wind: 0, travAt: {}, voltAt: {}, st: {}, mag: {}, burn: {}, flam: [], leech: noLeech(), bar: {}, lock: {}, stuns: [], fl: [null, null], drink: [], cc: [null, null, null], cu: [], guard: 0, quill: undefined, runes: [], mimics: [], fuel: {}, fuelAt: {}, inf: {}, infUsed: -99, glory: {}, gloryAt: {}, aff: { fire: 0, cold: 0, lightning: 0 }, affAt: {}, sealAt: {} }); }
   // Rage (calc.js rageOf): Berserk's part only while it is on; gaining any holds off its loss for the delay
   const shifted = () => (me.form || me.demon) && sheet().shift;   // the tree's while Shapeshifted (calc.js recovery shift)
   const rageMax = () => { const R = sheet().rage; return R?.base ? R.base + (R.berserk && tog[R.berserk.name] ? R.berserk.max : 0) + (shifted()?.rage || 0) + (time - (me.gloryUsed ?? -99) <= 20 ? R.glory || 0 : 0) : 0; };   // the tree's more if you used a Glory skill in the last 20 s
@@ -4985,6 +4985,32 @@ export function initScene(el, api) {
     const X = partOf(S, 'GalvanicShardsBeamPlayer'), e = X && near(d.pos, sh(X).chainRange || SIM.chainRange, e => e !== d);
     if (e) chain(chest(d), e, { ...X, arcBeam: true }, chainsOf(X), new Set([d]));
   }
+  // Rapid Shot's bolts (crossbow_incendiary: IncendiaryBoltRapidShot, projectile.ao rapid_01 and impact_rapid_01;
+  // mflashrapid01_fire; its tutorial video). At the muzzle a flash for 0.085 s, a ring for 0.065-0.125 s, sparks for
+  // 0.075-0.125 s and a burst of flame for 0.125-0.275 s; each bolt a burning head trailing flames (incendiary_RAPID_01.trl)
+  // and shedding embers that drift for 4-6 s (fireEmbers_RAPID); where it hits a flash for 0.045-0.075 s, sparks for
+  // 0.075-0.125 s, swirling slices for 0.1-0.75 s, a burst of flame for 0.125-0.325 s and a puff of steam for 0.3-1.25 s
+  // (pierce_rapid the same). note: the colours are its textures', the scene's fire (Explosive Shot's, the same folder);
+  // the counts and sizes the scene's
+  const RSB = { head: XSHOT.head, trail: XSHOT.trail, shoot: rsMuzzle, hit: rsHit };
+  function rsMuzzle(dx, dz) {
+    const H = hand(), q = { x: H.x + dx * .4, y: H.y, z: H.z + dz * .4 };
+    fx.glow(q, .35, XSHOT.flash, .085, 2.4); fx.ring(q, .05, .3, XSHOT.ring, rnd(.065, .125), { a: .7, y: q.y });
+    fx.emit(5, { p: q, dir: V(dx * 4, .3, dz * 4), r: .03, v: 1.5, life: rnd(.075, .125), size: .04, c: XSHOT.spark, c2: 'white', k: 2.5, drag: 3 });
+    fx.emit(2, { p: q, dir: V(dx * 1.5, .2, dz * 1.5), r: .03, v: .4, life: rnd(.125, .275), size: .2, grow: 1.4, c: XSHOT.flame, c2: XSHOT.cone, k: 2.2, drag: 2 });
+  }
+  function rsFly(m) {
+    fx.emit(2, { p: m.position, r: .02, v: .05, life: .18, size: .1, c: XSHOT.trail, c2: XSHOT.head, k: 2.4, drag: 1 });
+    if (Math.random() < .3) fx.emit(1, { p: m.position, r: .05, v: .2, up: .1, life: rnd(4, 6), size: .03, c: XSHOT.ember, k: 2.4, g: .1, drag: 1.5 });
+  }
+  function rsHit(p, through) {
+    const q = { x: p.x, y: 1.05, z: p.z };
+    fx.glow(q, .5, XSHOT.flash, rnd(.045, .075), 2.6);
+    fx.emit(6, { p: q, r: .05, v: 3, up: .5, life: rnd(.075, .125), size: .04, c: XSHOT.spark, c2: 'white', k: 2.5, drag: 2 });
+    fx.ring(q, .05, .4, XSHOT.ring, rnd(.1, .75), { a: .4, y: q.y });   // its swirling slices
+    fx.emit(through ? 2 : 3, { p: q, r: .05, v: .8, up: .3, life: rnd(.125, .325), size: .22, grow: 1.4, c: XSHOT.flame, c2: XSHOT.cone, k: 2.2, drag: 2 });
+    fx.emit(1, { p: q, r: .05, v: .2, up: .4, life: rnd(.3, 1.25), size: .3, grow: 2, c: XSHOT.steam, smoke: true, a: .3, drag: 1 });
+  }
   let frgAt = -1;
   // Incendiary Shot (crossbow_incendiary: IncendiaryBoltBurstShot, projectile.ao burst_01): its fragments fly in a cone
   // (its spread), each a burning shard (fieryShrapnel) trailing flames (trailFlames_BURST) and shedding embers for 1.5 s,
@@ -5459,7 +5485,7 @@ export function initScene(el, api) {
     const ED = S.name === 'Essence Drain'; if (ED) tint(m, EDR.body);
     const DA = S.name === 'Detonating Arrow' && DARR[S.detonate ? 'charged' : S.fireGain ? 'mid' : 'base']; if (DA) m.children[1].material.color.copy(fx.color(DA.head, 2));
     const CO = S.name === 'Coiling Bolts' && (S.dmg?.parts ? COIL.physical : COIL.chaos); if (CO) tint(m, CO.trail);   // the skill's own bolt is the physical one, its part the chaos one
-    const XS = S.name === 'Crossbow Shot', AP = S.name === 'Armour Piercing Rounds', ES = S.name === 'Explosive Shot', FRB = S.name === 'Fragmentation Rounds', GS = S.name === 'Galvanic Shards', HV = S.name === 'High Velocity Rounds', PFR = S.name === 'Permafrost Bolts', PA = S.name === 'Phantasmal Arrow', PLS = S.name === 'Plasma Blast', INS = BURST.has(S.name), ROUND = XS ? XBOLT : AP ? APR : HV ? HVR : FRB ? FRG : GS ? GSH : PFR ? PFB : PLS ? PLBR : INS ? INC : ES && XSHOT; let xp = (XS || HV || EI && !EW || FTP || FD || FZ || ISO || LA || LS || PA || PLS) && m.position.clone(), sp = HV && [0, 1].map(() => m.position.clone());   // a crossbow's bolt: its colours, muzzle and hit
+    const XS = S.name === 'Crossbow Shot', AP = S.name === 'Armour Piercing Rounds', ES = S.name === 'Explosive Shot', FRB = S.name === 'Fragmentation Rounds', GS = S.name === 'Galvanic Shards', HV = S.name === 'High Velocity Rounds', PFR = S.name === 'Permafrost Bolts', PA = S.name === 'Phantasmal Arrow', PLS = S.name === 'Plasma Blast', INS = BURST.has(S.name), RPS = S.name === 'Rapid Shot', ROUND = XS ? XBOLT : RPS ? RSB : AP ? APR : HV ? HVR : FRB ? FRG : GS ? GSH : PFR ? PFB : PLS ? PLBR : INS ? INC : ES && XSHOT; let xp = (XS || HV || EI && !EW || FTP || FD || FZ || ISO || LA || LS || PA || PLS) && m.position.clone(), sp = HV && [0, 1].map(() => m.position.clone());   // a crossbow's bolt: its colours, muzzle and hit
     if (ROUND) { tint(m, ROUND.trail); m.children[1].material.color.copy(fx.color(ROUND.head, 1.5)); m.children[1].scale.setScalar(.3); if (INS) m.scale.set(.6, .6, 1.8); if (!o.forked && !o.split && !o.back) ROUND.shoot(dx, dz); }
     // Pierce, then Fork, then Chain (calc.js shape): a fractional pierce is a chance, rolled per projectile. The forks
     // part at an angle the data does not give (a look only); they keep the targets already hit and the less damage
@@ -5572,7 +5598,7 @@ export function initScene(el, api) {
           if (Math.random() < .7) fx.bolt(xp.clone(), V(m.position.x + rnd(-.5, .5), y + rnd(-.4, .4), m.position.z + rnd(-.5, .5)), PLB.bolt, rnd(.15, 1), .02, .4);
           xp = m.position.clone(); }
         else if (ISO) { fx.strip(xp, m.position, o.shard ? .03 : .06, ISHOT.trail, o.shard ? .2 : .5, { a: .8, k: 2.2, y: m.position.y }); xp = m.position.clone(); if (!o.shard && Math.random() < .6) fx.emit(1, { p: m.position, r: .08, v: .2, life: rnd(1, 1.6), size: .035, c: ISHOT.snow, c2: 'white', k: 2, g: .4, drag: 1.5 }); }
-        else if (FZ) { fx.strip(xp, m.position, .06, FZS.trail, .15, { a: .6, k: 1.6, y: m.position.y }); xp = m.position.clone(); if (Math.random() < .6) fx.emit(1, { p: m.position, r: .08, v: .05, life: rnd(1.2, 1.8), size: .035, c: FZS.spark, c2: 'white', k: 2.4, drag: 2 }); } else if (AP) fx.emit(3, { p: m.position, r: .02, v: .05, life: .22, size: .08, c: APR.trail, c2: APR.ring, k: 2.4 }); else if (FRB) frgFly(m); else if (INS) incFly(m, dx, dz, ROUND); else if (GS) gsFly(m); else if (FD) { fdFly(m, xp); xp = m.position.clone(); } else if (FTB) fbtFly(m, dt, ftT += dt); else if (ES) { fx.emit(3, { p: m.position, r: .03, v: .1, life: .3, size: .14, c: XSHOT.trail, c2: XSHOT.head, k: 2.4, drag: 1 }); fx.emit(1, { p: m.position, r: .05, v: .3, life: rnd(1.5, 4), size: .035, c: XSHOT.ember, c2: 'white', k: 2.4, g: 1, drag: 1.5 }); } else if (BW) fx.emit(2, { p: m.position, r: .01, v: .05, life: .2, size: .06, c: BOW.trail, k: 1 }); else if (every) ballTrail(m, fi); else if (EW) eowFly(m, dt); else if (FTP) { if (dist(xp, m.position) > .4) { const b = V(m.position.x + rnd(-.25, .25), 0, m.position.z + rnd(-.25, .25)); fx.strip(xp, b, .18, FTH.hot, 8, { a: .6, k: 1.8, y: .03 }); xp = b; } if (Math.random() < dt * 25) fx.bolt(m.position.clone(), V(m.position.x + rnd(-.5, .5), rnd(.2, 1.4), m.position.z + rnd(-.5, .5)), FTH.trail, .1, .02, .25); } else if (EI) { fx.strip(xp, m.position, .05, EOW.core, .2, { a: .9, k: 2.4, y: m.position.y }); xp = m.position.clone(); if (Math.random() < dt * 20) fx.emit(1, { p: m.position, r: .03, v: .2, life: rnd(1.2, 1.8), size: .03, c: EOW.spark, c2: 'white', k: 2.2, drag: 1.5 }); } else if (FB || FS) fbFly(m, dt, FB, FBI); else fx.trail(m.position, cur.el, slow);
+        else if (FZ) { fx.strip(xp, m.position, .06, FZS.trail, .15, { a: .6, k: 1.6, y: m.position.y }); xp = m.position.clone(); if (Math.random() < .6) fx.emit(1, { p: m.position, r: .08, v: .05, life: rnd(1.2, 1.8), size: .035, c: FZS.spark, c2: 'white', k: 2.4, drag: 2 }); } else if (AP) fx.emit(3, { p: m.position, r: .02, v: .05, life: .22, size: .08, c: APR.trail, c2: APR.ring, k: 2.4 }); else if (RPS) rsFly(m); else if (FRB) frgFly(m); else if (INS) incFly(m, dx, dz, ROUND); else if (GS) gsFly(m); else if (FD) { fdFly(m, xp); xp = m.position.clone(); } else if (FTB) fbtFly(m, dt, ftT += dt); else if (ES) { fx.emit(3, { p: m.position, r: .03, v: .1, life: .3, size: .14, c: XSHOT.trail, c2: XSHOT.head, k: 2.4, drag: 1 }); fx.emit(1, { p: m.position, r: .05, v: .3, life: rnd(1.5, 4), size: .035, c: XSHOT.ember, c2: 'white', k: 2.4, g: 1, drag: 1.5 }); } else if (BW) fx.emit(2, { p: m.position, r: .01, v: .05, life: .2, size: .06, c: BOW.trail, k: 1 }); else if (every) ballTrail(m, fi); else if (EW) eowFly(m, dt); else if (FTP) { if (dist(xp, m.position) > .4) { const b = V(m.position.x + rnd(-.25, .25), 0, m.position.z + rnd(-.25, .25)); fx.strip(xp, b, .18, FTH.hot, 8, { a: .6, k: 1.8, y: .03 }); xp = b; } if (Math.random() < dt * 25) fx.bolt(m.position.clone(), V(m.position.x + rnd(-.5, .5), rnd(.2, 1.4), m.position.z + rnd(-.5, .5)), FTH.trail, .1, .02, .25); } else if (EI) { fx.strip(xp, m.position, .05, EOW.core, .2, { a: .9, k: 2.4, y: m.position.y }); xp = m.position.clone(); if (Math.random() < dt * 20) fx.emit(1, { p: m.position, r: .03, v: .2, life: rnd(1.2, 1.8), size: .03, c: EOW.spark, c2: 'white', k: 2.2, drag: 1.5 }); } else if (FB || FS) fbFly(m, dt, FB, FBI); else fx.trail(m.position, cur.el, slow);
         if (cur.icetip) { fx.emit(2, { p: m.position, r: .06, v: .4, life: rnd(.2, .4), size: .045, c: ICF.spark, c2: 'white', k: 2.4, drag: 1.5 }); fx.emit(1, { p: m.position, r: .02, v: .05, life: .4, size: .1, c: ICF.glow, c2: ICF.crystal, k: 2, drag: 1 }); }   // Ice-Tipped Arrows' empowered projectile (exert_buff_ice_projectile: cold shards, ice ribbons for 0.4 s)
         if (S.expr && Math.random() < dt * 40) { const p = m.position; fx.emit(1, { p, r: .1, v: .2, life: 2, size: .12, c: EXPR.ice, c2: 'white', k: 2, drag: 1 }); fx.emit(1, { p, r: .2, v: .3, up: .2, life: 3, size: .03, c: 'white', g: 1, drag: 1 }); fx.emit(1, { p: { x: p.x, y: .1, z: p.z }, r: .2, v: .5, up: .3, life: .7, size: .4, grow: 1.6, c: EXPR.kick, smoke: true, a: .3, drag: 1.5 }); }   // Elemental Expression's Icy Wave
         if (DA?.ember) fx.emit(DA.lick ? 3 : 1, { p: m.position, r: .06, v: .3, life: DA.lick ? .5 : 1.2, size: DA.lick ? .14 : .04, c: DA.ember, c2: 'white', k: 2.4, drag: 1 });
@@ -11217,11 +11243,13 @@ export function initScene(el, api) {
     // Fluke, Ixchel's Torment: a skill its meta gem triggers has its damage (and area: Ixchel's) somewhere between its less and more
     // note: Ixchel's projectile speed is not simulated; a triggered skill has no cost here to recover a share of
     if (S.rand) { const pick = k => { const hi = S.rand[`support_randomise_higher_${k}_+%_final`]; return hi == null ? 1 : 1 + rnd(S.rand[`support_randomise_lower_${k}_+%_final`], hi) / 100; }; S.mult *= pick('damage'); S.A *= Math.sqrt(pick('aoe')); }
-    // Heat (keywords.json): Rapid Shot's bolts build it on your crossbow up to its most; a skill that consumes its amount on
-    // use gains its fire (Explosive, Cluster Grenade) or its more ignite effect (Incendiary Shot). note: the Heat a bolt
-    // builds and the time maximum Heat stops you are not in the data: one a use, no stop
-    const HS = S.dmg?.stats || {}, HC = HS.consume_X_heat_on_skill_use;
-    if (!S.src && HS.maximum_number_of_crossbow_heat_stacks) { me.heat = Math.min(HS.maximum_number_of_crossbow_heat_stacks, me.heat + 1); me.heatAt = time; }
+    // Heat (keywords.json): Rapid Shot's bolts build it on your crossbow, one a bolt, up to its most; reaching it, it cannot
+    // fire or reload for its lockout (its description's stat: "Cannot fire or reload for 10 seconds on reaching maximum
+    // Heat"). A skill that consumes its amount on use gains its fire (Explosive, Cluster Grenade) or its more ignite
+    // effect (Incendiary Shot). note: one a bolt is poe2db's (0.3.0: "generates Heat once per attack")
+    const HS = S.dmg?.stats || {}, HC = HS.consume_X_heat_on_skill_use, HM = HS.maximum_number_of_crossbow_heat_stacks;
+    if (!S.src && HM) { me.heat = Math.min(HM, me.heat + 1); me.heatAt = time;
+      if (me.heat >= HM && HS.skill_specific_stat_description_mode) { me.heatLock = time + HS.skill_specific_stat_description_mode / 1000; say(t('Cannot fire or reload for {0} seconds on reaching maximum Heat', HS.skill_specific_stat_description_mode / 1000), 'fire'); } }
     S.heated = !S.src && HC > 0 && me.heat >= HC; if (S.heated) me.heat -= HC;
     S.surges = !S.src && S.P.attack && !S.P.melee && S.P.ranged && surges.length ? surgeTake() : null;
     // Uhtred's Constellation: more damage per different skill with a cooldown used in the last 8 seconds
@@ -11437,6 +11465,7 @@ export function initScene(el, api) {
     const left = MV && MV / 10 - (me.trav - (me.travAt[S.name] ?? -Infinity));
     if (left > 0) { toast(t('{0}: move {1} m first', S.label, Math.ceil(left))); return false; }
     if (MV) me.travAt[S.name] = me.trav;
+    if (!auto && time < me.heatLock && S.dmg?.stats?.maximum_number_of_crossbow_heat_stacks) { toast(t('Cannot fire or reload for {0} seconds on reaching maximum Heat', Math.ceil(me.heatLock - time))); return false; }   // Rapid Shot's lockout
     const CB = S.dmg?.combo;
     if (!auto && CB?.need && comboNow() < CB.need) { toast(t('{0} needs {1} Combo', S.label, CB.need)); return false; }   // Combo Finisher
     const CV = !auto && S.dmg?.sum?.skill_conditional_requires_X_volatility;   // Catharsis: usable only with its Volatility on you

@@ -1055,5 +1055,6 @@
  "{0} is counted as consuming {1}: the most the character can hold. The passives do not give them: you have to gain them while you play.": "{0} est comptée en consommant {1} : le maximum que le personnage peut avoir. Les passifs ne les donnent pas : vous devez les obtenir en jouant.",
  "Count the charges the skill consumes as the most you can hold": "Compter les charges que l'aptitude consomme comme le maximum que vous pouvez avoir",
  "Unticked: as many as the Conditions of the Skills tab say.": "Décoché : autant que l'indiquent les Conditions de l'onglet Aptitudes.",
- "Skills without a damage per second the planner can work out, so not among the changes:": "Aptitudes sans dégâts par seconde que le planificateur peut calculer, donc absentes des changements :"
+ "Skills without a damage per second the planner can work out, so not among the changes:": "Aptitudes sans dégâts par seconde que le planificateur peut calculer, donc absentes des changements :",
+ "Cannot fire or reload for {0} seconds on reaching maximum Heat": "Impossible de tirer ou de recharger pendant {0} secondes une fois la Chaleur maximale atteinte"
 }

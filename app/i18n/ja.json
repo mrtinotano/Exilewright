@@ -1055,5 +1055,6 @@
  "{0} is counted as consuming {1}: the most the character can hold. The passives do not give them: you have to gain them while you play.": "{0}は{1}を消費するものとして計算されます: キャラクターが持てる最大数です。パッシブはそれを与えません: プレイ中に獲得する必要があります。",
  "Count the charges the skill consumes as the most you can hold": "スキルが消費するチャージを持てる最大数として数える",
  "Unticked: as many as the Conditions of the Skills tab say.": "チェックなし: スキルタブの条件で指定した数。",
- "Skills without a damage per second the planner can work out, so not among the changes:": "プランナーが秒間ダメージを計算できないため、変化に含まれないスキル:"
+ "Skills without a damage per second the planner can work out, so not among the changes:": "プランナーが秒間ダメージを計算できないため、変化に含まれないスキル:",
+ "Cannot fire or reload for {0} seconds on reaching maximum Heat": "ヒートが最大値に達した時に{0}秒間操作不能になる"
 }
