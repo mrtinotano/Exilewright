@@ -6601,9 +6601,10 @@ export function initScene(el, api) {
   // (fragment.ao, fragment.pet): a golden gem floating over a glow on the ground, a ring pulsing every 1.5 s, bolts
   // dropping on it for 0.1-0.6 s, embers drawn in for 2-3 s; gone, it shatters (FragmentEnd: a flash for 0.4 s, 12 sparks,
   // embers for 0.85-2.25 s, shards for 1.5-2.5 s), consumed its own way (FragmentDeath: a flash for 0.45 s, embers for
-  // 0.3-1.7 s, shards). Colours: their look-ups. note: the wings are simple feathered shapes (no model of them here); the
-  // counts, sizes and how high you leap are the scene's
-  const RDS = { gold: 0xffdb9f, bolt: 0xffeda5, spark: 0xffec97, ember: 0xffba46, frag: 0xffc689, wing: 0xfff5c5, rock: 0xffb07f, light: 0xffcbcb };
+  // 0.3-1.7 s, shards). Colours: their look-ups; the bolts without one (the drops, the sky's) blue as in the user's video of
+  // the game, where you leap out of sight and the Empowered burst fills the screen. note: the wings are simple feathered
+  // shapes (no model of them here); the counts, sizes and how high you leap (8 m) are the scene's
+  const RDS = { gold: 0xffdb9f, bolt: 0xb8c4ff, drop: 0x8080ff, spark: 0xffec97, ember: 0xffba46, frag: 0xffc689, wing: 0xfff5c5, rock: 0xffb07f, light: 0xffcbcb };
   const RDW = new THREE.PlaneGeometry(.16, .7).translate(0, .35, 0);
   function rdWings(dur) {
     const g = new THREE.Group(), mat = new THREE.MeshBasicMaterial({ color: RDS.wing, transparent: true, opacity: 0, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide });
@@ -6615,7 +6616,7 @@ export function initScene(el, api) {
       const q = player.chest.getWorldPosition(V()); q.y += .3;
       if (Math.random() < dt * 20) fx.emit(1, { p: q, r: .6, v: .3, up: -.3, life: rnd(.5, 1.1), size: .03, c: RDS.ember, c2: 'white', k: 2.4, drag: 1 });
       if (Math.random() < dt * 4) fx.emit(1, { p: q, r: .5, v: .2, up: -.4, life: rnd(1, 3), size: .07, c: RDS.wing, k: 1.6, g: .5, drag: 2 });   // its feathers
-      if (Math.random() < dt * 5) { const a = q.clone().add(V(rnd(-.7, .7), rnd(0, .5), rnd(-.3, .3))); fx.bolt(a, a.clone().add(V(0, -rnd(.4, .9), 0)), RDS.bolt, rnd(.15, .55), .02, .2); } },
+      if (Math.random() < dt * 5) { const a = q.clone().add(V(rnd(-.7, .7), rnd(0, .5), rnd(-.3, .3))); fx.bolt(a, a.clone().add(V(0, -rnd(.4, .9), 0)), RDS.drop, rnd(.15, .55), .02, .2); } },
       off: () => { player.chest.remove(g); mat.dispose(); } });
   }
   function rdCast(S, to, land) {
@@ -6624,16 +6625,16 @@ export function initScene(el, api) {
     thing(new THREE.Group(), .584 * U, { tick(dt) { if (Math.random() < dt * 12) { const h = hand(); fx.bolt(h.clone().add(V(rnd(-.4, .4), rnd(-.2, .5), rnd(-.4, .4))), h, RDS.bolt, rnd(.2, .3), .02, .25); } } });   // its charge
     later(.415 * U, () => { const a = V(pp.x, 6, pp.z), b = V(pp.x, 1, pp.z);   // lightning from the sky (from 6 m: its 12.5 m would pass the camera)
       fx.bolt(a, b, RDS.bolt, .125, .04, .3); fx.streak(a, b, RDS.gold, .5, .04, .6);
-      for (let i = 0; i < 3; i++) later(rnd(.05), () => fx.bolt(a, b, RDS.bolt, rnd(.125, .7), .02, .3)); fx.glow(b, .7, RDS.gold, .3, 2); });
-    later(.424 * U, () => { move = { from: { x: pp.x, z: pp.z }, to, k: 0, dur: .16 * U, h: 2.6, S, land, seen: new Set(), step: 0 }; });
+      for (let i = 0; i < 3; i++) later(rnd(.05), () => fx.bolt(a, b, RDS.bolt, rnd(.125, .7), .02, .3)); fx.glow(b, .9, RDS.bolt, .3, 2.2); });
+    later(.424 * U, () => { move = { from: { x: pp.x, z: pp.z }, to, k: 0, dur: .16 * U, h: 8, S, land, seen: new Set(), step: 0 }; });
   }
   function rdLand(c, R, emp) {
     const q = { x: c.x, y: .5, z: c.z }, g = { x: c.x, y: .1, z: c.z };
-    fx.pillar(c, .3, 3, RDS.bolt, .13, 1.6); fx.ball(q, R * (emp ? .6 : .4), emp ? RDS.gold : RDS.spark, emp ? .8 : .275, .6);
+    fx.pillar(c, .3, 3, RDS.bolt, .13, 1.6); fx.ball(q, R * (emp ? 2 : .5), emp ? RDS.light : RDS.spark, emp ? .45 : .275, emp ? 1.2 : .6); if (emp) fx.ball(q, R * .9, 'white', .25, 2.2);
     fx.ring(c, .3, R, RDS.spark, emp ? .6 : .5, { a: .8 }); if (emp) fx.ring(c, .2, R * 1.1, RDS.light, 1, { a: .35, y: .2 });
-    fx.flash(q, RDS.gold, 6 + R * (emp ? 6 : 3), .3, 4 + R * 2); fx.glow(q, R * (emp ? .8 : .5), RDS.light, emp ? .8 : .5, 1.4);
-    for (let i = 0; i < (emp ? 32 : 10); i++) later(rnd(emp ? .35 : .15), () => { const a = rnd(TAU), r = rnd(R); const p = V(c.x + Math.sin(a) * r, 0, c.z + Math.cos(a) * r); fx.bolt(p.clone().setY(rnd(2, 4)), p, RDS.bolt, rnd(.1, .55), .015, .3); });
-    for (let i = 0; i < 6; i++) { const a = rnd(TAU); fx.bolt(V(c.x, .3, c.z), V(c.x + Math.sin(a) * R, .1, c.z + Math.cos(a) * R), RDS.spark, rnd(.2, .8), .015, .3); }   // arcing out
+    fx.flash(q, RDS.gold, emp ? 30 + R * 12 : 6 + R * 3, emp ? .35 : .3, emp ? 8 + R * 4 : 4 + R * 2); fx.glow(q, R * (emp ? 2.6 : .5), emp ? RDS.gold : RDS.light, .5, emp ? 2.2 : 1.4);
+    for (let i = 0; i < (emp ? 32 : 10); i++) later(rnd(emp ? .35 : .15), () => { const a = rnd(TAU), r = rnd(R); const p = V(c.x + Math.sin(a) * r, 0, c.z + Math.cos(a) * r); fx.bolt(p.clone().setY(rnd(2, 4)), p, RDS.drop, rnd(.1, .55), .02, .3); });
+    for (let i = 0; i < (emp ? 12 : 6); i++) { const a = rnd(TAU), l = R * (emp ? rnd(1.5, 2.5) : 1); fx.bolt(V(c.x, .3, c.z), V(c.x + Math.sin(a) * l, .1, c.z + Math.cos(a) * l), emp ? RDS.drop : RDS.spark, rnd(.2, .8), .015, .3); }   // arcing out
     fx.emit(emp ? 64 : 24, { p: q, r: .3, v: R * 2, up: 1.5, life: rnd(.6, 2.6), size: .04, c: RDS.ember, c2: 'white', k: 2.4, g: 2, drag: 1.5 });
     if (emp) fx.emit(32, { p: q, r: .2, v: R * 3, up: 1, life: rnd(.35, 1.25), size: .025, c: RDS.gold, c2: 'white', k: 2.6, drag: 2 });   // its strings
     fx.emit(emp ? 32 : 15, { p: g, r: R * .5, v: R, up: .5, life: rnd(1, emp ? 3 : 2), size: .6, grow: 1.8, c: 0x4a4640, smoke: true, a: .4, drag: 1.5 });
