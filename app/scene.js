@@ -3925,6 +3925,7 @@ export function initScene(el, api) {
     if (TP) later(C.cast * .35, () => { if (e.dead) return; const o = { x: e.pos.x, z: e.pos.z }; kelWarp(o); me.djClone = kelClone(o, sets[0].const.base_skill_effect_duration / 1000, S.name); me.djClone.n = seq; e.pos.x = at.x; e.pos.z = at.z; kelWarp(at); });   // Kelari's Deception: she teleports to the target, her clone left where she stood
     if (C.owner === 'Navira, the Last Mirage') navCalm(e, ost);
     const RFU = key === 'MassFusilladeFireDjinn'; if (RFU) rfVolleys(e, at, part(0), C.cast / RFT.len, sets[0].const.base_number_of_projectiles);
+    const RKN = key === 'MeteorFireDjinn'; if (RKN) rkReckon(e, at, part(0), part(1), r0, rad(sets[1]), C.cast / RKT.len);
     later(C.cast, () => {
       if (e.dead) return;
       if (key === 'KnifeThrowSandDjinn') return kbThrow(e, at, r0, part(0), part(1), rad(sets[1]), sets[0].const.djinn_knife_throw_number_of_knives_created);
@@ -3932,10 +3933,9 @@ export function initScene(el, api) {
       if (key === 'WaterBubbleWaterDjinn') navBubble(sets[0], ost);
       if (key === 'ESRechargeForceRestartWaterDjinn') { me.esEarly = 1e9; me.navWell = { until: time + sets[0].const.base_skill_effect_duration / 1000, v: djScale(sets[0], 'djinn_granted_energy_shield_recharge_rate_+%', ost) }; }   // Navira's Well: your energy shield recharging at once, its increased rate for its duration
       if (seq) { const X = part(0), c = { x: CL.pos.x, z: CL.pos.z }; kelBlast(c, r0); kelShatter(c); area(c, r0, { ...X, mult: X.mult * (1 + sets[0].const['djinn_damage_+%_final_per_teleport_in_sequence'] * seq / 100) }); CL.dead = true; }
-      sets.forEach((s, i) => { const X = part(i), n = s.const?.base_number_of_projectiles; if (!X) return;
+      sets.forEach((s, i) => { const X = part(i), n = s.const?.base_number_of_projectiles; if (!X || RKN) return;
         if (n > 1) { if (RFU) return; for (let k = 0; k < n; k++) later(k < n / 2 ? 0 : .35, () => { const a = Math.atan2(at.x - e.pos.x, at.z - e.pos.z) + rnd(-.35, .35); shoot(X, { x: e.pos.x, z: e.pos.z }, Math.sin(a), Math.cos(a)); }); return; }
         later(i * .4, () => { if (key === 'ChilledGroundBurstWaterDjinn') { const ds = inside(e.pos, r0), done = new Set(); for (const g of grounds) { const on = !g.dead && g.type === 'chilled' && ds.filter(d => !d.dead && dist(g, d.pos) <= g.r); if (on?.length) { nfBurst(g); for (const d of on) if (!done.has(d)) { done.add(d); hit(d, X); } } } } else if (TP) { kelBlast(at, r0); area(at, r0, X); } else if (KJ) kjSlam(r0 * Math.sqrt(1 + KJ.area / 100), { ...X, mult: X.mult * KJ.more }); else boom(at, Math.max(rad(s), r0) || SIM.area, X); }); });
-      if (key === 'MeteorFireDjinn') { e.pos.x = at.x; e.pos.z = at.z; }   // Ruzhan's Reckoning: he teleports there
     });
     say(S.label, S.el);
   }
@@ -3962,6 +3962,53 @@ export function initScene(el, api) {
         shoot(X, { x: q.x, z: q.z }, Math.sin(b), Math.cos(b));
       }));
     }));
+  }
+  // Ruzhan's Reckoning: he sinks into the ground, teleports to the target, hits round him as he emerges (Emergence),
+  // swings twice and slams his sword down in a wave of lava (Fire Wave), then sinks again (marakethfiredjinn.ao
+  // djinn_fire_slam_emerge_01, of its 2.333 s: sinking at 0.509 s, teleport at 0.71 s, contacts at 0.934 and 1.99 s, swipes at
+  // 1.685 and 1.926 s, sinking again at 2.024 s; played over the skill's cast time). Its look: each sinking or emerging
+  // (djinn_impact_grd: djinn_ground_burst.pet) a half sphere for 0.2 s, a column for 0.5-0.7 s, magma ribbons for
+  // 0.65-1.35 s, embers for 0.45-2.25 s, rocks for 1.25-3 s, shards of ground for 4-8 s, a ring of smoke for 1.5-4 s and
+  // its scorch for 3.75-4.25 s; each swipe (djinn_melee_swipe.pet) an arc of fire for 0.5 s with sparks for 0.45-1.75 s
+  // and flames for 0.35-1.15 s; the wave (djinn_impact_wave: djinn_fireWave.pet, 0.833 s) flames for 0.65-1.5 s, magma
+  // ribbons for 0.75-2 s, embers for 0.85-3 s, 64 rocks for 1.5-4 s, 32 shards for 3-9 s and the ground cracked for 4 s.
+  // Colours: their look-ups (embers 4.97 / 4 / 3.22, ribbons and debris 5 / 2.49 / 1.25, magma 5 / 2.94 / 1.25, glow 5 /
+  // 2.15 / 0.75, cracks 5 / 2.53 / 0.5, swipes 10 / 5.88 / 2.5 with their afterglow 3 / 1.19 / 0.3, smoke 1 / 0.44 / 0.21).
+  // note: the wave's secondary radius (3 m) is left out (what it is for is not in the data); counts and sizes the scene's
+  const RKT = { len: 2.333, sink: .509, warp: .71, hit: .934, swipe: [1.685, 1.926], wave: 1.99, sink2: 2.024 };
+  const RKL = { ember: 0xffe8d2, ribbon: 0xffbb89, magma: 0xffca89, glow: 0xffaf6c, crack: 0xffbc59, swipe: 0xffca89, after: 0xffa959, smoke: 0xffb07f };
+  function rkBurst(p, R) {
+    const q = { x: p.x, y: .3, z: p.z };
+    fx.ball(q, R * .5, RKL.glow, .2, 2.4); fx.pillar(p, R * .35, 2.5, RKL.glow, rnd(.5, .7));
+    fx.emit(14, { p: q, r: R * .3, v: R * 1.6, up: 2.5, life: rnd(.65, 1.35), size: .06, c: RKL.magma, c2: 'white', k: 2.4, g: 4, drag: 1 });
+    fx.emit(24, { p: q, r: R * .4, v: R, up: 1.5, life: rnd(.45, 2.25), size: .035, c: RKL.ember, c2: 'white', k: 2.6, g: 1, drag: 1 });
+    fx.emit(6, { p: { x: p.x, y: .2, z: p.z }, r: R * .5, v: R * .6, up: .3, life: rnd(1.5, 4), size: .6, grow: 2, c: RKL.smoke, smoke: true, a: .25, drag: 1.5 });
+    fx.shatter({ x: p.x, z: p.z }, { n: 8, life: [4, 8] });
+    const D = fx.decal(p, R * .8, 'soft', RKL.glow, { a: .5 }); later(rnd(3.75, 4.25), () => D.remove());
+  }
+  function rkSwipe(e, a) {
+    fx.arc(e.pos, Math.sin(a), Math.cos(a), 1.6, 1.1, RKL.swipe); fx.arc(e.pos, Math.sin(a), Math.cos(a), 1.75, 1.2, RKL.after);
+    const q = { x: e.pos.x + Math.sin(a) * 1.2, y: 1, z: e.pos.z + Math.cos(a) * 1.2 };
+    fx.emit(12, { p: q, r: .4, v: 2.5, up: .5, life: rnd(.45, 1.75), size: .03, c: RKL.swipe, c2: 'white', k: 2.6, g: 3, drag: 1.5 });
+    fx.emit(6, { p: q, r: .4, v: .6, up: .8, life: rnd(.35, 1.15), size: .2, grow: 1.4, c: RKL.after, c2: RKL.swipe, k: 2.2, drag: 1 });
+  }
+  function rkWave(p, R) {
+    const q = { x: p.x, y: .3, z: p.z };
+    fx.flash(q, RKL.glow, 5, .15, 4); fx.ring(p, .3, R, RKL.after, .833, { a: .8, k: 1.8 });
+    for (let k = 0; k < 3; k++) later(k * .12, () => fx.emit(16, { p: q, r: R * (.3 + k * .3), v: .6, up: 1.4, life: rnd(.65, 1.5), size: .35, grow: 1.6, c: RKL.after, c2: RKL.magma, k: 2.2, drag: 1 }));   // flames rolling out
+    fx.emit(20, { p: q, r: R * .5, v: R * 1.2, up: 2.5, life: rnd(.75, 2), size: .06, c: RKL.magma, c2: 'white', k: 2.4, g: 4, drag: 1 });
+    fx.emit(36, { p: q, r: R * .6, v: R * .8, up: 1.5, life: rnd(.85, 3), size: .035, c: RKL.ember, c2: 'white', k: 2.6, g: 1, drag: 1 });
+    fx.shatter({ x: p.x, z: p.z }, { n: 32, life: [3, 9] }); shake = Math.max(shake, .35);
+    const D = fx.decal(p, R * .9, 'cracks', RKL.after, { a: .7, k: 1.6 }); later(4, () => D.remove());
+  }
+  function rkReckon(e, at, X0, X1, R0, R1, k) {
+    const a = Math.atan2(at.x - e.pos.x, at.z - e.pos.z);   // the way he came
+    later(RKT.sink * k, () => { if (!e.dead) rkBurst(e.pos, 1); });
+    later(RKT.warp * k, () => { if (e.dead) return; e.pos.x = at.x; e.pos.z = at.z; });   // he teleports there
+    later(RKT.hit * k, () => { if (e.dead) return; rkBurst(at, R0); if (X0) area(at, R0, X0); });
+    RKT.swipe.forEach(t => later(t * k, () => { if (!e.dead) rkSwipe(e, a); }));
+    later(RKT.wave * k, () => { if (e.dead) return; rkWave(at, R1); if (X1) area(at, R1, X1); });
+    later(RKT.sink2 * k, () => { if (!e.dead) rkBurst(at, .8); });
   }
   // Ruzhan's Zealotry: when you use a damaging skill yourself he Strikes the enemies near your target, inflicting Exposure,
   // once every its cooldown. note: its area is not in the data (the scene's)
