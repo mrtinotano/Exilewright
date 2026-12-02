@@ -141,7 +141,7 @@ export function initScene(el, api) {
   const tpl = { mon: null, level: 1, attack: null, rarity: null, mods: [] };   // the enemy the next click places
   let divine = [];   // Fragments of Divinity lying in your Presence: { p, until, dec }
   const me = { angAt: 0, requiem: 0, life: 0, es: 0, maxL: 0, maxE: 0, widow: 0, hurt: -9, safe: 0, recoup: [], known: false, mana: 0, maxM: 0, rage: 0, raged: -99, heat: 0,
-    st: {}, mag: {}, burn: {}, flam: [], leech: noLeech(), bar: {}, lock: {}, stuns: [], calm: 0, tick: .5, by: null, fl: [null, null], drink: [], cc: [null, null, null], cu: [], guard: 0, ward: 0, jade: 0, maxW: 0, runes: [], mimics: [], fuel: {}, fuelAt: {}, inf: {}, infUsed: -99, glory: {}, gloryAt: {}, aff: { fire: 0, cold: 0, lightning: 0 }, affAt: {}, arctic: 0, travAt: {}, voltAt: {}, rifts: [], incs: [], bark: [], trav: 0, wind: 0, sealAt: {}, fallen: [], grim: 0 };   // your pools: life and energy shield against their attacks, mana for your skills, Rage; the ailments their hits put on you
+    st: {}, mag: {}, burn: {}, flam: [], leech: noLeech(), bar: {}, lock: {}, stuns: [], calm: 0, tick: .5, by: null, fl: [null, null], drink: [], cc: [null, null, null], cu: [], guard: 0, ward: 0, jade: 0, maxW: 0, runes: [], tplates: 0, mimics: [], fuel: {}, fuelAt: {}, inf: {}, infUsed: -99, glory: {}, gloryAt: {}, aff: { fire: 0, cold: 0, lightning: 0 }, affAt: {}, arctic: 0, travAt: {}, voltAt: {}, rifts: [], incs: [], bark: [], trav: 0, wind: 0, sealAt: {}, fallen: [], grim: 0 };   // your pools: life and energy shield against their attacks, mana for your skills, Rage; the ailments their hits put on you
   const camS = { yaw: 0, pitch: .93, dist: 16 }, camT = V(), cursor = V(0, 0, 6);
   const keys = {}, mouse = new THREE.Vector2(), ray = new THREE.Raycaster(), plane = new THREE.Plane(V(0, 1, 0), 0);
   const stats = { kills: 0, dealt: 0, taken: 0, deaths: 0 }, charges = { frenzy: 0, power: 0, endurance: 0 }, chargeAt = {}, tog = {};
@@ -375,7 +375,7 @@ export function initScene(el, api) {
   };
   function wipe() { dummies.forEach(d => d.fig.dispose()); dummies = []; hudT = 0; }
   function heal() { const c = sheet(); me.maxL = c.life || 0; me.maxE = c.es || 0; me.maxM = c.mana || 0; me.life = me.maxL; me.es = me.maxE; me.mana = me.maxM; me.rage = me.boast = me.rhythm = me.fervour = me.finality = 0; me.hexes = me.prev = me.whisp = me.drain = null; me.manaLog = null; me.armCut = me.armBroken = 0; me.hurt = -9; me.widow = 0; me.esHurt = me.esRech = null; me.ward = me.maxW = c.ward || 0;
-    Object.assign(me, { wounds: [], slams: 0, owls: 0, owlT: 0, mount: 0, mountUntil: 0, flame: 0, vol: 0, volPower: null, jade: 0, jadeIn: null, jadeOn: null, seeds: 0, locust: 0, pinn: null, iron: 0, heat: 0, heatLock: 0, angAt: time, requiem: 0, fpAt: null, sight: 0, kaom: null, calamity: null, chayula: null, demon: null, rifts: [], incs: [], bark: [], arctic: 0, wind: 0, travAt: {}, voltAt: {}, st: {}, mag: {}, burn: {}, flam: [], leech: noLeech(), bar: {}, lock: {}, stuns: [], fl: [null, null], drink: [], cc: [null, null, null], cu: [], guard: 0, quill: undefined, runes: [], mimics: [], fuel: {}, fuelAt: {}, inf: {}, infUsed: -99, glory: {}, gloryAt: {}, aff: { fire: 0, cold: 0, lightning: 0 }, affAt: {}, sealAt: {} }); }
+    Object.assign(me, { wounds: [], slams: 0, owls: 0, owlT: 0, mount: 0, mountUntil: 0, flame: 0, vol: 0, volPower: null, jade: 0, jadeIn: null, jadeOn: null, seeds: 0, locust: 0, pinn: null, iron: 0, heat: 0, heatLock: 0, angAt: time, requiem: 0, fpAt: null, sight: 0, kaom: null, calamity: null, chayula: null, demon: null, rifts: [], incs: [], bark: [], arctic: 0, wind: 0, travAt: {}, voltAt: {}, st: {}, mag: {}, burn: {}, flam: [], leech: noLeech(), bar: {}, lock: {}, stuns: [], fl: [null, null], drink: [], cc: [null, null, null], cu: [], guard: 0, quill: undefined, runes: [], tplates: 0, mimics: [], fuel: {}, fuelAt: {}, inf: {}, infUsed: -99, glory: {}, gloryAt: {}, aff: { fire: 0, cold: 0, lightning: 0 }, affAt: {}, sealAt: {} }); }
   // Rage (calc.js rageOf): Berserk's part only while it is on; gaining any holds off its loss for the delay
   const shifted = () => (me.form || me.demon) && sheet().shift;   // the tree's while Shapeshifted (calc.js recovery shift)
   const rageMax = () => { const R = sheet().rage; return R?.base ? R.base + (R.berserk && tog[R.berserk.name] ? R.berserk.max : 0) + (shifted()?.rage || 0) + (time - (me.gloryUsed ?? -99) <= 20 ? R.glory || 0 : 0) : 0; };   // the tree's more if you used a Glory skill in the last 20 s
@@ -12941,7 +12941,7 @@ export function initScene(el, api) {
     if (T.life?.[1]) hits.physical = [0, 1].map(k => (hits.physical?.[k] || 0) + me.maxL * T.life[k] / 100 * (T.thornsX || 1));   // a share of maximum life (mana) as physical (cold) thorns
     if (T.manaCold) hits.cold = [0, 1].map(k => (hits.cold?.[k] || 0) + me.maxM * T.manaCold / 100 * (T.thornsX || 1));
     if (T.lifeShift && shifted()) hits.physical = [0, 1].map(k => (hits.physical?.[k] || 0) + me.maxL * T.lifeShift / 100 * (T.thornsX || 1));   // the tree's physical thorns from your life while Shapeshifted
-    if (me.runes && T.perRune?.[1]) hits.physical = [0, 1].map(k => (hits.physical?.[k] || 0) + me.runes * T.perRune[k] * (T.thornsX || 1));   // Serle's Grit: per Runic Plate of Runic Tempering
+    if (me.tplates && T.perRune?.[1]) hits.physical = [0, 1].map(k => (hits.physical?.[k] || 0) + me.tplates * T.perRune[k] * (T.thornsX || 1));   // Serle's Grit: per Runic Plate of Runic Tempering
     if (n) hits.physical = [0, 1].map(k => (hits.physical?.[k] || 0) + n * SP[k ? 'scavenged_plating_thorns_maximum_physical_damage' : 'scavenged_plating_thorns_minimum_physical_damage'] * (T.thornsX || 1));
     // Crackling Barrier: while you channel the skill it supports, its share of your maximum mana as lightning thorns
     const ci = held?.i ?? charge?.i, cb = ci != null ? base(ci) : null, CB = cb?.P.channel && cb.dmg?.sum?.['return_%_of_maximum_mana_as_lightning_damage_to_attacker_while_channelling'];
@@ -13012,14 +13012,89 @@ export function initScene(el, api) {
   // its less, each its number of hits breaks a plate, and the backlash deals your thorns in its area around the
   // attacker, once per its cooldown
   K.tempering = S => {
+    me.temperAt = time;
     if ((me.runeT = (me.runeT || 0) + SIM.channelTick) < useTime(S)) return;
-    me.runeT = 0; me.runeS = S; me.runes = Math.min(S.dmg.stats.runic_tempering_max_runes, (me.runes || 0) + 1); say(`${S.label}: ${me.runes}`, 'dust');
+    me.runeT = 0; me.runeS = S; me.tplates = Math.min(S.dmg.stats.runic_tempering_max_runes, (me.tplates || 0) + 1); say(`${S.label}: ${me.tplates}`, 'dust');
+    rtClang();
   };
+  // Its look (spells/serles_masterwork, Serle's Masterwork's; no tutorial video): channelling, a spectral anvil before
+  // you (anvil_object: its spawn strings for 0.35-1.2 s, a blur sphere for 0.35 s, sparks, ribbons for 0.8-1 s, smoke
+  // for 1.25-2 s as it finishes), struck at each contact (runic_tempering.atl: 1.05 of its loop; anvil_strike: 32
+  // strings for 0.35-1.2 s, 3 flashes for 0.15 s, 28 puffs of smoke for 1.25-2 s, shrapnel, a ring for 1.15 s, a glow
+  // for 0.13 s); each Runic Plate a rune in a column at your back (BuffVisualOrbTypes BackOrbColumn; rune_01: formed in a
+  // flare for 0.3 s and a blur wave for 0.4 s, sparks), shattering when it breaks (a flare, strings for 0.25-1.7 s, a
+  // ring for 0.355 s, a glow for 0.13 s); its backlash a beam to the attacker for 0.14-0.26 s and there (backlash.pet) a
+  // flash, a wave and streaks for 0.2-0.25 s, flames for 0.3-0.4 s, embers for 0.25-1.7 s, a ring for 0.35 s, a flame
+  // core for 0.6 s, strings for 0.6-2.6 s, smoke curling up for 1.5-2.5 s and a rune on the ground for 2 s. Colours: their
+  // look-ups (the anvil 0.85 / 0.89 / 1, sparks 0 / 2.73 / 7, its strike's strings 0.17 / 0.7 / 1, the rune 0.55 / 1.26
+  // / 5, the backlash's flash 0.7 / 3.16 / 7, its flames 0.12 / 0.42 / 1, its ground rune 0.42 / 0.88 / 1). note: the
+  // anvil and the rune are the scene's shapes (no models here), the column's spacing and their sizes the scene's
+  const RTL = { anvil: 0xedf2ff, spark: 0x00a8ff, string: 0x71daff, rune: 0x5d8aff, flare: 0x00a4ff, flash: 0x59b3ff, flame: 0x61adff, ground: 0xadf2ff, smoke: 0x9c9c9c };
+  let rtAnvil = null, rtRunes = [];
+  const rtAt = () => ({ x: pp.x + Math.sin(facing) * .8, z: pp.z + Math.cos(facing) * .8 });
+  function rtAnvilMesh() {
+    const g = new THREE.Group(), m = new THREE.MeshBasicMaterial({ color: fx.color(RTL.anvil, 1.4), transparent: true, opacity: 0, blending: THREE.AdditiveBlending, depthWrite: false });
+    for (const [w, h, d, y] of [[.42, .12, .3, .06], [.22, .2, .16, .22], [.56, .14, .26, .39]]) { const b = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), m); b.position.y = y; g.add(b); }
+    const horn = new THREE.Mesh(new THREE.ConeGeometry(.07, .26, 8), m); horn.rotation.z = Math.PI / 2; horn.position.set(.4, .4, 0); g.add(horn);
+    g.userData.m = m; return g;
+  }
+  function rtClang() {
+    if (!rtAnvil) return;
+    const c = rtAnvil.pos, q = { x: c.x, y: .48, z: c.z };
+    fx.emit(32, { p: q, r: .05, v: 3, up: 1.2, life: rnd(.35, 1.2), size: .03, c: RTL.string, c2: 'white', k: 2.6, g: 4, drag: 2 });
+    fx.flash(q, RTL.flare, 6, .15, 2.4); fx.glow(q, .35, RTL.spark, .13, 2.6);
+    fx.ring({ x: c.x, z: c.z }, .1, .9, RTL.string, 1.15, { a: .5, y: .45 });
+    fx.emit(8, { p: q, r: .05, v: 4, up: .5, life: rnd(.065, .15), size: .05, c: RTL.flame, c2: 'white', k: 2.6 });   // its shrapnel
+    fx.emit(28, { p: { x: c.x, y: .3, z: c.z }, r: .3, v: .6, up: .4, life: rnd(1.25, 2), size: .3, grow: 1.6, c: RTL.smoke, smoke: true, a: .25, drag: 1.5 });
+  }
+  function rtLook(dt) {
+    const on = time - (me.temperAt ?? -9) < SIM.channelTick * 2;
+    if (on && !rtAnvil) {   // the anvil appears
+      const g = rtAnvilMesh(), c = rtAt(); g.position.set(c.x, 0, c.z); g.rotation.y = facing;
+      rtAnvil = thing(g, Infinity, { born: time, m: g.userData.m });
+      const q = { x: c.x, y: .35, z: c.z };
+      fx.emit(64, { p: q, r: .1, v: 2.4, up: 1, life: rnd(.35, 1.2), size: .03, c: RTL.flame, c2: 'white', k: 2.6, drag: 2 }); fx.ball(q, .5, RTL.flame, .35, 1.6);
+      fx.emit(30, { p: q, r: .3, v: 1.2, up: .6, life: rnd(.5, 1), size: .035, c: RTL.spark, c2: 'white', k: 2.6, drag: 2 });
+      later(.35, () => fx.emit(28, { p: { x: c.x, y: .2, z: c.z }, r: .3, v: .5, up: .3, life: rnd(1.25, 2), size: .3, grow: 1.6, c: RTL.smoke, smoke: true, a: .25, drag: 1.5 }));
+    }
+    if (rtAnvil) {
+      const a = on ? Math.min(.5, (time - rtAnvil.born) * 1.5) : Math.max(0, rtAnvil.m.opacity - dt * 1.5);
+      rtAnvil.m.opacity = a;
+      if (!on && a <= 0) { rtAnvil.dead = true; rtAnvil = null; }   // gone with the scene's objects
+    }
+    const n = me.tplates || 0, bx = -Math.sin(facing), bz = -Math.cos(facing);
+    while (rtRunes.length < n) {   // a plate formed
+      const m = new THREE.Mesh(new THREE.CylinderGeometry(.13, .13, .025, 6), new THREE.MeshBasicMaterial({ color: fx.color(RTL.rune, 2.4), transparent: true, opacity: .85, blending: THREE.AdditiveBlending, depthWrite: false }));
+      m.rotation.x = Math.PI / 2; scene.add(m); rtRunes.push(m);
+      const q = rtRunePos(rtRunes.length - 1, bx, bz); m.position.copy(q);
+      fx.flash(q, RTL.string, 4, .3, 2); fx.ball(q, .25, RTL.flare, .4, 1.6);
+      fx.emit(8, { p: q, r: .05, v: 1.5, up: .3, life: rnd(.3, .4), size: .025, c: RTL.string, c2: 'white', k: 2.6, drag: 2 });
+    }
+    while (rtRunes.length > n) {   // a plate broken
+      const m = rtRunes.pop(), q = m.position.clone(); scene.remove(m); m.geometry.dispose(); m.material.dispose();
+      fx.flash(q, RTL.flare, 4, rnd(.055, .25), 2); fx.glow(q, .3, RTL.flare, .13, 2.6); fx.ball(q, .3, RTL.flare, .355, 1.6);
+      fx.emit(14, { p: q, r: .05, v: 1.6, up: .4, life: rnd(.25, 1.7), size: .025, c: RTL.flash, c2: 'white', k: 2.6, g: 2, drag: 1.5 });
+    }
+    rtRunes.forEach((m, k) => { m.position.copy(rtRunePos(k, bx, bz)); m.rotation.z = -facing; m.rotation.y = 0; m.lookAt(m.position.x + bx, m.position.y, m.position.z + bz); m.rotateX(Math.PI / 2); });
+  }
+  const rtRunePos = (k, bx, bz) => V(pp.x + bx * .35, 1.05 + k * .3 + Math.sin(time * 2 + k) * .03, pp.z + bz * .35);
+  function rtBacklash(d, R) {
+    const h = V(pp.x, 1.1, pp.z), q = V(d.pos.x, .8, d.pos.z);
+    fx.streak(h, q, RTL.string, rnd(.14, .26), .05, 2.6);   // its beam
+    const g = { x: d.pos.x, z: d.pos.z };
+    fx.ball(q, R * .4, RTL.flash, .2, 2); fx.flash(q, RTL.flash, 8, .2, 3); fx.ring(g, .2, R, RTL.flash, .25, { a: .7, y: .3 });
+    fx.ring(g, .1, R * .7, RTL.ground, .6, { a: .6, y: .15 }); fx.ball(q, R * .6, RTL.flame, .35, 1.2);
+    fx.emit(12, { p: q, r: .2, v: 1, up: 1.5, life: rnd(.3, .4), size: .18, grow: 1.4, c: RTL.flame, c2: RTL.ground, k: 2.4, drag: 2 });   // its flames
+    fx.emit(24, { p: q, r: .2, v: R * 2, up: 1, life: rnd(.25, 1.7), size: .03, c: RTL.flame, c2: 'white', k: 2.6, g: 2, drag: 1.5 });
+    fx.emit(10, { p: q, r: .1, v: R * 2.5, up: 1.5, life: rnd(.6, 2.6), size: .025, c: RTL.ground, c2: 'white', k: 2.4, g: 3, drag: 1 });
+    fx.emit(6, { p: { x: g.x, y: .3, z: g.z }, r: .3, v: .2, up: 1, life: rnd(1.5, 2.5), size: .3, grow: 1.6, c: RTL.ground, smoke: true, a: .25, drag: 1 });
+    const D = fx.decal(g, R * .6, 'rune', RTL.ground, { a: .6, y: .03 }); later(2, () => D.remove());
+  }
   function tempered(d) {
-    const S = me.runeS, st = S?.dmg.stats; if (!(me.runes > 0)) return 1;
-    if ((me.runeHits = (me.runeHits || 0) + 1) >= st.runic_tempering_hit_per_rune) { me.runeHits = 0; me.runes--; }
+    const S = me.runeS, st = S?.dmg.stats; if (!(me.tplates > 0)) return 1;
+    if ((me.runeHits = (me.runeHits || 0) + 1) >= st.runic_tempering_hit_per_rune) { me.runeHits = 0; me.tplates--; }
     const D = thornsOf();
-    if (D && !(time < me.runeCd)) { me.runeCd = time + st.runic_tempering_backlash_cooldown_ms / 1000; fx.ring(d.pos, .2, S.A, 'dust', .4); area(d.pos, S.A, thornX(D, S.label), { noPay: true }); }
+    if (D && !(time < me.runeCd)) { me.runeCd = time + st.runic_tempering_backlash_cooldown_ms / 1000; rtBacklash(d, S.A); area(d.pos, S.A, thornX(D, S.label), { noPay: true }); }
     return 1 + st['runic_tempering_damage_taken_+%_final'] / 100;
   }
   // Valako's Charge: the lightning damage you take builds charge; at its threshold it all goes into a chaining bolt (its cooldown)
@@ -13707,7 +13782,7 @@ export function initScene(el, api) {
     const W = c.ward || 0; if (W !== me.maxW) { me.ward = me.maxW ? me.ward / me.maxW * W : W; me.maxW = W; }
     if (me.ward < W && !(time < me.reprieve?.until)) me.ward = Math.min(W, me.ward + W * WARD_REGEN / 100 * dt);   // none while Runic Reprieve is on; overflowed ward stays
     if (me.heat && time - me.heatAt > c.heat.delay) me.heat = Math.max(0, me.heat - dt / c.heat.rate);   // Heat cools off
-    leylines(dt); bells(dt); resonance(dt); withering(dt); mirrors(dt); fate(); jade(dt); if (me.locust && !me.sprint && time - me.locustAt > (onS("Queen's Procession")?.dmg.stats.active_skill_heavy_stun_decay_after_action_delay_ms ?? 0) / 1000) me.locust = 0; qpLook(dt); robLook(dt); rqLook(dt); rrLook(dt); rmTick(dt); boils(); heartIce(); attrition(dt); malice(); regulation();
+    leylines(dt); bells(dt); resonance(dt); withering(dt); mirrors(dt); fate(); jade(dt); if (me.locust && !me.sprint && time - me.locustAt > (onS("Queen's Procession")?.dmg.stats.active_skill_heavy_stun_decay_after_action_delay_ms ?? 0) / 1000) me.locust = 0; qpLook(dt); robLook(dt); rqLook(dt); rrLook(dt); rtLook(dt); rmTick(dt); boils(); heartIce(); attrition(dt); malice(); regulation();
     if (time < me.wildUntil) me.life = Math.max(1, me.life - me.maxL * me.wildLoss / 100 / 60 * dt);   // Savage Fury's frenzy
     const TRF = onS('Temporal Rift')?.dmg?.stats;
     if (TRF && time - (me.riftAt ?? -99) >= TRF.temporal_rift_snapshot_interval / 1000) {
