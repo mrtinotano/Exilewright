@@ -2017,6 +2017,34 @@ export function initScene(el, api) {
         moths.add({ n: 3 + Math.floor(rnd(4)), r: .5, col, from: time, grow: .5, at: () => q, done: () => time > end });
       } };
   }
+  // Ravenous Swarm's look (RavenousSwarmPlayerSummoned: locust_minion.ao, reservation_locustswarm). Each swarm emerges
+  // from your body (emerge_01) as a cloud of 96 and 128 locusts (locustMinion: Locust_Color_4x4, Queen's Procession's)
+  // round a dark core (swarmCore 0.11 / 0.15 / 0.04) shedding yellow-green spores for 2-3 s (swarmSpores 0.85 / 1 /
+  // 0.3); an enemy it attacks swarmed by 10-13 locusts (locustaffected: locustAttract); it sinks away as it ends
+  // (submerge). note: the locusts are the moths' shape; how long they stay on an enemy and the sinking's time the scene's
+  const RVS = { core: 0x5f6c38, spore: 0xedff95 };
+  function rvLook() {
+    let gone = -1, from, t0;
+    return {
+      start(f) {
+        f.group.children.forEach(c => { c.visible = false; });
+        from = { x: pp.x, z: pp.z }; t0 = time;
+        fx.emit(40, { p: { x: pp.x, y: 1, z: pp.z }, r: .3, h: .8, v: 1.5, life: .6, size: .08, c: QPL.locust, smoke: true, a: .9, drag: 1.5 });
+      },
+      tick(dt, e) {
+        const at = () => { const k = Math.min(1, (time - t0) / .4);   // out of your body to its place
+          return { x: from.x + (e.pos.x - from.x) * k, y: gone < 0 ? 1.1 : Math.max(0, 1.1 - (time - gone) / .5 * 1.1), z: from.z + (e.pos.z - from.z) * k }; };
+        if (!e.cloud) e.cloud = [96, 128].map(n => moths.add({ n, r: .8, wing: QPL.locust, s: .9, from: time, grow: .4, at, done: () => gone >= 0 && time - gone > .5 }));
+        const c = at();
+        if (gone < 0 && Math.random() < dt * 8) fx.glow(c, .35, RVS.core, .3, 1);
+        if (gone < 0 && Math.random() < dt * 6) fx.emit(1, { p: c, r: .4, v: .15, up: .1, life: rnd(2, 3), size: .035, c: RVS.spore, k: 2.2, drag: 1 });
+      },
+      hit(e, d) {
+        const end = time + 1.5;
+        moths.add({ n: 10 + Math.floor(rnd(4)), r: .5 * (d.sc || 1), wing: QPL.locust, s: .9, from: time, grow: .3, at: () => chest(d), done: () => time > end || d.dead });
+      },
+      end() { gone = time; } };
+  }
   // Azmerian Wolf's look (packleader: PackleaderWolf .mat, skin_01.epk, primalwisps_body_01 / wolfwispy_paws / spawnin
   // .pet): a grey wolf (its fur's colour 0.46 / 0.43 / 0.42) lit by its spirit's blue (custom_lookupcolor up to
   // 0.36 / 0.6 / 1), blue wisps drifting off its body and paws (0.07 / 0.6 / 1 to 0.08 / 0.29 / 0.8), summoned in blue
@@ -7546,7 +7574,7 @@ export function initScene(el, api) {
         if (per.hit && st.cast_lightning_spell_on_hit_gain_X_centienergy_per_monster_power_on_hit) { per.melee_hit = per.hit; delete per.hit; }   // Thundergod's Wrath: on Melee Hit (its text)
         if (T.per) gainEnergy(T, 0);   // its maximum from the start (the buff shows its Energy as a % of it)
       }
-      else if (S.kind === 'minion' && !S.dmg?.stats?.skill_raging_spirits_max_per_action && !S.dmg?.stats?.max_azmerian_swarms && !S.dmg?.stats?.maximum_corpse_beetles_allowed && !S.dmg?.stats?.base_number_of_verisium_runes_allowed) for (let i = 0; i < (k === 'Rhoa Mount' || k === 'Spectre: {0}' || k === 'Soul Crystal: {0}' || S.dmg.cmd ? 1 : S.dmg.stats?.skill_wolf_pack_size || S.dmg.stats?.skill_hyena_cackle_size || S.dmg.stats?.skill_desired_amount_override || 2); i++) T.objs.push(minion(S, { x: pp.x + rnd(-1.5, 1.5), z: pp.z + rnd(-1.5, 1.5) }, Infinity, k === 'Azmerian Wolf' ? { look: wolfLook() } : k === 'Wolf Pack' ? { look: wolfLook(WOLFC, 1.2, wolfIn) } : k === 'Cackling Companions' ? { look: hyenaLook(S) } : k === 'Manifest Weapon' ? { look: mwLook(S) } : k === 'Mist Raven' ? { look: ravenLook(S) } : {}));
+      else if (S.kind === 'minion' && !S.dmg?.stats?.skill_raging_spirits_max_per_action && !S.dmg?.stats?.max_azmerian_swarms && !S.dmg?.stats?.maximum_corpse_beetles_allowed && !S.dmg?.stats?.base_number_of_verisium_runes_allowed && !S.dmg?.stats?.ravenous_swarm_maximum_swarm_count) for (let i = 0; i < (k === 'Rhoa Mount' || k === 'Spectre: {0}' || k === 'Soul Crystal: {0}' || S.dmg.cmd ? 1 : S.dmg.stats?.skill_wolf_pack_size || S.dmg.stats?.skill_hyena_cackle_size || S.dmg.stats?.skill_desired_amount_override || 2); i++) T.objs.push(minion(S, { x: pp.x + rnd(-1.5, 1.5), z: pp.z + rnd(-1.5, 1.5) }, Infinity, k === 'Azmerian Wolf' ? { look: wolfLook() } : k === 'Wolf Pack' ? { look: wolfLook(WOLFC, 1.2, wolfIn) } : k === 'Cackling Companions' ? { look: hyenaLook(S) } : k === 'Manifest Weapon' ? { look: mwLook(S) } : k === 'Mist Raven' ? { look: ravenLook(S) } : {}));
       // (Alchemist's Boon, Align Fate: nothing on you while they are on, as the game's: only what they do, fx.boon, visage)
       else if (S.kind === 'herald');   // their look: their weapons' embers, blood, frost, venom and sparks (hoaBurst, hobBurst, hoiBurst, hpSpread, hotBolt); the Royal Queen's buff (atziri_herald) has none, only Herald of Blood's explosion
       // Heart of Ice: a frosted ring round your Presence (aura_chilling.pet's one ring, its colour 1.3 / 1.58 / 2)
@@ -13266,7 +13294,7 @@ export function initScene(el, api) {
     // duration, up to its most (the oldest gives way). note: the cooldown rate that speeds it up is not in the scene
     const RS = onS('Ravenous Swarm'), rs = RS?.dmg.stats;
     if (rs && near(pp, RS.A) && time - (me.swarmAt ?? -99) >= rs.base_cooldown_modifiable_repeat_interval_ms / 1000) {
-      me.swarmAt = time; limit(o => o.kind === RS.name, tmpN(rs.ravenous_swarm_maximum_swarm_count)); minion(RS, around(pp, 1), durOf(RS), { kind: RS.name });
+      me.swarmAt = time; limit(o => o.kind === RS.name, tmpN(rs.ravenous_swarm_maximum_swarm_count)); minion(RS, around(pp, 1), durOf(RS), { kind: RS.name, look: rvLook() });
     }
     const SW = onS('Sorcery Ward')?.dmg.stats, GD = onS('Ghost Dance')?.dmg.stats;
     if (!SW) me.aegis = 0; else if (time - (me.aegisAt ?? -99) >= SW.aegis_recharge_delay_ms / 1000) me.aegis = ((c.armour || 0) + (c.evasion || 0)) * SW['aegis_unique_shield_max_value_from_%_armour_evasion'] / 100;
