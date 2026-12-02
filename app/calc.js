@@ -921,7 +921,7 @@ export function rageOf(b, sum) {
   const regenPct = v(sum, 'base_rage_regeneration_rate_per_minute_%') / 6000 * (sum.mana_regeneration_rate_modifiers_apply_to_rage_regeneration ? 1 + v(sum, 'mana_regeneration_rate_+%') / 100 : 1);
   const axe = W && weaponTags(W).includes('axe') ? v(sum, 'maximum_rage_+_while_wielding_axe') : 0;
   const base = ((CHAR.base_maximum_rage || 0) + v(sum, 'maximum_rage', 'natures_sustenance_additional_maximum_rage') + axe) * (sum.keystone_druidic_rage ? 2 : 1),   // Primal Hunger: 100% more
-    any = !!rg || !!sum.maximum_rage || !!axe || !!regenPct || fromSupport || Object.values(gain).some(x => x > 0)
+    any = !!rg || !!find('sanguine_revelry_rage_gain_per_pickup') || !!sum.maximum_rage || !!axe || !!regenPct || fromSupport || Object.values(gain).some(x => x > 0)
       || Object.values(b.items || {}).some(it => statsOf(it).local_flask_gain_x_rage_when_hit_during_effect);   // Blood of the Warrior: Rage when Hit during its effect
   return {
     base: any ? base : 0, noEffect: !!sum.keystone_druidic_rage, gain, regenPct, cost: v(sum, 'natures_sustenance_added_rage_cost'), spellPer2: v(sum, 'ascendancy_shaman_spell_damage_+%_final_per_2_rage'), delay: (CHAR.rage_loss_delay_ms + v(sum, 'rage_loss_delay_ms_+')) / 1000 / (1 + v(sum, 'rage_loss_delay_recovery_rate_+%') / 100), loss: sum.no_inherent_rage_loss ? 0 : CHAR.rage_loss_per_minute / 60 * Math.max(0, 1 + v(sum, 'rage_decay_speed_+%') / 100),   // its loss faster or slower, and its start
