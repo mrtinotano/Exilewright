@@ -390,7 +390,7 @@
  "{0}: the ice crystals explode ({1})": "{0}: die Eiskristalle explodieren ({1})",
  "{0}: the oil catches fire": "{0}: das Öl fängt Feuer",
  "{0}: your next attack gains {1}": "{0}: dein nächster Angriff erhält {1}",
- "{0}: your next melee attacks repeat as an aftershock": "{0}: deine nächsten Nahkampfangriffe wiederholen sich als Nachbeben",
+ "{0}: your next Slams perform an additional Aftershock": "{0}: deine nächsten Hiebe verursachen ein zusätzliches Nachbeben",
  "{0}: your next skill repeats {1} times": "{0}: deine nächste Fertigkeit wiederholt sich {1}-mal",
  "{0}: {1} enemies cursed": "{0}: {1} Gegner verflucht",
  "{0}: {1} raised from corpses": "{0}: {1} aus Leichen erweckt",

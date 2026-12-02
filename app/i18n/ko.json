@@ -390,7 +390,7 @@
  "{0}: the ice crystals explode ({1})": "{0}: 얼음 결정 폭발 ({1})",
  "{0}: the oil catches fire": "{0}: 기름에 불이 붙음",
  "{0}: your next attack gains {1}": "{0}: 다음 공격이 {1} 획득",
- "{0}: your next melee attacks repeat as an aftershock": "{0}: 다음 근접 공격이 여진으로 반복",
+ "{0}: your next Slams perform an additional Aftershock": "{0}: 다음 강타가 추가 여진을 일으킴",
  "{0}: your next skill repeats {1} times": "{0}: 다음 스킬이 {1}회 반복",
  "{0}: {1} enemies cursed": "{0}: 적 {1}명 저주",
  "{0}: {1} raised from corpses": "{0}: 시신에서 {1} 소환",

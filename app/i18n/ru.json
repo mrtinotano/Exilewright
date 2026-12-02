@@ -390,7 +390,7 @@
  "{0}: the ice crystals explode ({1})": "{0}: ледяные кристаллы взрываются ({1})",
  "{0}: the oil catches fire": "{0}: масло воспламеняется",
  "{0}: your next attack gains {1}": "{0}: ваша следующая атака получает {1}",
- "{0}: your next melee attacks repeat as an aftershock": "{0}: ваши следующие атаки ближнего боя повторяются остаточной волной",
+ "{0}: your next Slams perform an additional Aftershock": "{0}: ваши следующие мощные удары создают дополнительную остаточную волну",
  "{0}: your next skill repeats {1} times": "{0}: ваше следующее умение повторяется {1} раз",
  "{0}: {1} enemies cursed": "{0}: проклято врагов: {1}",
  "{0}: {1} raised from corpses": "{0}: поднято из трупов: {1}",

@@ -7961,6 +7961,7 @@ export function initScene(el, api) {
       else if (S.name === 'Ferocious Roar') roarLook(c, R);
       else if (S.dmg?.stats?.shielding_cry_grant_X_guard_per_5_mp) fcCry(c, R);
       else if (S.name === 'Infernal Cry') icLook(c, R);
+      else if (S.name === 'Seismic Cry') scLook(c, R);
       else { fx.ring(c, .5, R, col, .55, { k: 2.8 }); fx.ring(c, .3, R * .7, 'white', .4, { a: .5 }); fx.emit(40, { p: { x: c.x, y: .3, z: c.z }, v: R * 2, flat: true, life: .4, size: .2, c: col, c2: 'white', drag: 1.5 }); }
       shake = Math.max(shake, .22);
       const list = inside(c, R);
@@ -7975,7 +7976,7 @@ export function initScene(el, api) {
       // Howl Freezes those Primed for Freeze (their descriptions; keywords.json PrimedStun)
       const real = Object.keys(S.dmg?.hits || {}).length > 0, PR = { 'Seismic Cry': 'stun', 'Arctic Howl': 'freeze' }[S.name];
       for (const d of list) { d.wob = 1; if (real) hit(d, S);   // one that does not hit inflicts no ailment (Ancestral Cry's fire: none)
-        if (PR && !d.dead && (d.bar[PR] || 0) >= PRIMED[d.stat.rarity]) { d.bar[PR] = 0; if (PR === 'stun') d.lock.stun = GC.HeavyStunModifierDuration; inflict(d, PR, S, 1, null, { dur: DUR[PR] }); }
+        if (PR && !d.dead && (d.bar[PR] || 0) >= PRIMED[d.stat.rarity]) { d.bar[PR] = 0; if (PR === 'stun') { d.lock.stun = GC.HeavyStunModifierDuration; scStun(d); } inflict(d, PR, S, 1, null, { dur: DUR[PR] }); }
         trigger(S, 'warcry', d); daze(d, S.dmg.sum?.support_dazed_cry_duration_ms / 1000); if (CY.debil) d.debil = time + DEBIL.time; if (CY.weak) weaken(d, CY.weak); }   // Dazing Cry; the tree's Debilitate and Critical Weakness
       // the attacks it Empowers: one per its Power of the enemies in its area, up to its cap (else the scene's 2), at least
       // one with any enemy there for the cries that say so (warcry_minimum_benefit_if_monster_power_present); a Slam
@@ -7992,7 +7993,7 @@ export function initScene(el, api) {
       else if (wc && uses) { empower = empower.filter(e => e.type !== 'cold'); empower.push({ type: 'cold', label: S.label, name: S.name, uses, keep: ws._mods?.['chance_for_exerted_attacks_to_not_reduce_count_%'], s: 12, add: [wc * k5, ws.wolf_warcry_empowered_attack_cold_damage_max_per_5_power_up_to_cap * k5], chill: (ws.base_secondary_skill_effect_duration || 0) / 1000 }); say(t('{0} gains {1} from {2}', t('Attack'), t('Cold'), S.label) + ` ×${uses}`, 'cold'); }
       // Infernal Cry: its Empowered melee attacks gain its share of all their damage as fire
       else if (IC && uses) { empower = empower.filter(e => e.type !== 'fire'); empower.push({ type: 'fire', label: S.label, name: S.name, uses, s: durOf(S), pct: IC }); say(t('{0} gains {1} from {2}', t('Attack'), t('Fire'), S.label) + ` ×${uses}`, 'fire'); }
-      else if (S.P.empowers && uses && !FG && !S.dmg?.stats?.ancestral_cry_triggers_shockwave_every_X_units_travelled) {   /* Ancestral Cry boosts through Kaom (below) */ empower = empower.filter(e => e.type !== 'echo'); empower.push({ type: 'echo', label: S.label, name: S.name, uses, s: 12, slam: ws.seismic_cry_slam_skill_additional_aftershocks || 0, slamX: 1 + (ws['seismic_cry_slam_skill_aftershock_damage_+%_final'] || 0) / 100 }); say(t('{0}: your next melee attacks repeat as an aftershock', S.label) + ` ×${uses}`, 'gold'); }
+      else if (S.P.empowers && uses && !FG && !S.dmg?.stats?.ancestral_cry_triggers_shockwave_every_X_units_travelled && list.some(d => d.st.stun > 0)) {   /* Seismic Cry: once it Heavy Stuns an enemy or hits a Heavy Stunned one (its description) */   /* Ancestral Cry boosts through Kaom (below) */ empower = empower.filter(e => e.type !== 'echo'); empower.push({ type: 'echo', label: S.label, name: S.name, uses, s: 12, slam: ws.seismic_cry_slam_skill_additional_aftershocks || 0, slamX: 1 + (ws['seismic_cry_slam_skill_aftershock_damage_+%_final'] || 0) / 100 }); say(t('{0}: your next Slams perform an additional Aftershock', S.label) + ` ×${uses}`, 'gold'); }
       // Fortifying Cry: its Guard per 5 Power of the enemies in its area (up to its cap); its Empowered Shield attacks (one
       // per its Power, up to its cap) trigger its Shield Wave where they land
       if (FG) {
@@ -11260,6 +11261,39 @@ export function initScene(el, api) {
     fx.emit(34, { p: { x: pp.x, y: 1.2, z: pp.z }, r: .3, v: 4, life: rnd(.5, .65), size: .3, c: ICRY.flame, c2: ICRY.dark, k: 2.2, drag: 3 });
     fx.emit(48, { p: { x: c.x, y: .2, z: c.z }, r: R * .9, v: .3, up: 1.2, life: rnd(.4, .9), size: .1, c: ICRY.flame, c2: 'white', k: 2.6, drag: 1 });
   }
+  // Seismic Cry's look (warcry_seismic, warcries/seismic_cry; the tutorial): out over its area an orange glow for 1 s
+  // (glowAoE 0.1 / 0.053 / 0.0035), a heat shimmer for 1.2 s, its edge for 0.5 s (edgeAoE 25 / 11.3 / 2.6), a wave of
+  // dust for 0.7 s (impactWave 0.45 grey) and a ring of smoke for 3 s (smokeBlast); at your feet cracks for 2.5 s, dust
+  // for 1.65 s (blur_dust 1 / 0.8 / 0.7) and rocks for 0.65 s (rocks_clr); each enemy it Heavy Stuns (stunned_target) a
+  // ring for 0.15-0.35 s, 16 sparks for 0.15-0.25 s, a shimmer for 0.5 s and a glow for 0.15 s (oomph 1 / 0.64 / 0.38);
+  // while it Empowers, your weapon pulses every 0.8 s and sheds rocks (exert_weapon); an Empowered Slam (charge_proc) a
+  // glow for 0.4 s and 32 sparks for 0.18-0.28 s (seismicSparks 10 / 4 / 0.6). note: the knockback is not simulated
+  // (its distance is not in the data); the sizes and counts are the scene's
+  const SCRY = { glow: 0xffc034, edge: 0xffb45b, dust: 0xb4b4b4, smoke: 0x777777, blur: 0xffe7da, rock: 0x665e55, oomph: 0xffd1a6, spark: 0xffaa45 };
+  let scPulse = 0;
+  function scLook(c, R) {
+    const g = { x: c.x, z: c.z };
+    fx.disc(g, R, SCRY.glow, 1, { a: .15, k: 1.6 }); fx.ring(g, .4, R, SCRY.edge, .5, { k: 2.8 }); fx.ring(g, .3, R * .95, SCRY.glow, 1.2, { a: .2, k: 1.4 });
+    fx.emit(48, { p: { x: c.x, y: .25, z: c.z }, r: .5, v: R * 1.5, flat: true, life: .7, size: .8, grow: 2, c: SCRY.dust, smoke: true, a: .35, drag: 1.4 });
+    fx.emit(24, { p: { x: c.x, y: .2, z: c.z }, r: R * .8, v: .4, flat: true, life: 3, size: 1, grow: 1.4, c: SCRY.smoke, smoke: true, a: .25, drag: 1 });
+    fx.disc(g, 1.6, 0x0a0806, 2.5, { dark: true, tex: 'cracks', a: .8, hold: .6, y: .032 });
+    fx.emit(40, { p: { x: pp.x, y: .2, z: pp.z }, r: 1, v: .6, up: .5, life: 1.65, size: .5, grow: 1.6, c: SCRY.blur, smoke: true, a: .3, drag: 1.2 });
+    fx.emit(28, { p: { x: pp.x, y: .2, z: pp.z }, r: 1, v: 1.5, up: 3, life: .65, size: .07, c: SCRY.rock, g: 9, drag: .5 });
+  }
+  function scStun(d) {
+    const q = { x: d.pos.x, y: 1, z: d.pos.z };
+    later(.09, () => { fx.ring({ x: q.x, z: q.z }, .1, .8, SCRY.edge, rnd(.15, .35), { y: 1, k: 2.6 }); fx.glow(q, .6, SCRY.oomph, .15, 2.6); fx.ring({ x: q.x, z: q.z }, .2, 1, SCRY.glow, .5, { a: .25, y: 1 });
+      fx.emit(16, { p: q, r: .1, v: 3, up: .5, life: rnd(.15, .25), size: .04, c: SCRY.spark, c2: 'white', k: 2.6, drag: 2 }); });
+  }
+  function scWeapon(dt) {
+    const H = hand();
+    if ((scPulse += dt) >= .8) { scPulse = 0; fx.glow(H, .5, SCRY.edge, .8, 2.2); }
+    if (Math.random() < dt * 3) fx.emit(1, { p: H, r: .1, v: .3, life: rnd(.4, .6), size: .05, c: SCRY.rock, g: 6, drag: .5 });
+  }
+  function scProc() {
+    const H = hand(); fx.glow(H, .8, SCRY.glow, .4, 2.4);
+    fx.emit(32, { p: H, r: .1, v: 3, up: .5, life: rnd(.18, .28), size: .04, c: SCRY.spark, c2: 'white', k: 2.8, drag: 2 });
+  }
   const HOWL = { wave: 0xb3d1ff, snow: 0xc8d0d6, glitter: 0x73abff, skin: 0xb3d9ff, mist: 0xeef5ff, trail: 0xb3deff };
   function howlLook(c, R) {
     me.skin = { at: time, hex: HOWL.skin, dur: .8 };
@@ -11357,6 +11391,7 @@ export function initScene(el, api) {
     else if (bz) { w = bz; WG.set(BERSERK.skin); }   // Berserk: red over you while you have Rage
     const BR = empower.find(e => e.type === 'repeat' && e.name === 'Barrage');   // Barrage Empowering: your weapon glows
     if (BR) { const H = hand(), c = BR.charged ? BARRAGE.charged : BARRAGE.core; fx.emit(2, { p: H, r: .15, v: .2, up: .15, life: .4, size: .13, c, c2: 'white', k: 2.4, drag: 1 }); if (Math.random() < .25) fx.glow(H, .7, c, .2, 2); }
+    if (empower.some(e => e.type === 'echo')) scWeapon(dt);   // Seismic Cry Empowering your Slams
     if (empower.some(e => e.type === 'fire')) { const H = hand(); fx.emit(2, { p: H, r: .18, v: .15, up: 1.4, life: rnd(.25, .45), size: .3, c: ICRY.flame, c2: ICRY.dark, k: 2.6 }); if (Math.random() < .2) fx.glow(H, .9, ICRY.dark, .2, 2); }   // Infernal Cry Empowering: your weapon aflame
     ironShards(dt);
     const howl = empower.some(e => e.type === 'cold');   // Arctic Howl Empowering your attacks
@@ -11981,7 +12016,7 @@ export function initScene(el, api) {
           if (spendEmp(E)) empower.splice(k, 1);
         } else if (E.type === 'fire' && P.attack && P.melee && hits && S.dmg) { Object.assign(S, gainAs(S, 'fire', E.pct)); if (spendEmp(E)) empower.splice(k, 1); }
         else if (E.type === 'break' && P.attack && hits) { S.breakAdd = E.n; if (spendEmp(E)) empower.splice(k, 1); }
-        else if (E.type === 'echo' && P.attack && P.melee && hits) { S.echo = E.label; S.echoN = 1 + (P.slams ? E.slam : 0); S.echoX = P.slams ? E.slamX : 1; if (spendEmp(E)) empower.splice(k, 1); }
+        else if (E.type === 'echo' && P.attack && P.slams && hits) { S.echo = E.label; S.echoN = E.slam; S.echoX = E.slamX; scProc(); if (spendEmp(E)) empower.splice(k, 1); }   // Seismic Cry: its Slams only
         else if (E.type === 'repeat' && P[E.flag]) { S.rep = E.n + (S.P.attack && sheet().lioneye && !inside(pp, sheet().overgrow.r).length ? sheet().lioneye : 0); S.repBy = E.label; S.repX = 1 - E.less / 100; S.barrage = E.name === 'Barrage'; empower.splice(k, 1); lengthen(E, S); }
         else if (E.type === 'trisk' && P.spell && api.info(S.g).gem?.types?.includes('Cascadable')) { S.trisk = E; S.at = { x: pp.x, z: pp.z }; S.mult *= E.mult; S.A *= E.area; empower.splice(k, 1);
           lengthen(E, S); say(`${E.label}: ${S.label}`, 'fire'); }
@@ -12283,7 +12318,7 @@ export function initScene(el, api) {
     used.push({ name: S.name, elemental: S.elemental, cd: !!S.dmg?.cooldown, spell: !!S.P.spell, attack: !!S.P.attack && S.kind !== 'totem', gren: S.kind === 'grenade', mark: S.kind === 'mark', warcry: S.kind === 'warcry', cmd: isCmd(S), dmg: damaging(S), t: time }); while (used[0]?.t < time - 15) used.shift(); if (S.P.attack && S.P.projectile && S.kind !== 'totem') me.shotAt = time;   // the last 15 s (Varashta's Blessing; Uhtred's Constellation: 8 s); placing a totem is not attacking
     // Dusk Vigil: casting a spell yourself triggers Ember Fusillade (the build's gem, as Earthbound's Spark: its own numbers are not in the data)
     if (S.P.spell && !auto && sheet().duskVigil && S.name !== 'Ember Fusillade') { const j = byName('Ember Fusillade'); if (j >= 0) later(.05, () => use(j, { src: 'meta' })); }
-    if (S.echo) for (let k = 1; k <= S.echoN; k++) later(.42 * k, () => { say(t('Aftershock of {0} ({1})', S.label, S.echo), 'gold'); shake = Math.max(shake, .25); run({ ...S, mult: S.mult * .7 * (S.echoX || 1), echo: null, spent: 0 }); });
+    if (S.echo) for (let k = 1; k <= S.echoN; k++) later(.42 * k, () => { say(t('Aftershock of {0} ({1})', S.label, S.echo), 'gold'); shake = Math.max(shake, .25); run({ ...S, mult: S.mult * (S.echoX || 1), echo: null, spent: 0 }); });
     // Triskelion Cascade: the empowered spell cascades from you to its areas along three arms, its number on each
     if (S.trisk) for (let a = 0; a < 3; a++) for (let k = 1; k <= S.trisk.n; k++) { const q = a * TAU / 3 + facing, r = S.A * 2 * k; later(k * .12, () => run({ ...S, trisk: null, at: { x: pp.x + Math.sin(q) * r, z: pp.z + Math.cos(q) * r } })); }
     // Jagged Ground: a slam consumes its Endurance Charges for Jagged Ground in its area for its duration
