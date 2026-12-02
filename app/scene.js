@@ -9069,19 +9069,56 @@ export function initScene(el, api) {
   // Rite of Restoration, Sigil of Power: its Sigil (its limit, its duration); standing in it you regenerate its life and
   // have its more armour, evasion and energy shield per stage (Sigil of Power: its more spell damage per stage); the mana you spend in it gains a stage for each its % of your maximum,
   // at most one a second, up to its most
-  // note: that it starts at its first stage is not in the data
+  // note: that it starts at its first stage is not in the data.
+  // Rite of Restoration's look (Husk of Dreams: sacred_ground.ao, its Start then its Loop): as it is placed a pulse
+  // (start_pulse.pet: a ring for 1.2 s, a point of light for 1 s, flame tufts for 0.25-0.45 s, fireflies for 4-6 s); while
+  // it lasts its rune engraved on the ground (rune_disc, sigil_rune: gold 0.718 / 0.589 / 0.072), brighter and turning
+  // faster by its stage (alphabysigilstages, rotationaroundcenter_bystages), rays of light up its middle (buff_light_rays),
+  // fireflies for 1-3 s, roots growing out of it for 3-5 s, more by its stage (root_growth: 0.28 / 0.243 / 0.127,
+  // cullbysigilstages) and moss for 3-5 s; each stage gained a pulse (stage_pulse: glow_pulse 0.98 / 1 / 0.2, 0.7 s).
+  // Standing in it (player_buff.ao: buff.pet) embers rise about you for 1.5-2 s and ribbons for 1-3 s, in its light
+  // (0.505 / 0.61 / 0.085). Cast from your hand a charge (hand_surge.pet: its core 0.7 s, 12 ribbons for 0.75-1.05 s,
+  // flares; 0.385 / 0.69 / 0.055). note: the counts, sizes and how fast it turns are the scene's
+  const ROR = { rune: 0xffea59, root: 0x918763, light: 0xebff68, pulse: 0xfdff7c, surge: 0xc5ff50, flare: 0xfffada, moss: 0x5a6a2a };
+  function rorLook(c, R, e) {
+    const h = hand(); fx.glow(h, .6, ROR.surge, .7, 2.4); fx.emit(12, { p: h, r: .1, v: .6, up: .4, life: rnd(.75, 1.05), size: .04, c: ROR.surge, c2: ROR.flare, k: 2.4, drag: 2 });
+    const q = { x: c.x, y: .1, z: c.z };
+    fx.ring(c, .2, R, ROR.pulse, 1.2, { a: .7 }); fx.glow({ x: c.x, y: .3, z: c.z }, R * .8, ROR.pulse, 1, 1.8);
+    fx.emit(10, { p: q, r: R * .3, v: 1, up: 1.5, life: rnd(.25, .45), size: .25, grow: 1.4, c: ROR.light, c2: ROR.flare, k: 2, drag: 2 });
+    fx.emit(14, { p: q, r: R * .8, v: .3, up: .4, life: rnd(4, 6), size: .04, c: ROR.pulse, c2: 'white', k: 2.6, drag: .8 });
+    const rune = fx.decal(c, R, 'rune', ROR.rune, { a: .7, spin: .15 });
+    let last = 1;
+    return { rune, tick(dt) {
+      const n = e.stage;   // by its stage
+      rune.mat.color.set(ROR.rune).multiplyScalar(.4 + .3 * n); rune.mesh.rotation.y += dt * .1 * n;
+      if (Math.random() < dt * 5) { const a = rnd(TAU), l = R * rnd(0, .35); fx.streak(V(c.x + Math.sin(a) * l, 0, c.z + Math.cos(a) * l), V(c.x + Math.sin(a) * l, 4, c.z + Math.cos(a) * l), ROR.light, rnd(1, 2), .04, 1.5); }   // its rays of light
+      if (n > last) { last = n; fx.ring(c, .3, R, ROR.pulse, .7, { a: .9 }); fx.glow({ x: c.x, y: .3, z: c.z }, R, ROR.pulse, .7, 2.2); }
+      if (Math.random() < dt * 4) fx.emit(1, { p: { x: c.x, y: .3, z: c.z }, r: R * .8, h: 1.2, v: .2, up: .2, life: rnd(1, 3), size: .035, c: ROR.pulse, c2: 'white', k: 2.6, drag: 1 });   // fireflies
+      if (Math.random() < dt * n) { const a = rnd(TAU), l = R * rnd(.3, .9);   // roots, more by its stage
+        fx.spikes({ x: c.x + Math.sin(a) * l, z: c.z + Math.cos(a) * l }, .4, { n: 3, h: .5, w: .05, c: ROR.root, dark: true, dur: rnd(3, 5), lean: 2.5 }); }
+      if (Math.random() < dt * .6) { const a = rnd(TAU), l = R * rnd(.2, .9); const D = fx.decal({ x: c.x + Math.sin(a) * l, z: c.z + Math.cos(a) * l }, rnd(.2, .4), 'soft', ROR.moss, { a: .35, k: .8 }); later(rnd(3, 5), () => D.remove()); }   // moss
+      if (dist(pp, c) < R) {   // its buff on you
+        if (Math.random() < dt * 6) fx.emit(1, { p: { x: pp.x, y: .6, z: pp.z }, r: .35, h: .8, v: .1, up: .7, life: rnd(1.5, 2), size: .04, c: ROR.light, c2: ROR.flare, k: 2.4, drag: 1 });
+        if (Math.random() < dt * 3) { const a = rnd(TAU); fx.streak(V(pp.x + Math.sin(a) * .35, .1, pp.z + Math.cos(a) * .35), V(pp.x + Math.sin(a) * .3, rnd(1.2, 1.8), pp.z + Math.cos(a) * .3), ROR.light, rnd(1, 3), .02, 1); }
+      }
+    } };
+  }
   K.sigil = S => {
-    const st = S.dmg?.stats || {}, c = { x: pp.x, z: pp.z }, R = S.A, g = holder(c), ring = fx.decal(c, R, 'outline', 'gold', { a: .4, rot: 0 }), glow = fx.decal(c, R, 'patch', 'gold', { a: .12, k: 1 });
+    const st = S.dmg?.stats || {}, c = { x: pp.x, z: pp.z }, R = S.A, g = holder(c), ror = S.name === 'Rite of Restoration';
+    const ring = ror ? null : fx.decal(c, R, 'outline', 'gold', { a: .4, rot: 0 }), glow = ror ? null : fx.decal(c, R, 'patch', 'gold', { a: .12, k: 1 });
     limit(o => o.sigil && o.name === S.name, st.base_number_of_sigil_of_power_allowed, S);
     const AE = st['sacred_ground_armour_evasion_energy_shield_+%_final_per_stage'] || 0;
     const give = n => ({ 'armour_evasion_+%_final': n * AE, 'energy_shield_+%_final': n * AE, life_regeneration_per_minute: n * (st.sacred_ground_life_regeneration_for_allies_per_minute_per_stage || 0),
       'circle_of_power_spell_damage_+%_final': n * (st['circle_of_power_spell_damage_+%_final_per_stage'] || 0) });   // Sigil of Power: its more spell damage per stage (base)
-    fx.ring(c, .2, R, 'gold', .5); say(t('{0} active', S.label), 'gold');
-    const e = thing(g, durOf(S), { name: S.name, sigil: true, banner: give(1), R, c, stage: 1, paid: 0, at: time, off: () => { ring.remove(); glow.remove(); },
+    if (!ror) fx.ring(c, .2, R, 'gold', .5); say(t('{0} active', S.label), 'gold');
+    let L = null;
+    const e = thing(g, durOf(S), { name: S.name, sigil: true, banner: give(1), R, c, stage: 1, paid: 0, at: time, tick: dt => L?.tick(dt),
+      off: () => { ring?.remove(); glow?.remove(); L?.rune.remove(); },
       spend(n) {
         e.paid += n; if (e.stage >= st.circle_of_power_max_stages || time - e.at < st.circle_of_power_minimum_time_between_stage_increases_ms / 1000 || e.paid < me.maxM * st['base_circle_of_power_mana_%_spend_per_upgrade'] / 100) return;
-        e.paid = 0; e.at = time; e.banner = give(++e.stage); fx.ring(c, .3, R, 'gold', .4); say(`${S.label}: ${t('Stage {0}', e.stage)}`, 'gold');
+        e.paid = 0; e.at = time; e.banner = give(++e.stage); if (!ror) fx.ring(c, .3, R, 'gold', .4); say(`${S.label}: ${t('Stage {0}', e.stage)}`, 'gold');
       } });
+    if (ror) L = rorLook(c, R, e);
   };
   // Shattering Spite: the Bloodstone Lances on each enemy within its share of your Presence's area are destroyed, each
   // enemy's exploding around it for its more damage per lance; from 5 lances its increased area per lance, from 10 its
