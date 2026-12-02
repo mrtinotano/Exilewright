@@ -7993,7 +7993,7 @@ export function initScene(el, api) {
       else if (wc && uses) { empower = empower.filter(e => e.type !== 'cold'); empower.push({ type: 'cold', label: S.label, name: S.name, uses, keep: ws._mods?.['chance_for_exerted_attacks_to_not_reduce_count_%'], s: 12, add: [wc * k5, ws.wolf_warcry_empowered_attack_cold_damage_max_per_5_power_up_to_cap * k5], chill: (ws.base_secondary_skill_effect_duration || 0) / 1000 }); say(t('{0} gains {1} from {2}', t('Attack'), t('Cold'), S.label) + ` ×${uses}`, 'cold'); }
       // Infernal Cry: its Empowered melee attacks gain its share of all their damage as fire
       else if (IC && uses) { empower = empower.filter(e => e.type !== 'fire'); empower.push({ type: 'fire', label: S.label, name: S.name, uses, s: durOf(S), pct: IC }); say(t('{0} gains {1} from {2}', t('Attack'), t('Fire'), S.label) + ` ×${uses}`, 'fire'); }
-      else if (S.P.empowers && uses && !FG && !S.dmg?.stats?.ancestral_cry_triggers_shockwave_every_X_units_travelled && list.some(d => d.st.stun > 0)) {   /* Seismic Cry: once it Heavy Stuns an enemy or hits a Heavy Stunned one (its description) */   /* Ancestral Cry boosts through Kaom (below) */ empower = empower.filter(e => e.type !== 'echo'); empower.push({ type: 'echo', label: S.label, name: S.name, uses, s: 12, slam: ws.seismic_cry_slam_skill_additional_aftershocks || 0, slamX: 1 + (ws['seismic_cry_slam_skill_aftershock_damage_+%_final'] || 0) / 100 }); say(t('{0}: your next Slams perform an additional Aftershock', S.label) + ` ×${uses}`, 'gold'); }
+      else if (S.P.empowers && uses && !FG && !S.dmg?.stats?.ancestral_cry_triggers_shockwave_every_X_units_travelled && list.some(d => d.st.stun > 0)) {   /* Seismic Cry: once it Heavy Stuns an enemy or hits a Heavy Stunned one (its description); Ancestral Cry boosts through Kaom (below) */ empower = empower.filter(e => e.type !== 'echo'); empower.push({ type: 'echo', label: S.label, name: S.name, uses, s: 12, slam: ws.seismic_cry_slam_skill_additional_aftershocks || 0, slamX: 1 + (ws['seismic_cry_slam_skill_aftershock_damage_+%_final'] || 0) / 100 }); say(t('{0}: your next Slams perform an additional Aftershock', S.label) + ` ×${uses}`, 'gold'); }
       // Fortifying Cry: its Guard per 5 Power of the enemies in its area (up to its cap); its Empowered Shield attacks (one
       // per its Power, up to its cap) trigger its Shield Wave where they land
       if (FG) {
@@ -11272,11 +11272,10 @@ export function initScene(el, api) {
   const SCRY = { glow: 0xffc034, edge: 0xffb45b, dust: 0xb4b4b4, smoke: 0x777777, blur: 0xffe7da, rock: 0x665e55, oomph: 0xffd1a6, spark: 0xffaa45 };
   let scPulse = 0;
   function scLook(c, R) {
-    const g = { x: c.x, z: c.z };
-    fx.disc(g, R, SCRY.glow, 1, { a: .15, k: 1.6 }); fx.ring(g, .4, R, SCRY.edge, .5, { k: 2.8 }); fx.ring(g, .3, R * .95, SCRY.glow, 1.2, { a: .2, k: 1.4 });
+    fx.disc(c, R, SCRY.glow, 1, { a: .15, k: 1.6 }); fx.ring(c, .4, R, SCRY.edge, .5, { k: 2.8 }); fx.ring(c, .3, R * .95, SCRY.glow, 1.2, { a: .2, k: 1.4 });
     fx.emit(48, { p: { x: c.x, y: .25, z: c.z }, r: .5, v: R * 1.5, flat: true, life: .7, size: .8, grow: 2, c: SCRY.dust, smoke: true, a: .35, drag: 1.4 });
     fx.emit(24, { p: { x: c.x, y: .2, z: c.z }, r: R * .8, v: .4, flat: true, life: 3, size: 1, grow: 1.4, c: SCRY.smoke, smoke: true, a: .25, drag: 1 });
-    fx.disc(g, 1.6, 0x0a0806, 2.5, { dark: true, tex: 'cracks', a: .8, hold: .6, y: .032 });
+    fx.disc(c, 1.6, 0x0a0806, 2.5, { dark: true, tex: 'cracks', a: .8, hold: .6, y: .032 });
     fx.emit(40, { p: { x: pp.x, y: .2, z: pp.z }, r: 1, v: .6, up: .5, life: 1.65, size: .5, grow: 1.6, c: SCRY.blur, smoke: true, a: .3, drag: 1.2 });
     fx.emit(28, { p: { x: pp.x, y: .2, z: pp.z }, r: 1, v: 1.5, up: 3, life: .65, size: .07, c: SCRY.rock, g: 9, drag: .5 });
   }
@@ -12318,7 +12317,7 @@ export function initScene(el, api) {
     used.push({ name: S.name, elemental: S.elemental, cd: !!S.dmg?.cooldown, spell: !!S.P.spell, attack: !!S.P.attack && S.kind !== 'totem', gren: S.kind === 'grenade', mark: S.kind === 'mark', warcry: S.kind === 'warcry', cmd: isCmd(S), dmg: damaging(S), t: time }); while (used[0]?.t < time - 15) used.shift(); if (S.P.attack && S.P.projectile && S.kind !== 'totem') me.shotAt = time;   // the last 15 s (Varashta's Blessing; Uhtred's Constellation: 8 s); placing a totem is not attacking
     // Dusk Vigil: casting a spell yourself triggers Ember Fusillade (the build's gem, as Earthbound's Spark: its own numbers are not in the data)
     if (S.P.spell && !auto && sheet().duskVigil && S.name !== 'Ember Fusillade') { const j = byName('Ember Fusillade'); if (j >= 0) later(.05, () => use(j, { src: 'meta' })); }
-    if (S.echo) for (let k = 1; k <= S.echoN; k++) later(.42 * k, () => { say(t('Aftershock of {0} ({1})', S.label, S.echo), 'gold'); shake = Math.max(shake, .25); run({ ...S, mult: S.mult * (S.echoX || 1), echo: null, spent: 0 }); });
+    if (S.echo) for (let k = 1; k <= S.echoN; k++) later(.42 * k, () => { say(t('Aftershock of {0} ({1})', S.label, S.echo), 'gold'); shake = Math.max(shake, .25); run({ ...S, mult: S.mult * S.echoX, echo: null, spent: 0 }); });
     // Triskelion Cascade: the empowered spell cascades from you to its areas along three arms, its number on each
     if (S.trisk) for (let a = 0; a < 3; a++) for (let k = 1; k <= S.trisk.n; k++) { const q = a * TAU / 3 + facing, r = S.A * 2 * k; later(k * .12, () => run({ ...S, trisk: null, at: { x: pp.x + Math.sin(q) * r, z: pp.z + Math.cos(q) * r } })); }
     // Jagged Ground: a slam consumes its Endurance Charges for Jagged Ground in its area for its duration
