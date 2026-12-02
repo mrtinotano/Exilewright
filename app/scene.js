@@ -9457,14 +9457,55 @@ export function initScene(el, api) {
   // life leech of the physical attack damage
   K.spite = S => {
     const st = S.dmg?.stats || {}, R = sheet().overgrow.r * Math.sqrt(st['shattering_spite_%_of_presence_radius'] / 100), L = st['shattering_spite_life_leech_%_with_10_lances'];
-    fx.ring(pp, .3, R, 'blood', .5);
     for (const d of inside(pp, R)) {
       const n = d.lances || 0; if (!n) continue; d.lances = 0;
       const p = { x: d.pos.x, z: d.pos.z }, A = S.A * (n >= 5 ? Math.sqrt(1 + st['shattering_spite_area_+%_per_lance_with_at_least_5_lances'] * n / 100) : 1), lf = S.dmg.leech?.life;
       const dmg = n >= 10 ? { ...S.dmg, leech: { ...S.dmg.leech, life: { all: 0, more: 1, rate: 1, of: ['physical'], ...lf, phys: (lf?.phys || 0) + L } } } : S.dmg;
-      pop(p, A, 'blood'); boom(p, A, { ...S, dmg, mult: S.mult * (1 + st['damage_per_bloodstone_lance_+%_final'] * n / 100) });
+      spiteBoom(d, p, A, n); if (n >= 10) spiteBeam(d);
+      area(p, A, { ...S, dmg, mult: S.mult * (1 + st['damage_per_bloodstone_lance_+%_final'] * n / 100) });
     }
   };
+  // Its look (Atziri's Contempt's art: AtzirisContempt; no tutorial video). Each Bloodstone Lance a blood-red spear tip
+  // stuck in the enemy (bloodstone_lance: shard.epk, Shard 0.75 / 0.02 / 0.02) shedding ribbons of blood for 1.5-3.5 s
+  // (0.37 / 0.17 by 1); destroyed, each enemy's explosion (ShatteringSpiteExplosion: aoe.pet) a glowing ring for 0.65 s
+  // (1 / 0.31 / 0.31), an impact ring for 0.45 s (2 / 0 / 0), sparks for 0.2-0.4 s, a blur for 0.25 s and a glow for
+  // 0.4 s (1 / 0.18 / 0.18), 16 bolts dropping from above for 0.15-0.55 s (0.38 / 0.03 / 0.03) and 4 zaps for 0.25-0.41 s
+  // (0.24 / 0.07 / 0.07), a ring of fire for 0.55 s, 32 tufts of flame for 0.2-0.6 s and a core for 0.4 s (1 / 0.3 /
+  // 0.3), 32 embers for 0.5-1.5 s (1 / 0.49 / 0.06) and the lances' pieces of blood glass for 2-3.5 s (1 / 0.14 / 0.14);
+  // with 10 lances its Leech a beam of blood from the enemy to you for 0.8 s (ShatteringSpiteBeam: beam.pet 1 / 0.05 /
+  // 0.05). note: the lance is the scene's cone (no models here), where they stick and the sizes and counts the scene's
+  const SPITE = { lance: 0xff3333, ribbon: 0xffa373, ring: 0xff9797, impact: 0xff0000, glow: 0xff7777, drop: 0xff5555, zap: 0xff9898, fire: 0xff9393, ember: 0xffba46, glass: 0xff6a6a, beam: 0xff3d3d };
+  const LANCE = new THREE.ConeGeometry(.035, .45, 5);
+  function spiteLances(d) {   // the lances stuck in it, as many as it has
+    const n = d.dead ? 0 : d.lances || 0, f = d.fig; let G = f.lances;
+    if (!G && !n) return;
+    if (!G) {
+      G = f.lances = new THREE.Group(); const m = new THREE.MeshBasicMaterial({ color: fx.color(SPITE.lance, 1.6) });
+      for (let k = 0; k < 30; k++) {
+        const c = new THREE.Mesh(LANCE, m), a = k * 2.4, y = .7 + (k * .37 % 1) * .9, l = .1 + (k % 3) * .03;
+        c.position.set(Math.cos(a) * .22, y, Math.sin(a) * .22); c.lookAt(Math.cos(a) * 2, y + l * 4, Math.sin(a) * 2); c.rotateX(Math.PI / 2); G.add(c);
+      }
+      f.group.add(G);
+    }
+    G.children.forEach((c, k) => { c.visible = k < n; });
+    if (n && Math.random() < .03 * Math.min(n, 10)) fx.emit(1, { p: { x: d.pos.x, y: rnd(.8, 1.5) * d.sc, z: d.pos.z }, r: .2, v: .2, up: -.2, life: rnd(1.5, 3.5), size: .04, c: SPITE.ribbon, c2: SPITE.lance, k: 2, g: 1, drag: 1.5 });   // its ribbons of blood
+  }
+  function spiteBoom(d, c, R, n) {
+    const q = { x: c.x, y: .6, z: c.z };
+    fx.ring(c, .2, R, SPITE.ring, .65, { a: .8, k: 2.4 }); fx.ring(c, .1, R * .8, SPITE.impact, .45, { a: .8, y: .2 });
+    fx.glow(q, R * .35, SPITE.glow, .4, 1.6); fx.ball(q, R * .3, SPITE.glow, .25, .6); fx.flash(q, SPITE.impact, 2 + R, .3, 2 + R);
+    fx.emit(40, { p: q, r: .2, v: R * 3, up: 1.2, life: rnd(.2, .4), size: .035, c: SPITE.ring, c2: 'white', k: 2.6, drag: 2 });   // its sparks
+    for (let k = 0; k < 16; k++) { const a = rnd(TAU), r = rnd(R); later(rnd(0, .1), () => fx.bolt(V(c.x + Math.cos(a) * r, 4, c.z + Math.sin(a) * r), V(c.x + Math.cos(a) * r, 0, c.z + Math.sin(a) * r), SPITE.drop, rnd(.15, .55), .012, .25)); }   // its bolts dropping
+    for (let k = 0; k < 4; k++) { const a = rnd(TAU); fx.bolt(V(c.x, .5, c.z), V(c.x + Math.cos(a) * R, .3, c.z + Math.sin(a) * R), SPITE.zap, rnd(.25, .41), .015, .3); }
+    fx.ring(c, .1, R * .9, SPITE.fire, .55, { a: .6, y: .1 }); fx.glow(q, R * .25, SPITE.fire, .4, 1.6);
+    fx.emit(32, { p: q, r: R * .4, v: .8, up: 1.4, life: rnd(.2, .6), size: .25, grow: 1.4, c: SPITE.fire, c2: SPITE.ember, k: 2.4, drag: 2 });   // its tufts of flame
+    fx.emit(32, { p: q, r: R * .3, v: R * 1.5, up: 2, life: rnd(.5, 1.5), size: .03, c: SPITE.ember, c2: 'white', k: 2.4, g: 3, drag: 1.2 });
+    fx.emit(Math.min(30, 6 + n), { p: { x: c.x, y: 1.1 * d.sc, z: c.z }, r: .2, v: 2.5, up: 2, life: rnd(2, 3.5), size: .05, c: SPITE.glass, c2: SPITE.lance, k: 2, g: 9, drag: .4 });   // the lances' pieces
+    shake = Math.max(shake, Math.min(.3, R * .06));
+  }
+  function spiteBeam(d) {
+    fx.bolt(V(d.pos.x, 1.1 * d.sc, d.pos.z), V(pp.x, 1.1, pp.z), SPITE.beam, .8, .03, 0);
+  }
   // Oil Barrage: its projectiles one after another across its spread arc to where you aim, each hitting its area where it
   // lands, covering the enemies there in Oil for its duration and leaving Oil Ground; with a Power Charge to consume (one
   // every its interval while you keep using it) the electrified oil instead (its empowered part), with no ground.
@@ -13113,7 +13154,7 @@ export function initScene(el, api) {
     else if (time < (d.ripped || 0)) e.setRGB(.09, .22, .6).multiplyScalar(.8 + .2 * Math.sin(time * 6 + d.ph));   // Moment of Vulnerability's: its visage stands
     else if (d.shards) e.setRGB(...SPALM.skin); else if (st.chill > 0) e.setRGB(.05, .2, .35); else if (d.boils > 0) e.setRGB(...BOIL.skin).multiplyScalar(Math.min(1, .4 + d.boils * .15)); else e.setRGB(0, 0, 0);
     const p = { x: d.pos.x, y: .9 * d.sc, z: d.pos.z };
-    cullSoul(d, dt); if (d.shards) spaCoated(d, dt);
+    cullSoul(d, dt); if (d.shards) spaCoated(d, dt); spiteLances(d);
     if (DZ) { if (Math.random() < dt * 60) fx.emit(1, { p, r: .3, h: 1.2 * d.sc, v: .2, up: 1.8, life: rnd(.3, .55), size: .45, c: ICRY.flame, c2: ICRY.dark, k: 2.6 }); if (Math.random() < dt * 4) fx.glow({ x: p.x, y: 1.1 * d.sc, z: p.z }, 1.3, ICRY.dark, .35, 2); }   // Infernal Cry: destabilised, aflame
     if (st.ignite > 0 && Math.random() < dt * 22) fx.emit(1, { p, r: .25, h: .8, v: .2, up: 1.8, life: .5, size: .32, c: 'fire', c2: 'ember' });
     if (d.agony && (d.agony.pulse = (d.agony.pulse ?? 0) - dt) <= 0) { d.agony.pulse = .5; fx.glow({ x: p.x, y: 2.1 * d.sc, z: p.z }, .55, IAG.orb, .5, 2.2); }   // Inevitable Agony's orb
