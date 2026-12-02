@@ -1543,8 +1543,8 @@ export function initScene(el, api) {
   // other persistent skills with an activation of this family and nothing else: Charge Regulation (charge_mastery_activation:
   // activate_silver.epk, activationSilver_skin 1.23 / 1.33 / 2), Overwhelming Presence (OverwhelmingPressureActivation:
   // activate_silver.epk), Combat Frenzy (combat_frenzy_activation: activate_DEX.epk),
-  // Ghost Dance (ghost_dance_reserve: activate_eshield.epk)
-  const ACTIVATE = { 'Charge Regulation': 'silver', 'Overwhelming Presence': 'silver', 'Combat Frenzy': 'DEX', 'Ghost Dance': 'eshield' };
+  // Ghost Dance (ghost_dance_reserve: activate_eshield.epk), Sacrifice (HarvesterActivation: activate_necro.epk)
+  const ACTIVATE = { 'Charge Regulation': 'silver', 'Overwhelming Presence': 'silver', 'Combat Frenzy': 'DEX', 'Ghost Dance': 'eshield', Sacrifice: 'necro' };
   // Ghost Dance losing a Ghost Shroud (GhostDanceRecover: ES_restoration.epk, its skin 0.33 / 0.66 / 1): a zoom for
   // 0.15 s, a sphere for 0.18 s and its core drawn in for 0.3 s at your chest. note: sizes and counts are the scene's
   const GHOST = 0x54a8ff;
@@ -2399,9 +2399,13 @@ export function initScene(el, api) {
     if (T.name === 'Herald of Ice') { hoiBurst(p, b.A); area(p, b.A, { ...S, ail: [] }); }   // its own radius; it cannot Freeze (its flag)
   }
   const revive = d => { restore(d); fx.ring(d.pos, 1.2 * d.sc, .3, 'gold', .4, { a: .5 }); };
-  const corpses = (p, r) => dummies.filter(d => d.corpse > 0 && dist(d.pos, p) <= r);
-  const corpseAt = (p, r) => { let best = null, bd = r; for (const d of dummies) if (d.corpse > 0) { const k = dist(d.pos, p); if (k <= bd) { bd = k; best = d; } } return best; };
+  // Sacrifice, while on: your undead Reviving minions are corpses to your skills (a normal monster's, of their maximum
+  // life); one used is slain (it Revives, more slowly: fallen)
+  const sacs = () => onS('Sacrifice') ? objs.filter(o => o.minion && o.undead && o.keep && !o.dead).map(o => Object.assign(o, { corpse: 1, max: o.segs?.[0]?.max || 1, stat: { rarity: 'normal' }, sc: 1 })) : [];
+  const corpses = (p, r) => [...dummies, ...sacs()].filter(d => d.corpse > 0 && dist(d.pos, p) <= r);
+  const corpseAt = (p, r) => { let best = null, bd = r; for (const d of [...dummies, ...sacs()]) if (d.corpse > 0) { const k = dist(d.pos, p); if (k <= bd) { bd = k; best = d; } } return best; };
   function eat(d, c) {
+    if (d.minion) { d.corpse = 0; d.dead = d.slain = true; return; }   // Sacrifice: the minion used (the skill's own look)
     d.corpse = 0; d.back = SIM.respawn; d.fig.group.visible = false;
     if (c) { fx.emit(26, { p: { x: d.pos.x, y: .4, z: d.pos.z }, r: .5, v: 1.5, up: 3, life: .8, size: .22, c, c2: 'blood' }); fx.ring(d.pos, 1.3, .2, c, .4); }   // c: its colour, none for a skill's own look
   }
@@ -2455,7 +2459,7 @@ export function initScene(el, api) {
     if (Math.random() < dt * 7) fx.emit(1, { p: { x: c.x, y: .1, z: c.z }, r: R * .8, v: .2, up: 1.2, life: rnd(.8, 1.5), size: .25, grow: 1.4, c: PRR.wisp, k: 1.8, drag: 1.5 });
     for (const d of inside(c, R)) if (Math.random() < dt * 4) fx.emit(1, { p: chest(d), r: .3, v: .2, up: .8, life: rnd(.5, 1.5), size: .2, grow: 1.4, c: PRR.wisp, k: 1.8, drag: 1.5 });
     if (Math.random() < dt * 3) fx.emit(1, { p: { x: c.x, y: .4, z: c.z }, r: .3, v: .2, up: .8, life: rnd(1, 2), size: .15, c: PRR.surge, c2: 'white', k: 2, drag: 1.5 });   // the corpse's power wisps
-    c.d.fig.sack.emissive.setHex(PRR.skin).multiplyScalar(.5 + .25 * Math.sin(time * 6));
+    c.d.fig.sack?.emissive.setHex(PRR.skin).multiplyScalar(.5 + .25 * Math.sin(time * 6));
   }
   function prDone(c, R) {
     const q = { x: c.x, y: .5, z: c.z };
@@ -2474,7 +2478,7 @@ export function initScene(el, api) {
     thing(holder(c), durOf(S), { name: S.name,
       tick(dt, e) { prLoop(c, R, dt); if ((tk -= dt) > 0) return; tk = .5; for (const d of inside(c, R)) dot(d, { ...S, P: { ...S.P, dur: Math.max(.05, Math.min(.6, e.dur - e.s)) } }); },
       end: () => { spendCorpse(c.d, S); prDone(c, R); },
-      off: () => { dec.remove(); c.d.fig.sack.emissive.setRGB(0, 0, 0); } });
+      off: () => { dec.remove(); c.d.fig.sack?.emissive.setRGB(0, 0, 0); } });
   }
   // late: a skill that consumes it and grants its charge only when it completes (Profane Ritual: spendCorpse at its end)
   function useCorpse(S, late) {
