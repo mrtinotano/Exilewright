@@ -3951,13 +3951,13 @@ export function initScene(el, api) {
       if (e.dead) return;
       const H = V(e.pos.x, 2, e.pos.z), list = [];
       for (let i = 0; i < size[v]; i++) {
-        const s = size[v] > 1 ? i / (size[v] - 1) - .5 : 0, q = V(e.pos.x + fz0 * s * 2.4 - fx0 * .3, 2.3 + v * .45 + Math.abs(s) * -.6 + rnd(-.08, .08), e.pos.z - fx0 * s * 2.4 - fz0 * .3);
+        const s = size[v] > 1 ? i / (size[v] - 1) - .5 : 0, q = V(e.pos.x + fz0 * s * 2.4 - fx0 * .3, 2.3 + v * .45 - Math.abs(s) * .6 + rnd(-.08, .08), e.pos.z - fx0 * s * 2.4 - fz0 * .3);
         const m = fx.orb(EMB.core, .09); m.position.copy(q); m.visible = false;
-        list.push(thing(m, Infinity, { tick(dt) { if (m.visible && Math.random() < dt * 3) fx.emit(1, { p: q, r: .04, v: .2, up: .3, life: rnd(.5, .8), size: .06, c: EMB.flame, c2: EMB.string, k: 2.2, drag: 1 }); } }));
+        list.push([q, thing(m, Infinity, { tick(dt) { if (m.visible && Math.random() < dt * 3) fx.emit(1, { p: q, r: .04, v: .2, up: .3, life: rnd(.5, .8), size: .06, c: EMB.flame, c2: EMB.string, k: 2.2, drag: 1 }); } })]);
         later(i * .02, () => { fx.streak(H, q, EMB.string, rnd(.15, .45), .02, .6); later(.125, () => { m.visible = true; fx.emit(3, { p: q, r: .15, v: -.6, life: rnd(.3, .6), size: .1, c: EMB.flame, c2: EMB.string, k: 2.2, drag: 1 }); }); });   // summoned in strings
       }
-      later((RFT.fire[v] - tc) * k, () => list.forEach(o => {
-        o.dead = true; const q = o.pos.clone(), b = a + rnd(-.35, .35);
+      later((RFT.fire[v] - tc) * k, () => list.forEach(([q, o]) => {
+        o.dead = true; const b = a + rnd(-.35, .35);
         fx.emit(3, { p: q, r: .1, v: .6, up: .5, life: rnd(.25, .75), size: .1, c: EMB.flame, c2: EMB.string, k: 2.2, drag: 1 }); fx.emit(5, { p: q, r: .05, v: 1.2, up: .5, life: rnd(.25, 1.25), size: .03, c: EMB.string, c2: 'white', k: 2.4, drag: 1.5 });   // as it leaves
         shoot(X, { x: q.x, z: q.z }, Math.sin(b), Math.cos(b));
       }));
