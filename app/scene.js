@@ -9366,7 +9366,7 @@ export function initScene(el, api) {
     for (const q of rrPalms()) {
       if (Math.random() < dt * 12) fx.glow(q, .18, RRL.orb, .15, 2.6);   // its orb
       if (Math.random() < dt * 20) fx.emit(1, { p: q, r: .12, v: .2, up: .3, life: rnd(.45, .75), size: .05, c: RRL.ribbon, c2: 'white', k: 2.2, drag: 2 });
-      if (Math.random() < dt * 6) { const a = rnd(TAU); fx.streak(V(q.x + Math.cos(a) * .25, q.y + rnd(-.12, .12), q.z + Math.sin(a) * .25), q, RRL.absorb, rnd(.25, .4), .008, 1.4); }   // light drawn in
+      if (Math.random() < dt * 12) { const a = rnd(TAU), o = V(Math.cos(a) * .35, rnd(-.15, .15), Math.sin(a) * .35), L = rnd(.5, 1.1); fx.emit(1, { p: { x: q.x + o.x, y: q.y + o.y, z: q.z + o.z }, dir: o.multiplyScalar(-1 / L), r: 0, v: 0, life: L, size: .03, c: RRL.absorb, c2: 'white', k: 2.2 }); }   // light drawn in
     }
   }
   function rrBlock() {
