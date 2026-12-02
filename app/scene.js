@@ -3924,6 +3924,7 @@ export function initScene(el, api) {
     if (KJ && me.kj) { me.kj.until = time + C.cast + .2; later(Math.max(0, C.cast - KJF), () => { if (me.kj) me.kj.fall = time; }); }
     if (TP) later(C.cast * .35, () => { if (e.dead) return; const o = { x: e.pos.x, z: e.pos.z }; kelWarp(o); me.djClone = kelClone(o, sets[0].const.base_skill_effect_duration / 1000, S.name); me.djClone.n = seq; e.pos.x = at.x; e.pos.z = at.z; kelWarp(at); });   // Kelari's Deception: she teleports to the target, her clone left where she stood
     if (C.owner === 'Navira, the Last Mirage') navCalm(e, ost);
+    const RFU = key === 'MassFusilladeFireDjinn'; if (RFU) rfVolleys(e, at, part(0), C.cast / RFT.len, sets[0].const.base_number_of_projectiles);
     later(C.cast, () => {
       if (e.dead) return;
       if (key === 'KnifeThrowSandDjinn') return kbThrow(e, at, r0, part(0), part(1), rad(sets[1]), sets[0].const.djinn_knife_throw_number_of_knives_created);
@@ -3932,11 +3933,35 @@ export function initScene(el, api) {
       if (key === 'ESRechargeForceRestartWaterDjinn') { me.esEarly = 1e9; me.navWell = { until: time + sets[0].const.base_skill_effect_duration / 1000, v: djScale(sets[0], 'djinn_granted_energy_shield_recharge_rate_+%', ost) }; }   // Navira's Well: your energy shield recharging at once, its increased rate for its duration
       if (seq) { const X = part(0), c = { x: CL.pos.x, z: CL.pos.z }; kelBlast(c, r0); kelShatter(c); area(c, r0, { ...X, mult: X.mult * (1 + sets[0].const['djinn_damage_+%_final_per_teleport_in_sequence'] * seq / 100) }); CL.dead = true; }
       sets.forEach((s, i) => { const X = part(i), n = s.const?.base_number_of_projectiles; if (!X) return;
-        if (n > 1) { for (let k = 0; k < n; k++) later(k < n / 2 ? 0 : .35, () => { const a = Math.atan2(at.x - e.pos.x, at.z - e.pos.z) + rnd(-.35, .35); shoot(X, { x: e.pos.x, z: e.pos.z }, Math.sin(a), Math.cos(a)); }); return; }
+        if (n > 1) { if (RFU) return; for (let k = 0; k < n; k++) later(k < n / 2 ? 0 : .35, () => { const a = Math.atan2(at.x - e.pos.x, at.z - e.pos.z) + rnd(-.35, .35); shoot(X, { x: e.pos.x, z: e.pos.z }, Math.sin(a), Math.cos(a)); }); return; }
         later(i * .4, () => { if (key === 'ChilledGroundBurstWaterDjinn') { const ds = inside(e.pos, r0), done = new Set(); for (const g of grounds) { const on = !g.dead && g.type === 'chilled' && ds.filter(d => !d.dead && dist(g, d.pos) <= g.r); if (on?.length) { nfBurst(g); for (const d of on) if (!done.has(d)) { done.add(d); hit(d, X); } } } } else if (TP) { kelBlast(at, r0); area(at, r0, X); } else if (KJ) kjSlam(r0 * Math.sqrt(1 + KJ.area / 100), { ...X, mult: X.mult * KJ.more }); else boom(at, Math.max(rad(s), r0) || SIM.area, X); }); });
       if (key === 'MeteorFireDjinn') { e.pos.x = at.x; e.pos.z = at.z; }   // Ruzhan's Reckoning: he teleports there
     });
     say(S.label, S.el);
+  }
+  // Ruzhan's Fury: his two volleys of embers, each conjured at a slash of his and fired forward at his fire_start and
+  // fire_end (marakethfiredjinn.ao djinn_fire_fusillade_01, of its 3.4 s: slashes at 0.77 and 1.79 s, fire at 2.87 and
+  // 3.3 s; played over the skill's cast time), each exploding where it hits. Its look: no effect of its own in the data
+  // (djinn_mass_fusillade, the djinn's Ember Fusillade), so Ember Fusillade's Embers (emberHit); the spread of a volley
+  // and where its embers wait over him are the scene's
+  const RFT = { len: 3.4, conj: [.768, 1.789], fire: [2.867, 3.302] };
+  function rfVolleys(e, at, X, k, n) {
+    const a = Math.atan2(at.x - e.pos.x, at.z - e.pos.z), fx0 = Math.sin(a), fz0 = Math.cos(a), size = [Math.ceil(n / 2), Math.floor(n / 2)];
+    RFT.conj.forEach((tc, v) => later(tc * k, () => {
+      if (e.dead) return;
+      const H = V(e.pos.x, 2, e.pos.z), list = [];
+      for (let i = 0; i < size[v]; i++) {
+        const s = size[v] > 1 ? i / (size[v] - 1) - .5 : 0, q = V(e.pos.x + fz0 * s * 2.4 - fx0 * .3, 2.3 + v * .45 + Math.abs(s) * -.6 + rnd(-.08, .08), e.pos.z - fx0 * s * 2.4 - fz0 * .3);
+        const m = fx.orb(EMB.core, .09); m.position.copy(q); m.visible = false;
+        list.push(thing(m, Infinity, { tick(dt) { if (m.visible && Math.random() < dt * 3) fx.emit(1, { p: q, r: .04, v: .2, up: .3, life: rnd(.5, .8), size: .06, c: EMB.flame, c2: EMB.string, k: 2.2, drag: 1 }); } }));
+        later(i * .02, () => { fx.streak(H, q, EMB.string, rnd(.15, .45), .02, .6); later(.125, () => { m.visible = true; fx.emit(3, { p: q, r: .15, v: -.6, life: rnd(.3, .6), size: .1, c: EMB.flame, c2: EMB.string, k: 2.2, drag: 1 }); }); });   // summoned in strings
+      }
+      later((RFT.fire[v] - tc) * k, () => list.forEach(o => {
+        o.dead = true; const q = o.pos.clone(), b = a + rnd(-.35, .35);
+        fx.emit(3, { p: q, r: .1, v: .6, up: .5, life: rnd(.25, .75), size: .1, c: EMB.flame, c2: EMB.string, k: 2.2, drag: 1 }); fx.emit(5, { p: q, r: .05, v: 1.2, up: .5, life: rnd(.25, 1.25), size: .03, c: EMB.string, c2: 'white', k: 2.4, drag: 1.5 });   // as it leaves
+        shoot(X, { x: q.x, z: q.z }, Math.sin(b), Math.cos(b));
+      }));
+    }));
   }
   // Ruzhan's Zealotry: when you use a damaging skill yourself he Strikes the enemies near your target, inflicting Exposure,
   // once every its cooldown. note: its area is not in the data (the scene's)
@@ -5648,6 +5673,7 @@ export function initScene(el, api) {
     if (every) { ballOrb(m); if (fi && !S.src) ballCharge(); }
     const BW = S.name === 'Bow Shot'; if (BW) { m.children[0].material.color.copy(fx.color(BOW.shaft, 1)); m.children[1].material.color.copy(fx.color(BOW.head, 1.2)); m.children[1].scale.setScalar(.3); }
     const CB = S.name === 'Chaos Bolt'; if (CB) tint(m, CBOLT.trail);
+    const RFY = S.name === "Ruzhan's Fury"; if (RFY) { tint(m, EMB.ribbon); m.children[1]?.material.color.copy(fx.color(EMB.core, 2)); }
     if (S.name === 'Phantasmal Arrow') { tint(m, PHA.core); if (!S.src) paSurge(from, dx, dz); }
     const LS = S.name === 'Lightning Spear'; if (LS) { tint(m, LSP.core); m.scale.set(.9, .9, 2.4); if (!S.src && !o.forked && !o.split && !o.back) lsSurge(S.spent); }
     const LA = S.name === 'Lightning Arrow'; if (LA) { tint(m, LAR.arrow); if (!S.src && !o.forked && !o.split && !o.back) fx.glow({ x: from.x, y: 1.1, z: from.z }, .5, LAR.light, .15, 2.6); }
@@ -5698,7 +5724,7 @@ export function initScene(el, api) {
       else if (P.explodes || S.aoe) {
         // Phantasmal Arrow: the arrow hits and sticks, and explodes after its duration (its explosion part)
         const PX = partOf(cur, 'PhantasmalArrowExplosionPlayer');
-        if (PX) { if (hitD) hit(hitD, cur, how()); paStick(p, dx, dz, hitD, durOf(cur), () => { paBoom(p, PX.A); area(p, PX.A, PX); }); } else if (ES) { xsBlast(p, S.A); area(p, S.A, cur); } else if (FB || FS) { fireballBlast(p, S.A, FS); area(p, S.A, cur); } else boom(p, S.A, cur);
+        if (PX) { if (hitD) hit(hitD, cur, how()); paStick(p, dx, dz, hitD, durOf(cur), () => { paBoom(p, PX.A); area(p, PX.A, PX); }); } else if (ES) { xsBlast(p, S.A); area(p, S.A, cur); } else if (RFY) { emberHit(p, S.A); area(p, S.A, cur); } else if (FB || FS) { fireballBlast(p, S.A, FS); area(p, S.A, cur); } else boom(p, S.A, cur);
         const X = cur.infs?.includes('fire') && infPart(cur, 'fire'), n = X && sh(X).projectiles;   // Fireball: a ring of smaller firebolts
         if (n) for (let k = 0; k < n; k++) shoot({ ...X, aoe: false, P: { ...X.P, explodes: false }, infs: [] }, p, Math.sin(k * TAU / n), Math.cos(k * TAU / n), { range: Math.max(1, (X.G.range || SIM.projRange) + (X.dmg.stats.projectile_maximum_range_override || 0) / 10), fb: FB });
       }
