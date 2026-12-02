@@ -3504,10 +3504,48 @@ export function initScene(el, api) {
   const INF_TIME = 20, INF_C = { fire: 'fire', cold: 'cold', lightning: 'lightning', verisium: 0x1f7dfc };   // note: keywords.json "for 20 seconds"; verisium's blue its runes' (verisium_surge_rune: 0.12 / 0.49 / 0.99)
   const infNow = el => (me.inf[el] = (me.inf[el] || []).filter(x => x > time));
   const EQUILIBRIUM = { fire: 'lightning', lightning: 'cold', cold: 'fire' };   // Elemental Equilibrium: the Infusion Remnant you create instead
+  // An Infusion Remnant's look (Siphon Elements' art: infusion_{Cold,Fire,Lightning}_01.ao, pickup_beam_*_01.ao,
+  // infustion_Surges_*_01.ao; no video). Its globe a glowing core (cold_r1 / fire_r1 / light_r1) and about it: cold,
+  // embers for 0.125-4 s, a ring of shards for 1 s and mist for 1.625-3 s, appearing in a mist for 1-2 s; fire, ribbons
+  // of flame for 1 s, flames for 0.65-1 s and embers on the ground for 1-4 s, appearing in strings of fire for 0.3-0.825
+  // s; lightning, embers for 0.125-4 s and tendrils of lightning for 0.6-0.8 s, appearing in bolts for 0.25-0.65 s.
+  // Picked up a beam from it to you for 0.5 s (lightning's 0.4 s) with snow / embers / bolts along it. A skill consuming
+  // the Infusion a surge about you: cold, shards for 0.4-0.5 s and snow for 0.3-0.8 s; fire, ribbons for 0.75-1.5 s;
+  // lightning, bolts for 0.25-0.75 s. note: Verisium's keeps its blue core (its art is elsewhere); the counts and sizes
+  // are the scene's
+  const REM = { cold: { core: 0xbce6ff, bit: 0xc8e7ff, mist: 0xf0f2ff, beam: 0xc4deff, surge: 0xcbe2ff },
+    fire: { core: 0xffd48a, bit: 0xff9248, mist: 0xffc193, beam: 0xffc97c, surge: 0xffd782 },
+    lightning: { core: 0x5c7bff, bit: 0xc8d5ff, mist: 0x636fff, beam: 0x8597ff, surge: 0x7189ff } };
   function infRemnant(el, p, o = {}) {   // o: its pickup range +% (Siphon Elements), its duration (Runic Extraction's)
     if (sheet().equilibrium) el = EQUILIBRIUM[el] || el;
-    const c = { x: p.x, z: p.z }, m = new THREE.Mesh(ORB, new THREE.MeshBasicMaterial({ color: fx.color(INF_C[el], 2.2), fog: false })), reach = SIM.pickup * (1 + (o.range || 0) / 100); m.position.set(c.x, .5, c.z);
-    thing(m, o.dur || SIM.lifetime, { name: 'infusion', c, tick(dt, e) { m.position.y = .5 + Math.sin(e.s * 4) * .08; if (dist(pp, c) <= reach) { e.dead = true; infGain(el, c); transmute(c, el); } } });
+    const L = REM[el], c = { x: p.x, z: p.z }, m = new THREE.Mesh(ORB, new THREE.MeshBasicMaterial({ color: fx.color(L?.core ?? INF_C[el], el === 'lightning' ? 1.3 : 2.2), fog: false })), reach = SIM.pickup * (1 + (o.range || 0) / 100); m.position.set(c.x, .5, c.z);
+    if (L) remSpawn(el, L, m.position);
+    thing(m, o.dur || SIM.lifetime, { name: 'infusion', c, tick(dt, e) { m.position.y = .5 + Math.sin(e.s * 4) * .08; if (L) remIdle(el, L, m.position, dt);
+      if (dist(pp, c) <= reach) { e.dead = true; if (L) remBeam(el, L, m.position); infGain(el, c); transmute(c, el); } } });
+  }
+  function remSpawn(el, L, q) {
+    if (el === 'cold') fx.emit(6, { p: q, r: .3, v: .3, up: .2, life: rnd(1, 2), size: .4, grow: 1.6, c: L.mist, smoke: true, a: .3, drag: 1 });
+    else if (el === 'fire') for (let i = 0; i < 5; i++) { const a = rnd(TAU); fx.streak(V(q.x + Math.cos(a) * .6, .05, q.z + Math.sin(a) * .6), q.clone(), L.mist, rnd(.3, .825), .02, .6); }
+    else for (let i = 0; i < 4; i++) { const a = rnd(TAU); fx.bolt(V(q.x + Math.cos(a) * .7, rnd(.1, 1), q.z + Math.sin(a) * .7), q.clone(), L.mist, rnd(.25, .65), .02); }
+  }
+  function remIdle(el, L, q, dt) {
+    if (Math.random() < dt * 8) fx.emit(1, { p: q, r: .15, v: .15, up: .4, life: el === 'fire' ? rnd(1, 4) : rnd(.125, 4) * .5, size: .025, c: L.bit, c2: 'white', k: 2.4, drag: 1 });   // its embers
+    if (el === 'cold' && Math.random() < dt * 1.5) fx.emit(1, { p: q, r: .2, v: .1, up: .1, life: rnd(1.625, 3), size: .35, grow: 1.5, c: L.mist, smoke: true, a: .2, drag: 1 });
+    if (el === 'cold' && Math.random() < dt) fx.ring({ x: q.x, z: q.z }, .2, .4, L.bit, 1, { a: .5, y: q.y });   // its ring of shards
+    if (el === 'fire' && Math.random() < dt * 4) fx.emit(1, { p: q, r: .08, v: .1, up: .8, life: rnd(.65, 1), size: .18, grow: .4, c: L.mist, c2: L.bit, k: 2, drag: 1.5 });   // its flames
+    if (el === 'lightning' && Math.random() < dt * 10) { const a = rnd(TAU); fx.bolt(q.clone(), V(q.x + Math.cos(a) * .4, q.y + rnd(-.3, .3), q.z + Math.sin(a) * .4), L.mist, rnd(.6, .8) * .3, .015); }   // its tendrils
+  }
+  function remBeam(el, L, q) {   // picked up: from it to you
+    const b = V(pp.x, 1.1, pp.z), dur = el === 'lightning' ? .4 : .5;
+    fx.bolt(q.clone(), b, L.beam, dur, .04, el === 'lightning' ? .2 : 0);
+    for (let i = 0; i < 6; i++) { const k = i / 5; fx.emit(1, { p: { x: q.x + (b.x - q.x) * k, y: q.y + (b.y - q.y) * k, z: q.z + (b.z - q.z) * k }, r: .08, v: .3, up: .2, life: rnd(.35, .825), size: .03, c: el === 'fire' ? 0xff9248 : L.beam, c2: 'white', k: 2.4, drag: 1.5 }); }
+  }
+  function remSurge(el) {   // an Infusion consumed
+    const L = REM[el]; if (!L) return;
+    const q = { x: pp.x, y: 1, z: pp.z };
+    if (el === 'cold') { fx.shatter(q, { n: 6, c: L.surge, life: [.4, .5] }); fx.emit(12, { p: q, r: .3, v: 1.5, up: .6, life: rnd(.3, .8), size: .03, c: L.bit, c2: 'white', k: 2.4, drag: 1.5 }); }
+    else if (el === 'fire') fx.emit(12, { p: q, r: .3, v: 1.2, up: 1, life: rnd(.75, 1.5) * .6, size: .06, c: L.surge, c2: L.bit, k: 2.4, drag: 1.5 });
+    else for (let i = 0; i < 4; i++) { const a = rnd(TAU); fx.bolt(V(q.x, q.y, q.z), V(q.x + Math.cos(a) * .8, rnd(.3, 1.6), q.z + Math.sin(a) * .8), L.surge, rnd(.25, .75) * .5, .02); }
   }
   // Siphon Elements, while on: a chance of a Remnant of that kind when you freeze (per Power of the enemy), ignite a
   // target not ignited or shock one not shocked
@@ -3529,7 +3567,7 @@ export function initScene(el, api) {
     for (const k of [el, 'verisium']) {
       const q = infNow(k); if (!q.length) continue;
       if (Math.random() * 100 >= I.keep) q.shift();
-      me.infUsed = time; if (I.power) chargeBy('power', S); hudT = 0;
+      me.infUsed = time; remSurge(k); if (I.power) chargeBy('power', S); hudT = 0;
       say(t('{0} consumes {1}', S.label, api.infusion?.(k)?.name || k), INF_C[k]); return true;
     }
     return false;
