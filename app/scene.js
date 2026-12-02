@@ -6851,7 +6851,7 @@ export function initScene(el, api) {
     || ccw(f.a, f.b, g.a) * ccw(f.a, f.b, g.b) < 0 && ccw(g.a, g.b, f.a) * ccw(g.a, g.b, f.b) < 0;
   // not those of the channel it is part of (Fury of the Mountain's pounds leave the fissures they open be, as its tutorial
   // video shows; another Slam sets them off)
-  function quake(c, R, S) { const ch = chan0[S.name]; for (const f of [...fissures]) if (!(ch && f.ch === ch) && segDist(c, f.a, f.b) <= R) aftershock(f); }
+  function quake(c, R, S) { const ch = chan0[S.name]; for (const f of [...fissures]) if (!(ch && f.ch === ch) && !(S.name === 'Volcanic Fissure' && f.S.name === S.name) && segDist(c, f.a, f.b) <= R) aftershock(f); }   // Volcanic Fissure's: set off by a different Slam (its text)
   function aftershock(f) {
     if (time < f.next || !fissures.includes(f)) return; f.next = time + .2;
     say(t('Aftershock of {0}', f.S.label), f.S.el); if (f.lava) fmErupt(f); else fx.strip(f.a, f.b, f.r * 2, f.S.el, .3, { a: .8 });
@@ -8123,6 +8123,9 @@ export function initScene(el, api) {
         // duration up to its most (note: one per pound, the data gives no number; their 8 m read off its video)
         else if (st.fury_of_the_mountain_base_maximum_number_of_fissures) { const h = st.bear_fury_of_the_mountain_front_facing_cone_angle * Math.PI / 360, m = Math.atan2(S.dx, S.dz); fissure(S, c, m + rnd(-h, h), 8, S.A, 1, { cone: [m - h, m + h], dur: durOf(S), max: st.fury_of_the_mountain_base_maximum_number_of_fissures, lava: FMT.lava, wiggle: .35, step: fmPiece }); }
         else if (SPK) fissure(S, c, Math.atan2(S.dx, S.dz), 5, R, 1, { own: true });   // Earthshatter: one fissure, its area, its damage
+        // Volcanic Fissure: one Molten Fissure (its branching ones off it), lasting its duration up to its most, which
+        // other Slams (and Rolling Magma) set off. note: its 5 m length is the scene's
+        else if (st.volcanic_fissure_base_maximum_number_of_fissures) fissure(S, c, Math.atan2(S.dx, S.dz), 5, .8, 1, { dur: durOf(S), max: st.volcanic_fissure_base_maximum_number_of_fissures, lava: FMT.lava });
         else if (P.fissure && !FH) for (let j = -1; j <= 1; j++) fissure(S, c, Math.atan2(S.dx, S.dz) + j * .5, 5);   // Forge Hammer's only as it shatters
         if (X) for (let k = 0; k < stars; k++) later((st.empyrean_descent_secondary_explosions_initial_delay_ms + k * st.empyrean_descent_secondary_explosions_delay_ms) / 1000, () => {
           const a = rnd(TAU), r = rnd(st.empyrean_descent_secondary_explosions_inner_radius / 10, st.empyrean_descent_secondary_explosions_outer_radius / 10), q = V(c.x + Math.sin(a) * r, 0, c.z + Math.cos(a) * r);
@@ -8555,8 +8558,9 @@ export function initScene(el, api) {
       boom(c, S.A, { ...S, mult: S.mult * (1 + (st['volcano_initial_explosion_damage_+%_final_per_additional_stage'] || 0) * (n - 1) / 100) }); shake = .3;
       if (X) spray(one + (st.volcano_initial_explosion_number_of_additional_projectiles_per_additional_stage || 0) * (n - 1), X);
       const dec = fx.decal(c, S.A, 'cracks', 'fire', { a: .7 }), every = (st.volcano_fires_projectiles_every_x_ms || 500) / 1000; let tk = every;
-      thing(holder(c), sh(S).duration || 8, { name: S.name, r: S.A,
-        volcano: () => XS && later((st.volcano_delay_between_slams_ms || 0) / 1000, () => spray(one, XS)),
+      let slams = 0;
+      const e = thing(holder(c), sh(S).duration || 8, { name: S.name, r: S.A,
+        volcano: () => { if (XS) later((st.volcano_delay_between_slams_ms || 0) / 1000, () => spray(one, XS)); if (++slams >= (st.volcano_slam_unscalable_limit || Infinity)) e.dead = true; },   // destroyed after its most Slams
         tick(dt) { if (Math.random() < dt * 6) fx.emit(1, { p: { x: c.x, y: .4, z: c.z }, r: S.A * .5, v: .4, up: 2, life: .8, size: .3, c: 'fire', c2: 'ember' });
           if (X && (tk -= dt) <= 0) { tk = every; spray(one, X); } },
         off: () => dec.remove() });
