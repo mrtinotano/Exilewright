@@ -4424,24 +4424,24 @@ export function initScene(el, api) {
   // for 0.325 s, a wave for 0.415 s, its fire for 1.8-2.4 s, embers for 1.5-4 s, a ring of smoke for 3 s and the ground
   // scorched for 3 s. note: how long after landing it explodes is not in the data: 0.6 s, its video's; the fire's and
   // embers' colours are their textures' (the scene's orange), the sizes the scene's
-  const SIB = { spiral: 0xffae59, trail: 0xffa894, flash: 0xfffbf9, flame: 0xffc193, wind: 0xffb56c, ember: 0xff613d, smoke: 0x3a3330, scorch: 0x1a120c, boom: 0xffd689, ring: 0xffdbbc, fire: 0xff7a2e };
+  const SIB = { spiral: 0xffae59, flash: 0xfffbf9, flame: 0xffc193, wind: 0xffb56c, smoke: 0x3a3330, scorch: 0x1a120c, boom: 0xffd689, ring: 0xffdbbc, fire: 0xff7a2e };
   function siege(TS, F, e, d, n) {
     const st = F.dmg.stats, fall = st.siege_cascade_fall_time_ms / 1000, seen = 1 - st['siege_cascade_visual_fall_time_delay_%'] / 100, R3 = radOf(F, 'tertiary'), RA = radOf(F, 'secondary'), X = partOf(F, 'SiegeBallistaProjectileExplodePlayer'), RX = X && radOf(X, 'secondary');
     const top = V(e.pos.x, 1.4, e.pos.z);
     fx.glow(top, .9, SIB.flash, .15, 2.2); fx.emit(8, { p: top, up: 3, r: .1, v: 1.2, life: .25, size: .05, c: SIB.flame, c2: 'white', k: 2.4, drag: 2 }); shake = Math.max(shake, .05);
     for (let i = 0; i < n; i++) {
       const c = around(d.pos, R3);
-      fx.streak(top, V(e.pos.x + rnd(-.3, .3), 9, e.pos.z + rnd(-.3, .3)), SIB.trail, .25, .025, 1);   // up into the sky
-      sibSpiral(c, RX || RA, 1);
-      later(fall * (1 - seen), () => fx.streak(V(c.x, 7, c.z), V(c.x, .1, c.z), SIB.trail, fall * seen, .04, 1.4));
+      fx.streak(top, V(e.pos.x + rnd(-.3, .3), 9, e.pos.z + rnd(-.3, .3)), ART.trail, .25, .025, 1);   // up into the sky
+      sibSpiral(c, RX || RA);
+      later(fall * (1 - seen), () => fx.streak(V(c.x, 7, c.z), V(c.x, .1, c.z), ART.trail, fall * seen, .04, 1.4));
       later(fall, () => {
         sibLand(c, RA); area(c, RA, TS);
         if (X) later(.6, () => { sibBoom(c, RX); area(c, RX, { ...X, mult: TS.mult, src: TS.src }); });
       });
     }
   }
-  function sibSpiral(c, R, dur) {   // where it will land
-    const g = new THREE.Group(), m = fx.glowMat(SIB.spiral, 2.4, 0); g.position.set(c.x, .06, c.z);
+  function sibSpiral(c, R) {   // where it will land, for its 1 s
+    const dur = 1, g = new THREE.Group(), m = fx.glowMat(SIB.spiral, 2.4, 0); g.position.set(c.x, .06, c.z);
     for (let i = 0; i < 3; i++) { const a = new THREE.Mesh(new THREE.TorusGeometry(1, .03, 4, 20, 1.6), m); a.rotation.set(Math.PI / 2, 0, i * TAU / 3); g.add(a); }
     thing(g, dur, { tick(dt, o) { const k = o.s / dur, r = R * (1.2 - .5 * k); g.scale.set(r, 1, r); g.rotation.y += dt * 3; m.opacity = Math.sin(k * Math.PI) * .9;
       if (Math.random() < dt * 25) { const a = rnd(TAU); fx.emit(1, { p: { x: c.x + Math.cos(a) * r, y: .1, z: c.z + Math.sin(a) * r }, r: .03, v: .2, up: .4, life: rnd(.2, .4), size: .06, c: SIB.spiral, c2: 'white', k: 2.4, drag: 1 }); } } });
@@ -4451,7 +4451,7 @@ export function initScene(el, api) {
     fx.glow(q, .4, SIB.flash, .15, 1.8); fx.ring(c, .05, R * 1.5, SIB.wind, .325, { a: .6 });
     fx.emit(10, { p: q, r: .1, v: 3, up: 2, life: rnd(.1, .3), size: .03, c: SIB.flame, c2: 'white', k: 2.4, drag: 2 });
     fx.emit(10, { p: q, r: R * .5, v: .6, up: 1.5, life: rnd(.45, .75), size: .3, grow: 1.4, c: SIB.flame, c2: SIB.fire, k: 2, drag: 1.5 });   // its flames
-    fx.emit(12, { p: q, r: .2, v: 1.5, up: 2, life: rnd(1.5, 4) * .5, size: .03, c: SIB.ember, c2: SIB.flame, k: 2.2, g: 3, drag: 1.2 });
+    fx.emit(12, { p: q, r: .2, v: 1.5, up: 2, life: rnd(1.5, 4) * .5, size: .03, c: ART.ember, c2: SIB.flame, k: 2.2, g: 3, drag: 1.2 });
     fx.emit(5, { p: q, r: R * .5, v: .4, up: .8, life: rnd(.5, 1.5), size: .35, grow: 1.8, c: SIB.smoke, smoke: true, a: .35, drag: 1.2 });
     fx.emit(6, { p: { x: c.x, y: .1, z: c.z }, r: .1, v: 1.5, up: 2.5, life: rnd(.6, 1), size: .05, c: 0x5c4026, k: 1, g: 9, drag: .5 });   // dirt up
     fx.disc(c, R * 1.4, SIB.scorch, rnd(6, 8), { dark: true, tex: 'cracks', a: .6, hold: .8, y: .03 });
@@ -4462,7 +4462,7 @@ export function initScene(el, api) {
     fx.ball(q, R * .6, SIB.wind, .325, .6); fx.ring(c, .1, R * 1.2, SIB.wind, .415, { a: .4, y: .4 });
     fx.emit(24, { p: q, r: R * .4, v: R * 1.2, up: 1.5, life: rnd(1.8, 2.4) * .4, size: .45, grow: 1.6, c: SIB.flame, c2: SIB.fire, k: 2.2, drag: 2 });   // its fire
     fx.emit(30, { p: q, r: .2, v: R * 4, up: 2, life: rnd(.2, .8), size: .03, c: SIB.flame, c2: 'white', k: 2.4, g: 4, drag: 1.5 });
-    fx.emit(16, { p: q, r: R * .3, v: R * 2, up: 2.5, life: rnd(1.5, 4) * .5, size: .03, c: SIB.ember, c2: SIB.flame, k: 2.2, g: 3, drag: 1.2 });
+    fx.emit(16, { p: q, r: R * .3, v: R * 2, up: 2.5, life: rnd(1.5, 4) * .5, size: .03, c: ART.ember, c2: SIB.flame, k: 2.2, g: 3, drag: 1.2 });
     fx.ring(c, .3, R * 1.3, SIB.smoke, 3, { a: .3, k: 1 });
     fx.disc(c, R, SIB.scorch, 3, { dark: true, tex: 'cracks', a: .5, hold: .7, y: .031 });
     shake = Math.max(shake, .06);
