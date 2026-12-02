@@ -4924,15 +4924,15 @@ export function initScene(el, api) {
   // ribbons); while it is active, flame tufts and ribbons along it (weapon_active.epk). Colours: their look-ups (embers
   // and flash 0.83 / 0.93 / 1, ribbons 0.74 / 0.9 / 1, the soul 0.88 / 0.95 / 1). note: its souls' 8 motion curves are
   // drawn as one arc; the counts, sizes and how often its weapon pulses are the scene's
-  const RQL = { ember: 0xd4edff, ribbon: 0xbde5ff, soul: 0xe1f2ff, wave: 0xbddbff, trail: 0xe2f2ff };
+  const RQL = { ember: 0xd4edff, ribbon: 0xbde5ff, soul: 0xe1f2ff, wave: 0xbddbff };
   function rqShot(S) {
     const h = hand(), l0 = dist(S.from, S.at) || 1, dx = (S.at.x - S.from.x) / l0, dz = (S.at.z - S.from.z) / l0, q0 = { x: h.x + dx * .4, y: h.y, z: h.z + dz * .4 };
     fx.ring({ x: q0.x, z: q0.z }, .05, .35, RQL.ribbon, .25, { a: .8, y: q0.y }); fx.glow(q0, .4, RQL.ember, .12, 2.6);
     fx.emit(8, { p: q0, dir: V(dx * 3, .3, dz * 3), r: .05, v: 1, life: rnd(.2, .5), size: .03, c: RQL.ember, c2: 'white', k: 2.5, drag: 3 });
-    const r2 = (S.dmg.stats.active_skill_base_secondary_area_of_effect_radius || 0) / 10, v = (S.G.speed || SIM.projSpeed) * (S.dmg?.projSpeed || 1);
+    const r2 = (S.dmg.stats.active_skill_base_secondary_area_of_effect_radius || 0) / 10, v = (S.G.speed || SIM.projSpeed) * (S.dmg.projSpeed || 1);
     for (let k = sh(S).projectiles || 1; k > 0; k--) {
       const q = around(S.at, r2), l = dist(h, q) || 1, m = fx.orb('cold', .12); tint(m, RQL.soul);
-      lob(m, V(q0.x, q0.y, q0.z), V(q.x, .2, q.z), l / v, .6 + l * .15, () => { rqBlast(q, S.A); area(q, S.A, S); }, { trail: RQL.trail });
+      lob(m, V(q0.x, q0.y, q0.z), V(q.x, .2, q.z), l / v, .6 + l * .15, () => { rqBlast(q, S.A); area(q, S.A, S); }, { trail: RQL.soul });
     }
   }
   function rqBlast(c, R) {
