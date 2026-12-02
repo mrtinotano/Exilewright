@@ -12534,8 +12534,8 @@ export function initScene(el, api) {
   // performing it (movement_speed_+%_final_while_performing_action) roots you meanwhile (me.act null)
   const acting = () => time - castAt <= .3 || time < (me.actEnd ?? 0);
   let spdC = { at: -9, v: 0 };
-  const spd = () => { if (time - spdC.at > .5) spdC = { at: time, v: api.playerSpeed(banner('movement_speed_+%') + (onsl() ? ONSLAUGHT.move : 0)
-    + (sheet().moveWhile || []).reduce((t, w) => t + (!w.cv || meIs[w.cv]?.() ? w.val : 0), 0) + (me.tail || 0) * TAILWIND.move + (openWeak(topD) ? sheet().weakness.move : 0) + charges.frenzy * sheet().movePerFrenzy + (me.gamble || 0)) }; return spdC.v; };   // the tree's while you are in a state (calc.js MOVE_WHILE); Darkray Vectors: per Frenzy Charge
+  const spd = () => { if (time - spdC.at > .5) spdC = { at: time, v: api.playerSpeed(banner('movement_speed_+%') + (shrineOn()?.['base_movement_velocity_+%'] || 0) + (onsl() ? ONSLAUGHT.move : 0)
+    + (sheet().moveWhile || []).reduce((t, w) => t + (!w.cv || meIs[w.cv]?.() ? w.val : 0), 0) + (me.tail || 0) * TAILWIND.move + (openWeak(topD) ? sheet().weakness.move : 0) + charges.frenzy * sheet().movePerFrenzy + (me.gamble || 0)) }; return spdC.v; };   // the tree's while you are in a state (calc.js MOVE_WHILE); Darkray Vectors: per Frenzy Charge; monster modifiers you have taken (shrineOn)
   function drawHud() {
     const gems = api.build().gems, names = gems.map(g => g.name);
     for (const k in tog) if (!names.includes(k)) untoggle(k);
