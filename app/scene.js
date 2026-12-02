@@ -6588,6 +6588,76 @@ export function initScene(el, api) {
         if ((tk -= dt) <= 0) { tk = DOT ? .4 : o.every || .4; if (!L) fx.ring(p, R * .3, R, col, .35, { a: .45 }); if (!DOT) area(p, R, { ...cur, self: e }, { mult: o.mult ?? .4 }); }
       } });
   }
+  // Righteous Descent (challengersascent.atl, by its attack time of 3 s): divine wings on your back for its whole use
+  // (ArbiterOfDivinityWingsUnique.ao, wings.epk: lightning dropping off them, embers for 0.5-1.1 s, ash, feathers for 1-3 s)
+  // and your skin lit gold with bolts gathering on your arm until you land (OnAct.epk: onact_01's charge beams for 0.2-0.3 s);
+  // at 1.25 s lightning strikes down on you from the sky (OnAct_Lightning.ao: 2 bolts for 0.125 s, 2 ribbons for 0.5 s,
+  // more for 0.125-0.7 s), at 1.27 s you leave the ground (leave_ground) and at 1.75 s you land (stomp, hit_ground) on
+  // where you aimed: slam_light_impact.ao (a force down for 0.13 s, a wave for 0.55 s, a dome of wind for 0.425 s, sparks
+  // for 0.085-2.3 s, 15 puffs of smoke for 1-2 s, a scorch for 5 s, rocks for 4-8 s, a core ring for 0.5 s, bolts
+  // dropping for 0.1-0.6 s and arcing out for 0.2-0.8 s, a light sphere for 0.5 s); Empowered, slam_heavy_impact.ao (a
+  // sphere for 0.8-1 s, rings for 0.6 and 1 s, 32 bolts dropping for 0.15-0.55 s, 32 puffs of smoke for 1-3 s, 96 bits of
+  // ground for 1.75-3.25 s, 32 strings and 64 embers for 0.35-2.6 s, a light ring for 0.7 s). A Fragment of Divinity
+  // (fragment.ao, fragment.pet): a golden gem floating over a glow on the ground, a ring pulsing every 1.5 s, bolts
+  // dropping on it for 0.1-0.6 s, embers drawn in for 2-3 s; gone, it shatters (FragmentEnd: a flash for 0.4 s, 12 sparks,
+  // embers for 0.85-2.25 s, shards for 1.5-2.5 s), consumed its own way (FragmentDeath: a flash for 0.45 s, embers for
+  // 0.3-1.7 s, shards). Colours: their look-ups. note: the wings are simple feathered shapes (no model of them here); the
+  // counts, sizes and how high you leap are the scene's
+  const RDS = { gold: 0xffdb9f, bolt: 0xffeda5, spark: 0xffec97, ember: 0xffba46, frag: 0xffc689, wing: 0xfff5c5, rock: 0xffb07f, light: 0xffcbcb };
+  const RDW = new THREE.PlaneGeometry(.16, .7).translate(0, .35, 0);
+  function rdWings(dur) {
+    const g = new THREE.Group(), mat = new THREE.MeshBasicMaterial({ color: RDS.wing, transparent: true, opacity: 0, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide });
+    const sides = [-1, 1].map(s => { const w = new THREE.Group(); w.position.set(s * .08, 0, 0); g.add(w);
+      for (let i = 0; i < 7; i++) { const f = new THREE.Mesh(RDW, mat); f.rotation.z = -s * (.25 + i * .2); f.scale.y = 1.25 - Math.abs(i - 2) * .12; w.add(f); } return w; });
+    player.chest.add(g); g.position.set(0, .1, -.14); const t0 = time;
+    thing(new THREE.Group(), dur, { tick(dt) { const k = (time - t0) / dur; mat.opacity = Math.min(1, k * 8, (1 - k) * 6) * .75;
+      sides.forEach((w, i) => { w.rotation.y = (i ? -1 : 1) * (.5 + Math.sin(time * 6) * .25); });
+      const q = player.chest.getWorldPosition(V()); q.y += .3;
+      if (Math.random() < dt * 20) fx.emit(1, { p: q, r: .6, v: .3, up: -.3, life: rnd(.5, 1.1), size: .03, c: RDS.ember, c2: 'white', k: 2.4, drag: 1 });
+      if (Math.random() < dt * 4) fx.emit(1, { p: q, r: .5, v: .2, up: -.4, life: rnd(1, 3), size: .07, c: RDS.wing, k: 1.6, g: .5, drag: 2 });   // its feathers
+      if (Math.random() < dt * 5) { const a = q.clone().add(V(rnd(-.7, .7), rnd(0, .5), rnd(-.3, .3))); fx.bolt(a, a.clone().add(V(0, -rnd(.4, .9), 0)), RDS.bolt, rnd(.15, .55), .02, .2); } },
+      off: () => { player.chest.remove(g); mat.dispose(); } });
+  }
+  function rdCast(S, to, land) {
+    const U = useTime(S); rdWings(.917 * U);
+    me.skin = { at: time, hex: RDS.gold, dur: .584 * U };
+    thing(new THREE.Group(), .584 * U, { tick(dt) { if (Math.random() < dt * 12) { const h = hand(); fx.bolt(h.clone().add(V(rnd(-.4, .4), rnd(-.2, .5), rnd(-.4, .4))), h, RDS.bolt, rnd(.2, .3), .02, .25); } } });   // its charge
+    later(.415 * U, () => { const a = V(pp.x, 6, pp.z), b = V(pp.x, 1, pp.z);   // lightning from the sky (from 6 m: its 12.5 m would pass the camera)
+      fx.bolt(a, b, RDS.bolt, .125, .04, .3); fx.streak(a, b, RDS.gold, .5, .04, .6);
+      for (let i = 0; i < 3; i++) later(rnd(.05), () => fx.bolt(a, b, RDS.bolt, rnd(.125, .7), .02, .3)); fx.glow(b, .7, RDS.gold, .3, 2); });
+    later(.424 * U, () => { move = { from: { x: pp.x, z: pp.z }, to, k: 0, dur: .16 * U, h: 2.6, S, land, seen: new Set(), step: 0 }; });
+  }
+  function rdLand(c, R, emp) {
+    const q = { x: c.x, y: .5, z: c.z }, g = { x: c.x, y: .1, z: c.z };
+    fx.pillar(c, .3, 3, RDS.bolt, .13, 1.6); fx.ball(q, R * (emp ? .6 : .4), emp ? RDS.gold : RDS.spark, emp ? .8 : .275, .6);
+    fx.ring(c, .3, R, RDS.spark, emp ? .6 : .5, { a: .8 }); if (emp) fx.ring(c, .2, R * 1.1, RDS.light, 1, { a: .35, y: .2 });
+    fx.flash(q, RDS.gold, 6 + R * (emp ? 6 : 3), .3, 4 + R * 2); fx.glow(q, R * (emp ? .8 : .5), RDS.light, emp ? .8 : .5, 1.4);
+    for (let i = 0; i < (emp ? 32 : 10); i++) later(rnd(emp ? .35 : .15), () => { const a = rnd(TAU), r = rnd(R); const p = V(c.x + Math.sin(a) * r, 0, c.z + Math.cos(a) * r); fx.bolt(p.clone().setY(rnd(2, 4)), p, RDS.bolt, rnd(.1, .55), .015, .3); });
+    for (let i = 0; i < 6; i++) { const a = rnd(TAU); fx.bolt(V(c.x, .3, c.z), V(c.x + Math.sin(a) * R, .1, c.z + Math.cos(a) * R), RDS.spark, rnd(.2, .8), .015, .3); }   // arcing out
+    fx.emit(emp ? 64 : 24, { p: q, r: .3, v: R * 2, up: 1.5, life: rnd(.6, 2.6), size: .04, c: RDS.ember, c2: 'white', k: 2.4, g: 2, drag: 1.5 });
+    if (emp) fx.emit(32, { p: q, r: .2, v: R * 3, up: 1, life: rnd(.35, 1.25), size: .025, c: RDS.gold, c2: 'white', k: 2.6, drag: 2 });   // its strings
+    fx.emit(emp ? 32 : 15, { p: g, r: R * .5, v: R, up: .5, life: rnd(1, emp ? 3 : 2), size: .6, grow: 1.8, c: 0x4a4640, smoke: true, a: .4, drag: 1.5 });
+    fx.emit(emp ? 40 : 14, { p: g, r: R * .4, v: 2.5, up: 3, life: rnd(1.75, 3.25), size: .06, c: RDS.rock, k: 1, g: 9, drag: .4 });
+    const D = fx.decal(c, R * .9, 'cracks', 0x0a0806, { dark: true, a: .7 }); later(emp ? 4 : 5, () => D.remove());
+    shake = Math.max(shake, emp ? .3 : .15);
+  }
+  function rdFrag(p) {
+    const g = new THREE.Group(), gem = new THREE.Mesh(new THREE.OctahedronGeometry(.16), new THREE.MeshBasicMaterial({ color: RDS.frag, transparent: true, blending: THREE.AdditiveBlending, depthWrite: false }));
+    gem.scale.y = 1.6; g.add(gem); g.position.set(p.x, .9, p.z);
+    fx.flash({ x: p.x, y: .9, z: p.z }, RDS.frag, 6, .3, 3);
+    const D = fx.decal(p, .6, 'soft', RDS.frag, { a: .5 });
+    let ringAt = 0;
+    const e = thing(g, Infinity, { tick(dt) { gem.rotation.y += dt * 1.5; g.position.y = .9 + Math.sin(time * 2) * .06;
+      if (Math.random() < dt * 25) fx.glow(g.position, .5, RDS.frag, .1, 2);
+      if (time - ringAt >= 1.5) { ringAt = time; fx.ring(p, .05, .6, RDS.frag, 1.5, { a: .5, y: .9 }); }
+      if (Math.random() < dt * 4) { const a = V(p.x + rnd(-.3, .3), rnd(2, 3), p.z + rnd(-.3, .3)); fx.bolt(a, g.position.clone(), RDS.bolt, rnd(.1, .6), .02, .2); }
+      if (Math.random() < dt * 8) { const a = rnd(TAU); fx.emit(1, { p: { x: p.x + Math.sin(a) * .8, y: rnd(.3, 1.3), z: p.z + Math.cos(a) * .8 }, dir: V(-Math.sin(a) * .4, 0, -Math.cos(a) * .4), v: .05, life: rnd(2, 3), size: .025, c: RDS.ember, c2: 'white', k: 2.4, drag: .2 }); } },
+      off: () => { D.remove(); gem.geometry.dispose(); gem.material.dispose(); } });
+    return { remove(consumed) { if (e.dead) return; e.dead = true; const q = g.position.clone();
+      fx.glow(q, consumed ? 1.2 : .9, RDS.frag, consumed ? .45 : .4, 2.6);
+      fx.emit(consumed ? 20 : 12, { p: q, r: .1, v: 1.5, up: .6, life: consumed ? rnd(.3, 1.7) : rnd(.85, 2.25), size: .03, c: RDS.ember, c2: 'white', k: 2.4, drag: 1.5 });
+      fx.emit(10, { p: q, r: .1, v: 2, up: 1, life: rnd(1.5, 2.5), size: .05, c: RDS.frag, k: 2, g: 6, drag: .5 }); } };   // its shards
+  }
   // Leap Slam's landing (slam_leap: leapslam_aoe.ao; its tutorial video). leapslam_impact_AoE.pet: a white flash for
   // 0.075 s (glow_coreFlash 10 / 5.2 / 2.3 by 1.75), a sphere of heat for 0.23 s (glow_heatWave 1 / 0.95 / 0.62), a glow
   // at its area's edge for 0.85 s (glow_AoERadius 1 / 0.98 / 0.88), a dome of wind-blown dust for 0.625 s and another for
@@ -7875,7 +7945,7 @@ export function initScene(el, api) {
         const k = Math.min(1, dist(from, at) / ((sh(S).travel ?? SIM.travelRange) + SE)), Y = crash ? { ...S, mult: S.mult * (1 + far * k / 100) } : S, X = partOf(S, 'ShieldChargeFinalConePlayer');
         // fully charged (its whole range run): its more stun buildup
         const FS = k >= 1 && S.dmg?.stats?.['shield_charge_hit_damage_stun_multiplier_when_fully_charged_+%_final'], so = FS ? { stunX: 1 + FS / 100 } : {};
-        const LF = { 'Molten Crash': mcSlam, 'Leap Slam': lsLand, Pounce: pnLand }[S.name];   // a leap's own landing look
+        const LF = { 'Molten Crash': mcSlam, 'Leap Slam': lsLand, Pounce: pnLand, 'Righteous Descent': (c, R) => rdLand(c, R, S.rdEmp) }[S.name];   // a leap's own landing look
         if (LF) { LF(at, S.A); area(at, S.A, Y, so); } else if (S.R || P.attack) boom(at, S.A, Y, so); else fx.ring(at, .2, 1.6, S.el, .4);
         if (X) boom(at, X.A, { ...X, mult: Y.mult }, so);
         if (P.ground) ground(P.ground, at, S.A, P.dur, S);
@@ -7902,7 +7972,8 @@ export function initScene(el, api) {
         fx.pillar(from, .5, 3, S.el, .3); fx.emit(20, { p: { x: from.x, y: 1, z: from.z }, r: .3, v: 2, life: .4, size: .2, c: S.el, c2: 'white' });
         fx.bolt(V(from.x, 1, from.z), V(to.x, 1, to.z), S.el, .2, .05, .15);
         pp.x = to.x; pp.z = to.z; fx.pillar(to, .6, 3.5, S.el, .35); land();
-      } else { if (S.name === 'Pounce') pnTakeoff(from); move = { from, to, k: 0, dur: P.jump ? .45 : .22, h: P.jump ? 2.6 : 0, S, land, seen: new Set(), crash, jag: S.dmg?.stats?.skill_jagged_ground_base_duration_ms / 1000, step: 0 }; }
+      } else if (S.name === 'Righteous Descent') rdCast(S, to, land);
+      else { if (S.name === 'Pounce') pnTakeoff(from); move = { from, to, k: 0, dur: P.jump ? .45 : .22, h: P.jump ? 2.6 : 0, S, land, seen: new Set(), crash, jag: S.dmg?.stats?.skill_jagged_ground_base_duration_ms / 1000, step: 0 }; }
     },
     nova(S) {
       const P = S.P; let c = S.src && !S.here ? S.at : S.from;   // here: cast as by hand where it stands (an Abyssal Apparition)
@@ -11439,7 +11510,7 @@ export function initScene(el, api) {
     // Righteous Descent consumes a Fragment of Divinity near you or the target to be Empowered (ActiveSkills): its Boosted part,
     // its life and mana recovered over 2 s, no cooldown used. note: how near is not in the data, here within its area
     const FD = !auto && S.name === 'Righteous Descent' && divine.find(f => dist(f.p, pp) <= S.A || dist(f.p, o.at || cursor) <= S.A), FB = FD && partOf(S, 'RighteousDescentPlayerBoosted');
-    if (FB) { divine = divine.filter(f => f !== FD || f.dec.remove()); fx.ring(FD.p, .2, 1.2, 'lightning', .35); S = { ...FB, label: S.label, g: S.g }; const st = FB.dmg.stats || {};
+    if (FB) { divine = divine.filter(f => f !== FD || f.dec.remove(true)); S = { ...FB, label: S.label, g: S.g, rdEmp: true }; const st = FB.dmg.stats || {};
       for (const [k, M, r] of [['life', me.maxL, 'recover_%_of_life_over_2_seconds_when_consuming_a_divine_fragment'], ['mana', me.maxM, 'recover_%_of_mana_over_2_seconds_when_consuming_a_divine_fragment']]) { const n = M * (st[r] || 0) / 100; if (n) me.recoup.push({ k, left: n, rate: n / 2 }); } }
     // Demon Form (ManualCooldownConsumption): used again in it, it reverts you; its cooldown starts as you revert (demonOff), not as you shift. note: without cooldown recovery there
     if (!auto && S.name === 'Demon Form' && me.demon) { demonOff(); return true; }
@@ -13524,7 +13595,7 @@ export function initScene(el, api) {
     for (const d of dummies) { const inP = !d.dead && dist(d.pos, pp) <= sheet().overgrow.r; if (HD && inP && !d.inPres) d.intim = Math.max(d.intim || 0, time + HD.dmg.sum[HK] / 1000); const PW = sheet().presWither; if (PW && inP && !d.inPres && !d.wither?.some(u => u.until > time)) withers(d, PW); if (sheet().presAggr && inP && !d.inPres && d.st.bleed > 0 && d.burn.bleed && !d.burn.bleed.agg) { d.burn.bleed.agg = true; fx.text(over(d), t('Aggravated Bleeding'), css('blood'), .32); }   /* Beetlebite */ if (d.inPres && !inP) d.leftAt = time; if (inP && !d.inPres) d.enterAt = time; d.inPres = inP; }   // the tree's: Withered on entering your Presence
     daemons();
     divine = divine.filter(f => f.until > time || f.dec.remove());
-    if (sheet().ordained && time - (me.fragAt ?? -9) >= DIVINE.every) { me.fragAt = time; const p = around(pp, sheet().overgrow.r); divine.push({ p, until: time + DIVINE.time, dec: fx.decal(p, .35, 'rune', 'lightning', { a: .8, spin: 1 }) }); }
+    if (sheet().ordained && time - (me.fragAt ?? -9) >= DIVINE.every) { me.fragAt = time; const p = around(pp, sheet().overgrow.r); divine.push({ p, until: time + DIVINE.time, dec: rdFrag(p) }); }
     // Vestige of Darkness: the Bodach manifests every its seconds (faster per Power of the enemies in your Presence, a random
     // delay more), Blinding the enemies in your Presence
     const WG = sheet().wendigo; if (WG && time >= (me.wendigoAt ?? 0)) { const ins = inside(pp, sheet().overgrow.r); me.wendigoAt = time + WG.every / (1 + WG.faster * ins.reduce((t, d) => t + pow(d), 0) / 100) + Math.random() * WG.rand; for (const d of ins) d.st.blind = Math.max(d.st.blind || 0, BLIND.time); if (ins.length) fx.ring(pp, .3, sheet().overgrow.r, 'curse', .5, { a: .4 }); }
