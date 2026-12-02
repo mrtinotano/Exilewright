@@ -6440,6 +6440,44 @@ export function initScene(el, api) {
     lrImpact(c); lrNova(c, R); area(c, R, { ...S, self: e }, { noTouch: true });
     if (Math.random() * 100 < (S.dmg?.stats?.['lightning_rod_%_chance_for_additional_burst_on_landing'] || 0)) later(.25, () => { lrNova(c, R); area(c, R, { ...S, self: e }, { noTouch: true }); });   // its quality: another burst where it lands
   }
+  // Shockwave Totem's look (shockwave_totem, totem_shockwave_quake; its tutorial video). Raised, the ground splits where
+  // it stands (GenericTotemCrackStart: totem_fissurePathStart, a crack for 2 s, the ground shattered for 5 s, dust up for
+  // 0.25-2 s, small rocks for 4-8 s). Each Slam (warrior_shockwave_totem aoe_slam_01: midup.pet) a ring for 0.3 s (0.3 /
+  // 0.2 / 0.09), a crater for 3 s, a blur for 0.3 s, a force driving down for 0.13 s (8 / 2.65 / 1.45), a flash for
+  // 0.275 s, embers for 1.85-3.5 s, 16 rocks for 2-6 s, a wave of smoke for 0.775-1.225 s (0.37 grey), 28 puffs of dust
+  // blown away for 2 s (0.06 grey), a wave for 0.55 s, a shockwave sphere for 0.575 s (1.21 / 0.92 / 0.58) and swirling
+  // lines for 0.9-1.1 s (1.5 / 1 / 1). The Jagged Ground it erupts (ShockwaveTotemJaggedQuake: jagged_PropagationBlast)
+  // small rocks for 4-8 s (0.6 / 0.36 / 0.21), a ring for 0.3 s (0.13 / 0.09 / 0.05), waves up for 0.2-0.5 s (4 / 3.17 /
+  // 1.8), dust for 0.35-1.25 s (0.14 / 0.11 / 0.07), a ring of smoke for 1.5-2.25 s (0.08 grey) and a wave of wind for
+  // 0.5 s (14 / 10.35 / 7.7). note: the totem is the scene's (no models here); the embers' colour is the slam's sparks',
+  // the sizes the scene's
+  const SWT = { crack: 0x0d0a08, dust: 0xd4d4d4, rock: 0x6b5a48, ring: 0xffd396, force: 0xff9c76, flash: 0xf6ffe7, ember: 0xffc793, smoke: 0xa3a3a3, away: 0x444444, wave: 0xfff4e7, sphere: 0xffe2b8, line: 0xffd5d5,
+    jRock: 0x8a6a50, jRing: 0xffd6aa, jUp: 0xffe6b3, jDust: 0x675c4a, jSmoke: 0x4f4f4f, jWind: 0xffdfc4 };
+  function swtRise(c) {
+    fx.disc(c, 1.2, SWT.crack, 2, { dark: true, tex: 'cracks', a: .8, hold: .7, y: .03 }); fx.disc(c, .9, SWT.crack, 5, { dark: true, tex: 'cracks', a: .6, hold: .8, y: .031 });
+    fx.emit(10, { p: { x: c.x, y: .2, z: c.z }, r: .6, v: .5, up: 1.2, life: rnd(.25, 2), size: .4, grow: 2, c: SWT.dust, smoke: true, a: .3, drag: 1.2 });
+    fx.shatter(c, { n: 6, c: SWT.rock, e: 0, life: [4, 8] });
+  }
+  function swtSlam(c, R) {
+    const q = { x: c.x, y: .4, z: c.z };
+    fx.ring(c, .2, R, SWT.ring, .3, { a: .8, k: 2 }); fx.disc(c, R * .5, SWT.crack, 3, { dark: true, tex: 'cracks', a: .7, hold: .7, y: .03 });
+    fx.pillar(c, .35, 2, SWT.force, .13, 2.4); fx.glow(q, R * .3, SWT.flash, .275, 2.2); fx.flash(q, SWT.force, 6, .2, 3 + R);
+    fx.ball(q, R * .5, SWT.sphere, .575, .5); fx.ring(c, .1, R * .9, SWT.wave, .55, { a: .4, y: .3 });
+    fx.emit(20, { p: q, r: .3, v: R * 1.5, up: 2, life: rnd(1.85, 3.5) * .6, size: .03, c: SWT.ember, c2: 'white', k: 2.2, g: 4, drag: 1.2 });
+    fx.emit(12, { p: { x: c.x, y: 1, z: c.z }, r: .4, v: 1.2, up: .6, life: rnd(.9, 1.1), size: .04, c: SWT.line, c2: 'white', k: 2, drag: 2 });   // its swirling lines
+    fx.ring(c, .3, R * 1.1, SWT.smoke, rnd(.775, 1.225), { a: .35, k: 1 });
+    fx.emit(28, { p: { x: c.x, y: .2, z: c.z }, r: R * .3, v: R * 1.2, flat: true, life: 2, size: .45, grow: 2, c: SWT.away, smoke: true, a: .35, drag: 1.5 });
+    fx.shatter(c, { n: 16, c: SWT.rock, e: 0, life: [2, 6] });
+    shake = Math.max(shake, .06);
+  }
+  function swtErupt(c, R) {
+    const q = { x: c.x, y: .3, z: c.z };
+    fx.ring(c, .2, R, SWT.jRing, .3, { a: .7, k: 2 }); fx.ball(q, R * .5, SWT.jWind, .5, .5);
+    for (let k = 0; k < 6; k++) { const a = rnd(TAU), r = rnd(R); fx.pillar({ x: c.x + Math.cos(a) * r, z: c.z + Math.sin(a) * r }, .12, rnd(.6, 1.2), SWT.jUp, rnd(.2, .5), 2); }   // its waves up
+    fx.emit(12, { p: q, r: R * .6, v: .6, up: 1, life: rnd(.35, 1.25), size: .4, grow: 1.8, c: SWT.jDust, smoke: true, a: .35, drag: 1.2 });
+    fx.ring(c, .3, R * 1.1, SWT.jSmoke, rnd(1.5, 2.25), { a: .3, k: 1 });
+    fx.shatter(c, { n: Math.min(24, 6 + R * 4 | 0), c: SWT.jRock, e: 0, life: [4, 8] });
+  }
   // Magnetic Salvo (its text): aimed skyward, its missiles (its number) fly at the lingering bolts and arrows of other
   // Lightning attacks in front of you (here the Lightning Rods'), nearest your aim first; one that lands on one explodes
   // (its Explosion part, its larger area) and destroys it, the rest land about your aim in its Impact (its own area).
@@ -8334,7 +8372,7 @@ export function initScene(el, api) {
       // you would, from where it stands) and fades. note: where the warrior stands is not in the data: up to 1.5 m out
       const AW = S.name === 'Ancestral Warrior Totem' && real && j >= 0;
       if (AW) f.group.traverse(m => { if (m.isMesh && m.material?.emissive) { m.material = m.material.clone(); m.material.emissive.set(SPECTRE); m.material.emissiveIntensity = .12; } });
-      if (DE) deRise(c); else if (f.muzzle) mcnRise(c); else { fx.ring(c, .2, 1.3, S.el, .4); fx.emit(18, { p: { x: c.x, y: .1, z: c.z }, r: .5, v: 1.5, up: 1.5, life: .6, size: .5, grow: 2, c: 'dust', smoke: true, a: .4 }); }
+      if (DE) deRise(c); else if (f.muzzle) mcnRise(c); else if (S.name === 'Shockwave Totem') swtRise(c); else { fx.ring(c, .2, 1.3, S.el, .4); fx.emit(18, { p: { x: c.x, y: .1, z: c.z }, r: .5, v: 1.5, up: 1.5, life: .6, size: .5, grow: 2, c: 'dust', smoke: true, a: .4 }); }
       let wait = .5;
       me.totemAt = time;
       const e = { pos: f.group.position, fig: f, r: .4, dead: false, s: 0, shot: time, totemOf: S.name, embank: EMBANK[S.name] ? S.name : F.P?.spell ? 'Spell Totem' : null,
@@ -8359,6 +8397,11 @@ export function initScene(el, api) {
             const l = Math.max(.6, Math.min(1.5, k - 1)), q = { x: e.pos.x + (d.pos.x - e.pos.x) / k * l, z: e.pos.z + (d.pos.z - e.pos.z) / k * l }, at = { x: d.pos.x, z: d.pos.z };
             fx.bolt(V(e.pos.x, 1.3, e.pos.z), V(q.x, .9, q.z), SPECTRE, .25, .05, 0);
             visage(q, at, { name: S.label, c: SPECTRE, body: 0xcfefff, glow: .7, a: .6, back: { x: 0, z: 0 }, look: api.look?.() }, () => use(j, { at, src: 'totemHit', here: true, more: TS.mult / (F.mult || 1) }), F.P, F);
+          }
+          else if (S.name === 'Shockwave Totem') {   // its Slam; the Jagged Ground it reaches erupts (its part) over the enemies on it
+            swtSlam(e.pos, R); area(e.pos, R, TS, real ? {} : { mult: .6 });
+            const X = real && partOf(F, 'ShockwaveTotemJaggedQuakePlayer');
+            if (X) for (const g of grounds) if (!g.dead && g.type === 'jagged' && dist(g, e.pos) <= R + g.r) { swtErupt(g, g.r); area(g, g.r, { ...X, mult: TS.mult, src: TS.src }); }
           }
           else { fx.ring(e.pos, .3, R, S.el, .4); fx.disc(e.pos, R, S.el, .3, { a: .35 }); area(e.pos, R, TS, real ? {} : { mult: .6 }); }
           if (SPL && gen < SPL && ++acts >= su.support_splinter_totem_splinter_after_X_actions) { e.die(); for (let i = 0; i < 2; i++) K.totem({ ...S, at: around(e.pos, 1.2), gen: gen + 1 }); }
