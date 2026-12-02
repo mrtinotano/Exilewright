@@ -709,7 +709,7 @@ export function initScene(el, api) {
       if (!S.src && S.name === 'Electrocuting Arrow') d.erod = { until: time + durOf(S), X: D.stats['electrocuting_arrow_%_damage_gained_as_extra_lightning_on_debuffed_target'] || 0, taken: D.stats['electrocuting_arrow_damage_taken_+%'] || 0 };
       if (!S.src && S.name === 'Pounce' && D.part?.['skill_wolf_mark_damage_taken_+%_per_nearby_enemy']) pounceMark(d, S);
       if (!S.src && S.P.attack) manifest(d);
-      if (!S.src && S.P.detonator && d.spears) spearsOff(d, S); else if (!S.src && S.name === 'Rapid Assault') spearheads(d, S);
+      if (!S.src && S.P.detonator && d.spears) spearsOff(d, S); else if (S.raFinal) spearheads(d, S.raFinal);
       const BS = !S.src && D?.part?.broken_stance_hit_limit;
       if (BS && d.dazed > time && !(d.riven?.until > time)) { d.riven = { until: Infinity, hits: BS + (D.stats.broken_stance_hit_limit || 0), mag: (raw.physical || 0) * D.part['exploit_debuff_attack_damage_to_convert_to_magnitude_%'] / 100 }; d.dazed = 0; fx.text(over(d), t('Broken Stance'), css('gold'), .3); }
       const EI = !S.src && has(d, 'immobilised') ? 1 + (shrineOn()?.['tactician_artillery_ballista_aura_damage_+%_final_vs_immobilised_enemies'] || 0) / 100 : 1;   // Siege Ballista's Embankment
@@ -1583,10 +1583,11 @@ export function initScene(el, api) {
     const st = S.dmg.parts?.RapidAssaultFinalHitPlayer?.stats; if (!st || d.spearBy === S) return; d.spearBy = S;
     const n = 1 + (Math.random() * 100 < (S.dmg.stats['rapid_assault_%_chance_to_attach_additional_spear'] || 0)), until = time + st.base_skill_effect_duration / 1000;
     d.spears = [...(d.spears || []).filter(u => u.until > time), ...Array.from({ length: n }, () => ({ until, S }))].slice(-st.rapid_assault_attached_spear_limit);
+    raSpear(d);
   }
   function spearsOff(d, S) {
     const c = { x: d.pos.x, z: d.pos.z }, list = d.spears.filter(u => u.until > time); d.spears = null;
-    for (const u of list) { const X = partOf(u.S, 'RapidAssaultDetonation'); if (X) later(.05, () => boom(c, X.A, { ...X, src: 'detonate' })); }
+    for (const u of list) { const X = partOf(u.S, 'RapidAssaultDetonation'); if (X) later(.05, () => { raBurst(c, X.A); area(c, X.A, { ...X, src: 'detonate' }); }); }
     if (list.length) say(t('{0} detonates {1}', S.label, list[0].S.label) + ` ×${list.length}`, 'gold');
     if (list.length && Math.random() * 100 < (S.dmg?.stats?.['thunderous_leap_%_chance_for_shocked_ground_when_detonating'] || 0)) ground('shocked', c, SIM.area, GROUND_TIME.shocked, { ...S, src: 'ground' });
   }
@@ -6789,6 +6790,67 @@ export function initScene(el, api) {
     fx.emit(28, { p, r: A * .3, v: 1.5, up: .6, life: 2, size: .6, grow: 2.5, c: 'dust', smoke: true, a: .3, drag: 1.5 });
     shake = Math.max(shake, .125);
   }
+  // Rapid Assault (rapid_assault.atl: GP_rapid_assault_base_01, multistab_spear_buckler_01 of 1.666 s in onerig.amd):
+  // it steps to the enemy you aim at if beyond its reach (melee_conditional_step_distance), then stabs at its contacts,
+  // 0.234, 0.403, 0.564, 0.739 and 0.898 s, and its final stab at 1.297 s, all by its use time; the five its own hit, the
+  // last its final hit part (its more damage, its Bleeding) leaving the spearhead. A target that dies, the next stab at
+  // the nearest in reach
+  const RA_LEN = 1.666, RA_HITS = [.2339, .4033, .5639, .7389, .8980, 1.2972];
+  function raStrike(S) {
+    const T = useTime(S) / RA_LEN, d0 = near(S.at, SIM.snap, e => dist(e.pos, pp) <= strikeR(S)), X = { ...partOf(S, 'RapidAssaultFinalHitPlayer'), mult: S.mult, raFinal: S };
+    if (d0) { const l = dist(d0.pos, pp), past = l - meleeR(S) - SIM.body; if (past > 0) { const k = Math.min(past, stepR(S)) / l; pp.x += (d0.pos.x - pp.x) * k; pp.z += (d0.pos.z - pp.z) * k; } }   // its step
+    let dx = S.dx, dz = S.dz; if (d0) { const l = dist(d0.pos, pp) || 1; dx = (d0.pos.x - pp.x) / l; dz = (d0.pos.z - pp.z) / l; }
+    facing = Math.atan2(dx, dz); castAt = time; me.act = actMove(S);
+    raSurge(RA_LEN * T, false); later(T, () => raSurge(.3, true));   // the red surge at 1 s of its timeline
+    let d = d0;
+    RA_HITS.forEach((h, k) => later(h * T, () => {
+      const fin = k === RA_HITS.length - 1;
+      if (!d || d.dead) d = near(pp, meleeR(S) + SIM.body);
+      if (d) { const l = dist(d.pos, pp) || 1; dx = (d.pos.x - pp.x) / l; dz = (d.pos.z - pp.z) / l; facing = Math.atan2(dx, dz); }
+      raStab(dx, dz, fin);
+      if (d && dist(d.pos, pp) <= meleeR(S) + SIM.body) { hit(d, fin ? X : S); touch(d.pos, .6, S); }
+    }));
+  }
+  // Its look (spear/rapid_assault). The spear surges orange as it starts (spear_surge 1 / 0.69 / 0.49), red before its
+  // final stab (spear_surge_final: ribbons 1 / 0.25 / 0.25 for 0.25-0.35 s); each stab (rapid_stab.ao) a spike of light
+  // for 0.4 s (1 / 0.67 / 0.42), a flash for 0.3 s (1 / 0.72 / 0.54) and a cone of wind for 0.3 s; the final one
+  // (rapid_stab_final.ao) a spike for 0.5 s (1 / 0.55 / 0.42), a flash for 0.4 s, wind for 0.35 s, a ring for 1.2 s
+  // (1 / 0.64 / 0.58), 8 shards for 0.25-0.35 s (1 / 0.64 / 0.49) and 16 swirls of wind for 0.3-0.5 s. The spearhead
+  // stuck in an enemy (spear_debuff: 1 / 0.42 / 0.42) while it lasts; detonated (explode.pet) a flash for 0.15 s, a blast
+  // for 0.5 s, a ring for 0.25 s, 32 puffs of blood mist for 1-3 s and 16 ribbons of blood. note: the sizes, the
+  // spearhead's shape and how long the ribbons show are the scene's
+  const RAC = { surge: 0xffb17c, red: 0xff3f3f, spike: 0xffab6c, spikeF: 0xff8d6c, main: 0xffb789, ring: 0xffa295, shard: 0xffa37c, spear: 0xff6c6c, blood: 0x6a0808 };
+  function raSurge(dur, fin) {
+    const c = fin ? RAC.red : RAC.surge;
+    thing(new THREE.Group(), dur, { tick(dt) { if (Math.random() < dt * (fin ? 60 : 20)) { const h = hand(); fx.streak(h, h.clone().add(V(rnd(-.3, .3), rnd(.1, .5), rnd(-.3, .3))), c, fin ? rnd(.25, .35) : .3, .02, .3); } } });
+  }
+  function raStab(dx, dz, fin) {
+    const h = V(pp.x + dx * .4, 1.1, pp.z + dz * .4), L = fin ? 2.6 : 2, tip = V(h.x + dx * L, 1.1, h.z + dz * L), m = V(h.x + dx * L * .6, 1.1, h.z + dz * L * .6);
+    const sl = L * .5; fx.streak(V(h.x + dx * sl, 1.1, h.z + dz * sl), tip, fin ? RAC.spikeF : RAC.spike, fin ? .5 : .4, fin ? .07 : .05, sl);   // its tail from the spear, not behind you
+    fx.glow(m, fin ? .8 : .5, RAC.main, fin ? .4 : .3, 2.2);
+    fx.sector(pp, dx, dz, L + .4, .25, RAC.main, fin ? .35 : .3, { grow: true, a: .35 });
+    if (!fin) return;
+    fx.ring({ x: m.x, z: m.z }, .2, 1.4, RAC.ring, 1.2, { a: .6 });
+    fx.emit(8, { p: m, r: .1, dir: V(dx * 6, .5, dz * 6), v: 2, life: rnd(.25, .35), size: .06, c: RAC.shard, c2: 'white', k: 2.4, drag: 2 });
+    for (let k = 0; k < 16; k++) { const a = rnd(TAU), r = rnd(.3, .8); fx.streak(V(m.x + Math.sin(a) * r, m.y + rnd(-.4, .4), m.z + Math.cos(a) * r), V(m.x + Math.sin(a + 1) * r, m.y, m.z + Math.cos(a + 1) * r), 'white', rnd(.3, .5), .015, .4); }
+    shake = Math.max(shake, .1);
+  }
+  const RA_SPEAR = new THREE.ConeGeometry(.04, .7, 6).rotateX(Math.PI / 2).translate(0, 0, -.35);
+  function raSpear(d) {
+    if (d.raSpear) return;
+    const g = new THREE.Mesh(RA_SPEAR, new THREE.MeshBasicMaterial({ color: RAC.spear, transparent: true, blending: THREE.AdditiveBlending, depthWrite: false })), q = chest(d);
+    g.position.set(q.x, q.y, q.z); g.lookAt(pp.x, q.y + .3, pp.z); d.raSpear = g;
+    fx.glow(q, .4, RAC.spear, .15, 2.2);
+    thing(g, 999, { tick(dt, e) { const c = chest(d); g.position.set(c.x, c.y, c.z);
+      if (d.dead || !d.spears?.some(u => u.until > time)) { d.raSpear = null; e.dur = e.s; } } });
+  }
+  function raBurst(c, R) {
+    const p = { x: c.x, y: 1, z: c.z };
+    fx.glow(p, R * .5, 'white', .15, 2.4); fx.ball(p, R * .5, RAC.spear, .5, 2.2); fx.ring(c, .2, R, RAC.ring, .25, { a: .8 });
+    fx.emit(32, { p, r: .3, v: R * 1.2, up: .8, life: rnd(1, 3), size: .35, grow: 2, c: RAC.blood, smoke: true, a: .6, drag: 2 });
+    for (let k = 0; k < 16; k++) { const a = rnd(TAU); fx.streak(V(p.x, p.y, p.z), V(p.x + Math.sin(a) * R * .8, rnd(.1, 1.5), p.z + Math.cos(a) * R * .8), RAC.blood, rnd(.4, .8), .03, .6); }
+    shake = Math.max(shake, .15);
+  }
   const MACE = { glow: 0xffbb80, edge: 0xffe6cc };
   function maceSwing(S, dx, dz) {
     const r = meleeR(S) + SIM.body, half = (S.name === 'Quarterstaff Strike' || player.family() === 'two' ? 220 : 180) * Math.PI / 360;
@@ -7769,6 +7831,7 @@ export function initScene(el, api) {
     },
     strike(S) {
       if (S.name === 'Lunar Assault' && !S.src) return lunStrike(S);
+      if (S.name === 'Rapid Assault' && !S.src) return raStrike(S);
       if (S.name === 'Perfect Strike' && !S.src) psRelease(S);
       const P = S.P, reach = strikeR(S), FL = S.dmg?.stats?.flicker_strike_additional_flickers_from_power_charges, n = S.times || (FL ? 1 + S.spent * FL : P.dash ? Math.max(1, S.spent) : 1);   // Flicker Strike: its more strikes per Power Charge
       const first = S.src ? near(S.at, 1) : near(S.at, SIM.snap, e => dist(e.pos, pp) <= reach);
