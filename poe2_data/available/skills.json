@@ -7173,6 +7173,9 @@
    "duration_ms": null,
    "projectile_collision": null,
    "weapons": null,
+   "flags": [
+    "kill_enemy_on_hit_if_under_10%_life"
+   ],
    "meta_support": null,
    "csd": "data/statdescriptions/specific_skill_stat_descriptions/summon_mist_raven.csd"
   },
@@ -8140,7 +8143,8 @@
    "projectile_collision": null,
    "weapons": null,
    "flags": [
-    "cannot_cancel_skill_before_contact_point"
+    "cannot_cancel_skill_before_contact_point",
+    "kill_enemy_on_hit_if_under_10%_life"
    ],
    "meta_support": null,
    "csd": "data/statdescriptions/specific_skill_stat_descriptions/reap.csd"
@@ -8960,7 +8964,8 @@
     "Quarterstaves"
    ],
    "flags": [
-    "global_always_hit"
+    "global_always_hit",
+    "kill_enemy_on_hit_if_under_10%_life"
    ],
    "parts": {
     "CrushingFearNovaPlayer": {
@@ -35150,6 +35155,7 @@
    "weapons": null,
    "flags": [
     "cannot_cancel_skill_before_contact_point",
+    "kill_enemy_on_hit_if_under_10%_life",
     "never_ignite"
    ],
    "part": {
@@ -83848,7 +83854,8 @@
     "Quarterstaves"
    ],
    "flags": [
-    "global_always_hit"
+    "global_always_hit",
+    "kill_enemy_on_hit_if_under_10%_life"
    ],
    "meta_support": null,
    "csd": "data/statdescriptions/specific_skill_stat_descriptions/killing_palm.csd"
@@ -132941,7 +132948,8 @@
     "Spears"
    ],
    "flags": [
-    "global_always_hit"
+    "global_always_hit",
+    "kill_enemy_on_hit_if_under_10%_life"
    ],
    "meta_support": null
   },

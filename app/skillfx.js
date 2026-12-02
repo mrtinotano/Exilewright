@@ -183,7 +183,7 @@ export function profile(gem, d = {}) {
     name, kind, el, els, attack, spell, dur, applies, consumes, bonus, ground, spend, gain, corpse, channel,
     spendOne: /\bconsumes? an? \[Charges\|/i.test(desc),   // its text: "Consumes a Frenzy Charge", not all of them
     toggle: ['herald', 'aura', 'meta', 'minion'].includes(kind),
-    culls: /\[CullingStrike\|Cull(?:ing)?\] (?:enemies|range)/i.test(desc), merges: /\[Merging\|/.test(desc), leaves, infuses, stages: has('GainsStages', 'PerfectTiming'), perfect: has('PerfectTiming'),
+    culls: /\[CullingStrike\|Cull(?:ing)?\] (?:enemies|range)/i.test(desc) || !!d.flags?.includes('kill_enemy_on_hit_if_under_10%_life'), merges: /\[Merging\|/.test(desc), leaves, infuses, stages: has('GainsStages', 'PerfectTiming'), perfect: has('PerfectTiming'),   // culls: Reap's implicit Culling Strike too
     slams: has('Slam'), plant: has('Plant'), wind: has('Wind'), projectile: has('Projectile'), fan: has('Slam') && has('Projectile'), ballista: has('TotemsAreBallistae'),
     // a buff that makes the next skill repeat: Barrage (bow / crossbow attacks) or Unleash (spells)
     repeats: has('ModifiesNextSkill') && !els.length ? (tag('dexterity') ? 'barrageable' : tag('intelligence') ? 'unleashable' : null) : null,
