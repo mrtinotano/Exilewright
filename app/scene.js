@@ -11151,13 +11151,34 @@ export function initScene(el, api) {
   function agonyEnds(d) { const A = d.agony; d.agony = null; if (A.n > 0) { iaBoom(d.pos); damage(d, A.n, { ...A.S, src: 'agony' }, false, true); } }
   // Ritual Sacrifice: a Rare (or Unique) monster's corpse at the cursor is consumed, else you stab yourself for its share
   // of your life; either way its buff, for its duration: the monster's modifiers, or a single random monster modifier
-  // (as Headhunter's, shrineOn)
+  // (as Headhunter's, shrineOn), from its contact (ritual_sacrifice.atl: on a corpse stab_corpse, its contact at 3.032 of
+  // 4; on yourself draw_blood, at 0.775 of 1.5). Its look: a dagger in your hand glowing red (dagger_glow 2 / 0.271 / 0.1,
+  // from 0.6 / 0.225); on a corpse, the corpse lit red (corpseSelection 6 / 0.3 / 0.3) and from 1.05 (corpse_stab.pet) 16
+  // ribbons of blood gathering to you for 1-1.5 s (gather_blood 1 / 0.03 / 0.03), its beam for 0.35 s, a shimmer and its
+  // glow for 2 s (1 / 0.536 / 0.2), the corpse melting as it is consumed (consume_corpse); on yourself from 0.7
+  // (hand_slice.pet) 4 ribbons of blood from your hand and a shimmer; either way the buff gained (gain_buff: you glow
+  // 3 / 1.32 / 0.6, streaks for 0.1-0.2 s, 1.25 / 0.67 / 0.25). note: each animation's share of its cast time is
+  // its share of the animation's own length; the counts and sizes are the scene's
+  const RSC = { dagger: 0xff673f, corpse: 0xff3f3f, blood: 0xff3030, beam: 0xff3f3f, glow: 0xffc17c, buff: 0xffb17c, streak: 0xffc17c };
   K.sacrifice = S => {
-    const d = corpseAt(S.at, Math.max(S.A, SIM.snap)), rare = d && POWER[d.stat.rarity] >= POWER.rare;
-    if (rare) eat(d, 'blood'); else { me.life = Math.max(1, me.life - me.maxL * S.dmg.stats['head_hunt_%_life_to_remove_on_self_stab'] / 100); fx.emit(10, { p: { x: pp.x, y: 1.1, z: pp.z }, v: 1.5, up: 1, life: .4, size: .14, c: 'blood' }); }
-    const own = MON_MODS.filter(x => !x.aura?.foe), one = own[Math.floor(Math.random() * own.length)];
-    (me.hh ||= []).push({ stats: rare ? d.stat.rare : one?.stats || {}, until: time + durOf(S) }); shC.at = -99;
-    setBuff({ label: S.label, name: S.name, c: css('blood'), s: durOf(S) });
+    const d0 = corpseAt(S.at, Math.max(S.A, SIM.snap)), on = d0 && POWER[d0.stat.rarity] >= POWER.rare && d0, U = useTime(S), k = on ? U / 4 : U / 1.5;
+    later((on ? .6 : .225) * k, () => { thing(new THREE.Group(), (on ? 3.6 - .6 : 1.35 - .225) * k, { tick() { if (Math.random() < .5) fx.glow(hand(), .35, RSC.dagger, .1, 2.4); } }); });   // its dagger
+    if (on) {
+      const lit = fx.decal(on.pos, .9, 'soft', RSC.corpse, { a: .5, k: 1.8, pulse: 5 }); later(3.032 * k, () => lit.remove());
+      later(1.05 * k, () => { if (on.corpse <= 0) return; const q = { x: on.pos.x, y: .5, z: on.pos.z };
+        for (let i = 0; i < 16; i++) later(rnd(0, .5), () => fx.streak(V(q.x + rnd(-.4, .4), q.y, q.z + rnd(-.4, .4)), player.chest.getWorldPosition(V()), RSC.blood, rnd(1, 1.5), .03, 1.2));
+        fx.pillar(on.pos, .15, 1.4, RSC.beam, .35, 2.4); fx.ball(q, .5, RSC.glow, .3, 1.6); fx.glow(q, 1.2, RSC.glow, 2, 2); });
+    } else later(.7 * k, () => { const h = hand(); fx.ball(h, .3, RSC.glow, .3, 1.6);
+      fx.emit(4, { p: h, r: .05, v: .6, up: -.6, life: rnd(1, 2), size: .06, c: RSC.blood, c2: 'blood', g: 6, drag: 1 }); });
+    later((on ? 3.032 : .775) * k, () => {
+      const rare = on && on.corpse > 0;
+      if (rare) eat(on, 'blood'); else { me.life = Math.max(1, me.life - me.maxL * S.dmg.stats['head_hunt_%_life_to_remove_on_self_stab'] / 100); fx.emit(10, { p: hand(), v: 1.5, up: 1, life: .4, size: .14, c: 'blood' }); }
+      const own = MON_MODS.filter(x => !x.aura?.foe), one = own[Math.floor(Math.random() * own.length)];
+      (me.hh ||= []).push({ stats: rare ? on.stat.rare : one?.stats || {}, until: time + durOf(S) }); shC.at = -99;
+      setBuff({ label: S.label, name: S.name, c: css('blood'), s: durOf(S) });
+      const c = player.chest.getWorldPosition(V()); fx.glow(c, 1.4, RSC.buff, .6, 2.2);
+      fx.emit(rare ? 24 : 12, { p: c, r: .4, v: 3, life: rnd(.1, .2), size: .06, c: RSC.streak, c2: 'white', k: 2.6, drag: 1 });
+    });
   };
   // Iron Ward: while on, it stores its share of the physical damage your armour mitigates, up to its most; used, a nova of
   // that stored damage, its area more by how full it is. note: the stored damage as it is, not scaled by the skill's modifiers
