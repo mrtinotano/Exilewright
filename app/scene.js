@@ -13117,6 +13117,30 @@ export function initScene(el, api) {
   const PLATES = { normal: 1, magic: 2, rare: 5, unique: 10 }, plating = () => onS('Scavenged Plating')?.dmg.stats;
   const plates = () => (me.plates = (me.plates || []).filter(p => p.until > time)).reduce((n, p) => n + p.n, 0);
   function scavenge(d) { const S = onS('Scavenged Plating'); if (S) { (me.plates ||= []).push({ n: PLATES[d.stat.rarity] || 1, until: time + durOf(S) }); say(`${S.label}: ${plates()}`, 'dust'); } }
+  // Its look (scavenged_plating_stack: thornsPlate.epk; no tutorial video): while you have stacks, 18 shards of scrap
+  // armour stuck about you (thornPlate.pet: scrapArmourShards.sm, rusted, its edges glowing 5 / 2.32 / 0.72) and metal dust
+  // falling off you for 1.5-4 s (thornShards.pet); your thorns striking (ScavengedPlateReflectEffect:
+  // retaliation_Shrapnels.epk) a burst of shrapnel off you for 0.1-0.2 s (reckoningMetal 4 / 2.34 / 1.2). note: the shards
+  // are the scene's flat plates, where they sit the scene's; their count does not grow with the stacks
+  const SPL = { glow: 0xffb56a, metal: 0x5e4030, shrap: 0xffc995 };   // metal: scrapArmour_clr's rust
+  let spShards = null;
+  function spLook(dt) {
+    const on = tog['Scavenged Plating'] && plates() > 0;
+    if (on && !spShards) {
+      const m = new THREE.MeshStandardMaterial({ color: SPL.metal, metalness: .8, roughness: .4, emissive: SPL.glow, emissiveIntensity: .08 });
+      spShards = [...Array(18)].map(() => { const g = new THREE.Mesh(new THREE.BoxGeometry(rnd(.08, .16), rnd(.1, .2), .02), m); g.userData.o = [rnd(TAU), rnd(.45, 1.5), rnd(.2, .28), rnd(TAU)]; scene.add(g); return g; });
+      fx.emit(18, { p: { x: pp.x, y: 1, z: pp.z }, r: .6, v: -1.2, life: .3, size: .04, c: SPL.glow, c2: 'white', k: 2.2 });   // drawn onto you
+    }
+    if (!on && spShards) { const m = spShards[0].material; spShards.forEach(g => { scene.remove(g); g.geometry.dispose(); }); m.dispose(); spShards = null; }
+    if (!spShards) return;
+    for (const g of spShards) { const [a, y, r, t] = g.userData.o, A = a + facing; g.position.set(pp.x + Math.sin(A) * r, y, pp.z + Math.cos(A) * r); g.rotation.set(t, A, t * .5); }
+    if (Math.random() < dt * 6) fx.emit(1, { p: { x: pp.x, y: rnd(.5, 1.5), z: pp.z }, r: .25, v: .1, up: -.2, life: rnd(1.5, 4), size: .02, c: SPL.metal, k: 1.4, g: 1.5, drag: 1 });   // its dust
+  }
+  function spShrapnel(d) {
+    const q = { x: pp.x, y: 1, z: pp.z };
+    fx.glow(q, .8, SPL.shrap, .15, 2.6);
+    fx.emit(24, { p: q, dir: V(d.pos.x - pp.x, .2, d.pos.z - pp.z), r: .35, v: 6, life: rnd(.1, .2), size: .08, c: SPL.shrap, c2: 'white', k: 2.6, drag: 1 });
+  }
   function thornsOf() {
     const T = sheet().thorns || { hits: {} }, N = buffs.find(b => b.thorns), hits = { ...T.hits }, SP = plating(), n = SP && plates();
     if (N) hits.cold = N.thorns.map((x, k) => x * (T.thornsX || 1) + (T.hits.cold?.[k] || 0));
@@ -13287,6 +13311,7 @@ export function initScene(el, api) {
   }
   function retaliate(d) {
     const D = thornsOf(); if (!D || d.dead) return;
+    if (tog['Scavenged Plating'] && plates() > 0) spShrapnel(d);
     fx.emit(10, { p: { x: pp.x, y: 1, z: pp.z }, dir: V(d.pos.x - pp.x, 0, d.pos.z - pp.z), v: 3, life: .25, size: .1, c: 'dust', c2: 'white', drag: 2 });
     hit(d, thornX(D, t('Thorns')), { noPay: true }); me.quill = me.barbs = 0;
     if (sheet().thornsLeech) leechIn('life', Object.values(D.hits).reduce((t, [a, b]) => t + (a + b) / 2, 0) * sheet().thornsLeech / 10000);   // Belly of the Beast: life leech from thorns
@@ -13963,7 +13988,7 @@ export function initScene(el, api) {
     const W = c.ward || 0; if (W !== me.maxW) { me.ward = me.maxW ? me.ward / me.maxW * W : W; me.maxW = W; }
     if (me.ward < W && !(time < me.reprieve?.until)) me.ward = Math.min(W, me.ward + W * WARD_REGEN / 100 * dt);   // none while Runic Reprieve is on; overflowed ward stays
     if (me.heat && time - me.heatAt > c.heat.delay) me.heat = Math.max(0, me.heat - dt / c.heat.rate);   // Heat cools off
-    leylines(dt); bells(dt); resonance(dt); withering(dt); mirrors(dt); fate(); jade(dt); if (me.locust && !me.sprint && time - me.locustAt > (onS("Queen's Procession")?.dmg.stats.active_skill_heavy_stun_decay_after_action_delay_ms ?? 0) / 1000) me.locust = 0; qpLook(dt); robLook(dt); rqLook(dt); rrLook(dt); rtLook(dt); sfLook(dt); rmTick(dt); boils(); heartIce(); attrition(dt); malice(); regulation();
+    leylines(dt); bells(dt); resonance(dt); withering(dt); mirrors(dt); fate(); jade(dt); if (me.locust && !me.sprint && time - me.locustAt > (onS("Queen's Procession")?.dmg.stats.active_skill_heavy_stun_decay_after_action_delay_ms ?? 0) / 1000) me.locust = 0; qpLook(dt); robLook(dt); rqLook(dt); rrLook(dt); rtLook(dt); sfLook(dt); spLook(dt); rmTick(dt); boils(); heartIce(); attrition(dt); malice(); regulation();
     if (time < me.wildUntil) me.life = Math.max(1, me.life - me.maxL * me.wildLoss / 100 / 60 * dt);   // Savage Fury's frenzy
     const TRF = onS('Temporal Rift')?.dmg?.stats;
     if (TRF && time - (me.riftAt ?? -99) >= TRF.temporal_rift_snapshot_interval / 1000) {
