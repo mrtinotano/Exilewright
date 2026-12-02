@@ -6979,6 +6979,37 @@ export function initScene(el, api) {
       last = a;
     } });
   }
+  // Refutation's look (runic_fortress.atl, supports/runicsupports/runicfortress; by its use time; no video): blue ribbons
+  // gather on your hand until 0.54 (fortress_surge_charge: 8 for 0.3-0.5 s; fortress_onact: a ring for 1 s); at 0.44 your
+  // skin is lit blue until 3 (fortress_character_pass.epk) and at 0.47 it surges off your hand (fortress_surge: shimmer for
+  // 1 s, rune embers for 0.5-1.5 s, wisps spiralling up for 1.5-2.5 s); a hit it blocks flashes your skin (hitskin.epk)
+  // and sparks between you and its attacker (fortress_hit: shimmer for 0.35 s, embers for 0.5-1.5 s); it fades off your
+  // skin as it ends (BuffVisuals runic_fortress: its FadeOutEffect). Colours: their look-ups. note: the counts and sizes
+  // are the scene's
+  const RFX = { ribbon: 0x6fbdff, ember: 0xadf2ff, skin: 0x6a9dff, hit: 0x4ca4ff, flash: 0x5470ff, wave: 0x83beff, fade: 0x4c9bff };
+  function rfCast(S, st, w) {
+    const U = useTime(S), R = me.refute = { S, until: time + durOf(S), st, stun: (1 + st['runic_fortress_stun_threshold_+%_final'] / 100) * (1 + Math.floor(w / 10) * (st['runic_fortress_stun_threshold_+%_final_per_10_ward_spent'] || 0) / 100) };
+    setBuff({ label: S.label, name: S.name, c: css('cold'), s: durOf(S), refute: true });
+    thing(new THREE.Group(), .54 * U, { tick(dt) { const h = hand();   // its charge
+      if (Math.random() < dt * 40) fx.streak(h.clone().add(V(rnd(-.4, .4), rnd(-.2, .4), rnd(-.4, .4))), h, RFX.ribbon, rnd(.3, .5), .03, .5); } });
+    { const h = hand(); fx.ring({ x: h.x, z: h.z }, .05, .5, RFX.ember, 1, { a: .7, y: h.y }); }
+    later(.44 * U, () => { me.skin = { at: time, hex: RFX.skin, dur: 2.56 * U }; });
+    later(.47 * U, () => { const h = hand();   // its surge
+      fx.glow(h, .35, RFX.wave, 1, 2);
+      fx.emit(16, { p: h, r: .15, v: 1, up: .4, life: rnd(.5, 1.5), size: .04, c: RFX.ember, c2: 'white', k: 2.4, drag: 1.5 });
+      fx.emit(10, { p: { x: pp.x, y: .4, z: pp.z }, r: .5, v: .2, up: 1, life: rnd(1.5, 2.5), size: .06, c: RFX.ember, k: 2, drag: .5 }); });
+    later(durOf(S), () => { if (me.refute === R) rfOff(); });
+  }
+  function rfOff() {   // it ends: worn off, or you were Heavy Stunned
+    me.refute = null; buffs = buffs.filter(b => !b.refute);
+    me.skin = { at: time, hex: RFX.fade, dur: .5 };
+  }
+  function rfHit(d) {   // a hit it blocked
+    const l = dist(d.pos, pp) || 1, q = V(pp.x + (d.pos.x - pp.x) / l * .5, 1.1, pp.z + (d.pos.z - pp.z) / l * .5);
+    me.skin = { at: time, hex: RFX.hit, dur: .35 };
+    fx.glow(q, .5, RFX.flash, .35, 2.6);
+    fx.emit(10, { p: q, r: .1, v: 1.5, up: .4, life: rnd(.5, 1.5), size: .04, c: RFX.ember, c2: 'white', k: 2.4, drag: 2 });
+  }
   const MACE = { glow: 0xffbb80, edge: 0xffe6cc };
   function maceSwing(S, dx, dz) {
     const r = meleeR(S) + SIM.body, half = (S.name === 'Quarterstaff Strike' || player.family() === 'two' ? 220 : 180) * Math.PI / 360;
@@ -8220,8 +8251,9 @@ export function initScene(el, api) {
         });
         return; }
       // Refutation: spends all your Runic Ward; for its duration you Block every blockable hit and Parry its attacker
-      // (activeBlock), with its less Stun Threshold, less by its more per 10 Ward spent (hurt)
-      if (st['runic_fortress_stun_threshold_+%_final'] != null) { const w = me.ward; spendWard(w); me.refute = { until: time + durOf(S), st, stun: (1 + st['runic_fortress_stun_threshold_+%_final'] / 100) * (1 + Math.floor(w / 10) * (st['runic_fortress_stun_threshold_+%_final_per_10_ward_spent'] || 0) / 100) }; return say(t('{0} active', S.label), 'gold'); }
+      // (activeBlock), and cannot be Light Stunned, the hits you block building up Heavy Stun against your Stun Threshold
+      // with its less, less by its more per 10 Ward spent, its cost's too (ailed); Heavy Stunned, you lose it (suffer)
+      if (st['runic_fortress_stun_threshold_+%_final'] != null) { const w = (S.wardPaid || 0) + me.ward; spendWard(me.ward); rfCast(S, st, w); return say(t('{0} active', S.label), RFX.skin); }
       // Rain of Blades: for its duration its blades fall on the enemies your projectile attacks hit (hit)
       if (st['triggered_rain_of_blades_%'] != null) { me.blades = { until: time + durOf(S), S }; robBuff(); return say(t('{0} active', S.label), 'gold'); }
       // Emergency Reload: every clip reloaded, and your crossbow ammunition's bolts deal its more damage for its duration (use)
@@ -12768,7 +12800,7 @@ export function initScene(el, api) {
   function activeBlock(d, a) {
     if (frozen() || me.st.stun > 0) return false;   // not while Stunned or Frozen (keywords.json Block)
     const P = time < me.parry?.until && me.parry.S, R = time < me.raised?.until && me.raised, RF = time < me.refute?.until && me.refute.st;
-    if (RF) { weaken(d, sheet().uEv?.parryWeak || 0); me.parryAt = time; d.parried = { more: RF['base_parry_buff_damage_taken_+%_final_to_apply'] * (1 + (sheet().parryMag || 0) / 100), until: time + RF.base_parry_duration_ms / 1000 * (sheet().parryTime || 1) }; blocked(d); return true; }
+    if (RF) { weaken(d, sheet().uEv?.parryWeak || 0); me.parryAt = time; d.parried = { more: RF['base_parry_buff_damage_taken_+%_final_to_apply'] * (1 + (sheet().parryMag || 0) / 100), until: time + RF.base_parry_duration_ms / 1000 * (sheet().parryTime || 1) }; blocked(d, true); rfHit(d); const est = wouldTake(sheet(), a); ailed(d, est, est, 'heavy', me.refute.S); return true; }
     if (!P && !R) return false;
     if (P) {
       const st = P.dmg.stats, far = (a.shape === 'projectile' ? st.base_maximum_active_block_distance_for_projectiles : st.base_maximum_active_block_distance_for_non_projectiles) / 10 * (1 + (sheet().parryRange || 0) / 100), l = dist(d.pos, pp) || 1;
@@ -12908,7 +12940,7 @@ export function initScene(el, api) {
     if (immune(a) || sheet().oneDmgAil && DMG_AIL.includes(a) && DMG_AIL.some(k => me.st[k] > 0)) return;   // the tree's: no damaging ailment while you have one
     if (time < me.prev?.[a]) return;   // Shackles of the Wretched: not again for its time after one
     if (sheet().ailPrevent?.[a]) (me.prev ||= {})[a] = time + sheet().ailPrevent[a] / 1000;
-    if (a === 'stun') { me.stunAt = time; if (o.heavy) { me.heavyAt = time; me.heavyEnd = time + s; } if (Math.random() * 100 < (sheet().volOnStun || 0)) { gainVol(1); } const EB = time < me.use?.until && me.use.S.dmg?.sum?.support_no_energy_shield_recharge_delay_for_duration_ms_on_stunned; if (EB) me.ebarT = time + EB / 1000; }   // "if you haven't been Stunned Recently"; Volatility when Stunned; Energy Barrier: stunned while using it, no recharge delay for its time
+    if (a === 'stun') { me.stunAt = time; if (o.heavy) { me.heavyAt = time; me.heavyEnd = time + s; if (time < me.refute?.until) rfOff(); } if (Math.random() * 100 < (sheet().volOnStun || 0)) { gainVol(1); } const EB = time < me.use?.until && me.use.S.dmg?.sum?.support_no_energy_shield_recharge_delay_for_duration_ms_on_stunned; if (EB) me.ebarT = time + EB / 1000; }   // "if you haven't been Stunned Recently"; Volatility when Stunned; Energy Barrier: stunned while using it, no recharge delay for its time
     const fresh = !(me.st[a] > 0); me.st[a] = Math.max(me.st[a] || 0, s);
     if (fresh && a === 'stun' && recOn('stunned')) { const n = me.maxL * recOn('stunned') / 100; me.recoup.push({ k: 'life', left: n, rate: n }); }   // over a second
     if (o.mag) me.mag[a] = fresh ? o.mag : Math.max(me.mag[a] || 0, o.mag);
@@ -12972,12 +13004,12 @@ export function initScene(el, api) {
       // its damage but the cold (keywords.json Cold) at the player's scale (GameConstants), against your stun threshold with the
       // skill's own (Parry's less, Runic Reprieve's increased) and Unbreakable's and Styrn's Mountain's more while using it
       if (blockS) { const own = blockS.dmg?.stats || {}, U = blockS.dmg?.sum || {}, f = k => 1 + (k || 0) / 100;
-        build('stun', (hard - (dealt.cold || 0) * X) * PL.HeavyStunDamageScale, D.stun * stunIf(D) * f(own['stun_threshold_+%_final_while_performing_action']) * f(own['active_skill_stun_threshold_+%_while_performing_action']) * f(U['support_stability_heavy_stun_threshold_+%_final_while_performing_action']) * f(U['support_knights_legacy_heavy_stun_threshold_+%_final_while_performing_action']), (D.heavy || DUR.stun) * D.dur.stun, { heavy: true });
+        build('stun', (hard - (dealt.cold || 0) * X) * PL.HeavyStunDamageScale, D.stun * stunIf(D) * f(own['stun_threshold_+%_final_while_performing_action']) * f(own['active_skill_stun_threshold_+%_while_performing_action']) * f(U['support_stability_heavy_stun_threshold_+%_final_while_performing_action']) * f(U['support_knights_legacy_heavy_stun_threshold_+%_final_while_performing_action']) * (blockS === me.refute?.S ? Math.max(0, me.refute.stun) : 1), (D.heavy || DUR.stun) * D.dur.stun, { heavy: true });
         if (stunOnly === 'heavy') return; }
       // with your Shield raised: Raise Shield's own more light stun threshold, doubled by Dionadair; Runefather's Boasts add theirs
       const RSH = time < me.raised?.until ? (sheet().raisedStun || 1) * (1 + (me.raised.S.dmg?.stats?.['active_block_light_stun_threshold_+%_final'] || 0) / 100) : 1;
-      const stunChance = D.stun ? Math.min(100, hard / ((D.stun + (me.boast || 0) * (1 + (D.stunIf?.inc || 0) / 100)) * RSH * (1 + me.rage * (sheet().stunPerRage || 0) / 100) * (time < me.mountUntil ? 1 + sheet().mountain.stun / 100 : 1) * (time < me.refute?.until ? Math.max(0, me.refute.stun) : 1) * stunIf(D) * (1 + GAME.player_light_stun_repeat_pct * me.stuns.length / 100) * (time < me.use?.until ? (1 + (me.use.S.dmg?.sum?.['support_unbreakable_light_stun_threshold_+%_final_while_performing_action'] || 0) / 100) * (1 + (me.use.S.dmg?.stats?.['active_skill_stun_threshold_+%_while_performing_action'] || 0) / 100) /* the skill's own while using it: Rolling Slam, Furious Slam */ : 1) * (charge ? 1 + (base(charge.i)?.dmg?.sum?.['support_steadfast_stun_threshold_+%_final_while_channelling'] || 0) / 100 : 1)) * 100) : 0;   // more threshold with Mountain's Teachings
-      if (!frozen() && !sheet().unwavering && !sheet().noLightStun && !(sheet().noStunDeflected && me.dflAt === time) && !(sheet().noStunRecent && time - (me.stunAt ?? -99) <= RECENT) && !(sheet().noStunCalm && me.struck.length < 2) && stunChance >= GAME.player_light_stun_min && roll(stunChance) && can('stun')) {
+      const stunChance = D.stun ? Math.min(100, hard / ((D.stun + (me.boast || 0) * (1 + (D.stunIf?.inc || 0) / 100)) * RSH * (1 + me.rage * (sheet().stunPerRage || 0) / 100) * (time < me.mountUntil ? 1 + sheet().mountain.stun / 100 : 1) * stunIf(D) * (1 + GAME.player_light_stun_repeat_pct * me.stuns.length / 100) * (time < me.use?.until ? (1 + (me.use.S.dmg?.sum?.['support_unbreakable_light_stun_threshold_+%_final_while_performing_action'] || 0) / 100) * (1 + (me.use.S.dmg?.stats?.['active_skill_stun_threshold_+%_while_performing_action'] || 0) / 100) /* the skill's own while using it: Rolling Slam, Furious Slam */ : 1) * (charge ? 1 + (base(charge.i)?.dmg?.sum?.['support_steadfast_stun_threshold_+%_final_while_channelling'] || 0) / 100 : 1)) * 100) : 0;   // more threshold with Mountain's Teachings
+      if (!frozen() && !sheet().unwavering && !sheet().noLightStun && !(time < me.refute?.until) && !(sheet().noStunDeflected && me.dflAt === time) && !(sheet().noStunRecent && time - (me.stunAt ?? -99) <= RECENT) && !(sheet().noStunCalm && me.struck.length < 2) && stunChance >= GAME.player_light_stun_min && roll(stunChance) && can('stun')) {
         if (sheet().stunBlind) d.st.blind = Math.max(d.st.blind || 0, BLIND.time);   // the tree's: Blind the enemy that stuns you
         me.stuns.push(time); suffer('stun', GAME.player_light_stun_ms / 1000 * D.dur.stun * (1 + (A['base_stun_duration_+%'] || 0) / 100));
       }
