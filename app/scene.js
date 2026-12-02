@@ -7303,6 +7303,60 @@ export function initScene(el, api) {
     }
     me.ramp.S = S; me.ramp.until = Math.max(time + SIM.channelTick * 2, me.ramp.from + me.ramp.min);
   }
+  // Shield Charge (channel_shield_charge, its text): channelled, you charge towards where you aim at its movement speed (a
+  // tenth of a metre a second), your Shield raised so you Block every blockable hit (activeBlock), for at least its
+  // minimum channel time; let go, you run on its extra distance, slowing down. Crashing into an enemy on your way stops
+  // the charge: a hit to the enemies in its area, more by the distance you ran (its most at your travel range), and its
+  // final cone part to the ones you crashed into; run your whole range and its hits build up more Stun. Ending without a
+  // crash, nothing. Its look (shield_shield_charge; its tutorial video): as you start a flash off the shield for 0.1 s
+  // (wind_flash 1 / 0.74 / 0.5 by 15 / 10.3 / 6); running, your shield aglow (shield_glow_pass 1 / 0.88 / 0.7 by 5 / 4.6
+  // / 4), the wind parted before it (run_wind: a cone, slices of wind for 1.2-1.5 s) and at each stride a footprint (a
+  // pulse for 0.36-0.64 s, a ring for 0.18 s, smoke for 2.5-3.5 s); the crash (impact_cone, impact_circle) a spike for
+  // 0.15 s, a wave for 0.3 s (1 / 0.77 / 0.55 by 3), a shimmer swelling for 0.085 s, 256 embers for 0.6-1.2 s, 100
+  // glints for 1-1.5 s, dust for 1.2-1.8 s (0.3 / 0.28 / 0.27) and the ground cracked for 12 s. note: how it slows down,
+  // a stride's length and the embers' orange (the video's) are the scene's; enemies in the way are not pushed aside
+  const SHC = { flash: 0xffd8aa, glow: 0xfff1da, wind: 0xffeeee, wave: 0xffe3c4, ember: 0xffa64d, glint: 0xfff1da, dust: 0x96918d, smoke: 0xc8c8c8, crack: 0x1a1410 };
+  function shcCharge(S) {
+    const st = S.dmg.stats;
+    if (!me.shch) { me.shch = { from: time, run: 0, min: st.base_minimum_channel_time_ms / 1000, step: 0, ux: S.dx, uz: S.dz }; const q = shcFront(); fx.flash(q, SHC.flash, 4, .1, 3); fx.glow(q, .5, SHC.flash, .1, 2.6); }
+    const C = me.shch; C.S = S; C.until = Math.max(time + SIM.channelTick * 2, C.from + C.min); if (S.dx || S.dz) { C.ux = S.dx; C.uz = S.dz; }   // towards where you aim as you hold it
+    me.raised = { ...me.raised, S, until: C.until };
+  }
+  const shcFront = () => ({ x: pp.x + Math.sin(facing) * .45, y: 1.1, z: pp.z + Math.cos(facing) * .45 });
+  function shcTick(dt) {
+    const C = me.shch; if (!C) return;
+    const S = C.S, st = S.dmg.stats, v = st.shield_charge_base_movement_speed / 10, SE = st.shield_charge_extra_distance / 10, held = time < C.until;
+    if (!held && C.left == null) C.left = SE;   // let go: its run on
+    const d = dummies.find(e => !e.dead && dist(e.pos, pp) <= 1 + SIM.body);
+    if (d) return shcCrash(C, d);
+    const step = held ? v * dt : Math.min(C.left, v * Math.max(.25, C.left / SE) * dt);
+    if (!held && (C.left -= step) <= 0) { me.shch = null; me.raised = { ...me.raised, until: time }; return; }
+    pp.x += C.ux * step; pp.z += C.uz * step; C.run += step; facing = Math.atan2(C.ux, C.uz); castAt = time;
+    const q = shcFront();   // its look while running
+    fx.glow(q, .35, SHC.glow, .08, 2.2);
+    if (Math.random() < dt * 25) fx.emit(1, { p: q, r: .3, h: .5, dir: V(-C.ux * 3, 0, -C.uz * 3), life: rnd(1.2, 1.5) * .3, size: .05, c: SHC.wind, c2: 'white', k: 1.4, drag: 3 });   // its slices of wind
+    if ((C.step -= step) <= 0) { C.step = .9; const f = { x: pp.x, z: pp.z };   // a stride's footprint
+      fx.ring(f, .05, .35, SHC.wave, rnd(.36, .64), { a: .5, y: .03 }); fx.glow({ x: f.x, y: .05, z: f.z }, .3, SHC.glow, .18, 1.6);
+      fx.emit(1, { p: { x: f.x, y: .1, z: f.z }, r: .1, v: .1, up: .2, life: rnd(2.5, 3.5), size: .35, grow: 1.8, c: SHC.smoke, smoke: true, a: .2, drag: 1 }); }
+  }
+  function shcCrash(C, d) {
+    const S = C.S, st = S.dmg.stats, at = { x: pp.x, z: pp.z }, far = st['base_additional_damage_from_distance_+%_final'] || 0;
+    const k = Math.min(1, C.run / (sh(S).travel ?? SIM.travelRange)), Y = { ...S, mult: S.mult * (1 + far * k / 100) }, X = partOf(S, 'ShieldChargeFinalConePlayer');
+    const FS = k >= 1 && st['shield_charge_hit_damage_stun_multiplier_when_fully_charged_+%_final'], so = FS ? { stunX: 1 + FS / 100 } : {};
+    me.shch = null; me.raised = { ...me.raised, until: time };
+    shcImpact(at, d, S.A);
+    area(at, S.A, Y, so); if (X && !d.dead) hit(d, { ...X, mult: Y.mult }, so);
+  }
+  function shcImpact(c, d, R) {
+    const ux = d.pos.x - c.x, uz = d.pos.z - c.z, l = Math.hypot(ux, uz) || 1, q = { x: c.x + ux / l * .6, y: .9, z: c.z + uz / l * .6 };
+    fx.flash(q, SHC.flash, 3, .15, 3); fx.glow(q, .6, SHC.glow, .15, 1.8); fx.ball(q, .35, SHC.glow, .085, .5);   // its spike and shimmer
+    fx.ring(c, .2, R, SHC.wave, .3, { a: .5, k: 1.6 });
+    fx.emit(256, { p: q, r: .2, v: R * 2.5, dir: V(ux / l * 3, 1, uz / l * 3), life: rnd(.6, 1.2), size: .025, c: SHC.ember, c2: 'white', k: 2.4, g: 4, drag: 1.5 });
+    fx.emit(100, { p: q, r: R * .3, v: .6, up: .5, life: rnd(1, 1.5), size: .02, c: SHC.glint, c2: 'white', k: 2.2, drag: 1.5 });
+    fx.emit(20, { p: { x: c.x, y: .3, z: c.z }, r: R * .3, v: R * .8, flat: true, life: rnd(1.2, 1.8), size: .6, grow: 2, c: SHC.dust, smoke: true, a: .35, drag: 1.5 });
+    const D = fx.decal({ x: q.x, z: q.z }, R * .5, 'cracks', SHC.crack, { dark: true, a: .7 }); later(12, () => D.remove());
+    shake = Math.max(shake, .15);
+  }
   function rmTick(dt) {
     const R = me.ramp; if (!(time < R?.until)) return;
     const dx = cursor.x - pp.x, dz = cursor.z - pp.z, l = Math.hypot(dx, dz), ux = l > .01 ? dx / l : Math.sin(facing), uz = l > .01 ? dz / l : Math.cos(facing);
@@ -8237,10 +8291,8 @@ export function initScene(el, api) {
     travel(S) {
       if (S.name === 'Rampage') return rampage(S);
       if (S.name === 'Gathering Storm') return gStorm(S);
+      if (S.name === 'Shield Charge') return shcCharge(S);
       if (S.name === 'Molten Crash' && !S.src && me.form !== S.name) mcShift();   // shifting into its monstrosity
-      // Shield Charge: it crashes into the first enemy on its path and stops there, its more damage from the distance
-      // travelled (up to its most at its full range), its final cone part too; it runs on its extra distance past where
-      // you aimed (note: as a straight run on, its slowing down is not simulated)
       const SE = (S.dmg?.stats?.shield_charge_extra_distance || 0) / 10;
       const P = S.P, to = SE ? { x: S.at.x + S.dx * SE, z: S.at.z + S.dz * SE } : S.at, from = { x: pp.x, z: pp.z }, far = S.dmg?.stats?.['base_additional_damage_from_distance_+%_final'], crash = far != null;
       me.leapK = Math.min(1, dist(from, to) / (sh(S).travel ?? SIM.travelRange));   // the share of its range it travels (useTime: Leap Slam's and Molten Crash's seconds added by distance)
@@ -14155,7 +14207,7 @@ export function initScene(el, api) {
     const W = c.ward || 0; if (W !== me.maxW) { me.ward = me.maxW ? me.ward / me.maxW * W : W; me.maxW = W; }
     if (me.ward < W && !(time < me.reprieve?.until)) me.ward = Math.min(W, me.ward + W * WARD_REGEN / 100 * dt);   // none while Runic Reprieve is on; overflowed ward stays
     if (me.heat && time - me.heatAt > c.heat.delay) me.heat = Math.max(0, me.heat - dt / c.heat.rate);   // Heat cools off
-    leylines(dt); bells(dt); resonance(dt); withering(dt); mirrors(dt); fate(); jade(dt); if (me.locust && !me.sprint && time - me.locustAt > (onS("Queen's Procession")?.dmg.stats.active_skill_heavy_stun_decay_after_action_delay_ms ?? 0) / 1000) me.locust = 0; qpLook(dt); robLook(dt); rqLook(dt); rrLook(dt); rtLook(dt); sfLook(dt); spLook(dt); scavLook(dt); rmTick(dt); boils(); heartIce(); attrition(dt); malice(); regulation();
+    leylines(dt); bells(dt); resonance(dt); withering(dt); mirrors(dt); fate(); jade(dt); if (me.locust && !me.sprint && time - me.locustAt > (onS("Queen's Procession")?.dmg.stats.active_skill_heavy_stun_decay_after_action_delay_ms ?? 0) / 1000) me.locust = 0; qpLook(dt); robLook(dt); rqLook(dt); rrLook(dt); rtLook(dt); sfLook(dt); spLook(dt); scavLook(dt); shcTick(dt); rmTick(dt); boils(); heartIce(); attrition(dt); malice(); regulation();
     if (time < me.wildUntil) me.life = Math.max(1, me.life - me.maxL * me.wildLoss / 100 / 60 * dt);   // Savage Fury's frenzy
     const TRF = onS('Temporal Rift')?.dmg?.stats;
     if (TRF && time - (me.riftAt ?? -99) >= TRF.temporal_rift_snapshot_interval / 1000) {
