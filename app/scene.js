@@ -6653,7 +6653,7 @@ export function initScene(el, api) {
       if (Math.random() < dt * 4) { const a = V(p.x + rnd(-.3, .3), rnd(2, 3), p.z + rnd(-.3, .3)); fx.bolt(a, g.position.clone(), RDS.bolt, rnd(.1, .6), .02, .2); }
       if (Math.random() < dt * 8) { const a = rnd(TAU); fx.emit(1, { p: { x: p.x + Math.sin(a) * .8, y: rnd(.3, 1.3), z: p.z + Math.cos(a) * .8 }, dir: V(-Math.sin(a) * .4, 0, -Math.cos(a) * .4), v: .05, life: rnd(2, 3), size: .025, c: RDS.ember, c2: 'white', k: 2.4, drag: .2 }); } },
       off: () => { D.remove(); gem.geometry.dispose(); gem.material.dispose(); } });
-    return { remove(consumed) { if (e.dead) return; e.dead = true; const q = g.position.clone();
+    return { remove(consumed) { e.dead = true; const q = g.position.clone();
       fx.glow(q, consumed ? 1.2 : .9, RDS.frag, consumed ? .45 : .4, 2.6);
       fx.emit(consumed ? 20 : 12, { p: q, r: .1, v: 1.5, up: .6, life: consumed ? rnd(.3, 1.7) : rnd(.85, 2.25), size: .03, c: RDS.ember, c2: 'white', k: 2.4, drag: 1.5 });
       fx.emit(10, { p: q, r: .1, v: 2, up: 1, life: rnd(1.5, 2.5), size: .05, c: RDS.frag, k: 2, g: 6, drag: .5 }); } };   // its shards
