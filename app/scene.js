@@ -3807,19 +3807,67 @@ export function initScene(el, api) {
   const partOf = (S, id) => { const D = S.dmg?.parts?.[id], els = Object.keys(D?.hits || {}), r = D?.stats.active_skill_base_area_of_effect_radius; return D && { ...S, dmg: { ...D, trig: [] }, A: r < 0 ? Math.max(.1, S.A + r / 10) : (r || 10) / 10, el: els.find(e => e !== 'physical') || els[0], els, ail: ailOf(els), mult: 1, gm: 1 }; };
   // Shield Wall: its wall of earth in segments (its secondary radius each), each with its life; enemies on their way to
   // you attack the one in front of them. Your Slams and warcries shatter them all; each explodes around itself, more
-  // when slammed, less within its first 0.5 s when enemies break it
+  // when slammed, less within its first 0.5 s when enemies break it.
+  // Its look (shield_wall: ShieldBarricadeSegment, barricadeWall.pet; its tutorial video): each segment a cluster of rock
+  // pillars (8 stoneWall meshes) rising out of the ground one after another from its middle (wall_expand_delay_ms), with
+  // dust about it and up for 0.5-2.75 s, the ground shattered under it for 5 s and small rocks for 4-8 s; hit, rock
+  // debris and dust for 1.25-3.25 s; when it ends, crumbling to dust for 2-4 s. Shattered (barricadeWall_AoE,
+  // _AoE_Circle, Explode_GRD): in front of it a glow for 0.15 s, 2 blasts of wind for 0.3-0.35 s, 16 puffs of ground
+  // dust for 1-2.5 s; about it a wave of wind for 0.425 s, an impact ring for 0.3 s, an oomph for 0.275 s, sparks for
+  // 0.085-2.3 s, a ring of smoke for 2.5-3 s, dust up for 0.25-2 s and its rocks thrown out to lie for 8-10 s. Colours:
+  // their look-ups (the glow 1 / 0.77 / 0.63, the wind 1 / 0.68 / 0.35, its wave 1 / 0.87 / 0.77, sparks 1 / 0.78 /
+  // 0.58, the dust's 0.14 / 0.11 / 0.07). note: the wall is straight here (the video's curves a little), the pillars the
+  // scene's rough stones (no models here), their rise, colour and sizes the scene's
+  const SHW = { stone: 0x6b5a48, glow: 0xffc5a0, wind: 0xffae59, wave: 0xffdfc4, spark: 0xffc793, dust: 0xffe1bf, soil: 0x675c4a, smoke: 0x4f4f4f, crack: 0x1a1410 };
+  const SHWROCK = new THREE.IcosahedronGeometry(1, 0);
   function shieldWall(S, a, b, c, dur) {
     const st = S.dmg.stats, r = (st.active_skill_base_secondary_area_of_effect_radius || 10) / 10, len = dist(a, b), n = Math.max(1, Math.round(len / (2 * r))), g = holder(c), born = time;
+    const ux = (b.x - a.x) / (len || 1), uz = (b.z - a.z) / (len || 1), fw = (c.x - pp.x) * -uz + (c.z - pp.z) * ux >= 0 ? 1 : -1, nx = -uz * fw, nz = ux * fw;   // its front: away from you
+    const ex = (st.wall_expand_delay_ms ?? 40) / 1000, mat = new THREE.MeshStandardMaterial({ color: SHW.stone, roughness: .95, flatShading: true });
     limit(o => o.earth && o.name === S.name, st.base_number_of_shield_walls_allowed, S);
     const segs = Array.from({ length: n }, (_, i) => {
-      const k = (i + .5) / n, p = { x: a.x + (b.x - a.x) * k, z: a.z + (b.z - a.z) * k };
-      const m = new THREE.Mesh(new THREE.BoxGeometry(len / n * .95, 1.3, .45), new THREE.MeshStandardMaterial({ color: 0x6b5a48, roughness: .95, flatShading: true }));
-      m.position.set(p.x - c.x, .65, p.z - c.z); m.rotation.y = Math.atan2(-(b.z - a.z), b.x - a.x); m.castShadow = true; g.add(m); pop(p, .5, 'dust');
-      return { p, r, m, life: st.shield_wall_maximum_life || 1, hurt(n) { if ((this.life -= n) <= 0) blow(this, time - born < .5 ? 1 + (st['shield_wall_damage_+%_final_for_first_500_ms_when_not_killed_by_self'] || 0) / 100 : 1); } };
+      const k = (i + .5) / n, p = { x: a.x + (b.x - a.x) * k, z: a.z + (b.z - a.z) * k }, w = len / n, m = new THREE.Group();
+      for (let j = 0; j < 8; j++) {   // its 8 stones
+        const o = new THREE.Mesh(SHWROCK, mat), h = rnd(.55, 1.05);
+        o.scale.set(rnd(.22, .34), h, rnd(.2, .3)); o.position.set((j / 7 - .5) * w * .9 + rnd(-.08, .08), h * .55, rnd(-.12, .12)); o.rotation.set(rnd(-.2, .2), rnd(TAU), rnd(-.15, .15)); o.castShadow = true; m.add(o);
+      }
+      m.position.set(p.x - c.x, 0, p.z - c.z); m.rotation.y = Math.atan2(-uz, ux); m.scale.y = .01; g.add(m);
+      const q = { p, r, m, up: Math.abs(i - (n - 1) / 2) * ex, life: st.shield_wall_maximum_life || 1,
+        hurt(n) { shwHit(p); if ((this.life -= n) <= 0) blow(this, time - born < .5 ? 1 + (st['shield_wall_damage_+%_final_for_first_500_ms_when_not_killed_by_self'] || 0) / 100 : 1); } };
+      later(q.up, () => shwRise(p, w));
+      return q;
     });
-    const blow = (q, mult) => { if (q.life === -1) return; q.life = -1; q.m.visible = false; pop(q.p, r, 'dust'); boom(q.p, r, { ...S, mult: S.mult * mult }); if (segs.every(x => x.life === -1)) e.dead = true; };
+    const blow = (q, mult) => { if (q.life === -1) return; q.life = -1; q.m.visible = false; shwBlow(q.p, r, nx, nz); area(q.p, r, { ...S, mult: S.mult * mult }); if (segs.every(x => x.life === -1)) e.dead = true; };
     const e = thing(g, dur, { name: S.name, earth: S, segs, a, b, near: p => segDist(p, a, b),
+      tick() { for (const q of segs) q.m.scale.y = Math.min(1, Math.max(.01, (time - born - q.up) / .15)); },   // rising
+      end() { for (const q of segs) if (q.life !== -1) shwCrumble(q.p); },
       shatter(how) { say(t('{0} shatters', S.label), 'dust'); for (const q of segs) blow(q, how === 'slam' ? 1 + (st['shield_wall_damage_+%_final_when_slammed'] || 0) / 100 : 1); } });
+  }
+  function shwRise(p, w) {
+    const D = fx.decal(p, w * .6, 'cracks', SHW.crack, { dark: true, a: .7 }); later(5, () => D.remove());   // the ground shattered
+    fx.emit(10, { p: { x: p.x, y: .1, z: p.z }, r: w * .45, v: .8, flat: true, life: rnd(1.5, 2.75), size: .45, grow: 2, c: SHW.soil, smoke: true, a: .35, drag: 1.5 });
+    fx.emit(6, { p: { x: p.x, y: .4, z: p.z }, r: w * .4, v: .3, up: .8, life: rnd(.5, 2), size: .35, grow: 1.8, c: SHW.dust, smoke: true, a: .25, drag: 1.2 });
+    fx.shatter(p, { n: 6, c: SHW.stone, e: 0, life: [4, 8] });   // small rocks
+  }
+  function shwHit(p) {
+    fx.emit(4, { p: { x: p.x, y: .8, z: p.z }, r: .4, v: 1.5, up: 1.5, life: rnd(.5, 1), size: .05, c: SHW.soil, k: 1, g: 9, drag: .5 });   // its debris
+    fx.emit(2, { p: { x: p.x, y: .6, z: p.z }, r: .4, v: .3, up: .3, life: rnd(1.25, 3.25), size: .4, grow: 1.8, c: SHW.dust, smoke: true, a: .2, drag: 1.5 });
+  }
+  function shwCrumble(p) {
+    fx.emit(12, { p: { x: p.x, y: .3, z: p.z }, r: .8, h: .8, v: .4, up: .3, life: rnd(2, 4), size: .5, grow: 2, c: SHW.soil, smoke: true, a: .35, drag: 1.2 });
+    fx.shatter(p, { n: 8, c: SHW.stone, e: 0, life: [2, 4] });
+  }
+  function shwBlow(p, R, nx, nz) {
+    const q = { x: p.x, y: .8, z: p.z }, f = { x: p.x + nx * .6, y: .8, z: p.z + nz * .6 };
+    fx.glow(f, R * .6, SHW.glow, .15, 2.6); fx.flash(f, SHW.glow, 6, .2, 3 + R);   // in front of it
+    fx.sector(p, nx, nz, R * 1.2, .6, SHW.wind, .3, { a: .6, grow: true }); fx.sector(p, nx, nz, R * .9, .4, SHW.wind, .35, { a: .5, grow: true, y: .5 });
+    fx.emit(16, { p: { x: f.x, y: .2, z: f.z }, r: R * .3, v: R * 1.5, dir: V(nx * 2, 0, nz * 2), flat: true, life: rnd(1, 2.5), size: .5, grow: 2, c: SHW.soil, c2: SHW.dust, smoke: true, a: .35, drag: 1.5 });
+    fx.ring(p, .2, R, SHW.wave, .425, { a: .7, k: 2 }); fx.ring(p, .1, R * .7, SHW.glow, .3, { a: .8, y: .3 }); fx.ball(q, R * .4, SHW.wave, .275, 1);   // about it
+    fx.emit(30, { p: q, r: .3, v: R * 3, up: 1.5, life: rnd(.085, 2.3) * .5, size: .03, c: SHW.spark, c2: 'white', k: 2.4, g: 4, drag: 1.5 });
+    fx.emit(12, { p: { x: p.x, y: .2, z: p.z }, r: R * .5, v: R, flat: true, life: rnd(2.5, 3), size: .6, grow: 2, c: SHW.smoke, smoke: true, a: .3, drag: 1.5 });
+    fx.emit(6, { p: { x: p.x, y: .3, z: p.z }, r: R * .4, v: .4, up: 1.5, life: rnd(.25, 2), size: .4, grow: 1.8, c: SHW.dust, smoke: true, a: .25, drag: 1 });
+    fx.shatter(p, { n: 12, c: SHW.stone, e: 0, life: [8, 10] });   // its rocks
+    shake = Math.max(shake, .08);
   }
   // the Shield Wall segment between enemy d and you, the nearest
   const wallIn = d => { let best = null, k = dist(d.pos, pp);
@@ -8052,7 +8100,7 @@ export function initScene(el, api) {
         return;
       }
       const fire = S.els.includes('fire'); let tk = 0;
-      if (P.earthen) { fx.strip(a, b, 1.2, S.el, dur, { a: .6 }); return shieldWall(S, a, b, c, dur); }
+      if (P.earthen) return shieldWall(S, a, b, c, dur);
       // its own limit (Flame Wall's 3); a wall with damage over time burns those in it (its damage per second), else hits
       limit(o => o.wall && o.name === S.name, S.dmg?.stats?.number_of_allowed_firewalls, S);
       // Voltaic Barrier: its own limit, its hits every its interval (not the scene's lesser ones), and it energises the
