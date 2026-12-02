@@ -9343,7 +9343,7 @@ export function initScene(el, api) {
   K.reprieve = S => {
     const st = S.dmg.stats, on = time < me.reprieve?.until;
     if (!on && me.ward < me.maxW * st['rune_ward_requires_%_maximum_ward_to_perform'] / 100) return toast(t('Not enough Runic Ward for {0}', S.label));
-    me.reprieve = { st, S, until: time + SIM.channelTick * 2 }; if (!on) rrSurge();
+    me.reprieve = { st, S, until: time + SIM.channelTick * 2 }; me.sprint = null; if (!on) rrSurge();   // you walk while it is up (its slower movement), but neither Dodge Roll nor Sprint
   };
   // Its look (runicsupports/kalguuranward; no tutorial video): as you start, from your hands (ward_surge: shield_release)
   // a wave for 0.5 s, runes for 0.5-1.5 s, wisps spiralling up for 1.5-2.5 s and a rune for 0.6 s; while you channel, at
@@ -11777,7 +11777,7 @@ export function initScene(el, api) {
       if (P.spell && S.dmg?.sum?.gain_X_wildshard_stacks_on_cast) me.wildshard = (me.wildshard || 0) + S.dmg.sum.gain_X_wildshard_stacks_on_cast;   // Sione's Temper
       // an Instant skill (its gem's type: Emergency Reload, Pinnacle of Power...) has no use time: it neither stops nor turns you
       const instant = api.info(S.g)?.gem?.types?.includes('Instant');
-      if (!instant) { facing = Math.atan2(S.dx, S.dz); castAt = time; me.act = actMove(S); goal = null; walk = false; }
+      if (!instant) { facing = Math.atan2(S.dx, S.dz); castAt = time; me.act = actMove(S); if (!(P.channel && me.act != null)) { goal = null; walk = false; } }   // a channel you may move while using keeps you walking
       if (!auto && !instant) { const T = S.dmg?.useTime || (S.dmg?.speed > 0 ? 1 / S.dmg.speed : SIM.castTime); me.actEnd = time + T; player.act(CLIP_OF[S.name] || clipOf(P, S.kind, player.family()), T); player.setColor(S.el); }   // what you use yourself is what the figure plays
       if (P.absorbs) S = absorb(S, pp, 1);
       // what was waiting for this skill: an element from a buff, the aftershock of a warcry, the repeats of Barrage / Unleash
@@ -12487,7 +12487,7 @@ export function initScene(el, api) {
   }
   let powderStep = 0;
   function roll() {
-    if (move || rollCd > 0 || stuck() || sheet().unwavering) return;   // Unwavering Stance: cannot Dodge Roll or Sprint
+    if (move || rollCd > 0 || stuck() || sheet().unwavering || time < me.reprieve?.until) return;   // Unwavering Stance: cannot Dodge Roll or Sprint; nor while Runic Reprieve's bubble is up
     const fx0 = cursor.x - pp.x, fz0 = cursor.z - pp.z, l = Math.hypot(fx0, fz0);
     const dx = steer ? steer.x : l > .1 ? fx0 / l : Math.sin(facing), dz = steer ? steer.z : l > .1 ? fz0 / l : Math.cos(facing);
     // Blink, Black Powder Blitz (on): the dodge is its teleport / its leap as far as it travels, once every its cooldown
@@ -13971,7 +13971,7 @@ export function initScene(el, api) {
     // movement: a roll or a dash, else W A S D or the stick (not while a skill is being used: note: the game's own lock is
     // the skill's animation, the scene's the .3 s its cast pose lasts), else to the point clicked
     let moving = false;
-    const P = pad(), wasd = settings().input === 'wasd' && !held && (keys.KeyW || keys.KeyA || keys.KeyS || keys.KeyD);
+    const P = pad(), wasd = settings().input === 'wasd' && (!held || base(held.i)?.P.channel && me.act != null) && (keys.KeyW || keys.KeyA || keys.KeyS || keys.KeyD);
     steer = P?.move || (wasd ? onGround((keys.KeyD ? 1 : 0) - (keys.KeyA ? 1 : 0), (keys.KeyW ? 1 : 0) - (keys.KeyS ? 1 : 0)) : null);
     if (move) {
       const m = move; m.k = Math.min(1, m.k + dt / m.dur); moving = true;
