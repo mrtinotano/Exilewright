@@ -10654,17 +10654,17 @@ export function initScene(el, api) {
   // sizes the scene's
   const SCAS = { spiral: 0xff966c, head: 0xebf5ff, oomph: 0xffb59d, spark: 0xffe3ff, up: 0xedf6ff, wind: 0xbcddff, dust: 0x8a8580, rock: 0x6b5a48, crack: 0x1a1410, bolt: 0x4a3828 };
   K.cascade = S => {
-    const st = S.dmg.stats, fall = st.siege_cascade_fall_time_ms / 1000, seen = 1 - st['siege_cascade_visual_fall_time_delay_%'] / 100, RA = radOf(S), X = partOf(S, 'SiegeCascadeExplodePlayer'), RX = X && radOf(X), h = hand();
+    const st = S.dmg.stats, fall = st.siege_cascade_fall_time_ms / 1000, seen = 1 - st['siege_cascade_visual_fall_time_delay_%'] / 100, RA = radOf(S), X = partOf(S, 'SiegeCascadeExplodePlayer'), RX = radOf(X), h = hand();
     fx.glow(h, .5, SCAS.head, .15, 2.4); fx.streak(h, V(h.x, 9, h.z), SCAS.head, .2, .04, 1.4);   // up into the sky
     dummies.filter(d => !d.dead && dist(d.pos, S.at) <= S.A).forEach((d, k) => {
-      const c = around(d.pos, RA), first = k > 0;
-      sibSpiral(c, RX || RA, SCAS.spiral);
+      const c = around(d.pos, RA);
+      sibSpiral(c, RX, SCAS.spiral);
       later(fall * (1 - seen), () => fx.streak(V(c.x, 6, c.z), V(c.x, .1, c.z), SCAS.head, fall * seen, .03, 1.6));
       later(fall, () => {
-        scaLand(c, RA); boom(c, RA, S, { soft: true, noPay: first });
+        scaLand(c, RA); boom(c, RA, S, { soft: true, noPay: k > 0 });
         const m = new THREE.Mesh(new THREE.CylinderGeometry(.015, .015, .6, 5), new THREE.MeshStandardMaterial({ color: SCAS.bolt, roughness: .8 }));   // lodged
         m.position.set(c.x, .25, c.z); m.rotation.set(rnd(-.3, .3), 0, rnd(-.3, .3));
-        thing(m, .6, { end() { scaBlast(c, RX); if (X) area(c, RX, { ...X, mult: S.mult }); } });
+        thing(m, .6, { end() { scaBlast(c, RX); area(c, RX, { ...X, mult: S.mult }); } });
       });
     });
   };

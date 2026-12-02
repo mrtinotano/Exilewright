@@ -524,9 +524,9 @@ for g in sorted(gems, key=lambda g: g['source'] == 'gem_cutting'):   # skills go
     # infused radius nor Elemental Sundering's, which ignore the main one's)
     def over(i, c):
         if i != ge_of[i]['StatSet']:
-            base, skip = dict(zip(map(sid, ss_tab[ge_of[i]['StatSet']]['ConstantStats']), ss_tab[ge_of[i]['StatSet']]['ConstantStatsValues'])), set(map(sid, ss_tab[i]['IgnoredStats']))
-            for k in c:
-                if k in base and k not in skip: c[k] += base[k]
+            m, skip = ss_tab[ge_of[i]['StatSet']], set(map(sid, ss_tab[i]['IgnoredStats']))
+            base = dict(zip(map(sid, m['ConstantStats']), m['ConstantStatsValues']))
+            c.update({k: v + base[k] for k, v in c.items() if k in base and k not in skip})
         return c
     parts = {ss_tab[i]['Id']: {'constant': over(i, c), 'levels': lv, **tab(i)} for i in more_sets for c, lv in [stat_levels([] if ge_of[i] in effects else [ge_of[i]], [i])]
              if any('_base_multiplier' in x or 'wild_beast_damage_+%_final' in x or any(k.startswith(('spell_minimum_base_', 'flame_wall_minimum_added_')) or k.startswith('secondary_minimum_base_') and ge_of[i] not in effects or k.endswith('_damage_to_deal_per_minute') for k in x) for x in lv.values())}   # an attack's multiplier or a spell's own damage (Volcano's projectiles); Savage Fury's frenzy; a skill it sets off (Infernal Cry's Combust); what Flame Wall adds to the projectiles through it
