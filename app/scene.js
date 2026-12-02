@@ -8722,14 +8722,40 @@ export function initScene(el, api) {
   };
   // Rolling Magma: a ball of magma lobbed at the target (within its least and most distance) that hits its area where it
   // lands and bounces forward its Chains times (its bounce range each), its impacts setting off Molten Fissures and
-  // Volcanos as a Slam does
+  // Volcanos as a Slam does. Spat at its contact (rolling_magma.atl attack_01: 0.408 of 0.933), its first lob its
+  // projectile_initial (contact 0.23 s), each bounce its projectile (contact 0.48 s; magma_projectile.ao).
+  // Its look (fire_rolling_magma; its tutorial video): magma bubbling and drooling at your mouth as you charge it
+  // (onAct_SpitBubbles 0.25-0.45 s, SpitDrool; 1.5 / 0.66 / 0.165), spat with a burst and embers (SpitBurst, SpitEmbers
+  // 0.35-3 s, 16 / 10.72 / 3); the ball trailing embers that fall and glow on the ground for 1-2.5 s and ribbons of molten
+  // magma (magmaLiquid, 1.75-2.25 s); each impact a flash for 0.17-0.23 s, a ring for 0.25 s, a shimmer for 0.3 s, lava
+  // splashing for 1.35-1.65 s, embers for 1.5-4 s, 16 bits of rock lying 8-12 s and the ground scorched for 3-3.2 s.
+  // note: the wyvern you shift into is not drawn (your hand is its mouth); how high it hops, the counts and sizes are the scene's
+  const RMG = { spit: 0xffb15d, ember: 0xffd678, ball: 0xff8a2a, crust: 0x3a1608, lava: 0xff6a1a, rock: 0x2a1d16, scorch: 0x0c0705 };
+  function rmImpact(c, R) {
+    const q = { x: c.x, y: .3, z: c.z };
+    fx.ball(q, R * .5, RMG.ember, rnd(.17, .23), 2.6); fx.flash(q, RMG.spit, 6 + R * 3, .2, 3 + R);
+    fx.ring(c, .2, R, RMG.lava, .25, { a: .9 }); fx.ring(c, .3, R * 1.1, 'white', .3, { a: .25, k: 1.2 });
+    fx.emit(14, { p: q, r: .2, v: R * 1.6, up: 3, life: rnd(1.35, 1.65), size: .09, c: RMG.lava, c2: RMG.ember, k: 2.4, g: 9, drag: .6 });
+    fx.emit(18, { p: q, r: R * .4, v: R, up: 1.2, life: rnd(1.5, 4), size: .035, c: RMG.ember, c2: 'white', k: 2.6, g: 2, drag: 1 });
+    fx.emit(16, { p: q, r: .2, v: R * 1.2, up: 2.5, life: rnd(8, 12), size: .06, c: RMG.rock, smoke: true, a: .95, g: 12, drag: 3 });
+    const D = fx.decal(c, R * .8, 'soft', RMG.scorch, { dark: true, a: .7 }); later(rnd(3, 3.2), () => D.remove());
+  }
   K.magma = S => {
     const st = S.dmg?.stats || {}, l = Math.hypot(S.at.x - pp.x, S.at.z - pp.z) || 1, k = clamp(l, st.magma_orb_target_distance_absolute_minimum / 10, st.magma_orb_target_distance_absolute_maximum / 10);
-    const bounce = (from, to, left) => lob(fx.orb('fire', .25), V(from.x, from.y ?? 1.2, from.z), V(to.x, .2, to.z), .35, 1.4, () => {
-      pop(to, S.A, 'fire'); boom(to, S.A, { ...S, mult: S.mult * (1 + (st['active_skill_damage_+%_final_per_time_chained'] || 0) * (N - left) / 100) }); slammed(S, to, S.A);   // its quality's more per bounce
-      if (left > 0) bounce({ x: to.x, y: .2, z: to.z }, { x: to.x + S.dx * st.magma_orb_base_bounce_range / 10, z: to.z + S.dz * st.magma_orb_base_bounce_range / 10 }, left - 1);
-    }, { trail: 'fire' });
-    const N = sh(S).chains ?? st.number_of_chains ?? 0; bounce({ x: pp.x, z: pp.z }, { x: pp.x + S.dx * k, z: pp.z + S.dz * k }, N);
+    const U = useTime(S);
+    for (let i = 0; i < 6; i++) later(rnd(0, .408 / .933 * U), () => fx.ball(hand(), rnd(.06, .12), RMG.spit, rnd(.25, .45), 2.2));   // its bubbles
+    const bounce = (from, to, left, dur) => { const m = fx.orb('fire', .22); tint(m, RMG.ball);
+      lob(m, V(from.x, from.y ?? 1.2, from.z), V(to.x, .25, to.z), dur, .8, () => {
+        rmImpact(to, S.A); boom(to, S.A, { ...S, mult: S.mult * (1 + (st['active_skill_damage_+%_final_per_time_chained'] || 0) * (N - left) / 100) }); slammed(S, to, S.A);   // its quality's more per bounce
+        if (left > 0) bounce({ x: to.x, y: .25, z: to.z }, { x: to.x + S.dx * st.magma_orb_base_bounce_range / 10, z: to.z + S.dz * st.magma_orb_base_bounce_range / 10 }, left - 1, .48);
+      }, { each: dt => { const p = m.position;
+        if (Math.random() < dt * 40) fx.emit(1, { p, r: .12, v: .4, up: .3, life: rnd(1, 2.5), size: .04, c: RMG.ember, c2: RMG.lava, k: 2.6, g: 6, drag: 1.5 });   // embers falling behind it
+        if (Math.random() < dt * 16) fx.emit(1, { p, r: .05, v: .2, life: rnd(1.75, 2.25) * .3, size: .12, grow: .5, c: RMG.lava, c2: RMG.crust, k: 2, drag: 2 }); } });   // its molten ribbons
+    };
+    const N = sh(S).chains ?? st.number_of_chains ?? 0;
+    later(.408 / .933 * U, () => { const h = hand();
+      fx.glow(h, .7, RMG.spit, .25, 2.4); fx.emit(10, { p: h, dir: V(S.dx * 2, .5, S.dz * 2), r: .05, v: 1, life: rnd(.35, 1.2), size: .04, c: RMG.ember, c2: 'white', k: 2.6, g: 4, drag: 2 });
+      bounce({ x: h.x, y: h.y, z: h.z }, { x: pp.x + S.dx * k, z: pp.z + S.dz * k }, N, .23); });
   };
   // Twister: twisters (its projectiles, spread) moving forward erratically at its speed for its duration, hitting
   // those within every its re-hit interval, Blinding them; one passing over elemental ground, or made from an elemental
