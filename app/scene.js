@@ -12104,7 +12104,7 @@ export function initScene(el, api) {
       tick(dt, e) {
         if (!g) return;
         const a = Math.min(1, (time - born) / 1); g.traverse(o => { if (o.material) o.material.opacity = a; });   // faded in
-        if (e.rhoa) player.ride(me.mounted ? RHOA.seat : 0);
+        player.ride(me.mounted ? RHOA.seat : 0);
         const v = last ? dist(e.pos, last) / Math.max(dt, 1e-4) : 0; last = { x: e.pos.x, z: e.pos.z };
         const w = Math.min(1, v / 2); phase += dt * v / RHOA.stride * TAU;
         legs[0].rotation.x = Math.sin(phase) * .7 * w; legs[1].rotation.x = -Math.sin(phase) * .7 * w;
@@ -12117,7 +12117,7 @@ export function initScene(el, api) {
         peck = Math.max(0, peck - dt * 3.5); neck.rotation.x = Math.sin(peck * Math.PI) * .9;
       },
       hit() { peck = 1; },
-      end(e) { if (e.rhoa) player.ride(0); rhoaFade(e.pos); } };
+      end(e) { player.ride(0); rhoaFade(e.pos); } };
   }
   const mountable = S => { const T = api.info(S.g).gem?.types || []; return T.includes('Bow') || T.includes('UsableWhileMounted'); };   // its skill types (thrown Spear and Mark skills: UsableWhileMounted)
   function mount(S) {
