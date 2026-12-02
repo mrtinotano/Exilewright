@@ -8293,16 +8293,12 @@ export function initScene(el, api) {
       if (S.name === 'Gathering Storm') return gStorm(S);
       if (S.name === 'Shield Charge') return shcCharge(S);
       if (S.name === 'Molten Crash' && !S.src && me.form !== S.name) mcShift();   // shifting into its monstrosity
-      const SE = (S.dmg?.stats?.shield_charge_extra_distance || 0) / 10;
-      const P = S.P, to = SE ? { x: S.at.x + S.dx * SE, z: S.at.z + S.dz * SE } : S.at, from = { x: pp.x, z: pp.z }, far = S.dmg?.stats?.['base_additional_damage_from_distance_+%_final'], crash = far != null;
+      const P = S.P, to = S.at, from = { x: pp.x, z: pp.z }, far = S.dmg?.stats?.['base_additional_damage_from_distance_+%_final'], crash = far != null;
       me.leapK = Math.min(1, dist(from, to) / (sh(S).travel ?? SIM.travelRange));   // the share of its range it travels (useTime: Leap Slam's and Molten Crash's seconds added by distance)
       const land = (at = to) => {
-        const k = Math.min(1, dist(from, at) / ((sh(S).travel ?? SIM.travelRange) + SE)), Y = crash ? { ...S, mult: S.mult * (1 + far * k / 100) } : S, X = partOf(S, 'ShieldChargeFinalConePlayer');
-        // fully charged (its whole range run): its more stun buildup
-        const FS = k >= 1 && S.dmg?.stats?.['shield_charge_hit_damage_stun_multiplier_when_fully_charged_+%_final'], so = FS ? { stunX: 1 + FS / 100 } : {};
+        const k = Math.min(1, dist(from, at) / (sh(S).travel ?? SIM.travelRange)), Y = crash ? { ...S, mult: S.mult * (1 + far * k / 100) } : S;
         const LF = { 'Molten Crash': mcSlam, 'Leap Slam': lsLand, Pounce: pnLand, 'Righteous Descent': (c, R) => rdLand(c, R, S.rdEmp) }[S.name];   // a leap's own landing look
-        if (LF) { LF(at, S.A); area(at, S.A, Y, so); } else if (S.R || P.attack) boom(at, S.A, Y, so); else fx.ring(at, .2, 1.6, S.el, .4);
-        if (X) boom(at, X.A, { ...X, mult: Y.mult }, so);
+        if (LF) { LF(at, S.A); area(at, S.A, Y); } else if (S.R || P.attack) boom(at, S.A, Y); else fx.ring(at, .2, 1.6, S.el, .4);
         if (P.ground) ground(P.ground, at, S.A, P.dur, S);
         if (P.slams) slammed(S, at, S.A);
         if (P.jump) landed(S, at);
