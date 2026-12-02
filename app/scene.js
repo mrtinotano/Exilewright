@@ -3468,6 +3468,43 @@ export function initScene(el, api) {
   // waves for 2 and 3 s (0.2), its ground shattered for 7-10 s and revealed for 15 s. note: the counts of puffs and rocks
   // drawn, their speeds and the sizes are the scene's
   const FSL = { blast: 0xff5430, flash: 0xffb49d, ring: 0xff5839, wind: 0xffb273, ember: 0xff2b2b, aoe: 0xffa64f, dust: 0x737270, smoke: 0x9c9c9c, core: 0xffc273, rring: 0xffce9d };
+  // Rolling Slam (rolling_slam.atl GP_rolling_slam_base_01, its maul_01 2 s): carried forward 3.73 m over it (its
+  // MoveEvent), you slam 1.25 m ahead at its first contact (0.727 of 2), its Stun multiplier, and again at its second
+  // (1.491 of 2), its part (RollingSlamSecondSlamPlayer) in its larger area, its more damage against Heavy Stunned
+  // enemies. Its look (slam_doubleslam double_slam_01/02.ao): a flash for 0.35 s, an orange ring at its area for 0.8 s,
+  // wind for 0.125-0.25 s, a heat wave for 0.15 s, its spikes for 0.15 s, sparks for 1.75 s, dust for 2 s and a blast of
+  // smoke for 3 s; the second one a glow upwards for 0.17 s and a flash for 0.6 s more, the screen shaking. Colours:
+  // their look-ups (the ring's emission 2 / 0.75 / 0). note: its knockback is not simulated (its distance is not in its
+  // data); the move is taken as even over the animation and stops at an enemy's body; dust's colour is the video's
+  const RSL = { ring: 0xffa500, flash: 0xfff3ad, up: 0xffe1aa, spike: 0xffb66c, heat: 0xfff283, dust: 0x8c7a66, MOVE: 3.729, AHEAD: 1.25, KEY: [.727 / 2, 1.491 / 2] };
+  function rslRoll(S) {
+    const T = useTime(S), dx = S.dx, dz = S.dz, X = partOf(S, 'RollingSlamSecondSlamPlayer');
+    facing = Math.atan2(dx, dz); castAt = time; me.act = actMove(S);
+    let went = 0; thing(new THREE.Group(), T, { tick(dt, e) { if (dummies.some(d => !d.dead && dist(d.pos, pp) < 2 * SIM.body && (d.pos.x - pp.x) * dx + (d.pos.z - pp.z) * dz > 0)) return;   // held at an enemy's body
+      const to = RSL.MOVE * Math.min(1, e.s / T); pp.x += dx * (to - went); pp.z += dz * (to - went); went = to; } });   // its move
+    const at = () => ({ x: pp.x + dx * RSL.AHEAD, z: pp.z + dz * RSL.AHEAD });
+    later(RSL.KEY[0] * T, () => { const c = at(); rslSlam(c, S.A); area(c, S.A, S); slammed(S, c, S.A); });
+    if (X) later(RSL.KEY[1] * T, () => {
+      const c = at(), R = radOf(X), more = 1 + (X.dmg.stats['active_skill_damage_+%_final_against_heavy_stunned_enemies'] || 0) / 100;
+      rslSlam(c, R, true);
+      for (const d of inside(c, R)) hit(d, { ...X, mult: S.mult * (d.st.stun > 0 ? more : 1) });   // its more against the Heavy Stunned
+      touch(c, R, X); slammed(X, c, R);
+    });
+  }
+  function rslSlam(c, R, two) {
+    const q = { x: c.x, y: .4, z: c.z }, g = { x: c.x, y: .1, z: c.z };
+    fx.flash(q, RSL.flash, 4 + R * 2, two ? .6 : .35, 2 + R); fx.glow(q, R * .2, RSL.flash, .085, 2.2);
+    fx.ring(c, .2, R, RSL.ring, .8, { a: .8, k: 2.4 }); fx.ring(c, R * .2, R * 1.1, RSL.heat, .15, { a: .5, y: .2 });
+    fx.glow(q, R * .3, RSL.heat, rnd(.125, .25), 1.4);
+    if (two) fx.streak(V(c.x, .1, c.z), V(c.x, 2.4, c.z), RSL.up, .17, .25, 2.4);   // its glow upwards
+    for (let k = 0; k < 12; k++) { const a = rnd(TAU), l = rnd(.5, 1) * R; fx.streak(V(c.x, .2, c.z), V(c.x + Math.cos(a) * l, rnd(.2, 1.2), c.z + Math.sin(a) * l), RSL.spike, .15, .04, .6); }   // its spikes
+    fx.emit(Math.floor(rnd(16, 40)), { p: q, r: .2, v: R * 3, up: 2, life: rnd(.4, 1.75), size: .035, c: RSL.spike, c2: 'white', k: 2.6, g: 3, drag: 1.5 });
+    fx.emit(two ? 30 : 20, { p: g, r: R * .5, v: R * 1.2, up: .4, life: rnd(1, 2), size: .6, grow: 2, c: RSL.dust, smoke: true, a: .6, drag: 1.5 });
+    fx.emit(8, { p: g, r: R * .3, v: R * 2.2, flat: true, life: rnd(1.5, 3), size: .6, grow: 2, c: RSL.dust, smoke: true, a: .35, drag: 2.5 });   // its blast of smoke
+    fx.emit(Math.floor(rnd(5, 11)), { p: g, r: .3, v: 2, up: 2.5, life: rnd(2, 4), size: .07, c: ESH.rock, smoke: true, a: .9, g: 9, drag: .4 });
+    shake = Math.max(shake, Math.min(.5, R * (two ? .2 : .12)));
+    fx.disc(c, R * 1.1, 0x0a0806, two ? 10 : 6, { dark: true, tex: 'cracks', a: .85, hold: .6, y: .032 });
+  }
   function fsSlam(c, R, rage) {
     const q = { x: c.x, y: .5, z: c.z }, g = { x: c.x, y: .1, z: c.z };
     fx.glow(q, R * .3, FSL.blast, .13, 3); fx.glow(q, R * .4, FSL.flash, rnd(.33, .35), 2.4); fx.ring(c, .2, R * .8, FSL.ring, .33, { a: .7, k: 2.4 });
@@ -8060,6 +8097,7 @@ export function initScene(el, api) {
     },
     slam(S) {
       // Supercharged Slam: a stage per its share of the channel, each its more damage (its own area, not the scene's growth)
+      if (S.name === 'Rolling Slam') return rslRoll(S);
       const SC = S.dmg?.stats?.channelled_slam_max_stages, cs = SC ? Math.round((S.stage || 0) * SC) : 0;
       if (SC) S = { ...S, mult: S.mult * (1 + cs * S.dmg.stats['channelled_slam_damage_+%_final_per_stage'] / 100) };
       const P = S.P, c = S.at, R = SC ? S.A : stageR(S), FT = S.name === 'Falling Thunder', FN = FT && S.spent * (S.dmg?.part?.lightning_strike_base_number_of_projectiles_per_power_charge || 0);
@@ -14056,6 +14094,7 @@ export function initScene(el, api) {
   });
 
   lay();
+  window.__sim = { ground, get grounds() { return grounds; }, infRemnant, press, release, get frags() { return frags; }, get logs() { return logs; }, defNow, hurt, barkOff() { barkK = 0; }, barkU, tog, roll, surgeGain, get objs() { return objs; }, size(w, h) { size.w = el.clientWidth; size.h = el.clientHeight; renderer.setSize(w, h, false); composer?.setSize(w, h); cam.aspect = w / h; cam.updateProjectionMatrix(); fx.setViewport(h, cam.fov); }, dom, player, go(x, z) { goal = { x, z }; }, charges, me, fx, K, cursor, pp, cam, camS, tpl, place, wipe, use, byName, base, get dummies() { return dummies; }, get time() { return time; }, tick(s, d = 1 / 60) { for (let k = 0; k < s / d; k++) { time += d; step(d); } ret.circle.visible = ret.strip.visible = ret.sector.visible = false; const vw = this.view; if (vw) { cam.position.x += vw.x; cam.position.z += vw.z; cam.lookAt(camT.x + vw.x, 1, camT.z + vw.z); cam.updateMatrixWorld(); } composer ? composer.render(0) : renderer.render(scene, cam); } };   // TEMP-DEBUG
   return {
     select: i => select(i, false),
     selected: () => sel,
