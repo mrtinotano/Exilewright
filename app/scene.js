@@ -8293,12 +8293,11 @@ export function initScene(el, api) {
       if (S.name === 'Gathering Storm') return gStorm(S);
       if (S.name === 'Shield Charge') return shcCharge(S);
       if (S.name === 'Molten Crash' && !S.src && me.form !== S.name) mcShift();   // shifting into its monstrosity
-      const P = S.P, to = S.at, from = { x: pp.x, z: pp.z }, far = S.dmg?.stats?.['base_additional_damage_from_distance_+%_final'], crash = far != null;
+      const P = S.P, to = S.at, from = { x: pp.x, z: pp.z };
       me.leapK = Math.min(1, dist(from, to) / (sh(S).travel ?? SIM.travelRange));   // the share of its range it travels (useTime: Leap Slam's and Molten Crash's seconds added by distance)
       const land = (at = to) => {
-        const k = Math.min(1, dist(from, at) / (sh(S).travel ?? SIM.travelRange)), Y = crash ? { ...S, mult: S.mult * (1 + far * k / 100) } : S;
         const LF = { 'Molten Crash': mcSlam, 'Leap Slam': lsLand, Pounce: pnLand, 'Righteous Descent': (c, R) => rdLand(c, R, S.rdEmp) }[S.name];   // a leap's own landing look
-        if (LF) { LF(at, S.A); area(at, S.A, Y); } else if (S.R || P.attack) boom(at, S.A, Y); else fx.ring(at, .2, 1.6, S.el, .4);
+        if (LF) { LF(at, S.A); area(at, S.A, S); } else if (S.R || P.attack) boom(at, S.A, S); else fx.ring(at, .2, 1.6, S.el, .4);
         if (P.ground) ground(P.ground, at, S.A, P.dur, S);
         if (P.slams) slammed(S, at, S.A);
         if (P.jump) landed(S, at);
@@ -8316,7 +8315,7 @@ export function initScene(el, api) {
           if (more) spendRage(cost);
           const n = 2 + more, a0 = Math.atan2(S.dx, S.dz);
           for (let j = 0; j < n; j++) fissure(X, at, a0 + rnd(-1.4, 1.4), rnd(6, 8), X.A, 1, { dur: sh(S).duration || ms.base_skill_effect_duration / 1000, max: mc, wiggle: .15, rand: true, lava: FMT.lava });   // thin cracks of lava, jagged, as in the video (how much the scene's)
-          later(.113, () => { mcSlam(at, S.A, true); area(at, S.A, Y); slammed(S, at, S.A); });
+          later(.113, () => { mcSlam(at, S.A, true); area(at, S.A, S); slammed(S, at, S.A); });
         }
       };
       if (P.blink && !P.jump) {
@@ -8324,7 +8323,7 @@ export function initScene(el, api) {
         fx.bolt(V(from.x, 1, from.z), V(to.x, 1, to.z), S.el, .2, .05, .15);
         pp.x = to.x; pp.z = to.z; fx.pillar(to, .6, 3.5, S.el, .35); land();
       } else if (S.name === 'Righteous Descent') rdCast(S, to, land);
-      else { if (S.name === 'Pounce') pnTakeoff(from); move = { from, to, k: 0, dur: P.jump ? .45 : .22, h: P.jump ? 2.6 : 0, S, land, seen: new Set(), crash, jag: S.dmg?.stats?.skill_jagged_ground_base_duration_ms / 1000, step: 0 }; }
+      else { if (S.name === 'Pounce') pnTakeoff(from); move = { from, to, k: 0, dur: P.jump ? .45 : .22, h: P.jump ? 2.6 : 0, S, land, seen: new Set(), jag: S.dmg?.stats?.skill_jagged_ground_base_duration_ms / 1000, step: 0 }; }
     },
     nova(S) {
       const P = S.P; let c = S.src && !S.here ? S.at : S.from;   // here: cast as by hand where it stands (an Abyssal Apparition)
@@ -14481,7 +14480,7 @@ export function initScene(el, api) {
       if (m.S) {
         if (m.S.name === 'Pounce') pnTrail(); else fx.emit(2, { p: { x: pp.x, y: pp.y + .8, z: pp.z }, r: .3, v: .5, life: .35, size: .3, c: m.S.el, c2: 'white' });
         if (m.jag && (m.step -= dt) <= 0) { m.step = .06; ground('jagged', pp, m.S.A, m.jag, m.S); }   // Stampede's footsteps (note: their spacing is the scene's)
-        if (!m.h) for (const d of dummies) if (!d.dead && !m.seen.has(d) && dist(d.pos, pp) <= 1 + SIM.body) { if (m.crash) { m.k = 1; m.to = { x: pp.x, z: pp.z }; break; } m.seen.add(d); hit(d, m.S, { mult: .6, noPay: true }); }
+        if (!m.h) for (const d of dummies) if (!d.dead && !m.seen.has(d) && dist(d.pos, pp) <= 1 + SIM.body) { m.seen.add(d); hit(d, m.S, { mult: .6, noPay: true }); }
       }
       if (m.k >= 1) { pp.y = 0; move = null; m.land?.(m.to); if (m.roll && rollHeld() && !sheet().noSprint) { me.sprint = { at: time }; say(t('Sprinting'), 'gold'); } }
     } else if (me.sprint) {
