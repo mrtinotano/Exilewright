@@ -13031,7 +13031,6 @@ export function initScene(el, api) {
   // anvil and the rune are the scene's shapes (no models here), the column's spacing and their sizes the scene's
   const RTL = { anvil: 0xedf2ff, spark: 0x00a8ff, string: 0x71daff, rune: 0x5d8aff, flare: 0x00a4ff, flash: 0x59b3ff, flame: 0x61adff, ground: 0xadf2ff, smoke: 0x9c9c9c };
   let rtAnvil = null, rtRunes = [];
-  const rtAt = () => ({ x: pp.x + Math.sin(facing) * .8, z: pp.z + Math.cos(facing) * .8 });
   function rtAnvilMesh() {
     const g = new THREE.Group(), m = new THREE.MeshBasicMaterial({ color: fx.color(RTL.anvil, 1.4), transparent: true, opacity: 0, blending: THREE.AdditiveBlending, depthWrite: false });
     for (const [w, h, d, y] of [[.42, .12, .3, .06], [.22, .2, .16, .22], [.56, .14, .26, .39]]) { const b = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), m); b.position.y = y; g.add(b); }
@@ -13050,7 +13049,7 @@ export function initScene(el, api) {
   function rtLook(dt) {
     const on = time - (me.temperAt ?? -9) < SIM.channelTick * 2;
     if (on && !rtAnvil) {   // the anvil appears
-      const g = rtAnvilMesh(), c = rtAt(); g.position.set(c.x, 0, c.z); g.rotation.y = facing;
+      const g = rtAnvilMesh(), c = { x: pp.x + Math.sin(facing) * .8, z: pp.z + Math.cos(facing) * .8 }; g.position.set(c.x, 0, c.z); g.rotation.y = facing;
       rtAnvil = thing(g, Infinity, { born: time, m: g.userData.m });
       const q = { x: c.x, y: .35, z: c.z };
       fx.emit(64, { p: q, r: .1, v: 2.4, up: 1, life: rnd(.35, 1.2), size: .03, c: RTL.flame, c2: 'white', k: 2.6, drag: 2 }); fx.ball(q, .5, RTL.flame, .35, 1.6);
@@ -13065,8 +13064,8 @@ export function initScene(el, api) {
     const n = me.tplates || 0, bx = -Math.sin(facing), bz = -Math.cos(facing);
     while (rtRunes.length < n) {   // a plate formed
       const m = new THREE.Mesh(new THREE.CylinderGeometry(.13, .13, .025, 6), new THREE.MeshBasicMaterial({ color: fx.color(RTL.rune, 2.4), transparent: true, opacity: .85, blending: THREE.AdditiveBlending, depthWrite: false }));
-      m.rotation.x = Math.PI / 2; scene.add(m); rtRunes.push(m);
-      const q = rtRunePos(rtRunes.length - 1, bx, bz); m.position.copy(q);
+      scene.add(m); rtRunes.push(m);
+      const q = rtRunePos(rtRunes.length - 1, bx, bz);
       fx.flash(q, RTL.string, 4, .3, 2); fx.ball(q, .25, RTL.flare, .4, 1.6);
       fx.emit(8, { p: q, r: .05, v: 1.5, up: .3, life: rnd(.3, .4), size: .025, c: RTL.string, c2: 'white', k: 2.6, drag: 2 });
     }
@@ -13075,7 +13074,7 @@ export function initScene(el, api) {
       fx.flash(q, RTL.flare, 4, rnd(.055, .25), 2); fx.glow(q, .3, RTL.flare, .13, 2.6); fx.ball(q, .3, RTL.flare, .355, 1.6);
       fx.emit(14, { p: q, r: .05, v: 1.6, up: .4, life: rnd(.25, 1.7), size: .025, c: RTL.flash, c2: 'white', k: 2.6, g: 2, drag: 1.5 });
     }
-    rtRunes.forEach((m, k) => { m.position.copy(rtRunePos(k, bx, bz)); m.rotation.z = -facing; m.rotation.y = 0; m.lookAt(m.position.x + bx, m.position.y, m.position.z + bz); m.rotateX(Math.PI / 2); });
+    rtRunes.forEach((m, k) => { m.position.copy(rtRunePos(k, bx, bz)); m.lookAt(m.position.x + bx, m.position.y, m.position.z + bz); m.rotateX(Math.PI / 2); });
   }
   const rtRunePos = (k, bx, bz) => V(pp.x + bx * .35, 1.05 + k * .3 + Math.sin(time * 2 + k) * .03, pp.z + bz * .35);
   function rtBacklash(d, R) {
