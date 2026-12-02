@@ -337,7 +337,7 @@ const gemInfo = g => { const d = SK.skills[g.name], gem = GEM[g.name] || d?.trig
 // enemy of the 3D scene (not part of a build): the monster the clicks place, its level (0 = the level of the build) and its attack
 const SCENE_KEY = 'poe2scene';
 // and its map: { tier, mods: { id: [values] } } of a waystone's modifiers (enemies.js MAP), null when there is none
-const sceneCfg = (({ enemy = null, level = 0, attack = null, rarity = null, still = false, fight = false, map = null }) => ({ enemy, level, attack, rarity, still, fight,
+const sceneCfg = (({ enemy = null, level = 0, attack = null, rarity = null, still = false, fight = false, areas = false, map = null }) => ({ enemy, level, attack, rarity, still, fight, areas,
   map: MAP.tiers[map?.tier - 1] && map.mods && typeof map.mods === 'object' ? { tier: map.tier, mods: Object.fromEntries(Object.entries(map.mods).filter(([id, v]) => Array.isArray(v) && MAP.mods.some(m => m.id === id))) } : null }))(stored(SCENE_KEY));
 // the map's modifiers on players, added to the build's stats in the simulator alone (the monsters' are enemies.js's)
 setMap(sceneCfg.map);
@@ -491,7 +491,7 @@ $('notes').onchange = edit((e, b) => b.notes = e.target.value);
 $('notesBtn').onclick = () => { $('notesBox').hidden = !$('notesBox').hidden; if (!$('notesBox').hidden) $('notes').focus(); };
 $('sceneSkills').onchange = e => {
   const d = e.target.dataset;
-  if (d.en === 'still' || d.en === 'fight') { sceneCfg[d.en] = e.target.checked; saveScene(); }
+  if (d.en === 'still' || d.en === 'fight' || d.en === 'areas') { sceneCfg[d.en] = e.target.checked; saveScene(); }
   else if (d.enmod) { const L = (sceneCfg.mods || []).filter(x => x !== d.enmod); sceneCfg.mods = e.target.checked ? [...L, d.enmod] : L; saveScene(); syncEnemy(); renderEnemy(); }   // a magic or rare enemy's modifiers
   else if (d.map === 'tier') pickTier(+e.target.value);
   else if (d.mapmod) { const m = MAP.mods.find(x => x.id === d.mapmod), mods = { ...sceneCfg.map.mods }; if (e.target.checked) mods[m.id] = topRoll(m, sceneCfg.map.tier); else delete mods[m.id]; setSceneMap({ ...sceneCfg.map, mods }); }
@@ -1452,10 +1452,11 @@ enList.onmousedown = e => { e.preventDefault(); const r = e.target.closest('[dat
 const EL_NAME = { physical: 'Physical', fire: 'Fire', cold: 'Cold', lightning: 'Lightning', chaos: 'Chaos' };
 const secs = x => x == null ? '—' : x >= 3600 ? '> 1 h' : fmt(x, x < 10 ? 2 : x < 100 ? 1 : 0) + ' s';
 // the picked enemy: its stats at the level, its attack against the defences of the build, and the selected skill against it
+const areasBox = () => `<label class="en-still"><input type="checkbox" data-en="areas"${sceneCfg.areas ? ' checked' : ''}> ${t('Show radii and areas')}</label>`;   // the simulator's own helpers: the game does not draw them
 function renderEnemy() {
   const box = $('enDetail'), m = enemy(sceneCfg.enemy);
   if (document.activeElement !== enFind) enFind.value = m?.name || '';
-  if (!m) { box.innerHTML = `<p class="note">${t('Pick an enemy and click in the scene to place it. Its life, defences and damage are the game\'s at the level you set: test your damage on it and your defences against its attacks.')}</p>`; return; }
+  if (!m) { box.innerHTML = `<p class="note">${t('Pick an enemy and click in the scene to place it. Its life, defences and damage are the game\'s at the level you set: test your damage on it and your defences against its attacks.')}</p>${areasBox()}`; return; }
   const b = B(), c = character(b, simSum()), L = enemyLevel(), rar = rarityOf(m, sceneCfg.rarity), st = enemyStats(m, L, rar, false, sceneCfg.mods);
   const list = attacksOf(m), key = list.some(a => a.key === sceneCfg.attack) ? sceneCfg.attack : list[0].key, atk = attackOf(m, L, key, rar, false, sceneCfg.mods), vp = versusPlayer(atk, st, c);
   const on = new Set(sceneCfg.mods), modText = x => esc([x.name && tn(x), ...shownLines(x.stats)].filter(Boolean).join(' · '));
@@ -1503,6 +1504,7 @@ function renderEnemy() {
       <button data-en="clear">${t('Remove enemies')}</button><button data-en="reset">${t('Reset the simulator')}</button></div>
     <label class="en-still"><input type="checkbox" data-en="still"${sceneCfg.still ? ' checked' : ''}> ${t('Enemies stand still')}</label>
     <label class="en-still"><input type="checkbox" data-en="fight"${sceneCfg.fight ? ' checked' : ''}> ${t('Enemies attack')}</label>
+    ${areasBox()}
     <p class="note">${t('Enemies come at you at their speed once you are within their aggro range or hit them, and attack within their reach. A number with ~ includes a value the game data does not give.')}</p>`;
 }
 
@@ -1529,7 +1531,7 @@ function onLive(L) {
     if (el.dataset.v !== v) { el.dataset.v = v; el.innerHTML = v; el.className = 'sdps' + (k > 1.001 ? ' up' : k < .999 ? ' down' : ''); }
   });
 }
-scene3d = initScene($('scene'), { build: B, geo, playerSpeed, still: () => sceneCfg.still, fight: () => sceneCfg.fight, onLive, info: gemInfo, onSelect: markCard, onPlacing: () => renderEnemy(), damage: simDmg, usedBy: j => usedBy(B(), j), byHand: j => byHand(B(), j), reserve: g => reservation(g, treeSum(), B()),
+scene3d = initScene($('scene'), { build: B, geo, playerSpeed, still: () => sceneCfg.still, fight: () => sceneCfg.fight, areas: () => sceneCfg.areas, onLive, info: gemInfo, onSelect: markCard, onPlacing: () => renderEnemy(), damage: simDmg, usedBy: j => usedBy(B(), j), byHand: j => byHand(B(), j), reserve: g => reservation(g, treeSum(), B()),
   // x: a buff the scene has on (The Hammer of Faith's Shrine), its stats added to the tree's and gear's
   sheet: x => { const sum = simSum(); for (const [k, n] of Object.entries(x || {})) sum[k] = (sum[k] || 0) + n; const c = character(B(), sum); return { ...c, ...recovery(c, sum), rage: rageOf(B(), sum), sprint: { speed: (SK.character_stats?.['sprint_movement_speed_+%'] || 0) + (sum['sprint_movement_speed_+%'] || 0), min: SK.character_stats?.dodge_roll_sprint_minimum_time_ms, turn: SK.character_stats?.dodge_roll_sprint_turn_rate }, noFall: !!sum.cannot_be_heavy_stunned_while_sprinting, owl: sum.owl_feather_max_bonus_to_stack ? { stack: sum.owl_feather_max_bonus_to_stack, faster: sum['owl_feather_gain_frequency_+%'] || 0 } : null, jade: sum.buildup_jade_every_x_ms && { every: sum.buildup_jade_every_x_ms, max: sum.max_jade_stacks, dr: sum['additional_physical_damage_reduction_%_per_jade'] }, ailments: ailmentDefence(c, sum),
     flasks: ['flask1', 'flask2'].map(k => { const f = flaskOf(B().items?.[k], sum); return f && { ...f, img: gemImg(f.img) }; }),

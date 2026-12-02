@@ -1056,5 +1056,6 @@
  "Count the charges the skill consumes as the most you can hold": "Contar as cargas que a habilidade consome como o máximo que você pode ter",
  "Unticked: as many as the Conditions of the Skills tab say.": "Desmarcado: tantas quanto dizem as Condições da aba Habilidades.",
  "Skills without a damage per second the planner can work out, so not among the changes:": "Habilidades sem um dano por segundo que o planejador consiga calcular, por isso não estão entre as mudanças:",
- "Cannot fire or reload for {0} seconds on reaching maximum Heat": "Não pode disparar ou recarregar por {0} segundos ao atingir calor máximo"
+ "Cannot fire or reload for {0} seconds on reaching maximum Heat": "Não pode disparar ou recarregar por {0} segundos ao atingir calor máximo",
+ "Show radii and areas": "Mostrar raios e áreas"
 }

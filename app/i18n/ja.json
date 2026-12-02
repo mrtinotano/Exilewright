@@ -1056,5 +1056,6 @@
  "Count the charges the skill consumes as the most you can hold": "スキルが消費するチャージを持てる最大数として数える",
  "Unticked: as many as the Conditions of the Skills tab say.": "チェックなし: スキルタブの条件で指定した数。",
  "Skills without a damage per second the planner can work out, so not among the changes:": "プランナーが秒間ダメージを計算できないため、変化に含まれないスキル:",
- "Cannot fire or reload for {0} seconds on reaching maximum Heat": "ヒートが最大値に達した時に{0}秒間操作不能になる"
+ "Cannot fire or reload for {0} seconds on reaching maximum Heat": "ヒートが最大値に達した時に{0}秒間操作不能になる",
+ "Show radii and areas": "半径と範囲を表示"
 }

@@ -171,6 +171,7 @@ export function createFx(scene) {
 
   const fx = {
     T, emit, add, drop, flash, color, glowMat, darkMat,
+    areas: false,   // the simulator's own radii and areas (outlines, warnings): the game does not draw them
     // expanding ring on the ground
     ring(p, r0, r1, c, dur = .45, o = {}) {
       const m = flat(o.tex ? T[o.tex] : T.ring, glowMat(c, o.k ?? 2.2), p, r0, o.y ?? .06);
@@ -188,6 +189,7 @@ export function createFx(scene) {
       const a = o.a ?? .7, m = flat(T[texName], o.dark ? darkMat(c, 0) : glowMat(c, o.k ?? 1.4, 0), p, r, o.y ?? .035);
       m.rotation.y = o.rot ?? rnd(TAU);
       const e = add(m, Infinity, (k, e, dt) => {
+        if (texName === 'outline') m.visible = fx.areas;
         const out = e.end == null ? 1 : Math.max(0, 1 - (e.t - e.end) / .5);
         m.material.opacity = a * Math.min(1, e.t / .25) * out * (o.pulse ? .8 + .2 * Math.sin(e.t * o.pulse) : 1);
         if (o.spin) m.rotation.y += o.spin * dt;
@@ -280,8 +282,8 @@ export function createFx(scene) {
     // area warning: outline plus a disc that fills up until the impact
     telegraph(p, r, c, dur) {
       const out = flat(T.outline, glowMat(c, 1.6, .9), p, r, .05), fill = flat(T.disc, glowMat(c, 1, .5), p, .01, .045);
-      add(out, dur + .1, k => { out.material.opacity = .9 * Math.min(1, k * 8); });
-      return add(fill, dur, k => { const s = Math.max(.01, r * k); fill.scale.set(s, 1, s); });
+      add(out, dur + .1, k => { out.visible = fx.areas; out.material.opacity = .9 * Math.min(1, k * 8); });
+      return add(fill, dur, k => { fill.visible = fx.areas; const s = Math.max(.01, r * k); fill.scale.set(s, 1, s); });
     },
     // floating text
     text(p, str, c = '#ffffff', size = .42) {
@@ -555,7 +557,7 @@ export function buildArena(scene, fx) {
 
   return {
     ground,
-    update(dt, pp) { sun.position.set(pp.x - 14, 32, pp.z + 10); sun.target.position.set(pp.x, 0, pp.z); },
+    update(dt, pp) { inlay.visible = fx.areas; sun.position.set(pp.x - 14, 32, pp.z + 10); sun.target.position.set(pp.x, 0, pp.z); },
     // the world darkened in a warm tint, k 0..1 (Apocalypse's environmentdarkening: 1 / 0.69 / 0.54)
     // or cool (Lunar Blessing's: its moonlight's blue; note: its tint the scene's)
     dim(k, cool) { const key = k + (cool ? 2 : 0); if (key === dimK) return; dimK = key; hemi.intensity = 1.1 * (1 - .55 * k); sun.intensity = 2.6 * (1 - .5 * k);
