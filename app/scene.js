@@ -6752,6 +6752,43 @@ export function initScene(el, api) {
         fx.emit(8, { p: { x: e.pos.x, y: .1, z: e.pos.z }, r: .3, v: .4, up: .3, life: .8, size: .4, grow: 2, c: 'dust', smoke: true, a: .3 });
       } };
   }
+  // Rampage: you shift into a Bear and charge on towards the cursor at its movement speed (bear_rampage_base_movement_speed,
+  // a tenth of a metre a second), Slamming the ground ahead of you at its attack time, each slam a hit in its impact radius;
+  // its channelling lasts at least its minimum (and the shapeshift's more), longer while you hold it paying its Rage a second
+  // (none for its first seconds: the cost code). Its look (werebear rampage.atl, druid_rampage): a roar as it starts
+  // (screamoEmitter: a wave for 0.15 s, a blur for 0.45 s, a screen shake), and each slam (rampageSlam: rampageImpact,
+  // rampageAoE) a force down for 0.13 s, a flash for 0.275 s, a ring and a blur for 0.3 s, a crater for 3 s, embers for
+  // 1.85-3.5 s, rocks for 6-10 s, a smoke wave for 1.3 s, 28 puffs of dust up and away for 2 s and a shake for 0.125 s.
+  // note: its start animation, its two stomps a stride (one slam here), where ahead it slams and the sizes are the scene's
+  function rampage(S) {
+    const st = S.dmg.stats;
+    if (!(time < me.ramp?.until)) {
+      me.ramp = { from: time, min: (st.base_minimum_channel_time_ms + (st['shapeshift_minimum_channel_time_ms_+'] || 0)) / 1000, next: time + useTime(S) };
+      fx.ring(pp, .3, 3, 'white', .15, { a: .5, y: 1.2 }); fx.ball({ x: pp.x, y: 1.4, z: pp.z }, 1.2, 0xffd9b0, .45, .8); shake = Math.max(shake, .2);   // its roar
+    }
+    me.ramp.S = S; me.ramp.until = Math.max(time + SIM.channelTick * 2, me.ramp.from + me.ramp.min);
+  }
+  function rmTick(dt) {
+    const R = me.ramp; if (!(time < R?.until)) return;
+    const dx = cursor.x - pp.x, dz = cursor.z - pp.z, l = Math.hypot(dx, dz), ux = l > .01 ? dx / l : Math.sin(facing), uz = l > .01 ? dz / l : Math.cos(facing);
+    if (l > .5) { const v = Math.min(l, R.S.dmg.stats.bear_rampage_base_movement_speed / 10 * dt); pp.x += ux * v; pp.z += uz * v; facing = Math.atan2(ux, uz); }
+    if (Math.random() < dt * 20) fx.emit(1, { p: { x: pp.x - ux * .5, y: .15, z: pp.z - uz * .5 }, r: .3, v: .3, up: .4, life: rnd(1, 1.5), size: .5, grow: 2, c: 'dust', smoke: true, a: .3, drag: 1 });   // dust off its run
+    if (time < R.next) return;
+    R.next = time + useTime(R.S);
+    const q = { x: pp.x + ux * 1.2, z: pp.z + uz * 1.2 }, A = R.S.A;
+    rmSlam(q, A); area(q, A, R.S); slammed(R.S, q, A);
+  }
+  function rmSlam(q, A) {
+    const p = { x: q.x, y: .2, z: q.z };
+    fx.pillar(q, .35, 1.6, 0xfff0e0, .13, 2); fx.glow(p, A * .6, 0xffe2c0, .275, 2.2);
+    fx.ring(q, .2, A, 'white', .3, { a: .45 }); fx.ball(p, A * .5, 0xd8c8b8, .3, .7);
+    const cr = fx.decal(q, A * .6, 'cracks', 0x1a1410, { a: .7, k: 1 }); later(3, () => cr.remove());
+    fx.emit(10, { p, r: .3, v: 2.5, up: 2, life: rnd(1.85, 3.5), size: .05, c: 'ember', k: 2.2, g: 6, drag: 1 });
+    fx.shatter(q, { n: 8, c: LEY.rock, e: 0, life: [6, 10] });
+    fx.ring(q, .3, A * 1.2, 0x8a8580, 1.3, { a: .25 });
+    fx.emit(28, { p, r: A * .3, v: 1.5, up: .6, life: 2, size: .6, grow: 2.5, c: 'dust', smoke: true, a: .3, drag: 1.5 });
+    shake = Math.max(shake, .125);
+  }
   const MACE = { glow: 0xffbb80, edge: 0xffe6cc };
   function maceSwing(S, dx, dz) {
     const r = meleeR(S) + SIM.body, half = (S.name === 'Quarterstaff Strike' || player.family() === 'two' ? 220 : 180) * Math.PI / 360;
@@ -7521,6 +7558,7 @@ export function initScene(el, api) {
       if (AS?.dmg) e.spirit = minion(AS, around(c, 1.4), durOf(AS) || Infinity, { kind: AS.name, spirit: ['turtle', 'hulk', 'caster', 'horn'][Math.floor(rnd(4))], from: c });   // no duration in the data: as long as the totem
     },
     travel(S) {
+      if (S.name === 'Rampage') return rampage(S);
       if (S.name === 'Gathering Storm') return gStorm(S);
       if (S.name === 'Molten Crash' && !S.src && me.form !== S.name) mcShift();   // shifting into its monstrosity
       // Shield Charge: it crashes into the first enemy on its path and stops there, its more damage from the distance
@@ -13066,7 +13104,7 @@ export function initScene(el, api) {
     const W = c.ward || 0; if (W !== me.maxW) { me.ward = me.maxW ? me.ward / me.maxW * W : W; me.maxW = W; }
     if (me.ward < W && !(time < me.reprieve?.until)) me.ward = Math.min(W, me.ward + W * WARD_REGEN / 100 * dt);   // none while Runic Reprieve is on; overflowed ward stays
     if (me.heat && time - me.heatAt > c.heat.delay) me.heat = Math.max(0, me.heat - dt / c.heat.rate);   // Heat cools off
-    leylines(dt); bells(dt); resonance(dt); withering(dt); mirrors(dt); fate(); jade(dt); if (me.locust && !me.sprint && time - me.locustAt > (onS("Queen's Procession")?.dmg.stats.active_skill_heavy_stun_decay_after_action_delay_ms ?? 0) / 1000) me.locust = 0; qpLook(dt); robLook(dt); boils(); heartIce(); attrition(dt); malice(); regulation();
+    leylines(dt); bells(dt); resonance(dt); withering(dt); mirrors(dt); fate(); jade(dt); if (me.locust && !me.sprint && time - me.locustAt > (onS("Queen's Procession")?.dmg.stats.active_skill_heavy_stun_decay_after_action_delay_ms ?? 0) / 1000) me.locust = 0; qpLook(dt); robLook(dt); rmTick(dt); boils(); heartIce(); attrition(dt); malice(); regulation();
     if (time < me.wildUntil) me.life = Math.max(1, me.life - me.maxL * me.wildLoss / 100 / 60 * dt);   // Savage Fury's frenzy
     const TRF = onS('Temporal Rift')?.dmg?.stats;
     if (TRF && time - (me.riftAt ?? -99) >= TRF.temporal_rift_snapshot_interval / 1000) {
