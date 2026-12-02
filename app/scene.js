@@ -6913,7 +6913,7 @@ export function initScene(el, api) {
   // of sparks on each: its damage, its Culling Strike (its implicit) and Critical Weakness for its duration. note: one
   // stack of Critical Weakness a hit (its count is not in the data); the blade's shape, the sizes and the blood and
   // sparks on an enemy hit are the scene's
-  const RP = { blade: 0xff5959, ember: 0xff5050, surge: 0xff3838, blood: 0x810000 }, RP_HIT = .527, RP_FROM = 130 * Math.PI / 180, RP_TO = -100 * Math.PI / 180;
+  const RP = { blade: 0xff5959, ember: 0xff5050, surge: 0xff3838, blood: 0x810000 }, RP_HIT = .527;
   function rpCast(S) {
     const U = useTime(S), R = S.A, face = Math.atan2(S.dx, S.dz);
     thing(new THREE.Group(), RP_HIT * U, { tick(dt) { const h = hand();   // its surge
@@ -6922,10 +6922,10 @@ export function initScene(el, api) {
     later(.25 * U, () => { const h = hand();   // its wave
       fx.ring({ x: h.x, z: h.z }, .2, 1.2, RP.surge, .3, { a: .7, y: h.y });
       fx.emit(32, { p: h, r: .1, v: 1.5, up: .3, life: rnd(.8, 1.2), size: .04, c: RP.ember, k: 2.4, drag: 2 }); });
-    later(.45 * U, () => rpSweep(R, face + RP_FROM, RP_TO - RP_FROM, .15 * U));
+    later(.45 * U, () => rpSweep(R, face + 130 * Math.PI / 180, -230 * Math.PI / 180, .15 * U));
     later(RP_HIT * U, () => {
-      const c = { x: pp.x, z: pp.z }, swept = d => { const a = Math.atan2(d.pos.x - c.x, d.pos.z - c.z) - face, r = Math.atan2(Math.sin(a), Math.cos(a)); return r <= RP_FROM && r >= RP_TO; };
-      for (const d of dummies.filter(d => !d.dead && dist(d.pos, c) <= R + SIM.body && swept(d))) {
+      const c = { x: pp.x, z: pp.z };
+      for (const d of inside(c, R).filter(d => inCone(c, Math.atan2(S.dz, S.dx) - 15 * Math.PI / 180, 115 * Math.PI / 180, d.pos))) {   // its sweep: -130 to +100 in inCone's turn
         hit(d, S); const q = chest(d);
         fx.glow(q, .35, 'white', .1, 2.6); fx.emit(6, { p: q, r: .1, v: 2.5, up: .5, life: rnd(.1, .2), size: .04, c: RP.ember, c2: 'white', k: 2.5, drag: 2 });
         fx.emit(6, { p: q, r: .15, v: 1.2, up: .6, life: rnd(.5, .75), size: .07, c: RP.blood, k: 1.6, g: 1, drag: 1 });
