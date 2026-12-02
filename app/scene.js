@@ -740,7 +740,7 @@ export function initScene(el, api) {
     const RB = !S.src && P.attack && P.kind === 'projectile' && time < me.blades?.until && me.blades.S, RS = RB && RB.dmg.stats;
     if (RB && D && Math.random() * 100 < RS['triggered_rain_of_blades_%']) {
       const c = { x: d.pos.x, z: d.pos.z }, X = { ...S, name: RB.name, label: RB.label, A: RB.A, src: 'blades', dmg: { ...D, hits: scale(D.hits, RS._base_multiplier / (D.stats?._base_multiplier || 10000)), trig: [] } };
-      later(RS.rain_of_blades_fall_delay_ms / 1000, () => { pop(c, RB.A, 'dust'); boom(c, RB.A, X); });
+      robBlade(c, RS.rain_of_blades_fall_delay_ms / 1000, () => { robImpact(c, RB.A); area(c, RB.A, X); });
     }
     // Crackling Palm, Gelid Palm (Thunderfist): your unarmed melee attack hits call down their bolts (palmBolt)
     if (!S.src && P.attack && P.melee && D?.unarmed) for (const n of ['Crackling Palm', 'Gelid Palm']) { const X = onS(n); if (X) palmBolt(X, d); }
@@ -6644,6 +6644,45 @@ export function initScene(el, api) {
     fx.emit(8, { p, r: .05, v: 2, up: 1.2, life: rnd(.25, .35), size: .05, c: ROA.blast, c2: 'ember', k: 2.2, g: 6, drag: 1 });
     fx.emit(1, { p, r: .1, v: .2, up: .3, life: 2, size: .5, grow: 2, c: 'dust', smoke: true, a: .3, drag: 1 });
   }
+  // Rain of Blades' look (supports/RunicSupports/RainofBlades; no tutorial video). Used (buff.epk), you shimmer and
+  // Kalguuran rune embers rise off you for 0.9-1.1 s, and on while it lasts; each blade (blade_projectile: Rain_Projectile)
+  // a Kalguuran blade glowing cyan (its colour lookup's 0.42 / 0.88 / 1) falling over its delay, trailing embers for
+  // 0.75-1.25 s and brown smoke curls (proj_smokecurl 0.15 / 0.08 / 0.03); where it lands (impact.pet) a flash for 0.15 s,
+  // a blue blast for 0.25 s (impact_Oomph 0.15 / 0.43 / 1), a ring for 0.35 s, sparks for 0.25-0.75 s, glowing cracks for
+  // 3.5-4.5 s and a rune for 3-4 s, 16 rocks for 2-4 s, 5 puffs of dust for 0.65-0.85 s (0.7) and smoke curls for
+  // 2.5-3.5 s; the blade stays stuck in the ground a moment. note: the blade's shape and how long it stays are the scene's,
+  // its rune the scene's rune; its debuff on enemies (monster_debuff) is left out: what puts it on is not in the data
+  const ROB = { glow: 0xacf1ff, blast: 0x266eff, smoke: 0x6e5236, dust: 0xdadada, steel: 0x8a9098 };
+  const BLADE = new THREE.BoxGeometry(.07, 1.1, .015).translate(0, -.55, 0), GUARD = new THREE.BoxGeometry(.32, .045, .06), HILT = new THREE.CylinderGeometry(.022, .022, .28, 6).translate(0, .16, 0);
+  function robBuff() {
+    fx.glow({ x: pp.x, y: 1, z: pp.z }, 1, ROB.glow, .3, 2);
+    fx.emit(30, { p: { x: pp.x, y: .3, z: pp.z }, r: .35, h: 1.4, v: .2, up: .8, life: 1, size: .05, c: ROB.glow, c2: ROB.blast, k: 2.4, drag: 1 });
+  }
+  function robLook(dt) { if (time < me.blades?.until && Math.random() < dt * 10) fx.emit(1, { p: { x: pp.x, y: .3, z: pp.z }, r: .3, h: 1.4, v: .15, up: .7, life: rnd(.9, 1.1), size: .045, c: ROB.glow, c2: ROB.blast, k: 2.4, drag: 1 }); }
+  function robBlade(c, delay, land) {
+    const g = new THREE.Group(), M = new THREE.MeshStandardMaterial({ color: ROB.steel, emissive: ROB.glow, emissiveIntensity: .7, metalness: .6, roughness: .35, transparent: true });
+    for (const G of [BLADE, GUARD, HILT]) g.add(new THREE.Mesh(G, M));
+    g.rotation.set(rnd(-.15, .15), rnd(TAU), rnd(-.15, .15)); g.position.set(c.x, 9, c.z);
+    thing(g, delay + .8, { tick: (dt, e) => {
+      const k = Math.min(1, e.s / delay); g.position.y = 9 - (9 - .85) * k * k;   // its tip buried in the ground
+      if (k < 1) {
+        fx.emit(1, { p: g.position, r: .05, v: .2, life: rnd(.75, 1.25), size: .05, c: ROB.glow, k: 2.4, drag: 1 });
+        if (Math.random() < .5) fx.emit(1, { p: g.position, r: .05, v: .1, up: .3, life: rnd(.75, 2.25), size: .25, grow: 2, c: ROB.smoke, smoke: true, a: .4, drag: 1 });
+      } else if (!e.hit) { e.hit = true; land(); }
+      M.opacity = Math.min(1, (delay + .8 - e.s) / .3);
+    } });
+  }
+  function robImpact(c, R) {
+    const p = { x: c.x, y: .2, z: c.z };
+    fx.glow(p, R * .8, 'white', .15, 2.4); fx.ball(p, R * .6, ROB.blast, .25, 2.2); fx.ring(c, .2, R, ROB.glow, .35, { a: .8 });
+    fx.emit(20, { p, r: .1, v: R * 3, up: 1.5, life: rnd(.25, .45), size: .05, c: ROB.glow, c2: 'white', k: 2.4, drag: 2 });
+    fx.emit(12, { p, r: R * .4, v: .6, up: 1, life: rnd(.25, .75), size: .04, c: ROB.glow, k: 2.4, drag: 1 });
+    fx.emit(5, { p, r: R * .3, v: .8, up: .4, life: rnd(.65, .85), size: .5, grow: 2, c: ROB.dust, smoke: true, a: .35, drag: 1.5 });
+    fx.emit(4, { p, r: R * .3, v: .2, up: .6, life: rnd(2.5, 3.5), size: .3, grow: 2.5, c: ROB.smoke, smoke: true, a: .3, drag: 1 });
+    fx.shatter(c, { n: 16, c: LEY.rock, e: 0, life: [2, 4] });
+    const cr = fx.decal(c, R, 'cracks', ROB.glow, { a: .6, k: 1.8 }), ru = fx.decal(c, R * .6, 'rune', ROB.glow, { a: .5, k: 1.8 });
+    later(rnd(3.5, 4.5), () => cr.remove()); later(rnd(3, 4), () => ru.remove());
+  }
   const MACE = { glow: 0xffbb80, edge: 0xffe6cc };
   function maceSwing(S, dx, dz) {
     const r = meleeR(S) + SIM.body, half = (S.name === 'Quarterstaff Strike' || player.family() === 'two' ? 220 : 180) * Math.PI / 360;
@@ -7883,7 +7922,7 @@ export function initScene(el, api) {
       // (activeBlock), with its less Stun Threshold, less by its more per 10 Ward spent (hurt)
       if (st['runic_fortress_stun_threshold_+%_final'] != null) { const w = me.ward; spendWard(w); me.refute = { until: time + durOf(S), st, stun: (1 + st['runic_fortress_stun_threshold_+%_final'] / 100) * (1 + Math.floor(w / 10) * (st['runic_fortress_stun_threshold_+%_final_per_10_ward_spent'] || 0) / 100) }; return say(t('{0} active', S.label), 'gold'); }
       // Rain of Blades: for its duration its blades fall on the enemies your projectile attacks hit (hit)
-      if (st['triggered_rain_of_blades_%'] != null) { me.blades = { until: time + durOf(S), S }; return say(t('{0} active', S.label), 'gold'); }
+      if (st['triggered_rain_of_blades_%'] != null) { me.blades = { until: time + durOf(S), S }; robBuff(); return say(t('{0} active', S.label), 'gold'); }
       // Emergency Reload: every clip reloaded, and your crossbow ammunition's bolts deal its more damage for its duration (use)
       const ER = st['emergency_reload_damage_+%_final'];
       if (ER) { erelUse(); for (const k in clips) delete clips[k]; me.ereload = { until: time + durOf(S), more: 1 + ER / 100 }; setBuff({ label: S.label, name: S.name, c: css('gold'), s: durOf(S) }); return say(t('{0} active', S.label), 'gold'); }
@@ -12955,7 +12994,7 @@ export function initScene(el, api) {
     const W = c.ward || 0; if (W !== me.maxW) { me.ward = me.maxW ? me.ward / me.maxW * W : W; me.maxW = W; }
     if (me.ward < W && !(time < me.reprieve?.until)) me.ward = Math.min(W, me.ward + W * WARD_REGEN / 100 * dt);   // none while Runic Reprieve is on; overflowed ward stays
     if (me.heat && time - me.heatAt > c.heat.delay) me.heat = Math.max(0, me.heat - dt / c.heat.rate);   // Heat cools off
-    leylines(dt); bells(dt); resonance(dt); withering(dt); mirrors(dt); fate(); jade(dt); if (me.locust && !me.sprint && time - me.locustAt > (onS("Queen's Procession")?.dmg.stats.active_skill_heavy_stun_decay_after_action_delay_ms ?? 0) / 1000) me.locust = 0; qpLook(dt); boils(); heartIce(); attrition(dt); malice(); regulation();
+    leylines(dt); bells(dt); resonance(dt); withering(dt); mirrors(dt); fate(); jade(dt); if (me.locust && !me.sprint && time - me.locustAt > (onS("Queen's Procession")?.dmg.stats.active_skill_heavy_stun_decay_after_action_delay_ms ?? 0) / 1000) me.locust = 0; qpLook(dt); robLook(dt); boils(); heartIce(); attrition(dt); malice(); regulation();
     if (time < me.wildUntil) me.life = Math.max(1, me.life - me.maxL * me.wildLoss / 100 / 60 * dt);   // Savage Fury's frenzy
     const TRF = onS('Temporal Rift')?.dmg?.stats;
     if (TRF && time - (me.riftAt ?? -99) >= TRF.temporal_rift_snapshot_interval / 1000) {
