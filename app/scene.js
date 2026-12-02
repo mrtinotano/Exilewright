@@ -9343,8 +9343,37 @@ export function initScene(el, api) {
   K.reprieve = S => {
     const st = S.dmg.stats, on = time < me.reprieve?.until;
     if (!on && me.ward < me.maxW * st['rune_ward_requires_%_maximum_ward_to_perform'] / 100) return toast(t('Not enough Runic Ward for {0}', S.label));
-    me.reprieve = { st, S, until: time + SIM.channelTick * 2 }; if (!on) fx.ring(pp, .3, 1.2, 'holy', .4, { a: .5 });
+    me.reprieve = { st, S, until: time + SIM.channelTick * 2 }; if (!on) rrSurge();
   };
+  // Its look (runicsupports/kalguuranward; no tutorial video): as you start, from your hands (ward_surge: shield_release)
+  // a wave for 0.5 s, runes for 0.5-1.5 s, wisps spiralling up for 1.5-2.5 s and a rune for 0.6 s; while you channel, at
+  // each forearm (ward_channel: shield_channel) an orb, ribbons for 0.45-0.75 s and light drawn in on a helix for
+  // 0.5-1.1 s; each hit it Blocks (ward_shield: shield_core) its bubble, a sphere round you for 0.5 s, a flash for 0.15 s
+  // and embers for 1-1.5 s. Colours: their look-ups (the bubble 0.07 / 0.37 / 1, embers 0.07 / 0.28 / 1, flash and wave
+  // 0.23 / 0.51 / 1, ribbons 0.15 / 0.51 / 1, orb, runes and wisps 0.42 / 0.88 / 1). note: their sizes and counts are the
+  // scene's (in the effects' graphs), the bubble 1.1 m round you
+  const RRL = { bubble: 0x4ca4ff, ember: 0x488fff, flash: 0x83beff, ribbon: 0x6dbdff, orb: 0xadf2ff, absorb: 0x70a0ff, R: 1.1 };
+  const rrPalms = () => { const a = V(), b = V(); player.palms(a, b); return [a, b]; };
+  function rrSurge() {
+    for (const q of rrPalms()) {
+      fx.ring({ x: q.x, z: q.z }, .05, .5, RRL.flash, .5, { a: .7, y: q.y }); fx.glow(q, .3, RRL.orb, .6, 2.4);
+      fx.emit(6, { p: q, r: .1, v: .6, up: .4, life: rnd(.5, 1.5), size: .07, c: RRL.orb, c2: 'white', k: 2.2, drag: 2 });   // its runes
+      fx.emit(8, { p: q, r: .15, v: .2, up: 1.2, life: rnd(1.5, 2.5), size: .04, c: RRL.orb, c2: 'white', k: 2.2, drag: .8 });   // its wisps rising
+    }
+  }
+  function rrLook(dt) {
+    if (!(time < me.reprieve?.until)) return;
+    for (const q of rrPalms()) {
+      if (Math.random() < dt * 12) fx.glow(q, .18, RRL.orb, .15, 2.6);   // its orb
+      if (Math.random() < dt * 20) fx.emit(1, { p: q, r: .12, v: .2, up: .3, life: rnd(.45, .75), size: .05, c: RRL.ribbon, c2: 'white', k: 2.2, drag: 2 });
+      if (Math.random() < dt * 6) { const a = rnd(TAU); fx.streak(V(q.x + Math.cos(a) * .25, q.y + rnd(-.12, .12), q.z + Math.sin(a) * .25), q, RRL.absorb, rnd(.25, .4), .008, 1.4); }   // light drawn in
+    }
+  }
+  function rrBlock() {
+    const q = { x: pp.x, y: 1, z: pp.z };
+    fx.ball(q, RRL.R, RRL.bubble, .5, 1.6); fx.glow(q, RRL.R * .5, RRL.flash, .15, 2);
+    fx.emit(Math.floor(rnd(10, 18)), { p: q, r: RRL.R * .8, v: .6, up: .4, life: rnd(1, 1.5), size: .035, c: RRL.ember, c2: 'white', k: 2.4, drag: 1.5 });
+  }
   // Triskelion Cascade: your next Cascadable spell is empowered (its less damage and area), centred on you, for its duration
   // and its share of the empowered spell's cast time is added to its cooldown (use(): lengthen)
   K.triskelion = S => {
@@ -13202,7 +13231,7 @@ export function initScene(el, api) {
     // Runic Reprieve's bubble Blocks the hit: you take its share of the damage, also taken off your Runic Ward, and are not
     // Light Stunned by it (nor its ailments here); it builds up Heavy Stun as any hit you block yourself
     const RR = !a.unblockable && time < me.reprieve?.until && me.reprieve.st;
-    if (RR) { blocked(d); const est = wouldTake(c, a); ailed(d, est, est, 'heavy', me.reprieve.S); }
+    if (RR) { blocked(d); rrBlock(); const est = wouldTake(c, a); ailed(d, est, est, 'heavy', me.reprieve.S); }
     const HC = hitChance(d.stat.accuracy * (d.st.blind > 0 ? 1 - blindLess() / 100 : 1) * (d.mark ? 1 + (c.markedAcc || 0) / 100 : 1) * (c.cover ? 1 - falloff(d) * .9 : 1), (c.evasion || 0) * (me.st.maim > 0 ? 1 - MAIM.evasion / 100 : 1), c.evadeMax), evd = () => Math.random() * 100 >= HC;
     if (!RR && !heavyStunned() && evd() && (!c.glancing || evd()))   /* Glancing Blows: evading is Unlucky */ return fx.text(above(), t('Evaded'), GREY, .32), record('avoid', d.mon.name, t('Evaded'), 0, GREY);
     if (a.shape === 'projectile' && Math.random() * 100 < (c.avoidProj || 0)) return fx.text(above(), t('Avoided'), GREY, .32), record('avoid', d.mon.name, t('Avoided'), 0, GREY);   // The Sunken Vessel
@@ -13678,7 +13707,7 @@ export function initScene(el, api) {
     const W = c.ward || 0; if (W !== me.maxW) { me.ward = me.maxW ? me.ward / me.maxW * W : W; me.maxW = W; }
     if (me.ward < W && !(time < me.reprieve?.until)) me.ward = Math.min(W, me.ward + W * WARD_REGEN / 100 * dt);   // none while Runic Reprieve is on; overflowed ward stays
     if (me.heat && time - me.heatAt > c.heat.delay) me.heat = Math.max(0, me.heat - dt / c.heat.rate);   // Heat cools off
-    leylines(dt); bells(dt); resonance(dt); withering(dt); mirrors(dt); fate(); jade(dt); if (me.locust && !me.sprint && time - me.locustAt > (onS("Queen's Procession")?.dmg.stats.active_skill_heavy_stun_decay_after_action_delay_ms ?? 0) / 1000) me.locust = 0; qpLook(dt); robLook(dt); rqLook(dt); rmTick(dt); boils(); heartIce(); attrition(dt); malice(); regulation();
+    leylines(dt); bells(dt); resonance(dt); withering(dt); mirrors(dt); fate(); jade(dt); if (me.locust && !me.sprint && time - me.locustAt > (onS("Queen's Procession")?.dmg.stats.active_skill_heavy_stun_decay_after_action_delay_ms ?? 0) / 1000) me.locust = 0; qpLook(dt); robLook(dt); rqLook(dt); rrLook(dt); rmTick(dt); boils(); heartIce(); attrition(dt); malice(); regulation();
     if (time < me.wildUntil) me.life = Math.max(1, me.life - me.maxL * me.wildLoss / 100 / 60 * dt);   // Savage Fury's frenzy
     const TRF = onS('Temporal Rift')?.dmg?.stats;
     if (TRF && time - (me.riftAt ?? -99) >= TRF.temporal_rift_snapshot_interval / 1000) {
