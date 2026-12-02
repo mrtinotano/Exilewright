@@ -9755,12 +9755,11 @@ export function initScene(el, api) {
   // wildBeast.epk, bloodRage.pet): ribbons of blood trailing off you for 2-3 s and of darkness for 0.75-2 s (bloodRage_Darkness
   // 5 / 1 / 1); used, your skin flushes red (activationBloodRage_skin). note: their rates and sizes the scene's; its roar
   // in animal form (savage_fury.atl) is not played
-  const SFL = { blood: 0x8a0000, dark: 0xff7c7c };
   function sfLook(dt) {
     if (!(time < me.wildUntil)) return;
-    if (Math.random() < dt * 10) { const a = rnd(TAU), y = rnd(.3, 1.6), q = V(pp.x + Math.sin(a) * .25, y, pp.z + Math.cos(a) * .25); fx.streak(q, V(q.x + Math.sin(a) * .3, y + rnd(.2, .5), q.z + Math.cos(a) * .3), SFL.blood, rnd(2, 3) * .3, .03, .1); }
+    if (Math.random() < dt * 10) { const a = rnd(TAU), y = rnd(.3, 1.6), q = V(pp.x + Math.sin(a) * .25, y, pp.z + Math.cos(a) * .25); fx.streak(q, V(q.x + Math.sin(a) * .3, y + rnd(.2, .5), q.z + Math.cos(a) * .3), 0x8a0000, rnd(2, 3) * .3, .03, .1); }
     if (Math.random() < dt * 12) fx.emit(1, { p: { x: pp.x, y: rnd(.3, 1.6), z: pp.z }, r: .3, v: .2, up: .6, life: rnd(.75, 2), size: .18, grow: 1.6, c: 0x1a0000, smoke: true, a: .45, drag: 1 });   // its darkness
-    if (Math.random() < dt * 6) fx.emit(1, { p: { x: pp.x, y: rnd(.3, 1.6), z: pp.z }, r: .3, v: .2, up: .4, life: rnd(.75, 2), size: .05, c: SFL.dark, k: 1.8, drag: 1 });
+    if (Math.random() < dt * 6) fx.emit(1, { p: { x: pp.x, y: rnd(.3, 1.6), z: pp.z }, r: .3, v: .2, up: .4, life: rnd(.75, 2), size: .05, c: 0xff7c7c, k: 1.8, drag: 1 });
   }
   function frenzy(S) {
     if (!me.form) { me.form = S.name; me.shiftAt = time; }   // forced into animal form
