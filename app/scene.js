@@ -3976,7 +3976,7 @@ export function initScene(el, api) {
   // 2.15 / 0.75, cracks 5 / 2.53 / 0.5, swipes 10 / 5.88 / 2.5 with their afterglow 3 / 1.19 / 0.3, smoke 1 / 0.44 / 0.21).
   // note: the wave's secondary radius (3 m) is left out (what it is for is not in the data); counts and sizes the scene's
   const RKT = { len: 2.333, sink: .509, warp: .71, hit: .934, swipe: [1.685, 1.926], wave: 1.99, sink2: 2.024 };
-  const RKL = { ember: 0xffe8d2, ribbon: 0xffbb89, magma: 0xffca89, glow: 0xffaf6c, crack: 0xffbc59, swipe: 0xffca89, after: 0xffa959, smoke: 0xffb07f };
+  const RKL = { ember: 0xffe8d2, magma: 0xffca89, glow: 0xffaf6c, crack: 0xffbc59, swipe: 0xffca89, after: 0xffa959, smoke: 0xffb07f };
   function rkBurst(p, R) {
     const q = { x: p.x, y: .3, z: p.z };
     fx.ball(q, R * .5, RKL.glow, .2, 2.4); fx.pillar(p, R * .35, 2.5, RKL.glow, rnd(.5, .7));
@@ -3999,7 +3999,7 @@ export function initScene(el, api) {
     fx.emit(20, { p: q, r: R * .5, v: R * 1.2, up: 2.5, life: rnd(.75, 2), size: .06, c: RKL.magma, c2: 'white', k: 2.4, g: 4, drag: 1 });
     fx.emit(36, { p: q, r: R * .6, v: R * .8, up: 1.5, life: rnd(.85, 3), size: .035, c: RKL.ember, c2: 'white', k: 2.6, g: 1, drag: 1 });
     fx.shatter({ x: p.x, z: p.z }, { n: 32, life: [3, 9] }); shake = Math.max(shake, .35);
-    const D = fx.decal(p, R * .9, 'cracks', RKL.after, { a: .7, k: 1.6 }); later(4, () => D.remove());
+    const D = fx.decal(p, R * .9, 'cracks', RKL.crack, { a: .7, k: 1.6 }); later(4, () => D.remove());
   }
   function rkReckon(e, at, X0, X1, R0, R1, k) {
     const a = Math.atan2(at.x - e.pos.x, at.z - e.pos.z);   // the way he came
