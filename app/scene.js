@@ -1497,7 +1497,7 @@ export function initScene(el, api) {
     for (const j of js) while (T.E[j] >= T.N[j]) { T.E[j] -= T.N[j] * (Math.random() * 100 < (sheet().invokeHalf || 0) ? .5 : 1); go.push(j); }   // the tree's chance a spell costs half
     energyOf(T, js);
     if (!go.length) return toast(t('{0} needs {1} Energy', T.label, Math.ceil(T.need)));
-    metaFire(T, go);
+    T.used = time; metaFire(T, go);
   }
   // The Cast on X family's look (each one's SkillArtVariations: activate_<kind>.epk as it is turned on, crit_activate.ao
   // and <kind>_surge.ao as it triggers): turned on, your skin flashes in its activation's colour (activation<kind>_skin,
@@ -1509,6 +1509,36 @@ export function initScene(el, api) {
   // surge's trail rising round you (lightning_trail boosted 1 / 1.2 / 1.4; chaos_trail the chaos theme's 0.63 / 0.38 / 1;
   // fire_trail boosted 1.4 / 1.2 / 1 with flames for 0.25-0.35 s; necro_trail 0.7 / 1 / 0.73).
   // note: the skin's flash is a glow on you; the trail rises in a bolt (its path is surge.ast's bones)
+  // An Invocation's orb (BuffVisualOrbs Invocation: invocationOrbiter_STR / _SILVER / _ES.ao for Reaper's, Elemental and
+  // Barrier): a star circling you while it is on, shedding 6 sparks a second for 0.065-0.85 s at half its brightness
+  // (invocationFLARE_CTRLs 0.5), lit to its full in 0.25 s as it is turned on; with Energy enough to trigger, a flare for
+  // 0.2 s and a ring for 0.35 s, then it shines at its full in 0.3 s, 26 sparks a second and a ring every 0.5 s; used, a
+  // flare and back to half in 0.4 s; turned off, a ring for 0.5 s. Colours: its star, sparks, flare and ring's look-ups
+  // (orbitStar_STR 13 / 3.25 / 3.25, ES 1.4 / 4.04 / 8, SILVER 4 / 4.52 / 8). note: its orbit's radius, height and speed
+  // are the scene's (no stat of its orb type gives them)
+  const INV_ORB = { "Reaper's Invocation": [0xff8989, 0xff5959, 0xff7c7c, 0xff5959], 'Elemental Invocation': [0xbcc6ff, 0xcbd3ff, 0xaab8ff, 0xa0b0ff], 'Barrier Invocation': [0x74bcff, 0x6cbaff, 0x6cbaff, 0x6ebaff] };
+  const INV_STAR = new THREE.SphereGeometry(.06, 10, 8);
+  function invLook() {
+    for (const k in tog) {
+      const T = tog[k], C = INV_ORB[k]; if (!C || T.orb) continue;
+      const m = new THREE.Mesh(INV_STAR, new THREE.MeshBasicMaterial({ color: C[0], transparent: true, blending: THREE.AdditiveBlending, depthWrite: false })), t0 = time;
+      let ready = false, readyAt = -9, ringAt = 0;
+      const flare = q => { fx.glow(q, .5, C[2], .2, 2.6); fx.ring({ x: q.x, z: q.z }, .05, .4, C[3], .35, { a: .8, y: q.y }); };
+      T.orb = thing(m, Infinity, { tick(dt) {
+        const a = (time - t0) * TAU / 3; m.position.set(pp.x + Math.sin(a), 1.4, pp.z + Math.cos(a));
+        const q = m.position, now = T.need > 0 && T.energy >= T.need;
+        if (now && !ready) { readyAt = time; flare(q); }
+        if (T.used === time) flare(q);
+        ready = now;
+        const lit = time - t0 < .25 ? .5 * (time - t0) / .25 : ready ? .5 + .5 * Math.min(1, (time - readyAt) / .3) : time - (T.used ?? -9) < .4 ? 1 - .5 * (time - T.used) / .4 : .5;
+        m.material.opacity = lit; m.scale.setScalar(.6 + lit);
+        if (Math.random() < dt * 20) fx.glow(q, .25 + .25 * lit, C[0], .1, 1.5 + lit);
+        if (Math.random() < dt * (ready ? 26 : 6)) fx.emit(1, { p: q, r: .05, v: .6, life: rnd(.065, .85), size: .03, c: C[1], c2: 'white', k: 2.4, drag: 1.5 });
+        if (ready && time - ringAt >= .5) { ringAt = time; fx.ring({ x: q.x, z: q.z }, .05, .3, C[3], .5, { a: .5, y: q.y }); }
+      }, off: () => fx.ring({ x: m.position.x, z: m.position.z }, .05, .4, C[3], .5, { a: .7, y: m.position.y }) });
+      T.objs.push(T.orb);
+    }
+  }
   const SKIN = { silver: 0x9daaff, lightning: 0x4d59ff, INT: 0x0e1fff, DEX: 0x32ff26, STR: 0xff2020, elemental: 0xa180ff, necro: 0xadff99, eshield: 0x59abff, fire: 0xff7426, cold: 0x73abff };
   const SURGE = { lightning: 0xb6daff, chaos: 0xa262ff, fire: 0xffccaa, necro: 0xb3ffba }, STAR = 0x8080ff;
   const CAST_ON = { 'Cast on Block': ['lightning', 'lightning'], 'Cast on Charm Use': ['lightning', 'lightning'], "Thundergod's Wrath": ['lightning', 'lightning'],
@@ -13272,7 +13302,7 @@ export function initScene(el, api) {
     const W = c.ward || 0; if (W !== me.maxW) { me.ward = me.maxW ? me.ward / me.maxW * W : W; me.maxW = W; }
     if (me.ward < W && !(time < me.reprieve?.until)) me.ward = Math.min(W, me.ward + W * WARD_REGEN / 100 * dt);   // none while Runic Reprieve is on; overflowed ward stays
     if (me.heat && time - me.heatAt > c.heat.delay) me.heat = Math.max(0, me.heat - dt / c.heat.rate);   // Heat cools off
-    leylines(dt); bells(dt); resonance(dt); withering(dt); mirrors(dt); fate(); jade(dt); if (me.locust && !me.sprint && time - me.locustAt > (onS("Queen's Procession")?.dmg.stats.active_skill_heavy_stun_decay_after_action_delay_ms ?? 0) / 1000) me.locust = 0; qpLook(dt); robLook(dt); rmTick(dt); boils(); heartIce(); attrition(dt); malice(); regulation();
+    leylines(dt); bells(dt); resonance(dt); withering(dt); mirrors(dt); fate(); jade(dt); if (me.locust && !me.sprint && time - me.locustAt > (onS("Queen's Procession")?.dmg.stats.active_skill_heavy_stun_decay_after_action_delay_ms ?? 0) / 1000) me.locust = 0; qpLook(dt); robLook(dt); invLook(); rmTick(dt); boils(); heartIce(); attrition(dt); malice(); regulation();
     if (time < me.wildUntil) me.life = Math.max(1, me.life - me.maxL * me.wildLoss / 100 / 60 * dt);   // Savage Fury's frenzy
     const TRF = onS('Temporal Rift')?.dmg?.stats;
     if (TRF && time - (me.riftAt ?? -99) >= TRF.temporal_rift_snapshot_interval / 1000) {
