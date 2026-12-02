@@ -6689,6 +6689,19 @@ export function initScene(el, api) {
     const cr = fx.decal(c, R, 'cracks', ROB.glow, { a: .6, k: 1.8 }), ru = fx.decal(c, R * .6, 'rune', ROB.glow, { a: .5, k: 1.8 });
     later(rnd(3.5, 4.5), () => cr.remove()); later(rnd(3, 4), () => ru.remove());
   }
+  // Raise Shield's Shield Bash (shield_block_active_base.atl: GP_shield_bash_base_01, FX at 0.205 s, its contact at 0.27 s;
+  // shieldBash.ao 1 m in front of you): a glowing wave for 0.25 s (glowWave 5 / 2.2 / 1, a half sphere), a blur of air for
+  // 0.25 s, dust off the ground for 0.55-1.8 s and a screen shake for 0.125 s. note: the sizes are the scene's
+  const SHB = { wave: 0xffb17c };
+  function shBash(X) {
+    const dx = X.dx ?? Math.sin(facing), dz = X.dz ?? Math.cos(facing);
+    later(.205, () => {
+      const q = { x: pp.x + dx, y: .9, z: pp.z + dz };
+      fx.ball(q, .7, SHB.wave, .25, 2.2); fx.glow(q, .9, 'white', .25, 1.2); shake = Math.max(shake, .125);
+      fx.emit(10, { p: { x: q.x, y: .1, z: q.z }, r: .4, dir: V(dx * 2, .2, dz * 2), v: .8, up: .3, life: rnd(.55, 1.8), size: .5, grow: 2, c: 'dust', smoke: true, a: .35, drag: 1.5 });
+    });
+    later(.27, () => K.sweep({ ...X, dx, dz }));
+  }
   const MACE = { glow: 0xffbb80, edge: 0xffe6cc };
   function maceSwing(S, dx, dz) {
     const r = meleeR(S) + SIM.body, half = (S.name === 'Quarterstaff Strike' || player.family() === 'two' ? 220 : 180) * Math.PI / 360;
@@ -11573,7 +11586,7 @@ export function initScene(el, api) {
   function release() {
     const c = charge; charge = null; held = null;
     const RS = me.raised; me.raised = null;   // Raise Shield: its Shield Bash when released soon after a block
-    if (RS && time - (RS.blocked ?? -9) <= RS.S.dmg.stats.raise_shield_base_retaliation_duration_ms / 1000 && near(pp, meleeR(RS.S) + SIM.body)) K.sweep({ ...RS.S, from: { x: pp.x, z: pp.z }, parries: sheet().raiseParry && { more: RS.S.dmg.stats['base_parry_buff_damage_taken_+%_final_to_apply'] * (1 + (sheet().parryMag || 0) / 100), until: time + sheet().raiseParry * (sheet().parryTime || 1) } });   // Bastion of Light: Parried on Hit
+    if (RS && time - (RS.blocked ?? -9) <= RS.S.dmg.stats.raise_shield_base_retaliation_duration_ms / 1000 && near(pp, meleeR(RS.S) + SIM.body)) shBash({ ...RS.S, from: { x: pp.x, z: pp.z }, own: true, parries: sheet().raiseParry && { more: RS.S.dmg.stats['base_parry_buff_damage_taken_+%_final_to_apply'] * (1 + (sheet().parryMag || 0) / 100), until: time + sheet().raiseParry * (sheet().parryTime || 1) } });   // Bastion of Light: Parried on Hit
     const P = c && base(c.i)?.P; if (!P) return;
     const PB = base(c.i).name === 'Plasma Blast' && plbAt(base(c.i)); if (PB && c.s < PB) return;   // Plasma Blast: only fully charged
     // Assailum, Tasalio's Rhythm: a longer Perfect Timing window; each stack of the Rhythm a shorter one. note: its 30% shorter as less
