@@ -1057,5 +1057,7 @@
  "Unticked: as many as the Conditions of the Skills tab say.": "Без отметки: столько, сколько указано в Условиях на вкладке Умения.",
  "Skills without a damage per second the planner can work out, so not among the changes:": "Умения без урона в секунду, который планировщик может рассчитать, поэтому их нет среди изменений:",
  "Cannot fire or reload for {0} seconds on reaching maximum Heat": "Не может стрелять или перезаряжаться в течение {0} секунд(-ы) при достижении максимума нагрева",
- "Show radii and areas": "Показывать радиусы и области"
+ "Show radii and areas": "Показывать радиусы и области",
+ "Map": "Карта",
+ "Options": "Настройки"
 }

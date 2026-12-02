@@ -1057,5 +1057,7 @@
  "Unticked: as many as the Conditions of the Skills tab say.": "Décoché : autant que l'indiquent les Conditions de l'onglet Aptitudes.",
  "Skills without a damage per second the planner can work out, so not among the changes:": "Aptitudes sans dégâts par seconde que le planificateur peut calculer, donc absentes des changements :",
  "Cannot fire or reload for {0} seconds on reaching maximum Heat": "Impossible de tirer ou de recharger pendant {0} secondes une fois la Chaleur maximale atteinte",
- "Show radii and areas": "Afficher les rayons et les zones"
+ "Show radii and areas": "Afficher les rayons et les zones",
+ "Map": "Carte",
+ "Options": "Options"
 }

@@ -39,13 +39,13 @@
   #simChar[hidden] { display:none; }
   #simChar .up, .sdps.up { color:#7fd07f; } #simChar .down, .sdps.down { color:#f07060; }
   /* the enemy panel: a dropdown in the scene, by the help button */
-  .s-enwrap { position:absolute; top:10px; right:154px; z-index:3; max-width:calc(100% - 164px); font-family:Georgia, serif; }
-  .s-enwrap summary { list-style:none; height:28px; padding:0 12px; font:14px/26px Georgia, serif; font-variant:small-caps; color:#e8d8a8; background:#0b0a08d9; border:1px solid #5a4a30; cursor:pointer; text-align:right; }
-  .s-enwrap summary::-webkit-details-marker { display:none; }
-  .s-enwrap summary::after { content:' ▾'; } .s-enwrap[open] summary::after { content:' ▴'; }
-  .s-enwrap summary:hover, .s-enwrap[open] summary { border-color:#c9a85a; color:#ffe9b0; }
-  #sceneEnemy { width:340px; max-width:100%; box-sizing:border-box; max-height:calc(100vh - 330px); overflow:auto; margin-top:4px; padding:8px 10px; background:#0e0c0af2; border:1px solid #5a4a30; }
-  #sceneEnemy p.en-areas { margin:1px 0 6px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .s-enwrap { position:absolute; top:10px; left:10px; right:154px; z-index:3; display:flex; justify-content:flex-end; gap:4px; pointer-events:none; font-family:Georgia, serif; } .s-pane { pointer-events:auto; }
+  .s-pane summary { list-style:none; height:28px; padding:0 12px; font:14px/26px Georgia, serif; font-variant:small-caps; color:#e8d8a8; background:#0b0a08d9; border:1px solid #5a4a30; cursor:pointer; text-align:right; }
+  .s-pane summary::-webkit-details-marker { display:none; }
+  .s-pane summary::after { content:' ▾'; } .s-pane[open] summary::after { content:' ▴'; }
+  .s-pane summary:hover, .s-pane[open] summary { border-color:#c9a85a; color:#ffe9b0; }
+  .s-panel { position:absolute; top:32px; right:0; width:340px; max-width:100%; box-sizing:border-box; max-height:calc(100vh - 330px); overflow:auto; margin-top:4px; padding:8px 10px; background:#0e0c0af2; border:1px solid #5a4a30; }
+  .s-panel p.en-areas { margin:1px 0 6px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
   /* enemy picker of the 3D scene */
   .en-pick input { width:100%; box-sizing:border-box; padding:4px 6px; background:#14110d; border:1px solid #5a4a30; color:#e8d8a8; font:13px Georgia, serif; }
   .en-pick input:focus { outline:none; border-color:#c9a85a; }
@@ -95,7 +95,7 @@
   .sk-set label { display:flex; flex-direction:column; align-items:stretch; gap:2px; margin:0; color:#8a7a5c; }
   .sk-set input, .sk-set select { padding:2px 4px; background:#14110d; border-color:#3a3022; }
   .sk-set button { align-self:end; padding:3px 6px; background:#2c261d; border-color:#5a4a30; color:#e0cfa8; cursor:pointer; } .sk-set button:hover { background:#3a3225; }
-  #sceneSkills p.note, #sceneEnemy p.note { margin:8px 0 0; font-size:11px; line-height:1.4; }
+  #sceneSkills p.note, .s-panel p.note { margin:8px 0 0; font-size:11px; line-height:1.4; }
   /* 3D scene overlays */
   #scene { overflow:hidden; background:#07080b; user-select:none; container-type:inline-size; }
   #scene canvas { position:absolute; inset:0; cursor:crosshair; }
@@ -165,7 +165,7 @@
   .s-flask b { position:absolute; left:0; right:0; bottom:0; font:bold 11px/15px system-ui, sans-serif; text-align:center; color:#e8dcc0; background:#000b; }
   .s-charm { flex-basis:30px; width:30px; height:30px; cursor:default; }
   .en-mods { margin:6px 0; font-size:12px; } .en-mods summary { cursor:pointer; } .en-mods label { display:block; cursor:pointer; }
-  #sceneEnemy input[type=checkbox] { width:auto; margin:0 4px 0 0; vertical-align:middle; } .en-map label { margin:3px 0; line-height:1.3; }
+  .s-panel input[type=checkbox] { width:auto; margin:0 4px 0 0; vertical-align:middle; } .en-map label { margin:3px 0; line-height:1.3; }
   .en-map .pasteItem { margin:4px 0; } .en-map .sk-set { margin-bottom:6px; } .en-map input[type=number] { width:60px; margin:0 4px 4px 20px; padding:1px 4px; background:#14110d; border-color:#3a3022; }
   .en-still { display:block; margin:6px 0 0; font-size:13px; cursor:pointer; }
   .s-flask.act { border-color:#c9a85a; box-shadow:0 0 6px #c9a85a; }

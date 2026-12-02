@@ -1369,14 +1369,16 @@ const saveScene = () => put(SCENE_KEY, sceneCfg);
 const BAR_KEY = SCENE_KEY + ':bar', sceneBars = stored(BAR_KEY);
 const enemyLevel = () => Math.max(1, Math.min(100, sceneCfg.level || B().level || 1));
 const syncEnemy = () => scene3d?.enemy(enemy(sceneCfg.enemy), enemyLevel(), sceneCfg.attack, sceneCfg.rarity, sceneCfg.mods);
-const enWrap = Object.assign(document.createElement('details'), { className: 's-enwrap' });
-enWrap.innerHTML = `<summary>${t('Enemies')}</summary><div id="sceneEnemy"></div>`;
+// the simulator's panels, one open at a time: its enemies, its map (a waystone) and its own options
+const enWrap = Object.assign(document.createElement('div'), { className: 's-enwrap' });
+enWrap.innerHTML = [['Enemies', 'sceneEnemy'], ['Map', 'enMap'], ['Options', 'sceneOpts']].map(([n, id]) => `<details class="s-pane"><summary>${t(n)}</summary><div id="${id}" class="s-panel"></div></details>`).join('');
 $('scene').append(enWrap);
 enWrap.onchange = $('sceneSkills').onchange; enWrap.onclick = $('sceneSkills').onclick;
-enWrap.querySelector('summary').onmouseup = e => e.target.blur();   // Space rolls in the scene, it must not fold the panel
+enWrap.querySelectorAll('summary').forEach(s => { s.onmouseup = e => e.target.blur(); });   // Space rolls in the scene, it must not fold the panel
+enWrap.addEventListener('toggle', e => { if (e.target.open) enWrap.querySelectorAll('.s-pane').forEach(d => { if (d !== e.target) d.open = false; }); }, true);
 $('sceneEnemy').innerHTML = `<h3>${t('Enemies')} <small class="note">${t('{0} from the game', fmt(PLACED.length))}</small></h3>
   <div class="en-pick"><input id="enFind" type="search" placeholder="${esc(t('Search enemy…'))}" autocomplete="off" spellcheck="false"><div id="enList" hidden></div></div>
-  <div id="enMap"></div><div id="enDetail"></div>`;
+  <div id="enDetail"></div>`;
 // ---------- the map of the scene: a waystone's modifiers (enemies.js MAP), pasted from the game or picked by hand. Its
 // monsters' are on every enemy, its players' on your character in the simulator, its ground is a patch in the room
 // (scene.js); its tier sets the enemies' level (the area's)
@@ -1398,17 +1400,17 @@ function pickTier(tier, mods = sceneCfg.map?.mods || {}, own = false, note = '')
     const R = rollOf(MAP.mods.find(x => x.id === id), tier); return R ? [[id, R.map(([lo, hi], k) => Math.max(lo, Math.min(hi, vals[k])))]] : []; })) }, note);
 }
 function renderMap() {
-  const map = sceneCfg.map, n = Object.keys(map?.mods || {}).length, open = $('enMap').querySelector('details')?.open;
+  const map = sceneCfg.map, n = Object.keys(map?.mods || {}).length;
   const row = m => { const on = map.mods[m.id], R = rollOf(m, map.tier) || [];
     return `<label><input type="checkbox" data-mapmod="${esc(m.id)}"${on ? ' checked' : ''}> ${esc(mapLines(m, on || topRoll(m, map.tier)))}</label>`
       + (on ? R.map(([lo, hi], k) => lo === hi ? '' : `<input type="number" data-mapval="${esc(m.id)}:${k}" min="${lo}" max="${hi}" step="1" value="${+on[k] || 0}" title="${lo} – ${hi}">`).join('') : ''); };
-  $('enMap').innerHTML = `<details class="en-mods en-map"${open || open == null && map ? ' open' : ''}><summary>${t('Map modifiers')} <small>${n}</small></summary>
+  $('enMap').innerHTML = `<h3>${t('Map modifiers')} <small class="note">${n}</small></h3><div class="en-mods en-map">
     <textarea class="pasteItem" data-map="paste" rows="2" placeholder="${esc(t('Paste a waystone here: Ctrl+C on it in the game'))}"></textarea>
     ${mapNote ? `<p class="note">${esc(mapNote)}</p>` : ''}
     <div class="sk-set"><label><span>${t('Waystone')}</span><select data-map="tier"><option value="0">—</option>${MAP.tiers.map((x, i) => `<option value="${i + 1}"${map?.tier === i + 1 ? ' selected' : ''}>${esc(tn(x))} · ${t('Level')} ${x.level}</option>`).join('')}</select></label>
       ${map ? `<button data-map="clear">${t('Remove the map')}</button>` : ''}</div>
     ${map ? MAP.mods.filter(m => map.mods[m.id] || rollOf(m, map.tier)).map(row).join('') : ''}
-    <p class="note">${t('The modifiers of the map are on every enemy and on your character in the simulator. Each kind of ground it has is one patch in the room; its rewards are not simulated.')}</p></details>`;
+    <p class="note">${t('The modifiers of the map are on every enemy and on your character in the simulator. Each kind of ground it has is one patch in the room; its rewards are not simulated.')}</p></div>`;
 }
 enWrap.addEventListener('input', e => {
   if (e.target.dataset.map !== 'paste' || !e.target.value.trim()) return;
@@ -1452,11 +1454,12 @@ enList.onmousedown = e => { e.preventDefault(); const r = e.target.closest('[dat
 const EL_NAME = { physical: 'Physical', fire: 'Fire', cold: 'Cold', lightning: 'Lightning', chaos: 'Chaos' };
 const secs = x => x == null ? '—' : x >= 3600 ? '> 1 h' : fmt(x, x < 10 ? 2 : x < 100 ? 1 : 0) + ' s';
 // the picked enemy: its stats at the level, its attack against the defences of the build, and the selected skill against it
-const areasBox = () => `<label class="en-still"><input type="checkbox" data-en="areas"${sceneCfg.areas ? ' checked' : ''}> ${t('Show radii and areas')}</label>`;   // the simulator's own helpers: the game does not draw them
+$('sceneOpts').innerHTML = `<label class="en-still"><input type="checkbox" data-en="areas"${sceneCfg.areas ? ' checked' : ''}> ${t('Show radii and areas')}</label>
+  <div class="en-btns"><button data-en="reset">${t('Reset the simulator')}</button></div>`;   // radii and areas: the simulator's own helpers, the game does not draw them
 function renderEnemy() {
   const box = $('enDetail'), m = enemy(sceneCfg.enemy);
   if (document.activeElement !== enFind) enFind.value = m?.name || '';
-  if (!m) { box.innerHTML = `<p class="note">${t('Pick an enemy and click in the scene to place it. Its life, defences and damage are the game\'s at the level you set: test your damage on it and your defences against its attacks.')}</p>${areasBox()}`; return; }
+  if (!m) { box.innerHTML = `<p class="note">${t('Pick an enemy and click in the scene to place it. Its life, defences and damage are the game\'s at the level you set: test your damage on it and your defences against its attacks.')}</p>`; return; }
   const b = B(), c = character(b, simSum()), L = enemyLevel(), rar = rarityOf(m, sceneCfg.rarity), st = enemyStats(m, L, rar, false, sceneCfg.mods);
   const list = attacksOf(m), key = list.some(a => a.key === sceneCfg.attack) ? sceneCfg.attack : list[0].key, atk = attackOf(m, L, key, rar, false, sceneCfg.mods), vp = versusPlayer(atk, st, c);
   const on = new Set(sceneCfg.mods), modText = x => esc([x.name && tn(x), ...shownLines(x.stats)].filter(Boolean).join(' · '));
@@ -1501,10 +1504,9 @@ function renderEnemy() {
     <table class="en-t">${theirs.join('')}</table>
     ${yours}
     <div class="en-btns"><button data-en="place" class="${placing ? 'on' : ''}">${placing ? t('Placing: click in the scene') : t('Place with a click')}</button>
-      <button data-en="clear">${t('Remove enemies')}</button><button data-en="reset">${t('Reset the simulator')}</button></div>
+      <button data-en="clear">${t('Remove enemies')}</button></div>
     <label class="en-still"><input type="checkbox" data-en="still"${sceneCfg.still ? ' checked' : ''}> ${t('Enemies stand still')}</label>
     <label class="en-still"><input type="checkbox" data-en="fight"${sceneCfg.fight ? ' checked' : ''}> ${t('Enemies attack')}</label>
-    ${areasBox()}
     <p class="note">${t('Enemies come at you at their speed once you are within their aggro range or hit them, and attack within their reach. A number with ~ includes a value the game data does not give.')}</p>`;
 }
 

@@ -1057,5 +1057,7 @@
  "Unticked: as many as the Conditions of the Skills tab say.": "ไม่เลือก: ตามจำนวนในเงื่อนไขของแท็บสกิล",
  "Skills without a damage per second the planner can work out, so not among the changes:": "สกิลที่ตัววางแผนคำนวณความเสียหายต่อวินาทีไม่ได้ จึงไม่อยู่ในรายการการเปลี่ยนแปลง:",
  "Cannot fire or reload for {0} seconds on reaching maximum Heat": "ไม่สามารถยิงหรือรีโหลดได้ {0} วินาที เมื่อความร้อนเต็ม",
- "Show radii and areas": "แสดงรัศมีและพื้นที่"
+ "Show radii and areas": "แสดงรัศมีและพื้นที่",
+ "Map": "แผนที่",
+ "Options": "ตัวเลือก"
 }
