@@ -1371,7 +1371,9 @@ const enemyLevel = () => Math.max(1, Math.min(100, sceneCfg.level || B().level |
 const syncEnemy = () => scene3d?.enemy(enemy(sceneCfg.enemy), enemyLevel(), sceneCfg.attack, sceneCfg.rarity, sceneCfg.mods);
 // the simulator's panels, one open at a time (their name): its enemies, its map (a waystone) and its own options
 const enWrap = Object.assign(document.createElement('div'), { className: 's-enwrap' });
-enWrap.innerHTML = [['Enemies', 'sceneEnemy'], ['Map', 'enMap'], ['Options', 'sceneOpts']].map(([n, id]) => `<details class="s-pane" name="s-pane"><summary>${t(n)}</summary><div id="${id}" class="s-panel"></div></details>`).join('');
+// its options a round button with a gear (its 8 teeth round a ring)
+const GEAR = `<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="currentColor"><circle cx="12" cy="12" r="6.2" fill="none" stroke="currentColor" stroke-width="3.2"/>${Array.from({ length: 8 }, (_, k) => `<rect x="10.3" y="1.6" width="3.4" height="4.6" rx=".8" transform="rotate(${k * 45} 12 12)"/>`).join('')}</svg>`;
+enWrap.innerHTML = [['Enemies', 'sceneEnemy'], ['Map', 'enMap'], ['Options', 'sceneOpts', GEAR]].map(([n, id, icon]) => `<details class="s-pane" name="s-pane"><summary${icon ? ` class="s-gear" title="${esc(t(n))}" aria-label="${esc(t(n))}"` : ''}>${icon || t(n)}</summary><div id="${id}" class="s-panel"></div></details>`).join('');
 $('scene').append(enWrap);
 enWrap.onchange = $('sceneSkills').onchange; enWrap.onclick = $('sceneSkills').onclick;
 enWrap.querySelectorAll('summary').forEach(s => { s.onmouseup = e => e.target.blur(); });   // Space rolls in the scene, it must not fold the panel

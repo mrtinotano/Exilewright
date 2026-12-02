@@ -172,7 +172,7 @@ export function initScene(el, api) {
   // over the scene meanwhile (the game's texts)
   let paused = false;
   const pauseBtn = top.appendChild(Object.assign(document.createElement('button'), { className: 's-help' }));
-  const pauseShow = () => { pauseBtn.textContent = paused ? '▶' : '⏸'; pauseBtn.title = t(paused ? 'Resume Game' : 'Pause'); pauseBtn.classList.toggle('on', paused); el.classList.toggle('paused', paused); el.dataset.paused = t('Game Paused'); };
+  const pauseShow = () => { pauseBtn.innerHTML = `<svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true" fill="currentColor">${paused ? '<path d="M4.5 2 13.5 8 4.5 14z"/>' : '<rect x="3" y="2" width="3.5" height="12"/><rect x="9.5" y="2" width="3.5" height="12"/>'}</svg>`; pauseBtn.title = t(paused ? 'Resume Game' : 'Pause'); pauseBtn.classList.toggle('on', paused); el.classList.toggle('paused', paused); el.dataset.paused = t('Game Paused'); };
   pauseBtn.onclick = () => { paused = !paused; pauseShow(); }; pauseShow();
   clogEl.onclick = e => { if (e.target.dataset.clear != null) { clog = []; byS = {}; } };
   // a line per source and target: what they do within a second of their last line adds to it (damage over time ticks)
@@ -3475,14 +3475,13 @@ export function initScene(el, api) {
   // wind for 0.125-0.25 s, a heat wave for 0.15 s, its spikes for 0.15 s, sparks for 1.75 s, dust for 2 s and a blast of
   // smoke for 3 s; the second one a glow upwards for 0.17 s and a flash for 0.6 s more, the screen shaking. Colours:
   // their look-ups (the ring's emission 2 / 0.75 / 0). note: its knockback is not simulated (its distance is not in its
-  // data); the move is taken as even over the animation (its MoveEvent: 0 to 2 s), an enemy in its way pushed ahead; dust's colour is the video's
+  // data: the engine's), so you pass the enemies in your way; the move is taken as even over the animation (its MoveEvent: 0 to 2 s); dust's colour is the video's
   const RSL = { ring: 0xffa500, flash: 0xfff3ad, up: 0xffe1aa, spike: 0xffb66c, heat: 0xfff283, dust: 0x8c7a66, MOVE: 3.729, AHEAD: 1.25, HIT1: .727 / 2, HIT2: 1.491 / 2 };
   function rslRoll(S) {
     const T = useTime(S), dx = S.dx, dz = S.dz, X = partOf(S, 'RollingSlamSecondSlamPlayer');
     facing = Math.atan2(dx, dz); castAt = time; me.act = actMove(S);
     let went = 0; thing(new THREE.Group(), T, { tick(dt, e) {
-      const to = RSL.MOVE * Math.min(1, e.s / T), m = to - went; pp.x += dx * m; pp.z += dz * m; went = to;   // its move
-      for (const d of dummies) if (!d.dead && dist(d.pos, pp) < 2 * SIM.body && (d.pos.x - pp.x) * dx + (d.pos.z - pp.z) * dz > 0) { d.pos.x += dx * m; d.pos.z += dz * m; } } });   // pushing ahead an enemy in its way
+      const to = RSL.MOVE * Math.min(1, e.s / T); pp.x += dx * (to - went); pp.z += dz * (to - went); went = to; } });   // its move, past the enemies in its way
     const at = () => ({ x: pp.x + dx * RSL.AHEAD, z: pp.z + dz * RSL.AHEAD });
     later(RSL.HIT1 * T, () => { const c = at(); rslSlam(c, S.A); area(c, S.A, S); slammed(S, c, S.A); });
     if (X) later(RSL.HIT2 * T, () => {

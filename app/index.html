@@ -44,6 +44,7 @@
   .s-pane summary::-webkit-details-marker { display:none; }
   .s-pane summary::after { content:' ▾'; } .s-pane[open] summary::after { content:' ▴'; }
   .s-pane summary:hover, .s-pane[open] summary { border-color:#c9a85a; color:#ffe9b0; }
+  .s-pane summary.s-gear { display:flex; align-items:center; justify-content:center; width:28px; padding:0; border-radius:50%; box-sizing:border-box; } .s-pane summary.s-gear::after { content:none; }
   .s-panel { position:absolute; top:32px; right:0; width:340px; max-width:100%; box-sizing:border-box; max-height:calc(100vh - 330px); overflow:auto; margin-top:4px; padding:8px 10px; background:#0e0c0af2; border:1px solid #5a4a30; }
   .s-panel p.en-areas { margin:1px 0 6px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
   /* enemy picker of the 3D scene */
@@ -114,7 +115,7 @@
   .s-buff b.hp { position:absolute; left:-1px; right:-1px; top:100%; margin-top:2px; height:5px; background:linear-gradient(90deg, #b8281e var(--hp), #000 var(--hp)); border:1px solid #3a3020; }   /* a minion skill's: its minions' life, as the game's */
   .s-buff small { position:absolute; left:-6px; right:-6px; top:100%; margin-top:1px; text-align:center; font:11px system-ui, sans-serif; color:#e8dcc0; text-shadow:0 1px 2px #000, 0 0 2px #000; }
   .s-buffs .s-txt { align-self:center; padding:3px 8px; font-size:12px; color:var(--c, #e8d8a8); background:#0b0a08d9; border:1px solid var(--c, #5a4a30); white-space:nowrap; }
-  .s-help { pointer-events:auto; flex:none; width:28px; height:28px; margin-left:auto; padding:0; font:bold 15px Georgia, serif; color:#c8b890; background:#0b0a08d9; border:1px solid #5a4a30; border-radius:50%; cursor:pointer; }
+  .s-help { pointer-events:auto; flex:none; width:28px; height:28px; margin-left:auto; padding:0; font:bold 15px Georgia, serif; color:#c8b890; background:#0b0a08d9; border:1px solid #5a4a30; border-radius:50%; cursor:pointer; display:inline-flex; align-items:center; justify-content:center; }
   .s-help:hover, .s-help.on { color:#ffe9b0; border-color:#c9a85a; }
   #scene #hud { position:absolute; top:44px; right:10px; z-index:2; max-width:calc(100% - 20px); padding:7px 10px; font:11.5px/1.55 system-ui, sans-serif; white-space:pre-wrap; color:#a89878; background:#0b0a08eb; border:1px solid #5a4a30; }
   #scene #hud[hidden] { display:none; }
