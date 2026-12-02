@@ -8742,8 +8742,8 @@ export function initScene(el, api) {
   }
   K.magma = S => {
     const st = S.dmg?.stats || {}, l = Math.hypot(S.at.x - pp.x, S.at.z - pp.z) || 1, k = clamp(l, st.magma_orb_target_distance_absolute_minimum / 10, st.magma_orb_target_distance_absolute_maximum / 10);
-    const U = useTime(S);
-    for (let i = 0; i < 6; i++) later(rnd(0, .408 / .933 * U), () => fx.ball(hand(), rnd(.06, .12), RMG.spit, rnd(.25, .45), 2.2));   // its bubbles
+    const T = .408 / .933 * useTime(S);
+    for (let i = 0; i < 6; i++) later(rnd(0, T), () => fx.ball(hand(), rnd(.06, .12), RMG.spit, rnd(.25, .45), 2.2));   // its bubbles
     const bounce = (from, to, left, dur) => { const m = fx.orb('fire', .22); tint(m, RMG.ball);
       lob(m, V(from.x, from.y ?? 1.2, from.z), V(to.x, .25, to.z), dur, .8, () => {
         rmImpact(to, S.A); boom(to, S.A, { ...S, mult: S.mult * (1 + (st['active_skill_damage_+%_final_per_time_chained'] || 0) * (N - left) / 100) }); slammed(S, to, S.A);   // its quality's more per bounce
@@ -8753,9 +8753,9 @@ export function initScene(el, api) {
         if (Math.random() < dt * 16) fx.emit(1, { p, r: .05, v: .2, life: rnd(1.75, 2.25) * .3, size: .12, grow: .5, c: RMG.lava, c2: RMG.crust, k: 2, drag: 2 }); } });   // its molten ribbons
     };
     const N = sh(S).chains ?? st.number_of_chains ?? 0;
-    later(.408 / .933 * U, () => { const h = hand();
+    later(T, () => { const h = hand();
       fx.glow(h, .7, RMG.spit, .25, 2.4); fx.emit(10, { p: h, dir: V(S.dx * 2, .5, S.dz * 2), r: .05, v: 1, life: rnd(.35, 1.2), size: .04, c: RMG.ember, c2: 'white', k: 2.6, g: 4, drag: 2 });
-      bounce({ x: h.x, y: h.y, z: h.z }, { x: pp.x + S.dx * k, z: pp.z + S.dz * k }, N, .23); });
+      bounce(h, { x: pp.x + S.dx * k, z: pp.z + S.dz * k }, N, .23); });
   };
   // Twister: twisters (its projectiles, spread) moving forward erratically at its speed for its duration, hitting
   // those within every its re-hit interval, Blinding them; one passing over elemental ground, or made from an elemental
