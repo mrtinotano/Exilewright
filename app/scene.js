@@ -726,7 +726,7 @@ export function initScene(el, api) {
     } else total = (d.max + d.maxEs) / 8 * m * g * shocked(d);
     // a mark that grants a charge (Sniper's Mark) is consumed by your critical hit
     if (M?.gain && d.mark === M && crit && own) {
-      d.mark = null; trigger(M.S, 'mark', d); fx.ring(d.pos, .3, 1.5, 'mark', .35);
+      d.mark = null; trigger(M.S, 'mark', d); if (M.name === "Sniper's Mark") smBreak(d); else fx.ring(d.pos, .3, 1.5, 'mark', .35);
       say(t('{0} consumes {1}', S.label, M.label), 'mark'); gainCharge(M.gain, M.label);
     }
     floatN(d, total, top, { sim: !real || Math.abs(m - 1) > .001, crit });
@@ -1451,7 +1451,8 @@ export function initScene(el, api) {
     const LB = S.dmg?.stats?.living_bomb_base_number_of_bombs_allowed ?? S.dmg?.stats?.number_of_marks_allowed_per_type;
     if (LB) { const on = dummies.filter(e => e !== d && e.mark?.name === S.name).sort((a, b) => a.mark.at - b.mark.at); while (on.length >= LB) on.shift().mark = null; }
     d.mark = { at: time, s: sh(S).duration || S.P.dur || 8, els: S.P.els, label: S.label, name: S.name, D: S.dmg?.mark, gain: S.P.gain, bomb: S.P.bomb, hits: 0, R: S.A, S: { ...S, src: 'mark', ail: ailOf(S.P.els) }, hound: S.dmg?.stats?.['hunters_mark_%_of_phys_damage_over_time_as_build_up'] != null && S };
-    if (MARK_RUNE[S.name]) fx.glow(runeAt(d), .8, MARK_RUNE[S.name][2], S.name === 'Freezing Mark' ? 1 : .15, 3);   // its own flash as it lands
+    if (S.name === "Sniper's Mark") smLand(d);
+    else if (MARK_RUNE[S.name]) fx.glow(runeAt(d), .8, MARK_RUNE[S.name][2], S.name === 'Freezing Mark' ? 1 : .15, 3);   // its own flash as it lands
     else if (S.name === 'Living Bomb') lbSeed(d);
     else { fx.ring(d.pos, 2.2, .5, 'mark', .4); fx.bolt(hand(), V(d.pos.x, 2, d.pos.z), 'mark', .15, .02, .1); }
   }
@@ -1759,6 +1760,26 @@ export function initScene(el, api) {
     thing(new THREE.Group(), s, { tick(dt, e) { if (!buffs.includes(B)) { e.dur = e.s; return; } if (Math.random() < dt * 3.3) fx.emit(1, { p: hand(), r: .15, v: .2, up: .5, life: rnd(.7, 1.3), size: .09, grow: .8, c: FMK.wisp, c2: FMK.snow2, k: 2, drag: 1 }); } });
   }
   const runeAt = d => d.fig.rune.getWorldPosition(V(0, 0, 0));
+  // Sniper's Mark's look (curses_02/marks mark_sniper.ao; snipers_mark.atl). Cast, green light flowing down your arms
+  // (L/R_Flow_Snipers: sniper_flow 4.49 / 6 / 3.3) and a flash at your wrists for 0.15 s (mark_sniper_surge 0.72 / 1 /
+  // 0.5). On the enemy (mark_sniper_start) its rune for 0.5 s under a flare swelling for 1 s, sparks drawn in for 1 s and
+  // streaks drawn in for 0.75 s, then its rune (mark_sniper); its end its rune fading for 0.5 s (mark_sniper_end).
+  // Consumed by your critical hit (mark_sniper_break) a core for 0.2 s (1.1 / 2 / 0.4), a blur for 0.1 s, sparks for
+  // 0.05-0.15 s (1.44 / 2 / 1) and embers for 1-3 s. note: the counts and sizes are the scene's
+  const SMK = { flow: 0xe0ffc4, flash: 0xddffbc, core: 0xc4ff7c, spark: 0xddffbc, ember: 0xebffeb, streak: 0x84ff35 };
+  function smLand(d) {
+    const h = hand(), at = runeAt(d);
+    fx.glow(h, .4, SMK.flash, .15, 2.6); fx.emit(8, { p: h, r: .15, v: .4, up: .2, life: .4, size: .03, c: SMK.flow, c2: 'white', k: 2.4, drag: 1.5 });
+    fx.glow(at, .6, MARK_RUNE["Sniper's Mark"][2], 1, 2);
+    fx.emit(16, { p: at, r: .9, v: -1, life: 1, size: .03, c: SMK.spark, c2: 'white', k: 2.4, drag: .5 });
+    for (let i = 0; i < 4; i++) { const a = rnd(TAU), l = rnd(.6, 1); fx.streak(V(at.x + Math.sin(a) * l, at.y + rnd(-.3, .3), at.z + Math.cos(a) * l), at.clone(), SMK.streak, rnd(.5, 1) * .6, .006, .3); }
+  }
+  function smBreak(d) {
+    const at = runeAt(d);
+    fx.glow(at, 1.2, SMK.core, .2, 3); fx.ball(at, .4, 'white', .1, .5);
+    fx.emit(24, { p: at, r: .1, v: 3, life: rnd(.05, .15), size: .04, c: SMK.spark, c2: 'white', k: 2.6, drag: 2 });
+    fx.emit(20, { p: at, r: .2, v: .6, up: .3, life: rnd(1, 3), size: .04, c: SMK.ember, c2: SMK.core, k: 2.2, g: .3, drag: 1 });
+  }
   function hmBreak(d) {
     const at = runeAt(d); fx.glow(at, 1.6, HM.core, .2, 3);
     fx.emit(32, { p: at, r: .1, v: 3, life: .1, size: .04, c: HM.spark, k: 2.5, drag: 2 });
@@ -13994,7 +14015,8 @@ export function initScene(el, api) {
       fx.emit(1, { p: { x: q.x, y: .3, z: q.z }, r, v: .1, up: 1.2, life: rnd(1, 1.5), size: .5, c: HGC.ghost, c2: HGC.violet, k: 2.2, drag: 1 }); }
     if (!d.dead && hxReady(d) && Math.random() < dt * 6 && byName('Hexblast') >= 0) { const q = { x: d.pos.x, y: 2.05 * d.sc + .6, z: d.pos.z }; fx.emit(1, { p: q, r: .08, v: .05, life: 1, size: .35, c: HEX.orb, smoke: true, a: .9, drag: 2 }); fx.emit(1, { p: q, r: .15, v: .1, life: .6, size: .06, c: HEX.wave, k: 2, drag: 1 }); }   // Hexblast's curse_ready orb
     if (d.mark && !(d.mark.hound && st.bleed > 0) && (d.mark.s -= dt) <= 0) {   // Bloodhound's Mark lasts while they bleed
-      if (d.mark.hound) hmBreak(d); if (d.mark.bomb) markOff(d); else d.mark = null; }
+      if (d.mark.hound) hmBreak(d); if (d.mark.name === "Sniper's Mark") fx.glow(runeAt(d), .6, SMK.flash, .5, 2.4);   // its rune fading (mark_sniper_end)
+      if (d.mark.bomb) markOff(d); else d.mark = null; }
     for (let i = d.dots.length - 1; i >= 0; i--) if ((d.dots[i].s -= dt) <= 0) d.dots.splice(i, 1);
     if (d.pustule) pustule(d, dt);
     if (d.spectral && time >= d.spectral.until) spectralBlow(d);
