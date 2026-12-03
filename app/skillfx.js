@@ -78,6 +78,7 @@ const NAMED = {
   'Siphoning Strike': { dash: true },   // it dashes to the enemy (its base_melee_dash_range); a Shocked one's Shock consumed for its shockwave (scene.js sisWave)
   'Lightning Spear': { explodes: false, aoe: false },   // its radius is where its bolts seek (scene.js spearBurst)
   'Incendiary Shot': { aoe: false, explodes: false },
+  'Spiral Volley': { aoe: false, explodes: false },   // its radius is where its arrows seek their targets (scene.js svVolley)
   'Permafrost Bolts': { aoe: false, explodes: false },   // its area is the cone behind its final target (scene.js incCone)
   'Frostbolt': { aoe: false, explodes: false },   // it pierces; its explosion is its part's, at the end of its flight (scene.js)
   "Kelari's Judgment": { stages: true, ownStages: true },   // channelled to its stages, released to slam (scene.js kjHold)

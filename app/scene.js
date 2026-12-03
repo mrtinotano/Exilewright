@@ -3293,7 +3293,7 @@ export function initScene(el, api) {
   function chain(from, d, S, n, seen = new Set(), mult = 1) {
     const to = chest(d), R = sh(S).chainRange || SIM.chainRange;
     if (!seen.size && S.els?.includes('lightning') && Math.random() * 100 < (S.dmg?.sum?.['lightning_skill_additional_chain_chance_%'] || 0)) n++;   // the tree's chance for Lightning skills to chain once more
-    if ((S.name === 'Arc' || S.arcBeam) && S.el === 'lightning') arcLook(from, to, !seen.size); else if (S.expr) exBolt(from, to); else if (S.name === 'Lightning Arrow' && !seen.size) laHit(to, d); else if (S.name === 'Galvanic Field') galvBeam(from, to); else { fx.bolt(from, to, S.el, .18); fx.flash(to, S.el, 12, .2, 6); }
+    if (S.name === 'Spiral Volley') svChain(from, to); else if ((S.name === 'Arc' || S.arcBeam) && S.el === 'lightning') arcLook(from, to, !seen.size); else if (S.expr) exBolt(from, to); else if (S.name === 'Lightning Arrow' && !seen.size) laHit(to, d); else if (S.name === 'Galvanic Field') galvBeam(from, to); else { fx.bolt(from, to, S.el, .18); fx.flash(to, S.el, 12, .2, 6); }
     const cst = S.dmg?.stats || {}, RC = cst['active_skill_projectile_damage_+%_final_for_each_remaining_chain'] || 0;   // Arc's quality: more per chain it has left
     seen.add(d); hit(d, S, { mult: mult * (1 + (S.perChain || 0) * (S.chained || 0) / 100) * (1 + RC * Math.max(0, n) / 100) });   // Crescendo Arrows: per time it has Chained
     const free = d.curse && flagOf(S.name, 'always_chain_from_cursed_enemies');   // Coiling Bolts: through any number of Cursed targets
@@ -6411,6 +6411,7 @@ export function initScene(el, api) {
     const RFY = S.name === "Ruzhan's Fury"; if (RFY) { tint(m, EMB.ribbon); m.children[1]?.material.color.copy(fx.color(EMB.core, 2)); }
     const RTS = S.name === "Ruzhan's Trap"; if (RTS) { tint(m, RTL2.ember); m.children[1]?.material.color.copy(fx.color(RTL2.sword, 2)); m.scale.set(2.2, 2.2, 3); }
     if (S.name === 'Phantasmal Arrow') { tint(m, PHA.core); if (!S.src) paSurge(from, dx, dz); }
+    const SV = !!o.once; if (SV) tint(m, (S.spent ? SVV.frenzy : SVV.base).arrow);
     const STW = S.name === 'Spear Throw'; if (STW) { const w = player.weapon(); if (w) { m.clear(); m.add(w); } }
     const LS = S.name === 'Lightning Spear'; if (LS) { tint(m, LSP.core); m.scale.set(.9, .9, 2.4); if (!S.src && !o.forked && !o.split && !o.back) lsSurge(S.spent); }
     const SPK = !!S.sparkHits; if (SPK) { tint(m, SPKC.bolt); m.scale.setScalar(rnd(.85, 2.35) * .15); m.position.y = SPKC.y; }   // Spark (spkFly)
@@ -6423,7 +6424,7 @@ export function initScene(el, api) {
     const ED = S.name === 'Essence Drain'; if (ED) tint(m, EDR.body);
     const DA = S.name === 'Detonating Arrow' && DARR[S.detonate ? 'charged' : S.fireGain ? 'mid' : 'base']; if (DA) m.children[1].material.color.copy(fx.color(DA.head, 2));
     const CO = S.name === 'Coiling Bolts' && (S.dmg?.parts ? COIL.physical : COIL.chaos); if (CO) tint(m, CO.trail);   // the skill's own bolt is the physical one, its part the chaos one
-    const XS = S.name === 'Crossbow Shot', SBR = S.name === 'Shockburst Rounds', SCA = S.name === 'Shockchain Arrow', AP = S.name === 'Armour Piercing Rounds', ES = S.name === 'Explosive Shot', FRB = S.name === 'Fragmentation Rounds', GS = S.name === 'Galvanic Shards', HV = S.name === 'High Velocity Rounds', PFR = S.name === 'Permafrost Bolts', PA = S.name === 'Phantasmal Arrow', PLS = S.name === 'Plasma Blast', INS = BURST.has(S.name), RPS = S.name === 'Rapid Shot', ROUND = XS ? XBOLT : SBR ? SBRL : RPS ? RSB : AP ? APR : HV ? HVR : FRB ? FRG : GS ? GSH : PFR ? PFB : PLS ? PLBR : INS ? INC : ES && XSHOT; let xp = (SN || XS || HV || EI && !EW || FTP || FD || FZ || ISO || LA || LS || PA || PLS || SPK || STW) && m.position.clone(), sp = HV && [0, 1].map(() => m.position.clone());   // a crossbow's bolt: its colours, muzzle and hit
+    const XS = S.name === 'Crossbow Shot', SBR = S.name === 'Shockburst Rounds', SCA = S.name === 'Shockchain Arrow', AP = S.name === 'Armour Piercing Rounds', ES = S.name === 'Explosive Shot', FRB = S.name === 'Fragmentation Rounds', GS = S.name === 'Galvanic Shards', HV = S.name === 'High Velocity Rounds', PFR = S.name === 'Permafrost Bolts', PA = S.name === 'Phantasmal Arrow', PLS = S.name === 'Plasma Blast', INS = BURST.has(S.name), RPS = S.name === 'Rapid Shot', ROUND = XS ? XBOLT : SBR ? SBRL : RPS ? RSB : AP ? APR : HV ? HVR : FRB ? FRG : GS ? GSH : PFR ? PFB : PLS ? PLBR : INS ? INC : ES && XSHOT; let xp = (SN || XS || HV || EI && !EW || FTP || FD || FZ || ISO || LA || LS || PA || PLS || SPK || STW || SV) && m.position.clone(), sp = HV && [0, 1].map(() => m.position.clone());   // a crossbow's bolt: its colours, muzzle and hit
     if (SCA) { tint(m, SCAL.arrow); m.children[1]?.material.color.copy(fx.color(SCAL.head, 1.5)); }
     if (ROUND) { tint(m, ROUND.trail); m.children[1].material.color.copy(fx.color(ROUND.head, 1.5)); m.children[1].scale.setScalar(.3); if (INS) m.scale.set(.6, .6, 1.8); if (!o.forked && !o.split && !o.back) ROUND.shoot(dx, dz); }
     // Pierce, then Fork, then Chain (calc.js shape): a fractional pierce is a chance, rolled per projectile. The forks
@@ -6437,7 +6438,7 @@ export function initScene(el, api) {
     // (4) more rarity (nothing here); Blunt (5) 600% increased Stun buildup. note: the increases as factors of their own
     const CG = first && P.attack && sheet().cadiro ? Math.floor(Math.random() * 6) : -1;   // a split or forked one is the same arrow (cur keeps its kind)
     cur = { ...cur, ...{ 0: { perChain: 60, addChains: (cur.addChains || 0) + 6 }, 3: { diamond: 60 }, 5: { stunX: (cur.stunX || 1) * 7 } }[CG] };
-    const D0 = UL === 0 ? { ...sh(S), forks: (sh(S).forks || 0) + 1 } : sh(S), D = CG === 1 ? { ...D0, split: 6 } : CG === 2 ? { ...D0, pierce: Infinity } : D0, seen = new Set(o.seen), forked = o.forked || 0, surged = o.split || forked ? [] : (S.surges || []).filter(s => s.n-- > 0);
+    const D0 = UL === 0 ? { ...sh(S), forks: (sh(S).forks || 0) + 1 } : sh(S), D = CG === 1 ? { ...D0, split: 6 } : CG === 2 ? { ...D0, pierce: Infinity } : D0, seen = o.once || new Set(o.seen), forked = o.forked || 0, surged = o.split || forked ? [] : (S.surges || []).filter(s => s.n-- > 0);
     const pierceN = S.P.spell && sheet().spellNoPierce ? 0 : Math.floor(D.pierce || 0) + (Math.random() < (D.pierce || 0) % 1 ? 1 : 0);
     let pierced = o.pierced || 0, brokeP = false;   // brokeP: it has pierced a target whose armour was fully broken (Ironbound)
     // Point Blank / Far Shot (their text): all of the first's more within the first 3.5 metres, scaling down to none at 7;
@@ -6543,6 +6544,7 @@ export function initScene(el, api) {
         else if (LA) { fx.bolt(xp.clone(), m.position.clone(), LAR.light, rnd(.25, .75), .05, .25); xp = m.position.clone(); }
         else if (LS) { lsFly(xp, m.position, cur.spent); xp = m.position.clone(); }
         else if (STW) { stFly(xp, m.position, dt); xp = m.position.clone(); }
+        else if (SV) { svFly(xp, m.position, cur.spent); xp = m.position.clone(); }
         else if (PA) { fx.strip(xp, m.position, .08, PHA.ribbon, rnd(.6, 1.35), { a: .7, k: 2.2, y: m.position.y }); xp = m.position.clone(); }
         else if (PLS) {   // Plasma Blast: its trail's core and cylinder, its glints and its ribbons of lightning
           const y = m.position.y; fx.strip(xp, m.position, .1, PLB.core, 1.525, { a: .8, k: 2.6, y }); fx.strip(xp, m.position, .4, PLB.glow, .5, { a: .45, k: 2, y }); fx.strip(xp, m.position, .7, PLB.glow, 1, { a: .15, k: 1.4, y });
@@ -8766,6 +8768,43 @@ export function initScene(el, api) {
     fx.emit(8, { p: q, r: R * .4, v: .5, up: .4, life: rnd(1.5, 3) * .5, size: .5, grow: 1.6, c: STC.smoke, smoke: true, a: .35, drag: 1.5 });
     area(p, R, { ...X, mult: S.mult });
   }
+  // Spiral Volley (spiral_volley.atl GP_spiral_volley_base_01; its tutorial video): you spin forward, carried 1.5 m over
+  // its move event's 1.25 s (cancelled with the action at 0.934 s: 1.12 m), fit to your attack time; its arrows leave one
+  // by one, evenly round a full turn, from its contact_start (0.196 s) to its contact_end (0.777 s), each at an enemy within
+  // its radius not yet aimed at if there is one ("firing directly at targets if possible"), else the way you face as you
+  // spin; each enemy is hit once by the volley, its chains included ("Each target can only be Hit once"). Its look
+  // (bow_spiralvolley): wind ribbons round you as you spin (onAct_spiralVolley_01_wind, 0.5 s) and the bow's ribbons
+  // (bowCore, 1 s), pale green-white; with Frenzy Charges consumed greener (_02, _Frenzy) with sparks for 0.125-1.25 s
+  // (frenzySparks). Each arrow trails wind (arrowTravelWind, 0.5 s) and a ribbon (arrowRibbon, 1 s); a chain leaves a
+  // green trail (arrowTrail_Frenzy, 1.5 s). note: the spin's direction (clockwise), counts and sizes the scene's; the move
+  // stops at an enemy's body
+  const SVV = { start: .196, end: .777, len: .934, move: 1.5 * .934 / 1.25,
+    base: { wind: 0xeeffe1, core: 0xebffe1, arrow: 0xe6ffbc, air: 0xf7fff3 }, frenzy: { wind: 0xbbff6c, core: 0xa2ff7c, arrow: 0xc0ff9c, air: 0xeaffe0, spark: 0xc8ff6c, chain: 0xdbffd3 } };
+  function svVolley(S) {
+    const T = useTime(S), n = (sh(S).projectiles || 1) + (S.addProj || 0) + moreProj(S), C = S.spent ? SVV.frenzy : SVV.base, a0 = Math.atan2(S.dx, S.dz), dx = S.dx, dz = S.dz;
+    const once = new Set(), aimed = new Set(), t0 = SVV.start / SVV.len * T, t1 = SVV.end / SVV.len * T;
+    let went = 0;
+    thing(new THREE.Group(), T, { tick(dt, e) {
+      facing = a0 - TAU * Math.min(1, Math.max(0, (e.s - t0) / (t1 - t0))); castAt = time;   // the spin
+      if (Math.random() < dt * 10) fx.glow(hand(), .25, C.core, .15, 1.2);   // the bow's ribbons
+      if (dummies.some(d => !d.dead && dist(d.pos, pp) < 2 * SIM.body && (d.pos.x - pp.x) * dx + (d.pos.z - pp.z) * dz > 0)) return;   // stops at an enemy's body
+      const to = SVV.move * Math.min(1, e.s / T); pp.x += dx * (to - went); pp.z += dz * (to - went); went = to;   // its move
+    } });
+    if (S.spent) fx.emit(20, { p: { x: pp.x, y: 1, z: pp.z }, r: .5, v: 1.5, up: .6, life: rnd(.125, 1.25), size: .03, c: C.spark, c2: 'white', k: 2.4, drag: 1.2 });
+    for (let i = 0; i < n; i++) later(t0 + (t1 - t0) * i / Math.max(1, n - 1), () => {
+      const a = a0 - TAU * i / n, d = near(pp, S.A, e => !aimed.has(e)), f = { x: pp.x, z: pp.z };
+      let ux = Math.sin(a), uz = Math.cos(a);
+      if (d) { aimed.add(d); const l = dist(d.pos, f) || 1; ux = (d.pos.x - f.x) / l; uz = (d.pos.z - f.z) / l; }
+      const q = V(pp.x + Math.sin(a) * .6, rnd(.6, 1.4), pp.z + Math.cos(a) * .6), b = a - 1.3;
+      fx.streak(q, V(pp.x + Math.sin(b) * .6, q.y + rnd(-.2, .2), pp.z + Math.cos(b) * .6), C.wind, .5, .03, .6);   // its wind ribbons round you
+      shoot(S, f, ux, uz, { once });
+    });
+  }
+  function svFly(a, b, spent) {
+    const C = spent ? SVV.frenzy : SVV.base;
+    fx.strip(a, b, .05, C.arrow, 1, { a: .7, k: 2.2, y: b.y }); fx.strip(a, b, .14, C.air, .5, { a: .18, k: 1.4, y: b.y });
+  }
+  function svChain(a, b) { fx.strip(a, b, .06, SVV.frenzy.chain, 1.5, { a: .8, k: 2.4, y: a.y }); }
   const GLAN = { mist: 0xc5d6ff, spark: 0xb8d6ff, pulse: 0x9cc4ff, snow: 0xdfecff, wind: 0x8cbaff };
   // its throw (ice_spear.atl, every throw): the lance leaves at its contact, 0.99 s of the 1.26 s its action lasts (its
   // lock on cancelling), all of it fit to your attack time; till then the spear charges: its surge glow growing (surgeTime
@@ -8861,6 +8900,7 @@ export function initScene(el, api) {
       if (S.name === 'Hailstorm Rounds' && !S.src) return hail(S);
       // a repeat (Barrage) is thrown after the first, its charge the first's
       if (S.name === 'Lightning Spear' && !S.src && !S.thrown) { const T = GL_CONTACT * useTime(S); if (!S.rk) lsCharge(T); later(T, () => K.projectile({ ...S, thrown: true, from: { x: pp.x, z: pp.z } })); return; }
+      if (S.name === 'Spiral Volley' && !S.src) return svVolley(S);
       if (S.name === 'Spear Throw' && !S.src && !S.thrown) { const w = useTime(S); later(GL_CONTACT * w, () => { player.showWeapon(false); later((STC.back / STC.len - GL_CONTACT) * w, () => player.showWeapon(true)); K.projectile({ ...S, thrown: true, from: { x: pp.x, z: pp.z } }); }); return; }
       if (S.name === 'Glacial Lance' && !S.src && !S.thrown) { const T = GL_CONTACT * useTime(S); if (!S.rk) glCharge(T); later(T, () => K.projectile({ ...S, thrown: true, from: { x: pp.x, z: pp.z } })); return; }
       // Spark: its sparks at its cast's contact (spark.atl GP_spark_base_01: 0.425 s of its 0.7; with a Cold Infusion
@@ -13381,9 +13421,9 @@ export function initScene(el, api) {
       if (fs && S.infs.includes('fire')) S.mult *= 1 + fs / 100 * (S.dmg.incW?.fire ?? 1);   // "increased", against the skill's own
       // Flame Breath: it consumes its Power Charge as its channelling starts, Empowered for all of it: its share of damage
       // gained as lightning, its less Rage a second; Oil Barrage spends its own, one every its interval (K.oil); Spell Totem
-      // its number of them (below)
+      // its number of them (below). Its more damage per charge and when consuming them are both final: one times the other
       const FE = st['wyvern_devour_empowered_flame_breath_base_all_damage_%_to_gain_as_lightning'];
-      if (!inhib && !byCharge && !(FE && going) && S.kind !== 'oil' && !st.active_skill_requires_X_power_or_endurance_charges) for (const c of P.spend) if (charges[c]) { const n = P.spendOne ? 1 : charges[c], as = n + (c === 'power' && S.dmg?.staffPower || 0); S.gm *= 1 + ((ch[c]?.per || 0) * as + (ch[c]?.when || 0)) / 100; S.spent += as; chargesSpent(n, c); charges[c] -= n; }   // as: One with the Storm, a Quarterstaff skill's power charges count as one more
+      if (!inhib && !byCharge && !(FE && going) && S.kind !== 'oil' && !st.active_skill_requires_X_power_or_endurance_charges) for (const c of P.spend) if (charges[c]) { const n = P.spendOne ? 1 : charges[c], as = n + (c === 'power' && S.dmg?.staffPower || 0); S.gm *= (1 + (ch[c]?.per || 0) * as / 100) * (1 + (ch[c]?.when || 0) / 100); S.spent += as; chargesSpent(n, c); charges[c] -= n; }   // as: One with the Storm, a Quarterstaff skill's power charges count as one more
       if (S.spent) { say(t('{0} spends {1} charges', S.label, S.spent), 'gold'); }
       if (S.spent && st.spiral_volley_X_chains_per_frenzy_charge_consumed) S.addChains += S.spent * st.spiral_volley_X_chains_per_frenzy_charge_consumed;   // Spiral Volley: its chains per frenzy charge consumed (its more damage: ch's)
       if (FE) { if (!going) chan0[S.name].emp = S.spent > 0; if (chan0[S.name]?.emp) S.breath = FE; }
