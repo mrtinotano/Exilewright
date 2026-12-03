@@ -8771,8 +8771,8 @@ export function initScene(el, api) {
   // Spiral Volley (spiral_volley.atl GP_spiral_volley_base_01; its tutorial video): you spin forward, carried 1.5 m over
   // its move event's 1.25 s (cancelled with the action at 0.934 s: 1.12 m), fit to your attack time; its arrows leave one
   // by one, evenly round a full turn, from its contact_start (0.196 s) to its contact_end (0.777 s), each at an enemy within
-  // its radius not yet aimed at if there is one ("firing directly at targets if possible"), else the way you face as you
-  // spin; each enemy is hit once by the volley, its chains included ("Each target can only be Hit once"). Its look
+  // its radius not yet aimed at as the spin passes it, within one arrow's step of its way ("firing directly at targets
+  // if possible"), else the way you face as you spin; each enemy is hit once by the volley, its chains included ("Each target can only be Hit once"). Its look
   // (bow_spiralvolley): wind ribbons round you as you spin (onAct_spiralVolley_01_wind, 0.5 s) and the bow's ribbons
   // (bowCore, 1 s), pale green-white; with Frenzy Charges consumed greener (_02, _Frenzy) with sparks for 0.125-1.25 s
   // (frenzySparks). Each arrow trails wind (arrowTravelWind, 0.5 s) and a ribbon (arrowRibbon, 1 s); a chain leaves a
@@ -8792,7 +8792,8 @@ export function initScene(el, api) {
     } });
     if (S.spent) fx.emit(20, { p: { x: pp.x, y: 1, z: pp.z }, r: .5, v: 1.5, up: .6, life: rnd(.125, 1.25), size: .03, c: C.spark, c2: 'white', k: 2.4, drag: 1.2 });
     for (let i = 0; i < n; i++) later(t0 + (t1 - t0) * i / Math.max(1, n - 1), () => {
-      const a = a0 - TAU * i / n, d = near(pp, S.A, e => !aimed.has(e)), f = { x: pp.x, z: pp.z };
+      const a = a0 - TAU * i / n, step = TAU / n, f = { x: pp.x, z: pp.z };   // a target only as the spin passes it: within one arrow's step of its way
+      const d = near(pp, S.A, e => !aimed.has(e) && Math.abs(((Math.atan2(e.pos.x - f.x, e.pos.z - f.z) - a) % TAU + TAU * 1.5) % TAU - Math.PI) <= step);
       let ux = Math.sin(a), uz = Math.cos(a);
       if (d) { aimed.add(d); const l = dist(d.pos, f) || 1; ux = (d.pos.x - f.x) / l; uz = (d.pos.z - f.z) / l; }
       const q = V(pp.x + Math.sin(a) * .6, rnd(.6, 1.4), pp.z + Math.cos(a) * .6), b = a - 1.3;
