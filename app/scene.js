@@ -6541,22 +6541,23 @@ export function initScene(el, api) {
   // Explosion, all as fire. Its look Gas Arrow's (gaBurst, the gas cloud, gasIgnite: the Sniper's own is not in the
   // files; its tutorial shows the same). note: the arrow shot up at the end of your Command's use time; its rise and fall
   // the scene's (0.25 s and 0.35 s)
+  const hitEls = (h, el) => { const els = Object.keys(h); return { els, el: el || els.find(k => k !== 'physical') || els[0], ail: ailOf(els) }; };   // a hit's elements and ailments from its own damage
   function snGas(S) {
-    const at = { x: (S.at || cursor).x, z: (S.at || cursor).z }, X = monSkill('GasShotSkeletonSniperMinion'), H = S.dmg.sniper || {};
+    const c = S.at || cursor, at = { x: c.x, z: c.z }, X = monSkill('GasShotSkeletonSniperMinion'), H = S.dmg.sniper || {};
     const e = objs.filter(o => o.minion && !o.dead && o.ofS === S.name && !(time < o.gasAt)).sort((a, b) => dist(a.pos, at) - dist(b.pos, at))[0];
     if (!e) return;
     e.gasAt = time + X.cooldown;
-    const P = (h, el) => h && { ...S, src: 'minionHit', els: Object.keys(h), el: el || Object.keys(h).find(k => k !== 'physical') || Object.keys(h)[0], ail: ailOf(Object.keys(h)), mult: 1, gm: 1, dmg: { ...S.dmg, hits: h, trig: [] } };
+    const P = (h, el) => h && { ...S, src: 'minionHit', ...hitEls(h, el), mult: 1, gm: 1, dmg: { ...S.dmg, hits: h, trig: [] } };
     later(S.dmg.useTime ?? X.cast, () => {
       if (e.dead) return;
       const C = X.sets[0].const, R = C.active_skill_base_area_of_effect_radius / 10, r = C.active_skill_base_secondary_area_of_effect_radius / 10, K = X.sets[1].const;
-      const a = V(e.pos.x, 1.4, e.pos.z), up = fx.arrow(GAR.head);
+      const a = V(e.pos.x, 1.4, e.pos.z), up = fx.arrow(GAR.head), o = { aim: true, trail: GAR.trail };
       lob(up, a, V(a.x, 7, a.z), .25, 0, () => lob(fx.arrow(GAR.head), V(at.x, 7, at.z), V(at.x, .3, at.z), .35, 0, () => {
         gaBurst(at, R); const I = P(H.impact); if (I) area(at, R, I);
         const D = P(H.cloud, 'chaos'); if (!D) return;
         D.raw = Object.fromEntries(Object.entries(H.cloud).map(([k, [lo, hi]]) => [k, (lo + hi) / 2]));   // its Poison from its own damage (a ground's raw)
         ground('gas', at, r, K.base_skill_effect_duration / 1000, D, { per: K['active_skill_ground_effect_area_of_effect_+%_final_per_second'], max: K['active_skill_ground_effect_area_of_effect_+%_final_per_second_max'] }).boomX = P(H.blast, 'fire');
-      }, { aim: true, trail: GAR.trail }), { aim: true, trail: GAR.trail });
+      }, o), o);
     });
   }
   function minion(S, p, life, o = {}) {
@@ -6574,7 +6575,7 @@ export function initScene(el, api) {
     // (the scene's monsters are training dummies); its warp to you (spectre_warping) is not simulated
     if (S.name === 'Spectre: {0}') o = { ...o, spirit: 'bound' };
     if (S.dmg?.cmd) o = { ...o, idle: true };   // a djinn acts only on Command: it follows you, never walking to enemies
-    const f = makeMinion(fx, S.el), real = !!S.dmg?.minion && Object.keys(S.dmg.hits).length > 0, comp = !!S.g && !!api.info(S.g).gem?.types?.includes('Companion'), he = real && Object.keys(S.dmg.hits), MS = real ? { ...S, src: 'minionHit', comp, els: he, el: he.find(k => k !== 'physical') || he[0], ail: ailOf(he) } : { ...S, src: 'minion', mult: .5 * S.mult, comp }, ranged = o.spirit ? o.spirit === 'caster' : S.P.ranged;
+    const f = makeMinion(fx, S.el), real = !!S.dmg?.minion && Object.keys(S.dmg.hits).length > 0, comp = !!S.g && !!api.info(S.g).gem?.types?.includes('Companion'), MS = real ? { ...S, src: 'minionHit', comp, ...hitEls(S.dmg.hits) } : { ...S, src: 'minion', mult: .5 * S.mult, comp }, ranged = o.spirit ? o.spirit === 'caster' : S.P.ranged;
     f.group.position.set(p.x, 0, p.z); scene.add(f.group); if (S.dmg?.minion?.gigantic) f.group.scale.multiplyScalar(1.2);
     const SP = o.spirit && spectre(f, o.spirit, p, o.from, S.dmg?.spectre);
     if (o.look) o.look.start(f, p); else if (!SP) { fx.ring(p, .2, 1, S.el, .4); fx.emit(14, { p: { x: p.x, y: .2, z: p.z }, r: .4, v: .6, up: 2.5, life: .6, size: .2, c: S.el }); }
