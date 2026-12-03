@@ -3799,7 +3799,7 @@ export function initScene(el, api) {
   // scorched for 10 s, small rocks for 4-8 s and the spear in pieces for 4-8 s (explode_Weapon_8s). note: its fade out as
   // it expires (0.4 s) not drawn; the spear's model, sizes and counts the scene's
   const SFC = { spear: 0xff9969, core: 0xffa680, spike: 0xffd489, stab: 0xffedc4, wind: 0xffeccb, blast: 0xffdfc4, flash: 0xffdebc, ember: 0xffce95, streak: 0xffc689, smoke: 0x9c9c9c, ring: 0x1f1f21, scorch: 0x2b2118, rock: 0x5a5048 };
-  const SFT = { contact: .498, len: .713 }, SF_SHAFT = new THREE.CylinderGeometry(.02, .02, 1.3, 5).translate(0, .45, 0), SF_HEAD = new THREE.ConeGeometry(.05, .3, 5).translate(0, 1.25, 0);
+  const SF_CONTACT = .498 / .713, SF_SHAFT = new THREE.CylinderGeometry(.02, .02, 1.3, 5).translate(0, .45, 0), SF_HEAD = new THREE.ConeGeometry(.05, .3, 5).translate(0, 1.25, 0);
   function sfSpear(p) {
     const g = new THREE.Group(); g.add(new THREE.Mesh(SF_SHAFT, fx.glowMat(SFC.spear, 1.1, .8)), new THREE.Mesh(SF_HEAD, fx.glowMat(SFC.core, 1.4, .85)));
     g.position.y = -.2; g.rotation.set(rnd(-.25, .25), 0, rnd(-.25, .25));
@@ -9673,7 +9673,7 @@ export function initScene(el, api) {
       // its lock on cancelling, fit to your attack time)
       const SF = S.dmg?.stats?.spear_wall_maximum_active_spears;
       if (SF) {
-        const st = S.dmg.stats, X = { ...S, A: radOf(S) }, a0 = Math.atan2(S.dx, S.dz), from = S.from, n = Math.round(R * 100 / st.spear_wall_cm_per_spear), T = SFT.contact / SFT.len * useTime(S);
+        const st = S.dmg.stats, X = { ...S, A: radOf(S) }, a0 = Math.atan2(S.dx, S.dz), from = S.from, n = Math.round(R * 100 / st.spear_wall_cm_per_spear), T = SF_CONTACT * useTime(S);
         if (!S.src) sfGather(T);
         later(T, () => {
           if (!S.src) sfStab(); shake = Math.max(shake, .3);
@@ -11443,7 +11443,7 @@ export function initScene(el, api) {
   // 0.75-4 s (clawSlash_Sparks 5 / 3.88 / 2.12) and dust (0.17) for 1-1.5 s; your claws glowing as you strike, here your hands
   // (onACT_PounceClawGlow 1.25 / 0.93 / 0.5, 0.42 s)
   const CLIP_OF = { 'Cross Slash': 'gouge', Spearfield: 'slam' };   // a skill's own move of the figure (humanoid.js MOVES), over clipOf's
-  const CONTACT_AT = { 'Spear Throw': GL_CONTACT, 'Glacial Lance': GL_CONTACT, 'Lightning Spear': GL_CONTACT, Spearfield: SFT.contact / SFT.len };   // the share of its use where the figure's blow lands (its timeline's contact)
+  const CONTACT_AT = { 'Spear Throw': GL_CONTACT, 'Glacial Lance': GL_CONTACT, 'Lightning Spear': GL_CONTACT, Spearfield: SF_CONTACT };   // the share of its use where the figure's blow lands (its timeline's contact)
   const GOUGE = { glow: 0xffb86e, crack: 0xffa34d, spark: 0xffc66c, dust: 0x2b2b2b, claw: 0xffbe66, dark: 0x1c120c };
   K.cross = S => {
     const st = S.dmg?.stats || {}, c = { x: pp.x, z: pp.z }, w = radOf(S), a0 = Math.atan2(S.dx, S.dz), half = st.wolf_cross_slash_angle / 2 * Math.PI / 180, off = st.wolf_cross_slash_offset / 10;
