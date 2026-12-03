@@ -1529,13 +1529,14 @@ export function initScene(el, api) {
   // fire_trail boosted 1.4 / 1.2 / 1 with flames for 0.25-0.35 s; necro_trail 0.7 / 1 / 0.73).
   // note: the skin's flash is a glow on you; the trail rises in a bolt (its path is surge.ast's bones)
   // An Invocation's orb (BuffVisualOrbs Invocation: invocationOrbiter_STR / _SILVER / _ES.ao for Reaper's, Elemental and
-  // Barrier): a star circling you while it is on, shedding 6 sparks a second for 0.065-0.85 s at half its brightness
+  // Barrier; Spellslinger's and Feral Invocation's reserve buffs show Elemental's, elemental_invocation_reserve): a star circling you while it is on, shedding 6 sparks a second for 0.065-0.85 s at half its brightness
   // (invocationFLARE_CTRLs 0.5), lit to its full in 0.25 s as it is turned on; with Energy enough to trigger, a flare for
   // 0.2 s and a ring for 0.35 s, then it shines at its full in 0.3 s, 26 sparks a second and a ring every 0.5 s; used, a
   // flare and back to half in 0.4 s; turned off, a ring for 0.5 s. Colours: its star, sparks, flare and ring's look-ups
   // (orbitStar_STR 13 / 3.25 / 3.25, ES 1.4 / 4.04 / 8, SILVER 4 / 4.52 / 8). note: its orbit's radius, height and speed
   // are the scene's (no stat of its orb type gives them)
   const INV_ORB = { "Reaper's Invocation": [0xff8989, 0xff5959, 0xff7c7c, 0xff5959], 'Elemental Invocation': [0xbcc6ff, 0xcbd3ff, 0xaab8ff, 0xa0b0ff], 'Barrier Invocation': [0x74bcff, 0x6cbaff, 0x6cbaff, 0x6ebaff] };
+  INV_ORB.Spellslinger = INV_ORB['Feral Invocation'] = INV_ORB['Elemental Invocation'];
   const INV_STAR = new THREE.SphereGeometry(.06, 10, 8);
   function invOrb(T) {
     const C = INV_ORB[T.name]; if (!C) return;
