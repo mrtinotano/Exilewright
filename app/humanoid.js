@@ -447,8 +447,9 @@ export function makeHumanoid(fx) {
     // a second figure (Abyssal Apparition) takes its weapon trail out of the scene with it
     dispose() { root.parent?.remove(root); trail.parent?.remove(trail); trail.geometry.dispose(); trail.material.dispose(); },
     hand(v) { return tip.getWorldPosition(v); },
-    shield(v) { return shieldM ? shieldM.getWorldPosition(v) : null; },
-    showWeapon(v) { if (held) held.visible = v; },   // a thrown weapon gone from the hand (Spear Throw)   // the shield's middle, if one is worn
+    shield(v) { return shieldM ? shieldM.getWorldPosition(v) : null; },   // the shield's middle, if one is worn
+    showWeapon(v) { if (held) held.visible = v; },   // a thrown weapon gone from the hand (Spear Throw)
+    weapon() { const w = held?.clone(); if (w) { w.visible = true; w.position.set(0, 0, 0); w.traverse(m => { if (m.material) m.material = m.material.clone(); }); } return w; },   // a copy of the weapon in hand, along +Z, its own materials
     palms(a, b) { jt.haL.localToWorld(a.set(0, -PALM, 0)); jt.haR.localToWorld(b.set(0, -PALM, 0)); },   // the middle of the left and right palms
     ends(a, b) { tip.getWorldPosition(a); butt.getWorldPosition(b); },   // a quarterstaff's two ends
     eye(v, s) { return jt.head.localToWorld(v.set(s * .035, .09, .1)); },   // left (-1) or right (1) eye, roughly

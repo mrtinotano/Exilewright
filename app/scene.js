@@ -6342,7 +6342,7 @@ export function initScene(el, api) {
     const RFY = S.name === "Ruzhan's Fury"; if (RFY) { tint(m, EMB.ribbon); m.children[1]?.material.color.copy(fx.color(EMB.core, 2)); }
     const RTS = S.name === "Ruzhan's Trap"; if (RTS) { tint(m, RTL2.ember); m.children[1]?.material.color.copy(fx.color(RTL2.sword, 2)); m.scale.set(2.2, 2.2, 3); }
     if (S.name === 'Phantasmal Arrow') { tint(m, PHA.core); if (!S.src) paSurge(from, dx, dz); }
-    const STW = S.name === 'Spear Throw'; if (STW) { m.clear(); m.add(stSpear()); }
+    const STW = S.name === 'Spear Throw'; if (STW) { const w = player.weapon(); if (w) { m.clear(); m.add(w); } }
     const LS = S.name === 'Lightning Spear'; if (LS) { tint(m, LSP.core); m.scale.set(.9, .9, 2.4); if (!S.src && !o.forked && !o.split && !o.back) lsSurge(S.spent); }
     const SPK = !!S.sparkHits; if (SPK) { tint(m, SPKC.bolt); m.scale.setScalar(rnd(.85, 2.35) * .15); m.position.y = SPKC.y; }   // Spark (spkFly)
     const SPL = SPK && Math.min(rnd(1, 4.55), spd * .5), SPW = SPK && (S.dmg.stats.spark_pathing_width_bounds || 0) / 20, A0 = a0, F0 = { x: from.x, z: from.z };
@@ -8684,18 +8684,6 @@ export function initScene(el, api) {
   // for 0.35 s, a flash for 0.25 s, wedges spiralling out for 0.15-0.7 s and smoke for 1.5-3 s. note: the spear's model
   // the figure's; sizes and counts the scene's
   const STC = { trail: 0xff1a0a, streak: 0xffa000, hot: 0xfff0d0, blast: 0xf8f3ee, smoke: 0x47494c, back: 1.482, len: 1.263 };
-  function stSpear() {
-    const g = new THREE.Group(), wood = new THREE.MeshStandardMaterial({ color: 0x6b4a2b, roughness: .8 }), metal = new THREE.MeshStandardMaterial({ color: 0xb8bcc4, metalness: .8, roughness: .3 });
-    const shaft = new THREE.Mesh(new THREE.CylinderGeometry(.018, .018, 1.9, 6).rotateX(Math.PI / 2), wood), head = new THREE.Mesh(new THREE.ConeGeometry(.045, .28, 6).rotateX(Math.PI / 2), metal);
-    head.position.z = 1.09; g.add(shaft, head); return g;
-  }
-  function stThrow(S) {
-    const w = useTime(S);
-    later(GL_CONTACT * w, () => {
-      player.showWeapon(false); later((STC.back / STC.len - GL_CONTACT) * w, () => player.showWeapon(true));
-      K.projectile({ ...S, thrown: true, from: { x: pp.x, z: pp.z } });
-    });
-  }
   function stFly(a, b, dt) {
     fx.strip(a, b, .09, STC.trail, .24, { a: .8, k: 2.2, y: b.y });
     const l = dist(a, b) || 1, dx = (b.x - a.x) / l, dz = (b.z - a.z) / l;
@@ -8804,7 +8792,7 @@ export function initScene(el, api) {
       if (S.name === 'Hailstorm Rounds' && !S.src) return hail(S);
       // a repeat (Barrage) is thrown after the first, its charge the first's
       if (S.name === 'Lightning Spear' && !S.src && !S.thrown) { const T = GL_CONTACT * useTime(S); if (!S.rk) lsCharge(T); later(T, () => K.projectile({ ...S, thrown: true, from: { x: pp.x, z: pp.z } })); return; }
-      if (S.name === 'Spear Throw' && !S.src && !S.thrown) return stThrow(S);
+      if (S.name === 'Spear Throw' && !S.src && !S.thrown) { const w = useTime(S); later(GL_CONTACT * w, () => { player.showWeapon(false); later((STC.back / STC.len - GL_CONTACT) * w, () => player.showWeapon(true)); K.projectile({ ...S, thrown: true, from: { x: pp.x, z: pp.z } }); }); return; }
       if (S.name === 'Glacial Lance' && !S.src && !S.thrown) { const T = GL_CONTACT * useTime(S); if (!S.rk) glCharge(T); later(T, () => K.projectile({ ...S, thrown: true, from: { x: pp.x, z: pp.z } })); return; }
       // Spark: its sparks at its cast's contact (spark.atl GP_spark_base_01: 0.425 s of its 0.7; with a Cold Infusion
       // spark_infused.atl: 0.481 s, its lock_cancelling's end 0.66 taken as its length), from where you are then
