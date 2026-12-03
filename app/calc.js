@@ -1889,6 +1889,9 @@ export function skill(g, b, treeGear) {
     const k = monSkill('FrostBoltSkeletonMageMinion').sets, r = k[1].eff[0] / k[0].eff[0];
     out.frost = { blast: Object.fromEntries(Object.entries(mn.hits).map(([e, h]) => [e, h.map(v => Math.round(v * r))])), rime: minionOf(st, gsum, fin, mid, attributes(sum, b?.asc), wAdd, 'IceArmourSkeletonMageMinion')?.hits };
   }
+  // Skeletal Reaver: its Rage as a character's (character.ot: its maximum, its loss per minute after its delay) and its
+  // gem's attack speed per Rage
+  if (g.name === 'Skeletal Reaver' && mn) out.reaver = { max: CHAR.base_maximum_rage || 0, loss: (CHAR.rage_loss_per_minute || 0) / 60, delay: (CHAR.rage_loss_delay_ms || 0) / 1000, aspd: st['attack_speed_+%_per_rage'] || 0 };
   // a Spectre (Bind Spectre's monster) uses every skill of its monster that deals damage, each with its own hits, speed
   // (its cooldown) and how it reaches (enemies.js attackOf: melee, slam, projectile, bolt, area). note: the DPS shown is
   // its first skill's; how often the game's monster picks each skill is not in the data (the scene picks at random among those off cooldown)

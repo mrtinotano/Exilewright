@@ -6495,6 +6495,43 @@ export function initScene(el, api) {
     fx.emit(1, { p: q, r: .35, h: 1.2, v: .1, up: .2, life: rnd(1, 2) * .6, size: .06, c: FMG.rime, c2: 'white', k: 2.2, drag: 1 });
     fx.emit(1, { p: q, r: .3, h: 1, v: .1, up: .3, life: rnd(1, 2) * .6, size: .3, grow: 1.4, c: FMG.mist, smoke: true, a: .2, drag: 1 });
   }
+  // Skeletal Reaver (its text, its monster's skills: monsters.json). Its Rage as a character's (keywords.json Rage: 1% more
+  // Attack damage per Rage, at most its maximum, lost per minute once its delay has passed since it gained any; only a
+  // hit every 0.5 s gains it) with its gem's attack speed per Rage. Used again while they are out, the gem Commands
+  // Enrage (its 4 s cooldown) on all its Reavers, for as long as each lives (infinite_skill_effect_duration): each attack
+  // hit gains it its Rage (gain_x_rage_on_attack_hit), its Rage lost faster (reaver_enrage_decay_rate_increase_+%_final),
+  // and it loses its % of its life per minute (reaver_enrage_base_life_%_degen_per_minute). Its look: your hand surging
+  // red as you Command (l/r_command_enrage_surge.epk: a wave for 0.3 s, sparks for 1-2 s); each Reaver's cry
+  // (enrage_cry.pet) a wave for 0.3 s, a shimmer for 0.4 s, a red edge for 0.2 s, an aura for 0.5 s and sparks for 1-2 s,
+  // and red sparks off it while Enraged. note: its Enrage at the end of your Command's use time (1 s); the counts and
+  // sizes are the scene's
+  const RVR = { aura: 0xffa795, edge: 0xff4f3f, wave: 0xff6d59, spark: 0xffe7e7 };
+  const RVE = () => monSkill('EnrageSkeletonReaverMinion').sets[0].const;
+  function rvEnrage(S) {
+    const X = monSkill('EnrageSkeletonReaverMinion');
+    if (time < (me.rvAt ?? -9) || !objs.some(o => o.minion && !o.dead && o.ofS === S.name)) return;
+    me.rvAt = time + X.cooldown;
+    { const h = hand(); fx.glow(h, .3, RVR.wave, .3, 2.6); fx.emit(8, { p: h, r: .1, v: .6, up: .4, life: rnd(1, 2) * .4, size: .025, c: RVR.spark, c2: RVR.edge, k: 2.4, drag: 1.5 }); }
+    later(S.dmg.useTime ?? X.cast, () => {
+      for (const e of objs) if (e.minion && !e.dead && e.ofS === S.name) {
+        e.enraged = true; const c = { x: e.pos.x, z: e.pos.z }, q = { x: c.x, y: 1, z: c.z };
+        fx.ring(c, .2, 1.2, RVR.wave, .3, { a: .7, k: 2.2, y: 1 }); fx.ring(c, .1, 1.4, 'white', .4, { a: .2, y: 1 }); fx.ring(c, .3, 1, RVR.edge, .2, { a: .9, k: 2.6, y: 1 });
+        fx.pillar(c, .45, 2, RVR.aura, .5, 1.4); fx.emit(12, { p: q, r: .3, h: 1, v: 1.2, up: 1, life: rnd(1, 2) * .5, size: .03, c: RVR.spark, c2: RVR.edge, k: 2.4, drag: 1.2 });
+      }
+    });
+  }
+  function rvRage(e) {   // an attack hit of an Enraged Reaver
+    if (time - (e.rageHit ?? -9) < .5) return;
+    const R = e.rvR; if (!R) return;
+    e.rageHit = e.ragedAt = time; e.rage = Math.min(R.max, (e.rage || 0) + RVE().gain_x_rage_on_attack_hit);
+  }
+  function rvTick(e, R, dt) {
+    if (!R) return; e.rvR = R; const X = RVE(), q = e.segs?.[0];
+    if (e.rage > 0 && time - (e.ragedAt ?? -9) > R.delay) e.rage = Math.max(0, e.rage - R.loss * (e.enraged ? 1 + X['reaver_enrage_decay_rate_increase_+%_final'] / 100 : 1) * dt);
+    if (!e.enraged || !q || q.life <= 0) return;
+    if ((q.life -= q.max * X['reaver_enrage_base_life_%_degen_per_minute'] / 6000 * dt) <= 0) e.dead = e.slain = true;
+    if (Math.random() < dt * (2 + (e.rage || 0) / 5)) fx.emit(1, { p: { x: e.pos.x, y: 1, z: e.pos.z }, r: .3, h: 1, v: .3, up: .6, life: .6, size: .025, c: RVR.spark, c2: RVR.edge, k: 2.4, drag: 1 });
+  }
   function minion(S, p, life, o = {}) {
     // a minion with the damage of its own (calc.js minionOf) attacks at its speed; else the scene's half hit every 1.1 / 1.5 s.
     // o.attacks: it is gone after that many; o.chains: its hit chains to that many more enemies. With its life (calc.js
@@ -6523,6 +6560,7 @@ export function initScene(el, api) {
         if (e.regen) { const q = e.segs[0]; if (q.life > 0) q.life = Math.min(q.max, q.life + q.max * e.regen / 6000 * dt); }
         if (time < e.heal?.until) { const q = e.segs[0]; if (q.life > 0) q.life = Math.min(q.max, q.life + e.heal.per / 60 * dt); }   // a Skeletal Cleric's Heal
         if (time < e.rime?.until && Math.random() < dt * 6) fmRime(e);   // its Ice Armour
+        if (o.reaver) rvTick(e, S.dmg.reaver, dt);
         if (e.rc?.length) { const q = e.segs[0]; for (const r of e.rc) { const x = Math.min(r.left, r.rate * dt); r.left -= x; if (q.life > 0) q.life = Math.min(q.max, q.life + x); } e.rc = e.rc.filter(r => r.left > 1e-6); }
         const SA = sheet(), q0 = e.segs?.[0], AR = (SA.allyRegen || 0) * me.maxL + (SA.allyRegenOwn || 0) * (q0?.max || 0) + (SA.allyRegenBase || 0) * 100; if (AR && q0?.life > 0 && dist(e.pos, pp) <= SA.overgrow.r) q0.life = Math.min(q0.max, q0.life + AR / 6000 * dt);   // the tree's, in your Presence
         // Infernal Hound: it Ignites the enemies within its radius as though dealt its % of its maximum life as base fire
@@ -6547,18 +6585,16 @@ export function initScene(el, api) {
         // (a hair past where it stops: walking exactly up to it leaves it a rounding error short, never in reach)
         if (k > stop + 1e-6) { const v = Math.min(k - stop, 5.5 * (o.speed || 1) * (1 + ((sheet().minionMove || 0) + (e.companion ? sheet().companionMove || 0 : 0) + (ON ? ONSLAUGHT.move : 0) + PUPPET.move * pup()) / 100) * dt);   /* the tree's increased minion / companion movement speed */ e.pos.x += (goal.x - e.pos.x) / k * v; e.pos.z += (goal.z - e.pos.z) / k * v; e.pos.y = Math.abs(Math.sin(e.s * 9)) * .05; }
         else if (d && wait <= 0 && !S.dmg?.cmd) {   // (a djinn acts only on Command: djinnCast)
-          // note: Skeletal Reaver's Enrage (its Command: Rage on hit, life lost over time, 3% attack speed per Rage) is not
-          // simulated: the Rage a hit gives them and the life they lose are not in the data
           // Muster: more per different kind of persistent minion you have; Upwelling's increased damage while you are not on full mana (as more here); Crazed Minions: more if it Revived Recently
           const MU = S.dmg?.sum?.['support_varied_troops_damage_+%_final_per_different_persistent_ominion'], UW = me.mana < me.maxM ? sheet().upwell || 0 : 0;
           const PO = painOn(e), NC = (1 + (S.dmg?.finals?.['support_minion_damage_with_non_command_skills_+%_final'] || 0) / 100) * (time - (e.revAt ?? -99) <= RECENT ? 1 + (S.dmg?.finals?.['support_crazed_minions_minion_damage_+%_final_if_revived_recently'] || 0) / 100 : 1) * (MU ? 1 + MU * new Set(objs.filter(x => x.minion && x.keep && !x.dead).map(x => x.ofS)).size / 100 : 1) * (1 + UW / 100) * (1 + ((sheet().minionRage?.dmg || 0) * me.rage + (meIs.HitRecently() ? sheet().minionRage?.hit || 0 : 0)) / 100), MX = PO || NC !== 1 ? { ...MS, mult: MS.mult * (PO ? 1 + PO['pain_offering_damage_+%'] * PO._x / 100 : 1) * NC } : MS;   // Commandment: no damage with its own attacks
-          wait = (real && S.dmg.speed ? 1 / S.dmg.speed : ranged ? 1.5 : 1.1) / (1 + (PO?.['pain_offering_attack_and_cast_speed_+%'] || 0) * (PO?._x || 1) / 100) / (ON ? 1 + ONSLAUGHT.speed / 100 : 1) / (1 + PUPPET.speed * pup() / 100) / (1 + (e.lg || 0) / 100) / (1 + (sheet().minionRage?.speed5 || 0) * Math.floor(me.rage / 5) / 100); sw = 1;   // Tecrod's Revenge: faster while undying
+          wait = (real && S.dmg.speed ? 1 / S.dmg.speed : ranged ? 1.5 : 1.1) / (1 + (PO?.['pain_offering_attack_and_cast_speed_+%'] || 0) * (PO?._x || 1) / 100) / (ON ? 1 + ONSLAUGHT.speed / 100 : 1) / (1 + PUPPET.speed * pup() / 100) / (1 + (e.lg || 0) / 100) / (1 + (sheet().minionRage?.speed5 || 0) * Math.floor(me.rage / 5) / 100) / (1 + (e.rage || 0) * (S.dmg.reaver?.aspd || 0) / 100); sw = 1;   // a Skeletal Reaver's attack speed per Rage   // Tecrod's Revenge: faster while undying
           if (SP) { const w = SP.blow(e, d, MX, k); if (w) wait = w; }
           else if (o.bomb) o.bomb(e, d, MX);
           else if (o.brute && !(time < e.bbAt)) { e.bbAt = time + monSkill('BoneshatterBruteMinion').cooldown; brStrike(e, d, MX); }
           else if (ranged) shoot(MX, e.pos, (d.pos.x - e.pos.x) / k, (d.pos.z - e.pos.z) / k, { speed: 14, range: 13 });
           else if (o.chains) chain(V(e.pos.x, 1, e.pos.z), d, MX, o.chains);
-          else { if (o.look) o.look.hit(e, d); else fx.sector(e.pos, d.pos.x - e.pos.x, d.pos.z - e.pos.z, 1.3, .8, S.el, .16, { a: .7 }); hit(d, o.more ? { ...MX, mult: MX.mult * o.more(d) } : MX); }
+          else { if (o.look) o.look.hit(e, d); else fx.sector(e.pos, d.pos.x - e.pos.x, d.pos.z - e.pos.z, 1.3, .8, S.el, .16, { a: .7 }); hit(d, o.more || e.rage ? { ...MX, mult: MX.mult * (o.more ? o.more(d) : 1) * (1 + (e.rage || 0) / 100) } : MX); if (e.enraged) rvRage(e); }   // Rage: 1% more attack damage per Rage (keywords.json)
           if (o.attacks && --o.attacks <= 0) e.dead = true;
         }
       },
@@ -8602,6 +8638,7 @@ export function initScene(el, api) {
       if (tog[k] && k === 'Skeletal Arsonist') return arsLink(S);   // Skeletal Arsonist: used again, its Command (arsLink)
       if (tog[k] && k === 'Skeletal Brute') return brRoar(S);   // Skeletal Brute: used again, its Command (brRoar)
       if (tog[k] && k === 'Skeletal Frost Mage') return fmArmour(S);   // Skeletal Frost Mage: used again, its Command (fmArmour)
+      if (tog[k] && k === 'Skeletal Reaver') return rvEnrage(S);   // Skeletal Reaver: used again, its Command (rvEnrage)
       if (tog[k] && k === 'Savage Fury' && me.wild > 0) return frenzy(S);   // Savage Fury: used with Fury, its frenzy
       if (tog[k]) { untoggle(k); say(t('{0} off', S.label), 'dust'); return; }
       const T = tog[k] = { name: k, kind: S.kind, P: S.P, g: S.g, label: S.label, el: S.el, energy: 0, need: 0, E: {}, N: {}, last: -9, R: 0, objs: [] };
@@ -8618,7 +8655,7 @@ export function initScene(el, api) {
         if (per.hit && st.cast_lightning_spell_on_hit_gain_X_centienergy_per_monster_power_on_hit) { per.melee_hit = per.hit; delete per.hit; }   // Thundergod's Wrath: on Melee Hit (its text)
         if (T.per) gainEnergy(T, 0);   // its maximum from the start (the buff shows its Energy as a % of it)
       }
-      else if (S.kind === 'minion' && !['skill_raging_spirits_max_per_action', 'max_azmerian_swarms', 'maximum_corpse_beetles_allowed', 'base_number_of_verisium_runes_allowed', 'ravenous_swarm_maximum_swarm_count'].some(k => S.dmg?.stats?.[k])) for (let i = 0; i < (k === 'Rhoa Mount' || k === 'Spectre: {0}' || k === 'Soul Crystal: {0}' || S.dmg.cmd ? 1 : S.dmg.stats?.skill_wolf_pack_size || S.dmg.stats?.skill_hyena_cackle_size || S.dmg.stats?.skill_desired_amount_override || 2); i++) T.objs.push(minion(S, { x: pp.x + rnd(-1.5, 1.5), z: pp.z + rnd(-1.5, 1.5) }, Infinity, k === 'Azmerian Wolf' ? { look: wolfLook() } : k === 'Wolf Pack' ? { look: wolfLook(WOLFC, 1.2, wolfIn) } : k === 'Cackling Companions' ? { look: hyenaLook(S) } : k === 'Manifest Weapon' ? { look: mwLook(S) } : k === 'Mist Raven' ? { look: ravenLook(S) } : k === 'Rhoa Mount' ? { look: rhoaLook() } : k === 'Skeletal Arsonist' ? { bomb: arsBomb } : k === 'Skeletal Brute' ? { brute: true } : k === 'Skeletal Cleric' ? { idle: true } : k === 'Skeletal Frost Mage' ? { bomb: fmShard } : {}));
+      else if (S.kind === 'minion' && !['skill_raging_spirits_max_per_action', 'max_azmerian_swarms', 'maximum_corpse_beetles_allowed', 'base_number_of_verisium_runes_allowed', 'ravenous_swarm_maximum_swarm_count'].some(k => S.dmg?.stats?.[k])) for (let i = 0; i < (k === 'Rhoa Mount' || k === 'Spectre: {0}' || k === 'Soul Crystal: {0}' || S.dmg.cmd ? 1 : S.dmg.stats?.skill_wolf_pack_size || S.dmg.stats?.skill_hyena_cackle_size || S.dmg.stats?.skill_desired_amount_override || 2); i++) T.objs.push(minion(S, { x: pp.x + rnd(-1.5, 1.5), z: pp.z + rnd(-1.5, 1.5) }, Infinity, k === 'Azmerian Wolf' ? { look: wolfLook() } : k === 'Wolf Pack' ? { look: wolfLook(WOLFC, 1.2, wolfIn) } : k === 'Cackling Companions' ? { look: hyenaLook(S) } : k === 'Manifest Weapon' ? { look: mwLook(S) } : k === 'Mist Raven' ? { look: ravenLook(S) } : k === 'Rhoa Mount' ? { look: rhoaLook() } : k === 'Skeletal Arsonist' ? { bomb: arsBomb } : k === 'Skeletal Brute' ? { brute: true } : k === 'Skeletal Cleric' ? { idle: true } : k === 'Skeletal Frost Mage' ? { bomb: fmShard } : k === 'Skeletal Reaver' ? { reaver: true } : {}));
       // (Alchemist's Boon, Align Fate: nothing on you while they are on, as the game's: only what they do, fx.boon, visage)
       else if (S.kind === 'herald');   // their look: their weapons' embers, blood, frost, venom and sparks (hoaBurst, hobBurst, hoiBurst, hpSpread, hotBolt); the Royal Queen's buff (atziri_herald) has none, only Herald of Blood's explosion
       // Heart of Ice: a frosted ring round your Presence (aura_chilling.pet's one ring, its colour 1.3 / 1.58 / 2)
