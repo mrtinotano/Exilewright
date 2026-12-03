@@ -6520,13 +6520,12 @@ export function initScene(el, api) {
       }
     });
   }
-  function rvRage(e) {   // an attack hit of an Enraged Reaver
-    if (time - (e.rageHit ?? -9) < .5) return;
-    const R = e.rvR; if (!R) return;
-    e.rageHit = e.ragedAt = time; e.rage = Math.min(R.max, (e.rage || 0) + RVE().gain_x_rage_on_attack_hit);
+  function rvRage(e, R) {   // an attack hit of an Enraged Reaver
+    if (!R || time - (e.ragedAt ?? -9) < .5) return;
+    e.ragedAt = time; e.rage = Math.min(R.max, (e.rage || 0) + RVE().gain_x_rage_on_attack_hit);
   }
   function rvTick(e, R, dt) {
-    if (!R) return; e.rvR = R; const X = RVE(), q = e.segs?.[0];
+    if (!R) return; const X = RVE(), q = e.segs?.[0];
     if (e.rage > 0 && time - (e.ragedAt ?? -9) > R.delay) e.rage = Math.max(0, e.rage - R.loss * (e.enraged ? 1 + X['reaver_enrage_decay_rate_increase_+%_final'] / 100 : 1) * dt);
     if (!e.enraged || !q || q.life <= 0) return;
     if ((q.life -= q.max * X['reaver_enrage_base_life_%_degen_per_minute'] / 6000 * dt) <= 0) e.dead = e.slain = true;
@@ -6560,7 +6559,7 @@ export function initScene(el, api) {
         if (e.regen) { const q = e.segs[0]; if (q.life > 0) q.life = Math.min(q.max, q.life + q.max * e.regen / 6000 * dt); }
         if (time < e.heal?.until) { const q = e.segs[0]; if (q.life > 0) q.life = Math.min(q.max, q.life + e.heal.per / 60 * dt); }   // a Skeletal Cleric's Heal
         if (time < e.rime?.until && Math.random() < dt * 6) fmRime(e);   // its Ice Armour
-        if (o.reaver) rvTick(e, S.dmg.reaver, dt);
+        rvTick(e, S.dmg?.reaver, dt);   // a Skeletal Reaver's Rage and Enrage
         if (e.rc?.length) { const q = e.segs[0]; for (const r of e.rc) { const x = Math.min(r.left, r.rate * dt); r.left -= x; if (q.life > 0) q.life = Math.min(q.max, q.life + x); } e.rc = e.rc.filter(r => r.left > 1e-6); }
         const SA = sheet(), q0 = e.segs?.[0], AR = (SA.allyRegen || 0) * me.maxL + (SA.allyRegenOwn || 0) * (q0?.max || 0) + (SA.allyRegenBase || 0) * 100; if (AR && q0?.life > 0 && dist(e.pos, pp) <= SA.overgrow.r) q0.life = Math.min(q0.max, q0.life + AR / 6000 * dt);   // the tree's, in your Presence
         // Infernal Hound: it Ignites the enemies within its radius as though dealt its % of its maximum life as base fire
@@ -6594,7 +6593,7 @@ export function initScene(el, api) {
           else if (o.brute && !(time < e.bbAt)) { e.bbAt = time + monSkill('BoneshatterBruteMinion').cooldown; brStrike(e, d, MX); }
           else if (ranged) shoot(MX, e.pos, (d.pos.x - e.pos.x) / k, (d.pos.z - e.pos.z) / k, { speed: 14, range: 13 });
           else if (o.chains) chain(V(e.pos.x, 1, e.pos.z), d, MX, o.chains);
-          else { if (o.look) o.look.hit(e, d); else fx.sector(e.pos, d.pos.x - e.pos.x, d.pos.z - e.pos.z, 1.3, .8, S.el, .16, { a: .7 }); hit(d, o.more || e.rage ? { ...MX, mult: MX.mult * (o.more ? o.more(d) : 1) * (1 + (e.rage || 0) / 100) } : MX); if (e.enraged) rvRage(e); }   // Rage: 1% more attack damage per Rage (keywords.json)
+          else { if (o.look) o.look.hit(e, d); else fx.sector(e.pos, d.pos.x - e.pos.x, d.pos.z - e.pos.z, 1.3, .8, S.el, .16, { a: .7 }); hit(d, o.more || e.rage ? { ...MX, mult: MX.mult * (o.more ? o.more(d) : 1) * (1 + (e.rage || 0) / 100) } : MX); if (e.enraged) rvRage(e, S.dmg.reaver); }   // Rage: 1% more attack damage per Rage (keywords.json)
           if (o.attacks && --o.attacks <= 0) e.dead = true;
         }
       },
@@ -8655,7 +8654,7 @@ export function initScene(el, api) {
         if (per.hit && st.cast_lightning_spell_on_hit_gain_X_centienergy_per_monster_power_on_hit) { per.melee_hit = per.hit; delete per.hit; }   // Thundergod's Wrath: on Melee Hit (its text)
         if (T.per) gainEnergy(T, 0);   // its maximum from the start (the buff shows its Energy as a % of it)
       }
-      else if (S.kind === 'minion' && !['skill_raging_spirits_max_per_action', 'max_azmerian_swarms', 'maximum_corpse_beetles_allowed', 'base_number_of_verisium_runes_allowed', 'ravenous_swarm_maximum_swarm_count'].some(k => S.dmg?.stats?.[k])) for (let i = 0; i < (k === 'Rhoa Mount' || k === 'Spectre: {0}' || k === 'Soul Crystal: {0}' || S.dmg.cmd ? 1 : S.dmg.stats?.skill_wolf_pack_size || S.dmg.stats?.skill_hyena_cackle_size || S.dmg.stats?.skill_desired_amount_override || 2); i++) T.objs.push(minion(S, { x: pp.x + rnd(-1.5, 1.5), z: pp.z + rnd(-1.5, 1.5) }, Infinity, k === 'Azmerian Wolf' ? { look: wolfLook() } : k === 'Wolf Pack' ? { look: wolfLook(WOLFC, 1.2, wolfIn) } : k === 'Cackling Companions' ? { look: hyenaLook(S) } : k === 'Manifest Weapon' ? { look: mwLook(S) } : k === 'Mist Raven' ? { look: ravenLook(S) } : k === 'Rhoa Mount' ? { look: rhoaLook() } : k === 'Skeletal Arsonist' ? { bomb: arsBomb } : k === 'Skeletal Brute' ? { brute: true } : k === 'Skeletal Cleric' ? { idle: true } : k === 'Skeletal Frost Mage' ? { bomb: fmShard } : k === 'Skeletal Reaver' ? { reaver: true } : {}));
+      else if (S.kind === 'minion' && !['skill_raging_spirits_max_per_action', 'max_azmerian_swarms', 'maximum_corpse_beetles_allowed', 'base_number_of_verisium_runes_allowed', 'ravenous_swarm_maximum_swarm_count'].some(k => S.dmg?.stats?.[k])) for (let i = 0; i < (k === 'Rhoa Mount' || k === 'Spectre: {0}' || k === 'Soul Crystal: {0}' || S.dmg.cmd ? 1 : S.dmg.stats?.skill_wolf_pack_size || S.dmg.stats?.skill_hyena_cackle_size || S.dmg.stats?.skill_desired_amount_override || 2); i++) T.objs.push(minion(S, { x: pp.x + rnd(-1.5, 1.5), z: pp.z + rnd(-1.5, 1.5) }, Infinity, k === 'Azmerian Wolf' ? { look: wolfLook() } : k === 'Wolf Pack' ? { look: wolfLook(WOLFC, 1.2, wolfIn) } : k === 'Cackling Companions' ? { look: hyenaLook(S) } : k === 'Manifest Weapon' ? { look: mwLook(S) } : k === 'Mist Raven' ? { look: ravenLook(S) } : k === 'Rhoa Mount' ? { look: rhoaLook() } : k === 'Skeletal Arsonist' ? { bomb: arsBomb } : k === 'Skeletal Brute' ? { brute: true } : k === 'Skeletal Cleric' ? { idle: true } : k === 'Skeletal Frost Mage' ? { bomb: fmShard } : {}));
       // (Alchemist's Boon, Align Fate: nothing on you while they are on, as the game's: only what they do, fx.boon, visage)
       else if (S.kind === 'herald');   // their look: their weapons' embers, blood, frost, venom and sparks (hoaBurst, hobBurst, hoiBurst, hpSpread, hotBolt); the Royal Queen's buff (atziri_herald) has none, only Herald of Blood's explosion
       // Heart of Ice: a frosted ring round your Presence (aura_chilling.pet's one ring, its colour 1.3 / 1.58 / 2)
