@@ -2987,6 +2987,41 @@ export function initScene(el, api) {
     fx.arc(p, dx, dz, 1.7, 1.4, RK.edge); fx.arc(p, dx, dz, 1.5, 1.2, RK.edge); fx.arc(p, dx, dz, 1.3, 1, RK.slash);
     fx.emit(14, { p: at, r: .2, v: 2.5, dir: V(dx * 2, .5, dz * 2), life: rnd(.5, .9), size: .09, c: RK.blood, g: 7, smoke: true, a: .9 });
   }
+  // Siphoning Strike (its text): it dashes to the target and strikes it; a Shocked target's Shock is Consumed to release a
+  // Lightning shockwave around it (its part: its radius, all its physical as lightning) and grant you a Power Charge.
+  // Its look (charged_strike: monk_chargedjab; its tutorial video): dashing, a wind swirling about you for 0.3-0.425 s
+  // with a sonic boom as you set off (grdDash_Start: 0.125-0.3 s) and your weapon aglow for 0.5 s (weaponDashAura);
+  // the Shock broken, 6-8 bolts drawn into the enemy for 0.3-0.5 s (jabShockBreak: boltAttract 0.08 / 0.1 / 0.38), then
+  // its explosion (shockAoE: lightningExplosion.pet) a blur for 0.25 s, a ring for 0.275 s (0.06 / 0.08 / 0.13), an
+  // oomph for 0.35 s (10.5 / 9.9 / 42), a blast for 0.115 s, swirling lightning for 0.085-0.25 s (0.03 / 0.03 / 0.17), a
+  // flare for 0.215-0.4 s, sparks for 0.1-0.3 s, embers for 0.5-2 s and ribbons of lightning dropping for 0.15-0.55 s
+  // (0.03 / 0.04 / 0.28); each enemy its shockwave hits sparks for 0.75-2 s and embers for 0.5-2 s (conversionImpact:
+  // 0.22 / 0.3 / 0.92). note: the counts and sizes are the scene's
+  const SIS = { wind: 0xd8dcff, aura: 0x7484ff, attract: 0x818eff, ring: 0xbcd4ff, oomph: 0x8985ff, bolt: 0x6e7cff, drop: 0x626dff, spark: 0x859bff, ember: 0xbcbcff };
+  function sisDash(a, b) {
+    const l = dist(a, b) || 1, dx = (b.x - a.x) / l, dz = (b.z - a.z) / l;
+    fx.ball({ x: a.x + dx * .4, y: 1, z: a.z + dz * .4 }, .5, SIS.wind, rnd(.125, .3), .6);   // its sonic boom
+    for (let i = 0; i < 5; i++) { const k = i / 4, q = { x: a.x + (b.x - a.x) * k, y: 1, z: a.z + (b.z - a.z) * k };
+      fx.emit(3, { p: q, r: .35, h: .6, v: .5, dir: V(dx * 1.5, .2, dz * 1.5), life: rnd(.3, .425), size: .3, grow: 1.6, c: SIS.wind, smoke: true, a: .25, drag: 2 }); }   // its wind
+    fx.glow({ x: b.x, y: 1.1, z: b.z }, .5, SIS.aura, .5, 2.4);   // its weapon aglow
+  }
+  function sisWave(d, S) {
+    const X = partOf(S, 'SiphoningStrikePulsePlayer'); if (!X) return;
+    const c = { x: d.pos.x, z: d.pos.z }, q = chest(d), R = X.A;
+    if (has(d, 'shock')) clear(d, 'shock');
+    for (let i = 0, n = rnd(6, 9) | 0; i < n; i++) { const a = rnd(TAU), r = rnd(.8, 1.6); fx.bolt(V(c.x + Math.cos(a) * r, rnd(.4, 2), c.z + Math.sin(a) * r), q.clone(), SIS.attract, rnd(.3, .5) * .6, .02); }   // drawn in
+    later(.12, () => {
+      const o = { x: c.x, y: 1, z: c.z };
+      fx.ring(c, .2, R, SIS.ring, .275, { a: .8, k: 2.4, y: .3 }); fx.ball(o, R * .3, SIS.oomph, .35, .6); fx.ball(o, R * .45, SIS.wind, .25, .15);
+      fx.ring(c, .1, R * .8, SIS.oomph, .115, { a: .6, y: .8 }); fx.glow(o, .6, SIS.ring, rnd(.215, .4), 2);
+      for (let i = 0; i < 6; i++) { const a = rnd(TAU); fx.bolt(V(o.x, o.y, o.z), V(c.x + Math.cos(a) * R * .8, rnd(.2, 1.6), c.z + Math.sin(a) * R * .8), SIS.bolt, rnd(.085, .25), .03); }   // its swirling lightning
+      for (let i = 0; i < 5; i++) { const p = around(c, R * .7); fx.bolt(V(p.x, rnd(2.5, 3.5), p.z), V(p.x, .05, p.z), SIS.drop, rnd(.15, .55) * .6, .025); }   // ribbons dropping
+      fx.emit(20, { p: o, r: .2, v: R * 3, up: 1.5, life: rnd(.1, .3), size: .03, c: SIS.spark, c2: 'white', k: 2.6, drag: 2 });
+      fx.emit(14, { p: o, r: .3, v: R, up: 1, life: rnd(.5, 2) * .6, size: .025, c: SIS.ember, c2: 'white', k: 2.4, g: 2, drag: 1.2 });
+      for (const e of inside(c, R)) fx.emit(5, { p: chest(e), r: .2, v: 1.2, up: .8, life: rnd(.5, 2) * .5, size: .025, c: SIS.spark, c2: 'white', k: 2.4, g: 3, drag: 1.5 });
+      area(c, R, { ...X, mult: S.mult }, { noPay: true }); gainCharge('power', S.label);   // noPay: only its target's Shock is consumed shake = Math.max(shake, .06);
+    });
+  }
   function kpDash(a, b) {
     const l = dist(a, b) || 1, dx = (b.x - a.x) / l, dz = (b.z - a.z) / l;
     for (let i = 0; i < 4; i++) { const k = i / 4, q = { x: a.x + (b.x - a.x) * k, z: a.z + (b.z - a.z) * k };
@@ -8742,16 +8777,18 @@ export function initScene(el, api) {
         const past = dist(d.pos, pp) - meleeR(S) - SIM.body; let mv = 0;
         if (P.dash || past > 0) {   // strikes that carry you to the target, or step to it
           const a = Math.atan2(pp.x - d.pos.x, pp.z - d.pos.z) + (k ? rnd(-2, 2) : 0), q = { x: d.pos.x + Math.sin(a) * 1.1, z: d.pos.z + Math.cos(a) * 1.1 };
-          if (S.name === 'Crushing Fear') cfDash(pp, q); else if (S.name === 'Cull The Weak') ctwLunge(pp, q); else if (FL) flkFlick(pp, q); else if (S.name === 'Hand of Chayula') hocDash(pp, q); else if (S.name === 'Killing Palm') kpDash(pp, q); else if (S.name === 'Shattering Palm') spaDash(pp, q); else if (S.name === 'Rake') rkDash(pp, q); else if (P.dash || past > stepR(S)) fx.bolt(V(pp.x, 1, pp.z), V(q.x, 1, q.z), S.el, .2, .04, .1);
+          if (S.name === 'Crushing Fear') cfDash(pp, q); else if (S.name === 'Cull The Weak') ctwLunge(pp, q); else if (FL) flkFlick(pp, q); else if (S.name === 'Hand of Chayula') hocDash(pp, q); else if (S.name === 'Killing Palm') kpDash(pp, q); else if (S.name === 'Shattering Palm') spaDash(pp, q); else if (S.name === 'Rake') rkDash(pp, q); else if (S.name === 'Siphoning Strike') sisDash(pp, q); else if (P.dash || past > stepR(S)) fx.bolt(V(pp.x, 1, pp.z), V(q.x, 1, q.z), S.el, .2, .04, .1);
           mv = dist(pp, q); pp.x = q.x; pp.z = q.z;
         }
         const dx = d.pos.x - pp.x, dz = d.pos.z - pp.z, l = Math.hypot(dx, dz) || 1, Y = FD ? { ...S, mult: S.mult * (1 + FD * Math.min(1, mv / (sh(S).dash || SIM.dashRange)) / 100) } : S;
         if (S.name === 'Rake') rkSlash(d, dx / l, dz / l);
+        const sisOn = S.name === 'Siphoning Strike' && !S.src && has(d, 'shock');   // its target Shocked as it strikes
         facing = Math.atan2(dx, dz); castAt = time; me.act = actMove(S); if (FL) flkHit(d.pos, dx / l, dz / l); else if (S.name === 'Blood Hunt') bhStab(d, dx / l, dz / l); else if (S.name === 'Cull The Weak') ctwStab(pp, dx / l, dz / l); else if (S.name === 'Fangs of Frost') fofStab(pp, dx / l, dz / l); else if (S.name === 'Killing Palm') kpPalm(dx / l, dz / l); else if (S.name === 'Shattering Palm') spaPalm(dx / l, dz / l); else if (IS) istSwing(dx / l, dz / l, IS); else if (S.name === 'Mace Strike' || S.name === 'Quarterstaff Strike') maceSwing(S, dx / l, dz / l); else if (S.name === 'Primal Strikes') prsStrike(S, d.pos, dx / l, dz / l); else if (S.name === 'Punch') punchJab(d.pos, dx / l, dz / l); else if (!['Axe Slash', 'Dagger Stab', 'Hand of Chayula'].includes(S.name)) slash(S, dx / l, dz / l); if (S.name === 'Boneshatter') bsSurge(d); if (S.name === 'Crushing Fear') cfHit(d.pos); if (S.name === 'Armour Breaker' && !S.src) breakLook(d, dx / l, dz / l);
         if (S.R) { pop(d.pos, S.R, S.el); area(d.pos, S.R, Y); } else { hit(d, Y); touch(d.pos, .6, S); if (!S.src && Math.random() * 100 < (sheet().splash || 0)) for (const e of inside(d.pos, 1.5)) if (e !== d) hit(e, { ...S, src: 'splash' }); }   // Splash Damage: a hit to the others within 1.5 m (keywords.json)
         if (S.name === 'Cull The Weak') ctwHit(d.pos, d.dead);   // after its hit: culled or not
         if (S.name === 'Hand of Chayula' && !S.src) hocHit(d, dx / l, dz / l);
         if (S.name === 'Fangs of Frost') fofHit(d.pos);
+        if (sisOn) sisWave(d, S);
         if (S.name === 'Killing Palm') kpHit(d.pos, dx / l, dz / l, d.dead);   // after its hit: culled or not
         if (S.name === 'Shattering Palm' && !S.src) spaHit(d.pos, dx / l, dz / l);
         if (IS) istHit(d.pos, dx / l, dz / l, IS === 3);
