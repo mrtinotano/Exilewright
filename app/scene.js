@@ -952,7 +952,6 @@ export function initScene(el, api) {
   // Broken Armour of each enemy it reaches for a burst of that share of the broken armour; Haemocrystals: a hit
   // consumes bleeding for crystals around the enemy (up to the most allowed) that burst after their duration, each that
   // share of the bleeding's remaining damage; Charged Mark: a mark that activates leaves Shocked Ground where it was.
-  // Smash to Smithereens: a heavy stun triggers its burst around the enemy, its fire breaking armour (its share).
   // Fan the Flames: a hit on an ignited enemy bursts on it and in a cone behind it (note: the cone's angle is not in the
   // data, the scene's own); II spreads that enemy's ignite to the others in it (note: as it burns on the first one).
   // note: Corrupted Blood's debuffs share one duration, refreshed (the game times each one)
@@ -964,10 +963,26 @@ export function initScene(el, api) {
     ['support_mana_flare_%_of_current_mana_consumed', 'flare'], ['spell_minimum_base_cold_damage_as_%_of_intelligence', 'discharge'],
     ['base_chaos_damage_to_deal_per_minute', 'decay'], ['add_buff_to_target_skill_number_of_corrupted_blood_debuffs_to_inflict', 'cry'],
     ['support_battershout_physical_damage_equal_to_%_of_broken_armour', 'batter'], ['support_haemocrystals_physical_damage_equal_to_%_of_remaining_bleed_damage', 'crystal'],
-    ['chance_to_trigger_shocked_ground_on_mark_activated_%', 'charged'], ['trigger_on_heavy_stun_%', 'smash'], ['triggered_by_support_fan_the_flames_%', 'fan']];
+    ['chance_to_trigger_shocked_ground_on_mark_activated_%', 'charged'], ['triggered_by_support_fan_the_flames_%', 'fan']];
   const ON = { rift: 'shock', static: 'shock', current: 'shock', erupt: 'ignitedHit', fulminate: 'electrocuteKill', flare: 'crit', discharge: 'hit',
-    decay: 'curse', cry: 'warcry', batter: 'warcry', crystal: 'hit', charged: 'mark', smash: 'heavyStun', fan: 'ignitedHit' };
+    decay: 'curse', cry: 'warcry', batter: 'warcry', crystal: 'hit', charged: 'mark', fan: 'ignitedHit' };
   const DISCHARGE = { ignite: 'fire', freeze: 'cold', shock: 'lightning' };
+  // Smash to Smithereens' look (its art, smash_to_smithereens: shockwave_slam_02/sunder_4.ao, Sunder's wave). Around the
+  // enemy (midline4.pet) a ring of dark rock bursting up for 0.7 s (crystal_waveA), a pulse of dust for 1 s
+  // (Shockwave_Pulse), spurts of earth for 1 s (dirt_spurts1) and the ground cracked for 1.2 s (crack_diff); in its area
+  // (box.pet) a plume of dirt for 0.5 s (dirt_impact), dust for 1 s (dirt_alphatest, Dirt_Charge) and rocks thrown for
+  // 0.4-1 s (rock_B). note: the textures' earth tones as the colours; counts, sizes and heights are the scene's
+  const STS = { rock: 0x4a4640, dirt: 0x8a7660, dust: 0x6b5f50, crack: 0x2e2a26, pulse: 0xa89880 };
+  function smashLook(c, R) {
+    const q = { x: c.x, y: .2, z: c.z };
+    fx.spikes(c, R * .7, { n: 14, h: .9, w: .2, c: STS.rock, dur: .7 }); fx.spikes(c, R * .35, { n: 7, h: .7, w: .16, c: STS.rock, dur: .7 });
+    fx.ring(c, .2, R, STS.pulse, 1, { a: .5, k: 1 }); fx.disc(c, R * .8, STS.crack, 1.2, { tex: 'cracks', a: .85, hold: .6, k: 1 });
+    fx.emit(14, { p: q, r: R * .5, v: .6, up: 3, life: rnd(.6, 1), size: .1, c: STS.dirt, c2: STS.dust, g: 9, drag: .8, k: 1 });
+    fx.emit(6, { p: q, r: R * .3, v: .8, up: 1, life: .5, size: .7, grow: 1.8, c: 'dust', smoke: true, a: .45, drag: 1.5 });
+    fx.emit(8, { p: { x: c.x, y: .1, z: c.z }, r: R * .6, v: R, up: .3, life: 1, size: .9, grow: 2, c: STS.dust, smoke: true, a: .3, drag: 1.5 });
+    fx.emit(10, { p: q, r: R * .4, v: 3, up: 4, life: rnd(.4, 1), size: .09, c: STS.rock, c2: STS.dust, g: 14, drag: .4, k: 1 });
+    shake = Math.max(shake, Math.min(.4, R * .15));
+  }
   function trigger(S, on, d) {
     if (on === 'mark' && d) weaken(d, S?.dmg?.sum?.apply_X_critical_weakness_on_consuming_mark || 0);   // Deadeye's Bullseye: Critical Weakness on consuming a Mark
     if (on === 'mark' && S?.called && Math.random() * 100 < (SK.skills['Called Shots'].meta_support?.['your_marks_spread_to_a_nearby_enemies_on_consume_%_chance'] || 0)) later(.1, () => { const e = unmarked(d.pos, CALLED.spread)[0]; if (e) markOn(e, S); });
@@ -990,7 +1005,7 @@ export function initScene(el, api) {
       const c = { x: d.pos.x, z: d.pos.z }, R = X.G.radius || (ts.active_skill_base_area_of_effect_radius || 0) / 10, dur = sh(X).duration || ts.base_skill_effect_duration / 1000;   // with the build's area
       say(X.label, X.el);
       if (kind === 'fulminate') later((ts.explosion_delay_ms || 0) / 1000, () => boom(c, R, X));
-      else if (kind === 'flare' || kind === 'discharge' || kind === 'batter' || kind === 'smash') boom(c, R, X);
+      else if (kind === 'flare' || kind === 'discharge' || kind === 'batter') boom(c, R, X);
       else if (kind === 'decay' || kind === 'cry') {
         const o = d.dots.find(o => o.name === T.id), n = kind === 'cry' ? Math.min(10, (o?.stacks || 0) + ts.add_buff_to_target_skill_number_of_corrupted_blood_debuffs_to_inflict) : 1;
         dot(d, { ...X, mult: n, P: { ...X.P, dur } }).stacks = n;
@@ -1314,6 +1329,7 @@ export function initScene(el, api) {
     const brk = N.armour ? 0 : (A.breakFlat + (S.breakAdd || 0) + x('physical') * (A.breakPct + (S.breakPct || 0) + (time < d.parried?.until ? S.dmg.sum?.['armour_break_physical_damage_%_dealt_as_armour_break_vs_parried_enemies'] || 0 : 0) + (d.st.freeze > 0 ? d.frozeBy?.dmg?.sum?.['freeze_applies_%_physical_damage_taken_as_armour_break'] || 0 : 0)) / 100 + x('chaos') * (S.dmg.sum?.['chaos_damage_%_dealt_as_armour_break'] || 0) / 100 + x('fire') * (S.dmg.stats?.['armour_break_fire_damage_%_dealt_as_armour_break'] || 0) / 100
       + (d.crushed > time ? x('physical') * (S.dmg.sum?.['crushed_target_%_physical_damage_taken_as_armour_break'] || 0) / 100 : 0)
       + x('physical') * (d.mark?.S?.dmg?.sum?.['marked_target_%_physical_damage_taken_as_armour_break'] || 0) / 100   // Mark for Death: hits on the enemy its Mark is on
+      + x('fire') * (S.dmg.stats?.['armour_break_fire_damage_%_dealt_as_armour_break'] ?? S.dmg.sum?.['armour_break_fire_damage_%_dealt_as_armour_break'] ?? 0) / 100   // Smash to Smithereens: its fire as Armour Break
       + (S.P.spell && o.crit ? x('physical') * (S.dmg.sum?.['armour_break_equal_to_%_physical_damage_dealt_on_critical_strike_with_spells'] || 0) / 100 : 0)
       + ['physical', 'fire', 'cold', 'lightning', 'chaos'].reduce((t, e) => t + x(e), 0) * ((S.dmg.sum?.['armour_break_damage_%_dealt_as_armour_break'] || 0) + (S.final ? S.chain0?.sum?.['final_strike_attack_damage_%_dealt_as_armour_break'] || 0 : 0) + (S.P.attack ? S.dmg.sum?.['local_armour_break_damage_%_dealt_as_armour_break'] || 0 : 0)) / 100) * A.breakMore * (A.breakAil && [...EL_AIL, 'bleed', 'poison'].some(a => d.st[a] > 0) ? A.breakAil : 1);   // Anvil's Weight: a share of all its damage; Tumult's consumed frenzy charge; Uul-Netol's Embrace's share of chaos, Smash to Smithereens' of fire; Styrn's Ferocity's share of physical against the Crushed
     // Warbringer's Imploding Impacts: Armour Break on a Fully Broken enemy takes its armour below 0, as far as its armour (KeywordPopups ArmourOverbreak)
@@ -1344,7 +1360,9 @@ export function initScene(el, api) {
     if (d.bar[a] < (['freeze', 'electrocute', 'pin'].includes(a) && sheet().ccAt || 100)) return;   // Sine Aequo: Immobilised at its share of the buildup
     d.bar[a] = 0; d.lock[a] = GC[G + 'ModifierDuration'];
     inflict(d, a, S, 1, null, { dur: a === 'freeze' ? DUR.freeze * A.freezeTime * vsAil(A, 'freeze', 'dur', d, S) : a === 'pin' ? DUR.pin * (A.pinTime || 1) : DUR[a] });
-    if (a === 'stun' && !S.src) trigger(S, 'heavyStun', d);   // Smash to Smithereens
+    // Smash to Smithereens (its gem: InbuiltTrigger, trigger_on_heavy_stun_%): a hit of yours that Heavy Stuns sets it off
+    // around the enemy, within its cooldown, as Molten Shower
+    if (a === 'stun' && !S.src) { const j = byName('Smash to Smithereens'), D = j >= 0 && base(j)?.dmg; if (D && spend({ id: 'Smash to Smithereens', cooldown: D.cooldown, uses: D.uses })) use(j, { at: { x: d.pos.x, z: d.pos.z }, src: 'meta' }); }
     // Impact Shockwave: an Aftershock (keywords.json: the same damage) on the other enemies within its radius of the one it Heavy Stuns
     const IW = a === 'stun' && !S.src && !S.shockwave && S.dmg?.sum?.support_impact_shockwave_base_non_slam_aftershock_on_heavy_stun_radius;
     if (IW) { const c = { x: d.pos.x, z: d.pos.z }; say(t('Aftershock of {0}', S.label), S.el); fx.explode(c, IW / 10, S.el, { soft: true }); for (const e of inside(c, IW / 10)) if (e !== d) hit(e, { ...S, shockwave: true }); }
@@ -9406,6 +9424,7 @@ export function initScene(el, api) {
       else { setBuff({ label: S.label, name: S.name, c: css(S.el), s: P.dur || 6 }); say(t('{0} active', S.label), S.el); }
     },
     area(S) {
+      if (S.name === 'Smash to Smithereens') { smashLook(S.at, S.A); return area(S.at, S.A, S); }
       if (S.name === 'Reap' && !S.src) return rpCast(S);
       if (S.name === 'Lightning Conduit' && !S.src && !S.lc) {
         const U = useTime(S), T = LCD.contact * U, BF = (S.dmg?.stats?.range_backflip_conditional_distance ?? 0) / 10, back = BF && dist(S.at, pp) <= BF ? { x: -S.dx, z: -S.dz } : null;
