@@ -3245,24 +3245,20 @@ export function initScene(el, api) {
     for (let i = 0; i < 4; i++) { const k = i / 4, q = { x: a.x + (b.x - a.x) * k, z: a.z + (b.z - a.z) * k };
       fx.strip({ x: q.x - dx * .15, z: q.z - dz * .15 }, { x: q.x + dx * .15, z: q.z + dz * .15 }, .35, SPG.ghost, .25 + k * .15, { a: .2, k: 1.4, y: 1 }); }
   }
-  function spgWave(p, dx, dz, T) {   // its half spheres of wind and its blur, forward of p
-    const q = { x: p.x + dx * .4, y: 1.1, z: p.z + dz * .4 };
-    fx.ball(q, .8, SPG.wave, T, .12); fx.ball({ x: q.x + dx * .3, y: 1.1, z: q.z + dz * .3 }, .5, SPG.wave, .2, .1);
+  function spgWave(p, dx, dz, hit) {   // its half sphere of wind, its blur, its stab across and its smoke, forward of p (hit: a hit's, else at the air)
+    const q = { x: p.x + dx * .4, y: 1.1, z: p.z + dz * .4 }, w = hit ? .9 : .7;
+    fx.ball(q, .8, SPG.wave, hit ? .25 : .35, .12); fx.ball({ x: q.x + dx * .3, y: 1.1, z: q.z + dz * .3 }, .5, SPG.wave, .2, .1);
+    fx.streak(V(q.x - dz * w, 1.1, q.z + dx * w), V(q.x + dz * w, 1.1, q.z - dx * w), SPG.stab, hit ? rnd(.3, .4) : rnd(.2, .3), hit ? .08 : .05, w);
+    fx.ring({ x: q.x, z: q.z }, .3, hit ? 1.4 : 1.2, SPG.smoke, rnd(1.5, 2.5) * .5, { a: hit ? .35 : .3, y: .9 });
     return q;
   }
   function spgHit(p, dx, dz, stun) {
-    const q = spgWave(p, dx, dz, .25); fx.ball({ x: q.x + dx * .5, y: 1.1, z: q.z + dz * .5 }, 1.1, SPG.wave, rnd(.2, .5), .08);
-    fx.streak(V(q.x - dz * .9, 1.1, q.z + dx * .9), V(q.x + dz * .9, 1.1, q.z - dx * .9), SPG.stab, rnd(.3, .4), .08, .9);
+    const q = spgWave(p, dx, dz, true); fx.ball({ x: q.x + dx * .5, y: 1.1, z: q.z + dz * .5 }, 1.1, SPG.wave, rnd(.2, .5), .08);
     fx.flash(q, SPG.flash, .7, .2, 2);
     for (const s of [-1, 1]) fx.streak(V(q.x, 1.1, q.z), V(q.x + (dx - dz * s) * 1.2, 1.2, q.z + (dz + dx * s) * 1.2), SPG.side, rnd(.25, .45), .05, .7);
-    fx.ring({ x: q.x, z: q.z }, .3, 1.4, SPG.smoke, rnd(1.5, 2.5) * .5, { a: .35, y: .9 });
     if (stun) { fx.ring({ x: q.x, z: q.z }, .2, 1.6, 'white', .15, { a: .5, y: 1.1 }); fx.glow(q, .7, SPG.flash, .2, 2); shake = Math.max(shake, .08); }
   }
-  function spgWhiff(dx, dz) {
-    const q = spgWave(pp, dx, dz, .35);
-    fx.streak(V(q.x - dz * .7, 1.1, q.z + dx * .7), V(q.x + dz * .7, 1.1, q.z - dx * .7), SPG.stab, rnd(.2, .3), .05, .7);
-    fx.ring({ x: q.x, z: q.z }, .3, 1.2, SPG.smoke, rnd(1.5, 2.5) * .5, { a: .3, y: .9 });
-  }
+  function spgWhiff(dx, dz) { spgWave(pp, dx, dz, false); }
   function spgBuff(dt) {
     if (!(time < me.palm?.until) || Math.random() > dt * 12) return;
     const h = Math.random() < .5 ? hand() : V(pp.x + rnd(-.3, .3), rnd(.9, 1.3), pp.z + rnd(-.3, .3)), a = rnd(TAU);
