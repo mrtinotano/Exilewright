@@ -3211,6 +3211,30 @@ export function initScene(el, api) {
   // contact (0.0775 s) the hit, its impact (arcImpact: 2-8 sparks, its flash, 1-4 forks) and a 0.75 shake for 0.1 s.
   // note: the impact's dark distortion sphere is not drawn; sizes are the scene's; the beams take the arrow's colours
   const LAR = { arrow: 0x3239ff, light: 0x383eff, skin: 0x1b2aff, spark: 0x334cff, contact: .0775 };
+  // Spark's look (lightning_spark: spark_projectile.ao; its tutorial video). Each spark its own size (0.85-2.35:
+  // SetVariableScale), low along the ground, a jagged bolt behind it (sparkLightning_xtra.trl: lightningSpark, 1-4.55 m
+  // long, each piece for up to 0.5 s) over a scorch on the ground for 4 s (grd_Scorch); its hit (lightningTesla_Impact,
+  // sparkHit.epk) forks of lightning for 0.115-0.45 s and sparks for 0.15-0.45 s at the enemy's chest, its skin flashing
+  // (hitSkin: the scene's hit flash); expiring, nothing (expire_01 leaves its particles out). Consuming a Cold Infusion, a
+  // frost on your back for 1 s (infusion_cold.epk: infusionCold 1.62 / 2.57 / 5). note: its random speed of animation
+  // (0.75-3) not drawn; the scorch's colour (its texture's), its height, counts and sizes the scene's
+  const SPKC = { bolt: 0x7e92ff, fork: 0x646fff, spark: 0x5b80ff, cold: 0x9abeff, scorch: 0x2b2118, y: .25 };
+  const SPT = { contact: .425, len: .7, infused: .481, ilen: .66 };
+  function spkFly(a, b, life) {
+    fx.bolt(V(a.x, SPKC.y, a.z), V(b.x, SPKC.y, b.z), SPKC.bolt, Math.min(.5, life), .035, 1);
+    fx.strip(a, b, .2, SPKC.scorch, 4, { dark: true, a: .3, y: .02 });
+  }
+  function spkHit(d) {
+    const q = chest(d);
+    for (let i = 0, n = rnd(2, 5) | 0; i < n; i++) { const a = rnd(TAU), r = rnd(.4, .9); fx.bolt(q.clone(), V(q.x + Math.sin(a) * r, q.y + rnd(-.5, .5), q.z + Math.cos(a) * r), SPKC.fork, rnd(.115, .45), .025, .3); }
+    fx.emit(10, { p: q, r: .15, v: 2.5, up: .6, life: rnd(.15, .45), size: .035, c: SPKC.spark, c2: 'white', k: 2.6, drag: 1.5 });
+  }
+  function spkCold() {
+    const q = { x: pp.x - Math.sin(facing) * .2, y: 1.3, z: pp.z - Math.cos(facing) * .2 };
+    fx.glow(q, 1.2, SPKC.cold, 1, 2); fx.emit(10, { p: q, r: .25, v: .3, up: .4, life: 1, size: .06, c: SPKC.cold, c2: 'white', k: 2.2, drag: 1 });
+  }
+  // the sparks of one cast: one list of the enemies they have hit, emptied every its time (spark_min_time_between_target_clearing_ms)
+  const spkFree = (H, d) => { const ep = Math.floor((time - H.t0) / H.every); if (ep !== H.ep) { H.ep = ep; H.set.clear(); } if (H.set.has(d)) return false; H.set.add(d); return true; };
   function laHit(q, d, arc) {
     fx.flash(q, LAR.light, 12, .12, 5); fx.glow(q, 1, LAR.light, .12, 2.6);
     for (let i = 0, n = rnd(1, 5) | 0; i < n; i++) { const a = rnd(TAU), r = rnd(.5, 1.1); fx.bolt(V(q.x, q.y, q.z), V(q.x + Math.sin(a) * r, q.y + rnd(-.6, .5), q.z + Math.cos(a) * r), LAR.light, rnd(.08, .3), .03, .3); }
@@ -6319,6 +6343,8 @@ export function initScene(el, api) {
     const RTS = S.name === "Ruzhan's Trap"; if (RTS) { tint(m, RTL2.ember); m.children[1]?.material.color.copy(fx.color(RTL2.sword, 2)); m.scale.set(2.2, 2.2, 3); }
     if (S.name === 'Phantasmal Arrow') { tint(m, PHA.core); if (!S.src) paSurge(from, dx, dz); }
     const LS = S.name === 'Lightning Spear'; if (LS) { tint(m, LSP.core); m.scale.set(.9, .9, 2.4); if (!S.src && !o.forked && !o.split && !o.back) lsSurge(S.spent); }
+    const SPK = !!S.sparkHits; if (SPK) { tint(m, SPKC.bolt); m.scale.setScalar(rnd(.85, 2.35) * .15); m.position.y = SPKC.y; }   // Spark (spkFly)
+    const SPL = SPK && Math.min(rnd(1, 4.55), spd * .5), SPW = SPK && (S.dmg.stats.spark_pathing_width_bounds || 0) / 20, A0 = a0, F0 = { x: from.x, z: from.z };
     const LA = S.name === 'Lightning Arrow'; if (LA) { tint(m, LAR.arrow); if (!S.src && !o.forked && !o.split && !o.back) fx.glow({ x: from.x, y: 1.1, z: from.z }, .5, LAR.light, .15, 2.6); }
     const FTB = S.name === 'Frostbolt'; let ftT = 0; if (FTB) { tint(m, FBT.sphere); m.scale.setScalar(.7); if (!S.src) fbtLaunch(m.position.clone()); }
     const FD = S.name === 'Frost Darts'; if (FD) { tint(m, FDT.ice); m.scale.set(.5, .5, 1.6); }
@@ -6327,7 +6353,7 @@ export function initScene(el, api) {
     const ED = S.name === 'Essence Drain'; if (ED) tint(m, EDR.body);
     const DA = S.name === 'Detonating Arrow' && DARR[S.detonate ? 'charged' : S.fireGain ? 'mid' : 'base']; if (DA) m.children[1].material.color.copy(fx.color(DA.head, 2));
     const CO = S.name === 'Coiling Bolts' && (S.dmg?.parts ? COIL.physical : COIL.chaos); if (CO) tint(m, CO.trail);   // the skill's own bolt is the physical one, its part the chaos one
-    const XS = S.name === 'Crossbow Shot', SBR = S.name === 'Shockburst Rounds', SCA = S.name === 'Shockchain Arrow', AP = S.name === 'Armour Piercing Rounds', ES = S.name === 'Explosive Shot', FRB = S.name === 'Fragmentation Rounds', GS = S.name === 'Galvanic Shards', HV = S.name === 'High Velocity Rounds', PFR = S.name === 'Permafrost Bolts', PA = S.name === 'Phantasmal Arrow', PLS = S.name === 'Plasma Blast', INS = BURST.has(S.name), RPS = S.name === 'Rapid Shot', ROUND = XS ? XBOLT : SBR ? SBRL : RPS ? RSB : AP ? APR : HV ? HVR : FRB ? FRG : GS ? GSH : PFR ? PFB : PLS ? PLBR : INS ? INC : ES && XSHOT; let xp = (SN || XS || HV || EI && !EW || FTP || FD || FZ || ISO || LA || LS || PA || PLS) && m.position.clone(), sp = HV && [0, 1].map(() => m.position.clone());   // a crossbow's bolt: its colours, muzzle and hit
+    const XS = S.name === 'Crossbow Shot', SBR = S.name === 'Shockburst Rounds', SCA = S.name === 'Shockchain Arrow', AP = S.name === 'Armour Piercing Rounds', ES = S.name === 'Explosive Shot', FRB = S.name === 'Fragmentation Rounds', GS = S.name === 'Galvanic Shards', HV = S.name === 'High Velocity Rounds', PFR = S.name === 'Permafrost Bolts', PA = S.name === 'Phantasmal Arrow', PLS = S.name === 'Plasma Blast', INS = BURST.has(S.name), RPS = S.name === 'Rapid Shot', ROUND = XS ? XBOLT : SBR ? SBRL : RPS ? RSB : AP ? APR : HV ? HVR : FRB ? FRG : GS ? GSH : PFR ? PFB : PLS ? PLBR : INS ? INC : ES && XSHOT; let xp = (SN || XS || HV || EI && !EW || FTP || FD || FZ || ISO || LA || LS || PA || PLS || SPK) && m.position.clone(), sp = HV && [0, 1].map(() => m.position.clone());   // a crossbow's bolt: its colours, muzzle and hit
     if (SCA) { tint(m, SCAL.arrow); m.children[1]?.material.color.copy(fx.color(SCAL.head, 1.5)); }
     if (ROUND) { tint(m, ROUND.trail); m.children[1].material.color.copy(fx.color(ROUND.head, 1.5)); m.children[1].scale.setScalar(.3); if (INS) m.scale.set(.6, .6, 1.8); if (!o.forked && !o.split && !o.back) ROUND.shoot(dx, dz); }
     // Pierce, then Fork, then Chain (calc.js shape): a fractional pierce is a chance, rolled per projectile. The forks
@@ -6375,13 +6401,20 @@ export function initScene(el, api) {
         const X = cur.infs?.includes('fire') && infPart(cur, 'fire'), n = X && sh(X).projectiles;   // Fireball: a ring of smaller firebolts
         if (n) for (let k = 0; k < n; k++) shoot({ ...X, aoe: false, P: { ...X.P, explodes: false }, infs: [] }, p, Math.sin(k * TAU / n), Math.cos(k * TAU / n), { range: Math.max(1, (X.dmg.stats.projectile_maximum_range_override || 0) / 10 || X.G.range || SIM.projRange), fb: FB });
       }
-      else if (hitD) { hit(hitD, cur, how()); touch(p, .5, cur); if (ED) edHit(m.position); else if (FS) fireballBlast(m.position, .7, true); else if (FD || FZ) fdHit(m.position); else if (ISO && !o.shard) isoHit(cur, hitD, m.position, dx, dz); else if (!CB && !CO) fx.flash(m.position, FTB ? FBT.flash : cur.el, 8, .15, FTB ? 3 : 4); darts(cur, hitD); spearBurst(cur, hitD); }
-      else fx.emit(6, { p: m.position, v: 1.5, life: .3, size: .14, c: cur.el });
+      else if (hitD) { hit(hitD, cur, how()); touch(p, .5, cur); if (ED) edHit(m.position); else if (FS) fireballBlast(m.position, .7, true); else if (FD || FZ) fdHit(m.position); else if (ISO && !o.shard) isoHit(cur, hitD, m.position, dx, dz); else if (SPK) spkHit(hitD); else if (!CB && !CO) fx.flash(m.position, FTB ? FBT.flash : cur.el, 8, .15, FTB ? 3 : 4); darts(cur, hitD); spearBurst(cur, hitD); }
+      else if (!SPK) fx.emit(6, { p: m.position, v: 1.5, life: .3, size: .14, c: cur.el });   // a Spark expires with nothing (its expire_01)
     };
     const q = { pos: m.position, r: cr, dead: false, proj: true, name: S.name, ftX: FTB && partOf(S, 'FrostboltExplosionPlayer'),   // ftX: a Frostbolt's Explosion (Snap)
       update(dt) {
         if (S.bounty) pbyTrail(m.position, dt);   // Primal Bounty's empowered projectiles
-        if (P.wander) { a0 += rnd(-1, 1) * 9 * dt; dx = Math.sin(a0); dz = Math.cos(a0); m.rotation.y = a0; }
+        if (P.wander) {
+          a0 += rnd(-1, 1) * 9 * dt;
+          // Spark: within its pathing width of its line (spark_pathing_width_bounds 20, read as 2 m across: 1 m either
+          // side), turned back as it reaches its edge. note: how sharply it wanders is the scene's
+          const lat = (m.position.x - F0.x) * Math.cos(A0) - (m.position.z - F0.z) * Math.sin(A0);
+          if (SPW && Math.abs(lat) >= SPW && lat * Math.sin(a0 - A0) > 0) a0 = 2 * A0 - a0;
+          dx = Math.sin(a0); dz = Math.cos(a0); m.rotation.y = a0;
+        }
         if (fi) spd = Math.max(.3, spd * (1 + bst.ball_lightning_infused_acceleration / 100 * dt));
         let stepLeft = Math.min(left, spd * dt); left -= fi ? Math.min(left, spd0 * dt) : stepLeft; trail += stepLeft; shardT += stepLeft;   // note: slowed by its Fire Infusion it still dissipates when it would have flown its range (its lifetime is not in the data; the game's video shows it so)
         while (stepLeft > 0 && !q.dead) {
@@ -6404,7 +6437,7 @@ export function initScene(el, api) {
           // Fragmentation Rounds' bolts burst those they reach and fly on
           for (const w of objs) if (w.ice && !w.dead && (FR || !o.back) && dist(w.pos, m.position) <= cr + w.r) { w.touch(cur); if (!FR) { end(null); break; } }
           if (q.dead) break;
-          for (const d of dummies) if (!EW && UL !== 3 && !d.dead && !seen.has(d) && dist(d.pos, m.position) <= cr + SIM.body) {
+          for (const d of dummies) if (!EW && UL !== 3 && !d.dead && !seen.has(d) && dist(d.pos, m.position) <= cr + SIM.body && (!SPK || spkFree(S.sparkHits, d))) {
             seen.add(d); shrapnel(cur, d); if (ROUND) ROUND.hit(m.position, pierced < pierceN, cur, d); if (INS && !(pierced < pierceN)) incCone(cur, d, dx, dz, ROUND); if (CO) coilHit(m.position, CO); if (cur.icetip) iceFrags(cur.icetip, { x: d.pos.x, z: d.pos.z }, a0);
             // Split: its first hit splits it toward that many other enemies around; the split ones split no more
             const N = !o.split && (D.split || 0) + (empowered(S)?.dmg.stats.mana_tempest_empowered_spells_split_to_X_additional_targets || 0);   // Mana Tempest
@@ -6436,6 +6469,7 @@ export function initScene(el, api) {
           sp.forEach((v, i) => { const t = a + i * Math.PI, n = V(P0.x - dz * Math.cos(t) * .22, P0.y + Math.sin(t) * .22, P0.z + dx * Math.cos(t) * .22); fx.strip(v, n, .05, HVR.spiral, .8, { a: .8, k: 2.2, y: (v.y + n.y) / 2 }); sp[i] = n; });
           if (Math.random() < .5) fx.emit(1, { p: P0, r: .08, v: .3, life: rnd(.25, .35), size: .035, c: HVR.head, c2: 'white', k: 2.4, drag: 2 });
         }
+        else if (SPK) { if (dist(xp, m.position) >= .4) { spkFly(xp, m.position, SPL / spd); xp = m.position.clone(); } }
         else if (LA) { fx.bolt(xp.clone(), m.position.clone(), LAR.light, rnd(.25, .75), .05, .25); xp = m.position.clone(); }
         else if (LS) { lsFly(xp, m.position, cur.spent); xp = m.position.clone(); }
         else if (PA) { fx.strip(xp, m.position, .08, PHA.ribbon, rnd(.6, 1.35), { a: .7, k: 2.2, y: m.position.y }); xp = m.position.clone(); }
@@ -8733,9 +8767,14 @@ export function initScene(el, api) {
       // a repeat (Barrage) is thrown after the first, its charge the first's
       if (S.name === 'Lightning Spear' && !S.src && !S.thrown) { const T = GL_CONTACT * useTime(S); if (!S.rk) lsCharge(T); later(T, () => K.projectile({ ...S, thrown: true, from: { x: pp.x, z: pp.z } })); return; }
       if (S.name === 'Glacial Lance' && !S.src && !S.thrown) { const T = GL_CONTACT * useTime(S); if (!S.rk) glCharge(T); later(T, () => K.projectile({ ...S, thrown: true, from: { x: pp.x, z: pp.z } })); return; }
+      // Spark: its sparks at its cast's contact (spark.atl GP_spark_base_01: 0.425 s of its 0.7; with a Cold Infusion
+      // spark_infused.atl: 0.481 s, its lock_cancelling's end 0.66 taken as its length), from where you are then
+      const SPH = S.dmg?.stats?.spark_min_time_between_target_clearing_ms;
+      if (SPH && !S.src && !S.thrown) { const ci = S.infs?.includes('cold'); if (ci) spkCold(); later((ci ? SPT.infused / SPT.ilen : SPT.contact / SPT.len) * useTime(S), () => K.projectile({ ...S, thrown: true, from: { x: pp.x, z: pp.z } })); return; }
       S.vol = {};   // its volley (Merging)
       const X = S.infs?.length && !(S.P.explodes || S.aoe) && infPart(S, S.infs[0]);   // Spark: many sparks in a circle (its part's number)
       if (X && X.dmg.stats.base_number_of_projectiles) S = { ...X, circle: true };
+      if (SPH) S = { ...S, sparkHits: { set: new Set(), t0: time, every: SPH / 1000 } };
       { const SS = S.P.spell && !S.src && S.dmg?.sum, WS = SS?.['spell_skill_%_chance_to_fire_8_additional_projectiles_in_nova_per_wildshard_stack'], N = SS && (SS.spell_projectile_skills_fire_X_additional_projectiles_in_a_circle || (Math.random() * 100 < (SS['spell_skill_%_chance_to_fire_8_additional_projectiles_in_nova'] || 0) + (WS ? WS * (me.wildshard || 0) : 0) ? 8 : 0)); if (N) { S = { ...S, circle: true, addProj: (S.addProj || 0) + N }; if (WS) me.wildshard = 0; } }   // Sire of Shards, Seed of Cataclysm: spells' additional projectiles in a circle; Sione's Temper: its chance per Wildshard, all lost on the circle
       const n = S.P.single || S.P.fixed ? 1 : (sh(S).projectiles || S.P.count || 1) + S.spent * 2 + (S.addProj || 0) + moreProj(S), a0 = Math.atan2(S.dx, S.dz), spread = S.circle ? TAU / n : S.P.wander ? .45 : .13, h = hand();
       // a scatter (Fragmentation Rounds): each projectile's direction off the aim by a normal distribution of its standard
@@ -13160,6 +13199,8 @@ export function initScene(el, api) {
       // (a channelled skill once as its channelling starts, keeping them while it goes on: Incinerate)
       const going = P.channel && time - (chanAt[S.name] ?? -9) <= chanGap(S); if (P.channel) chanAt[S.name] = time;
       S.infs = going ? chanInf[S.name] || [] : !inhib && P.infuses.length ? P.infuses.filter(e => infTake(S, e)) : [];
+      // the part used in its place with a cast time of its own (Spark's Cold Infusion: base_spell_cast_time_ms)
+      if (!auto) { const CT = S.infs.length && infPart(S, S.infs[0])?.dmg?.stats?.base_spell_cast_time_ms; castK[S.name] = CT && S.dmg?.castTime ? CT / S.dmg.castTime : 1; }
       if (P.channel && !going) { chanInf[S.name] = S.infs; S.fresh = true; chan0[S.name] = { t: time }; }
       if (going && sheet().chanUncurse && !chan0[S.name].unc && time - chan0[S.name].t >= 2) { chan0[S.name].unc = true; for (let k = sheet().chanUncurse; k > 0; k--) uncurse(); }   // Draiocht Cleansing: after channelling for 2 seconds
       const st = S.dmg?.stats || {}, arc = st['arc_damage_+%_final_from_infusion_consumption'], fs = st['firestorm_damage_+%_if_consumed_fire_infusion'];
@@ -13212,7 +13253,7 @@ export function initScene(el, api) {
       // an Instant skill (its gem's type: Emergency Reload, Pinnacle of Power...) has no use time: it neither stops nor turns you
       const instant = api.info(S.g)?.gem?.types?.includes('Instant');
       if (!instant) { facing = Math.atan2(S.dx, S.dz); castAt = time; me.act = actMove(S); if (!(P.channel && me.act != null)) { goal = null; walk = false; } }   // a channel you may move while using keeps you walking
-      if (!auto && !instant) { const T = S.dmg?.useTime || (S.dmg?.speed > 0 ? 1 / S.dmg.speed : SIM.castTime); me.actEnd = time + T; player.act(CLIP_OF[S.name] || clipOf(P, S.kind, player.family()), T); player.setColor(S.el); }   // what you use yourself is what the figure plays
+      if (!auto && !instant) { const T = (S.dmg?.useTime || (S.dmg?.speed > 0 ? 1 / S.dmg.speed : SIM.castTime)) * (castK[S.name] || 1); me.actEnd = time + T; player.act(CLIP_OF[S.name] || clipOf(P, S.kind, player.family()), T); player.setColor(S.el); }   // what you use yourself is what the figure plays
       if (P.absorbs) S = absorb(S, pp, 1);
       // what was waiting for this skill: an element from a buff, the aftershock of a warcry, the repeats of Barrage / Unleash
       // Triskelion Cascade, Barrage: their share of the empowered skill's use time added to their last use's cooldown (up to its most)
@@ -13608,7 +13649,7 @@ export function initScene(el, api) {
   // seconds between uses: the attack / cast speed of the build when calc.js knows it, else the scene default
   let nextCdX = 1;   // Ferocity: more skill speed for the use that consumed a frenzy charge
   // a crossbow fires its clip at its firing rate and reloads when the last bolt is gone (Ammo Conservation may keep one)
-  const clips = {}, cdReady = {};
+  const clips = {}, cdReady = {}, castK = {};   // castK: a use's cast time against its skill's (Spark's Cold Infusion)
   // how long between two uses of a channel still counts as one channelling (a channelled Slam's pounds: its attack time)
   const paced = S => S.kind === 'slam' && !S.P?.stages || S.kind === 'oil' || S.name === 'Resonating Shield';   // a channel that repeats at its attack time
   // Oil Barrage without a Power Charge: each use one group of its projectiles (its channelling ends after it), spat over its
@@ -13618,7 +13659,7 @@ export function initScene(el, api) {
   const useTime = b => {
     if (b.kind === 'totem' && b.dmg?.placeTime) return b.dmg.placeTime;
     const c = b.dmg?.clip, sp = c ? c.fire : b.dmg?.useTime ? 1 / b.dmg.useTime : b.dmg?.speed;   // with a cooldown: its own speed, the uses limit it
-    let t = (sp > 0 ? clamp(1 / sp, .15, 3) : SIM.castTime) / nextCdX / regulate('frenzy', 'charge_mastery_skill_speed_+%_with_frenzy_charges') / (1 + (me.cad?.[b.name]?.n || 0) * (b.dmg?.sum?.['support_measured_speed_attack_speed_+%_final_per_stack'] || 0) / 100)
+    let t = (sp > 0 ? clamp(1 / sp, .15, 3) : SIM.castTime) * (castK[b.name] || 1) / nextCdX / regulate('frenzy', 'charge_mastery_skill_speed_+%_with_frenzy_charges') / (1 + (me.cad?.[b.name]?.n || 0) * (b.dmg?.sum?.['support_measured_speed_attack_speed_+%_final_per_stack'] || 0) / 100)
       / demonCast(b) / (isCmd(b) ? 1 + PUPPET.cmdSpeed * pup() / 100 : 1)   /* Demon Form, Puppet Master. note: as more here */
       // Onslaught (Savage Fury's frenzy). note: the game adds it to your increased skill speed, a factor of its own here
       / (time - (me.totemAt ?? -99) <= RECENT ? 1 + (sheet().totemSpeed || 0) / 100 : 1) /* Ancestral Alacrity. note: as more here */ / (onsl() ? 1 + ONSLAUGHT.speed / 100 : 1) / (1 + (me.tail || 0) * TAILWIND.speed / 100) / (1 + souls() * SOUL.speed / 100) / (time < me.fervour && b.P.attack ? 1 + FERVOUR.speed * new Set(used.filter(u => u.gren && time - u.t <= RECENT).map(u => u.name)).size / 100 : 1) /* Explosive Fervour. note: as more here */ / (openWeak(topD) ? 1 + sheet().weakness.speed / 100 : 1) /* In for the Kill: against your target with an Open Weakness */ / (b.P.spell ? 1 + ARCANE.cast * surge() / 100 : 1) / speedWhile(b)
