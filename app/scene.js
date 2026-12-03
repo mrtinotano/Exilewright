@@ -517,6 +517,7 @@ export function initScene(el, api) {
     if (S.dmg?.stats?.['time_rip_damage_share_%']) ripVisage(d, S);
     // Temper Weapon: an Empowered attack Combusts on its first hit (its chance): its own hit, fire, in its area around the enemy
     const CB = S.combust; if (CB && !CB.done && Math.random() * 100 < CB.T.dmg.stats['imbue_weapon_combust_trigger_chance_%']) { CB.done = true; const c = { x: d.pos.x, z: d.pos.z }; later(.05, () => boom(c, CB.T.A, CB.T)); }
+    const PS = S.palmShot; if (PS && !PS.done) { PS.done = true; later(0, () => spgFire(PS.X, S.dx, S.dz)); }   // Staggering Palm's buff: its projectile on the attack's first hit
     d.aggro = true;   // hit, it comes at you
     // a gem with no hits of its own hits with the skill laid over it (calc.js hitAs: Temper Weapon's Combust, Volcanic Steps)
     const P = S.P, D = S.dmg && !Object.keys(S.dmg.hits || {}).length && S.dmg.hitAs || S.dmg, own = !APPROX.has(S.src), A = own ? D?.ail : null;
@@ -3223,6 +3224,56 @@ export function initScene(el, api) {
   // shimmer for 0.5 s and mist for 2.65 s. Colours: their look-ups. note: the cluster of ice is the scene's glow (no
   // models here); sizes and counts the scene's
   const SPALM = { arm: 0xced9ff, ghost: 0xe1e9ff, flash: 0xb5d5ff, spike: 0xd3e3ff, oomph: 0xdae7ff, spiky: 0xd3ddff, shrap: 0x77bbff, snow: 0xf0f7ff, mist: 0xb0b2b7, skin: [.03, .07, .12] };
+  // Staggering Palm's look (monk_windpalm; its tutorial video), pale wind with a warm light. Your palm surges as you strike
+  // (palmChargeSurge: palmChargeARM, palmCharged_Trail) and a pale ghost of you follows its dash (palmDash: dashGhost).
+  // Its hit (WindPalmHit) a half sphere of wind forward for 0.25 s and another for 0.2-0.5 s, a blur for 0.2 s, a stab of
+  // light across for 0.3-0.4 s, a flash for 0.2 s, side winds for 0.25-0.45 s and a ring of smoke for 1.5-2.5 s; a Heavy
+  // Stun (WindPalmStun) also a ripple for 0.15 s and a core flash for 0.2 s; at the air (WindPalmEmpty) its half sphere
+  // for 0.35 s, its blur, its stab for 0.2-0.3 s and its smoke. Its buff (wind_palm_buff: wind_buff.epk) wraps your
+  // hands and forearms in swirling wind (line.pet, 0.4-0.7 s) and flares; a projectile fired (WindPalmAct) twists wind at
+  // your hand for 0.5 s, whips for 0.325-0.375 s, a blur for 0.15 s and smoke for 1-1.5 s, then flies at its 31.5 m/s
+  // (WindPalmProjectile) as a ball of wind trailing smoke (soundWave_projectile), ending in a blur and smoke. note: where
+  // the surge and dash play is read as Shattering Palm's; its flicker clone (WindPalmFlickerClone) is not drawn; counts
+  // and sizes the scene's
+  const SPG = { arm: 0xfff7f0, ghost: 0xfff3eb, wave: 0xffffff, stab: 0xffe4d0, side: 0xfff8ed, flash: 0xffdfc9, smoke: 0x9a9a9a, whip: 0xffebd9, ball: 0xe8e8e8, speed: 31.5 };
+  function spgPalm(dx, dz) {
+    const h = hand();
+    fx.glow(h, .5, SPG.arm, .3, 2.4); fx.streak(V(h.x - dx * .6, h.y, h.z - dz * .6), h.clone(), SPG.arm, .3, .03, .7);
+  }
+  function spgDash(a, b) {
+    const l = dist(a, b) || 1, dx = (b.x - a.x) / l, dz = (b.z - a.z) / l;
+    for (let i = 0; i < 4; i++) { const k = i / 4, q = { x: a.x + (b.x - a.x) * k, z: a.z + (b.z - a.z) * k };
+      fx.strip({ x: q.x - dx * .15, z: q.z - dz * .15 }, { x: q.x + dx * .15, z: q.z + dz * .15 }, .35, SPG.ghost, .25 + k * .15, { a: .2, k: 1.4, y: 1 }); }
+  }
+  function spgWave(p, dx, dz, T) {   // its half spheres of wind and its blur, forward of p
+    const q = { x: p.x + dx * .4, y: 1.1, z: p.z + dz * .4 };
+    fx.ball(q, .8, SPG.wave, T, .12); fx.ball({ x: q.x + dx * .3, y: 1.1, z: q.z + dz * .3 }, .5, SPG.wave, .2, .1);
+    return q;
+  }
+  function spgHit(p, dx, dz, stun) {
+    const q = spgWave(p, dx, dz, .25); fx.ball({ x: q.x + dx * .5, y: 1.1, z: q.z + dz * .5 }, 1.1, SPG.wave, rnd(.2, .5), .08);
+    fx.streak(V(q.x - dz * .9, 1.1, q.z + dx * .9), V(q.x + dz * .9, 1.1, q.z - dx * .9), SPG.stab, rnd(.3, .4), .08, .9);
+    fx.flash(q, SPG.flash, .7, .2, 2);
+    for (const s of [-1, 1]) fx.streak(V(q.x, 1.1, q.z), V(q.x + (dx - dz * s) * 1.2, 1.2, q.z + (dz + dx * s) * 1.2), SPG.side, rnd(.25, .45), .05, .7);
+    fx.ring({ x: q.x, z: q.z }, .3, 1.4, SPG.smoke, rnd(1.5, 2.5) * .5, { a: .35, y: .9 });
+    if (stun) { fx.ring({ x: q.x, z: q.z }, .2, 1.6, 'white', .15, { a: .5, y: 1.1 }); fx.glow(q, .7, SPG.flash, .2, 2); shake = Math.max(shake, .08); }
+  }
+  function spgWhiff(dx, dz) {
+    const q = spgWave(pp, dx, dz, .35);
+    fx.streak(V(q.x - dz * .7, 1.1, q.z + dx * .7), V(q.x + dz * .7, 1.1, q.z - dx * .7), SPG.stab, rnd(.2, .3), .05, .7);
+    fx.ring({ x: q.x, z: q.z }, .3, 1.2, SPG.smoke, rnd(1.5, 2.5) * .5, { a: .3, y: .9 });
+  }
+  function spgBuff(dt) {
+    if (!(time < me.palm?.until) || Math.random() > dt * 12) return;
+    const h = Math.random() < .5 ? hand() : V(pp.x + rnd(-.3, .3), rnd(.9, 1.3), pp.z + rnd(-.3, .3)), a = rnd(TAU);
+    fx.streak(V(h.x + Math.sin(a) * .2, h.y - .1, h.z + Math.cos(a) * .2), V(h.x + Math.sin(a + 2) * .2, h.y + .15, h.z + Math.cos(a + 2) * .2), SPG.wave, rnd(.4, .7) * .6, .012, .5);
+  }
+  function spgFire(X, dx, dz) {
+    const h = hand();
+    fx.ring({ x: h.x, z: h.z }, .05, .4, SPG.wave, .5, { a: .4, y: h.y }); fx.glow(h, .4, SPG.whip, rnd(.325, .375), 1.6);
+    fx.emit(4, { p: h, r: .1, v: .5, dir: V(dx, 0, dz), life: rnd(1, 1.5) * .6, size: .2, grow: 1.6, c: SPG.smoke, smoke: true, a: .25, drag: 2 });
+    shoot(X, { x: pp.x, z: pp.z }, dx, dz, { speed: SPG.speed });
+  }
   function spaPalm(dx, dz) {
     const h = { x: pp.x + dx * .5, y: 1.2, z: pp.z + dz * .5 };
     fx.glow(h, .6, SPALM.arm, .3, 2.4); fx.emit(8, { p: h, r: .12, v: .6, life: .35, size: .06, c: SPALM.arm, c2: 'white', k: 2.4, drag: 2 });
@@ -6508,6 +6559,7 @@ export function initScene(el, api) {
     const RTS = S.name === "Ruzhan's Trap"; if (RTS) { tint(m, RTL2.ember); m.children[1]?.material.color.copy(fx.color(RTL2.sword, 2)); m.scale.set(2.2, 2.2, 3); }
     if (S.name === 'Phantasmal Arrow') { tint(m, PHA.core); if (!S.src) paSurge(from, dx, dz); }
     const SV = !!o.once; if (SV) tint(m, (S.spent ? SVV.frenzy : SVV.base).arrow);
+    const SGW = S.name === 'Staggering Palm'; if (SGW) { tint(m, SPG.ball); m.scale.setScalar(2); }   // its ball of wind
     const STW = S.name === 'Spear Throw'; if (STW) { const w = player.weapon(); if (w) { m.clear(); m.add(w); } }
     const LS = S.name === 'Lightning Spear'; if (LS) { tint(m, LSP.core); m.scale.set(.9, .9, 2.4); if (!S.src && !o.forked && !o.split && !o.back) lsSurge(S.spent); }
     const SPK = !!S.sparkHits; if (SPK) { tint(m, SPKC.bolt); m.scale.setScalar(rnd(.85, 2.35) * .15); m.position.y = SPKC.y; }   // Spark (spkFly)
@@ -6520,7 +6572,7 @@ export function initScene(el, api) {
     const ED = S.name === 'Essence Drain'; if (ED) tint(m, EDR.body);
     const DA = S.name === 'Detonating Arrow' && DARR[S.detonate ? 'charged' : S.fireGain ? 'mid' : 'base']; if (DA) m.children[1].material.color.copy(fx.color(DA.head, 2));
     const CO = S.name === 'Coiling Bolts' && (S.dmg?.parts ? COIL.physical : COIL.chaos); if (CO) tint(m, CO.trail);   // the skill's own bolt is the physical one, its part the chaos one
-    const XS = S.name === 'Crossbow Shot', SBR = S.name === 'Shockburst Rounds', SCA = S.name === 'Shockchain Arrow', AP = S.name === 'Armour Piercing Rounds', ES = S.name === 'Explosive Shot', FRB = S.name === 'Fragmentation Rounds', GS = S.name === 'Galvanic Shards', HV = S.name === 'High Velocity Rounds', PFR = S.name === 'Permafrost Bolts', PA = S.name === 'Phantasmal Arrow', PLS = S.name === 'Plasma Blast', INS = BURST.has(S.name), RPS = S.name === 'Rapid Shot', ROUND = XS ? XBOLT : SBR ? SBRL : RPS ? RSB : AP ? APR : HV ? HVR : FRB ? FRG : GS ? GSH : PFR ? PFB : PLS ? PLBR : INS ? INC : ES && XSHOT; let xp = (SN || XS || HV || EI && !EW || FTP || FD || FZ || ISO || LA || LS || PA || PLS || SPK || STW || SV) && m.position.clone(), sp = HV && [0, 1].map(() => m.position.clone());   // a crossbow's bolt: its colours, muzzle and hit
+    const XS = S.name === 'Crossbow Shot', SBR = S.name === 'Shockburst Rounds', SCA = S.name === 'Shockchain Arrow', AP = S.name === 'Armour Piercing Rounds', ES = S.name === 'Explosive Shot', FRB = S.name === 'Fragmentation Rounds', GS = S.name === 'Galvanic Shards', HV = S.name === 'High Velocity Rounds', PFR = S.name === 'Permafrost Bolts', PA = S.name === 'Phantasmal Arrow', PLS = S.name === 'Plasma Blast', INS = BURST.has(S.name), RPS = S.name === 'Rapid Shot', ROUND = XS ? XBOLT : SBR ? SBRL : RPS ? RSB : AP ? APR : HV ? HVR : FRB ? FRG : GS ? GSH : PFR ? PFB : PLS ? PLBR : INS ? INC : ES && XSHOT; let xp = (SN || XS || HV || EI && !EW || FTP || FD || FZ || ISO || LA || LS || PA || PLS || SPK || STW || SV || SGW) && m.position.clone(), sp = HV && [0, 1].map(() => m.position.clone());   // a crossbow's bolt: its colours, muzzle and hit
     if (SCA) { tint(m, SCAL.arrow); m.children[1]?.material.color.copy(fx.color(SCAL.head, 1.5)); }
     if (ROUND) { tint(m, ROUND.trail); m.children[1].material.color.copy(fx.color(ROUND.head, 1.5)); m.children[1].scale.setScalar(.3); if (INS) m.scale.set(.6, .6, 1.8); if (!o.forked && !o.split && !o.back) ROUND.shoot(dx, dz); }
     // Pierce, then Fork, then Chain (calc.js shape): a fractional pierce is a chance, rolled per projectile. The forks
@@ -6612,6 +6664,7 @@ export function initScene(el, api) {
               o.split = true;
               for (const e of nearest(d.pos, N, e => e !== d && dist(e.pos, d.pos) <= left)) { const l = dist(e.pos, m.position) || 1; shoot(cur, m.position, (e.pos.x - m.position.x) / l, (e.pos.z - m.position.z) / l, { speed, range: left, seen: [d], split: true }); }
             }
+            if (SGW) { fx.ball(m.position, .4, SPG.wave, .15, .3); fx.emit(3, { p: m.position, r: .2, v: .5, life: rnd(1, 1.5) * .5, size: .3, grow: 1.6, c: SPG.smoke, smoke: true, a: .25, drag: 2 }); }   // its impact: a blur, smoke
             if (slow) hit(d, cur);
             else if (pierced < pierceN || HM && d !== HM && !litUp(d) || forked && D.pierceForked || d.st.ignite > 0 && cur.dmg?.sum?.always_pierce_burning_enemies || d.st.ignite > 0 && Math.random() * 100 < (cur.dmg?.sum?.['chance_to_pierce_ignited_enemy_%'] || 0) || !cur.src && dist(d.pos, pp) <= 3 && Math.random() * 100 < (cur.dmg?.sum?.['projectile_chance_to_piece_vs_enemies_within_3m_distance_of_player'] || 0) || !cur.src && d.st.armour > 0 && sheet().pierceBroken) { brokeP ||= d.st.armour > 0; hit(d, cur, how({ pierced })); pierced++; fx.flash(m.position, cur.el, 6, .12, 3); }   // the tree's chance to Pierce enemies within 3 m of you
             else if (forked < (D.forks || 0) || !forked && Math.random() * 100 < (d.st.freeze > 0 ? cur.dmg?.sum?.['chance_to_fork_from_frozen_enemy_%'] || 0 : 0) + (cur.dmg?.sum?.['projectile_chance_to_fork_%'] || 0)) {   // Flamepierce (above), Freezefork: on Ignited / Frozen enemies
@@ -6641,6 +6694,7 @@ export function initScene(el, api) {
         else if (LS) { lsFly(xp, m.position, cur.spent); xp = m.position.clone(); }
         else if (STW) { stFly(xp, m.position, dt); xp = m.position.clone(); }
         else if (SV) { svFly(xp, m.position, cur.spent); xp = m.position.clone(); }
+        else if (SGW) { fx.strip(xp, m.position, .3, SPG.ball, .5, { a: .35, k: 1.6, y: m.position.y }); if (Math.random() < .5) fx.emit(1, { p: m.position, r: .15, v: .2, life: rnd(1, 1.5) * .5, size: .25, grow: 1.6, c: SPG.smoke, smoke: true, a: .2, drag: 2 }); xp = m.position.clone(); }
         else if (PA) { fx.strip(xp, m.position, .08, PHA.ribbon, rnd(.6, 1.35), { a: .7, k: 2.2, y: m.position.y }); xp = m.position.clone(); }
         else if (PLS) {   // Plasma Blast: its trail's core and cylinder, its glints and its ribbons of lightning
           const y = m.position.y; fx.strip(xp, m.position, .1, PLB.core, 1.525, { a: .8, k: 2.6, y }); fx.strip(xp, m.position, .4, PLB.glow, .5, { a: .45, k: 2, y }); fx.strip(xp, m.position, .7, PLB.glow, 1, { a: .15, k: 1.4, y });
@@ -9735,7 +9789,7 @@ export function initScene(el, api) {
       const P = S.P, reach = strikeR(S), FL = S.dmg?.stats?.flicker_strike_additional_flickers_from_power_charges, n = S.times || (FL ? 1 + S.spent * FL : P.dash ? Math.max(1, S.spent) : 1);   // Flicker Strike: its more strikes per Power Charge
       const first = S.src ? near(S.at, 1) : near(S.at, SIM.snap, e => dist(e.pos, pp) <= reach);
       const IS = S.name === 'Ice Strike' && (S.final ? 3 : me.seq?.[S.name]?.n || 1);
-      if (!first) return IS ? istSwing(S.dx, S.dz, IS) : S.name === 'Killing Palm' ? kpWhiff(S.dx, S.dz) : S.name === 'Shattering Palm' ? spaWhiff(S.dx, S.dz) : S.name === 'Primal Strikes' ? prsStrike(S, { x: pp.x + S.dx * reach, z: pp.z + S.dz * reach }, S.dx, S.dz) : S.name === 'Punch' ? punchJab({ x: pp.x + S.dx * reach, z: pp.z + S.dz * reach }, S.dx, S.dz) : ['Mace Strike', 'Quarterstaff Strike'].includes(S.name) ? maceSwing(S, S.dx, S.dz) : NO_SWING.has(S.name) ? null : slash(S, S.dx, S.dz);   // nothing in reach: swings at the air
+      if (!first) return IS ? istSwing(S.dx, S.dz, IS) : S.name === 'Killing Palm' ? kpWhiff(S.dx, S.dz) : S.name === 'Shattering Palm' ? spaWhiff(S.dx, S.dz) : S.name === 'Staggering Palm' ? spgWhiff(S.dx, S.dz) : S.name === 'Primal Strikes' ? prsStrike(S, { x: pp.x + S.dx * reach, z: pp.z + S.dz * reach }, S.dx, S.dz) : S.name === 'Punch' ? punchJab({ x: pp.x + S.dx * reach, z: pp.z + S.dz * reach }, S.dx, S.dz) : ['Mace Strike', 'Quarterstaff Strike'].includes(S.name) ? maceSwing(S, S.dx, S.dz) : NO_SWING.has(S.name) ? null : slash(S, S.dx, S.dz);   // nothing in reach: swings at the air
       if (flagOf(S.name, 'cannot_gain_power_charges_during_skill')) me.noPower = time + n * .13;   // Flicker Strike, for its strikes
       if (FL && S.spent) fx.glow({ x: pp.x, y: 1.2, z: pp.z }, 1.4, FLK.surge, .4, 2.4);
       // Rake: up to its more damage by the distance travelled, its whole at its dash range (its text)
@@ -9745,13 +9799,13 @@ export function initScene(el, api) {
         const past = dist(d.pos, pp) - meleeR(S) - SIM.body; let mv = 0;
         if (P.dash || past > 0) {   // strikes that carry you to the target, or step to it
           const a = Math.atan2(pp.x - d.pos.x, pp.z - d.pos.z) + (k ? rnd(-2, 2) : 0), q = { x: d.pos.x + Math.sin(a) * 1.1, z: d.pos.z + Math.cos(a) * 1.1 };
-          if (S.name === 'Crushing Fear') cfDash(pp, q); else if (S.name === 'Cull The Weak') ctwLunge(pp, q); else if (FL) flkFlick(pp, q); else if (S.name === 'Hand of Chayula') hocDash(pp, q); else if (S.name === 'Killing Palm') kpDash(pp, q); else if (S.name === 'Shattering Palm') spaDash(pp, q); else if (S.name === 'Rake') rkDash(pp, q); else if (S.name === 'Siphoning Strike') sisDash(pp, q); else if (P.dash || past > stepR(S)) fx.bolt(V(pp.x, 1, pp.z), V(q.x, 1, q.z), S.el, .2, .04, .1);
+          if (S.name === 'Crushing Fear') cfDash(pp, q); else if (S.name === 'Cull The Weak') ctwLunge(pp, q); else if (FL) flkFlick(pp, q); else if (S.name === 'Hand of Chayula') hocDash(pp, q); else if (S.name === 'Killing Palm') kpDash(pp, q); else if (S.name === 'Shattering Palm') spaDash(pp, q); else if (S.name === 'Staggering Palm') spgDash(pp, q); else if (S.name === 'Rake') rkDash(pp, q); else if (S.name === 'Siphoning Strike') sisDash(pp, q); else if (P.dash || past > stepR(S)) fx.bolt(V(pp.x, 1, pp.z), V(q.x, 1, q.z), S.el, .2, .04, .1);
           mv = dist(pp, q); pp.x = q.x; pp.z = q.z;
         }
         const dx = d.pos.x - pp.x, dz = d.pos.z - pp.z, l = Math.hypot(dx, dz) || 1, Y = FD ? { ...S, mult: S.mult * (1 + FD * Math.min(1, mv / (sh(S).dash || SIM.dashRange)) / 100) } : S;
         if (S.name === 'Rake') rkSlash(d, dx / l, dz / l);
         const sisOn = S.name === 'Siphoning Strike' && !S.src && has(d, 'shock');   // its target Shocked as it strikes
-        facing = Math.atan2(dx, dz); castAt = time; me.act = actMove(S); if (FL) flkHit(d.pos, dx / l, dz / l); else if (S.name === 'Blood Hunt') bhStab(d, dx / l, dz / l); else if (S.name === 'Cull The Weak') ctwStab(pp, dx / l, dz / l); else if (S.name === 'Fangs of Frost') fofStab(pp, dx / l, dz / l); else if (S.name === 'Killing Palm') kpPalm(dx / l, dz / l); else if (S.name === 'Shattering Palm') spaPalm(dx / l, dz / l); else if (IS) istSwing(dx / l, dz / l, IS); else if (S.name === 'Mace Strike' || S.name === 'Quarterstaff Strike') maceSwing(S, dx / l, dz / l); else if (S.name === 'Primal Strikes') prsStrike(S, d.pos, dx / l, dz / l); else if (S.name === 'Punch') punchJab(d.pos, dx / l, dz / l); else if (!NO_SWING.has(S.name) && S.name !== 'Hand of Chayula') slash(S, dx / l, dz / l); if (S.name === 'Boneshatter') bsSurge(d); if (S.name === 'Crushing Fear') cfHit(d.pos); if (S.name === 'Armour Breaker' && !S.src) breakLook(d, dx / l, dz / l);
+        facing = Math.atan2(dx, dz); castAt = time; me.act = actMove(S); if (FL) flkHit(d.pos, dx / l, dz / l); else if (S.name === 'Blood Hunt') bhStab(d, dx / l, dz / l); else if (S.name === 'Cull The Weak') ctwStab(pp, dx / l, dz / l); else if (S.name === 'Fangs of Frost') fofStab(pp, dx / l, dz / l); else if (S.name === 'Killing Palm') kpPalm(dx / l, dz / l); else if (S.name === 'Shattering Palm') spaPalm(dx / l, dz / l); else if (S.name === 'Staggering Palm') spgPalm(dx / l, dz / l); else if (IS) istSwing(dx / l, dz / l, IS); else if (S.name === 'Mace Strike' || S.name === 'Quarterstaff Strike') maceSwing(S, dx / l, dz / l); else if (S.name === 'Primal Strikes') prsStrike(S, d.pos, dx / l, dz / l); else if (S.name === 'Punch') punchJab(d.pos, dx / l, dz / l); else if (!NO_SWING.has(S.name) && S.name !== 'Hand of Chayula') slash(S, dx / l, dz / l); if (S.name === 'Boneshatter') bsSurge(d); if (S.name === 'Crushing Fear') cfHit(d.pos); if (S.name === 'Armour Breaker' && !S.src) breakLook(d, dx / l, dz / l);
         if (S.R) { pop(d.pos, S.R, S.el); area(d.pos, S.R, Y); } else { hit(d, Y); touch(d.pos, .6, S); if (!S.src && Math.random() * 100 < (sheet().splash || 0)) for (const e of inside(d.pos, 1.5)) if (e !== d) hit(e, { ...S, src: 'splash' }); }   // Splash Damage: a hit to the others within 1.5 m (keywords.json)
         if (S.name === 'Cull The Weak') ctwHit(d.pos, d.dead);   // after its hit: culled or not
         if (S.name === 'Hand of Chayula' && !S.src) hocHit(d, dx / l, dz / l);
@@ -9769,6 +9823,7 @@ export function initScene(el, api) {
       const palm = (d, k) => {
         const pr = primed(d), was = d.st.stun > 0; go(d, k);
         if (pr && !d.dead && !(d.st.stun > 0)) { d.bar.stun = 0; d.lock.stun = GC.HeavyStunModifierDuration; inflict(d, 'stun', S, 1, null, { dur: DUR.stun }); }
+        const l = dist(d.pos, pp) || 1; spgHit(d.pos, (d.pos.x - pp.x) / l, (d.pos.z - pp.z) / l, !was && d.st.stun > 0);
         if (was || !(d.st.stun > 0)) return false;
         me.palm = { X: partOf(S, 'StaggeringPalmProjectilePlayer'), until: Math.min(time + SP / 1000, Math.max(time, me.palm?.until || 0) + durOf(S)) };
         setBuff({ label: S.label, name: S.name, c: css('physical'), s: me.palm.until - time }); return true;
@@ -13888,6 +13943,9 @@ export function initScene(el, api) {
     const su = S.dmg?.sum, VO = !auto && su?.support_static_charge_maximum_charge;
     S.volt = VO && Math.floor(Math.min(VO, (me.trav - (me.voltAt[S.name] ?? 0)) * su.support_static_charge_charge_gain_per_metre) / 10) * su['support_static_charge_%_damage_gained_as_lightning_per_10_charge'];
     if (VO) me.voltAt[S.name] = me.trav;
+    // Staggering Palm's buff: your Quarterstaff attacks also fire its projectile, on their first hit (its part:
+    // triggered_by_staggering_palm_on_hit_with_other_skill; hit())
+    if (!auto && P.attack && time < me.palm?.until && me.palm.X && S.name !== 'Staggering Palm' && SK.skills[S.name]?.weapons?.includes('Quarterstaves')) S.palmShot = { X: me.palm.X };
     const run = S.name === 'Bind Spectre' ? () => toast(t('{0}: choose its monster in the Skills tab', S.label)) : S.dmg?.cmd && (!P.toggle || tog[S.name]) ? djinnCast : S.name === "Kelari's Malediction" && tog[S.name] ? kmCommand : K[S.kind] || K.area;
     run(S); whirl(S);
     if (!auto) zealotry(S);
@@ -13896,8 +13954,6 @@ export function initScene(el, api) {
     // Olroth's Conviction: the skill uses it Empowers, and that many more. note: not an Echoing Cry's later ones
     if (!auto && P.spell && S.dmg?.castTime) event('cast', pp, S, null, S.dmg.castTime / 100);   // Spellslinger
     if (!auto && P.attack && P.ranged && P.projectile) mirage('Mirage Deadeye');
-    // Staggering Palm's buff: your Quarterstaff attacks also fire its projectile
-    if (!auto && P.attack && time < me.palm?.until && me.palm.X && S.name !== 'Staggering Palm' && SK.skills[S.name]?.weapons?.includes('Quarterstaves')) shoot({ ...me.palm.X, mult: S.mult }, { x: pp.x, z: pp.z }, S.dx, S.dz);
     const OC = S.dmg?.sum?.support_empowers_x_additional_other_skills; if (OC) for (const e of empower) if (e.name === S.name && e.uses && !e.oc) { e.uses += OC; e.oc = true; }
     // Raging Spirits: a fire spell you use yourself also summons them, one per its radius of the spell's area, up to its
     // most per use and its limit, for its duration
@@ -15666,7 +15722,7 @@ export function initScene(el, api) {
     const W = c.ward || 0; if (W !== me.maxW) { me.ward = me.maxW ? me.ward / me.maxW * W : W; me.maxW = W; }
     if (me.ward < W && !(time < me.reprieve?.until)) me.ward = Math.min(W, me.ward + W * WARD_REGEN / 100 * dt);   // none while Runic Reprieve is on; overflowed ward stays
     if (me.heat && time - me.heatAt > c.heat.delay) me.heat = Math.max(0, me.heat - dt / c.heat.rate);   // Heat cools off
-    leylines(dt); bells(dt); resonance(dt); withering(dt); mirrors(dt); fate(); jade(dt); if (me.locust && !me.sprint && time - me.locustAt > (onS("Queen's Procession")?.dmg.stats.active_skill_heavy_stun_decay_after_action_delay_ms ?? 0) / 1000) me.locust = 0; qpLook(dt); robLook(dt); rqLook(dt); rrLook(dt); rtLook(dt); sfLook(dt); spLook(dt); scavLook(dt); shcTick(dt); rmTick(dt); boils(); heartIce(); attrition(dt); malice(); regulation();
+    leylines(dt); bells(dt); spgBuff(dt); resonance(dt); withering(dt); mirrors(dt); fate(); jade(dt); if (me.locust && !me.sprint && time - me.locustAt > (onS("Queen's Procession")?.dmg.stats.active_skill_heavy_stun_decay_after_action_delay_ms ?? 0) / 1000) me.locust = 0; qpLook(dt); robLook(dt); rqLook(dt); rrLook(dt); rtLook(dt); sfLook(dt); spLook(dt); scavLook(dt); shcTick(dt); rmTick(dt); boils(); heartIce(); attrition(dt); malice(); regulation();
     if (time < me.wildUntil) me.life = Math.max(1, me.life - me.maxL * me.wildLoss / 100 / 60 * dt);   // Savage Fury's frenzy
     const TRF = onS('Temporal Rift')?.dmg?.stats;
     if (TRF && time - (me.riftAt ?? -99) >= TRF.temporal_rift_snapshot_interval / 1000) {
