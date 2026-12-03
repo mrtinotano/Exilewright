@@ -3788,7 +3788,46 @@ export function initScene(el, api) {
   // S: the skill, for the tree's more of it (Orb skills', Elemental skills')
   const limit = (f, max, S) => { const T = S && max && sheet(); if (T) max += (T.limit || 0) + (S.kind === 'orb' ? T.orbLimit : 0) + (S.els?.some(e => ELEM.includes(e)) ? T.elLimit : 0);
     const mine = objs.filter(o => f(o) && !o.dead); while (max && mine.length >= max) mine.shift().dead = true; };
-  const SPEAR = new THREE.CylinderGeometry(.03, .03, 1.3, 5), SPEAR_M = new THREE.MeshStandardMaterial({ color: 0x8a8070, metalness: .6, roughness: .5 });
+  // Spearfield's look (spear_spearfield; its tutorial video). As you wind up, wind gathers round your spear for 0.49-0.5 s
+  // (onAct_windGather: spiralWnd_Ribbons); at the contact your spear stabs the ground (onAct_grdStab: dust for 0.4-1.3 s,
+  // small rocks for 4-8 s, a shimmer for 0.35 s, a scorch for 2 s) and the ground shakes (3 for 0.3 s). Each spear is a
+  // glowing orange one (spearObject: spearProxy, LUT 4 / 1.28 / 0.56 and 4 / 1.52 / 0.86) bursting up out of the ground
+  // (spearStab: a spike of light for 0.13-0.5 s, spearUP_spike 4 / 2.62 / 1, dust for 0.4-1.3 s, small rocks for 4-8 s)
+  // and standing there; set off (spearExplode) a half sphere of light for 0.6 s (aoe_windUp 3 / 2.22 / 1.65), a dark ring
+  // for 0.3 s, a ring of smoke for 1.25-2 s, a blur wave for 0.5 s, spikes of light for 0.06-0.13 s (6 / 4.37 / 3), embers
+  // for 0.4-1.2 s (1 / 0.62 / 0.3), streaks up for 0.425-0.485 s (7 / 3.96 / 1.75), the ground shattered for 2-4 s and
+  // scorched for 10 s, small rocks for 4-8 s and the spear in pieces for 4-8 s (explode_Weapon_8s). note: its fade out as
+  // it expires (0.4 s) not drawn; the spear's model, sizes and counts the scene's
+  const SFC = { spear: 0xff9969, core: 0xffa680, spike: 0xffd489, stab: 0xffedc4, wind: 0xffeccb, blast: 0xffdfc4, flash: 0xffdebc, ember: 0xffce95, streak: 0xffc689, smoke: 0x9c9c9c, ring: 0x1f1f21, scorch: 0x2b2118, rock: 0x5a5048 };
+  const SFT = { contact: .498, len: .713 }, SF_SHAFT = new THREE.CylinderGeometry(.02, .02, 1.3, 5).translate(0, .45, 0), SF_HEAD = new THREE.ConeGeometry(.05, .3, 5).translate(0, 1.25, 0);
+  function sfSpear(p) {
+    const g = new THREE.Group(); g.add(new THREE.Mesh(SF_SHAFT, fx.glowMat(SFC.spear, 1.1, .8)), new THREE.Mesh(SF_HEAD, fx.glowMat(SFC.core, 1.4, .85)));
+    g.position.y = -.2; g.rotation.set(rnd(-.25, .25), 0, rnd(-.25, .25));
+    fx.pillar(p, .04, 1.6, SFC.spike, .25, 1.4);
+    fx.emit(3, { p: { x: p.x, y: .15, z: p.z }, r: .2, v: .4, up: .4, life: rnd(.4, 1.3), size: .3, grow: 1.4, c: SFC.smoke, smoke: true, a: .3, drag: 1.5 });
+    fx.emit(2, { p: { x: p.x, y: .1, z: p.z }, r: .1, v: .8, up: 1.5, life: rnd(4, 8) * .25, size: .04, c: SFC.rock, k: 1, g: 9, drag: .5 });
+    return g;
+  }
+  function sfGather(T) {
+    for (let k = 0; k < 6; k++) later(Math.max(0, T - .5) + k * .05, () => { const h = hand(), a = rnd(TAU); fx.streak(V(h.x + Math.sin(a) * .6, h.y + rnd(-.3, .3), h.z + Math.cos(a) * .6), h.clone(), SFC.wind, rnd(.49, .5), .015, .5); });
+  }
+  function sfStab() {
+    const h = hand(), c = { x: h.x, z: h.z }, q = { x: h.x, y: .2, z: h.z };
+    fx.ball(q, .4, SFC.stab, .35, .6); fx.disc(c, .7, SFC.scorch, 2, { dark: true, a: .5, y: .03 });
+    fx.emit(5, { p: q, r: .3, v: .5, up: .4, life: rnd(.4, 1.3), size: .4, grow: 1.4, c: SFC.smoke, smoke: true, a: .3, drag: 1.5 });
+    fx.emit(4, { p: q, r: .1, v: 1, up: 1.5, life: rnd(4, 8) * .25, size: .04, c: SFC.rock, k: 1, g: 9, drag: .5 });
+  }
+  function sfBoom(p, R) {
+    const q = { x: p.x, y: .3, z: p.z };
+    fx.ball(q, R, SFC.blast, .6, 1.2); fx.ring(p, .1, R * 1.3, SFC.ring, .3, { a: .5 }); fx.ring(p, R * .3, R * 1.6, SFC.stab, .5, { a: .2, y: .4 });
+    fx.glow({ x: p.x, y: .8, z: p.z }, R * 1.4, SFC.flash, rnd(.06, .13), 2.4);
+    fx.emit(6, { p: q, r: R * .5, v: .4, up: .3, life: rnd(1.25, 2) * .6, size: .4, grow: 1.6, c: SFC.smoke, smoke: true, a: .3, drag: 1.5 });
+    fx.emit(12, { p: q, r: R * .3, v: 1.5, up: 1.5, life: rnd(.4, 1.2), size: .035, c: SFC.ember, c2: 'white', k: 2.4, g: 2, drag: 1.2 });
+    for (let k = 0; k < 4; k++) { const b = V(p.x + rnd(-R, R) * .4, .1, p.z + rnd(-R, R) * .4); fx.streak(b, V(b.x, rnd(1.4, 2.2), b.z), SFC.streak, rnd(.425, .485), .02, .6); }
+    fx.disc(p, R, SFC.scorch, rnd(2, 4), { tex: 'cracks', dark: true, a: .6, y: .03 }); fx.disc(p, R * .8, SFC.scorch, 10, { dark: true, a: .35, y: .02 });
+    fx.shatter(p, { n: 6, c: SFC.spear, e: SFC.spear, life: [4, 8] });
+    fx.emit(4, { p: q, r: .2, v: 1, up: 1.5, life: rnd(4, 8) * .25, size: .04, c: SFC.rock, k: 1, g: 9, drag: .5 });
+  }
   const EARTH = { spike: new THREE.ConeGeometry(.35, 1.6, 6) };
   // Forge Hammer's look (warrior_forgehammer): its hammer (HammerOfTheGods) hurled spinning on a trail of flames and 48-64
   // embers (hammerHurl_Trail); its impact (hammer_Impact): a glowing burst for 0.45-0.6 s, its fire ring for 0.4-0.5 s,
@@ -9629,16 +9668,22 @@ export function initScene(el, api) {
       // Spearfield: its spears burst out of the ground in front of you across its area, up to its most (the oldest give
       // way); each stays its duration or explodes when an enemy touches it, hitting around it (its secondary radius) with
       // its less damage within its first 0.5 s, and Maims (its additional slow)
-      // note: one spear per its spacing across its radius (our reading of spear_wall_cm_per_spear), in the half circle ahead
+      // One spear per its metres of radius (spear_wall_cm_per_spear: "Creates 1 Spear per {0} metres of Radius"), in the
+      // half circle ahead (its video), all at its stab's contact (spearfield.atl: 0.498 s of the 0.713 s its action lasts,
+      // its lock on cancelling, fit to your attack time)
       const SF = S.dmg?.stats?.spear_wall_maximum_active_spears;
       if (SF) {
-        const st = S.dmg.stats, X = { ...S, A: radOf(S) }, a0 = Math.atan2(S.dx, S.dz), from = S.from, n = Math.round(R * 100 / st.spear_wall_cm_per_spear);
-        for (let k = 0; k < n; k++) {
-          const a = a0 + rnd(-Math.PI / 2, Math.PI / 2), r = Math.sqrt(rnd(.04, 1)) * R, p = { x: from.x + Math.sin(a) * r, z: from.z + Math.cos(a) * r };
-          const m = new THREE.Mesh(SPEAR, SPEAR_M); m.position.y = .55; m.rotation.set(rnd(-.25, .25), 0, rnd(-.25, .25));
-          later(r / R * .25, () => { limit(o => o.hazard && o.name === S.name, SF, S); pop(p, .3, 'dust'); hazardAt(X, p, durOf(S), { reach: .25, mesh: m, early: st['hazard_damage_+%_final_for_first_500_ms_when_not_killed_by_self'],
-            then: q => { for (const d of inside(q, X.A)) inflict(d, 'maim', S, 1, null, { dur: MAIM.time, mag: MAIM.move + st['spearfield_maim_slows_an_additional_%'] }); } }); });
-        }
+        const st = S.dmg.stats, X = { ...S, A: radOf(S) }, a0 = Math.atan2(S.dx, S.dz), from = S.from, n = Math.round(R * 100 / st.spear_wall_cm_per_spear), T = SFT.contact / SFT.len * useTime(S);
+        if (!S.src) sfGather(T);
+        later(T, () => {
+          if (!S.src) sfStab(); shake = Math.max(shake, .3);
+          for (let k = 0; k < n; k++) {
+            const a = a0 + rnd(-Math.PI / 2, Math.PI / 2), r = Math.sqrt(rnd(.04, 1)) * R, p = { x: from.x + Math.sin(a) * r, z: from.z + Math.cos(a) * r };
+            limit(o => o.hazard && o.name === S.name, SF, S);
+            hazardAt(X, p, durOf(S), { reach: .25, mesh: sfSpear(p), look: { a: 0 }, early: st['hazard_damage_+%_final_for_first_500_ms_when_not_killed_by_self'], boom: q => sfBoom(q, X.A),
+              then: q => { for (const d of inside(q, X.A)) inflict(d, 'maim', S, 1, null, { dur: MAIM.time, mag: MAIM.move + st['spearfield_maim_slows_an_additional_%'] }); } });
+          }
+        });
         return;
       }
       if (P.corpse) { c = useCorpse(S); if (!c) return; }
@@ -11397,8 +11442,8 @@ export function initScene(el, api) {
   // (clawSlash_Glow 1 / 0.72 / 0.43), cracks lit orange for 2.5-4 s (clawSlash_Cracks 1 / 0.64 / 0.3), sparks drifting for
   // 0.75-4 s (clawSlash_Sparks 5 / 3.88 / 2.12) and dust (0.17) for 1-1.5 s; your claws glowing as you strike, here your hands
   // (onACT_PounceClawGlow 1.25 / 0.93 / 0.5, 0.42 s)
-  const CLIP_OF = { 'Cross Slash': 'gouge' };   // a skill's own move of the figure (humanoid.js MOVES), over clipOf's
-  const CONTACT_AT = { 'Spear Throw': GL_CONTACT, 'Glacial Lance': GL_CONTACT, 'Lightning Spear': GL_CONTACT };   // the share of its use where the figure's blow lands (its timeline's contact)
+  const CLIP_OF = { 'Cross Slash': 'gouge', Spearfield: 'slam' };   // a skill's own move of the figure (humanoid.js MOVES), over clipOf's
+  const CONTACT_AT = { 'Spear Throw': GL_CONTACT, 'Glacial Lance': GL_CONTACT, 'Lightning Spear': GL_CONTACT, Spearfield: SFT.contact / SFT.len };   // the share of its use where the figure's blow lands (its timeline's contact)
   const GOUGE = { glow: 0xffb86e, crack: 0xffa34d, spark: 0xffc66c, dust: 0x2b2b2b, claw: 0xffbe66, dark: 0x1c120c };
   K.cross = S => {
     const st = S.dmg?.stats || {}, c = { x: pp.x, z: pp.z }, w = radOf(S), a0 = Math.atan2(S.dx, S.dz), half = st.wolf_cross_slash_angle / 2 * Math.PI / 180, off = st.wolf_cross_slash_offset / 10;
