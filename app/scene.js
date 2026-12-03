@@ -319,8 +319,9 @@ export function initScene(el, api) {
   // a skill's Perfect Timing: its moment into the channel and half its window (its base window, the scene's 0.4 s if it
   // has none, with its modifiers). Perfect Strike's moment is its max stage, 1.6 s into its 2 s channel loop
   // (perfect_strike.atl GP_perfectstrike_loop_base), which it releases on its own at its end, the loop as long as its
-  // attack. note: the window centred on the moment is the scene's; the other skills' moment is the scene's 1 s
-  const perfAt = b => b?.name === 'Perfect Strike' ? 1.6 / 2 * useTime(b) : 1;
+  // attack. Snipe's is its max stage (snipe.atl, its start played over twice its attack time: snLook). note: the window
+  // centred on the moment is the scene's; the other skills' moment is the scene's 1 s
+  const perfAt = b => b?.name === 'Perfect Strike' ? 1.6 / 2 * useTime(b) : b?.name === 'Snipe' ? SNT.max / SNT.len * 2 * useTime(b) : 1;
   const perfWin = b => { const SU = b.dmg?.sum || {}, TR = SU.gain_X_tasalios_perfection_on_perfect_timing; return (b.dmg?.stats?.perfect_strike_timing_window_base_ms ?? 400) / 2000 * (1 + ((sheet().perfectWin || 0) + (SU['perfect_timing_window_ms_+%'] || 0) + flaskOn('perfectWin')) / 100) * (TR ? (1 - TASALIO.win / 100) ** (me.tasalio || 0) : 1); };
   const onTime = (b, t) => b?.P?.perfect && Math.abs(t - perfAt(b)) < perfWin(b);
   const blast = S => Math.round((S.stage || 0) * S.dmg.stats.flameblast_maximum_stages);
@@ -1848,12 +1849,12 @@ export function initScene(el, api) {
     const at = { x: d.pos.x, y: 1.1, z: d.pos.z };
     fx.glow(at, 1, BSH.surge, .4, 2.5); fx.emit(10, { p: at, r: .15, v: 2.5, life: .4, size: .08, c: BSH.surge, c2: BSH.ring, k: 2.2, drag: 2 });
   }
-  function bsBlast(c, R) {
+  function bsBlast(c, R, bone = true) {
     const at = { x: c.x, y: .5, z: c.z };
     fx.ring(c, .3, R, BSH.ring, .35, { k: 3 }); fx.flash(c, BSH.oomph, 10, .3, 5); fx.glow(at, R * 1.1, BSH.oomph, .3, 3); fx.ball(at, R * .45, BSH.ring, .5, 1.2);
     for (let k = 0; k < 24; k++) { const a = k / 24 * TAU + rnd(.15), r0 = R * rnd(.2, .45), r1 = R * rnd(.75, 1.05); fx.strip({ x: c.x + Math.sin(a) * r0, z: c.z + Math.cos(a) * r0 }, { x: c.x + Math.sin(a) * r1, z: c.z + Math.cos(a) * r1 }, .07, BSH.ring, .35, { y: .1 }); }
     fx.emit(32, { p: at, r: R * .5, v: R * .8, up: .6, life: 2, size: .6, grow: 2.2, c: BSH.dust, smoke: true, a: .5, drag: 1.2 });
-    fx.emit(20, { p: at, r: .3, v: R * 3, up: 2, life: .6, size: .1, c: 0xe8dcc4, g: 8, drag: .8 });   // bone splinters
+    if (bone) fx.emit(20, { p: at, r: .3, v: R * 3, up: 2, life: .6, size: .1, c: 0xe8dcc4, g: 8, drag: .8 });   // bone splinters
     shake = Math.max(shake, Math.min(.5, R * .09));
   }
   function wingBlast(S, d) {
@@ -5129,13 +5130,82 @@ export function initScene(el, api) {
     const X = S.infs?.includes('cold') && partOf(S, 'FrostDartsExplodePlayer');
     if (X) later(.5, () => { if (d.dead) return; const p = { x: d.pos.x, z: d.pos.z }; fdBurst(p, X.A, true); area(p, X.A, X); for (let k = X.dmg.stats.frost_darts_explode_creates_X_mortars || 0; k > 0; k--) mortar(); });
   }
+  // Snipe's look (bow_snipe; its tutorial video). Its timeline (snipe.atl snipe_start_bow_01, of its 4.266 s played over
+  // twice its attack time: skill_animation_duration_multiplier_override): at 0.764 s wind sweeps along your arm for
+  // 0.3-0.8 s (bu_arm_flow) and the bow's point draws in (bu_bow_pt: a spiral for 0.6-1 s, a flash and flare for 0.15 s,
+  // a core for 0.4-0.6 s); at 1.422 s its core again (bu_crit_window); from 1.786 s its loop (loop_bow_pt: spirals for
+  // 0.6-1 s, wind drawn in for 0.5-1 s, its core, a blur for 0.22 s); its max stage, the Perfect Timing, at 2.129 s, its
+  // window (crit_window: centralpt) a twisted spiral of wind dispersing for 0.8-1.2 s, a blur for 0.22 s, a spiral drawn
+  // in for 0.9-1.1 s, a wave for 0.5 s, a shimmer for 1 s and a half-sphere shockwave for 0.5 s, with embers for 1-1.5 s
+  // and ground debris for 3.5-4.5 s (bodyline). Released (muzzle_flash, muzzle_flash_crit) a warp for 0.18 s, smoke kicked
+  // up for 1-1.5 s, a flash for 0.125 s and a cone for 0.15-0.25 s, on time also wind turbulence for 0.5-1 s, and a shake
+  // of the screen for 0.15 s. Its arrow (projectile_01: Medium_01, Max_Stages_01, Critical_Shot_01) a streak for
+  // 0.05-0.15 s, at its max stage or on time a head and a half-sphere shockwave for 0.1 s, on time its tip's wind for
+  // 0.25-0.55 s and a cone; its impact (Medium/Max_Stages/Critical_Impact_01) a blur for 0.22 s, a core flash for 0.15 s,
+  // a thrust for 0.15-0.25 s, at max stage or on time a second thrust for 0.25-0.35 s and sparks for 0.075-0.195 s, on
+  // time a cone of light for 0.315-0.385 s and a ring of smoke for 1.5-2.5 s. Colours its materials' (a warm white). Its
+  // explosion (ChannelledSnipePerfectImpact: physical_aftershock_raised_up) Boneshatter's shockwave (bsBlast); on a Freeze
+  // consumed (ChannelledSnipePerfectFrozenImpact: consuming_Freeze.pet) a ring for 0.3 s, a push of wind for 0.4 s, a
+  // ring of smoke for 2.5-3 s, shrapnel of ice for 0.3-0.35 s, a core blast for 0.375 s and snow for 0.5-2.5 s.
+  // note: its Low arrow (released before its max stage) taken as Medium; its crit window at the window's opening; the
+  // counts, sizes and speeds are the scene's
+  const SNT = { len: 4.266, bu: .764, crit: 1.422, loop: 1.786, max: 2.129 };
+  const SNC = { wind: 0xffebd9, stab: 0xffe4d0, head: 0xfff4ea, flash: 0xffdfc9, spark: 0xffe3ff, smoke: 0xfcf9f7, ice: 0xcbe2ff, ring: 0xfefeff, push: 0xe1f2ff, mist: 0xecf4ff, core: 0xe7edff, snow: 0xcbd5ff };
+  function snCharge(b, c, dt) {
+    const a = c.s / (2 * useTime(b)) * SNT.len, h = hand(), q = V(h.x + Math.sin(facing) * .5, h.y, h.z + Math.cos(facing) * .5);
+    if (a >= SNT.bu && !c.bu) { c.bu = true;   // wind along the arm, the bow's point drawing in
+      for (let i = 0; i < 4; i++) { const t = facing + rnd(-1.2, 1.2), r = rnd(.5, .9); fx.streak(V(pp.x + Math.sin(t) * r, rnd(.6, 1.6), pp.z + Math.cos(t) * r), q.clone(), SNC.wind, rnd(.3, .8), .012, .6); }
+      fx.glow(q, .5, SNC.flash, .15, 2.6); fx.emit(12, { p: q, r: .5, v: -1.2, life: rnd(.6, 1), size: .03, c: SNC.wind, c2: 'white', k: 2.4, drag: 1 }); }
+    if (a >= SNT.crit && !c.cw) { c.cw = true; fx.glow(q, .4, SNC.wind, rnd(.4, .6), 2.4); }
+    if (a >= SNT.loop && Math.random() < dt * 14) {   // its loop: wind drawn into the bow's point
+      const t = rnd(TAU), r = rnd(.6, 1.2); fx.streak(V(q.x + Math.sin(t) * r, q.y + rnd(-.4, .4), q.z + Math.cos(t) * r), q.clone(), SNC.wind, rnd(.5, 1) * .5, .01, .5);
+      fx.emit(1, { p: q, r: .4, v: -.8, life: rnd(.4, .6), size: .03, c: SNC.wind, c2: 'white', k: 2.4, drag: 1 });
+    }
+    if (c.s >= perfAt(b) - perfWin(b) && !c.win) { c.win = true;   // its Perfect Timing's window
+      const g = { x: pp.x, z: pp.z }, m = { x: pp.x, y: 1, z: pp.z };
+      for (let i = 0; i < 14; i++) { const t = i / 14 * TAU, u = t + 2.2; fx.streak(V(g.x + Math.sin(t) * 1.6, rnd(.2, 2), g.z + Math.cos(t) * 1.6), V(g.x + Math.sin(u) * .5, rnd(.6, 1.6), g.z + Math.cos(u) * .5), SNC.wind, rnd(.8, 1.2) * .6, .015, .35); }
+      fx.ball(m, .5, 'white', .22, .3); fx.ring(g, .3, 1.8, SNC.wind, .5, { a: .5, k: 1.6, y: 1 }); fx.ring(g, .2, 2, 'white', 1, { a: .15, y: .6 }); fx.ring(g, 1, 1.9, SNC.wind, .5, { a: .25, y: 1.6 });
+      fx.emit(14, { p: m, r: .4, v: 1, up: .8, life: rnd(1, 1.5), size: .03, c: SNC.flash, c2: 'white', k: 2.4, drag: 1.2 });
+      fx.emit(8, { p: { x: g.x, y: .1, z: g.z }, r: .6, v: 1.5, up: 1.2, life: rnd(3.5, 4.5) * .4, size: .06, c: 0x5c5248, g: 6, drag: .6 });
+    }
+  }
+  function snMuzzle(from, dx, dz, on) {
+    const q = V(from.x + dx * .5, 1.1, from.z + dz * .5), to = V(q.x + dx * 1.2, q.y, q.z + dz * 1.2);
+    fx.ball(q, .35, 'white', .18, .5); fx.flash(q, SNC.flash, 8, .125, 4); fx.strip(q, to, .4, SNC.stab, rnd(.15, .25), { a: .7, k: 2.2, y: q.y });
+    fx.emit(6, { p: { x: q.x, y: .3, z: q.z }, r: .3, v: .6, up: .3, life: rnd(1, 1.5), size: .35, grow: 1.6, c: SNC.smoke, smoke: true, a: .3, drag: 1.5 });
+    if (on) fx.emit(14, { p: q, r: .2, v: 1.2, up: .3, life: rnd(.5, 1) * .6, size: .03, c: SNC.wind, c2: 'white', k: 2.4, drag: 1.5 });
+    shake = Math.max(shake, .1);
+  }
+  function snFly(a, b, k) {
+    const y = b.y; fx.strip(a, b, k === 'mid' ? .05 : .08, SNC.stab, rnd(.05, .15) * 2, { a: .8, k: 2.4, y });
+    if (k === 'mid') return;
+    fx.glow(b, .25, SNC.head, .1, 2.4);
+    if (k === 'crit') { fx.strip(a, b, .25, SNC.wind, rnd(.25, .55) * .6, { a: .35, k: 1.8, y }); if (Math.random() < .5) fx.emit(1, { p: b, r: .1, v: .4, life: .3, size: .03, c: SNC.wind, c2: 'white', k: 2.4, drag: 1.5 }); }
+  }
+  function snHit(p, k) {
+    const q = { x: p.x, y: p.y ?? 1, z: p.z };
+    fx.ball(q, .4, 'white', .22, .5); fx.glow(q, .5, SNC.flash, .15, 2.6); fx.flash(q, SNC.flash, 8, rnd(.15, .25), 4);
+    if (k === 'mid') return;
+    fx.emit(10, { p: q, r: .05, v: 3, up: .5, life: rnd(.075, .195) * 2, size: .03, c: SNC.spark, c2: 'white', k: 2.6, drag: 2 });
+    if (k !== 'crit') return;
+    fx.glow(q, .9, SNC.head, rnd(.315, .385), 2.2); fx.ring(p, .2, .9, SNC.smoke, rnd(1.5, 2.5), { a: .25, y: .3 });
+  }
+  function snFreeze(p, R) {
+    const q = { x: p.x, y: .8, z: p.z };
+    fx.ring(p, .2, R, SNC.ring, .3, { a: .9, k: 2.6 }); fx.ring(p, R * .4, R * 1.1, SNC.push, .4, { a: .5, k: 2 }); fx.ring(p, .3, R * .6, SNC.core, .375, { a: .8, k: 2.6, y: .5 });
+    fx.emit(12, { p: q, r: R * .4, v: R * .6, up: .3, life: rnd(2.5, 3) * .5, size: .6, grow: 1.8, c: SNC.mist, smoke: true, a: .25, drag: 1.5 });
+    fx.shatter(q, { n: 14, life: [.3, .35] }); fx.emit(16, { p: q, r: .2, v: R * 3, up: 1, life: rnd(.3, .35) * 2, size: .07, c: SNC.ice, c2: 'white', k: 1.8, g: 6, drag: 1 });
+    fx.emit(40, { p: q, r: R * .5, h: 1.2, v: R, up: .6, life: rnd(.5, 2.5), size: .035, c: SNC.snow, c2: 'white', k: 2.2, g: 1, drag: 1.2 });
+    shake = Math.max(shake, .25);
+  }
   // Snipe released with Perfect Timing: its arrow explodes where it lands (its part); a direct hit on a Frozen enemy
   // Consumes the Freeze for its enhanced explosion instead (its other part, more from a Unique)
   function snipeBlast(S, d, p, mult) {
-    if (d) hit(d, S, { mult });
+    if (d) hit(d, S, { mult, noPay: true });   // its Freeze consumed here, for its explosion
     const fr = d && !d.dead && has(d, 'freeze'), X = partOf(S, fr ? 'SnipeFrozenExplosionPlayer' : 'SnipeExplosionPlayer');
     if (fr) consume(d, S, 'freeze');
-    pop(p, X.A, X.el); boom(p, X.A, { ...X, gm: (X.gm ?? 1) * (fr ? uniqueMore(d, X.dmg.stats['snipe_damage_+%_final_if_created_from_unique']) : 1) }, { noPay: true });
+    snHit(p, 'crit'); if (fr) snFreeze(p, X.A); else bsBlast(p, X.A, false);
+    area(p, X.A, { ...X, gm: (X.gm ?? 1) * (fr ? uniqueMore(d, X.dmg.stats['snipe_damage_+%_final_if_created_from_unique']) : 1) }, { noPay: true });
   }
   // Fragmentation Rounds: a bolt reaching a Frozen enemy Consumes the Freeze for an explosion of shrapnel around it (its
   // part, more from a Unique). Its bolts burst the Ice Crystals they reach (shoot)
@@ -6168,6 +6238,7 @@ export function initScene(el, api) {
     if (every) { ballOrb(m); if (fi && !S.src) ballCharge(); }
     const BW = S.name === 'Bow Shot'; if (BW) { m.children[0].material.color.copy(fx.color(BOW.shaft, 1)); m.children[1].material.color.copy(fx.color(BOW.head, 1.2)); m.children[1].scale.setScalar(.3); }
     const CB = S.name === 'Chaos Bolt'; if (CB) tint(m, CBOLT.trail);
+    const SN = S.name === 'Snipe' && (S.perfect ? 'crit' : S.stage >= 1 ? 'max' : 'mid'); if (SN) { tint(m, SNC.stab); if (!S.src && !o.forked && !o.split && !o.back) snMuzzle(from, dx, dz, SN === 'crit'); }
     const RFY = S.name === "Ruzhan's Fury"; if (RFY) { tint(m, EMB.ribbon); m.children[1]?.material.color.copy(fx.color(EMB.core, 2)); }
     const RTS = S.name === "Ruzhan's Trap"; if (RTS) { tint(m, RTL2.ember); m.children[1]?.material.color.copy(fx.color(RTL2.sword, 2)); m.scale.set(2.2, 2.2, 3); }
     if (S.name === 'Phantasmal Arrow') { tint(m, PHA.core); if (!S.src) paSurge(from, dx, dz); }
@@ -6180,7 +6251,7 @@ export function initScene(el, api) {
     const ED = S.name === 'Essence Drain'; if (ED) tint(m, EDR.body);
     const DA = S.name === 'Detonating Arrow' && DARR[S.detonate ? 'charged' : S.fireGain ? 'mid' : 'base']; if (DA) m.children[1].material.color.copy(fx.color(DA.head, 2));
     const CO = S.name === 'Coiling Bolts' && (S.dmg?.parts ? COIL.physical : COIL.chaos); if (CO) tint(m, CO.trail);   // the skill's own bolt is the physical one, its part the chaos one
-    const XS = S.name === 'Crossbow Shot', SBR = S.name === 'Shockburst Rounds', SCA = S.name === 'Shockchain Arrow', AP = S.name === 'Armour Piercing Rounds', ES = S.name === 'Explosive Shot', FRB = S.name === 'Fragmentation Rounds', GS = S.name === 'Galvanic Shards', HV = S.name === 'High Velocity Rounds', PFR = S.name === 'Permafrost Bolts', PA = S.name === 'Phantasmal Arrow', PLS = S.name === 'Plasma Blast', INS = BURST.has(S.name), RPS = S.name === 'Rapid Shot', ROUND = XS ? XBOLT : SBR ? SBRL : RPS ? RSB : AP ? APR : HV ? HVR : FRB ? FRG : GS ? GSH : PFR ? PFB : PLS ? PLBR : INS ? INC : ES && XSHOT; let xp = (XS || HV || EI && !EW || FTP || FD || FZ || ISO || LA || LS || PA || PLS) && m.position.clone(), sp = HV && [0, 1].map(() => m.position.clone());   // a crossbow's bolt: its colours, muzzle and hit
+    const XS = S.name === 'Crossbow Shot', SBR = S.name === 'Shockburst Rounds', SCA = S.name === 'Shockchain Arrow', AP = S.name === 'Armour Piercing Rounds', ES = S.name === 'Explosive Shot', FRB = S.name === 'Fragmentation Rounds', GS = S.name === 'Galvanic Shards', HV = S.name === 'High Velocity Rounds', PFR = S.name === 'Permafrost Bolts', PA = S.name === 'Phantasmal Arrow', PLS = S.name === 'Plasma Blast', INS = BURST.has(S.name), RPS = S.name === 'Rapid Shot', ROUND = XS ? XBOLT : SBR ? SBRL : RPS ? RSB : AP ? APR : HV ? HVR : FRB ? FRG : GS ? GSH : PFR ? PFB : PLS ? PLBR : INS ? INC : ES && XSHOT; let xp = (SN || XS || HV || EI && !EW || FTP || FD || FZ || ISO || LA || LS || PA || PLS) && m.position.clone(), sp = HV && [0, 1].map(() => m.position.clone());   // a crossbow's bolt: its colours, muzzle and hit
     if (SCA) { tint(m, SCAL.arrow); m.children[1]?.material.color.copy(fx.color(SCAL.head, 1.5)); }
     if (ROUND) { tint(m, ROUND.trail); m.children[1].material.color.copy(fx.color(ROUND.head, 1.5)); m.children[1].scale.setScalar(.3); if (INS) m.scale.set(.6, .6, 1.8); if (!o.forked && !o.split && !o.back) ROUND.shoot(dx, dz); }
     // Pierce, then Fork, then Chain (calc.js shape): a fractional pierce is a chance, rolled per projectile. The forks
@@ -6200,7 +6271,7 @@ export function initScene(el, api) {
     // Point Blank / Far Shot (their text): all of the first's more within the first 3.5 metres, scaling down to none at 7;
     // the second's none within 3.5 scaling up to all of it at 7
     const left0 = left, went = () => (o.went || 0) + left0 - left, PB = sheet().shot, far = () => { const k = Math.min(1, Math.max(0, (went() - 3.5) / 3.5)); return PB ? 1 + (PB[0] * (1 - k) + PB[1] * k) / 100 : 1; };
-    const how = x => ({ mult: mult(), went: went(), ...x });   // a hit of this projectile: its damage and how far it has flown
+    const how = x => ({ mult: mult(), went: went(), noPay: SN === 'mid' || SN === 'max' || undefined, ...x });   // a hit of this projectile: its damage and how far it has flown (Snipe off time consumes no Freeze)
     const mult = () => far() * (pierced ? (1 + (D.pierceMore || 0) / 100) * Math.max(0, 1 + (D.perPierce || 0) * pierced / 100) : 1) * (forked ? 1 + (D.forkMore || 0) / 100 : 1);
     const end = hitD => {
       q.dead = true; const p = { x: m.position.x, z: m.position.z }; o.land?.(p); if (BW && hitD) fx.stuck({ ...p, y: 1 }, BOW.shaft); for (const s of surged) surgeBlast(cur, s, p);
@@ -6219,6 +6290,7 @@ export function initScene(el, api) {
         if (D.extraTargets) for (const o of objs) if (o.rod && !o.dead && dist(o.pos, hitD.pos) <= S.A) { const q = V(o.pos.x, LRD.top, o.pos.z); laArc(by, q); later(LAR.contact, () => { if (!o.dead) { laHit(q, null, true); o.pulse(cur); } }); }
       }
       else if (cur.perfect && cur.dmg?.parts?.SnipeExplosionPlayer) snipeBlast(cur, hitD, p, mult());
+      else if (SN) { if (hitD) { hit(hitD, cur, how()); snHit(m.position, SN); } }   // Snipe off time: its arrow alone, no explosion
       else if (SBR) { if (hitD) { const lit = litUp(hitD), X = partOf(cur, 'ShockburstRoundsExplosionPlayer'); hit(hitD, cur, how()); if (lit && X) { const c = { x: hitD.pos.x, z: hitD.pos.z }; sbrPulse(c, X.A); area(c, X.A, X); } } }   // its pulse
       else if (P.explodes || S.aoe) {
         // Phantasmal Arrow: the arrow hits and sticks, and explodes after its duration (its explosion part)
@@ -6280,6 +6352,7 @@ export function initScene(el, api) {
         for (const s of surged) { const L = ESURGE[s.el]; if (L) { fx.emit(1, { p: m.position, r: .06, v: .2, life: rnd(.35, 1.2), size: .05, c: L.string, k: 2.4 }); fx.emit(1, { p: m.position, r: .02, v: .05, life: rnd(.4, .55), size: .1, c: L.ribbon, k: 2.2 }); } }   // Elemental and Chaotic Surge's
         const TB = CO || (CB && CBOLT) || (ED && EDR); if (ED && Math.random() < dt * 20) fx.emit(1, { p: m.position, r: .1, v: .2, life: .5, size: .35, grow: 1.6, c: EDR.dark, smoke: true, a: .5, drag: 1 });   // its darkness round the bolt
         if (TB) { fx.trail(m.position, TB.trail, slow); fx.emit(1, { p: m.position, r: .05, v: .3, life: CO ? .62 : .45, size: .05, c: TB.ember, k: 2.4 }); }
+        else if (SN) { snFly(xp, m.position, SN); xp = m.position.clone(); }
         else if (XS) { fx.strip(xp, m.position, .07, XBOLT.trail, .6, { a: .7, k: 2, y: m.position.y }); xp = m.position.clone(); }
         else if (HV) {   // its streak, its two spiralling side trails, its smoke and sparks
           const P0 = m.position, a = went() * 2.2;
@@ -12910,7 +12983,10 @@ export function initScene(el, api) {
       // flight (its explosion part: the arrow's damage as area damage in its secondary radius)
       const DA = st.detonating_arrow_max_number_of_stages, DN = DA && S.stage != null ? Math.round(S.stage * DA) : 0;
       S.fireGain = DN * (st['detonating_arrow_all_damage_%_to_gain_as_fire_per_stage'] || 0); S.detonate = DA && DN >= DA ? S.G?.radius2 || 0 : 0;
-      if (S.stage != null && !P.ownStages && S.name !== 'Perfect Strike') { S.mult *= st.flameblast_maximum_stages ? 1 + blast(S) * st['charged_blast_spell_damage_+%_final_per_stack'] / 100 : DA ? 1 : 1 + 2 * S.stage; if (S.perfect) { if (!S.dmg?.parts?.SnipeExplosionPlayer) { S.mult *= 1.5; S.aoe = true; } fx.text({ x: pp.x, y: 2.6, z: pp.z }, t('Perfect timing!'), css('gold')); } }
+      // a Perfect Timing skill's hit is its own however long it is held (Snipe: its explosion added on time; Perfect
+      // Strike, Gathering Storm their own), not the scene's more per stage
+      if (S.stage != null && !P.ownStages && !P.perfect) S.mult *= st.flameblast_maximum_stages ? 1 + blast(S) * st['charged_blast_spell_damage_+%_final_per_stack'] / 100 : DA ? 1 : 1 + 2 * S.stage;
+      if (S.perfect && S.dmg?.parts?.SnipeExplosionPlayer) fx.text({ x: pp.x, y: 2.6, z: pp.z }, t('Perfect timing!'), css('gold'));
       if (P.channel && !P.stages && !paced(S)) S.mult *= SIM.channelHit;   // a channel that repeats at its attack time hits in full
       if (S.perfect) S.mult *= 1 + (S.dmg?.sum?.['support_window_of_opportunity_perfect_timing_damage_+%_final'] || 0) / 100;   // Window of Opportunity
       if (time < me.perf?.until) S.mult *= 1 + PERFECTION.more * me.perf.n / 100;   // Perfection: all your skills
@@ -15299,6 +15375,7 @@ export function initScene(el, api) {
       const b = base(charge.i), h = hand();
       if (b?.name === 'Bonestorm') bstGrow(b, charge.s);
       else if (b?.name === 'Detonating Arrow') daCharge(charge, Math.min(1, charge.s / 1.6), dt);
+      else if (b?.name === 'Snipe') snCharge(b, charge, dt);
       else if (b?.dmg?.stats?.flameblast_maximum_stages) fbCharge(b, charge, dt);
       else if (b?.name === 'Gathering Storm') gsCharge(charge, dt);
       else if (b?.name === 'Perfect Strike') { psCharge(b, charge, dt); if (charge.s >= useTime(b)) release(); }
