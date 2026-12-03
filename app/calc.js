@@ -1873,6 +1873,8 @@ export function skill(g, b, treeGear) {
   const gsum = mid && (flags.has('minions_are_gigantic') || flags.has('companions_are_gigantic')) ? { ...msum, minions_are_gigantic: 1 } : msum;   // Hulking Minions, Tangmazu's Thurible
   const mst = host ? skill(host, b, treeGear).stats : st, djPart = (key, si) => attacksOf(DJ).some(a => a.key === key) && monSkill(key).sets[si]?.label !== 'Hidden' ? minionOf(mst, gsum, fin, mid, attributes(sum, b?.asc), wAdd, key, si) : null;
   const mn = out.minion = DJ ? djPart(ckey, 0) : mid ? minionOf(st, gsum, { ...fin, 'support_minion_damage_with_non_command_skills_+%_final': finals['support_minion_damage_with_non_command_skills_+%_final'] }, mid, attributes(sum, b?.asc), wAdd) : null;
+  // Spiraling Conspiracy: its flock's damage over time (Winged Entropy) as the gem's, and the Mad Flight its Command sends
+  if (g.name === 'Spiraling Conspiracy' && mn) { out.dot = { ...mn.dot }; out.flight = minionOf(st, gsum, fin, mid, attributes(sum, b?.asc), wAdd, 'TangmazuMadFlightMinion'); }
   // Manifest Weapon: a copy of your main hand weapon (its class shapes it in the scene) with, besides its Strikes, the
   // additional Attack of its weapon's type, its monster's skills (AnimatedWeaponPlayerSummoned): Slam with a Mace (6 s
   // cooldown), Lunge with a Spear (3 s; its Impact deals the damage), Sweep with a Quarterstaff (6 s), Rake with a
@@ -2292,11 +2294,12 @@ function minionOf(st, sum, fin, id, at = {}, wAdd = null, key0 = null, si = 0) {
   const pre = DMG.map(t => base[t]), all = [0, 1].map(i => pre.reduce((x, r) => x + r[i], 0));
   for (const t of DMG) { const g = v(ms, `non_skill_base_all_damage_%_to_gain_as_${t}`); if (g) base[t] = base[t].map((x, i) => x + all[i] * g / 100); }
   const ec = v(ms, 'non_skill_base_elemental_damage_%_to_gain_as_chaos'); if (ec) base.chaos = base.chaos.map((x, i) => x + (pre[1][i] + pre[2][i] + pre[3][i]) * ec / 100);   // Forbidden Path: of their elemental damage
-  const scale = t => (1 + (inc(ms, 'damage_+%', tags) + v(ms, `${t}_damage_+%`) + (t !== 'physical' && t !== 'chaos' ? v(ms, 'elemental_damage_+%') : 0)) / 100)
+  const scale = (t, x = 0) => (1 + (inc(ms, 'damage_+%', tags) + x + v(ms, `${t}_damage_+%`) + (t !== 'physical' && t !== 'chaos' ? v(ms, 'elemental_damage_+%') : 0)) / 100)
     * (1 + v(ms, 'damage_+%_final_for_minion') / 100) * (1 + v(st, 'active_skill_minion_damage_+%_final') / 100) * more(fin, 'damage_+%', tags, t)
     * (1 + (fin['support_minion_damage_with_non_command_skills_+%_final'] || 0) / 100) * (ms.is_gigantic ? 1 + GIGANTIC / 100 : 1);   // Commandment: none with its own attacks
   const hits = {};
   for (const t of DMG) if (base[t][1]) hits[t] = base[t].map(x => Math.round(x * scale(t)));
+  const dot = Object.fromEntries(Object.entries(a.dot).map(([t, x]) => [t, x * scale(t, v(ms, 'damage_over_time_+%'))]));   // its skill's damage over time a second (Spiraling Conspiracy's flock)
   const both = v(sum, 'minion_attack_and_cast_speed_+%') + v(ms, 'skill_speed_+%');
   const speed = a.attack ? (1 + (inc(ms, 'attack_speed_+%', tags) + both) / 100) * (1 + v(ms, 'attack_speed_+%_final_for_minions') / 100) * (1 + v(st, 'active_skill_minion_attack_speed_+%_final') / 100) : 1 + (inc(ms, 'cast_speed_+%', tags) + both) / 100;
   const period = st.living_lightning_beam_attack_time_ms ? st.living_lightning_beam_attack_time_ms / 1000 : a.period;   // Living Lightning: its beam's attack time
@@ -2307,7 +2310,7 @@ function minionOf(st, sum, fin, id, at = {}, wAdd = null, key0 = null, si = 0) {
   // what keeps it alive, for the scene: life regenerated a minute and damage taken Recouped (both %, with its life
   // recovery rate), its share of life as extra energy shield; its Stun buildup and Armour Break
   const rec = 1 + v(ms, 'life_recovery_rate_+%') / 100;
-  return { name: m.name, level, hits, res, ail: a.ail,   // its attack's own chances (Ravenous Swarm's Poison on Hit)
+  return { name: m.name, level, hits, dot, res, ail: a.ail,   // its attack's own chances (Ravenous Swarm's Poison on Hit)
     gigantic: !!ms.is_gigantic, regen: v(ms, 'life_regeneration_rate_per_minute_%') * rec, recoup: v(ms, 'damage_taken_goes_to_life_over_4_seconds_%') * rec,
     es: v(ms, 'maximum_life_%_to_gain_as_maximum_energy_shield'), stun: v(ms, 'hit_damage_stun_multiplier_+%'), breakPct: v(ms, 'armour_break_physical_damage_%_dealt_as_armour_break'),
     speed: Math.min(speed / period, a.cooldown ? (1 + v(ms, 'base_cooldown_speed_+%') / 100) / a.cooldown : Infinity),

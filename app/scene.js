@@ -264,7 +264,7 @@ export function initScene(el, api) {
   // scene turns them on in the build's order while the build's Spirit covers them (the game starts none it cannot reserve)
   const always = g => (api.info(g).gem?.types || []).includes('Persistent'), unpaid = new Set();
   // a Banner too: on while its Spirit is reserved, building its Glory, and placed by hand
-  const slots = () => api.build().gems.flatMap((g, i) => api.byHand(i) || (api.info(g).gem?.types || []).some(x => x === 'Banner' || x === 'PersistentShowsCastTime') || ['Iron Ward', 'Grim Feast', 'Rhoa Mount', 'Convalescence', "Kelari's Malediction"].includes(g.name) || /Djinn$/.test(SK.minions[g.name]?.[0] || '') ? [i] : []);   // Temporal Rift, Iron Ward, Grim Feast (its Grim Resurrection), Rhoa Mount (mounting), a djinn and Kelari's Malediction (their Command): on, and used
+  const slots = () => api.build().gems.flatMap((g, i) => api.byHand(i) || (api.info(g).gem?.types || []).some(x => x === 'Banner' || x === 'PersistentShowsCastTime') || ['Iron Ward', 'Grim Feast', 'Rhoa Mount', 'Convalescence', "Kelari's Malediction", 'Spiraling Conspiracy'].includes(g.name) || /Djinn$/.test(SK.minions[g.name]?.[0] || '') ? [i] : []);   // Temporal Rift, Iron Ward, Grim Feast (its Grim Resurrection), Rhoa Mount (mounting), a djinn, Kelari's Malediction and Spiraling Conspiracy (their Command): on, and used
   // the skill bar, as the game's: left, middle and right mouse button, then Q W E R T (Q E R T F moving with W A S D), each
   // with the skill put on it (click its slot to choose); a skill new to the build takes the first free slot, as in the game.
   // Move is one of them, on left click to begin with: a skill put there replaces it, and you walk only with the slot that
@@ -2182,6 +2182,102 @@ export function initScene(el, api) {
   // (HyenaCompanionMelee maim_on_hit_%). The hyena is the scene's wolf (wolf.glb, Quaternius CC0) in its colour.
   // note: the whoop Hinders within its howl's ring (the data gives no radius); its belly is its fur's colour too
   const HYE = { fur: 0x7c706b, light: 0x7c706b, spirit: 0, smoke: 0x030304, dust: 0x707070, ring: 0x9b6540, hi: 0xff4b19, R: 2.8 };
+  // Spiraling Conspiracy (Roost of the Raven King; its text, summon_spiraling_conspiracy, its monster TangmazuRavensDaemon's
+  // skills: monsters.json). Its flock circles you, one undamageable minion (no figure of its own): Winged Entropy deals its
+  // physical and chaos damage over time to the enemies within its 2 m of you, 5% more of it and 5% more area per Raven in
+  // the flock (flock_*_+%_final_per_tangmazu_raven_in_owners_flock), up to 30 Ravens (its buff tangmazu_raven's limit). A
+  // Raven joins for every its total Power of enemies slain by you or your minions, and one every its seconds while a Rare
+  // or Unique enemy is in your Presence. Used again, the gem Commands Mad Flight (CommandMadFlightPlayer, off its 10 s
+  // cooldown): 10 of its Ravens leave (command_skill_consumes_x_stacks_of_tangmazu_raven_to_use) and crash through two
+  // illusory mirrors 7 m apart, 2.2 m wide, for 5 s, hitting the enemies between them every 0.12 s
+  // (tangmazu_mad_flight_damage_tick_delay_ms). Its look (RoostOfTheRavenKing): pale ravens circling you (idle_ravens: each
+  // 2 s, feathers for 1 s, a ring on the ground each second, glass shards on the ground for 2-4 s); a Raven joining rises
+  // from the slain one as a beam (soul_beam: a ribbon for 1.5 s, a ring for 0.7 s, a flash for 0.32 s, feathers for
+  // 0.5-1.5 s, glass shards for 3-5 s); Mad Flight's corridor (RavenPortalCorridor: 7.5 m, its sides 2.2 m apart) opens with
+  // a pulse (corridor_start: sparkles for 0.3 s, a ring for 1 s, a glow for 1.6 s, violet glitter for 1-3 s), its sides
+  // edged with light (idle_indicator, 1.5 s), ravens streaking through it (0.6 and 1.2 s) with feathers, slices of motion
+  // and glass shards at its mirrors (3-7 s). note: where the corridor lies (centred on your target, along your aim), its
+  // mirrors as panes of glass, the ravens' model, counts and sizes the scene's; its area unchanged by area modifiers
+  const SCF = { raven: 0xe2e0ff, glitter: 0xb583ff, dark: 0x3a3650, max: 30, cost: 10, tick: .12, glass: 0xc9c6e6 };
+  const SC_WING = new THREE.PlaneGeometry(.32, .12).translate(.16, 0, 0), SC_BODY = new THREE.ConeGeometry(.06, .34, 5).rotateX(Math.PI / 2);
+  function scRaven(m) {
+    const g = new THREE.Group(), L = new THREE.Mesh(SC_WING, m), R = new THREE.Mesh(SC_WING, m);
+    R.rotation.y = Math.PI; g.add(new THREE.Mesh(SC_BODY, m), L, R); g.userData.w = [L, R]; return g;
+  }
+  const scFlap = (g, a) => { const [L, R] = g.userData.w; L.rotation.z = a; R.rotation.z = -a; };
+  function scFlock(S) {
+    const st = S.dmg?.stats || {}, X = monSkill('ApplyTangmazuSwarmAuraPlayer')?.sets[0].const || {}, R0 = (X.active_skill_base_area_of_effect_radius || 20) / 10;
+    const g = new THREE.Group(), m = fx.glowMat(SCF.raven, 1.2, .9), birds = [], every = (st.tangmazu_raven_added_to_your_flock_every_x_msec_a_rare_or_unique_enemy_is_in_your_presence || 2000) / 1000;
+    me.ravens ||= 0; let near = 0, ring = 0;
+    fx.ring(pp, .2, R0, SCF.raven, 1, { a: .5 }); fx.emit(16, { p: { x: pp.x, y: 1.5, z: pp.z }, r: .8, v: .8, up: .4, life: 1, size: .05, c: SCF.raven, k: 1.6, g: .5, drag: 1 });
+    return thing(g, Infinity, { flock: true, tick(dt, e) {
+      const n = me.ravens, R = R0 * Math.sqrt(1 + .05 * n);
+      // its ravens: a few always (the flock), one more per Raven
+      while (birds.length < 4 + n) { const b = scRaven(m); b.userData.a = rnd(TAU); b.userData.h = rnd(1.2, 2.4); b.userData.r = rnd(.6, 1); b.userData.v = rnd(1.4, 2.2); g.add(b); birds.push(b); }
+      while (birds.length > 4 + n) g.remove(birds.pop());
+      for (const b of birds) { const u = b.userData; u.a += u.v * dt; const r = R * u.r; b.position.set(pp.x + Math.sin(u.a) * r, u.h + Math.sin(e.s * 2 + u.a) * .15, pp.z + Math.cos(u.a) * r); b.rotation.y = u.a + Math.PI / 2; scFlap(b, Math.sin(e.s * 14 + u.a * 3) * .7); }
+      if (Math.random() < dt * 3) fx.emit(1, { p: { x: pp.x, y: rnd(1, 2.4), z: pp.z }, r: R * .8, v: .3, up: -.2, life: 1, size: .04, c: SCF.raven, k: 1.4, g: .6, drag: 1 });   // its feathers
+      if ((ring += dt) >= 1) { ring = 0; fx.ring(pp, R * .7, R, SCF.raven, 1, { a: .25 }); }
+      if (Math.random() < dt * .8) fx.disc({ x: pp.x + rnd(-R, R) * .6, z: pp.z + rnd(-R, R) * .6 }, rnd(.2, .4), SCF.glass, rnd(2, 4), { tex: 'cracks', a: .35, y: .03 });   // glass on the ground
+      // Winged Entropy: its damage over time on those within it, more per Raven
+      const D = { ...S, mult: (S.mult || 1) * (1 + .05 * n), P: { ...S.P, dur: .25 } };
+      for (const d of dummies) if (!d.dead && dist(d.pos, pp) <= R + SIM.body) dot(d, D);
+      // a Rare or Unique enemy in your Presence: a Raven every its seconds
+      near = dummies.some(d => !d.dead && (d.stat.rarity === 'rare' || d.stat.rarity === 'unique') && dist(d.pos, pp) <= sheet().overgrow.r) ? near + dt : 0;
+      if (near >= every) { near -= every; scJoin(null); }
+    } });
+  }
+  function scJoin(from) {
+    if (me.ravens >= SCF.max) return;
+    me.ravens++;
+    if (!from) return void fx.emit(6, { p: { x: pp.x, y: 1.8, z: pp.z }, r: .6, v: .6, life: rnd(.5, 1.5), size: .05, c: SCF.raven, k: 1.6, g: .5, drag: 1 });
+    const a = V(from.x, .2, from.z), b = V(pp.x, 1.8, pp.z);   // the slain one's soul rising to the flock
+    fx.streak(a, b, SCF.raven, 1.5, .05, .8); fx.ring(from, .1, .8, SCF.raven, .7, { a: .5 }); fx.glow({ x: from.x, y: .6, z: from.z }, .6, SCF.raven, .32, 2.2);
+    fx.emit(8, { p: { x: from.x, y: .5, z: from.z }, r: .3, v: .8, up: 1, life: rnd(.5, 1.5), size: .05, c: SCF.raven, k: 1.6, g: .5, drag: 1 });
+    fx.disc(from, .5, SCF.glass, rnd(3, 5), { tex: 'cracks', a: .4, y: .03 });
+  }
+  function scKill(d) {
+    const T = tog['Spiraling Conspiracy']; if (!T) return;
+    for (me.ravPow = (me.ravPow || 0) + pow(d); me.ravPow >= T.ravPer; me.ravPow -= T.ravPer) scJoin(d.pos);
+  }
+  function scFlight(S) {
+    const F = S.dmg?.flight?.hits, X = monSkill('TangmazuMadFlightMinion'); if (!F || !X) return;
+    if (time < (me.flightAt ?? -99)) return;   // its cooldown
+    if ((me.ravens || 0) < SCF.cost) { toast(t('Not enough Ravens for {0}', S.label)); return; }
+    me.ravens -= SCF.cost; me.flightAt = time + X.cooldown;
+    const C = X.sets[0].const, W = C.active_skill_base_area_of_effect_radius / 10, L = C.active_skill_base_secondary_area_of_effect_radius / 10, D = C.base_skill_effect_duration / 1000;
+    const c = { x: (S.at || cursor).x, z: (S.at || cursor).z }, l = dist(c, pp) || 1, ux = l > .1 ? (c.x - pp.x) / l : Math.sin(facing), uz = l > .1 ? (c.z - pp.z) / l : Math.cos(facing);
+    const H = { ...S, src: 'minionHit', ...hitEls(F), mult: 1, gm: 1, dmg: { ...S.dmg, hits: F, trig: [] } };
+    scCorridor(c, ux, uz, W, L, D);
+    let k = 0;
+    thing(new THREE.Group(), D, { tick(dt, e) {
+      for (; k * SCF.tick <= e.s; k++) for (const d of dummies) {
+        if (d.dead) continue;
+        const ox = d.pos.x - c.x, oz = d.pos.z - c.z;
+        if (Math.abs(ox * ux + oz * uz) <= L / 2 + SIM.body && Math.abs(oz * ux - ox * uz) <= W / 2 + SIM.body) hit(d, H);
+      }
+    } });
+  }
+  function scCorridor(c, ux, uz, W, L, D) {
+    const at = (f, s, y = 0) => V(c.x + ux * f + uz * s, y, c.z + uz * f - ux * s), a = at(-L / 2, 0), b = at(L / 2, 0);
+    fx.emit(14, { p: { x: a.x, y: 1, z: a.z }, r: .6, v: 1.5, life: .3, size: .04, c: 'white', k: 2.4, drag: 2 }); fx.ring(a, .2, W, SCF.raven, 1, { a: .6 });
+    fx.glow({ x: a.x, y: 1, z: a.z }, 1.4, SCF.raven, 1.6, 1.6); fx.emit(20, { p: { x: a.x, y: 1, z: a.z }, r: 1, v: .4, up: .3, life: rnd(1, 3), size: .04, c: SCF.glitter, c2: 'white', k: 2.2, drag: 1 });
+    const g = new THREE.Group(), m = fx.glowMat(SCF.glass, .6, .35), pane = new THREE.PlaneGeometry(W, 2.2).translate(0, 1.1, 0);
+    for (const p of [a, b]) { const q = new THREE.Mesh(pane, m); q.position.set(p.x, 0, p.z); q.rotation.y = Math.atan2(ux, uz); g.add(q); }   // its mirrors
+    const bm = fx.glowMat(SCF.raven, 1.4, .9);
+    let fly = 0, side = 0;
+    thing(g, D, { tick(dt, e) {
+      m.opacity = .35 * Math.min(1, (D - e.s) / .4);
+      if ((side += dt) >= .5) { side = 0; for (const s of [-1, 1]) fx.strip(at(-L / 2, s * W / 2, .05), at(L / 2, s * W / 2, .05), .06, SCF.raven, 1.5, { a: .5, k: 2, y: .05 }); }   // its edges
+      if ((fly += dt) >= .08) {   // a raven streaking from mirror to mirror
+        fly = 0; const s = rnd(-W / 2, W / 2) * .8, y = rnd(.6, 2), dur = Math.random() < .5 ? .6 : 1.2, r = scRaven(bm); r.position.copy(at(-L / 2, s, y)); r.rotation.y = Math.atan2(ux, uz); scene.add(r);
+        fx.add(r, dur, k => { r.position.copy(at(-L / 2 + L * k, s, y)); scFlap(r, Math.sin(k * 40) * .8); if (k >= 1) scene.remove(r); });
+        fx.streak(at(-L / 2, s, y), at(L / 2, s, y), SCF.raven, .7, .02, .4);
+        if (Math.random() < .3) fx.emit(1, { p: at(rnd(-L / 2, L / 2), s, y), r: .2, v: .3, life: 1.1, size: .04, c: SCF.raven, k: 1.4, g: .5, drag: 1 });
+      }
+    }, off() { m.dispose(); bm.dispose(); } });
+    for (const p of [a, b]) fx.disc(p, W / 2, SCF.glass, rnd(3, 7), { tex: 'cracks', a: .45, y: .03 });
+  }
   // Mist Raven's look (MistRavenCompanion: The Auspex's JudgementBird; no tutorial video): a dark raven flying over the
   // ground, flapping, violet trails off its wings for 0.4 s (mistraven_trail.trl, trail_core 0.82 / 0.57 / 1), its life bar
   // hidden (base_hide_mini_life_bar); summoned, a violet pulse for 0.4-0.5 s and feathers swirling for 1-3 s
@@ -2291,7 +2387,7 @@ export function initScene(el, api) {
     d.dead = true; stats.kills++; if (S) me.killAt = time; if (S && d.st.shock > 0) me.es = Math.min(me.maxE, me.es + me.maxE * (S.dmg?.sum?.['support_recover_%_maximum_energy_shield_killing_shocked_enemies'] || 0) / 100);   /* Shock Siphon */ if (S && Math.random() * 100 < (sheet().volOnKill || 0)) { gainVol(1); }   /* Volatility on kill */ record('kill', S?.label || '?', d.mon.name); if (!S?.src) gainRage(sheet().rage?.gain.kill);
     // Headhunter: a rare monster you kill gives you its modifiers for the text's seconds
     const HH = S && !S.src && sheet().headhunter; if (HH && d.stat.rarity === 'rare' && Object.keys(d.stat.rare).length) { (me.hh ||= []).push({ stats: d.stat.rare, until: time + HH }); shC.at = -99; setBuff({ label: `${t('Headhunter')}: ${d.mon.name}`, c: css('gold'), s: HH }); }
-    houndBlow(d, false); harbinger(d, S, true); if (!S?.src) swarm(d, true); popBoils(d);
+    houndBlow(d, false); harbinger(d, S, true); if (!S?.src) swarm(d, true); popBoils(d); if (S) scKill(d);
     // Killing Palm, Cull the Weak: an enemy they kill grants their charges by its rarity
     const kr = { unique: 'unique', rare: 'rare' }[d.stat.rarity] || 'normal_and_magic';
     const KG = S && !S.src ? ['power', 'frenzy'].filter(c => S.dmg?.stats?.[`skill_grant_X_${c}_charges_against_${kr}_monsters`]) : [];
@@ -9245,6 +9341,7 @@ export function initScene(el, api) {
       if (tog[k] && k === 'Skeletal Sniper') return snGas(S);   // Skeletal Sniper: used again, its Command (snGas)
       if (tog[k] && k === 'Skeletal Storm Mage') return smStorm(S);   // Skeletal Storm Mage: used again, its Command (smStorm)
       if (tog[k] && k === 'Skeletal Reaver') return rvEnrage(S);   // Skeletal Reaver: used again, its Command (rvEnrage)
+      if (tog[k] && k === 'Spiraling Conspiracy') return scFlight(S);   // Spiraling Conspiracy: used again, its Command (scFlight)
       if (tog[k] && k === 'Savage Fury' && me.wild > 0) return frenzy(S);   // Savage Fury: used with Fury, its frenzy
       if (tog[k]) { untoggle(k); say(t('{0} off', S.label), 'dust'); return; }
       const T = tog[k] = { name: k, kind: S.kind, P: S.P, g: S.g, label: S.label, el: S.el, energy: 0, need: 0, E: {}, N: {}, last: -9, R: 0, objs: [] };
@@ -9261,8 +9358,9 @@ export function initScene(el, api) {
         if (per.hit && st.cast_lightning_spell_on_hit_gain_X_centienergy_per_monster_power_on_hit) { per.melee_hit = per.hit; delete per.hit; }   // Thundergod's Wrath: on Melee Hit (its text)
         if (T.per) gainEnergy(T, 0);   // its maximum from the start (the buff shows its Energy as a % of it)
       }
-      else if (S.kind === 'minion' && !['skill_raging_spirits_max_per_action', 'max_azmerian_swarms', 'maximum_corpse_beetles_allowed', 'base_number_of_verisium_runes_allowed', 'ravenous_swarm_maximum_swarm_count'].some(k => S.dmg?.stats?.[k])) for (let i = 0; i < (k === 'Rhoa Mount' || k === 'Spectre: {0}' || k === 'Soul Crystal: {0}' || S.dmg.cmd ? 1 : S.dmg.stats?.skill_wolf_pack_size || S.dmg.stats?.skill_hyena_cackle_size || S.dmg.stats?.skill_desired_amount_override || 2); i++) T.objs.push(minion(S, { x: pp.x + rnd(-1.5, 1.5), z: pp.z + rnd(-1.5, 1.5) }, Infinity, minionOpts(S)));
+      else if (S.kind === 'minion' && !['skill_raging_spirits_max_per_action', 'max_azmerian_swarms', 'maximum_corpse_beetles_allowed', 'base_number_of_verisium_runes_allowed', 'ravenous_swarm_maximum_swarm_count', 'tangmazu_raven_added_to_your_flock_every_x_power_of_enemies_killed'].some(k => S.dmg?.stats?.[k])) for (let i = 0; i < (k === 'Rhoa Mount' || k === 'Spectre: {0}' || k === 'Soul Crystal: {0}' || S.dmg.cmd ? 1 : S.dmg.stats?.skill_wolf_pack_size || S.dmg.stats?.skill_hyena_cackle_size || S.dmg.stats?.skill_desired_amount_override || 2); i++) T.objs.push(minion(S, { x: pp.x + rnd(-1.5, 1.5), z: pp.z + rnd(-1.5, 1.5) }, Infinity, minionOpts(S)));
       // (Alchemist's Boon, Align Fate: nothing on you while they are on, as the game's: only what they do, fx.boon, visage)
+      else if (k === 'Spiraling Conspiracy') { T.ravPer = S.dmg?.stats?.tangmazu_raven_added_to_your_flock_every_x_power_of_enemies_killed || 1; T.objs.push(scFlock(S)); }
       else if (S.kind === 'herald');   // their look: their weapons' embers, blood, frost, venom and sparks (hoaBurst, hobBurst, hoiBurst, hpSpread, hotBolt); the Royal Queen's buff (atziri_herald) has none, only Herald of Blood's explosion
       // Heart of Ice: a frosted ring round your Presence (aura_chilling.pet's one ring, its colour 1.3 / 1.58 / 2)
       else if (k === 'Heart of Ice') T.decal = fx.decal(pp, sheet().overgrow.r, 'ring', 0xa6c9ff, { a: .6, rot: 0 });
@@ -11135,7 +11233,7 @@ export function initScene(el, api) {
   // recovery) casts one of your Spells (by hand, not channelled, without a cooldown) at the nearest enemy; casting that
   // Spell yourself before the next visage Empowers it for its more damage (use)
   const NOMARK = new Set(['Sorcery Ward', 'Overwhelming Presence', "Queen's Procession", 'Raging Spirits', "Alchemist's Boon", 'Align Fate', 'Archmage', 'Arctic Armour', 'Attrition', 'Azmerian Swarms', 'Barkskin', 'Berserk', 'Black Powder Blitz', 'Blasphemy', 'Blink', 'Blood Boil', 'Called Shots', 'Charge Regulation', 'Combat Frenzy', 'Convalescence', 'Crackling Palm', 'Defiance Banner', 'Dread Banner', 'Elemental Conflux', 'Eternal Rage', 'Explosive Transmutation', 'Iron Ward', 'Plague Bearer']);   // persistent skills with nothing of theirs on you in the game (K.toggle; Elemental Conflux: its element's burst, confluxLook)
-  const SILENT = new Set(['Attrition', 'Azmerian Swarms', 'Azmerian Wolf', 'Barkskin', 'Berserk', 'Eternal Rage', 'Explosive Transmutation', 'Cackling Companions', 'Called Shots', 'Elemental Conflux', 'Sorcery Ward', 'Spectre: {0}']);   // persistent skills with no flash of theirs as they are turned on (K.toggle; Elemental Conflux: its element's burst, confluxLook; Sorcery Ward: its buff, aegis_primal, has no effect on you, only its icon)
+  const SILENT = new Set(['Spiraling Conspiracy', 'Attrition', 'Azmerian Swarms', 'Azmerian Wolf', 'Barkskin', 'Berserk', 'Eternal Rage', 'Explosive Transmutation', 'Cackling Companions', 'Called Shots', 'Elemental Conflux', 'Sorcery Ward', 'Spectre: {0}']);   // persistent skills with no flash of theirs as they are turned on (K.toggle; Elemental Conflux: its element's burst, confluxLook; Sorcery Ward: its buff, aegis_primal, has no effect on you, only its icon)
   // Animus Splinters' cost: Runic Ward, its share of the total base costs of the skills socketed in it
   // (meta_skill_base_costs_equals_%...; its CostTypes: Ward). note: those skills' costs as the build has them
   const SPLINTER = 0x58c8ff, splinterCost = S => (S.dmg?.stats?.['meta_skill_base_costs_equals_%_total_base_costs_from_all_socketed_skills'] ?? 100) / 100
@@ -14365,7 +14463,7 @@ export function initScene(el, api) {
     const b = [], icon = n => { const g = gemBy(n), inf = g && api.info(g); return inf ? inf.buff || inf.icon : ''; };
     for (const c in charges) if (charges[c]) b.push(one(api.chargeIcon?.(c), css(CHC[c]), `${t(CHARGE[c])} ${charges[c]}/${maxC(c)}`, charges[c]));
     for (const e in me.inf) { const q = infNow(e), I = api.infusion?.(e); if (q.length) b.push(one(I?.icon, css(INF_C[e]), I?.name || e, q.length, q[0] - time)); }
-    for (const k in tog) { const T = tog[k], Q = (T.objs || []).filter(o => !o.dead && o.segs).map(o => o.segs[0]); b.push(one(icon(k), css(T.el), T.kind === 'meta' ? `${T.label}: ${Math.floor(T.energy)}/${Math.ceil(T.need)}` : T.label, T.kind === 'meta' ? `${Math.floor(100 * T.energy / (T.need || 1))}%` : k === 'Trinity' ? ELEM.map(e => Math.floor(me.aff[e])).join('/') : k === 'Arctic Armour' ? Math.floor(me.arctic) : k === 'Wind Dancer' ? Math.floor(me.wind) : k === 'Plague Bearer' ? Math.floor(me.plague || 0) : '', null, false, Q.length ? Q.reduce((t, q) => t + Math.max(0, q.life), 0) / Q.reduce((t, q) => t + q.max, 0) : null)); }   // a meta gem: its Energy as a % of its maximum, as the game shows it (the Energy itself in its tooltip); Trinity: its Affinity, fire / cold / lightning
+    for (const k in tog) { const T = tog[k], Q = (T.objs || []).filter(o => !o.dead && o.segs).map(o => o.segs[0]); b.push(one(icon(k), css(T.el), T.kind === 'meta' ? `${T.label}: ${Math.floor(T.energy)}/${Math.ceil(T.need)}` : T.label, T.kind === 'meta' ? `${Math.floor(100 * T.energy / (T.need || 1))}%` : k === 'Trinity' ? ELEM.map(e => Math.floor(me.aff[e])).join('/') : k === 'Arctic Armour' ? Math.floor(me.arctic) : k === 'Wind Dancer' ? Math.floor(me.wind) : k === 'Plague Bearer' ? Math.floor(me.plague || 0) : k === 'Spiraling Conspiracy' ? me.ravens || 0 : '', null, false, Q.length ? Q.reduce((t, q) => t + Math.max(0, q.life), 0) / Q.reduce((t, q) => t + q.max, 0) : null)); }   // a meta gem: its Energy as a % of its maximum, as the game shows it (the Energy itself in its tooltip); Trinity: its Affinity, fire / cold / lightning
     const sg = {}; for (const s of surges) if (s.until > time) (sg[s.name + s.el] ??= { s, n: 0 }).n++;
     for (const { s, n } of Object.values(sg)) { const I = api.info({ name: s.name }); b.push(one(I.icon, css(s.el), `${I.label}: ${t(s.el[0].toUpperCase() + s.el.slice(1))}`, n, s.until - time)); }
     if (sheet().owl) { const I = api.info({ name: 'Primal Bounty' }); b.push(one(I.icon, css('gold'), I.label, me.owls || 0)); }   // its Owl Feathers
