@@ -7012,13 +7012,14 @@ export function initScene(el, api) {
     for (let i = 0; i < 5; i++) { const a = i / 5 * TAU; fx.streak(V(q.x + Math.cos(a) * .5, .1, q.z + Math.sin(a) * .5), V(q.x + Math.cos(a + 1.5) * .2, rnd(1.4, 2), q.z + Math.sin(a + 1.5) * .2), VCM.wisp, rnd(1.5, 2.5) * .5, .025, .8); }
     fx.emit(10, { p: { x: q.x, y: .2, z: q.z }, r: .5, v: .3, up: 1, life: rnd(.5, 1.5), size: .03, c: VCM.wisp, c2: 'white', k: 2.4, drag: 1 });
     if (S.infs?.includes('verisium')) fx.emit(14, { p: hand(), r: .2, v: .8, up: .6, life: rnd(.35, 1.2), size: .03, c: VCM.string, c2: 'white', k: 2.4, drag: 1.2 });
-    if (dist(pp, c) <= (st.range_backflip_conditional_distance || 0) / 10) {
-      const l = dist(pp, c), dx = l > .1 ? (pp.x - c.x) / l : -S.dx, dz = l > .1 ? (pp.z - c.z) / l : -S.dz;
+    const l = dist(pp, c);
+    if (l <= (st.range_backflip_conditional_distance || 0) / 10) {
+      const dx = l > .1 ? (pp.x - c.x) / l : -S.dx, dz = l > .1 ? (pp.z - c.z) / l : -S.dz;
       later(FOV.back[0] * k, () => { move = { from: { x: pp.x, z: pp.z }, to: { x: pp.x + dx * FOV.away, z: pp.z + dz * FOV.away }, k: 0, dur: (FOV.back[1] - FOV.back[0]) * k, h: .8, seen: new Set() }; });
     }
     later(FOV.contact * k, () => {
       const m = fx.orb(VCM.flame, .45);
-      lob(m, V(c.x + 3, 14, c.z - 2.5), V(c.x, .3, c.z), (st.comet_fall_time_ms || 470) / 1000, 0, () => vcImpact(c, R, S), { trail: VCM.ribbon, big: true,
+      lob(m, V(c.x + 3, 14, c.z - 2.5), V(c.x, .3, c.z), st.comet_fall_time_ms / 1000, 0, () => vcImpact(c, R, S), { trail: VCM.ribbon, big: true,
         each: () => { if (Math.random() < .7) fx.emit(1, { p: m.position, r: .3, v: .5, life: rnd(.25, 1.25) * .5, size: .05, c: 'white', c2: VCM.flame, k: 2.4, drag: 1 }); } });
     });
   }
