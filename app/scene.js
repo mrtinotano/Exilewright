@@ -11656,7 +11656,7 @@ export function initScene(el, api) {
   const OFFER_ON = .4;
   function boneOffer(c, g, R, tag) {
     const mat = new THREE.MeshStandardMaterial({ color: BOF.bone, roughness: .6, flatShading: true }), sp = new THREE.Mesh(EARTH.spike, mat), BO = tag === 'bone', SO = tag === 'soul';
-    if (SO) { mat.emissive.set(BOF.power); mat.emissiveIntensity = .7; later(OFFER_ON, () => soulGain()); }
+    if (SO) { mat.emissive.set(BOF.power); mat.emissiveIntensity = .7; later(OFFER_ON, soulGain); }
     sp.position.y = 1.15; sp.scale.set(.45, 1.45, .45); sp.castShadow = true; g.add(sp);
     if (BO) for (let k = 0; k < 6; k++) { const a = k / 6 * TAU + rnd(.4), s = new THREE.Mesh(EARTH.spike, mat); s.position.set(Math.sin(a) * .35, .3 + rnd(.6), Math.cos(a) * .35); s.rotation.set(Math.cos(a) * .7, 0, -Math.sin(a) * .7); s.scale.setScalar(rnd(.15, .25)); g.add(s); }   // its skeleton's bones
     const base = fx.decal(c, 1, 'disc', BOF.energy, { a: .45, pulse: 3 }), at = { x: c.x, y: .5, z: c.z }, armour = new Map();
