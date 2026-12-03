@@ -1877,6 +1877,12 @@ export function skill(g, b, treeGear) {
     const x = XK && minionOf(st, gsum, fin, mid, attributes(sum, b?.asc), wAdd, XK), cd = XK && monSkill(XK === 'DTTAnimateWeaponSpearDashStabImpact' ? 'DTTAnimateWeaponSpearDashStab' : XK).cooldown;
     out.manifest = { cls, extra: x ? { key: XK, hits: x.hits, crit: x.crit, critBonus: x.critBonus, cooldown: cd } : null };
   }
+  // Skeletal Brute: its Bonebreaker (a Strike, on its cooldown; its Shockwave on a Heavy Stun, each part's own multiplier)
+  // and the Shattering Roar its gem Commands (its own cold damage and critical chance)
+  if (g.name === 'Skeletal Brute' && mn) {
+    const x = (k, si, f) => minionOf(st, gsum, f, mid, attributes(sum, b?.asc), wAdd, k, si), NC = { ...fin, 'support_minion_damage_with_non_command_skills_+%_final': finals['support_minion_damage_with_non_command_skills_+%_final'] }, R = x('ShatteringRoarSkeletalBruteMinion', 0, fin);
+    out.brute = { strike: x('BoneshatterBruteMinion', 0, NC)?.hits, wave: x('BoneshatterBruteMinion', 1, NC)?.hits, roar: R && { hits: R.hits, crit: R.crit, critBonus: R.critBonus } };
+  }
   // a Spectre (Bind Spectre's monster) uses every skill of its monster that deals damage, each with its own hits, speed
   // (its cooldown) and how it reaches (enemies.js attackOf: melee, slam, projectile, bolt, area). note: the DPS shown is
   // its first skill's; how often the game's monster picks each skill is not in the data (the scene picks at random among those off cooldown)

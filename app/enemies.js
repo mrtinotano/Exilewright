@@ -147,7 +147,7 @@ export function attackOf(m, level, key, rarity, ally = false, mods = [], si = 0)
   const val = (x, interp) => (interp === 3 ? x * eff : x) * st.more;   // the rarity's more damage on every value
   const hits = {}, dot = {}, incd = x('damage_+%') / 100;   // a map's increased Monster Damage, added to its own increases
   if (set.hit) for (const [el, [lo, hi, i]] of Object.entries(set.hit)) hits[el] = [val(lo, i), val(hi, i)].map(v => el === 'physical' ? v : v * (1 + incd));
-  else if (attack) hits.physical = st.phys.map(x => x * (sk?.mult ?? 1));
+  else if (attack) hits.physical = st.phys.map(x => x * (set.mult ?? sk?.mult ?? 1));   // the part's own multiplier, else the skill's
   if (hits.physical) hits.physical = hits.physical.map(v => v * (1 + x('physical_damage_+%') / 100 + incd));
   if (hits.physical && set.convert) {   // part of the physical damage dealt as another type
     const [lo, hi] = hits.physical; let left = 1;

@@ -1109,6 +1109,8 @@ def monster_skill(e):
         hit, dot = {}, {}
         for el in ELEMENTS:
             lo, hi = vals.get(f'spell_minimum_base_{el}_damage'), vals.get(f'spell_maximum_base_{el}_damage')
+            if not lo and 'Spell' not in kinds:   # a monster attack's own damage of a type (Shattering Roar's cold)
+                lo, hi = vals.get(f'secondary_minimum_base_{el}_damage'), vals.get(f'secondary_maximum_base_{el}_damage')
             if lo and hi and hi[0]:
                 hit[el] = [round(lo[0], 6), round(hi[0], 6), lo[1]]
             d = vals.get(f'base_{el}_damage_to_deal_per_minute')
@@ -1117,6 +1119,7 @@ def monster_skill(e):
         sets.append(filled({
             'label': labels[s['Label']]['Text'] if s['Label'] is not None else None,
             'eff': [round(s[k], 6) for k in ('BaseEffectiveness', 'IncrementalEffectiveness', 'DamageIncrementalEffectiveness')],
+            'mult': 1 + lv['BaseMultiplier'] / 10000 if lv.get('BaseMultiplier') else None,   # this part's own (Bonebreaker's Shockwave: 480%)
             'hit': hit, 'dot': dot,
             'convert': {el: const[k] for el in ELEMENTS if const.get(k := f'active_skill_base_physical_damage_%_to_convert_to_{el}')},
             'no_damage': 'base_deal_no_damage' in on, 'area': 'is_area_damage' in on,

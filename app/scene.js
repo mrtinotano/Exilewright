@@ -6396,6 +6396,50 @@ export function initScene(el, api) {
     fx.disc(c, R * 1.2, ARS.scorch, rnd(6, 10), { dark: true, tex: 'cracks', a: .6, hold: .8, y: .03 });
     shake = Math.max(shake, .08);
   }
+  // Skeletal Brute (its text, its monster's skills: monsters.json). Off its 4 s cooldown a Brute's attack is Bonebreaker,
+  // a Strike (its multiplier) that Heavy Stuns an enemy Primed for Stun (crushing_blow); the Heavy Stun releases its
+  // Shockwave (its part: its multiplier, its 2 m). Used again while they are out, the gem Commands the Brute nearest
+  // your target, off its 8 s cooldown: Shattering Roar, a Warcry over its 4 m Intimidating the enemies for its 4 s and
+  // Consuming their Freeze, each Frozen one exploding for its cold damage over its 2.4 m. Its look: the Strike's slam
+  // (skeleton_slam.pet) a flash for 0.28 s, a ring for 0.3 s, a blur for 0.15 s, a wave for 0.8 s, embers for 0.5-2 s,
+  // smoke for 2.25-2.75 s, debris for 6-10 s and a mark on the ground for 10 s; its Shockwave (skeleton_slam_shockwave
+  // .pet) the art Boneshatter's is (bsBlast). note: the Roar at the end of your Command's use time (1 s), its look the
+  // scene's warcry (its art is not found) with ice shattering off each Frozen one; Freeze on your minions is not
+  // simulated; the counts and sizes are the scene's
+  const BRU = { flash: 0xffe2b3, ring: 0xffd396, smoke: 0x7d7a77, rock: 0x5a5148, scorch: 0x1a1612 };
+  function brStrike(e, d, MX) {
+    const B = S0 => ({ ...MX, els: Object.keys(S0), el: Object.keys(S0)[0], dmg: { ...MX.dmg, hits: S0 } }), H = MX.dmg?.brute || {}, c = { x: d.pos.x, z: d.pos.z }, q = { x: c.x, y: .4, z: c.z };
+    fx.glow(q, .9, BRU.flash, .28, 2.6); fx.ring(c, .2, 1.2, BRU.ring, .3, { a: .7, k: 2.2 }); fx.ball(q, .5, 'white', .15, .3); fx.ring(c, .1, 1.4, 'white', .8, { a: .15, y: .3 });
+    fx.emit(10, { p: q, r: .2, v: 2, up: 1.5, life: rnd(.5, 2) * .5, size: .03, c: BRU.flash, c2: BRU.ring, k: 2.2, g: 4, drag: 1.2 });
+    fx.emit(8, { p: q, r: .3, v: .8, up: .4, life: rnd(2.25, 2.75) * .5, size: .4, grow: 1.8, c: BRU.smoke, smoke: true, a: .35, drag: 1.2 });
+    fx.shatter(c, { n: 6, c: BRU.rock, e: 0, life: [6, 10] }); fx.disc(c, .7, BRU.scorch, 10, { dark: true, tex: 'cracks', a: .45, hold: .8, y: .03 });
+    shake = Math.max(shake, .03);
+    const primed = (d.bar.stun || 0) >= PRIMED[d.stat.rarity];   // as it strikes
+    hit(d, H.strike ? B(H.strike) : MX);
+    if (d.dead || !primed) return;
+    const R = monSkill('BoneshatterBruteMinion').sets[1].const.active_skill_base_area_of_effect_radius / 10;
+    d.bar.stun = 0; d.lock.stun = GC.HeavyStunModifierDuration; inflict(d, 'stun', MX, 1, null, { dur: DUR.stun });
+    bsBlast(c, R); if (H.wave) area(c, R, { ...B(H.wave), src: 'minionHit' });
+  }
+  function brRoar(S) {
+    const at = S.at || cursor, X = monSkill('ShatteringRoarSkeletalBruteMinion'), C = X.sets[0].const, Rr = S.dmg.brute?.roar;
+    const e = objs.filter(o => o.minion && !o.dead && o.ofS === S.name && !(time < o.roarAt)).sort((a, b) => dist(a.pos, at) - dist(b.pos, at))[0];
+    if (!e) return;
+    e.roarAt = time + X.cooldown;
+    later(S.dmg.useTime ?? X.cast, () => {
+      if (e.dead) return;
+      const c = { x: e.pos.x, z: e.pos.z }, R = C.active_skill_base_area_of_effect_radius / 10, r = C.active_skill_base_secondary_area_of_effect_radius / 10;
+      fx.ring(c, .5, R, 'cold', .55, { k: 2.8 }); fx.ring(c, .3, R * .7, 'white', .4, { a: .5 }); fx.emit(40, { p: { x: c.x, y: .3, z: c.z }, v: R * 2, flat: true, life: .4, size: .2, c: 'cold', c2: 'white', drag: 1.5 });
+      shake = Math.max(shake, .1);
+      const list = inside(c, R), frozen = list.filter(d => d.st.freeze > 0);   // those Frozen as it roars (not those its explosions Freeze)
+      for (const d of list) { d.intim = Math.max(d.intim || 0, time + C.base_skill_effect_duration / 1000); d.wob = 1; }
+      if (Rr) for (const d of frozen) {
+        clear(d, 'freeze'); const p = { x: d.pos.x, z: d.pos.z }, els = Object.keys(Rr.hits);
+        fx.shatter(p, { n: 12, life: [.5, .9] }); fx.ring(p, .2, r, 'cold', .35, { a: .7, k: 2.4 });
+        area(p, r, { ...S, src: 'minionHit', els, el: els[0], at: p, dmg: { ...S.dmg, hits: Rr.hits, crit: Rr.crit, critBonus: Rr.critBonus, trig: [] } });
+      }
+    });
+  }
   function minion(S, p, life, o = {}) {
     // a minion with the damage of its own (calc.js minionOf) attacks at its speed; else the scene's half hit every 1.1 / 1.5 s.
     // o.attacks: it is gone after that many; o.chains: its hit chains to that many more enemies. With its life (calc.js
@@ -6454,6 +6498,7 @@ export function initScene(el, api) {
           wait = (real && S.dmg.speed ? 1 / S.dmg.speed : ranged ? 1.5 : 1.1) / (1 + (PO?.['pain_offering_attack_and_cast_speed_+%'] || 0) * (PO?._x || 1) / 100) / (ON ? 1 + ONSLAUGHT.speed / 100 : 1) / (1 + PUPPET.speed * pup() / 100) / (1 + (e.lg || 0) / 100) / (1 + (sheet().minionRage?.speed5 || 0) * Math.floor(me.rage / 5) / 100); sw = 1;   // Tecrod's Revenge: faster while undying
           if (SP) { const w = SP.blow(e, d, MX, k); if (w) wait = w; }
           else if (o.bomb) o.bomb(e, d, MX);
+          else if (o.brute && !(time < e.bbAt)) { e.bbAt = time + monSkill('BoneshatterBruteMinion').cooldown; brStrike(e, d, MX); }
           else if (ranged) shoot(MX, e.pos, (d.pos.x - e.pos.x) / k, (d.pos.z - e.pos.z) / k, { speed: 14, range: 13 });
           else if (o.chains) chain(V(e.pos.x, 1, e.pos.z), d, MX, o.chains);
           else { if (o.look) o.look.hit(e, d); else fx.sector(e.pos, d.pos.x - e.pos.x, d.pos.z - e.pos.z, 1.3, .8, S.el, .16, { a: .7 }); hit(d, o.more ? { ...MX, mult: MX.mult * o.more(d) } : MX); }
@@ -8497,6 +8542,7 @@ export function initScene(el, api) {
       if (tog[k] && k === 'Convalescence') return convalesce(S);   // Convalescence: used, its Recharge and Buff
       if (tog[k] && k === 'Rhoa Mount') return mount(S);   // Rhoa Mount: used again, you mount or dismount it
       if (tog[k] && k === 'Skeletal Arsonist') return arsLink(S);   // Skeletal Arsonist: used again, its Command (arsLink)
+      if (tog[k] && k === 'Skeletal Brute') return brRoar(S);   // Skeletal Brute: used again, its Command (brRoar)
       if (tog[k] && k === 'Savage Fury' && me.wild > 0) return frenzy(S);   // Savage Fury: used with Fury, its frenzy
       if (tog[k]) { untoggle(k); say(t('{0} off', S.label), 'dust'); return; }
       const T = tog[k] = { name: k, kind: S.kind, P: S.P, g: S.g, label: S.label, el: S.el, energy: 0, need: 0, E: {}, N: {}, last: -9, R: 0, objs: [] };
@@ -8513,7 +8559,7 @@ export function initScene(el, api) {
         if (per.hit && st.cast_lightning_spell_on_hit_gain_X_centienergy_per_monster_power_on_hit) { per.melee_hit = per.hit; delete per.hit; }   // Thundergod's Wrath: on Melee Hit (its text)
         if (T.per) gainEnergy(T, 0);   // its maximum from the start (the buff shows its Energy as a % of it)
       }
-      else if (S.kind === 'minion' && !['skill_raging_spirits_max_per_action', 'max_azmerian_swarms', 'maximum_corpse_beetles_allowed', 'base_number_of_verisium_runes_allowed', 'ravenous_swarm_maximum_swarm_count'].some(k => S.dmg?.stats?.[k])) for (let i = 0; i < (k === 'Rhoa Mount' || k === 'Spectre: {0}' || k === 'Soul Crystal: {0}' || S.dmg.cmd ? 1 : S.dmg.stats?.skill_wolf_pack_size || S.dmg.stats?.skill_hyena_cackle_size || S.dmg.stats?.skill_desired_amount_override || 2); i++) T.objs.push(minion(S, { x: pp.x + rnd(-1.5, 1.5), z: pp.z + rnd(-1.5, 1.5) }, Infinity, k === 'Azmerian Wolf' ? { look: wolfLook() } : k === 'Wolf Pack' ? { look: wolfLook(WOLFC, 1.2, wolfIn) } : k === 'Cackling Companions' ? { look: hyenaLook(S) } : k === 'Manifest Weapon' ? { look: mwLook(S) } : k === 'Mist Raven' ? { look: ravenLook(S) } : k === 'Rhoa Mount' ? { look: rhoaLook() } : k === 'Skeletal Arsonist' ? { bomb: arsBomb } : {}));
+      else if (S.kind === 'minion' && !['skill_raging_spirits_max_per_action', 'max_azmerian_swarms', 'maximum_corpse_beetles_allowed', 'base_number_of_verisium_runes_allowed', 'ravenous_swarm_maximum_swarm_count'].some(k => S.dmg?.stats?.[k])) for (let i = 0; i < (k === 'Rhoa Mount' || k === 'Spectre: {0}' || k === 'Soul Crystal: {0}' || S.dmg.cmd ? 1 : S.dmg.stats?.skill_wolf_pack_size || S.dmg.stats?.skill_hyena_cackle_size || S.dmg.stats?.skill_desired_amount_override || 2); i++) T.objs.push(minion(S, { x: pp.x + rnd(-1.5, 1.5), z: pp.z + rnd(-1.5, 1.5) }, Infinity, k === 'Azmerian Wolf' ? { look: wolfLook() } : k === 'Wolf Pack' ? { look: wolfLook(WOLFC, 1.2, wolfIn) } : k === 'Cackling Companions' ? { look: hyenaLook(S) } : k === 'Manifest Weapon' ? { look: mwLook(S) } : k === 'Mist Raven' ? { look: ravenLook(S) } : k === 'Rhoa Mount' ? { look: rhoaLook() } : k === 'Skeletal Arsonist' ? { bomb: arsBomb } : k === 'Skeletal Brute' ? { brute: true } : {}));
       // (Alchemist's Boon, Align Fate: nothing on you while they are on, as the game's: only what they do, fx.boon, visage)
       else if (S.kind === 'herald');   // their look: their weapons' embers, blood, frost, venom and sparks (hoaBurst, hobBurst, hoiBurst, hpSpread, hotBolt); the Royal Queen's buff (atziri_herald) has none, only Herald of Blood's explosion
       // Heart of Ice: a frosted ring round your Presence (aura_chilling.pet's one ring, its colour 1.3 / 1.58 / 2)
