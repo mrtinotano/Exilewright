@@ -4044,7 +4044,11 @@ export function initScene(el, api) {
   const OAS = { drip: 0xe1ffff, spark: 0x65b0ff };
   const oasisAt = () => grounds.find(g => g.type === 'oasis' && !g.dead && dist(g, pp) <= g.r)?.oasis;
   // a djinn's skill's stat by the djinn's level (its gem's minion level; monsters.json scale: in between linear)
-  const djScale = (s, k, ost) => { const P = s.scale?.[k], L = SK.minion_level?.[(ost._level || 1) - 1] || 1; if (!P) return 0; const [a, x] = P[0], [b, y] = P[P.length - 1]; return b > a ? x + (y - x) * clamp((L - a) / (b - a), 0, 1) : x; };
+  const djScale = (s, k, ost) => {   // its value at the minion's level, between the two level rows about it
+    const P = s.scale?.[k], L = SK.minion_level?.[(ost._level || 1) - 1] || 1; if (!P) return 0;
+    const i = P.findIndex(r => r[0] >= L); if (i <= 0) return P[i < 0 ? P.length - 1 : 0][1];
+    const [a, x] = P[i - 1], [b, y] = P[i]; return x + (y - x) * (L - a) / (b - a);
+  };
   function navOasis(e, s, ost) {
     const at = k => djScale(s, k, ost);
     const R = s.const.active_skill_base_area_of_effect_radius / 10, dur = s.const.base_skill_effect_duration / 1000;
@@ -6466,6 +6470,7 @@ export function initScene(el, api) {
         if (e.s >= life) { e.dead = true; return; }
         if (e.rhoa && me.mounted) { e.pos.x = pp.x; e.pos.z = pp.z; f.group.rotation.y = facing; return; }   // ridden: under you, no attacks
         if (e.regen) { const q = e.segs[0]; if (q.life > 0) q.life = Math.min(q.max, q.life + q.max * e.regen / 6000 * dt); }
+        if (time < e.heal?.until) { const q = e.segs[0]; if (q.life > 0) q.life = Math.min(q.max, q.life + e.heal.per / 60 * dt); }   // a Skeletal Cleric's Heal
         if (e.rc?.length) { const q = e.segs[0]; for (const r of e.rc) { const x = Math.min(r.left, r.rate * dt); r.left -= x; if (q.life > 0) q.life = Math.min(q.max, q.life + x); } e.rc = e.rc.filter(r => r.left > 1e-6); }
         const SA = sheet(), q0 = e.segs?.[0], AR = (SA.allyRegen || 0) * me.maxL + (SA.allyRegenOwn || 0) * (q0?.max || 0) + (SA.allyRegenBase || 0) * 100; if (AR && q0?.life > 0 && dist(e.pos, pp) <= SA.overgrow.r) q0.life = Math.min(q0.max, q0.life + AR / 6000 * dt);   // the tree's, in your Presence
         // Infernal Hound: it Ignites the enemies within its radius as though dealt its % of its maximum life as base fire
@@ -8559,7 +8564,7 @@ export function initScene(el, api) {
         if (per.hit && st.cast_lightning_spell_on_hit_gain_X_centienergy_per_monster_power_on_hit) { per.melee_hit = per.hit; delete per.hit; }   // Thundergod's Wrath: on Melee Hit (its text)
         if (T.per) gainEnergy(T, 0);   // its maximum from the start (the buff shows its Energy as a % of it)
       }
-      else if (S.kind === 'minion' && !['skill_raging_spirits_max_per_action', 'max_azmerian_swarms', 'maximum_corpse_beetles_allowed', 'base_number_of_verisium_runes_allowed', 'ravenous_swarm_maximum_swarm_count'].some(k => S.dmg?.stats?.[k])) for (let i = 0; i < (k === 'Rhoa Mount' || k === 'Spectre: {0}' || k === 'Soul Crystal: {0}' || S.dmg.cmd ? 1 : S.dmg.stats?.skill_wolf_pack_size || S.dmg.stats?.skill_hyena_cackle_size || S.dmg.stats?.skill_desired_amount_override || 2); i++) T.objs.push(minion(S, { x: pp.x + rnd(-1.5, 1.5), z: pp.z + rnd(-1.5, 1.5) }, Infinity, k === 'Azmerian Wolf' ? { look: wolfLook() } : k === 'Wolf Pack' ? { look: wolfLook(WOLFC, 1.2, wolfIn) } : k === 'Cackling Companions' ? { look: hyenaLook(S) } : k === 'Manifest Weapon' ? { look: mwLook(S) } : k === 'Mist Raven' ? { look: ravenLook(S) } : k === 'Rhoa Mount' ? { look: rhoaLook() } : k === 'Skeletal Arsonist' ? { bomb: arsBomb } : k === 'Skeletal Brute' ? { brute: true } : {}));
+      else if (S.kind === 'minion' && !['skill_raging_spirits_max_per_action', 'max_azmerian_swarms', 'maximum_corpse_beetles_allowed', 'base_number_of_verisium_runes_allowed', 'ravenous_swarm_maximum_swarm_count'].some(k => S.dmg?.stats?.[k])) for (let i = 0; i < (k === 'Rhoa Mount' || k === 'Spectre: {0}' || k === 'Soul Crystal: {0}' || S.dmg.cmd ? 1 : S.dmg.stats?.skill_wolf_pack_size || S.dmg.stats?.skill_hyena_cackle_size || S.dmg.stats?.skill_desired_amount_override || 2); i++) T.objs.push(minion(S, { x: pp.x + rnd(-1.5, 1.5), z: pp.z + rnd(-1.5, 1.5) }, Infinity, k === 'Azmerian Wolf' ? { look: wolfLook() } : k === 'Wolf Pack' ? { look: wolfLook(WOLFC, 1.2, wolfIn) } : k === 'Cackling Companions' ? { look: hyenaLook(S) } : k === 'Manifest Weapon' ? { look: mwLook(S) } : k === 'Mist Raven' ? { look: ravenLook(S) } : k === 'Rhoa Mount' ? { look: rhoaLook() } : k === 'Skeletal Arsonist' ? { bomb: arsBomb } : k === 'Skeletal Brute' ? { brute: true } : k === 'Skeletal Cleric' ? { idle: true } : {}));
       // (Alchemist's Boon, Align Fate: nothing on you while they are on, as the game's: only what they do, fx.boon, visage)
       else if (S.kind === 'herald');   // their look: their weapons' embers, blood, frost, venom and sparks (hoaBurst, hobBurst, hoiBurst, hpSpread, hotBolt); the Royal Queen's buff (atziri_herald) has none, only Herald of Blood's explosion
       // Heart of Ice: a frosted ring round your Presence (aura_chilling.pet's one ring, its colour 1.3 / 1.58 / 2)
@@ -11333,16 +11338,45 @@ export function initScene(el, api) {
     spendWard(cost); me.vmAt = time + (st._cooldown_ms || 0) / 1000;
     limit(o => o.kind === S.name && !o.dead, st.base_number_of_verisium_runes_allowed, S); minion(S, around(d.pos, 1.5), durOf(S), { kind: S.name });
   }
-  // Skeletal Cleric: each Cleric Revives a fallen Skeleton every its Revive Skeleton's cooldown and use time (its
-  // monster's skill), next to it; its quality: the Revived one immune to damage for its time
+  // Skeletal Cleric (its text: it heals other minions and revives fallen Skeletons; its monster's skills, which deal no
+  // damage: it attacks nothing). Each Cleric Revives a fallen Skeleton every its Revive Skeleton's cooldown and use time,
+  // next to it (its quality: the Revived one immune to damage for its time); between, every its Heal's use time it Heals
+  // the most wounded other minion: its base life regeneration per minute at the minion's level
+  // (skeletal_cleric_grants_base_life_regeneration_rate_per_minute) for its 4 s. Its look: Heal a pulse of green over
+  // the minion (skeleton_heal.epk: heal_pulse_pass) with a glow at its start for 1 s, a ring on the ground for 0.5 s,
+  // ribbons for 1-1.4 s and embers for 1.5-4 s (skeleton_heal.pet), a trail from the Cleric (heal_surge.epk); a Revive
+  // a flash for 0.3 s, ribbons spiralling up for 1-1.4 s and embers for 1.5-4 s (skeleton_revive_surge.pet). note: its
+  // reach is not in the data (any minion); the counts and sizes are the scene's
+  const CLR = { ground: 0x95ffac, start: 0xdaffe3, ribbon: 0xbcffd6, revive: 0xf4fff8, wisp: 0xe9fff1 };
   function clerics() {
     const C = onS('Skeletal Cleric'), RV = C && monSkill('ResurrectSkeletonClericMinion'), every = (RV?.cooldown || 0) + (RV?.cast || 0); if (!every) return;
+    const HL = monSkill('HealSkeletonClericMinion'), H = HL?.sets[0], per = H && djScale(H, 'skeletal_cleric_grants_base_life_regeneration_rate_per_minute', C.dmg.stats);
     for (const o of tog[C.name].objs) {
-      if (o.dead || time < (o.revNext ??= time + every)) continue;
-      const i = me.fallen.findIndex(f => api.info(onS(f.name)?.g || {})?.gem?.types?.includes('CreatesSkeletonMinion')); if (i < 0) continue;
-      const [f] = me.fallen.splice(i, 1), X = onS(f.name); o.revNext = time + every; fx.ring(o.pos, 1.2, .3, 'gold', .4, { a: .5 });
-      tog[f.name].objs.push(Object.assign(minion(X, around(o.pos, 1.5), Infinity), { revAt: time, immune: time + (C.dmg.stats.skeletal_cleric_revived_skeletons_immune_for_X_ms || 0) / 1000 }));
+      if (o.dead) continue;
+      const i = time < (o.revNext ??= time + every) ? -1 : me.fallen.findIndex(f => api.info(onS(f.name)?.g || {})?.gem?.types?.includes('CreatesSkeletonMinion'));
+      if (i >= 0) {
+        const [f] = me.fallen.splice(i, 1), X = onS(f.name), p = around(o.pos, 1.5); o.revNext = time + every; o.healNext = time + RV.cast;
+        later(RV.cast, () => { if (!tog[f.name]) return; clrRevive(p); tog[f.name].objs.push(Object.assign(minion(X, p, Infinity), { revAt: time, immune: time + (C.dmg.stats.skeletal_cleric_revived_skeletons_immune_for_X_ms || 0) / 1000 })); });   // at the end of its use time
+        continue;
+      }
+      if (!per || time < (o.healNext ?? 0)) continue;
+      const w = objs.filter(x => x.minion && !x.dead && x !== o && x.segs && x.segs[0].life < x.segs[0].max).sort((a, b) => a.segs[0].life / a.segs[0].max - b.segs[0].life / b.segs[0].max)[0];
+      if (!w) continue;
+      o.healNext = time + HL.cast; w.heal = { until: time + H.const.base_skill_effect_duration / 1000, per }; clrHeal(o, w);
     }
+  }
+  function clrHeal(o, w) {
+    const q = { x: w.pos.x, y: .9, z: w.pos.z };
+    fx.streak(V(o.pos.x, 1.2, o.pos.z), V(q.x, q.y, q.z), CLR.ribbon, .35, .03, 1);   // its trail
+    fx.glow(q, .7, CLR.start, 1, 2.4); fx.ring({ x: q.x, z: q.z }, .2, .8, CLR.ground, .5, { a: .7, k: 2.2 });
+    for (let k = 0; k < 4; k++) { const a = rnd(TAU); fx.streak(V(q.x + Math.cos(a) * .3, .1, q.z + Math.sin(a) * .3), V(q.x + Math.cos(a) * .15, rnd(1.2, 1.8), q.z + Math.sin(a) * .15), CLR.ribbon, rnd(1, 1.4) * .6, .025, .8); }
+    fx.emit(10, { p: q, r: .3, h: .8, v: .2, up: .6, life: rnd(1.5, 4) * .5, size: .03, c: CLR.ground, c2: 'white', k: 2.4, drag: 1 });
+  }
+  function clrRevive(p) {
+    const q = { x: p.x, y: .8, z: p.z };
+    fx.glow(q, .9, CLR.revive, .3, 2.6);
+    for (let k = 0; k < 6; k++) { const a = k / 6 * TAU; fx.streak(V(p.x + Math.cos(a) * .5, .05, p.z + Math.sin(a) * .5), V(p.x + Math.cos(a + 1.5) * .2, rnd(1.4, 2), p.z + Math.sin(a + 1.5) * .2), CLR.wisp, rnd(1, 1.4) * .6, .03, 1); }   // spiralling up
+    fx.emit(14, { p: q, r: .4, h: .8, v: .3, up: .8, life: rnd(1.5, 4) * .5, size: .03, c: CLR.ground, c2: 'white', k: 2.4, drag: 1 });
   }
   // the fallen minions Revived, in their order, up to n total maximum life of theirs
   function reviveFallen(n) {
