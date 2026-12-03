@@ -11397,8 +11397,8 @@ export function initScene(el, api) {
   // (clawSlash_Glow 1 / 0.72 / 0.43), cracks lit orange for 2.5-4 s (clawSlash_Cracks 1 / 0.64 / 0.3), sparks drifting for
   // 0.75-4 s (clawSlash_Sparks 5 / 3.88 / 2.12) and dust (0.17) for 1-1.5 s; your claws glowing as you strike, here your hands
   // (onACT_PounceClawGlow 1.25 / 0.93 / 0.5, 0.42 s)
-  const CLIP_OF = { 'Cross Slash': 'gouge' };
-  const CONTACT_AT = { 'Spear Throw': GL_CONTACT, 'Glacial Lance': GL_CONTACT, 'Lightning Spear': GL_CONTACT };   // the share of its use where the figure's blow lands (its timeline's contact)   // a skill's own move of the figure (humanoid.js MOVES), over clipOf's
+  const CLIP_OF = { 'Cross Slash': 'gouge' };   // a skill's own move of the figure (humanoid.js MOVES), over clipOf's
+  const CONTACT_AT = { 'Spear Throw': GL_CONTACT, 'Glacial Lance': GL_CONTACT, 'Lightning Spear': GL_CONTACT };   // the share of its use where the figure's blow lands (its timeline's contact)
   const GOUGE = { glow: 0xffb86e, crack: 0xffa34d, spark: 0xffc66c, dust: 0x2b2b2b, claw: 0xffbe66, dark: 0x1c120c };
   K.cross = S => {
     const st = S.dmg?.stats || {}, c = { x: pp.x, z: pp.z }, w = radOf(S), a0 = Math.atan2(S.dx, S.dz), half = st.wolf_cross_slash_angle / 2 * Math.PI / 180, off = st.wolf_cross_slash_offset / 10;

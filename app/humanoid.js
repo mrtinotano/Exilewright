@@ -519,7 +519,7 @@ export function makeHumanoid(fx) {
       const full = down > 0 || rollT != null;
       fullW += ((full ? 1 : 0) - fullW) * Math.min(1, dt * 16);
       if (rig) drive(dt, down > 0 ? rig.death : rollT != null ? rig.roll : rig.jog, down > 0 ? Math.min(down * 1.3, 1.3) : rollT != null ? ROLL[0] + rollT / ROLL_TIME * (ROLL[1] - ROLL[0]) : ((phase / TAU + JOG0) % 1) * rig.jog.dur, fullW, Math.max(fullW, runW));
-      if (act?.m && upper > 0) { const D = (act.m.p.length / 3 - 1) / moves.fps, w = Math.min(1, act.t / .05); const k = act.t / act.dur, at = act.at || 0; over(act.m, (CLIPS[act.name] ? at && k < at ? act.from * k / at : act.from + (k - at) * D : act.from) % D, upper * w, lower * w); }   // at: the share of the use its blow lands on, the move's start played till then
+      if (act?.m && upper > 0) { const D = (act.m.p.length / 3 - 1) / moves.fps, w = Math.min(1, act.t / .05), k = act.t / act.dur, at = act.at || 0; over(act.m, (CLIPS[act.name] ? at && k < at ? act.from * k / at : act.from + (k - at) * D : act.from) % D, upper * w, lower * w); }   // at: the share of the use its blow lands on, the move's start played till then
       if (fam === 'bow' && s.charge != null && moves) { const w = Math.min(1, s.charge * 8); over(moves.clips[BOW], DRAW[0] + (DRAW[1] - DRAW[0]) * s.charge, w, w * lower); }
       // the second hand on the weapon, the string hand on the bow
       const two = TWO_HANDS[fam] && !free && !full ? 1 : 0, draw = fam === 'bow' ? clamp(cur[JI.x], 0, 1) : 0;
