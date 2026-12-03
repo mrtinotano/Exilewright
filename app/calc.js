@@ -1881,7 +1881,7 @@ export function skill(g, b, treeGear) {
   // and the Shattering Roar its gem Commands (its own cold damage and critical chance)
   if (g.name === 'Skeletal Brute' && mn) {
     const x = (k, si, f) => minionOf(st, gsum, f, mid, attributes(sum, b?.asc), wAdd, k, si), NC = { ...fin, 'support_minion_damage_with_non_command_skills_+%_final': finals['support_minion_damage_with_non_command_skills_+%_final'] }, R = x('ShatteringRoarSkeletalBruteMinion', 0, fin);
-    out.brute = { strike: x('BoneshatterBruteMinion', 0, NC)?.hits, wave: x('BoneshatterBruteMinion', 1, NC)?.hits, roar: R && { hits: R.hits, crit: R.crit, critBonus: R.critBonus } };
+    out.brute = { strike: x('BoneshatterBruteMinion', 0, NC)?.hits, wave: x('BoneshatterBruteMinion', 1, NC)?.hits, roar: R };
   }
   // a Spectre (Bind Spectre's monster) uses every skill of its monster that deals damage, each with its own hits, speed
   // (its cooldown) and how it reaches (enemies.js attackOf: melee, slam, projectile, bolt, area). note: the DPS shown is

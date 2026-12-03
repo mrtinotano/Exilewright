@@ -6408,7 +6408,7 @@ export function initScene(el, api) {
   // simulated; the counts and sizes are the scene's
   const BRU = { flash: 0xffe2b3, ring: 0xffd396, smoke: 0x7d7a77, rock: 0x5a5148, scorch: 0x1a1612 };
   function brStrike(e, d, MX) {
-    const B = S0 => ({ ...MX, els: Object.keys(S0), el: Object.keys(S0)[0], dmg: { ...MX.dmg, hits: S0 } }), H = MX.dmg?.brute || {}, c = { x: d.pos.x, z: d.pos.z }, q = { x: c.x, y: .4, z: c.z };
+    const B = h => { const els = Object.keys(h); return { ...MX, els, el: els[0], dmg: { ...MX.dmg, hits: h } }; }, H = MX.dmg?.brute || {}, c = { x: d.pos.x, z: d.pos.z }, q = { x: c.x, y: .4, z: c.z };
     fx.glow(q, .9, BRU.flash, .28, 2.6); fx.ring(c, .2, 1.2, BRU.ring, .3, { a: .7, k: 2.2 }); fx.ball(q, .5, 'white', .15, .3); fx.ring(c, .1, 1.4, 'white', .8, { a: .15, y: .3 });
     fx.emit(10, { p: q, r: .2, v: 2, up: 1.5, life: rnd(.5, 2) * .5, size: .03, c: BRU.flash, c2: BRU.ring, k: 2.2, g: 4, drag: 1.2 });
     fx.emit(8, { p: q, r: .3, v: .8, up: .4, life: rnd(2.25, 2.75) * .5, size: .4, grow: 1.8, c: BRU.smoke, smoke: true, a: .35, drag: 1.2 });
@@ -6422,7 +6422,7 @@ export function initScene(el, api) {
     bsBlast(c, R); if (H.wave) area(c, R, { ...B(H.wave), src: 'minionHit' });
   }
   function brRoar(S) {
-    const at = S.at || cursor, X = monSkill('ShatteringRoarSkeletalBruteMinion'), C = X.sets[0].const, Rr = S.dmg.brute?.roar;
+    const at = S.at || cursor, X = monSkill('ShatteringRoarSkeletalBruteMinion'), C = X.sets[0].const, Rr = S.dmg.brute?.roar, els = Rr && Object.keys(Rr.hits);
     const e = objs.filter(o => o.minion && !o.dead && o.ofS === S.name && !(time < o.roarAt)).sort((a, b) => dist(a.pos, at) - dist(b.pos, at))[0];
     if (!e) return;
     e.roarAt = time + X.cooldown;
@@ -6434,7 +6434,7 @@ export function initScene(el, api) {
       const list = inside(c, R), frozen = list.filter(d => d.st.freeze > 0);   // those Frozen as it roars (not those its explosions Freeze)
       for (const d of list) { d.intim = Math.max(d.intim || 0, time + C.base_skill_effect_duration / 1000); d.wob = 1; }
       if (Rr) for (const d of frozen) {
-        clear(d, 'freeze'); const p = { x: d.pos.x, z: d.pos.z }, els = Object.keys(Rr.hits);
+        clear(d, 'freeze'); const p = { x: d.pos.x, z: d.pos.z };
         fx.shatter(p, { n: 12, life: [.5, .9] }); fx.ring(p, .2, r, 'cold', .35, { a: .7, k: 2.4 });
         area(p, r, { ...S, src: 'minionHit', els, el: els[0], at: p, dmg: { ...S.dmg, hits: Rr.hits, crit: Rr.crit, critBonus: Rr.critBonus, trig: [] } });
       }
