@@ -1874,7 +1874,7 @@ export function skill(g, b, treeGear) {
   const mst = host ? skill(host, b, treeGear).stats : st, djPart = (key, si) => attacksOf(DJ).some(a => a.key === key) && monSkill(key).sets[si]?.label !== 'Hidden' ? minionOf(mst, gsum, fin, mid, attributes(sum, b?.asc), wAdd, key, si) : null;
   const mn = out.minion = DJ ? djPart(ckey, 0) : mid ? minionOf(st, gsum, { ...fin, 'support_minion_damage_with_non_command_skills_+%_final': finals['support_minion_damage_with_non_command_skills_+%_final'] }, mid, attributes(sum, b?.asc), wAdd) : null;
   // Spiraling Conspiracy: its flock's damage over time (Winged Entropy) as the gem's, and the Mad Flight its Command sends
-  if (g.name === 'Spiraling Conspiracy' && mn) { out.dot = { ...mn.dot }; out.flight = minionOf(st, gsum, fin, mid, attributes(sum, b?.asc), wAdd, 'TangmazuMadFlightMinion'); }
+  if (g.name === 'Spiraling Conspiracy' && mn) { out.dot = mn.dot; out.flight = minionOf(st, gsum, fin, mid, attributes(sum, b?.asc), wAdd, 'TangmazuMadFlightMinion'); }
   // Manifest Weapon: a copy of your main hand weapon (its class shapes it in the scene) with, besides its Strikes, the
   // additional Attack of its weapon's type, its monster's skills (AnimatedWeaponPlayerSummoned): Slam with a Mace (6 s
   // cooldown), Lunge with a Spear (3 s; its Impact deals the damage), Sweep with a Quarterstaff (6 s), Rake with a

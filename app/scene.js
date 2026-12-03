@@ -2198,7 +2198,7 @@ export function initScene(el, api) {
   // edged with light (idle_indicator, 1.5 s), ravens streaking through it (0.6 and 1.2 s) with feathers, slices of motion
   // and glass shards at its mirrors (3-7 s). note: where the corridor lies (centred on your target, along your aim), its
   // mirrors as panes of glass, the ravens' model, counts and sizes the scene's; its area unchanged by area modifiers
-  const SCF = { raven: 0xe2e0ff, glitter: 0xb583ff, dark: 0x3a3650, max: 30, cost: 10, tick: .12, glass: 0xc9c6e6 };
+  const SCF = { raven: 0xe2e0ff, glitter: 0xb583ff, max: 30, cost: 10, tick: .12, glass: 0xc9c6e6 };
   const SC_WING = new THREE.PlaneGeometry(.32, .12).translate(.16, 0, 0), SC_BODY = new THREE.ConeGeometry(.06, .34, 5).rotateX(Math.PI / 2);
   function scRaven(m) {
     const g = new THREE.Group(), L = new THREE.Mesh(SC_WING, m), R = new THREE.Mesh(SC_WING, m);
@@ -2206,11 +2206,11 @@ export function initScene(el, api) {
   }
   const scFlap = (g, a) => { const [L, R] = g.userData.w; L.rotation.z = a; R.rotation.z = -a; };
   function scFlock(S) {
-    const st = S.dmg?.stats || {}, X = monSkill('ApplyTangmazuSwarmAuraPlayer')?.sets[0].const || {}, R0 = (X.active_skill_base_area_of_effect_radius || 20) / 10;
-    const g = new THREE.Group(), m = fx.glowMat(SCF.raven, 1.2, .9), birds = [], every = (st.tangmazu_raven_added_to_your_flock_every_x_msec_a_rare_or_unique_enemy_is_in_your_presence || 2000) / 1000;
+    const st = S.dmg?.stats || {}, R0 = monSkill('ApplyTangmazuSwarmAuraPlayer').sets[0].const.active_skill_base_area_of_effect_radius / 10;
+    const g = new THREE.Group(), m = fx.glowMat(SCF.raven, 1.2, .9), birds = [], every = st.tangmazu_raven_added_to_your_flock_every_x_msec_a_rare_or_unique_enemy_is_in_your_presence / 1000;
     me.ravens ||= 0; let near = 0, ring = 0;
     fx.ring(pp, .2, R0, SCF.raven, 1, { a: .5 }); fx.emit(16, { p: { x: pp.x, y: 1.5, z: pp.z }, r: .8, v: .8, up: .4, life: 1, size: .05, c: SCF.raven, k: 1.6, g: .5, drag: 1 });
-    return thing(g, Infinity, { flock: true, tick(dt, e) {
+    return thing(g, Infinity, { tick(dt, e) {
       const n = me.ravens, R = R0 * Math.sqrt(1 + .05 * n);
       // its ravens: a few always (the flock), one more per Raven
       while (birds.length < 4 + n) { const b = scRaven(m); b.userData.a = rnd(TAU); b.userData.h = rnd(1.2, 2.4); b.userData.r = rnd(.6, 1); b.userData.v = rnd(1.4, 2.2); g.add(b); birds.push(b); }
@@ -2246,7 +2246,7 @@ export function initScene(el, api) {
     if ((me.ravens || 0) < SCF.cost) { toast(t('Not enough Ravens for {0}', S.label)); return; }
     me.ravens -= SCF.cost; me.flightAt = time + X.cooldown;
     const C = X.sets[0].const, W = C.active_skill_base_area_of_effect_radius / 10, L = C.active_skill_base_secondary_area_of_effect_radius / 10, D = C.base_skill_effect_duration / 1000;
-    const c = { x: (S.at || cursor).x, z: (S.at || cursor).z }, l = dist(c, pp) || 1, ux = l > .1 ? (c.x - pp.x) / l : Math.sin(facing), uz = l > .1 ? (c.z - pp.z) / l : Math.cos(facing);
+    const c = { x: (S.at || cursor).x, z: (S.at || cursor).z }, l = dist(c, pp), ux = l > .1 ? (c.x - pp.x) / l : Math.sin(facing), uz = l > .1 ? (c.z - pp.z) / l : Math.cos(facing);   // its place kept: the cursor moves on
     const H = { ...S, src: 'minionHit', ...hitEls(F), mult: 1, gm: 1, dmg: { ...S.dmg, hits: F, trig: [] } };
     scCorridor(c, ux, uz, W, L, D);
     let k = 0;
@@ -9360,7 +9360,7 @@ export function initScene(el, api) {
       }
       else if (S.kind === 'minion' && !['skill_raging_spirits_max_per_action', 'max_azmerian_swarms', 'maximum_corpse_beetles_allowed', 'base_number_of_verisium_runes_allowed', 'ravenous_swarm_maximum_swarm_count', 'tangmazu_raven_added_to_your_flock_every_x_power_of_enemies_killed'].some(k => S.dmg?.stats?.[k])) for (let i = 0; i < (k === 'Rhoa Mount' || k === 'Spectre: {0}' || k === 'Soul Crystal: {0}' || S.dmg.cmd ? 1 : S.dmg.stats?.skill_wolf_pack_size || S.dmg.stats?.skill_hyena_cackle_size || S.dmg.stats?.skill_desired_amount_override || 2); i++) T.objs.push(minion(S, { x: pp.x + rnd(-1.5, 1.5), z: pp.z + rnd(-1.5, 1.5) }, Infinity, minionOpts(S)));
       // (Alchemist's Boon, Align Fate: nothing on you while they are on, as the game's: only what they do, fx.boon, visage)
-      else if (k === 'Spiraling Conspiracy') { T.ravPer = S.dmg?.stats?.tangmazu_raven_added_to_your_flock_every_x_power_of_enemies_killed || 1; T.objs.push(scFlock(S)); }
+      else if (k === 'Spiraling Conspiracy') { T.ravPer = S.dmg.stats.tangmazu_raven_added_to_your_flock_every_x_power_of_enemies_killed; T.objs.push(scFlock(S)); }
       else if (S.kind === 'herald');   // their look: their weapons' embers, blood, frost, venom and sparks (hoaBurst, hobBurst, hoiBurst, hpSpread, hotBolt); the Royal Queen's buff (atziri_herald) has none, only Herald of Blood's explosion
       // Heart of Ice: a frosted ring round your Presence (aura_chilling.pet's one ring, its colour 1.3 / 1.58 / 2)
       else if (k === 'Heart of Ice') T.decal = fx.decal(pp, sheet().overgrow.r, 'ring', 0xa6c9ff, { a: .6, rot: 0 });
