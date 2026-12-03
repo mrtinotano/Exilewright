@@ -4892,6 +4892,24 @@ export function initScene(el, api) {
       for (let i = 0; i < 32; i++) later(rnd(.2), () => { const a = rnd(TAU), r = R * rnd(.1, .9), x = p.x + Math.cos(a) * r, z = p.z + Math.sin(a) * r; fx.bolt(V(x, rnd(2, 3), z), V(x, .05, z), L.bolt, rnd(.15, .55), .03, .25); });
     }
   }
+  // Snap's blasts (elemental_snap/explosion_<el>.pet): a flash for 0.15 s, a blur for 0.2 s, a ring for 0.3 s (fire 0.25),
+  // a wave for 0.35 s (fire 0.3), a sphere of caustics for 0.35 s; cold with snow for 1.5-2.5 s, fire with sparks for
+  // 0.5-1.5 s, lightning with sparks for 1.5-3 s and bolts dropping for 0.15-0.55 s. Colours its materials' (flash, ring,
+  // wave, sparks; lightning's bolts). note: the counts, sizes and speeds are the scene's
+  const SNP = { cold: { flash: 0xcbe2ff, ring: 0xdaeaff, wave: 0xdaeaff, spark: 0xf0f7ff }, fire: { flash: 0xffb17c, ring: 0xffc56c, wave: 0xffbd3f, spark: 0xff8f50 },
+    lightning: { flash: 0xbcc4ff, ring: 0xdadeff, wave: 0xdadeff, spark: 0xffe7e7, bolt: 0x808dff } };
+  function snapBlast(p, R, el) {
+    const L = SNP[el], q = { x: p.x, y: .6, z: p.z }, F = el === 'fire';
+    fx.flash(q, L.flash, 30 + R * 12, .15, 8 + R * 3); fx.ball(q, R * .5, 'white', .2, .5); fx.ball(q, R * .45, L.flash, .35, 2);
+    fx.ring(p, .2, R, L.ring, F ? .25 : .3, { a: .9, k: 2.6 }); fx.ring(p, R * .3, R * 1.1, L.wave, F ? .3 : .35, { a: .6, k: 2.2 });
+    shake = Math.max(shake, Math.min(.35, R * .1));
+    if (el === 'cold') fx.emit(128, { p: q, r: R * .4, v: R * 1.5, up: 1, life: rnd(1.5, 2.5), size: .05, c: L.spark, c2: 'white', g: 1, drag: 1.5 });
+    else if (F) fx.emit(96, { p: q, r: .2, v: R * 3, up: 2.5, life: rnd(.5, 1.5), size: .04, c: L.spark, c2: 'white', k: 2.6, g: 5, drag: 1.5 });
+    else {
+      fx.emit(64, { p: q, r: .3, v: R * 2, up: 1.5, life: rnd(1.5, 3), size: .04, c: L.spark, c2: 'white', k: 2.4, drag: 1.5 });
+      for (let i = 0; i < 24; i++) later(rnd(.2), () => { const a = rnd(TAU), r = R * rnd(.1, .9), x = p.x + Math.cos(a) * r, z = p.z + Math.sin(a) * r; fx.bolt(V(x, rnd(2, 3), z), V(x, .05, z), L.bolt, rnd(.15, .55), .03, .25); });
+    }
+  }
   // Elemental Storm (the Stormweaver's Tempest Caller): a spell critical hit triggers it, within its cooldown: a stationary
   // storm at the enemy for its duration, of the hit's highest elemental damage type (none from a hit with no elemental
   // damage), hitting the enemies in its area every its interval (stormLook)
@@ -6212,7 +6230,7 @@ export function initScene(el, api) {
       else if (hitD) { hit(hitD, cur, how()); touch(p, .5, cur); if (ED) edHit(m.position); else if (FS) fireballBlast(m.position, .7, true); else if (FD || FZ) fdHit(m.position); else if (ISO && !o.shard) isoHit(cur, hitD, m.position, dx, dz); else if (!CB && !CO) fx.flash(m.position, FTB ? FBT.flash : cur.el, 8, .15, FTB ? 3 : 4); darts(cur, hitD); spearBurst(cur, hitD); }
       else fx.emit(6, { p: m.position, v: 1.5, life: .3, size: .14, c: cur.el });
     };
-    const q = { pos: m.position, r: cr, dead: false, proj: true, name: S.name,
+    const q = { pos: m.position, r: cr, dead: false, proj: true, name: S.name, ftX: FTB && partOf(S, 'FrostboltExplosionPlayer'),   // ftX: a Frostbolt's Explosion (Snap)
       update(dt) {
         if (S.bounty) pbyTrail(m.position, dt);   // Primal Bounty's empowered projectiles
         if (P.wander) { a0 += rnd(-1, 1) * 9 * dt; dx = Math.sin(a0); dz = Math.cos(a0); m.rotation.y = a0; }
@@ -9516,15 +9534,19 @@ export function initScene(el, api) {
     // Snap: consumes the freeze, shock or ignite of the enemy at the cursor for a blast of that element (its cold hit, or
     // its lightning / fire part), more from a unique; it leaves that kind's Infusion Remnant (its chance of one more) and
     // spreads, after its delay, to the enemies within its secondary radius with the same ailment, consuming theirs; those
-    // do not spread further (its proliferation depth of 2)
+    // do not spread further (its proliferation depth of 2). Cast on a Frostbolt (its text): the bolt is gone in a larger
+    // cold blast, Snap's cold hit over the Frostbolt's Explosion's area (FrostboltExplosionPlayer, 2.4 m to Snap's 1.6 m),
+    // leaving a cold Infusion Remnant. note: that area as its "larger" is ours; the text gives no size
     snap(S) {
       const st = S.dmg?.stats || {}, A = S.P.consumes, d = near(S.at, SIM.snap, e => A.some(a => e.st[a] > 0));
+      const fb = !d && objs.find(o => o.ftX && !o.dead && dist(o.pos, S.at) <= SIM.snap);
+      if (fb) { fb.dead = true; const p = { x: fb.pos.x, z: fb.pos.z }, R = fb.ftX.A; snapBlast(p, R, 'cold'); area(p, R, S, { noPay: true }); infRemnant('cold', p); return; }
       if (!d) return toast(t('{0} finds nothing to consume ({1})', S.label, A.map(a => t(STATE[a])).join(', ')));
       const a = A.find(a => d.st[a] > 0), el = SIPHON[a][0], X = a === 'freeze' ? S : partOf(S, `Snap${cap(el)}Player`) || S, spread = S.G?.radius2 || S.A * 2;
       const blast = (e, depth) => {
         if (e.dead || !(e.st[a] > 0)) return; clear(e, a);
         const Y = { ...X, mult: X.mult * uniqueMore(e, st['snap_damage_+%_final_if_created_from_unique']) };
-        fx.pillar(e.pos, .4, 3, el, .3); boom(e.pos, S.A, Y);
+        snapBlast(e.pos, S.A, el); area(e.pos, S.A, Y, { noPay: true });   // noPay: its own consuming (here), not the scene's generic one; a neighbour's ailment its spread's
         if (depth === 1) { infRemnant(el, e.pos); if (Math.random() * 100 < (st['chance_%_to_spawn_another_infusion_remnant'] || 0)) infRemnant(el, around(e.pos, SIM.pickup)); }
         if (depth < (st.snap_maximum_proliferation_depth || 1)) for (const o of dummies) if (o !== e && !o.dead && o.st[a] > 0 && dist(o.pos, e.pos) <= spread)
           later(((st.snap_proliferation_base_delay_ms || 0) + rnd(st.snap_proliferation_delay_range_ms || 0)) / 1000, () => blast(o, depth + 1));

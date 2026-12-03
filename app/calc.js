@@ -199,7 +199,12 @@ export function gemStats(g, sum = {}, split = false) {
   // explosions, the gem's own the cold one)
   const conv = k => k.startsWith('active_skill_base_physical_damage_%_to_convert_to_');
   if (P && Object.keys(P.constant || {}).some(conv)) for (const k in st) if (conv(k)) delete st[k];
-  if (P) Object.assign(st, P.constant, P.levels?.[level] || P.levels?.[g.level]);
+  // a part with base damage of its own deals that, not the gem's too: the data repeats the gem's where a part deals both
+  // (Spark's cold-infused part its lightning, Comet's fire-infused its cold), not where it deals another (Snap's lightning
+  // and fire blasts, Apocalypse's, Explosive Transmutation's)
+  const PL = P && (P.levels?.[level] || P.levels?.[g.level]), base = k => /_(minimum|maximum)_base_\w+_damage$/.test(k);
+  if (PL && Object.keys(PL).some(base)) for (const k in st) if (base(k)) delete st[k];
+  if (P) Object.assign(st, P.constant, PL);
   return st;
 }
 // Spirit a gem reserves: its amount over (100% + reservation efficiency), the gem's own (quality) plus what passives
