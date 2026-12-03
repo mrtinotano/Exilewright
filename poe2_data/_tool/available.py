@@ -1087,7 +1087,7 @@ save('bulk.json', bulk)
 ELEMENTS = ('physical', 'fire', 'cold', 'lightning', 'chaos')
 KEEP = re.compile(r'area_of_effect|radius|number_of_(?:additional_)?projectiles|number_of_chains|base_skill_effect_duration|maximum_number_of_stages|number_of_knives_created|'
                   r'chance_to_(?:poison|bleed)|ignite_chance|shock_chance|freeze|maim|knockback|_damage_\+%_final|'
-                  r'^(?:active_skill_|melee_)?hit_damage_stun_multiplier_\+%(?:_final)?$|^base_stun_duration_\+%$|^oasis_|^skeletal_cleric_grants_|^djinn_granted_|^fire_djinn_|^djinn_fire_|^water_djinn_|secondary_skill_effect_duration')
+                  r'^(?:active_skill_|melee_)?hit_damage_stun_multiplier_\+%(?:_final)?$|^base_stun_duration_\+%$|^oasis_|^skeletal_cleric_grants_|^rime_|^djinn_granted_|^fire_djinn_|^djinn_fire_|^water_djinn_|secondary_skill_effect_duration')
 filled = lambda d: {k: v for k, v in d.items() if v not in (None, {}, [], '', 0, False)}
 
 
@@ -1111,6 +1111,8 @@ def monster_skill(e):
             lo, hi = vals.get(f'spell_minimum_base_{el}_damage'), vals.get(f'spell_maximum_base_{el}_damage')
             if not lo and 'Spell' not in kinds:   # a monster attack's own damage of a type (Shattering Roar's cold)
                 lo, hi = vals.get(f'secondary_minimum_base_{el}_damage'), vals.get(f'secondary_maximum_base_{el}_damage')
+            if not lo:   # a buff's added damage (Ice Armour's, dealt to the enemies that hit its minions)
+                lo, hi = vals.get(f'spell_minimum_added_{el}_damage'), vals.get(f'spell_maximum_added_{el}_damage')
             if lo and hi and hi[0]:
                 hit[el] = [round(lo[0], 6), round(hi[0], 6), lo[1]]
             d = vals.get(f'base_{el}_damage_to_deal_per_minute')

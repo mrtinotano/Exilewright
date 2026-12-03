@@ -6436,13 +6436,64 @@ export function initScene(el, api) {
       fx.ring(c, .5, R, 'cold', .55, { k: 2.8 }); fx.ring(c, .3, R * .7, 'white', .4, { a: .5 }); fx.emit(40, { p: { x: c.x, y: .3, z: c.z }, v: R * 2, flat: true, life: .4, size: .2, c: 'cold', c2: 'white', drag: 1.5 });
       shake = Math.max(shake, .1);
       const list = inside(c, R), frozen = list.filter(d => d.st.freeze > 0);   // those Frozen as it roars (not those its explosions Freeze)
+      const iced = objs.filter(o => o.minion && !o.dead && time < o.rime?.until && dist(o.pos, c) <= R);   // allies too: Ice Armour counts as Frozen
       for (const d of list) { d.intim = Math.max(d.intim || 0, time + C.base_skill_effect_duration / 1000); d.wob = 1; }
-      if (Rr) for (const d of frozen) {
-        clear(d, 'freeze'); const p = { x: d.pos.x, z: d.pos.z };
+      if (Rr) for (const d of [...frozen, ...iced]) {
+        if (d.minion) d.rime = null; else clear(d, 'freeze'); const p = { x: d.pos.x, z: d.pos.z };
         fx.shatter(p, { n: 12, life: [.5, .9] }); fx.ring(p, .2, r, 'cold', .35, { a: .7, k: 2.4 });
         area(p, r, { ...S, src: 'minionHit', els, el: els[0], at: p, dmg: { ...S.dmg, hits: Rr.hits, crit: Rr.crit, critBonus: Rr.critBonus, trig: [] } });
       }
     });
+  }
+  // Skeletal Frost Mage (its text, its monster's skills: monsters.json). Each Mage casts Ice Shard: a shard of ice at the
+  // enemy (its projectile speed) hitting it for its cold damage (its 100% chance to Freeze, its more Freeze buildup) and
+  // exploding there over its part's radius (0.8 m). Used again while they are out, the gem Commands the Mage nearest your
+  // target, off its 12 s cooldown: Ice Armour on your minions within its 4 m of your target for its 6 s, each taking its
+  // less damage from hits (rime_damage_taken_+%_final), an enemy that hits one hit for its cold damage, and counting as
+  // Frozen (Shattering Roar Consumes it). Its look: casting a cold glow and sparks in its hand for 0.95 s (skeleton_frost
+  // _charge.pet) and a muzzle flash, cone and ring (skeleton_frost_muzzle.pet); the shard a pale core trailing sparks for
+  // 4-6 s (skeleton_frost_shard.pet); its explosion (skeleton_frost_shard_explosion.pet) a glow for 0.41-0.49 s, a ring
+  // for 0.3 s, ice shards for 0.13-0.23 s, smoke for 1.1-2.5 s and snow for 1.5-2.5 s; Ice Armour a cold wave over its area
+  // (rimewave.pet: a cone for 1 s, a ring for 0.8 s, mist for 1.25-2 s, snow for 0.5-2.5 s) and on each minion shards of
+  // rime and mist for 1-2 s (rimeshield.pet). note: the shard flies from the Mage (its projectile starts at its contact
+  // position, not in the data); the Armour at the end of your Command's use time; the counts and sizes are the scene's
+  const FMG = { core: 0xd3deff, spark: 0xbcc4ff, shard: 0xf0f8ff, glow: 0xbcd8ff, ring: 0xf9fbff, ice: 0xd4ebff, smoke: 0xeff4ff, snow: 0xcbe2ff, cone: 0xc4e5ff, mist: 0xf3f8ff, rime: 0xcbe2ff };
+  function fmShard(e, d, MX) {
+    const X = monSkill('FrostBoltSkeletonMageMinion'), H = MX.dmg?.frost, a = V(e.pos.x, 1.3, e.pos.z), b = V(d.pos.x, 1, d.pos.z), l = a.distanceTo(b) || 1;
+    fx.glow(a, .35, FMG.core, .3, 2.6); fx.emit(6, { p: a, r: .1, v: 1, life: .3, size: .025, c: FMG.spark, c2: 'white', k: 2.4, drag: 2 });   // its charge and muzzle
+    fx.ring({ x: a.x, z: a.z }, .05, .35, FMG.ring, .25, { a: .6, y: a.y });
+    const m = fx.orb(FMG.shard, .07);
+    lob(m, a, b, l / X.proj_speed * 10, 0, () => {
+      if (d.dead) return;
+      const c = { x: d.pos.x, z: d.pos.z }, q = { x: c.x, y: .8, z: c.z }, R = X.sets[1].const.active_skill_base_area_of_effect_radius / 10;
+      hit(d, MX);
+      fx.glow(q, R * 1.2, FMG.glow, rnd(.41, .49), 2.4); fx.ring(c, .1, R * 1.2, FMG.ring, .3, { a: .8, k: 2.4, y: .5 }); fx.shatter(q, { n: 8, life: [.13, .23] });
+      fx.emit(6, { p: q, r: .2, v: .5, up: .3, life: rnd(1.1, 2.5) * .5, size: .3, grow: 1.6, c: FMG.smoke, smoke: true, a: .3, drag: 1.5 });
+      fx.emit(10, { p: q, r: .2, v: 1, up: .5, life: rnd(1.5, 2.5) * .5, size: .03, c: FMG.snow, c2: 'white', k: 2.2, g: 1, drag: 1.2 });
+      if (H?.blast) { const els = Object.keys(H.blast); area(c, R, { ...MX, els, el: els[0], dmg: { ...MX.dmg, hits: H.blast } }); }
+    }, { aim: true, each: () => { if (Math.random() < .6) fx.emit(1, { p: m.position, r: .03, v: .2, life: .4, size: .025, c: FMG.spark, c2: 'white', k: 2.4, drag: 1 }); } });
+  }
+  function fmArmour(S) {
+    const at = { x: (S.at || cursor).x, z: (S.at || cursor).z }, X = monSkill('IceArmourSkeletonMageMinion'), C = X.sets[0].const, H = S.dmg.frost?.rime;
+    const e = objs.filter(o => o.minion && !o.dead && o.ofS === S.name && !(time < o.rimeAt)).sort((a, b) => dist(a.pos, at) - dist(b.pos, at))[0];
+    if (!e) return;
+    e.rimeAt = time + X.cooldown;
+    later(S.dmg.useTime ?? X.cast, () => {
+      if (e.dead) return;
+      const R = C.active_skill_base_area_of_effect_radius / 10, q = { x: at.x, y: .3, z: at.z }, els = H && Object.keys(H);
+      fx.pillar(at, R * .5, 1.5, FMG.cone, 1, 1.6); fx.ring(at, .3, R, FMG.ring, .8, { a: .6, k: 2.2 });
+      fx.emit(14, { p: q, r: R * .5, v: .4, up: .3, life: rnd(1.25, 2), size: .6, grow: 1.6, c: FMG.mist, smoke: true, a: .25, drag: 1.5 });
+      fx.emit(30, { p: q, r: R * .7, h: 1.5, v: .3, up: .4, life: rnd(.5, 2.5) * .6, size: .03, c: FMG.snow, c2: 'white', k: 2.2, g: 1, drag: 1 });
+      for (const o of objs) if (o.minion && !o.dead && o.segs && dist(o.pos, at) <= R) {
+        o.rime = { until: time + C.base_skill_effect_duration / 1000, less: C['rime_damage_taken_+%_final'] || 0, X: H && { ...S, src: 'minionHit', els, el: els[0], dmg: { ...S.dmg, hits: H, trig: [] } } };
+        fmRime(o); fx.glow({ x: o.pos.x, y: 1, z: o.pos.z }, .6, FMG.rime, .5, 2.2);
+      }
+    });
+  }
+  function fmRime(o) {   // its shards of rime and mist about the minion
+    const q = { x: o.pos.x, y: .9, z: o.pos.z };
+    fx.emit(1, { p: q, r: .35, h: 1.2, v: .1, up: .2, life: rnd(1, 2) * .6, size: .06, c: FMG.rime, c2: 'white', k: 2.2, drag: 1 });
+    fx.emit(1, { p: q, r: .3, h: 1, v: .1, up: .3, life: rnd(1, 2) * .6, size: .3, grow: 1.4, c: FMG.mist, smoke: true, a: .2, drag: 1 });
   }
   function minion(S, p, life, o = {}) {
     // a minion with the damage of its own (calc.js minionOf) attacks at its speed; else the scene's half hit every 1.1 / 1.5 s.
@@ -6471,6 +6522,7 @@ export function initScene(el, api) {
         if (e.rhoa && me.mounted) { e.pos.x = pp.x; e.pos.z = pp.z; f.group.rotation.y = facing; return; }   // ridden: under you, no attacks
         if (e.regen) { const q = e.segs[0]; if (q.life > 0) q.life = Math.min(q.max, q.life + q.max * e.regen / 6000 * dt); }
         if (time < e.heal?.until) { const q = e.segs[0]; if (q.life > 0) q.life = Math.min(q.max, q.life + e.heal.per / 60 * dt); }   // a Skeletal Cleric's Heal
+        if (time < e.rime?.until && Math.random() < dt * 6) fmRime(e);   // its Ice Armour
         if (e.rc?.length) { const q = e.segs[0]; for (const r of e.rc) { const x = Math.min(r.left, r.rate * dt); r.left -= x; if (q.life > 0) q.life = Math.min(q.max, q.life + x); } e.rc = e.rc.filter(r => r.left > 1e-6); }
         const SA = sheet(), q0 = e.segs?.[0], AR = (SA.allyRegen || 0) * me.maxL + (SA.allyRegenOwn || 0) * (q0?.max || 0) + (SA.allyRegenBase || 0) * 100; if (AR && q0?.life > 0 && dist(e.pos, pp) <= SA.overgrow.r) q0.life = Math.min(q0.max, q0.life + AR / 6000 * dt);   // the tree's, in your Presence
         // Infernal Hound: it Ignites the enemies within its radius as though dealt its % of its maximum life as base fire
@@ -6503,6 +6555,7 @@ export function initScene(el, api) {
           wait = (real && S.dmg.speed ? 1 / S.dmg.speed : ranged ? 1.5 : 1.1) / (1 + (PO?.['pain_offering_attack_and_cast_speed_+%'] || 0) * (PO?._x || 1) / 100) / (ON ? 1 + ONSLAUGHT.speed / 100 : 1) / (1 + PUPPET.speed * pup() / 100) / (1 + (e.lg || 0) / 100) / (1 + (sheet().minionRage?.speed5 || 0) * Math.floor(me.rage / 5) / 100); sw = 1;   // Tecrod's Revenge: faster while undying
           if (SP) { const w = SP.blow(e, d, MX, k); if (w) wait = w; }
           else if (o.bomb) o.bomb(e, d, MX);
+          else if (o.shard) fmShard(e, d, MX);
           else if (o.brute && !(time < e.bbAt)) { e.bbAt = time + monSkill('BoneshatterBruteMinion').cooldown; brStrike(e, d, MX); }
           else if (ranged) shoot(MX, e.pos, (d.pos.x - e.pos.x) / k, (d.pos.z - e.pos.z) / k, { speed: 14, range: 13 });
           else if (o.chains) chain(V(e.pos.x, 1, e.pos.z), d, MX, o.chains);
@@ -6523,7 +6576,8 @@ export function initScene(el, api) {
     // Spirit Walker's Sacred Unity: the Bear Spirit (Wild Protector) takes its share of your damage before you, as Loyalty, and regenerates its life
     const SU = S.dmg?.sum || {}, FN = S.dmg?.finals || {}, bear = S.name === 'Wild Protector';
     if (L > 0 && !o.ghost) Object.assign(e, { decoy: true, recoupLoyal: SU['loyalty_%_of_redirected_damage_recouped_as_life_for_owner'] || 0, loyal: (SU['companion_takes_%_damage_before_you_from_support'] || 0) + (bear && SU['ascendancy_bear_companion_takes_%_damage_before_you'] || 0) + (e.companion && SU['companion_takes_%_damage_before_you'] || 0),   /* the tree's Trusted Partner */
-      regen: (bear && SU['ascendancy_bear_companion_life_regeneration_rate_per_minute_%'] || 0) + (S.dmg?.minion?.regen || 0), rc: [], segs: [{ p: e.pos, r: .3, life: L, max: L, es: L * (S.dmg?.minion?.es || 0) / 100, esMax: L * (S.dmg?.minion?.es || 0) / 100, res: S.dmg?.minion?.res, hurt(n) { if (time < e.immune) return;   // a Skeleton a Skeletal Cleric Revived (its quality)
+      regen: (bear && SU['ascendancy_bear_companion_life_regeneration_rate_per_minute_%'] || 0) + (S.dmg?.minion?.regen || 0), rc: [], segs: [{ p: e.pos, r: .3, life: L, max: L, es: L * (S.dmg?.minion?.es || 0) / 100, esMax: L * (S.dmg?.minion?.es || 0) / 100, res: S.dmg?.minion?.res, hurt(n, by) { if (time < e.immune) return;   // a Skeleton a Skeletal Cleric Revived (its quality)
+      if (time < e.rime?.until && by) { n *= 1 + e.rime.less / 100; if (e.rime.X) hit(by, e.rime.X); }   // Ice Armour: less damage from a hit, the enemy hit for its cold
       // Bone Offering: while its spike stands its shield takes its less damage from hits; a hit above its % of the minion's
       // maximum life is absorbed whole and the shield explodes (after that, its quality's less damage). note: the
       // explosion's damage is not in its data
@@ -8548,6 +8602,7 @@ export function initScene(el, api) {
       if (tog[k] && k === 'Rhoa Mount') return mount(S);   // Rhoa Mount: used again, you mount or dismount it
       if (tog[k] && k === 'Skeletal Arsonist') return arsLink(S);   // Skeletal Arsonist: used again, its Command (arsLink)
       if (tog[k] && k === 'Skeletal Brute') return brRoar(S);   // Skeletal Brute: used again, its Command (brRoar)
+      if (tog[k] && k === 'Skeletal Frost Mage') return fmArmour(S);   // Skeletal Frost Mage: used again, its Command (fmArmour)
       if (tog[k] && k === 'Savage Fury' && me.wild > 0) return frenzy(S);   // Savage Fury: used with Fury, its frenzy
       if (tog[k]) { untoggle(k); say(t('{0} off', S.label), 'dust'); return; }
       const T = tog[k] = { name: k, kind: S.kind, P: S.P, g: S.g, label: S.label, el: S.el, energy: 0, need: 0, E: {}, N: {}, last: -9, R: 0, objs: [] };
@@ -8564,7 +8619,7 @@ export function initScene(el, api) {
         if (per.hit && st.cast_lightning_spell_on_hit_gain_X_centienergy_per_monster_power_on_hit) { per.melee_hit = per.hit; delete per.hit; }   // Thundergod's Wrath: on Melee Hit (its text)
         if (T.per) gainEnergy(T, 0);   // its maximum from the start (the buff shows its Energy as a % of it)
       }
-      else if (S.kind === 'minion' && !['skill_raging_spirits_max_per_action', 'max_azmerian_swarms', 'maximum_corpse_beetles_allowed', 'base_number_of_verisium_runes_allowed', 'ravenous_swarm_maximum_swarm_count'].some(k => S.dmg?.stats?.[k])) for (let i = 0; i < (k === 'Rhoa Mount' || k === 'Spectre: {0}' || k === 'Soul Crystal: {0}' || S.dmg.cmd ? 1 : S.dmg.stats?.skill_wolf_pack_size || S.dmg.stats?.skill_hyena_cackle_size || S.dmg.stats?.skill_desired_amount_override || 2); i++) T.objs.push(minion(S, { x: pp.x + rnd(-1.5, 1.5), z: pp.z + rnd(-1.5, 1.5) }, Infinity, k === 'Azmerian Wolf' ? { look: wolfLook() } : k === 'Wolf Pack' ? { look: wolfLook(WOLFC, 1.2, wolfIn) } : k === 'Cackling Companions' ? { look: hyenaLook(S) } : k === 'Manifest Weapon' ? { look: mwLook(S) } : k === 'Mist Raven' ? { look: ravenLook(S) } : k === 'Rhoa Mount' ? { look: rhoaLook() } : k === 'Skeletal Arsonist' ? { bomb: arsBomb } : k === 'Skeletal Brute' ? { brute: true } : k === 'Skeletal Cleric' ? { idle: true } : {}));
+      else if (S.kind === 'minion' && !['skill_raging_spirits_max_per_action', 'max_azmerian_swarms', 'maximum_corpse_beetles_allowed', 'base_number_of_verisium_runes_allowed', 'ravenous_swarm_maximum_swarm_count'].some(k => S.dmg?.stats?.[k])) for (let i = 0; i < (k === 'Rhoa Mount' || k === 'Spectre: {0}' || k === 'Soul Crystal: {0}' || S.dmg.cmd ? 1 : S.dmg.stats?.skill_wolf_pack_size || S.dmg.stats?.skill_hyena_cackle_size || S.dmg.stats?.skill_desired_amount_override || 2); i++) T.objs.push(minion(S, { x: pp.x + rnd(-1.5, 1.5), z: pp.z + rnd(-1.5, 1.5) }, Infinity, k === 'Azmerian Wolf' ? { look: wolfLook() } : k === 'Wolf Pack' ? { look: wolfLook(WOLFC, 1.2, wolfIn) } : k === 'Cackling Companions' ? { look: hyenaLook(S) } : k === 'Manifest Weapon' ? { look: mwLook(S) } : k === 'Mist Raven' ? { look: ravenLook(S) } : k === 'Rhoa Mount' ? { look: rhoaLook() } : k === 'Skeletal Arsonist' ? { bomb: arsBomb } : k === 'Skeletal Brute' ? { brute: true } : k === 'Skeletal Cleric' ? { idle: true } : k === 'Skeletal Frost Mage' ? { shard: true } : {}));
       // (Alchemist's Boon, Align Fate: nothing on you while they are on, as the game's: only what they do, fx.boon, visage)
       else if (S.kind === 'herald');   // their look: their weapons' embers, blood, frost, venom and sparks (hoaBurst, hobBurst, hoiBurst, hpSpread, hotBolt); the Royal Queen's buff (atziri_herald) has none, only Herald of Blood's explosion
       // Heart of Ice: a frosted ring round your Presence (aura_chilling.pet's one ring, its colour 1.3 / 1.58 / 2)
@@ -14658,7 +14713,7 @@ export function initScene(el, api) {
     if (q) {
       const k = dist(d.pos, q.p), stop = q.r + SIM.body;
       if (k > stop && v > 0 && !(d.st.pin > 0) && !api.still?.()) { const m = Math.min(k - stop, v * dt) / k; d.pos.x += (q.p.x - d.pos.x) * m; d.pos.z += (q.p.z - d.pos.z) * m; }
-      else if (d.wait <= 0 && k <= R + q.r && api.fight?.()) { d.wait = Math.max(.25, d.atk.period); d.lunge = 1; q.hurt(Object.entries(d.atk.hits || {}).reduce((t, [el, [lo, hi]]) => t + (lo + hi) / 2 * (1 - (q.res?.[el] || 0) / 100), 0)); }   // less its resistance (a minion's: calc.js minionOf)
+      else if (d.wait <= 0 && k <= R + q.r && api.fight?.()) { d.wait = Math.max(.25, d.atk.period); d.lunge = 1; q.hurt(Object.entries(d.atk.hits || {}).reduce((t, [el, [lo, hi]]) => t + (lo + hi) / 2 * (1 - (q.res?.[el] || 0) / 100), 0), d); }   // less its resistance (a minion's: calc.js minionOf)
       return;
     }
     if (d.aggro && v > 0 && far > R * .8 && !(d.st.pin > 0) && !api.still?.()) {

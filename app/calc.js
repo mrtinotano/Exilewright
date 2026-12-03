@@ -1883,6 +1883,12 @@ export function skill(g, b, treeGear) {
     const x = (k, si, f) => minionOf(st, gsum, f, mid, attributes(sum, b?.asc), wAdd, k, si), NC = { ...fin, 'support_minion_damage_with_non_command_skills_+%_final': finals['support_minion_damage_with_non_command_skills_+%_final'] }, R = x('ShatteringRoarSkeletalBruteMinion', 0, fin);
     out.brute = { strike: x('BoneshatterBruteMinion', 0, NC)?.hits, wave: x('BoneshatterBruteMinion', 1, NC)?.hits, roar: R };
   }
+  // Skeletal Frost Mage: its Ice Shard's Explosion (its part gives no damage of its own: the shard's at the part's
+  // effectiveness) and the Ice Armour its gem Commands (its added cold damage, dealt to the enemies that hit its minions)
+  if (g.name === 'Skeletal Frost Mage' && mn) {
+    const k = monSkill('FrostBoltSkeletonMageMinion').sets, r = k[1].eff[0] / k[0].eff[0];
+    out.frost = { blast: Object.fromEntries(Object.entries(mn.hits).map(([e, h]) => [e, h.map(v => Math.round(v * r))])), rime: minionOf(st, gsum, fin, mid, attributes(sum, b?.asc), wAdd, 'IceArmourSkeletonMageMinion')?.hits };
+  }
   // a Spectre (Bind Spectre's monster) uses every skill of its monster that deals damage, each with its own hits, speed
   // (its cooldown) and how it reaches (enemies.js attackOf: melee, slam, projectile, bolt, area). note: the DPS shown is
   // its first skill's; how often the game's monster picks each skill is not in the data (the scene picks at random among those off cooldown)
