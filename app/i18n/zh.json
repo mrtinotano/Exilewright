@@ -1044,6 +1044,7 @@
  "This skill has no duration": "此技能沒有持續時間",
  "This skill has no radius in the game data": "此技能在遊戲資料中沒有半徑",
  "This skill has no cooldown": "此技能沒有冷卻時間",
+ "{0}: cooldown skipped": "{0}：無視冷卻時間",
  "Objectives": "目標",
  "Pick at least one objective": "請至少選擇一個目標",
  "{0} is 0 now: it cannot be weighed against the other objectives. Optimise it by itself.": "{0} 目前為 0：無法與其他目標權衡。請單獨最佳化它。",

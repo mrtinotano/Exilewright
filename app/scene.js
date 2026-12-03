@@ -12,7 +12,7 @@
 // Click to move (or W A S D, chosen in Settings: settings.js), the skill bar on the game's keys for each, Space roll, 1 / 2 flasks,
 // Alt-drag orbit, wheel zoom, C corpse, G charges, V refill, X reset (all but the bar can be changed), and a controller when one is seen.
 import * as THREE from 'three';
-import { t, esc, tn, fmt, cap } from './i18n.js';
+import { t, esc, tn, fmt, cap, lang } from './i18n.js';
 import { K as GAME, enemy, monSkill, addStats, MON_MODS, modStats, mapGround, enemyStats, attackOf, attacksOf, hitChance, hitRaw, playerHitChance, playerTakes, enemyTakes, blockChance, deflection, armourNow } from './enemies.js';
 import { SIM, AILMENT, STATE, GROUND, GROUND_EL, CHARGE, profile } from './skillfx.js';
 import { css, createFx, buildArena, ROOM, makeDummy, makeMinion, makeTotem, makeEffigy, makeBanner, makeWings } from './scenefx.js';
@@ -8057,6 +8057,81 @@ export function initScene(el, api) {
   // glints for 1-1.5 s, dust for 1.2-1.8 s (0.3 / 0.28 / 0.27) and the ground cracked for 12 s. note: how it slows down,
   // a stride's length and the embers' orange (the video's) are the scene's; enemies in the way are not pushed aside
   const SHC = { flash: 0xffd8aa, glow: 0xfff1da, wind: 0xffeeee, wave: 0xffe3c4, ember: 0xffa64d, glint: 0xfff1da, dust: 0x96918d, smoke: 0xc8c8c8, crack: 0x1a1410 };
+  // Soaring Midnight (Nightfall's skill: its text, its data). Your Shield hurled as a projectile (its speed, the scene's
+  // range: none in its data), Piercing its number of enemies; the next one, or an Ice Crystal it reaches (each a target,
+  // as a projectile's), or the end of its flight, and it Returns to you, hitting again those on its way; caught, its
+  // cooldown is skipped. While it flies the skill is Embrace the Fall (its part, its use time): you Teleport to the Shield,
+  // appear in the air and Slam it down over its area; an Ice Crystal it destroys skips Soaring Midnight's cooldown.
+  // Its look (uniques/Nightfall): the Shield spinning (shield_prj: TulShield, shield_r 1.61 / 0.58 / 3) on its trails
+  // (shield_trail_03 / _04, the inner one pale 0.75 / 0.85 / 1) shedding snow for 1.5-3 s; caught (ShieldCatch,
+  // shield_catch_hand) a blur for 0.6 s, snow for 0.15-0.85 s, a flash for 0.8 s, a burst for 0.25-0.35 s, sparks for
+  // 0.35-1 s, a ring for 1 s, dust for 1.125-1.875 s, snow for 1-3 s and bits for 2-4 s; its Slam (ShieldSlam_Breach,
+  // _Ice) a ring for 0.3 s, a push of wind for 0.25 s, flames for 0.6-0.8 s, a pillar for 0.225 s, a slow ring for 0.35 s,
+  // a wave for 0.5 s, sparks for 1.275-2.725 s and a burst for 0.5-2.25 s, a blur for 0.85 s, glow for 0.175-0.425 s, a
+  // core ring for 1 s, a ring of smoke for 2-4 s, snow for 1-5 s, ice spikes for 2-6 s, debris for 2-8 s and the ground
+  // cracked for 6 s. note: none of its own timelines is in the files: the Shield hurled as you use it, the Slam at the end
+  // of its use time from 2 m up (the scene's); its way back Pierces all (the scene's); the colours their materials'
+  // (their LUTs), the counts and sizes the scene's
+  const NFC = { shield: 0xc27aff, trail: 0x9c85ff, inner: 0xe1edff, snow: 0xcbe2ff, flash: 0xffafec, dust: 0xe0eaff, spark: 0xff85c2, ring: 0xff8181, debris: 0xddf2ff,
+    breach: 0xff5696, flame: 0xff009d, push: 0xff8f8f, slow: 0xff00ff, burst: 0x3a3048, core: 0xfff3ff, spike: 0xcedbff, crater: 0x8666ff, air: 2 };
+  function nfModel() {
+    const g = new THREE.Group(), body = new THREE.Mesh(new THREE.CylinderGeometry(.42, .42, .07, 20), new THREE.MeshStandardMaterial({ color: 0x3a3f5a, emissive: NFC.shield, emissiveIntensity: .5, metalness: .7, roughness: .35 }));
+    const rim = new THREE.Mesh(new THREE.TorusGeometry(.42, .035, 6, 24), new THREE.MeshBasicMaterial({ color: fx.color(NFC.trail, 2) })); rim.rotation.x = Math.PI / 2;
+    body.castShadow = true; g.add(body, rim); return g;
+  }
+  function nfThrow(S) {
+    const h = hand(), v = (S.G.speed || SIM.projSpeed) * (S.dmg?.projSpeed || 1), N = Math.floor(sh(S).pierce || 0), m = nfModel();
+    let out = S.G.range || SIM.projRange, back = false, n = 0, seen = new Set(), xp = V(h.x, 1.1, h.z);
+    m.position.copy(xp); fx.glow(xp, .6, NFC.shield, .2, 2.4);
+    const turn = () => { back = true; seen = new Set(); };
+    const e = thing(m, Infinity, { r: .4, nfShield: true, name: S.name, tick(dt) {
+      m.rotation.y += dt * 16;
+      if (!back) { const l = Math.min(out, v * dt); out -= l; m.position.x += S.dx * l; m.position.z += S.dz * l; if (out <= 0) turn(); }
+      else {
+        const dx = pp.x - m.position.x, dz = pp.z - m.position.z, l = Math.hypot(dx, dz);
+        if (l <= .6) return nfCatch(S, e);
+        const k = Math.min(l, v * dt) / l; m.position.x += dx * k; m.position.z += dz * k;
+      }
+      for (const d of dummies) if (!d.dead && !seen.has(d) && dist(d.pos, m.position) <= .4 + SIM.body) { seen.add(d); hit(d, S); nfSpark(m.position); if (!back && ++n > N) turn(); }
+      for (const w of objs) if (w.ice && !w.dead && !back && dist(w.pos, m.position) <= .4 + w.r) { w.touch(S); turn(); }
+      fx.strip(xp, m.position, .5, NFC.trail, .35, { a: .5, k: 2, y: 1.1 }); fx.strip(xp, m.position, .2, NFC.inner, .25, { a: .6, k: 2.2, y: 1.11 }); xp = m.position.clone();
+      if (Math.random() < .6) fx.emit(1, { p: m.position, r: .4, v: .2, life: rnd(1.5, 3) * .5, size: .03, c: NFC.snow, c2: 'white', k: 2.2, g: .4, drag: 1 });
+    } });
+  }
+  function nfSpark(p) { fx.emit(6, { p, r: .2, v: 1.5, up: .5, life: rnd(.35, 1) * .6, size: .03, c: NFC.spark, c2: 'white', k: 2.4, drag: 1.5 }); }
+  function nfCatch(S, e) {
+    e.dead = true; cdReady[S.name] = []; say(t('{0}: cooldown skipped', S.label), 'ice');
+    const h = hand(), q = { x: pp.x, y: 1, z: pp.z };
+    fx.ball(h, .35, NFC.shield, .6, .6); fx.flash(h, NFC.flash, 10, .25, 4); fx.glow(h, .7, NFC.flash, .8, 2.2);
+    fx.emit(10, { p: h, r: .1, v: 1.6, life: rnd(.15, .85) * .6, size: .04, c: NFC.snow, c2: 'white', k: 2.2, drag: 1.5 }); nfSpark(h);
+    fx.ring({ x: pp.x, z: pp.z }, .2, 1.2, NFC.ring, 1, { a: .5, k: 2, y: .1 });
+    fx.emit(5, { p: q, r: .3, v: .4, up: .3, life: rnd(1.125, 1.875) * .6, size: .4, grow: 1.6, c: NFC.dust, smoke: true, a: .25, drag: 1.5 });
+    fx.emit(14, { p: q, r: .3, h: .8, v: .6, up: .5, life: rnd(1, 3) * .5, size: .03, c: NFC.snow, c2: 'white', k: 2.2, g: .6, drag: 1 });
+    fx.emit(5, { p: h, r: .1, v: 1.2, up: 1, life: rnd(2, 4) * .4, size: .05, c: NFC.debris, k: 1.6, g: 9, drag: .5 });
+  }
+  function nfFall(S) {
+    const c = { x: S.nfAt.pos.x, z: S.nfAt.pos.z };   // note: no look of its own for the Teleport in its files, so none
+    S.nfAt.dead = true; pp.x = c.x; pp.z = c.z;
+    move = { from: c, to: c, k: 0, dur: S.dmg?.useTime || 1, h: NFC.air, drop: true, land: () => nfSlam(S, c) };
+  }
+  function nfSlam(S, c) {
+    const R = S.A, q = { x: c.x, y: .4, z: c.z };
+    fx.ring(c, .2, R, NFC.breach, .3, { a: .9, k: 2.4 }); fx.ring(c, R * .3, R * 1.2, NFC.push, .25, { a: .5, y: .3 }); fx.ring(c, .2, R * .8, NFC.slow, .35, { a: .5, y: .05 });
+    fx.pillar(c, R * .25, 2.5, NFC.ring, .225, 2); fx.ball(q, R * .3, NFC.slow, .5, .3); fx.ball(q, R * .2, NFC.inner, .85, .2); fx.glow(q, R * .5, NFC.core, rnd(.175, .425), 2);
+    fx.ring(c, .2, R * .9, NFC.core, 1, { a: .6, k: 2.2, y: .1 });
+    fx.emit(14, { p: q, r: R * .4, v: 1, up: 2, life: rnd(.6, .8), size: .3, grow: .5, c: NFC.flame, c2: NFC.spark, k: 1.8, drag: 2 });
+    fx.emit(20, { p: q, r: R * .3, v: R * 1.2, up: 2, life: rnd(1.275, 2.725) * .5, size: .03, c: NFC.spark, c2: 'white', k: 2.4, g: 3, drag: 1.2 });
+    fx.emit(8, { p: q, r: R * .4, v: .8, up: .5, life: rnd(.5, 2.25) * .6, size: .5, grow: 1.6, c: NFC.burst, smoke: true, a: .4, drag: 1.5 });
+    fx.ring(c, R * .6, R * 1.2, NFC.dust, rnd(2, 4), { a: .2, k: 1 });
+    fx.emit(30, { p: q, r: R * .6, h: 1.5, v: .5, up: .6, life: rnd(1, 5) * .5, size: .035, c: NFC.snow, c2: 'white', k: 2.2, g: .6, drag: 1 });
+    fx.spikes(c, R * .8, { n: 18, h: .6, w: .07, c: NFC.spike, dark: true, glow: NFC.snow, dur: rnd(2, 6), inner: .2 });
+    fx.shatter(c, { n: 10, c: NFC.debris, e: 0, life: [2, 8] });
+    fx.disc(c, R * .6, NFC.crater, 6, { tex: 'cracks', a: .6, hold: .8, y: .03 });
+    shake = Math.max(shake, .5);
+    const ice = objs.filter(o => o.ice && !o.dead && dist(o.pos, c) <= R + (o.r || 0));
+    area(c, R, S); slammed(S, c, R);
+    if (ice.some(o => o.dead)) { cdReady['Soaring Midnight'] = []; say(t('{0}: cooldown skipped', S.label), 'ice'); }
+  }
   function shcCharge(S) {
     const st = S.dmg.stats;
     if (!me.shch) { me.shch = { from: time, run: 0, min: st.base_minimum_channel_time_ms / 1000, step: 0, ux: S.dx, uz: S.dz }; const q = shcFront(); fx.flash(q, SHC.flash, 4, .1, 3); fx.glow(q, .5, SHC.flash, .1, 2.6); }
@@ -9045,6 +9120,8 @@ export function initScene(el, api) {
       if (S.name === 'Rampage') return rampage(S);
       if (S.name === 'Gathering Storm') return gStorm(S);
       if (S.name === 'Shield Charge') return shcCharge(S);
+      if (S.nfAt) return nfFall(S);   // Soaring Midnight: Embrace the Fall (use)
+      if (S.name === 'Soaring Midnight') return nfThrow(S);
       if (S.name === 'Molten Crash' && !S.src && me.form !== S.name) mcShift();   // shifting into its monstrosity
       const P = S.P, to = S.at, from = { x: pp.x, z: pp.z };
       me.leapK = Math.min(1, dist(from, to) / (sh(S).travel ?? SIM.travelRange));   // the share of its range it travels (useTime: Leap Slam's and Molten Crash's seconds added by distance)
@@ -12922,7 +12999,10 @@ export function initScene(el, api) {
       for (const [k, M, r] of [['life', me.maxL, 'recover_%_of_life_over_2_seconds_when_consuming_a_divine_fragment'], ['mana', me.maxM, 'recover_%_of_mana_over_2_seconds_when_consuming_a_divine_fragment']]) { const n = M * (st[r] || 0) / 100; if (n) me.recoup.push({ k, left: n, rate: n / 2 }); } }
     // Demon Form (ManualCooldownConsumption): used again in it, it reverts you; its cooldown starts as you revert (demonOff), not as you shift. note: without cooldown recovery there
     if (!auto && S.name === 'Demon Form' && me.demon) { demonOff(); return true; }
-    const C = !auto && !FB && !(S.kind === 'warcry' && sheet().bellow.free) && !(S.kind === 'grenade' && time < me.fervour) /* Explosive Fervour: no cooldown */ && !(S.P?.channel && time - (chanAt[S.name] ?? -9) <= chanGap(S)) /* a channelling going on (Flame Breath): its cooldown was paid as it started */ && S.dmg?.cooldown, ready = C && (cdReady[S.name] = (cdReady[S.name] || []).filter(at => at > time));
+    // Soaring Midnight: used while its Shield is in flight, Embrace the Fall (its part) in its place, no cooldown used
+    const NF = !auto && S.name === 'Soaring Midnight' && objs.find(o => o.nfShield && !o.dead), NX = NF && partOf(S, 'NightfallEmbraceTheFallPlayer');
+    if (NX) { const L = SK.skills[S.name]?.parts?.NightfallEmbraceTheFallPlayer; S = { ...NX, label: L?.['label_' + lang] || L?.label || S.label, g: S.g, nfAt: NF }; }
+    const C = !auto && !FB && !NX && !(S.kind === 'warcry' && sheet().bellow.free) && !(S.kind === 'grenade' && time < me.fervour) /* Explosive Fervour: no cooldown */ && !(S.P?.channel && time - (chanAt[S.name] ?? -9) <= chanGap(S)) /* a channelling going on (Flame Breath): its cooldown was paid as it started */ && S.dmg?.cooldown, ready = C && (cdReady[S.name] = (cdReady[S.name] || []).filter(at => at > time));
     // one whose game text says a charge can bypass its cooldown (Ice-Tipped Arrows a Frenzy Charge, Fortifying Cry an
     // Endurance Charge: the charge its types say it consumes) spends one instead of waiting
     // (its only use of charges: none spent otherwise)
@@ -15335,7 +15415,7 @@ export function initScene(el, api) {
       const m = move; m.k = Math.min(1, m.k + dt / m.dur); moving = true;
       // Trail of Caltrops: its caltrops (its projectiles) within its secondary radius of you, for its duration
       while (m.drops?.[0] <= m.k) { m.drops.shift(); const S = m.TC; for (let k = 0; k < (sh(S).projectiles || S.dmg.stats.base_number_of_projectiles || 1); k++) { limit(o => o.hazard && o.name === S.name, S.dmg.stats.maximum_caltrops_allowed, S); hazardAt(S, around(pp, radOf(S)), durOf(S)); } }   // up to its most caltrops
-      pp.x = m.from.x + (m.to.x - m.from.x) * m.k; pp.z = m.from.z + (m.to.z - m.from.z) * m.k; pp.y = Math.sin(m.k * Math.PI) * m.h;
+      pp.x = m.from.x + (m.to.x - m.from.x) * m.k; pp.z = m.from.z + (m.to.z - m.from.z) * m.k; pp.y = m.drop ? (1 - m.k * m.k) * m.h : Math.sin(m.k * Math.PI) * m.h;   // drop: from the air down (Embrace the Fall)
       if (m.powder) {   // the trail off your foot: dark smoke and fire
         fx.emit(2, { p: { x: pp.x, y: pp.y + .3, z: pp.z }, r: .08, v: .2, up: .3, life: .7, size: .35, grow: 1.6, c: BP.trail, smoke: true, a: .6 });
         fx.emit(2, { p: { x: pp.x, y: pp.y + .3, z: pp.z }, r: .06, v: .3, up: .4, life: .25, size: .22, c: BP.fire, c2: BP.glow, k: 1.8, drag: 2 });

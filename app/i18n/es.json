@@ -1044,6 +1044,7 @@
  "This skill has no duration": "Esta habilidad no tiene duración",
  "This skill has no radius in the game data": "Esta habilidad no tiene radio en los datos del juego",
  "This skill has no cooldown": "Esta habilidad no tiene tiempo de recarga",
+ "{0}: cooldown skipped": "{0}: se omite el enfriamiento",
  "Objectives": "Objetivos",
  "Pick at least one objective": "Elige al menos un objetivo",
  "{0} is 0 now: it cannot be weighed against the other objectives. Optimise it by itself.": "{0} es 0 ahora: no se puede sopesar con los otros objetivos. Optimízalo por sí solo.",

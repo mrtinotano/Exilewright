@@ -1044,6 +1044,7 @@
  "This skill has no duration": "Diese Fertigkeit hat keine Dauer",
  "This skill has no radius in the game data": "Diese Fertigkeit hat in den Spieldaten keinen Radius",
  "This skill has no cooldown": "Diese Fertigkeit hat keine Abklingzeit",
+ "{0}: cooldown skipped": "{0}: Abklingzeit übergangen",
  "Objectives": "Ziele",
  "Pick at least one objective": "Wähle mindestens ein Ziel",
  "{0} is 0 now: it cannot be weighed against the other objectives. Optimise it by itself.": "{0} ist jetzt 0: lässt sich nicht gegen die anderen Ziele abwägen. Optimiere es allein.",

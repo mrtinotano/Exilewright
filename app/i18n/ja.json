@@ -1044,6 +1044,7 @@
  "This skill has no duration": "このスキルには持続時間がありません",
  "This skill has no radius in the game data": "このスキルにはゲームデータ上の半径がありません",
  "This skill has no cooldown": "このスキルにはクールダウンがありません",
+ "{0}: cooldown skipped": "{0}: クールダウンをスキップ",
  "Objectives": "目標",
  "Pick at least one objective": "目標を1つ以上選んでください",
  "{0} is 0 now: it cannot be weighed against the other objectives. Optimise it by itself.": "{0}は現在0です: 他の目標と比較できません。単独で最適化してください。",

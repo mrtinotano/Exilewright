@@ -1044,6 +1044,7 @@
  "This skill has no duration": "У этого умения нет длительности",
  "This skill has no radius in the game data": "У этого умения нет радиуса в данных игры",
  "This skill has no cooldown": "У этого умения нет перезарядки",
+ "{0}: cooldown skipped": "{0}: перезарядка пропущена",
  "Objectives": "Цели",
  "Pick at least one objective": "Выберите хотя бы одну цель",
  "{0} is 0 now: it cannot be weighed against the other objectives. Optimise it by itself.": "{0} сейчас равно 0: его нельзя сопоставить с другими целями. Оптимизируйте его отдельно.",

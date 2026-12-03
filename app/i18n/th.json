@@ -1044,6 +1044,7 @@
  "This skill has no duration": "สกิลนี้ไม่มีระยะเวลา",
  "This skill has no radius in the game data": "สกิลนี้ไม่มีรัศมีในข้อมูลเกม",
  "This skill has no cooldown": "สกิลนี้ไม่มีคูลดาวน์",
+ "{0}: cooldown skipped": "{0}: ข้ามคูลดาวน์",
  "Objectives": "เป้าหมาย",
  "Pick at least one objective": "เลือกเป้าหมายอย่างน้อยหนึ่งข้อ",
  "{0} is 0 now: it cannot be weighed against the other objectives. Optimise it by itself.": "{0} เป็น 0 ในตอนนี้: ไม่สามารถชั่งกับเป้าหมายอื่นได้ ให้ปรับให้ดีที่สุดแยกต่างหาก",

@@ -1044,6 +1044,7 @@
  "This skill has no duration": "Cette aptitude n'a pas de durée",
  "This skill has no radius in the game data": "Cette aptitude n'a pas de rayon dans les données du jeu",
  "This skill has no cooldown": "Cette aptitude n'a pas de temps de recharge",
+ "{0}: cooldown skipped": "{0} : temps de recharge ignoré",
  "Objectives": "Objectifs",
  "Pick at least one objective": "Choisissez au moins un objectif",
  "{0} is 0 now: it cannot be weighed against the other objectives. Optimise it by itself.": "{0} vaut 0 pour l'instant : impossible de le peser face aux autres objectifs. Optimisez-le seul.",
