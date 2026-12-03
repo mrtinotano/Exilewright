@@ -9892,17 +9892,81 @@ export function initScene(el, api) {
   };
   K.cone = K.sweep;
   K.herald = K.aura = K.meta = K.minion = K.field = K.toggle;
-  // Spear of Solaris: the spear lands at the target and hits its area, then its skybeam pulses there (its pulse part: its
-  // number of pulses, its delay) over Ignited Ground that expands to its +% area by the skill's end (its ground part)
+  // Spear of Solaris (solaris_spear.atl, spear_solarisspear; its tutorial video). You jump backwards over its use (its move
+  // from 0 to 2 s; how far is not in the data: 1 m, its video) and at its contact (0.937 s of its 2) throw your spear up
+  // (spearUp.pet: the spear and its ribbon for 0.6 s, sparks for 0.25-1.25 s, a glow for 0.55 s, embers on the ground for
+  // 1-4.75 s, smoke for 3 s and rings of smoke for 3.5-4 s); after its 0.6 s it comes down from 35 m at the target
+  // (spearDown.ao: landing 0.2475 s into its 0.255; the spear, its ribbon, sparks, a glow on the ground for 1 s) and hits
+  // its area (spear_Impact_AOE: spikes 0.075-0.175 s, sparks 0.1-0.3 s, a ring 0.3 s, a push 0.25 s, a half-sphere blast
+  // 0.4 s, a flash 0.25 s, a fire shockwave 0.2 s, fire waves 0.45-0.8 s, flames 0.225-0.675 s, smoke 1.25-2 s); its skybeam
+  // gathers there for 1.25 s (spearCharge 1.25 s, solarBeam_ChargeUp: its core and whirl, sparks, smoke) and pulses its
+  // number of times at its delay (its pulse part) over Ignited Ground that expands to its +% area by the end (its ground
+  // part): the beam (beamAura, beamCore, its helix, flames on the ground 0.45-1 s) and each pulse a ring for 0.3 s and a
+  // half-sphere for 0.4 s (beamPulses), the ground cracked for 8 s; it ends (solarBeam_End) in flames for 1.8-2.2 s and
+  // sparks. note: the beam's width and the counts and sizes the scene's
+  const SOS = { spear: 0xffbe7c, ribbon: 0xffd289, spark: 0xffc859, glow: 0xffd385, blast: 0xffdfc4, wave: 0xff9c59, flame: 0xffa55b,
+    ring: 0xffd6aa, aura: 0xff6100, core: 0xffe2bd, beam: 0xffcb00, crack: 0xffd1b1, gflame: 0xffaf5b, pulse: 0xffc17c, smoke: 0x2c2926, up: 35 };
+  const SOT2 = { contact: .937, len: 2, up: .6, down: .2475, charge: 1.25, hop: 1 };
   K.solaris = S => {
-    const c = { x: S.at.x, z: S.at.z }, X = partOf(S, 'SpearOfSolarisPulsePlayer'), Y = partOf(S, 'SpearOfSolarisGroundPlayer');
-    lob(fx.arrow(S.el), hand(), V(c.x, .1, c.z), .5, 4, () => {
-      boom(c, S.A, S); shake = .4; if (!X) return;
+    const c = { x: S.at.x, z: S.at.z }, X = partOf(S, 'SpearOfSolarisPulsePlayer'), Y = partOf(S, 'SpearOfSolarisGroundPlayer'), U = useTime(S);
+    move = { from: { x: pp.x, z: pp.z }, to: { x: pp.x - S.dx * SOT2.hop, z: pp.z - S.dz * SOT2.hop }, k: 0, dur: U, h: .3 };
+    later(SOT2.contact / SOT2.len * U, () => { sosUp(); later(SOT2.up, () => sosDown(c, () => {
+      sosImpact(c, S.A); area(c, S.A, S); shake = .4; if (!X) return;
       const xs = X.dmg.stats, n = xs.solaris_spear_number_of_pulses || 1, every = (xs.solaris_spear_pulse_delay_ms || 200) / 1000, dur = n * every;
-      const gx = Y?.dmg.stats['solaris_spear_ground_expands_to_+%_final_by_skill_end'] || 0; if (Y) ground('burning', c, X.A, dur, Y, { per: gx / dur, max: gx });
-      for (let k = 0; k < n; k++) later(k * every, () => { fx.pillar(c, X.A * .4, 14, 'gold', .2); boom(c, X.A, X, { soft: true }); });
-    }, { trail: 'fire' });
+      sosCharge(c);
+      later(SOT2.charge, () => {
+        const gx = Y?.dmg.stats['solaris_spear_ground_expands_to_+%_final_by_skill_end'] || 0;
+        if (Y) ground('burning', c, X.A, dur, { ...Y, raw: Object.fromEntries(Object.entries(Y.dmg.hits).map(([e, [lo, hi]]) => [e, (lo + hi) / 2])) }, { per: gx / dur, max: gx });   // its Ignite from its ground part's own hit (raw)
+        sosBeam(c, X.A, dur);
+        for (let k = 0; k < n; k++) later(k * every, () => { sosPulse(c, X.A); area(c, X.A, X); });
+      });
+    })); });
   };
+  function sosUp() {
+    const h = hand(), q = { x: pp.x, y: .1, z: pp.z };
+    fx.streak(h.clone(), V(h.x, SOS.up, h.z), SOS.spear, SOT2.up, .06, 2.5); fx.streak(h.clone(), V(h.x, SOS.up, h.z), SOS.ribbon, SOT2.up, .12, 1.4);
+    fx.glow(h, 1.6, SOS.glow, .55, 2.4); fx.emit(16, { p: h, r: .2, v: 2, up: 2.5, life: rnd(.25, 1.25), size: .035, c: SOS.spark, c2: 'white', k: 2.6, g: 3, drag: 1 });
+    fx.emit(10, { p: q, r: .8, v: .3, up: .3, life: rnd(1, 4.75) * .5, size: .03, c: SOS.spark, c2: 'white', k: 2.2, drag: 1 });
+    fx.emit(8, { p: q, r: 1, v: .4, up: .1, life: rnd(3.5, 4) * .5, size: .5, grow: 1.6, c: SOS.smoke, smoke: true, a: .2, drag: 1.5 }); fx.emit(5, { p: q, r: .5, v: .3, up: .2, life: 3 * .5, size: .6, grow: 1.8, c: SOS.smoke, smoke: true, a: .2, drag: 1.5 });
+  }
+  function sosDown(c, land) {
+    const top = V(c.x, SOS.up, c.z), g = V(c.x, 0, c.z);
+    fx.streak(top, g, SOS.spear, SOT2.down, .07, 3); fx.streak(top, g, SOS.ribbon, SOT2.down, .14, 2);
+    fx.disc(c, 1.2, SOS.glow, 1, { a: .5, k: 2 }); later(SOT2.down, land);
+  }
+  function sosImpact(c, R) {
+    const q = { x: c.x, y: .3, z: c.z };
+    fx.spikes(c, R * .5, { n: 10, h: 1.2, w: .05, c: SOS.glow, dur: rnd(.075, .175) * 3 }); fx.emit(14, { p: q, r: .2, v: 4, up: 2, life: rnd(.1, .3), size: .04, c: SOS.spark, c2: 'white', k: 2.6, drag: 1.5 });
+    fx.ring(c, .2, R, SOS.ring, .3, { a: .8, k: 2.2 }); fx.ring(c, R * .4, R * 1.2, SOS.blast, .25, { a: .4, y: .3 }); fx.ball(q, R * .6, SOS.blast, .4, 2.4);
+    fx.glow({ x: c.x, y: .5, z: c.z }, R * 1.2, SOS.glow, .25, 2.6); fx.ring(c, .3, R * 1.1, SOS.wave, .2, { a: .7, k: 2.4, y: .1 });
+    fx.emit(10, { p: q, r: R * .5, v: 1, up: .8, life: rnd(.45, .8), size: .35, grow: .6, c: SOS.flame, c2: SOS.wave, k: 2, drag: 2 });
+    fx.emit(12, { p: q, r: R * .4, v: .6, up: 1.4, life: rnd(.225, .675), size: .3, grow: .5, c: SOS.flame, c2: SOS.glow, k: 2, drag: 2 });
+    fx.emit(6, { p: q, r: R * .5, v: .5, up: .3, life: rnd(1.25, 2) * .6, size: .6, grow: 1.8, c: SOS.smoke, smoke: true, a: .3, drag: 1.5 });
+  }
+  function sosCharge(c) {
+    const m = new THREE.Mesh(SOSB, fx.glowMat(SOS.core, 2.4, .8)); m.position.set(c.x, 0, c.z);
+    fx.add(m, SOT2.charge, k => { m.scale.set(.03 + .07 * k, 1, .03 + .07 * k); m.material.opacity = .6 * Math.min(1, k * 4); });
+    const t = new THREE.Mesh(SOSB, fx.glowMat(SOS.aura, 1.6, .3)); t.position.set(c.x, 0, c.z);
+    fx.add(t, SOT2.charge + .1, k => { t.rotation.y += .1; t.scale.set(.5 * k, .4, .5 * k); t.material.opacity = .25 * k; });
+    fx.add(new THREE.Group(), SOT2.charge, () => { if (Math.random() < .5) fx.emit(1, { p: { x: c.x, y: rnd(.2, 3), z: c.z }, r: .2, v: 1.5, up: 1, life: rnd(.125, 2) * .5, size: .03, c: SOS.spark, c2: 'white', k: 2.6, drag: 1 }); });
+    fx.emit(6, { p: { x: c.x, y: .2, z: c.z }, r: .4, v: .3, up: .3, life: rnd(1.25, 2) * .6, size: .5, grow: 1.6, c: SOS.smoke, smoke: true, a: .25, drag: 1.5 });
+  }
+  const SOSB = new THREE.CylinderGeometry(1, 1, 12, 20, 1, true).translate(0, 6, 0);
+  function sosBeam(c, R, dur) {
+    const a = new THREE.Mesh(SOSB, fx.glowMat(SOS.aura, 1.4, .25)), b = new THREE.Mesh(SOSB, fx.glowMat(SOS.core, 2.2, .7));
+    a.position.set(c.x, 0, c.z); b.position.set(c.x, 0, c.z); a.scale.set(R * .35, 1, R * .35); b.scale.set(R * .12, 1, R * .12);
+    const fade = k => Math.min(1, (1 - k) * dur / .3);
+    fx.add(a, dur, k => { a.material.opacity = .25 * fade(k) * rnd(.85, 1); });
+    fx.add(b, dur, k => { b.material.opacity = .7 * fade(k) * rnd(.8, 1); b.rotation.y += .2;
+      if (Math.random() < .6) fx.emit(1, { p: { x: c.x, y: .1, z: c.z }, r: R * .5, v: .5, up: 1.5, life: rnd(.45, 1), size: .3, grow: .5, c: SOS.gflame, c2: SOS.flame, k: 2, drag: 2 }); });
+    fx.disc(c, R * 1.1, SOS.crack, 8, { tex: 'cracks', a: .55, hold: .8, k: 1.6 });
+    later(dur, () => { const q = { x: c.x, y: .3, z: c.z };
+      fx.emit(12, { p: q, r: R * .5, v: .6, up: 1, life: rnd(1.8, 2.2) * .5, size: .3, grow: .5, c: SOS.gflame, c2: SOS.flame, k: 2, drag: 2 });
+      fx.emit(16, { p: { x: c.x, y: 1.5, z: c.z }, r: .4, v: 1.5, up: 1.5, life: rnd(.115, 5) * .4, size: .035, c: SOS.spark, c2: 'white', k: 2.6, g: 1, drag: 1 }); });
+  }
+  function sosPulse(c, R) {
+    fx.ring(c, .3, R, SOS.pulse, .3, { a: .7, k: 2.2, y: .1 }); fx.ball({ x: c.x, y: 0, z: c.z }, R * .7, SOS.pulse, .4, 2);
+  }
   // Walking Calamity: for its duration meteors fall on the enemies around you at its interval, more often per enemy in its
   // area after the first (its +% each, up to its cap), every so many a large one (its part) not on the same enemy within
   // its time; you gain its % of damage as fire and its Rage regeneration
