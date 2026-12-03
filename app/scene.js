@@ -14730,6 +14730,29 @@ export function initScene(el, api) {
     if (DFW && c.deflect) c = { ...c, deflect: { ...c.deflect, inc: c.deflect.inc + DFW / 100 } };
     return c;
   }
+  // Sorcery Ward's look (spells/ascendancy_classes/witchhunter, the Witchhunter's MagicalAegis): each hit it takes a
+  // half-sphere over you for 0.5 s towards the hit, coloured by its damage type (ward_impact_*: their materials' LUTs);
+  // depleted, it breaks (ward_break.pet): shards for 0.1-0.35 s, a flash for 0.3 s, embers for 1.5-4 s and snow for
+  // 1.5-2.5 s; full again, a sphere round you for 1.2 s (ward_recharge.pet). note: the cold and lightning impacts' files
+  // name the fire one's material, their own (ward_impact_cold_r, _lightning_r) taken for their colour; sizes and counts
+  // the scene's
+  const SWC = { fire: 0xffa150, cold: 0xbcdaff, lightning: 0xbcc4ff, physical: 0xffd195, chaos: 0x6d50ff, recharge: 0xd3d8ff, flash: 0xcde1ff, shard: 0xbcdaff, snow: 0xcbe2ff, ember: 0xffe7e7 };
+  const SWH = new THREE.SphereGeometry(1, 18, 8, 0, TAU, 0, Math.PI / 2), SWS = new THREE.SphereGeometry(1, 18, 12);
+  function swImpact(el, from) {
+    const m = new THREE.Mesh(SWH, fx.glowMat(SWC[el] || SWC.fire, 1.6, .6)); m.position.set(pp.x, 1, pp.z);
+    m.lookAt(from.x, 1, from.z); m.rotateX(Math.PI / 2);   // its dome towards the hit
+    fx.add(m, .5, k => { m.scale.setScalar(.85 * (1 + k * .15)); m.material.opacity = .6 * (1 - k); });
+  }
+  function swBreak() {
+    const q = { x: pp.x, y: 1, z: pp.z };
+    fx.glow(q, 2, SWC.flash, .3, 2); fx.emit(14, { p: q, r: .5, v: 3, up: 1, life: rnd(.1, .35), size: .06, c: SWC.shard, c2: 'white', k: 2.2, drag: 1 });
+    fx.emit(16, { p: q, r: .6, v: .8, up: .6, life: rnd(1.5, 4) * .5, size: .03, c: SWC.ember, c2: SWC.flash, k: 2.4, g: -.2, drag: 1 });
+    fx.emit(14, { p: q, r: .6, h: .8, v: .5, up: .3, life: rnd(1.5, 2.5) * .5, size: .03, c: SWC.snow, c2: 'white', k: 2.2, g: .5, drag: 1 });
+  }
+  function swRecharge() {
+    const m = new THREE.Mesh(SWS, fx.glowMat(SWC.recharge, 1.4, .4)); m.position.set(pp.x, 1, pp.z);
+    fx.add(m, 1.2, k => { m.position.set(pp.x, 1, pp.z); m.scale.setScalar(.9 + k * .1); m.material.opacity = .4 * Math.sin(Math.PI * Math.min(1, k * 1.5 + .1)) * (1 - k); });
+  }
   function struck(d) {
     if (pacified(d)) return;
     const a = d.atk; let c = defNow();
@@ -14782,7 +14805,7 @@ export function initScene(el, api) {
     for (const el in AH) {
       if (Math.random() * 100 < (OR.avoidDmg?.[el] || 0)) continue;   // Perfidy: that type of the hit avoided
       const [lo, hi] = AH[el]; let got = playerTakes(c, el, raw[el] = Math.max(0, (lo + rollOf(el) * (hi - lo)) * cm * ALT + (el === 'physical' ? flat : 0)), true, true, a.pen) * TW;
-      if (me.aegis > 0 && (ELEM.includes(el) || SE.wardAll)) { const k = Math.min(me.aegis, got); me.aegis -= k; got -= k; me.aegisAt = time; }   // Sorcery Ward (Ceremonial Ablution: physical and chaos too)
+      if (me.aegis > 0 && (ELEM.includes(el) || SE.wardAll)) { const k = Math.min(me.aegis, got); me.aegis -= k; got -= k; me.aegisAt = time; swImpact(el, d.pos); if (me.aegis <= 0) swBreak(); }   // Sorcery Ward (Ceremonial Ablution: physical and chaos too)
       if (el === 'physical' && IW) me.iron = Math.min(IW.warding_steel_maximum_stored_mitigated_physical_damage, (me.iron || 0) + (raw[el] - got) * IW['warding_steel_gains_%_of_damage_from_mitigated_physical_damage'] / 100);   // Iron Ward
       if (AD && ELEM.includes(el)) got *= (1 + AD.less / 100) * (1 + AD.per * me.adapt.filter(u => u.el === el).length / 100);   // Adaptations: less of a type per matching one
       dealt[el] = got; total += got; if (el === 'chaos') chaos += got; if (got > best) { best = got; top = el; }
@@ -15293,7 +15316,11 @@ export function initScene(el, api) {
       me.swarmAt = time; limit(o => o.kind === RS.name, tmpN(rs.ravenous_swarm_maximum_swarm_count)); minion(RS, around(pp, 1), durOf(RS), { kind: RS.name, look: rvLook() });
     }
     const SW = onS('Sorcery Ward')?.dmg.stats, GD = onS('Ghost Dance')?.dmg.stats;
-    if (!SW) me.aegis = 0; else if (time - (me.aegisAt ?? -99) >= SW.aegis_recharge_delay_ms / 1000) me.aegis = ((c.armour || 0) + (c.evasion || 0)) * SW['aegis_unique_shield_max_value_from_%_armour_evasion'] / 100;
+    if (!SW) me.aegis = 0; else if (time - (me.aegisAt ?? -99) >= SW.aegis_recharge_delay_ms / 1000) {
+      const A = ((c.armour || 0) + (c.evasion || 0)) * SW['aegis_unique_shield_max_value_from_%_armour_evasion'] / 100;
+      if (me.aegisAt != null && me.aegis < A) swRecharge();   // back to full after a hit (not as it is turned on)
+      me.aegis = A;
+    }
     if (!GD) me.ghost = 0; else {
       me.ghost = Math.min(GD.ghost_dance_max_stacks, (me.ghost || 0) + dt * 1000 / GD.base_cooldown_modifiable_repeat_interval_ms);
       if (time - (me.ghostAt ?? -99) <= RECENT) me.es = gain(me.es, me.maxE, (c.evasion || 0) * GD['skill_base_ghost_dance_grants_%_evasion_as_es_regeneration_per_minute_if_have_lost_ghost_dance_shroud_recently'] / 100 / 60 * dt);
