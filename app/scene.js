@@ -6560,6 +6560,46 @@ export function initScene(el, api) {
       }, o), o);
     });
   }
+  // a persistent minion's own options, as summoned or Revived
+  function minionOpts(S) {
+    const k = S.name;
+    return k === 'Azmerian Wolf' ? { look: wolfLook() } : k === 'Wolf Pack' ? { look: wolfLook(WOLFC, 1.2, wolfIn) } : k === 'Cackling Companions' ? { look: hyenaLook(S) } : k === 'Manifest Weapon' ? { look: mwLook(S) } : k === 'Mist Raven' ? { look: ravenLook(S) } : k === 'Rhoa Mount' ? { look: rhoaLook() } : k === 'Skeletal Arsonist' ? { bomb: arsBomb } : k === 'Skeletal Brute' ? { brute: true } : k === 'Skeletal Cleric' ? { idle: true } : k === 'Skeletal Frost Mage' ? { bomb: fmShard } : k === 'Skeletal Storm Mage' ? { chains: djScale(monSkill('ArcSkeletonMageMinion').sets[0], 'number_of_chains', S.dmg.stats), arc: true } : {};
+  }
+  // Skeletal Storm Mage (its text, its monster's skills: monsters.json). Each Mage casts Arc: lightning to the enemy,
+  // Chaining on to its number of others (chain, Arc's look). Used again while they are out, the gem Commands the Mage
+  // nearest your target, off its 5 s cooldown: Death Storm, a bolt of lightning on every fallen Skeleton (one waiting to
+  // Revive, where it fell) within its 2 m of your target, each hitting for its lightning damage over its 2 m and leaving
+  // Shocked Ground there for its 6 s. Its look: the Mage's staff charging blue for 1.5 s with sparks drawn in for
+  // 0.4-0.6 s (death_storm_surge.pet), its bolt rising (death_storm_upwards.pet: a pull for 0.6-0.8 s, a streak up for
+  // 0.35 s, a glow for 0.3 s, sparks for 1.5-3 s); on each fallen one (skeleton_death_storm.pet) a bolt dropping for
+  // 0.15-0.55 s, a flare for 0.08 s, a glow for 0.165 s, a cone for 0.18-0.24 s, a blur for 0.25 s, a sphere and shimmer for
+  // 0.5 s, a ring for 0.47-0.53 s and sparks for 1.5-3 s. note: the bolts at the end of your Command's use time; Arc's
+  // pulses off Shocked enemies (its player's text) are not in its monster's data, so none; its fallen Skeletons' remains
+  // are not drawn; the counts and sizes are the scene's
+  const DST = { charge: 0x6c85ff, pull: 0x959fff, bolt: 0xa0acff, cone: 0x7c90ff, hot: 0xdadeff, ring: 0x7e97ff, spark: 0xffe7e7 };
+  function smStorm(S) {
+    const c = S.at || cursor, at = { x: c.x, z: c.z }, X = monSkill('DeathStormSkeletonStormMageMinion'), K = X.sets[0].const, H = S.dmg.storm;
+    const e = objs.filter(o => o.minion && !o.dead && o.ofS === S.name && !(time < o.stormAt)).sort((a, b) => dist(a.pos, at) - dist(b.pos, at))[0];
+    if (!e || !H) return;
+    e.stormAt = time + X.cooldown;
+    const w = S.dmg.useTime ?? X.cast, q = () => ({ x: e.pos.x, y: 1.6, z: e.pos.z });
+    fx.glow(q(), .4, DST.charge, w, 2.4); fx.emit(10, { p: q(), r: .5, v: -1, life: rnd(.4, .6), size: .025, c: DST.spark, c2: DST.charge, k: 2.4, drag: 1 });
+    later(w, () => {
+      if (e.dead) return;
+      const R = K.active_skill_base_area_of_effect_radius / 10, r = K.active_skill_base_secondary_area_of_effect_radius / 10;
+      const Y = { ...S, src: 'minionHit', ...hitEls(H), mult: 1, gm: 1, dmg: { ...S.dmg, hits: H, trig: [] } }, top = q();
+      fx.bolt(V(top.x, top.y, top.z), V(top.x, 9, top.z), DST.pull, rnd(.6, .8) * .5, .05, .4); fx.glow(top, .5, DST.hot, .3, 2.6);
+      fx.emit(8, { p: top, r: .2, v: 1, up: 2, life: rnd(1.5, 3) * .4, size: .025, c: DST.spark, c2: DST.charge, k: 2.4, drag: 1.2 });
+      for (const f of me.fallen) if (f.pos && dist(f.pos, at) <= R && api.info(onS(f.name)?.g || {})?.gem?.types?.includes('CreatesSkeletonMinion')) {
+        const p = { x: f.pos.x, z: f.pos.z }, m = { x: p.x, y: .6, z: p.z };
+        fx.bolt(V(p.x + rnd(-.3, .3), 9, p.z + rnd(-.3, .3)), V(p.x, .05, p.z), DST.bolt, rnd(.15, .55), .07, .35); fx.bolt(V(p.x, 9, p.z), V(p.x, .05, p.z), 'white', .15, .025, .3);
+        fx.glow(m, r * .5, DST.hot, .165, 2.8); fx.flash(m, DST.cone, 10, .08, 4 + r); fx.pillar(p, r * .25, 2.5, DST.cone, rnd(.18, .24), 2);
+        fx.ball(m, r * .45, DST.cone, .5, .8); fx.ring(p, .2, r, DST.ring, rnd(.47, .53), { a: .8, k: 2.4 });
+        fx.emit(16, { p: m, r: .2, v: r * 1.5, up: 1.5, life: rnd(1.5, 3) * .4, size: .025, c: DST.spark, c2: DST.charge, k: 2.4, g: 3, drag: 1.2 });
+        area(p, r, Y); ground('shocked', p, r, K.base_skill_effect_duration / 1000, Y);
+      }
+    });
+  }
   function minion(S, p, life, o = {}) {
     // a minion with the damage of its own (calc.js minionOf) attacks at its speed; else the scene's half hit every 1.1 / 1.5 s.
     // o.attacks: it is gone after that many; o.chains: its hit chains to that many more enemies. With its life (calc.js
@@ -6620,8 +6660,8 @@ export function initScene(el, api) {
           if (SP) { const w = SP.blow(e, d, MX, k); if (w) wait = w; }
           else if (o.bomb) o.bomb(e, d, MX);
           else if (o.brute && !(time < e.bbAt)) { e.bbAt = time + monSkill('BoneshatterBruteMinion').cooldown; brStrike(e, d, MX); }
-          else if (ranged) shoot(MX, e.pos, (d.pos.x - e.pos.x) / k, (d.pos.z - e.pos.z) / k, { speed: 14, range: 13 });
-          else if (o.chains) chain(V(e.pos.x, 1, e.pos.z), d, MX, o.chains);
+          else if (ranged && !o.chains) shoot(MX, e.pos, (d.pos.x - e.pos.x) / k, (d.pos.z - e.pos.z) / k, { speed: 14, range: 13 });
+          else if (o.chains) chain(V(e.pos.x, 1, e.pos.z), d, o.arc ? { ...MX, arcBeam: true } : MX, o.chains);   // a Skeletal Storm Mage's Arc
           else { if (o.look) o.look.hit(e, d); else fx.sector(e.pos, d.pos.x - e.pos.x, d.pos.z - e.pos.z, 1.3, .8, S.el, .16, { a: .7 }); hit(d, o.more || e.rage ? { ...MX, mult: MX.mult * (o.more ? o.more(d) : 1) * (1 + (e.rage || 0) / 100) } : MX); if (e.enraged) rvRage(e, S.dmg.reaver); }   // Rage: 1% more attack damage per Rage (keywords.json)
           if (o.attacks && --o.attacks <= 0) e.dead = true;
         }
@@ -8667,6 +8707,7 @@ export function initScene(el, api) {
       if (tog[k] && k === 'Skeletal Brute') return brRoar(S);   // Skeletal Brute: used again, its Command (brRoar)
       if (tog[k] && k === 'Skeletal Frost Mage') return fmArmour(S);   // Skeletal Frost Mage: used again, its Command (fmArmour)
       if (tog[k] && k === 'Skeletal Sniper') return snGas(S);   // Skeletal Sniper: used again, its Command (snGas)
+      if (tog[k] && k === 'Skeletal Storm Mage') return smStorm(S);   // Skeletal Storm Mage: used again, its Command (smStorm)
       if (tog[k] && k === 'Skeletal Reaver') return rvEnrage(S);   // Skeletal Reaver: used again, its Command (rvEnrage)
       if (tog[k] && k === 'Savage Fury' && me.wild > 0) return frenzy(S);   // Savage Fury: used with Fury, its frenzy
       if (tog[k]) { untoggle(k); say(t('{0} off', S.label), 'dust'); return; }
@@ -8684,7 +8725,7 @@ export function initScene(el, api) {
         if (per.hit && st.cast_lightning_spell_on_hit_gain_X_centienergy_per_monster_power_on_hit) { per.melee_hit = per.hit; delete per.hit; }   // Thundergod's Wrath: on Melee Hit (its text)
         if (T.per) gainEnergy(T, 0);   // its maximum from the start (the buff shows its Energy as a % of it)
       }
-      else if (S.kind === 'minion' && !['skill_raging_spirits_max_per_action', 'max_azmerian_swarms', 'maximum_corpse_beetles_allowed', 'base_number_of_verisium_runes_allowed', 'ravenous_swarm_maximum_swarm_count'].some(k => S.dmg?.stats?.[k])) for (let i = 0; i < (k === 'Rhoa Mount' || k === 'Spectre: {0}' || k === 'Soul Crystal: {0}' || S.dmg.cmd ? 1 : S.dmg.stats?.skill_wolf_pack_size || S.dmg.stats?.skill_hyena_cackle_size || S.dmg.stats?.skill_desired_amount_override || 2); i++) T.objs.push(minion(S, { x: pp.x + rnd(-1.5, 1.5), z: pp.z + rnd(-1.5, 1.5) }, Infinity, k === 'Azmerian Wolf' ? { look: wolfLook() } : k === 'Wolf Pack' ? { look: wolfLook(WOLFC, 1.2, wolfIn) } : k === 'Cackling Companions' ? { look: hyenaLook(S) } : k === 'Manifest Weapon' ? { look: mwLook(S) } : k === 'Mist Raven' ? { look: ravenLook(S) } : k === 'Rhoa Mount' ? { look: rhoaLook() } : k === 'Skeletal Arsonist' ? { bomb: arsBomb } : k === 'Skeletal Brute' ? { brute: true } : k === 'Skeletal Cleric' ? { idle: true } : k === 'Skeletal Frost Mage' ? { bomb: fmShard } : {}));
+      else if (S.kind === 'minion' && !['skill_raging_spirits_max_per_action', 'max_azmerian_swarms', 'maximum_corpse_beetles_allowed', 'base_number_of_verisium_runes_allowed', 'ravenous_swarm_maximum_swarm_count'].some(k => S.dmg?.stats?.[k])) for (let i = 0; i < (k === 'Rhoa Mount' || k === 'Spectre: {0}' || k === 'Soul Crystal: {0}' || S.dmg.cmd ? 1 : S.dmg.stats?.skill_wolf_pack_size || S.dmg.stats?.skill_hyena_cackle_size || S.dmg.stats?.skill_desired_amount_override || 2); i++) T.objs.push(minion(S, { x: pp.x + rnd(-1.5, 1.5), z: pp.z + rnd(-1.5, 1.5) }, Infinity, minionOpts(S)));
       // (Alchemist's Boon, Align Fate: nothing on you while they are on, as the game's: only what they do, fx.boon, visage)
       else if (S.kind === 'herald');   // their look: their weapons' embers, blood, frost, venom and sparks (hoaBurst, hobBurst, hoiBurst, hpSpread, hotBolt); the Royal Queen's buff (atziri_herald) has none, only Herald of Blood's explosion
       // Heart of Ice: a frosted ring round your Presence (aura_chilling.pet's one ring, its colour 1.3 / 1.58 / 2)
@@ -11278,7 +11319,7 @@ export function initScene(el, api) {
     me.volPower = { n: me.vol, until: time + VOLATILITY.time }; me.vol = Math.random() * 100 < (sheet().volRefresh || 0) ? me.vol : 0; me.volAt = time; };   // Volatility explodes (keywords.json Volatility)
   const gainVol = n => { me.vol = Math.min(sheet().volMax || VOLATILITY.max, (me.vol || 0) + n); me.volAt = time; };   // Volatility on you, up to its most, its fuse anew
   function fallen(S, e) {
-    me.fallen.push({ name: S.name, life: e.segs[0].max });
+    me.fallen.push({ name: S.name, life: e.segs[0].max, pos: { x: e.pos.x, z: e.pos.z } });   // pos: where it fell (Death Storm)
     const EH = me.maxM * (S.dmg?.sum?.['recoup_mana_%_on_minion_death'] || 0) / 100, RT = sheet().recoup?.time || 8; if (EH > 0) me.recoup.push({ k: 'mana', left: EH, rate: EH / RT });   // Essence Harvest: its % of your maximum mana Recouped
     const RS = sheet().resummon, SC = S.dmg?.minionUndead ? onS('Sacrifice')?.dmg.stats['harvester_minion_resummon_speed_+%_final'] || 0 : 0;   // Sacrifice: undead ones Revive more slowly
     const FR = RS.friends && e.companion && objs.every(o => !o.minion || o.dead || o.companion) ? RS.friends : 0;   // Lifelong Friend: faster if all your minions are Companions
@@ -11476,7 +11517,7 @@ export function initScene(el, api) {
       const i = time < (o.revNext ??= time + every) ? -1 : me.fallen.findIndex(f => api.info(onS(f.name)?.g || {})?.gem?.types?.includes('CreatesSkeletonMinion'));
       if (i >= 0) {
         const [f] = me.fallen.splice(i, 1), X = onS(f.name), p = around(o.pos, 1.5); o.revNext = time + every; o.healNext = time + RV.cast;
-        later(RV.cast, () => { if (!tog[f.name]) return; clrRevive(p); tog[f.name].objs.push(Object.assign(minion(X, p, Infinity), { revAt: time, immune: time + (C.dmg.stats.skeletal_cleric_revived_skeletons_immune_for_X_ms || 0) / 1000 })); });   // at the end of its use time
+        later(RV.cast, () => { if (!tog[f.name]) return; clrRevive(p); tog[f.name].objs.push(Object.assign(minion(X, p, Infinity, minionOpts(X)), { revAt: time, immune: time + (C.dmg.stats.skeletal_cleric_revived_skeletons_immune_for_X_ms || 0) / 1000 })); });   // at the end of its use time
         continue;
       }
       if (!per || time < (o.healNext ?? 0)) continue;
@@ -11501,7 +11542,7 @@ export function initScene(el, api) {
   // the fallen minions Revived, in their order, up to n total maximum life of theirs
   function reviveFallen(n) {
     let used = 0, k = 0;
-    me.fallen = me.fallen.filter(f => { const X = onS(f.name); if (!X || f.life > n - used) return !!X; used += f.life; k++; tog[f.name].objs.push(Object.assign(minion(X, around(pp, 1.5), Infinity), { revAt: time })); return false; });
+    me.fallen = me.fallen.filter(f => { const X = onS(f.name); if (!X || f.life > n - used) return !!X; used += f.life; k++; tog[f.name].objs.push(Object.assign(minion(X, around(pp, 1.5), Infinity, minionOpts(X)), { revAt: time })); return false; });
     me.life = Math.min(me.maxL, me.life + me.maxL * k * sheet().reviveLife / 100);   // the tree's life per minion Revived
     return { used, k };
   }

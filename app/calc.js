@@ -1897,6 +1897,8 @@ export function skill(g, b, treeGear) {
     const x = si => minionOf(st, gsum, fin, mid, attributes(sum, b?.asc), wAdd, 'GasShotSkeletonSniperMinion', si)?.hits;
     out.sniper = { impact: x(0), cloud: x(1), blast: x(2) };
   }
+  // Skeletal Storm Mage: the Death Storm its gem Commands
+  if (g.name === 'Skeletal Storm Mage' && mn) out.storm = minionOf(st, gsum, fin, mid, attributes(sum, b?.asc), wAdd, 'DeathStormSkeletonStormMageMinion')?.hits;
   // a Spectre (Bind Spectre's monster) uses every skill of its monster that deals damage, each with its own hits, speed
   // (its cooldown) and how it reaches (enemies.js attackOf: melee, slam, projectile, bolt, area). note: the DPS shown is
   // its first skill's; how often the game's monster picks each skill is not in the data (the scene picks at random among those off cooldown)
