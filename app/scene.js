@@ -7000,8 +7000,7 @@ export function initScene(el, api) {
       const f = formOf(c); if (f !== form) { form = f; dye(true); eyes.forEach(m => m.material.color.set(SVF[f].eye)); svShift(e.pos, SVF[f]); }
       if (X.dmg?.cooldown) ready[k] = time + X.dmg.cooldown / 1000;
       G.act(clipOf(X.P, X.kind, G.family()), .5);
-      const at = { x: d.pos.x, z: d.pos.z };
-      asImage(e.pos, () => use(i, { at, src: 'minionHit', here: true, ...hitEls(c.hits), mult: 1, gm: 1, dmg: { ...X.dmg, hits: c.hits, trig: [] } }));
+      asImage(e.pos, () => use(i, { at: { x: d.pos.x, z: d.pos.z }, src: 'minionHit', here: true, ...hitEls(c.hits), mult: 1, gm: 1, dmg: { ...X.dmg, hits: c.hits, trig: [] } }));
       return w * S.dmg.speed / c.speed;
     };
     return { look, bomb };
