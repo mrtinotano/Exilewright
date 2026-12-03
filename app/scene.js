@@ -4885,11 +4885,15 @@ export function initScene(el, api) {
     const L = SUND[el], q = { x: p.x, y: .6, z: p.z };
     fx.glow(q, R * .9, L.flash, .15, 3); fx.flash(q, L.flash, 30 + R * 12, .3, 8 + R * 3); shake = Math.max(shake, Math.min(.35, R * .1));
     fx.ring(p, R * .2, R, L.ring, .5, { a: .8 }); later(.05, () => fx.ring(p, .1, R * .7, L.ring, .3, { k: 2.6 })); fx.ball(q, R * .45, L.glow, .5, 2);
+    if (el === 'fire') later(.05, () => fx.emit(128, { p: q, r: .2, v: R * 3, up: 2.5, life: rnd(1, 2), size: .04, c: L.spark, c2: 'white', k: 2.6, g: 5, drag: 1.5 }));
+    else elDebris(p, q, R, L, el, 32);
+  }
+  // Sunder's and Snap's cold snow, lightning sparks and bolts dropping (n of them)
+  function elDebris(p, q, R, L, el, n) {
     if (el === 'cold') fx.emit(128, { p: q, r: R * .4, v: R * 1.5, up: 1, life: rnd(1.5, 2.5), size: .05, c: L.spark, c2: 'white', g: 1, drag: 1.5 });
-    else if (el === 'fire') later(.05, () => fx.emit(128, { p: q, r: .2, v: R * 3, up: 2.5, life: rnd(1, 2), size: .04, c: L.spark, c2: 'white', k: 2.6, g: 5, drag: 1.5 }));
     else {
       fx.emit(64, { p: q, r: .3, v: R * 2, up: 1.5, life: rnd(1.5, 3), size: .04, c: L.spark, c2: 'white', k: 2.4, drag: 1.5 });
-      for (let i = 0; i < 32; i++) later(rnd(.2), () => { const a = rnd(TAU), r = R * rnd(.1, .9), x = p.x + Math.cos(a) * r, z = p.z + Math.sin(a) * r; fx.bolt(V(x, rnd(2, 3), z), V(x, .05, z), L.bolt, rnd(.15, .55), .03, .25); });
+      for (let i = 0; i < n; i++) later(rnd(.2), () => { const a = rnd(TAU), r = R * rnd(.1, .9), x = p.x + Math.cos(a) * r, z = p.z + Math.sin(a) * r; fx.bolt(V(x, rnd(2, 3), z), V(x, .05, z), L.bolt, rnd(.15, .55), .03, .25); });
     }
   }
   // Snap's blasts (elemental_snap/explosion_<el>.pet): a flash for 0.15 s, a blur for 0.2 s, a ring for 0.3 s (fire 0.25),
@@ -4903,12 +4907,8 @@ export function initScene(el, api) {
     fx.flash(q, L.flash, 30 + R * 12, .15, 8 + R * 3); fx.ball(q, R * .5, 'white', .2, .5); fx.ball(q, R * .45, L.flash, .35, 2);
     fx.ring(p, .2, R, L.ring, F ? .25 : .3, { a: .9, k: 2.6 }); fx.ring(p, R * .3, R * 1.1, L.wave, F ? .3 : .35, { a: .6, k: 2.2 });
     shake = Math.max(shake, Math.min(.35, R * .1));
-    if (el === 'cold') fx.emit(128, { p: q, r: R * .4, v: R * 1.5, up: 1, life: rnd(1.5, 2.5), size: .05, c: L.spark, c2: 'white', g: 1, drag: 1.5 });
-    else if (F) fx.emit(96, { p: q, r: .2, v: R * 3, up: 2.5, life: rnd(.5, 1.5), size: .04, c: L.spark, c2: 'white', k: 2.6, g: 5, drag: 1.5 });
-    else {
-      fx.emit(64, { p: q, r: .3, v: R * 2, up: 1.5, life: rnd(1.5, 3), size: .04, c: L.spark, c2: 'white', k: 2.4, drag: 1.5 });
-      for (let i = 0; i < 24; i++) later(rnd(.2), () => { const a = rnd(TAU), r = R * rnd(.1, .9), x = p.x + Math.cos(a) * r, z = p.z + Math.sin(a) * r; fx.bolt(V(x, rnd(2, 3), z), V(x, .05, z), L.bolt, rnd(.15, .55), .03, .25); });
-    }
+    if (F) fx.emit(96, { p: q, r: .2, v: R * 3, up: 2.5, life: rnd(.5, 1.5), size: .04, c: L.spark, c2: 'white', k: 2.6, g: 5, drag: 1.5 });
+    else elDebris(p, q, R, L, el, 24);
   }
   // Elemental Storm (the Stormweaver's Tempest Caller): a spell critical hit triggers it, within its cooldown: a stationary
   // storm at the enemy for its duration, of the hit's highest elemental damage type (none from a hit with no elemental
