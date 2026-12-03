@@ -9905,7 +9905,7 @@ export function initScene(el, api) {
   // half-sphere for 0.4 s (beamPulses), the ground cracked for 8 s; it ends (solarBeam_End) in flames for 1.8-2.2 s and
   // sparks. note: the beam's width and the counts and sizes the scene's
   const SOS = { spear: 0xffbe7c, ribbon: 0xffd289, spark: 0xffc859, glow: 0xffd385, blast: 0xffdfc4, wave: 0xff9c59, flame: 0xffa55b,
-    ring: 0xffd6aa, aura: 0xff6100, core: 0xffe2bd, beam: 0xffcb00, crack: 0xffd1b1, gflame: 0xffaf5b, pulse: 0xffc17c, smoke: 0x2c2926, up: 35 };
+    ring: 0xffd6aa, aura: 0xff6100, core: 0xffe2bd, crack: 0xffd1b1, gflame: 0xffaf5b, pulse: 0xffc17c, smoke: 0x2c2926, up: 35 };
   const SOT2 = { contact: .937, len: 2, up: .6, down: .2475, charge: 1.25, hop: 1 };
   K.solaris = S => {
     const c = { x: S.at.x, z: S.at.z }, X = partOf(S, 'SpearOfSolarisPulsePlayer'), Y = partOf(S, 'SpearOfSolarisGroundPlayer'), U = useTime(S);
