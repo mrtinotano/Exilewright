@@ -7017,11 +7017,24 @@ export function initScene(el, api) {
       const dx = l > .1 ? (pp.x - c.x) / l : -S.dx, dz = l > .1 ? (pp.z - c.z) / l : -S.dz;
       later(FOV.back[0] * k, () => { move = { from: { x: pp.x, z: pp.z }, to: { x: pp.x + dx * FOV.away, z: pp.z + dz * FOV.away }, k: 0, dur: (FOV.back[1] - FOV.back[0]) * k, h: .8, seen: new Set() }; });
     }
-    later(FOV.contact * k, () => {
-      const m = fx.orb(VCM.flame, .45);
-      lob(m, V(c.x + 3, 14, c.z - 2.5), V(c.x, .3, c.z), st.comet_fall_time_ms / 1000, 0, () => vcImpact(c, R, S), { trail: VCM.ribbon, big: true,
-        each: () => { if (Math.random() < .7) fx.emit(1, { p: m.position, r: .3, v: .5, life: rnd(.25, 1.25) * .5, size: .05, c: 'white', c2: VCM.flame, k: 2.4, drag: 1 }); } });
-    });
+    later(FOV.contact * k, () => vcFall(c, st.comet_fall_time_ms / 1000, () => vcImpact(c, R, S)));
+  }
+  // its comet as in play (a build's video, 0.5): a long cyan streak with a white core slanting down from the sky, its
+  // head a bright glow trailing embers, the streak fading 0.3 s after it lands. note: the slant (about 35 degrees off
+  // the vertical, from any side) and the streak's length and widths are the video's, by eye; not in the data
+  const VC_TRAIL = new THREE.CylinderGeometry(.03, .3, 1, 10, 1, true).translate(0, .5, 0);
+  function vcFall(c, T, land) {
+    const a = rnd(TAU), sl = V(Math.cos(a) * .7, 1, Math.sin(a) * .7).normalize(), L = 11, g = new THREE.Group();
+    const mk = (col, w) => { const m = new THREE.Mesh(VC_TRAIL, fx.glowMat(col, 2, 0)); m.quaternion.setFromUnitVectors(V(0, 1, 0), sl); m.scale.set(w, 1, w); g.add(m); return m; };
+    const outer = mk(VCM.ribbon, .8), core = mk('white', .3);
+    let hit = false;
+    thing(g, T + .3, { tick(dt, e) {
+      const t = e.s, d = L * (1 - Math.min(1, t / T)), out = t > T ? Math.max(0, 1 - (t - T) / .3) : 1, q = { x: c.x + sl.x * d, y: .3 + sl.y * d, z: c.z + sl.z * d };
+      g.position.set(q.x, q.y, q.z);
+      for (const [m, o] of [[outer, .35], [core, .8]]) { m.scale.y = 9; m.material.opacity = o * out; }
+      if (t <= T) { fx.glow(q, .9, VCM.core, .05, 3); if (Math.random() < .8) fx.emit(2, { p: q, r: .3, v: .5, life: rnd(.25, 1.25) * .5, size: .05, c: 'white', c2: VCM.flame, k: 2.4, drag: 1 }); }
+      if (!hit && t >= T) { hit = true; land(); }
+    }, off() { outer.material.dispose(); core.material.dispose(); } });
   }
   function vcImpact(c, R, S) {
     const p = { x: c.x, y: .4, z: c.z }, st = S.dmg?.stats || {};
