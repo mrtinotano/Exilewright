@@ -7025,15 +7025,14 @@ export function initScene(el, api) {
   const VC_TRAIL = new THREE.CylinderGeometry(.03, .3, 1, 10, 1, true).translate(0, .5, 0);
   function vcFall(c, T, land) {
     const a = rnd(TAU), sl = V(Math.cos(a) * .7, 1, Math.sin(a) * .7).normalize(), L = 11, g = new THREE.Group();
-    const mk = (col, w) => { const m = new THREE.Mesh(VC_TRAIL, fx.glowMat(col, 2, 0)); m.quaternion.setFromUnitVectors(V(0, 1, 0), sl); m.scale.set(w, 1, w); g.add(m); return m; };
+    const mk = (col, w) => { const m = new THREE.Mesh(VC_TRAIL, fx.glowMat(col, 2, 0)); m.quaternion.setFromUnitVectors(V(0, 1, 0), sl); m.scale.set(w, 9, w); g.add(m); return m; };
     const outer = mk(VCM.ribbon, .8), core = mk('white', .3);
-    let hit = false;
+    later(T, land);
     thing(g, T + .3, { tick(dt, e) {
       const t = e.s, d = L * (1 - Math.min(1, t / T)), out = t > T ? Math.max(0, 1 - (t - T) / .3) : 1, q = { x: c.x + sl.x * d, y: .3 + sl.y * d, z: c.z + sl.z * d };
       g.position.set(q.x, q.y, q.z);
-      for (const [m, o] of [[outer, .35], [core, .8]]) { m.scale.y = 9; m.material.opacity = o * out; }
+      for (const [m, o] of [[outer, .35], [core, .8]]) m.material.opacity = o * out;
       if (t <= T) { fx.glow(q, .9, VCM.core, .05, 3); if (Math.random() < .8) fx.emit(2, { p: q, r: .3, v: .5, life: rnd(.25, 1.25) * .5, size: .05, c: 'white', c2: VCM.flame, k: 2.4, drag: 1 }); }
-      if (!hit && t >= T) { hit = true; land(); }
     }, off() { outer.material.dispose(); core.material.dispose(); } });
   }
   function vcImpact(c, R, S) {
