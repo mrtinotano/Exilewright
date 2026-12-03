@@ -6332,6 +6332,71 @@ export function initScene(el, api) {
       off() { G?.dispose(); },
     };
   }
+  // Skeletal Arsonist (its text, its monster's skills: monsters.json). Each Arsonist attacks with Fire Bomb, a bomb lobbed
+  // at the enemy that explodes on hit over its radius (FireBombSkeletonMinion: 1.6 m, 70% of it to fire); landing on no
+  // enemy, after its base_skill_detonation_time (2 s); its Hidden burning ground lasts 0 s, so none. Used again while
+  // they are out, the gem Commands: the Arsonist nearest the minion you target (within the Command's
+  // command_minion_target_ally_search_radius of your cursor, 3 m) detonates it (Explosive Demise: its 3 s cooldown each,
+  // its attack ×3 all as fire, and 8% of the minion's life as fire: arsonist_destructive_link_%_of_life_as_fire_damage,
+  // over its 2.4 m); the minion dies and Revives as any. Its look: the bomb Explosive Grenade's shell burning its fuse
+  // (skeleton_grenade.ao: baseGrenade, grenadeMatch); its explosion (skeleton_grenade_explosion.pet) a flash for 0.245
+  // s, a ring wave for 0.5 s, a shimmer for 0.8 s, a ring of flame for 0.15 s (2 / 0.74 / 0.2), embers for 1.5-2.5 s
+  // and a scorch for 2-3 s; the minion marked red (death_bomb_mark.epk: its cross 1 / 0.25 / 0.2 and ring 1 / 0.44 /
+  // 0.4), then its blast (skeleton_death_bomb.pet) a force up for 0.8-0.9 s and streaks up for 0.6 s, a ring wave for
+  // 1 s, a shimmer for 1.1 s, a smoke shockwave for 0.35 s, wisps of blood for 0.5-2.5 s, sparks for 1-6 s, embers for
+  // 1.5-4 s, debris for 7-9 s, a ring of smoke for 8 s and the ground scorched for 6-10 s. note: the minion blows at the
+  // end of your Command's use time (0.6 s; when in the game is not in the data); the Arsonists' own use of it on a
+  // low-life ally (its threshold is not in the data) is not simulated; its damage is Fire Bomb's hit before conversion
+  // ×3 as fire; the bomb's bounce is not simulated; the counts and sizes are the scene's
+  const ARS = { flame: 0xffa459, ember: 0xffe7e7, mark: 0xff887c, ring: 0xffb0aa, blood: 0x6a0808, smoke: 0x3a3330, scorch: 0x1a120c, rock: 0x6b5a48 };
+  function arsBomb(e, d, MX) {
+    const R = monSkill('FireBombSkeletonMinion').sets[0].const.active_skill_base_area_of_effect_radius / 10, c = { x: d.pos.x, z: d.pos.z };
+    const fuse = m => () => { if (Math.random() < .5) fx.emit(1, { p: m.position, r: .02, v: .3, up: .6, life: .3, size: .03, c: EGR.fuse, c2: 'white', k: 2.4, drag: 1 }); };
+    const m = fx.orb(EGR.body, .1);
+    lob(m, V(e.pos.x, 1.3, e.pos.z), V(c.x, .12, c.z), .5, 1.8, () => {
+      const blow = () => { arsBoom(c, R); area(c, R, MX); };
+      if (inside(c, .3).length) return blow();   // on an enemy: at once
+      const g = fx.orb(EGR.body, .1); g.position.set(c.x, .12, c.z);
+      thing(g, 2, { tick: fuse(g), end: blow });
+    }, { spin: true, each: fuse(m) });
+  }
+  function arsBoom(c, R) {
+    const q = { x: c.x, y: .4, z: c.z };
+    fx.glow(q, R * .6, ARS.flame, .245, 2.4); fx.ring(c, .2, R, ARS.flame, .5, { a: .7, k: 2.2 }); fx.ring(c, .1, R * 1.1, 'white', .8, { a: .2, y: .3 });
+    fx.ring(c, .3, R * .8, ARS.flame, .15, { a: .9, k: 2.6, y: .2 });
+    fx.emit(14, { p: q, r: R * .3, v: R * 1.5, up: 1.5, life: rnd(1.5, 2.5) * .5, size: .03, c: ARS.ember, c2: ARS.flame, k: 2.4, g: 3, drag: 1.2 });
+    fx.emit(10, { p: q, r: R * .3, v: R, up: 1, life: .4, size: .3, grow: 1.4, c: ARS.flame, c2: 'fire', k: 2, drag: 2 });
+    fx.disc(c, R, ARS.scorch, rnd(2, 3), { dark: true, tex: 'cracks', a: .5, hold: .7, y: .03 });
+    shake = Math.max(shake, .03);
+  }
+  function arsLink(S) {
+    const at = S.at || cursor, X = monSkill('DestructiveLinkSkeletonBombadierMinion'), R = X.sets[0].const.active_skill_base_area_of_effect_radius / 10;
+    const by = (a, b) => dist(a.pos, at) - dist(b.pos, at), tg = objs.filter(o => o.minion && !o.dead && o.segs && dist(o.pos, at) <= 3).sort(by)[0];
+    const ars = tg && objs.filter(o => o.minion && !o.dead && o.ofS === S.name && o !== tg && !(time < o.linkAt)).sort((a, b) => dist(a.pos, tg.pos) - dist(b.pos, tg.pos))[0];
+    if (!ars) return;
+    ars.linkAt = time + X.cooldown;
+    const q = () => V(tg.pos.x, 1.3, tg.pos.z), mark = fx.glow(q(), .35, ARS.mark, .6, 2.6);
+    for (let i = 0; i < 3; i++) later(i * .2, () => { if (!tg.dead) { fx.ring({ x: tg.pos.x, z: tg.pos.z }, .1, .4, ARS.ring, .2, { a: .9, k: 2.6, y: 1.3 }); fx.glow(q(), .25, ARS.mark, .2, 2.8); } });   // its mark
+    later(.6, () => {
+      if (tg.dead) return;
+      const c = { x: tg.pos.x, z: tg.pos.z }, h = S.dmg.hits, L = tg.segs[0].max * 8 / 100, x = k => Object.values(h).reduce((t, v) => t + v[k], 0) * X.mult + L;
+      arsDemise(c, R); tg.dead = tg.slain = true;
+      area(c, R, { ...S, src: 'minionHit', els: ['fire'], el: 'fire', at: c, dmg: { ...S.dmg, hits: { fire: [x(0), x(1)] }, trig: [] } });
+    });
+    return mark;
+  }
+  function arsDemise(c, R) {
+    const q = { x: c.x, y: .5, z: c.z };
+    fx.pillar(c, R * .35, 2.4, ARS.flame, rnd(.8, .9), 2); for (let i = 0; i < 5; i++) { const p = around(c, R * .4); fx.streak(V(p.x, .1, p.z), V(p.x, rnd(1.5, 2.5), p.z), ARS.flame, .6, .03, 1.2); }
+    fx.ring(c, .2, R, ARS.flame, 1, { a: .7, k: 2.2 }); fx.ring(c, .1, R * 1.2, 'white', 1.1, { a: .2, y: .3 }); fx.ball(q, R * .5, ARS.smoke, .35, .6);
+    fx.glow(q, R * .7, ARS.flame, .3, 2.4); fx.flash(q, ARS.mark, 6, .3, 3 + R);
+    fx.emit(12, { p: q, r: .3, v: 1.5, up: 1.5, life: rnd(.5, 2.5) * .6, size: .06, c: ARS.blood, g: 6, smoke: true, a: .8, drag: 1 });   // wisps of blood
+    fx.emit(24, { p: q, r: .3, v: R * 2, up: 2, life: rnd(1, 3) * .5, size: .03, c: ARS.ember, c2: ARS.flame, k: 2.4, g: 4, drag: 1.2 });
+    fx.emit(14, { p: q, r: R * .3, v: R, up: 1.5, life: rnd(1.5, 4) * .5, size: .03, c: ARS.flame, c2: ARS.mark, k: 2.2, g: 2, drag: 1 });
+    fx.shatter(c, { n: 10, c: ARS.rock, e: 0, life: [7, 9] }); fx.ring(c, .4, R * 1.3, ARS.smoke, 8, { a: .25, k: 1 });
+    fx.disc(c, R * 1.2, ARS.scorch, rnd(6, 10), { dark: true, tex: 'cracks', a: .6, hold: .8, y: .03 });
+    shake = Math.max(shake, .08);
+  }
   function minion(S, p, life, o = {}) {
     // a minion with the damage of its own (calc.js minionOf) attacks at its speed; else the scene's half hit every 1.1 / 1.5 s.
     // o.attacks: it is gone after that many; o.chains: its hit chains to that many more enemies. With its life (calc.js
@@ -6389,6 +6454,7 @@ export function initScene(el, api) {
           const PO = painOn(e), NC = (1 + (S.dmg?.finals?.['support_minion_damage_with_non_command_skills_+%_final'] || 0) / 100) * (time - (e.revAt ?? -99) <= RECENT ? 1 + (S.dmg?.finals?.['support_crazed_minions_minion_damage_+%_final_if_revived_recently'] || 0) / 100 : 1) * (MU ? 1 + MU * new Set(objs.filter(x => x.minion && x.keep && !x.dead).map(x => x.ofS)).size / 100 : 1) * (1 + UW / 100) * (1 + ((sheet().minionRage?.dmg || 0) * me.rage + (meIs.HitRecently() ? sheet().minionRage?.hit || 0 : 0)) / 100), MX = PO || NC !== 1 ? { ...MS, mult: MS.mult * (PO ? 1 + PO['pain_offering_damage_+%'] * PO._x / 100 : 1) * NC } : MS;   // Commandment: no damage with its own attacks
           wait = (real && S.dmg.speed ? 1 / S.dmg.speed : ranged ? 1.5 : 1.1) / (1 + (PO?.['pain_offering_attack_and_cast_speed_+%'] || 0) * (PO?._x || 1) / 100) / (ON ? 1 + ONSLAUGHT.speed / 100 : 1) / (1 + PUPPET.speed * pup() / 100) / (1 + (e.lg || 0) / 100) / (1 + (sheet().minionRage?.speed5 || 0) * Math.floor(me.rage / 5) / 100); sw = 1;   // Tecrod's Revenge: faster while undying
           if (SP) { const w = SP.blow(e, d, MX, k); if (w) wait = w; }
+          else if (o.bomb) o.bomb(e, d, MX);
           else if (ranged) shoot(MX, e.pos, (d.pos.x - e.pos.x) / k, (d.pos.z - e.pos.z) / k, { speed: 14, range: 13 });
           else if (o.chains) chain(V(e.pos.x, 1, e.pos.z), d, MX, o.chains);
           else { if (o.look) o.look.hit(e, d); else fx.sector(e.pos, d.pos.x - e.pos.x, d.pos.z - e.pos.z, 1.3, .8, S.el, .16, { a: .7 }); hit(d, o.more ? { ...MX, mult: MX.mult * o.more(d) } : MX); }
@@ -8431,6 +8497,7 @@ export function initScene(el, api) {
       if (tog[k] && k === 'Grim Feast') return grim(S);   // Grim Feast: used, Grim Resurrection
       if (tog[k] && k === 'Convalescence') return convalesce(S);   // Convalescence: used, its Recharge and Buff
       if (tog[k] && k === 'Rhoa Mount') return mount(S);   // Rhoa Mount: used again, you mount or dismount it
+      if (tog[k] && k === 'Skeletal Arsonist') return arsLink(S);   // Skeletal Arsonist: used again, its Command (arsLink)
       if (tog[k] && k === 'Savage Fury' && me.wild > 0) return frenzy(S);   // Savage Fury: used with Fury, its frenzy
       if (tog[k]) { untoggle(k); say(t('{0} off', S.label), 'dust'); return; }
       const T = tog[k] = { name: k, kind: S.kind, P: S.P, g: S.g, label: S.label, el: S.el, energy: 0, need: 0, E: {}, N: {}, last: -9, R: 0, objs: [] };
@@ -8447,7 +8514,7 @@ export function initScene(el, api) {
         if (per.hit && st.cast_lightning_spell_on_hit_gain_X_centienergy_per_monster_power_on_hit) { per.melee_hit = per.hit; delete per.hit; }   // Thundergod's Wrath: on Melee Hit (its text)
         if (T.per) gainEnergy(T, 0);   // its maximum from the start (the buff shows its Energy as a % of it)
       }
-      else if (S.kind === 'minion' && !['skill_raging_spirits_max_per_action', 'max_azmerian_swarms', 'maximum_corpse_beetles_allowed', 'base_number_of_verisium_runes_allowed', 'ravenous_swarm_maximum_swarm_count'].some(k => S.dmg?.stats?.[k])) for (let i = 0; i < (k === 'Rhoa Mount' || k === 'Spectre: {0}' || k === 'Soul Crystal: {0}' || S.dmg.cmd ? 1 : S.dmg.stats?.skill_wolf_pack_size || S.dmg.stats?.skill_hyena_cackle_size || S.dmg.stats?.skill_desired_amount_override || 2); i++) T.objs.push(minion(S, { x: pp.x + rnd(-1.5, 1.5), z: pp.z + rnd(-1.5, 1.5) }, Infinity, k === 'Azmerian Wolf' ? { look: wolfLook() } : k === 'Wolf Pack' ? { look: wolfLook(WOLFC, 1.2, wolfIn) } : k === 'Cackling Companions' ? { look: hyenaLook(S) } : k === 'Manifest Weapon' ? { look: mwLook(S) } : k === 'Mist Raven' ? { look: ravenLook(S) } : k === 'Rhoa Mount' ? { look: rhoaLook() } : {}));
+      else if (S.kind === 'minion' && !['skill_raging_spirits_max_per_action', 'max_azmerian_swarms', 'maximum_corpse_beetles_allowed', 'base_number_of_verisium_runes_allowed', 'ravenous_swarm_maximum_swarm_count'].some(k => S.dmg?.stats?.[k])) for (let i = 0; i < (k === 'Rhoa Mount' || k === 'Spectre: {0}' || k === 'Soul Crystal: {0}' || S.dmg.cmd ? 1 : S.dmg.stats?.skill_wolf_pack_size || S.dmg.stats?.skill_hyena_cackle_size || S.dmg.stats?.skill_desired_amount_override || 2); i++) T.objs.push(minion(S, { x: pp.x + rnd(-1.5, 1.5), z: pp.z + rnd(-1.5, 1.5) }, Infinity, k === 'Azmerian Wolf' ? { look: wolfLook() } : k === 'Wolf Pack' ? { look: wolfLook(WOLFC, 1.2, wolfIn) } : k === 'Cackling Companions' ? { look: hyenaLook(S) } : k === 'Manifest Weapon' ? { look: mwLook(S) } : k === 'Mist Raven' ? { look: ravenLook(S) } : k === 'Rhoa Mount' ? { look: rhoaLook() } : k === 'Skeletal Arsonist' ? { bomb: arsBomb } : {}));
       // (Alchemist's Boon, Align Fate: nothing on you while they are on, as the game's: only what they do, fx.boon, visage)
       else if (S.kind === 'herald');   // their look: their weapons' embers, blood, frost, venom and sparks (hoaBurst, hobBurst, hoiBurst, hpSpread, hotBolt); the Royal Queen's buff (atziri_herald) has none, only Herald of Blood's explosion
       // Heart of Ice: a frosted ring round your Presence (aura_chilling.pet's one ring, its colour 1.3 / 1.58 / 2)
