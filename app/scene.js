@@ -2691,19 +2691,22 @@ export function initScene(el, api) {
     if (!fire && !S.P.detonator) return;
     for (const g of grounds) {
       if (g.dead || stays(g) || dist(g, c) > R + g.r) continue;
-      if (g.type === 'gas') {
-        g.dead = true; say(t('{0}: the gas cloud explodes', S.label), 'fire');
-        // Decompose's: its explosion part after its delay, and its permillage of the corpse's life as chaos damage
-        const X = g.boomX || partOf(g.S, 'CorpsewadeCorpseCloudExplosionPlayer'), gs = g.S.dmg?.stats || {}, n = (g.corpse || 0) * (gs.corpse_explosion_monster_life_permillage_chaos || 0) / 1000;
-        later(X ? (gs.explosion_delay_ms || 0) / 1000 : .08, () => {
-          gasIgnite(g, g.r); area(g, g.r, X ? { ...X, mult: g.S.mult, src: 'cloud' } : { ...g.S, els: ['fire'], el: 'fire', ail: ['ignite'], src: 'ground' });
-          lifeBlast(g, g.r, g.S, 'chaos', n);
-        });
-      } else if (g.type === 'oil' && fire) {
+      if (g.type === 'gas') gasBoom(g, S.label);
+      else if (g.type === 'oil' && fire) {
         g.dead = true; say(t('{0}: the oil catches fire', S.label), 'fire');
         fx.explode(g, g.r, 'fire', { soft: true }); ground('burning', g, g.r, GROUND_TIME.burning, { ...g.S, els: ['fire'], el: 'fire', ail: ['ignite'], src: 'ground' });
       }
     }
+  }
+  // a gas cloud set off (by fire or a Detonator touching it, or an Ignited enemy in it: Gas Arrow's text)
+  function gasBoom(g, label) {
+    g.dead = true; say(t('{0}: the gas cloud explodes', label), 'fire');
+    // Decompose's: its explosion part after its delay, and its permillage of the corpse's life as chaos damage
+    const X = g.boomX || partOf(g.S, 'CorpsewadeCorpseCloudExplosionPlayer'), gs = g.S.dmg?.stats || {}, n = (g.corpse || 0) * (gs.corpse_explosion_monster_life_permillage_chaos || 0) / 1000;
+    later(X ? (gs.explosion_delay_ms || 0) / 1000 : .08, () => {
+      gasIgnite(g, g.r); area(g, g.r, X ? { ...X, mult: g.S.mult, src: 'cloud' } : { ...g.S, els: ['fire'], el: 'fire', ail: ['ignite'], src: 'ground' });
+      lifeBlast(g, g.r, g.S, 'chaos', n);
+    });
   }
   // Bleeding Concoction's flask (MiscProjectileMod BleedingConcoctionProjectile: ascendancy_classes/pathfinder flask_blood_proj,
   // a mana flask tinted red 1 / 0 / 0, trailing blood) bursting into blood (FlaskExplodePhys: explosion_blood.pet): a red
@@ -6531,6 +6534,31 @@ export function initScene(el, api) {
     if ((q.life -= q.max * X['reaver_enrage_base_life_%_degen_per_minute'] / 6000 * dt) <= 0) e.dead = e.slain = true;
     if (Math.random() < dt * (2 + (e.rage || 0) / 5)) fx.emit(1, { p: { x: e.pos.x, y: 1, z: e.pos.z }, r: .3, h: 1, v: .3, up: .6, life: .6, size: .025, c: RVR.spark, c2: RVR.edge, k: 2.4, drag: 1 });
   }
+  // Skeletal Sniper (its text, its monster's skills: monsters.json). Used again while they are out, the gem Commands the
+  // Sniper nearest your target, off its 6 s cooldown: Gas Arrow, an arrow it rains down from above on your target, its
+  // Impact hitting over its 1.4 m, and a Poison Cloud over its 2 m (its secondary radius) for its 8 s, its area growing
+  // its 20% a second up to its 80%, poisoning those in it; fire that touches the cloud (a Detonator too) sets off its
+  // Explosion, all as fire. Its look Gas Arrow's (gaBurst, the gas cloud, gasIgnite: the Sniper's own is not in the
+  // files; its tutorial shows the same). note: the arrow shot up at the end of your Command's use time; its rise and fall
+  // the scene's (0.25 s and 0.35 s)
+  function snGas(S) {
+    const at = { x: (S.at || cursor).x, z: (S.at || cursor).z }, X = monSkill('GasShotSkeletonSniperMinion'), H = S.dmg.sniper || {};
+    const e = objs.filter(o => o.minion && !o.dead && o.ofS === S.name && !(time < o.gasAt)).sort((a, b) => dist(a.pos, at) - dist(b.pos, at))[0];
+    if (!e) return;
+    e.gasAt = time + X.cooldown;
+    const P = (h, el) => h && { ...S, src: 'minionHit', els: Object.keys(h), el: el || Object.keys(h).find(k => k !== 'physical') || Object.keys(h)[0], ail: ailOf(Object.keys(h)), mult: 1, gm: 1, dmg: { ...S.dmg, hits: h, trig: [] } };
+    later(S.dmg.useTime ?? X.cast, () => {
+      if (e.dead) return;
+      const C = X.sets[0].const, R = C.active_skill_base_area_of_effect_radius / 10, r = C.active_skill_base_secondary_area_of_effect_radius / 10, K = X.sets[1].const;
+      const a = V(e.pos.x, 1.4, e.pos.z), up = fx.arrow(GAR.head);
+      lob(up, a, V(a.x, 7, a.z), .25, 0, () => lob(fx.arrow(GAR.head), V(at.x, 7, at.z), V(at.x, .3, at.z), .35, 0, () => {
+        gaBurst(at, R); const I = P(H.impact); if (I) area(at, R, I);
+        const D = P(H.cloud, 'chaos'); if (!D) return;
+        D.raw = Object.fromEntries(Object.entries(H.cloud).map(([k, [lo, hi]]) => [k, (lo + hi) / 2]));   // its Poison from its own damage (a ground's raw)
+        ground('gas', at, r, K.base_skill_effect_duration / 1000, D, { per: K['active_skill_ground_effect_area_of_effect_+%_final_per_second'], max: K['active_skill_ground_effect_area_of_effect_+%_final_per_second_max'] }).boomX = P(H.blast, 'fire');
+      }, { aim: true, trail: GAR.trail }), { aim: true, trail: GAR.trail });
+    });
+  }
   function minion(S, p, life, o = {}) {
     // a minion with the damage of its own (calc.js minionOf) attacks at its speed; else the scene's half hit every 1.1 / 1.5 s.
     // o.attacks: it is gone after that many; o.chains: its hit chains to that many more enemies. With its life (calc.js
@@ -6546,7 +6574,7 @@ export function initScene(el, api) {
     // (the scene's monsters are training dummies); its warp to you (spectre_warping) is not simulated
     if (S.name === 'Spectre: {0}') o = { ...o, spirit: 'bound' };
     if (S.dmg?.cmd) o = { ...o, idle: true };   // a djinn acts only on Command: it follows you, never walking to enemies
-    const f = makeMinion(fx, S.el), real = !!S.dmg?.minion && Object.keys(S.dmg.hits).length > 0, comp = !!S.g && !!api.info(S.g).gem?.types?.includes('Companion'), MS = real ? { ...S, src: 'minionHit', comp } : { ...S, src: 'minion', mult: .5 * S.mult, comp }, ranged = o.spirit ? o.spirit === 'caster' : S.P.ranged;
+    const f = makeMinion(fx, S.el), real = !!S.dmg?.minion && Object.keys(S.dmg.hits).length > 0, comp = !!S.g && !!api.info(S.g).gem?.types?.includes('Companion'), he = real && Object.keys(S.dmg.hits), MS = real ? { ...S, src: 'minionHit', comp, els: he, el: he.find(k => k !== 'physical') || he[0], ail: ailOf(he) } : { ...S, src: 'minion', mult: .5 * S.mult, comp }, ranged = o.spirit ? o.spirit === 'caster' : S.P.ranged;
     f.group.position.set(p.x, 0, p.z); scene.add(f.group); if (S.dmg?.minion?.gigantic) f.group.scale.multiplyScalar(1.2);
     const SP = o.spirit && spectre(f, o.spirit, p, o.from, S.dmg?.spectre);
     if (o.look) o.look.start(f, p); else if (!SP) { fx.ring(p, .2, 1, S.el, .4); fx.emit(14, { p: { x: p.x, y: .2, z: p.z }, r: .4, v: .6, up: 2.5, life: .6, size: .2, c: S.el }); }
@@ -8637,6 +8665,7 @@ export function initScene(el, api) {
       if (tog[k] && k === 'Skeletal Arsonist') return arsLink(S);   // Skeletal Arsonist: used again, its Command (arsLink)
       if (tog[k] && k === 'Skeletal Brute') return brRoar(S);   // Skeletal Brute: used again, its Command (brRoar)
       if (tog[k] && k === 'Skeletal Frost Mage') return fmArmour(S);   // Skeletal Frost Mage: used again, its Command (fmArmour)
+      if (tog[k] && k === 'Skeletal Sniper') return snGas(S);   // Skeletal Sniper: used again, its Command (snGas)
       if (tog[k] && k === 'Skeletal Reaver') return rvEnrage(S);   // Skeletal Reaver: used again, its Command (rvEnrage)
       if (tog[k] && k === 'Savage Fury' && me.wild > 0) return frenzy(S);   // Savage Fury: used with Fury, its frenzy
       if (tog[k]) { untoggle(k); say(t('{0} off', S.label), 'dust'); return; }
@@ -15129,6 +15158,7 @@ export function initScene(el, api) {
       if (Math.random() < dt * (3 + g.r * g.r * 3)) groundFx(g);
       if (g.tick > 0) continue;
       g.tick = .5;
+      if (g.type === 'gas' && g.S && !stays(g) && inside(g, g.r).some(d => d.st.ignite > 0)) { gasBoom(g, g.S.label); continue; }   // an Ignited enemy in it sets it off
       // Jagged Ground slows the enemies standing in it, more with increased Jagged Ground effect, and they take its increased damage (Spike Pit)
       if (g.type === 'jagged') { const U = g.S?.dmg?.sum || {}, T = U['jagged_ground_enemy_damage_taken_+%'];
         standSlow(g.slow ||= new Map(), g, g.r, -JAGGED.slow * (1 + (U['jagged_ground_effect_+%'] || 0) / 100) * slowK(g.S), .6);
