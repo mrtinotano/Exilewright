@@ -979,7 +979,7 @@ export function initScene(el, api) {
     fx.ring(c, .2, R, STS.pulse, 1, { a: .5, k: 1 }); fx.disc(c, R * .8, STS.crack, 1.2, { tex: 'cracks', a: .85, hold: .6, k: 1 });
     fx.emit(14, { p: q, r: R * .5, v: .6, up: 3, life: rnd(.6, 1), size: .1, c: STS.dirt, c2: STS.dust, g: 9, drag: .8, k: 1 });
     fx.emit(6, { p: q, r: R * .3, v: .8, up: 1, life: .5, size: .7, grow: 1.8, c: 'dust', smoke: true, a: .45, drag: 1.5 });
-    fx.emit(8, { p: { x: c.x, y: .1, z: c.z }, r: R * .6, v: R, up: .3, life: 1, size: .9, grow: 2, c: STS.dust, smoke: true, a: .3, drag: 1.5 });
+    fx.emit(8, { p: q, r: R * .6, v: R, up: .3, life: 1, size: .9, grow: 2, c: STS.dust, smoke: true, a: .3, drag: 1.5 });
     fx.emit(10, { p: q, r: R * .4, v: 3, up: 4, life: rnd(.4, 1), size: .09, c: STS.rock, c2: STS.dust, g: 14, drag: .4, k: 1 });
     shake = Math.max(shake, Math.min(.4, R * .15));
   }
@@ -1329,7 +1329,6 @@ export function initScene(el, api) {
     const brk = N.armour ? 0 : (A.breakFlat + (S.breakAdd || 0) + x('physical') * (A.breakPct + (S.breakPct || 0) + (time < d.parried?.until ? S.dmg.sum?.['armour_break_physical_damage_%_dealt_as_armour_break_vs_parried_enemies'] || 0 : 0) + (d.st.freeze > 0 ? d.frozeBy?.dmg?.sum?.['freeze_applies_%_physical_damage_taken_as_armour_break'] || 0 : 0)) / 100 + x('chaos') * (S.dmg.sum?.['chaos_damage_%_dealt_as_armour_break'] || 0) / 100 + x('fire') * (S.dmg.stats?.['armour_break_fire_damage_%_dealt_as_armour_break'] || 0) / 100
       + (d.crushed > time ? x('physical') * (S.dmg.sum?.['crushed_target_%_physical_damage_taken_as_armour_break'] || 0) / 100 : 0)
       + x('physical') * (d.mark?.S?.dmg?.sum?.['marked_target_%_physical_damage_taken_as_armour_break'] || 0) / 100   // Mark for Death: hits on the enemy its Mark is on
-      + x('fire') * (S.dmg.stats?.['armour_break_fire_damage_%_dealt_as_armour_break'] ?? S.dmg.sum?.['armour_break_fire_damage_%_dealt_as_armour_break'] ?? 0) / 100   // Smash to Smithereens: its fire as Armour Break
       + (S.P.spell && o.crit ? x('physical') * (S.dmg.sum?.['armour_break_equal_to_%_physical_damage_dealt_on_critical_strike_with_spells'] || 0) / 100 : 0)
       + ['physical', 'fire', 'cold', 'lightning', 'chaos'].reduce((t, e) => t + x(e), 0) * ((S.dmg.sum?.['armour_break_damage_%_dealt_as_armour_break'] || 0) + (S.final ? S.chain0?.sum?.['final_strike_attack_damage_%_dealt_as_armour_break'] || 0 : 0) + (S.P.attack ? S.dmg.sum?.['local_armour_break_damage_%_dealt_as_armour_break'] || 0 : 0)) / 100) * A.breakMore * (A.breakAil && [...EL_AIL, 'bleed', 'poison'].some(a => d.st[a] > 0) ? A.breakAil : 1);   // Anvil's Weight: a share of all its damage; Tumult's consumed frenzy charge; Uul-Netol's Embrace's share of chaos, Smash to Smithereens' of fire; Styrn's Ferocity's share of physical against the Crushed
     // Warbringer's Imploding Impacts: Armour Break on a Fully Broken enemy takes its armour below 0, as far as its armour (KeywordPopups ArmourOverbreak)
