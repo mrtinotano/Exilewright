@@ -8069,17 +8069,25 @@ export function initScene(el, api) {
   // _Ice) a ring for 0.3 s, a push of wind for 0.25 s, flames for 0.6-0.8 s, a pillar for 0.225 s, a slow ring for 0.35 s,
   // a wave for 0.5 s, sparks for 1.275-2.725 s and a burst for 0.5-2.25 s, a blur for 0.85 s, glow for 0.175-0.425 s, a
   // core ring for 1 s, a ring of smoke for 2-4 s, snow for 1-5 s, ice spikes for 2-6 s, debris for 2-8 s and the ground
-  // cracked for 6 s. note: none of its own timelines is in the files: the Shield hurled as you use it, the Slam at the end
-  // of its use time from 2 m up (the scene's); its way back Pierces all (the scene's); the colours their materials'
-  // (their LUTs), the counts and sizes the scene's
+  // cracked for 6 s. Its timeline (uniques/nightfall/glacialclash.atl, character.act): the Shield hurled at its throw's
+  // contact (icy_gift_base_01: 0.507 s, taken of its 1 s base attack time); Embrace the Fall's Teleport at once in a burst
+  // (Bamf.epk: you glowing violet, bamf_skin 1.61 / 0.58 / 3; bamf.pet a blur and core for 0.35 s, a ring for 0.75 s, a
+  // column for 0.6 s, flames for 0.225-0.775 s, sparks for 1.275-2.725 s, smoke for 0.5-2.25 s, snow for 1-5 s), glowing
+  // red from 0.149 s (ShieldSlam.epk, slam_skin 2 / 0.44 / 0.44), the Slam at its contact (embrace_slam_base_01: 0.669 s
+  // of its 1.25 s, as a share of your use time), the rest of it its recovery. note: how high you appear is not in the
+  // data (the scene's 2 m); its way back Pierces all (the scene's); the colours their materials' (their LUTs), the counts
+  // and sizes the scene's
   const NFC = { shield: 0xc27aff, trail: 0x9c85ff, inner: 0xe1edff, snow: 0xcbe2ff, flash: 0xffafec, dust: 0xe0eaff, spark: 0xff85c2, ring: 0xff8181, debris: 0xddf2ff,
+    bamf: 0xc27aff, pcore: 0xb97aff, pflame: 0xe3caff, pring: 0xc583ff, hot: 0xff8181,
     breach: 0xff5696, flame: 0xff009d, push: 0xff8f8f, slow: 0xff00ff, burst: 0x3a3048, core: 0xfff3ff, spike: 0xcedbff, crater: 0x8666ff, air: 2 };
+  const NFT = { throw: .507, len: 1.25, contact: .669, red: .149 };
   function nfModel() {
     const g = new THREE.Group(), body = new THREE.Mesh(new THREE.CylinderGeometry(.42, .42, .07, 20), new THREE.MeshStandardMaterial({ color: 0x3a3f5a, emissive: NFC.shield, emissiveIntensity: .5, metalness: .7, roughness: .35 }));
     const rim = new THREE.Mesh(new THREE.TorusGeometry(.42, .035, 6, 24), new THREE.MeshBasicMaterial({ color: fx.color(NFC.trail, 2) })); rim.rotation.x = Math.PI / 2;
     body.castShadow = true; g.add(body, rim); return g;
   }
-  function nfThrow(S) {
+  function nfThrow(S) { later(NFT.throw * useTime(S), () => nfHurl(S)); }
+  function nfHurl(S) {
     const h = hand(), v = (S.G.speed || SIM.projSpeed) * (S.dmg?.projSpeed || 1), N = Math.floor(sh(S).pierce || 0), m = nfModel();
     let out = S.G.range || SIM.projRange, back = false, n = 0, seen = new Set(), xp = V(h.x, 1.1, h.z);
     m.position.copy(xp); fx.glow(xp, .6, NFC.shield, .2, 2.4);
@@ -8110,9 +8118,17 @@ export function initScene(el, api) {
     fx.emit(5, { p: h, r: .1, v: 1.2, up: 1, life: rnd(2, 4) * .4, size: .05, c: NFC.debris, k: 1.6, g: 9, drag: .5 });
   }
   function nfFall(S) {
-    const c = { x: S.nfAt.pos.x, z: S.nfAt.pos.z };   // note: no look of its own for the Teleport in its files, so none
+    const c = { x: S.nfAt.pos.x, z: S.nfAt.pos.z };
     S.nfAt.dead = true; pp.x = c.x; pp.z = c.z;
-    move = { from: c, to: c, k: 0, dur: S.dmg?.useTime || 1, h: NFC.air, drop: true, land: () => nfSlam(S, c) };
+    const w = useTime(S), q = { x: c.x, y: NFC.air + 1, z: c.z }, g = { x: c.x, y: NFC.air * .5, z: c.z };
+    fx.glow(q, .9, NFC.bamf, .35, 2.4); fx.ball(q, .5, NFC.pcore, .35, .6); fx.ring(c, .2, 1.4, NFC.pring, .75, { a: .6, k: 2.2, y: NFC.air });
+    fx.pillar(c, .5, NFC.air + 2, NFC.pring, .6, 1.6);
+    fx.emit(10, { p: q, r: .3, v: .8, up: 1, life: rnd(.225, .775), size: .25, grow: .5, c: NFC.pflame, c2: NFC.bamf, k: 2, drag: 2 });
+    fx.emit(16, { p: q, r: .3, v: 1.6, up: .5, life: rnd(1.275, 2.725) * .5, size: .03, c: NFC.spark, c2: 'white', k: 2.4, g: 2, drag: 1.2 });
+    fx.emit(6, { p: g, r: .4, v: .4, up: .3, life: rnd(.5, 2.25) * .6, size: .5, grow: 1.6, c: NFC.burst, smoke: true, a: .35, drag: 1.5 });
+    fx.emit(16, { p: q, r: .5, h: 1, v: .4, up: .3, life: rnd(1, 5) * .5, size: .03, c: NFC.snow, c2: 'white', k: 2.2, g: .6, drag: 1 });
+    later(NFT.red * w / NFT.len, () => fx.glow({ x: pp.x, y: pp.y + 1, z: pp.z }, .8, NFC.hot, .3, 2.2));
+    move = { from: c, to: c, k: 0, dur: NFT.contact / NFT.len * w, h: NFC.air, drop: true, land: () => nfSlam(S, c) };
   }
   function nfSlam(S, c) {
     const R = S.A, q = { x: c.x, y: .4, z: c.z };
