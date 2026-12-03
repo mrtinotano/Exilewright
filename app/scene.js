@@ -3008,7 +3008,7 @@ export function initScene(el, api) {
   function sisWave(d, S) {
     const X = partOf(S, 'SiphoningStrikePulsePlayer'); if (!X) return;
     const c = { x: d.pos.x, z: d.pos.z }, q = chest(d), R = X.A;
-    if (has(d, 'shock')) clear(d, 'shock');
+    clear(d, 'shock');
     for (let i = 0, n = rnd(6, 9) | 0; i < n; i++) { const a = rnd(TAU), r = rnd(.8, 1.6); fx.bolt(V(c.x + Math.cos(a) * r, rnd(.4, 2), c.z + Math.sin(a) * r), q.clone(), SIS.attract, rnd(.3, .5) * .6, .02); }   // drawn in
     later(.12, () => {
       const o = { x: c.x, y: 1, z: c.z };
@@ -3019,7 +3019,7 @@ export function initScene(el, api) {
       fx.emit(20, { p: o, r: .2, v: R * 3, up: 1.5, life: rnd(.1, .3), size: .03, c: SIS.spark, c2: 'white', k: 2.6, drag: 2 });
       fx.emit(14, { p: o, r: .3, v: R, up: 1, life: rnd(.5, 2) * .6, size: .025, c: SIS.ember, c2: 'white', k: 2.4, g: 2, drag: 1.2 });
       for (const e of inside(c, R)) fx.emit(5, { p: chest(e), r: .2, v: 1.2, up: .8, life: rnd(.5, 2) * .5, size: .025, c: SIS.spark, c2: 'white', k: 2.4, g: 3, drag: 1.5 });
-      area(c, R, { ...X, mult: S.mult }, { noPay: true }); gainCharge('power', S.label);   // noPay: only its target's Shock is consumed shake = Math.max(shake, .06);
+      area(c, R, { ...X, mult: S.mult }, { noPay: true }); gainCharge('power', S.label); shake = Math.max(shake, .06);   // noPay: only its target's Shock is consumed
     });
   }
   function kpDash(a, b) {
