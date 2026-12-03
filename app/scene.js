@@ -5982,14 +5982,14 @@ export function initScene(el, api) {
     if (tk > SOT.charge && tk - dt <= SOT.charge) fx.ring({ x: p.x, z: p.z }, 2, .3, SOC.charge, SOT.charge, { a: .5, y: p.y });   // its charge wave before the pulse
   }
   function soNova(c, p, R) {
-    const q = { x: p.x, y: p.y, z: p.z };
+    const q = p.clone();
     fx.ring(c, .3, R, SOC.flare, .6, { a: .8, k: 2.4 }); fx.ball(q, .6, SOC.hot, .2, 1.4); fx.ring(c, .2, R * .8, SOC.flare, .5, { a: .5, y: p.y });
     fx.glow(q, 2, SOC.sun, .3, 1.4); fx.flash(q, SOC.flare, 8, .2, 4 + R);
     for (let i = 0; i < 10; i++) { const a = i / 10 * TAU + rnd(-.2, .2), l = rnd(.6, 1) * R * .7; fx.streak(V(q.x, q.y, q.z), V(q.x + Math.cos(a) * l, q.y + rnd(-.4, .4), q.z + Math.sin(a) * l), SOC.big, rnd(.8, 1) * .5, .05, 1); }
     fx.emit(30, { p: q, r: .4, v: R * 1.4, up: .3, life: rnd(.4, .8), size: .3, grow: .6, c: SOC.nova, c2: SOC.flare, k: 2.2, drag: 3 });
   }
   function soEnd(p) {
-    const q = { x: p.x, y: p.y, z: p.z };
+    const q = p.clone();
     fx.glow(q, 1.4, SOC.hot, .3, 1.6); fx.ball(q, .5, SOC.sun, .35, 1.4); fx.glow(q, 1.2, SOC.flare, .2, 2.6);
     fx.emit(24, { p: q, r: .5, v: 1, up: .6, life: rnd(.5, 3.5), size: .04, c: SOC.ember, c2: 'white', k: 2.4, g: .3, drag: 1 });
   }
@@ -5997,8 +5997,8 @@ export function initScene(el, api) {
   function soAura(S, c) {
     const U = partOf(S, 'SolarOrbAuraPlayer'); if (!U) return () => {};
     const UA = { ...U, dmg: { ...U.dmg, ail: { ...U.dmg.ail, never: Object.fromEntries(Object.keys(U.dmg.ail.never).map(k => [k, k !== 'ignite'])) } } };
-    let tk = 0;
-    return dt => { if ((tk -= dt) > 0) return; tk = SOT.aura; for (const d of inside(c, U.A)) { const [lo, hi] = U.dmg.hits.fire || [0, 0]; afflict(d, UA, { fire: rnd(lo, hi) }); } };
+    const [lo, hi] = U.dmg.hits.fire || [0, 0]; let tk = 0;
+    return dt => { if ((tk -= dt) > 0) return; tk = SOT.aura; for (const d of inside(c, U.A)) afflict(d, UA, { fire: rnd(lo, hi) }); };
   }
   function frbModel() {
     const g = new THREE.Group(), m = new THREE.Mesh(new THREE.OctahedronGeometry(1, 0), new THREE.MeshStandardMaterial({ color: FBM.frost, emissive: 0x6f9fe0, emissiveIntensity: 1.6, roughness: .15, metalness: .2, flatShading: true, transparent: true, opacity: .9 }));
@@ -8887,7 +8887,8 @@ export function initScene(el, api) {
       const FB = S.name === 'Frost Bomb', m = FB ? frbModel() : OS ? osModel() : SO ? soModel() : fx.orb(S.el, .3), range = fx.decal(c, R, 'outline', S.el, { a: .35, rot: 0 }); m.position.set(c.x, FB ? 0 : 1.3, c.z);
       const ice = FB ? fx.decal(c, R, 'cracks', FBM.frost, { a: .3 }) : null;
       if (FB) { frbCast(c); frbPulse(c, R); } else if (SO) soSpawn(c); else fx.ring(c, .2, 1.4, S.el, .4);
-      let tk = FB ? 1 / 3 : SO ? st.solar_orb_base_pulse_frequency_ms / 1000 : .4, tk0 = tk;
+      const PI = (st.solar_orb_base_pulse_frequency_ms || 1000) / 1000;
+      let tk = FB ? 1 / 3 : SO ? PI : .4, tk0 = tk;
       const SA = SO && soAura(S, c);
       const e = thing(m, dur, { r: R, orbOf: S.name, name: S.name, bolts: 0,
         tick(dt, e) {
@@ -8898,7 +8899,7 @@ export function initScene(el, api) {
           // times them: no interval in the game's tables)
           if (P.detonates) { tk = tk0 = FB ? 1 / 3 - e.s / dur / 6 : .6; if (FB) frbPulse(c, R); else fx.ring(c, .3, R, S.el, .5, { a: .55 }); for (const d of inside(c, R)) { if (!(d.level > st.frost_bomb_exposure_does_not_apply_to_enemies_of_level_higher_than_X)) expo(d, ELEM, cmp && d.st.expo > 0 && d.expo ? Math.min(st.active_skill_all_elemental_exposure_compounding_magnitude_cap * eff, d.expo.mag + cmp * eff) : expoMag(S), st.base_secondary_skill_effect_duration / 1000 || undefined); inflict(d, 'chill', S); } }   // pulses of exposure ("Exposure duration is 8 seconds": its secondary duration), then the blast
           else if (P.chains) { tk = sh(S).bolts || .9; e.zap(); }
-          else { tk = (st.solar_orb_base_pulse_frequency_ms || 1000) / 1000; if (SO) soNova(c, m.position, R); else fx.ring(c, .3, R, S.el, .5); area(c, R, { ...S, self: e, src: 'orb' }, { mult: st.solar_orb_base_pulse_frequency_ms ? 1 : .5 }); }   // Solar Orb: its whole hit every its pulse interval
+          else { tk = PI; if (SO) soNova(c, m.position, R); else fx.ring(c, .3, R, S.el, .5); area(c, R, { ...S, self: e, src: 'orb' }, { mult: st.solar_orb_base_pulse_frequency_ms ? 1 : .5 }); }   // Solar Orb: its whole hit every its pulse interval
         },
         end: e => { if (FB) { frbBlast(c, R); area(c, R, { ...S, self: e }); } else if (P.detonates) boom(c, R, { ...S, self: e }); else if (OS) fx.glow(m.position.clone(), 1.6, OOS.light, .5, 2); else if (SO) soEnd(m.position); },   // Orb of Storms: its light going out
         off: () => { range.remove(); ice?.remove(); m.userData.lit?.remove(); if (P.leaves) infRemnant(P.leaves, c); } });   // Frost Bomb's, Orb of Storms' Infusion
