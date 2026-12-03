@@ -352,7 +352,7 @@ export function makeHumanoid(fx) {
   // the weapon: drawn along +Y from the hand that holds it, then laid across the palm
   function equip(cls, off) {
     const [f, model] = WEAPON[cls] || ['unarmed', ''], left = model === 'bow', g = group(left ? jt.haL : jt.haR, 0, -PALM, 0);
-    fam = f; stance = STANCE[f]; glow = string = null;
+    fam = f; held = g; stance = STANCE[f]; glow = string = null;
     g.rotation.x = model === 'crossbow' ? Math.PI : Math.PI / 2;
     let top = 0, low = 0;
     const blade = (y, r, side = 1) => { const m = put(g, cyl(r, r, .014, 14, false, 0, Math.PI).rotateY(-Math.PI / 2).rotateZ(Math.PI / 2), M.metal, 0, y, .02 * side); m.scale.z = side; return m; };
@@ -390,7 +390,7 @@ export function makeHumanoid(fx) {
   }
 
   // the build's weapon and what its other hand holds (item classes)
-  let grips = {};
+  let grips = {}, held = null;   // held: the weapon in hand
   function setLook({ weapon, offhand } = {}) {
     const key = [weapon, offhand].join();
     if (key === lookKey) return;
@@ -447,7 +447,8 @@ export function makeHumanoid(fx) {
     // a second figure (Abyssal Apparition) takes its weapon trail out of the scene with it
     dispose() { root.parent?.remove(root); trail.parent?.remove(trail); trail.geometry.dispose(); trail.material.dispose(); },
     hand(v) { return tip.getWorldPosition(v); },
-    shield(v) { return shieldM ? shieldM.getWorldPosition(v) : null; },   // the shield's middle, if one is worn
+    shield(v) { return shieldM ? shieldM.getWorldPosition(v) : null; },
+    showWeapon(v) { if (held) held.visible = v; },   // a thrown weapon gone from the hand (Spear Throw)   // the shield's middle, if one is worn
     palms(a, b) { jt.haL.localToWorld(a.set(0, -PALM, 0)); jt.haR.localToWorld(b.set(0, -PALM, 0)); },   // the middle of the left and right palms
     ends(a, b) { tip.getWorldPosition(a); butt.getWorldPosition(b); },   // a quarterstaff's two ends
     eye(v, s) { return jt.head.localToWorld(v.set(s * .035, .09, .1)); },   // left (-1) or right (1) eye, roughly

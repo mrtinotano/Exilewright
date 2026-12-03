@@ -6342,6 +6342,7 @@ export function initScene(el, api) {
     const RFY = S.name === "Ruzhan's Fury"; if (RFY) { tint(m, EMB.ribbon); m.children[1]?.material.color.copy(fx.color(EMB.core, 2)); }
     const RTS = S.name === "Ruzhan's Trap"; if (RTS) { tint(m, RTL2.ember); m.children[1]?.material.color.copy(fx.color(RTL2.sword, 2)); m.scale.set(2.2, 2.2, 3); }
     if (S.name === 'Phantasmal Arrow') { tint(m, PHA.core); if (!S.src) paSurge(from, dx, dz); }
+    const STW = S.name === 'Spear Throw'; if (STW) { m.clear(); m.add(stSpear()); }
     const LS = S.name === 'Lightning Spear'; if (LS) { tint(m, LSP.core); m.scale.set(.9, .9, 2.4); if (!S.src && !o.forked && !o.split && !o.back) lsSurge(S.spent); }
     const SPK = !!S.sparkHits; if (SPK) { tint(m, SPKC.bolt); m.scale.setScalar(rnd(.85, 2.35) * .15); m.position.y = SPKC.y; }   // Spark (spkFly)
     const SPL = SPK && Math.min(rnd(1, 4.55), spd * .5), SPW = SPK && (S.dmg.stats.spark_pathing_width_bounds || 0) / 20, A0 = a0, F0 = { x: from.x, z: from.z };
@@ -6353,7 +6354,7 @@ export function initScene(el, api) {
     const ED = S.name === 'Essence Drain'; if (ED) tint(m, EDR.body);
     const DA = S.name === 'Detonating Arrow' && DARR[S.detonate ? 'charged' : S.fireGain ? 'mid' : 'base']; if (DA) m.children[1].material.color.copy(fx.color(DA.head, 2));
     const CO = S.name === 'Coiling Bolts' && (S.dmg?.parts ? COIL.physical : COIL.chaos); if (CO) tint(m, CO.trail);   // the skill's own bolt is the physical one, its part the chaos one
-    const XS = S.name === 'Crossbow Shot', SBR = S.name === 'Shockburst Rounds', SCA = S.name === 'Shockchain Arrow', AP = S.name === 'Armour Piercing Rounds', ES = S.name === 'Explosive Shot', FRB = S.name === 'Fragmentation Rounds', GS = S.name === 'Galvanic Shards', HV = S.name === 'High Velocity Rounds', PFR = S.name === 'Permafrost Bolts', PA = S.name === 'Phantasmal Arrow', PLS = S.name === 'Plasma Blast', INS = BURST.has(S.name), RPS = S.name === 'Rapid Shot', ROUND = XS ? XBOLT : SBR ? SBRL : RPS ? RSB : AP ? APR : HV ? HVR : FRB ? FRG : GS ? GSH : PFR ? PFB : PLS ? PLBR : INS ? INC : ES && XSHOT; let xp = (SN || XS || HV || EI && !EW || FTP || FD || FZ || ISO || LA || LS || PA || PLS || SPK) && m.position.clone(), sp = HV && [0, 1].map(() => m.position.clone());   // a crossbow's bolt: its colours, muzzle and hit
+    const XS = S.name === 'Crossbow Shot', SBR = S.name === 'Shockburst Rounds', SCA = S.name === 'Shockchain Arrow', AP = S.name === 'Armour Piercing Rounds', ES = S.name === 'Explosive Shot', FRB = S.name === 'Fragmentation Rounds', GS = S.name === 'Galvanic Shards', HV = S.name === 'High Velocity Rounds', PFR = S.name === 'Permafrost Bolts', PA = S.name === 'Phantasmal Arrow', PLS = S.name === 'Plasma Blast', INS = BURST.has(S.name), RPS = S.name === 'Rapid Shot', ROUND = XS ? XBOLT : SBR ? SBRL : RPS ? RSB : AP ? APR : HV ? HVR : FRB ? FRG : GS ? GSH : PFR ? PFB : PLS ? PLBR : INS ? INC : ES && XSHOT; let xp = (SN || XS || HV || EI && !EW || FTP || FD || FZ || ISO || LA || LS || PA || PLS || SPK || STW) && m.position.clone(), sp = HV && [0, 1].map(() => m.position.clone());   // a crossbow's bolt: its colours, muzzle and hit
     if (SCA) { tint(m, SCAL.arrow); m.children[1]?.material.color.copy(fx.color(SCAL.head, 1.5)); }
     if (ROUND) { tint(m, ROUND.trail); m.children[1].material.color.copy(fx.color(ROUND.head, 1.5)); m.children[1].scale.setScalar(.3); if (INS) m.scale.set(.6, .6, 1.8); if (!o.forked && !o.split && !o.back) ROUND.shoot(dx, dz); }
     // Pierce, then Fork, then Chain (calc.js shape): a fractional pierce is a chance, rolled per projectile. The forks
@@ -6472,6 +6473,7 @@ export function initScene(el, api) {
         else if (SPK) { if (dist(xp, m.position) >= .4) { spkFly(xp, m.position, SPL / spd); xp = m.position.clone(); } }
         else if (LA) { fx.bolt(xp.clone(), m.position.clone(), LAR.light, rnd(.25, .75), .05, .25); xp = m.position.clone(); }
         else if (LS) { lsFly(xp, m.position, cur.spent); xp = m.position.clone(); }
+        else if (STW) { stFly(xp, m.position, dt); xp = m.position.clone(); }
         else if (PA) { fx.strip(xp, m.position, .08, PHA.ribbon, rnd(.6, 1.35), { a: .7, k: 2.2, y: m.position.y }); xp = m.position.clone(); }
         else if (PLS) {   // Plasma Blast: its trail's core and cylinder, its glints and its ribbons of lightning
           const y = m.position.y; fx.strip(xp, m.position, .1, PLB.core, 1.525, { a: .8, k: 2.6, y }); fx.strip(xp, m.position, .4, PLB.glow, .5, { a: .45, k: 2, y }); fx.strip(xp, m.position, .7, PLB.glow, 1, { a: .15, k: 1.4, y });
@@ -8673,6 +8675,40 @@ export function initScene(el, api) {
   // and explode after its secondary duration (glacial_Explosion_01.ao: a wave for 0.2-0.35 s, 8-12 puffs of mist, 16-256 motes
   // of snow for 0.5-3 s, its shrapnel; the screen shaking 0.115 s) as its Explosion part. note: a formation every its area's
   // radius along the flight, and its ice drawn as Glacial Cascade's spikes, are the scene's
+  // Spear Throw (player_ranged_spear): your Spear hurled at its throw's contact, as Glacial Lance's (basic_throw.atl: 0.99 s
+  // of the 1.263 s its action lasts, fit to your attack time), gone from your hand from then till 1.482 s (hide_weapon,
+  // show_weapon). Its projectile (Projectiles SpearThrow: your Spear's own model, ProjectileOverrides) leaves a trail
+  // (loop_projectile_trail: red fading to dark over 0.24 s) and streaks off its back (loop_backwardline: 26.5 a second,
+  // 0.18 s each, white to orange to red). With a Frenzy Charge consumed it explodes where its flight ends, over its part's
+  // area (SpearThrowFrenzyChargePlayer; DefaultSpearThrowExplosion: spear_wind_spear/explosion.pet): a pale sphere of wind
+  // for 0.35 s, a flash for 0.25 s, wedges spiralling out for 0.15-0.7 s and smoke for 1.5-3 s. note: the spear's model
+  // the figure's; sizes and counts the scene's
+  const STC = { trail: 0xff1a0a, streak: 0xffa000, hot: 0xfff0d0, blast: 0xf8f3ee, smoke: 0x47494c, back: 1.482, len: 1.263 };
+  function stSpear() {
+    const g = new THREE.Group(), wood = new THREE.MeshStandardMaterial({ color: 0x6b4a2b, roughness: .8 }), metal = new THREE.MeshStandardMaterial({ color: 0xb8bcc4, metalness: .8, roughness: .3 });
+    const shaft = new THREE.Mesh(new THREE.CylinderGeometry(.018, .018, 1.9, 6).rotateX(Math.PI / 2), wood), head = new THREE.Mesh(new THREE.ConeGeometry(.045, .28, 6).rotateX(Math.PI / 2), metal);
+    head.position.z = 1.09; g.add(shaft, head); return g;
+  }
+  function stThrow(S) {
+    const w = useTime(S);
+    later(GL_CONTACT * w, () => {
+      player.showWeapon(false); later((STC.back / STC.len - GL_CONTACT) * w, () => player.showWeapon(true));
+      K.projectile({ ...S, thrown: true, from: { x: pp.x, z: pp.z } });
+    });
+  }
+  function stFly(a, b, dt) {
+    fx.strip(a, b, .09, STC.trail, .24, { a: .8, k: 2.2, y: b.y });
+    const l = dist(a, b) || 1, dx = (b.x - a.x) / l, dz = (b.z - a.z) / l;
+    if (Math.random() < dt * 26.5) { const k = rnd(.2, .9), q = V(b.x - dx * k, b.y + rnd(-.05, .05), b.z - dz * k); fx.streak(q, V(q.x - dx * .3, q.y, q.z - dz * .3), Math.random() < .3 ? STC.hot : STC.streak, .18, .012, .3); }
+  }
+  function stBlast(S, p) {
+    const X = partOf(S, 'SpearThrowFrenzyChargePlayer'); if (!X) return;
+    const R = X.A, q = { x: p.x, y: 1, z: p.z };
+    fx.ball(q, R * .6, STC.blast, .35, .5); fx.glow(q, R * .6, STC.hot, .25, 1.4);
+    for (let k = 0; k < 8; k++) { const a = k / 8 * TAU + rnd(-.2, .2), t = rnd(.15, .7); fx.streak(V(q.x + Math.sin(a) * .2, .6, q.z + Math.cos(a) * .2), V(q.x + Math.sin(a + .6) * R, rnd(.3, 1.4), q.z + Math.cos(a + .6) * R), STC.blast, t, .025, .5); }
+    fx.emit(8, { p: q, r: R * .4, v: .5, up: .4, life: rnd(1.5, 3) * .5, size: .5, grow: 1.6, c: STC.smoke, smoke: true, a: .35, drag: 1.5 });
+    area(p, R, { ...X, mult: S.mult });
+  }
   const GLAN = { mist: 0xc5d6ff, spark: 0xb8d6ff, pulse: 0x9cc4ff, snow: 0xdfecff, wind: 0x8cbaff };
   // its throw (ice_spear.atl, every throw): the lance leaves at its contact, 0.99 s of the 1.26 s its action lasts (its
   // lock on cancelling), all of it fit to your attack time; till then the spear charges: its surge glow growing (surgeTime
@@ -8768,6 +8804,7 @@ export function initScene(el, api) {
       if (S.name === 'Hailstorm Rounds' && !S.src) return hail(S);
       // a repeat (Barrage) is thrown after the first, its charge the first's
       if (S.name === 'Lightning Spear' && !S.src && !S.thrown) { const T = GL_CONTACT * useTime(S); if (!S.rk) lsCharge(T); later(T, () => K.projectile({ ...S, thrown: true, from: { x: pp.x, z: pp.z } })); return; }
+      if (S.name === 'Spear Throw' && !S.src && !S.thrown) return stThrow(S);
       if (S.name === 'Glacial Lance' && !S.src && !S.thrown) { const T = GL_CONTACT * useTime(S); if (!S.rk) glCharge(T); later(T, () => K.projectile({ ...S, thrown: true, from: { x: pp.x, z: pp.z } })); return; }
       // Spark: its sparks at its cast's contact (spark.atl GP_spark_base_01: 0.425 s of its 0.7; with a Cold Infusion
       // spark_infused.atl: 0.481 s, its lock_cancelling's end 0.66 taken as its length), from where you are then
@@ -8778,7 +8815,7 @@ export function initScene(el, api) {
       if (X && X.dmg.stats.base_number_of_projectiles) S = { ...X, circle: true };
       if (SPH) S = { ...S, sparkHits: { set: new Set(), t0: time, every: SPH / 1000 } };
       { const SS = S.P.spell && !S.src && S.dmg?.sum, WS = SS?.['spell_skill_%_chance_to_fire_8_additional_projectiles_in_nova_per_wildshard_stack'], N = SS && (SS.spell_projectile_skills_fire_X_additional_projectiles_in_a_circle || (Math.random() * 100 < (SS['spell_skill_%_chance_to_fire_8_additional_projectiles_in_nova'] || 0) + (WS ? WS * (me.wildshard || 0) : 0) ? 8 : 0)); if (N) { S = { ...S, circle: true, addProj: (S.addProj || 0) + N }; if (WS) me.wildshard = 0; } }   // Sire of Shards, Seed of Cataclysm: spells' additional projectiles in a circle; Sione's Temper: its chance per Wildshard, all lost on the circle
-      const n = S.P.single || S.P.fixed ? 1 : (sh(S).projectiles || S.P.count || 1) + S.spent * 2 + (S.addProj || 0) + moreProj(S), a0 = Math.atan2(S.dx, S.dz), spread = S.circle ? TAU / n : S.P.wander ? .45 : .13, h = hand();
+      const n = S.P.single || S.P.fixed ? 1 : (sh(S).projectiles || S.P.count || 1) + (S.name === 'Spear Throw' ? 0 : S.spent * 2) + (S.addProj || 0) + moreProj(S), a0 = Math.atan2(S.dx, S.dz), spread = S.circle ? TAU / n : S.P.wander ? .45 : .13, h = hand();
       // a scatter (Fragmentation Rounds): each projectile's direction off the aim by a normal distribution of its standard
       // deviation, its speed varying by its % either way and its range by its distance variance. note: the variances read
       // as a % either way, evenly
@@ -8793,14 +8830,14 @@ export function initScene(el, api) {
       // at the end of its flight its wall part's two walls of Ice Crystals rise in a V opening away from you (its video)
       const R0 = BURST.has(S.name) ? 8 /* its screenshots' range */ : S.G.speed ? S.G.range : SIM.projRange, GW = partOf(S, 'GlacialBoltWallPlayer'), GO = GW ? { range: Math.max(1, Math.min(dist(S.from, S.at), R0)),
         land: p => K.wall({ ...GW, at: p, dx: Math.sin(a0), dz: Math.cos(a0), vee: true, P: { ...GW.P, crystal: true, dur: durOf(GW) } }) }
-        : S.name === 'Glacial Lance' ? { wake: { every: S.A, at: p => glForm(S, p, GX, seen) } } : {}, GX = S.spent && !S.rk && partOf(S, 'GlacialLanceWallsPlayer'), seen = new Set();   // only the first projectile's fragments explode
+        : S.name === 'Glacial Lance' ? { wake: { every: S.A, at: p => glForm(S, p, GX, seen) } } : S.name === 'Spear Throw' && S.spent ? { land: p => stBlast(S, p) } : {}, GX = S.spent && !S.rk && partOf(S, 'GlacialLanceWallsPlayer'), seen = new Set();   // only the first projectile's fragments explode
       for (let i = 0; i < n; i++) {
         if (!SD) { const a = a0 + (i - (n - 1) / 2) * spread; shoot(S, S.from, Math.sin(a), Math.cos(a), GO); continue; }
         const a = a0 + gauss() * SD * Math.PI / 180, vs = 1 + rnd(-1, 1) * (ps['active_skill_projectile_speed_+%_variation_final'] || 0) / 100, vr = 1 + rnd(-1, 1) * (ps.projectile_distance_variance || 0) / 100;
         shoot(S, S.from, Math.sin(a), Math.cos(a), { speed: (S.G.speed || SIM.projSpeed) * (S.dmg?.projSpeed || 1) * vs, range: R0 * vr });
       }
       const CB = partOf(S, 'CoilingBoltsChaosPlayer'); if (CB) shoot(CB, S.from, Math.sin(a0 + spread), Math.cos(a0 + spread));   // Coiling Bolts: its Chaos projectile, fired with its Physical one
-      if (!['Armour Piercing Rounds', 'Crossbow Shot', 'Explosive Shot', 'Fragmentation Rounds', 'Galvanic Shards', 'High Velocity Rounds', 'Bow Shot', 'Phantasmal Arrow', 'Plasma Blast'].includes(S.name)) fx.glow(h, .9, S.el, .2);   // its own muzzle flash (aprMuzzle, xbMuzzle); Bow Shot's arrow has none (arrow_base), Phantasmal Arrow its surge
+      if (!['Armour Piercing Rounds', 'Crossbow Shot', 'Explosive Shot', 'Fragmentation Rounds', 'Galvanic Shards', 'High Velocity Rounds', 'Bow Shot', 'Phantasmal Arrow', 'Plasma Blast', 'Spear Throw'].includes(S.name)) fx.glow(h, .9, S.el, .2);   // its own muzzle flash (aprMuzzle, xbMuzzle); Bow Shot's arrow and Spear Throw's spear have none (arrow_base, SpearThrow), Phantasmal Arrow its surge
     },
     chain(S) {
       const d = near(S.at, SIM.snap) || near(S.at, 6, e => dist(e.pos, S.from) <= SIM.castRange), h = hand(), n = (sh(S).chains || 0) + (S.addChains || 0);   // Arc's chains from a Lightning Infusion
