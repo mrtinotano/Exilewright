@@ -6271,7 +6271,7 @@ export function initScene(el, api) {
     // Point Blank / Far Shot (their text): all of the first's more within the first 3.5 metres, scaling down to none at 7;
     // the second's none within 3.5 scaling up to all of it at 7
     const left0 = left, went = () => (o.went || 0) + left0 - left, PB = sheet().shot, far = () => { const k = Math.min(1, Math.max(0, (went() - 3.5) / 3.5)); return PB ? 1 + (PB[0] * (1 - k) + PB[1] * k) / 100 : 1; };
-    const how = x => ({ mult: mult(), went: went(), noPay: SN === 'mid' || SN === 'max' || undefined, ...x });   // a hit of this projectile: its damage and how far it has flown (Snipe off time consumes no Freeze)
+    const how = x => ({ mult: mult(), went: went(), noPay: SN && SN !== 'crit', ...x });   // a hit of this projectile: its damage and how far it has flown (Snipe off time consumes no Freeze)
     const mult = () => far() * (pierced ? (1 + (D.pierceMore || 0) / 100) * Math.max(0, 1 + (D.perPierce || 0) * pierced / 100) : 1) * (forked ? 1 + (D.forkMore || 0) / 100 : 1);
     const end = hitD => {
       q.dead = true; const p = { x: m.position.x, z: m.position.z }; o.land?.(p); if (BW && hitD) fx.stuck({ ...p, y: 1 }, BOW.shaft); for (const s of surged) surgeBlast(cur, s, p);
