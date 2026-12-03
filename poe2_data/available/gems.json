@@ -51487,7 +51487,22 @@
   "description_ja": "ソケットされた[Bear|クマ]、[Werewolf|ウェアウルフ]および[Wyvern|ワイバーン]スキルのコピーを使用する、[Shapeshift|シェープシフト]するスピリットヴェセル[Companion|コンパニオン]を召喚する。",
   "description_ko": "[Shapeshift|형태 변환]하는 혼백 그릇 [Companion|반려수]를 소환합니다. 이 반려수는 플레이어가 장착 중인 [Bear|곰], [Werewolf|늑대인간], [Wyvern|와이번] 스킬을 사용합니다.",
   "description_th": "อัญเชิญ [Companion|สหาย] ร่างทรงวิญญาณที่มีความสามารถในการ[Shapeshift|กลายร่าง]โดยใช้สกิลเสมือนสกิล [Bear|หมี] [Werewolf|มนุษย์หมาป่า] และ [Wyvern|วายเวิร์น] ที่ใส่ไว้",
-  "description_zh": "召喚一個[Shapeshift|變形]魂靈容器[Companion|盟友]，會使用插槽中[Bear|巨熊]、[Werewolf|狼人]、和[Wyvern|飛龍]技能的複製。"
+  "description_zh": "召喚一個[Shapeshift|變形]魂靈容器[Companion|盟友]，會使用插槽中[Bear|巨熊]、[Werewolf|狼人]、和[Wyvern|飛龍]技能的複製。",
+  "holds": {
+   "require": [
+    "Bear",
+    "Wolf",
+    "OR",
+    "Wyvern",
+    "OR",
+    "Shapeshift",
+    "AND"
+   ],
+   "exclude": [
+    "InbuiltTrigger"
+   ],
+   "adds": []
+  }
  },
  {
   "name": "Her Declaration",

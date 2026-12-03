@@ -1862,7 +1862,7 @@ export function skill(g, b, treeGear) {
   const djinn = x => { const id = SK.minions[x?.name]?.[0]; return /Djinn$/.test(id || '') && enemy(id) || null; };   // by its monster (not Supporting Fire's artillery, the other undamageable Commanded minion)
   const host = !djinn(g) && GEM[g.name]?.types?.includes('CommandsMinions') && (b.gems || []).find(x => djinn(x)?.skills?.some(k => monSkill(k)?.name === g.name)) || null;
   const DJ = djinn(host || g), ckey = DJ && (host ? DJ.skills.find(k => monSkill(k)?.name === g.name) : DJ.skills[0]);
-  const mid = host ? DJ.id : (g.name === 'Soul Crystal: {0}' ? enemy(g.spectre) : spectreOf(g.spectre))?.id || SK.minions[g.name]?.[0] || (G.types?.includes('CreatesMinion') ? ENEMIES.find(m => (m.en === g.name || m.en + 's' === g.name) && /PlayerSummoned_?$/.test(m.id))?.id : null);   // by its monster's name (Verisium Manifestations: one Verisium Manifestation each)
+  const mid = host ? DJ.id : (g.name === 'Soul Crystal: {0}' ? enemy(g.spectre) : spectreOf(g.spectre))?.id || SK.minions[g.name]?.[0] || (G.types?.includes('CreatesMinion') ? ENEMIES.find(m => (m.en === g.name || m.en + 's' === g.name) && /PlayerSummoned_?$|\/Companions\//.test(m.id))?.id : null);   // by its monster's name (Verisium Manifestations: one Verisium Manifestation each)
   // a Companion also takes the build's "Companions have..." stats, as their "Minions have..." twin (damage, life, attack
   // speed, area, resistances). note: their movement speed is not counted (minions move at their monster's speed here)
   const msum = mid && GEM[g.name]?.types?.includes('Companion') ? companion(sum) : sum;
@@ -1872,9 +1872,21 @@ export function skill(g, b, treeGear) {
   const wAdd = W ? Object.fromEntries(DMG.filter(t => W[t]).map(t => [t, W[t].map(x => x * cw / 100)])) : null;
   const gsum = mid && (flags.has('minions_are_gigantic') || flags.has('companions_are_gigantic')) ? { ...msum, minions_are_gigantic: 1 } : msum;   // Hulking Minions, Tangmazu's Thurible
   const mst = host ? skill(host, b, treeGear).stats : st, djPart = (key, si) => attacksOf(DJ).some(a => a.key === key) && monSkill(key).sets[si]?.label !== 'Hidden' ? minionOf(mst, gsum, fin, mid, attributes(sum, b?.asc), wAdd, key, si) : null;
-  const mn = out.minion = DJ ? djPart(ckey, 0) : mid ? minionOf(st, gsum, { ...fin, 'support_minion_damage_with_non_command_skills_+%_final': finals['support_minion_damage_with_non_command_skills_+%_final'] }, mid, attributes(sum, b?.asc), wAdd) : null;
+  const mn = out.minion = DJ ? djPart(ckey, 0) : mid ? minionOf(st, gsum, { ...fin, 'support_minion_damage_with_non_command_skills_+%_final': finals['support_minion_damage_with_non_command_skills_+%_final'] }, mid, attributes(sum, b?.asc), wAdd, g.name === 'Spirit Vessel' ? 'basic' : null) : null;   // Spirit Vessel's: its monster's own attack, scaled by the skills it copies
   // Spiraling Conspiracy: its flock's damage over time (Winged Entropy) as the gem's, and the Mad Flight its Command sends
   if (g.name === 'Spiraling Conspiracy' && mn) { out.dot = mn.dot; out.flight = minionOf(st, gsum, fin, mid, attributes(sum, b?.asc), wAdd, 'TangmazuMadFlightMinion'); }
+  // Spirit Vessel: its Companion uses copies of the Bear, Werewolf and Wyvern skills socketed in it, each with its
+  // monster's attack damage (MonsterVarieties: 210% damage) at that skill's damage effectiveness (its _base_multiplier at
+  // the socketed gem's level), 20% more per different socketed skill (its constant), at its monster's attack time (1 s,
+  // its mod's 25% increased attack speed) with the skill's more attack speed and added attack time. Its hits shown are
+  // its first copy's. note: the copies' other numbers (their Rage, the shapeshift's time from its default stance, their
+  // parts' own multipliers) are not counted
+  if (g.name === 'Spirit Vessel' && mn) {
+    const held = (b?.gems || []).filter((x, i) => usedBy(b, i)?.name === g.name), M = 1 + st['spirit_vessel_damage_+%_final_per_skill_socketed_in_meta_gem'] * new Set(held.map(x => x.name)).size / 100, T = enemy(mid).attack_time;
+    out.vessel = held.map(x => { const D = SK.skills[x.name], C = D?.constant || {}, k = ((D?.levels?.[x.level] || D?.levels?.[1])?._base_multiplier ?? 10000) / 10000 * M;
+      return { name: x.name, hits: Object.fromEntries(Object.entries(mn.hits).map(([t, h]) => [t, h.map(v => Math.round(v * k))])), speed: mn.speed * T * (1 + (C['active_skill_attack_speed_+%_final'] || 0) / 100) / (T + (C['total_attack_time_+_ms'] || 0) / 1000) }; });
+    Object.assign(mn, { hits: out.vessel[0]?.hits || {}, speed: out.vessel[0]?.speed || mn.speed });
+  }
   // Manifest Weapon: a copy of your main hand weapon (its class shapes it in the scene) with, besides its Strikes, the
   // additional Attack of its weapon's type, its monster's skills (AnimatedWeaponPlayerSummoned): Slam with a Mace (6 s
   // cooldown), Lunge with a Spear (3 s; its Impact deals the damage), Sweep with a Quarterstaff (6 s), Rake with a
@@ -2276,7 +2288,7 @@ function minionStats(st, sum, ms) {
 function minionOf(st, sum, fin, id, at = {}, wAdd = null, key0 = null, si = 0) {   // key0, si: that skill of the monster and that part of it (a djinn's), not its first
   const m = enemy(id), level = SK.minion_level?.[st._level - 1];
   const key = m && (key0 || attacksOf(m)[0].key);   // none of its skills deals damage (Skeletal Cleric heals): no hits of its own
-  if (!level || !key || key === 'basic') return null;
+  if (!level || !key || key === 'basic' && key0 !== 'basic') return null;
   const a = attackOf(m, level, key, 'normal', true, [], si), ms = minionStats(st, sum, { ...SK.minion_intrinsic });
   // Ancestral Spirits, Manifest Weapon, Supporting Fire, Azmerian Swarms: 1% increased minion damage, attack speed and area
   // per their amount of your Strength / Dexterity

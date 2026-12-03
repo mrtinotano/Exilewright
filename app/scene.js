@@ -6957,9 +6957,58 @@ export function initScene(el, api) {
     fx.ring(p, .3, .9, SKL.wave, rnd(1.45, 1.55), { a: .7, k: 2.2 });
   }
   // a persistent minion's own options, as summoned or Revived
+  // Spirit Vessel (Forgotten Warden's; its text, its monster SpiritVessel: WereBear's art with the armour's variations,
+  // TheAncientOrder). A Companion that shapeshifts as it uses copies of the Bear, Werewolf and Wyvern skills socketed in
+  // it (calc.js out.vessel: each with its own hits and speed), one after another as they are off their cooldowns, from
+  // where it stands (cannot_perform_skills_while_moving). Its look (ancientorder_bear / _wolf / _wyvern.epk): a spirit in
+  // its form's colour (its pass's SSS 0.1 / 0 / 0.03 bear, 0 / 0.02 / 0.03 wolf, 0.08 / 0.1 / 0.01 wyvern), sprites drifting
+  // off it for 1-2 s and ribbons of energy for 0.55-1.15 s (bodyWisps), its eyes aglow (eyes); shifting form
+  // (shapeshift_*.epk, at its chest) ribbons for 1.15-1.55 s, a blur for 1.3 s, a burst of sprites for 1-2 s and a glow for
+  // 0.55 s. note: drawn as the scene's figure (as your own shapeshifts are); the order of its copies, its first form (bear:
+  // its art is WereBear's) and its emerging (as a shift) are the scene's; counts and sizes the scene's
+  const SVF = { Bear: { body: 0xff378e, sprite: 0xffa1d3, eye: 0xffa2c1, glow: 0xff61bf }, Wolf: { body: 0x5edcff, sprite: 0x83edff, eye: 0xa2f1ff, glow: 0x61f5ff },
+    Wyvern: { body: 0xe9ff4d, sprite: 0xfff9ab, eye: 0xfffaa2, glow: 0xe8ff61 } };
+  function svShift(p, C) {
+    const q = { x: p.x, y: 1.1, z: p.z };
+    fx.glow(q, .9, C.glow, .55, 2.4); fx.ball(q, .7, C.sprite, 1.3, .35);
+    fx.emit(18, { p: q, r: .3, v: 1.2, up: .8, life: rnd(1, 2) * .6, size: .04, c: C.sprite, c2: 'white', k: 2.4, drag: 1.2 });
+    for (let k = 0; k < 6; k++) { const a = rnd(TAU); fx.streak(V(q.x, q.y, q.z), V(q.x + Math.sin(a) * .9, q.y + rnd(-.3, .8), q.z + Math.cos(a) * .9), C.body, rnd(1.15, 1.55) * .6, .02, .7); }
+  }
+  function svOpts(S) {
+    const list = S.dmg?.vessel || [], ready = {}, formOf = c => ['Bear', 'Wolf', 'Wyvern'].find(x => api.info({ name: c.name }).gem?.types?.includes(x)) || 'Bear';
+    let G, eyes, form = 'Bear', n = 0, last;
+    const dye = all => G.group.traverse(m => { if (!m.isMesh || !m.material?.color || m.userData.dyed && !all) return;   // all: its new form's colour; else only what has loaded since
+      if (!m.userData.dyed) { m.userData.dyed = true; m.material = m.material.clone(); m.castShadow = false; m.material.transparent = true; m.material.opacity = .7; }
+      m.material.color.set(SVF[form].body); m.material.emissive?.set(SVF[form].body); m.material.emissiveIntensity = .5; });
+    const look = {
+      start(f, p) {
+        f.group.children.forEach(c => { c.visible = false; }); G = makeHumanoid(fx); f.group.add(G.group); dye(); svShift(p, SVF[form]); last = { x: p.x, z: p.z };
+        eyes = [-1, 1].map(() => { const m = new THREE.Mesh(new THREE.SphereGeometry(.02, 6, 4), fx.glowMat(SVF[form].eye, 3, 1)); scene.add(m); return m; });
+      },
+      tick(dt, e) {
+        const moving = dist(e.pos, last) > 1e-3; last = { x: e.pos.x, z: e.pos.z }; G.update(dt, { moving, speed: 4 }); dye();
+        eyes.forEach((m, i) => G.eye(m.position, i ? 1 : -1));
+        const C = SVF[form];
+        if (Math.random() < dt * 10) fx.emit(1, { p: { x: e.pos.x, y: rnd(.3, 1.6), z: e.pos.z }, r: .3, v: .2, up: .4, life: rnd(1, 2) * .6, size: .035, c: C.sprite, c2: 'white', k: 2.2, drag: 1 });
+        if (Math.random() < dt * 6) { const q = V(e.pos.x + rnd(-.25, .25), rnd(.4, 1.5), e.pos.z + rnd(-.25, .25)); fx.streak(q, V(q.x + rnd(-.2, .2), q.y + rnd(.3, .6), q.z + rnd(-.2, .2)), 'white', rnd(.55, 1.15) * .6, .012, .5); }
+      },
+      end(e) { svShift(e.pos, SVF[form]); G.dispose(); eyes.forEach(m => { scene.remove(m); m.geometry.dispose(); m.material.dispose(); }); } };
+    // its next copy off its cooldown; its next use after that copy's own time (its speed against the first copy's)
+    const bomb = (e, d, MX, w) => {
+      const k = list.map((_, i) => (n + i) % list.length).find(i => time >= (ready[i] ?? 0)), c = list[k], i = c && byName(c.name), X = c && i >= 0 && mk(i);
+      if (!X) return; n = k + 1;
+      const f = formOf(c); if (f !== form) { form = f; dye(true); eyes.forEach(m => m.material.color.set(SVF[f].eye)); svShift(e.pos, SVF[f]); }
+      if (X.dmg?.cooldown) ready[k] = time + X.dmg.cooldown / 1000;
+      G.act(clipOf(X.P, X.kind, G.family()), .5);
+      const at = { x: d.pos.x, z: d.pos.z };
+      asImage(e.pos, () => use(i, { at, src: 'minionHit', here: true, ...hitEls(c.hits), mult: 1, gm: 1, dmg: { ...X.dmg, hits: c.hits, trig: [] } }));
+      return w * S.dmg.speed / c.speed;
+    };
+    return { look, bomb };
+  }
   function minionOpts(S) {
     const k = S.name;
-    return k === 'Azmerian Wolf' ? { look: wolfLook() } : k === 'Wolf Pack' ? { look: wolfLook(WOLFC, 1.2, wolfIn) } : k === 'Cackling Companions' ? { look: hyenaLook(S) } : k === 'Manifest Weapon' ? { look: mwLook(S) } : k === 'Mist Raven' ? { look: ravenLook(S) } : k === 'Rhoa Mount' ? { look: rhoaLook() } : k === 'Skeletal Arsonist' ? { bomb: arsBomb } : k === 'Skeletal Brute' ? { brute: true } : k === 'Skeletal Cleric' ? { idle: true } : k === 'Skeletal Frost Mage' ? { bomb: fmShard } : k === 'Skeletal Storm Mage' ? { chains: djScale(monSkill('ArcSkeletonMageMinion').sets[0], 'number_of_chains', S.dmg.stats), arc: true } : {};
+    return k === 'Spirit Vessel' ? svOpts(S) : k === 'Azmerian Wolf' ? { look: wolfLook() } : k === 'Wolf Pack' ? { look: wolfLook(WOLFC, 1.2, wolfIn) } : k === 'Cackling Companions' ? { look: hyenaLook(S) } : k === 'Manifest Weapon' ? { look: mwLook(S) } : k === 'Mist Raven' ? { look: ravenLook(S) } : k === 'Rhoa Mount' ? { look: rhoaLook() } : k === 'Skeletal Arsonist' ? { bomb: arsBomb } : k === 'Skeletal Brute' ? { brute: true } : k === 'Skeletal Cleric' ? { idle: true } : k === 'Skeletal Frost Mage' ? { bomb: fmShard } : k === 'Skeletal Storm Mage' ? { chains: djScale(monSkill('ArcSkeletonMageMinion').sets[0], 'number_of_chains', S.dmg.stats), arc: true } : {};
   }
   // Skeletal Storm Mage (its text, its monster's skills: monsters.json). Each Mage casts Arc: lightning to the enemy,
   // Chaining on to its number of others (chain, Arc's look). Used again while they are out, the gem Commands the Mage
@@ -7055,7 +7104,7 @@ export function initScene(el, api) {
           const PO = painOn(e), NC = (1 + (S.dmg?.finals?.['support_minion_damage_with_non_command_skills_+%_final'] || 0) / 100) * (time - (e.revAt ?? -99) <= RECENT ? 1 + (S.dmg?.finals?.['support_crazed_minions_minion_damage_+%_final_if_revived_recently'] || 0) / 100 : 1) * (MU ? 1 + MU * new Set(objs.filter(x => x.minion && x.keep && !x.dead).map(x => x.ofS)).size / 100 : 1) * (1 + UW / 100) * (1 + ((sheet().minionRage?.dmg || 0) * me.rage + (meIs.HitRecently() ? sheet().minionRage?.hit || 0 : 0)) / 100), MX = PO || NC !== 1 ? { ...MS, mult: MS.mult * (PO ? 1 + PO['pain_offering_damage_+%'] * PO._x / 100 : 1) * NC } : MS;   // Commandment: no damage with its own attacks
           wait = (real && S.dmg.speed ? 1 / S.dmg.speed : ranged ? 1.5 : 1.1) / (1 + (PO?.['pain_offering_attack_and_cast_speed_+%'] || 0) * (PO?._x || 1) / 100) / (ON ? 1 + ONSLAUGHT.speed / 100 : 1) / (1 + PUPPET.speed * pup() / 100) / (1 + (e.lg || 0) / 100) / (1 + (sheet().minionRage?.speed5 || 0) * Math.floor(me.rage / 5) / 100) / (1 + (e.rage || 0) * (S.dmg.reaver?.aspd || 0) / 100); sw = 1;   // a Skeletal Reaver's attack speed per Rage   // Tecrod's Revenge: faster while undying
           if (SP) { const w = SP.blow(e, d, MX, k); if (w) wait = w; }
-          else if (o.bomb) o.bomb(e, d, MX);
+          else if (o.bomb) { const w = o.bomb(e, d, MX, wait); if (w) wait = w; }   // its own next use (Spirit Vessel's copies)
           else if (o.slam && !(time < e.slamAt)) { e.slamAt = time + monSkill('GAExpedition2OctopusSlam').cooldown; vcSlam(e, d, { ...MX, ...hitEls(o.slam), dmg: { ...MX.dmg, hits: o.slam } }); }
           else if (o.brute && !(time < e.bbAt)) { e.bbAt = time + monSkill('BoneshatterBruteMinion').cooldown; brStrike(e, d, MX); }
           else if (o.chains) chain(V(e.pos.x, 1, e.pos.z), d, { ...MX, arcBeam: o.arc }, o.chains);   // arc: a Skeletal Storm Mage's Arc

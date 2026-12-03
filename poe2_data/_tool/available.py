@@ -211,8 +211,8 @@ for i, g in enumerate(skill_gems):
                         # text for the skill's info window (ActiveSkills.Description, per language), keyword markup kept
                         description=a.get('Description'), **tr(active_skills_tr, ge['ActiveSkill'], 'Description', 'description', True))
         # a meta gem (Mortar Cannon, Ancestral Warrior Totem...): the skills its sockets take are those its own support
-        # part (GemEffects.AdditionalGrantedEffects named Support...) can support, as a support gem's require / exclude
-        part = next((grants[x] for x in gem_effects[g['GemEffects'][0]]['AdditionalGrantedEffects'] if grants[x]['Id'].startswith('Support')), None)
+        # part (GemEffects.AdditionalGrantedEffects named Support... or ...Support: Spirit Vessel's) can support, as a support gem's require / exclude
+        part = next((grants[x] for x in gem_effects[g['GemEffects'][0]]['AdditionalGrantedEffects'] if grants[x]['Id'].startswith('Support') or grants[x]['Id'].endswith('Support')), None)
         if 'meta' in tags and part:
             # adds: the types the skills in it get (Mortar Cannon's: UsedByTotem, UsedByProxy), which keep out the supports
             # that exclude them (Atziri's Impatience, Zerphi's Infamy: skills you use yourself)
@@ -1189,12 +1189,15 @@ def mod_stats(ids):
 # Bind Spectre: the variety a monster's Spectre is (SpectreOverrides; none there = itself, an empty one = it cannot be bound)
 sp_over = {r['Monster']: r['Spectre'] for r in load('SpectreOverrides')}
 monsters, mskills, seen, alias = [], {}, {}, {}
+companion_gems = {g['name']: g for g in gems if 'companion' in g['tags']}
 for i, m in enumerate(varieties):
-    if not ok(m['Name']) or not re.search(r'[A-Za-z]{2}', m['Name']):
+    # a Companion gem's monster with a placeholder name ("[DNT] Spirit Vessel"): its gem's name, in every language
+    gem = companion_gems.get(m['Name'].removeprefix('[DNT] ')) if m['Name'].startswith('[DNT] ') else None
+    if not gem and (not ok(m['Name']) or not re.search(r'[A-Za-z]{2}', m['Name'])):
         continue
     t = mtypes[m['MonsterType']]
     res = mres[t['MonsterResistances'][0]] if t['MonsterResistances'] else None
-    mon = {'id': m['Id'], 'name': m['Name'], **tr(varieties_tr, i), **filled({
+    mon = {'id': m['Id'], 'name': gem['name'] if gem else m['Name'], **({k: x for k, x in gem.items() if k.startswith('name_')} if gem else tr(varieties_tr, i)), **filled({
         'category': mcats[m['MonsterCategory']]['Name'] if m['MonsterCategory'] is not None else None,
         'boss': 'Boss' in m['Id'] or m['BossHealthBar'] or i in area_bosses,
         'es': t['EnergyShieldFromLife'] / 100, 'armour': t['Armour'] / 100, 'evasion': t['Evasion'] / 100,
