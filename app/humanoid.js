@@ -437,7 +437,7 @@ export function makeHumanoid(fx) {
   let time = 0, phase = 0, runW = 0, fullW = 0, rollT = null, act = null, flinch = 0, down = 0, wasLeap = false, energy = 0, holdW = 0, turn = 0;
   const w1 = new THREE.Vector3();
   // a clip from its start, with the move it plays
-  const begin = (name, dur) => { const M = moves && (MOVES[name + (TWO_HANDS[fam] ? 2 : '')] || MOVES[name]), [m, from] = M ? M[turn++ % M.length] : []; act = { name, t: 0, dur: Math.max(.12, dur), m: moves?.clips[m], from }; };
+  const begin = (name, dur, at) => { const M = moves && (MOVES[name + (TWO_HANDS[fam] ? 2 : '')] || MOVES[name]), [m, from] = M ? M[turn++ % M.length] : []; act = { name, t: 0, dur: Math.max(.12, dur), m: moves?.clips[m], from, at }; };
   setLook();
   return {
     group: root,
@@ -455,7 +455,7 @@ export function makeHumanoid(fx) {
     eye(v, s) { return jt.head.localToWorld(v.set(s * .035, .09, .1)); },   // left (-1) or right (1) eye, roughly
     setColor(c) { trail.material.color.copy(fx.color(c, .5)).lerp(WHITE, .3); if (!glow) return; glow.userData.core.material.color.copy(fx.color(c, 3.2)); glow.userData.glow.material.color.copy(fx.color(c, 1.6)); },
     // a use of a skill: its clip from its moment on, lasting the time to the next use
-    act(name, dur) { if (CLIPS[name] || HOLD[name]) { begin(name, dur); energy = 1; } },
+    act(name, dur, at) { if (CLIPS[name] || HOLD[name]) { begin(name, dur, at); energy = 1; } },
     pace(dur) { if (act && act.t < .05) act.dur = Math.max(.12, dur); },
     ride(h) { ride = h; },   // seated h metres up on a mount (0: on foot)
     flinch(k = 1) { flinch = Math.max(flinch, k); },
@@ -519,7 +519,7 @@ export function makeHumanoid(fx) {
       const full = down > 0 || rollT != null;
       fullW += ((full ? 1 : 0) - fullW) * Math.min(1, dt * 16);
       if (rig) drive(dt, down > 0 ? rig.death : rollT != null ? rig.roll : rig.jog, down > 0 ? Math.min(down * 1.3, 1.3) : rollT != null ? ROLL[0] + rollT / ROLL_TIME * (ROLL[1] - ROLL[0]) : ((phase / TAU + JOG0) % 1) * rig.jog.dur, fullW, Math.max(fullW, runW));
-      if (act?.m && upper > 0) { const D = (act.m.p.length / 3 - 1) / moves.fps, w = Math.min(1, act.t / .05); over(act.m, (act.from + (CLIPS[act.name] ? act.t / act.dur * D : 0)) % D, upper * w, lower * w); }
+      if (act?.m && upper > 0) { const D = (act.m.p.length / 3 - 1) / moves.fps, w = Math.min(1, act.t / .05); const k = act.t / act.dur, at = act.at || 0; over(act.m, (CLIPS[act.name] ? at && k < at ? act.from * k / at : act.from + (k - at) * D : act.from) % D, upper * w, lower * w); }   // at: the share of the use its blow lands on, the move's start played till then
       if (fam === 'bow' && s.charge != null && moves) { const w = Math.min(1, s.charge * 8); over(moves.clips[BOW], DRAW[0] + (DRAW[1] - DRAW[0]) * s.charge, w, w * lower); }
       // the second hand on the weapon, the string hand on the bow
       const two = TWO_HANDS[fam] && !free && !full ? 1 : 0, draw = fam === 'bow' ? clamp(cur[JI.x], 0, 1) : 0;
