@@ -671,6 +671,27 @@ export function makeEffigy(fx, c) {
   return { group: g, draw: P.draw, dispose() { g.parent?.remove(g); eyes.forEach(o => o.traverse(m => m.material?.dispose())); P.dispose(); } };
 }
 
+// Spell Totem's (Metadata/Monsters/Totems/DruidicTotem: a trunk, DruidicTotemTrunk, its carved stone, DruidicTotemStone, on
+// top): roots and leaves round its foot, a mossy stone carved with rings that glow in the theme of its spell (c;
+// druidictotems02_glow), a patch of ground under it (totem_grdBase_SpellTotem). body: the part that emerges and sinks.
+// note: its shape and sizes are its tutorial video's, by eye; the colours its textures' (DruidicTotems01, 02)
+export function makeSpellTotem(fx, c) {
+  const g = new THREE.Group(), body = new THREE.Group(), bark = std(0x5b5440), leaf = std(0x4d6b2a, .8, 0, { side: THREE.DoubleSide }), stone = std(0x77786a), moss = std(0x3f5a24);
+  const mesh = (geo, m, x, y, z) => { const o = new THREE.Mesh(geo, m); o.position.set(x, y, z); body.add(o); return o; };
+  mesh(new THREE.CylinderGeometry(.06, .11, .8, 6), bark, 0, .4, 0);
+  const LEAF = new THREE.PlaneGeometry(.12, .5).translate(0, .25, 0), ROOT = new THREE.CylinderGeometry(.02, .045, .4, 5).translate(0, .2, 0);
+  for (let k = 0; k < 8; k++) { const a = k / 8 * Math.PI * 2, o = mesh(LEAF, leaf, Math.sin(a) * .08, .05, Math.cos(a) * .08); o.rotation.y = a; o.rotateX(.55 + (k % 2) * .35); }
+  for (let k = 0; k < 4; k++) { const a = (k + .5) / 4 * Math.PI * 2, o = mesh(ROOT, bark, 0, 0, 0); o.rotation.y = a; o.rotateX(1.2); }
+  mesh(new THREE.DodecahedronGeometry(.18), stone, 0, .95, 0).scale.set(.85, 1.35, .55);
+  mesh(new THREE.SphereGeometry(.1, 8, 6), moss, .04, 1.1, .06).scale.set(1, .5, .6);
+  const rune = fx.glowMat(c, 1.6, .9), RING = new THREE.TorusGeometry(.07, .012, 6, 20);
+  for (const z of [.1, -.1]) mesh(RING, rune, 0, .95, z);
+  const ground = new THREE.Mesh(new THREE.CircleGeometry(.6, 20).rotateX(-Math.PI / 2), std(0x2e2a22, 1, 0, { transparent: true, opacity: .55, depthWrite: false }));
+  ground.position.y = .02; g.add(ground, body); shadow(body);
+  const P = lifePlate(g, 1.6, 1.6);
+  return { group: g, body, draw: P.draw, dispose() { g.parent?.remove(g); g.traverse(m => { m.geometry?.dispose(); m.material?.dispose(); }); P.dispose(); } };
+}
+
 // Demon Form's wings (Art/Models/CharactersFour/Witch/InfernalistAscendancy/attachments/Wings): a bat's, an arm to its
 // wrist and three fingers with the membrane between them, in the mean of their texture (c). note: their shape and span
 // are the scene's

@@ -15,7 +15,7 @@ import * as THREE from 'three';
 import { t, esc, tn, fmt, cap, lang } from './i18n.js';
 import { K as GAME, enemy, monSkill, addStats, MON_MODS, modStats, mapGround, enemyStats, attackOf, attacksOf, hitChance, hitRaw, playerHitChance, playerTakes, enemyTakes, blockChance, deflection, armourNow } from './enemies.js';
 import { SIM, AILMENT, STATE, GROUND, GROUND_EL, CHARGE, profile } from './skillfx.js';
-import { css, createFx, buildArena, ROOM, makeDummy, makeMinion, makeTotem, makeEffigy, makeBanner, makeWings } from './scenefx.js';
+import { css, createFx, buildArena, ROOM, makeDummy, makeMinion, makeTotem, makeEffigy, makeSpellTotem, makeBanner, makeWings } from './scenefx.js';
 import { makeHumanoid, clipOf } from './humanoid.js';
 import { settings, keyName, slotKeys, slotName } from './settings.js';
 import { armourItems } from './items.js';
@@ -2911,6 +2911,35 @@ export function initScene(el, api) {
   const DEFF = { wave: 0xc2b3ff, ember: 0xa999ff, ground: 0xbdb3ff, ribbon: 0xb8b3ff, trail: 0xad80ff, smoke: 0x857399, core: 0x613dff, shock: 0xc2a6ff, ring: 0xc9abff, spark: 0xad66ff, hot: 0x7a47ff, splash: 0x382b4f, light: 0x7866ff };
   // the enemies it bombards: afflicted by a chaos damage over time debuff (a chaos skill's, or Poison's)
   const chaosDotOn = d => !d.dead && (d.st.poison > 0 || d.dots.some(o => o.chaos && o.s > 0));
+  // Spell Totem's look (DruidicTotem: spell_totem.act, totem_base.atl; druid_spell_totem's effects). It emerges over 1.5 s
+  // (emerge_01: 60% up by 0.27 s; totem_emerge.pet: ribbons for 1-2.5 s, strings for 0.25-1.5 s, dust for 0.25-2 s, the
+  // ground shattered for 5 s). Each cast (spell_projectile_01: a second, its contact at 0.626 s; spell_nova_01 at 0.493 s;
+  // fit to its cast time) gathers on its stone (totem_charge.pet: a core and a glow for 0.7 s, embers for 0.25-1 s) in the
+  // theme of its spell (CUSTOM_TotemThemeColour: cold, fire, lightning, chaos, necro/bone, nature), and the spell leaves
+  // it at the contact. Gone, it sinks (submerge_01, 1.5 s; at 0.62 s dust for 0.25-2 s and small rocks for 4-8 s). note: a
+  // physical spell takes the necro/bone theme (which one is not in the data); counts and sizes the scene's
+  const STT = { cold: 0xcbe2ff, fire: 0xffbd6c, lightning: 0x9895ff, chaos: 0xb47cff, physical: 0xbcffda, proj: .626, nova: .493, dust: 0x8a8478, rock: 0x5a5048 };
+  const stUp = s => s < .271 ? .6 * Math.sin(s / .271 * Math.PI / 2) : Math.min(1, .6 + .4 * (s - .271) / 1.229);   // emerge_01's curve
+  const stDown = t => t < .597 ? 1 : t < 1.275 ? 1 - .38 * (t - .597) / .678 : .62 * Math.max(0, 1 - (t - 1.275) / .225);   // submerge_01's
+  function stRise(c, col) {
+    const q = { x: c.x, y: .1, z: c.z };
+    fx.disc(c, .9, STT.rock, 5, { tex: 'cracks', dark: true, a: .6, y: .03 });
+    fx.emit(8, { p: q, r: .4, v: .6, up: .5, life: rnd(.25, 2) * .6, size: .4, grow: 1.5, c: STT.dust, smoke: true, a: .35, drag: 1.5 });
+    for (let k = 0; k < 6; k++) { const a = k / 6 * TAU; fx.streak(V(c.x + Math.sin(a) * .5, .1, c.z + Math.cos(a) * .5), V(c.x + Math.sin(a + 1) * .15, rnd(.9, 1.3), c.z + Math.cos(a + 1) * .15), col, rnd(1, 2.5) * .5, .02, .7); }
+    fx.emit(10, { p: q, r: .3, v: .4, up: 1.5, life: rnd(.25, 1.5), size: .03, c: col, c2: 'white', k: 2.2, drag: 1 });
+  }
+  function stCharge(e, col, T) {
+    const q = { x: e.pos.x, y: 1, z: e.pos.z };
+    fx.glow(q, .3, col, Math.max(.7, T), 1.6); fx.ball(q, .08, col, Math.max(.7, T), 1.4);
+    fx.emit(10, { p: q, r: .25, v: .5, up: .6, life: rnd(.25, 1), size: .03, c: col, c2: 'white', k: 2.4, drag: 1 });
+  }
+  function stSink(f, c) {
+    fx.add(f.group, 1.5, k => { f.body.position.y = -1.1 * (1 - stDown(k * 1.5)); if (k >= 1) f.dispose(); });
+    later(.62, () => {
+      fx.emit(8, { p: { x: c.x, y: .1, z: c.z }, r: .4, v: .6, up: .4, life: rnd(.25, 2) * .6, size: .4, grow: 1.5, c: STT.dust, smoke: true, a: .35, drag: 1.5 });
+      fx.emit(8, { p: { x: c.x, y: .2, z: c.z }, r: .2, v: 1, up: 1.5, life: rnd(4, 8) * .25, size: .04, c: STT.rock, k: 1, g: 9, drag: .5 });
+    });
+  }
   function deRise(c) {
     fx.ring(c, .2, 1.6, DEFF.wave, 1, { a: .7 }); fx.glow({ x: c.x, y: 1, z: c.z }, 1.4, DEFF.wave, .6, 2);
     fx.emit(40, { p: { x: c.x, y: .2, z: c.z }, r: .5, v: 1.5, up: 3, life: .9, size: .06, c: DEFF.ember, c2: 'white', k: 2.4, drag: 1.2 });
@@ -9227,7 +9256,7 @@ export function initScene(el, api) {
       const su = S.dmg?.sum || {}, SPL = su.support_splinter_totem_X_times, gen = S.gen || 0, less = k => (1 + (su[k] || 0) / 100) ** gen;
       const mine = objs.filter(o => o.totemOf === S.name && !o.dead);
       if (SPL) { if (!gen) mine.forEach(o => o.die()); } else if (mine.length >= (F.dmg?.totems || 2)) mine[0].die();
-      const DE = S.name === 'Dark Effigy', c = S.at, f = DE ? makeEffigy(fx, DEFF.core) : makeTotem(fx, S.el, S.P.ballista, S.name === 'Artillery Ballista' || S.name === 'Siege Ballista', S.name === 'Mortar Cannon'), TS0 = { ...F, src: real ? 'totemHit' : 'totem', mult: F.mult * (S.totemMult || 1) * less('support_splinter_totem_damage_+%_final_each_splinter') }, R0 = (F.R || S.R || SIM.totemArea) * Math.sqrt(less('support_splinter_totem_area_of_effect_+%_final_each_splinter')), far = S.P.ballista || S.P.ranged;
+      const DE = S.name === 'Dark Effigy', ST = S.name === 'Spell Totem', STC = STT[F.el] || STT.physical, c = S.at, f = DE ? makeEffigy(fx, DEFF.core) : ST ? makeSpellTotem(fx, STC) : makeTotem(fx, S.el, S.P.ballista, S.name === 'Artillery Ballista' || S.name === 'Siege Ballista', S.name === 'Mortar Cannon'), TS0 = { ...F, src: real ? 'totemHit' : 'totem', mult: F.mult * (S.totemMult || 1) * less('support_splinter_totem_damage_+%_final_each_splinter') }, R0 = (F.R || S.R || SIM.totemArea) * Math.sqrt(less('support_splinter_totem_area_of_effect_+%_final_each_splinter')), far = S.P.ballista || S.P.ranged;
       // a grenade in a meta totem (Mortar Cannon): fired every its attack time while one of its stored uses is left, each
       // recovering over its cooldown, recovered faster by the meta gem's own increased rate (its grenade_skill_cooldown
       // _speed_+%, kept out of calc.js: the game's window leaves it out)
@@ -9244,7 +9273,7 @@ export function initScene(el, api) {
       // you would, from where it stands) and fades. note: where the warrior stands is not in the data: up to 1.5 m out
       const AW = S.name === 'Ancestral Warrior Totem' && real && j >= 0;
       if (AW) f.group.traverse(m => { if (m.isMesh && m.material?.emissive) { m.material = m.material.clone(); m.material.emissive.set(SPECTRE); m.material.emissiveIntensity = .12; } });
-      if (DE) deRise(c); else if (f.muzzle) mcnRise(c); else if (S.name === 'Shockwave Totem') swtRise(c); else { fx.ring(c, .2, 1.3, S.el, .4); fx.emit(18, { p: { x: c.x, y: .1, z: c.z }, r: .5, v: 1.5, up: 1.5, life: .6, size: .5, grow: 2, c: 'dust', smoke: true, a: .4 }); }
+      if (DE) deRise(c); else if (ST) stRise(c, STC); else if (f.muzzle) mcnRise(c); else if (S.name === 'Shockwave Totem') swtRise(c); else { fx.ring(c, .2, 1.3, S.el, .4); fx.emit(18, { p: { x: c.x, y: .1, z: c.z }, r: .5, v: 1.5, up: 1.5, life: .6, size: .5, grow: 2, c: 'dust', smoke: true, a: .4 }); }
       let wait = .5;
       me.totemAt = time;
       const e = { pos: f.group.position, fig: f, r: .4, dead: false, s: 0, shot: time, totemOf: S.name, embank: EMBANK[S.name] ? S.name : F.P?.spell ? 'Spell Totem' : null,
@@ -9253,15 +9282,20 @@ export function initScene(el, api) {
           const sg = e.segs?.[0], rg = sg && (S.dmg.totemRegen || 0) + (GR && gwN() * GR / 60); if (rg) sg.life = Math.min(sg.max, sg.life + sg.max * rg / 100 * dt);   // the tree's totem life regeneration; Greatwood's per other totem in its radius
           if (AW && Math.random() < dt * 12) fx.emit(1, { p: { x: e.pos.x, y: rnd(.4, 2), z: e.pos.z }, r: .35, up: .5, v: .3, life: .6, size: .14, c: SPECTRE, k: 1.4, drag: 1 });   // its ghostly wisps
           if (DE) deIdle(e, dt);
+          if (ST) f.body.position.y = -1.1 * (1 - stUp(e.s));
           if ((wait -= dt) > 0) return;
           if (sheet().totemOnShot && !(me.shotAt > e.shot)) return;   // Cannons, Ready!: it only uses its skill when you fire an Attack Projectile (once for each, no faster than it can)
-          const d = DE ? near(e.pos, R0, chaosDotOn) : near(e.pos, far ? 12 : R0 + 1); if (!d) { wait = .2; return; }
+          const d = DE ? near(e.pos, R0, chaosDotOn) : near(e.pos, far || ST && F.kind !== 'nova' ? 12 : R0 + 1); if (!d) { wait = .2; return; }   // Spell Totem: its spell's targets as yours
           if (GCD && !spend(GCD)) { wait = .1; return; }
           e.shot = time; wait = every / (F.P?.spell && sheet().totemCast ? 1 + sheet().totemCast * objs.filter(o => o.totemOf && !o.dead).length / 100 : 1);   // the tree's totem cast speed per summoned totem
           const k = dist(d.pos, e.pos) || 1, a0 = f.group.rotation.y = Math.atan2(d.pos.x - e.pos.x, d.pos.z - e.pos.z), n = far ? sh(F).projectiles || 1 : 1;
           const gw = gwN();
           const TS = gw ? { ...TS0, mult: TS0.mult * (1 + gw * su['damage_+%_final_per_totem_in_radius_from_support_greatwood'] / 100) } : TS0, R = R0 * Math.sqrt(1 + gw * (su['area_of_effect_+%_per_totem_in_radius_from_support_greatwood'] || 0) / 100);
           if (DE) effigyVolley(TS, e, R, every);
+          else if (ST && real) {   // the spell in it, cast from where it stands at its cast's contact
+            const T = (F.kind === 'nova' ? STT.nova : STT.proj) * every, at = { x: d.pos.x, z: d.pos.z }, more = TS.mult / (F.mult || 1);
+            stCharge(e, STC, T); later(T, () => e.dead || asImage(e.pos, () => use(j, { at, src: 'totemHit', here: true, more })));
+          }
           else if (F.kind === 'grenade') { const m = f.muzzle && (f.group.updateMatrixWorld(true), f.muzzle.getWorldPosition(V())); if (m) mcnFire(m, a0); K.grenade({ ...TS, origin: m ? { x: m.x, y: m.y, z: m.z } : { x: e.pos.x, z: e.pos.z }, at: { x: d.pos.x, z: d.pos.z } }); }
           else if (S.name === 'Artillery Ballista') artillery(TS, e, d, n, R);
           else if (S.name === 'Siege Ballista' && real) siege(TS, F, e, d, n);
@@ -9285,7 +9319,7 @@ export function initScene(el, api) {
           e.dead = true; if (e.spirit) e.spirit.dead = true; const T = S.dmg?.trig?.find(T => T.stats?.['base_physical_damage_equal_to_%_of_totem_life']);   // its Ancestral Spirit dies with it
           if (T && S.dmg.totemLife) { const X = asTrig(S, T, scale(T.hits, S.dmg.totemLife * T.stats['base_physical_damage_equal_to_%_of_totem_life'] / 1e4)), p = { x: e.pos.x, z: e.pos.z }; say(X.label, X.el); boom(p, X.A, X); }
         },
-        remove() { fx.emit(14, { p: { x: e.pos.x, y: .8, z: e.pos.z }, r: .3, v: 1.4, up: 1, life: .6, size: .14, c: 0x5c4026, g: 8, k: 1 }); f.dispose(); } };
+        remove() { if (ST) return stSink(f, c); fx.emit(14, { p: { x: e.pos.x, y: .8, z: e.pos.z }, r: .3, v: 1.4, up: 1, life: .6, size: .14, c: 0x5c4026, g: 8, k: 1 }); f.dispose(); } };
       // its life (calc.js totemLife): enemies nearer to it than to you attack it, and it dies at none left
       const TL = S.dmg?.totemLife * (S.totemLife || 1) * less('support_splinter_totem_maximum_life_+%_final_each_splinter');   // Spell Totem: more per Endurance Charge consumed; Splinter Totem: less each time it splintered
       if (TL > 0) Object.assign(e, { decoy: true, segs: [{ p: e.pos, r: .4, life: TL, max: TL, res: S.dmg.totemRes, hurt(n) { if (e.dead) return; const RC = sheet().recoup, g = n * (RC?.totem || 0) / 100; if (g) me.recoup.push({ k: 'life', left: g, rate: g / RC.time }); if (this.life > 0 && (this.life -= n) <= 0) sheet().lastTremor ? later(sheet().lastTremor, () => e.dead || e.die()) : e.die(); } }] });   /* Unnamed Heartwood: it dies that long after its life is gone */   /* Watchtowers: its share of the damage your totems take recouped as your life */
@@ -13345,9 +13379,10 @@ export function initScene(el, api) {
       if (arc && S.infs.includes('lightning')) { S.mult *= 1 + arc / 100; S.addChains = st.arc_chains_gained_from_infusion_consumption || 0; }
       if (fs && S.infs.includes('fire')) S.mult *= 1 + fs / 100 * (S.dmg.incW?.fire ?? 1);   // "increased", against the skill's own
       // Flame Breath: it consumes its Power Charge as its channelling starts, Empowered for all of it: its share of damage
-      // gained as lightning, its less Rage a second; Oil Barrage spends its own, one every its interval (K.oil)
+      // gained as lightning, its less Rage a second; Oil Barrage spends its own, one every its interval (K.oil); Spell Totem
+      // its number of them (below)
       const FE = st['wyvern_devour_empowered_flame_breath_base_all_damage_%_to_gain_as_lightning'];
-      if (!inhib && !byCharge && !(FE && going) && S.kind !== 'oil') for (const c of P.spend) if (charges[c]) { const n = P.spendOne ? 1 : charges[c], as = n + (c === 'power' && S.dmg?.staffPower || 0); S.gm *= 1 + ((ch[c]?.per || 0) * as + (ch[c]?.when || 0)) / 100; S.spent += as; chargesSpent(n, c); charges[c] -= n; }   // as: One with the Storm, a Quarterstaff skill's power charges count as one more
+      if (!inhib && !byCharge && !(FE && going) && S.kind !== 'oil' && !st.active_skill_requires_X_power_or_endurance_charges) for (const c of P.spend) if (charges[c]) { const n = P.spendOne ? 1 : charges[c], as = n + (c === 'power' && S.dmg?.staffPower || 0); S.gm *= 1 + ((ch[c]?.per || 0) * as + (ch[c]?.when || 0)) / 100; S.spent += as; chargesSpent(n, c); charges[c] -= n; }   // as: One with the Storm, a Quarterstaff skill's power charges count as one more
       if (S.spent) { say(t('{0} spends {1} charges', S.label, S.spent), 'gold'); }
       if (S.spent && st.spiral_volley_X_chains_per_frenzy_charge_consumed) S.addChains += S.spent * st.spiral_volley_X_chains_per_frenzy_charge_consumed;   // Spiral Volley: its chains per frenzy charge consumed (its more damage: ch's)
       if (FE) { if (!going) chan0[S.name].emp = S.spent > 0; if (chan0[S.name]?.emp) S.breath = FE; }
