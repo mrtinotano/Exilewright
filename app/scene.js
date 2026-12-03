@@ -639,7 +639,7 @@ export function initScene(el, api) {
       // Elemental Conflux: while on, its more damage of its element (confluxLook)
       const EC = S.src !== 'minionHit' && onS('Elemental Conflux');
       if (EC && me.conflux && raw[me.conflux.el]) raw[me.conflux.el] *= 1 + EC.dmg.stats['skill_elemental_conflux_active_element_damage_+%_final'] / 100;
-      const SO = S.P.spell && !S.src && objs.find(o => o.soul && !o.dead)?.soul;   // Soul Offering
+      const SO = S.P.spell && !S.src && objs.find(o => o.soul && !o.dead && !(time < o.on))?.soul;   // Soul Offering (from its apply_buff)
       if (SO) for (const e in raw) raw[e] *= 1 + SO['power_offering_buff_spell_damage_+%'] * SO._x / 100;
       const CL = d.boils > 0 && D?.sum?.['ascendancy_ritualist_damage_+%_final_vs_enemies_affected_by_blood_boil']; if (CL) for (const e in raw) raw[e] *= 1 + CL / 100;   // Corrupted Lifeforce: more damage against an enemy with Blood Boils
       const DC = S.P.spell && !S.src && sheet().rage?.spellPer2; if (DC) for (const e in raw) raw[e] *= 1 + Math.floor(me.rage / 2) * DC / 100;   // Druidic Champion: more spell damage per 2 Rage
@@ -11630,8 +11630,8 @@ export function initScene(el, api) {
     // its buff effect (_x): the tree's increased, Sacrificial Offering's; Danse Macabre's when a second skeletal minion is there to go too
     const DM = S.dmg?.sup?.['offering_spells_effect_+%_if_consumed_additional_skeleton'], m2 = DM && objs.find(o => o.minion && !o.dead && o.skeleton); if (m2) m2.dead = true;
     const X = 1 + ((GA['offering_spells_effect_+%'] || 0) + (m2 ? DM : 0)) / 100;
-    const g = holder(c), L = tag !== 'soul' && boneOffer(c, g, S.A, tag); if (!L) fx.pillar(c, .3, 2.2, 'blood', .5, 2);
-    thing(g, durOf(S), { [tag]: { ...S.dmg.stats, _x: X }, R: S.A, off: () => { if (ring) ring.remove(); if (L) L.off(); body?.dispose(); },
+    const g = holder(c), L = boneOffer(c, g, S.A, tag);
+    thing(g, durOf(S), { [tag]: { ...S.dmg.stats, _x: X }, R: S.A, on: time + OFFER_ON, off: () => { if (ring) ring.remove(); if (L) L.off(); body?.dispose(); },
       tick(dt, e) { if (L) L.tick(dt, e); if (PC && Math.floor(e.s / PC) > Math.floor((e.s - dt) / PC)) gainCharge('power', S.label); },
       end(e) { if (RG) for (const [k, M] of [['life', me.maxL], ['mana', me.maxM]]) me.recoup.push({ k, left: M * RG * e.s, rate: M * RG }); } }); say(t('{0} active', S.label), 'blood');
   }
@@ -11646,9 +11646,17 @@ export function initScene(el, api) {
   // Pain Offering's spike (PainOfferingSpike.ao) is the same spike, ground, surge and end without the bones on it; the
   // minions in its area (pain_offering_buff: buff_OfferingFlesh.epk) beat with a heart's dark red glow at their chest
   // (flesh_HeartPulsing: one each 0.9 s; HeartPulseGlow 0.525 / 0.131 / 0.131). note: the glow's size is the scene's
-  const BOF = { bone: 0x9c8f74, energy: 0x8cffc5, flash: 0xc0c2ff, ring: 0xffd9a0, heart: 0x862222 };
+  // Soul Offering's spike (PowerOfferingSpike.ao) the same, its buff given at the spike's apply_buff (0.4 s into
+  // offering_start_01); while it stands the spike glows blue (PowerOfferingActiveEffect: activePOWER_Skin, LUT 0.75 / 0.98
+  // / 15) with sparks for 1-2 s and wisps for 1-2 s round it (offering_Power.pet); as you gain the buff a surge on you
+  // (PowerOfferingChargeGained: powerSurge.pet, sparks for 0.75-1.5 s, wisps for 1-2 s); while you have it (Mystic
+  // Potency, spellBuff.epk) its blue on you and its wisps for 1-2 s (spellBuffWisps). note: your skin's blue drawn as a glow
+  // round you; counts and sizes the scene's
+  const BOF = { bone: 0x9c8f74, energy: 0x8cffc5, flash: 0xc0c2ff, ring: 0xffd9a0, heart: 0x862222, power: 0x3f48ff, wisp: 0x5977ff, spark: 0xd5d5ff, lit: 0xcbd7ff };
+  const OFFER_ON = .4;
   function boneOffer(c, g, R, tag) {
-    const mat = new THREE.MeshStandardMaterial({ color: BOF.bone, roughness: .6, flatShading: true }), sp = new THREE.Mesh(EARTH.spike, mat), BO = tag === 'bone';
+    const mat = new THREE.MeshStandardMaterial({ color: BOF.bone, roughness: .6, flatShading: true }), sp = new THREE.Mesh(EARTH.spike, mat), BO = tag === 'bone', SO = tag === 'soul';
+    if (SO) { mat.emissive.set(BOF.power); mat.emissiveIntensity = .7; later(OFFER_ON, () => soulGain()); }
     sp.position.y = 1.15; sp.scale.set(.45, 1.45, .45); sp.castShadow = true; g.add(sp);
     if (BO) for (let k = 0; k < 6; k++) { const a = k / 6 * TAU + rnd(.4), s = new THREE.Mesh(EARTH.spike, mat); s.position.set(Math.sin(a) * .35, .3 + rnd(.6), Math.cos(a) * .35); s.rotation.set(Math.cos(a) * .7, 0, -Math.sin(a) * .7); s.scale.setScalar(rnd(.15, .25)); g.add(s); }   // its skeleton's bones
     const base = fx.decal(c, 1, 'disc', BOF.energy, { a: .45, pulse: 3 }), at = { x: c.x, y: .5, z: c.z }, armour = new Map();
@@ -11657,6 +11665,7 @@ export function initScene(el, api) {
     return {
       tick(dt, B) {
         if (Math.random() < dt * 10) fx.emit(1, { p: c, r: .45, v: .1, up: 1.6, life: 1.8, size: .06, c: BOF.energy, k: 1.6, drag: .5 });   // its wisps rising
+        if (SO) return soulTick(c, dt, B.s >= OFFER_ON);
         if (!BO) { if (Math.floor(B.s / .9) > Math.floor((B.s - dt) / .9)) for (const m of objs) if (m.minion && !m.dead && dist(m.pos, c) <= R) fx.glow({ x: m.pos.x, y: 1, z: m.pos.z }, 1, BOF.heart, .9, 4); return; }   // Pain Offering: its minions' heartbeat
         for (const m of objs) if (m.minion && !m.dead && m.fig && m.shot !== B && !armour.has(m)) {   // a minion's bone armour
           const a = new THREE.Group(); a.position.y = .9;
@@ -11668,8 +11677,21 @@ export function initScene(el, api) {
       off() { base.remove(); for (const [m, a] of armour) m.fig.group.remove(a); fx.emit(24, { p: at, r: .3, h: 1.2, v: 2, life: .5, size: .06, c: BOF.energy, k: 2, drag: 1 }); },
     };
   }
+  function soulGain() {
+    const q = { x: pp.x, y: 1, z: pp.z };
+    fx.glow(q, 1.6, BOF.wisp, .4, 2.2); fx.emit(18, { p: q, r: .4, v: 1.5, up: 1, life: rnd(.75, 1.5) * .6, size: .03, c: BOF.spark, c2: 'white', k: 2.4, drag: 1.2 });
+    for (let k = 0; k < 6; k++) { const a = k / 6 * TAU; fx.streak(V(pp.x + Math.sin(a) * .5, .2, pp.z + Math.cos(a) * .5), V(pp.x + Math.sin(a + 1.2) * .25, rnd(1.6, 2.2), pp.z + Math.cos(a + 1.2) * .25), BOF.wisp, rnd(1, 2) * .5, .03, .8); }
+  }
+  function soulTick(c, dt, on) {
+    const h = { x: c.x, y: rnd(.4, 2.2), z: c.z };
+    if (Math.random() < dt * 12) fx.emit(1, { p: h, r: .3, v: .4, up: .5, life: rnd(1, 2) * .5, size: .03, c: BOF.spark, c2: 'white', k: 2.4, drag: 1 });   // round the spike
+    if (Math.random() < dt * 5) fx.emit(1, { p: h, r: .25, v: .2, up: .8, life: rnd(1, 2), size: .12, grow: .5, c: BOF.wisp, c2: BOF.lit, k: 2, drag: 1 });
+    if (!on) return;
+    if (Math.random() < dt * 4) fx.glow({ x: pp.x, y: 1, z: pp.z }, 1.3, BOF.power, .5, 1.4);   // Mystic Potency on you
+    if (Math.random() < dt * 8) fx.emit(1, { p: { x: pp.x, y: rnd(.4, 1.6), z: pp.z }, r: .35, v: .15, up: .7, life: rnd(1, 2) * .6, size: .08, grow: .4, c: BOF.wisp, c2: BOF.lit, k: 2, drag: 1 });
+  }
   K.pain = S => offer(S, 'pain', S.dmg.stats.base_number_of_pain_offerings_allowed);
-  // Soul Offering: while its spike stands, your spells deal its more damage. note: its increased spell damage is applied as more
+  // Soul Offering: while its spike stands, your spells deal its more damage (from its apply_buff). note: its increased spell damage is applied as more
   K.soul = S => offer(S, 'soul', S.dmg.stats.base_number_of_power_offerings_allowed);
   // Bone Offering: a minion becomes its bone spike for its duration, up to its limit; see minion's hurt
   // note: the scene's spike is not attacked (its life is not in the data), so its shields last its duration
