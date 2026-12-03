@@ -6669,6 +6669,7 @@ export function initScene(el, api) {
           wait = (real && S.dmg.speed ? 1 / S.dmg.speed : ranged ? 1.5 : 1.1) / (1 + (PO?.['pain_offering_attack_and_cast_speed_+%'] || 0) * (PO?._x || 1) / 100) / (ON ? 1 + ONSLAUGHT.speed / 100 : 1) / (1 + PUPPET.speed * pup() / 100) / (1 + (e.lg || 0) / 100) / (1 + (sheet().minionRage?.speed5 || 0) * Math.floor(me.rage / 5) / 100) / (1 + (e.rage || 0) * (S.dmg.reaver?.aspd || 0) / 100); sw = 1;   // a Skeletal Reaver's attack speed per Rage   // Tecrod's Revenge: faster while undying
           if (SP) { const w = SP.blow(e, d, MX, k); if (w) wait = w; }
           else if (o.bomb) o.bomb(e, d, MX);
+          else if (o.slam && !(time < e.slamAt)) { e.slamAt = time + monSkill('GAExpedition2OctopusSlam').cooldown; vcSlam(e, d, { ...MX, ...hitEls(o.slam), dmg: { ...MX.dmg, hits: o.slam } }); }
           else if (o.brute && !(time < e.bbAt)) { e.bbAt = time + monSkill('BoneshatterBruteMinion').cooldown; brStrike(e, d, MX); }
           else if (o.chains) chain(V(e.pos.x, 1, e.pos.z), d, { ...MX, arcBeam: o.arc }, o.chains);   // arc: a Skeletal Storm Mage's Arc
           else if (ranged) shoot(MX, e.pos, (d.pos.x - e.pos.x) / k, (d.pos.z - e.pos.z) / k, { speed: 14, range: 13 });
@@ -6990,6 +6991,64 @@ export function initScene(el, api) {
   // burning over its area for about 2 s. note: the skull's shape, the counts and sizes the scene's
   const HFE = { flame: 0x00a801, chaos: 0x2d04ff, blast: 0x3dff00, shock: 0x5718ff, ring: 0x61ff1e, bone: BONE.bone, skin: 0x5a3ed4, smoke: 0x1e2638, crack: 0x0a0d08, wither: 0x150a22, mote: 0x7a4cff, mark: 0x15161a, jump: 2.1 };   // jump: m, its jump back (above)
   const SKULL = new THREE.SphereGeometry(1, 14, 10), SOCKET = new THREE.SphereGeometry(.22, 8, 6), TOOTH = new THREE.BoxGeometry(.08, .2, .08);
+  // Skyfall (its text, its timeline fallofverisium.atl: of its 2.5 s, the comet called at its contact 1.985 s; with the
+  // target within its range_backflip_conditional_distance, 3 m, you move its 2 m back from 1.40 to 2.249 s; both as a
+  // share of your use time). The comet falls for its comet_fall_time_ms and hits over its area; where it lands its
+  // Temporary Minions rise (Verisium Comet-Spawn: more with a Verisium Infusion consumed, its infused part's), up to its
+  // limit, for its duration. Its look (supports/RunicSupports/VerisiumComet): as you cast, a ring of verisium on the
+  // ground for 1 s with wisps spiralling up for 1.5-2.5 s (verisium_surge_onact), a rune for 1 s, its embers for 0.5-1.5 s
+  // and a wave for 0.5 s (verisium_surge); an Infusion consumed, strings of verisium off your hand for 0.35-1.2 s
+  // (verisium_surge_infuse). The comet (verisium_comet_projectile) a rock in blue flames trailing ribbons for 1.5-2.5 s and
+  // embers for 0.25-1.25 s; its impact (verisium_comet_impact) a flash for 0.15 s, a burst for 0.2 s, a core ring for
+  // 0.65 s, a shimmer for 0.75 s, a push of wind for 0.25-0.35 s, an afterglow for 0.45 s, a smoke wave for 1.75 s, a ring
+  // of smoke for 2.25-2.75 s, ribbons for 2.7-3.3 s, snow for 2-5 s, embers for 2-4 s, bits for 0.5-1.5 s, debris for
+  // 3.5-6.5 s and the ground marked for 6 s and 7-9 s. note: its secondary radius (1.5 m) taken as where the minions rise;
+  // the comet's path the scene's; the counts and sizes are the scene's
+  const VCM = { rune: 0x62baff, wave: 0x83beff, wisp: 0xadf2ff, ribbon: 0x4cdeff, flame: 0x6fcbff, core: 0xfff3ff, glow: 0x83d0ff, flash: 0xa7dbff, oomph: 0x5aacff, smoke: 0xf4f7ff, snow: 0xcbe2ff, string: 0x71daff, rock: 0x3d4c5c };
+  const FOV = { len: 2.5, contact: 1.985, back: [1.40, 2.249], away: 2 };
+  function skyfall(c, R, S) {
+    const k = useTime(S) / FOV.len, st = S.dmg?.stats || {}, q = { x: pp.x, z: pp.z };
+    fx.ring(q, .3, 1.2, VCM.wisp, 1, { a: .6, k: 2.2 }); fx.disc(q, 1, VCM.rune, 1, { tex: 'rune', a: .7, k: 2.2, hold: .5, y: .04 }); fx.ring(q, .2, 1.4, VCM.wave, .5, { a: .5 });
+    for (let i = 0; i < 5; i++) { const a = i / 5 * TAU; fx.streak(V(q.x + Math.cos(a) * .5, .1, q.z + Math.sin(a) * .5), V(q.x + Math.cos(a + 1.5) * .2, rnd(1.4, 2), q.z + Math.sin(a + 1.5) * .2), VCM.wisp, rnd(1.5, 2.5) * .5, .025, .8); }
+    fx.emit(10, { p: { x: q.x, y: .2, z: q.z }, r: .5, v: .3, up: 1, life: rnd(.5, 1.5), size: .03, c: VCM.wisp, c2: 'white', k: 2.4, drag: 1 });
+    if (S.infs?.includes('verisium')) fx.emit(14, { p: hand(), r: .2, v: .8, up: .6, life: rnd(.35, 1.2), size: .03, c: VCM.string, c2: 'white', k: 2.4, drag: 1.2 });
+    if (dist(pp, c) <= (st.range_backflip_conditional_distance || 0) / 10) {
+      const l = dist(pp, c), dx = l > .1 ? (pp.x - c.x) / l : -S.dx, dz = l > .1 ? (pp.z - c.z) / l : -S.dz;
+      later(FOV.back[0] * k, () => { move = { from: { x: pp.x, z: pp.z }, to: { x: pp.x + dx * FOV.away, z: pp.z + dz * FOV.away }, k: 0, dur: (FOV.back[1] - FOV.back[0]) * k, h: .8, seen: new Set() }; });
+    }
+    later(FOV.contact * k, () => {
+      const m = fx.orb(VCM.flame, .45);
+      lob(m, V(c.x + 3, 14, c.z - 2.5), V(c.x, .3, c.z), (st.comet_fall_time_ms || 470) / 1000, 0, () => vcImpact(c, R, S), { trail: VCM.ribbon, big: true,
+        each: () => { if (Math.random() < .7) fx.emit(1, { p: m.position, r: .3, v: .5, life: rnd(.25, 1.25) * .5, size: .05, c: 'white', c2: VCM.flame, k: 2.4, drag: 1 }); } });
+    });
+  }
+  function vcImpact(c, R, S) {
+    const p = { x: c.x, y: .4, z: c.z }, st = S.dmg?.stats || {};
+    fx.flash(p, VCM.flash, 20, .15, 6 + R * 2); fx.glow(p, R * .8, VCM.core, .2, 2.6); fx.ball(p, R * .4, VCM.oomph, .2, .6);
+    fx.ring(c, .3, R, VCM.glow, .65, { a: .9, k: 2.4 }); fx.ring(c, .2, R * 1.1, 'white', .75, { a: .25, y: .3 }); fx.ring(c, R * .5, R * 1.3, VCM.glow, rnd(.25, .35), { a: .5, y: .2 });
+    fx.glow({ x: c.x, y: .1, z: c.z }, R * .9, VCM.glow, .45, 2);
+    fx.emit(12, { p, r: R * .5, v: R * .8, up: .3, life: 1.75 * .6, size: .7, grow: 1.8, c: VCM.smoke, smoke: true, a: .3, drag: 1.5 });
+    fx.ring(c, R * .6, R * 1.2, VCM.smoke, rnd(2.25, 2.75), { a: .2, k: 1 });
+    for (let i = 0; i < 8; i++) { const a = rnd(TAU), l = rnd(.5, 1) * R; fx.streak(V(c.x, .3, c.z), V(c.x + Math.sin(a) * l, rnd(.5, 2), c.z + Math.cos(a) * l), VCM.ribbon, rnd(2.7, 3.3) * .4, .03, 1); }
+    fx.emit(40, { p, r: R * .6, h: 1.5, v: .6, up: .8, life: rnd(2, 5) * .5, size: .035, c: VCM.snow, c2: 'white', k: 2.2, g: .6, drag: 1 });
+    fx.emit(24, { p, r: R * .3, v: R * 1.5, up: 2, life: rnd(2, 4) * .5, size: .03, c: 'white', c2: VCM.flame, k: 2.4, g: 3, drag: 1.2 });
+    fx.shatter(c, { n: 12, c: VCM.rock, e: 0, life: [3.5, 6.5] });
+    fx.disc(c, R * .5, VCM.ribbon, 6, { tex: 'cracks', a: .6, hold: .8, y: .03 }); fx.disc(c, R, VCM.ribbon, rnd(7, 9), { tex: 'patch', a: .12, hold: .7, y: .031 });
+    shake = Math.max(shake, .5);
+    area(c, R, S);
+    const VM = st.verisium_comet_number_of_minions_to_create; if (!VM) return;
+    const n = S.infs?.includes('verisium') && partOf(S, 'SkyfallInfusedPlayer')?.dmg.stats.verisium_comet_number_of_minions_to_create || VM;   // the infused part's own (its stat laid over the skill's)
+    const M = S.dmg.spawn ? { ...S, src: undefined, dmg: S.dmg.spawn } : S;   // its Comet-Spawn's own damage and life (calc.js spawn)
+    for (let i = 0; i < n; i++) { limit(o => o.kind === S.name, tmpN(st.base_number_of_verisium_octopus_minions_allowed)); minion(M, around(c, (st.active_skill_base_secondary_area_of_effect_radius || 10) / 10), durOf(S), { kind: S.name, slam: S.dmg.spawn?.slam }); }
+  }
+  // a Comet-Spawn's Slam (GAExpedition2OctopusSlam: its 2 s cooldown, 60% of it as cold, 15% more at its centre). note:
+  // its area's radius is not in the data: it hits its target, at its centre; its look the scene's, the comet's colours
+  function vcSlam(e, d, X) {
+    const c = { x: d.pos.x, z: d.pos.z };
+    fx.ring(c, .2, 1, VCM.glow, .4, { a: .7, k: 2.2 }); fx.glow({ x: c.x, y: .3, z: c.z }, .6, VCM.flash, .2, 2.4);
+    fx.emit(10, { p: { x: c.x, y: .3, z: c.z }, r: .2, v: 1.5, up: 1, life: .5, size: .03, c: VCM.snow, c2: 'white', k: 2.2, g: 3, drag: 1.2 });
+    hit(d, { ...X, mult: X.mult * (1 + (monSkill('GAExpedition2OctopusSlam').sets[0].const['voll_slam_damage_+%_final_at_centre'] || 0) / 100) });
+  }
   function hfe(c, R, S) {
     const p = { x: c.x, y: .2, z: c.z }, T = S.dmg?.useTime || (S.dmg?.speed > 0 ? 1 / S.dmg.speed : SIM.castTime), at = .79 * T;
     if (dist(pp, c) <= (S.dmg?.stats?.range_backflip_conditional_distance || 0) / 10) later(.38 * T, () => {
@@ -9378,15 +9437,9 @@ export function initScene(el, api) {
       if (CM) return comet(c, R, S, delay, !!X);
       if (S.name === 'Hammer of the Gods') return hog(c, R, S, delay);
       if (S.name === 'His Foul Emergence') return hfe(c, R, S);
+      if (S.name === 'Skyfall') return skyfall(c, R, S);
       if (S.name === 'Lightning Bolt') return lbBolt(c, R, S, delay);
       fx.telegraph(c, R, S.el, delay);
-      // Skyfall: where it lands, its Temporary Minions (more with a Verisium Infusion consumed: its infused part's),
-      // up to its limit, for its duration
-      const st = S.dmg?.stats || {}, VM = st.verisium_comet_number_of_minions_to_create;
-      if (VM) later(delay, () => {
-        const n = S.infs?.includes('verisium') && partOf(S, 'SkyfallInfusedPlayer')?.dmg.stats.verisium_comet_number_of_minions_to_create || VM;   // the infused part's own (its stat laid over the skill's)
-        for (let k = 0; k < n; k++) { limit(o => o.kind === S.name, tmpN(st.base_number_of_verisium_octopus_minions_allowed)); minion(S, around(c, R), durOf(S), { kind: S.name }); }
-      });
       if (S.els.includes('lightning') && !S.els.includes('fire')) return later(delay, () => { fx.bolt(V(c.x + 1, 17, c.z - 1), V(c.x, 0, c.z), S.el, .28, .13, .6); boom(c, R, S); });
       const fly = Math.min(.4, delay);
       later(delay - fly, () => lob(fx.orb(S.el, clamp(R * .3, .3, .9)), V(c.x + 6, 24, c.z - 5), V(c.x, .3, c.z), fly, 0, () => { boom(c, R, S); shake = .5; }, { trail: S.el, big: true }));
@@ -12920,15 +12973,7 @@ export function initScene(el, api) {
     }
     // Glory: its requirement to use; spent on use, unless its chance not to (or to keep 40% of it)
     const GN = !auto && gloryNeed(S);
-    if (GN) {
-      if ((me.glory[S.name] || 0) < GN) { toast(t('{0} needs {1} Glory', S.label, Math.ceil(GN))); return false; }
-      const st = gst(S);
-      const g0 = me.glory[S.name] || 0; me.gloryUsed = time;
-      if (!(Math.random() * 100 < (st['chance_to_not_consume_glory_%'] || 0))) me.glory[S.name] = Math.random() * 100 < (st['chance_to_retain_40%_of_glory_on_use_%'] || 0) ? GN * .4 : 0;
-      me.gloryEaten = [...(me.gloryEaten || []).filter(x => time - x.t <= 6), { t: time, n: g0 - me.glory[S.name] }];   // the Glory consumed in the last 6 s, a use each
-      const GL = sheet().gloryLife * (g0 - me.glory[S.name]); if (GL > 0) me.life = Math.min(me.maxL, me.life + me.maxL * GL / 100);   // the tree's life per Glory consumed
-      hudT = 0;
-    }
+    if (GN && (me.glory[S.name] || 0) < GN) { toast(t('{0} needs {1} Glory', S.label, Math.ceil(GN))); return false; }
     const KA = !auto && P.melee && time < me.kaom?.until && me.kaom;
     if (!auto && P.projectile && meIs.HitMeleeRecently() && Math.random() * 100 < (sheet().forkMelee || 0)) S = { ...S, dmg: { ...S.dmg, shape: { ...sh(S), forks: (sh(S).forks || 0) + 1 } } };   // the tree's Fork after a melee hit. ponytail: rolled per use, not per projectile
     if (!auto && P.attack && me.wisps > 0) stampede(S);   // Vivid Stampede: an attack expends all Vivid Wisps
@@ -13032,6 +13077,15 @@ export function initScene(el, api) {
       S.concoct = flaskUse(0, 'consume_%_of_maximum_life_flask_charges_on_skill_use', 'support_concoct_bleed_effect_+%_final_per_life_flask_charge_consumed');
       S.ambrosia = flaskUse(1, 'consume_%_of_maximum_mana_flask_charges_on_skill_use', 'gain_%_damage_as_lighting_per_mana_flask_charge_consumed');
       if (cost > 0) { fuelUp(S, cost); for (const k in tog) { const T = tog[k]; if (T.manaPer) gainEnergy(T, cost / T.manaPer); } }   // Feral Invocation
+    }
+    // its Glory spent once nothing else stops the use (a cost it cannot pay leaves it)
+    if (GN) {
+      const st = gst(S);
+      const g0 = me.glory[S.name] || 0; me.gloryUsed = time;
+      if (!(Math.random() * 100 < (st['chance_to_not_consume_glory_%'] || 0))) me.glory[S.name] = Math.random() * 100 < (st['chance_to_retain_40%_of_glory_on_use_%'] || 0) ? GN * .4 : 0;
+      me.gloryEaten = [...(me.gloryEaten || []).filter(x => time - x.t <= 6), { t: time, n: g0 - me.glory[S.name] }];   // the Glory consumed in the last 6 s, a use each
+      const GL = sheet().gloryLife * (g0 - me.glory[S.name]); if (GL > 0) me.life = Math.min(me.maxL, me.life + me.maxL * GL / 100);   // the tree's life per Glory consumed
+      hudT = 0;
     }
     // Extraction, Sacrificial Offering, Guatelitzi's Ablation: their share of your life Sacrificed on use (not damage, and
     // never below 1: keywords.json Sacrifice). note: of maximum life, as the Lich's and the uniques' Sacrifices here
