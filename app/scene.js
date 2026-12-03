@@ -6560,6 +6560,15 @@ export function initScene(el, api) {
       }, o), o);
     });
   }
+  // a Skeleton rising (undead_summon_skeletons summon_circle.pet): a white rune on the ground for 4 s, a green wave
+  // rising for 1.25 s, its edge ring for 1.45-1.55 s and its rim of light for 1.3 s; its swings trail pale green
+  // (melee_trail.ao, the summon's green: its trail's colour is in its texture). note: the sizes are the scene's
+  const SKL = { wave: 0xbcffd6, rune: 0xffffff, trail: 0xd6ffe6 };
+  function skSummon(p) {
+    fx.disc(p, .9, SKL.rune, 4, { tex: 'rune', a: .5, k: 1.6, hold: .6, y: .04 });
+    fx.pillar(p, .45, 1.2, SKL.wave, 1.25, .8); fx.pillar(p, .12, 2, SKL.wave, 1.3, .8);   // its wave; its rim, a beam of light
+    fx.ring(p, .3, .9, SKL.wave, rnd(1.45, 1.55), { a: .7, k: 2.2 });
+  }
   // a persistent minion's own options, as summoned or Revived
   function minionOpts(S) {
     const k = S.name;
@@ -6618,7 +6627,8 @@ export function initScene(el, api) {
     const f = makeMinion(fx, S.el), real = !!S.dmg?.minion && Object.keys(S.dmg.hits).length > 0, comp = !!S.g && !!api.info(S.g).gem?.types?.includes('Companion'), MS = real ? { ...S, src: 'minionHit', comp, ...hitEls(S.dmg.hits) } : { ...S, src: 'minion', mult: .5 * S.mult, comp }, ranged = o.spirit ? o.spirit === 'caster' : S.P.ranged;
     f.group.position.set(p.x, 0, p.z); scene.add(f.group); if (S.dmg?.minion?.gigantic) f.group.scale.multiplyScalar(1.2);
     const SP = o.spirit && spectre(f, o.spirit, p, o.from, S.dmg?.spectre);
-    if (o.look) o.look.start(f, p); else if (!SP) { fx.ring(p, .2, 1, S.el, .4); fx.emit(14, { p: { x: p.x, y: .2, z: p.z }, r: .4, v: .6, up: 2.5, life: .6, size: .2, c: S.el }); }
+    const bones = !!S.g && !!api.info(S.g).gem?.types?.includes('CreatesSkeletonMinion');
+    if (o.look) o.look.start(f, p); else if (bones && !SP) skSummon(p); else if (!SP) { fx.ring(p, .2, 1, S.el, .4); fx.emit(14, { p: { x: p.x, y: .2, z: p.z }, r: .4, v: .6, up: 2.5, life: .6, size: .2, c: S.el }); }
     let wait = rnd(.3, 1), sw = 0;
     const e = { pos: f.group.position, fig: f, r: .3, dead: false, keep: life === Infinity, s: 0, minion: true, kind: o.kind, ofS: S.name, undead: !!S.dmg?.minionUndead, rhoa: S.name === 'Rhoa Mount', companion: !!S.g && !!api.info(S.g).gem?.types?.includes('Companion'), skeleton: !!S.g && !!api.info(S.g).gem?.types?.includes('CreatesSkeletonMinion'),
       update(dt) {
@@ -6662,7 +6672,7 @@ export function initScene(el, api) {
           else if (o.brute && !(time < e.bbAt)) { e.bbAt = time + monSkill('BoneshatterBruteMinion').cooldown; brStrike(e, d, MX); }
           else if (o.chains) chain(V(e.pos.x, 1, e.pos.z), d, { ...MX, arcBeam: o.arc }, o.chains);   // arc: a Skeletal Storm Mage's Arc
           else if (ranged) shoot(MX, e.pos, (d.pos.x - e.pos.x) / k, (d.pos.z - e.pos.z) / k, { speed: 14, range: 13 });
-          else { if (o.look) o.look.hit(e, d); else fx.sector(e.pos, d.pos.x - e.pos.x, d.pos.z - e.pos.z, 1.3, .8, S.el, .16, { a: .7 }); hit(d, o.more || e.rage ? { ...MX, mult: MX.mult * (o.more ? o.more(d) : 1) * (1 + (e.rage || 0) / 100) } : MX); if (e.enraged) rvRage(e, S.dmg.reaver); }   // Rage: 1% more attack damage per Rage (keywords.json)
+          else { if (o.look) o.look.hit(e, d); else fx.sector(e.pos, d.pos.x - e.pos.x, d.pos.z - e.pos.z, 1.3, .8, bones ? SKL.trail : S.el, .16, { a: .7 }); hit(d, o.more || e.rage ? { ...MX, mult: MX.mult * (o.more ? o.more(d) : 1) * (1 + (e.rage || 0) / 100) } : MX); if (e.enraged) rvRage(e, S.dmg.reaver); }   // Rage: 1% more attack damage per Rage (keywords.json); bones: a Skeleton's swing its melee_trail
           if (o.attacks && --o.attacks <= 0) e.dead = true;
         }
       },
