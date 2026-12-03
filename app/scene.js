@@ -6371,11 +6371,11 @@ export function initScene(el, api) {
   }
   function arsLink(S) {
     const at = S.at || cursor, X = monSkill('DestructiveLinkSkeletonBombadierMinion'), R = X.sets[0].const.active_skill_base_area_of_effect_radius / 10;
-    const by = (a, b) => dist(a.pos, at) - dist(b.pos, at), tg = objs.filter(o => o.minion && !o.dead && o.segs && dist(o.pos, at) <= 3).sort(by)[0];
+    const tg = objs.filter(o => o.minion && !o.dead && o.segs && dist(o.pos, at) <= 3).sort((a, b) => dist(a.pos, at) - dist(b.pos, at))[0];
     const ars = tg && objs.filter(o => o.minion && !o.dead && o.ofS === S.name && o !== tg && !(time < o.linkAt)).sort((a, b) => dist(a.pos, tg.pos) - dist(b.pos, tg.pos))[0];
     if (!ars) return;
     ars.linkAt = time + X.cooldown;
-    const q = () => V(tg.pos.x, 1.3, tg.pos.z), mark = fx.glow(q(), .35, ARS.mark, .6, 2.6);
+    const q = () => V(tg.pos.x, 1.3, tg.pos.z); fx.glow(q(), .35, ARS.mark, .6, 2.6);
     for (let i = 0; i < 3; i++) later(i * .2, () => { if (!tg.dead) { fx.ring({ x: tg.pos.x, z: tg.pos.z }, .1, .4, ARS.ring, .2, { a: .9, k: 2.6, y: 1.3 }); fx.glow(q(), .25, ARS.mark, .2, 2.8); } });   // its mark
     later(.6, () => {
       if (tg.dead) return;
@@ -6383,7 +6383,6 @@ export function initScene(el, api) {
       arsDemise(c, R); tg.dead = tg.slain = true;
       area(c, R, { ...S, src: 'minionHit', els: ['fire'], el: 'fire', at: c, dmg: { ...S.dmg, hits: { fire: [x(0), x(1)] }, trig: [] } });
     });
-    return mark;
   }
   function arsDemise(c, R) {
     const q = { x: c.x, y: .5, z: c.z };
