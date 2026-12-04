@@ -10313,6 +10313,7 @@ export function initScene(el, api) {
       if (S.name === 'Lunar Assault' && !S.src) return lunStrike(S);
       if (S.name === 'Rapid Assault' && !S.src) return raStrike(S);
       if (S.name === 'Perfect Strike' && !S.src) psRelease(S);
+      if (S.name === 'Whirling Slash') return;   // its circular slash: whirl()
       const P = S.P, reach = strikeR(S), FL = S.dmg?.stats?.flicker_strike_additional_flickers_from_power_charges, n = S.times || (FL ? 1 + S.spent * FL : P.dash ? Math.max(1, S.spent) : 1);   // Flicker Strike: its more strikes per Power Charge
       const first = S.src ? near(S.at, 1) : near(S.at, SIM.snap, e => dist(e.pos, pp) <= reach);
       if (S.name === 'Tempest Flurry' && S.final && !S.src) return tfFinal(S, first);   // turned to its target (its damage pattern's update_target_direction)
@@ -11051,16 +11052,19 @@ export function initScene(el, api) {
   // that Whirlwind's element. note: twister_base_movement_speed (30) is not used, its meaning unknown; the more damage
   // goes to the twister that consumed it and the ones it made
   // Whirling Slash: its slash kicks up a Whirlwind around you (its storm part), one more stage for each use while it is up,
-  // up to its most, its area growing per stage; enemies in it are Slowed. Leaving it collapses it: its hit there, more
-  // damage per stage. Whirlwind Lance: one where its spear lands, at its most stages (one more with a Frenzy Charge
+  // up to its most, its area and its slash's growing per stage; enemies in it are Slowed and Blinded (its text; buff
+  // spear_sandstorm). Leaving it collapses it: its hit there, more damage per stage; it has no duration (nothing in the
+  // data), standing in it keeps it up. Whirlwind Lance: one where its spear lands, at its most stages (one more with a Frenzy Charge
   // spent), for its duration, up to its most at a time; entering it collapses it. A Whirlwind over elemental ground
   // gains its share of all its damage as that element. Twister consumes one
   // note: the first slash is its first stage; its larger area and more damage count the stages after it (the data does
   // not say);
+  // Its slash hits all around you (its text: a circular slash) in its area, sandstorm_swipe_nova_radius_+_per_stage more
+  // a stage. note: its base radius is not in the data, the scene's melee area here
   // Whirling Slash aimed past your weapon's reach steps you forward, up to its melee_conditional_step_distance (2.6 m),
   // whether or not there is an enemy there, the Whirlwind going with you: each slash kicks it up again where you are, a
   // stage more (the user's video of the game). note: its step takes 0.2 s here
-  // Blind and the knockback are not simulated
+  // the knockback is not simulated
   const WS_STEP = .2;
   function whirl(S) {
     const WS = partOf(S, 'WhirlingSlashSandstormPlayer'), lance = !WS, W = WS || partOf(S, 'WhirlwindLanceStormPlayer'), st = W?.dmg.stats; if (!W) return;
@@ -11070,6 +11074,8 @@ export function initScene(el, api) {
       const at = S.at || pp, l = dist(at, pp), k = Math.max(0, Math.min(stepR(S), l - meleeR(S))), ux = k && (at.x - pp.x) / l, uz = k && (at.z - pp.z) / l;
       to = { x: pp.x + ux * k, z: pp.z + uz * k };
       if (k > 0) { let rest = k; thing(new THREE.Group(), WS_STEP, { tick: dt => { const m = Math.min(rest, k * dt / WS_STEP); rest -= m; pp.x += ux * m; pp.z += uz * m; } }); }
+      const nova = () => area({ x: pp.x, z: pp.z }, S.A, S);   // its circular slash: everyone around you, where its step ends
+      if (k > 0) later(WS_STEP, nova); else nova();
       const o = objs.find(o => o.whirl && !o.lance && !o.dead);
       if (o) { o.stage = Math.min(top, o.stage + 1); o.follow = time + WS_STEP; whirlSpawn(to, o.R()); return; }
     }
@@ -11085,6 +11091,7 @@ export function initScene(el, api) {
           if (time <= e.follow + .05) { c.x = pp.x; c.z = pp.z; g.position.set(c.x, 0, c.z); }   // it goes with you as you step
           const R = e.R(); look(dt, e.s, R, e.X.els);
           standSlow(slow, c, R, st['active_skill_base_slow_debuff_movement_speed_+%_final'] * slowK(S), .1);
+          if (!S.dmg?.sum?.cannot_inflict_blind) for (const d of inside(c, R)) d.st.blind = Math.max(d.st.blind || 0, .2);
           const A = absorb(e.X, c, R); if (A !== e.X) e.X = gainAs(e.X, A.got, WG);
           const there = dist(pp, c) <= R; if (!there) e.out = true;
           if (lance ? there && e.out : !there) { e.dead = true; whirlBurst(c, R); area(c, R, e.X, { mult: 1 + st['sandstorm_swipe_storm_damage_+%_final_per_stage'] * (e.stage - 1) / 100 }); }
@@ -14913,6 +14920,8 @@ export function initScene(el, api) {
     // triggered_by_staggering_palm_on_hit_with_other_skill; hit())
     if (!auto && P.attack && time < me.palm?.until && me.palm.X && S.name !== 'Staggering Palm' && SK.skills[S.name]?.weapons?.includes('Quarterstaves')) S.palmShot = { X: me.palm.X };
     const run = S.name === 'Bind Spectre' ? () => toast(t('{0}: choose its monster in the Skills tab', S.label)) : S.dmg?.cmd && (!P.toggle || tog[S.name]) ? djinnCast : S.name === "Kelari's Malediction" && tog[S.name] ? kmCommand : K[S.kind] || K.area;
+    const WN = S.name === 'Whirling Slash' && objs.find(o => o.whirl && !o.lance && !o.dead), NS = WN && partOf(S, 'WhirlingSlashSandstormPlayer')?.dmg.stats;
+    if (NS) S.A += NS['sandstorm_swipe_nova_radius_+_per_stage'] * (Math.min(NS.sandstorm_swipe_max_stages, WN.stage + 1) - 1) / 10;   // Whirling Slash: its slash larger per stage
     run(S); whirl(S);
     if (!auto) zealotry(S);
     if (archmage(S)) archLook(S);
