@@ -138448,6 +138448,26 @@
  },
  {
   "stats": [
+   "base_skill_effect_duration"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "สถานะ [BrokenStance|เสียกระบวนท่า] มีระยะเวลา {0} หรือจนกว่าสถานะ [Daze|งุนงง] จะถูกกำจัด",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Vaulting Impact"
+  ]
+ },
+ {
+  "stats": [
    "broken_stance_hit_limit"
   ],
   "rows": [

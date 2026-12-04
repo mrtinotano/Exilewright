@@ -92955,6 +92955,73 @@
     "shock_effect_+%": 100
    },
    "parts": {
+    "TempestFlurryPlayerThirdStrike": {
+     "constant": {
+      "supplementary_stat_container_attack_speed_+%_final": -35,
+      "_base_multiplier": 9000
+     },
+     "levels": {
+      "1": {},
+      "2": {},
+      "3": {},
+      "4": {},
+      "5": {},
+      "6": {},
+      "7": {},
+      "8": {},
+      "9": {},
+      "10": {},
+      "11": {},
+      "12": {},
+      "13": {},
+      "14": {},
+      "15": {},
+      "16": {},
+      "17": {},
+      "18": {},
+      "19": {},
+      "20": {},
+      "21": {},
+      "22": {},
+      "23": {},
+      "24": {},
+      "25": {},
+      "26": {},
+      "27": {},
+      "28": {},
+      "29": {},
+      "30": {},
+      "31": {},
+      "32": {},
+      "33": {},
+      "34": {},
+      "35": {},
+      "36": {},
+      "37": {},
+      "38": {},
+      "39": {},
+      "40": {}
+     },
+     "label": "Third Strike",
+     "label_es": "Tercer golpe",
+     "label_pt": "Terceiro Golpe",
+     "label_fr": "Troisième frappe",
+     "label_de": "Dritter Schlag",
+     "label_ru": "Третий удар",
+     "label_ja": "第三ストライク",
+     "label_ko": "3차 타격",
+     "label_th": "ฟาดสาม",
+     "label_zh": "第三次打擊",
+     "types": [
+      "Attack",
+      "MeleeSingleTarget",
+      "Melee",
+      "Lightning",
+      "Area",
+      "PerformsFinalStrike"
+     ],
+     "cast_time_ms": 1000
+    },
     "TempestFlurryPlayerFinalStrike": {
      "constant": {
       "supplementary_stat_container_attack_speed_+%_final": -45,
@@ -109532,6 +109599,76 @@
      ],
      "cast_time_ms": 1000,
      "csd": "data/statdescriptions/specific_skill_stat_descriptions/stampede/statset_0.csd"
+    },
+    "StampedeEruptionPlayer": {
+     "constant": {
+      "_base_multiplier": 4000
+     },
+     "levels": {
+      "1": {},
+      "2": {},
+      "3": {},
+      "4": {},
+      "5": {},
+      "6": {},
+      "7": {},
+      "8": {},
+      "9": {},
+      "10": {},
+      "11": {},
+      "12": {},
+      "13": {},
+      "14": {},
+      "15": {},
+      "16": {},
+      "17": {},
+      "18": {},
+      "19": {},
+      "20": {},
+      "21": {},
+      "22": {},
+      "23": {},
+      "24": {},
+      "25": {},
+      "26": {},
+      "27": {},
+      "28": {},
+      "29": {},
+      "30": {},
+      "31": {},
+      "32": {},
+      "33": {},
+      "34": {},
+      "35": {},
+      "36": {},
+      "37": {},
+      "38": {},
+      "39": {},
+      "40": {}
+     },
+     "label": "Explosion",
+     "label_es": "Explosión",
+     "label_pt": "Explosão",
+     "label_fr": "Explosion",
+     "label_de": "Explosion",
+     "label_ru": "Взрыв",
+     "label_ja": "爆発",
+     "label_ko": "폭파",
+     "label_th": "ระเบิด",
+     "label_zh": "爆炸",
+     "types": [
+      "Attack",
+      "Melee",
+      "Area",
+      "Slam",
+      "Travel",
+      "CreatesGroundEffect",
+      "Duration",
+      "Jumping",
+      "Totemable"
+     ],
+     "cast_time_ms": 1000,
+     "csd": "data/statdescriptions/specific_skill_stat_descriptions/stampede/statset_0.csd"
     }
    },
    "meta_support": null,
@@ -119227,6 +119364,41 @@
    "part": {
     "exploit_debuff_attack_damage_to_convert_to_magnitude_%": 10,
     "broken_stance_hit_limit": 10
+   },
+   "parts": {
+    "VaultingImpactDazedPlayer": {
+     "constant": {
+      "exploit_debuff_attack_damage_to_convert_to_magnitude_%": 10,
+      "base_skill_effect_duration": 60000,
+      "broken_stance_hit_limit": 10,
+      "_base_multiplier": 16000
+     },
+     "levels": {
+      "1": {}
+     },
+     "label": "Vs Dazed",
+     "label_es": "vs. desorientados",
+     "label_pt": "Vs. Desorientado",
+     "label_fr": "Contre Hébétés",
+     "label_de": "Ggn. Benommene",
+     "label_ru": "Против оцепеневших",
+     "label_ja": "対眩暈状態",
+     "label_ko": "혼미 상대",
+     "label_th": "ต่อศัตรูที่งุนงง",
+     "label_zh": "對目眩",
+     "types": [
+      "Attack",
+      "Melee",
+      "Slam",
+      "Area",
+      "Jumping",
+      "Travel",
+      "Physical",
+      "Duration"
+     ],
+     "cast_time_ms": 1000,
+     "csd": "data/statdescriptions/specific_skill_stat_descriptions/vaulting_impact/statset_0.csd"
+    }
    },
    "meta_support": null,
    "csd": "data/statdescriptions/specific_skill_stat_descriptions/vaulting_impact/statset_0.csd"

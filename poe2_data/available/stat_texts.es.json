@@ -138460,6 +138460,26 @@
  },
  {
   "stats": [
+   "base_skill_effect_duration"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "[BrokenStance|Postura rota] tiene una duración de {0} segundo, o hasta que se elimina la [Daze|desorientación]",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Vaulting Impact"
+  ]
+ },
+ {
+  "stats": [
    "broken_stance_hit_limit"
   ],
   "rows": [

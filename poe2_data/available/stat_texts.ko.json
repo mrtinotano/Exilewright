@@ -138406,6 +138406,26 @@
  },
  {
   "stats": [
+   "base_skill_effect_duration"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "[BrokenStance|무너진 태세]가 {0}초 동안, 또는 [Daze|혼미]가 제거될 때까지 지속",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Vaulting Impact"
+  ]
+ },
+ {
+  "stats": [
    "broken_stance_hit_limit"
   ],
   "rows": [

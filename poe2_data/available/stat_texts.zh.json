@@ -138468,6 +138468,26 @@
  },
  {
   "stats": [
+   "base_skill_effect_duration"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "[BrokenStance|卸防姿態]具有{0}秒持續時間，或直到[Daze|目眩]移除",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Vaulting Impact"
+  ]
+ },
+ {
+  "stats": [
    "broken_stance_hit_limit"
   ],
   "rows": [

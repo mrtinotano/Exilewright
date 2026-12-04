@@ -138463,6 +138463,26 @@
  },
  {
   "stats": [
+   "base_skill_effect_duration"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "[BrokenStance|姿勢崩し]は{0}秒または[Daze|眩暈]が取り除かれるまで持続する",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Vaulting Impact"
+  ]
+ },
+ {
+  "stats": [
    "broken_stance_hit_limit"
   ],
   "rows": [
