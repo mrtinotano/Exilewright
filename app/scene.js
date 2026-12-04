@@ -8611,13 +8611,13 @@ export function initScene(el, api) {
   function swvWave(S) {
     const st = S.dmg.stats, c = S.from, R = S.A, W = radOf(S) * R / (st.active_skill_base_area_of_effect_radius / 10), b = { x: c.x + S.dx * R, z: c.z + S.dz * R }, T = .3, h = hand();
     for (let k = 0; k < 4; k++) fx.bolt(h, V(h.x + rnd(-.4, .4), h.y + rnd(-.4, .4), h.z + rnd(-.4, .4)), SWV.charge, rnd(.075, .45), .03, .3);
-    fx.flash(V(c.x + S.dx * .8, .2, c.z + S.dz * .8), SWV.flash, 2.5, .2, 2.4); fx.ring({ x: c.x + S.dx * .8, z: c.z + S.dz * .8 }, .2, 1.2, SWV.flash, .5, { a: .5, k: 2 });
+    const g = { x: c.x + S.dx * .8, z: c.z + S.dz * .8 }; fx.flash(V(g.x, .2, g.z), SWV.flash, 2.5, .2, 2.4); fx.ring(g, .2, 1.2, SWV.flash, .5, { a: .5, k: 2 });
     const core = fx.orb(SWV.core, .35); scene.add(core);
     for (let i = 0; i <= 12; i++) later(T * i / 12, () => {
       const p = { x: c.x + S.dx * R * i / 12, z: c.z + S.dz * R * i / 12 };
       core.position.set(p.x, .4, p.z); if (i === 12) later(.1, () => fx.drop(core));
       fx.bolt(V(p.x, .3, p.z), V(p.x + S.dx * .8 + rnd(-W, W) * .5, rnd(.1, .8), p.z + S.dz * .8 + rnd(-W, W) * .5), SWV.blade, rnd(.115, .4), .05, .4);
-      fx.bolt(V(p.x - S.dz * rnd(-W, W), 1.2, p.z + S.dx * rnd(-W, W)), V(p.x, 0, p.z), SWV.ribbon, rnd(.075, .8) * .5, .03, .3);
+      fx.bolt(V(p.x - S.dz * rnd(-W, W), 1.2, p.z + S.dx * rnd(-W, W)), V(p.x, 0, p.z), SWV.ribbon, rnd(.0375, .4), .03, .3);
       fx.emit(4, { p: { x: p.x, y: .1, z: p.z }, r: W * .6, v: 1.5, up: .8, life: rnd(.175, .45), size: .04, c: SWV.spark, c2: 'white', k: 2.4, g: 3, drag: 1.5 });
       fx.emit(1, { p: { x: p.x, y: .2, z: p.z }, r: W * .5, v: .2, up: .3, life: rnd(1, 1.5), size: .6, grow: 1.6, c: SWV.steam, smoke: true, a: .3, drag: 1 });
       fx.disc(p, W * .8, SWV.scorch, 2, { tex: 'cracks', a: .5, hold: .6, y: .031 });
