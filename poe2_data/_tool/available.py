@@ -439,6 +439,9 @@ def stat_levels(effects, sets):
             for col, key in (('SpellCritChance', '_spell_crit'), ('AttackCritChance', '_attack_crit')):
                 if r[col]:
                     st[key] = r[col]
+    if any('_base_multiplier' in st for st in levels.values()):   # BaseMultiplier 0 is 100% (Toxic Growth's burst at
+        for st in levels.values():                                 # level 20), not its main set's
+            st.setdefault('_base_multiplier', 10000)
     for x in effects:
         for r in ge_lvl.get(id(x), []):
             st = levels.setdefault(r['Level'], {})

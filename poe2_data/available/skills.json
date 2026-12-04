@@ -13740,7 +13740,9 @@
     "melee_conditional_step_distance": 10
    },
    "levels": {
-    "1": {},
+    "1": {
+     "_base_multiplier": 10000
+    },
     "2": {
      "_base_multiplier": 11000
     },
@@ -13874,7 +13876,9 @@
     "melee_conditional_step_distance": 10
    },
    "levels": {
-    "1": {},
+    "1": {
+     "_base_multiplier": 10000
+    },
     "2": {
      "_base_multiplier": 11000
     },
@@ -14010,7 +14014,9 @@
     "melee_conditional_step_distance": 10
    },
    "levels": {
-    "1": {},
+    "1": {
+     "_base_multiplier": 10000
+    },
     "2": {
      "_base_multiplier": 11000
     },
@@ -14147,7 +14153,9 @@
     "melee_conditional_step_distance": 15
    },
    "levels": {
-    "1": {},
+    "1": {
+     "_base_multiplier": 10000
+    },
     "2": {
      "_base_multiplier": 11000
     },
@@ -14583,7 +14591,9 @@
     "movement_speed_while_performing_action_locked_duration_%": 50
    },
    "levels": {
-    "1": {},
+    "1": {
+     "_base_multiplier": 10000
+    },
     "2": {
      "_base_multiplier": 11000
     },
@@ -14727,7 +14737,9 @@
     "movement_speed_while_performing_action_locked_duration_%": 50
    },
    "levels": {
-    "1": {},
+    "1": {
+     "_base_multiplier": 10000
+    },
     "2": {
      "_base_multiplier": 11000
     },
@@ -14891,7 +14903,9 @@
     "5": {
      "_base_multiplier": 9300
     },
-    "6": {},
+    "6": {
+     "_base_multiplier": 10000
+    },
     "7": {
      "_base_multiplier": 10800
     },
@@ -22248,7 +22262,9 @@
     "_stored_uses": 1
    },
    "levels": {
-    "1": {},
+    "1": {
+     "_base_multiplier": 10000
+    },
     "2": {
      "_base_multiplier": 11000
     },
@@ -24185,6 +24201,7 @@
    },
    "levels": {
     "1": {
+     "_base_multiplier": 10000,
      "_cost": {
       "ManaPerSecond": 2.9
      }
@@ -37768,7 +37785,9 @@
     "11": {
      "_base_multiplier": 9400
     },
-    "12": {},
+    "12": {
+     "_base_multiplier": 10000
+    },
     "13": {
      "_base_multiplier": 10600
     },
@@ -39202,7 +39221,8 @@
        "off_hand_minimum_added_physical_damage_per_15_shield_armour": 12,
        "off_hand_maximum_added_physical_damage_per_15_shield_armour": 20,
        "off_hand_weapon_minimum_physical_damage": 6,
-       "off_hand_weapon_maximum_physical_damage": 9
+       "off_hand_weapon_maximum_physical_damage": 9,
+       "_base_multiplier": 10000
       },
       "2": {
        "off_hand_minimum_added_physical_damage_per_15_shield_armour": 12,
@@ -48078,7 +48098,9 @@
       "11": {
        "_base_multiplier": 9400
       },
-      "12": {},
+      "12": {
+       "_base_multiplier": 10000
+      },
       "13": {
        "_base_multiplier": 10600
       },
@@ -53526,7 +53548,9 @@
       "4": {
        "_base_multiplier": 9300
       },
-      "5": {},
+      "5": {
+       "_base_multiplier": 10000
+      },
       "6": {
        "_base_multiplier": 10800
       },
@@ -64879,6 +64903,7 @@
     "5": {
      "number_of_chains": 3,
      "active_skill_base_area_of_effect_radius": 15,
+     "_base_multiplier": 10000,
      "_cost": {
       "Mana": 15
      }
@@ -71620,6 +71645,7 @@
      }
     },
     "13": {
+     "_base_multiplier": 10000,
      "_cost": {
       "Mana": 28
      }
@@ -73437,6 +73463,7 @@
    },
    "levels": {
     "1": {
+     "_base_multiplier": 10000,
      "_cost": {
       "Mana": 9
      }
@@ -75347,6 +75374,7 @@
      }
     },
     "25": {
+     "_base_multiplier": 10000,
      "_cost": {
       "Mana": 99
      }
@@ -75463,7 +75491,9 @@
       "base_chance_to_inflict_bleeding_%": 100
      },
      "levels": {
-      "1": {},
+      "1": {
+       "_base_multiplier": 10000
+      },
       "2": {
        "_base_multiplier": 11000
       },
@@ -76631,7 +76661,8 @@
      },
      "levels": {
       "1": {
-       "blood_hunt_X_blood_loss_consumed_for_skill_area_of_effect_+%_final": 1
+       "blood_hunt_X_blood_loss_consumed_for_skill_area_of_effect_+%_final": 1,
+       "_base_multiplier": 10000
       },
       "2": {
        "blood_hunt_X_blood_loss_consumed_for_skill_area_of_effect_+%_final": 1,
@@ -76860,6 +76891,7 @@
      }
     },
     "5": {
+     "_base_multiplier": 10000,
      "_cost": {
       "Mana": 9
      }
@@ -77117,7 +77149,9 @@
       "6": {
        "_base_multiplier": 9300
       },
-      "7": {},
+      "7": {
+       "_base_multiplier": 10000
+      },
       "8": {
        "_base_multiplier": 10600
       },
@@ -78792,6 +78826,7 @@
     },
     "13": {
      "area_of_effect_+%_final_from_whirling_assault_level": 13,
+     "_base_multiplier": 10000,
      "_cost": {
       "Mana": 71
      }
@@ -80143,6 +80178,7 @@
      }
     },
     "5": {
+     "_base_multiplier": 10000,
      "_cost": {
       "ManaPerSecond": 13.4
      }
@@ -80789,6 +80825,7 @@
     "6": {
      "active_skill_hit_damage_freeze_multiplier_+%_final": 375,
      "active_skill_chill_effect_+%_final": 375,
+     "_base_multiplier": 10000,
      "_cost": {
       "Mana": 28
      }
@@ -85733,6 +85770,7 @@
    },
    "levels": {
     "1": {
+     "_base_multiplier": 10000,
      "_cooldown_ms": 6000,
      "_cost": {
       "Mana": 15
@@ -86235,6 +86273,7 @@
      }
     },
     "4": {
+     "_base_multiplier": 10000,
      "_cost": {
       "Mana": 21,
       "RagePerSecond": 5.0
@@ -87189,6 +87228,7 @@
      }
     },
     "5": {
+     "_base_multiplier": 10000,
      "_cost": {
       "Mana": 17
      }
@@ -90561,6 +90601,7 @@
    "levels": {
     "1": {
      "active_skill_base_area_of_effect_radius": 26,
+     "_base_multiplier": 10000,
      "_cost": {
       "Mana": 7
      }
@@ -90920,6 +90961,7 @@
    "levels": {
     "1": {
      "active_skill_base_area_of_effect_radius": 20,
+     "_base_multiplier": 10000,
      "_cost": {
       "Mana": 9
      }
@@ -91362,6 +91404,7 @@
     },
     "13": {
      "active_skill_base_area_of_effect_radius": 18,
+     "_base_multiplier": 10000,
      "_cost": {
       "Mana": 48
      }
@@ -92774,6 +92817,7 @@
      }
     },
     "13": {
+     "_base_multiplier": 10000,
      "_cost": {
       "Mana": 20
      }
@@ -94506,6 +94550,7 @@
    "levels": {
     "1": {
      "base_number_of_tempest_bells_allowed": 1,
+     "_base_multiplier": 10000,
      "_cost": {
       "Mana": 14
      }
@@ -94922,7 +94967,8 @@
       },
       "15": {
        "bell_ailment_threshold": 1970,
-       "bell_poise_threshold": 1970
+       "bell_poise_threshold": 1970,
+       "_base_multiplier": 10000
       },
       "16": {
        "bell_ailment_threshold": 2508,
@@ -98220,7 +98266,9 @@
       "19": {
        "_base_multiplier": 9500
       },
-      "20": {},
+      "20": {
+       "_base_multiplier": 10000
+      },
       "21": {
        "_base_multiplier": 10500
       },
@@ -98968,6 +99016,7 @@
      }
     },
     "21": {
+     "_base_multiplier": 10000,
      "_cost": {
       "Mana": 33
      }
@@ -99161,6 +99210,7 @@
    },
    "levels": {
     "1": {
+     "_base_multiplier": 10000,
      "_cost": {
       "ManaPerSecond": 17.6
      }
@@ -100093,7 +100143,9 @@
       "4": {
        "_base_multiplier": 9200
       },
-      "5": {},
+      "5": {
+       "_base_multiplier": 10000
+      },
       "6": {
        "_base_multiplier": 10700
       },
@@ -103405,6 +103457,7 @@
     },
     "5": {
      "number_of_vine_arrow_pod_allowed": 1,
+     "_base_multiplier": 10000,
      "_cost": {
       "Mana": 12
      }
@@ -109745,6 +109798,7 @@
      "shield_wall_maximum_life": 334,
      "off_hand_weapon_minimum_physical_damage": 21,
      "off_hand_weapon_maximum_physical_damage": 32,
+     "_base_multiplier": 10000,
      "_cost": {
       "Mana": 25
      }
@@ -111375,6 +111429,7 @@
     },
     "25": {
      "projectile_base_number_of_targets_to_pierce": 5,
+     "_base_multiplier": 10000,
      "_cost": {
       "Mana": 78
      }
@@ -111831,6 +111886,7 @@
      }
     },
     "14": {
+     "_base_multiplier": 10000,
      "_cost": {
       "Mana": 50
      }
@@ -113585,6 +113641,7 @@
     },
     "21": {
      "maximum_number_of_crossbow_heat_stacks": 46,
+     "_base_multiplier": 10000,
      "_cost": {
       "Mana": 201
      }
@@ -113894,6 +113951,7 @@
      }
     },
     "14": {
+     "_base_multiplier": 10000,
      "_cost": {
       "Mana": 30
      }
@@ -117201,6 +117259,7 @@
      }
     },
     "25": {
+     "_base_multiplier": 10000,
      "_cost": {
       "Mana": 91
      }
@@ -118659,6 +118718,7 @@
      }
     },
     "5": {
+     "_base_multiplier": 10000,
      "_cost": {
       "Mana": 17
      }
@@ -132088,7 +132148,9 @@
       "6": {
        "_base_multiplier": 9300
       },
-      "7": {},
+      "7": {
+       "_base_multiplier": 10000
+      },
       "8": {
        "_base_multiplier": 10600
       },
@@ -132514,7 +132576,8 @@
      },
      "levels": {
       "1": {
-       "melee_range_+": 10
+       "melee_range_+": 10,
+       "_base_multiplier": 10000
       },
       "2": {
        "melee_range_+": 10,
@@ -134640,6 +134703,7 @@
     "1": {
      "main_hand_weapon_minimum_physical_damage": 7,
      "main_hand_weapon_maximum_physical_damage": 11,
+     "_base_multiplier": 10000,
      "_cost": {
       "Mana": 18
      }
@@ -137774,7 +137838,8 @@
     },
     "15": {
      "main_hand_weapon_minimum_physical_damage": 106,
-     "main_hand_weapon_maximum_physical_damage": 159
+     "main_hand_weapon_maximum_physical_damage": 159,
+     "_base_multiplier": 10000
     },
     "16": {
      "main_hand_weapon_minimum_physical_damage": 116,
@@ -139009,7 +139074,9 @@
       "active_skill_base_physical_damage_%_to_convert_to_lightning": 40
      },
      "levels": {
-      "1": {},
+      "1": {
+       "_base_multiplier": 10000
+      },
       "2": {
        "_base_multiplier": 11000
       },
@@ -140758,6 +140825,7 @@
      }
     },
     "6": {
+     "_base_multiplier": 10000,
      "_cost": {
       "Mana": 19
      }
@@ -141577,6 +141645,7 @@
     },
     "6": {
      "wyvern_devour_life_restoration": 50,
+     "_base_multiplier": 10000,
      "_cost": {
       "Mana": 15
      }
@@ -142572,7 +142641,8 @@
        "_base_multiplier": 9300
       },
       "6": {
-       "wolf_lunar_blessing_beam_attack_extra_beams_to_trigger": 4
+       "wolf_lunar_blessing_beam_attack_extra_beams_to_trigger": 4,
+       "_base_multiplier": 10000
       },
       "7": {
        "wolf_lunar_blessing_beam_attack_extra_beams_to_trigger": 4,
@@ -152216,7 +152286,8 @@
     },
     "12": {
      "main_hand_weapon_minimum_fire_damage": 97,
-     "main_hand_weapon_maximum_fire_damage": 145
+     "main_hand_weapon_maximum_fire_damage": 145,
+     "_base_multiplier": 10000
     },
     "13": {
      "main_hand_weapon_minimum_fire_damage": 108,
@@ -152502,7 +152573,8 @@
     },
     "12": {
      "main_hand_weapon_minimum_fire_damage": 97,
-     "main_hand_weapon_maximum_fire_damage": 145
+     "main_hand_weapon_maximum_fire_damage": 145,
+     "_base_multiplier": 10000
     },
     "13": {
      "main_hand_weapon_minimum_fire_damage": 108,
