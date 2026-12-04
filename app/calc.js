@@ -543,9 +543,9 @@ export function character(b, sum) {
     flaskGuard: v(sum, 'gain_%_of_expected_recovery_over_1_second_as_guard_on_life_flask_use'), blockDaze: v(sum, 'daze_enemies_on_block_with_shield_raised_chance_%'), invokeMax: v(sum, 'invocation_skill_maximum_energy_+%'),
     invokeHalf: v(sum, 'invocation_spell_chance_to_cost_half_energy_%'), trigRefund: v(sum, 'trigger_skills_refund_half_energy_spent_chance_%'),
     resummon: { base: (CHAR.global_resummon_time_ms || 0) / 1000, speed: 1 + v(sum, 'minion_resummon_speed_+%') / 100, friends: v(sum, 'minion_resummon_speed_+%_if_all_active_minions_are_companions') / 100 },   // Reviving Minions: their delay (character stats), faster with the tree
-    // Spirit Walker's Vivid Stampede: a Vivid Wisp every so many metres moved (its tenths), up to its most; The Mórrigan's
+    // Spirit Walker's Vivid Stampede: a Vivid Wisp every so many metres moved (its text: "every {0} metres", whole metres), up to its most; The Mórrigan's
     // Guidance's more damage and Shock magnitude per leap and Wisps when it ends; Sacred Unity's leap toward enemies within its angle
-    vivid: sum.vivid_stag_maximum_stag_wisps_allowed ? { max: sum.vivid_stag_maximum_stag_wisps_allowed, per: v(sum, 'vivid_stag_metres_travled_per_wisp_gain') / 10, more: v(sum, 'vivid_stag_damage_%_final_per_cascade'),
+    vivid: sum.vivid_stag_maximum_stag_wisps_allowed ? { max: sum.vivid_stag_maximum_stag_wisps_allowed, per: v(sum, 'vivid_stag_metres_travled_per_wisp_gain'), more: v(sum, 'vivid_stag_damage_%_final_per_cascade'),
       shock: v(sum, 'vivid_stag_shock_effect_%_final_per_cascade'), onEnd: v(sum, 'ascendancy_vivid_stag_gain_wisps_on_end'), home: v(sum, 'ascendancy_vivid_stag_home_in_on_enemies_within_X_angle_in_front') } : null,
     lament: { life: v(sum, 'consume_X_life_instead_of_last_crossbow_bolt'), load: v(sum, 'chance_to_load_a_bolt_on_killing_an_enemy_%') },   // The Last Lament
     olro: v(sum, 'local_maximum_added_lightning_damage_equal_to_total_monster_power_of_enemies_hit_in_past_20_seconds_up_to_X'),   // Olrovasara: its most
