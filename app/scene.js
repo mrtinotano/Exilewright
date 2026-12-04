@@ -10627,21 +10627,60 @@ export function initScene(el, api) {
   // area after the first (its +% each, up to its cap), every so many a large one (its part) not on the same enemy within
   // its time; you gain its % of damage as fire and its Rage regeneration
   // note: without Bear form in the scene, its effects are never suppressed; a small meteor's area the data does not give: 1 m
-  // note: The Stars Answer (Runeseeker's Call) is not simulated: how long its Starfall lasts is in none of the data
+  // The Stars Answer (Runeseeker's Call): the same Starfall with its own stars (cold and physical), a small one's area its
+  // stat set's (TheStarsAnswerCometPlayer: 0.8 m), a large one (its part) leaving Chilled Ground for its time; no fire or Rage.
+  // Cannot be cast while active (its text). note: how long it lasts is in none of the data: here while you live
+  // Its look (microtransactions/misc/uniques/runeseeker): on starting it frost gathers in to you and bursts, a frozen mark under
+  // you (ascension: oomph 0.42 / 0.65 / 1, freeze decal 0.3 / 0.87 / 1, 7-9 s); a small star a blue orb falling in a pale trail
+  // for 0.55 s (bolt.ao, BoltDrop), its hit sparks, a geyser of blue light, a ring and snow, a frosty mark for 5 s
+  // (boltimpact); a large star a blue comet falling for 1.5 s (comet, CometDrop), its hit a flash, a white core, a ring of
+  // smoke and a frozen mark for 7-9 s (meteorimpact: flash 0.51 / 0.82 / 1, core 1 / 0.95 / 1)
+  const TSA = { star: 0x6fcbff, trail: 0xcaf2ff, spark: 0xc2deff, snow: 0xe7f1ff, freeze: 0x4cdeff, flash: 0x83d0ff, core: 0xfff3ff, oomph: 0x6aa7ff };
+  function tsaCast(T) {   // its cast (onact): a core of light charging in your hand, your skin lit blue, flakes drawn in to you
+    me.skin = { at: time, hex: TSA.star, dur: T };
+    thing(new THREE.Group(), T, { tick(dt, e) { const h = hand(), k = e.s / T;
+      if (Math.random() < dt * 30) fx.glow(h, .3 + .7 * k, 0xb7d7ff, .12, 2.4);
+      if (Math.random() < dt * 20) { const a = rnd(TAU), q = { x: pp.x + Math.cos(a) * 1.8, y: rnd(.4, 2), z: pp.z + Math.sin(a) * 1.8 }; fx.emit(1, { p: q, dir: V(-Math.cos(a), 0, -Math.sin(a)), v: 3, life: .5, size: .05, c: 0xf0f7ff, c2: 0xcbe2ff, k: 2, drag: .3 }); } } });
+  }
+  function tsaRise() {
+    for (let k = 0; k < 20; k++) { const a = k / 20 * TAU, q = { x: pp.x + Math.cos(a) * 2.5, y: rnd(.3, 1.8), z: pp.z + Math.sin(a) * 2.5 }; fx.emit(1, { p: q, dir: V(-Math.cos(a), .1, -Math.sin(a)), v: 4.5, life: .5, size: .12, c: TSA.spark, c2: 'white', k: 2.4, drag: .5 }); }
+    later(.5, () => { const c = { x: pp.x, z: pp.z };
+      fx.glow({ x: c.x, y: 1.1, z: c.z }, 3.5, TSA.flash, .3, 2.6); fx.ring(c, .3, 3, TSA.oomph, .45, { a: .8 });
+      fx.emit(20, { p: { x: c.x, y: .8, z: c.z }, r: .4, v: 3, up: 1, life: rnd(.4, .9), size: .06, c: TSA.spark, c2: 'white', k: 2.6, g: 2, drag: 1 });
+      fx.emit(8, { p: { x: c.x, y: .2, z: c.z }, r: 1.2, v: .6, up: .2, life: rnd(1.2, 2), size: .6, grow: 1.6, c: 0xf2f6ff, smoke: true, a: .25, drag: 1.5 });
+      const D = fx.decal(c, 1.8, 'patch', TSA.freeze, { a: .55 }); later(rnd(7, 9), () => D.remove()); });
+  }
+  function tsaStar(q, big, hit) {
+    const to = V(q.x, .1, q.z), from = V(q.x + (big ? 3 : 1.5), big ? 16 : 11, q.z - (big ? 2 : 1));
+    lob(fx.orb(TSA.star, big ? .4 : .14), from, to, big ? 1.5 : .55, 0, () => { hit(); tsaHit(q, big); }, { trail: big ? TSA.freeze : TSA.trail, big });
+  }
+  function tsaHit(c, big) {
+    const R = big ? 1.4 : .8, q = { x: c.x, y: .2, z: c.z };
+    if (big) { fx.glow({ x: c.x, y: .6, z: c.z }, 4, TSA.flash, .15, 3); fx.ball({ x: c.x, y: .3, z: c.z }, R, TSA.core, .65, 2.4); fx.ring(c, .3, R * 1.8, TSA.oomph, .4, { a: .8 }); shake = .25;
+      fx.emit(6, { p: q, r: R * .6, v: 1.2, up: .3, life: rnd(1.5, 2.5), size: .7, grow: 1.4, c: 0xf4f7ff, smoke: true, a: .15, drag: 1.5 });
+      const D = fx.decal(c, R * 1.3, 'cracks', TSA.freeze, { a: .4, k: 1.2 }); later(rnd(7, 9), () => D.remove()); }
+    else { fx.ring(c, .2, R * 1.2, TSA.star, .3, { a: .8 });
+      const D = fx.decal(c, R, 'soft', TSA.snow, { a: .1, k: 1 }); later(5, () => D.remove()); }
+    fx.emit(big ? 24 : 12, { p: q, r: .2, v: big ? 4 : 2.5, up: 1.5, life: rnd(.1, .3), size: .05, c: TSA.spark, c2: 'white', k: 2.6, g: 3, drag: 1 });
+    fx.emit(big ? 14 : 8, { p: q, r: R * .3, v: .3, up: 3, life: .75, size: .25, grow: .6, c: TSA.star, c2: 'white', k: 2.2, drag: 2 });
+    fx.emit(big ? 16 : 8, { p: { x: c.x, y: 1.2, z: c.z }, r: R, v: .2, up: .1, life: rnd(3.75, 6.25) * .5, size: .05, c: TSA.snow, c2: 'white', g: .3, drag: 2 });
+  }
   K.calamity = S => {
-    const st = S.dmg?.stats || {}, dur = durOf(S), L = partOf(S, 'WalkingCalamityMeteorLargePlayer'), last = new Map(); let tk = 0, n = 0;
-    me.calamity = { until: time + dur, rage: st.walking_calamity_base_rage_regeneration_per_minute || 0 };
-    setBuff({ label: S.label, name: S.name, c: css('fire'), s: dur, sup: true, gain: { el: 'fire', pct: st['walking_calamity_non_skill_base_all_damage_%_to_gain_as_fire'] || 0 } });
-    fx.ring(pp, .3, S.A, 'fire', .6); shake = .3;
-    thing(holder(pp), dur, { name: S.name, tick(dt) {
+    const SA = S.name === 'The Stars Answer', st = S.dmg?.stats || {}, dur = SA ? Infinity : durOf(S), L = partOf(S, SA ? 'TheStarsAnswerEmpoweredCometPlayer' : 'WalkingCalamityMeteorLargePlayer'), last = new Map(); let tk = 0, n = 0;
+    if (SA) { const T = useTime(S); tsaCast(T); later(T, () => { setBuff({ label: S.label, name: S.name, c: css('cold'), s: dur }); tsaRise(); fall(); }); }
+    else { me.calamity = { until: time + dur, rage: st.walking_calamity_base_rage_regeneration_per_minute || 0 };
+      setBuff({ label: S.label, name: S.name, c: css('fire'), s: dur, sup: true, gain: { el: 'fire', pct: st['walking_calamity_non_skill_base_all_damage_%_to_gain_as_fire'] || 0 } });
+      fx.ring(pp, .3, S.A, 'fire', .6); shake = .3; fall(); }
+    function fall() { thing(holder(pp), dur, { name: S.name, tick(dt) {
       if ((tk -= dt) > 0) return;
       const ins = inside(pp, S.A), more = Math.min(st['walking_calamity_meteor_frequency_+%_cap'] || 0, Math.max(0, ins.length - (st.walking_calamity_ignore_first_x_enemies_for_frequency_increase || 0)) * (st['walking_calamity_meteor_frequency_+%_per_enemy_in_walking_calamity_radius'] || 0));
       tk = (st.walking_calamity_spawn_meteor_every_ms || 150) / 1000 / (1 + more / 100);
       const big = L && ++n % (st.walking_calamity_large_meteor_every || Infinity) === 0, pick = ins.filter(d => !big || time - (last.get(d) ?? -99) >= st.walking_calamity_large_meteor_same_target_prevention_duration_ms / 1000);
-      const d = pick[Math.floor(rnd(pick.length))], q = d ? { x: d.pos.x, z: d.pos.z } : around(pp, S.A), X = big ? L : S, r = big ? L.A : 1;
+      const d = pick[Math.floor(rnd(pick.length))], q = d ? { x: d.pos.x, z: d.pos.z } : around(pp, S.A), X = big ? L : S, r = big ? L.A : SA ? .8 : 1;
       if (big && d) last.set(d, time);
+      if (SA) return tsaStar(q, big, () => { area(q, r, X); if (big) ground('chilled', q, r, durOf(L), L); });
       fx.streak(V(q.x + 2, 13, q.z - 1.5), V(q.x, 0, q.z), 'fire', big ? .3 : .14, .07, 1.8); later(.16, () => { pop(q, r, 'fire'); area(q, r, X); });
-    } });
+    } }); }
   };
   // Apocalypse: for its duration, at its interval, one of its Elemental skills around an enemy near you: its Hailstorm
   // (its bolts at random intervals within its least and most, each in its secondary radius), its meteor (its fire part,
@@ -14317,6 +14356,7 @@ export function initScene(el, api) {
     const AA = !auto && S.dmg?.sum?.ancestral_aid_required_count_of_recent_blocks, AK = AA && (me.blockN || 0) - (me.aidAt?.[S.name] ?? 0);
     if (AA && AK < AA) { toast(t('{0} needs {1} Blocked Hits', S.label, AA - AK)); return false; }
     if (AA) (me.aidAt ||= {})[S.name] = me.blockN;
+    if (!auto && S.name === 'The Stars Answer' && buffs.some(b => b.name === S.name)) { toast(t('{0}: Cannot be cast if already active', S.label)); return false; }   // its text
     if (!auto && S.name === 'Convalescence' && tog[S.name] && me.es >= me.maxE) { toast(t('{0} cannot be used while Energy Shield is full', S.label)); return false; }   // its text
     if (!auto && me.maxM && !tog[S.name]) {
       let { cost, life } = costOf(S, o.held);
@@ -15075,7 +15115,7 @@ export function initScene(el, api) {
   // your Runic Ward on the life orb, as the game's HUD: its rune (orb_wardbg / orb_wardfill), lit from the bottom as far
   // as the ward is full. note: how the game lights a part-full rune is not in the data: bottom up as the orb's fill
   const wardRune = p => `<span class="s-ward"><img src="${esc(api.wardOrb?.('bg') || '')}" alt="" draggable="false" data-may-miss><img src="${esc(api.wardOrb?.('fill') || '')}" alt="" draggable="false" data-may-miss style="clip-path:inset(${(100 - p).toFixed(1)}% 0 0 0)"></span>`;
-  const one = (img, c, title, n, s, bad, hp) =>`<span class="s-buff${bad ? ' bad' : ''}" style="--c:${c}" title="${esc(title)}">${img ? `<img src="${esc(img)}" alt="" draggable="false" data-may-miss>` : `<i>${esc(title.slice(0, 2))}</i>`}${n ? `<em>${n}</em>` : ''}${hp != null ? `<b class="hp" style="--hp:${(hp * 100).toFixed(1)}%"></b>` : ''}${s != null ? `<small>${Math.ceil(s)}s</small>` : ''}</span>`;
+  const one = (img, c, title, n, s, bad, hp) =>`<span class="s-buff${bad ? ' bad' : ''}" style="--c:${c}" title="${esc(title)}">${img ? `<img src="${esc(img)}" alt="" draggable="false" data-may-miss>` : `<i>${esc(title.slice(0, 2))}</i>`}${n ? `<em>${n}</em>` : ''}${hp != null ? `<b class="hp" style="--hp:${(hp * 100).toFixed(1)}%"></b>` : ''}${s != null && s < Infinity ? `<small>${Math.ceil(s)}s</small>` : ''}</span>`;
   function effects() {
     const b = [], icon = n => { const g = gemBy(n), inf = g && api.info(g); return inf ? inf.buff || inf.icon : ''; };
     for (const c in charges) if (charges[c]) b.push(one(api.chargeIcon?.(c), css(CHC[c]), `${t(CHARGE[c])} ${charges[c]}/${maxC(c)}`, charges[c]));

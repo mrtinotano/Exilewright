@@ -99,6 +99,7 @@ const NAMED = {
   'Skyfall': { kind: 'meteor' },
   'Spear of Solaris': { kind: 'solaris' },
   'Walking Calamity': { kind: 'calamity' },
+  'The Stars Answer': { kind: 'calamity' },
   'Conductive Runes': { kind: 'runes' },
   'Rolling Magma': { kind: 'magma' }, Twister: { kind: 'twister' },
   'Apocalypse': { kind: 'apocalypse' },
