@@ -14002,20 +14002,20 @@ export function initScene(el, api) {
   // pass 1.4 / 1.64 / 2). note: their sizes and counts are the scene's
   const UNB = { fire: 0xff9d3f, cold: 0xcbe2ff, lightning: 0x6c85ff, ribbon: 0xffab6c, fork: 0x7c90ff, smoke: 0xddefff, crystal: 0xcbe7ff, ember: 0xffbcbc, flame: 0xffbd6c, frost: 0xbcdaff, core: 0x6c85ff, drop: 0x6676ff, skin: 0xdaeaff };
   function unbAct() {
-    const c = player.chest.getWorldPosition(V()), f = { x: pp.x, y: .1, z: pp.z };
+    const c = player.chest.getWorldPosition(V());
     fx.glow(c, 1.2, 0xffffff, .25, 1.4); fx.ball(c, .9, UNB.smoke, .4, 1.4); me.skin = { at: time, hex: UNB.skin, dur: .6 };
     ['fire', 'cold', 'lightning'].forEach((e, i) => later(i * .04, () => fx.glow(c, 1.6, UNB[e], rnd(.075, .2), 2.6)));
     for (let i = 0; i < 12; i++) { const a = i / 12 * TAU; fx.emit(1, { p: { x: pp.x + Math.cos(a) * .3, y: .2, z: pp.z + Math.sin(a) * .3 }, dir: V(-Math.sin(a) * 2, 3, Math.cos(a) * 2), life: .5, size: .12, c: UNB.ribbon, c2: UNB.fire, k: 2.4, drag: 2 }); }
     for (let i = 0; i < 5; i++) { const a = rnd(TAU), l = rnd(1, 1.8); fx.bolt(c, V(c.x + Math.cos(a) * l, rnd(.1, 1.8), c.z + Math.sin(a) * l), UNB.fork, rnd(.4, .6), .03, .3); }
-    fx.emit(10, { p: f, r: .5, v: 1.2, up: .4, life: rnd(.35, 1.2), size: .45, grow: 1.6, c: UNB.smoke, smoke: true, a: .35 });
+    fx.emit(10, { p: { x: pp.x, y: .1, z: pp.z }, r: .5, v: 1.2, up: .4, life: rnd(.35, 1.2), size: .45, grow: 1.6, c: UNB.smoke, smoke: true, a: .35 });
     fx.emit(14, { p: c, r: .3, v: 2.5, up: 2, life: rnd(1.5, 2.5), size: .05, c: UNB.crystal, c2: 'white', k: 2.2, g: 4, drag: 1 });
     fx.emit(16, { p: c, r: .4, v: 1.5, up: 1.5, life: rnd(1.2, 2.5), size: .04, c: UNB.ember, c2: UNB.fire, k: 2.6, drag: 1 });
   }
   function unbLook(dt) {
     const c = player.chest.getWorldPosition(V());
-    [[UNB.flame, 0], [UNB.frost, Math.PI]].forEach(([col, k]) => { const a = time * 4 + k; fx.emit(1, { p: { x: c.x + Math.cos(a) * .4, y: c.y + Math.sin(time * 2.6 + k) * .25, z: c.z + Math.sin(a) * .4 }, r: .02, v: 0, up: .1, life: col === UNB.flame ? rnd(1.5, 2.5) * .4 : .4, size: .13, c: col, c2: 'white', k: 2.6, drag: 1 }); });
+    [[UNB.flame, 0, rnd(.6, 1)], [UNB.frost, Math.PI, .4]].forEach(([col, k, l]) => { const a = time * 4 + k; fx.emit(1, { p: { x: c.x + Math.cos(a) * .4, y: c.y + Math.sin(time * 2.6 + k) * .25, z: c.z + Math.sin(a) * .4 }, r: .02, v: 0, up: .1, life: l, size: .13, c: col, c2: 'white', k: 2.6, drag: 1 }); });
     if (Math.random() < dt * 3) fx.glow(c, .7, UNB.core, 1, 1.8);
-    if (Math.random() < dt * 5) fx.bolt(V(c.x + rnd(-.25, .25), c.y, c.z + rnd(-.25, .25)), V(c.x + rnd(-.3, .3), rnd(.05, .4), c.z + rnd(-.3, .3)), UNB.drop, rnd(.15, .55) * .4, .02, .2);
+    if (Math.random() < dt * 5) fx.bolt(V(c.x + rnd(-.25, .25), c.y, c.z + rnd(-.25, .25)), V(c.x + rnd(-.3, .3), rnd(.05, .4), c.z + rnd(-.3, .3)), UNB.drop, rnd(.06, .22), .02, .2);
   }
   const WARD = 0x125eff, WG = new THREE.Color();
   const HSH = { hand: 0x6be0ff, ward: 0xa3c4ed, rune: 0x083dff };   // Hollow Shell's (its effects' colours)
