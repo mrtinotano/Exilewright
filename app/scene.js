@@ -14845,9 +14845,11 @@ export function initScene(el, api) {
     // Triskelion Cascade: the empowered spell cascades from you to its areas along three arms, its number on each, each
     // farther one turned clockwise from the one before (a Triskelion's curl); each spot marked by a swirl, then the spell
     // there, a step at a time (the user's video of the game: the near ones about 0.33 s after the centre, the far ones
-    // about 0.5 s). note: the turn (60 degrees) and the times are read from that video
+    // about 0.5 s). The whole pattern is turned at random (in that video two casts from the same spot towards the same
+    // point land turned differently). note: the turn (60 degrees) and the times are read from that video
+    const q0 = rnd(TAU);
     if (S.trisk) for (let a = 0; a < 3; a++) for (let k = 1; k <= S.trisk.n; k++) {
-      const q = a * TAU / 3 + facing - (k - 1) * TAU / 6, r = S.A * 2 * k, c = { x: pp.x + Math.sin(q) * r, z: pp.z + Math.cos(q) * r };
+      const q = a * TAU / 3 + q0 - (k - 1) * TAU / 6, r = S.A * 2 * k, c = { x: pp.x + Math.sin(q) * r, z: pp.z + Math.cos(q) * r };
       later(k * .17, () => { fx.ring(c, .1, S.A * .4, TRISK.wave, .17, { a: .6 }); fx.emit(6, { p: { x: c.x, y: .2, z: c.z }, r: S.A * .3, v: .5, up: .3, life: .3, size: .1, c: TRISK.wave, k: 1.6, drag: 1 }); });
       later(k * .17 + .17, () => run({ ...S, trisk: null, casc: true, at: c }));
     }
