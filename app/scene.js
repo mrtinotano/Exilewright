@@ -1960,7 +1960,6 @@ export function initScene(el, api) {
       if (Math.random() < dt * 6) fx.glow({ x: p.x, y: rnd(.9, 2.26), z: p.z }, .6, VBAR.core, rnd(.25, .45), 2);
       if (Math.random() < dt * 3) fx.emit(1, { p: { x: p.x, y: rnd(.9, 2.26), z: p.z }, r: .4, v: .1, up: .2, life: rnd(2, 6), size: .06, c: VBAR.rune, c2: VBAR.glow, k: 2, drag: 1 });
     }, off: () => {
-      const q = { x: p.x, y: .3, z: p.z };
       fx.emit(10, { p: q, r: .2, v: 1.5, up: 2, life: rnd(2.5, 3.5), size: .03, c: VBAR.glow, c2: 'white', k: 2.2, g: 5, drag: .6 });
       fx.emit(5, { p: q, r: .2, v: 1.5, up: 2, life: rnd(4, 8), size: .06, c: VBAR.rock, smoke: true, a: .9, g: 9, drag: .4 });
       fx.ring(p, .2, 1, VBAR.glow, .15, { a: .8 }); fx.ball({ ...q, y: .6 }, .45, VBAR.glow, .25, 1.4);
