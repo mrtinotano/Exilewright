@@ -15387,8 +15387,8 @@ export function initScene(el, api) {
   // Trinity's gauge, as the game's HUD: its ring (huntresstrinitybase) with an arc of each Affinity over it, fire, cold
   // and lightning, lit as far as it is full, the bright one (…maxcharge) at its most. note: which way an arc fills and
   // where the game puts the gauge are not in the data: clockwise, over the skill bar
-  const TRIN = { fire: ['fire', 'firemaxcharge', 0], cold: ['ice', 'icemaxcharg', 120], lightning: ['lightning', 'lightningmaxcharg', 240] };
-  const trinRing = () => `<img src="${esc(api.trinityImg?.('base') || '')}" alt="" draggable="false" data-may-miss>${ELEM.map(e => { const v = Math.min(1, me.aff[e] / TRINITY_MAX), [a, top, from] = TRIN[e], m = `conic-gradient(from ${from}deg, #000 ${(v * 120).toFixed(1)}deg, #0000 0)`;
+  const TRIN = { fire: ['fire', 'firemaxcharge'], cold: ['ice', 'icemaxcharg'], lightning: ['lightning', 'lightningmaxcharg'] };   // a third of the ring each, in ELEM's order
+  const trinRing = () => `<img src="${esc(api.trinityImg?.('base') || '')}" alt="" draggable="false" data-may-miss>${ELEM.map((e, i) => { const v = Math.min(1, me.aff[e] / TRINITY_MAX), [a, top] = TRIN[e], m = `conic-gradient(from ${i * 120}deg, #000 ${(v * 120).toFixed(1)}deg, #0000 0)`;
     return v > 0 ? `<img src="${esc(api.trinityImg?.(v >= 1 ? top : a) || '')}" alt="" draggable="false" data-may-miss style="-webkit-mask-image:${m};mask-image:${m}">` : ''; }).join('')}`;
   const one = (img, c, title, n, s, bad, hp) =>`<span class="s-buff${bad ? ' bad' : ''}" style="--c:${c}" title="${esc(title)}">${img ? `<img src="${esc(img)}" alt="" draggable="false" data-may-miss>` : `<i>${esc(title.slice(0, 2))}</i>`}${n ? `<em>${n}</em>` : ''}${hp != null ? `<b class="hp" style="--hp:${(hp * 100).toFixed(1)}%"></b>` : ''}${Number.isFinite(s) ? `<small>${Math.ceil(s)}s</small>` : ''}</span>`;
   function effects() {
