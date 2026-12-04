@@ -7955,6 +7955,36 @@ export function initScene(el, api) {
     fx.emit(10, { p: { x: c.x, y: .3, z: c.z }, r: .2, v: 1.5, up: 1, life: .5, size: .03, c: VCM.snow, c2: 'white', k: 2.2, g: 3, drag: 1.2 });
     hit(d, { ...X, mult: X.mult * (1 + (monSkill('GAExpedition2OctopusSlam').sets[0].const['voll_slam_damage_+%_final_at_centre'] || 0) / 100) });
   }
+  // Wave of Frost (its text; freezing_backflip.atl of 1.25 s, as a share of your use time): you flip backwards, leaving
+  // the ground at 0.239 and landing at 0.609, and at its energy_wave_contact, 0.477, send its wave forward, its length its
+  // area (6 m), going out over 0.6 s (wavePath.ao), hitting each enemy in it once as it reaches it; an enemy Primed for
+  // Freeze (keywords.json PrimedFreeze) is Frozen by its hit at once. Its look (monk_freezingbackflip): cold gathering on
+  // your staff until it (W_Charge_Cold), a blast of frost where it starts for 1.15 s (iceWaveBlast 0.8 / 0.95 / 1, white
+  // glowing) and a gale for 1.5 s, spikes of ice bursting up through it for 1-1.25 s then sinking (iceSpike, spikeRetract;
+  // its core 0.95 / 0.98 / 1), snow blown forward for 3.75-6.25 s (0.88 / 0.93 / 1), a ring of frost smoke for 4-6 s and its
+  // cloud lingering up to 12 s (iceSmokeWave 0.94 / 0.96 / 1) and ice shards on the ground for 6-10 s (0.86 / 0.95 / 1).
+  // note: how far you flip (1.5 m) and the wave's angle (45 degrees) are measured on its tutorial video, not in the data;
+  // the counts and sizes are the scene's
+  const WOF = { flip: [.239, .609], wave: .477, len: 1.25, away: 1.5, front: .6, half: 22.5 * Math.PI / 180,
+    charge: 0x9fd0ff, blast: 0xcbf3ff, spike: 0xd8ecff, glow: 0xbccfff, snow: 0xf0f7ff, smoke: 0xeff4ff, shard: 0xddf2ff };
+  function wofWave(c, a0, S) {
+    const R = S.A, dx = Math.cos(a0), dz = Math.sin(a0), done = new Set(), q = { x: c.x + dx * .8, y: .6, z: c.z + dz * .8 };
+    fx.ball(q, 1.1, WOF.blast, 1.15, 1.6); fx.glow(q, 2, WOF.blast, .3, 2.4);
+    fx.emit(10, { p: q, r: .4, v: 1.5, up: .4, life: 1.5, size: .6, grow: 1.8, c: WOF.smoke, smoke: true, a: .3, drag: 1 });
+    for (let j = 1; j <= 8; j++) later(WOF.front * j / 8, () => {
+      const l = R * j / 8, w = Math.tan(WOF.half) * l, p = { x: c.x + dx * l, z: c.z + dz * l };
+      fx.spikes(p, Math.max(.35, w), { n: 3 + j, h: .9, w: .12, c: WOF.spike, dark: true, glow: WOF.glow, dur: rnd(1, 1.25), inner: 0, lean: .5 });
+      fx.emit(4 + j, { p: { x: p.x, y: .3, z: p.z }, r: w, v: 1, up: .5, life: rnd(3.75, 6.25), size: .04, c: WOF.snow, c2: 'white', k: 2, g: .3, drag: 1.5 });
+      fx.emit(2, { p: { x: p.x, y: .4, z: p.z }, r: w, v: .3, up: .2, life: rnd(4, 12), size: .9, grow: 1.6, c: WOF.smoke, smoke: true, a: .25, drag: 1 });
+      fx.shatter({ x: p.x, y: .2, z: p.z }, { n: 2, c: WOF.shard, e: WOF.glow, life: [6, 10] });
+      for (const d of inside(c, l + SIM.body)) if (!done.has(d) && inCone(c, a0, WOF.half, d.pos)) { done.add(d); wofHit(d, S); }
+    });
+  }
+  function wofHit(d, S) {
+    const primed = (d.bar.freeze || 0) >= PRIMED[d.stat.rarity];
+    hit(d, S);
+    if (primed && !d.dead && !(d.st.freeze > 0)) build(d, 'freeze', Infinity, S, S.dmg.ail);
+  }
   function hfe(c, R, S) {
     const p = { x: c.x, y: .2, z: c.z }, T = S.dmg?.useTime || (S.dmg?.speed > 0 ? 1 / S.dmg.speed : SIM.castTime), at = .79 * T;
     if (dist(pp, c) <= (S.dmg?.stats?.range_backflip_conditional_distance || 0) / 10) later(.38 * T, () => {
@@ -11193,6 +11223,13 @@ export function initScene(el, api) {
     fx.emit(big ? 16 : 8, { p: { x: c.x, y: 1.2, z: c.z }, r: R, v: .2, up: .1, life: rnd(1.875, 3.125), size: .05, c: TSA.snow, c2: 'white', g: .3, drag: 2 });
   }
   const WC_FALL = .4;
+  // Wave of Frost (WOF, above)
+  K.wfrost = S => {
+    const T = useTime(S), k = T / WOF.len, a0 = Math.atan2(S.dz, S.dx);
+    thing(new THREE.Group(), WOF.wave * k, { tick: dt => { if (Math.random() < dt * 30) fx.emit(1, { p: { x: pp.x + rnd(-.3, .3), y: pp.y + rnd(.6, 1.5), z: pp.z + rnd(-.3, .3) }, v: .3, up: .5, life: rnd(.3, .5), size: .04, c: WOF.charge, c2: 'white', k: 2.4 }); } });
+    later(WOF.flip[0] * k, () => { move = { from: { x: pp.x, z: pp.z }, to: { x: pp.x - S.dx * WOF.away, z: pp.z - S.dz * WOF.away }, k: 0, dur: (WOF.flip[1] - WOF.flip[0]) * k, h: 1, seen: new Set() }; });
+    later(WOF.wave * k, () => wofWave({ x: pp.x, z: pp.z }, a0, S));
+  };
   K.calamity = S => {
     const SA = S.name === 'The Stars Answer', st = S.dmg?.stats || {}, dur = SA ? Infinity : durOf(S), L = partOf(S, SA ? 'TheStarsAnswerEmpoweredCometPlayer' : 'WalkingCalamityMeteorLargePlayer'), last = new Map(); let tk = 0, n = 0;
     const small = SA ? .8 : api.geo({ ...S.g, part: 'hit' }).radius || 1;   // a small meteor's area: its hit's
