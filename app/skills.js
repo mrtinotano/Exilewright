@@ -22,9 +22,7 @@ const ATTRS = { str: [t('Str'), 'strength', '#c44'], dex: [t('Dex'), 'dexterity'
 export const colour = g => { const a = Object.entries(g.attr).sort((x, y) => y[1] - x[1])[0]; return a[1] ? a[0] : null; };
 
 const num = (x, d = 0) => x == null ? '—' : fmt(x, d);
-// a skill whose own stat set has a radius of its own, its stats' being its hit's (Toxic Domain's Bloom 3 m, its Pustule's
-// 1.6 m; Conductive Runes' cone, Elemental Sundering's pulse: available.py _placement_radius): its own tab's lines read
-// its own, with what quality adds to it
+// its own tab's lines read its own stat set's radius, with what quality adds (see app.js geo radiusOwn)
 const AOE = 'active_skill_base_area_of_effect_radius';
 const ownRadius = (name, st) => { const d = SK.skills[name], PR = d?.hit && d.constant?._placement_radius; return PR && AOE in st ? { ...st, [AOE]: st[AOE] - (d.constant[AOE] || 0) + PR } : st; };
 // stat lines of a gem at a level (constants + that level), hidden helper keys (_cost, _spirit…) left out

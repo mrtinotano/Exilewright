@@ -303,9 +303,8 @@ function geo(g, sum0 = treeSum(), b0 = B()) {
     // area modifiers scale area, so radius scales with the square root, in whole game units (the game's window:
     // Cluster Grenade 25 x sqrt(1.24) = 27.8 -> 2.7 m)
     radius: base != null ? rad(base) : 0,
-    // the gem's own tab of a skill whose own stat set has a radius of its own, its hit's being the radius above (Toxic
-    // Domain's Bloom 3 m, its Pustule's 1.6 m; Conductive Runes' cone, Elemental Sundering's pulse: available.py
-    // _placement_radius), with the same modifiers. Only for its window: the scene's area stays its hit's
+    // the gem's own tab's radius where its own stat set's differs from its hit's above (Toxic Domain's Bloom 3 m, its
+    // Pustule 1.6 m: available.py _placement_radius). Only for its window: the scene's area stays its hit's
     radiusOwn: !g.part && d.hit && d.constant?._placement_radius ? rad(d.constant._placement_radius) : 0,
     // its secondary radius (a storm's area, Firestorm's; or its strikes', Thunderstorm's), with the same modifiers
     radius2: rad(gs.active_skill_base_secondary_area_of_effect_radius),
