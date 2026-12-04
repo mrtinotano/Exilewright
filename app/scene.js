@@ -8257,6 +8257,43 @@ export function initScene(el, api) {
   // filling the area for 2 s (dirt_Charge's mean 47 / 43 / 35), a wave of smoke for 3 s, dust racing out along the ground
   // for 1.5 s and a flare up for 0.2 s; a 3-strength shake for 0.25 s. note: its shimmers (distortions) are left out; the
   // counts, speeds and sizes are the scene's, the rocks the shatter's tumbling chunks
+  // Thunderous Leap (spear_lightning_warp: its 1.75 s, leaving the ground at 0.266 s, landing at 1.083 s, as shares of its
+  // use): your spear charged with lightning (weaponCharge 0.053 / 0.063 / 0.277) and bolts over you (onacts_characterCharge:
+  // jump_Bolts 0.027 / 0.035 / 0.15) as you crouch; as you leave, dust thrown up round your feet with a ring of smoke for
+  // 1.25-2 s and a mark for 10 s (onacts_grdDust); on landing a flash (0.155 s) and bolts out of you for 0.1-0.5 s
+  // (onacts_leapImpact, shake 0.125 s), then its shockwave (thunderousLeap_AoE: AoE_Impact_01): a swirl of lightning for
+  // 0.085-0.45 s (shockwave_LightningMain 0.015 / 0.018 / 0.063), a ring and a blue burst for 0.3 s (stunOomph 0 / 0.031 /
+  // 0.256), a dome for 0.625 s, bolts for 0.065-0.175 s, embers for 0.5-2 s, a ring of smoke for 2.5-3 s (0.79) and the
+  // ground scorched and charged for 10 s (AoE_grdDecal)
+  const TLL = { bolt: 0x3e4aff, charge: 0x323aff, jump: 0x2e3cff, oomph: 0x0a1fff, flash: 0xd8dcff, smoke: 0xcacaca, ember: 0x9fb0ff, scorch: 0x181a26 };
+  function tlLeap(S, from, to, land) {
+    const T = useTime(S), up = .266 / 1.75 * T, down = 1.083 / 1.75 * T;
+    thing(new THREE.Group(), up, { tick(dt) { const h = hand();
+      if (Math.random() < dt * 25) fx.bolt(h, V(h.x + rnd(-.6, .6), h.y + rnd(-.3, .8), h.z + rnd(-.6, .6)), TLL.charge, rnd(.085, .45) * .5, .03, .2);
+      if (Math.random() < dt * 15) fx.bolt(V(pp.x + rnd(-.4, .4), rnd(1.6, 2.2), pp.z + rnd(-.4, .4)), V(pp.x + rnd(-.4, .4), rnd(.2, 1), pp.z + rnd(-.4, .4)), TLL.jump, rnd(.085, .25), .03, .25); } });
+    fx.glow(hand(), .5, TLL.charge, up, 2.4);
+    later(up, () => {
+      const g = { x: from.x, y: .1, z: from.z };
+      fx.ball(g, .9, TLL.smoke, .4, .4); fx.emit(10, { p: g, r: .4, v: 2, up: .2, life: rnd(1.25, 2), size: .6, grow: 1.6, c: TLL.smoke, smoke: true, a: .3, drag: 2, flat: true });
+      fx.emit(10, { p: g, r: .3, v: 2.5, up: 2.5, life: 1.2, size: .05, c: TLL.scorch, g: 9, drag: .4 });
+      const D = fx.decal(from, .9, 'cracks', TLL.scorch, { dark: true, a: .6 }); later(10, () => D.remove());
+      move = { from, to, k: 0, dur: down - up, h: 2.6, S, land, seen: new Set() };
+    });
+  }
+  function tlLand(c, R) {
+    const q = { x: c.x, y: .6, z: c.z }, g = { x: c.x, y: .1, z: c.z }; shake = Math.max(shake, .25);
+    fx.glow(q, R * .9, TLL.flash, .155, 2.6); fx.flash(q, TLL.bolt, 20 + R * 8, .2, 6 + R * 2);
+    for (let i = 0; i < 10; i++) { const a = rnd(TAU), l = R * rnd(.5, 1.1); fx.bolt(V(c.x, rnd(.3, 1.4), c.z), V(c.x + Math.sin(a) * l, rnd(0, 2.2), c.z + Math.cos(a) * l), TLL.bolt, rnd(.1, .515), .05, .3); }
+    later(.03, () => {
+      fx.ball({ x: c.x, y: .4, z: c.z }, R * .9, TLL.oomph, .3, 2.2); fx.ring(c, .3, R, TLL.bolt, .3, { a: .9, k: 2.4 });
+      fx.ball(g, R * .7, TLL.charge, .625, 1.2);
+      for (let i = 0; i < 14; i++) { const a = rnd(TAU), l = R * rnd(.4, 1); fx.bolt(V(c.x, .2, c.z), V(c.x + Math.sin(a) * l, rnd(.05, .4), c.z + Math.cos(a) * l), TLL.bolt, rnd(.085, .45), .04, .35); }
+      fx.emit(20, { p: g, r: R * .3, v: 3, up: 2, life: rnd(.5, 2), size: .04, c: TLL.ember, c2: 'white', k: 2.6, g: 3, drag: 1 });
+      fx.emit(12, { p: g, r: .3, v: R * 1.5, up: .2, life: rnd(2.5, 3), size: .8, grow: 1.8, c: TLL.smoke, smoke: true, a: .25, drag: 1.5, flat: true });
+      const D = fx.decal(c, R, 'cracks', TLL.scorch, { dark: true, a: .7 }), L = fx.decal(c, R * .9, 'cracks', TLL.bolt, { a: .5, k: 1.8, pulse: 9 });
+      later(10, () => { D.remove(); L.remove(); });
+    });
+  }
   const LSL = { flash: 0xffffff, heat: 0xfff29e, edge: 0xfffae0, wind: 0x4f4f4f, dust: 0x2f2b23, crack: 0x5d5048, rock: 0x464542 };
   function lsLand(c, R) {
     const q = { x: c.x, y: .5, z: c.z }, g = { x: c.x, y: .1, z: c.z };
@@ -9890,7 +9927,7 @@ export function initScene(el, api) {
       const P = S.P, to = S.at, from = { x: pp.x, z: pp.z };
       me.leapK = Math.min(1, dist(from, to) / (sh(S).travel ?? SIM.travelRange));   // the share of its range it travels (useTime: Leap Slam's and Molten Crash's seconds added by distance)
       const land = (at = to) => {
-        const LF = { 'Molten Crash': mcSlam, 'Leap Slam': lsLand, Pounce: pnLand, 'Righteous Descent': (c, R) => rdLand(c, R, S.rdEmp) }[S.name];   // a leap's own landing look
+        const LF = { 'Molten Crash': mcSlam, 'Leap Slam': lsLand, 'Thunderous Leap': tlLand, Pounce: pnLand, 'Righteous Descent': (c, R) => rdLand(c, R, S.rdEmp) }[S.name];   // a leap's own landing look
         if (LF) { LF(at, S.A); area(at, S.A, S); } else if (S.R || P.attack) boom(at, S.A, S); else fx.ring(at, .2, 1.6, S.el, .4);
         if (P.ground) ground(P.ground, at, S.A, P.dur, S);
         if (P.slams) slammed(S, at, S.A);
@@ -9915,6 +9952,7 @@ export function initScene(el, api) {
         pp.x = to.x; pp.z = to.z; fx.pillar(to, .6, 3.5, S.el, .35); land();
       } else if (S.name === 'Righteous Descent') rdCast(S, to, land);
       else if (S.name === 'Stampede') stpRun(S, from);
+      else if (S.name === 'Thunderous Leap') tlLeap(S, from, to, land);
       else { if (S.name === 'Pounce') pnTakeoff(from); move = { from, to, k: 0, dur: P.jump ? .45 : .22, h: P.jump ? 2.6 : 0, S, land, seen: new Set() }; }
     },
     nova(S) {
