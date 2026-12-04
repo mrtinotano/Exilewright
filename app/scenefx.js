@@ -714,7 +714,8 @@ export function makeWings(c) {
 
 // A Banner as the game's (Art/Models/Effects/BannerSkill, 2.2 m): a pole with a crossbar, its 0.74 m pennant hanging
 // from it, quartered in the banner's colours with a trim and a fringe (L: its look, the means of its textures), or
-// its own texture (L.img) and height (L.tall)
+// its own texture (L.img) and height (L.tall); L.cut: the pennant and the cloths hanging at its sides as pieces of its
+// texture's atlas ([x0, y0, x1, y1] in its 512 pixels), the pennant its width in metres
 export function makeBanner(fx, L) {
   const g = new THREE.Group(), wood = std(L.pole, .85, .2);
   const pole = new THREE.Mesh(new THREE.CylinderGeometry(.035, .045, 2.2, 6), wood); pole.position.y = 1.1;
@@ -727,10 +728,16 @@ export function makeBanner(fx, L) {
     c.restore(); c.strokeStyle = L.trim; c.lineWidth = 6; c.stroke();
     c.lineWidth = 2; for (let x = 4; x < w; x += 6) { const y0 = cut + (h * .94 - cut) * (1 - Math.abs(x - w / 2) / (w / 2)); c.beginPath(); c.moveTo(x, y0); c.lineTo(x, y0 + h * .06); c.stroke(); }
   });
-  const flag = new THREE.Mesh(new THREE.PlaneGeometry(.74, 1.48), new THREE.MeshStandardMaterial({ map, transparent: true, alphaTest: .5, side: THREE.DoubleSide, roughness: .9 }));
-  const hang = new THREE.Group(); hang.position.set(0, 2.0, .07); flag.position.y = -.74; hang.add(flag);
+  const cloth = new THREE.MeshStandardMaterial({ map, transparent: true, alphaTest: .5, side: THREE.DoubleSide, roughness: .9 }), hang = new THREE.Group(); hang.position.set(0, 2.0, .07);
+  const piece = ([x0, y0, x1, y1], w, x) => {   // a piece of the atlas, w wide, as tall as its pixels make it, its top on the crossbar
+    const h = w * (y1 - y0) / (x1 - x0), geo = new THREE.PlaneGeometry(w, h), uv = geo.attributes.uv;
+    for (let i = 0; i < uv.count; i++) uv.setXY(i, (uv.getX(i) ? x1 : x0) / 512, 1 - (uv.getY(i) ? y0 : y1) / 512);
+    const m = new THREE.Mesh(geo, cloth); m.position.set(x, -h / 2, 0); hang.add(m); return m;
+  };
+  if (L.cut) { const f = L.cut.flag, sd = L.cut.side, k = L.cut.w / (f[2] - f[0]), ws = k * (sd[2] - sd[0]); piece(f, L.cut.w, 0); for (const s of [-1, 1]) piece(sd, ws, s * (L.cut.w + ws) / 2).position.z = -.01; }
+  else { const flag = new THREE.Mesh(new THREE.PlaneGeometry(.74, 1.48), cloth); flag.position.y = -.74; hang.add(flag); }
   g.add(pole, bar, hang); shadow(g); g.scale.y = L.tall || 1;
-  return { group: g, hang, dispose() { g.parent?.remove(g); if (!L.img) map.dispose(); flag.material.dispose(); } };
+  return { group: g, hang, dispose() { g.parent?.remove(g); if (!L.img) map.dispose(); cloth.dispose(); hang.children.forEach(m => m.geometry.dispose()); } };
 }
 
 // cannon: Mortar Cannon's (BallistaCannon.sm; its tutorial video): a squat barrel raised towards the sky in a frame on a

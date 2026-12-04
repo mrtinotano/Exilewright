@@ -11618,9 +11618,13 @@ export function initScene(el, api) {
   // / 1) and, at its foot, its sign on the ground and sparks for 0.06-0.75 s (0.5 / 0.61 / 1). Dread Banner (banner_dread.ao,
   // aura_dread.ao): its own pennant (BannerSkillDread_colour: a gold tower on dark blue), 2.48 m tall to Defiance's 2.18 m
   // (their bounding boxes); its spikes of light 1 / 0.59 / 0.51, its ring 1 / 0.53 / 0.45, its Aura 1 / 0.59 / 0.5 and its
-  // sparks 1 / 0.51 / 0.4. note: the counts, speeds and sizes are the scene's
+  // sparks 1 / 0.51 / 0.4. War Banner (banner_offensive.ao, aura_warfare.ao; its skill icon): its pennant (BannerSkillOffensive:
+  // crossed swords on dark red with a fringe) between two worn cloths, 2.48 m tall; its spikes of light 1 / 0.72 / 0.51,
+  // its ring 1 / 0.84 / 0.69, its Aura 1 / 0.69 / 0.4 and its sparks 1 / 0.64 / 0.3.
+  // note: the counts, speeds and sizes are the scene's; the pennant 0.3 m wide (the model's 0.74 m across its cloths)
   const BANNERS = { 'Defiance Banner': { quarters: ['#6b675f', '#272b37'], trim: '#3e3b34', pole: 0x524638, aura: 0xb3ccff, spark: 0x809cff, flash: 0xbfccff, ring: 0xccd6ff },
-    'Dread Banner': { img: fx.T[artTex('banner_dread', 'models/effects/bannerskill/bannerskilldread')], tall: 1.14, pole: 0x524638, aura: 0xff9680, spark: 0xff8266, flash: 0xff9582, ring: 0xff8773 } };
+    'Dread Banner': { img: fx.T[artTex('banner_dread', 'models/effects/bannerskill/bannerskilldread')], tall: 1.14, pole: 0x524638, aura: 0xff9680, spark: 0xff8266, flash: 0xff9582, ring: 0xff8773 },
+    'War Banner': { img: fx.T[artTex('banner_war', 'models/effects/bannerskill/bannerskilloffensive')], cut: { flag: [140, 5, 262, 494], side: [5, 5, 95, 440], w: .3 }, tall: 1.14, pole: 0x524638, aura: 0xffd8aa, spark: 0xffd195, flash: 0xffddbd, ring: 0xffecda } };
   function bannerPlace(c, R, L) {
     const q = { x: c.x, y: .15, z: c.z };
     fx.emit(14, { p: q, r: .3, v: 2, up: .8, life: .9, size: .4, grow: 1.6, c: 0x4a3a24, smoke: true, a: .45, drag: 2 });
