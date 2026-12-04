@@ -8157,25 +8157,25 @@ export function initScene(el, api) {
     fx.glow({ x: p.x, y: 1.5, z: p.z }, R * 1.5, TORN.shimmer, 1, .8);
   }
   function tornLook(p, R, s, el, dt) {
+    const tw = h => .3 + R * .45 * (h / 8) ** .8;
     for (let i = 0; i < 6; i++) {
-      const h = rnd(8), w = .3 + R * .45 * (h / 8) ** .8, a = s * 6 + rnd(TAU), dark = i === 0;
+      const h = rnd(8), w = tw(h), a = s * 6 + rnd(TAU), dark = i === 0;
       fx.emit(1, { p: { x: p.x + Math.cos(a) * w, y: h, z: p.z + Math.sin(a) * w }, dir: V(-Math.sin(a) * 4, 1.5, Math.cos(a) * 4), life: rnd(.5, .8), size: .55 + h * .12, grow: 1.4, c: dark ? TORN.dark : i % 2 ? TORN.dust : TORN.grey, smoke: true, a: dark ? .3 : .22 });
     }
     if (Math.random() < dt * 20) { const a = rnd(TAU), r = R * rnd(.3, 1); fx.emit(1, { p: { x: p.x + Math.cos(a) * r, y: .15, z: p.z + Math.sin(a) * r }, dir: V(-Math.sin(a) * 2, .3, Math.cos(a) * 2), life: 1, size: 1, grow: 1.5, c: TORN.patch, smoke: true, a: .3, flat: true }); }
     const sw = TORN.swirl[el];
-    if (sw) for (let i = 0; i < 3; i++) {
-      const h = rnd(7), w = .3 + R * .45 * (h / 8) ** .8, a = s * 7 + rnd(TAU);
-      fx.emit(1, { p: { x: p.x + Math.cos(a) * w, y: h, z: p.z + Math.sin(a) * w }, dir: V(-Math.sin(a) * 5, 1.5, Math.cos(a) * 5), life: rnd(.5, .65), size: .8, c: sw, c2: TORN.ember[el], k: 1.8 });
-      if (i === 0) fx.emit(1, { p: { x: p.x, y: h, z: p.z }, r: w, dir: V(0, 2, 0), life: rnd(1, 2), size: .06, c: TORN.ember[el], c2: 'white', k: 2.6, drag: .5 });
+    if (sw) {
+      for (let i = 0; i < 3; i++) { const h = rnd(7), w = tw(h), a = s * 7 + rnd(TAU); fx.emit(1, { p: { x: p.x + Math.cos(a) * w, y: h, z: p.z + Math.sin(a) * w }, dir: V(-Math.sin(a) * 5, 1.5, Math.cos(a) * 5), life: rnd(.5, .65), size: .8, c: sw, c2: TORN.ember[el], k: 1.8 }); }
+      const h = rnd(7); fx.emit(1, { p: { x: p.x, y: h, z: p.z }, r: tw(h), dir: V(0, 2, 0), life: rnd(1, 2), size: .06, c: TORN.ember[el], c2: 'white', k: 2.6, drag: .5 });
     }
-    if (el === 'lightning' && Math.random() < dt * 4) { const h = rnd(1, 6), a = rnd(TAU), w = .3 + R * .8 * (h / 8); fx.bolt(V(p.x + Math.cos(a) * w, h, p.z + Math.sin(a) * w), V(p.x + Math.cos(a + 1) * w, h + rnd(-1, 1), p.z + Math.sin(a + 1) * w), TORN.bolt, .15, .03, .3); }
+    if (el === 'lightning' && Math.random() < dt * 4) { const h = rnd(1, 6), a = rnd(TAU), w = tw(h); fx.bolt(V(p.x + Math.cos(a) * w, h, p.z + Math.sin(a) * w), V(p.x + Math.cos(a + 1) * w, h + rnd(-1, 1), p.z + Math.sin(a + 1) * w), TORN.bolt, .15, .03, .3); }
   }
   function tornPull(p, R) {
     fx.ring(p, R * 1.1, R * .2, TORN.wind, 1, { a: .3, k: 1 });
     for (let i = 0; i < 10; i++) { const a = rnd(TAU); fx.emit(1, { p: { x: p.x + Math.cos(a) * R, y: .1, z: p.z + Math.sin(a) * R }, dir: V(-Math.cos(a) * R * 2, .4, -Math.sin(a) * R * 2), life: .5, size: .35, grow: 1.4, c: TORN.pull, smoke: true, a: .4 }); }
   }
   function vortex(S, c, R, dur, o = {}) {   // Tornado: drifts towards the enemies and takes the element of the ground it crosses
-    const g = holder(c), ts = S.dmg?.stats || {}, pull = ts['tornado_pull_strength_%'], DOT = Object.keys(S.dmg?.dot || {}).length > 0; let cur = S, tk = .2, pt = 0;
+    const g = holder(c), ts = S.dmg?.stats || {}, pull = ts['tornado_pull_strength_%'], DOT = Object.keys(S.dmg?.dot || {}).length > 0; let cur = S, tk = .2, pt = 0, gt = 0, pl = 0;
     limit(x => x.vortex && x.name === S.name, ts.number_of_tornados_allowed ?? ts.base_number_of_tornado_shots_allowed);
     // Tornado Shot's: it stays where it lands and Hinders the enemies standing in it; your arrows, spears and bolts that reach
     // it are sucked in and it spits a ring of copies (its number, range and less damage) that are not copied again, up to
@@ -8200,7 +8200,7 @@ export function initScene(el, api) {
         else if (d) { const k = dist(d.pos, p); if (k > .3) { p.x += (d.pos.x - p.x) / k * v * dt; p.z += (d.pos.z - p.z) / k * v * dt; } }
         if (S.P.absorbs) { const A = absorb(cur, p, R), TG = ts['twister_gain_%_elemental_damage_of_corresponding_type']; if (A !== cur) { if (TN) took.push(A.from); cur = TG ? gainAs(cur, A.got, TG) : A; } }
         // Tornado: the absorbed surfaces' debuffs on the enemies inside it (its description), as the ground gives them
-        if (TN && took.length && (e.gt = (e.gt ?? 0) - dt) <= 0) { e.gt = .5; for (const g of took) for (const d of inside(p, R)) inflict(d, GAIL[g.type], g.S || S, 1, g.S?.raw); }
+        if (TN && took.length && (gt -= dt) <= 0) { gt = .5; for (const g of took) for (const d of inside(p, R)) inflict(d, GAIL[g.type], g.S || S, 1, g.S?.raw); }
         if (pull && (pt -= dt) <= 0) { pt = ts.tornado_pull_interval_ms / 1000; for (const d of inside(p, R)) { d.pos.x += (p.x - d.pos.x) * pull / 100; d.pos.z += (p.z - d.pos.z) * pull / 100; } }
         if (DOT) {
           const ph = ts.base_physical_damage_to_deal_per_minute, scale = ph ? (S.dmg.dot.physical || 0) / (ph / 60) : 1, P = { ...cur.P, dur: .25 };
@@ -8209,7 +8209,7 @@ export function initScene(el, api) {
             for (const el of cur.els) if (!S.els.includes(el)) dot(d, { ...cur, P, name: cur.name + el, els: [el], dmg: { ...cur.dmg, dot: { [el]: ts.active_skill_base_elemental_damage_to_deal_per_minute / 60 * scale } } });
           }
         }
-        if (TN && (e.pull = (e.pull ?? 0) - dt) <= 0) { e.pull = 1; tornPull(p, R); }
+        if (TN && (pl -= dt) <= 0) { pl = 1; tornPull(p, R); }
         if ((tk -= dt) <= 0) { tk = DOT ? .4 : o.every || .4; if (!L && !TN) fx.ring(p, R * .3, R, col, .35, { a: .45 }); if (!DOT) area(p, R, { ...cur, self: e }, { mult: o.mult ?? .4 }); }
       } });
   }
