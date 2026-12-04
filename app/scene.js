@@ -11074,9 +11074,9 @@ export function initScene(el, api) {
       const at = S.at || pp, l = dist(at, pp), k = Math.max(0, Math.min(stepR(S), l - meleeR(S))), ux = k && (at.x - pp.x) / l, uz = k && (at.z - pp.z) / l;
       to = { x: pp.x + ux * k, z: pp.z + uz * k };
       if (k > 0) { let rest = k; thing(new THREE.Group(), WS_STEP, { tick: dt => { const m = Math.min(rest, k * dt / WS_STEP); rest -= m; pp.x += ux * m; pp.z += uz * m; } }); }
-      const nova = () => area({ x: pp.x, z: pp.z }, S.A, S);   // its circular slash: everyone around you, where its step ends
+      const o = objs.find(o => o.whirl && !o.lance && !o.dead), NR = S.A + st['sandstorm_swipe_nova_radius_+_per_stage'] * (Math.min(top, (o?.stage ?? 0) + 1) - 1) / 10;
+      const nova = () => area({ x: pp.x, z: pp.z }, NR, S);   // its circular slash: everyone around you, where its step ends, larger per stage
       if (k > 0) later(WS_STEP, nova); else nova();
-      const o = objs.find(o => o.whirl && !o.lance && !o.dead);
       if (o) { o.stage = Math.min(top, o.stage + 1); o.follow = time + WS_STEP; whirlSpawn(to, o.R()); return; }
     }
     const c = lance ? { ...S.at } : { x: pp.x, z: pp.z }, slow = new Map();
@@ -14920,8 +14920,6 @@ export function initScene(el, api) {
     // triggered_by_staggering_palm_on_hit_with_other_skill; hit())
     if (!auto && P.attack && time < me.palm?.until && me.palm.X && S.name !== 'Staggering Palm' && SK.skills[S.name]?.weapons?.includes('Quarterstaves')) S.palmShot = { X: me.palm.X };
     const run = S.name === 'Bind Spectre' ? () => toast(t('{0}: choose its monster in the Skills tab', S.label)) : S.dmg?.cmd && (!P.toggle || tog[S.name]) ? djinnCast : S.name === "Kelari's Malediction" && tog[S.name] ? kmCommand : K[S.kind] || K.area;
-    const WN = S.name === 'Whirling Slash' && objs.find(o => o.whirl && !o.lance && !o.dead), NS = WN && partOf(S, 'WhirlingSlashSandstormPlayer')?.dmg.stats;
-    if (NS) S.A += NS['sandstorm_swipe_nova_radius_+_per_stage'] * (Math.min(NS.sandstorm_swipe_max_stages, WN.stage + 1) - 1) / 10;   // Whirling Slash: its slash larger per stage
     run(S); whirl(S);
     if (!auto) zealotry(S);
     if (archmage(S)) archLook(S);
