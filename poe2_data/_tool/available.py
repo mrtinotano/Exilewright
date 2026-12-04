@@ -494,6 +494,11 @@ for g in sorted(gems, key=lambda g: g['source'] == 'gem_cutting'):   # skills go
     # what the game's skill window shows of each stat set, one tab each: the set's own label (Warcry, Fire...), else
     # its skill's name (Volcanic Eruption), in every language; that skill's types (an attack, triggered...) and use time
     ge_of = {i: x for x in allfx for i in [x['StatSet']] + x['AdditionalStatSets']}
+    # the words of a skill's n-th stat set: its statset_n.csd beside its statset_0 where the game has one (Toxic Domain's
+    # Pustule: statset_1, "Pustule Detonation radius"; Path of Building 2's statDescriptionScope agrees for all 125)
+    def set_csd(c, n):
+        o = re.sub(r'statset_0\.csd$', f'statset_{n}.csd', c)
+        return o if n and o != c and os.path.exists(os.path.join(ROOT, 'files', o)) else c
     def tab(i):
         x, L = ge_of[i], ss_tab[i]['Label']
         name = {}
@@ -503,7 +508,7 @@ for g in sorted(gems, key=lambda g: g['source'] == 'gem_cutting'):   # skills go
         A = x['ActiveSkill'] if x is not e and x['ActiveSkill'] is not None and active_skills[x['ActiveSkill']]['Description'] else None   # a skill of its own: what it does (the gem's own is the gem's)
         return {**name, **({'description': active_skills[A]['Description'], **tr(active_skills_tr, A, 'Description', 'description', keep=True)} if A is not None else {}),
                 'types': types(active_skills[x['ActiveSkill']]['ActiveSkillTypes']) if x['ActiveSkill'] is not None else [], 'cast_time_ms': x['CastTime'],
-                **({'csd': c.lower()} if x['ActiveSkill'] is not None and 'specific_skill' in (c := active_skills[x['ActiveSkill']]['StatDescription'] or '').lower() else {})}   # its own words (char_panel.json skill_own)
+                **({'csd': set_csd(c.lower(), ([x['StatSet']] + x['AdditionalStatSets']).index(i))} if x['ActiveSkill'] is not None and 'specific_skill' in (c := active_skills[x['ActiveSkill']]['StatDescription'] or '').lower() else {})}   # its own words (char_panel.json skill_own)
     # the skill whose damage the gem's numbers are when it is not the gem's own (Ancestral Cry's Volcanic Steps, Temper
     # Weapon's Combust): its tab, types and use time
     hit_set = next((i for i in sets if not idle(i)), None)

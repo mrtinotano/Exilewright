@@ -3884,7 +3884,7 @@
       "ConsumesRage"
      ],
      "cast_time_ms": 1400,
-     "csd": "data/statdescriptions/specific_skill_stat_descriptions/molten_crash/statset_0.csd"
+     "csd": "data/statdescriptions/specific_skill_stat_descriptions/molten_crash/statset_1.csd"
     }
    },
    "meta_support": null,
@@ -4146,7 +4146,7 @@
       "TargetsDestructibleCorpses"
      ],
      "cast_time_ms": 800,
-     "csd": "data/statdescriptions/specific_skill_stat_descriptions/volatile_dead/statset_0.csd"
+     "csd": "data/statdescriptions/specific_skill_stat_descriptions/volatile_dead/statset_1.csd"
     },
     "VolatileDeadIgniteAuraPlayer": {
      "constant": {
@@ -4341,7 +4341,7 @@
       "TargetsDestructibleCorpses"
      ],
      "cast_time_ms": 800,
-     "csd": "data/statdescriptions/specific_skill_stat_descriptions/volatile_dead/statset_0.csd"
+     "csd": "data/statdescriptions/specific_skill_stat_descriptions/volatile_dead/statset_2.csd"
     }
    },
    "meta_support": null,
@@ -6906,7 +6906,7 @@
       "Travel"
      ],
      "cast_time_ms": 1000,
-     "csd": "data/statdescriptions/specific_skill_stat_descriptions/righteous_descent/statset_0.csd"
+     "csd": "data/statdescriptions/specific_skill_stat_descriptions/righteous_descent/statset_1.csd"
     }
    },
    "meta_support": null,
@@ -9118,7 +9118,7 @@
       "Palm"
      ],
      "cast_time_ms": 1000,
-     "csd": "data/statdescriptions/specific_skill_stat_descriptions/crushing_fear/statset_0.csd"
+     "csd": "data/statdescriptions/specific_skill_stat_descriptions/crushing_fear/statset_1.csd"
     }
    },
    "meta_support": null,
@@ -11287,7 +11287,7 @@
       "Unleashable"
      ],
      "cast_time_ms": 800,
-     "csd": "data/statdescriptions/specific_skill_stat_descriptions/solar_orb/statset_0.csd"
+     "csd": "data/statdescriptions/specific_skill_stat_descriptions/solar_orb/statset_1.csd"
     }
    },
    "meta_support": null,
@@ -12002,7 +12002,7 @@
       "InbuiltTrigger"
      ],
      "cast_time_ms": 800,
-     "csd": "data/statdescriptions/specific_skill_stat_descriptions/corpse_cloud/statset_0.csd"
+     "csd": "data/statdescriptions/specific_skill_stat_descriptions/corpse_cloud/statset_1.csd"
     }
    },
    "meta_support": null,
@@ -25799,7 +25799,7 @@
       "AttackInPlace"
      ],
      "cast_time_ms": 0,
-     "csd": "data/statdescriptions/specific_skill_stat_descriptions/elemental_expression/statset_0.csd"
+     "csd": "data/statdescriptions/specific_skill_stat_descriptions/elemental_expression/statset_1.csd"
     },
     "ElementalExpressionColdPlayer": {
      "constant": {
@@ -25995,7 +25995,7 @@
       "AttackInPlace"
      ],
      "cast_time_ms": 0,
-     "csd": "data/statdescriptions/specific_skill_stat_descriptions/elemental_expression/statset_0.csd"
+     "csd": "data/statdescriptions/specific_skill_stat_descriptions/elemental_expression/statset_2.csd"
     },
     "ElementalExpressionLightningPlayer": {
      "constant": {
@@ -26190,7 +26190,7 @@
       "AttackInPlace"
      ],
      "cast_time_ms": 0,
-     "csd": "data/statdescriptions/specific_skill_stat_descriptions/elemental_expression/statset_0.csd"
+     "csd": "data/statdescriptions/specific_skill_stat_descriptions/elemental_expression/statset_3.csd"
     }
    },
    "meta_support": null,
@@ -28002,7 +28002,7 @@
       "Totemable"
      ],
      "cast_time_ms": 400,
-     "csd": "data/statdescriptions/specific_skill_stat_descriptions/ember_fusillade/statset_0.csd"
+     "csd": "data/statdescriptions/specific_skill_stat_descriptions/ember_fusillade/statset_2.csd"
     }
    },
    "meta_support": null,
@@ -28670,7 +28670,7 @@
       "UsableWhileMoving"
      ],
      "cast_time_ms": 700,
-     "csd": "data/statdescriptions/specific_skill_stat_descriptions/spark/statset_0.csd"
+     "csd": "data/statdescriptions/specific_skill_stat_descriptions/spark/statset_1.csd"
     }
    },
    "meta_support": null,
@@ -29484,7 +29484,7 @@
      "AttackInPlace"
     ],
     "cast_time_ms": 0,
-    "csd": "data/statdescriptions/specific_skill_stat_descriptions/herald_of_thunder/statset_0.csd",
+    "csd": "data/statdescriptions/specific_skill_stat_descriptions/herald_of_thunder/statset_1.csd",
     "radius": 10
    },
    "tab": {
@@ -34493,7 +34493,7 @@
      "AttackInPlace"
     ],
     "cast_time_ms": 0,
-    "csd": "data/statdescriptions/specific_skill_stat_descriptions/crackling_palm/statset_0.csd",
+    "csd": "data/statdescriptions/specific_skill_stat_descriptions/crackling_palm/statset_1.csd",
     "radius": 14
    },
    "tab": {
@@ -38506,7 +38506,7 @@
       "Duration"
      ],
      "cast_time_ms": 1000,
-     "csd": "data/statdescriptions/specific_skill_stat_descriptions/starborn_onslaught/statset_0.csd"
+     "csd": "data/statdescriptions/specific_skill_stat_descriptions/starborn_onslaught/statset_1.csd"
     }
    },
    "meta_support": null,
@@ -43669,7 +43669,7 @@
      "AttackInPlace"
     ],
     "cast_time_ms": 0,
-    "csd": "data/statdescriptions/specific_skill_stat_descriptions/gelid_palm/statset_0.csd",
+    "csd": "data/statdescriptions/specific_skill_stat_descriptions/gelid_palm/statset_1.csd",
     "radius": 18
    },
    "tab": {
@@ -44989,7 +44989,7 @@
       "UsableWhileMoving"
      ],
      "cast_time_ms": 650,
-     "csd": "data/statdescriptions/specific_skill_stat_descriptions/detonate_living/statset_0.csd"
+     "csd": "data/statdescriptions/specific_skill_stat_descriptions/detonate_living/statset_1.csd"
     }
    },
    "meta_support": null,
@@ -45763,7 +45763,7 @@
       "TargetsDestructibleCorpses"
      ],
      "cast_time_ms": 750,
-     "csd": "data/statdescriptions/specific_skill_stat_descriptions/bitter_dead/statset_0.csd"
+     "csd": "data/statdescriptions/specific_skill_stat_descriptions/bitter_dead/statset_1.csd"
     },
     "BitterDeadChillAuraPlayer": {
      "constant": {
@@ -45958,7 +45958,7 @@
       "TargetsDestructibleCorpses"
      ],
      "cast_time_ms": 750,
-     "csd": "data/statdescriptions/specific_skill_stat_descriptions/bitter_dead/statset_0.csd"
+     "csd": "data/statdescriptions/specific_skill_stat_descriptions/bitter_dead/statset_2.csd"
     },
     "BitterDeadRuneAuraPlayer": {
      "constant": {
@@ -46115,7 +46115,7 @@
       "TargetsDestructibleCorpses"
      ],
      "cast_time_ms": 750,
-     "csd": "data/statdescriptions/specific_skill_stat_descriptions/bitter_dead/statset_0.csd"
+     "csd": "data/statdescriptions/specific_skill_stat_descriptions/bitter_dead/statset_3.csd"
     }
    },
    "meta_support": null,
@@ -46931,7 +46931,7 @@
       "Triggerable"
      ],
      "cast_time_ms": 700,
-     "csd": "data/statdescriptions/specific_skill_stat_descriptions/grim_pillars/statset_0.csd"
+     "csd": "data/statdescriptions/specific_skill_stat_descriptions/grim_pillars/statset_1.csd"
     }
    },
    "meta_support": null,
@@ -48618,7 +48618,7 @@
      "UsableWhileShapeshifted"
     ],
     "cast_time_ms": 1000,
-    "csd": "data/statdescriptions/specific_skill_stat_descriptions/conductive_runes/statset_0.csd",
+    "csd": "data/statdescriptions/specific_skill_stat_descriptions/conductive_runes/statset_1.csd",
     "radius": 14
    },
    "tab": {
@@ -50534,7 +50534,7 @@
       "Damage"
      ],
      "cast_time_ms": 0,
-     "csd": "data/statdescriptions/specific_skill_stat_descriptions/explosive_transmutation/statset_0.csd"
+     "csd": "data/statdescriptions/specific_skill_stat_descriptions/explosive_transmutation/statset_1.csd"
     },
     "ExplosiveTransmutationFirePlayer": {
      "constant": {
@@ -50728,7 +50728,7 @@
       "Damage"
      ],
      "cast_time_ms": 0,
-     "csd": "data/statdescriptions/specific_skill_stat_descriptions/explosive_transmutation/statset_0.csd"
+     "csd": "data/statdescriptions/specific_skill_stat_descriptions/explosive_transmutation/statset_2.csd"
     },
     "ExplosiveTransmutationLightningPlayer": {
      "constant": {
@@ -50922,7 +50922,7 @@
       "Damage"
      ],
      "cast_time_ms": 0,
-     "csd": "data/statdescriptions/specific_skill_stat_descriptions/explosive_transmutation/statset_0.csd"
+     "csd": "data/statdescriptions/specific_skill_stat_descriptions/explosive_transmutation/statset_3.csd"
     },
     "ExplosiveTransmutationChaosPlayer": {
      "constant": {
@@ -51116,7 +51116,7 @@
       "Damage"
      ],
      "cast_time_ms": 0,
-     "csd": "data/statdescriptions/specific_skill_stat_descriptions/explosive_transmutation/statset_0.csd"
+     "csd": "data/statdescriptions/specific_skill_stat_descriptions/explosive_transmutation/statset_4.csd"
     }
    },
    "hit": {
@@ -52741,7 +52741,7 @@
       "CreatesGroundEffect"
      ],
      "cast_time_ms": 1000,
-     "csd": "data/statdescriptions/specific_skill_stat_descriptions/ice_nova/statset_0.csd"
+     "csd": "data/statdescriptions/specific_skill_stat_descriptions/ice_nova/statset_2.csd"
     }
    },
    "meta_support": null,
@@ -55768,7 +55768,7 @@
       "ToggleSpawnedObjectTargetable_DefaultOff"
      ],
      "cast_time_ms": 800,
-     "csd": "data/statdescriptions/specific_skill_stat_descriptions/frost_wall_new/statset_0.csd"
+     "csd": "data/statdescriptions/specific_skill_stat_descriptions/frost_wall_new/statset_1.csd"
     }
    },
    "meta_support": null,
@@ -58979,7 +58979,7 @@
       "Storm"
      ],
      "cast_time_ms": 1400,
-     "csd": "data/statdescriptions/specific_skill_stat_descriptions/firestorm/statset_0.csd"
+     "csd": "data/statdescriptions/specific_skill_stat_descriptions/firestorm/statset_1.csd"
     },
     "FirestormLightningInfusionPlayer": {
      "constant": {
@@ -59178,7 +59178,7 @@
       "Storm"
      ],
      "cast_time_ms": 1400,
-     "csd": "data/statdescriptions/specific_skill_stat_descriptions/firestorm/statset_0.csd"
+     "csd": "data/statdescriptions/specific_skill_stat_descriptions/firestorm/statset_2.csd"
     }
    },
    "meta_support": null,
@@ -62156,7 +62156,7 @@
       "DamageOverTime"
      ],
      "cast_time_ms": 250,
-     "csd": "data/statdescriptions/specific_skill_stat_descriptions/incinerate_player/statset_0.csd"
+     "csd": "data/statdescriptions/specific_skill_stat_descriptions/incinerate_player/statset_1.csd"
     }
    },
    "meta_support": null,
@@ -63366,7 +63366,7 @@
       "Duration"
      ],
      "cast_time_ms": 1000,
-     "csd": "data/statdescriptions/specific_skill_stat_descriptions/ball_lightning/statset_0.csd"
+     "csd": "data/statdescriptions/specific_skill_stat_descriptions/ball_lightning/statset_1.csd"
     },
     "BallLightningIgnitedGround": {
      "constant": {
@@ -63566,7 +63566,7 @@
       "Duration"
      ],
      "cast_time_ms": 1000,
-     "csd": "data/statdescriptions/specific_skill_stat_descriptions/ball_lightning/statset_0.csd"
+     "csd": "data/statdescriptions/specific_skill_stat_descriptions/ball_lightning/statset_2.csd"
     }
    },
    "meta_support": null,
@@ -66592,7 +66592,7 @@
       "Limit"
      ],
      "cast_time_ms": 1000,
-     "csd": "data/statdescriptions/specific_skill_stat_descriptions/earthquake/statset_0.csd"
+     "csd": "data/statdescriptions/specific_skill_stat_descriptions/earthquake/statset_1.csd"
     }
    },
    "meta_support": null,
@@ -67860,7 +67860,7 @@
       "Duration"
      ],
      "cast_time_ms": 1000,
-     "csd": "data/statdescriptions/specific_skill_stat_descriptions/new_sunder/statset_0.csd"
+     "csd": "data/statdescriptions/specific_skill_stat_descriptions/new_sunder/statset_1.csd"
     }
    },
    "meta_support": null,
@@ -71987,7 +71987,7 @@
       "Limit"
      ],
      "cast_time_ms": 1000,
-     "csd": "data/statdescriptions/specific_skill_stat_descriptions/earthshatter/statset_0.csd"
+     "csd": "data/statdescriptions/specific_skill_stat_descriptions/earthshatter/statset_1.csd"
     }
    },
    "meta_support": null,
@@ -77618,7 +77618,7 @@
      "AttackInPlace"
     ],
     "cast_time_ms": 1000,
-    "csd": "data/statdescriptions/specific_skill_stat_descriptions/spearfield/statset_0.csd"
+    "csd": "data/statdescriptions/specific_skill_stat_descriptions/spearfield/statset_1.csd"
    },
    "tab": {
     "label": "Spearfield",
@@ -78121,7 +78121,7 @@
       "MirageArcherCanUse"
      ],
      "cast_time_ms": 1000,
-     "csd": "data/statdescriptions/specific_skill_stat_descriptions/lightning_spear/statset_0.csd"
+     "csd": "data/statdescriptions/specific_skill_stat_descriptions/lightning_spear/statset_1.csd"
     }
    },
    "meta_support": null,
@@ -78685,7 +78685,7 @@
       "MirageArcherCanUse"
      ],
      "cast_time_ms": 1000,
-     "csd": "data/statdescriptions/specific_skill_stat_descriptions/glacial_lance/statset_0.csd"
+     "csd": "data/statdescriptions/specific_skill_stat_descriptions/glacial_lance/statset_1.csd"
     }
    },
    "meta_support": null,
@@ -84999,7 +84999,7 @@
       "GamepadDeflectable"
      ],
      "cast_time_ms": 800,
-     "csd": "data/statdescriptions/specific_skill_stat_descriptions/volcano/statset_0.csd"
+     "csd": "data/statdescriptions/specific_skill_stat_descriptions/volcano/statset_1.csd"
     },
     "VolcanoSlamPlayer": {
      "constant": {
@@ -85237,7 +85237,7 @@
       "GamepadDeflectable"
      ],
      "cast_time_ms": 800,
-     "csd": "data/statdescriptions/specific_skill_stat_descriptions/volcano/statset_0.csd"
+     "csd": "data/statdescriptions/specific_skill_stat_descriptions/volcano/statset_2.csd"
     }
    },
    "meta_support": null,
@@ -91769,7 +91769,7 @@
       "MirageArcherCanUse"
      ],
      "cast_time_ms": 1000,
-     "csd": "data/statdescriptions/specific_skill_stat_descriptions/toxic_grenade/statset_0.csd"
+     "csd": "data/statdescriptions/specific_skill_stat_descriptions/toxic_grenade/statset_1.csd"
     },
     "ToxicGrenadeCloudExplosionPlayer": {
      "constant": {
@@ -91926,7 +91926,7 @@
       "MirageArcherCanUse"
      ],
      "cast_time_ms": 1000,
-     "csd": "data/statdescriptions/specific_skill_stat_descriptions/toxic_grenade/statset_0.csd"
+     "csd": "data/statdescriptions/specific_skill_stat_descriptions/toxic_grenade/statset_2.csd"
     }
    },
    "meta_support": null,
@@ -95078,7 +95078,7 @@
       "SpecialAncestralBoost"
      ],
      "cast_time_ms": 1000,
-     "csd": "data/statdescriptions/specific_skill_stat_descriptions/tempest_bell/statset_0.csd"
+     "csd": "data/statdescriptions/specific_skill_stat_descriptions/tempest_bell/statset_2.csd"
     }
    },
    "hit": {
@@ -95110,7 +95110,7 @@
      "SpecialAncestralBoost"
     ],
     "cast_time_ms": 1000,
-    "csd": "data/statdescriptions/specific_skill_stat_descriptions/tempest_bell/statset_0.csd",
+    "csd": "data/statdescriptions/specific_skill_stat_descriptions/tempest_bell/statset_1.csd",
     "radius": 21
    },
    "tab": {
@@ -95561,7 +95561,7 @@
      "Limit"
     ],
     "cast_time_ms": 1000,
-    "csd": "data/statdescriptions/specific_skill_stat_descriptions/frozen_locus/statset_0.csd",
+    "csd": "data/statdescriptions/specific_skill_stat_descriptions/frozen_locus/statset_1.csd",
     "radius": 34
    },
    "tab": {
@@ -96101,7 +96101,7 @@
       "Totemable"
      ],
      "cast_time_ms": 125,
-     "csd": "data/statdescriptions/specific_skill_stat_descriptions/bonestorm/statset_0.csd"
+     "csd": "data/statdescriptions/specific_skill_stat_descriptions/bonestorm/statset_1.csd"
     }
    },
    "meta_support": null,
@@ -98309,7 +98309,7 @@
       "MirageArcherCanUse"
      ],
      "cast_time_ms": 1000,
-     "csd": "data/statdescriptions/specific_skill_stat_descriptions/toxic_growth/statset_0.csd"
+     "csd": "data/statdescriptions/specific_skill_stat_descriptions/toxic_growth/statset_1.csd"
     }
    },
    "meta_support": null,
@@ -99564,7 +99564,7 @@
       "SkillConsumesFreeze"
      ],
      "cast_time_ms": 1000,
-     "csd": "data/statdescriptions/specific_skill_stat_descriptions/snipe/statset_0.csd"
+     "csd": "data/statdescriptions/specific_skill_stat_descriptions/snipe/statset_1.csd"
     },
     "SnipeFrozenExplosionPlayer": {
      "constant": {
@@ -99758,7 +99758,7 @@
       "SkillConsumesFreeze"
      ],
      "cast_time_ms": 1000,
-     "csd": "data/statdescriptions/specific_skill_stat_descriptions/snipe/statset_0.csd"
+     "csd": "data/statdescriptions/specific_skill_stat_descriptions/snipe/statset_2.csd"
     }
    },
    "meta_support": null,
@@ -100229,7 +100229,7 @@
       "MirageArcherCanUse"
      ],
      "cast_time_ms": 1000,
-     "csd": "data/statdescriptions/specific_skill_stat_descriptions/gas_arrow/statset_0.csd"
+     "csd": "data/statdescriptions/specific_skill_stat_descriptions/gas_arrow/statset_1.csd"
     },
     "GasArrowGasExplosionPlayer": {
      "constant": {
@@ -100386,7 +100386,7 @@
       "MirageArcherCanUse"
      ],
      "cast_time_ms": 1000,
-     "csd": "data/statdescriptions/specific_skill_stat_descriptions/gas_arrow/statset_0.csd"
+     "csd": "data/statdescriptions/specific_skill_stat_descriptions/gas_arrow/statset_2.csd"
     }
    },
    "meta_support": null,
@@ -103908,7 +103908,7 @@
       "MirageArcherCanUse"
      ],
      "cast_time_ms": 1000,
-     "csd": "data/statdescriptions/specific_skill_stat_descriptions/vine_arrow/statset_0.csd"
+     "csd": "data/statdescriptions/specific_skill_stat_descriptions/vine_arrow/statset_1.csd"
     }
    },
    "meta_support": null,
@@ -105110,7 +105110,7 @@
       "MirageArcherCanUse"
      ],
      "cast_time_ms": 1000,
-     "csd": "data/statdescriptions/specific_skill_stat_descriptions/explosive_spear/statset_0.csd"
+     "csd": "data/statdescriptions/specific_skill_stat_descriptions/explosive_spear/statset_1.csd"
     },
     "ExplosiveSpearInfusedExplodePlayer": {
      "constant": {
@@ -105315,7 +105315,7 @@
       "MirageArcherCanUse"
      ],
      "cast_time_ms": 1000,
-     "csd": "data/statdescriptions/specific_skill_stat_descriptions/explosive_spear/statset_0.csd"
+     "csd": "data/statdescriptions/specific_skill_stat_descriptions/explosive_spear/statset_2.csd"
     }
    },
    "meta_support": null,
@@ -108455,7 +108455,7 @@
       "RangedAttack"
      ],
      "cast_time_ms": 1000,
-     "csd": "data/statdescriptions/specific_skill_stat_descriptions/molten_blast/statset_0.csd"
+     "csd": "data/statdescriptions/specific_skill_stat_descriptions/molten_blast/statset_1.csd"
     }
    },
    "meta_support": null,
@@ -109598,7 +109598,7 @@
       "Totemable"
      ],
      "cast_time_ms": 1000,
-     "csd": "data/statdescriptions/specific_skill_stat_descriptions/stampede/statset_0.csd"
+     "csd": "data/statdescriptions/specific_skill_stat_descriptions/stampede/statset_1.csd"
     },
     "StampedeEruptionPlayer": {
      "constant": {
@@ -109668,7 +109668,7 @@
       "Totemable"
      ],
      "cast_time_ms": 1000,
-     "csd": "data/statdescriptions/specific_skill_stat_descriptions/stampede/statset_0.csd"
+     "csd": "data/statdescriptions/specific_skill_stat_descriptions/stampede/statset_2.csd"
     }
    },
    "meta_support": null,
@@ -111664,7 +111664,7 @@
       "MirageArcherCanUse"
      ],
      "cast_time_ms": 1000,
-     "csd": "data/statdescriptions/specific_skill_stat_descriptions/fragmentation_rounds/statset_0.csd"
+     "csd": "data/statdescriptions/specific_skill_stat_descriptions/fragmentation_rounds/statset_1.csd"
     }
    },
    "hit": {
@@ -117511,7 +117511,7 @@
       "MirageArcherCanUse"
      ],
      "cast_time_ms": 1000,
-     "csd": "data/statdescriptions/specific_skill_stat_descriptions/stormblast_bolts/statset_0.csd"
+     "csd": "data/statdescriptions/specific_skill_stat_descriptions/stormblast_bolts/statset_1.csd"
     }
    },
    "hit": {
@@ -119046,7 +119046,7 @@
       "ObjectDurability"
      ],
      "cast_time_ms": 1000,
-     "csd": "data/statdescriptions/specific_skill_stat_descriptions/shockchain_arrow/statset_0.csd"
+     "csd": "data/statdescriptions/specific_skill_stat_descriptions/shockchain_arrow/statset_1.csd"
     }
    },
    "meta_support": null,
@@ -119397,7 +119397,7 @@
       "Duration"
      ],
      "cast_time_ms": 1000,
-     "csd": "data/statdescriptions/specific_skill_stat_descriptions/vaulting_impact/statset_0.csd"
+     "csd": "data/statdescriptions/specific_skill_stat_descriptions/vaulting_impact/statset_1.csd"
     }
    },
    "meta_support": null,
@@ -124510,7 +124510,7 @@
       "Wind"
      ],
      "cast_time_ms": 1000,
-     "csd": "data/statdescriptions/specific_skill_stat_descriptions/tornado_shot/statset_0.csd"
+     "csd": "data/statdescriptions/specific_skill_stat_descriptions/tornado_shot/statset_1.csd"
     }
    },
    "meta_support": null,
@@ -126413,7 +126413,7 @@
       "MirageArcherCanUse"
      ],
      "cast_time_ms": 1000,
-     "csd": "data/statdescriptions/specific_skill_stat_descriptions/magnetic_salvo/statset_0.csd"
+     "csd": "data/statdescriptions/specific_skill_stat_descriptions/magnetic_salvo/statset_1.csd"
     }
    },
    "meta_support": null,
@@ -128496,7 +128496,7 @@
       "CannotSpiritStrike"
      ],
      "cast_time_ms": 1000,
-     "csd": "data/statdescriptions/specific_skill_stat_descriptions/gathering_storm/statset_0.csd"
+     "csd": "data/statdescriptions/specific_skill_stat_descriptions/gathering_storm/statset_1.csd"
     },
     "GatheringStormExplodePlayer": {
      "constant": {
@@ -128648,7 +128648,7 @@
       "CannotSpiritStrike"
      ],
      "cast_time_ms": 1000,
-     "csd": "data/statdescriptions/specific_skill_stat_descriptions/gathering_storm/statset_0.csd"
+     "csd": "data/statdescriptions/specific_skill_stat_descriptions/gathering_storm/statset_2.csd"
     },
     "GatheringStormExplodeBetterPlayer": {
      "constant": {
@@ -128801,7 +128801,7 @@
       "CannotSpiritStrike"
      ],
      "cast_time_ms": 1000,
-     "csd": "data/statdescriptions/specific_skill_stat_descriptions/gathering_storm/statset_0.csd"
+     "csd": "data/statdescriptions/specific_skill_stat_descriptions/gathering_storm/statset_3.csd"
     }
    },
    "meta_support": null,
@@ -134333,7 +134333,7 @@
       "Wind"
      ],
      "cast_time_ms": 1000,
-     "csd": "data/statdescriptions/specific_skill_stat_descriptions/wind_serpents_fury/statset_0.csd"
+     "csd": "data/statdescriptions/specific_skill_stat_descriptions/wind_serpents_fury/statset_1.csd"
     }
    },
    "meta_support": null,
@@ -135811,7 +135811,7 @@
       "HasUsageCondition"
      ],
      "cast_time_ms": 1000,
-     "csd": "data/statdescriptions/specific_skill_stat_descriptions/spear_of_solaris/statset_0.csd"
+     "csd": "data/statdescriptions/specific_skill_stat_descriptions/spear_of_solaris/statset_1.csd"
     },
     "SpearOfSolarisGroundPlayer": {
      "constant": {
@@ -135966,7 +135966,7 @@
       "HasUsageCondition"
      ],
      "cast_time_ms": 1000,
-     "csd": "data/statdescriptions/specific_skill_stat_descriptions/spear_of_solaris/statset_0.csd"
+     "csd": "data/statdescriptions/specific_skill_stat_descriptions/spear_of_solaris/statset_2.csd"
     }
    },
    "meta_support": null,
@@ -136455,7 +136455,7 @@
       "MirageArcherCanUse"
      ],
      "cast_time_ms": 1000,
-     "csd": "data/statdescriptions/specific_skill_stat_descriptions/storm_lance/statset_0.csd"
+     "csd": "data/statdescriptions/specific_skill_stat_descriptions/storm_lance/statset_1.csd"
     },
     "StormLanceBeamPlayer": {
      "constant": {
@@ -136655,7 +136655,7 @@
       "MirageArcherCanUse"
      ],
      "cast_time_ms": 1000,
-     "csd": "data/statdescriptions/specific_skill_stat_descriptions/storm_lance/statset_0.csd"
+     "csd": "data/statdescriptions/specific_skill_stat_descriptions/storm_lance/statset_2.csd"
     },
     "StormLanceDetonatedBeamPlayer": {
      "constant": {
@@ -136814,7 +136814,7 @@
       "MirageArcherCanUse"
      ],
      "cast_time_ms": 1000,
-     "csd": "data/statdescriptions/specific_skill_stat_descriptions/storm_lance/statset_0.csd"
+     "csd": "data/statdescriptions/specific_skill_stat_descriptions/storm_lance/statset_3.csd"
     }
    },
    "meta_support": null,
@@ -137283,7 +137283,7 @@
       "SkillConsumesShock"
      ],
      "cast_time_ms": 1000,
-     "csd": "data/statdescriptions/specific_skill_stat_descriptions/elemental_sundering/statset_0.csd"
+     "csd": "data/statdescriptions/specific_skill_stat_descriptions/elemental_sundering/statset_2.csd"
     },
     "ElementalSunderingLightningPlayer": {
      "constant": {
@@ -137436,7 +137436,7 @@
       "SkillConsumesShock"
      ],
      "cast_time_ms": 1000,
-     "csd": "data/statdescriptions/specific_skill_stat_descriptions/elemental_sundering/statset_0.csd"
+     "csd": "data/statdescriptions/specific_skill_stat_descriptions/elemental_sundering/statset_3.csd"
     }
    },
    "hit": {
@@ -137464,7 +137464,7 @@
      "SkillConsumesShock"
     ],
     "cast_time_ms": 1000,
-    "csd": "data/statdescriptions/specific_skill_stat_descriptions/elemental_sundering/statset_0.csd",
+    "csd": "data/statdescriptions/specific_skill_stat_descriptions/elemental_sundering/statset_1.csd",
     "radius": 16
    },
    "tab": {
@@ -138636,7 +138636,7 @@
       "Triggerable"
      ],
      "cast_time_ms": 500,
-     "csd": "data/statdescriptions/specific_skill_stat_descriptions/wing_blast/statset_0.csd"
+     "csd": "data/statdescriptions/specific_skill_stat_descriptions/wing_blast/statset_1.csd"
     }
    },
    "meta_support": null,
@@ -139154,7 +139154,7 @@
       "Sustained"
      ],
      "cast_time_ms": 1000,
-     "csd": "data/statdescriptions/specific_skill_stat_descriptions/oil_barrage/statset_0.csd"
+     "csd": "data/statdescriptions/specific_skill_stat_descriptions/oil_barrage/statset_2.csd"
     }
    },
    "meta_support": null,
@@ -140383,7 +140383,7 @@
       "Nature"
      ],
      "cast_time_ms": 900,
-     "csd": "data/statdescriptions/specific_skill_stat_descriptions/entangle/statset_0.csd"
+     "csd": "data/statdescriptions/specific_skill_stat_descriptions/entangle/statset_1.csd"
     }
    },
    "meta_support": null,
@@ -144079,7 +144079,7 @@
       "CanCreateStoneElementals"
      ],
      "cast_time_ms": 1000,
-     "csd": "data/statdescriptions/specific_skill_stat_descriptions/forge_hammer/statset_0.csd"
+     "csd": "data/statdescriptions/specific_skill_stat_descriptions/forge_hammer/statset_1.csd"
     },
     "ForgeHammerRecallPlayer": {
      "constant": {
@@ -144232,7 +144232,7 @@
       "CanCreateStoneElementals"
      ],
      "cast_time_ms": 1000,
-     "csd": "data/statdescriptions/specific_skill_stat_descriptions/forge_hammer/statset_0.csd"
+     "csd": "data/statdescriptions/specific_skill_stat_descriptions/forge_hammer/statset_2.csd"
     }
    },
    "meta_support": null,
@@ -145674,7 +145674,7 @@
      "Plant"
     ],
     "cast_time_ms": 1000,
-    "csd": "data/statdescriptions/specific_skill_stat_descriptions/toxic_domain/statset_0.csd",
+    "csd": "data/statdescriptions/specific_skill_stat_descriptions/toxic_domain/statset_1.csd",
     "radius": 16
    },
    "tab": {
@@ -146746,7 +146746,7 @@
       "Totemable"
      ],
      "cast_time_ms": 800,
-     "csd": "data/statdescriptions/specific_skill_stat_descriptions/frost_darts/statset_0.csd"
+     "csd": "data/statdescriptions/specific_skill_stat_descriptions/frost_darts/statset_1.csd"
     },
     "FrostDartsIceMortarPlayer": {
      "constant": {
@@ -146939,7 +146939,7 @@
       "Totemable"
      ],
      "cast_time_ms": 800,
-     "csd": "data/statdescriptions/specific_skill_stat_descriptions/frost_darts/statset_0.csd"
+     "csd": "data/statdescriptions/specific_skill_stat_descriptions/frost_darts/statset_2.csd"
     }
    },
    "meta_support": null,
