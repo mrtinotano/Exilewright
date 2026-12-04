@@ -15772,10 +15772,14 @@ export function initScene(el, api) {
   // Temporal Chains' (temporal_chains_aoe.ao, synchronisation_surge_wave.ao, orbs/temporal_chains.ao; its tutorial video):
   // as Enfeeble's, in its blue-violet: its runes (temporalchains_area, temporalchains: base rune 1.5 / 1.25 / 5), its ring
   // (4 / 3 / 15), sparkles (2.37 / 4.19 / 8), its orb (2.15 / 4 / 8) and its surge (synchronisation_wave 0.85 / 0.89 / 1)
+  // Vulnerability's (vulnerability_aoe.ao, vulnerability_surge_wave.ao, orbs/vulnerability.ao; its tutorial video): as
+  // Enfeeble's, in its red: its runes (vulnerability_area, vulnerability: base rune 6 / 1 / 1), its ring (15 / 1 / 1),
+  // sparkles (8 / 1.5 / 1.5), its orb (8 / 0.15 / 0.15) and its surge (vulnerability_wave 1 / 0.5 / 0.5)
   const CURSE_LOOK = { Despair: { rune: 'despair', ring: 0x4412ff, spark: 0x3928ff, orb: 0x7020ff, wave: 0xcc99ff },
     Enfeeble: { rune: 'enfeeble', tint: 0xb7ff55, ring: 0xa4ff12, spark: 0xccff33, orb: 0xdfff40, wave: 0xdfffbf },
     'Elemental Weakness': { rune: 'elementalweakness', area: 'eleweakness_area', tint: 0xffffff, ring: 0x1a40ff, orb: 0xff1f01, glow: 0x5966cc, sym: 0xffffff, wave: 0xff9466 },
-    'Temporal Chains': { rune: 'temporalchains', tint: 0x4d40ff, ring: 0x4433ff, spark: 0x4b85ff, orb: 0x4480ff, wave: 0xd9e3ff } };
+    'Temporal Chains': { rune: 'temporalchains', tint: 0x4d40ff, ring: 0x4433ff, spark: 0x4b85ff, orb: 0x4480ff, wave: 0xd9e3ff },
+    Vulnerability: { rune: 'vulnerability', tint: 0xff7171, ring: 0xff4949, spark: 0xff7878, orb: 0xff2525, wave: 0xffbcbc } };
   // Repulsion's look (runicsupports/markofrepulsion; no video): cast, your hand flashes blue with sparks and strings
   // (onact.pet: 24 strings for 0.3-0.8 s, 16 sparks for 0.5-1.25 s, a wave for 0.25 s); its area a Verisium rune on the
   // ground for its delay (AOE_Doom: aoe_doom_ground, maskedrunerarepower) with embers, runes and ribbons rising off it
