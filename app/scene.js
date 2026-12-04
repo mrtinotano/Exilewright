@@ -986,6 +986,21 @@ export function initScene(el, api) {
     fx.emit(10, { p: q, r: R * .4, v: 3, up: 4, life: rnd(.4, 1), size: .09, c: STS.rock, c2: STS.dust, g: 14, drag: .4, k: 1 });
     shake = Math.max(shake, Math.min(.4, R * .15));
   }
+  // Sunder's (shockwave_slam_02): at the slam shockwave_start.ao (start.pet: a wave line for 0.3 s, a warped sphere for
+  // 0.3 s, a glow for 0.4 s and dust for 1 s, Dirt_Charge and dirt_alphatest); each step of its wave sunder_1..4.ao, the
+  // same midline + box as Smash to Smithereens' (smashLook); each shockwave pulse.ao (pusle.pet: a ring for 0.5 s, a
+  // shockwave and a shimmer for 0.4 s, spurts of earth for 0.4 s). note: the colours are the textures' earth tones and
+  // the dust white of its video; counts and sizes are the scene's
+  function sunStart(c, R) {
+    const q = { x: c.x, y: .2, z: c.z };
+    fx.ring(c, .1, R * 1.2, 0xffffff, .3, { a: .6, k: 1 }); fx.ball(V(c.x, .3, c.z), R * .6, 0xe8e2d8, .3, 1); fx.glow(V(c.x, .3, c.z), R, 0xfff4e0, .4, 1);
+    fx.emit(10, { p: q, r: R * .5, v: R * 1.5, up: .6, life: 1, size: .8, grow: 2, c: 0xd8d2c8, smoke: true, a: .4, drag: 1.5 });
+    fx.emit(12, { p: q, r: R * .4, v: 1.5, up: 3, life: rnd(.5, 1), size: .08, c: STS.dirt, c2: STS.dust, g: 12, drag: .6, k: 1 });
+  }
+  function sunPulse(c, R) {
+    fx.ring(c, .1, R, 0xf0ebe0, .5, { a: .55, k: 1 }); fx.ring(c, .1, R * .8, STS.pulse, .4, { a: .4 });
+    fx.emit(8, { p: { x: c.x, y: .2, z: c.z }, r: R * .4, v: 1.2, up: 2.5, life: .4, size: .08, c: STS.dirt, c2: STS.dust, g: 12, drag: .6, k: 1 });
+  }
   function trigger(S, on, d) {
     if (on === 'mark' && d) weaken(d, S?.dmg?.sum?.apply_X_critical_weakness_on_consuming_mark || 0);   // Deadeye's Bullseye: Critical Weakness on consuming a Mark
     if (on === 'mark' && S?.called && Math.random() * 100 < (SK.skills['Called Shots'].meta_support?.['your_marks_spread_to_a_nearby_enemies_on_consume_%_chance'] || 0)) later(.1, () => { const e = unmarked(d.pos, CALLED.spread)[0]; if (e) markOn(e, S); });
@@ -9890,15 +9905,19 @@ export function initScene(el, api) {
       later(.12, () => {
         // Falling Thunder: its lightning projectiles forwards from the impact, its number per Power Charge spent
         for (let i = 0; i < FN; i++) { const a = Math.atan2(S.dx, S.dz) + (FN > 1 ? i / (FN - 1) - .5 : 0); shoot({ ...S, aoe: false, P: { ...P, attack: false, slams: false, fan: false, explodes: false } }, c, Math.sin(a), Math.cos(a), { speed: FTH.speed, ft: true }); }
-        // Sunder: a sequence of its areas in front of you, each larger by its step, up to its number of enemies in each
-        // releasing its shockwave (its part); a hit on fully broken armour Sunders it (its more physical damage taken)
+        // Sunder: a sequence of its areas in front of you, each larger by its step, up to its number of enemies in the
+        // whole wave each releasing its shockwave (its part), which damages the other enemies around it; a hit on fully
+        // broken armour Sunders it (its more physical damage taken). note: 0.1 s between steps is the scene's (its video)
         const SW = S.dmg?.stats?.sunder_wave_max_steps, SPK = S.dmg?.stats?.spike_slam_max_spikes;
-        if (SW) { const ss = S.dmg.stats, X = partOf(S, 'SunderShockwavePlayer'), XR = X && radOf(X); for (let k = 0; k < SW; k++) later(k * .12, () => {
+        if (SW) { const ss = S.dmg.stats, X = partOf(S, 'SunderShockwavePlayer'), XR = X && radOf(X), shook = new Set(); sunStart(c, R); for (let k = 0; k < SW; k++) later(k * .1, () => {
           const r = R + k * ss['sunder_wave_radius_+_per_step'] / 10, q = { x: c.x + S.dx * R * 1.8 * k, z: c.z + S.dz * R * 1.8 * k };
           const there = inside(q, r);
           for (const d of there) if (d.st.armour > 0) d.sunder = { pct: ss.sunder_armor_break_extra_magnitude, until: time + durOf(S) };
-          if (X) for (const d of there.slice(0, ss.sunder_shockwave_limit_per_cascade)) boom({ x: d.pos.x, z: d.pos.z }, XR, X, { soft: true });
-          boom(q, r, S);
+          smashLook(q, r); area(q, r, S);
+          if (X) for (const d of there) if (!shook.has(d) && shook.size < ss.sunder_shockwave_limit_per_cascade) {
+            shook.add(d); const p = { x: d.pos.x, z: d.pos.z };
+            sunPulse(p, XR); area(p, XR, { ...X, once: new Set([d]) });
+          }
         }); }
         else if (P.aftershock) { eqHit(c, R); area(c, R, S); }
         else if (FT) { ftSlam(c, R, S.spent); area(c, R, S); }
@@ -9934,7 +9953,7 @@ export function initScene(el, api) {
           if (X) spendRage(FS);
           for (const sgn of [-1, 1]) later(st.aftershock_delay_ms / 1000, () => { const a = a0 + sgn * off, q = { x: o.x + Math.sin(a) * gap, z: o.z + Math.cos(a) * gap }; fsSlam(q, r, !!X); area(q, r, W); if (X) ground('jagged', q, r, durOf(X), W); });
         }
-        slammed(S, c, R); if (S.chillFor) ground('chilled', c, R, S.chillFor, S); if (!P.aftershock && !SPK && !FT && !FH && !FS && S.name !== 'Fury of the Mountain') fx.disc(c, R * 1.1, 0x0a0806, 5, { dark: true, tex: 'cracks', a: .85, hold: .6, y: .032, spin: 0 });
+        slammed(S, c, R); if (S.chillFor) ground('chilled', c, R, S.chillFor, S); if (!P.aftershock && !SPK && !SW && !FT && !FH && !FS && S.name !== 'Fury of the Mountain') fx.disc(c, R * 1.1, 0x0a0806, 5, { dark: true, tex: 'cracks', a: .85, hold: .6, y: .032, spin: 0 });
         const st = S.dmg?.stats || {};
         // Fury of the Mountain: each pound a Molten Fissure off at random within its cone in front of you, lasting its
         // duration up to its most (note: one per pound, the data gives no number; their 8 m read off its video)
@@ -9943,7 +9962,7 @@ export function initScene(el, api) {
         // Volcanic Fissure: one Molten Fissure (its branching ones off it), lasting its duration up to its most, which
         // other Slams (and Rolling Magma) set off. note: its 5 m length is the scene's
         else if (st.volcanic_fissure_base_maximum_number_of_fissures) fissure(S, c, Math.atan2(S.dx, S.dz), 5, .8, 1, { dur: durOf(S), max: st.volcanic_fissure_base_maximum_number_of_fissures, lava: FMT.lava });
-        else if (P.fissure && !FH) for (let j = -1; j <= 1; j++) fissure(S, c, Math.atan2(S.dx, S.dz) + j * .5, 5);   // Forge Hammer's only as it shatters
+        else if (P.fissure && !FH && !SW) for (let j = -1; j <= 1; j++) fissure(S, c, Math.atan2(S.dx, S.dz) + j * .5, 5);   // Forge Hammer's only as it shatters; Sunder's wave is its fissure
         // the earthen object it leaves: Earthshatter's spike where its fissure ends, Forge Hammer's hammer where it lands
         if (P.earthen) { const spike = !!st.spike_slam_max_spikes; later(spike ? .3 : 0, () => earth(S, spike ? { x: c.x + S.dx * 5, z: c.z + S.dz * 5 } : c, spike ? st.spike_slam_max_spikes : st.forge_hammer_maximum_hammers, spike)); }   // the spike as its fissure ends
         // Earthquake: its Jagged Ground (its tertiary radius and duration, up to its most patches, never on one of its own)
