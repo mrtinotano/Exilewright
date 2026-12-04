@@ -11218,6 +11218,26 @@ export function initScene(el, api) {
     fx.emit(big ? 16 : 8, { p: { x: c.x, y: 1.2, z: c.z }, r: R, v: .2, up: .1, life: rnd(1.875, 3.125), size: .05, c: TSA.snow, c2: 'white', g: .3, drag: 2 });
   }
   const WC_FALL = .4;
+  // Whirling Assault (its text: "Advance while hitting enemies around you with a series of spinning Strikes"; its +1 s of
+  // attack time and +1.4 m of reach are in its use time and its reach): you advance toward where you aim, up to its
+  // attack_maximum_action_distance (4.2 m), spinning, each spin hitting the enemies within your reach around you. Its look
+  // (monk_whirlingassault): a ring of cutting wind round you with each spin (cutting_wind.trl, melee_trail.trl, white
+  // 1 / 0.98 / 0.95), dust blurred off it for 0.9-1.5 s (cutting_wind.pet, 0.28 / 0.29 / 0.3) and a puff of dust as you
+  // set off for 0.85 s (jump.pet). note: its 3 spins and when they hit (at 30%, 52% and 79% of its use time) are read off
+  // its tutorial video; its spins reach as far as your strikes (the weapon's reach and its 1.4 m), its more area not
+  // added to that; the counts and sizes are the scene's
+  const WAS = { hits: [.3, .52, .79], go: 4.2, wind: 0xfffdf9, dust: 0xf8faff };
+  K.wassault = S => {
+    const T = useTime(S), at = S.at || pp, l = dist(at, pp), k = Math.min(l, WAS.go), R = meleeR(S);
+    fx.emit(8, { p: { x: pp.x, y: .1, z: pp.z }, r: .3, v: 1, up: .3, life: .85, size: .5, grow: 1.6, c: WAS.dust, smoke: true, a: .3, drag: 2 });
+    if (k > .1) move = { from: { x: pp.x, z: pp.z }, to: { x: pp.x + (at.x - pp.x) / l * k, z: pp.z + (at.z - pp.z) / l * k }, k: 0, dur: T * WAS.hits.at(-1), h: 0, seen: new Set() };
+    for (const f of WAS.hits) later(T * f, () => {
+      const c = { x: pp.x, z: pp.z };
+      fx.ring(c, R * .9, R, WAS.wind, .35, { a: .9 }); fx.ring(c, R * .62, R * .68, WAS.wind, .25, { a: .5 });
+      fx.emit(10, { p: { x: c.x, y: .4, z: c.z }, r: R * .8, v: 1.5, up: .2, life: rnd(.9, 1.5), size: .5, grow: 1.5, c: WAS.dust, smoke: true, a: .2, drag: 2 });
+      for (const d of inside(c, R)) hit(d, S);
+    });
+  };
   // Wave of Frost (WOF, above)
   K.wfrost = S => {
     const T = useTime(S), k = T / WOF.len, a0 = Math.atan2(S.dz, S.dx);
