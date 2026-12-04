@@ -15397,7 +15397,32 @@ export function initScene(el, api) {
   // its shockwave each time it lands, its number of them, with The Mórrigan's Guidance's more damage and Shock magnitude
   // per leap; past its last it leaves Shocked Ground for its duration. Its cooldown between uses.
   // note: the granted skill's level is not in the data: 20, as Primal Bounty's; its spacing read as the gap between
-  // shockwaves (each leap its diameter plus that), the Stags fanned out
+  // shockwaves (each leap its diameter plus that), the Stags fanned out. Each lands as its leap does (VividStag.ao
+  // bound_01: its first contact at 0.59 s, then every 0.54 s)
+  // Its look (wildspeaker/VividStag: a spirit stag of Vivid Wisps, coloured by CUSTOM_WispChannel_LookUpColor's Vivid,
+  // 1 / 0.65 / 0.48 to 1 / 0.81 / 0.23): it bounds along with a trail from its head for 0.6 s (SacredStags_Trail) and 32
+  // glowing motes off it for 1-3 s (SacredStags_StagFX); each landing (VividStag_Impact) a half dome pushing out for
+  // 0.4 s, a ring for 0.2 s, a cone of wave for 0.55 s, 36 wisps for 1-2 s, 24 clouds of dust for 0.5-1.5 s, rocks for
+  // 2-5 s and lightning for 0.075-0.4 s; past its last it vanishes (VividStag_Collide): a sphere for 0.85 s, a shimmering
+  // ring for 0.75 s, a shockwave on the ground for 1 s, dust for 1.3-1.7 s (0.36), pixie dust for 0.75-1.5 s (1.45 /
+  // 3.52 / 6) and wisps for 0.5-1.5 s. note: the stag is not modelled (its glowing head and its trail, as Primal
+  // Strikes'); how high it leaps and the counts are the scene's
+  const VSC = { stag: 0xffa67a, glow: 0xffcf3b, dust: 0x5c5c5c, pixie: 0x87c9ff }, VS_FIRST = .59, VS_LEAP = .54;
+  function vsImpact(c, R) {
+    const q = { x: c.x, y: .2, z: c.z };
+    fx.ball({ x: c.x, y: 0, z: c.z }, R * .6, VSC.stag, .4, 1.4); fx.ring(c, .2, R, VSC.glow, .2, { a: .8 }); fx.ring(c, .3, R * 1.2, VSC.stag, .55, { a: .5 });
+    fx.emit(36, { p: q, r: R * .5, v: .6, up: 1.2, life: rnd(1, 2), size: .05, c: VSC.glow, c2: 'white', k: 2.4, drag: 1.5 });
+    fx.emit(24, { p: q, r: R * .5, v: 1.4, up: .3, life: rnd(.5, 1.5), size: .6, grow: 1.6, c: VSC.dust, smoke: true, a: .3, drag: 2 });
+    fx.emit(8, { p: q, r: R * .3, v: 2, up: 3, life: rnd(2, 5), size: .06, c: VSC.dust, k: 1, g: 9, drag: .5 });
+    for (let k = 0; k < 3; k++) fx.bolt(V(c.x, .1, c.z), V(c.x + rnd(-R, R), rnd(.3, 1.2), c.z + rnd(-R, R)), VSC.glow, rnd(.075, .4), .025, .3);
+  }
+  function vsVanish(c, R) {
+    const q = { x: c.x, y: .6, z: c.z };
+    fx.ball(q, R * .5, VSC.stag, .85, 1.6); fx.ring(c, .2, R * 1.1, VSC.glow, .75, { a: .6, y: .6 }); fx.ring(c, .3, R * 1.4, VSC.stag, 1, { a: .5 });
+    fx.emit(30, { p: q, r: R * .4, v: 1, up: .4, life: rnd(1.3, 1.7), size: .5, grow: 1.6, c: VSC.dust, smoke: true, a: .3, drag: 2 });
+    fx.emit(60, { p: q, r: R * .3, v: 2.5, up: .8, life: rnd(.75, 1.5), size: .03, c: VSC.pixie, c2: 'white', k: 2.6, drag: 2 });
+    fx.emit(40, { p: q, r: R * .4, v: 1.5, up: 1, life: rnd(.5, 1.5), size: .05, c: VSC.glow, c2: 'white', k: 2.4, drag: 1.5 });
+  }
   function stampede(S) {
     const VS = sheet().vivid, D = VS && time >= (me.vividAt ?? -9) && granted('Vivid Stampede', 20); if (!D) return;
     const st = D.stats, X = { ...asTrig(S, { ...D, id: 'Vivid Stampede' }), src: 'vivid' }, n = me.wisps, legs = st.vivid_stag_cascade_number_of_damaging_areas || 1, step = 2 * X.A + (st.vivid_stag_spacing || 0) / 10;
@@ -15405,10 +15430,15 @@ export function initScene(el, api) {
     const half = (VS.home || 0) * Math.PI / 360, ang = d => Math.atan2(d.pos.x - pp.x, d.pos.z - pp.z);
     const aim = half && near(pp, legs * step, d => inCone(pp, Math.PI / 2 - facing, half, d.pos)), a0 = aim ? ang(aim) : facing, o = { x: pp.x, z: pp.z };
     for (let j = 0; j < n; j++) { const a = a0 + (j - (n - 1) / 2) * .3;
-      for (let k = 0; k < legs; k++) later(.1 + k * .15, () => { const c = { x: o.x + Math.sin(a) * step * (k + 1), z: o.z + Math.cos(a) * step * (k + 1) };
-        fx.ring(c, .2, X.A, 'lightning', .3); area(c, X.A, { ...X, mult: X.mult * (1 + VS.more * k / 100), shockX: 1 + VS.shock * k / 100 });
-        if (k === legs - 1) ground('shocked', c, X.A, (st.base_skill_effect_duration || 0) / 1000, { ...X, src: 'ground' }); }); }
-    if (VS.onEnd) later(.1 + legs * .15, () => { me.wisps = Math.min(VS.max, (me.wisps || 0) + VS.onEnd); });   // The Mórrigan's Guidance
+      const leap = (k, from) => { const c = { x: o.x + Math.sin(a) * step * (k + 1), z: o.z + Math.cos(a) * step * (k + 1) }, m = fx.orb(VSC.glow, .22); let xp = V(from.x, .4, from.z);
+        lob(m, V(from.x, .4, from.z), V(c.x, .4, c.z), k ? VS_LEAP : VS_FIRST, 1.2, () => {
+          vsImpact(c, X.A); area(c, X.A, { ...X, mult: X.mult * (1 + VS.more * k / 100), shockX: 1 + VS.shock * k / 100 });
+          if (k < legs - 1) return leap(k + 1, c);
+          ground('shocked', c, X.A, (st.base_skill_effect_duration || 0) / 1000, { ...X, src: 'ground' }); vsVanish(c, X.A);
+        }, { each: () => { fx.strip(xp, m.position, .15, VSC.stag, .6, { a: .55, k: 2.2, y: m.position.y }); xp = m.position.clone();
+          if (Math.random() < .5) fx.emit(1, { p: m.position, r: .3, v: .2, up: .2, life: rnd(1, 3), size: .05, c: VSC.glow, c2: 'white', k: 2.4, drag: 1.5 }); } }); };
+      leap(0, o); }
+    if (VS.onEnd) later(VS_FIRST + (legs - 1) * VS_LEAP, () => { me.wisps = Math.min(VS.max, (me.wisps || 0) + VS.onEnd); });   // The Mórrigan's Guidance
   }
   // Rhoa Mount (its description): used again you mount the Rhoa (after its cast time) while wielding a Bow or Spear, or
   // dismount; mounted, only Bow, thrown Spear and Mark skills are usable and the Rhoa neither attacks nor is hit.
