@@ -6583,6 +6583,25 @@ export function initScene(el, api) {
       shake = Math.max(shake, .04);
     }
   }
+  // Tempest Flurry's look (tempest_flurry.atl; its tutorial video). Each swing charges the staff (staffLightning_TOP /
+  // _BOTTOM: its skin lit blue, staffSurge_Lightning's bolts along it for 0.3-0.5 s) and sweeps its cone (80 degrees);
+  // its Final Strike calls down Lightning Bolt's bolt (bolt.ao) 1.5 m ahead of you, its hit a circle of 1.46 m 1.39 m
+  // ahead (its damage pattern). note: the circle is its timeline's, not scaled by area here; bolt counts the scene's
+  const TFL = { skin: 0x677eff, bolt: 0x7484ff, off: 1.39, R: 1.462, at: 1.505 };
+  function tfSwing(dx, dz) {
+    const h = hand(), a0 = Math.atan2(dx, dz);
+    fx.glow(h, .35, TFL.skin, .4, 2.2);
+    for (let i = 0; i < 3; i++) fx.bolt(h.clone(), V(h.x + rnd(-.6, .6), h.y + rnd(-.4, .5), h.z + rnd(-.6, .6)), TFL.bolt, rnd(.3, .5), .02, .3);
+    fx.arc(pp, dx, dz, 1.7, .7, TFL.bolt);
+    for (let i = 0; i < 3; i++) { const a = a0 + rnd(-.7, .7), l = rnd(.8, 1.7); fx.bolt(V(pp.x + Math.sin(a) * .5, 1, pp.z + Math.cos(a) * .5), V(pp.x + Math.sin(a) * l, rnd(.3, 1.2), pp.z + Math.cos(a) * l), TFL.bolt, rnd(.15, .3), .025, .3); }
+  }
+  function tfFinal(S, d) {
+    const l = d ? dist(d.pos, pp) || 1 : 1, dx = d ? (d.pos.x - pp.x) / l : S.dx, dz = d ? (d.pos.z - pp.z) / l : S.dz;
+    const c = { x: pp.x + dx * TFL.off, z: pp.z + dz * TFL.off }, b = { x: pp.x + dx * TFL.at, z: pp.z + dz * TFL.at };
+    facing = Math.atan2(dx, dz); castAt = time; me.act = actMove(S); tfSwing(dx, dz);
+    for (let i = 0; i < 3; i++) later(i * .05 / 3, () => fx.bolt(V(b.x + rnd(-1.5, 1.5), 14, b.z + rnd(-1.5, 1.5)), V(b.x, 0, b.z), LBT.bolt, rnd(.35, .55), i ? .03 : .05, .6));
+    later(.05, () => { lbHit(b, TFL.R); area(c, TFL.R, S); });
+  }
   // Lightning Conduit (its text: lightning on all enemies in a cone in front of you; targeting close to you, you jump
   // back as you cast). Its look (its tutorial video, the user's capture; lightning_conduit.atl, spell_surges,
   // shock_lightningbolt): lightning gathers at your hand over the cast (chargingCore_Lightning_03: forks for 0.1-0.2 s,
@@ -9151,6 +9170,7 @@ export function initScene(el, api) {
     fx.streak(h, to, 'white', .07, .06, 1); fx.glow(to, .12, 'white', .1, 2);
   }
   function slash(S, dx, dz, r = 2, half = .95) {
+    if (S.name === 'Tempest Flurry') return tfSwing(dx, dz);
     fx.arc(pp, dx, dz, r, half, S.el); fx.sector(pp, dx, dz, r, half, S.el, .2, { a: .25, grow: true });
     fx.emit(8, { p: { x: pp.x + dx, y: 1.1, z: pp.z + dz }, dir: V(dx * 4, 0, dz * 4), v: 2, life: .25, size: .16, c: S.el, c2: 'white', drag: 2 });
   }
@@ -10073,6 +10093,7 @@ export function initScene(el, api) {
       if (S.name === 'Perfect Strike' && !S.src) psRelease(S);
       const P = S.P, reach = strikeR(S), FL = S.dmg?.stats?.flicker_strike_additional_flickers_from_power_charges, n = S.times || (FL ? 1 + S.spent * FL : P.dash ? Math.max(1, S.spent) : 1);   // Flicker Strike: its more strikes per Power Charge
       const first = S.src ? near(S.at, 1) : near(S.at, SIM.snap, e => dist(e.pos, pp) <= reach);
+      if (S.name === 'Tempest Flurry' && S.final && !S.src) return tfFinal(S, first);   // turned to its target (its damage pattern's update_target_direction)
       const IS = S.name === 'Ice Strike' && (S.final ? 3 : me.seq?.[S.name]?.n || 1);
       if (!first) return IS ? istSwing(S.dx, S.dz, IS) : S.name === 'Killing Palm' ? kpWhiff(S.dx, S.dz) : S.name === 'Shattering Palm' ? spaWhiff(S.dx, S.dz) : S.name === 'Staggering Palm' ? spgWhiff(S.dx, S.dz) : S.name === 'Primal Strikes' ? prsStrike(S, { x: pp.x + S.dx * reach, z: pp.z + S.dz * reach }, S.dx, S.dz) : S.name === 'Punch' ? punchJab({ x: pp.x + S.dx * reach, z: pp.z + S.dz * reach }, S.dx, S.dz) : ['Mace Strike', 'Quarterstaff Strike'].includes(S.name) ? maceSwing(S, S.dx, S.dz) : NO_SWING.has(S.name) ? null : slash(S, S.dx, S.dz);   // nothing in reach: swings at the air
       if (flagOf(S.name, 'cannot_gain_power_charges_during_skill')) me.noPower = time + n * .13;   // Flicker Strike, for its strikes
@@ -14379,7 +14400,7 @@ export function initScene(el, api) {
       S.mult *= 1 + su['support_spectral_arrows_damage_+%_final_with_non_spectral_projectiles'] / 100; fx.glow({ x: pp.x, y: 2.4, z: pp.z }, .6, 'holy', .3);
     }
     // an attack chain (Ice Strike, Tempest Flurry, Primal Strikes): its uses in quick succession step through it, the last
-    // being its final part (its first), Tempest Flurry's third striking three times
+    // being its Final Strike, Tempest Flurry's third striking three times
     // note: "quick succession" has no time in the data; SEQ_GAP s here
     if (!auto && S.dmg?.parts && S.dmg.stats?.statset_index_for_final_animation_combo_index != null) {
       const len = S.dmg.stats.statset_index_for_third_animation_combo_index != null ? 4 : 3, q = (me.seq ||= {})[S.name], live = q && time - q.at < SEQ_GAP;
@@ -14388,9 +14409,12 @@ export function initScene(el, api) {
       me.seq[S.name] = { n, at: time, again }; S.chain0 = S.dmg;
       if (n === len && S.dmg.sum?.final_strike_is_ancestrally_boosted) S.addTargets = ANCESTRAL.strike;
       if (n === len && S.dmg.stats?.final_strike_number_of_spirit_strikes) S.addTargets = (S.addTargets || 0) + S.dmg.stats.final_strike_number_of_spirit_strikes;   // Tempest Flurry's quality: its Final Strike's more targets
-      if (n === len) { const X = partOf(S, Object.keys(S.dmg.parts)[0]); Object.assign(S, { dmg: X.dmg, el: X.el, els: X.els, ail: X.ail, final: true }); say(t('{0}: Final Strike', S.label), S.el);
+      // its step's part (the Final Strike's: Final in its id, else its first; Tempest Flurry's third: Third), with its less attack speed
+      const ks = Object.keys(S.dmg.parts), pk = n === len ? ks.find(k => /Final/.test(k)) || ks[0] : len === 4 && n === 3 && ks.find(k => /Third/.test(k));
+      const X = pk && partOf(S, pk); if (X) { Object.assign(S, { dmg: X.dmg, el: X.el, els: X.els, ail: X.ail, final: n === len }); nextCdX *= 1 + (X.dmg.stats['supplementary_stat_container_attack_speed_+%_final'] || 0) / 100; }
+      if (n === len) { say(t('{0}: Final Strike', S.label), S.el);
         if (time < me.finality) S.critX = (S.critX || 1) * (1 + FINALITY * (X.dmg.critW ?? 1) / 100); }   // Finality's increased Critical Hit Chance, with the skill's own increased
-      else if (len === 4 && n === 3) S.times = 3;
+      else if (X) S.times = 3;
     }
     // Volt: its Voltaic Charge from how far you moved since its last use (its gain a metre, up to its most), spent for
     // its share of damage as extra lightning per 10
