@@ -8516,12 +8516,12 @@ export function initScene(el, api) {
   // rocks (stampede_step), its slam a wave, streaks up, spikes, a ring, dirt and dust left on cracks for 8 s (step_AoE);
   // each patch erupting as Shockwave Totem's (jaggedGrd_Consume, the game's own for both)
   const STP = { surge: 0xffab6c, pulse: 0xffd7a4, emis: 0xffe895, smoke: 0x807b78, rock: 0x5a4d40, ring: 0xfff5da, spike: 0xffefbc, dirt: 0x8a7a6a, dust: 0x878787, wave: 0x1a1410, trail: 0xfff1da };
-  function stpRun(S, from, land) {
+  function stpRun(S, from) {
     const st = S.dmg.stats, mk = spd() / (SK.player_base_speed / 10), v = st.shield_charge_base_movement_speed / 10 * mk;
     const L = dist(from, S.at) + st.shield_charge_extra_distance / 10, end = { x: from.x + S.dx * L, z: from.z + S.dz * L }, hop = { x: end.x + S.dx * 1.05, z: end.z + S.dz * 1.05 };
     fx.ring(from, .2, 1.2, STP.surge, .5, { a: .5, y: .6 }); fx.glow({ x: from.x, y: 1, z: from.z }, .6, STP.surge, .25, 1.6);
-    const leap = () => { move = { from: end, to: hop, k: 0, dur: .498 / mk, h: .6, S, seen: new Set(), land: () => land({ x: hop.x + S.dx * .95, z: hop.z + S.dz * .95 }) }; };
-    move = { from, to: end, k: 0, dur: L / v, h: 0, S, seen: new Set(), feet: [.344 / mk, .322 / mk], n: 0, step: .271 / mk, land: leap };
+    const leap = () => { move = { from: end, to: hop, k: 0, dur: .498 / mk, h: .6, S, land: () => stpSlam(S, { x: hop.x + S.dx * .95, z: hop.z + S.dz * .95 }) }; };
+    move = { from, to: end, k: 0, dur: L / v, h: 0, S, feet: [.344 / mk, .322 / mk], n: 0, step: .271 / mk, land: leap };
   }
   function stpStep(S) {
     const c = { x: pp.x, z: pp.z }, R = S.A, q = { x: c.x, y: .2, z: c.z };
@@ -8530,9 +8530,8 @@ export function initScene(el, api) {
     fx.shatter(c, { n: 4, c: STP.rock, e: 0, life: [2, 4] });
     ground('jagged', c, R, S.dmg.stats.skill_jagged_ground_base_duration_ms / 1000, S); area(c, R, S);
   }
-  function stpTrail(m) {
+  function stpTrail() {
     if (Math.random() < .6) fx.emit(1, { p: { x: pp.x, y: pp.y + 1, z: pp.z }, r: .25, v: .4, life: rnd(.13, .17) * 2, size: .05, c: 'white', c2: STP.trail, k: 2, drag: 2 });
-    if (m.h) fx.emit(1, { p: { x: pp.x, y: pp.y + .9, z: pp.z }, r: .2, v: .2, life: .25, size: .3, c: STP.trail, k: 1.6, a: .5 });
   }
   function stpSlam(S, at) {
     const st = S.dmg.stats, k = S.A / (st.active_skill_base_area_of_effect_radius / 10), SS = partOf(S, 'StampedeSlamPlayer'), X = partOf(S, 'StampedeEruptionPlayer');
@@ -9626,7 +9625,6 @@ export function initScene(el, api) {
       const P = S.P, to = S.at, from = { x: pp.x, z: pp.z };
       me.leapK = Math.min(1, dist(from, to) / (sh(S).travel ?? SIM.travelRange));   // the share of its range it travels (useTime: Leap Slam's and Molten Crash's seconds added by distance)
       const land = (at = to) => {
-        if (S.name === 'Stampede') return stpSlam(S, at);
         const LF = { 'Molten Crash': mcSlam, 'Leap Slam': lsLand, Pounce: pnLand, 'Righteous Descent': (c, R) => rdLand(c, R, S.rdEmp) }[S.name];   // a leap's own landing look
         if (LF) { LF(at, S.A); area(at, S.A, S); } else if (S.R || P.attack) boom(at, S.A, S); else fx.ring(at, .2, 1.6, S.el, .4);
         if (P.ground) ground(P.ground, at, S.A, P.dur, S);
@@ -9651,7 +9649,7 @@ export function initScene(el, api) {
         fx.bolt(V(from.x, 1, from.z), V(to.x, 1, to.z), S.el, .2, .05, .15);
         pp.x = to.x; pp.z = to.z; fx.pillar(to, .6, 3.5, S.el, .35); land();
       } else if (S.name === 'Righteous Descent') rdCast(S, to, land);
-      else if (S.name === 'Stampede') stpRun(S, from, land);
+      else if (S.name === 'Stampede') stpRun(S, from);
       else { if (S.name === 'Pounce') pnTakeoff(from); move = { from, to, k: 0, dur: P.jump ? .45 : .22, h: P.jump ? 2.6 : 0, S, land, seen: new Set() }; }
     },
     nova(S) {
@@ -16046,7 +16044,7 @@ export function initScene(el, api) {
         fx.emit(2, { p: { x: pp.x, y: pp.y + .3, z: pp.z }, r: .06, v: .3, up: .4, life: .25, size: .22, c: BP.fire, c2: BP.glow, k: 1.8, drag: 2 });
       }
       if (m.S) {
-        if (m.S.name === 'Pounce') pnTrail(); else if (m.feet) stpTrail(m); else fx.emit(2, { p: { x: pp.x, y: pp.y + .8, z: pp.z }, r: .3, v: .5, life: .35, size: .3, c: m.S.el, c2: 'white' });
+        if (m.S.name === 'Pounce') pnTrail(); else if (m.feet) stpTrail(); else fx.emit(2, { p: { x: pp.x, y: pp.y + .8, z: pp.z }, r: .3, v: .5, life: .35, size: .3, c: m.S.el, c2: 'white' });
         if (m.feet && (m.step -= dt) <= 0) { m.step += m.feet[m.n++ % 2]; stpStep(m.S); }
         if (!m.h && !m.feet) for (const d of dummies) if (!d.dead && !m.seen.has(d) && dist(d.pos, pp) <= 1 + SIM.body) { m.seen.add(d); hit(d, m.S, { mult: .6, noPay: true }); }
       }
