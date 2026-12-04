@@ -32,8 +32,8 @@ function segDist(p, a, b) {
 }
 const noLeech = () => ({ life: { left: 0, rate: 0 }, mana: { left: 0, rate: 0 } });
 const ailOf = els => els.flatMap(e => e === 'cold' ? ['chill', 'freeze'] : AILMENT[e] ? [AILMENT[e]] : []);
-const ONCE = new Set(['buff', 'splinters', 'warcry', 'mark', 'curse', 'orb', 'wall', 'totem', 'raise', 'triskelion', 'sigil', 'banner', 'galvanic', 'cstaff', 'feast', 'tempest', 'pain', 'bone', 'mantra', 'demon', 'soul', 'drain', 'trift', 'pinnacle', 'tfreeze', 'iron', 'sacrifice', 'agony', 'jade']);   // one use per key press
-const NOHIT = new Set(['meditate', 'march', 'temper', 'hollow', 'banner', 'calamity', 'apocalypse', 'chayula', 'curse', 'mark', 'aura', 'herald', 'meta', 'buff', 'warcry', 'minion', 'raise', 'field', 'triskelion', 'sigil', 'parry', 'shield', 'reprieve', 'galvanic', 'cstaff', 'feast', 'tempering', 'tempest', 'pain', 'bone', 'mantra', 'demon', 'soul', 'drain', 'trift', 'pinnacle', 'tfreeze', 'iron', 'sacrifice', 'agony', 'jade', 'wardbound']);
+const ONCE = new Set(['buff', 'tsnap', 'splinters', 'warcry', 'mark', 'curse', 'orb', 'wall', 'totem', 'raise', 'triskelion', 'sigil', 'banner', 'galvanic', 'cstaff', 'feast', 'tempest', 'pain', 'bone', 'mantra', 'demon', 'soul', 'drain', 'trift', 'pinnacle', 'tfreeze', 'iron', 'sacrifice', 'agony', 'jade']);   // one use per key press
+const NOHIT = new Set(['meditate', 'tsnap', 'march', 'temper', 'hollow', 'banner', 'calamity', 'apocalypse', 'chayula', 'curse', 'mark', 'aura', 'herald', 'meta', 'buff', 'warcry', 'minion', 'raise', 'field', 'triskelion', 'sigil', 'parry', 'shield', 'reprieve', 'galvanic', 'cstaff', 'feast', 'tempering', 'tempest', 'pain', 'bone', 'mantra', 'demon', 'soul', 'drain', 'trift', 'pinnacle', 'tfreeze', 'iron', 'sacrifice', 'agony', 'jade', 'wardbound']);
 const PIP = { ignite: 'fire', chill: 'cold', freeze: 'ice', shock: 'lightning', poison: 'poison', bleed: 'blood', armour: 'dust', stun: 'white', expo: 'gold', curse: 'curse', mark: 'mark', electrocute: 'lightning', pin: 'dust', maim: 'blood', blind: 'white' };
 // The game's ailment rules (GameConstants in monsters.json), and the few its tables do not hold: the glossary's (keywords.json)
 const GC = GAME.game || {};
@@ -13960,6 +13960,21 @@ export function initScene(el, api) {
     for (let i = 0; i < 16; i++) { const a = rnd(TAU); fx.streak(V(c.x, 1, c.z), V(c.x + Math.cos(a) * R, 1 + rnd(-.5, 1), c.z + Math.sin(a) * R), TFZ.ray, .5, .015, 1.5); }
     for (const d of inside(c, R)) later(W * dist(d.pos, c) / R, () => { if (d.dead) return; d.tfz = (d.tfz || []).filter(u => time - u <= RD); d.halt = time + dur / 2 ** d.tfz.length; d.tfz.push(time); fx.glow({ x: d.pos.x, y: 1, z: d.pos.z }, 1.2, TFZ.ray, .3, 2); });
     say(t('{0} active', S.label), 'white');
+  });
+  // Time Snap: at its contact (time_snap.atl: 0.3 of its 1 s, Living Bomb's cast) the cooldowns of your other skills are
+  // reset (its description). Its look (temporalist time_snap.pet): a beam of violet light up through you for 0.3 s (beam_centre
+  // 0.77 / 0.51 / 1), a bubble of time about you for 1 s (time_bubble 2.5 / 3.5 / 5 to 3.5 / 4.1 / 5), an orange ring of time
+  // for 1.2 s (chrono_time 1 / 0.46 / 0.16), a core flare for 0.9-1.1 s (1 / 0.44 / 0.24), wisps for 0.77-1.24 s (1 / 0.68 /
+  // 0.57) and a pale violet flash for 1 s (midnight 0.9 / 0.75 / 1). note: their sizes the scene's
+  const TSNP = { beam: 0xc481ff, bubble: 0x80b3ff, bubble2: 0xb3d1ff, ring: 0xff7529, core: 0xff703d, wisp: 0xffae91, mid: 0xe5beff };
+  K.tsnap = S => later(.3 * useTime(S), () => {
+    for (const k in cdReady) if (k !== S.name) cdReady[k] = [];
+    for (const k in trigReady) if (k !== S.name) trigReady[k] = [];
+    const q = { x: pp.x, y: 1.1, z: pp.z };
+    fx.pillar(pp, .2, 3.5, TSNP.beam, .3, 2.2); fx.ball(q, 1.6, TSNP.bubble, 1, 1); fx.ball(q, 1.2, TSNP.bubble2, .8, .8);
+    fx.ring(pp, .3, 1.3, TSNP.ring, 1.2, { a: .8, y: 1.1, k: 2.2 }); fx.glow(q, 1, TSNP.core, rnd(.9, 1.1), 1.8);
+    fx.glow(q, 1.6, TSNP.wisp, rnd(.77, 1.24), .9); fx.glow(q, 2.2, TSNP.mid, 1, .6);
+    say(S.label, 'white');
   });
   const TNEED = { skin: 0xffa959, flare: 0xffb673, ribbon: 0xffb466, string: 0xff922d };   // Time of Need's blessing
   // Pinnacle of Power: for its duration per power charge consumed, its more elemental damage per charge, and its
