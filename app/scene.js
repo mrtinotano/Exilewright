@@ -9905,14 +9905,14 @@ export function initScene(el, api) {
   }
   const K = {
     projectile(S) {
+      const throwsSpear = S.name === 'Spear Throw' || S.name === 'Whirlwind Lance';   // Whirlwind Lance thrown as Spear Throw (windstorm_lance.atl, spear_throw_base's)
       if (S.name === 'Molten Shower') return veMortar(S.at, S);   // from the enemy hit
       if (S.name === 'Requiem') return rqShot(S);
       if (S.name === 'Hailstorm Rounds' && !S.src) return hail(S);
       // a repeat (Barrage) is thrown after the first, its charge the first's
       if (S.name === 'Lightning Spear' && !S.src && !S.thrown) { const T = GL_CONTACT * useTime(S); if (!S.rk) lsCharge(T); later(T, () => K.projectile({ ...S, thrown: true, from: { x: pp.x, z: pp.z } })); return; }
       if (S.name === 'Spiral Volley' && !S.src) return svVolley(S);
-      if ((S.name === 'Spear Throw' || S.name === 'Whirlwind Lance') && !S.src && !S.thrown) { const w = useTime(S);   // Whirlwind Lance: thrown as Spear Throw (windstorm_lance.atl, spear_throw_base's)
-         later(GL_CONTACT * w, () => { player.showWeapon(false); later((STC.back / STC.len - GL_CONTACT) * w, () => player.showWeapon(true)); K.projectile({ ...S, thrown: true, from: { x: pp.x, z: pp.z } }); }); return; }
+      if (throwsSpear && !S.src && !S.thrown) { const w = useTime(S); later(GL_CONTACT * w, () => { player.showWeapon(false); later((STC.back / STC.len - GL_CONTACT) * w, () => player.showWeapon(true)); K.projectile({ ...S, thrown: true, from: { x: pp.x, z: pp.z } }); }); return; }
       if (S.name === 'Glacial Lance' && !S.src && !S.thrown) { const T = GL_CONTACT * useTime(S); if (!S.rk) glCharge(T); later(T, () => K.projectile({ ...S, thrown: true, from: { x: pp.x, z: pp.z } })); return; }
       // Spark: its sparks at its cast's contact (spark.atl GP_spark_base_01: 0.425 s of its 0.7; with a Cold Infusion
       // spark_infused.atl: 0.481 s, its lock_cancelling's end 0.66 taken as its length), from where you are then
@@ -9923,7 +9923,7 @@ export function initScene(el, api) {
       if (X && X.dmg.stats.base_number_of_projectiles) S = { ...X, circle: true };
       if (SPH) S = { ...S, sparkHits: { set: new Set(), t0: time, every: SPH / 1000 } };
       { const SS = S.P.spell && !S.src && S.dmg?.sum, WS = SS?.['spell_skill_%_chance_to_fire_8_additional_projectiles_in_nova_per_wildshard_stack'], N = SS && (SS.spell_projectile_skills_fire_X_additional_projectiles_in_a_circle || (Math.random() * 100 < (SS['spell_skill_%_chance_to_fire_8_additional_projectiles_in_nova'] || 0) + (WS ? WS * (me.wildshard || 0) : 0) ? 8 : 0)); if (N) { S = { ...S, circle: true, addProj: (S.addProj || 0) + N }; if (WS) me.wildshard = 0; } }   // Sire of Shards, Seed of Cataclysm: spells' additional projectiles in a circle; Sione's Temper: its chance per Wildshard, all lost on the circle
-      const n = S.P.single || S.P.fixed ? 1 : (sh(S).projectiles || S.P.count || 1) + (S.name === 'Spear Throw' || S.name === 'Whirlwind Lance' ? 0 : S.spent * 2) + (S.addProj || 0) + moreProj(S), a0 = Math.atan2(S.dx, S.dz), spread = S.circle ? TAU / n : S.P.wander ? .45 : .13, h = hand();
+      const n = S.P.single || S.P.fixed ? 1 : (sh(S).projectiles || S.P.count || 1) + (throwsSpear ? 0 : S.spent * 2) + (S.addProj || 0) + moreProj(S), a0 = Math.atan2(S.dx, S.dz), spread = S.circle ? TAU / n : S.P.wander ? .45 : .13, h = hand();
       // a scatter (Fragmentation Rounds): each projectile's direction off the aim by a normal distribution of its standard
       // deviation, its speed varying by its % either way and its range by its distance variance. note: the variances read
       // as a % either way, evenly
