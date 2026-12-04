@@ -449,6 +449,7 @@ export function makeHumanoid(fx) {
     hand(v) { return tip.getWorldPosition(v); },
     shield(v) { return shieldM ? shieldM.getWorldPosition(v) : null; },   // the shield's middle, if one is worn
     showWeapon(v) { if (held) held.visible = v; },   // a thrown weapon gone from the hand (Spear Throw)
+    grow(k) { if (held) held.scale.setScalar((held.userData.s ??= held.scale.x) * k); },   // the weapon in hand made larger (Supercharged Slam's rock mace)
     weapon() { const w = held?.clone(); if (w) { w.visible = true; w.position.set(0, 0, 0); w.traverse(m => { if (m.material) m.material = m.material.clone(); }); } return w; },   // a copy of the weapon in hand, along +Z, its own materials
     palms(a, b) { jt.haL.localToWorld(a.set(0, -PALM, 0)); jt.haR.localToWorld(b.set(0, -PALM, 0)); },   // the middle of the left and right palms
     ends(a, b) { tip.getWorldPosition(a); butt.getWorldPosition(b); },   // a quarterstaff's two ends

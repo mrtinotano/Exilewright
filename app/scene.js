@@ -315,7 +315,9 @@ export function initScene(el, api) {
   const NONE = { P: profile(null), name: '', label: '', el: 'physical', els: [], ail: [], mult: 1, src: 'none' };
   // Flameblast: its stages (the charge's share of its most), each its radius more and its more damage
   // a stage per use time while channelled, so its most in that many uses. note: other charges fill in the scene's 1.6 s
-  const fill = (b, t) => { const m = b?.dmg?.stats?.flameblast_maximum_stages; return Math.min(1, t / (b?.P?.perfect ? perfAt(b) : m ? m * useTime(b) : 1.6)); };
+  // Supercharged Slam: a stage per its own attack time (cast_time_ms, which its text says nothing modifies; rockMace.ao's 3 s charge)
+  const fill = (b, t) => { const SC = b?.dmg?.stats?.channelled_slam_max_stages; if (SC) return Math.min(1, t / (SC * SK.skills[b.name].cast_time_ms / 1000));
+    const m = b?.dmg?.stats?.flameblast_maximum_stages; return Math.min(1, t / (b?.P?.perfect ? perfAt(b) : m ? m * useTime(b) : 1.6)); };
   // a skill's Perfect Timing: its moment into the channel and half its window (its base window, the scene's 0.4 s if it
   // has none, with its modifiers). Perfect Strike's moment is its max stage, 1.6 s into its 2 s channel loop
   // (perfect_strike.atl GP_perfectstrike_loop_base), which it releases on its own at its end, the loop as long as its
@@ -6465,6 +6467,39 @@ export function initScene(el, api) {
   // embers (explode_ember, 2-4 s), a scorch (explode_scorch, 10 s) and flames left on the ground (explode_ground_flames,
   // 8 s). note: the counts per second, speeds and sizes are the scene's; its shimmers are left out
   const FBL = { ring: 0xffa666, scorch: 0xff7a1a, core: 0xff984c, flash: 0xffa666, flame: 0xff9040, ember: 0xff8038, body: 0xff8933 };
+  // Supercharged Slam's look (slam_channelslam). Its channel (rockMace.ao, 3 s: its stages): earth drawn up into your mace
+  // to enlarge it (rockMace_Assemble), dust for 6 s (chargeUpDust 0.69/0.41/0.27), embers for 2 s (chargeUpEmbers) and
+  // rays (chargeUpRays 0.08/0.05/0.02) at the mace, a wave out as each stage is gained (onAct_ChargeWave, 0.45 s, with
+  // rocks lifted: onAct_GravityRocks). Its slam (slamAoE.ao): a flash (impactFlash, 0.28 s, 15/11.4/6.75), a ring
+  // (impactAoERing 0.3/0.2/0.09, 0.3 s), streaks and a wave (0.12-0.29 s), embers and sparks (12/5.3/2.4, up to 3.3 s);
+  // charged its energy released (0.25 s), uncharged its dust and smoke ring (2-2.75 s), rocks (6-10 s) and a decal (10 s).
+  // Each Aftershock (slamAoE_02, slamImpact_02): the same larger and longer, with a wind burst (0.57 s). note: how much
+  // larger the mace grows, the counts, sizes and speeds are the scene's
+  const SCS = { dust: 0xffccaa, ember: 0xffebeb, ray: 0xffdb82, flash: 0xffe2b3, ring: 0xffd396, spark: 0xffb17c, streak: 0xfff1cb, wave: 0xfffffe, smoke: 0xb0aaa0, rock: 0x4a4640, decal: 0x0a0806 };
+  function scsCharge(b, c, dt) {
+    const n = Math.round(fill(b, c.s) * b.dmg.stats.channelled_slam_max_stages), h = hand(), q = { x: pp.x, y: .1, z: pp.z };
+    if (n !== c.n) { c.n = n; player.grow(1 + n * .25);
+      if (n) { fx.ring(q, .3, 2.2, SCS.dust, .45, { a: .25 }); fx.emit(10, { p: q, r: 1.6, v: .3, up: 2.5, life: .8, size: .1, c: SCS.rock, c2: SCS.dust, g: 2, drag: 1 }); } }
+    if (Math.random() < dt * 14) { const a = rnd(TAU), d = rnd(.8, 1.8); fx.emit(1, { p: { x: pp.x + Math.sin(a) * d, y: .1, z: pp.z + Math.cos(a) * d }, v: .1, up: 2.2, life: .6, size: .07, c: SCS.rock, c2: SCS.dust, drag: 1 }); }
+    if (Math.random() < dt * 6) fx.emit(1, { p: q, r: .9, v: .3, up: .3, life: 2, size: .6, grow: 1.6, c: SCS.dust, smoke: true, a: .2, drag: 1.5 });
+    if (Math.random() < dt * 20) fx.emit(1, { p: h, r: .15, v: .5, up: .6, life: rnd(.5, 1), size: .04, c: SCS.ember, c2: SCS.ray, k: 2, drag: 1 });
+    if (Math.random() < dt * 4) fx.glow(h, .3 + n * .12, SCS.ray, .25, 1.6);
+  }
+  function scsImpact(c, R, charged, after) {
+    const q = { x: c.x, y: .3, z: c.z }, L = after ? 2 : 1;
+    fx.flash(q, SCS.flash, 6 + R * 2, .28, 3 + R); fx.glow(q, R * .25, SCS.flash, .28, 1.2);
+    fx.ring(c, .2, R, SCS.ring, .3, { k: 1.2, a: .6 }); fx.ring(c, .1, R * .9, SCS.dust, .29 * L, { a: .25 });
+    for (let i = 0; i < 8; i++) { const a = rnd(TAU); fx.streak(V(c.x, .2, c.z), V(c.x + Math.sin(a) * R * .8, .4, c.z + Math.cos(a) * R * .8), SCS.streak, rnd(.12, .25), .06); }
+    fx.emit(16 * L, { p: q, r: R * .3, v: R * 1.2, up: 2, life: rnd(.5, 2 * L), size: .05, c: SCS.spark, c2: SCS.ember, k: 2, g: 6, drag: .8 });
+    if (charged && !after) fx.ball(q, R * .3, SCS.flash, .25, 1);
+    if (!charged || after) {
+      fx.emit(10, { p: q, r: R * .5, v: R * 1.4, up: .3, life: rnd(2, 2.75), size: 1, grow: 2, c: SCS.smoke, smoke: true, a: .35, drag: 1.4 });
+      fx.emit(12, { p: q, r: R * .4, v: 3, up: 4, life: rnd(.8, 1.4), size: .1, c: SCS.rock, c2: SCS.dust, g: 14, drag: .4, k: 1 });
+      fx.disc(c, R * .7, SCS.decal, 10, { dark: true, tex: 'cracks', a: .8, hold: .8, y: .03 });
+    }
+    if (after) fx.ring(c, R * .3, R * 1.2, SCS.smoke, .57, { a: .2 });
+    shake = Math.max(shake, Math.min(.5, R * .12));
+  }
   function fbCharge(b, c, dt) {
     const k = fill(b, c.s), n = Math.round(k * b.dmg.stats.flameblast_maximum_stages), r = stageR({ ...b, stage: k }), O = soAt(cursor), q = O || pp;
     const h = O ? { x: q.x, y: SOT.y, z: q.z } : hand();   // on a Solar Orb its charge plays on the Orb (orb.ao flameblast)
@@ -9924,10 +9959,11 @@ export function initScene(el, api) {
         else if (FH) { fhImpact(c, R); area(c, R, S); }
         else if (S.name === 'Furious Slam') { fsSlam(c, R); area(c, R, S); }
         else if (S.name === 'Fury of the Mountain') { fmPound(c, R); area(c, R, S); }
+        else if (SC) { scsImpact(c, R, cs > 0); area(c, R, S); }
         else if (!SPK) boom(c, R, S);   // Earthshatter: its fissure is its hit
         // Supercharged Slam: an Aftershock per stage, each its delay later and its radius larger per previous one
         const ps = S.dmg?.part || {};
-        for (let k = 1; k <= cs; k++) later(k * ps.aftershock_delay_ms / 1000, () => boom(c, R + k * ps['aftershock_radius_+_per_previous_aftershock'] / 10, S));
+        for (let k = 1; k <= cs; k++) later(k * ps.aftershock_delay_ms / 1000, () => { const r = R + k * ps['aftershock_radius_+_per_previous_aftershock'] / 10; scsImpact(c, r, true, true); area(c, r, S); });
         // Tremors (and Titan's Earthbreaker): its independent chances for one, two and three more Aftershocks, each the slam's damage in its area after it (keywords.json)
         // Reverberate: those chances increased per 250 ms of its attack time
         const TR = !S.src && S.dmg?.sum, RV = TR ? 1 + (TR['chance_to_aftershock_+%_per_250_ms_attack_time'] || 0) * Math.floor((S.dmg.useTime || 0) / .25) / 100 : 1, n = TR ? [['support_slam_chance_for_one_additional_aftershock_%', 1], ['support_slam_chance_for_two_additional_aftershocks_%', 2], ['support_slam_chance_for_three_additional_aftershocks_%', 3], ['your_slam_aftershock_chance_%', 1]].reduce((n, [w, k]) => n + (Math.random() * 100 < (TR[w] || 0) * RV ? k : 0), 0) + (Math.random() * 100 < (sh(S).aftershock || 0) * RV ? 1 : 0) : 0;
@@ -9953,7 +9989,7 @@ export function initScene(el, api) {
           if (X) spendRage(FS);
           for (const sgn of [-1, 1]) later(st.aftershock_delay_ms / 1000, () => { const a = a0 + sgn * off, q = { x: o.x + Math.sin(a) * gap, z: o.z + Math.cos(a) * gap }; fsSlam(q, r, !!X); area(q, r, W); if (X) ground('jagged', q, r, durOf(X), W); });
         }
-        slammed(S, c, R); if (S.chillFor) ground('chilled', c, R, S.chillFor, S); if (!P.aftershock && !SPK && !SW && !FT && !FH && !FS && S.name !== 'Fury of the Mountain') fx.disc(c, R * 1.1, 0x0a0806, 5, { dark: true, tex: 'cracks', a: .85, hold: .6, y: .032, spin: 0 });
+        slammed(S, c, R); if (S.chillFor) ground('chilled', c, R, S.chillFor, S); if (!P.aftershock && !SPK && !SW && !SC && !FT && !FH && !FS && S.name !== 'Fury of the Mountain') fx.disc(c, R * 1.1, 0x0a0806, 5, { dark: true, tex: 'cracks', a: .85, hold: .6, y: .032, spin: 0 });
         const st = S.dmg?.stats || {};
         // Fury of the Mountain: each pound a Molten Fissure off at random within its cone in front of you, lasting its
         // duration up to its most (note: one per pound, the data gives no number; their 8 m read off its video)
@@ -14359,7 +14395,7 @@ export function initScene(el, api) {
     if (cd <= 0) fire(i);
   }
   function release() {
-    const c = charge; charge = null; held = null;
+    const c = charge; charge = null; held = null; player.grow(1);
     const RS = me.raised; me.raised = null;   // Raise Shield: its Shield Bash when released soon after a block
     if (RS && time - (RS.blocked ?? -9) <= RS.S.dmg.stats.raise_shield_base_retaliation_duration_ms / 1000 && near(pp, meleeR(RS.S) + SIM.body)) shBash({ ...RS.S, from: { x: pp.x, z: pp.z }, own: true, parries: sheet().raiseParry && { more: RS.S.dmg.stats['base_parry_buff_damage_taken_+%_final_to_apply'] * (1 + (sheet().parryMag || 0) / 100), until: time + sheet().raiseParry * (sheet().parryTime || 1) } });   // Bastion of Light: Parried on Hit
     const P = c && base(c.i)?.P; if (!P) return;
@@ -16316,6 +16352,7 @@ export function initScene(el, api) {
       else if (b?.name === 'Detonating Arrow') daCharge(charge, Math.min(1, charge.s / 1.6), dt);
       else if (b?.name === 'Snipe') snCharge(b, charge, dt);
       else if (b?.dmg?.stats?.flameblast_maximum_stages) fbCharge(b, charge, dt);
+      else if (b?.dmg?.stats?.channelled_slam_max_stages) scsCharge(b, charge, dt);
       else if (b?.name === 'Gathering Storm') gsCharge(charge, dt);
       else if (b?.name === 'Perfect Strike') { psCharge(b, charge, dt); if (charge.s >= useTime(b)) release(); }
       else if (b?.name === 'Plasma Blast') plbCharge(b, charge, dt);
