@@ -15339,10 +15339,10 @@ export function initScene(el, api) {
     }
     d.flash = Math.max(0, d.flash - dt); d.wob = Math.max(0, d.wob - dt * 2.2);
     const ed = d.dots.some(v => v.name === 'Essence Drain' && v.s > 0);   // Essence Drain's decay on it
-    const HT = d.halt > time, frozen = st.freeze > 0, ct = d.dots.some(v => v.spread), e = f.sack.emissive, xd = d.dots.some(v => v.el !== 'physical'), pd = d.dots.length && !xd;   // a physical one (Corrupted Blood) has nothing on the body in the game (BuffVisuals corrupted_blood): its blood as Bleeding's
-    if (!frozen && !HT) { let a = Math.atan2(pp.x - d.pos.x, pp.z - d.pos.z) - f.group.rotation.y; a = Math.atan2(Math.sin(a), Math.cos(a)); f.group.rotation.y += a * Math.min(1, dt * 5); }   // they watch you
+    const HT = d.halt > time, frozen = st.freeze > 0, still = frozen || HT, ct = d.dots.some(v => v.spread), e = f.sack.emissive, xd = d.dots.some(v => v.el !== 'physical'), pd = d.dots.length && !xd;   // a physical one (Corrupted Blood) has nothing on the body in the game (BuffVisuals corrupted_blood): its blood as Bleeding's
+    if (!still) { let a = Math.atan2(pp.x - d.pos.x, pp.z - d.pos.z) - f.group.rotation.y; a = Math.atan2(Math.sin(a), Math.cos(a)); f.group.rotation.y += a * Math.min(1, dt * 5); }   // they watch you
     d.lunge = Math.max(0, d.lunge - dt * 3.2);
-    f.upper.rotation.x = frozen || HT ? 0 : Math.sin(time * 22 + d.ph) * d.wob * .16 + Math.sin(d.lunge * Math.PI) * .42; f.upper.rotation.z = frozen || HT ? 0 : Math.cos(time * 17 + d.ph) * d.wob * .1;
+    f.upper.rotation.x = still ? 0 : Math.sin(time * 22 + d.ph) * d.wob * .16 + Math.sin(d.lunge * Math.PI) * .42; f.upper.rotation.z = still ? 0 : Math.cos(time * 17 + d.ph) * d.wob * .1;
     // over its head: its Mark's rune, else its curse's symbol (one with its own look: no ring under it then)
     const MR = d.mark && MARK_RUNE[d.mark.name], RZ = d.curse?.name === 'Repulsion', CK = d.curse && (CURSE_LOOK[d.curse.name] || RZ), CL = !MR && CK, RN = MR ? [artTex('rune_' + MR[0], `particles/curses_02/marks/mark_runes/${MR[0]}`), MR[1]] : RZ ? [rpzTex(), RPZ.rune] : CL ? [curseTex(CL.rune), CL.sym ?? CL.orb] : d.agony ? [artTex('rune_chrono', 'particles/curses_02/area/curse_runes/chrono'), IAG.ball] : null;   // Inevitable Agony's hourglass
     f.ice.visible = frozen; f.curse.visible = !!d.curse && !CK; f.mark.visible = !!d.mark && !MR && d.mark.name !== 'Living Bomb'; f.rune.visible = !!RN;
