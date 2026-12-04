@@ -9636,11 +9636,11 @@ export function initScene(el, api) {
   const FSTORM = { trail: 0xffbf1c, ember: 0xff662e, flash: 0xff3609, ringbg: 0xff2903, heat: 0xff4009, ring: 0xffb580, wind: 0xff8933, spark: 0xff4926,
     ice: { trail: 0xdfedff, flash: 0xa6e5ff, patch: 0xe6f5ff, snow: 0x99c2ff, ember: 0xdfedff, debris: 0x9cc1ff, smoke: 0xc8d6e6 },
     bolt: { trail: 0x1c59ff, glow: 0x3346ff, core: 0x252dff, wave: 0x7a90ff, arc: 0x383bff, spark: 0x6c80ff } };
-  function fsFall(q, el, T = .16) {   // T: its fall
+  function fsFall(q, el) {
     q = V(q.x, 0, q.z); const L = el === 'cold' ? FSTORM.ice.trail : el === 'lightning' ? FSTORM.bolt.trail : FSTORM.trail, a = V(q.x + 2, 13, q.z - 1.5);
-    fx.streak(a, q, L, T, .07, 1.8);
-    if (el === 'lightning') fx.bolt(a, q, FSTORM.bolt.wave, T, .05, .4);
-    for (let i = 1; i < 4; i++) later(i * T / 4, () => { const k = i / 4; fx.emit(2, { p: { x: a.x + (q.x - a.x) * k, y: a.y * (1 - k), z: a.z + (q.z - a.z) * k }, r: .1, v: .3, life: rnd(1.5, 4), size: .04, c: el === 'cold' ? FSTORM.ice.ember : el === 'lightning' ? FSTORM.bolt.spark : FSTORM.ember, c2: 'white', k: 2.4, g: .6, drag: 1.2 }); });
+    fx.streak(a, q, L, .16, .07, 1.8);
+    if (el === 'lightning') fx.bolt(a, q, FSTORM.bolt.wave, .16, .05, .4);
+    for (let i = 1; i < 4; i++) later(i * .04, () => { const k = i / 4; fx.emit(2, { p: { x: a.x + (q.x - a.x) * k, y: a.y * (1 - k), z: a.z + (q.z - a.z) * k }, r: .1, v: .3, life: rnd(1.5, 4), size: .04, c: el === 'cold' ? FSTORM.ice.ember : el === 'lightning' ? FSTORM.bolt.spark : FSTORM.ember, c2: 'white', k: 2.4, g: .6, drag: 1.2 }); });
   }
   function fsLand(q, R, el) {
     const h = { x: q.x, y: .5, z: q.z };
@@ -11136,6 +11136,19 @@ export function initScene(el, api) {
     fx.emit(12, { p: { x: c.x, y: .3, z: c.z }, r: .8, v: 2.5, flat: true, life: rnd(3.5, 4) * .5, size: .9, grow: 2, c: WCAL.smoke, smoke: true, a: .35, drag: 1.5 });
     me.skin = { at: time, hex: WCAL.oomph, dur: 1 }; shake = .3;
   }
+  // a meteor's fall from a to b in T: a burning head, its flame and smoke trailing and fading behind it, k times as
+  // large (its tutorial video: a small one Firestorm's bolt, a large one Apocalypse's meteor)
+  function comet(a, b, T, k = 1) {
+    const at = V(), was = a.clone();
+    if (k > 1) lob(fx.orb('fire', .2 * k), a, b, T, 0, () => {}); else fx.streak(a, b, FSTORM.trail, T, .06, .5);
+    thing(new THREE.Group(), T, { tick(dt, e) {
+      at.lerpVectors(a, b, Math.min(1, e.s / T));
+      for (let i = 1, n = Math.ceil(3 * k); i <= n; i++) fx.emit(1, { p: V().lerpVectors(was, at, i / n), r: .04 * k, v: .2, life: rnd(.12, .2) * k, size: .32 * k, grow: .3, c: FSTORM.trail, c2: FSTORM.ember, k: 2, drag: 2 });
+      if (Math.random() < .5) fx.emit(1, { p: at, r: .05 * k, v: .2, up: .3, life: .5 * k, size: .3 * k, grow: 1.6, c: 'smoke', smoke: true, a: .2 });
+      if (Math.random() < .3 * k) fx.emit(1, { p: at, r: .1 * k, v: .3, life: rnd(1.5, 4) * .4, size: .04, c: FSTORM.ember, c2: 'white', k: 2.4, g: .6, drag: 1.2 });
+      was.copy(at);
+    } });
+  }
   function wcLook(dt) {   // its paws aflame while it lasts
     if (Math.random() > dt * 24) return;
     const L = V(), R = V(); player.palms(L, R);
@@ -11195,7 +11208,7 @@ export function initScene(el, api) {
       const d = (big || SA) && pick[Math.floor(rnd(pick.length))], q = d ? { x: d.pos.x, z: d.pos.z } : around(pp, S.A), X = big ? L : S, r = big ? L.A : small;
       if (big && d) last.set(d, time);
       if (SA) return tsaStar(q, big, () => { area(q, r, X); if (big) ground('chilled', q, r, durOf(L), L); });
-      if (big) apoMeteor(q, r, .45, () => area(q, r, X)); else { fsFall(q, 'fire', WC_FALL); later(WC_FALL, () => { fsLand(q, r, 'fire'); area(q, r, X); }); }
+      if (big) apoMeteor(q, r, .45, () => area(q, r, X)); else { comet(V(q.x + 2, 13, q.z - 1.5), V(q.x, 0, q.z), WC_FALL); later(WC_FALL, () => { fsLand(q, r, 'fire'); area(q, r, X); }); }
     } }); }
   };
   // Apocalypse: for its duration, at its interval, one of its Elemental skills around an enemy near you: its Hailstorm
@@ -11209,14 +11222,13 @@ export function initScene(el, api) {
   // 0.11); a blue marker pulsing on the ground with sparks, then a bolt out of the sky and a blue shockwave (lightning:
   // beam 0.15 / 0.24 / 1, shockwave 0.24 / 0.48 / 1)
   const APO = { skin: 0xff8833, ice: 0x9ec9ff, frost: 0xa6ffff, fire: 0xff731c, bolt: 0x3d6bff, wave: 0x3d7aff, flash: 0xc2c9ff, smoke: 0x3a3028 };
-  function apoMeteor(c, R, fly, hit) {   // Apocalypse's meteor (Walking Calamity's large one too): a comet of fire with a long tail (Walking Calamity's video)
-    const a = V(c.x + 5, 22, c.z - 4), b = V(c.x, .3, c.z);
-    fx.streak(a, b, 'fire', fly, .3, 4);
-    lob(fx.orb('fire', .5), a, b, fly, 0, () => {
+  function apoMeteor(c, R, fly, hit) {   // Apocalypse's meteor (Walking Calamity's large one too)
+    comet(V(c.x + 5, 22, c.z - 4), V(c.x, .3, c.z), fly, 2.5);
+    later(fly, () => {
       pop(c, R, 'fire'); hit(); shake = .4; fx.glow({ x: c.x, y: 1, z: c.z }, R * 2.5, APO.fire, .35, 3);
       const D = fx.decal(c, R * .9, 'cracks', APO.fire, { a: .8 }); later(1.4, () => D.remove());
       fx.emit(18, { p: { x: c.x, y: .3, z: c.z }, r: R * .4, v: R * 1.6, flat: true, life: .9, size: .5, grow: 2, c: APO.smoke, drag: 2 });
-      fx.emit(14, { p: { x: c.x, y: .3, z: c.z }, r: .5, v: 3, up: 4, life: .8, size: .14, c: 0x5a4030, c2: 'fire', g: 10 }); }, { trail: 'fire', big: true });
+      fx.emit(14, { p: { x: c.x, y: .3, z: c.z }, r: .5, v: 3, up: 4, life: .8, size: .14, c: 0x5a4030, c2: 'fire', g: 10 }); });
   }
   K.apocalypse = S => {
     const st = S.dmg?.stats || {}, dur = durOf(S), F = partOf(S, 'ApocalypseFirePlayer'), L = partOf(S, 'ApocalypseLightningPlayer'), LF = partOf(S, 'ApocalypseLightningFinalStrikePlayer');
