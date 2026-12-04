@@ -181,7 +181,7 @@ export function initScene(el, api) {
     if (l) { l.n += n; l.x++; l.at = time; return; }
     clog.push({ k, src, tgt, n, c, x: 1, at: time }); if (clog.length > 150) clog.shift();
   };
-  const logEl = div('s-log'), lifeEl = div('s-life'), manaEl = div('s-mana'), bar = div('s-bar'), toastEl = div('s-toast');
+  const logEl = div('s-log'), lifeEl = div('s-life'), manaEl = div('s-mana'), bar = div('s-bar'), toastEl = div('s-toast'), trinEl = div('s-trin');
   const pickEl = div('s-pick'); pickEl.hidden = true;
   const tgtEl = div('s-target');
   const shown = new Map(), put = (node, html) => { if (shown.get(node) !== html) { shown.set(node, html); node.innerHTML = html; } };
@@ -15367,7 +15367,7 @@ export function initScene(el, api) {
       const poor = B && me.maxM && !tog[g.name] && !sheet().flame && costOf(B).cost > me.mana;   // not enough mana for it: greyed, as in the game
       return `<button class="s-slot${i === sel ? ' on' : ''}${tog[g.name] ? ' act' : ''}${GN && gl < GN || poor ? ' dim' : ''}" data-k="${k}" data-i="${i}" data-tip="${i}" style="--c:${css(P.el)}">${inf.icon ? `<img src="${esc(inf.icon)}" alt="" draggable="false" data-may-miss>` : ''}<span>${esc(inf.label.slice(0, 3))}</span>${GN ? `<i class="gl" title="${esc(t('Glory'))}">${gl}/${Math.ceil(GN)}</i>` : ''}<b>${keyLabel(k)}</b></button>`;
     }).join('') : `<span class="note">${t(gems.length ? 'No skill of the build is used by hand: they are always on.' : 'Add skills in the Skills tab.')}</span>`));
-    put(buffEl, effects()); put(badEl, ailing());
+    put(buffEl, effects()); put(badEl, ailing()); put(trinEl, tog.Trinity ? trinRing() : '');
     put(logEl, logs.filter(l => time - l.at < 9).map(l => `<div style="--c:${l.c}"${time - l.at > 5 ? ' class="old"' : ''}>${esc(l.text)}${l.n > 1 ? ` ×${l.n}` : ''}</div>`).join(''));
     keysText(); clogHtml(); targetHtml();
     // your life and energy shield (the left orb, energy shield as its ring), mana and the Spirit left unreserved (the right
@@ -15384,12 +15384,18 @@ export function initScene(el, api) {
   // your Runic Ward on the life orb, as the game's HUD: its rune (orb_wardbg / orb_wardfill), lit from the bottom as far
   // as the ward is full. note: how the game lights a part-full rune is not in the data: bottom up as the orb's fill
   const wardRune = p => `<span class="s-ward"><img src="${esc(api.wardOrb?.('bg') || '')}" alt="" draggable="false" data-may-miss><img src="${esc(api.wardOrb?.('fill') || '')}" alt="" draggable="false" data-may-miss style="clip-path:inset(${(100 - p).toFixed(1)}% 0 0 0)"></span>`;
+  // Trinity's gauge, as the game's HUD: its ring (huntresstrinitybase) with an arc of each Affinity over it, fire, cold
+  // and lightning, lit as far as it is full, the bright one (…maxcharge) at its most. note: which way an arc fills and
+  // where the game puts the gauge are not in the data: clockwise, over the skill bar
+  const TRIN = { fire: ['fire', 'firemaxcharge', 0], cold: ['ice', 'icemaxcharg', 120], lightning: ['lightning', 'lightningmaxcharg', 240] };
+  const trinRing = () => `<img src="${esc(api.trinityImg?.('base') || '')}" alt="" draggable="false" data-may-miss>${ELEM.map(e => { const v = Math.min(1, me.aff[e] / TRINITY_MAX), [a, top, from] = TRIN[e], m = `conic-gradient(from ${from}deg, #000 ${(v * 120).toFixed(1)}deg, #0000 0)`;
+    return v > 0 ? `<img src="${esc(api.trinityImg?.(v >= 1 ? top : a) || '')}" alt="" draggable="false" data-may-miss style="-webkit-mask-image:${m};mask-image:${m}">` : ''; }).join('')}`;
   const one = (img, c, title, n, s, bad, hp) =>`<span class="s-buff${bad ? ' bad' : ''}" style="--c:${c}" title="${esc(title)}">${img ? `<img src="${esc(img)}" alt="" draggable="false" data-may-miss>` : `<i>${esc(title.slice(0, 2))}</i>`}${n ? `<em>${n}</em>` : ''}${hp != null ? `<b class="hp" style="--hp:${(hp * 100).toFixed(1)}%"></b>` : ''}${Number.isFinite(s) ? `<small>${Math.ceil(s)}s</small>` : ''}</span>`;
   function effects() {
     const b = [], icon = n => { const g = gemBy(n), inf = g && api.info(g); return inf ? inf.buff || inf.icon : ''; };
     for (const c in charges) if (charges[c]) b.push(one(api.chargeIcon?.(c), css(CHC[c]), `${t(CHARGE[c])} ${charges[c]}/${maxC(c)}`, charges[c]));
     for (const e in me.inf) { const q = infNow(e), I = api.infusion?.(e); if (q.length) b.push(one(I?.icon, css(INF_C[e]), I?.name || e, q.length, q[0] - time)); }
-    for (const k in tog) { const T = tog[k], Q = (T.objs || []).filter(o => !o.dead && o.segs).map(o => o.segs[0]); b.push(one(icon(k), css(T.el), T.kind === 'meta' ? `${T.label}: ${Math.floor(T.energy)}/${Math.ceil(T.need)}` : T.label, T.kind === 'meta' ? `${Math.floor(100 * T.energy / (T.need || 1))}%` : k === 'Trinity' ? ELEM.map(e => Math.floor(me.aff[e])).join('/') : k === 'Arctic Armour' ? Math.floor(me.arctic) : k === 'Wind Dancer' ? Math.floor(me.wind) : k === 'Plague Bearer' ? Math.floor(me.plague || 0) : k === 'Spiraling Conspiracy' ? me.ravens || 0 : '', null, false, Q.length ? Q.reduce((t, q) => t + Math.max(0, q.life), 0) / Q.reduce((t, q) => t + q.max, 0) : null)); }   // a meta gem: its Energy as a % of its maximum, as the game shows it (the Energy itself in its tooltip); Trinity: its Affinity, fire / cold / lightning
+    for (const k in tog) { const T = tog[k], Q = (T.objs || []).filter(o => !o.dead && o.segs).map(o => o.segs[0]); b.push(one(icon(k), css(T.el), T.kind === 'meta' ? `${T.label}: ${Math.floor(T.energy)}/${Math.ceil(T.need)}` : k === 'Trinity' ? `${T.label}: ${ELEM.map(e => Math.floor(me.aff[e])).join(' / ')}` : T.label, T.kind === 'meta' ? `${Math.floor(100 * T.energy / (T.need || 1))}%` : k === 'Arctic Armour' ? Math.floor(me.arctic) : k === 'Wind Dancer' ? Math.floor(me.wind) : k === 'Plague Bearer' ? Math.floor(me.plague || 0) : k === 'Spiraling Conspiracy' ? me.ravens || 0 : '', null, false, Q.length ? Q.reduce((t, q) => t + Math.max(0, q.life), 0) / Q.reduce((t, q) => t + q.max, 0) : null)); }   // a meta gem: its Energy as a % of its maximum, as the game shows it (the Energy itself in its tooltip); Trinity: its Affinity, fire / cold / lightning, in its tooltip
     const sg = {}; for (const s of surges) if (s.until > time) (sg[s.name + s.el] ??= { s, n: 0 }).n++;
     for (const { s, n } of Object.values(sg)) { const I = api.info({ name: s.name }); b.push(one(I.icon, css(s.el), `${I.label}: ${t(s.el[0].toUpperCase() + s.el.slice(1))}`, n, s.until - time)); }
     if (sheet().owl) { const I = api.info({ name: 'Primal Bounty' }); b.push(one(I.icon, css('gold'), I.label, me.owls || 0)); }   // its Owl Feathers
@@ -16377,7 +16383,9 @@ export function initScene(el, api) {
     return { life: (c.lifeRegen || 0) * (1 + l / li) + me.maxL * (sum('L') + FR * (c.regrow?.life || 0)) / 100 / 60 * (li + l) * (c.recMore ?? 1), mana: (c.manaNoCrit && !meIs.CritRecently() ? 0 : c.manaRegen || 0) * (1 + (sum('m') + FR * (c.regrow?.mana || 0)) / 100 / (c.manaInc || 1)) - me.maxM * (c.manaDegen || 0) / 100 / 60 };   // Lich: lose a share of maximum mana a second
   };
   const echoed = () => me.echoed = [...(me.echoed || []).filter(at => time - at <= RECENT), time];   // the spells Echoed recently
-  const speedWhile = b => 1 + prowess().length / 10 + ((sheet().speedWhile || []).filter(w => w.to.includes(b.P.spell ? 'c' : 'a') && meIs[w.cv]?.()).reduce((t, w) => t + w.val, 0) + (b.P.spell || !sheet().speedClose ? 0 : sheet().speedClose * inside(pp, 2).length) + (b.P.spell ? Math.min(30, (sheet().echoSpeed || 0) * (me.echoed || []).filter(at => time - at <= RECENT).length) : 0)) / 100;   // and per spell Echoed recently
+  const speedWhile = b => 1 + prowess().length / 10 + ((sheet().speedWhile || []).filter(w => w.to.includes(b.P.spell ? 'c' : 'a') && meIs[w.cv]?.()).reduce((t, w) => t + w.val, 0) + (b.P.spell || !sheet().speedClose ? 0 : sheet().speedClose * inside(pp, 2).length) + (b.P.spell ? Math.min(30, (sheet().echoSpeed || 0) * (me.echoed || []).filter(at => time - at <= RECENT).length) : 0) + trinitySpeed()) / 100;   // and per spell Echoed recently
+  // Trinity's quality: increased skill speed while your total Affinity is over 250 (its text)
+  const trinitySpeed = () => { const TR = trinity(); return TR && me.aff.fire + me.aff.cold + me.aff.lightning > 250 ? TR['trinity_skill_speed_+%_while_all_resonance_is_at_least_250_to_grant'] || 0 : 0; };
   function withCharms(c) {
     const MB = magma()?.dmg.stats['skill_igneous_shield_grants_block_chance_+%']; if (MB) c = { ...c, block: (c.block || 0) * (1 + MB / 100) };
     const BW = (c.blockWhile || []).reduce((t, w) => t + (meIs[w.cv]?.() ? w.val : 0), 0); if (BW) c = { ...c, block: (c.block || 0) * (1 + BW / 100 / (c.blockInc || 1)) };   // the tree's increased block chance while in a state
