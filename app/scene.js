@@ -2188,7 +2188,7 @@ export function initScene(el, api) {
     fx.ring(p, .2, 1.4, HHD.ring, .25, { a: .6, k: 1.8 }); fx.ring(p, .1, 1, HHD.core, .65, { a: .5, k: 1.6, y: .1 }); fx.glow(q, .9, HHD.hot, .35, 1.8);
     fx.emit(16, { p: q, r: .4, v: 1.2, up: 1.8, life: rnd(.4, .8), size: .25, grow: 1.4, c: HHD.flame, c2: HHD.dark, k: 1.8, drag: 1.5 });
     fx.emit(8, { p: q, r: .5, v: .6, up: .8, life: rnd(.8, 1.6), size: .35, grow: 1.5, c: HHD.dust, smoke: true, a: .2, drag: 1 });
-    fx.emit(20, { p: q, r: .4, v: 1.5, up: 2, life: rnd(2, 3) * .5, size: .03, c: HHD.ember, c2: 'white', k: 2.4, g: 2, drag: 1 });
+    fx.emit(20, { p: q, r: .4, v: 1.5, up: 2, life: rnd(1, 1.5), size: .03, c: HHD.ember, c2: 'white', k: 2.4, g: 2, drag: 1 });
     fx.shatter(p, { n: 6, c: 0x3a2018, e: HHD.rock, life: [4, 5] }); fx.disc(p, 1.2, HHD.rock, 2, { tex: 'cracks', a: .7, k: 1.6, hold: .7, y: .03 });
   };
   function houndLook() {
