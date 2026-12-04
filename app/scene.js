@@ -8292,49 +8292,55 @@ export function initScene(el, api) {
         else if ((tk -= dt) <= 0) { tk = DOT ? .4 : o.every || .4; if (!L && !TN && !cs) fx.ring(p, R * .3, R, col, .35, { a: .45 }); if (!DOT) area(p, R, { ...cur, self: e }, { mult: o.mult ?? .4 }); }
       }, end: () => TW && fx.emit(10, { p: { x: g.position.x, y: .2, z: g.position.z }, r: R, h: 1.5, v: 1.5, up: .5, life: .5, size: .4, grow: 1.6, c: TWIST.base.wind, smoke: true, a: .3 }) });
   }
-  // Twister's look (spear_tornadoes: mini_tornado.ao, windTornado.pet; no tutorial video): a narrow funnel of wind
-  // (windTornado_Base: its emissive 1 / 0.92 / 0.86) with blades of wind whirling round it (tornadoBlades: 1 / 0.88 /
-  // 0.7) for 0.3-0.45 s each, grey smoke swirling for 0.65-0.8 s (swilrSmoke, its albedo 0.46), slices of wind spiralling
-  // up for 0.125-0.5 s (sliceWind 1 / 0.85 / 0.65) and a smoke trail along the ground for 0.5-3 s (smokeTrail, its albedo
-  // 0.36). An elemental one: its funnel and blades that element's (fire 1 / 0.54 / 0.15 and 1 / 0.53 / 0.15, cold 0.77 /
-  // 0.85 / 1 and 0.6 / 0.81 / 1, lightning 0.66 / 0.73 / 1 and 0.4 / 0.51 / 1), with flames (tornadoFlames 1 / 0.43 /
-  // 0.1), snow crystals (0.33 / 0.6 / 1) or bolts (tornadoLightning 0.2 / 0.25 / 1). Its end (tornado_end) a puff.
-  // note: the funnel's height (2.4 m) and width (0.12 m at its foot, 0.67 m at its top), the counts and sizes are the scene's particles, not the game's meshes
-  const TWIST = { base: { wind: 0xffeae0, fire: 0xffb86c, cold: 0xe0edff, lightning: 0xd6e3ff }, blade: { wind: 0xfff1da, fire: 0xffc16c, cold: 0xcbe8ff, lightning: 0xaabdff },
-    slice: 0xffedd3, smoke: 0x757575, trail: 0x5c5c5c, flame: 0xffaf5b, snow: 0x9acbff, bolt: 0x7b88ff };
+  // Twister's look (spear_tornadoes: mini_tornado.ao, windTornado.pet; its tutorial video Twisters): a column of dust
+  // and smoke spinning (windTornado_Base, tornadoBlades: 0.3-0.45 s each; grey smoke swirling for 0.65-0.8 s, swilrSmoke
+  // its albedo 0.46), slices of wind spiralling up for 0.125-0.5 s (sliceWind 1 / 0.85 / 0.65) and a smoke trail along
+  // the ground for 0.5-3 s (smokeTrail, its albedo 0.36). An elemental one glows that element's (its funnel and blades:
+  // fire 1 / 0.54 / 0.15 and 1 / 0.53 / 0.15, cold 0.77 / 0.85 / 1 and 0.6 / 0.81 / 1, lightning 0.66 / 0.73 / 1 and 0.4 /
+  // 0.51 / 1), with flames (tornadoFlames 1 / 0.43 / 0.1), snow crystals (0.33 / 0.6 / 1) or bolts (tornadoLightning 0.2 /
+  // 0.25 / 1), its trail embers of that element. Consuming a Whirlwind: a burst of wind there. Its end (tornado_end) a
+  // puff. note: from the video, the dust's colour (pale grey-brown), the column a little taller than you (2.4 m, 0.12 m
+  // wide at its foot, 0.67 m at its top), the fire one a blaze (its deeper orange 1 / 0.42 / 0.1, read from the video); the counts and sizes are the scene's
+  const TWIST = { base: { wind: 0xa89e94, fire: 0xffb86c, cold: 0xe0edff, lightning: 0xd6e3ff }, blade: { wind: 0xc8beb4, fire: 0xffc16c, cold: 0xcbe8ff, lightning: 0xaabdff },
+    slice: 0xffedd3, smoke: 0x757575, trail: 0x5c5c5c, flame: 0xffaf5b, blaze: 0xff6a1a, snow: 0x9acbff, bolt: 0x7b88ff };
   function twistLook(p, R, els, dt) {
-    const el = els.find(x => TWIST.blade[x]) || 'wind', H = 2.4, w = h => .12 + .55 * (h / H) ** 1.2;
-    for (let i = 0; i < 2; i++) {   // bits of its blades flung off it
-      const h = rnd(H), b = rnd(TAU), q = w(h) * 1.05;
-      fx.emit(1, { p: { x: p.x + Math.cos(b) * q, y: h, z: p.z + Math.sin(b) * q }, dir: V(-Math.sin(b) * 4, .6, Math.cos(b) * 4), life: rnd(.3, .45) * .6, size: .06, c: TWIST.blade[el], c2: 'white', k: el === 'wind' ? 1.5 : 2.3 });
+    const el = els.find(x => x !== 'wind' && TWIST.blade[x]) || 'wind', H = 2.4, w = h => .12 + .55 * (h / H) ** 1.2, wind = el === 'wind';
+    for (let i = 0; i < 3; i++) {   // its dust, or its element's glow, whirling up it
+      const h = rnd(H), b = rnd(TAU), q = w(h) * .9;
+      fx.emit(1, { p: { x: p.x + Math.cos(b) * q, y: h, z: p.z + Math.sin(b) * q }, dir: V(-Math.sin(b) * 1.5, .5, Math.cos(b) * 1.5), life: rnd(.3, .45), size: .3 + h * .15, grow: 1.3, c: TWIST.base[el], c2: TWIST.blade[el], smoke: wind, a: .3, k: wind ? 1 : 1.8 });
     }
-    if (Math.random() < dt * 12) { const h = rnd(.6), a = rnd(TAU), r = w(h) + .15; fx.emit(1, { p: { x: p.x + Math.cos(a) * r, y: h, z: p.z + Math.sin(a) * r }, dir: V(-Math.sin(a) * 1.5, .5, Math.cos(a) * 1.5), life: rnd(.65, .8), size: .35, grow: 1.5, c: TWIST.smoke, smoke: true, a: .22 }); }
-    if (Math.random() < dt * 12) { const a = rnd(TAU); fx.emit(1, { p: { x: p.x + Math.cos(a) * .15, y: .1, z: p.z + Math.sin(a) * .15 }, dir: V(-Math.sin(a) * 2.5, 5, Math.cos(a) * 2.5), life: rnd(.125, .5), size: .05, c: TWIST.slice, c2: 'white', k: 1.6 }); }
-    if (Math.random() < dt * 14) fx.emit(1, { p: { x: p.x, y: .08, z: p.z }, r: R * .4, v: .1, life: rnd(.5, 3), size: .35, grow: 1.8, c: TWIST.trail, smoke: true, a: .18, flat: true });
-    if (el === 'fire' && Math.random() < dt * 14) { const h = rnd(H * .8); fx.emit(1, { p: { x: p.x, y: h, z: p.z }, r: w(h), up: 1.5, life: rnd(.3, .6), size: .14, c: TWIST.flame, c2: TWIST.blade.fire, k: 2.4 }); }
-    if (el === 'cold' && Math.random() < dt * 10) { const h = rnd(H); fx.emit(1, { p: { x: p.x, y: h, z: p.z }, r: w(h) * 1.2, v: .6, life: rnd(.5, 1), size: .04, c: TWIST.snow, c2: 'white', k: 2.4, g: 1 }); }
+    if (Math.random() < dt * 12) { const h = rnd(.6), a = rnd(TAU), r = w(h) + .15; fx.emit(1, { p: { x: p.x + Math.cos(a) * r, y: h, z: p.z + Math.sin(a) * r }, dir: V(-Math.sin(a) * 1.5, .5, Math.cos(a) * 1.5), life: rnd(.65, .8), size: .4, grow: 1.5, c: TWIST.smoke, smoke: true, a: .25 }); }
+    if (Math.random() < dt * 12) { const a = rnd(TAU); fx.emit(1, { p: { x: p.x + Math.cos(a) * .15, y: .1, z: p.z + Math.sin(a) * .15 }, dir: V(-Math.sin(a) * 2.5, 5, Math.cos(a) * 2.5), life: rnd(.125, .5), size: .05, c: TWIST.slice, c2: 'white', k: wind ? 1.2 : 1.8 }); }
+    if (Math.random() < dt * 14) fx.emit(1, wind ? { p: { x: p.x, y: .08, z: p.z }, r: R * .4, v: .1, life: rnd(.5, 3), size: .35, grow: 1.8, c: TWIST.trail, smoke: true, a: .2, flat: true }
+      : { p: { x: p.x, y: .05, z: p.z }, r: R * .6, v: .05, life: rnd(.5, 3), size: .05, c: el === 'fire' ? TWIST.flame : TWIST.blade[el], c2: 'white', k: 2.2, flat: true });
+    if (el === 'fire') for (let i = 0; i < 4; i++) { const h = rnd(H * .9); fx.emit(1, { p: { x: p.x, y: h, z: p.z }, r: w(h) * 1.3, up: 1.5, life: rnd(.3, .6), size: .3 + h * .12, grow: .5, c: TWIST.flame, c2: TWIST.blaze, k: 3 }); }
+    if (el === 'cold' && Math.random() < dt * 14) { const h = rnd(H); fx.emit(1, { p: { x: p.x, y: h, z: p.z }, r: w(h) * 1.2, v: .6, life: rnd(.5, 1), size: .04, c: TWIST.snow, c2: 'white', k: 2.4, g: 1 }); }
     if (el === 'lightning' && Math.random() < dt * 4) { const h = rnd(.3, H), a = rnd(TAU), r = w(h); fx.bolt(V(p.x + Math.cos(a) * r, h, p.z + Math.sin(a) * r), V(p.x + Math.cos(a + 1.5) * r, h + rnd(-.5, .5), p.z + Math.sin(a + 1.5) * r), TWIST.bolt, .12, .02, .2); }
     return el;
   }
-  // its funnel (windTornado_Base's cylinder) and its blades (tornadoBlades) round it, spinning, as two see-through
-  // cones of wind streaks (the game's tile_wind texture: here drawn by the scene), faded in and out
+  const twistBurst = c => { fx.glow({ x: c.x, y: 1, z: c.z }, 1.2, TWIST.slice, .2, 1.6); fx.emit(24, { p: { x: c.x, y: 1, z: c.z }, r: .3, v: 6, up: 1, life: rnd(.2, .45), size: .06, c: TWIST.slice, c2: 'white', k: 1.8, drag: 3 }); };
+  // its funnel (windTornado_Base's cylinder) and its blades (tornadoBlades) round it, spinning: two see-through cones of
+  // soft wisps (the game's tile_wind texture: here drawn by the scene), dusty, glowing once elemental, faded in and out
   const TWIST_GEO = new THREE.CylinderGeometry(.67, .12, 2.4, 20, 1, true).translate(0, 1.2, 0);
   let twistTex = null;
-  function twistStreaks() {
-    if (twistTex) return twistTex;   // drawn once
+  function twistWisps() {
+    if (twistTex) return twistTex;
     const cv = document.createElement('canvas'); cv.width = 128; cv.height = 256; const g = cv.getContext('2d');
-    for (let i = 0; i < 22; i++) {
-      const x = rnd(128), y = rnd(256), l = rnd(40, 130), gr = g.createLinearGradient(x, y, x + l, y - l * .35);
-      gr.addColorStop(0, 'rgba(255,255,255,0)'); gr.addColorStop(.5, 'rgba(255,255,255,.9)'); gr.addColorStop(1, 'rgba(255,255,255,0)');
-      g.strokeStyle = gr; g.lineWidth = rnd(2, 7); g.beginPath(); g.moveTo(x, y); g.lineTo(x + l, y - l * .35); g.stroke();
+    g.filter = 'blur(4px)';
+    for (let i = 0; i < 16; i++) {
+      const x = rnd(128), y = rnd(256), l = rnd(60, 140), gr = g.createLinearGradient(x, y, x + l, y - l * .35);
+      gr.addColorStop(0, 'rgba(255,255,255,0)'); gr.addColorStop(.5, `rgba(255,255,255,${rnd(.5, .9)})`); gr.addColorStop(1, 'rgba(255,255,255,0)');
+      g.strokeStyle = gr; g.lineWidth = rnd(8, 22); g.beginPath(); g.moveTo(x, y); g.lineTo(x + l, y - l * .35); g.stroke();
     }
     twistTex = new THREE.CanvasTexture(cv); twistTex.wrapS = twistTex.wrapT = THREE.RepeatWrapping; twistTex.repeat.set(2, 1); return twistTex;
   }
   function twistFunnel(g) {
-    const mk = (k, a) => { const m = new THREE.Mesh(TWIST_GEO, new THREE.MeshBasicMaterial({ map: twistStreaks(), transparent: true, opacity: 0, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide })); m.scale.setScalar(k); m.userData.a = a; g.add(m); return m; };
-    const L = [mk(1, .5), mk(1.12, .65)];
+    const mk = (k, a) => { const m = new THREE.Mesh(TWIST_GEO, new THREE.MeshBasicMaterial({ map: twistWisps(), transparent: true, opacity: 0, depthWrite: false, side: THREE.DoubleSide })); m.scale.setScalar(k); m.userData.a = a; g.add(m); return m; };
+    const L = [mk(1, .55), mk(1.12, .4)];
+    let was = 'wind';
     return (dt, s, dur, el) => {
       const f = Math.max(0, Math.min(1, s / .15, (dur - s) / .2));
+      if (el !== was) { was = el; L.forEach(m => { m.material.blending = THREE.AdditiveBlending; m.material.needsUpdate = true; }); }   // elemental: it glows
       L.forEach((m, i) => { m.rotation.y -= dt * (12 + i * 7); m.material.opacity = m.userData.a * f; m.material.color.setHex(i ? TWIST.blade[el] : TWIST.base[el]); });
     };
   }
@@ -11204,7 +11210,7 @@ export function initScene(el, api) {
     const fan = (T, c, a0, n, mult) => { for (let k = 0; k < n; k++) vortex(T, c, S.A, durOf(S), { dir: a0 + (k - (n - 1) / 2) * spread, speed, every: st.twister_hit_interval_ms / 1000, mult, rehit, consume: takeWhirl }); };
     // a Whirlwind it touches: consumed, one more twister and more damage per stage, its element (the twister's and the new ones')
     const takeWhirl = (W, p, o, cur) => {
-      W.dead = true; o.mult = 1 + st['twister_damage_+%_final_per_whirling_slash_stage'] * W.stage / 100;
+      W.dead = true; twistBurst(p); o.mult = 1 + st['twister_damage_+%_final_per_whirling_slash_stage'] * W.stage / 100;
       const T = W.X.got ? gainAs(cur, W.X.got, st['twister_gain_%_elemental_damage_of_corresponding_type']) : cur;
       fan(T, { x: p.x, z: p.z }, o.dir, W.stage, o.mult); return T;
     };
