@@ -316,8 +316,8 @@ export function initScene(el, api) {
   // Flameblast: its stages (the charge's share of its most), each its radius more and its more damage
   // a stage per use time while channelled, so its most in that many uses. note: other charges fill in the scene's 1.6 s
   // Supercharged Slam: a stage per its own attack time (cast_time_ms, which its text says nothing modifies; rockMace.ao's 3 s charge)
-  const fill = (b, t) => { const SC = b?.dmg?.stats?.channelled_slam_max_stages; if (SC) return Math.min(1, t / (SC * SK.skills[b.name].cast_time_ms / 1000));
-    const m = b?.dmg?.stats?.flameblast_maximum_stages; return Math.min(1, t / (b?.P?.perfect ? perfAt(b) : m ? m * useTime(b) : 1.6)); };
+  const fill = (b, t) => { const st = b?.dmg?.stats, SC = st?.channelled_slam_max_stages, m = st?.flameblast_maximum_stages;
+    return Math.min(1, t / (SC ? SC * SK.skills[b.name].cast_time_ms / 1000 : b?.P?.perfect ? perfAt(b) : m ? m * useTime(b) : 1.6)); };
   // a skill's Perfect Timing: its moment into the channel and half its window (its base window, the scene's 0.4 s if it
   // has none, with its modifiers). Perfect Strike's moment is its max stage, 1.6 s into its 2 s channel loop
   // (perfect_strike.atl GP_perfectstrike_loop_base), which it releases on its own at its end, the loop as long as its
