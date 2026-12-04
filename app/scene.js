@@ -13968,8 +13968,7 @@ export function initScene(el, api) {
   // 0.57) and a pale violet flash for 1 s (midnight 0.9 / 0.75 / 1). note: their sizes the scene's
   const TSNP = { beam: 0xc481ff, bubble: 0x80b3ff, bubble2: 0xb3d1ff, ring: 0xff7529, core: 0xff703d, wisp: 0xffae91, mid: 0xe5beff };
   K.tsnap = S => later(.3 * useTime(S), () => {
-    for (const k in cdReady) if (k !== S.name) cdReady[k] = [];
-    for (const k in trigReady) if (k !== S.name) trigReady[k] = [];
+    for (const r of [cdReady, trigReady]) for (const k in r) if (k !== S.name) r[k] = [];
     const q = { x: pp.x, y: 1.1, z: pp.z };
     fx.pillar(pp, .2, 3.5, TSNP.beam, .3, 2.2); fx.ball(q, 1.6, TSNP.bubble, 1, 1); fx.ball(q, 1.2, TSNP.bubble2, .8, .8);
     fx.ring(pp, .3, 1.3, TSNP.ring, 1.2, { a: .8, y: 1.1, k: 2.2 }); fx.glow(q, 1, TSNP.core, rnd(.9, 1.1), 1.8);
