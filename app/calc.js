@@ -2371,9 +2371,10 @@ function curseOf(st, sum, finals = {}) {
 // self-check: a support's "more" chance multiplies the gem's own, "increased" ones add up
 { const a = ailments({ 'active_skill_ignite_chance_+%_final': 50 }, { 'ignite_chance_+%': 20 }, { 'support_ignition_chance_to_ignite_+%_final': 100 }, []);
   console.assert(Math.abs(a.igniteChance - 1.2 * 1.5 * 2) < 1e-9 && a.bleed === 0 && a.stun === 1, 'ailment modifiers', a); }
-// ...Glacial Cascade's second part: much more damage when it consumes a freeze, more on unique enemies; it never freezes
-{ const a = skill({ name: 'Glacial Cascade', level: 10, supports: [] }, { gems: [], items: {} }, {}).ail;
-  console.assert(a.consume.freeze.unique > a.consume.freeze.non_unique && a.never.freeze && !a.never.shock, 'consume bonus and never_freeze', a); }
+// ...Glacial Cascade's last spike (its own stat set): much more damage when it consumes a freeze, more on unique enemies;
+// its other spikes have none of it; it never freezes
+{ const o = skill({ name: 'Glacial Cascade', level: 10, supports: [] }, { gems: [], items: {} }, {}), a = o.parts.GlacialCascadeLastSpikePlayer.ail;
+  console.assert(a.consume.freeze.unique > a.consume.freeze.non_unique && !o.ail.consume?.freeze && o.ail.never.freeze && !o.ail.never.shock, 'consume bonus and never_freeze', a, o.ail); }
 // ...and Elemental Weakness lowers every elemental resistance, not chaos
 { const c = skill({ name: 'Elemental Weakness', level: 10, supports: [] }, { gems: [], items: {} }, {}).curse;
   console.assert(c.res.fire < 0 && c.res.fire === c.res.cold && c.res.chaos === 0 && c.effect === 1, 'curse', c); }

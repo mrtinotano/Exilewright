@@ -519,12 +519,6 @@ for g in sorted(gems, key=lambda g: g['source'] == 'gem_cutting'):   # skills go
     if hit and (r := dict(zip(map(sid, ss_tab[hit_set]['ConstantStats']), ss_tab[hit_set]['ConstantStatsValues'])).get('active_skill_base_area_of_effect_radius')):
         hit['radius'] = r   # its own (Volcanic Steps' 12), for the skill window's radius
     flags = sorted({k for x in allfx for i in [x['StatSet']] + x['AdditionalStatSets'] for k in map(sid, ss_tab[i]['ImplicitStats']) if PART_FLAG.search(k)})
-    part, part_levels = {}, {}
-    for i in more_sets:
-        part.update({k: v for k, v in zip(map(sid, ss_tab[i]['ConstantStats']), ss_tab[i]['ConstantStatsValues']) if PART_RULE.search(k)})
-        for r in ss_lvl.get(i, []):
-            part_levels.setdefault(r['GemLevel'], {}).update({k: v for k, v in zip(map(sid, r['AdditionalStats']), r['AdditionalStatsValues']) if PART_RULE.search(k)})
-    part_levels = {l: x for l, x in part_levels.items() if x}
     # the gem's other parts with damage of their own (Earthshatter's spike, Forge Hammer's fissures): every stat of the
     # part and its multiplier per level, as the skill's (stat_levels)
     # an additional stat set of a granted effect is laid over its main one but for its IgnoredStats: a stat both have adds
@@ -538,6 +532,15 @@ for g in sorted(gems, key=lambda g: g['source'] == 'gem_cutting'):   # skills go
         return c
     parts = {ss_tab[i]['Id']: {'constant': over(i, c), 'levels': lv, **tab(i)} for i in more_sets for c, lv in [stat_levels([] if ge_of[i] in effects else [ge_of[i]], [i])]
              if any('_base_multiplier' in x or 'wild_beast_damage_+%_final' in x or any(k.startswith(('spell_minimum_base_', 'flame_wall_minimum_added_')) or k.startswith('secondary_minimum_base_') and ge_of[i] not in effects or k.endswith('_damage_to_deal_per_minute') for k in x) for x in [c, *lv.values()])}   # an attack's multiplier or a spell's own damage (Volcano's projectiles); Savage Fury's frenzy; a skill it sets off (Infernal Cry's Combust); what Flame Wall adds to the projectiles through it
+    # the rules of its other stat sets without damage of their own, for its hit (Supercharged Slam's Aftershocks); a set
+    # with its own damage keeps its own (Toxic Growth's burst poisons, its Pustules' impact does not)
+    part, part_levels = {}, {}
+    for i in more_sets:
+        if ss_tab[i]['Id'] in parts: continue
+        part.update({k: v for k, v in zip(map(sid, ss_tab[i]['ConstantStats']), ss_tab[i]['ConstantStatsValues']) if PART_RULE.search(k)})
+        for r in ss_lvl.get(i, []):
+            part_levels.setdefault(r['GemLevel'], {}).update({k: v for k, v in zip(map(sid, r['AdditionalStats']), r['AdditionalStatsValues']) if PART_RULE.search(k)})
+    part_levels = {l: x for l, x in part_levels.items() if x}
     # the secondary radius of a part without damage of its own, as the skill's (Detonating Arrow's explosion: the arrow's damage)
     R2 = 'active_skill_base_secondary_area_of_effect_radius'
     for i in more_sets:
@@ -1354,7 +1357,8 @@ assert all(k in game for k in ('ShockChanceMultiplier', 'IgniteChanceMultiplier'
     'BaseShockDuration', 'FreezeDuration', 'FreezeDamageScale', 'FreezeThresholdModifier', 'FreezeModifierDuration', 'HeavyStunDamageScale',
     'HeavyStunThresholdModifier', 'HeavyStunModifierDuration', 'BaseFlammabilityDuration')) and all(mon_stats.get(k) for k in ('base_heavy_stun_duration_ms', 'poise_decay_delay_ms', 'poise_decay_%_per_second')), 'GameConstants / monster.ot: ailment rules'
 assert skills['Shockwave Totem']['levels'][20]['_base_multiplier'] == 6600 and skills['Artillery Ballista']['levels'][20]['_base_multiplier'] == 4000, "a totem's own attack"
-assert skills['Glacial Cascade']['part']['active_skill_consume_enemy_freeze_to_gain_damage_against_unique_+%_final'] > 0 and 'never_freeze' in skills['Glacial Cascade']['flags'], 'other stat sets of a skill'
+assert skills['Glacial Cascade']['parts']['GlacialCascadeLastSpikePlayer']['constant']['active_skill_consume_enemy_freeze_to_gain_damage_against_unique_+%_final'] > 0 and 'never_freeze' in skills['Glacial Cascade']['flags'], 'other stat sets of a skill'
+assert 'part' not in skills['Toxic Growth'] and skills['Supercharged Slam']['part'], "a set with its own damage keeps its rules (Toxic Growth's burst poisons, its Pustules' impact does not)"
 assert rarity['unique']['poise'] == 500 and rarity['rare']['curse'] == -30, 'monster rarity: poise / curse effect'
 assert sorted(map_tiers) == list(range(1, 17)) and map_tiers[16] == {**map_tiers[16], 'level': 80, 'tag': 'highest'}, 'waystone tiers (BaseItemTypes MapKeyTier<n>, MapTiers)'
 assert all(e['rolls'] and set(e['rolls']) <= {'low', 'medium', 'high', 'highest'} and all(lo <= hi for r in e['rolls'].values() for lo, hi in r) for e in map_mods.values()) and map_mods['MapMonsterDamageAsFire']['rolls']['high'] == [[15, 19]] and map_mods['MapSpreadChilledGround']['radius'] == 26     and 'MapMonstersStealCharges' not in map_mods and set(map_mods['MapMonsterSpeedIncrease']['rolls']) == {'high', 'highest'} and map_mods['MapMonsterArmoured']['rolls'] == {t: [[35, 55]] for t in ('low', 'medium', 'high', 'highest')}, 'waystone modifiers (Mods domain 6, map_key_ tags or default)'

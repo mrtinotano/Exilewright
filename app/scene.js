@@ -713,8 +713,8 @@ export function initScene(el, api) {
       if (!S.src && S.name === 'Pounce' && D.part?.['skill_wolf_mark_damage_taken_+%_per_nearby_enemy']) pounceMark(d, S);
       if (!S.src && S.P.attack) manifest(d);
       if (!S.src && S.P.detonator && d.spears) spearsOff(d, S); else if (S.raFinal) spearheads(d, S.raFinal);
-      const BS = !S.src && D?.part?.broken_stance_hit_limit;
-      if (BS && d.dazed > time && !(d.riven?.until > time)) { d.riven = { until: Infinity, hits: BS + (D.stats.broken_stance_hit_limit || 0), mag: (raw.physical || 0) * D.part['exploit_debuff_attack_damage_to_convert_to_magnitude_%'] / 100 }; d.dazed = 0; fx.text(over(d), t('Broken Stance'), css('gold'), .3); }
+      const VD = !S.src && SK.skills[S.name]?.parts?.VaultingImpactDazedPlayer?.constant, BS = VD?.broken_stance_hit_limit;   // Vaulting Impact's Dazed stat set
+      if (BS && d.dazed > time && !(d.riven?.until > time)) { d.riven = { until: Infinity, hits: BS + (D.stats.broken_stance_hit_limit || 0), mag: (raw.physical || 0) * VD['exploit_debuff_attack_damage_to_convert_to_magnitude_%'] / 100 }; d.dazed = 0; fx.text(over(d), t('Broken Stance'), css('gold'), .3); }
       const EI = !S.src && has(d, 'immobilised') ? 1 + (shrineOn()?.['tactician_artillery_ballista_aura_damage_+%_final_vs_immobilised_enemies'] || 0) / 100 : 1;   // Siege Ballista's Embankment
       for (const el in raw) { const got = dealt[el] = FF != null ? 0 : takes(d, el, raw[el], true, TIA ? 100 : D?.stats?.['enemy_phys_reduction_%_penalty_vs_hit'], W.pen[el], INV, ZR) * EI; total += got; if (got > best) { best = got; top = el; } }
       // Lightning Conduit consumes the shock it hit: the first consumed, its additional bolts fall among the enemies in its area

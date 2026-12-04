@@ -5537,9 +5537,6 @@
     "base_lightning_damage_can_electrocute",
     "never_shock"
    ],
-   "part": {
-    "electrocute_threshold_+%_final": 100
-   },
    "parts": {
     "ValakosChargeArcPlayer": {
      "constant": {
@@ -10664,10 +10661,6 @@
    "weapons": [
     "Bows"
    ],
-   "part": {
-    "active_skill_ignite_chance_+%_final": 200,
-    "active_skill_ignite_proliferation_radius": 18
-   },
    "parts": {
     "PhantasmalArrowExplosionPlayer": {
      "constant": {
@@ -40323,9 +40316,6 @@
    "duration_ms": null,
    "projectile_collision": null,
    "weapons": null,
-   "part": {
-    "active_skill_hit_damage_stun_multiplier_+%_final": -100
-   },
    "parts": {
     "ConcussiveRunesPlayer": {
      "constant": {
@@ -46754,9 +46744,6 @@
    "duration_ms": 10000,
    "projectile_collision": null,
    "weapons": null,
-   "part": {
-    "active_skill_hit_damage_freeze_multiplier_+%_final": 50
-   },
    "parts": {
     "GrimPillarsExplodePlayer": {
      "constant": {
@@ -53524,9 +53511,6 @@
    "weapons": [
     "Shields"
    ],
-   "part": {
-    "active_skill_hit_damage_stun_multiplier_+%_final": 50
-   },
    "parts": {
     "ShieldChargeFinalConePlayer": {
      "constant": {
@@ -75479,9 +75463,6 @@
    "weapons": [
     "Spears"
    ],
-   "part": {
-    "base_chance_to_inflict_bleeding_%": 100
-   },
    "parts": {
     "RapidAssaultFinalHitPlayer": {
      "constant": {
@@ -76527,131 +76508,6 @@
    "flags": [
     "cannot_cause_bleeding"
    ],
-   "part": {
-    "blood_hunt_skill_area_of_effect_+%_final_per_X_blood_loss_consumed_up_to_500%": 10
-   },
-   "part_levels": {
-    "1": {
-     "blood_hunt_X_blood_loss_consumed_for_skill_area_of_effect_+%_final": 1
-    },
-    "2": {
-     "blood_hunt_X_blood_loss_consumed_for_skill_area_of_effect_+%_final": 1
-    },
-    "3": {
-     "blood_hunt_X_blood_loss_consumed_for_skill_area_of_effect_+%_final": 2
-    },
-    "4": {
-     "blood_hunt_X_blood_loss_consumed_for_skill_area_of_effect_+%_final": 3
-    },
-    "5": {
-     "blood_hunt_X_blood_loss_consumed_for_skill_area_of_effect_+%_final": 7
-    },
-    "6": {
-     "blood_hunt_X_blood_loss_consumed_for_skill_area_of_effect_+%_final": 12
-    },
-    "7": {
-     "blood_hunt_X_blood_loss_consumed_for_skill_area_of_effect_+%_final": 18
-    },
-    "8": {
-     "blood_hunt_X_blood_loss_consumed_for_skill_area_of_effect_+%_final": 25
-    },
-    "9": {
-     "blood_hunt_X_blood_loss_consumed_for_skill_area_of_effect_+%_final": 37
-    },
-    "10": {
-     "blood_hunt_X_blood_loss_consumed_for_skill_area_of_effect_+%_final": 54
-    },
-    "11": {
-     "blood_hunt_X_blood_loss_consumed_for_skill_area_of_effect_+%_final": 79
-    },
-    "12": {
-     "blood_hunt_X_blood_loss_consumed_for_skill_area_of_effect_+%_final": 113
-    },
-    "13": {
-     "blood_hunt_X_blood_loss_consumed_for_skill_area_of_effect_+%_final": 151
-    },
-    "14": {
-     "blood_hunt_X_blood_loss_consumed_for_skill_area_of_effect_+%_final": 203
-    },
-    "15": {
-     "blood_hunt_X_blood_loss_consumed_for_skill_area_of_effect_+%_final": 223
-    },
-    "16": {
-     "blood_hunt_X_blood_loss_consumed_for_skill_area_of_effect_+%_final": 246
-    },
-    "17": {
-     "blood_hunt_X_blood_loss_consumed_for_skill_area_of_effect_+%_final": 272
-    },
-    "18": {
-     "blood_hunt_X_blood_loss_consumed_for_skill_area_of_effect_+%_final": 302
-    },
-    "19": {
-     "blood_hunt_X_blood_loss_consumed_for_skill_area_of_effect_+%_final": 339
-    },
-    "20": {
-     "blood_hunt_X_blood_loss_consumed_for_skill_area_of_effect_+%_final": 381
-    },
-    "21": {
-     "blood_hunt_X_blood_loss_consumed_for_skill_area_of_effect_+%_final": 429
-    },
-    "22": {
-     "blood_hunt_X_blood_loss_consumed_for_skill_area_of_effect_+%_final": 482
-    },
-    "23": {
-     "blood_hunt_X_blood_loss_consumed_for_skill_area_of_effect_+%_final": 541
-    },
-    "24": {
-     "blood_hunt_X_blood_loss_consumed_for_skill_area_of_effect_+%_final": 608
-    },
-    "25": {
-     "blood_hunt_X_blood_loss_consumed_for_skill_area_of_effect_+%_final": 683
-    },
-    "26": {
-     "blood_hunt_X_blood_loss_consumed_for_skill_area_of_effect_+%_final": 767
-    },
-    "27": {
-     "blood_hunt_X_blood_loss_consumed_for_skill_area_of_effect_+%_final": 862
-    },
-    "28": {
-     "blood_hunt_X_blood_loss_consumed_for_skill_area_of_effect_+%_final": 969
-    },
-    "29": {
-     "blood_hunt_X_blood_loss_consumed_for_skill_area_of_effect_+%_final": 1089
-    },
-    "30": {
-     "blood_hunt_X_blood_loss_consumed_for_skill_area_of_effect_+%_final": 1223
-    },
-    "31": {
-     "blood_hunt_X_blood_loss_consumed_for_skill_area_of_effect_+%_final": 1296
-    },
-    "32": {
-     "blood_hunt_X_blood_loss_consumed_for_skill_area_of_effect_+%_final": 1374
-    },
-    "33": {
-     "blood_hunt_X_blood_loss_consumed_for_skill_area_of_effect_+%_final": 1457
-    },
-    "34": {
-     "blood_hunt_X_blood_loss_consumed_for_skill_area_of_effect_+%_final": 1544
-    },
-    "35": {
-     "blood_hunt_X_blood_loss_consumed_for_skill_area_of_effect_+%_final": 1637
-    },
-    "36": {
-     "blood_hunt_X_blood_loss_consumed_for_skill_area_of_effect_+%_final": 1735
-    },
-    "37": {
-     "blood_hunt_X_blood_loss_consumed_for_skill_area_of_effect_+%_final": 1839
-    },
-    "38": {
-     "blood_hunt_X_blood_loss_consumed_for_skill_area_of_effect_+%_final": 1949
-    },
-    "39": {
-     "blood_hunt_X_blood_loss_consumed_for_skill_area_of_effect_+%_final": 2066
-    },
-    "40": {
-     "blood_hunt_X_blood_loss_consumed_for_skill_area_of_effect_+%_final": 2190
-    }
-   },
    "parts": {
     "BloodHuntExplosionPlayer": {
      "constant": {
@@ -77996,9 +77852,6 @@
    "flags": [
     "cannot_pierce"
    ],
-   "part": {
-    "active_skill_shock_chance_+%_final": 100
-   },
    "parts": {
     "LightningSpearSecondaryProjectilePlayer": {
      "constant": {
@@ -78556,10 +78409,6 @@
    "flags": [
     "always_pierce"
    ],
-   "part": {
-    "active_skill_hit_damage_freeze_multiplier_+%_final": 50,
-    "active_skill_chill_effect_+%_final": 50
-   },
    "parts": {
     "GlacialLanceWallsPlayer": {
      "constant": {
@@ -79347,9 +79196,6 @@
     "One Hand Maces",
     "Two Hand Maces"
    ],
-   "part": {
-    "active_skill_damage_+%_final_against_heavy_stunned_enemies": 50
-   },
    "parts": {
     "RollingSlamSecondSlamPlayer": {
      "constant": {
@@ -82138,10 +81984,6 @@
     "cannot_knockback",
     "never_freeze"
    ],
-   "part": {
-    "active_skill_consume_enemy_freeze_to_gain_damage_against_unique_+%_final": 425,
-    "active_skill_consume_enemy_freeze_to_gain_damage_against_non_unique_+%_final": 250
-   },
    "parts": {
     "GlacialCascadeLastSpikePlayer": {
      "constant": {
@@ -91649,9 +91491,6 @@
    "weapons": [
     "Crossbows"
    ],
-   "part": {
-    "number_of_poison_cloud_allowed": 6
-   },
    "parts": {
     "ToxicGrenadeCloudPlayer": {
      "constant": {
@@ -92994,10 +92833,6 @@
    "weapons": [
     "Quarterstaves"
    ],
-   "part": {
-    "active_skill_shock_chance_+%_final": 100,
-    "shock_effect_+%": 100
-   },
    "parts": {
     "TempestFlurryPlayerThirdStrike": {
      "constant": {
@@ -93945,10 +93780,6 @@
    "weapons": [
     "Quarterstaves"
    ],
-   "part": {
-    "charged_staff_cone_angle": 45,
-    "charged_staff_bonus_width": 15
-   },
    "parts": {
     "ChargedStaffShockwavePlayer": {
      "constant": {
@@ -94882,9 +94713,6 @@
    "flags": [
     "cannot_damage_bell"
    ],
-   "part": {
-    "bell_shockwave_cooldown_ms": 300
-   },
    "parts": {
     "TempestBellShockwavePlayer": {
      "constant": {
@@ -95950,10 +95778,6 @@
    "duration_ms": null,
    "projectile_collision": 2,
    "weapons": null,
-   "part": {
-    "bone_spear_power_charged_aoe_+": 7,
-    "bone_spear_power_charged_aoe_+%_final_per_additional_power_charge": 40
-   },
    "parts": {
     "BonestormExplosionPlayer": {
      "constant": {
@@ -98199,9 +98023,6 @@
    "weapons": [
     "Bows"
    ],
-   "part": {
-    "base_chance_to_poison_on_hit_%": 100
-   },
    "parts": {
     "ToxicGrowthBurstPlayer": {
      "constant": {
@@ -98631,10 +98452,6 @@
    "weapons": [
     "Bows"
    ],
-   "part": {
-    "active_skill_shock_chance_+%_final": 500,
-    "active_skill_shock_as_though_damage_+%_final": 50
-   },
    "parts": {
     "StormcallerArrowBoltPlayer": {
      "constant": {
@@ -100119,9 +99936,6 @@
    "weapons": [
     "Bows"
    ],
-   "part": {
-    "number_of_poison_cloud_allowed": 6
-   },
    "parts": {
     "GasArrowGasDegenPlayer": {
      "constant": {
@@ -100790,9 +100604,6 @@
    "duration_ms": null,
    "projectile_collision": 2,
    "weapons": null,
-   "part": {
-    "active_skill_ignite_chance_+%_final": 100
-   },
    "parts": {
     "FireballSecondaryProjectilePlayer": {
      "constant": {
@@ -103758,9 +103569,6 @@
    "weapons": [
     "Bows"
    ],
-   "part": {
-    "poison_vine_arrow_vine_stored_poison_damage_+%_final": -50
-   },
    "parts": {
     "VineArrowFlowerPlayer": {
      "constant": {
@@ -104999,9 +104807,6 @@
    "flags": [
     "always_pierce"
    ],
-   "part": {
-    "base_ignite_effect_+%": 100
-   },
    "parts": {
     "ExplosiveSpearExplodePlayer": {
      "constant": {
@@ -109496,10 +109301,6 @@
     "One Hand Maces",
     "Two Hand Maces"
    ],
-   "part": {
-    "cascade_aftershock_spacing_area_%_override": 105,
-    "cascade_aftershock_angle_offset_override": 30
-   },
    "parts": {
     "StampedeSlamPlayer": {
      "constant": {
@@ -110998,10 +110799,6 @@
     "cannot_break_armour",
     "cannot_cancel_skill_before_contact_point"
    ],
-   "part": {
-    "exploit_debuff_attack_damage_to_convert_to_magnitude_%": 5,
-    "active_skill_damage_+%_final_vs_unique_enemies": 0
-   },
    "parts": {
     "HighVelocityRoundsArmourBrokenPlayer": {
      "constant": {
@@ -115683,128 +115480,6 @@
    "weapons": [
     "Crossbows"
    ],
-   "part_levels": {
-    "1": {
-     "active_skill_chill_as_though_damage_+%_final": 200
-    },
-    "2": {
-     "active_skill_chill_as_though_damage_+%_final": 210
-    },
-    "3": {
-     "active_skill_chill_as_though_damage_+%_final": 220
-    },
-    "4": {
-     "active_skill_chill_as_though_damage_+%_final": 230
-    },
-    "5": {
-     "active_skill_chill_as_though_damage_+%_final": 240
-    },
-    "6": {
-     "active_skill_chill_as_though_damage_+%_final": 250
-    },
-    "7": {
-     "active_skill_chill_as_though_damage_+%_final": 260
-    },
-    "8": {
-     "active_skill_chill_as_though_damage_+%_final": 270
-    },
-    "9": {
-     "active_skill_chill_as_though_damage_+%_final": 280
-    },
-    "10": {
-     "active_skill_chill_as_though_damage_+%_final": 290
-    },
-    "11": {
-     "active_skill_chill_as_though_damage_+%_final": 300
-    },
-    "12": {
-     "active_skill_chill_as_though_damage_+%_final": 310
-    },
-    "13": {
-     "active_skill_chill_as_though_damage_+%_final": 320
-    },
-    "14": {
-     "active_skill_chill_as_though_damage_+%_final": 330
-    },
-    "15": {
-     "active_skill_chill_as_though_damage_+%_final": 340
-    },
-    "16": {
-     "active_skill_chill_as_though_damage_+%_final": 350
-    },
-    "17": {
-     "active_skill_chill_as_though_damage_+%_final": 360
-    },
-    "18": {
-     "active_skill_chill_as_though_damage_+%_final": 370
-    },
-    "19": {
-     "active_skill_chill_as_though_damage_+%_final": 380
-    },
-    "20": {
-     "active_skill_chill_as_though_damage_+%_final": 390
-    },
-    "21": {
-     "active_skill_chill_as_though_damage_+%_final": 400
-    },
-    "22": {
-     "active_skill_chill_as_though_damage_+%_final": 410
-    },
-    "23": {
-     "active_skill_chill_as_though_damage_+%_final": 420
-    },
-    "24": {
-     "active_skill_chill_as_though_damage_+%_final": 430
-    },
-    "25": {
-     "active_skill_chill_as_though_damage_+%_final": 440
-    },
-    "26": {
-     "active_skill_chill_as_though_damage_+%_final": 450
-    },
-    "27": {
-     "active_skill_chill_as_though_damage_+%_final": 460
-    },
-    "28": {
-     "active_skill_chill_as_though_damage_+%_final": 470
-    },
-    "29": {
-     "active_skill_chill_as_though_damage_+%_final": 480
-    },
-    "30": {
-     "active_skill_chill_as_though_damage_+%_final": 490
-    },
-    "31": {
-     "active_skill_chill_as_though_damage_+%_final": 500
-    },
-    "32": {
-     "active_skill_chill_as_though_damage_+%_final": 510
-    },
-    "33": {
-     "active_skill_chill_as_though_damage_+%_final": 520
-    },
-    "34": {
-     "active_skill_chill_as_though_damage_+%_final": 530
-    },
-    "35": {
-     "active_skill_chill_as_though_damage_+%_final": 540
-    },
-    "36": {
-     "active_skill_chill_as_though_damage_+%_final": 550
-    },
-    "37": {
-     "active_skill_chill_as_though_damage_+%_final": 560
-    },
-    "38": {
-     "active_skill_chill_as_though_damage_+%_final": 570
-    },
-    "39": {
-     "active_skill_chill_as_though_damage_+%_final": 580
-    },
-    "40": {
-     "active_skill_chill_as_though_damage_+%_final": 590
-    }
-   },
    "parts": {
     "IceShardsShardPlayer": {
      "constant": {
@@ -119421,10 +119096,6 @@
    "flags": [
     "cannot_daze"
    ],
-   "part": {
-    "exploit_debuff_attack_damage_to_convert_to_magnitude_%": 10,
-    "broken_stance_hit_limit": 10
-   },
    "parts": {
     "VaultingImpactDazedPlayer": {
      "constant": {
@@ -132563,9 +132234,6 @@
     "base_consume_enemy_shock_on_hit",
     "never_shock"
    ],
-   "part": {
-    "all_exposure_on_hit_magnitude": 50
-   },
    "parts": {
     "PrimalStrikesFinalPlayer": {
      "constant": {
@@ -133536,168 +133204,6 @@
    "flags": [
     "cannot_cancel_skill_before_contact_point"
    ],
-   "part_levels": {
-    "1": {
-     "active_skill_hit_damage_freeze_multiplier_+%_final": 100,
-     "active_skill_chill_effect_+%_final": 100
-    },
-    "2": {
-     "active_skill_hit_damage_freeze_multiplier_+%_final": 103,
-     "active_skill_chill_effect_+%_final": 103
-    },
-    "3": {
-     "active_skill_hit_damage_freeze_multiplier_+%_final": 106,
-     "active_skill_chill_effect_+%_final": 106
-    },
-    "4": {
-     "active_skill_hit_damage_freeze_multiplier_+%_final": 109,
-     "active_skill_chill_effect_+%_final": 109
-    },
-    "5": {
-     "active_skill_hit_damage_freeze_multiplier_+%_final": 112,
-     "active_skill_chill_effect_+%_final": 112
-    },
-    "6": {
-     "active_skill_hit_damage_freeze_multiplier_+%_final": 115,
-     "active_skill_chill_effect_+%_final": 115
-    },
-    "7": {
-     "active_skill_hit_damage_freeze_multiplier_+%_final": 118,
-     "active_skill_chill_effect_+%_final": 118
-    },
-    "8": {
-     "active_skill_hit_damage_freeze_multiplier_+%_final": 121,
-     "active_skill_chill_effect_+%_final": 121
-    },
-    "9": {
-     "active_skill_hit_damage_freeze_multiplier_+%_final": 124,
-     "active_skill_chill_effect_+%_final": 124
-    },
-    "10": {
-     "active_skill_hit_damage_freeze_multiplier_+%_final": 127,
-     "active_skill_chill_effect_+%_final": 127
-    },
-    "11": {
-     "active_skill_hit_damage_freeze_multiplier_+%_final": 130,
-     "active_skill_chill_effect_+%_final": 130
-    },
-    "12": {
-     "active_skill_hit_damage_freeze_multiplier_+%_final": 133,
-     "active_skill_chill_effect_+%_final": 133
-    },
-    "13": {
-     "active_skill_hit_damage_freeze_multiplier_+%_final": 136,
-     "active_skill_chill_effect_+%_final": 136
-    },
-    "14": {
-     "active_skill_hit_damage_freeze_multiplier_+%_final": 139,
-     "active_skill_chill_effect_+%_final": 139
-    },
-    "15": {
-     "active_skill_hit_damage_freeze_multiplier_+%_final": 142,
-     "active_skill_chill_effect_+%_final": 142
-    },
-    "16": {
-     "active_skill_hit_damage_freeze_multiplier_+%_final": 145,
-     "active_skill_chill_effect_+%_final": 145
-    },
-    "17": {
-     "active_skill_hit_damage_freeze_multiplier_+%_final": 148,
-     "active_skill_chill_effect_+%_final": 148
-    },
-    "18": {
-     "active_skill_hit_damage_freeze_multiplier_+%_final": 151,
-     "active_skill_chill_effect_+%_final": 151
-    },
-    "19": {
-     "active_skill_hit_damage_freeze_multiplier_+%_final": 154,
-     "active_skill_chill_effect_+%_final": 154
-    },
-    "20": {
-     "active_skill_hit_damage_freeze_multiplier_+%_final": 157,
-     "active_skill_chill_effect_+%_final": 157
-    },
-    "21": {
-     "active_skill_hit_damage_freeze_multiplier_+%_final": 160,
-     "active_skill_chill_effect_+%_final": 160
-    },
-    "22": {
-     "active_skill_hit_damage_freeze_multiplier_+%_final": 163,
-     "active_skill_chill_effect_+%_final": 163
-    },
-    "23": {
-     "active_skill_hit_damage_freeze_multiplier_+%_final": 166,
-     "active_skill_chill_effect_+%_final": 166
-    },
-    "24": {
-     "active_skill_hit_damage_freeze_multiplier_+%_final": 169,
-     "active_skill_chill_effect_+%_final": 169
-    },
-    "25": {
-     "active_skill_hit_damage_freeze_multiplier_+%_final": 172,
-     "active_skill_chill_effect_+%_final": 172
-    },
-    "26": {
-     "active_skill_hit_damage_freeze_multiplier_+%_final": 175,
-     "active_skill_chill_effect_+%_final": 175
-    },
-    "27": {
-     "active_skill_hit_damage_freeze_multiplier_+%_final": 178,
-     "active_skill_chill_effect_+%_final": 178
-    },
-    "28": {
-     "active_skill_hit_damage_freeze_multiplier_+%_final": 181,
-     "active_skill_chill_effect_+%_final": 181
-    },
-    "29": {
-     "active_skill_hit_damage_freeze_multiplier_+%_final": 184,
-     "active_skill_chill_effect_+%_final": 184
-    },
-    "30": {
-     "active_skill_hit_damage_freeze_multiplier_+%_final": 187,
-     "active_skill_chill_effect_+%_final": 187
-    },
-    "31": {
-     "active_skill_hit_damage_freeze_multiplier_+%_final": 188,
-     "active_skill_chill_effect_+%_final": 188
-    },
-    "32": {
-     "active_skill_hit_damage_freeze_multiplier_+%_final": 190,
-     "active_skill_chill_effect_+%_final": 190
-    },
-    "33": {
-     "active_skill_hit_damage_freeze_multiplier_+%_final": 191,
-     "active_skill_chill_effect_+%_final": 191
-    },
-    "34": {
-     "active_skill_hit_damage_freeze_multiplier_+%_final": 193,
-     "active_skill_chill_effect_+%_final": 193
-    },
-    "35": {
-     "active_skill_hit_damage_freeze_multiplier_+%_final": 194,
-     "active_skill_chill_effect_+%_final": 194
-    },
-    "36": {
-     "active_skill_hit_damage_freeze_multiplier_+%_final": 196,
-     "active_skill_chill_effect_+%_final": 196
-    },
-    "37": {
-     "active_skill_hit_damage_freeze_multiplier_+%_final": 197,
-     "active_skill_chill_effect_+%_final": 197
-    },
-    "38": {
-     "active_skill_hit_damage_freeze_multiplier_+%_final": 199,
-     "active_skill_chill_effect_+%_final": 199
-    },
-    "39": {
-     "active_skill_hit_damage_freeze_multiplier_+%_final": 200,
-     "active_skill_chill_effect_+%_final": 200
-    },
-    "40": {
-     "active_skill_hit_damage_freeze_multiplier_+%_final": 202,
-     "active_skill_chill_effect_+%_final": 202
-    }
-   },
    "parts": {
     "FangsOfFrostBurstPlayer": {
      "constant": {
@@ -136354,9 +135860,6 @@
    "flags": [
     "always_pierce"
    ],
-   "part": {
-    "overcharged_spear_base_frequency_ms": 200
-   },
    "parts": {
     "StormLanceInfusedPlayer": {
      "constant": {
@@ -138548,9 +138051,6 @@
    "weapons": [
     "Talismans"
    ],
-   "part": {
-    "wing_blast_shockwave_damage_+%_final_if_created_from_unique": 50
-   },
    "parts": {
     "WingBlastStunExplosionPlayer": {
      "constant": {
