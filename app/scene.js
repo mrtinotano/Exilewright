@@ -3570,6 +3570,55 @@ export function initScene(el, api) {
     if (Math.random() * 100 < G.now + (archonOn() ? api.archon['chance_for_plants_to_be_overgrown_%'] : 0) || e.inP && Math.random() * 100 < G.near) overgrow(e);
   }
   function presence(e) { const G = sheet().overgrow, inP = dist(pp, e.c) <= G.r; if (inP !== e.inP && (e.inP = inP) && Math.random() * 100 < G.near) overgrow(e); }
+  // Vine Arrow's look (bow_poison_bloom; its tutorial video): as you loose (shoot_01.pet) a yellow-green flash at the bow
+  // for 0.125-0.25 s, poison mist for 1-1.5 s (0.3 / 0.37 / 0.14) and sparks for 1.75-2.25 s (1 / 0.9 / 0.36); its arrow
+  // up and down (projectile_02: a glowing head, base_head 0.97 / 1 / 0.21, with a streak, hori_stab 0.94 / 1 / 0.49). Its
+  // impact (explosion_aoe_01): a flash for 0.125 s, a blur for 0.15 s, a half-sphere shockwave for 0.35 s (0.74 / 1 /
+  // 0.28), a shimmering ring for 0.5 s, a push for 0.3 s (0.83 / 1 / 0.41), spores out for 0.5-1.5 s, sparks for 1.75-2.25
+  // s and dark smoke for 1.85-2.15 s. Its plant (poisonbloom.ao: BloomArrowFlower01) springs up (emerge_01: a blur for 0.3
+  // s, rock debris for 4-8 s, dark dust for 1.85-2.15 s) on cracked ground for 6 s (grd_fx), shedding spores for 1.5-2.5
+  // s, poisonous ones once Poisoned (spores_petal, add_poison); each vine (vine_beam_01: beam_vine, 0.76 / 1 / 0.07
+  // glowing) pumps for 1 s from it to an enemy, with spores (0.25-1.25 s) and smoke (1-1.5 s, 0.41 / 0.47 / 0.21) where it
+  // grips. note: the plant a clump of tall green leaves glowing yellow-green at their foot, the vines wavy (the
+  // video); counts and sizes the scene's
+  const VAC = { mist: 0xeaffa3, spark: 0xfff4a1, head: 0xfcff7f, stab: 0xf8ffba, wave: 0xdfff90, oomph: 0xdfffa5, smoke: 0x23231b, vine: 0xe2ff4b, kick: 0xf0ffb3, leaf: 0x3b6b1f, glow: 0xc8ff3a };
+  function vaShoot(h, c, land) {
+    fx.flash(h, VAC.mist, 6, .15, 3); fx.glow(h, .5, VAC.head, .2, 2.4);
+    fx.emit(8, { p: h, r: .1, v: .5, up: .6, life: rnd(1, 1.5), size: .25, grow: 1.6, c: VAC.mist, smoke: true, a: .2 });
+    fx.emit(12, { p: h, r: .1, v: 1.5, up: 1, life: rnd(1.75, 2.25), size: .03, c: VAC.spark, c2: 'white', k: 2.4, drag: 2, g: .5 });
+    fx.streak(h, V(h.x, 15, h.z), VAC.stab, .25, .05, 2.2);   // up
+    const fall = .13; later(.42 - fall, () => fx.streak(V(c.x + .6, 12, c.z - .4), V(c.x, 0, c.z), VAC.head, fall, .05, 2.2));   // and down
+    later(.42, land);
+  }
+  function vaImpact(c, R) {
+    const q = { x: c.x, y: .3, z: c.z };
+    fx.flash(q, VAC.oomph, 8, .125, 3); fx.glow(q, R * 1.5, VAC.oomph, .3, 2.2); fx.ball(q, R * 1.2, VAC.wave, .35, 1); fx.ring(c, .2, R * 2, VAC.wave, .5, { a: .6, k: 2 });
+    fx.emit(16, { p: q, r: .2, v: 2.5, up: .6, life: rnd(.5, 1.5), size: .05, c: VAC.glow, c2: VAC.spark, k: 2, drag: 2 });
+    fx.emit(10, { p: q, r: .2, v: 1.5, up: 1.5, life: rnd(1.75, 2.25), size: .03, c: VAC.spark, c2: 'white', k: 2.4, drag: 1.5, g: .8 });
+    fx.emit(6, { p: q, r: .3, v: .6, up: .4, life: rnd(1.85, 2.15), size: .5, grow: 1.6, c: VAC.smoke, smoke: true, a: .35 });
+  }
+  const vaGround = c => { const d = fx.decal(c, 1.4, 'cracks', VAC.leaf, { dark: true, a: .6 }); fx.emit(8, { p: { x: c.x, y: .1, z: c.z }, r: .3, v: 1.5, up: 2, life: rnd(4, 8) * .25, size: .07, c: 0x3a3631, k: 1, g: 6, drag: .5 }); fx.emit(6, { p: { x: c.x, y: .2, z: c.z }, r: .4, v: .8, up: .6, life: rnd(1.85, 2.15), size: .5, grow: 1.6, c: VAC.smoke, smoke: true, a: .3 }); return d; };
+  const VA_LEAF = new THREE.ShapeGeometry(new THREE.Shape().moveTo(-.07, 0).quadraticCurveTo(-.09, .5, 0, 1).quadraticCurveTo(.09, .5, .07, 0).lineTo(-.07, 0));
+  function vaPlant(c, dur) {
+    const g = holder(c), M = new THREE.MeshStandardMaterial({ color: VAC.leaf, emissive: VAC.glow, emissiveIntensity: .08, roughness: .8, side: THREE.DoubleSide });
+    for (let i = 0; i < 16; i++) { const m = new THREE.Mesh(VA_LEAF, M), a = i * TAU / 16 + rnd(-.2, .2); m.scale.set(rnd(1.6, 2.4), rnd(1.1, 1.7), 1); m.rotation.set(0, a, 0); m.rotateX(-rnd(.15, .55)); m.position.set(Math.sin(a) * .2, 0, Math.cos(a) * .2); g.add(m); }
+    const core = new THREE.Mesh(new THREE.SphereGeometry(.16, 12, 8), new THREE.MeshBasicMaterial({ color: fx.color(VAC.glow, 1.6) })); core.position.y = .12; g.add(core);
+    g.scale.setScalar(.01); let s = 0;
+    thing(new THREE.Group(), dur, { tick: dt => { s += dt; g.scale.setScalar(Math.max(.01, Math.min(1, s / .3, (dur - s) / .3))); } });   // it springs up and sinks away
+    fx.glow({ x: c.x, y: .4, z: c.z }, .8, VAC.glow, .3, 2);
+    return g;
+  }
+  function vaIdle(c, dt, poisoned) {
+    if (Math.random() < dt * 6) fx.emit(1, { p: { x: c.x, y: .5, z: c.z }, r: .3, v: .2, up: .4, life: rnd(1.5, 2.5), size: .04, c: VAC.glow, c2: VAC.spark, k: 2.2, drag: 1 });
+    if (poisoned && Math.random() < dt * 10) fx.emit(1, { p: { x: c.x, y: .6, z: c.z }, r: .4, v: .3, up: .5, life: rnd(1.5, 2.5), size: .06, c: 'poison', c2: VAC.glow, k: 2.2, drag: 1 });
+  }
+  const vaPoisoned = c => { fx.glow({ x: c.x, y: .6, z: c.z }, .9, 'poison', .3, 2.2); fx.emit(10, { p: { x: c.x, y: .6, z: c.z }, r: .2, v: 1.2, life: .6, size: .06, c: 'poison', c2: VAC.glow, k: 2.2, drag: 2 }); };
+  function vaVine(c, d) {   // a wavy vine from the plant to its foot, pumping for 1 s
+    const a = { x: c.x, z: c.z }, b = { x: d.pos.x, z: d.pos.z }, l = dist(a, b) || 1, nx = -(b.z - a.z) / l, nz = (b.x - a.x) / l, w = rnd(-.3, .3);
+    let p = a; for (let i = 1; i <= 4; i++) { const k = i / 4, o = Math.sin(k * Math.PI) * w * (i % 2 ? 1 : -1), q = { x: a.x + (b.x - a.x) * k + nx * o, z: a.z + (b.z - a.z) * k + nz * o }; fx.strip(p, q, .14, VAC.leaf, 1, { a: .9, y: .05 }); fx.strip(p, q, .06, VAC.vine, 1, { a: .8, k: 2, y: .07 }); p = q; }
+    const f = { x: b.x, y: .4, z: b.z }; fx.emit(4, { p: f, r: .25, v: .4, up: .6, life: rnd(.25, 1.25), size: .04, c: VAC.glow, c2: VAC.spark, k: 2, drag: 1.5 });
+    fx.emit(1, { p: { x: b.x, y: .2, z: b.z }, r: .2, v: .3, up: .3, life: rnd(1, 1.5), size: .35, grow: 1.5, c: VAC.kick, smoke: true, a: .15 });
+  }
   // Toxic Growth: its arrow goes up and its Pustules rain down around the target (its secondary radius), each at its own
   // speed (active_skill_projectile_speed_+%_variation_final: up to +150%), hitting where it lands, then bursting after
   // their detonation time with the burst part's damage (calc.js parts). A Pustule takes poison (PoisonBloom.ot:
@@ -9719,6 +9768,9 @@ export function initScene(el, api) {
       if (TX) return shot(() => { tshImpact(c, R); area(c, R, S); vortex(TX, c, radOf(TX), durOf(TX), { copy: TX.dmg.stats }); });
       if (S.name === 'Magnetic Salvo') return magneticSalvo(S, h, c);
       if (P.object) return lrFly(h, c, () => rod(S, c));
+      // Vine Arrow: its arrow up and down onto the target, hitting there (its area), then its plant. note: the 0.42 s it
+      // takes is the scene's, as the rains'
+      if (S.name === 'Vine Arrow') return vaShoot(h, c, () => { vaImpact(c, R); area(c, R, S); K.zone({ ...S, at: c }); });
       // Gas Arrow: its arrow flies low at its speed to where you aim, bursts there (its hit) and leaves its Poison Cloud
       // (its degen part) for its duration, its area growing its % a second up to its most, up to its number of clouds;
       // fire that touches the cloud sets off its Explosion part
@@ -10537,29 +10589,31 @@ export function initScene(el, api) {
       // its ground grows its % a second up to its most (Decompose); a cloud made of a corpse keeps that monster's life
       const zs = S.dmg?.stats || {}, gr = zs['active_skill_ground_effect_area_of_effect_+%_final_per_second'];
       if (P.ground) { ground(P.ground, c, R, dur, S, gr && { per: gr, max: zs['active_skill_ground_effect_area_of_effect_+%_final_per_second_max'] }).corpse = c.life; area(c, R, S, { mult: .5 }); return; }
-      const dec = fx.decal(c, R, P.plant ? 'cracks' : 'rune', S.el, { a: .55, spin: P.plant ? 0 : .3 }); let tk = 0;
+      const VA = S.name === 'Vine Arrow', dec = VA ? vaGround(c) : fx.decal(c, R, P.plant ? 'cracks' : 'rune', S.el, { a: .55, spin: P.plant ? 0 : .3 }); let tk = 0;
       if (P.plant) limit(o => o.plant && o.name === S.name, S.dmg?.stats?.number_of_vine_arrow_pod_allowed, S);
       limit(o => o.name === S.name && !o.plant, S.dmg?.stats?.number_of_poison_cloud_allowed, S);   // Decompose: up to its most
       // Vine Arrow: its plant's vines latch onto the enemies in their radius (its flower part): its chaos damage over time
       // and slow; a hit of yours that Poisons the plant stores that poison, the vines dealing its share of it (the
       // part's less, its quality's more) as chaos per second for the poison's duration
       const VX = partOf(S, 'VineArrowFlowerPlayer'), vs = VX?.dmg.stats || {}, vk = 'poison_vine_arrow_vine_stored_poison_damage_+%_final';
-      const z = thing(holder(c), dur, { name: S.name, plant: P.plant && S, c, R,
+      const z = thing(VA ? vaPlant(c, dur) : holder(c), dur, { name: S.name, plant: P.plant && S, c, R,
         tick(dt, e) {
           if (e.plant) presence(e);
-          if (Math.random() < dt * R * 8) fx.emit(1, { p: { x: c.x, y: .05, z: c.z }, r: R * .9, v: .2, up: 1.4, life: .7, size: .22, c: S.el });
+          if (VA) vaIdle(c, dt, e.poison?.until > time);
+          else if (Math.random() < dt * R * 8) fx.emit(1, { p: { x: c.x, y: .05, z: c.z }, r: R * .9, v: .2, up: 1.4, life: .7, size: .22, c: S.el });
           if ((tk -= dt) > 0) return; tk = .5;
           if (!VX) return area(c, e.R, { ...S, self: e, mult: S.mult * (e.more || 1) }, { mult: .25, noPay: e.s > .6, noTouch: true });
           const PS = e.poison?.until > time ? e.poison.dps * (1 + (vs[vk] || 0) / 100) * (1 + (S.dmg.stats[vk] || 0) / 100) : 0;
           for (const d of inside(c, VX.A * e.R / R)) {
             const o = dot(d, { ...VX, mult: VX.mult * (e.more || 1), P: { ...VX.P, dur: .6 } }); if (PS) o.dps += defence(d, 'chaos', PS * (e.more || 1), false);
+            if (VA) vaVine(c, d);
             d.slows.push({ until: time + .6, pct: (vs['active_skill_base_slow_debuff_movement_speed_+%_final'] || 0) * slowK(S) });
           }
         },
         touch(by) {   // a hit of yours that can Poison: its chance, the poison of its average physical and chaos damage
           const A = by.dmg?.ail; if (!VX || by.src || !(Math.random() * 100 < (A?.poison || 0))) return;
           const H = by.dmg.hits || {}, n = ['physical', 'chaos'].reduce((t, el) => t + (H[el] ? (H[el][0] + H[el][1]) / 2 : 0), 0) * (by.mult ?? 1) * GAME.poison_per_minute / 6000;
-          if (n > (this.poison?.until > time ? this.poison.dps : 0)) this.poison = { dps: n, until: time + DUR.poison * (A.poisonTime || 1) };
+          if (n > (this.poison?.until > time ? this.poison.dps : 0)) { this.poison = { dps: n, until: time + DUR.poison * (A.poisonTime || 1) }; if (VA) vaPoisoned(c); }
         },
         off: () => dec.remove() });
       if (z.plant) planted(z);
