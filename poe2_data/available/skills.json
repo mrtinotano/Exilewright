@@ -9524,7 +9524,153 @@
    "duration_ms": null,
    "projectile_collision": null,
    "weapons": null,
-   "meta_support": null
+   "meta_support": null,
+   "active": {
+    "quality": {
+     "base_cooldown_speed_+%": 500
+    },
+    "cast_time_ms": 750,
+    "constant": {
+     "base_skill_effect_duration": 4000,
+     "staff_unleash_number_of_seals_for_next_skill": 2,
+     "movement_speed_+%_final_while_performing_action": -70,
+     "movement_speed_acceleration_+%_per_second_while_performing_action": 160,
+     "movement_speed_while_performing_action_locked_duration_%": 50,
+     "_cooldown_ms": 1000,
+     "_stored_uses": 1
+    },
+    "levels": {
+     "1": {
+      "staff_unleash_cooldown_%_of_cast_time": 1200
+     },
+     "2": {
+      "staff_unleash_cooldown_%_of_cast_time": 1190
+     },
+     "3": {
+      "staff_unleash_cooldown_%_of_cast_time": 1180
+     },
+     "4": {
+      "staff_unleash_cooldown_%_of_cast_time": 1170
+     },
+     "5": {
+      "staff_unleash_cooldown_%_of_cast_time": 1160
+     },
+     "6": {
+      "staff_unleash_cooldown_%_of_cast_time": 1150
+     },
+     "7": {
+      "staff_unleash_cooldown_%_of_cast_time": 1140
+     },
+     "8": {
+      "staff_unleash_cooldown_%_of_cast_time": 1130
+     },
+     "9": {
+      "staff_unleash_cooldown_%_of_cast_time": 1120
+     },
+     "10": {
+      "staff_unleash_cooldown_%_of_cast_time": 1110
+     },
+     "11": {
+      "staff_unleash_cooldown_%_of_cast_time": 1100
+     },
+     "12": {
+      "staff_unleash_cooldown_%_of_cast_time": 1090
+     },
+     "13": {
+      "staff_unleash_cooldown_%_of_cast_time": 1080
+     },
+     "14": {
+      "staff_unleash_cooldown_%_of_cast_time": 1070
+     },
+     "15": {
+      "staff_unleash_cooldown_%_of_cast_time": 1060
+     },
+     "16": {
+      "staff_unleash_cooldown_%_of_cast_time": 1050
+     },
+     "17": {
+      "staff_unleash_cooldown_%_of_cast_time": 1040
+     },
+     "18": {
+      "staff_unleash_cooldown_%_of_cast_time": 1030
+     },
+     "19": {
+      "staff_unleash_cooldown_%_of_cast_time": 1020
+     },
+     "20": {
+      "staff_unleash_cooldown_%_of_cast_time": 1010
+     },
+     "21": {
+      "staff_unleash_cooldown_%_of_cast_time": 1000
+     },
+     "22": {
+      "staff_unleash_cooldown_%_of_cast_time": 990
+     },
+     "23": {
+      "staff_unleash_cooldown_%_of_cast_time": 980
+     },
+     "24": {
+      "staff_unleash_cooldown_%_of_cast_time": 970
+     },
+     "25": {
+      "staff_unleash_cooldown_%_of_cast_time": 960
+     },
+     "26": {
+      "staff_unleash_cooldown_%_of_cast_time": 950
+     },
+     "27": {
+      "staff_unleash_cooldown_%_of_cast_time": 940
+     },
+     "28": {
+      "staff_unleash_cooldown_%_of_cast_time": 930
+     },
+     "29": {
+      "staff_unleash_cooldown_%_of_cast_time": 920
+     },
+     "30": {
+      "staff_unleash_cooldown_%_of_cast_time": 910
+     },
+     "31": {
+      "staff_unleash_cooldown_%_of_cast_time": 905
+     },
+     "32": {
+      "staff_unleash_cooldown_%_of_cast_time": 900
+     },
+     "33": {
+      "staff_unleash_cooldown_%_of_cast_time": 895
+     },
+     "34": {
+      "staff_unleash_cooldown_%_of_cast_time": 890
+     },
+     "35": {
+      "staff_unleash_cooldown_%_of_cast_time": 885
+     },
+     "36": {
+      "staff_unleash_cooldown_%_of_cast_time": 880
+     },
+     "37": {
+      "staff_unleash_cooldown_%_of_cast_time": 875
+     },
+     "38": {
+      "staff_unleash_cooldown_%_of_cast_time": 870
+     },
+     "39": {
+      "staff_unleash_cooldown_%_of_cast_time": 865
+     },
+     "40": {
+      "staff_unleash_cooldown_%_of_cast_time": 860
+     }
+    },
+    "radius": null,
+    "projectile": false,
+    "projectile_speed": null,
+    "projectile_range": null,
+    "duration_ms": 4000,
+    "projectile_collision": null,
+    "weapons": null,
+    "meta_support": null,
+    "csd": "data/statdescriptions/specific_skill_stat_descriptions/unleash.csd"
+   }
   },
   "Shock Conduction II": {
    "cast_time_ms": 0,

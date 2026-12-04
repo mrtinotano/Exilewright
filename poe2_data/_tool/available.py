@@ -464,6 +464,7 @@ def stat_levels(effects, sets):
     return const, levels
 
 
+kind_of = {}   # each name's gem kind so far
 for g in sorted(gems, key=lambda g: g['source'] == 'gem_cutting'):   # skills go by name: of two gems with one name (Herald of Ash and a unique's own) the one you can cut stays
     if g['kind'] not in ('active', 'support', 'spirit'):   # supports too: their stat lines describe them in the picker; spirit: meta gems (Mortar Cannon)
         continue
@@ -617,8 +618,11 @@ for g in sorted(gems, key=lambda g: g['source'] == 'gem_cutting'):   # skills go
         **({'meta_skill': m} if (m := {ge_tab[x]['Id']: dict(zip(('constant', 'levels'), stat_levels([ge_tab[x]], [ge_tab[x]['StatSet']])))
                                       for x in fx['AdditionalGrantedEffects'] if ge_tab[x]['Id'].endswith('SpawnPlayer')}) else {}),
     }
-    if prev and prev.get('weapons') and skills[g['name']]['weapons']:   # each one's weapons, not only the last one's
+    if prev and g['kind'] == 'support' and kind_of[g['name']] != 'support':   # one name for an active skill and a support (Unleash): the active's own data under 'active'
+        skills[g['name']]['active'] = prev
+    elif prev and prev.get('weapons') and skills[g['name']]['weapons']:   # each one's weapons, not only the last one's
         skills[g['name']]['weapons'] = list(dict.fromkeys(prev['weapons'] + skills[g['name']]['weapons']))
+    kind_of[g['name']] = g['kind']
     totem = next((art_variety[k[10:]] for k in implicit | set(const) if k.startswith('totem_has_') and k[10:] in art_variety), None) \
         or next((totem_variety[a['SkillTotemId']] for a in acts if a.get('SkillTotemId') in totem_variety), None)
     if totem and 'is_totem' in implicit:   # the totem's life: a monster of its level times its variety's multiplier

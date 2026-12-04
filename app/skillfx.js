@@ -190,7 +190,7 @@ export function profile(gem, d = {}) {
     culls: /\[CullingStrike\|Cull(?:ing)?\] (?:enemies|range)/i.test(desc) || !!d.flags?.includes('kill_enemy_on_hit_if_under_10%_life'), merges: /\[Merging\|/.test(desc), leaves, infuses, stages: has('GainsStages', 'PerfectTiming'), perfect: has('PerfectTiming'),   // culls: Reap's implicit Culling Strike too
     slams: has('Slam'), plant: has('Plant'), wind: has('Wind'), projectile: has('Projectile'), fan: has('Slam') && has('Projectile'), ballista: has('TotemsAreBallistae'),
     // a buff that makes the next skill repeat: Barrage (bow / crossbow attacks) or Unleash (spells)
-    repeats: has('ModifiesNextSkill') && !els.length ? (tag('dexterity') ? 'barrageable' : tag('intelligence') ? 'unleashable' : null) : null,
+    repeats: has('ModifiesNextSkill') && !els.length ? (tag('dexterity') ? 'barrageable' : has('Spell') ? 'unleashable' : null) : null,
     detonator: has('Detonator') || tag('detonator'),
     detonates: has('DetonatesAfterTime'),
     chains: has('Chains') || tag('chaining'),
@@ -207,7 +207,8 @@ export function profile(gem, d = {}) {
     dotHit: has('DamageOverTime') && !has('CreatesGroundEffect'),
     empowers: has('EmpowersOtherSkill', 'ModifiesNextSkill'),
     needsCharges: has('RequiresCharges'),
-    barrageable: has('Barrageable'), unleashable: has('Unleashable'), triggerable: has('Triggerable') && !has('Persistent'),
+    barrageable: has('Barrageable'), unleashable: has('Unleashable') && !has('Cooldown'),   // Unleash: "Cannot Empower Skills with a Cooldown"
+    triggerable: has('Triggerable') && !has('Persistent'),
     presence: has('AffectsPresence', 'Aura'),
     melee: tag('melee'), nova: has('Nova') || tag('nova'),
     jump: has('Jumping'), blink: has('Travel', 'Movement') && spell, dash: N.dash || has('Movement') && has('MeleeSingleTarget'),

@@ -10600,13 +10600,15 @@ export function initScene(el, api) {
       // Emergency Reload: every clip reloaded, and your crossbow ammunition's bolts deal its more damage for its duration (use)
       const ER = st['emergency_reload_damage_+%_final'];
       if (ER) { erelUse(); for (const k in clips) delete clips[k]; me.ereload = { until: time + durOf(S), more: 1 + ER / 100 }; setBuff({ label: S.label, name: S.name, c: css('gold'), s: durOf(S) }); return say(t('{0} active', S.label), 'gold'); }
-      if (S.name === 'Barrage') barrageReady(S.spent > 0); else { fx.ring(pp, 1.8, .3, S.el, .4); fx.pillar(pp, .5, 2.6, S.el, .35, 2); }
-      // Barrage: repeats from its stats (else the scene's 2, one more per charge spent: Unleash), each with its less damage
+      if (S.name === 'Barrage') barrageReady(S.spent > 0); else if (P.repeats === 'unleashable') unlCast(); else { fx.ring(pp, 1.8, .3, S.el, .4); fx.pillar(pp, .5, 2.6, S.el, .35, 2); }
+      // Barrage: repeats from its stats (else the scene's 2, one more per charge spent), each with its less damage; Unleash:
+      // its number of seals (each a repeat, as its support's), for its duration, its cooldown its share of the use time of
+      // the spell it empowers
       // Ice-Tipped Arrows: its number of your next projectile attacks are empowered, for its duration (icetip)
       const IT = partOf(S, 'IceTippedArrowsIceFragmentPlayer');
       if (IT) { itaReady(); const uses = S.dmg.stats.shearing_bolts_number_of_empowered_attacks; empower = empower.filter(e => e.type !== 'icetip'); empower.push({ type: 'icetip', label: S.label, name: S.name, el: 'cold', uses, s: durOf(S), X: IT, cv: S.dmg.stats['shearing_bolts_non_skill_base_physical_damage_%_to_convert_to_cold'] }); say(t('{0} active', S.label) + ` ×${uses}`, 'cold'); }
-      else if (P.repeats) { const st = S.dmg?.stats || {}, n = (st.empower_barrage_base_number_of_barrage_repeats ?? 2) + (st.empower_barrage_number_of_barrage_repeats_per_frenzy_charge ?? 1) * S.spent;
-        empower = empower.filter(e => e.type !== 'repeat'); empower.push({ type: 'repeat', flag: P.repeats, n, charged: S.spent > 0, less: st['empower_barrage_damage_-%_final_with_repeated_projectiles'] || 0, cd: st['empower_barrage_cooldown_%_of_attack_time'], max: st.empowered_barrage_maximum_cooldown_ms / 1000, label: S.label, name: S.name, s: sh(S).duration || 12 }); say(t('{0}: your next skill repeats {1} times', S.label, n), 'gold'); }
+      else if (P.repeats) { const st = S.dmg?.stats || {}, U = st.staff_unleash_number_of_seals_for_next_skill, n = U || (st.empower_barrage_base_number_of_barrage_repeats ?? 2) + (st.empower_barrage_number_of_barrage_repeats_per_frenzy_charge ?? 1) * S.spent;
+        empower = empower.filter(e => e.type !== 'repeat'); empower.push({ type: 'repeat', flag: P.repeats, n, charged: S.spent > 0, less: st['empower_barrage_damage_-%_final_with_repeated_projectiles'] || 0, cd: st['empower_barrage_cooldown_%_of_attack_time'] ?? st['staff_unleash_cooldown_%_of_cast_time'], max: st.empowered_barrage_maximum_cooldown_ms / 1000, label: S.label, name: S.name, s: sh(S).duration || 12 }); say(t('{0}: your next skill repeats {1} times', S.label, n), 'gold'); }
       else if (P.empowers && P.els.length) { empower = empower.filter(e => e.type !== 'infuse'); empower.push({ type: 'infuse', el: P.els[0], label: S.label, name: S.name, s: 12 }); say(t('{0}: your next attack gains {1}', S.label, t(cap(P.els[0]))), P.els[0]); }
       else { setBuff({ label: S.label, name: S.name, c: css(S.el), s: P.dur || 6 }); say(t('{0} active', S.label), S.el); }
     },
@@ -13964,6 +13966,26 @@ export function initScene(el, api) {
   // readying it a green flash over you (0.36 / 1 / 0.2) and a swirl of pale green round your weapon, which glows on while
   // it Empowers (its core, glow and ring 0.75 / 1 / 0.55; 0.66 / 1 / 0.4 with Frenzy Charges consumed); each shot of the
   // Empowered attack green ribbons and sparks at your weapon (0.66 / 1 / 0.4, 0.72 / 1 / 0.5)
+  // Unleash's look (spell_unleash: unleash_buff.ao, StaffUnleashBuffEffect; no tutorial video): cast, a wave for 0.4 s
+  // (cast_wave 1 / 1 / 0.74) and pale blue embers for 1-2 s (0.49 / 0.74 / 1); while it Empowers, three orbs round you,
+  // each its orbit turned a third of a turn from the next, once every 2 s (orbs.amd's loop), their tips for 0.15 s
+  // (orb_tip 1 / 0.84 / 0.84) leaving a warm trail (orb_trail 1 / 0.8 / 0.74). note: the orbits' size and tilt (0.6 m,
+  // 30 degrees) read from its skeleton roughly; counts and sizes the scene's
+  const UNL = { wave: 0xffffbc, ember: 0x7cbcff, tip: 0xffd5d5, trail: 0xffcbbc };
+  function unlCast() {
+    const c = player.chest.getWorldPosition(V());
+    fx.glow(c, 1.4, UNL.wave, .4, 2); fx.ring(pp, .3, 1.6, UNL.wave, .4, { a: .5 });
+    fx.emit(24, { p: c, r: .4, v: 1.2, up: .8, life: rnd(1, 2), size: .05, c: UNL.ember, c2: 'white', k: 2, drag: 1.5 });
+  }
+  function unlOrbs() {
+    const c = player.chest.getWorldPosition(V());
+    for (let i = 0; i < 3; i++) {
+      const a = time * TAU / 2 + i * TAU / 3, y = i * TAU / 3, r = .6, x0 = Math.cos(a) * r, h = Math.sin(a) * r * Math.sin(Math.PI / 6), z0 = Math.sin(a) * r * Math.cos(Math.PI / 6);
+      const q = { x: c.x + x0 * Math.cos(y) - z0 * Math.sin(y), y: c.y + h, z: c.z + x0 * Math.sin(y) + z0 * Math.cos(y) };
+      fx.emit(1, { p: q, v: 0, life: .15, size: .16, c: UNL.tip, c2: 'white', k: 2.6 });
+      fx.emit(1, { p: q, v: 0, life: .35, size: .08, c: UNL.trail, k: 2 });
+    }
+  }
   const BARRAGE = { flash: 0x5cff33, core: 0xbfff8c, charged: 0xa8ff66, ribbon: 0xa8ff66, spark: 0xb8ff80 };
   function barrageReady(ch) {
     const H = hand(), c = ch ? BARRAGE.charged : BARRAGE.core;
@@ -14052,6 +14074,7 @@ export function initScene(el, api) {
     else if (bz) { w = bz; WG.set(BERSERK.skin); }   // Berserk: red over you while you have Rage
     const BR = empower.find(e => e.type === 'repeat' && e.name === 'Barrage');   // Barrage Empowering: your weapon glows
     if (BR) { const H = hand(), c = BR.charged ? BARRAGE.charged : BARRAGE.core; fx.emit(2, { p: H, r: .15, v: .2, up: .15, life: .4, size: .13, c, c2: 'white', k: 2.4, drag: 1 }); if (Math.random() < .25) fx.glow(H, .7, c, .2, 2); }
+    if (empower.some(e => e.type === 'repeat' && e.flag === 'unleashable')) unlOrbs();   // Unleash Empowering
     if (empower.some(e => e.type === 'echo')) scWeapon(dt);   // Seismic Cry Empowering your Slams
     if (empower.some(e => e.type === 'fire')) { const H = hand(); fx.emit(2, { p: H, r: .18, v: .15, up: 1.4, life: rnd(.25, .45), size: .3, c: ICRY.flame, c2: ICRY.dark, k: 2.6 }); if (Math.random() < .2) fx.glow(H, .9, ICRY.dark, .2, 2); }   // Infernal Cry Empowering: your weapon aflame
     ironShards(dt);

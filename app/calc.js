@@ -164,6 +164,11 @@ const [ASCS, GEMS] = await Promise.all([load('ascendancies.json'), load('gems.js
 export const gemName = g => { const n = tn(GEM[g.name]) || g.name; return g.spectre ? n.replace('{0}', enemy(g.spectre)?.name || '?') : n; };
 export const GEM = Object.fromEntries([...GEMS].reverse().sort((a, b) => (a.source === 'gem_cutting') - (b.source === 'gem_cutting')).map(g => [g.name, g]));
 console.assert(GEM.Spark.source === 'gem_cutting' && GEM.Unleash.kind === 'support', 'GEM: the gem you can cut');
+// a name both an active skill's and a support's (Unleash): GEM and SK.skills hold the support's, these the skill's own
+// (skills.json "active"), for a skill in the build
+const ACT = Object.fromEntries(GEMS.filter(g => g.kind !== 'support' && GEM[g.name]?.kind === 'support').map(g => [g.name, g]));
+export const actGem = n => ACT[n] || GEM[n], actData = n => SK.skills[n]?.active || SK.skills[n];
+console.assert(actGem('Unleash').kind === 'active' && actData('Unleash').constant.staff_unleash_number_of_seals_for_next_skill === 2, 'Unleash: the skill, not the support');
 // self-check: 3 Strength Motes of its own, 2 for Berserk, which requires Strength alone, and 1 each for Mortar Cannon and
 // the Cluster Grenade it uses (a skill gem of its own, as PoB2 counts it), at 2% life each
 console.assert(skillStats({ gems: [{ name: 'Virtuous Barrier' }, { name: 'Berserk' }, { name: 'Mortar Cannon' }, { name: 'Cluster Grenade' }] })['maximum_life_+%'] === 14 && skillStats({ gems: [{ name: 'Virtuous Barrier' }, { name: 'Ancestral Warrior Totem' }, { name: 'Orb of Storms' }] })['life_regeneration_rate_+%'] === 25 && !Object.keys(skillStats({ gems: [{ name: 'Berserk' }] })).length, 'Virtuous Barrier Motes');
@@ -182,7 +187,7 @@ const first = (...xs) => xs.find(x => x != null) ?? null;
 // other modifiers as a support's; a stat the skill has itself (Raise Zombie's number of zombies) stays its own
 const QG = new Set(SK.quality_generic || []);
 export function gemStats(g, sum = {}, split = false) {
-  const d = SK.skills[g.name] || {}, tags = [...GEM[g.name]?.tags || d.tags || [], ...g.corrupted ? ['corrupted'] : []], end = '_skill_gem_level_+';
+  const d = actData(g.name) || {}, tags = [...actGem(g.name)?.tags || d.tags || [], ...g.corrupted ? ['corrupted'] : []], end = '_skill_gem_level_+';
   // (a support's "+1 to Level of Supported Fire Skills": supported_fire_skill_gem_level_+; supported_active_: any)
   const fits = w => w === 'all' || w === 'supported' || w === 'active' || tags.includes(w) || w === 'elemental' && ['fire', 'cold', 'lightning'].some(e => tags.includes(e));
   let level = g.level;
@@ -1322,7 +1327,7 @@ export function skill(g, b, treeGear) {
   for (const x of [g.add, gemlingOf(g, treeGear, b)]) if (x) { treeGear = { ...treeGear }; for (const [k, n] of Object.entries(x)) treeGear[k] = (treeGear[k] || 0) + n; }
   const LR = treeGear['light_radius_additive_modifiers_apply_to_area_%_value'];   // Cornathaum: increased Light Radius as area of effect at its share
   if (LR) treeGear = { ...treeGear, 'base_skill_area_of_effect_+%': v(treeGear, 'base_skill_area_of_effect_+%') + v(treeGear, 'light_radius_+%') * LR / 100 };
-  const d = SK.skills[g.name] || {}, G = GEM[g.name] || (d.triggered_by ? d : {}), own = G.tags || [];   // a support's triggered skill: its own types
+  const d = actData(g.name) || {}, G = actGem(g.name) || (d.triggered_by ? d : {}), own = G.tags || [];   // a support's triggered skill: its own types
   // a meta gem's supports are for the skills it uses (Mortar Cannon's, for its Cluster Grenade): not for the gem itself,
   // as the game's details window shows (Mortar Cannon with Multishot II: 1 s, not 1.25 s), unless they can support the
   // gem too (Boundless Energy, Energy Capacitor, Fluke: its Energy and what it triggers). A skill in a meta gem: those
