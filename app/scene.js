@@ -12265,12 +12265,12 @@ export function initScene(el, api) {
     fx.emit(30, { p: { x: pp.x, y: 1.1, z: pp.z }, r: .35, v: 2, up: 1, life: rnd(.25, 2), size: .045, c: WBM.spark, k: 2.4, g: 3, drag: 1.5 });
   }
   function wbmLook() {
-    let skin, glow;
+    let skin;
     return {
       start(f) {
         skin = new THREE.MeshStandardMaterial({ color: WBM.rag, emissive: WBM.shell, emissiveIntensity: 3, roughness: .85, flatShading: true });
         f.group.children.forEach(c => { if (c.isMesh && c.material?.metalness > .5) c.visible = false; else if (c.isMesh && !c.userData.plate) { c.material = skin; c.userData.wb = true; c.visible = false; } });   // rags, no weapon; hidden while it forms
-        glow = fx.orb(WBM.glow, .05); glow.position.set(0, 1.1, .12); f.group.add(glow);
+        const glow = fx.orb(WBM.glow, .05); glow.position.set(0, 1.1, .12); f.group.add(glow);
         const q = { x: f.group.position.x, y: 1.1, z: f.group.position.z };
         fx.glow(q, 1.2, WBM.shell, .5, 2); fx.emit(14, { p: q, r: .25, v: .8, up: .6, life: rnd(.1, .775), size: .04, c: WBM.spark, k: 2.4 });
         fx.emit(6, { p: q, r: .3, v: .4, up: .4, life: rnd(.5, .75), size: .14, c: WBM.rune, k: 1.8 });
