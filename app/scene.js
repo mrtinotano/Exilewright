@@ -13253,11 +13253,47 @@ export function initScene(el, api) {
         fx.emit(16, { p: h, r: .2, v: 1.5, up: .6, life: rnd(1, 2), size: .04, c: HGC.wisp, k: 2.4, drag: 2, g: 2 }); fx.emit(6, { p: h, r: .2, v: .2, up: .4, life: rnd(2, 3), size: .3, grow: 1.8, c: 0x1a1522, smoke: true, a: .35, drag: 1 }); } });
   }
   // Temporal Rift: an afterimage of you every its interval, up to its most (vitals); used, you go back to the oldest, with
-  // the life, mana and energy shield you had then
+  // the life, mana and energy shield you had then.
+  // Its look (Metadata/Effects/Spells/chronomancer; no video): the afterimage is your figure under a pink sheen
+  // (time_ghost: ghost_overlay_pass 1 / 0.53 / 1) shedding pale sparkles off its limbs for 1-1.5 s (ghost_sparkles 1 / 0.78
+  // / 1) and a shimmer at its chest every second (ghost_timer 1 / 0.5 / 0.95, its core 0.4 / 0.53 / 1). Used: where you
+  // leave, the rewind (time_rewind_stationary: chrono_rewind 2 / 0.8 / 1.6, its sparks for 2 s, flares for 0.4 s, a
+  // sphere for 0.1 s); where you arrive, its surge (surge.ao: sparks, flares (flare_01 1 / 0.84 / 0.66 to 0.23 / 0.39 /
+  // 1), a flash for 0.4 s, a beam from the sky for 0.2 s, its sphere for 0.5 s, sparks rising for 4 s). note: one
+  // afterimage is shown, the oldest (where you would return); the sizes and counts are the scene's
+  const TRL = { ghost: 0xff87ff, sparkle: 0xffc7ff, timer: 0xff80f2, core: 0x6687ff, rewind: 0xff66cc, flareA: 0xffecd4, flareB: 0x83a7ff };
+  let trGhost = null;
+  function trLook(dt) {
+    const o = onS('Temporal Rift') && me.rifts[0];
+    if (!o) { if (trGhost) { trGhost.dead = true; trGhost = null; } return; }
+    if (!trGhost) {
+      const G = makeHumanoid(fx);
+      const dye = () => G.group.traverse(m => { if (!m.isMesh || !m.material?.color || m.userData.dyed) return; m.userData.dyed = true;
+        m.material = m.material.clone(); m.material.color.set(TRL.ghost); m.material.emissive?.set(TRL.ghost); m.material.emissiveIntensity = .6; m.material.transparent = true; m.material.opacity = .4; m.material.depthWrite = false; m.castShadow = false; });
+      let beat = 0;
+      trGhost = thing(G.group, Infinity, { tick(dt) { G.update(dt, {}); dye(); const r = me.rifts[0]; if (!r) return; G.group.position.set(r.x, 0, r.z); G.group.rotation.y = r.f; G.group.visible = dist(r, pp) > .4; if (!G.group.visible) return;   // not over you while you stand still
+        if (Math.random() < dt * 10) fx.emit(1, { p: { x: r.x, y: rnd(.3, 1.7), z: r.z }, r: .3, v: .1, up: .3, life: rnd(1, 1.5), size: .04, c: TRL.sparkle, c2: 'white', k: 2.2, drag: 1 });
+        if ((beat -= dt) <= 0) { beat = 1; fx.glow({ x: r.x, y: 1.3, z: r.z }, .35, TRL.timer, .3, 2); fx.ball({ x: r.x, y: 1.3, z: r.z }, .12, TRL.core, .1, 2); } },
+        off() { G.dispose(); } });
+    }
+  }
+  function trRewind(p) {
+    const q = { x: p.x, y: 1, z: p.z };
+    fx.glow(q, 1.2, TRL.rewind, .4, 2.2); fx.ball(q, .7, TRL.rewind, .1, 1.8);
+    fx.emit(20, { p: q, r: .4, h: 1.6, v: .4, up: .2, life: 2, size: .04, c: TRL.sparkle, c2: TRL.rewind, k: 2.2, drag: 1.5 });
+    fx.emit(6, { p: q, r: .3, h: 1.2, v: .1, life: .4, size: .25, c: TRL.flareA, c2: TRL.flareB, k: 2.4 });
+  }
+  function trSurge(p) {
+    const q = { x: p.x, y: 1, z: p.z };
+    fx.flash(q, TRL.flareB, 14, .4, 5); fx.streak(V(p.x, 9, p.z), V(p.x, 0, p.z), TRL.flareA, .2, .12, 2);
+    fx.ball(q, .9, TRL.rewind, .5, 1.6); fx.ring(p, .2, 1.4, TRL.flareB, .5, { a: .7 });
+    fx.emit(30, { p: { x: p.x, y: .2, z: p.z }, r: .6, v: .3, up: 1.2, life: rnd(2, 4), size: .04, c: TRL.sparkle, c2: TRL.flareB, k: 2.2, drag: 1 });
+    fx.emit(8, { p: q, r: .3, h: 1.2, v: .1, life: .4, size: .25, c: TRL.flareA, c2: TRL.flareB, k: 2.4 });
+  }
   K.trift = S => {
-    const o = me.rifts[0]; if (!o) return; fx.ring(pp, .2, 1.5, S.el, .4);
-    pp.x = o.x; pp.z = o.z; Object.assign(me, { life: o.life, mana: o.mana, es: o.es }); me.rifts = [];
-    fx.ring(pp, 1.5, .2, S.el, .4); say(t('{0} active', S.label), S.el);
+    const o = me.rifts[0]; if (!o) return; trRewind(pp);
+    pp.x = o.x; pp.z = o.z; facing = o.f ?? facing; Object.assign(me, { life: o.life, mana: o.mana, es: o.es }); me.rifts = [];
+    trSurge(pp); say(t('{0} active', S.label), S.el);
   };
   // Mana Drain: Leeches its amount of mana from the enemy at your aim, at its leech rate, and Hinders it, at its contact
   // (0.456 of its action, its timeline)
@@ -16204,11 +16240,11 @@ export function initScene(el, api) {
     const W = c.ward || 0; if (W !== me.maxW) { me.ward = me.maxW ? me.ward / me.maxW * W : W; me.maxW = W; }
     if (me.ward < W && !(time < me.reprieve?.until)) me.ward = Math.min(W, me.ward + W * WARD_REGEN / 100 * dt);   // none while Runic Reprieve is on; overflowed ward stays
     if (me.heat && time - me.heatAt > c.heat.delay) me.heat = Math.max(0, me.heat - dt / c.heat.rate);   // Heat cools off
-    leylines(dt); bells(dt); spgBuff(dt); resonance(dt); withering(dt); mirrors(dt); fate(); jade(dt); if (me.locust && !me.sprint && time - me.locustAt > (onS("Queen's Procession")?.dmg.stats.active_skill_heavy_stun_decay_after_action_delay_ms ?? 0) / 1000) me.locust = 0; qpLook(dt); robLook(dt); rqLook(dt); rrLook(dt); rtLook(dt); twLook(dt); sfLook(dt); spLook(dt); scavLook(dt); shcTick(dt); rmTick(dt); boils(); heartIce(); attrition(dt); malice(); regulation();
+    leylines(dt); bells(dt); spgBuff(dt); resonance(dt); withering(dt); mirrors(dt); fate(); jade(dt); if (me.locust && !me.sprint && time - me.locustAt > (onS("Queen's Procession")?.dmg.stats.active_skill_heavy_stun_decay_after_action_delay_ms ?? 0) / 1000) me.locust = 0; qpLook(dt); robLook(dt); rqLook(dt); rrLook(dt); rtLook(dt); twLook(dt); trLook(dt); sfLook(dt); spLook(dt); scavLook(dt); shcTick(dt); rmTick(dt); boils(); heartIce(); attrition(dt); malice(); regulation();
     if (time < me.wildUntil) me.life = Math.max(1, me.life - me.maxL * me.wildLoss / 100 / 60 * dt);   // Savage Fury's frenzy
     const TRF = onS('Temporal Rift')?.dmg?.stats;
     if (TRF && time - (me.riftAt ?? -99) >= TRF.temporal_rift_snapshot_interval / 1000) {
-      me.riftAt = time; me.rifts.push({ x: pp.x, z: pp.z, life: me.life, mana: me.mana, es: me.es }); if (me.rifts.length > TRF.temporal_rift_maximum_snapshots) me.rifts.shift();
+      me.riftAt = time; me.rifts.push({ x: pp.x, z: pp.z, f: facing, life: me.life, mana: me.mana, es: me.es }); if (me.rifts.length > TRF.temporal_rift_maximum_snapshots) me.rifts.shift();
     }
     // Time of Need: while on, every its interval (a "modifiable" one: shorter by your cooldown recovery rate) it heals its
     // life and removes your elemental ailments
