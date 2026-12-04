@@ -9257,6 +9257,23 @@ export function initScene(el, api) {
       fx.emit(20, { p: h, r: R * .3, v: R * 1.6, up: 2, life: rnd(.5, 2), size: .045, c: FSTORM.spark, c2: 'white', k: 2.4, g: 2, drag: 1.2 });
     }
   }
+  // Thunderstorm's look (lightning_storm_call: storm_indicator.ao, fake_cloud.pet, lightning_bolt.ao): its cloud's shadow over
+  // the area and rain falling all the while (rain_r2 0.68 / 0.73 / 0.71); each strike a bolt from the sky for 0.25-0.35 s
+  // (lightning_bolt_render 0.033 / 0.04 / 0.133), a flash 0.2 s (impact_sphere), sparks for 0.5-2 s (bolt_sparks 0.22 / 0.3
+  // / 0.92) and the ground scorched 2-3 s, the screen shaking at 0.07 s. A Drenched enemy drips (debuff_drenched: drops
+  // for 1-2 s). note: the embers' orange from its video; the cloud's darkness, the rain's density and the drops' sizes the scene's
+  const TSTM = { bolt: 0x404dff, spark: 0x3c54ff, rain: 0xeefffa, cloud: 0x05060c, scorch: 0x14120f, ember: 0xff6a1a };
+  function tsRain(c, Z, dt) { fx.emit(Math.ceil(dt * Z * Z * 40), { p: { x: c.x, y: 5, z: c.z }, r: Z, dir: { x: .6, y: -16, z: .3 }, life: .32, size: .05, grow: 1, c: TSTM.rain, k: 1.2, a: .6 }); }
+  function tsBolt(q, R) {
+    const g = { x: q.x, y: .1, z: q.z };
+    fx.bolt(V(q.x + rnd(-1, 1), 12, q.z + rnd(-1, 1)), V(q.x, 0, q.z), TSTM.bolt, rnd(.25, .35), .045, .45);
+    later(.07, () => { shake = Math.max(shake, .12); });
+    fx.ball({ x: q.x, y: .5, z: q.z }, R * .6, TSTM.bolt, .2, 2); fx.flash(q, TSTM.bolt, 22, .2, 7);
+    for (let i = 0; i < 4; i++) { const a = rnd(TAU), l = R * rnd(.5, 1.2); fx.bolt(V(q.x, rnd(.2, 1), q.z), V(q.x + Math.cos(a) * l, rnd(0, .6), q.z + Math.sin(a) * l), TSTM.spark, rnd(.1, .3), .03, .3); }
+    fx.emit(24, { p: g, r: R * .4, v: 2.5, up: 1.5, life: rnd(.5, 2), size: .05, c: TSTM.spark, c2: 'white', k: 2.6, g: 2, drag: 1.5 });
+    fx.emit(5, { p: g, r: R * .3, v: .4, up: .2, life: rnd(1, 2), size: .06, c: TSTM.ember, k: 1.6, drag: 2 });
+    fx.disc(q, R, TSTM.scorch, rnd(2, 3), { dark: true, tex: 'patch', a: .7, hold: .6, y: .03 });
+  }
   // a storm's area and its strikes' radius: the larger and the smaller of its two radii (Firestorm's area is its
   // secondary, Thunderstorm's its main); with one, the scene's area around strikes of that radius
   const stormGeo = S => { const r2 = S.G?.radius2; return r2 ? { Z: Math.max(S.A, r2), R: Math.min(S.A, r2) } : { Z: Math.max(S.A * 2.4, SIM.stormArea), R: S.A }; };
@@ -10240,6 +10257,8 @@ export function initScene(el, api) {
       }
     },
     storm(S) {
+      // Thunderstorm: its storm at the end of its cast (its 0.9 s)
+      if (S.dmg?.stats?.lightning_storm_hit_frequency_ms != null && !S.src && !S.tsCast) return void later(useTime(S), () => K.storm({ ...S, tsCast: true }));
       // Morgana's Tempest: the storm moves from you to the target at its speed (its more), one more allowed, with its less
       // damage and area
       const su = S.src ? {} : S.dmg?.sum || {}, sf = S.dmg?.finals || {}, MV = su.support_storm_base_movement_speed && su.support_storm_base_movement_speed / 10 * (1 + (sf['support_approaching_storms_movement_speed_+%_final'] || 0) / 100), to = S.at;
@@ -10254,7 +10273,8 @@ export function initScene(el, api) {
       // Firestorm's consumed Infusions: Fire, a larger area and more frequent bolts; Cold and Lightning, their own bolts too
       const fi = S.infs?.includes('fire'), G0 = stormGeo(S), Z = (G0.Z + (fi ? (st['firestorm_secondary_radius_+_if_consumed_fire_infusion'] || 0) / 10 : 0)) * shrink, R = G0.R * shrink;
       const extra = (S.infs || []).filter(e => e !== 'fire').map(e => { const X = infPart(S, e); return X && { ...X, inf: e }; }).filter(Boolean);   // inf: the Infusion it came of (its look)
-      const out = fx.decal(c, Z, 'outline', S.el, { a: .2, rot: 0 }), bolt = S.els.includes('lightning'), FS = S.name === 'Firestorm';
+      const out = fx.decal(c, Z, 'outline', S.el, { a: .2, rot: 0 }), bolt = S.els.includes('lightning'), FS = S.name === 'Firestorm', TS = st.lightning_storm_hit_frequency_ms != null;
+      const cloud = TS && fx.decal(c, Z * 1.15, 'patch', TSTM.cloud, { dark: true, a: .65 });
       // Thunderstorm drenches the enemies in it: more shock chance and freeze buildup against them while they stay
       const ws = st['thunderstorm_wet_debuff_shock_chance_on_+%_final'], wet = ws != null && { shock: ws, freeze: st['thunderstorm_wet_debuff_hit_damage_freeze_multiplier_+%_final'] || 0 };
       // Icestorm: the chill and freeze of the enemies in front of you are consumed, each improving its bolts (per chill;
@@ -10268,21 +10288,23 @@ export function initScene(el, api) {
       let tk = 0;
       thing(holder(c), dur, { stormOf: S.name, name: S.name,
         tick(dt, e) {   // impacts scattered over the area for as long as it lasts; plants in it Overgrow (its description)
-          if (MV) { const l = dist(c, to), v = Math.min(l, MV * dt); if (l > .01) { c.x += (to.x - c.x) / l * v; c.z += (to.z - c.z) / l * v; out.move(c); } }
+          if (MV) { const l = dist(c, to), v = Math.min(l, MV * dt); if (l > .01) { c.x += (to.x - c.x) / l * v; c.z += (to.z - c.z) / l * v; out.move(c); cloud?.move(c); } }
+          if (TS) { tsRain(c, Z, dt); for (const d of dummies) if (d.wet?.until > time && !d.dead && Math.random() < dt * 8) fx.emit(1, { p: { x: d.pos.x, y: 1.2, z: d.pos.z }, r: .3, h: .8, v: .2, life: rnd(1, 2), size: .04, c: TSTM.rain, k: .9, g: 6, a: .7 }); }
           for (const o of objs) if (o.plant && dist(o.c, c) <= Z) overgrow(o);
-          if (wet) for (const d of inside(c, Z)) if (!(d.level > (st.thunderstorm_wet_debuff_cannot_apply_to_targets_above_level || Infinity))) d.wet = { ...wet, until: time + .2 };   // not above its level limit (none at 0)
+          if (wet) for (const d of inside(c, Z)) if (!(d.level > (st.thunderstorm_wet_debuff_cannot_apply_to_targets_above_level || Infinity))) d.wet = { ...wet, until: time + (st.base_secondary_skill_effect_duration ?? 200) / 1000 };   // not above its level limit (none at 0); it lingers its secondary duration
           if ((tk -= dt) > 0) return; tk = (every + rnd(-vary, vary)) / (fi ? 1 + (st['firestorm_bolt_frequency_+%_if_consumed_fire_infusion'] || 0) / 100 : 1);
           for (const X of extra) { const b = rnd(TAU), rb = Math.sqrt(rnd()) * Z, q2 = { x: c.x + Math.cos(b) * rb, z: c.z + Math.sin(b) * rb }; if (FS) fsFall(q2, X.inf); else fx.bolt(V(q2.x, 12, q2.z), V(q2.x, 0, q2.z), X.el, .18, .05, .4); later(fall, () => { if (FS) fsLand(q2, X.A, X.inf); else pop(q2, X.A, X.el); area(q2, X.A, { ...X, self: e }); }); }   // the extra bolts spread over the area as its fire bolts
-          const a = rnd(TAU), r = Math.sqrt(rnd()) * Z, q = V(c.x + Math.cos(a) * r, 0, c.z + Math.sin(a) * r);
+          // Thunderstorm "Hits one target every" its interval: an enemy in it it can hit again, else anywhere in it
+          const a = rnd(TAU), r = Math.sqrt(rnd()) * Z, ok = TS ? inside(c, Z).filter(d => time - (hitAt.get(d) ?? -99) >= again) : [], on = ok[Math.floor(rnd() * ok.length)], q = on ? V(on.pos.x, 0, on.pos.z) : V(c.x + Math.cos(a) * r, 0, c.z + Math.sin(a) * r);
           const B = imp > 0 && imp-- ? IX : S, BR = B === S ? R : B.A;
-          if (bolt) fx.bolt(V(q.x + rnd(-1, 1), 12, q.z + rnd(-1, 1)), q, S.el, .2, .06, .5); else if (FS) fsFall(q, 'fire'); else if (IS) icstFall(q, fall, B === IX); else fx.streak(V(q.x + 2, 13, q.z - 1.5), q, S.el, .16, .07, 1.8);
+          if (TS) tsBolt(q, BR); else if (bolt) fx.bolt(V(q.x + rnd(-1, 1), 12, q.z + rnd(-1, 1)), q, S.el, .2, .06, .5); else if (FS) fsFall(q, 'fire'); else if (IS) icstFall(q, fall, B === IX); else fx.streak(V(q.x + 2, 13, q.z - 1.5), q, S.el, .16, .07, 1.8);
           later(bolt ? 0 : fall, () => {
-            if (FS) fsLand(q, BR, 'fire'); else if (IS) icstLand(q, BR, B === IX); else pop(q, BR, S.el);
+            if (FS) fsLand(q, BR, 'fire'); else if (IS) icstLand(q, BR, B === IX); else if (!TS) pop(q, BR, S.el);
             for (const d of inside(q, BR)) if (time - (hitAt.get(d) ?? -99) >= again) { hitAt.set(d, time); hit(d, { ...B, self: e }); }
             touch(q, BR, { ...B, self: e });
           });
         },
-        off: () => out.remove() });
+        off: () => { out.remove(); cloud?.remove(); } });
     },
     zone(S) {
       if (S.name === 'Bone Blast') return boneBlast(S);
