@@ -8196,10 +8196,6 @@ export function initScene(el, api) {
     for (let i = 0; i < 2; i++) { const h = rnd(3), w = tw(h), a = rnd(TAU); fx.emit(1, { p: { x: p.x + Math.cos(a) * w, y: h, z: p.z + Math.sin(a) * w }, dir: V(-Math.sin(a) * 7, .5, Math.cos(a) * 7), life: .3, size: .12, c: TSHOT.wind, c2: 'white', k: 1.6 }); }   // its streaks
     if (Math.random() < dt * 6) { const a = rnd(TAU), r = R * rnd(.2, .7); fx.emit(1, { p: { x: p.x + Math.cos(a) * r, y: .15, z: p.z + Math.sin(a) * r }, dir: V(-Math.sin(a) * 1.5, .3, Math.cos(a) * 1.5), life: rnd(1.5, 2), size: .4, grow: 1.6, c: TSHOT.dust, smoke: true, a: .2, flat: true }); }   // its dust
   }
-  function tshSurge(p) {
-    fx.ring(p, .3, 2, TSHOT.wind, .3, { a: .45 });
-    fx.emit(10, { p: { x: p.x, y: 1, z: p.z }, r: .3, v: 5, up: .5, life: .3, size: .25, c: TSHOT.wind, c2: 'white', k: 1.3, drag: 2 });
-  }
   function vortex(S, c, R, dur, o = {}) {   // Tornado: drifts towards the enemies and takes the element of the ground it crosses
     const g = holder(c), ts = S.dmg?.stats || {}, pull = ts['tornado_pull_strength_%'], DOT = Object.keys(S.dmg?.dot || {}).length > 0; let cur = S, tk = .2, pt = 0, gt = 0, pl = 0;
     limit(x => x.vortex && x.name === S.name, ts.number_of_tornados_allowed ?? ts.base_number_of_tornado_shots_allowed);
@@ -8212,7 +8208,7 @@ export function initScene(el, api) {
       spit(C, k) {
         const n = cs.base_number_of_projectiles, a0 = rnd(TAU), p = { x: g.position.x, z: g.position.z };
         if (--e.copy.left <= 0) e.dur = e.s;
-        tshSurge(p);
+        fx.ring(p, .3, 2, TSHOT.wind, .3, { a: .45 }); fx.emit(10, { p: { x: p.x, y: 1, z: p.z }, r: .3, v: 5, up: .5, life: .3, size: .25, c: TSHOT.wind, c2: 'white', k: 1.3, drag: 2 });   // its surge of wind
         for (let i = 0; i < n; i++) { const a = a0 + i * TAU / n; shoot({ ...C, copied: true, mult: C.mult * k * (1 + cs['tornado_shot_projectile_damage_+%_final'] / 100) }, p, Math.sin(a), Math.cos(a), { range: cs.tornado_shot_projectile_range / 10 }); }
       },
       tick(dt, e) {
