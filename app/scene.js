@@ -7207,16 +7207,16 @@ export function initScene(el, api) {
     if (!sq || !C || time < sq.sfAt) return;
     sq.sfAt = time + X.cooldown;
     const c = S.at || cursor, d = dummies.find(d => !d.dead && dist(d.pos, c) <= SIM.body), spot = { x: c.x, z: c.z }, where = () => d && !d.dead ? (spot.x = d.pos.x, spot.z = d.pos.z, spot) : spot;
-    const R = C.active_skill_base_area_of_effect_radius / 10, H = { ...S, src: 'minionHit', ...hitEls(S.dmg.hits), mult: 1, gm: 1 };
-    later(S.dmg.useTime ?? X.cast, () => { if (!sq.dead) sfArrow({ x: sq.pos.x, y: 1.5, z: sq.pos.z }, where(), .5, 0, true); });
-    later((S.dmg.useTime ?? X.cast) + .5, () => {
+    const R = C.active_skill_base_area_of_effect_radius / 10, T = C.death_from_above_number_of_volleys * C.death_from_above_volley_delay_ms / 1000, w = S.dmg.useTime ?? X.cast, H = { ...S, src: 'minionHit', ...hitEls(S.dmg.hits), mult: 1, gm: 1 };
+    later(w, () => { if (!sq.dead) sfArrow({ x: sq.pos.x, y: 1.5, z: sq.pos.z }, where(), .5, 0, true); });
+    later(w + .5, () => {
       const f = { x: spot.x, y: .3, z: spot.z }; sfLand(f);
-      thing(fx.orb(SUF.flare, .07), C.death_from_above_number_of_volleys * C.death_from_above_volley_delay_ms / 1000 + .5, { tick: (dt, e) => {
+      thing(fx.orb(SUF.flare, .07), T + .5, { tick: (dt, e) => {
         const q = where(); e.pos.set(q.x, d ? 1.2 : .3, q.z);
-        if (Math.random() < dt * 20) fx.emit(1, { p: { x: q.x, y: d ? 1.2 : .3, z: q.z }, r: .03, v: .6, up: 1, life: rnd(.075, .7), size: .03, c: SUF.spark, c2: SUF.flare, k: 2.4, g: 2, drag: 1 });
+        if (Math.random() < dt * 20) fx.emit(1, { p: e.pos, r: .03, v: .6, up: 1, life: rnd(.075, .7), size: .03, c: SUF.spark, c2: SUF.flare, k: 2.4, g: 2, drag: 1 });
         if (Math.random() < dt * 6) fx.emit(1, { p: { x: q.x, y: .5, z: q.z }, r: .05, v: .1, up: .8, life: rnd(1, 1.5), size: .25, grow: 2, c: SUF.smoke, smoke: true, a: .25, drag: 1 });
       } });
-      fx.glow(f, .3, SUF.flare, C.death_from_above_number_of_volleys * C.death_from_above_volley_delay_ms / 1000, 2);
+      fx.glow(f, .3, SUF.flare, T, 2);
       for (let v = 0; v < C.death_from_above_number_of_volleys; v++) later(v * C.death_from_above_volley_delay_ms / 1000, () => {
         if (sq.dead) return;
         const q = { ...where() };
