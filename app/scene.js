@@ -32,7 +32,7 @@ function segDist(p, a, b) {
 }
 const noLeech = () => ({ life: { left: 0, rate: 0 }, mana: { left: 0, rate: 0 } });
 const ailOf = els => els.flatMap(e => e === 'cold' ? ['chill', 'freeze'] : AILMENT[e] ? [AILMENT[e]] : []);
-const ONCE = new Set(['buff', 'splinters', 'warcry', 'mark', 'curse', 'orb', 'wall', 'totem', 'raise', 'triskelion', 'sigil', 'banner', 'galvanic', 'cstaff', 'feast', 'tempest', 'pain', 'bone', 'mantra', 'demon', 'soul', 'drain', 'trift', 'pinnacle', 'tfreeze', 'iron', 'sacrifice', 'agony', 'temper', 'jade']);   // one use per key press
+const ONCE = new Set(['buff', 'splinters', 'warcry', 'mark', 'curse', 'orb', 'wall', 'totem', 'raise', 'triskelion', 'sigil', 'banner', 'galvanic', 'cstaff', 'feast', 'tempest', 'pain', 'bone', 'mantra', 'demon', 'soul', 'drain', 'trift', 'pinnacle', 'tfreeze', 'iron', 'sacrifice', 'agony', 'jade']);   // one use per key press
 const NOHIT = new Set(['meditate', 'march', 'temper', 'hollow', 'banner', 'calamity', 'apocalypse', 'chayula', 'curse', 'mark', 'aura', 'herald', 'meta', 'buff', 'warcry', 'minion', 'raise', 'field', 'triskelion', 'sigil', 'parry', 'shield', 'reprieve', 'galvanic', 'cstaff', 'feast', 'tempering', 'tempest', 'pain', 'bone', 'mantra', 'demon', 'soul', 'drain', 'trift', 'pinnacle', 'tfreeze', 'iron', 'sacrifice', 'agony', 'jade', 'wardbound']);
 const PIP = { ignite: 'fire', chill: 'cold', freeze: 'ice', shock: 'lightning', poison: 'poison', bleed: 'blood', armour: 'dust', stun: 'white', expo: 'gold', curse: 'curse', mark: 'mark', electrocute: 'lightning', pin: 'dust', maim: 'blood', blind: 'white' };
 // The game's ailment rules (GameConstants in monsters.json), and the few its tables do not hold: the glossary's (keywords.json)
@@ -518,7 +518,7 @@ export function initScene(el, api) {
     if (FF != null && !(d.st.ignite > 0)) return false;
     if (S.dmg?.stats?.['time_rip_damage_share_%']) ripVisage(d, S);
     // Temper Weapon: an Empowered attack Combusts on its first hit (its chance): its own hit, fire, in its area around the enemy
-    const CB = S.combust; if (CB && !CB.done && Math.random() * 100 < CB.T.dmg.stats['imbue_weapon_combust_trigger_chance_%']) { CB.done = true; const c = { x: d.pos.x, z: d.pos.z }; later(.05, () => boom(c, CB.T.A, CB.T)); }
+    const CB = S.combust; if (CB && !CB.done && Math.random() * 100 < CB.T.dmg.stats['imbue_weapon_combust_trigger_chance_%']) { CB.done = true; const c = { x: d.pos.x, z: d.pos.z }; later(.05, () => { twBoom(c, CB.T.A); area(c, CB.T.A, CB.T); }); }
     const PS = S.palmShot; if (PS && !PS.done) { PS.done = true; later(0, () => spgFire(PS.X, S.dx, S.dz)); }   // Staggering Palm's buff: its projectile on the attack's first hit
     d.aggro = true;   // hit, it comes at you
     // a gem with no hits of its own hits with the skill laid over it (calc.js hitAs: Temper Weapon's Combust, Volcanic Steps)
@@ -12361,13 +12361,68 @@ export function initScene(el, api) {
     thing(holder(pp), T, { tick: dt => { me.life = gain(me.life, me.maxL, L * dt); me.mana = gain(me.mana, me.maxM, M * dt); } });
     feastHealed(T); say(`${S.label}: ${list.length}`, FEAST.green);
   };
-  // Temper Weapon: each strike of the hammer Empowers its number of your next melee attacks, up to its most
-  // note: each use is one strike (the channel's strike rate is not in the data)
+  // Temper Weapon: channelled, a strike of the hammer on its anvil each its use time, each Empowering its number of your
+  // next melee attacks, up to its most (its cooldown from the channel's start, as every channelled skill's here)
   K.temper = S => {
+    const gap = time - (me.twAt ?? -9); me.twAt = time;
+    me.twT = gap > SIM.channelTick * 2 ? 0 : (me.twT || 0) + gap;   // a new channel: its first strike after a whole use time
+    const T = SK.skills[S.name].tab.cast_time_ms / 1000;   // its channel's own use time (its part's). note: your skill speed not counted
+    if (me.twT < T) return;
+    me.twT = 0;
     const st = S.dmg.stats; let E = empower.find(e => e.type === 'temper');
     if (!E) empower.push(E = { type: 'temper', label: S.label, name: S.name, el: 'fire', uses: 0, T: S });
-    E.uses = Math.min(st.imbue_weapon_max_exerts, E.uses + st.temper_weapon_empowers_per_strike); fx.pillar(pp, .4, 2, 'fire', .3); say(`${S.label}: ${E.uses}`, 'fire');
+    E.uses = Math.min(st.imbue_weapon_max_exerts, E.uses + st.temper_weapon_empowers_per_strike); say(`${S.label}: ${E.uses}`, 'fire');
+    player.act('slam', .5); twClang();
   };
+  // Its look (ascendancy_classes/smith_of_kitava/imbue_weapon; no tutorial video): channelling, Kitava's anvil before you
+  // (anvil_object: anvilKitava_01 glowing 5 / 1.9 / 0.75; as it appears strings sucked in for 0.35-1.2 s, 7 / 0.7 / 0.7,
+  // a blur wave for 0.5 s, an attraction core for 0.075-0.1 s, 5.93 / 1.02 / 1.02, and at 0.35 s a ring of smoke for
+  // 1.25-2 s), struck at each strike (clang_01: strings for 0.125-1.65 s, 16 / 6 / 1.6, a blur for 0.4 s, smithing sparks
+  // for 2.5-4 s, 6 / 2.47 / 1.05, a light 4.3 / 2.1 / 1.05) while your weapon draws the heat in (weaponCharge: strings
+  // sucked in for 0.35-1.2 s and ribbons for 0.25-0.65 s, 8 / 2.37 / 2.37). While Empowered your weapon glows (weaponBuff:
+  // its skin 2 / 1.13 / 0.5, ribbons off it for 0.25-0.5 s). Its Combust (InfernalCryOnHitExplodeEffect: warcry_infernal
+  // onkill_AoE): a flash for 0.125 s, a glow for 0.75 s, a ring of fire for 0.5 s (25 / 6 / 0.75), a shimmer for 1 s, a
+  // blast wave for 0.4 s, flames for 0.15-1.45 s (3.25 / 2.5 / 0.75), an oomph for 0.615 s (8 / 1 / 0.1), sparks for
+  // 0.25-2.75 s and embers on the ground for 4.25-5.75 s (5 / 2.5 / 1), and a cloud of soot for 5 s. note: the anvil the
+  // scene's shape (rtAnvilMesh), counts and sizes the scene's
+  const TWK = { anvil: 0xffa66c, suck: 0xff5959, core: 0xff7373, smoke: 0x9c9c9c, string: 0xffa559, spark: 0xffac74, light: 0xff7d3d, ribbon: 0xff9494, skin: 0xffc689,
+    ring: 0xff8630, glow: 0xffd04a, flame: 0xffc43a, ember: 0xff8033, oomph: 0xff2003, soot: 0x0a0806 };
+  let twAnvil = null;
+  function twClang() {
+    const H = hand();
+    for (let k = 0; k < 5; k++) { const a = rnd(TAU); fx.streak(V(H.x + Math.cos(a) * .5, H.y + rnd(-.25, .25), H.z + Math.sin(a) * .5), H, TWK.suck, rnd(.35, 1.2), .008, .25); }   // its heat drawn in
+    fx.emit(6, { p: H, r: .15, v: .4, up: .4, life: rnd(.25, .65), size: .08, c: TWK.ribbon, k: 2.4, drag: 1.5 });
+    if (!twAnvil) return;
+    const c = twAnvil.pos, q = { x: c.x, y: .48, z: c.z };
+    fx.emit(24, { p: q, r: .05, v: 3, up: 1.2, life: rnd(.125, 1.65), size: .03, c: TWK.string, c2: 'white', k: 2.6, g: 3, drag: 2 });
+    fx.ball(q, .3, TWK.string, .4, 1.2); fx.flash(q, TWK.light, 5, .15, 2.4);
+    fx.emit(30, { p: q, r: .05, v: 2.6, up: 2, life: rnd(2.5, 4), size: .03, c: TWK.spark, c2: 'white', k: 2.6, g: 6, drag: .6 });   // smithing sparks
+  }
+  function twLook(dt) {
+    const on = time - (me.twAt ?? -9) < SIM.channelTick * 2;
+    if (on && !twAnvil) {   // the anvil appears
+      const g = rtAnvilMesh(TWK.anvil), c = { x: pp.x + Math.sin(facing) * .8, z: pp.z + Math.cos(facing) * .8 }; g.position.set(c.x, 0, c.z); g.rotation.y = facing;
+      twAnvil = thing(g, Infinity, { born: time, m: g.userData.m });
+      const q = { x: c.x, y: .35, z: c.z };
+      for (let k = 0; k < 10; k++) { const a = rnd(TAU); fx.streak(V(q.x + Math.cos(a) * 1.1, q.y + rnd(0, .8), q.z + Math.sin(a) * 1.1), V(q.x, q.y, q.z), TWK.suck, rnd(.35, 1.2), .008, .3); } fx.ball(q, .35, TWK.suck, .5, 1.1); fx.flash(q, TWK.core, 4, rnd(.075, .1), 2.2);
+      later(.35, () => fx.emit(20, { p: { x: c.x, y: .15, z: c.z }, r: .4, v: .6, up: .2, life: rnd(1.25, 2), size: .3, grow: 1.6, c: TWK.smoke, smoke: true, a: .25, drag: 1.5 }));
+    }
+    if (twAnvil) {
+      const a = on ? Math.min(.6, (time - twAnvil.born) * 1.7) : Math.max(0, twAnvil.m.opacity - dt * 1.5);
+      twAnvil.m.opacity = a;
+      if (!on && a <= 0) { twAnvil.dead = true; twAnvil = null; }
+    }
+    if (empower.some(e => e.type === 'temper')) { const H = hand(); fx.emit(1, { p: H, r: .15, v: .2, up: .3, life: rnd(.25, .5), size: .07, c: TWK.ribbon, k: 2.4, drag: 1 }); if (Math.random() < dt * 8) fx.glow(H, .5, TWK.skin, .2, 2); }
+  }
+  function twBoom(c, R) {
+    const q = { x: c.x, y: .7, z: c.z };
+    fx.flash(q, 'white', 6, .125, 2.4); fx.glow(q, R * .5, TWK.glow, .75, 1.8); fx.ball(q, R * .25, TWK.oomph, .615, 1.2);
+    fx.ring(c, .2, R, TWK.ring, .5, { a: .8, y: .3 }); fx.ring(c, .2, R * 1.1, TWK.flame, .4, { a: .35, y: .1 });
+    fx.emit(Math.round(20 + R * 14), { p: q, r: R * .4, v: R * 1.2, up: 1.5, life: rnd(.15, 1.45), size: .4, grow: 1.6, c: TWK.flame, c2: TWK.oomph, k: 2.4, drag: 2 });
+    fx.emit(40, { p: q, r: .2, v: R * 3, up: 2, life: rnd(.25, 2.75), size: .03, c: TWK.ember, c2: 'white', k: 2.6, g: 5, drag: 1 });
+    fx.emit(24, { p: { x: c.x, y: .05, z: c.z }, r: R * .8, v: .1, up: 0, life: rnd(4.25, 5.75), size: .05, c: TWK.ember, k: 2.4, drag: 2 });   // embers on the ground
+    fx.emit(12, { p: q, r: R * .4, v: R * .4, up: .8, life: 5, size: .6, grow: 2, c: TWK.soot, smoke: true, a: .45, drag: 1.2 });
+  }
   // Mantra of Destruction: its Empowered melee attacks (its number) gain its share of damage as extra chaos; each kill
   // with one grants a Purple Flame of Chayula (keywords.json: its share as extra chaos, stacking up to 10) for its secondary duration
   // Its look (mantra_criticalbuff; its tutorial video): your Combo reaching what it needs, a violet flash on you
@@ -13986,7 +14041,7 @@ export function initScene(el, api) {
       // Strike, Gathering Storm their own), not the scene's more per stage
       if (S.stage != null && !P.ownStages && !P.perfect) S.mult *= st.flameblast_maximum_stages ? 1 + blast(S) * st['charged_blast_spell_damage_+%_final_per_stack'] / 100 : DA ? 1 : 1 + 2 * S.stage;
       if (S.perfect && S.dmg?.parts?.SnipeExplosionPlayer) fx.text({ x: pp.x, y: 2.6, z: pp.z }, t('Perfect timing!'), css('gold'));
-      if (P.channel && !P.stages && !paced(S)) S.mult *= SIM.channelHit;   // a channel that repeats at its attack time hits in full
+      if (P.channel && !P.stages && !paced(S) && !NOHIT.has(S.kind)) S.mult *= SIM.channelHit;   // a channel that repeats at its attack time hits in full; one that hits nothing itself keeps it whole (Temper Weapon's Combust)
       if (S.perfect) S.mult *= 1 + (S.dmg?.sum?.['support_window_of_opportunity_perfect_timing_damage_+%_final'] || 0) / 100;   // Window of Opportunity
       if (time < me.perf?.until) S.mult *= 1 + PERFECTION.more * me.perf.n / 100;   // Perfection: all your skills
       if (P.spell && time < me.pmag?.until) S.mult *= 1 + me.pmag.inc / 100;   // Practical Magic's increased spell damage. note: as more here
@@ -15293,8 +15348,8 @@ export function initScene(el, api) {
   // anvil and the rune are the scene's shapes (no models here), the column's spacing and their sizes the scene's
   const RTL = { anvil: 0xedf2ff, spark: 0x00a8ff, string: 0x71daff, rune: 0x5d8aff, flare: 0x00a4ff, flash: 0x59b3ff, flame: 0x61adff, ground: 0xadf2ff, smoke: 0x9c9c9c };
   let rtAnvil = null, rtRunes = [];
-  function rtAnvilMesh() {
-    const g = new THREE.Group(), m = new THREE.MeshBasicMaterial({ color: fx.color(RTL.anvil, 1.4), transparent: true, opacity: 0, blending: THREE.AdditiveBlending, depthWrite: false });
+  function rtAnvilMesh(c = RTL.anvil) {   // Temper Weapon's too (twLook), in its colour
+    const g = new THREE.Group(), m = new THREE.MeshBasicMaterial({ color: fx.color(c, 1.4), transparent: true, opacity: 0, blending: THREE.AdditiveBlending, depthWrite: false });
     for (const [w, h, d, y] of [[.42, .12, .3, .06], [.22, .2, .16, .22], [.56, .14, .26, .39]]) { const b = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), m); b.position.y = y; g.add(b); }
     const horn = new THREE.Mesh(new THREE.ConeGeometry(.07, .26, 8), m); horn.rotation.z = Math.PI / 2; horn.position.set(.4, .4, 0); g.add(horn);
     g.userData.m = m; return g;
@@ -16067,7 +16122,7 @@ export function initScene(el, api) {
     const W = c.ward || 0; if (W !== me.maxW) { me.ward = me.maxW ? me.ward / me.maxW * W : W; me.maxW = W; }
     if (me.ward < W && !(time < me.reprieve?.until)) me.ward = Math.min(W, me.ward + W * WARD_REGEN / 100 * dt);   // none while Runic Reprieve is on; overflowed ward stays
     if (me.heat && time - me.heatAt > c.heat.delay) me.heat = Math.max(0, me.heat - dt / c.heat.rate);   // Heat cools off
-    leylines(dt); bells(dt); spgBuff(dt); resonance(dt); withering(dt); mirrors(dt); fate(); jade(dt); if (me.locust && !me.sprint && time - me.locustAt > (onS("Queen's Procession")?.dmg.stats.active_skill_heavy_stun_decay_after_action_delay_ms ?? 0) / 1000) me.locust = 0; qpLook(dt); robLook(dt); rqLook(dt); rrLook(dt); rtLook(dt); sfLook(dt); spLook(dt); scavLook(dt); shcTick(dt); rmTick(dt); boils(); heartIce(); attrition(dt); malice(); regulation();
+    leylines(dt); bells(dt); spgBuff(dt); resonance(dt); withering(dt); mirrors(dt); fate(); jade(dt); if (me.locust && !me.sprint && time - me.locustAt > (onS("Queen's Procession")?.dmg.stats.active_skill_heavy_stun_decay_after_action_delay_ms ?? 0) / 1000) me.locust = 0; qpLook(dt); robLook(dt); rqLook(dt); rrLook(dt); rtLook(dt); twLook(dt); sfLook(dt); spLook(dt); scavLook(dt); shcTick(dt); rmTick(dt); boils(); heartIce(); attrition(dt); malice(); regulation();
     if (time < me.wildUntil) me.life = Math.max(1, me.life - me.maxL * me.wildLoss / 100 / 60 * dt);   // Savage Fury's frenzy
     const TRF = onS('Temporal Rift')?.dmg?.stats;
     if (TRF && time - (me.riftAt ?? -99) >= TRF.temporal_rift_snapshot_interval / 1000) {
