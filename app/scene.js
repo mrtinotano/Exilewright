@@ -1158,7 +1158,7 @@ export function initScene(el, api) {
     if (MD?.gain && (a === 'freeze' && MD.freeze || a === 'electrocute' && MD.electrocute)) {
       const M = d.mark; d.mark = null; trigger(M.S, 'mark', d); buffs = buffs.filter(b => !b.gain || b.sup);
       buffs.push({ label: M.label, name: M.name, c: css(MD.gain.el), s: MD.gain.time, gain: MD.gain }); say(t('{0} consumes {1}', S.label, M.label), 'mark');
-      if (M.name === 'Freezing Mark') { fmBreak(d); fmSurge(MD.gain.time); }
+      if (M.name === 'Freezing Mark') { fmBreak(d); fmSurge(MD.gain.time); } else if (M.name === 'Voltaic Mark') vmBreak(d);
     }
     if (a === 'freeze') gainBuff(S, 'freeze');
     if (a === 'ignite') { d.ignBy = S; if (!S?.src) gainRage(S?.dmg?.sum?.gain_X_rage_on_ignite_hit || 0); }   // Fiery Death: the enemies the supported skill ignites
@@ -1474,7 +1474,7 @@ export function initScene(el, api) {
     if (LB) { const on = dummies.filter(e => e !== d && e.mark?.name === S.name).sort((a, b) => a.mark.at - b.mark.at); while (on.length >= LB) on.shift().mark = null; }
     d.mark = { at: time, s: sh(S).duration || S.P.dur || 8, els: S.P.els, label: S.label, name: S.name, D: S.dmg?.mark, gain: S.P.gain, bomb: S.P.bomb, hits: 0, R: S.A, S: { ...S, src: 'mark', ail: ailOf(S.P.els) }, hound: S.dmg?.stats?.['hunters_mark_%_of_phys_damage_over_time_as_build_up'] != null && S };
     if (S.name === "Sniper's Mark") smLand(d);
-    else if (MARK_RUNE[S.name]) fx.glow(runeAt(d), .8, MARK_RUNE[S.name][2], S.name === 'Freezing Mark' ? 1 : .15, 3);   // its own flash as it lands
+    else if (MARK_RUNE[S.name]) fx.glow(runeAt(d), .8, MARK_RUNE[S.name][2], S.name === 'Freezing Mark' || S.name === 'Voltaic Mark' ? 1 : .15, 3);   // its own flash as it lands (Freezing / Voltaic Mark's flare for 1 s)
     else if (LBP[S.name]) lbSeed(d, LBP[S.name]);
     else { fx.ring(d.pos, 2.2, .5, 'mark', .4); fx.bolt(hand(), V(d.pos.x, 2, d.pos.z), 'mark', .15, .02, .1); }
   }
@@ -1767,7 +1767,16 @@ export function initScene(el, api) {
   // each Mark's own rune over the marked enemy's head (curses_02/marks/mark_runes) and its flash as it lands: Voltaic
   // Mark's (mark_thaumaturgist: its rune 0.466 / 0.634 / 3.5, its flare 0.799 / 1.087 / 6), Sniper's Mark's (mark_sniper:
   // 1.25 / 3.5 / 0.75, 3.108 / 6 / 1.25), Pounce's Predator's Mark's (mark_preying, WolfCrossSlashMark: 1 / 1 / 1, 6 / 3.473 / 1.95)
-  const MARK_RUNE = { "Bloodhound's Mark": ['huntersmark', HM.rune, HM.flash], 'Freezing Mark': ['freezingmark', FMK.rune, FMK.flare], 'Voltaic Mark': ['thaumaturgistsmark', 0x222eff, 0x222eff],
+  // Voltaic Mark consumed (mark_thaumaturgist_break.pet): Freezing Mark's break with its own core (thaumaturgist_break_core
+  // 0.6 / 0.74 / 2): a core for 0.2 s, a blur for 0.1 s, sparks for 0.05-0.15 s and embers for 1-3 s (Freezing Mark's);
+  // it has no buff effect of its own on you
+  const VMK = { rune: 0x6676ff, core: 0x95a4ff };
+  function vmBreak(d) {
+    const at = runeAt(d); fx.glow(at, 1.4, VMK.core, .2, 3); fx.glow(at, .9, VMK.rune, .1, 2);
+    fx.emit(32, { p: at, r: .1, v: 3, life: rnd(.05, .15), size: .04, c: FMK.spark, c2: 'white', k: 2.5, drag: 2 });
+    fx.emit(48, { p: at, r: .2, v: .8, up: .2, life: rnd(1, 3), size: .05, c: FMK.ember, c2: 'white', k: 2, g: .4, drag: 1 });
+  }
+  const MARK_RUNE = { "Bloodhound's Mark": ['huntersmark', HM.rune, HM.flash], 'Freezing Mark': ['freezingmark', FMK.rune, FMK.flare], 'Voltaic Mark': ['thaumaturgistsmark', VMK.rune, VMK.rune],
     "Sniper's Mark": ['snipersmark_msk_dxt1', 0x5bff37, 0x84ff35], "Predator's Mark": ['preyingmark', 0xffffff, 0xff9453] };
   function fmBreak(d) {
     const at = runeAt(d); fx.glow(at, 1.4, FMK.core, .2, 3); fx.glow(at, .9, FMK.snow, .1, 2);
