@@ -11990,7 +11990,7 @@ export function initScene(el, api) {
   // dust, rocks, a blue core and shimmer, arcs and spikes (groundImpact) on a mark for 1 s (groundDecal); lodged, bolts
   // crackle off it (chargedSpear) and, primed by a Frenzy Charge, a blue ball glows round it (spearCharged_primed); each
   // bolt Arc's (arc_beam.ao: lightning_arc's arcLightning and arcImpact, the game's own for both)
-  const SLN = { glow: 0x7485ff, bolt: 0x8794ff, core: 0x0062ff, oomph: 0x8985ff, spark: 0x859bff, arc: 0x8184ff, ball: 0x7c84ff, spike: 0x6e86ff, dust: 0xcfcfcf };
+  const SLN = { glow: 0x7485ff, bolt: 0x8794ff, core: 0x0062ff, oomph: 0x8985ff, spark: 0x859bff, arc: 0x8184ff, ball: 0x7c84ff, dust: 0xcfcfcf };
   K.lance = S => {
     const I = S.spent && partOf(S, 'StormLanceInfusedPlayer'), st = (I || S).dmg.stats, R = radOf(S), c = { ...S.at }, h = hand();
     const B = partOf(S, 'StormLanceBeamPlayer'), D = partOf(S, 'StormLanceDetonatedBeamPlayer'), beam = X => ({ ...X, mult: S.mult, arcBeam: true, dmg: { ...X.dmg, shape: { ...X.dmg.shape, chainRange: X.dmg.stats.arc_chain_distance / 10 } } });
