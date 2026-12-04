@@ -8200,7 +8200,7 @@ export function initScene(el, api) {
         else if (d) { const k = dist(d.pos, p); if (k > .3) { p.x += (d.pos.x - p.x) / k * v * dt; p.z += (d.pos.z - p.z) / k * v * dt; } }
         if (S.P.absorbs) { const A = absorb(cur, p, R), TG = ts['twister_gain_%_elemental_damage_of_corresponding_type']; if (A !== cur) { if (TN) took.push(A.from); cur = TG ? gainAs(cur, A.got, TG) : A; } }
         // Tornado: the absorbed surfaces' debuffs on the enemies inside it (its description), as the ground gives them
-        if (TN && took.length && (gt -= dt) <= 0) { gt = .5; for (const g of took) for (const d of inside(p, R)) inflict(d, GAIL[g.type], g.S || S, 1, g.S?.raw); }
+        if (TN && took.length && (gt -= dt) <= 0) { gt = .5; for (const gr of took) for (const d of inside(p, R)) inflict(d, GAIL[gr.type], gr.S || S, 1, gr.S?.raw); }
         if (pull && (pt -= dt) <= 0) { pt = ts.tornado_pull_interval_ms / 1000; for (const d of inside(p, R)) { d.pos.x += (p.x - d.pos.x) * pull / 100; d.pos.z += (p.z - d.pos.z) * pull / 100; } }
         if (DOT) {
           const ph = ts.base_physical_damage_to_deal_per_minute, scale = ph ? (S.dmg.dot.physical || 0) / (ph / 60) : 1, P = { ...cur.P, dur: .25 };
