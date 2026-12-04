@@ -12096,18 +12096,61 @@ export function initScene(el, api) {
     if (l <= reach) eatAll();
     else if (l <= reach + st.base_melee_dash_range / 10) { dvDust(pp, 8, 1); shake = Math.max(shake, .15); move = { from: { x: pp.x, z: pp.z }, to: p, k: 0, dur: .35, h: 1.6, S, seen: new Set(), land: at => { dvLand(at, S.A); area(at, S.A, S); eatAll(); } }; }
   };
-  // Thrashing Vines: its growth area at the target (its limit, its duration), a vine crashing in it every its share of the
-  // cast time, onto an enemy in it if there is one, hitting its secondary area
+  // Thrashing Vines: its growth area (its tertiary radius) at the target for its duration (its limit; cast there again, the
+  // same area goes on); every its share of the cast time a vine grows at a random spot in it, facing the nearest enemy in it
+  // not faced within its retarget time (else any way), and crashes down its length (its radius) as it lands, hitting what
+  // is within its secondary radius of it; then it retreats into the ground. Overgrown: its more damage, its vines larger.
+  // note: its secondary radius as the reach of the crash about the vine is my reading (no text names it)
+  // Its look (druid_vines): on the cast your arm surges with green spores (onact_arm) and roots run along the ground from
+  // you to the area (vine_path); each vine (vine_attacker, slam_01-04 of 1.466 s, contact at 0.963 s) rises out of a dark
+  // patch of ground with spores and dust, rears up, leans back and whips down onto its target, there a flash (0.35 s),
+  // sparks, dust and stones and the ground shattered for 7-10 s (vineslam_01, shake 0.11 s). Its colours (its mats take
+  // them from lookup textures) from its tutorial video: dark brown vines with yellow-green veins, green spores
+  const TVL = { body: 0x3b2f22, vein: 0xb8d84a, spore: 0x7fbf3a, flash: 0xfff0c8, dust: 0x2c2c2c, crack: 0x1a140e };
+  // the vine's tip over its slam (rig.amd slam_01, metres): forward of its root, height; landing at the 12th key, its contact
+  const TV_TIP = [[0, -.11], [0, 2.99], [-.01, 4.09], [-.08, 4.55], [-.14, 4.69], [-.06, 4.48], [-.3, 3.93], [-1.13, 3.74], [-2.72, 2.83], [-2.2, 1.63], [1.4, 2.47], [4.33, .04], [4.34, .05], [4.22, .02], [2.58, .02], [.52, .07]];
+  const TV_T = { hit: .963, end: 1.466, reach: 4.34 };
+  function tvVine(root, a, L, onHit) {
+    const k = L / TV_T.reach, dx = Math.sin(a), dz = Math.cos(a), mat = new THREE.MeshStandardMaterial({ color: TVL.body, emissive: TVL.vein, emissiveIntensity: .1, roughness: .8 });
+    const m = new THREE.Mesh(new THREE.BufferGeometry(), mat), pts = [0, 1, 2, 3, 4].map(() => V());
+    const G = fx.decal(root, .7, 'cracks', TVL.crack, { dark: true, a: .7 }); later(rnd(2, 4), () => G.remove());
+    fx.emit(8, { p: { x: root.x, y: .3, z: root.z }, r: .3, v: .6, up: 1.2, life: rnd(.5, .925), size: .12, c: TVL.spore, k: 1.6, drag: 1.5 });
+    fx.emit(4, { p: { x: root.x, y: .2, z: root.z }, r: .3, v: .4, up: .3, life: rnd(.425, 1), size: .5, grow: 1.4, c: TVL.dust, smoke: true, a: .4, drag: 1.5 });
+    let down = false;
+    thing(m, TV_T.end, { tick(dt, e) {
+      const t = e.s, u = t < TV_T.hit ? t / TV_T.hit * 11 : 11 + (t - TV_T.hit) / (TV_T.end - TV_T.hit) * 4, i = Math.min(14, Math.floor(u)), f = u - i;
+      const fw = (TV_TIP[i][0] + (TV_TIP[i + 1][0] - TV_TIP[i][0]) * f) * k, up = Math.max(0, TV_TIP[i][1] + (TV_TIP[i + 1][1] - TV_TIP[i][1]) * f) * k;
+      const h = t < TV_T.hit ? Math.sqrt(Math.max(0, L * L - fw * fw - up * up)) : 0;   // the slack of its length bowing it up while it rears
+      pts.forEach((q, n) => { const s = n / 4; q.set(root.x + dx * fw * s * s, up * s + h * s * (1 - s), root.z + dz * fw * s * s); });
+      m.geometry.dispose(); m.geometry = new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 16, .13 * Math.max(.6, k * 1.7), 6, false);
+      if (!down && t >= TV_T.hit) { down = true; const tip = { x: root.x + dx * L, z: root.z + dz * L }; onHit(tip); tvSlam(root, tip); }
+    }, end() { m.geometry.dispose(); mat.dispose(); } });
+  }
+  function tvSlam(a, b) {
+    const mid = { x: (a.x + b.x) / 2, z: (a.z + b.z) / 2 }; shake = Math.max(shake, .15);
+    fx.glow({ x: mid.x, y: .4, z: mid.z }, 2.2, TVL.flash, .35, 2.6);
+    fx.strip(a, b, .9, TVL.crack, rnd(7, 10), { dark: true, a: .6, y: .04 });
+    fx.emit(14, { p: { x: mid.x, y: .3, z: mid.z }, r: .8, v: 3, up: 1.5, life: rnd(.125, 1.25), size: .04, c: TVL.flash, c2: TVL.vein, k: 2.6, g: 4, drag: 1 });
+    fx.emit(8, { p: { x: mid.x, y: .2, z: mid.z }, r: .9, v: .8, up: .4, life: rnd(1, 1.5), size: .7, grow: 1.4, c: TVL.dust, smoke: true, a: .45, drag: 1.5 });
+    fx.emit(6, { p: { x: mid.x, y: .3, z: mid.z }, r: .6, v: 2, up: 2, life: .8, size: .07, c: TVL.dust, g: 9, drag: .3 });
+  }
+  function tvPath(a, b) {   // roots running along the ground from you to the area (vinepath: 0.75-1 s, embers, dust)
+    for (let n = 0; n < 3; n++) { const o = rnd(-.25, .25), q = { x: b.x + o * Math.cos(n), z: b.z + o * Math.sin(n) }; later(n * .06, () => fx.strip(a, q, .08, TVL.vein, rnd(.75, 1), { a: .7, k: 1.6, y: .05 })); }
+    const l = dist(a, b); for (let n = 1; n < l; n++) { const q = { x: a.x + (b.x - a.x) * n / l, y: .1, z: a.z + (b.z - a.z) * n / l }; later(n * .03, () => fx.emit(2, { p: q, r: .2, v: .3, up: .6, life: rnd(.7, 1.5), size: .03, c: TVL.vein, c2: TVL.spore, k: 2, drag: 1 })); }
+  }
   K.vines = S => {
-    const st = S.dmg?.stats || {}, c = { ...S.at }, R = S.A, r = radOf(S), every = (S.dmg?.useTime || SIM.castTime) * st['awakened_forest_spawn_vines_per_X%_cast_time'] / 100;
-    const was = objs.find(o => o.forest && o.name === S.name && !o.dead && dist(o.c, c) <= R); if (was) { was.s = 0; return; }   // sustained: the same area goes on
+    const st = S.dmg?.stats || {}, c = { ...S.at }, L = S.A, G = radOf(S, 'tertiary'), r = radOf(S), every = useTime(S) * st['awakened_forest_spawn_vines_per_X%_cast_time'] / 100, cd = st.thrashing_vines_retarget_cooldown_ms / 1000;
+    fx.emit(6, { p: hand(), r: .1, v: .6, up: .4, life: rnd(.5, .65), size: .07, c: TVL.spore, c2: TVL.vein, k: 2, drag: 1 }); tvPath(pp, c);
+    const was = objs.find(o => o.forest && o.name === S.name && !o.dead && dist(o.c, c) <= G); if (was) { was.s = 0; return; }   // sustained: the same area goes on
     limit(o => o.forest && o.name === S.name, st.base_number_of_awakened_forests_allowed, S);
-    const ring = fx.decal(c, R, 'outline', 'poison', { a: .35, rot: 0 }); let k = 0;
-    planted(thing(holder(c), durOf(S), { name: S.name, forest: true, plant: S, c, R, off: () => ring.remove(), tick(dt, e) {
+    const ring = fx.decal(c, G, 'outline', 'poison', { a: .35, rot: 0 }), faced = new Map(); let k = 0;
+    planted(thing(holder(c), durOf(S), { name: S.name, forest: true, plant: S, c, R: L, off: () => ring.remove(), tick(dt, e) {
       presence(e);
       if ((k -= dt) > 0) return; k = every;
-      const d = near(c, e.R), q = d ? { x: d.pos.x, z: d.pos.z } : around(c, e.R);
-      fx.pillar(q, r * .4, 2.4, 'poison', .3, 2); later(.2, () => boom(q, r, { ...S, mult: S.mult * (e.more || 1) }, { soft: true }));
+      const root = around(c, G), d = near(root, 2 * G, d => dist(d.pos, c) <= G && !(time - (faced.get(d) ?? -99) < cd));
+      if (d) faced.set(d, time);
+      const a = d ? Math.atan2(d.pos.x - root.x, d.pos.z - root.z) : rnd(TAU), w = r * e.R / L, X = { ...S, mult: S.mult * (e.more || 1) };
+      tvVine(root, a, e.R, tip => { for (const D of dummies) if (!D.dead && segDist(D.pos, root, tip) <= w + SIM.body) hit(D, X); touch({ x: (root.x + tip.x) / 2, z: (root.z + tip.z) / 2 }, e.R / 2, X); });
     } }));
   };
   // Cross Slash: two gouges, its length long and its width wide, each from its offset to one side of you across your aim to
