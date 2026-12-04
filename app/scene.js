@@ -10663,7 +10663,7 @@ export function initScene(el, api) {
       const D = fx.decal(c, R, 'soft', TSA.snow, { a: .1, k: 1 }); later(5, () => D.remove()); }
     fx.emit(big ? 24 : 12, { p: q, r: .2, v: big ? 4 : 2.5, up: 1.5, life: rnd(.1, .3), size: .05, c: TSA.spark, c2: 'white', k: 2.6, g: 3, drag: 1 });
     fx.emit(big ? 14 : 8, { p: q, r: R * .3, v: .3, up: 3, life: .75, size: .25, grow: .6, c: TSA.star, c2: 'white', k: 2.2, drag: 2 });
-    fx.emit(big ? 16 : 8, { p: { x: c.x, y: 1.2, z: c.z }, r: R, v: .2, up: .1, life: rnd(3.75, 6.25) * .5, size: .05, c: TSA.snow, c2: 'white', g: .3, drag: 2 });
+    fx.emit(big ? 16 : 8, { p: { x: c.x, y: 1.2, z: c.z }, r: R, v: .2, up: .1, life: rnd(1.875, 3.125), size: .05, c: TSA.snow, c2: 'white', g: .3, drag: 2 });
   }
   K.calamity = S => {
     const SA = S.name === 'The Stars Answer', st = S.dmg?.stats || {}, dur = SA ? Infinity : durOf(S), L = partOf(S, SA ? 'TheStarsAnswerEmpoweredCometPlayer' : 'WalkingCalamityMeteorLargePlayer'), last = new Map(); let tk = 0, n = 0;
@@ -15115,7 +15115,7 @@ export function initScene(el, api) {
   // your Runic Ward on the life orb, as the game's HUD: its rune (orb_wardbg / orb_wardfill), lit from the bottom as far
   // as the ward is full. note: how the game lights a part-full rune is not in the data: bottom up as the orb's fill
   const wardRune = p => `<span class="s-ward"><img src="${esc(api.wardOrb?.('bg') || '')}" alt="" draggable="false" data-may-miss><img src="${esc(api.wardOrb?.('fill') || '')}" alt="" draggable="false" data-may-miss style="clip-path:inset(${(100 - p).toFixed(1)}% 0 0 0)"></span>`;
-  const one = (img, c, title, n, s, bad, hp) =>`<span class="s-buff${bad ? ' bad' : ''}" style="--c:${c}" title="${esc(title)}">${img ? `<img src="${esc(img)}" alt="" draggable="false" data-may-miss>` : `<i>${esc(title.slice(0, 2))}</i>`}${n ? `<em>${n}</em>` : ''}${hp != null ? `<b class="hp" style="--hp:${(hp * 100).toFixed(1)}%"></b>` : ''}${s != null && s < Infinity ? `<small>${Math.ceil(s)}s</small>` : ''}</span>`;
+  const one = (img, c, title, n, s, bad, hp) =>`<span class="s-buff${bad ? ' bad' : ''}" style="--c:${c}" title="${esc(title)}">${img ? `<img src="${esc(img)}" alt="" draggable="false" data-may-miss>` : `<i>${esc(title.slice(0, 2))}</i>`}${n ? `<em>${n}</em>` : ''}${hp != null ? `<b class="hp" style="--hp:${(hp * 100).toFixed(1)}%"></b>` : ''}${Number.isFinite(s) ? `<small>${Math.ceil(s)}s</small>` : ''}</span>`;
   function effects() {
     const b = [], icon = n => { const g = gemBy(n), inf = g && api.info(g); return inf ? inf.buff || inf.icon : ''; };
     for (const c in charges) if (charges[c]) b.push(one(api.chargeIcon?.(c), css(CHC[c]), `${t(CHARGE[c])} ${charges[c]}/${maxC(c)}`, charges[c]));
