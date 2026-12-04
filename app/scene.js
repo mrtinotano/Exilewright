@@ -1918,6 +1918,76 @@ export function initScene(el, api) {
     const D = granted('Repulsion Wave', RS.g?.level), X = D && { ...asTrig(RS, { ...D, id: 'Repulsion Wave' }), label: RS.label, src: 'repulsion' }; if (!X) return;
     later(.05, () => area(c, RS.A, X, { stunX: 1 + st['curse_repulsion_shockwave_hit_damage_stun_multiplier_+%_final_per_fragility_on_special_object'] * st.curse_repulsion_applies_X_fragility / 100 }));
   }
+  // Voltaic Barrier's look (supports/RunicSupports/CracklingBarrier: object.ao, pylonbeam.ao, beam.ao, their .pet and
+  // .mat; no tutorial video): each pylon a Kalguuran post (CracklingBarrier.fmt, KALGR_Triskelion01: metal tinted cyan,
+  // hue 190 at 0.3 saturation) glowing white as it emerges (Emerge_Pylon_Skin for 1 s), struck by a bolt from 12.5 m up
+  // (Emerge_Bolt: 0.35 s, 0.52 / 0.7 / 1, and thinner ones 0.31-0.89 s, 0.37 / 0.55 / 1; a flash for 0.15 s, a ring for
+  // 0.25 s); at 0.22 s it bursts out of the ground (Emerge: dust for 0.3-0.7 s, glowing sand for 2.5-3.5 s and rocks
+  // for 4-8 s, a shock ring for 0.3 s 0.68 / 0.95 / 1, ribbons up for 0.55-1.65 s and a burst up for 0.5-0.7 s), a
+  // rune on the ground for 1-3 s. While it stands its core crackles between 0.9 and 2.26 m up (loop: drop bolts for
+  // 0.15-0.55 s, crackle for 0.25-0.45 s, a core 0.44 / 0.8 / 1 and runes floating for 2-6 s 0.3 / 0.64 / 1); the wall
+  // between them bolts both ways (pylon_bolt / pylon_bolt2: 0.2-0.5 s 0.57 / 0.79 / 1, zaps for 0.25-0.35 s 0.33 /
+  // 0.7 / 1, strings of embers for 0.35-1.25 s); at its end each sinks (Submerge: sand, rocks, a ring for 0.15 s). A
+  // projectile through it sparks (VoltaicBarrierProjectileBoost: proj.pet 0.3-1.1 s, its trail 0.32 / 0.54 / 1); a
+  // discharge's beam (beam.ao: arc_bolt 0.25-0.65 s, 0.31 / 0.56 / 1, its impact at 0.07 s: a glow ring for 0.35 s,
+  // a flash for 0.15 s, sparks for 0.1-0.3 s), and the same impact where the wall hits. You charge it in your hands
+  // (surgechargingcore: arcs for 0.09-0.45 s, runes for 0.5-1.5 s, streaks on the ground for 1-2 s).
+  // note: the post's shape (a 2.3 m post with a disc), the wall's bolts at random heights between the core's ends, the
+  // counts and sizes are the scene's
+  const VBAR = { metal: 0x5f7074, bolt: 0x84b3ff, bolt2: 0x5e8cff, glow: 0xadf2ff, ribbon: 0xb9d6ff, up: 0x7285ff, core: 0x6fcbff, rune: 0x4ca4ff, drop: 0x6fa5ff,
+    beam: 0x92c9ff, zap: 0x53b2ff, arc: 0x5090ff, ring: 0xcdd3ff, flash: 0x8a9aff, spark: 0x5a78ff, heat: 0x5295ff, dust: 0x9e9a94, rock: 0x3b3935, trail: 0x5289ff };
+  const VB_POST = new THREE.CylinderGeometry(.09, .16, 2.3, 8).translate(0, 1.15, 0), VB_DISC = new THREE.TorusGeometry(.3, .05, 8, 24);
+  function vbPylon(p, ang, dur) {
+    const g = new THREE.Group(), mat = new THREE.MeshStandardMaterial({ color: VBAR.metal, metalness: .75, roughness: .45, emissive: 0xffffff, emissiveIntensity: 2 });
+    g.add(new THREE.Mesh(VB_POST, mat)); const d = new THREE.Mesh(VB_DISC, mat); d.position.y = 1.6; g.add(d);
+    g.position.set(p.x, 0, p.z); g.rotation.y = ang; g.scale.y = .01;
+    const top = V(p.x, 12.5, p.z), q = { x: p.x, y: .3, z: p.z };
+    fx.bolt(top, V(p.x, 0, p.z), VBAR.bolt, .35, .09, .6);
+    for (let i = 0; i < 2; i++) later(rnd(.15), () => fx.bolt(top, V(p.x, 0, p.z), VBAR.bolt2, rnd(.31, .89), .03, .8));
+    fx.glow({ ...q, y: .5 }, 1.4, VBAR.glow, .15, 2.4); fx.ring(p, .1, .9, VBAR.bolt, .25, { a: .7 });
+    later(.22, () => {
+      fx.emit(8, { p: q, r: .3, v: 1.2, up: .4, life: rnd(.3, .7), size: .5, grow: 1.6, c: VBAR.dust, smoke: true, a: .3 });
+      fx.emit(14, { p: q, r: .2, v: 2, up: 3, life: rnd(2.5, 3.5), size: .03, c: VBAR.glow, c2: 'white', k: 2.2, g: 5, drag: .6 });
+      fx.emit(6, { p: q, r: .2, v: 2, up: 3, life: rnd(4, 8), size: .06, c: VBAR.rock, smoke: true, a: .9, g: 9, drag: .4 });
+      fx.ring(p, .2, 1.3, VBAR.glow, .3, { a: .8 }); fx.ball({ ...q, y: .6 }, .5, VBAR.glow, .25, 1.6);
+      fx.emit(10, { p: q, r: .25, v: .5, up: 4, life: rnd(.55, 1.65), size: .05, c: VBAR.ribbon, c2: 'white', k: 2, drag: 1.2 });
+      fx.emit(6, { p: q, r: .15, v: .2, up: 7, life: rnd(.5, .7), size: .12, c: VBAR.up, c2: VBAR.glow, k: 2.4, drag: 2 });
+      const r = fx.decal(p, .55, 'rune', VBAR.glow, { a: .55 }); later(rnd(1, 3), () => r.remove());
+    });
+    return thing(g, dur, { tick(dt, o) {
+      g.scale.y = Math.min(1, o.s / .2 + .01); mat.emissiveIntensity = 2 * Math.max(0, 1 - o.s);
+      if (Math.random() < dt * 7) { const h = rnd(.9, 2.26), a = rnd(TAU); fx.bolt(V(p.x, h, p.z), V(p.x + Math.cos(a) * .35, h + rnd(-.4, .4), p.z + Math.sin(a) * .35), VBAR.drop, rnd(.15, .55), .02, .3); }
+      if (Math.random() < dt * 6) fx.glow({ x: p.x, y: rnd(.9, 2.26), z: p.z }, .6, VBAR.core, rnd(.25, .45), 2);
+      if (Math.random() < dt * 3) fx.emit(1, { p: { x: p.x, y: rnd(.9, 2.26), z: p.z }, r: .4, v: .1, up: .2, life: rnd(2, 6), size: .06, c: VBAR.rune, c2: VBAR.glow, k: 2, drag: 1 });
+    }, off: () => {
+      const q = { x: p.x, y: .3, z: p.z };
+      fx.emit(10, { p: q, r: .2, v: 1.5, up: 2, life: rnd(2.5, 3.5), size: .03, c: VBAR.glow, c2: 'white', k: 2.2, g: 5, drag: .6 });
+      fx.emit(5, { p: q, r: .2, v: 1.5, up: 2, life: rnd(4, 8), size: .06, c: VBAR.rock, smoke: true, a: .9, g: 9, drag: .4 });
+      fx.ring(p, .2, 1, VBAR.glow, .15, { a: .8 }); fx.ball({ ...q, y: .6 }, .45, VBAR.glow, .25, 1.4);
+    } });
+  }
+  // the wall's bolts between its pylons, both ways, each at a height along their cores
+  function vbWall(a, b, dt) {
+    if (Math.random() < dt * 9) { const h = rnd(.9, 2.26), [f, t] = Math.random() < .5 ? [a, b] : [b, a]; fx.bolt(V(f.x, h, f.z), V(t.x, h + rnd(-.3, .3), t.z), VBAR.beam, rnd(.2, .5), .035, .35); }
+    if (Math.random() < dt * 7) { const h = rnd(.9, 2.26); fx.bolt(V(a.x, h, a.z), V(b.x, h + rnd(-.3, .3), b.z), VBAR.zap, rnd(.25, .35), .02, .5); }
+    if (Math.random() < dt * 10) { const k = rnd(); fx.emit(1, { p: { x: a.x + (b.x - a.x) * k, y: rnd(.9, 2.26), z: a.z + (b.z - a.z) * k }, r: .1, v: .4, life: rnd(.35, 1.25), size: .03, c: VBAR.rune, c2: VBAR.glow, k: 2.2, drag: 1.5 }); }
+  }
+  function vbImpact(q) {
+    const p = { x: q.x, y: q.y ?? 1, z: q.z };
+    fx.ball(p, .45, VBAR.flash, .25, 1.6); fx.glow(p, 1, VBAR.flash, .15, 2.4); fx.ball(p, .3, VBAR.heat, .125, 2.4);
+    fx.ring({ x: q.x, z: q.z }, .1, .7, VBAR.ring, .35, { a: .7, y: p.y });
+    fx.emit(8, { p, r: .1, v: 4, life: rnd(.1, .3), size: .03, c: VBAR.spark, c2: 'white', k: 2.4, drag: 3 });
+  }
+  function vbArc(from, to) {
+    fx.bolt(from, to, VBAR.arc, rnd(.25, .45), .06, .4); fx.bolt(from, to, VBAR.arc, rnd(.35, .65), .025, .6); fx.bolt(from, to, 'white', .12, .015, .3);
+    later(.07, () => vbImpact(to));
+  }
+  function vbCharge(p) {
+    const c = { x: p.x, y: 1.2, z: p.z };
+    for (let i = 0; i < 4; i++) later(rnd(.3), () => { const a = rnd(TAU); fx.bolt(V(c.x, c.y, c.z), V(c.x + Math.cos(a) * .4, c.y + rnd(-.3, .3), c.z + Math.sin(a) * .4), VBAR.zap, rnd(.09, .45), .02, .3); });
+    fx.emit(6, { p: c, r: .3, v: .2, up: .4, life: rnd(.5, 1.5), size: .06, c: VBAR.rune, c2: VBAR.glow, k: 2, drag: 1 });
+    fx.emit(6, { p: { x: p.x, y: .05, z: p.z }, r: .4, v: 1, life: rnd(1, 2), size: .04, c: VBAR.glow, k: 2, flat: true, drag: 1 });
+  }
   // Voltaic Barrier: a projectile of yours through its wall is energised; its hit discharges the part's chaining
   // lightning to up to its most other enemies within its radius of the one hit, each beam chaining its number of times
   function discharge(X, d) {
@@ -3483,7 +3553,7 @@ export function initScene(el, api) {
   function chain(from, d, S, n, seen = new Set(), mult = 1) {
     const to = chest(d), R = sh(S).chainRange || SIM.chainRange;
     if (!seen.size && S.els?.includes('lightning') && Math.random() * 100 < (S.dmg?.sum?.['lightning_skill_additional_chain_chance_%'] || 0)) n++;   // the tree's chance for Lightning skills to chain once more
-    if (S.name === 'Spiral Volley') svChain(from, to); else if ((S.name === 'Arc' || S.arcBeam) && S.el === 'lightning') arcLook(from, to, !seen.size); else if (S.expr) exBolt(from, to); else if (S.name === 'Lightning Arrow' && !seen.size) laHit(to, d); else if (S.name === 'Galvanic Field') galvBeam(from, to); else if (S.vk) vkBeam(from, to); else { fx.bolt(from, to, S.el, .18); fx.flash(to, S.el, 12, .2, 6); }
+    if (S.name === 'Spiral Volley') svChain(from, to); else if ((S.name === 'Arc' || S.arcBeam) && S.el === 'lightning') arcLook(from, to, !seen.size); else if (S.expr) exBolt(from, to); else if (S.name === 'Lightning Arrow' && !seen.size) laHit(to, d); else if (S.name === 'Galvanic Field') galvBeam(from, to); else if (S.src === 'discharge') vbArc(from, to); else if (S.vk) vkBeam(from, to); else { fx.bolt(from, to, S.el, .18); fx.flash(to, S.el, 12, .2, 6); }
     const cst = S.dmg?.stats || {}, RC = cst['active_skill_projectile_damage_+%_final_for_each_remaining_chain'] || 0;   // Arc's quality: more per chain it has left
     seen.add(d); hit(d, S, { mult: mult * (1 + (S.perChain || 0) * (S.chained || 0) / 100) * (1 + RC * Math.max(0, n) / 100) });   // Crescendo Arrows: per time it has Chained
     const free = d.curse && flagOf(S.name, 'always_chain_from_cursed_enemies');   // Coiling Bolts: through any number of Cursed targets
@@ -6925,6 +6995,7 @@ export function initScene(el, api) {
             say(t('{0} gains fire through {1}', S.label, w.label), 'fire'); break;
           }
           if (!cur.vb) for (const w of objs) if (w.volt && !w.dead && w.near(m.position) < .45) { cur = { ...cur, vb: { ...w.volt, mult: w.S.mult } }; tint(m, 'lightning'); say(t('{0} is energised by {1}', S.label, w.label), 'lightning'); break; }
+          if (cur.vb && Math.random() < s * 25) fx.emit(1, { p: m.position, r: .08, v: .6, life: rnd(.3, 1.1), size: .03, c: VBAR.trail, c2: 'white', k: 2.4, drag: 2 });
           if (cur.P.attack && !cur.copied) for (const w of objs) if (w.copy && !w.dead && dist(w.pos, m.position) <= w.R) { w.spit(cur, mult()); q.dead = true; break; }
           if (q.dead) break;
           if (cur.P.spell) for (const w of objs) if (w.mirror && !w.dead && dist(w.pos, m.position) <= cr + w.r) w.shatter(cur, o);
@@ -9984,7 +10055,7 @@ export function initScene(el, api) {
       };
     },
     wall(S) {
-      const P = S.P, c = S.at, L = (sh(S).wall || SIM.wall) / 2, px = -S.dz, pz = S.dx, dur = P.dur || SIM.lifetime;   // across the aim
+      const P = S.P, c = S.at, L = (sh(S).wall || (S.dmg?.stats?.voltaic_barrier_damage_interval_ms ? S.A : SIM.wall)) / 2, px = -S.dz, pz = S.dx, dur = P.dur || SIM.lifetime;   // across the aim; Voltaic Barrier's its area ("Wall length is 6 metres")
       const a = { x: c.x - px * L, z: c.z - pz * L }, b = { x: c.x + px * L, z: c.z + pz * L };
       // Fortress (support): the wall in a circle instead, round where you aim, its length all the way round
       const ring = 'support_wall_fortress_hit_damage_+%_final' in (S.dmg?.sup || {}), R = L * 2 / TAU;
@@ -10022,14 +10093,15 @@ export function initScene(el, api) {
       // projectiles fired through it (discharge)
       const VS = S.dmg?.stats?.voltaic_barrier_damage_interval_ms, volt = VS && partOf(S, 'VoltaicBarrierTriggeredChainLightningPlayer');
       if (VS) limit(o => o.wall && o.name === S.name, S.dmg.stats.voltaic_barrier_active_actions_limit, S);
-      const lit = S.infs?.includes('lightning'), strip = fire ? strips(.9, FWALL.base, { a: .35 }) : strips(1.2, S.el, { a: .6 }), burns = Object.keys(S.dmg?.dot || {}).length > 0;
+      const lit = S.infs?.includes('lightning'), strip = VS ? [] : fire ? strips(.9, FWALL.base, { a: .35 }) : strips(1.2, S.el, { a: .6 }), burns = Object.keys(S.dmg?.dot || {}).length > 0;
       if (fire) fwStart(at, c);
+      const pyl = VS && (vbCharge(pp), [a, b].map(q => vbPylon(q, a0, dur)));
       thing(holder(c), dur, { wall: true, fire, volt, lit, near, name: S.name, label: S.label, S,
         tick(dt, e) {
-          if (fire) fwTick(at, L * 2, dt, lit); else for (let i = Math.ceil(dt * 100 * (ring ? 2 : 1)); i > 0; i--) { const q = at(rnd()); fx.emit(1, { p: { x: q.x, y: .05, z: q.z }, v: .3, up: 2.2, life: .6, size: .5, grow: .2, c: S.el, c2: 'white', drag: .5 }); }
+          if (fire) fwTick(at, L * 2, dt, lit); else if (VS) { if (e.s > .22) vbWall(a, b, dt); } else for (let i = Math.ceil(dt * 100 * (ring ? 2 : 1)); i > 0; i--) { const q = at(rnd()); fx.emit(1, { p: { x: q.x, y: .05, z: q.z }, v: .3, up: 2.2, life: .6, size: .5, grow: .2, c: S.el, c2: 'white', drag: .5 }); }
           if ((tk -= dt) > 0) return; tk = burns ? .2 : VS ? VS / 1000 : .5;
-          for (const d of dummies) if (!d.dead && near(d.pos) <= .7 + SIM.body) burns ? dot(d, { ...S, P: { ...S.P, dur: .3 } }) : hit(d, { ...S, self: e }, { mult: VS ? 1 : .3, noPay: true });
-        }, off: () => { for (const s of strip) s.dur = Math.min(s.dur, s.t); } });   // a wall over the limit goes
+          for (const d of dummies) if (!d.dead && near(d.pos) <= .7 + SIM.body) { if (VS) vbImpact(chest(d)); burns ? dot(d, { ...S, P: { ...S.P, dur: .3 } }) : hit(d, { ...S, self: e }, { mult: VS ? 1 : .3, noPay: true }); }
+        }, off: () => { for (const s of strip) s.dur = Math.min(s.dur, s.t); if (pyl) for (const o of pyl) o.dead = true; } });   // a wall over the limit goes
     },
     curse(S) {
       const c = S.at, R = S.A;
