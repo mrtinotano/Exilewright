@@ -11635,9 +11635,11 @@ export function initScene(el, api) {
       for (let i = 0; i < 8; i++) { const a = i * TAU / 8; fx.streak(V(c.x, 1.3, c.z), V(c.x + Math.sin(a) * 1.2, 1.3 + rnd(-.5, .8), c.z + Math.cos(a) * 1.2), L.flash, .25, .03, 1.4); }
     });
   }
+  // its Aura steady while it stands (the user's video of the game: no pulse, its area not tinted), its foot lit and sparks
+  // twinkling along its edge. note: their rate, life and size by eye from that video
   function bannerAura(e, L, dt) {
-    if ((e.pulse = (e.pulse || 0) - dt) <= 0) { e.pulse = 1; fx.disc(e.c, e.R, L.aura, 1.1, { a: .03 }); fx.disc(e.c, .9, L.aura, 1.1, { a: .2 }); }
     if (Math.random() < dt * 20) fx.emit(1, { p: { x: e.c.x, y: .1, z: e.c.z }, r: .6, v: .4, up: 1.2, life: .5, size: .04, c: L.spark, k: 2.4 });
+    for (let n = Math.floor(dt * 10 * e.R + Math.random()); n > 0; n--) { const a = rnd(TAU); fx.emit(1, { p: { x: e.c.x + Math.cos(a) * e.R, y: .05, z: e.c.z + Math.sin(a) * e.R }, v: .1, up: .2, life: rnd(.4, .8), size: .06, c: L.spark, k: 3 }); }
   }
   // a Banner: placed where you stand for its duration, its Aura granting you its buff while you are within its area
   // (its base_skill_buff_<stat>_to_apply, and Refraction's Refractive Plating), one of each Banner at a time. Refraction
@@ -11653,6 +11655,7 @@ export function initScene(el, api) {
     if (!S.dmg?.sum?.unlimited_banners_allowed) BO.slice(0, Math.max(0, BO.length - BN + 1)).forEach(o => o.dead = true);   /* Tactician: any number */
     const L = BANNERS[S.name], c = { x: pp.x, z: pp.z }, g = holder(c), R = S.A, ring = fx.decal(c, R, 'outline', L ? L.aura : 'gold', { a: L ? .15 : .35, rot: 0 }), t0 = time;
     let flag, M;
+    const glow = L && fx.decal(c, .9, 'disc', L.aura, { a: .2 });
     if (L) { M = makeBanner(fx, L); M.group.rotation.y = facing; g.add(M.group); bannerPlace(c, R, L); }
     else {
       const pole = new THREE.Mesh(new THREE.CylinderGeometry(.04, .05, 3.2), new THREE.MeshStandardMaterial({ color: 0x6a5a3a })); pole.position.y = 1.6;
@@ -11660,7 +11663,7 @@ export function initScene(el, api) {
       g.add(pole, flag); fx.ring(c, .2, R, 'gold', .5);
     }
     say(t('{0} active', S.label), 'gold');
-    const e = thing(g, durOf(S), { name: S.name, banner: give, R, c, off: () => { ring.remove(); M?.dispose(); const B = sheet().bannerBack, N = gloryNeed(S); if (B) me.glory[S.name] = Math.min(N, (me.glory[S.name] || 0) + N * B / 100); }, tick(dt) {   // the tree's Glory back on its expiry
+    const e = thing(g, durOf(S), { name: S.name, banner: give, R, c, off: () => { ring.remove(); glow?.remove(); M?.dispose(); const B = sheet().bannerBack, N = gloryNeed(S); if (B) me.glory[S.name] = Math.min(N, (me.glory[S.name] || 0) + N * B / 100); }, tick(dt) {   // the tree's Glory back on its expiry
       if (L) { M.hang.scale.y = Math.min(1, (time - t0) / .4); M.hang.rotation.x = Math.sin(time * 2) * .05; bannerAura(e, L, dt); } else flag.rotation.y = Math.sin(time * 2) * .15;   // its pennant unrolls (unroll_01)
       if (RX) { const x = Math.min(80, RX * Math.floor(withCharms(sheet()).armour / 1000)); if (x) for (const d of inside(c, R)) expo(d, ELEM, x, .5); } } });
   };
