@@ -7977,13 +7977,8 @@ export function initScene(el, api) {
       fx.emit(4 + j, { p: { x: p.x, y: .3, z: p.z }, r: w, v: 1, up: .5, life: rnd(3.75, 6.25), size: .04, c: WOF.snow, c2: 'white', k: 2, g: .3, drag: 1.5 });
       fx.emit(2, { p: { x: p.x, y: .4, z: p.z }, r: w, v: .3, up: .2, life: rnd(4, 12), size: .9, grow: 1.6, c: WOF.smoke, smoke: true, a: .25, drag: 1 });
       fx.shatter({ x: p.x, y: .2, z: p.z }, { n: 2, c: WOF.shard, e: WOF.glow, life: [6, 10] });
-      for (const d of inside(c, l + SIM.body)) if (!done.has(d) && inCone(c, a0, WOF.half, d.pos)) { done.add(d); wofHit(d, S); }
+      for (const d of inside(c, l + SIM.body)) if (!done.has(d) && inCone(c, a0, WOF.half, d.pos)) { done.add(d); const primed = (d.bar.freeze || 0) >= PRIMED[d.stat.rarity]; hit(d, S); if (primed && !d.dead && !(d.st.freeze > 0)) build(d, 'freeze', Infinity, S, S.dmg.ail); }
     });
-  }
-  function wofHit(d, S) {
-    const primed = (d.bar.freeze || 0) >= PRIMED[d.stat.rarity];
-    hit(d, S);
-    if (primed && !d.dead && !(d.st.freeze > 0)) build(d, 'freeze', Infinity, S, S.dmg.ail);
   }
   function hfe(c, R, S) {
     const p = { x: c.x, y: .2, z: c.z }, T = S.dmg?.useTime || (S.dmg?.speed > 0 ? 1 / S.dmg.speed : SIM.castTime), at = .79 * T;
