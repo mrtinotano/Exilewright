@@ -11138,11 +11138,11 @@ export function initScene(el, api) {
   }
   // a meteor's fall from a to b in T: a burning head, its flame and smoke trailing and fading behind it, k times as
   // large (its tutorial video: a small one Firestorm's bolt, a large one Apocalypse's meteor)
-  function comet(a, b, T, k = 1) {
-    const at = V(), was = a.clone();
-    if (k > 1) lob(fx.orb('fire', .2 * k), a, b, T, 0, () => {}); else fx.streak(a, b, FSTORM.trail, T, .06, .5);
-    thing(new THREE.Group(), T, { tick(dt, e) {
-      at.lerpVectors(a, b, Math.min(1, e.s / T));
+  function fireFall(a, b, T, k = 1) {
+    const was = a.clone();
+    if (k <= 1) fx.streak(a, b, FSTORM.trail, T, .06, .5);
+    thing(k > 1 ? fx.orb('fire', .2 * k) : new THREE.Group(), T, { tick(dt, e) {
+      const at = e.pos.lerpVectors(a, b, Math.min(1, e.s / T));
       for (let i = 1, n = Math.ceil(3 * k); i <= n; i++) fx.emit(1, { p: V().lerpVectors(was, at, i / n), r: .04 * k, v: .2, life: rnd(.12, .2) * k, size: .32 * k, grow: .3, c: FSTORM.trail, c2: FSTORM.ember, k: 2, drag: 2 });
       if (Math.random() < .5) fx.emit(1, { p: at, r: .05 * k, v: .2, up: .3, life: .5 * k, size: .3 * k, grow: 1.6, c: 'smoke', smoke: true, a: .2 });
       if (Math.random() < .3 * k) fx.emit(1, { p: at, r: .1 * k, v: .3, life: rnd(1.5, 4) * .4, size: .04, c: FSTORM.ember, c2: 'white', k: 2.4, g: .6, drag: 1.2 });
@@ -11208,7 +11208,7 @@ export function initScene(el, api) {
       const d = (big || SA) && pick[Math.floor(rnd(pick.length))], q = d ? { x: d.pos.x, z: d.pos.z } : around(pp, S.A), X = big ? L : S, r = big ? L.A : small;
       if (big && d) last.set(d, time);
       if (SA) return tsaStar(q, big, () => { area(q, r, X); if (big) ground('chilled', q, r, durOf(L), L); });
-      if (big) apoMeteor(q, r, .45, () => area(q, r, X)); else { comet(V(q.x + 2, 13, q.z - 1.5), V(q.x, 0, q.z), WC_FALL); later(WC_FALL, () => { fsLand(q, r, 'fire'); area(q, r, X); }); }
+      if (big) apoMeteor(q, r, .45, () => area(q, r, X)); else { fireFall(V(q.x + 2, 13, q.z - 1.5), V(q.x, 0, q.z), WC_FALL); later(WC_FALL, () => { fsLand(q, r, 'fire'); area(q, r, X); }); }
     } }); }
   };
   // Apocalypse: for its duration, at its interval, one of its Elemental skills around an enemy near you: its Hailstorm
@@ -11223,7 +11223,7 @@ export function initScene(el, api) {
   // beam 0.15 / 0.24 / 1, shockwave 0.24 / 0.48 / 1)
   const APO = { skin: 0xff8833, ice: 0x9ec9ff, frost: 0xa6ffff, fire: 0xff731c, bolt: 0x3d6bff, wave: 0x3d7aff, flash: 0xc2c9ff, smoke: 0x3a3028 };
   function apoMeteor(c, R, fly, hit) {   // Apocalypse's meteor (Walking Calamity's large one too)
-    comet(V(c.x + 5, 22, c.z - 4), V(c.x, .3, c.z), fly, 2.5);
+    fireFall(V(c.x + 5, 22, c.z - 4), V(c.x, .3, c.z), fly, 2.5);
     later(fly, () => {
       pop(c, R, 'fire'); hit(); shake = .4; fx.glow({ x: c.x, y: 1, z: c.z }, R * 2.5, APO.fire, .35, 3);
       const D = fx.decal(c, R * .9, 'cracks', APO.fire, { a: .8 }); later(1.4, () => D.remove());
