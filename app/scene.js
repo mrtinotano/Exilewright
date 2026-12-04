@@ -14843,16 +14843,18 @@ export function initScene(el, api) {
     if (S.P.spell && !auto && sheet().duskVigil && S.name !== 'Ember Fusillade') { const j = byName('Ember Fusillade'); if (j >= 0) later(.05, () => use(j, { src: 'meta' })); }
     if (S.echo) for (let k = 1; k <= S.echoN; k++) later(.42 * k, () => { say(t('Aftershock of {0} ({1})', S.label, S.echo), 'gold'); shake = Math.max(shake, .25); run({ ...S, mult: S.mult * S.echoX, echo: null, spent: 0 }); });
     // Triskelion Cascade: the empowered spell cascades from you to its areas along three arms, its number on each, each
-    // farther one turned clockwise from the one before (a Triskelion's curl); each spot marked by a swirl, then the spell
-    // there, a step at a time (the user's video of the game: the near ones about 0.33 s after the centre, the far ones
-    // about 0.5 s). The whole pattern is turned at random (in that video two casts from the same spot towards the same
-    // point land turned differently). note: the turn (60 degrees) and the times are read from that video
-    const q0 = rnd(TAU);
-    if (S.trisk) for (let a = 0; a < 3; a++) for (let k = 1; k <= S.trisk.n; k++) {
-      const q = a * TAU / 3 + q0 - (k - 1) * TAU / 6, r = S.A * 2 * k, c = { x: pp.x + Math.sin(q) * r, z: pp.z + Math.cos(q) * r };
-      later(k * .17, () => { fx.ring(c, .1, S.A * .4, TRISK.wave, .17, { a: .6 }); fx.emit(6, { p: { x: c.x, y: .2, z: c.z }, r: S.A * .3, v: .5, up: .3, life: .3, size: .1, c: TRISK.wave, k: 1.6, drag: 1 }); });
-      later(k * .17 + .17, () => run({ ...S, trisk: null, casc: true, at: c }));
-    }
+    // area touching the one before it (twice its radius on from it) and turned clockwise from it (a Triskelion's curl);
+    // each spot marked by a swirl, then the spell there, a step at a time. The whole pattern is turned at random. note:
+    // read from the user's video of the game (two casts from the same spot towards the same point land turned
+    // differently; the turn about 27-39 degrees, here 36; the near ones about 0.33 s after the centre, the far 0.5 s)
+    if (S.trisk) { const q0 = rnd(TAU); for (let a = 0; a < 3; a++) {
+      let c = { x: pp.x, z: pp.z };
+      for (let k = 1; k <= S.trisk.n; k++) {
+        const q = a * TAU / 3 + q0 - (k - 1) * TAU / 10, at = c = { x: c.x + Math.sin(q) * S.A * 2, z: c.z + Math.cos(q) * S.A * 2 };
+        later(k * .17, () => { fx.ring(at, .1, S.A * .4, TRISK.wave, .17, { a: .6 }); fx.emit(6, { p: { x: at.x, y: .2, z: at.z }, r: S.A * .3, v: .5, up: .3, life: .3, size: .1, c: TRISK.wave, k: 1.6, drag: 1 }); });
+        later((k + 1) * .17, () => run({ ...S, trisk: null, casc: true, at }));
+      }
+    } }
     // Jagged Ground: a slam consumes its Endurance Charges for Jagged Ground in its area for its duration
     const JG = !auto && P.slams && su?.support_consume_X_endurance_charges_on_use;
     if (JG && charges.endurance >= JG) { charges.endurance -= JG; chargesSpent(JG, 'endurance'); later(.12, () => ground('jagged', S.at, S.A, su.support_jagged_ground_base_duration_ms / 1000, S)); }
