@@ -11229,19 +11229,20 @@ export function initScene(el, api) {
   const WAS = { hits: [.3, .52, .79], go: 4.2, wind: 0xfffdf9, dust: 0xf8faff };
   // a spin's cutting wind: thin white lines whirling round you at a few heights, bright at their head and fading behind
   // it (cutting_wind.trl, melee_trail.trl), going with you. note: their number, sizes and their two turns in 0.45 s the scene's
-  function waSpin(R) {
+  const WAS_ROWS = [[.98, .25, 1], [.82, .5, .8], [.66, .8, .65], [.9, 1.05, .5]];
+  function waSpin(R, rows = WAS_ROWS, turns = 2, dur = .45, w = .04) {
     const g = holder(pp), mats = [];
-    [[.98, .25, 1], [.82, .5, .8], [.66, .8, .65], [.9, 1.05, .5]].forEach(([r, y, a], i) => {
+    rows.forEach(([r, y, a], i) => {
       const o = i * 1.7;
       for (let j = 0; j < 5; j++) {
         const m = new THREE.MeshBasicMaterial({ color: WAS.wind, transparent: true, opacity: 0, depthWrite: false, blending: THREE.AdditiveBlending, side: THREE.DoubleSide });
         m.userData.a = a * (1 - j / 5); mats.push(m);
-        const k = new THREE.Mesh(new THREE.RingGeometry(R * r - .04, R * r + .04, 6, 1, o - j * .35, .36).rotateX(-Math.PI / 2), m); k.position.y = y; g.add(k);
+        const k = new THREE.Mesh(new THREE.RingGeometry(R * r - w, R * r + w, 6, 1, o - j * .35, .36).rotateX(-Math.PI / 2), m); k.position.y = y; g.add(k);
       }
     });
-    thing(g, .45, { tick: (dt, e) => {
-      g.position.set(pp.x, 0, pp.z); g.rotation.y -= dt * 4 * Math.PI / .45;
-      const f = Math.min(1, e.s / .05, (.45 - e.s) / .15);
+    thing(g, dur, { tick: (dt, e) => {
+      g.position.set(pp.x, 0, pp.z); g.rotation.y -= dt * turns * TAU / dur;
+      const f = Math.min(1, e.s / .05, (dur - e.s) / (dur / 3));
       for (const m of mats) m.opacity = m.userData.a * Math.max(0, f);
     } });
   }
@@ -11441,6 +11442,8 @@ export function initScene(el, api) {
   // Whirling Slash aimed past your weapon's reach steps you forward, up to its melee_conditional_step_distance (2.6 m),
   // whether or not there is an enemy there, the Whirlwind going with you: each slash kicks it up again where you are, a
   // stage more (the user's video of the game). note: its step takes 0.2 s here
+  // Its slash's look: a bright crescent of wind swept once round you as far as it reaches (its tutorial video; waSpin).
+  // note: its width and its 0.3 s the scene's
   // the knockback is not simulated
   const WS_STEP = .2;
   function whirl(S) {
@@ -11452,7 +11455,7 @@ export function initScene(el, api) {
       to = { x: pp.x + ux * k, z: pp.z + uz * k };
       if (k > 0) { let rest = k; thing(new THREE.Group(), WS_STEP, { tick: dt => { const m = Math.min(rest, k * dt / WS_STEP); rest -= m; pp.x += ux * m; pp.z += uz * m; } }); }
       const o = objs.find(o => o.whirl && !o.lance && !o.dead), NR = S.A + st['sandstorm_swipe_nova_radius_+_per_stage'] * (Math.min(top, (o?.stage ?? 0) + 1) - 1) / 10;
-      const nova = () => area({ x: pp.x, z: pp.z }, NR, S);   // its circular slash: everyone around you, where its step ends, larger per stage
+      const nova = () => { waSpin(NR, [[.9, .6, 1], [.75, .45, .6]], 1, .3, .08); area({ x: pp.x, z: pp.z }, NR, S); };   // its circular slash: everyone around you, where its step ends, larger per stage
       if (k > 0) later(WS_STEP, nova); else nova();
       if (o) { o.stage = Math.min(top, o.stage + 1); o.follow = time + WS_STEP; whirlSpawn(to, o.R()); return; }
     }
@@ -11491,23 +11494,23 @@ export function initScene(el, api) {
   function whirlSwirl() {   // streaks of wind curving round a centre, more of them towards the rim
     if (whirlTex) return whirlTex;
     const cv = document.createElement('canvas'); cv.width = cv.height = 256; const g = cv.getContext('2d');
-    g.filter = 'blur(4px)'; g.lineCap = 'round';
-    for (let i = 0; i < 60; i++) {
+    g.filter = 'blur(1.5px)'; g.lineCap = 'round';
+    for (let i = 0; i < 22; i++) {
       const r = 128 * Math.sqrt(rnd(.08, .95)), a = rnd(TAU);
-      g.strokeStyle = `rgba(255,255,255,${rnd(.3, .9)})`; g.lineWidth = rnd(3, 10); g.beginPath(); g.arc(128, 128, r, a, a + rnd(1.2, 3.5)); g.stroke();
+      g.strokeStyle = `rgba(255,255,255,${rnd(.4, 1)})`; g.lineWidth = rnd(1.5, 5); g.beginPath(); g.arc(128, 128, r, a, a + rnd(1, 2.6)); g.stroke();
     }
     return whirlTex = new THREE.CanvasTexture(cv);
   }
   function whirlDisc(g) {
     const mat = (map, a) => new THREE.MeshBasicMaterial({ map, transparent: true, opacity: a, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide });
     const layer = (geo, tex, y, a) => { const m = new THREE.Mesh(geo, mat(tex, a)); m.position.y = y; m.userData.a = a; g.add(m); return m; };
-    const L = [layer(WHIRL_FLAT, whirlSwirl(), .08, .5), layer(WHIRL_FLAT, whirlSwirl(), .22, .3), layer(WHIRL_GEO, twistWisps(), 0, .35), layer(WHIRL_GEO, twistWisps(), .1, .25)];
+    const L = [layer(WHIRL_FLAT, whirlSwirl(), .08, .3), layer(WHIRL_FLAT, whirlSwirl(), .22, .18), layer(WHIRL_GEO, twistWisps(), 0, .22), layer(WHIRL_GEO, twistWisps(), .1, .15)];
     return (dt, s, R, els) => {
       const E = els.filter(x => TWIST.blade[x] && x !== 'wind'), col = E.length ? TWIST.blade[E[Math.floor(s * 2) % E.length]] : WHIRL.blade, f = Math.min(1, s / .15);
       L.forEach((m, i) => { m.scale.set(R, m.geometry === WHIRL_FLAT ? 1 : 1 + i * .3, R); m.rotation.y -= dt * (9 + i * 3); m.material.opacity = m.userData.a * f; m.material.color.setHex(col); });
       const c = g.position;
       if (Math.random() < dt * 10) { const a = rnd(TAU), r = rnd(R * .4); fx.emit(1, { p: { x: c.x + Math.cos(a) * r, y: .05, z: c.z + Math.sin(a) * r }, dir: V(-Math.sin(a) * 4, 4, Math.cos(a) * 4), life: rnd(.125, .5), size: .05, c: TWIST.slice, c2: 'white', k: 1.4 }); }
-      if (Math.random() < dt * 24) { const a = rnd(TAU), r = R * rnd(.5, 1.05); fx.emit(1, { p: { x: c.x + Math.cos(a) * r, y: rnd(.1, .6), z: c.z + Math.sin(a) * r }, dir: V(-Math.sin(a) * 2.5, .2, Math.cos(a) * 2.5), life: 1, size: .6, grow: 1.6, c: WHIRL.dust, smoke: true, a: .3 }); }
+      if (Math.random() < dt * 10) { const a = rnd(TAU), r = R * rnd(.5, 1.05); fx.emit(1, { p: { x: c.x + Math.cos(a) * r, y: rnd(.1, .6), z: c.z + Math.sin(a) * r }, dir: V(-Math.sin(a) * 2.5, .2, Math.cos(a) * 2.5), life: 1, size: .6, grow: 1.6, c: WHIRL.dust, smoke: true, a: .3 }); }
     };
   }
   function whirlSpawn(c, R) { fx.ring(c, R * .5, R * 1.05, WHIRL.blade, .45, { a: .6 }); fx.emit(16, { p: { x: c.x, y: .3, z: c.z }, r: R * .8, v: 3, up: .3, life: rnd(.3, .575), size: .06, c: WHIRL.blade, c2: 'white', k: 1.6, drag: 2 }); }
