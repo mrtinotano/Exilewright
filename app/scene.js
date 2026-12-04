@@ -12535,24 +12535,20 @@ export function initScene(el, api) {
       m.scale.set(rnd(.8, 1.6), .01, rnd(.8, 1.6)); const ln = rnd(.3, .7); m.rotation.set(Math.sin(a) * ln, 0, -Math.cos(a) * ln); m.position.set(p.x, 0, p.z);
       later(f * .245, () => thing(m, rnd(1, 4), { tick: (dt, e) => { m.scale.y = h * Math.max(.01, Math.min(1, e.s / .08, (e.dur - e.s) / .4)); } }));
     }
-    const mid = { x: c.x + Math.cos(a0) * R * .5, z: c.z + Math.sin(a0) * R * .5 };
-    const cr = fx.decal(mid, R * .45, 'cracks', UNE.crack, { a: .25, k: 1 }); later(4, () => cr.remove());
+    const cr = fx.decal({ x: c.x + Math.cos(a0) * R * .5, z: c.z + Math.sin(a0) * R * .5 }, R * .45, 'cracks', UNE.crack, { a: .25, k: 1 }); later(4, () => cr.remove());
     for (let k = 0; k < 8; k++) later(k * .03, () => { const a = a0 + rnd(-half, half), r = R * (k + 1) / 8, q = { x: c.x + Math.cos(a) * r, y: .2, z: c.z + Math.sin(a) * r };
       fx.emit(2, { p: q, r: .5, v: .5, up: .4, life: 2.65, size: .9, grow: 1.6, c: UNE.dust, smoke: true, a: .35, drag: 1 });
       fx.emit(3, { p: q, r: .4, v: 1.5, up: 2.5, life: 2, size: .07, c: UNE.rock, k: 1, g: 9, drag: .5 });
       fx.emit(3, { p: q, r: .5, v: .3, up: .6, life: rnd(1.5, 4), size: .04, c: UNE.ember, c2: 'white', k: 2.4, drag: 1 }); });
-  }
-  function uneCorpse(p) {
-    const q = { x: p.x, y: .5, z: p.z };
-    fx.emit(15, { p: q, r: .3, v: 2.5, up: 3, life: rnd(.6, 1.2), size: .1, c: UNE.flesh, k: 1, g: 9, drag: .5 });
-    fx.emit(13, { p: q, r: .3, v: .6, up: .5, life: rnd(.4, .9), size: .04, c: 'blood', g: 9 });
   }
   K.unearth = S => {
     const st = S.dmg?.stats || {}, c = { x: pp.x, z: pp.z }, half = coneHalf({ cone: st.bone_cone_angle }), a0 = Math.atan2(S.dz, S.dx);
     const took = corpses(c, S.A).filter(d => inCone(c, a0, half, d.pos));   // the corpses there as it is cast, not those its spikes make
     K.sweep({ ...S, from: c, R: S.A, cone: st.bone_cone_angle, own: true }); uneWave(c, S.A, half, a0);
     for (const d of took) {
-      const p = { x: d.pos.x, z: d.pos.z }; eat(d); uneCorpse(p);
+      const p = { x: d.pos.x, z: d.pos.z }, q = { ...p, y: .5 }; eat(d);
+      fx.emit(15, { p: q, r: .3, v: 2.5, up: 3, life: rnd(.6, 1.2), size: .1, c: UNE.flesh, k: 1, g: 9, drag: .5 });
+      fx.emit(13, { p: q, r: .3, v: .6, up: .5, life: rnd(.4, .9), size: .04, c: 'blood', g: 9 });
       limit(o => o.kind === S.name, tmpN(st.base_number_of_skeletal_constructs_allowed)); minion(S, p, durOf(S), { kind: S.name });
     }
   };
