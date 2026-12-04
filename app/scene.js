@@ -11990,21 +11990,53 @@ export function initScene(el, api) {
     fx.emit(5, { p: { x: c.x, y: .2, z: c.z }, r: R, v: .5, up: .4, life: rnd(2.25, 2.75), size: .45, grow: 1.8, c: SCAS.dust, smoke: true, a: .25, drag: 1.2 });
     shake = Math.max(shake, .04);
   }
-  // Stormblast Bolts: its bolts land within its secondary radius of the target, each hitting its area there, and lie there
-  // charged for its duration (up to its most); a detonator explodes them in its part
+  // Stormblast Bolts (its text): fired up into the sky, its bolts each fall its fall time (siege_cascade_fall_time_ms)
+  // to a spot within its secondary radius of the target, hit its area there and lie lodged, charged, for its duration (up
+  // to its most); a detonator explodes them in its part (StormblastBoltsExplosionPlayer). Its look (crossbow_stormblast:
+  // StormblastBoltSiege siege_01, siege_impact.ao, siege_indicator.ao, siege_explosion.ao; its tutorial video): each bolt
+  // a glowing head (siege_cascade: power_head) with its lightning trail; landing a white splash for 0.18 s, a blue flash for
+  // 0.1 s (0.15 / 0.18 / 1), 16-32 sparks for 0.1-0.3 s (1.5 / 1.15 / 1.5), a shimmer for 0.2 s and a ring for 0.3 s
+  // (0.7 / 0.73 / 1), 16 bolts dropping for 0.15-0.55 s (0.04 / 0.05 / 0.2) and its mark for 10 s; lodged, the bolt glows
+  // blue (siege_bolt_pass 0.1 / 0.14 / 1) under a cone of light and a beam for 0.5 s over and over (0.2 / 0.27 / 2) with
+  // bolts dropping round it; exploding a ring for 0.3 s, a sphere for 0.5 s, a flash for 0.15 s, 64 sparks for 1.5-3 s
+  // (1.25 / 1 / 1), 8-32 bolts dropping and a scorch for 3 s, the screen shaking for 0.35 s. note: the sizes the scene's
+  const SBB = { head: 0xffffeb, trail: 0x6c77ff, splash: 0xffffeb, flash: 0x6c77ff, spark: 0xffe3ff, ring: 0xdadeff, drop: 0x808dff, glow: 0x5967ff, beam: 0x6c77ff, sparks: 0xffe7e7, bolt: 0x3a3d46, mark: 0x1a1a24 };
   K.stormblast = S => {
-    const st = S.dmg.stats, X = partOf(S, 'StormblastBoltsExplosionPlayer') || S, R = radOf(S, 'secondary');
+    const st = S.dmg.stats, X = partOf(S, 'StormblastBoltsExplosionPlayer') || S, R = radOf(S, 'secondary'), fall = st.siege_cascade_fall_time_ms / 1000, h = hand();
+    fx.glow(h, .4, SBB.flash, .12, 2.4); fx.streak(h, V(h.x, 9, h.z), SBB.trail, .15, .025, 1.2);   // up into the sky
     for (let k = 0; k < (sh(S).projectiles || 1); k++) {
       const c = around(S.at, R);
-      later(k * st.siege_cascade_fall_time_ms / 1000, () => {
+      fx.streak(V(c.x, 7, c.z), V(c.x, .2, c.z), SBB.trail, fall, .025, 1.2); later(fall * .7, () => fx.glow(V(c.x, 1.5, c.z), .35, SBB.head, fall * .3, 2));
+      later(fall, () => {
         limit(o => o.stormblast, st.stormblast_bolts_maximum_active_bolt_count, S);
-        const m = fx.orb('lightning', .12); m.position.set(c.x, .3, c.z); fx.streak(V(c.x, 6, c.z), V(c.x, .3, c.z), 'lightning', .1, .04, 1);
-        boom(c, S.A, S, { soft: true, noPay: k > 0 });
+        sbbLand(c, S.A); area(c, S.A, S, { noPay: k > 0 });
+        const m = new THREE.Mesh(new THREE.CylinderGeometry(.02, .012, .55, 5), new THREE.MeshStandardMaterial({ color: SBB.bolt, emissive: SBB.glow, emissiveIntensity: 1.2, roughness: .6 }));
+        m.position.set(c.x, .22, c.z); m.rotation.set(rnd(-.25, .25), 0, rnd(-.25, .25));
+        let beat = 0;
         thing(m, durOf(S), { name: S.name, stormblast: true, r: .3,
-          touch(by) { if (by.P.detonator && !this.dead) { this.dead = true; pop(c, X.A, 'lightning'); boom(c, X.A, { ...X, mult: S.mult }); } } });
+          tick(dt) {
+            if ((beat -= dt) <= 0) { beat = .5; fx.pillar(c, .12, .9, SBB.glow, .5, 1.6); fx.glow(V(c.x, .5, c.z), .45, SBB.beam, .5, 1.8); }   // its cone and beam, over and over
+            if (Math.random() < dt * 8) { const a = rnd(TAU), r = rnd(.1, .3); fx.bolt(V(c.x + Math.cos(a) * r, rnd(.4, .8), c.z + Math.sin(a) * r), V(c.x + Math.cos(a) * r * 1.5, 0, c.z + Math.sin(a) * r * 1.5), SBB.drop, rnd(.25, .45), .01, .12); } },
+          touch(by) { if (by.P.detonator && !this.dead) { this.dead = true; sbbBlast(c, X.A); area(c, X.A, { ...X, mult: S.mult }); } } });
       });
     }
   };
+  function sbbLand(c, R) {
+    const q = { x: c.x, y: .3, z: c.z };
+    fx.ball(q, R * .5, SBB.splash, .18, 1.6); fx.glow(q, R * 1.2, SBB.flash, .1, 2.4);
+    fx.emit(24, { p: q, r: .05, v: 3, up: 1.5, life: rnd(.1, .3), size: .03, c: SBB.spark, c2: 'white', k: 2.4, drag: 2 });
+    fx.ring(c, .1, R, SBB.ring, .2, { a: .5, y: .15, k: 2 }); fx.ring(c, .05, R * 1.3, SBB.ring, .3, { a: .8, y: .06, k: 2.4 });
+    for (let i = 0; i < 16; i++) { const a = rnd(TAU), r = rnd(R); later(rnd(0, .1), () => fx.bolt(V(c.x + Math.cos(a) * r, 1.4, c.z + Math.sin(a) * r), V(c.x + Math.cos(a) * r, 0, c.z + Math.sin(a) * r), SBB.drop, rnd(.15, .55), .012, .15)); }
+    fx.disc(c, R * .9, SBB.mark, 10, { dark: true, tex: 'cracks', a: .45, hold: .9, y: .03 });
+  }
+  function sbbBlast(c, R) {
+    const q = { x: c.x, y: .6, z: c.z };
+    fx.ring(c, .2, R, SBB.ring, .3, { a: .85, y: .1, k: 2.4 }); fx.ball(q, R * .8, SBB.flash, .5, 1.8); fx.glow(q, R * 1.5, SBB.flash, .15, 2.6); fx.flash(q, SBB.flash, 4, .15, 2 + R);
+    fx.emit(64, { p: q, r: .2, v: R * 2.5, up: 2, life: rnd(1.5, 3) * .5, size: .03, c: SBB.sparks, c2: SBB.ring, k: 2.4, g: 3, drag: 1.5 });
+    for (let i = 0; i < 20; i++) { const a = rnd(TAU), r = rnd(R); later(rnd(0, .1), () => fx.bolt(V(c.x + Math.cos(a) * r, 1.8, c.z + Math.sin(a) * r), V(c.x + Math.cos(a) * r, 0, c.z + Math.sin(a) * r), SBB.drop, rnd(.15, .55), .014, .2)); }
+    fx.disc(c, R, SBB.mark, 3, { dark: true, tex: 'cracks', a: .55, hold: .8, y: .03 });
+    shake = Math.max(shake, .12);
+  }
   // Storm Lance (its text): the spear flies at its speed through the enemies on its way (it always pierces: its hit on
   // each) and lodges where you aim, its hit over its area; there, every its frequency for its duration, a bolt (its Lodged
   // Spear part) at an enemy within its secondary radius, chaining its number of times within its chain distance. A
