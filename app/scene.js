@@ -715,7 +715,7 @@ export function initScene(el, api) {
       if (!S.src && S.P.attack) manifest(d);
       if (!S.src && S.P.detonator && d.spears) spearsOff(d, S); else if (S.raFinal) spearheads(d, S.raFinal);
       const VD = !S.src && SK.skills[S.name]?.parts?.VaultingImpactDazedPlayer?.constant, BS = VD?.broken_stance_hit_limit;   // Vaulting Impact's Dazed stat set
-      if (BS && d.dazed > time && !(d.riven?.until > time)) { d.riven = { vi: true, until: time + VD.base_skill_effect_duration / 1000, hits: BS + (D.stats.broken_stance_hit_limit || 0), mag: (raw.physical || 0) * VD['exploit_debuff_attack_damage_to_convert_to_magnitude_%'] / 100 }; d.dazed = 0; fx.text(over(d), t('Broken Stance'), css('gold'), .3); }
+      if (BS && d.dazed > time && !(d.riven?.until > time)) { d.riven = { until: time + VD.base_skill_effect_duration / 1000, hits: BS + (D.stats.broken_stance_hit_limit || 0), mag: (raw.physical || 0) * VD['exploit_debuff_attack_damage_to_convert_to_magnitude_%'] / 100 }; d.dazed = 0; fx.text(over(d), t('Broken Stance'), css('gold'), .3); }
       const EI = !S.src && has(d, 'immobilised') ? 1 + (shrineOn()?.['tactician_artillery_ballista_aura_damage_+%_final_vs_immobilised_enemies'] || 0) / 100 : 1;   // Siege Ballista's Embankment
       for (const el in raw) { const got = dealt[el] = FF != null ? 0 : takes(d, el, raw[el], true, TIA ? 100 : D?.stats?.['enemy_phys_reduction_%_penalty_vs_hit'], W.pen[el], INV, ZR) * EI; total += got; if (got > best) { best = got; top = el; } }
       // Lightning Conduit consumes the shock it hit: the first consumed, its additional bolts fall among the enemies in its area
@@ -15755,7 +15755,7 @@ export function initScene(el, api) {
     if (d.curse && (d.curse.s -= dt) <= 0) { const KC = d.curse.S?.dmg?.sum?.apply_unaffected_by_pacifying_curses_for_x_ms_on_curse_expiry; if (KC) d.noPac = time + KC / 1000; d.curse = d.hexes?.pop() || null; }   // Kalisa's Crescendo: not Pacified again for its time
     if (d.hexes?.length) d.hexes = d.hexes.filter(u => (u.s -= dt) > 0);
     if (LBP[d.mark?.name] && !d.dead) lbIdle(d, dt, LBP[d.mark.name]);   // its seed burning in it
-    if (d.riven?.vi && d.riven.until > time && !d.dead) viStance(d, dt);   // Broken Stance
+    if (d.riven?.hits && d.riven.until > time && !d.dead) viStance(d, dt);   // Broken Stance
     if (d.lwarp && !d.dead) { if (time > d.lwarp.until) d.lwarp = null; else { if (Math.random() < dt * 6) fx.glow({ x: d.pos.x, y: 2 * d.sc, z: d.pos.z }, .5, LBT.bolt, .2, 2.4); if (underCull(d, d.lwarp.S)) lwBurst(d, d.lwarp.S); } }   // Lightning Warp's debuff
     if (d.vile && !d.dead) { if (time > d.vile.until) d.vile = null; else if (underCull(d, d.vile.S)) hviBurst(d, d.vile.S); }   // His Vile Intrusion's debuff
     if (!d.dead && d.grave > time && Math.random() < dt * 22) { const q = chest(d), r = .45 * d.sc;   // His Grave Command's wisps and ghost flames on it (hgcCatch)
