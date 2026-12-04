@@ -8257,7 +8257,7 @@ export function initScene(el, api) {
     // its most times
     const cs = o.copy, hold = new Map(), L = o.look, SP = L && fx.decal(c, R * .7, 'rune', L.spiral, { a: .4, spin: -3 }), TN = !L && !cs && S.name === 'Tornado', took = [];
     if (TN) tornGather(c, R);
-    const TW = o.rehit, prev = { x: c.x, z: c.z }, F = TW && twistFunnel(g);   // Twister
+    const TW = o.rehit, F = TW && twistFunnel(g);   // Twister
     const e = thing(g, dur, { name: S.name, vortex: true, R, off: () => SP?.remove(), copy: cs && { left: cs.tornado_shot_number_of_hits_allowed + lasts(S) },
       spit(C, k) {
         const n = cs.base_number_of_projectiles, a0 = rnd(TAU), p = { x: g.position.x, z: g.position.z };
@@ -8267,7 +8267,7 @@ export function initScene(el, api) {
       },
       tick(dt, e) {
         const p = g.position, col = cur.el === 'physical' ? 'dust' : cur.el;
-        if (L) { SP.move(p); chayulaWind(L, p, R, e.s); } else if (TW) { F(dt, e.s, e.dur, twistLook(p, prev, R, cur.els, dt)); prev.x = p.x; prev.z = p.z; } else if (TN) tornLook(p, R, e.s, cur.els, dt); else if (cs) tshLook(p, R, e.s, dt); else for (let i = 0; i < 3; i++) {
+        if (L) { SP.move(p); chayulaWind(L, p, R, e.s); } else if (TW) F(dt, e.s, e.dur, twistLook(p, R, cur.els, dt)); else if (TN) tornLook(p, R, e.s, cur.els, dt); else if (cs) tshLook(p, R, e.s, dt); else for (let i = 0; i < 3; i++) {
           const a = e.s * 9 + i * 2.1 + rnd(.6), h = rnd(3.4), rr = .2 + h * .28 * (R / 3 + .3);
           fx.emit(1, { p: { x: p.x + Math.cos(a) * rr, y: h, z: p.z + Math.sin(a) * rr }, dir: V(-Math.sin(a) * 3.5, 1.2, Math.cos(a) * 3.5), life: .45, size: .34, c: col, c2: 'white', k: cur.el === 'physical' ? 1.1 : 2.2 });
         }
@@ -8290,7 +8290,7 @@ export function initScene(el, api) {
         if (TN && (pl -= dt) <= 0) { pl = 1; tornPull(p, R); }
         if (TW) { for (const d of inside(p, R)) if (time - (TW.get(d) ?? -Infinity) >= o.every) { TW.set(d, time); hit(d, { ...cur, self: e }, { mult: o.mult }); } if ((tk -= dt) <= 0) { tk = o.every; touch(p, R, { ...cur, self: e }); } }
         else if ((tk -= dt) <= 0) { tk = DOT ? .4 : o.every || .4; if (!L && !TN && !cs) fx.ring(p, R * .3, R, col, .35, { a: .45 }); if (!DOT) area(p, R, { ...cur, self: e }, { mult: o.mult ?? .4 }); }
-      }, end: () => TW && twistEnd(g.position, R) });
+      }, end: () => TW && fx.emit(10, { p: { x: g.position.x, y: .2, z: g.position.z }, r: R, h: 1.5, v: 1.5, up: .5, life: .5, size: .4, grow: 1.6, c: TWIST.base.wind, smoke: true, a: .3 }) });
   }
   // Twister's look (spear_tornadoes: mini_tornado.ao, windTornado.pet; no tutorial video): a narrow funnel of wind
   // (windTornado_Base: its emissive 1 / 0.92 / 0.86) with blades of wind whirling round it (tornadoBlades: 1 / 0.88 /
@@ -8302,15 +8302,15 @@ export function initScene(el, api) {
   // note: the funnel's height (2.4 m) and width (0.12 m at its foot, 0.67 m at its top), the counts and sizes are the scene's particles, not the game's meshes
   const TWIST = { base: { wind: 0xffeae0, fire: 0xffb86c, cold: 0xe0edff, lightning: 0xd6e3ff }, blade: { wind: 0xfff1da, fire: 0xffc16c, cold: 0xcbe8ff, lightning: 0xaabdff },
     slice: 0xffedd3, smoke: 0x757575, trail: 0x5c5c5c, flame: 0xffaf5b, snow: 0x9acbff, bolt: 0x7b88ff };
-  function twistLook(p, from, R, els, dt) {
-    const el = els.find(x => TWIST.blade[x]) || 'wind', H = 2.4, w = h => .12 + .55 * (h / H) ** 1.2, s = time;
+  function twistLook(p, R, els, dt) {
+    const el = els.find(x => TWIST.blade[x]) || 'wind', H = 2.4, w = h => .12 + .55 * (h / H) ** 1.2;
     for (let i = 0; i < 2; i++) {   // bits of its blades flung off it
-      const h = rnd(H), a = s * 16 + rnd(TAU), b = a + 2, q = w(h) * 1.05;
+      const h = rnd(H), b = rnd(TAU), q = w(h) * 1.05;
       fx.emit(1, { p: { x: p.x + Math.cos(b) * q, y: h, z: p.z + Math.sin(b) * q }, dir: V(-Math.sin(b) * 4, .6, Math.cos(b) * 4), life: rnd(.3, .45) * .6, size: .06, c: TWIST.blade[el], c2: 'white', k: el === 'wind' ? 1.5 : 2.3 });
     }
     if (Math.random() < dt * 12) { const h = rnd(.6), a = rnd(TAU), r = w(h) + .15; fx.emit(1, { p: { x: p.x + Math.cos(a) * r, y: h, z: p.z + Math.sin(a) * r }, dir: V(-Math.sin(a) * 1.5, .5, Math.cos(a) * 1.5), life: rnd(.65, .8), size: .35, grow: 1.5, c: TWIST.smoke, smoke: true, a: .22 }); }
     if (Math.random() < dt * 12) { const a = rnd(TAU); fx.emit(1, { p: { x: p.x + Math.cos(a) * .15, y: .1, z: p.z + Math.sin(a) * .15 }, dir: V(-Math.sin(a) * 2.5, 5, Math.cos(a) * 2.5), life: rnd(.125, .5), size: .05, c: TWIST.slice, c2: 'white', k: 1.6 }); }
-    if (dist(p, from) > 0 && Math.random() < dt * 14) fx.emit(1, { p: { x: p.x, y: .08, z: p.z }, r: R * .4, v: .1, life: rnd(.5, 3), size: .35, grow: 1.8, c: TWIST.trail, smoke: true, a: .18, flat: true });
+    if (Math.random() < dt * 14) fx.emit(1, { p: { x: p.x, y: .08, z: p.z }, r: R * .4, v: .1, life: rnd(.5, 3), size: .35, grow: 1.8, c: TWIST.trail, smoke: true, a: .18, flat: true });
     if (el === 'fire' && Math.random() < dt * 14) { const h = rnd(H * .8); fx.emit(1, { p: { x: p.x, y: h, z: p.z }, r: w(h), up: 1.5, life: rnd(.3, .6), size: .14, c: TWIST.flame, c2: TWIST.blade.fire, k: 2.4 }); }
     if (el === 'cold' && Math.random() < dt * 10) { const h = rnd(H); fx.emit(1, { p: { x: p.x, y: h, z: p.z }, r: w(h) * 1.2, v: .6, life: rnd(.5, 1), size: .04, c: TWIST.snow, c2: 'white', k: 2.4, g: 1 }); }
     if (el === 'lightning' && Math.random() < dt * 4) { const h = rnd(.3, H), a = rnd(TAU), r = w(h); fx.bolt(V(p.x + Math.cos(a) * r, h, p.z + Math.sin(a) * r), V(p.x + Math.cos(a + 1.5) * r, h + rnd(-.5, .5), p.z + Math.sin(a + 1.5) * r), TWIST.bolt, .12, .02, .2); }
@@ -8321,7 +8321,7 @@ export function initScene(el, api) {
   const TWIST_GEO = new THREE.CylinderGeometry(.67, .12, 2.4, 20, 1, true).translate(0, 1.2, 0);
   let twistTex = null;
   function twistStreaks() {
-    if (twistTex) return twistTex;
+    if (twistTex) return twistTex;   // drawn once
     const cv = document.createElement('canvas'); cv.width = 128; cv.height = 256; const g = cv.getContext('2d');
     for (let i = 0; i < 22; i++) {
       const x = rnd(128), y = rnd(256), l = rnd(40, 130), gr = g.createLinearGradient(x, y, x + l, y - l * .35);
@@ -8338,7 +8338,6 @@ export function initScene(el, api) {
       L.forEach((m, i) => { m.rotation.y -= dt * (12 + i * 7); m.material.opacity = m.userData.a * f; m.material.color.setHex(i ? TWIST.blade[el] : TWIST.base[el]); });
     };
   }
-  const twistEnd = (p, R) => fx.emit(10, { p: { x: p.x, y: .2, z: p.z }, r: R, h: 1.5, v: 1.5, up: .5, life: .5, size: .4, grow: 1.6, c: TWIST.base.wind, smoke: true, a: .3 });
   // Righteous Descent (challengersascent.atl, by its attack time of 3 s): divine wings on your back for its whole use
   // (ArbiterOfDivinityWingsUnique.ao, wings.epk: lightning dropping off them, embers for 0.5-1.1 s, ash, feathers for 1-3 s)
   // and your skin lit gold with bolts gathering on your arm until you land (OnAct.epk: onact_01's charge beams for 0.2-0.3 s);
