@@ -7517,7 +7517,7 @@ export function initScene(el, api) {
     // (the scene's monsters are training dummies); its warp to you (spectre_warping) is not simulated
     if (S.name === 'Spectre: {0}') o = { ...o, spirit: 'bound' };
     if (S.dmg?.cmd) o = { ...o, idle: true };   // a djinn acts only on Command: it follows you, never walking to enemies
-    const f = makeMinion(fx, S.el), real = !!S.dmg?.minion && Object.keys(S.dmg.hits).length > 0, comp = !!S.g && !!api.info(S.g).gem?.types?.includes('Companion'), MS = real ? { ...S, src: 'minionHit', comp, ...hitEls(S.dmg.hits) } : { ...S, src: 'minion', mult: .5 * S.mult, comp }, ranged = o.spirit ? o.spirit === 'caster' : S.P.ranged;
+    const f = makeMinion(fx, S.el), real = !!S.dmg?.minion && Object.keys(S.dmg.hits).length > 0, comp = !!S.g && !!api.info(S.g).gem?.types?.includes('Companion'), MS = real ? { ...S, src: 'minionHit', comp, ...hitEls(S.dmg.hits) } : { ...S, src: 'minion', mult: .5 * S.mult, comp }, ranged = o.ranged ?? (o.spirit ? o.spirit === 'caster' : S.P.ranged);
     f.group.position.set(p.x, 0, p.z); scene.add(f.group); if (S.dmg?.minion?.gigantic) f.group.scale.multiplyScalar(1.2);
     const SP = o.spirit && spectre(f, o.spirit, p, o.from, S.dmg?.spectre);
     const bones = !!S.g && !!api.info(S.g).gem?.types?.includes('CreatesSkeletonMinion');
@@ -7550,7 +7550,7 @@ export function initScene(el, api) {
         const MI = S.dmg?.sum?.['explode_on_low_life_%_maximum_life_to_deal'], low = q0 && q0.life > 0 && q0.life <= q0.max * LOW;
         if (MI && low && !e.blew) { const x = q0.max * MI / 100; boom({ x: e.pos.x, z: e.pos.z }, SIM.area, { ...MS, dmg: { ...S.dmg, hits: { fire: [x, x] }, trig: [] }, els: ['fire'], el: 'fire', mult: 1, src: 'trigger' }); }
         if (q0) e.blew = low;
-        const g0 = time < e.holdT ? e.pos : o.goal?.(e), d = o.idle ? null : near(e.pos, ranged ? 12 : 9), goal = g0 || (d ? d.pos : pp), k = dist(goal, e.pos), stop = g0 ? 0 : d ? SP?.stop?.() ?? (ranged ? 7 : 1.1) : 2.4;   // o.idle: it only follows you; o.goal: where it is sent; e.holdT: it stays while it acts
+        const g0 = time < e.holdT ? e.pos : o.goal?.(e), d = o.idle ? null : near(e.pos, ranged ? 12 : 9), goal = g0 || (d ? d.pos : pp), k = dist(goal, e.pos), stop = g0 ? 0 : d ? SP?.stop?.() ?? o.reach ?? (ranged ? 7 : 1.1) : 2.4;   // o.idle: it only follows you; o.goal: where it is sent; e.holdT: it stays while it acts
         if (k > .05) f.group.rotation.y = Math.atan2(goal.x - e.pos.x, goal.z - e.pos.z);
         const ON = e.companion && (time < (me.compOns ?? -9) || sheet().compShiftOns && (me.form || me.demon) && dist(e.pos, pp) <= sheet().overgrow.r);   // Companions' Onslaught (the tree's on kill)
         // (a hair past where it stops: walking exactly up to it leaves it a rounding error short, never in reach)
@@ -12239,11 +12239,70 @@ export function initScene(el, api) {
     return jadeK = me.jadeOn != null ? Math.min(1, jadeK + dt) : 0;
   }
   // Wardbound Minions: it spends all your Runic Ward (its cost with it), one caster per its Ward spent, up to its most,
-  // each for its duration and at most its number of casts
+  // each for its duration and at most its number of casts, casting from its monster's range (1.4 m: Wardbound Caster's 14)
+  // its spell on the enemy (GSWardboundMinionBlast), not a projectile
+  // Its look (runicsupports/wardboundminions, the Expedition Ice Caster's model; no tutorial video). Casting it
+  // (wardbound_minions.atl): your hands glow (onAct_Hand 0.21 / 0.55 / 2) for 0.7 s, ribbons of light run up your arms for
+  // 0.75-1 s (onAct_Arm 0.12 / 0.36 / 1), runes on the ground under you for 2.25-2.5 s and your Ward breaks off you in
+  // sparks for 0.25-2 s (onAct_WardBreak 0.21 / 0.53 / 1, your skin 0.06 / 0.18 / 1). Each caster
+  // (ExpeditionIceCaster_colour: a gaunt figure in dark rags, its mean 0.23 / 0.21 / 0.22, glowing blue 0.15 / 0.56 / 0.93)
+  // forms of Ward (spawnMinion: its body hidden 0.45 s in a blue shell, 0.13 / 0.42 / 1, fading over 1.5 s, runes and sparks
+  // at its chest for 0.1-0.775 s) and dissolves the same way (despawnMinion: gone at 0.485 s, sparks for 0.175-3 s); its
+  // cast (the Ice Caster's) swirls of ribbons for 0.65-0.8 s and a flash at its hand (MuzzleFlash 0.75 / 0.85 / 1); its
+  // spell on the enemy (hit_AoE_01, hitTarget.epk) a spike of ice up for 0.325 s, a burst for 0.3 s (oomph 0.1 / 0.41 / 1),
+  // a flash for 0.125 s, a blast for 0.3 s (0.42 / 0.88 / 1), a ring for 0.2 s (0.5 / 0.66 / 1), sparks for 0.25-0.75 s
+  // (0.07 / 0.37 / 1), a splash for 0.75-1.25 s (0 / 0.47 / 1), ice debris for 6-8 s, smoke curling up for 1.1-2.5 s
+  // (0.16 / 0.57 / 1) and mist for 1-1.5 s (0.49 / 0.53 / 0.61), the enemy flashing (hit_Skin 0.75 / 0.89 / 1).
+  // note: the caster is the scene's figure in its colours; the counts and sizes are the scene's; its spell hits the one
+  // enemy (its area is not in its data)
+  const WBM = { rag: 0x3a3538, glow: 0x6fcbff, shell: 0x63adff, rune: 0x5fa2ff, spark: 0x80c0ff, hand: 0x5b8fff, wardSkin: 0x4875ff, flash: 0xe1edff,
+    oomph: 0x5aacff, blast: 0xadf2ff, ring: 0xbcd4ff, hitSpark: 0x4ca4ff, splash: 0x00b6ff, ice: 0xd3e6f0, smoke: 0x70c6ff, mist: 0xe7efff, hitSkin: 0xe1f2ff };
+  function wbmCast() {
+    const c = { x: pp.x, z: pp.z };
+    for (const s of [-1, 1]) { const h = V(pp.x + Math.cos(facing) * s * .35, 1.1, pp.z - Math.sin(facing) * s * .35); fx.glow(h, .45, WBM.hand, .7, 2.4); fx.emit(6, { p: h, r: .1, v: .5, up: .8, life: rnd(.75, 1), size: .04, c: WBM.rune, k: 2.2 }); }
+    const rn = fx.decal(c, 1.4, 'rune', WBM.rune, { a: .8, k: 2 }); later(2.25, () => rn.remove());
+    fx.flash({ x: pp.x, y: 1, z: pp.z }, WBM.wardSkin, 3, .25, 1.5);
+    fx.emit(30, { p: { x: pp.x, y: 1.1, z: pp.z }, r: .35, v: 2, up: 1, life: rnd(.25, 2), size: .045, c: WBM.spark, k: 2.4, g: 3, drag: 1.5 });
+  }
+  function wbmLook() {
+    let skin, glow;
+    return {
+      start(f) {
+        skin = new THREE.MeshStandardMaterial({ color: WBM.rag, emissive: WBM.shell, emissiveIntensity: 3, roughness: .85, flatShading: true });
+        f.group.children.forEach(c => { if (c.isMesh && c.material?.metalness > .5) c.visible = false; else if (c.isMesh && !c.userData.plate) { c.material = skin; c.userData.wb = true; c.visible = false; } });   // rags, no weapon; hidden while it forms
+        glow = fx.orb(WBM.glow, .05); glow.position.set(0, 1.1, .12); f.group.add(glow);
+        const q = { x: f.group.position.x, y: 1.1, z: f.group.position.z };
+        fx.glow(q, 1.2, WBM.shell, .5, 2); fx.emit(14, { p: q, r: .25, v: .8, up: .6, life: rnd(.1, .775), size: .04, c: WBM.spark, k: 2.4 });
+        fx.emit(6, { p: q, r: .3, v: .4, up: .4, life: rnd(.5, .75), size: .14, c: WBM.rune, k: 1.8 });
+      },
+      tick(dt, e) {
+        if (e.s >= .45) e.fig.group.children.forEach(c => { if (c.userData.wb) c.visible = true; });
+        skin.emissiveIntensity = e.s < 1.5 ? 3 * (1 - e.s / 1.5) ** 2 + .04 : .04;   // its shell of Ward fading; then its blue glow
+      },
+      hit(e, d) {
+        const h = V(e.pos.x, 1.1, e.pos.z), q = chest(d), g = { x: d.pos.x, z: d.pos.z };
+        fx.glow(h, .5, WBM.flash, .3, 2.6); fx.emit(8, { p: h, r: .2, v: 1.2, up: .8, life: rnd(.65, .8), size: .04, c: WBM.glow, k: 2.2 });
+        fx.streak(V(g.x, 0, g.z), V(g.x, 2.4, g.z), WBM.blast, .325, .12, 2);
+        fx.ball(q, .45, WBM.oomph, .3, 1.6); fx.glow(q, .7, WBM.flash, .125, 2.2); fx.ball(q, .3, WBM.blast, .3, 1.8);
+        fx.ring(g, .2, 1, WBM.ring, .2, { a: .8 }); fx.flash(q, WBM.hitSkin, 4, .15, 1.4);
+        fx.emit(14, { p: q, r: .15, v: 4, up: 1, life: rnd(.25, .75), size: .035, c: WBM.hitSpark, c2: 'white', k: 2.6, g: 4, drag: 1.5 });
+        fx.emit(8, { p: q, r: .15, v: 2.5, up: 2, life: rnd(.75, 1.25), size: .06, c: WBM.splash, k: 2, g: 8 });
+        fx.shatter({ x: g.x, y: .3, z: g.z }, { n: 2, c: WBM.ice, e: WBM.glow, life: [6, 8] });
+        fx.emit(4, { p: { x: g.x, y: .3, z: g.z }, r: .3, v: .3, up: 1, life: rnd(1.1, 2.5), size: .3, grow: 1.6, c: WBM.smoke, smoke: true, a: .3 });
+        fx.emit(5, { p: { x: g.x, y: .6, z: g.z }, r: .4, v: .3, up: .2, life: rnd(1, 1.5), size: .5, grow: 1.5, c: WBM.mist, smoke: true, a: .25 });
+      },
+      end(e) {
+        const g = new THREE.Group(), m = skin.clone(); g.position.copy(e.pos); g.rotation.y = e.fig.group.rotation.y; g.scale.copy(e.fig.group.scale);
+        e.fig.group.children.forEach(c => { if (c.userData.wb) g.add(Object.assign(c.clone(), { material: m })); });
+        thing(g, .485, { tick: (dt, x) => { m.emissiveIntensity = 3 * x.s / .485; }, off: () => m.dispose() });
+        fx.emit(20, { p: { x: e.pos.x, y: .9, z: e.pos.z }, r: .3, v: .6, up: .5, life: rnd(.175, 3), size: .04, c: WBM.spark, k: 2.4, drag: 1 });
+        fx.glow({ x: e.pos.x, y: 1.1, z: e.pos.z }, 1, WBM.shell, .5, 2); skin.dispose();
+      } };
+  }
   K.wardbound = S => {
     const st = S.dmg.stats, n = Math.min(Math.floor(((st._cost?.Ward || 0) + me.ward) / st.wardbound_minions_summon_minion_for_every_X_runic_ward_spent), st.base_number_of_wardbound_minions_allowed);
-    spendWard(me.ward);
-    for (let k = 0; k < n; k++) { limit(o => o.kind === S.name, tmpN(st.base_number_of_wardbound_minions_allowed)); minion(S, around(pp, 2), durOf(S), { kind: S.name, attacks: st.wardbound_minion_maximum_number_of_casts }); }
+    spendWard(me.ward); wbmCast();
+    for (let k = 0; k < n; k++) { limit(o => o.kind === S.name, tmpN(st.base_number_of_wardbound_minions_allowed)); minion(S, around(pp, 2), durOf(S), { kind: S.name, attacks: st.wardbound_minion_maximum_number_of_casts, look: wbmLook(), reach: 1.4, ranged: false }); }
   };
   // Queen's Procession: while it is on and you sprint, the swarm hits everything in its area every its interval, its more
   // damage per Swarm's Advance; a use that hits grants one (up to its most) and hits you for its self damage. All are
