@@ -10905,10 +10905,10 @@ export function initScene(el, api) {
       blast(d, 1);
     },
     // Volcano: channelled, a stage each cast time (its % of it) up to its most; on release it rises at the target and
-    // erupts with its more damage and its additional projectiles per stage after the first, then sprays its
-    // projectiles every interval for its duration (and when slammed: its slam part); its own limit. Each projectile
-    // lands within its secondary radius and hits there (its projectile part, a smaller area).
-    // note: the data gives no base number of projectiles: one per spray, as a skill without one has
+    // erupts with its more damage and its additional projectiles per stage after the first, then fires a projectile
+    // every interval for its duration, and sprays its projectiles when slammed (its slam part); its own limit. Each
+    // projectile lands within its secondary radius and hits there (its projectile part, a smaller area).
+    // note: one every interval, not its whole spray, from its tutorial video (a ball about every 0.5 s between Slams)
     volcano(S) {
       const st = S.dmg?.stats || {}, c = S.at, step = (S.dmg?.useTime || SIM.castTime) * (st['volcano_gain_stage_every_%_of_cast_time'] || 100) / 100;
       const n = Math.min(st.volcano_maximum_number_of_stages || 1, 1 + Math.floor((S.held || 0) / step)), X = partOf(S, 'VolcanoProjectilePlayer'), XS = partOf(S, 'VolcanoSlamPlayer');
@@ -10928,7 +10928,7 @@ export function initScene(el, api) {
       const e = thing(g, sh(S).duration || 8, { name: S.name, r: S.A,
         volcano: () => { volFlare(c); if (XS) later((st.volcano_delay_between_slams_ms || 0) / 1000, () => spray(one, XS)); if (++slams >= (st.volcano_slam_unscalable_limit || Infinity)) e.dead = true; },   // destroyed after its most Slams
         tick(dt, o) { g.scale.setScalar(Math.min(1, o.s / .2)); volIdle(c, dt);
-          if (X && (tk -= dt) <= 0) { tk = every; spray(one, X); } },
+          if (X && (tk -= dt) <= 0) { tk = every; spray(1, X); } },
         end: () => volCrumble(c) });
     },
     // Fragments Of The Past: a Verisium volcano at the target, its own limit, hitting its area on the eruption; it fires its
