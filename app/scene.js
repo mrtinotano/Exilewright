@@ -11220,7 +11220,7 @@ export function initScene(el, api) {
   const WC_FALL = .4;
   // Whirling Assault (its text: "Advance while hitting enemies around you with a series of spinning Strikes"; its +1 s of
   // attack time and +1.4 m of reach are in its use time and its reach): you advance toward where you aim, up to its
-  // attack_maximum_action_distance (4.2 m), spinning, each spin hitting the enemies within your reach around you. Its look
+  // attack_maximum_action_distance (4.2 m), turning toward the cursor as you go (its tutorial video), spinning, each spin hitting the enemies within your reach around you. Its look
   // (monk_whirlingassault): a ring of cutting wind round you with each spin (cutting_wind.trl, melee_trail.trl, white
   // 1 / 0.98 / 0.95), dust blurred off it for 0.9-1.5 s (cutting_wind.pet, 0.28 / 0.29 / 0.3) and a puff of dust as you
   // set off for 0.85 s (jump.pet). note: its 3 spins and when they hit (at 30%, 52% and 79% of its use time) are read off
@@ -11228,9 +11228,12 @@ export function initScene(el, api) {
   // added to that; the counts and sizes are the scene's
   const WAS = { hits: [.3, .52, .79], go: 4.2, wind: 0xfffdf9, dust: 0xf8faff };
   K.wassault = S => {
-    const T = useTime(S), at = S.at || pp, l = dist(at, pp), k = Math.min(l, WAS.go), R = meleeR(S);
+    const T = useTime(S), R = meleeR(S), v = WAS.go / (T * WAS.hits.at(-1)); let left = WAS.go;
     fx.emit(8, { p: { x: pp.x, y: .1, z: pp.z }, r: .3, v: 1, up: .3, life: .85, size: .5, grow: 1.6, c: WAS.dust, smoke: true, a: .3, drag: 2 });
-    if (k > .1) move = { from: { x: pp.x, z: pp.z }, to: { x: pp.x + (at.x - pp.x) / l * k, z: pp.z + (at.z - pp.z) / l * k }, k: 0, dur: T * WAS.hits.at(-1), h: 0, seen: new Set() };
+    thing(new THREE.Group(), T * WAS.hits.at(-1), { tick: dt => {
+      const ux = cursor.x - pp.x, uz = cursor.z - pp.z, l = Math.hypot(ux, uz), step = Math.min(left, l, v * dt);
+      if (step > 1e-3) { pp.x += ux / l * step; pp.z += uz / l * step; left -= step; facing = Math.atan2(ux, uz); }
+    } });
     for (const f of WAS.hits) later(T * f, () => {
       const c = { x: pp.x, z: pp.z };
       fx.ring(c, R * .9, R, WAS.wind, .35, { a: .9 }); fx.ring(c, R * .62, R * .68, WAS.wind, .25, { a: .5 });
