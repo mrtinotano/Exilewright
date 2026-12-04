@@ -21,7 +21,7 @@ import { settings, keyName, slotKeys, slotName } from './settings.js';
 import { armourItems } from './items.js';
 import { statLines } from './stats.js';
 import { SK } from './skilldata.js';
-import { onSet, accLoss } from './calc.js';
+import { onSet, accLoss, moteMax, moteStats, ATTRS } from './calc.js';
 
 const TAU = Math.PI * 2, rnd = (a = 1, b) => b === undefined ? Math.random() * a : a + Math.random() * (b - a);
 const V = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z), dist = (a, b) => Math.hypot(a.x - b.x, a.z - b.z);
@@ -141,7 +141,7 @@ export function initScene(el, api) {
   const tpl = { mon: null, level: 1, attack: null, rarity: null, mods: [] };   // the enemy the next click places
   let divine = [];   // Fragments of Divinity lying in your Presence: { p, until, dec }
   const me = { angAt: 0, requiem: 0, life: 0, es: 0, maxL: 0, maxE: 0, widow: 0, hurt: -9, safe: 0, recoup: [], known: false, mana: 0, maxM: 0, rage: 0, raged: -99, heat: 0,
-    st: {}, mag: {}, burn: {}, flam: [], leech: noLeech(), bar: {}, lock: {}, stuns: [], calm: 0, tick: .5, by: null, fl: [null, null], drink: [], cc: [null, null, null], cu: [], guard: 0, ward: 0, jade: 0, maxW: 0, runes: [], tplates: 0, mimics: [], fuel: {}, fuelAt: {}, inf: {}, infUsed: -99, glory: {}, gloryAt: {}, aff: { fire: 0, cold: 0, lightning: 0 }, affAt: {}, arctic: 0, travAt: {}, voltAt: {}, rifts: [], incs: [], bark: [], trav: 0, wind: 0, sealAt: {}, fallen: [], grim: 0 };   // your pools: life and energy shield against their attacks, mana for your skills, Rage; the ailments their hits put on you
+    st: {}, mag: {}, burn: {}, flam: [], leech: noLeech(), bar: {}, lock: {}, stuns: [], calm: 0, tick: .5, by: null, fl: [null, null], drink: [], cc: [null, null, null], cu: [], guard: 0, ward: 0, jade: 0, maxW: 0, runes: [], tplates: 0, mimics: [], fuel: {}, fuelAt: {}, inf: {}, infUsed: -99, glory: {}, gloryAt: {}, aff: { fire: 0, cold: 0, lightning: 0 }, affAt: {}, arctic: 0, motes: {}, moteT: 0, travAt: {}, voltAt: {}, rifts: [], incs: [], bark: [], trav: 0, wind: 0, sealAt: {}, fallen: [], grim: 0 };   // your pools: life and energy shield against their attacks, mana for your skills, Rage; the ailments their hits put on you
   const camS = { yaw: 0, pitch: .93, dist: 16 }, camT = V(), cursor = V(0, 0, 6);
   const keys = {}, mouse = new THREE.Vector2(), ray = new THREE.Raycaster(), plane = new THREE.Plane(V(0, 1, 0), 0);
   const stats = { kills: 0, dealt: 0, taken: 0, deaths: 0 }, charges = { frenzy: 0, power: 0, endurance: 0 }, chargeAt = {}, tog = {};
@@ -200,7 +200,7 @@ export function initScene(el, api) {
   const shrineOn = () => {
     if (me?.hh) me.hh = me.hh.filter(h => h.until > time);
     const foe = dummies.flatMap(d => d.dead || !d.stat?.foe ? [] : d.stat.foe.filter(a => dist(d.pos, pp) <= a.r).map(a => a.stats));
-    const L = [me?.shrineBuff?.until > time && me.shrineBuff.stats, ...(me?.hh || []).map(h => h.stats), ...foe, ...embank()].filter(Boolean);
+    const L = [me?.shrineBuff?.until > time && me.shrineBuff.stats, ...(me?.hh || []).map(h => h.stats), ...foe, ...embank(), moteGap()].filter(Boolean);
     return L.length ? addStats(L) : null;
   };
   // Tactician's Strategic Embankments (KeywordPopups TacticianTotemBuff, BuffDefinitions tactician_*_aura): each kind of
@@ -209,6 +209,8 @@ export function initScene(el, api) {
     'Mortar Cannon': { 'non_skill_base_all_damage_%_to_gain_as_fire': 25 }, 'Shockwave Totem': { 'base_skill_area_of_effect_+%': 30 }, 'Ancestral Warrior Totem': { 'glory_generation_+%': 40 },
     'Dark Effigy': { 'damage_over_time_+%': 40 }, 'Spell Totem': { 'critical_strike_chance_+%': 50 } };
   const embank = () => shC.v.embank ? [...new Set(objs.filter(o => o.embank && !o.dead && dist(o.pos, pp) <= (shC.v.overgrow?.r || 4)).map(o => o.embank))].map(k => EMBANK[k]) : [];
+  // Virtuous Barrier: the sheet counts every Mote it can hold; the Motes you lack taken off it
+  const moteGap = () => { const b = api.build(), M = moteMax(b); if (!M) return null; const all = moteStats(b, M), now = moteStats(b, tog?.['Virtuous Barrier'] ? me.motes : {}); return Object.fromEntries(Object.keys(all).map(k => [k, now[k] - all[k]])); };
   const sheet = () => { if (time - shC.at > .5) shC = { at: time, v: api.sheet?.(shrineOn()) || {} }; return shC.v; };
   const short = n => n < 99999.5 ? fmt(Math.round(n)) : n < 999950 ? fmt(n / 1e3, 1) + 'k' : fmt(n / 1e6, 2) + 'M';
   const NUMC = el => el === 'physical' ? '#f2ead8' : css(el);
@@ -378,7 +380,7 @@ export function initScene(el, api) {
   };
   function wipe() { dummies.forEach(d => d.fig.dispose()); dummies = []; hudT = 0; }
   function heal() { const c = sheet(); me.maxL = c.life || 0; me.maxE = c.es || 0; me.maxM = c.mana || 0; me.life = me.maxL; me.es = me.maxE; me.mana = me.maxM; me.rage = me.boast = me.rhythm = me.fervour = me.finality = 0; me.hexes = me.prev = me.whisp = me.drain = null; me.manaLog = null; me.armCut = me.armBroken = 0; me.hurt = -9; me.widow = 0; me.esHurt = me.esRech = null; me.ward = me.maxW = c.ward || 0;
-    Object.assign(me, { wounds: [], slams: 0, owls: 0, owlT: 0, mount: 0, mountUntil: 0, flame: 0, vol: 0, volPower: null, jade: 0, jadeIn: null, jadeOn: null, seeds: 0, locust: 0, pinn: null, iron: 0, heat: 0, heatLock: 0, angAt: time, requiem: 0, fpAt: null, sight: 0, kaom: null, calamity: null, chayula: null, demon: null, rifts: [], incs: [], bark: [], arctic: 0, wind: 0, travAt: {}, voltAt: {}, st: {}, mag: {}, burn: {}, flam: [], leech: noLeech(), bar: {}, lock: {}, stuns: [], fl: [null, null], drink: [], cc: [null, null, null], cu: [], guard: 0, quill: undefined, runes: [], tplates: 0, mimics: [], fuel: {}, fuelAt: {}, inf: {}, infUsed: -99, glory: {}, gloryAt: {}, aff: { fire: 0, cold: 0, lightning: 0 }, affAt: {}, sealAt: {} }); }
+    Object.assign(me, { wounds: [], slams: 0, owls: 0, owlT: 0, mount: 0, mountUntil: 0, flame: 0, vol: 0, volPower: null, jade: 0, jadeIn: null, jadeOn: null, seeds: 0, locust: 0, pinn: null, iron: 0, heat: 0, heatLock: 0, angAt: time, requiem: 0, fpAt: null, sight: 0, kaom: null, calamity: null, chayula: null, demon: null, rifts: [], incs: [], bark: [], arctic: 0, motes: {}, moteT: 0, wind: 0, travAt: {}, voltAt: {}, st: {}, mag: {}, burn: {}, flam: [], leech: noLeech(), bar: {}, lock: {}, stuns: [], fl: [null, null], drink: [], cc: [null, null, null], cu: [], guard: 0, quill: undefined, runes: [], tplates: 0, mimics: [], fuel: {}, fuelAt: {}, inf: {}, infUsed: -99, glory: {}, gloryAt: {}, aff: { fire: 0, cold: 0, lightning: 0 }, affAt: {}, sealAt: {} }); }
   // Rage (calc.js rageOf): Berserk's part only while it is on; gaining any holds off its loss for the delay
   const shifted = () => (me.form || me.demon) && sheet().shift;   // the tree's while Shapeshifted (calc.js recovery shift)
   const rageMax = () => { const R = sheet().rage; return R?.base ? R.base + (R.berserk && tog[R.berserk.name] ? R.berserk.max : 0) + (shifted()?.rage || 0) + (time - (me.gloryUsed ?? -99) <= 20 ? R.glory || 0 : 0) : 0; };   // the tree's more if you used a Glory skill in the last 20 s
@@ -10084,6 +10086,7 @@ export function initScene(el, api) {
       if (SILENT.has(k)) return;   // always on while equipped, nothing of them seen on you (the wolf: its own summoning, wolfLook; Barkskin: its bark, Berserk: its Rage, kaomLook)
       if (k === 'Blasphemy') { const d = fx.decal(pp, Math.max(S.A, 1.5), artTex('blasSymbol', 'particles/supports/blasphemy/textures/blasphemy_bc1'), 0x1f2bff, { a: .9, k: 1.8, spin: .8 }); later(.8, () => d.remove()); fx.pillar(pp, .6, 2.6, 0x1f2bff, .5, 2); }   // its symbol (BLAS)
       else if (CAST_ON[k] || ACTIVATE[k]) metaOn(k);
+      else if (k === 'Virtuous Barrier') vbOn();
       else if (k === 'Plague Bearer') { fx.glow({ x: pp.x, y: 1, z: pp.z }, 1, PB.full, .4, 2.4); fx.emit(20, { p: { x: pp.x, y: 1, z: pp.z }, r: .4, v: .4, up: .8, life: rnd(.4, .8), size: .06, c: PB.gain, k: 2, drag: 1 }); }   // activate.epk: a flash over you
       else if (!AURA_LOOK[k]) { fx.ring(pp, .3, 2, S.el, .5); fx.pillar(pp, .5, 2.6, S.el, .35, 2); }   // an aura of its own look: only its ring (auraLook)
       say(t('{0} on', S.label), S.el);
@@ -12097,7 +12100,7 @@ export function initScene(el, api) {
   // Align Fate: while it is on, a visage of you every its delay (more often per Spell it could cast, and by your cooldown
   // recovery) casts one of your Spells (by hand, not channelled, without a cooldown) at the nearest enemy; casting that
   // Spell yourself before the next visage Empowers it for its more damage (use)
-  const NOMARK = new Set(['Sorcery Ward', 'Overwhelming Presence', "Queen's Procession", 'Raging Spirits', "Alchemist's Boon", 'Align Fate', 'Archmage', 'Arctic Armour', 'Attrition', 'Azmerian Swarms', 'Barkskin', 'Berserk', 'Black Powder Blitz', 'Blasphemy', 'Blink', 'Blood Boil', 'Called Shots', 'Charge Regulation', 'Combat Frenzy', 'Convalescence', 'Crackling Palm', 'Defiance Banner', 'Dread Banner', 'Elemental Conflux', 'Eternal Rage', 'Explosive Transmutation', 'Iron Ward', 'Plague Bearer']);   // persistent skills with nothing of theirs on you in the game (K.toggle; Elemental Conflux: its element's burst, confluxLook)
+  const NOMARK = new Set(['Sorcery Ward', 'Overwhelming Presence', "Queen's Procession", 'Raging Spirits', "Alchemist's Boon", 'Align Fate', 'Archmage', 'Arctic Armour', 'Attrition', 'Azmerian Swarms', 'Barkskin', 'Berserk', 'Black Powder Blitz', 'Blasphemy', 'Blink', 'Blood Boil', 'Called Shots', 'Charge Regulation', 'Combat Frenzy', 'Convalescence', 'Crackling Palm', 'Defiance Banner', 'Dread Banner', 'Elemental Conflux', 'Eternal Rage', 'Explosive Transmutation', 'Iron Ward', 'Plague Bearer', 'Virtuous Barrier']);   // persistent skills with nothing of theirs on you in the game (K.toggle; Elemental Conflux: its element's burst, confluxLook)
   const SILENT = new Set(['Supporting Fire', 'Spiraling Conspiracy', 'Attrition', 'Azmerian Swarms', 'Azmerian Wolf', 'Summon Infernal Hound', 'Barkskin', 'Berserk', 'Eternal Rage', 'Explosive Transmutation', 'Cackling Companions', 'Called Shots', 'Elemental Conflux', 'Sorcery Ward', 'Spectre: {0}']);   // persistent skills with no flash of theirs as they are turned on (K.toggle; Elemental Conflux: its element's burst, confluxLook; Sorcery Ward: its buff, aegis_primal, has no effect on you, only its icon)
   // Animus Splinters' cost: Runic Ward, its share of the total base costs of the skills socketed in it
   // (meta_skill_base_costs_equals_%...; its CostTypes: Ward). note: those skills' costs as the build has them
@@ -15795,7 +15798,7 @@ export function initScene(el, api) {
     const b = [], icon = n => { const g = gemBy(n), inf = g && api.info(g); return inf ? inf.buff || inf.icon : ''; };
     for (const c in charges) if (charges[c]) b.push(one(api.chargeIcon?.(c), css(CHC[c]), `${t(CHARGE[c])} ${charges[c]}/${maxC(c)}`, charges[c]));
     for (const e in me.inf) { const q = infNow(e), I = api.infusion?.(e); if (q.length) b.push(one(I?.icon, css(INF_C[e]), I?.name || e, q.length, q[0] - time)); }
-    for (const k in tog) { const T = tog[k], Q = (T.objs || []).filter(o => !o.dead && o.segs).map(o => o.segs[0]); b.push(one(icon(k), css(T.el), T.kind === 'meta' ? `${T.label}: ${Math.floor(T.energy)}/${Math.ceil(T.need)}` : k === 'Trinity' ? `${T.label}: ${ELEM.map(e => Math.floor(me.aff[e])).join(' / ')}` : T.label, T.kind === 'meta' ? `${Math.floor(100 * T.energy / (T.need || 1))}%` : k === 'Arctic Armour' ? Math.floor(me.arctic) : k === 'Wind Dancer' ? Math.floor(me.wind) : k === 'Plague Bearer' ? Math.floor(me.plague || 0) : k === 'Spiraling Conspiracy' ? me.ravens || 0 : '', null, false, Q.length ? Q.reduce((t, q) => t + Math.max(0, q.life), 0) / Q.reduce((t, q) => t + q.max, 0) : null)); }   // a meta gem: its Energy as a % of its maximum, as the game shows it (the Energy itself in its tooltip); Trinity: its Affinity, fire / cold / lightning, in its tooltip (the game shows its icon only)
+    for (const k in tog) { const T = tog[k], Q = (T.objs || []).filter(o => !o.dead && o.segs).map(o => o.segs[0]); b.push(one(icon(k), css(T.el), T.kind === 'meta' ? `${T.label}: ${Math.floor(T.energy)}/${Math.ceil(T.need)}` : k === 'Trinity' ? `${T.label}: ${ELEM.map(e => Math.floor(me.aff[e])).join(' / ')}` : T.label, T.kind === 'meta' ? `${Math.floor(100 * T.energy / (T.need || 1))}%` : k === 'Arctic Armour' ? Math.floor(me.arctic) : k === 'Virtuous Barrier' ? ATTRS.map(a => me.motes[a] || 0).join(' / ') : k === 'Wind Dancer' ? Math.floor(me.wind) : k === 'Plague Bearer' ? Math.floor(me.plague || 0) : k === 'Spiraling Conspiracy' ? me.ravens || 0 : '', null, false, Q.length ? Q.reduce((t, q) => t + Math.max(0, q.life), 0) / Q.reduce((t, q) => t + q.max, 0) : null)); }   // a meta gem: its Energy as a % of its maximum, as the game shows it (the Energy itself in its tooltip); Trinity: its Affinity, fire / cold / lightning, in its tooltip (the game shows its icon only)
     const sg = {}; for (const s of surges) if (s.until > time) (sg[s.name + s.el] ??= { s, n: 0 }).n++;
     for (const { s, n } of Object.values(sg)) { const I = api.info({ name: s.name }); b.push(one(I.icon, css(s.el), `${I.label}: ${t(s.el[0].toUpperCase() + s.el.slice(1))}`, n, s.until - time)); }
     if (sheet().owl) { const I = api.info({ name: 'Primal Bounty' }); b.push(one(I.icon, css('gold'), I.label, me.owls || 0)); }   // its Owl Feathers
@@ -16008,6 +16011,7 @@ export function initScene(el, api) {
       for (const [r, w, ok] of [['life', 'damage_taken_%_recouped_as_life_while_performing_attack_per_250_ms_attack_time', A.P?.attack], ['mana', 'damage_taken_%_recouped_as_mana_while_performing_spell_per_250_ms_cast_time', A.P?.spell]])
         if (ok && U[w]) { const x = n * U[w] * me.use.k / 100; me.recoup.push({ k: r, left: x, rate: x / RT }); } }
     if (me.st.shock > 0) { const k = 1 + me.mag.shock / 100; n *= k; chaos *= k; }   // shocked, you take more damage
+    if (hit) vbLose(d);   // Virtuous Barrier: a random Mote lost
     if (hit && sheet().regrow?.lose) me.regrow = 0;   // Dustbloom: all Fragile Regrowth lost when hit
     if (hit && sheet().tailwind?.lose) me.tail = 0;   // Gathering Winds: all Tailwind lost when hit
     stats.taken += n; me.hurt = time; if (sheet().gambleMove) me.gamble = Math.random() * sheet().gambleMove; if (!(sheet().esKeep && time - (me.esRech ?? -99) <= RECENT) && !(time < me.conv)) me.esHurt = time, me.esRech = null, me.esEarly = 0; if (held && base(held.i)?.kind === 'meditate') held = null; shake = Math.min(.45, shake + .1); gainRage((sheet().rage?.gain.hurt || 0) + (hit ? flaskOn('rageHit') : 0));   // Blood of the Warrior: Rage when Hit during its effect
@@ -16154,6 +16158,56 @@ export function initScene(el, api) {
     for (const s of [-1, 1]) { const o = V(-(d.pos.z - pp.z), 0, d.pos.x - pp.x).setLength(.25 * s); fx.bolt(V(pp.x + o.x, 1.2, pp.z + o.z), V(d.pos.x, 1, d.pos.z), ARCTIC.trail, .3, .025, .2); }
     fx.emit(10, { p: { x: d.pos.x, y: 1, z: d.pos.z }, r: .3, v: 2.5, up: 1, life: .5, size: .12, c: ARCTIC.shard, c2: 'white', k: 2, g: 6 });
     hit(d, { ...S, dmg: { ...S.dmg, hits: { cold: [st.arctic_armour_minimum_added_cold_damage_per_stack * n, st.arctic_armour_maximum_added_cold_damage_per_stack * n] } } }, { noPay: true });
+  }
+  // Virtuous Barrier: while on, a random Mote every its interval, of an attribute not at its most (calc.js moteMax); a
+  // hit you take loses a random one
+  function vbGain(dt) {
+    const st = onS('Virtuous Barrier')?.dmg.stats; if (!st) { me.motes = {}; me.moteT = 0; return; }
+    const M = moteMax(api.build()); if (!M || (me.moteT += dt) < st.base_active_skill_buff_stack_gain_frequency_ms / 1000) return;
+    me.moteT = 0; const free = ATTRS.filter(a => (me.motes[a] || 0) < M[a]); if (!free.length) return;
+    const a = free[Math.floor(Math.random() * free.length)]; me.motes[a] = (me.motes[a] || 0) + 1; shC.at = -9;
+  }
+  function vbLose(d) {
+    if (!tog['Virtuous Barrier']) return;
+    const have = ATTRS.filter(a => me.motes[a] > 0); if (!have.length) return;
+    const a = have[Math.floor(Math.random() * have.length)]; me.motes[a]--; shC.at = -9;
+    vbShell.hit = { at: time, d: d?.pos ? Math.atan2(d.pos.z - pp.z, d.pos.x - pp.x) : rnd(TAU) };
+    const n = Math.round(VB_N / (moteMax(api.build())?.[a] || 1));   // its crystals falling to the ground (FallingState)
+    for (let i = 0; i < n; i++) { const b = rnd(TAU); fx.emit(1, { p: { x: pp.x + Math.cos(b) * .9, y: rnd(.85, 1.35), z: pp.z + Math.sin(b) * .9 }, r: .1, v: .8, up: .4, life: rnd(2.5, 4.25), size: .05, c: VBC.shard[a], c2: 'white', k: 1.6, g: 9 }); }
+  }
+  // Its look (gemling/GemBarrier, built on Arctic Armour's: GemBarrier.pet, GemBarrier_Red / _Green / _Blue.pet): turned on,
+  // a shimmering ring round you for 0.375-0.625 s (Ribbon_Shimmer on a torus) and 256 fine gem glints, red, green and blue
+  // (Gem_fine 1 / 0 / 0, 0.02 / 1 / 0, 0 / 0.34 / 1), whirling round you for 1-2 s (its wind vortex); while on, gem crystals
+  // of each attribute (GemShards 1 / 0.37 / 0.37, 0.62 / 0.9 / 0.42, 0.42 / 0.78 / 1), 32 of each, as many shown as its
+  // share of its most Motes (ShardsLifetimeVisibility: EPK_buff_stack_count_percent), placed as Arctic Armour's (its
+  // graphs: a ring round you at chest height, 0.9 m); hit, they close into a shield on that side for 0.25 s and go back in
+  // 0.2 s (Deflect), the lost Mote's falling to the ground. note: the crystals faceted stones (IceShards46), their size the scene's
+  const VBC = { glint: { strength: 0xff0000, dexterity: 0x23ff00, intelligence: 0x009dff }, shard: { strength: 0xffa5a5, dexterity: 0xd8ffb5, intelligence: 0xaee5ff } }, VB_N = 32;
+  const vbShell = (() => {
+    const g = new THREE.Group(), geo = new THREE.IcosahedronGeometry(.05, 0).scale(1, 1.3, .8), M = new THREE.Matrix4(), Q = new THREE.Quaternion(), P = new THREE.Vector3(), E = new THREE.Euler(), S1 = new THREE.Vector3();
+    const m = Object.fromEntries(ATTRS.map((a, j) => {
+      const im = new THREE.InstancedMesh(geo, new THREE.MeshStandardMaterial({ color: VBC.shard[a], emissive: VBC.glint[a], emissiveIntensity: .45, roughness: .05, metalness: .3, flatShading: true, transparent: true, opacity: .85 }), VB_N);
+      for (let i = 0; i < VB_N; i++) {   // the three kinds mixed round the ring
+        const b = (i * 3 + j) * 2.39996, r = .9 + rnd(-.15, .15);
+        P.set(Math.cos(b) * r, 1.1 + rnd(-.25, .25), Math.sin(b) * r);
+        im.setMatrixAt(i, M.compose(P, Q.setFromEuler(E.set(rnd(-.6, .6), rnd(TAU), rnd(-.6, .6))), S1.setScalar(rnd(.7, 1.3))));
+      }
+      im.count = 0; im.frustumCulled = false; g.add(im); return [a, im];
+    }));
+    g.visible = false; scene.add(g); return { g, m, hit: null };
+  })();
+  function vbOn() {
+    const c = { x: pp.x, y: 1.1, z: pp.z };
+    fx.ring(pp, .3, 1.1, 0xffffff, rnd(.375, .625), { a: .5, y: 1.1, k: 1.6 });
+    for (let k = 0; k < 5; k++) later(k * .1, () => ATTRS.forEach(a => { for (let i = 0; i < 17; i++) { const b = rnd(TAU), r = rnd(.4, 1.1);
+      fx.emit(1, { p: { x: c.x + Math.cos(b) * r, y: rnd(.2, 2), z: c.z + Math.sin(b) * r }, dir: V(-Math.sin(b) * 2, rnd(.2, .8), Math.cos(b) * 2), life: rnd(1, 2), size: .035, c: VBC.glint[a], c2: 'white', k: 2.6, drag: 1.2 }); } }));
+  }
+  function vbLook(dt) {
+    const on = !!tog['Virtuous Barrier'], M = on && moteMax(api.build()); vbShell.g.visible = !!M; if (!M) return;
+    for (const a of ATTRS) vbShell.m[a].count = Math.round(VB_N * (me.motes[a] || 0) / (M[a] || 1));
+    const H = vbShell.hit, s = H ? time - H.at : 9, k = s < .25 ? 1 : s < .45 ? 1 - (s - .25) / .2 : 0;   // Deflect: to the hit's side and back
+    vbShell.g.position.set(pp.x + Math.cos(H?.d || 0) * .35 * k, 0, pp.z + Math.sin(H?.d || 0) * .35 * k); vbShell.g.scale.set(1 - .45 * k, 1, 1 - .45 * k);
+    vbShell.g.rotation.y += dt * .6;
   }
   // Runic Tempering: channelled, a Runic Plate each use time up to its most; while you have plates, a hit you take is
   // its less, each its number of hits breaks a plate, and the backlash deals your thorns in its area around the
@@ -17098,6 +17152,7 @@ export function initScene(el, api) {
     flasks().forEach((f, n) => { const g = FC + FD + (GN[n] || 0) + (f?.regen || 0) + (n < 2 ? OC : 0); if (f && g) me.fl[n] = Math.max(0, Math.min(f.max, flaskLeft(n) + g / 60 * dt)); });   // with the tree's per flask, a flask's own (Sanguis Heroum)
     if (GN[2]) charms().forEach((f, n) => { if (f) me.cc[n] = Math.min(f.max, charmLeft(n) + GN[2] / 60 * dt); });   // and per charm
     const WD = onS('Wind Dancer')?.dmg.stats; if (WD) me.wind = Math.min(WD.wind_dancer_maximum_number_of_stages, me.wind + dt * 1000 / WD.wind_dancer_stages_gained_every_x_ms);
+    vbGain(dt);
     const AA = arcticS()?.dmg.stats; if (AA && time - (me.movedAt ?? -99) > .1) me.arctic = Math.min(AA.maximum_number_of_arctic_armour_stationary_stacks, me.arctic + dt * 1000 / AA.base_active_skill_buff_stack_gain_frequency_ms);
     const TR = trinity(); if (TR) for (const e of ELEM) if (time - (me.affAt[e] ?? -99) > TR.trinity_resonance_decay_delay_ms / 1000) me.aff[e] = Math.max(0, me.aff[e] - TR.trinity_resonance_loss_per_second * dt);
     for (const S of gloryOf()) if (/Banner/.test(S.name) && S.dmg?.sum?.banners_gain_X_glory_per_second) gloryAdd(S, S.dmg.sum.banners_gain_X_glory_per_second * dt);   /* Tactician: Banners gain Glory every second */
@@ -17310,7 +17365,7 @@ export function initScene(el, api) {
     // you. note: how near is not in the data: the scene's targeting reach around you
     const CW = step > 1e-4 && sheet().corpsewade ? byName('Decompose') : -1;
     if (CW >= 0 && (me.cwWalked = (me.cwWalked || 0) + step) >= (base(CW)?.dmg?.stats?.trigger_on_X_units_travelled || Infinity) / 10) { me.cwWalked = 0; const d = corpseAt(pp, SIM.snap); if (d) use(CW, { at: { x: d.pos.x, z: d.pos.z }, src: 'meta' }); }
-    kaomLook(dt); arcticLook(dt); rain.update(); faerieLook(); moths.update(); apoK = Math.max(0, Math.min(1, apoK + (time < (me.apo?.until ?? -9) ? dt * 2 : -dt))); { const lk = lbDark(); arena.dim(Math.max(apoK, lk), lk > apoK); }
+    kaomLook(dt); arcticLook(dt); vbLook(dt); rain.update(); faerieLook(); moths.update(); apoK = Math.max(0, Math.min(1, apoK + (time < (me.apo?.until ?? -9) ? dt * 2 : -dt))); { const lk = lbDark(); arena.dim(Math.max(apoK, lk), lk > apoK); }
     let da = facing - player.group.rotation.y; da = Math.atan2(Math.sin(da), Math.cos(da)); player.group.rotation.y += da * Math.min(1, dt * 16);
 
     // camera and cursor

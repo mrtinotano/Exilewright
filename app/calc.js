@@ -41,8 +41,8 @@ console.assert(QUESTS.length && QUESTS.every(q => q.options.every(o => !o.missed
 // A meta gem and the skill it uses count once: the game's 13 / 6 / 6 Motes of a build with Ancestral Warrior Totem
 // (a meta gem, Strength) and Mortar Cannon with the Cluster Grenade it uses (both Strength and Dexterity). note: the
 // meta gem counted, not the skill in it; a build with a meta gem and its skills of other attributes would tell which.
-// note: every Mote it can hold (a hit takes one away, they come back in seconds)
-const ATTRS = ['strength', 'dexterity', 'intelligence'];
+// The sheet counts every Mote it can hold; the simulator those you have (one a while, a hit takes one away)
+export const ATTRS = ['strength', 'dexterity', 'intelligence'];
 // same evaluation as the game's support type expressions (RPN): any true value left on the stack = match
 function matches(expr, types) {
   const st = [];
@@ -120,7 +120,7 @@ let SUM_OF = null;
 const OTHER_SUM = new WeakMap();
 export const useSumOf = f => { SUM_OF = f; };   // app.js sumOf: the stats of a build, for its other weapon set
 export function skillStats(b) {
-  const out = motes(b);
+  const out = moteStats(b);
   for (const g of b.gems || []) if (GEM[g.name]?.types?.includes('Persistent') && live(b, g))
     for (const n of g.supports || []) for (const [k, x] of Object.entries({ ...SK.skills[n]?.constant, ...Object.values(SK.skills[n]?.levels || {})[0] }))
       if (GRANTS[k]) out[GRANTS[k]] = (out[GRANTS[k]] || 0) + x;
@@ -144,12 +144,18 @@ export function auraStats(b, sum) {
     for (const [id, x] of Object.entries(gemStats(g, sum))) { const to = aura && AURA_GRANTS[id] || BUFF_GRANTS[id]; if (to) out[to] = (out[to] || 0) + x * (aura ? k : 1); } }
   return out;
 }
-function motes(b) {
-  const c = (b.gems || []).map(g => SK.skills[g.name]?.constant).find(c => c?.['gem_barrier_red_grants_maximum_life_+%']);
-  if (!c) return {};
+const moteData = b => (b.gems || []).filter(g => live(b, g)).map(g => SK.skills[g.name]?.constant).find(c => c?.['gem_barrier_red_grants_maximum_life_+%']);
+// the most Motes of each attribute (null without Virtuous Barrier on)
+export function moteMax(b) {
+  const c = moteData(b); if (!c) return null;
   const motes = Object.fromEntries(ATTRS.map(a => [a, c.skill_specific_stat_description_mode || 0]));
   for (const g of b.gems) { const req = ATTRS.filter(a => GEM[g.name]?.tags?.includes(a)); for (const a of req) motes[a] += req.length === 1 ? 2 : 1; }
-  const per = (id, a) => (c[id] || 0) * motes[a];
+  return motes;
+}
+// what these Motes give (the simulator's as they come and go; the sheet's, all of them)
+export function moteStats(b, motes = moteMax(b)) {
+  const c = moteData(b); if (!c || !motes) return {};
+  const per = (id, a) => (c[id] || 0) * (motes[a] || 0);
   return { 'maximum_life_+%': per('gem_barrier_red_grants_maximum_life_+%', 'strength'),
     'global_armour_evasion_energy_shield_+%': per('gem_barrier_green_grants_evasion_rating_+%', 'dexterity'),
     'life_regeneration_rate_+%': per('gem_barrier_blue_grants_life_regeneration_rate_+%', 'intelligence'),
