@@ -2042,7 +2042,8 @@ export function windowStats(s, b, geom = {}, x = {}) {
   const P = {}, sum = s.sum || {};
   for (const k of WINDOW) { const n = v(sum, k) + v(s.stats || {}, k) + (k in sum ? 0 : v(s.finals || {}, k)); if (n) P[k] = n; }
   // its area (a row needs the base one) and duration, in the game's tenths of a metre and milliseconds
-  if (geom.radiusFromData && geom.radius) Object.assign(P, { active_skill_area_of_effect_radius: Math.round(geom.radius * 10), active_skill_base_area_of_effect_radius: 1 });
+  const r = geom.radiusOwn || geom.radiusFromData && geom.radius;   // its own tab's own radius (Toxic Domain's Bloom), else its area's
+  if (r) Object.assign(P, { active_skill_area_of_effect_radius: Math.round(r * 10), active_skill_base_area_of_effect_radius: 1 });
   if (geom.radius2) Object.assign(P, { active_skill_secondary_area_of_effect_radius: Math.round(geom.radius2 * 10), active_skill_base_secondary_area_of_effect_radius: 1 });
   if (s.shape?.duration) P.skill_effect_duration = s.shape.duration * 1000;
   if (x.spirit) P.spirit_reservation = x.spirit;

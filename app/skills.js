@@ -22,10 +22,15 @@ const ATTRS = { str: [t('Str'), 'strength', '#c44'], dex: [t('Dex'), 'dexterity'
 export const colour = g => { const a = Object.entries(g.attr).sort((x, y) => y[1] - x[1])[0]; return a[1] ? a[0] : null; };
 
 const num = (x, d = 0) => x == null ? '—' : fmt(x, d);
+// a skill whose own stat set has a radius of its own, its stats' being its hit's (Toxic Domain's Bloom 3 m, its Pustule's
+// 1.6 m; Conductive Runes' cone, Elemental Sundering's pulse: available.py _placement_radius): its own tab's lines read
+// its own, with what quality adds to it
+const AOE = 'active_skill_base_area_of_effect_radius';
+const ownRadius = (name, st) => { const d = SK.skills[name], PR = d?.hit && d.constant?._placement_radius; return PR && AOE in st ? { ...st, [AOE]: st[AOE] - (d.constant[AOE] || 0) + PR } : st; };
 // stat lines of a gem at a level (constants + that level), hidden helper keys (_cost, _spirit…) left out
 function gemLines(name, level) {
   const d = SK.skills[name]; if (!d) return [];
-  return shownLines({ ...(d.constant || {}), ...(d.levels?.[level] || d.levels?.[Object.keys(d.levels || {})[0]] || {}) }, name);
+  return shownLines(ownRadius(name, { ...(d.constant || {}), ...(d.levels?.[level] || d.levels?.[Object.keys(d.levels || {})[0]] || {}) }), name);
 }
 const descOf = G => G['description_' + lang] || G.description || '';
 // what a support does in words: the game's description, else Path of Building's reading of its stats (English)
@@ -65,7 +70,7 @@ function details(g, b, sum, geo, view) {
   const hits = Object.entries(s.hits), lo = hits.reduce((a, [, h]) => a + h[0], 0), hi = hits.reduce((a, [, h]) => a + h[1], 0);
   const cost = st._cost && Object.entries(st._cost).map(([k, v]) => t(/life/i.test(k) ? '{0} life' : /es|energy/i.test(k) ? '{0} energy shield' : '{0} mana', v)).join(', ');
   const sups = (g.supports || []).filter(n => GEM[n]);
-  const lines = P ? shownLines({ ...P.constant, ...P.levels?.[st._level] }, sub.key) : shownLines({ ...st, ...st._mods, ...Object.fromEntries(Object.entries({ ...SK.skills[g.name]?.part, ...SK.skills[g.name]?.part_levels?.[st._level] }).filter(([k]) => st[k] ?? st._mods?.[k]).map(([k, v]) => [k, v + (st[k] ?? st._mods[k])])) }, g.name), spirit = reservation(g, sum, b), T = totem(g, sum);   // at the level and quality the character uses it with (calc.js gemStats); the part's stats with what quality adds to them (Vaulting Impact's Broken Stance hits: 10 + 2)
+  const lines = P ? shownLines({ ...P.constant, ...P.levels?.[st._level] }, sub.key) : shownLines(ownRadius(!sub && g.name, { ...st, ...st._mods, ...Object.fromEntries(Object.entries({ ...SK.skills[g.name]?.part, ...SK.skills[g.name]?.part_levels?.[st._level] }).filter(([k]) => st[k] ?? st._mods?.[k]).map(([k, v]) => [k, v + (st[k] ?? st._mods[k])])) }), g.name), spirit = reservation(g, sum, b), T = totem(g, sum);   // at the level and quality the character uses it with (calc.js gemStats); the part's stats with what quality adds to them (Vaulting Impact's Broken Stance hits: 10 + 2)
   // the planner's rows for what the game's window has no row of here, after the game's in its section
   const MORE = {
     SkillOffence: [
