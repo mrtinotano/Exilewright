@@ -8156,19 +8156,19 @@ export function initScene(el, api) {
     for (let i = 0; i < 40; i++) { const a = rnd(TAU), r = R * rnd(.6, 1.2); later(rnd(.6), () => fx.emit(1, { p: { x: p.x + Math.cos(a) * r, y: .2, z: p.z + Math.sin(a) * r }, dir: V(-Math.cos(a) * r * 1.6 - Math.sin(a) * 3, rnd(1, 4), -Math.sin(a) * r * 1.6 + Math.cos(a) * 3), life: rnd(.6, 1), size: .6, grow: 1.6, c: i % 2 ? TORN.sand : TORN.sand2, smoke: true, a: .45, drag: 1 })); }
     fx.glow({ x: p.x, y: 1.5, z: p.z }, R * 1.5, TORN.shimmer, 1, .8);
   }
-  function tornLook(p, R, s, el, dt) {
+  function tornLook(p, R, s, els, dt) {   // els: every element it absorbed, each its own swirl
     const tw = h => .3 + R * .45 * (h / 8) ** .8;
     for (let i = 0; i < 6; i++) {
       const h = rnd(8), w = tw(h), a = s * 6 + rnd(TAU), dark = i === 0;
       fx.emit(1, { p: { x: p.x + Math.cos(a) * w, y: h, z: p.z + Math.sin(a) * w }, dir: V(-Math.sin(a) * 4, 1.5, Math.cos(a) * 4), life: rnd(.5, .8), size: .55 + h * .12, grow: 1.4, c: dark ? TORN.dark : i % 2 ? TORN.dust : TORN.grey, smoke: true, a: dark ? .3 : .22 });
     }
     if (Math.random() < dt * 20) { const a = rnd(TAU), r = R * rnd(.3, 1); fx.emit(1, { p: { x: p.x + Math.cos(a) * r, y: .15, z: p.z + Math.sin(a) * r }, dir: V(-Math.sin(a) * 2, .3, Math.cos(a) * 2), life: 1, size: 1, grow: 1.5, c: TORN.patch, smoke: true, a: .3, flat: true }); }
-    const sw = TORN.swirl[el];
-    if (sw) {
+    for (const el of els) {
+      const sw = TORN.swirl[el]; if (!sw) continue;
       for (let i = 0; i < 3; i++) { const h = rnd(7), w = tw(h), a = s * 7 + rnd(TAU); fx.emit(1, { p: { x: p.x + Math.cos(a) * w, y: h, z: p.z + Math.sin(a) * w }, dir: V(-Math.sin(a) * 5, 1.5, Math.cos(a) * 5), life: rnd(.5, .65), size: .8, c: sw, c2: TORN.ember[el], k: 1.8 }); }
       const h = rnd(7); fx.emit(1, { p: { x: p.x, y: h, z: p.z }, r: tw(h), dir: V(0, 2, 0), life: rnd(1, 2), size: .06, c: TORN.ember[el], c2: 'white', k: 2.6, drag: .5 });
     }
-    if (el === 'lightning' && Math.random() < dt * 4) { const h = rnd(1, 6), a = rnd(TAU), w = tw(h); fx.bolt(V(p.x + Math.cos(a) * w, h, p.z + Math.sin(a) * w), V(p.x + Math.cos(a + 1) * w, h + rnd(-1, 1), p.z + Math.sin(a + 1) * w), TORN.bolt, .15, .03, .3); }
+    if (els.includes('lightning') && Math.random() < dt * 4) { const h = rnd(1, 6), a = rnd(TAU), w = tw(h); fx.bolt(V(p.x + Math.cos(a) * w, h, p.z + Math.sin(a) * w), V(p.x + Math.cos(a + 1) * w, h + rnd(-1, 1), p.z + Math.sin(a + 1) * w), TORN.bolt, .15, .03, .3); }
   }
   function tornPull(p, R) {
     fx.ring(p, R * 1.1, R * .2, TORN.wind, 1, { a: .3, k: 1 });
@@ -8190,7 +8190,7 @@ export function initScene(el, api) {
       },
       tick(dt, e) {
         const p = g.position, col = cur.el === 'physical' ? 'dust' : cur.el;
-        if (L) { SP.move(p); chayulaWind(L, p, R, e.s); } else if (TN) tornLook(p, R, e.s, cur.el, dt); else for (let i = 0; i < 3; i++) {
+        if (L) { SP.move(p); chayulaWind(L, p, R, e.s); } else if (TN) tornLook(p, R, e.s, cur.els, dt); else for (let i = 0; i < 3; i++) {
           const a = e.s * 9 + i * 2.1 + rnd(.6), h = rnd(3.4), rr = .2 + h * .28 * (R / 3 + .3);
           fx.emit(1, { p: { x: p.x + Math.cos(a) * rr, y: h, z: p.z + Math.sin(a) * rr }, dir: V(-Math.sin(a) * 3.5, 1.2, Math.cos(a) * 3.5), life: .45, size: .34, c: col, c2: 'white', k: cur.el === 'physical' ? 1.1 : 2.2 });
         }
