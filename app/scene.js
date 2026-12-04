@@ -11306,6 +11306,27 @@ export function initScene(el, api) {
   // Bitter Dead's look (Metadata/Effects/Spells/supports/RunicSupports/BitterDead): a pale blue sphere wreathed in blue
   // flames over a rune tile, a blue flash with snow, and the rune glyph (MaskedRuneRarePower) glowing on the ground
   const BD = { core: 0xa8d4ff, flame: 0x6be0ff, deep: 0x268fed, ring: 0x48beff, snow: 0xdfeeff };
+  // Volatile Dead's look (fire_volatile_dead: corpse_consume.epk, volatile_orb.ao, orb.pet, orb_start.pet, main_trail.trl,
+  // volatile_explosion.pet): the corpse glows pale as it is consumed (corpse_consume_pass 1 / 0.79 / 0.7); the core rises
+  // at 0.8 m (the rig's top socket), emerging in a wave and swirls of flame for 0.5-0.8 s and a glow for 0.2-0.25 s
+  // (orb_wave 1 / 0.65 / 0.5, orb_swirls 1 / 0.58 / 0.4, orb_glow 1 / 0.26 / 0.1); an orange sphere (orb_main 1 / 0.37 /
+  // 0.1) in a ring of flames (orb_flames 1 / 0.58 / 0.4) shedding embers for 1.5-2 s, a trail of 0.35 s behind it
+  // (orb_trail 1 / 0.44 / 0.2). It explodes in a flash for 0.15 s (1 / 0.96 / 0.95), a ring of flame for 0.15 s
+  // (explosion_flame 1 / 0.68 / 0.45, very bright), a sphere for 0.5 s (explosion_sphere 1 / 0.64 / 0.3), streaks for
+  // 0.25-0.45 s (1 / 0.65 / 0.5), tufts of flame for 0.45-0.75 s (1 / 0.54 / 0.3) and embers for 1.5-4 s. note: the counts
+  // and sizes are the scene's; the ring the old look drew each time its aura reached is not in its files: none
+  const VDC = { corpse: 0xffc9b3, wave: 0xffa680, swirl: 0xff9466, glow: 0xff421a, core: 0xff5e1a, trail: 0xff7033, flash: 0xfff5f2, flame: 0xffad73, sphere: 0xffa34d, tuft: 0xff8a4d };
+  function vdEmerge(p) {
+    fx.ring(p, .1, 1.1, VDC.wave, .5, { a: .6, y: .1 }); fx.glow(p, 1.2, VDC.glow, rnd(.2, .25), 2.2);
+    fx.emit(14, { p, r: .3, v: 1.5, up: 1.2, life: rnd(.5, .8), size: .12, c: VDC.swirl, c2: VDC.glow, k: 2, drag: 2 });
+  }
+  function vdBoom(c, R) {
+    const q = { x: c.x, y: .8, z: c.z };
+    fx.glow(q, R * 1.2, VDC.flash, .15, 2.4); fx.ring(c, .2, R, VDC.flame, .15, { a: .9, k: 2.6, y: .3 }); fx.ball(q, R * .6, VDC.sphere, .5, 1.6);
+    fx.emit(18, { p: q, r: .2, v: R * 7, up: .3, life: rnd(.25, .45), size: .07, c: VDC.flash, c2: VDC.flame, k: 2.2, drag: 3 });
+    fx.emit(16, { p: q, r: R * .5, v: 1.2, up: 1.6, life: rnd(.45, .75), size: .4, grow: .4, c: VDC.tuft, c2: VDC.glow, k: 2.2, drag: 1.5 });
+    fx.emit(30, { p: q, r: .3, v: R * 2, up: 1.5, life: rnd(1.5, 4), size: .04, c: VDC.flame, c2: VDC.glow, k: 2.4, drag: 1.2, g: .6 });
+  }
   // a texture of the game (poe2_data/available/img/art) as fx texture k, loaded once; its name for fx.decal
   const artTex = (k, f) => (fx.T[k] ||= Object.assign(new THREE.TextureLoader().load(`poe2_data/available/img/art/${f}.webp`), { colorSpace: THREE.SRGBColorSpace }), k);
   K.volatile = S => {
@@ -11317,21 +11338,28 @@ export function initScene(el, api) {
     const UA = U && { ...U, dmg: { ...U.dmg, ail: { ...U.dmg.ail, never: Object.fromEntries(Object.keys(U.dmg.ail.never).map(k => [k, k !== ail])) } } };
     if (bitter) { fx.decal(S.at, S.A, 'patch', BD.snow, { a: .35, k: 1 }).remove(); artTex('bitterRune', 'models/effects/supports/runicsupports/markofrepulsion/tex/maskedrunerarepower'); artTex('bitterTile', 'microtransactions/misc/uniques/endurfaeddr/tex/kalguuran_runetile'); }
     for (const d of list) {
-      eat(d, bitter ? BD.deep : S.el); const m = fx.orb(bitter ? BD.core : S.el, .3); m.position.set(d.pos.x, 1, d.pos.z); let tk = 0;
-      const tile = bitter && fx.decal(m.position, .9, 'bitterTile', BD.flame, { a: .7, spin: .6 });
+      eat(d, bitter && BD.deep); const m = fx.orb(bitter ? BD.core : VDC.core, .3); m.position.set(d.pos.x, bitter ? 1 : .8, d.pos.z); let tk = 0, last = { x: d.pos.x, z: d.pos.z };
+      if (!bitter) { fx.glow({ x: d.pos.x, y: .4, z: d.pos.z }, 1.4, VDC.corpse, .4, 1.8); vdEmerge(m.position); m.userData.glow.material.color.set(VDC.glow); }
+      const tile = bitter ? fx.decal(m.position, .9, 'bitterTile', BD.flame, { a: .7, spin: .6 }) : null;
       if (bitter) { m.userData.core.material.color.set(BD.core); m.userData.glow.material.color.set(BD.deep); m.userData.glow.scale.setScalar(1.3); }   // pale blue, not white-hot
       thing(m, durOf(S), { name: S.name,
         tick(dt) {
           const p = m.position, e = near(p, 15); if (e) { const k = dist(e.pos, p); if (k > .5) { p.x += (e.pos.x - p.x) / k * 3 * dt; p.z += (e.pos.z - p.z) / k * 3 * dt; } }
           if (tile) { tile.move(p); fx.emit(2, { p: { x: p.x, y: .85, z: p.z }, r: .22, v: .2, up: 1.4, life: .45, size: .24, grow: .3, c: BD.flame, c2: BD.deep, k: 1.6, drag: 2 }); }
-          if ((tk -= dt) <= 0 && UA) { tk = .5; fx.ring(p, .2, U.A, bitter ? BD.ring : S.el, .3, { a: .4 });
+          if (!bitter) {
+            fx.emit(2, { p, r: .25, v: .3, up: .8, life: .4, size: .16, grow: .3, c: VDC.swirl, c2: VDC.glow, k: 2, drag: 2 });
+            if (Math.random() < dt * 10) fx.emit(1, { p, r: .2, v: .5, up: 1, life: rnd(1.5, 2), size: .03, c: VDC.flame, c2: VDC.glow, k: 2.4, drag: 1 });
+            if (dist(last, p) > .05) { fx.strip(last, { x: p.x, z: p.z }, .25, VDC.trail, .35, { a: .6, k: 2, y: .8 }); last = { x: p.x, z: p.z }; }
+          }
+          if ((tk -= dt) <= 0 && UA) { tk = .5; if (bitter) fx.ring(p, .2, U.A, BD.ring, .3, { a: .4 });
             for (const d of inside(p, U.A)) { const [lo, hi] = U.dmg.hits[U.el] || [0, 0]; afflict(d, UA, { [U.el]: rnd(lo, hi) }); } }
         },
         end() {
           const c = { x: m.position.x, z: m.position.z }; tile?.remove();
           if (bitter) { fx.flash(c, BD.ring, 10, .25, 6); fx.ring(c, .3, X?.A || 2, BD.ring, .4, { a: .8 }); fx.disc(c, X?.A || 2, BD.deep, .3, { a: .45 });
             fx.emit(40, { p: { x: c.x, y: 1, z: c.z }, r: .4, v: 4, up: 2, life: .9, size: .14, c: BD.snow, c2: BD.flame, g: 4, drag: 1 }); }
-          if (X) bitter ? area(c, X.A, X) : boom(c, X.A, X);   // Bitter Dead: its own look above, not the generic cold blast
+          if (!bitter) vdBoom(c, X?.A || 2);
+          if (X) area(c, X.A, X);
           if (R) { const g = fx.decal(c, R.A, 'bitterRune', BD.flame, { a: .9, k: 1.6, pulse: 3 }); let rt = 0;
             thing(holder(c), durOf(R), { name: R.name,
               tick(dt) {
