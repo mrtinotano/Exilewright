@@ -8337,11 +8337,9 @@ export function initScene(el, api) {
   function twistFunnel(g) {
     const mk = (k, a) => { const m = new THREE.Mesh(TWIST_GEO, new THREE.MeshBasicMaterial({ map: twistWisps(), transparent: true, opacity: 0, depthWrite: false, side: THREE.DoubleSide })); m.scale.setScalar(k); m.userData.a = a; g.add(m); return m; };
     const L = [mk(1, .55), mk(1.12, .4)];
-    let was = 'wind';
     return (dt, s, dur, el) => {
       const f = Math.max(0, Math.min(1, s / .15, (dur - s) / .2));
-      if (el !== was) { was = el; L.forEach(m => { m.material.blending = THREE.AdditiveBlending; m.material.needsUpdate = true; }); }   // elemental: it glows
-      L.forEach((m, i) => { m.rotation.y -= dt * (12 + i * 7); m.material.opacity = m.userData.a * f; m.material.color.setHex(i ? TWIST.blade[el] : TWIST.base[el]); });
+      L.forEach((m, i) => { m.material.blending = el === 'wind' ? THREE.NormalBlending : THREE.AdditiveBlending; m.rotation.y -= dt * (12 + i * 7); m.material.opacity = m.userData.a * f; m.material.color.setHex(i ? TWIST.blade[el] : TWIST.base[el]); });
     };
   }
   // Righteous Descent (challengersascent.atl, by its attack time of 3 s): divine wings on your back for its whole use
