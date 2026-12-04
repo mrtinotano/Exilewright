@@ -6748,6 +6748,7 @@ export function initScene(el, api) {
     const STC = S.name === 'Stormcaller Arrow'; if (STC) tint(m, STCA.head);
     const SV = !!o.once; if (SV) tint(m, (S.spent ? SVV.frenzy : SVV.base).arrow);
     const SGW = S.name === 'Staggering Palm'; if (SGW) { tint(m, SPG.ball); m.scale.setScalar(2); }   // its ball of wind
+    const VMS = S.name === 'Verisium Manifestations'; if (VMS) tint(m, VMC.orb);   // a Verisium Manifestation's orb
     const STW = S.name === 'Spear Throw'; if (STW) { const w = player.weapon(); if (w) { m.clear(); m.add(w); } }
     const LS = S.name === 'Lightning Spear'; if (LS) { tint(m, LSP.core); m.scale.set(.9, .9, 2.4); if (!S.src && !o.forked && !o.split && !o.back) lsSurge(S.spent); }
     const SPK = !!S.sparkHits; if (SPK) { tint(m, SPKC.bolt); m.scale.setScalar(rnd(.85, 2.35) * .15); m.position.y = SPKC.y; }   // Spark (spkFly)
@@ -6853,6 +6854,7 @@ export function initScene(el, api) {
               o.split = true;
               for (const e of nearest(d.pos, N, e => e !== d && dist(e.pos, d.pos) <= left)) { const l = dist(e.pos, m.position) || 1; shoot(cur, m.position, (e.pos.x - m.position.x) / l, (e.pos.z - m.position.z) / l, { speed, range: left, seen: [d], split: true }); }
             }
+            if (VMS) vmImpact(m.position);
             if (SGW) { fx.ball(m.position, .4, SPG.wave, .15, .3); fx.emit(3, { p: m.position, r: .2, v: .5, life: rnd(1, 1.5) * .5, size: .3, grow: 1.6, c: SPG.smoke, smoke: true, a: .25, drag: 2 }); }   // its impact: a blur, smoke
             if (slow) hit(d, cur);
             else if (pierced < pierceN || HM && d !== HM && !litUp(d) || forked && D.pierceForked || d.st.ignite > 0 && cur.dmg?.sum?.always_pierce_burning_enemies || d.st.ignite > 0 && Math.random() * 100 < (cur.dmg?.sum?.['chance_to_pierce_ignited_enemy_%'] || 0) || !cur.src && dist(d.pos, pp) <= 3 && Math.random() * 100 < (cur.dmg?.sum?.['projectile_chance_to_piece_vs_enemies_within_3m_distance_of_player'] || 0) || !cur.src && d.st.armour > 0 && sheet().pierceBroken) { brokeP ||= d.st.armour > 0; hit(d, cur, how({ pierced })); pierced++; fx.flash(m.position, cur.el, 6, .12, 3); }   // the tree's chance to Pierce enemies within 3 m of you
@@ -6883,6 +6885,7 @@ export function initScene(el, api) {
         else if (LS) { lsFly(xp, m.position, cur.spent); xp = m.position.clone(); }
         else if (STW) { stFly(xp, m.position, dt); xp = m.position.clone(); }
         else if (SV) { svFly(xp, m.position, cur.spent); xp = m.position.clone(); }
+        else if (VMS) { fx.strip(xp, m.position, .06, VMC.trail, .3, { a: .8, k: 2.2, y: m.position.y }); fx.emit(1, { p: m.position, r: .05, v: .2, life: rnd(.25, 1.25), size: .03, c: VMC.smoke, c2: 'white', k: 2.4, drag: 2 }); xp = m.position.clone(); }
         else if (SGW) { fx.strip(xp, m.position, .3, SPG.ball, .5, { a: .35, k: 1.6, y: m.position.y }); if (Math.random() < .5) fx.emit(1, { p: m.position, r: .15, v: .2, life: rnd(1, 1.5) * .5, size: .25, grow: 1.6, c: SPG.smoke, smoke: true, a: .2, drag: 2 }); xp = m.position.clone(); }
         else if (PA) { fx.strip(xp, m.position, .08, PHA.ribbon, rnd(.6, 1.35), { a: .7, k: 2.2, y: m.position.y }); xp = m.position.clone(); }
         else if (PLS) {   // Plasma Blast: its trail's core and cylinder, its glints and its ribbons of lightning
@@ -13302,12 +13305,77 @@ export function initScene(el, api) {
   }
   // Verisium Manifestations, while on: an attack hit of yours spends its Runic Ward cost (its cost efficiency) to summon a
   // Verisium Manifestation by the enemy for its duration (its quality's more), up to its limit (its Gemling quality's
-  // more), its cooldown between. ponytail: its stored uses not counted, one per cooldown
+  // more), its cooldown between. Enemies do not engage it (its text: they pass through it). ponytail: its stored uses not
+  // counted, one per cooldown
   function manifest(d) {
     const S = onS('Verisium Manifestations'), st = S?.dmg.stats; if (!st || time < (me.vmAt ?? 0)) return;
     const cost = (st._cost?.Ward || 0) / (1 + (S.dmg.sum?.['base_ward_cost_efficiency_+%'] || 0) / 100); if (me.ward < cost) return;
     spendWard(cost); me.vmAt = time + (st._cooldown_ms || 0) / 1000;
-    limit(o => o.kind === S.name && !o.dead, st.base_number_of_verisium_runes_allowed, S); minion(S, around(d.pos, 1.5), durOf(S), { kind: S.name });
+    limit(o => o.kind === S.name && !o.dead, st.base_number_of_verisium_runes_allowed, S); minion(S, around(d.pos, 1.5), durOf(S), { kind: S.name, ghost: true, look: vmLook(), bomb: vmShot });
+  }
+  // Verisium Manifestation's look (KalguurManifestationWisp: RunewordManifest/minion.ao, no body: its particles at 1 m):
+  // a blue core (Minion_Core 0.15 / 0.56 / 0.93, 0.5 s) with a glow (0.2 s), shards for 1-3 s, motes for 0.25-0.75 s
+  // (0.07 / 0.37 / 1) and pale smoke spiralling up for 1.5-4.5 s (0.42 / 0.88 / 1), a trail behind it. It emerges
+  // (emerge.pet) in a flash for 0.125 s, a blur and a ring for 0.25 s, strings of sparks for 0.35-1.25 s, smoke curling up
+  // for 0.75-1.75 s and Kalguuran runes floating for 1-1.5 s; it ends (end.pet) the same with a splash for 0.5-1 s (0 /
+  // 0.47 / 1) and shards of verisium for 0.75-1.25 s. Its attack (attack_01, its contact at 0.4 s): a sphere building
+  // (CastBuild), then a burst as it fires (attackCast: strings for 0.125-0.75 s, a flash, a ring, a blur for 0.5 s, runes);
+  // its orb (MPAKalguuranManifestation: projectile.pet, proj_Orb 0.54 / 0.63 / 1) at 200 m/s with embers and its trail
+  // (0.14 / 0.7 / 0.86); its impact (impact.pet) a flash for 0.15 s, a ring glow for 0.2 s, a spiky flash for 0.2-0.3 s,
+  // sparks for 0.25-0.45 s and lingering ones for 0.25-0.75 s, a blast for 0.3 s, smoke for 1.5-2.5 s and shards and a
+  // splash for 0.75-1.25 s. note: the runes are drawn by the scene from the game's sheet; counts and sizes the scene's
+  const VMC = { core: 0x6fcbff, mote: 0x4ca4ff, smoke: 0xadf2ff, orb: 0xc2d0ff, trail: 0x6fe8ff, splash: 0x00b6ff, oomph: 0x6cb0ff };
+  const VM_Y = 1, VM_SPEED = 200, VM_CONTACT = .4;
+  let vmRuneTex = null;
+  function vmRunes(c, n) {
+    if (!vmRuneTex) {
+      const cv = document.createElement('canvas'); cv.width = cv.height = 64; const g = cv.getContext('2d');
+      g.strokeStyle = 'white'; g.lineWidth = 5; g.lineCap = 'round'; g.shadowColor = 'white'; g.shadowBlur = 6; g.beginPath();
+      g.moveTo(32, 6); g.lineTo(32, 58); g.moveTo(32, 18); g.lineTo(48, 8); g.moveTo(32, 30); g.lineTo(16, 20); g.moveTo(32, 42); g.lineTo(46, 50); g.stroke();   // a stave and its branches, as the sheet's
+      vmRuneTex = new THREE.CanvasTexture(cv);
+    }
+    for (let i = 0; i < n; i++) {
+      const m = new THREE.Sprite(new THREE.SpriteMaterial({ map: vmRuneTex, color: fx.color(VMC.mote, 2.4), blending: THREE.AdditiveBlending, depthWrite: false, transparent: true }));
+      const a = rnd(TAU), r = rnd(.2, .5), life = rnd(1, 1.5); m.scale.setScalar(rnd(.18, .28)); m.position.set(c.x + Math.cos(a) * r, c.y + rnd(-.2, .2), c.z + Math.sin(a) * r);
+      thing(m, life, { tick: (dt, e) => { m.position.y += dt * .4; m.material.opacity = Math.min(1, e.s / .15, (life - e.s) / .4); } });
+    }
+  }
+  function vmBurst(c, end) {
+    fx.flash(c, VMC.mote, 8, .125, 3); fx.glow(c, .9, VMC.core, .25, 2.2); fx.ring({ x: c.x, z: c.z }, .1, 1, VMC.smoke, .25, { a: .7, y: c.y, k: 2.2 });
+    fx.emit(14, { p: c, r: .15, v: 2.5, life: rnd(.35, 1.25), size: .03, c: VMC.smoke, c2: 'white', k: 2.4, drag: 2 });
+    fx.emit(6, { p: c, r: .2, v: .3, up: .6, life: rnd(.75, 1.75), size: .35, grow: 1.6, c: VMC.smoke, smoke: true, a: .25 });
+    vmRunes(c, 4);
+    if (end) { fx.emit(10, { p: c, r: .2, v: 2, up: 1, life: rnd(.5, 1), size: .05, c: VMC.splash, c2: 'white', k: 2.2, g: 4 }); fx.emit(6, { p: c, r: .1, v: 2, up: 1.5, life: rnd(.75, 1.25), size: .07, c: VMC.core, k: 1.6, g: 6 }); }
+  }
+  function vmLook() {
+    return {
+      start(f, p) { f.group.children.forEach(c => { c.visible = false; }); vmBurst({ x: p.x, y: VM_Y, z: p.z }); },
+      tick(dt, e) {
+        const c = { x: e.pos.x, y: VM_Y + Math.sin(e.s * 3) * .05, z: e.pos.z };
+        if (Math.random() < dt * 30) fx.glow(c, rnd(.3, .45), VMC.core, .2, 2.4);
+        if (Math.random() < dt * 14) fx.emit(1, { p: c, r: .2, v: .4, life: rnd(.25, .75), size: .035, c: VMC.mote, c2: 'white', k: 2.4, drag: 1 });
+        if (Math.random() < dt * 4) fx.emit(1, { p: c, r: .25, v: .2, life: rnd(1, 3), size: .045, c: VMC.core, c2: VMC.smoke, k: 2, drag: 1 });
+        if (Math.random() < dt * 6) { const a = rnd(TAU); fx.emit(1, { p: { x: c.x + Math.cos(a) * .15, y: c.y, z: c.z + Math.sin(a) * .15 }, dir: V(-Math.sin(a) * .5, .7, Math.cos(a) * .5), life: rnd(1.5, 4.5), size: .2, grow: 1.6, c: VMC.smoke, smoke: true, a: .15 }); }
+        fx.emit(1, { p: c, v: 0, life: .25, size: .12, c: VMC.core, k: 1.6 });   // its trail
+      },
+      end(e) { vmBurst({ x: e.pos.x, y: VM_Y, z: e.pos.z }, true); } };
+  }
+  function vmShot(e, d, MX) {
+    const c = () => ({ x: e.pos.x, y: VM_Y, z: e.pos.z });
+    fx.glow(c(), .6, VMC.core, VM_CONTACT, 1.8);   // its sphere building
+    later(VM_CONTACT, () => {
+      if (e.dead || d.dead) return;
+      const p = c(), l = dist(d.pos, p) || 1;
+      fx.flash(p, VMC.mote, 6, .125, 3); fx.glow(p, .7, VMC.oomph, .5, 2.2); fx.ring({ x: p.x, z: p.z }, .1, .7, VMC.smoke, .25, { a: .7, y: p.y, k: 2.2 });
+      fx.emit(8, { p, r: .1, v: 2, life: rnd(.125, .75), size: .03, c: VMC.smoke, c2: 'white', k: 2.4, drag: 2 }); vmRunes(p, 2);
+      shoot(MX, p, (d.pos.x - p.x) / l, (d.pos.z - p.z) / l, { speed: VM_SPEED, range: 13 });
+    });
+  }
+  function vmImpact(q) {
+    fx.flash(q, VMC.oomph, 8, .15, 3); fx.glow(q, .7, VMC.oomph, .25, 2.4); fx.ring({ x: q.x, z: q.z }, .1, .8, VMC.mote, .2, { a: .8, y: q.y, k: 2.2 }); fx.glow(q, .5, VMC.smoke, .3, 2);
+    fx.emit(10, { p: q, r: .1, v: 3, life: rnd(.25, .45), size: .03, c: VMC.mote, c2: 'white', k: 2.4, drag: 2 }); fx.emit(6, { p: q, r: .2, v: .8, life: rnd(.25, .75), size: .03, c: VMC.mote, c2: 'white', k: 2.2, drag: 1 });
+    fx.emit(3, { p: q, r: .15, v: .3, up: .5, life: rnd(1.5, 2.5), size: .3, grow: 1.6, c: VMC.smoke, smoke: true, a: .2 });
+    fx.emit(6, { p: q, r: .1, v: 1.5, up: 1, life: rnd(.75, 1.25), size: .05, c: VMC.splash, c2: 'white', k: 2, g: 4 });
   }
   // Skeletal Cleric (its text: it heals other minions and revives fallen Skeletons; its monster's skills, which deal no
   // damage: it attacks nothing). Each Cleric Revives a fallen Skeleton every its Revive Skeleton's cooldown and use time,
