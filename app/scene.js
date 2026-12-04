@@ -13961,6 +13961,7 @@ export function initScene(el, api) {
     for (const d of inside(c, R)) later(W * dist(d.pos, c) / R, () => { if (d.dead) return; d.tfz = (d.tfz || []).filter(u => time - u <= RD); d.halt = time + dur / 2 ** d.tfz.length; d.tfz.push(time); fx.glow({ x: d.pos.x, y: 1, z: d.pos.z }, 1.2, TFZ.ray, .3, 2); });
     say(t('{0} active', S.label), 'white');
   });
+  const TNEED = { skin: 0xffa959, flare: 0xffb673, ribbon: 0xffb466, string: 0xff922d };   // Time of Need's blessing
   // Pinnacle of Power: for its duration per power charge consumed, its more elemental damage per charge, and its
   // elemental ailments from every damage type (afflict). Its look (Courtly Discord's, the wand that grants it:
   // elemental_siphon.ao) each charge drawn into you as a fire, a cold and a lightning trail curling in (elemental_trail.trl,
@@ -16393,12 +16394,19 @@ export function initScene(el, api) {
       me.riftAt = time; me.rifts.push({ x: pp.x, z: pp.z, f: facing, life: me.life, mana: me.mana, es: me.es }); if (me.rifts.length > TRF.temporal_rift_maximum_snapshots) me.rifts.shift();
     }
     // Time of Need: while on, every its interval (a "modifiable" one: shorter by your cooldown recovery rate) it heals its
-    // life and removes your elemental ailments
+    // life and removes your curses and elemental ailments (its text). Its look (TimeOfNeedTrigger: holyCleansing.epk,
+    // cleansingAura.pet): your body lit gold (holyCleansing_Skin 2 / 1.32 / 0.7), a flare for 0.125-0.4 s (1 / 0.71 / 0.45),
+    // ribbons for 0.25-0.5 s (3 / 2.12 / 1.2) and strings of light for 0.12-0.75 s (16 / 9.14 / 2.8) off you. note: their
+    // counts and paths the scene's
     const TND = onS('Time of Need')?.dmg, TN = TND?.stats;
     if (TN && time - (me.needAt ??= time) >= TN.base_cooldown_modifiable_repeat_interval_ms / 1000 / Math.max(.01, 1 + ((TND.sum?.['cooldown_speed_+%'] || 0) + (TN['base_cooldown_speed_+%'] || 0)) / 100)) {
       me.needAt = time; me.life = Math.min(me.maxL, me.life + TN.skill_time_of_need_gain_x_life);
       for (const a of EL_AIL) { me.st[a] = 0; delete me.burn[a]; delete me.mag[a]; }
-      fx.ring(pp, 1.5, .2, 'gold', .5); hudT = 0;
+      me.hexes = {}; hudT = 0;
+      const q = { x: pp.x, y: 1.2, z: pp.z };
+      fx.glow(q, 2.2, TNEED.skin, .5, 1.8); fx.glow(q, 1.2, TNEED.flare, rnd(.125, .4), 2.6);
+      for (let i = 0; i < 6; i++) { const a = rnd(TAU); fx.streak(V(pp.x + Math.cos(a) * .4, .2, pp.z + Math.sin(a) * .4), V(pp.x + Math.cos(a) * .7, 2.2, pp.z + Math.sin(a) * .7), TNEED.ribbon, rnd(.25, .5), .04, .8); }
+      fx.emit(30, { p: q, r: .3, h: .8, v: 1.6, up: 1.2, life: rnd(.12, .75), size: .05, c: TNEED.string, c2: 'white', k: 2.6, drag: 1.5 });
     }
     // Sorcery Ward: a barrier of its share of your armour and evasion taking the elemental damage of hits, back to full its
     // delay after it last took damage. Ghost Dance: a Ghost Shroud every its interval, up to its most; one is consumed when
