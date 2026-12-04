@@ -8554,6 +8554,53 @@ export function initScene(el, api) {
       wave = next;
     }
   }
+  // Starborn Onslaught (Himindrygr's; its text; empyreandescent.atl): with its Glory you leap back and hurl your mace, a
+  // comet down on your target at its contact (0.813 s of its 2 s animation, by your use time): its hit over its area, its
+  // Molten Fissures (its number, its branching ones off each, lasting its duration up to its most; as Volcanic Fissure's,
+  // with the skill's damage, set off by other Slams) and its stars (its part) falling one after another (its first delay,
+  // its delay) between its inner and outer radius around the impact.
+  // note: the leap's 1.5 m back and its fissures' 5 m, evenly round, are the scene's; the data gives them no damage of their own
+  // Its look (Himindrygr's EmpireanDesent): the mace a blue comet trailing light (hammerfall_main), its impact a flash, a
+  // blue ring, cold fire, snow and smoke, rocks and a frosted mark for 7 s (hammerfall_impact); each star a blue core
+  // trailing embers (fallingstar_main), landing in a flash, shimmer, ring of smoke, snow and debris on a blue mark (starfallall_impact)
+  const SBO = { comet: 0x65a3ff, trail: 0x329fff, core: 0xc2d8ff, glow: 0xe7f4ff, flash: 0xa2dcff, ring: 0xb9d6ff, fire: 0x6fcbff, snow: 0xcbe2ff, smoke: 0x3a3d44, decal: 0x89a5ff, rock: 0xadf2ff, star: 0xf6ffe7, ember: 0xd0e0ff };
+  function sboUse(S) {
+    const st = S.dmg.stats, c = S.at, T = useTime(S) * .813 / 2, R = S.A, X = partOf(S, 'StarbornOnslaughtExplosions');
+    move = { from: { x: pp.x, z: pp.z }, to: { x: pp.x - S.dx * 1.5, z: pp.z - S.dz * 1.5 }, k: 0, dur: T * .6, h: .8, S, quiet: true };
+    fx.glow(hand(), .4, SBO.glow, .3, 2);
+    later(Math.max(0, T - .25), () => sboFall(V(c.x - S.dx * 3, 10, c.z - S.dz * 3), V(c.x, 0, c.z), .25, SBO.comet, SBO.trail, .14));
+    later(T, () => {
+      sboImpact(c, R); area(c, R, S); slammed(S, c, R);
+      for (let k = 0; k < st.base_number_of_fissures; k++) fissure(S, c, Math.atan2(S.dx, S.dz) + k * TAU / st.base_number_of_fissures, 5, .8, 1, { dur: durOf(S), max: st.volcanic_fissure_base_maximum_number_of_fissures, lava: FMT.lava, step: sboCrack });
+      if (X) for (let k = 0; k < st.empyrean_descent_number_of_explosions; k++) later((st.empyrean_descent_secondary_explosions_initial_delay_ms + k * st.empyrean_descent_secondary_explosions_delay_ms) / 1000, () => {
+        const a = rnd(TAU), r = rnd(st.empyrean_descent_secondary_explosions_inner_radius, st.empyrean_descent_secondary_explosions_outer_radius) / 10, q = { x: c.x + Math.sin(a) * r, z: c.z + Math.cos(a) * r };
+        sboFall(V(q.x + 2, 13, q.z - 1.5), V(q.x, 0, q.z), .2, SBO.core, SBO.ember, .07);
+        later(.2, () => { sboStar(q, X.A); area(q, X.A, X); });
+      });
+    });
+  }
+  const sboCrack = p => { fx.glow({ x: p.x, y: .1, z: p.z }, .3, FMT.lava, .25, 1.6); fx.emit(2, { p: { x: p.x, y: .1, z: p.z }, r: .2, v: .4, up: .8, life: rnd(.4, .8), size: .05, c: FMT.ember, k: 2, drag: 2 }); };   // the molten crack opening
+  function sboFall(a, b, dur, col, tail, w) {
+    fx.streak(a, b, col, dur, w, 1.8);
+    for (let k = 0; k < 6; k++) later(dur * k / 6, () => fx.emit(3, { p: { x: a.x + (b.x - a.x) * k / 6, y: a.y + (b.y - a.y) * k / 6, z: a.z + (b.z - a.z) * k / 6 }, r: w, v: .3, life: rnd(.4, .8), size: w * 1.5, c: tail, c2: 'white', k: 2, drag: 2 }));
+  }
+  function sboImpact(c, R) {
+    const q = { x: c.x, y: .3, z: c.z };
+    fx.flash(q, SBO.flash, 3, .2, 2.4); fx.glow(q, R * .4, SBO.glow, .3, 2); fx.ring(c, .2, R, SBO.ring, .6, { a: .7, k: 2 });
+    fx.emit(16, { p: q, r: R * .3, v: R, up: 1.5, life: rnd(.8, 1.5), size: .25, grow: 1.2, c: SBO.fire, c2: 'white', k: 1.8, drag: 2 });
+    fx.emit(30, { p: q, r: R * .5, h: 1, v: .8, up: .8, life: rnd(2, 6) * .5, size: .04, c: SBO.snow, c2: 'white', k: 2, g: .5, drag: 1 });
+    fx.emit(10, { p: q, r: R * .5, v: .5, up: .4, life: rnd(3, 4) * .5, size: .9, grow: 1.6, c: SBO.smoke, smoke: true, a: .35, drag: 1.2 });
+    fx.shatter(c, { n: 12, c: SBO.rock, e: .4, life: [2, 4] });
+    fx.disc(c, R * .8, SBO.decal, 7, { tex: 'cracks', a: .6, hold: .8, y: .032 });
+    shake = Math.max(shake, .4);
+  }
+  function sboStar(c, R) {
+    const q = { x: c.x, y: .3, z: c.z };
+    fx.flash(q, SBO.star, 2, .4, 2); fx.ring(c, .1, R, SBO.ring, .4, { a: .6, k: 2 }); fx.ring(c, R * .4, R * 1.1, SBO.smoke, 1.3, { a: .35, k: 1 });
+    fx.emit(10, { p: q, r: R * .4, h: .8, v: .6, up: .6, life: rnd(3.75, 6.25) * .4, size: .035, c: SBO.snow, c2: 'white', k: 2, g: .5, drag: 1 });
+    fx.shatter(c, { n: 5, c: SBO.rock, e: .3, life: [2, 4] });
+    fx.disc(c, R * .7, SBO.decal, 2, { tex: 'cracks', a: .5, hold: .6, y: .033 });
+  }
   function shcCharge(S) {
     const st = S.dmg.stats;
     if (!me.shch) { me.shch = { from: time, run: 0, min: st.base_minimum_channel_time_ms / 1000, step: 0, ux: S.dx, uz: S.dz }; const q = shcFront(); fx.flash(q, SHC.flash, 4, .1, 3); fx.glow(q, .5, SHC.flash, .1, 2.6); }
@@ -9738,6 +9785,7 @@ export function initScene(el, api) {
     slam(S) {
       // Supercharged Slam: a stage per its share of the channel, each its more damage (its own area, not the scene's growth)
       if (S.name === 'Rolling Slam') return rslRoll(S);
+      if (S.name === 'Starborn Onslaught') return sboUse(S);
       const SC = S.dmg?.stats?.channelled_slam_max_stages, cs = SC ? Math.round((S.stage || 0) * SC) : 0;
       if (SC) S = { ...S, mult: S.mult * (1 + cs * S.dmg.stats['channelled_slam_damage_+%_final_per_stage'] / 100) };
       const P = S.P, c = S.at, R = SC ? S.A : stageR(S), FT = S.name === 'Falling Thunder', FN = FT && S.spent * (S.dmg?.part?.lightning_strike_base_number_of_projectiles_per_power_charge || 0);
@@ -9792,23 +9840,15 @@ export function initScene(el, api) {
           for (const sgn of [-1, 1]) later(st.aftershock_delay_ms / 1000, () => { const a = a0 + sgn * off, q = { x: o.x + Math.sin(a) * gap, z: o.z + Math.cos(a) * gap }; fsSlam(q, r, !!X); area(q, r, W); if (X) ground('jagged', q, r, durOf(X), W); });
         }
         slammed(S, c, R); if (S.chillFor) ground('chilled', c, R, S.chillFor, S); if (!P.aftershock && !SPK && !FT && !FH && !FS && S.name !== 'Fury of the Mountain') fx.disc(c, R * 1.1, 0x0a0806, 5, { dark: true, tex: 'cracks', a: .85, hold: .6, y: .032, spin: 0 });
-        // Starborn Onslaught: its fissures, lasting its duration up to its limit, and its stars falling one after another
-        // (its first delay, its delay) between its inner and outer radius around the impact (its explosion part)
-        // note: the branching of its fissures is not drawn
-        const st = S.dmg?.stats || {}, stars = st.empyrean_descent_number_of_explosions, X = stars && partOf(S, 'StarbornOnslaughtExplosions');
-        if (stars) for (let k = 0; k < (st.base_number_of_fissures || 1); k++) fissure(S, c, Math.atan2(S.dx, S.dz) + k * TAU / st.base_number_of_fissures, 5, .8, .5, { dur: sh(S).duration || st.base_skill_effect_duration / 1000, max: st.volcanic_fissure_base_maximum_number_of_fissures });
+        const st = S.dmg?.stats || {};
         // Fury of the Mountain: each pound a Molten Fissure off at random within its cone in front of you, lasting its
         // duration up to its most (note: one per pound, the data gives no number; their 8 m read off its video)
-        else if (st.fury_of_the_mountain_base_maximum_number_of_fissures) { const h = st.bear_fury_of_the_mountain_front_facing_cone_angle * Math.PI / 360, m = Math.atan2(S.dx, S.dz); fissure(S, c, m + rnd(-h, h), 8, S.A, 1, { cone: [m - h, m + h], dur: durOf(S), max: st.fury_of_the_mountain_base_maximum_number_of_fissures, lava: FMT.lava, wiggle: .35, step: fmPiece }); }
+        if (st.fury_of_the_mountain_base_maximum_number_of_fissures) { const h = st.bear_fury_of_the_mountain_front_facing_cone_angle * Math.PI / 360, m = Math.atan2(S.dx, S.dz); fissure(S, c, m + rnd(-h, h), 8, S.A, 1, { cone: [m - h, m + h], dur: durOf(S), max: st.fury_of_the_mountain_base_maximum_number_of_fissures, lava: FMT.lava, wiggle: .35, step: fmPiece }); }
         else if (SPK) fissure(S, c, Math.atan2(S.dx, S.dz), 5, R, 1, { own: true });   // Earthshatter: one fissure, its area, its damage
         // Volcanic Fissure: one Molten Fissure (its branching ones off it), lasting its duration up to its most, which
         // other Slams (and Rolling Magma) set off. note: its 5 m length is the scene's
         else if (st.volcanic_fissure_base_maximum_number_of_fissures) fissure(S, c, Math.atan2(S.dx, S.dz), 5, .8, 1, { dur: durOf(S), max: st.volcanic_fissure_base_maximum_number_of_fissures, lava: FMT.lava });
         else if (P.fissure && !FH) for (let j = -1; j <= 1; j++) fissure(S, c, Math.atan2(S.dx, S.dz) + j * .5, 5);   // Forge Hammer's only as it shatters
-        if (X) for (let k = 0; k < stars; k++) later((st.empyrean_descent_secondary_explosions_initial_delay_ms + k * st.empyrean_descent_secondary_explosions_delay_ms) / 1000, () => {
-          const a = rnd(TAU), r = rnd(st.empyrean_descent_secondary_explosions_inner_radius / 10, st.empyrean_descent_secondary_explosions_outer_radius / 10), q = V(c.x + Math.sin(a) * r, 0, c.z + Math.cos(a) * r);
-          fx.streak(V(q.x + 2, 13, q.z - 1.5), q, 'cold', .16, .07, 1.8); later(.16, () => { pop(q, X.A, 'cold'); area(q, X.A, X); });
-        });
         // the earthen object it leaves: Earthshatter's spike where its fissure ends, Forge Hammer's hammer where it lands
         if (P.earthen) { const spike = !!st.spike_slam_max_spikes; later(spike ? .3 : 0, () => earth(S, spike ? { x: c.x + S.dx * 5, z: c.z + S.dz * 5 } : c, spike ? st.spike_slam_max_spikes : st.forge_hammer_maximum_hammers, spike)); }   // the spike as its fissure ends
         // Earthquake: its Jagged Ground (its tertiary radius and duration, up to its most patches, never on one of its own)
@@ -16044,7 +16084,7 @@ export function initScene(el, api) {
         fx.emit(2, { p: { x: pp.x, y: pp.y + .3, z: pp.z }, r: .06, v: .3, up: .4, life: .25, size: .22, c: BP.fire, c2: BP.glow, k: 1.8, drag: 2 });
       }
       if (m.S) {
-        if (m.S.name === 'Pounce') pnTrail(); else if (m.feet) stpTrail(); else fx.emit(2, { p: { x: pp.x, y: pp.y + .8, z: pp.z }, r: .3, v: .5, life: .35, size: .3, c: m.S.el, c2: 'white' });
+        if (m.S.name === 'Pounce') pnTrail(); else if (m.feet) stpTrail(); else if (!m.quiet) fx.emit(2, { p: { x: pp.x, y: pp.y + .8, z: pp.z }, r: .3, v: .5, life: .35, size: .3, c: m.S.el, c2: 'white' });
         if (m.feet && (m.step -= dt) <= 0) { m.step += m.feet[m.n++ % 2]; stpStep(m.S); }
         if (!m.h && !m.feet) for (const d of dummies) if (!d.dead && !m.seen.has(d) && dist(d.pos, pp) <= 1 + SIM.body) { m.seen.add(d); hit(d, m.S, { mult: .6, noPay: true }); }
       }
