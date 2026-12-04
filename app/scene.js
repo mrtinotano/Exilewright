@@ -1307,7 +1307,7 @@ export function initScene(el, api) {
       if (o.crit) ex(['cold'], E.onColdCrit);
     }
     if (o.crit && SU.inflict_lightning_exposure_on_crit) expo(d, ['lightning'], EXPO.res * E.effect);   // Blessed Bonds: lightning exposure on a critical hit
-    const EZ = A.electrocute || ((d.enerv > time || d.erod?.until > time) && x('lightning') ? A.electrocuteIf : 0);   // Enervating Nova's, an Electrocuting Rod's
+    const EZ = A.electrocute || ((d.enerv > time || d.erod?.until > time) && x('lightning') ? A.electrocuteIf : 0);   // Enervating Nova's, Voltaic Grenade's, an Electrocuting Rod's
     if (EZ) build(d, 'electrocute', (A.electrocute ? xa('electrocute', 'lightning') : x('lightning')) * GC.ElectrocuteDamageScale * EZ * (A.immob || 1) * IC * (UB ? UB.build : 1) * (1 + (d.mark?.D?.electrocute || 0) / 100) * (d.st.shock > 0 ? A.elShock || 1 : 1), S, A);
     const wasPinned = d.st.pin > 0;
     // Lockdown: its most more Pin buildup on enemies within 2 m of you (its text). note: how it falls off past 2 m is not
@@ -10000,7 +10000,7 @@ export function initScene(el, api) {
       if (n > 1) { const fs = (S.dmg?.stats?.fixed_projectile_spread || 0) * Math.PI / 180 / (n - 1);
         for (let k = 0; k < n; k++) { const a = (k - (n - 1) / 2) * fs, cs = Math.cos(a), sn = Math.sin(a); K.grenade({ ...S, one: true, at: { x: o.x + dx * cs + dz * sn, z: o.z + dz * cs - dx * sn } }); } return; }
       const P = S.P, c = S.at;
-      const CL = partOf(S, 'ClusterGrenadeMiniPlayer'), EG = S.name === 'Explosive Grenade', FG = S.name === 'Flash Grenade', GG = S.name === 'Gas Grenade', GR = S.name === 'Grenade', OG = S.name === 'Oil Grenade', CS = CL || GR, body = EG ? EGR.body : FG ? FGR.body : GG ? GGR.body : S.el;
+      const CL = partOf(S, 'ClusterGrenadeMiniPlayer'), EG = S.name === 'Explosive Grenade', FG = S.name === 'Flash Grenade', GG = S.name === 'Gas Grenade', GR = S.name === 'Grenade', OG = S.name === 'Oil Grenade', VG = S.name === 'Voltaic Grenade', CS = CL || GR, body = EG ? EGR.body : FG ? FGR.body : GG ? GGR.body : VG ? VGR.body : S.el;
       const shell = r => CS ? clusterShell(r) : OG ? ogShell(r) : fx.orb(body, r), sm = shell(.11);
       lob(sm, S.origin ? V(S.origin.x, S.origin.y ?? 1.5, S.origin.z) : hand(), V(c.x, .15, c.z), .55, 2.6, () => {
         // Oil Grenade: it bursts in its spray of oil when its fuse runs out or when it lands on an enemy (its description),
@@ -10012,14 +10012,14 @@ export function initScene(el, api) {
         const blow = (e, again) => {
           if (!again && Math.random() * 100 < (S.dmg?.sum?.['grenade_skill_%_chance_to_explode_twice'] || 0)) later(.3, () => blow(e, true));   // the tree's second activation
           const X = { ...S, self: e };
-          if (CL) { clusterMain(c, S.A); area(c, S.A, X); clusterMinis(S, CL, c, e); } else if (EG) { egBlast(c, S.A); area(c, S.A, X); } else if (FG) { area(c, S.A, X); fgBlast(c, S.A); } else if (OIL) oil(e); else if (GG) { gasBurst(c, S.A); area(c, S.A, X); poisonCloud(S, c, S.A, 'ToxicGrenadeCloudPlayer', 'ToxicGrenadeCloudExplosionPlayer'); } else if (GR) { clusterMini(c, S.A); area(c, S.A, X); } else boom(c, S.A, X);   // Grenade (the Trarthan Cannon's): Cluster Grenade's grenade, its mini grenades' blast (PlayerMeleeGrenadeExplosion)
+          if (CL) { clusterMain(c, S.A); area(c, S.A, X); clusterMinis(S, CL, c, e); } else if (EG) { egBlast(c, S.A); area(c, S.A, X); } else if (FG) { area(c, S.A, X); fgBlast(c, S.A); } else if (OIL) oil(e); else if (GG) { gasBurst(c, S.A); area(c, S.A, X); poisonCloud(S, c, S.A, 'ToxicGrenadeCloudPlayer', 'ToxicGrenadeCloudExplosionPlayer'); } else if (GR) { clusterMini(c, S.A); area(c, S.A, X); } else if (VG) { vgBlast(c, S.A); area(c, S.A, X); const until = time + (S.dmg?.stats?.base_secondary_skill_effect_duration || 0) / 1000; for (const d of inside(c, S.A)) d.enerv = Math.max(d.enerv || 0, until); } else boom(c, S.A, X);   // Grenade (the Trarthan Cannon's): Cluster Grenade's grenade, its mini grenades' blast (PlayerMeleeGrenadeExplosion)
         };
         // its fuse counts from when it is fired (its 0.55 s flight off it); Explosive Fervour: it explodes where it lands
         thing(m, time < me.fervour ? .05 : sh(S).detonate ? Math.max(.05, sh(S).detonate - .55) : /Flash/.test(S.name) ? .7 : SIM.fuse, { r: .25, name: S.name,
-          tick(dt, e) { if (CS) return clusterFuse(m, dt); if (EG) return egFuse(m, dt); if (FG) return fgFuse(m, dt); if (OG) return ogFuse(m, dt); m.userData.glow.scale.setScalar(.7 + Math.sin(e.s * (6 + e.s * 9)) ** 2 * 1.3); },
+          tick(dt, e) { if (CS) return clusterFuse(m, dt); if (EG) return egFuse(m, dt); if (FG) return fgFuse(m, dt); if (OG) return ogFuse(m, dt); if (VG) return vgFuse(m, dt, e); m.userData.glow.scale.setScalar(.7 + Math.sin(e.s * (6 + e.s * 9)) ** 2 * 1.3); },
           touch(by) { if (by.P.detonator && !this.dead) { this.dead = true; say(t('{0} detonates {1}', by.label, S.label), 'fire'); later(.06, () => blow(this)); } },
           end: e => blow(e) });
-      }, { spin: true, trail: OG ? null : CS ? CGR.ember : EG ? EGR.trail : GG ? GGR.smoke : S.el, each: OG ? dt => ogTrail(sm, dt) : null });
+      }, { spin: true, trail: OG ? null : CS ? CGR.ember : EG ? EGR.trail : GG ? GGR.smoke : VG ? VGR.smoke : S.el, each: OG ? dt => ogTrail(sm, dt) : null });
     },
     orb(S) {
       if (S.name === 'Solar Orb' && !S.soAt) return later(SOT.contact / SOT.cast * useTime(S), () => K.orb({ ...S, soAt: true }));
@@ -14825,6 +14825,23 @@ export function initScene(el, api) {
     fx.emit(28, { p: q, r: .2, v: R * 1.5, up: 2.5, life: rnd(.5, 2), size: .05, c: FGR.ember, c2: 'white', k: 2.4, g: 6, drag: 1 });
     fx.emit(Math.min(256, 32 + R * R * 16), { p: { x: c.x, y: .05, z: c.z }, r: R * .3, v: R * 2, up: .2, life: rnd(1, 4.75), size: .05, c: FGR.ember, k: 2.6, drag: 4 });
     for (const d of inside(c, R)) for (let k = 1; k <= 2 * BLIND.time; k++) later(k * .5, () => { if (!d.dead && d.st.blind > 0) fx.glow({ x: d.pos.x + rnd(-.2, .2), y: rnd(.8, 1.5), z: d.pos.z + rnd(-.2, .2) }, .5, 'white', .2, 3); });
+  }
+  // Voltaic Grenade (crossbow_shock_grenade: shock_grenade.ao, explosion.ao; its tutorial video): its grenade glowing
+  // blue (grenade_shock 0.05 / 0.15 / 1) trailing grey smoke (grenadeSmoke.trl, its subsurface 0.25 / 0.25 / 0.28),
+  // small bolts on its fuse for 0.2-0.3 s (grenadeFuse.pet, 0.5 / 0.55 / 1); its explosion (explosion.pet) a ring for
+  // 0.3 s (0.7 / 0.73 / 1), a sphere of light for 0.5 s (0.43 / 0.47 / 1), a flash for 0.15 s, forks of lightning for
+  // 0.25-0.45 s (0.49 / 0.56 / 1) and bolts dropping for 0.15-0.55 s, sparks for 1.5-3 s (1 / 0.91 / 0.91) and a scorch
+  // for 3 s. note: from the video the sphere as wide as its area and violet, the sparks left on the ground; the counts
+  // and sizes are the scene's
+  const VGR = { body: 0x3f6aff, smoke: 0x40404a, fuse: 0x808dff, ring: 0xdadeff, sphere: 0x6c77ff, fork: 0x7c90ff, spark: 0xffe7e7, scorch: 0x0b0a0d };
+  const vgFuse = (m, dt, e) => { m.userData.glow.scale.setScalar(.7 + Math.sin(e.s * (6 + e.s * 9)) ** 2 * 1.3); if (Math.random() < dt * 8) { const p = m.position, a = rnd(TAU); fx.bolt(V(p.x, p.y + .1, p.z), V(p.x + Math.cos(a) * .3, p.y + rnd(.1, .4), p.z + Math.sin(a) * .3), VGR.fuse, rnd(.2, .3), .015, .25); } };
+  function vgBlast(c, R) {
+    const q = { x: c.x, y: R * .45, z: c.z };
+    fx.ring(c, .2, R, VGR.ring, .3, { a: .8 }); fx.ball(q, R * .9, VGR.sphere, .5, .45); fx.glow(q, R * 1.4, VGR.sphere, .15, 2.6);
+    for (let i = 0; i < 10; i++) { const a = rnd(TAU), r = R * rnd(.5, 1); fx.bolt(V(c.x, .6, c.z), V(c.x + Math.cos(a) * r, rnd(.1, R * .8), c.z + Math.sin(a) * r), VGR.fork, rnd(.25, .45), .03, .45); }
+    for (let i = 0; i < 5; i++) { const a = rnd(TAU), r = rnd(R * .8); fx.bolt(V(c.x + Math.cos(a) * r, R, c.z + Math.sin(a) * r), V(c.x + Math.cos(a) * r, 0, c.z + Math.sin(a) * r), VGR.fuse, rnd(.15, .55), .025, .35); }
+    fx.emit(24, { p: { x: c.x, y: .4, z: c.z }, r: R * .3, v: R * 1.5, up: 2, life: rnd(1.5, 3), size: .04, c: VGR.spark, c2: 'white', k: 2.4, g: 6, drag: 1.5 });
+    const sc = fx.decal(c, R * .8, 'patch', VGR.scorch, { dark: true, a: .55 }); later(3, () => sc.remove());
   }
   // its mini grenades (the gem: "a ring of mini Grenades that explode when they come to a stop"): their number, radius
   // and detonation time from their part (the radius with the build's area modifiers as the grenade's own); thrown out in
