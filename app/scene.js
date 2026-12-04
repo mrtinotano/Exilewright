@@ -8601,6 +8601,31 @@ export function initScene(el, api) {
     fx.shatter(c, { n: 5, c: SBO.rock, e: .3, life: [2, 4] });
     fx.disc(c, R * .7, SBO.decal, 2, { tex: 'cracks', a: .5, hold: .6, y: .033 });
   }
+  // Storm Wave (its text, storm_wave.csd): a bolt of lightning through the ground ahead of you, its length its area's
+  // radius, its width its secondary radius either side; each enemy in it hit as it reaches them.
+  // note: its 0.3 s down the whole length is read off its tutorial video (the data has no speed for it); its width grows with its area as its length does
+  // Its look (monk_stormwave): bolts off your staff (chargeWeapon), a blue flash and gust where it strikes the ground
+  // (onact_groundHit), the wave a core of blue light running ahead with bolts, ribbons of lightning, sparks and dark steam
+  // over the ground, a scorch left for 2 s (stormWave.pet)
+  const SWV = { charge: 0x5967ff, flash: 0x748bff, blade: 0x7590ff, core: 0x6483ff, spark: 0x7c89ff, ribbon: 0x828eff, steam: 0x2a2a2e, scorch: 0x3a2418 };
+  function swvWave(S) {
+    const st = S.dmg.stats, c = S.from, R = S.A, W = radOf(S) * R / (st.active_skill_base_area_of_effect_radius / 10), b = { x: c.x + S.dx * R, z: c.z + S.dz * R }, T = .3, h = hand();
+    for (let k = 0; k < 4; k++) fx.bolt(h, V(h.x + rnd(-.4, .4), h.y + rnd(-.4, .4), h.z + rnd(-.4, .4)), SWV.charge, rnd(.075, .45), .03, .3);
+    fx.flash(V(c.x + S.dx * .8, .2, c.z + S.dz * .8), SWV.flash, 2.5, .2, 2.4); fx.ring({ x: c.x + S.dx * .8, z: c.z + S.dz * .8 }, .2, 1.2, SWV.flash, .5, { a: .5, k: 2 });
+    const core = fx.orb(SWV.core, .35); scene.add(core);
+    for (let i = 0; i <= 12; i++) later(T * i / 12, () => {
+      const p = { x: c.x + S.dx * R * i / 12, z: c.z + S.dz * R * i / 12 };
+      core.position.set(p.x, .4, p.z); if (i === 12) later(.1, () => fx.drop(core));
+      fx.bolt(V(p.x, .3, p.z), V(p.x + S.dx * .8 + rnd(-W, W) * .5, rnd(.1, .8), p.z + S.dz * .8 + rnd(-W, W) * .5), SWV.blade, rnd(.115, .4), .05, .4);
+      fx.bolt(V(p.x - S.dz * rnd(-W, W), 1.2, p.z + S.dx * rnd(-W, W)), V(p.x, 0, p.z), SWV.ribbon, rnd(.075, .8) * .5, .03, .3);
+      fx.emit(4, { p: { x: p.x, y: .1, z: p.z }, r: W * .6, v: 1.5, up: .8, life: rnd(.175, .45), size: .04, c: SWV.spark, c2: 'white', k: 2.4, g: 3, drag: 1.5 });
+      fx.emit(1, { p: { x: p.x, y: .2, z: p.z }, r: W * .5, v: .2, up: .3, life: rnd(1, 1.5), size: .6, grow: 1.6, c: SWV.steam, smoke: true, a: .3, drag: 1 });
+      fx.disc(p, W * .8, SWV.scorch, 2, { tex: 'cracks', a: .5, hold: .6, y: .031 });
+    });
+    for (const d of dummies) if (!d.dead && segDist(d.pos, c, b) <= W + SIM.body) later(dist(d.pos, c) / R * T, () => { if (!d.dead) hit(d, S); });
+    later(T / 2, () => touch({ x: (c.x + b.x) / 2, z: (c.z + b.z) / 2 }, R / 2, S));
+    shake = Math.max(shake, .25);
+  }
   function shcCharge(S) {
     const st = S.dmg.stats;
     if (!me.shch) { me.shch = { from: time, run: 0, min: st.base_minimum_channel_time_ms / 1000, step: 0, ux: S.dx, uz: S.dz }; const q = shcFront(); fx.flash(q, SHC.flash, 4, .1, 3); fx.glow(q, .5, SHC.flash, .1, 2.6); }
@@ -9949,6 +9974,7 @@ export function initScene(el, api) {
       if (X) ground('burning', { x: c.x + S.dx * R * .6, z: c.z + S.dz * R * .6 }, radOf(X), X.dmg.shape?.duration || GROUND_TIME.burning, X);
     },
     wave(S) {
+      if (S.name === 'Storm Wave') return swvWave(S);
       const R = S.A, c = S.from;
       if (R > 3) {   // one long wave from you
         const b = { x: c.x + S.dx * R, z: c.z + S.dz * R };
