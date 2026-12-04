@@ -11845,11 +11845,11 @@ export function initScene(el, api) {
   K.tbell = S => {
     if (!S.landed) { const T = TB_CONTACT * useTime(S), h = hand(); fx.glow(h, .5, TBL.glow, T, 2); fx.emit(12, { p: h, r: .2, v: .3, up: .4, life: rnd(1, 2), size: .03, c: TBL.ember, c2: TBL.gold, k: 2.4, drag: 1 }); later(T, () => K.tbell({ ...S, landed: true })); return; }   // your staff aglow until its blow (weaponGlow, weaponSurge)
     const st = S.dmg.stats, X = partOf(S, 'TempestBellShockwavePlayer'), xs = X?.dmg?.stats || {}, c = { x: S.at.x, z: S.at.z }, ail = new Set();
-    tbSummon(c); tbWave(c, S.A, []); area(c, S.A, S); limit(o => o.tbell, st.base_number_of_tempest_bells_allowed);
+    tbSummon(c); tbWave(c, S.A, new Set()); area(c, S.A, S); limit(o => o.tbell, st.base_number_of_tempest_bells_allowed);
     const g = holder(c), m = new THREE.Mesh(BELL, new THREE.MeshStandardMaterial({ color: TBL.bronze, emissive: TBL.glow, emissiveIntensity: 0, metalness: .6, roughness: .45, side: THREE.DoubleSide })); m.scale.setScalar(3); g.add(m);
     const far = (xs.bell_distance_limit_for_recall || 0) / 10;
     let hits = 0, next = 0, rung = -9;
-    const gone = e => { if (e.recalled) tbRecall(c); else tbShatter(c); };
+    const gone = e => (e.recalled ? tbRecall : tbShatter)(c);
     const e = thing(g, durOf(S), { name: S.name, tbell: true, r: .8, end: gone,
       tick(dt, e) {
         const k = Math.min(1, e.s / .2); m.position.y = (1 - k) * 2.5;   // dropped onto the ground
@@ -11863,7 +11863,7 @@ export function initScene(el, api) {
       touch(by) {
         if (!X || by.name === S.name || time < next) return; next = time + xs.bell_shockwave_cooldown_ms / 1000;
         for (const el of ['fire', 'cold', 'lightning']) if (by.els.includes(el)) ail.add(el);
-        rung = time; tbWave(c, X.A, [...ail]); area(c, X.A, { ...X, self: e, mult: X.mult * (1 + (st['tempest_bell_damage_+%_final_per_time_hit'] || 0) * hits / 100), gains: [...ail].map(el => ({ el, pct: xs['tempest_bell_physical_damage_%_as_elemental_per_ailment'] })) }, { soft: true });   // its quality's more per hit it has taken
+        rung = time; tbWave(c, X.A, ail); area(c, X.A, { ...X, self: e, mult: X.mult * (1 + (st['tempest_bell_damage_+%_final_per_time_hit'] || 0) * hits / 100), gains: [...ail].map(el => ({ el, pct: xs['tempest_bell_physical_damage_%_as_elemental_per_ailment'] })) }, { soft: true });   // its quality's more per hit it has taken
         if (++hits >= st.bell_hit_limit + lasts(S)) { e.dead = true; gone(e); }
       } });
   };
@@ -11892,9 +11892,9 @@ export function initScene(el, api) {
     fx.ring(c, .3, R, TBL.ring, .4, { a: .8, y: .4 }); fx.ring(c, .2, R, TBL.area, .65, { a: .5, y: .1 }); fx.disc(c, R, TBL.area, .3, { a: .12 });
     fx.emit(Math.round(10 + R * 6), { p: { x: c.x, y: .2, z: c.z }, r: R * .9, v: .5, up: .3, life: 3, size: .5, grow: 1.8, c: TBL.dust, smoke: true, a: .25, drag: 1.5 });
     fx.ring(c, .5, R * .6, 'white', .14, { a: .5, y: .8 });
-    if (els.includes('fire')) { fx.ring(c, .3, R, TBL.flame, .8, { a: .7, y: .3 }); fx.emit(30, { p: { x: c.x, y: .3, z: c.z }, r: R * .8, v: .4, up: 1, life: rnd(.75, 3), size: .04, c: TBL.flame, c2: TBL.fire, k: 2.4, drag: 1 }); }
-    if (els.includes('cold')) { fx.emit(24, { p: { x: c.x, y: .8, z: c.z }, r: .3, v: R * 3, up: .5, life: rnd(.1, .3), size: .06, c: TBL.ice, c2: 'white', k: 2.4, drag: 2 }); fx.emit(30, { p: { x: c.x, y: 1.5, z: c.z }, r: R * .8, v: .2, up: -.3, life: rnd(1.5, 4), size: .05, c: TBL.snow, k: 2, drag: 1 }); }
-    if (els.includes('lightning')) { fx.ring(c, .3, R, TBL.shock, .25, { a: .8, y: .5 }); for (let i = 0; i < 5; i++) { const a = rnd(TAU), r = rnd(.5, R); fx.bolt(V(c.x, 1, c.z), V(c.x + Math.cos(a) * r, .2, c.z + Math.sin(a) * r), TBL.shock, rnd(.1, .45), .04, 0); } }
+    if (els.has('fire')) { fx.ring(c, .3, R, TBL.flame, .8, { a: .7, y: .3 }); fx.emit(30, { p: { x: c.x, y: .3, z: c.z }, r: R * .8, v: .4, up: 1, life: rnd(.75, 3), size: .04, c: TBL.flame, c2: TBL.fire, k: 2.4, drag: 1 }); }
+    if (els.has('cold')) { fx.emit(24, { p: { x: c.x, y: .8, z: c.z }, r: .3, v: R * 3, up: .5, life: rnd(.1, .3), size: .06, c: TBL.ice, c2: 'white', k: 2.4, drag: 2 }); fx.emit(30, { p: { x: c.x, y: 1.5, z: c.z }, r: R * .8, v: .2, up: -.3, life: rnd(1.5, 4), size: .05, c: TBL.snow, k: 2, drag: 1 }); }
+    if (els.has('lightning')) { fx.ring(c, .3, R, TBL.shock, .25, { a: .8, y: .5 }); for (let i = 0; i < 5; i++) { const a = rnd(TAU), r = rnd(.5, R); fx.bolt(V(c.x, 1, c.z), V(c.x + Math.cos(a) * r, .2, c.z + Math.sin(a) * r), TBL.shock, rnd(.1, .45), .04, 0); } }
   }
   function tbShatter(c) {
     const q = { x: c.x, y: .9, z: c.z };
@@ -11904,8 +11904,8 @@ export function initScene(el, api) {
     fx.ball(q, .8, TBL.hot, .35, 1.5);
   }
   function tbRecall(c) {
-    const h = hand(), q = V(c.x, 1, c.z);
-    fx.streak(q, V(h.x, h.y, h.z), TBL.star, .3, .03, .6);
+    const q = V(c.x, 1, c.z);
+    fx.streak(q, hand(), TBL.star, .3, .03, .6);
     fx.emit(16, { p: q, r: .4, v: .5, up: .5, life: rnd(1, 2), size: .04, c: TBL.star, c2: 'white', k: 2.4, drag: 1 });
   }
   // Disengage's look (spear_disengage; its tutorial video). Its cone (area.ao, not scaled by its radius): 16 spikes
