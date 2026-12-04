@@ -10607,7 +10607,7 @@ export function initScene(el, api) {
       // Ice-Tipped Arrows: its number of your next projectile attacks are empowered, for its duration (icetip)
       const IT = partOf(S, 'IceTippedArrowsIceFragmentPlayer');
       if (IT) { itaReady(); const uses = S.dmg.stats.shearing_bolts_number_of_empowered_attacks; empower = empower.filter(e => e.type !== 'icetip'); empower.push({ type: 'icetip', label: S.label, name: S.name, el: 'cold', uses, s: durOf(S), X: IT, cv: S.dmg.stats['shearing_bolts_non_skill_base_physical_damage_%_to_convert_to_cold'] }); say(t('{0} active', S.label) + ` ×${uses}`, 'cold'); }
-      else if (P.repeats) { const st = S.dmg?.stats || {}, U = st.staff_unleash_number_of_seals_for_next_skill, n = U || (st.empower_barrage_base_number_of_barrage_repeats ?? 2) + (st.empower_barrage_number_of_barrage_repeats_per_frenzy_charge ?? 1) * S.spent;
+      else if (P.repeats) { const st = S.dmg?.stats || {}, n = st.staff_unleash_number_of_seals_for_next_skill || (st.empower_barrage_base_number_of_barrage_repeats ?? 2) + (st.empower_barrage_number_of_barrage_repeats_per_frenzy_charge ?? 1) * S.spent;
         empower = empower.filter(e => e.type !== 'repeat'); empower.push({ type: 'repeat', flag: P.repeats, n, charged: S.spent > 0, less: st['empower_barrage_damage_-%_final_with_repeated_projectiles'] || 0, cd: st['empower_barrage_cooldown_%_of_attack_time'] ?? st['staff_unleash_cooldown_%_of_cast_time'], max: st.empowered_barrage_maximum_cooldown_ms / 1000, label: S.label, name: S.name, s: sh(S).duration || 12 }); say(t('{0}: your next skill repeats {1} times', S.label, n), 'gold'); }
       else if (P.empowers && P.els.length) { empower = empower.filter(e => e.type !== 'infuse'); empower.push({ type: 'infuse', el: P.els[0], label: S.label, name: S.name, s: 12 }); say(t('{0}: your next attack gains {1}', S.label, t(cap(P.els[0]))), P.els[0]); }
       else { setBuff({ label: S.label, name: S.name, c: css(S.el), s: P.dur || 6 }); say(t('{0} active', S.label), S.el); }
@@ -13980,8 +13980,8 @@ export function initScene(el, api) {
   function unlOrbs() {
     const c = player.chest.getWorldPosition(V());
     for (let i = 0; i < 3; i++) {
-      const a = time * TAU / 2 + i * TAU / 3, y = i * TAU / 3, r = .6, x0 = Math.cos(a) * r, h = Math.sin(a) * r * Math.sin(Math.PI / 6), z0 = Math.sin(a) * r * Math.cos(Math.PI / 6);
-      const q = { x: c.x + x0 * Math.cos(y) - z0 * Math.sin(y), y: c.y + h, z: c.z + x0 * Math.sin(y) + z0 * Math.cos(y) };
+      const a = time * TAU / 2 + i * TAU / 3, cy = Math.cos(i * TAU / 3), sy = Math.sin(i * TAU / 3), x0 = Math.cos(a) * .6, z0 = Math.sin(a) * .6;
+      const q = { x: c.x + x0 * cy - z0 * .866 * sy, y: c.y + z0 * .5, z: c.z + x0 * sy + z0 * .866 * cy };   // tilted 30 degrees
       fx.emit(1, { p: q, v: 0, life: .15, size: .16, c: UNL.tip, c2: 'white', k: 2.6 });
       fx.emit(1, { p: q, v: 0, life: .35, size: .08, c: UNL.trail, k: 2 });
     }
