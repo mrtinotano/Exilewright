@@ -6908,7 +6908,7 @@ export function initScene(el, api) {
     const SV = !!o.once; if (SV) tint(m, (S.spent ? SVV.frenzy : SVV.base).arrow);
     const SGW = S.name === 'Staggering Palm'; if (SGW) { tint(m, SPG.ball); m.scale.setScalar(2); }   // its ball of wind
     const VMS = S.name === 'Verisium Manifestations'; if (VMS) tint(m, VMC.orb);   // a Verisium Manifestation's orb
-    const STW = S.name === 'Spear Throw'; if (STW) { const w = player.weapon(); if (w) { m.clear(); m.add(w); } }
+    const WL = S.name === 'Whirlwind Lance', STW = S.name === 'Spear Throw' || WL; if (STW) { const w = player.weapon(); if (w) { m.clear(); m.add(w); } }
     const LS = S.name === 'Lightning Spear'; if (LS) { tint(m, LSP.core); m.scale.set(.9, .9, 2.4); if (!S.src && !o.forked && !o.split && !o.back) lsSurge(S.spent); }
     const SPK = !!S.sparkHits; if (SPK) { tint(m, SPKC.bolt); m.scale.setScalar(rnd(.85, 2.35) * .15); m.position.y = SPKC.y; }   // Spark (spkFly)
     const SPL = SPK && Math.min(rnd(1, 4.55), spd * .5), SPW = SPK && (S.dmg.stats.spark_pathing_width_bounds || 0) / 20, A0 = a0, F0 = { x: from.x, z: from.z };
@@ -7043,6 +7043,7 @@ export function initScene(el, api) {
         else if (SPK) { if (dist(xp, m.position) >= .4) { spkFly(xp, m.position, SPL / spd); xp = m.position.clone(); } }
         else if (LA || STC) { fx.bolt(xp.clone(), m.position.clone(), LAR.light, rnd(.25, .75), .05, .25); xp = m.position.clone(); }
         else if (LS) { lsFly(xp, m.position, cur.spent); xp = m.position.clone(); }
+        else if (WL) { wlFly(xp, m.position, dt); xp = m.position.clone(); }
         else if (STW) { stFly(xp, m.position, dt); xp = m.position.clone(); }
         else if (SV) { svFly(xp, m.position, cur.spent); xp = m.position.clone(); }
         else if (VMS) { fx.strip(xp, m.position, .06, VMC.trail, .3, { a: .8, k: 2.2, y: m.position.y }); fx.emit(1, { p: m.position, r: .05, v: .2, life: rnd(.25, 1.25), size: .03, c: VMC.smoke, c2: 'white', k: 2.4, drag: 2 }); xp = m.position.clone(); }
@@ -9753,6 +9754,21 @@ export function initScene(el, api) {
     const l = dist(a, b) || 1, dx = (b.x - a.x) / l, dz = (b.z - a.z) / l;
     if (Math.random() < dt * 26.5) { const k = rnd(.2, .9), q = V(b.x - dx * k, b.y + rnd(-.05, .05), b.z - dz * k); fx.streak(q, V(q.x - dx * .3, q.y, q.z - dz * .3), Math.random() < .3 ? STC.hot : STC.streak, .18, .012, .3); }
   }
+  // Whirlwind Lance's spear in flight (spear_windstorm_lance projectile.ao): your spear (its aux_spear_attach) in a head
+  // of wind (wind_head 0.6 / 0.57 / 0.54), ribbons of wind trailing it for 1 s (proj_ribbons 0.5 / 0.44 / 0.4) and wind
+  // swirling round it for 0.75-1 s (proj_grdWind 0.8 / 0.8 / 0.8); where it lands (impact.pet) a wave for 0.1-0.23 s, a
+  // shimmering ring for 0.2 s, smoke for 0.5-0.8 s. note: their sizes and counts the scene's
+  const WLC = { head: 0xfff8f3, ribbon: 0xfff2e7, wind: 0xffffff };
+  function wlFly(a, b, dt) {
+    fx.strip(a, b, .12, WLC.ribbon, 1, { a: .5, k: 1.6, y: b.y });
+    fx.emit(1, { p: b, r: .05, v: .2, life: .1, size: .25, c: WLC.head, c2: 'white', k: 1.8 });
+    if (Math.random() < dt * 30) { const t = rnd(TAU); fx.emit(1, { p: V(b.x + Math.cos(t) * .2, b.y + Math.sin(t) * .2, b.z), v: .4, life: rnd(.75, 1), size: .3, grow: 1.6, c: WLC.wind, smoke: true, a: .2, drag: 2 }); }
+  }
+  function wlLand(c) {
+    const q = { x: c.x, y: .3, z: c.z };
+    fx.ball(q, .6, WLC.head, rnd(.1, .23), 1.4); fx.ring(c, .2, 1.2, WLC.wind, .2, { a: .6 });
+    fx.emit(8, { p: q, r: .3, v: 1.5, up: .5, life: rnd(.5, .8), size: .4, grow: 1.6, c: WLC.ribbon, smoke: true, a: .25, drag: 2 });
+  }
   function stBlast(S, p) {
     const X = partOf(S, 'SpearThrowFrenzyChargePlayer'); if (!X) return;
     const R = X.A, q = { x: p.x, y: 1, z: p.z };
@@ -9895,7 +9911,8 @@ export function initScene(el, api) {
       // a repeat (Barrage) is thrown after the first, its charge the first's
       if (S.name === 'Lightning Spear' && !S.src && !S.thrown) { const T = GL_CONTACT * useTime(S); if (!S.rk) lsCharge(T); later(T, () => K.projectile({ ...S, thrown: true, from: { x: pp.x, z: pp.z } })); return; }
       if (S.name === 'Spiral Volley' && !S.src) return svVolley(S);
-      if (S.name === 'Spear Throw' && !S.src && !S.thrown) { const w = useTime(S); later(GL_CONTACT * w, () => { player.showWeapon(false); later((STC.back / STC.len - GL_CONTACT) * w, () => player.showWeapon(true)); K.projectile({ ...S, thrown: true, from: { x: pp.x, z: pp.z } }); }); return; }
+      if ((S.name === 'Spear Throw' || S.name === 'Whirlwind Lance') && !S.src && !S.thrown) { const w = useTime(S);   // Whirlwind Lance: thrown as Spear Throw (windstorm_lance.atl, spear_throw_base's)
+         later(GL_CONTACT * w, () => { player.showWeapon(false); later((STC.back / STC.len - GL_CONTACT) * w, () => player.showWeapon(true)); K.projectile({ ...S, thrown: true, from: { x: pp.x, z: pp.z } }); }); return; }
       if (S.name === 'Glacial Lance' && !S.src && !S.thrown) { const T = GL_CONTACT * useTime(S); if (!S.rk) glCharge(T); later(T, () => K.projectile({ ...S, thrown: true, from: { x: pp.x, z: pp.z } })); return; }
       // Spark: its sparks at its cast's contact (spark.atl GP_spark_base_01: 0.425 s of its 0.7; with a Cold Infusion
       // spark_infused.atl: 0.481 s, its lock_cancelling's end 0.66 taken as its length), from where you are then
@@ -9906,7 +9923,7 @@ export function initScene(el, api) {
       if (X && X.dmg.stats.base_number_of_projectiles) S = { ...X, circle: true };
       if (SPH) S = { ...S, sparkHits: { set: new Set(), t0: time, every: SPH / 1000 } };
       { const SS = S.P.spell && !S.src && S.dmg?.sum, WS = SS?.['spell_skill_%_chance_to_fire_8_additional_projectiles_in_nova_per_wildshard_stack'], N = SS && (SS.spell_projectile_skills_fire_X_additional_projectiles_in_a_circle || (Math.random() * 100 < (SS['spell_skill_%_chance_to_fire_8_additional_projectiles_in_nova'] || 0) + (WS ? WS * (me.wildshard || 0) : 0) ? 8 : 0)); if (N) { S = { ...S, circle: true, addProj: (S.addProj || 0) + N }; if (WS) me.wildshard = 0; } }   // Sire of Shards, Seed of Cataclysm: spells' additional projectiles in a circle; Sione's Temper: its chance per Wildshard, all lost on the circle
-      const n = S.P.single || S.P.fixed ? 1 : (sh(S).projectiles || S.P.count || 1) + (S.name === 'Spear Throw' ? 0 : S.spent * 2) + (S.addProj || 0) + moreProj(S), a0 = Math.atan2(S.dx, S.dz), spread = S.circle ? TAU / n : S.P.wander ? .45 : .13, h = hand();
+      const n = S.P.single || S.P.fixed ? 1 : (sh(S).projectiles || S.P.count || 1) + (S.name === 'Spear Throw' || S.name === 'Whirlwind Lance' ? 0 : S.spent * 2) + (S.addProj || 0) + moreProj(S), a0 = Math.atan2(S.dx, S.dz), spread = S.circle ? TAU / n : S.P.wander ? .45 : .13, h = hand();
       // a scatter (Fragmentation Rounds): each projectile's direction off the aim by a normal distribution of its standard
       // deviation, its speed varying by its % either way and its range by its distance variance. note: the variances read
       // as a % either way, evenly
@@ -9928,7 +9945,7 @@ export function initScene(el, api) {
         shoot(S, S.from, Math.sin(a), Math.cos(a), { speed: (S.G.speed || SIM.projSpeed) * (S.dmg?.projSpeed || 1) * vs, range: R0 * vr });
       }
       const CB = partOf(S, 'CoilingBoltsChaosPlayer'); if (CB) shoot(CB, S.from, Math.sin(a0 + spread), Math.cos(a0 + spread));   // Coiling Bolts: its Chaos projectile, fired with its Physical one
-      if (!['Armour Piercing Rounds', 'Crossbow Shot', 'Explosive Shot', 'Fragmentation Rounds', 'Galvanic Shards', 'High Velocity Rounds', 'Bow Shot', 'Phantasmal Arrow', 'Plasma Blast', 'Spear Throw'].includes(S.name)) fx.glow(h, .9, S.el, .2);   // its own muzzle flash (aprMuzzle, xbMuzzle); Bow Shot's arrow and Spear Throw's spear have none (arrow_base, SpearThrow), Phantasmal Arrow its surge
+      if (!['Armour Piercing Rounds', 'Crossbow Shot', 'Explosive Shot', 'Fragmentation Rounds', 'Galvanic Shards', 'High Velocity Rounds', 'Bow Shot', 'Phantasmal Arrow', 'Plasma Blast', 'Spear Throw', 'Whirlwind Lance'].includes(S.name)) fx.glow(h, .9, S.el, .2);   // its own muzzle flash (aprMuzzle, xbMuzzle); Bow Shot's arrow and Spear Throw's spear have none (arrow_base, SpearThrow), Phantasmal Arrow its surge
     },
     chain(S) {
       const d = near(S.at, SIM.snap) || near(S.at, 6, e => dist(e.pos, S.from) <= SIM.castRange), h = hand(), n = (sh(S).chains || 0) + (S.addChains || 0);   // Arc's chains from a Lightning Infusion
@@ -11477,7 +11494,7 @@ export function initScene(el, api) {
         } });
       whirlSpawn(to, e.R());
     };
-    if (lance) later(dist(pp, c) / (S.G?.speed || SIM.projSpeed), make); else make();
+    if (lance) later(GL_CONTACT * useTime(S) + dist(pp, c) / (S.G?.speed || SIM.projSpeed), () => { wlLand(c); make(); }); else make();   // as the spear lands, thrown at its contact
   }
   // A Whirlwind's look (spear_whirlingslash: whirlwindslash_wind_01-04.pet, from its stage; the user's video of the game):
   // blades of wind whirling round it flat on the ground (whirlwindBase's torus fragments for 0.15-0.25 s each: 1 / 0.88 /
