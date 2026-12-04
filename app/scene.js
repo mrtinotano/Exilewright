@@ -181,7 +181,7 @@ export function initScene(el, api) {
     if (l) { l.n += n; l.x++; l.at = time; return; }
     clog.push({ k, src, tgt, n, c, x: 1, at: time }); if (clog.length > 150) clog.shift();
   };
-  const logEl = div('s-log'), lifeEl = div('s-life'), manaEl = div('s-mana'), bar = div('s-bar'), toastEl = div('s-toast'), trinEl = div('s-trin');
+  const logEl = div('s-log'), lifeEl = div('s-life'), manaEl = div('s-mana'), bar = div('s-bar'), toastEl = div('s-toast');
   const pickEl = div('s-pick'); pickEl.hidden = true;
   const tgtEl = div('s-target');
   const shown = new Map(), put = (node, html) => { if (shown.get(node) !== html) { shown.set(node, html); node.innerHTML = html; } };
@@ -10084,7 +10084,7 @@ export function initScene(el, api) {
       else { if (S.name === 'Pounce') pnTakeoff(from); move = { from, to, k: 0, dur: P.jump ? .45 : .22, h: P.jump ? 2.6 : 0, S, land, seen: new Set() }; }
     },
     nova(S) {
-      const P = S.P; let c = S.src && !S.here ? S.at : S.from;   // here: cast as by hand where it stands (an Abyssal Apparition)
+      const P = S.P; let c = S.src && !S.here || S.casc ? S.at : S.from;   // here: cast as by hand where it stands (an Abyssal Apparition); casc: a cascade of it, at its own spot
       if (S.dmg?.stats?.flameblast_maximum_stages && !S.src) c = soAt(S.at || cursor) || c;   // Flameblast: centred on a Solar Orb it targets
       if (P.from) { const q = objs.find(o => o.proj && o.name === P.from && !o.dead); if (q) { c = { x: q.pos.x, z: q.pos.z }; say(t('{0} erupts from {1}', S.label, labelOf(P.from)), S.el); } }
       // Ice Nova consuming a Cold Infusion: its Cold-Infused statset for the whole nova (its explosion): its damage its own
@@ -11628,10 +11628,40 @@ export function initScene(el, api) {
   }
   // Triskelion Cascade: your next Cascadable spell is empowered (its less damage and area), centred on you, for its duration
   // and its share of the empowered spell's cast time is added to its cooldown (use(): lengthen)
+  // (its maximum buff duration: the orbs below take it away). Its look (runicsupports/triskelioncascade; no tutorial
+  // video): cast, a rune on the ground for 1.25 s (ground_rune 0.13 / 0.41 / 1), a ring wave for 2 s (0.42 / 0.88 / 1),
+  // a surge wave for 0.25 s (0.23 / 0.51 / 1.91), wisps spiralling up for 1.5-2.5 s and rune embers for 0.5-1.5 s
+  // (0.42 / 1 / 3.63); while it lasts three orbs spin round you (cascade_buff.ao, orbs.amd: orb_tip 0.13 / 0.41 / 1)
+  // trailing light (orb_trail 0.07 / 0.37 / 1) and shedding floating runes for 2-6 s; the spell it empowers sets them
+  // off (orb_cast): a blur for 0.4 s, strings for 0.3-0.825 s (0.42 / 0.88 / 1), a break wave for 0.15 s (0.7 / 3.16 /
+  // 7) and a flash for 0.1 s. note: where ground.pet and surge.pet play is not in the data (here: its cast); the orbs'
+  // distance and speed, the counts and sizes are the scene's
+  const TRISK = { tip: 0x65acff, trail: 0x4ca4ff, wave: 0xadf2ff, ember: 0x608fff, surge: 0x608dff, brk: 0x59b3ff };
+  function triskCast(c) {
+    const p = { x: c.x, y: .2, z: c.z }, D = fx.decal(c, 1.4, 'rune', TRISK.tip, { a: .8, k: 1.8, spin: .6 }); later(1.25, () => D.remove());
+    fx.ring(c, .2, 2.4, TRISK.wave, 2, { a: .35 }); fx.ring(c, .2, 1.6, TRISK.surge, .25, { a: .6 });
+    for (let i = 0; i < 10; i++) { const a = i * TAU / 10, r = rnd(.3, .7); fx.emit(1, { p: { x: c.x + Math.sin(a) * r, y: .1, z: c.z + Math.cos(a) * r }, dir: V(Math.cos(a) * 1.2, 1.4, -Math.sin(a) * 1.2), life: rnd(1.5, 2.5), size: .12, c: TRISK.wave, k: 1.6, drag: .8 }); }
+    fx.emit(14, { p, r: .6, v: .6, up: 1.5, life: rnd(.5, 1.5), size: .05, c: TRISK.ember, c2: 'white', k: 2.4, drag: 1 });
+  }
+  function triskBurst(c) {
+    const q = { x: c.x, y: 1.1, z: c.z };
+    fx.ball(q, .9, TRISK.wave, .4, 1.6); fx.glow(q, 1.6, 'white', .1, 2); fx.ring(c, .2, 1.8, TRISK.brk, .15, { a: .7 });
+    fx.emit(16, { p: q, r: .2, v: 5, up: .5, life: rnd(.3, .825), size: .07, c: TRISK.wave, c2: 'white', k: 2.4, drag: 2.5 });
+  }
   K.triskelion = S => {
     const st = S.dmg?.stats || {}; empower = empower.filter(e => e.type !== 'trisk');
-    empower.push({ type: 'trisk', n: st.number_of_triskelion_cascades_for_next_skill, mult: 1 + st['triskelion_cascade_next_skill_damage_+%_final'] / 100, area: Math.sqrt(1 + st['triskelion_cascade_next_skill_area_of_effect_+%_final'] / 100), cd: st['triskelion_cascade_cooldown_%_of_cast_time'] || 0, label: S.label, name: S.name, s: durOf(S) });
-    fx.ring(pp, .3, 1.8, 'fire', .45); say(t('{0} active', S.label), 'fire');
+    const E = { type: 'trisk', n: st.number_of_triskelion_cascades_for_next_skill, mult: 1 + st['triskelion_cascade_next_skill_damage_+%_final'] / 100, area: Math.sqrt(1 + st['triskelion_cascade_next_skill_area_of_effect_+%_final'] / 100), cd: st['triskelion_cascade_cooldown_%_of_cast_time'] || 0, label: S.label, name: S.name };
+    empower.push(E); triskCast(pp); say(t('{0} active', S.label), 'lightning');
+    const g = new THREE.Group(), orbs = [0, 1, 2].map(() => g.add(fx.orb(TRISK.tip, .07)).children.at(-1)), w = new THREE.Vector3();
+    thing(g, durOf(S), { name: S.name,
+      tick(dt, e) {
+        if (!empower.includes(E)) { e.dead = true; return; }   // set off by the spell it empowers
+        g.position.set(pp.x, 1.1, pp.z);
+        orbs.forEach((o, i) => { const a = e.s * TAU / 1.2 + i * TAU / 3; o.position.set(Math.sin(a) * .7, Math.sin(e.s * 3 + i * 2) * .12, Math.cos(a) * .7); o.getWorldPosition(w);
+          fx.emit(1, { p: w, v: 0, life: .25, size: .06, c: TRISK.trail, k: 1.6 });
+          if (Math.random() < dt * 2) fx.emit(1, { p: w, r: .1, v: .1, up: .25, life: rnd(2, 6), size: .04, c: TRISK.trail, c2: 'white', k: 2, drag: 1 }); });
+      },
+      end: () => { empower = empower.filter(x => x !== E); } });
   };
   // Hollow Focus: while it is on, a bell appears near you every its interval, up to its most, lasting its secondary
   // duration, brought back near you past its recall distance. Your hits on one set off its shockwave around it (at most
@@ -14505,7 +14535,7 @@ export function initScene(el, api) {
         else if (E.type === 'break' && P.attack && hits) { S.breakAdd = E.n; if (spendEmp(E)) empower.splice(k, 1); }
         else if (E.type === 'echo' && P.attack && P.slams && hits) { S.echo = E.label; S.echoN = E.slam; S.echoX = E.slamX; scProc(); if (spendEmp(E)) empower.splice(k, 1); }   // Seismic Cry: its Slams only
         else if (E.type === 'repeat' && P[E.flag]) { S.rep = E.n + (S.P.attack && sheet().lioneye && !inside(pp, sheet().overgrow.r).length ? sheet().lioneye : 0); S.repBy = E.label; S.repX = 1 - E.less / 100; S.barrage = E.name === 'Barrage'; empower.splice(k, 1); lengthen(E, S); }
-        else if (E.type === 'trisk' && P.spell && api.info(S.g).gem?.types?.includes('Cascadable')) { S.trisk = E; S.at = { x: pp.x, z: pp.z }; S.mult *= E.mult; S.A *= E.area; empower.splice(k, 1);
+        else if (E.type === 'trisk' && P.spell && api.info(S.g).gem?.types?.includes('Cascadable')) { S.trisk = E; S.at = { x: pp.x, z: pp.z }; S.mult *= E.mult; S.A *= E.area; empower.splice(k, 1); triskBurst(pp);
           lengthen(E, S); say(`${E.label}: ${S.label}`, 'fire'); }
         else if (E.type === 'fate' && !auto && S.name === E.spell) { S.mult *= E.mult; empower.splice(k, 1); say(`${E.label}: ${S.label}`, FATE); fx.glow({ x: pp.x, y: 1.2, z: pp.z }, 2.4, FATE, .6, 2.4); fx.ring(pp, .3, 1.5, FATE, .5); fx.emit(20, { p: { x: pp.x, y: .3, z: pp.z }, r: .4, h: 1.4, up: 1.4, life: .7, size: .14, c: FATE, c2: 'white', k: 1.8, drag: 1.5 }); }
         else if (E.type === 'mantra' && P.attack && P.melee && hits) { S.mantra = E; modCharge(); if (spendEmp(E)) empower.splice(k, 1); }
@@ -14813,7 +14843,7 @@ export function initScene(el, api) {
     if (S.P.spell && !auto && sheet().duskVigil && S.name !== 'Ember Fusillade') { const j = byName('Ember Fusillade'); if (j >= 0) later(.05, () => use(j, { src: 'meta' })); }
     if (S.echo) for (let k = 1; k <= S.echoN; k++) later(.42 * k, () => { say(t('Aftershock of {0} ({1})', S.label, S.echo), 'gold'); shake = Math.max(shake, .25); run({ ...S, mult: S.mult * S.echoX, echo: null, spent: 0 }); });
     // Triskelion Cascade: the empowered spell cascades from you to its areas along three arms, its number on each
-    if (S.trisk) for (let a = 0; a < 3; a++) for (let k = 1; k <= S.trisk.n; k++) { const q = a * TAU / 3 + facing, r = S.A * 2 * k; later(k * .12, () => run({ ...S, trisk: null, at: { x: pp.x + Math.sin(q) * r, z: pp.z + Math.cos(q) * r } })); }
+    if (S.trisk) for (let a = 0; a < 3; a++) for (let k = 1; k <= S.trisk.n; k++) { const q = a * TAU / 3 + facing, r = S.A * 2 * k; later(k * .12, () => run({ ...S, trisk: null, casc: true, at: { x: pp.x + Math.sin(q) * r, z: pp.z + Math.cos(q) * r } })); }
     // Jagged Ground: a slam consumes its Endurance Charges for Jagged Ground in its area for its duration
     const JG = !auto && P.slams && su?.support_consume_X_endurance_charges_on_use;
     if (JG && charges.endurance >= JG) { charges.endurance -= JG; chargesSpent(JG, 'endurance'); later(.12, () => ground('jagged', S.at, S.A, su.support_jagged_ground_base_duration_ms / 1000, S)); }
@@ -14828,7 +14858,7 @@ export function initScene(el, api) {
     if (SE) for (let k = 1; k <= SE; k++) later(.25 * k, () => run({ ...S, A: S.A * Math.sqrt(1 + (S.dmg.sum['echoed_spell_area_of_effect_+%'] || 0) / 100) }));
     // Spell Cascade: the spell also lands on either side of its target along a random axis, its number on each side, in its smaller area
     const SC = S.dmg?.sum?.support_spell_cascade_number_of_cascades_per_side;
-    if (SC) { const q = Math.random() * TAU, A = S.A * Math.sqrt(1 + S.dmg.sum['support_spell_cascade_area_of_effect_+%_for_cascade'] / 100); for (const sd of [1, -1]) for (let k = 1; k <= SC; k++) { const r = sd * (S.A + A * (2 * k - 1)); later(k * .12, () => run({ ...S, A, at: { x: S.at.x + Math.sin(q) * r, z: S.at.z + Math.cos(q) * r } })); } }
+    if (SC) { const q = Math.random() * TAU, A = S.A * Math.sqrt(1 + S.dmg.sum['support_spell_cascade_area_of_effect_+%_for_cascade'] / 100); for (const sd of [1, -1]) for (let k = 1; k <= SC; k++) { const r = sd * (S.A + A * (2 * k - 1)); later(k * .12, () => run({ ...S, A, casc: true, at: { x: S.at.x + Math.sin(q) * r, z: S.at.z + Math.cos(q) * r } })); } }
     // Chronomancer's Now and Again: a repeatable (Unleashable) spell you use yourself its chance to Repeat once, a Cascadable
     // one its chance to Echo once (as Spell Echo's)
     const NA = !auto && S.P.spell && S.dmg?.sum, NT = NA && S.g && api.info(S.g).gem?.types || [];
@@ -15367,7 +15397,7 @@ export function initScene(el, api) {
       const poor = B && me.maxM && !tog[g.name] && !sheet().flame && costOf(B).cost > me.mana;   // not enough mana for it: greyed, as in the game
       return `<button class="s-slot${i === sel ? ' on' : ''}${tog[g.name] ? ' act' : ''}${GN && gl < GN || poor ? ' dim' : ''}" data-k="${k}" data-i="${i}" data-tip="${i}" style="--c:${css(P.el)}">${inf.icon ? `<img src="${esc(inf.icon)}" alt="" draggable="false" data-may-miss>` : ''}<span>${esc(inf.label.slice(0, 3))}</span>${GN ? `<i class="gl" title="${esc(t('Glory'))}">${gl}/${Math.ceil(GN)}</i>` : ''}<b>${keyLabel(k)}</b></button>`;
     }).join('') : `<span class="note">${t(gems.length ? 'No skill of the build is used by hand: they are always on.' : 'Add skills in the Skills tab.')}</span>`));
-    put(buffEl, effects()); put(badEl, ailing()); put(trinEl, tog.Trinity ? trinRing() : '');
+    put(buffEl, effects()); put(badEl, ailing());
     put(logEl, logs.filter(l => time - l.at < 9).map(l => `<div style="--c:${l.c}"${time - l.at > 5 ? ' class="old"' : ''}>${esc(l.text)}${l.n > 1 ? ` ×${l.n}` : ''}</div>`).join(''));
     keysText(); clogHtml(); targetHtml();
     // your life and energy shield (the left orb, energy shield as its ring), mana and the Spirit left unreserved (the right
@@ -15384,18 +15414,12 @@ export function initScene(el, api) {
   // your Runic Ward on the life orb, as the game's HUD: its rune (orb_wardbg / orb_wardfill), lit from the bottom as far
   // as the ward is full. note: how the game lights a part-full rune is not in the data: bottom up as the orb's fill
   const wardRune = p => `<span class="s-ward"><img src="${esc(api.wardOrb?.('bg') || '')}" alt="" draggable="false" data-may-miss><img src="${esc(api.wardOrb?.('fill') || '')}" alt="" draggable="false" data-may-miss style="clip-path:inset(${(100 - p).toFixed(1)}% 0 0 0)"></span>`;
-  // Trinity's gauge, as the game's HUD: its ring (huntresstrinitybase) with an arc of each Affinity over it, fire, cold
-  // and lightning, lit as far as it is full, the bright one (…maxcharge) at its most. note: which way an arc fills and
-  // where the game puts the gauge are not in the data: clockwise, over the skill bar
-  const TRIN = { fire: ['fire', 'firemaxcharge'], cold: ['ice', 'icemaxcharg'], lightning: ['lightning', 'lightningmaxcharg'] };   // a third of the ring each, in ELEM's order
-  const trinRing = () => `<img src="${esc(api.trinityImg?.('base') || '')}" alt="" draggable="false" data-may-miss>${ELEM.map((e, i) => { const v = Math.min(1, me.aff[e] / TRINITY_MAX), [a, top] = TRIN[e], m = `conic-gradient(from ${i * 120}deg, #000 ${(v * 120).toFixed(1)}deg, #0000 0)`;
-    return v > 0 ? `<img src="${esc(api.trinityImg?.(v >= 1 ? top : a) || '')}" alt="" draggable="false" data-may-miss style="-webkit-mask-image:${m};mask-image:${m}">` : ''; }).join('')}`;
   const one = (img, c, title, n, s, bad, hp) =>`<span class="s-buff${bad ? ' bad' : ''}" style="--c:${c}" title="${esc(title)}">${img ? `<img src="${esc(img)}" alt="" draggable="false" data-may-miss>` : `<i>${esc(title.slice(0, 2))}</i>`}${n ? `<em>${n}</em>` : ''}${hp != null ? `<b class="hp" style="--hp:${(hp * 100).toFixed(1)}%"></b>` : ''}${Number.isFinite(s) ? `<small>${Math.ceil(s)}s</small>` : ''}</span>`;
   function effects() {
     const b = [], icon = n => { const g = gemBy(n), inf = g && api.info(g); return inf ? inf.buff || inf.icon : ''; };
     for (const c in charges) if (charges[c]) b.push(one(api.chargeIcon?.(c), css(CHC[c]), `${t(CHARGE[c])} ${charges[c]}/${maxC(c)}`, charges[c]));
     for (const e in me.inf) { const q = infNow(e), I = api.infusion?.(e); if (q.length) b.push(one(I?.icon, css(INF_C[e]), I?.name || e, q.length, q[0] - time)); }
-    for (const k in tog) { const T = tog[k], Q = (T.objs || []).filter(o => !o.dead && o.segs).map(o => o.segs[0]); b.push(one(icon(k), css(T.el), T.kind === 'meta' ? `${T.label}: ${Math.floor(T.energy)}/${Math.ceil(T.need)}` : k === 'Trinity' ? `${T.label}: ${ELEM.map(e => Math.floor(me.aff[e])).join(' / ')}` : T.label, T.kind === 'meta' ? `${Math.floor(100 * T.energy / (T.need || 1))}%` : k === 'Arctic Armour' ? Math.floor(me.arctic) : k === 'Wind Dancer' ? Math.floor(me.wind) : k === 'Plague Bearer' ? Math.floor(me.plague || 0) : k === 'Spiraling Conspiracy' ? me.ravens || 0 : '', null, false, Q.length ? Q.reduce((t, q) => t + Math.max(0, q.life), 0) / Q.reduce((t, q) => t + q.max, 0) : null)); }   // a meta gem: its Energy as a % of its maximum, as the game shows it (the Energy itself in its tooltip); Trinity: its Affinity, fire / cold / lightning, in its tooltip
+    for (const k in tog) { const T = tog[k], Q = (T.objs || []).filter(o => !o.dead && o.segs).map(o => o.segs[0]); b.push(one(icon(k), css(T.el), T.kind === 'meta' ? `${T.label}: ${Math.floor(T.energy)}/${Math.ceil(T.need)}` : k === 'Trinity' ? `${T.label}: ${ELEM.map(e => Math.floor(me.aff[e])).join(' / ')}` : T.label, T.kind === 'meta' ? `${Math.floor(100 * T.energy / (T.need || 1))}%` : k === 'Arctic Armour' ? Math.floor(me.arctic) : k === 'Wind Dancer' ? Math.floor(me.wind) : k === 'Plague Bearer' ? Math.floor(me.plague || 0) : k === 'Spiraling Conspiracy' ? me.ravens || 0 : '', null, false, Q.length ? Q.reduce((t, q) => t + Math.max(0, q.life), 0) / Q.reduce((t, q) => t + q.max, 0) : null)); }   // a meta gem: its Energy as a % of its maximum, as the game shows it (the Energy itself in its tooltip); Trinity: its Affinity, fire / cold / lightning, in its tooltip (the game shows its icon only)
     const sg = {}; for (const s of surges) if (s.until > time) (sg[s.name + s.el] ??= { s, n: 0 }).n++;
     for (const { s, n } of Object.values(sg)) { const I = api.info({ name: s.name }); b.push(one(I.icon, css(s.el), `${I.label}: ${t(s.el[0].toUpperCase() + s.el.slice(1))}`, n, s.until - time)); }
     if (sheet().owl) { const I = api.info({ name: 'Primal Bounty' }); b.push(one(I.icon, css('gold'), I.label, me.owls || 0)); }   // its Owl Feathers
