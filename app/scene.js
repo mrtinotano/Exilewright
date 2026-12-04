@@ -11979,25 +11979,52 @@ export function initScene(el, api) {
       });
     }
   };
-  // Storm Lance: the spear lands at the target (its area), lodges and zaps an enemy within its secondary radius every
-  // its frequency for its duration; a detonator unleashes its volley of bolts and ends it. With a frenzy charge spent:
-  // its infused part, faster and shorter, that detonates itself at the end and leaves Shocked Ground (its third radius,
-  // its second duration). A projectile: the first enemy on its way stops it, and it lands there
+  // Storm Lance (its text): the spear flies at its speed through the enemies on its way (it always pierces: its hit on
+  // each) and lodges where you aim, its hit over its area; there, every its frequency for its duration, a bolt (its Lodged
+  // Spear part) at an enemy within its secondary radius, chaining its number of times within its chain distance. A
+  // detonator unleashes its volley (its number of beams, its Detonation part, over its detonated duration, at the enemies
+  // within its secondary radius) and ends it. With a Frenzy Charge spent (its Frenzy-Charged part): its bolts more often for
+  // its shorter duration, and it detonates itself at the end, leaving Shocked Ground (its tertiary radius, its secondary
+  // duration). Up to its number of spears.
+  // Its look (spear_overchargedspear): the spear glowing blue with bolts off it as it flies (spearProjectile), landing in
+  // dust, rocks, a blue core and shimmer, arcs and spikes (groundImpact) on a mark for 1 s (groundDecal); lodged, bolts
+  // crackle off it (chargedSpear) and, primed by a Frenzy Charge, a blue ball glows round it (spearCharged_primed); each
+  // bolt Arc's (arc_beam.ao: lightning_arc's arcLightning and arcImpact, the game's own for both)
+  const SLN = { glow: 0x7485ff, bolt: 0x8794ff, core: 0x0062ff, oomph: 0x8985ff, spark: 0x859bff, arc: 0x8184ff, ball: 0x7c84ff, spike: 0x6e86ff, dust: 0xcfcfcf };
   K.lance = S => {
-    const I = S.spent && partOf(S, 'StormLanceInfusedPlayer'), X = I ? { ...I, mult: S.mult } : S, st = X.dmg.stats, R = radOf(S);
-    const way = dummies.filter(d => !d.dead && segDist(d.pos, pp, S.at) <= SIM.body + Math.max(.15, S.G.collision || 0)).sort((a, b) => dist(a.pos, pp) - dist(b.pos, pp))[0], c = way ? { x: way.pos.x, z: way.pos.z } : { ...S.at };
+    const I = S.spent && partOf(S, 'StormLanceInfusedPlayer'), st = (I || S).dmg.stats, R = radOf(S), c = { ...S.at }, h = hand();
+    const B = partOf(S, 'StormLanceBeamPlayer'), D = partOf(S, 'StormLanceDetonatedBeamPlayer'), beam = X => ({ ...X, mult: S.mult, arcBeam: true, dmg: { ...X.dmg, shape: { ...X.dmg.shape, chainRange: X.dmg.stats.arc_chain_distance / 10 } } });
+    const v = (S.G?.speed || SIM.projSpeed) * (S.dmg.projSpeed || 1), T = dist(h, c) / v;
+    for (const d of dummies) if (!d.dead && segDist(d.pos, pp, c) <= SIM.body + .15) later(dist(d.pos, pp) / v, () => { if (!d.dead) hit(d, S); });
     limit(o => o.lanceOf === S.name, S.dmg.stats.base_number_of_overcharged_spears_allowed, S);
-    lob(fx.arrow('lightning'), hand(), V(c.x, .1, c.z), .35, 1.2, () => {
-      boom(c, S.A, X); const m = fx.orb('lightning', .14); m.position.set(c.x, 1.2, c.z);
-      let tk = 0;
-      const blow = e => { e.dead = true; const list = inside(c, R); for (let k = 0; k < st.overcharged_spear_detonate_number_of_beams && list.length; k++) chain(m.position.clone(), list[k % list.length], { ...X, self: e }, 0);
-        if (I) ground('shocked', c, radOf(I, 'tertiary'), I.dmg.stats.base_secondary_skill_effect_duration / 1000, X); };
-      thing(m, durOf(X), { lanceOf: S.name, name: S.name, r: .5,
-        tick(dt, e) { if ((tk -= dt) > 0) return; tk = st.overcharged_spear_base_frequency_ms / 1000; const d = near(c, R); if (d) chain(m.position.clone(), d, { ...X, self: e }, 0); },
+    const m = fx.arrow(SLN.glow);
+    lob(m, h, V(c.x, .3, c.z), T, .15, () => {
+      slnLand(c, S.A); area(c, S.A, S);
+      const L = fx.arrow(SLN.glow); L.position.set(c.x, .9, c.z); L.lookAt(c.x - S.dx * .3, 2, c.z - S.dz * .3);
+      let tk = st.overcharged_spear_base_frequency_ms / 1000;
+      const blow = e => { e.dead = true; const n = D.dmg.stats.overcharged_spear_detonate_number_of_beams ?? st.overcharged_spear_detonate_number_of_beams;
+        fx.flash(V(c.x, 1, c.z), SLN.oomph, 3, .25, 2.6); fx.ring(c, .2, R, SLN.bolt, .35, { a: .6, k: 2 });
+        for (let k = 0; k < n; k++) later(k * st.overcharged_spear_detonated_duration_ms / 1000 / n, () => { const list = inside(c, R); if (list.length) chain(V(c.x, 1.2, c.z), list[k % list.length], { ...beam(D), self: e }, 0); else fx.bolt(V(c.x, 1.2, c.z), V(c.x + rnd(-R, R), 0, c.z + rnd(-R, R)), SLN.arc, .12, .04, .4); });
+        if (I) ground('shocked', c, radOf(I, 'tertiary'), I.dmg.stats.base_secondary_skill_effect_duration / 1000, S); };
+      thing(L, durOf(I || S), { lanceOf: S.name, name: S.name, r: .5,
+        tick(dt, e) {
+          if (Math.random() < dt * 6) fx.bolt(V(c.x, rnd(.4, 1.3), c.z), V(c.x + rnd(-.5, .5), rnd(.2, 1.4), c.z + rnd(-.5, .5)), SLN.bolt, rnd(.1, .625), .02, .3);   // its crackle
+          if (I && Math.random() < dt * 4) fx.glow(V(c.x, .9, c.z), .6, SLN.ball, .5, 1.6);   // primed
+          if ((tk -= dt) > 0) return; tk += st.overcharged_spear_base_frequency_ms / 1000;
+          const d = near(c, R); if (d) chain(V(c.x, 1.2, c.z), d, { ...beam(B), self: e }, B.dmg.stats.number_of_chains || 0); },
         touch(by) { if (by.P.detonator && !this.dead) { say(t('{0} detonates {1}', by.label, S.label), 'lightning'); blow(this); } },
         end: e => { if (I) blow(e); } });
-    }, { trail: 'lightning' });
+    }, { aim: true, each: () => { if (Math.random() < .5) fx.bolt(m.position.clone(), m.position.clone().add(V(rnd(-.3, .3), rnd(-.3, .3), rnd(-.3, .3))), SLN.bolt, rnd(.125, .3), .02, .3); fx.emit(1, { p: m.position, v: .3, life: .25, size: .1, c: SLN.glow, c2: 'white', drag: 1 }); } });
   };
+  function slnLand(c, R) {
+    const q = { x: c.x, y: .4, z: c.z };
+    fx.emit(8, { p: q, r: R * .3, v: .6, up: .8, life: rnd(.25, 2) * .6, size: .4, grow: 1.6, c: SLN.dust, smoke: true, a: .3, drag: 1.2 });
+    fx.shatter(c, { n: 6, c: 0x5a5048, e: 0, life: [4, 8] });
+    fx.glow(q, R * .3, SLN.core, .3, 2.4); fx.ball(q, R * .3, SLN.oomph, .25, .3); fx.ring(c, .1, R * .7, SLN.bolt, .75, { a: .4, k: 1.6 });
+    for (let k = 0; k < 4; k++) fx.bolt(V(c.x, .5, c.z), V(c.x + rnd(-R, R) * .6, 0, c.z + rnd(-R, R) * .6), SLN.arc, rnd(.135, .6), .03, .4);
+    fx.emit(10, { p: q, r: .2, v: R * 1.5, up: 1, life: rnd(.5, 2) * .5, size: .03, c: SLN.spark, c2: 'white', k: 2.4, g: 3, drag: 1.5 });
+    fx.disc(c, R * .5, SLN.glow, 1, { a: .5, k: 1.6, y: .03 });
+  }
   // Mana Tempest: its storm where you cast it; while you are in it, or for its linger after you leave, your mana-costing
   // spells gain its share of their damage as lightning. It drains its % of your maximum mana a second plus its % of the
   // mana you spend in it, added to that each second; it ends once you are out past its linger or out of mana.
