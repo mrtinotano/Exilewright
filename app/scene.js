@@ -3517,8 +3517,9 @@ export function initScene(el, api) {
   const astral = S => S.P.nova && S.g?.supports?.includes('Astral Projection');
   const withEl = (S, e) => ({ ...S, els: [...new Set([...S.els, e])], el: e, ail: [...new Set([...S.ail, ...ailOf([e])])], got: e });
   // its pct % of all its hit damage gained as element e (a Whirlwind's, a twister's from the ground or Whirlwind it took)
-  const gainAs = (A, e, pct) => { const H = A.dmg.hits, all = Object.values(H).reduce((a, h) => [a[0] + h[0], a[1] + h[1]], [0, 0]), h = H[e] || [0, 0];
-    return { ...withEl(A, e), dmg: { ...A.dmg, hits: { ...H, [e]: [h[0] + all[0] * pct / 100, h[1] + all[1] * pct / 100] } } }; };
+  // (from its damage before any gain: a gain is not gained again)
+  const gainAs = (A, e, pct) => { const H = A.dmg.hits, B = A.dmg.preGain || H, all = Object.values(B).reduce((a, h) => [a[0] + h[0], a[1] + h[1]], [0, 0]), h = H[e] || [0, 0];
+    return { ...withEl(A, e), dmg: { ...A.dmg, preGain: B, hits: { ...H, [e]: [h[0] + all[0] * pct / 100, h[1] + all[1] * pct / 100] } } }; };
   // A wind skill picks up the elemental ground it passes over.
   // Berek's Pass, The Taming: it counts as boosted by those grounds already. note: a wind skill takes several grounds here
   // (Eye of Winter's per type), so The Taming's "multiple" changes nothing
@@ -8273,7 +8274,7 @@ export function initScene(el, api) {
         }
         if (cs) standSlow(hold, p, R, -HINDER.slow * slowK(S), .3);
         const d = o.dir == null && !cs && near(p, o.seek || 9), v = o.speed || 1.3;
-        if (o.dir != null) { const a = o.dir + Math.cos(e.s * 4.3 + (o.ph ??= rnd(TAU))) * .9; p.x += Math.sin(a) * v * dt; p.z += Math.cos(a) * v * dt; }   // erratically forward (its wander is not in the data)
+        if (o.dir != null) { const a = o.dir + Math.cos(e.s * 4.3 + (o.ph ??= rnd(TAU))) * .35; p.x += Math.sin(a) * v * dt; p.z += Math.cos(a) * v * dt; }   // erratically forward. note: its wander is not in the data; about 0.6 m off its line, read from Twister's video
         else if (d) { const k = dist(d.pos, p); if (k > .3) { p.x += (d.pos.x - p.x) / k * v * dt; p.z += (d.pos.z - p.z) / k * v * dt; } }
         const W = TW && objs.find(w => w.whirl && !w.dead && dist(w.c, p) <= w.R() + R); if (W) cur = o.consume(W, p, o, cur);
         if (S.P.absorbs) { const A = absorb(cur, p, R), TG = ts['twister_gain_%_elemental_damage_of_corresponding_type']; if (A !== cur) { if (TN) took.push(A.from); cur = TG ? gainAs(cur, A.got, TG) : A; } }
@@ -8304,19 +8305,20 @@ export function initScene(el, api) {
   const TWIST = { base: { wind: 0xa89e94, fire: 0xffb86c, cold: 0xe0edff, lightning: 0xd6e3ff }, blade: { wind: 0xc8beb4, fire: 0xffc16c, cold: 0xcbe8ff, lightning: 0xaabdff },
     slice: 0xffedd3, smoke: 0x757575, trail: 0x5c5c5c, flame: 0xffaf5b, blaze: 0xff6a1a, snow: 0x9acbff, bolt: 0x7b88ff };
   function twistLook(p, R, els, dt) {
-    const el = els.find(x => x !== 'wind' && TWIST.blade[x]) || 'wind', H = 2.4, w = h => .12 + .55 * (h / H) ** 1.2, wind = el === 'wind';
-    for (let i = 0; i < 3; i++) {   // its dust, or its element's glow, whirling up it
-      const h = rnd(H), b = rnd(TAU), q = w(h) * .9;
+    const E = els.filter(x => x !== 'wind' && TWIST.blade[x]), H = 2.4, w = h => .12 + .55 * (h / H) ** 1.2, wind = !E.length, has = x => E.includes(x);
+    for (let i = 0; i < 3; i++) {   // its dust, or its elements' glow, whirling up it
+      const h = rnd(H), b = rnd(TAU), q = w(h) * .9, el = wind ? 'wind' : E[i % E.length];
       fx.emit(1, { p: { x: p.x + Math.cos(b) * q, y: h, z: p.z + Math.sin(b) * q }, dir: V(-Math.sin(b) * 1.5, .5, Math.cos(b) * 1.5), life: rnd(.3, .45), size: .3 + h * .15, grow: 1.3, c: TWIST.base[el], c2: TWIST.blade[el], smoke: wind, a: .3, k: wind ? 1 : 1.8 });
     }
     if (Math.random() < dt * 12) { const h = rnd(.6), a = rnd(TAU), r = w(h) + .15; fx.emit(1, { p: { x: p.x + Math.cos(a) * r, y: h, z: p.z + Math.sin(a) * r }, dir: V(-Math.sin(a) * 1.5, .5, Math.cos(a) * 1.5), life: rnd(.65, .8), size: .4, grow: 1.5, c: TWIST.smoke, smoke: true, a: .25 }); }
     if (Math.random() < dt * 12) { const a = rnd(TAU); fx.emit(1, { p: { x: p.x + Math.cos(a) * .15, y: .1, z: p.z + Math.sin(a) * .15 }, dir: V(-Math.sin(a) * 2.5, 5, Math.cos(a) * 2.5), life: rnd(.125, .5), size: .05, c: TWIST.slice, c2: 'white', k: wind ? 1.2 : 1.8 }); }
+    const el = wind ? 'wind' : E[Math.floor(rnd(E.length))];
     if (Math.random() < dt * 14) fx.emit(1, wind ? { p: { x: p.x, y: .08, z: p.z }, r: R * .4, v: .1, life: rnd(.5, 3), size: .35, grow: 1.8, c: TWIST.trail, smoke: true, a: .2, flat: true }
       : { p: { x: p.x, y: .05, z: p.z }, r: R * .6, v: .05, life: rnd(.5, 3), size: .05, c: el === 'fire' ? TWIST.flame : TWIST.blade[el], c2: 'white', k: 2.2, flat: true });
-    if (el === 'fire') for (let i = 0; i < 4; i++) { const h = rnd(H * .9); fx.emit(1, { p: { x: p.x, y: h, z: p.z }, r: w(h) * 1.3, up: 1.5, life: rnd(.3, .6), size: .3 + h * .12, grow: .5, c: TWIST.flame, c2: TWIST.blaze, k: 3 }); }
-    if (el === 'cold' && Math.random() < dt * 14) { const h = rnd(H); fx.emit(1, { p: { x: p.x, y: h, z: p.z }, r: w(h) * 1.2, v: .6, life: rnd(.5, 1), size: .04, c: TWIST.snow, c2: 'white', k: 2.4, g: 1 }); }
-    if (el === 'lightning' && Math.random() < dt * 4) { const h = rnd(.3, H), a = rnd(TAU), r = w(h); fx.bolt(V(p.x + Math.cos(a) * r, h, p.z + Math.sin(a) * r), V(p.x + Math.cos(a + 1.5) * r, h + rnd(-.5, .5), p.z + Math.sin(a + 1.5) * r), TWIST.bolt, .12, .02, .2); }
-    return el;
+    if (has('fire')) for (let i = 0; i < 4 / E.length; i++) { const h = rnd(H * .9); fx.emit(1, { p: { x: p.x, y: h, z: p.z }, r: w(h) * 1.3, up: 1.5, life: rnd(.3, .6), size: .3 + h * .12, grow: .5, c: TWIST.flame, c2: TWIST.blaze, k: 3 }); }
+    if (has('cold')) for (let i = 0; i < 2; i++) { const h = rnd(H); fx.emit(1, { p: { x: p.x, y: h, z: p.z }, r: w(h) * 1.2, v: .6, life: rnd(.5, 1), size: .07, c: TWIST.snow, c2: 'white', k: 2.4, g: 1 }); }
+    if (has('lightning') && Math.random() < dt * 8) { const h = rnd(.3, H), a = rnd(TAU), r = w(h); fx.bolt(V(p.x + Math.cos(a) * r, h, p.z + Math.sin(a) * r), V(p.x + Math.cos(a + 1.5) * r, h + rnd(-.5, .5), p.z + Math.sin(a + 1.5) * r), TWIST.bolt, .12, .02, .2); }
+    return E;
   }
   const twistBurst = c => { fx.glow({ x: c.x, y: 1, z: c.z }, 1.2, TWIST.slice, .2, 1.6); fx.emit(24, { p: { x: c.x, y: 1, z: c.z }, r: .3, v: 6, up: 1, life: rnd(.2, .45), size: .06, c: TWIST.slice, c2: 'white', k: 1.8, drag: 3 }); };
   // its funnel (windTornado_Base's cylinder) and its blades (tornadoBlades) round it, spinning: two see-through cones of
@@ -8337,9 +8339,10 @@ export function initScene(el, api) {
   function twistFunnel(g) {
     const mk = (k, a) => { const m = new THREE.Mesh(TWIST_GEO, new THREE.MeshBasicMaterial({ map: twistWisps(), transparent: true, opacity: 0, depthWrite: false, side: THREE.DoubleSide })); m.scale.setScalar(k); m.userData.a = a; g.add(m); return m; };
     const L = [mk(1, .55), mk(1.12, .4)];
-    return (dt, s, dur, el) => {
-      const f = Math.max(0, Math.min(1, s / .15, (dur - s) / .2));
-      L.forEach((m, i) => { m.material.blending = el === 'wind' ? THREE.NormalBlending : THREE.AdditiveBlending; m.rotation.y -= dt * (12 + i * 7); m.material.opacity = m.userData.a * f; m.material.color.setHex(i ? TWIST.blade[el] : TWIST.base[el]); });
+    return (dt, s, dur, E) => {   // E: its elements, each its own blades round it
+      while (L.length < E.length + 1) L.push(mk(1 + L.length * .12, .4));
+      const f = Math.max(0, Math.min(1, s / .15, (dur - s) / .2)), el = i => E[i - 1] || E[0] || 'wind';
+      L.forEach((m, i) => { m.material.blending = E.length ? THREE.AdditiveBlending : THREE.NormalBlending; m.rotation.y -= dt * (12 + i * 7); m.material.opacity = m.userData.a * f; m.material.color.setHex(i ? TWIST.blade[el(i)] : TWIST.base[el(1)]); });
     };
   }
   // Righteous Descent (challengersascent.atl, by its attack time of 3 s): divine wings on your back for its whole use
