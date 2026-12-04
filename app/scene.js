@@ -2151,7 +2151,7 @@ export function initScene(el, api) {
         f.group.children.forEach(c => { c.visible = false; }); summon(p);
         Promise.all([wolfGlb, gltfL]).then(([buf, L]) => L.parse(buf.slice(0), '', g => {
           const m = g.scene;
-          m.traverse(o => { if (o.isMesh) { o.castShadow = true; o.frustumCulled = false; if (/^Main/.test(o.material.name)) { o.material = o.material.clone(); o.material.color.set(o.material.name === 'Main_Light' ? P.light : P.fur); o.material.emissive.set(P.spirit); o.material.emissiveIntensity = .06; } } });
+          m.traverse(o => { if (o.isMesh) { o.castShadow = true; o.frustumCulled = false; if (/^Main/.test(o.material.name)) { o.material = o.material.clone(); o.material.color.set(o.material.name === 'Main_Light' ? P.light : P.fur); o.material.emissive.set(P.spirit); o.material.emissiveIntensity = P.glow ?? .06; } } });
           const bb = () => { const b = new THREE.Box3(); m.updateMatrixWorld(true); m.traverse(o => o.isBone && b.expandByPoint(o.getWorldPosition(V()))); return b; };   // by its bones (a skinned mesh's own box is not where it is drawn)
           const b = bb(); m.scale.multiplyScalar(len / Math.max(b.max.x - b.min.x, b.max.z - b.min.z)); m.position.y = -bb().min.y; f.group.add(m);
           mx = new THREE.AnimationMixer(m); acts = Object.fromEntries(['Idle', 'Walk', 'Gallop', 'Attack'].map(n => [n, mx.clipAction(g.animations.find(a => a.name === n))]));
@@ -2173,6 +2173,33 @@ export function initScene(el, api) {
   // is a faint puff of dust here
   const WOLFC = { fur: 0x4f443e, light: 0x95908f, spirit: 0 };
   const wolfIn = p => fx.emit(12, { p: { x: p.x, y: .3, z: p.z }, r: .5, v: .4, up: .6, life: .7, size: .4, grow: 1.5, c: 0x6a625e, smoke: true, a: .35, drag: 1 });
+  // Summon Infernal Hound's look (HellhoundPlayerSummoned: HellhoundDemon.sm, HellhoundDemonSkillc.mat; Infernalist's
+  // hellhound emerge_ground.pet and scorching.epk): a dark violet-grey hound (its skin's mean 54 / 47 / 54, its lightest 5%
+  // 102 / 99 / 111) glowing orange through its cracks (its glow texture 157 / 54 / 21 times 5), 1.05 m long (its mesh 201
+  // units long at its 105% size, the Azmerian Wolf's 317 at 1.6 m); burning all over (scorching_pray: flames and dark
+  // flames for 0.5-1 s, embers for 1-2 s, smudges for 0.7-0.9 s, ash for 1 s, 1 / 0.51 / 0.05); it bursts out of the
+  // ground (emerge_ground: a ring for 0.25 s, 1 / 0.38 / 0.16, a fireball's core for 0.65 s, 1 / 0.17 / 0.05, flames and
+  // dark flames for 0.4-0.8 s, dust for 0.8-1.6 s, embers for 2-3 s, glowing debris for 5 s and the ground cracked for
+  // 2 s, 1 / 0.21 / 0.07). The hound is the scene's wolf (wolf.glb, Quaternius CC0) in its colours. note: its glow
+  // spread over its body (the wolf has no cracks), the counts and sizes the scene's
+  const HHD = { fur: 0x362f36, light: 0x66636f, spirit: 0xff5a22, glow: .18, ring: 0xffa670, core: 0xff7240, hot: 0xffc3bc, flame: 0xff7a2a, dark: 0x2a1a14, ember: 0xff9a5a, ash: 0xffbd40, rock: 0xff7e49, dust: 0x878787 };
+  const hhIn = p => {
+    const q = { x: p.x, y: .4, z: p.z };
+    fx.ring(p, .2, 1.4, HHD.ring, .25, { a: .6, k: 1.8 }); fx.ring(p, .1, 1, HHD.core, .65, { a: .5, k: 1.6, y: .1 }); fx.glow(q, .9, HHD.hot, .35, 1.8);
+    fx.emit(16, { p: q, r: .4, v: 1.2, up: 1.8, life: rnd(.4, .8), size: .25, grow: 1.4, c: HHD.flame, c2: HHD.dark, k: 1.8, drag: 1.5 });
+    fx.emit(8, { p: q, r: .5, v: .6, up: .8, life: rnd(.8, 1.6), size: .35, grow: 1.5, c: HHD.dust, smoke: true, a: .2, drag: 1 });
+    fx.emit(20, { p: q, r: .4, v: 1.5, up: 2, life: rnd(2, 3) * .5, size: .03, c: HHD.ember, c2: 'white', k: 2.4, g: 2, drag: 1 });
+    fx.shatter(p, { n: 6, c: 0x3a2018, e: HHD.rock, life: [4, 5] }); fx.disc(p, 1.2, HHD.rock, 2, { tex: 'cracks', a: .7, k: 1.6, hold: .7, y: .03 });
+  };
+  function houndLook() {
+    const L = wolfLook(HHD, 1.05, hhIn), tick = L.tick;
+    L.tick = (dt, e) => {
+      tick(dt, e);
+      if (Math.random() < dt * 18) fx.emit(1, { p: { x: e.pos.x, y: rnd(.2, .6), z: e.pos.z }, r: .35, v: .2, up: 1, life: rnd(.5, 1), size: .16, grow: 1.3, c: Math.random() < .3 ? HHD.dark : HHD.flame, c2: HHD.dark, k: 2.2, drag: 1 });   // its body burning
+      if (Math.random() < dt * 10) fx.emit(1, { p: { x: e.pos.x, y: rnd(.3, .6), z: e.pos.z }, r: .3, v: .3, up: 1.2, life: rnd(1, 2), size: .025, c: HHD.ember, c2: HHD.ash, k: 2.4, drag: 1 });
+    };
+    return L;
+  }
   // Cackling Companions' look (HyenaCompanionPlayerSummoned: HyenaArmour.sm, HyenaMonster .mat; HandoftheClan spawn.ao,
   // monster_spawn_IN_smoke.pet; wolfhowl.ao decoytotem_midline.pet): a hyena in its fur's light grey (the lightest 5% of
   // its texture, 124 / 112 / 107: its mean 64 / 54 / 52 is the ground's), 1 m long (its mesh is 197 units long, the
@@ -7100,7 +7127,7 @@ export function initScene(el, api) {
   }
   function minionOpts(S) {
     const k = S.name;
-    return k === 'Spirit Vessel' ? svOpts(S) : k === 'Azmerian Wolf' ? { look: wolfLook() } : k === 'Wolf Pack' ? { look: wolfLook(WOLFC, 1.2, wolfIn) } : k === 'Cackling Companions' ? { look: hyenaLook(S) } : k === 'Manifest Weapon' ? { look: mwLook(S) } : k === 'Mist Raven' ? { look: ravenLook(S) } : k === 'Rhoa Mount' ? { look: rhoaLook() } : k === 'Skeletal Arsonist' ? { bomb: arsBomb } : k === 'Skeletal Brute' ? { brute: true } : k === 'Skeletal Cleric' ? { idle: true } : k === 'Skeletal Frost Mage' ? { bomb: fmShard } : k === 'Skeletal Storm Mage' ? { chains: djScale(monSkill('ArcSkeletonMageMinion').sets[0], 'number_of_chains', S.dmg.stats), arc: true } : {};
+    return k === 'Spirit Vessel' ? svOpts(S) : k === 'Azmerian Wolf' ? { look: wolfLook() } : k === 'Wolf Pack' ? { look: wolfLook(WOLFC, 1.2, wolfIn) } : k === 'Summon Infernal Hound' ? { look: houndLook() } : k === 'Cackling Companions' ? { look: hyenaLook(S) } : k === 'Manifest Weapon' ? { look: mwLook(S) } : k === 'Mist Raven' ? { look: ravenLook(S) } : k === 'Rhoa Mount' ? { look: rhoaLook() } : k === 'Skeletal Arsonist' ? { bomb: arsBomb } : k === 'Skeletal Brute' ? { brute: true } : k === 'Skeletal Cleric' ? { idle: true } : k === 'Skeletal Frost Mage' ? { bomb: fmShard } : k === 'Skeletal Storm Mage' ? { chains: djScale(monSkill('ArcSkeletonMageMinion').sets[0], 'number_of_chains', S.dmg.stats), arc: true } : {};
   }
   // Skeletal Storm Mage (its text, its monster's skills: monsters.json). Each Mage casts Arc: lightning to the enemy,
   // Chaining on to its number of others (chain, Arc's look). Used again while they are out, the gem Commands the Mage
@@ -11487,7 +11514,7 @@ export function initScene(el, api) {
   // recovery) casts one of your Spells (by hand, not channelled, without a cooldown) at the nearest enemy; casting that
   // Spell yourself before the next visage Empowers it for its more damage (use)
   const NOMARK = new Set(['Sorcery Ward', 'Overwhelming Presence', "Queen's Procession", 'Raging Spirits', "Alchemist's Boon", 'Align Fate', 'Archmage', 'Arctic Armour', 'Attrition', 'Azmerian Swarms', 'Barkskin', 'Berserk', 'Black Powder Blitz', 'Blasphemy', 'Blink', 'Blood Boil', 'Called Shots', 'Charge Regulation', 'Combat Frenzy', 'Convalescence', 'Crackling Palm', 'Defiance Banner', 'Dread Banner', 'Elemental Conflux', 'Eternal Rage', 'Explosive Transmutation', 'Iron Ward', 'Plague Bearer']);   // persistent skills with nothing of theirs on you in the game (K.toggle; Elemental Conflux: its element's burst, confluxLook)
-  const SILENT = new Set(['Spiraling Conspiracy', 'Attrition', 'Azmerian Swarms', 'Azmerian Wolf', 'Barkskin', 'Berserk', 'Eternal Rage', 'Explosive Transmutation', 'Cackling Companions', 'Called Shots', 'Elemental Conflux', 'Sorcery Ward', 'Spectre: {0}']);   // persistent skills with no flash of theirs as they are turned on (K.toggle; Elemental Conflux: its element's burst, confluxLook; Sorcery Ward: its buff, aegis_primal, has no effect on you, only its icon)
+  const SILENT = new Set(['Spiraling Conspiracy', 'Attrition', 'Azmerian Swarms', 'Azmerian Wolf', 'Summon Infernal Hound', 'Barkskin', 'Berserk', 'Eternal Rage', 'Explosive Transmutation', 'Cackling Companions', 'Called Shots', 'Elemental Conflux', 'Sorcery Ward', 'Spectre: {0}']);   // persistent skills with no flash of theirs as they are turned on (K.toggle; Elemental Conflux: its element's burst, confluxLook; Sorcery Ward: its buff, aegis_primal, has no effect on you, only its icon)
   // Animus Splinters' cost: Runic Ward, its share of the total base costs of the skills socketed in it
   // (meta_skill_base_costs_equals_%...; its CostTypes: Ward). note: those skills' costs as the build has them
   const SPLINTER = 0x58c8ff, splinterCost = S => (S.dmg?.stats?.['meta_skill_base_costs_equals_%_total_base_costs_from_all_socketed_skills'] ?? 100) / 100
