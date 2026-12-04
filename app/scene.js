@@ -3552,7 +3552,7 @@ export function initScene(el, api) {
     // an Overgrown plant's own bonuses (its stats "when wet"): more damage, a larger area
     o.more = 1 + (st['plant_skill_damage_+%_final_when_wet'] || 0) / 100;
     o.R *= Math.sqrt(1 + (st['vine_arrow_area_of_effect_+%_final_when_wet'] ?? st['awakened_forest_area_of_effect_+%_final_when_wet'] ?? 0) / 100);
-    fx.ring(o.c, .2, o.R, 'poison', .5); fx.emit(14, { p: { x: o.c.x, y: .1, z: o.c.z }, r: o.R * .8, v: .4, up: 2, life: .8, size: .25, c: 'poison' });
+    fx.ring(o.c, .2, o.G || o.R, 'poison', .5); fx.emit(14, { p: { x: o.c.x, y: .1, z: o.c.z }, r: (o.G || o.R) * .8, v: .4, up: 2, life: .8, size: .25, c: 'poison' });
     say(t('{0} is Overgrown', S.label), 'poison');
     const G = sheet().overgrow;   // a chance for Nature's Archon, not while one is on or during its recovery
     if (time - archonAt >= G.archonTime + G.archonDelay && Math.random() * 100 < G.archon) {
@@ -12144,7 +12144,7 @@ export function initScene(el, api) {
     const was = objs.find(o => o.forest && o.name === S.name && !o.dead && dist(o.c, c) <= G); if (was) { was.s = 0; return; }   // sustained: the same area goes on
     limit(o => o.forest && o.name === S.name, st.base_number_of_awakened_forests_allowed, S);
     const ring = fx.decal(c, G, 'outline', 'poison', { a: .35, rot: 0 }), faced = new Map(); let k = 0;
-    planted(thing(holder(c), durOf(S), { name: S.name, forest: true, plant: S, c, R: L, off: () => ring.remove(), tick(dt, e) {
+    planted(thing(holder(c), durOf(S), { name: S.name, forest: true, plant: S, c, R: L, G, off: () => ring.remove(), tick(dt, e) {
       presence(e);
       if ((k -= dt) > 0) return; k = every;
       const root = around(c, G), d = near(root, 2 * G, d => dist(d.pos, c) <= G && !(time - (faced.get(d) ?? -99) < cd));
