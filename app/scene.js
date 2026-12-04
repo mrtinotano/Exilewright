@@ -3592,6 +3592,7 @@ export function initScene(el, api) {
   function pustules(S, c, h) {
     const st = S.dmg.stats, n = sh(S).projectiles || 1, spread = (st.active_skill_base_secondary_area_of_effect_radius || 0) / 10, X = partOf(S, Object.keys(S.dmg.parts || {})[0]);
     const v = (st['active_skill_projectile_speed_+%_variation_final'] || 0) / 100, sp = (S.G?.speed || SIM.projSpeed) * (S.dmg?.projSpeed || 1), H = 9;
+    const most = (st['toxic_pustule_max_burst_damage_+%_final_from_stored_poison'] || 0) * (st['toxic_pustule_burst_1%_more_damage_per_x_stored_poison'] || 0);   // what it stores at its most
     lob(fx.arrow(TGRO.arrow), h, V(h.x, H, h.z), H / sp, 0, () => {}, { aim: true, trail: TGRO.arrow });
     for (let k = 0; k < n; k++) {
       const a = rnd(TAU), r = Math.sqrt(rnd()) * spread, q = { x: c.x + Math.cos(a) * r, z: c.z + Math.sin(a) * r };
@@ -3599,13 +3600,12 @@ export function initScene(el, api) {
         tgLand(q); area(q, S.A, S, { noPay: k > 0 });
         limit(o => o.plant && o.name === S.name, st.number_of_poisonbloom_arrow_bloom_allowed, S);   // Toxic Growth: up to its most pustules
         const mat = new THREE.MeshStandardMaterial({ color: TGRO.bulb, emissive: TGRO.glow, emissiveIntensity: .25, roughness: .4 }), m = new THREE.Mesh(PUSTULE, mat); m.position.set(q.x, .18, q.z);
-        const most = (st['toxic_pustule_max_burst_damage_+%_final_from_stored_poison'] || 0) * (st['toxic_pustule_burst_1%_more_damage_per_x_stored_poison'] || 0);
         // Overgrown, a Pustule grows as though dealing its poison per minute: stored, it detonates faster and harder (as poisoned)
         planted(thing(m, sh(S).detonate || SIM.lifetime, { name: S.name, plant: S, c: q, R: S.A, stored: 0, pd: 0,
           touch(W) {
             const A = W.dmg?.ail, raw = ['physical', 'chaos'].reduce((n, el) => n + (W.dmg?.hits?.[el] ? (W.dmg.hits[el][0] + W.dmg.hits[el][1]) / 2 : 0), 0) * (W.mult || 1);
             if (!A || !raw || Math.random() * 100 >= A.poison) return;
-            const e = this; e.pd = Math.max(e.pd, raw * GAME.poison_per_minute / 6000 * (A.poisonEffect || 1)); fx.glow({ x: q.x, y: .3, z: q.z }, .8, TGRO.glow, .3, 2);
+            this.pd = Math.max(this.pd, raw * GAME.poison_per_minute / 6000 * (A.poisonEffect || 1)); fx.glow({ x: q.x, y: .3, z: q.z }, .8, TGRO.glow, .3, 2);
           },
           tick: (dt, e) => {
             presence(e);
