@@ -11635,11 +11635,11 @@ export function initScene(el, api) {
       for (let i = 0; i < 8; i++) { const a = i * TAU / 8; fx.streak(V(c.x, 1.3, c.z), V(c.x + Math.sin(a) * 1.2, 1.3 + rnd(-.5, .8), c.z + Math.cos(a) * 1.2), L.flash, .25, .03, 1.4); }
     });
   }
-  // its Aura steady while it stands (the user's video of the game: no pulse, its area not tinted), its foot lit and sparks
-  // twinkling along its edge. note: their rate, life and size by eye from that video
+  // its Aura steady while it stands (the user's video of the game: no pulse, its area not tinted), its foot lit and a band of
+  // sparks twinkling along its edge (about 0.3 m wide). note: their rate, life and size by eye from that video
   function bannerAura(e, L, dt) {
     if (Math.random() < dt * 20) fx.emit(1, { p: { x: e.c.x, y: .1, z: e.c.z }, r: .6, v: .4, up: 1.2, life: .5, size: .04, c: L.spark, k: 2.4 });
-    for (let n = Math.floor(dt * 10 * e.R + Math.random()); n > 0; n--) { const a = rnd(TAU); fx.emit(1, { p: { x: e.c.x + Math.cos(a) * e.R, y: .05, z: e.c.z + Math.sin(a) * e.R }, v: .1, up: .2, life: rnd(.4, .8), size: .06, c: L.spark, k: 3 }); }
+    for (let n = Math.floor(dt * 50 * e.R + Math.random()); n > 0; n--) { const a = rnd(TAU), r = e.R + rnd(-.15, .15); fx.emit(1, { p: { x: e.c.x + Math.cos(a) * r, y: .05, z: e.c.z + Math.sin(a) * r }, v: .05, up: .1, life: rnd(.6, 1.2), size: .1, c: L.spark, k: 4 }); }
   }
   // a Banner: placed where you stand for its duration, its Aura granting you its buff while you are within its area
   // (its base_skill_buff_<stat>_to_apply, and Refraction's Refractive Plating), one of each Banner at a time. Refraction
