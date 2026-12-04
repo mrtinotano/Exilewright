@@ -10016,7 +10016,7 @@ export function initScene(el, api) {
         };
         // its fuse counts from when it is fired (its 0.55 s flight off it); Explosive Fervour: it explodes where it lands
         thing(m, time < me.fervour ? .05 : sh(S).detonate ? Math.max(.05, sh(S).detonate - .55) : /Flash/.test(S.name) ? .7 : SIM.fuse, { r: .25, name: S.name,
-          tick(dt, e) { if (CS) return clusterFuse(m, dt); if (EG) return egFuse(m, dt); if (FG) return fgFuse(m, dt); if (OG) return ogFuse(m, dt); if (VG) return vgFuse(m, dt, e); m.userData.glow.scale.setScalar(.7 + Math.sin(e.s * (6 + e.s * 9)) ** 2 * 1.3); },
+          tick(dt, e) { if (CS) return clusterFuse(m, dt); if (EG) return egFuse(m, dt); if (FG) return fgFuse(m, dt); if (OG) return ogFuse(m, dt); if (VG) vgFuse(m, dt); m.userData.glow.scale.setScalar(.7 + Math.sin(e.s * (6 + e.s * 9)) ** 2 * 1.3); },
           touch(by) { if (by.P.detonator && !this.dead) { this.dead = true; say(t('{0} detonates {1}', by.label, S.label), 'fire'); later(.06, () => blow(this)); } },
           end: e => blow(e) });
       }, { spin: true, trail: OG ? null : CS ? CGR.ember : EG ? EGR.trail : GG ? GGR.smoke : VG ? VGR.smoke : S.el, each: OG ? dt => ogTrail(sm, dt) : null });
@@ -14834,12 +14834,12 @@ export function initScene(el, api) {
   // for 3 s. note: from the video the sphere as wide as its area and violet, the sparks left on the ground; the counts
   // and sizes are the scene's
   const VGR = { body: 0x3f6aff, smoke: 0x40404a, fuse: 0x808dff, ring: 0xdadeff, sphere: 0x6c77ff, fork: 0x7c90ff, spark: 0xffe7e7, scorch: 0x0b0a0d };
-  const vgFuse = (m, dt, e) => { m.userData.glow.scale.setScalar(.7 + Math.sin(e.s * (6 + e.s * 9)) ** 2 * 1.3); if (Math.random() < dt * 8) { const p = m.position, a = rnd(TAU); fx.bolt(V(p.x, p.y + .1, p.z), V(p.x + Math.cos(a) * .3, p.y + rnd(.1, .4), p.z + Math.sin(a) * .3), VGR.fuse, rnd(.2, .3), .015, .25); } };
+  const vgFuse = (m, dt) => { if (Math.random() < dt * 8) { const p = m.position, a = rnd(TAU); fx.bolt(V(p.x, p.y + .1, p.z), V(p.x + Math.cos(a) * .3, p.y + rnd(.1, .4), p.z + Math.sin(a) * .3), VGR.fuse, rnd(.2, .3), .015, .25); } };
   function vgBlast(c, R) {
     const q = { x: c.x, y: R * .45, z: c.z };
     fx.ring(c, .2, R, VGR.ring, .3, { a: .8 }); fx.ball(q, R * .9, VGR.sphere, .5, .45); fx.glow(q, R * 1.4, VGR.sphere, .15, 2.6);
     for (let i = 0; i < 10; i++) { const a = rnd(TAU), r = R * rnd(.5, 1); fx.bolt(V(c.x, .6, c.z), V(c.x + Math.cos(a) * r, rnd(.1, R * .8), c.z + Math.sin(a) * r), VGR.fork, rnd(.25, .45), .03, .45); }
-    for (let i = 0; i < 5; i++) { const a = rnd(TAU), r = rnd(R * .8); fx.bolt(V(c.x + Math.cos(a) * r, R, c.z + Math.sin(a) * r), V(c.x + Math.cos(a) * r, 0, c.z + Math.sin(a) * r), VGR.fuse, rnd(.15, .55), .025, .35); }
+    for (let i = 0; i < 5; i++) { const a = rnd(TAU), r = rnd(R * .8), x = c.x + Math.cos(a) * r, z = c.z + Math.sin(a) * r; fx.bolt(V(x, R, z), V(x, 0, z), VGR.fuse, rnd(.15, .55), .025, .35); }
     fx.emit(24, { p: { x: c.x, y: .4, z: c.z }, r: R * .3, v: R * 1.5, up: 2, life: rnd(1.5, 3), size: .04, c: VGR.spark, c2: 'white', k: 2.4, g: 6, drag: 1.5 });
     const sc = fx.decal(c, R * .8, 'patch', VGR.scorch, { dark: true, a: .55 }); later(3, () => sc.remove());
   }
