@@ -10377,6 +10377,7 @@ export function initScene(el, api) {
         else if (FH) { fhImpact(c, R); area(c, R, S); }
         else if (S.name === 'Furious Slam') { fsSlam(c, R); area(c, R, S); }
         else if (S.name === 'Fury of the Mountain') { fmPound(c, R); area(c, R, S); }
+        else if (S.name === 'Volcanic Fissure') { mcSlam(c, R, true); area(c, R, S); }   // its impact: Molten Crash's (crater.ao, VolcanicSlamCrater), without the glowing ground its video does not show
         else if (SC) { scsImpact(c, R, cs > 0); area(c, R, S); }
         else if (!SPK) boom(c, R, S);   // Earthshatter: its fissure is its hit
         // Supercharged Slam: an Aftershock per stage, each its delay later and its radius larger per previous one
@@ -10407,15 +10408,19 @@ export function initScene(el, api) {
           if (X) spendRage(FS);
           for (const sgn of [-1, 1]) later(st.aftershock_delay_ms / 1000, () => { const a = a0 + sgn * off, q = { x: o.x + Math.sin(a) * gap, z: o.z + Math.cos(a) * gap }; fsSlam(q, r, !!X); area(q, r, W); if (X) ground('jagged', q, r, durOf(X), W); });
         }
-        slammed(S, c, R); if (S.chillFor) ground('chilled', c, R, S.chillFor, S); if (!P.aftershock && !SPK && !SW && !SC && !FT && !FH && !FS && S.name !== 'Fury of the Mountain') fx.disc(c, R * 1.1, 0x0a0806, 5, { dark: true, tex: 'cracks', a: .85, hold: .6, y: .032, spin: 0 });
+        slammed(S, c, R); if (S.chillFor) ground('chilled', c, R, S.chillFor, S); if (!P.aftershock && !SPK && !SW && !SC && !FT && !FH && !FS && S.name !== 'Fury of the Mountain' && S.name !== 'Volcanic Fissure') fx.disc(c, R * 1.1, 0x0a0806, 5, { dark: true, tex: 'cracks', a: .85, hold: .6, y: .032, spin: 0 });
         const st = S.dmg?.stats || {};
         // Fury of the Mountain: each pound a Molten Fissure off at random within its cone in front of you, lasting its
         // duration up to its most (note: one per pound, the data gives no number; their 8 m read off its video)
         if (st.fury_of_the_mountain_base_maximum_number_of_fissures) { const h = st.bear_fury_of_the_mountain_front_facing_cone_angle * Math.PI / 360, m = Math.atan2(S.dx, S.dz); fissure(S, c, m + rnd(-h, h), 8, S.A, 1, { cone: [m - h, m + h], dur: durOf(S), max: st.fury_of_the_mountain_base_maximum_number_of_fissures, lava: FMT.lava, wiggle: .35, step: fmPiece }); }
         else if (SPK) fissure(S, c, Math.atan2(S.dx, S.dz), 5, R, 1, { own: true });   // Earthshatter: one fissure, its area, its damage
         // Volcanic Fissure: one Molten Fissure (its branching ones off it), lasting its duration up to its most, which
-        // other Slams (and Rolling Magma) set off. note: its 5 m length is the scene's
-        else if (st.volcanic_fissure_base_maximum_number_of_fissures) fissure(S, c, Math.atan2(S.dx, S.dz), 5, .8, 1, { dur: durOf(S), max: st.volcanic_fissure_base_maximum_number_of_fissures, lava: FMT.lava });
+        // other Slams (and Rolling Magma) set off. Its look (warrior_volcanic_fissure fissure_01, Molten Crash's and Fury
+        // of the Mountain's; its tutorial video): a wavering crack of lava, each piece opening with rocks, rings, embers and
+        // strings of lava (fmPiece) and flames a metre high for about half a second, its branches off it at random.
+        // note: its 10 m length and the flames read off its video; where and how its branches run is Molten Crash's
+        else if (st.volcanic_fissure_base_maximum_number_of_fissures) fissure(S, c, Math.atan2(S.dx, S.dz), 10, .8, 1, { dur: durOf(S), max: st.volcanic_fissure_base_maximum_number_of_fissures, lava: FMT.lava, wiggle: .15, rand: true,
+          step: p => { fmPiece(p); fx.emit(6, { p: { x: p.x, y: .2, z: p.z }, r: .35, v: .3, up: 2.5, life: rnd(.4, .7), size: .45, grow: .4, c: 'fire', c2: 'ember', k: 1.8, drag: 1.5 }); } });
         else if (P.fissure && !FH && !SW) for (let j = -1; j <= 1; j++) fissure(S, c, Math.atan2(S.dx, S.dz) + j * .5, 5);   // Forge Hammer's only as it shatters; Sunder's wave is its fissure
         // the earthen object it leaves: Earthshatter's spike where its fissure ends, Forge Hammer's hammer where it lands
         if (P.earthen) { const spike = !!st.spike_slam_max_spikes; later(spike ? .3 : 0, () => earth(S, spike ? { x: c.x + S.dx * 5, z: c.z + S.dz * 5 } : c, spike ? st.spike_slam_max_spikes : st.forge_hammer_maximum_hammers, spike)); }   // the spike as its fissure ends
