@@ -4382,10 +4382,15 @@ export function initScene(el, api) {
   // note: it stands as you stood, facing where you rolled; the fresnel is drawn as a translucent glowing figure; which
   // of its parts plays on the roll and which on the copy is assumed from their names; the sizes are the scene's
   const LIL = { skin: 0x001a99, glow: 0x0019ff, pulse: 0x4d7dff, flash: 0x3347ff, trail: 0x3348ff, orb: 0x214aff, beam: 0x1c40ff };
+  // a copy of your figure where you stood, facing as you did, in these colours (G.dye() each tick: its model loads after)
+  function copyFig(p, skin, glow, ei, op) {
+    const G = makeHumanoid(fx); G.group.position.set(p.x, 0, p.z); G.group.rotation.y = facing;
+    G.dye = () => G.group.traverse(m => { if (!m.isMesh || !m.material?.color || m.userData.dyed) return; m.userData.dyed = true;
+      m.material = m.material.clone(); m.material.color.set(skin); m.material.emissive?.set(glow); m.material.emissiveIntensity = ei; m.material.transparent = true; m.material.opacity = op; m.material.depthWrite = false; m.castShadow = false; });
+    return G;
+  }
   function illusion(S, p) {
-    const st = S.dmg.stats, G = makeHumanoid(fx); G.group.position.set(p.x, 0, p.z); G.group.rotation.y = facing;
-    const dye = () => G.group.traverse(m => { if (!m.isMesh || !m.material?.color || m.userData.dyed) return; m.userData.dyed = true;   // its model loads after: dyed as it comes
-      m.material = m.material.clone(); m.material.color.set(LIL.skin); m.material.emissive?.set(LIL.glow); m.material.emissiveIntensity = .9; m.material.transparent = true; m.material.opacity = .55; m.material.depthWrite = false; m.castShadow = false; });
+    const st = S.dmg.stats, G = copyFig(p, LIL.skin, LIL.glow, .9, .55);
     const at = { x: p.x, y: 1.2, z: p.z };
     fx.glow(at, 1.2, LIL.flash, .2, 2.2); fx.emit(16, { p: at, r: .3, h: 1.4, v: .6, up: .3, life: .4, size: .1, c: LIL.flash, c2: 'white', k: 2, drag: 2 });
     liTrail(p);
@@ -4393,7 +4398,7 @@ export function initScene(el, api) {
     const q = { p, r: .3, life: Math.max(1, me.maxL * st['lingering_illusion_clone_base_maximum_life_%_of_owner_maximum_life'] / 100),
       hurt(n) { if (q.life > 0 && (q.life -= n) <= 0) { e.dead = true; pop(p, .6, LIL.glow); remnant(S, p); } } };
     const e = thing(G.group, durOf(S), { name: S.name, decoy: true, segs: [q],
-      tick(dt) { G.update(dt, {}); dye();
+      tick(dt) { G.update(dt, {}); G.dye();
         if ((beat -= dt) <= 0) { beat = .35; fx.ring(p, .15, .8, LIL.pulse, .35, { a: .55, y: 1.2, k: 2 }); }
         if (Math.random() < dt * 6) fx.emit(1, { p: { x: p.x, y: rnd(.2, 1.7), z: p.z }, r: .3, v: .2, up: .3, life: .4, size: .08, c: LIL.glow, c2: 'white', k: 2, drag: 1 });
       },
@@ -4412,14 +4417,11 @@ export function initScene(el, api) {
   const VOIDC = { skin: 0x15122a, sheen: 0xc2bfff, warm: 0xffcc80, ember: 0xffb359, ring: 0xffbf73, core: 0xffd199 };
   function voidCopy(S, p) {
     if (!spend({ id: S.name, cooldown: S.dmg.cooldown, uses: S.dmg.uses })) return;
-    const G = makeHumanoid(fx); G.group.position.set(p.x, 0, p.z); G.group.rotation.y = facing;
-    const dye = () => G.group.traverse(m => { if (!m.isMesh || !m.material?.color || m.userData.dyed) return; m.userData.dyed = true;
-      m.material = m.material.clone(); m.material.color.set(VOIDC.skin); m.material.emissive?.set(VOIDC.sheen); m.material.emissiveIntensity = .35; m.material.transparent = true; m.material.opacity = .75; m.material.depthWrite = false; m.castShadow = false; });
-    const at = { x: p.x, y: 1.2, z: p.z };
-    fx.glow(at, .7, VOIDC.sheen, rnd(.3, .35), 1.6);
+    const G = copyFig(p, VOIDC.skin, VOIDC.sheen, .35, .75);
+    fx.glow({ x: p.x, y: 1.2, z: p.z }, .7, VOIDC.sheen, rnd(.3, .35), 1.6);
     const q = { p, r: .3, life: 1, hurt(n) { if (q.life > 0 && (q.life -= n) <= 0) { e.dead = true; voidBoom(p, S.A); area(p, S.A, S); } } };
     const e = thing(G.group, durOf(S), { name: S.name, decoy: true, segs: [q],
-      tick(dt) { G.update(dt, {}); dye();
+      tick(dt) { G.update(dt, {}); G.dye();
         if (Math.random() < dt * 8) fx.emit(1, { p: { x: p.x, y: rnd(.2, 1.8), z: p.z }, r: .35, v: .3, up: .5, life: rnd(.7, 4) * .4, size: .07, c: VOIDC.warm, c2: 'white', k: 1.8, drag: 1 });
         if (Math.random() < dt * 3) fx.glow({ x: p.x, y: 1, z: p.z }, .9, VOIDC.warm, .4, 1.4);
       },
