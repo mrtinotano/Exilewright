@@ -16100,10 +16100,10 @@ export function initScene(el, api) {
   // Valako's Charge: the lightning damage you take builds charge; at its threshold it all goes into a chaining bolt (its cooldown)
   function valako(n) {
     const i = byName("Valako's Charge"), S = i >= 0 && mk(i), st = S && S.dmg?.stats; if (!st) return;
-    me.valakoMax = st.cast_on_damage_taken_threshold; vkHit();
+    const q = player.chest.getWorldPosition(V()); me.valakoMax = st.cast_on_damage_taken_threshold; vkHit(q);
     if ((me.valako = (me.valako || 0) + n) < me.valakoMax || !spend({ id: S.name, cooldown: S.dmg.cooldown, uses: S.dmg.uses })) return;
-    const X = partOf(S, 'ValakosChargeArcPlayer'), e = near(pp, sh(X).chainRange || SIM.chainRange); me.valako = 0; say(S.label, 'lightning'); vkBolt();
-    if (e) chain(player.chest.getWorldPosition(V()), e, { ...X, src: 'trigger', vk: true }, (sh(X).chains || 1) - 1);
+    const X = partOf(S, 'ValakosChargeArcPlayer'), e = near(pp, sh(X).chainRange || SIM.chainRange); me.valako = 0; say(S.label, 'lightning'); vkBolt(q);
+    if (e) chain(q, e, { ...X, src: 'trigger', vk: true }, (sh(X).chains || 1) - 1);
   }
   // Its look (Lightning Coil: LightningCoilIdle, LightningCoilHit, ValakosLuckBolt, ValakosLuckBeam; no tutorial video):
   // worn, lightning crackling over your chest (idle_fx: arcs for 0.35-0.65 s, 0.63 / 0.63 / 1, sparks and strings), the
@@ -16112,20 +16112,18 @@ export function initScene(el, api) {
   // a push for 0.53 s, warm bolts for 0.1-0.7 s 1 / 0.81 / 0.6); each chain a beam (beamAttack: 0.67 / 0.67 / 1, its core
   // 0.43 / 0.44 / 1) and at each enemy sparks, strings, tendrils and ribbons (0.42 / 0.88 / 1) for 0.1-0.7 s, a shockwave
   // for 0.5 s and lightning surging over it for 1.6-2.2 s (arcsurge 0.45 / 0.45 / 1). note: counts and sizes the scene's
-  const VKC = { arc: 0xa0a0ff, bolt: 0xffcf98, beam: 0xacacff, core: 0x6f70ff, spark: 0xaaaaff, string: 0x898aff, ribbon: 0x6ce0ff, push: 0x8687ff, surge: 0x7373ff };
+  const VKC = { arc: 0xa0a0ff, bolt: 0xffcf98, beam: 0xacacff, core: 0x6f70ff, spark: 0xaaaaff, ribbon: 0x6ce0ff, push: 0x8687ff, surge: 0x7373ff };
   const vkArc = (q, r, c, life) => fx.bolt(V(q.x + rnd(-r, r), q.y + rnd(-r, r), q.z + rnd(-r, r)), V(q.x + rnd(-r, r), q.y + rnd(-r, r), q.z + rnd(-r, r)), c, life, .02, .5);
   function vkIdle(dt, k) {
     const q = player.chest.getWorldPosition(V());
     if (Math.random() < dt * (1.5 + 10 * k)) vkArc(q, .3, VKC.arc, rnd(.35, .65) * .4);
     if (Math.random() < dt * (1 + 8 * k)) fx.emit(1, { p: q, r: .25, v: .6, life: rnd(.23, .57), size: .03, c: VKC.spark, c2: 'white', k: 2.4, g: 3 });
   }
-  function vkHit() {
-    const q = player.chest.getWorldPosition(V());
+  function vkHit(q) {
     fx.flash(q, VKC.push, 5, .165, 3); fx.glow(q, .6, VKC.push, .3, 2.2);
     for (let i = 0; i < 3; i++) vkArc(q, .35, VKC.arc, rnd(.25, .55) * .4);
   }
-  function vkBolt() {
-    const q = player.chest.getWorldPosition(V());
+  function vkBolt(q) {
     fx.ball(q, .35, VKC.core, .3, 2.4); fx.glow(q, 1.4, VKC.push, .525, 2.4); fx.flash(q, VKC.beam, 12, .165, 5);
     fx.ring(pp, .3, 2, VKC.beam, rnd(.6, 1), { a: .5, y: 1.1 });
     for (let i = 0; i < 6; i++) vkArc(q, .5, VKC.arc, rnd(.25, .55) * .4);
