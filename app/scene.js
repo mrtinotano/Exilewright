@@ -3481,7 +3481,7 @@ export function initScene(el, api) {
   function chain(from, d, S, n, seen = new Set(), mult = 1) {
     const to = chest(d), R = sh(S).chainRange || SIM.chainRange;
     if (!seen.size && S.els?.includes('lightning') && Math.random() * 100 < (S.dmg?.sum?.['lightning_skill_additional_chain_chance_%'] || 0)) n++;   // the tree's chance for Lightning skills to chain once more
-    if (S.name === 'Spiral Volley') svChain(from, to); else if ((S.name === 'Arc' || S.arcBeam) && S.el === 'lightning') arcLook(from, to, !seen.size); else if (S.expr) exBolt(from, to); else if (S.name === 'Lightning Arrow' && !seen.size) laHit(to, d); else if (S.name === 'Galvanic Field') galvBeam(from, to); else { fx.bolt(from, to, S.el, .18); fx.flash(to, S.el, 12, .2, 6); }
+    if (S.name === 'Spiral Volley') svChain(from, to); else if ((S.name === 'Arc' || S.arcBeam) && S.el === 'lightning') arcLook(from, to, !seen.size); else if (S.expr) exBolt(from, to); else if (S.name === 'Lightning Arrow' && !seen.size) laHit(to, d); else if (S.name === 'Galvanic Field') galvBeam(from, to); else if (S.vk) vkBeam(from, to); else { fx.bolt(from, to, S.el, .18); fx.flash(to, S.el, 12, .2, 6); }
     const cst = S.dmg?.stats || {}, RC = cst['active_skill_projectile_damage_+%_final_for_each_remaining_chain'] || 0;   // Arc's quality: more per chain it has left
     seen.add(d); hit(d, S, { mult: mult * (1 + (S.perChain || 0) * (S.chained || 0) / 100) * (1 + RC * Math.max(0, n) / 100) });   // Crescendo Arrows: per time it has Chained
     const free = d.curse && flagOf(S.name, 'always_chain_from_cursed_enemies');   // Coiling Bolts: through any number of Cursed targets
@@ -14094,6 +14094,7 @@ export function initScene(el, api) {
     const BR = empower.find(e => e.type === 'repeat' && e.name === 'Barrage');   // Barrage Empowering: your weapon glows
     if (BR) { const H = hand(), c = BR.charged ? BARRAGE.charged : BARRAGE.core; fx.emit(2, { p: H, r: .15, v: .2, up: .15, life: .4, size: .13, c, c2: 'white', k: 2.4, drag: 1 }); if (Math.random() < .25) fx.glow(H, .7, c, .2, 2); }
     if (empower.some(e => e.type === 'repeat' && e.flag === 'unleashable')) unlOrbs();   // Unleash Empowering
+    if (byName("Valako's Charge") >= 0) vkIdle(dt, Math.min(1, (me.valako || 0) / (me.valakoMax || Infinity)));   // Lightning Coil worn
     if (empower.some(e => e.type === 'echo')) scWeapon(dt);   // Seismic Cry Empowering your Slams
     if (empower.some(e => e.type === 'fire')) { const H = hand(); fx.emit(2, { p: H, r: .18, v: .15, up: 1.4, life: rnd(.25, .45), size: .3, c: ICRY.flame, c2: ICRY.dark, k: 2.6 }); if (Math.random() < .2) fx.glow(H, .9, ICRY.dark, .2, 2); }   // Infernal Cry Empowering: your weapon aflame
     ironShards(dt);
@@ -16098,10 +16099,45 @@ export function initScene(el, api) {
   }
   // Valako's Charge: the lightning damage you take builds charge; at its threshold it all goes into a chaining bolt (its cooldown)
   function valako(n) {
-    const i = byName("Valako's Charge"), S = i >= 0 && mk(i), st = S && S.dmg?.stats;
-    if (!st || (me.valako = (me.valako || 0) + n) < st.cast_on_damage_taken_threshold || !spend({ id: S.name, cooldown: S.dmg.cooldown, uses: S.dmg.uses })) return;
-    const X = partOf(S, 'ValakosChargeArcPlayer'), e = near(pp, sh(X).chainRange || SIM.chainRange); me.valako = 0; say(S.label, 'lightning');
-    if (e) chain(V(pp.x, 1.2, pp.z), e, { ...X, src: 'trigger' }, (sh(X).chains || 1) - 1);
+    const i = byName("Valako's Charge"), S = i >= 0 && mk(i), st = S && S.dmg?.stats; if (!st) return;
+    me.valakoMax = st.cast_on_damage_taken_threshold; vkHit();
+    if ((me.valako = (me.valako || 0) + n) < me.valakoMax || !spend({ id: S.name, cooldown: S.dmg.cooldown, uses: S.dmg.uses })) return;
+    const X = partOf(S, 'ValakosChargeArcPlayer'), e = near(pp, sh(X).chainRange || SIM.chainRange); me.valako = 0; say(S.label, 'lightning'); vkBolt();
+    if (e) chain(player.chest.getWorldPosition(V()), e, { ...X, src: 'trigger', vk: true }, (sh(X).chains || 1) - 1);
+  }
+  // Its look (Lightning Coil: LightningCoilIdle, LightningCoilHit, ValakosLuckBolt, ValakosLuckBeam; no tutorial video):
+  // worn, lightning crackling over your chest (idle_fx: arcs for 0.35-0.65 s, 0.63 / 0.63 / 1, sparks and strings), the
+  // more the charge (its emitter's intensity); each lightning hit taken a flash, arcs and a shimmer on your chest for
+  // 0.17-0.55 s (hit_armour); full, a burst at your chest (bolt.pet: a core for 0.3 s, a wave for 0.6-1 s, a flash, arcs,
+  // a push for 0.53 s, warm bolts for 0.1-0.7 s 1 / 0.81 / 0.6); each chain a beam (beamAttack: 0.67 / 0.67 / 1, its core
+  // 0.43 / 0.44 / 1) and at each enemy sparks, strings, tendrils and ribbons (0.42 / 0.88 / 1) for 0.1-0.7 s, a shockwave
+  // for 0.5 s and lightning surging over it for 1.6-2.2 s (arcsurge 0.45 / 0.45 / 1). note: counts and sizes the scene's
+  const VKC = { arc: 0xa0a0ff, bolt: 0xffcf98, beam: 0xacacff, core: 0x6f70ff, spark: 0xaaaaff, string: 0x898aff, ribbon: 0x6ce0ff, push: 0x8687ff, surge: 0x7373ff };
+  const vkArc = (q, r, c, life) => fx.bolt(V(q.x + rnd(-r, r), q.y + rnd(-r, r), q.z + rnd(-r, r)), V(q.x + rnd(-r, r), q.y + rnd(-r, r), q.z + rnd(-r, r)), c, life, .02, .5);
+  function vkIdle(dt, k) {
+    const q = player.chest.getWorldPosition(V());
+    if (Math.random() < dt * (1.5 + 10 * k)) vkArc(q, .3, VKC.arc, rnd(.35, .65) * .4);
+    if (Math.random() < dt * (1 + 8 * k)) fx.emit(1, { p: q, r: .25, v: .6, life: rnd(.23, .57), size: .03, c: VKC.spark, c2: 'white', k: 2.4, g: 3 });
+  }
+  function vkHit() {
+    const q = player.chest.getWorldPosition(V());
+    fx.flash(q, VKC.push, 5, .165, 3); fx.glow(q, .6, VKC.push, .3, 2.2);
+    for (let i = 0; i < 3; i++) vkArc(q, .35, VKC.arc, rnd(.25, .55) * .4);
+  }
+  function vkBolt() {
+    const q = player.chest.getWorldPosition(V());
+    fx.ball(q, .35, VKC.core, .3, 2.4); fx.glow(q, 1.4, VKC.push, .525, 2.4); fx.flash(q, VKC.beam, 12, .165, 5);
+    fx.ring(pp, .3, 2, VKC.beam, rnd(.6, 1), { a: .5, y: 1.1 });
+    for (let i = 0; i < 6; i++) vkArc(q, .5, VKC.arc, rnd(.25, .55) * .4);
+    for (let i = 0; i < 6; i++) { const a = rnd(TAU), l = rnd(.6, 1.2); fx.bolt(q.clone(), V(q.x + Math.cos(a) * l, q.y + rnd(-.4, .6), q.z + Math.sin(a) * l), VKC.bolt, rnd(.1, .7) * .4, .025, .4); }
+  }
+  function vkBeam(from, to) {
+    fx.bolt(from, to, VKC.core, .3, .1, .3); fx.bolt(from, to, VKC.beam, .25, .045, .5); fx.bolt(from, to, 'white', .15, .02, .35);
+    fx.ball(to, .5, VKC.push, .5, 1.6); fx.flash(to, VKC.beam, 10, .2, 5);
+    fx.emit(14, { p: to, r: .3, v: 2.4, life: rnd(.035, .375), size: .05, c: VKC.spark, c2: 'white', k: 2.8, g: 4, drag: 2 });
+    fx.emit(8, { p: to, r: .3, v: 1, up: .8, life: rnd(.1, .7), size: .1, c: VKC.ribbon, c2: 'white', k: 2.2, drag: 2 });
+    for (let i = 0; i < 4; i++) vkArc(to, .5, VKC.core, rnd(.1, .5) * .5);
+    for (let k = 0, n = 10; k < n; k++) later(k * .19, () => vkArc(to, .55, VKC.surge, .2));   // its lightning surging over it, 1.6-2.2 s
   }
   function retaliate(d) {
     const D = thornsOf(); if (!D || d.dead) return;
