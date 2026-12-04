@@ -11115,7 +11115,31 @@ export function initScene(el, api) {
   // Walking Calamity: for its duration meteors fall on the enemies around you at its interval, more often per enemy in its
   // area after the first (its +% each, up to its cap), every so many a large one (its part) not on the same enemy within
   // its time; you gain its % of damage as fire and its Rage regeneration
-  // note: without Bear form in the scene, its effects are never suppressed; a small meteor's area the data does not give: 1 m
+  // note: without Bear form in the scene, its effects are never suppressed. A small meteor's area its hit's (0.8 m)
+  // Its look (druid_walkingcalamity; its tutorial video): its roar (onact_chestburst, onact_chestsurge) fire and embers
+  // pulled in to you for 0.25-0.85 s (pullFire 1 / 0.61 / 0.12), a blast of heat for 0.225 s (stunOomph 1 / 0.4 / 0.1), a
+  // glow round you for 1 s, the ground ruined for 1.5-3 s (grdRuin 1 / 0.47 / 0.12), lava erupting for 3-6 s (lavaErupt
+  // 1 / 0.49 / 0.2), embers for 0.25-4 s (cataclysmEmbers 1 / 0.67 / 0.3) and a ring of smoke for 3.5-4 s; while it lasts
+  // your skin lit (calamityBuff_Skin 1 / 0.59 / 0.21), fire trailing your paws for 1-2 s (calamityPaws 1 / 0.63 / 0.2)
+  // and the screen's edges darkened (environmentdarkening); a small meteor Firestorm's bolt (WalkingCalamityMeteor:
+  // fire_firestorm fireBolt), a large one Apocalypse's meteor (WalkingCalamityMeteorLarge: unleash_the_elements
+  // Fire_Meteor). note: the counts, sizes and speeds the scene's
+  const WCAL = { pull: 0xffcd61, oomph: 0xffa959, ruin: 0xffb663, lava: 0xffb97c, ember: 0xffd695, smoke: 0x2b2b2b, skin: 0xffcb7e, paw: 0xffd07c };
+  function wcRoar() {
+    const c = { x: pp.x, z: pp.z }, q = { x: c.x, y: 1.2, z: c.z };
+    for (let k = 0; k < 20; k++) { const a = k / 20 * TAU, o = { x: c.x + Math.cos(a) * 2.6, y: rnd(.3, 1.8), z: c.z + Math.sin(a) * 2.6 }; fx.emit(1, { p: o, dir: V(-Math.cos(a), .1, -Math.sin(a)), v: 4.5, life: rnd(.25, .85), size: .25, c: WCAL.pull, c2: WCAL.ember, k: 2.2, drag: .4 }); }
+    fx.ball(q, 1.6, WCAL.oomph, .225, 2.4); fx.glow(q, 4, WCAL.oomph, 1, 2.2);
+    const D = fx.decal(c, 2.2, 'cracks', WCAL.ruin, { a: .8, k: 1.6 }); later(rnd(1.5, 3), () => D.remove());
+    fx.emit(14, { p: { x: c.x, y: .1, z: c.z }, r: 1.2, v: .6, up: 3, life: rnd(3, 6) * .4, size: .12, c: WCAL.lava, c2: WCAL.ember, k: 2, g: 5, drag: .5 });
+    fx.emit(30, { p: q, r: .4, v: 3.5, up: 1.5, life: rnd(.25, 4) * .5, size: .05, c: WCAL.ember, c2: 'white', k: 2.6, g: 1, drag: 1.2 });
+    fx.emit(12, { p: { x: c.x, y: .3, z: c.z }, r: .8, v: 2.5, flat: true, life: rnd(3.5, 4) * .5, size: .9, grow: 2, c: WCAL.smoke, smoke: true, a: .35, drag: 1.5 });
+    me.skin = { at: time, hex: WCAL.oomph, dur: 1 }; shake = .3;
+  }
+  function wcLook(dt) {   // its paws aflame while it lasts
+    if (Math.random() > dt * 24) return;
+    const L = V(), R = V(); player.palms(L, R);
+    for (const h of [L, R, { x: pp.x + rnd(-.2, .2), y: .1, z: pp.z + rnd(-.2, .2) }]) fx.emit(1, { p: h, r: .05, v: .2, up: .6, life: rnd(1, 2) * .4, size: .12, c: WCAL.paw, c2: WCAL.ember, k: 2.4, drag: 1.5 });
+  }
   // The Stars Answer (Runeseeker's Call): the same Starfall with its own stars (cold and physical), a small one's area its
   // stat set's (TheStarsAnswerCometPlayer: 0.8 m), a large one (its part) leaving Chilled Ground for its time; no fire or Rage.
   // Cannot be cast while active (its text). note: how long it lasts is in none of the data: here while you live
@@ -11156,19 +11180,20 @@ export function initScene(el, api) {
   }
   K.calamity = S => {
     const SA = S.name === 'The Stars Answer', st = S.dmg?.stats || {}, dur = SA ? Infinity : durOf(S), L = partOf(S, SA ? 'TheStarsAnswerEmpoweredCometPlayer' : 'WalkingCalamityMeteorLargePlayer'), last = new Map(); let tk = 0, n = 0;
+    const small = SA ? .8 : api.geo({ ...S.g, part: 'hit' }).radius || 1;   // a small meteor's area: its hit's
     if (SA) { const T = useTime(S); tsaCast(T); later(T, () => { setBuff({ label: S.label, name: S.name, c: css('cold'), s: dur }); tsaRise(); fall(); }); }
     else { me.calamity = { until: time + dur, rage: st.walking_calamity_base_rage_regeneration_per_minute || 0 };
       setBuff({ label: S.label, name: S.name, c: css('fire'), s: dur, sup: true, gain: { el: 'fire', pct: st['walking_calamity_non_skill_base_all_damage_%_to_gain_as_fire'] || 0 } });
-      fx.ring(pp, .3, S.A, 'fire', .6); shake = .3; fall(); }
+      wcRoar(); fall(); }
     function fall() { thing(holder(pp), dur, { name: S.name, tick(dt) {
       if ((tk -= dt) > 0) return;
       const ins = inside(pp, S.A), more = Math.min(st['walking_calamity_meteor_frequency_+%_cap'] || 0, Math.max(0, ins.length - (st.walking_calamity_ignore_first_x_enemies_for_frequency_increase || 0)) * (st['walking_calamity_meteor_frequency_+%_per_enemy_in_walking_calamity_radius'] || 0));
       tk = (st.walking_calamity_spawn_meteor_every_ms || 150) / 1000 / (1 + more / 100);
       const big = L && ++n % (st.walking_calamity_large_meteor_every || Infinity) === 0, pick = ins.filter(d => !big || time - (last.get(d) ?? -99) >= st.walking_calamity_large_meteor_same_target_prevention_duration_ms / 1000);
-      const d = pick[Math.floor(rnd(pick.length))], q = d ? { x: d.pos.x, z: d.pos.z } : around(pp, S.A), X = big ? L : S, r = big ? L.A : SA ? .8 : 1;
+      const d = pick[Math.floor(rnd(pick.length))], q = d ? { x: d.pos.x, z: d.pos.z } : around(pp, S.A), X = big ? L : S, r = big ? L.A : small;
       if (big && d) last.set(d, time);
       if (SA) return tsaStar(q, big, () => { area(q, r, X); if (big) ground('chilled', q, r, durOf(L), L); });
-      fx.streak(V(q.x + 2, 13, q.z - 1.5), V(q.x, 0, q.z), 'fire', big ? .3 : .14, .07, 1.8); later(.16, () => { pop(q, r, 'fire'); area(q, r, X); });
+      if (big) apoMeteor(q, r, .45, () => area(q, r, X)); else { fsFall(q, 'fire'); later(.16, () => { fsLand(q, r, 'fire'); area(q, r, X); }); }
     } }); }
   };
   // Apocalypse: for its duration, at its interval, one of its Elemental skills around an enemy near you: its Hailstorm
@@ -11182,6 +11207,13 @@ export function initScene(el, api) {
   // 0.11); a blue marker pulsing on the ground with sparks, then a bolt out of the sky and a blue shockwave (lightning:
   // beam 0.15 / 0.24 / 1, shockwave 0.24 / 0.48 / 1)
   const APO = { skin: 0xff8833, ice: 0x9ec9ff, frost: 0xa6ffff, fire: 0xff731c, bolt: 0x3d6bff, wave: 0x3d7aff, flash: 0xc2c9ff, smoke: 0x3a3028 };
+  function apoMeteor(c, R, fly, hit) {   // Apocalypse's meteor (Walking Calamity's large one too)
+    lob(fx.orb('fire', .5), V(c.x + 5, 22, c.z - 4), V(c.x, .3, c.z), fly, 0, () => {
+      pop(c, R, 'fire'); hit(); shake = .4; fx.glow({ x: c.x, y: 1, z: c.z }, R * 2.5, APO.fire, .35, 3);
+      const D = fx.decal(c, R * .9, 'cracks', APO.fire, { a: .8 }); later(1.4, () => D.remove());
+      fx.emit(18, { p: { x: c.x, y: .3, z: c.z }, r: R * .4, v: R * 1.6, flat: true, life: .9, size: .5, grow: 2, c: APO.smoke, drag: 2 });
+      fx.emit(14, { p: { x: c.x, y: .3, z: c.z }, r: .5, v: 3, up: 4, life: .8, size: .14, c: 0x5a4030, c2: 'fire', g: 10 }); }, { trail: 'fire', big: true });
+  }
   K.apocalypse = S => {
     const st = S.dmg?.stats || {}, dur = durOf(S), F = partOf(S, 'ApocalypseFirePlayer'), L = partOf(S, 'ApocalypseLightningPlayer'), LF = partOf(S, 'ApocalypseLightningFinalStrikePlayer');
     const r2 = S.G?.radius2 || .8; let tk = 0;
@@ -11198,11 +11230,7 @@ export function initScene(el, api) {
           fx.ring(q, .1, r2 * 1.6, APO.frost, .35, { a: .8 }); const D = fx.decal(q, r2 * 1.3, 'patch', APO.ice, { a: .55 }); later(.8, () => D.remove());
           fx.emit(10, { p: { x: q.x, y: .2, z: q.z }, r: r2 * .5, v: 2, up: 1.2, life: .45, size: .14, c: 0xe6f6ff, c2: APO.frost, drag: 2, g: 3 }); area(q, r2, S); }, { trail: APO.ice })); } },
       F && (c => { const w = F.dmg.stats.unleash_meteor_time_till_impact_ms / 1000, fly = Math.min(.45, w); fx.telegraph(c, F.A, 'fire', w);
-        later(w - fly, () => lob(fx.orb('fire', .5), V(c.x + 5, 22, c.z - 4), V(c.x, .3, c.z), fly, 0, () => {
-          pop(c, F.A, 'fire'); boom(c, F.A, F); shake = .4; fx.glow({ x: c.x, y: 1, z: c.z }, F.A * 2.5, APO.fire, .35, 3);
-          const D = fx.decal(c, F.A * .9, 'cracks', APO.fire, { a: .8 }); later(1.4, () => D.remove());
-          fx.emit(18, { p: { x: c.x, y: .3, z: c.z }, r: F.A * .4, v: F.A * 1.6, flat: true, life: .9, size: .5, grow: 2, c: APO.smoke, drag: 2 });
-          fx.emit(14, { p: { x: c.x, y: .3, z: c.z }, r: .5, v: 3, up: 4, life: .8, size: .14, c: 0x5a4030, c2: 'fire', g: 10 }); }, { trail: 'fire', big: true })); }),
+        later(w - fly, () => apoMeteor(c, F.A, fly, () => boom(c, F.A, F))); }),
       L && (c => { const n = L.dmg.stats.unleash_static_field_number_of_pluses || 1, w = L.dmg.stats.unleash_static_field_time_till_final_strike_ms / 1000, dec = fx.decal(c, L.A, 'ring', APO.bolt, { a: .6, pulse: 9 });
         for (let k = 0; k < n; k++) later(k * w / n, () => { fx.ring(c, .2, L.A, APO.bolt, .4, { a: .7 }); fx.emit(6, { p: { x: c.x, y: .2, z: c.z }, r: L.A * .6, v: 1.5, up: 1, life: .3, size: .1, c: APO.flash, c2: 'white', drag: 2 }); area(c, L.A, L); });
         later(w, () => { dec.remove(); fx.bolt(V(c.x, 16, c.z), V(c.x, 0, c.z), APO.bolt, .3, .2, .5); fx.bolt(V(c.x + .3, 16, c.z - .2), V(c.x, 0, c.z), APO.flash, .25, .07, .7);
@@ -14446,6 +14474,7 @@ export function initScene(el, api) {
     if (!w && howl) { w = .3; WG.set(HOWL.skin); }
     const lb = time < (me.lunar?.until ?? -9); if (lb) { lbLook(dt); if (!w) { w = .55; WG.set(LBL.fur); } }   // Lunar Blessing's fur
     if (time < (me.unbound?.until ?? -9)) { unbLook(dt); if (!w) { w = .3; WG.set(UNB.skin); } }   // Unbound
+    if (time < (me.calamity?.until ?? -9)) { wcLook(dt); if (!w) { w = .35; WG.set(WCAL.skin); } }   // Walking Calamity
     if (!w && me.form === 'Molten Crash') { w = .45; WG.set(MCR.vein); }   // its monstrosity's red veins
     if (howl) {
       if (Math.random() < .4) fx.emit(1, { p: { x: pp.x, y: rnd(.3, 1.8), z: pp.z }, r: .45, v: .15, up: .2, life: 1.4, size: .06, c: HOWL.glitter, c2: 'white', k: 2.2, drag: 1 });
@@ -17613,7 +17642,7 @@ export function initScene(el, api) {
     // you. note: how near is not in the data: the scene's targeting reach around you
     const CW = step > 1e-4 && sheet().corpsewade ? byName('Decompose') : -1;
     if (CW >= 0 && (me.cwWalked = (me.cwWalked || 0) + step) >= (base(CW)?.dmg?.stats?.trigger_on_X_units_travelled || Infinity) / 10) { me.cwWalked = 0; const d = corpseAt(pp, SIM.snap); if (d) use(CW, { at: { x: d.pos.x, z: d.pos.z }, src: 'meta' }); }
-    kaomLook(dt); arcticLook(dt); vbLook(dt); rain.update(); faerieLook(); moths.update(); apoK = Math.max(0, Math.min(1, apoK + (time < (me.apo?.until ?? -9) ? dt * 2 : -dt))); { const lk = lbDark(); arena.dim(Math.max(apoK, lk), lk > apoK); }
+    kaomLook(dt); arcticLook(dt); vbLook(dt); rain.update(); faerieLook(); moths.update(); apoK = Math.max(0, Math.min(1, apoK + (time < Math.max(me.apo?.until ?? -9, me.calamity?.until ?? -9) ? dt * 2 : -dt))); { const lk = lbDark(); arena.dim(Math.max(apoK, lk), lk > apoK); }
     let da = facing - player.group.rotation.y; da = Math.atan2(Math.sin(da), Math.cos(da)); player.group.rotation.y += da * Math.min(1, dt * 16);
 
     // camera and cursor
