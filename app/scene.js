@@ -10912,10 +10912,12 @@ export function initScene(el, api) {
     volcano(S) {
       const st = S.dmg?.stats || {}, c = S.at, step = (S.dmg?.useTime || SIM.castTime) * (st['volcano_gain_stage_every_%_of_cast_time'] || 100) / 100;
       const n = Math.min(st.volcano_maximum_number_of_stages || 1, 1 + Math.floor((S.held || 0) / step)), X = partOf(S, 'VolcanoProjectilePlayer'), XS = partOf(S, 'VolcanoSlamPlayer');
-      const one = sh(X || S).projectiles || 1, spread = S.G?.radius2 || 3;
+      const one = sh(X || S).projectiles || 1, spread = S.G?.radius2 || 3, v = (st['active_skill_projectile_speed_+%_variation_final'] || 0) / 100;
       limit(o => o.volcano && o.name === S.name, st.volcano_base_number_of_geysers_allowed || 1, S);
+      // each its own speed (its variation, up to 80% faster); note: the flight (1 s at the slowest, 4 m high) from its
+      // tutorial video, its mortar's speed giving no time
       const spray = (k, Y) => { for (let j = 0; j < k; j++) { const a = rnd(TAU), r = Math.sqrt(rnd()) * spread, q = { x: c.x + Math.cos(a) * r, z: c.z + Math.sin(a) * r }, m = fx.orb(VOLC.lava, .12);
-        lob(m, V(c.x, .4, c.z), V(q.x, .1, q.z), .5, 2.4, () => { volImpact(q, Y.A); area(q, Y.A, { ...Y, mult: S.mult }); }, { drip: VOLC.lava,
+        lob(m, V(c.x, .4, c.z), V(q.x, .1, q.z), 1 / (1 + rnd(v)), 4, () => { volImpact(q, Y.A); area(q, Y.A, { ...Y, mult: S.mult }); }, { drip: VOLC.lava,
           each: () => fx.emit(1, { p: m.position, v: .3, life: .5, size: .14, c: VOLC.flame, c2: VOLC.ember, k: 2.2, drag: 1 }) }); } };
       fx.text({ x: c.x, y: 2.4, z: c.z }, t('Stage {0}', n), css('fire'));
       volErupt(c, S.A); area(c, S.A, { ...S, mult: S.mult * (1 + (st['volcano_initial_explosion_damage_+%_final_per_additional_stage'] || 0) * (n - 1) / 100) }); shake = .3;
