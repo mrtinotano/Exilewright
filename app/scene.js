@@ -13992,6 +13992,31 @@ export function initScene(el, api) {
     for (const k of [0, Math.PI]) { const a = time * 5 + k; fx.emit(2, { p: { x: pp.x + Math.cos(a) * .45, y: 1.2 + Math.sin(time * 3 + k) * .2, z: pp.z + Math.sin(a) * .45 }, r: .02, v: 0, up: .05, life: .6, size: .11, c: CONV.ribbon, c2: 'white', k: 3, drag: 1 }); }
     if (Math.random() < dt * 6) fx.emit(1, { p: { x: pp.x, y: rnd(.6, 1.6), z: pp.z }, r: .35, v: .1, up: 1.5, life: .3, size: .1, c: CONV.flare, c2: 'white', k: 2.4 });
   }
+  // Unbound Avatar's look (invoker/unbound_avatar; no tutorial video): becoming Unbound (unbound_activate.pet at your
+  // feet) a blur and a sphere of force (0.25 s, 0.4 s), a burst of each element (fire 1.25 / 0.42 / 0.06, cold 0.75 / 0.95
+  // / 1.25, lightning 0.19 / 0.29 / 1.25: 0.075-0.2 s), ribbons of fire (1 / 0.4 / 0.15, 0.48-0.52 s), forks of lightning
+  // (0.2 / 0.28 / 1, 0.4-0.6 s), cold smoke (1.45 / 1.72 / 2, 0.35-1.2 s), ice crystals (0.6 / 0.8 / 1, 1.5-2.5 s) and
+  // embers (1.2-2.5 s); while Unbound (unbound_buff.epk: core_attachment on your chest, unbound_chest.pet) ribbons of fire
+  // (1 / 0.51 / 0.15, 1.5-2.5 s) and of frost (0.38 / 0.53 / 0.75, 1 s) wind round your chest about a blue core (0.15 /
+  // 0.24 / 1, 1 s), little bolts dropping off it (0.03 / 0.04 / 0.2, 0.15-0.55 s), your body pale blue over (unbound_buff_
+  // pass 1.4 / 1.64 / 2). note: their sizes and counts are the scene's
+  const UNB = { fire: 0xff9d3f, cold: 0xcbe2ff, lightning: 0x6c85ff, ribbon: 0xffab6c, fork: 0x7c90ff, smoke: 0xddefff, crystal: 0xcbe7ff, ember: 0xffbcbc, flame: 0xffbd6c, frost: 0xbcdaff, core: 0x6c85ff, drop: 0x6676ff, skin: 0xdaeaff };
+  function unbAct() {
+    const c = player.chest.getWorldPosition(V()), f = { x: pp.x, y: .1, z: pp.z };
+    fx.glow(c, 1.2, 0xffffff, .25, 1.4); fx.ball(c, .9, UNB.smoke, .4, 1.4); me.skin = { at: time, hex: UNB.skin, dur: .6 };
+    ['fire', 'cold', 'lightning'].forEach((e, i) => later(i * .04, () => fx.glow(c, 1.6, UNB[e], rnd(.075, .2), 2.6)));
+    for (let i = 0; i < 12; i++) { const a = i / 12 * TAU; fx.emit(1, { p: { x: pp.x + Math.cos(a) * .3, y: .2, z: pp.z + Math.sin(a) * .3 }, dir: V(-Math.sin(a) * 2, 3, Math.cos(a) * 2), life: .5, size: .12, c: UNB.ribbon, c2: UNB.fire, k: 2.4, drag: 2 }); }
+    for (let i = 0; i < 5; i++) { const a = rnd(TAU), l = rnd(1, 1.8); fx.bolt(c, V(c.x + Math.cos(a) * l, rnd(.1, 1.8), c.z + Math.sin(a) * l), UNB.fork, rnd(.4, .6), .03, .3); }
+    fx.emit(10, { p: f, r: .5, v: 1.2, up: .4, life: rnd(.35, 1.2), size: .45, grow: 1.6, c: UNB.smoke, smoke: true, a: .35 });
+    fx.emit(14, { p: c, r: .3, v: 2.5, up: 2, life: rnd(1.5, 2.5), size: .05, c: UNB.crystal, c2: 'white', k: 2.2, g: 4, drag: 1 });
+    fx.emit(16, { p: c, r: .4, v: 1.5, up: 1.5, life: rnd(1.2, 2.5), size: .04, c: UNB.ember, c2: UNB.fire, k: 2.6, drag: 1 });
+  }
+  function unbLook(dt) {
+    const c = player.chest.getWorldPosition(V());
+    [[UNB.flame, 0], [UNB.frost, Math.PI]].forEach(([col, k]) => { const a = time * 4 + k; fx.emit(1, { p: { x: c.x + Math.cos(a) * .4, y: c.y + Math.sin(time * 2.6 + k) * .25, z: c.z + Math.sin(a) * .4 }, r: .02, v: 0, up: .1, life: col === UNB.flame ? rnd(1.5, 2.5) * .4 : .4, size: .13, c: col, c2: 'white', k: 2.6, drag: 1 }); });
+    if (Math.random() < dt * 3) fx.glow(c, .7, UNB.core, 1, 1.8);
+    if (Math.random() < dt * 5) fx.bolt(V(c.x + rnd(-.25, .25), c.y, c.z + rnd(-.25, .25)), V(c.x + rnd(-.3, .3), rnd(.05, .4), c.z + rnd(-.3, .3)), UNB.drop, rnd(.15, .55) * .4, .02, .2);
+  }
   const WARD = 0x125eff, WG = new THREE.Color();
   const HSH = { hand: 0x6be0ff, ward: 0xa3c4ed, rune: 0x083dff };   // Hollow Shell's (its effects' colours)
   function kaomLook(dt) {
@@ -14008,6 +14033,7 @@ export function initScene(el, api) {
     const howl = empower.some(e => e.type === 'cold');   // Arctic Howl Empowering your attacks
     if (!w && howl) { w = .3; WG.set(HOWL.skin); }
     const lb = time < (me.lunar?.until ?? -9); if (lb) { lbLook(dt); if (!w) { w = .55; WG.set(LBL.fur); } }   // Lunar Blessing's fur
+    if (time < (me.unbound?.until ?? -9)) { unbLook(dt); if (!w) { w = .3; WG.set(UNB.skin); } }   // Unbound
     if (!w && me.form === 'Molten Crash') { w = .45; WG.set(MCR.vein); }   // its monstrosity's red veins
     if (howl) {
       if (Math.random() < .4) fx.emit(1, { p: { x: pp.x, y: rnd(.3, 1.8), z: pp.z }, r: .45, v: .15, up: .2, life: 1.4, size: .06, c: HOWL.glitter, c2: 'white', k: 2.2, drag: 1 });
@@ -14874,6 +14900,7 @@ export function initScene(el, api) {
     if (UF) {
       if ((me.fury || 0) < UF) { toast(t('{0} needs {1} Unbound Fury', S.label, UF)); return false; }
       const st = S.dmg.stats; me.fury = 0;
+      setBuff({ label: S.label, name: S.name, c: css('lightning'), s: durOf(S) }); unbAct();
       me.unbound = { until: time + durOf(S), more: 1 + st['ailment_bearer_elemental_damage_+%_final'] / 100, chance: 1 + st['unbound_ailment_elemental_ailment_chance_+%_final'] / 100, build: 1 + st['unbound_ailment_hit_damage_elemental_immobilisation_multiplier_+%_final'] / 100 };
     }
     // Spell Totem: it consumes its number of Power and Endurance Charges in any combination, for its more damage per Power
