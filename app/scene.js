@@ -521,7 +521,8 @@ export function initScene(el, api) {
     const CB = S.combust; if (CB && !CB.done && Math.random() * 100 < CB.T.dmg.stats['imbue_weapon_combust_trigger_chance_%']) { CB.done = true; const c = { x: d.pos.x, z: d.pos.z }; later(.05, () => { twBoom(c, CB.T.A); area(c, CB.T.A, CB.T); }); }
     const PS = S.palmShot; if (PS && !PS.done) { PS.done = true; later(0, () => spgFire(PS.X, S.dx, S.dz)); }   // Staggering Palm's buff: its projectile on the attack's first hit
     d.aggro = true;   // hit, it comes at you
-    // a gem with no hits of its own hits with the skill laid over it (calc.js hitAs: Temper Weapon's Combust, Volcanic Steps)
+    // a gem with no hits of its own hits with the skill laid over it (calc.js hitAs: Temper Weapon's Combust, Volcanic Steps,
+    // Trail of Caltrops' Caltrops), and inflicts that skill's ailments (afflict below: the Caltrops' Maim)
     const P = S.P, D = S.dmg && !Object.keys(S.dmg.hits || {}).length && S.dmg.hitAs || S.dmg, own = !APPROX.has(S.src), A = own ? D?.ail : null;
     const real = own && !!D && Object.keys(D.hits).length > 0, raw = {};
     let overHit = 0;   // Amazon: a share of the chance to hit over 100% as critical hit chance
@@ -814,7 +815,7 @@ export function initScene(el, api) {
     if (!S.src) { thornHit(S, d); const H = real ? Object.keys(raw) : S.els; if (D?.attack ?? P.attack) glory(d, 'attack_hit'); if (H.some(e => ELEM.includes(e))) glory(d, 'elemental_hit'); if (H.includes('chaos')) glory(d, 'chaos_hit'); }
     if (d.dead) return true;
     const wasHeavy = d.st.stun > 0;
-    if (real) afflict(d, S, raw, { crit, stunX, full }); else for (const a of S.ail) if (!A?.never?.[a]) inflict(d, a, S);
+    if (real) afflict(d, D === S.dmg ? S : { ...S, dmg: D }, raw, { crit, stunX, full }); else for (const a of S.ail) if (!A?.never?.[a]) inflict(d, a, S);
     if (real && S.dmg?.part?.burst_radius) pbaBurst(d, S, raw, crit);
     if (real && !S.src && !wasHeavy && d.st.stun > 0 && sheet().cullHeavy && cull(d, S, true)) return true;   // the tree's: a hit that Heavy Stuns has Culling Strike
     const OX = crit && !S.src && D?.sum?.daze_self_on_critical_hit_for_X_ms; if (OX) { if (!(time < me.dazed)) say(t('Daze'), 'gold'); me.dazed = time + OX / 1000; }   // Overextend: a critical hit Dazes you
@@ -4988,7 +4989,7 @@ export function initScene(el, api) {
   // o.more(t): its damage multiplier t s after arming (Ice Shards); o.mesh: what stands there; o.then(p): after it goes off
   function hazardAt(X, p, dur, o = {}) {
     const arm = o.arm || 0, hold = Math.max(arm, X.dmg?.sum?.hazards_cant_trigger_x_seconds_after_creation || 0), c = o.c || 'dust', reach = o.reach || X.A, g = holder(p);   // Controlled Hazard: not set off before its seconds
-    const decal = fx.decal(p, reach, o.tex || 'patch', c, { a: .8, k: 1, ...o.look }); if (o.mesh) g.add(o.mesh);
+    const decal = !o.bare && fx.decal(p, reach, o.tex || 'patch', c, { a: .8, k: 1, ...o.look }); if (o.mesh) g.add(o.mesh);   // bare: no mark on the ground (a Caltrop)
     const e = thing(g, dur, { name: X.name, hazard: true,
       tick() {
         if (e.set || e.s < hold || !dummies.some(d => !d.dead && dist(d.pos, p) <= reach + SIM.body)) return;
@@ -4997,7 +4998,7 @@ export function initScene(el, api) {
         later(o.delay || 0, () => { if (Math.random() * 100 < (X.dmg?.sum?.['hazard_rearm_%_chance'] || 0)) e.set = false; else e.dead = true; for (const d of inside(p, X.A)) d.hazAt = time; area(p, X.A, S2); o.then?.(p);
           if (o.boom) o.boom(p); else fx.emit(10, { p: { x: p.x, y: .2, z: p.z }, r: X.A, v: 1.5, up: 1, life: .3, size: .1, c, c2: 'white' }); });
       },
-      off: () => decal.remove() });
+      off: () => decal && decal.remove() });
   }
   const around = (c, r) => { const a = rnd(TAU), k = rnd(r); return { x: c.x + Math.sin(a) * k, z: c.z + Math.cos(a) * k }; };
   // Surges (keywords.json Surge): consuming a charge (Elemental Surge, Chaotic Surge) or reloading (Gemini Surge, cold and
@@ -5356,7 +5357,24 @@ export function initScene(el, api) {
   function caltrops(S, at) {
     const T = !S.src && S.dmg?.trig?.find(T => T.stats?.['triggered_by_caltrops_support_%']), ts = T?.stats; if (!T) return;
     const X = asTrig(S, T), dur = sh(X).duration || ts.base_skill_effect_duration / 1000;
-    for (let k = 0; k < (sh(X).projectiles || ts.base_number_of_projectiles || 1); k++) hazardAt(X, around(at, ts.active_skill_base_secondary_area_of_effect_radius / 10), dur);
+    for (let k = 0; k < (sh(X).projectiles || ts.base_number_of_projectiles || 1); k++) calThrow(X, at, around(at, ts.active_skill_base_secondary_area_of_effect_radius / 10), dur);
+  }
+  // A Caltrop's look (supports/caltrops, the Caltrops support's and Trail of Caltrops'; no tutorial video): thrown in an
+  // arc (caltrops.ao: its mortar_short animation's contact at 0.5 s) trailing smoke (meleetrail_smoke 0.36 / 0.27 / 0.22),
+  // it lies there glowing orange (caltrop.pet, caltrop_r LUT 3 / 1.29 / 0.48), no mark on the ground; set off
+  // (caltrop_explode.pet): a burst for 0.35 s (main_oomph: 0.51 / 0.4 / 0.15, glowing), a blur for 0.245 s, a ring for
+  // 0.6 s, sparks for 0.1-0.3 s (1 / 0.28 / 0.08) and embers for 2-4 s (1 / 0.46 / 0.18). note: its shape (4 spikes), the
+  // counts and sizes are the scene's
+  const CALT = { glow: 0xffaf6f, smoke: 0xffe2cb, oomph: 0xffe495, spark: 0xff914e, ember: 0xffb475 }, CALTROP = new THREE.TetrahedronGeometry(.1);
+  const calMesh = () => { const m = new THREE.Mesh(CALTROP, new THREE.MeshStandardMaterial({ color: 0x3a2a20, emissive: CALT.glow, emissiveIntensity: .9, roughness: .5 })); m.position.y = .07; m.rotation.set(rnd(TAU), rnd(TAU), 0); return m; };
+  function calBoom(p, R) {
+    const q = { x: p.x, y: .3, z: p.z };
+    fx.ball(q, R * .5, CALT.oomph, .35, 2.4); fx.glow(q, R * 1.4, CALT.oomph, .245, 1.6); fx.ring(p, .1, R, CALT.glow, .6, { a: .5 });
+    fx.emit(10, { p: q, r: .1, v: 4, up: 1.5, life: rnd(.1, .3), size: .05, c: CALT.spark, c2: 'white', k: 2.4, drag: 2 });
+    fx.emit(8, { p: q, r: R * .3, v: 1, up: 1.2, life: rnd(2, 4), size: .04, c: CALT.ember, k: 2, g: -.3, drag: 1 });
+  }
+  function calThrow(X, from, to, dur) {
+    lob(calMesh(), V(from.x, .8, from.z), V(to.x, .07, to.z), .5, .8, () => hazardAt(X, to, dur, { bare: true, mesh: calMesh(), boom: q => calBoom(q, X.A) }), { spin: true, trail: CALT.smoke });
   }
   // Earthquake's look (quake_slam; its tutorial video). Its slam (quakeslam_one, quakeslam_second): a flash for 0.28 s
   // (flash: 0.53 / 0.45 / 0.33), a pulse for 0.4 s (0.37 / 0.3 / 0.27), dirt flung for 1 s (0.27 / 0.26 / 0.25), a ring of
@@ -16807,7 +16825,8 @@ export function initScene(el, api) {
     if (move) {
       const m = move; m.k = Math.min(1, m.k + dt / m.dur); moving = true;
       // Trail of Caltrops: its caltrops (its projectiles) within its secondary radius of you, for its duration
-      while (m.drops?.[0] <= m.k) { m.drops.shift(); const S = m.TC; for (let k = 0; k < (sh(S).projectiles || S.dmg.stats.base_number_of_projectiles || 1); k++) { limit(o => o.hazard && o.name === S.name, S.dmg.stats.maximum_caltrops_allowed, S); hazardAt(S, around(pp, radOf(S)), durOf(S)); } }   // up to its most caltrops
+      // laterally (caltrops_only_spawn_laterally), up to 20 at once (its text: "a maximum of 20 Caltrops") and its quality's
+      while (m.drops?.[0] <= m.k) { m.drops.shift(); const S = m.TC, l = Math.hypot(m.to.x - m.from.x, m.to.z - m.from.z) || 1; for (let k = 0; k < (sh(S).projectiles || S.dmg.stats.base_number_of_projectiles || 1); k++) { const side = (Math.random() < .5 ? -1 : 1) * rnd(radOf(S)); limit(o => o.hazard && o.name === S.name, 20 + (S.dmg.stats.maximum_caltrops_allowed || 0), S); calThrow(S, pp, { x: pp.x + (m.from.z - m.to.z) / l * side, z: pp.z + (m.to.x - m.from.x) / l * side }, durOf(S)); } }   // up to its most caltrops
       pp.x = m.from.x + (m.to.x - m.from.x) * m.k; pp.z = m.from.z + (m.to.z - m.from.z) * m.k; pp.y = m.drop ? (1 - m.k * m.k) * m.h : Math.sin(m.k * Math.PI) * m.h;   // drop: from the air down (Embrace the Fall)
       if (m.powder) {   // the trail off your foot: dark smoke and fire
         fx.emit(2, { p: { x: pp.x, y: pp.y + .3, z: pp.z }, r: .08, v: .2, up: .3, life: .7, size: .35, grow: 1.6, c: BP.trail, smoke: true, a: .6 });

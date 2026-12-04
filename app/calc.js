@@ -1752,9 +1752,11 @@ export function skill(g, b, treeGear) {
   if (attack && w?.stunX > 1) out.ail.stun *= w.stunX;   // a weapon that Causes Double Stun Buildup (Brynhand's Mark)
   if (attack && w?.onHit) { const H = w.onHit; out.ail.bleed += H.bleed; out.ail.maim += H.maim; out.ail.maimCrit = H.maimCrit; out.wHit = H; }   // the weapon's own chances (wHit: the scene's Daze and Aggravate)
   // "Attacks ... Maim on Hit": none for other skills; a skill whose own description says its hits Maim (Spearfield,
-  // Artillery Ballista: "[Maim|Maiming]"; not one that Maims with its final hit only, Rapid Assault, nor a minion's)
+  // Artillery Ballista: "[Maim|Maiming]"; not one that Maims with its final hit only, Rapid Assault, nor a minion's).
+  // g.asHit: the description of the skill it sets off (Trail of Caltrops' Caltrops)
   if (!attack) out.ail.maim = out.ail.maimPoisoned = out.ail.maimBleeding = 0;
-  if (/\[Maim/.test(G.description || '') && !/final[^.]*\[Maim/.test(G.description) && !own.includes('minion')) out.ail.maim = 100;
+  const MD = (g.asHit ? d.hit?.description : G.description) || '';
+  if (/\[Maim/.test(MD) && !/final[^.]*\[Maim/.test(MD) && !own.includes('minion')) out.ail.maim = 100;
   const curse = gt.includes('AppliesCurse'), mark = gt.includes('Mark');
   out.curse = curse ? curseOf(st, sum, finals) : null;
   out.mark = mark ? markOf(st, 1 + (v(sum, 'mark_effect_+%') + (st['mark_effect_+%'] || 0)) / 100) : null;
