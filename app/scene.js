@@ -11229,8 +11229,7 @@ export function initScene(el, api) {
   const WAS = { hits: [.3, .52, .79], go: 4.2, wind: 0xfffdf9, dust: 0xf8faff };
   // a spin's cutting wind: thin white lines whirling round you at a few heights, bright at their head and fading behind
   // it (cutting_wind.trl, melee_trail.trl), going with you. note: their number, sizes and their two turns in 0.45 s the scene's
-  const WAS_ROWS = [[.98, .25, 1], [.82, .5, .8], [.66, .8, .65], [.9, 1.05, .5]];
-  function waSpin(R, rows = WAS_ROWS, turns = 2, dur = .45, w = .04) {
+  function waSpin(R, rows = [[.98, .25, 1], [.82, .5, .8], [.66, .8, .65], [.9, 1.05, .5]], turns = 2, dur = .45, w = .04) {
     const g = holder(pp), mats = [];
     rows.forEach(([r, y, a], i) => {
       const o = i * 1.7;
