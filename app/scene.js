@@ -12032,7 +12032,7 @@ export function initScene(el, api) {
   function sbbBlast(c, R) {
     const q = { x: c.x, y: .6, z: c.z };
     fx.ring(c, .2, R, SBB.ring, .3, { a: .85, y: .1, k: 2.4 }); fx.ball(q, R * .8, SBB.flash, .5, 1.8); fx.glow(q, R * 1.5, SBB.flash, .15, 2.6); fx.flash(q, SBB.flash, 4, .15, 2 + R);
-    fx.emit(64, { p: q, r: .2, v: R * 2.5, up: 2, life: rnd(1.5, 3) * .5, size: .03, c: SBB.sparks, c2: SBB.ring, k: 2.4, g: 3, drag: 1.5 });
+    fx.emit(64, { p: q, r: .2, v: R * 2.5, up: 2, life: rnd(.75, 1.5), size: .03, c: SBB.sparks, c2: SBB.ring, k: 2.4, g: 3, drag: 1.5 });
     for (let i = 0; i < 20; i++) { const a = rnd(TAU), r = rnd(R); later(rnd(0, .1), () => fx.bolt(V(c.x + Math.cos(a) * r, 1.8, c.z + Math.sin(a) * r), V(c.x + Math.cos(a) * r, 0, c.z + Math.sin(a) * r), SBB.drop, rnd(.15, .55), .014, .2)); }
     fx.disc(c, R, SBB.mark, 3, { dark: true, tex: 'cracks', a: .55, hold: .8, y: .03 });
     shake = Math.max(shake, .12);
