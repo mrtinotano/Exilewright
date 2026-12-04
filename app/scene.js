@@ -3568,20 +3568,53 @@ export function initScene(el, api) {
     if (Math.random() * 100 < G.now + (archonOn() ? api.archon['chance_for_plants_to_be_overgrown_%'] : 0) || e.inP && Math.random() * 100 < G.near) overgrow(e);
   }
   function presence(e) { const G = sheet().overgrow, inP = dist(pp, e.c) <= G.r; if (inP !== e.inP && (e.inP = inP) && Math.random() * 100 < G.near) overgrow(e); }
-  // Toxic Growth: its Pustules land around the impact (its secondary radius), each hitting where it lands, then burst
-  // after their detonation time with the burst part's damage (calc.js parts)
-  const PUSTULE = new THREE.SphereGeometry(.28, 8, 6);
-  function pustules(S, c) {
+  // Toxic Growth: its arrow goes up and its Pustules rain down around the target (its secondary radius), each at its own
+  // speed (active_skill_projectile_speed_+%_variation_final: up to +150%), hitting where it lands, then bursting after
+  // their detonation time with the burst part's damage (calc.js parts). A Pustule takes poison (PoisonBloom.ot:
+  // poison_damage_is_stored_instead_of_taken, poisons_on_you_do_not_expire): an area hit of yours that poisons (the
+  // other Pustules' bursts: 100%) poisons it, and it stores that poison's damage a second from then on, the strongest
+  // one, detonating faster and harder (as Overgrown). note: only area hits reach it here, not a single arrow's
+  // Its look (bow_toxic_pustule, pustule_01.ao; its video): the arrow green (poison_arrow_skin 0.43 / 1 / 0.16), the
+  // falling Pustules' trails (main_trail 0.93 / 1 / 0.42); landing (emerge_01/midup.pet): a warp for 0.18 s, a flash for
+  // 0.125 s, sparks for 1.75-2.25 s, liquid strings for 1.5-4 s (1 / 0.8 / 0.33), a poison puddle for 4.8-5.2 s (its
+  // scattering 0.07 / 0.06 / 0); the Pustule a glowing bulb (pustule_01: emissive 1 / 0.87 / 0.18, vibrance 0.93 / 1 /
+  // 0.52), brighter as it is poisoned (add_poison: a fresnel glow); its burst Toxic Domain's (the same midup.pet).
+  // note: the counts, sizes and the fall's height are the scene's
+  const PUSTULE = new THREE.SphereGeometry(.22, 10, 8);
+  const TGRO = { arrow: 0xafff6e, trail: 0xf7ffad, bulb: 0xf7ffbe, glow: 0xffef76 };
+  function tgLand(q) {
+    const p = { x: q.x, y: .3, z: q.z };
+    fx.ring(q, .1, 1, TDOM.glow, .18, { a: .4 }); fx.glow(p, 1.3, TGRO.glow, .125, 2.4);
+    fx.emit(8, { p, r: .1, v: 2.5, up: 2, life: rnd(1.75, 2.25), size: .05, c: TDOM.spark, c2: 'white', k: 2.4, g: 6, drag: .5 });
+    fx.emit(6, { p, r: .1, v: 1.6, up: 2.5, life: rnd(1.5, 4), size: .1, c: TDOM.string, k: 1.4, g: 12, drag: .4 });
+    const pud = fx.decal(q, .6, 'patch', TDOM.puddle, { a: .28, k: 1.2 }); later(rnd(4.8, 5.2), () => pud.remove());
+  }
+  function pustules(S, c, h) {
     const st = S.dmg.stats, n = sh(S).projectiles || 1, spread = (st.active_skill_base_secondary_area_of_effect_radius || 0) / 10, X = partOf(S, Object.keys(S.dmg.parts || {})[0]);
+    const v = (st['active_skill_projectile_speed_+%_variation_final'] || 0) / 100, sp = (S.G?.speed || SIM.projSpeed) * (S.dmg?.projSpeed || 1), H = 9;
+    lob(fx.arrow(TGRO.arrow), h, V(h.x, H, h.z), H / sp, 0, () => {}, { aim: true, trail: TGRO.arrow });
     for (let k = 0; k < n; k++) {
       const a = rnd(TAU), r = Math.sqrt(rnd()) * spread, q = { x: c.x + Math.cos(a) * r, z: c.z + Math.sin(a) * r };
-      boom(q, S.A, S, { soft: true, noPay: k > 0 });
-      limit(o => o.plant && o.name === S.name, st.number_of_poisonbloom_arrow_bloom_allowed, S);   // Toxic Growth: up to its most pustules
-      const m = new THREE.Mesh(PUSTULE, new THREE.MeshStandardMaterial({ color: 0x5f8a2a, emissive: 0x1d3008, roughness: .6 })); m.position.set(q.x, .25, q.z);
-      // Overgrown, a Pustule grows as though dealing its poison per minute: stored, it detonates faster and harder (as poisoned)
-      planted(thing(m, sh(S).detonate || SIM.lifetime, { name: S.name, plant: S, c: q, R: S.A, stored: 0,
-        tick: (dt, e) => { presence(e); if (e.overgrown) e.s += stores(st, e, (st.pustules_grow_as_though_dealing_X_poison_damage_per_minute_when_wet || 0) / 60, dt); },
-        end: e => { if (X) { const B = burst(st, e.stored); say(t('{0} detonates', S.label), 'poison'); boom(q, X.A + B.r, { ...X, mult: X.mult * B.more }); } } }));
+      later(H / sp, () => lob(fx.orb(TGRO.glow, .13), V(q.x + rnd(-.5, .5), H, q.z + rnd(-.5, .5)), V(q.x, .2, q.z), H / sp / (1 + rnd(v)), 0, () => {
+        tgLand(q); area(q, S.A, S, { noPay: k > 0 });
+        limit(o => o.plant && o.name === S.name, st.number_of_poisonbloom_arrow_bloom_allowed, S);   // Toxic Growth: up to its most pustules
+        const mat = new THREE.MeshStandardMaterial({ color: TGRO.bulb, emissive: TGRO.glow, emissiveIntensity: .25, roughness: .4 }), m = new THREE.Mesh(PUSTULE, mat); m.position.set(q.x, .18, q.z);
+        const most = (st['toxic_pustule_max_burst_damage_+%_final_from_stored_poison'] || 0) * (st['toxic_pustule_burst_1%_more_damage_per_x_stored_poison'] || 0);
+        // Overgrown, a Pustule grows as though dealing its poison per minute: stored, it detonates faster and harder (as poisoned)
+        planted(thing(m, sh(S).detonate || SIM.lifetime, { name: S.name, plant: S, c: q, R: S.A, stored: 0, pd: 0,
+          touch(W) {
+            const A = W.dmg?.ail, raw = ['physical', 'chaos'].reduce((n, el) => n + (W.dmg?.hits?.[el] ? (W.dmg.hits[el][0] + W.dmg.hits[el][1]) / 2 : 0), 0) * (W.mult || 1);
+            if (!A || !raw || Math.random() * 100 >= A.poison) return;
+            const e = this; e.pd = Math.max(e.pd, raw * GAME.poison_per_minute / 6000 * (A.poisonEffect || 1)); fx.glow({ x: q.x, y: .3, z: q.z }, .8, TGRO.glow, .3, 2);
+          },
+          tick: (dt, e) => {
+            presence(e);
+            const pd = e.pd + (e.overgrown ? (st.pustules_grow_as_though_dealing_X_poison_damage_per_minute_when_wet || 0) / 60 : 0);
+            if (pd) e.s += stores(st, e, pd, dt);
+            mat.emissiveIntensity = .25 + (most ? Math.min(1, e.stored / most) : 0) * 1.2 + Math.sin(e.s * 4) * .05;   // its pulse, brighter as it stores
+          },
+          end: e => { if (X) { const B = burst(st, e.stored); say(t('{0} detonates', S.label), 'poison'); tdBurst(q, X.A + B.r); area(q, X.A + B.r, { ...X, mult: X.mult * B.more }); } } }));
+      }, { trail: TGRO.trail }));
     }
   }
   // ---------- Remnants (keywords.json Remnant): your persistent skills drop them where their condition is met, for their
@@ -9602,7 +9635,7 @@ export function initScene(el, api) {
         move = { from: o, to: { x: o.x - S.dx * l, z: o.z - S.dz * l }, k: 0, dur: .3, h: 1, S, seen: new Set() }; escBlast(o);
         return later(.15, () => lob(fx.arrow(ESC.arrow), hand(), V(o.x, .1, o.z), .2, 1, () => { escBurst(o, R); area(o, R, S); if (S.icetip) iceFrags(S.icetip, o, Math.atan2(S.dx, S.dz)); }, { trail: 'cold' }));
       }
-      if (P.detonates && P.plant) return shot(() => pustules(S, c));
+      if (P.detonates && P.plant) return pustules(S, c, h);
       if (P.detonates) {   // pods that burst after a moment (or at once when a detonator reaches them)
         return shot(() => {
           for (let i = 0; i < 3; i++) {
