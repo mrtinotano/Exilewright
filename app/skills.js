@@ -3,8 +3,9 @@
 // support families, max sockets (Jeweller's Orb actions) and support gem capacity (ClientStrings: 5 attribute = 1).
 import { t, esc, tn, fmt, lang, kwPlain, kwHtml, fold } from './i18n.js';
 import { attributes, skill, reservation, totem, usedBy, nthOfName, metasFor, linkMetas, condKey, GEM, gemName, subsOf, subDamage, typeSets, fitsGem, skillWindow, windowStats, offHand } from './calc.js';
-import { BINDABLE, UNDEAD, enemy } from './enemies.js';
+import { BINDABLE, UNDEAD, BEASTS, enemy } from './enemies.js';
 // a bindable monster as the picker lists it: varieties of one name (their skills differ) by the tail of their game id
+const PICK = { 'Soul Crystal: {0}': 'undeadNames', 'Tame Beast': 'beastNames', 'Companion: {0}': 'beastNames' };   // which monsters a gem's picker lists (else Bind Spectre's)
 const spLabel = m => m ? m.variant ? `${m.name} (${m.variant})` : m.name : '';
 export { GEM };
 import { shownLines } from './stats.js';
@@ -129,7 +130,7 @@ export function initSkills(el, side, getBuild, changed, getSum, addGem, geo, get
       const types = typeSets(own.name, [...(held[0] ? GEM[g.name].holds?.adds || [] : []), ...sups.flatMap(s => s?.adds || [])]);   // its skills', and the types the meta gem gives it
       // a skill put in a meta gem (Mortar Cannon's Cluster Grenade): the meta gem's sockets and supports are its own
       // Bind Spectre: the monster whose spirit it holds (the game's: bound from a corpse, the gem then "Spectre: <monster>")
-      const spec = g.name === 'Bind Spectre' || g.name === 'Soul Crystal: {0}' || g.spectre ? `<label class="smeta">${t('Its monster')} <input list="${g.name === 'Soul Crystal: {0}' ? 'undeadNames' : 'spectreNames'}" data-gi="${gi}" data-k="spectre" value="${esc(spLabel(enemy(g.spectre)))}" placeholder="${t('Search enemy…')}"></label>` : '';
+      const spec = g.name === 'Bind Spectre' || PICK[g.name] || g.spectre ? `<label class="smeta">${t('Its monster')} <input list="${PICK[g.name] || 'spectreNames'}" data-gi="${gi}" data-k="spectre" value="${esc(spLabel(enemy(g.spectre)))}" placeholder="${t('Search enemy…')}"></label>` : '';
       // which of them: by name and, for two of the same name (two Mortar Cannons), which one (calc.js usedBy g.metaN), numbered
       const twins = m => metas.filter(x => x.name === m.name).length > 1;
       const inMeta = metas.length ? `<label class="smeta">${t('Socketed in')} <select data-gi="${gi}" data-k="meta"><option value="">${t('None')}</option>${metas.map(m => `<option value="${esc(m.name)}#${nthOfName(b, m)}"${holder === m ? ' selected' : ''}>${esc(tn(GEM[m.name]))}${twins(m) ? ' ' + (nthOfName(b, m) + 1) : ''}</option>`).join('')}</select></label>` : '';
@@ -171,7 +172,7 @@ export function initSkills(el, side, getBuild, changed, getSum, addGem, geo, get
       `<p class="note">${t('Your {0} grants {1}: it is not in the build.', t(SLOTS[slot] || 'Jewel'), esc(tn(GEM[n])))} <button data-grant="${esc(n)}" data-level="${level || ''}">${t('Add')}</button></p>`).join('');
     const cur = b.gems[sel] && GEM[b.gems[sel].name]?.kind !== 'support' ? b.gems[sel] : null;
     side.innerHTML = cur ? details(cur, b, sum, geo, tab) : `<p class="note">${t('Select a skill to see all its stats.')}</p>`;
-    el.innerHTML = `<div class="skills"><div class="skadd"><input placeholder="${t('Add skill…')}" id="gemSearch" autocomplete="off"><div class="gemsug" hidden></div><datalist id="spectreNames">${[...new Set(BINDABLE.map(spLabel))].map(n => `<option value="${esc(n)}">`).join('')}</datalist><datalist id="undeadNames">${[...new Set(UNDEAD.map(spLabel))].map(n => `<option value="${esc(n)}">`).join('')}</datalist></div>${give}${rows || `<p class="note">${t('No skills yet: type a gem name above.')}</p>`}
+    el.innerHTML = `<div class="skills"><div class="skadd"><input placeholder="${t('Add skill…')}" id="gemSearch" autocomplete="off"><div class="gemsug" hidden></div><datalist id="spectreNames">${[...new Set(BINDABLE.map(spLabel))].map(n => `<option value="${esc(n)}">`).join('')}</datalist><datalist id="undeadNames">${[...new Set(UNDEAD.map(spLabel))].map(n => `<option value="${esc(n)}">`).join('')}</datalist><datalist id="beastNames">${[...new Set(BEASTS.map(spLabel))].map(n => `<option value="${esc(n)}">`).join('')}</datalist></div>${give}${rows || `<p class="note">${t('No skills yet: type a gem name above.')}</p>`}
       <div class="cap">${t('Support gem capacity')}: ${Object.entries(ATTRS).map(([k, [a, , c]]) =>
         `<span style="color:${used[k] > Math.floor(attrs[k] / per) ? '#f55' : c}">${a} (${used[k]}/${Math.floor(attrs[k] / per)})</span>`).join(', ')}
       <br><small class="note">${t('{0} attribute = 1 capacity. Attributes: Str {1}, Dex {2}, Int {3}. Sockets: whatever your gem has (Jeweller\'s Orbs, max {4}).', per, attrs.str, attrs.dex, attrs.int, SK.max_support_sockets)}</small></div></div>`;
@@ -213,9 +214,9 @@ export function initSkills(el, side, getBuild, changed, getSum, addGem, geo, get
   el.addEventListener('change', e => {
     const t = e.target, g = getBuild().gems[t.dataset.gi]; if (!g) return;
     if (!t.dataset.k) return;
-    if (t.dataset.k === 'spectre') {   // its monster: the gem is its Spectre; none: Bind Spectre again
-      const sc = g.name === 'Soul Crystal: {0}', m = (sc ? UNDEAD : BINDABLE).find(x => spLabel(x) === t.value.trim());   // a Soul Crystal: the Undead it holds
-      if (m) Object.assign(g, { name: sc ? g.name : 'Spectre: {0}', spectre: m.id }); else if (!t.value.trim()) { if (!sc) g.name = 'Bind Spectre'; delete g.spectre; } else return;
+    if (t.dataset.k === 'spectre') {   // its monster: the gem is its Spectre (Tame Beast's: its Companion); none: Bind Spectre (Tame Beast) again
+      const sc = g.name === 'Soul Crystal: {0}', tb = PICK[g.name] === 'beastNames', m = (sc ? UNDEAD : tb ? BEASTS : BINDABLE).find(x => spLabel(x) === t.value.trim());   // a Soul Crystal: the Undead it holds
+      if (m) Object.assign(g, { name: sc ? g.name : tb ? 'Companion: {0}' : 'Spectre: {0}', spectre: m.id }); else if (!t.value.trim()) { if (!sc) g.name = tb ? 'Tame Beast' : 'Bind Spectre'; delete g.spectre; } else return;
     } else if (t.dataset.k === 'meta') {   // in a meta gem: one of its sockets; out of it: its own sockets, empty
       const B = getBuild(), [name, k] = t.value.split('#'), m = B.gems.filter(x => x.name === name)[+k || 0];
       if (m) m.sockets = Math.min(SK.max_support_sockets, Math.max(m.sockets ?? 2, (m.supports || []).filter(Boolean).length + 1 + B.gems.filter((x, i) => x !== g && usedBy(B, i) === m).length));

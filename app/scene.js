@@ -2422,7 +2422,6 @@ export function initScene(el, api) {
   function kill(d, S, dot) {   // dot: damage over time did it, not a hit
     if (d.spectral) spectralBlow(d);
     if (d.grave > time) { d.grave = 0; hgcCatch(d); }   // His Grave Command: killed while Hindered by it, captured
-    if (d.tamed > time) { d.tamed = 0; tbCatch(d); }   // Tame Beast: killed while engulfed, captured
     const HS = d.curse && sheet().uEv?.hexSpread; if (HS) for (const e of inside(d.pos, 3).filter(e => e !== d && !e.curse).slice(0, HS)) e.curse = { ...d.curse };   // Veilpiercer: the curse spreads to that many enemies within its text's 3 m
     const KU = sheet().uDef || {}; if (Math.random() * 100 < (KU.esKill || 0)) me.hurt = -99; if (KU.wardKill && me.maxW) me.ward = Math.min(me.maxW, me.ward + me.maxW * KU.wardKill / 100);   // uniques: energy shield recharge starts, Runic Ward
     if (S && !S.src && S.P?.attack && Math.random() * 100 < (sheet().axeOns || 0)) me.onsUntil = time + ONSLAUGHT.time;   // with an axe
@@ -9750,7 +9749,7 @@ export function initScene(el, api) {
         if (per.hit && st.cast_lightning_spell_on_hit_gain_X_centienergy_per_monster_power_on_hit) { per.melee_hit = per.hit; delete per.hit; }   // Thundergod's Wrath: on Melee Hit (its text)
         if (T.per) gainEnergy(T, 0);   // its maximum from the start (the buff shows its Energy as a % of it)
       }
-      else if (S.kind === 'minion' && !['skill_raging_spirits_max_per_action', 'max_azmerian_swarms', 'maximum_corpse_beetles_allowed', 'base_number_of_verisium_runes_allowed', 'ravenous_swarm_maximum_swarm_count', 'tangmazu_raven_added_to_your_flock_every_x_power_of_enemies_killed'].some(k => S.dmg?.stats?.[k])) for (let i = 0; i < (k === 'Rhoa Mount' || k === 'Spectre: {0}' || k === 'Soul Crystal: {0}' || S.dmg.cmd ? 1 : S.dmg.stats?.skill_wolf_pack_size || S.dmg.stats?.skill_hyena_cackle_size || S.dmg.stats?.skill_desired_amount_override || 2); i++) T.objs.push(minion(S, { x: pp.x + rnd(-1.5, 1.5), z: pp.z + rnd(-1.5, 1.5) }, Infinity, minionOpts(S)));
+      else if (S.kind === 'minion' && !['skill_raging_spirits_max_per_action', 'max_azmerian_swarms', 'maximum_corpse_beetles_allowed', 'base_number_of_verisium_runes_allowed', 'ravenous_swarm_maximum_swarm_count', 'tangmazu_raven_added_to_your_flock_every_x_power_of_enemies_killed'].some(k => S.dmg?.stats?.[k])) for (let i = 0; i < (k === 'Rhoa Mount' || k === 'Spectre: {0}' || k === 'Soul Crystal: {0}' || k === 'Companion: {0}' || S.dmg.cmd ? 1 : S.dmg.stats?.skill_wolf_pack_size || S.dmg.stats?.skill_hyena_cackle_size || S.dmg.stats?.skill_desired_amount_override || 2); i++) T.objs.push(minion(S, { x: pp.x + rnd(-1.5, 1.5), z: pp.z + rnd(-1.5, 1.5) }, Infinity, minionOpts(S)));
       // (Alchemist's Boon, Align Fate: nothing on you while they are on, as the game's: only what they do, fx.boon, visage)
       else if (k === 'Spiraling Conspiracy') { T.ravPer = S.dmg.stats.tangmazu_raven_added_to_your_flock_every_x_power_of_enemies_killed; T.objs.push(scFlock(S)); }
       else if (S.kind === 'herald');   // their look: their weapons' embers, blood, frost, venom and sparks (hoaBurst, hobBurst, hoiBurst, hpSpread, hotBolt); the Royal Queen's buff (atziri_herald) has none, only Herald of Blood's explosion
@@ -12821,48 +12820,15 @@ export function initScene(el, api) {
       vineGrasp(d); hit(d, X);
     } }));
   };
-  // Tame Beast: its wisps engulf the Rare Beast nearest your aim (within its shorter reach), Hindering it by its % for
-  // its duration. His Grave Command the same on a Rare Undead (its text). Killed while engulfed, it is captured: only its
-  // look (tbCatch, hgcCatch); the gem becoming its Companion and His Grave Command's Soul Crystal are not simulated
+  // Tame Beast: its wisps engulf the Rare Beast nearest your aim, Hindering it by its % for its duration. His Grave
+  // Command the same on a Rare Undead (its text). note: capturing the beast is not simulated; His Grave Command's capture
+  // is only its look (hgcCatch): its Soul Crystal and the Companion it summons are not
   K.tame = S => {
-    const GC = S.name === 'His Grave Command', [d] = nearest(S.at, 1, e => dist(e.pos, S.at) <= SIM.snap && e.mon.category === (GC ? 'Undead' : 'Beast') && (e.stat.rarity === 'rare' || !GC && sheet().tameUnique && e.stat.rarity === 'unique'));   // the tree's: Unique Beasts too
+    const GC = S.name === 'His Grave Command', [d] = nearest(S.at, 1, e => e.mon.category === (GC ? 'Undead' : 'Beast') && (e.stat.rarity === 'rare' || !GC && sheet().tameUnique && e.stat.rarity === 'unique'));   // the tree's: Unique Beasts too
     if (!d) return;
     const until = time + durOf(S); d.slows.push({ until, pct: -S.dmg.stats['tame_beast_hinder_%'] * slowK(S) });
-    if (GC) { d.grave = until; hgcCast(d); } else { d.tamed = until; tbCast(d); }
+    if (GC) { d.grave = until; hgcCast(d); } else fx.ring(d.pos, .2, 1, 'poison', .5, { a: .5 });
   };
-  // Tame Beast's look (spear_tamebeast). Its cast: Azmeri surges along your arm (surge_arm: ribbons for 0.35-0.6 s, strings
-  // for 0.35-1.2 s) over a ring of ferns at your feet (surge_sigil, 1.25 s); on the Beast (tame_Target.epk: tameBeast_spell)
-  // a ring of ferns for 1.5 s with ferns rising for 1.25-1.5 s, and while engulfed Azmeri wisps rising off it for 0.5-2.5 s
-  // with energy for 0.5-1.25 s (tameTarget_Wisps). Killed so (tame_Success.epk): its skin fading glowing blue, strings
-  // sucked in for 0.35-1.2 s, a blur for 0.3 s and wisps for 0.25-1.25 s; its orb (captured_Orb, 1 s, its wisps 1-2 s) flies
-  // to you along a stream of wisps (captureBeam_Dust, 0.5-1.25 s) and bursts at your hand (captured_Orb_GET: strings for
-  // 0.5-1.7 s, a ring for 0.55 s, a lens flare for 0.1-0.4 s, a blur for 0.4 s, a glow for 0.175 s, mist streaks for
-  // 0.5-1.4 s). Colours from their colour lookups (azmeri_FernRing 0.8 / 2.37 / 4, wisps 1 / 4 / 4, energy 1.6 / 3.2 / 8,
-  // the orb 0.81 / 2.87 / 4, strings 1 / 3.8 / 8, glow 6.25 / 20.2 / 25). note: the ferns drawn as small sprigs; counts,
-  // sizes and the orb's path the scene's
-  const TBM = { fern: 0x7ccaff, wisp: 0x89ffff, energy: 0x7caaff, orb: 0x7ddcff, string: 0x63b7ff, glow: 0x89e8ff, skin: 0x99bcff };
-  function tbFerns(c, R, dur) {
-    fx.ring(c, R * .9, R, TBM.fern, dur, { a: .7, k: 1.6, y: .05 }); fx.disc(c, R, TBM.fern, dur, { a: .15, tex: 'soft', hold: .6, y: .04 });
-    fx.spikes(c, R * .85, { n: 12, h: .3, w: .05, c: TBM.fern, dur: dur * .85 });
-  }
-  function tbCast(d) {
-    const h = hand(); tbFerns({ x: pp.x, z: pp.z }, .7, 1.25);
-    fx.emit(14, { p: h, r: .25, v: .5, up: .4, life: rnd(.35, 1.2), size: .03, c: TBM.string, c2: TBM.energy, k: 2.4, drag: 1 });
-    for (let k = 0; k < 3; k++) fx.streak(V(pp.x + rnd(-.2, .2), 1, pp.z + rnd(-.2, .2)), h, TBM.energy, rnd(.35, .6), .012);
-    tbFerns({ x: d.pos.x, z: d.pos.z }, 1.2 * d.sc, 1.5);
-  }
-  function tbCatch(d) {
-    const q = chest(d);
-    fx.glow(q, .8 * d.sc, TBM.skin, .75, 1.4); fx.ball(q, .4 * d.sc, TBM.glow, .3, 1);   // its skin fading, its blur sucked in
-    for (let k = 0; k < 10; k++) { const a = rnd(TAU); fx.streak(V(q.x + Math.cos(a) * 1.1, q.y + rnd(-.5, .7), q.z + Math.sin(a) * 1.1), q, TBM.string, rnd(.35, 1.2), .01); }
-    fx.emit(20, { p: q, r: .5 * d.sc, v: .4, up: .8, life: rnd(.25, 1.25), size: .05, c: TBM.wisp, c2: TBM.energy, k: 2.4, drag: 1 });
-    const orb = fx.orb(TBM.orb, .18), from = q;
-    thing(orb, 1, { tick: (dt, e) => { const k = Math.min(1, e.s), h = hand(), y = from.y + (h.y - from.y) * k + Math.sin(k * Math.PI) * 1.2;
-      orb.position.set(from.x + (h.x - from.x) * k, y, from.z + (h.z - from.z) * k);
-      fx.emit(2, { p: orb.position, r: .1, v: .2, up: .2, life: rnd(.5, 1.25), size: .05, c: TBM.wisp, c2: TBM.string, k: 2.4, drag: 1.5 }); },
-      end: () => { const h = hand(); fx.ring(h, .1, .8, TBM.orb, .55, { a: .7, y: h.y }); fx.flash(h, TBM.glow, 6, .175, 3); fx.glow(h, .7, TBM.glow, .4, 2);
-        fx.emit(16, { p: h, r: .2, v: 1.2, up: .4, life: rnd(.5, 1.7), size: .03, c: TBM.string, c2: TBM.wisp, k: 2.4, drag: 2 }); } });
-  }
   // His Grave Command's look (misc/uniques/kulemaksbirth, the staff's: tame_target.epk, tame_success.epk,
   // abyss_captured_beam.ao). Its cast: an abyssal rune burnt into the ground under the Undead for 1.5 s (rune_burntMark:
   // abyssal_runes) and smoke curling for 1.5-5.5 s. While it is Hindered: wisps rising off it for 0.5-2.5 s, dark energy
@@ -15026,8 +14992,6 @@ export function initScene(el, api) {
     if (!d.dead && d.grave > time && Math.random() < dt * 22) { const q = chest(d), r = .45 * d.sc;   // His Grave Command's wisps and ghost flames on it (hgcCatch)
       fx.emit(1, { p: q, r, h: d.sc, v: .2, up: .8, life: rnd(.5, 2.5), size: .045, c: HGC.wisp, c2: HGC.green, k: 2.4, drag: 1 });
       fx.emit(1, { p: { x: q.x, y: .3, z: q.z }, r, v: .1, up: 1.2, life: rnd(1, 1.5), size: .5, c: HGC.ghost, c2: HGC.violet, k: 2.2, drag: 1 }); }
-    if (!d.dead && d.tamed > time && Math.random() < dt * 22) { const q = chest(d), r = .45 * d.sc;   // Tame Beast's wisps on it (tbCast)
-      fx.emit(1, { p: q, r, h: d.sc, v: .2, up: .8, life: rnd(.5, 2.5), size: .07, c: TBM.wisp, c2: TBM.energy, k: 2.4, drag: 1 }); }
     if (!d.dead && hxReady(d) && Math.random() < dt * 6 && byName('Hexblast') >= 0) { const q = { x: d.pos.x, y: 2.05 * d.sc + .6, z: d.pos.z }; fx.emit(1, { p: q, r: .08, v: .05, life: 1, size: .35, c: HEX.orb, smoke: true, a: .9, drag: 2 }); fx.emit(1, { p: q, r: .15, v: .1, life: .6, size: .06, c: HEX.wave, k: 2, drag: 1 }); }   // Hexblast's curse_ready orb
     if (d.mark && !(d.mark.hound && st.bleed > 0) && (d.mark.s -= dt) <= 0) {   // Bloodhound's Mark lasts while they bleed
       if (d.mark.hound) hmBreak(d); if (d.mark.name === "Sniper's Mark") fx.glow(runeAt(d), .6, SMK.flash, .5, 2.4);   // its rune fading (mark_sniper_end)

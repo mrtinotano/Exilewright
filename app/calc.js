@@ -1862,7 +1862,7 @@ export function skill(g, b, treeGear) {
   const djinn = x => { const id = SK.minions[x?.name]?.[0]; return /Djinn$/.test(id || '') && enemy(id) || null; };   // by its monster (not Supporting Fire's artillery, the other undamageable Commanded minion)
   const host = !djinn(g) && GEM[g.name]?.types?.includes('CommandsMinions') && (b.gems || []).find(x => djinn(x)?.skills?.some(k => monSkill(k)?.name === g.name)) || null;
   const DJ = djinn(host || g), ckey = DJ && (host ? DJ.skills.find(k => monSkill(k)?.name === g.name) : DJ.skills[0]);
-  const mid = host ? DJ.id : (g.name === 'Soul Crystal: {0}' ? enemy(g.spectre) : spectreOf(g.spectre))?.id || SK.minions[g.name]?.[0] || (G.types?.includes('CreatesMinion') ? ENEMIES.find(m => (m.en === g.name || m.en + 's' === g.name) && /PlayerSummoned_?$|\/Companions\//.test(m.id))?.id : null);   // by its monster's name (Verisium Manifestations: one Verisium Manifestation each)
+  const mid = host ? DJ.id : (g.name === 'Soul Crystal: {0}' || g.name === 'Companion: {0}' ? enemy(g.spectre) : spectreOf(g.spectre))?.id || SK.minions[g.name]?.[0] || (G.types?.includes('CreatesMinion') ? ENEMIES.find(m => (m.en === g.name || m.en + 's' === g.name) && /PlayerSummoned_?$|\/Companions\//.test(m.id))?.id : null);   // by its monster's name (Verisium Manifestations: one Verisium Manifestation each)
   // a Companion also takes the build's "Companions have..." stats, as their "Minions have..." twin (damage, life, attack
   // speed, area, resistances). note: their movement speed is not counted (minions move at their monster's speed here)
   const msum = mid && GEM[g.name]?.types?.includes('Companion') ? companion(sum) : sum;
