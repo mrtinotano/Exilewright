@@ -11227,6 +11227,24 @@ export function initScene(el, api) {
   // its tutorial video; its spins reach as far as your strikes (the weapon's reach and its 1.4 m), its more area not
   // added to that; the counts and sizes are the scene's
   const WAS = { hits: [.3, .52, .79], go: 4.2, wind: 0xfffdf9, dust: 0xf8faff };
+  // a spin's cutting wind: thin white lines whirling round you at a few heights, bright at their head and fading behind
+  // it (cutting_wind.trl, melee_trail.trl), going with you. note: their number, sizes and their two turns in 0.45 s the scene's
+  function waSpin(R) {
+    const g = holder(pp), mats = [];
+    [[.98, .25, 1], [.82, .5, .8], [.66, .8, .65], [.9, 1.05, .5]].forEach(([r, y, a], i) => {
+      const o = i * 1.7;
+      for (let j = 0; j < 5; j++) {
+        const m = new THREE.MeshBasicMaterial({ color: WAS.wind, transparent: true, opacity: 0, depthWrite: false, blending: THREE.AdditiveBlending, side: THREE.DoubleSide });
+        m.userData.a = a * (1 - j / 5); mats.push(m);
+        const k = new THREE.Mesh(new THREE.RingGeometry(R * r - .04, R * r + .04, 6, 1, o - j * .35, .36).rotateX(-Math.PI / 2), m); k.position.y = y; g.add(k);
+      }
+    });
+    thing(g, .45, { tick: (dt, e) => {
+      g.position.set(pp.x, 0, pp.z); g.rotation.y -= dt * 4 * Math.PI / .45;
+      const f = Math.min(1, e.s / .05, (.45 - e.s) / .15);
+      for (const m of mats) m.opacity = m.userData.a * Math.max(0, f);
+    } });
+  }
   K.wassault = S => {
     const T = useTime(S), R = meleeR(S), v = WAS.go / (T * WAS.hits.at(-1)); let left = WAS.go;
     fx.emit(8, { p: { x: pp.x, y: .1, z: pp.z }, r: .3, v: 1, up: .3, life: .85, size: .5, grow: 1.6, c: WAS.dust, smoke: true, a: .3, drag: 2 });
@@ -11236,7 +11254,7 @@ export function initScene(el, api) {
     } });
     for (const f of WAS.hits) later(T * f, () => {
       const c = { x: pp.x, z: pp.z };
-      fx.ring(c, R * .9, R, WAS.wind, .35, { a: .9 }); fx.ring(c, R * .62, R * .68, WAS.wind, .25, { a: .5 });
+      waSpin(R);
       fx.emit(10, { p: { x: c.x, y: .4, z: c.z }, r: R * .8, v: 1.5, up: .2, life: rnd(.9, 1.5), size: .5, grow: 1.5, c: WAS.dust, smoke: true, a: .2, drag: 2 });
       for (const d of inside(c, R)) hit(d, S);
     });
