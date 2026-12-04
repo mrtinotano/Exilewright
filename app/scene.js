@@ -8174,6 +8174,32 @@ export function initScene(el, api) {
     fx.ring(p, R * 1.1, R * .2, TORN.wind, 1, { a: .3, k: 1 });
     for (let i = 0; i < 10; i++) { const a = rnd(TAU); fx.emit(1, { p: { x: p.x + Math.cos(a) * R, y: .1, z: p.z + Math.sin(a) * R }, dir: V(-Math.cos(a) * R * 2, .4, -Math.sin(a) * R * 2), life: .5, size: .35, grow: 1.4, c: TORN.pull, smoke: true, a: .4 }); }
   }
+  // Tornado Shot's look (bow_tornado_shot). impact.pet: a column of wind up and a cone of wind for 0.3 s, spirals for
+  // 0.3-0.5 s, a shimmer ring for 0.3 s, a flash for 0.15 s (its RGB boost 1 / 1.1 / 1.2), sparks for 0.1-0.3 s, dust
+  // for up to 3.5 s and debris for 2-4 s. tornado.pet: a small funnel turning each 1 s over a half sphere of wind, its
+  // dust for 1.5-2 s and 64 streaks for 0.3 s. arrow_surge.pet: a surge of wind when it spits its copies. Its wind
+  // 0.8 / 0.69 / 0.64 (Subsurface Color Override), its dust 0.61 / 0.44 / 0.37 (Albedo Color). note: counts, sizes and
+  // speeds are the scene's particles, read from poe2db's video
+  const TSHOT = { wind: 0xffefe7, dust: 0xffdccd, flash: 0xebf5ff, spark: 0xffe3ff };
+  function tshImpact(p, R) {
+    fx.glow({ x: p.x, y: .4, z: p.z }, R * 1.6, TSHOT.flash, .15, 1.2);
+    fx.ring(p, R * .2, R * 1.3, TSHOT.wind, .3, { a: .5 });
+    fx.emit(14, { p: { x: p.x, y: .1, z: p.z }, r: R * .25, v: .3, up: 9, life: .3, size: .3, c: TSHOT.wind, c2: 'white', k: 1.4, drag: 1 });
+    for (let i = 0; i < 12; i++) { const a = i * TAU / 12, r = R * .5; fx.emit(1, { p: { x: p.x + Math.cos(a) * r, y: rnd(.1, 1.5), z: p.z + Math.sin(a) * r }, dir: V(-Math.sin(a) * 5, 2, Math.cos(a) * 5), life: rnd(.3, .5), size: .3, c: TSHOT.wind, k: 1.2, drag: 1 }); }
+    fx.emit(8, { p, r: R * .3, v: R * 4, up: 2, life: rnd(.1, .3), size: .06, c: TSHOT.spark, c2: 'white', k: 2.4, drag: 2 });
+    fx.emit(10, { p: { x: p.x, y: .15, z: p.z }, r: R * .8, v: 1, up: .4, life: rnd(1.5, 3.5), size: .8, grow: 2, c: TSHOT.dust, smoke: true, a: .35, drag: 1 });
+    fx.emit(10, { p, r: R * .3, v: R * 2.5, up: 3, life: rnd(2, 4), size: .08, c: 0x6a5a4a, g: 9, drag: .3 });
+  }
+  function tshLook(p, R, s, dt) {
+    const tw = h => .15 + R * .3 * (h / 3) ** .9;   // the funnel: narrow at the ground, its top about its radius across
+    for (let i = 0; i < 4; i++) { const h = rnd(3), w = tw(h), a = s * TAU + rnd(TAU); fx.emit(1, { p: { x: p.x + Math.cos(a) * w, y: h, z: p.z + Math.sin(a) * w }, dir: V(-Math.sin(a) * 4, 1, Math.cos(a) * 4), life: rnd(.4, .6), size: .15 + h * .07, grow: 1.2, c: TSHOT.wind, smoke: true, a: .4 }); }
+    for (let i = 0; i < 2; i++) { const h = rnd(3), w = tw(h), a = rnd(TAU); fx.emit(1, { p: { x: p.x + Math.cos(a) * w, y: h, z: p.z + Math.sin(a) * w }, dir: V(-Math.sin(a) * 7, .5, Math.cos(a) * 7), life: .3, size: .12, c: TSHOT.wind, c2: 'white', k: 1.6 }); }   // its streaks
+    if (Math.random() < dt * 6) { const a = rnd(TAU), r = R * rnd(.2, .7); fx.emit(1, { p: { x: p.x + Math.cos(a) * r, y: .15, z: p.z + Math.sin(a) * r }, dir: V(-Math.sin(a) * 1.5, .3, Math.cos(a) * 1.5), life: rnd(1.5, 2), size: .4, grow: 1.6, c: TSHOT.dust, smoke: true, a: .2, flat: true }); }   // its dust
+  }
+  function tshSurge(p) {
+    fx.ring(p, .3, 2, TSHOT.wind, .3, { a: .45 });
+    fx.emit(10, { p: { x: p.x, y: 1, z: p.z }, r: .3, v: 5, up: .5, life: .3, size: .25, c: TSHOT.wind, c2: 'white', k: 1.3, drag: 2 });
+  }
   function vortex(S, c, R, dur, o = {}) {   // Tornado: drifts towards the enemies and takes the element of the ground it crosses
     const g = holder(c), ts = S.dmg?.stats || {}, pull = ts['tornado_pull_strength_%'], DOT = Object.keys(S.dmg?.dot || {}).length > 0; let cur = S, tk = .2, pt = 0, gt = 0, pl = 0;
     limit(x => x.vortex && x.name === S.name, ts.number_of_tornados_allowed ?? ts.base_number_of_tornado_shots_allowed);
@@ -8186,11 +8212,12 @@ export function initScene(el, api) {
       spit(C, k) {
         const n = cs.base_number_of_projectiles, a0 = rnd(TAU), p = { x: g.position.x, z: g.position.z };
         if (--e.copy.left <= 0) e.dur = e.s;
+        tshSurge(p);
         for (let i = 0; i < n; i++) { const a = a0 + i * TAU / n; shoot({ ...C, copied: true, mult: C.mult * k * (1 + cs['tornado_shot_projectile_damage_+%_final'] / 100) }, p, Math.sin(a), Math.cos(a), { range: cs.tornado_shot_projectile_range / 10 }); }
       },
       tick(dt, e) {
         const p = g.position, col = cur.el === 'physical' ? 'dust' : cur.el;
-        if (L) { SP.move(p); chayulaWind(L, p, R, e.s); } else if (TN) tornLook(p, R, e.s, cur.els, dt); else for (let i = 0; i < 3; i++) {
+        if (L) { SP.move(p); chayulaWind(L, p, R, e.s); } else if (TN) tornLook(p, R, e.s, cur.els, dt); else if (cs) tshLook(p, R, e.s, dt); else for (let i = 0; i < 3; i++) {
           const a = e.s * 9 + i * 2.1 + rnd(.6), h = rnd(3.4), rr = .2 + h * .28 * (R / 3 + .3);
           fx.emit(1, { p: { x: p.x + Math.cos(a) * rr, y: h, z: p.z + Math.sin(a) * rr }, dir: V(-Math.sin(a) * 3.5, 1.2, Math.cos(a) * 3.5), life: .45, size: .34, c: col, c2: 'white', k: cur.el === 'physical' ? 1.1 : 2.2 });
         }
@@ -8210,7 +8237,7 @@ export function initScene(el, api) {
           }
         }
         if (TN && (pl -= dt) <= 0) { pl = 1; tornPull(p, R); }
-        if ((tk -= dt) <= 0) { tk = DOT ? .4 : o.every || .4; if (!L && !TN) fx.ring(p, R * .3, R, col, .35, { a: .45 }); if (!DOT) area(p, R, { ...cur, self: e }, { mult: o.mult ?? .4 }); }
+        if ((tk -= dt) <= 0) { tk = DOT ? .4 : o.every || .4; if (!L && !TN && !cs) fx.ring(p, R * .3, R, col, .35, { a: .45 }); if (!DOT) area(p, R, { ...cur, self: e }, { mult: o.mult ?? .4 }); }
       } });
   }
   // Righteous Descent (challengersascent.atl, by its attack time of 3 s): divine wings on your back for its whole use
@@ -9552,7 +9579,7 @@ export function initScene(el, api) {
       // Tornado Shot: its shot's hit (PoB2's main part) and its tornado (its own part) where it lands
       // note: its secondary radius taken as the tornado's
       const TX = partOf(S, 'Tornado');
-      if (TX) return shot(() => { boom(c, R, S); vortex(TX, c, radOf(TX), durOf(TX), { copy: TX.dmg.stats }); });
+      if (TX) return shot(() => { tshImpact(c, R); area(c, R, S); vortex(TX, c, radOf(TX), durOf(TX), { copy: TX.dmg.stats }); });
       if (S.name === 'Magnetic Salvo') return magneticSalvo(S, h, c);
       if (P.object) return lrFly(h, c, () => rod(S, c));
       // Gas Arrow: its arrow flies low at its speed to where you aim, bursts there (its hit) and leaves its Poison Cloud
