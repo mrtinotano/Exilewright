@@ -700,8 +700,8 @@ export function initScene(el, api) {
       if (!S.src && S.P.attack && d.riven?.until > time) { raw.physical = (raw.physical || 0) + d.riven.mag; if (d.riven.hits && --d.riven.hits <= 0) d.riven = null; }   // Broken Stance: gone after its hits
       if (riven) d.riven = { until: time + riven.base_skill_effect_duration / 1000, mag: (raw.physical || 0) * riven['exploit_debuff_attack_damage_to_convert_to_magnitude_%'] / 100 };
       // Vaulting Impact: Broken Stance on a Dazed enemy (keywords.json BrokenStance: its share of the hit's physical damage
-      // added to your later attack hits), removed after its hits (its quality's more). note: its 60 s duration is not
-      // extracted (its "Vs Dazed" stat set's): it lasts until its hits
+      // added to your later attack hits), removed after its hits (its quality's more) or its duration (its "Vs Dazed" stat
+      // set's, 60 s)
       // Fangs of Frost: a hit on a Parried enemy Consumes the Parried debuff (its quality: a chance not to) for its frost
       // burst (its part) where it stands and Chilled Ground for that part's duration
       const FoF = !S.src && time < d.parried?.until && D?.parts?.FangsOfFrostBurstPlayer && partOf(S, 'FangsOfFrostBurstPlayer');
@@ -715,7 +715,7 @@ export function initScene(el, api) {
       if (!S.src && S.P.attack) manifest(d);
       if (!S.src && S.P.detonator && d.spears) spearsOff(d, S); else if (S.raFinal) spearheads(d, S.raFinal);
       const VD = !S.src && SK.skills[S.name]?.parts?.VaultingImpactDazedPlayer?.constant, BS = VD?.broken_stance_hit_limit;   // Vaulting Impact's Dazed stat set
-      if (BS && d.dazed > time && !(d.riven?.until > time)) { d.riven = { until: Infinity, hits: BS + (D.stats.broken_stance_hit_limit || 0), mag: (raw.physical || 0) * VD['exploit_debuff_attack_damage_to_convert_to_magnitude_%'] / 100 }; d.dazed = 0; fx.text(over(d), t('Broken Stance'), css('gold'), .3); }
+      if (BS && d.dazed > time && !(d.riven?.until > time)) { d.riven = { vi: true, until: time + VD.base_skill_effect_duration / 1000, hits: BS + (D.stats.broken_stance_hit_limit || 0), mag: (raw.physical || 0) * VD['exploit_debuff_attack_damage_to_convert_to_magnitude_%'] / 100 }; d.dazed = 0; fx.text(over(d), t('Broken Stance'), css('gold'), .3); }
       const EI = !S.src && has(d, 'immobilised') ? 1 + (shrineOn()?.['tactician_artillery_ballista_aura_damage_+%_final_vs_immobilised_enemies'] || 0) / 100 : 1;   // Siege Ballista's Embankment
       for (const el in raw) { const got = dealt[el] = FF != null ? 0 : takes(d, el, raw[el], true, TIA ? 100 : D?.stats?.['enemy_phys_reduction_%_penalty_vs_hit'], W.pen[el], INV, ZR) * EI; total += got; if (got > best) { best = got; top = el; } }
       // Lightning Conduit consumes the shock it hit: the first consumed, its additional bolts fall among the enemies in its area
@@ -8463,6 +8463,35 @@ export function initScene(el, api) {
     });
   }
   const LSL = { flash: 0xffffff, heat: 0xfff29e, edge: 0xfffae0, wind: 0x4f4f4f, dust: 0x2f2b23, crack: 0x5d5048, rock: 0x464542 };
+  // Vaulting Impact (vaulting_impact.atl: its 1.5 s, leaving the ground at 0.166 s, landing at 0.913 s, as shares of its
+  // use; its tutorial video): your staff glowing warm till it lands (weaponCharge 1 / 0.71 / 0.4), dust kicked up as you
+  // leave for 3-4 s, and as you vault, from 0.345 s, a warm wind along the staff (weaponWind 1 / 0.88 / 0.67) leaving a
+  // trail (its files: 1.75-2.25 s; note: 0.35 s here, the video's golden arc gone that soon); its shockwave
+  // (impact_aoe.ao): a wave for 0.3 s (throusWave 1 / 0.92 / 0.85), a ring for 0.3 s, a push of wind for 0.25 s, a blast
+  // for 0.625 s (windUp_Blast 1 / 0.87 / 0.77, very bright), a ring of smoke for 2.5-3 s and leaves blown out for 2-4 s. Broken Stance (debuff_DazedPlus: daze_plus_stars) golden stars twinkling
+  // about its head, chest and middle for 0.25-0.65 s each. note: the counts and sizes are the scene's
+  const VIM = { charge: 0xffdbaa, wind: 0xffe0ac, wave: 0xffebda, ring: 0xffd6aa, blast: 0xffdfc4, smoke: 0x9a948c, leaf: 0x8c6a2a, star: 0xffe1b3 };
+  function viLeap(S, from, to, land) {
+    const T = useTime(S), up = .166 / 1.5 * T, down = .913 / 1.5 * T, w0 = .345 / 1.5 * T;
+    thing(new THREE.Group(), down, { tick(dt, e) { const h = hand();
+      if (Math.random() < dt * 20) fx.glow(h, .35, VIM.charge, .1, 2.2);
+      if (e.s > w0) fx.emit(2, { p: h, r: .1, v: .1, life: .35, size: .2, grow: .5, c: VIM.wind, c2: VIM.charge, k: 2.2, drag: 2 }); } });
+    later(up, () => {
+      fx.emit(12, { p: { x: from.x, y: .1, z: from.z }, r: .3, v: 1.8, up: .5, life: rnd(3, 4), size: .5, grow: 1.6, c: VIM.smoke, smoke: true, a: .3, drag: 2, flat: true });
+      move = { from, to, k: 0, dur: down - up, h: 2.6, S, land, seen: new Set() };
+    });
+  }
+  function viLand(c, R) {
+    const q = { x: c.x, y: .4, z: c.z }; shake = Math.max(shake, .2);
+    fx.glow(q, R * .8, VIM.wave, .3, 1.6); fx.ring(c, .3, R, VIM.ring, .3, { a: .9, k: 2.2 }); fx.ring(c, .2, R * 1.15, 'white', .25, { a: .3, y: .4 });
+    fx.glow(q, R * 1.1, VIM.blast, .625, 2.6); fx.flash(q, VIM.blast, 18 + R * 6, .2, 6);
+    for (let i = 0; i < 28; i++) { const a = i * TAU / 28 + rnd(-.1, .1), l = R * rnd(.7, 1.3); fx.streak(V(c.x, .3, c.z), V(c.x + Math.sin(a) * l, rnd(.2, .7), c.z + Math.cos(a) * l), VIM.blast, rnd(.15, .3), .05, 1.4); }   // its bright blades out (the video)
+    for (let i = 0; i < 12; i++) { const a = i * TAU / 12; fx.emit(1, { p: { x: c.x + Math.sin(a) * R * .9, y: .2, z: c.z + Math.cos(a) * R * .9 }, dir: V(Math.sin(a) * .8, .2, Math.cos(a) * .8), life: rnd(2.5, 3), size: .8, grow: 1.6, c: VIM.smoke, smoke: true, a: .3 }); }
+    fx.emit(14, { p: { x: c.x, y: .3, z: c.z }, r: R * .5, v: R * 1.5, up: 1.5, life: rnd(2, 4), size: .06, c: VIM.leaf, k: 1, g: 3, drag: 1.2 });
+  }
+  function viStance(d, dt) {
+    if (Math.random() < dt * 8) { const y = [.6, 1.2, 2.05][Math.floor(rnd(3))] * d.sc, a = rnd(TAU), r = .45 * d.sc; fx.glow({ x: d.pos.x + Math.cos(a) * r, y, z: d.pos.z + Math.sin(a) * r }, .15 * d.sc, VIM.star, rnd(.25, .65), 2.4); }
+  }
   function lsLand(c, R) {
     const q = { x: c.x, y: .5, z: c.z }, g = { x: c.x, y: .1, z: c.z };
     fx.glow(q, R * .7, LSL.flash, .075, 2.2); fx.flash(q, LSL.flash, 20 + R * 8, .2, 6 + R * 2); fx.ball(q, R * .3, LSL.heat, .23, .5);
@@ -10111,7 +10140,7 @@ export function initScene(el, api) {
       const P = S.P, to = S.at, from = { x: pp.x, z: pp.z };
       me.leapK = Math.min(1, dist(from, to) / (sh(S).travel ?? SIM.travelRange));   // the share of its range it travels (useTime: Leap Slam's and Molten Crash's seconds added by distance)
       const land = (at = to) => {
-        const LF = { 'Molten Crash': mcSlam, 'Leap Slam': lsLand, 'Thunderous Leap': tlLand, Pounce: pnLand, 'Righteous Descent': (c, R) => rdLand(c, R, S.rdEmp) }[S.name];   // a leap's own landing look
+        const LF = { 'Molten Crash': mcSlam, 'Leap Slam': lsLand, 'Vaulting Impact': viLand, 'Thunderous Leap': tlLand, Pounce: pnLand, 'Righteous Descent': (c, R) => rdLand(c, R, S.rdEmp) }[S.name];   // a leap's own landing look
         if (LF) { LF(at, S.A); area(at, S.A, S); } else if (S.R || P.attack) boom(at, S.A, S); else fx.ring(at, .2, 1.6, S.el, .4);
         if (P.ground) ground(P.ground, at, S.A, P.dur, S);
         if (P.slams) slammed(S, at, S.A);
@@ -10137,6 +10166,7 @@ export function initScene(el, api) {
       } else if (S.name === 'Righteous Descent') rdCast(S, to, land);
       else if (S.name === 'Stampede') stpRun(S, from);
       else if (S.name === 'Thunderous Leap') tlLeap(S, from, to, land);
+      else if (S.name === 'Vaulting Impact') viLeap(S, from, to, land);
       else { if (S.name === 'Pounce') pnTakeoff(from); move = { from, to, k: 0, dur: P.jump ? .45 : .22, h: P.jump ? 2.6 : 0, S, land, seen: new Set() }; }
     },
     nova(S) {
@@ -15725,6 +15755,7 @@ export function initScene(el, api) {
     if (d.curse && (d.curse.s -= dt) <= 0) { const KC = d.curse.S?.dmg?.sum?.apply_unaffected_by_pacifying_curses_for_x_ms_on_curse_expiry; if (KC) d.noPac = time + KC / 1000; d.curse = d.hexes?.pop() || null; }   // Kalisa's Crescendo: not Pacified again for its time
     if (d.hexes?.length) d.hexes = d.hexes.filter(u => (u.s -= dt) > 0);
     if (LBP[d.mark?.name] && !d.dead) lbIdle(d, dt, LBP[d.mark.name]);   // its seed burning in it
+    if (d.riven?.vi && d.riven.until > time && !d.dead) viStance(d, dt);   // Broken Stance
     if (d.lwarp && !d.dead) { if (time > d.lwarp.until) d.lwarp = null; else { if (Math.random() < dt * 6) fx.glow({ x: d.pos.x, y: 2 * d.sc, z: d.pos.z }, .5, LBT.bolt, .2, 2.4); if (underCull(d, d.lwarp.S)) lwBurst(d, d.lwarp.S); } }   // Lightning Warp's debuff
     if (d.vile && !d.dead) { if (time > d.vile.until) d.vile = null; else if (underCull(d, d.vile.S)) hviBurst(d, d.vile.S); }   // His Vile Intrusion's debuff
     if (!d.dead && d.grave > time && Math.random() < dt * 22) { const q = chest(d), r = .45 * d.sc;   // His Grave Command's wisps and ghost flames on it (hgcCatch)
