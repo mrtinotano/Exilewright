@@ -11057,27 +11057,82 @@ export function initScene(el, api) {
   // gains its share of all its damage as that element. Twister consumes one
   // note: the first slash is its first stage; its larger area and more damage count the stages after it (the data does
   // not say);
+  // Whirling Slash aimed past your weapon's reach steps you forward, up to its melee_conditional_step_distance (2.6 m),
+  // whether or not there is an enemy there, the Whirlwind going with you: each slash kicks it up again where you are, a
+  // stage more (the user's video of the game). note: its step takes 0.2 s here
   // Blind and the knockback are not simulated
+  const WS_STEP = .2;
   function whirl(S) {
     const WS = partOf(S, 'WhirlingSlashSandstormPlayer'), lance = !WS, W = WS || partOf(S, 'WhirlwindLanceStormPlayer'), st = W?.dmg.stats; if (!W) return;
     const top = st.sandstorm_swipe_max_stages;
-    if (!lance) { const o = objs.find(o => o.whirl && !o.lance && !o.dead); if (o) { o.stage = Math.min(top, o.stage + 1); return; } }
+    let to = S.at;   // where it is kicked up: the Lance's aim, the end of Whirling Slash's step
+    if (!lance) {
+      const at = S.at || pp, l = dist(at, pp), k = Math.max(0, Math.min(stepR(S), l - meleeR(S))), ux = k && (at.x - pp.x) / l, uz = k && (at.z - pp.z) / l;
+      to = { x: pp.x + ux * k, z: pp.z + uz * k };
+      if (k > 0) { let rest = k; thing(new THREE.Group(), WS_STEP, { tick: dt => { const m = Math.min(rest, k * dt / WS_STEP); rest -= m; pp.x += ux * m; pp.z += uz * m; } }); }
+      const o = objs.find(o => o.whirl && !o.lance && !o.dead);
+      if (o) { o.stage = Math.min(top, o.stage + 1); o.follow = time + WS_STEP; whirlSpawn(to, o.R()); return; }
+    }
     const c = lance ? { ...S.at } : { x: pp.x, z: pp.z }, slow = new Map();
     // its share of all its damage as the element it picked up (the slash's own, from the ground under you)
     const WG = st['windstorm_gain_all_damage_%_as_corresponding_element_if_empowered'], X0 = S.got ? gainAs(W, S.got, WG) : W;
     const make = () => {
       if (lance) limit(o => o.whirl && o.lance, st.windstorm_base_maximum_number_of_storms, S);
-      const e = thing(holder(c), lance ? durOf(W) : Infinity, { whirl: true, lance, stage: lance ? top + (S.spent ? 1 : 0) : 1, c, out: !lance || dist(pp, c) > W.A, X: X0,
+      const g = holder(c), look = whirlDisc(g);
+      const e = thing(g, lance ? durOf(W) : Infinity, { whirl: true, lance, stage: lance ? top + (S.spent ? 1 : 0) : 1, c, out: !lance || dist(pp, c) > W.A, X: X0, follow: lance ? 0 : time + WS_STEP,
         R: () => W.A + st['sandstorm_swipe_storm_radius_+_per_stage'] * (e.stage - 1) / 10,
         tick(dt) {
-          const R = e.R(); fx.emit(2, { p: { x: c.x + rnd(-R, R), y: rnd(1.5), z: c.z + rnd(-R, R) }, r: .3, v: 2, life: .5, size: .4, c: e.X.el === 'physical' ? 'dust' : e.X.el, smoke: true, a: .3 });
+          if (time <= e.follow + .05) { c.x = pp.x; c.z = pp.z; g.position.set(c.x, 0, c.z); }   // it goes with you as you step
+          const R = e.R(); look(dt, e.s, R, e.X.els);
           standSlow(slow, c, R, st['active_skill_base_slow_debuff_movement_speed_+%_final'] * slowK(S), .1);
           const A = absorb(e.X, c, R); if (A !== e.X) e.X = gainAs(e.X, A.got, WG);
           const there = dist(pp, c) <= R; if (!there) e.out = true;
-          if (lance ? there && e.out : !there) { e.dead = true; boom(c, R, e.X, { mult: 1 + st['sandstorm_swipe_storm_damage_+%_final_per_stage'] * (e.stage - 1) / 100 }); }
+          if (lance ? there && e.out : !there) { e.dead = true; whirlBurst(c, R); area(c, R, e.X, { mult: 1 + st['sandstorm_swipe_storm_damage_+%_final_per_stage'] * (e.stage - 1) / 100 }); }
         } });
+      whirlSpawn(to, e.R());
     };
     if (lance) later(dist(pp, c) / (S.G?.speed || SIM.projSpeed), make); else make();
+  }
+  // A Whirlwind's look (spear_whirlingslash: whirlwindslash_wind_01-04.pet, from its stage; the user's video of the game):
+  // blades of wind whirling round it flat on the ground (whirlwindBase's torus fragments for 0.15-0.25 s each: 1 / 0.88 /
+  // 0.7, glowing), slices of wind spiralling up for 0.125-0.5 s (sliceHelix 1 / 0.85 / 0.65) and smoke at its centre for
+  // 1 s (centerSmoke, its albedo 0.61); kicked up (whirlwindslash_spawn) a ring of blades for 0.3-0.575 s. Its collapse
+  // (whirlwind_explosion_wind): a wave for 0.3 s (throusWave 1 / 0.83 / 0.7), a ring for 0.3 s, a push of wind for 0.25 s,
+  // a blast for 0.625 s (windUp_Blast 1 / 0.74 / 0.55, very bright), blades for 0.15-0.3 s and smoke round it for 2.5-3 s
+  // (ringSmoke, its albedo 0.79). An elemental one: its element's colours (Twister's). note: from the video, the dust
+  // pale brown and the blades a see-through swirl as wide as it; their shape, counts and sizes the scene's
+  const WHIRL = { blade: 0xfff1da, slice: 0xffedd3, dust: 0x8c735e, wave: 0xffebda, blast: 0xffdfc4 };
+  const WHIRL_GEO = new THREE.CylinderGeometry(1, .85, .4, 32, 1, true).translate(0, .2, 0), WHIRL_FLAT = new THREE.CircleGeometry(1, 48).rotateX(-Math.PI / 2);
+  let whirlTex = null;
+  function whirlSwirl() {   // streaks of wind curving round a centre, more of them towards the rim
+    if (whirlTex) return whirlTex;
+    const cv = document.createElement('canvas'); cv.width = cv.height = 256; const g = cv.getContext('2d');
+    g.filter = 'blur(4px)'; g.lineCap = 'round';
+    for (let i = 0; i < 60; i++) {
+      const r = 128 * Math.sqrt(rnd(.08, .95)), a = rnd(TAU);
+      g.strokeStyle = `rgba(255,255,255,${rnd(.3, .9)})`; g.lineWidth = rnd(3, 10); g.beginPath(); g.arc(128, 128, r, a, a + rnd(1.2, 3.5)); g.stroke();
+    }
+    return whirlTex = new THREE.CanvasTexture(cv);
+  }
+  function whirlDisc(g) {
+    const mat = (map, a) => new THREE.MeshBasicMaterial({ map, transparent: true, opacity: a, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide });
+    const mk = (y, a) => { const m = new THREE.Mesh(WHIRL_GEO, mat(twistWisps(), a)); m.position.y = y; m.userData.a = a; g.add(m); return m; };
+    const fl = (y, a) => { const m = new THREE.Mesh(WHIRL_FLAT, mat(whirlSwirl(), a)); m.position.y = y; m.userData.a = a; m.userData.flat = true; g.add(m); return m; };
+    const L = [fl(.08, .5), fl(.22, .3), mk(0, .35), mk(.1, .25)];
+    return (dt, s, R, els) => {
+      const E = els.filter(x => TWIST.blade[x] && x !== 'wind'), col = E.length ? TWIST.blade[E[Math.floor(s * 2) % E.length]] : WHIRL.blade, f = Math.min(1, s / .15);
+      L.forEach((m, i) => { m.scale.set(R, m.userData.flat ? 1 : 1 + i * .3, R); m.rotation.y -= dt * (9 + i * 3); m.material.opacity = m.userData.a * f; m.material.color.setHex(col); });
+      const c = g.position;
+      if (Math.random() < dt * 10) { const a = rnd(TAU), r = rnd(R * .4); fx.emit(1, { p: { x: c.x + Math.cos(a) * r, y: .05, z: c.z + Math.sin(a) * r }, dir: V(-Math.sin(a) * 4, 4, Math.cos(a) * 4), life: rnd(.125, .5), size: .05, c: WHIRL.slice, c2: 'white', k: 1.4 }); }
+      if (Math.random() < dt * 24) { const a = rnd(TAU), r = R * rnd(.5, 1.05); fx.emit(1, { p: { x: c.x + Math.cos(a) * r, y: rnd(.1, .6), z: c.z + Math.sin(a) * r }, dir: V(-Math.sin(a) * 2.5, .2, Math.cos(a) * 2.5), life: 1, size: .6, grow: 1.6, c: WHIRL.dust, smoke: true, a: .3 }); }
+    };
+  }
+  function whirlSpawn(c, R) { fx.ring(c, R * .5, R * 1.05, WHIRL.blade, .45, { a: .6 }); fx.emit(16, { p: { x: c.x, y: .3, z: c.z }, r: R * .8, v: 3, up: .3, life: rnd(.3, .575), size: .06, c: WHIRL.blade, c2: 'white', k: 1.6, drag: 2 }); }
+  function whirlBurst(c, R) {
+    const q = { x: c.x, y: .5, z: c.z };
+    fx.ball(q, R * .6, WHIRL.wave, .3, 1.4); fx.ring(c, R * .3, R * 1.3, WHIRL.wave, .3, { a: .6 }); fx.glow(q, R * 1.2, WHIRL.blast, .625, 2.2);
+    fx.emit(20, { p: q, r: R * .3, v: R * 6, up: .5, life: rnd(.15, .3), size: .07, c: WHIRL.blade, c2: 'white', k: 1.8, drag: 3 });
+    for (let i = 0; i < 14; i++) { const a = i * TAU / 14; fx.emit(1, { p: { x: c.x + Math.cos(a) * R, y: .3, z: c.z + Math.sin(a) * R }, dir: V(Math.cos(a) * 1.2, .3, Math.sin(a) * 1.2), life: rnd(2.5, 3), size: .9, grow: 1.6, c: WHIRL.dust, smoke: true, a: .3 }); }
   }
   // Hexblast: detonates the curses of the enemies in its area that have run at least half their duration, up to its most
   // explosions: each its hit in its secondary area around that enemy, the curse removed
