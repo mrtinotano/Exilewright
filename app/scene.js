@@ -13947,13 +13947,20 @@ export function initScene(el, api) {
       }, off: () => { if (--left > 0) return; blade.dispose(); tipG.dispose(); steel.dispose(); tipM.dispose(); } });
     }
   }
-  // Time Freeze: time stops for the enemies in its area, for its duration, halved for each time it was stopped for them
-  // within its resistance duration (its text). note: their ailments do not pause here
-  K.tfreeze = S => {
-    const dur = durOf(S), RD = S.dmg.stats.time_freeze_resistance_duration_ms / 1000;
-    for (const d of inside(pp, S.A)) { d.tfz = (d.tfz || []).filter(u => time - u <= RD); d.halt = time + dur / 2 ** d.tfz.length; d.tfz.push(time); }
-    fx.ring(pp, .3, S.A, 'white', .7, { k: 2 }); say(t('{0} active', S.label), 'white');
-  };
+  // Time Freeze: at the end of its cast its wave goes out over its radius and time stops for the enemies it reaches, for
+  // its duration, halved for each time it was stopped for them within its resistance duration (its text). Its look
+  // (temporalist time_freeze_nova_01: midup.pet): a sphere pinging out for 0.5 s (its edge: here a faint flash over the ground) with radial rays (death_sphere 0.69 /
+  // 0.56 / 0.92) and a ring for 0.55 s (impactAoERing, a pale glow 0.09 / 0.09 / 0.089); a stopped enemy glows violet
+  // (monster_freeze: chrono_freeze 0.116 / 0.092 / 0.185, scrolling caustics) and stands still. note: their ailments do
+  // not pause here; the rays' count and the glow's strength the scene's
+  const TFZ = { ray: 0xbf9cff, ring: 0xfffefd, skin: [.116, .092, .185] };
+  K.tfreeze = S => later(useTime(S), () => {
+    const dur = durOf(S), RD = S.dmg.stats.time_freeze_resistance_duration_ms / 1000, R = S.A, c = { x: pp.x, z: pp.z }, W = .55;
+    fx.disc(c, R, TFZ.ray, .5, { a: .12, k: 1.2 }); fx.ring(c, .3, R, TFZ.ring, W, { a: .5, k: 1.4 });
+    for (let i = 0; i < 16; i++) { const a = rnd(TAU); fx.streak(V(c.x, 1, c.z), V(c.x + Math.cos(a) * R, 1 + rnd(-.5, 1), c.z + Math.sin(a) * R), TFZ.ray, .5, .015, 1.5); }
+    for (const d of inside(c, R)) later(W * dist(d.pos, c) / R, () => { if (d.dead) return; d.tfz = (d.tfz || []).filter(u => time - u <= RD); d.halt = time + dur / 2 ** d.tfz.length; d.tfz.push(time); fx.glow({ x: d.pos.x, y: 1, z: d.pos.z }, 1.2, TFZ.ray, .3, 2); });
+    say(t('{0} active', S.label), 'white');
+  });
   // Pinnacle of Power: for its duration per power charge consumed, its more elemental damage per charge, and its
   // elemental ailments from every damage type (afflict). Its look (Courtly Discord's, the wand that grants it:
   // elemental_siphon.ao) each charge drawn into you as a fire, a cold and a lightning trail curling in (elemental_trail.trl,
@@ -15332,10 +15339,10 @@ export function initScene(el, api) {
     }
     d.flash = Math.max(0, d.flash - dt); d.wob = Math.max(0, d.wob - dt * 2.2);
     const ed = d.dots.some(v => v.name === 'Essence Drain' && v.s > 0);   // Essence Drain's decay on it
-    const frozen = st.freeze > 0, ct = d.dots.some(v => v.spread), e = f.sack.emissive, xd = d.dots.some(v => v.el !== 'physical'), pd = d.dots.length && !xd;   // a physical one (Corrupted Blood) has nothing on the body in the game (BuffVisuals corrupted_blood): its blood as Bleeding's
-    if (!frozen) { let a = Math.atan2(pp.x - d.pos.x, pp.z - d.pos.z) - f.group.rotation.y; a = Math.atan2(Math.sin(a), Math.cos(a)); f.group.rotation.y += a * Math.min(1, dt * 5); }   // they watch you
+    const HT = d.halt > time, frozen = st.freeze > 0, ct = d.dots.some(v => v.spread), e = f.sack.emissive, xd = d.dots.some(v => v.el !== 'physical'), pd = d.dots.length && !xd;   // a physical one (Corrupted Blood) has nothing on the body in the game (BuffVisuals corrupted_blood): its blood as Bleeding's
+    if (!frozen && !HT) { let a = Math.atan2(pp.x - d.pos.x, pp.z - d.pos.z) - f.group.rotation.y; a = Math.atan2(Math.sin(a), Math.cos(a)); f.group.rotation.y += a * Math.min(1, dt * 5); }   // they watch you
     d.lunge = Math.max(0, d.lunge - dt * 3.2);
-    f.upper.rotation.x = frozen ? 0 : Math.sin(time * 22 + d.ph) * d.wob * .16 + Math.sin(d.lunge * Math.PI) * .42; f.upper.rotation.z = frozen ? 0 : Math.cos(time * 17 + d.ph) * d.wob * .1;
+    f.upper.rotation.x = frozen || HT ? 0 : Math.sin(time * 22 + d.ph) * d.wob * .16 + Math.sin(d.lunge * Math.PI) * .42; f.upper.rotation.z = frozen || HT ? 0 : Math.cos(time * 17 + d.ph) * d.wob * .1;
     // over its head: its Mark's rune, else its curse's symbol (one with its own look: no ring under it then)
     const MR = d.mark && MARK_RUNE[d.mark.name], RZ = d.curse?.name === 'Repulsion', CK = d.curse && (CURSE_LOOK[d.curse.name] || RZ), CL = !MR && CK, RN = MR ? [artTex('rune_' + MR[0], `particles/curses_02/marks/mark_runes/${MR[0]}`), MR[1]] : RZ ? [rpzTex(), RPZ.rune] : CL ? [curseTex(CL.rune), CL.sym ?? CL.orb] : d.agony ? [artTex('rune_chrono', 'particles/curses_02/area/curse_runes/chrono'), IAG.ball] : null;   // Inevitable Agony's hourglass
     f.ice.visible = frozen; f.curse.visible = !!d.curse && !CK; f.mark.visible = !!d.mark && !MR && d.mark.name !== 'Living Bomb'; f.rune.visible = !!RN;
@@ -15347,6 +15354,7 @@ export function initScene(el, api) {
     f.blood.children.forEach((o, i) => { const a = time * 1.6 + i / nb * Math.PI * 2; o.visible = i < nb; o.position.set(Math.cos(a) * .45, Math.sin(time * 3 + i) * .05, Math.sin(a) * .45); });
     const DZ = d.destab && time < d.destab.until;   // Infernal Cry: destabilised, aflame
     if (d.flash > 0) e.setRGB(.9, .3, .2).multiplyScalar(d.flash / .18);
+    else if (HT) e.setRGB(...TFZ.skin).multiplyScalar(2.6 + .6 * Math.sin(time * 9 + d.ph));   // Time Freeze: its violet
     else if (st.ignite > 0 || DZ) e.setRGB(.45, .13, 0); else if (st.shock > 0) e.setRGB(.12, .15, .4); else if (ct) e.setRGB(...CONTAGION.skin); else if (ed) e.setRGB(...EDR.skin).multiplyScalar(.7 + .3 * Math.sin(time * 4 + d.ph)); else if (time < (d.drained || 0)) e.setRGB(...MDR.skin).multiplyScalar(.5); else if (st.poison > 0 || xd) e.setRGB(.1, .28, .04);   // (Mana Drain's Leech: MDR.skin)
     else if (time < (d.ripped || 0)) e.setRGB(.09, .22, .6).multiplyScalar(.8 + .2 * Math.sin(time * 6 + d.ph));   // Moment of Vulnerability's: its visage stands
     else if (d.shards) e.setRGB(...SPALM.skin); else if (st.chill > 0) e.setRGB(.05, .2, .35); else if (d.boils > 0) e.setRGB(...BOIL.skin).multiplyScalar(Math.min(1, .4 + d.boils * .15)); else e.setRGB(0, 0, 0);
