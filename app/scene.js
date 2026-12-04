@@ -7175,9 +7175,61 @@ export function initScene(el, api) {
     };
     return { look, bomb };
   }
+  // Supporting Fire (Tactician's Unleash Hell!): its Artillery Squad (monsters.json SummonArtilleryDaemon, a daemon: nothing
+  // of it seen) takes up its position behind you and does nothing until your Command, its gem used again: off its
+  // cooldown, at the end of your Command's use time it fires a flare at your target (flare_Arrow_Ground.ao, landing at 0.5
+  // s; on an enemy flare_Arrow_Target.ao, attached to it), then its Death From Above's volleys around the flare: its number
+  // of them, one every its delay, each hitting over its area (14 m) its explosion delay after it starts. Its look: the flare arrow (flareArrow 1 / 0.88 / 0.67) a red
+  // point of light (flarePoint 8 / 0.61 / 0.61) giving off smoke ribbons and red sparks (flareSparks 5 / 1.18 / 0.5); its
+  // landing (flareArrow_Impact) dust for 0.25-2 s, rocks for 4-8 s, a shimmer for 0.75 s, a core for 0.3 s, sparks for
+  // 0.5-2 s (0.92 / 0.51 / 0.22), a blast for 0.25 s (42 / 33 / 21) and spikes for 0.075-0.175 s; each volley
+  // (volleyField_01) 64 arrows coming down over 1 s that stay stuck for 10-15 s (arrowVolley 1.85 / 1.3 / 0.74). note: how
+  // far behind you it stands, from where the arrows come and their colour (the lit 1.85 / 1.3 / 0.74 darkened, the
+  // scene's arrows being unlit) are the scene's
+  const SUF = { arrow: 0xffdbaa, wood: 0x6e5a44, flare: 0xff4e4e, spark: 0xff8559, smoke: 0x8a8a8a, dust: 0xc9c9c9, rock: 0x4a4640, core: 0xffc585, blast: 0xffe6bc, spike: 0xffd28f };
+  const SF_OPTS = { idle: true, goal: () => ({ x: pp.x - Math.sin(facing) * 3, z: pp.z - Math.cos(facing) * 3 }), look: { start(f) { f.group.visible = false; }, tick() {}, hit() {} } };
+  function sfLand(p) {
+    const q = { x: p.x, y: .15, z: p.z };
+    fx.glow(q, .5, SUF.blast, .25, 1.6); fx.ball(q, .25, SUF.core, .3, 1.4); fx.ring(p, .1, .9, SUF.core, .75, { a: .3 });
+    fx.emit(14, { p: q, r: .1, v: 2.5, up: 2, life: rnd(.5, 2), size: .04, c: SUF.core, c2: SUF.spark, k: 2, g: 6, drag: .8 });
+    fx.emit(5, { p: q, r: .3, v: .8, up: .4, life: rnd(.25, 2), size: .5, grow: 2, c: SUF.dust, smoke: true, a: .3, drag: 1.5 });
+    fx.emit(8, { p: q, r: .2, v: 1.5, up: 2.5, life: rnd(4, 8), size: .06, c: SUF.rock, g: 12, drag: .4 });
+    for (let i = 0; i < 6; i++) { const a = rnd(TAU); fx.streak(V(p.x, .2, p.z), V(p.x + Math.sin(a) * .7, .25, p.z + Math.cos(a) * .7), SUF.spike, rnd(.075, .175), .03); }
+  }
+  function sfArrow(from, to, dur, stay, flare) {
+    const m = fx.arrow(flare ? SUF.flare : SUF.arrow), a = V(from.x, from.y, from.z), b = V(to.x, .25, to.z), d = b.clone().sub(a);
+    if (!flare) { m.remove(m.children[1]); m.children[0].material.color.set(SUF.wood); }   // a plain arrow (the quiver's Arrow.fmt), unlit
+    m.position.copy(a); m.lookAt(b);
+    thing(m, dur + stay, { tick: (dt, e) => { const k = Math.min(1, e.s / dur); m.position.copy(a).addScaledVector(d, k); } });
+  }
+  function sfFire(S) {
+    const sq = objs.find(o => o.minion && !o.dead && o.ofS === S.name), X = monSkill('DeathFromAboveDaemonMinion'), C = X?.sets[0].const;
+    if (!sq || !C || time < sq.sfAt) return;
+    sq.sfAt = time + X.cooldown;
+    const c = S.at || cursor, d = dummies.find(d => !d.dead && dist(d.pos, c) <= SIM.body), spot = { x: c.x, z: c.z }, where = () => d && !d.dead ? (spot.x = d.pos.x, spot.z = d.pos.z, spot) : spot;
+    const R = C.active_skill_base_area_of_effect_radius / 10, H = { ...S, src: 'minionHit', ...hitEls(S.dmg.hits), mult: 1, gm: 1 };
+    later(S.dmg.useTime ?? X.cast, () => { if (!sq.dead) sfArrow({ x: sq.pos.x, y: 1.5, z: sq.pos.z }, where(), .5, 0, true); });
+    later((S.dmg.useTime ?? X.cast) + .5, () => {
+      const f = { x: spot.x, y: .3, z: spot.z }; sfLand(f);
+      thing(fx.orb(SUF.flare, .07), C.death_from_above_number_of_volleys * C.death_from_above_volley_delay_ms / 1000 + .5, { tick: (dt, e) => {
+        const q = where(); e.pos.set(q.x, d ? 1.2 : .3, q.z);
+        if (Math.random() < dt * 20) fx.emit(1, { p: { x: q.x, y: d ? 1.2 : .3, z: q.z }, r: .03, v: .6, up: 1, life: rnd(.075, .7), size: .03, c: SUF.spark, c2: SUF.flare, k: 2.4, g: 2, drag: 1 });
+        if (Math.random() < dt * 6) fx.emit(1, { p: { x: q.x, y: .5, z: q.z }, r: .05, v: .1, up: .8, life: rnd(1, 1.5), size: .25, grow: 2, c: SUF.smoke, smoke: true, a: .25, drag: 1 });
+      } });
+      fx.glow(f, .3, SUF.flare, C.death_from_above_number_of_volleys * C.death_from_above_volley_delay_ms / 1000, 2);
+      for (let v = 0; v < C.death_from_above_number_of_volleys; v++) later(v * C.death_from_above_volley_delay_ms / 1000, () => {
+        if (sq.dead) return;
+        const q = { ...where() };
+        for (let i = 0; i < 64; i++) later(rnd(0, 1), () => { const a = rnd(TAU), r = R * Math.sqrt(Math.random()), t = { x: q.x + Math.sin(a) * r, z: q.z + Math.cos(a) * r };
+          sfArrow({ x: t.x + (sq.pos.x - q.x) * .25, y: 9, z: t.z + (sq.pos.z - q.z) * .25 }, t, .35, rnd(10, 15)); });
+        later(C.explosion_delay_ms / 1000, () => area(q, R, H));
+      });
+    });
+    say(S.label, 'physical');
+  }
   function minionOpts(S) {
     const k = S.name;
-    return k === 'Spirit Vessel' ? svOpts(S) : k === 'Azmerian Wolf' ? { look: wolfLook() } : k === 'Wolf Pack' ? { look: wolfLook(WOLFC, 1.2, wolfIn) } : k === 'Summon Infernal Hound' ? { look: houndLook() } : k === 'Cackling Companions' ? { look: hyenaLook(S) } : k === 'Manifest Weapon' ? { look: mwLook(S) } : k === 'Mist Raven' ? { look: ravenLook(S) } : k === 'Rhoa Mount' ? { look: rhoaLook() } : k === 'Skeletal Arsonist' ? { bomb: arsBomb } : k === 'Skeletal Brute' ? { brute: true } : k === 'Skeletal Cleric' ? { idle: true } : k === 'Skeletal Frost Mage' ? { bomb: fmShard } : k === 'Skeletal Storm Mage' ? { chains: djScale(monSkill('ArcSkeletonMageMinion').sets[0], 'number_of_chains', S.dmg.stats), arc: true } : {};
+    return k === 'Supporting Fire' ? SF_OPTS : k === 'Spirit Vessel' ? svOpts(S) : k === 'Azmerian Wolf' ? { look: wolfLook() } : k === 'Wolf Pack' ? { look: wolfLook(WOLFC, 1.2, wolfIn) } : k === 'Summon Infernal Hound' ? { look: houndLook() } : k === 'Cackling Companions' ? { look: hyenaLook(S) } : k === 'Manifest Weapon' ? { look: mwLook(S) } : k === 'Mist Raven' ? { look: ravenLook(S) } : k === 'Rhoa Mount' ? { look: rhoaLook() } : k === 'Skeletal Arsonist' ? { bomb: arsBomb } : k === 'Skeletal Brute' ? { brute: true } : k === 'Skeletal Cleric' ? { idle: true } : k === 'Skeletal Frost Mage' ? { bomb: fmShard } : k === 'Skeletal Storm Mage' ? { chains: djScale(monSkill('ArcSkeletonMageMinion').sets[0], 'number_of_chains', S.dmg.stats), arc: true } : {};
   }
   // Skeletal Storm Mage (its text, its monster's skills: monsters.json). Each Mage casts Arc: lightning to the enemy,
   // Chaining on to its number of others (chain, Arc's look). Used again while they are out, the gem Commands the Mage
@@ -9677,6 +9729,7 @@ export function initScene(el, api) {
       if (tog[k] && k === 'Skeletal Brute') return brRoar(S);   // Skeletal Brute: used again, its Command (brRoar)
       if (tog[k] && k === 'Skeletal Frost Mage') return fmArmour(S);   // Skeletal Frost Mage: used again, its Command (fmArmour)
       if (tog[k] && k === 'Skeletal Sniper') return snGas(S);   // Skeletal Sniper: used again, its Command (snGas)
+      if (tog[k] && k === 'Supporting Fire') return sfFire(S);   // Supporting Fire: used again, its Command (sfFire)
       if (tog[k] && k === 'Skeletal Storm Mage') return smStorm(S);   // Skeletal Storm Mage: used again, its Command (smStorm)
       if (tog[k] && k === 'Skeletal Reaver') return rvEnrage(S);   // Skeletal Reaver: used again, its Command (rvEnrage)
       if (tog[k] && k === 'Spiraling Conspiracy') return scFlight(S);   // Spiraling Conspiracy: used again, its Command (scFlight)
@@ -11569,7 +11622,7 @@ export function initScene(el, api) {
   // recovery) casts one of your Spells (by hand, not channelled, without a cooldown) at the nearest enemy; casting that
   // Spell yourself before the next visage Empowers it for its more damage (use)
   const NOMARK = new Set(['Sorcery Ward', 'Overwhelming Presence', "Queen's Procession", 'Raging Spirits', "Alchemist's Boon", 'Align Fate', 'Archmage', 'Arctic Armour', 'Attrition', 'Azmerian Swarms', 'Barkskin', 'Berserk', 'Black Powder Blitz', 'Blasphemy', 'Blink', 'Blood Boil', 'Called Shots', 'Charge Regulation', 'Combat Frenzy', 'Convalescence', 'Crackling Palm', 'Defiance Banner', 'Dread Banner', 'Elemental Conflux', 'Eternal Rage', 'Explosive Transmutation', 'Iron Ward', 'Plague Bearer']);   // persistent skills with nothing of theirs on you in the game (K.toggle; Elemental Conflux: its element's burst, confluxLook)
-  const SILENT = new Set(['Spiraling Conspiracy', 'Attrition', 'Azmerian Swarms', 'Azmerian Wolf', 'Summon Infernal Hound', 'Barkskin', 'Berserk', 'Eternal Rage', 'Explosive Transmutation', 'Cackling Companions', 'Called Shots', 'Elemental Conflux', 'Sorcery Ward', 'Spectre: {0}']);   // persistent skills with no flash of theirs as they are turned on (K.toggle; Elemental Conflux: its element's burst, confluxLook; Sorcery Ward: its buff, aegis_primal, has no effect on you, only its icon)
+  const SILENT = new Set(['Supporting Fire', 'Spiraling Conspiracy', 'Attrition', 'Azmerian Swarms', 'Azmerian Wolf', 'Summon Infernal Hound', 'Barkskin', 'Berserk', 'Eternal Rage', 'Explosive Transmutation', 'Cackling Companions', 'Called Shots', 'Elemental Conflux', 'Sorcery Ward', 'Spectre: {0}']);   // persistent skills with no flash of theirs as they are turned on (K.toggle; Elemental Conflux: its element's burst, confluxLook; Sorcery Ward: its buff, aegis_primal, has no effect on you, only its icon)
   // Animus Splinters' cost: Runic Ward, its share of the total base costs of the skills socketed in it
   // (meta_skill_base_costs_equals_%...; its CostTypes: Ward). note: those skills' costs as the build has them
   const SPLINTER = 0x58c8ff, splinterCost = S => (S.dmg?.stats?.['meta_skill_base_costs_equals_%_total_base_costs_from_all_socketed_skills'] ?? 100) / 100
