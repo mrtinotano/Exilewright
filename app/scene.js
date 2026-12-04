@@ -4116,11 +4116,13 @@ export function initScene(el, api) {
   function pustule(d, dt) {
     const U = d.pustule, st = U.st, pd = d.st.poison > 0 && d.burn.poison ? d.burn.poison.dps : 0;
     U.left -= dt + stores(st, U, pd, dt);
-    if (Math.random() < dt * 6) fx.emit(1, { p: { x: d.pos.x, y: 1.5 * d.sc, z: d.pos.z }, r: .2, v: .2, up: .5, life: .6, size: .22, c: 'poison' });
+    const TD = U.X.name === 'Toxic Domain';
+    if (TD) tdPus(d, dt); else if (Math.random() < dt * 6) fx.emit(1, { p: { x: d.pos.x, y: 1.5 * d.sc, z: d.pos.z }, r: .2, v: .2, up: .5, life: .6, size: .22, c: 'poison' });
     if (U.left > 0) return;
     d.pustule = null;
-    const B = burst(st, U.stored);
-    say(t('{0} detonates', U.X.label), 'poison'); boom({ x: d.pos.x, z: d.pos.z }, U.X.A + B.r, { ...U.X, mult: U.X.mult * B.more });
+    const B = burst(st, U.stored), c = { x: d.pos.x, z: d.pos.z }, X = { ...U.X, mult: U.X.mult * B.more };
+    say(t('{0} detonates', U.X.label), 'poison');
+    if (TD) { tdBurst(c, U.X.A + B.r); area(c, U.X.A + B.r, X); } else boom(c, U.X.A + B.r, X);
   }
   // stores the poison per second pd for dt; returns the extra time it runs out
   function stores(st, U, pd, dt) { U.stored += pd * dt; return dt * pd * 60 / (st['toxic_pustule_duration_expires_1%_faster_per_x_stored_poison_damage_multiplied_by_sixty'] || Infinity) / 100; }
@@ -12321,12 +12323,44 @@ export function initScene(el, api) {
   };
   // Toxic Domain: its Toxic Bloom around you for its duration; in it you regenerate its life and your skills cost more
   // and your projectile attacks attach its Toxic Pustules (thornHit)
-  K.domain = S => {
-    const st = S.dmg?.stats || {}, c = { x: pp.x, z: pp.z }, ring = fx.decal(c, S.A, 'patch', 'poison', { a: .3, k: 1 });
+  // its Bloom's radius is its own stat set's (3 m: _placement_radius), grown as its area is; S.A is the Pustule's (1.6 m).
+  // It blooms at its contact (toxic_domain.atl: 0.481 of its use). Its look (bow_toxicdomain, toxicDomain.pet; its
+  // video): glowing ground (toxicGrd 0.25 / 0.27 / 0.03), spores across it for 2-4 s (0.09 / 0.12 / 0.03) and dark smoke
+  // round its edge for 3.5-4 s (ringSmoke 0.07 / 0.08 / 0); in it your bow sheds spores and ribbons for 1-1.5 s (bowArcs,
+  // weaponRibbons 0.09 / 0.13 / 0.03). note: counts and sizes the scene's
+  const TDOM = { grd: 0xf5ff57, spore: 0xe0ff89, smoke: 0x23280a, ribbon: 0xdbff8a, pus: 0xeaff59, pus2: 0xffda25, rain: 0xe0ff8e, glow: 0xfff0ad, oomph: 0xdfffa5, spark: 0xffe990, string: 0xffe79b, puddle: 0xffe800 };
+  const tdSpore = (c, R, n) => { for (let i = 0; i < n; i++) { const a = rnd(TAU), r = R * Math.sqrt(Math.random()); fx.emit(1, { p: { x: c.x + Math.cos(a) * r, y: .06, z: c.z + Math.sin(a) * r }, v: .05, up: .05, life: rnd(2, 4), size: rnd(.1, .2), c: TDOM.spore, c2: TDOM.grd, k: 2.6, flat: true }); } };
+  K.domain = S => later(.481 * useTime(S), () => {
+    const st = S.dmg?.stats || {}, c = { x: pp.x, z: pp.z }, R = st._placement_radius / st.active_skill_base_area_of_effect_radius * S.A, ring = fx.decal(c, R, 'patch', TDOM.grd, { a: .16, k: 1 });
     limit(o => o.banner && o.name === S.name, 1);
-    thing(holder(c), durOf(S), { name: S.name, banner: { life_regeneration_per_minute: st['toxic_domain_healing_per_minute_+'], 'toxic_domain_mana_cost_+%': st['toxic_domain_mana_cost_+%'] }, domain: S, R: S.A, c, linger: (st.toxic_domain_buff_linger_duration_ms || 0) / 1000, off: () => ring.remove() });
-    fx.ring(c, .2, S.A, 'poison', .45); say(t('{0} active', S.label), 'poison');
-  };
+    tdSpore(c, R, 160); fx.ring(c, .2, R, TDOM.spore, .45, { a: .4 });
+    thing(holder(c), durOf(S), { name: S.name, banner: { life_regeneration_per_minute: st['toxic_domain_healing_per_minute_+'], 'toxic_domain_mana_cost_+%': st['toxic_domain_mana_cost_+%'] }, domain: S, R, c, linger: (st.toxic_domain_buff_linger_duration_ms || 0) / 1000, off: () => ring.remove(),
+      tick(dt) {
+        tdSpore(c, R, dt * 60 + Math.random() | 0);
+        if (Math.random() < dt * 4) { const a = rnd(TAU); fx.emit(1, { p: { x: c.x + Math.cos(a) * R, y: .1, z: c.z + Math.sin(a) * R }, v: .1, up: .3, life: rnd(3.5, 4), size: .6, grow: 1.5, c: TDOM.smoke, smoke: true, a: .35 }); }
+        if (dist(pp, c) <= R && Math.random() < dt * 8) fx.emit(1, { p: { x: pp.x, y: 1.2, z: pp.z }, r: .3, v: .3, up: .4, life: rnd(1, 1.5), size: .07, c: TDOM.ribbon, c2: TDOM.spore, k: 2, drag: 1 });   // its bow's spores
+      } });
+    say(t('{0} active', S.label), 'poison');
+  });
+  // its Pustule on an enemy (enemyPustule.pet: a glowing sphere for 0.5 s, 0.12 / 0.13 / 0.02 and 0.61 / 0.43 / 0.01,
+  // spores raining from it for 0.5-2 s) and its burst (domain_pustule_explosion_aoe_01, midup.pet): a flash for 0.125 s,
+  // a light (1.36 / 1.42 / 0.21), a shimmer wave for 0.5 s, a blast for 0.3 s (0.83 / 1 / 0.41), a liquid sphere glowing
+  // for 1 s (1 / 0.87 / 0.42), spores bursting in a ring for 0.5-1.5 s, sparks for 1.75-2.25 s (1 / 0.81 / 0.28), liquid
+  // strings for 1.5-4 s (1 / 0.8 / 0.33) and a poison puddle for 3.8-4.2 s
+  function tdPus(d, dt) {
+    const p = { x: d.pos.x, y: 1.3 * d.sc, z: d.pos.z + .45 * d.sc };   // on its body's near side (inside it the mesh hides it)
+    if (Math.random() < dt * 20) fx.emit(1, { p, r: .05, v: 0, life: .5, size: .4, grow: 1, c: Math.random() < .5 ? TDOM.pus : TDOM.pus2, smoke: true, a: .8 });   // a translucent sphere, not added light (it would wash out on a pale enemy)
+    if (Math.random() < dt * 5) fx.emit(1, { p, r: .2, v: .2, up: .2, life: rnd(.5, 2), size: .05, c: TDOM.rain, k: 2, g: 3 });
+  }
+  function tdBurst(c, R) {
+    const p = { x: c.x, y: .6, z: c.z };
+    fx.glow(p, R * 1.4, TDOM.oomph, .125, 2.4); fx.glow(p, R * .9, TDOM.glow, 1, 1.4);
+    fx.ring(c, .2, R * 1.2, TDOM.oomph, .5, { a: .5 });
+    fx.emit(24, { p, r: R * .2, v: R * 3, up: 1, life: rnd(.5, 1.5), size: .14, c: TDOM.spore, c2: TDOM.grd, k: 2, drag: 1.5 });
+    fx.emit(14, { p, r: .2, v: R * 2, up: 3, life: rnd(1.75, 2.25), size: .06, c: TDOM.spark, c2: 'white', k: 2.4, g: 6, drag: .5 });
+    fx.emit(16, { p, r: .2, v: R * 2.4, up: 4, life: rnd(1.5, 4), size: .12, c: TDOM.string, k: 1.4, g: 12, drag: .4 });
+    const pud = fx.decal(c, R * .6, 'patch', TDOM.puddle, { a: .3, k: 1.2 }); later(4, () => pud.remove());
+  }
   // Ice Shards (its text): each bolt of its clip flies at its speed (29.25 m/s) to the ground at the target (its hit
   // there) and leaves a shard, up to the shards' limit (16), that arms after its time (1.5 s) and explodes (its part:
   // 2.5 m) when an enemy comes within its detection radius (0.8 m); armed longer, more damage, up to its more (400%)
