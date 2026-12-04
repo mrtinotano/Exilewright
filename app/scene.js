@@ -8663,6 +8663,55 @@ export function initScene(el, api) {
     fx.emit(Math.floor(rnd(4, 9)), { p: g, r: .3, v: 2, up: 2.5, life: rnd(4, 8), size: .08, c: ESH.rock, smoke: true, a: .9, g: 9, drag: .4 });
     fx.emit(6, { p: g, r: .3, v: 1, up: .8, life: .6, size: .4, grow: 1.6, c: FMT.dust, smoke: true, a: .35, drag: 1.5 });
   }
+  // Volcano's look (druid_volcano: volcanoobject.ao, volcanoLavaSpill01, volcanoeruption_aoe, mortarprojectile,
+  // mortartrail.trl, mortarexplosion, volcanoFlare_Magma, volcanoCrumble; its tutorial video): a small cone of rock with a
+  // glowing mouth of lava (position_core 1 / 0.46 / 0.2), lava spilling and dripping round it for about 4 s, embers for
+  // 2.5-4 s, a shimmer and smoke lit orange (1 / 0.44 / 0.12) for 3 s. Its eruption a flash for 0.32 s, a ring for 0.3 s,
+  // embers for 1.85-3.5 s, lava spilling for 1.35-1.65 s, sparks for about 4 s and rocks lying for 8-12 s. Each projectile
+  // a glowing rock of lava in a halo (mortarRock, mortarAura) trailing flame for 0.5 s and dripping lava; each impact a
+  // flash for 0.27-0.33 s, a ring for 0.3 s, embers for 1.85-3.5 s, lava spilling for 1.35-1.65 s and a scorch for 1 s.
+  // Slammed, its lava flares up (flareUp_Lava 5 / 2.44 / 1) with rocks; at its end it crumbles in dust for 4 s, embers
+  // and rocks for 4-6 s. note: the cone, the counts and the sizes are the scene's (from the video: a mouth about 0.6 m
+  // across, the rocks of lava arcing high)
+  const VOLC = { lava: 0xff7533, flame: 0xff601b, ember: 0xffab4c, flare: 0xff7d33, smoke: 0x5a2a12, rock: 0x2b2420, dust: 0x4a4440, scorch: 0x140c08 };
+  function volVent() {
+    const g = new THREE.Group(), cone = new THREE.Mesh(new THREE.CylinderGeometry(.3, .75, .35, 14, 1, true), new THREE.MeshStandardMaterial({ color: VOLC.rock, roughness: .95, flatShading: true }));
+    cone.position.y = .175; g.add(cone);
+    const mouth = fx.orb(VOLC.lava, .28); mouth.scale.y = .3; mouth.position.y = .33; g.add(mouth);
+    return g;
+  }
+  function volIdle(c, dt) {
+    if (Math.random() < dt * 8) { const a = rnd(TAU); fx.emit(1, { p: { x: c.x + Math.cos(a) * .25, y: .35, z: c.z + Math.sin(a) * .25 }, dir: V(Math.cos(a) * .6, .8, Math.sin(a) * .6), life: rnd(3.85, 4.15) * .3, size: .06, c: VOLC.lava, c2: VOLC.flame, k: 2.2, g: 3 }); }   // its lava spilling
+    if (Math.random() < dt * 10) fx.emit(1, { p: { x: c.x, y: .4, z: c.z }, r: .25, v: .6, up: 1.5, life: rnd(2.5, 4.1), size: .03, c: VOLC.ember, c2: 'white', k: 2.4, drag: 1 });
+    if (Math.random() < dt * 3) fx.emit(1, { p: { x: c.x, y: .5, z: c.z }, r: .2, v: .2, up: .8, life: 3, size: .4, grow: 2, c: VOLC.smoke, smoke: true, a: .3 });
+  }
+  function volErupt(c, R) {
+    const q = { x: c.x, y: .4, z: c.z };
+    fx.ball(q, R * .6, VOLC.flame, .32, 2.4); fx.ring(c, .2, R * 1.2, VOLC.flame, .3, { a: .8, k: 2.2 });
+    fx.emit(40, { p: q, r: .3, v: 2.5, up: 3, life: rnd(1.85, 3.5), size: .04, c: VOLC.ember, c2: 'white', k: 2.4, g: 2, drag: 1 });
+    fx.emit(16, { p: q, r: .3, v: 2, up: 2.5, life: rnd(1.35, 1.65), size: .08, c: VOLC.lava, c2: VOLC.flame, k: 2.2, g: 9, drag: .4 });
+    fx.emit(20, { p: q, r: .2, v: 3, up: 4, life: rnd(3.7, 4.3) * .5, size: .025, c: VOLC.ember, c2: 'white', k: 2.6, g: 6 });
+    fx.emit(8, { p: q, r: .3, v: 2, up: 2.5, life: rnd(8, 12), size: .08, c: VOLC.rock, smoke: true, a: .9, g: 9, drag: .4 });
+  }
+  function volImpact(q, R) {
+    const p = { x: q.x, y: .2, z: q.z };
+    fx.glow(p, R * 1.6, VOLC.flame, rnd(.27, .33), 2.4); fx.ring(q, .1, R * 1.3, VOLC.flame, .3, { a: .7, k: 2 });
+    fx.emit(14, { p, r: .2, v: 1.5, up: 2, life: rnd(1.85, 3.5), size: .035, c: VOLC.ember, c2: 'white', k: 2.4, g: 2, drag: 1 });
+    fx.emit(6, { p, r: .15, v: 1.2, up: 1.5, life: rnd(1.35, 1.65), size: .06, c: VOLC.lava, c2: VOLC.flame, k: 2.2, g: 9, drag: .4 });
+    fx.disc(q, R * 1.2, VOLC.scorch, 1, { dark: true, tex: 'patch', a: .7, y: .03 });
+  }
+  function volFlare(c) {
+    const q = { x: c.x, y: .4, z: c.z };
+    fx.glow(q, 1.4, VOLC.flare, .4, 2.4);
+    fx.emit(16, { p: q, r: .3, v: 1.5, up: 2.5, life: rnd(1.35, 1.65), size: .08, c: VOLC.flare, c2: VOLC.lava, k: 2.2, g: 9, drag: .4 });
+    fx.emit(5, { p: q, r: .3, v: 2, up: 2.5, life: rnd(3, 8), size: .08, c: VOLC.rock, smoke: true, a: .9, g: 9, drag: .4 });
+  }
+  function volCrumble(c) {
+    const q = { x: c.x, y: .2, z: c.z };
+    fx.emit(10, { p: q, r: .5, v: .5, up: .6, life: 4, size: .5, grow: 1.6, c: VOLC.dust, smoke: true, a: .4, drag: 1.5 });
+    fx.emit(20, { p: { ...q, y: .35 }, r: .3, v: 1, up: 1.5, life: rnd(1.85, 3.5), size: .03, c: VOLC.ember, c2: 'white', k: 2.4, g: 2, drag: 1 });
+    fx.emit(10, { p: q, r: .5, v: 1.5, up: 1.5, life: rnd(4, 6), size: .09, c: VOLC.rock, smoke: true, a: .9, g: 9, drag: .4 });
+  }
   function fmPiece(p) {
     const q = { x: p.x, y: .1, z: p.z };
     fx.ring(p, .05, .5, FMT.ring, .3, { a: .6 }); fx.glow({ x: p.x, y: .3, z: p.z }, .5, FMT.lava, .2, 2.2);
@@ -10865,18 +10914,20 @@ export function initScene(el, api) {
       const n = Math.min(st.volcano_maximum_number_of_stages || 1, 1 + Math.floor((S.held || 0) / step)), X = partOf(S, 'VolcanoProjectilePlayer'), XS = partOf(S, 'VolcanoSlamPlayer');
       const one = sh(X || S).projectiles || 1, spread = S.G?.radius2 || 3;
       limit(o => o.volcano && o.name === S.name, st.volcano_base_number_of_geysers_allowed || 1, S);
-      const spray = (k, Y) => { for (let j = 0; j < k; j++) { const a = rnd(TAU), r = Math.sqrt(rnd()) * spread, q = { x: c.x + Math.cos(a) * r, z: c.z + Math.sin(a) * r };
-        lob(fx.orb('fire', .14), V(c.x, 1.2, c.z), V(q.x, .1, q.z), .5, 2.4, () => boom(q, Y.A, { ...Y, mult: S.mult }, { soft: true }), { trail: 'fire' }); } };
+      const spray = (k, Y) => { for (let j = 0; j < k; j++) { const a = rnd(TAU), r = Math.sqrt(rnd()) * spread, q = { x: c.x + Math.cos(a) * r, z: c.z + Math.sin(a) * r }, m = fx.orb(VOLC.lava, .12);
+        lob(m, V(c.x, .4, c.z), V(q.x, .1, q.z), .5, 2.4, () => { volImpact(q, Y.A); area(q, Y.A, { ...Y, mult: S.mult }); }, { drip: VOLC.lava,
+          each: () => fx.emit(1, { p: m.position, v: .3, life: .5, size: .14, c: VOLC.flame, c2: VOLC.ember, k: 2.2, drag: 1 }) }); } };
       fx.text({ x: c.x, y: 2.4, z: c.z }, t('Stage {0}', n), css('fire'));
-      boom(c, S.A, { ...S, mult: S.mult * (1 + (st['volcano_initial_explosion_damage_+%_final_per_additional_stage'] || 0) * (n - 1) / 100) }); shake = .3;
+      volErupt(c, S.A); area(c, S.A, { ...S, mult: S.mult * (1 + (st['volcano_initial_explosion_damage_+%_final_per_additional_stage'] || 0) * (n - 1) / 100) }); shake = .3;
       if (X) spray(one + (st.volcano_initial_explosion_number_of_additional_projectiles_per_additional_stage || 0) * (n - 1), X);
-      const dec = fx.decal(c, S.A, 'cracks', 'fire', { a: .7 }), every = (st.volcano_fires_projectiles_every_x_ms || 500) / 1000; let tk = every;
+      const every = (st.volcano_fires_projectiles_every_x_ms || 500) / 1000, g = volVent(); let tk = every;
+      g.position.set(c.x, 0, c.z);
       let slams = 0;
-      const e = thing(holder(c), sh(S).duration || 8, { name: S.name, r: S.A,
-        volcano: () => { if (XS) later((st.volcano_delay_between_slams_ms || 0) / 1000, () => spray(one, XS)); if (++slams >= (st.volcano_slam_unscalable_limit || Infinity)) e.dead = true; },   // destroyed after its most Slams
-        tick(dt) { if (Math.random() < dt * 6) fx.emit(1, { p: { x: c.x, y: .4, z: c.z }, r: S.A * .5, v: .4, up: 2, life: .8, size: .3, c: 'fire', c2: 'ember' });
+      const e = thing(g, sh(S).duration || 8, { name: S.name, r: S.A,
+        volcano: () => { volFlare(c); if (XS) later((st.volcano_delay_between_slams_ms || 0) / 1000, () => spray(one, XS)); if (++slams >= (st.volcano_slam_unscalable_limit || Infinity)) e.dead = true; },   // destroyed after its most Slams
+        tick(dt, o) { g.scale.setScalar(Math.min(1, o.s / .2)); volIdle(c, dt);
           if (X && (tk -= dt) <= 0) { tk = every; spray(one, X); } },
-        off: () => dec.remove() });
+        end: () => volCrumble(c) });
     },
     // Fragments Of The Past: a Verisium volcano at the target, its own limit, hitting its area on the eruption; it fires its
     // Ice Fragments (their part's number) every its interval for its duration, and its additional ones on the eruption.
