@@ -13323,19 +13323,12 @@ export function initScene(el, api) {
   // its orb (MPAKalguuranManifestation: projectile.pet, proj_Orb 0.54 / 0.63 / 1) at 200 m/s with embers and its trail
   // (0.14 / 0.7 / 0.86); its impact (impact.pet) a flash for 0.15 s, a ring glow for 0.2 s, a spiky flash for 0.2-0.3 s,
   // sparks for 0.25-0.45 s and lingering ones for 0.25-0.75 s, a blast for 0.3 s, smoke for 1.5-2.5 s and shards and a
-  // splash for 0.75-1.25 s. note: the runes are drawn by the scene from the game's sheet; counts and sizes the scene's
+  // splash for 0.75-1.25 s. note: two of the game's Kalguuran runes (its sheet's, as March of the Legion's); counts and sizes the scene's
   const VMC = { core: 0x6fcbff, mote: 0x4ca4ff, smoke: 0xadf2ff, orb: 0xc2d0ff, trail: 0x6fe8ff, splash: 0x00b6ff, oomph: 0x6cb0ff };
   const VM_Y = 1, VM_SPEED = 200, VM_CONTACT = .4;
-  let vmRuneTex = null;
   function vmRunes(c, n) {
-    if (!vmRuneTex) {
-      const cv = document.createElement('canvas'); cv.width = cv.height = 64; const g = cv.getContext('2d');
-      g.strokeStyle = 'white'; g.lineWidth = 5; g.lineCap = 'round'; g.shadowColor = 'white'; g.shadowBlur = 6; g.beginPath();
-      g.moveTo(32, 6); g.lineTo(32, 58); g.moveTo(32, 18); g.lineTo(48, 8); g.moveTo(32, 30); g.lineTo(16, 20); g.moveTo(32, 42); g.lineTo(46, 50); g.stroke();   // a stave and its branches, as the sheet's
-      vmRuneTex = new THREE.CanvasTexture(cv);
-    }
     for (let i = 0; i < n; i++) {
-      const m = new THREE.Sprite(new THREE.SpriteMaterial({ map: vmRuneTex, color: fx.color(VMC.mote, 2.4), blending: THREE.AdditiveBlending, depthWrite: false, transparent: true }));
+      const m = new THREE.Sprite(new THREE.SpriteMaterial({ map: fx.T[marchRune(i % 2 ? '028' : '017')], color: fx.color(VMC.mote, 2.4), blending: THREE.AdditiveBlending, depthWrite: false, transparent: true }));
       const a = rnd(TAU), r = rnd(.2, .5), life = rnd(1, 1.5); m.scale.setScalar(rnd(.18, .28)); m.position.set(c.x + Math.cos(a) * r, c.y + rnd(-.2, .2), c.z + Math.sin(a) * r);
       thing(m, life, { tick: (dt, e) => { m.position.y += dt * .4; m.material.opacity = Math.min(1, e.s / .15, (life - e.s) / .4); } });
     }
