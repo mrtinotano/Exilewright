@@ -6747,7 +6747,7 @@ export function initScene(el, api) {
       else if (cur.perfect && cur.dmg?.parts?.SnipeExplosionPlayer) snipeBlast(cur, hitD, p, mult());
       else if (SN) { if (hitD) { hit(hitD, cur, how()); snHit(m.position, SN); } }   // Snipe off time: its arrow alone, no explosion
       else if (SBR) { if (hitD) { const lit = litUp(hitD), X = partOf(cur, 'ShockburstRoundsExplosionPlayer'); hit(hitD, cur, how()); if (lit && X) { const c = { x: hitD.pos.x, z: hitD.pos.z }; sbrPulse(c, X.A); area(c, X.A, X); } } }   // its pulse
-      else if (P.explodes || S.aoe) {
+      else if ((P.explodes || S.aoe) && !LA) {   // Lightning Arrow's area is its beams' reach: one that hits nothing just ends (its text: on hitting an enemy or wall)
         // Phantasmal Arrow: the arrow hits and sticks, and explodes after its duration (its explosion part)
         const PX = partOf(cur, 'PhantasmalArrowExplosionPlayer');
         const SCX = partOf(cur, 'StormcallerArrowBoltPlayer');
