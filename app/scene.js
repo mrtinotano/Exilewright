@@ -4399,6 +4399,39 @@ export function initScene(el, api) {
       },
       off() { G.dispose(); } });
   }
+  // Void Illusion (Acolyte of Chayula's Grasp of the Void): while it is on, a roll leaves a copy of you where it began, at
+  // most its stored uses every its cooldown, for its duration, with 1 Life; enemies nearer to it than to you attack it, and
+  // one they destroy explodes: its hit (VoidIllusionSpawnPlayer) in its area. Its look (ascendancy_classes/acolyte:
+  // void_clone.epk, strings.pet, void_clone_spawn.pet, void_clone_explosion.pet): your figure dark with a pale violet sheen
+  // at its edges (voidClone_Skin's fresnel 0.76 / 0.75 / 1) and a warm glow round it (voidClone_Outline 3 / 2.4 / 1.5),
+  // warm ribbons streaming off it for 0.7-4 s; it appears in a shimmer at its chest for 0.3-0.35 s. Its explosion: a
+  // blur for 0.5 s, a violet sphere of void for 1 s (blackHole 0.76 / 0.75 / 1), a ring for 0.3 s (aoe 5 / 3.73 / 2.25), a
+  // core blast ring for 0.25 s (1 / 0.82 / 0.6), a shimmering wave for 0.3-0.35 s, 32 embers flying for 0.6-2.6 s (1 / 0.7
+  // / 0.35) and ribbons for 0.35-1.5 s. note: the fresnel is drawn as a dark see-through figure glowing violet; the
+  // counts and sizes are the scene's
+  const VOIDC = { skin: 0x15122a, sheen: 0xc2bfff, warm: 0xffcc80, ember: 0xffb359, ring: 0xffbf73, core: 0xffd199 };
+  function voidCopy(S, p) {
+    if (!spend({ id: S.name, cooldown: S.dmg.cooldown, uses: S.dmg.uses })) return;
+    const G = makeHumanoid(fx); G.group.position.set(p.x, 0, p.z); G.group.rotation.y = facing;
+    const dye = () => G.group.traverse(m => { if (!m.isMesh || !m.material?.color || m.userData.dyed) return; m.userData.dyed = true;
+      m.material = m.material.clone(); m.material.color.set(VOIDC.skin); m.material.emissive?.set(VOIDC.sheen); m.material.emissiveIntensity = .35; m.material.transparent = true; m.material.opacity = .75; m.material.depthWrite = false; m.castShadow = false; });
+    const at = { x: p.x, y: 1.2, z: p.z };
+    fx.glow(at, .7, VOIDC.sheen, rnd(.3, .35), 1.6);
+    const q = { p, r: .3, life: 1, hurt(n) { if (q.life > 0 && (q.life -= n) <= 0) { e.dead = true; voidBoom(p, S.A); area(p, S.A, S); } } };
+    const e = thing(G.group, durOf(S), { name: S.name, decoy: true, segs: [q],
+      tick(dt) { G.update(dt, {}); dye();
+        if (Math.random() < dt * 8) fx.emit(1, { p: { x: p.x, y: rnd(.2, 1.8), z: p.z }, r: .35, v: .3, up: .5, life: rnd(.7, 4) * .4, size: .07, c: VOIDC.warm, c2: 'white', k: 1.8, drag: 1 });
+        if (Math.random() < dt * 3) fx.glow({ x: p.x, y: 1, z: p.z }, .9, VOIDC.warm, .4, 1.4);
+      },
+      off() { G.dispose(); } });
+  }
+  function voidBoom(c, R) {
+    const q = { x: c.x, y: .8, z: c.z };
+    fx.glow(q, R * .5, 0xffffff, .5, 1.2); fx.ball(q, R * .25, VOIDC.sheen, 1, .6); fx.ball(q, R * .7, VOIDC.warm, rnd(.3, .35), 1.4);
+    fx.ring(c, R * .2, R, VOIDC.ring, .3, { a: .8, k: 2.2 }); fx.ring(c, .1, R * .6, VOIDC.core, .25, { a: .9, k: 2 });
+    fx.emit(32, { p: q, r: .3, v: R * 2, up: .8, life: rnd(.6, 2.6), size: .06, c: VOIDC.ember, c2: 'white', k: 2.2, drag: 1.5, g: .5 });
+    fx.emit(10, { p: q, r: R * .4, v: 1, up: .6, life: rnd(.35, 1.5), size: .1, c: VOIDC.warm, c2: 'white', k: 1.8, drag: 1 });
+  }
   function liTrail(from) {   // your roll's trail, behind you as you roll (0.8 s)
     let last = { x: from.x, z: from.z };
     thing(new THREE.Group(), .3, { tick() { fx.strip(last, { x: pp.x, z: pp.z }, .5, LIL.trail, .8, { a: .35, k: 1.8, y: .8 }); last = { x: pp.x, z: pp.z }; } });
@@ -15658,6 +15691,7 @@ export function initScene(el, api) {
     later(move.dur, () => event('dodge', near(pp, 30)?.pos || pp, NONE, null, L));   // Cast on Dodge: its Energy per metre rolled, all of it once rolled
     for (const k in clips) { const X = onS(k), n = X?.dmg?.sum?.crossbow_load_x_bolts_on_dodge; if (n && X.dmg.clip) clips[k] = Math.min(X.dmg.clip.bolts, clips[k] + n); }   // Ratha's Assault: bolts loaded when you Dodge
     const LI = onS('Lingering Illusion'); if (LI) illusion(LI, { x: pp.x, z: pp.z });
+    const VI = onS('Void Illusion'); if (VI) voidCopy(VI, { x: pp.x, z: pp.z });
     mirage('Mirage Archer');
     // Primal Bounty: the dodge expends an Owl Feather (up to its number more with The Mhacha's Gift, each 100% more
     // Empowerment effect) to empower your next projectile skill: its additional projectiles and faster flight
