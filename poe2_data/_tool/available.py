@@ -498,7 +498,7 @@ for g in sorted(gems, key=lambda g: g['source'] == 'gem_cutting'):   # skills go
     # Pustule: statset_1, "Pustule Detonation radius"; Path of Building 2's statDescriptionScope agrees for all 125)
     def set_csd(c, n):
         o = re.sub(r'statset_0\.csd$', f'statset_{n}.csd', c)
-        return o if n and o != c and os.path.exists(os.path.join(ROOT, 'files', o)) else c
+        return o if os.path.exists(os.path.join(ROOT, 'files', o)) else c
     def tab(i):
         x, L = ge_of[i], ss_tab[i]['Label']
         name = {}
