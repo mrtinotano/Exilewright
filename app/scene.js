@@ -4439,15 +4439,15 @@ export function initScene(el, api) {
   function stcaStick(p, dx, dz, inEnemy, dur, end) {
     const m = fx.arrow(STCA.head), y = inEnemy ? 1 : .25, at = () => inEnemy && !inEnemy.dead ? { x: inEnemy.pos.x, z: inEnemy.pos.z } : { x: p.x, z: p.z }, off = inEnemy ? { x: p.x - inEnemy.pos.x, z: p.z - inEnemy.pos.z } : { x: 0, z: 0 };
     m.rotation.set(inEnemy ? 0 : .5, Math.atan2(dx, dz), 0);
-    const place = () => { const c = at(); m.position.set(c.x + off.x - dx * .25, y, c.z + off.z - dz * .25); };
+    const place = () => { const c = at(), q = V(c.x + off.x, y, c.z + off.z); m.position.set(q.x - dx * .25, y, q.z - dz * .25); return q; };
     place(); let charged = false;
     thing(m, dur, { name: 'Stormcaller Arrow', tick(dt, e) {
-      place(); const c = at(), q = V(c.x + off.x, y, c.z + off.z);
+      const q = place();
       if (!charged && e.dur - e.s <= .95) { charged = true; fx.glow(q, .9, STCA.glow, .95, 2); fx.glow(q, .6, STCA.flash, .02, 3); fx.ball(q, .4, STCA.glow, .15, 1.4); }   // its charge
       if (charged) {
         if (Math.random() < dt * 20) fx.bolt(q, V(q.x + rnd(-.4, .4), q.y + rnd(-.3, .4), q.z + rnd(-.4, .4)), STCA.fork, rnd(.1, .2), .012, .15);
         if (Math.random() < dt * 6) fx.bolt(q, V(q.x + rnd(-.9, .9), q.y + rnd(.2, 1.2), q.z + rnd(-.9, .9)), STCA.beam, rnd(.325, .425), .02, .3);
-      } }, end() { const c = at(); end({ x: c.x + off.x, z: c.z + off.z }); } });
+      } }, end() { end(place()); } });
   }
   function stcaBolt(c, X) {
     const R = X.A, R2 = radOf(X, 'secondary'), q = V(c.x, .6, c.z);
@@ -4462,8 +4462,8 @@ export function initScene(el, api) {
       shake = Math.max(shake, .15);
       const was = new Map(inside(c, R).map(d => [d, d.st.shock || 0]));
       area(c, R, X);
-      const shocked = [...was].find(([d, s]) => !d.dead && (d.st.shock || 0) > s);   // it Shocked an enemy: that Shock to all within its secondary radius
-      if (shocked) { const [d] = shocked; for (const e of inside(c, R2)) if (e !== d) inflict(e, 'shock', X, 1, null, { mag: d.mag.shock, dur: d.st.shock, spread: true }); }
+      const [d] = [...was].find(([d, s]) => !d.dead && (d.st.shock || 0) > s) || [];   // it Shocked an enemy: that Shock to all within its secondary radius
+      if (d) for (const e of inside(c, R2)) if (e !== d) inflict(e, 'shock', X, 1, null, { mag: d.mag.shock, dur: d.st.shock, spread: true });
     });
   }
   // Phantasmal Arrow's look (stormcaller_arrow's Ghostfuse art, Dealer's Hand: ghostflame from 0 / 0.39 / 0.19 to 0.42 /
