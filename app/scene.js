@@ -4425,6 +4425,47 @@ export function initScene(el, api) {
     for (let i = 0; i < 128; i++) { const a = a0 + rnd(-half, half); fx.emit(1, { p: { x: c.x + dx * .8, y: .7, z: c.z + dz * .8 }, dir: V(Math.cos(a) * 6, .6, Math.sin(a) * 6), v: rnd(.6, 1.4) * R / 2, life: rnd(1.5, 4) * .5, size: .06, c: PSK.ember, c2: 'white', k: 2.6, g: 1, drag: 1.2 }); }
     for (const d of inside(c, R + SIM.body)) if (inCone(c, a0, half, d.pos)) hit(d, X);
   }
+  // Stormcaller Arrow (its text): its arrow embeds where it lands (in the enemy it hits, or at the end of its flight) for
+  // its duration; then a bolt (its part, StormcallerArrowBoltPlayer) strikes it over its area, with its high chance to
+  // Shock, and if it Shocks any enemy, that Shock goes to every enemy within its secondary radius too. Its look
+  // (bow_shocking_arrow; its tutorial video): the arrow's head white-blue (proj_head 0.42 / 0.5 / 1.2) trailing Lightning
+  // Arrow's lightning (bow_lightning_arrow's projectile_trails, the game's own for both); embedded, it charges
+  // (charge.pet: a glow for 0.95 s, 0.4 / 0.56 / 2, forks for 0.1-0.2 s, a shimmer for 0.15 s, beams for 0.33-0.43 s);
+  // the bolt from high above for 0.35-0.55 s (0.05 / 0.06 / 0.2) and 0.05 s later its impact: a flash for 0.165 s, a
+  // core for 0.3 s, a wave for 0.6-1 s, a shimmer for 0.75 s, sparks for 0.5-2 s (0.22 / 0.3 / 0.92), dirt for 0.5-2.5 s,
+  // arcs for 0.25-0.55 s (0.04 / 0.05 / 0.2) and lightning scorched on the ground for 7.5-12.5 s. note: the charge's
+  // start (its last 0.95 s), the counts and sizes the scene's
+  const STCA = { head: 0xa0acff, glow: 0x7c90ff, fork: 0x7f8cff, beam: 0x7484ff, flash: 0xf0f0ff, bolt: 0x8995ff, spark: 0x859bff, arc: 0x8184ff, mark: 0xbcc4ff, dirt: 0x5c4a3a };
+  function stcaStick(p, dx, dz, inEnemy, dur, end) {
+    const m = fx.arrow(STCA.head), y = inEnemy ? 1 : .25, at = () => inEnemy && !inEnemy.dead ? { x: inEnemy.pos.x, z: inEnemy.pos.z } : { x: p.x, z: p.z }, off = inEnemy ? { x: p.x - inEnemy.pos.x, z: p.z - inEnemy.pos.z } : { x: 0, z: 0 };
+    m.rotation.set(inEnemy ? 0 : .5, Math.atan2(dx, dz), 0);
+    const place = () => { const c = at(); m.position.set(c.x + off.x - dx * .25, y, c.z + off.z - dz * .25); };
+    place(); let charged = false;
+    thing(m, dur, { name: 'Stormcaller Arrow', tick(dt, e) {
+      place(); const c = at(), q = V(c.x + off.x, y, c.z + off.z);
+      if (!charged && e.dur - e.s <= .95) { charged = true; fx.glow(q, .9, STCA.glow, .95, 2); fx.glow(q, .6, STCA.flash, .02, 3); fx.ball(q, .4, STCA.glow, .15, 1.4); }   // its charge
+      if (charged) {
+        if (Math.random() < dt * 20) fx.bolt(q, V(q.x + rnd(-.4, .4), q.y + rnd(-.3, .4), q.z + rnd(-.4, .4)), STCA.fork, rnd(.1, .2), .012, .15);
+        if (Math.random() < dt * 6) fx.bolt(q, V(q.x + rnd(-.9, .9), q.y + rnd(.2, 1.2), q.z + rnd(-.9, .9)), STCA.beam, rnd(.325, .425), .02, .3);
+      } }, end() { const c = at(); end({ x: c.x + off.x, z: c.z + off.z }); } });
+  }
+  function stcaBolt(c, X) {
+    const R = X.A, R2 = radOf(X, 'secondary'), q = V(c.x, .6, c.z);
+    fx.bolt(V(c.x + rnd(-.5, .5), 14, c.z + rnd(-.5, .5)), V(c.x, 0, c.z), STCA.bolt, rnd(.35, .55), .09, .5);
+    later(.05, () => {
+      fx.glow(q, R * .8, STCA.flash, .165, 2.2); fx.ball(q, R * .3, STCA.flash, .3, 1.6); fx.ring(c, .3, R, STCA.glow, .6, { a: .45, y: .4, k: 1.6 }); fx.flash(q, STCA.bolt, 6, .2, 3 + R);
+      fx.ring(c, .2, R, STCA.mark, .75, { a: .5, k: 2 });
+      fx.emit(40, { p: q, r: .2, v: R * 2.4, up: 2, life: rnd(.5, 2) * .6, size: .03, c: STCA.spark, c2: 'white', k: 2.4, g: 4, drag: 1.5 });
+      fx.emit(10, { p: { x: c.x, y: .1, z: c.z }, r: .2, v: 1.5, up: 2.5, life: rnd(.5, 2.5) * .5, size: .05, c: STCA.dirt, k: 1, g: 9, drag: .5 });
+      for (let i = 0; i < 10; i++) { const a = rnd(TAU); fx.bolt(V(c.x, .15, c.z), V(c.x + Math.cos(a) * R * rnd(.5, 1), .05, c.z + Math.sin(a) * R * rnd(.5, 1)), STCA.arc, rnd(.25, .55), .015, .3); }
+      fx.disc(c, R * .9, STCA.mark, rnd(7.5, 12.5), { tex: 'cracks', a: .5, k: 1.6, hold: .85, y: .03 });   // its lightning scorched on the ground
+      shake = Math.max(shake, .15);
+      const was = new Map(inside(c, R).map(d => [d, d.st.shock || 0]));
+      area(c, R, X);
+      const shocked = [...was].find(([d, s]) => !d.dead && (d.st.shock || 0) > s);   // it Shocked an enemy: that Shock to all within its secondary radius
+      if (shocked) { const [d] = shocked; for (const e of inside(c, R2)) if (e !== d) inflict(e, 'shock', X, 1, null, { mag: d.mag.shock, dur: d.st.shock, spread: true }); }
+    });
+  }
   // Phantasmal Arrow's look (stormcaller_arrow's Ghostfuse art, Dealer's Hand: ghostflame from 0 / 0.39 / 0.19 to 0.42 /
   // 1 / 0.83): fired in a surge of 24 ghostflames for 0.35-0.7 s (arrow_ghostflame: GhostFlame_Surge), its arrow trailing
   // ribbons for 0.6-1.35 s (GhostFlame_ArrowFX); stuck where it lands it burns (projectile_charge: GhostFlame_Charge,
@@ -6554,6 +6595,7 @@ export function initScene(el, api) {
     const RFY = S.name === "Ruzhan's Fury"; if (RFY) { tint(m, EMB.ribbon); m.children[1]?.material.color.copy(fx.color(EMB.core, 2)); }
     const RTS = S.name === "Ruzhan's Trap"; if (RTS) { tint(m, RTL2.ember); m.children[1]?.material.color.copy(fx.color(RTL2.sword, 2)); m.scale.set(2.2, 2.2, 3); }
     if (S.name === 'Phantasmal Arrow') { tint(m, PHA.core); if (!S.src) paSurge(from, dx, dz); }
+    const STC = S.name === 'Stormcaller Arrow'; if (STC) tint(m, STCA.head);
     const SV = !!o.once; if (SV) tint(m, (S.spent ? SVV.frenzy : SVV.base).arrow);
     const SGW = S.name === 'Staggering Palm'; if (SGW) { tint(m, SPG.ball); m.scale.setScalar(2); }   // its ball of wind
     const STW = S.name === 'Spear Throw'; if (STW) { const w = player.weapon(); if (w) { m.clear(); m.add(w); } }
@@ -6568,7 +6610,7 @@ export function initScene(el, api) {
     const ED = S.name === 'Essence Drain'; if (ED) tint(m, EDR.body);
     const DA = S.name === 'Detonating Arrow' && DARR[S.detonate ? 'charged' : S.fireGain ? 'mid' : 'base']; if (DA) m.children[1].material.color.copy(fx.color(DA.head, 2));
     const CO = S.name === 'Coiling Bolts' && (S.dmg?.parts ? COIL.physical : COIL.chaos); if (CO) tint(m, CO.trail);   // the skill's own bolt is the physical one, its part the chaos one
-    const XS = S.name === 'Crossbow Shot', SBR = S.name === 'Shockburst Rounds', SCA = S.name === 'Shockchain Arrow', AP = S.name === 'Armour Piercing Rounds', ES = S.name === 'Explosive Shot', FRB = S.name === 'Fragmentation Rounds', GS = S.name === 'Galvanic Shards', HV = S.name === 'High Velocity Rounds', PFR = S.name === 'Permafrost Bolts', PA = S.name === 'Phantasmal Arrow', PLS = S.name === 'Plasma Blast', INS = BURST.has(S.name), RPS = S.name === 'Rapid Shot', ROUND = XS ? XBOLT : SBR ? SBRL : RPS ? RSB : AP ? APR : HV ? HVR : FRB ? FRG : GS ? GSH : PFR ? PFB : PLS ? PLBR : INS ? INC : ES && XSHOT; let xp = (SN || XS || HV || EI && !EW || FTP || FD || FZ || ISO || LA || LS || PA || PLS || SPK || STW || SV || SGW) && m.position.clone(), sp = HV && [0, 1].map(() => m.position.clone());   // a crossbow's bolt: its colours, muzzle and hit
+    const XS = S.name === 'Crossbow Shot', SBR = S.name === 'Shockburst Rounds', SCA = S.name === 'Shockchain Arrow', AP = S.name === 'Armour Piercing Rounds', ES = S.name === 'Explosive Shot', FRB = S.name === 'Fragmentation Rounds', GS = S.name === 'Galvanic Shards', HV = S.name === 'High Velocity Rounds', PFR = S.name === 'Permafrost Bolts', PA = S.name === 'Phantasmal Arrow', PLS = S.name === 'Plasma Blast', INS = BURST.has(S.name), RPS = S.name === 'Rapid Shot', ROUND = XS ? XBOLT : SBR ? SBRL : RPS ? RSB : AP ? APR : HV ? HVR : FRB ? FRG : GS ? GSH : PFR ? PFB : PLS ? PLBR : INS ? INC : ES && XSHOT; let xp = (SN || XS || HV || EI && !EW || FTP || FD || FZ || ISO || LA || STC || LS || PA || PLS || SPK || STW || SV || SGW) && m.position.clone(), sp = HV && [0, 1].map(() => m.position.clone());   // a crossbow's bolt: its colours, muzzle and hit
     if (SCA) { tint(m, SCAL.arrow); m.children[1]?.material.color.copy(fx.color(SCAL.head, 1.5)); }
     if (ROUND) { tint(m, ROUND.trail); m.children[1].material.color.copy(fx.color(ROUND.head, 1.5)); m.children[1].scale.setScalar(.3); if (INS) m.scale.set(.6, .6, 1.8); if (!o.forked && !o.split && !o.back) ROUND.shoot(dx, dz); }
     // Pierce, then Fork, then Chain (calc.js shape): a fractional pierce is a chance, rolled per projectile. The forks
@@ -6612,7 +6654,8 @@ export function initScene(el, api) {
       else if (P.explodes || S.aoe) {
         // Phantasmal Arrow: the arrow hits and sticks, and explodes after its duration (its explosion part)
         const PX = partOf(cur, 'PhantasmalArrowExplosionPlayer');
-        if (PX) { if (hitD) hit(hitD, cur, how()); paStick(p, dx, dz, hitD, durOf(cur), () => { paBoom(p, PX.A); area(p, PX.A, PX); }); } else if (ES) { xsBlast(p, S.A); area(p, S.A, cur); } else if (RFY) { emberHit(p, S.A); area(p, S.A, cur); } else if (FB || FS) { fireballBlast(p, S.A, FS); area(p, S.A, cur); } else boom(p, S.A, cur);
+        const SCX = partOf(cur, 'StormcallerArrowBoltPlayer');
+        if (PX) { if (hitD) hit(hitD, cur, how()); paStick(p, dx, dz, hitD, durOf(cur), () => { paBoom(p, PX.A); area(p, PX.A, PX); }); } else if (SCX) { if (hitD) hit(hitD, cur, how()); stcaStick(p, dx, dz, hitD, durOf(cur), q => stcaBolt(q, SCX)); } else if (ES) { xsBlast(p, S.A); area(p, S.A, cur); } else if (RFY) { emberHit(p, S.A); area(p, S.A, cur); } else if (FB || FS) { fireballBlast(p, S.A, FS); area(p, S.A, cur); } else boom(p, S.A, cur);
         const X = cur.infs?.includes('fire') && infPart(cur, 'fire'), n = X && sh(X).projectiles;   // Fireball: a ring of smaller firebolts
         if (n) for (let k = 0; k < n; k++) shoot({ ...X, aoe: false, P: { ...X.P, explodes: false }, infs: [] }, p, Math.sin(k * TAU / n), Math.cos(k * TAU / n), { range: Math.max(1, (X.dmg.stats.projectile_maximum_range_override || 0) / 10 || X.G.range || SIM.projRange), fb: FB });
       }
@@ -6686,7 +6729,7 @@ export function initScene(el, api) {
           if (Math.random() < .5) fx.emit(1, { p: P0, r: .08, v: .3, life: rnd(.25, .35), size: .035, c: HVR.head, c2: 'white', k: 2.4, drag: 2 });
         }
         else if (SPK) { if (dist(xp, m.position) >= .4) { spkFly(xp, m.position, SPL / spd); xp = m.position.clone(); } }
-        else if (LA) { fx.bolt(xp.clone(), m.position.clone(), LAR.light, rnd(.25, .75), .05, .25); xp = m.position.clone(); }
+        else if (LA || STC) { fx.bolt(xp.clone(), m.position.clone(), LAR.light, rnd(.25, .75), .05, .25); xp = m.position.clone(); }
         else if (LS) { lsFly(xp, m.position, cur.spent); xp = m.position.clone(); }
         else if (STW) { stFly(xp, m.position, dt); xp = m.position.clone(); }
         else if (SV) { svFly(xp, m.position, cur.spent); xp = m.position.clone(); }
