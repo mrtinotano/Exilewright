@@ -11101,7 +11101,7 @@ export function initScene(el, api) {
   // a blast for 0.625 s (windUp_Blast 1 / 0.74 / 0.55, very bright), blades for 0.15-0.3 s and smoke round it for 2.5-3 s
   // (ringSmoke, its albedo 0.79). An elemental one: its element's colours (Twister's). note: from the video, the dust
   // pale brown and the blades a see-through swirl as wide as it; their shape, counts and sizes the scene's
-  const WHIRL = { blade: 0xfff1da, slice: 0xffedd3, dust: 0x8c735e, wave: 0xffebda, blast: 0xffdfc4 };
+  const WHIRL = { blade: 0xfff1da, dust: 0x8c735e, wave: 0xffebda, blast: 0xffdfc4 };
   const WHIRL_GEO = new THREE.CylinderGeometry(1, .85, .4, 32, 1, true).translate(0, .2, 0), WHIRL_FLAT = new THREE.CircleGeometry(1, 48).rotateX(-Math.PI / 2);
   let whirlTex = null;
   function whirlSwirl() {   // streaks of wind curving round a centre, more of them towards the rim
@@ -11116,14 +11116,13 @@ export function initScene(el, api) {
   }
   function whirlDisc(g) {
     const mat = (map, a) => new THREE.MeshBasicMaterial({ map, transparent: true, opacity: a, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide });
-    const mk = (y, a) => { const m = new THREE.Mesh(WHIRL_GEO, mat(twistWisps(), a)); m.position.y = y; m.userData.a = a; g.add(m); return m; };
-    const fl = (y, a) => { const m = new THREE.Mesh(WHIRL_FLAT, mat(whirlSwirl(), a)); m.position.y = y; m.userData.a = a; m.userData.flat = true; g.add(m); return m; };
-    const L = [fl(.08, .5), fl(.22, .3), mk(0, .35), mk(.1, .25)];
+    const layer = (geo, tex, y, a) => { const m = new THREE.Mesh(geo, mat(tex, a)); m.position.y = y; m.userData.a = a; g.add(m); return m; };
+    const L = [layer(WHIRL_FLAT, whirlSwirl(), .08, .5), layer(WHIRL_FLAT, whirlSwirl(), .22, .3), layer(WHIRL_GEO, twistWisps(), 0, .35), layer(WHIRL_GEO, twistWisps(), .1, .25)];
     return (dt, s, R, els) => {
       const E = els.filter(x => TWIST.blade[x] && x !== 'wind'), col = E.length ? TWIST.blade[E[Math.floor(s * 2) % E.length]] : WHIRL.blade, f = Math.min(1, s / .15);
-      L.forEach((m, i) => { m.scale.set(R, m.userData.flat ? 1 : 1 + i * .3, R); m.rotation.y -= dt * (9 + i * 3); m.material.opacity = m.userData.a * f; m.material.color.setHex(col); });
+      L.forEach((m, i) => { m.scale.set(R, m.geometry === WHIRL_FLAT ? 1 : 1 + i * .3, R); m.rotation.y -= dt * (9 + i * 3); m.material.opacity = m.userData.a * f; m.material.color.setHex(col); });
       const c = g.position;
-      if (Math.random() < dt * 10) { const a = rnd(TAU), r = rnd(R * .4); fx.emit(1, { p: { x: c.x + Math.cos(a) * r, y: .05, z: c.z + Math.sin(a) * r }, dir: V(-Math.sin(a) * 4, 4, Math.cos(a) * 4), life: rnd(.125, .5), size: .05, c: WHIRL.slice, c2: 'white', k: 1.4 }); }
+      if (Math.random() < dt * 10) { const a = rnd(TAU), r = rnd(R * .4); fx.emit(1, { p: { x: c.x + Math.cos(a) * r, y: .05, z: c.z + Math.sin(a) * r }, dir: V(-Math.sin(a) * 4, 4, Math.cos(a) * 4), life: rnd(.125, .5), size: .05, c: TWIST.slice, c2: 'white', k: 1.4 }); }
       if (Math.random() < dt * 24) { const a = rnd(TAU), r = R * rnd(.5, 1.05); fx.emit(1, { p: { x: c.x + Math.cos(a) * r, y: rnd(.1, .6), z: c.z + Math.sin(a) * r }, dir: V(-Math.sin(a) * 2.5, .2, Math.cos(a) * 2.5), life: 1, size: .6, grow: 1.6, c: WHIRL.dust, smoke: true, a: .3 }); }
     };
   }
