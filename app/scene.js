@@ -11839,21 +11839,75 @@ export function initScene(el, api) {
   }
   // Tempest Bell: dropped at the target (its impact hit), it stays its duration, up to its most; your hits on it set off
   // its shockwave part around it (at most once every its cooldown, up to its hit limit), each elemental ailment it has
-  // taken adding its % of the damage as that element. note: a hit of an element is an ailment of it on the bell (its
-  // ailment threshold is not simulated), and knockback's larger shockwave area is not
+  // taken adding its % of the damage as that element; recalled when you are farther from it than its recall distance.
+  // note: a hit of an element is an ailment of it on the bell (its ailment threshold is not simulated), and knockback's
+  // larger shockwave area is not
   K.tbell = S => {
+    if (!S.landed) { const T = TB_CONTACT * useTime(S), h = hand(); fx.glow(h, .5, TBL.glow, T, 2); fx.emit(12, { p: h, r: .2, v: .3, up: .4, life: rnd(1, 2), size: .03, c: TBL.ember, c2: TBL.gold, k: 2.4, drag: 1 }); later(T, () => K.tbell({ ...S, landed: true })); return; }   // your staff aglow until its blow (weaponGlow, weaponSurge)
     const st = S.dmg.stats, X = partOf(S, 'TempestBellShockwavePlayer'), xs = X?.dmg?.stats || {}, c = { x: S.at.x, z: S.at.z }, ail = new Set();
-    boom(c, S.A, S); limit(o => o.tbell, st.base_number_of_tempest_bells_allowed);
-    const g = holder(c), m = new THREE.Mesh(BELL, new THREE.MeshStandardMaterial({ color: 0x9fb8d8, emissive: 0x1a2a40, side: THREE.DoubleSide })); m.scale.setScalar(3); m.position.y = .8; g.add(m);
-    let hits = 0, next = 0;
-    const e = thing(g, durOf(S), { name: S.name, tbell: true, r: .8,
+    tbSummon(c); tbWave(c, S.A, []); area(c, S.A, S); limit(o => o.tbell, st.base_number_of_tempest_bells_allowed);
+    const g = holder(c), m = new THREE.Mesh(BELL, new THREE.MeshStandardMaterial({ color: TBL.bronze, emissive: TBL.glow, emissiveIntensity: 0, metalness: .6, roughness: .45, side: THREE.DoubleSide })); m.scale.setScalar(3); g.add(m);
+    const far = (xs.bell_distance_limit_for_recall || 0) / 10;
+    let hits = 0, next = 0, rung = -9;
+    const gone = e => { if (e.recalled) tbRecall(c); else tbShatter(c); };
+    const e = thing(g, durOf(S), { name: S.name, tbell: true, r: .8, end: gone,
+      tick(dt, e) {
+        const k = Math.min(1, e.s / .2); m.position.y = (1 - k) * 2.5;   // dropped onto the ground
+        m.material.emissiveIntensity = Math.max(0, .9 - e.s) + Math.max(0, .6 - (time - rung) * 1.5);   // golden as it lands, and as it rings
+        m.rotation.z = Math.sin((time - rung) * 30) * .03 * Math.max(0, 1 - (time - rung) * 1.5);
+        if (ail.has('fire') && Math.random() < dt * 18) fx.emit(1, { p: { x: c.x, y: rnd(.2, 1.6), z: c.z }, r: .55, v: .2, up: 1.4, life: rnd(.75, 3) * .4, size: .2, grow: 1.4, c: TBL.flame, c2: TBL.fire, k: 2.4, drag: 1 });   // Ignited: flames off it
+        if (ail.has('lightning') && Math.random() < dt * 5) fx.bolt(V(c.x + rnd(-.5, .5), rnd(.3, 1.7), c.z + rnd(-.5, .5)), V(c.x + rnd(-.6, .6), rnd(.2, 1.8), c.z + rnd(-.6, .6)), TBL.shock, rnd(.1, .425), .03, 0);   // Shocked: arcs over it
+        if (ail.has('cold') && Math.random() < dt * 6) fx.emit(1, { p: { x: c.x, y: rnd(.3, 1.6), z: c.z }, r: .5, v: .1, up: -.2, life: 1.5, size: .05, c: TBL.snow, k: 2, drag: 1 });   // Frozen: frost off it
+        if (far && dist(pp, c) > far) { e.recalled = true; e.dead = true; gone(e); }
+      },
       touch(by) {
         if (!X || by.name === S.name || time < next) return; next = time + xs.bell_shockwave_cooldown_ms / 1000;
         for (const el of ['fire', 'cold', 'lightning']) if (by.els.includes(el)) ail.add(el);
-        fx.ring(c, .3, X.A, 'ice', .35); boom(c, X.A, { ...X, self: e, mult: X.mult * (1 + (st['tempest_bell_damage_+%_final_per_time_hit'] || 0) * hits / 100), gains: [...ail].map(el => ({ el, pct: xs['tempest_bell_physical_damage_%_as_elemental_per_ailment'] })) }, { soft: true });   // its quality's more per hit it has taken
-        if (++hits >= st.bell_hit_limit + lasts(S)) e.dead = true;
+        rung = time; tbWave(c, X.A, [...ail]); area(c, X.A, { ...X, self: e, mult: X.mult * (1 + (st['tempest_bell_damage_+%_final_per_time_hit'] || 0) * hits / 100), gains: [...ail].map(el => ({ el, pct: xs['tempest_bell_physical_damage_%_as_elemental_per_ailment'] })) }, { soft: true });   // its quality's more per hit it has taken
+        if (++hits >= st.bell_hit_limit + lasts(S)) { e.dead = true; gone(e); }
       } });
   };
+  // Its look (monk_bell; its tutorial video). The bell (bell_skill: the scene's shape, its bronze from the video) drops
+  // onto the ground at your blow (tempestbell.atl: contact at 0.6 of its use), summoned (bellSummon: sparks for 0.1-0.3 s,
+  // embers for 0.5-2.25 s, a hot oomph for 0.35 s, 24 / 16.9 / 9.6, a blur for 0.5 s, its golden pieces assembling for
+  // 1 s, 0.73 / 0.61 / 0.45). Its impact and each shockwave (soundWave_AoE: bell_SoundWave_PHYS): a bright ring for 0.4 s
+  // (12 / 10.9 / 7.86), its area's ring for 0.65 s (0.5 / 0.47 / 0.38), a ring of dust for 3 s (0.44 / 0.46 / 0.51), a
+  // wind blast for 0.125-0.155 s and a blur for 0.28-0.3 s; with its ailments: Ignited flames round it for 0.75-0.85 s and
+  // embers for 0.75-3 s (2 / 1.35 / 0.6), Frozen snow for 1.5-4 s and icicle shards for 0.1-0.3 s (0.55 / 1.06 / 2),
+  // Shocked a lightning blast for 0.235-0.265 s and arcs for 0.1-0.45 s (0.25 / 0.3 / 0.5). Rung, its echo rings out
+  // (bellHit_01). While it has an ailment: Ignited flames off it (bellState_Ignited: bell_Fire 1 / 0.58 / 0.34), Shocked
+  // arcs over it for 0.1-0.425 s (bellState_Shocked). Its end (bellShatter): its pieces for 0.15 s, sparks, embers for
+  // 0.5-2.25 s, an oomph for 0.35 s and a blur for 0.5 s; recalled (bell_Retrieve), sparkles for 1-2 s (9 / 4.87 / 1.58).
+  // note: its echo a flash here (no model of it); counts and sizes the scene's
+  const TB_CONTACT = .752 / 1.25, TBL = { bronze: 0x6a5634, glow: 0xffc070, gold: 0xffeccf, hot: 0xffdbaa, ring: 0xfff4d4, area: 0xfff8e1, dust: 0x9da3ad, ember: 0xffe7e7,
+    flame: 0xffd695, fire: 0xff9457, snow: 0xdae9ff, ice: 0x8fc1ff, shock: 0xbcccff, star: 0xffc274 };
+  function tbSummon(c) {
+    const q = { x: c.x, y: .9, z: c.z };
+    fx.emit(30, { p: q, r: .3, v: 4, up: 1, life: rnd(.1, .3), size: .04, c: TBL.ember, c2: 'white', k: 2.6, drag: 2 });
+    fx.emit(24, { p: q, r: .5, v: 1.5, up: 1.5, life: rnd(.5, 2.25), size: .035, c: TBL.gold, c2: TBL.ember, k: 2.4, g: 1, drag: 1 });
+    fx.ball(q, .9, TBL.hot, .35, 1.6); fx.glow(q, 1.6, TBL.gold, 1, 2.2);
+    for (let i = 0; i < 16; i++) { const a = rnd(TAU), r = rnd(1, 2.2); fx.streak(V(c.x + Math.cos(a) * r, rnd(.3, 2.4), c.z + Math.sin(a) * r), V(c.x, rnd(.2, 1.8), c.z), TBL.gold, rnd(.4, 1), .02, .3); }   // its pieces drawn together
+  }
+  function tbWave(c, R, els) {
+    fx.ring(c, .3, R, TBL.ring, .4, { a: .8, y: .4 }); fx.ring(c, .2, R, TBL.area, .65, { a: .5, y: .1 }); fx.disc(c, R, TBL.area, .3, { a: .12 });
+    fx.emit(Math.round(10 + R * 6), { p: { x: c.x, y: .2, z: c.z }, r: R * .9, v: .5, up: .3, life: 3, size: .5, grow: 1.8, c: TBL.dust, smoke: true, a: .25, drag: 1.5 });
+    fx.ring(c, .5, R * .6, 'white', .14, { a: .5, y: .8 });
+    if (els.includes('fire')) { fx.ring(c, .3, R, TBL.flame, .8, { a: .7, y: .3 }); fx.emit(30, { p: { x: c.x, y: .3, z: c.z }, r: R * .8, v: .4, up: 1, life: rnd(.75, 3), size: .04, c: TBL.flame, c2: TBL.fire, k: 2.4, drag: 1 }); }
+    if (els.includes('cold')) { fx.emit(24, { p: { x: c.x, y: .8, z: c.z }, r: .3, v: R * 3, up: .5, life: rnd(.1, .3), size: .06, c: TBL.ice, c2: 'white', k: 2.4, drag: 2 }); fx.emit(30, { p: { x: c.x, y: 1.5, z: c.z }, r: R * .8, v: .2, up: -.3, life: rnd(1.5, 4), size: .05, c: TBL.snow, k: 2, drag: 1 }); }
+    if (els.includes('lightning')) { fx.ring(c, .3, R, TBL.shock, .25, { a: .8, y: .5 }); for (let i = 0; i < 5; i++) { const a = rnd(TAU), r = rnd(.5, R); fx.bolt(V(c.x, 1, c.z), V(c.x + Math.cos(a) * r, .2, c.z + Math.sin(a) * r), TBL.shock, rnd(.1, .45), .04, 0); } }
+  }
+  function tbShatter(c) {
+    const q = { x: c.x, y: .9, z: c.z };
+    fx.emit(30, { p: q, r: .4, v: 4, up: 1.5, life: rnd(.1, .3), size: .04, c: TBL.ember, c2: 'white', k: 2.6, drag: 2 });
+    fx.emit(20, { p: q, r: .5, v: 2, up: 1.5, life: rnd(.5, 2.25), size: .035, c: TBL.gold, c2: TBL.ember, k: 2.4, g: 2, drag: 1 });
+    fx.emit(14, { p: q, r: .5, v: 3, up: 2, life: .6, size: .1, c: TBL.bronze, smoke: true, a: .9, g: 9, drag: .5 });   // its pieces
+    fx.ball(q, .8, TBL.hot, .35, 1.5);
+  }
+  function tbRecall(c) {
+    const h = hand(), q = V(c.x, 1, c.z);
+    fx.streak(q, V(h.x, h.y, h.z), TBL.star, .3, .03, .6);
+    fx.emit(16, { p: q, r: .4, v: .5, up: .5, life: rnd(1, 2), size: .04, c: TBL.star, c2: 'white', k: 2.4, drag: 1 });
+  }
   // Disengage's look (spear_disengage; its tutorial video). Its cone (area.ao, not scaled by its radius): 16 spikes
   // shooting out over 0.15 s in a 0.12 turn arc ahead of you to 5 m, then 10 m, each for 0.15-0.35 s, lit orange by a
   // glow for 0.12 s (1 / 0.34 / 0.2); 32 puffs of smoke for 3 s from 1 m out to 12 m in a 0.37-0.15 turn arc, 16 rocks
@@ -12006,7 +12060,7 @@ export function initScene(el, api) {
   // 0.75-4 s (clawSlash_Sparks 5 / 3.88 / 2.12) and dust (0.17) for 1-1.5 s; your claws glowing as you strike, here your hands
   // (onACT_PounceClawGlow 1.25 / 0.93 / 0.5, 0.42 s)
   const CLIP_OF = { 'Cross Slash': 'gouge', Spearfield: 'slam' };   // a skill's own move of the figure (humanoid.js MOVES), over clipOf's
-  const CONTACT_AT = { 'Spear Throw': GL_CONTACT, 'Glacial Lance': GL_CONTACT, 'Lightning Spear': GL_CONTACT, Spearfield: SF_CONTACT };   // the share of its use where the figure's blow lands (its timeline's contact)
+  const CONTACT_AT = { 'Tempest Bell': TB_CONTACT, 'Spear Throw': GL_CONTACT, 'Glacial Lance': GL_CONTACT, 'Lightning Spear': GL_CONTACT, Spearfield: SF_CONTACT };   // the share of its use where the figure's blow lands (its timeline's contact)
   const GOUGE = { glow: 0xffb86e, crack: 0xffa34d, spark: 0xffc66c, dust: 0x2b2b2b, claw: 0xffbe66, dark: 0x1c120c };
   K.cross = S => {
     const st = S.dmg?.stats || {}, c = { x: pp.x, z: pp.z }, w = radOf(S), a0 = Math.atan2(S.dx, S.dz), half = st.wolf_cross_slash_angle / 2 * Math.PI / 180, off = st.wolf_cross_slash_offset / 10;
