@@ -16203,7 +16203,7 @@ export function initScene(el, api) {
       fx.emit(1, { p: { x: c.x + Math.cos(b) * r, y: rnd(.2, 2), z: c.z + Math.sin(b) * r }, dir: V(-Math.sin(b) * 2, rnd(.2, .8), Math.cos(b) * 2), life: rnd(1, 2), size: .035, c: VBC.glint[a], c2: 'white', k: 2.6, drag: 1.2 }); } }));
   }
   function vbLook(dt) {
-    const on = !!tog['Virtuous Barrier'], M = on && moteMax(api.build()); vbShell.g.visible = !!M; if (!M) return;
+    const M = tog['Virtuous Barrier'] && moteMax(api.build()); vbShell.g.visible = !!M; if (!M) return;
     for (const a of ATTRS) vbShell.m[a].count = Math.round(VB_N * (me.motes[a] || 0) / (M[a] || 1));
     const H = vbShell.hit, s = H ? time - H.at : 9, k = s < .25 ? 1 : s < .45 ? 1 - (s - .25) / .2 : 0;   // Deflect: to the hit's side and back
     vbShell.g.position.set(pp.x + Math.cos(H?.d || 0) * .35 * k, 0, pp.z + Math.sin(H?.d || 0) * .35 * k); vbShell.g.scale.set(1 - .45 * k, 1, 1 - .45 * k);
