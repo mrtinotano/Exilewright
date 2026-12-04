@@ -8582,7 +8582,7 @@ export function initScene(el, api) {
   const sboCrack = p => { fx.glow({ x: p.x, y: .1, z: p.z }, .3, FMT.lava, .25, 1.6); fx.emit(2, { p: { x: p.x, y: .1, z: p.z }, r: .2, v: .4, up: .8, life: rnd(.4, .8), size: .05, c: FMT.ember, k: 2, drag: 2 }); };   // the molten crack opening
   function sboFall(a, b, dur, col, tail, w) {
     fx.streak(a, b, col, dur, w, 1.8);
-    for (let k = 0; k < 6; k++) later(dur * k / 6, () => fx.emit(3, { p: { x: a.x + (b.x - a.x) * k / 6, y: a.y + (b.y - a.y) * k / 6, z: a.z + (b.z - a.z) * k / 6 }, r: w, v: .3, life: rnd(.4, .8), size: w * 1.5, c: tail, c2: 'white', k: 2, drag: 2 }));
+    for (let k = 0; k < 6; k++) later(dur * k / 6, () => fx.emit(3, { p: a.clone().lerp(b, k / 6), r: w, v: .3, life: rnd(.4, .8), size: w * 1.5, c: tail, c2: 'white', k: 2, drag: 2 }));
   }
   function sboImpact(c, R) {
     const q = { x: c.x, y: .3, z: c.z };
