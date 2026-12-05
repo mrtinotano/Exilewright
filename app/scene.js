@@ -382,15 +382,15 @@ export function initScene(el, api) {
   // ---------- your dungeon: the walls you draw (a drag on the ground) and the enemies you place, kept in the page's storage.
   // A wall stops you, the enemies and projectiles. note: its size and look are the scene's; areas, beams, chains, leaps and
   // dashes go through it, and enemies walk into it rather than round it
-  const WALL = { w: .6, h: 2.4 }, DKEY = 'poe2scene:dungeon', wallMat = new THREE.MeshStandardMaterial({ color: 0x6b6258, roughness: .95 });
+  const WALL = { w: .6, h: 2.4 }, DKEY = 'poe2scene:dungeon', wallMat = new THREE.MeshStandardMaterial({ color: 0x6b6258, roughness: .95 }), wallBox = new THREE.BoxGeometry(1, 1, 1);
   let walls = [], drawing = false, drag = null, dungeonOn = false;
   function addWall(a, b) {
     const l = Math.hypot(b.x - a.x, b.z - a.z); if (l < .3 || walls.length >= 200) return;
-    const m = new THREE.Mesh(new THREE.BoxGeometry(WALL.w, WALL.h, l + WALL.w), wallMat);
+    const m = new THREE.Mesh(wallBox, wallMat); m.scale.set(WALL.w, WALL.h, l + WALL.w);
     m.position.set((a.x + b.x) / 2, WALL.h / 2, (a.z + b.z) / 2); m.rotation.y = Math.atan2(b.x - a.x, b.z - a.z); m.castShadow = m.receiveShadow = true; scene.add(m);
     walls.push({ a, b, m }); keepDungeon(); api.onDungeon?.();
   }
-  function dropWall(w) { scene.remove(w.m); w.m.geometry.dispose(); walls = walls.filter(x => x !== w); keepDungeon(); api.onDungeon?.(); }
+  function dropWall(w) { scene.remove(w.m); walls = walls.filter(x => x !== w); keepDungeon(); api.onDungeon?.(); }
   // from the nearest point of a wall's line to p: { x, z } and its length l
   const fromWall = (p, w) => { const ax = w.b.x - w.a.x, az = w.b.z - w.a.z, k = clamp(((p.x - w.a.x) * ax + (p.z - w.a.z) * az) / (ax * ax + az * az || 1), 0, 1), x = p.x - w.a.x - ax * k, z = p.z - w.a.z - az * k; return { x, z, l: Math.hypot(x, z) }; };
   const wallAt = (p, r) => walls.find(w => fromWall(p, w).l < r + WALL.w / 2);
@@ -15960,10 +15960,10 @@ export function initScene(el, api) {
   function select(i, tell = true, keep = false) { if (!api.build().gems[i]) return; sel = i; hudT = 0; if (placing && !keep) setPlacing(false); if (tell) api.onSelect?.(i); }
   function setPlacing(on) { placing = !!on && !!tpl.mon; if (placing && drawing) setDrawing(false); dom.style.cursor = placing ? 'cell' : drawing ? 'crosshair' : ''; hudT = 0; api.onPlacing?.(placing); }
   // drawing your walls: a drag on the ground from one end to the other, shown as it goes
-  const wallGhost = new THREE.Mesh(new THREE.BoxGeometry(1, 1, 1), new THREE.MeshStandardMaterial({ color: 0x6b6258, transparent: true, opacity: .5 })); wallGhost.visible = false; scene.add(wallGhost);
+  const wallGhost = new THREE.Mesh(wallBox, Object.assign(wallMat.clone(), { transparent: true, opacity: .5 })); wallGhost.visible = false; scene.add(wallGhost);
   function setDrawing(on) { drawing = !!on; drag = null; wallGhost.visible = false; if (drawing && placing) setPlacing(false); dom.style.cursor = drawing ? 'crosshair' : placing ? 'cell' : ''; hudT = 0; api.onDungeon?.(); }
   function ghost() {
-    const a = drag.a, l = Math.hypot(cursor.x - a.x, cursor.z - a.z); wallGhost.visible = l >= .3;
+    const a = drag, l = Math.hypot(cursor.x - a.x, cursor.z - a.z); wallGhost.visible = l >= .3;
     wallGhost.position.set((a.x + cursor.x) / 2, WALL.h / 2, (a.z + cursor.z) / 2); wallGhost.rotation.y = Math.atan2(cursor.x - a.x, cursor.z - a.z); wallGhost.scale.set(WALL.w, WALL.h, l + WALL.w);
   }
 
@@ -16410,12 +16410,12 @@ export function initScene(el, api) {
     if (e.altKey) { orbit = true; e.preventDefault(); return; }
     if (e.button === 0 && tpl.mon && (placing || e.ctrlKey)) { pick(true); place(cursor.x, cursor.z); return; }
     if (drawing) { pick(true); const p = { x: cursor.x, z: cursor.z };
-      if (e.button === 0) { drag = { a: p }; ghost(); } else if (e.button === 2) { const w = wallAt(p, .4); if (w) dropWall(w); }
+      if (e.button === 0) { drag = p; ghost(); } else if (e.button === 2) { const H = ray.intersectObjects(walls.map(w => w.m))[0], w = H ? walls.find(x => x.m === H.object) : wallAt(p, .4); if (w) dropWall(w); }   // the wall under the cursor, or at its spot on the ground
       return; }
     pick();
     if (e.button <= 2) useSlot(e.button, 'm' + e.button);   // left click too: Move walks, as in the game, a skill there is used
   });
-  addEventListener('mouseup', e => { unhold('m' + e.button); orbit = false; if (drag && e.button === 0) { addWall(drag.a, { x: cursor.x, z: cursor.z }); drag = null; wallGhost.visible = false; } });
+  addEventListener('mouseup', e => { unhold('m' + e.button); orbit = false; if (drag && e.button === 0) { addWall(drag, { x: cursor.x, z: cursor.z }); drag = null; wallGhost.visible = false; } });
   dom.addEventListener('contextmenu', e => e.preventDefault());
   dom.addEventListener('wheel', e => { e.preventDefault(); camS.dist = clamp(camS.dist * (1 + Math.sign(e.deltaY) * .1), 8, 42); }, { passive: false });
   // clicking a slot opens the list of the skills to put on it, as in the game; over a skill, its info window (app.js gemTip: data-tip)

@@ -508,7 +508,7 @@ $('sceneSkills').onclick = e => {
   const en = e.target.dataset.en;
   if (en === 'place') return scene3d.placing(!scene3d.placing());
   if (en === 'walls') return scene3d.drawing(!scene3d.drawing());
-  if (en === 'nowalls') { scene3d.clearWalls(); return renderDungeon(); }
+  if (en === 'nowalls') return scene3d.clearWalls();
   if (en === 'clear' || en === 'reset') { e.target.blur(); return scene3d[en](); }   // blur: Space rolls in the scene, it must not press the button again
   if (en === 'mylevel') { sceneCfg.level = 0; saveScene(); syncEnemy(); return renderEnemy(); }
   if (e.target.dataset.map === 'clear') return setSceneMap(null);
