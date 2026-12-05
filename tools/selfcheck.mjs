@@ -4,7 +4,6 @@ import { readFile } from 'node:fs/promises';
 
 const root = new URL('../', import.meta.url);
 let failed = 0, ran = 0;
-const assert = console.assert;
 console.assert = (ok, ...msg) => { ran++; if (!ok) { failed++; console.error('FAIL assert:', ...msg); } };
 
 globalThis.fetch = async u => {
@@ -13,16 +12,15 @@ globalThis.fetch = async u => {
   catch { return new Response('', { status: 404 }); }
 };
 const mem = new Map();
-globalThis.localStorage = { getItem: k => mem.get(k) ?? null, setItem: (k, v) => mem.set(k, String(v)), removeItem: k => mem.delete(k), key: i => [...mem.keys()][i] ?? null, get length() { return mem.size; } };
+globalThis.localStorage = { getItem: k => mem.get(k) ?? null, setItem: (k, v) => mem.set(k, String(v)) };
 globalThis.addEventListener = globalThis.removeEventListener = () => {};
-globalThis.document = { documentElement: {}, querySelectorAll: () => [], querySelector: () => null, addEventListener() {} };
+globalThis.document = { documentElement: {}, querySelectorAll: () => [], addEventListener() {} };
 
 // the page's modules with self-checks (app.js and scene.js need the page itself)
 for (const m of ['calc.js', 'items.js', 'enemies.js', 'trade.js', 'filter.js', 'optimize.js']) {
   try { await import(new URL('app/' + m, root)); }
   catch (e) { failed++; console.error('FAIL', m, e); }
 }
-console.assert = assert;
 console.log(failed ? `${failed} failed` : `${ran} self-checks passed`);
 if (!ran) failed = 1;   // none ran: the check itself is broken
 process.exit(failed ? 1 : 0);
