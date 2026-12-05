@@ -1644,12 +1644,14 @@ select(builds[localStorage.getItem(KEY + ':last')] ? localStorage.getItem(KEY + 
 $('boot')?.remove();   // the page is ready
 
 // accessibility: a button with a symbol for text (✕, ↶, ⟲) is named by its title for screen readers; a clickable row or
-// cell that is no button (a skill, an equipment slot: [data-sel], .cell[data-pick]) takes the keyboard's focus and Enter / Space
-const ACT = '[data-sel], .cell[data-pick]';
+// cell that is no button (a skill, an equipment slot, a base or unique in its pick list, a Simulator skill card, the enemy's
+// level link) takes the keyboard's focus and Enter / Space
+const ACT = '[data-sel], .cell[data-pick], li[data-base], [data-card], a[data-en]';
 const a11y = root => { for (const x of root.querySelectorAll?.('button[title]:not([aria-label])') || []) if (!/\p{L}/u.test(x.textContent)) x.setAttribute('aria-label', x.title);
   for (const x of root.querySelectorAll?.(ACT) || []) if (!x.hasAttribute('tabindex')) { x.tabIndex = 0; x.setAttribute('role', 'button'); } };
 new MutationObserver(ms => { for (const m of ms) for (const n of m.addedNodes) if (n.nodeType === 1) a11y(n.parentNode || n); }).observe(document.body, { childList: true, subtree: true });
 a11y(document.body);
 addEventListener('keydown', e => { if ((e.key !== 'Enter' && e.key !== ' ') || !e.target.matches?.(ACT)) return;
-  const { sel, pick } = e.target.dataset; e.preventDefault(); e.target.click();   // drawn anew: the focus goes back to the same one
-  requestAnimationFrame(() => document.querySelector(sel != null ? `[data-sel="${CSS.escape(sel)}"]` : `.cell[data-pick="${CSS.escape(pick)}"]`)?.focus()); });
+  const x = e.target, k = ['sel', 'pick', 'base', 'card', 'en'].find(k => k in x.dataset), at = `${x.localName}[data-${k}="${CSS.escape(x.dataset[k])}"]`;
+  e.preventDefault(); x.click();   // drawn anew: the focus goes back to the same one
+  requestAnimationFrame(() => document.querySelector(at)?.focus()); });

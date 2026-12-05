@@ -51,7 +51,7 @@ export function ask(text, ...opts) {
   return new Promise(done => {
     const d = document.createElement('div');
     d.className = 'ask';
-    d.innerHTML = `<div><p>${esc(text)}</p>${opts.map((o, i) => `<button data-i="${i}">${esc(o)}</button>`).join(' ')} <button data-i="-1">${t('Cancel')}</button></div>`;
+    d.innerHTML = `<div role="alertdialog" aria-modal="true"><p>${esc(text)}</p>${opts.map((o, i) => `<button data-i="${i}">${esc(o)}</button>`).join(' ')} <button data-i="-1">${t('Cancel')}</button></div>`;
     const close = v => { d.remove(); removeEventListener('keydown', key); done(v); };
     const key = e => { if (e.key === 'Escape') close(-1); };
     d.onclick = e => { if (e.target === d) close(-1); else if (e.target.dataset.i) close(+e.target.dataset.i); };
