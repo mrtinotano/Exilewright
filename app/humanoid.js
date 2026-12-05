@@ -501,7 +501,7 @@ export function makeHumanoid(fx) {
         const k = s.leap; if (k < .75) mix(tmp, HOLD.gather, HOLD.air, smooth(k / .25)); else sample(CLIPS.slam, .84 + (k - .75) / .25 * .16, tmp);
         upper = lower = 1; act = null; wasLeap = s.slam ? 'chop' : 'hop'; landing = null;
       } else if (s.dash != null) { tmp.set(HOLD.dash); upper = lower = 1; act = null; }
-      else if (s.charge != null) { mix(tmp, fam === 'bow' ? stance : HOLD.gather, fam === 'bow' ? HOLD.drawn : HOLD.full, smooth(s.charge)); upper = 1; lower = 1 - runW; act = null; energy = 1; }
+      else if (s.charge != null) { if (fam === 'crossbow') tmp.set(stance); else mix(tmp, fam === 'bow' ? stance : HOLD.gather, fam === 'bow' ? HOLD.drawn : HOLD.full, smooth(s.charge)); upper = 1; lower = 1 - runW; act = null; energy = 1; }
       else if (act) {
         act.t += dt;
         const C = CLIPS[act.name], k = act.t / act.dur;
@@ -549,7 +549,7 @@ export function makeHumanoid(fx) {
          (landing.t += dt) >= landing.end)) landing = null;
       if (landing) { const w = 1 - smooth((landing.t - landing.end + .25) / .25); over(landing.m, landing.t, w, w, !landing.slam && arm); blow ||= landing.slam && fam !== 'unarmed'; }
       if (s.dash != null && moves) { const m = moves.clips.Dodge_Forward; over(m, s.dash * (m.p.length / 3 - 1) / moves.fps, 1, 1, arm); }   // the pack's dodge, start to end over the dash
-      if (fam !== 'bow' && s.charge != null && moves) { const w = Math.min(1, s.charge * 8); over(moves.clips[RAISE[0]], RAISE[1] * smooth(s.charge), w, w * lower); }
+      if (fam !== 'bow' && s.charge != null && moves) { const w = Math.min(1, s.charge * 8), [m, at] = fam === 'crossbow' ? MOVES.fire[0] : RAISE; over(moves.clips[m], fam === 'crossbow' ? at : at * smooth(s.charge), w, w * lower); }   // a crossbow is aimed, held still, as its shot is about to leave
       if (fam === 'bow' && s.charge != null && moves) { const w = Math.min(1, s.charge * 8); over(moves.clips[BOW], DRAW[0] + (DRAW[1] - DRAW[0]) * s.charge, w, w * lower); }
       // the second hand on the weapon, the string hand on the bow
       const two = TWO_HANDS[fam] && !free && !full ? 1 : 0, draw = fam === 'bow' ? clamp(cur[JI.x], 0, 1) : 0;
