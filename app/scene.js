@@ -413,11 +413,12 @@ export function initScene(el, api) {
   const round2 = v => Math.round(v * 100) / 100;
   function keepDungeon() {
     if (!dungeonOn) return;   // not while it is being read
-    writeKey(DKEY, { walls: walls.map(w => [w.a.x, w.a.z, w.b.x, w.b.z].map(round2)),
-      foes: dummies.filter(d => !d.visage).map(d => ({ id: d.mon.id, x: round2(d.home.x), z: round2(d.home.z), level: d.level, attack: d.atk?.key || null, rarity: d.rarity || null, mods: d.modKey ? d.modKey.split(',') : [] })) });
+    writeKey(DKEY, dungeonNow());
   }
-  function loadDungeon() {   // what the storage has is data: numbers within the room, monsters the game has
-    const D = readKey(DKEY), num = v => typeof v === 'number' && isFinite(v) && Math.abs(v) <= ROOM + 5, str = v => typeof v === 'string' ? v : null;
+  const dungeonNow = () => ({ walls: walls.map(w => [w.a.x, w.a.z, w.b.x, w.b.z].map(round2)),
+      foes: dummies.filter(d => !d.visage).map(d => ({ id: d.mon.id, x: round2(d.home.x), z: round2(d.home.z), level: d.level, attack: d.atk?.key || null, rarity: d.rarity || null, mods: d.modKey ? d.modKey.split(',') : [] })) });
+  function loadDungeon(D = readKey(DKEY)) {   // what the storage (or a saved dungeon) has is data: numbers within the room, monsters the game has
+    D = D && typeof D === 'object' ? D : {}; const num = v => typeof v === 'number' && isFinite(v) && Math.abs(v) <= ROOM + 5, str = v => typeof v === 'string' ? v : null;
     for (const w of Array.isArray(D.walls) ? D.walls.slice(0, 200) : []) if (Array.isArray(w) && w.length === 4 && w.every(num)) addWall({ x: w[0], z: w[1] }, { x: w[2], z: w[3] });
     for (const f of Array.isArray(D.foes) ? D.foes.slice(0, MAXE) : []) {
       const m = f && enemy(str(f.id)); if (!m || !num(f.x) || !num(f.z)) continue;
@@ -426,6 +427,8 @@ export function initScene(el, api) {
     }
     dungeonOn = true;
   }
+  // another of your dungeons in place of this one
+  function setDungeon(D) { dungeonOn = false; [...walls].forEach(dropWall); wipe(); loadDungeon(D); keepDungeon(); api.onDungeon?.(); }
   function heal() { const c = sheet(); me.maxL = c.life || 0; me.maxE = c.es || 0; me.maxM = c.mana || 0; me.life = me.maxL; me.es = me.maxE; me.mana = me.maxM; me.rage = me.boast = me.rhythm = me.fervour = me.finality = 0; me.hexes = me.prev = me.whisp = me.drain = null; me.manaLog = null; me.armCut = me.armBroken = 0; me.hurt = -9; me.widow = 0; me.esHurt = me.esRech = null; me.ward = me.maxW = c.ward || 0;
     Object.assign(me, { wounds: [], slams: 0, owls: 0, owlT: 0, mount: 0, mountUntil: 0, flame: 0, vol: 0, volPower: null, jade: 0, jadeIn: null, jadeOn: null, seeds: 0, locust: 0, pinn: null, iron: 0, heat: 0, heatLock: 0, angAt: time, requiem: 0, fpAt: null, sight: 0, kaom: null, calamity: null, chayula: null, demon: null, rifts: [], incs: [], bark: [], arctic: 0, motes: {}, moteT: 0, wind: 0, travAt: {}, voltAt: {}, st: {}, mag: {}, burn: {}, flam: [], leech: noLeech(), bar: {}, lock: {}, stuns: [], fl: [null, null], drink: [], cc: [null, null, null], cu: [], guard: 0, quill: undefined, runes: [], tplates: 0, mimics: [], fuel: {}, fuelAt: {}, inf: {}, infUsed: -99, glory: {}, gloryAt: {}, aff: { fire: 0, cold: 0, lightning: 0 }, affAt: {}, sealAt: {} }); }
   // Rage (calc.js rageOf): Berserk's part only while it is on; gaining any holds off its loss for the delay
@@ -18283,6 +18286,8 @@ export function initScene(el, api) {
     drawing: on => on == null ? drawing : setDrawing(on),
     walls: () => walls.length,
     clearWalls: () => [...walls].forEach(dropWall),
+    // the dungeon as it is ({ walls, foes }, to keep under a name) and putting one in its place
+    dungeon: D => D === undefined ? dungeonNow() : setDungeon(D),
     clear: wipe,
     count: () => dummies.length,
   };

@@ -1070,5 +1070,7 @@
  "Remove walls": "벽 제거",
  "Drag on the ground to draw a wall and right-click one to remove it. Walls stop you, the enemies and projectiles; a projectile that can Chain from terrain bounces off them. Your walls and the enemies you place are kept for next time.": "바닥을 드래그해 벽을 그리고, 벽을 우클릭하면 제거됩니다. 벽은 캐릭터, 적, 투사체를 막습니다. 지형으로 인해 연쇄할 수 있는 투사체는 벽에 튕겨 나갑니다. 그린 벽과 배치한 적은 다음에도 유지됩니다.",
  "Drag on the ground: draw a wall · Right-click a wall: remove it · Esc: stop drawing": "바닥 드래그: 벽 그리기 · 벽 우클릭: 제거 · Esc: 그리기 중지",
- "Collision and hit detection: enemies are circles on flat ground. Your walls stop bodies and projectiles; areas, beams and chains go through them, and there is no line of sight.": "충돌 및 적중 판정: 적은 평평한 바닥 위의 원입니다. 벽은 몸과 투사체를 막지만 범위, 광선, 연쇄는 통과하며 시야 판정은 없습니다."
+ "Collision and hit detection: enemies are circles on flat ground. Your walls stop bodies and projectiles; areas, beams and chains go through them, and there is no line of sight.": "충돌 및 적중 판정: 적은 평평한 바닥 위의 원입니다. 벽은 몸과 투사체를 막지만 범위, 광선, 연쇄는 통과하며 시야 판정은 없습니다.",
+ "Dungeon name": "던전 이름",
+ "Save this dungeon": "이 던전 저장"
 }

@@ -509,6 +509,10 @@ $('sceneSkills').onclick = e => {
   if (en === 'place') return scene3d.placing(!scene3d.placing());
   if (en === 'walls') return scene3d.drawing(!scene3d.drawing());
   if (en === 'nowalls') return scene3d.clearWalls();
+  if (en === 'dsave') return saveDungeon();
+  if (en === 'dload' || en === 'ddel') { const L = dungeons(), x = L[+e.target.dataset.i]; if (!x) return;
+    if (en === 'dload') return scene3d.dungeon(x.d);
+    L.splice(+e.target.dataset.i, 1); put(DGN_KEY, L); return renderDungeon(); }
   if (en === 'clear' || en === 'reset') { e.target.blur(); return scene3d[en](); }   // blur: Space rolls in the scene, it must not press the button again
   if (en === 'mylevel') { sceneCfg.level = 0; saveScene(); syncEnemy(); return renderEnemy(); }
   if (e.target.dataset.map === 'clear') return setSceneMap(null);
@@ -1463,11 +1467,23 @@ const secs = x => x == null ? '—' : x >= 3600 ? '> 1 h' : fmt(x, x < 10 ? 2 : 
 $('sceneOpts').innerHTML = `<label class="en-still"><input type="checkbox" data-en="areas"${sceneCfg.areas ? ' checked' : ''}> ${t('Show radii and areas')}</label>
   <div class="en-btns"><button data-en="reset">${t('Reset the simulator')}</button></div>`;   // radii and areas: the simulator's own helpers, the game does not draw them
 // your dungeon: the walls you draw in the scene, kept with the enemies you place (scene.js)
+// and your dungeons kept under a name (up to 50): what the storage has is checked, and scene.js reads each as data
+const DGN_KEY = SCENE_KEY + ':dungeons', DGN_MAX = 50;
+const dungeons = () => { try { const v = JSON.parse(localStorage.getItem(DGN_KEY)); return Array.isArray(v) ? v.filter(x => x && typeof x.name === 'string' && x.d && typeof x.d === 'object').slice(0, DGN_MAX) : []; } catch { return []; } };
+function saveDungeon() {
+  const L = dungeons(), name = ($('dgName')?.value || '').trim().slice(0, 40) || `${t('Dungeon')} ${L.length + 1}`, k = L.findIndex(x => x.name === name);
+  if (k < 0 && L.length >= DGN_MAX) return;
+  const x = { name, d: scene3d.dungeon() }; if (k >= 0) L[k] = x; else L.push(x);
+  put(DGN_KEY, L); renderDungeon();
+}
+enWrap.addEventListener('keydown', e => { if (e.target.id === 'dgName' && e.key === 'Enter') saveDungeon(); });
 function renderDungeon() {
-  const on = !!scene3d?.drawing(), n = scene3d?.walls() || 0;
+  const on = !!scene3d?.drawing(), n = scene3d?.walls() || 0, L = dungeons();
   $('sceneDungeon').innerHTML = `<h3>${t('Dungeon')} <small class="note">${t('{0} walls', fmt(n))}</small></h3>
     <div class="en-btns"><button data-en="walls" class="${on ? 'on' : ''}">${on ? t('Drawing: drag in the scene') : t('Draw walls')}</button>
       ${n ? `<button data-en="nowalls">${t('Remove walls')}</button>` : ''}</div>
+    <div class="dg-save"><input id="dgName" type="text" maxlength="40" placeholder="${esc(t('Dungeon name'))}" autocomplete="off" spellcheck="false"><button data-en="dsave">${t('Save this dungeon')}</button></div>
+    ${L.map((x, i) => `<div class="dg-row"><span title="${esc(x.name)}">${esc(x.name)}</span><button data-en="dload" data-i="${i}">${t('Open')}</button><button data-en="ddel" data-i="${i}" title="${esc(t('Delete'))}" aria-label="${esc(t('Delete'))}">✕</button></div>`).join('')}
     <p class="note">${t('Drag on the ground to draw a wall and right-click one to remove it. Walls stop you, the enemies and projectiles; a projectile that can Chain from terrain bounces off them. Your walls and the enemies you place are kept for next time.')}</p>`;
 }
 function renderEnemy() {

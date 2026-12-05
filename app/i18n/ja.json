@@ -1070,5 +1070,7 @@
  "Remove walls": "壁を削除",
  "Drag on the ground to draw a wall and right-click one to remove it. Walls stop you, the enemies and projectiles; a projectile that can Chain from terrain bounces off them. Your walls and the enemies you place are kept for next time.": "地面をドラッグして壁を描き、壁を右クリックで削除します。壁はあなた、敵、投射物を止めます。地形から連鎖できる投射物は壁で跳ね返ります。描いた壁と配置した敵は次回のために保存されます。",
  "Drag on the ground: draw a wall · Right-click a wall: remove it · Esc: stop drawing": "地面をドラッグ: 壁を描く · 壁を右クリック: 削除 · Esc: 描画を終了",
- "Collision and hit detection: enemies are circles on flat ground. Your walls stop bodies and projectiles; areas, beams and chains go through them, and there is no line of sight.": "衝突とヒット判定: 敵は平らな地面上の円です。あなたの壁は体と投射物を止めますが、範囲、ビーム、連鎖は通り抜け、視線判定はありません。"
+ "Collision and hit detection: enemies are circles on flat ground. Your walls stop bodies and projectiles; areas, beams and chains go through them, and there is no line of sight.": "衝突とヒット判定: 敵は平らな地面上の円です。あなたの壁は体と投射物を止めますが、範囲、ビーム、連鎖は通り抜け、視線判定はありません。",
+ "Dungeon name": "ダンジョン名",
+ "Save this dungeon": "このダンジョンを保存"
 }

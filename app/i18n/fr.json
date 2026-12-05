@@ -1070,5 +1070,7 @@
  "Remove walls": "Retirer les murs",
  "Drag on the ground to draw a wall and right-click one to remove it. Walls stop you, the enemies and projectiles; a projectile that can Chain from terrain bounces off them. Your walls and the enemies you place are kept for next time.": "Faites glisser sur le sol pour tracer un mur et faites un clic droit sur un mur pour le retirer. Les murs arrêtent votre personnage, les ennemis et les projectiles ; un projectile qui peut ricocher sur l'environnement rebondit dessus. Vos murs et les ennemis que vous placez sont conservés pour la prochaine fois.",
  "Drag on the ground: draw a wall · Right-click a wall: remove it · Esc: stop drawing": "Glisser sur le sol : tracer un mur · Clic droit sur un mur : le retirer · Esc : arrêter de tracer",
- "Collision and hit detection: enemies are circles on flat ground. Your walls stop bodies and projectiles; areas, beams and chains go through them, and there is no line of sight.": "Collisions et détection des coups : les ennemis sont des cercles sur un sol plat. Vos murs arrêtent les corps et les projectiles ; les zones, rayons et chaînes les traversent, et il n'y a pas de ligne de vue."
+ "Collision and hit detection: enemies are circles on flat ground. Your walls stop bodies and projectiles; areas, beams and chains go through them, and there is no line of sight.": "Collisions et détection des coups : les ennemis sont des cercles sur un sol plat. Vos murs arrêtent les corps et les projectiles ; les zones, rayons et chaînes les traversent, et il n'y a pas de ligne de vue.",
+ "Dungeon name": "Nom du donjon",
+ "Save this dungeon": "Enregistrer ce donjon"
 }
