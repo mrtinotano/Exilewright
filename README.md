@@ -1,10 +1,54 @@
-# Exilewright
+<p align="center">
+  <img src="site/img/logo.png" width="120" height="120" alt="Exilewright logo">
+</p>
 
-A Path of Exile 2 build planner and simulator for Windows and macOS.
+<h1 align="center">Exilewright</h1>
 
+<p align="center">
+  <b>A Path of Exile 2 build planner and 3D simulator for Windows and macOS.</b><br>
+  Plan the passive tree, gear, gems and supports with the game's own numbers, then try the build against the game's monsters.
+</p>
+
+<p align="center">
+  <a href="https://github.com/mrtinotano/Exilewright/releases/latest"><img src="https://img.shields.io/github/v/release/mrtinotano/Exilewright?style=flat-square&label=version&color=d8b46a" alt="Latest version"></a>
+  <img src="https://img.shields.io/badge/platform-Windows%20%7C%20macOS-4a4a4a?style=flat-square" alt="Windows and macOS">
+  <img src="https://img.shields.io/badge/languages-10-4a4a4a?style=flat-square" alt="Ten languages">
+  <a href="LICENSE"><img src="https://img.shields.io/github/license/mrtinotano/Exilewright?style=flat-square&color=4a4a4a" alt="MIT license"></a>
+  <a href="https://ko-fi.com/adriamartin"><img src="https://img.shields.io/badge/Ko--fi-support%20the%20project-FF5E5B?style=flat-square&logo=ko-fi&logoColor=white" alt="Support on Ko-fi"></a>
+</p>
+
+<p align="center">
+  <b>English</b> ·
+  <a href="readme/README.es.md">Español</a> ·
+  <a href="readme/README.pt.md">Português</a> ·
+  <a href="readme/README.fr.md">Français</a> ·
+  <a href="readme/README.de.md">Deutsch</a> ·
+  <a href="readme/README.ru.md">Русский</a> ·
+  <a href="readme/README.ja.md">日本語</a> ·
+  <a href="readme/README.ko.md">한국어</a> ·
+  <a href="readme/README.th.md">ไทย</a> ·
+  <a href="readme/README.zh.md">繁體中文</a>
+</p>
+
+<p align="center">
+  <a href="https://mrtinotano.github.io/Exilewright/"><b>Website</b></a> ·
+  <a href="https://github.com/mrtinotano/Exilewright/releases/latest"><b>Download</b></a> ·
+  <a href="https://github.com/mrtinotano/Exilewright/issues/new/choose">Report a bug</a> ·
+  <a href="https://ko-fi.com/adriamartin">Donate</a>
+</p>
+
+<p align="center">
+  <img src="site/media/sim.webp" width="860" alt="The simulator: a Spark build against a pack of monsters">
+</p>
+
+## Highlights
 - **Plan a build:** passive tree, ascendancy, equipment, skills and supports, with the numbers the game uses.
+- **Optimize it:** spend your passive points, pick supports and find gear on the trade site for the stat you want.
 - **Try it in 3D:** a simulator that puts your build against the game's monsters, with the game's own skill effects.
 - **Tools for playing:** an equipment comparison and a price check over the game, and a loot filter creator.
+- **In the game's ten languages:** English, Español, Português, Français, Deutsch, Русский, 日本語, 한국어, ไทย and
+  繁體中文, with the game's own terms.
+- **Private:** no account, no telemetry; your builds stay on your computer.
 
 Every number comes from the game's own data (see `poe2_data/README.md`).
 
@@ -30,12 +74,17 @@ Grinding Gear Games; support stat readings come from Path of Building Community 
 - [Support](#support)
 
 ## Install
+| Windows | macOS |
+|---|---|
+| [**Download Exilewright-setup.exe**](https://github.com/mrtinotano/Exilewright/releases/latest/download/Exilewright-setup.exe) | [**Download Exilewright.dmg**](https://github.com/mrtinotano/Exilewright/releases/latest/download/Exilewright.dmg) |
+
 **Windows**
 1. Download **Exilewright-setup.exe** from [Releases](https://github.com/mrtinotano/Exilewright/releases/latest).
 2. Run it. It needs no admin rights and adds Exilewright to the Start menu.
 
 Windows may warn that the app is not recognised, because it is not signed: "More info" → "Run anyway".
-For the same reason, download it only from this page: a copy from anywhere else cannot be told from the real one
+For the same reason, download it only from this repository's Releases (the [website](https://mrtinotano.github.io/Exilewright/)'s
+buttons download the same files from there): a copy from anywhere else cannot be told from the real one
 (see [SECURITY.md](SECURITY.md)).
 
 **macOS**
@@ -61,11 +110,18 @@ with the system and the Path of Building 2 import of your account are Windows on
   choices...), counted from the level of each one's area.
 - Aura skills (the Purities, Discipline) grant their resistances and energy shield at their gem's level.
 
-**Passive tree**: the class and ascendancy trees, with the points of each of the game's two weapon sets.
+**Passive tree**: the class and ascendancy trees, with the points of each of the game's two weapon sets. Hover a
+passive to see what it changes before you take it; search one by name.
+
+<p align="center"><img src="site/media/tree.webp" width="820" alt="Searching the passive tree and seeing what a passive adds"></p>
+
+<p align="center"><img src="site/media/items.webp" width="820" alt="Pasting an item copied in the game and seeing what it adds"></p>
 
 **Equipment**: a paper doll like the game's inventory.
 - Items copied in the game with Ctrl+C can be pasted in.
 - The two weapon sets (tabs I and II): the stats follow the set in hand, and a two-handed weapon shows in both hands.
+
+<p align="center"><img src="site/media/skills.webp" width="820" alt="Skill gems with their supports and each skill's numbers"></p>
 
 **Skills**: skill gems and their supports, as in the game.
 - Supports go only where the game allows them (skill types, one of each family, support capacity from attributes),
@@ -91,6 +147,8 @@ Both are in the top bar.
   in as notes, since the format has no fields for them.
 
 ## Optimizer
+<p align="center"><img src="site/media/optimizer.webp" width="820" alt="The optimizer spending the passive points for a skill's damage"></p>
+
 Its own tab. It works on the build on screen for one objective: damage or uses per second of a skill, toughness, life,
 energy shield, armour, evasion, resistances...
 
@@ -138,6 +196,8 @@ the mouse, as [GGG's rules for tools](https://www.pathofexile.com/developer/docs
 whole inventory.
 
 ## Loot filter
+<p align="center"><img src="site/media/filter.webp" width="820" alt="Making a loot filter rule"></p>
+
 Its own tab. Build a filter rule by rule:
 - **What it catches:** item classes and bases from the game's data, rarity, item and area level, quality, stack size,
   waystone tier.
@@ -147,6 +207,8 @@ Save it straight into `Documents/My Games/Path of Exile 2`, or download it. In t
 
 ## Simulator
 Its own tab: your build's skills against the game's monsters in a 3D room.
+
+<p align="center"><img src="site/media/sim2.webp" width="820" alt="Skills hitting monsters in the simulator"></p>
 
 ### The screen
 Laid out like the game's: the life and energy shield orb, mana, Spirit and Rage, your buffs and ailments with the
@@ -284,3 +346,5 @@ python -I pob2.py
 ## Support
 Exilewright is free. If it helps you and you want to thank the work, you can
 [buy me a coffee on Ko-fi](https://ko-fi.com/adriamartin). Thank you!
+
+<a href="https://ko-fi.com/adriamartin"><img src="https://img.shields.io/badge/Buy%20me%20a%20coffee-Ko--fi-FF5E5B?style=for-the-badge&logo=ko-fi&logoColor=white" alt="Buy me a coffee on Ko-fi"></a>

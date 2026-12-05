@@ -31,6 +31,8 @@ npm for the app) served by one Python file, `serve.py`, from `app/`. Read `READM
 | `poe2_data/_tool/` (root) | the scripts that generate it from the installed game (see `poe2_data/README.md`) |
 | `packaging/` (root) | `build_app.py` and `installer.iss`: the exe, the portable zip and the installer |
 | `tools/moves.py` (root) | makes `models/moves.json` from KayKit's files |
+| `site/` (root) | the website on GitHub Pages (`.github/workflows/pages.yml` publishes it on every push that changes it): one page, its text in `site/i18n/*.json`, its clips in `site/media/` (also shown in the README) |
+| `readme/` (root) | the README in the other nine languages |
 
 ## Rules
 - **Numbers come from the game.** Every value (stats, formulas, ranges, colours, sizes) comes from the game's own
@@ -39,6 +41,8 @@ npm for the app) served by one Python file, `serve.py`, from `app/`. Read `READM
 - **Ten languages.** Every new piece of UI text is written in English in the code and added, translated, to all nine
   files in `app/i18n/` (pt, es, fr, de, ru, ja, ko, th, zh), using the game's own terms in each language. Game names
   (items, gems, passives) come translated from the data (`name_<lang>`), never from `i18n/`.
+  The README and the website are in the same ten languages: a change to `README.md` goes into every
+  `readme/README.<lang>.md`, and new website text into every `site/i18n/<lang>.json`.
 - **Generated files are not edited by hand.** Change the script in `poe2_data/_tool/` and regenerate.
 - **One key press, one action.** The app never reads the game's memory or screen and never sends input on its own,
   following GGG's rules for third-party tools.

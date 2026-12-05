@@ -8,7 +8,8 @@ Only the latest release is supported: a fix goes into the next one.
 
 ## Getting Exilewright
 - The only official download is this repository's [Releases](https://github.com/mrtinotano/Exilewright/releases/latest)
-  page. The app updates itself from there and from nowhere else.
+  page; the buttons of the [website](https://mrtinotano.github.io/Exilewright/) download the same files from there. The
+  app updates itself from there and from nowhere else.
 - The Windows installer is not signed yet, so Windows cannot tell it from a copy somebody else made. Do not install an
   "Exilewright" from another site. The macOS app is signed with a Developer ID and notarized by Apple.
 - The release page shows the SHA-256 of the installer, to check a download against.

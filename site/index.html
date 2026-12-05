@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Exilewright: Path of Exile 2 build planner and simulator</title>
+<meta name="description" content="Free Path of Exile 2 build planner and 3D simulator for Windows and macOS: passive tree, gear, gems and supports with the game's own numbers, an optimizer, a price check and a loot filter creator.">
+<meta property="og:title" content="Exilewright">
+<meta property="og:description" content="Free Path of Exile 2 build planner and 3D simulator for Windows and macOS.">
+<meta property="og:image" content="https://mrtinotano.github.io/Exilewright/img/logo.png">
+<meta property="og:url" content="https://mrtinotano.github.io/Exilewright/">
+<meta name="theme-color" content="#0c0a07">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self'; style-src 'self'; script-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<link rel="icon" href="img/favicon.png">
+<link rel="stylesheet" href="style.css">
+<script src="main.js" defer></script>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="#"><img src="img/logo.png" alt="" width="32" height="32"><span>Exilewright</span></a>
+  <nav>
+    <a href="#features" data-i="nav.features">Features</a>
+    <a href="#download" data-i="nav.download">Download</a>
+    <a href="#support" data-i="nav.support">Support</a>
+    <a href="https://github.com/mrtinotano/Exilewright">GitHub</a>
+  </nav>
+  <select id="lang" aria-label="Language">
+    <option value="en">English</option><option value="es">Español</option><option value="pt">Português</option>
+    <option value="fr">Français</option><option value="de">Deutsch</option><option value="ru">Русский</option>
+    <option value="ja">日本語</option><option value="ko">한국어</option><option value="th">ไทย</option><option value="zh">繁體中文</option>
+  </select>
+</header>
+
+<section class="hero">
+  <div class="hero-text">
+    <img class="logo" src="img/logo.png" alt="Exilewright logo" width="112" height="112">
+    <h1 data-i="hero.title">Plan your Path of Exile 2 build. Then play it.</h1>
+    <p class="lead" data-i="hero.lead">A free build planner and 3D simulator: the passive tree, gear, gems and supports with the game's own numbers, and a room where your build fights the game's monsters.</p>
+    <div class="cta">
+      <a class="btn primary" data-os="win" href="https://github.com/mrtinotano/Exilewright/releases/latest/download/Exilewright-setup.exe"><span data-i="dl.win">Download for Windows</span></a>
+      <a class="btn" data-os="mac" href="https://github.com/mrtinotano/Exilewright/releases/latest/download/Exilewright.dmg"><span data-i="dl.mac">Download for macOS</span></a>
+    </div>
+    <p class="small" data-i="hero.note">Free · No account · In the game's ten languages</p>
+  </div>
+  <figure class="shot hero-shot"><img src="media/sim.webp" alt="The simulator: a Spark build against a pack of monsters" width="1090" height="732"></figure>
+</section>
+
+<section id="features" class="features">
+  <h2 data-i="feat.title">Everything a build needs, in one window</h2>
+
+  <article class="feature">
+    <div class="text">
+      <h3 data-i="tree.title">The whole passive tree</h3>
+      <p data-i="tree.text">Search any passive and see what it changes before you take it: damage per second, life, defences. Ascendancy, both weapon sets and a levelling order included.</p>
+    </div>
+    <figure class="shot"><img loading="lazy" src="media/tree.webp" alt="Searching and allocating passives on the tree" width="1200" height="676"></figure>
+  </article>
+
+  <article class="feature flip">
+    <div class="text">
+      <h3 data-i="skills.title">Skills and supports, by the game's rules</h3>
+      <p data-i="skills.text">Supports fit only where the game lets them, each skill shows its damage per second, and every part of a gem has its own numbers: ailments, critical hits, projectiles, cost.</p>
+    </div>
+    <figure class="shot"><img loading="lazy" src="media/skills.webp" alt="The skills tab with gems and their supports" width="990" height="640"></figure>
+  </article>
+
+  <article class="feature">
+    <div class="text">
+      <h3 data-i="items.title">Gear like the game's inventory</h3>
+      <p data-i="items.text">Copy an item in the game with Ctrl+C and paste it in. Every item shows what it adds to your build, and finds a better one on the official trade site.</p>
+    </div>
+    <figure class="shot"><img loading="lazy" src="media/items.webp" alt="Pasting an item and seeing what it adds" width="980" height="600"></figure>
+  </article>
+
+  <article class="feature flip">
+    <div class="text">
+      <h3 data-i="opt.title">An optimizer that spends your points</h3>
+      <p data-i="opt.text">Pick what matters (a skill's damage, life, energy shield, resistances) and the optimizer finds a path for your points, the best supports for a skill and the gear worth buying.</p>
+    </div>
+    <figure class="shot"><img loading="lazy" src="media/optimizer.webp" alt="The optimizer filling the passive tree" width="1200" height="676"></figure>
+  </article>
+
+  <article class="feature">
+    <div class="text">
+      <h3 data-i="sim.title">A 3D simulator for your build</h3>
+      <p data-i="sim.text">Put the game's monsters in a room and fight them with your skills, your flasks and your defences. Over ninety skills use the game's own effects; ailments, curses and map modifiers work as in the game.</p>
+    </div>
+    <figure class="shot"><img loading="lazy" src="media/sim2.webp" alt="Skills hitting monsters in the simulator" width="1090" height="732"></figure>
+  </article>
+
+  <article class="feature flip">
+    <div class="text">
+      <h3 data-i="filter.title">Your own loot filter</h3>
+      <p data-i="filter.text">Build a filter rule by rule: item classes and bases from the game's data, rarity, levels, colours, sounds, beams and minimap icons. Save it straight into the game's folder.</p>
+    </div>
+    <figure class="shot"><img loading="lazy" src="media/filter.webp" alt="Making a loot filter rule" width="890" height="500"></figure>
+  </article>
+
+  <div class="cards">
+    <div class="card">
+      <h3 data-i="over.title">Over the game</h3>
+      <p data-i="over.text">Price check (Ctrl+D) and equipment comparison (Ctrl+C) in a small window next to the pointer, while you play in windowed full screen.</p>
+    </div>
+    <div class="card">
+      <h3 data-i="import.title">Import and export</h3>
+      <p data-i="import.text">Path of Building 2 codes and links (pobb.in, poe.ninja, Maxroll, poe2db), and a .build file for the game's own build planner.</p>
+    </div>
+    <div class="card">
+      <h3 data-i="data.title">The game's own numbers</h3>
+      <p data-i="data.text">Every value comes from the game's data files, regenerated after each patch. Nothing is made up.</p>
+    </div>
+    <div class="card">
+      <h3 data-i="rules.title">Within GGG's rules</h3>
+      <p data-i="rules.text">One key press, one action. It never reads the game's memory or screen and never moves the mouse.</p>
+    </div>
+    <div class="card">
+      <h3 data-i="privacy.title">Private</h3>
+      <p data-i="privacy.text">No account, no telemetry, no analytics. Your builds stay on your computer.</p>
+    </div>
+    <div class="card">
+      <h3 data-i="langs.title">Ten languages</h3>
+      <p data-i="langs.text">English, Español, Português, Français, Deutsch, Русский, 日本語, 한국어, ไทย and 繁體中文, with the game's own terms.</p>
+    </div>
+  </div>
+</section>
+
+<section id="download" class="download">
+  <h2 data-i="dl.title">Download</h2>
+  <div class="dl-grid">
+    <div class="dl-card" data-os="win">
+      <h3>Windows</h3>
+      <ol>
+        <li data-i="dl.win1">Download <b>Exilewright-setup.exe</b>.</li>
+        <li data-i="dl.win2">Run it. It needs no admin rights and adds Exilewright to the Start menu.</li>
+      </ol>
+      <p class="small" data-i="dl.winNote">Windows may warn that the app is not recognised, because it is not signed yet: "More info" → "Run anyway".</p>
+      <a class="btn primary" href="https://github.com/mrtinotano/Exilewright/releases/latest/download/Exilewright-setup.exe"><span data-i="dl.win">Download for Windows</span></a>
+    </div>
+    <div class="dl-card" data-os="mac">
+      <h3>macOS</h3>
+      <ol>
+        <li data-i="dl.mac1">Download <b>Exilewright.dmg</b>.</li>
+        <li data-i="dl.mac2">Open it and drag Exilewright onto Applications. It is signed and notarized by Apple.</li>
+      </ol>
+      <p class="small" data-i="dl.macNote">The window over the game and the Path of Building 2 import of your account are Windows only.</p>
+      <a class="btn primary" href="https://github.com/mrtinotano/Exilewright/releases/latest/download/Exilewright.dmg"><span data-i="dl.mac">Download for macOS</span></a>
+    </div>
+  </div>
+  <p class="small center" data-i="dl.safe">Both buttons download the latest release from GitHub, the only official source. The app updates itself from there.</p>
+  <p class="center"><a href="https://github.com/mrtinotano/Exilewright/releases/latest" data-i="dl.notes">Release notes and checksums</a></p>
+  <p class="notice" data-i="dl.early">Exilewright is young: some things are not quite right yet and it improves fast. If something looks wrong, <a href="https://github.com/mrtinotano/Exilewright/issues/new/choose">open an issue</a>.</p>
+</section>
+
+<section id="support" class="support">
+  <h2 data-i="sup.title">Support the project</h2>
+  <p data-i="sup.text">Exilewright is free and always will be. If it helps you, you can thank the work with a coffee.</p>
+  <a class="btn kofi" href="https://ko-fi.com/adriamartin"><span data-i="sup.btn">Buy me a coffee on Ko-fi</span></a>
+</section>
+
+<footer>
+  <p>
+    <a href="https://github.com/mrtinotano/Exilewright">GitHub</a> ·
+    <a href="https://github.com/mrtinotano/Exilewright/issues/new/choose" data-i="foot.bug">Report a bug</a> ·
+    <a href="https://github.com/mrtinotano/Exilewright/blob/main/SECURITY.md" data-i="foot.security">Security</a> ·
+    <a href="https://github.com/mrtinotano/Exilewright/blob/main/LICENSE" data-i="foot.license">MIT license</a>
+  </p>
+  <p class="small" data-i="foot.disclaimer">Fan-made, not affiliated with or endorsed by Grinding Gear Games. Path of Exile, its data and images are © Grinding Gear Games.</p>
+</footer>
+</body>
+</html>
