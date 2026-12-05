@@ -2266,7 +2266,7 @@ export function initScene(el, api) {
         f.group.children.forEach(c => { c.visible = false; }); summon(p);
         Promise.all([wolfGlb, gltfL]).then(([buf, L]) => L.parse(buf.slice(0), '', g => {
           const m = g.scene;
-          m.traverse(o => { if (o.isMesh) { o.castShadow = true; o.frustumCulled = false; if (/^Main/.test(o.material.name)) { o.material = o.material.clone(); o.material.color.set(o.material.name === 'Main_Light' ? P.light : P.fur); o.material.emissive.set(P.spirit); o.material.emissiveIntensity = P.glow ?? .06; } if (P.fade) { o.material = o.material.clone(); o.material.transparent = true; mats.push(o.material); } } });
+          m.traverse(o => { if (o.isMesh) { o.castShadow = true; o.frustumCulled = false; if (/^Main/.test(o.material.name) || P.fade) o.material = o.material.clone(); if (/^Main/.test(o.material.name)) { o.material.color.set(o.material.name === 'Main_Light' ? P.light : P.fur); o.material.emissive.set(P.spirit); o.material.emissiveIntensity = P.glow ?? .06; } if (P.fade) { o.material.transparent = true; mats.push(o.material); } } });
           const bb = () => { const b = new THREE.Box3(); m.updateMatrixWorld(true); m.traverse(o => o.isBone && b.expandByPoint(o.getWorldPosition(V()))); return b; };   // by its bones (a skinned mesh's own box is not where it is drawn)
           const b = bb(); m.scale.multiplyScalar(len / Math.max(b.max.x - b.min.x, b.max.z - b.min.z)); m.position.y = -bb().min.y; f.group.add(m);
           mx = new THREE.AnimationMixer(m); acts = Object.fromEntries(['Idle', 'Walk', 'Gallop', 'Attack'].map(n => [n, mx.clipAction(g.animations.find(a => a.name === n))]));
