@@ -22,8 +22,7 @@ jobs:
           dist/Exilewright.app/Contents/MacOS/Exilewright > app.log 2>&1 &
           for i in $(seq 30); do curl -sf -o /dev/null http://127.0.0.1:8767/ && break; sleep 2; done
           curl -sf http://127.0.0.1:8767/ | grep -q Exilewright
-          curl -s http://127.0.0.1:8767/update | tee update.json
-          grep -q '"latest"' update.json
+          curl -s http://127.0.0.1:8767/update | grep '"latest"'
           kill %1 || true
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:

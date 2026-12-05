@@ -558,14 +558,15 @@ VERSION = '0.96'   # the app's version: the window's title, the update check and
 RELEASES = 'mrtinotano/Exilewright'   # the GitHub repository whose latest release is the newest version
 # poe2scout asks those who keep using its API for contact information in the User-Agent: where the app lives
 SCOUT_UA = {'User-Agent': f'Exilewright/{VERSION} (+https://github.com/{RELEASES})'}
+MAC = sys.platform == 'darwin'
 FROZEN = getattr(sys, 'frozen', False)   # the executable PyInstaller makes (packaging/build_app.py): the files are inside it
 HERE = sys._MEIPASS if FROZEN else os.path.dirname(os.path.abspath(__file__))
 APP = os.path.join(HERE, 'app')   # the page: index.html, its scripts, translations and models
-if FROZEN and sys.platform == 'darwin' and os.path.exists(os.path.join(HERE, 'certs.pem')):
+if FROZEN and MAC:
     # macOS: Python's own OpenSSL does not read the system's trusted certificates, so the app takes the copy of them
     # build_app.py puts in it (the trade site, poe2scout, GitHub)
     os.environ.setdefault('SSL_CERT_FILE', os.path.join(HERE, 'certs.pem'))
-UPDATE = 'Exilewright.dmg' if sys.platform == 'darwin' else 'Exilewright-setup.exe'   # each release has both
+UPDATE = 'Exilewright.dmg' if MAC else 'Exilewright-setup.exe'   # each release has both
 PAGE = {os.path.normcase(APP), os.path.normcase(os.path.join(APP, 'index.html'))}   # the page's document, at / or by its name: policy() goes with it
 ARGS = sys.argv[1:] + (['app'] if FROZEN else [])
 BACKUP_LOCK = threading.Lock()   # two saves at once (two windows) would write the same temporary file
@@ -844,7 +845,7 @@ class Handler(SimpleHTTPRequestHandler):
         newer = number(latest) > number(VERSION)
         if not post:
             return self.reply_json(200, json.dumps({'version': VERSION, 'latest': latest, 'newer': newer, 'page': page,
-                                                    'install': installed, 'app': 'app' in ARGS, 'mac': sys.platform == 'darwin'}).encode())
+                                                    'install': installed, 'app': 'app' in ARGS, 'mac': MAC}).encode())
         if not (newer and installed):
             return self.reply(409, 'nothing to install')
         try:
@@ -854,7 +855,7 @@ class Handler(SimpleHTTPRequestHandler):
         except Exception as e:
             return self.reply(502, str(e))
         # Windows: the installer, silent; macOS: the disk image opens and the user drags the app onto Applications
-        subprocess.Popen(['open', path] if sys.platform == 'darwin' else [path, '/SILENT', '/SUPPRESSMSGBOXES'], close_fds=True)
+        subprocess.Popen(['open', path] if MAC else [path, '/SILENT', '/SUPPRESSMSGBOXES'], close_fds=True)
         self.reply(200, 'ok')
         threading.Timer(.5, os._exit, (0,)).start()   # once the page has its answer: the new version replaces these files
 
@@ -1022,7 +1023,7 @@ def profile():
     here = os.path.dirname(sys.executable) if FROZEN else HERE
     if os.path.exists(os.path.join(here, 'portable')) or not FROZEN:
         return os.path.join(here, 'profile')
-    if sys.platform == 'darwin':   # the app's own folder is inside Exilewright.app, which is not written to
+    if MAC:   # the app's own folder is inside Exilewright.app, which is not written to
         return os.path.expanduser('~/Library/Application Support/Exilewright')
     return os.path.join(os.environ.get('LOCALAPPDATA', here), 'Exilewright')
 

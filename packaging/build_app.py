@@ -21,17 +21,15 @@ extra = []
 if MAC:
     os.makedirs('build', exist_ok=True)
     # its icon as macOS wants it, made from the Windows one
-    if subprocess.run(['sips', '-s', 'format', 'icns', icon, '--out', os.path.join('build', 'Exilewright.icns')]).returncode == 0:
-        icon = os.path.join('build', 'Exilewright.icns')
-    else:
-        icon = None
+    subprocess.run(['sips', '-s', 'format', 'icns', icon, '--out', os.path.join('build', 'Exilewright.icns')], check=True)
+    icon = os.path.join('build', 'Exilewright.icns')
     # the system's trusted certificates, which Python's own OpenSSL does not read there (serve.py points SSL_CERT_FILE at them)
     with open(os.path.join('build', 'certs.pem'), 'wb') as f:
         f.write(subprocess.run(['security', 'find-certificate', '-a', '-p', '/System/Library/Keychains/SystemRootCertificates.keychain'],
                                check=True, capture_output=True).stdout)
     data.append(os.path.join('build', 'certs.pem'))
     extra = ['--osx-bundle-identifier', 'io.github.mrtinotano.exilewright']
-PyInstaller.__main__.run(['serve.py', '--name', 'Exilewright', '--onedir', '--windowed', '--noconfirm', '--clean', *(['--icon', icon] if icon else []), *extra,
+PyInstaller.__main__.run(['serve.py', '--name', 'Exilewright', '--onedir', '--windowed', '--noconfirm', '--clean', '--icon', icon, *extra,
                           *[f'--add-data={d}{os.pathsep}{d if os.path.isdir(d) else "."}' for d in data]])
 if MAC:
     stage = os.path.join('build', 'dmg')   # what the disk image shows: the app and Applications
