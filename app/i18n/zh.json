@@ -1070,7 +1070,7 @@
  "Remove walls": "移除牆壁",
  "Drag on the ground to draw a wall and right-click one to remove it. Walls stop you, the enemies and projectiles; a projectile that can Chain from terrain bounces off them. Your walls and the enemies you place are kept for next time.": "在地面上拖曳以繪製牆壁，右鍵點擊牆壁可將其移除。牆壁會擋住你、敵人和投射物；能從地形連鎖的投射物會從牆上彈開。你的牆壁和放置的敵人會保留到下次。",
  "Drag on the ground: draw a wall · Right-click a wall: remove it · Esc: stop drawing": "在地面拖曳：繪製牆壁 · 右鍵點擊牆壁：移除 · Esc：停止繪製",
- "Collision and hit detection: enemies are circles on flat ground. Your walls stop bodies and projectiles; areas, beams and chains go through them, and there is no line of sight.": "碰撞與命中判定：敵人是平地上的圓形。你的牆壁會擋住身體與投射物；範圍、光束與連鎖會穿過它們，且沒有視線判定。",
  "Dungeon name": "地城名稱",
- "Save this dungeon": "儲存此地城"
+ "Save this dungeon": "儲存此地城",
+ "Collision and hit detection: enemies are circles on flat ground. Your walls stop bodies, projectiles and areas; beams and chains go through them, as do your Presence and Surrounded.": "碰撞與命中判定：敵人是平地上的圓形。你的牆壁會擋住身體、投射物與範圍；光束與連鎖會穿過它們，你的存在範圍與被包圍狀態也一樣。"
 }

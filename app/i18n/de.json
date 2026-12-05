@@ -1070,7 +1070,7 @@
  "Remove walls": "Mauern entfernen",
  "Drag on the ground to draw a wall and right-click one to remove it. Walls stop you, the enemies and projectiles; a projectile that can Chain from terrain bounces off them. Your walls and the enemies you place are kept for next time.": "Zieht über den Boden, um eine Mauer zu zeichnen, und klickt mit der rechten Maustaste auf eine, um sie zu entfernen. Mauern halten Euch, die Gegner und Projektile auf; ein Projektil, das sich vom Gelände aus verketten kann, prallt von ihnen ab. Eure Mauern und die platzierten Gegner bleiben für das nächste Mal erhalten.",
  "Drag on the ground: draw a wall · Right-click a wall: remove it · Esc: stop drawing": "Über den Boden ziehen: Mauer zeichnen · Rechtsklick auf eine Mauer: entfernen · Esc: Zeichnen beenden",
- "Collision and hit detection: enemies are circles on flat ground. Your walls stop bodies and projectiles; areas, beams and chains go through them, and there is no line of sight.": "Kollision und Treffererkennung: Gegner sind Kreise auf ebenem Boden. Eure Mauern halten Körper und Projektile auf; Flächen, Strahlen und Verkettungen gehen hindurch, und es gibt keine Sichtlinie.",
  "Dungeon name": "Name des Verlieses",
- "Save this dungeon": "Dieses Verlies speichern"
+ "Save this dungeon": "Dieses Verlies speichern",
+ "Collision and hit detection: enemies are circles on flat ground. Your walls stop bodies, projectiles and areas; beams and chains go through them, as do your Presence and Surrounded.": "Kollision und Treffererkennung: Gegner sind Kreise auf ebenem Boden. Eure Mauern halten Körper, Projektile und Flächen auf; Strahlen und Verkettungen gehen hindurch, ebenso Eure Präsenz und Umzingelt."
 }

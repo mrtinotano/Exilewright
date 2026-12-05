@@ -110,7 +110,7 @@ const NOT_KNOWN = [
   "Flight and travel times the data does not give (mortars, thrown and falling skills): the simulator uses its own.",
   "Ranges and shapes the data does not give (cast, throw and leap range, cone angle, an area without a radius): default values, marked as simulated.",
   "How monsters move, aim and choose when to attack: their AI is not in the game's files. By default the enemies do not attack.",
-  "Collision and hit detection: enemies are circles on flat ground. Your walls stop bodies and projectiles; areas, beams and chains go through them, and there is no line of sight.",
+  "Collision and hit detection: enemies are circles on flat ground. Your walls stop bodies, projectiles and areas; beams and chains go through them, as do your Presence and Surrounded.",
   "Interactions the game does not describe exactly, such as whether a shock over a shock sets off triggers, or when a field's first pulse happens.",
   "Animations, server timing and latency: each use takes the skill's attack or cast time, with nothing else in between.",
   "The order in which effects that happen at once are applied, and the game's rounding.",
@@ -381,7 +381,7 @@ export function initScene(el, api) {
   function wipe() { dummies.forEach(d => d.fig.dispose()); dummies = []; hudT = 0; keepDungeon(); }
   // ---------- your dungeon: the walls you draw (a drag on the ground) and the enemies you place, kept in the page's storage.
   // A wall stops you, the enemies and projectiles. note: its size and look are the scene's; areas, beams, chains, leaps and
-  // dashes go through it (no line of sight: the game's rule for them is not checked); enemies go round it (roundWalls)
+  // dashes go through it (only areas are stopped: inSight); enemies go round it (roundWalls)
   const WALL = { w: .6, h: 2.4 }, DKEY = 'poe2scene:dungeon', wallMat = new THREE.MeshStandardMaterial({ color: 0x6b6258, roughness: .95 }), wallBox = new THREE.BoxGeometry(1, 1, 1), wallFade = Object.assign(wallMat.clone(), { transparent: true, opacity: .25, depthWrite: false });   // one between the camera and you: seen through, as the game does
   let walls = [], drawing = false, drag = null, dungeonOn = false;
   function addWall(a, b) {
@@ -457,7 +457,11 @@ export function initScene(el, api) {
     for (const d of dummies) if (!d.dead && (!ok || ok(d))) { const k = dist(d.pos, p); if (k <= bd) { bd = k; best = d; } }
     return best;
   }
-  const inside = (c, R) => dummies.filter(d => !d.dead && dist(d.pos, c) <= R + SIM.body * d.sc);
+  // the enemies an area reaches: none behind one of your walls, though the area is drawn over it (the user's word from the
+  // game, 2026-12-05). note: the wall's line, not its thickness; your Presence and Surrounded (near) are not stopped by walls: not known
+  const inSight = (c, p) => !walls.length || !walls.some(w => crossAt(c, p, w.a, w.b) != null);
+  const near0 = (c, R) => dummies.filter(d => !d.dead && dist(d.pos, c) <= R + SIM.body * d.sc);
+  const inside = (c, R) => near0(c, R).filter(d => inSight(c, d.pos));
   const has = (d, s) => s === 'curse' ? !!d.curse : s === 'mark' ? !!d.mark
     : s === 'immobilised' ? ['freeze', 'stun', 'electrocute', 'pin'].some(k => d.st[k] > 0) : d.st[s] > 0;
   const markOff = d => { const M = d.mark; d.mark = null; trigger(M.S, 'mark', d); if (M.bomb) bombed(M, d.pos); };   // a Mark activated
@@ -855,7 +859,7 @@ export function initScene(el, api) {
     // Fulmination: a use's first hit on a shocked enemy in your Presence also hits the other shocked enemies there, for its
     // less damage. note: its most other enemies is not in the data, all of them here
     const FU = !S.src && !S.fulm && has(d, 'shock') && dist(d.pos, pp) <= sheet().overgrow.r && onS('Fulmination')?.dmg.stats;
-    if (FU) { S.fulm = true; for (const e of inside(pp, sheet().overgrow.r)) if (e !== d && has(e, 'shock')) { wrathBeam(d.pos, e.pos); hit(e, { ...S, src: 'fulmination' }, { mult: 1 + FU['skill_wrath_aura_shared_damage_+%_to_other_shocked_enemies_in_presence'] / 100 }); } }
+    if (FU) { S.fulm = true; for (const e of near0(pp, sheet().overgrow.r)) if (e !== d && has(e, 'shock')) { wrathBeam(d.pos, e.pos); hit(e, { ...S, src: 'fulmination' }, { mult: 1 + FU['skill_wrath_aura_shared_damage_+%_to_other_shocked_enemies_in_presence'] / 100 }); } }
     if (!S.src && time < me.chayula?.until && Math.random() * 100 < me.chayula.wither) withers(d, 4);   // its "for 4 seconds"
     // Withering Touch: its chance per 100% of the enemy's ailment threshold dealt as chaos, for its duration
     const WT = !S.src && raw.chaos && S.dmg?.sum?.['withered_on_hit_chance_%_for_every_100%_target_ailment_threshold_dealt_as_chaos_damage'];
@@ -3014,7 +3018,7 @@ export function initScene(el, api) {
   // (KeywordPopups IceFragment)
   function area(c, R, S, o = {}) {
     let n = 0;
-    for (const d of dummies) if (!d.dead && !S.once?.has(d) && dist(d.pos, c) <= R + SIM.body && hit(d, S, o)) { S.once?.add(d); n++; }
+    for (const d of dummies) if (!d.dead && !S.once?.has(d) && dist(d.pos, c) <= R + SIM.body && inSight(c, d.pos) && hit(d, S, o)) { S.once?.add(d); n++; }   // not behind your walls
     if (!o.noTouch) touch(c, R, S);
     return n;
   }
@@ -11946,14 +11950,14 @@ export function initScene(el, api) {
   // larger per boil. note: whose life it takes is not in the data, the scene takes the slain enemy's
   function boils() {
     const S = onS('Blood Boil'), st = S?.dmg?.stats; if (!st) return;
-    for (const d of inside(pp, sheet().overgrow.r)) if ((d.boilAt ??= time) + st.blood_boil_application_interval_ms / 1000 <= time) { d.boilAt = time; d.boils = (d.boils || 0) + 1; d.boilS = S; }
+    for (const d of near0(pp, sheet().overgrow.r)) if ((d.boilAt ??= time) + st.blood_boil_application_interval_ms / 1000 <= time) { d.boilAt = time; d.boils = (d.boils || 0) + 1; d.boilS = S; }
   }
   // Heart of Ice (Permafrost Staff): while it is on, the enemies in your Presence are Chilled as though dealt its cold
   // damage (heart_of_ice.csd), at their ailment threshold. note: its damage's average, and a chill renewed while they stay
   // that ends just after they leave, the scene's
   function heartIce() {
     const S = onS('Heart of Ice'), c = S?.dmg?.hits?.cold, A = S?.dmg?.ail; if (!c) return;
-    for (const d of inside(pp, sheet().overgrow.r)) if (!(d.st.chill > .1)) {
+    for (const d of near0(pp, sheet().overgrow.r)) if (!(d.st.chill > .1)) {
       const mag = Math.min(GC.ChillMaxEffect, GC.ChillEffectMultiplier * (c[0] + c[1]) / 2 * A.chillDamage / Math.max(1, d.stat.ail * awe(d, 'ailment')) * A.chillEffect);
       if (mag >= CHILL_MIN) inflict(d, 'chill', S, 1, null, { dur: .3, mag });
     }
@@ -11962,7 +11966,7 @@ export function initScene(el, api) {
   // most; your hits deal its more damage per stack to it, and from its stacks on they have Culling Strike against it
   const attr = () => onS('Attrition')?.dmg.stats;
   function attrition(dt) {
-    const st = attr(), VK = sheet().vile; if (st || VK) for (const d of inside(pp, sheet().overgrow.r)) if (['rare', 'unique'].includes(d.stat.rarity)) {
+    const st = attr(), VK = sheet().vile; if (st || VK) for (const d of near0(pp, sheet().overgrow.r)) if (['rare', 'unique'].includes(d.stat.rarity)) {
       if (st) d.attr = Math.min(st.skill_attrition_presence_max_seconds, (d.attr || 0) + dt);
       if (VK) d.vile = (d.vile || 0) + dt;   // The Vile Knight: every second ever in your Presence
     }
@@ -11976,7 +11980,7 @@ export function initScene(el, api) {
   const weaken = (d, n, s = WEAK.time) => { weakOf(d); for (let k = 0; k < n; k++) d.weak.push(time + s); d.weak.sort((a, b) => a - b); d.weak.splice(0, d.weak.length - WEAK.max); };
   function malice() {
     const S = onS('Malice'), st = S?.dmg?.stats; if (!st || time - (me.maliceAt ?? -99) < st.critical_chance_against_aura_apply_brittle_every_x_ms / 1000) return;
-    me.maliceAt = time; for (const d of inside(pp, sheet().overgrow.r)) weaken(d, 1, durOf(S));
+    me.maliceAt = time; for (const d of near0(pp, sheet().overgrow.r)) weaken(d, 1, durOf(S));
   }
   // Blood Boil's look (BuffVisuals blood_boil_buff: ritualist/blood_boil blood_boil_debuff.epk, its blistered skin red
   // 1 / 0.04 / 0.03; MiscAnimated BloodBoilNova: blood_mist_explode.pet): the boiling enemy's body blistered red, and where
@@ -12429,7 +12433,7 @@ export function initScene(el, api) {
   function withering(dt) {
     witherOrbs();
     const S = onS('Withering Presence'); if (!S || (me.witherIn = (me.witherIn ?? 0) - dt) > 0) return;
-    me.witherIn = S.dmg.stats.skill_withering_presence_frequency_ms / 1000; for (const d of inside(pp, sheet().overgrow.r)) withers(d, durOf(S));
+    me.witherIn = S.dmg.stats.skill_withering_presence_frequency_ms / 1000; for (const d of near0(pp, sheet().overgrow.r)) withers(d, durOf(S));
   }
   // Withered's look (BuffDefinitions withered: BuffVisuals wither_resistance, its orbs WitherCharge: chargefloat_wither.ao):
   // an orb per stack floating round the enemy's head (chargeWither.pet: a sphere, charge_WitherCore near black, lit
@@ -15359,7 +15363,7 @@ export function initScene(el, api) {
   function poppet() {
     const T = sheet().poppet; if (!T) return;
     me.hh = (me.hh || []).filter(h => !h.poppet);
-    for (const d of inside(pp, sheet().overgrow.r)) { const ids = (d.modKey || '').split(',').filter(Boolean); if (ids.length) me.hh.push({ stats: modStats([ids[Math.floor(rnd(ids.length))]]), until: time + T, poppet: true }); }
+    for (const d of near0(pp, sheet().overgrow.r)) { const ids = (d.modKey || '').split(',').filter(Boolean); if (ids.length) me.hh.push({ stats: modStats([ids[Math.floor(rnd(ids.length))]]), until: time + T, poppet: true }); }
     shC.at = -99;
   }
   // the game's weapon swap: Combo is lost (KeywordPopups Combo), not with Martial Master
@@ -15527,7 +15531,7 @@ export function initScene(el, api) {
         } else if (E.type === 'fire' && P.attack && P.melee && hits && S.dmg) { Object.assign(S, gainAs(S, 'fire', E.pct)); if (spendEmp(E)) empower.splice(k, 1); }
         else if (E.type === 'break' && P.attack && hits) { S.breakAdd = E.n; if (spendEmp(E)) empower.splice(k, 1); }
         else if (E.type === 'echo' && P.attack && P.slams && hits) { S.echo = E.label; S.echoN = E.slam; S.echoX = E.slamX; scProc(); if (spendEmp(E)) empower.splice(k, 1); }   // Seismic Cry: its Slams only
-        else if (E.type === 'repeat' && P[E.flag]) { S.rep = E.n + (S.P.attack && sheet().lioneye && !inside(pp, sheet().overgrow.r).length ? sheet().lioneye : 0); S.repBy = E.label; S.repX = 1 - E.less / 100; S.barrage = E.name === 'Barrage'; empower.splice(k, 1); lengthen(E, S); }
+        else if (E.type === 'repeat' && P[E.flag]) { S.rep = E.n + (S.P.attack && sheet().lioneye && !near0(pp, sheet().overgrow.r).length ? sheet().lioneye : 0); S.repBy = E.label; S.repX = 1 - E.less / 100; S.barrage = E.name === 'Barrage'; empower.splice(k, 1); lengthen(E, S); }
         else if (E.type === 'trisk' && P.spell && api.info(S.g).gem?.types?.includes('Cascadable')) { S.trisk = E; S.at = { x: pp.x, z: pp.z }; S.mult *= E.mult; S.A *= E.area; empower.splice(k, 1); triskBurst(pp);
           lengthen(E, S); say(`${E.label}: ${S.label}`, 'fire'); }
         else if (E.type === 'fate' && !auto && S.name === E.spell) { S.mult *= E.mult; empower.splice(k, 1); say(`${E.label}: ${S.label}`, FATE); fx.glow({ x: pp.x, y: 1.2, z: pp.z }, 2.4, FATE, .6, 2.4); fx.ring(pp, .3, 1.5, FATE, .5); fx.emit(20, { p: { x: pp.x, y: .3, z: pp.z }, r: .4, h: 1.4, up: 1.4, life: .7, size: .14, c: FATE, c2: 'white', k: 1.8, drag: 1.5 }); }
@@ -17626,7 +17630,7 @@ export function initScene(el, api) {
   }
   // your resistances with those of the charms in use
   const meIs = { Archon: () => archonOn() || time < (me.earch || 0) || uarch(), CompanionInPresence: () => inPresence(o => o.companion), Still: () => !walk && !move, Bleeding: () => me.st.bleed > 0, Ignited: () => me.st.ignite > 0,
-    Surrounded: () => inside(pp, SURROUNDED.r * Math.sqrt(1 + (sheet().surrArea || 0) / 100)).length >= SURROUNDED.n + (sheet().surrN || 0), Leeching: () => me.leech.life.left > 0 || me.leech.mana.left > 0, BeenHitRecently: () => time - me.hurt <= RECENT,
+    Surrounded: () => near0(pp, SURROUNDED.r * Math.sqrt(1 + (sheet().surrArea || 0) / 100)).length >= SURROUNDED.n + (sheet().surrN || 0), Leeching: () => me.leech.life.left > 0 || me.leech.mana.left > 0, BeenHitRecently: () => time - me.hurt <= RECENT,
     NotHitRecently: () => time - me.hurt > RECENT, Moving: () => walk || !!move, Sprinting: () => !!me.sprint, Channelling: () => !!(held && base(held.i)?.P.channel || charge),
     HitRecently: () => time - (me.hitAt ?? -99) <= RECENT, HitMeleeRecently: () => time - (me.meleeHit ?? -99) <= RECENT, HaveEnergyShield: () => me.es > 0,
     DodgeRolledRecently: () => time - (me.rollAt ?? -99) <= RECENT, FullLife: () => me.life >= me.maxL, LowLife: lowLife,
@@ -17644,7 +17648,7 @@ export function initScene(el, api) {
     ConsumedFrenzyRecently: () => time - (me.spentAt?.frenzy ?? -99) <= RECENT, ConsumedPowerRecently: () => time - (me.spentAt?.power ?? -99) <= RECENT, ConsumedEnduranceRecently: () => time - (me.spentAt?.endurance ?? -99) <= RECENT,
     ...Object.fromEntries([['chill', 'Chilled'], ['ignite', 'Ignited'], ['shock', 'Shocked']].map(([a, n]) => [n + 'EnemyRecently', () => time - (me.inflAt?.[a] ?? -99) <= RECENT])),
     ...Object.fromEntries(['Ice', 'Ash', 'Thunder', 'Plague', 'Blood'].map(h => [`HeraldOf${h}`, () => !!tog[`Herald of ${h}`]])), MarkRecently: () => used.some(u => u.mark && time - u.t <= RECENT), AllyInPresence: () => inPresence(o => o.minion), ArcaneSurge: () => surge() > 0,
-    RareOrUniqueInPresence: () => inside(pp, sheet().overgrow.r).some(d => ['rare', 'unique'].includes(d.stat.rarity)),
+    RareOrUniqueInPresence: () => near0(pp, sheet().overgrow.r).some(d => ['rare', 'unique'].includes(d.stat.rarity)),
     StunnedEnemyRecently: () => time - (me.inflAt?.stun ?? -99) <= RECENT, ESRechargePast2: () => me.esRech != null && time - me.esRech <= 2,
     AttackedRecently: () => used.some(u => u.attack && time - u.t <= RECENT), CastRecently: () => used.some(u => u.spell && time - u.t <= RECENT), MinionDiedRecently: () => time - (me.minionDiedAt ?? -99) <= RECENT, NotAttackedRecently: () => !used.some(u => u.attack && u.t < time && time - u.t <= RECENT) };
   // the tree's attack / cast speed while you are in a state (calc.js SPEED_WHILE). note: the game adds it to the skill's
@@ -17880,8 +17884,8 @@ export function initScene(el, api) {
     if (sheet().ordained && time - (me.fragAt ?? -9) >= DIVINE.every) { me.fragAt = time; const p = around(pp, sheet().overgrow.r); divine.push({ p, until: time + DIVINE.time, dec: rdFrag(p) }); }
     // Vestige of Darkness: the Bodach manifests every its seconds (faster per Power of the enemies in your Presence, a random
     // delay more), Blinding the enemies in your Presence
-    const WG = sheet().wendigo; if (WG && time >= (me.wendigoAt ?? 0)) { const ins = inside(pp, sheet().overgrow.r); me.wendigoAt = time + WG.every / (1 + WG.faster * ins.reduce((t, d) => t + pow(d), 0) / 100) + Math.random() * WG.rand; for (const d of ins) d.st.blind = Math.max(d.st.blind || 0, BLIND.time); if (ins.length) fx.ring(pp, .3, sheet().overgrow.r, 'curse', .5, { a: .4 }); }
-    if (sheet().auspex && time - (me.auspexAt ?? -9) >= 1) { me.auspexAt = time; for (const d of inside(pp, sheet().overgrow.r)) madness(d); }   // The Auspex: 1 Gruelling Madness each second in your Presence
+    const WG = sheet().wendigo; if (WG && time >= (me.wendigoAt ?? 0)) { const ins = near0(pp, sheet().overgrow.r); me.wendigoAt = time + WG.every / (1 + WG.faster * ins.reduce((t, d) => t + pow(d), 0) / 100) + Math.random() * WG.rand; for (const d of ins) d.st.blind = Math.max(d.st.blind || 0, BLIND.time); if (ins.length) fx.ring(pp, .3, sheet().overgrow.r, 'curse', .5, { a: .4 }); }
+    if (sheet().auspex && time - (me.auspexAt ?? -9) >= 1) { me.auspexAt = time; for (const d of near0(pp, sheet().overgrow.r)) madness(d); }   // The Auspex: 1 Gruelling Madness each second in your Presence
     // The Hammer of Faith: every its interval a random lesser (non-damaging) Shrine's buff for that Shrine's duration (skills.json lesser_shrines)
     const HF = sheet().shrineEvery, LS = SK.lesser_shrines || [];
     if (HF && LS.length && time - (me.shrineAt ?? -99) >= HF) { me.shrineAt = time; const r = LS[Math.floor(Math.random() * LS.length)]; me.shrineBuff = { stats: r.stats, until: time + r.duration }; setBuff({ label: tn(r), c: css('gold'), s: r.duration }); shC.at = -99; }
@@ -17934,7 +17938,7 @@ export function initScene(el, api) {
     if (sheet().smoke && !walk && !move) for (const d of inside(pp, sheet().smoke)) d.st.blind = Math.max(d.st.blind || 0, .2);
     // Dread Banner's flask charges, Alchemist's Boon's while it is on
     const FC = banner('flask_charge_per_min') + (onS("Alchemist's Boon")?.dmg.stats.skill_alchemists_boon_generate_x_charges_for_any_flask_per_minute || 0); const GN = sheet().chargeGen || [];
-    const RG2 = sheet().griefIgnite; if (RG2 && time - (me.griefAt ?? -9) >= 1) { me.griefAt = time; const X = thornX({ hits: {} }, 'Radiant Grief'); for (const d of inside(pp, sheet().overgrow.r)) inflict(d, 'ignite', X, 1, { fire: RG2 }, {}); }   // Radiant Grief: enemies in your Presence Ignited as though dealt its base fire damage (note: once a second here)
+    const RG2 = sheet().griefIgnite; if (RG2 && time - (me.griefAt ?? -9) >= 1) { me.griefAt = time; const X = thornX({ hits: {} }, 'Radiant Grief'); for (const d of near0(pp, sheet().overgrow.r)) inflict(d, 'ignite', X, 1, { fire: RG2 }, {}); }   // Radiant Grief: enemies in your Presence Ignited as though dealt its base fire damage (note: once a second here)
     const FD = shrineOn()?.generate_x_charges_for_any_flask_per_minute || 0, OC = oasisAt()?.ch || 0;   // a monster's aura draining them; Navira's Oasis' for life and mana flasks
     flasks().forEach((f, n) => { const g = FC + FD + (GN[n] || 0) + (f?.regen || 0) + (n < 2 ? OC : 0); if (f && g) me.fl[n] = Math.max(0, Math.min(f.max, flaskLeft(n) + g / 60 * dt)); });   // with the tree's per flask, a flask's own (Sanguis Heroum)
     if (GN[2]) charms().forEach((f, n) => { if (f) me.cc[n] = Math.min(f.max, charmLeft(n) + GN[2] / 60 * dt); });   // and per charm
@@ -18005,7 +18009,7 @@ export function initScene(el, api) {
     if (c.shockTrail && (walk || move) && time - (me.wakeAt ?? -9) >= .5) { me.wakeAt = time; ground('shocked', { x: pp.x, z: pp.z }, .8, 8, { el: 'lightning', els: ['lightning'], ail: ['shock'], src: 'ground', label: 'Wake of Destruction' }); }   // Wake of Destruction: Shocked Ground while moving, 8 s (note: its radius is not in the data: Birth of Fury's here)
     if (c.divinity) me.div = Math.min(c.divinity, (me.div ?? c.divinity) + c.divinity * .25 * dt);   // Divinity regenerates 25% a second (KeywordPopups Divinity)
     if (c.regrow) me.regrow = Math.min(c.regrow.max, (me.regrow || 0) + c.regrow.gain * dt);   // Dustbloom: Fragile Regrowth a second, up to its most
-    if (c.bloodPrice) for (const d of inside(pp, c.overgrow.r)) d.life = Math.min(d.life, d.max * (1 - c.bloodPrice / 100));   // Blood Price: enemies in your Presence keep that share reserved
+    if (c.bloodPrice) for (const d of near0(pp, c.overgrow.r)) d.life = Math.min(d.life, d.max * (1 - c.bloodPrice / 100));   // Blood Price: enemies in your Presence keep that share reserved
     if (c.diadem && time - (me.diademAt ?? -9) >= 3) { const d = corpseAt(pp, c.overgrow.r); if (d) { me.diademAt = time; eat(d, 'blood'); me.life = Math.min(L, me.life + L * c.diadem / 100); } }   // The Devouring Diadem (note: "nearby" is not in the game's data: your Presence here)
     // leech recovers at its rate and is removed when the pool is full (Life Leech III's life leech is not)
     for (const [r, top] of [['life', RL], ['mana', c.mana || 0]]) {

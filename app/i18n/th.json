@@ -1070,7 +1070,7 @@
  "Remove walls": "นำกำแพงออก",
  "Drag on the ground to draw a wall and right-click one to remove it. Walls stop you, the enemies and projectiles; a projectile that can Chain from terrain bounces off them. Your walls and the enemies you place are kept for next time.": "ลากบนพื้นเพื่อวาดกำแพง และคลิกขวาที่กำแพงเพื่อนำออก กำแพงหยุดตัวคุณ ศัตรู และโพรเจกไทล์ โพรเจกไทล์ที่ชิ่งจากพื้นผิวได้จะเด้งออกจากกำแพง กำแพงและศัตรูที่คุณวางจะถูกเก็บไว้สำหรับครั้งถัดไป",
  "Drag on the ground: draw a wall · Right-click a wall: remove it · Esc: stop drawing": "ลากบนพื้น: วาดกำแพง · คลิกขวาที่กำแพง: นำออก · Esc: หยุดวาด",
- "Collision and hit detection: enemies are circles on flat ground. Your walls stop bodies and projectiles; areas, beams and chains go through them, and there is no line of sight.": "การชนและการตรวจจับการโจมตี: ศัตรูเป็นวงกลมบนพื้นราบ กำแพงของคุณหยุดร่างกายและโพรเจกไทล์ แต่พื้นที่ ลำแสง และการชิ่งผ่านไปได้ และไม่มีแนวสายตา",
  "Dungeon name": "ชื่อดันเจียน",
- "Save this dungeon": "บันทึกดันเจียนนี้"
+ "Save this dungeon": "บันทึกดันเจียนนี้",
+ "Collision and hit detection: enemies are circles on flat ground. Your walls stop bodies, projectiles and areas; beams and chains go through them, as do your Presence and Surrounded.": "การชนและการตรวจจับการโจมตี: ศัตรูเป็นวงกลมบนพื้นราบ กำแพงของคุณหยุดร่างกาย โพรเจกไทล์ และพื้นที่ แต่ลำแสงและการชิ่งผ่านไปได้ เช่นเดียวกับระยะปรากฏกายและการถูกล้อมรอบ"
 }
