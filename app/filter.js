@@ -19,6 +19,7 @@ const NUMS = [['ItemLevel', 'Item level'], ['AreaLevel', 'Area level'], ['Qualit
 const newRule = () => ({ on: true, show: true, classes: [], bases: [], rarity: [], min: {}, max: {}, text: '', border: '', bg: '', size: '',
   sound: '', volume: 300, effect: '', temp: false, icon: null });
 const S = { name: 'Exilewright', rest: true, rules: [], ...stored(KEY) };
+S.rules.forEach(r => r.max ||= {});   // rules saved before "at most"
 const save = () => put(KEY, S);
 
 const rgb = hex => [1, 3, 5].map(i => parseInt(hex.slice(i, i + 2), 16)).join(' ') + ' 255';
@@ -32,7 +33,7 @@ export function filterText({ name, rules, rest }) {
     if (r.classes.length) out.push(`\tClass == ${r.classes.map(q).join(' ')}`);
     if (r.bases.length) out.push(`\tBaseType == ${r.bases.map(q).join(' ')}`);
     if (r.rarity.length) out.push(`\tRarity ${r.rarity.join(' ')}`);
-    for (const [k] of NUMS) for (const [w, op] of [['min', '>='], ['max', '<=']]) if (r[w]?.[k] != null && r[w][k] !== '') out.push(`\t${k} ${op} ${+r[w][k]}`);
+    for (const [k] of NUMS) for (const [w, op] of [['min', '>='], ['max', '<=']]) if (r[w][k] != null && r[w][k] !== '') out.push(`\t${k} ${op} ${+r[w][k]}`);
     if (r.size) out.push(`\tSetFontSize ${r.size}`);
     if (r.text) out.push(`\tSetTextColor ${rgb(r.text)}`);
     if (r.border) out.push(`\tSetBorderColor ${rgb(r.border)}`);
@@ -56,7 +57,7 @@ export function parseFilter(text) {
   for (const raw of text.split(/\r?\n/)) {
     const line = raw.replace(/#.*$/, '').trim(); if (!line) continue;
     const [k, ...a] = words(line);
-    if (/^(Show|Hide)$/.test(k)) { r = { ...newRule(), min: {}, max: {}, show: k === 'Show' }; rules.push(r); bare = true; continue; }
+    if (/^(Show|Hide)$/.test(k)) { r = { ...newRule(), show: k === 'Show' }; rules.push(r); bare = true; continue; }
     if (!/^\s/.test(raw)) { r = null; skipped++; continue; }   // another kind of block (its heading is not indented)
     if (!r) { skipped++; continue; }
     bare = false;
@@ -120,7 +121,7 @@ export function initFilter(el) {
       <div class="optrow"><span class="fk">${t('Base type')}</span>${r.bases.map((b, j) => chip('bases', j, baseName(b))).join('')}
         <input data-add="bases" list="fb${i}" placeholder="${t('Type a name and press Enter')}"><datalist id="fb${i}">${pick.map(b => `<option value="${esc(shown(b))}">`).join('')}</datalist></div>
       <div class="optrow"><span class="fk">${t('Rarity')}</span>${RARITIES.map(x => `<label><input type="checkbox" data-rar="${x}"${r.rarity.includes(x) ? ' checked' : ''}> ${t(x)}</label>`).join('')}</div>
-      <div class="optrow">${NUMS.map(([k, l]) => `<label>${t(l)} ≥ <input type="number" min="0" max="100" data-min="${k}" value="${r.min[k] ?? ''}"> ≤ <input type="number" min="0" max="100" data-max="${k}" value="${r.max?.[k] ?? ''}"></label>`).join('')}</div>
+      <div class="optrow">${NUMS.map(([k, l]) => `<label>${t(l)} ≥ <input type="number" min="0" max="100" data-min="${k}" value="${r.min[k] ?? ''}"> ≤ <input type="number" min="0" max="100" data-max="${k}" value="${r.max[k] ?? ''}"></label>`).join('')}</div>
       <div class="optrow"><span class="fk">${t('Look')}</span>${colour('text', r)}${colour('border', r)}${colour('bg', r)}
         <label>${t('Text size')} <input type="number" min="18" max="45" data-f="size" value="${r.size}" placeholder="32"></label></div>
       <div class="optrow"><span class="fk">${t('Drop')}</span>
@@ -194,7 +195,7 @@ export function initFilter(el) {
     else if (ds.add === 'bases') return;
     else if (ds.rar) r.rarity = RARITIES.filter(k => k === ds.rar ? x.checked : r.rarity.includes(k));
     else if (ds.min) r.min[ds.min] = x.value;
-    else if (ds.max) (r.max ||= {})[ds.max] = x.value;
+    else if (ds.max) r.max[ds.max] = x.value;
     else if (ds.use) r[ds.use] = x.checked ? x.parentElement.querySelector('input[type=color]').value : '';
     else if (ds.icon) r.icon = ds.icon === 'size' ? (x.value === '' ? null : { colour: 'White', shape: 'Circle', ...r.icon, size: +x.value }) : { ...r.icon, [ds.icon]: x.value };
     else if (ds.f) r[ds.f] = x.type === 'checkbox' ? x.checked : ds.f === 'show' ? x.value === '1' : x.type === 'number' ? (x.value === '' ? '' : +x.value) : x.value;
