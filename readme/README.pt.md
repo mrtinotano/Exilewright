@@ -38,7 +38,7 @@
 </p>
 
 <p align="center">
-  <img src="../site/media/sim.webp" width="860" alt="O simulador: uma build de Centelha contra um grupo de monstros">
+  <img src="../site/media/sim.webp" width="860" alt="O simulador: um grupo avança e encontra Parede de Fogo, Cometa e Nova Glacial">
 </p>
 
 ## Destaques

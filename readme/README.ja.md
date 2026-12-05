@@ -38,7 +38,7 @@
 </p>
 
 <p align="center">
-  <img src="../site/media/sim.webp" width="860" alt="シミュレーター：スパークのビルドとモンスターの群れ">
+  <img src="../site/media/sim.webp" width="860" alt="シミュレーター：突進してくるモンスターの群れにフレイムウォール、コメット、アイスノヴァ">
 </p>
 
 ## ハイライト

@@ -38,7 +38,7 @@
 </p>
 
 <p align="center">
-  <img src="site/media/sim.webp" width="860" alt="The simulator: a Spark build against a pack of monsters">
+  <img src="site/media/sim.webp" width="860" alt="The simulator: a pack charges in and meets Flame Wall, Comet and Ice Nova">
 </p>
 
 ## Highlights

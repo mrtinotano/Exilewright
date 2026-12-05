@@ -38,7 +38,7 @@
 </p>
 
 <p align="center">
-  <img src="../site/media/sim.webp" width="860" alt="El simulador: una build de Chispa contra una manada de monstruos">
+  <img src="../site/media/sim.webp" width="860" alt="El simulador: una manada carga contra ti y se topa con Muro de fuego, Cometa y Nova de hielo">
 </p>
 
 ## Destacados

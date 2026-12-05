@@ -38,7 +38,7 @@
 </p>
 
 <p align="center">
-  <img src="../site/media/sim.webp" width="860" alt="Le simulateur : un build Étincelle face à un groupe de monstres">
+  <img src="../site/media/sim.webp" width="860" alt="Le simulateur : un groupe charge et se heurte à Mur de flammes, Comète et Nova de glace">
 </p>
 
 ## Points forts

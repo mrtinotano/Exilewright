@@ -38,7 +38,7 @@
 </p>
 
 <p align="center">
-  <img src="../site/media/sim.webp" width="860" alt="模擬器：電球 build 對抗一群怪物">
+  <img src="../site/media/sim.webp" width="860" alt="模擬器：衝來的怪物群遭遇烈焰之牆、彗星與冰霜新星">
 </p>
 
 ## 亮點

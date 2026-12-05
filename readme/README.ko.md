@@ -38,7 +38,7 @@
 </p>
 
 <p align="center">
-  <img src="../site/media/sim.webp" width="860" alt="시뮬레이터: 몬스터 무리를 상대하는 전기불꽃 빌드">
+  <img src="../site/media/sim.webp" width="860" alt="시뮬레이터: 돌진하는 몬스터 무리에 화염 벽, 혜성, 얼음 폭발">
 </p>
 
 ## 주요 기능

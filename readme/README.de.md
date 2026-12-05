@@ -38,7 +38,7 @@
 </p>
 
 <p align="center">
-  <img src="../site/media/sim.webp" width="860" alt="Der Simulator: ein Funken-Build gegen eine Monstergruppe">
+  <img src="../site/media/sim.webp" width="860" alt="Der Simulator: eine Monstergruppe stürmt heran und trifft auf Feuermauer, Komet und Eisnova">
 </p>
 
 ## Highlights
