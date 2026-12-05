@@ -10,7 +10,9 @@
 #     Unarmed_Melee_Attack_Punch_A Unarmed_Melee_Attack_Punch_B Spellcast_Shoot Spellcast_Raise Spellcast_Long Cheer
 #   Rig_Medium_CombatRanged.glb (KayKit Character Animations 1.1): Ranged_Bow_Release@0-20+Ranged_Bow_Draw@9-30
 #     Ranged_Bow_Release_Up@0-29+Ranged_Bow_Draw_Up@8-30
-#   Rig_Medium_CombatMelee.glb (KayKit Character Animations 1.1): Melee_Dualwield_Attack_Slice
+#   Rig_Medium_CombatMelee.glb (KayKit Character Animations 1.1): Melee_Dualwield_Attack_Slice Melee_Unarmed_Idle Melee_2H_Idle
+#   Rig_Medium_General.glb (KayKit Character Animations 1.1): Idle_A
+#   Rig_Medium_CombatRanged.glb: Ranged_Bow_Idle
 import sys, os, json, struct, math
 src, dst, want = sys.argv[1], sys.argv[2], sys.argv[3:]
 d = open(src, 'rb').read()
@@ -119,7 +121,7 @@ for spec in want:   # A+B: A to its cut, then B from its own, where it stands as
     for (_, A, _, a1), (_, B, b0, b1) in zip(parts, parts[1:]):
         print('  seam: the joints differ by up to %.0f degrees' % ang(A[a1][0], B[b0][0]))
         F += [([lerp(x, y, sm(i / (FADE + 1)), True) for x, y in zip(A[a1 + i][0], B[b0 + i][0])], lerp(A[a1 + i][1], B[b0 + i][1], sm(i / (FADE + 1)))) for i in range(1, FADE + 1)] + B[b0 + FADE + 1:b1 + 1]
-    if 'Bow' in name:
+    if 'Release' in name:   # a shot: the bow in the plane of the shot
         h = world(F[0][0], 'haL'); assert abs(rot(h, (0, -1, 0))[0]) < .05 and abs(rot(h, (0, 0, 1))[0]) < .05, 'the bow is not in the plane of the shot'
         print('  ends as it starts within %.0f degrees' % ang(F[0][0], F[-1][0]))
     out['clips'][name] = {'q': [x for q, _ in F for j in q for x in r3(j)], 'p': [x for _, p in F for x in r3(p)]}
