@@ -10719,6 +10719,7 @@ export function initScene(el, api) {
       if (S.name === 'Resonating Shield') return rshDrum(S);
       const half = coneHalf(S), R = S.R || meleeR(S), c = S.from, a0 = Math.atan2(S.dz, S.dx), ch = S.P.channel;
       if (S.dmg?.stats?.incinerate_maximum_fuel) incLook(S, R, half);
+      else if (S.name === 'Wind Blast') wbGust(c, S.dx, S.dz, R, half);
       else {
         if (!S.own) fx.sector(c, S.dx, S.dz, R, half, S.el, ch ? .22 : .35, { grow: !ch, a: ch ? .2 : .7 });   // own: the skill draws its own look
         if (!S.own) fx.emit(ch ? 7 : 24, { p: { x: c.x + S.dx * .8, y: 1, z: c.z + S.dz * .8 }, dir: V(S.dx * R * 2.2, .2, S.dz * R * 2.2), v: R * half * 1.1, life: .42, size: .32, c: S.el, c2: 'white', drag: .9 });
@@ -11119,6 +11120,30 @@ export function initScene(el, api) {
     },
   };
   K.cone = K.sweep;
+  // Wind Blast (monk_galestrike: galestrike_path.ao, galestrike_bullet.ao / .pet; its tutorial video): its gust runs from
+  // you to the end of its cone over 0.6 s (the path's bullet): a sphere of wind for 1 s (galeBlast, its emission 0.25 /
+  // 0.24 / 0.21), its edge for 1.4 s (galeEdge 0.3 / 0.28 / 0.26) and a blur for 1.5 s (galeBlur 0.35 / 0.32 / 0.26),
+  // three trails of wind over the ground for 1.8 s (galeStrike_WindGrd.trl: left, middle and right; windTrail_Grd 0.15 /
+  // 0.14 / 0.13), dust (smokeBlast, smokeRing 0.28 / 0.29 / 0.3), rocks thrown for 7-9 s, a mark on the ground for 20 s
+  // and the screen shaking for 0.25 s. note: from the video the gust a greyish-brown smear of dust widening to the cone's
+  // width, gone in about a second; the counts, sizes, the dust's life and the mark's look are the scene's; its hits land
+  // together, not as the gust reaches them; its cone's angle is the scene's (the data gives only its length); the
+  // knockback is not simulated
+  const WBL = { blast: 0x89867e, blur: 0xa0998b, trail: 0x6c6965, smoke: 0x909395 };
+  function wbGust(c, dx, dz, R, half) {
+    const px = -dz, pz = dx, w = Math.tan(half), n = 12;
+    shake = Math.max(shake, .25);
+    for (let i = 1; i <= n; i++) later(i * .6 / n, () => {
+      const d = R * i / n, q = { x: c.x + dx * d, y: .6, z: c.z + dz * d }, r = Math.max(.4, d * w);
+      if (i % 2 === 0) fx.disc(q, r * .7, WBL.blur, .8, { tex: 'patch', a: .2, k: .8, y: .3, spin: .5 });
+      fx.emit(1 + r, { p: q, r: r * .6, dir: V(dx * 3, .1, dz * 3), v: .15, up: .2, life: rnd(.6, 1.2), size: .7, grow: 1.6, c: WBL.blur, smoke: true, a: .25, drag: 2 });
+      if (i % 3 === 0) fx.emit(1 + r / 2, { p: q, r: r * .6, dir: V(dx * 4, 0, dz * 4), v: .1, life: rnd(1, 1.5), size: .9, grow: 1.4, c: WBL.blast, smoke: true, a: .2, drag: 2 });
+      for (const j of [-1, 0, 1]) fx.emit(1, { p: { x: q.x + px * j * r * .7, y: .1, z: q.z + pz * j * r * .7 }, r: .1, v: .2, life: 1.8, size: .35, grow: 1.5, c: WBL.trail, smoke: true, a: .35, drag: 2 });
+      if (i === n) fx.emit(5, { p: q, r: r * .6, v: .2, up: .3, life: rnd(2, 4), size: .9, grow: 1.6, c: WBL.smoke, smoke: true, a: .12, drag: 1 });
+    });
+    fx.emit(10, { p: { x: c.x + dx * 1.5, y: .3, z: c.z + dz * 1.5 }, r: .4, dir: V(dx * R * .6, 1, dz * R * .6), v: 1.5, up: 1.5, life: rnd(7, 9), size: .07, c: 'dust', k: 1, g: 9, drag: 1 });
+    const m = fx.decal({ x: c.x + dx * R * .45, z: c.z + dz * R * .45 }, R * .35, 'patch', WBL.trail, { dark: true, a: .2 }); later(20, () => m.remove());
+  }
   K.herald = K.aura = K.meta = K.minion = K.field = K.toggle;
   // Spear of Solaris (solaris_spear.atl, spear_solarisspear; its tutorial video). You jump backwards over its use (its move
   // from 0 to 2 s; how far is not in the data: 1 m, its video) and at its contact (0.937 s of its 2) throw your spear up
