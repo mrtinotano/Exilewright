@@ -7466,7 +7466,7 @@ export function initScene(el, api) {
   }
   function minionOpts(S) {
     const k = S.name;
-    return k === 'Supporting Fire' ? SF_OPTS : k === 'Spirit Vessel' ? svOpts(S) : k === 'Azmerian Wolf' ? { look: wolfLook() } : k === 'Wolf Pack' ? { look: wolfLook(WOLFC, 1.2, wolfIn) } : k === 'Summon Infernal Hound' ? { look: houndLook() } : k === 'Cackling Companions' ? { look: hyenaLook(S) } : k === 'Manifest Weapon' ? { look: mwLook(S) } : k === 'Mist Raven' ? { look: ravenLook(S) } : k === 'Rhoa Mount' ? { look: rhoaLook() } : k === 'Skeletal Arsonist' ? { bomb: arsBomb } : k === 'Skeletal Brute' ? { brute: true } : k === 'Skeletal Cleric' ? { idle: true } : k === 'Skeletal Frost Mage' ? { bomb: fmShard } : k === 'Skeletal Storm Mage' ? { chains: djScale(monSkill('ArcSkeletonMageMinion').sets[0], 'number_of_chains', S.dmg.stats), arc: true } : {};
+    return k === 'Supporting Fire' ? SF_OPTS : k === 'Spirit Vessel' ? svOpts(S) : k === 'Azmerian Wolf' ? { look: wolfLook() } : k === 'Wolf Pack' ? { look: wolfLook(WOLFC, 1.2, wolfIn) } : k === 'Summon Infernal Hound' ? { look: houndLook() } : k === 'Cackling Companions' ? { look: hyenaLook(S) } : k === 'Manifest Weapon' ? { look: mwLook(S) } : k === 'Mist Raven' ? { look: ravenLook(S) } : k === 'Rhoa Mount' ? { look: rhoaLook() } : k === 'Wild Protector' ? wbsOpts() : k === 'Skeletal Arsonist' ? { bomb: arsBomb } : k === 'Skeletal Brute' ? { brute: true } : k === 'Skeletal Cleric' ? { idle: true } : k === 'Skeletal Frost Mage' ? { bomb: fmShard } : k === 'Skeletal Storm Mage' ? { chains: djScale(monSkill('ArcSkeletonMageMinion').sets[0], 'number_of_chains', S.dmg.stats), arc: true } : {};
   }
   // Skeletal Storm Mage (its text, its monster's skills: monsters.json). Each Mage casts Arc: lightning to the enemy,
   // Chaining on to its number of others (chain, Arc's look). Used again while they are out, the gem Commands the Mage
@@ -15908,6 +15908,105 @@ export function initScene(el, api) {
       },
       hit() { peck = 1; },
       end(e) { player.ride(0); rhoaFade(e.pos); } };
+  }
+  // Wild Protector (Spirit Walker; its text, its monster CompanionBearPlayerSummoned "Wild Bear Spirit", its skills in
+  // monsters.json and GrantedEffectStatSets): the Bear Spirit mauls (CompanionBearMaul: 5% of its damage dealt as Armour
+  // Break, its paw's reach 2.05 m, its contact 0.428 s in) and, off their cooldowns, Roars (CompanionBearWarcry, 12 s: at
+  // 0.552 s the enemies within its 6 m Intimidated for 8 s, no damage), Leaps at its target (CompanionBearLeap, 8 s: off
+  // the ground at 0.367 s, landing at 0.75 s, the enemies within its 3 m hit and Maimed) and Slams (CompanionBearSlam,
+  // 5 s: at its standing slam's contact, 0.731 s, the enemies within its 2.5 m hit, 50% of the damage Leeched as its own
+  // life, over a second: keywords.json Leech). Its look (bearcompanion.ot: wildspirit_skin_01.epk, wildwisps_body_01.pet,
+  // its fade in and out over 2 s; bearslam.pet): a see-through violet spirit (its SSS 0.11 / 0.09 / 0.15; its colour its
+  // icon's, wildspeakerbearskill: its middle 136 / 75 / 157, its lightest 226 / 169 / 237) with wisps drifting off
+  // it for 1-2 s and ribbons of energy for 0.55-1.15 s; its slam and landing a burst for 0.2 s, rings for 0.5 s and 2 s, a
+  // shockwave for 0.35 s and a wave over the ground for 0.8 s, dirt for 0.5-1.3 s, smoke for 1.5-2.5 s (0.22), sprites
+  // for 1.3-2.3 s, leaves for 1-3 s, rocks for 2-4 s and a mark for 4 s. note: its body is the scene's, a bear of simple
+  // shapes about 2.7 m long (no model of it here); it leaps from within 6 m, it lands 1.4 m short of its target, its
+  // slam 1.4 m before it (its paws), and its roar's look, its jump's height, the order of its skills (roar, leap, slam, maul) and its fading out (a puff as it goes) are
+  // the scene's; its Leech counts the life its hits took; the knockback is not simulated; the sprites are its spirit's
+  // colour and the leaves green (their materials have none); the counts and sizes are the scene's
+  const WBS = { body: 0x884b9d, wisp: 0xe2a9ed, smoke: 0x383838, dirt: 0x5a4f44, leaf: 0x6f9a3c, a: .6, fade: 2, stride: 2.6,
+    maul: 2.05, maulAt: .428, brk: 5, leap: 6, up: .367, land: .75, jump: 1.2, slamAt: .731, ahead: 1.4, leech: .5, roarAt: .552, intim: 8 };
+  function wbsFade(p) {
+    const q = { x: p.x, y: 1, z: p.z };
+    fx.glow(q, 1.4, WBS.body, WBS.fade, 1.2);
+    fx.emit(24, { p: q, r: .8, h: .8, v: .3, up: .6, life: rnd(1, 2), size: .05, c: WBS.wisp, c2: 'white', k: 2.4, drag: 1 });
+  }
+  function wbsSlam(c, R) {
+    const q = { x: c.x, y: .3, z: c.z };
+    fx.ball(q, R * .4, WBS.body, .2, .6); fx.ring(c, .2, R, WBS.body, .5, { a: .8, k: 2.2 }); fx.ring(c, .2, R * 1.1, WBS.body, 2, { a: .2 });
+    fx.disc(c, R, WBS.body, .35, { a: .5 }); fx.ring(c, R * .3, R * 1.2, WBS.dirt, .8, { a: .4 });
+    fx.emit(12, { p: q, r: R * .4, v: 2, up: 2, life: rnd(.5, 1.3), size: .2, grow: 1.4, c: WBS.dirt, smoke: true, a: .5, g: 4, drag: 1 });
+    fx.emit(10, { p: q, r: R * .5, v: .8, up: .4, life: rnd(1.5, 2.5), size: .6, grow: 1.8, c: WBS.smoke, smoke: true, a: .35, drag: 1.2 });
+    fx.emit(16, { p: q, r: R * .4, v: 1.2, up: 1.4, life: rnd(1.3, 2.3), size: .05, c: WBS.wisp, c2: 'white', k: 2.4, drag: 1 });
+    fx.emit(10, { p: { x: c.x, y: .5, z: c.z }, r: R * .4, v: 1.5, up: 2, life: rnd(1, 3), size: .07, c: WBS.leaf, k: 1, g: 2, drag: 2 });
+    fx.shatter(c, { n: 8, c: WBS.dirt, e: 0, life: [2, 4] });
+    const D = fx.decal(c, R * .6, 'patch', 0x000000, { dark: true, a: .4 }); later(4, () => D.remove());
+    shake = Math.max(shake, .08);
+  }
+  function wbsRoar(c, R) {
+    fx.ring(c, .5, R, WBS.body, .55, { a: .6, k: 2.4 }); fx.ring(c, .3, R * .7, 'white', .4, { a: .3 });
+    fx.emit(20, { p: { x: c.x, y: 1.2, z: c.z }, r: .5, v: R, up: .3, life: rnd(1.3, 2.3) * .5, size: .05, c: WBS.wisp, c2: 'white', k: 2.4, drag: 1.5 });
+    shake = Math.max(shake, .06);
+  }
+  function bearLook() {
+    let g, legs, head, last, phase = 0, born = 0, act = null;
+    const mat = new THREE.MeshStandardMaterial({ color: WBS.body, emissive: WBS.body, emissiveIntensity: .35, roughness: .8, transparent: true, opacity: 0, depthWrite: false });
+    return {
+      start(f, p) {
+        f.group.children.forEach(c => { c.visible = false; }); born = time; wbsFade(p);
+        const mesh = (geo, x, y, z, par = g) => { const o = new THREE.Mesh(geo, mat); o.position.set(x, y, z); par.add(o); return o; };
+        g = new THREE.Group(); f.group.add(g);
+        mesh(new THREE.SphereGeometry(.5, 16, 12), 0, .95, -.15).scale.set(1.05, 1, 1.7);   // its body
+        mesh(new THREE.SphereGeometry(.45, 14, 10), 0, 1.1, .45).scale.set(1.1, 1.05, 1.1);   // the hump of its shoulders
+        head = new THREE.Group(); head.position.set(0, 1.05, 1.15); g.add(head);
+        mesh(new THREE.SphereGeometry(.22, 10, 8), 0, 1.08, .9).scale.set(1, 1, 1.3);   // its neck
+        mesh(new THREE.SphereGeometry(.3, 14, 10), 0, 0, 0, head).scale.set(1, .9, 1.1);
+        mesh(new THREE.SphereGeometry(.15, 10, 8), 0, -.08, .32, head).scale.set(.9, .75, 1.6);   // its snout
+        for (const x of [-.2, .2]) mesh(new THREE.SphereGeometry(.08, 8, 6), x, .25, -.05, head);   // its ears
+        legs = [[-.35, .55], [.35, .55], [-.35, -.6], [.35, -.6]].map(([x, z]) => { const L = new THREE.Group(); L.position.set(x, .8, z); g.add(L); mesh(new THREE.CylinderGeometry(.17, .14, .8, 10), 0, -.4, 0, L); return L; });
+      },
+      tick(dt, e) {
+        if (!g) return;
+        const a = Math.min(1, (time - born) / WBS.fade); mat.opacity = WBS.a * a;
+        const v = last ? dist(e.pos, last) / Math.max(dt, 1e-4) : 0; last = { x: e.pos.x, z: e.pos.z };
+        const w = e.air ? 0 : Math.min(1, v / 2); phase += dt * v / WBS.stride * TAU;
+        legs.forEach((L, i) => { L.rotation.x = Math.sin(phase + (i === 0 || i === 3 ? 0 : Math.PI)) * .5 * w; });
+        const s = act ? time - act.at : 0; let rear = 0, lunge = 0, lift = 0;
+        if (act?.k === 'maul') lunge = Math.sin(Math.min(1, s / (WBS.maulAt * 1.4)) * Math.PI);
+        if (act?.k === 'slam') rear = s < WBS.slamAt ? Math.sin(s / WBS.slamAt * Math.PI / 2) : Math.max(0, 1 - (s - WBS.slamAt) / .12);
+        if (act?.k === 'roar') lift = Math.sin(Math.min(1, s / act.len) * Math.PI);
+        if (act && s > act.len) act = null;
+        g.rotation.x = -rear * .8; g.position.set(0, (e.air || 0) + rear * .45 + Math.abs(Math.sin(phase)) * .05 * w, lunge * .35);
+        head.rotation.x = -lift * .7 + lunge * .3;
+        if (Math.random() < dt * 12 * a) fx.emit(1, { p: { x: e.pos.x, y: rnd(.6, 1.5), z: e.pos.z }, r: .7, v: .15, up: .4, life: rnd(1, 2), size: .05, c: WBS.wisp, c2: 'white', k: 2.4, drag: 1 });
+        if (Math.random() < dt * 5 * a) { const q = V(e.pos.x + rnd(-.5, .5), rnd(.6, 1.4), e.pos.z + rnd(-.5, .5)); fx.streak(q, V(q.x + rnd(-.3, .3), q.y + rnd(.3, .6), q.z + rnd(-.3, .3)), WBS.body, rnd(.55, 1.15), .015, .5); }
+      },
+      act(k, len) { act = { k, at: time, len }; },
+      end(e) { wbsFade(e.pos); } };
+  }
+  function wbsOpts() {
+    const look = bearLook(), cd = { roar: 0, leap: 0, slam: 0 }, sk = n => monSkill('CompanionBear' + n), R = n => sk(n).sets[0].const.active_skill_base_area_of_effect_radius / 10, ready = k => time >= cd[k];
+    return { look, get reach() { return ready('leap') ? WBS.leap : WBS.maul; },
+      bomb(e, d, MX) {
+        const k = dist(e.pos, d.pos), go = (key, n, len = sk(n).cast) => { cd[key] = time + sk(n).cooldown; e.holdT = time + len; look.act(key, len); return len; };
+        if (ready('roar')) { later(WBS.roarAt, () => { if (e.dead) return; wbsRoar(e.pos, R('Warcry')); for (const t of inside(e.pos, R('Warcry'))) t.intim = Math.max(t.intim || 0, time + WBS.intim); }); return go('roar', 'Warcry'); }
+        if (k > WBS.maul + .01 && ready('leap')) {
+          const a = { x: e.pos.x, z: e.pos.z }, to = { x: d.pos.x - (d.pos.x - a.x) / k * WBS.ahead, z: d.pos.z - (d.pos.z - a.z) / k * WBS.ahead };
+          thing(new THREE.Group(), WBS.land, { tick: (dt, x) => { const f = Math.min(1, Math.max(0, (x.s - WBS.up) / (WBS.land - WBS.up))); e.pos.x = a.x + (to.x - a.x) * f; e.pos.z = a.z + (to.z - a.z) * f; e.air = Math.sin(f * Math.PI) * WBS.jump; } });
+          later(WBS.land, () => { e.air = 0; if (e.dead) return; e.pos.x = to.x; e.pos.z = to.z; const c = { x: d.pos.x, z: d.pos.z }; wbsSlam(c, R('Leap')); for (const t of inside(c, R('Leap'))) { hit(t, MX); if (!t.dead) inflict(t, 'maim', MX, 1, null, { dur: MAIM.time }); } });
+          return go('leap', 'Leap');
+        }
+        if (k > WBS.maul + .01) return 0;
+        if (ready('slam')) {
+          later(WBS.slamAt, () => { if (e.dead) return; const y = e.fig.group.rotation.y, c = { x: e.pos.x + Math.sin(y) * WBS.ahead, z: e.pos.z + Math.cos(y) * WBS.ahead }; let n = 0;
+            wbsSlam(c, R('Slam')); for (const t of inside(c, R('Slam'))) { const l0 = t.life; hit(t, MX); n += Math.max(0, l0 - t.life); }
+            if (n && e.rc) e.rc.push({ left: n * WBS.leech, rate: n * WBS.leech }); });
+          return go('slam', 'Slam');
+        }
+        look.act('maul', WBS.maulAt * 1.4); later(WBS.maulAt, () => { if (!e.dead && !d.dead) hit(d, { ...MX, breakPct: WBS.brk }); });
+        return 0;
+      } };
   }
   const mountable = S => { const T = api.info(S.g).gem?.types || []; return T.includes('Bow') || T.includes('UsableWhileMounted'); };   // its skill types (thrown Spear and Mark skills: UsableWhileMounted)
   function mount(S) {
