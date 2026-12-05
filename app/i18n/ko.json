@@ -1072,5 +1072,5 @@
  "Drag on the ground: draw a wall · Right-click a wall: remove it · Esc: stop drawing": "바닥 드래그: 벽 그리기 · 벽 우클릭: 제거 · Esc: 그리기 중지",
  "Dungeon name": "던전 이름",
  "Save this dungeon": "이 던전 저장",
- "Collision and hit detection: enemies are circles on flat ground. Your walls stop bodies, projectiles and areas; beams and chains go through them, as do your Presence and Surrounded.": "충돌 및 적중 판정: 적은 평평한 바닥 위의 원입니다. 벽은 몸, 투사체, 범위를 막지만 광선과 연쇄는 통과하며, 접근과 포위도 마찬가지입니다."
+ "Collision and hit detection: enemies are circles on flat ground. Nothing goes through your walls (bodies, projectiles, areas, beams, chains, leaps); only your Presence and Surrounded are counted through them.": "충돌 및 적중 판정: 적은 평평한 바닥 위의 원입니다. 벽을 통과하는 것은 없습니다(몸, 투사체, 범위, 광선, 연쇄, 도약). 접근과 포위만 벽 너머로 계산됩니다."
 }

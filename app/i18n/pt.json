@@ -1072,5 +1072,5 @@
  "Drag on the ground: draw a wall · Right-click a wall: remove it · Esc: stop drawing": "Arrastar no chão: desenhar uma parede · Botão direito numa parede: removê-la · Esc: parar de desenhar",
  "Dungeon name": "Nome da masmorra",
  "Save this dungeon": "Salvar esta masmorra",
- "Collision and hit detection: enemies are circles on flat ground. Your walls stop bodies, projectiles and areas; beams and chains go through them, as do your Presence and Surrounded.": "Colisão e detecção de acertos: os inimigos são círculos em chão plano. Suas paredes detêm corpos, projéteis e áreas; raios e propagações as atravessam, assim como sua Presença e o estado Cercado."
+ "Collision and hit detection: enemies are circles on flat ground. Nothing goes through your walls (bodies, projectiles, areas, beams, chains, leaps); only your Presence and Surrounded are counted through them.": "Colisão e detecção de acertos: os inimigos são círculos em chão plano. Nada atravessa suas paredes (corpos, projéteis, áreas, raios, propagações, saltos); só sua Presença e o estado cercado são contados através delas."
 }

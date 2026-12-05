@@ -110,7 +110,7 @@ const NOT_KNOWN = [
   "Flight and travel times the data does not give (mortars, thrown and falling skills): the simulator uses its own.",
   "Ranges and shapes the data does not give (cast, throw and leap range, cone angle, an area without a radius): default values, marked as simulated.",
   "How monsters move, aim and choose when to attack: their AI is not in the game's files. By default the enemies do not attack.",
-  "Collision and hit detection: enemies are circles on flat ground. Your walls stop bodies, projectiles and areas; beams and chains go through them, as do your Presence and Surrounded.",
+  "Collision and hit detection: enemies are circles on flat ground. Nothing goes through your walls (bodies, projectiles, areas, beams, chains, leaps); only your Presence and Surrounded are counted through them.",
   "Interactions the game does not describe exactly, such as whether a shock over a shock sets off triggers, or when a field's first pulse happens.",
   "Animations, server timing and latency: each use takes the skill's attack or cast time, with nothing else in between.",
   "The order in which effects that happen at once are applied, and the game's rounding.",
@@ -381,7 +381,7 @@ export function initScene(el, api) {
   function wipe() { dummies.forEach(d => d.fig.dispose()); dummies = []; hudT = 0; keepDungeon(); }
   // ---------- your dungeon: the walls you draw (a drag on the ground) and the enemies you place, kept in the page's storage.
   // A wall stops you, the enemies and projectiles. note: its size and look are the scene's; areas, beams, chains, leaps and
-  // dashes go through it (only areas are stopped: inSight); enemies go round it (roundWalls)
+  // dashes stop at it too (inSight, wallCut); enemies go round it (roundWalls)
   const WALL = { w: .6, h: 2.4 }, DKEY = 'poe2scene:dungeon', wallMat = new THREE.MeshStandardMaterial({ color: 0x6b6258, roughness: .95 }), wallBox = new THREE.BoxGeometry(1, 1, 1), wallFade = Object.assign(wallMat.clone(), { transparent: true, opacity: .25, depthWrite: false });   // one between the camera and you: seen through, as the game does
   let walls = [], drawing = false, drag = null, dungeonOn = false;
   function addWall(a, b) {
@@ -451,15 +451,22 @@ export function initScene(el, api) {
     for (const k in charges) charges[k] = 0;
     stats.kills = stats.dealt = stats.taken = stats.deaths = 0; clog = []; byS = {}; lastHit = null; dummies.forEach(restore); heal(); hudT = 0;
   }
-  const nearest = (p, n, ok) => dummies.filter(e => !e.dead && ok(e)).sort((a, b) => dist(a.pos, p) - dist(b.pos, p)).slice(0, n);   // the n living enemies nearest p
+  const nearest = (p, n, ok) => dummies.filter(e => !e.dead && ok(e) && inSight(p, e.pos)).sort((a, b) => dist(a.pos, p) - dist(b.pos, p)).slice(0, n);   // the n living enemies nearest p
   function near(p, r, ok) {
     let best = null, bd = r;
-    for (const d of dummies) if (!d.dead && (!ok || ok(d))) { const k = dist(d.pos, p); if (k <= bd) { bd = k; best = d; } }
+    for (const d of dummies) if (!d.dead && (!ok || ok(d)) && inSight(p, d.pos)) { const k = dist(d.pos, p); if (k <= bd) { bd = k; best = d; } }   // none behind your walls
     return best;
   }
   // the enemies an area reaches: none behind one of your walls, though the area is drawn over it (the user's word from the
-  // game, 2026-12-05). note: the wall's line, not its thickness; your Presence and Surrounded (near) are not stopped by walls: not known
+  // game, 2026-12-05: nothing goes through a wall). note: the wall's line, not its thickness; your Presence and Surrounded (near0) are radii, counted through them
   const inSight = (c, p) => !walls.length || !walls.some(w => crossAt(c, p, w.a, w.b) != null);
+  // where a line from c to b stops at your walls: short of the first one it meets by r (a body's radius)
+  function wallCut(c, b, r = 0) {
+    let t = 1; for (const w of walls) { const k = crossAt(c, b, w.a, w.b); if (k != null && k < t) t = k; }
+    if (t >= 1) return b;
+    const l = Math.hypot(b.x - c.x, b.z - c.z) || 1; t = Math.max(0, t - (r + WALL.w / 2) / l);
+    return { x: c.x + (b.x - c.x) * t, z: c.z + (b.z - c.z) * t };
+  }
   const near0 = (c, R) => dummies.filter(d => !d.dead && dist(d.pos, c) <= R + SIM.body * d.sc);
   const inside = (c, R) => near0(c, R).filter(d => inSight(c, d.pos));
   const has = (d, s) => s === 'curse' ? !!d.curse : s === 'mark' ? !!d.mark
@@ -9044,7 +9051,7 @@ export function initScene(el, api) {
   function aftershock(f) {
     if (time < f.next || !fissures.includes(f)) return; f.next = time + .2;
     say(t('Aftershock of {0}', f.S.label), f.S.el); if (f.lava) fmErupt(f); else fx.strip(f.a, f.b, f.r * 2, f.S.el, .3, { a: .8 });
-    for (const d of dummies) if (!d.dead && segDist(d.pos, f.a, f.b) <= f.r + SIM.body) hit(d, f.S, { mult: f.mult, noPay: true });
+    for (const d of dummies) if (!d.dead && inSight(f.a, d.pos) && segDist(d.pos, f.a, f.b) <= f.r + SIM.body) hit(d, f.S, { mult: f.mult, noPay: true });
     for (const g of fissures) if (g !== f && time >= g.next && crosses(f, g)) later(.05, () => aftershock(g));
   }
   // Armour Breaker's look (heavy_strike_02: heavy_strike_SB, SWING_2H, HIT, grdPoof .pet): orange energy shaking on your
@@ -9413,7 +9420,7 @@ export function initScene(el, api) {
       fx.emit(1, { p: { x: p.x, y: .2, z: p.z }, r: W * .5, v: .2, up: .3, life: rnd(1, 1.5), size: .6, grow: 1.6, c: SWV.steam, smoke: true, a: .3, drag: 1 });
       fx.disc(p, W * .8, SWV.scorch, 2, { tex: 'cracks', a: .5, hold: .6, y: .031 });
     });
-    for (const d of dummies) if (!d.dead && segDist(d.pos, c, b) <= W + SIM.body) later(dist(d.pos, c) / R * T, () => { if (!d.dead) hit(d, S); });
+    for (const d of dummies) if (!d.dead && inSight(c, d.pos) && segDist(d.pos, c, b) <= W + SIM.body) later(dist(d.pos, c) / R * T, () => { if (!d.dead) hit(d, S); });
     later(T / 2, () => touch({ x: (c.x + b.x) / 2, z: (c.z + b.z) / 2 }, R / 2, S));
     shake = Math.max(shake, .25);
   }
@@ -9486,7 +9493,7 @@ export function initScene(el, api) {
   // the nearest in reach
   const RA_LEN = 1.666, RA_HITS = [.2339, .4033, .5639, .7389, .8980, 1.2972];
   function raStrike(S) {
-    const T = useTime(S) / RA_LEN, d0 = near(S.at, SIM.snap, e => dist(e.pos, pp) <= strikeR(S)), X = { ...partOf(S, 'RapidAssaultFinalHitPlayer'), mult: S.mult, raFinal: S };
+    const T = useTime(S) / RA_LEN, d0 = near(S.at, SIM.snap, e => dist(e.pos, pp) <= strikeR(S) && inSight(pp, e.pos)), X = { ...partOf(S, 'RapidAssaultFinalHitPlayer'), mult: S.mult, raFinal: S };
     if (d0) { const l = dist(d0.pos, pp), past = l - meleeR(S) - SIM.body; if (past > 0) { const k = Math.min(past, stepR(S)) / l; pp.x += (d0.pos.x - pp.x) * k; pp.z += (d0.pos.z - pp.z) * k; } }   // its step
     let dx = S.dx, dz = S.dz; const aim = e => { const l = dist(e.pos, pp) || 1; dx = (e.pos.x - pp.x) / l; dz = (e.pos.z - pp.z) / l; };
     if (d0) aim(d0); facing = Math.atan2(dx, dz); castAt = time; me.act = actMove(S);
@@ -9680,7 +9687,7 @@ export function initScene(el, api) {
   // and rotation are not applied; the move stops where it touches an enemy ahead
   const LUN_WU = 108.7, LUN_R = 268 / LUN_WU, LUN_OFF = 149 / LUN_WU, LUN_X = 1.148, LUN_HALF = 3.2463 / 2, LUN_KEY = [.508, .709], LUN_MOVE = [1, .333 / .5];
   function lunStrike(S) {
-    const T = useTime(S), d = near(S.at, SIM.snap, e => dist(e.pos, pp) <= strikeR(S));
+    const T = useTime(S), d = near(S.at, SIM.snap, e => dist(e.pos, pp) <= strikeR(S) && inSight(pp, e.pos));
     if (d) { const l = dist(d.pos, pp), past = l - (LUN_OFF + LUN_R) * .8; if (past > 0) { const k = Math.min(past, stepR(S)) / l; pp.x += (d.pos.x - pp.x) * k; pp.z += (d.pos.z - pp.z) * k; } }   // its step
     let dx = S.dx, dz = S.dz; if (d) { const l = dist(d.pos, pp) || 1; dx = (d.pos.x - pp.x) / l; dz = (d.pos.z - pp.z) / l; }
     facing = Math.atan2(dx, dz); castAt = time; me.act = actMove(S);
@@ -10740,7 +10747,7 @@ export function initScene(el, api) {
       if (S.name === 'Perfect Strike' && !S.src) psRelease(S);
       if (S.name === 'Whirling Slash') return;   // its circular slash: whirl()
       const P = S.P, reach = strikeR(S), FL = S.dmg?.stats?.flicker_strike_additional_flickers_from_power_charges, n = S.times || (FL ? 1 + S.spent * FL : P.dash ? Math.max(1, S.spent) : 1);   // Flicker Strike: its more strikes per Power Charge
-      const first = S.src ? near(S.at, 1) : near(S.at, SIM.snap, e => dist(e.pos, pp) <= reach);
+      const first = S.src ? near(S.at, 1) : near(S.at, SIM.snap, e => dist(e.pos, pp) <= reach && inSight(pp, e.pos));
       if (S.name === 'Tempest Flurry' && S.final && !S.src) return tfFinal(S, first);   // turned to its target (its damage pattern's update_target_direction)
       const IS = S.name === 'Ice Strike' && (S.final ? 3 : me.seq?.[S.name]?.n || 1);
       if (!first) return IS ? istSwing(S.dx, S.dz, IS) : S.name === 'Killing Palm' ? kpWhiff(S.dx, S.dz) : S.name === 'Shattering Palm' ? spaWhiff(S.dx, S.dz) : S.name === 'Staggering Palm' ? spgWhiff(S.dx, S.dz) : S.name === 'Primal Strikes' ? prsStrike(S, { x: pp.x + S.dx * reach, z: pp.z + S.dz * reach }, S.dx, S.dz) : S.name === 'Punch' ? punchJab({ x: pp.x + S.dx * reach, z: pp.z + S.dz * reach }, S.dx, S.dz) : ['Mace Strike', 'Quarterstaff Strike'].includes(S.name) ? maceSwing(S, S.dx, S.dz) : NO_SWING.has(S.name) ? null : slash(S, S.dx, S.dz);   // nothing in reach: swings at the air
@@ -10795,14 +10802,14 @@ export function initScene(el, api) {
         for (let j = 0; j < k; j++) later(j * ws.primal_strikes_stag_volley_delay_ms / 1000, () => {
           const o = (j - (k - 1) / 2) * gap, a = { x: pp.x - S.dz * o, z: pp.z + S.dx * o }, b = { x: a.x + S.dx * len, z: a.z + S.dz * len };
           prsStag(a, b);
-          for (const d of dummies) if (!d.dead && segDist(d.pos, a, b) <= half + SIM.body) later(dist(d.pos, a) / len * .35, () => hit(d, { ...W, mult: S.mult * m }));
+          for (const d of dummies) if (!d.dead && inSight(a, d.pos) && segDist(d.pos, a, b) <= half + SIM.body) later(dist(d.pos, a) / len * .35, () => hit(d, { ...W, mult: S.mult * m }));
         });
       }
       // Killing Palm: its target culled, it dashes on to strike the other cullable enemies within its dash range
       if (S.name === 'Killing Palm' && first.dead) dummies.filter(e => cullable(e, S) && dist(e.pos, pp) <= (S.dmg?.stats?.base_melee_dash_range || 0) / 10).forEach((e, k) => later((k + 1) * .13, () => go(e, k + 1)));
       // Ancestrally Boosted: it targets its additional enemies in reach too; Kaom's Strikes trigger Volcanic Eruption, its
       // projectiles landing between their least and most distance around the target
-      for (const e of dummies.filter(e => !e.dead && e !== first && dist(e.pos, pp) <= reach + SIM.body).slice(0, S.addTargets || 0)) { const l = dist(e.pos, pp) || 1; slash(S, (e.pos.x - pp.x) / l, (e.pos.z - pp.z) / l); hit(e, S); }
+      for (const e of dummies.filter(e => !e.dead && e !== first && dist(e.pos, pp) <= reach + SIM.body && inSight(pp, e.pos)).slice(0, S.addTargets || 0)) { const l = dist(e.pos, pp) || 1; slash(S, (e.pos.x - pp.x) / l, (e.pos.z - pp.z) / l); hit(e, S); }
       if (S.kaom?.X) veMortar(first.pos, S.kaom.X);
     },
     sweep(S) {
@@ -10830,7 +10837,7 @@ export function initScene(el, api) {
         const b = { x: c.x + S.dx * R, z: c.z + S.dz * R };
         fx.strip(c, b, 2.4, S.el, .5, { a: .8 });
         fx.emit(50, { p: { x: c.x, y: .3, z: c.z }, r: .8, dir: V(S.dx * R * 2.4, .5, S.dz * R * 2.4), v: 1.5, life: .45, size: .3, c: S.el, c2: 'white', drag: .6 });
-        for (const d of dummies) if (!d.dead && segDist(d.pos, c, b) <= 1.2 + SIM.body) later(dist(d.pos, c) / R * .3, () => hit(d, S));
+        for (const d of dummies) if (!d.dead && inSight(c, d.pos) && segDist(d.pos, c, b) <= 1.2 + SIM.body) later(dist(d.pos, c) / R * .3, () => hit(d, S));
         later(.15, () => touch({ x: (c.x + b.x) / 2, z: (c.z + b.z) / 2 }, R / 2, S));
       } else if (S.dmg?.stats?.upheaval_number_of_spikes) {   // Glacial Cascade: its bursts from its offset over its length,
         // closer together at first (its ease-in), each larger by its radius per stage, the last its final spike (its part)
@@ -10842,7 +10849,7 @@ export function initScene(el, api) {
           const k = off + (len - off) * (i / n) ** (gs['cascade_attack_ease_in_exponent_%'] / 100), p = { x: c.x + S.dx * k, z: c.z + S.dz * k }, r = R + i * gs['cascade_attack_radius_per_stage_+1_per_100'] / 1000;
           if (i < n || !X) { gcBurst(p, r, i, n); area(p, r, S); return; }
           const h = X.dmg.stats.glacial_cascade_attack_final_spike_rect_length / 20, a = { x: p.x - S.dx * h, z: p.z - S.dz * h }, b = { x: p.x + S.dx * h, z: p.z + S.dz * h };
-          gcFinal(p, Math.max(r, X.A)); for (const d of dummies) if (!d.dead && segDist(d.pos, a, b) <= X.A + SIM.body) hit(d, X); touch(p, h, X);
+          gcFinal(p, Math.max(r, X.A)); for (const d of dummies) if (!d.dead && inSight(a, d.pos) && segDist(d.pos, a, b) <= X.A + SIM.body) hit(d, X); touch(p, h, X);
         });
       } else {   // eruptions that walk away from you; the last one is the big one
         const n = 6, st = Math.max(1, R * 2);
@@ -11205,9 +11212,9 @@ export function initScene(el, api) {
         off: () => fopMelt(c) });
     },
     beam(S) {
-      const L = S.R || 10, c = S.from, b = { x: c.x + S.dx * L, z: c.z + S.dz * L };   // note: 1 m wide, the scene's: the data gives no width
+      const L = S.R || 10, c = S.from, b = wallCut(c, { x: c.x + S.dx * L, z: c.z + S.dz * L });   // it ends at your wall   // note: 1 m wide, the scene's: the data gives no width
       fx.strip(c, b, 1, S.el, .35); fx.bolt(V(c.x, 1.1, c.z), V(b.x, 1.1, b.z), S.el, .2, .05, 0);
-      for (const d of dummies) if (!d.dead && segDist(d.pos, c, b) <= .5 + SIM.body) hit(d, S);
+      for (const d of dummies) if (!d.dead && inSight(c, d.pos) && segDist(d.pos, c, b) <= .5 + SIM.body) hit(d, S);
       touch({ x: (c.x + b.x) / 2, z: (c.z + b.z) / 2 }, L / 2, S);
     },
   };
@@ -12824,7 +12831,7 @@ export function initScene(el, api) {
   K.espear = S => {
     const st = S.dmg.stats, c = { x: S.at.x, z: S.at.z }, X = partOf(S, 'ExplosiveSpearExplodePlayer') || S, I = S.spent && partOf(S, 'ExplosiveSpearInfusedExplodePlayer');
     const a = { x: pp.x, z: pp.z }, len = dist(a, c) || 1, cr = Math.max(.15, S.G.collision || 0);
-    for (const d of dummies) if (!d.dead && segDist(d.pos, a, c) <= cr + SIM.body * d.sc) later(dist(d.pos, a) / len * .35, () => hit(d, S));
+    for (const d of dummies) if (!d.dead && inSight(a, d.pos) && segDist(d.pos, a, c) <= cr + SIM.body * d.sc) later(dist(d.pos, a) / len * .35, () => hit(d, S));
     const sp = fx.arrow(ESPR.flame); sp.children[1]?.material.color.copy(fx.color(ESPR.head, 2));
     lob(sp, hand(), V(c.x, .1, c.z), .35, 1.2, () => {
       espLand(c);
@@ -12832,7 +12839,7 @@ export function initScene(el, api) {
         const is = I.dmg.stats, L = I.A, w = is.active_skill_base_secondary_area_of_effect_radius / 10, a0 = Math.atan2(S.dx, S.dz), arms = [];
         for (const a of [a0, a0 + Math.PI / 2]) {
           const u = { x: Math.sin(a) * L, z: Math.cos(a) * L }, p = { x: c.x - u.x, z: c.z - u.z }, q = { x: c.x + u.x, z: c.z + u.z };
-          arms.push([p, q]); for (const d of dummies) if (!d.dead && segDist(d.pos, p, q) <= w) hit(d, I);
+          arms.push([p, q]); for (const d of dummies) if (!d.dead && inSight(p, d.pos) && segDist(d.pos, p, q) <= w) hit(d, I);
         }
         espCross(c, arms, w);
         return ground('burning', c, is.active_skill_base_tertiary_area_of_effect_radius / 10, durOf(I), I);
@@ -12885,11 +12892,11 @@ export function initScene(el, api) {
     else for (let k = 0; k <= 8; k++) later(k * .22 / 8, () => fx.emit(3, { p: { x: from.x + (to.x - from.x) * k / 8, y: .9, z: from.z + (to.z - from.z) * k / 8 }, r: .3, v: .6, life: .3, size: .06, c: GST.spark, c2: 'white', k: 2 }));
     move = { from, to, k: 0, dur: .22, h: 0, seen: new Set(), land() {
       let n = 0;
-      for (const d of dummies) if (!d.dead && segDist(d.pos, from, to) <= S.A + SIM.body) {
+      for (const d of dummies) if (!d.dead && inSight(from, d.pos) && segDist(d.pos, from, to) <= S.A + SIM.body) {
         hit(d, D); const c = { x: d.pos.x, z: d.pos.z };
         if (X && n++ < st.gathering_storm_perfect_aoe_limit) { gsBlast(c, X.A); area(c, X.A, X); }
       }
-      if (XB) for (const o of objs) if (o.tbell && !o.dead && segDist(o.pos, from, to) <= S.A + o.r) {
+      if (XB) for (const o of objs) if (o.tbell && !o.dead && inSight(from, o.pos) && segDist(o.pos, from, to) <= S.A + o.r) {
         o.dead = true; const c = { x: o.pos.x, z: o.pos.z };
         gsBlast(c, XB.A); boom(c, XB.A, XB); ground('shocked', c, XB.A, durOf(XB), XB);
       }
@@ -13148,7 +13155,7 @@ export function initScene(el, api) {
       const root = around(c, G), d = near(root, 2 * G, d => dist(d.pos, c) <= G && !(time - (faced.get(d) ?? -99) < cd));
       if (d) faced.set(d, time);
       const a = d ? Math.atan2(d.pos.x - root.x, d.pos.z - root.z) : rnd(TAU), w = r * e.R / L, X = { ...S, mult: S.mult * (e.more || 1) };
-      tvVine(root, a, e.R, tip => { for (const D of dummies) if (!D.dead && segDist(D.pos, root, tip) <= w + SIM.body) hit(D, X); touch({ x: (root.x + tip.x) / 2, z: (root.z + tip.z) / 2 }, e.R / 2, X); });
+      tvVine(root, a, e.R, tip => { for (const D of dummies) if (!D.dead && inSight(root, D.pos) && segDist(D.pos, root, tip) <= w + SIM.body) hit(D, X); touch({ x: (root.x + tip.x) / 2, z: (root.z + tip.z) / 2 }, e.R / 2, X); });
     } }));
   };
   // Cross Slash: two gouges, its length long and its width wide, each from its offset to one side of you across your aim to
@@ -13177,7 +13184,7 @@ export function initScene(el, api) {
         for (let k = 0; k < 10; k++) { const f = rnd(0, 1), p = { x: a.x + (b.x - a.x) * f, y: .1, z: a.z + (b.z - a.z) * f };
           fx.emit(3, { p, r: w / 3, v: 1.2, up: 1.4, life: rnd(.75, 4), size: .05, c: GOUGE.spark, c2: 'white', k: 2.4, drag: 1.5 });
           fx.emit(1, { p, r: w / 3, v: .3, up: .4, life: rnd(1, 1.5), size: .7, grow: 1.5, c: GOUGE.dust, smoke: true, a: .35, drag: 1 }); }
-        for (const d of dummies) if (!d.dead && segDist(d.pos, a, b) <= w / 2 + SIM.body) { hit(d, S); both.set(d, (both.get(d) || 0) + 1); }
+        for (const d of dummies) if (!d.dead && inSight(a, d.pos) && segDist(d.pos, a, b) <= w / 2 + SIM.body) { hit(d, S); both.set(d, (both.get(d) || 0) + 1); }
       }
       for (const [d, n] of both) if (n === 2 && d.mark && !d.dead) { markOff(d); if (X) later(st.wolf_pounce_mark_shockwave_delay_ms / 1000, () => boom({ x: d.pos.x, z: d.pos.z }, X.A, X)); }
       for (const F of pulled.filter(F => frags.includes(F))) {
@@ -13443,7 +13450,7 @@ export function initScene(el, api) {
     const I = S.spent && partOf(S, 'StormLanceInfusedPlayer'), st = (I || S).dmg.stats, R = radOf(S), c = { ...S.at }, h = hand();
     const B = partOf(S, 'StormLanceBeamPlayer'), D = partOf(S, 'StormLanceDetonatedBeamPlayer'), beam = X => ({ ...X, mult: S.mult, arcBeam: true, dmg: { ...X.dmg, shape: { ...X.dmg.shape, chainRange: X.dmg.stats.arc_chain_distance / 10 } } });
     const v = (S.G?.speed || SIM.projSpeed) * (S.dmg.projSpeed || 1), T = dist(h, c) / v;
-    for (const d of dummies) if (!d.dead && segDist(d.pos, pp, c) <= SIM.body + .15) later(dist(d.pos, pp) / v, () => { if (!d.dead) hit(d, S); });
+    for (const d of dummies) if (!d.dead && inSight(pp, d.pos) && segDist(d.pos, pp, c) <= SIM.body + .15) later(dist(d.pos, pp) / v, () => { if (!d.dead) hit(d, S); });
     limit(o => o.lanceOf === S.name, S.dmg.stats.base_number_of_overcharged_spears_allowed, S);
     const m = fx.arrow(SLN.glow);
     lob(m, h, V(c.x, .3, c.z), T, .15, () => {
@@ -14093,7 +14100,7 @@ export function initScene(el, api) {
     const thrust = (T, k) => {
       if (k) wsfSerpent(c, b, k); else wsfThrust(c, b, w);
       const L = (T.dmg.stats.base_knockback_distance || 0) / WSF.wu * (1 + (T.dmg.stats['active_skill_knockback_distance_+%_final'] || 0) / 100);
-      for (const d of dummies) if (!d.dead && segDist(d.pos, c, b) <= w / 2 + SIM.body * d.sc && hit(d, T)) { if (k) wsfHit(d.pos); if (L) knock(c, d, L); }
+      for (const d of dummies) if (!d.dead && inSight(c, d.pos) && segDist(d.pos, c, b) <= w / 2 + SIM.body * d.sc && hit(d, T)) { if (k) wsfHit(d.pos); if (L) knock(c, d, L); }
     };
     thrust(S, 0); if (X) for (let k = 1; k <= S.spent; k++) later(WSF.gap * k, () => thrust(X, k));
   };
@@ -14172,7 +14179,7 @@ export function initScene(el, api) {
       if ((k -= dt) > 0) return; k = st.entangle_apply_vines_every_X_ms / 1000;
       vines = vines.filter(v => v.until > time);
       if (vines.length >= xs.entangle_vines_maximum_number_of_vines_allowed + (e.overgrown ? xs.entangle_vines_additional_number_of_vines_allowed_when_wet : 0)) return;
-      const d = dummies.filter(d => !d.dead && segDist(d.pos, a, b) <= X.A + SIM.body).sort((p, q) => p.slows.length - q.slows.length)[0]; if (!d) return;
+      const d = dummies.filter(d => !d.dead && inSight(a, d.pos) && segDist(d.pos, a, b) <= X.A + SIM.body).sort((p, q) => p.slows.length - q.slows.length)[0]; if (!d) return;
       const v = { until: time + xs.entangle_vine_duration_ms / 1000, pct: xs['entangle_base_movement_speed_+%_final_per_applied_stack'] * slowK(S) }; vines.push(v); d.slows.push(v);
       vineGrasp(d); hit(d, X);
     } }));
@@ -15059,7 +15066,7 @@ export function initScene(el, api) {
       w.rotation.set(-Math.PI / 2, 0, Math.atan2(d.x, d.z) + Math.PI); w.position.set(p.x, .06, p.z);
       thing(w, 1.4, { tick: (dt, o) => { const k = Math.min(1, o.s / .15); w.scale.y = L * k; w.position.set(p.x + d.x * L * k / 2, .06, p.z + d.z * L * k / 2); w.material.opacity = o.s < .3 ? 1 : 1 - (o.s - .3) / 1.1;
         if (o.s < .15) fx.emit(2, { p: { x: p.x + d.x * L * k, y: .25, z: p.z + d.z * L * k }, r: .1, v: .8, up: .8, life: .4, size: .06, c: KJC.glow, k: 2.4, drag: 1 }); }, off: () => { w.geometry.dispose(); w.material.dispose(); } });
-      for (const t of dummies) if (!t.dead && !seen.has(t) && segDist(t.pos, p, q) <= SIM.body * t.sc) { seen.add(t); hit(t, X); }
+      for (const t of dummies) if (!t.dead && !seen.has(t) && inSight(p, t.pos) && segDist(t.pos, p, q) <= SIM.body * t.sc) { seen.add(t); hit(t, X); }
     }
     shake = Math.max(shake, .25);
   }
@@ -18112,7 +18119,8 @@ export function initScene(el, api) {
     const P = pad(), wasd = settings().input === 'wasd' && (!held || base(held.i)?.P.channel && me.act != null) && (keys.KeyW || keys.KeyA || keys.KeyS || keys.KeyD);
     steer = P?.move || (wasd ? onGround((keys.KeyD ? 1 : 0) - (keys.KeyA ? 1 : 0), (keys.KeyW ? 1 : 0) - (keys.KeyS ? 1 : 0)) : null);
     if (move) {
-      const m = move; m.k = Math.min(1, m.k + dt / m.dur); moving = true;
+      const m = move; if (!m.cut) { m.cut = true; m.to = wallCut(m.from, m.to, SIM.body); }   // nothing goes through your walls: a leap, dash or blink stops at one
+      m.k = Math.min(1, m.k + dt / m.dur); moving = true;
       // Trail of Caltrops: its caltrops (its projectiles) within its secondary radius of you, for its duration
       // laterally (caltrops_only_spawn_laterally), up to 20 at once (its text: "a maximum of 20 Caltrops") and its quality's
       while (m.drops?.[0] <= m.k) { m.drops.shift(); const S = m.TC, l = Math.hypot(m.to.x - m.from.x, m.to.z - m.from.z) || 1; for (let k = 0; k < (sh(S).projectiles || S.dmg.stats.base_number_of_projectiles || 1); k++) { const side = (Math.random() < .5 ? -1 : 1) * rnd(radOf(S)); limit(o => o.hazard && o.name === S.name, 20 + (S.dmg.stats.maximum_caltrops_allowed || 0), S); calThrow(S, pp, { x: pp.x + (m.from.z - m.to.z) / l * side, z: pp.z + (m.to.x - m.from.x) / l * side }, durOf(S)); } }   // up to its most caltrops

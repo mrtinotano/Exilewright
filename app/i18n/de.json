@@ -1072,5 +1072,5 @@
  "Drag on the ground: draw a wall · Right-click a wall: remove it · Esc: stop drawing": "Über den Boden ziehen: Mauer zeichnen · Rechtsklick auf eine Mauer: entfernen · Esc: Zeichnen beenden",
  "Dungeon name": "Name des Verlieses",
  "Save this dungeon": "Dieses Verlies speichern",
- "Collision and hit detection: enemies are circles on flat ground. Your walls stop bodies, projectiles and areas; beams and chains go through them, as do your Presence and Surrounded.": "Kollision und Treffererkennung: Gegner sind Kreise auf ebenem Boden. Eure Mauern halten Körper, Projektile und Flächen auf; Strahlen und Verkettungen gehen hindurch, ebenso Eure Präsenz und Umzingelt."
+ "Collision and hit detection: enemies are circles on flat ground. Nothing goes through your walls (bodies, projectiles, areas, beams, chains, leaps); only your Presence and Surrounded are counted through them.": "Kollision und Treffererkennung: Gegner sind Kreise auf ebenem Boden. Nichts geht durch Eure Mauern (Körper, Projektile, Flächen, Strahlen, Verkettungen, Sprünge); nur Eure Präsenz und umzingelt werden durch sie hindurch gezählt."
 }

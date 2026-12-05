@@ -1072,5 +1072,5 @@
  "Drag on the ground: draw a wall · Right-click a wall: remove it · Esc: stop drawing": "Glisser sur le sol : tracer un mur · Clic droit sur un mur : le retirer · Esc : arrêter de tracer",
  "Dungeon name": "Nom du donjon",
  "Save this dungeon": "Enregistrer ce donjon",
- "Collision and hit detection: enemies are circles on flat ground. Your walls stop bodies, projectiles and areas; beams and chains go through them, as do your Presence and Surrounded.": "Collisions et détection des coups : les ennemis sont des cercles sur un sol plat. Vos murs arrêtent les corps, les projectiles et les zones ; les rayons et les chaînes les traversent, tout comme votre Présence et l'état Encerclé."
+ "Collision and hit detection: enemies are circles on flat ground. Nothing goes through your walls (bodies, projectiles, areas, beams, chains, leaps); only your Presence and Surrounded are counted through them.": "Collisions et détection des coups : les ennemis sont des cercles sur un sol plat. Rien ne traverse vos murs (corps, projectiles, zones, rayons, chaînes, sauts) ; seuls votre Présence et l'état Encerclé sont comptés à travers eux."
 }

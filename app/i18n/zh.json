@@ -1072,5 +1072,5 @@
  "Drag on the ground: draw a wall · Right-click a wall: remove it · Esc: stop drawing": "在地面拖曳：繪製牆壁 · 右鍵點擊牆壁：移除 · Esc：停止繪製",
  "Dungeon name": "地城名稱",
  "Save this dungeon": "儲存此地城",
- "Collision and hit detection: enemies are circles on flat ground. Your walls stop bodies, projectiles and areas; beams and chains go through them, as do your Presence and Surrounded.": "碰撞與命中判定：敵人是平地上的圓形。你的牆壁會擋住身體、投射物與範圍；光束與連鎖會穿過它們，你的存在範圍與被包圍狀態也一樣。"
+ "Collision and hit detection: enemies are circles on flat ground. Nothing goes through your walls (bodies, projectiles, areas, beams, chains, leaps); only your Presence and Surrounded are counted through them.": "碰撞與命中判定：敵人是平地上的圓形。沒有任何東西能穿過你的牆壁（身體、投射物、範圍、光束、連鎖、跳躍）；只有你的存在範圍與被包圍狀態會穿牆計算。"
 }

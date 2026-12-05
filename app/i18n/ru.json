@@ -1072,5 +1072,5 @@
  "Drag on the ground: draw a wall · Right-click a wall: remove it · Esc: stop drawing": "Провести по земле: нарисовать стену · Правый клик по стене: убрать · Esc: прекратить рисование",
  "Dungeon name": "Название подземелья",
  "Save this dungeon": "Сохранить это подземелье",
- "Collision and hit detection: enemies are circles on flat ground. Your walls stop bodies, projectiles and areas; beams and chains go through them, as do your Presence and Surrounded.": "Столкновения и попадания: враги — круги на ровной земле. Ваши стены останавливают тела, снаряды и области; лучи и цепи проходят сквозь них, как и ваше Присутствие и окружение."
+ "Collision and hit detection: enemies are circles on flat ground. Nothing goes through your walls (bodies, projectiles, areas, beams, chains, leaps); only your Presence and Surrounded are counted through them.": "Столкновения и попадания: враги — круги на ровной земле. Сквозь ваши стены ничего не проходит (тела, снаряды, области, лучи, цепи, прыжки); только присутствие и окружение считаются сквозь них."
 }

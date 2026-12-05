@@ -1072,5 +1072,5 @@
  "Drag on the ground: draw a wall · Right-click a wall: remove it · Esc: stop drawing": "ลากบนพื้น: วาดกำแพง · คลิกขวาที่กำแพง: นำออก · Esc: หยุดวาด",
  "Dungeon name": "ชื่อดันเจียน",
  "Save this dungeon": "บันทึกดันเจียนนี้",
- "Collision and hit detection: enemies are circles on flat ground. Your walls stop bodies, projectiles and areas; beams and chains go through them, as do your Presence and Surrounded.": "การชนและการตรวจจับการโจมตี: ศัตรูเป็นวงกลมบนพื้นราบ กำแพงของคุณหยุดร่างกาย โพรเจกไทล์ และพื้นที่ แต่ลำแสงและการชิ่งผ่านไปได้ เช่นเดียวกับระยะปรากฏกายและการถูกล้อมรอบ"
+ "Collision and hit detection: enemies are circles on flat ground. Nothing goes through your walls (bodies, projectiles, areas, beams, chains, leaps); only your Presence and Surrounded are counted through them.": "การชนและการตรวจจับการโจมตี: ศัตรูเป็นวงกลมบนพื้นราบ ไม่มีสิ่งใดผ่านกำแพงของคุณได้ (ร่างกาย โพรเจกไทล์ พื้นที่ ลำแสง การชิ่ง การกระโดด) มีเพียงระยะปรากฏกายและการถูกล้อมรอบที่นับผ่านกำแพง"
 }

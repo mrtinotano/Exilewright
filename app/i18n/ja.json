@@ -1072,5 +1072,5 @@
  "Drag on the ground: draw a wall · Right-click a wall: remove it · Esc: stop drawing": "地面をドラッグ: 壁を描く · 壁を右クリック: 削除 · Esc: 描画を終了",
  "Dungeon name": "ダンジョン名",
  "Save this dungeon": "このダンジョンを保存",
- "Collision and hit detection: enemies are circles on flat ground. Your walls stop bodies, projectiles and areas; beams and chains go through them, as do your Presence and Surrounded.": "衝突とヒット判定: 敵は平らな地面上の円です。あなたの壁は体、投射物、範囲を止めますが、ビームと連鎖は通り抜けます。存在下と包囲も同様です。"
+ "Collision and hit detection: enemies are circles on flat ground. Nothing goes through your walls (bodies, projectiles, areas, beams, chains, leaps); only your Presence and Surrounded are counted through them.": "衝突とヒット判定: 敵は平らな地面上の円です。壁を通り抜けるものはありません（体、投射物、範囲、ビーム、連鎖、跳躍）。存在下と包囲だけは壁越しに数えられます。"
 }
