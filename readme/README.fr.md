@@ -125,7 +125,7 @@ talent pour voir ce qu'il change avant de le prendre ; cherchez-en un par son no
 **Aptitudes** : les gemmes d'aptitude et leurs soutiens, comme dans le jeu.
 - Les soutiens ne se placent que là où le jeu l'autorise (types d'aptitudes, un seul par famille, capacité de soutien issue des attributs),
   et chacun s'applique aux parties d'une gemme qu'il peut soutenir.
-- La qualité des gemmes fonctionne comme dans le jeu, qualités alternatives du Légionnaire gemmeur comprises.
+- La qualité des gemmes fonctionne comme dans le jeu, qualités alternatives du Légionnaire Serti comprises.
 - Chaque gemme est utilisée avec l'ensemble d'armes I, II ou les deux, comme le « Utilisé avec l'Ensemble d'armes : » du jeu.
 - Les gemmes persistantes ont une case Activé, comme dans le jeu.
 - Une aptitude que l'arme en main ne peut pas utiliser affiche ses chiffres avec cette arme et la raison ; elle n'a pas de DPS.
@@ -272,9 +272,9 @@ ont aussi leurs propres mécaniques, par exemple :
 - **Totems et créatures :** le monstre du jeu que chaque gemme fait apparaître, à son niveau, avec sa propre attaque ou son propre sort, sa vie et
   vos modificateurs de créatures. Les ennemis plus proches d'une créature que de vous l'attaquent.
 - **Effets bénéfiques au sol :** Étendards, Sceaux, Sol consacré, Lignes telluriques.
-- **Énergie et déclenchements :** Déclenchement lors de... et les Évocations gagnent de l'énergie selon le Pouvoir de l'ennemi et déclenchent leur sort.
+- **Énergie et déclenchements :** Déclenchement lors de... et les Évocations gagnent de l'énergie selon la Puissance de monstre de l'ennemi et déclenchent leur sort.
 - **Sol et ce qui est laissé derrière :** cristaux de glace, tourbillons et trombes, Sol irrégulier, fissures, lances du Champ de lances,
-  Cage d'ossements, pustules toxiques, noyaux de cadavres.
+  Cage d'ossements, pustules de Prolifération toxique, noyaux de cadavres.
 - **Consommer un état ou une charge :** Déchirure élémentaire, Explosion calamiteuse, Tir d'élite, Brise-os, Drain d'altérations, les Éruptions.
 - **Explosions à la mort ou à la détonation :** Explosion cadavérique, Détonation des vivants, Héraut du sang, Peur écrasante, Répulsion.
 

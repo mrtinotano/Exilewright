@@ -126,7 +126,7 @@ passivo para ver o que ele muda antes de pegá-lo; procure um pelo nome.
 **Habilidades**: gemas de habilidade e seus reforços, como no jogo.
 - Os reforços só entram onde o jogo permite (tipos de habilidade, um de cada família, capacidade de reforço pelos atributos),
   e cada um se aplica às partes de uma gema que ele pode reforçar.
-- A qualidade das gemas funciona como no jogo, incluindo as qualidades alternativas do Legionário Gemling.
+- A qualidade das gemas funciona como no jogo, incluindo as qualidades alternativas do Legionário Gemante.
 - Cada gema é usada com o conjunto de armas I, II ou ambos, como o "Usado com conjunto de armas:" do jogo.
 - As gemas persistentes têm uma caixa Ativada, como no jogo.
 - Uma habilidade que a arma em mãos não pode usar mostra seus números com essa arma e o motivo; ela não recebe DPS.
@@ -256,13 +256,13 @@ Escolhidos em Configurações, como os dois esquemas do jogo:
   taxa da build. A Fúria é obtida como a build diz, aumenta o dano de ataque e se perde após 4 s sem ganhar nenhuma.
 - **Frascos e patuás:** um gole gasta suas cargas e recupera ao longo do seu tempo, e as mortes as reabastecem conforme a
   raridade do monstro. Os patuás são usados sozinhos quando sua condição ocorre (congelado, incendiado, atordoado...).
-- **O que atinge você:** os golpes dos monstros trazem as afecções do jogo (incêndio, eletrificação, esfriamento, congelamento, atordoamento forte, sangramento, veneno)
+- **O que atinge você:** os golpes dos monstros trazem as afecções do jogo (incêndio, eletrificação, esfriamento, congelamento, atordoamento total, sangramento, envenenamento)
   contra seus limites, esquiva e reduções. Sua armadura, evasão, deflexão, bloqueio e resistências contam.
 
 ### Seus golpes
 - Os golpes causam o dano da própria habilidade após as defesas do monstro: armadura, evasão, resistências e penetração.
 - **Afecções e estados** seguem as regras do jogo e os limites de cada monstro: eletrificação, incêndio, esfriamento, congelamento, atordoamento,
-  sangramento, veneno, Quebra de Armadura, Eletrocussão, Aprisionamento, Mutilação, Cegueira, Impedimento, Exposição...
+  sangramento, envenenamento, Armadura Quebrada, Eletrocussão, Aprisionamento, Mutilação, Cegueira, Tolhimento, Exposição...
 - **Maldições e marcas** aplicam os efeitos da gema (menos em monstros mais raros).
 - **As condições contam:** os bônus da árvore e do equipamento contra um inimigo em certo estado (congelado, com vida cheia, raro...) e
   enquanto você está em um (matou recentemente, com vida baixa, cercado...).
@@ -275,7 +275,7 @@ também têm mecânicas próprias, por exemplo:
 - **Bônus no chão:** Estandartes, Signos, Chão Consagrado, Fluxos Energéticos.
 - **Energia e ativações:** Conjurar ao Sofrer X e as Invocações ganham energia pelo Poder do inimigo e ativam seu feitiço.
 - **Terreno e o que fica para trás:** Cristais de Gelo, Redemoinhos e Tufões, Chão de Estacas, Fendas, as lanças do Mar de Lanças,
-  Jaula Óssea, Pústulas Tóxicas, núcleos de cadáver.
+  Jaula Óssea, as pústulas de Crescimento Tóxico, núcleos de cadáver.
 - **Consumir um estado ou uma carga:** Devastação Elemental, Feitiço Explosivo, Tiro de Precisão, Esmaga-ossos, Drenar Afecções, as Fúrias.
 - **Explosões na morte ou na detonação:** Detonar Morto, Detonar os Vivos, Arauto Sangrento, Medo Devastador, Repulsão.
 

@@ -256,13 +256,13 @@ Se eligen en Ajustes, como las dos disposiciones del juego:
   de la build. La Furia se gana como indica la build, aumenta el daño de ataque y se pierde tras 4 s sin ganar nada.
 - **Frascos y viales:** al beber se gastan cargas y se recupera durante su tiempo, y las muertes las rellenan según la rareza
   del monstruo. Los viales se usan solos cuando se da su condición (congelado, quemado, aturdido...).
-- **Lo que te golpea:** los golpes de los monstruos traen los estados alterados del juego (ignición, electrocución, escarchamiento, congelamiento, aturdimiento intenso, sangrado, veneno)
+- **Lo que te golpea:** los golpes de los monstruos traen los estados alterados del juego (quemadura, electrocución, escarchamiento, congelamiento, aturdimiento total, sangrado, veneno)
   frente a tus umbrales, evitación y reducciones. Cuentan tu armadura, evasión, desvío, bloqueo y resistencias.
 
 ### Tus golpes
 - Los golpes hacen el daño propio de la habilidad tras las defensas del monstruo: armadura, evasión, resistencias y penetración.
-- **Los estados alterados y los estados** siguen las reglas del juego y los umbrales de cada monstruo: electrocución, ignición, escarchamiento, congelamiento, aturdimiento,
-  sangrado, veneno, Rotura de armadura, Paralizar, Retener, Lisiar, Ceguera, Entumecer, Exposición...
+- **Los estados alterados y los estados** siguen las reglas del juego y los umbrales de cada monstruo: electrocución, quemadura, escarchamiento, congelamiento, aturdimiento,
+  sangrado, veneno, Rotura de armadura, Parálisis, Retenido, Lisiar, Ceguera, Entumecimiento, Exposición...
 - **Las maldiciones y marcas** aplican los efectos de su gema (menos en los monstruos más raros).
 - **Las condiciones cuentan:** las bonificaciones del árbol y del equipo contra un enemigo en un estado (congelado, con la vida llena, raro...) y
   mientras tú estás en uno (has matado hace poco, con poca vida, rodeado...).
@@ -275,7 +275,7 @@ tienen además mecánicas propias, por ejemplo:
 - **Bonificaciones en el suelo:** Estandartes, Runas, Suelo consagrado, Líneas ley.
 - **Energía y activaciones:** Lanzar al... y las Conjuraciones ganan energía según el Poder del enemigo y activan su hechizo.
 - **Suelo y cosas que quedan atrás:** Cristales de hielo, Remolinos y Torbellinos, Suelo irregular, Fisuras, las lanzas
-  de Campo de lanzas, Jaula de huesos, Pústulas tóxicas, núcleos de cadáver.
+  de Campo de lanzas, Jaula de huesos, las pústulas de Crecimiento tóxico, núcleos de cadáver.
 - **Consumir un estado o una carga:** Pulso elemental, Explosión maléfica, Disparo certero, Destrozahuesos, Drenaje de estados alterados, las Sobrecargas.
 - **Explosiones al morir o detonar:** Detonar muertos, Detonar vivos, Heraldo de sangre, Miedo aplastante, Repulsión.
 

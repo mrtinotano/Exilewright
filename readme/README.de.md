@@ -256,13 +256,13 @@ In den Einstellungen gewählt, wie die zwei Belegungen des Spiels:
   Rate des Builds. Rausch wird gewonnen, wie der Build es angibt, erhöht den Angriffsschaden und geht nach 4 s ohne Gewinn verloren.
 - **Fläschchen und Phiolen:** Ein Schluck verbraucht Ladungen und erholt sich über seine Zeit, und Tötungen füllen sie je nach Seltenheit des Monsters
   wieder auf. Phiolen werden von selbst benutzt, wenn ihre Bedingung eintritt (eingefroren, entzündet, betäubt ...).
-- **Was dich trifft:** Monstertreffer bringen die Beeinträchtigungen des Spiels (Entzünden, Schock, Unterkühlung, Einfrieren, Schwere Betäubung, Bluten, Gift)
-  gegen deine Schwellen, Vermeidung und Verringerungen. Rüstung, Ausweichen, Abwendung, Block und Widerstände zählen.
+- **Was dich trifft:** Monstertreffer bringen die Beeinträchtigungen des Spiels (Entzünden, Schock, Unterkühlen, Einfrieren, Schwere Betäubung, Bluten, Gift)
+  gegen deine Schwellen, Vermeidung und Verringerungen. Rüstung, Ausweichen, Abwenden, Block und Widerstände zählen.
 
 ### Deine Treffer
 - Treffer verursachen den eigenen Schaden der Fertigkeit nach den Verteidigungswerten des Monsters: Rüstung, Ausweichen, Widerstände und Durchdringung.
-- **Beeinträchtigungen und Zustände** folgen den Regeln des Spiels und den Schwellen jedes Monsters: Schock, Entzünden, Unterkühlung, Einfrieren, Betäubung,
-  Bluten, Gift, Rüstungsbruch, Elektrisiert, Festgesetzt, Verstümmelt, Blenden, Behinderung, Anfälligkeit ...
+- **Beeinträchtigungen und Zustände** folgen den Regeln des Spiels und den Schwellen jedes Monsters: Schock, Entzünden, Unterkühlen, Einfrieren, Betäuben,
+  Bluten, Gift, Rüstungsbruch, Elektrisiert, Festgesetzt, Verstümmeln, Blenden, Lähmen, Anfälligkeit ...
 - **Flüche und Male** wenden die Effekte ihrer Gemme an (weniger bei selteneren Monstern).
 - **Bedingungen zählen:** die Boni von Baum und Ausrüstung gegen einen Gegner in einem Zustand (eingefroren, bei vollem Leben, selten ...) und
   solange du selbst in einem bist (kürzlich getötet, bei niedrigem Leben, umzingelt ...).
@@ -273,9 +273,9 @@ haben auch eigene Mechaniken, zum Beispiel:
 - **Totems und Kreaturen:** das Monster des Spiels, das jede Gemme beschwört, auf seiner Stufe, mit eigenem Angriff oder Zauber, eigenem Leben und
   deinen Modifikatoren für Kreaturen. Gegner, die näher an einer Kreatur sind als an dir, greifen sie an.
 - **Stärkungen am Boden:** Banner, Runen, Geweihter Boden, Ley-Linien.
-- **Energie und Auslöser:** Zaubern bei X und die Beschwörungen gewinnen Energie pro Energie des Gegners und lösen ihren Zauber aus.
-- **Boden und Zurückgelassenes:** Eiskristalle, Wirbelwinde und Windhosen, Zerklüfteter Boden, Spalten, die
-  Speere von Speerfeld, Knochenkäfig, Giftige Pusteln, Leichenkerne.
+- **Energie und Auslöser:** Zaubern bei X und die Beschwörungen gewinnen Energie pro Monster-Stärkegrad des Gegners und lösen ihren Zauber aus.
+- **Boden und Zurückgelassenes:** Eiskristalle, Wirbelwinde (auch die von Wirbelwind), Zerklüfteter Boden, Spalten, die
+  Speere von Speerfeld, Knochenkäfig, die Pusteln von Toxisches Wachstum, Leichenkerne.
 - **Verbrauch eines Zustands oder einer Ladung:** Elementare Entzweiung, Explodierende Verhexung, Scharfschuss, Knochenbrechen, Beeinträchtigungen entziehen, die Wogen.
 - **Explosionen beim Tod oder bei Detonation:** Leichenexplosion, Lebendenexplosion, Herold des Blutes, Zermalmende Angst, Abstoßung.
 
