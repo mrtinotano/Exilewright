@@ -2871,7 +2871,7 @@ export function initScene(el, api) {
       const D = auraD[k]; if (!D) continue;
       if (!on) { D.remove(); delete auraD[k]; continue; }
       D.move(pp);
-      if (L.pulse && time % L.pulse < dt) fx.ring(pp, .3, L.r, L.base, L.pulse, { a: .12 });
+      if (L.pulse && time % L.pulse < dt) fx.ring(pp, .3, L.r, L.base, L.pulse, { a: .08 });
       if (L.bolt) { if (time % 1 < .125 && Math.random() < dt * 79) { const on = a => V(pp.x + Math.cos(a) * AURA_R, rnd(.05, .4), pp.z + Math.sin(a) * AURA_R), a = rnd(TAU); fx.bolt(on(a), on(a + rnd(.4, .9)), L.bolt, rnd(.3, .7), .015, .25); } continue; }
       if (L.spark && Math.random() < dt * 32) { const a = rnd(TAU), p = V(pp.x + Math.cos(a) * AURA_R * .88, .05, pp.z + Math.sin(a) * AURA_R * .88); fx.streak(p, V(p.x, .6, p.z), L.spark, rnd(...(L.life || [.35, 1.5])), .012, .15); }
     }
@@ -3771,38 +3771,43 @@ export function initScene(el, api) {
     if (Math.random() < dt * 40) fx.emit(1, { p: { x: c.x, y: .3, z: c.z }, r: .1, v: .1, up: 1.6, life: rnd(.35, .6), size: .5, c: col, k: 2.8, drag: 1 });
     if (Math.random() < dt * 10) fx.emit(1, { p: { x: c.x, y: .3, z: c.z }, r: .15, v: .1, up: 1.2, life: rnd(.5, .8), size: .6, grow: 1.3, c: ITB.back, k: 1.2, a: .5, drag: 1 });
   }
-  // The Ancient Blooms (AncientGiftsVivid / Primal / Wild: azmerianBloom_*.pet): a flower (flower01, its petals 0.64 / 1 /
-  // 0.03) round a glowing core in its kind's colour (*guide_coresphere: Vivid 0.89 / 0.75 / 0.39, Primal 0.15 / 0.48 / 1,
-  // Wild 0.42 / 0.09 / 0.86), sprites drifting off it for 1-2 s, ribbons of energy for 0.5-1.25 s, flares for 0.75-1.25 s
-  // (*guide_flares) and dead leaves for 1-5 s; seen only within its visibility range of you (the skill's text: "see
-  // nearby Ancient Blooms"). Collected (collect_beam_*: its trail to you, Vivid 0.8 / 1 / 1, Primal 0.59 / 0.96 / 1, Wild
-  // 0.95 / 0.43 / 1; pickup_*.pet: sprites for 0.1-0.9 s and petals for 0.3-1.3 s, 0.68 / 1 / 0; *_end.pet: a sphere for
-  // 0.5 s, sprites for 0.1-1.9 s and a ring for 1.5 s; *_pass: you flash, Vivid 0.85 / 1 / 0.09, Primal 0.3 / 0.47 / 0.81,
-  // Wild 0.33 / 0.11 / 0.84). note: the flower is the scene's, six petals of simple shapes; the leaves' colour (their
-  // material has none), the counts and sizes are the scene's
-  const WWG = { petal: 0xd1ff34, bits: 0xd7ff00, leaf: 0x6b5a3a,
+  // The Ancient Blooms (AncientGiftsVivid / Primal / Wild: azmerianBloom_*.pet; the user's video of the game): each
+  // manifests within 8.5 m of you (the skill's text; not its breach_flame_spawn_radius, which its text gives as the 5 m
+  // they are revealed within), a flower lying on the ground (flower01: its petals 0.64 / 1 / 0.03, its middle 0.68 / 1 /
+  // 0) lit in its kind's colour (*guide_coresphere: Vivid 0.89 / 0.75 / 0.39, Primal 0.15 / 0.48 / 1, Wild 0.42 / 0.09 /
+  // 0.86), sprites drifting off it for 1-2 s, ribbons of energy for 0.5-1.25 s, flares for 0.75-1.25 s (*guide_flares)
+  // and dead leaves for 1-5 s; seen only within its visibility range of you (the skill's text). Collected: a fan of its
+  // colour bursting up off it (the video), its trail to you (collect_beam_*: Vivid 0.8 / 1 / 1, Primal 0.59 / 0.96 / 1,
+  // Wild 0.95 / 0.43 / 1; pickup_*.pet: sprites for 0.1-0.9 s and petals for 0.3-1.3 s, 0.68 / 1 / 0; *_end.pet: a sphere
+  // for 0.5 s, sprites for 0.1-1.9 s and a ring for 1.5 s; *_pass: you flash, Vivid 0.85 / 1 / 0.09, Primal 0.3 / 0.47 /
+  // 0.81, Wild 0.33 / 0.11 / 0.84). note: from the video, the flower a star of nine pointed petals about 0.7 m across, its
+  // petals half their own colour, half their kind's; its shape is of simple shapes; the leaves' colour (their material has
+  // none), the counts and sizes are the scene's
+  const WWG = { petal: 0xd1ff34, bits: 0xd7ff00, leaf: 0x6b5a3a, far: 8.5, n: 9,
     vivid: { core: 0xffecb1, flare: 0xffec4b, trail: 0xe8ffff, pass: 0xedff54, end: 0xffecb1 },
     primal: { core: 0x6ab8ff, flare: 0x4bbfff, trail: 0xcafaff, pass: 0xa4c7ff, end: 0x6ab8ff },
     wild: { core: 0xb95dff, flare: 0x8d4bff, trail: 0xf9afff, pass: 0xa864ff, end: 0xffb1ff } };
   function wwgFlower(C) {
-    const g = new THREE.Group(), pm = new THREE.MeshStandardMaterial({ color: WWG.petal, emissive: WWG.petal, emissiveIntensity: .35, roughness: .6, side: THREE.DoubleSide });
-    for (let i = 0; i < 6; i++) { const a = i * TAU / 6, q = new THREE.Mesh(new THREE.SphereGeometry(.12, 8, 6), pm); q.scale.set(.55, .12, 1.3); q.position.set(Math.sin(a) * .14, -.06, Math.cos(a) * .14); q.rotation.set(-.5, a, 0, 'YXZ'); g.add(q); }
-    g.add(new THREE.Mesh(new THREE.SphereGeometry(.09, 10, 8), new THREE.MeshBasicMaterial({ color: fx.color(C.core, 2.2), fog: false })));
-    g.scale.setScalar(1.5); return g;
+    const g = new THREE.Group(), col = new THREE.Color(WWG.petal).lerp(new THREE.Color(C.core), .5);
+    const pm = new THREE.MeshStandardMaterial({ color: col, emissive: col, emissiveIntensity: .6, roughness: .6, side: THREE.DoubleSide });
+    for (let i = 0; i < WWG.n; i++) { const a = i * TAU / WWG.n, q = new THREE.Mesh(new THREE.ConeGeometry(.1, .36, 4).rotateX(Math.PI / 2).translate(0, 0, .18), pm); q.scale.set(1, .3, 1); q.rotation.set(-.35, a, 0, 'YXZ'); g.add(q); }   // pointing out and a little up
+    g.add(new THREE.Mesh(new THREE.SphereGeometry(.09, 10, 6).scale(1, .5, 1), new THREE.MeshBasicMaterial({ color: fx.color(WWG.bits, 1.6), fog: false })));
+    return g;
   }
   function wwgLoop(c, C, dt) {
-    const q = { x: c.x, y: .5, z: c.z };
+    const q = { x: c.x, y: .2, z: c.z };
     if (Math.random() < dt * 8) fx.emit(1, { p: q, r: .2, v: .15, up: .4, life: rnd(1, 2), size: .04, c: C.core, c2: 'white', k: 2.4, drag: 1 });
     if (Math.random() < dt * 3) { const a = V(c.x + rnd(-.15, .15), .4, c.z + rnd(-.15, .15)); fx.streak(a, V(a.x + rnd(-.2, .2), a.y + rnd(.4, .7), a.z + rnd(-.2, .2)), C.core, rnd(.5, 1.25), .015, .5); }
     if (Math.random() < dt * 2) fx.glow(q, .35, C.flare, rnd(.75, 1.25), 1.6);
     if (Math.random() < dt * 1.5) fx.emit(1, { p: { x: c.x, y: .7, z: c.z }, r: .4, v: .1, life: rnd(1, 5), size: .06, c: WWG.leaf, k: 1, g: .3, drag: 2 });
   }
   function wwgPick(c, C) {
-    const a = V(c.x, .5, c.z), b = V(pp.x, 1, pp.z);
+    const a = V(c.x, .2, c.z), b = V(pp.x, 1, pp.z);
+    for (let i = 0; i < 20; i++) { const t = rnd(TAU), r = rnd(.2, .8); fx.streak(a, V(a.x + Math.cos(t) * r, rnd(.8, 1.8), a.z + Math.sin(t) * r), C.end, rnd(.4, .8), .06, .6); }   // its fan
     fx.streak(a, b, C.trail, .3, .04, .3);
     fx.emit(12, { p: a, r: .1, v: 1.5, life: rnd(.1, .9), size: .04, c: C.core, c2: 'white', k: 2.4, drag: 2 });
     fx.emit(10, { p: a, r: .15, v: 1, up: 1, life: rnd(.3, 1.3), size: .06, c: WWG.bits, k: 1.6, g: 1, drag: 2 });
-    fx.ball(b, .5, C.end, .5, 1.4); fx.ring(pp, .2, 1.4, C.end, 1.5, { a: .6 });
+    fx.ball(b, .3, C.end, .5, 1.4); fx.ring(pp, .2, 1.4, C.end, 1.5, { a: .35 });
     fx.emit(16, { p: b, r: .3, v: .8, up: .6, life: rnd(.1, 1.9), size: .04, c: C.end, c2: 'white', k: 2.4, drag: 1.5 });
     me.skin = { at: time, hex: C.pass, dur: .5 };
   }
@@ -3920,7 +3925,7 @@ export function initScene(el, api) {
       { c: 'blood', fl: ITB.life, get: (s, k) => leechIn('life', me.maxL * s['breach_flame_life_leech_%'] / 100 * k) },
       { c: 'cold', fl: ITB.mana, get: (s, k) => leechIn('mana', me.maxM * s['breach_flame_mana_leech_%'] / 100 * k) },
       { c: 'chaos', fl: ITB.chaos, get: (s, k) => { const n = Math.min(10, (buffs.find(b => b.name === 'chayulaFlame')?.n || 0) + 1); setBuff({ label: t('Flame of Chayula'), name: 'chayulaFlame', n, c: css('chaos'), s: 8, gain: { el: 'chaos', pct: n * s['breach_flame_chaos_addition_%'] * k } }); } }] },
-    "Wildwood's Gifts": { spawn: s => s.breach_flame_spawn_rate_ms, kinds: [
+    "Wildwood's Gifts": { spawn: s => s.breach_flame_spawn_rate_ms, far: WWG.far, kinds: [
       { c: 'gold', bloom: WWG.vivid, get: (s, k) => charms().forEach((f, n) => { if (f) me.cc[n] = Math.min(f.max, charmLeft(n) + s.ancient_gifts_charm_charges_restored * k); }) },
       { c: 'cold', bloom: WWG.primal, get: (s, k) => flaskGain(1, s.ancient_gifts_mana_flask_charges_restored * k) },
       { c: 'blood', bloom: WWG.wild, get: (s, k) => flaskGain(0, s.ancient_gifts_life_flask_charges_restored * k) }] },
@@ -3952,7 +3957,7 @@ export function initScene(el, api) {
     const drop = (V, c, again) => { const m = V.kal ? kalRune() : V.bloom ? wwgFlower(V.bloom) : new THREE.Mesh(ORB, V.life ? new THREE.MeshStandardMaterial({ color: LREM.core, emissive: LREM.core, emissiveIntensity: .6, roughness: .12, metalness: .1 }) : new THREE.MeshBasicMaterial({ color: fx.color(V.fl || V.soul || V.orb || V.c, 2.2), fog: false }));
       m.position.set(c.x, .5, c.z); if (V.soul) m.scale.setScalar(.45); if (V.fl) m.scale.set(.6, 1, .6); if (V.kal) kalAppear(c);
       thing(m, (s.base_remnant_duration_ms || SIM.lifetime * 1000) / 1000, { name: S.name, c, end: () => V.kal && kalEnd(c),
-        tick(dt, e) { m.position.y = .5 + Math.sin(e.s * 4) * .08; if (V.kal) kalLoop(m, dt); if (V.fl) itbFlame(c, V.fl, dt); if (V.bloom && (m.visible = dist(pp, c) <= (s.breach_walk_base_visibility_range || 0) / 10)) wwgLoop(c, V.bloom, dt); if (V.life) lremLoop(m.position, e.s, dt); if (V.sang) srLoop(m.position, e.s, dt); if (V.pow) liLoop(m.position, dt); if (V.mana) mremLoop(m.position, dt); if (V.soul && Math.random() < dt * 8) fx.emit(1, { p: { x: c.x + rnd(-.1, .1), y: .5, z: c.z + rnd(-.1, .1) }, r: .05, v: .1, up: 1.6, life: rnd(.375, .625), size: .16, grow: 1.4, c: V.soul, k: 2.4, drag: 1 }); if (dist(pp, c) <= reach) { e.dead = true; collect(S, V, c); if (!again && s.remnants_you_create_reappear_X_ms_after_being_collected) later(s.remnants_you_create_reappear_X_ms_after_being_collected / 1000, () => drop(V, c, true)); } } });   // Stormweaver's reappearing once
+        tick(dt, e) { m.position.y = V.bloom ? .05 : .5 + Math.sin(e.s * 4) * .08; if (V.kal) kalLoop(m, dt); if (V.fl) itbFlame(c, V.fl, dt); if (V.bloom && (m.visible = dist(pp, c) <= (s.breach_walk_base_visibility_range || 0) / 10)) wwgLoop(c, V.bloom, dt); if (V.life) lremLoop(m.position, e.s, dt); if (V.sang) srLoop(m.position, e.s, dt); if (V.pow) liLoop(m.position, dt); if (V.mana) mremLoop(m.position, dt); if (V.soul && Math.random() < dt * 8) fx.emit(1, { p: { x: c.x + rnd(-.1, .1), y: .5, z: c.z + rnd(-.1, .1) }, r: .05, v: .1, up: 1.6, life: rnd(.375, .625), size: .16, grow: 1.4, c: V.soul, k: 2.4, drag: 1 }); if (dist(pp, c) <= reach) { e.dead = true; collect(S, V, c); if (!again && s.remnants_you_create_reappear_X_ms_after_being_collected) later(s.remnants_you_create_reappear_X_ms_after_being_collected / 1000, () => drop(V, c, true)); } } });   // Stormweaver's reappearing once
     };
     const only = ['red', 'blue', 'purple'].findIndex(c => s[`can_only_spawn_${c}_flame_of_chayula_remnants`]);   // Acolyte of Chayula's Choice of Life / Mana / Power: every Flame is that one
     for (let j = 0; j < n; j++) drop(R.kinds ? R.kinds[only >= 0 && S.name === 'Into the Breach' ? only : Math.floor(rnd(R.kinds.length))] : R, j ? around(p, SIM.pickup) : { x: p.x, z: p.z });
@@ -17727,7 +17732,7 @@ export function initScene(el, api) {
     const OW = sheet().owl; if (OW) { me.owlT = (me.owlT || 0) + dt * (1 + OW.faster / 100); if (me.owlT >= OWL.every) { me.owlT = 0; if ((me.owls || 0) < OWL.max) { me.owls = (me.owls || 0) + 1; hudT = 0; } } }
     if (empower.some(e => e.type === 'bounty')) pbyIdle(dt);   // Primal Bounty: empowered
     const MB = magma()?.dmg.stats; me.lava = MB ? Math.min(1, (me.lava || 0) + dt * 1000 / (MB.igneous_shield_charge_up_time_ms * (1 + MB['igneous_shield_charge_up_time_+%'] / 100))) : 0; magmaLook(dt);
-    for (const S of remnantSkills()) { const R = REMNANT[S.name], s = rstats(S); if (R.spawn && time - (remnantAt[S.name] ?? -99) >= R.spawn(s) / 1000) { remnantAt[S.name] = time; remnant(S, around(pp, s.breach_flame_spawn_radius / 10)); } }   // Flames, Blooms
+    for (const S of remnantSkills()) { const R = REMNANT[S.name], s = rstats(S); if (R.spawn && time - (remnantAt[S.name] ?? -99) >= R.spawn(s) / 1000) { remnantAt[S.name] = time; remnant(S, around(pp, R.far || s.breach_flame_spawn_radius / 10)); } }   // Flames, Blooms
     const SP = me.spectral; if (SP && time - SP.at >= SP.wait) { me.spectral = null; for (let k = 0; k < SP.n; k++) later(k * SP.every, () => { const X = { ...SP.S, spent: 0 }; aim(X, near(pp, 15)?.pos ?? { x: pp.x + SP.S.dx, z: pp.z + SP.S.dz }); K.projectile(X); }); }   // Spectral Volley
     const LR = banner('life_regeneration_per_minute'); if (LR) me.life = gain(me.life, me.maxL, LR / 60 * dt);
     // Consecrated Ground: on it you regenerate 5% of your maximum life a second (keywords.json), more by its effect (Consecrate)
