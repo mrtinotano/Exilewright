@@ -125,6 +125,7 @@ export function initSettings(el, loot) {
         <div class="optrow"><label>${t('Language')} <select data-lang>${Object.entries(LANGS).map(([k, name]) => opt(k, name, k === lang)).join('')}</select></label></div>
         <div class="optrow"><a class="btn" href="https://github.com/mrtinotano/Exilewright/issues/new" target="_blank" rel="noopener">${t('Report a problem')}</a></div>
         ${win.app ? `<div class="optrow"><button data-do="update">${t('Check for updates')}</button>${upd ? ` <span class="${updErr ? 'opterr' : 'optmsg'}">${esc(upd)}</span>` : ''}</div>` : ''}
+        <p class="disc">${t('Fan-made, not affiliated with or endorsed by Grinding Gear Games. Path of Exile, its data and images are © Grinding Gear Games.')}</p>
       </section>
       ${msg ? `<p class="opterr">${esc(msg)}</p>` : ''}
     </div>`;

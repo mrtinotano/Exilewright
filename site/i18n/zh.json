@@ -26,7 +26,7 @@
  "import.text": "Path of Building 2 代碼與連結（pobb.in、poe.ninja、Maxroll、poe2db），以及供遊戲內建 build 規劃器使用的 .build 檔案。",
  "data.title": "遊戲本身的數值",
  "data.text": "所有數值都來自遊戲的資料檔，並在每次改版後重新產生。沒有任何捏造的數字。",
- "rules.title": "遵守 GGG 的規則",
+ "rules.title": "依循 GGG 的規則打造",
  "rules.text": "一次按鍵，一個動作。它絕不讀取遊戲的記憶體或畫面，也絕不移動滑鼠。",
  "privacy.title": "隱私",
  "privacy.text": "無需帳號、無遙測、無分析。你的 build 只會留在你的電腦上。",

@@ -189,7 +189,7 @@ macOS에서는 빌드가 `~/Library/Application Support/Exilewright`에 저장�
 **컨트롤러 사용 시**: 컨트롤러로 아이템을 선택하고, 마우스 포인터는 어떤 아이템 위에도 두지 않은 채 키보드에서 Ctrl+C 또는
 단축키를 누르세요. 그러면 창이 화면 위쪽 가운데에 표시됩니다.
 
-**게임의 규칙 안에서**: 키 한 번에 아이템 하나. [GGG의 도구 규칙](https://www.pathofexile.com/developer/docs)이 요구하는 대로
+**GGG의 규칙을 따르도록 제작**: 키 한 번에 아이템 하나. [GGG의 도구 규칙](https://www.pathofexile.com/developer/docs)이 요구하는 대로
 앱은 게임의 메모리나 화면을 읽지 않고 마우스를 움직이지도 않으므로, 인벤토리 전체를 스캔하는 기능은 없습니다.
 
 ## 아이템 필터

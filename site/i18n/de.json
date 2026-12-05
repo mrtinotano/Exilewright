@@ -26,7 +26,7 @@
  "import.text": "Codes und Links von Path of Building 2 (pobb.in, poe.ninja, Maxroll, poe2db) und eine .build-Datei für den Build-Planer des Spiels.",
  "data.title": "Die Zahlen des Spiels",
  "data.text": "Jeder Wert stammt aus den Datendateien des Spiels, nach jedem Patch neu erzeugt. Nichts ist erfunden.",
- "rules.title": "Im Rahmen der Regeln von GGG",
+ "rules.title": "Nach den Regeln von GGG gebaut",
  "rules.text": "Ein Tastendruck, eine Aktion. Es liest nie den Speicher oder Bildschirm des Spiels und bewegt nie die Maus.",
  "privacy.title": "Privat",
  "privacy.text": "Kein Konto, keine Telemetrie, keine Analysen. Deine Builds bleiben auf deinem Computer.",

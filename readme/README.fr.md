@@ -190,7 +190,7 @@ exclusif). Le résultat apparaît dans une petite fenêtre à côté du pointeur
 **Avec une manette** : choisissez l'objet avec la manette, ne laissez le pointeur de la souris sur aucun objet et appuyez sur Ctrl+C ou sur le
 raccourci au clavier. La fenêtre s'affiche alors en haut au centre de l'écran.
 
-**Dans le respect des règles du jeu** : une pression de touche, un objet. L'application ne lit jamais la mémoire ni l'écran du jeu et ne déplace jamais
+**Conçu pour suivre les règles de GGG** : une pression de touche, un objet. L'application ne lit jamais la mémoire ni l'écran du jeu et ne déplace jamais
 la souris, comme le demandent [les règles de GGG pour les outils](https://www.pathofexile.com/developer/docs) ; il n'y a donc pas d'analyse de
 tout l'inventaire.
 

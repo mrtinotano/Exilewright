@@ -191,7 +191,7 @@ exclusiva). O resultado aparece em uma janela pequena ao lado do ponteiro.
 **Com um controle**: escolha o item com o controle, deixe o ponteiro do mouse sobre nenhum item e pressione Ctrl+C ou o
 atalho no teclado. A janela então aparece no meio superior da tela.
 
-**Dentro das regras do jogo**: um toque de tecla, um item. O aplicativo nunca lê a memória nem a tela do jogo e nunca move
+**Feito para seguir as regras da GGG**: um toque de tecla, um item. O aplicativo nunca lê a memória nem a tela do jogo e nunca move
 o mouse, como pedem as [regras da GGG para ferramentas](https://www.pathofexile.com/developer/docs), então não há varredura do
 inventário inteiro.
 

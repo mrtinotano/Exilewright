@@ -191,7 +191,7 @@ screen). The result shows in a small window next to the pointer.
 **With a controller**: pick the item with the controller, keep the mouse pointer over no item and press Ctrl+C or the
 shortcut on the keyboard. The window then shows at the top middle of the screen.
 
-**Within the game's rules**: one key press, one item. The app never reads the game's memory or screen and never moves
+**Made to follow GGG's rules**: one key press, one item. The app never reads the game's memory or screen and never moves
 the mouse, as [GGG's rules for tools](https://www.pathofexile.com/developer/docs) ask, so there is no scan of the
 whole inventory.
 

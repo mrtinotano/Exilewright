@@ -191,7 +191,7 @@ exclusiva). El resultado se muestra en una ventana pequeña junto al puntero.
 **Con mando**: elige el objeto con el mando, deja el puntero del ratón sobre ningún objeto y pulsa Ctrl+C o el
 atajo en el teclado. La ventana se muestra entonces en el centro de la parte superior de la pantalla.
 
-**Dentro de las reglas del juego**: una pulsación de tecla, un objeto. La aplicación nunca lee la memoria ni la pantalla del juego y nunca mueve
+**Hecho para seguir las reglas de GGG**: una pulsación de tecla, un objeto. La aplicación nunca lee la memoria ni la pantalla del juego y nunca mueve
 el ratón, como piden las [reglas de GGG para herramientas](https://www.pathofexile.com/developer/docs), así que no hay un escaneo de
 todo el inventario.
 

@@ -26,7 +26,7 @@
  "import.text": "Path of Building 2 のコードとリンク（pobb.in、poe.ninja、Maxroll、poe2db）と、ゲーム内ビルドプランナー用の .build ファイル。",
  "data.title": "ゲームそのものの数値",
  "data.text": "すべての値はゲームのデータファイルに基づき、パッチのたびに再生成されます。作り話は一切ありません。",
- "rules.title": "GGG のルールの範囲内",
+ "rules.title": "GGG のルールに沿った設計",
  "rules.text": "キー 1 回につき操作 1 つ。ゲームのメモリや画面を読み取らず、マウスも動かしません。",
  "privacy.title": "プライベート",
  "privacy.text": "アカウント不要、テレメトリーもアナリティクスもなし。ビルドはお使いのコンピューターから出ません。",

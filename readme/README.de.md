@@ -191,7 +191,7 @@ nichts gezeichnet). Das Ergebnis erscheint in einem kleinen Fenster neben dem Ma
 **Mit einem Controller**: Wähle den Gegenstand mit dem Controller, lass den Mauszeiger über keinem Gegenstand und drücke Strg+C oder die
 Tastenkombination auf der Tastatur. Das Fenster erscheint dann oben in der Mitte des Bildschirms.
 
-**Im Rahmen der Regeln des Spiels**: ein Tastendruck, ein Gegenstand. Die App liest nie den Speicher oder Bildschirm des Spiels und bewegt nie
+**Nach den Regeln von GGG gebaut**: ein Tastendruck, ein Gegenstand. Die App liest nie den Speicher oder Bildschirm des Spiels und bewegt nie
 die Maus, wie es [die Regeln von GGG für Werkzeuge](https://www.pathofexile.com/developer/docs) verlangen; deshalb gibt es keinen Scan des
 gesamten Inventars.
 

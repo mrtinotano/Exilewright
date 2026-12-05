@@ -1074,5 +1074,6 @@
  "Dungeon name": "ชื่อดันเจียน",
  "Save this dungeon": "บันทึกดันเจียนนี้",
  "Collision and hit detection: enemies are circles on flat ground. Nothing goes through your walls.": "การชนและการตรวจจับการโจมตี: ศัตรูเป็นวงกลมบนพื้นราบ ไม่มีสิ่งใดผ่านกำแพงของคุณได้",
- "Planning mode · Esc: leave": "โหมดวางแผน · Esc: ออก"
+ "Planning mode · Esc: leave": "โหมดวางแผน · Esc: ออก",
+ "Fan-made, not affiliated with or endorsed by Grinding Gear Games. Path of Exile, its data and images are © Grinding Gear Games.": "เป็นโปรเจกต์ที่แฟนทำขึ้น ไม่ได้เกี่ยวข้องหรือได้รับการรับรองจาก Grinding Gear Games Path of Exile ข้อมูลและรูปภาพของเกมเป็นลิขสิทธิ์ © Grinding Gear Games"
 }

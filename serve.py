@@ -139,7 +139,7 @@ trade_data = {}   # the site's lists (leagues, stats...): what -> (when it was a
 
 def trade(path, body=None):
     """-> (status, body, headers to pass on) of a trade API call; the site's error replies are answers too"""
-    headers = dict(UA, Accept='application/json')
+    headers = dict(CONTACT_UA, Accept='application/json')
     if body is not None:
         headers['Content-Type'] = 'application/json'
     try:
@@ -554,10 +554,11 @@ def watch_keys():
                     user.keybd_event(k, 0, how, 0)
 
 
-VERSION = '0.98'   # the app's version: the window's title, the update check and the installer (build_app.py) take it from here
+VERSION = '0.99'   # the app's version: the window's title, the update check and the installer (build_app.py) take it from here
 RELEASES = 'mrtinotano/Exilewright'   # the GitHub repository whose latest release is the newest version
-# poe2scout asks those who keep using its API for contact information in the User-Agent: where the app lives
-SCOUT_UA = {'User-Agent': f'Exilewright/{VERSION} (+https://github.com/{RELEASES})'}
+# GGG's developer guidelines (the trade site) and poe2scout ask apps for contact information in the User-Agent: where
+# the app lives
+CONTACT_UA = {'User-Agent': f'Exilewright/{VERSION} (contact: https://github.com/{RELEASES})'}
 MAC = sys.platform == 'darwin'
 FROZEN = getattr(sys, 'frozen', False)   # the executable PyInstaller makes (packaging/build_app.py): the files are inside it
 HERE = sys._MEIPASS if FROZEN else os.path.dirname(os.path.abspath(__file__))
@@ -680,7 +681,7 @@ class Handler(SimpleHTTPRequestHandler):
         if not re.fullmatch(r'[\w ]{1,60}', league) or not re.fullmatch(r'[\w-]{0,80}', item):   # \w: "legacy-of-mjölner"
             return self.reply_json(400, b'{"error":{"message":"bad price"}}')
         try:
-            return self.reply_json(200, call(SCOUT + quote(league) + ('/Currencies/' + quote(item) if item else '/ReferenceCurrencies'), ua=SCOUT_UA))
+            return self.reply_json(200, call(SCOUT + quote(league) + ('/Currencies/' + quote(item) if item else '/ReferenceCurrencies'), ua=CONTACT_UA))
         except Exception as e:
             return self.reply_json(502, json.dumps({'error': {'message': str(e)}}).encode())
 
