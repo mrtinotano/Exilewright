@@ -12360,10 +12360,22 @@ export function initScene(el, api) {
     fx.emit(8, { p: q, r: .3, v: .6, up: .8, life: rnd(.75, 1.75), size: .05, c: BLL.glass, c2: 'white', k: 2, drag: 1 });
     fx.emit(4, { p: q, r: .3, v: .3, up: .6, life: rnd(.6, 1.2), size: .35, grow: 1.5, c: BLL.smoke, smoke: true, a: .25, drag: 1 });
   }
-  // Withering Presence: while on, every its interval it Withers the enemies in your Presence, for its duration
+  // Withering Presence: while on, every its interval it Withers the enemies in your Presence, for its duration. Its aura
+  // shows nothing round you (its buff withering_presence_reservation: BuffVisuals invisible; no tutorial video)
   function withering(dt) {
+    witherOrbs();
     const S = onS('Withering Presence'); if (!S || (me.witherIn = (me.witherIn ?? 0) - dt) > 0) return;
     me.witherIn = S.dmg.stats.skill_withering_presence_frequency_ms / 1000; for (const d of inside(pp, sheet().overgrow.r)) withers(d, durOf(S));
+  }
+  // Withered's look (BuffDefinitions withered: BuffVisuals wither_resistance, its orbs WitherCharge: chargefloat_wither.ao):
+  // an orb per stack floating round the enemy's head (chargeWither.pet: a sphere, charge_WitherCore near black, lit
+  // through its LUT 0.73 / 0.2 / 4). note: their orbit (0.45 m, a turn every 3 s), height and size are the scene's
+  const WTH = { core: 0x773fff, r: .45, turn: 3 };
+  function witherOrbs() {
+    for (const d of dummies) {
+      const n = d.dead ? 0 : (d.wither || []).filter(u => u.until > time).length;
+      for (let i = 0; i < n; i++) { const a = time * TAU / WTH.turn + i * TAU / n; fx.emit(1, { p: { x: d.pos.x + Math.cos(a) * WTH.r * d.sc, y: 2.1 * d.sc, z: d.pos.z + Math.sin(a) * WTH.r * d.sc }, v: 0, life: .12, size: .28, c: WTH.core, k: 2 }); }
+    }
   }
   function bells(dt) {
     const S = onS('Hollow Focus'), st = S?.dmg?.stats; if (!st) return;
