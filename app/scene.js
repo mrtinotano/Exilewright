@@ -13953,13 +13953,45 @@ export function initScene(el, api) {
     const { k } = reviveFallen(me.grim); me.grim = 0;
     fx.ring(pp, .3, 2, 'chaos', .5); say(t('{0}: {1} Revived', S.label, k), 'chaos');
   }
-  // Wind Serpent's Fury: its spear thrust in a line in front of you (its area long, its secondary radius wide), then for
-  // each Frenzy Charge it consumed a Wind Serpent (its part) along it, one after another. note: the knockback is not
-  // simulated, nor a serpent's own path (the data gives none): they follow the thrust's line
+  // Wind Serpent's Fury (spear_serpentstrike: serpent_attack.ao, snakeImpact_01.ao, attachments/serpent.ao; its tutorial
+  // video): its spear thrust in a line in front of you, its area long and its secondary radius wide: a spike of wind for
+  // 1 s (spearSpike 0.91 / 1 / 0.88), a cone of wind for 0.325 s (windCone 0.89 / 1 / 0.75), a sonic boom for 0.4 s, wind
+  // swirling over the ground for 0.65-0.75 s and its core for 0.5 s (stabCore's look-up 1 / 0.85 / 0.55), the screen
+  // shaking at 0.125 s. Then for each Frenzy Charge it consumed a Wind Serpent (its part) along it, one after another: a
+  // green serpent of wind (serpent_Skin's look-up 0.51 / 1 / 0.18) arching over the line, rising over 0.4 s and gone by
+  // 1.5 s (its fade curve); where it hits (snakeHit.pet) a splash for 0.1 s (0.71 / 1 / 0.31), a wave for 0.1-0.23 s
+  // (0.94 / 1 / 0.7), a shimmering ring for 0.2 s and embers for 0.4-1.2 s (0.53 / 1 / 0.3). Each Knocks Back what it hits
+  // its base distance, taken as world units, 108.7 a metre (the thrust 13.8 m, a serpent 4.6 m). note: a serpent is a tube
+  // arching over the line (its mesh is not loaded); its arch, the serpents 0.2 s apart (the video), the counts and sizes
+  // are the scene's; the wind gathering on your spear before the thrust is not drawn; nor a serpent's own path (the data
+  // gives none): they follow the thrust's line
+  const WSF = { spike: 0xf5fff0, cone: 0xf2ffe1, core: 0xffedc4, boom: 0xffffff, snake: 0xbeff74, splash: 0xdbff98, wave: 0xf8ffda, ember: 0xc0ff95, wu: 108.7, gap: .2 };
+  function wsfThrust(c, b, w) {
+    const dx = b.x - c.x, dz = b.z - c.z, L = Math.hypot(dx, dz), q = { x: c.x + dx / L, y: 1, z: c.z + dz / L };
+    fx.strip(c, b, w, WSF.cone, .325, { a: .8, k: 2, y: .5 }); fx.streak(V(c.x, 1, c.z), V(b.x, 1, b.z), WSF.spike, .3, .07, 3);
+    fx.glow(q, 1.2, WSF.core, .5, 2.4); fx.ring(q, .3, 2, WSF.boom, .4, { a: .7, y: 1 });
+    fx.emit(30, { p: { x: (c.x + b.x) / 2, y: .1, z: (c.z + b.z) / 2 }, r: L / 2, dir: V(dx / L * 4, .2, dz / L * 4), v: .5, flat: true, life: rnd(.65, .75), size: .5, grow: 1.8, c: WSF.cone, smoke: true, a: .3, drag: 1.5 });
+    later(.125, () => { shake = Math.max(shake, .3); });
+  }
+  function wsfSerpent(c, b, k) {
+    const dx = b.x - c.x, dz = b.z - c.z, L = Math.hypot(dx, dz), px = -dz / L, pz = dx / L, s = k % 2 ? 1 : -1, h = rnd(1, 1.6), pts = [];
+    for (let i = 0; i <= 16; i++) { const f = i / 16, o = s * Math.sin(f * TAU) * 1.2 * Math.sin(f * Math.PI); pts.push(V(c.x + dx * f + px * o, .8 + Math.sin(f * Math.PI) * h, c.z + dz * f + pz * o)); }   // weaving side to side
+    const g = new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 80, .05, 5), m = new THREE.Mesh(g, fx.glowMat(WSF.snake, 1.4, 0)), n = g.index.count; m.userData.own = true;
+    fx.add(m, 1.5, u => { const t = u * 1.5; g.setDrawRange(0, Math.ceil(n * Math.min(1, t / .4) / 6) * 6); m.material.opacity = .6 * (t < .4 ? t / .4 : t < .9 ? 1 : Math.max(0, 1 - (t - .9) / .6)); });
+  }
+  function wsfHit(p) {
+    const q = { x: p.x, y: 1, z: p.z };
+    fx.glow(q, .6, WSF.splash, .1, 2.6); fx.ball(q, .5, WSF.wave, .2, 1.6); fx.ring(p, .2, .8, WSF.splash, .2, { a: .8, y: .6 });
+    fx.emit(10, { p: q, r: .2, v: 2, up: 1, life: rnd(.4, 1.2), size: .05, c: WSF.ember, c2: 'white', k: 2.4, g: 3, drag: 1.5 });
+  }
   K.serpent = S => {
     const c = S.from, b = { x: c.x + S.dx * S.A, z: c.z + S.dz * S.A }, w = S.G.radius2 || 1, X = partOf(S, 'WindSerpentsFurySnakePlayer');
-    const thrust = T => { fx.strip(c, b, w * 2, T.el, .4, { a: .7 }); for (const d of dummies) if (!d.dead && segDist(d.pos, c, b) <= w + SIM.body) hit(d, T); };
-    thrust(S); if (X) for (let k = 1; k <= S.spent; k++) later(.2 * k, () => thrust(X));
+    const thrust = (T, k) => {
+      if (k) wsfSerpent(c, b, k); else wsfThrust(c, b, w);
+      const L = (T.dmg.stats.base_knockback_distance || 0) / WSF.wu * (1 + (T.dmg.stats['active_skill_knockback_distance_+%_final'] || 0) / 100);
+      for (const d of dummies) if (!d.dead && segDist(d.pos, c, b) <= w / 2 + SIM.body * d.sc && hit(d, T)) { if (k) wsfHit(d.pos); if (L) knock(c, d, L); }
+    };
+    thrust(S, 0); if (X) for (let k = 1; k <= S.spent; k++) later(WSF.gap * k, () => thrust(X, k));
   };
   // Its look (runicsupports/eternalmarch): used, Runic Ward's blue rises off you (AOE: 24 embers for 1.7 s, 0.12 / 0.42 / 1;
   // 32 ember strings for 2.6 s and 6 curls of smoke spiralling up for 3 s, 0.42 / 0.88 / 1); each minion it Revives rises in
