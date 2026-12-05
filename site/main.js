@@ -33,10 +33,10 @@
 
   // the visitor's system first
   const plat = (navigator.userAgentData?.platform || navigator.platform || navigator.userAgent || '').toLowerCase();
-  if (/mac|iphone|ipad/.test(plat)) {
+  const os = /mac|iphone|ipad/.test(plat) ? 'mac' : /win/.test(plat) ? 'win' : '';
+  if (os === 'mac') {
     const win = document.querySelector('.cta [data-os="win"]'), mac = document.querySelector('.cta [data-os="mac"]');
     win.classList.remove('primary'); mac.classList.add('primary'); mac.after(win);
   }
-  const os = /mac|iphone|ipad/.test(plat) ? 'mac' : /win/.test(plat) ? 'win' : '';
   if (os) document.querySelector(`.dl-card[data-os="${os}"]`)?.classList.add('mine');
 })();

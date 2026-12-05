@@ -1,6 +1,6 @@
 :root {
   --bg: #0c0a07; --bg2: #14110c; --panel: #1a1610; --line: #3a3122; --gold: #d8b46a; --gold2: #f0d79c;
-  --text: #e9e0cc; --dim: #a99d86; --win: #3b82c4; --kofi: #ff5e5b;
+  --text: #e9e0cc; --dim: #a99d86; --kofi: #ff5e5b;
   --serif: Georgia, "Times New Roman", serif;
   --sans: "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
 }
