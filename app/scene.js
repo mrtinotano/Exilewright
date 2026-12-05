@@ -16752,7 +16752,7 @@ export function initScene(el, api) {
     const st = S.dmg.stats, c = { x: pp.x, z: pp.z }, R = S.A * Math.sqrt(1 + st['wind_dancer_area_of_effect_+%_final_per_stage'] * n / 100);
     const X = { ...S, mult: S.mult * (1 + st['wind_dancer_damage_+%_final_per_stage'] * n / 100) }, L = KNOCK.base * (1 + st['wind_dancer_knockback_+%_final_per_stage'] * n / 100);
     me.wind = 0; wdGale(c, R);
-    for (const d of dummies) if (!d.dead && dist(d.pos, c) <= R + SIM.body && hit(d, X)) knock(c, d, L);
+    for (const d of inside(c, R)) if (hit(d, X)) knock(c, d, L);
     touch(c, R, X);
   }
   // Its look (reservation_winddance; no tutorial video). With a stage, wisps of wind drift off your body for 1 s
