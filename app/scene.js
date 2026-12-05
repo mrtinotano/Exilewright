@@ -2787,6 +2787,9 @@ export function initScene(el, api) {
   // peak at 35 % of its width, its outer quarter) through noise_crater_01's craters, in its 0.575 / 0.15 / 1
   // Into the Breach's Breach around you (BreachWalkRing: breachVision_Aura.pet, its aura mesh through noise_caustic_05 in
   // breachVision_Aura_R1's 0.36 / 0.2 / 1) out to its breach_walk_base_visibility_range (50: 5 m)
+  // Wildwood's Gifts' Azmerian vision round you (AncientGiftsRing: azmerianVision_Aura.pet, its aura mesh through
+  // noise_caustic_010 in azmerianVisionAura_R1's 0.94 / 0.81 / 0.4) out to its breach_walk_base_visibility_range (50: 5 m),
+  // a ring pulsing out of you every 1.2 s (pulse_ring_01). note: the pulse's reach (the ring's) is the scene's
   // Malice's red (MiscAnimated CriticalWeaknessAuraEffect: aura_pride aura_zone.pet; prideBase 12 / 2.5 / 3, its sparks
   // 32 / 1.15 / 0.9 for 0.25-0.5 s); the Critical Weakness it inflicts shows nothing on the enemy (its BuffVisual has no
   // effect)
@@ -2796,7 +2799,8 @@ export function initScene(el, api) {
   // 1.2 / 4.7 / 8 and bolts on it, 8 a second for 0.1-0.75 s (purityLight_Bolts: strike02, their colour its own). Two Purities on share the ring, half each (aura_180_*: Aura Angle 180°), all three a
   // third each (aura_120_*), turning together: fire, cold, lightning in that order (purity_ColdLight its cold flipped)
   const AURA_LOOK = { Discipline: { base: 0x2696ff, spark: 0x081fff }, Malice: { base: 0xff353f, spark: 0xff0907, life: [.25, .5] }, Fulmination: { base: 0x1170ff, bolt: 0x404eff }, Impurity: { base: 0x9326ff, tex: () => bandTex('crater_ring', 'noise_crater_01_bc7') }, 'Purity of Fire': { base: 0xff6030, tex: () => bandTex('caustic_ring', 'noise_caustic_01_bc7'), spin: 0 }, 'Purity of Ice': { base: 0x66a0ff, spin: 0 }, 'Purity of Lightning': { base: 0x2696ff, spin: 0, drops: 8 },
-    'Into the Breach': { base: 0x5c33ff, tex: () => bandTex('breach_ring', 'noise_caustic_05_uncompressed', .12), r: 5, spin: .08 } }, AURA_R = 1;
+    'Into the Breach': { base: 0x5c33ff, tex: () => bandTex('breach_ring', 'noise_caustic_05_uncompressed', .12), r: 5, spin: .08 },
+    "Wildwood's Gifts": { base: 0xffefae, tex: () => bandTex('azmerian_ring', 'noise_caustic_010_bc7', .12), r: 5, spin: .08, pulse: 1.2 } }, AURA_R = 1;
   // a noise texture read through a band round the edge of a circle (its outer quarter, else its `w`), rising to its peak
   // at 35 % of its width: Impurity's craters, the Breach's caustics
   function bandTex(key, file, w = .25) {
@@ -2867,6 +2871,7 @@ export function initScene(el, api) {
       const D = auraD[k]; if (!D) continue;
       if (!on) { D.remove(); delete auraD[k]; continue; }
       D.move(pp);
+      if (L.pulse && Math.floor(time / L.pulse) !== Math.floor((time - dt) / L.pulse)) fx.ring(pp, .3, L.r, L.base, L.pulse, { a: .12 });
       if (L.bolt) { if (time % 1 < .125 && Math.random() < dt * 79) { const on = a => V(pp.x + Math.cos(a) * AURA_R, rnd(.05, .4), pp.z + Math.sin(a) * AURA_R), a = rnd(TAU); fx.bolt(on(a), on(a + rnd(.4, .9)), L.bolt, rnd(.3, .7), .015, .25); } continue; }
       if (L.spark && Math.random() < dt * 32) { const a = rnd(TAU), p = V(pp.x + Math.cos(a) * AURA_R * .88, .05, pp.z + Math.sin(a) * AURA_R * .88); fx.streak(p, V(p.x, .6, p.z), L.spark, rnd(...(L.life || [.35, 1.5])), .012, .15); }
     }
@@ -3766,6 +3771,41 @@ export function initScene(el, api) {
     if (Math.random() < dt * 40) fx.emit(1, { p: { x: c.x, y: .3, z: c.z }, r: .1, v: .1, up: 1.6, life: rnd(.35, .6), size: .5, c: col, k: 2.8, drag: 1 });
     if (Math.random() < dt * 10) fx.emit(1, { p: { x: c.x, y: .3, z: c.z }, r: .15, v: .1, up: 1.2, life: rnd(.5, .8), size: .6, grow: 1.3, c: ITB.back, k: 1.2, a: .5, drag: 1 });
   }
+  // The Ancient Blooms (AncientGiftsVivid / Primal / Wild: azmerianBloom_*.pet): a flower (flower01, its petals 0.64 / 1 /
+  // 0.03) round a glowing core in its kind's colour (*guide_coresphere: Vivid 0.89 / 0.75 / 0.39, Primal 0.15 / 0.48 / 1,
+  // Wild 0.42 / 0.09 / 0.86), sprites drifting off it for 1-2 s, ribbons of energy for 0.5-1.25 s, flares for 0.75-1.25 s
+  // (*guide_flares) and dead leaves for 1-5 s; seen only within its visibility range of you (the skill's text: "see
+  // nearby Ancient Blooms"). Collected (collect_beam_*: its trail to you, Vivid 0.8 / 1 / 1, Primal 0.59 / 0.96 / 1, Wild
+  // 0.95 / 0.43 / 1; pickup_*.pet: sprites for 0.1-0.9 s and petals for 0.3-1.3 s, 0.68 / 1 / 0; *_end.pet: a sphere for
+  // 0.5 s, sprites for 0.1-1.9 s and a ring for 1.5 s; *_pass: you flash, Vivid 0.85 / 1 / 0.09, Primal 0.3 / 0.47 / 0.81,
+  // Wild 0.33 / 0.11 / 0.84). note: the flower is the scene's, six petals of simple shapes; the leaves' colour (their
+  // material has none), the counts and sizes are the scene's
+  const WWG = { petal: 0xd1ff34, bits: 0xd7ff00, leaf: 0x6b5a3a,
+    vivid: { core: 0xffecb1, flare: 0xffec4b, trail: 0xe8ffff, pass: 0xedff54, end: 0xffecb1 },
+    primal: { core: 0x6ab8ff, flare: 0x4bbfff, trail: 0xcafaff, pass: 0xa4c7ff, end: 0x6ab8ff },
+    wild: { core: 0xb95dff, flare: 0x8d4bff, trail: 0xf9afff, pass: 0xa864ff, end: 0xffb1ff } };
+  function wwgFlower(C) {
+    const g = new THREE.Group(), pm = new THREE.MeshStandardMaterial({ color: WWG.petal, emissive: WWG.petal, emissiveIntensity: .35, roughness: .6, side: THREE.DoubleSide });
+    for (let i = 0; i < 6; i++) { const a = i * TAU / 6, q = new THREE.Mesh(new THREE.SphereGeometry(.12, 8, 6), pm); q.scale.set(.55, .12, 1.3); q.position.set(Math.sin(a) * .14, -.06, Math.cos(a) * .14); q.rotation.set(-.5, a, 0, 'YXZ'); g.add(q); }
+    g.add(new THREE.Mesh(new THREE.SphereGeometry(.09, 10, 8), new THREE.MeshBasicMaterial({ color: fx.color(C.core, 2.2), fog: false })));
+    g.scale.setScalar(1.5); return g;
+  }
+  function wwgLoop(c, C, dt) {
+    const q = { x: c.x, y: .5, z: c.z };
+    if (Math.random() < dt * 8) fx.emit(1, { p: q, r: .2, v: .15, up: .4, life: rnd(1, 2), size: .04, c: C.core, c2: 'white', k: 2.4, drag: 1 });
+    if (Math.random() < dt * 3) { const a = V(c.x + rnd(-.15, .15), .4, c.z + rnd(-.15, .15)); fx.streak(a, V(a.x + rnd(-.2, .2), a.y + rnd(.4, .7), a.z + rnd(-.2, .2)), C.core, rnd(.5, 1.25), .015, .5); }
+    if (Math.random() < dt * 2) fx.glow(q, .35, C.flare, rnd(.75, 1.25), 1.6);
+    if (Math.random() < dt * 1.5) fx.emit(1, { p: { x: c.x, y: .7, z: c.z }, r: .4, v: .1, life: rnd(1, 5), size: .06, c: WWG.leaf, k: 1, g: .3, drag: 2 });
+  }
+  function wwgPick(c, C) {
+    const a = V(c.x, .5, c.z), b = V(pp.x, 1, pp.z);
+    fx.streak(a, b, C.trail, .3, .04, .3);
+    fx.emit(12, { p: a, r: .1, v: 1.5, life: rnd(.1, .9), size: .04, c: C.core, c2: 'white', k: 2.4, drag: 2 });
+    fx.emit(10, { p: a, r: .15, v: 1, up: 1, life: rnd(.3, 1.3), size: .06, c: WWG.bits, k: 1.6, g: 1, drag: 2 });
+    fx.ball(b, .5, C.end, .5, 1.4); fx.ring(pp, .2, 1.4, C.end, 1.5, { a: .6 });
+    fx.emit(16, { p: b, r: .3, v: .8, up: .6, life: rnd(.1, 1.9), size: .04, c: C.end, c2: 'white', k: 2.4, drag: 1.5 });
+    me.skin = { at: time, hex: C.pass, dur: .5 };
+  }
   function itbPick(c, col) {
     const a = V(c.x, .6, c.z), b = V(pp.x, 1, pp.z);
     fx.streak(a, b, col, .25, .05, .2);
@@ -3881,9 +3921,9 @@ export function initScene(el, api) {
       { c: 'cold', fl: ITB.mana, get: (s, k) => leechIn('mana', me.maxM * s['breach_flame_mana_leech_%'] / 100 * k) },
       { c: 'chaos', fl: ITB.chaos, get: (s, k) => { const n = Math.min(10, (buffs.find(b => b.name === 'chayulaFlame')?.n || 0) + 1); setBuff({ label: t('Flame of Chayula'), name: 'chayulaFlame', n, c: css('chaos'), s: 8, gain: { el: 'chaos', pct: n * s['breach_flame_chaos_addition_%'] * k } }); } }] },
     "Wildwood's Gifts": { spawn: s => s.breach_flame_spawn_rate_ms, kinds: [
-      { c: 'gold', get: (s, k) => charms().forEach((f, n) => { if (f) me.cc[n] = Math.min(f.max, charmLeft(n) + s.ancient_gifts_charm_charges_restored * k); }) },
-      { c: 'cold', get: (s, k) => flaskGain(1, s.ancient_gifts_mana_flask_charges_restored * k) },
-      { c: 'blood', get: (s, k) => flaskGain(0, s.ancient_gifts_life_flask_charges_restored * k) }] },
+      { c: 'gold', bloom: WWG.vivid, get: (s, k) => charms().forEach((f, n) => { if (f) me.cc[n] = Math.min(f.max, charmLeft(n) + s.ancient_gifts_charm_charges_restored * k); }) },
+      { c: 'cold', bloom: WWG.primal, get: (s, k) => flaskGain(1, s.ancient_gifts_mana_flask_charges_restored * k) },
+      { c: 'blood', bloom: WWG.wild, get: (s, k) => flaskGain(0, s.ancient_gifts_life_flask_charges_restored * k) }] },
     // Rip: a killing blow of a supported melee attack on a bleeding enemy, its chance for a Blood Remnant within its radius;
     // collected, its faster life regeneration for its duration
     // Grim Feast: a Reviving minion slain in your Presence (its chance) leaves a Grim Remnant storing its % of the minion's
@@ -3909,10 +3949,10 @@ export function initScene(el, api) {
   function remnant(S, p) {
     const s = rstats(S), R = REMNANT[S.name], n = 1 + (Math.random() * 100 < (s['chance_%_to_create_additional_remnant'] || 0) ? 1 : 0);
     const reach = SIM.pickup * (1 + (s['remnant_pickup_range_+%'] || 0) / 100);
-    const drop = (V, c, again) => { const m = V.kal ? kalRune() : new THREE.Mesh(ORB, V.life ? new THREE.MeshStandardMaterial({ color: LREM.core, emissive: LREM.core, emissiveIntensity: .6, roughness: .12, metalness: .1 }) : new THREE.MeshBasicMaterial({ color: fx.color(V.fl || V.soul || V.orb || V.c, 2.2), fog: false }));
+    const drop = (V, c, again) => { const m = V.kal ? kalRune() : V.bloom ? wwgFlower(V.bloom) : new THREE.Mesh(ORB, V.life ? new THREE.MeshStandardMaterial({ color: LREM.core, emissive: LREM.core, emissiveIntensity: .6, roughness: .12, metalness: .1 }) : new THREE.MeshBasicMaterial({ color: fx.color(V.fl || V.soul || V.orb || V.c, 2.2), fog: false }));
       m.position.set(c.x, .5, c.z); if (V.soul) m.scale.setScalar(.45); if (V.fl) m.scale.set(.6, 1, .6); if (V.kal) kalAppear(c);
       thing(m, (s.base_remnant_duration_ms || SIM.lifetime * 1000) / 1000, { name: S.name, c, end: () => V.kal && kalEnd(c),
-        tick(dt, e) { m.position.y = .5 + Math.sin(e.s * 4) * .08; if (V.kal) kalLoop(m, dt); if (V.fl) itbFlame(c, V.fl, dt); if (V.life) lremLoop(m.position, e.s, dt); if (V.sang) srLoop(m.position, e.s, dt); if (V.pow) liLoop(m.position, dt); if (V.mana) mremLoop(m.position, dt); if (V.soul && Math.random() < dt * 8) fx.emit(1, { p: { x: c.x + rnd(-.1, .1), y: .5, z: c.z + rnd(-.1, .1) }, r: .05, v: .1, up: 1.6, life: rnd(.375, .625), size: .16, grow: 1.4, c: V.soul, k: 2.4, drag: 1 }); if (dist(pp, c) <= reach) { e.dead = true; collect(S, V, c); if (!again && s.remnants_you_create_reappear_X_ms_after_being_collected) later(s.remnants_you_create_reappear_X_ms_after_being_collected / 1000, () => drop(V, c, true)); } } });   // Stormweaver's reappearing once
+        tick(dt, e) { m.position.y = .5 + Math.sin(e.s * 4) * .08; if (V.kal) kalLoop(m, dt); if (V.fl) itbFlame(c, V.fl, dt); if (V.bloom && (m.visible = dist(pp, c) <= (s.breach_walk_base_visibility_range || 0) / 10)) wwgLoop(c, V.bloom, dt); if (V.life) lremLoop(m.position, e.s, dt); if (V.sang) srLoop(m.position, e.s, dt); if (V.pow) liLoop(m.position, dt); if (V.mana) mremLoop(m.position, dt); if (V.soul && Math.random() < dt * 8) fx.emit(1, { p: { x: c.x + rnd(-.1, .1), y: .5, z: c.z + rnd(-.1, .1) }, r: .05, v: .1, up: 1.6, life: rnd(.375, .625), size: .16, grow: 1.4, c: V.soul, k: 2.4, drag: 1 }); if (dist(pp, c) <= reach) { e.dead = true; collect(S, V, c); if (!again && s.remnants_you_create_reappear_X_ms_after_being_collected) later(s.remnants_you_create_reappear_X_ms_after_being_collected / 1000, () => drop(V, c, true)); } } });   // Stormweaver's reappearing once
     };
     const only = ['red', 'blue', 'purple'].findIndex(c => s[`can_only_spawn_${c}_flame_of_chayula_remnants`]);   // Acolyte of Chayula's Choice of Life / Mana / Power: every Flame is that one
     for (let j = 0; j < n; j++) drop(R.kinds ? R.kinds[only >= 0 && S.name === 'Into the Breach' ? only : Math.floor(rnd(R.kinds.length))] : R, j ? around(p, SIM.pickup) : { x: p.x, z: p.z });
@@ -3957,7 +3997,7 @@ export function initScene(el, api) {
   function collect(S, R, c) {
     transmute(c, R.c);
     const s = rstats(S), k = 1 + (s['remnant_effect_+%'] || 0) / 100;
-    const RC = R.fl || R.soul || R.orb || R.c; if (R.fl) itbPick(c, R.fl); else if (R.life) lremPick(c); else if (R.sang) srPick(c); else if (R.pow) liPick(c); else if (R.mana) mremPick(c); else if (R.kal) kalPick(c); else { fx.ring(c, .15, .8, RC, .3); fx.emit(10, { p: { x: c.x, y: .5, z: c.z }, r: .2, v: 1.2, up: 1.5, life: .5, size: .14, c: RC, c2: 'white' }); }
+    const RC = R.fl || R.soul || R.orb || R.c; if (R.fl) itbPick(c, R.fl); else if (R.bloom) wwgPick(c, R.bloom); else if (R.life) lremPick(c); else if (R.sang) srPick(c); else if (R.pow) liPick(c); else if (R.mana) mremPick(c); else if (R.kal) kalPick(c); else { fx.ring(c, .15, .8, RC, .3); fx.emit(10, { p: { x: c.x, y: .5, z: c.z }, r: .2, v: 1.2, up: 1.5, life: .5, size: .14, c: RC, c2: 'white' }); }
     if (s.remnants_affect_allies_in_presence_instead) return say(t('{0}: the Remnant affects your allies', S.label), R.c);   // the scene's minions have no life of their own
     const RP = sheet().remnantPick; me.life = Math.min(me.maxL, me.life + me.maxL * RP.life / 100); me.mana = Math.min(me.maxM, me.mana + me.maxM * RP.mana / 100);   // the tree's life and mana on collecting one
     later((s.remnant_delay_X_ms || 0) / 1000, () => { R.get(s, k, S); if (Math.random() * 100 < (sheet().remnantTwice || 0)) R.get(s, k, S); hudT = 0; if (R.life) lremYou(); else if (R.sang) srYou(); else if (R.mana) mremYou(); else if (R.kal) me.skin = { at: time, hex: KREM.rune, dur: .5 }; else fx.glow({ x: pp.x, y: 1.2, z: pp.z }, .9, RC, .35); });   // on you (Grim Feast: collect_flash)
