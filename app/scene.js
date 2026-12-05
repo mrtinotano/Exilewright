@@ -3121,6 +3121,26 @@ export function initScene(el, api) {
     fx.emit(Math.ceil(R * 14), { p: q, r: R * .8, v: .3, up: .6, life: rnd(3.75, 6.25), size: .04, c: SCON.snow, c2: 'white', k: 2, g: .3, drag: 1.5 });   // its snow
     fx.disc(c, R, SCON.frost, 8, { a: .45, tex: 'patch', hold: .8, y: .02 });
   }
+  // Acidic Concoction's flask (MiscProjectileMod PoisonousConcoctionProjectile: pathfinder flask_poison_proj, a mana flask
+  // glowing by its look-up 0.24 / 0.5 / 0.01, trailing poison wind 0.17 / 0.6 / 0 and a dark one 0.006 / 0.016 / 0.002)
+  // bursting into acid (FlaskExplodeChaos: explosion_poison.pet, the blood burst's art recoloured): a flash for 0.075 s
+  // (1 / 0.9 / 0), a half sphere of goop for 0.35 s, a sphere for 0.25 s, its ring for 0.5 s, 4 columns of goop for
+  // 0.3-0.5 s, 12-25 sprays for 0.7-1.2 s and 12-20 streaks for 0.3-0.7 s, 112-128 drops falling and staying on the ground
+  // for 5-9 s, 8-12 splashes on the ground for 6-10 s, 30-50 puffs of toxic smoke for 2.5-3.5 s (0.74 / 1 / 0.29) and a ring
+  // of gas for 3 s (0.83 / 1 / 0.29). note: sizes and counts past the game's the scene's
+  const PCON = { flask: 0x4cff0a, trail: 0x47ff00, dark: 0x163a0a, glow: 0xffe600, goop: 0x6aff00, ring: 0xffa64d, smoke: 0x5c6a1c, gas: 0xd5ff4a, stain: 0x1d3a06 };
+  function acidConc(c, R) {
+    const at = { x: c.x, y: .3, z: c.z };
+    fx.flash(c, PCON.glow, 20 + R * 10, .075, 6 + R * 3); fx.ball(at, R * .5, PCON.goop, .35, 1.6); fx.glow(at, R * .6, PCON.gas, .25, 2);
+    fx.ring(c, .2, R, PCON.ring, .5, { a: .6 });
+    for (let k = 0; k < 4; k++) { const a = rnd(TAU), l = rnd(.1, R * .3); fx.streak(V(c.x + Math.cos(a) * l, .1, c.z + Math.sin(a) * l), V(c.x + Math.cos(a) * l, rnd(1.2, 2), c.z + Math.sin(a) * l), PCON.goop, rnd(.3, .5), .12, .6); }   // its columns
+    fx.emit(Math.floor(rnd(12, 26)), { p: at, r: .2, v: R * 1.5, up: 4, life: rnd(.7, 1.2), size: .25, c: PCON.goop, smoke: true, a: .9, g: 10, drag: .4 });   // the sprays
+    for (let k = 0; k < 16; k++) { const a = rnd(TAU), l = R * rnd(.5, 1.1); fx.streak(V(c.x, .3, c.z), V(c.x + Math.cos(a) * l, rnd(.4, 1.4), c.z + Math.sin(a) * l), PCON.goop, rnd(.3, .7), rnd(.03, .06), .6); }   // the streaks
+    fx.emit(Math.min(128, 40 + R * R * 8), { p: at, r: .2, v: R * 2, up: 3.5, life: 2.5, size: .07, c: PCON.goop, c2: PCON.dark, k: 1.4, g: 9, drag: .3 });   // the drops
+    for (let k = 0; k < 10; k++) { const a = rnd(TAU), l = rnd(0, R * .9); fx.disc({ x: c.x + Math.cos(a) * l, z: c.z + Math.sin(a) * l }, rnd(.2, .5), PCON.stain, rnd(5, 9), { dark: true, tex: 'patch', a: .8, hold: .7, y: .03 + k * .001 }); }   // drops and splashes left on the ground
+    fx.emit(Math.floor(rnd(30, 51)), { p: { x: c.x, y: .4, z: c.z }, r: R * .4, v: R * .4, up: .5, life: rnd(2.5, 3.5), size: R * .35, grow: 1.8, c: PCON.smoke, smoke: true, a: .45, drag: 1.2 });   // toxic smoke
+    fx.ring(c, R * .4, R * 1.1, PCON.gas, 3, { a: .25, y: .2 });   // its ring of gas
+  }
   // Acidic Concoction: its flask Consumes the Poisons of each enemy it hits, which bursts there (its secondary radius,
   // more area per Poison consumed): the enemies in the burst lose its % of the expected remaining damage of the
   // strongest Poison consumed (its description: Life lost, not a hit). note: the tree's increased area is not on the burst
@@ -7703,7 +7723,7 @@ export function initScene(el, api) {
           else if (o.brute && !(time < e.bbAt)) { e.bbAt = time + monSkill('BoneshatterBruteMinion').cooldown; brStrike(e, d, MX); }
           else if (o.chains) chain(V(e.pos.x, 1, e.pos.z), d, { ...MX, arcBeam: o.arc }, o.chains);   // arc: a Skeletal Storm Mage's Arc
           else if (ranged) shoot(MX, e.pos, (d.pos.x - e.pos.x) / k, (d.pos.z - e.pos.z) / k, { speed: 14, range: 13 });
-          else { if (o.look) o.look.hit(e, d); else fx.sector(e.pos, d.pos.x - e.pos.x, d.pos.z - e.pos.z, 1.3, .8, bones ? SKL.trail : S.el, .16, { a: .7 }); hit(d, o.more || e.rage ? { ...MX, mult: MX.mult * (o.more ? o.more(d) : 1) * (1 + (e.rage || 0) / 100) } : MX); if (e.enraged) rvRage(e, S.dmg.reaver); }   // Rage: 1% more attack damage per Rage (keywords.json); bones: a Skeleton's swing its melee_trail
+          else { if (o.look) o.look.hit(e, d); else fx.sector(e.pos, d.pos.x - e.pos.x, d.pos.z - e.pos.z, 1.3, .8, bones ? SKL.trail : S.el, .16, { a: .7 }); hit(d, o.more || e.rage ? { ...MX, mult: MX.mult * (o.more ? o.more(d) : 1) * (1 + (e.rage || 0) * (100 + (S.dmg.reaver?.eff || 0)) / 1e4) } : MX); if (e.enraged) rvRage(e, S.dmg.reaver); }   // Rage: 1% more attack damage per Rage (keywords.json); bones: a Skeleton's swing its melee_trail
           if (o.attacks && --o.attacks <= 0) e.dead = true;
         }
       },
@@ -10093,8 +10113,8 @@ export function initScene(el, api) {
       // a Concoction's projectiles (Multishot) each a flask of its own, landing apart in a fan as a grenade's (note: the spread is the scene's)
       const fn = FT && !S.one ? sh(S).projectiles || 1 : 1;
       if (fn > 1) { const o = pp, dx = c.x - o.x, dz = c.z - o.z; for (let k = 0; k < fn; k++) { const a = (k - (fn - 1) / 2) * .25, cs = Math.cos(a), sn = Math.sin(a); K.rain({ ...S, one: true, at: { x: o.x + dx * cs + dz * sn, z: o.z + dz * cs - dx * sn } }); } return; }
-      const XC = S.name === 'Explosive Concoction', FUL = S.name === 'Fulminating Concoction', SHC = S.name === 'Shattering Concoction', FC = FT === 4 ? 'acid' : FT === 3 ? BLD.flask : XC ? XCON.flask : FUL ? FCON.flask : SHC ? SCON.flask : S.el;   // Bleeding Concoction (type 3), Explosive (no type), Fulminating: their flasks (red; blue)
-      const shot = land => lob(FT || XC ? fx.flask(FC) : P.attack ? fx.arrow(S.el) : fx.orb(S.el, .13), h, V(c.x, .1, c.z), .42, 3.2, land, XC || FUL || SHC ? { spin: true, trail: XC ? XCON.trail : FUL ? FCON.trail : SCON.trail } : FT ? { spin: true, drip: FC } : { trail: S.el });
+      const XC = S.name === 'Explosive Concoction', FUL = S.name === 'Fulminating Concoction', SHC = S.name === 'Shattering Concoction', ACD = FT === 4, FC = ACD ? PCON.flask : FT === 3 ? BLD.flask : XC ? XCON.flask : FUL ? FCON.flask : SHC ? SCON.flask : S.el;   // Bleeding Concoction (type 3), Explosive (no type), Fulminating: their flasks (red; blue)
+      const shot = land => lob(FT || XC ? fx.flask(FC) : P.attack ? fx.arrow(S.el) : fx.orb(S.el, .13), h, V(c.x, .1, c.z), .42, 3.2, land, XC || FUL || SHC || ACD ? { spin: true, trail: XC ? XCON.trail : FUL ? FCON.trail : SHC ? SCON.trail : PCON.trail } : FT ? { spin: true, drip: FC } : { trail: S.el });
       // Freezing Salvo: each arrow up and down onto a random point of its secondary area around the target (its
       // active_skill_base_secondary_area_of_effect_radius, grown with its area as its radius); one aimed at an Ice Fragment
       // lands on it and detonates it at once
@@ -10163,7 +10183,7 @@ export function initScene(el, api) {
       }
       shot(() => {
         if (FT > 2) shake = Math.max(shake, Math.min(.5, R * .09));   // Bleeding's and Acidic's own bursts (the others' is boom's)
-        if (FT === 4) { fx.acid(c, R); area(c, R, S); return acidBurst(S, c, R); }
+        if (FT === 4) { acidConc(c, R); area(c, R, S); return acidBurst(S, c, R); }
         if (FT === 3) { bloodBurst(c, R); return area(c, R, S); }
         if (P.plant && P.dur) return K.zone({ ...S, at: c });
         if (XC || FUL || SHC) { (XC ? fireConc : FUL ? voltConc : iceConc)(c, R); area(c, R, S); if (SHC) for (const d of inside(c, R)) expo(d, ['cold']); } else boom(c, R, S); if (P.ground) ground(P.ground, c, R, P.dur, S);   // Shattering Concoction's Exposure (its description: Cold, the glossary's magnitude and time)
@@ -10354,7 +10374,7 @@ export function initScene(el, api) {
       // Ferocious Roar: its Rage per Power of the enemies in its area (centirage); its Empowered attacks Break its Armour
       const FR = ws.warcry_grant_break_X_armour_on_hit; gainRage(pw * (ws.bear_warcry_gain_X_centirage_per_enemy_power || 0) / 100);
       if (FR && uses) { empower = empower.filter(e => e.type !== 'break'); empower.push({ type: 'break', label: S.label, name: S.name, uses, s: 12, n: FR }); say(`${S.label} ×${uses}`, 'dust'); }
-      else if (wc && uses) { empower = empower.filter(e => e.type !== 'cold'); empower.push({ type: 'cold', label: S.label, name: S.name, uses, keep: ws._mods?.['chance_for_exerted_attacks_to_not_reduce_count_%'], s: 12, add: [wc * k5, ws.wolf_warcry_empowered_attack_cold_damage_max_per_5_power_up_to_cap * k5], chill: (ws.base_secondary_skill_effect_duration || 0) / 1000 }); say(t('{0} gains {1} from {2}', t('Attack'), t('Cold'), S.label) + ` ×${uses}`, 'cold'); }
+      else if (wc && uses) { empower = empower.filter(e => e.type !== 'cold'); empower.push({ type: 'cold', label: S.label, name: S.name, uses, keep: ws._mods?.['chance_for_exerted_attacks_to_not_reduce_count_%'], freeze: ws['wolf_warcry_buff_freeze_buildup_+%'] ?? ws._mods?.['wolf_warcry_buff_freeze_buildup_+%'] ?? 0, s: 12, add: [wc * k5, ws.wolf_warcry_empowered_attack_cold_damage_max_per_5_power_up_to_cap * k5], chill: (ws.base_secondary_skill_effect_duration || 0) / 1000 }); say(t('{0} gains {1} from {2}', t('Attack'), t('Cold'), S.label) + ` ×${uses}`, 'cold'); }
       // Infernal Cry: its Empowered melee attacks gain its share of all their damage as fire
       else if (IC && uses) { empower = empower.filter(e => e.type !== 'fire'); empower.push({ type: 'fire', label: S.label, name: S.name, uses, s: durOf(S), pct: IC }); say(t('{0} gains {1} from {2}', t('Attack'), t('Fire'), S.label) + ` ×${uses}`, 'fire'); }
       else if (S.P.empowers && uses && !FG && !S.dmg?.stats?.ancestral_cry_triggers_shockwave_every_X_units_travelled && list.some(d => d.st.stun > 0)) {   /* Seismic Cry: once it Heavy Stuns an enemy or hits a Heavy Stunned one (its description); Ancestral Cry boosts through Kaom (below) */ empower = empower.filter(e => e.type !== 'echo'); empower.push({ type: 'echo', label: S.label, name: S.name, uses, s: 12, slam: ws.seismic_cry_slam_skill_additional_aftershocks || 0, slamX: 1 + (ws['seismic_cry_slam_skill_aftershock_damage_+%_final'] || 0) / 100 }); say(t('{0}: your next Slams perform an additional Aftershock', S.label) + ` ×${uses}`, 'gold'); }
@@ -15533,7 +15553,7 @@ export function initScene(el, api) {
           S.els = [...new Set([...S.els, E.el])]; S.el = E.el; S.ail = [...new Set([...S.ail, ...ailOf([E.el])])]; empower.splice(k, 1);
           say(t('{0} gains {1} from {2}', S.label, t(cap(E.el)), E.label), E.el);
         } else if (E.type === 'cold' && P.attack && hits && S.dmg) {
-          const h = S.dmg.hits.cold || [0, 0]; S.dmg = { ...S.dmg, hits: { ...S.dmg.hits, cold: [h[0] + E.add[0], h[1] + E.add[1]] } }; S.els = [...new Set([...S.els, 'cold'])]; if (P.slams) S.chillFor = E.chill;
+          const h = S.dmg.hits.cold || [0, 0]; S.dmg = { ...S.dmg, hits: { ...S.dmg.hits, cold: [h[0] + E.add[0], h[1] + E.add[1]] } }; S.els = [...new Set([...S.els, 'cold'])]; if (P.slams) S.chillFor = E.chill; S.howlFreeze = E.freeze;   // its quality: the Buff's increased Freeze buildup, on the attacks it Empowers
           howlTrail(S);
           if (spendEmp(E)) empower.splice(k, 1);
         } else if (E.type === 'fire' && P.attack && P.melee && hits && S.dmg) { Object.assign(S, gainAs(S, 'fire', E.pct)); if (spendEmp(E)) empower.splice(k, 1); }
@@ -15575,7 +15595,7 @@ export function initScene(el, api) {
         if (EF && ph) { S.dmg = { ...S.dmg, hits: { ...S.dmg.hits, fire: ph.map((x, i) => (S.dmg.hits.fire?.[i] || 0) + x * EF / 100) } }; const { els, ail } = withEl(S, 'fire'); Object.assign(S, { els, ail }); }
         S.mult *= 1 + (F['support_empowered_damage_+%_final'] || 0) / 100;
         // the tree's: an Empowered attack's stun / freeze buildup, and its damage gained as extra cold (Hail)
-        const SM = P.attack ? S.dmg?.sum || {} : {}; S.stunEmp = 1 + (SM['empowered_attack_hit_damage_stun_multiplier_+%'] || 0) / 100; S.freezeEmp = 1 + (SM['hit_damage_freeze_multiplier_+%_with_empowered_attacks'] || 0) / 100;
+        const SM = P.attack ? S.dmg?.sum || {} : {}; S.stunEmp = 1 + (SM['empowered_attack_hit_damage_stun_multiplier_+%'] || 0) / 100; S.freezeEmp = 1 + ((SM['hit_damage_freeze_multiplier_+%_with_empowered_attacks'] || 0) + (S.howlFreeze || 0)) / 100;
         const HL = SM['non_skill_base_all_damage_%_to_gain_as_cold_with_empowered_attacks'], HH = HL && S.dmg.hits;
         if (HH) { const n = Math.max(...Object.values(HH).map(x => x.length)), add = Array.from({ length: n }, (_, i) => Object.values(HH).reduce((t, x) => t + (x[i] || 0), 0) * HL / 100);
           S.dmg = { ...S.dmg, hits: { ...HH, cold: add.map((x, i) => (HH.cold?.[i] || 0) + x) } }; const { els, ail } = withEl(S, 'cold'); Object.assign(S, { els, ail }); }

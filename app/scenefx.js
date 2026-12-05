@@ -460,28 +460,6 @@ export function createFx(scene) {
         if (on > 0 && on < .9 && Math.random() < dt * 30) emit(1, { p: { x: b.x, y: .2, z: b.z }, r: .35, h: 1.3, up: .6, life: .6, size: .11, c: L, k: 1.8, drag: 1 });
       });
     },
-    // Acidic Concoction's flask bursting (flask_throw_poison explosion_01.ao: flask_core_blast, flask_glass_shards): a
-    // flash, a crown of acid splashing up, acid sparks thrown high that rain down for a while, a green ring out to its
-    // radius, a puff, the glass flying apart and acid splats left on the ground for 5 s
-    acid(p, r) {
-      const y = p.y || 0, at = { x: p.x, y: y + .3, z: p.z }, n = Math.min(140, Math.round(30 + r * r * 8));
-      flash(p, 'acid', 30 + r * 20, .3, 8 + r * 3);
-      fx.glow({ x: p.x, y: y + .4, z: p.z }, r * 1.6, 'acid', .12, 3);
-      fx.ring(p, .2, r, 'acid', .43, { k: 2.6 });
-      fx.ring(p, .3, r * 1.15, 'white', .2, { a: .3, k: 1 });
-      fx.disc(p, r, 'acid', .3, { a: .3 });
-      for (let i = 0; i < 14; i++) {
-        const a = rnd(TAU), l = rnd(.3, .7) * Math.min(r, 2);
-        fx.streak(new THREE.Vector3(p.x, y + .1, p.z), new THREE.Vector3(p.x + Math.cos(a) * l, y + rnd(.6, 1.4), p.z + Math.sin(a) * l), 'acid', rnd(.2, .3), rnd(.03, .06), rnd(.4, .7));
-      }
-      emit(n, { p: at, r: .2, v: r * 2.2, up: 5.5, life: 1.8, size: .1, c: 'acid', c2: 'poison', g: 9, drag: .3 });
-      emit(n / 4, { p: at, r: r * .5, v: 1, up: 1.2, life: 1, size: .9, grow: 2, c: 'acid', k: .5, drag: 1.2 });
-      emit(16, { p: at, r: .1, v: 3.5, up: 3, life: 1, size: .07, c: 0xdff5ee, c2: 'white', k: 1.2, g: 9 });
-      for (let i = 0, N = 4 + Math.round(r * 2); i < N; i++) {
-        const a = rnd(TAU), l = Math.sqrt(rnd()) * r * .8;
-        fx.disc({ x: p.x + Math.cos(a) * l, z: p.z + Math.sin(a) * l }, rnd(.2, .5), 'acid', 5, { tex: 'patch', a: .45, hold: .7, k: .9, y: .03 + i * .001 });
-      }
-    },
     // the acidic burst of a consumed Poison (poison_plague_bearer nova.ao): acid thrown out flat to its radius in a ring
     acidBurst(p, r) {
       flash(p, 'acid', 15, .2, 5);

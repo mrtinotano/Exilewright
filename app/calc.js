@@ -1921,9 +1921,10 @@ export function skill(g, b, treeGear) {
     const k = monSkill('FrostBoltSkeletonMageMinion').sets, r = k[1].eff[0] / k[0].eff[0];
     out.frost = { blast: Object.fromEntries(Object.entries(mn.hits).map(([e, h]) => [e, h.map(v => Math.round(v * r))])), rime: minionOf(st, gsum, fin, mid, attributes(sum, b?.asc), wAdd, 'IceArmourSkeletonMageMinion')?.hits };
   }
-  // Skeletal Reaver: its Rage as a character's (character.ot: its maximum, its loss per minute after its delay) and its
-  // gem's attack speed per Rage
-  if (g.name === 'Skeletal Reaver' && mn) out.reaver = { max: CHAR.base_maximum_rage || 0, loss: (CHAR.rage_loss_per_minute || 0) / 60, delay: (CHAR.rage_loss_delay_ms || 0) / 1000, aspd: st['attack_speed_+%_per_rage'] || 0 };
+  // Skeletal Reaver: its Rage as a character's (character.ot: its maximum, its loss per minute after its delay), its
+  // gem's attack speed per Rage and its Rage's increased effect (its quality: "Minions have increased effect of Rage")
+  if (g.name === 'Skeletal Reaver' && mn) out.reaver = { max: CHAR.base_maximum_rage || 0, loss: (CHAR.rage_loss_per_minute || 0) / 60, delay: (CHAR.rage_loss_delay_ms || 0) / 1000, aspd: st['attack_speed_+%_per_rage'] || 0,
+    eff: (st['minion_rage_effect_+%'] ?? st._mods?.['minion_rage_effect_+%'] ?? 0) + v(sum, 'minion_rage_effect_+%') };
   // Skeletal Sniper: the Gas Arrow its gem Commands, each part its own (its Impact, its Poison Cloud, its fire Explosion)
   if (g.name === 'Skeletal Sniper' && mn) {
     const x = si => minionOf(st, gsum, fin, mid, attributes(sum, b?.asc), wAdd, 'GasShotSkeletonSniperMinion', si)?.hits;
