@@ -3772,8 +3772,8 @@ export function initScene(el, api) {
   // manifests within 8.5 m of you (the skill's text; not its breach_flame_spawn_radius, which its text gives as the 5 m
   // they are revealed within), a flower lying on the ground (flower01: its petals 0.64 / 1 / 0.03, its middle 0.68 / 1 /
   // 0) lit in its kind's colour (*guide_coresphere: Vivid 0.89 / 0.75 / 0.39, Primal 0.15 / 0.48 / 1, Wild 0.42 / 0.09 /
-  // 0.86), sprites drifting off it for 1-2 s, ribbons of energy for 0.5-1.25 s, flares for 0.75-1.25 s (*guide_flares)
-  // and dead leaves for 1-5 s; seen only within its visibility range of you (the skill's text). Collected: a fan of its
+  // 0.86), sprites drifting off it for 1-2 s, flares for 0.75-1.25 s (*guide_flares) and dead leaves for 1-5 s (its
+  // ribbons of energy, *guide_energy, not drawn: the game shows none rising off it); seen only within its visibility range of you (the skill's text). Collected: a fan of its
   // colour bursting up off it (the video), its trail to you (collect_beam_*: Vivid 0.8 / 1 / 1, Primal 0.59 / 0.96 / 1,
   // Wild 0.95 / 0.43 / 1; pickup_*.pet: sprites for 0.1-0.9 s and petals for 0.3-1.3 s, 0.68 / 1 / 0; *_end.pet: a sphere
   // for 0.5 s, sprites for 0.1-1.9 s and a ring for 1.5 s; *_pass: you flash, Vivid 0.85 / 1 / 0.09, Primal 0.3 / 0.47 /
@@ -3794,7 +3794,6 @@ export function initScene(el, api) {
   function wwgLoop(c, C, dt) {
     const q = { x: c.x, y: .2, z: c.z };
     if (Math.random() < dt * 8) fx.emit(1, { p: q, r: .2, v: .15, up: .4, life: rnd(1, 2), size: .04, c: C.core, c2: 'white', k: 2.4, drag: 1 });
-    if (Math.random() < dt * 3) { const a = V(c.x + rnd(-.15, .15), .4, c.z + rnd(-.15, .15)); fx.streak(a, V(a.x + rnd(-.2, .2), a.y + rnd(.4, .7), a.z + rnd(-.2, .2)), C.core, rnd(.5, 1.25), .015, .5); }
     if (Math.random() < dt * 2) fx.glow(q, .35, C.flare, rnd(.75, 1.25), 1.6);
     if (Math.random() < dt * 1.5) fx.emit(1, { p: { x: c.x, y: .7, z: c.z }, r: .4, v: .1, life: rnd(1, 5), size: .06, c: WWG.leaf, k: 1, g: .3, drag: 2 });
   }
