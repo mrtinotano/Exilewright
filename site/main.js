@@ -39,4 +39,15 @@
     win.classList.remove('primary'); mac.classList.add('primary'); mac.after(win);
   }
   if (os) document.querySelector(`.dl-card[data-os="${os}"]`)?.classList.add('mine');
+
+  // a clip opens big on a click (or Enter), and a click or Esc closes it
+  const zoom = document.body.appendChild(document.createElement('dialog')), big = zoom.appendChild(document.createElement('img'));
+  zoom.className = 'zoom';
+  zoom.onclick = () => zoom.close();
+  document.querySelectorAll('.shot:not(.win) img').forEach(i => {
+    const open = () => { big.src = i.src; big.alt = i.alt; zoom.showModal(); };
+    i.tabIndex = 0; i.setAttribute('role', 'button'); i.setAttribute('aria-label', i.alt);
+    i.onclick = open;
+    i.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(); } };
+  });
 })();
