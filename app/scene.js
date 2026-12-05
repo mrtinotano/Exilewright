@@ -2381,41 +2381,46 @@ export function initScene(el, api) {
     };
     return L;
   }
-  // Your werewolf form: a werewolf drawn in your figure's place while you are shifted, as the game's stands hunched on its
-  // hind legs while it uses skills and runs on all fours. The werewolf is br-n518's (werewolf.glb, CC0, OpenGameArt): it
-  // stands (idle-loop), strikes (attack) and runs on all fours (run-loop) as you stand, use skills and move.
-  // note: its fur is its own texture's brown (the game's WerewolfSkinRemake is a darker brown, 48 / 39 / 35); its height
-  // standing (2.3 m) is the scene's, a head over your figure
-  const wwGlb = fetch('models/werewolf.glb').then(r => r.arrayBuffer());
-  function werewolfLook() {
-    let mx, acts, cur, last, strike = 0, m, gone = false;
-    const play = (n, k = .2) => { if (!acts || cur === n) return; acts[n].reset().fadeIn(k).play(); acts[cur]?.fadeOut(k); cur = n; };
+  // Your animal form drawn in your figure's place while you are shifted, a model of the app's own (tools/beasts.py, made in
+  // Blender after the game's skins). The werewolf (werewolf.glb, grey; 2.3 m standing, a head over your figure) stands
+  // hunched on its hind legs while it uses skills and runs on all fours, as the game's: each werewolf skill plays its own
+  // move as the skill's video shows it (use), others a swipe of one claw or the other (hit), in the time the skill takes.
+  const BEAST = {
+    wolf: { glb: fetch('models/werewolf.glb').then(r => r.arrayBuffer()), axis: 'y', size: 2.3, idle: 'idle', move: 'run', hit: ['attack', 'attack2'],
+      use: { 'Cross Slash': 'slash', 'Lunar Assault': 'assault', 'Pounce': 'pounce', 'Arctic Howl': 'howl', 'Lunar Blessing': 'howl' } },
+  };
+  function beastLook(B) {
+    let mx, acts, cur, last, strike = 0, m, gone = false, turn = 0, wait = null;
+    const play = (n, k = .2, again) => { if (!acts || cur === n && !again) return; acts[n].reset().fadeIn(k).play(); if (cur !== n) acts[cur]?.fadeOut(k); cur = n; };
     return {
       start(f) {
-        Promise.all([wwGlb, gltfL]).then(([buf, L]) => L.parse(buf.slice(0), '', g => {
+        Promise.all([B.glb, gltfL]).then(([buf, L]) => L.parse(buf.slice(0), '', g => {
           if (gone) return;
-          m = g.scene; m.traverse(o => { if (o.isMesh) { o.castShadow = true; o.frustumCulled = false; } });
+          m = g.scene; m.traverse(o => { if (o.isMesh) { o.castShadow = true; o.frustumCulled = false; const c = B.tint?.[o.material.name]; if (c) { o.material = o.material.clone(); o.material.color.set(c); } } });
           const b = new THREE.Box3(); m.updateMatrixWorld(true); m.traverse(o => o.isBone && b.expandByPoint(o.getWorldPosition(V())));
-          m.scale.multiplyScalar(2.3 / (b.max.y - b.min.y)); f.group.add(m);
+          m.scale.multiplyScalar(B.size / (b.max[B.axis] - b.min[B.axis])); f.group.add(m);
           mx = new THREE.AnimationMixer(m); acts = Object.fromEntries(g.animations.map(a => [a.name, mx.clipAction(a)]));
-          acts.attack.setLoop(THREE.LoopOnce); acts.attack.clampWhenFinished = true; play('idle-loop');
+          for (const h of [...B.hit, ...Object.values(B.use || {})]) { acts[h].setLoop(THREE.LoopOnce); acts[h].clampWhenFinished = true; } play(B.idle); if (wait) this.hit(...wait);   // a skill used while it was loading (the one that shifted you)
         }));
       },
       tick(dt) {
         mx?.update(dt);
         const v = last ? dist(pp, last) / dt : 0; last = { x: pp.x, z: pp.z };
-        if (time > strike) play(v > .3 ? 'run-loop' : 'idle-loop');
+        if (time > strike) play(v > .3 ? B.move : B.idle);
       },
-      hit() { strike = time + .6; cur = null; play('attack', .08); },
+      hit(skill, T = .6) {   // the skill's own move if it has one, played in the time the skill takes
+        if (!acts) { wait = [skill, T]; return; }
+        const n = B.use?.[skill] || B.hit[turn++ % B.hit.length], a = acts[n]; wait = null;
+        strike = time + Math.max(T, .3); play(n, .08, true); a.timeScale = a.getClip().duration / Math.max(T, .3); },
       end() { gone = true; m?.removeFromParent(); } };
   }
-  let beastL = null, beastKids = null;
-  const act0 = player.act; player.act = (...a) => { act0(...a); beastL?.hit(); };
+  let beastL = null, beastKids = null, beastOn = null, beastUse = null, beastLast = null;   // beastUse: the skill being used, set where it is
+  const act0 = player.act; player.act = (...a) => { act0(...a); beastLast = { skill: beastUse, T: a[1], at: time }; beastL?.hit(beastUse, a[1]); beastUse = null; };
   function beastForm(dt) {
-    const on = !!me.form && me.beast === 'wolf';
-    if (on && !beastL) { beastKids = player.group.children.map(c => [c, c.visible]); for (const c of player.group.children) c.visible = false; beastL = werewolfLook(); beastL.start(player); }
-    if (!on && beastL) { beastL.end(); for (const [c, v] of beastKids) c.visible = v; beastL = beastKids = null; }
-    beastL?.tick(dt);
+    const on = me.form && BEAST[me.beast] ? me.beast : null;
+    if (beastL && on !== beastOn) { beastL.end(); for (const [c, v] of beastKids) c.visible = v; beastL = beastKids = null; }
+    if (on && !beastL) { beastKids = player.group.children.map(c => [c, c.visible]); for (const c of player.group.children) c.visible = false; beastL = beastLook(BEAST[on]); beastL.start(player); if (beastLast && time - beastLast.at < .2) beastL.hit(beastLast.skill, beastLast.T); }
+    beastOn = on; beastL?.tick(dt);
   }
   // Cackling Companions' look (HyenaCompanionPlayerSummoned: HyenaArmour.sm, HyenaMonster .mat; HandoftheClan spawn.ao,
   // monster_spawn_IN_smoke.pet; wolfhowl.ao decoytotem_midline.pet): a hyena in its fur's light grey (the lightest 5% of
@@ -15575,7 +15580,7 @@ export function initScene(el, api) {
       // an Instant skill (its gem's type: Emergency Reload, Pinnacle of Power...) has no use time: it neither stops nor turns you
       const instant = api.info(S.g)?.gem?.types?.includes('Instant');
       if (!instant) { facing = Math.atan2(S.dx, S.dz); castAt = time; me.act = actMove(S); if (!(P.channel && me.act != null)) { goal = null; walk = false; } }   // a channel you may move while using keeps you walking
-      if (!auto && !instant) { const T = (S.dmg?.useTime || (S.dmg?.speed > 0 ? 1 / S.dmg.speed : SIM.castTime)) * (castK[S.name] || 1); me.actEnd = time + T; player.act(CLIP_OF[S.name] || clipOf(P, S.kind, player.family()), T, CONTACT_AT[S.name]); player.setColor(S.el); }   // what you use yourself is what the figure plays
+      if (!auto && !instant) { const T = (S.dmg?.useTime || (S.dmg?.speed > 0 ? 1 / S.dmg.speed : SIM.castTime)) * (castK[S.name] || 1); me.actEnd = time + T; beastUse = S.name; player.act(CLIP_OF[S.name] || clipOf(P, S.kind, player.family()), T, CONTACT_AT[S.name]); player.setColor(S.el); }   // what you use yourself is what the figure plays
       if (P.absorbs) S = absorb(S, pp, 1);
       // what was waiting for this skill: an element from a buff, the aftershock of a warcry, the repeats of Barrage / Unleash
       // Triskelion Cascade, Barrage: their share of the empowered skill's use time added to their last use's cooldown (up to its most)
