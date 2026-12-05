@@ -11148,6 +11148,10 @@ export function initScene(el, api) {
   function wbPush(c, d, st) {
     const lo = st['generic_knockback_+%_final_at_min_distance'] || 0, hi = st['generic_knockback_+%_final_at_max_distance'] || 0;
     const k = Math.min(1, dist(c, d.pos) / ((st.generic_knockback_distance_limit || 1) / 10)), L = KNOCK.base * (1 + (lo + (hi - lo) * k) / 100);
+    knock(c, d, L);
+  }
+  // a Knockback of L metres away from c
+  function knock(c, d, L) {
     const dx = d.pos.x - c.x, dz = d.pos.z - c.z, l = Math.hypot(dx, dz) || 1, n = 6;
     for (let i = 1; i <= n; i++) later(i * KNOCK.time / n, () => { if (d.dead) return; d.pos.x += dx / l * L / n; d.pos.z += dz / l * L / n; });
   }
@@ -16742,11 +16746,27 @@ export function initScene(el, api) {
   // note: that damage as the gem gives it, without your spell modifiers
   const onS = n => { const i = tog[n] ? byName(n) : -1; return i >= 0 ? base(i) : null; }, arcticS = () => onS('Arctic Armour');
   // Wind Dancer: while on, a stage every its interval up to its most, its more evasion each; a hit you take consumes them
-  // all for its burst around you, its more damage and area per stage
+  // all for its burst around you (Gale Force), its more damage, area and Knockback distance per stage
   function windDance() {
     const S = onS('Wind Dancer'), n = Math.floor(me.wind); if (!S || !n) return;
-    const st = S.dmg.stats; me.wind = 0;
-    boom({ x: pp.x, z: pp.z }, S.A * Math.sqrt(1 + st['wind_dancer_area_of_effect_+%_final_per_stage'] * n / 100), { ...S, mult: S.mult * (1 + st['wind_dancer_damage_+%_final_per_stage'] * n / 100) });
+    const st = S.dmg.stats, c = { x: pp.x, z: pp.z }, R = S.A * Math.sqrt(1 + st['wind_dancer_area_of_effect_+%_final_per_stage'] * n / 100);
+    const X = { ...S, mult: S.mult * (1 + st['wind_dancer_damage_+%_final_per_stage'] * n / 100) }, L = KNOCK.base * (1 + st['wind_dancer_knockback_+%_final_per_stage'] * n / 100);
+    me.wind = 0; wdGale(c, R);
+    for (const d of dummies) if (!d.dead && dist(d.pos, c) <= R + SIM.body && hit(d, X)) knock(c, d, L);
+    touch(c, R, X);
+  }
+  // Its look (reservation_winddance; no tutorial video). With a stage, wisps of wind drift off your body for 1 s
+  // (windDance.pet on every bone group: windPower 0.33 / 0.34 / 0.35 through Noise_003). Gale Force
+  // (wind_knockback.ao: knockbackWindPush.pet) a white flash for 0.3 s (stunOomph, its emission 11.4 / 11.6 / 12), a blur
+  // for 0.25 s, a ring for 0.275 s (impactAoERing 0.1), a wave of wind pushing out for 0.265 s (windPushWave 0.13 through
+  // tile_wind_03) and a ring of dust for 1 s (dustRing 0.11). note: how many wisps (the same at every stage), their
+  // spread and the sizes are the scene's
+  const WDL = { wisp: 0x9b9ea0, wave: 0x656565, ring: 0x595959, oomph: 0xf9fbff, dust: 0x5d5d5d, rate: 24 };
+  function wdGale(c, R) {
+    const q = { x: c.x, y: 1, z: c.z };
+    fx.ball(q, Math.min(R, 1.2) * .6, WDL.oomph, .3, 2.6); fx.glow(q, R * 1.5, WDL.oomph, .25, 1.2);
+    fx.ring(c, .3, R, WDL.ring, .275, { a: .9, k: 3 }); fx.ring(c, .5, R * 1.1, WDL.wave, .265, { a: .9, k: 4, y: .5 });
+    fx.emit(Math.round(10 + R * 8), { p: { x: c.x, y: .2, z: c.z }, r: .3, v: R * 2.2, flat: true, life: 1, size: .6, grow: 2, c: WDL.dust, smoke: true, a: .4, drag: 2.5 });
   }
   // Its look (cold_arcticarmour: arcticBarrier.pet, armorSurge.ao): a ring of small glassy ice shards around you at
   // chest height (its wispy ring's radius 0.9 m and height 1.25 m), fuller with each stage (the barrier's 512 shards at
@@ -17775,6 +17795,7 @@ export function initScene(el, api) {
     flasks().forEach((f, n) => { const g = FC + FD + (GN[n] || 0) + (f?.regen || 0) + (n < 2 ? OC : 0); if (f && g) me.fl[n] = Math.max(0, Math.min(f.max, flaskLeft(n) + g / 60 * dt)); });   // with the tree's per flask, a flask's own (Sanguis Heroum)
     if (GN[2]) charms().forEach((f, n) => { if (f) me.cc[n] = Math.min(f.max, charmLeft(n) + GN[2] / 60 * dt); });   // and per charm
     const WD = onS('Wind Dancer')?.dmg.stats; if (WD) me.wind = Math.min(WD.wind_dancer_maximum_number_of_stages, me.wind + dt * 1000 / WD.wind_dancer_stages_gained_every_x_ms);
+    if (WD && me.wind >= 1 && Math.random() < dt * WDL.rate) fx.emit(1, { p: { x: pp.x, y: rnd(.3, 1.7), z: pp.z }, r: .4, v: .8, life: 1, size: .4, grow: 1.6, c: WDL.wisp, smoke: true, a: .55, drag: 1 });
     vbGain(dt);
     const AA = arcticS()?.dmg.stats; if (AA && time - (me.movedAt ?? -99) > .1) me.arctic = Math.min(AA.maximum_number_of_arctic_armour_stationary_stacks, me.arctic + dt * 1000 / AA.base_active_skill_buff_stack_gain_frequency_ms);
     const TR = trinity(); if (TR) for (const e of ELEM) if (time - (me.affAt[e] ?? -99) > TR.trinity_resonance_decay_delay_ms / 1000) me.aff[e] = Math.max(0, me.aff[e] - TR.trinity_resonance_loss_per_second * dt);
