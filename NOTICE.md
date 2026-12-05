@@ -15,6 +15,10 @@ The MIT license in `LICENSE` covers the code of Exilewright only. Not covered:
   (https://quaternius.com, from https://poly.pizza/m/P1gU3Qkr9r), CC0 1.0
   (public domain).
 
+- app/models/werewolf.glb is the Werewolf by br-n518 on OpenGameArt
+  (https://opengameart.org/content/werewolf-0), CC0 1.0 (public domain),
+  exported to glTF with its mirror applied and its texture at 512 px.
+
 - app/three/ is three.js r160 (https://threejs.org), (c) 2010-2023 three.js
   authors, under the MIT license in app/three/LICENSE.
 

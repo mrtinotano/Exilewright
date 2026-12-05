@@ -253,7 +253,7 @@ export function initScene(el, api) {
     // gas and oil only burn once something sets them alight
     if (P.ground === 'gas' || P.ground === 'oil') { els = els.filter(e => e !== 'fire'); ail = ail.filter(a => a !== 'ignite'); col = P.ground === 'gas' ? 'gas' : 'dust'; }
     const tags = inf.gem?.tags || [];
-    const S = { i, g, P, G, kind: P.kind, name: g.name, label: inf.label, el: col, els, ail, mult: dmg?.attack ? 1 + banner('attack_damage_+%_final') / 100 : P.spell ? (1 + (me.ley?.more || 0) / 100) * (1 + banner('circle_of_power_spell_damage_+%_final') / 100) : 1, gm: 1, spent: 0, R, A: R || SIM.area, aoe: P.aoe ?? (P.explodes || tags.includes('area')), spear: inf.gem?.types?.includes('Spear'), shape: !!inf.gem?.types?.includes('Shapeshift'), dmg, chaos: tags.includes('chaos'), elemental: tags.some(x => ['fire', 'cold', 'lightning'].includes(x)) };
+    const S = { i, g, P, G, kind: P.kind, name: g.name, label: inf.label, el: col, els, ail, mult: dmg?.attack ? 1 + banner('attack_damage_+%_final') / 100 : P.spell ? (1 + (me.ley?.more || 0) / 100) * (1 + banner('circle_of_power_spell_damage_+%_final') / 100) : 1, gm: 1, spent: 0, R, A: R || SIM.area, aoe: P.aoe ?? (P.explodes || tags.includes('area')), spear: inf.gem?.types?.includes('Spear'), shape: !!inf.gem?.types?.includes('Shapeshift'), beast: ['wolf', 'bear', 'wyvern'].find(t => tags.includes(t)), dmg, chaos: tags.includes('chaos'), elemental: tags.some(x => ['fire', 'cold', 'lightning'].includes(x)) };
     cache.set(i, { g, at: time, S }); return S;
   }
   const setBuff = b => { buffs = buffs.filter(x => x.label !== b.label); buffs.push(b); };
@@ -2316,10 +2316,12 @@ export function initScene(el, api) {
   // .pet): a grey wolf (its fur's colour 0.46 / 0.43 / 0.42) lit by its spirit's blue (custom_lookupcolor up to
   // 0.36 / 0.6 / 1), blue wisps drifting off its body and paws (0.07 / 0.6 / 1 to 0.08 / 0.29 / 0.8), summoned in blue
   // smoke (0.19 / 0.47 / 1). The wolf is Quaternius' (wolf.glb, CC0) with its walk, gallop and bite.
-  // note: its size is not in the data (1.6 m long here)
+  // note: its size is not in the data (1.6 m long here, times WOLF_K: the game's summoned wolves look bigger than 1.6 m; the
+  // other beasts drawn as this wolf are sized off it, so they grow with it)
   const PACK = { fur: 0x756e6c, light: 0xb0a9a5, spirit: 0x5c99ff, wispA: 0x1299ff, wispB: 0x144acc, smoke: 0x3078ff };
   const wolfGlb = fetch('models/wolf.glb').then(r => r.arrayBuffer()), gltfL = import('three/addons/loaders/GLTFLoader.js').then(m => new m.GLTFLoader());
   const packIn = p => { fx.emit(24, { p: { x: p.x, y: .4, z: p.z }, r: .6, v: .6, up: 1.2, life: .9, size: .5, grow: 1.6, c: PACK.smoke, smoke: true, a: .5, drag: 1 }); fx.glow({ x: p.x, y: .6, z: p.z }, 1.6, PACK.spirit, .4, 2); };
+  const WOLF_K = 1.2;
   function wolfLook(P = PACK, len = 1.6, summon = packIn) {   // P: its colours (wisps only with P.wispA), len: its length in metres
     let mx, acts, cur, last, bite = 0, born = time, mats = [];
     const play = n => { if (!acts || cur === n) return; acts[n].reset().fadeIn(.15).play(); acts[cur]?.fadeOut(.15); cur = n; };
@@ -2330,7 +2332,7 @@ export function initScene(el, api) {
           const m = g.scene;
           m.traverse(o => { if (o.isMesh) { o.castShadow = true; o.frustumCulled = false; if (/^Main/.test(o.material.name) || P.fade) o.material = o.material.clone(); if (/^Main/.test(o.material.name)) { o.material.color.set(o.material.name === 'Main_Light' ? P.light : P.fur); o.material.emissive.set(P.spirit); o.material.emissiveIntensity = P.glow ?? .06; } if (P.fade) { o.material.transparent = true; mats.push(o.material); } } });
           const bb = () => { const b = new THREE.Box3(); m.updateMatrixWorld(true); m.traverse(o => o.isBone && b.expandByPoint(o.getWorldPosition(V()))); return b; };   // by its bones (a skinned mesh's own box is not where it is drawn)
-          const b = bb(); m.scale.multiplyScalar(len / Math.max(b.max.x - b.min.x, b.max.z - b.min.z)); m.position.y = -bb().min.y; f.group.add(m);
+          const b = bb(); m.scale.multiplyScalar(len * WOLF_K / Math.max(b.max.x - b.min.x, b.max.z - b.min.z)); m.position.y = -bb().min.y; f.group.add(m);
           mx = new THREE.AnimationMixer(m); acts = Object.fromEntries(['Idle', 'Walk', 'Gallop', 'Attack'].map(n => [n, mx.clipAction(g.animations.find(a => a.name === n))]));
           acts.Attack.setLoop(THREE.LoopOnce); play('Idle');
         }));
@@ -2378,6 +2380,42 @@ export function initScene(el, api) {
       if (Math.random() < dt * 10) fx.emit(1, { p: { x: e.pos.x, y: rnd(.3, .6), z: e.pos.z }, r: .3, v: .3, up: 1.2, life: rnd(1, 2), size: .025, c: HHD.ember, c2: HHD.ash, k: 2.4, drag: 1 });
     };
     return L;
+  }
+  // Your werewolf form: a werewolf drawn in your figure's place while you are shifted, as the game's stands hunched on its
+  // hind legs while it uses skills and runs on all fours. The werewolf is br-n518's (werewolf.glb, CC0, OpenGameArt): it
+  // stands (idle-loop), strikes (attack) and runs on all fours (run-loop) as you stand, use skills and move.
+  // note: its fur is its own texture's brown (the game's WerewolfSkinRemake is a darker brown, 48 / 39 / 35); its height
+  // standing (2.3 m) is the scene's, a head over your figure
+  const wwGlb = fetch('models/werewolf.glb').then(r => r.arrayBuffer());
+  function werewolfLook() {
+    let mx, acts, cur, last, strike = 0, m, gone = false;
+    const play = (n, k = .2) => { if (!acts || cur === n) return; acts[n].reset().fadeIn(k).play(); acts[cur]?.fadeOut(k); cur = n; };
+    return {
+      start(f) {
+        Promise.all([wwGlb, gltfL]).then(([buf, L]) => L.parse(buf.slice(0), '', g => {
+          if (gone) return;
+          m = g.scene; m.traverse(o => { if (o.isMesh) { o.castShadow = true; o.frustumCulled = false; } });
+          const b = new THREE.Box3(); m.updateMatrixWorld(true); m.traverse(o => o.isBone && b.expandByPoint(o.getWorldPosition(V())));
+          m.scale.multiplyScalar(2.3 / (b.max.y - b.min.y)); f.group.add(m);
+          mx = new THREE.AnimationMixer(m); acts = Object.fromEntries(g.animations.map(a => [a.name, mx.clipAction(a)]));
+          acts.attack.setLoop(THREE.LoopOnce); acts.attack.clampWhenFinished = true; play('idle-loop');
+        }));
+      },
+      tick(dt) {
+        mx?.update(dt);
+        const v = last ? dist(pp, last) / dt : 0; last = { x: pp.x, z: pp.z };
+        if (time > strike) play(v > .3 ? 'run-loop' : 'idle-loop');
+      },
+      hit() { strike = time + .6; cur = null; play('attack', .08); },
+      end() { gone = true; m?.removeFromParent(); } };
+  }
+  let beastL = null, beastKids = null;
+  const act0 = player.act; player.act = (...a) => { act0(...a); beastL?.hit(); };
+  function beastForm(dt) {
+    const on = !!me.form && me.beast === 'wolf';
+    if (on && !beastL) { beastKids = player.group.children.map(c => [c, c.visible]); for (const c of player.group.children) c.visible = false; beastL = werewolfLook(); beastL.start(player); }
+    if (!on && beastL) { beastL.end(); for (const [c, v] of beastKids) c.visible = v; beastL = beastKids = null; }
+    beastL?.tick(dt);
   }
   // Cackling Companions' look (HyenaCompanionPlayerSummoned: HyenaArmour.sm, HyenaMonster .mat; HandoftheClan spawn.ao,
   // monster_spawn_IN_smoke.pet; wolfhowl.ao decoytotem_midline.pet): a hyena in its fur's light grey (the lightest 5% of
@@ -15857,7 +15895,7 @@ export function initScene(el, api) {
     // Shapeshifting: a Shapeshift skill turns you into its form (Demon Form is no animal), any other you use reverts you
     const HB = !auto && S.shape && S.dmg?.sum?.support_hide_of_helbrym_soak_duration_ms;   // Helbrym's Hide (keywords.json HelbrymsComposure)
     if (HB) { const U = S.dmg.sum, C = me.helb = { until: time + HB / 1000, n: 0 }; later(HB / 1000, () => { guardFor(C.n * U['support_hide_of_helbrym_gain_guard_from_%_of_damage_taken'] / 100, U.support_hide_of_helbrym_guard_duration_ms / 1000); gainRage(C.n * U['support_hide_of_helbrym_gain_rage_from_%_of_damage_taken'] / 100); }); }
-    if (!auto && S.shape) { if (me.form !== S.name && S.name !== 'Demon Form') { me.shiftAt = time; poppet(); } me.form = S.name; } else if (!auto && me.form && !['totem', 'minion', 'raise'].includes(S.kind) && S.name !== 'Savage Fury') {   /* Savage Fury's frenzy keeps you in animal form */ const SV = sheet().shiftMore?.surge; if (SV && time - (me.shiftAt ?? time) >= SV) arcaneSurge(SK.skills['Arcane Surge'].constant.support_arcane_surge_base_duration_ms / 1000); me.form = null; me.revertAt = time; me.wildUntil = Math.min(me.wildUntil ?? 0, time); const RV = sheet().revertRage; if (RV && me.rage > 0) { me.life = Math.min(me.maxL, me.life + me.maxL * RV * me.rage / 100); me.rage = 0; } }   // all Rage consumed for life on reverting
+    if (!auto && S.shape) { if (me.form !== S.name && S.name !== 'Demon Form') { me.shiftAt = time; poppet(); } me.form = S.name; me.beast = S.beast; } else if (!auto && me.form && !['totem', 'minion', 'raise'].includes(S.kind) && S.name !== 'Savage Fury') {   /* Savage Fury's frenzy keeps you in animal form */ const SV = sheet().shiftMore?.surge; if (SV && time - (me.shiftAt ?? time) >= SV) arcaneSurge(SK.skills['Arcane Surge'].constant.support_arcane_surge_base_duration_ms / 1000); me.form = null; me.revertAt = time; me.wildUntil = Math.min(me.wildUntil ?? 0, time); const RV = sheet().revertRage; if (RV && me.rage > 0) { me.life = Math.min(me.maxL, me.life + me.maxL * RV * me.rage / 100); me.rage = 0; } }   // all Rage consumed for life on reverting
     const CL = S.chaos && sheet().chaosLoss; if (CL) { me.life = Math.max(1, me.life - me.maxL * CL / 100); me.es = Math.max(0, me.es - me.maxE * CL / 100); }   // the tree's life and energy shield lost using a Chaos skill
     { const U = sheet().uDef || {}, q = me.leech.life;   // uniques on casting a spell / attacking: life leeched, life sacrificed for energy shield (Runic Ward at half)
       if (S.P.spell && U.spellLeech) { q.left += me.maxL * U.spellLeech / 100; q.rate = q.left; }
@@ -18293,6 +18331,7 @@ export function initScene(el, api) {
     if (moving && !move && (powderStep -= dt) <= 0 && onS('Black Powder Blitz')) { powderStep = .3; const p = { x: pp.x, y: .05, z: pp.z };
       fx.emit(6, { p, r: .1, v: 1.5, up: 1.2, life: .3, size: .06, c: BP.spark, c2: BP.ember, k: 2.5, g: 6, drag: 1.5 }); fx.emit(2, { p, r: .1, v: .4, up: .2, life: .6, size: .3, grow: 1.5, c: BP.smoke, smoke: true, a: .35 }); }
     cstaffBlades(dt);
+    beastForm(dt);
     player.update(dt, { moving: moving && !move || !!move?.feet, speed: move?.feet ? dist(move.from, move.to) / move.dur : spd(),   /* a run of a skill (Stampede: move.feet) runs */
       hold: !!held, charge: charge ? fill(base(charge.i), charge.s) : null,
       roll: move?.roll && !move.powder && !move.blink ? move.k : null, leap: move && !move.own && (move.powder || !move.roll && move.h) ? move.k : null, dash: move && !move.own && !move.roll && !move.h && !move.feet ? move.k : null, slam: !!(move?.land && move.S) });   /* slam: a leap that lands an attack */
