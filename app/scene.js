@@ -1893,21 +1893,17 @@ export function initScene(el, api) {
   // 3 / 2.3 / 1.65). note: the leap's distance (1.5 m over 0.3 s) is measured from its video, the data has none (its
   // wing_blast_cone_pullback_% is not simulated); its lines of wind grey as Wind Blast's trails; the wyvern you shift
   // into is not drawn; the counts and sizes are the scene's
-  const WGB = { blast: 0xffe8da, trail: 0x6c6965, dust: 0x8a847c, spark: 0xffad9d, core: 0xffd6a5, blow: 0xffe3c4, leap: 1.5, time: .3 };
+  const WGB = { blast: 0xffe8da, dust: 0x8a847c, spark: 0xffad9d, core: 0xffd6a5, blow: 0xffe3c4, leap: 1.5, time: .3 };
   function wgbGust(c, dx, dz, R, half) {
     const a0 = Math.atan2(dx, dz);
     fx.sector(c, dx, dz, R, half, WGB.blast, .8, { grow: true, a: .08 });
     for (let i = 0; i < 16; i++) later(rnd(.2), () => {   // the wind down its cone
       const a = a0 + rnd(-half, half) * .9, sx = Math.sin(a), sz = Math.cos(a), r0 = rnd(.3, 1.2), y = rnd(.3, 1.4);
-      fx.streak(V(c.x + sx * r0, y, c.z + sz * r0), V(c.x + sx * R, y * .6, c.z + sz * R), WGB.trail, rnd(.3, .6), .008, rnd(1, 2));
+      fx.streak(V(c.x + sx * r0, y, c.z + sz * r0), V(c.x + sx * R, y * .6, c.z + sz * R), WBL.trail, rnd(.3, .6), .008, rnd(1, 2));
     });
     for (let i = 0; i < 10; i++) { const a = a0 + rnd(-half, half), sx = Math.sin(a), sz = Math.cos(a); fx.emit(2, { p: { x: c.x + sx, y: .2, z: c.z + sz }, r: .2, dir: V(sx * R * 1.2, .2, sz * R * 1.2), v: .5, life: rnd(1, 1.5), size: .5, grow: 2.4, c: WGB.dust, smoke: true, a: .5, drag: 1.6 }); }
     for (let i = 0; i < 12; i++) { const a = a0 + rnd(-half, half), sx = Math.sin(a), sz = Math.cos(a); fx.emit(2, { p: { x: c.x + sx, y: 1, z: c.z + sz }, r: .2, dir: V(sx * R * 1.6, 1, sz * R * 1.6), v: 1, life: rnd(.6, 2), size: .09, c: WGB.spark, c2: 'white', k: 2.6, g: 5, drag: 1 }); }
     shake = Math.max(shake, .25);
-  }
-  function wgbLeap(dx, dz) {
-    const n = 6;
-    for (let i = 1; i <= n; i++) later(i * WGB.time / n, () => { pp.x -= dx * WGB.leap / n; pp.z -= dz * WGB.leap / n; });
   }
   function wgbStun(c, R) {
     const at = { x: c.x, y: .6, z: c.z };
@@ -10753,7 +10749,7 @@ export function initScene(el, api) {
         if (ch) fx.emit(36, { p: { x: c.x + S.dx * .6, y: 1, z: c.z + S.dz * .6 }, r: .1, dir: V(S.dx * R * 1.7, .3, S.dz * R * 1.7), v: R * half * 1.3, life: .5, size: .2, grow: 4, k: 1.6, c: S.el, c2: S.el === 'fire' ? 'ember' : 'white', drag: .8 });   // a jet widening from the hand
       }
       for (const d of inside(c, R)) if (inCone(c, a0, half, d.pos) && hit(d, S)) { if (S.parries) d.parried = S.parries; if (S.name === 'Wind Blast' || S.name === 'Wing Blast') wbPush(c, d, S.dmg.stats); }
-      if (S.name === 'Wing Blast' && !S.src) wgbLeap(S.dx, S.dz);
+      if (S.name === 'Wing Blast' && !S.src) for (let i = 1; i <= 6; i++) later(i * WGB.time / 6, () => { pp.x -= S.dx * WGB.leap / 6; pp.z -= S.dz * WGB.leap / 6; });   // your leap back
       touch({ x: c.x + S.dx * R * .55, z: c.z + S.dz * R * .55 }, R * .5, S);
       // Incinerate's Fire Infusion: Ignited Ground in front of you as its channelling starts (its ground part)
       const X = S.fresh && S.infs?.includes('fire') && infPart(S, 'fire');
