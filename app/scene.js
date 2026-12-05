@@ -3783,14 +3783,14 @@ export function initScene(el, api) {
   // 0.81, Wild 0.33 / 0.11 / 0.84). note: from the video, the flower a star of nine pointed petals about 0.7 m across, its
   // petals half their own colour, half their kind's; its shape is of simple shapes; the leaves' colour (their material has
   // none), the counts and sizes are the scene's
-  const WWG = { petal: 0xd1ff34, bits: 0xd7ff00, leaf: 0x6b5a3a, far: 8.5, n: 9,
+  const WWG = { petal: 0xd1ff34, bits: 0xd7ff00, leaf: 0x6b5a3a,
     vivid: { core: 0xffecb1, flare: 0xffec4b, trail: 0xe8ffff, pass: 0xedff54, end: 0xffecb1 },
     primal: { core: 0x6ab8ff, flare: 0x4bbfff, trail: 0xcafaff, pass: 0xa4c7ff, end: 0x6ab8ff },
     wild: { core: 0xb95dff, flare: 0x8d4bff, trail: 0xf9afff, pass: 0xa864ff, end: 0xffb1ff } };
   function wwgFlower(C) {
     const g = new THREE.Group(), col = new THREE.Color(WWG.petal).lerp(new THREE.Color(C.core), .5);
     const pm = new THREE.MeshStandardMaterial({ color: col, emissive: col, emissiveIntensity: .6, roughness: .6, side: THREE.DoubleSide });
-    for (let i = 0; i < WWG.n; i++) { const a = i * TAU / WWG.n, q = new THREE.Mesh(new THREE.ConeGeometry(.1, .36, 4).rotateX(Math.PI / 2).translate(0, 0, .18), pm); q.scale.set(1, .3, 1); q.rotation.set(-.35, a, 0, 'YXZ'); g.add(q); }   // pointing out and a little up
+    for (let i = 0; i < 9; i++) { const a = i * TAU / 9, q = new THREE.Mesh(new THREE.ConeGeometry(.1, .36, 4).rotateX(Math.PI / 2).translate(0, 0, .18), pm); q.scale.set(1, .3, 1); q.rotation.set(-.35, a, 0, 'YXZ'); g.add(q); }   // pointing out and a little up
     g.add(new THREE.Mesh(new THREE.SphereGeometry(.09, 10, 6).scale(1, .5, 1), new THREE.MeshBasicMaterial({ color: fx.color(WWG.bits, 1.6), fog: false })));
     return g;
   }
@@ -3925,7 +3925,7 @@ export function initScene(el, api) {
       { c: 'blood', fl: ITB.life, get: (s, k) => leechIn('life', me.maxL * s['breach_flame_life_leech_%'] / 100 * k) },
       { c: 'cold', fl: ITB.mana, get: (s, k) => leechIn('mana', me.maxM * s['breach_flame_mana_leech_%'] / 100 * k) },
       { c: 'chaos', fl: ITB.chaos, get: (s, k) => { const n = Math.min(10, (buffs.find(b => b.name === 'chayulaFlame')?.n || 0) + 1); setBuff({ label: t('Flame of Chayula'), name: 'chayulaFlame', n, c: css('chaos'), s: 8, gain: { el: 'chaos', pct: n * s['breach_flame_chaos_addition_%'] * k } }); } }] },
-    "Wildwood's Gifts": { spawn: s => s.breach_flame_spawn_rate_ms, far: WWG.far, kinds: [
+    "Wildwood's Gifts": { spawn: s => s.breach_flame_spawn_rate_ms, far: 8.5, kinds: [
       { c: 'gold', bloom: WWG.vivid, get: (s, k) => charms().forEach((f, n) => { if (f) me.cc[n] = Math.min(f.max, charmLeft(n) + s.ancient_gifts_charm_charges_restored * k); }) },
       { c: 'cold', bloom: WWG.primal, get: (s, k) => flaskGain(1, s.ancient_gifts_mana_flask_charges_restored * k) },
       { c: 'blood', bloom: WWG.wild, get: (s, k) => flaskGain(0, s.ancient_gifts_life_flask_charges_restored * k) }] },
