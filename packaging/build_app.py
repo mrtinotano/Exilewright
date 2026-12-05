@@ -5,7 +5,9 @@ then .venv-build/Scripts/pip install -r packaging/requirements.txt, then .venv-b
   dist/Exilewright-setup.exe            the installer (packaging/installer.iss): it needs Inno Setup 6, and ends in an error without it
 On macOS (packaging/requirements-mac.txt; .github/workflows/mac.yml builds it there):
   dist/Exilewright.app                  the program
-  dist/Exilewright.dmg                  the disk image: the app and a link to Applications to drag it onto"""
+  dist/Exilewright.dmg                  the disk image: the app and a link to Applications to drag it onto
+  Signed when EXW_SIGN_ID names a "Developer ID Application" identity in the keychain, and notarized and stapled when
+  EXW_NOTARY_KEY (an App Store Connect API key's .p8 file), EXW_NOTARY_KEY_ID and EXW_NOTARY_ISSUER are set too"""
 import os
 import re
 import shutil
@@ -29,6 +31,9 @@ if MAC:
                                check=True, capture_output=True).stdout)
     data.append(os.path.join('build', 'certs.pem'))
     extra = ['--osx-bundle-identifier', 'io.github.mrtinotano.exilewright']
+    SIGN = os.environ.get('EXW_SIGN_ID')
+    if SIGN:   # each library and the app, with the hardened runtime notarization asks for
+        extra += ['--codesign-identity', SIGN, '--osx-entitlements-file', os.path.join('packaging', 'entitlements.plist')]
 PyInstaller.__main__.run(['serve.py', '--name', 'Exilewright', '--onedir', '--windowed', '--noconfirm', '--clean', '--icon', icon, *extra,
                           *[f'--add-data={d}{os.pathsep}{d if os.path.isdir(d) else "."}' for d in data]])
 if MAC:
@@ -37,8 +42,16 @@ if MAC:
     os.makedirs(stage)
     shutil.copytree(os.path.join('dist', 'Exilewright.app'), os.path.join(stage, 'Exilewright.app'), symlinks=True)
     os.symlink('/Applications', os.path.join(stage, 'Applications'))
-    subprocess.run(['hdiutil', 'create', '-volname', 'Exilewright', '-srcfolder', stage, '-ov', '-format', 'UDZO',
-                    os.path.join('dist', 'Exilewright.dmg')], check=True)
+    dmg = os.path.join('dist', 'Exilewright.dmg')
+    subprocess.run(['hdiutil', 'create', '-volname', 'Exilewright', '-srcfolder', stage, '-ov', '-format', 'UDZO', dmg], check=True)
+    if SIGN:
+        subprocess.run(['codesign', '--verify', '--deep', '--strict', os.path.join('dist', 'Exilewright.app')], check=True)
+        subprocess.run(['codesign', '-s', SIGN, '--timestamp', dmg], check=True)
+        if os.environ.get('EXW_NOTARY_KEY'):   # Apple checks it; the ticket stapled to the image opens it offline too
+            subprocess.run(['xcrun', 'notarytool', 'submit', dmg, '--key', os.environ['EXW_NOTARY_KEY'], '--key-id', os.environ['EXW_NOTARY_KEY_ID'],
+                            '--issuer', os.environ['EXW_NOTARY_ISSUER'], '--wait'], check=True)
+            subprocess.run(['xcrun', 'stapler', 'staple', dmg], check=True)
+            subprocess.run(['spctl', '-a', '-vvv', '-t', 'open', '--context', 'context:primary-signature', dmg], check=True)
     sys.exit()
 app = os.path.join('dist', 'Exilewright')
 open(os.path.join(app, 'portable'), 'w').close()
