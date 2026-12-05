@@ -731,6 +731,7 @@
  "Update": "更新",
  "Open": "開啟",
  "Downloading and installing Exilewright {0}…": "正在下載並安裝 Exilewright {0}…",
+ "Downloading Exilewright {0}: drag it onto Applications in the window that opens.": "正在下載 Exilewright {0}：請在開啟的視窗中將它拖到「應用程式」。",
  "The update could not be downloaded ({0}).": "無法下載更新（{0}）。",
  "No ascendancy": "無昇華",
  "Similar ones for sale": "類似在售",

@@ -1,0 +1,32 @@
+# The macOS build: Exilewright.app in Exilewright.dmg (packaging/build_app.py, packages of packaging/requirements-mac.txt),
+# run by hand before a release; the .dmg is this run's artifact, attached to the release with the Windows installer
+name: macOS build
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.14'
+      - run: python -m pip install --no-deps -r packaging/requirements-mac.txt
+      - run: python packaging/build_app.py
+      # the built app starts, serves its page and reaches GitHub over HTTPS (its own certificates)
+      - run: |
+          dist/Exilewright.app/Contents/MacOS/Exilewright > app.log 2>&1 &
+          for i in $(seq 30); do curl -sf -o /dev/null http://127.0.0.1:8767/ && break; sleep 2; done
+          curl -sf http://127.0.0.1:8767/ | grep -q Exilewright
+          curl -s http://127.0.0.1:8767/update | tee update.json
+          grep -q '"latest"' update.json
+          kill %1 || true
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: Exilewright-mac
+          path: dist/Exilewright.dmg
+          if-no-files-found: error

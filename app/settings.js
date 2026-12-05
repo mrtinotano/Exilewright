@@ -78,7 +78,7 @@ export function watchUpdates(el) {
     el.querySelector('button').onclick = async () => {
       if (!u.install) return open(u.page, '_blank', 'noopener');
       busy = true;
-      el.textContent = t('Downloading and installing Exilewright {0}…', u.latest);
+      el.textContent = t(u.mac ? 'Downloading Exilewright {0}: drag it onto Applications in the window that opens.' : 'Downloading and installing Exilewright {0}…', u.latest);
       const r = await fetch('update', { method: 'POST' }).catch(e => ({ ok: false, statusText: e.message }));
       if (!r.ok) { busy = false; el.textContent = t('The update could not be downloaded ({0}).', r.statusText || r.status); }
     };

@@ -731,6 +731,7 @@
  "Update": "Обновить",
  "Open": "Открыть",
  "Downloading and installing Exilewright {0}…": "Скачивание и установка Exilewright {0}…",
+ "Downloading Exilewright {0}: drag it onto Applications in the window that opens.": "Скачивание Exilewright {0}: перетащите его в «Программы» в открывшемся окне.",
  "The update could not be downloaded ({0}).": "Не удалось скачать обновление ({0}).",
  "No ascendancy": "Без Восхождения",
  "Similar ones for sale": "Похожие на продаже",

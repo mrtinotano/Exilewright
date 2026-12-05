@@ -731,6 +731,7 @@
  "Update": "업데이트",
  "Open": "열기",
  "Downloading and installing Exilewright {0}…": "Exilewright {0} 다운로드 및 설치 중…",
+ "Downloading Exilewright {0}: drag it onto Applications in the window that opens.": "Exilewright {0} 다운로드 중: 열리는 창에서 응용 프로그램으로 끌어다 놓으세요.",
  "The update could not be downloaded ({0}).": "업데이트를 다운로드할 수 없습니다({0}).",
  "No ascendancy": "전직 없음",
  "Similar ones for sale": "비슷한 판매 아이템",

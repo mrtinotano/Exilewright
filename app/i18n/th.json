@@ -731,6 +731,7 @@
  "Update": "อัปเดต",
  "Open": "เปิด",
  "Downloading and installing Exilewright {0}…": "กำลังดาวน์โหลดและติดตั้ง Exilewright {0}…",
+ "Downloading Exilewright {0}: drag it onto Applications in the window that opens.": "กำลังดาวน์โหลด Exilewright {0}: ลากไปที่ แอปพลิเคชัน ในหน้าต่างที่เปิดขึ้น",
  "The update could not be downloaded ({0}).": "ดาวน์โหลดอัปเดตไม่ได้ ({0})",
  "No ascendancy": "ไม่มี Ascendancy",
  "Similar ones for sale": "ของคล้ายกันที่วางขาย",

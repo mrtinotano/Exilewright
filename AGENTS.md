@@ -63,9 +63,11 @@ task seems to need it, stop and ask the maintainer first.
   path the page gives.
 - **What goes out** goes to the fixed hosts in `serve.py` only, never to an address the page gives whole, and never
   with an account's cookie, session, password or token.
-- **The updater** takes only `Exilewright-setup.exe` from this repository's releases, over HTTPS, when the user asks.
+- **The updater** takes only `Exilewright-setup.exe` (Windows) or `Exilewright.dmg` (macOS) from this repository's
+  releases, over HTTPS, when the user asks.
 - **The app's window** exposes nothing of Python to the page (no `js_api`).
-- **The build's packages** stay at the versions of `packaging/requirements.txt`; raise them on purpose.
+- **The build's packages** stay at the versions of `packaging/requirements.txt` (`packaging/requirements-mac.txt` on
+  macOS); raise them on purpose.
 - **No secrets** (tokens, keys, e-mail addresses) in a commit.
 
 `checks()` in `serve.py` runs at every start and stops the server when the policy or `mine()` is weakened; `clean` and

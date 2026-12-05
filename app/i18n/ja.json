@@ -731,6 +731,7 @@
  "Update": "アップデート",
  "Open": "開く",
  "Downloading and installing Exilewright {0}…": "Exilewright {0} をダウンロードしてインストールしています…",
+ "Downloading Exilewright {0}: drag it onto Applications in the window that opens.": "Exilewright {0} をダウンロードしています：開いたウィンドウで「アプリケーション」へドラッグしてください。",
  "The update could not be downloaded ({0}).": "アップデートをダウンロードできませんでした（{0}）。",
  "No ascendancy": "アセンダンシーなし",
  "Similar ones for sale": "似た出品",

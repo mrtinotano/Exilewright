@@ -1,0 +1,19 @@
+# What build_app.py needs on macOS (the .github/workflows/mac.yml build), at the versions the releases are built with,
+# as packaging/requirements.txt is for Windows: pywebview draws its window with WebKit through PyObjC there.
+# Raise them on purpose, reading what changed.
+altgraph==0.17.5
+bottle==0.13.4
+macholib==1.16.4
+packaging==26.3
+proxy_tools==0.1.0
+pyinstaller==6.22.3
+pyinstaller-hooks-contrib==2026.10
+pyobjc-core==13.1
+pyobjc-framework-Cocoa==13.1
+pyobjc-framework-Quartz==13.1
+pyobjc-framework-Security==13.1
+pyobjc-framework-UniformTypeIdentifiers==13.1
+pyobjc-framework-WebKit==13.1
+pywebview==6.2.1
+setuptools==84.2.1
+typing_extensions==4.16.0
