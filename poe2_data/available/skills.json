@@ -182,6 +182,7 @@
   "expo": "Art/2DArt/BuffIcons/GenericElementalExposure.dds",
   "oil": "Art/2DArt/BuffIcons/CoveredInOilDebuff.dds",
   "parried": "Art/2DArt/BuffIcons/OffBalanceBuff.dds",
+  "wither": "Art/2DArt/SkillIcons/Wither.dds",
   "freeze": "Art/2DArt/BuffIcons/StatusFrozen.dds",
   "electrocute": "Art/2DArt/BuffIcons/StatusElectrocuted.dds"
  },

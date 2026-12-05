@@ -16670,12 +16670,13 @@ export function initScene(el, api) {
     tgtEl.hidden = !d; if (!d) return;
     const p = (a, b) => (b > 0 ? clamp(a / b, 0, 1) * 100 : 0).toFixed(1);
     // its states as the game's icons under its bar (BuffDefinitions' icons, skills.json ailment_icons): its ailments, an
-    // Exposure, its Armour Break building up or its armour Fully Broken
+    // Exposure, its Armour Break building up or its armour Fully Broken, Withered
     const st = ['ignite', 'chill', 'freeze', 'shock', 'electrocute', 'poison', 'bleed', 'maim', 'blind'].filter(a => d.st[a] > 0);
     if (d.st.expo > 0 && d.expo) st.push(d.expo.els.length === 1 && ['fire', 'cold', 'lightning'].includes(d.expo.els[0]) ? 'expo_' + d.expo.els[0] : 'expo');
     if (d.st.armour > 0) st.push('armour'); else if (d.cut > 0) st.push('armourBreak');
     if (d.oil > time) st.push('oil');
     if (time < d.parried?.until) st.push('parried');
+    if (d.wither?.some(u => u.until > time)) st.push('wither');
     const hex = [d.mark, d.curse, ...d.hexes || [], awed(d) && { name: 'Overwhelming Presence' }].filter(Boolean).map(x => api.info?.({ name: x.name })?.buff);   // and its Mark and Curses (their buff icons), as the game's
     const icons = [...new Set([...st.map(a => api.ailmentIcon?.(a)), ...hex])].filter(Boolean).map(s => `<img src="${esc(s)}">`).join('');
     put(tgtEl, `<div style="color:${RARE[d.stat.rarity] || RARE.normal}">${esc(d.mon.name)}</div><div class="s-tbar"><i style="width:${p(d.life, d.max)}%"></i>${d.blood > 0 ? `<b style="left:${p(d.life, d.max)}%;width:${p(Math.min(d.blood, d.max - d.life), d.max)}%"></b>` : ''}${d.maxEs > 0 ? `<u style="width:${p(d.es, d.maxEs)}%"></u>` : ''}<span>${short(Math.ceil(d.life + d.es))}/${short(d.max + d.maxEs)}</span></div>${icons ? `<div class="s-ticons">${icons}</div>` : ''}<small>${t('Lv. {0}', d.level)}</small>`);
