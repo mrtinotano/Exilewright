@@ -13,7 +13,7 @@ import { shownLines } from './stats.js';
 import { dpsDiff, impactLine } from './impact.js';
 import { SK } from './skilldata.js';
 import { grantedSkills, wornItems, SLOTS } from './items.js';
-const load = f => fetch('poe2_data/available/' + f).then(r => r.json());
+import { load } from './data.js';
 const GEMS = await load('gems.json');
 export const SUPPORTS = GEMS.filter(g => g.kind === 'support');
 const img = p => p ? 'poe2_data/available/img/' + p.toLowerCase().replace(/\.dds$/, '.webp') : '';

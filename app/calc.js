@@ -162,7 +162,7 @@ export function moteStats(b, motes = moteMax(b)) {
     'mana_regeneration_rate_+%': per('gem_barrier_blue_grants_mana_regeneration_rate_+%', 'intelligence') };
 }
 
-const load = f => fetch('poe2_data/available/' + f).then(r => r.json());
+import { load } from './data.js';
 const [ASCS, GEMS] = await Promise.all([load('ascendancies.json'), load('gems.json')]);
 // a gem by its name. Of several with one name the one you can cut stays (Spark and a unique's own triggered Spark), as
 // in skills.json; of the others the first (a staff's Lightning Bolt and a unique's)

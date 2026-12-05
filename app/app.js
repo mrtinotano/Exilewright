@@ -18,7 +18,7 @@ import { SK } from './skilldata.js';
 import { encode, decode, toXML, fromXML, SITES, upload, download, toBuildFile, buildFileName } from './share.js';
 
 const $ = id => document.getElementById(id);
-const load = f => fetch('poe2_data/available/' + f).then(r => r.json());
+import { load } from './data.js';
 const [tree, gems, ascs] = await Promise.all([load('passive_tree.json'), load('gems.json'), load('ascendancies.json')]);
 const N = tree.nodes, NODE_BY_NAME = new Map(Object.entries(N).filter(([, n]) => !n.ascendancy).map(([id, n]) => [n.name, id]));
 const ROOTS = new Set(tree.class_roots.map(String));

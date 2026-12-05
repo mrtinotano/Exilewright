@@ -7,6 +7,7 @@
 // the weighted search itself is offered as a link that opens on the official site, where the user is logged in.
 // No DOM here: optview.js is the screen.
 import { affixLines, tradeItem, priceLines, classOf, needOf, haveFor, TRADE_LABELS, isCorrupted, slotType, flaskOf } from './items.js';
+import { load } from './data.js';
 import { englishOf } from './stats.js';
 
 const SITE = 'https://www.pathofexile.com/trade2/search/poe2/';
@@ -326,7 +327,7 @@ export const exchangeOf = async (league, id) => worth(...await Promise.all([scou
 // ---------- a skill gem and a waystone: the trade site's own filters of them (its level and quality; a waystone's tier
 // and what it gives: item rarity, pack size, waystone drop chance...), from the "label: number" lines of the copied
 // text, in the game's words of each language (TRADE_LABELS)
-const GEMS = await fetch('poe2_data/available/gems.json').then(r => r.ok ? r.json() : []).catch(() => []);
+const GEMS = await load('gems.json').catch(() => []);
 const GEM_BY = new Map(GEMS.flatMap(g => Object.entries(g).filter(([k]) => k === 'name' || k.startsWith('name_')).map(([, n]) => [n.replace(/<[^>]*>\{?|\}$/g, '').toLowerCase(), g])));
 const LABEL = Object.values(TRADE_LABELS).flatMap(ls => Object.entries(ls).map(([f, l]) => [l.toLowerCase(), f]));
 // every "label: number" line the trade site has a filter for -> { filter: number } ("Item Rarity: +29% (augmented)" -> map_iir: 29)
