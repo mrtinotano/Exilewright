@@ -2787,9 +2787,8 @@ export function initScene(el, api) {
   // peak at 35 % of its width, its outer quarter) through noise_crater_01's craters, in its 0.575 / 0.15 / 1
   // Into the Breach's Breach around you (BreachWalkRing: breachVision_Aura.pet, its aura mesh through noise_caustic_05 in
   // breachVision_Aura_R1's 0.36 / 0.2 / 1) out to its breach_walk_base_visibility_range (50: 5 m)
-  // Wildwood's Gifts' Azmerian vision round you (AncientGiftsRing: azmerianVision_Aura.pet, its aura mesh through
-  // noise_caustic_010 in azmerianVisionAura_R1's 0.94 / 0.81 / 0.4) out to its breach_walk_base_visibility_range (50: 5 m),
-  // a ring pulsing out of you every 1.2 s (pulse_ring_01). note: the pulse's reach (the ring's) is the scene's
+  // Wildwood's Gifts shows nothing round you (the user's video of the game: only its Blooms), though its files have a ring
+  // (AncientGiftsRing: azmerianVision_Aura.pet)
   // Malice's red (MiscAnimated CriticalWeaknessAuraEffect: aura_pride aura_zone.pet; prideBase 12 / 2.5 / 3, its sparks
   // 32 / 1.15 / 0.9 for 0.25-0.5 s); the Critical Weakness it inflicts shows nothing on the enemy (its BuffVisual has no
   // effect)
@@ -2799,8 +2798,7 @@ export function initScene(el, api) {
   // 1.2 / 4.7 / 8 and bolts on it, 8 a second for 0.1-0.75 s (purityLight_Bolts: strike02, their colour its own). Two Purities on share the ring, half each (aura_180_*: Aura Angle 180°), all three a
   // third each (aura_120_*), turning together: fire, cold, lightning in that order (purity_ColdLight its cold flipped)
   const AURA_LOOK = { Discipline: { base: 0x2696ff, spark: 0x081fff }, Malice: { base: 0xff353f, spark: 0xff0907, life: [.25, .5] }, Fulmination: { base: 0x1170ff, bolt: 0x404eff }, Impurity: { base: 0x9326ff, tex: () => bandTex('crater_ring', 'noise_crater_01_bc7') }, 'Purity of Fire': { base: 0xff6030, tex: () => bandTex('caustic_ring', 'noise_caustic_01_bc7'), spin: 0 }, 'Purity of Ice': { base: 0x66a0ff, spin: 0 }, 'Purity of Lightning': { base: 0x2696ff, spin: 0, drops: 8 },
-    'Into the Breach': { base: 0x5c33ff, tex: () => bandTex('breach_ring', 'noise_caustic_05_uncompressed', .12), r: 5, spin: .08 },
-    "Wildwood's Gifts": { base: 0xffefae, tex: () => bandTex('azmerian_ring', 'noise_caustic_010_bc7', .12), r: 5, spin: .08, pulse: 1.2 } }, AURA_R = 1;
+    'Into the Breach': { base: 0x5c33ff, tex: () => bandTex('breach_ring', 'noise_caustic_05_uncompressed', .12), r: 5, spin: .08 } }, AURA_R = 1;
   // a noise texture read through a band round the edge of a circle (its outer quarter, else its `w`), rising to its peak
   // at 35 % of its width: Impurity's craters, the Breach's caustics
   function bandTex(key, file, w = .25) {
@@ -2871,7 +2869,6 @@ export function initScene(el, api) {
       const D = auraD[k]; if (!D) continue;
       if (!on) { D.remove(); delete auraD[k]; continue; }
       D.move(pp);
-      if (L.pulse && time % L.pulse < dt) fx.ring(pp, .3, L.r, L.base, L.pulse, { a: .08 });
       if (L.bolt) { if (time % 1 < .125 && Math.random() < dt * 79) { const on = a => V(pp.x + Math.cos(a) * AURA_R, rnd(.05, .4), pp.z + Math.sin(a) * AURA_R), a = rnd(TAU); fx.bolt(on(a), on(a + rnd(.4, .9)), L.bolt, rnd(.3, .7), .015, .25); } continue; }
       if (L.spark && Math.random() < dt * 32) { const a = rnd(TAU), p = V(pp.x + Math.cos(a) * AURA_R * .88, .05, pp.z + Math.sin(a) * AURA_R * .88); fx.streak(p, V(p.x, .6, p.z), L.spark, rnd(...(L.life || [.35, 1.5])), .012, .15); }
     }
@@ -12543,8 +12540,8 @@ export function initScene(el, api) {
   // Align Fate: while it is on, a visage of you every its delay (more often per Spell it could cast, and by your cooldown
   // recovery) casts one of your Spells (by hand, not channelled, without a cooldown) at the nearest enemy; casting that
   // Spell yourself before the next visage Empowers it for its more damage (use)
-  const NOMARK = new Set(['Sorcery Ward', 'Overwhelming Presence', "Queen's Procession", 'Raging Spirits', "Alchemist's Boon", 'Align Fate', 'Archmage', 'Arctic Armour', 'Attrition', 'Azmerian Swarms', 'Barkskin', 'Berserk', 'Black Powder Blitz', 'Blasphemy', 'Blink', 'Blood Boil', 'Called Shots', 'Charge Regulation', 'Combat Frenzy', 'Convalescence', 'Crackling Palm', 'Defiance Banner', 'Dread Banner', 'Elemental Conflux', 'Eternal Rage', 'Explosive Transmutation', 'Iron Ward', 'Plague Bearer', 'Virtuous Barrier']);   // persistent skills with nothing of theirs on you in the game (K.toggle; Elemental Conflux: its element's burst, confluxLook)
-  const SILENT = new Set(['Supporting Fire', 'Spiraling Conspiracy', 'Attrition', 'Azmerian Swarms', 'Azmerian Wolf', 'Summon Infernal Hound', 'Barkskin', 'Berserk', 'Eternal Rage', 'Explosive Transmutation', 'Cackling Companions', 'Called Shots', 'Elemental Conflux', 'Sorcery Ward', 'Spectre: {0}']);   // persistent skills with no flash of theirs as they are turned on (K.toggle; Elemental Conflux: its element's burst, confluxLook; Sorcery Ward: its buff, aegis_primal, has no effect on you, only its icon)
+  const NOMARK = new Set(["Wildwood's Gifts", 'Sorcery Ward', 'Overwhelming Presence', "Queen's Procession", 'Raging Spirits', "Alchemist's Boon", 'Align Fate', 'Archmage', 'Arctic Armour', 'Attrition', 'Azmerian Swarms', 'Barkskin', 'Berserk', 'Black Powder Blitz', 'Blasphemy', 'Blink', 'Blood Boil', 'Called Shots', 'Charge Regulation', 'Combat Frenzy', 'Convalescence', 'Crackling Palm', 'Defiance Banner', 'Dread Banner', 'Elemental Conflux', 'Eternal Rage', 'Explosive Transmutation', 'Iron Ward', 'Plague Bearer', 'Virtuous Barrier']);   // persistent skills with nothing of theirs on you in the game (K.toggle; Elemental Conflux: its element's burst, confluxLook)
+  const SILENT = new Set(["Wildwood's Gifts", 'Supporting Fire', 'Spiraling Conspiracy', 'Attrition', 'Azmerian Swarms', 'Azmerian Wolf', 'Summon Infernal Hound', 'Barkskin', 'Berserk', 'Eternal Rage', 'Explosive Transmutation', 'Cackling Companions', 'Called Shots', 'Elemental Conflux', 'Sorcery Ward', 'Spectre: {0}']);   // persistent skills with no flash of theirs as they are turned on (K.toggle; Elemental Conflux: its element's burst, confluxLook; Sorcery Ward: its buff, aegis_primal, has no effect on you, only its icon)
   // Animus Splinters' cost: Runic Ward, its share of the total base costs of the skills socketed in it
   // (meta_skill_base_costs_equals_%...; its CostTypes: Ward). note: those skills' costs as the build has them
   const SPLINTER = 0x58c8ff, splinterCost = S => (S.dmg?.stats?.['meta_skill_base_costs_equals_%_total_base_costs_from_all_socketed_skills'] ?? 100) / 100
