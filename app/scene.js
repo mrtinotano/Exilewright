@@ -17,7 +17,7 @@ import { K as GAME, enemy, monSkill, addStats, MON_MODS, modStats, mapGround, en
 import { SIM, AILMENT, STATE, GROUND, GROUND_EL, CHARGE, profile } from './skillfx.js';
 import { css, createFx, buildArena, ROOM, makeDummy, makeMinion, makeTotem, makeEffigy, makeSpellTotem, makeBanner, makeWings } from './scenefx.js';
 import { makeHumanoid, clipOf } from './humanoid.js';
-import { settings, keyName, slotKeys, slotName } from './settings.js';
+import { settings, keyName, slotKeys, slotName, stored as readKey, put as writeKey } from './settings.js';
 import { armourItems } from './items.js';
 import { statLines } from './stats.js';
 import { SK } from './skilldata.js';
@@ -110,7 +110,7 @@ const NOT_KNOWN = [
   "Flight and travel times the data does not give (mortars, thrown and falling skills): the simulator uses its own.",
   "Ranges and shapes the data does not give (cast, throw and leap range, cone angle, an area without a radius): default values, marked as simulated.",
   "How monsters move, aim and choose when to attack: their AI is not in the game's files. By default the enemies do not attack.",
-  "Collision and hit detection: enemies are circles on flat ground, with no walls or line of sight.",
+  "Collision and hit detection: enemies are circles on flat ground. Your walls stop bodies and projectiles; areas, beams and chains go through them, and there is no line of sight.",
   "Interactions the game does not describe exactly, such as whether a shock over a shock sets off triggers, or when a field's first pulse happens.",
   "Animations, server timing and latency: each use takes the skill's attack or cast time, with nothing else in between.",
   "The order in which effects that happen at once are applied, and the game's rounding.",
@@ -369,7 +369,7 @@ export function initScene(el, api) {
     arm(d, level, tpl.attack); dummies.push(d);
     fx.ring(d.pos, 1.3 * d.sc, .3, 'gold', .4, { a: .6 });
     fx.emit(12, { p: { x, y: .2, z }, r: .5, v: 1, up: 1, life: .6, size: .5, grow: 2, c: 'dust', smoke: true, a: .35 });
-    hudT = 0; return d;
+    hudT = 0; keepDungeon(); return d;
   }
   // what an enemy carries from the fight: states, ailment bars, curse and mark, damage over time
   const clean = d => { d.impales = []; d.burnX = null; d.slows = []; d.gm = d.riven = d.erod = d.spears = d.rfc = d.spectral = null; d.blood = 0; d.dazed = d.smelt = d.attr = d.vile = d.wasting = d.inc = d.halt = d.crushed = d.intim = 0; d.agony = d.destab = null; d.weak = []; d.shards = null; d.pustule = null; d.st = {}; d.burn = {}; d.dots = []; d.curse = d.mark = d.hexes = d.focusMax = d.mag2 = d.burn2 = d.gaps = null; d.frz = d.brk = 0; d.flam = []; d.oil = 0; d.oilSlow = null; d.bar = {}; d.lock = {}; d.imm = {}; d.mag = {}; d.cut = 0; };
@@ -378,7 +378,43 @@ export function initScene(el, api) {
     clean(d);
     f.upper.rotation.set(0, 0, 0); f.group.visible = f.plate.visible = true;
   };
-  function wipe() { dummies.forEach(d => d.fig.dispose()); dummies = []; hudT = 0; }
+  function wipe() { dummies.forEach(d => d.fig.dispose()); dummies = []; hudT = 0; keepDungeon(); }
+  // ---------- your dungeon: the walls you draw (a drag on the ground) and the enemies you place, kept in the page's storage.
+  // A wall stops you, the enemies and projectiles. note: its size and look are the scene's; areas, beams, chains, leaps and
+  // dashes go through it, and enemies walk into it rather than round it
+  const WALL = { w: .6, h: 2.4 }, DKEY = 'poe2scene:dungeon', wallMat = new THREE.MeshStandardMaterial({ color: 0x6b6258, roughness: .95 });
+  let walls = [], drawing = false, drag = null, dungeonOn = false;
+  function addWall(a, b) {
+    const l = Math.hypot(b.x - a.x, b.z - a.z); if (l < .3 || walls.length >= 200) return;
+    const m = new THREE.Mesh(new THREE.BoxGeometry(WALL.w, WALL.h, l + WALL.w), wallMat);
+    m.position.set((a.x + b.x) / 2, WALL.h / 2, (a.z + b.z) / 2); m.rotation.y = Math.atan2(b.x - a.x, b.z - a.z); m.castShadow = m.receiveShadow = true; scene.add(m);
+    walls.push({ a, b, m }); keepDungeon(); api.onDungeon?.();
+  }
+  function dropWall(w) { scene.remove(w.m); w.m.geometry.dispose(); walls = walls.filter(x => x !== w); keepDungeon(); api.onDungeon?.(); }
+  // from the nearest point of a wall's line to p: { x, z } and its length l
+  const fromWall = (p, w) => { const ax = w.b.x - w.a.x, az = w.b.z - w.a.z, k = clamp(((p.x - w.a.x) * ax + (p.z - w.a.z) * az) / (ax * ax + az * az || 1), 0, 1), x = p.x - w.a.x - ax * k, z = p.z - w.a.z - az * k; return { x, z, l: Math.hypot(x, z) }; };
+  const wallAt = (p, r) => walls.find(w => fromWall(p, w).l < r + WALL.w / 2);
+  function unwall(p, r) {   // a body of radius r pushed out of the walls it is in
+    for (const w of walls) { const q = fromWall(p, w), min = r + WALL.w / 2; if (q.l >= min) continue;
+      if (q.l < 1e-4) { const l = Math.hypot(w.b.x - w.a.x, w.b.z - w.a.z) || 1; q.x = -(w.b.z - w.a.z) / l; q.z = (w.b.x - w.a.x) / l; q.l = 1; }
+      p.x += q.x / q.l * (min - q.l); p.z += q.z / q.l * (min - q.l); }
+  }
+  const round2 = v => Math.round(v * 100) / 100;
+  function keepDungeon() {
+    if (!dungeonOn) return;   // not while it is being read
+    writeKey(DKEY, { walls: walls.map(w => [w.a.x, w.a.z, w.b.x, w.b.z].map(round2)),
+      foes: dummies.filter(d => !d.visage).map(d => ({ id: d.mon.id, x: round2(d.home.x), z: round2(d.home.z), level: d.level, attack: d.atk?.key || null, rarity: d.rarity || null, mods: d.modKey ? d.modKey.split(',') : [] })) });
+  }
+  function loadDungeon() {   // what the storage has is data: numbers within the room, monsters the game has
+    const D = readKey(DKEY), num = v => typeof v === 'number' && isFinite(v) && Math.abs(v) <= ROOM + 5, str = v => typeof v === 'string' ? v : null;
+    for (const w of Array.isArray(D.walls) ? D.walls.slice(0, 200) : []) if (Array.isArray(w) && w.length === 4 && w.every(num)) addWall({ x: w[0], z: w[1] }, { x: w[2], z: w[3] });
+    for (const f of Array.isArray(D.foes) ? D.foes.slice(0, MAXE) : []) {
+      const m = f && enemy(str(f.id)); if (!m || !num(f.x) || !num(f.z)) continue;
+      const L = clamp(Math.round(+f.level) || 1, 1, 100), d = place(f.x, f.z, m, L);
+      if (d) arm(d, L, str(f.attack), str(f.rarity), Array.isArray(f.mods) ? f.mods.filter(x => MON_MODS.some(m => m.id === x)) : []);
+    }
+    dungeonOn = true;
+  }
   function heal() { const c = sheet(); me.maxL = c.life || 0; me.maxE = c.es || 0; me.maxM = c.mana || 0; me.life = me.maxL; me.es = me.maxE; me.mana = me.maxM; me.rage = me.boast = me.rhythm = me.fervour = me.finality = 0; me.hexes = me.prev = me.whisp = me.drain = null; me.manaLog = null; me.armCut = me.armBroken = 0; me.hurt = -9; me.widow = 0; me.esHurt = me.esRech = null; me.ward = me.maxW = c.ward || 0;
     Object.assign(me, { wounds: [], slams: 0, owls: 0, owlT: 0, mount: 0, mountUntil: 0, flame: 0, vol: 0, volPower: null, jade: 0, jadeIn: null, jadeOn: null, seeds: 0, locust: 0, pinn: null, iron: 0, heat: 0, heatLock: 0, angAt: time, requiem: 0, fpAt: null, sight: 0, kaom: null, calamity: null, chayula: null, demon: null, rifts: [], incs: [], bark: [], arctic: 0, motes: {}, moteT: 0, wind: 0, travAt: {}, voltAt: {}, st: {}, mag: {}, burn: {}, flam: [], leech: noLeech(), bar: {}, lock: {}, stuns: [], fl: [null, null], drink: [], cc: [null, null, null], cu: [], guard: 0, quill: undefined, runes: [], tplates: 0, mimics: [], fuel: {}, fuelAt: {}, inf: {}, infUsed: -99, glory: {}, gloryAt: {}, aff: { fire: 0, cold: 0, lightning: 0 }, affAt: {}, sealAt: {} }); }
   // Rage (calc.js rageOf): Berserk's part only while it is on; gaining any holds off its loss for the delay
@@ -7052,6 +7088,15 @@ export function initScene(el, api) {
         let stepLeft = Math.min(left, spd * dt); left -= fi ? Math.min(left, spd0 * dt) : stepLeft; trail += stepLeft; shardT += stepLeft;   // note: slowed by its Fire Infusion it still dissipates when it would have flown its range (its lifetime is not in the data; the game's video shows it so)
         while (stepLeft > 0 && !q.dead) {
           const s = Math.min(.3, stepLeft); stepLeft -= s; if (o.wake && (wk += s) >= o.wake.every) { wk -= o.wake.every; o.wake.at({ x: m.position.x, z: m.position.z }); } m.position.x += dx * s; m.position.z += dz * s;
+          const WL = walls.length && wallAt(m.position, cr);
+          if (WL) {   // your wall: it ends there, unless it Chains from terrain (Ricochet, the tree, Ulaman's Vision): once, in a random direction off it, its regular chains kept (poe2wiki: Chain). note: the angle is the scene's
+            unwall(m.position, cr);
+            if (!o.terrain && (UL === 2 || Math.random() * 100 < (cur.dmg?.sum?.['projectile_chance_to_chain_1_extra_time_from_terrain_%'] || 0))) {
+              const N = fromWall(m.position, WL), a = Math.atan2(N.x, N.z) + rnd(-1.2, 1.2); q.dead = true;
+              fx.flash(m.position, cur.el, 6, .12, 3); shoot(cur, m.position, Math.sin(a), Math.cos(a), { speed, range: left, seen, pierced, forked, terrain: true, went: went() }); break;
+            }
+            left = 0; break;
+          }
           if (!cur.fired) for (const w of objs) if (w.wall && w.fire && !w.dead && w.near(m.position) < .45) {   // through a wall of fire
             // its added fire damage, and lightning while the wall consumed a Lightning Infusion: the wall's own projectile part
             // (FlameWallProjectileBuffPlayer, by its gem level). note: added as they are, the projectile's modifiers not applied
@@ -15306,6 +15351,7 @@ export function initScene(el, api) {
   // the game's weapon swap: Combo is lost (KeywordPopups Combo), not with Martial Master
   function swap() { const n = api.swapSet(); if (!sheet().comboKeep) me.combo = 0; fx.ring(pp, 1.2, .3, 'gold', .3); say(t('Weapon set {0}', n), 'gold'); }
   function use(i, o = {}) {
+    if (o.src && !o.kept) { const was = [facing, castAt, me.act], r = use(i, { ...o, kept: true }); [facing, castAt, me.act] = was; return r; }   // a triggered use neither turns nor holds you (a strike's own turn: Mace Strike, Rolling Slam...)
     const b = api.build(); if (!o.src && api.swapSet && !onSet(b, b.gems[i])) swap();   // a skill of the other weapon set (Used with weapon set) swaps to it, as the game's
     let S = mk(i); if (!S) return false;
     const P = S.P, auto = !!o.src;
@@ -15912,7 +15958,14 @@ export function initScene(el, api) {
   }
   // keep: selecting with the number keys does not stop placing enemies
   function select(i, tell = true, keep = false) { if (!api.build().gems[i]) return; sel = i; hudT = 0; if (placing && !keep) setPlacing(false); if (tell) api.onSelect?.(i); }
-  function setPlacing(on) { placing = !!on && !!tpl.mon; dom.style.cursor = placing ? 'cell' : ''; hudT = 0; api.onPlacing?.(placing); }
+  function setPlacing(on) { placing = !!on && !!tpl.mon; if (placing && drawing) setDrawing(false); dom.style.cursor = placing ? 'cell' : drawing ? 'crosshair' : ''; hudT = 0; api.onPlacing?.(placing); }
+  // drawing your walls: a drag on the ground from one end to the other, shown as it goes
+  const wallGhost = new THREE.Mesh(new THREE.BoxGeometry(1, 1, 1), new THREE.MeshStandardMaterial({ color: 0x6b6258, transparent: true, opacity: .5 })); wallGhost.visible = false; scene.add(wallGhost);
+  function setDrawing(on) { drawing = !!on; drag = null; wallGhost.visible = false; if (drawing && placing) setPlacing(false); dom.style.cursor = drawing ? 'crosshair' : placing ? 'cell' : ''; hudT = 0; api.onDungeon?.(); }
+  function ghost() {
+    const a = drag.a, l = Math.hypot(cursor.x - a.x, cursor.z - a.z); wallGhost.visible = l >= .3;
+    wallGhost.position.set((a.x + cursor.x) / 2, WALL.h / 2, (a.z + cursor.z) / 2); wallGhost.rotation.y = Math.atan2(cursor.x - a.x, cursor.z - a.z); wallGhost.scale.set(WALL.w, WALL.h, l + WALL.w);
+  }
 
   // ---------- input
   const typing = e => /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName) || e.target.isContentEditable;
@@ -15946,7 +15999,7 @@ export function initScene(el, api) {
     if (slotKeys().includes(c)) useSlot(slotKeys().indexOf(c), c);
     else if (c === K.reset) reset();
     else if (c === K.lifeFlask || c === K.manaFlask) drink(c === K.lifeFlask ? 0 : 1);
-    else if (c === 'Escape') { setPlacing(false); closePick(); }
+    else if (c === 'Escape') { setPlacing(false); setDrawing(false); closePick(); }
     else if (c === K.refill) { heal(); fx.ring(pp, 1.6, .3, 'holy', .4); say(t('Life and energy shield refilled'), 'holy'); }
     else if (c === K.corpse) {   // the enemy at the cursor becomes a corpse, for the skills that need one
       const d = near(cursor, 4);
@@ -16348,7 +16401,7 @@ export function initScene(el, api) {
   addEventListener('keyup', e => { keys[e.code] = false; unhold(e.code); if (e.key === 'Alt' && !el.hidden) e.preventDefault(); });
   addEventListener('blur', () => { for (const k in keys) keys[k] = false; orbit = walk = false; if (held) release(); });
   dom.addEventListener('mousemove', e => {
-    aimMouse(e); inputOf(false); hover = pick();
+    aimMouse(e); inputOf(false); hover = pick(placing || drawing); if (drag) ghost();
     if (orbit) { camS.yaw -= e.movementX * .006; camS.pitch = clamp(camS.pitch + e.movementY * .005, .35, 1.45); }
   });
   dom.addEventListener('mousedown', e => {
@@ -16356,10 +16409,13 @@ export function initScene(el, api) {
     if (e.button === 1) e.preventDefault();   // no auto-scroll
     if (e.altKey) { orbit = true; e.preventDefault(); return; }
     if (e.button === 0 && tpl.mon && (placing || e.ctrlKey)) { pick(true); place(cursor.x, cursor.z); return; }
+    if (drawing) { pick(true); const p = { x: cursor.x, z: cursor.z };
+      if (e.button === 0) { drag = { a: p }; ghost(); } else if (e.button === 2) { const w = wallAt(p, .4); if (w) dropWall(w); }
+      return; }
     pick();
     if (e.button <= 2) useSlot(e.button, 'm' + e.button);   // left click too: Move walks, as in the game, a skill there is used
   });
-  addEventListener('mouseup', e => { unhold('m' + e.button); orbit = false; });
+  addEventListener('mouseup', e => { unhold('m' + e.button); orbit = false; if (drag && e.button === 0) { addWall(drag.a, { x: cursor.x, z: cursor.z }); drag = null; wallGhost.visible = false; } });
   dom.addEventListener('contextmenu', e => e.preventDefault());
   dom.addEventListener('wheel', e => { e.preventDefault(); camS.dist = clamp(camS.dist * (1 + Math.sign(e.deltaY) * .1), 8, 42); }, { passive: false });
   // clicking a slot opens the list of the skills to put on it, as in the game; over a skill, its info window (app.js gemTip: data-tip)
@@ -16540,14 +16596,14 @@ export function initScene(el, api) {
       t('Alt+drag: orbit · Wheel: zoom · {0}: roll', keyName(settings().keys.roll)),
       t('{0} / {1}: life and mana flask', keyName(settings().keys.lifeFlask), keyName(settings().keys.manaFlask)),
       t('{0}: corpse at the cursor · {1}: fill charges · {2}: refill life · {3}: reset', ...['corpse', 'charges', 'refill', 'reset'].map(k => keyName(settings().keys[k]))),
-      !tpl.mon ? t('Pick an enemy in the Enemies panel to place it') : placing ? t('Click: place {0} · Esc: stop placing', tpl.mon.name) : t('Ctrl+click: place {0}', tpl.mon.name),
+      drawing ? t('Drag on the ground: draw a wall · Right-click a wall: remove it · Esc: stop drawing') : !tpl.mon ? t('Pick an enemy in the Enemies panel to place it') : placing ? t('Click: place {0} · Esc: stop placing', tpl.mon.name) : t('Ctrl+click: place {0}', tpl.mon.name),
       t('Damage dealt: {0} · Kills: {1}', short(stats.dealt), stats.kills), t('Damage taken: {0} · Deaths: {1}', short(stats.taken), stats.deaths)].join('\n');
     if (hud.textContent !== text) hud.textContent = text;
   }
 
   // ---------- frame
   function tickDummy(d, dt) {
-    const f = d.fig, st = d.st;
+    const f = d.fig, st = d.st; if (walls.length && !d.dead) unwall(d.pos, SIM.body * d.sc);   // your walls: whatever moved it (its walk, a knockback, a pull)
     if (d.visage) {
       if (time > d.until || d.visage.dead) { mvWisps(d, 12, MOV.fade, rnd(.725, 1.25), .14); mvWisps(d, 16, MOV.mote, rnd(.3, 3), .035); d.visage.ripped = 0; d.gm.dispose(); f.dispose(); dummies.splice(dummies.indexOf(d), 1); }   // fading
       else if (Math.random() < dt * 6) mvWisps(d, 1, MOV.glow, rnd(.5, 1), .1);
@@ -18073,6 +18129,7 @@ export function initScene(el, api) {
       if (l > .15) { pp.x += mx / l * v; pp.z += mz / l * v; moving = true; if (time - castAt > .45) facing = Math.atan2(mx, mz); } else if (!walk) goal = null;
     }
     const far = Math.hypot(pp.x, pp.z); if (far > ROOM) { pp.x *= ROOM / far; pp.z *= ROOM / far; }   // the room's wall
+    unwall(pp, SIM.body);   // and yours
     const step = Math.hypot(pp.x - (me.lastX ?? pp.x), pp.z - (me.lastZ ?? pp.z)); me.lastX = pp.x; me.lastZ = pp.z;
     if (step > 1e-4) { me.walked = (me.walked || 0) + step; me.trav += step; me.movedAt = time; }
     const KA = me.kaom; if (KA && time < KA.until && (KA.walked += step) >= KA.every) {
@@ -18190,7 +18247,7 @@ export function initScene(el, api) {
     composer ? composer.render(dt) : renderer.render(scene, cam);
   });
 
-  lay();
+  lay(); loadDungeon();
   return {
     select: i => select(i, false),
     selected: () => sel,
@@ -18202,6 +18259,7 @@ export function initScene(el, api) {
       tpl.mon = mon || null; tpl.level = clamp(Math.round(+level) || 1, 1, 100); tpl.attack = attack || null; tpl.rarity = rarity || null; tpl.mods = mods || []; hudT = 0;
       if (!tpl.mon) return setPlacing(false);
       for (const d of dummies) if (d.mon === tpl.mon) arm(d, tpl.level, tpl.attack);
+      keepDungeon();
     },
     // the map changed (enemies.js setMap): every enemy takes its stats again, the living ones at full life
     remap() {
@@ -18209,6 +18267,10 @@ export function initScene(el, api) {
       lay(); shC.at = -99; hudT = 0;
     },
     placing: on => on == null ? placing : setPlacing(on),
+    // your dungeon's walls: drawing them (on / off), how many there are, and removing them all
+    drawing: on => on == null ? drawing : setDrawing(on),
+    walls: () => walls.length,
+    clearWalls: () => [...walls].forEach(dropWall),
     clear: wipe,
     count: () => dummies.length,
   };

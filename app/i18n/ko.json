@@ -862,7 +862,6 @@
  "Flight and travel times the data does not give (mortars, thrown and falling skills): the simulator uses its own.": "데이터에 없는 비행 및 이동 시간(박격, 던지는 스킬과 떨어지는 스킬): 시뮬레이터 자체 값을 사용합니다.",
  "Ranges and shapes the data does not give (cast, throw and leap range, cone angle, an area without a radius): default values, marked as simulated.": "데이터에 없는 사거리와 형태(시전·투척·도약 사거리, 원뿔 각도, 반경이 없는 범위): 기본값이며, 시뮬레이션으로 표시됩니다.",
  "How monsters move, aim and choose when to attack: their AI is not in the game's files. By default the enemies do not attack.": "몬스터가 움직이고, 조준하고, 공격할 때를 정하는 방식: AI는 게임 파일에 없습니다. 기본적으로 적은 공격하지 않습니다.",
- "Collision and hit detection: enemies are circles on flat ground, with no walls or line of sight.": "충돌과 적중 판정: 적은 평평한 땅 위의 원이며, 벽이나 시야는 없습니다.",
  "Interactions the game does not describe exactly, such as whether a shock over a shock sets off triggers, or when a field's first pulse happens.": "게임이 정확히 설명하지 않는 상호작용(감전 위에 감전이 트리거를 발동하는지, 필드의 첫 파동이 언제 일어나는지 등).",
  "Animations, server timing and latency: each use takes the skill's attack or cast time, with nothing else in between.": "애니메이션, 서버 타이밍, 지연: 각 사용은 스킬의 공격 또는 시전 시간만큼 걸리며, 그 사이에는 아무것도 없습니다.",
  "The order in which effects that happen at once are applied, and the game's rounding.": "동시에 일어나는 효과가 적용되는 순서와 게임의 반올림.",
@@ -1063,5 +1062,13 @@
  "Show radii and areas": "반경과 범위 표시",
  "Map": "지도",
  "Options": "옵션",
- "Report a problem": "문제 신고"
+ "Report a problem": "문제 신고",
+ "Dungeon": "던전",
+ "{0} walls": "벽 {0}개",
+ "Drawing: drag in the scene": "그리는 중: 장면에서 드래그하세요",
+ "Draw walls": "벽 그리기",
+ "Remove walls": "벽 제거",
+ "Drag on the ground to draw a wall and right-click one to remove it. Walls stop you, the enemies and projectiles; a projectile that can Chain from terrain bounces off them. Your walls and the enemies you place are kept for next time.": "바닥을 드래그해 벽을 그리고, 벽을 우클릭하면 제거됩니다. 벽은 캐릭터, 적, 투사체를 막습니다. 지형으로 인해 연쇄할 수 있는 투사체는 벽에 튕겨 나갑니다. 그린 벽과 배치한 적은 다음에도 유지됩니다.",
+ "Drag on the ground: draw a wall · Right-click a wall: remove it · Esc: stop drawing": "바닥 드래그: 벽 그리기 · 벽 우클릭: 제거 · Esc: 그리기 중지",
+ "Collision and hit detection: enemies are circles on flat ground. Your walls stop bodies and projectiles; areas, beams and chains go through them, and there is no line of sight.": "충돌 및 적중 판정: 적은 평평한 바닥 위의 원입니다. 벽은 몸과 투사체를 막지만 범위, 광선, 연쇄는 통과하며 시야 판정은 없습니다."
 }

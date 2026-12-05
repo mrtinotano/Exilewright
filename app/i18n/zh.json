@@ -862,7 +862,6 @@
  "Flight and travel times the data does not give (mortars, thrown and falling skills): the simulator uses its own.": "資料沒有提供的飛行與移動時間（迫擊、投擲與落下的技能）：模擬器使用自己的時間。",
  "Ranges and shapes the data does not give (cast, throw and leap range, cone angle, an area without a radius): default values, marked as simulated.": "資料沒有提供的距離與形狀（施放、投擲與跳躍距離、錐形角度、沒有半徑的範圍）：使用預設值，並標示為模擬。",
  "How monsters move, aim and choose when to attack: their AI is not in the game's files. By default the enemies do not attack.": "怪物如何移動、瞄準以及何時攻擊：牠們的 AI 不在遊戲檔案中。預設情況下敵人不會攻擊。",
- "Collision and hit detection: enemies are circles on flat ground, with no walls or line of sight.": "碰撞與命中判定：敵人是平地上的圓形，沒有牆壁或視線。",
  "Interactions the game does not describe exactly, such as whether a shock over a shock sets off triggers, or when a field's first pulse happens.": "遊戲沒有精確說明的互動，例如對已感電的敵人再次感電是否會觸發，或場地的第一次脈衝何時發生。",
  "Animations, server timing and latency: each use takes the skill's attack or cast time, with nothing else in between.": "動畫、伺服器時間與延遲：每次使用都花費技能的攻擊或施放時間，中間沒有其他動作。",
  "The order in which effects that happen at once are applied, and the game's rounding.": "同時發生的效果套用的順序，以及遊戲的四捨五入。",
@@ -1063,5 +1062,13 @@
  "Show radii and areas": "顯示半徑與範圍",
  "Map": "地圖",
  "Options": "選項",
- "Report a problem": "报告问题"
+ "Report a problem": "报告问题",
+ "Dungeon": "地城",
+ "{0} walls": "{0} 道牆",
+ "Drawing: drag in the scene": "繪製中：在場景中拖曳",
+ "Draw walls": "繪製牆壁",
+ "Remove walls": "移除牆壁",
+ "Drag on the ground to draw a wall and right-click one to remove it. Walls stop you, the enemies and projectiles; a projectile that can Chain from terrain bounces off them. Your walls and the enemies you place are kept for next time.": "在地面上拖曳以繪製牆壁，右鍵點擊牆壁可將其移除。牆壁會擋住你、敵人和投射物；能從地形連鎖的投射物會從牆上彈開。你的牆壁和放置的敵人會保留到下次。",
+ "Drag on the ground: draw a wall · Right-click a wall: remove it · Esc: stop drawing": "在地面拖曳：繪製牆壁 · 右鍵點擊牆壁：移除 · Esc：停止繪製",
+ "Collision and hit detection: enemies are circles on flat ground. Your walls stop bodies and projectiles; areas, beams and chains go through them, and there is no line of sight.": "碰撞與命中判定：敵人是平地上的圓形。你的牆壁會擋住身體與投射物；範圍、光束與連鎖會穿過它們，且沒有視線判定。"
 }

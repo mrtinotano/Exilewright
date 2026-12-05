@@ -507,6 +507,8 @@ $('sceneSkills').onchange = e => {
 $('sceneSkills').onclick = e => {
   const en = e.target.dataset.en;
   if (en === 'place') return scene3d.placing(!scene3d.placing());
+  if (en === 'walls') return scene3d.drawing(!scene3d.drawing());
+  if (en === 'nowalls') { scene3d.clearWalls(); return renderDungeon(); }
   if (en === 'clear' || en === 'reset') { e.target.blur(); return scene3d[en](); }   // blur: Space rolls in the scene, it must not press the button again
   if (en === 'mylevel') { sceneCfg.level = 0; saveScene(); syncEnemy(); return renderEnemy(); }
   if (e.target.dataset.map === 'clear') return setSceneMap(null);
@@ -1376,7 +1378,7 @@ const syncEnemy = () => scene3d?.enemy(enemy(sceneCfg.enemy), enemyLevel(), scen
 const enWrap = Object.assign(document.createElement('div'), { className: 's-enwrap' });
 // its options a round button with a gear (its 8 teeth round a ring)
 const GEAR = `<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="currentColor"><circle cx="12" cy="12" r="6.2" fill="none" stroke="currentColor" stroke-width="3.2"/>${Array.from({ length: 8 }, (_, k) => `<rect x="10.3" y="1.6" width="3.4" height="4.6" rx=".8" transform="rotate(${k * 45} 12 12)"/>`).join('')}</svg>`;
-enWrap.innerHTML = [['Enemies', 'sceneEnemy'], ['Map', 'enMap'], ['Options', 'sceneOpts', GEAR]].map(([n, id, icon]) => `<details class="s-pane" name="s-pane"><summary${icon ? ` class="s-gear" title="${esc(t(n))}" aria-label="${esc(t(n))}"` : ''}>${icon || t(n)}</summary><div id="${id}" class="s-panel"></div></details>`).join('');
+enWrap.innerHTML = [['Enemies', 'sceneEnemy'], ['Dungeon', 'sceneDungeon'], ['Map', 'enMap'], ['Options', 'sceneOpts', GEAR]].map(([n, id, icon]) => `<details class="s-pane" name="s-pane"><summary${icon ? ` class="s-gear" title="${esc(t(n))}" aria-label="${esc(t(n))}"` : ''}>${icon || t(n)}</summary><div id="${id}" class="s-panel"></div></details>`).join('');
 $('scene').append(enWrap);
 enWrap.onchange = $('sceneSkills').onchange; enWrap.onclick = $('sceneSkills').onclick;
 enWrap.querySelectorAll('summary').forEach(s => { s.onmouseup = e => e.target.blur(); });   // Space rolls in the scene, it must not fold the panel
@@ -1460,6 +1462,14 @@ const secs = x => x == null ? '—' : x >= 3600 ? '> 1 h' : fmt(x, x < 10 ? 2 : 
 // the picked enemy: its stats at the level, its attack against the defences of the build, and the selected skill against it
 $('sceneOpts').innerHTML = `<label class="en-still"><input type="checkbox" data-en="areas"${sceneCfg.areas ? ' checked' : ''}> ${t('Show radii and areas')}</label>
   <div class="en-btns"><button data-en="reset">${t('Reset the simulator')}</button></div>`;   // radii and areas: the simulator's own helpers, the game does not draw them
+// your dungeon: the walls you draw in the scene, kept with the enemies you place (scene.js)
+function renderDungeon() {
+  const on = !!scene3d?.drawing(), n = scene3d?.walls() || 0;
+  $('sceneDungeon').innerHTML = `<h3>${t('Dungeon')} <small class="note">${t('{0} walls', fmt(n))}</small></h3>
+    <div class="en-btns"><button data-en="walls" class="${on ? 'on' : ''}">${on ? t('Drawing: drag in the scene') : t('Draw walls')}</button>
+      ${n ? `<button data-en="nowalls">${t('Remove walls')}</button>` : ''}</div>
+    <p class="note">${t('Drag on the ground to draw a wall and right-click one to remove it. Walls stop you, the enemies and projectiles; a projectile that can Chain from terrain bounces off them. Your walls and the enemies you place are kept for next time.')}</p>`;
+}
 function renderEnemy() {
   const box = $('enDetail'), m = enemy(sceneCfg.enemy);
   if (document.activeElement !== enFind) enFind.value = m?.name || '';
@@ -1537,7 +1547,7 @@ function onLive(L) {
     if (el.dataset.v !== v) { el.dataset.v = v; el.innerHTML = v; el.className = 'sdps' + (k > 1.001 ? ' up' : k < .999 ? ' down' : ''); }
   });
 }
-scene3d = initScene($('scene'), { build: B, geo, playerSpeed, still: () => sceneCfg.still, fight: () => sceneCfg.fight, areas: () => sceneCfg.areas, onLive, info: gemInfo, onSelect: markCard, onPlacing: () => renderEnemy(), damage: simDmg, usedBy: j => usedBy(B(), j), byHand: j => byHand(B(), j), reserve: g => reservation(g, treeSum(), B()),
+scene3d = initScene($('scene'), { build: B, geo, playerSpeed, still: () => sceneCfg.still, fight: () => sceneCfg.fight, areas: () => sceneCfg.areas, onLive, info: gemInfo, onSelect: markCard, onPlacing: () => renderEnemy(), onDungeon: () => renderDungeon(), damage: simDmg, usedBy: j => usedBy(B(), j), byHand: j => byHand(B(), j), reserve: g => reservation(g, treeSum(), B()),
   // x: a buff the scene has on (The Hammer of Faith's Shrine), its stats added to the tree's and gear's
   sheet: x => { const sum = simSum(); for (const [k, n] of Object.entries(x || {})) sum[k] = (sum[k] || 0) + n; const c = character(B(), sum); return { ...c, ...recovery(c, sum), rage: rageOf(B(), sum), sprint: { speed: (SK.character_stats?.['sprint_movement_speed_+%'] || 0) + (sum['sprint_movement_speed_+%'] || 0), min: SK.character_stats?.dodge_roll_sprint_minimum_time_ms, turn: SK.character_stats?.dodge_roll_sprint_turn_rate }, noFall: !!sum.cannot_be_heavy_stunned_while_sprinting, owl: sum.owl_feather_max_bonus_to_stack ? { stack: sum.owl_feather_max_bonus_to_stack, faster: sum['owl_feather_gain_frequency_+%'] || 0 } : null, jade: sum.buildup_jade_every_x_ms && { every: sum.buildup_jade_every_x_ms, max: sum.max_jade_stacks, dr: sum['additional_physical_damage_reduction_%_per_jade'] }, ailments: ailmentDefence(c, sum),
     flasks: ['flask1', 'flask2'].map(k => { const f = flaskOf(B().items?.[k], sum); return f && { ...f, img: gemImg(f.img) }; }),
@@ -1546,6 +1556,7 @@ scene3d = initScene($('scene'), { build: B, geo, playerSpeed, still: () => scene
   swapSet: () => { swapSet(B(), B().wset === 2 ? 1 : 2); save(); renderSide(); return B().wset; },
   look: () => ({ weapon: baseOf(B().items?.weapon)?.class, offhand: baseOf(B().items?.offhand)?.class }),   // what the figure holds
   bar: () => sceneBars[cur], setBar: v => { sceneBars[cur] = v; put(BAR_KEY, sceneBars); renderSceneSkills(); } });
+renderDungeon();
 // Split Personality can't be taken out while passives hang from the start it opens (as in the game): that item change is
 // undone (seenItems: the build's gear as the panel last showed it)
 const seenItems = new WeakMap();
