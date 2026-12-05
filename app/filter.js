@@ -13,10 +13,10 @@ const COLOURS = ['Red', 'Green', 'Blue', 'Brown', 'White', 'Yellow', 'Cyan', 'Gr
 const SHAPES = ['Circle', 'Diamond', 'Hexagon', 'Square', 'Star', 'Triangle', 'Cross', 'Moon', 'Raindrop', 'Kite', 'Pentagon', 'UpsideDownHouse'];
 const SHAPE_LABEL = { UpsideDownHouse: 'Upside-down house' };
 const ICON_SIZES = ['Large', 'Medium', 'Small'];   // MinimapIcon 0 is the largest
-// number conditions: the .filter keyword and its label; each one is "at least"
+// number conditions: the .filter keyword and its label; each one "at least" (min) and "at most" (max)
 const NUMS = [['ItemLevel', 'Item level'], ['AreaLevel', 'Area level'], ['Quality', 'Quality'], ['StackSize', 'Stack size'],
   ['WaystoneTier', 'Waystone tier'], ['Sockets', 'Sockets']];
-const newRule = () => ({ on: true, show: true, classes: [], bases: [], rarity: [], min: {}, text: '', border: '', bg: '', size: '',
+const newRule = () => ({ on: true, show: true, classes: [], bases: [], rarity: [], min: {}, max: {}, text: '', border: '', bg: '', size: '',
   sound: '', volume: 300, effect: '', temp: false, icon: null });
 const S = { name: 'Exilewright', rest: true, rules: [], ...stored(KEY) };
 const save = () => put(KEY, S);
@@ -32,7 +32,7 @@ export function filterText({ name, rules, rest }) {
     if (r.classes.length) out.push(`\tClass == ${r.classes.map(q).join(' ')}`);
     if (r.bases.length) out.push(`\tBaseType == ${r.bases.map(q).join(' ')}`);
     if (r.rarity.length) out.push(`\tRarity ${r.rarity.join(' ')}`);
-    for (const [k] of NUMS) if (r.min[k] !== undefined && r.min[k] !== '') out.push(`\t${k} >= ${+r.min[k]}`);
+    for (const [k] of NUMS) for (const [w, op] of [['min', '>='], ['max', '<=']]) if (r[w]?.[k] != null && r[w][k] !== '') out.push(`\t${k} ${op} ${+r[w][k]}`);
     if (r.size) out.push(`\tSetFontSize ${r.size}`);
     if (r.text) out.push(`\tSetTextColor ${rgb(r.text)}`);
     if (r.border) out.push(`\tSetBorderColor ${rgb(r.border)}`);
@@ -56,7 +56,7 @@ export function parseFilter(text) {
   for (const raw of text.split(/\r?\n/)) {
     const line = raw.replace(/#.*$/, '').trim(); if (!line) continue;
     const [k, ...a] = words(line);
-    if (/^(Show|Hide)$/.test(k)) { r = { ...newRule(), min: {}, show: k === 'Show' }; rules.push(r); bare = true; continue; }
+    if (/^(Show|Hide)$/.test(k)) { r = { ...newRule(), min: {}, max: {}, show: k === 'Show' }; rules.push(r); bare = true; continue; }
     if (!/^\s/.test(raw)) { r = null; skipped++; continue; }   // another kind of block (its heading is not indented)
     if (!r) { skipped++; continue; }
     bare = false;
@@ -66,7 +66,10 @@ export function parseFilter(text) {
       const i = RARITIES.indexOf(v[0]);
       r.rarity = op === '=' || op === '==' ? v.filter(x => RARITIES.includes(x)) : RARITIES.filter((_, j) => ({ '>=': j >= i, '>': j > i, '<=': j <= i, '<': j < i })[op] ?? true);
     }
-    else if (NUMS.some(([n]) => n === k) && (op === '>=' || op === '>')) r.min[k] = +v[0] + (op === '>' ? 1 : 0);
+    else if (NUMS.some(([n]) => n === k) && op !== '!' && op !== '!=') {   // = sets both ends
+      if (op[0] !== '<') r.min[k] = +v[0] + (op === '>' ? 1 : 0);
+      if (op[0] !== '>') r.max[k] = +v[0] - (op === '<' ? 1 : 0);
+    }
     else if (k === 'SetFontSize') r.size = +v[0];
     else if (k === 'SetTextColor' || k === 'SetBorderColor' || k === 'SetBackgroundColor') r[{ SetTextColor: 'text', SetBorderColor: 'border', SetBackgroundColor: 'bg' }[k]] = hex(...v);
     else if (k === 'PlayAlertSound') { r.sound = +v[0]; r.volume = v[1] != null ? +v[1] : 300; }
@@ -80,11 +83,12 @@ export function parseFilter(text) {
   return { rules, rest, skipped };
 }
 {
-  const S0 = { name: 'x', rest: false, rules: [{ ...newRule(), classes: ['Rings'], bases: ['Gold Ring'], rarity: ['Rare', 'Unique'], min: { ItemLevel: 80 }, text: '#ff0000', size: 40, sound: 3, volume: 200, effect: 'Red', temp: true, icon: { size: 0, colour: 'Red', shape: 'Star' } }] };
+  const S0 = { name: 'x', rest: false, rules: [{ ...newRule(), classes: ['Rings'], bases: ['Gold Ring'], rarity: ['Rare', 'Unique'], min: { ItemLevel: 80 }, max: { AreaLevel: 65 }, text: '#ff0000', size: 40, sound: 3, volume: 200, effect: 'Red', temp: true, icon: { size: 0, colour: 'Red', shape: 'Star' } }] };
   const P = parseFilter(filterText(S0));
   console.assert(P.skipped === 0 && P.rest === false && JSON.stringify(P.rules) === JSON.stringify(S0.rules), 'parseFilter: a written filter reads back the same');
-  const Q = parseFilter('Show\n\tRarity >= Rare\n\tItemLevel > 80\n\tContinue\nMinimal\n\tClass == "Gems"\nShow');
-  console.assert(Q.rules.length === 1 && Q.rules[0].rarity.join() === 'Rare,Unique' && Q.rules[0].min.ItemLevel === 81 && Q.skipped === 3 && Q.rest === true, 'parseFilter: operators, an unknown line and block');
+  const Q = parseFilter('Show\n\tRarity >= Rare\n\tItemLevel > 80\n\tAreaLevel < 65\n\tQuality == 20\n\tContinue\nMinimal\n\tClass == "Gems"\nShow');
+  const R0 = Q.rules[0];
+  console.assert(Q.rules.length === 1 && R0.rarity.join() === 'Rare,Unique' && R0.min.ItemLevel === 81 && R0.max.AreaLevel === 64 && R0.min.Quality === 20 && R0.max.Quality === 20 && Q.skipped === 3 && Q.rest === true, 'parseFilter: operators, an unknown line and block');
 }
 
 export function initFilter(el) {
@@ -116,7 +120,7 @@ export function initFilter(el) {
       <div class="optrow"><span class="fk">${t('Base type')}</span>${r.bases.map((b, j) => chip('bases', j, baseName(b))).join('')}
         <input data-add="bases" list="fb${i}" placeholder="${t('Type a name and press Enter')}"><datalist id="fb${i}">${pick.map(b => `<option value="${esc(shown(b))}">`).join('')}</datalist></div>
       <div class="optrow"><span class="fk">${t('Rarity')}</span>${RARITIES.map(x => `<label><input type="checkbox" data-rar="${x}"${r.rarity.includes(x) ? ' checked' : ''}> ${t(x)}</label>`).join('')}</div>
-      <div class="optrow">${NUMS.map(([k, l]) => `<label>${t(l)} ≥ <input type="number" min="0" max="100" data-min="${k}" value="${r.min[k] ?? ''}"></label>`).join('')}</div>
+      <div class="optrow">${NUMS.map(([k, l]) => `<label>${t(l)} ≥ <input type="number" min="0" max="100" data-min="${k}" value="${r.min[k] ?? ''}"> ≤ <input type="number" min="0" max="100" data-max="${k}" value="${r.max?.[k] ?? ''}"></label>`).join('')}</div>
       <div class="optrow"><span class="fk">${t('Look')}</span>${colour('text', r)}${colour('border', r)}${colour('bg', r)}
         <label>${t('Text size')} <input type="number" min="18" max="45" data-f="size" value="${r.size}" placeholder="32"></label></div>
       <div class="optrow"><span class="fk">${t('Drop')}</span>
@@ -190,6 +194,7 @@ export function initFilter(el) {
     else if (ds.add === 'bases') return;
     else if (ds.rar) r.rarity = RARITIES.filter(k => k === ds.rar ? x.checked : r.rarity.includes(k));
     else if (ds.min) r.min[ds.min] = x.value;
+    else if (ds.max) (r.max ||= {})[ds.max] = x.value;
     else if (ds.use) r[ds.use] = x.checked ? x.parentElement.querySelector('input[type=color]').value : '';
     else if (ds.icon) r.icon = ds.icon === 'size' ? (x.value === '' ? null : { colour: 'White', shape: 'Circle', ...r.icon, size: +x.value }) : { ...r.icon, [ds.icon]: x.value };
     else if (ds.f) r[ds.f] = x.type === 'checkbox' ? x.checked : ds.f === 'show' ? x.value === '1' : x.type === 'number' ? (x.value === '' ? '' : +x.value) : x.value;
