@@ -1,6 +1,6 @@
 # Exilewright
 
-A Path of Exile 2 build planner and simulator for Windows.
+A Path of Exile 2 build planner and simulator for Windows and macOS.
 
 - **Plan a build:** passive tree, ascendancy, equipment, skills and supports, with the numbers the game uses.
 - **Try it in 3D:** a simulator that puts your build against the game's monsters, with the game's own skill effects.
@@ -30,12 +30,20 @@ Grinding Gear Games; support stat readings come from Path of Building Community 
 - [Support](#support)
 
 ## Install
+**Windows**
 1. Download **Exilewright-setup.exe** from [Releases](https://github.com/mrtinotano/Exilewright/releases/latest).
 2. Run it. It needs no admin rights and adds Exilewright to the Start menu.
 
 Windows may warn that the app is not recognised, because it is not signed: "More info" → "Run anyway".
 For the same reason, download it only from this page: a copy from anywhere else cannot be told from the real one
 (see [SECURITY.md](SECURITY.md)).
+
+**macOS**
+1. Download **Exilewright.dmg** from [Releases](https://github.com/mrtinotano/Exilewright/releases/latest).
+2. Open it and drag Exilewright onto Applications. It is signed and notarized by Apple.
+
+On macOS your builds are kept in `~/Library/Application Support/Exilewright`, and the window over the game, opening
+with the system and the Path of Building 2 import of your account are Windows only.
 
 - It opens in a window of its own (WebView2, part of Windows), with the size and place it last had.
 - Your builds and settings are kept in `%LOCALAPPDATA%\Exilewright`.
@@ -250,7 +258,8 @@ The project does not take pull requests: they are closed on their own, so please
 ### Build the release
 `packaging/build_app.py` makes `dist/Exilewright/Exilewright.exe`, a portable zip and the installer (`packaging/installer.iss`, which needs
 Inno Setup 6). It needs PyInstaller and pywebview, at the versions of `packaging/requirements.txt` (see the top of
-`packaging/build_app.py`). The version is `VERSION` in
+`packaging/build_app.py`). On macOS it makes `dist/Exilewright.app` and `dist/Exilewright.dmg`, with
+`packaging/requirements-mac.txt`: the hand-run workflow `.github/workflows/mac.yml` builds, signs and notarizes it. The version is `VERSION` in
 `serve.py`: the window title, the update check and the installer take it from there.
 
 ### Regenerate the data after a game patch

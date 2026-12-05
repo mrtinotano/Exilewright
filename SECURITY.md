@@ -9,8 +9,8 @@ Only the latest release is supported: a fix goes into the next one.
 ## Getting Exilewright
 - The only official download is this repository's [Releases](https://github.com/mrtinotano/Exilewright/releases/latest)
   page. The app updates itself from there and from nowhere else.
-- The installer is not signed yet, so Windows cannot tell it from a copy somebody else made. Do not install an
-  "Exilewright" from another site.
+- The Windows installer is not signed yet, so Windows cannot tell it from a copy somebody else made. Do not install an
+  "Exilewright" from another site. The macOS app is signed with a Developer ID and notarized by Apple.
 - The release page shows the SHA-256 of the installer, to check a download against.
 
 ## What the app does on your computer
@@ -18,7 +18,7 @@ Only the latest release is supported: a fix goes into the next one.
   that page: other sites open in a browser are refused.
 - The page runs no code but the app's own (a Content-Security-Policy): a build, a shared code or a listing from outside
   is data, never code.
-- It writes only its own data (`%LOCALAPPDATA%\Exilewright`) and the files you ask for: a loot filter, its sounds and a
+- It writes only its own data (`%LOCALAPPDATA%\Exilewright`, on macOS `~/Library/Application Support/Exilewright`) and the files you ask for: a loot filter, its sounds and a
   build for the game's planner in the game's folder (`Documents\My Games\Path of Exile 2`), and an exported build in
   Downloads.
 - It never asks for your Path of Exile account, password or session. What goes out, and when, is listed under
