@@ -173,7 +173,7 @@ export function initScene(el, api) {
   let paused = false;
   const pauseBtn = top.appendChild(Object.assign(document.createElement('button'), { className: 's-help' }));
   const pauseShow = () => { pauseBtn.innerHTML = `<svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true" fill="currentColor">${paused ? '<path d="M4.5 2 13.5 8 4.5 14z"/>' : '<rect x="3" y="2" width="3.5" height="12"/><rect x="9.5" y="2" width="3.5" height="12"/>'}</svg>`; pauseBtn.title = t(paused ? 'Resume Game' : 'Pause'); pauseBtn.classList.toggle('on', paused); el.classList.toggle('paused', paused); el.dataset.paused = t('Game Paused'); };
-  pauseBtn.onclick = () => { paused = !paused; pauseShow(); }; pauseShow();
+  pauseBtn.onclick = () => { paused = !paused; pauseShow(); planShow(); }; pauseShow();
   clogEl.onclick = e => { if (e.target.dataset.clear != null) { clog = []; byS = {}; } };
   // a line per source and target: what they do within a second of their last line adds to it (damage over time ticks)
   const record = (k, src, tgt, n = 0, c = 'gold') => {
@@ -382,20 +382,21 @@ export function initScene(el, api) {
   // ---------- your dungeon: the walls you draw (a drag on the ground) and the enemies you place, kept in the page's storage.
   // A wall stops you, the enemies and projectiles. note: its size and look are the scene's; areas, beams, chains, leaps and
   // dashes stop at it too (inSight, wallCut); enemies go round it (roundWalls)
-  const WALL = { w: .6, h: 2.4 }, DKEY = 'poe2scene:dungeon', wallMat = new THREE.MeshStandardMaterial({ color: 0x6b6258, roughness: .95 }), wallBox = new THREE.BoxGeometry(1, 1, 1), wallFade = Object.assign(wallMat.clone(), { transparent: true, opacity: .25, depthWrite: false });   // one between the camera and you: seen through, as the game does
+  const WALL = { w: .6, h: 2.4, min: .3, max: 4 }, DKEY = 'poe2scene:dungeon', wallMat = new THREE.MeshStandardMaterial({ color: 0x6b6258, roughness: .95 }), wallBox = new THREE.BoxGeometry(1, 1, 1), wallFade = Object.assign(wallMat.clone(), { transparent: true, opacity: .25, depthWrite: false });   // one between the camera and you: seen through, as the game does
   let walls = [], drawing = false, drag = null, dungeonOn = false;
-  function addWall(a, b) {
-    const l = Math.hypot(b.x - a.x, b.z - a.z); if (l < .3 || walls.length >= 200) return;
-    const m = new THREE.Mesh(wallBox, wallMat); m.scale.set(WALL.w, WALL.h, l + WALL.w);
-    m.position.set((a.x + b.x) / 2, WALL.h / 2, (a.z + b.z) / 2); m.rotation.y = Math.atan2(b.x - a.x, b.z - a.z); m.castShadow = m.receiveShadow = true; scene.add(m);
-    walls.push({ a, b, m }); keepDungeon(); api.onDungeon?.();
+  // a wall's box from its line a → b and its width w (m: a mesh, the wall's or the drawing's ghost)
+  function shape(m, a, b, w) { const l = Math.hypot(b.x - a.x, b.z - a.z); m.scale.set(w, WALL.h, l + w); m.position.set((a.x + b.x) / 2, WALL.h / 2, (a.z + b.z) / 2); m.rotation.y = Math.atan2(b.x - a.x, b.z - a.z); }
+  function addWall(a, b, w = WALL.w) {
+    if (Math.hypot(b.x - a.x, b.z - a.z) < .3 || walls.length >= 200) return;
+    const m = new THREE.Mesh(wallBox, wallMat); shape(m, a, b, w); m.castShadow = m.receiveShadow = true; scene.add(m);
+    walls.push({ a, b, w, m }); keepDungeon(); api.onDungeon?.();
   }
   function dropWall(w) { scene.remove(w.m); walls = walls.filter(x => x !== w); keepDungeon(); api.onDungeon?.(); }
   // from the nearest point of a wall's line to p: { x, z } and its length l
   const fromWall = (p, w) => { const ax = w.b.x - w.a.x, az = w.b.z - w.a.z, k = clamp(((p.x - w.a.x) * ax + (p.z - w.a.z) * az) / (ax * ax + az * az || 1), 0, 1), x = p.x - w.a.x - ax * k, z = p.z - w.a.z - az * k; return { x, z, l: Math.hypot(x, z) }; };
-  const wallAt = (p, r) => walls.find(w => fromWall(p, w).l < r + WALL.w / 2);
+  const wallAt = (p, r) => walls.find(w => fromWall(p, w).l < r + w.w / 2);
   function unwall(p, r) {   // a body of radius r pushed out of the walls it is in
-    for (const w of walls) { const q = fromWall(p, w), min = r + WALL.w / 2; if (q.l >= min) continue;
+    for (const w of walls) { const q = fromWall(p, w), min = r + w.w / 2; if (q.l >= min) continue;
       if (q.l < 1e-4) { const l = Math.hypot(w.b.x - w.a.x, w.b.z - w.a.z) || 1; q.x = -(w.b.z - w.a.z) / l; q.z = (w.b.x - w.a.x) / l; q.l = 1; }
       p.x += q.x / q.l * (min - q.l); p.z += q.z / q.l * (min - q.l); }
   }
@@ -407,7 +408,7 @@ export function initScene(el, api) {
   function roundWalls(p, to, r) {
     let W = null, bt = 1; for (const w of walls) { const t = crossAt(p, to, w.a, w.b); if (t != null && t < bt) { bt = t; W = w; } }
     if (!W) return to;
-    const ux = W.b.x - W.a.x, uz = W.b.z - W.a.z, l = Math.hypot(ux, uz) || 1, e = r + WALL.w, ends = [{ x: W.a.x - ux / l * e, z: W.a.z - uz / l * e }, { x: W.b.x + ux / l * e, z: W.b.z + uz / l * e }];
+    const ux = W.b.x - W.a.x, uz = W.b.z - W.a.z, l = Math.hypot(ux, uz) || 1, e = r + W.w, ends = [{ x: W.a.x - ux / l * e, z: W.a.z - uz / l * e }, { x: W.b.x + ux / l * e, z: W.b.z + uz / l * e }];
     return ends.reduce((m, q) => dist(p, q) + dist(q, to) < dist(p, m) + dist(m, to) ? q : m);
   }
   const round2 = v => Math.round(v * 100) / 100;
@@ -415,11 +416,11 @@ export function initScene(el, api) {
     if (!dungeonOn) return;   // not while it is being read
     writeKey(DKEY, dungeonNow());
   }
-  const dungeonNow = () => ({ walls: walls.map(w => [w.a.x, w.a.z, w.b.x, w.b.z].map(round2)),
+  const dungeonNow = () => ({ walls: walls.map(w => [w.a.x, w.a.z, w.b.x, w.b.z, w.w].map(round2)),
       foes: dummies.filter(d => !d.visage).map(d => ({ id: d.mon.id, x: round2(d.home.x), z: round2(d.home.z), level: d.level, attack: d.atk?.key || null, rarity: d.rarity || null, mods: d.modKey ? d.modKey.split(',') : [] })) });
   function loadDungeon(D = readKey(DKEY)) {   // what the storage (or a saved dungeon) has is data: numbers within the room, monsters the game has
     D = D && typeof D === 'object' ? D : {}; const num = v => typeof v === 'number' && isFinite(v) && Math.abs(v) <= ROOM + 5, str = v => typeof v === 'string' ? v : null;
-    for (const w of Array.isArray(D.walls) ? D.walls.slice(0, 200) : []) if (Array.isArray(w) && w.length === 4 && w.every(num)) addWall({ x: w[0], z: w[1] }, { x: w[2], z: w[3] });
+    for (const w of Array.isArray(D.walls) ? D.walls.slice(0, 200) : []) if (Array.isArray(w) && (w.length === 4 || w.length === 5) && w.every(num)) addWall({ x: w[0], z: w[1] }, { x: w[2], z: w[3] }, clamp(w[4] ?? WALL.w, WALL.min, WALL.max));
     for (const f of Array.isArray(D.foes) ? D.foes.slice(0, MAXE) : []) {
       const m = f && enemy(str(f.id)); if (!m || !num(f.x) || !num(f.z)) continue;
       const L = clamp(Math.round(+f.level) || 1, 1, 100), d = place(f.x, f.z, m, L);
@@ -462,9 +463,9 @@ export function initScene(el, api) {
   const inSight = (c, p) => !walls.length || !walls.some(w => crossAt(c, p, w.a, w.b) != null);
   // where a line from c to b stops at your walls: short of the first one it meets by r (a body's radius)
   function wallCut(c, b, r = 0) {
-    let t = 1; for (const w of walls) { const k = crossAt(c, b, w.a, w.b); if (k != null && k < t) t = k; }
-    if (t >= 1) return b;
-    const l = Math.hypot(b.x - c.x, b.z - c.z) || 1; t = Math.max(0, t - (r + WALL.w / 2) / l);
+    let t = 1, W = null; for (const w of walls) { const k = crossAt(c, b, w.a, w.b); if (k != null && k < t) { t = k; W = w; } }
+    if (!W) return b;
+    const l = Math.hypot(b.x - c.x, b.z - c.z) || 1; t = Math.max(0, t - (r + W.w / 2) / l);
     return { x: c.x + (b.x - c.x) * t, z: c.z + (b.z - c.z) * t };
   }
   const inside = (c, R) => dummies.filter(d => !d.dead && dist(d.pos, c) <= R + SIM.body * d.sc && inSight(c, d.pos));
@@ -15983,13 +15984,29 @@ export function initScene(el, api) {
   }
   // keep: selecting with the number keys does not stop placing enemies
   function select(i, tell = true, keep = false) { if (!api.build().gems[i]) return; sel = i; hudT = 0; if (placing && !keep) setPlacing(false); if (tell) api.onSelect?.(i); }
-  function setPlacing(on) { placing = !!on && !!tpl.mon; if (placing && drawing) setDrawing(false); dom.style.cursor = placing ? 'cell' : drawing ? 'crosshair' : ''; hudT = 0; api.onPlacing?.(placing); }
+  // planning mode (drawing walls or placing enemies): the scene paused, its note over it
+  const planShow = () => { const P = placing || drawing; el.classList.toggle('paused', paused || P); el.dataset.paused = t(P ? 'Planning mode · Esc: leave' : 'Game Paused'); };
+  function setPlacing(on) { placing = !!on && !!tpl.mon; if (placing && drawing) setDrawing(false); dom.style.cursor = placing ? 'cell' : drawing ? 'crosshair' : ''; hudT = 0; planShow(); api.onPlacing?.(placing); }
   // drawing your walls: a drag on the ground from one end to the other, shown as it goes
   const wallGhost = new THREE.Mesh(wallBox, Object.assign(wallMat.clone(), { transparent: true, opacity: .5 })); wallGhost.visible = false; scene.add(wallGhost);
-  function setDrawing(on) { drawing = !!on; drag = null; wallGhost.visible = false; if (drawing && placing) setPlacing(false); dom.style.cursor = drawing ? 'crosshair' : placing ? 'cell' : ''; hudT = 0; api.onDungeon?.(); }
+  // a wall you drag: grabbed near an end, that end follows the cursor (longer, shorter, turned); grabbed on its side, its
+  // width follows the cursor's distance from its line. From where it was grabbed (no jump: the face is above the ground)
+  let edit = null;
+  function grab(w, at) {
+    const ax = w.b.x - w.a.x, az = w.b.z - w.a.z, l = Math.hypot(ax, az) || 1, k = ((at.x - w.a.x) * ax + (at.z - w.a.z) * az) / l, e = Math.max(.5, w.w / 2 + .2);
+    edit = { w, c0: { x: cursor.x, z: cursor.z }, end: k < e ? 'a' : k > l - e ? 'b' : null, p0: k < e ? { ...w.a } : { ...w.b }, w0: w.w, d0: fromWall(cursor, w).l };
+  }
+  function reshape() {
+    const E = edit, w = E.w;
+    if (E.end) { const q = { x: clamp(E.p0.x + cursor.x - E.c0.x, -ROOM, ROOM), z: clamp(E.p0.z + cursor.z - E.c0.z, -ROOM, ROOM) }, o = E.end === 'a' ? w.b : w.a;
+      if (Math.hypot(q.x - o.x, q.z - o.z) >= .3) w[E.end] = q; }
+    else w.w = clamp(E.w0 + 2 * (fromWall(cursor, w).l - E.d0), WALL.min, WALL.max);
+    shape(w.m, w.a, w.b, w.w);
+  }
+  function setDrawing(on) { drawing = !!on; drag = edit = null; wallGhost.visible = false; if (drawing && placing) setPlacing(false); dom.style.cursor = drawing ? 'crosshair' : placing ? 'cell' : ''; hudT = 0; planShow(); api.onDungeon?.(); }
   function ghost() {
     const a = drag, l = Math.hypot(cursor.x - a.x, cursor.z - a.z); wallGhost.visible = l >= .3;
-    wallGhost.position.set((a.x + cursor.x) / 2, WALL.h / 2, (a.z + cursor.z) / 2); wallGhost.rotation.y = Math.atan2(cursor.x - a.x, cursor.z - a.z); wallGhost.scale.set(WALL.w, WALL.h, l + WALL.w);
+    shape(wallGhost, a, cursor, WALL.w);
   }
 
   // ---------- input
@@ -16017,6 +16034,7 @@ export function initScene(el, api) {
   addEventListener('keydown', e => {
     if (el.hidden || typing(e) || e.ctrlKey || e.metaKey || e.altKey) return;
     const c = e.code; inputOf(false);
+    if ((placing || drawing) && c !== 'Escape') return;   // planning mode: nothing but walls and enemies until you leave it
     const K = settings().keys;
     if (c === K.roll) e.preventDefault();
     keys[c] = true;
@@ -16426,7 +16444,7 @@ export function initScene(el, api) {
   addEventListener('keyup', e => { keys[e.code] = false; unhold(e.code); if (e.key === 'Alt' && !el.hidden) e.preventDefault(); });
   addEventListener('blur', () => { for (const k in keys) keys[k] = false; orbit = walk = false; if (held) release(); });
   dom.addEventListener('mousemove', e => {
-    aimMouse(e); inputOf(false); hover = pick(placing || drawing); if (drag) ghost();
+    aimMouse(e); inputOf(false); hover = pick(placing || drawing); if (drag) ghost(); if (edit) reshape();
     if (orbit) { camS.yaw -= e.movementX * .006; camS.pitch = clamp(camS.pitch + e.movementY * .005, .35, 1.45); }
   });
   dom.addEventListener('mousedown', e => {
@@ -16434,13 +16452,14 @@ export function initScene(el, api) {
     if (e.button === 1) e.preventDefault();   // no auto-scroll
     if (e.altKey) { orbit = true; e.preventDefault(); return; }
     if (e.button === 0 && tpl.mon && (placing || e.ctrlKey)) { pick(true); place(cursor.x, cursor.z); return; }
+    if (placing) return;   // planning mode: no skill, no walking
     if (drawing) { pick(true); const p = { x: cursor.x, z: cursor.z };
-      if (e.button === 0) { drag = p; ghost(); } else if (e.button === 2) { const H = ray.intersectObjects(walls.map(w => w.m))[0], w = H ? walls.find(x => x.m === H.object) : wallAt(p, .4); if (w) dropWall(w); }   // the wall under the cursor, or at its spot on the ground
+      if (e.button === 0) { const H = ray.intersectObjects(walls.map(w => w.m))[0], w = H ? walls.find(x => x.m === H.object) : wallAt(p, .4); if (w) grab(w, H ? { x: H.point.x, z: H.point.z } : p); else { drag = p; ghost(); } } else if (e.button === 2) { const H = ray.intersectObjects(walls.map(w => w.m))[0], w = H ? walls.find(x => x.m === H.object) : wallAt(p, .4); if (w) dropWall(w); }   // the wall under the cursor, or at its spot on the ground
       return; }
     pick();
     if (e.button <= 2) useSlot(e.button, 'm' + e.button);   // left click too: Move walks, as in the game, a skill there is used
   });
-  addEventListener('mouseup', e => { unhold('m' + e.button); orbit = false; if (drag && e.button === 0) { addWall(drag, { x: cursor.x, z: cursor.z }); drag = null; wallGhost.visible = false; } });
+  addEventListener('mouseup', e => { unhold('m' + e.button); orbit = false; if (drag && e.button === 0) { addWall(drag, { x: cursor.x, z: cursor.z }); drag = null; wallGhost.visible = false; } if (edit && e.button === 0) { edit = null; keepDungeon(); } });
   dom.addEventListener('contextmenu', e => e.preventDefault());
   dom.addEventListener('wheel', e => { e.preventDefault(); camS.dist = clamp(camS.dist * (1 + Math.sign(e.deltaY) * .1), 8, 42); }, { passive: false });
   // clicking a slot opens the list of the skills to put on it, as in the game; over a skill, its info window (app.js gemTip: data-tip)
@@ -16621,7 +16640,7 @@ export function initScene(el, api) {
       t('Alt+drag: orbit · Wheel: zoom · {0}: roll', keyName(settings().keys.roll)),
       t('{0} / {1}: life and mana flask', keyName(settings().keys.lifeFlask), keyName(settings().keys.manaFlask)),
       t('{0}: corpse at the cursor · {1}: fill charges · {2}: refill life · {3}: reset', ...['corpse', 'charges', 'refill', 'reset'].map(k => keyName(settings().keys[k]))),
-      drawing ? t('Drag on the ground: draw a wall · Right-click a wall: remove it · Esc: stop drawing') : !tpl.mon ? t('Pick an enemy in the Enemies panel to place it') : placing ? t('Click: place {0} · Esc: stop placing', tpl.mon.name) : t('Ctrl+click: place {0}', tpl.mon.name),
+      drawing ? t("Drag on the ground: draw a wall · Drag a wall's end: longer or shorter · Drag its side: wider or narrower · Right-click a wall: remove it · Esc: stop drawing") : !tpl.mon ? t('Pick an enemy in the Enemies panel to place it') : placing ? t('Click: place {0} · Esc: stop placing', tpl.mon.name) : t('Ctrl+click: place {0}', tpl.mon.name),
       t('Damage dealt: {0} · Kills: {1}', short(stats.dealt), stats.kills), t('Damage taken: {0} · Deaths: {1}', short(stats.taken), stats.deaths)].join('\n');
     if (hud.textContent !== text) hud.textContent = text;
   }
@@ -18112,6 +18131,13 @@ export function initScene(el, api) {
     if (!(time - (me.dotLast ?? -99) <= .6)) me.dotStart = time;
     me.dotLast = time; return KA * (time - me.dotStart <= 1 ? .5 : 1.5);
   }
+  function view(dt) {   // the camera (and your walls seen through), in planning mode too: it still turns and zooms
+    camT.lerp(pp, 1 - Math.exp(-dt * 9)); shake = Math.max(0, shake - dt * 1.8);
+    const cp = Math.cos(camS.pitch);
+    cam.position.set(camT.x + Math.sin(camS.yaw) * cp * camS.dist + rnd(-shake, shake) * .4, Math.sin(camS.pitch) * camS.dist + rnd(-shake, shake) * .4, camT.z + Math.cos(camS.yaw) * cp * camS.dist);
+    cam.lookAt(camT.x, 1, camT.z); cam.updateMatrixWorld();
+    for (const w of walls) w.m.material = crossAt(cam.position, pp, w.a, w.b) != null ? wallFade : wallMat;
+  }
   function step(dt) {
     // movement: a roll or a dash, else W A S D or the stick (not while a skill is being used: note: the game's own lock is
     // the skill's animation, the scene's the .3 s its cast pose lasts), else to the point clicked
@@ -18170,11 +18196,7 @@ export function initScene(el, api) {
     let da = facing - player.group.rotation.y; da = Math.atan2(Math.sin(da), Math.cos(da)); player.group.rotation.y += da * Math.min(1, dt * 16);
 
     // camera and cursor
-    camT.lerp(pp, 1 - Math.exp(-dt * 9)); shake = Math.max(0, shake - dt * 1.8);
-    const cp = Math.cos(camS.pitch);
-    cam.position.set(camT.x + Math.sin(camS.yaw) * cp * camS.dist + rnd(-shake, shake) * .4, Math.sin(camS.pitch) * camS.dist + rnd(-shake, shake) * .4, camT.z + Math.cos(camS.yaw) * cp * camS.dist);
-    cam.lookAt(camT.x, 1, camT.z); cam.updateMatrixWorld();
-    for (const w of walls) w.m.material = crossAt(cam.position, pp, w.a, w.b) != null ? wallFade : wallMat;
+    view(dt);
     pick();
     if (padOn) {   // with the controller, the cursor is where the right stick points, else on the nearest enemy, else ahead
       const d = !P?.aim && near(pp, 20), a = P?.aim || { x: Math.sin(facing), z: Math.cos(facing) };
@@ -18266,7 +18288,8 @@ export function initScene(el, api) {
       size.w = w; size.h = h; renderer.setSize(w, h, false); composer?.setSize(w, h);
       cam.aspect = w / h; cam.updateProjectionMatrix(); fx.setViewport(dom.height, cam.fov);
     }
-    if (!paused) {
+    if (placing || drawing) { view(dt); if ((hudT -= dt) <= 0) { hudT = .12; drawHud(); } }   // planning mode: time stands still while you draw walls or place enemies
+    else if (!paused) {
       time += dt;
       const LL = sheet().eternal && me.es > 0 ? me.life : null;
       try { step(dt); if (LL != null) me.life = LL; } catch (e) { if (e.message !== lastErr) { lastErr = e.message; console.error('scene:', e); } }

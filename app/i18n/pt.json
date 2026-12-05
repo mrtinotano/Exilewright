@@ -1068,9 +1068,10 @@
  "Drawing: drag in the scene": "Desenhando: arraste na cena",
  "Draw walls": "Desenhar paredes",
  "Remove walls": "Remover paredes",
- "Drag on the ground to draw a wall and right-click one to remove it. Nothing goes through a wall: bodies, projectiles, areas, beams, chains, leaps, your Presence. A projectile that can Chain from terrain bounces off them. Your walls and the enemies you place are kept for next time.": "Arraste no chão para desenhar uma parede e clique com o botão direito em uma para removê-la. Nada atravessa uma parede: corpos, projéteis, áreas, raios, propagações, saltos, sua Presença. Um projétil que pode se propagar do terreno ricocheteia nelas. Suas paredes e os inimigos que você posiciona são guardados para a próxima vez.",
- "Drag on the ground: draw a wall · Right-click a wall: remove it · Esc: stop drawing": "Arrastar no chão: desenhar uma parede · Botão direito numa parede: removê-la · Esc: parar de desenhar",
+ "Drag on the ground to draw a wall and right-click one to remove it. Drag a wall's end to make it longer or shorter, or its side to make it wider or narrower. Nothing goes through a wall: bodies, projectiles, areas, beams, chains, leaps, your Presence. A projectile that can Chain from terrain bounces off them. Your walls and the enemies you place are kept for next time.": "Arraste no chão para desenhar uma parede e clique com o botão direito em uma para removê-la. Arraste a ponta de uma parede para alongá-la ou encurtá-la, ou o lado para alargá-la ou estreitá-la. Nada atravessa uma parede: corpos, projéteis, áreas, raios, propagações, saltos, sua Presença. Um projétil que pode se propagar do terreno ricocheteia nelas. Suas paredes e os inimigos que você posiciona são guardados para a próxima vez.",
+ "Drag on the ground: draw a wall · Drag a wall's end: longer or shorter · Drag its side: wider or narrower · Right-click a wall: remove it · Esc: stop drawing": "Arrastar no chão: desenhar uma parede · Arrastar a ponta de uma parede: mais longa ou mais curta · Arrastar o lado: mais larga ou mais estreita · Botão direito numa parede: removê-la · Esc: parar de desenhar",
  "Dungeon name": "Nome da masmorra",
  "Save this dungeon": "Salvar esta masmorra",
- "Collision and hit detection: enemies are circles on flat ground. Nothing goes through your walls.": "Colisão e detecção de acertos: os inimigos são círculos em chão plano. Nada atravessa suas paredes."
+ "Collision and hit detection: enemies are circles on flat ground. Nothing goes through your walls.": "Colisão e detecção de acertos: os inimigos são círculos em chão plano. Nada atravessa suas paredes.",
+ "Planning mode · Esc: leave": "Modo de planejamento · Esc: sair"
 }

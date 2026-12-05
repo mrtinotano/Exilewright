@@ -1068,9 +1068,10 @@
  "Drawing: drag in the scene": "กำลังวาด: ลากในฉาก",
  "Draw walls": "วาดกำแพง",
  "Remove walls": "นำกำแพงออก",
- "Drag on the ground to draw a wall and right-click one to remove it. Nothing goes through a wall: bodies, projectiles, areas, beams, chains, leaps, your Presence. A projectile that can Chain from terrain bounces off them. Your walls and the enemies you place are kept for next time.": "ลากบนพื้นเพื่อวาดกำแพง และคลิกขวาที่กำแพงเพื่อนำออก ไม่มีสิ่งใดผ่านกำแพงได้: ร่างกาย โพรเจกไทล์ พื้นที่ ลำแสง การชิ่ง การกระโดด และระยะปรากฏกายของคุณ โพรเจกไทล์ที่ชิ่งจากพื้นผิวได้จะเด้งออกจากกำแพง กำแพงและศัตรูที่คุณวางจะถูกเก็บไว้สำหรับครั้งถัดไป",
- "Drag on the ground: draw a wall · Right-click a wall: remove it · Esc: stop drawing": "ลากบนพื้น: วาดกำแพง · คลิกขวาที่กำแพง: นำออก · Esc: หยุดวาด",
+ "Drag on the ground to draw a wall and right-click one to remove it. Drag a wall's end to make it longer or shorter, or its side to make it wider or narrower. Nothing goes through a wall: bodies, projectiles, areas, beams, chains, leaps, your Presence. A projectile that can Chain from terrain bounces off them. Your walls and the enemies you place are kept for next time.": "ลากบนพื้นเพื่อวาดกำแพง ลากปลายกำแพงเพื่อให้ยาวขึ้นหรือสั้นลง หรือลากด้านข้างเพื่อให้กว้างขึ้นหรือแคบลง และคลิกขวาที่กำแพงเพื่อนำออก ไม่มีสิ่งใดผ่านกำแพงได้: ร่างกาย โพรเจกไทล์ พื้นที่ ลำแสง การชิ่ง การกระโดด และระยะปรากฏกายของคุณ โพรเจกไทล์ที่ชิ่งจากพื้นผิวได้จะเด้งออกจากกำแพง กำแพงและศัตรูที่คุณวางจะถูกเก็บไว้สำหรับครั้งถัดไป",
+ "Drag on the ground: draw a wall · Drag a wall's end: longer or shorter · Drag its side: wider or narrower · Right-click a wall: remove it · Esc: stop drawing": "ลากบนพื้น: วาดกำแพง · ลากปลายกำแพง: ยาวขึ้นหรือสั้นลง · ลากด้านข้าง: กว้างขึ้นหรือแคบลง · คลิกขวาที่กำแพง: นำออก · Esc: หยุดวาด",
  "Dungeon name": "ชื่อดันเจียน",
  "Save this dungeon": "บันทึกดันเจียนนี้",
- "Collision and hit detection: enemies are circles on flat ground. Nothing goes through your walls.": "การชนและการตรวจจับการโจมตี: ศัตรูเป็นวงกลมบนพื้นราบ ไม่มีสิ่งใดผ่านกำแพงของคุณได้"
+ "Collision and hit detection: enemies are circles on flat ground. Nothing goes through your walls.": "การชนและการตรวจจับการโจมตี: ศัตรูเป็นวงกลมบนพื้นราบ ไม่มีสิ่งใดผ่านกำแพงของคุณได้",
+ "Planning mode · Esc: leave": "โหมดวางแผน · Esc: ออก"
 }

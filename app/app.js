@@ -1484,7 +1484,7 @@ function renderDungeon() {
       ${n ? `<button data-en="nowalls">${t('Remove walls')}</button>` : ''}</div>
     <div class="dg-save"><input id="dgName" type="text" maxlength="40" placeholder="${esc(t('Dungeon name'))}" autocomplete="off" spellcheck="false"><button data-en="dsave">${t('Save this dungeon')}</button></div>
     ${L.map((x, i) => `<div class="dg-row"><span title="${esc(x.name)}">${esc(x.name)}</span><button data-en="dload" data-i="${i}">${t('Open')}</button><button data-en="ddel" data-i="${i}" title="${esc(t('Delete'))}" aria-label="${esc(t('Delete'))}">✕</button></div>`).join('')}
-    <p class="note">${t('Drag on the ground to draw a wall and right-click one to remove it. Nothing goes through a wall: bodies, projectiles, areas, beams, chains, leaps, your Presence. A projectile that can Chain from terrain bounces off them. Your walls and the enemies you place are kept for next time.')}</p>`;
+    <p class="note">${t("Drag on the ground to draw a wall and right-click one to remove it. Drag a wall's end to make it longer or shorter, or its side to make it wider or narrower. Nothing goes through a wall: bodies, projectiles, areas, beams, chains, leaps, your Presence. A projectile that can Chain from terrain bounces off them. Your walls and the enemies you place are kept for next time.")}</p>`;
 }
 function renderEnemy() {
   const box = $('enDetail'), m = enemy(sceneCfg.enemy);

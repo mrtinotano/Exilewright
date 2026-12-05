@@ -1068,9 +1068,10 @@
  "Drawing: drag in the scene": "Dibujando: arrastra en la escena",
  "Draw walls": "Dibujar muros",
  "Remove walls": "Quitar muros",
- "Drag on the ground to draw a wall and right-click one to remove it. Nothing goes through a wall: bodies, projectiles, areas, beams, chains, leaps, your Presence. A projectile that can Chain from terrain bounces off them. Your walls and the enemies you place are kept for next time.": "Arrastra sobre el suelo para dibujar un muro y haz clic derecho en uno para quitarlo. Nada atraviesa un muro: cuerpos, proyectiles, áreas, rayos, cadenas, saltos ni tu presencia. Un proyectil que puede encadenarse desde el terreno rebota en ellos. Tus muros y los enemigos que colocas se guardan para la próxima vez.",
- "Drag on the ground: draw a wall · Right-click a wall: remove it · Esc: stop drawing": "Arrastrar sobre el suelo: dibujar un muro · Clic derecho en un muro: quitarlo · Esc: dejar de dibujar",
+ "Drag on the ground to draw a wall and right-click one to remove it. Drag a wall's end to make it longer or shorter, or its side to make it wider or narrower. Nothing goes through a wall: bodies, projectiles, areas, beams, chains, leaps, your Presence. A projectile that can Chain from terrain bounces off them. Your walls and the enemies you place are kept for next time.": "Arrastra sobre el suelo para dibujar un muro y haz clic derecho en uno para quitarlo. Arrastra el extremo de un muro para alargarlo o acortarlo, o su lado para ensancharlo o estrecharlo. Nada atraviesa un muro: cuerpos, proyectiles, áreas, rayos, cadenas, saltos ni tu presencia. Un proyectil que puede encadenarse desde el terreno rebota en ellos. Tus muros y los enemigos que colocas se guardan para la próxima vez.",
+ "Drag on the ground: draw a wall · Drag a wall's end: longer or shorter · Drag its side: wider or narrower · Right-click a wall: remove it · Esc: stop drawing": "Arrastrar sobre el suelo: dibujar un muro · Arrastrar el extremo de un muro: más largo o más corto · Arrastrar su lado: más ancho o más estrecho · Clic derecho en un muro: quitarlo · Esc: dejar de dibujar",
  "Dungeon name": "Nombre de la mazmorra",
  "Save this dungeon": "Guardar esta mazmorra",
- "Collision and hit detection: enemies are circles on flat ground. Nothing goes through your walls.": "Colisiones y detección de impactos: los enemigos son círculos sobre suelo plano. Nada atraviesa tus muros."
+ "Collision and hit detection: enemies are circles on flat ground. Nothing goes through your walls.": "Colisiones y detección de impactos: los enemigos son círculos sobre suelo plano. Nada atraviesa tus muros.",
+ "Planning mode · Esc: leave": "Modo planificación · Esc: salir"
 }

@@ -1068,9 +1068,10 @@
  "Drawing: drag in the scene": "描画中: シーンをドラッグ",
  "Draw walls": "壁を描く",
  "Remove walls": "壁を削除",
- "Drag on the ground to draw a wall and right-click one to remove it. Nothing goes through a wall: bodies, projectiles, areas, beams, chains, leaps, your Presence. A projectile that can Chain from terrain bounces off them. Your walls and the enemies you place are kept for next time.": "地面をドラッグして壁を描き、壁を右クリックで削除します。壁は何も通しません: 体、投射物、範囲、ビーム、連鎖、跳躍、存在下も。地形から連鎖できる投射物は壁で跳ね返ります。描いた壁と配置した敵は次回のために保存されます。",
- "Drag on the ground: draw a wall · Right-click a wall: remove it · Esc: stop drawing": "地面をドラッグ: 壁を描く · 壁を右クリック: 削除 · Esc: 描画を終了",
+ "Drag on the ground to draw a wall and right-click one to remove it. Drag a wall's end to make it longer or shorter, or its side to make it wider or narrower. Nothing goes through a wall: bodies, projectiles, areas, beams, chains, leaps, your Presence. A projectile that can Chain from terrain bounces off them. Your walls and the enemies you place are kept for next time.": "地面をドラッグして壁を描き、壁を右クリックで削除します。壁の端をドラッグすると長さを、側面をドラッグすると幅を変えられます。壁は何も通しません: 体、投射物、範囲、ビーム、連鎖、跳躍、存在下も。地形から連鎖できる投射物は壁で跳ね返ります。描いた壁と配置した敵は次回のために保存されます。",
+ "Drag on the ground: draw a wall · Drag a wall's end: longer or shorter · Drag its side: wider or narrower · Right-click a wall: remove it · Esc: stop drawing": "地面をドラッグ: 壁を描く · 壁の端をドラッグ: 長く/短く · 側面をドラッグ: 太く/細く · 壁を右クリック: 削除 · Esc: 描画を終了",
  "Dungeon name": "ダンジョン名",
  "Save this dungeon": "このダンジョンを保存",
- "Collision and hit detection: enemies are circles on flat ground. Nothing goes through your walls.": "衝突とヒット判定: 敵は平らな地面上の円です。壁は何も通しません。"
+ "Collision and hit detection: enemies are circles on flat ground. Nothing goes through your walls.": "衝突とヒット判定: 敵は平らな地面上の円です。壁は何も通しません。",
+ "Planning mode · Esc: leave": "計画モード · Esc: 終了"
 }

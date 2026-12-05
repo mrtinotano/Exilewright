@@ -1068,9 +1068,10 @@
  "Drawing: drag in the scene": "Рисование: проведите в сцене",
  "Draw walls": "Рисовать стены",
  "Remove walls": "Убрать стены",
- "Drag on the ground to draw a wall and right-click one to remove it. Nothing goes through a wall: bodies, projectiles, areas, beams, chains, leaps, your Presence. A projectile that can Chain from terrain bounces off them. Your walls and the enemies you place are kept for next time.": "Проведите по земле, чтобы нарисовать стену, и щёлкните по стене правой кнопкой, чтобы убрать её. Ничто не проходит сквозь стену: тела, снаряды, области, лучи, цепи, прыжки, ваше Присутствие. Снаряд, который может отскакивать от окружающей среды, отскакивает от них. Ваши стены и размещённые враги сохраняются до следующего раза.",
- "Drag on the ground: draw a wall · Right-click a wall: remove it · Esc: stop drawing": "Провести по земле: нарисовать стену · Правый клик по стене: убрать · Esc: прекратить рисование",
+ "Drag on the ground to draw a wall and right-click one to remove it. Drag a wall's end to make it longer or shorter, or its side to make it wider or narrower. Nothing goes through a wall: bodies, projectiles, areas, beams, chains, leaps, your Presence. A projectile that can Chain from terrain bounces off them. Your walls and the enemies you place are kept for next time.": "Проведите по земле, чтобы нарисовать стену, и щёлкните по стене правой кнопкой, чтобы убрать её. Потяните за конец стены, чтобы удлинить или укоротить её, или за бок, чтобы сделать её толще или тоньше. Ничто не проходит сквозь стену: тела, снаряды, области, лучи, цепи, прыжки, ваше Присутствие. Снаряд, который может отскакивать от окружающей среды, отскакивает от них. Ваши стены и размещённые враги сохраняются до следующего раза.",
+ "Drag on the ground: draw a wall · Drag a wall's end: longer or shorter · Drag its side: wider or narrower · Right-click a wall: remove it · Esc: stop drawing": "Провести по земле: нарисовать стену · Тянуть конец стены: длиннее или короче · Тянуть её бок: толще или тоньше · Правый клик по стене: убрать · Esc: прекратить рисование",
  "Dungeon name": "Название подземелья",
  "Save this dungeon": "Сохранить это подземелье",
- "Collision and hit detection: enemies are circles on flat ground. Nothing goes through your walls.": "Столкновения и попадания: враги — круги на ровной земле. Ничто не проходит сквозь ваши стены."
+ "Collision and hit detection: enemies are circles on flat ground. Nothing goes through your walls.": "Столкновения и попадания: враги — круги на ровной земле. Ничто не проходит сквозь ваши стены.",
+ "Planning mode · Esc: leave": "Режим планирования · Esc: выйти"
 }

@@ -1068,9 +1068,10 @@
  "Drawing: drag in the scene": "그리는 중: 장면에서 드래그하세요",
  "Draw walls": "벽 그리기",
  "Remove walls": "벽 제거",
- "Drag on the ground to draw a wall and right-click one to remove it. Nothing goes through a wall: bodies, projectiles, areas, beams, chains, leaps, your Presence. A projectile that can Chain from terrain bounces off them. Your walls and the enemies you place are kept for next time.": "바닥을 드래그해 벽을 그리고, 벽을 우클릭하면 제거됩니다. 벽은 아무것도 통과시키지 않습니다: 몸, 투사체, 범위, 광선, 연쇄, 도약, 접근 범위까지. 지형으로 인해 연쇄할 수 있는 투사체는 벽에 튕겨 나갑니다. 그린 벽과 배치한 적은 다음에도 유지됩니다.",
- "Drag on the ground: draw a wall · Right-click a wall: remove it · Esc: stop drawing": "바닥 드래그: 벽 그리기 · 벽 우클릭: 제거 · Esc: 그리기 중지",
+ "Drag on the ground to draw a wall and right-click one to remove it. Drag a wall's end to make it longer or shorter, or its side to make it wider or narrower. Nothing goes through a wall: bodies, projectiles, areas, beams, chains, leaps, your Presence. A projectile that can Chain from terrain bounces off them. Your walls and the enemies you place are kept for next time.": "바닥을 드래그해 벽을 그리고, 벽을 우클릭하면 제거됩니다. 벽의 끝을 드래그하면 길이를, 옆면을 드래그하면 두께를 바꿀 수 있습니다. 벽은 아무것도 통과시키지 않습니다: 몸, 투사체, 범위, 광선, 연쇄, 도약, 접근 범위까지. 지형으로 인해 연쇄할 수 있는 투사체는 벽에 튕겨 나갑니다. 그린 벽과 배치한 적은 다음에도 유지됩니다.",
+ "Drag on the ground: draw a wall · Drag a wall's end: longer or shorter · Drag its side: wider or narrower · Right-click a wall: remove it · Esc: stop drawing": "바닥 드래그: 벽 그리기 · 벽 끝 드래그: 길게/짧게 · 벽 옆면 드래그: 넓게/좁게 · 벽 우클릭: 제거 · Esc: 그리기 중지",
  "Dungeon name": "던전 이름",
  "Save this dungeon": "이 던전 저장",
- "Collision and hit detection: enemies are circles on flat ground. Nothing goes through your walls.": "충돌 및 적중 판정: 적은 평평한 바닥 위의 원입니다. 벽은 아무것도 통과시키지 않습니다."
+ "Collision and hit detection: enemies are circles on flat ground. Nothing goes through your walls.": "충돌 및 적중 판정: 적은 평평한 바닥 위의 원입니다. 벽은 아무것도 통과시키지 않습니다.",
+ "Planning mode · Esc: leave": "계획 모드 · Esc: 나가기"
 }

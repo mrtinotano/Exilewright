@@ -1068,9 +1068,10 @@
  "Drawing: drag in the scene": "Tracé : faites glisser dans la scène",
  "Draw walls": "Tracer des murs",
  "Remove walls": "Retirer les murs",
- "Drag on the ground to draw a wall and right-click one to remove it. Nothing goes through a wall: bodies, projectiles, areas, beams, chains, leaps, your Presence. A projectile that can Chain from terrain bounces off them. Your walls and the enemies you place are kept for next time.": "Faites glisser sur le sol pour tracer un mur et faites un clic droit sur un mur pour le retirer. Rien ne traverse un mur : corps, projectiles, zones, rayons, chaînes, bonds, votre Présence. Un projectile qui peut ricocher sur l'environnement rebondit dessus. Vos murs et les ennemis que vous placez sont conservés pour la prochaine fois.",
- "Drag on the ground: draw a wall · Right-click a wall: remove it · Esc: stop drawing": "Glisser sur le sol : tracer un mur · Clic droit sur un mur : le retirer · Esc : arrêter de tracer",
+ "Drag on the ground to draw a wall and right-click one to remove it. Drag a wall's end to make it longer or shorter, or its side to make it wider or narrower. Nothing goes through a wall: bodies, projectiles, areas, beams, chains, leaps, your Presence. A projectile that can Chain from terrain bounces off them. Your walls and the enemies you place are kept for next time.": "Faites glisser sur le sol pour tracer un mur et faites un clic droit sur un mur pour le retirer. Faites glisser l'extrémité d'un mur pour l'allonger ou le raccourcir, ou son côté pour l'élargir ou le rétrécir. Rien ne traverse un mur : corps, projectiles, zones, rayons, chaînes, bonds, votre Présence. Un projectile qui peut ricocher sur l'environnement rebondit dessus. Vos murs et les ennemis que vous placez sont conservés pour la prochaine fois.",
+ "Drag on the ground: draw a wall · Drag a wall's end: longer or shorter · Drag its side: wider or narrower · Right-click a wall: remove it · Esc: stop drawing": "Glisser sur le sol : tracer un mur · Glisser l'extrémité d'un mur : plus long ou plus court · Glisser son côté : plus large ou plus étroit · Clic droit sur un mur : le retirer · Esc : arrêter de tracer",
  "Dungeon name": "Nom du donjon",
  "Save this dungeon": "Enregistrer ce donjon",
- "Collision and hit detection: enemies are circles on flat ground. Nothing goes through your walls.": "Collisions et détection des coups : les ennemis sont des cercles sur un sol plat. Rien ne traverse vos murs."
+ "Collision and hit detection: enemies are circles on flat ground. Nothing goes through your walls.": "Collisions et détection des coups : les ennemis sont des cercles sur un sol plat. Rien ne traverse vos murs.",
+ "Planning mode · Esc: leave": "Mode planification · Esc : quitter"
 }

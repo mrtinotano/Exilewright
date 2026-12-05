@@ -1068,9 +1068,10 @@
  "Drawing: drag in the scene": "繪製中：在場景中拖曳",
  "Draw walls": "繪製牆壁",
  "Remove walls": "移除牆壁",
- "Drag on the ground to draw a wall and right-click one to remove it. Nothing goes through a wall: bodies, projectiles, areas, beams, chains, leaps, your Presence. A projectile that can Chain from terrain bounces off them. Your walls and the enemies you place are kept for next time.": "在地面上拖曳以繪製牆壁，右鍵點擊牆壁可將其移除。沒有任何東西能穿過牆壁：身體、投射物、範圍、光束、連鎖、跳躍、你的存在範圍。能從地形連鎖的投射物會從牆上彈開。你的牆壁和放置的敵人會保留到下次。",
- "Drag on the ground: draw a wall · Right-click a wall: remove it · Esc: stop drawing": "在地面拖曳：繪製牆壁 · 右鍵點擊牆壁：移除 · Esc：停止繪製",
+ "Drag on the ground to draw a wall and right-click one to remove it. Drag a wall's end to make it longer or shorter, or its side to make it wider or narrower. Nothing goes through a wall: bodies, projectiles, areas, beams, chains, leaps, your Presence. A projectile that can Chain from terrain bounces off them. Your walls and the enemies you place are kept for next time.": "在地面上拖曳以繪製牆壁，右鍵點擊牆壁可將其移除。拖曳牆壁的末端可加長或縮短，拖曳側面可加寬或變窄。沒有任何東西能穿過牆壁：身體、投射物、範圍、光束、連鎖、跳躍、你的存在範圍。能從地形連鎖的投射物會從牆上彈開。你的牆壁和放置的敵人會保留到下次。",
+ "Drag on the ground: draw a wall · Drag a wall's end: longer or shorter · Drag its side: wider or narrower · Right-click a wall: remove it · Esc: stop drawing": "在地面拖曳：繪製牆壁 · 拖曳牆壁末端：加長或縮短 · 拖曳側面：加寬或變窄 · 右鍵點擊牆壁：移除 · Esc：停止繪製",
  "Dungeon name": "地城名稱",
  "Save this dungeon": "儲存此地城",
- "Collision and hit detection: enemies are circles on flat ground. Nothing goes through your walls.": "碰撞與命中判定：敵人是平地上的圓形。沒有任何東西能穿過你的牆壁。"
+ "Collision and hit detection: enemies are circles on flat ground. Nothing goes through your walls.": "碰撞與命中判定：敵人是平地上的圓形。沒有任何東西能穿過你的牆壁。",
+ "Planning mode · Esc: leave": "規劃模式 · Esc：離開"
 }
