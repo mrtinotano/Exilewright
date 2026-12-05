@@ -1068,9 +1068,9 @@
  "Drawing: drag in the scene": "กำลังวาด: ลากในฉาก",
  "Draw walls": "วาดกำแพง",
  "Remove walls": "นำกำแพงออก",
- "Drag on the ground to draw a wall and right-click one to remove it. Walls stop you, the enemies and projectiles; a projectile that can Chain from terrain bounces off them. Your walls and the enemies you place are kept for next time.": "ลากบนพื้นเพื่อวาดกำแพง และคลิกขวาที่กำแพงเพื่อนำออก กำแพงหยุดตัวคุณ ศัตรู และโพรเจกไทล์ โพรเจกไทล์ที่ชิ่งจากพื้นผิวได้จะเด้งออกจากกำแพง กำแพงและศัตรูที่คุณวางจะถูกเก็บไว้สำหรับครั้งถัดไป",
+ "Drag on the ground to draw a wall and right-click one to remove it. Nothing goes through a wall: bodies, projectiles, areas, beams, chains, leaps, your Presence. A projectile that can Chain from terrain bounces off them. Your walls and the enemies you place are kept for next time.": "ลากบนพื้นเพื่อวาดกำแพง และคลิกขวาที่กำแพงเพื่อนำออก ไม่มีสิ่งใดผ่านกำแพงได้: ร่างกาย โพรเจกไทล์ พื้นที่ ลำแสง การชิ่ง การกระโดด และระยะปรากฏกายของคุณ โพรเจกไทล์ที่ชิ่งจากพื้นผิวได้จะเด้งออกจากกำแพง กำแพงและศัตรูที่คุณวางจะถูกเก็บไว้สำหรับครั้งถัดไป",
  "Drag on the ground: draw a wall · Right-click a wall: remove it · Esc: stop drawing": "ลากบนพื้น: วาดกำแพง · คลิกขวาที่กำแพง: นำออก · Esc: หยุดวาด",
  "Dungeon name": "ชื่อดันเจียน",
  "Save this dungeon": "บันทึกดันเจียนนี้",
- "Collision and hit detection: enemies are circles on flat ground. Nothing goes through your walls (bodies, projectiles, areas, beams, chains, leaps); only your Presence and Surrounded are counted through them.": "การชนและการตรวจจับการโจมตี: ศัตรูเป็นวงกลมบนพื้นราบ ไม่มีสิ่งใดผ่านกำแพงของคุณได้ (ร่างกาย โพรเจกไทล์ พื้นที่ ลำแสง การชิ่ง การกระโดด) มีเพียงระยะปรากฏกายและการถูกล้อมรอบที่นับผ่านกำแพง"
+ "Collision and hit detection: enemies are circles on flat ground. Nothing goes through your walls.": "การชนและการตรวจจับการโจมตี: ศัตรูเป็นวงกลมบนพื้นราบ ไม่มีสิ่งใดผ่านกำแพงของคุณได้"
 }

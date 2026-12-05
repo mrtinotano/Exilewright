@@ -1068,9 +1068,9 @@
  "Drawing: drag in the scene": "Рисование: проведите в сцене",
  "Draw walls": "Рисовать стены",
  "Remove walls": "Убрать стены",
- "Drag on the ground to draw a wall and right-click one to remove it. Walls stop you, the enemies and projectiles; a projectile that can Chain from terrain bounces off them. Your walls and the enemies you place are kept for next time.": "Проведите по земле, чтобы нарисовать стену, и щёлкните по стене правой кнопкой, чтобы убрать её. Стены останавливают вас, врагов и снаряды; снаряд, который может отскакивать от окружающей среды, отскакивает от них. Ваши стены и размещённые враги сохраняются до следующего раза.",
+ "Drag on the ground to draw a wall and right-click one to remove it. Nothing goes through a wall: bodies, projectiles, areas, beams, chains, leaps, your Presence. A projectile that can Chain from terrain bounces off them. Your walls and the enemies you place are kept for next time.": "Проведите по земле, чтобы нарисовать стену, и щёлкните по стене правой кнопкой, чтобы убрать её. Ничто не проходит сквозь стену: тела, снаряды, области, лучи, цепи, прыжки, ваше Присутствие. Снаряд, который может отскакивать от окружающей среды, отскакивает от них. Ваши стены и размещённые враги сохраняются до следующего раза.",
  "Drag on the ground: draw a wall · Right-click a wall: remove it · Esc: stop drawing": "Провести по земле: нарисовать стену · Правый клик по стене: убрать · Esc: прекратить рисование",
  "Dungeon name": "Название подземелья",
  "Save this dungeon": "Сохранить это подземелье",
- "Collision and hit detection: enemies are circles on flat ground. Nothing goes through your walls (bodies, projectiles, areas, beams, chains, leaps); only your Presence and Surrounded are counted through them.": "Столкновения и попадания: враги — круги на ровной земле. Сквозь ваши стены ничего не проходит (тела, снаряды, области, лучи, цепи, прыжки); только присутствие и окружение считаются сквозь них."
+ "Collision and hit detection: enemies are circles on flat ground. Nothing goes through your walls.": "Столкновения и попадания: враги — круги на ровной земле. Ничто не проходит сквозь ваши стены."
 }

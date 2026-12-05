@@ -1068,9 +1068,9 @@
  "Drawing: drag in the scene": "Tracé : faites glisser dans la scène",
  "Draw walls": "Tracer des murs",
  "Remove walls": "Retirer les murs",
- "Drag on the ground to draw a wall and right-click one to remove it. Walls stop you, the enemies and projectiles; a projectile that can Chain from terrain bounces off them. Your walls and the enemies you place are kept for next time.": "Faites glisser sur le sol pour tracer un mur et faites un clic droit sur un mur pour le retirer. Les murs arrêtent votre personnage, les ennemis et les projectiles ; un projectile qui peut ricocher sur l'environnement rebondit dessus. Vos murs et les ennemis que vous placez sont conservés pour la prochaine fois.",
+ "Drag on the ground to draw a wall and right-click one to remove it. Nothing goes through a wall: bodies, projectiles, areas, beams, chains, leaps, your Presence. A projectile that can Chain from terrain bounces off them. Your walls and the enemies you place are kept for next time.": "Faites glisser sur le sol pour tracer un mur et faites un clic droit sur un mur pour le retirer. Rien ne traverse un mur : corps, projectiles, zones, rayons, chaînes, bonds, votre Présence. Un projectile qui peut ricocher sur l'environnement rebondit dessus. Vos murs et les ennemis que vous placez sont conservés pour la prochaine fois.",
  "Drag on the ground: draw a wall · Right-click a wall: remove it · Esc: stop drawing": "Glisser sur le sol : tracer un mur · Clic droit sur un mur : le retirer · Esc : arrêter de tracer",
  "Dungeon name": "Nom du donjon",
  "Save this dungeon": "Enregistrer ce donjon",
- "Collision and hit detection: enemies are circles on flat ground. Nothing goes through your walls (bodies, projectiles, areas, beams, chains, leaps); only your Presence and Surrounded are counted through them.": "Collisions et détection des coups : les ennemis sont des cercles sur un sol plat. Rien ne traverse vos murs (corps, projectiles, zones, rayons, chaînes, sauts) ; seuls votre Présence et l'état Encerclé sont comptés à travers eux."
+ "Collision and hit detection: enemies are circles on flat ground. Nothing goes through your walls.": "Collisions et détection des coups : les ennemis sont des cercles sur un sol plat. Rien ne traverse vos murs."
 }

@@ -1068,9 +1068,9 @@
  "Drawing: drag in the scene": "Dibujando: arrastra en la escena",
  "Draw walls": "Dibujar muros",
  "Remove walls": "Quitar muros",
- "Drag on the ground to draw a wall and right-click one to remove it. Walls stop you, the enemies and projectiles; a projectile that can Chain from terrain bounces off them. Your walls and the enemies you place are kept for next time.": "Arrastra sobre el suelo para dibujar un muro y haz clic derecho en uno para quitarlo. Los muros te detienen a ti, a los enemigos y a los proyectiles; un proyectil que puede encadenarse desde el terreno rebota en ellos. Tus muros y los enemigos que colocas se guardan para la próxima vez.",
+ "Drag on the ground to draw a wall and right-click one to remove it. Nothing goes through a wall: bodies, projectiles, areas, beams, chains, leaps, your Presence. A projectile that can Chain from terrain bounces off them. Your walls and the enemies you place are kept for next time.": "Arrastra sobre el suelo para dibujar un muro y haz clic derecho en uno para quitarlo. Nada atraviesa un muro: cuerpos, proyectiles, áreas, rayos, cadenas, saltos ni tu presencia. Un proyectil que puede encadenarse desde el terreno rebota en ellos. Tus muros y los enemigos que colocas se guardan para la próxima vez.",
  "Drag on the ground: draw a wall · Right-click a wall: remove it · Esc: stop drawing": "Arrastrar sobre el suelo: dibujar un muro · Clic derecho en un muro: quitarlo · Esc: dejar de dibujar",
  "Dungeon name": "Nombre de la mazmorra",
  "Save this dungeon": "Guardar esta mazmorra",
- "Collision and hit detection: enemies are circles on flat ground. Nothing goes through your walls (bodies, projectiles, areas, beams, chains, leaps); only your Presence and Surrounded are counted through them.": "Colisiones y detección de impactos: los enemigos son círculos sobre suelo plano. Nada atraviesa tus muros (cuerpos, proyectiles, áreas, rayos, cadenas, saltos); solo tu presencia y el estado rodeado se cuentan a través de ellos."
+ "Collision and hit detection: enemies are circles on flat ground. Nothing goes through your walls.": "Colisiones y detección de impactos: los enemigos son círculos sobre suelo plano. Nada atraviesa tus muros."
 }

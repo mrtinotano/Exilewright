@@ -1068,9 +1068,9 @@
  "Drawing: drag in the scene": "Zeichnen: in der Szene ziehen",
  "Draw walls": "Mauern zeichnen",
  "Remove walls": "Mauern entfernen",
- "Drag on the ground to draw a wall and right-click one to remove it. Walls stop you, the enemies and projectiles; a projectile that can Chain from terrain bounces off them. Your walls and the enemies you place are kept for next time.": "Zieht über den Boden, um eine Mauer zu zeichnen, und klickt mit der rechten Maustaste auf eine, um sie zu entfernen. Mauern halten Euch, die Gegner und Projektile auf; ein Projektil, das sich vom Gelände aus verketten kann, prallt von ihnen ab. Eure Mauern und die platzierten Gegner bleiben für das nächste Mal erhalten.",
+ "Drag on the ground to draw a wall and right-click one to remove it. Nothing goes through a wall: bodies, projectiles, areas, beams, chains, leaps, your Presence. A projectile that can Chain from terrain bounces off them. Your walls and the enemies you place are kept for next time.": "Zieht über den Boden, um eine Mauer zu zeichnen, und klickt mit der rechten Maustaste auf eine, um sie zu entfernen. Nichts geht durch eine Mauer: Körper, Projektile, Flächen, Strahlen, Verkettungen, Sprünge, Eure Präsenz. Ein Projektil, das sich vom Gelände aus verketten kann, prallt von ihnen ab. Eure Mauern und die platzierten Gegner bleiben für das nächste Mal erhalten.",
  "Drag on the ground: draw a wall · Right-click a wall: remove it · Esc: stop drawing": "Über den Boden ziehen: Mauer zeichnen · Rechtsklick auf eine Mauer: entfernen · Esc: Zeichnen beenden",
  "Dungeon name": "Name des Verlieses",
  "Save this dungeon": "Dieses Verlies speichern",
- "Collision and hit detection: enemies are circles on flat ground. Nothing goes through your walls (bodies, projectiles, areas, beams, chains, leaps); only your Presence and Surrounded are counted through them.": "Kollision und Treffererkennung: Gegner sind Kreise auf ebenem Boden. Nichts geht durch Eure Mauern (Körper, Projektile, Flächen, Strahlen, Verkettungen, Sprünge); nur Eure Präsenz und umzingelt werden durch sie hindurch gezählt."
+ "Collision and hit detection: enemies are circles on flat ground. Nothing goes through your walls.": "Kollision und Treffererkennung: Gegner sind Kreise auf ebenem Boden. Nichts geht durch Eure Mauern."
 }
