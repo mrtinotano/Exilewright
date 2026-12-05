@@ -20,12 +20,7 @@ import { encode, decode, toXML, fromXML, SITES, upload, download, toBuildFile, b
 const $ = id => document.getElementById(id);
 import { load } from './data.js';
 // a number box keeps to its own min and max (typing lets anything in), before any module reads it on its change
-document.addEventListener('change', e => {
-  const x = e.target;
-  if (x.type !== 'number' || x.value === '') return;
-  const v = Math.min(x.max === '' ? Infinity : +x.max, Math.max(x.min === '' ? -Infinity : +x.min, +x.value));
-  if (v !== +x.value) x.value = v;
-}, true);
+document.addEventListener('change', ({ target: x }) => { if (x.validity?.rangeUnderflow) x.value = x.min; else if (x.validity?.rangeOverflow) x.value = x.max; }, true);
 const [tree, gems, ascs] = await Promise.all([load('passive_tree.json'), load('gems.json'), load('ascendancies.json')]);
 const N = tree.nodes, NODE_BY_NAME = new Map(Object.entries(N).filter(([, n]) => !n.ascendancy).map(([id, n]) => [n.name, id]));
 const ROOTS = new Set(tree.class_roots.map(String));
