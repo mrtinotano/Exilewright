@@ -2,7 +2,7 @@
 // are not something the app can read), the same whatever the build's class, holding the build's weapon, and the poses
 // it plays. Its run, its roll and its fall are the library's clips; its blows, shots, throws and casts are the moves of
 // KayKit's Adventurers and Character Animations (CC0, moves.json), played over the app's own poses, which stand for
-// what has no move (what is held or charged without a bow); standing still, the pack's waiting moves. Purely cosmetic: scene.js decides when a skill takes effect; a clip only
+// what has no move (what is held or charged without a bow); standing still, the pack's waiting moves; a dash, its dodge. Purely cosmetic: scene.js decides when a skill takes effect; a clip only
 // shows it. In every action clip k = 0 is the moment of the use and k = 1 the wind-up right before the next one, so a
 // held skill swings into each of its uses.
 import * as THREE from 'three';
@@ -207,7 +207,7 @@ const MOVES = {
 const IDLE = { unarmed: 'Melee_Unarmed_Idle', two: 'Melee_2H_Idle', qstaff: 'Melee_2H_Idle', crossbow: 'Melee_2H_Idle', bow: 'Ranged_Bow_Idle' };
 const OWN_ARM = { one: 1, spear: 1, wand: 1, staff: 1, crossbow: 1 };
 let moves = null;
-fetch('models/moves.json').then(r => r.json()).then(j => { moves = j; console.assert([...Object.values(MOVES).flat().map(([m]) => m), ...Object.values(IDLE), 'Idle_A'].every(m => j.clips[m]), 'moves.json lacks a move'); }).catch(() => {});   // without them: the poses alone
+fetch('models/moves.json').then(r => r.json()).then(j => { moves = j; console.assert([...Object.values(MOVES).flat().map(([m]) => m), ...Object.values(IDLE), 'Idle_A', 'Dodge_Forward'].every(m => j.clips[m]), 'moves.json lacks a move'); }).catch(() => {});   // without them: the poses alone
 
 // The clip a skill plays, from its kind and tags and the family of the weapon in hand; null: a leap or a dash,
 // which shows the pose of its own movement.
@@ -528,6 +528,7 @@ export function makeHumanoid(fx) {
       const iw = (1 - runW) * (1 - fullW) * (1 - upper);
       if (moves && iw > .001 && !ride) { const m = moves.clips[IDLE[fam] || 'Idle_A']; over(m, time % ((m.p.length / 3 - 1) / moves.fps), iw, fam === 'unarmed' ? 0 : iw, OWN_ARM[fam] && ['shR', 'elR', 'haR']); }
       if (act?.m && upper > 0) { const D = (act.m.p.length / 3 - 1) / moves.fps, w = Math.min(1, act.t / .05), k = act.t / act.dur, at = act.at || 0; over(act.m, (CLIPS[act.name] ? at && k < at ? act.from * k / at : act.from + (k - at) * D : act.from) % D, upper * w, lower * w); }   // at: the share of the use its blow lands on, the move's start played till then
+      if (s.dash != null && moves) { const m = moves.clips.Dodge_Forward; over(m, s.dash * (m.p.length / 3 - 1) / moves.fps, 1, 1, OWN_ARM[fam] && ['shR', 'elR', 'haR']); }   // the pack's dodge, start to end over the dash
       if (fam === 'bow' && s.charge != null && moves) { const w = Math.min(1, s.charge * 8); over(moves.clips[BOW], DRAW[0] + (DRAW[1] - DRAW[0]) * s.charge, w, w * lower); }
       // the second hand on the weapon, the string hand on the bow
       const two = TWO_HANDS[fam] && !free && !full ? 1 : 0, draw = fam === 'bow' ? clamp(cur[JI.x], 0, 1) : 0;

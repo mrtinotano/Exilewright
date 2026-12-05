@@ -12,7 +12,7 @@
 #     Ranged_Bow_Release_Up@0-29+Ranged_Bow_Draw_Up@8-30
 #   Rig_Medium_CombatMelee.glb (KayKit Character Animations 1.1): Melee_Dualwield_Attack_Slice Melee_Unarmed_Idle Melee_2H_Idle
 #   Rig_Medium_General.glb (KayKit Character Animations 1.1): Idle_A
-#   Rig_Medium_CombatRanged.glb: Ranged_Bow_Idle
+#   Rig_Medium_CombatRanged.glb: Ranged_Bow_Idle   Rig_Medium_MovementAdvanced.glb: Dodge_Forward
 import sys, os, json, struct, math
 src, dst, want = sys.argv[1], sys.argv[2], sys.argv[3:]
 d = open(src, 'rb').read()

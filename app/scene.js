@@ -18293,8 +18293,9 @@ export function initScene(el, api) {
     if (moving && !move && (powderStep -= dt) <= 0 && onS('Black Powder Blitz')) { powderStep = .3; const p = { x: pp.x, y: .05, z: pp.z };
       fx.emit(6, { p, r: .1, v: 1.5, up: 1.2, life: .3, size: .06, c: BP.spark, c2: BP.ember, k: 2.5, g: 6, drag: 1.5 }); fx.emit(2, { p, r: .1, v: .4, up: .2, life: .6, size: .3, grow: 1.5, c: BP.smoke, smoke: true, a: .35 }); }
     cstaffBlades(dt);
-    player.update(dt, { moving: moving && !move, speed: spd(), hold: !!held, charge: charge ? fill(base(charge.i), charge.s) : null,
-      roll: move?.roll && !move.powder && !move.blink ? move.k : null, leap: move && !move.own && (move.powder || !move.roll && move.h) ? move.k : null, dash: move && !move.own && !move.roll && !move.h ? move.k : null });
+    player.update(dt, { moving: moving && !move || !!move?.feet, speed: move?.feet ? dist(move.from, move.to) / move.dur : spd(),   /* a run of a skill (Stampede: move.feet) runs */
+      hold: !!held, charge: charge ? fill(base(charge.i), charge.s) : null,
+      roll: move?.roll && !move.powder && !move.blink ? move.k : null, leap: move && !move.own && (move.powder || !move.roll && move.h) ? move.k : null, dash: move && !move.own && !move.roll && !move.h && !move.feet ? move.k : null });
     fx.areas = !!api.areas?.(); reticle(); arena.update(dt, pp); fx.update(dt);
     if (toastT > 0 && (toastT -= dt) <= 0) toastEl.classList.remove('on');
     if ((hudT -= dt) <= 0) { hudT = .12; drawHud(); api.onLive?.(live()); player.setLook(api.look?.()); }   // the build's weapon in the figure's hands
