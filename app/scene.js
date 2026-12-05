@@ -2259,14 +2259,14 @@ export function initScene(el, api) {
   const wolfGlb = fetch('models/wolf.glb').then(r => r.arrayBuffer()), gltfL = import('three/addons/loaders/GLTFLoader.js').then(m => new m.GLTFLoader());
   const packIn = p => { fx.emit(24, { p: { x: p.x, y: .4, z: p.z }, r: .6, v: .6, up: 1.2, life: .9, size: .5, grow: 1.6, c: PACK.smoke, smoke: true, a: .5, drag: 1 }); fx.glow({ x: p.x, y: .6, z: p.z }, 1.6, PACK.spirit, .4, 2); };
   function wolfLook(P = PACK, len = 1.6, summon = packIn) {   // P: its colours (wisps only with P.wispA), len: its length in metres
-    let mx, acts, cur, last, bite = 0;
+    let mx, acts, cur, last, bite = 0, born = time, mats = [];
     const play = n => { if (!acts || cur === n) return; acts[n].reset().fadeIn(.15).play(); acts[cur]?.fadeOut(.15); cur = n; };
     return {
       start(f, p) {
         f.group.children.forEach(c => { c.visible = false; }); summon(p);
         Promise.all([wolfGlb, gltfL]).then(([buf, L]) => L.parse(buf.slice(0), '', g => {
           const m = g.scene;
-          m.traverse(o => { if (o.isMesh) { o.castShadow = true; o.frustumCulled = false; if (/^Main/.test(o.material.name)) { o.material = o.material.clone(); o.material.color.set(o.material.name === 'Main_Light' ? P.light : P.fur); o.material.emissive.set(P.spirit); o.material.emissiveIntensity = P.glow ?? .06; } } });
+          m.traverse(o => { if (o.isMesh) { o.castShadow = true; o.frustumCulled = false; if (/^Main/.test(o.material.name)) { o.material = o.material.clone(); o.material.color.set(o.material.name === 'Main_Light' ? P.light : P.fur); o.material.emissive.set(P.spirit); o.material.emissiveIntensity = P.glow ?? .06; } if (P.fade) { o.material = o.material.clone(); o.material.transparent = true; mats.push(o.material); } } });
           const bb = () => { const b = new THREE.Box3(); m.updateMatrixWorld(true); m.traverse(o => o.isBone && b.expandByPoint(o.getWorldPosition(V()))); return b; };   // by its bones (a skinned mesh's own box is not where it is drawn)
           const b = bb(); m.scale.multiplyScalar(len / Math.max(b.max.x - b.min.x, b.max.z - b.min.z)); m.position.y = -bb().min.y; f.group.add(m);
           mx = new THREE.AnimationMixer(m); acts = Object.fromEntries(['Idle', 'Walk', 'Gallop', 'Attack'].map(n => [n, mx.clipAction(g.animations.find(a => a.name === n))]));
@@ -2275,6 +2275,7 @@ export function initScene(el, api) {
       },
       tick(dt, e) {
         mx?.update(dt);
+        if (mats.length) { const f = Math.min(1, (time - born) / P.fade); for (const m of mats) { m.opacity = f; m.emissive.set(f < 1 ? P.rim : P.spirit); m.emissiveIntensity = f < 1 ? (1 - f) * 1.5 : P.glow ?? .06; if (f === 1) m.transparent = false; } if (f === 1) mats = []; }   // fading in
         const v = last ? dist(e.pos, last) / dt : 0; last = { x: e.pos.x, z: e.pos.z };
         if (time > bite) play(v > 3 ? 'Gallop' : v > .3 ? 'Walk' : 'Idle');
         if (P.wispA && Math.random() < dt * 14) fx.emit(1, { p: { x: e.pos.x, y: rnd(.35, .85), z: e.pos.z }, r: .45, v: .15, up: .5, life: .9, size: .07, c: P.wispA, c2: P.wispB, k: 2.2, drag: 1 });
@@ -2284,10 +2285,11 @@ export function initScene(el, api) {
   }
   // Summon Wolf's and Wolf Pack's wolf (WolfCompanionPlayerSummoned: WolfCompanion.ao, WolfCompanion.sm, WolfCompanionc.mat):
   // its fur's colour (the middle of its texture 79 / 68 / 62, its lightest 5% 149 / 144 / 143), 1.2 m long (its mesh is
-  // 225 units long at its 108% size, the Azmerian Wolf's 317 at 1.6 m), fading in (wolf_fadein.epk). note: the fade
-  // is a faint puff of dust here
-  const WOLFC = { fur: 0x4f443e, light: 0x95908f, spirit: 0 };
-  const wolfIn = p => fx.emit(12, { p: { x: p.x, y: .3, z: p.z }, r: .5, v: .4, up: .6, life: .7, size: .4, grow: 1.5, c: 0x6a625e, smoke: true, a: .35, drag: 1 });
+  // 225 units long at its 108% size, the Azmerian Wolf's 317 at 1.6 m), fading in over 0.65 s (WolfCompanion.ao summon_01:
+  // wolf_fadein.epk, its body dissolving in through noise, lit pale at its rim, wolf_fadein.mat 1.31 / 1.41 / 1.5).
+  // note: the dissolve drawn as its body's opacity rising and its rim's light fading
+  const WOLFC = { fur: 0x4f443e, light: 0x95908f, spirit: 0, fade: .65, rim: 0xdff0ff };
+  const wolfIn = () => {};
   // Summon Infernal Hound's look (HellhoundPlayerSummoned: HellhoundDemon.sm, HellhoundDemonSkillc.mat; Infernalist's
   // hellhound emerge_ground.pet and scorching.epk): a dark violet-grey hound (its skin's mean 54 / 47 / 54, its lightest 5%
   // 102 / 99 / 111) glowing orange through its cracks (its glow texture 157 / 54 / 21 times 5), 1.05 m long (its mesh 201
@@ -10340,7 +10342,10 @@ export function initScene(el, api) {
         if (per.hit && st.cast_lightning_spell_on_hit_gain_X_centienergy_per_monster_power_on_hit) { per.melee_hit = per.hit; delete per.hit; }   // Thundergod's Wrath: on Melee Hit (its text)
         if (T.per) gainEnergy(T, 0);   // its maximum from the start (the buff shows its Energy as a % of it)
       }
-      else if (S.kind === 'minion' && !['skill_raging_spirits_max_per_action', 'max_azmerian_swarms', 'maximum_corpse_beetles_allowed', 'base_number_of_verisium_runes_allowed', 'ravenous_swarm_maximum_swarm_count', 'tangmazu_raven_added_to_your_flock_every_x_power_of_enemies_killed'].some(k => S.dmg?.stats?.[k])) for (let i = 0; i < (k === 'Rhoa Mount' || k === 'Spectre: {0}' || k === 'Soul Crystal: {0}' || k === 'Companion: {0}' || S.dmg.cmd ? 1 : S.dmg.stats?.skill_wolf_pack_size || S.dmg.stats?.skill_hyena_cackle_size || S.dmg.stats?.skill_desired_amount_override || 2); i++) T.objs.push(minion(S, { x: pp.x + rnd(-1.5, 1.5), z: pp.z + rnd(-1.5, 1.5) }, Infinity, minionOpts(S)));
+      else if (S.kind === 'minion' && !['skill_raging_spirits_max_per_action', 'max_azmerian_swarms', 'maximum_corpse_beetles_allowed', 'base_number_of_verisium_runes_allowed', 'ravenous_swarm_maximum_swarm_count', 'tangmazu_raven_added_to_your_flock_every_x_power_of_enemies_killed'].some(k => S.dmg?.stats?.[k])) for (let i = 0; i < (k === 'Rhoa Mount' || k === 'Spectre: {0}' || k === 'Soul Crystal: {0}' || k === 'Companion: {0}' || S.dmg.cmd ? 1 : S.dmg.stats?.skill_wolf_pack_size || S.dmg.stats?.skill_hyena_cackle_size || S.dmg.stats?.skill_desired_amount_override || 2); i++) {
+        const add = () => T.objs.push(minion(S, { x: pp.x + rnd(-1.5, 1.5), z: pp.z + rnd(-1.5, 1.5) }, Infinity, minionOpts(S))), gap = (S.dmg.stats?.skill_minion_summon_delay_interval_ms || 0) / 1000;
+        if (gap) later(i * gap, () => tog[k] === T && add()); else add();   // Wolf Pack's, Cackling Companions' pack: one every its interval
+      }
       // (Alchemist's Boon, Align Fate: nothing on you while they are on, as the game's: only what they do, fx.boon, visage)
       else if (k === 'Spiraling Conspiracy') { T.ravPer = S.dmg.stats.tangmazu_raven_added_to_your_flock_every_x_power_of_enemies_killed; T.objs.push(scFlock(S)); }
       else if (S.kind === 'herald');   // their look: their weapons' embers, blood, frost, venom and sparks (hoaBurst, hobBurst, hoiBurst, hpSpread, hotBolt); the Royal Queen's buff (atziri_herald) has none, only Herald of Blood's explosion
@@ -12612,7 +12617,7 @@ export function initScene(el, api) {
   // recovery) casts one of your Spells (by hand, not channelled, without a cooldown) at the nearest enemy; casting that
   // Spell yourself before the next visage Empowers it for its more damage (use)
   const NOMARK = new Set(["Wildwood's Gifts", 'Sorcery Ward', 'Overwhelming Presence', "Queen's Procession", 'Raging Spirits', "Alchemist's Boon", 'Align Fate', 'Archmage', 'Arctic Armour', 'Attrition', 'Azmerian Swarms', 'Barkskin', 'Berserk', 'Black Powder Blitz', 'Blasphemy', 'Blink', 'Blood Boil', 'Called Shots', 'Charge Regulation', 'Combat Frenzy', 'Convalescence', 'Crackling Palm', 'Defiance Banner', 'Dread Banner', 'Elemental Conflux', 'Eternal Rage', 'Explosive Transmutation', 'Iron Ward', 'Plague Bearer', 'Virtuous Barrier']);   // persistent skills with nothing of theirs on you in the game (K.toggle; Elemental Conflux: its element's burst, confluxLook)
-  const SILENT = new Set(["Wildwood's Gifts", 'Supporting Fire', 'Spiraling Conspiracy', 'Attrition', 'Azmerian Swarms', 'Azmerian Wolf', 'Summon Infernal Hound', 'Barkskin', 'Berserk', 'Eternal Rage', 'Explosive Transmutation', 'Cackling Companions', 'Called Shots', 'Elemental Conflux', 'Sorcery Ward', 'Spectre: {0}']);   // persistent skills with no flash of theirs as they are turned on (K.toggle; Elemental Conflux: its element's burst, confluxLook; Sorcery Ward: its buff, aegis_primal, has no effect on you, only its icon)
+  const SILENT = new Set(["Wildwood's Gifts", 'Supporting Fire', 'Spiraling Conspiracy', 'Attrition', 'Azmerian Swarms', 'Azmerian Wolf', 'Wolf Pack', 'Summon Infernal Hound', 'Barkskin', 'Berserk', 'Eternal Rage', 'Explosive Transmutation', 'Cackling Companions', 'Called Shots', 'Elemental Conflux', 'Sorcery Ward', 'Spectre: {0}']);   // persistent skills with no flash of theirs as they are turned on (K.toggle; Elemental Conflux: its element's burst, confluxLook; Sorcery Ward: its buff, aegis_primal, has no effect on you, only its icon)
   // Animus Splinters' cost: Runic Ward, its share of the total base costs of the skills socketed in it
   // (meta_skill_base_costs_equals_%...; its CostTypes: Ward). note: those skills' costs as the build has them
   const SPLINTER = 0x58c8ff, splinterCost = S => (S.dmg?.stats?.['meta_skill_base_costs_equals_%_total_base_costs_from_all_socketed_skills'] ?? 100) / 100
