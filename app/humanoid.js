@@ -183,6 +183,7 @@ const HOLD = Object.fromEntries(Object.entries({
   full: { ...STAND, pos: [0, .02, 0], spine: [-6, 0, 0], chest: [-8, 0, 0], head: [-16, 0, 0], shR: [150, 16, 0], elR: 40, shL: [150, 16, 0], elL: 40 },
   drawn: DRAWN,
   air: { pos: [0, 0, 0], body: [10, 0, 0], spine: [-6, 0, 0], chest: [-8, 0, 0], shR: [156, 6, 0], elR: 60, haR: [-20, 0, 0], shL: [150, 6, 0], elL: 60, hipL: [58, 6, 0], knL: 92, hipR: [8, 6, 0], knR: 70 },
+  block: { shL: [70, 10, 40], elL: 90 },   // the shield arm: the forearm upright, the shield strapped to it standing in front (the pack holds its shield in the hand)
   dash: { ...LUNGE, pos: [0, -.16, .2], body: [22, 0, 0], spine: [8, 0, 0], chest: [6, 16, 0], head: [-24, -12, 0], shR: [-30, 20, 0], elR: 50, haR: [40, 0, 0], shL: [60, 0, 60], elL: 80 },
 }).map(([k, p]) => [k, pose({ ...STAND, ...p })]));
 const FREE_HAND = new Set(['castPoint', 'castNova', 'castLow', 'shout', 'punch', 'throw', 'gouge']);   // the second hand leaves the weapon
@@ -200,6 +201,7 @@ const MOVES = {
   punch: [['Unarmed_Melee_Attack_Punch_A', .4], ['Unarmed_Melee_Attack_Punch_B', .43]], fire: [['2H_Ranged_Shooting', .28]], throw: [['Throw', .68]],
   castFwd: [['Spellcast_Shoot', .12]], castPoint: [['Spellcast_Raise', .3]], castSelf: [['Spellcast_Raise', .3]], castLow: [['Spellcast_Raise', .3]],
   castNova: [['Spellcast_Long', .15]], shout: [['Cheer', .1]], gouge: [['Melee_Dualwield_Attack_Slice', .33]],
+  block: [['Melee_Blocking', .5]],   // held: the shield up
 };
 const RAISE = ['Ranged_Magic_Raise', .67];   // a charge without a bow: the hand raised by this second as it fills
 // standing still: the pack's waiting move of each family, over its stance (the rest: Idle_A)
@@ -217,10 +219,11 @@ fetch('models/moves.json').then(r => r.json()).then(j => { moves = j; console.as
 const SPELL = { Projectile: 'castFwd', 'Chaining bolt': 'castFwd', Line: 'castFwd', Cone: 'castFwd', Nova: 'castNova', Warcry: 'shout', Buff: 'castSelf',
   'Persistent buff': 'castSelf', Herald: 'castSelf', Aura: 'castSelf', 'Meta trigger': 'castSelf', Minions: 'castLow', 'Minions from corpses': 'castLow',
   Totem: 'castLow', Wall: 'castLow', Hazard: 'castLow' };
+const BLOCK = new Set(['parry', 'shield', 'sweep']);   // channelled behind a shield or buckler: Parry, Raise Shield, Resonating Shield
 export function clipOf(P, kind, fam) {
   const L = KIND[kind] || '';
   if (L === 'Travel') return null;
-  if (P.channel && !P.stages) return P.attack && fam !== 'bow' && fam !== 'crossbow' ? 'press' : P.attack ? (fam === 'bow' ? 'drawn' : 'fire') : 'channel';
+  if (P.channel && !P.stages) return P.attack && fam !== 'bow' && fam !== 'crossbow' ? (BLOCK.has(kind) ? 'block' : 'press') : P.attack ? (fam === 'bow' ? 'drawn' : 'fire') : 'channel';
   if (!P.attack || SPELL[L] && L !== 'Projectile' && L !== 'Cone') return SPELL[L] || 'castPoint';
   if (fam === 'bow') return L === 'Falls on the cursor' ? 'shootUp' : 'shoot';
   if (fam === 'crossbow') return 'fire';
@@ -446,7 +449,9 @@ export function makeHumanoid(fx) {
   let time = 0, phase = 0, runW = 0, fullW = 0, rollT = null, act = null, flinch = 0, down = 0, wasLeap = false, energy = 0, holdW = 0, turn = 0;
   const w1 = new THREE.Vector3();
   // a clip from its start, with the move it plays
-  const begin = (name, dur, at) => { const M = moves && (MOVES[name + (TWO_HANDS[fam] ? 2 : '')] || MOVES[name]), [m, from] = M ? M[turn++ % M.length] : []; act = { name, t: 0, dur: Math.max(.12, dur), m: moves?.clips[m], from, at }; };
+  const begin = (name, dur, at) => {
+    if (act && act.name === name && HOLD[name] && act.m) { act.t = Math.min(act.t, .1); return; }   // a held pose used again (Resonating Shield's beats) goes on, not from its start
+    const M = moves && (MOVES[name + (TWO_HANDS[fam] ? 2 : '')] || MOVES[name]), [m, from] = M ? M[turn++ % M.length] : []; act = { name, t: 0, dur: Math.max(.12, dur), m: moves?.clips[m], from, at }; };
   setLook();
   return {
     group: root,
@@ -502,8 +507,10 @@ export function makeHumanoid(fx) {
         const C = CLIPS[act.name], k = act.t / act.dur;
         holdW += ((s.hold ? 1 : 0) - holdW) * Math.min(1, dt * 12);
         if (!C) {   // a held pose: while its uses keep coming
-          tmp.set(HOLD[act.name]); tmp[JI.shR] += Math.sin(time * 31) * .02; tmp[JI.chest + 1] += Math.sin(time * 23) * .015;
-          upper = 1 - smooth((act.t - .25) / .25); if (act.t > .5) act = null;
+          tmp.set(act.name === 'block' ? stance : HOLD[act.name]); if (act.name === 'block') for (const i of LEFT) tmp[i] = HOLD.block[i];
+          const keep = act.name !== 'channel' && s.hold;   // a held attack stays still while its key is held; a spell's channel fades
+          if (!keep) { tmp[JI.shR] += Math.sin(time * 31) * .02; tmp[JI.chest + 1] += Math.sin(time * 23) * .015; }
+          upper = keep ? 1 : 1 - smooth((act.t - .25) / .25); if (act.t > .5 && !keep) act = null;
         } else {
           sample(C, Math.min(1, k), tmp);
           blow = TRAIL.has(act.name) && fam !== 'unarmed';
@@ -536,7 +543,7 @@ export function makeHumanoid(fx) {
       if (rig) drive(dt, down > 0 ? rig.death : rollT != null ? rig.roll : rig.jog, down > 0 ? Math.min(down * 1.3, 1.3) : rollT != null ? ROLL[0] + rollT / ROLL_TIME * (ROLL[1] - ROLL[0]) : ((phase / TAU + JOG0) % 1) * rig.jog.dur, fullW, Math.max(fullW, runW));
       const iw = (1 - runW) * (1 - fullW) * (1 - upper);
       if (moves && iw > .001 && !ride) { const m = moves.clips[IDLE[fam] || 'Idle_A']; over(m, time % ((m.p.length / 3 - 1) / moves.fps), iw, fam === 'unarmed' ? 0 : iw, arm); }
-      if (act?.m && upper > 0) { const D = (act.m.p.length / 3 - 1) / moves.fps, w = Math.min(1, act.t / .05), k = act.t / act.dur, at = act.at || 0; over(act.m, (CLIPS[act.name] ? at && k < at ? act.from * k / at : act.from + (k - at) * D : act.from) % D, upper * w, lower * w); }   // at: the share of the use its blow lands on, the move's start played till then
+      if (act?.m && upper > 0) { const D = (act.m.p.length / 3 - 1) / moves.fps, w = Math.min(1, act.t / .05), k = act.t / act.dur, at = act.at || 0; over(act.m, (CLIPS[act.name] ? at && k < at ? act.from * k / at : act.from + (k - at) * D : act.from) % D, upper * w, lower * w, act.name === 'block' && ['shL', 'elL', 'haL', ...fam === 'spear' ? arm : []]); }   // at: the share of the use its blow lands on, the move's start played till then
       if (s.leap != null && moves) { const [m, a0, a1] = JUMP[s.slam ? 'chop' : 'hop']; over(moves.clips[m], a0 + (a1 - a0) * s.leap, 1, 1, !s.slam && arm); }
       if (landing && (act || s.moving && landing.t > landing.t0 + .2 || s.leap != null ||   // a step taken as it lands (the scene's last frame of travel) is not a walk
          (landing.t += dt) >= landing.end)) landing = null;

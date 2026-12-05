@@ -15,6 +15,7 @@
 #   Rig_Medium_CombatRanged.glb: Ranged_Bow_Idle   Rig_Medium_MovementAdvanced.glb: Dodge_Forward
 #   Rig_Medium_CombatMelee.glb: Melee_1H_Attack_Jump_Chop   Rig_Medium_MovementBasic.glb: Jump_Full_Short
 #   Rig_Medium_CombatRanged.glb: Ranged_Magic_Raise
+#   Rig_Medium_CombatMelee.glb: Melee_Blocking
 import sys, os, json, struct, math
 src, dst, want = sys.argv[1], sys.argv[2], sys.argv[3:]
 d = open(src, 'rb').read()
