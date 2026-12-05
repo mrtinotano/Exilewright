@@ -176,6 +176,8 @@ exclusiva). El resultado se muestra en una ventana pequeña junto al puntero.
 - Sin una habilidad en la build, solo se juzgan las defensas y el daño propio del arma. Los modificadores que el planificador no
   calcula se enumeran como no contados.
 
+<p align="center"><img src="../site/media/compare.png" width="440" alt="La ventana del comparador: un casco frente al que lleva el personaje"></p>
+
 **Comprobación de precios**: mantén el puntero sobre un objeto y pulsa el atajo (Ctrl+D salvo que lo cambies).
 - La aplicación envía al juego un Ctrl+C y busca en la web de comercio oficial objetos como el tuyo, igual que Exiled Exchange 2:
   el mismo único, el mismo tipo de arma o armadura, o la misma base, con sus modificadores y su daño o
@@ -187,6 +189,8 @@ exclusiva). El resultado se muestra en una ventana pequeña junto al puntero.
   calidad; grado y lo que da la piedra guía).
 - **Búsqueda exhaustiva** (Ajustes): cuando no se encuentra nada, baja por sí sola el mínimo de cada línea, o deja una línea
   fuera, para encontrar los anuncios más cercanos.
+
+<p align="center"><img src="../site/media/price.png" width="478" alt="La ventana de comprobación de precios: por cuánto se ofrece un objeto único en la web de comercio"></p>
 
 **Con mando**: elige el objeto con el mando, deja el puntero del ratón sobre ningún objeto y pulsa Ctrl+C o el
 atajo en el teclado. La ventana se muestra entonces en el centro de la parte superior de la pantalla.

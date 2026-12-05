@@ -176,6 +176,8 @@ exclusiva). O resultado aparece em uma janela pequena ao lado do ponteiro.
 - Sem uma habilidade na build, só as defesas e o dano da própria arma são avaliados. Os modificadores que o planejador não
   calcula aparecem listados como não contados.
 
+<p align="center"><img src="../site/media/compare.png" width="440" alt="A janela de comparação: um elmo contra o que o personagem usa"></p>
+
 **Verificação de preço**: segure o ponteiro sobre um item e pressione o atalho (Ctrl+D, a menos que você o mude).
 - O aplicativo envia ao jogo um Ctrl+C e busca no site oficial de comércio itens parecidos com o seu, como o Exiled Exchange 2
   faz: o mesmo único, o mesmo tipo de arma ou armadura, ou a mesma base, com seus modificadores e seu dano ou
@@ -187,6 +189,8 @@ exclusiva). O resultado aparece em uma janela pequena ao lado do ponteiro.
   qualidade; nível e o que a Pedra-guia dá).
 - **Busca exaustiva** (Configurações): quando nada é encontrado, ele reduz sozinho o mínimo de cada linha, ou deixa uma linha
   de fora, para achar os anúncios mais próximos.
+
+<p align="center"><img src="../site/media/price.png" width="478" alt="A janela de verificação de preço: por quanto um item único está anunciado no site de comércio"></p>
 
 **Com um controle**: escolha o item com o controle, deixe o ponteiro do mouse sobre nenhum item e pressione Ctrl+C ou o
 atalho no teclado. A janela então aparece no meio superior da tela.

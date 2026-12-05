@@ -176,6 +176,8 @@ screen). The result shows in a small window next to the pointer.
 - Without a skill in the build, only defences and the weapon's own damage are judged. Modifiers the planner does not
   calculate are listed as not counted.
 
+<p align="center"><img src="site/media/compare.png" width="440" alt="The comparison window: a helmet against the one the character wears"></p>
+
 **Price check**: hold the pointer over an item and press the shortcut (Ctrl+D unless you change it).
 - The app sends the game one Ctrl+C and searches the official trade site for items like yours, as Exiled Exchange 2
   does: the same unique, the same kind of weapon or armour, or the same base, with its modifiers and its damage or
@@ -187,6 +189,8 @@ screen). The result shows in a small window next to the pointer.
   quality; tier and what the waystone gives).
 - **Thorough search** (Settings): when nothing is found, it lowers each line's minimum on its own, or leaves one line
   out, to find the nearest listings.
+
+<p align="center"><img src="site/media/price.png" width="478" alt="The price check window: what a unique item is listed for on the trade site"></p>
 
 **With a controller**: pick the item with the controller, keep the mouse pointer over no item and press Ctrl+C or the
 shortcut on the keyboard. The window then shows at the top middle of the screen.

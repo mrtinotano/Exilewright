@@ -175,6 +175,8 @@ exclusif). Le résultat apparaît dans une petite fenêtre à côté du pointeur
 - Sans aptitude dans le build, seules les défenses et les dégâts propres de l'arme sont évalués. Les modificateurs que le planificateur ne
   calcule pas sont listés comme non comptés.
 
+<p align="center"><img src="../site/media/compare.png" width="440" alt="La fenêtre du comparateur : un casque face à celui que porte le personnage"></p>
+
 **Vérification des prix** : placez le pointeur sur un objet et appuyez sur le raccourci (Ctrl+D sauf si vous le changez).
 - L'application envoie un Ctrl+C au jeu et cherche sur le site d'échange officiel des objets comme le vôtre, à la manière d'Exiled Exchange 2 :
   le même unique, le même type d'arme ou d'armure, ou la même base, avec ses modificateurs et ses dégâts ou ses
@@ -186,6 +188,8 @@ exclusif). Le résultat apparaît dans une petite fenêtre à côté du pointeur
   qualité ; palier et ce qu'apporte la pierre de téléportation).
 - **Recherche approfondie** (Paramètres) : quand rien n'est trouvé, elle abaisse d'elle-même le minimum de chaque ligne, ou écarte une
   ligne, pour trouver les annonces les plus proches.
+
+<p align="center"><img src="../site/media/price.png" width="478" alt="La fenêtre de vérification des prix : à quel prix un objet unique est proposé sur le site d'échange"></p>
 
 **Avec une manette** : choisissez l'objet avec la manette, ne laissez le pointeur de la souris sur aucun objet et appuyez sur Ctrl+C ou sur le
 raccourci au clavier. La fenêtre s'affiche alors en haut au centre de l'écran.

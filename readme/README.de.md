@@ -176,6 +176,8 @@ nichts gezeichnet). Das Ergebnis erscheint in einem kleinen Fenster neben dem Ma
 - Ohne Fertigkeit im Build werden nur Verteidigung und der eigene Schaden der Waffe bewertet. Modifikatoren, die der Planer nicht
   berechnet, werden als nicht gezählt aufgeführt.
 
+<p align="center"><img src="../site/media/compare.png" width="440" alt="Das Vergleichsfenster: ein Helm gegen den, den der Charakter trägt"></p>
+
 **Preisprüfung**: Halte den Mauszeiger über einen Gegenstand und drücke die Tastenkombination (Strg+D, sofern du sie nicht änderst).
 - Die App sendet dem Spiel ein Strg+C und durchsucht die offizielle Handelsseite nach Gegenständen wie deinem, so wie Exiled Exchange 2
   es tut: dasselbe Unikat, dieselbe Art Waffe oder Rüstung oder dieselbe Basis, mit ihren Modifikatoren und ihrem Schaden oder ihren
@@ -187,6 +189,8 @@ nichts gezeichnet). Das Ergebnis erscheint in einem kleinen Fenster neben dem Ma
   Qualität; Stufe und was der Wegstein gibt).
 - **Gründliche Suche** (Einstellungen): Wenn nichts gefunden wird, senkt sie das Minimum jeder Zeile selbstständig oder lässt eine Zeile
   weg, um die nächstliegenden Angebote zu finden.
+
+<p align="center"><img src="../site/media/price.png" width="478" alt="Das Fenster der Preisprüfung: zu welchem Preis ein einzigartiger Gegenstand auf der offiziellen Handelsseite angeboten wird"></p>
 
 **Mit einem Controller**: Wähle den Gegenstand mit dem Controller, lass den Mauszeiger über keinem Gegenstand und drücke Strg+C oder die
 Tastenkombination auf der Tastatur. Das Fenster erscheint dann oben in der Mitte des Bildschirms.
