@@ -1886,7 +1886,33 @@ export function initScene(el, api) {
   }
   // Wing Blast, Boneshatter: its hit Heavy Stuns an enemy Primed for it (keywords.json PrimedStun), which releases its
   // shockwave (its part; more from a Unique enemy); Wing Blast's has its chance to grant you a Power Charge.
-  // note: Wing Blast's knockback and leap back are not simulated
+  // Wing Blast's look (wyvern_wingblast: wingblast_01.pet; its tutorial video): its wingbeat a warm blast of wind down its
+  // cone for 0.725-1 s (windBlast emissive 32 / 25.9 / 22.4), dust rolling off it for 1-1.5 s (cone_Dust, albedo 0.17)
+  // and orange sparks for 0.3-4 s (druidSparks LUT 4 / 1.67 / 1.36); you leap back as it blasts. Its shockwave
+  // (heavyStun_Phys.pet) two rings for 0.3 s and 0.2 s round a sphere for 0.35 s (coreBlast 1 / 0.67 / 0.38, windBlow
+  // 3 / 2.3 / 1.65). note: the leap's distance (1.5 m over 0.3 s) is measured from its video, the data has none (its
+  // wing_blast_cone_pullback_% is not simulated); its lines of wind grey as Wind Blast's trails; the wyvern you shift
+  // into is not drawn; the counts and sizes are the scene's
+  const WGB = { blast: 0xffe8da, trail: 0x6c6965, dust: 0x8a847c, spark: 0xffad9d, core: 0xffd6a5, blow: 0xffe3c4, leap: 1.5, time: .3 };
+  function wgbGust(c, dx, dz, R, half) {
+    const a0 = Math.atan2(dx, dz);
+    fx.sector(c, dx, dz, R, half, WGB.blast, .8, { grow: true, a: .08 });
+    for (let i = 0; i < 16; i++) later(rnd(.2), () => {   // the wind down its cone
+      const a = a0 + rnd(-half, half) * .9, sx = Math.sin(a), sz = Math.cos(a), r0 = rnd(.3, 1.2), y = rnd(.3, 1.4);
+      fx.streak(V(c.x + sx * r0, y, c.z + sz * r0), V(c.x + sx * R, y * .6, c.z + sz * R), WGB.trail, rnd(.3, .6), .008, rnd(1, 2));
+    });
+    for (let i = 0; i < 10; i++) { const a = a0 + rnd(-half, half), sx = Math.sin(a), sz = Math.cos(a); fx.emit(2, { p: { x: c.x + sx, y: .2, z: c.z + sz }, r: .2, dir: V(sx * R * 1.2, .2, sz * R * 1.2), v: .5, life: rnd(1, 1.5), size: .5, grow: 2.4, c: WGB.dust, smoke: true, a: .5, drag: 1.6 }); }
+    for (let i = 0; i < 12; i++) { const a = a0 + rnd(-half, half), sx = Math.sin(a), sz = Math.cos(a); fx.emit(2, { p: { x: c.x + sx, y: 1, z: c.z + sz }, r: .2, dir: V(sx * R * 1.6, 1, sz * R * 1.6), v: 1, life: rnd(.6, 2), size: .09, c: WGB.spark, c2: 'white', k: 2.6, g: 5, drag: 1 }); }
+    shake = Math.max(shake, .25);
+  }
+  function wgbLeap(dx, dz) {
+    const n = 6;
+    for (let i = 1; i <= n; i++) later(i * WGB.time / n, () => { pp.x -= dx * WGB.leap / n; pp.z -= dz * WGB.leap / n; });
+  }
+  function wgbStun(c, R) {
+    const at = { x: c.x, y: .6, z: c.z };
+    fx.ring(c, .3, R, WGB.blow, .3, { a: .8 }); fx.ring(c, .2, R * .7, WGB.core, .2, { a: .8 }); fx.ball(at, R * .5, WGB.core, .35, 1.6); fx.glow(at, R, WGB.core, .3, 2.6);
+  }
   const SHOCKWAVE = { 'Wing Blast': ['WingBlastStunExplosionPlayer', 'wing_blast_shockwave_damage_+%_final_if_created_from_unique'], Boneshatter: ['BoneshatterShockwavePlayer', 'boneshatter_damage_+%_final_if_created_from_unique'] };
   // Boneshatter's look: its weapon surging with warm energy as it strikes (heavy_strike_SB: heavy_strike_charge
   // vibrationEnergy 15 / 8 / 3, 0.4 s); its shockwave (TraumaStrikeShockwave: supports/aftershock physical_aftershock) a
@@ -1909,7 +1935,7 @@ export function initScene(el, api) {
     if ((d.bar.stun || 0) < PRIMED[d.stat.rarity]) return;
     const [id, uq] = SHOCKWAVE[S.name], st = S.dmg.stats, X = partOf(S, id), c = { x: d.pos.x, z: d.pos.z };
     d.bar.stun = 0; d.lock.stun = GC.HeavyStunModifierDuration; inflict(d, 'stun', S, 1, null, { dur: DUR.stun });
-    if (X) { const Y = { ...X, mult: S.mult * uniqueMore(d, X.dmg.stats[uq]), src: 'shockwave' }; if (S.name === 'Boneshatter') { bsBlast(c, X.A); area(c, X.A, Y); } else { fx.ring(c, .3, X.A, 'white', .35); boom(c, X.A, Y); } }
+    if (X) { const Y = { ...X, mult: S.mult * uniqueMore(d, X.dmg.stats[uq]), src: 'shockwave' }; if (S.name === 'Boneshatter') { bsBlast(c, X.A); area(c, X.A, Y); } else { wgbStun(c, X.A); area(c, X.A, Y); } }
     if (Math.random() * 100 < st['wing_blast_chance_to_gain_power_charge_on_stun_%']) gainCharge('power', S.label);
   }
   // Repulsion: its curse inflicts its Fragility; a hit of yours on the cursed enemy removes it for an explosion there
@@ -10720,12 +10746,14 @@ export function initScene(el, api) {
       const half = coneHalf(S), R = S.R || meleeR(S), c = S.from, a0 = Math.atan2(S.dz, S.dx), ch = S.P.channel;
       if (S.dmg?.stats?.incinerate_maximum_fuel) incLook(S, R, half);
       else if (S.name === 'Wind Blast') wbGust(c, S.dx, S.dz, R);
+      else if (S.name === 'Wing Blast') wgbGust(c, S.dx, S.dz, R, half);
       else {
         if (!S.own) fx.sector(c, S.dx, S.dz, R, half, S.el, ch ? .22 : .35, { grow: !ch, a: ch ? .2 : .7 });   // own: the skill draws its own look
         if (!S.own) fx.emit(ch ? 7 : 24, { p: { x: c.x + S.dx * .8, y: 1, z: c.z + S.dz * .8 }, dir: V(S.dx * R * 2.2, .2, S.dz * R * 2.2), v: R * half * 1.1, life: .42, size: .32, c: S.el, c2: 'white', drag: .9 });
         if (ch) fx.emit(36, { p: { x: c.x + S.dx * .6, y: 1, z: c.z + S.dz * .6 }, r: .1, dir: V(S.dx * R * 1.7, .3, S.dz * R * 1.7), v: R * half * 1.3, life: .5, size: .2, grow: 4, k: 1.6, c: S.el, c2: S.el === 'fire' ? 'ember' : 'white', drag: .8 });   // a jet widening from the hand
       }
-      for (const d of inside(c, R)) if (inCone(c, a0, half, d.pos) && hit(d, S)) { if (S.parries) d.parried = S.parries; if (S.name === 'Wind Blast') wbPush(c, d, S.dmg.stats); }
+      for (const d of inside(c, R)) if (inCone(c, a0, half, d.pos) && hit(d, S)) { if (S.parries) d.parried = S.parries; if (S.name === 'Wind Blast' || S.name === 'Wing Blast') wbPush(c, d, S.dmg.stats); }
+      if (S.name === 'Wing Blast' && !S.src) wgbLeap(S.dx, S.dz);
       touch({ x: c.x + S.dx * R * .55, z: c.z + S.dz * R * .55 }, R * .5, S);
       // Incinerate's Fire Infusion: Ignited Ground in front of you as its channelling starts (its ground part)
       const X = S.fresh && S.infs?.includes('fire') && infPart(S, 'fire');
