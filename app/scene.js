@@ -15989,15 +15989,15 @@ export function initScene(el, api) {
     const look = bearLook(), cd = { roar: 0, leap: 0, slam: 0 }, sk = n => monSkill('CompanionBear' + n), R = n => sk(n).sets[0].const.active_skill_base_area_of_effect_radius / 10, ready = k => time >= cd[k];
     return { look, get reach() { return ready('leap') ? WBS.leap : WBS.maul; },
       bomb(e, d, MX) {
-        const k = dist(e.pos, d.pos), go = (key, n, len = sk(n).cast) => { cd[key] = time + sk(n).cooldown; e.holdT = time + len; look.act(key, len); return len; };
+        const k = dist(e.pos, d.pos), far = k > WBS.maul + .01, go = (key, n) => { const len = sk(n).cast; cd[key] = time + sk(n).cooldown; e.holdT = time + len; look.act(key, len); return len; };
         if (ready('roar')) { later(WBS.roarAt, () => { if (e.dead) return; wbsRoar(e.pos, R('Warcry')); for (const t of inside(e.pos, R('Warcry'))) t.intim = Math.max(t.intim || 0, time + WBS.intim); }); return go('roar', 'Warcry'); }
-        if (k > WBS.maul + .01 && ready('leap')) {
+        if (far && ready('leap')) {
           const a = { x: e.pos.x, z: e.pos.z }, to = { x: d.pos.x - (d.pos.x - a.x) / k * WBS.ahead, z: d.pos.z - (d.pos.z - a.z) / k * WBS.ahead };
           thing(new THREE.Group(), WBS.land, { tick: (dt, x) => { const f = Math.min(1, Math.max(0, (x.s - WBS.up) / (WBS.land - WBS.up))); e.pos.x = a.x + (to.x - a.x) * f; e.pos.z = a.z + (to.z - a.z) * f; e.air = Math.sin(f * Math.PI) * WBS.jump; } });
           later(WBS.land, () => { e.air = 0; if (e.dead) return; e.pos.x = to.x; e.pos.z = to.z; const c = { x: d.pos.x, z: d.pos.z }; wbsSlam(c, R('Leap')); for (const t of inside(c, R('Leap'))) { hit(t, MX); if (!t.dead) inflict(t, 'maim', MX, 1, null, { dur: MAIM.time }); } });
           return go('leap', 'Leap');
         }
-        if (k > WBS.maul + .01) return 0;
+        if (far) return 0;
         if (ready('slam')) {
           later(WBS.slamAt, () => { if (e.dead) return; const y = e.fig.group.rotation.y, c = { x: e.pos.x + Math.sin(y) * WBS.ahead, z: e.pos.z + Math.cos(y) * WBS.ahead }; let n = 0;
             wbsSlam(c, R('Slam')); for (const t of inside(c, R('Slam'))) { const l0 = t.life; hit(t, MX); n += Math.max(0, l0 - t.life); }
