@@ -381,8 +381,8 @@ export function initScene(el, api) {
   function wipe() { dummies.forEach(d => d.fig.dispose()); dummies = []; hudT = 0; keepDungeon(); }
   // ---------- your dungeon: the walls you draw (a drag on the ground) and the enemies you place, kept in the page's storage.
   // A wall stops you, the enemies and projectiles. note: its size and look are the scene's; areas, beams, chains, leaps and
-  // dashes go through it, and enemies walk into it rather than round it
-  const WALL = { w: .6, h: 2.4 }, DKEY = 'poe2scene:dungeon', wallMat = new THREE.MeshStandardMaterial({ color: 0x6b6258, roughness: .95 }), wallBox = new THREE.BoxGeometry(1, 1, 1);
+  // dashes go through it (no line of sight: the game's rule for them is not checked); enemies go round it (roundWalls)
+  const WALL = { w: .6, h: 2.4 }, DKEY = 'poe2scene:dungeon', wallMat = new THREE.MeshStandardMaterial({ color: 0x6b6258, roughness: .95 }), wallBox = new THREE.BoxGeometry(1, 1, 1), wallFade = Object.assign(wallMat.clone(), { transparent: true, opacity: .25, depthWrite: false });   // one between the camera and you: seen through, as the game does
   let walls = [], drawing = false, drag = null, dungeonOn = false;
   function addWall(a, b) {
     const l = Math.hypot(b.x - a.x, b.z - a.z); if (l < .3 || walls.length >= 200) return;
@@ -398,6 +398,17 @@ export function initScene(el, api) {
     for (const w of walls) { const q = fromWall(p, w), min = r + WALL.w / 2; if (q.l >= min) continue;
       if (q.l < 1e-4) { const l = Math.hypot(w.b.x - w.a.x, w.b.z - w.a.z) || 1; q.x = -(w.b.z - w.a.z) / l; q.z = (w.b.x - w.a.x) / l; q.l = 1; }
       p.x += q.x / q.l * (min - q.l); p.z += q.z / q.l * (min - q.l); }
+  }
+  // where along p → q it crosses the line a → b (0 to 1), or null
+  const crossAt = (p, q, a, b) => { const rx = q.x - p.x, rz = q.z - p.z, sx = b.x - a.x, sz = b.z - a.z, d = rx * sz - rz * sx; if (Math.abs(d) < 1e-9) return null;
+    const t = ((a.x - p.x) * sz - (a.z - p.z) * sx) / d, u = ((a.x - p.x) * rz - (a.z - p.z) * rx) / d; return t >= 0 && t <= 1 && u >= 0 && u <= 1 ? t : null; };
+  // the way round your walls for a body of radius r: past the end of the first wall in the way that makes the shorter way.
+  // note: the scene's; how monsters find their way is not in the game's files
+  function roundWalls(p, to, r) {
+    let W = null, bt = 1; for (const w of walls) { const t = crossAt(p, to, w.a, w.b); if (t != null && t < bt) { bt = t; W = w; } }
+    if (!W) return to;
+    const ux = W.b.x - W.a.x, uz = W.b.z - W.a.z, l = Math.hypot(ux, uz) || 1, e = r + WALL.w, ends = [{ x: W.a.x - ux / l * e, z: W.a.z - uz / l * e }, { x: W.b.x + ux / l * e, z: W.b.z + uz / l * e }];
+    return ends.reduce((m, q) => dist(p, q) + dist(q, to) < dist(p, m) + dist(m, to) ? q : m);
   }
   const round2 = v => Math.round(v * 100) / 100;
   function keepDungeon() {
@@ -17787,7 +17798,7 @@ export function initScene(el, api) {
       return;
     }
     if (d.aggro && v > 0 && far > R * .8 && !(d.st.pin > 0) && !api.still?.()) {
-      const k = Math.min(far - R * .7, v * dt) / far; d.pos.x += (pp.x - d.pos.x) * k; d.pos.z += (pp.z - d.pos.z) * k;
+      const T = walls.length ? roundWalls(d.pos, pp, SIM.body * d.sc) : pp, l = dist(d.pos, T) || 1, k = T === pp ? Math.min(far - R * .7, v * dt) / far : Math.min(l, v * dt) / l; d.pos.x += (T.x - d.pos.x) * k; d.pos.z += (T.z - d.pos.z) * k;   // round your walls
       for (const o of dummies) {   // they do not walk into each other
         if (o === d || o.dead) continue;
         const dx = d.pos.x - o.pos.x, dz = d.pos.z - o.pos.z, l = Math.hypot(dx, dz), min = SIM.body * 2 * Math.max(d.sc, o.sc);
@@ -18148,6 +18159,7 @@ export function initScene(el, api) {
     const cp = Math.cos(camS.pitch);
     cam.position.set(camT.x + Math.sin(camS.yaw) * cp * camS.dist + rnd(-shake, shake) * .4, Math.sin(camS.pitch) * camS.dist + rnd(-shake, shake) * .4, camT.z + Math.cos(camS.yaw) * cp * camS.dist);
     cam.lookAt(camT.x, 1, camT.z); cam.updateMatrixWorld();
+    for (const w of walls) w.m.material = crossAt(cam.position, pp, w.a, w.b) != null ? wallFade : wallMat;
     pick();
     if (padOn) {   // with the controller, the cursor is where the right stick points, else on the nearest enemy, else ahead
       const d = !P?.aim && near(pp, 20), a = P?.aim || { x: Math.sin(facing), z: Math.cos(facing) };
