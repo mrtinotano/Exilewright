@@ -2,7 +2,7 @@
 // are not something the app can read), the same whatever the build's class, holding the build's weapon, and the poses
 // it plays. Its run, its roll and its fall are the library's clips; its blows, shots, throws and casts are the moves of
 // KayKit's Adventurers and Character Animations (CC0, moves.json), played over the app's own poses, which stand for
-// what has no move (what is held or charged without a bow); standing still, the pack's waiting moves; a dash, its dodge. Purely cosmetic: scene.js decides when a skill takes effect; a clip only
+// what has no move (what is held or charged without a bow); standing still, the pack's waiting moves; a dash, its dodge; a leap, its jump. Purely cosmetic: scene.js decides when a skill takes effect; a clip only
 // shows it. In every action clip k = 0 is the moment of the use and k = 1 the wind-up right before the next one, so a
 // held skill swings into each of its uses.
 import * as THREE from 'three';
@@ -206,8 +206,10 @@ const MOVES = {
 // the pack's are planted on its shorter legs, not on the figure's.
 const IDLE = { unarmed: 'Melee_Unarmed_Idle', two: 'Melee_2H_Idle', qstaff: 'Melee_2H_Idle', crossbow: 'Melee_2H_Idle', bow: 'Ranged_Bow_Idle' };
 const OWN_ARM = { one: 1, spear: 1, wand: 1, staff: 1, crossbow: 1 };
+// a leap: the pack's jump, its time in the air (seconds) over the leap's travel, then its landing; one that lands an attack chops
+const JUMP = { chop: ['Melee_1H_Attack_Jump_Chop', .24, .7], hop: ['Jump_Full_Short', .3, .66] };
 let moves = null;
-fetch('models/moves.json').then(r => r.json()).then(j => { moves = j; console.assert([...Object.values(MOVES).flat().map(([m]) => m), ...Object.values(IDLE), 'Idle_A', 'Dodge_Forward'].every(m => j.clips[m]), 'moves.json lacks a move'); }).catch(() => {});   // without them: the poses alone
+fetch('models/moves.json').then(r => r.json()).then(j => { moves = j; console.assert([...Object.values(MOVES).flat().map(([m]) => m), ...Object.values(IDLE), 'Idle_A', 'Dodge_Forward', ...Object.values(JUMP).map(([m]) => m)].every(m => j.clips[m]), 'moves.json lacks a move'); }).catch(() => {});   // without them: the poses alone
 
 // The clip a skill plays, from its kind and tags and the family of the weapon in hand; null: a leap or a dash,
 // which shows the pose of its own movement.
@@ -329,7 +331,7 @@ export function makeHumanoid(fx) {
     const last = m.p.length / 3 - 1, f = Math.min(t * moves.fps, last), i = Math.floor(f), k = f - i, to = Math.min(i + 1, last);
     ORDER.forEach((j, n) => {
       const w = LEGS.has(j) ? lower : SHIELD_ARM[fam] && j.endsWith('L') ? upper * .3 : upper;
-      if (w < .001 || keep?.includes(j)) return;
+      if (w < .001 || keep && keep.includes(j)) return;
       q1.fromArray(m.q, (i * 16 + n) * 4).slerp(q2.fromArray(m.q, (to * 16 + n) * 4), k);
       if (!n) q1.premultiply(q2.copy(jt.body.quaternion).invert());   // the hips: as the figure stands
       jt[j].quaternion.slerp(q1, w);
@@ -439,6 +441,7 @@ export function makeHumanoid(fx) {
     sh.quaternion.slerp(q1, k); el.rotation.x += (-bend - el.rotation.x) * k;
   }
 
+  let landing = null;   // after a leap: { m, t, t0 (where it landed), end, slam }
   let time = 0, phase = 0, runW = 0, fullW = 0, rollT = null, act = null, flinch = 0, down = 0, wasLeap = false, energy = 0, holdW = 0, turn = 0;
   const w1 = new THREE.Vector3();
   // a clip from its start, with the move it plays
@@ -489,7 +492,7 @@ export function makeHumanoid(fx) {
       if (s.roll != null) { act = null; rollT ??= 0; }
       else if (s.leap != null) {
         const k = s.leap; if (k < .75) mix(tmp, HOLD.gather, HOLD.air, smooth(k / .25)); else sample(CLIPS.slam, .84 + (k - .75) / .25 * .16, tmp);
-        upper = lower = 1; act = null; wasLeap = true;
+        upper = lower = 1; act = null; wasLeap = s.slam ? 'chop' : 'hop'; landing = null;
       } else if (s.dash != null) { tmp.set(HOLD.dash); upper = lower = 1; act = null; }
       else if (s.charge != null) { mix(tmp, fam === 'bow' ? stance : HOLD.gather, fam === 'bow' ? HOLD.drawn : HOLD.full, smooth(s.charge)); upper = 1; lower = 1 - runW; act = null; energy = 1; }
       else if (act) {
@@ -507,7 +510,11 @@ export function makeHumanoid(fx) {
         }
         lower = upper * (1 - runW); free = FREE_HAND.has(act?.name);
       }
-      if (wasLeap && s.leap == null) { wasLeap = false; begin('slam', .7); }   // landed: the blow, then up again
+      if (wasLeap && s.leap == null) {   // landed: the rest of the pack's jump (the chop's blow), or without it the blow, then up again
+        const [m, , a1] = JUMP[wasLeap], c = moves?.clips[m];
+        if (c) landing = { m: c, t: a1, t0: a1, end: (c.p.length / 3 - 1) / moves.fps, slam: wasLeap === 'chop' }; else begin('slam', .7);
+        wasLeap = false;
+      }
       if (upper > 0) {
         if (SHIELD_ARM[fam] && lower < 1) mix(tmp, tmp, tgt, .7, LEFT);   // the shield arm keeps its guard
         for (let i = 0; i < N; i++) tgt[i] += (tmp[i] - tgt[i]) * (LEG[i] ? lower : upper);
@@ -528,6 +535,10 @@ export function makeHumanoid(fx) {
       const iw = (1 - runW) * (1 - fullW) * (1 - upper);
       if (moves && iw > .001 && !ride) { const m = moves.clips[IDLE[fam] || 'Idle_A']; over(m, time % ((m.p.length / 3 - 1) / moves.fps), iw, fam === 'unarmed' ? 0 : iw, OWN_ARM[fam] && ['shR', 'elR', 'haR']); }
       if (act?.m && upper > 0) { const D = (act.m.p.length / 3 - 1) / moves.fps, w = Math.min(1, act.t / .05), k = act.t / act.dur, at = act.at || 0; over(act.m, (CLIPS[act.name] ? at && k < at ? act.from * k / at : act.from + (k - at) * D : act.from) % D, upper * w, lower * w); }   // at: the share of the use its blow lands on, the move's start played till then
+      if (s.leap != null && moves) { const [m, a0, a1] = JUMP[s.slam ? 'chop' : 'hop']; over(moves.clips[m], a0 + (a1 - a0) * s.leap, 1, 1, !s.slam && OWN_ARM[fam] && ['shR', 'elR', 'haR']); }
+      if (landing && (act || s.moving && landing.t > landing.t0 + .2 || s.leap != null ||   // a step taken as it lands (the scene's last frame of travel) is not a walk
+         (landing.t += dt) >= landing.end)) landing = null;
+      if (landing) { const w = 1 - smooth((landing.t - landing.end + .25) / .25); over(landing.m, landing.t, w, w, !landing.slam && OWN_ARM[fam] && ['shR', 'elR', 'haR']); blow ||= landing.slam && fam !== 'unarmed'; }
       if (s.dash != null && moves) { const m = moves.clips.Dodge_Forward; over(m, s.dash * (m.p.length / 3 - 1) / moves.fps, 1, 1, OWN_ARM[fam] && ['shR', 'elR', 'haR']); }   // the pack's dodge, start to end over the dash
       if (fam === 'bow' && s.charge != null && moves) { const w = Math.min(1, s.charge * 8); over(moves.clips[BOW], DRAW[0] + (DRAW[1] - DRAW[0]) * s.charge, w, w * lower); }
       // the second hand on the weapon, the string hand on the bow

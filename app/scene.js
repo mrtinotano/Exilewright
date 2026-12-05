@@ -18295,7 +18295,7 @@ export function initScene(el, api) {
     cstaffBlades(dt);
     player.update(dt, { moving: moving && !move || !!move?.feet, speed: move?.feet ? dist(move.from, move.to) / move.dur : spd(),   /* a run of a skill (Stampede: move.feet) runs */
       hold: !!held, charge: charge ? fill(base(charge.i), charge.s) : null,
-      roll: move?.roll && !move.powder && !move.blink ? move.k : null, leap: move && !move.own && (move.powder || !move.roll && move.h) ? move.k : null, dash: move && !move.own && !move.roll && !move.h && !move.feet ? move.k : null });
+      roll: move?.roll && !move.powder && !move.blink ? move.k : null, leap: move && !move.own && (move.powder || !move.roll && move.h) ? move.k : null, dash: move && !move.own && !move.roll && !move.h && !move.feet ? move.k : null, slam: !!(move?.land && move.S) });   /* slam: a leap that lands an attack */
     fx.areas = !!api.areas?.(); reticle(); arena.update(dt, pp); fx.update(dt);
     if (toastT > 0 && (toastT -= dt) <= 0) toastEl.classList.remove('on');
     if ((hudT -= dt) <= 0) { hudT = .12; drawHud(); api.onLive?.(live()); player.setLook(api.look?.()); }   // the build's weapon in the figure's hands
