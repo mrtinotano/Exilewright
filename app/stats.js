@@ -1,7 +1,7 @@
 // Turns {stat_id: value} into game text using poe2_data/available/stat_texts.json (parsed from the game's .csd files).
 import { lang, fmt } from './i18n.js';
 // stat_texts.<lang>.json per translated language (written by _tool/available.py); English file as fallback
-const load = f => fetch('poe2_data/available/' + f).then(r => r.ok ? r.json() : Promise.reject());
+import { load } from './data.js';
 const index = descs => { const by = {}; for (const d of descs) for (const s of d.stats) (by[s] ||= []).push(d); return by; };
 const EN = index(await load('stat_texts.json'));
 // English text is always needed too: Path of Building and the game's item text are in English
