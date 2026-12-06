@@ -2320,8 +2320,12 @@ export function initScene(el, api) {
   const PACK = { fur: 0x756e6c, light: 0xb0a9a5, spirit: 0x5c99ff, wispA: 0x1299ff, wispB: 0x144acc, smoke: 0x3078ff };
   const glbs = {}, glbOf = f => glbs[f] ??= fetch(f).then(r => r.arrayBuffer()), gltfL = import('three/addons/loaders/GLTFLoader.js').then(m => new m.GLTFLoader());
   const packIn = p => { fx.emit(24, { p: { x: p.x, y: .4, z: p.z }, r: .6, v: .6, up: 1.2, life: .9, size: .5, grow: 1.6, c: PACK.smoke, smoke: true, a: .5, drag: 1 }); fx.glow({ x: p.x, y: .6, z: p.z }, 1.6, PACK.spirit, .4, 2); };
+  const wolfSlots = new Map();
   function wolfLook(P = PACK, len = 3.15, summon = packIn, high = 1.49) {   // P: its colours (wisps only with P.wispA; P.glb: a model in its own colours), len and high: its length and height in metres
     let mx, acts, cur, last, bite = 0, born = time, mats = [];
+    // its own place: a pack spread round you as a sunflower's seeds (the golden angle) rather than all on one spot, and round
+    // the enemy it bites at that same angle, its nose on it (the game's videos: a cackle loose round you, not in a heap)
+    const slot = wolfSlots.set(P, (wolfSlots.get(P) ?? -1) + 1).get(P) % 12, ang = slot * 2.39996, ring = len * .55 + .45 * Math.sqrt(slot), reach = len * .45 + .4;
     const play = n => { if (!acts || cur === n) return; acts[n].reset().fadeIn(.15).play(); acts[cur]?.fadeOut(.15); cur = n; };
     return {
       start(f, p) {
@@ -2344,7 +2348,8 @@ export function initScene(el, api) {
         if (P.wispA && Math.random() < dt * 8) fx.emit(1, { p: { x: e.pos.x, y: .06, z: e.pos.z }, r: .4, v: .1, up: .3, life: .6, size: .18, grow: 1.5, c: P.wispA, smoke: true, a: .45, drag: 1 });
       },
       hit() { bite = time + .55; if (cur !== 'Attack') acts?.[cur]?.fadeOut(.1); cur = null; play('Attack'); },
-      reach: len * .45 + .4 };   // it bites from its nose, 45% of its length ahead of its middle
+      reach,   // it bites from its nose, 45% of its length ahead of its middle
+      spot(e, d) { const c = d ? d.pos : pp, r = d ? reach : ring, x = c.x + Math.sin(ang) * r, z = c.z + Math.cos(ang) * r; return { x, z, face: d ? Math.atan2(c.x - x, c.z - z) : ang }; } };
   }
   // Summon Wolf's and Wolf Pack's wolf (WolfCompanionPlayerSummoned: WolfCompanion.ao, WolfCompanion.sm, WolfCompanionc.mat):
   // its fur's colour (the middle of its texture 79 / 68 / 62, its lightest 5% 149 / 144 / 143), 2.42 m long and 1.13 m high (its mesh is
@@ -2440,10 +2445,9 @@ export function initScene(el, api) {
   // dust (0.22) and debris; 0.81 s in it whoops (its emerge whoop event), Hindering the enemies near it (keywords.json
   // Hinder), and its howl's ring grows for 0.5 s from 0.93 s (ring.mat: tan 0.61 / 0.4 / 0.25, its highlight
   // 1.9 / 0.56 / 0.19), thin jagged streaks out to 2.8 m (the game's video: 200 pixels where a hyena is 140). Its bite Maims
-  // 25% of the time (HyenaCompanionMelee maim_on_hit_%). The cackle stands fanned out in front of you, heads out, as in the
-  // video. note: the whoop Hinders within its howl's ring (the data gives no radius)
+  // 25% of the time (HyenaCompanionMelee maim_on_hit_%). The cackle stands loose round you (wolfLook's spot), as in the
+  // videos. note: the whoop Hinders within its howl's ring (the data gives no radius)
   const HYE = { glb: 'models/hyena.glb', smoke: 0x030304, dust: 0x707070, ring: 0x9b6540, hi: 0xff4b19, R: 2.8 };
-  let hySlot = 0;
   // Spiraling Conspiracy (Roost of the Raven King; its text, summon_spiraling_conspiracy, its monster TangmazuRavensDaemon's
   // skills: monsters.json). Its flock circles you, one undamageable minion (no figure of its own): Winged Entropy deals its
   // physical and chaos damage over time to the enemies within its 2 m of you, 5% more of it and 5% more area per Raven in
@@ -2584,10 +2588,8 @@ export function initScene(el, api) {
       fx.emit(25, { p: { x: p.x, y: .1, z: p.z }, r: .4, v: 2, up: 2.5, life: .9, size: .05, c: HYE.dust, g: 10, drag: .5 });   // its debris
     }, 1.12);
     let whoop = 0;
-    const n = S.dmg?.stats?.skill_hyena_cackle_size || 5, slot = hySlot++ % n, side = n > 1 ? -Math.PI / 2 + slot * Math.PI / (n - 1) : 0;
     const howl = (p, r) => { for (let i = 0; i < 5; i++) { const a = rnd(Math.PI * 2), b = a + rnd(.3, .6), q = (t, y) => V(p.x + Math.sin(t) * r, y, p.z + Math.cos(t) * r); fx.bolt(q(a, .2), q(b, .2), Math.random() < .5 ? HYE.ring : HYE.hi, .12, .008, .22); } };
     return { ...L,
-      home(e) { const f = player.group.rotation.y + side; const r = Math.max(1.1, .5 * (n - 1) / Math.PI); return { x: pp.x + Math.sin(f) * r, z: pp.z + Math.cos(f) * r, face: f }; },   // its place in the fan (wider for a bigger cackle)
       tick(dt, e) {
         L.tick(dt, e);
         if (whoop === 0 && e.s >= .81) { whoop = 1; for (const d of inside(e.pos, HYE.R)) d.slows.push({ until: time + HINDER.time * (sheet().hinderTime || 1), pct: -HINDER.slow * slowK(S) }); }
@@ -7779,8 +7781,8 @@ export function initScene(el, api) {
         const MI = S.dmg?.sum?.['explode_on_low_life_%_maximum_life_to_deal'], low = q0 && q0.life > 0 && q0.life <= q0.max * LOW;
         if (MI && low && !e.blew) { const x = q0.max * MI / 100; boom({ x: e.pos.x, z: e.pos.z }, SIM.area, { ...MS, dmg: { ...S.dmg, hits: { fire: [x, x] }, trig: [] }, els: ['fire'], el: 'fire', mult: 1, src: 'trigger' }); }
         if (q0) e.blew = low;
-        const g0 = time < e.holdT ? e.pos : o.goal?.(e), d = o.idle ? null : near(e.pos, ranged ? 12 : 9), home = !g0 && !d && o.look?.home?.(e), goal = g0 || (d ? d.pos : home || pp), k = dist(goal, e.pos), stop = g0 || home ? 0 : d ? SP?.stop?.() ?? o.reach ?? o.look?.reach ?? (ranged ? 7 : 1.1) : 2.4;   // o.idle: it only follows you; o.goal: where it is sent; e.holdT: it stays while it acts; look.home: its own place by you
-        if (k > .05) f.group.rotation.y = Math.atan2(goal.x - e.pos.x, goal.z - e.pos.z); else if (home) f.group.rotation.y = home.face;
+        const g0 = time < e.holdT ? e.pos : o.goal?.(e), d = o.idle ? null : near(e.pos, ranged ? 12 : 9), spot = !g0 && o.look?.spot?.(e, d), goal = g0 || spot || (d ? d.pos : pp), k = dist(goal, e.pos), stop = g0 || spot ? 0 : d ? SP?.stop?.() ?? o.reach ?? o.look?.reach ?? (ranged ? 7 : 1.1) : 2.4;   // o.idle: it only follows you; o.goal: where it is sent; e.holdT: it stays while it acts; look.spot: its own place by you or by the enemy it bites
+        if (k > .05) f.group.rotation.y = Math.atan2(goal.x - e.pos.x, goal.z - e.pos.z); else if (spot) f.group.rotation.y = spot.face;
         const ON = e.companion && (time < (me.compOns ?? -9) || sheet().compShiftOns && (me.form || me.demon) && inSight(pp, e.pos) && dist(e.pos, pp) <= sheet().overgrow.r);   // Companions' Onslaught (the tree's on kill)
         // (a hair past where it stops: walking exactly up to it leaves it a rounding error short, never in reach)
         if (k > stop + 1e-6) { const v = Math.min(k - stop, 5.5 * (o.speed || 1) * (1 + ((sheet().minionMove || 0) + (e.companion ? sheet().companionMove || 0 : 0) + (ON ? ONSLAUGHT.move : 0) + PUPPET.move * pup()) / 100) * dt);   /* the tree's increased minion / companion movement speed */ e.pos.x += (goal.x - e.pos.x) / k * v; e.pos.z += (goal.z - e.pos.z) / k * v; e.pos.y = Math.abs(Math.sin(e.s * 9)) * .05; }
