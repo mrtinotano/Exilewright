@@ -26,9 +26,9 @@ lerp = lambda a, b, k: a + (b - a) * k
 pts, links, dark = [], [], []   # dark: (where, how far) the skull's faces are black: its eye sockets and nose
 def pt(p, r):
     pts.append((Vector(p), r)); return len(pts) - 1
-def chain(ps, r, loop=False):
+def chain(ps, r):
     ids = [pt(p, rr) for p, rr in zip(ps, r if isinstance(r, (list, tuple)) else [r] * len(ps))]
-    links.extend(zip(ids, ids[1:] + ids[:1] if loop else ids[1:])); return ids
+    links.extend(zip(ids, ids[1:])); return ids
 def bone(a, b, r, knob):   # a long bone: thin in the middle, its ends knobbed
     chain([a, lerp(a, b, .12), lerp(a, b, .5), lerp(a, b, .88), b], [knob, r * 1.2, r, r * 1.2, knob])
 

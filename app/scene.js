@@ -7800,7 +7800,7 @@ export function initScene(el, api) {
         }
       },
       remove() {
-        if (o.look?.end) o.look.end(e); else if (SP) fx.emit(16, { p: { x: e.pos.x, y: .8, z: e.pos.z }, r: .4, v: 1.2, up: 1.5, life: .7, size: .16, c: SPECTRE, k: 1.4, drag: 1 }); else fx.emit(16, { p: { x: e.pos.x, y: .8, z: e.pos.z }, r: .3, v: 1.5, up: 1, life: .6, size: .14, c: 0xd8d0b8, g: 8, k: 1 }); SP?.off(); if (!e.impaled) SG?.G.dispose(); if (e.impaled) e.impaled(f); else f.dispose();   // an Offering's Skeleton stays on its spike
+        if (o.look?.end) o.look.end(e); else if (SP) fx.emit(16, { p: { x: e.pos.x, y: .8, z: e.pos.z }, r: .4, v: 1.2, up: 1.5, life: .7, size: .16, c: SPECTRE, k: 1.4, drag: 1 }); else fx.emit(16, { p: { x: e.pos.x, y: .8, z: e.pos.z }, r: .3, v: 1.5, up: 1, life: .6, size: .14, c: 0xd8d0b8, g: 8, k: 1 }); SP?.off(); if (e.impaled) e.impaled(f); else { SG?.G.dispose(); f.dispose(); }   // an Offering's Skeleton stays on its spike
         if (e.keep && e.slain) event('miniondeath', e.pos, MS, null, 1);   // Cast on Minion Death: a Persistent Minion killed (its text)
         if (e.keep && e.slain) fallen(S, e);
         if (e.slain) { me.minionDiedAt = time; const H = sheet().uDef?.minionDeath; if (H) hurt(H, 0, 'physical'); }   /* Heartbound Loop: physical damage taken on Minion death */   // the tree's "if one of your Minions has died Recently"
