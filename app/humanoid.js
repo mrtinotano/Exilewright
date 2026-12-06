@@ -234,6 +234,9 @@ const MOVES = {
 const RAISE = ['Ranged_Magic_Raise', .67];   // a charge without a bow: the hand raised by this second as it fills
 // standing still: the pack's waiting move of each family, over its stance (the rest: Idle_A)
 // The pack's character holds a one-handed weapon otherwise: those keep the stance's weapon arm.
+// Idle_A's arms are held out to clear its pack's broad body: on the slim figure they are let partway down toward the joints'
+// rest (arms hanging). note: how far is the scene's
+const SLACK = [['shL', .55], ['shR', .55], ['elL', .4], ['elR', .4]], Q0 = new THREE.Quaternion();
 const IDLE = { two: 'Melee_2H_Idle', qstaff: 'Melee_2H_Idle', crossbow: 'Melee_2H_Idle', bow: 'Ranged_Bow_Idle' };
 const OWN_ARM = { one: 1, spear: 1, wand: 1, staff: 1, crossbow: 1 };
 // a leap: the pack's jump, its time in the air (seconds) over the leap's travel, then its landing; one that lands an attack chops
@@ -598,7 +601,8 @@ export function makeHumanoid(fx, file = 'models/mannequin.glb', parts = []) {   
       fullW += ((full ? 1 : 0) - fullW) * Math.min(1, dt * 16);
       if (rig) drive(dt, down > 0 ? rig.death : rollT != null ? rig.roll : rig.jog, down > 0 ? Math.min(down * 1.3, 1.3) : rollT != null ? ROLL[0] + rollT / ROLL_TIME * (ROLL[1] - ROLL[0]) : ((phase / TAU + JOG0) % 1) * rig.jog.dur, fullW, Math.max(fullW, runW));
       const iw = (1 - runW) * (1 - fullW) * (1 - upper);
-      if (moves && iw > .001 && !ride) { const m = moves.clips[IDLE[fam] || 'Idle_A']; over(m, time % ((m.p.length / 3 - 1) / moves.fps), iw, iw, arm); }   // unarmed: the plain idle, not a boxer's guard
+      if (moves && iw > .001 && !ride) { const m = moves.clips[IDLE[fam] || 'Idle_A']; over(m, time % ((m.p.length / 3 - 1) / moves.fps), iw, iw, arm);   // unarmed: the plain idle, not a boxer's guard
+        if (!IDLE[fam]) for (const [j, k] of SLACK) if (!arm?.includes(j)) jt[j].quaternion.slerp(Q0, k * iw); }   // its arms held in off a broad body: let down toward ours
       if (act?.m && upper > 0) { const D = (act.m.p.length / 3 - 1) / moves.fps, w = Math.min(1, act.t / .05), k = act.t / act.dur, at = act.at || 0; over(act.m, (CLIPS[act.name] ? at && k < at ? act.from * k / at : act.from + (k - at) * D : act.from) % D, upper * w, lower * w, act.name === 'block' && ['shL', 'elL', 'haL', ...fam === 'spear' ? arm : []]); }   // at: the share of the use its blow lands on, the move's start played till then
       if (s.leap != null && moves) { const [m, a0, a1] = JUMP[s.slam ? 'chop' : 'hop']; over(moves.clips[m], a0 + (a1 - a0) * s.leap, 1, 1, !s.slam && arm); }
       if (landing && (act || s.moving && landing.t > landing.t0 + .2 || s.leap != null ||   // a step taken as it lands (the scene's last frame of travel) is not a walk
