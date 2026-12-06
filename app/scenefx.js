@@ -70,6 +70,7 @@ function textures() {
       }
       g.globalAlpha = .12; g.fillStyle = '#fff'; g.beginPath(); g.arc(c, c, c * .95, 0, TAU); g.fill();
     }),
+    rise: tex(8, 64, (g, w, h) => { const gr = g.createLinearGradient(0, 0, 0, 64); gr.addColorStop(0, 'rgba(255,255,255,0)'); gr.addColorStop(.75, 'rgba(255,255,255,.55)'); gr.addColorStop(1, 'rgba(255,255,255,1)'); g.fillStyle = gr; g.fillRect(0, 0, 8, 64); }),   // bright at the foot, gone at the top
     beam: tex(64, 64, (g, w) => {
       const gr = g.createLinearGradient(0, 0, 0, w); gr.addColorStop(0, 'rgba(255,255,255,0)'); gr.addColorStop(.5, 'rgba(255,255,255,1)'); gr.addColorStop(1, 'rgba(255,255,255,0)');
       g.fillStyle = gr; g.fillRect(0, 0, w, w);
@@ -225,9 +226,9 @@ export function createFx(scene) {
         mat.opacity = 1 - sink * .6;
       });
     },
-    pillar(p, r, h, c, dur = .25, k = 3) {
-      const m = new THREE.Mesh(TUBE, glowMat(c, k, .9)); m.position.set(p.x, 0, p.z); m.scale.set(r, h, r);
-      return add(m, dur, t => { const s = r * (1 - t * .8); m.scale.set(s, h, s); m.material.opacity = .9 * (1 - t); });
+    pillar(p, r, h, c, dur = .25, k = 3, o = {}) {   // o.soft: fading to nothing up it; o.grow: rising to its height over its life (r kept)
+      const m = new THREE.Mesh(TUBE, glowMat(c, k, .9, o.soft ? T.rise : null)); m.position.set(p.x, 0, p.z); m.scale.set(r, o.grow ? .01 : h, r);
+      return add(m, dur, t => { const s = o.grow ? r : r * (1 - t * .8); m.scale.set(s, o.grow ? h * Math.max(.01, t) : h, s); m.material.opacity = .9 * (1 - t); });
     },
     // jagged bolt between two points (jitter 0 = straight beam)
     bolt(a, b, c, dur = .16, w = .045, jitter = .32) {

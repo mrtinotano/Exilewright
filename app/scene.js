@@ -7575,12 +7575,13 @@ export function initScene(el, api) {
     });
   }
   // a Skeleton rising (undead_summon_skeletons summon_circle.pet): a white rune on the ground for 4 s, a green wave
-  // rising for 1.25 s, its edge ring for 1.45-1.55 s and its rim of light for 1.3 s; its swings trail pale green
+  // rising for 1.25 s (mp_cone: 0.76 m round and high, a faint noise), its edge ring for 1.45-1.55 s and its rim of light
+  // for 1.3 s (lightbeammid: 0.8 m across, rising to 1.6 m; its light from its texture, fading up it); its swings trail pale green
   // (melee_trail.ao, the summon's green: its trail's colour is in its texture). note: the sizes are the scene's
   const SKL = { wave: 0xbcffd6, rune: 0xffffff, trail: 0xd6ffe6 };
   function skSummon(p) {
     fx.disc(p, .9, SKL.rune, 4, { tex: 'rune', a: .5, k: 1.6, hold: .6, y: .04 });
-    fx.pillar(p, .45, 1.2, SKL.wave, 1.25, .8); fx.pillar(p, .12, 2, SKL.wave, 1.3, .8);   // its wave; its rim, a beam of light
+    fx.pillar(p, .76, .76, SKL.wave, 1.25, .35, { soft: true }); fx.pillar(p, .4, 1.6, SKL.wave, 1.3, .35, { soft: true, grow: true });   // its wave; its rim, a beam of light
     fx.ring(p, .3, .9, SKL.wave, rnd(1.45, 1.55), { a: .7, k: 2.2 });
   }
   // a persistent minion's own options, as summoned or Revived
@@ -10533,7 +10534,7 @@ export function initScene(el, api) {
       else if (CAST_ON[k] || ACTIVATE[k]) metaOn(k);
       else if (k === 'Virtuous Barrier') vbOn();
       else if (k === 'Plague Bearer') { fx.glow({ x: pp.x, y: 1, z: pp.z }, 1, PB.full, .4, 2.4); fx.emit(20, { p: { x: pp.x, y: 1, z: pp.z }, r: .4, v: .4, up: .8, life: rnd(.4, .8), size: .06, c: PB.gain, k: 2, drag: 1 }); }   // activate.epk: a flash over you
-      else if (!AURA_LOOK[k]) { fx.ring(pp, .3, 2, S.el, .5); fx.pillar(pp, .5, 2.6, S.el, .35, 2); }   // an aura of its own look: only its ring (auraLook)
+      else if (!AURA_LOOK[k] && S.kind !== 'minion') { fx.ring(pp, .3, 2, S.el, .5); fx.pillar(pp, .5, 2.6, S.el, .35, 2); }   // an aura of its own look: only its ring (auraLook); a minion: nothing on you, only its own rising where it stands
       say(t('{0} on', S.label), S.el);
     },
     // Raise Zombie: for its duration, up to its limit; without a corpse it consumes a Power Charge for an Empowered Zombie
