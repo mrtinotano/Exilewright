@@ -7716,6 +7716,9 @@ export function initScene(el, api) {
   // 0.5 s, a ring for 0.47-0.53 s and sparks for 1.5-3 s. note: the bolts at the end of your Command's use time; Arc's
   // pulses off Shocked enemies (its player's text) are not in its monster's data, so none; its fallen Skeletons' remains
   // are not drawn; the counts and sizes are the scene's
+  // a Mage's Arc goes out at its animation's contact (skeletonstormmageplayersummoned.ao: spell_projectile_staff_01a's at
+  // 0.50 s) of Arc's 1.25 s use (ArcSkeletonMageMinion), the same share of a faster one. note: that clip taken for its Arc
+  const SKEL_CONTACT = { 'Skeletal Storm Mage': .5006 / 1.25 };
   const DST = { charge: 0x6c85ff, pull: 0x959fff, bolt: 0xa0acff, cone: 0x7c90ff, hot: 0xdadeff, ring: 0x7e97ff, spark: 0xffe7e7 };
   function smStorm(S) {
     const c = S.at || cursor, at = { x: c.x, z: c.z }, X = monSkill('DeathStormSkeletonStormMageMinion'), K = X.sets[0].const, H = S.dmg.storm;
@@ -7804,12 +7807,13 @@ export function initScene(el, api) {
           const MU = S.dmg?.sum?.['support_varied_troops_damage_+%_final_per_different_persistent_ominion'], UW = me.mana < me.maxM ? sheet().upwell || 0 : 0;
           const PO = painOn(e), NC = (1 + (S.dmg?.finals?.['support_minion_damage_with_non_command_skills_+%_final'] || 0) / 100) * (time - (e.revAt ?? -99) <= RECENT ? 1 + (S.dmg?.finals?.['support_crazed_minions_minion_damage_+%_final_if_revived_recently'] || 0) / 100 : 1) * (MU ? 1 + MU * new Set(objs.filter(x => x.minion && x.keep && !x.dead).map(x => x.ofS)).size / 100 : 1) * (1 + UW / 100) * (1 + ((sheet().minionRage?.dmg || 0) * me.rage + (meIs.HitRecently() ? sheet().minionRage?.hit || 0 : 0)) / 100), MX = PO || NC !== 1 ? { ...MS, mult: MS.mult * (PO ? 1 + PO['pain_offering_damage_+%'] * PO._x / 100 : 1) * NC } : MS;   // Commandment: no damage with its own attacks
           wait = (real && S.dmg.speed ? 1 / S.dmg.speed : ranged ? 1.5 : 1.1) / (1 + (PO?.['pain_offering_attack_and_cast_speed_+%'] || 0) * (PO?._x || 1) / 100) / (ON ? 1 + ONSLAUGHT.speed / 100 : 1) / (1 + PUPPET.speed * pup() / 100) / (1 + (e.lg || 0) / 100) / (1 + (sheet().minionRage?.speed5 || 0) * Math.floor(me.rage / 5) / 100) / (1 + (e.rage || 0) * (S.dmg.reaver?.aspd || 0) / 100); sw = 1;   // a Skeletal Reaver's attack speed per Rage   // Tecrod's Revenge: faster while undying
-          SG?.G.act(SG.move, Math.min(wait, 1));   // a skeleton's move with its weapon (skelBody)
+          const hitAt = SG && SKEL_CONTACT[S.name];   // its spell going out at its animation's contact, not as the move starts
+          SG?.G.act(SG.move, hitAt ? wait : Math.min(wait, 1), hitAt);   // a skeleton's move with its weapon (skelBody)
           if (SP) { const w = SP.blow(e, d, MX, k); if (w) wait = w; }
           else if (o.bomb) { const w = o.bomb(e, d, MX, wait); if (w) wait = w; }   // its own next use (Spirit Vessel's copies)
           else if (o.slam && !(time < e.slamAt)) { e.slamAt = time + monSkill('GAExpedition2OctopusSlam').cooldown; vcSlam(e, d, { ...MX, ...hitEls(o.slam), dmg: { ...MX.dmg, hits: o.slam } }); }
           else if (o.brute && !(time < e.bbAt)) { e.bbAt = time + monSkill('BoneshatterBruteMinion').cooldown; brStrike(e, d, MX); }
-          else if (o.chains) chain(V(e.pos.x, 1, e.pos.z), d, { ...MX, arcBeam: o.arc }, o.chains);   // arc: a Skeletal Storm Mage's Arc
+          else if (o.chains) { const go = () => { if (!e.dead) chain(V(e.pos.x, 1, e.pos.z), d, { ...MX, arcBeam: o.arc }, o.chains); }; if (hitAt) later(hitAt * wait, go); else go(); }   // arc: a Skeletal Storm Mage's Arc
           else if (ranged) shoot(MX, e.pos, (d.pos.x - e.pos.x) / k, (d.pos.z - e.pos.z) / k, { speed: 14, range: 13 });
           else { if (o.look) o.look.hit(e, d); else fx.sector(e.pos, d.pos.x - e.pos.x, d.pos.z - e.pos.z, 1.3, .8, bones ? SKL.trail : S.el, .16, { a: .7 }); hit(d, o.more || e.rage ? { ...MX, mult: MX.mult * (o.more ? o.more(d) : 1) * (1 + (e.rage || 0) * (100 + (S.dmg.reaver?.eff || 0)) / 1e4) } : MX); if (e.enraged) rvRage(e, S.dmg.reaver); }   // Rage: 1% more attack damage per Rage (keywords.json); bones: a Skeleton's swing its melee_trail
           if (o.attacks && --o.attacks <= 0) e.dead = true;
