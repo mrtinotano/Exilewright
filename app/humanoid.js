@@ -340,7 +340,7 @@ export function makeHumanoid(fx, file = 'models/mannequin.glb', parts = []) {   
   trail.geometry.setAttribute('position', new THREE.BufferAttribute(trailP, 3)); trail.geometry.setAttribute('color', new THREE.BufferAttribute(trailC, 3));
   trail.geometry.setIndex(Array.from({ length: TRAIL_N - 1 }, (_, i) => [2 * i, 2 * i + 1, 2 * i + 2, 2 * i + 1, 2 * i + 3, 2 * i + 2]).flat());
   trail.frustumCulled = false; trail.renderOrder = 6; trail.material.color.copy(fx.color('white', .5));
-  let trailAt = 0, surgeT = 0, surgeD = 0;
+  let trailAt = 0, surgeT = 0, surgeD = 0, surgeC = null;
   function sweep(dt, blow, on) {   // blow: a weapon is striking; it is lit while it is fast. on: lit whatever its speed
     if (!trail.parent) { let top = root; while (top.parent) top = top.parent; if (top === root) return; top.add(trail); }   // in the scene itself: its points are the world's (a minion's figure stands in its own group)
     if ((trailAt += dt) >= 1 / 90) {   // a step further
@@ -521,7 +521,7 @@ export function makeHumanoid(fx, file = 'models/mannequin.glb', parts = []) {   
     // a skeleton going, t seconds into it: unsummoned, its despawn_*'s SummonFade (0 to 1 over 1 s, eased); slain, its
     // death_*'s HideEmissive (its light off over 0.46 s, eased) as it lies there, then the same SummonFade from DEAD s
     healed(k) { HEAL.value = k; },   // a Cleric's Heal on it, k from 0 to 1 over its 1 s (0: none)
-    surge(dur) { surgeT = 0; surgeD = dur; },   // a Cleric's Heal from its sceptre: its light and its trail (heal_surge_trail.trl) for dur s
+    surge(dur) { surgeT = 0; surgeD = dur; surgeC ??= trail.material.color.clone(); trail.material.color.copy(fx.color(0xb3ffd1, .5)); },   // a Cleric's Heal from its sceptre: its light and its trail (heal_surge_trail.trl) for dur s, in its colour (heal_trail.mat's Color Look Up at its brightest: .7 / 1 / .82)
     leave(t, slain) { if (slain) LIT.value = 1 - smooth(t / .46); FADE.value = smooth(slain ? t - DEAD : t); },
     dispose() { root.parent?.remove(root); trail.parent?.remove(trail); trail.geometry.dispose(); trail.material.dispose(); },
     hand(v) { return tip.getWorldPosition(v); },
@@ -632,7 +632,7 @@ export function makeHumanoid(fx, file = 'models/mannequin.glb', parts = []) {   
         else { nock.position.z = -.2 - draw * .46; reach('R', nock.getWorldPosition(w1), smooth(draw * 5), POLE_R); }
       }
       if (string) { const p = string.geometry.attributes.position; p.setZ(1, -.2 - draw * .46); p.needsUpdate = true; }
-      const sk = surgeD && (surgeT += dt) / surgeD; if (sk >= 1) surgeD = 0; SURGE.value = sk > 0 && sk < 1 ? 2 * (sk < .35 ? sk / .35 : smooth((1 - sk) / .65)) : 0;
+      const sk = surgeD && (surgeT += dt) / surgeD; if (sk >= 1) { surgeD = 0; trail.material.color.copy(surgeC); } SURGE.value = sk > 0 && sk < 1 ? 2 * (sk < .35 ? sk / .35 : smooth((1 - sk) / .65)) : 0;
       sweep(dt, blow, sk > 0 && sk < 1);
       if (rig) { for (const S of 'LR') rig.grip[S] += ((grips[S] && !(S === 'L' && free) ? 1 : .25) - rig.grip[S]) * Math.min(1, dt * 14); skin(fullW, Math.max(fullW, runW)); }
       energy = Math.max(0, energy - dt * 2.5);
