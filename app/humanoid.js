@@ -238,6 +238,10 @@ const WEAPON = {   // item class → family and model
   'Two Hand Maces': ['two', 'maul'], 'Two Hand Swords': ['two', 'greatsword'], 'Two Hand Axes': ['two', 'greataxe'],
   Quarterstaves: ['qstaff', 'qstaff'], Spears: ['spear', 'spear'], Bows: ['bow', 'bow'], Crossbows: ['crossbow', 'crossbow'],
   Staves: ['staff', 'staff'], Talismans: ['unarmed', ''], Wands: ['wand', 'wand'], Sceptres: ['wand', 'sceptre'],   // a Talisman worn on the fists: nothing in the hand
+  // the summoned skeletons' own (Metadata/Monsters/Skeletons/PlayerSummoned/*: SkeletonSword02, SkeletonAxe04, BruteWarriorWeapon,
+  // SkeletonBow02, Sceptre2, Staff1), at their meshes' sizes (the skeleton's 189 units = 1.75 m) in their textures' colours
+  'Skeleton Sword': ['one', 'skelSword'], 'Skeleton Axe': ['one', 'skelAxe'], 'Skeleton Hammer': ['two', 'skelHammer'], 'Skeleton Bow': ['bow', 'skelBow'],
+  'Skeleton Sceptre': ['wand', 'skelSceptre'], 'Skeleton Staff': ['staff', 'skelStaff'],
 };
 
 export function makeHumanoid(fx, file = 'models/mannequin.glb', parts = []) {   // file: another body on the mannequin's rig (skeleton.glb: tools/skeleton.py), in its own colours; parts: which of its p_<part> pieces it wears
@@ -362,13 +366,15 @@ export function makeHumanoid(fx, file = 'models/mannequin.glb', parts = []) {   
 
   // the weapon: drawn along +Y from the hand that holds it, then laid across the palm
   function equip(cls, off) {
-    const [f, model] = WEAPON[cls] || ['unarmed', ''], left = model === 'bow', g = group(left ? jt.haL : jt.haR, 0, -PALM, 0);
+    const [f, model] = WEAPON[cls] || ['unarmed', ''], left = f === 'bow', shield = off === 'Shields' || off === 'Bucklers' || off === 'Skeleton Shield', dual = WEAPON[off]?.[0] === 'one';
+    let g = group(left ? jt.haL : jt.haR, 0, -PALM, 0);
     fam = f; held = g; stance = STANCE[f]; glow = string = null;
     g.rotation.x = model === 'crossbow' ? Math.PI : Math.PI / 2;
+    const SK = { sword: std(0x5b5246, .5, .6), axe: std(0x746f6c, .5, .6), hammer: std(0x4f4136, .6, .5), bow: std(0x5c4938, .85), bone: std(0x6a5a46, .8), staff: std(0x2d201f, .85), hilt: std(0x2a2420, .9) };
     let top = 0, low = 0;
     const blade = (y, r, side = 1) => { const m = put(g, cyl(r, r, .014, 14, false, 0, Math.PI).rotateY(-Math.PI / 2).rotateZ(Math.PI / 2), M.metal, 0, y, .02 * side); m.scale.z = side; return m; };
     const orb = (y, r) => { glow = fx.orb('arcane', r); glow.position.y = y; g.add(glow); orbs.push(glow); };
-    ({
+    const build = ({
       mace() { rod(g, .018, -.1, .5, M.wood); put(g, new THREE.DodecahedronGeometry(.085), M.metal, 0, .55, 0); for (let i = 0; i < 3; i++) put(g, box(.22, .1, .02), M.metal, 0, .55, 0).rotation.y = i * Math.PI / 3; top = .6; },
       sword() { rod(g, .018, -.12, .04, M.leather); put(g, box(.2, .025, .04), M.metal, 0, .05, 0); put(g, box(.05, .72, .012), M.metal, 0, .43, 0); top = .8; },
       axe() { rod(g, .018, -.12, .58, M.wood); blade(.48, .16); top = .6; },
@@ -382,22 +388,34 @@ export function makeHumanoid(fx, file = 'models/mannequin.glb', parts = []) {   
       staff() { rod(g, .03, -1.12, .68, M.wood, .022); put(g, new THREE.TorusGeometry(.08, .016, 6, 14), M.metal, 0, .78, 0); for (const s of [1, -1]) put(g, new THREE.ConeGeometry(.018, .16, 5), M.metal, s * .09, .84, 0).rotation.z = s * .5; orb(.78, .06); top = .78; },
       wand() { rod(g, .012, -.08, .3, M.wood); orb(.34, .035); top = .34; },
       sceptre() { rod(g, .016, -.1, .42, M.metal); put(g, new THREE.DodecahedronGeometry(.05), M.metal, 0, .47, 0); orb(.55, .04); top = .55; },
-      bow() {
-        const c = new THREE.CatmullRomCurve3([[-.72, -.2], [-.42, -.03], [0, .03], [.42, -.03], [.72, -.2]].map(([y, z]) => new THREE.Vector3(0, y, z)));
-        put(g, new THREE.TubeGeometry(c, 18, .014, 5), M.wood);
-        string = new THREE.Line(new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(0, -.72, -.2), new THREE.Vector3(0, 0, -.2), new THREE.Vector3(0, .72, -.2)]), new THREE.LineBasicMaterial({ color: 0xd8d0b8 }));
+      bow(h = .72, mat = M.wood) {
+        const c = new THREE.CatmullRomCurve3([[-h, -.2], [-h * .58, -.03], [0, .03], [h * .58, -.03], [h, -.2]].map(([y, z]) => new THREE.Vector3(0, y, z)));
+        put(g, new THREE.TubeGeometry(c, 18, .014, 5), mat);
+        string = new THREE.Line(new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(0, -h, -.2), new THREE.Vector3(0, 0, -.2), new THREE.Vector3(0, h, -.2)]), new THREE.LineBasicMaterial({ color: 0xd8d0b8 }));
         g.add(string); made.push(string); top = 0;
       },
+      // the skeletons': a notched sword 0.9 m (blade 0.76) with a 0.22 m guard; an axe 0.75 m, its head 0.33 m across; a
+      // two-handed hammer 1.14 m, its head 0.42 m across; a bow 1.23 m; a bone sceptre 0.89 m; a staff 2 m, 1.48 of it below the hand
+      skelSword() { rod(g, .017, -.14, .01, SK.hilt); put(g, box(.22, .03, .04), SK.sword, 0, .02, 0); put(g, box(.06, .74, .012), SK.sword, 0, .4, 0); for (const y of [.3, .55]) put(g, box(.03, .03, .014), M.dark, .03, y, 0).rotation.z = .8; top = .78; },
+      skelAxe() { rod(g, .018, -.12, .63, SK.hilt); blade(.5, .18).material = SK.axe; put(g, box(.13, .05, .03), SK.axe, -.07, .52, 0); top = .63; },
+      skelHammer() { rod(g, .024, -.5, .6, SK.hilt); put(g, box(.42, .21, .21), SK.hammer, 0, .6, 0); for (const s of [1, -1]) put(g, box(.03, .23, .23), M.dark, s * .17, .6, 0); top = .7; low = -.34; },
+      skelBow() { build.bow(.615, SK.bow); },
+      skelSceptre() { rod(g, .016, -.1, .7, SK.bone); put(g, new THREE.DodecahedronGeometry(.065), SK.bone, 0, .74, 0); for (const s of [1, -1]) put(g, new THREE.ConeGeometry(.02, .12, 5), SK.bone, s * .05, .8, 0).rotation.z = -s * .5; top = .8; },
+      skelStaff() { rod(g, .028, -1.48, .45, SK.staff, .02); for (const s of [1, -1]) put(g, new THREE.ConeGeometry(.02, .16, 5), SK.staff, s * .05, .5, 0).rotation.z = -s * .45; orb(.5, .05); top = .51; },
       crossbow() { put(g, box(.05, .62, .07), M.wood, 0, .16, 0); for (const s of [1, -1]) put(g, box(.36, .03, .03), M.metal, s * .17, .42, 0).rotation.z = -s * .22; rod(g, .008, .1, .52, M.metal); top = .52; low = .3; },
-    })[model]?.();
-    tip.position.set(0, top, model === 'bow' ? .05 : 0); grip2.position.set(0, low, 0); nock.position.set(0, 0, -.2); butt.position.set(0, -top, 0); g.add(tip, butt, grip2, nock);
+    });
+    build[model]?.();
+    tip.position.set(0, top, left ? .05 : 0); grip2.position.set(0, low, 0); nock.position.set(0, 0, -.2); butt.position.set(0, -top, 0); g.add(tip, butt, grip2, nock);
     // the other hand: a shield on the forearm, a focus over the palm, a quiver on the back
-    if (off === 'Shields' || off === 'Bucklers') {
+    if (off === 'Skeleton Shield') {   // SkeletonShield05: 0.49 m across, its spiked boss out to 0.21 m
+      const m = std(0x504742, .6, .5); shieldM = put(jt.elL, cyl(.245, .245, .035, 16).rotateZ(Math.PI / 2), m, .07, -.15, 0); put(jt.elL, new THREE.ConeGeometry(.06, .17, 8).rotateZ(-Math.PI / 2), m, .17, -.15, 0);
+    } else if (shield) {
       const r = off === 'Shields' ? .3 : .19;
       shieldM = put(jt.elL, cyl(r, r, .035, 16).rotateZ(Math.PI / 2), off === 'Shields' ? M.wood : M.metal, .07, -.15, 0); put(jt.elL, ball(.07, 8, 6), M.metal, .09, -.15, 0);
-    } else if (off === 'Foci') { const o = fx.orb('arcane', .05); o.position.set(0, -.12, .1); jt.haL.add(o); orbs.push(o); glow ||= o; }
-    grips = { R: f !== 'unarmed' && !left, L: left || TWO_HANDS[f] || f === 'staff' && !off || off === 'Shields' || off === 'Bucklers' };
-    if (left || off === 'Quivers') { const q = put(jt.chest, cyl(.05, .04, .5, 8), M.leather, -.1, .16, -.16); q.rotation.z = .5; for (let i = 0; i < 3; i++) put(jt.chest, cyl(.006, .006, .2, 4), M.metal, -.2 + i * .02, .42, -.16).rotation.z = .5; }
+    } else if (dual) { const k = [g, top, low]; g = group(jt.haL, 0, -PALM, 0); g.rotation.x = Math.PI / 2; build[WEAPON[off][1]]?.(); [g, top, low] = k; }   // a second one-handed weapon in the other hand
+    else if (off === 'Foci') { const o = fx.orb('arcane', .05); o.position.set(0, -.12, .1); jt.haL.add(o); orbs.push(o); glow ||= o; }
+    grips = { R: f !== 'unarmed' && !left, L: left || TWO_HANDS[f] || f === 'staff' && !off || shield || dual };
+    if (left || off === 'Quivers') { const q = put(jt.chest, cyl(.05, .04, model === 'skelBow' ? .8 : .5, 8), model === 'skelBow' ? std(0x352a20, .85) : M.leather, -.1, .16, -.16); q.rotation.z = .5; for (let i = 0; i < 3; i++) put(jt.chest, cyl(.006, .006, .2, 4), M.metal, -.2 + i * .02, .42, -.16).rotation.z = .5; }   // the skeleton's quiver: 0.8 m (BoneRabbleEagleQuiver)
   }
 
   // the build's weapon and what its other hand holds (item classes)
