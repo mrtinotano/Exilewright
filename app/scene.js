@@ -7836,7 +7836,7 @@ export function initScene(el, api) {
         const DM = e.slain && S.dmg?.sum?.['minion_on_death_heal_nearby_minions_for_%_of_life_and_remove_ailments'];
         if (DM) for (const o of objs) if (o !== e && o.minion && !o.dead && o.segs?.[0]?.max && inSight(e.pos, o.pos) && dist(o.pos, e.pos) <= S.dmg.sum.minion_on_death_heal_radius / 10) o.segs[0].life = Math.min(o.segs[0].max, o.segs[0].life + L * DM / 100);
       } };
-    if (SG) { e.act = (dur, at) => SG.G.act(SG.move, dur, at); e.healed = k => SG.G.healed(k); }   // its move for a use made elsewhere (a Cleric's Heal and Revive: clerics())
+    if (SG) { e.act = (dur, at) => SG.G.act(SG.move, dur, at); e.healed = SG.G.healed; }   // its move for a use made elsewhere (a Cleric's Heal and Revive: clerics())
     const L = S.dmg?.minionLife;
     // Spirit Walker's Sacred Unity: the Bear Spirit (Wild Protector) takes its share of your damage before you, as Loyalty, and regenerates its life
     const SU = S.dmg?.sum || {}, FN = S.dmg?.finals || {}, bear = S.name === 'Wild Protector';
