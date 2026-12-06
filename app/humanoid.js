@@ -402,7 +402,7 @@ export function makeHumanoid(fx, file = 'models/mannequin.glb', parts = []) {   
       skelHammer() { rod(g, .024, -.5, .6, SK.hilt); put(g, box(.42, .21, .21), SK.hammer, 0, .6, 0); for (const s of [1, -1]) put(g, box(.03, .23, .23), M.dark, s * .17, .6, 0); top = .7; low = -.34; },
       skelBow() { build.bow(.615, SK.bow); },
       skelSceptre() { rod(g, .016, -.1, .7, SK.bone); put(g, new THREE.DodecahedronGeometry(.065), SK.bone, 0, .74, 0); for (const s of [1, -1]) put(g, new THREE.ConeGeometry(.02, .12, 5), SK.bone, s * .05, .8, 0).rotation.z = -s * .5; top = .8; },
-      skelStaff() { rod(g, .028, -1.48, .45, SK.staff, .02); for (const s of [1, -1]) put(g, new THREE.ConeGeometry(.02, .16, 5), SK.staff, s * .05, .5, 0).rotation.z = -s * .45; orb(.5, .05); spark = new THREE.Object3D(); spark.position.y = .51; g.add(spark); made.push(spark); top = .51; },
+      skelStaff() { rod(g, .028, -1.48, .45, SK.staff, .02); for (const s of [1, -1]) put(g, new THREE.ConeGeometry(.02, .16, 5), SK.staff, s * .05, .5, 0).rotation.z = -s * .45; orb(.5, .05); spark = glow; top = .51; },
       crossbow() { put(g, box(.05, .62, .07), M.wood, 0, .16, 0); for (const s of [1, -1]) put(g, box(.36, .03, .03), M.metal, s * .17, .42, 0).rotation.z = -s * .22; rod(g, .008, .1, .52, M.metal); top = .52; low = .3; },
     });
     build[model]?.();
