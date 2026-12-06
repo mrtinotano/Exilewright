@@ -343,7 +343,7 @@ export function makeHumanoid(fx, file = 'models/mannequin.glb', parts = []) {   
   let trailAt = 0, surgeT = 0, surgeD = 0, surgeC = null;
   function sweep(dt, blow, on) {   // blow: a weapon is striking; it is lit while it is fast. on: lit whatever its speed
     if (!trail.parent) { let top = root; while (top.parent) top = top.parent; if (top === root) return; top.add(trail); }   // in the scene itself: its points are the world's (a minion's figure stands in its own group)
-    if ((trailAt += dt) >= 1 / 90) {   // a step further
+    if ((trailAt += dt) >= (surgeD ? .5 / TRAIL_N : 1 / 90)) {   // a step further (a Cleric's sceptre: its trail 0.5 s long, heal_surge_trail.trl's segment_duration)
       trailAt = 0; trailP.copyWithin(0, 6); trailLit.copyWithin(0, 1);
     }
     tip.getWorldPosition(v1); jt[tip.parent?.parent === jt.haL ? 'haL' : 'haR'].getWorldPosition(v2).lerp(v1, .55);
@@ -632,7 +632,7 @@ export function makeHumanoid(fx, file = 'models/mannequin.glb', parts = []) {   
         else { nock.position.z = -.2 - draw * .46; reach('R', nock.getWorldPosition(w1), smooth(draw * 5), POLE_R); }
       }
       if (string) { const p = string.geometry.attributes.position; p.setZ(1, -.2 - draw * .46); p.needsUpdate = true; }
-      const sk = surgeD && (surgeT += dt) / surgeD; if (sk >= 1) { surgeD = 0; trail.material.color.copy(surgeC); } SURGE.value = sk > 0 && sk < 1 ? 2 * (sk < .35 ? sk / .35 : smooth((1 - sk) / .65)) : 0;
+      const sk = surgeD && (surgeT += dt) / surgeD; if (sk >= 1 + .5 / surgeD) { surgeD = 0; trail.material.color.copy(surgeC); } SURGE.value = sk > 0 && sk < 1 ? 2 * (sk < .35 ? sk / .35 : smooth((1 - sk) / .65)) : 0;   // its trail's last 0.5 s fading out before it ends
       sweep(dt, blow, sk > 0 && sk < 1);
       if (rig) { for (const S of 'LR') rig.grip[S] += ((grips[S] && !(S === 'L' && free) ? 1 : .25) - rig.grip[S]) * Math.min(1, dt * 14); skin(fullW, Math.max(fullW, runW)); }
       energy = Math.max(0, energy - dt * 2.5);
