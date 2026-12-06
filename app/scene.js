@@ -1493,7 +1493,7 @@ export function initScene(el, api) {
   function wolfCall(M, d) {
     const W = M.S.dmg?.wolf, P = M.S.dmg.part, st = M.S.dmg.stats; if (!W) return;
     const n = 1 + (P['skill_cross_slash_triggered_summon_+_wolves_if_' + d.stat.rarity] || 0), S = { ...M.S, src: undefined, name: 'Summon Wolf', label: t('Summon Wolf'), dmg: W };
-    for (let k = 0; k < n; k++) { limit(o => o.kind === S.name, P.number_of_wolves_allowed + (st.number_of_wolves_allowed ?? st._mods?.number_of_wolves_allowed ?? 0), S); minion(S, around(d.pos, 1), Infinity, { kind: S.name, look: wolfLook(WOLFC, 1.2, wolfIn) }); }
+    for (let k = 0; k < n; k++) { limit(o => o.kind === S.name, P.number_of_wolves_allowed + (st.number_of_wolves_allowed ?? st._mods?.number_of_wolves_allowed ?? 0), S); minion(S, around(d.pos, 1), Infinity, { kind: S.name, look: wolfLook(WOLFC, 2.42, wolfIn, 1.13) }); }
   }
   // Predator's Mark (Pounce's own part): increased damage taken per enemy near it (hit), 8 s (the scene's mark default, as in its data)
   function wolfMark(d, S) {
@@ -2315,25 +2315,23 @@ export function initScene(el, api) {
   // Azmerian Wolf's look (packleader: PackleaderWolf .mat, skin_01.epk, primalwisps_body_01 / wolfwispy_paws / spawnin
   // .pet): a grey wolf (its fur's colour 0.46 / 0.43 / 0.42) lit by its spirit's blue (custom_lookupcolor up to
   // 0.36 / 0.6 / 1), blue wisps drifting off its body and paws (0.07 / 0.6 / 1 to 0.08 / 0.29 / 0.8), summoned in blue
-  // smoke (0.19 / 0.47 / 1). The wolf is Quaternius' (wolf.glb, CC0) with its walk, gallop and bite.
-  // note: its size is not in the data (1.6 m long here, times WOLF_K: the game's summoned wolves look bigger than 1.6 m; the
-  // other beasts drawn as this wolf are sized off it, so they grow with it)
+  // smoke (0.19 / 0.47 / 1). The wolf is a model of the app's own (wolf.glb, tools/beasts.py) with its walk, gallop and
+  // bite, 3.15 m long and 1.49 m high (PackleaderWolfMinion.sm: 317 x 150 units at its 100% size, the figure's 1.83 m being 185 units)
   const PACK = { fur: 0x756e6c, light: 0xb0a9a5, spirit: 0x5c99ff, wispA: 0x1299ff, wispB: 0x144acc, smoke: 0x3078ff };
-  const wolfGlb = fetch('models/wolf.glb').then(r => r.arrayBuffer()), gltfL = import('three/addons/loaders/GLTFLoader.js').then(m => new m.GLTFLoader());
+  const glbs = {}, glbOf = f => glbs[f] ??= fetch(f).then(r => r.arrayBuffer()), gltfL = import('three/addons/loaders/GLTFLoader.js').then(m => new m.GLTFLoader());
   const packIn = p => { fx.emit(24, { p: { x: p.x, y: .4, z: p.z }, r: .6, v: .6, up: 1.2, life: .9, size: .5, grow: 1.6, c: PACK.smoke, smoke: true, a: .5, drag: 1 }); fx.glow({ x: p.x, y: .6, z: p.z }, 1.6, PACK.spirit, .4, 2); };
-  const WOLF_K = 1.2;
-  function wolfLook(P = PACK, len = 1.6, summon = packIn) {   // P: its colours (wisps only with P.wispA), len: its length in metres
+  function wolfLook(P = PACK, len = 3.15, summon = packIn, high = 1.49) {   // P: its colours (wisps only with P.wispA; P.glb: a model in its own colours), len and high: its length and height in metres
     let mx, acts, cur, last, bite = 0, born = time, mats = [];
     const play = n => { if (!acts || cur === n) return; acts[n].reset().fadeIn(.15).play(); acts[cur]?.fadeOut(.15); cur = n; };
     return {
       start(f, p) {
         f.group.children.forEach(c => { c.visible = false; }); summon(p);
-        Promise.all([wolfGlb, gltfL]).then(([buf, L]) => L.parse(buf.slice(0), '', g => {
+        Promise.all([glbOf(P.glb || 'models/wolf.glb'), gltfL]).then(([buf, L]) => L.parse(buf.slice(0), '', g => {
           const m = g.scene;
-          m.traverse(o => { if (o.isMesh) { o.castShadow = true; o.frustumCulled = false; if (/^Main/.test(o.material.name) || P.fade) o.material = o.material.clone(); if (/^Main/.test(o.material.name)) { o.material.color.set(o.material.name === 'Main_Light' ? P.light : P.fur); o.material.emissive.set(P.spirit); o.material.emissiveIntensity = P.glow ?? .06; } if (P.fade) { o.material.transparent = true; mats.push(o.material); } } });
-          const bb = () => { const b = new THREE.Box3(); m.updateMatrixWorld(true); m.traverse(o => o.isBone && b.expandByPoint(o.getWorldPosition(V()))); return b; };   // by its bones (a skinned mesh's own box is not where it is drawn)
-          const b = bb(); m.scale.multiplyScalar(len * WOLF_K / Math.max(b.max.x - b.min.x, b.max.z - b.min.z)); m.position.y = -bb().min.y; f.group.add(m);
-          mx = new THREE.AnimationMixer(m); acts = Object.fromEntries(['Idle', 'Walk', 'Gallop', 'Attack'].map(n => [n, mx.clipAction(g.animations.find(a => a.name === n))]));
+          m.traverse(o => { if (o.isMesh) { o.castShadow = true; o.frustumCulled = false; if (P.fade) o.material = o.material.clone(); if (!P.glb && /^(main|light)/.test(o.material.name)) { o.material = o.material.clone(); o.material.color.set(o.material.name.startsWith('light') ? P.light : P.fur); o.material.emissive.set(P.spirit); o.material.emissiveIntensity = P.glow ?? .06; } if (P.fade) { o.material.transparent = true; mats.push(o.material); } } });
+          const b = new THREE.Box3(); m.updateMatrixWorld(true); m.traverse(o => { if (o.isMesh) { o.geometry.computeBoundingBox(); b.union(o.geometry.boundingBox.clone().applyMatrix4(o.matrixWorld)); } });   // its mesh as made, standing
+          m.scale.set(len / (b.max.z - b.min.z), high / (b.max.y - b.min.y), len / (b.max.z - b.min.z)); f.group.add(m);   // the game's length and height (the beasts differ in build); its feet on the ground as made
+          mx = new THREE.AnimationMixer(m); acts = Object.fromEntries([['Idle', 'idle'], ['Walk', 'walk'], ['Gallop', 'run'], ['Attack', 'bite']].map(([n, c]) => [n, mx.clipAction(g.animations.find(a => a.name === c))]));
           acts.Attack.setLoop(THREE.LoopOnce); play('Idle');
         }));
       },
@@ -2345,25 +2343,26 @@ export function initScene(el, api) {
         if (P.wispA && Math.random() < dt * 14) fx.emit(1, { p: { x: e.pos.x, y: rnd(.35, .85), z: e.pos.z }, r: .45, v: .15, up: .5, life: .9, size: .07, c: P.wispA, c2: P.wispB, k: 2.2, drag: 1 });
         if (P.wispA && Math.random() < dt * 8) fx.emit(1, { p: { x: e.pos.x, y: .06, z: e.pos.z }, r: .4, v: .1, up: .3, life: .6, size: .18, grow: 1.5, c: P.wispA, smoke: true, a: .45, drag: 1 });
       },
-      hit() { bite = time + .55; if (cur !== 'Attack') acts?.[cur]?.fadeOut(.1); cur = null; play('Attack'); } };
+      hit() { bite = time + .55; if (cur !== 'Attack') acts?.[cur]?.fadeOut(.1); cur = null; play('Attack'); },
+      reach: len * .45 + .4 };   // it bites from its nose, 45% of its length ahead of its middle
   }
   // Summon Wolf's and Wolf Pack's wolf (WolfCompanionPlayerSummoned: WolfCompanion.ao, WolfCompanion.sm, WolfCompanionc.mat):
-  // its fur's colour (the middle of its texture 79 / 68 / 62, its lightest 5% 149 / 144 / 143), 1.2 m long (its mesh is
-  // 225 units long at its 108% size, the Azmerian Wolf's 317 at 1.6 m), fading in over 0.65 s (WolfCompanion.ao summon_01:
+  // its fur's colour (the middle of its texture 79 / 68 / 62, its lightest 5% 149 / 144 / 143), 2.42 m long and 1.13 m high (its mesh is
+  // 225 x 105 units at its 108% size), fading in over 0.65 s (WolfCompanion.ao summon_01:
   // wolf_fadein.epk, its body dissolving in through noise, lit pale at its rim, wolf_fadein.mat 1.31 / 1.41 / 1.5).
   // note: the dissolve drawn as its body's opacity rising and its rim's light fading
   const WOLFC = { fur: 0x4f443e, light: 0x95908f, spirit: 0, fade: .65, rim: 0xdff0ff };
   const wolfIn = () => {};
   // Summon Infernal Hound's look (HellhoundPlayerSummoned: HellhoundDemon.sm, HellhoundDemonSkillc.mat; Infernalist's
   // hellhound emerge_ground.pet and scorching.epk): a dark violet-grey hound (its skin's mean 54 / 47 / 54, its lightest 5%
-  // 102 / 99 / 111) glowing orange through its cracks (its glow texture 157 / 54 / 21 times 5), 1.05 m long (its mesh 201
-  // units long at its 105% size, the Azmerian Wolf's 317 at 1.6 m); burning all over (scorching_pray: flames and dark
+  // 102 / 99 / 111) glowing orange through its cracks (its glow texture 157 / 54 / 21 times 5), 2.1 m long and 1.16 m high (its mesh 201
+  // x 111 units at its 105% size); burning all over (scorching_pray: flames and dark
   // flames for 0.5-1 s, embers for 1-2 s, smudges for 0.7-0.9 s, ash for 1 s, 1 / 0.51 / 0.05); it bursts out of the
   // ground (emerge_ground: a ring for 0.25 s, 1 / 0.38 / 0.16, a fireball's core for 0.65 s, 1 / 0.17 / 0.05, flames and
   // dark flames for 0.4-0.8 s, dust for 0.8-1.6 s, embers for 2-3 s, glowing debris for 5 s and the ground cracked for
-  // 2 s, 1 / 0.21 / 0.07). The hound is the scene's wolf (wolf.glb, Quaternius CC0) in its colours. note: its glow
-  // spread over its body (the wolf has no cracks), the counts and sizes the scene's
-  const HHD = { fur: 0x362f36, light: 0x66636f, spirit: 0xff5a22, glow: .18, ring: 0xffa670, core: 0xff7240, hot: 0xffc3bc, flame: 0xff7a2a, dark: 0x2a1a14, ember: 0xff9a5a, ash: 0xffbd40, rock: 0xff7e49, dust: 0x878787 };
+  // 2 s, 1 / 0.21 / 0.07). The hound is the scene's wolf in its colours and cracks (hound.glb, tools/beasts.py). note: its flames'
+  // counts and sizes are the scene's
+  const HHD = { glb: 'models/hound.glb', ring: 0xffa670, core: 0xff7240, hot: 0xffc3bc, flame: 0xff7a2a, dark: 0x2a1a14, ember: 0xff9a5a, ash: 0xffbd40, rock: 0xff7e49, dust: 0x878787 };
   const hhIn = p => {
     const q = { x: p.x, y: .4, z: p.z };
     fx.ring(p, .2, 1.4, HHD.ring, .25, { a: .6, k: 1.8 }); fx.ring(p, .1, 1, HHD.core, .65, { a: .5, k: 1.6, y: .1 }); fx.glow(q, .9, HHD.hot, .35, 1.8);
@@ -2373,7 +2372,7 @@ export function initScene(el, api) {
     fx.shatter(p, { n: 6, c: 0x3a2018, e: HHD.rock, life: [4, 5] }); fx.disc(p, 1.2, HHD.rock, 2, { tex: 'cracks', a: .7, k: 1.6, hold: .7, y: .03 });
   };
   function houndLook() {
-    const L = wolfLook(HHD, 1.05, hhIn), tick = L.tick;
+    const L = wolfLook(HHD, 2.1, hhIn, 1.16), tick = L.tick;
     L.tick = (dt, e) => {
       tick(dt, e);
       if (Math.random() < dt * 18) fx.emit(1, { p: { x: e.pos.x, y: rnd(.2, .6), z: e.pos.z }, r: .35, v: .2, up: 1, life: rnd(.5, 1), size: .16, grow: 1.3, c: Math.random() < .3 ? HHD.dark : HHD.flame, c2: HHD.dark, k: 2.2, drag: 1 });   // its body burning
@@ -2438,14 +2437,13 @@ export function initScene(el, api) {
   }
   // Cackling Companions' look (HyenaCompanionPlayerSummoned: HyenaArmour.sm, HyenaMonster .mat; HandoftheClan spawn.ao,
   // monster_spawn_IN_smoke.pet; wolfhowl.ao decoytotem_midline.pet): a hyena in its fur's light grey (the lightest 5% of
-  // its texture, 124 / 112 / 107: its mean 64 / 54 / 52 is the ground's), 1 m long (its mesh is 197 units long, the
-  // Azmerian Wolf's 317), emerging in near-black smoke (0.009 / 0.01 / 0.013) with grey
+  // its texture, 124 / 112 / 107: its mean 64 / 54 / 52 is the ground's), 1.96 m long and 1.12 m high (its mesh is 197 x 113 units), emerging in near-black smoke (0.009 / 0.01 / 0.013) with grey
   // dust (0.22) and debris; 0.81 s in it whoops (its emerge whoop event), Hindering the enemies near it (keywords.json
   // Hinder), and its howl's ring grows for 0.5 s from 0.93 s (ring.mat: tan 0.61 / 0.4 / 0.25, its highlight
-  // 1.9 / 0.56 / 0.19), 1100 units across: 2.8 m round at the wolf's scale. Its bite Maims 25% of the time
-  // (HyenaCompanionMelee maim_on_hit_%). The hyena is the scene's wolf (wolf.glb, Quaternius CC0) in its colour.
+  // 1.9 / 0.56 / 0.19), 1100 units across: 5.4 m round. Its bite Maims 25% of the time
+  // (HyenaCompanionMelee maim_on_hit_%). The hyena is the scene's wolf (wolf.glb) in its colour.
   // note: the whoop Hinders within its howl's ring (the data gives no radius); its belly is its fur's colour too
-  const HYE = { fur: 0x7c706b, light: 0x7c706b, spirit: 0, smoke: 0x030304, dust: 0x707070, ring: 0x9b6540, hi: 0xff4b19, R: 2.8 };
+  const HYE = { fur: 0x7c706b, light: 0x7c706b, spirit: 0, smoke: 0x030304, dust: 0x707070, ring: 0x9b6540, hi: 0xff4b19, R: 5.4 };
   // Spiraling Conspiracy (Roost of the Raven King; its text, summon_spiraling_conspiracy, its monster TangmazuRavensDaemon's
   // skills: monsters.json). Its flock circles you, one undamageable minion (no figure of its own): Winged Entropy deals its
   // physical and chaos damage over time to the enemies within its 2 m of you, 5% more of it and 5% more area per Raven in
@@ -2580,11 +2578,11 @@ export function initScene(el, api) {
   }
   function hyenaLook(S) {
     const MC = monSkill('HyenaCompanionMelee')?.sets[0].const['maim_on_hit_%'] || 0;
-    const L = wolfLook(HYE, 1, p => {
+    const L = wolfLook(HYE, 1.96, p => {
       fx.emit(18, { p: { x: p.x, y: .3, z: p.z }, r: .5, v: .5, up: 1, life: 1, size: .45, grow: 1.6, c: HYE.smoke, smoke: true, a: .8, drag: 1 });
       fx.ring(p, .2, 1, HYE.dust, .5, { a: .5 }); fx.emit(12, { p: { x: p.x, y: .1, z: p.z }, r: .5, v: .8, up: .3, life: 1, size: .35, grow: 1.5, c: HYE.dust, smoke: true, a: .45, drag: 1.5 });
       fx.emit(25, { p: { x: p.x, y: .1, z: p.z }, r: .4, v: 2, up: 2.5, life: .9, size: .05, c: HYE.dust, g: 10, drag: .5 });   // its debris
-    });
+    }, 1.12);
     let whoop = 0;
     return { ...L,
       tick(dt, e) {
@@ -7691,7 +7689,7 @@ export function initScene(el, api) {
   }
   function minionOpts(S) {
     const k = S.name;
-    return k === 'Supporting Fire' ? SF_OPTS : k === 'Spirit Vessel' ? svOpts(S) : k === 'Azmerian Wolf' ? { look: wolfLook() } : k === 'Wolf Pack' ? { look: wolfLook(WOLFC, 1.2, wolfIn) } : k === 'Summon Infernal Hound' ? { look: houndLook() } : k === 'Cackling Companions' ? { look: hyenaLook(S) } : k === 'Manifest Weapon' ? { look: mwLook(S) } : k === 'Mist Raven' ? { look: ravenLook(S) } : k === 'Rhoa Mount' ? { look: rhoaLook() } : k === 'Wild Protector' ? wbsOpts() : k === 'Skeletal Arsonist' ? { bomb: arsBomb } : k === 'Skeletal Brute' ? { brute: true } : k === 'Skeletal Cleric' ? { idle: true } : k === 'Skeletal Frost Mage' ? { bomb: fmShard } : k === 'Skeletal Storm Mage' ? { chains: djScale(monSkill('ArcSkeletonMageMinion').sets[0], 'number_of_chains', S.dmg.stats), arc: true } : {};
+    return k === 'Supporting Fire' ? SF_OPTS : k === 'Spirit Vessel' ? svOpts(S) : k === 'Azmerian Wolf' ? { look: wolfLook() } : k === 'Wolf Pack' ? { look: wolfLook(WOLFC, 2.42, wolfIn, 1.13) } : k === 'Summon Infernal Hound' ? { look: houndLook() } : k === 'Cackling Companions' ? { look: hyenaLook(S) } : k === 'Manifest Weapon' ? { look: mwLook(S) } : k === 'Mist Raven' ? { look: ravenLook(S) } : k === 'Rhoa Mount' ? { look: rhoaLook() } : k === 'Wild Protector' ? wbsOpts() : k === 'Skeletal Arsonist' ? { bomb: arsBomb } : k === 'Skeletal Brute' ? { brute: true } : k === 'Skeletal Cleric' ? { idle: true } : k === 'Skeletal Frost Mage' ? { bomb: fmShard } : k === 'Skeletal Storm Mage' ? { chains: djScale(monSkill('ArcSkeletonMageMinion').sets[0], 'number_of_chains', S.dmg.stats), arc: true } : {};
   }
   // Skeletal Storm Mage (its text, its monster's skills: monsters.json). Each Mage casts Arc: lightning to the enemy,
   // Chaining on to its number of others (chain, Arc's look). Used again while they are out, the gem Commands the Mage
@@ -7778,7 +7776,7 @@ export function initScene(el, api) {
         const MI = S.dmg?.sum?.['explode_on_low_life_%_maximum_life_to_deal'], low = q0 && q0.life > 0 && q0.life <= q0.max * LOW;
         if (MI && low && !e.blew) { const x = q0.max * MI / 100; boom({ x: e.pos.x, z: e.pos.z }, SIM.area, { ...MS, dmg: { ...S.dmg, hits: { fire: [x, x] }, trig: [] }, els: ['fire'], el: 'fire', mult: 1, src: 'trigger' }); }
         if (q0) e.blew = low;
-        const g0 = time < e.holdT ? e.pos : o.goal?.(e), d = o.idle ? null : near(e.pos, ranged ? 12 : 9), goal = g0 || (d ? d.pos : pp), k = dist(goal, e.pos), stop = g0 ? 0 : d ? SP?.stop?.() ?? o.reach ?? (ranged ? 7 : 1.1) : 2.4;   // o.idle: it only follows you; o.goal: where it is sent; e.holdT: it stays while it acts
+        const g0 = time < e.holdT ? e.pos : o.goal?.(e), d = o.idle ? null : near(e.pos, ranged ? 12 : 9), goal = g0 || (d ? d.pos : pp), k = dist(goal, e.pos), stop = g0 ? 0 : d ? SP?.stop?.() ?? o.reach ?? o.look?.reach ?? (ranged ? 7 : 1.1) : 2.4;   // o.idle: it only follows you; o.goal: where it is sent; e.holdT: it stays while it acts
         if (k > .05) f.group.rotation.y = Math.atan2(goal.x - e.pos.x, goal.z - e.pos.z);
         const ON = e.companion && (time < (me.compOns ?? -9) || sheet().compShiftOns && (me.form || me.demon) && inSight(pp, e.pos) && dist(e.pos, pp) <= sheet().overgrow.r);   // Companions' Onslaught (the tree's on kill)
         // (a hair past where it stops: walking exactly up to it leaves it a rounding error short, never in reach)

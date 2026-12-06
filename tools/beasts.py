@@ -153,6 +153,53 @@ KING = dict(BEAR,
     bones=[('hips', 'hips', 'tail1', None)] + [b for b in BEAR['bones'] if b[0] != 'hips'] + [('tail', 'tail1', 'tail3', 'hips'), ('tail2', 'tail3', 'tail4', 'tail')],
 )
 
+# ---------- the wolf on all fours (Azmerian Wolf, Wolf Pack; Infernal Hound and the hyenas in their colours, app/scene.js
+# wolfLook sizing each to its game mesh): a lean body, a ruff at its chest, a long head, pricked ears and a bushy tail,
+# 2.5 m nose to tail tip here. Moves: idle, walk (a leg and its opposite together), run (a gallop) and bite (a lunge)
+WOLF = dict(
+    k=1, colour=(118, 110, 108), light=(176, 169, 165), claw=(60, 54, 52),
+    pts=mirror({
+        'hips': (0, .45, .74, .16), 'belly': (0, .05, .76, .18), 'chest': (0, -.33, .8, .22), 'ruff': (0, -.48, .86, .2),
+        'neck': (0, -.62, .98, .13), 'head': (0, -.8, 1.07, .12), 'snout': (0, -1.0, 1.01, .065), 'nose': (0, -1.12, .99, .04),
+        'jaw': (0, -.97, .95, .05), 'earL': (.07, -.76, 1.2, .045), 'eartipL': (.08, -.73, 1.32, .012),
+        'shL': (.12, -.38, .62, .1), 'elL': (.12, -.36, .36, .062), 'wrL': (.12, -.38, .1, .04), 'pawL': (.12, -.45, .04, .045),
+        'hipL': (.12, .45, .64, .13), 'kneeL': (.13, .33, .4, .075), 'ankleL': (.13, .52, .18, .045), 'footL': (.13, .48, .05, .04), 'toeL': (.13, .39, .03, .035),
+        'tail1': (0, .62, .76, .08), 'tail2': (0, .92, .62, .09), 'tail3': (0, 1.18, .46, .06), 'tail4': (0, 1.38, .36, .02),
+    }),
+    anchors={},
+    links=mirror_list([('hips', 'belly'), ('belly', 'chest'), ('chest', 'ruff'), ('ruff', 'neck'), ('neck', 'head'), ('head', 'snout'), ('snout', 'nose'), ('head', 'jaw'),
+        ('head', 'earL'), ('earL', 'eartipL'), ('chest', 'shL'), ('shL', 'elL'), ('elL', 'wrL'), ('wrL', 'pawL'),
+        ('hips', 'hipL'), ('hipL', 'kneeL'), ('kneeL', 'ankleL'), ('ankleL', 'footL'), ('footL', 'toeL'),
+        ('hips', 'tail1'), ('tail1', 'tail2'), ('tail2', 'tail3'), ('tail3', 'tail4')]),
+    light_pts={'snout', 'jaw'}, claw_pts={'nose', 'pawL', 'pawR', 'toeL', 'toeR'},
+    bones=mirror_list([('hips', 'hips', 'tail1', None), ('spine', 'hips', 'belly', 'hips'), ('chest', 'belly', 'chest', 'spine'), ('neck', 'chest', 'head', 'chest'),
+        ('head', 'head', 'nose', 'neck'), ('earL', 'earL', 'eartipL', 'head'),
+        ('armL', 'shL', 'elL', 'chest'), ('forearmL', 'elL', 'wrL', 'armL'), ('handL', 'wrL', 'pawL', 'forearmL'),
+        ('thighL', 'hipL', 'kneeL', 'hips'), ('shinL', 'kneeL', 'ankleL', 'thighL'), ('footL', 'ankleL', 'toeL', 'shinL'),
+        ('tail', 'tail1', 'tail3', 'hips'), ('tail2', 'tail3', 'tail4', 'tail')]),
+    # a leg's X swings it back (+); the neck's X lowers the head (+); the tail's Z sways it
+    moves={
+        'idle': (2.4, True, [(0, {}), (.5, {'chest': (-2, 0, 0), 'neck': (6, 0, 0), 'tail': (0, 0, 10), 'hips@': (0, 0, -.015)}), (1, {})]),
+        'walk': (1.0, True, [
+            (0, {'armL': (-22, 0, 0), 'forearmL': (10, 0, 0), 'armR': (18, 0, 0), 'forearmR': (-20, 0, 0), 'thighL': (20, 0, 0), 'shinL': (-8, 0, 0), 'thighR': (-22, 0, 0), 'shinR': (14, 0, 0), 'tail': (0, 0, 8), 'neck': (3, 0, 0)}),
+            (.5, {'armL': (18, 0, 0), 'forearmL': (-20, 0, 0), 'armR': (-22, 0, 0), 'forearmR': (10, 0, 0), 'thighL': (-22, 0, 0), 'shinL': (14, 0, 0), 'thighR': (20, 0, 0), 'shinR': (-8, 0, 0), 'tail': (0, 0, -8), 'neck': (-3, 0, 0)}),
+            (1, None)]),
+        'run': (.5, True, [   # a gallop: stretched out, then gathered
+            (0, {'hips': (-5, 0, 0), 'armL': (-50, 0, 0), 'armR': (-42, 0, 0), 'forearmL': (10, 0, 0), 'forearmR': (8, 0, 0),
+                 'thighL': (45, 0, 0), 'thighR': (38, 0, 0), 'shinL': (-12, 0, 0), 'shinR': (-10, 0, 0), 'neck': (8, 0, 0), 'tail': (-8, 0, 0), 'hips@': (0, 0, .06)}),
+            (.5, {'hips': (5, 0, 0), 'armL': (40, 0, 0), 'armR': (34, 0, 0), 'forearmL': (-45, 0, 0), 'forearmR': (-40, 0, 0),
+                 'thighL': (-45, 0, 0), 'thighR': (-38, 0, 0), 'shinL': (35, 0, 0), 'shinR': (30, 0, 0), 'neck': (-6, 0, 0), 'tail': (10, 0, 0), 'hips@': (0, 0, -.03)}),
+            (1, None)]),
+        'bite': (.55, False, [(0, {}), (.35, {'hips@': (0, .08, -.04), 'neck': (-20, 0, 0), 'head': (-12, 0, 0), 'thighL': (10, 0, 0), 'thighR': (10, 0, 0)}),
+            (.6, {'hips@': (0, -.18, -.06), 'hips': (6, 0, 0), 'neck': (22, 0, 0), 'head': (8, 0, 0), 'armL': (-25, 0, 0), 'armR': (-25, 0, 0), 'thighL': (-12, 0, 0), 'thighR': (-12, 0, 0)}),
+            (1, {})]),
+    },
+)
+
+# Summon Infernal Hound's hound (HellhoundDemon.sm, HellhoundDemonSkillc.mat): the wolf in its skin's dark violet-grey (its mean
+# 54 / 47 / 54, its lightest 5% 102 / 99 / 111), glowing orange through cracks (its glow texture 157 / 54 / 21)
+HOUND = dict(WOLF, colour=(54, 47, 54), light=(102, 99, 111), claw=(30, 26, 28), lava=(157, 54, 21), cracks=(.3, .014))
+
 # ---------- the wyvern: on two legs, its body level and its tail long as the game's wyvern.sm (512 units long, 193 high, wings
 # 812 across = 4.9 x 1.9 x 7.8 m, drawn at that size), each wing an arm, a forearm and long fingers with skin between them.
 # It stands on its legs and the wrists of its folded wings (FOLD) and walks on them, spreads them to
@@ -263,7 +310,7 @@ def build(name, spec):
     for f in ob.data.polygons:
         n = min(pts, key=lambda p: (p[1] - f.center).length)[0]
         f.material_index = 2 if n in spec['claw_pts'] else 1 if n in spec['light_pts'] else 0
-    if spec.get('cracks'): cracks(ob, *spec['cracks'], spec['light'])
+    if spec.get('cracks'): cracks(ob, *spec['cracks'], spec.get('lava', spec['light']))
     if spec.get('membranes'):   # the skin of a wing: thin faces between its bones (both sides drawn), in the claws' colour
         import bmesh
         bm = bmesh.new(); bm.from_mesh(ob.data); vs = {}
@@ -325,7 +372,7 @@ def shot(path, side=True, size=4):   # a picture of the model as it stands (for 
 
 def main():
     for n in NAMES:
-        spec = {'werewolf': WEREWOLF, 'bear': BEAR, 'bearking': KING, 'wyvern': WYVERN}[n]
+        spec = {'werewolf': WEREWOLF, 'bear': BEAR, 'bearking': KING, 'wyvern': WYVERN, 'wolf': WOLF, 'hound': HOUND}[n]
         ob, rig = build(n, spec)
         animate(rig, spec['moves'], spec['k'])
         if RENDER:
