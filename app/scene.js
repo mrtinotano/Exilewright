@@ -7686,11 +7686,12 @@ export function initScene(el, api) {
   }
   // The skeletons' bodies (skeleton.glb, made on the mannequin's rig: tools/skeleton.py; the game's are 1.82-1.86 m, the
   // mannequin's height, the Brute's 120%), each with the weapon its .ao has (Metadata/Monsters/Skeletons/PlayerSummoned:
-  // the rig PlayerMinions/<weapons> and its attachments) and the move it uses with it
-  const SKEL_LOOK = { 'Skeletal Warrior': ['One Hand Swords', 'Shields', 'swing'], 'Skeletal Reaver': ['One Hand Axes', 'One Hand Axes', 'swing'], 'Skeletal Brute': ['Two Hand Maces', null, 'slam', 1.2],
-    'Skeletal Sniper': ['Bows', null, 'shoot'], 'Skeletal Cleric': ['Sceptres', null, 'castFwd'], 'Skeletal Storm Mage': ['Staves', null, 'castFwd'], 'Skeletal Frost Mage': [null, null, 'castFwd'], 'Skeletal Arsonist': [null, null, 'throw'] };
+  // the rig PlayerMinions/<weapons> and its attachments),
+  // the move it uses with it, and what it wears (its attachments: the p_<part> pieces of skeleton.glb) and its eyes' glow
+  const SKEL_LOOK = { 'Skeletal Warrior': ['One Hand Swords', 'Shields', 'swing', 1, ['warrior']], 'Skeletal Reaver': ['One Hand Axes', 'One Hand Axes', 'swing', 1, ['reaver']], 'Skeletal Brute': ['Two Hand Maces', null, 'slam', 1.2, ['brute', 'bracer', 'greave']],
+    'Skeletal Sniper': ['Bows', null, 'shoot', 1, ['sniper', 'cuff']], 'Skeletal Cleric': ['Sceptres', null, 'castFwd', 1, ['cleric']], 'Skeletal Storm Mage': ['Staves', null, 'castFwd', 1, ['storm']], 'Skeletal Frost Mage': [null, null, 'castFwd', 1, ['frost']], 'Skeletal Arsonist': [null, null, 'throw', 1, ['ars']] };
   function skelBody(f, name) {
-    const [weapon, offhand, move, k = 1] = SKEL_LOOK[name] || [null, null, 'punch'], G = makeHumanoid(fx, 'models/skeleton.glb');
+    const [weapon, offhand, move, k = 1, parts] = SKEL_LOOK[name] || [null, null, 'punch'], G = makeHumanoid(fx, 'models/skeleton.glb', parts);
     f.group.traverse(m => { if (m.isMesh) m.visible = false; });
     G.setLook({ weapon, offhand }); G.group.scale.setScalar(k); f.group.add(G.group);
     const plate = f.group.children.find(m => m.isSprite); if (plate) plate.position.y *= k;

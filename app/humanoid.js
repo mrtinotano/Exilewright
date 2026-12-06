@@ -240,7 +240,7 @@ const WEAPON = {   // item class → family and model
   Staves: ['staff', 'staff'], Talismans: ['unarmed', ''], Wands: ['wand', 'wand'], Sceptres: ['wand', 'sceptre'],   // a Talisman worn on the fists: nothing in the hand
 };
 
-export function makeHumanoid(fx, file = 'models/mannequin.glb') {   // file: another body on the mannequin's rig (skeleton.glb: tools/skeleton.py), in its own colours
+export function makeHumanoid(fx, file = 'models/mannequin.glb', parts = []) {   // file: another body on the mannequin's rig (skeleton.glb: tools/skeleton.py), in its own colours; parts: which of its p_<part> pieces it wears
   const root = new THREE.Group(), jt = {};
   const joint = (name, parent, x, y, z) => { const g = new THREE.Group(); g.name = name; g.position.set(x, y, z); parent.add(g); return jt[name] = g; };
   joint('body', root, 0, 0, 0); joint('hips', jt.body, 0, .92, 0); joint('spine', jt.hips, 0, .14, 0); joint('chest', jt.spine, 0, .26, 0); joint('head', jt.chest, 0, .25, 0);
@@ -272,7 +272,7 @@ export function makeHumanoid(fx, file = 'models/mannequin.glb') {   // file: ano
     const inv = root.matrixWorld.clone().invert(), bones = [], B = n => model.getObjectByName('DEF-' + n), P = n => B(n).getWorldPosition(new THREE.Vector3()).applyMatrix4(inv), d = (a, b) => P(b).sub(P(a));
     model.traverse(o => {
       if (o.isBone) bones.push(o);
-      else if (o.isMesh) { o.castShadow = true; o.frustumCulled = false; if (file.endsWith('mannequin.glb')) o.material.color.set(o.material.name === 'M_Joints' ? 0x30343b : 0xd3d7dc); o.material.roughness = .55; }
+      else if (o.isMesh) { o.castShadow = true; o.frustumCulled = false; if (o.name.startsWith('p_')) o.visible = /^p_eye/.test(o.name) || parts.some(k => o.name.startsWith('p_' + k)); if (file.endsWith('mannequin.glb')) o.material.color.set(o.material.name === 'M_Joints' ? 0x30343b : 0xd3d7dc); o.material.roughness = .55; }
     });
     // each bone: its parent, how it lies in the file, and where the clip and the figure have it (w, in the figure's space)
     const list = bones.map(b => ({ b, up: bones.indexOf(b.parent), rest: b.quaternion.clone(), a: new THREE.Quaternion(), w: new THREE.Quaternion(), j: null, leg: /hips|thigh|shin|foot|toe/.test(b.name), finger: /f_|thumb/.test(b.name) ? b.name.slice(-1) : '' }));
