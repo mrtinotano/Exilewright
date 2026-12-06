@@ -12,6 +12,23 @@ const D = Math.PI / 180, TAU = Math.PI * 2, WHITE = new THREE.Color(1, 1, 1), cl
 const rnd = (a, b) => a + Math.random() * (b - a);
 const smooth = k => { k = clamp(k, 0, 1); return k * k * (3 - 2 * k); };
 const std = (color, roughness = .85, metalness = 0, o = {}) => new THREE.MeshStandardMaterial({ color, roughness, metalness, ...o });
+// the summoned skeletons' glow (SkeletonGlow.fxgraph on their SummonSkeleton_*.mat): pale green (its Hue .8 / 1 / .868)
+// at the edges as they face away from the eye (its MaskShape, 1 to 0 over the facing), under two noises drifting
+// through it (its caustic textures, scrolling). note: the noises are the shader's own, and its strength (the game's 5,
+// in its light) is the scene's
+const RIM_T = { value: 0 };
+function rim(m) {
+  m.onBeforeCompile = sh => {
+    sh.uniforms.rimT = RIM_T;
+    sh.vertexShader = 'varying vec3 vRim;\n' + sh.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\n vRim = position;');
+    sh.fragmentShader = 'uniform float rimT; varying vec3 vRim;\n' + sh.fragmentShader.replace('#include <emissivemap_fragment>', `#include <emissivemap_fragment>
+      { float f = 1. - smoothstep(0., 1., clamp(dot(normal, normalize(vViewPosition)), 0., 1.));
+        vec3 q = vRim * 14.; float n = (.6 + .4 * sin(q.x + rimT * .55 + sin(q.y * .7))) * (.65 + .35 * sin(q.y * .5 - rimT * .4 + sin(q.z)));
+        totalEmissiveRadiance += vec3(.8, 1., .868) * f * f * n * .9; }`);
+  };
+  m.customProgramCacheKey = () => 'skelRim'; return m;
+}
+const RIM_PARTS = /^(Skeleton|p_(warriorPlate|sniperHood|sniperRobe|reaverTop|reaverRobe))/;   // the pieces in SummonSkeleton_*.mat; the rest wear their own
 
 // ---------- poses: three numbers a joint, in degrees when written and radians when stored
 // trunk joints: lean forward, turn left, bend left. arms and legs: raise forward, raise sideways, turn inward.
@@ -277,7 +294,7 @@ export function makeHumanoid(fx, file = 'models/mannequin.glb', parts = []) {   
     const inv = root.matrixWorld.clone().invert(), bones = [], B = n => model.getObjectByName('DEF-' + n), P = n => B(n).getWorldPosition(new THREE.Vector3()).applyMatrix4(inv), d = (a, b) => P(b).sub(P(a));
     model.traverse(o => {
       if (o.isBone) bones.push(o);
-      else if (o.isMesh) { o.castShadow = true; o.frustumCulled = false; if (o.name.startsWith('p_')) o.visible = /^p_eye/.test(o.name) || parts.some(k => o.name.startsWith('p_' + k)); if (file.endsWith('mannequin.glb')) o.material.color.set(o.material.name === 'M_Joints' ? 0x30343b : 0xd3d7dc); o.material.roughness = .55; }
+      else if (o.isMesh) { o.castShadow = true; o.frustumCulled = false; if (o.name.startsWith('p_')) o.visible = /^p_eye/.test(o.name) || parts.some(k => o.name.startsWith('p_' + k)); if (file.endsWith('skeleton.glb') && RIM_PARTS.test(o.name)) rim(o.material); if (file.endsWith('mannequin.glb')) o.material.color.set(o.material.name === 'M_Joints' ? 0x30343b : 0xd3d7dc); o.material.roughness = .55; }
     });
     // each bone: its parent, how it lies in the file, and where the clip and the figure have it (w, in the figure's space)
     const list = bones.map(b => ({ b, up: bones.indexOf(b.parent), rest: b.quaternion.clone(), a: new THREE.Quaternion(), w: new THREE.Quaternion(), j: null, leg: /hips|thigh|shin|foot|toe/.test(b.name), finger: /f_|thumb/.test(b.name) ? b.name.slice(-1) : '' }));
@@ -371,7 +388,7 @@ export function makeHumanoid(fx, file = 'models/mannequin.glb', parts = []) {   
     let g = group(left ? jt.haL : jt.haR, 0, -PALM, 0);
     fam = f; held = g; stance = STANCE[f]; glow = string = spark = null;
     g.rotation.x = model === 'crossbow' ? Math.PI : Math.PI / 2;
-    const SK = { sword: std(0x5b5246, .5, .6), axe: std(0x746f6c, .5, .6), hammer: std(0x4f4136, .6, .5), bow: std(0x5c4938, .85), bone: std(0x6a5a46, .8), staff: std(0x2d201f, .85), hilt: std(0x2a2420, .9) };
+    const SK = { sword: rim(std(0x5b5246, .5, .6)), axe: rim(std(0x746f6c, .5, .6)), hammer: std(0x4f4136, .6, .5), bow: rim(std(0x5c4938, .85)), bone: rim(std(0x6a5a46, .8)), staff: rim(std(0x2d201f, .85)), hilt: std(0x2a2420, .9) };
     let top = 0, low = 0;
     const blade = (y, r, side = 1) => { const m = put(g, cyl(r, r, .014, 14, false, 0, Math.PI).rotateY(-Math.PI / 2).rotateZ(Math.PI / 2), M.metal, 0, y, .02 * side); m.scale.z = side; return m; };
     const orb = (y, r) => { glow = fx.orb('arcane', r); glow.position.y = y; g.add(glow); orbs.push(glow); };
@@ -409,7 +426,7 @@ export function makeHumanoid(fx, file = 'models/mannequin.glb', parts = []) {   
     tip.position.set(0, top, left ? .05 : 0); grip2.position.set(0, low, 0); nock.position.set(0, 0, -.2); butt.position.set(0, -top, 0); g.add(tip, butt, grip2, nock);
     // the other hand: a shield on the forearm, a focus over the palm, a quiver on the back
     if (off === 'Skeleton Shield') {   // SkeletonShield05: 0.49 m across, its spiked boss out to 0.21 m
-      const m = std(0x504742, .6, .5); shieldM = put(jt.elL, cyl(.245, .245, .035, 16).rotateZ(Math.PI / 2), m, .07, -.15, 0); put(jt.elL, new THREE.ConeGeometry(.06, .17, 8).rotateZ(-Math.PI / 2), m, .17, -.15, 0);
+      const m = rim(std(0x504742, .6, .5)); shieldM = put(jt.elL, cyl(.245, .245, .035, 16).rotateZ(Math.PI / 2), m, .07, -.15, 0); put(jt.elL, new THREE.ConeGeometry(.06, .17, 8).rotateZ(-Math.PI / 2), m, .17, -.15, 0);
     } else if (shield) {
       const r = off === 'Shields' ? .3 : .19;
       shieldM = put(jt.elL, cyl(r, r, .035, 16).rotateZ(Math.PI / 2), off === 'Shields' ? M.wood : M.metal, .07, -.15, 0); put(jt.elL, ball(.07, 8, 6), M.metal, .09, -.15, 0);
@@ -496,7 +513,7 @@ export function makeHumanoid(fx, file = 'models/mannequin.glb', parts = []) {   
     fall() { down = 1e-4; act = null; },
     // s: { moving, speed (m/s), hold (the key is held: the next use follows), charge (0 to 1 while one builds), roll (0 to 1), leap (0 to 1), dash (0 to 1) }
     update(dt, s = {}) {
-      time += dt;
+      time += dt; RIM_T.value = performance.now() / 1000;
       // the Storm Mage's staff (skeleton_storm_staff.pet on its tip): 55.6 lightning bolts a second off it, each 0.15-0.55 s,
       // 0.15-0.37 m long (lightningdrop's 185 units x 0.1, x 0.83-2 along it) every way, in its blue (staff_dropbolt_R.mat).
       // note: drawn whole, not grown out over their life
