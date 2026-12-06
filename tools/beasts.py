@@ -1,7 +1,7 @@
-# The simulator's animal forms (the werewolf, the bear and Fury of the King's bear), made in Blender from a skeleton of points: each point a ball of
+# The simulator's animal forms (the werewolf, the bear, Fury of the King's bear, the wyvern), made in Blender from a skeleton of points: each point a ball of
 # its radius (Blender's Skin modifier), smoothed once, rigged to bones and posed for each move. Their shapes, colours and
 # sizes follow the game's (its shapeshift skins' textures and meshes); the moves are the app's own.
-#   blender -b --disable-autoexec --python tools/beasts.py -- app/models werewolf bear bearking writes <out>/<name>.glb
+#   blender -b --disable-autoexec --python tools/beasts.py -- app/models werewolf bear bearking wyvern    writes <out>/<name>.glb
 #   ... -- <dir> werewolf --render                                                            also renders each move's poses
 import bpy, sys, math
 from mathutils import Vector
@@ -153,8 +153,68 @@ KING = dict(BEAR,
     bones=[('hips', 'hips', 'tail1', None)] + [b for b in BEAR['bones'] if b[0] != 'hips'] + [('tail', 'tail1', 'tail3', 'hips'), ('tail2', 'tail3', 'tail4', 'tail')],
 )
 
+# ---------- the wyvern: on two legs, its body level and its tail long as the game's wyvern.sm (512 units long, 193 high, wings
+# 812 across = 4.9 x 1.9 x 7.8 m, drawn at that size), each wing an arm, a forearm and long fingers with skin between them.
+# It stands on its legs and the wrists of its folded wings (FOLD) and walks on them, spreads them to
+# strike (Wing Blast), breathes from a lowered head (Flame Breath, Oil Barrage, Rolling Magma) and bites (Devour), as in the game
+def wings(l, r=None):   # the same turns for both wings, the second side mirrored (its Z turns the other way)
+    r = r or l
+    out = {}
+    for b, (x, y, z) in l.items(): out[b + 'L'] = (x, y, z)
+    for b, (x, y, z) in r.items(): out[b + 'R'] = (x, -y, -z)
+    return out
+# its stance as in the game: crouched on its legs, each wing's elbow out at its side, the forearm down to the ground (the
+# wrist a fore foot) and the fingers folded back along its flank (turns found in Blender by aiming each bone that way)
+LEGS = {'thighL': (-31, 1, 5), 'shinL': (36, -1, 3), 'footL': (-29, -1, -4), 'thighR': (-31, -1, -5), 'shinR': (36, 1, -3), 'footR': (-29, 1, 4)}
+FOLD = {**wings({'arm': (4, -1, 19), 'forearm': (-103, -15, -12), 'hand': (14, -22, 116)}), **LEGS, 'hips@': (0, 0, -.44), 'neck': (-12, 0, 0), 'head': (10, 0, 0)}
+def fold(d): return {**FOLD, **d}
+WYVERN = dict(
+    k=1, colour=(165, 142, 126), light=(210, 184, 168), claw=(110, 92, 84),
+    pts=mirror({
+        'hips': (0, .6, 1.05, .3), 'belly': (0, .15, 1.15, .4), 'chest': (0, -.35, 1.3, .4), 'neck1': (0, -.75, 1.5, .24), 'neck2': (0, -1.1, 1.66, .18),
+        'head': (0, -1.35, 1.68, .2), 'snout': (0, -1.65, 1.62, .13), 'nose': (0, -1.83, 1.58, .08), 'jaw': (0, -1.55, 1.5, .1),
+        'crest1': (0, -1.22, 1.98, .02), 'crest2': (0, -.85, 1.82, .02), 'crest3': (0, -.4, 1.72, .02),
+        'hipL': (.24, .55, .95, .24), 'kneeL': (.28, .3, .6, .16), 'ankleL': (.28, .6, .25, .09), 'footL': (.28, .4, .06, .09), 'toeL': (.28, .18, .04, .05),
+        'tail1': (0, 1.0, 1.05, .2), 'tail2': (0, 1.6, .98, .13), 'tail3': (0, 2.3, .9, .06), 'tail4': (0, 3.05, .85, .02),
+        'shL': (.3, -.4, 1.45, .13), 'elbowL': (1.1, -.4, 1.5, .08), 'wristL': (2.1, -.35, 1.5, .06),
+        'f1L': (3.9, -.3, 1.5, .02), 'f2L': (3.2, .4, 1.45, .02), 'f3L': (2.4, .9, 1.4, .02),
+    }),
+    anchors=mirror({'flankL': (.2, .6, 1.1)}),   # where the skin of the wing meets the body
+    links=mirror_list([('hips', 'belly'), ('belly', 'chest'), ('chest', 'neck1'), ('neck1', 'neck2'), ('neck2', 'head'), ('head', 'snout'), ('snout', 'nose'), ('head', 'jaw'),
+        ('head', 'crest1'), ('neck1', 'crest2'), ('chest', 'crest3'),
+        ('hips', 'hipL'), ('hipL', 'kneeL'), ('kneeL', 'ankleL'), ('ankleL', 'footL'), ('footL', 'toeL'),
+        ('hips', 'tail1'), ('tail1', 'tail2'), ('tail2', 'tail3'), ('tail3', 'tail4'),
+        ('chest', 'shL'), ('shL', 'elbowL'), ('elbowL', 'wristL'), ('wristL', 'f1L'), ('wristL', 'f2L'), ('wristL', 'f3L')]),
+    membranes=mirror_list([('wristL', 'f1L', 'f2L'), ('wristL', 'f2L', 'f3L'), ('wristL', 'f3L', 'flankL'), ('elbowL', 'wristL', 'flankL'), ('shL', 'elbowL', 'flankL')]),
+    light_pts={'belly', 'jaw', 'snout'}, claw_pts={'crest1', 'crest2', 'crest3', 'toeL', 'toeR'},
+    bones=mirror_list([('hips', 'hips', 'tail1', None), ('spine', 'hips', 'belly', 'hips'), ('chest', 'belly', 'chest', 'spine'), ('neck', 'chest', 'neck2', 'chest'),
+        ('head', 'neck2', 'nose', 'neck'),
+        ('armL', 'shL', 'elbowL', 'chest'), ('forearmL', 'elbowL', 'wristL', 'armL'), ('handL', 'wristL', 'f1L', 'forearmL'),
+        ('thighL', 'hipL', 'kneeL', 'hips'), ('shinL', 'kneeL', 'ankleL', 'thighL'), ('footL', 'ankleL', 'toeL', 'shinL'),
+        ('tail', 'tail1', 'tail3', 'hips'), ('tail2', 'tail3', 'tail4', 'tail')]),
+    # a wing bone's X lifts it (+) or lowers it (-), its Z swings it back (+); a leg's X swings it back (+); the body's X lowers its front (+)
+    moves={
+        'idle': (2.8, True, [(0, FOLD), (.5, fold({'chest': (-3, 0, 0), 'neck': (-16, 0, 0), 'tail': (0, 0, 6), 'hips@': (0, 0, .02)})), (1, FOLD)]),
+        'run': (.8, True, [   # a leg and the other wing's wrist step forward together
+            (0, {'thighL': (-43, 2, 4), 'shinL': (32, -1, 4), 'footL': (-13, -1, -5), 'thighR': (6, 0, -5), 'shinR': (17, 0, 0), 'footR': (-47, 1, 3),
+                 'armL': (4, -1, 19), 'forearmL': (-93, 13, 13), 'handL': (54, -33, 60), 'armR': (4, 1, -19), 'forearmR': (-90, 38, 38), 'handR': (-6, -16, -139),
+                 'hips@': (0, 0, -.4), 'neck': (-6, 0, 0), 'tail': (0, 0, -8)}),
+            (.5, {'thighL': (6, 0, 5), 'shinL': (17, 0, 0), 'footL': (-47, -1, -3), 'thighR': (-43, -2, -4), 'shinR': (32, 1, -4), 'footR': (-13, 1, 5),
+                 'armL': (4, -1, 19), 'forearmL': (-90, -38, -38), 'handL': (-6, 16, 139), 'armR': (4, 1, -19), 'forearmR': (-93, -13, -13), 'handR': (54, 33, -60),
+                 'hips@': (0, 0, -.4), 'neck': (-6, 0, 0), 'tail': (0, 0, 8)}),
+            (1, None)]),
+        'bite': (.6, False, [(0, FOLD), (.35, fold({'neck': (-30, 0, 0), 'head': (-15, 0, 0), 'chest': (-8, 0, 0)})), (.6, fold({'neck': (30, 0, 0), 'head': (20, 0, 0), 'chest': (10, 0, 0)})), (1, FOLD)]),
+        # Wing Blast: wings flung open, a beat down, folded again
+        'blast': (.9, False, [(0, FOLD), (.35, fold({**wings({'arm': (30, 0, -10), 'forearm': (0, 0, 0), 'hand': (10, 0, 0)}), 'chest': (-10, 0, 0), 'neck': (-20, 0, 0)})),
+            (.6, fold({**wings({'arm': (-30, 0, 5), 'forearm': (-15, 0, 0), 'hand': (0, 0, 0)}), 'chest': (8, 0, 0), 'neck': (5, 0, 0)})), (1, FOLD)]),
+        # a breath: head low and forward, wings half open
+        'breath': (1, False, [(0, FOLD), (.25, fold({'chest': (-6, 0, 0), 'neck': (25, 0, 0), 'head': (-20, 0, 0)})),
+            (.8, fold({'chest': (-6, 0, 0), 'neck': (28, 0, 0), 'head': (-22, 0, 0)})), (1, FOLD)]),
+    },
+)
+
 def P(spec, k):   # a point in metres at the game's size
-    v = spec['pts'][k] if isinstance(k, str) else k
+    v = (spec['pts'].get(k) or spec['anchors'][k]) if isinstance(k, str) else k
     return Vector(v[:3]) * spec['k']
 
 def build(name, spec):
@@ -178,13 +238,21 @@ def build(name, spec):
     for f in ob.data.polygons:
         n = min(pts, key=lambda p: (p[1] - f.center).length)[0]
         f.material_index = 2 if n in spec['claw_pts'] else 1 if n in spec['light_pts'] else 0
+    if spec.get('membranes'):   # the skin of a wing: thin faces between its bones (both sides drawn), in the claws' colour
+        import bmesh
+        bm = bmesh.new(); bm.from_mesh(ob.data); vs = {}
+        faces = [bm.faces.new([vs.setdefault(n, bm.verts.new(P(spec, n))) for n in poly]) for poly in spec['membranes']]
+        for f in faces: f.material_index = 2; f.smooth = True
+        bmesh.ops.subdivide_edges(bm, edges=list({e for f in faces for e in f.edges}), cuts=5, use_grid_fill=True)
+        bm.to_mesh(ob.data); bm.free()
     # the rig: each bone's Z turned so its own X is the world's X (a turn on X bends it front to back)
     arm = bpy.data.armatures.new(name + '_rig'); rig = bpy.data.objects.new(name + '_rig', arm); bpy.context.scene.collection.objects.link(rig)
     bpy.context.view_layer.objects.active = rig; bpy.ops.object.mode_set(mode='EDIT')
     for bn, a, b, par in spec['bones']:
         e = arm.edit_bones.new(bn); e.head, e.tail = P(spec, a), P(spec, b)
         d = (e.tail - e.head).normalized(); z = Vector((1, 0, 0)).cross(d)
-        if z.length > .2: e.align_roll(z)
+        if abs(d.x) > .7: e.align_roll(Vector((0, 0, 1)))   # a wing bone: its own Z up, so X lifts it and Z swings it
+        elif z.length > .2: e.align_roll(z)
         if par: e.parent = arm.edit_bones[par]
     bpy.ops.object.mode_set(mode='OBJECT')
     ob.select_set(True); rig.select_set(True); bpy.context.view_layer.objects.active = rig
@@ -219,11 +287,11 @@ def animate(rig, moves, K):
 def pose_at(rig, move, t):   # the rig at a share of a move (for its pictures)
     rig.animation_data.action = bpy.data.actions[move]; bpy.context.scene.frame_set(1 + round(t * rig.animation_data.action.frame_range[1] - 1))
 
-def shot(path, side=True):   # a picture of the model as it stands (for checking its shape and poses)
+def shot(path, side=True, size=4):   # a picture of the model as it stands (for checking its shape and poses)
     sc = bpy.context.scene
     cam = bpy.data.objects.get('cam') or bpy.data.objects.new('cam', bpy.data.cameras.new('cam'))
     if cam.name not in sc.collection.objects: sc.collection.objects.link(cam)
-    cam.data.type = 'ORTHO'; cam.data.ortho_scale = 4; sc.camera = cam
+    cam.data.type = 'ORTHO'; cam.data.ortho_scale = size; sc.camera = cam
     cam.location = (6, 0, 1.2) if side else (3.5, -4.5, 2.2); cam.rotation_euler = (math.radians(90), 0, math.radians(90)) if side else (math.radians(78), 0, math.radians(38))
     sc.render.engine = 'BLENDER_WORKBENCH'; sc.display.shading.light = 'STUDIO'; sc.display.shading.color_type = 'MATERIAL'
     sc.render.resolution_x, sc.render.resolution_y = 480, 480; sc.render.filepath = path
@@ -231,15 +299,15 @@ def shot(path, side=True):   # a picture of the model as it stands (for checking
 
 def main():
     for n in NAMES:
-        spec = {'werewolf': WEREWOLF, 'bear': BEAR, 'bearking': KING}[n]
+        spec = {'werewolf': WEREWOLF, 'bear': BEAR, 'bearking': KING, 'wyvern': WYVERN}[n]
         ob, rig = build(n, spec)
         animate(rig, spec['moves'], spec['k'])
         if RENDER:
-            shot(OUT + '/' + n + '_side.png'); shot(OUT + '/' + n + '_34.png', False)
+            Z = max(4, max(ob.dimensions) * 1.1); shot(OUT + '/' + n + '_side.png', True, Z); shot(OUT + '/' + n + '_34.png', False, Z)
             for mv in spec['moves']:
                 pose_at(rig, mv, .5); bpy.context.view_layer.update(); e = ob.evaluated_get(bpy.context.evaluated_depsgraph_get())
                 print('POSE', n, mv, 'height %.2f m' % (max(v[2] for v in e.bound_box) - min(v[2] for v in e.bound_box)))
-                for t in (.35, .6): pose_at(rig, mv, t); shot(OUT + '/%s_%s_%d.png' % (n, mv, t * 100), False)
+                for t in (.35, .6): pose_at(rig, mv, t); shot(OUT + '/%s_%s_%d.png' % (n, mv, t * 100), False, Z)
             rig.animation_data.action = None
         bpy.ops.object.select_all(action='SELECT')
         bpy.ops.export_scene.gltf(filepath=OUT + '/' + n + '.glb', export_format='GLB', export_animation_mode='ACTIONS', export_force_sampling=True, export_yup=True, export_cameras=False, export_lights=False, use_selection=False)
