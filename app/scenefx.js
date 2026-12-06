@@ -246,8 +246,8 @@ export function createFx(scene) {
       up(0); return add(m, dur, up, true);
     },
     // short glowing streak that flies from a to b (arrows of a rain, falling shards)
-    streak(a, b, c, dur = .2, w = .03, len = 1.2) {
-      const m = new THREE.Mesh(TUBE, glowMat(c, 3, 1)); m.scale.set(w, len, w);
+    streak(a, b, c, dur = .2, w = .03, len = 1.2, k = 3) {
+      const m = new THREE.Mesh(TUBE, glowMat(c, k, 1)); m.scale.set(w, len, w);
       m.quaternion.setFromUnitVectors(UP, tv.subVectors(a, b).normalize()); m.position.copy(a);
       const tr = ['fire', 'cold', 'chaos'].includes(c);
       return add(m, dur, k => { m.position.lerpVectors(a, b, k); if (tr) fx.trail(m.position, c, true); });

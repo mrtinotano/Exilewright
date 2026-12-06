@@ -7836,7 +7836,7 @@ export function initScene(el, api) {
         const DM = e.slain && S.dmg?.sum?.['minion_on_death_heal_nearby_minions_for_%_of_life_and_remove_ailments'];
         if (DM) for (const o of objs) if (o !== e && o.minion && !o.dead && o.segs?.[0]?.max && inSight(e.pos, o.pos) && dist(o.pos, e.pos) <= S.dmg.sum.minion_on_death_heal_radius / 10) o.segs[0].life = Math.min(o.segs[0].max, o.segs[0].life + L * DM / 100);
       } };
-    if (SG) { e.act = (dur, at) => SG.G.act(SG.move, dur, at); e.healed = SG.G.healed; }   // its move for a use made elsewhere (a Cleric's Heal and Revive: clerics())
+    if (SG) { e.act = (dur, at) => SG.G.act(SG.move, dur, at); e.healed = SG.G.healed; e.surge = SG.G.surge; }   // its move for a use made elsewhere (a Cleric's Heal and Revive: clerics())
     const L = S.dmg?.minionLife;
     // Spirit Walker's Sacred Unity: the Bear Spirit (Wild Protector) takes its share of your damage before you, as Loyalty, and regenerates its life
     const SU = S.dmg?.sum || {}, FN = S.dmg?.finals || {}, bear = S.name === 'Wild Protector';
@@ -14143,7 +14143,8 @@ export function initScene(el, api) {
   // the minion (skeleton_heal.epk: heal_pulse_pass, its edges lit, makeHumanoid healed) with a small glow at its start for
   // 1 s (heal_start_R.mat: 0 to 20 to 30 units, fading from its start), a ring on the ground for 0.5 s (its alpha up to
   // its middle, then down),
-  // ribbons for 1-1.4 s and embers for 1.5-4 s (skeleton_heal.pet), a trail from the Cleric (heal_surge.epk); a Revive
+  // ribbons for 1-1.4 s and embers for 1.5-4 s (skeleton_heal.pet); nothing between the two: the Cleric's own sceptre lit,
+  // trailing (heal_surge.epk on its R_Weapon, makeHumanoid surge); a Revive
   // a flash for 0.3 s, ribbons spiralling up for 1-1.4 s and embers for 1.5-4 s (skeleton_revive_surge.pet). note: its
   // reach is not in the data (any minion); the counts and sizes are the scene's
   const CLR = { ground: 0x95ffac, start: 0xdaffe3, ribbon: 0xbcffd6, revive: 0xf4fff8, wisp: 0xe9fff1 };
@@ -14161,17 +14162,16 @@ export function initScene(el, api) {
       if (!per || time < (o.healNext ?? 0)) continue;
       const w = objs.filter(x => x.minion && !x.dead && x !== o && x.segs && x.segs[0].life < x.segs[0].max).sort((a, b) => a.segs[0].life / a.segs[0].max - b.segs[0].life / b.segs[0].max)[0];
       if (!w) continue;
-      o.healNext = time + HL.cast; o.act?.(HL.cast, CLR_AT.heal);
-      later(HL.cast * CLR_AT.heal, () => { if (o.dead || w.dead) return; w.heal = { until: time + H.const.base_skill_effect_duration / 1000, per }; clrHeal(o, w); });   // at its animation's contact (CLR_AT)
+      o.healNext = time + HL.cast; o.act?.(HL.cast, CLR_AT.heal); o.surge?.(HL.cast * .8);   // its sceptre lit from its start to 0.8 s of its 1 s (heal_sceptre_book_01's heal_surge)
+      later(HL.cast * CLR_AT.heal, () => { if (o.dead || w.dead) return; w.heal = { until: time + H.const.base_skill_effect_duration / 1000, per }; clrHeal(w); });   // at its animation's contact (CLR_AT)
     }
   }
-  function clrHeal(o, w) {
+  function clrHeal(w) {
     const q = { x: w.pos.x, y: .9, z: w.pos.z };
-    fx.streak(V(o.pos.x, 1.2, o.pos.z), V(q.x, q.y, q.z), CLR.ribbon, .35, .03, 1);   // its trail
-    fx.glow(q, .28, CLR.start, 1, 2.4); fx.ring({ x: q.x, z: q.z }, .2, .8, CLR.ground, .5, { a: .7, k: 2.2, alpha: [[0, 0], [.5, .97], [1, 0]] });   // its start: 30 units at most; its ground's alpha
+    fx.glow(q, .28, CLR.start, 1, 1.2); fx.ring({ x: q.x, z: q.z }, .2, .8, CLR.ground, .5, { a: .4, k: 1.2, alpha: [[0, 0], [.5, .97], [1, 0]] });   // its start: 30 units at most; its ground's alpha
     if (w.healed) fx.add(new THREE.Object3D(), 1, k => w.healed(k < 1 ? k : 0));   // its pulse over the minion (heal_pulse_pass)
-    for (let k = 0; k < 4; k++) { const a = rnd(TAU); fx.streak(V(q.x + Math.cos(a) * .3, .1, q.z + Math.sin(a) * .3), V(q.x + Math.cos(a) * .15, rnd(1.2, 1.8), q.z + Math.sin(a) * .15), CLR.ribbon, rnd(1, 1.4) * .6, .025, .8); }
-    fx.emit(10, { p: q, r: .3, h: .8, v: .2, up: .6, life: rnd(1.5, 4) * .5, size: .03, c: CLR.ground, c2: 'white', k: 2.4, drag: 1 });
+    for (let k = 0; k < 4; k++) { const a = rnd(TAU); fx.streak(V(q.x + Math.cos(a) * .3, .1, q.z + Math.sin(a) * .3), V(q.x + Math.cos(a) * .15, rnd(1.2, 1.8), q.z + Math.sin(a) * .15), CLR.ribbon, rnd(1, 1.4) * .6, .02, .8, 1); }
+    fx.emit(10, { p: q, r: .3, h: .8, v: .2, up: .6, life: rnd(1.5, 4) * .5, size: .03, c: CLR.ground, c2: 'white', k: 1.4, drag: 1 });
   }
   function clrRevive(p) {
     const q = { x: p.x, y: .8, z: p.z };
