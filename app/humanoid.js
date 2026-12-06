@@ -232,11 +232,11 @@ const MOVES = {
   block: [['Melee_Blocking', .5]],   // held: the shield up
 };
 const RAISE = ['Ranged_Magic_Raise', .67];   // a charge without a bow: the hand raised by this second as it fills
+const STAFF_BOLT = { grow: [[0, 0], [.28, .69], [1, 1]], alpha: [[0, 0], [.14, 1], [1, 0]], flick: .515 };   // staff_dropbolt_R.mat
 // standing still: the pack's waiting move of each family, over its stance (the rest: Idle_A)
 // The pack's character holds a one-handed weapon otherwise: those keep the stance's weapon arm.
 // Idle_A (its pack's broad body: arms held out, knees bent) on the slim figure: its legs not taken (left straight), its arms
 // let most of the way down toward the joints' rest (hanging). note: how far is the scene's
-const STAFF_BOLT = { grow: [[0, 0], [.28, .69], [1, 1]], alpha: [[0, 0], [.14, 1], [1, 0]], flick: .515 };   // staff_dropbolt_R.mat
 const SLACK = [['shL', .85], ['shR', .85], ['elL', .75], ['elR', .75]], Q0 = new THREE.Quaternion();
 const IDLE = { two: 'Melee_2H_Idle', qstaff: 'Melee_2H_Idle', crossbow: 'Melee_2H_Idle', bow: 'Ranged_Bow_Idle' };
 const OWN_ARM = { one: 1, spear: 1, wand: 1, staff: 1, crossbow: 1 };

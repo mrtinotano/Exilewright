@@ -241,7 +241,7 @@ export function createFx(scene) {
       }
       const g = new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts, false, 'catmullrom', jitter ? .05 : .5), n * 3, w, 5, false);
       const m = new THREE.Mesh(g, glowMat(c, 3.2, 1)); m.userData.own = true;
-      const all = g.index.count, seg = all / (n * 3);
+      const seg = g.index.count / (n * 3);
       const up = t => { if (o.grow) g.setDrawRange(0, Math.max(seg, Math.round(keys(o.grow, t) * n * 3) * seg)); m.material.opacity = (o.alpha ? keys(o.alpha, t) : 1 - t) * (o.flick != null && t > o.flick ? +(Math.random() < .5) : jitter ? rnd(.55, 1) : 1); };
       up(0); return add(m, dur, up, true);
     },
