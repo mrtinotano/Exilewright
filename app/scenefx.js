@@ -12,6 +12,8 @@ export const hex = c => typeof c === 'number' ? c : COL[c] ?? COL.arcane;
 export const css = c => '#' + hex(c).toString(16).padStart(6, '0');
 const rnd = (a = 1, b) => b === undefined ? Math.random() * a : a + Math.random() * (b - a);
 const TAU = Math.PI * 2, ease = k => 1 - (1 - k) ** 3;
+// a curve's value at k: its points [[time, value], ...] (a .mat's Colour A), straight between them
+const keys = (P, k) => { let i = 1; while (i < P.length - 1 && P[i][0] < k) i++; const [t0, v0] = P[i - 1], [t1, v1] = P[i]; return v0 + (v1 - v0) * Math.min(1, Math.max(0, (k - t0) / (t1 - t0 || 1))); };
 
 // ---------- textures (drawn once on canvases: white shapes with alpha, tinted by the materials)
 function tex(w, h, draw, repeat) {
@@ -176,14 +178,14 @@ export function createFx(scene) {
     // expanding ring on the ground
     ring(p, r0, r1, c, dur = .45, o = {}) {
       const m = flat(o.tex ? T[o.tex] : T.ring, glowMat(c, o.k ?? 2.2), p, r0, o.y ?? .06);
-      return add(m, dur, k => { const r = r0 + (r1 - r0) * ease(k); m.scale.set(r, 1, r); m.material.opacity = (o.a ?? 1) * (1 - k * k); });
+      return add(m, dur, k => { const r = r0 + (r1 - r0) * ease(k); m.scale.set(r, 1, r); m.material.opacity = (o.a ?? 1) * (o.alpha ? keys(o.alpha, k) : 1 - k * k); });
     },
     // flash of a filled area
     disc(p, r, c, dur = .35, o = {}) {
       const m = flat(T[o.tex || 'disc'], o.dark ? darkMat(c, o.a ?? .8) : glowMat(c, o.k ?? 1.6, o.a ?? .8), p, r, o.y ?? .05);
       if (o.spin) m.rotation.y = rnd(TAU);
       const a = o.a ?? .8;
-      return add(m, dur, k => { m.material.opacity = a * (o.hold ? Math.min(1, (1 - k) / (1 - o.hold)) : 1 - k); if (o.spin) m.rotation.y += o.spin * .016; });
+      return add(m, dur, k => { m.material.opacity = a * (o.alpha ? keys(o.alpha, k) : o.hold ? Math.min(1, (1 - k) / (1 - o.hold)) : 1 - k); if (o.spin) m.rotation.y += o.spin * .016; });
     },
     // lasting decal: returns { mesh, set(r), remove() }
     decal(p, r, texName, c, o = {}) {
@@ -226,9 +228,9 @@ export function createFx(scene) {
         mat.opacity = 1 - sink * .6;
       });
     },
-    pillar(p, r, h, c, dur = .25, k = 3, o = {}) {   // o.soft: fading to nothing up it; o.grow: rising to its height over its life (r kept)
+    pillar(p, r, h, c, dur = .25, k = 3, o = {}) {   // o.soft: fading to nothing up it; o.grow / o.shrink: rising to its height / sinking from it over its life (r kept); o.alpha: its opacity's curve
       const m = new THREE.Mesh(TUBE, glowMat(c, k, .9, o.soft ? T.rise : null)); m.position.set(p.x, 0, p.z); m.scale.set(r, o.grow ? .01 : h, r);
-      return add(m, dur, t => { const s = o.grow ? r : r * (1 - t * .8); m.scale.set(s, o.grow ? h * Math.max(.01, t) : h, s); m.material.opacity = .9 * (1 - t); });
+      return add(m, dur, t => { const s = o.grow || o.shrink ? r : r * (1 - t * .8); m.scale.set(s, o.grow ? h * Math.max(.01, t) : o.shrink ? h * Math.max(.01, 1 - t * t * (3 - 2 * t)) : h, s); m.material.opacity = .9 * (o.alpha ? keys(o.alpha, t) : 1 - t); });
     },
     // jagged bolt between two points (jitter 0 = straight beam)
     bolt(a, b, c, dur = .16, w = .045, jitter = .32) {

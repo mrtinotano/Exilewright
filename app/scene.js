@@ -7574,15 +7574,18 @@ export function initScene(el, api) {
       }, o), o);
     });
   }
-  // a Skeleton rising (undead_summon_skeletons summon_circle.pet): a white rune on the ground for 4 s, a green wave
-  // rising for 1.25 s (mp_cone: 0.76 m round and high, a faint noise), its edge ring for 1.45-1.55 s and its rim of light
-  // for 1.3 s (lightbeammid: 0.8 m across, rising to 1.6 m; its light from its texture, fading up it); its swings trail pale green
+  // a Skeleton rising (undead_summon_skeletons summon_circle.pet): a white rune on the ground, aglow for the first half of
+  // its 4 s (summon_rune_R.mat's Emissive Multiplier: up by 0.1 of it, gone by 0.5; after, an unlit engraving, not drawn),
+  // a green wave for 1.25 s (mp_cone: 0.76 m round and high, a faint noise; summon_wave_R1.mat: its alpha 0 / 1 at 0.18 /
+  // 0.51 at 0.44 / 0, sinking to the ground), its edge ring for 1.45-1.55 s (its glows' strengths the scene's) (summon_edge_R.mat: 0 / 1 at 0.38 / 0.37 at
+  // 0.58 / 0, widening x1.35) and its rim of light for 1.3 s (lightbeammid: 0.8 m across, rising to 1.6 m; its light from
+  // its texture, fading up it, its alpha 1 to 0); its swings trail pale green
   // (melee_trail.ao, the summon's green: its trail's colour is in its texture). note: the sizes are the scene's
   const SKL = { wave: 0xbcffd6, rune: 0xffffff, trail: 0xd6ffe6 };
   function skSummon(p) {
-    fx.disc(p, .9, SKL.rune, 4, { tex: 'rune', a: .5, k: 1.6, hold: .6, y: .04 });
-    fx.pillar(p, .76, .76, SKL.wave, 1.25, .35, { soft: true }); fx.pillar(p, .4, 1.6, SKL.wave, 1.3, .35, { soft: true, grow: true });   // its wave; its rim, a beam of light
-    fx.ring(p, .3, .9, SKL.wave, rnd(1.45, 1.55), { a: .7, k: 2.2 });
+    fx.disc(p, .9, SKL.rune, 2, { tex: 'rune', a: .5, k: .8, y: .04, alpha: [[0, 0], [.2, 1], [1, 0]] });
+    fx.pillar(p, .76, .76, SKL.wave, 1.25, .35, { soft: true, shrink: true, alpha: [[0, 0], [.18, 1], [.44, .51], [1, 0]] }); fx.pillar(p, .4, 1.6, SKL.wave, 1.3, .35, { soft: true, grow: true });   // its wave; its rim, a beam of light
+    fx.ring(p, .67, .9, SKL.wave, rnd(1.45, 1.55), { a: .7, k: 2.2, alpha: [[0, 0], [.38, 1], [.58, .37], [1, 0]] });
   }
   // a persistent minion's own options, as summoned or Revived
   // Spirit Vessel (Forgotten Warden's; its text, its monster SpiritVessel: WereBear's art with the armour's variations,
