@@ -7355,7 +7355,7 @@ export function initScene(el, api) {
   }
   // Skeletal Arsonist (its text, its monster's skills: monsters.json). Each Arsonist attacks with Fire Bomb, a bomb lobbed
   // at the enemy that explodes on hit over its radius (FireBombSkeletonMinion: 1.6 m, 70% of it to fire); landing on no
-  // enemy, after its base_skill_detonation_time (2 s); its Hidden burning ground lasts 0 s, so none. Used again while
+  // enemy, its base_skill_detonation_time (2 s) after it is thrown (as your grenades; its flight 0.5 s, the scene's); its Hidden burning ground lasts 0 s, so none. Used again while
   // they are out, the gem Commands: the Arsonist nearest the minion you target (within the Command's
   // command_minion_target_ally_search_radius of your cursor, 3 m) detonates it (Explosive Demise: its 3 s cooldown each,
   // its attack ×3 all as fire, and 8% of the minion's life as fire: arsonist_destructive_link_%_of_life_as_fire_damage,
@@ -7371,14 +7371,14 @@ export function initScene(el, api) {
   // ×3 as fire; the bomb's bounce is not simulated; the counts and sizes are the scene's
   const ARS = { flame: 0xffa459, ember: 0xffe7e7, mark: 0xff887c, ring: 0xffb0aa, blood: 0x6a0808, smoke: 0x3a3330, scorch: 0x1a120c, rock: 0x6b5a48 };
   function arsBomb(e, d, MX) {
-    const R = monSkill('FireBombSkeletonMinion').sets[0].const.active_skill_base_area_of_effect_radius / 10, c = { x: d.pos.x, z: d.pos.z };
+    const K = monSkill('FireBombSkeletonMinion').sets[0].const, R = K.active_skill_base_area_of_effect_radius / 10, c = { x: d.pos.x, z: d.pos.z }, FLY = .5;
     const fuse = m => () => { if (Math.random() < .5) fx.emit(1, { p: m.position, r: .02, v: .3, up: .6, life: .3, size: .03, c: EGR.fuse, c2: 'white', k: 2.4, drag: 1 }); };
     const m = fx.orb(EGR.body, .1);
-    lob(m, V(e.pos.x, 1.3, e.pos.z), V(c.x, .12, c.z), .5, 1.8, () => {
+    lob(m, V(e.pos.x, 1.3, e.pos.z), V(c.x, .12, c.z), FLY, 1.8, () => {
       const blow = () => { arsBoom(c, R); area(c, R, MX); };
       if (inside(c, .3).length) return blow();   // on an enemy: at once
       const g = fx.orb(EGR.body, .1); g.position.set(c.x, .12, c.z);
-      thing(g, 2, { tick: fuse(g), end: blow });
+      thing(g, K.base_skill_detonation_time / 1000 - FLY, { tick: fuse(g), end: blow });   // its fuse counts from when it is thrown, as a grenade's
     }, { spin: true, each: fuse(m) });
   }
   function arsBoom(c, R) {
