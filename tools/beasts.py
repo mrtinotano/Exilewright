@@ -156,7 +156,7 @@ KING = dict(BEAR,
 # ---------- the wyvern: on two legs, its body level and its tail long as the game's wyvern.sm (512 units long, 193 high, wings
 # 812 across = 4.9 x 1.9 x 7.8 m, drawn at that size), each wing an arm, a forearm and long fingers with skin between them.
 # It stands on its legs and the wrists of its folded wings (FOLD) and walks on them, spreads them to
-# strike (Wing Blast), breathes from a lowered head (Flame Breath, Oil Barrage, Rolling Magma) and bites (Devour), as in the game
+# strike (Wing Blast), flies for Flame Breath, breathes from a lowered head (Oil Barrage, Rolling Magma) and bites (Devour), as in the game
 def wings(l, r=None):   # the same turns for both wings, the second side mirrored (its Z turns the other way)
     r = r or l
     out = {}
@@ -207,6 +207,13 @@ WYVERN = dict(
         # Wing Blast: wings flung open, a beat down, folded again
         'blast': (.9, False, [(0, FOLD), (.35, fold({**wings({'arm': (30, 0, -10), 'forearm': (0, 0, 0), 'hand': (10, 0, 0)}), 'chest': (-10, 0, 0), 'neck': (-20, 0, 0)})),
             (.6, fold({**wings({'arm': (-30, 0, 5), 'forearm': (-15, 0, 0), 'hand': (0, 0, 0)}), 'chest': (8, 0, 0), 'neck': (5, 0, 0)})), (1, FOLD)]),
+        # Flame Breath: in the air as the game's (its flying_idle and flame_breath), wings beating, legs hanging, head down at the ground
+        'flybreath': (.7, True, [
+            (0, {**wings({'arm': (35, 0, -8), 'forearm': (-10, 0, 0), 'hand': (12, 0, 0)}), 'hips@': (0, 0, 1.3), 'hips': (12, 0, 0), 'thighL': (40, 0, 0), 'thighR': (40, 0, 0),
+                 'shinL': (30, 0, 0), 'shinR': (30, 0, 0), 'neck': (22, 0, 0), 'head': (8, 0, 0), 'tail': (-8, 0, 0)}),
+            (.5, {**wings({'arm': (-40, 0, 10), 'forearm': (-25, 0, 0), 'hand': (-18, 0, 0)}), 'hips@': (0, 0, 1.18), 'hips': (12, 0, 0), 'thighL': (34, 0, 0), 'thighR': (34, 0, 0),
+                 'shinL': (36, 0, 0), 'shinR': (36, 0, 0), 'neck': (24, 0, 0), 'head': (8, 0, 0), 'tail': (-12, 0, 0)}),
+            (1, None)]),
         # a breath: head low and forward, wings half open
         'breath': (1, False, [(0, FOLD), (.25, fold({'chest': (-6, 0, 0), 'neck': (25, 0, 0), 'head': (-20, 0, 0)})),
             (.8, fold({'chest': (-6, 0, 0), 'neck': (28, 0, 0), 'head': (-22, 0, 0)})), (1, FOLD)]),

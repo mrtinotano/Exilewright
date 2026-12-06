@@ -192,7 +192,7 @@ export function initScene(el, api) {
   };
   const toast = text => { toastEl.textContent = text; toastEl.classList.add('on'); toastT = 2.2; };
   const later = (sec, fn) => { timers.push({ s: sec, fn }); };
-  const hand = () => player.hand(V());
+  const hand = () => beastL?.mouth(V()) || player.hand(V());   // a beast's mouth when you are one
   // the character of the build (calc.js): defences, accuracy and recovery
   let shC = { at: -9, v: {} };
   // The Hammer of Faith's lesser Shrine buff and the modifiers Headhunter took from rare monsters, while they last, and the
@@ -2390,7 +2390,7 @@ export function initScene(el, api) {
   // With Fury of the King it is that talisman's beast instead (bearking.glb: the game's VesselOfWrathBalrog, dark rock with
   // glowing spikes, horns and a long tail, 528 x 240 units = 5.1 x 2.3 m), moving as the bear. The wyvern (wyvern.glb, 4.9 m
   // long, 1.9 m high, wings 7.8 m across: 512 x 193 x 812 units) stands with its wings folded up round it, walks on its legs and
-  // the wrists of its folded wings, spreads them for Wing Blast, breathes from a lowered head and bites (Devour).
+  // the wrists of its folded wings, spreads them for Wing Blast, breathes from a lowered head and bites (Devour); it takes off for Flame Breath and lands when it ends.
   const BEAST = {
     wolf: { glb: fetch('models/werewolf.glb').then(r => r.arrayBuffer()), idle: 'idle', move: 'run', hit: ['attack', 'attack2'],
       use: { 'Cross Slash': 'slash', 'Lunar Assault': 'assault', 'Pounce': 'pounce', 'Arctic Howl': 'howl', 'Lunar Blessing': 'howl' } },
@@ -2398,16 +2398,17 @@ export function initScene(el, api) {
       use: { 'Furious Slam': 'slam', 'Fury of the Mountain': 'slam', 'Molten Crash': 'slam', 'Rampage': 'slam', 'Ferocious Roar': 'roar' } },
   };
   BEAST.wyvern = { glb: fetch('models/wyvern.glb').then(r => r.arrayBuffer()), idle: 'idle', move: 'run', hit: ['bite'],
-    use: { 'Wing Blast': 'blast', 'Flame Breath': 'breath', 'Oil Barrage': 'breath', 'Rolling Magma': 'breath', 'Devour': 'bite' } };
+    use: { 'Wing Blast': 'blast', 'Oil Barrage': 'breath', 'Rolling Magma': 'breath', 'Devour': 'bite' },
+    fly: { 'Flame Breath': 'flybreath' }, mouth: .65 };   // mouth: its snout, .65 m along the head bone (neck2 to nose, 0.73 m in tools/beasts.py)   // in the air while it is channelled (the game's flamebreath animations are flying ones)
   BEAST.bearking = { ...BEAST.bear, glb: fetch('models/bearking.glb').then(r => r.arrayBuffer()) };
   function beastLook(B) {
-    let mx, acts, cur, last, strike = 0, m, gone = false, turn = 0, wait = null;
+    let mx, acts, cur, last, strike = 0, m, gone = false, turn = 0, wait = null, head;
     const play = (n, k = .2, again) => { if (!acts || cur === n && !again) return; acts[n].reset().fadeIn(k).play(); if (cur !== n) acts[cur]?.fadeOut(k); cur = n; };
     return {
       start(f) {
         Promise.all([B.glb, gltfL]).then(([buf, L]) => L.parse(buf.slice(0), '', g => {
           if (gone) return;
-          m = g.scene; m.traverse(o => { if (o.isMesh) { o.castShadow = true; o.frustumCulled = false; } });
+          m = g.scene; head = B.mouth && m.getObjectByName('head'); m.traverse(o => { if (o.isMesh) { o.castShadow = true; o.frustumCulled = false; } });
           f.group.add(m);
           mx = new THREE.AnimationMixer(m); acts = Object.fromEntries(g.animations.map(a => [a.name, mx.clipAction(a)]));
           for (const h of [...B.hit, ...Object.values(B.use || {})]) { acts[h].setLoop(THREE.LoopOnce); acts[h].clampWhenFinished = true; } play(B.idle); if (wait) this.hit(...wait);   // a skill used while it was loading (the one that shifted you)
@@ -2416,12 +2417,15 @@ export function initScene(el, api) {
       tick(dt) {
         mx?.update(dt);
         const v = last ? dist(pp, last) / dt : 0; last = { x: pp.x, z: pp.z };
-        if (time > strike) play(v > .3 ? B.move : B.idle);
+        const up = B.fly && Object.keys(B.fly).find(n => time - (chanAt[n] ?? -9) < .35);   // a flying skill still channelled: up there, landing after
+        if (up) play(B.fly[up], .3); else if (time > strike) play(v > .3 ? B.move : B.idle, cur && B.fly && Object.values(B.fly).includes(cur) ? .35 : .2);
       },
       hit(skill, T = .6) {   // the skill's own move if it has one, played in the time the skill takes
         if (!acts) { wait = [skill, T]; return; }
+        if (B.fly?.[skill]) return play(B.fly[skill], .3);   // its take-off: each pulse of the channel keeps it up (tick)
         const n = B.use?.[skill] || B.hit[turn++ % B.hit.length], a = acts[n]; wait = null;
         strike = time + Math.max(T, .3); play(n, .08, true); a.timeScale = a.getClip().duration / Math.max(T, .3); },
+      mouth: v => head?.localToWorld(v.set(0, B.mouth, 0)),   // along its head bone (+Y), B.mouth from its root
       end() { gone = true; m?.removeFromParent(); } };
   }
   let beastL = null, beastKids = null, beastOn = null, beastUse = null, beastLast = null;   // beastUse: the skill being used, set where it is
@@ -11661,7 +11665,7 @@ export function initScene(el, api) {
   // 0.35-3 s, 16 / 10.72 / 3); the ball trailing embers that fall and glow on the ground for 1-2.5 s and ribbons of molten
   // magma (magmaLiquid, 1.75-2.25 s); each impact a flash for 0.17-0.23 s, a ring for 0.25 s, a shimmer for 0.3 s, lava
   // splashing for 1.35-1.65 s, embers for 1.5-4 s, 16 bits of rock lying 8-12 s and the ground scorched for 3-3.2 s.
-  // note: the wyvern you shift into is not drawn (your hand is its mouth); how high it hops, the counts and sizes are the scene's
+  // note: spat from the mouth of the wyvern you shift into (hand()); how high it hops, the counts and sizes are the scene's
   const RMG = { spit: 0xffb15d, ember: 0xffd678, ball: 0xff8a2a, crust: 0x3a1608, lava: 0xff6a1a, rock: 0x2a1d16, scorch: 0x0c0705 };
   function rmImpact(c, R) {
     const q = { x: c.x, y: .3, z: c.z };
@@ -12316,7 +12320,7 @@ export function initScene(el, api) {
     blue: { core: 0xd8ecff, jet: 0x3388ff, jet2: 0x66a8ff, ember: 0x66a8ff, wave: 0x5c9dff, ring: 0x1f5cff, smoke: 0x3a4250 } };
   K.breath = S => {
     const st = S.dmg?.stats || {}, l = Math.min((st.active_skill_base_area_of_effect_radius || 0) / 10, dist(S.at, pp)), q = { x: pp.x + S.dx * l, z: pp.z + S.dz * l };
-    const E = !!S.breath, C = E ? { ...BREATH, ...BREATH.blue } : BREATH, m = V(pp.x + S.dx * .7, 2.6, pp.z + S.dz * .7), Q = V(q.x, .1, q.z);
+    const E = !!S.breath, C = E ? { ...BREATH, ...BREATH.blue } : BREATH, m = hand(), Q = V(q.x, .1, q.z);
     if (S.fresh) {
       fx.emit(14, { p: m, r: 1.4, v: -2.6, life: rnd(.6, 1), size: .05, c: E ? C.ember : C.suck, c2: 'white', k: 2.2, drag: .5 });
       fx.ring(pp, .3, 2.6, C.dust, .6, { a: .25 }); fx.emit(16, { p: { x: pp.x, y: .15, z: pp.z }, r: 1, v: 2.4, flat: true, life: rnd(1.25, 2), size: .5, grow: 1.6, c: 'dust', smoke: true, a: .25, drag: 1.4 });
