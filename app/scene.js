@@ -2324,11 +2324,10 @@ export function initScene(el, api) {
   function wolfLook(P = PACK, len = 3.15, summon = packIn, high = 1.49) {   // P: its colours (wisps only with P.wispA; P.glb: a model in its own colours), len and high: its length and height in metres
     let mx, acts, cur, last, bite = 0, born = time, mats = [];
     // its own place: a pack spread round you as a sunflower's seeds (the golden angle) rather than all on one spot, and round
-    // the enemy it bites at that same angle, its nose on it. It keeps to where you were until you are a few metres off (each
-    // its own few) and you stand still a moment, then runs to you: trailing you in a loose bunch as you go, round you once you
-    // stop (the game's videos: a cackle loose round you, not moving with you)
+    // the enemy it bites at that same angle, its nose on it. Its place by you trails you, each at its own pace: a loose bunch
+    // behind you as you go, round you once you stop (the game's videos: a cackle loose round you, not moving with you)
     const slot = wolfSlots.set(P, (wolfSlots.get(P) ?? -1) + 1).get(P) % 12, ang = slot * 2.39996, ring = len * .55 + .45 * Math.sqrt(slot), reach = len * .45 + .4;
-    const lag = 2 + (slot * 7 % 5) * .5; let at = null, was = null, movedAt = 0;
+    const pace = .9 + (slot * 7 % 5) * .2; let at = null, lastT = time;
     const play = n => { if (!acts || cur === n) return; acts[n].reset().fadeIn(.15).play(); acts[cur]?.fadeOut(.15); cur = n; };
     return {
       start(f, p) {
@@ -2352,8 +2351,8 @@ export function initScene(el, api) {
       },
       hit() { bite = time + .55; if (cur !== 'Attack') acts?.[cur]?.fadeOut(.1); cur = null; play('Attack'); },
       spot(e, d) {   // where it stands: its nose on the enemy it bites (45% of its length ahead of its middle), else its place by you
-        if (!was || dist(pp, was) > 1e-3) movedAt = time; was = { x: pp.x, z: pp.z };
-        if (!at || dist(pp, at) > lag || time - movedAt > .4) at = { x: pp.x, z: pp.z };
+        const q = Math.min(1, Math.min(.1, time - lastT) * pace); lastT = time;
+        if (!at) at = { x: pp.x, z: pp.z }; else { at.x += (pp.x - at.x) * q; at.z += (pp.z - at.z) * q; }
         const c = d ? d.pos : at, r = d ? reach : ring, x = c.x + Math.sin(ang) * r, z = c.z + Math.cos(ang) * r; return { x, z, face: d ? Math.atan2(c.x - x, c.z - z) : ang }; } };
   }
   // Summon Wolf's and Wolf Pack's wolf (WolfCompanionPlayerSummoned: WolfCompanion.ao, WolfCompanion.sm, WolfCompanionc.mat):
@@ -7787,10 +7786,14 @@ export function initScene(el, api) {
         if (MI && low && !e.blew) { const x = q0.max * MI / 100; boom({ x: e.pos.x, z: e.pos.z }, SIM.area, { ...MS, dmg: { ...S.dmg, hits: { fire: [x, x] }, trig: [] }, els: ['fire'], el: 'fire', mult: 1, src: 'trigger' }); }
         if (q0) e.blew = low;
         const g0 = time < e.holdT ? e.pos : o.goal?.(e), d = o.idle ? null : near(e.pos, ranged ? 12 : 9), spot = !g0 && o.look?.spot?.(e, d), goal = g0 || spot || (d ? d.pos : pp), k = dist(goal, e.pos), stop = g0 || spot ? 0 : d ? SP?.stop?.() ?? o.reach ?? (ranged ? 7 : 1.1) : 2.4;   // o.idle: it only follows you; o.goal: where it is sent; e.holdT: it stays while it acts; look.spot: its own place by you or by the enemy it bites
-        if (k > .05) f.group.rotation.y = Math.atan2(goal.x - e.pos.x, goal.z - e.pos.z); else if (spot) f.group.rotation.y = spot.face;
+        if (spot) { let da = (k > .3 ? Math.atan2(goal.x - e.pos.x, goal.z - e.pos.z) : spot.face) - f.group.rotation.y; da = Math.atan2(Math.sin(da), Math.cos(da)); f.group.rotation.y += Math.max(-4 * dt, Math.min(4 * dt, da * Math.min(1, dt * 6))); }   // turning (4 rad/s at most), not snapping round
+        else if (k > .05) f.group.rotation.y = Math.atan2(goal.x - e.pos.x, goal.z - e.pos.z);
         const ON = e.companion && (time < (me.compOns ?? -9) || sheet().compShiftOns && (me.form || me.demon) && inSight(pp, e.pos) && dist(e.pos, pp) <= sheet().overgrow.r);   // Companions' Onslaught (the tree's on kill)
         // (a hair past where it stops: walking exactly up to it leaves it a rounding error short, never in reach)
-        if (k > stop + 1e-6) { const v = Math.min(k - stop, 5.5 * (o.speed || 1) * (1 + ((sheet().minionMove || 0) + (e.companion ? sheet().companionMove || 0 : 0) + (ON ? ONSLAUGHT.move : 0) + PUPPET.move * pup()) / 100) * dt);   /* the tree's increased minion / companion movement speed */ e.pos.x += (goal.x - e.pos.x) / k * v; e.pos.z += (goal.z - e.pos.z) / k * v; e.pos.y = Math.abs(Math.sin(e.s * 9)) * .05; }
+        // one with its own place (look.spot) speeds up, slows as it nears it and is there within 0.15 m; others go flat out
+        if (k > stop + (spot ? .15 : 1e-6)) { const top = 5.5 * (o.speed || 1) * (1 + ((sheet().minionMove || 0) + (e.companion ? sheet().companionMove || 0 : 0) + (ON ? ONSLAUGHT.move : 0) + PUPPET.move * pup()) / 100);   /* the tree's increased minion / companion movement speed */
+          if (spot) e.spd = (e.spd || 0) + Math.max(-10 * dt, Math.min(8 * dt, Math.min(top, (k - stop) * 2) - (e.spd || 0)));
+          const v = Math.min(k - stop, (spot ? e.spd : top) * dt); e.pos.x += (goal.x - e.pos.x) / k * v; e.pos.z += (goal.z - e.pos.z) / k * v; e.pos.y = Math.abs(Math.sin(e.s * 9)) * .05; }
         else if (d && wait <= 0 && !S.dmg?.cmd) {   // (a djinn acts only on Command: djinnCast)
           // Muster: more per different kind of persistent minion you have; Upwelling's increased damage while you are not on full mana (as more here); Crazed Minions: more if it Revived Recently
           const MU = S.dmg?.sum?.['support_varied_troops_damage_+%_final_per_different_persistent_ominion'], UW = me.mana < me.maxM ? sheet().upwell || 0 : 0;
