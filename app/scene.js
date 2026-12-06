@@ -7716,9 +7716,12 @@ export function initScene(el, api) {
   // 0.5 s, a ring for 0.47-0.53 s and sparks for 1.5-3 s. note: the bolts at the end of your Command's use time; Arc's
   // pulses off Shocked enemies (its player's text) are not in its monster's data, so none; its fallen Skeletons' remains
   // are not drawn; the counts and sizes are the scene's
-  // a Mage's Arc goes out at its animation's contact (skeletonstormmageplayersummoned.ao: spell_projectile_staff_01a's at
-  // 0.50 s) of Arc's 1.25 s use (ArcSkeletonMageMinion), the same share of a faster one. note: that clip taken for its Arc
-  const SKEL_CONTACT = { 'Skeletal Storm Mage': .5006 / 1.25 };
+  // a skeleton's spell goes out at its animation's contact (its *playersummoned.ao, the first of each kind) as a share of
+  // its use (monsters.json), the same share of a faster one: a Storm Mage's Arc at 0.50 s of 1.25 s (spell_projectile_
+  // staff_01a), a Frost Mage's Ice Shard at 0.745 s of 1.25 s and an Arsonist's Fire Bomb at 0.75 s of 1 s (spell_projectile_
+  // unarmed_01), a Cleric's Heal at 0.385 s of 1 s (heal_sceptre_book_01) and Revive at 0.437 s of 1.2 s
+  // (resurrect_sceptre_book_01). note: which of a kind's clips the game plays is not in the data: the first taken
+  const SKEL_CONTACT = { 'Skeletal Storm Mage': .5006 / 1.25, 'Skeletal Frost Mage': .745 / 1.25, 'Skeletal Arsonist': .75 }, CLR_AT = { heal: .385, revive: .437 / 1.2 };
   const DST = { charge: 0x6c85ff, pull: 0x959fff, bolt: 0xa0acff, cone: 0x7c90ff, hot: 0xdadeff, ring: 0x7e97ff, spark: 0xffe7e7 };
   function smStorm(S) {
     const c = S.at || cursor, at = { x: c.x, z: c.z }, X = monSkill('DeathStormSkeletonStormMageMinion'), K = X.sets[0].const, H = S.dmg.storm;
@@ -7810,6 +7813,7 @@ export function initScene(el, api) {
           const hitAt = SG && SKEL_CONTACT[S.name];   // its spell going out at its animation's contact, not as the move starts
           SG?.G.act(SG.move, hitAt ? wait : Math.min(wait, 1), hitAt);   // a skeleton's move with its weapon (skelBody)
           if (SP) { const w = SP.blow(e, d, MX, k); if (w) wait = w; }
+          else if (o.bomb && hitAt) later(hitAt * wait, () => { if (!e.dead) o.bomb(e, d, MX, wait); });
           else if (o.bomb) { const w = o.bomb(e, d, MX, wait); if (w) wait = w; }   // its own next use (Spirit Vessel's copies)
           else if (o.slam && !(time < e.slamAt)) { e.slamAt = time + monSkill('GAExpedition2OctopusSlam').cooldown; vcSlam(e, d, { ...MX, ...hitEls(o.slam), dmg: { ...MX.dmg, hits: o.slam } }); }
           else if (o.brute && !(time < e.bbAt)) { e.bbAt = time + monSkill('BoneshatterBruteMinion').cooldown; brStrike(e, d, MX); }
@@ -7828,7 +7832,7 @@ export function initScene(el, api) {
         const DM = e.slain && S.dmg?.sum?.['minion_on_death_heal_nearby_minions_for_%_of_life_and_remove_ailments'];
         if (DM) for (const o of objs) if (o !== e && o.minion && !o.dead && o.segs?.[0]?.max && inSight(e.pos, o.pos) && dist(o.pos, e.pos) <= S.dmg.sum.minion_on_death_heal_radius / 10) o.segs[0].life = Math.min(o.segs[0].max, o.segs[0].life + L * DM / 100);
       } };
-    if (SG) e.act = dur => SG.G.act(SG.move, dur);   // its move for a use made elsewhere (a Cleric's Heal and Revive: clerics())
+    if (SG) e.act = (dur, at) => SG.G.act(SG.move, dur, at);   // its move for a use made elsewhere (a Cleric's Heal and Revive: clerics())
     const L = S.dmg?.minionLife;
     // Spirit Walker's Sacred Unity: the Bear Spirit (Wild Protector) takes its share of your damage before you, as Loyalty, and regenerates its life
     const SU = S.dmg?.sum || {}, FN = S.dmg?.finals || {}, bear = S.name === 'Wild Protector';
@@ -14144,14 +14148,15 @@ export function initScene(el, api) {
       if (o.dead) continue;
       const i = time < (o.revNext ??= time + every) ? -1 : me.fallen.findIndex(f => api.info(onS(f.name)?.g || {})?.gem?.types?.includes('CreatesSkeletonMinion'));
       if (i >= 0) {
-        const [f] = me.fallen.splice(i, 1), X = onS(f.name), p = around(o.pos, 1.5); o.revNext = time + every; o.healNext = time + RV.cast; o.act?.(RV.cast);
-        later(RV.cast, () => { if (!tog[f.name]) return; clrRevive(p); tog[f.name].objs.push(Object.assign(minion(X, p, Infinity, minionOpts(X)), { revAt: time, immune: time + (C.dmg.stats.skeletal_cleric_revived_skeletons_immune_for_X_ms || 0) / 1000 })); });   // at the end of its use time
+        const [f] = me.fallen.splice(i, 1), X = onS(f.name), p = around(o.pos, 1.5); o.revNext = time + every; o.healNext = time + RV.cast; o.act?.(RV.cast, CLR_AT.revive);
+        later(RV.cast * CLR_AT.revive, () => { if (!tog[f.name]) return; if (o.dead) return void me.fallen.push(f);   /* its Cleric slain first: still waiting */ clrRevive(p); tog[f.name].objs.push(Object.assign(minion(X, p, Infinity, minionOpts(X)), { revAt: time, immune: time + (C.dmg.stats.skeletal_cleric_revived_skeletons_immune_for_X_ms || 0) / 1000 })); });   // at its animation's contact (CLR_AT)
         continue;
       }
       if (!per || time < (o.healNext ?? 0)) continue;
       const w = objs.filter(x => x.minion && !x.dead && x !== o && x.segs && x.segs[0].life < x.segs[0].max).sort((a, b) => a.segs[0].life / a.segs[0].max - b.segs[0].life / b.segs[0].max)[0];
       if (!w) continue;
-      o.healNext = time + HL.cast; w.heal = { until: time + H.const.base_skill_effect_duration / 1000, per }; clrHeal(o, w); o.act?.(HL.cast);
+      o.healNext = time + HL.cast; o.act?.(HL.cast, CLR_AT.heal);
+      later(HL.cast * CLR_AT.heal, () => { if (o.dead || w.dead) return; w.heal = { until: time + H.const.base_skill_effect_duration / 1000, per }; clrHeal(o, w); });   // at its animation's contact (CLR_AT)
     }
   }
   function clrHeal(o, w) {
