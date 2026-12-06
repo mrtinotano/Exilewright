@@ -842,7 +842,8 @@ export function recovery(c, sum) {
     selfCurse: { reflect: !!sum.curses_reflected_to_self, effect: Math.max(0, 1 + v(sum, 'curse_effect_on_self_+%') / 100), time: Math.max(0, 1 + v(sum, 'self_curse_duration_+%') / 100) },
     // Ab Aeterno (a Dodge Roll avoids all Hits and leaves you Overencumbered), The Road Warrior (moving while Bleeding), Decree of
     // Loyalty (damage over time cannot bypass energy shield), Decree of Flight (the most Guard from maximum energy shield)
-    uDef: { rollAll: !!sum.dodge_roll_can_avoid_all_damage, overEnc: !!sum.overencumbrance_on_dodge_roll, noBleedMove: !!sum.no_extra_bleeding_damage_while_moving,
+    uDef: { bearKing: !!sum['non_skill_physical_damage_%_to_convert_to_fire_with_bear_skills'],   // only Fury of the King has it: its bear is drawn as its own beast
+      rollAll: !!sum.dodge_roll_can_avoid_all_damage, overEnc: !!sum.overencumbrance_on_dodge_roll, noBleedMove: !!sum.no_extra_bleeding_damage_while_moving,
       dotEs: !!sum.unique_body_armour_unfaltering_faith_damage_over_time_does_not_bypass_energy_shield, guardEs: !!sum.maximum_guard_is_based_on_energy_shield,
       bypass: v(sum, 'hit_damage_bypass_energy_shield_%_when_below_half_energy_shield'), deflMissing: v(sum, '+_deflection_rating_per_50_missing_maximum_energy_shield'), doubt: v(sum, 'unique_body_armour_black_doubt_drain_%_mana_to_recover_life_until_full_and_dot_bypasses_es'),
       recvBleed: v(sum, 'receive_bleeding_chance_%_when_hit'), recvPoison: v(sum, 'chance_to_be_poisoned_%'), recvAil: 1 + v(sum, 'chance_to_be_inflicted_with_an_ailment_+%') / 100, resPower: v(sum, 'resist_all_elements_%_per_power_charge'), manaHurt: v(sum, 'skills_deal_you_x%_of_mana_cost_as_physical_damage'), rollFresh: v(sum, 'dodge_roll_travel_distance_+_if_not_dodge_rolled_recently') / 10, rollAgain: v(sum, 'dodge_roll_travel_distance_+_if_dodge_rolled_recently') / 10,

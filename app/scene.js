@@ -2382,13 +2382,20 @@ export function initScene(el, api) {
     return L;
   }
   // Your animal form drawn in your figure's place while you are shifted, a model of the app's own (tools/beasts.py, made in
-  // Blender after the game's skins). The werewolf (werewolf.glb, grey; 2.3 m standing, a head over your figure) stands
+  // Blender after the game's skins, at the game's size: their meshes against the Templar.sm the Druid wears, 190 units = your
+  // figure's 1.83 m, and the forms side by side in the game). The werewolf (werewolf.glb, grey; 1.75 m, a little under your figure as in the game) stands
   // hunched on its hind legs while it uses skills and runs on all fours, as the game's: each werewolf skill plays its own
-  // move as the skill's video shows it (use), others a swipe of one claw or the other (hit), in the time the skill takes.
+  // move as the skill's video shows it (use), others a swipe of one claw or the other (hit), in the time the skill takes. The bear (bear.glb, 3.4 m nose to tail and 2.2 m high on all fours, 356 x 230 units) walks on all fours
+  // to move and stands up on its hind legs, hunched, to use skills (2.6 m), rearing taller to slam and to roar, as in the game.
+  // With Fury of the King it is that talisman's beast instead (bearking.glb: the game's VesselOfWrathBalrog, dark rock with
+  // glowing spikes, horns and a long tail, 528 x 240 units = 5.1 x 2.3 m), moving as the bear.
   const BEAST = {
-    wolf: { glb: fetch('models/werewolf.glb').then(r => r.arrayBuffer()), axis: 'y', size: 2.3, idle: 'idle', move: 'run', hit: ['attack', 'attack2'],
+    wolf: { glb: fetch('models/werewolf.glb').then(r => r.arrayBuffer()), idle: 'idle', move: 'run', hit: ['attack', 'attack2'],
       use: { 'Cross Slash': 'slash', 'Lunar Assault': 'assault', 'Pounce': 'pounce', 'Arctic Howl': 'howl', 'Lunar Blessing': 'howl' } },
+    bear: { glb: fetch('models/bear.glb').then(r => r.arrayBuffer()), idle: 'idle', move: 'run', hit: ['attack', 'attack2'],
+      use: { 'Furious Slam': 'slam', 'Fury of the Mountain': 'slam', 'Molten Crash': 'slam', 'Rampage': 'slam', 'Ferocious Roar': 'roar' } },
   };
+  BEAST.bearking = { ...BEAST.bear, glb: fetch('models/bearking.glb').then(r => r.arrayBuffer()) };
   function beastLook(B) {
     let mx, acts, cur, last, strike = 0, m, gone = false, turn = 0, wait = null;
     const play = (n, k = .2, again) => { if (!acts || cur === n && !again) return; acts[n].reset().fadeIn(k).play(); if (cur !== n) acts[cur]?.fadeOut(k); cur = n; };
@@ -2396,9 +2403,8 @@ export function initScene(el, api) {
       start(f) {
         Promise.all([B.glb, gltfL]).then(([buf, L]) => L.parse(buf.slice(0), '', g => {
           if (gone) return;
-          m = g.scene; m.traverse(o => { if (o.isMesh) { o.castShadow = true; o.frustumCulled = false; const c = B.tint?.[o.material.name]; if (c) { o.material = o.material.clone(); o.material.color.set(c); } } });
-          const b = new THREE.Box3(); m.updateMatrixWorld(true); m.traverse(o => o.isBone && b.expandByPoint(o.getWorldPosition(V())));
-          m.scale.multiplyScalar(B.size / (b.max[B.axis] - b.min[B.axis])); f.group.add(m);
+          m = g.scene; m.traverse(o => { if (o.isMesh) { o.castShadow = true; o.frustumCulled = false; } });
+          f.group.add(m);
           mx = new THREE.AnimationMixer(m); acts = Object.fromEntries(g.animations.map(a => [a.name, mx.clipAction(a)]));
           for (const h of [...B.hit, ...Object.values(B.use || {})]) { acts[h].setLoop(THREE.LoopOnce); acts[h].clampWhenFinished = true; } play(B.idle); if (wait) this.hit(...wait);   // a skill used while it was loading (the one that shifted you)
         }));
@@ -2417,7 +2423,7 @@ export function initScene(el, api) {
   let beastL = null, beastKids = null, beastOn = null, beastUse = null, beastLast = null;   // beastUse: the skill being used, set where it is
   const act0 = player.act; player.act = (...a) => { act0(...a); beastLast = { skill: beastUse, T: a[1], at: time }; beastL?.hit(beastUse, a[1]); beastUse = null; };
   function beastForm(dt) {
-    const on = me.form && BEAST[me.beast] ? me.beast : null;
+    const on = me.form && BEAST[me.beast] ? (me.beast === 'bear' && sheet().uDef?.bearKing ? 'bearking' : me.beast) : null;
     if (beastL && on !== beastOn) { beastL.end(); for (const [c, v] of beastKids) c.visible = v; beastL = beastKids = null; }
     if (on && !beastL) { beastKids = player.group.children.map(c => [c, c.visible]); for (const c of player.group.children) c.visible = false; beastL = beastLook(BEAST[on]); beastL.start(player); if (beastLast && time - beastLast.at < .2) beastL.hit(beastLast.skill, beastLast.T); }
     beastOn = on; beastL?.tick(dt);
