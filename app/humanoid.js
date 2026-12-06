@@ -14,19 +14,27 @@ const smooth = k => { k = clamp(k, 0, 1); return k * k * (3 - 2 * k); };
 const std = (color, roughness = .85, metalness = 0, o = {}) => new THREE.MeshStandardMaterial({ color, roughness, metalness, ...o });
 // the summoned skeletons' glow (SkeletonGlow.fxgraph on their SummonSkeleton_*.mat): pale green (its Hue .8 / 1 / .868)
 // at the edges as they face away from the eye (its MaskShape, 1 to 0 over the facing), under two noises drifting
-// through it (its caustic textures, scrolling). note: the noises are the shader's own, and its strength (the game's 5,
-// in its light) is the scene's
+// through it (its caustic textures, scrolling). And on all they wear, their coming (SummonFade.fxgraph, the timeline's
+// SummonFade): a noise (its noise_smoke mask) cut away where it is under the fade, its cut's edge glowing the same green
+// (its Glow 1.5). note: the noises are the shader's own, and the strengths (the game's 5, in its light) the scene's
 const RIM_T = { value: 0 };
-function rim(m) {
+function rim(m, fade, glow) {
   m.onBeforeCompile = sh => {
-    sh.uniforms.rimT = RIM_T;
+    sh.uniforms.rimT = RIM_T; sh.uniforms.fade = fade;
     sh.vertexShader = 'varying vec3 vRim;\n' + sh.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\n vRim = position;');
-    sh.fragmentShader = 'uniform float rimT; varying vec3 vRim;\n' + sh.fragmentShader.replace('#include <emissivemap_fragment>', `#include <emissivemap_fragment>
-      { float f = 1. - smoothstep(0., 1., clamp(dot(normal, normalize(vViewPosition)), 0., 1.));
+    sh.fragmentShader = `uniform float rimT, fade; varying vec3 vRim;
+      float rh(vec3 p) { return fract(sin(dot(p, vec3(127.1, 311.7, 74.7))) * 43758.5453); }
+      float rn(vec3 p) { vec3 i = floor(p), f = fract(p); f = f * f * (3. - 2. * f);
+        return mix(mix(mix(rh(i), rh(i + vec3(1, 0, 0)), f.x), mix(rh(i + vec3(0, 1, 0)), rh(i + vec3(1, 1, 0)), f.x), f.y),
+                   mix(mix(rh(i + vec3(0, 0, 1)), rh(i + vec3(1, 0, 1)), f.x), mix(rh(i + vec3(0, 1, 1)), rh(i + vec3(1, 1, 1)), f.x), f.y), f.z); }
+` + sh.fragmentShader.replace('#include <emissivemap_fragment>', `#include <emissivemap_fragment>
+      { float c = .65 * rn(vRim * 9.) + .35 * rn(vRim * 23.); if (fade > .001 && c < fade * 1.1 - .05) discard;
+        totalEmissiveRadiance += vec3(.8, 1., .868) * 1.5 * smoothstep(.12, 0., c - (fade * 1.1 - .05)) * step(.001, fade);
+        ${glow ? `float f = 1. - smoothstep(0., 1., clamp(dot(normal, normalize(vViewPosition)), 0., 1.));
         vec3 q = vRim * 14.; float n = (.6 + .4 * sin(q.x + rimT * .55 + sin(q.y * .7))) * (.65 + .35 * sin(q.y * .5 - rimT * .4 + sin(q.z)));
-        totalEmissiveRadiance += vec3(.8, 1., .868) * f * f * n * .9; }`);
+        totalEmissiveRadiance += vec3(.8, 1., .868) * f * f * n * .9;` : ''} }`);
   };
-  m.customProgramCacheKey = () => 'skelRim'; return m;
+  m.customProgramCacheKey = () => 'skel' + !!glow; return m;
 }
 const RIM_PARTS = /^(Skeleton|p_(warriorPlate|sniperHood|sniperRobe|reaverTop|reaverRobe))/;   // the pieces in SummonSkeleton_*.mat; the rest wear their own
 
@@ -263,7 +271,7 @@ const WEAPON = {   // item class → family and model
 };
 
 export function makeHumanoid(fx, file = 'models/mannequin.glb', parts = []) {   // file: another body on the mannequin's rig (skeleton.glb: tools/skeleton.py), in its own colours; parts: which of its p_<part> pieces it wears
-  const root = new THREE.Group(), jt = {};
+  const root = new THREE.Group(), jt = {}, skel = file.endsWith('skeleton.glb'), FADE = { value: skel ? 1 : 0 };
   const joint = (name, parent, x, y, z) => { const g = new THREE.Group(); g.name = name; g.position.set(x, y, z); parent.add(g); return jt[name] = g; };
   joint('body', root, 0, 0, 0); joint('hips', jt.body, 0, .92, 0); joint('spine', jt.hips, 0, .14, 0); joint('chest', jt.spine, 0, .26, 0); joint('head', jt.chest, 0, .25, 0);
   for (const [S, s] of [['L', 1], ['R', -1]]) {
@@ -294,7 +302,7 @@ export function makeHumanoid(fx, file = 'models/mannequin.glb', parts = []) {   
     const inv = root.matrixWorld.clone().invert(), bones = [], B = n => model.getObjectByName('DEF-' + n), P = n => B(n).getWorldPosition(new THREE.Vector3()).applyMatrix4(inv), d = (a, b) => P(b).sub(P(a));
     model.traverse(o => {
       if (o.isBone) bones.push(o);
-      else if (o.isMesh) { o.castShadow = true; o.frustumCulled = false; if (o.name.startsWith('p_')) o.visible = /^p_eye/.test(o.name) || parts.some(k => o.name.startsWith('p_' + k)); if (file.endsWith('skeleton.glb') && RIM_PARTS.test(o.name)) rim(o.material); if (file.endsWith('mannequin.glb')) o.material.color.set(o.material.name === 'M_Joints' ? 0x30343b : 0xd3d7dc); o.material.roughness = .55; }
+      else if (o.isMesh) { o.castShadow = true; o.frustumCulled = false; if (o.name.startsWith('p_')) o.visible = /^p_eye/.test(o.name) || parts.some(k => o.name.startsWith('p_' + k)); if (skel) rim(o.material, FADE, RIM_PARTS.test(o.name)); if (file.endsWith('mannequin.glb')) o.material.color.set(o.material.name === 'M_Joints' ? 0x30343b : 0xd3d7dc); o.material.roughness = .55; }
     });
     // each bone: its parent, how it lies in the file, and where the clip and the figure have it (w, in the figure's space)
     const list = bones.map(b => ({ b, up: bones.indexOf(b.parent), rest: b.quaternion.clone(), a: new THREE.Quaternion(), w: new THREE.Quaternion(), j: null, leg: /hips|thigh|shin|foot|toe/.test(b.name), finger: /f_|thumb/.test(b.name) ? b.name.slice(-1) : '' }));
@@ -388,7 +396,7 @@ export function makeHumanoid(fx, file = 'models/mannequin.glb', parts = []) {   
     let g = group(left ? jt.haL : jt.haR, 0, -PALM, 0);
     fam = f; held = g; stance = STANCE[f]; glow = string = spark = null;
     g.rotation.x = model === 'crossbow' ? Math.PI : Math.PI / 2;
-    const SK = { sword: rim(std(0x5b5246, .5, .6)), axe: rim(std(0x746f6c, .5, .6)), hammer: std(0x4f4136, .6, .5), bow: rim(std(0x5c4938, .85)), bone: rim(std(0x6a5a46, .8)), staff: rim(std(0x2d201f, .85)), hilt: std(0x2a2420, .9) };
+    const SK = { sword: std(0x5b5246, .5, .6), axe: std(0x746f6c, .5, .6), hammer: std(0x4f4136, .6, .5), bow: std(0x5c4938, .85), bone: std(0x6a5a46, .8), staff: std(0x2d201f, .85), hilt: std(0x2a2420, .9), shield: std(0x504742, .6, .5) };   // all but the hammer and the grips in SummonSkeleton_*.mat
     let top = 0, low = 0;
     const blade = (y, r, side = 1) => { const m = put(g, cyl(r, r, .014, 14, false, 0, Math.PI).rotateY(-Math.PI / 2).rotateZ(Math.PI / 2), M.metal, 0, y, .02 * side); m.scale.z = side; return m; };
     const orb = (y, r) => { glow = fx.orb('arcane', r); glow.position.y = y; g.add(glow); orbs.push(glow); };
@@ -426,12 +434,13 @@ export function makeHumanoid(fx, file = 'models/mannequin.glb', parts = []) {   
     tip.position.set(0, top, left ? .05 : 0); grip2.position.set(0, low, 0); nock.position.set(0, 0, -.2); butt.position.set(0, -top, 0); g.add(tip, butt, grip2, nock);
     // the other hand: a shield on the forearm, a focus over the palm, a quiver on the back
     if (off === 'Skeleton Shield') {   // SkeletonShield05: 0.49 m across, its spiked boss out to 0.21 m
-      const m = rim(std(0x504742, .6, .5)); shieldM = put(jt.elL, cyl(.245, .245, .035, 16).rotateZ(Math.PI / 2), m, .07, -.15, 0); put(jt.elL, new THREE.ConeGeometry(.06, .17, 8).rotateZ(-Math.PI / 2), m, .17, -.15, 0);
+      const m = SK.shield; shieldM = put(jt.elL, cyl(.245, .245, .035, 16).rotateZ(Math.PI / 2), m, .07, -.15, 0); put(jt.elL, new THREE.ConeGeometry(.06, .17, 8).rotateZ(-Math.PI / 2), m, .17, -.15, 0);
     } else if (shield) {
       const r = off === 'Shields' ? .3 : .19;
       shieldM = put(jt.elL, cyl(r, r, .035, 16).rotateZ(Math.PI / 2), off === 'Shields' ? M.wood : M.metal, .07, -.15, 0); put(jt.elL, ball(.07, 8, 6), M.metal, .09, -.15, 0);
     } else if (dual) { const k = [g, top, low]; g = group(jt.haL, 0, -PALM, 0); g.rotation.x = Math.PI / 2; build[WEAPON[off][1]]?.(); [g, top, low] = k; }   // a second one-handed weapon in the other hand
     else if (off === 'Foci') { const o = fx.orb('arcane', .05); o.position.set(0, -.12, .1); jt.haL.add(o); orbs.push(o); glow ||= o; }
+    if (skel) for (const m of made) if (m.material && !m.material.onBeforeCompile.length) rim(m.material, FADE, m.material !== SK.hammer && m.material !== SK.hilt && Object.values(SK).includes(m.material));
     grips = { R: f !== 'unarmed' && !left, L: left || TWO_HANDS[f] || f === 'staff' && !off || shield || dual };
     if (left || off === 'Quivers') { const q = put(jt.chest, cyl(.05, .04, model === 'skelBow' ? .8 : .5, 8), model === 'skelBow' ? std(0x352a20, .85) : M.leather, -.1, .16, -.16); q.rotation.z = .5; for (let i = 0; i < 3; i++) put(jt.chest, cyl(.006, .006, .2, 4), M.metal, -.2 + i * .02, .42, -.16).rotation.z = .5; }   // the skeleton's quiver: 0.8 m (BoneRabbleEagleQuiver)
   }
@@ -513,7 +522,7 @@ export function makeHumanoid(fx, file = 'models/mannequin.glb', parts = []) {   
     fall() { down = 1e-4; act = null; },
     // s: { moving, speed (m/s), hold (the key is held: the next use follows), charge (0 to 1 while one builds), roll (0 to 1), leap (0 to 1), dash (0 to 1) }
     update(dt, s = {}) {
-      time += dt; RIM_T.value = performance.now() / 1000;
+      time += dt; RIM_T.value = performance.now() / 1000; if (skel) FADE.value = 1 - smooth(time);   // emerge_*: the SummonFade 1 to 0 over its first second
       // the Storm Mage's staff (skeleton_storm_staff.pet on its tip): 55.6 lightning bolts a second off it, each 0.15-0.55 s,
       // 0.15-0.37 m long (lightningdrop's 185 units x 0.1, x 0.83-2 along it) every way, in its blue (staff_dropbolt_R.mat).
       // note: drawn whole, not grown out over their life
