@@ -26,8 +26,7 @@ const RIM_T = { value: 0 };
 // 1 at 0.95, 0 at its edge) climbing it. note: the shell's climb, from its feet to over its head, and its strength the scene's.
 // A Cleric's sceptre as it heals (heal_surge.epk: heal_surge_pass.mat on what it holds): the same green (its Color Look Up:
 // .5 / 1 / .64) at its edges (MASK_FresnelStatic), as strong as its Animation Control (0, 2 at 0.35, 0). note: its strength the scene's
-const NO = { value: 0 };
-function rim(m, fade, glow, lit, heal, surge = NO) {   // lit: how much of its light it keeps (HideEmissive's 1 - k); heal: its pulse, 0 to 1 (0: none)
+function rim(m, fade, glow, lit, heal, surge = { value: 0 }) {   // lit: how much of its light it keeps (HideEmissive's 1 - k); heal: its pulse, 0 to 1 (0: none)
   m.onBeforeCompile = sh => {
     sh.uniforms.rimT = RIM_T; sh.uniforms.fade = fade; sh.uniforms.lit = lit; sh.uniforms.heal = heal; sh.uniforms.surge = surge;
     sh.vertexShader = 'varying vec3 vRim;\n' + sh.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\n vRim = position;');
@@ -521,8 +520,8 @@ export function makeHumanoid(fx, file = 'models/mannequin.glb', parts = []) {   
     // a second figure (Abyssal Apparition) takes its weapon trail out of the scene with it
     // a skeleton going, t seconds into it: unsummoned, its despawn_*'s SummonFade (0 to 1 over 1 s, eased); slain, its
     // death_*'s HideEmissive (its light off over 0.46 s, eased) as it lies there, then the same SummonFade from DEAD s
-    healed(k) { HEAL.value = k; },
-    surge(dur) { surgeT = 0; surgeD = dur; },   // a Cleric's Heal from its sceptre: its light and its trail (heal_surge_trail.trl) for dur s   // a Cleric's Heal on it, k from 0 to 1 over its 1 s (0: none)
+    healed(k) { HEAL.value = k; },   // a Cleric's Heal on it, k from 0 to 1 over its 1 s (0: none)
+    surge(dur) { surgeT = 0; surgeD = dur; },   // a Cleric's Heal from its sceptre: its light and its trail (heal_surge_trail.trl) for dur s
     leave(t, slain) { if (slain) LIT.value = 1 - smooth(t / .46); FADE.value = smooth(slain ? t - DEAD : t); },
     dispose() { root.parent?.remove(root); trail.parent?.remove(trail); trail.geometry.dispose(); trail.material.dispose(); },
     hand(v) { return tip.getWorldPosition(v); },
