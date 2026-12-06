@@ -249,7 +249,7 @@ def build(name, spec):
     ob = bpy.data.objects.new(name, me); bpy.context.scene.collection.objects.link(ob)
     sk = ob.modifiers.new('skin', 'SKIN'); sk.use_smooth_shade = True
     for i, n in enumerate(names): r = spec['pts'][n][3] * spec['k']; me.skin_vertices[0].data[i].radius = (r, r); me.skin_vertices[0].data[i].use_root = n == names[0]
-    ob.modifiers.new('sub', 'SUBSURF').levels = spec.get('subsurf', 2)
+    ob.modifiers.new('sub', 'SUBSURF').levels = 2
     bpy.context.view_layer.objects.active = ob; ob.select_set(True)
     for m in list(ob.modifiers): bpy.ops.object.modifier_apply(modifier=m.name)
     # colours: each face takes the material of the skeleton's point nearest to it
