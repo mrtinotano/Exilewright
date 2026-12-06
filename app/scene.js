@@ -7720,8 +7720,12 @@ export function initScene(el, api) {
   // its use (monsters.json), the same share of a faster one: a Storm Mage's Arc at 0.50 s of 1.25 s (spell_projectile_
   // staff_01a), a Frost Mage's Ice Shard at 0.745 s of 1.25 s and an Arsonist's Fire Bomb at 0.75 s of 1 s (spell_projectile_
   // unarmed_01), a Cleric's Heal at 0.385 s of 1 s (heal_sceptre_book_01) and Revive at 0.437 s of 1.2 s
-  // (resurrect_sceptre_book_01). note: which of a kind's clips the game plays is not in the data: the first taken
-  const SKEL_CONTACT = { 'Skeletal Storm Mage': .5006 / 1.25, 'Skeletal Frost Mage': .745 / 1.25, 'Skeletal Arsonist': .75 }, CLR_AT = { heal: .385, revive: .437 / 1.2 };
+  // (resurrect_sceptre_book_01); a blow at it as a share of its monster's attack time: a Warrior's at 0.444 s of 1 s
+  // (attack_sword_shield_01a), a Reaver's at 0.4 s of 0.83 s (attack_sword_sword_01a), a Brute's at 0.88 s of 1.75 s
+  // (attack_maul_01; its Boneshatter's the same), a Sniper's arrow at 0.752 s of 1.5 s (attack_bow_01). note: which of a
+  // kind's clips the game plays is not in the data: the first taken
+  const SKEL_CONTACT = { 'Skeletal Storm Mage': .5006 / 1.25, 'Skeletal Frost Mage': .745 / 1.25, 'Skeletal Arsonist': .75,
+    'Skeletal Warrior': .444, 'Skeletal Reaver': .4 / .83, 'Skeletal Brute': .88 / 1.75, 'Skeletal Sniper': .752 / 1.5 }, CLR_AT = { heal: .385, revive: .437 / 1.2 };
   const DST = { charge: 0x6c85ff, pull: 0x959fff, bolt: 0xa0acff, cone: 0x7c90ff, hot: 0xdadeff, ring: 0x7e97ff, spark: 0xffe7e7 };
   function smStorm(S) {
     const c = S.at || cursor, at = { x: c.x, z: c.z }, X = monSkill('DeathStormSkeletonStormMageMinion'), K = X.sets[0].const, H = S.dmg.storm;
@@ -7810,16 +7814,16 @@ export function initScene(el, api) {
           const MU = S.dmg?.sum?.['support_varied_troops_damage_+%_final_per_different_persistent_ominion'], UW = me.mana < me.maxM ? sheet().upwell || 0 : 0;
           const PO = painOn(e), NC = (1 + (S.dmg?.finals?.['support_minion_damage_with_non_command_skills_+%_final'] || 0) / 100) * (time - (e.revAt ?? -99) <= RECENT ? 1 + (S.dmg?.finals?.['support_crazed_minions_minion_damage_+%_final_if_revived_recently'] || 0) / 100 : 1) * (MU ? 1 + MU * new Set(objs.filter(x => x.minion && x.keep && !x.dead).map(x => x.ofS)).size / 100 : 1) * (1 + UW / 100) * (1 + ((sheet().minionRage?.dmg || 0) * me.rage + (meIs.HitRecently() ? sheet().minionRage?.hit || 0 : 0)) / 100), MX = PO || NC !== 1 ? { ...MS, mult: MS.mult * (PO ? 1 + PO['pain_offering_damage_+%'] * PO._x / 100 : 1) * NC } : MS;   // Commandment: no damage with its own attacks
           wait = (real && S.dmg.speed ? 1 / S.dmg.speed : ranged ? 1.5 : 1.1) / (1 + (PO?.['pain_offering_attack_and_cast_speed_+%'] || 0) * (PO?._x || 1) / 100) / (ON ? 1 + ONSLAUGHT.speed / 100 : 1) / (1 + PUPPET.speed * pup() / 100) / (1 + (e.lg || 0) / 100) / (1 + (sheet().minionRage?.speed5 || 0) * Math.floor(me.rage / 5) / 100) / (1 + (e.rage || 0) * (S.dmg.reaver?.aspd || 0) / 100); sw = 1;   // a Skeletal Reaver's attack speed per Rage   // Tecrod's Revenge: faster while undying
-          const hitAt = SG && SKEL_CONTACT[S.name];   // its spell going out at its animation's contact, not as the move starts
+          const hitAt = SG && SKEL_CONTACT[S.name], at = f => hitAt ? later(hitAt * wait, () => { if (!e.dead && !d.dead) f(); }) : f();   // its blow or spell at its animation's contact, not as the move starts
           SG?.G.act(SG.move, hitAt ? wait : Math.min(wait, 1), hitAt);   // a skeleton's move with its weapon (skelBody)
           if (SP) { const w = SP.blow(e, d, MX, k); if (w) wait = w; }
-          else if (o.bomb && hitAt) later(hitAt * wait, () => { if (!e.dead) o.bomb(e, d, MX, wait); });
+          else if (o.bomb && hitAt) at(() => o.bomb(e, d, MX, wait));
           else if (o.bomb) { const w = o.bomb(e, d, MX, wait); if (w) wait = w; }   // its own next use (Spirit Vessel's copies)
           else if (o.slam && !(time < e.slamAt)) { e.slamAt = time + monSkill('GAExpedition2OctopusSlam').cooldown; vcSlam(e, d, { ...MX, ...hitEls(o.slam), dmg: { ...MX.dmg, hits: o.slam } }); }
-          else if (o.brute && !(time < e.bbAt)) { e.bbAt = time + monSkill('BoneshatterBruteMinion').cooldown; brStrike(e, d, MX); }
-          else if (o.chains) { const go = () => { if (!e.dead) chain(V(e.pos.x, 1, e.pos.z), d, { ...MX, arcBeam: o.arc }, o.chains); }; if (hitAt) later(hitAt * wait, go); else go(); }   // arc: a Skeletal Storm Mage's Arc
-          else if (ranged) shoot(MX, e.pos, (d.pos.x - e.pos.x) / k, (d.pos.z - e.pos.z) / k, { speed: 14, range: 13 });
-          else { if (o.look) o.look.hit(e, d); else fx.sector(e.pos, d.pos.x - e.pos.x, d.pos.z - e.pos.z, 1.3, .8, bones ? SKL.trail : S.el, .16, { a: .7 }); hit(d, o.more || e.rage ? { ...MX, mult: MX.mult * (o.more ? o.more(d) : 1) * (1 + (e.rage || 0) * (100 + (S.dmg.reaver?.eff || 0)) / 1e4) } : MX); if (e.enraged) rvRage(e, S.dmg.reaver); }   // Rage: 1% more attack damage per Rage (keywords.json); bones: a Skeleton's swing its melee_trail
+          else if (o.brute && !(time < e.bbAt)) { e.bbAt = time + monSkill('BoneshatterBruteMinion').cooldown; at(() => brStrike(e, d, MX)); }
+          else if (o.chains) at(() => chain(V(e.pos.x, 1, e.pos.z), d, { ...MX, arcBeam: o.arc }, o.chains));   // arc: a Skeletal Storm Mage's Arc
+          else if (ranged) at(() => { const k = dist(d.pos, e.pos) || 1; shoot(MX, e.pos, (d.pos.x - e.pos.x) / k, (d.pos.z - e.pos.z) / k, { speed: 14, range: 13 }); });
+          else at(() => { if (o.look) o.look.hit(e, d); else fx.sector(e.pos, d.pos.x - e.pos.x, d.pos.z - e.pos.z, 1.3, .8, bones ? SKL.trail : S.el, .16, { a: .7 }); hit(d, o.more || e.rage ? { ...MX, mult: MX.mult * (o.more ? o.more(d) : 1) * (1 + (e.rage || 0) * (100 + (S.dmg.reaver?.eff || 0)) / 1e4) } : MX); if (e.enraged) rvRage(e, S.dmg.reaver); });   // Rage: 1% more attack damage per Rage (keywords.json); bones: a Skeleton's swing its melee_trail
           if (o.attacks && --o.attacks <= 0) e.dead = true;
         }
       },
