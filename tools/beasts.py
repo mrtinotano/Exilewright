@@ -200,6 +200,21 @@ WOLF = dict(
 # 54 / 47 / 54, its lightest 5% 102 / 99 / 111), glowing orange through cracks (its glow texture 157 / 54 / 21)
 HOUND = dict(WOLF, colour=(54, 47, 54), light=(102, 99, 111), claw=(30, 26, 28), lava=(157, 54, 21), cracks=(.3, .014))
 
+# Cackling Companions' hyena (HyenaArmour.sm; as in the game, the user's video): the wolf's bones and moves on a hyena's
+# build, its shoulders high and its hips low, a big head with round ears, long legs and a short tail; its fur the lightest 5%
+# of its texture (124 / 112 / 107) with spots in its mean (64 / 54 / 52), its face and paws as much lighter and darker as
+# they are than its fur in the video (x1.24, x0.65)
+HYENA = dict(WOLF, colour=(124, 112, 107), light=(154, 139, 133), claw=(81, 58, 46), spots=(.055, .014, (64, 54, 52)),
+    pts=mirror({
+        'hips': (0, .4, .6, .14), 'belly': (0, .05, .68, .18), 'chest': (0, -.3, .76, .2), 'ruff': (0, -.42, .88, .17),
+        'neck': (0, -.55, .9, .13), 'head': (0, -.72, .92, .13), 'snout': (0, -.88, .86, .075), 'nose': (0, -.97, .84, .045),
+        'jaw': (0, -.84, .8, .06), 'earL': (.08, -.68, 1.04, .055), 'eartipL': (.1, -.67, 1.15, .05),
+        'shL': (.11, -.33, .66, .085), 'elL': (.11, -.31, .38, .05), 'wrL': (.11, -.33, .1, .038), 'pawL': (.11, -.4, .04, .045),
+        'hipL': (.1, .42, .55, .1), 'kneeL': (.11, .3, .34, .06), 'ankleL': (.11, .45, .16, .04), 'footL': (.11, .42, .05, .036), 'toeL': (.11, .34, .03, .035),
+        'tail1': (0, .55, .6, .05), 'tail2': (0, .66, .5, .06), 'tail3': (0, .75, .4, .05), 'tail4': (0, .8, .32, .02),
+    }),
+    light_pts={'head', 'jaw', 'earL', 'earR', 'eartipL', 'eartipR'}, claw_pts={'snout', 'nose', 'pawL', 'pawR', 'toeL', 'toeR'})
+
 # ---------- the wyvern: on two legs, its body level and its tail long as the game's wyvern.sm (512 units long, 193 high, wings
 # 812 across = 4.9 x 1.9 x 7.8 m, drawn at that size), each wing an arm, a forearm and long fingers with skin between them.
 # It stands on its legs and the wrists of its folded wings (FOLD) and walks on them, spreads them to
@@ -289,6 +304,23 @@ def cracks(ob, cell, w, lava):   # lava showing through cracks in its rock: the 
     for n in (tc, vo, xyz, wd, lt, em): N.remove(n)
     L.new(keep, out.inputs['Surface']); L.new(tex.outputs['Color'], b.inputs['Emission Color']); b.inputs['Emission Strength'].default_value = 1.2
 
+def spots(ob, cell, r, col):   # dark spots over its fur (its first material): Voronoi cells' middles, baked into its colour
+    sc = bpy.context.scene
+    bpy.ops.object.mode_set(mode='EDIT'); bpy.ops.mesh.select_all(action='SELECT'); bpy.ops.uv.smart_project(island_margin=.01); bpy.ops.object.mode_set(mode='OBJECT')
+    img = bpy.data.images.new('spots', 1024, 1024); m = ob.data.materials[0]; N, L = m.node_tree.nodes, m.node_tree.links; b = N['Principled BSDF']
+    tc, vo = N.new('ShaderNodeTexCoord'), N.new('ShaderNodeTexVoronoi'); vo.inputs['Scale'].default_value = 1 / cell; L.new(tc.outputs['Object'], vo.inputs['Vector'])
+    lt = N.new('ShaderNodeMath'); lt.operation = 'LESS_THAN'; lt.inputs[1].default_value = r / cell; L.new(vo.outputs['Distance'], lt.inputs[0])
+    mix = N.new('ShaderNodeMix'); mix.data_type = 'RGBA'; L.new(lt.outputs[0], mix.inputs['Factor'])
+    mix.inputs['A'].default_value = b.inputs['Base Color'].default_value; mix.inputs['B'].default_value = (*[(x / 255) ** 2.2 for x in col], 1)
+    em = N.new('ShaderNodeEmission'); L.new(mix.outputs['Result'], em.inputs['Color'])
+    out = N['Material Output']; keep = out.inputs['Surface'].links[0].from_socket; L.new(em.outputs[0], out.inputs['Surface'])
+    tex = N.new('ShaderNodeTexImage'); tex.image = img; N.active = tex
+    sc.render.engine = 'CYCLES'; sc.cycles.samples = 1; sc.render.bake.margin = 4
+    bpy.context.view_layer.objects.active = ob; ob.select_set(True); bpy.ops.object.bake(type='EMIT')
+    img.pack()
+    for n in (tc, vo, lt, mix, em): N.remove(n)
+    L.new(keep, out.inputs['Surface']); L.new(tex.outputs['Color'], b.inputs['Base Color'])
+
 def build(name, spec):
     bpy.ops.wm.read_factory_settings(use_empty=True)
     names = list(spec['pts'])
@@ -310,6 +342,7 @@ def build(name, spec):
     for f in ob.data.polygons:
         n = min(pts, key=lambda p: (p[1] - f.center).length)[0]
         f.material_index = 2 if n in spec['claw_pts'] else 1 if n in spec['light_pts'] else 0
+    if spec.get('spots'): spots(ob, *spec['spots'])
     if spec.get('cracks'): cracks(ob, *spec['cracks'], spec.get('lava', spec['light']))
     if spec.get('membranes'):   # the skin of a wing: thin faces between its bones (both sides drawn), in the claws' colour
         import bmesh
@@ -372,7 +405,7 @@ def shot(path, side=True, size=4):   # a picture of the model as it stands (for 
 
 def main():
     for n in NAMES:
-        spec = {'werewolf': WEREWOLF, 'bear': BEAR, 'bearking': KING, 'wyvern': WYVERN, 'wolf': WOLF, 'hound': HOUND}[n]
+        spec = {'werewolf': WEREWOLF, 'bear': BEAR, 'bearking': KING, 'wyvern': WYVERN, 'wolf': WOLF, 'hound': HOUND, 'hyena': HYENA}[n]
         ob, rig = build(n, spec)
         animate(rig, spec['moves'], spec['k'])
         if RENDER:
