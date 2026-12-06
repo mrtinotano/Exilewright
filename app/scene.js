@@ -2324,8 +2324,11 @@ export function initScene(el, api) {
   function wolfLook(P = PACK, len = 3.15, summon = packIn, high = 1.49) {   // P: its colours (wisps only with P.wispA; P.glb: a model in its own colours), len and high: its length and height in metres
     let mx, acts, cur, last, bite = 0, born = time, mats = [];
     // its own place: a pack spread round you as a sunflower's seeds (the golden angle) rather than all on one spot, and round
-    // the enemy it bites at that same angle, its nose on it (the game's videos: a cackle loose round you, not in a heap)
+    // the enemy it bites at that same angle, its nose on it. It keeps to where you were until you are a few metres off (each
+    // its own few) and you stand still a moment, then runs to you: trailing you in a loose bunch as you go, round you once you
+    // stop (the game's videos: a cackle loose round you, not moving with you)
     const slot = wolfSlots.set(P, (wolfSlots.get(P) ?? -1) + 1).get(P) % 12, ang = slot * 2.39996, ring = len * .55 + .45 * Math.sqrt(slot), reach = len * .45 + .4;
+    const lag = 2 + (slot * 7 % 5) * .5; let at = null, was = null, movedAt = 0;
     const play = n => { if (!acts || cur === n) return; acts[n].reset().fadeIn(.15).play(); acts[cur]?.fadeOut(.15); cur = n; };
     return {
       start(f, p) {
@@ -2349,7 +2352,9 @@ export function initScene(el, api) {
       },
       hit() { bite = time + .55; if (cur !== 'Attack') acts?.[cur]?.fadeOut(.1); cur = null; play('Attack'); },
       spot(e, d) {   // where it stands: its nose on the enemy it bites (45% of its length ahead of its middle), else its place by you
-        const c = d ? d.pos : pp, r = d ? reach : ring, x = c.x + Math.sin(ang) * r, z = c.z + Math.cos(ang) * r; return { x, z, face: d ? Math.atan2(c.x - x, c.z - z) : ang }; } };
+        if (!was || dist(pp, was) > 1e-3) movedAt = time; was = { x: pp.x, z: pp.z };
+        if (!at || dist(pp, at) > lag || time - movedAt > .4) at = { x: pp.x, z: pp.z };
+        const c = d ? d.pos : at, r = d ? reach : ring, x = c.x + Math.sin(ang) * r, z = c.z + Math.cos(ang) * r; return { x, z, face: d ? Math.atan2(c.x - x, c.z - z) : ang }; } };
   }
   // Summon Wolf's and Wolf Pack's wolf (WolfCompanionPlayerSummoned: WolfCompanion.ao, WolfCompanion.sm, WolfCompanionc.mat):
   // its fur's colour (the middle of its texture 79 / 68 / 62, its lightest 5% 149 / 144 / 143), 2.42 m long and 1.13 m high (its mesh is
