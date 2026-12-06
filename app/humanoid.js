@@ -9,6 +9,7 @@ import * as THREE from 'three';
 import { KIND } from './skillfx.js';
 
 const D = Math.PI / 180, TAU = Math.PI * 2, WHITE = new THREE.Color(1, 1, 1), clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+const rnd = (a, b) => a + Math.random() * (b - a);
 const smooth = k => { k = clamp(k, 0, 1); return k * k * (3 - 2 * k); };
 const std = (color, roughness = .85, metalness = 0, o = {}) => new THREE.MeshStandardMaterial({ color, roughness, metalness, ...o });
 
@@ -255,7 +256,7 @@ export function makeHumanoid(fx, file = 'models/mannequin.glb', parts = []) {   
   const PALM = .085, hip0 = jt.hips.position.clone();   // wrist to the middle of the palm; where the hips stand
   let UPPER = .27, FORE = .27 + PALM;   // shoulder to elbow, elbow to palm: the mannequin's once it is loaded
   const tip = new THREE.Object3D(), butt = new THREE.Object3D(), grip2 = new THREE.Object3D(), nock = new THREE.Object3D();
-  let ride = 0, shieldM = null, made = [], orbs = [], fam = 'unarmed', stance = STANCE.unarmed, glow = null, string = null, lookKey = null, rig = null;
+  let ride = 0, shieldM = null, made = [], orbs = [], fam = 'unarmed', stance = STANCE.unarmed, glow = null, string = null, lookKey = null, rig = null, spark = null, sparks = 0;
 
   const put = (parent, geo, mat, x = 0, y = 0, z = 0) => { const m = new THREE.Mesh(geo, mat); m.position.set(x, y, z); m.castShadow = true; parent.add(m); made.push(m); return m; };
   const group = (parent, x = 0, y = 0, z = 0) => { const g = new THREE.Group(); g.position.set(x, y, z); parent.add(g); made.push(g); return g; };
@@ -368,7 +369,7 @@ export function makeHumanoid(fx, file = 'models/mannequin.glb', parts = []) {   
   function equip(cls, off) {
     const [f, model] = WEAPON[cls] || ['unarmed', ''], left = f === 'bow', shield = off === 'Shields' || off === 'Bucklers' || off === 'Skeleton Shield', dual = WEAPON[off]?.[0] === 'one';
     let g = group(left ? jt.haL : jt.haR, 0, -PALM, 0);
-    fam = f; held = g; stance = STANCE[f]; glow = string = null;
+    fam = f; held = g; stance = STANCE[f]; glow = string = spark = null;
     g.rotation.x = model === 'crossbow' ? Math.PI : Math.PI / 2;
     const SK = { sword: std(0x5b5246, .5, .6), axe: std(0x746f6c, .5, .6), hammer: std(0x4f4136, .6, .5), bow: std(0x5c4938, .85), bone: std(0x6a5a46, .8), staff: std(0x2d201f, .85), hilt: std(0x2a2420, .9) };
     let top = 0, low = 0;
@@ -401,7 +402,7 @@ export function makeHumanoid(fx, file = 'models/mannequin.glb', parts = []) {   
       skelHammer() { rod(g, .024, -.5, .6, SK.hilt); put(g, box(.42, .21, .21), SK.hammer, 0, .6, 0); for (const s of [1, -1]) put(g, box(.03, .23, .23), M.dark, s * .17, .6, 0); top = .7; low = -.34; },
       skelBow() { build.bow(.615, SK.bow); },
       skelSceptre() { rod(g, .016, -.1, .7, SK.bone); put(g, new THREE.DodecahedronGeometry(.065), SK.bone, 0, .74, 0); for (const s of [1, -1]) put(g, new THREE.ConeGeometry(.02, .12, 5), SK.bone, s * .05, .8, 0).rotation.z = -s * .5; top = .8; },
-      skelStaff() { rod(g, .028, -1.48, .45, SK.staff, .02); for (const s of [1, -1]) put(g, new THREE.ConeGeometry(.02, .16, 5), SK.staff, s * .05, .5, 0).rotation.z = -s * .45; orb(.5, .05); top = .51; },
+      skelStaff() { rod(g, .028, -1.48, .45, SK.staff, .02); for (const s of [1, -1]) put(g, new THREE.ConeGeometry(.02, .16, 5), SK.staff, s * .05, .5, 0).rotation.z = -s * .45; orb(.5, .05); spark = new THREE.Object3D(); spark.position.y = .51; g.add(spark); made.push(spark); top = .51; },
       crossbow() { put(g, box(.05, .62, .07), M.wood, 0, .16, 0); for (const s of [1, -1]) put(g, box(.36, .03, .03), M.metal, s * .17, .42, 0).rotation.z = -s * .22; rod(g, .008, .1, .52, M.metal); top = .52; low = .3; },
     });
     build[model]?.();
@@ -496,6 +497,13 @@ export function makeHumanoid(fx, file = 'models/mannequin.glb', parts = []) {   
     // s: { moving, speed (m/s), hold (the key is held: the next use follows), charge (0 to 1 while one builds), roll (0 to 1), leap (0 to 1), dash (0 to 1) }
     update(dt, s = {}) {
       time += dt;
+      // the Storm Mage's staff (skeleton_storm_staff.pet on its tip): 55.6 lightning bolts a second off it, each 0.15-0.55 s,
+      // 0.15-0.37 m long (lightningdrop's 185 units x 0.1, x 0.83-2 along it) every way, in its blue (staff_dropbolt_R.mat).
+      // note: drawn whole, not grown out over their life
+      if (spark) for (sparks += dt * 55.6; sparks >= 1; sparks--) {
+        const a = spark.getWorldPosition(new THREE.Vector3()), d = new THREE.Vector3(rnd(-1, 1), rnd(-1, 1), rnd(-1, 1)).setLength(.17 * rnd(.83, 2));
+        fx.bolt(a, a.clone().add(d), 0x6375ff, rnd(.15, .55), .006, .4);
+      }
       runW += ((s.moving ? 1 : 0) - runW) * Math.min(1, dt * 10); if (ride) runW = 0;   // riding: the mount runs, not you
       if (s.moving) phase += dt * (s.speed || 3.7) * TAU / STRIDE;
       // standing and running: the stance, and the free arms swinging with the stride (the legs are the clip's)
