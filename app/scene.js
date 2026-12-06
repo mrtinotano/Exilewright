@@ -7677,6 +7677,18 @@ export function initScene(el, api) {
     });
     say(S.label, 'physical');
   }
+  // The skeletons' bodies (skeleton.glb, made on the mannequin's rig: tools/skeleton.py; the game's are 1.82-1.86 m, the
+  // mannequin's height, the Brute's 120%), each with the weapon its .ao has (Metadata/Monsters/Skeletons/PlayerSummoned:
+  // the rig PlayerMinions/<weapons> and its attachments) and the move it uses with it
+  const SKEL_LOOK = { 'Skeletal Warrior': ['One Hand Swords', 'Shields', 'swing'], 'Skeletal Reaver': ['One Hand Axes', 'One Hand Axes', 'swing'], 'Skeletal Brute': ['Two Hand Maces', null, 'slam', 1.2],
+    'Skeletal Sniper': ['Bows', null, 'shoot'], 'Skeletal Cleric': ['Sceptres', null, 'castFwd'], 'Skeletal Storm Mage': ['Staves', null, 'castFwd'], 'Skeletal Frost Mage': [null, null, 'castFwd'], 'Skeletal Arsonist': [null, null, 'throw'] };
+  function skelBody(f, name) {
+    const [weapon, offhand, move, k = 1] = SKEL_LOOK[name] || [null, null, 'punch'], G = makeHumanoid(fx, 'models/skeleton.glb');
+    f.group.traverse(m => { if (m.isMesh) m.visible = false; });
+    G.setLook({ weapon, offhand }); G.group.scale.setScalar(k); f.group.add(G.group);
+    const plate = f.group.children.find(m => m.isSprite); if (plate) plate.position.y *= k;
+    return { G, move, last: { x: f.group.position.x, z: f.group.position.z } };
+  }
   function minionOpts(S) {
     const k = S.name;
     return k === 'Supporting Fire' ? SF_OPTS : k === 'Spirit Vessel' ? svOpts(S) : k === 'Azmerian Wolf' ? { look: wolfLook() } : k === 'Wolf Pack' ? { look: wolfLook(WOLFC, 1.2, wolfIn) } : k === 'Summon Infernal Hound' ? { look: houndLook() } : k === 'Cackling Companions' ? { look: hyenaLook(S) } : k === 'Manifest Weapon' ? { look: mwLook(S) } : k === 'Mist Raven' ? { look: ravenLook(S) } : k === 'Rhoa Mount' ? { look: rhoaLook() } : k === 'Wild Protector' ? wbsOpts() : k === 'Skeletal Arsonist' ? { bomb: arsBomb } : k === 'Skeletal Brute' ? { brute: true } : k === 'Skeletal Cleric' ? { idle: true } : k === 'Skeletal Frost Mage' ? { bomb: fmShard } : k === 'Skeletal Storm Mage' ? { chains: djScale(monSkill('ArcSkeletonMageMinion').sets[0], 'number_of_chains', S.dmg.stats), arc: true } : {};
@@ -7735,11 +7747,13 @@ export function initScene(el, api) {
     f.group.position.set(p.x, 0, p.z); scene.add(f.group); if (S.dmg?.minion?.gigantic) f.group.scale.multiplyScalar(1.2);
     const SP = o.spirit && spectre(f, o.spirit, p, o.from, S.dmg?.spectre);
     const bones = !!S.g && !!api.info(S.g).gem?.types?.includes('CreatesSkeletonMinion');
+    const SG = bones && !SP && !o.look ? skelBody(f, S.name) : null;
     if (o.look) o.look.start(f, p); else if (bones && !SP) skSummon(p); else if (!SP) { fx.ring(p, .2, 1, S.el, .4); fx.emit(14, { p: { x: p.x, y: .2, z: p.z }, r: .4, v: .6, up: 2.5, life: .6, size: .2, c: S.el }); }
     let wait = rnd(.3, 1), sw = 0;
     const e = { pos: f.group.position, fig: f, r: .3, dead: false, keep: life === Infinity, s: 0, minion: true, kind: o.kind, ofS: S.name, undead: !!S.dmg?.minionUndead, rhoa: S.name === 'Rhoa Mount', companion: !!S.g && !!api.info(S.g).gem?.types?.includes('Companion'), skeleton: bones,
       update(dt) {
         e.s += dt; wait -= dt; sw = Math.max(0, sw - dt * 4); f.arm.rotation.x = -1 - Math.sin(sw * Math.PI) * 1.2; SP?.tick(dt, e); o.look?.tick(dt, e);
+        if (SG) { const v = dist(e.pos, SG.last) / Math.max(dt, 1e-6); SG.last = { x: e.pos.x, z: e.pos.z }; SG.G.update(dt, { moving: v > .3, speed: v }); }
         if (e.s >= life) { e.dead = true; return; }
         if (e.rhoa && me.mounted) { e.pos.x = pp.x; e.pos.z = pp.z; f.group.rotation.y = facing; return; }   // ridden: under you, no attacks
         if (e.regen) { const q = e.segs[0]; if (q.life > 0) q.life = Math.min(q.max, q.life + q.max * e.regen / 6000 * dt); }
@@ -7774,6 +7788,7 @@ export function initScene(el, api) {
           const MU = S.dmg?.sum?.['support_varied_troops_damage_+%_final_per_different_persistent_ominion'], UW = me.mana < me.maxM ? sheet().upwell || 0 : 0;
           const PO = painOn(e), NC = (1 + (S.dmg?.finals?.['support_minion_damage_with_non_command_skills_+%_final'] || 0) / 100) * (time - (e.revAt ?? -99) <= RECENT ? 1 + (S.dmg?.finals?.['support_crazed_minions_minion_damage_+%_final_if_revived_recently'] || 0) / 100 : 1) * (MU ? 1 + MU * new Set(objs.filter(x => x.minion && x.keep && !x.dead).map(x => x.ofS)).size / 100 : 1) * (1 + UW / 100) * (1 + ((sheet().minionRage?.dmg || 0) * me.rage + (meIs.HitRecently() ? sheet().minionRage?.hit || 0 : 0)) / 100), MX = PO || NC !== 1 ? { ...MS, mult: MS.mult * (PO ? 1 + PO['pain_offering_damage_+%'] * PO._x / 100 : 1) * NC } : MS;   // Commandment: no damage with its own attacks
           wait = (real && S.dmg.speed ? 1 / S.dmg.speed : ranged ? 1.5 : 1.1) / (1 + (PO?.['pain_offering_attack_and_cast_speed_+%'] || 0) * (PO?._x || 1) / 100) / (ON ? 1 + ONSLAUGHT.speed / 100 : 1) / (1 + PUPPET.speed * pup() / 100) / (1 + (e.lg || 0) / 100) / (1 + (sheet().minionRage?.speed5 || 0) * Math.floor(me.rage / 5) / 100) / (1 + (e.rage || 0) * (S.dmg.reaver?.aspd || 0) / 100); sw = 1;   // a Skeletal Reaver's attack speed per Rage   // Tecrod's Revenge: faster while undying
+          SG?.G.act(SG.move, Math.min(wait, 1));   // a skeleton's move with its weapon (skelBody)
           if (SP) { const w = SP.blow(e, d, MX, k); if (w) wait = w; }
           else if (o.bomb) { const w = o.bomb(e, d, MX, wait); if (w) wait = w; }   // its own next use (Spirit Vessel's copies)
           else if (o.slam && !(time < e.slamAt)) { e.slamAt = time + monSkill('GAExpedition2OctopusSlam').cooldown; vcSlam(e, d, { ...MX, ...hitEls(o.slam), dmg: { ...MX.dmg, hits: o.slam } }); }
@@ -7785,7 +7800,7 @@ export function initScene(el, api) {
         }
       },
       remove() {
-        if (o.look?.end) o.look.end(e); else if (SP) fx.emit(16, { p: { x: e.pos.x, y: .8, z: e.pos.z }, r: .4, v: 1.2, up: 1.5, life: .7, size: .16, c: SPECTRE, k: 1.4, drag: 1 }); else fx.emit(16, { p: { x: e.pos.x, y: .8, z: e.pos.z }, r: .3, v: 1.5, up: 1, life: .6, size: .14, c: 0xd8d0b8, g: 8, k: 1 }); SP?.off(); if (e.impaled) e.impaled(f); else f.dispose();   // an Offering's Skeleton stays on its spike
+        if (o.look?.end) o.look.end(e); else if (SP) fx.emit(16, { p: { x: e.pos.x, y: .8, z: e.pos.z }, r: .4, v: 1.2, up: 1.5, life: .7, size: .16, c: SPECTRE, k: 1.4, drag: 1 }); else fx.emit(16, { p: { x: e.pos.x, y: .8, z: e.pos.z }, r: .3, v: 1.5, up: 1, life: .6, size: .14, c: 0xd8d0b8, g: 8, k: 1 }); SP?.off(); if (!e.impaled) SG?.G.dispose(); if (e.impaled) e.impaled(f); else f.dispose();   // an Offering's Skeleton stays on its spike
         if (e.keep && e.slain) event('miniondeath', e.pos, MS, null, 1);   // Cast on Minion Death: a Persistent Minion killed (its text)
         if (e.keep && e.slain) fallen(S, e);
         if (e.slain) { me.minionDiedAt = time; const H = sheet().uDef?.minionDeath; if (H) hurt(H, 0, 'physical'); }   /* Heartbound Loop: physical damage taken on Minion death */   // the tree's "if one of your Minions has died Recently"
@@ -7793,6 +7808,7 @@ export function initScene(el, api) {
         const DM = e.slain && S.dmg?.sum?.['minion_on_death_heal_nearby_minions_for_%_of_life_and_remove_ailments'];
         if (DM) for (const o of objs) if (o !== e && o.minion && !o.dead && o.segs?.[0]?.max && inSight(e.pos, o.pos) && dist(o.pos, e.pos) <= S.dmg.sum.minion_on_death_heal_radius / 10) o.segs[0].life = Math.min(o.segs[0].max, o.segs[0].life + L * DM / 100);
       } };
+    if (SG) e.act = dur => SG.G.act(SG.move, dur);   // its move for a use made elsewhere (a Cleric's Heal and Revive: clerics())
     const L = S.dmg?.minionLife;
     // Spirit Walker's Sacred Unity: the Bear Spirit (Wild Protector) takes its share of your damage before you, as Loyalty, and regenerates its life
     const SU = S.dmg?.sum || {}, FN = S.dmg?.finals || {}, bear = S.name === 'Wild Protector';
@@ -14108,14 +14124,14 @@ export function initScene(el, api) {
       if (o.dead) continue;
       const i = time < (o.revNext ??= time + every) ? -1 : me.fallen.findIndex(f => api.info(onS(f.name)?.g || {})?.gem?.types?.includes('CreatesSkeletonMinion'));
       if (i >= 0) {
-        const [f] = me.fallen.splice(i, 1), X = onS(f.name), p = around(o.pos, 1.5); o.revNext = time + every; o.healNext = time + RV.cast;
+        const [f] = me.fallen.splice(i, 1), X = onS(f.name), p = around(o.pos, 1.5); o.revNext = time + every; o.healNext = time + RV.cast; o.act?.(RV.cast);
         later(RV.cast, () => { if (!tog[f.name]) return; clrRevive(p); tog[f.name].objs.push(Object.assign(minion(X, p, Infinity, minionOpts(X)), { revAt: time, immune: time + (C.dmg.stats.skeletal_cleric_revived_skeletons_immune_for_X_ms || 0) / 1000 })); });   // at the end of its use time
         continue;
       }
       if (!per || time < (o.healNext ?? 0)) continue;
       const w = objs.filter(x => x.minion && !x.dead && x !== o && x.segs && x.segs[0].life < x.segs[0].max).sort((a, b) => a.segs[0].life / a.segs[0].max - b.segs[0].life / b.segs[0].max)[0];
       if (!w) continue;
-      o.healNext = time + HL.cast; w.heal = { until: time + H.const.base_skill_effect_duration / 1000, per }; clrHeal(o, w);
+      o.healNext = time + HL.cast; w.heal = { until: time + H.const.base_skill_effect_duration / 1000, per }; clrHeal(o, w); o.act?.(HL.cast);
     }
   }
   function clrHeal(o, w) {

@@ -240,7 +240,7 @@ const WEAPON = {   // item class → family and model
   Staves: ['staff', 'staff'], Talismans: ['unarmed', ''], Wands: ['wand', 'wand'], Sceptres: ['wand', 'sceptre'],   // a Talisman worn on the fists: nothing in the hand
 };
 
-export function makeHumanoid(fx) {
+export function makeHumanoid(fx, file = 'models/mannequin.glb') {   // file: another body on the mannequin's rig (skeleton.glb: tools/skeleton.py), in its own colours
   const root = new THREE.Group(), jt = {};
   const joint = (name, parent, x, y, z) => { const g = new THREE.Group(); g.name = name; g.position.set(x, y, z); parent.add(g); return jt[name] = g; };
   joint('body', root, 0, 0, 0); joint('hips', jt.body, 0, .92, 0); joint('spine', jt.hips, 0, .14, 0); joint('chest', jt.spine, 0, .26, 0); joint('head', jt.chest, 0, .25, 0);
@@ -267,12 +267,12 @@ export function makeHumanoid(fx) {
   for (const n of ['body', ...ORDER]) { JW[n] = new THREE.Quaternion(); JA[n] = new THREE.Quaternion(); }
   const BONE = { hips: 'hips', spine: 'spine001', chest: 'spine003', head: 'head' }, NEXT = { sh: 'forearm', el: 'hand', ha: 'f_middle01', hip: 'shin', kn: 'foot' };
   for (const S of 'LR') for (const [j, b] of [['sh', 'upper_arm'], ['el', 'forearm'], ['ha', 'hand'], ['hip', 'thigh'], ['kn', 'shin'], ['ft', 'foot']]) BONE[j + S] = b + S;
-  import('three/addons/loaders/GLTFLoader.js').then(({ GLTFLoader }) => new GLTFLoader().load('models/mannequin.glb', ({ scene: model, animations }) => {
+  import('three/addons/loaders/GLTFLoader.js').then(({ GLTFLoader }) => new GLTFLoader().load(file, ({ scene: model, animations }) => {
     root.add(model); root.updateWorldMatrix(true, true);
     const inv = root.matrixWorld.clone().invert(), bones = [], B = n => model.getObjectByName('DEF-' + n), P = n => B(n).getWorldPosition(new THREE.Vector3()).applyMatrix4(inv), d = (a, b) => P(b).sub(P(a));
     model.traverse(o => {
       if (o.isBone) bones.push(o);
-      else if (o.isMesh) { o.castShadow = true; o.frustumCulled = false; o.material.color.set(o.material.name === 'M_Joints' ? 0x30343b : 0xd3d7dc); o.material.roughness = .55; }
+      else if (o.isMesh) { o.castShadow = true; o.frustumCulled = false; if (file.endsWith('mannequin.glb')) o.material.color.set(o.material.name === 'M_Joints' ? 0x30343b : 0xd3d7dc); o.material.roughness = .55; }
     });
     // each bone: its parent, how it lies in the file, and where the clip and the figure have it (w, in the figure's space)
     const list = bones.map(b => ({ b, up: bones.indexOf(b.parent), rest: b.quaternion.clone(), a: new THREE.Quaternion(), w: new THREE.Quaternion(), j: null, leg: /hips|thigh|shin|foot|toe/.test(b.name), finger: /f_|thumb/.test(b.name) ? b.name.slice(-1) : '' }));
@@ -298,7 +298,7 @@ export function makeHumanoid(fx) {
   trail.frustumCulled = false; trail.renderOrder = 6; trail.material.color.copy(fx.color('white', .5));
   let trailAt = 0;
   function sweep(dt, blow) {   // blow: a weapon is striking; it is lit while it is fast
-    if (!trail.parent) { if (!root.parent) return; root.parent.add(trail); }
+    if (!trail.parent) { let top = root; while (top.parent) top = top.parent; if (top === root) return; top.add(trail); }   // in the scene itself: its points are the world's (a minion's figure stands in its own group)
     if ((trailAt += dt) >= 1 / 90) {   // a step further
       trailAt = 0; trailP.copyWithin(0, 6); trailLit.copyWithin(0, 1);
     }
