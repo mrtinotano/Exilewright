@@ -233,7 +233,7 @@ export function createFx(scene) {
       return add(m, dur, t => { const s = o.grow || o.shrink ? r : r * (1 - t * .8); m.scale.set(s, o.grow ? h * Math.max(.01, t) : o.shrink ? h * Math.max(.01, 1 - t * t * (3 - 2 * t)) : h, s); m.material.opacity = .9 * (o.alpha ? keys(o.alpha, t) : 1 - t); });
     },
     // jagged bolt between two points (jitter 0 = straight beam)
-    bolt(a, b, c, dur = .16, w = .045, jitter = .32) {
+    bolt(a, b, c, dur = .16, w = .045, jitter = .32, o = {}) {   // o.grow: its length's curve out from a; o.alpha: its light's; o.flick: from then on, on and off
       const len = a.distanceTo(b), n = Math.max(2, Math.round(len * 1.6)), pts = [];
       for (let i = 0; i <= n; i++) {
         const k = i / n, j = i && i < n ? jitter * Math.min(1, len / 3) : 0;
@@ -241,7 +241,9 @@ export function createFx(scene) {
       }
       const g = new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts, false, 'catmullrom', jitter ? .05 : .5), n * 3, w, 5, false);
       const m = new THREE.Mesh(g, glowMat(c, 3.2, 1)); m.userData.own = true;
-      return add(m, dur, t => { m.material.opacity = (1 - t) * (jitter ? rnd(.55, 1) : 1); }, true);
+      const all = g.index.count, seg = all / (n * 3);
+      const up = t => { if (o.grow) g.setDrawRange(0, Math.max(seg, Math.round(keys(o.grow, t) * n * 3) * seg)); m.material.opacity = (o.alpha ? keys(o.alpha, t) : 1 - t) * (o.flick != null && t > o.flick ? +(Math.random() < .5) : jitter ? rnd(.55, 1) : 1); };
+      up(0); return add(m, dur, up, true);
     },
     // short glowing streak that flies from a to b (arrows of a rain, falling shards)
     streak(a, b, c, dur = .2, w = .03, len = 1.2) {

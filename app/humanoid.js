@@ -236,6 +236,7 @@ const RAISE = ['Ranged_Magic_Raise', .67];   // a charge without a bow: the hand
 // The pack's character holds a one-handed weapon otherwise: those keep the stance's weapon arm.
 // Idle_A (its pack's broad body: arms held out, knees bent) on the slim figure: its legs not taken (left straight), its arms
 // let most of the way down toward the joints' rest (hanging). note: how far is the scene's
+const STAFF_BOLT = { grow: [[0, 0], [.28, .69], [1, 1]], alpha: [[0, 0], [.14, 1], [1, 0]], flick: .515 };   // staff_dropbolt_R.mat
 const SLACK = [['shL', .85], ['shR', .85], ['elL', .75], ['elR', .75]], Q0 = new THREE.Quaternion();
 const IDLE = { two: 'Melee_2H_Idle', qstaff: 'Melee_2H_Idle', crossbow: 'Melee_2H_Idle', bow: 'Ranged_Bow_Idle' };
 const OWN_ARM = { one: 1, spear: 1, wand: 1, staff: 1, crossbow: 1 };
@@ -532,10 +533,11 @@ export function makeHumanoid(fx, file = 'models/mannequin.glb', parts = []) {   
       time += dt; RIM_T.value = performance.now() / 1000; if (skel) FADE.value = 1 - smooth(time);   // emerge_*: the SummonFade 1 to 0 over its first second
       // the Storm Mage's staff (skeleton_storm_staff.pet on its tip): 55.6 lightning bolts a second off it, each 0.15-0.55 s,
       // 0.15-0.37 m long (lightningdrop's 185 units x 0.1, x 0.83-2 along it) every way, in its blue (staff_dropbolt_R.mat).
-      // note: drawn whole, not grown out over their life
+      // Each grows out from it (its Scale: 0, 0.69 by 0.28 of its life, whole at its end), its light up by 0.14 of it and
+      // fading out (its Lifetime Curve), flickering from 0.515 of it (its Flickering Curve)
       if (spark) for (sparks += dt * 55.6; sparks >= 1; sparks--) {
         const a = spark.getWorldPosition(new THREE.Vector3()), d = new THREE.Vector3(rnd(-1, 1), rnd(-1, 1), rnd(-1, 1)).setLength(.17 * rnd(.83, 2));
-        fx.bolt(a, a.clone().add(d), 0x6375ff, rnd(.15, .55), .006, .4);
+        fx.bolt(a, a.clone().add(d), 0x6375ff, rnd(.15, .55), .006, .4, STAFF_BOLT);
       }
       runW += ((s.moving ? 1 : 0) - runW) * Math.min(1, dt * 10); if (ride) runW = 0;   // riding: the mount runs, not you
       if (s.moving) phase += dt * (s.speed || 3.7) * TAU / STRIDE;
