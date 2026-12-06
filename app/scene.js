@@ -2387,9 +2387,9 @@ export function initScene(el, api) {
   // hunched on its hind legs while it uses skills and runs on all fours, as the game's: each werewolf skill plays its own
   // move as the skill's video shows it (use), others a swipe of one claw or the other (hit), in the time the skill takes. The bear (bear.glb, 3.4 m nose to tail and 2.2 m high on all fours, 356 x 230 units) walks on all fours
   // to move and stands up on its hind legs, hunched, to use skills (2.6 m), rearing taller to slam and to roar, as in the game.
-  // With Fury of the King it is that talisman's beast instead (bearking.glb: the game's VesselOfWrathBalrog, dark rock with
-  // glowing spikes, horns and a long tail, 528 x 240 units = 5.1 x 2.3 m), moving as the bear. The wyvern (wyvern.glb, 4.9 m
-  // long, 1.9 m high, wings 7.8 m across: 512 x 193 x 812 units) stands with its wings folded up round it, walks on its legs and
+  // With Fury of the King it is that talisman's beast instead (bearking.glb: the game's VesselOfWrathBalrog, dark rock cracked
+  // with glowing lava, glowing spikes, horns and a long tail, 528 x 240 units = 5.1 x 2.3 m), moving as the bear. The wyvern (wyvern.glb, 4.9 m
+  // long, 1.9 m high, wings 7.8 m across: 512 x 193 x 812 units) stands and walks on its legs and
   // the wrists of its folded wings, spreads them for Wing Blast, breathes from a lowered head and bites (Devour); it takes off for Flame Breath and lands when it ends.
   const BEAST = {
     wolf: { glb: fetch('models/werewolf.glb').then(r => r.arrayBuffer()), idle: 'idle', move: 'run', hit: ['attack', 'attack2'],

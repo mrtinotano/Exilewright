@@ -136,9 +136,9 @@ BEAR = dict(
 
 # ---------- Fury of the King's bear (the game's VesselOfWrathBalrog: a beast of dark rock and lava, spikes along its back,
 # horns, a long tail; 528 x 240 units with its tail = 5.1 x 2.3 m): the bear's body and moves, with its spikes, horns and tail
-# glowing as its lava does
+# glowing as its lava does, lava showing through a web of cracks over its body, thickest on its back
 KING = dict(BEAR,
-    k=1.2, colour=(46, 38, 36), light=(255, 118, 36), claw=(30, 26, 25), glow=True,
+    k=1.2, colour=(46, 38, 36), light=(255, 118, 36), claw=(30, 26, 25), glow=True, cracks=(.4, .018),   # cracks: cell size and width (m), as in the user's video
     pts={**BEAR['pts'], **mirror({
         'tail1': (0, .98, 1.02, .22), 'tail2': (0, 1.55, .85, .16), 'tail3': (0, 2.1, .62, .09), 'tail4': (0, 2.5, .45, .03),
         'hornL': (.2, -1.12, 1.62, .07), 'horntipL': (.34, -.95, 2.0, .02),
@@ -224,6 +224,24 @@ def P(spec, k):   # a point in metres at the game's size
     v = (spec['pts'].get(k) or spec['anchors'][k]) if isinstance(k, str) else k
     return Vector(v[:3]) * spec['k']
 
+def cracks(ob, cell, w, lava):   # lava showing through cracks in its rock: the edges of Voronoi cells, wider high on its back, baked
+    # into a glow texture over the body (the rock's material, its first): the mesh is too coarse to draw thin lines with its faces
+    sc = bpy.context.scene; top = max(v.co.z for v in ob.data.vertices)
+    bpy.ops.object.mode_set(mode='EDIT'); bpy.ops.mesh.select_all(action='SELECT'); bpy.ops.uv.smart_project(island_margin=.01); bpy.ops.object.mode_set(mode='OBJECT')
+    img = bpy.data.images.new('lava', 1024, 1024); m = ob.data.materials[0]; N, L = m.node_tree.nodes, m.node_tree.links; b = N['Principled BSDF']
+    tc, vo, xyz = N.new('ShaderNodeTexCoord'), N.new('ShaderNodeTexVoronoi'), N.new('ShaderNodeSeparateXYZ')
+    vo.feature = 'DISTANCE_TO_EDGE'; vo.inputs['Scale'].default_value = 1 / cell; L.new(tc.outputs['Object'], vo.inputs['Vector']); L.new(tc.outputs['Object'], xyz.inputs[0])
+    wd = N.new('ShaderNodeMath'); wd.operation = 'MULTIPLY_ADD'; wd.inputs[1].default_value = w / cell / top; wd.inputs[2].default_value = -w / cell * .15; L.new(xyz.outputs['Z'], wd.inputs[0])
+    lt = N.new('ShaderNodeMath'); lt.operation = 'LESS_THAN'; L.new(vo.outputs['Distance'], lt.inputs[0]); L.new(wd.outputs[0], lt.inputs[1])
+    em = N.new('ShaderNodeEmission'); em.inputs['Color'].default_value = (*[(x / 255) ** 2.2 for x in lava], 1); L.new(lt.outputs[0], em.inputs['Strength'])
+    out = N['Material Output']; keep = out.inputs['Surface'].links[0].from_socket; L.new(em.outputs[0], out.inputs['Surface'])
+    tex = N.new('ShaderNodeTexImage'); tex.image = img; N.active = tex
+    sc.render.engine = 'CYCLES'; sc.cycles.samples = 1; sc.render.bake.margin = 4
+    bpy.context.view_layer.objects.active = ob; ob.select_set(True); bpy.ops.object.bake(type='EMIT')
+    img.pack()
+    for n in (tc, vo, xyz, wd, lt, em): N.remove(n)
+    L.new(keep, out.inputs['Surface']); L.new(tex.outputs['Color'], b.inputs['Emission Color']); b.inputs['Emission Strength'].default_value = 1.2
+
 def build(name, spec):
     bpy.ops.wm.read_factory_settings(use_empty=True)
     names = list(spec['pts'])
@@ -231,7 +249,7 @@ def build(name, spec):
     ob = bpy.data.objects.new(name, me); bpy.context.scene.collection.objects.link(ob)
     sk = ob.modifiers.new('skin', 'SKIN'); sk.use_smooth_shade = True
     for i, n in enumerate(names): r = spec['pts'][n][3] * spec['k']; me.skin_vertices[0].data[i].radius = (r, r); me.skin_vertices[0].data[i].use_root = n == names[0]
-    ob.modifiers.new('sub', 'SUBSURF').levels = 2
+    ob.modifiers.new('sub', 'SUBSURF').levels = spec.get('subsurf', 2)
     bpy.context.view_layer.objects.active = ob; ob.select_set(True)
     for m in list(ob.modifiers): bpy.ops.object.modifier_apply(modifier=m.name)
     # colours: each face takes the material of the skeleton's point nearest to it
@@ -245,6 +263,7 @@ def build(name, spec):
     for f in ob.data.polygons:
         n = min(pts, key=lambda p: (p[1] - f.center).length)[0]
         f.material_index = 2 if n in spec['claw_pts'] else 1 if n in spec['light_pts'] else 0
+    if spec.get('cracks'): cracks(ob, *spec['cracks'], spec['light'])
     if spec.get('membranes'):   # the skin of a wing: thin faces between its bones (both sides drawn), in the claws' colour
         import bmesh
         bm = bmesh.new(); bm.from_mesh(ob.data); vs = {}
