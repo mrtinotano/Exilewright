@@ -2348,8 +2348,8 @@ export function initScene(el, api) {
         if (P.wispA && Math.random() < dt * 8) fx.emit(1, { p: { x: e.pos.x, y: .06, z: e.pos.z }, r: .4, v: .1, up: .3, life: .6, size: .18, grow: 1.5, c: P.wispA, smoke: true, a: .45, drag: 1 });
       },
       hit() { bite = time + .55; if (cur !== 'Attack') acts?.[cur]?.fadeOut(.1); cur = null; play('Attack'); },
-      reach,   // it bites from its nose, 45% of its length ahead of its middle
-      spot(e, d) { const c = d ? d.pos : pp, r = d ? reach : ring, x = c.x + Math.sin(ang) * r, z = c.z + Math.cos(ang) * r; return { x, z, face: d ? Math.atan2(c.x - x, c.z - z) : ang }; } };
+      spot(e, d) {   // where it stands: its nose on the enemy it bites (45% of its length ahead of its middle), else its place by you
+        const c = d ? d.pos : pp, r = d ? reach : ring, x = c.x + Math.sin(ang) * r, z = c.z + Math.cos(ang) * r; return { x, z, face: d ? Math.atan2(c.x - x, c.z - z) : ang }; } };
   }
   // Summon Wolf's and Wolf Pack's wolf (WolfCompanionPlayerSummoned: WolfCompanion.ao, WolfCompanion.sm, WolfCompanionc.mat):
   // its fur's colour (the middle of its texture 79 / 68 / 62, its lightest 5% 149 / 144 / 143), 2.42 m long and 1.13 m high (its mesh is
@@ -7781,7 +7781,7 @@ export function initScene(el, api) {
         const MI = S.dmg?.sum?.['explode_on_low_life_%_maximum_life_to_deal'], low = q0 && q0.life > 0 && q0.life <= q0.max * LOW;
         if (MI && low && !e.blew) { const x = q0.max * MI / 100; boom({ x: e.pos.x, z: e.pos.z }, SIM.area, { ...MS, dmg: { ...S.dmg, hits: { fire: [x, x] }, trig: [] }, els: ['fire'], el: 'fire', mult: 1, src: 'trigger' }); }
         if (q0) e.blew = low;
-        const g0 = time < e.holdT ? e.pos : o.goal?.(e), d = o.idle ? null : near(e.pos, ranged ? 12 : 9), spot = !g0 && o.look?.spot?.(e, d), goal = g0 || spot || (d ? d.pos : pp), k = dist(goal, e.pos), stop = g0 || spot ? 0 : d ? SP?.stop?.() ?? o.reach ?? o.look?.reach ?? (ranged ? 7 : 1.1) : 2.4;   // o.idle: it only follows you; o.goal: where it is sent; e.holdT: it stays while it acts; look.spot: its own place by you or by the enemy it bites
+        const g0 = time < e.holdT ? e.pos : o.goal?.(e), d = o.idle ? null : near(e.pos, ranged ? 12 : 9), spot = !g0 && o.look?.spot?.(e, d), goal = g0 || spot || (d ? d.pos : pp), k = dist(goal, e.pos), stop = g0 || spot ? 0 : d ? SP?.stop?.() ?? o.reach ?? (ranged ? 7 : 1.1) : 2.4;   // o.idle: it only follows you; o.goal: where it is sent; e.holdT: it stays while it acts; look.spot: its own place by you or by the enemy it bites
         if (k > .05) f.group.rotation.y = Math.atan2(goal.x - e.pos.x, goal.z - e.pos.z); else if (spot) f.group.rotation.y = spot.face;
         const ON = e.companion && (time < (me.compOns ?? -9) || sheet().compShiftOns && (me.form || me.demon) && inSight(pp, e.pos) && dist(e.pos, pp) <= sheet().overgrow.r);   // Companions' Onslaught (the tree's on kill)
         // (a hair past where it stops: walking exactly up to it leaves it a rounding error short, never in reach)
