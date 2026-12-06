@@ -16,7 +16,7 @@ import { t, esc, tn, fmt, cap, lang } from './i18n.js';
 import { K as GAME, enemy, monSkill, addStats, MON_MODS, modStats, mapGround, enemyStats, attackOf, attacksOf, hitChance, hitRaw, playerHitChance, playerTakes, enemyTakes, blockChance, deflection, armourNow } from './enemies.js';
 import { SIM, AILMENT, STATE, GROUND, GROUND_EL, CHARGE, profile } from './skillfx.js';
 import { css, createFx, buildArena, ROOM, makeDummy, makeMinion, makeTotem, makeEffigy, makeSpellTotem, makeBanner, makeWings } from './scenefx.js';
-import { makeHumanoid, clipOf } from './humanoid.js';
+import { makeHumanoid, clipOf, DEAD } from './humanoid.js';
 import { settings, keyName, slotKeys, slotName, stored as readKey, put as writeKey } from './settings.js';
 import { armourItems } from './items.js';
 import { statLines } from './stats.js';
@@ -7693,7 +7693,7 @@ export function initScene(el, api) {
     'Skeletal Sniper': ['Skeleton Bow', null, 'shoot', 1, ['sniper', 'cuff']], 'Skeletal Cleric': ['Skeleton Sceptre', null, 'castFwd', 1, ['cleric']], 'Skeletal Storm Mage': ['Skeleton Staff', null, 'castFwd', 1, ['storm']], 'Skeletal Frost Mage': [null, null, 'castFwd', 1, ['frost']], 'Skeletal Arsonist': [null, null, 'throw', 1, ['ars']] };
   function skelBody(f, name) {
     const [weapon, offhand, move, k = 1, parts] = SKEL_LOOK[name] || [null, null, 'punch'], G = makeHumanoid(fx, 'models/skeleton.glb', parts);
-    f.group.traverse(m => { if (m.isMesh) m.visible = false; });
+    f.group.traverse(m => { if (m.isMesh) m.visible = false; }); f.eyes.visible = false;   // the stand-in's glowing eyes
     G.setLook({ weapon, offhand }); G.group.scale.setScalar(k); f.group.add(G.group);
     const plate = f.group.children.find(m => m.isSprite); if (plate) plate.position.y *= k;
     return { G, move, last: { x: f.group.position.x, z: f.group.position.z } };
@@ -7813,7 +7813,7 @@ export function initScene(el, api) {
         }
       },
       remove() {
-        if (o.look?.end) o.look.end(e); else if (SP) fx.emit(16, { p: { x: e.pos.x, y: .8, z: e.pos.z }, r: .4, v: 1.2, up: 1.5, life: .7, size: .16, c: SPECTRE, k: 1.4, drag: 1 }); else if (!SG || e.slain) fx.emit(16, { p: { x: e.pos.x, y: .8, z: e.pos.z }, r: .3, v: 1.5, up: 1, life: .6, size: .14, c: 0xd8d0b8, g: 8, k: 1 }); SP?.off(); if (e.impaled) e.impaled(f); else if (SG) { for (const c of f.group.children) if (c.isSprite) c.visible = false; fx.add(f.group, e.slain ? .45 : 1, k => { SG.G.leave(k, e.slain); if (k >= 1) { SG.G.dispose(); f.dispose(); } }); } else f.dispose();   // an Offering's Skeleton stays on its spike
+        if (o.look?.end) o.look.end(e); else if (SP) fx.emit(16, { p: { x: e.pos.x, y: .8, z: e.pos.z }, r: .4, v: 1.2, up: 1.5, life: .7, size: .16, c: SPECTRE, k: 1.4, drag: 1 }); else if (!SG) fx.emit(16, { p: { x: e.pos.x, y: .8, z: e.pos.z }, r: .3, v: 1.5, up: 1, life: .6, size: .14, c: 0xd8d0b8, g: 8, k: 1 }); SP?.off(); if (e.impaled) e.impaled(f); else if (SG) { for (const c of f.group.children) if (c.isSprite) c.visible = false; const D = e.slain ? DEAD + 1 : 1; let t0 = 0; if (e.slain) SG.G.fall(true); fx.add(f.group, D, k => { const t = k * D; if (e.slain) SG.G.update(t - t0, {}); t0 = t; SG.G.leave(t, e.slain); if (k >= 1) { SG.G.dispose(); f.dispose(); } }); } else f.dispose();   // an Offering's Skeleton stays on its spike
         if (e.keep && e.slain) event('miniondeath', e.pos, MS, null, 1);   // Cast on Minion Death: a Persistent Minion killed (its text)
         if (e.keep && e.slain) fallen(S, e);
         if (e.slain) { me.minionDiedAt = time; const H = sheet().uDef?.minionDeath; if (H) hurt(H, 0, 'physical'); }   /* Heartbound Loop: physical damage taken on Minion death */   // the tree's "if one of your Minions has died Recently"

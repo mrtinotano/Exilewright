@@ -631,7 +631,7 @@ export function makeMinion(fx, c) {
   shadow(g);
   const eyes = fx.orb(c, .035); eyes.position.set(0, 1.38, .12); g.add(eyes);
   const P = lifePlate(g, 1.75, 1.6);
-  return { group: g, arm, draw: P.draw, dispose() { g.parent?.remove(g); eyes.traverse(m => m.material?.dispose()); P.dispose(); } };
+  return { group: g, arm, eyes, draw: P.draw, dispose() { g.parent?.remove(g); eyes.traverse(m => m.material?.dispose()); P.dispose(); } };
 }
 
 // Dark Effigy's totem (DarkEffigyTotem.sm, 2 m tall): a spear stuck in rocks, sticks tied across it, a skull with antlers on

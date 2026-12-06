@@ -11,6 +11,9 @@ import { KIND } from './skillfx.js';
 const D = Math.PI / 180, TAU = Math.PI * 2, WHITE = new THREE.Color(1, 1, 1), clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 const rnd = (a, b) => a + Math.random() * (b - a);
 const smooth = k => { k = clamp(k, 0, 1); return k * k * (3 - 2 * k); };
+// a slain skeleton lies broken for its death_* clip (death_sword_shield_broken_bwd_01: 2.3 s, its HideEmissive's end) before
+// it fades. note: the fade after it is the scene's (its summon's SummonFade), the game's clip a break, here Death01's fall
+export const DEAD = 2.3;
 const std = (color, roughness = .85, metalness = 0, o = {}) => new THREE.MeshStandardMaterial({ color, roughness, metalness, ...o });
 // the summoned skeletons' glow (SkeletonGlow.fxgraph on their SummonSkeleton_*.mat): pale green (its Hue .8 / 1 / .868)
 // at the edges as they face away from the eye (its MaskShape, 1 to 0 over the facing), under two noises drifting
@@ -490,7 +493,7 @@ export function makeHumanoid(fx, file = 'models/mannequin.glb', parts = []) {   
   }
 
   let landing = null;   // after a leap: { m, t, t0 (where it landed), end, slam }
-  let time = 0, phase = 0, runW = 0, fullW = 0, rollT = null, act = null, flinch = 0, down = 0, wasLeap = false, energy = 0, holdW = 0, turn = 0;
+  let lie = false, time = 0, phase = 0, runW = 0, fullW = 0, rollT = null, act = null, flinch = 0, down = 0, wasLeap = false, energy = 0, holdW = 0, turn = 0;
   const w1 = new THREE.Vector3();
   // a clip from its start, with the move it plays
   const begin = (name, dur, at) => {
@@ -503,9 +506,9 @@ export function makeHumanoid(fx, file = 'models/mannequin.glb', parts = []) {   
     setLook,
     family: () => fam,
     // a second figure (Abyssal Apparition) takes its weapon trail out of the scene with it
-    // a skeleton going, k from 0 to 1 over it: unsummoned, its despawn_*'s SummonFade (0 to 1, eased); slain, its death_*'s
-    // HideEmissive (its light off, eased)
-    leave(k, slain) { if (slain) LIT.value = 1 - smooth(k); else FADE.value = smooth(k); },
+    // a skeleton going, t seconds into it: unsummoned, its despawn_*'s SummonFade (0 to 1 over 1 s, eased); slain, its
+    // death_*'s HideEmissive (its light off over 0.46 s, eased) as it lies there, then the same SummonFade from DEAD s
+    leave(t, slain) { if (slain) LIT.value = 1 - smooth(t / .46); FADE.value = smooth(slain ? t - DEAD : t); },
     dispose() { root.parent?.remove(root); trail.parent?.remove(trail); trail.geometry.dispose(); trail.material.dispose(); },
     hand(v) { return tip.getWorldPosition(v); },
     shield(v) { return shieldM ? shieldM.getWorldPosition(v) : null; },   // the shield's middle, if one is worn
@@ -521,7 +524,7 @@ export function makeHumanoid(fx, file = 'models/mannequin.glb', parts = []) {   
     pace(dur) { if (act && act.t < .05) act.dur = Math.max(.12, dur); },
     ride(h) { ride = h; },   // seated h metres up on a mount (0: on foot)
     flinch(k = 1) { flinch = Math.max(flinch, k); },
-    fall() { down = 1e-4; act = null; },
+    fall(stay) { down = 1e-4; act = null; lie = !!stay; },   // stay: not getting up (a slain skeleton)
     // s: { moving, speed (m/s), hold (the key is held: the next use follows), charge (0 to 1 while one builds), roll (0 to 1), leap (0 to 1), dash (0 to 1) }
     update(dt, s = {}) {
       time += dt; RIM_T.value = performance.now() / 1000; if (skel) FADE.value = 1 - smooth(time);   // emerge_*: the SummonFade 1 to 0 over its first second
@@ -583,7 +586,7 @@ export function makeHumanoid(fx, file = 'models/mannequin.glb', parts = []) {   
         for (let i = 0; i < N; i++) tgt[i] += (tmp[i] - tgt[i]) * (LEG[i] ? lower : upper);
       }
       // struck: a flinch that fades; killed: the fall, until something else is done
-      if (down > 0) { down += dt; if (down > 1.7 || s.moving || act || upper > 0) down = 0; }
+      if (down > 0) { down += dt; if (down > 1.7 && !lie || s.moving || act || upper > 0) down = 0; }
       if (flinch > 0) { flinch = Math.max(0, flinch - dt * 4); tgt[JI.chest] -= .3 * flinch; tgt[JI.head] -= .25 * flinch; tgt[JI.spine + 1] += .12 * flinch; }
       const a = 1 - Math.exp(-dt * (act && act.t < .1 ? 60 : 26));   // a blow lands at once
       for (let i = 0; i < N; i++) cur[i] += (tgt[i] - cur[i]) * a;
