@@ -7836,7 +7836,7 @@ export function initScene(el, api) {
         const DM = e.slain && S.dmg?.sum?.['minion_on_death_heal_nearby_minions_for_%_of_life_and_remove_ailments'];
         if (DM) for (const o of objs) if (o !== e && o.minion && !o.dead && o.segs?.[0]?.max && inSight(e.pos, o.pos) && dist(o.pos, e.pos) <= S.dmg.sum.minion_on_death_heal_radius / 10) o.segs[0].life = Math.min(o.segs[0].max, o.segs[0].life + L * DM / 100);
       } };
-    if (SG) e.act = (dur, at) => SG.G.act(SG.move, dur, at);   // its move for a use made elsewhere (a Cleric's Heal and Revive: clerics())
+    if (SG) { e.act = (dur, at) => SG.G.act(SG.move, dur, at); e.healed = k => SG.G.healed(k); }   // its move for a use made elsewhere (a Cleric's Heal and Revive: clerics())
     const L = S.dmg?.minionLife;
     // Spirit Walker's Sacred Unity: the Bear Spirit (Wild Protector) takes its share of your damage before you, as Loyalty, and regenerates its life
     const SU = S.dmg?.sum || {}, FN = S.dmg?.finals || {}, bear = S.name === 'Wild Protector';
@@ -14140,7 +14140,9 @@ export function initScene(el, api) {
   // next to it (its quality: the Revived one immune to damage for its time); between, every its Heal's use time it Heals
   // the most wounded other minion: its base life regeneration per minute at the minion's level
   // (skeletal_cleric_grants_base_life_regeneration_rate_per_minute) for its 4 s. Its look: Heal a pulse of green over
-  // the minion (skeleton_heal.epk: heal_pulse_pass) with a glow at its start for 1 s, a ring on the ground for 0.5 s,
+  // the minion (skeleton_heal.epk: heal_pulse_pass, its edges lit, makeHumanoid healed) with a small glow at its start for
+  // 1 s (heal_start_R.mat: 0 to 20 to 30 units, fading from its start), a ring on the ground for 0.5 s (its alpha up to
+  // its middle, then down),
   // ribbons for 1-1.4 s and embers for 1.5-4 s (skeleton_heal.pet), a trail from the Cleric (heal_surge.epk); a Revive
   // a flash for 0.3 s, ribbons spiralling up for 1-1.4 s and embers for 1.5-4 s (skeleton_revive_surge.pet). note: its
   // reach is not in the data (any minion); the counts and sizes are the scene's
@@ -14166,7 +14168,8 @@ export function initScene(el, api) {
   function clrHeal(o, w) {
     const q = { x: w.pos.x, y: .9, z: w.pos.z };
     fx.streak(V(o.pos.x, 1.2, o.pos.z), V(q.x, q.y, q.z), CLR.ribbon, .35, .03, 1);   // its trail
-    fx.glow(q, .7, CLR.start, 1, 2.4); fx.ring({ x: q.x, z: q.z }, .2, .8, CLR.ground, .5, { a: .7, k: 2.2 });
+    fx.glow(q, .28, CLR.start, 1, 2.4); fx.ring({ x: q.x, z: q.z }, .2, .8, CLR.ground, .5, { a: .7, k: 2.2, alpha: [[0, 0], [.5, .97], [1, 0]] });   // its start: 30 units at most; its ground's alpha
+    if (w.healed) fx.add(new THREE.Object3D(), 1, k => w.healed(k < 1 ? k : 0));   // its pulse over the minion (heal_pulse_pass)
     for (let k = 0; k < 4; k++) { const a = rnd(TAU); fx.streak(V(q.x + Math.cos(a) * .3, .1, q.z + Math.sin(a) * .3), V(q.x + Math.cos(a) * .15, rnd(1.2, 1.8), q.z + Math.sin(a) * .15), CLR.ribbon, rnd(1, 1.4) * .6, .025, .8); }
     fx.emit(10, { p: q, r: .3, h: .8, v: .2, up: .6, life: rnd(1.5, 4) * .5, size: .03, c: CLR.ground, c2: 'white', k: 2.4, drag: 1 });
   }

@@ -21,11 +21,14 @@ const std = (color, roughness = .85, metalness = 0, o = {}) => new THREE.MeshSta
 // SummonFade): a noise (its noise_smoke mask) cut away where it is under the fade, its cut's edge glowing the same green
 // (its Glow 1.5). note: the noises are the shader's own, and the strengths (the game's 5, in its light) the scene's
 const RIM_T = { value: 0 };
-function rim(m, fade, glow, lit) {   // lit: how much of its light it keeps (HideEmissive's 1 - k)
+// A Cleric's Heal on it (skeleton_heal.epk: heal_pulse_pass.mat on all it wears, for its 1 s): a green light at its edges
+// (its MASK_FresnelStatic: 1 at the edge, 0.1 facing you) in a shell (CUSTOM_healPulse_Sphere's mask: 0, 0.35 at 0.8,
+// 1 at 0.95, 0 at its edge) climbing it. note: the shell's climb, from its feet to over its head, and its strength the scene's
+function rim(m, fade, glow, lit, heal) {   // lit: how much of its light it keeps (HideEmissive's 1 - k); heal: its pulse, 0 to 1 (0: none)
   m.onBeforeCompile = sh => {
-    sh.uniforms.rimT = RIM_T; sh.uniforms.fade = fade; sh.uniforms.lit = lit;
+    sh.uniforms.rimT = RIM_T; sh.uniforms.fade = fade; sh.uniforms.lit = lit; sh.uniforms.heal = heal;
     sh.vertexShader = 'varying vec3 vRim;\n' + sh.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\n vRim = position;');
-    sh.fragmentShader = `uniform float rimT, fade, lit; varying vec3 vRim;
+    sh.fragmentShader = `uniform float rimT, fade, lit, heal; varying vec3 vRim;
       float rh(vec3 p) { return fract(sin(dot(p, vec3(127.1, 311.7, 74.7))) * 43758.5453); }
       float rn(vec3 p) { vec3 i = floor(p), f = fract(p); f = f * f * (3. - 2. * f);
         return mix(mix(mix(rh(i), rh(i + vec3(1, 0, 0)), f.x), mix(rh(i + vec3(0, 1, 0)), rh(i + vec3(1, 1, 0)), f.x), f.y),
@@ -34,7 +37,10 @@ function rim(m, fade, glow, lit) {   // lit: how much of its light it keeps (Hid
       { if (fade > .001) { float e = .65 * rn(vRim * 9.) + .35 * rn(vRim * 23.) - fade * 1.1 + .05; if (e < 0.) discard; totalEmissiveRadiance += vec3(.8, 1., .868) * 1.5 * smoothstep(.12, 0., e); }
         ${glow ? `float f = 1. - smoothstep(0., 1., clamp(dot(normal, normalize(vViewPosition)), 0., 1.));
         vec3 q = vRim * 14.; float n = (.6 + .4 * sin(q.x + rimT * .55 + sin(q.y * .7))) * (.65 + .35 * sin(q.y * .5 - rimT * .4 + sin(q.z)));
-        totalEmissiveRadiance += vec3(.8, 1., .868) * f * f * n * .9;` : ''} totalEmissiveRadiance *= lit; }`);
+        totalEmissiveRadiance += vec3(.8, 1., .868) * f * f * n * .9;` : ''}
+        if (heal > 0.) { float x = 1. - (heal * 2.1 - .15 - vRim.y) / .6, s = x < .8 ? .35 * clamp(x / .8, 0., 1.) : x < .95 ? mix(.35, 1., (x - .8) / .15) : x < 1. ? (1. - x) / .05 : 0.;
+          totalEmissiveRadiance += vec3(.5, 1., .67) * mix(1., .1, clamp(dot(normal, normalize(vViewPosition)), 0., 1.)) * s * 1.6; }
+        totalEmissiveRadiance *= lit; }`);
   };
   m.customProgramCacheKey = () => 'skel' + !!glow; return m;
 }
@@ -276,7 +282,7 @@ const WEAPON = {   // item class → family and model
 };
 
 export function makeHumanoid(fx, file = 'models/mannequin.glb', parts = []) {   // file: another body on the mannequin's rig (skeleton.glb: tools/skeleton.py), in its own colours; parts: which of its p_<part> pieces it wears
-  const root = new THREE.Group(), jt = {}, skel = file.endsWith('skeleton.glb'), FADE = { value: skel ? 1 : 0 }, LIT = { value: 1 };
+  const root = new THREE.Group(), jt = {}, skel = file.endsWith('skeleton.glb'), FADE = { value: skel ? 1 : 0 }, LIT = { value: 1 }, HEAL = { value: 0 };
   const joint = (name, parent, x, y, z) => { const g = new THREE.Group(); g.name = name; g.position.set(x, y, z); parent.add(g); return jt[name] = g; };
   joint('body', root, 0, 0, 0); joint('hips', jt.body, 0, .92, 0); joint('spine', jt.hips, 0, .14, 0); joint('chest', jt.spine, 0, .26, 0); joint('head', jt.chest, 0, .25, 0);
   for (const [S, s] of [['L', 1], ['R', -1]]) {
@@ -307,7 +313,7 @@ export function makeHumanoid(fx, file = 'models/mannequin.glb', parts = []) {   
     const inv = root.matrixWorld.clone().invert(), bones = [], B = n => model.getObjectByName('DEF-' + n), P = n => B(n).getWorldPosition(new THREE.Vector3()).applyMatrix4(inv), d = (a, b) => P(b).sub(P(a));
     model.traverse(o => {
       if (o.isBone) bones.push(o);
-      else if (o.isMesh) { o.castShadow = true; o.frustumCulled = false; if (o.name.startsWith('p_')) o.visible = /^p_eye/.test(o.name) || parts.some(k => o.name.startsWith('p_' + k)); if (skel) rim(o.material, FADE, RIM_PARTS.test(o.name), LIT); if (file.endsWith('mannequin.glb')) o.material.color.set(o.material.name === 'M_Joints' ? 0x30343b : 0xd3d7dc); o.material.roughness = .55; }
+      else if (o.isMesh) { o.castShadow = true; o.frustumCulled = false; if (o.name.startsWith('p_')) o.visible = /^p_eye/.test(o.name) || parts.some(k => o.name.startsWith('p_' + k)); if (skel) rim(o.material, FADE, RIM_PARTS.test(o.name), LIT, HEAL); if (file.endsWith('mannequin.glb')) o.material.color.set(o.material.name === 'M_Joints' ? 0x30343b : 0xd3d7dc); o.material.roughness = .55; }
     });
     // each bone: its parent, how it lies in the file, and where the clip and the figure have it (w, in the figure's space)
     const list = bones.map(b => ({ b, up: bones.indexOf(b.parent), rest: b.quaternion.clone(), a: new THREE.Quaternion(), w: new THREE.Quaternion(), j: null, leg: /hips|thigh|shin|foot|toe/.test(b.name), finger: /f_|thumb/.test(b.name) ? b.name.slice(-1) : '' }));
@@ -445,7 +451,7 @@ export function makeHumanoid(fx, file = 'models/mannequin.glb', parts = []) {   
       shieldM = put(jt.elL, cyl(r, r, .035, 16).rotateZ(Math.PI / 2), off === 'Shields' ? M.wood : M.metal, .07, -.15, 0); put(jt.elL, ball(.07, 8, 6), M.metal, .09, -.15, 0);
     } else if (dual) { const k = [g, top, low]; g = group(jt.haL, 0, -PALM, 0); g.rotation.x = Math.PI / 2; build[WEAPON[off][1]]?.(); [g, top, low] = k; }   // a second one-handed weapon in the other hand
     else if (off === 'Foci') { const o = fx.orb('arcane', .05); o.position.set(0, -.12, .1); jt.haL.add(o); orbs.push(o); glow ||= o; }
-    if (skel) for (const m of new Set(made.map(m => m.material).filter(Boolean))) rim(m, FADE, GLOW.has(m), LIT);
+    if (skel) for (const m of new Set(made.map(m => m.material).filter(Boolean))) rim(m, FADE, GLOW.has(m), LIT, HEAL);
     grips = { R: f !== 'unarmed' && !left, L: left || TWO_HANDS[f] || f === 'staff' && !off || shield || dual };
     if (left || off === 'Quivers') { const q = put(jt.chest, cyl(.05, .04, model === 'skelBow' ? .8 : .5, 8), model === 'skelBow' ? std(0x352a20, .85) : M.leather, -.1, .16, -.16); q.rotation.z = .5; for (let i = 0; i < 3; i++) put(jt.chest, cyl(.006, .006, .2, 4), M.metal, -.2 + i * .02, .42, -.16).rotation.z = .5; }   // the skeleton's quiver: 0.8 m (BoneRabbleEagleQuiver)
   }
@@ -511,6 +517,7 @@ export function makeHumanoid(fx, file = 'models/mannequin.glb', parts = []) {   
     // a second figure (Abyssal Apparition) takes its weapon trail out of the scene with it
     // a skeleton going, t seconds into it: unsummoned, its despawn_*'s SummonFade (0 to 1 over 1 s, eased); slain, its
     // death_*'s HideEmissive (its light off over 0.46 s, eased) as it lies there, then the same SummonFade from DEAD s
+    healed(k) { HEAL.value = k; },   // a Cleric's Heal on it, k from 0 to 1 over its 1 s (0: none)
     leave(t, slain) { if (slain) LIT.value = 1 - smooth(t / .46); FADE.value = smooth(slain ? t - DEAD : t); },
     dispose() { root.parent?.remove(root); trail.parent?.remove(trail); trail.geometry.dispose(); trail.material.dispose(); },
     hand(v) { return tip.getWorldPosition(v); },
