@@ -74,6 +74,8 @@ def main():
     (SITE / 'sitemap.xml').write_text(
         '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" '
         f'xmlns:xhtml="http://www.w3.org/1999/xhtml">{urls}\n</urlset>\n', encoding='utf-8', newline='\n')
+    # the same pages as plain text, one URL per line, which search engines also take
+    (SITE / 'sitemap.txt').write_text(''.join(url(c) + '\n' for c in LANGS), encoding='utf-8', newline='\n')
 
 
 if __name__ == '__main__':

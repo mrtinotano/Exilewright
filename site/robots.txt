@@ -2,3 +2,4 @@ User-agent: *
 Allow: /
 
 Sitemap: https://mrtinotano.github.io/Exilewright/sitemap.xml
+Sitemap: https://mrtinotano.github.io/Exilewright/sitemap.txt
