@@ -1,7 +1,7 @@
 // Equipment: bases, implicits and affixes from poe2_data/available/items.json (game tables + .it tag inheritance).
 // Local stats (local_*) only change the item they are on; everything else is summed into the character.
 import { t, esc, tn, lang, fmt, KW } from './i18n.js';
-import { statLines, statLinesEn, shownLines, nameLines, NAMES } from './stats.js';
+import { statLines, statLinesEn, shownLines, nameLines, NAMES, ITEM } from './stats.js';
 import { diff, byGain, impactHtml, impactLine, impactList, impactText } from './impact.js';
 
 const D = await fetch('poe2_data/available/items.json').then(r => r.json());
@@ -71,7 +71,13 @@ const canRoll = (a, base, desecrated) => { if (a.desecrated ? !desecrated : a.do
 // without it, and so are they kept
 const boost = (item, tags, vals) => !item.catalyst || !tags?.includes(item.catalyst) || !vals ? vals
   : vals.map(v => Math.trunc(v * (1 + (item.quality || 0) / 100)));
-const modVals = (item, m, vals = m.values) => boost(item, AFFIX[m.id]?.tags, vals);
+// a jewel instilled with Liquid Emotions ("60% increased Effect of Suffixes"): its other prefixes or suffixes that much
+// stronger, rounded down as catalyst quality. note: the rounding is assumed the catalyst's
+const MAG = { prefix: 'local_non_unique_item_explicit_prefix_mod_magnitudes_+%', suffix: 'local_non_unique_item_explicit_suffix_mod_magnitudes_+%' };
+const magOf = (item, kind) => { let x = 0; for (const m of item.mods || []) AFFIX[m.id]?.stats.forEach(([id], k) => { if (id === MAG[kind]) x += m.values?.[k] || 0; }); return x; };
+const modVals = (item, m, vals = m.values) => { const a = AFFIX[m.id], v = boost(item, a?.tags, vals);
+  const x = v && a && !item.unique && !a.stats.some(([id]) => id === MAG.prefix || id === MAG.suffix) ? magOf(item, a.affix) : 0;
+  return x ? v.map(n => Math.trunc(n * (1 + x / 100))) : v; };
 // the attributes the base needs, with the item's own "+100 Strength Requirement" (Mjölner, Shyaba)
 const ATTR_ID = { str: 'strength', dex: 'dexterity', int: 'intelligence' };
 // an item's attribute requirements: its base's, its own "+N Strength Requirement", and the share of the others a socketed
@@ -159,7 +165,7 @@ export function radiusOf(item) {
   if (KS in st && !around) return null;   // From Nothing with no keystone picked yet
   const out = { r, small: {}, notable: {}, ring: D.jewel_rings?.[st.local_jewel_variable_ring_radius_value - 1]?.map(x => x * far) || null,
     free: !!(around || st.local_unique_jewel_nearby_disconnected_passives_can_be_allocated), around: around ? String(around) : null };
-  for (const m of item.mods || []) { const a = AFFIX[m.id]; if (a?.radius) a.stats.forEach(([id], k) => { out[a.radius][id] = (out[a.radius][id] || 0) + (m.values?.[k] ?? 0); }); }
+  for (const m of item.mods || []) { const a = AFFIX[m.id], v = a?.radius && modVals(item, m); if (v) a.stats.forEach(([id], k) => { out[a.radius][id] = (out[a.radius][id] || 0) + (v[k] ?? 0); }); }
   return out;
 }
 // the implicit that is a radius jewel's radius reads as the game shows it: "Radius: Small" (PassiveJewelRadii)
@@ -323,11 +329,12 @@ export const modsOf = l => { const p = l.item && itemParts(l.item, false); retur
 export function itemParts(it, en = true) {
   const base = baseOf(it);
   if (!base) return null;
-  const say = en ? statLinesEn : statLines, lines = (stats, vals) => linesIn(say, stats, vals);
+  // as an item words it (ITEM); what a radius jewel grants the passives in its radius as the tree words it
+  const say = en ? x => statLinesEn(x, ITEM) : x => statLines(x, undefined, ITEM), lines = (stats, vals, tree) => linesIn(tree ? en ? statLinesEn : statLines : say, stats, vals);
   const r = rarityOf(it), mods = (it.mods || []).filter(m => AFFIX[m.id]);
   const impl = base.implicits.filter(id => !radiusOnly(D.implicits[id])).flatMap((id, i) => lines(D.implicits[id], boost(it, D.implicit_tags?.[id], fixVals(D.implicits[id], it.implicits?.[i]))));
   const radius = base.implicits.map(id => D.implicits[id]).find(radiusOnly);
-  const expl = mods.flatMap(m => radLines(AFFIX[m.id], lines(AFFIX[m.id].stats, modVals(it, m, filled(AFFIX[m.id].stats, m.values))), en ? 'en' : lang).map(l => en && m.kind ? `{${m.kind}}${l}` : l));
+  const expl = mods.flatMap(m => radLines(AFFIX[m.id], lines(AFFIX[m.id].stats, modVals(it, m, filled(AFFIX[m.id].stats, m.values)), AFFIX[m.id].radius), en ? 'en' : lang).map(l => en && m.kind ? `{${m.kind}}${l}` : l));
   const ilvl = Math.max(base.level, ...mods.map(m => +AFFIX[m.id].level || 0));
   const rune = [...[it.anoint || []].flat().map(n => say({ mod_granted_passive_hash: 1 })[0].replace(/1|—/, n)), ...it.extra ? say(it.extra).flatMap(l => l.split('\n')) : [], ...say(socketStats(it, rolled(it)).stats).flatMap(l => l.split('\n'))];   // its anointment, runes and enchantments (parseItem)
   const name = r === 'unique' ? (en ? it.unique : tn(UNIQ[it.unique]) || it.unique) : r === 'rare' ? it.name || (en ? 'Planned Item' : t('Planned Item')) : '';
@@ -356,11 +363,15 @@ export function itemNote(it, en = false) {
 const NUM = /[+-]?\d+(?:\.\d+)?/g;
 const skel = l => l.toLowerCase().replace(NUM, '#').replace(/\s+/g, ' ').trim();
 const nums = ls => ls.join(' ').match(NUM)?.map(Number) || [];
-const SAY = lang === 'en' ? [statLinesEn] : [statLinesEn, statLines];
+// as an item words it (ITEM: "increased Global Physical Damage") and as the tree does, the app's older exports
+const SAY = [x => statLinesEn(x, ITEM), statLinesEn, ...lang === 'en' ? [] : [x => statLines(x, undefined, ITEM), statLines]];
 function shapes(key, stats) {   // the mod as text at its top and bottom roll (the wording can change with the sign)
   const out = new Map();
+  // a modifier with no roll may have a stat the game has no words for ("Upgrades Radius to Large" sets the radius too):
+  // that line is not looked for
+  const fixed = stats.every(([, lo, hi]) => lo === hi);
   for (const say of SAY) for (const end of [2, 1]) {
-    const v = stats.map(s => s[end]), lines = linesIn(say, stats, v), shown = nums(lines);
+    const v = stats.map(s => s[end]), lines = linesIn(say, stats, v).filter(l => !fixed || !/^[a-z0-9_%+\-]+: -?[\d.]+$/.test(l)), shown = nums(lines);
     out.set(lines.map(skel).join('\n'), { key, stats, lines: lines.map(skel), scale: v.map((x, k) => x && shown[k] ? shown[k] / x : 1) });
   }
   return [...out.values()];
@@ -1329,6 +1340,11 @@ console.assert(parseItem('Rarity: Rare\nWoe Mantle\nGold Gloves\n--------\nItem 
 { const j = parseItem('Item Class: Jewels\nRarity: Magic\nSharpened Time-Lost Ruby\n--------\nRadius: Small\n--------\nItem Level: 62\n--------\nSmall Passive Skills in Radius also grant 2(1-2)% increased Global Physical Damage');
   console.assert(!j.missed.length && radiusOf(j.item)?.r === 1000 * D.jewel_distance && D.jewel_distance > 1 && radiusOf(j.item).small['physical_damage_+%'] === 2 && !gearStats({ 'jewel:1': j.item })['physical_damage_+%']
     && /^Small Passive Skills in Radius also grant 2% increased Physical Damage$/m.test(itemText(j.item)), 'radius jewel', j); }
+// ...and one instilled with Liquid Emotions (Path of Building's text of a poe.ninja character): its suffixes 60% stronger,
+// its radius Very Large (a modifier with a stat the game has no words for)
+{ const j = parseItem('Rarity: RARE\nViper Drop\nSapphire\nImplicits: 0\n60% increased Effect of Suffixes\n10% increased Mana Regeneration Rate'),
+    r = parseItem('Rarity: RARE\nSoul Ornament\nTime-Lost Sapphire\nImplicits: 0\nNotable Passive Skills in Radius also grant 8% increased Critical Hit Chance for Spells\nUpgrades Radius to Very Large');
+  console.assert(!j.missed.length && gearStats({ 'jewel:1': j.item })['mana_regeneration_rate_+%'] === 16 && !r.missed.length && radiusOf(r.item)?.r === 1500 * D.jewel_distance, 'Liquid Emotions jewel', j, r); }
 // ...and a desecrated line of a trade listing, read by its wording; the gear search offers the base's desecrated ones too
 console.assert(tradeItem({ base: 'Jungle Tiara', lines: [{ text: '+15% to Lightning and Chaos Resistances', kind: 'desecrated', mods: [] }] })?.item.mods[0]?.values[0] === 15
   && affixLines('Helmets').some(o => o.desecrated && o.en), 'desecrated: trade listing and gear search');

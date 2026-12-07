@@ -40,7 +40,8 @@ const plainNum = v => typeof v === 'string' ? v : +v.toFixed(2);
 const localNum = v => { if (typeof v === 'string') return v; const n = +v.toFixed(2); return fmt(n, Number.isInteger(n) ? 0 : Number.isInteger(n * 10) ? 1 : 2); };
 const BY = byStat;
 
-export const statLinesEn = stats => statLines(stats, EN);
+export const ITEM = Symbol('item');
+export const statLinesEn = (stats, skill) => statLines(stats, EN, skill);
 // the lines a stat whose number is a name is worded with ("Allocates {0}", "+{0} to Level of all {1} Skills"), in English
 // and the page's language (only the first line of a two-line text): { re, stats (the stat each group of re reads), fixed
 // ({stat: value} the line's own wording says: a timeless jewel's "by the line of Medved" is its keystone 2) }
@@ -71,8 +72,9 @@ export function statLines(stats, byStat = BY, skill) {
   for (const id of Object.keys(stats)) {
     if (done.has(id) || id.endsWith('_no_display')) continue;
     // the description that covers the most of these stats wins (e.g. min+max damage on one line), the skill's own first
-    const d = (byStat[id] || []).filter(d => !d.skill || d.skill.includes(skill)).map(d => [d, d.stats.filter(s => s in stats).length])
-      .sort((a, b) => b[1] - a[1] || !!b[0].skill - !!a[0].skill || a[0].stats.length - b[0].stats.length)[0]?.[0];
+    // ITEM: as an item words it, where the tree words it otherwise ("increased Global Physical Damage": available.py's item rows)
+    const d = (byStat[id] || []).filter(d => (!d.skill || d.skill.includes(skill)) && (!d.item || skill === ITEM)).map(d => [d, d.stats.filter(s => s in stats).length])
+      .sort((a, b) => b[1] - a[1] || !!b[0].item - !!a[0].item || !!b[0].skill - !!a[0].skill || a[0].stats.length - b[0].stats.length)[0]?.[0];
     const vals = d ? d.stats.map(s => stats[s] ?? 0) : [];
     const row = d?.rows.find(r => r.c.every((c, i) => inRange(c, vals[i])));
     if (!row || !row.t) { out.push(`${id}: ${stats[id]}`); done.add(id); continue; }

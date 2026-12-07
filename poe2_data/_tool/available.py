@@ -777,13 +777,21 @@ used |= {stats[x]['Id'] for r in load('SoulCoreStats') for x in [*r['Stats'], *r
 used |= {s for k in [*conquerors, *alt_over.values(), *alt_notables.values()] for s in k['stats']}   # the keystones timeless jewels put in place of the tree's, the notables Undying Hate's modifiers name
 used |= {s for v in alt_versions for st in [*v.get('becomes', {}).values(), *v.get('plus', {}).values()] for s in st} | {to for v in alt_versions for _, to in v.get('extra', {}).values()}   # and what the passives they conquer become or get (Tribute)
 kept = [d for d in descs.values() if used & set(d['stats'])]
+# an item modifier is worded as stat_descriptions.csd has it, a passive as passive_skill_stat_descriptions.csd (later, so
+# kept above): where those differ ("increased Global Physical Damage" on an item, "increased Physical Damage" on the
+# tree) the item's wording is kept too, marked item (items.js reads item text with it)
+on_items = {stats[m[f'Stat{k}']]['Id'] for m in mods if m['Domain'] in (1, 2, 11, 28) for k in range(1, 9) if m[f'Stat{k}'] is not None}
+item_descs = {}
+parse_csd(os.path.join(sd, 'stat_descriptions.csd'), item_descs)
+kept += [{**d, 'item': True} for k, d in item_descs.items() if on_items & set(d['stats']) and k in descs
+         and [r['t'] for r in d['langs']['English']] != [r['t'] for r in descs[k]['langs']['English']]]
 # a skill's own .csd (it includes the general ones and overrides them): entries marked with the skills that use it
 for csd, names in sorted(skill_csd.items()):
     if os.path.exists(p := os.path.join(ROOT, 'files', csd)):
         own = {}; parse_csd(p, own)
         mine = set().union(*(skill_keys(skills[n]) for n in names))
         kept += [{**d, 'skill': names} for d in own.values() if mine & set(d['stats'])]
-row = lambda d, l: {'stats': d['stats'], 'rows': d['langs'].get(l) or d['langs']['English'], **({'skill': d['skill']} if 'skill' in d else {})}
+row = lambda d, l: {'stats': d['stats'], 'rows': d['langs'].get(l) or d['langs']['English'], **({'skill': d['skill']} if 'skill' in d else {}), **({'item': True} if d.get('item') else {})}
 save('stat_texts.json', [row(d, 'English') for d in kept])
 for c, l in LANGS.items():
     save(f'stat_texts.{c}.json', [row(d, l) for d in kept])
@@ -969,6 +977,7 @@ for fam_i, fam in enumerate(load('ModFamily')):
     if fam['Id'] in FORM_FAMILIES:
         mod_forms.append([{'id': m['Id'], 'stats': [[stats[m[f'Stat{k}']]['Id'], *m[f'Stat{k}Value']] for k in range(1, 9) if m[f'Stat{k}'] is not None]}
                           for m in mods if m['GenerationType'] == 3 and fam_i in m['Families']])
+emotion_mods = {v for r in load('LiquidEmotionOutcomes') for k, v in r.items() if k.endswith(('Prefix', 'Suffix')) and v is not None}
 save('items.json', {
     'runes': rune_sets,
     'socketables': socketables,
@@ -1038,7 +1047,10 @@ save('items.json', {
                 # an essence's modifiers ("Essences", "of the Essence") never roll (no spawn weight): only read on an item
                 and m['GenerationType'] in (1, 2) and (any(m['SpawnWeight_Values']) or m['Domain'] == 1 and m['Name'] in ('Essences', 'of the Essence'))
                 # what desecrating an Undying Hate adds (HistoricAbyssJewel*: its conquered passives' bonuses, a notable they become)
-                or m['Id'].startswith('HistoricAbyssJewel') and any(m['SpawnWeight_Values'])],
+                or m['Id'].startswith('HistoricAbyssJewel') and any(m['SpawnWeight_Values'])
+                # what instilling a jewel with Liquid Emotions adds (LiquidEmotionOutcomes: "Effect of Suffixes", a Very Large
+                # radius): they never roll (no spawn weight), only read on an item
+                or i in emotion_mods],
 })
 
 # --- the loot filter creator (filter.js): every item class and base the trade list has, with the names each language

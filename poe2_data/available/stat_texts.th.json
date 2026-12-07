@@ -109776,6 +109776,464 @@
  },
  {
   "stats": [
+   "critical_strike_chance_+%"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "เพิ่มโอกาส[Critical|ปะทะคริติคอล] {0}%",
+    "h": []
+   },
+   {
+    "c": [
+     "#|-1"
+    ],
+    "t": "ลดโอกาส[Critical|ปะทะคริติคอล] {0}%",
+    "h": [
+     "negate",
+     "1"
+    ]
+   }
+  ],
+  "item": true
+ },
+ {
+  "stats": [
+   "physical_damage_+%"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "เพิ่มความเสียหาย [Physical|กายภาพ] ของตัวละคร {0}%",
+    "h": []
+   },
+   {
+    "c": [
+     "#|-1"
+    ],
+    "t": "ลดความเสียหาย [Physical|กายภาพ] ของตัวละคร {0}%",
+    "h": [
+     "negate",
+     "1"
+    ]
+   }
+  ],
+  "item": true
+ },
+ {
+  "stats": [
+   "base_number_of_spectres_allowed"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "จำนวน สเปคเตอร์ สูงสุด {0:+d} ตน",
+    "h": []
+   }
+  ],
+  "item": true
+ },
+ {
+  "stats": [
+   "base_number_of_skeletons_allowed"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "จำนวน โครงกระดูก สูงสุด {0:+d} ตัว",
+    "h": []
+   }
+  ],
+  "item": true
+ },
+ {
+  "stats": [
+   "global_armour_evasion_energy_shield_+%"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "เพิ่ม[Armour|ค่าเกราะ], [Evasion|การหลบหลีก], [EnergyShield|โล่พลังงาน] ของตัวละคร {0}%",
+    "h": []
+   },
+   {
+    "c": [
+     "#|-1"
+    ],
+    "t": "ลด[Armour|ค่าเกราะ], [Evasion|การหลบหลีก], [EnergyShield|โล่พลังงาน] ของตัวละคร {0}%",
+    "h": [
+     "negate",
+     "1"
+    ]
+   }
+  ],
+  "item": true
+ },
+ {
+  "stats": [
+   "global_chance_to_blind_on_hit_%"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|99"
+    ],
+    "t": "โอกาสสร้างสถานะ [Blind|ตาบอด] ต่อศัตรูเมื่อ[Hit|ปะทะ] ของตัวละคร {0}%",
+    "h": []
+   },
+   {
+    "c": [
+     "100|#"
+    ],
+    "t": "สร้างสถานะ [Blind|ตาบอด] ต่อศัตรูเมื่อ[Hit|ปะทะ]",
+    "h": []
+   }
+  ],
+  "item": true
+ },
+ {
+  "stats": [
+   "additional_combo_gain_chance_%"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|99"
+    ],
+    "t": "มีโอกาสสะสม[Combo|คอมโบ]เพิ่มเติม 1 ระดับ {0}% เมื่อ[Hit|ปะทะ]",
+    "h": []
+   },
+   {
+    "c": [
+     "100|#"
+    ],
+    "t": "สะสม[Combo|คอมโบ]เพิ่มเติม 1 ระดับ เมื่อ[Hit|ปะทะ]",
+    "h": []
+   }
+  ],
+  "item": true
+ },
+ {
+  "stats": [
+   "chill_effect_+%"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "เพิ่ม[BuffMagnitude|จำนวนค่า]ของสถานะ [Chill|หนาวเย็น] ที่คุณสร้าง {0}%",
+    "h": []
+   },
+   {
+    "c": [
+     "#|-1"
+    ],
+    "t": "ลด[BuffMagnitude|จำนวนค่า]ของสถานะ [Chill|หนาวเย็น] ที่คุณสร้าง {0}%",
+    "h": [
+     "negate",
+     "1"
+    ]
+   }
+  ],
+  "item": true
+ },
+ {
+  "stats": [
+   "created_remnants_have_%_chance_to_duplicate_pick_up_results"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "[Remnant|หยาด]ที่คุณเก็บ มีโอกาสนับว่าเก็บ[Remnant|หยาด] เพิ่มเติม 1 หยาด {0}%",
+    "h": []
+   }
+  ],
+  "item": true
+ },
+ {
+  "stats": [
+   "current_energy_shield_%_as_elemental_damage_reduction"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|99"
+    ],
+    "t": "{0}% ของ [EnergyShield|โล่พลังงาน]ที่มี ให้ ค่าป้องกัน[ElementalDamage|ธาตุ] เช่นกัน",
+    "h": []
+   },
+   {
+    "c": [
+     "100"
+    ],
+    "t": "[EnergyShield|โล่พลังงาน]ที่มี ให้ ค่าป้องกัน[ElementalDamage|ธาตุ] เช่นกัน",
+    "h": []
+   },
+   {
+    "c": [
+     "101|#"
+    ],
+    "t": "{0}% ของ [EnergyShield|โล่พลังงาน]ที่มี ให้ ค่าป้องกัน[ElementalDamage|ธาตุ] เช่นกัน",
+    "h": []
+   }
+  ],
+  "item": true
+ },
+ {
+  "stats": [
+   "keystone_acrobatics"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "[Acrobatics|Acrobatics]",
+    "h": []
+   }
+  ],
+  "item": true
+ },
+ {
+  "stats": [
+   "keystone_blood_magic"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "[BloodMagic|Blood Magic]",
+    "h": []
+   }
+  ],
+  "item": true
+ },
+ {
+  "stats": [
+   "keystone_conduit"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "[Conduit|Conduit]",
+    "h": []
+   }
+  ],
+  "item": true
+ },
+ {
+  "stats": [
+   "keystone_eldritch_battery"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "[EldritchBattery|Eldritch Battery]",
+    "h": []
+   }
+  ],
+  "item": true
+ },
+ {
+  "stats": [
+   "keystone_eternal_youth"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "[EternalYouth|Eternal Youth]",
+    "h": []
+   }
+  ],
+  "item": true
+ },
+ {
+  "stats": [
+   "keystone_giants_blood"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "[GiantsBlood|Giant's Blood]",
+    "h": []
+   }
+  ],
+  "item": true
+ },
+ {
+  "stats": [
+   "keystone_glancing_blows"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "[GlancingBlows|Glancing Blows]",
+    "h": []
+   }
+  ],
+  "item": true
+ },
+ {
+  "stats": [
+   "keystone_hollow_palm_technique"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "[HollowPalmTechnique|Hollow Palm Technique]",
+    "h": []
+   }
+  ],
+  "item": true
+ },
+ {
+  "stats": [
+   "keystone_iron_grip"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "[IronGrip|Iron Grip]",
+    "h": []
+   }
+  ],
+  "item": true
+ },
+ {
+  "stats": [
+   "keystone_iron_reflexes"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "[IronReflexes|Iron Reflexes]",
+    "h": []
+   }
+  ],
+  "item": true
+ },
+ {
+  "stats": [
+   "keystone_iron_will"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "[IronWill|Iron Will]",
+    "h": []
+   }
+  ],
+  "item": true
+ },
+ {
+  "stats": [
+   "keystone_pain_attunement"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "[PainAttunement|Pain Attunement]",
+    "h": []
+   }
+  ],
+  "item": true
+ },
+ {
+  "stats": [
+   "keystone_unwavering_stance"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "[UnwaveringStance|Unwavering Stance]",
+    "h": []
+   }
+  ],
+  "item": true
+ },
+ {
+  "stats": [
+   "keystone_vaal_pact"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "[VaalPact|Vaal Pact]",
+    "h": []
+   }
+  ],
+  "item": true
+ },
+ {
+  "stats": [
+   "keystone_zealots_oath"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "[ZealotsOath|Zealot's Oath]",
+    "h": []
+   }
+  ],
+  "item": true
+ },
+ {
+  "stats": [
+   "resolute_technique"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Resolute Technique",
+    "h": []
+   }
+  ],
+  "item": true
+ },
+ {
+  "stats": [
    "active_skill_base_area_of_effect_radius"
   ],
   "rows": [

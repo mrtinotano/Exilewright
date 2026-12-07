@@ -109773,6 +109773,464 @@
  },
  {
   "stats": [
+   "critical_strike_chance_+%"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "Probabilidad de [Critical|impacto crítico] aumentada un {0}%",
+    "h": []
+   },
+   {
+    "c": [
+     "#|-1"
+    ],
+    "t": "Probabilidad de [Critical|impacto crítico] reducida un {0}%",
+    "h": [
+     "negate",
+     "1"
+    ]
+   }
+  ],
+  "item": true
+ },
+ {
+  "stats": [
+   "physical_damage_+%"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "Daño [Physical|físico] global aumentado un {0}%",
+    "h": []
+   },
+   {
+    "c": [
+     "#|-1"
+    ],
+    "t": "Daño [Physical|físico] global reducido un {0}%",
+    "h": [
+     "negate",
+     "1"
+    ]
+   }
+  ],
+  "item": true
+ },
+ {
+  "stats": [
+   "base_number_of_spectres_allowed"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "{0:+d} a la cantidad máxima de espectros",
+    "h": []
+   }
+  ],
+  "item": true
+ },
+ {
+  "stats": [
+   "base_number_of_skeletons_allowed"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "{0:+d} a la cantidad máxima de esqueletos",
+    "h": []
+   }
+  ],
+  "item": true
+ },
+ {
+  "stats": [
+   "global_armour_evasion_energy_shield_+%"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "[Armour|Armadura], [Evasion|evasión] y [EnergyShield|escudo de energía] globales aumentados un {0}%",
+    "h": []
+   },
+   {
+    "c": [
+     "#|-1"
+    ],
+    "t": "[Armour|Armadura], [Evasion|evasión] y [EnergyShield|escudo de energía] globales reducidos un {0}%",
+    "h": [
+     "negate",
+     "1"
+    ]
+   }
+  ],
+  "item": true
+ },
+ {
+  "stats": [
+   "global_chance_to_blind_on_hit_%"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|99"
+    ],
+    "t": "{0}% de probabilidad global de [Blind|cegar] a los enemigos al [Hit|impactarlos]",
+    "h": []
+   },
+   {
+    "c": [
+     "100|#"
+    ],
+    "t": "[Blind|Ciegas] a los enemigos al [Hit|impactarlos]",
+    "h": []
+   }
+  ],
+  "item": true
+ },
+ {
+  "stats": [
+   "additional_combo_gain_chance_%"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|99"
+    ],
+    "t": "{0}% de probabilidad de generar un [Combo|combo] adicional al [Hit|impactar]",
+    "h": []
+   },
+   {
+    "c": [
+     "100|#"
+    ],
+    "t": "Genera un [Combo|combo] adicional al [Hit|impactar]",
+    "h": []
+   }
+  ],
+  "item": true
+ },
+ {
+  "stats": [
+   "chill_effect_+%"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "[BuffMagnitude|Magnitud] de los [Chill|escarchamientos] que aplicas aumentada un {0}%",
+    "h": []
+   },
+   {
+    "c": [
+     "#|-1"
+    ],
+    "t": "[BuffMagnitude|Magnitud] de los [Chill|escarchamientos] que aplicas reducida un {0}%",
+    "h": [
+     "negate",
+     "1"
+    ]
+   }
+  ],
+  "item": true
+ },
+ {
+  "stats": [
+   "created_remnants_have_%_chance_to_duplicate_pick_up_results"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "{0}% de probabilidad de que los [Remnant|remanentes] que recojas cuenten como si hubieras tomado un [Remnant|remanente] adicional",
+    "h": []
+   }
+  ],
+  "item": true
+ },
+ {
+  "stats": [
+   "current_energy_shield_%_as_elemental_damage_reduction"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|99"
+    ],
+    "t": "El {0}% del [EnergyShield|escudo de energía] actual también otorga reducción de [ElementalDamage|daño elemental]",
+    "h": []
+   },
+   {
+    "c": [
+     "100"
+    ],
+    "t": "El [EnergyShield|escudo de energía] actual también otorga reducción de [ElementalDamage|daño elemental]",
+    "h": []
+   },
+   {
+    "c": [
+     "101|#"
+    ],
+    "t": "El {0}% del [EnergyShield|escudo de energía] actual también otorga reducción de [ElementalDamage|daño elemental]",
+    "h": []
+   }
+  ],
+  "item": true
+ },
+ {
+  "stats": [
+   "keystone_acrobatics"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "[Acrobatics|Acrobacias]",
+    "h": []
+   }
+  ],
+  "item": true
+ },
+ {
+  "stats": [
+   "keystone_blood_magic"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "[BloodMagic|Magia de sangre]",
+    "h": []
+   }
+  ],
+  "item": true
+ },
+ {
+  "stats": [
+   "keystone_conduit"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "[Conduit|Conducto]",
+    "h": []
+   }
+  ],
+  "item": true
+ },
+ {
+  "stats": [
+   "keystone_eldritch_battery"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "[EldritchBattery|Enlace sobrenatural]",
+    "h": []
+   }
+  ],
+  "item": true
+ },
+ {
+  "stats": [
+   "keystone_eternal_youth"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "[EternalYouth|Juventud eterna]",
+    "h": []
+   }
+  ],
+  "item": true
+ },
+ {
+  "stats": [
+   "keystone_giants_blood"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "[GiantsBlood|Sangre de gigante]",
+    "h": []
+   }
+  ],
+  "item": true
+ },
+ {
+  "stats": [
+   "keystone_glancing_blows"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "[GlancingBlows|Golpes laterales]",
+    "h": []
+   }
+  ],
+  "item": true
+ },
+ {
+  "stats": [
+   "keystone_hollow_palm_technique"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "[HollowPalmTechnique|Técnica de la palma hueca]",
+    "h": []
+   }
+  ],
+  "item": true
+ },
+ {
+  "stats": [
+   "keystone_iron_grip"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "[IronGrip|Sujeción de hierro]",
+    "h": []
+   }
+  ],
+  "item": true
+ },
+ {
+  "stats": [
+   "keystone_iron_reflexes"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "[IronReflexes|Reflejos de hierro]",
+    "h": []
+   }
+  ],
+  "item": true
+ },
+ {
+  "stats": [
+   "keystone_iron_will"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "[IronWill|Voluntad de hierro]",
+    "h": []
+   }
+  ],
+  "item": true
+ },
+ {
+  "stats": [
+   "keystone_pain_attunement"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "[PainAttunement|Ajuste al dolor]",
+    "h": []
+   }
+  ],
+  "item": true
+ },
+ {
+  "stats": [
+   "keystone_unwavering_stance"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "[UnwaveringStance|Postura inquebrantable]",
+    "h": []
+   }
+  ],
+  "item": true
+ },
+ {
+  "stats": [
+   "keystone_vaal_pact"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "[VaalPact|Pacto vaal]",
+    "h": []
+   }
+  ],
+  "item": true
+ },
+ {
+  "stats": [
+   "keystone_zealots_oath"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "[ZealotsOath|Juramento del fanático]",
+    "h": []
+   }
+  ],
+  "item": true
+ },
+ {
+  "stats": [
+   "resolute_technique"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Técnica resuelta",
+    "h": []
+   }
+  ],
+  "item": true
+ },
+ {
+  "stats": [
    "active_skill_base_area_of_effect_radius"
   ],
   "rows": [

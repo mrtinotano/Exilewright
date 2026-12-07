@@ -109794,6 +109794,464 @@
  },
  {
   "stats": [
+   "critical_strike_chance_+%"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "增加{0}%[Critical|暴擊]率",
+    "h": []
+   },
+   {
+    "c": [
+     "#|-1"
+    ],
+    "t": "減少{0}%[Critical|暴擊]率",
+    "h": [
+     "negate",
+     "1"
+    ]
+   }
+  ],
+  "item": true
+ },
+ {
+  "stats": [
+   "physical_damage_+%"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "增加{0}%全域[Physical|物理]傷害",
+    "h": []
+   },
+   {
+    "c": [
+     "#|-1"
+    ],
+    "t": "減少{0}%全域[Physical|物理]傷害",
+    "h": [
+     "negate",
+     "1"
+    ]
+   }
+  ],
+  "item": true
+ },
+ {
+  "stats": [
+   "base_number_of_spectres_allowed"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "{0:+d}最大幽魂數量",
+    "h": []
+   }
+  ],
+  "item": true
+ },
+ {
+  "stats": [
+   "base_number_of_skeletons_allowed"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "{0:+d}最大骷髏數量",
+    "h": []
+   }
+  ],
+  "item": true
+ },
+ {
+  "stats": [
+   "global_armour_evasion_energy_shield_+%"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "增加{0}%全域[Armour|護甲]、[Evasion|閃避]、和[EnergyShield|能量護盾]",
+    "h": []
+   },
+   {
+    "c": [
+     "#|-1"
+    ],
+    "t": "減少{0}%全域[Armour|護甲]、[Evasion|閃避]、和[EnergyShield|能量護盾]",
+    "h": [
+     "negate",
+     "1"
+    ]
+   }
+  ],
+  "item": true
+ },
+ {
+  "stats": [
+   "global_chance_to_blind_on_hit_%"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|99"
+    ],
+    "t": "[Hit|擊中]時有{0}%全域機率[Blind|致盲]敵人",
+    "h": []
+   },
+   {
+    "c": [
+     "100|#"
+    ],
+    "t": "[Hit|擊中]時[Blind|致盲]敵人",
+    "h": []
+   }
+  ],
+  "item": true
+ },
+ {
+  "stats": [
+   "additional_combo_gain_chance_%"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|99"
+    ],
+    "t": "[Hit|擊中]時有{0}%機率額外累積一個[Combo|連擊]",
+    "h": []
+   },
+   {
+    "c": [
+     "100|#"
+    ],
+    "t": "[Hit|擊中]時額外累積一個[Combo|連擊]",
+    "h": []
+   }
+  ],
+  "item": true
+ },
+ {
+  "stats": [
+   "chill_effect_+%"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "增加{0}%你所施加之[Chill|冰緩]的[BuffMagnitude|幅度]",
+    "h": []
+   },
+   {
+    "c": [
+     "#|-1"
+    ],
+    "t": "減少{0}%你所施加之[Chill|冰緩]的[BuffMagnitude|幅度]",
+    "h": [
+     "negate",
+     "1"
+    ]
+   }
+  ],
+  "item": true
+ },
+ {
+  "stats": [
+   "created_remnants_have_%_chance_to_duplicate_pick_up_results"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "你拾起[Remnant|痕跡]時，有{0}%機率視為拾起額外一個[Remnant|痕跡]",
+    "h": []
+   }
+  ],
+  "item": true
+ },
+ {
+  "stats": [
+   "current_energy_shield_%_as_elemental_damage_reduction"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|99"
+    ],
+    "t": "現有[EnergyShield|能量護盾]的{0}%也會賦予[ElementalDamage|元素傷害]減免",
+    "h": []
+   },
+   {
+    "c": [
+     "100"
+    ],
+    "t": "現有[EnergyShield|能量護盾]也會賦予[ElementalDamage|元素傷害]減免",
+    "h": []
+   },
+   {
+    "c": [
+     "101|#"
+    ],
+    "t": "現有[EnergyShield|能量護盾]的{0}%也會賦予[ElementalDamage|元素傷害]減免",
+    "h": []
+   }
+  ],
+  "item": true
+ },
+ {
+  "stats": [
+   "keystone_acrobatics"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "[Acrobatics|移形換影]",
+    "h": []
+   }
+  ],
+  "item": true
+ },
+ {
+  "stats": [
+   "keystone_blood_magic"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "[BloodMagic|祭血術]",
+    "h": []
+   }
+  ],
+  "item": true
+ },
+ {
+  "stats": [
+   "keystone_conduit"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "[Conduit|能量連結]",
+    "h": []
+   }
+  ],
+  "item": true
+ },
+ {
+  "stats": [
+   "keystone_eldritch_battery"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "[EldritchBattery|異能魔力]",
+    "h": []
+   }
+  ],
+  "item": true
+ },
+ {
+  "stats": [
+   "keystone_eternal_youth"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "[EternalYouth|青春永駐]",
+    "h": []
+   }
+  ],
+  "item": true
+ },
+ {
+  "stats": [
+   "keystone_giants_blood"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "[GiantsBlood|巨人之血]",
+    "h": []
+   }
+  ],
+  "item": true
+ },
+ {
+  "stats": [
+   "keystone_glancing_blows"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "[GlancingBlows|側身之擊]",
+    "h": []
+   }
+  ],
+  "item": true
+ },
+ {
+  "stats": [
+   "keystone_hollow_palm_technique"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "[HollowPalmTechnique|空掌之術]",
+    "h": []
+   }
+  ],
+  "item": true
+ },
+ {
+  "stats": [
+   "keystone_iron_grip"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "[IronGrip|堅鐵之力]",
+    "h": []
+   }
+  ],
+  "item": true
+ },
+ {
+  "stats": [
+   "keystone_iron_reflexes"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "[IronReflexes|霸體]",
+    "h": []
+   }
+  ],
+  "item": true
+ },
+ {
+  "stats": [
+   "keystone_iron_will"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "[IronWill|鋼鐵意志]",
+    "h": []
+   }
+  ],
+  "item": true
+ },
+ {
+  "stats": [
+   "keystone_pain_attunement"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "[PainAttunement|苦痛靈曲]",
+    "h": []
+   }
+  ],
+  "item": true
+ },
+ {
+  "stats": [
+   "keystone_unwavering_stance"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "[UnwaveringStance|烈士意志]",
+    "h": []
+   }
+  ],
+  "item": true
+ },
+ {
+  "stats": [
+   "keystone_vaal_pact"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "[VaalPact|瓦爾冥約]",
+    "h": []
+   }
+  ],
+  "item": true
+ },
+ {
+  "stats": [
+   "keystone_zealots_oath"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "[ZealotsOath|狂熱者的誓言]",
+    "h": []
+   }
+  ],
+  "item": true
+ },
+ {
+  "stats": [
+   "resolute_technique"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "堅毅之心",
+    "h": []
+   }
+  ],
+  "item": true
+ },
+ {
+  "stats": [
    "active_skill_base_area_of_effect_radius"
   ],
   "rows": [

@@ -109776,6 +109776,464 @@
  },
  {
   "stats": [
+   "critical_strike_chance_+%"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "{0}% повышение шанса [Critical|критического удара]",
+    "h": []
+   },
+   {
+    "c": [
+     "#|-1"
+    ],
+    "t": "{0}% снижение шанса [Critical|критического удара]",
+    "h": [
+     "negate",
+     "1"
+    ]
+   }
+  ],
+  "item": true
+ },
+ {
+  "stats": [
+   "physical_damage_+%"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "{0}% увеличение глобального [Physical|физического] урона",
+    "h": []
+   },
+   {
+    "c": [
+     "#|-1"
+    ],
+    "t": "{0}% уменьшение глобального [Physical|физического] урона",
+    "h": [
+     "negate",
+     "1"
+    ]
+   }
+  ],
+  "item": true
+ },
+ {
+  "stats": [
+   "base_number_of_spectres_allowed"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "{0:+d} к максимальному числу призраков",
+    "h": []
+   }
+  ],
+  "item": true
+ },
+ {
+  "stats": [
+   "base_number_of_skeletons_allowed"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "{0:+d} к максимальному числу скелетов",
+    "h": []
+   }
+  ],
+  "item": true
+ },
+ {
+  "stats": [
+   "global_armour_evasion_energy_shield_+%"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "{0}% увеличение глобальной [Armour|брони], [Evasion|уклонения] и [EnergyShield|энергетического щита]",
+    "h": []
+   },
+   {
+    "c": [
+     "#|-1"
+    ],
+    "t": "{0}% уменьшение глобальной [Armour|брони], [Evasion|уклонения] и [EnergyShield|энергетического щита]",
+    "h": [
+     "negate",
+     "1"
+    ]
+   }
+  ],
+  "item": true
+ },
+ {
+  "stats": [
+   "global_chance_to_blind_on_hit_%"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|99"
+    ],
+    "t": "{0}% глобальный шанс [Blind|ослепления] врагов при нанесении [Hit|удара]",
+    "h": []
+   },
+   {
+    "c": [
+     "100|#"
+    ],
+    "t": "[Blind|Ослепляет] врагов при нанесении [Hit|удара]",
+    "h": []
+   }
+  ],
+  "item": true
+ },
+ {
+  "stats": [
+   "additional_combo_gain_chance_%"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|99"
+    ],
+    "t": "{0}% шанс набрать дополнительное [Combo|комбо] при [Hit|нанесении удара]",
+    "h": []
+   },
+   {
+    "c": [
+     "100|#"
+    ],
+    "t": "Набирает дополнительное [Combo|комбо] при [Hit|нанесении удара]",
+    "h": []
+   }
+  ],
+  "item": true
+ },
+ {
+  "stats": [
+   "chill_effect_+%"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "{0}% увеличение [BuffMagnitude|силы] накладываемого вами [Chill|охлаждения]",
+    "h": []
+   },
+   {
+    "c": [
+     "#|-1"
+    ],
+    "t": "{0}% уменьшение [BuffMagnitude|силы] накладываемого вами [Chill|охлаждения]",
+    "h": [
+     "negate",
+     "1"
+    ]
+   }
+  ],
+  "item": true
+ },
+ {
+  "stats": [
+   "created_remnants_have_%_chance_to_duplicate_pick_up_results"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "{0}% шанс при подборе вами [Remnant|сгустков] засчитать подбор дополнительного [Remnant|сгустка]",
+    "h": []
+   }
+  ],
+  "item": true
+ },
+ {
+  "stats": [
+   "current_energy_shield_%_as_elemental_damage_reduction"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|99"
+    ],
+    "t": "{0}% текущего [EnergyShield|энергетического щита] также дарует уменьшение получаемого [ElementalDamage|урона от стихий]",
+    "h": []
+   },
+   {
+    "c": [
+     "100"
+    ],
+    "t": "Текущий [EnergyShield|энергетический щит] также дарует уменьшение получаемого [ElementalDamage|урона от стихий]",
+    "h": []
+   },
+   {
+    "c": [
+     "101|#"
+    ],
+    "t": "{0}% текущего [EnergyShield|энергетического щита] также дарует уменьшение получаемого [ElementalDamage|урона от стихий]",
+    "h": []
+   }
+  ],
+  "item": true
+ },
+ {
+  "stats": [
+   "keystone_acrobatics"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "[Acrobatics|Акробатика]",
+    "h": []
+   }
+  ],
+  "item": true
+ },
+ {
+  "stats": [
+   "keystone_blood_magic"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "[BloodMagic|Магия крови]",
+    "h": []
+   }
+  ],
+  "item": true
+ },
+ {
+  "stats": [
+   "keystone_conduit"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "[Conduit|Проводник]",
+    "h": []
+   }
+  ],
+  "item": true
+ },
+ {
+  "stats": [
+   "keystone_eldritch_battery"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "[EldritchBattery|Мистический накопитель]",
+    "h": []
+   }
+  ],
+  "item": true
+ },
+ {
+  "stats": [
+   "keystone_eternal_youth"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "[EternalYouth|Вечная молодость]",
+    "h": []
+   }
+  ],
+  "item": true
+ },
+ {
+  "stats": [
+   "keystone_giants_blood"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "[GiantsBlood|Кровь гиганта]",
+    "h": []
+   }
+  ],
+  "item": true
+ },
+ {
+  "stats": [
+   "keystone_glancing_blows"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "[GlancingBlows|Скользящие удары]",
+    "h": []
+   }
+  ],
+  "item": true
+ },
+ {
+  "stats": [
+   "keystone_hollow_palm_technique"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "[HollowPalmTechnique|Техника пустой длани]",
+    "h": []
+   }
+  ],
+  "item": true
+ },
+ {
+  "stats": [
+   "keystone_iron_grip"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "[IronGrip|Железная хватка]",
+    "h": []
+   }
+  ],
+  "item": true
+ },
+ {
+  "stats": [
+   "keystone_iron_reflexes"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "[IronReflexes|Стальные нервы]",
+    "h": []
+   }
+  ],
+  "item": true
+ },
+ {
+  "stats": [
+   "keystone_iron_will"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "[IronWill|Железная воля]",
+    "h": []
+   }
+  ],
+  "item": true
+ },
+ {
+  "stats": [
+   "keystone_pain_attunement"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "[PainAttunement|Вдохновение болью]",
+    "h": []
+   }
+  ],
+  "item": true
+ },
+ {
+  "stats": [
+   "keystone_unwavering_stance"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "[UnwaveringStance|Несокрушимость]",
+    "h": []
+   }
+  ],
+  "item": true
+ },
+ {
+  "stats": [
+   "keystone_vaal_pact"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "[VaalPact|Соглашение с ваал]",
+    "h": []
+   }
+  ],
+  "item": true
+ },
+ {
+  "stats": [
+   "keystone_zealots_oath"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "[ZealotsOath|Клятва фанатика]",
+    "h": []
+   }
+  ],
+  "item": true
+ },
+ {
+  "stats": [
+   "resolute_technique"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Точные удары",
+    "h": []
+   }
+  ],
+  "item": true
+ },
+ {
+  "stats": [
    "active_skill_base_area_of_effect_radius"
   ],
   "rows": [

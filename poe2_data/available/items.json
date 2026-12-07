@@ -174239,6 +174239,440 @@
    "radius": "notable"
   },
   {
+   "id": "JewelRadiusIncLightningColdToFire",
+   "name": "Anger",
+   "name_es": "Enojo",
+   "name_pt": "Raiva",
+   "name_fr": "Colère",
+   "name_de": "Der Wut",
+   "name_ru": "<if:MS>{Злобный}<elif:FS>{Злобная}<elif:NS>{Злобное}<elif:MP>{Злобные}<elif:FP>{Злобные}<elif:NP>{Злобные}",
+   "name_ja": "アンガーの",
+   "name_ko": "분노",
+   "name_th": "Anger",
+   "name_zh": "憤怒的",
+   "affix": "prefix",
+   "level": 1,
+   "domain": 11,
+   "family": 5871,
+   "stats": [
+    [
+     "local_jewel_transform_damage_increases_from_cold_lightning_to_fire",
+     1,
+     1
+    ]
+   ],
+   "spawn": [
+    [
+     "default",
+     0
+    ]
+   ],
+   "tags": [
+    "elemental",
+    "fire",
+    "cold",
+    "lightning"
+   ]
+  },
+  {
+   "id": "JewelRadiusIncLightningFireToCold",
+   "name": "Hatred",
+   "name_es": "Odio",
+   "name_pt": "Ódio",
+   "name_fr": "Haine",
+   "name_de": "Des Hasses",
+   "name_ru": "<if:MS>{Ненавистный}<elif:FS>{Ненавистная}<elif:NS>{Ненавистное}<elif:MP>{Ненавистные}<elif:FP>{Ненавистные}<elif:NP>{Ненавистные}",
+   "name_ja": "ヘイトレッドの",
+   "name_ko": "증오",
+   "name_th": "Hatred",
+   "name_zh": "憎恨的",
+   "affix": "prefix",
+   "level": 1,
+   "domain": 11,
+   "family": 5871,
+   "stats": [
+    [
+     "local_jewel_transform_damage_increases_from_fire_lightning_to_cold",
+     1,
+     1
+    ]
+   ],
+   "spawn": [
+    [
+     "default",
+     0
+    ]
+   ],
+   "tags": [
+    "elemental",
+    "fire",
+    "cold",
+    "lightning"
+   ]
+  },
+  {
+   "id": "JewelRadiusIncColdFreToLightning",
+   "name": "Wrath",
+   "name_es": "Cólera",
+   "name_pt": "Ira",
+   "name_fr": "Fureur",
+   "name_de": "Des Zorns",
+   "name_ru": "<if:MS>{Гневный}<elif:FS>{Гневная}<elif:NS>{Гневное}<elif:MP>{Гневные}<elif:FP>{Гневные}<elif:NP>{Гневные}",
+   "name_ja": "ラースの",
+   "name_ko": "진노",
+   "name_th": "Wrath",
+   "name_zh": "雷霆的",
+   "affix": "prefix",
+   "level": 1,
+   "domain": 11,
+   "family": 5871,
+   "stats": [
+    [
+     "local_jewel_transform_damage_increases_from_cold_fire_to_lightning",
+     1,
+     1
+    ]
+   ],
+   "spawn": [
+    [
+     "default",
+     0
+    ]
+   ],
+   "tags": [
+    "elemental",
+    "fire",
+    "cold",
+    "lightning"
+   ]
+  },
+  {
+   "id": "CraftedJewelPrefixEffect",
+   "name": "",
+   "affix": "suffix",
+   "level": 1,
+   "domain": 11,
+   "family": 5861,
+   "stats": [
+    [
+     "local_non_unique_item_explicit_prefix_mod_magnitudes_+%",
+     40,
+     60
+    ]
+   ],
+   "spawn": [
+    [
+     "default",
+     0
+    ]
+   ]
+  },
+  {
+   "id": "CraftedJewelSuffixEffect",
+   "name": "",
+   "affix": "prefix",
+   "level": 1,
+   "domain": 11,
+   "family": 5861,
+   "stats": [
+    [
+     "local_non_unique_item_explicit_suffix_mod_magnitudes_+%",
+     40,
+     60
+    ]
+   ],
+   "spawn": [
+    [
+     "default",
+     0
+    ]
+   ]
+  },
+  {
+   "id": "CraftedJewelRadiusExtraLargeSize",
+   "name": "",
+   "affix": "prefix",
+   "level": 1,
+   "domain": 11,
+   "family": 5642,
+   "stats": [
+    [
+     "local_jewel_effect_base_radius",
+     500,
+     500
+    ],
+    [
+     "local_jewel_display_radius_change",
+     3,
+     3
+    ]
+   ],
+   "spawn": [
+    [
+     "default",
+     0
+    ]
+   ]
+  },
+  {
+   "id": "CraftedJewelRadiusFireResistance",
+   "name": "",
+   "affix": "suffix",
+   "level": 1,
+   "domain": 11,
+   "family": 49,
+   "stats": [
+    [
+     "base_fire_damage_resistance_%",
+     5,
+     7
+    ]
+   ],
+   "spawn": [
+    [
+     "default",
+     0
+    ]
+   ],
+   "tags": [
+    "elemental_resistance",
+    "fire_resistance",
+    "elemental",
+    "fire",
+    "resistance"
+   ],
+   "radius": "notable"
+  },
+  {
+   "id": "CraftedJewelRadiusColdResistance",
+   "name": "",
+   "affix": "suffix",
+   "level": 1,
+   "domain": 11,
+   "family": 50,
+   "stats": [
+    [
+     "base_cold_damage_resistance_%",
+     5,
+     7
+    ]
+   ],
+   "spawn": [
+    [
+     "default",
+     0
+    ]
+   ],
+   "tags": [
+    "cold_resistance",
+    "elemental_resistance",
+    "elemental",
+    "cold",
+    "resistance"
+   ],
+   "radius": "notable"
+  },
+  {
+   "id": "CraftedJewelRadiusLightningResistance",
+   "name": "",
+   "affix": "suffix",
+   "level": 1,
+   "domain": 11,
+   "family": 51,
+   "stats": [
+    [
+     "base_lightning_damage_resistance_%",
+     5,
+     7
+    ]
+   ],
+   "spawn": [
+    [
+     "default",
+     0
+    ]
+   ],
+   "tags": [
+    "elemental_resistance",
+    "lightning_resistance",
+    "elemental",
+    "lightning",
+    "resistance"
+   ],
+   "radius": "notable"
+  },
+  {
+   "id": "CraftedJewelRadiusChaosResistance",
+   "name": "",
+   "affix": "suffix",
+   "level": 1,
+   "domain": 11,
+   "family": 94,
+   "stats": [
+    [
+     "base_chaos_damage_resistance_%",
+     4,
+     5
+    ]
+   ],
+   "spawn": [
+    [
+     "default",
+     0
+    ]
+   ],
+   "tags": [
+    "chaos_resistance",
+    "chaos",
+    "resistance"
+   ],
+   "radius": "notable"
+  },
+  {
+   "id": "CraftedJewelMaximumChaosResistance",
+   "name": "",
+   "affix": "suffix",
+   "level": 1,
+   "domain": 11,
+   "family": 1345,
+   "stats": [
+    [
+     "base_maximum_chaos_damage_resistance_%",
+     1,
+     1
+    ]
+   ],
+   "spawn": [
+    [
+     "default",
+     0
+    ]
+   ],
+   "tags": [
+    "chaos_resistance",
+    "chaos",
+    "resistance"
+   ]
+  },
+  {
+   "id": "CraftedJewelAdditionalPrefixAllowed",
+   "name": "",
+   "affix": "suffix",
+   "level": 1,
+   "domain": 11,
+   "family": 4064,
+   "stats": [
+    [
+     "local_maximum_prefixes_allowed_+",
+     1,
+     1
+    ],
+    [
+     "local_maximum_suffixes_allowed_+",
+     0,
+     0
+    ]
+   ],
+   "spawn": [
+    [
+     "default",
+     0
+    ]
+   ]
+  },
+  {
+   "id": "CraftedJewelAdditionalSuffixAllowed",
+   "name": "",
+   "affix": "prefix",
+   "level": 1,
+   "domain": 11,
+   "family": 4064,
+   "stats": [
+    [
+     "local_maximum_prefixes_allowed_+",
+     0,
+     0
+    ],
+    [
+     "local_maximum_suffixes_allowed_+",
+     1,
+     1
+    ]
+   ],
+   "spawn": [
+    [
+     "default",
+     0
+    ]
+   ]
+  },
+  {
+   "id": "CraftedJewelDebilitateOnHitWhileEmeraldSapphireSocketed",
+   "name": "",
+   "affix": "suffix",
+   "level": 1,
+   "domain": 11,
+   "family": 1948,
+   "stats": [
+    [
+     "apply_debilitate_on_hit_while_emerald_sapphire_socketed",
+     1,
+     1
+    ]
+   ],
+   "spawn": [
+    [
+     "default",
+     0
+    ]
+   ]
+  },
+  {
+   "id": "CraftedJewelBlindOnHitWhileRubySapphireSocketed",
+   "name": "",
+   "affix": "suffix",
+   "level": 1,
+   "domain": 11,
+   "family": 1948,
+   "stats": [
+    [
+     "apply_blind_on_hit_while_ruby_sapphire_socketed",
+     1,
+     1
+    ]
+   ],
+   "spawn": [
+    [
+     "default",
+     0
+    ]
+   ]
+  },
+  {
+   "id": "CraftedJewelExposureOnHitWhileRubyEmeraldSocketed",
+   "name": "",
+   "affix": "suffix",
+   "level": 1,
+   "domain": 11,
+   "family": 1948,
+   "stats": [
+    [
+     "apply_exposure_on_hit_while_ruby_emerald_socketed",
+     1,
+     1
+    ]
+   ],
+   "spawn": [
+    [
+     "default",
+     0
+    ]
+   ],
+   "tags": [
+    "elemental"
+   ]
+  },
+  {
    "id": "EssenceLocalRuneAndSoulCoreEffect1",
    "name": "of the Essence",
    "name_es": "de la esencia ",
