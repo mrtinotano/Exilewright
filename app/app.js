@@ -23,6 +23,8 @@ import { load } from './data.js';
 document.addEventListener('change', ({ target: x }) => { if (x.validity?.rangeUnderflow) x.value = x.min; else if (x.validity?.rangeOverflow) x.value = x.max; }, true);
 const [tree, gems, ascs] = await Promise.all([load('passive_tree.json'), load('gems.json'), load('ascendancies.json')]);
 const N = tree.nodes, NODE_BY_NAME = new Map(Object.entries(N).filter(([, n]) => !n.ascendancy).map(([id, n]) => [n.name, id]));
+// the passives an anointed amulet allocates ("Allocates Cooked", items.js parseItem; a Distilled Emotion's "Zarokh's Gift" jewel socket)
+const anointed = b => Object.values(b.items || {}).flatMap(it => [it.anoint || []].flat().map(n => NODE_BY_NAME.get(n))).filter(Boolean);
 const ROOTS = new Set(tree.class_roots.map(String));
 const label = tn;
 // what jewels name by a number: a passive by its hash (Megalomaniac, From Nothing), a keystone by its index (Flesh
@@ -192,7 +194,7 @@ function sumOf(b) {   // every stat of a build's passives (with the weapon set i
   for (const [k, v] of Object.entries(skillStats(b))) sum[k] = (sum[k] || 0) + v;
   // Titan's Hulking Form: increased effect of the small passives (attribute ones included)
   // with an anointed amulet's passive ("Allocates Cooked", items.js parseItem), unless the tree has it already
-  const all = [...new Set([...b.nodes, ...b.ascNodes, ...setOf(b, b.wset || 1), ...Object.values(b.items || {}).flatMap(it => [it.anoint || []].flat().map(n => NODE_BY_NAME.get(n))).filter(Boolean), ...granted(b)])], small = 1 + all.reduce((t, id) => t + (N[id]?.stats?.['small_passives_effect_+%'] || 0), 0) / 100;
+  const all = [...new Set([...b.nodes, ...b.ascNodes, ...setOf(b, b.wset || 1), ...anointed(b), ...granted(b)])], small = 1 + all.reduce((t, id) => t + (N[id]?.stats?.['small_passives_effect_+%'] || 0), 0) / 100;
   const cq = conquest(b);
   for (const id of all) { const k = ['small', 'attribute'].includes(N[id]?.type) && !N[id].ascendancy ? small : 1; for (const [s, v] of Object.entries(nodeStats(id, b, cq))) sum[s] = (sum[s] || 0) + v * k; }
   // Necromantic Talisman: the amulet's bonuses are the minions' ("minion:<stat>", calc.js minionStats), not yours
@@ -846,7 +848,7 @@ const VOICES = Object.keys(N).filter(id => /^voices_jewel_slot/.test(N[id].id)).
 const isPhyl = id => N[id]?.stats?.['phylactery_jewel_socket_effect_+%'], isSock = id => N[id].type === 'jewel' || isPhyl(id);   // Crystalline Phylactery: a jewel socket
 function sockOn(b) {
   const n = Object.entries(b.items || {}).reduce((t, [s, it]) => t + (s.startsWith('jewel:') && b.nodes.includes(s.slice(6)) ? statsOf(it).unique_jewel_grants_x_voices_jewel_sockets || 0 : 0), 0);
-  return new Set([...b.nodes, ...VOICES.slice(0, n), ...(b.ascNodes || []).filter(isPhyl)]);   // and the Lich's Phylactery
+  return new Set([...b.nodes, ...VOICES.slice(0, n), ...(b.ascNodes || []).filter(isPhyl), ...anointed(b).filter(isSock)]);   // and the Lich's Phylactery, an anointed socket
 }
 // timeless jewels (Heroic Tragedy, Undying Hate) in allocated sockets (js: those jewels): each keystone in their radius
 // becomes their conqueror's (passive_tree.json timeless: AlternatePassiveSkills, by local_unique_jewel_alternate_tree_keystone);

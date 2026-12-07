@@ -586,7 +586,8 @@ export function parseItem(text) {
     // a Vaal modifier (Architect's Orb) in place of the replaceable one whose line the item no longer has
     const mut = ex.found.find(f => u.mutated?.some(m => m.id === f.key)), from = mut && u.replaceable.find(id => !ex.found.some(f => f.key === id)), mi = item.mods.findIndex(m => m.id === from);
     if (mi >= 0) { item.mods[mi] = { id: mut.key, values: [] }; item.mutatedFrom = from; }
-    ex.found.forEach(f => { const m = item.mods.find(m => m.id === f.key); if (m) m.values = f.values; });
+    // its numbers as the text has them, as a rare's: a real one can be past its range (Serpent's Egg "+24 to all Attributes", poe.ninja)
+    ex.found.forEach(f => { const m = item.mods.find(m => m.id === f.key); if (m) m.values = f.raw; });
     // what desecrating it added (Undying Hate): the lines worded as one, and those naming the notable a conquered one
     // becomes (one modifier each, its name read below)
     if (historicFor(u)) { const H = D.affixes.filter(a => a.historic), hm = matchLines(ex.missed, H.flatMap(a => shapes(a.id, a.stats)), id => AFFIX[id].family);
