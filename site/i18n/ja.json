@@ -53,5 +53,16 @@
  "foot.security": "セキュリティ",
  "foot.license": "MIT ライセンス",
  "foot.disclaimer": "ファンメイドであり、Grinding Gear Games とは無関係で、承認も受けていません。Path of Exile とそのデータおよび画像は © Grinding Gear Games に帰属します。",
- "meta.title": "Exilewright：Path of Exile 2 のビルドプランナー兼シミュレーター"
+ "meta.title": "Exilewright：Path of Exile 2（PoE2）のビルドプランナー兼シミュレーター",
+ "meta.desc": "Windows・macOS 対応の無料 Path of Exile 2（PoE2）ビルドプランナー。ゲームの数値でパッシブツリー、装備、ジェム、DPS を計算し、3D シミュレーター、オプティマイザー、価格チェック、アイテムフィルター作成も備えています。",
+ "alt.logo": "Exilewright のロゴ",
+ "alt.sim": "シミュレーター：突進してくる群れをフレイムウォール、コメット、アイスノヴァが迎え撃つ",
+ "alt.tree": "ツリー上でパッシブを検索して割り振る",
+ "alt.skills": "ジェムとサポートが並ぶスキルタブ",
+ "alt.items": "アイテムを貼り付けて、ビルドに何が加わるかを見る",
+ "alt.price": "価格チェックのウィンドウ：ユニークアイテムがトレードサイトでいくらで出品されているか",
+ "alt.compare": "比較ウィンドウ：キャラクターが装備している兜との比較",
+ "alt.opt": "パッシブツリーを埋めていくオプティマイザー",
+ "alt.sim2": "シミュレーターでモンスターに命中するスキル",
+ "alt.filter": "アイテムフィルターのルールを作る"
 }

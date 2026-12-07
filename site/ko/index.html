@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title data-i="meta.title">Exilewright: Path of Exile 2(PoE2) 빌드 플래너 및 시뮬레이터</title>
+<meta name="description" data-content="meta.desc" content="Windows와 macOS용 무료 Path of Exile 2(PoE2) 빌드 플래너: 게임 수치 그대로 패시브 트리, 장비, 젬, DPS를 계산하고 3D 시뮬레이터, 최적화, 시세 확인, 아이템 필터 제작까지 지원합니다.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Exilewright">
+<meta property="og:title" data-content="meta.title" content="Exilewright: Path of Exile 2(PoE2) 빌드 플래너 및 시뮬레이터">
+<meta property="og:description" data-content="meta.desc" content="Windows와 macOS용 무료 Path of Exile 2(PoE2) 빌드 플래너: 게임 수치 그대로 패시브 트리, 장비, 젬, DPS를 계산하고 3D 시뮬레이터, 최적화, 시세 확인, 아이템 필터 제작까지 지원합니다.">
+<meta property="og:image" content="https://mrtinotano.github.io/Exilewright/img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" data-content="alt.sim" content="시뮬레이터: 돌진해 오는 무리가 화염 벽, 혜성, 얼음 폭발과 맞닥뜨리는 장면">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" data-content="meta.title" content="Exilewright: Path of Exile 2(PoE2) 빌드 플래너 및 시뮬레이터">
+<meta name="twitter:description" data-content="meta.desc" content="Windows와 macOS용 무료 Path of Exile 2(PoE2) 빌드 플래너: 게임 수치 그대로 패시브 트리, 장비, 젬, DPS를 계산하고 3D 시뮬레이터, 최적화, 시세 확인, 아이템 필터 제작까지 지원합니다.">
+<meta name="twitter:image" content="https://mrtinotano.github.io/Exilewright/img/og.jpg">
+<!-- seo: made by tools/site_pages.py -->
+<link rel="canonical" href="https://mrtinotano.github.io/Exilewright/ko/">
+<link rel="alternate" hreflang="en" href="https://mrtinotano.github.io/Exilewright/">
+<link rel="alternate" hreflang="es" href="https://mrtinotano.github.io/Exilewright/es/">
+<link rel="alternate" hreflang="pt" href="https://mrtinotano.github.io/Exilewright/pt/">
+<link rel="alternate" hreflang="fr" href="https://mrtinotano.github.io/Exilewright/fr/">
+<link rel="alternate" hreflang="de" href="https://mrtinotano.github.io/Exilewright/de/">
+<link rel="alternate" hreflang="ru" href="https://mrtinotano.github.io/Exilewright/ru/">
+<link rel="alternate" hreflang="ja" href="https://mrtinotano.github.io/Exilewright/ja/">
+<link rel="alternate" hreflang="ko" href="https://mrtinotano.github.io/Exilewright/ko/">
+<link rel="alternate" hreflang="th" href="https://mrtinotano.github.io/Exilewright/th/">
+<link rel="alternate" hreflang="zh-Hant" href="https://mrtinotano.github.io/Exilewright/zh/">
+<link rel="alternate" hreflang="x-default" href="https://mrtinotano.github.io/Exilewright/">
+<meta property="og:url" content="https://mrtinotano.github.io/Exilewright/ko/">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:locale:alternate" content="es_ES">
+<meta property="og:locale:alternate" content="pt_BR">
+<meta property="og:locale:alternate" content="fr_FR">
+<meta property="og:locale:alternate" content="de_DE">
+<meta property="og:locale:alternate" content="ru_RU">
+<meta property="og:locale:alternate" content="ja_JP">
+<meta property="og:locale:alternate" content="th_TH">
+<meta property="og:locale:alternate" content="zh_TW">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Exilewright", "url": "https://mrtinotano.github.io/Exilewright/ko/", "description": "Windows와 macOS용 무료 Path of Exile 2(PoE2) 빌드 플래너: 게임 수치 그대로 패시브 트리, 장비, 젬, DPS를 계산하고 3D 시뮬레이터, 최적화, 시세 확인, 아이템 필터 제작까지 지원합니다.", "applicationCategory": "GameApplication", "operatingSystem": "Windows, macOS", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "downloadUrl": "https://github.com/mrtinotano/Exilewright/releases/latest", "image": "https://mrtinotano.github.io/Exilewright/img/og.jpg", "screenshot": "https://mrtinotano.github.io/Exilewright/img/og.jpg", "inLanguage": "ko", "availableLanguage": ["en", "es", "pt", "fr", "de", "ru", "ja", "ko", "th", "zh-Hant"], "license": "https://opensource.org/licenses/MIT", "isAccessibleForFree": true}</script>
+<!-- /seo -->
+<meta name="theme-color" content="#0c0a07">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self'; style-src 'self'; script-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<link rel="icon" href="../img/favicon.png">
+<link rel="stylesheet" href="../style.css">
+<script src="../main.js" defer></script>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="#"><img src="../img/logo.png" alt="" width="32" height="32"><span>Exilewright</span></a>
+  <nav>
+    <a href="#features" data-i="nav.features">기능</a>
+    <a href="#download" data-i="nav.download">다운로드</a>
+    <a href="#support" data-i="nav.support">후원</a>
+    <a href="https://github.com/mrtinotano/Exilewright">GitHub</a>
+  </nav>
+  <select id="lang" aria-label="Language">
+    <option value="en">English</option><option value="es">Español</option><option value="pt">Português</option>
+    <option value="fr">Français</option><option value="de">Deutsch</option><option value="ru">Русский</option>
+    <option value="ja">日本語</option><option value="ko" selected>한국어</option><option value="th">ไทย</option><option value="zh">繁體中文</option>
+  </select>
+</header>
+
+<section class="hero">
+  <div>
+    <img class="logo" src="../img/logo.png" data-alt="alt.logo" alt="Exilewright 로고" width="112" height="112">
+    <h1 data-i="hero.title">Path of Exile 2 빌드를 계획하고, 직접 플레이해 보세요.</h1>
+    <p class="lead" data-i="hero.lead">무료 빌드 플래너 겸 3D 시뮬레이터: 게임이 사용하는 수치 그대로 패시브 트리, 장비, 젬, 보조 젬을 계획하고, 게임 속 몬스터와 빌드를 맞붙여 볼 수 있는 방이 있습니다.</p>
+    <div class="cta">
+      <a class="btn primary" data-os="win" href="https://github.com/mrtinotano/Exilewright/releases/latest/download/Exilewright-setup.exe"><span data-i="dl.win">Windows용 다운로드</span></a>
+      <a class="btn" data-os="mac" href="https://github.com/mrtinotano/Exilewright/releases/latest/download/Exilewright.dmg"><span data-i="dl.mac">macOS용 다운로드</span></a>
+    </div>
+    <p class="small" data-i="hero.note">무료 · 계정 불필요 · 게임의 10개 언어 지원</p>
+  </div>
+  <figure class="shot"><img src="../media/sim.webp" data-alt="alt.sim" alt="시뮬레이터: 돌진해 오는 무리가 화염 벽, 혜성, 얼음 폭발과 맞닥뜨리는 장면" width="1090" height="732"></figure>
+</section>
+
+<section id="features" class="features">
+  <h2 data-i="feat.title">빌드에 필요한 모든 것을 한 창에서</h2>
+
+  <article class="feature">
+    <div class="text">
+      <h3 data-i="tree.title">전체 패시브 트리</h3>
+      <p data-i="tree.text">패시브를 검색해 선택하기 전에 무엇이 바뀌는지 확인하세요: 초당 피해, 생명력, 방어. 전직, 두 무기 세트, 레벨업 순서도 포함됩니다.</p>
+    </div>
+    <figure class="shot"><img loading="lazy" src="../media/tree.webp" data-alt="alt.tree" alt="트리에서 패시브를 검색하고 배분하기" width="1200" height="676"></figure>
+  </article>
+
+  <article class="feature flip">
+    <div class="text">
+      <h3 data-i="skills.title">게임의 규칙을 따르는 스킬과 보조 젬</h3>
+      <p data-i="skills.text">보조 젬은 게임이 허용하는 곳에만 들어가고, 각 스킬은 초당 피해를 보여 주며, 젬의 모든 부분에 고유한 수치가 있습니다: 상태 이상, 치명타, 투사체, 소모량.</p>
+    </div>
+    <figure class="shot"><img loading="lazy" src="../media/skills.webp" data-alt="alt.skills" alt="젬과 보조 젬이 있는 스킬 탭" width="990" height="640"></figure>
+  </article>
+
+  <article class="feature">
+    <div class="text">
+      <h3 data-i="items.title">게임 인벤토리 같은 장비</h3>
+      <p data-i="items.text">게임에서 Ctrl+C로 아이템을 복사해 붙여넣으세요. 모든 아이템이 내 빌드에 더해 주는 효과를 보여 주고, 공식 거래 사이트에서 더 좋은 아이템을 찾아 줍니다.</p>
+    </div>
+    <figure class="shot"><img loading="lazy" src="../media/items.webp" data-alt="alt.items" alt="아이템을 붙여넣고 빌드에 더해지는 것을 확인하기" width="980" height="600"></figure>
+  </article>
+
+  <article class="feature flip">
+    <div class="text">
+      <h3 data-i="price.title">게임 위에서 시세 확인</h3>
+      <p data-i="price.text">게임에서 아이템에 포인터를 올리고 Ctrl+D를 누르면 옆에 작은 창이 열려, 같은 아이템이 공식 거래 사이트에 얼마에 올라와 있는지, 화폐라면 게임의 화폐 교환 시세를 보여 줍니다. Windows에서 창 전체 화면으로 플레이하는 동안 쓸 수 있습니다.</p>
+    </div>
+    <figure class="shot win"><img loading="lazy" src="../media/price.png" data-alt="alt.price" alt="시세 확인 창: 고유 아이템이 거래 사이트에 얼마에 올라와 있는지" width="478" height="344"></figure>
+  </article>
+
+  <article class="feature">
+    <div class="text">
+      <h3 data-i="comp.title">업그레이드일까?</h3>
+      <p data-i="comp.text">주운 아이템, 인벤토리의 아이템, 상인이 파는 아이템 위에서 Ctrl+C를 누르면 Exilewright가 들어갈 수 있는 모든 슬롯에 끼워 보고, 그 아이템이 있을 때와 없을 때의 빌드를 계산해 얻는 것과 잃는 것을 보여 줍니다.</p>
+    </div>
+    <figure class="shot win"><img loading="lazy" src="../media/compare.png" data-alt="alt.compare" alt="비교 창: 캐릭터가 착용한 투구와 비교한 투구" width="440" height="355"></figure>
+  </article>
+
+  <article class="feature flip">
+    <div class="text">
+      <h3 data-i="opt.title">포인트를 대신 배분해 주는 최적화</h3>
+      <p data-i="opt.text">중요한 것(스킬의 피해, 생명력, 에너지 보호막, 저항)을 고르면, 최적화가 포인트를 쓸 경로, 스킬에 가장 좋은 보조 젬, 살 만한 장비를 찾아 줍니다.</p>
+    </div>
+    <figure class="shot"><img loading="lazy" src="../media/optimizer.webp" data-alt="alt.opt" alt="패시브 트리를 채우는 최적화" width="1200" height="676"></figure>
+  </article>
+
+  <article class="feature">
+    <div class="text">
+      <h3 data-i="sim.title">내 빌드를 위한 3D 시뮬레이터</h3>
+      <p data-i="sim.text">게임 속 몬스터를 방에 세워 놓고 내 스킬, 플라스크, 방어로 맞서 보세요. 90개가 넘는 스킬이 게임 고유의 효과를 사용하며, 상태 이상, 저주, 지도 옵션도 게임과 똑같이 작동합니다.</p>
+    </div>
+    <figure class="shot"><img loading="lazy" src="../media/sim2.webp" data-alt="alt.sim2" alt="시뮬레이터에서 몬스터를 맞히는 스킬" width="1090" height="732"></figure>
+  </article>
+
+  <article class="feature flip">
+    <div class="text">
+      <h3 data-i="filter.title">나만의 아이템 필터</h3>
+      <p data-i="filter.text">규칙을 하나씩 쌓아 필터를 만드세요: 게임 데이터의 아이템 종류와 기본 유형, 희귀도, 레벨, 색상, 사운드, 빛기둥, 미니맵 아이콘. 게임 폴더에 바로 저장할 수 있습니다.</p>
+    </div>
+    <figure class="shot"><img loading="lazy" src="../media/filter.webp" data-alt="alt.filter" alt="아이템 필터 규칙 만들기" width="890" height="500"></figure>
+  </article>
+
+  <div class="cards">
+    <div class="card">
+      <h3 data-i="upd.title">항상 최신 버전</h3>
+      <p data-i="upd.text">새 버전이 나오면 Exilewright가 알려 주고, 프로젝트의 GitHub 릴리스에서 클릭 한 번으로 설치합니다.</p>
+    </div>
+    <div class="card">
+      <h3 data-i="import.title">가져오기와 내보내기</h3>
+      <p data-i="import.text">Path of Building 2 코드와 링크(pobb.in, poe.ninja, Maxroll, poe2db), 그리고 게임 자체 빌드 플래너용 .build 파일.</p>
+    </div>
+    <div class="card">
+      <h3 data-i="data.title">게임 자체의 수치</h3>
+      <p data-i="data.text">모든 값은 게임의 데이터 파일에서 가져오며, 패치마다 다시 생성됩니다. 지어낸 것은 하나도 없습니다.</p>
+    </div>
+    <div class="card">
+      <h3 data-i="rules.title">GGG의 규칙을 따르도록 제작</h3>
+      <p data-i="rules.text">키 한 번에 동작 하나. 게임의 메모리나 화면을 읽지 않고, 마우스를 움직이지도 않습니다.</p>
+    </div>
+    <div class="card">
+      <h3 data-i="privacy.title">개인정보 보호</h3>
+      <p data-i="privacy.text">계정, 텔레메트리, 분석이 없습니다. 빌드는 내 컴퓨터에만 보관됩니다.</p>
+    </div>
+    <div class="card">
+      <h3 data-i="langs.title">10개 언어</h3>
+      <p data-i="langs.text">English, Español, Português, Français, Deutsch, Русский, 日本語, 한국어, ไทย, 繁體中文를 게임 고유 용어로 지원합니다.</p>
+    </div>
+  </div>
+</section>
+
+<section id="download" class="download">
+  <h2 data-i="dl.title">다운로드</h2>
+  <div class="dl-grid">
+    <div class="dl-card" data-os="win">
+      <h3>Windows</h3>
+      <ol>
+        <li data-i="dl.win1"><b>Exilewright-setup.exe</b>를 다운로드합니다.</li>
+        <li data-i="dl.win2">실행하세요. 관리자 권한이 필요 없으며 시작 메뉴에 Exilewright가 추가됩니다.</li>
+      </ol>
+      <p class="small" data-i="dl.winNote">아직 서명되지 않은 앱이라 Windows가 인식되지 않는 앱이라고 경고할 수 있습니다: "추가 정보" → "실행".</p>
+      <a class="btn primary" href="https://github.com/mrtinotano/Exilewright/releases/latest/download/Exilewright-setup.exe"><span data-i="dl.win">Windows용 다운로드</span></a>
+    </div>
+    <div class="dl-card" data-os="mac">
+      <h3>macOS</h3>
+      <ol>
+        <li data-i="dl.mac1"><b>Exilewright.dmg</b>를 다운로드합니다.</li>
+        <li data-i="dl.mac2">열어서 Exilewright를 응용 프로그램 폴더로 끌어다 놓으세요. Apple의 서명과 공증을 받았습니다.</li>
+      </ol>
+      <p class="small" data-i="dl.macNote">게임 위에 띄우는 창과 계정의 Path of Building 2 가져오기는 Windows 전용입니다.</p>
+      <a class="btn primary" href="https://github.com/mrtinotano/Exilewright/releases/latest/download/Exilewright.dmg"><span data-i="dl.mac">macOS용 다운로드</span></a>
+    </div>
+  </div>
+  <p class="small center" data-i="dl.safe">두 버튼 모두 유일한 공식 출처인 GitHub에서 최신 릴리스를 다운로드합니다. 앱은 그곳에서 스스로 업데이트됩니다.</p>
+  <p class="center"><a href="https://github.com/mrtinotano/Exilewright/releases/latest" data-i="dl.notes">릴리스 노트와 체크섬</a></p>
+  <p class="notice" data-i="dl.early">Exilewright는 아직 젊은 도구라 제대로 동작하지 않는 부분이 있지만 빠르게 개선되고 있습니다. 이상한 점을 발견하면 <a href="https://github.com/mrtinotano/Exilewright/issues/new/choose">이슈를 등록</a>해 주세요.</p>
+</section>
+
+<section id="support" class="support">
+  <h2 data-i="sup.title">프로젝트 후원</h2>
+  <p data-i="sup.text">Exilewright는 무료이며 앞으로도 그럴 것입니다. 도움이 되었다면 커피 한 잔으로 고마움을 전해 주세요.</p>
+  <a class="btn kofi" href="https://ko-fi.com/adriamartin"><span data-i="sup.btn">Ko-fi에서 커피 한 잔 사 주기</span></a>
+</section>
+
+<footer>
+  <p>
+    <a href="https://github.com/mrtinotano/Exilewright">GitHub</a> ·
+    <a href="https://github.com/mrtinotano/Exilewright/issues/new/choose" data-i="foot.bug">버그 신고</a> ·
+    <a href="https://github.com/mrtinotano/Exilewright/blob/main/SECURITY.md" data-i="foot.security">보안</a> ·
+    <a href="https://github.com/mrtinotano/Exilewright/blob/main/LICENSE" data-i="foot.license">MIT 라이선스</a>
+  </p>
+  <p class="small" data-i="foot.disclaimer">팬이 만든 도구이며 Grinding Gear Games와 제휴하거나 승인받지 않았습니다. Path of Exile와 그 데이터 및 이미지의 저작권은 © Grinding Gear Games에 있습니다.</p>
+</footer>
+</body>
+</html>

@@ -53,5 +53,16 @@
  "foot.security": "Sécurité",
  "foot.license": "Licence MIT",
  "foot.disclaimer": "Projet de fan, sans lien avec Grinding Gear Games et non approuvé par celle-ci. Path of Exile, ses données et ses images sont © Grinding Gear Games.",
- "meta.title": "Exilewright : planificateur de build et simulateur pour Path of Exile 2"
+ "meta.title": "Exilewright : planificateur de build et simulateur pour Path of Exile 2 (PoE2)",
+ "meta.desc": "Planificateur de build gratuit pour Path of Exile 2 (PoE2) sur Windows et macOS : arbre des talents passifs, équipement, gemmes et DPS avec les chiffres du jeu, simulateur 3D, optimiseur, vérification des prix et créateur de filtre d'objets.",
+ "alt.logo": "Logo d'Exilewright",
+ "alt.sim": "Le simulateur : une meute charge et rencontre Mur de flammes, Comète et Nova de glace",
+ "alt.tree": "Rechercher et allouer des talents passifs dans l'arbre",
+ "alt.skills": "L'onglet des compétences avec les gemmes et leurs soutiens",
+ "alt.items": "Coller un objet et voir ce qu'il apporte",
+ "alt.price": "La fenêtre de vérification du prix : le prix d'un objet unique sur le site d'échange",
+ "alt.compare": "La fenêtre de comparaison : un casque face à celui que porte le personnage",
+ "alt.opt": "L'optimiseur qui remplit l'arbre des talents passifs",
+ "alt.sim2": "Des compétences qui frappent des monstres dans le simulateur",
+ "alt.filter": "Créer une règle de filtre d'objets"
 }

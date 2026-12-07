@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title data-i="meta.title">Exilewright: Build-Planer und Simulator für Path of Exile 2 (PoE2)</title>
+<meta name="description" data-content="meta.desc" content="Kostenloser Build-Planer für Path of Exile 2 (PoE2) unter Windows und macOS: Passivbaum, Ausrüstung, Gemmen und DPS mit den Zahlen des Spiels, 3D-Simulator, Optimierer, Preisprüfung und Editor für Gegenstandsfilter.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Exilewright">
+<meta property="og:title" data-content="meta.title" content="Exilewright: Build-Planer und Simulator für Path of Exile 2 (PoE2)">
+<meta property="og:description" data-content="meta.desc" content="Kostenloser Build-Planer für Path of Exile 2 (PoE2) unter Windows und macOS: Passivbaum, Ausrüstung, Gemmen und DPS mit den Zahlen des Spiels, 3D-Simulator, Optimierer, Preisprüfung und Editor für Gegenstandsfilter.">
+<meta property="og:image" content="https://mrtinotano.github.io/Exilewright/img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" data-content="alt.sim" content="Der Simulator: ein Rudel stürmt heran und trifft auf Feuermauer, Komet und Eisnova">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" data-content="meta.title" content="Exilewright: Build-Planer und Simulator für Path of Exile 2 (PoE2)">
+<meta name="twitter:description" data-content="meta.desc" content="Kostenloser Build-Planer für Path of Exile 2 (PoE2) unter Windows und macOS: Passivbaum, Ausrüstung, Gemmen und DPS mit den Zahlen des Spiels, 3D-Simulator, Optimierer, Preisprüfung und Editor für Gegenstandsfilter.">
+<meta name="twitter:image" content="https://mrtinotano.github.io/Exilewright/img/og.jpg">
+<!-- seo: made by tools/site_pages.py -->
+<link rel="canonical" href="https://mrtinotano.github.io/Exilewright/de/">
+<link rel="alternate" hreflang="en" href="https://mrtinotano.github.io/Exilewright/">
+<link rel="alternate" hreflang="es" href="https://mrtinotano.github.io/Exilewright/es/">
+<link rel="alternate" hreflang="pt" href="https://mrtinotano.github.io/Exilewright/pt/">
+<link rel="alternate" hreflang="fr" href="https://mrtinotano.github.io/Exilewright/fr/">
+<link rel="alternate" hreflang="de" href="https://mrtinotano.github.io/Exilewright/de/">
+<link rel="alternate" hreflang="ru" href="https://mrtinotano.github.io/Exilewright/ru/">
+<link rel="alternate" hreflang="ja" href="https://mrtinotano.github.io/Exilewright/ja/">
+<link rel="alternate" hreflang="ko" href="https://mrtinotano.github.io/Exilewright/ko/">
+<link rel="alternate" hreflang="th" href="https://mrtinotano.github.io/Exilewright/th/">
+<link rel="alternate" hreflang="zh-Hant" href="https://mrtinotano.github.io/Exilewright/zh/">
+<link rel="alternate" hreflang="x-default" href="https://mrtinotano.github.io/Exilewright/">
+<meta property="og:url" content="https://mrtinotano.github.io/Exilewright/de/">
+<meta property="og:locale" content="de_DE">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:locale:alternate" content="es_ES">
+<meta property="og:locale:alternate" content="pt_BR">
+<meta property="og:locale:alternate" content="fr_FR">
+<meta property="og:locale:alternate" content="ru_RU">
+<meta property="og:locale:alternate" content="ja_JP">
+<meta property="og:locale:alternate" content="ko_KR">
+<meta property="og:locale:alternate" content="th_TH">
+<meta property="og:locale:alternate" content="zh_TW">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Exilewright", "url": "https://mrtinotano.github.io/Exilewright/de/", "description": "Kostenloser Build-Planer für Path of Exile 2 (PoE2) unter Windows und macOS: Passivbaum, Ausrüstung, Gemmen und DPS mit den Zahlen des Spiels, 3D-Simulator, Optimierer, Preisprüfung und Editor für Gegenstandsfilter.", "applicationCategory": "GameApplication", "operatingSystem": "Windows, macOS", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "downloadUrl": "https://github.com/mrtinotano/Exilewright/releases/latest", "image": "https://mrtinotano.github.io/Exilewright/img/og.jpg", "screenshot": "https://mrtinotano.github.io/Exilewright/img/og.jpg", "inLanguage": "de", "availableLanguage": ["en", "es", "pt", "fr", "de", "ru", "ja", "ko", "th", "zh-Hant"], "license": "https://opensource.org/licenses/MIT", "isAccessibleForFree": true}</script>
+<!-- /seo -->
+<meta name="theme-color" content="#0c0a07">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self'; style-src 'self'; script-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<link rel="icon" href="../img/favicon.png">
+<link rel="stylesheet" href="../style.css">
+<script src="../main.js" defer></script>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="#"><img src="../img/logo.png" alt="" width="32" height="32"><span>Exilewright</span></a>
+  <nav>
+    <a href="#features" data-i="nav.features">Funktionen</a>
+    <a href="#download" data-i="nav.download">Download</a>
+    <a href="#support" data-i="nav.support">Unterstützung</a>
+    <a href="https://github.com/mrtinotano/Exilewright">GitHub</a>
+  </nav>
+  <select id="lang" aria-label="Language">
+    <option value="en">English</option><option value="es">Español</option><option value="pt">Português</option>
+    <option value="fr">Français</option><option value="de" selected>Deutsch</option><option value="ru">Русский</option>
+    <option value="ja">日本語</option><option value="ko">한국어</option><option value="th">ไทย</option><option value="zh">繁體中文</option>
+  </select>
+</header>
+
+<section class="hero">
+  <div>
+    <img class="logo" src="../img/logo.png" data-alt="alt.logo" alt="Exilewright-Logo" width="112" height="112">
+    <h1 data-i="hero.title">Plane deinen Path-of-Exile-2-Build. Dann spiel ihn.</h1>
+    <p class="lead" data-i="hero.lead">Ein kostenloser Build-Planer und 3D-Simulator: Passivbaum, Ausrüstung, Gemmen und Unterstützungen mit den Zahlen des Spiels und ein Raum, in dem dein Build gegen die Monster des Spiels kämpft.</p>
+    <div class="cta">
+      <a class="btn primary" data-os="win" href="https://github.com/mrtinotano/Exilewright/releases/latest/download/Exilewright-setup.exe"><span data-i="dl.win">Für Windows herunterladen</span></a>
+      <a class="btn" data-os="mac" href="https://github.com/mrtinotano/Exilewright/releases/latest/download/Exilewright.dmg"><span data-i="dl.mac">Für macOS herunterladen</span></a>
+    </div>
+    <p class="small" data-i="hero.note">Kostenlos · Kein Konto · In den zehn Sprachen des Spiels</p>
+  </div>
+  <figure class="shot"><img src="../media/sim.webp" data-alt="alt.sim" alt="Der Simulator: ein Rudel stürmt heran und trifft auf Feuermauer, Komet und Eisnova" width="1090" height="732"></figure>
+</section>
+
+<section id="features" class="features">
+  <h2 data-i="feat.title">Alles, was ein Build braucht, in einem Fenster</h2>
+
+  <article class="feature">
+    <div class="text">
+      <h3 data-i="tree.title">Der komplette Passivbaum</h3>
+      <p data-i="tree.text">Suche ein beliebiges Passiv und sieh, was es ändert, bevor du es nimmst: Schaden pro Sekunde, Leben, Verteidigung. Aszendenz, beide Waffensets und eine Levelreihenfolge inklusive.</p>
+    </div>
+    <figure class="shot"><img loading="lazy" src="../media/tree.webp" data-alt="alt.tree" alt="Passive Fertigkeiten im Baum suchen und verteilen" width="1200" height="676"></figure>
+  </article>
+
+  <article class="feature flip">
+    <div class="text">
+      <h3 data-i="skills.title">Fertigkeiten und Unterstützungen nach den Regeln des Spiels</h3>
+      <p data-i="skills.text">Unterstützungen passen nur dorthin, wo das Spiel sie zulässt, jede Fertigkeit zeigt ihren Schaden pro Sekunde, und jeder Teil einer Gemme hat seine eigenen Zahlen: Beeinträchtigungen, kritische Treffer, Projektile, Kosten.</p>
+    </div>
+    <figure class="shot"><img loading="lazy" src="../media/skills.webp" data-alt="alt.skills" alt="Der Fertigkeiten-Tab mit Gemmen und ihren Unterstützungen" width="990" height="640"></figure>
+  </article>
+
+  <article class="feature">
+    <div class="text">
+      <h3 data-i="items.title">Ausrüstung wie im Inventar des Spiels</h3>
+      <p data-i="items.text">Kopiere einen Gegenstand im Spiel mit Strg+C und füge ihn ein. Jeder Gegenstand zeigt, was er deinem Build bringt, und findet auf der offiziellen Handelsseite einen besseren.</p>
+    </div>
+    <figure class="shot"><img loading="lazy" src="../media/items.webp" data-alt="alt.items" alt="Einen Gegenstand einfügen und sehen, was er bringt" width="980" height="600"></figure>
+  </article>
+
+  <article class="feature flip">
+    <div class="text">
+      <h3 data-i="price.title">Preisprüfung über dem Spiel</h3>
+      <p data-i="price.text">Halte den Mauszeiger im Spiel über einen Gegenstand und drücke Strg+D: Ein kleines Fenster daneben zeigt, zu welchem Preis derselbe Gegenstand auf der offiziellen Handelsseite angeboten wird und was Währung auf dem Währungsmarkt des Spiels wert ist. Unter Windows, während du im Vollbild-Fenstermodus spielst.</p>
+    </div>
+    <figure class="shot win"><img loading="lazy" src="../media/price.png" data-alt="alt.price" alt="Das Preisprüfungsfenster: wofür ein Unikat auf der Handelsseite angeboten wird" width="478" height="344"></figure>
+  </article>
+
+  <article class="feature">
+    <div class="text">
+      <h3 data-i="comp.title">Ist es eine Verbesserung?</h3>
+      <p data-i="comp.text">Drücke Strg+C über einem gefundenen Gegenstand, einem aus dem Inventar oder einem, den ein Händler verkauft: Exilewright probiert ihn in jedem Platz, in den er passt, berechnet deinen Build mit und ohne ihn und zeigt, was du gewinnst und was du verlierst.</p>
+    </div>
+    <figure class="shot win"><img loading="lazy" src="../media/compare.png" data-alt="alt.compare" alt="Das Vergleichsfenster: ein Helm gegen den, den der Charakter trägt" width="440" height="355"></figure>
+  </article>
+
+  <article class="feature flip">
+    <div class="text">
+      <h3 data-i="opt.title">Ein Optimierer, der deine Punkte verteilt</h3>
+      <p data-i="opt.text">Wähle, worauf es ankommt (Schaden einer Fertigkeit, Leben, Energieschild, Widerstände), und der Optimierer findet einen Weg für deine Punkte, die besten Unterstützungen für eine Fertigkeit und die Ausrüstung, die sich zu kaufen lohnt.</p>
+    </div>
+    <figure class="shot"><img loading="lazy" src="../media/optimizer.webp" data-alt="alt.opt" alt="Der Optimierer füllt den Passivbaum" width="1200" height="676"></figure>
+  </article>
+
+  <article class="feature">
+    <div class="text">
+      <h3 data-i="sim.title">Ein 3D-Simulator für deinen Build</h3>
+      <p data-i="sim.text">Stelle die Monster des Spiels in einen Raum und bekämpfe sie mit deinen Fertigkeiten, deinen Fläschchen und deiner Verteidigung. Über neunzig Fertigkeiten nutzen die Effekte des Spiels; Beeinträchtigungen, Flüche und Kartenmodifikatoren funktionieren wie im Spiel.</p>
+    </div>
+    <figure class="shot"><img loading="lazy" src="../media/sim2.webp" data-alt="alt.sim2" alt="Fertigkeiten treffen Monster im Simulator" width="1090" height="732"></figure>
+  </article>
+
+  <article class="feature flip">
+    <div class="text">
+      <h3 data-i="filter.title">Dein eigener Gegenstandsfilter</h3>
+      <p data-i="filter.text">Baue einen Filter Regel für Regel: Gegenstandsklassen und Basen aus den Daten des Spiels, Seltenheit, Stufen, Farben, Töne, Lichtstrahlen und Minikarten-Symbole. Speichere ihn direkt im Ordner des Spiels.</p>
+    </div>
+    <figure class="shot"><img loading="lazy" src="../media/filter.webp" data-alt="alt.filter" alt="Eine Regel für den Gegenstandsfilter erstellen" width="890" height="500"></figure>
+  </article>
+
+  <div class="cards">
+    <div class="card">
+      <h3 data-i="upd.title">Immer aktuell</h3>
+      <p data-i="upd.text">Exilewright sagt dir, wenn eine neue Version erscheint, und installiert sie mit einem Klick aus den Releases des Projekts auf GitHub.</p>
+    </div>
+    <div class="card">
+      <h3 data-i="import.title">Import und Export</h3>
+      <p data-i="import.text">Codes und Links von Path of Building 2 (pobb.in, poe.ninja, Maxroll, poe2db) und eine .build-Datei für den Build-Planer des Spiels.</p>
+    </div>
+    <div class="card">
+      <h3 data-i="data.title">Die Zahlen des Spiels</h3>
+      <p data-i="data.text">Jeder Wert stammt aus den Datendateien des Spiels, nach jedem Patch neu erzeugt. Nichts ist erfunden.</p>
+    </div>
+    <div class="card">
+      <h3 data-i="rules.title">Nach den Regeln von GGG gebaut</h3>
+      <p data-i="rules.text">Ein Tastendruck, eine Aktion. Es liest nie den Speicher oder Bildschirm des Spiels und bewegt nie die Maus.</p>
+    </div>
+    <div class="card">
+      <h3 data-i="privacy.title">Privat</h3>
+      <p data-i="privacy.text">Kein Konto, keine Telemetrie, keine Analysen. Deine Builds bleiben auf deinem Computer.</p>
+    </div>
+    <div class="card">
+      <h3 data-i="langs.title">Zehn Sprachen</h3>
+      <p data-i="langs.text">English, Español, Português, Français, Deutsch, Русский, 日本語, 한국어, ไทย und 繁體中文, mit den Begriffen des Spiels.</p>
+    </div>
+  </div>
+</section>
+
+<section id="download" class="download">
+  <h2 data-i="dl.title">Download</h2>
+  <div class="dl-grid">
+    <div class="dl-card" data-os="win">
+      <h3>Windows</h3>
+      <ol>
+        <li data-i="dl.win1">Lade <b>Exilewright-setup.exe</b> herunter.</li>
+        <li data-i="dl.win2">Führe die Datei aus. Es sind keine Administratorrechte nötig, und Exilewright wird dem Startmenü hinzugefügt.</li>
+      </ol>
+      <p class="small" data-i="dl.winNote">Windows warnt möglicherweise, die App sei nicht bekannt, weil sie noch nicht signiert ist: „Weitere Informationen“ → „Trotzdem ausführen“.</p>
+      <a class="btn primary" href="https://github.com/mrtinotano/Exilewright/releases/latest/download/Exilewright-setup.exe"><span data-i="dl.win">Für Windows herunterladen</span></a>
+    </div>
+    <div class="dl-card" data-os="mac">
+      <h3>macOS</h3>
+      <ol>
+        <li data-i="dl.mac1">Lade <b>Exilewright.dmg</b> herunter.</li>
+        <li data-i="dl.mac2">Öffne die Datei und ziehe Exilewright auf „Programme“. Die App ist von Apple signiert und notarisiert.</li>
+      </ol>
+      <p class="small" data-i="dl.macNote">Das Fenster über dem Spiel und der Path-of-Building-2-Import deines Kontos gibt es nur unter Windows.</p>
+      <a class="btn primary" href="https://github.com/mrtinotano/Exilewright/releases/latest/download/Exilewright.dmg"><span data-i="dl.mac">Für macOS herunterladen</span></a>
+    </div>
+  </div>
+  <p class="small center" data-i="dl.safe">Beide Schaltflächen laden das neueste Release von GitHub herunter, der einzigen offiziellen Quelle. Die App aktualisiert sich von dort selbst.</p>
+  <p class="center"><a href="https://github.com/mrtinotano/Exilewright/releases/latest" data-i="dl.notes">Release-Notizen und Prüfsummen</a></p>
+  <p class="notice" data-i="dl.early">Exilewright ist jung: Manches stimmt noch nicht ganz, und es wird schnell besser. Wenn dir etwas falsch vorkommt, <a href="https://github.com/mrtinotano/Exilewright/issues/new/choose">eröffne ein Issue</a>.</p>
+</section>
+
+<section id="support" class="support">
+  <h2 data-i="sup.title">Unterstütze das Projekt</h2>
+  <p data-i="sup.text">Exilewright ist kostenlos und wird es immer bleiben. Wenn es dir hilft, kannst du dich für die Arbeit mit einem Kaffee bedanken.</p>
+  <a class="btn kofi" href="https://ko-fi.com/adriamartin"><span data-i="sup.btn">Spendiere mir einen Kaffee auf Ko-fi</span></a>
+</section>
+
+<footer>
+  <p>
+    <a href="https://github.com/mrtinotano/Exilewright">GitHub</a> ·
+    <a href="https://github.com/mrtinotano/Exilewright/issues/new/choose" data-i="foot.bug">Fehler melden</a> ·
+    <a href="https://github.com/mrtinotano/Exilewright/blob/main/SECURITY.md" data-i="foot.security">Sicherheit</a> ·
+    <a href="https://github.com/mrtinotano/Exilewright/blob/main/LICENSE" data-i="foot.license">MIT-Lizenz</a>
+  </p>
+  <p class="small" data-i="foot.disclaimer">Von Fans gemacht, ohne Verbindung zu Grinding Gear Games und nicht von ihnen unterstützt. Path of Exile, seine Daten und Bilder sind © Grinding Gear Games.</p>
+</footer>
+</body>
+</html>

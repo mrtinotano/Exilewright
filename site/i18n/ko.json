@@ -53,5 +53,16 @@
  "foot.security": "보안",
  "foot.license": "MIT 라이선스",
  "foot.disclaimer": "팬이 만든 도구이며 Grinding Gear Games와 제휴하거나 승인받지 않았습니다. Path of Exile와 그 데이터 및 이미지의 저작권은 © Grinding Gear Games에 있습니다.",
- "meta.title": "Exilewright: Path of Exile 2 빌드 플래너 및 시뮬레이터"
+ "meta.title": "Exilewright: Path of Exile 2(PoE2) 빌드 플래너 및 시뮬레이터",
+ "meta.desc": "Windows와 macOS용 무료 Path of Exile 2(PoE2) 빌드 플래너: 게임 수치 그대로 패시브 트리, 장비, 젬, DPS를 계산하고 3D 시뮬레이터, 최적화, 시세 확인, 아이템 필터 제작까지 지원합니다.",
+ "alt.logo": "Exilewright 로고",
+ "alt.sim": "시뮬레이터: 돌진해 오는 무리가 화염 벽, 혜성, 얼음 폭발과 맞닥뜨리는 장면",
+ "alt.tree": "트리에서 패시브를 검색하고 배분하기",
+ "alt.skills": "젬과 보조 젬이 있는 스킬 탭",
+ "alt.items": "아이템을 붙여넣고 빌드에 더해지는 것을 확인하기",
+ "alt.price": "시세 확인 창: 고유 아이템이 거래 사이트에 얼마에 올라와 있는지",
+ "alt.compare": "비교 창: 캐릭터가 착용한 투구와 비교한 투구",
+ "alt.opt": "패시브 트리를 채우는 최적화",
+ "alt.sim2": "시뮬레이터에서 몬스터를 맞히는 스킬",
+ "alt.filter": "아이템 필터 규칙 만들기"
 }

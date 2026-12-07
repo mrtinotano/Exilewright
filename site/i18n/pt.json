@@ -53,5 +53,16 @@
  "foot.security": "Segurança",
  "foot.license": "Licença MIT",
  "foot.disclaimer": "Projeto de fã, sem afiliação nem aprovação da Grinding Gear Games. Path of Exile, seus dados e imagens são © Grinding Gear Games.",
- "meta.title": "Exilewright: planejador de builds e simulador de Path of Exile 2"
+ "meta.title": "Exilewright: planejador de builds e simulador de Path of Exile 2 (PoE2)",
+ "meta.desc": "Planejador de builds gratuito de Path of Exile 2 (PoE2) para Windows e macOS: árvore passiva, equipamento, gemas e DPS com os números do jogo, simulador 3D, otimizador, verificação de preços e criador de filtros de itens.",
+ "alt.logo": "Logo do Exilewright",
+ "alt.sim": "O simulador: um bando avança e encontra Parede de Fogo, Cometa e Nova Glacial",
+ "alt.tree": "Buscando e alocando passivas na árvore",
+ "alt.skills": "A aba de habilidades com gemas e seus reforços",
+ "alt.items": "Colando um item e vendo o que ele acrescenta",
+ "alt.price": "A janela de verificação de preço: por quanto um item único está anunciado no site de comércio",
+ "alt.compare": "A janela de comparação: um elmo contra o que o personagem usa",
+ "alt.opt": "O otimizador preenchendo a árvore passiva",
+ "alt.sim2": "Habilidades atingindo monstros no simulador",
+ "alt.filter": "Criando uma regra de filtro de itens"
 }

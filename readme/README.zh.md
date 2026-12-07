@@ -5,8 +5,8 @@
 <h1 align="center">Exilewright</h1>
 
 <p align="center">
-  <b>適用於 Windows 與 macOS 的流亡黯道 2 build 規劃器與 3D 模擬器。</b><br>
-  以遊戲本身的數值規劃天賦樹、裝備、寶石與輔助寶石，再讓你的 build 對抗遊戲中的怪物。
+  <b>適用於 Windows 與 macOS 的免費流亡黯道 2（Path of Exile 2、PoE2）build 規劃器、DPS 計算器與 3D 模擬器。</b><br>
+  以遊戲本身的數值規劃天賦樹、裝備、寶石與輔助寶石，再讓你的 build 對抗遊戲中的怪物。 另有最佳化工具、遊戲上方查價與物品過濾器編輯器。
 </p>
 
 <p align="center">

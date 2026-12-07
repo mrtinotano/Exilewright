@@ -5,8 +5,8 @@
 <h1 align="center">Exilewright</h1>
 
 <p align="center">
-  <b>A Path of Exile 2 build planner and 3D simulator for Windows and macOS.</b><br>
-  Plan the passive tree, gear, gems and supports with the game's own numbers, then try the build against the game's monsters.
+  <b>A free Path of Exile 2 (PoE2) build planner, DPS calculator and 3D simulator for Windows and macOS.</b><br>
+  Plan the passive tree, gear, gems and supports with the game's own numbers, then try the build against the game's monsters. With an optimizer, a price check over the game and a loot filter creator.
 </p>
 
 <p align="center">

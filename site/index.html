@@ -3,12 +3,46 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Exilewright: Path of Exile 2 build planner and simulator</title>
-<meta name="description" content="Free Path of Exile 2 build planner and 3D simulator for Windows and macOS: passive tree, gear, gems and supports with the game's own numbers, an optimizer, a price check and a loot filter creator.">
-<meta property="og:title" content="Exilewright">
-<meta property="og:description" content="Free Path of Exile 2 build planner and 3D simulator for Windows and macOS.">
-<meta property="og:image" content="https://mrtinotano.github.io/Exilewright/img/logo.png">
+<title data-i="meta.title">Exilewright: Path of Exile 2 (PoE2) build planner and simulator</title>
+<meta name="description" data-content="meta.desc" content="Free Path of Exile 2 (PoE2) build planner for Windows and macOS: passive tree, gear, gems and DPS with the game's own numbers, a 3D simulator, an optimizer, a price check and a loot filter creator.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Exilewright">
+<meta property="og:title" data-content="meta.title" content="Exilewright: Path of Exile 2 (PoE2) build planner and simulator">
+<meta property="og:description" data-content="meta.desc" content="Free Path of Exile 2 (PoE2) build planner for Windows and macOS: passive tree, gear, gems and DPS with the game's own numbers, a 3D simulator, an optimizer, a price check and a loot filter creator.">
+<meta property="og:image" content="https://mrtinotano.github.io/Exilewright/img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" data-content="alt.sim" content="The simulator: a pack charges in and meets Flame Wall, Comet and Ice Nova">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" data-content="meta.title" content="Exilewright: Path of Exile 2 (PoE2) build planner and simulator">
+<meta name="twitter:description" data-content="meta.desc" content="Free Path of Exile 2 (PoE2) build planner for Windows and macOS: passive tree, gear, gems and DPS with the game's own numbers, a 3D simulator, an optimizer, a price check and a loot filter creator.">
+<meta name="twitter:image" content="https://mrtinotano.github.io/Exilewright/img/og.jpg">
+<!-- seo: made by tools/site_pages.py -->
+<link rel="canonical" href="https://mrtinotano.github.io/Exilewright/">
+<link rel="alternate" hreflang="en" href="https://mrtinotano.github.io/Exilewright/">
+<link rel="alternate" hreflang="es" href="https://mrtinotano.github.io/Exilewright/es/">
+<link rel="alternate" hreflang="pt" href="https://mrtinotano.github.io/Exilewright/pt/">
+<link rel="alternate" hreflang="fr" href="https://mrtinotano.github.io/Exilewright/fr/">
+<link rel="alternate" hreflang="de" href="https://mrtinotano.github.io/Exilewright/de/">
+<link rel="alternate" hreflang="ru" href="https://mrtinotano.github.io/Exilewright/ru/">
+<link rel="alternate" hreflang="ja" href="https://mrtinotano.github.io/Exilewright/ja/">
+<link rel="alternate" hreflang="ko" href="https://mrtinotano.github.io/Exilewright/ko/">
+<link rel="alternate" hreflang="th" href="https://mrtinotano.github.io/Exilewright/th/">
+<link rel="alternate" hreflang="zh-Hant" href="https://mrtinotano.github.io/Exilewright/zh/">
+<link rel="alternate" hreflang="x-default" href="https://mrtinotano.github.io/Exilewright/">
 <meta property="og:url" content="https://mrtinotano.github.io/Exilewright/">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="es_ES">
+<meta property="og:locale:alternate" content="pt_BR">
+<meta property="og:locale:alternate" content="fr_FR">
+<meta property="og:locale:alternate" content="de_DE">
+<meta property="og:locale:alternate" content="ru_RU">
+<meta property="og:locale:alternate" content="ja_JP">
+<meta property="og:locale:alternate" content="ko_KR">
+<meta property="og:locale:alternate" content="th_TH">
+<meta property="og:locale:alternate" content="zh_TW">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Exilewright", "url": "https://mrtinotano.github.io/Exilewright/", "description": "Free Path of Exile 2 (PoE2) build planner for Windows and macOS: passive tree, gear, gems and DPS with the game's own numbers, a 3D simulator, an optimizer, a price check and a loot filter creator.", "applicationCategory": "GameApplication", "operatingSystem": "Windows, macOS", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "downloadUrl": "https://github.com/mrtinotano/Exilewright/releases/latest", "image": "https://mrtinotano.github.io/Exilewright/img/og.jpg", "screenshot": "https://mrtinotano.github.io/Exilewright/img/og.jpg", "inLanguage": "en", "availableLanguage": ["en", "es", "pt", "fr", "de", "ru", "ja", "ko", "th", "zh-Hant"], "license": "https://opensource.org/licenses/MIT", "isAccessibleForFree": true}</script>
+<!-- /seo -->
 <meta name="theme-color" content="#0c0a07">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self'; style-src 'self'; script-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
 <link rel="icon" href="img/favicon.png">
@@ -33,7 +67,7 @@
 
 <section class="hero">
   <div>
-    <img class="logo" src="img/logo.png" alt="Exilewright logo" width="112" height="112">
+    <img class="logo" src="img/logo.png" data-alt="alt.logo" alt="Exilewright logo" width="112" height="112">
     <h1 data-i="hero.title">Plan your Path of Exile 2 build. Then play it.</h1>
     <p class="lead" data-i="hero.lead">A free build planner and 3D simulator: the passive tree, gear, gems and supports with the game's own numbers, and a room where your build fights the game's monsters.</p>
     <div class="cta">
@@ -42,7 +76,7 @@
     </div>
     <p class="small" data-i="hero.note">Free · No account · In the game's ten languages</p>
   </div>
-  <figure class="shot"><img src="media/sim.webp" alt="The simulator: a pack charges in and meets Flame Wall, Comet and Ice Nova" width="1090" height="732"></figure>
+  <figure class="shot"><img src="media/sim.webp" data-alt="alt.sim" alt="The simulator: a pack charges in and meets Flame Wall, Comet and Ice Nova" width="1090" height="732"></figure>
 </section>
 
 <section id="features" class="features">
@@ -53,7 +87,7 @@
       <h3 data-i="tree.title">The whole passive tree</h3>
       <p data-i="tree.text">Search any passive and see what it changes before you take it: damage per second, life, defences. Ascendancy, both weapon sets and a levelling order included.</p>
     </div>
-    <figure class="shot"><img loading="lazy" src="media/tree.webp" alt="Searching and allocating passives on the tree" width="1200" height="676"></figure>
+    <figure class="shot"><img loading="lazy" src="media/tree.webp" data-alt="alt.tree" alt="Searching and allocating passives on the tree" width="1200" height="676"></figure>
   </article>
 
   <article class="feature flip">
@@ -61,7 +95,7 @@
       <h3 data-i="skills.title">Skills and supports, by the game's rules</h3>
       <p data-i="skills.text">Supports fit only where the game lets them, each skill shows its damage per second, and every part of a gem has its own numbers: ailments, critical hits, projectiles, cost.</p>
     </div>
-    <figure class="shot"><img loading="lazy" src="media/skills.webp" alt="The skills tab with gems and their supports" width="990" height="640"></figure>
+    <figure class="shot"><img loading="lazy" src="media/skills.webp" data-alt="alt.skills" alt="The skills tab with gems and their supports" width="990" height="640"></figure>
   </article>
 
   <article class="feature">
@@ -69,7 +103,7 @@
       <h3 data-i="items.title">Gear like the game's inventory</h3>
       <p data-i="items.text">Copy an item in the game with Ctrl+C and paste it in. Every item shows what it adds to your build, and finds a better one on the official trade site.</p>
     </div>
-    <figure class="shot"><img loading="lazy" src="media/items.webp" alt="Pasting an item and seeing what it adds" width="980" height="600"></figure>
+    <figure class="shot"><img loading="lazy" src="media/items.webp" data-alt="alt.items" alt="Pasting an item and seeing what it adds" width="980" height="600"></figure>
   </article>
 
   <article class="feature flip">
@@ -77,7 +111,7 @@
       <h3 data-i="price.title">Price check over the game</h3>
       <p data-i="price.text">Hold the pointer over an item in the game and press Ctrl+D: a small window next to it shows what the same item is listed for on the official trade site, and what currency goes for at the game's Currency Exchange. On Windows, while you play in windowed full screen.</p>
     </div>
-    <figure class="shot win"><img loading="lazy" src="media/price.png" alt="The price check window: what a unique item is listed for on the trade site" width="478" height="344"></figure>
+    <figure class="shot win"><img loading="lazy" src="media/price.png" data-alt="alt.price" alt="The price check window: what a unique item is listed for on the trade site" width="478" height="344"></figure>
   </article>
 
   <article class="feature">
@@ -85,7 +119,7 @@
       <h3 data-i="comp.title">Is it an upgrade?</h3>
       <p data-i="comp.text">Press Ctrl+C over an item you found, one in your inventory or one a merchant sells: Exilewright tries it in every slot it fits, works out your build with and without it, and shows what you gain and what you lose.</p>
     </div>
-    <figure class="shot win"><img loading="lazy" src="media/compare.png" alt="The comparison window: a helmet against the one the character wears" width="440" height="355"></figure>
+    <figure class="shot win"><img loading="lazy" src="media/compare.png" data-alt="alt.compare" alt="The comparison window: a helmet against the one the character wears" width="440" height="355"></figure>
   </article>
 
   <article class="feature flip">
@@ -93,7 +127,7 @@
       <h3 data-i="opt.title">An optimizer that spends your points</h3>
       <p data-i="opt.text">Pick what matters (a skill's damage, life, energy shield, resistances) and the optimizer finds a path for your points, the best supports for a skill and the gear worth buying.</p>
     </div>
-    <figure class="shot"><img loading="lazy" src="media/optimizer.webp" alt="The optimizer filling the passive tree" width="1200" height="676"></figure>
+    <figure class="shot"><img loading="lazy" src="media/optimizer.webp" data-alt="alt.opt" alt="The optimizer filling the passive tree" width="1200" height="676"></figure>
   </article>
 
   <article class="feature">
@@ -101,7 +135,7 @@
       <h3 data-i="sim.title">A 3D simulator for your build</h3>
       <p data-i="sim.text">Put the game's monsters in a room and fight them with your skills, your flasks and your defences. Over ninety skills use the game's own effects; ailments, curses and map modifiers work as in the game.</p>
     </div>
-    <figure class="shot"><img loading="lazy" src="media/sim2.webp" alt="Skills hitting monsters in the simulator" width="1090" height="732"></figure>
+    <figure class="shot"><img loading="lazy" src="media/sim2.webp" data-alt="alt.sim2" alt="Skills hitting monsters in the simulator" width="1090" height="732"></figure>
   </article>
 
   <article class="feature flip">
@@ -109,7 +143,7 @@
       <h3 data-i="filter.title">Your own loot filter</h3>
       <p data-i="filter.text">Build a filter rule by rule: item classes and bases from the game's data, rarity, levels, colours, sounds, beams and minimap icons. Save it straight into the game's folder.</p>
     </div>
-    <figure class="shot"><img loading="lazy" src="media/filter.webp" alt="Making a loot filter rule" width="890" height="500"></figure>
+    <figure class="shot"><img loading="lazy" src="media/filter.webp" data-alt="alt.filter" alt="Making a loot filter rule" width="890" height="500"></figure>
   </article>
 
   <div class="cards">

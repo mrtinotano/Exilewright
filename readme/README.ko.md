@@ -5,8 +5,8 @@
 <h1 align="center">Exilewright</h1>
 
 <p align="center">
-  <b>Windows와 macOS용 Path of Exile 2 빌드 플래너 겸 3D 시뮬레이터.</b><br>
-  게임이 사용하는 수치 그대로 패시브 트리, 장비, 젬, 보조 젬을 계획하고, 게임 속 몬스터를 상대로 빌드를 시험해 보세요.
+  <b>Windows와 macOS용 무료 Path of Exile 2(PoE2) 빌드 플래너 겸 DPS 계산기, 3D 시뮬레이터.</b><br>
+  게임이 사용하는 수치 그대로 패시브 트리, 장비, 젬, 보조 젬을 계획하고, 게임 속 몬스터를 상대로 빌드를 시험해 보세요. 최적화, 게임 위 시세 확인, 아이템 필터 제작 기능도 있습니다.
 </p>
 
 <p align="center">

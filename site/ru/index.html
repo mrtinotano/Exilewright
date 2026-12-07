@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title data-i="meta.title">Exilewright: планировщик билдов и симулятор Path of Exile 2 (PoE2)</title>
+<meta name="description" data-content="meta.desc" content="Бесплатный планировщик билдов Path of Exile 2 (PoE2) для Windows и macOS: дерево пассивных умений, снаряжение, камни умений и DPS на числах игры, 3D-симулятор, оптимизатор, проверка цен и редактор фильтров предметов.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Exilewright">
+<meta property="og:title" data-content="meta.title" content="Exilewright: планировщик билдов и симулятор Path of Exile 2 (PoE2)">
+<meta property="og:description" data-content="meta.desc" content="Бесплатный планировщик билдов Path of Exile 2 (PoE2) для Windows и macOS: дерево пассивных умений, снаряжение, камни умений и DPS на числах игры, 3D-симулятор, оптимизатор, проверка цен и редактор фильтров предметов.">
+<meta property="og:image" content="https://mrtinotano.github.io/Exilewright/img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" data-content="alt.sim" content="Симулятор: стая бросается вперёд и встречает Стену пламени, Комету и Кольцо льда">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" data-content="meta.title" content="Exilewright: планировщик билдов и симулятор Path of Exile 2 (PoE2)">
+<meta name="twitter:description" data-content="meta.desc" content="Бесплатный планировщик билдов Path of Exile 2 (PoE2) для Windows и macOS: дерево пассивных умений, снаряжение, камни умений и DPS на числах игры, 3D-симулятор, оптимизатор, проверка цен и редактор фильтров предметов.">
+<meta name="twitter:image" content="https://mrtinotano.github.io/Exilewright/img/og.jpg">
+<!-- seo: made by tools/site_pages.py -->
+<link rel="canonical" href="https://mrtinotano.github.io/Exilewright/ru/">
+<link rel="alternate" hreflang="en" href="https://mrtinotano.github.io/Exilewright/">
+<link rel="alternate" hreflang="es" href="https://mrtinotano.github.io/Exilewright/es/">
+<link rel="alternate" hreflang="pt" href="https://mrtinotano.github.io/Exilewright/pt/">
+<link rel="alternate" hreflang="fr" href="https://mrtinotano.github.io/Exilewright/fr/">
+<link rel="alternate" hreflang="de" href="https://mrtinotano.github.io/Exilewright/de/">
+<link rel="alternate" hreflang="ru" href="https://mrtinotano.github.io/Exilewright/ru/">
+<link rel="alternate" hreflang="ja" href="https://mrtinotano.github.io/Exilewright/ja/">
+<link rel="alternate" hreflang="ko" href="https://mrtinotano.github.io/Exilewright/ko/">
+<link rel="alternate" hreflang="th" href="https://mrtinotano.github.io/Exilewright/th/">
+<link rel="alternate" hreflang="zh-Hant" href="https://mrtinotano.github.io/Exilewright/zh/">
+<link rel="alternate" hreflang="x-default" href="https://mrtinotano.github.io/Exilewright/">
+<meta property="og:url" content="https://mrtinotano.github.io/Exilewright/ru/">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:locale:alternate" content="es_ES">
+<meta property="og:locale:alternate" content="pt_BR">
+<meta property="og:locale:alternate" content="fr_FR">
+<meta property="og:locale:alternate" content="de_DE">
+<meta property="og:locale:alternate" content="ja_JP">
+<meta property="og:locale:alternate" content="ko_KR">
+<meta property="og:locale:alternate" content="th_TH">
+<meta property="og:locale:alternate" content="zh_TW">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Exilewright", "url": "https://mrtinotano.github.io/Exilewright/ru/", "description": "Бесплатный планировщик билдов Path of Exile 2 (PoE2) для Windows и macOS: дерево пассивных умений, снаряжение, камни умений и DPS на числах игры, 3D-симулятор, оптимизатор, проверка цен и редактор фильтров предметов.", "applicationCategory": "GameApplication", "operatingSystem": "Windows, macOS", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "downloadUrl": "https://github.com/mrtinotano/Exilewright/releases/latest", "image": "https://mrtinotano.github.io/Exilewright/img/og.jpg", "screenshot": "https://mrtinotano.github.io/Exilewright/img/og.jpg", "inLanguage": "ru", "availableLanguage": ["en", "es", "pt", "fr", "de", "ru", "ja", "ko", "th", "zh-Hant"], "license": "https://opensource.org/licenses/MIT", "isAccessibleForFree": true}</script>
+<!-- /seo -->
+<meta name="theme-color" content="#0c0a07">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self'; style-src 'self'; script-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<link rel="icon" href="../img/favicon.png">
+<link rel="stylesheet" href="../style.css">
+<script src="../main.js" defer></script>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="#"><img src="../img/logo.png" alt="" width="32" height="32"><span>Exilewright</span></a>
+  <nav>
+    <a href="#features" data-i="nav.features">Возможности</a>
+    <a href="#download" data-i="nav.download">Скачать</a>
+    <a href="#support" data-i="nav.support">Поддержка</a>
+    <a href="https://github.com/mrtinotano/Exilewright">GitHub</a>
+  </nav>
+  <select id="lang" aria-label="Language">
+    <option value="en">English</option><option value="es">Español</option><option value="pt">Português</option>
+    <option value="fr">Français</option><option value="de">Deutsch</option><option value="ru" selected>Русский</option>
+    <option value="ja">日本語</option><option value="ko">한국어</option><option value="th">ไทย</option><option value="zh">繁體中文</option>
+  </select>
+</header>
+
+<section class="hero">
+  <div>
+    <img class="logo" src="../img/logo.png" data-alt="alt.logo" alt="Логотип Exilewright" width="112" height="112">
+    <h1 data-i="hero.title">Спланируйте билд для Path of Exile 2. А потом сыграйте им.</h1>
+    <p class="lead" data-i="hero.lead">Бесплатный планировщик билдов и 3D-симулятор: дерево пассивных умений, снаряжение, камни умений и поддержки на реальных числах игры, а также комната, где ваш билд сражается с монстрами игры.</p>
+    <div class="cta">
+      <a class="btn primary" data-os="win" href="https://github.com/mrtinotano/Exilewright/releases/latest/download/Exilewright-setup.exe"><span data-i="dl.win">Скачать для Windows</span></a>
+      <a class="btn" data-os="mac" href="https://github.com/mrtinotano/Exilewright/releases/latest/download/Exilewright.dmg"><span data-i="dl.mac">Скачать для macOS</span></a>
+    </div>
+    <p class="small" data-i="hero.note">Бесплатно · Без аккаунта · На десяти языках игры</p>
+  </div>
+  <figure class="shot"><img src="../media/sim.webp" data-alt="alt.sim" alt="Симулятор: стая бросается вперёд и встречает Стену пламени, Комету и Кольцо льда" width="1090" height="732"></figure>
+</section>
+
+<section id="features" class="features">
+  <h2 data-i="feat.title">Всё, что нужно билду, в одном окне</h2>
+
+  <article class="feature">
+    <div class="text">
+      <h3 data-i="tree.title">Всё дерево пассивных умений</h3>
+      <p data-i="tree.text">Найдите любое пассивное умение и посмотрите, что оно изменит, ещё до того как возьмёте его: урон в секунду, здоровье, защиту. Восхождение, оба набора оружия и порядок прокачки — в комплекте.</p>
+    </div>
+    <figure class="shot"><img loading="lazy" src="../media/tree.webp" data-alt="alt.tree" alt="Поиск и распределение пассивных умений на дереве" width="1200" height="676"></figure>
+  </article>
+
+  <article class="feature flip">
+    <div class="text">
+      <h3 data-i="skills.title">Умения и поддержки по правилам игры</h3>
+      <p data-i="skills.text">Поддержки подходят только там, где это позволяет игра, каждое умение показывает свой урон в секунду, а у каждой части камня свои числа: состояния, критические удары, снаряды, стоимость.</p>
+    </div>
+    <figure class="shot"><img loading="lazy" src="../media/skills.webp" data-alt="alt.skills" alt="Вкладка умений с камнями и их поддержками" width="990" height="640"></figure>
+  </article>
+
+  <article class="feature">
+    <div class="text">
+      <h3 data-i="items.title">Снаряжение, как в инвентаре игры</h3>
+      <p data-i="items.text">Скопируйте предмет в игре через Ctrl+C и вставьте его сюда. Каждый предмет показывает, что он добавляет вашему билду, и ищет лучший на официальном торговом сайте.</p>
+    </div>
+    <figure class="shot"><img loading="lazy" src="../media/items.webp" data-alt="alt.items" alt="Вставка предмета и то, что он даёт билду" width="980" height="600"></figure>
+  </article>
+
+  <article class="feature flip">
+    <div class="text">
+      <h3 data-i="price.title">Проверка цены поверх игры</h3>
+      <p data-i="price.text">Наведите курсор на предмет в игре и нажмите Ctrl+D: маленькое окно рядом покажет, за сколько такой же предмет выставлен на официальном торговом сайте и сколько стоит валюта на Обмене валют в игре. В Windows, пока вы играете в оконном полноэкранном режиме.</p>
+    </div>
+    <figure class="shot win"><img loading="lazy" src="../media/price.png" data-alt="alt.price" alt="Окно проверки цены: за сколько уникальный предмет выставлен на сайте торговли" width="478" height="344"></figure>
+  </article>
+
+  <article class="feature">
+    <div class="text">
+      <h3 data-i="comp.title">Это улучшение?</h3>
+      <p data-i="comp.text">Нажмите Ctrl+C на найденном предмете, предмете из инвентаря или предмете у торговца: Exilewright примерит его в каждый подходящий слот, рассчитает ваш билд с ним и без него и покажет, что вы получаете и что теряете.</p>
+    </div>
+    <figure class="shot win"><img loading="lazy" src="../media/compare.png" data-alt="alt.compare" alt="Окно сравнения: шлем против того, что надет на персонаже" width="440" height="355"></figure>
+  </article>
+
+  <article class="feature flip">
+    <div class="text">
+      <h3 data-i="opt.title">Оптимизатор, который тратит ваши очки</h3>
+      <p data-i="opt.text">Выберите, что важно (урон умения, здоровье, энергетический щит, сопротивления), и оптимизатор найдёт путь для ваших очков, лучшие поддержки для умения и снаряжение, которое стоит купить.</p>
+    </div>
+    <figure class="shot"><img loading="lazy" src="../media/optimizer.webp" data-alt="alt.opt" alt="Оптимизатор заполняет дерево пассивных умений" width="1200" height="676"></figure>
+  </article>
+
+  <article class="feature">
+    <div class="text">
+      <h3 data-i="sim.title">3D-симулятор для вашего билда</h3>
+      <p data-i="sim.text">Поместите монстров игры в комнату и сражайтесь с ними своими умениями, флаконами и защитой. Более девяноста умений используют собственные эффекты игры; состояния, проклятия и модификаторы карт работают как в игре.</p>
+    </div>
+    <figure class="shot"><img loading="lazy" src="../media/sim2.webp" data-alt="alt.sim2" alt="Умения поражают монстров в симуляторе" width="1090" height="732"></figure>
+  </article>
+
+  <article class="feature flip">
+    <div class="text">
+      <h3 data-i="filter.title">Ваш собственный фильтр предметов</h3>
+      <p data-i="filter.text">Собирайте фильтр правило за правилом: классы и базы предметов из данных игры, редкость, уровни, цвета, звуки, лучи и значки на миникарте. Сохраните его прямо в папку игры.</p>
+    </div>
+    <figure class="shot"><img loading="lazy" src="../media/filter.webp" data-alt="alt.filter" alt="Создание правила фильтра предметов" width="890" height="500"></figure>
+  </article>
+
+  <div class="cards">
+    <div class="card">
+      <h3 data-i="upd.title">Всегда актуально</h3>
+      <p data-i="upd.text">Exilewright сообщает о выходе новой версии и устанавливает её в один клик из релизов проекта на GitHub.</p>
+    </div>
+    <div class="card">
+      <h3 data-i="import.title">Импорт и экспорт</h3>
+      <p data-i="import.text">Коды и ссылки Path of Building 2 (pobb.in, poe.ninja, Maxroll, poe2db) и файл .build для встроенного планировщика билдов игры.</p>
+    </div>
+    <div class="card">
+      <h3 data-i="data.title">Собственные числа игры</h3>
+      <p data-i="data.text">Каждое значение берётся из файлов данных игры и обновляется после каждого патча. Ничего не выдумано.</p>
+    </div>
+    <div class="card">
+      <h3 data-i="rules.title">Создано с учётом правил GGG</h3>
+      <p data-i="rules.text">Одно нажатие клавиши — одно действие. Приложение никогда не читает память или экран игры и никогда не двигает мышь.</p>
+    </div>
+    <div class="card">
+      <h3 data-i="privacy.title">Приватно</h3>
+      <p data-i="privacy.text">Без аккаунта, телеметрии и аналитики. Ваши билды остаются на вашем компьютере.</p>
+    </div>
+    <div class="card">
+      <h3 data-i="langs.title">Десять языков</h3>
+      <p data-i="langs.text">English, Español, Português, Français, Deutsch, Русский, 日本語, 한국어, ไทย и 繁體中文, с терминами самой игры.</p>
+    </div>
+  </div>
+</section>
+
+<section id="download" class="download">
+  <h2 data-i="dl.title">Скачать</h2>
+  <div class="dl-grid">
+    <div class="dl-card" data-os="win">
+      <h3>Windows</h3>
+      <ol>
+        <li data-i="dl.win1">Скачайте <b>Exilewright-setup.exe</b>.</li>
+        <li data-i="dl.win2">Запустите его. Права администратора не нужны, Exilewright добавится в меню «Пуск».</li>
+      </ol>
+      <p class="small" data-i="dl.winNote">Windows может предупредить, что приложение не распознано, так как оно пока не подписано: «Подробнее» → «Выполнить в любом случае».</p>
+      <a class="btn primary" href="https://github.com/mrtinotano/Exilewright/releases/latest/download/Exilewright-setup.exe"><span data-i="dl.win">Скачать для Windows</span></a>
+    </div>
+    <div class="dl-card" data-os="mac">
+      <h3>macOS</h3>
+      <ol>
+        <li data-i="dl.mac1">Скачайте <b>Exilewright.dmg</b>.</li>
+        <li data-i="dl.mac2">Откройте его и перетащите Exilewright в папку «Программы». Приложение подписано и нотаризовано Apple.</li>
+      </ol>
+      <p class="small" data-i="dl.macNote">Окно поверх игры и импорт из Path of Building 2 для вашего аккаунта есть только в Windows.</p>
+      <a class="btn primary" href="https://github.com/mrtinotano/Exilewright/releases/latest/download/Exilewright.dmg"><span data-i="dl.mac">Скачать для macOS</span></a>
+    </div>
+  </div>
+  <p class="small center" data-i="dl.safe">Обе кнопки скачивают последний релиз с GitHub — единственного официального источника. Приложение обновляется оттуда само.</p>
+  <p class="center"><a href="https://github.com/mrtinotano/Exilewright/releases/latest" data-i="dl.notes">Примечания к релизу и контрольные суммы</a></p>
+  <p class="notice" data-i="dl.early">Exilewright — молодой проект: что-то пока работает не совсем верно, но он быстро улучшается. Если что-то выглядит неправильно, <a href="https://github.com/mrtinotano/Exilewright/issues/new/choose">создайте issue</a>.</p>
+</section>
+
+<section id="support" class="support">
+  <h2 data-i="sup.title">Поддержите проект</h2>
+  <p data-i="sup.text">Exilewright бесплатен и всегда будет таким. Если он вам помогает, можете поблагодарить за работу чашкой кофе.</p>
+  <a class="btn kofi" href="https://ko-fi.com/adriamartin"><span data-i="sup.btn">Угостить меня кофе на Ko-fi</span></a>
+</section>
+
+<footer>
+  <p>
+    <a href="https://github.com/mrtinotano/Exilewright">GitHub</a> ·
+    <a href="https://github.com/mrtinotano/Exilewright/issues/new/choose" data-i="foot.bug">Сообщить об ошибке</a> ·
+    <a href="https://github.com/mrtinotano/Exilewright/blob/main/SECURITY.md" data-i="foot.security">Безопасность</a> ·
+    <a href="https://github.com/mrtinotano/Exilewright/blob/main/LICENSE" data-i="foot.license">Лицензия MIT</a>
+  </p>
+  <p class="small" data-i="foot.disclaimer">Неофициальный проект фанатов, не связанный с Grinding Gear Games и не одобренный ею. Path of Exile, её данные и изображения © Grinding Gear Games.</p>
+</footer>
+</body>
+</html>

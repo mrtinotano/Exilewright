@@ -53,5 +53,16 @@
  "foot.security": "安全性",
  "foot.license": "MIT 授權",
  "foot.disclaimer": "粉絲自製作品，與 Grinding Gear Games 無關，亦未獲其認可。Path of Exile、其資料與圖像為 © Grinding Gear Games 所有。",
- "meta.title": "Exilewright：流亡黯道 2 build 規劃器與模擬器"
+ "meta.title": "Exilewright：流亡黯道 2（Path of Exile 2）build 規劃器與模擬器",
+ "meta.desc": "免費的流亡黯道 2（Path of Exile 2、PoE2）build 規劃器，支援 Windows 與 macOS：以遊戲數值計算天賦樹、裝備、寶石與 DPS，並有 3D 模擬器、最佳化工具、查價與物品過濾器編輯器。",
+ "alt.logo": "Exilewright 標誌",
+ "alt.sim": "模擬器：一群怪物衝來，迎上烈焰之牆、彗星與冰霜新星",
+ "alt.tree": "在天賦樹上搜尋並配置天賦",
+ "alt.skills": "技能分頁中的寶石與輔助寶石",
+ "alt.items": "貼上一件物品並查看它帶來的提升",
+ "alt.price": "查價視窗：一件傳奇物品在交易網站上的標價",
+ "alt.compare": "比較視窗：一頂頭盔與角色身上的那頂相比",
+ "alt.opt": "最佳化工具正在填滿天賦樹",
+ "alt.sim2": "模擬器中命中怪物的技能",
+ "alt.filter": "建立物品過濾器規則"
 }

@@ -5,8 +5,8 @@
 <h1 align="center">Exilewright</h1>
 
 <p align="center">
-  <b>Un planificador de builds y simulador 3D de Path of Exile 2 para Windows y macOS.</b><br>
-  Planifica el árbol de pasivas, el equipo, las gemas y los soportes con los números del propio juego y luego prueba la build contra los monstruos del juego.
+  <b>Un planificador de builds gratuito de Path of Exile 2 (PoE2), con calculadora de DPS y simulador 3D, para Windows y macOS.</b><br>
+  Planifica el árbol de pasivas, el equipo, las gemas y los soportes con los números del propio juego y luego prueba la build contra los monstruos del juego. Con optimizador, comprobación de precios sobre el juego y creador de filtros de objetos.
 </p>
 
 <p align="center">

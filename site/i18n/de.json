@@ -53,5 +53,16 @@
  "foot.security": "Sicherheit",
  "foot.license": "MIT-Lizenz",
  "foot.disclaimer": "Von Fans gemacht, ohne Verbindung zu Grinding Gear Games und nicht von ihnen unterstützt. Path of Exile, seine Daten und Bilder sind © Grinding Gear Games.",
- "meta.title": "Exilewright: Build-Planer und Simulator für Path of Exile 2"
+ "meta.title": "Exilewright: Build-Planer und Simulator für Path of Exile 2 (PoE2)",
+ "meta.desc": "Kostenloser Build-Planer für Path of Exile 2 (PoE2) unter Windows und macOS: Passivbaum, Ausrüstung, Gemmen und DPS mit den Zahlen des Spiels, 3D-Simulator, Optimierer, Preisprüfung und Editor für Gegenstandsfilter.",
+ "alt.logo": "Exilewright-Logo",
+ "alt.sim": "Der Simulator: ein Rudel stürmt heran und trifft auf Feuermauer, Komet und Eisnova",
+ "alt.tree": "Passive Fertigkeiten im Baum suchen und verteilen",
+ "alt.skills": "Der Fertigkeiten-Tab mit Gemmen und ihren Unterstützungen",
+ "alt.items": "Einen Gegenstand einfügen und sehen, was er bringt",
+ "alt.price": "Das Preisprüfungsfenster: wofür ein Unikat auf der Handelsseite angeboten wird",
+ "alt.compare": "Das Vergleichsfenster: ein Helm gegen den, den der Charakter trägt",
+ "alt.opt": "Der Optimierer füllt den Passivbaum",
+ "alt.sim2": "Fertigkeiten treffen Monster im Simulator",
+ "alt.filter": "Eine Regel für den Gegenstandsfilter erstellen"
 }

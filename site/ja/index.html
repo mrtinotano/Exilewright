@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title data-i="meta.title">Exilewright：Path of Exile 2（PoE2）のビルドプランナー兼シミュレーター</title>
+<meta name="description" data-content="meta.desc" content="Windows・macOS 対応の無料 Path of Exile 2（PoE2）ビルドプランナー。ゲームの数値でパッシブツリー、装備、ジェム、DPS を計算し、3D シミュレーター、オプティマイザー、価格チェック、アイテムフィルター作成も備えています。">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Exilewright">
+<meta property="og:title" data-content="meta.title" content="Exilewright：Path of Exile 2（PoE2）のビルドプランナー兼シミュレーター">
+<meta property="og:description" data-content="meta.desc" content="Windows・macOS 対応の無料 Path of Exile 2（PoE2）ビルドプランナー。ゲームの数値でパッシブツリー、装備、ジェム、DPS を計算し、3D シミュレーター、オプティマイザー、価格チェック、アイテムフィルター作成も備えています。">
+<meta property="og:image" content="https://mrtinotano.github.io/Exilewright/img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" data-content="alt.sim" content="シミュレーター：突進してくる群れをフレイムウォール、コメット、アイスノヴァが迎え撃つ">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" data-content="meta.title" content="Exilewright：Path of Exile 2（PoE2）のビルドプランナー兼シミュレーター">
+<meta name="twitter:description" data-content="meta.desc" content="Windows・macOS 対応の無料 Path of Exile 2（PoE2）ビルドプランナー。ゲームの数値でパッシブツリー、装備、ジェム、DPS を計算し、3D シミュレーター、オプティマイザー、価格チェック、アイテムフィルター作成も備えています。">
+<meta name="twitter:image" content="https://mrtinotano.github.io/Exilewright/img/og.jpg">
+<!-- seo: made by tools/site_pages.py -->
+<link rel="canonical" href="https://mrtinotano.github.io/Exilewright/ja/">
+<link rel="alternate" hreflang="en" href="https://mrtinotano.github.io/Exilewright/">
+<link rel="alternate" hreflang="es" href="https://mrtinotano.github.io/Exilewright/es/">
+<link rel="alternate" hreflang="pt" href="https://mrtinotano.github.io/Exilewright/pt/">
+<link rel="alternate" hreflang="fr" href="https://mrtinotano.github.io/Exilewright/fr/">
+<link rel="alternate" hreflang="de" href="https://mrtinotano.github.io/Exilewright/de/">
+<link rel="alternate" hreflang="ru" href="https://mrtinotano.github.io/Exilewright/ru/">
+<link rel="alternate" hreflang="ja" href="https://mrtinotano.github.io/Exilewright/ja/">
+<link rel="alternate" hreflang="ko" href="https://mrtinotano.github.io/Exilewright/ko/">
+<link rel="alternate" hreflang="th" href="https://mrtinotano.github.io/Exilewright/th/">
+<link rel="alternate" hreflang="zh-Hant" href="https://mrtinotano.github.io/Exilewright/zh/">
+<link rel="alternate" hreflang="x-default" href="https://mrtinotano.github.io/Exilewright/">
+<meta property="og:url" content="https://mrtinotano.github.io/Exilewright/ja/">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:locale:alternate" content="es_ES">
+<meta property="og:locale:alternate" content="pt_BR">
+<meta property="og:locale:alternate" content="fr_FR">
+<meta property="og:locale:alternate" content="de_DE">
+<meta property="og:locale:alternate" content="ru_RU">
+<meta property="og:locale:alternate" content="ko_KR">
+<meta property="og:locale:alternate" content="th_TH">
+<meta property="og:locale:alternate" content="zh_TW">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Exilewright", "url": "https://mrtinotano.github.io/Exilewright/ja/", "description": "Windows・macOS 対応の無料 Path of Exile 2（PoE2）ビルドプランナー。ゲームの数値でパッシブツリー、装備、ジェム、DPS を計算し、3D シミュレーター、オプティマイザー、価格チェック、アイテムフィルター作成も備えています。", "applicationCategory": "GameApplication", "operatingSystem": "Windows, macOS", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "downloadUrl": "https://github.com/mrtinotano/Exilewright/releases/latest", "image": "https://mrtinotano.github.io/Exilewright/img/og.jpg", "screenshot": "https://mrtinotano.github.io/Exilewright/img/og.jpg", "inLanguage": "ja", "availableLanguage": ["en", "es", "pt", "fr", "de", "ru", "ja", "ko", "th", "zh-Hant"], "license": "https://opensource.org/licenses/MIT", "isAccessibleForFree": true}</script>
+<!-- /seo -->
+<meta name="theme-color" content="#0c0a07">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self'; style-src 'self'; script-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<link rel="icon" href="../img/favicon.png">
+<link rel="stylesheet" href="../style.css">
+<script src="../main.js" defer></script>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="#"><img src="../img/logo.png" alt="" width="32" height="32"><span>Exilewright</span></a>
+  <nav>
+    <a href="#features" data-i="nav.features">機能</a>
+    <a href="#download" data-i="nav.download">ダウンロード</a>
+    <a href="#support" data-i="nav.support">サポート</a>
+    <a href="https://github.com/mrtinotano/Exilewright">GitHub</a>
+  </nav>
+  <select id="lang" aria-label="Language">
+    <option value="en">English</option><option value="es">Español</option><option value="pt">Português</option>
+    <option value="fr">Français</option><option value="de">Deutsch</option><option value="ru">Русский</option>
+    <option value="ja" selected>日本語</option><option value="ko">한국어</option><option value="th">ไทย</option><option value="zh">繁體中文</option>
+  </select>
+</header>
+
+<section class="hero">
+  <div>
+    <img class="logo" src="../img/logo.png" data-alt="alt.logo" alt="Exilewright のロゴ" width="112" height="112">
+    <h1 data-i="hero.title">Path of Exile 2 のビルドを組んで、そのまま試そう。</h1>
+    <p class="lead" data-i="hero.lead">無料のビルドプランナー兼 3D シミュレーター。ゲームそのものの数値でパッシブツリー、装備、ジェム、サポートを計画し、ビルドをゲームのモンスターと戦わせる部屋も備えています。</p>
+    <div class="cta">
+      <a class="btn primary" data-os="win" href="https://github.com/mrtinotano/Exilewright/releases/latest/download/Exilewright-setup.exe"><span data-i="dl.win">Windows 版をダウンロード</span></a>
+      <a class="btn" data-os="mac" href="https://github.com/mrtinotano/Exilewright/releases/latest/download/Exilewright.dmg"><span data-i="dl.mac">macOS 版をダウンロード</span></a>
+    </div>
+    <p class="small" data-i="hero.note">無料 · アカウント不要 · ゲームの 10 言語に対応</p>
+  </div>
+  <figure class="shot"><img src="../media/sim.webp" data-alt="alt.sim" alt="シミュレーター：突進してくる群れをフレイムウォール、コメット、アイスノヴァが迎え撃つ" width="1090" height="732"></figure>
+</section>
+
+<section id="features" class="features">
+  <h2 data-i="feat.title">ビルドに必要なものをひとつのウィンドウに</h2>
+
+  <article class="feature">
+    <div class="text">
+      <h3 data-i="tree.title">パッシブツリーを丸ごと</h3>
+      <p data-i="tree.text">パッシブを検索して、取得する前に何が変わるか確認できます。秒間ダメージ、ライフ、防御など。アセンダンシー、両方の武器セット、レベリング順も対応しています。</p>
+    </div>
+    <figure class="shot"><img loading="lazy" src="../media/tree.webp" data-alt="alt.tree" alt="ツリー上でパッシブを検索して割り振る" width="1200" height="676"></figure>
+  </article>
+
+  <article class="feature flip">
+    <div class="text">
+      <h3 data-i="skills.title">ゲームのルールどおりのスキルとサポート</h3>
+      <p data-i="skills.text">サポートはゲームが許可する場所にだけ装着でき、各スキルの秒間ダメージが表示されます。ジェムの各部分にも固有の数値があります：状態異常、クリティカル、投射物、コスト。</p>
+    </div>
+    <figure class="shot"><img loading="lazy" src="../media/skills.webp" data-alt="alt.skills" alt="ジェムとサポートが並ぶスキルタブ" width="990" height="640"></figure>
+  </article>
+
+  <article class="feature">
+    <div class="text">
+      <h3 data-i="items.title">ゲームのインベントリのような装備</h3>
+      <p data-i="items.text">ゲームで Ctrl+C でコピーしたアイテムを貼り付けるだけ。各アイテムがビルドに何を加えるかが分かり、公式トレードサイトでより良いものも探せます。</p>
+    </div>
+    <figure class="shot"><img loading="lazy" src="../media/items.webp" data-alt="alt.items" alt="アイテムを貼り付けて、ビルドに何が加わるかを見る" width="980" height="600"></figure>
+  </article>
+
+  <article class="feature flip">
+    <div class="text">
+      <h3 data-i="price.title">ゲーム上で価格チェック</h3>
+      <p data-i="price.text">ゲーム内でアイテムにポインターを合わせて Ctrl+D を押すと、横に小さなウィンドウが開き、同じアイテムが公式トレードサイトでいくらで出品されているか、カレンシーならゲーム内のカレンシー交換でのレートが表示されます。Windows で、ウィンドウ全画面でのプレイ中に使えます。</p>
+    </div>
+    <figure class="shot win"><img loading="lazy" src="../media/price.png" data-alt="alt.price" alt="価格チェックのウィンドウ：ユニークアイテムがトレードサイトでいくらで出品されているか" width="478" height="344"></figure>
+  </article>
+
+  <article class="feature">
+    <div class="text">
+      <h3 data-i="comp.title">アップグレードかどうか</h3>
+      <p data-i="comp.text">拾ったアイテム、インベントリのアイテム、商人が売っているアイテムの上で Ctrl+C を押すと、Exilewright が装備できるすべてのスロットで試し、そのアイテムがある場合とない場合のビルドを計算して、得るものと失うものを表示します。</p>
+    </div>
+    <figure class="shot win"><img loading="lazy" src="../media/compare.png" data-alt="alt.compare" alt="比較ウィンドウ：キャラクターが装備している兜との比較" width="440" height="355"></figure>
+  </article>
+
+  <article class="feature flip">
+    <div class="text">
+      <h3 data-i="opt.title">ポイントを割り振るオプティマイザー</h3>
+      <p data-i="opt.text">重視するもの（スキルのダメージ、ライフ、エナジーシールド、耐性）を選ぶと、オプティマイザーがポイントの経路、スキルに最適なサポート、買う価値のある装備を見つけます。</p>
+    </div>
+    <figure class="shot"><img loading="lazy" src="../media/optimizer.webp" data-alt="alt.opt" alt="パッシブツリーを埋めていくオプティマイザー" width="1200" height="676"></figure>
+  </article>
+
+  <article class="feature">
+    <div class="text">
+      <h3 data-i="sim.title">ビルドのための 3D シミュレーター</h3>
+      <p data-i="sim.text">部屋にゲームのモンスターを置き、スキル、フラスコ、防御で戦います。90 を超えるスキルがゲームのエフェクトそのものを使い、状態異常、呪い、マップのモッドもゲームどおりに働きます。</p>
+    </div>
+    <figure class="shot"><img loading="lazy" src="../media/sim2.webp" data-alt="alt.sim2" alt="シミュレーターでモンスターに命中するスキル" width="1090" height="732"></figure>
+  </article>
+
+  <article class="feature flip">
+    <div class="text">
+      <h3 data-i="filter.title">自分だけのアイテムフィルター</h3>
+      <p data-i="filter.text">フィルターをルールごとに組み立てます：ゲームのデータにあるアイテムクラスとベース、レアリティ、レベル、色、サウンド、光の柱、ミニマップアイコン。ゲームのフォルダーに直接保存できます。</p>
+    </div>
+    <figure class="shot"><img loading="lazy" src="../media/filter.webp" data-alt="alt.filter" alt="アイテムフィルターのルールを作る" width="890" height="500"></figure>
+  </article>
+
+  <div class="cards">
+    <div class="card">
+      <h3 data-i="upd.title">常に最新</h3>
+      <p data-i="upd.text">新しいバージョンが出ると Exilewright が知らせ、プロジェクトの GitHub リリースからワンクリックでインストールします。</p>
+    </div>
+    <div class="card">
+      <h3 data-i="import.title">インポートとエクスポート</h3>
+      <p data-i="import.text">Path of Building 2 のコードとリンク（pobb.in、poe.ninja、Maxroll、poe2db）と、ゲーム内ビルドプランナー用の .build ファイル。</p>
+    </div>
+    <div class="card">
+      <h3 data-i="data.title">ゲームそのものの数値</h3>
+      <p data-i="data.text">すべての値はゲームのデータファイルに基づき、パッチのたびに再生成されます。作り話は一切ありません。</p>
+    </div>
+    <div class="card">
+      <h3 data-i="rules.title">GGG のルールに沿った設計</h3>
+      <p data-i="rules.text">キー 1 回につき操作 1 つ。ゲームのメモリや画面を読み取らず、マウスも動かしません。</p>
+    </div>
+    <div class="card">
+      <h3 data-i="privacy.title">プライベート</h3>
+      <p data-i="privacy.text">アカウント不要、テレメトリーもアナリティクスもなし。ビルドはお使いのコンピューターから出ません。</p>
+    </div>
+    <div class="card">
+      <h3 data-i="langs.title">10 言語</h3>
+      <p data-i="langs.text">English、Español、Português、Français、Deutsch、Русский、日本語、한국어、ไทย、繁體中文。用語もゲームのものを使っています。</p>
+    </div>
+  </div>
+</section>
+
+<section id="download" class="download">
+  <h2 data-i="dl.title">ダウンロード</h2>
+  <div class="dl-grid">
+    <div class="dl-card" data-os="win">
+      <h3>Windows</h3>
+      <ol>
+        <li data-i="dl.win1"><b>Exilewright-setup.exe</b> をダウンロードします。</li>
+        <li data-i="dl.win2">実行します。管理者権限は不要で、スタートメニューに Exilewright が追加されます。</li>
+      </ol>
+      <p class="small" data-i="dl.winNote">まだ署名されていないため、Windows が「認識されないアプリ」と警告することがあります。「詳細情報」→「実行」を選んでください。</p>
+      <a class="btn primary" href="https://github.com/mrtinotano/Exilewright/releases/latest/download/Exilewright-setup.exe"><span data-i="dl.win">Windows 版をダウンロード</span></a>
+    </div>
+    <div class="dl-card" data-os="mac">
+      <h3>macOS</h3>
+      <ol>
+        <li data-i="dl.mac1"><b>Exilewright.dmg</b> をダウンロードします。</li>
+        <li data-i="dl.mac2">開いて、Exilewright を「アプリケーション」にドラッグします。Apple の署名と公証を受けています。</li>
+      </ol>
+      <p class="small" data-i="dl.macNote">ゲーム上のウィンドウと、アカウントの Path of Building 2 インポートは Windows のみ対応です。</p>
+      <a class="btn primary" href="https://github.com/mrtinotano/Exilewright/releases/latest/download/Exilewright.dmg"><span data-i="dl.mac">macOS 版をダウンロード</span></a>
+    </div>
+  </div>
+  <p class="small center" data-i="dl.safe">どちらのボタンも、唯一の公式配布元である GitHub から最新リリースをダウンロードします。アプリもそこから自動でアップデートします。</p>
+  <p class="center"><a href="https://github.com/mrtinotano/Exilewright/releases/latest" data-i="dl.notes">リリースノートとチェックサム</a></p>
+  <p class="notice" data-i="dl.early">Exilewright はまだ若く、うまく動かない部分もありますが、改善は急ピッチで進んでいます。おかしいと感じたら、<a href="https://github.com/mrtinotano/Exilewright/issues/new/choose">Issue を作成</a>してください。</p>
+</section>
+
+<section id="support" class="support">
+  <h2 data-i="sup.title">プロジェクトを支援する</h2>
+  <p data-i="sup.text">Exilewright は無料で、これからもずっと無料です。役に立ったら、コーヒー 1 杯で感謝を伝えてもらえるとうれしいです。</p>
+  <a class="btn kofi" href="https://ko-fi.com/adriamartin"><span data-i="sup.btn">Ko-fi でコーヒーをおごる</span></a>
+</section>
+
+<footer>
+  <p>
+    <a href="https://github.com/mrtinotano/Exilewright">GitHub</a> ·
+    <a href="https://github.com/mrtinotano/Exilewright/issues/new/choose" data-i="foot.bug">バグを報告</a> ·
+    <a href="https://github.com/mrtinotano/Exilewright/blob/main/SECURITY.md" data-i="foot.security">セキュリティ</a> ·
+    <a href="https://github.com/mrtinotano/Exilewright/blob/main/LICENSE" data-i="foot.license">MIT ライセンス</a>
+  </p>
+  <p class="small" data-i="foot.disclaimer">ファンメイドであり、Grinding Gear Games とは無関係で、承認も受けていません。Path of Exile とそのデータおよび画像は © Grinding Gear Games に帰属します。</p>
+</footer>
+</body>
+</html>

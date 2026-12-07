@@ -1,35 +1,18 @@
-// Language: ?lang=xx, else the one picked before, else the browser's if the game has it, else English.
-// The English text is the page's own; i18n/<code>.json has the other nine, keyed by data-i.
+// Language: each one has its own page (en at the root, the others in <code>/, made by tools/site_pages.py).
+// The root sends a visitor on to ?lang=xx, else the one picked before, else the browser's if the game has it.
 (() => {
   const LANGS = ['en', 'es', 'pt', 'fr', 'de', 'ru', 'ja', 'ko', 'th', 'zh'];
   const sel = document.getElementById('lang');
-  const nodes = [...document.querySelectorAll('[data-i]')];
-  const en = new Map(nodes.map(e => [e, e.innerHTML]));
-  const pick = () => {
+  const root = new URL('.', document.currentScript.src);
+  const go = (lang, how) => location[how](new URL(lang === 'en' ? './' : `${lang}/`, root).href + location.hash);
+  if (sel.value === 'en') {
     const q = new URLSearchParams(location.search).get('lang');
     let saved = null; try { saved = localStorage.getItem('lang'); } catch {}
     const nav = (navigator.languages || [navigator.language]).map(l => (l || '').slice(0, 2).toLowerCase());
-    return [q, saved, ...nav].find(l => LANGS.includes(l)) || 'en';
-  };
-  // the translations are this site's own files; only <b>, <a href> and line text are expected in them
-  const safe = html => {
-    const t = document.createElement('template'); t.innerHTML = html;
-    t.content.querySelectorAll('*').forEach(e => {
-      if (!['B', 'A', 'BR'].includes(e.tagName)) e.replaceWith(e.textContent);
-      else [...e.attributes].forEach(a => { if (!(e.tagName === 'A' && a.name === 'href' && /^https:\/\//.test(a.value))) e.removeAttribute(a.name); });
-    });
-    return t.innerHTML;
-  };
-  const apply = async lang => {
-    let dict = {};
-    if (lang !== 'en') try { dict = await (await fetch(`i18n/${lang}.json`)).json(); } catch {}
-    nodes.forEach(e => { const v = dict[e.dataset.i]; e.innerHTML = v ? safe(v) : en.get(e); });
-    document.documentElement.lang = lang === 'zh' ? 'zh-Hant' : lang;
-    if (dict['meta.title']) document.title = dict['meta.title'];
-    sel.value = lang;
-  };
-  sel.onchange = () => { try { localStorage.setItem('lang', sel.value); } catch {} apply(sel.value); };
-  apply(pick());
+    const want = [q, saved, ...nav].find(l => LANGS.includes(l)) || 'en';
+    if (want !== 'en') return go(want, 'replace');
+  }
+  sel.onchange = () => { try { localStorage.setItem('lang', sel.value); } catch {} go(sel.value, 'assign'); };
 
   // the visitor's system first
   const plat = (navigator.userAgentData?.platform || navigator.platform || navigator.userAgent || '').toLowerCase();
