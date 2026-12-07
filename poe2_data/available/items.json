@@ -174733,6 +174733,126 @@
    ]
   },
   {
+   "id": "EssenceGrantedPassive",
+   "name": "Essence's",
+   "name_es": "de la esencia",
+   "name_pt": "da Essência",
+   "name_fr": "<if:MS>{Essentiel}<elif:FS>{Essentielle}<elif:MP>{Essentiels}<elif:FP>{Essentielles}",
+   "name_de": "<if:MS>{Essenzhaltiger}<elif:FS>{Essenzhaltige}<elif:NS>{Essenzhaltiges}<elif:MP>{Essenzhaltige}<elif:FP>{Essenzhaltige}<elif:NP>{Essenzhaltige}",
+   "name_ru": "<if:MS>{Сущностный}<elif:FS>{Сущностная}<elif:NS>{Сущностное}<elif:MP>{Сущностные}<elif:FP>{Сущностные}<elif:NP>{Сущностные}",
+   "name_ja": "エッセンスの",
+   "name_ko": "에센스의",
+   "name_th": "Essence's",
+   "name_zh": "精髓的",
+   "affix": "prefix",
+   "level": 1,
+   "domain": 1,
+   "family": 5682,
+   "stats": [
+    [
+     "mod_granted_passive_hash_essence",
+     0,
+     0
+    ]
+   ],
+   "spawn": [
+    [
+     "default",
+     0
+    ]
+   ]
+  },
+  {
+   "id": "EssenceAbyssPrefix",
+   "name": "Abyssal",
+   "name_es": "<if:MS>{abisal}<elif:MP>{abisales}",
+   "name_pt": "<if:MS>{Abissal}<elif:FS>{Abissal}<elif:NS>{Abissal}<elif:MP>{Abissais}<elif:FP>{Abissais}<elif:NP>{Abissais}",
+   "name_fr": "<if:MS>{Abyssal}<elif:FS>{Abyssale}<elif:MP>{Abyssaux}<elif:FP>{Abyssales}",
+   "name_de": "<if:MS>{Abgründiger}<elif:FS>{Abgründige}<elif:NS>{Abgründiges}<elif:MP>{Abgründige}<elif:FP>{Abgründige}<elif:NP>{Abgründige}",
+   "name_ru": "<if:MS>{Подземный}<elif:FS>{Подземная}<elif:NS>{Подземное}<elif:MP>{Подземные}<elif:FP>{Подземные}<elif:NP>{Подземные}",
+   "name_ja": "アビサル",
+   "name_ko": "심연의",
+   "name_th": "Abyssal",
+   "name_zh": "深淵的",
+   "affix": "prefix",
+   "level": 1,
+   "domain": 1,
+   "family": 5710,
+   "stats": [
+    [
+     "essence_abyss_guaranteed_pick",
+     1,
+     1
+    ]
+   ],
+   "spawn": [
+    [
+     "default",
+     0
+    ]
+   ]
+  },
+  {
+   "id": "EssenceAbyssSuffix",
+   "name": "of the Abyss",
+   "name_es": "del abismo",
+   "name_pt": "do Abismo",
+   "name_fr": "de l'Abysse",
+   "name_de": "des Abgrunds",
+   "name_ru": "Бездны",
+   "name_ja": "アビスの",
+   "name_ko": "- 심연",
+   "name_th": "of the Abyss",
+   "name_zh": "深淵之",
+   "affix": "suffix",
+   "level": 1,
+   "domain": 1,
+   "family": 5710,
+   "stats": [
+    [
+     "essence_abyss_guaranteed_pick",
+     1,
+     1
+    ]
+   ],
+   "spawn": [
+    [
+     "default",
+     0
+    ]
+   ]
+  },
+  {
+   "id": "EssenceBreach",
+   "name": "Breachlord's",
+   "name_es": "del señor de la fisura",
+   "name_pt": "(Lorde da Fenda)",
+   "name_fr": "du Seigneur de Brèche",
+   "name_de": "Des Rissfürstens",
+   "name_ru": "<if:MS>{Повелевающий}<elif:FS>{Повелевающая}<elif:NS>{Повелевающее}<elif:MP>{Повелевающие}<elif:FP>{Повелевающие}<elif:NP>{Повелевающие}",
+   "name_ja": "ブリーチロードの",
+   "name_ko": "균열 군주의",
+   "name_th": "Breachlord's",
+   "name_zh": "裂痕領主的",
+   "affix": "prefix",
+   "level": 1,
+   "domain": 1,
+   "family": 4030,
+   "stats": [
+    [
+     "local_maximum_quality_+",
+     20,
+     20
+    ]
+   ],
+   "spawn": [
+    [
+     "default",
+     0
+    ]
+   ]
+  },
+  {
    "id": "BeltFlaskLifeRecoveryRateEssence1",
    "name": "Essences",
    "name_es": "de esencias",
@@ -194555,6 +194675,2923 @@
     "life"
    ],
    "desecrated": true
+  },
+  {
+   "id": "GenesisTreeAmuletColdDamageAsPortionOfDamageCrafted",
+   "name": "Tul's",
+   "name_es": "de Tul",
+   "name_pt": "(Tul)",
+   "name_fr": "de Tul",
+   "name_de": "Tuls",
+   "name_ru": "<if:MS>{Усиленный Тул}<elif:FS>{Усиленная Тул}<elif:NS>{Усиленное Тул}<elif:MP>{Усиленные Тул}<elif:FP>{Усиленные Тул}<elif:NP>{Усиленные Тул}",
+   "name_ja": "トゥルの",
+   "name_ko": "툴의",
+   "name_th": "Tul's",
+   "name_zh": "托沃的",
+   "affix": "prefix",
+   "level": 1,
+   "domain": 1,
+   "family": 136,
+   "stats": [
+    [
+     "non_skill_base_physical_damage_%_to_gain_as_cold",
+     10,
+     20
+    ]
+   ],
+   "spawn": [
+    [
+     "default",
+     0
+    ],
+    [
+     "amulet",
+     0
+    ]
+   ],
+   "tags": [
+    "elemental_damage",
+    "physical_damage",
+    "damage",
+    "physical",
+    "elemental",
+    "cold"
+   ]
+  },
+  {
+   "id": "GenesisTreeAmuletAnaemiaOnHitCrafted",
+   "name": "Uul-Netol's",
+   "name_es": "de Uul-Netol",
+   "name_pt": "(Uul-Netol)",
+   "name_fr": "d'Uul-Netol",
+   "name_de": "Uul-Netols",
+   "name_ru": "<if:MS>{Усиленный Уул-Нетол}<elif:FS>{Усиленная Уул-Нетол}<elif:NS>{Усиленное Уул-Нетол}<elif:MP>{Усиленные Уул-Нетол}<elif:FP>{Усиленные Уул-Нетол}<elif:NP>{Усиленные Уул-Нетол}",
+   "name_ja": "ウール・ネトルの",
+   "name_ko": "울네톨의",
+   "name_th": "Uul-Netol's",
+   "name_zh": "烏爾尼多的",
+   "affix": "prefix",
+   "level": 1,
+   "domain": 1,
+   "family": 5969,
+   "stats": [
+    [
+     "apply_anaemia_magnitude_on_hit",
+     2,
+     3
+    ]
+   ],
+   "spawn": [
+    [
+     "default",
+     0
+    ],
+    [
+     "amulet",
+     0
+    ]
+   ],
+   "tags": [
+    "physical"
+   ]
+  },
+  {
+   "id": "GenesisTreeFireSpellBaseCriticalChanceCrafted",
+   "name": "of Xoph",
+   "name_es": "de Xoph",
+   "name_pt": "de Xoph",
+   "name_fr": "de Xoph",
+   "name_de": "von Xoph",
+   "name_ru": "Ксофа",
+   "name_ja": "ゾフの",
+   "name_ko": "- 조프",
+   "name_th": "of Xoph",
+   "name_zh": "索伏之",
+   "affix": "suffix",
+   "level": 1,
+   "domain": 1,
+   "family": 5970,
+   "stats": [
+    [
+     "fire_spell_additional_critical_strike_chance_permyriad",
+     400,
+     500
+    ]
+   ],
+   "spawn": [
+    [
+     "default",
+     0
+    ],
+    [
+     "amulet",
+     0
+    ]
+   ],
+   "tags": [
+    "caster_critical",
+    "elemental",
+    "fire",
+    "caster",
+    "critical"
+   ]
+  },
+  {
+   "id": "GenesisTreeAdditionalMaximumSealsCrafted",
+   "name": "of Esh",
+   "name_es": "de Esh",
+   "name_pt": "de Esh",
+   "name_fr": "d'Esh",
+   "name_de": "von Esh",
+   "name_ru": "Иш",
+   "name_ja": "エシュの",
+   "name_ko": "- 에쉬",
+   "name_th": "of Esh",
+   "name_zh": "艾許之",
+   "affix": "suffix",
+   "level": 1,
+   "domain": 1,
+   "family": 5986,
+   "stats": [
+    [
+     "base_maximum_seals_for_skill",
+     1,
+     1
+    ]
+   ],
+   "spawn": [
+    [
+     "default",
+     0
+    ],
+    [
+     "amulet",
+     0
+    ]
+   ]
+  },
+  {
+   "id": "GenesisTreeBeltMinionAdditionalProjectileChanceCrafted",
+   "name": "of Scattering",
+   "name_es": "de dispersión",
+   "name_pt": "da Dispersão",
+   "name_fr": "de la Dispersion",
+   "name_de": "der Verstreuung",
+   "name_ru": "рассеивания",
+   "name_ja": "散乱の",
+   "name_ko": "- 산발",
+   "name_th": "of Scattering",
+   "name_zh": "散射之",
+   "affix": "suffix",
+   "level": 1,
+   "domain": 1,
+   "family": 5953,
+   "stats": [
+    [
+     "minion_chance_to_fire_1_additional_projectile_%_with_rollover",
+     50,
+     100
+    ]
+   ],
+   "spawn": [
+    [
+     "default",
+     0
+    ],
+    [
+     "belt",
+     0
+    ]
+   ],
+   "tags": [
+    "minion"
+   ]
+  },
+  {
+   "id": "GenesisTreeRingMaximumElementalInfusionCrafted",
+   "name": "of Amplification",
+   "name_es": "de amplificación",
+   "name_pt": "da Amplificação",
+   "name_fr": "de l'Amplification",
+   "name_de": "der Amplifikation",
+   "name_ru": "усиления",
+   "name_ja": "増幅の",
+   "name_ko": "- 증폭",
+   "name_th": "of Amplification",
+   "name_zh": "增幅之",
+   "affix": "suffix",
+   "level": 1,
+   "domain": 1,
+   "family": 5429,
+   "stats": [
+    [
+     "additional_maximum_infusion_stacks",
+     1,
+     1
+    ]
+   ],
+   "spawn": [
+    [
+     "default",
+     0
+    ],
+    [
+     "ring",
+     0
+    ]
+   ],
+   "tags": [
+    "elemental"
+   ]
+  },
+  {
+   "id": "GenesisTreeBeltSealGainFrequencyCrafted",
+   "name": "of Expectation",
+   "name_es": "de anticipación",
+   "name_pt": "da Expectativa",
+   "name_fr": "de la Prévoyance",
+   "name_de": "der Erwartung",
+   "name_ru": "ожидания",
+   "name_ja": "期待の",
+   "name_ko": "- 예상",
+   "name_th": "of Expectation",
+   "name_zh": "期許之",
+   "affix": "suffix",
+   "level": 1,
+   "domain": 1,
+   "family": 3818,
+   "stats": [
+    [
+     "seal_gain_frequency_+%",
+     21,
+     35
+    ]
+   ],
+   "spawn": [
+    [
+     "default",
+     0
+    ],
+    [
+     "belt",
+     0
+    ]
+   ]
+  },
+  {
+   "id": "GenesisTreeRingOfferingEffectCrafted",
+   "name": "Sacrificial",
+   "name_es": "<if:MS>{sacrificial}<elif:MP>{sacrificiales}",
+   "name_pt": "Sacrificial",
+   "name_fr": "<if:MS>{Sacrificiel}<elif:FS>{Sacrificielle}<elif:MP>{Sacrificiels}<elif:FP>{Sacrificielles}",
+   "name_de": "<if:MS>{Opfernder}<elif:FS>{Opfernde}<elif:NS>{Opferndes}<elif:MP>{Opfernde}<elif:FP>{Opfernde}<elif:NP>{Opfernde}",
+   "name_ru": "<if:MS>{Жертвенный}<elif:FS>{Жертвенная}<elif:NS>{Жертвенное}<elif:MP>{Жертвенные}<elif:FP>{Жертвенные}<elif:NP>{Жертвенные}",
+   "name_ja": "生贄の",
+   "name_ko": "희생하는",
+   "name_th": "Sacrificial",
+   "name_zh": "犧牲的",
+   "affix": "prefix",
+   "level": 1,
+   "domain": 1,
+   "family": 3387,
+   "stats": [
+    [
+     "offering_spells_effect_+%",
+     16,
+     23
+    ]
+   ],
+   "spawn": [
+    [
+     "default",
+     0
+    ],
+    [
+     "ring",
+     0
+    ]
+   ]
+  },
+  {
+   "id": "GenesisTreeRingTemporaryMinionLimitCrafted",
+   "name": "of Multitudes",
+   "name_es": "de multitudes",
+   "name_pt": "das Multidões",
+   "name_fr": "des Multitudes",
+   "name_de": "der Scharen",
+   "name_ru": "множества",
+   "name_ja": "無数の",
+   "name_ko": "- 군중",
+   "name_th": "of Multitudes",
+   "name_zh": "眾群之",
+   "affix": "suffix",
+   "level": 1,
+   "domain": 1,
+   "family": 5819,
+   "stats": [
+    [
+     "temporary_minion_limit_+",
+     1,
+     1
+    ]
+   ],
+   "spawn": [
+    [
+     "default",
+     0
+    ],
+    [
+     "ring",
+     0
+    ]
+   ],
+   "tags": [
+    "minion"
+   ]
+  },
+  {
+   "id": "GenesisTreeRingMinionArmourBreakCrafted",
+   "name": "Scratching",
+   "name_es": "<if:MS>{rasgador}<elif:FS>{rasgadora}<elif:MP>{rasgadores}<elif:FP>{rasgadoras}",
+   "name_pt": "Raspagem",
+   "name_fr": "<if:MS>{Égratignant}<elif:FS>{Égratignante}<elif:MP>{Égratignants}<elif:FP>{Égratignantes}",
+   "name_de": "<if:MS>{Kratzender}<elif:FS>{Kratzende}<elif:NS>{Kratzendes}<elif:MP>{Kratzende}<elif:FP>{Kratzende}<elif:NP>{Kratzende}",
+   "name_ru": "<if:MS>{Царапающий}<elif:FS>{Царапающая}<elif:NS>{Царапающее}<elif:MP>{Царапающие}<elif:FP>{Царапающие}<elif:NP>{Царапающие}",
+   "name_ja": "かきむしる",
+   "name_ko": "긁는",
+   "name_th": "Scratching",
+   "name_zh": "刮擦的",
+   "affix": "prefix",
+   "level": 1,
+   "domain": 1,
+   "family": 5964,
+   "stats": [
+    [
+     "minion_armour_break_physical_damage_%_dealt_as_armour_break",
+     2,
+     4
+    ]
+   ],
+   "spawn": [
+    [
+     "default",
+     0
+    ],
+    [
+     "ring",
+     0
+    ]
+   ],
+   "tags": [
+    "physical",
+    "minion"
+   ]
+  },
+  {
+   "id": "GenesisTreeRingMinionAilmentMagnitudeCrafted",
+   "name": "Contaminating",
+   "name_es": "<if:MS>{contaminador}<elif:FS>{contaminadora}<elif:MP>{contaminadores}<elif:FP>{contaminadoras}",
+   "name_pt": "<if:MS>{Contaminante}<elif:FS>{Contaminante}<elif:NS>{Contaminante}<elif:MP>{Contaminantes}<elif:FP>{Contaminantes}<elif:NP>{Contaminantes}",
+   "name_fr": "<if:MS>{Contaminant}<elif:FS>{Contaminante}<elif:MP>{Contaminants}<elif:FP>{Contaminantes}",
+   "name_de": "<if:MS>{Kontaminierender}<elif:FS>{Kontaminierende}<elif:NS>{Kontaminierendes}<elif:MP>{Kontaminierende}<elif:FP>{Kontaminierende}<elif:NP>{Kontaminierende}",
+   "name_ru": "<if:MS>{Загрязняющий}<elif:FS>{Загрязняющая}<elif:NS>{Загрязняющее}<elif:MP>{Загрязняющие}<elif:FP>{Загрязняющие}<elif:NP>{Загрязняющие}",
+   "name_ja": "汚染する",
+   "name_ko": "오염시키는",
+   "name_th": "Contaminating",
+   "name_zh": "汙染的",
+   "affix": "prefix",
+   "level": 1,
+   "domain": 1,
+   "family": 5965,
+   "stats": [
+    [
+     "minion_base_damaging_ailment_effect_+%",
+     35,
+     45
+    ]
+   ],
+   "spawn": [
+    [
+     "default",
+     0
+    ],
+    [
+     "ring",
+     0
+    ]
+   ],
+   "tags": [
+    "minion"
+   ]
+  },
+  {
+   "id": "GenesisTreeRingCommandSkillSpeedCrafted",
+   "name": "of Punctuality",
+   "name_es": "de puntualidad",
+   "name_pt": "da Pontualidade",
+   "name_fr": "de la Ponctualité",
+   "name_de": "der Pünktlichkeit",
+   "name_ru": "пунктуальности",
+   "name_ja": "遅滞ない",
+   "name_ko": "- 시간 엄수",
+   "name_th": "of Punctuality",
+   "name_zh": "準時之",
+   "affix": "suffix",
+   "level": 1,
+   "domain": 1,
+   "family": 5966,
+   "stats": [
+    [
+     "minion_command_skill_skill_speed_+%",
+     20,
+     30
+    ]
+   ],
+   "spawn": [
+    [
+     "default",
+     0
+    ],
+    [
+     "ring",
+     0
+    ]
+   ],
+   "tags": [
+    "minion_speed",
+    "speed",
+    "minion"
+   ]
+  },
+  {
+   "id": "GenesisTreeRingMinionCooldownRecoveryCrafted",
+   "name": "of Invigoration",
+   "name_es": "de vigorización",
+   "name_pt": "da Revitalização",
+   "name_fr": "de la Dynamisation",
+   "name_de": "der Kräftigung",
+   "name_ru": "бодрости",
+   "name_ja": "活気づける",
+   "name_ko": "- 고무",
+   "name_th": "of Invigoration",
+   "name_zh": "振奮之",
+   "affix": "suffix",
+   "level": 1,
+   "domain": 1,
+   "family": 190,
+   "stats": [
+    [
+     "minion_cooldown_recovery_+%",
+     21,
+     29
+    ]
+   ],
+   "spawn": [
+    [
+     "default",
+     0
+    ],
+    [
+     "ring",
+     0
+    ]
+   ],
+   "tags": [
+    "minion"
+   ]
+  },
+  {
+   "id": "GenesisTreeRingMinionPuppetMasterCrafted",
+   "name": "of the Cabal",
+   "name_es": "de la conspiración",
+   "name_pt": "do Conciliábulo",
+   "name_fr": "de la Cabale",
+   "name_de": "der Kabale",
+   "name_ru": "интриги",
+   "name_ja": "陰謀団の",
+   "name_ko": "- 도당",
+   "name_th": "of the Cabal",
+   "name_zh": "秘社之",
+   "affix": "suffix",
+   "level": 1,
+   "domain": 1,
+   "family": 5967,
+   "stats": [
+    [
+     "surpassing_chance_%_to_gain_1_puppeteer_stack_on_using_command_skill",
+     40,
+     50
+    ]
+   ],
+   "spawn": [
+    [
+     "default",
+     0
+    ],
+    [
+     "ring",
+     0
+    ]
+   ],
+   "tags": [
+    "minion"
+   ]
+  },
+  {
+   "id": "GenesisTreeRingSpellDamageAsExtraLightningCrafted",
+   "name": "Storm Chaser's",
+   "name_es": "del cazatormentas",
+   "name_pt": "(Caça-tempestades)",
+   "name_fr": "du Chasseur d'orage",
+   "name_de": "Des Sturmjägers",
+   "name_ru": "<if:MS>{Буреловческий}<elif:FS>{Буреловческая}<elif:NS>{Буреловческое}<elif:MP>{Буреловческие}<elif:FP>{Буреловческие}<elif:NP>{Буреловческие}",
+   "name_ja": "嵐追いの",
+   "name_ko": "태풍 추격자의",
+   "name_th": "Storm Chaser's",
+   "name_zh": "逐風者的",
+   "affix": "prefix",
+   "level": 1,
+   "domain": 1,
+   "family": 5,
+   "stats": [
+    [
+     "non_skill_base_all_damage_%_to_gain_as_lightning_with_spells",
+     8,
+     12
+    ]
+   ],
+   "spawn": [
+    [
+     "default",
+     0
+    ],
+    [
+     "ring",
+     0
+    ]
+   ],
+   "tags": [
+    "elemental_damage",
+    "damage",
+    "elemental",
+    "lightning"
+   ]
+  },
+  {
+   "id": "GenesisTreeRingSpellDamageAsExtraFireCrafted",
+   "name": "Fire Breather's",
+   "name_es": "del respirafuego",
+   "name_pt": "(Cuspidor de Fogo)",
+   "name_fr": "du Cracheur de feu",
+   "name_de": "Des Feuerspuckers",
+   "name_ru": "<if:MS>{Огнедышащий}<elif:FS>{Огнедышащая}<elif:NS>{Огнедышащее}<elif:MP>{Огнедышащие}<elif:FP>{Огнедышащие}<elif:NP>{Огнедышащие}",
+   "name_ja": "火吹きの",
+   "name_ko": "불 뿜는 자의",
+   "name_th": "Fire Breather's",
+   "name_zh": "吐火者的",
+   "affix": "prefix",
+   "level": 1,
+   "domain": 1,
+   "family": 3,
+   "stats": [
+    [
+     "non_skill_base_all_damage_%_to_gain_as_fire_with_spells",
+     8,
+     12
+    ]
+   ],
+   "spawn": [
+    [
+     "default",
+     0
+    ],
+    [
+     "ring",
+     0
+    ]
+   ],
+   "tags": [
+    "elemental_damage",
+    "damage",
+    "elemental",
+    "fire"
+   ]
+  },
+  {
+   "id": "GenesisTreeRingSpellDamageAsExtraColdCrafted",
+   "name": "Tempest Rider's",
+   "name_es": "del jinete de tormentas",
+   "name_pt": "(Cavaleiro da Tempestade)",
+   "name_fr": "du Chevaucheur de tempête",
+   "name_de": "Des Sturmreiters",
+   "name_ru": "<if:MS>{Буреезднический}<elif:FS>{Буреездническая}<elif:NS>{Буреездническое}<elif:MP>{Буреезднические}<elif:FP>{Буреезднические}<elif:NP>{Буреезднические}",
+   "name_ja": "嵐乗りの",
+   "name_ko": "폭풍 기수의",
+   "name_th": "Tempest Rider's",
+   "name_zh": "風暴騎士的",
+   "affix": "prefix",
+   "level": 1,
+   "domain": 1,
+   "family": 4,
+   "stats": [
+    [
+     "non_skill_base_all_damage_%_to_gain_as_cold_with_spells",
+     8,
+     12
+    ]
+   ],
+   "spawn": [
+    [
+     "default",
+     0
+    ],
+    [
+     "ring",
+     0
+    ]
+   ],
+   "tags": [
+    "elemental_damage",
+    "damage",
+    "elemental",
+    "cold"
+   ]
+  },
+  {
+   "id": "GenesisTreeRingSpellDamageAsExtraChaosCrafted",
+   "name": "Soul Stealer's",
+   "name_es": "del robaalmas",
+   "name_pt": "(Ladrão de Almas)",
+   "name_fr": "du Voleur d'âme",
+   "name_de": "Des Seelenräubers",
+   "name_ru": "<if:MS>{Душекрадский}<elif:FS>{Душекрадская}<elif:NS>{Душекрадское}<elif:MP>{Душекрадские}<elif:FP>{Душекрадские}<elif:NP>{Душекрадские}",
+   "name_ja": "魂盗みの",
+   "name_ko": "영혼 강탈자의",
+   "name_th": "Soul Stealer's",
+   "name_zh": "竊魂者的",
+   "affix": "prefix",
+   "level": 1,
+   "domain": 1,
+   "family": 170,
+   "stats": [
+    [
+     "non_skill_base_all_damage_%_to_gain_as_chaos_with_spells",
+     8,
+     12
+    ]
+   ],
+   "spawn": [
+    [
+     "default",
+     0
+    ],
+    [
+     "ring",
+     0
+    ]
+   ],
+   "tags": [
+    "chaos_warband",
+    "damage"
+   ]
+  },
+  {
+   "id": "GenesisTreeRingDamageTakenFromManaBeforeLifeCrafted",
+   "name": "Burdensome",
+   "name_es": "<if:MS>{oneroso}<elif:FS>{onerosa}<elif:MP>{onerosos}<elif:FP>{onerosas}",
+   "name_pt": "<if:MS>{Opressão}<elif:FS>{Opressão}<elif:NS>{Opressão}<elif:MP>{Opressões}<elif:FP>{Opressões}<elif:NP>{Opressões}",
+   "name_fr": "<if:MS>{Pesant}<elif:FS>{Pesante}<elif:MP>{Pesants}<elif:FP>{Pesantes}",
+   "name_de": "<if:MS>{Belastender}<elif:FS>{Belastende}<elif:NS>{Belastendes}<elif:MP>{Belastende}<elif:FP>{Belastende}<elif:NP>{Belastende}",
+   "name_ru": "<if:MS>{Обременительный}<elif:FS>{Обременительная}<elif:NS>{Обременительное}<elif:MP>{Обременительные}<elif:FP>{Обременительные}<elif:NP>{Обременительные}",
+   "name_ja": "面倒な",
+   "name_ko": "과중한",
+   "name_th": "Burdensome",
+   "name_zh": "沉重的",
+   "affix": "prefix",
+   "level": 1,
+   "domain": 1,
+   "family": 760,
+   "stats": [
+    [
+     "base_damage_removed_from_mana_before_life_%",
+     8,
+     12
+    ]
+   ],
+   "spawn": [
+    [
+     "default",
+     0
+    ],
+    [
+     "ring",
+     0
+    ]
+   ],
+   "tags": [
+    "resource",
+    "life",
+    "mana"
+   ]
+  },
+  {
+   "id": "GenesisTreeRingExposureEffectCrafted",
+   "name": "of Drenching",
+   "name_es": "de inundación",
+   "name_pt": "do Encharcamento",
+   "name_fr": "de l'Aspersion",
+   "name_de": "des Durchnässens",
+   "name_ru": "пропитки",
+   "name_ja": "ずぶ濡れの",
+   "name_ko": "- 젖음",
+   "name_th": "of Drenching",
+   "name_zh": "浸透之",
+   "affix": "suffix",
+   "level": 1,
+   "domain": 1,
+   "family": 3651,
+   "stats": [
+    [
+     "exposure_effect_+%",
+     25,
+     35
+    ]
+   ],
+   "spawn": [
+    [
+     "default",
+     0
+    ],
+    [
+     "ring",
+     0
+    ]
+   ],
+   "tags": [
+    "elemental",
+    "fire",
+    "cold",
+    "lightning"
+   ]
+  },
+  {
+   "id": "GenesisTreeRingMaximumInvocationEnergyCrafted",
+   "name": "of Vastness",
+   "name_es": "de vastedad",
+   "name_pt": "da Imensidão",
+   "name_fr": "de l'Immensité",
+   "name_de": "der Weite",
+   "name_ru": "обширности",
+   "name_ja": "広大さの",
+   "name_ko": "- 광활함",
+   "name_th": "of Vastness",
+   "name_zh": "浩瀚之",
+   "affix": "suffix",
+   "level": 1,
+   "domain": 1,
+   "family": 5548,
+   "stats": [
+    [
+     "invocation_skill_maximum_energy_+%",
+     25,
+     35
+    ]
+   ],
+   "spawn": [
+    [
+     "default",
+     0
+    ],
+    [
+     "ring",
+     0
+    ]
+   ]
+  },
+  {
+   "id": "GenesisTreeRingSpellImpaleEffectCrafted",
+   "name": "of Lancing",
+   "name_es": "de lanzada",
+   "name_pt": "da Lancetagem",
+   "name_fr": "du Percement",
+   "name_de": "des Stechens",
+   "name_ru": "прокалывания",
+   "name_ja": "貫きの",
+   "name_ko": "- 찌름",
+   "name_th": "of Lancing",
+   "name_zh": "突刺之",
+   "affix": "suffix",
+   "level": 1,
+   "domain": 1,
+   "family": 3689,
+   "stats": [
+    [
+     "spell_impale_magnitude_+%",
+     20,
+     30
+    ]
+   ],
+   "spawn": [
+    [
+     "default",
+     0
+    ],
+    [
+     "ring",
+     0
+    ]
+   ],
+   "tags": [
+    "physical",
+    "caster"
+   ]
+  },
+  {
+   "id": "GenesisTreeBeltFireDamageIfFireInfusionCollectedLast8SecondsCrafted",
+   "name": "Erupting",
+   "name_es": "<if:MS>{erupcionante}<elif:MP>{erupcionantes}",
+   "name_pt": "<if:MS>{Erupção}<elif:FS>{Erupção}<elif:NS>{Erupção}<elif:MP>{Erupções}<elif:FP>{Erupções}<elif:NP>{Erupções}",
+   "name_fr": "<if:MS>{Éruptif}<elif:FS>{Éruptive}<elif:MP>{Éruptifs}<elif:FP>{Éruptives}",
+   "name_de": "<if:MS>{Ausbrechender}<elif:FS>{Ausbrechende}<elif:NS>{Ausbrechendes}<elif:MP>{Ausbrechende}<elif:FP>{Ausbrechende}<elif:NP>{Ausbrechende}",
+   "name_ru": "<if:MS>{Извергающийся}<elif:FS>{Извергающаяся}<elif:NS>{Извергающееся}<elif:MP>{Извергающиеся}<elif:FP>{Извергающиеся}<elif:NP>{Извергающиеся}",
+   "name_ja": "噴火の",
+   "name_ko": "분화하는",
+   "name_th": "Erupting",
+   "name_zh": "噴發的",
+   "affix": "prefix",
+   "level": 1,
+   "domain": 1,
+   "family": 6013,
+   "stats": [
+    [
+     "fire_damage_+%_if_fire_infusion_collected_last_8_seconds",
+     41,
+     59
+    ]
+   ],
+   "spawn": [
+    [
+     "default",
+     0
+    ],
+    [
+     "belt",
+     0
+    ]
+   ],
+   "tags": [
+    "elemental",
+    "fire"
+   ]
+  },
+  {
+   "id": "GenesisTreeBeltLightningDamageIfLightningInfusionCollectedLast8SecondsCrafted",
+   "name": "Energising",
+   "name_es": "<if:MS>{energizante}<elif:MP>{energizantes}",
+   "name_pt": "<if:MS>{Energização}<elif:FS>{Energização}<elif:NS>{Energização}<elif:MP>{Energizações}<elif:FP>{Energizações}<elif:NP>{Energizações}",
+   "name_fr": "<if:MS>{Énergisant}<elif:FS>{Énergisante}<elif:MP>{Énergisants}<elif:FP>{Énergisantes}",
+   "name_de": "<if:MS>{Energiespendender}<elif:FS>{Energiespendende}<elif:NS>{Energiespendendes}<elif:MP>{Energiespendende}<elif:FP>{Energiespendende}<elif:NP>{Energiespendende}",
+   "name_ru": "<if:MS>{Подпитываемый}<elif:FS>{Подпитываемая}<elif:NS>{Подпитываемое}<elif:MP>{Подпитываемые}<elif:FP>{Подпитываемые}<elif:NP>{Подпитываемые}",
+   "name_ja": "激励する",
+   "name_ko": "활력의",
+   "name_th": "Energising",
+   "name_zh": "充能的",
+   "affix": "prefix",
+   "level": 1,
+   "domain": 1,
+   "family": 6014,
+   "stats": [
+    [
+     "lightning_damage_+%_if_lightning_infusion_collected_last_8_seconds",
+     41,
+     59
+    ]
+   ],
+   "spawn": [
+    [
+     "default",
+     0
+    ],
+    [
+     "belt",
+     0
+    ]
+   ],
+   "tags": [
+    "elemental",
+    "lightning"
+   ]
+  },
+  {
+   "id": "GenesisTreeBeltColdDamageIfColdInfusionCollectedLast8SecondsCrafted",
+   "name": "Glacial",
+   "name_es": "<if:MS>{glacial}<elif:MP>{glaciales}",
+   "name_pt": "<if:MS>{Glacial}<elif:FS>{Glacial}<elif:NS>{Glacial}<elif:MP>{Glaciais}<elif:FP>{Glaciais}<elif:NP>{Glaciais}",
+   "name_fr": "<if:MS>{Glacial}<elif:FS>{Glaciale}<elif:MP>{Glaciaux}<elif:FP>{Glaciales}",
+   "name_de": "<if:MS>{Glazialer}<elif:FS>{Glaziale}<elif:NS>{Glaziales}<elif:MP>{Glaziale}<elif:FP>{Glaziale}<elif:NP>{Glaziale}",
+   "name_ru": "<if:MS>{Ледяной}<elif:FS>{Ледяная}<elif:NS>{Ледяное}<elif:MP>{Ледяные}<elif:FP>{Ледяные}<elif:NP>{Ледяные}",
+   "name_ja": "氷河の",
+   "name_ko": "빙하기의",
+   "name_th": "Glacial",
+   "name_zh": "冰川的",
+   "affix": "prefix",
+   "level": 1,
+   "domain": 1,
+   "family": 6015,
+   "stats": [
+    [
+     "cold_damage_+%_cold_infusion_collected_last_8_seconds",
+     41,
+     59
+    ]
+   ],
+   "spawn": [
+    [
+     "default",
+     0
+    ],
+    [
+     "belt",
+     0
+    ]
+   ],
+   "tags": [
+    "elemental",
+    "cold"
+   ]
+  },
+  {
+   "id": "GenesisTreeBeltArchonEffectCrafted",
+   "name": "Unshackling",
+   "name_es": "<if:MS>{liberador}<elif:FS>{liberadora}<elif:MP>{liberadores}<elif:FP>{liberadoras}",
+   "name_pt": "Desacorrentamento",
+   "name_fr": "<if:MS>{Déchaînant}<elif:FS>{Déchaînante}<elif:MP>{Déchaînants}<elif:FP>{Déchaînantes}",
+   "name_de": "<if:MS>{Befreiender}<elif:FS>{Befreiende}<elif:NS>{Befreiendes}<elif:MP>{Befreiende}<elif:FP>{Befreiende}<elif:NP>{Befreiende}",
+   "name_ru": "<if:MS>{Освобождающий}<elif:FS>{Освобождающая}<elif:NS>{Освобождающее}<elif:MP>{Освобождающие}<elif:FP>{Освобождающие}<elif:NP>{Освобождающие}",
+   "name_ja": "解放する",
+   "name_ko": "해방의",
+   "name_th": "Unshackling",
+   "name_zh": "解放的",
+   "affix": "prefix",
+   "level": 1,
+   "domain": 1,
+   "family": 6016,
+   "stats": [
+    [
+     "archon_effect_on_you_+%",
+     20,
+     39
+    ]
+   ],
+   "spawn": [
+    [
+     "default",
+     0
+    ],
+    [
+     "belt",
+     0
+    ]
+   ]
+  },
+  {
+   "id": "GenesisTreeBeltChanceToNotConsumeInfusionIfLostArchonPast6SecondsCrafted",
+   "name": "of Reverberation",
+   "name_es": "de reverberación",
+   "name_pt": "da Reverberação",
+   "name_fr": "de la Réverbération",
+   "name_de": "des Widerhalls",
+   "name_ru": "отзвука",
+   "name_ja": "反響の",
+   "name_ko": "- 울림",
+   "name_th": "of Reverberation",
+   "name_zh": "迴盪之",
+   "affix": "suffix",
+   "level": 1,
+   "domain": 1,
+   "family": 6017,
+   "stats": [
+    [
+     "chance_to_not_consume_infusion_%_if_lost_archon_in_past_6_seconds",
+     40,
+     50
+    ]
+   ],
+   "spawn": [
+    [
+     "default",
+     0
+    ],
+    [
+     "belt",
+     0
+    ]
+   ],
+   "tags": [
+    "elemental",
+    "fire",
+    "cold",
+    "lightning"
+   ]
+  },
+  {
+   "id": "GenesisTreeBeltSpellElementalAilmentMagnitudeCrafted",
+   "name": "of Imbuing",
+   "name_es": "de infusión",
+   "name_pt": "da Permeação",
+   "name_fr": "de l'Imprégnation",
+   "name_de": "der Erfüllung",
+   "name_ru": "наполнения",
+   "name_ja": "注入の",
+   "name_ko": "- 부여",
+   "name_th": "of Imbuing",
+   "name_zh": "灌注之",
+   "affix": "suffix",
+   "level": 1,
+   "domain": 1,
+   "family": 6018,
+   "stats": [
+    [
+     "spell_elemental_ailment_magnitude_+%",
+     30,
+     40
+    ]
+   ],
+   "spawn": [
+    [
+     "default",
+     0
+    ],
+    [
+     "belt",
+     0
+    ]
+   ],
+   "tags": [
+    "elemental",
+    "fire",
+    "cold",
+    "lightning",
+    "caster"
+   ]
+  },
+  {
+   "id": "GenesisTreeBeltArchonDurationCrafted",
+   "name": "of Exertion",
+   "name_es": "de esfuerzo",
+   "name_pt": "do Esforço",
+   "name_fr": "de l'Effort",
+   "name_de": "der Anstrengung",
+   "name_ru": "усилия",
+   "name_ja": "行使の",
+   "name_ko": "- 전력 공격",
+   "name_th": "of Exertion",
+   "name_zh": "竭力之",
+   "affix": "suffix",
+   "level": 1,
+   "domain": 1,
+   "family": 154,
+   "stats": [
+    [
+     "archon_duration_+%",
+     40,
+     50
+    ]
+   ],
+   "spawn": [
+    [
+     "default",
+     0
+    ],
+    [
+     "belt",
+     0
+    ]
+   ]
+  },
+  {
+   "id": "GenesisTreeBeltArchonUndeathOnOfferingUseCrafted",
+   "name": "of Unending",
+   "name_es": "de eternidad",
+   "name_pt": "do Interminável",
+   "name_fr": "de la Perpétuité",
+   "name_de": "der Unendlichkeit",
+   "name_ru": "бесконечности",
+   "name_ja": "終わらぬ",
+   "name_ko": "- 무진",
+   "name_th": "of Unending",
+   "name_zh": "無盡之",
+   "affix": "suffix",
+   "level": 1,
+   "domain": 1,
+   "family": 6020,
+   "stats": [
+    [
+     "chance_%_to_gain_archon_of_undeath_when_you_create_an_offering",
+     35,
+     50
+    ]
+   ],
+   "spawn": [
+    [
+     "default",
+     0
+    ],
+    [
+     "belt",
+     0
+    ]
+   ],
+   "tags": [
+    "minion"
+   ]
+  },
+  {
+   "id": "GenesisTreeBeltMinionDamagePerDifferentCommandSkillUsedLast15SecondsCrafted",
+   "name": "Instructor's",
+   "name_es": "del instructor",
+   "name_pt": "(Instrutor)",
+   "name_fr": "de l'Instructeur",
+   "name_de": "Des Lehrers",
+   "name_ru": "<if:MS>{Инструкторский}<elif:FS>{Инструкторская}<elif:NS>{Инструкторское}<elif:MP>{Инструкторские}<elif:FP>{Инструкторские}<elif:NP>{Инструкторские}",
+   "name_ja": "講師の",
+   "name_ko": "지시자의",
+   "name_th": "Instructor's",
+   "name_zh": "導師的",
+   "affix": "prefix",
+   "level": 1,
+   "domain": 1,
+   "family": 6021,
+   "stats": [
+    [
+     "minion_damage_+%_per_different_command_skills_used_in_last_15_seconds",
+     7,
+     12
+    ]
+   ],
+   "spawn": [
+    [
+     "default",
+     0
+    ],
+    [
+     "belt",
+     0
+    ]
+   ],
+   "tags": [
+    "minion_damage",
+    "damage",
+    "minion"
+   ]
+  },
+  {
+   "id": "GenesisTreeBeltMinionsGiganticRevivedRecentlyCrafted",
+   "name": "Monstrous",
+   "name_es": "<if:MS>{monstruoso}<elif:FS>{monstruosa}<elif:MP>{monstruosos}<elif:FP>{monstruosas}",
+   "name_pt": "<if:MS>{Monstruoso}<elif:FS>{Monstruosa}<elif:NS>{Monstruoso}<elif:MP>{Monstruosos}<elif:FP>{Monstruosas}<elif:NP>{Monstruosos}",
+   "name_fr": "<if:MS>{Monstrueux}<elif:FS>{Monstrueuse}<elif:MP>{Monstrueux}<elif:FP>{Monstrueuses}",
+   "name_de": "<if:MS>{Monströser}<elif:FS>{Monströse}<elif:NS>{Monströses}<elif:MP>{Monströse}<elif:FP>{Monströse}<elif:NP>{Monströse}",
+   "name_ru": "<if:MS>{Монструозный}<elif:FS>{Монструозная}<elif:NS>{Монструозное}<elif:MP>{Монструозные}<elif:FP>{Монструозные}<elif:NP>{Монструозные}",
+   "name_ja": "怪物の",
+   "name_ko": "기괴한",
+   "name_th": "Monstrous",
+   "name_zh": "巨大的",
+   "affix": "prefix",
+   "level": 1,
+   "domain": 1,
+   "family": 6022,
+   "stats": [
+    [
+     "minions_are_gigantic_if_have_revived_recently",
+     1,
+     1
+    ]
+   ],
+   "spawn": [
+    [
+     "default",
+     0
+    ],
+    [
+     "belt",
+     0
+    ]
+   ],
+   "tags": [
+    "minion"
+   ]
+  },
+  {
+   "id": "GenesisTreeBeltDamageRemovedFromSpectresCrafted",
+   "name": "Underling's",
+   "name_es": "del subordinado",
+   "name_pt": "(Serviçal)",
+   "name_fr": "du Souffre-douleur",
+   "name_de": "Des Untergebenen",
+   "name_ru": "<if:MS>{Подданический}<elif:FS>{Подданическая}<elif:NS>{Подданическое}<elif:MP>{Подданические}<elif:FP>{Подданические}<elif:NP>{Подданические}",
+   "name_ja": "配下の",
+   "name_ko": "졸개의",
+   "name_th": "Underling's",
+   "name_zh": "僕從的",
+   "affix": "prefix",
+   "level": 1,
+   "domain": 1,
+   "family": 3587,
+   "stats": [
+    [
+     "damage_removed_from_spectres_before_life_or_es_%",
+     5,
+     5
+    ]
+   ],
+   "spawn": [
+    [
+     "default",
+     0
+    ],
+    [
+     "belt",
+     0
+    ]
+   ],
+   "tags": [
+    "minion"
+   ]
+  },
+  {
+   "id": "GenesisTreeBeltMinionReservationEfficiencyCrafted",
+   "name": "of Coherence",
+   "name_es": "de coherencia",
+   "name_pt": "da Coerência",
+   "name_fr": "de la Cohésion",
+   "name_de": "der Kohärenz",
+   "name_ru": "слаженности",
+   "name_ja": "結合の",
+   "name_ko": "- 일관성",
+   "name_th": "of Coherence",
+   "name_zh": "凝聚之",
+   "affix": "suffix",
+   "level": 1,
+   "domain": 1,
+   "family": 5817,
+   "stats": [
+    [
+     "reservation_efficiency_+%_of_minion_skills",
+     7,
+     10
+    ]
+   ],
+   "spawn": [
+    [
+     "default",
+     0
+    ],
+    [
+     "belt",
+     0
+    ]
+   ]
+  },
+  {
+   "id": "GenesisTreeBeltMinionMeleeSplashCrafted",
+   "name": "of Ravaging",
+   "name_es": "de saqueo",
+   "name_pt": "da Devastação",
+   "name_fr": "du Saccage",
+   "name_de": "des Verwüstens",
+   "name_ru": "опустошения",
+   "name_ja": "破壊の",
+   "name_ko": "- 유린",
+   "name_th": "of Ravaging",
+   "name_zh": "蹂躪之",
+   "affix": "suffix",
+   "level": 1,
+   "domain": 1,
+   "family": 6019,
+   "stats": [
+    [
+     "minion_melee_splash",
+     1,
+     1
+    ]
+   ],
+   "spawn": [
+    [
+     "default",
+     0
+    ],
+    [
+     "belt",
+     0
+    ]
+   ]
+  },
+  {
+   "id": "GenesisTreeBeltMinionDurationCrafted",
+   "name": "of Binding",
+   "name_es": "de vinculación",
+   "name_pt": "da Vinculação",
+   "name_fr": "de Liaison",
+   "name_de": "des Bindens",
+   "name_ru": "сплетения",
+   "name_ja": "束縛の",
+   "name_ko": "- 속박",
+   "name_th": "of Binding",
+   "name_zh": "束縛之",
+   "affix": "suffix",
+   "level": 1,
+   "domain": 1,
+   "family": 192,
+   "stats": [
+    [
+     "base_minion_duration_+%",
+     35,
+     49
+    ]
+   ],
+   "spawn": [
+    [
+     "default",
+     0
+    ],
+    [
+     "belt",
+     0
+    ]
+   ],
+   "tags": [
+    "minion"
+   ]
+  },
+  {
+   "id": "AlloyMaximumRunicWard1",
+   "name": "Verisium",
+   "name_es": "de verisium",
+   "name_pt": "Verísio",
+   "name_fr": "Vérisium",
+   "name_de": "<if:MS>{Verisiumbeschichteter}<elif:FS>{Verisiumbeschichtete}<elif:NS>{Verisiumbeschichtetes}<elif:MP>{Verisiumbeschichtete}<elif:FP>{Verisiumbeschichtete}<elif:NP>{Verisiumbeschichtete}",
+   "name_ru": "<if:MS>{Веризиевый}<elif:FS>{Веризиевая}<elif:NS>{Веризиевое}<elif:MP>{Веризиевые}<elif:FP>{Веризиевые}<elif:NP>{Веризиевые}",
+   "name_ja": "ヴェリシウムの",
+   "name_ko": "베리시움",
+   "name_th": "Verisium",
+   "name_zh": "維里西姆",
+   "affix": "prefix",
+   "level": 13,
+   "domain": 1,
+   "family": 5864,
+   "stats": [
+    [
+     "base_maximum_ward",
+     37,
+     49
+    ]
+   ],
+   "spawn": [
+    [
+     "default",
+     0
+    ]
+   ],
+   "tags": [
+    "runic_ward"
+   ]
+  },
+  {
+   "id": "AlloyRunicWardRechargeRate1",
+   "name": "Verisium",
+   "name_es": "de verisium",
+   "name_pt": "Verísio",
+   "name_fr": "Vérisium",
+   "name_de": "<if:MS>{Verisiumbeschichteter}<elif:FS>{Verisiumbeschichtete}<elif:NS>{Verisiumbeschichtetes}<elif:MP>{Verisiumbeschichtete}<elif:FP>{Verisiumbeschichtete}<elif:NP>{Verisiumbeschichtete}",
+   "name_ru": "<if:MS>{Веризиевый}<elif:FS>{Веризиевая}<elif:NS>{Веризиевое}<elif:MP>{Веризиевые}<elif:FP>{Веризиевые}<elif:NP>{Веризиевые}",
+   "name_ja": "ヴェリシウムの",
+   "name_ko": "베리시움",
+   "name_th": "Verisium",
+   "name_zh": "維里西姆",
+   "affix": "prefix",
+   "level": 13,
+   "domain": 1,
+   "family": 5968,
+   "stats": [
+    [
+     "ward_regeneration_rate_+%",
+     15,
+     20
+    ]
+   ],
+   "spawn": [
+    [
+     "default",
+     0
+    ]
+   ],
+   "tags": [
+    "runic_ward"
+   ]
+  },
+  {
+   "id": "AlloyMaximumRunicWardPercent1",
+   "name": "Verisium",
+   "name_es": "de verisium",
+   "name_pt": "Verísio",
+   "name_fr": "Vérisium",
+   "name_de": "<if:MS>{Verisiumbeschichteter}<elif:FS>{Verisiumbeschichtete}<elif:NS>{Verisiumbeschichtetes}<elif:MP>{Verisiumbeschichtete}<elif:FP>{Verisiumbeschichtete}<elif:NP>{Verisiumbeschichtete}",
+   "name_ru": "<if:MS>{Веризиевый}<elif:FS>{Веризиевая}<elif:NS>{Веризиевое}<elif:MP>{Веризиевые}<elif:FP>{Веризиевые}<elif:NP>{Веризиевые}",
+   "name_ja": "ヴェリシウムの",
+   "name_ko": "베리시움",
+   "name_th": "Verisium",
+   "name_zh": "維里西姆",
+   "affix": "prefix",
+   "level": 13,
+   "domain": 1,
+   "family": 5865,
+   "stats": [
+    [
+     "maximum_ward_+%",
+     6,
+     10
+    ]
+   ],
+   "spawn": [
+    [
+     "default",
+     0
+    ]
+   ],
+   "tags": [
+    "runic_ward"
+   ]
+  },
+  {
+   "id": "AlloyRunicWardOnBlock1",
+   "name": "of the Stars",
+   "name_es": "de las estrellas",
+   "name_pt": "das Estrelas",
+   "name_fr": "des Étoiles",
+   "name_de": "der Sterne",
+   "name_ru": "звёзд",
+   "name_ja": "星々の",
+   "name_ko": "- 별",
+   "name_th": "of the Stars",
+   "name_zh": "星辰之",
+   "affix": "suffix",
+   "level": 13,
+   "domain": 1,
+   "family": 2903,
+   "stats": [
+    [
+     "recover_X_ward_on_block",
+     10,
+     15
+    ]
+   ],
+   "spawn": [
+    [
+     "default",
+     0
+    ]
+   ]
+  },
+  {
+   "id": "AlloyDamageAsExtraFireWhileMissingRunicWard1",
+   "name": "Verisium",
+   "name_es": "de verisium",
+   "name_pt": "Verísio",
+   "name_fr": "Vérisium",
+   "name_de": "<if:MS>{Verisiumbeschichteter}<elif:FS>{Verisiumbeschichtete}<elif:NS>{Verisiumbeschichtetes}<elif:MP>{Verisiumbeschichtete}<elif:FP>{Verisiumbeschichtete}<elif:NP>{Verisiumbeschichtete}",
+   "name_ru": "<if:MS>{Веризиевый}<elif:FS>{Веризиевая}<elif:NS>{Веризиевое}<elif:MP>{Веризиевые}<elif:FP>{Веризиевые}<elif:NP>{Веризиевые}",
+   "name_ja": "ヴェリシウムの",
+   "name_ko": "베리시움",
+   "name_th": "Verisium",
+   "name_zh": "維里西姆",
+   "affix": "prefix",
+   "level": 25,
+   "domain": 1,
+   "family": 3,
+   "stats": [
+    [
+     "non_skill_base_all_damage_%_to_gain_as_fire_while_missing_ward",
+     21,
+     26
+    ]
+   ],
+   "spawn": [
+    [
+     "default",
+     0
+    ]
+   ],
+   "tags": [
+    "elemental_damage",
+    "damage",
+    "elemental",
+    "fire"
+   ]
+  },
+  {
+   "id": "AlloyDamageAsExtraFireTwoHandWhileMissingRunicWard1",
+   "name": "Verisium",
+   "name_es": "de verisium",
+   "name_pt": "Verísio",
+   "name_fr": "Vérisium",
+   "name_de": "<if:MS>{Verisiumbeschichteter}<elif:FS>{Verisiumbeschichtete}<elif:NS>{Verisiumbeschichtetes}<elif:MP>{Verisiumbeschichtete}<elif:FP>{Verisiumbeschichtete}<elif:NP>{Verisiumbeschichtete}",
+   "name_ru": "<if:MS>{Веризиевый}<elif:FS>{Веризиевая}<elif:NS>{Веризиевое}<elif:MP>{Веризиевые}<elif:FP>{Веризиевые}<elif:NP>{Веризиевые}",
+   "name_ja": "ヴェリシウムの",
+   "name_ko": "베리시움",
+   "name_th": "Verisium",
+   "name_zh": "維里西姆",
+   "affix": "prefix",
+   "level": 25,
+   "domain": 1,
+   "family": 3,
+   "stats": [
+    [
+     "non_skill_base_all_damage_%_to_gain_as_fire_while_missing_ward",
+     42,
+     52
+    ]
+   ],
+   "spawn": [
+    [
+     "default",
+     0
+    ]
+   ],
+   "tags": [
+    "elemental_damage",
+    "damage",
+    "elemental",
+    "fire"
+   ]
+  },
+  {
+   "id": "AlloyPuppetMasterChance1",
+   "name": "Verisium",
+   "name_es": "de verisium",
+   "name_pt": "Verísio",
+   "name_fr": "Vérisium",
+   "name_de": "<if:MS>{Verisiumbeschichteter}<elif:FS>{Verisiumbeschichtete}<elif:NS>{Verisiumbeschichtetes}<elif:MP>{Verisiumbeschichtete}<elif:FP>{Verisiumbeschichtete}<elif:NP>{Verisiumbeschichtete}",
+   "name_ru": "<if:MS>{Веризиевый}<elif:FS>{Веризиевая}<elif:NS>{Веризиевое}<elif:MP>{Веризиевые}<elif:FP>{Веризиевые}<elif:NP>{Веризиевые}",
+   "name_ja": "ヴェリシウムの",
+   "name_ko": "베리시움",
+   "name_th": "Verisium",
+   "name_zh": "維里西姆",
+   "affix": "prefix",
+   "level": 25,
+   "domain": 1,
+   "family": 5967,
+   "stats": [
+    [
+     "surpassing_chance_%_to_gain_1_puppeteer_stack_on_using_command_skill",
+     30,
+     50
+    ]
+   ],
+   "spawn": [
+    [
+     "default",
+     0
+    ]
+   ],
+   "tags": [
+    "minion"
+   ]
+  },
+  {
+   "id": "AlloyAttackSpeedIfMissingWardRecently1",
+   "name": "of the Stars",
+   "name_es": "de las estrellas",
+   "name_pt": "das Estrelas",
+   "name_fr": "des Étoiles",
+   "name_de": "der Sterne",
+   "name_ru": "звёзд",
+   "name_ja": "星々の",
+   "name_ko": "- 별",
+   "name_th": "of the Stars",
+   "name_zh": "星辰之",
+   "affix": "suffix",
+   "level": 25,
+   "domain": 1,
+   "family": 38,
+   "stats": [
+    [
+     "attack_speed_+%_while_missing_ward",
+     10,
+     15
+    ]
+   ],
+   "spawn": [
+    [
+     "default",
+     0
+    ]
+   ]
+  },
+  {
+   "id": "AlloyRecoverRunicWardOnCharmUse1",
+   "name": "Verisium",
+   "name_es": "de verisium",
+   "name_pt": "Verísio",
+   "name_fr": "Vérisium",
+   "name_de": "<if:MS>{Verisiumbeschichteter}<elif:FS>{Verisiumbeschichtete}<elif:NS>{Verisiumbeschichtetes}<elif:MP>{Verisiumbeschichtete}<elif:FP>{Verisiumbeschichtete}<elif:NP>{Verisiumbeschichtete}",
+   "name_ru": "<if:MS>{Веризиевый}<elif:FS>{Веризиевая}<elif:NS>{Веризиевое}<elif:MP>{Веризиевые}<elif:FP>{Веризиевые}<elif:NP>{Веризиевые}",
+   "name_ja": "ヴェリシウムの",
+   "name_ko": "베리시움",
+   "name_th": "Verisium",
+   "name_zh": "維里西姆",
+   "affix": "prefix",
+   "level": 25,
+   "domain": 1,
+   "family": 5867,
+   "stats": [
+    [
+     "recover_X_ward_on_charm_use",
+     32,
+     45
+    ]
+   ],
+   "spawn": [
+    [
+     "default",
+     0
+    ]
+   ]
+  },
+  {
+   "id": "AlloyLocalWardIncreasePercent1",
+   "name": "Verisium",
+   "name_es": "de verisium",
+   "name_pt": "Verísio",
+   "name_fr": "Vérisium",
+   "name_de": "<if:MS>{Verisiumbeschichteter}<elif:FS>{Verisiumbeschichtete}<elif:NS>{Verisiumbeschichtetes}<elif:MP>{Verisiumbeschichtete}<elif:FP>{Verisiumbeschichtete}<elif:NP>{Verisiumbeschichtete}",
+   "name_ru": "<if:MS>{Веризиевый}<elif:FS>{Веризиевая}<elif:NS>{Веризиевое}<elif:MP>{Веризиевые}<elif:FP>{Веризиевые}<elif:NP>{Веризиевые}",
+   "name_ja": "ヴェリシウムの",
+   "name_ko": "베리시움",
+   "name_th": "Verisium",
+   "name_zh": "維里西姆",
+   "affix": "prefix",
+   "level": 25,
+   "domain": 1,
+   "family": 5866,
+   "stats": [
+    [
+     "local_ward_+%",
+     24,
+     30
+    ]
+   ],
+   "spawn": [
+    [
+     "default",
+     0
+    ]
+   ]
+  },
+  {
+   "id": "AlloyMaximumRunicWardWeapon1",
+   "name": "of the Stars",
+   "name_es": "de las estrellas",
+   "name_pt": "das Estrelas",
+   "name_fr": "des Étoiles",
+   "name_de": "der Sterne",
+   "name_ru": "звёзд",
+   "name_ja": "星々の",
+   "name_ko": "- 별",
+   "name_th": "of the Stars",
+   "name_zh": "星辰之",
+   "affix": "suffix",
+   "level": 25,
+   "domain": 1,
+   "family": 5864,
+   "stats": [
+    [
+     "base_maximum_ward",
+     51,
+     74
+    ]
+   ],
+   "spawn": [
+    [
+     "default",
+     0
+    ]
+   ],
+   "tags": [
+    "runic_ward"
+   ]
+  },
+  {
+   "id": "AlloyRemnantPickupRange1",
+   "name": "of the Stars",
+   "name_es": "de las estrellas",
+   "name_pt": "das Estrelas",
+   "name_fr": "des Étoiles",
+   "name_de": "der Sterne",
+   "name_ru": "звёзд",
+   "name_ja": "星々の",
+   "name_ko": "- 별",
+   "name_th": "of the Stars",
+   "name_zh": "星辰之",
+   "affix": "suffix",
+   "level": 25,
+   "domain": 1,
+   "family": 5549,
+   "stats": [
+    [
+     "remnant_pickup_range_+%",
+     35,
+     50
+    ]
+   ],
+   "spawn": [
+    [
+     "default",
+     0
+    ]
+   ]
+  },
+  {
+   "id": "AlloyPresenceAreaOfEffect1",
+   "name": "of the Stars",
+   "name_es": "de las estrellas",
+   "name_pt": "das Estrelas",
+   "name_fr": "des Étoiles",
+   "name_de": "der Sterne",
+   "name_ru": "звёзд",
+   "name_ja": "星々の",
+   "name_ko": "- 별",
+   "name_th": "of the Stars",
+   "name_zh": "星辰之",
+   "affix": "suffix",
+   "level": 25,
+   "domain": 1,
+   "family": 5400,
+   "stats": [
+    [
+     "presence_area_+%",
+     35,
+     50
+    ]
+   ],
+   "spawn": [
+    [
+     "default",
+     0
+    ]
+   ],
+   "tags": [
+    "aura"
+   ]
+  },
+  {
+   "id": "AlloyManaCostEfficiency1",
+   "name": "Verisium",
+   "name_es": "de verisium",
+   "name_pt": "Verísio",
+   "name_fr": "Vérisium",
+   "name_de": "<if:MS>{Verisiumbeschichteter}<elif:FS>{Verisiumbeschichtete}<elif:NS>{Verisiumbeschichtetes}<elif:MP>{Verisiumbeschichtete}<elif:FP>{Verisiumbeschichtete}<elif:NP>{Verisiumbeschichtete}",
+   "name_ru": "<if:MS>{Веризиевый}<elif:FS>{Веризиевая}<elif:NS>{Веризиевое}<elif:MP>{Веризиевые}<elif:FP>{Веризиевые}<elif:NP>{Веризиевые}",
+   "name_ja": "ヴェリシウムの",
+   "name_ko": "베리시움",
+   "name_th": "Verisium",
+   "name_zh": "維里西姆",
+   "affix": "prefix",
+   "level": 25,
+   "domain": 1,
+   "family": 181,
+   "stats": [
+    [
+     "base_mana_cost_efficiency_+%",
+     18,
+     29
+    ]
+   ],
+   "spawn": [
+    [
+     "default",
+     0
+    ]
+   ],
+   "tags": [
+    "resource",
+    "mana"
+   ]
+  },
+  {
+   "id": "AlloyTemporaryMinionSkillLimit1",
+   "name": "of the Stars",
+   "name_es": "de las estrellas",
+   "name_pt": "das Estrelas",
+   "name_fr": "des Étoiles",
+   "name_de": "der Sterne",
+   "name_ru": "звёзд",
+   "name_ja": "星々の",
+   "name_ko": "- 별",
+   "name_th": "of the Stars",
+   "name_zh": "星辰之",
+   "affix": "suffix",
+   "level": 25,
+   "domain": 1,
+   "family": 5819,
+   "stats": [
+    [
+     "temporary_minion_limit_+",
+     1,
+     2
+    ]
+   ],
+   "spawn": [
+    [
+     "default",
+     0
+    ]
+   ],
+   "tags": [
+    "minion"
+   ]
+  },
+  {
+   "id": "AlloyCastSpeedGloves1",
+   "name": "of the Stars",
+   "name_es": "de las estrellas",
+   "name_pt": "das Estrelas",
+   "name_fr": "des Étoiles",
+   "name_de": "der Sterne",
+   "name_ru": "звёзд",
+   "name_ja": "星々の",
+   "name_ko": "- 별",
+   "name_th": "of the Stars",
+   "name_zh": "星辰之",
+   "affix": "suffix",
+   "level": 45,
+   "domain": 1,
+   "family": 36,
+   "stats": [
+    [
+     "base_cast_speed_+%",
+     9,
+     12
+    ]
+   ],
+   "spawn": [
+    [
+     "default",
+     0
+    ]
+   ],
+   "tags": [
+    "caster_speed",
+    "caster",
+    "speed"
+   ]
+  },
+  {
+   "id": "AlloyAttackSpeedRing1",
+   "name": "of the Stars",
+   "name_es": "de las estrellas",
+   "name_pt": "das Estrelas",
+   "name_fr": "des Étoiles",
+   "name_de": "der Sterne",
+   "name_ru": "звёзд",
+   "name_ja": "星々の",
+   "name_ko": "- 별",
+   "name_th": "of the Stars",
+   "name_zh": "星辰之",
+   "affix": "suffix",
+   "level": 45,
+   "domain": 1,
+   "family": 36,
+   "stats": [
+    [
+     "attack_speed_+%",
+     7,
+     9
+    ]
+   ],
+   "spawn": [
+    [
+     "default",
+     0
+    ]
+   ],
+   "tags": [
+    "attack",
+    "speed"
+   ]
+  },
+  {
+   "id": "AlloyFlaskChargesPerSecond1",
+   "name": "of the Stars",
+   "name_es": "de las estrellas",
+   "name_pt": "das Estrelas",
+   "name_fr": "des Étoiles",
+   "name_de": "der Sterne",
+   "name_ru": "звёзд",
+   "name_ja": "星々の",
+   "name_ko": "- 별",
+   "name_th": "of the Stars",
+   "name_zh": "星辰之",
+   "affix": "suffix",
+   "level": 45,
+   "domain": 1,
+   "family": 5435,
+   "stats": [
+    [
+     "generate_x_charges_for_any_flask_per_minute",
+     45,
+     60
+    ]
+   ],
+   "spawn": [
+    [
+     "default",
+     0
+    ]
+   ]
+  },
+  {
+   "id": "AlloyTotemPlacementSpeed1",
+   "name": "of the Stars",
+   "name_es": "de las estrellas",
+   "name_pt": "das Estrelas",
+   "name_fr": "des Étoiles",
+   "name_de": "der Sterne",
+   "name_ru": "звёзд",
+   "name_ja": "星々の",
+   "name_ko": "- 별",
+   "name_th": "of the Stars",
+   "name_zh": "星辰之",
+   "affix": "suffix",
+   "level": 45,
+   "domain": 1,
+   "family": 1551,
+   "stats": [
+    [
+     "summon_totem_cast_speed_+%",
+     30,
+     49
+    ]
+   ],
+   "spawn": [
+    [
+     "default",
+     0
+    ]
+   ],
+   "tags": [
+    "speed"
+   ]
+  },
+  {
+   "id": "AlloyReducedSlowPotency1",
+   "name": "of the Stars",
+   "name_es": "de las estrellas",
+   "name_pt": "das Estrelas",
+   "name_fr": "des Étoiles",
+   "name_de": "der Sterne",
+   "name_ru": "звёзд",
+   "name_ja": "星々の",
+   "name_ko": "- 별",
+   "name_th": "of the Stars",
+   "name_zh": "星辰之",
+   "affix": "suffix",
+   "level": 45,
+   "domain": 1,
+   "family": 5439,
+   "stats": [
+    [
+     "base_slow_potency_+%",
+     -30,
+     -15
+    ]
+   ],
+   "spawn": [
+    [
+     "default",
+     0
+    ]
+   ]
+  },
+  {
+   "id": "AlloySkillEffectDuration1",
+   "name": "of the Stars",
+   "name_es": "de las estrellas",
+   "name_pt": "das Estrelas",
+   "name_fr": "des Étoiles",
+   "name_de": "der Sterne",
+   "name_ru": "звёзд",
+   "name_ja": "星々の",
+   "name_ko": "- 별",
+   "name_th": "of the Stars",
+   "name_zh": "星辰之",
+   "affix": "suffix",
+   "level": 45,
+   "domain": 1,
+   "family": 573,
+   "stats": [
+    [
+     "skill_effect_duration_+%",
+     15,
+     19
+    ]
+   ],
+   "spawn": [
+    [
+     "default",
+     0
+    ]
+   ]
+  },
+  {
+   "id": "AlloyDamagingAilmentDuration1",
+   "name": "of the Stars",
+   "name_es": "de las estrellas",
+   "name_pt": "das Estrelas",
+   "name_fr": "des Étoiles",
+   "name_de": "der Sterne",
+   "name_ru": "звёзд",
+   "name_ja": "星々の",
+   "name_ko": "- 별",
+   "name_th": "of the Stars",
+   "name_zh": "星辰之",
+   "affix": "suffix",
+   "level": 45,
+   "domain": 1,
+   "family": 5570,
+   "stats": [
+    [
+     "damaging_ailment_duration_+%",
+     20,
+     25
+    ]
+   ],
+   "spawn": [
+    [
+     "default",
+     0
+    ]
+   ],
+   "tags": [
+    "ailment"
+   ]
+  },
+  {
+   "id": "AlloyArchonDuration1",
+   "name": "of the Stars",
+   "name_es": "de las estrellas",
+   "name_pt": "das Estrelas",
+   "name_fr": "des Étoiles",
+   "name_de": "der Sterne",
+   "name_ru": "звёзд",
+   "name_ja": "星々の",
+   "name_ko": "- 별",
+   "name_th": "of the Stars",
+   "name_zh": "星辰之",
+   "affix": "suffix",
+   "level": 45,
+   "domain": 1,
+   "family": 154,
+   "stats": [
+    [
+     "archon_duration_+%",
+     35,
+     42
+    ]
+   ],
+   "spawn": [
+    [
+     "default",
+     0
+    ]
+   ]
+  },
+  {
+   "id": "AlloyElementalPenetration1",
+   "name": "of the Stars",
+   "name_es": "de las estrellas",
+   "name_pt": "das Estrelas",
+   "name_fr": "des Étoiles",
+   "name_de": "der Sterne",
+   "name_ru": "звёзд",
+   "name_ja": "星々の",
+   "name_ko": "- 별",
+   "name_th": "of the Stars",
+   "name_zh": "星辰之",
+   "affix": "prefix",
+   "level": 45,
+   "domain": 1,
+   "family": 1350,
+   "stats": [
+    [
+     "reduce_enemy_elemental_resistance_%",
+     9,
+     15
+    ]
+   ],
+   "spawn": [
+    [
+     "default",
+     0
+    ]
+   ],
+   "tags": [
+    "elemental_damage",
+    "damage",
+    "elemental"
+   ]
+  },
+  {
+   "id": "AlloyAilmentMagnitude1",
+   "name": "of the Stars",
+   "name_es": "de las estrellas",
+   "name_pt": "das Estrelas",
+   "name_fr": "des Étoiles",
+   "name_de": "der Sterne",
+   "name_ru": "звёзд",
+   "name_ja": "星々の",
+   "name_ko": "- 별",
+   "name_th": "of the Stars",
+   "name_zh": "星辰之",
+   "affix": "suffix",
+   "level": 45,
+   "domain": 1,
+   "family": 5546,
+   "stats": [
+    [
+     "ailment_effect_+%",
+     20,
+     30
+    ]
+   ],
+   "spawn": [
+    [
+     "default",
+     0
+    ]
+   ],
+   "tags": [
+    "damage",
+    "ailment"
+   ]
+  },
+  {
+   "id": "AlloyExposureEffect1",
+   "name": "of the Stars",
+   "name_es": "de las estrellas",
+   "name_pt": "das Estrelas",
+   "name_fr": "des Étoiles",
+   "name_de": "der Sterne",
+   "name_ru": "звёзд",
+   "name_ja": "星々の",
+   "name_ko": "- 별",
+   "name_th": "of the Stars",
+   "name_zh": "星辰之",
+   "affix": "suffix",
+   "level": 45,
+   "domain": 1,
+   "family": 3651,
+   "stats": [
+    [
+     "exposure_effect_+%",
+     40,
+     50
+    ]
+   ],
+   "spawn": [
+    [
+     "default",
+     0
+    ]
+   ],
+   "tags": [
+    "elemental",
+    "fire",
+    "cold",
+    "lightning"
+   ]
+  },
+  {
+   "id": "AlloyMinionDamagingAilmentMagnitude1",
+   "name": "of the Stars",
+   "name_es": "de las estrellas",
+   "name_pt": "das Estrelas",
+   "name_fr": "des Étoiles",
+   "name_de": "der Sterne",
+   "name_ru": "звёзд",
+   "name_ja": "星々の",
+   "name_ko": "- 별",
+   "name_th": "of the Stars",
+   "name_zh": "星辰之",
+   "affix": "suffix",
+   "level": 45,
+   "domain": 1,
+   "family": 5965,
+   "stats": [
+    [
+     "minion_base_damaging_ailment_effect_+%",
+     40,
+     49
+    ]
+   ],
+   "spawn": [
+    [
+     "default",
+     0
+    ]
+   ],
+   "tags": [
+    "minion"
+   ]
+  },
+  {
+   "id": "AlloySpellAreaOfEffect1",
+   "name": "of the Stars",
+   "name_es": "de las estrellas",
+   "name_pt": "das Estrelas",
+   "name_fr": "des Étoiles",
+   "name_de": "der Sterne",
+   "name_ru": "звёзд",
+   "name_ja": "星々の",
+   "name_ko": "- 별",
+   "name_th": "of the Stars",
+   "name_zh": "星辰之",
+   "affix": "suffix",
+   "level": 45,
+   "domain": 1,
+   "family": 5693,
+   "stats": [
+    [
+     "spell_area_of_effect_+%",
+     10,
+     15
+    ]
+   ],
+   "spawn": [
+    [
+     "default",
+     0
+    ]
+   ],
+   "tags": [
+    "caster"
+   ]
+  },
+  {
+   "id": "AlloyAttackAreaOfEffect1",
+   "name": "of the Stars",
+   "name_es": "de las estrellas",
+   "name_pt": "das Estrelas",
+   "name_fr": "des Étoiles",
+   "name_de": "der Sterne",
+   "name_ru": "звёзд",
+   "name_ja": "星々の",
+   "name_ko": "- 별",
+   "name_th": "of the Stars",
+   "name_zh": "星辰之",
+   "affix": "suffix",
+   "level": 45,
+   "domain": 1,
+   "family": 2188,
+   "stats": [
+    [
+     "attack_area_of_effect_+%",
+     10,
+     15
+    ]
+   ],
+   "spawn": [
+    [
+     "default",
+     0
+    ]
+   ],
+   "tags": [
+    "attack"
+   ]
+  },
+  {
+   "id": "AlloySpiritOnBoots1",
+   "name": "of the Stars",
+   "name_es": "de las estrellas",
+   "name_pt": "das Estrelas",
+   "name_fr": "des Étoiles",
+   "name_de": "der Sterne",
+   "name_ru": "звёзд",
+   "name_ja": "星々の",
+   "name_ko": "- 별",
+   "name_th": "of the Stars",
+   "name_zh": "星辰之",
+   "affix": "suffix",
+   "level": 45,
+   "domain": 1,
+   "family": 58,
+   "stats": [
+    [
+     "base_spirit_from_equipment",
+     10,
+     15
+    ]
+   ],
+   "spawn": [
+    [
+     "default",
+     0
+    ]
+   ]
+  },
+  {
+   "id": "AlloyChanceToChain1",
+   "name": "of the Stars",
+   "name_es": "de las estrellas",
+   "name_pt": "das Estrelas",
+   "name_fr": "des Étoiles",
+   "name_de": "der Sterne",
+   "name_ru": "звёзд",
+   "name_ja": "星々の",
+   "name_ko": "- 별",
+   "name_th": "of the Stars",
+   "name_zh": "星辰之",
+   "affix": "suffix",
+   "level": 45,
+   "domain": 1,
+   "family": 1132,
+   "stats": [
+    [
+     "local_additional_attack_chain_chance_%",
+     25,
+     35
+    ]
+   ],
+   "spawn": [
+    [
+     "default",
+     0
+    ]
+   ]
+  },
+  {
+   "id": "AlloyMaximumElementalInfusions1",
+   "name": "of the Stars",
+   "name_es": "de las estrellas",
+   "name_pt": "das Estrelas",
+   "name_fr": "des Étoiles",
+   "name_de": "der Sterne",
+   "name_ru": "звёзд",
+   "name_ja": "星々の",
+   "name_ko": "- 별",
+   "name_th": "of the Stars",
+   "name_zh": "星辰之",
+   "affix": "suffix",
+   "level": 45,
+   "domain": 1,
+   "family": 5429,
+   "stats": [
+    [
+     "additional_maximum_infusion_stacks",
+     1,
+     1
+    ]
+   ],
+   "spawn": [
+    [
+     "default",
+     0
+    ]
+   ],
+   "tags": [
+    "elemental"
+   ]
+  },
+  {
+   "id": "AlloyEffectOfSocketedAugments1",
+   "name": "of the Stars",
+   "name_es": "de las estrellas",
+   "name_pt": "das Estrelas",
+   "name_fr": "des Étoiles",
+   "name_de": "der Sterne",
+   "name_ru": "звёзд",
+   "name_ja": "星々の",
+   "name_ko": "- 별",
+   "name_th": "of the Stars",
+   "name_zh": "星辰之",
+   "affix": "suffix",
+   "level": 65,
+   "domain": 1,
+   "family": 3894,
+   "stats": [
+    [
+     "local_socketed_items_effect_+%",
+     20,
+     30
+    ]
+   ],
+   "spawn": [
+    [
+     "default",
+     0
+    ]
+   ]
+  },
+  {
+   "id": "AlloyEffectOfResistanceMods1",
+   "name": "Verisium",
+   "name_es": "de verisium",
+   "name_pt": "Verísio",
+   "name_fr": "Vérisium",
+   "name_de": "<if:MS>{Verisiumbeschichteter}<elif:FS>{Verisiumbeschichtete}<elif:NS>{Verisiumbeschichtetes}<elif:MP>{Verisiumbeschichtete}<elif:FP>{Verisiumbeschichtete}<elif:NP>{Verisiumbeschichtete}",
+   "name_ru": "<if:MS>{Веризиевый}<elif:FS>{Веризиевая}<elif:NS>{Веризиевое}<elif:MP>{Веризиевые}<elif:FP>{Веризиевые}<elif:NP>{Веризиевые}",
+   "name_ja": "ヴェリシウムの",
+   "name_ko": "베리시움",
+   "name_th": "Verisium",
+   "name_zh": "維里西姆",
+   "affix": "prefix",
+   "level": 65,
+   "domain": 1,
+   "family": 3976,
+   "stats": [
+    [
+     "heist_enchantment_resistance_mod_effect_+%",
+     20,
+     30
+    ]
+   ],
+   "spawn": [
+    [
+     "default",
+     0
+    ]
+   ]
+  },
+  {
+   "id": "AlloySpellLevelManaHybrid1",
+   "name": "Verisium",
+   "name_es": "de verisium",
+   "name_pt": "Verísio",
+   "name_fr": "Vérisium",
+   "name_de": "<if:MS>{Verisiumbeschichteter}<elif:FS>{Verisiumbeschichtete}<elif:NS>{Verisiumbeschichtetes}<elif:MP>{Verisiumbeschichtete}<elif:FP>{Verisiumbeschichtete}<elif:NP>{Verisiumbeschichtete}",
+   "name_ru": "<if:MS>{Веризиевый}<elif:FS>{Веризиевая}<elif:NS>{Веризиевое}<elif:MP>{Веризиевые}<elif:FP>{Веризиевые}<elif:NP>{Веризиевые}",
+   "name_ja": "ヴェリシウムの",
+   "name_ko": "베리시움",
+   "name_th": "Verisium",
+   "name_zh": "維里西姆",
+   "affix": "prefix",
+   "level": 65,
+   "domain": 1,
+   "family": 1,
+   "stats": [
+    [
+     "base_maximum_mana",
+     142,
+     188
+    ],
+    [
+     "spell_skill_gem_level_+",
+     1,
+     1
+    ]
+   ],
+   "spawn": [
+    [
+     "default",
+     0
+    ]
+   ],
+   "tags": [
+    "resource",
+    "mana"
+   ]
+  },
+  {
+   "id": "AlloyAccuracyAttackSpeedHybrid1",
+   "name": "Verisium",
+   "name_es": "de verisium",
+   "name_pt": "Verísio",
+   "name_fr": "Vérisium",
+   "name_de": "<if:MS>{Verisiumbeschichteter}<elif:FS>{Verisiumbeschichtete}<elif:NS>{Verisiumbeschichtetes}<elif:MP>{Verisiumbeschichtete}<elif:FP>{Verisiumbeschichtete}<elif:NP>{Verisiumbeschichtete}",
+   "name_ru": "<if:MS>{Веризиевый}<elif:FS>{Веризиевая}<elif:NS>{Веризиевое}<elif:MP>{Веризиевые}<elif:FP>{Веризиевые}<elif:NP>{Веризиевые}",
+   "name_ja": "ヴェリシウムの",
+   "name_ko": "베리시움",
+   "name_th": "Verisium",
+   "name_zh": "維里西姆",
+   "affix": "prefix",
+   "level": 65,
+   "domain": 1,
+   "family": 39,
+   "stats": [
+    [
+     "accuracy_rating",
+     327,
+     427
+    ],
+    [
+     "local_attack_speed_+%",
+     5,
+     8
+    ]
+   ],
+   "spawn": [
+    [
+     "default",
+     0
+    ]
+   ],
+   "tags": [
+    "attack",
+    "speed"
+   ]
+  },
+  {
+   "id": "AlloyCastSpeedDamageAsExtraColdHybrid1",
+   "name": "of the Stars",
+   "name_es": "de las estrellas",
+   "name_pt": "das Estrelas",
+   "name_fr": "des Étoiles",
+   "name_de": "der Sterne",
+   "name_ru": "звёзд",
+   "name_ja": "星々の",
+   "name_ko": "- 별",
+   "name_th": "of the Stars",
+   "name_zh": "星辰之",
+   "affix": "suffix",
+   "level": 65,
+   "domain": 1,
+   "family": 36,
+   "stats": [
+    [
+     "base_cast_speed_+%",
+     39,
+     47
+    ],
+    [
+     "non_skill_base_elemental_damage_%_to_gain_as_cold",
+     11,
+     16
+    ]
+   ],
+   "spawn": [
+    [
+     "default",
+     0
+    ]
+   ]
+  },
+  {
+   "id": "AlloyCastSpeedDamageAsExtraColdHybridOneHand1",
+   "name": "of the Stars",
+   "name_es": "de las estrellas",
+   "name_pt": "das Estrelas",
+   "name_fr": "des Étoiles",
+   "name_de": "der Sterne",
+   "name_ru": "звёзд",
+   "name_ja": "星々の",
+   "name_ko": "- 별",
+   "name_th": "of the Stars",
+   "name_zh": "星辰之",
+   "affix": "suffix",
+   "level": 65,
+   "domain": 1,
+   "family": 36,
+   "stats": [
+    [
+     "base_cast_speed_+%",
+     26,
+     31
+    ],
+    [
+     "non_skill_base_elemental_damage_%_to_gain_as_cold",
+     7,
+     11
+    ]
+   ],
+   "spawn": [
+    [
+     "default",
+     0
+    ]
+   ]
+  },
+  {
+   "id": "AlloyAttributeIncreasedLocalPhysicalDamageHybrid1",
+   "name": "of the Stars",
+   "name_es": "de las estrellas",
+   "name_pt": "das Estrelas",
+   "name_fr": "des Étoiles",
+   "name_de": "der Sterne",
+   "name_ru": "звёзд",
+   "name_ja": "星々の",
+   "name_ko": "- 별",
+   "name_th": "of the Stars",
+   "name_zh": "星辰之",
+   "affix": "suffix",
+   "level": 65,
+   "domain": 1,
+   "family": 147,
+   "stats": [
+    [
+     "base_all_attributes",
+     7,
+     10
+    ],
+    [
+     "local_physical_damage_+%",
+     15,
+     20
+    ]
+   ],
+   "spawn": [
+    [
+     "default",
+     0
+    ]
+   ]
+  },
+  {
+   "id": "AlloyNaturesArchon1",
+   "name": "of the Stars",
+   "name_es": "de las estrellas",
+   "name_pt": "das Estrelas",
+   "name_fr": "des Étoiles",
+   "name_de": "der Sterne",
+   "name_ru": "звёзд",
+   "name_ja": "星々の",
+   "name_ko": "- 별",
+   "name_th": "of the Stars",
+   "name_zh": "星辰之",
+   "affix": "suffix",
+   "level": 65,
+   "domain": 1,
+   "family": 6028,
+   "stats": [
+    [
+     "chance_%_to_gain_archon_of_nature_on_overgrowing_plant",
+     25,
+     50
+    ]
+   ],
+   "spawn": [
+    [
+     "default",
+     0
+    ]
+   ]
+  },
+  {
+   "id": "AlloyElementalSkillLimit1",
+   "name": "of the Stars",
+   "name_es": "de las estrellas",
+   "name_pt": "das Estrelas",
+   "name_fr": "des Étoiles",
+   "name_de": "der Sterne",
+   "name_ru": "звёзд",
+   "name_ja": "星々の",
+   "name_ko": "- 별",
+   "name_th": "of the Stars",
+   "name_zh": "星辰之",
+   "affix": "suffix",
+   "level": 65,
+   "domain": 1,
+   "family": 6029,
+   "stats": [
+    [
+     "elemental_skill_limit_+",
+     1,
+     1
+    ]
+   ],
+   "spawn": [
+    [
+     "default",
+     0
+    ]
+   ],
+   "tags": [
+    "elemental"
+   ]
+  },
+  {
+   "id": "AlloyRetainGlory1",
+   "name": "of the Stars",
+   "name_es": "de las estrellas",
+   "name_pt": "das Estrelas",
+   "name_fr": "des Étoiles",
+   "name_de": "der Sterne",
+   "name_ru": "звёзд",
+   "name_ja": "星々の",
+   "name_ko": "- 별",
+   "name_th": "of the Stars",
+   "name_zh": "星辰之",
+   "affix": "suffix",
+   "level": 65,
+   "domain": 1,
+   "family": 5679,
+   "stats": [
+    [
+     "chance_to_retain_40%_of_glory_on_use_%",
+     60,
+     75
+    ]
+   ],
+   "spawn": [
+    [
+     "default",
+     0
+    ]
+   ]
+  },
+  {
+   "id": "AlloyBellLimit1",
+   "name": "of the Stars",
+   "name_es": "de las estrellas",
+   "name_pt": "das Estrelas",
+   "name_fr": "des Étoiles",
+   "name_de": "der Sterne",
+   "name_ru": "звёзд",
+   "name_ja": "星々の",
+   "name_ko": "- 별",
+   "name_th": "of the Stars",
+   "name_zh": "星辰之",
+   "affix": "suffix",
+   "level": 65,
+   "domain": 1,
+   "family": 6025,
+   "stats": [
+    [
+     "bell_hit_limit",
+     4,
+     5
+    ]
+   ],
+   "spawn": [
+    [
+     "default",
+     0
+    ]
+   ],
+   "tags": [
+    "attack"
+   ]
+  },
+  {
+   "id": "AlloyPuppeteerStacks1",
+   "name": "of the Stars",
+   "name_es": "de las estrellas",
+   "name_pt": "das Estrelas",
+   "name_fr": "des Étoiles",
+   "name_de": "der Sterne",
+   "name_ru": "звёзд",
+   "name_ja": "星々の",
+   "name_ko": "- 별",
+   "name_th": "of the Stars",
+   "name_zh": "星辰之",
+   "affix": "suffix",
+   "level": 65,
+   "domain": 1,
+   "family": 6026,
+   "stats": [
+    [
+     "max_puppet_master_stacks_+",
+     4,
+     5
+    ]
+   ],
+   "spawn": [
+    [
+     "default",
+     0
+    ]
+   ],
+   "tags": [
+    "minion"
+   ]
+  },
+  {
+   "id": "AlloyMeleeStrikeRange1",
+   "name": "of the Stars",
+   "name_es": "de las estrellas",
+   "name_pt": "das Estrelas",
+   "name_fr": "des Étoiles",
+   "name_de": "der Sterne",
+   "name_ru": "звёзд",
+   "name_ja": "星々の",
+   "name_ko": "- 별",
+   "name_th": "of the Stars",
+   "name_zh": "星辰之",
+   "affix": "suffix",
+   "level": 65,
+   "domain": 1,
+   "family": 663,
+   "stats": [
+    [
+     "local_weapon_range_+",
+     8,
+     10
+    ]
+   ],
+   "spawn": [
+    [
+     "default",
+     0
+    ]
+   ],
+   "tags": [
+    "attack"
+   ]
+  },
+  {
+   "id": "AlloyBallistaLimit1",
+   "name": "of the Stars",
+   "name_es": "de las estrellas",
+   "name_pt": "das Estrelas",
+   "name_fr": "des Étoiles",
+   "name_de": "der Sterne",
+   "name_ru": "звёзд",
+   "name_ja": "星々の",
+   "name_ko": "- 별",
+   "name_th": "of the Stars",
+   "name_zh": "星辰之",
+   "affix": "suffix",
+   "level": 65,
+   "domain": 1,
+   "family": 5376,
+   "stats": [
+    [
+     "additional_ballista_totems_allowed",
+     2,
+     2
+    ]
+   ],
+   "spawn": [
+    [
+     "default",
+     0
+    ]
+   ]
+  },
+  {
+   "id": "AlloyLightningDamageIgnites1",
+   "name": "of the Stars",
+   "name_es": "de las estrellas",
+   "name_pt": "das Estrelas",
+   "name_fr": "des Étoiles",
+   "name_de": "der Sterne",
+   "name_ru": "звёзд",
+   "name_ja": "星々の",
+   "name_ko": "- 별",
+   "name_th": "of the Stars",
+   "name_zh": "星辰之",
+   "affix": "suffix",
+   "level": 65,
+   "domain": 1,
+   "family": 3041,
+   "stats": [
+    [
+     "lightning_damage_can_ignite",
+     1,
+     1
+    ]
+   ],
+   "spawn": [
+    [
+     "default",
+     0
+    ]
+   ],
+   "tags": [
+    "elemental",
+    "fire",
+    "ailment"
+   ]
+  },
+  {
+   "id": "AlloyMarkEffect",
+   "name": "of the Stars",
+   "name_es": "de las estrellas",
+   "name_pt": "das Estrelas",
+   "name_fr": "des Étoiles",
+   "name_de": "der Sterne",
+   "name_ru": "звёзд",
+   "name_ja": "星々の",
+   "name_ko": "- 별",
+   "name_th": "of the Stars",
+   "name_zh": "星辰之",
+   "affix": "suffix",
+   "level": 65,
+   "domain": 1,
+   "family": 1460,
+   "stats": [
+    [
+     "mark_effect_+%",
+     40,
+     50
+    ]
+   ],
+   "spawn": [
+    [
+     "default",
+     0
+    ]
+   ]
   },
   {
    "id": "HandWrapsEssenceLightningRecoupLife1",

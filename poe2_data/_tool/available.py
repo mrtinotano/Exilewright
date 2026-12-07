@@ -977,7 +977,13 @@ for fam_i, fam in enumerate(load('ModFamily')):
     if fam['Id'] in FORM_FAMILIES:
         mod_forms.append([{'id': m['Id'], 'stats': [[stats[m[f'Stat{k}']]['Id'], *m[f'Stat{k}Value']] for k in range(1, 9) if m[f'Stat{k}'] is not None]}
                           for m in mods if m['GenerationType'] == 3 and fam_i in m['Families']])
-emotion_mods = {v for r in load('LiquidEmotionOutcomes') for k, v in r.items() if k.endswith(('Prefix', 'Suffix')) and v is not None}
+# modifiers with no spawn weight an item can still have: what instilling a jewel with Liquid Emotions adds
+# (LiquidEmotionOutcomes: "Effect of Suffixes", a Very Large radius)...
+read_only_mods = {v for r in load('LiquidEmotionOutcomes') for k, v in r.items() if k.endswith(('Prefix', 'Suffix')) and v is not None}
+# and what an essence adds (EssenceMods: Breachlord's "+20% to Maximum Quality", Verisium, "of the Stars"), and the Genesis
+# Tree's crafted modifiers (GenesisTree*, item domain: "of Xoph"), none with a spawn weight
+read_only_mods |= {x for r in load('EssenceMods') for x in [r['Mod'], *(r['OutcomeMods'] or [])] if x is not None}
+read_only_mods |= {i for i, m in enumerate(mods) if m['Id'].startswith('GenesisTree') and m['Domain'] == 1}
 save('items.json', {
     'runes': rune_sets,
     'socketables': socketables,
@@ -1048,9 +1054,8 @@ save('items.json', {
                 and m['GenerationType'] in (1, 2) and (any(m['SpawnWeight_Values']) or m['Domain'] == 1 and m['Name'] in ('Essences', 'of the Essence'))
                 # what desecrating an Undying Hate adds (HistoricAbyssJewel*: its conquered passives' bonuses, a notable they become)
                 or m['Id'].startswith('HistoricAbyssJewel') and any(m['SpawnWeight_Values'])
-                # what instilling a jewel with Liquid Emotions adds (LiquidEmotionOutcomes: "Effect of Suffixes", a Very Large
-                # radius): they never roll (no spawn weight), only read on an item
-                or i in emotion_mods],
+                # what Liquid Emotions, essences and the Genesis Tree add (read_only_mods): they never roll, only read on an item
+                or i in read_only_mods],
 })
 
 # --- the loot filter creator (filter.js): every item class and base the trade list has, with the names each language
