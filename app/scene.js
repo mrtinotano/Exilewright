@@ -5308,9 +5308,6 @@ export function initScene(el, api) {
       asImage(p, () => use(j, { at: { x: d.pos.x, z: d.pos.z }, src: 'meta', more })); },
       off() { mirOut(p); G.dispose(); } });
   }
-  // a use by an image of you standing at p (aim reads your position): a leap or dash it starts lands at once where it
-  // goes (one may start another: Stampede's hop), never carrying you there. What it leaves for later (later, thing) runs
-  // from p too; moves: p is one that goes where the skill would carry you (the Squire: Rolling Slam, Whirling Assault)
   // a move an image that moves (asImage) starts: played over its time as the main loop plays yours (its steps, what it
   // runs into), carrying it, then its landing (which may start another: Stampede's hop)
   function imgMove(m) {
@@ -5326,8 +5323,11 @@ export function initScene(el, api) {
   function kaomStep(KA, step, p) {
     if (!KA || !(time < KA.until) || (KA.walked += step) < KA.every) return; KA.walked = 0;
     const c = { x: p.x, z: p.z }, R = KA.S.A; fx.ring(c, .3, R, 'fire', .4, { a: .7 }); fx.emit(30, { p: { x: c.x, y: .15, z: c.z }, r: .3, v: R * 2.2, flat: true, life: .4, size: .22, c: 'fire', c2: 'ember', drag: 1.5 });
-    fx.emit(14, { p: { x: c.x, y: .1, z: c.z }, r: .4, up: 2.4, v: .8, life: .45, size: .3, c: 'fire', c2: 'ember', k: 1.8, drag: 1.5 }); KA.S.sq ? asImage(c, () => area(c, R, KA.S, { soft: true })) : area(c, R, KA.S, { soft: true });
+    fx.emit(14, { p: { x: c.x, y: .1, z: c.z }, r: .4, up: 2.4, v: .8, life: .45, size: .3, c: 'fire', c2: 'ember', k: 1.8, drag: 1.5 }); const f = () => area(c, R, KA.S, { soft: true }); KA.S.sq ? asImage(c, f) : f();
   }
+  // a use by an image of you standing at p (aim reads your position): a leap or dash it starts lands at once where it
+  // goes (one may start another: Stampede's hop), never carrying you there. What it leaves for later (later, thing) runs
+  // from p too; moves: p is one that goes where the skill would carry you (the Squire: Rolling Slam, Whirling Assault)
   function asImage(p, f, moves = false) {
     const o = { x: pp.x, z: pp.z }, m0 = move, i0 = imaging; imaging = { p, moves }; pp.x = p.x; pp.z = p.z;
     try { f(); for (let n = 0; move !== m0 && n < 4; n++) { const m = move; move = m0; if (moves) imgMove(m); else m.land?.(m.to); } }
@@ -7993,8 +7993,6 @@ export function initScene(el, api) {
   // Its Warcries are its own (K.warcry, S.sq): their Rage and Guard its (its Rage a character's, as a Reaver's: 1% more
   // attack damage each), their Empowerments its attacks' (Seismic Cry's aftershocks from where it lands, Fortifying Cry's
   // wave where it strikes). ponytail: its charges and Ancestral Cry's Kaom are not kept: none for it, none for you
-  // what the Squire does not use: Parry and Raise Shield only raise your shield (note: its own block is not simulated)
-  const YOURS = new Set(['parry', 'shield']);
   function sqOpts(S) {
     const js = api.build().gems.map((_, j) => j).filter(j => api.usedBy(j)?.name === 'Summon Squire'), ready = {};
     let G, n = 0, last, emp = [];
@@ -8016,7 +8014,7 @@ export function initScene(el, api) {
         const step = dist(e.pos, last), moving = step > 1e-3; last = { x: e.pos.x, z: e.pos.z }; G.update(dt, { moving, speed: 4 }); kaomStep(e.kaom, step, e.pos); },   // its Kaom's Volcanic Steps
       end() { G.dispose(); } };
     const bomb = (e, d) => {
-      const k = js.map((_, i) => (n + i) % js.length).find(i => time >= (ready[i] ?? 0) && !base(js[i])?.dmg?.noUse && !YOURS.has(base(js[i])?.kind)), X = k != null && mk(js[k]);   // not one its gear cannot use (Shield Charge without a shield)
+      const k = js.map((_, i) => (n + i) % js.length).find(i => time >= (ready[i] ?? 0) && !base(js[i])?.dmg?.noUse && !['parry', 'shield'].includes(base(js[i])?.kind)), X = k != null && mk(js[k]);   // not one its gear cannot use (Shield Charge without a shield), nor Parry and Raise Shield (only your shield raised; its own block not simulated)
       if (!X?.dmg) return; n = k + 1;
       if (X.dmg.cooldown) ready[k] = time + X.dmg.cooldown / 1000;
       G.act(clipOf(X.P, X.kind, G.family()), .5);
@@ -10824,10 +10822,11 @@ export function initScene(el, api) {
       // every so far you travel (its shockwave), your melee Strikes and Slams Ancestrally Boosted, a Strike triggering
       // Volcanic Eruption (its projectile part)
       const st = S.dmg?.stats || {}, every = st.ancestral_cry_triggers_shockwave_every_X_units_travelled;
-      if (every && SQ) SQ.kaom = { S, walked: 0, every: every / 10, more: st.ancestral_cry_empowered_attacks_strike_X_additional_enemies || 0, X: partOf(S, 'AncestralCryProjectilePlayer'), until: time + durOf(S) };   // the Squire's own Kaom (no endurance charges of its own)
-      else if (every) {
+      const KO = every && { S, walked: 0, every: every / 10, more: st.ancestral_cry_empowered_attacks_strike_X_additional_enemies || 0, X: partOf(S, 'AncestralCryProjectilePlayer') };
+      if (KO && SQ) SQ.kaom = { ...KO, until: time + durOf(S) };   // the Squire's own Kaom (no endurance charges of its own)
+      else if (KO) {
         const n = charges.endurance; charges.endurance = 0; chargesSpent(n, 'endurance');
-        me.kaom = { S, walked: 0, every: every / 10, more: st.ancestral_cry_empowered_attacks_strike_X_additional_enemies || 0, X: partOf(S, 'AncestralCryProjectilePlayer'),
+        me.kaom = { ...KO,
           until: time + durOf(S) * (1 + (st['ancestral_cry_duration_+%_final_per_removable_endurance_charge'] || 0) * n / 100) };
         setBuff({ label: S.label, name: S.name, c: css('fire'), s: me.kaom.until - time });
         // its look (ancestral_cry.ao: fire_flare, energy_streak and karui_sigil .mat's red-orange): a flare on you, streaks of
