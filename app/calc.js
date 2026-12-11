@@ -1370,12 +1370,12 @@ export function parryWeapon(b) {
 // +T% it takes 1 / (1 + T%) of the damage, at -T% 1 + T% of it); with the gem's 80% less damage taken, its share: taken.
 // note: not yet checked against the game's window
 const SQUIRE = 'Metadata/Monsters/Companions/SquirePlayerSummoned';
+const moreLife = ms => Object.entries(ms).filter(([k]) => /^max(imum)?_life_\+%_final/.test(k)).reduce((t, [, x]) => t * (1 + x / 100), 1);   // a minion's more life (its gem's, its supports')
 function squireLife(b, g, sum, finals) {
   const SQ = squireFor(b, g, sum), m = enemy(SQUIRE); if (!SQ || !m) return {};
   const st = gemStats(g, sum), ms = minionStats(st, { ...companion(sum), ...finals }, {});
-  const more = Object.entries(ms).filter(([k]) => /^max(imum)?_life_\+%_final/.test(k)).reduce((t, [, x]) => t * (1 + x / 100), 1);
   const T = (v(companion(sum), 'minion_maximum_life_+%') + v(SQ.sum, 'maximum_life_+%')) * (st['combined_life_+%_instead_applies_%_to_monster_difficulty_tankiness_+%'] ?? 0) / 100;
-  return { minionLife: Math.round((Math.floor(monster(SQ.b.level, 'AllyLife') * m.life) + v(SQ.sum, 'base_maximum_life')) * more), squireTough: T,
+  return { minionLife: Math.round((Math.floor(monster(SQ.b.level, 'AllyLife') * m.life) + v(SQ.sum, 'base_maximum_life')) * moreLife(ms)),
     squireTaken: (T >= 0 ? 1 / (1 + T / 100) : 1 - T / 100) * (1 + (st['active_skill_minion_damage_taken_+%_final'] || 0) / 100) };
 }
 export function skill(g, b, treeGear) {
@@ -2367,7 +2367,7 @@ function minionLife(st, sum, id, finals = {}) {
   const m = enemy(id), level = SK.minion_level?.[st._level - 1]; if (!m || !level) return null;
   const ms = minionStats(st, { ...sum, ...finals }, {});   // a support's "more" life too (Loyalty, Minion Mastery)
   return Math.round(Math.floor(monster(level, 'AllyLife') * m.life) * (1 + v(sum, 'minion_maximum_life_+%') / 100) * (1 + v(st, 'active_skill_minion_life_+%_final') / 100)
-    * Object.entries(ms).filter(([k]) => /^max(imum)?_life_\+%_final/.test(k)).reduce((t, [, x]) => t * (1 + x / 100), 1)
+    * moreLife(ms)
     * (sum.keystone_kulemaks_sovereignty && m.category === 'Undead' ? .75 : 1) * (ms.is_gigantic ? 1 + GIGANTIC / 100 : 1));   // Kulemak's Sovereignty: Undead minions 25% less
 }
 const GIGANTIC = 20;   // note: keywords.json Gigantic: 20% more maximum life, 20% more damage (and size: the scene's)
