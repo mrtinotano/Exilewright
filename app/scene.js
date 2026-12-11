@@ -2730,7 +2730,6 @@ export function initScene(el, api) {
     }
     // Herald of Chayula: a non-Herald attack's killing blow Consumes the enemy's Decay for its explosion (hcBlast)
     if (d.decay > 0 && tog['Herald of Chayula'] && S?.P?.attack && !dot && !HERALD.test(S.src)) { const n = d.decay; later(.1, () => hcBlast(p, n)); }
-    d.decay = 0;
     // Herald of Plague: a poisoned enemy killed spreads its poison to the enemies within its radius, its chance to Hinder them
     const hs = st.poison > 0 && onS('Herald of Plague')?.dmg.stats;
     if (hs) for (const e of inside(p, hs.herald_of_agony_poison_spread_on_kill_radius_base_magnitude_to_grant / 10)) {
