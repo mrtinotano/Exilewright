@@ -2,7 +2,7 @@
 // The numbers are the game's own (class base life/mana, skill damage per level: skills.json / ascendancies.json,
 // regenerated with poe2_data/_tool after each patch); what the data does not have is null and shown as "—".
 import { t, tn, fmt, cap, lang } from './i18n.js';
-import { weaponStats, statsOf, classOf, rowReader, flaskRecovery, armourItems, pieceDef, wornItems, newItem, swapSet, grantedSkills } from './items.js';
+import { weaponStats, statsOf, classOf, isShield, SLOTS, rowReader, flaskRecovery, armourItems, pieceDef, wornItems, newItem, swapSet, grantedSkills } from './items.js';
 import { SK } from './skilldata.js';
 import { statLinesEn, tableLine } from './stats.js';
 import { enemy, spectreOf, spectreSpirit, attackOf, attacksOf, monSkill, ENEMIES, deflection, playerHitChance, K as MON_K } from './enemies.js';
@@ -265,7 +265,7 @@ if (MON.length) console.assert(evadeChance(13176, 91) === 58 && evadeChance(1820
 // rounding: 1266 / 946 / 697 = 4 x 316.5 / 236.5 / 174.25); PoB2 has no base totem defences to compare: the table's shown
 export function totem(g, sum = {}) {
   const T = SK.skills[g.name]?.totem; if (!T) return null;
-  const W = withSupports(g, sum), s = W.sum, st = gemStats(g, s), level = SK.minion_level?.[st._level - 1];
+  const W = withSupports(g, sum), s = W.sum, st = gemStats(g, s), level = SK.minion_level?.[st._level - 1], tg = GEM[g.name]?.tags || [];
   if (!level) return null;
   const cap = MON_K.monster_max_resistance ?? 75, er = Math.min(cap + v(s, 'totem_maximum_all_elemental_resistances_%'), (st['totem_elemental_resistance_%'] || 0) + v(s, 'totem_elemental_resistance_%'));
   return {
@@ -278,8 +278,8 @@ export function totem(g, sum = {}) {
     res: { physical: v(s, 'totem_additional_physical_damage_reduction_%'), chaos: Math.min(cap, st['totem_chaos_resistance_%'] || 0), fire: er, cold: er, lightning: er },
     duration: (st.base_totem_duration || 0) / 1000 * (1 + v(s, 'totem_duration_+%') / 100),
     // a fixed limit nothing changes (Ancestral Warrior Totem: non_modifiable_totem_limit 10)
-    limit: st.non_modifiable_totem_limit || ((st.base_number_of_totems_allowed || 0) + v(s, 'number_of_additional_totems_allowed') + (['melee', 'attack'].every(x => GEM[g.name]?.tags?.includes(x)) ? v(s, 'additional_melee_attacking_totems_allowed') : 0)   // Ancestral Artifice
-      + (GEM[g.name]?.tags?.includes('attack') ? v(s, 'additional_attacking_totems_allowed') : 0) + (GEM[g.name]?.tags?.includes('spell') ? v(s, 'additional_spell_casting_totems_allowed') : 0)
+    limit: st.non_modifiable_totem_limit || ((st.base_number_of_totems_allowed || 0) + v(s, 'number_of_additional_totems_allowed') + (['melee', 'attack'].every(x => tg.includes(x)) ? v(s, 'additional_melee_attacking_totems_allowed') : 0)   // Ancestral Artifice
+      + (tg.includes('attack') ? v(s, 'additional_attacking_totems_allowed') : 0) + (tg.includes('spell') ? v(s, 'additional_spell_casting_totems_allowed') : 0)
       + (T.ballista ? v(s, 'additional_ballista_totems_allowed') : 0)) * (s.keystone_ancestral_bond ? 2 : 1),   // Ancestral Bond: doubled
   };
 }
@@ -376,7 +376,7 @@ export function character(b, sum) {
   }
   const defInc = 'global_armour_evasion_energy_shield_+%';
   // the equipped shield's / focus's own defences, increased ("from Equipped Shield / Focus")
-  const oc = classOf(b.items?.offhand), offX = k => pieceDef(b.items, 'offhand', k) * (/^(Shields|Bucklers|Tower Shields|Crest Shields|Targes)$/.test(oc) ? v(sum, 'shield_armour_evasion_energy_shield_+%') : oc === 'Foci' && k === 'energy_shield' ? v(sum, 'energy_shield_from_focus_+%') : 0) / 100;
+  const oc = classOf(b.items?.offhand), offX = k => pieceDef(b.items, 'offhand', k) * (isShield(oc) ? v(sum, 'shield_armour_evasion_energy_shield_+%') : oc === 'Foci' && k === 'energy_shield' ? v(sum, 'energy_shield_from_focus_+%') : 0) / 100;
   const WH = pct('witchhunter_armour_evasion_+%_final'), EV = pct('master_of_elements_evasion_rating_+%_final');   // Witchhunter: less armour and evasion; Invoker: less evasion
   // what the tree gives from one equipped piece's own defences: increased ("from Equipped Helmet / Body Armour"), or
   // another defence per point of it ("+1 to Evasion Rating per 1 Item Armour on Equipped Gloves"), and Armour from the
@@ -427,7 +427,7 @@ export function character(b, sum) {
     // block: the shield's own chance (Renly's Training: its value instead) and what adds to it (Stone of Lazhwar with a
     // focus), increased by the tree's and by Ironbound's per 100 armour of your armour items; rounded as Path of Building 2
     // does. The tree's increased while you are in a state: the scene checks it
-    block: sum.cannot_block ? 0 : Math.round((v(sum, 'additional_block_%', 'block_%') + (/^(Shields|Bucklers|Tower Shields|Crest Shields|Targes)$/.test(oc) ? sum['block_chance_from_equipped_shield_is_%'] || worn.block : 0) + (oc === 'Foci' ? v(sum, 'additional_block_chance_%_while_holding_focus') : 0)) * blockInc),
+    block: sum.cannot_block ? 0 : Math.round((v(sum, 'additional_block_%', 'block_%') + (isShield(oc) ? sum['block_chance_from_equipped_shield_is_%'] || worn.block : 0) + (oc === 'Foci' ? v(sum, 'additional_block_chance_%_while_holding_focus') : 0)) * blockInc),
     blockInc, blockWhile: BLOCK_WHILE.filter(([k]) => sum[k]).map(([k, cv]) => ({ cv, val: sum[k] })),
     avoidDmg: Object.fromEntries(DMG.map(e => [e, v(sum, `avoid_${e}_damage_%`)])),   // Perfidy: its chance to avoid a type of a hit's damage
     takenAs: takenAs(sum), physDR: v(sum, 'base_additional_physical_damage_reduction_%'),   // The Hollow Mask
@@ -640,7 +640,7 @@ export function character(b, sum) {
   if (sum.lightning_resistance_does_not_apply_to_lighting_damage) c.resOff = 'lightning';   // Doryani's Prototype
   c.selfCrit = sum.self_take_no_extra_damage_from_critical_strikes || sum.no_self_critical_strike_multiplier_if_red_support_count_highest && SN.str && SN.str >= SN.dex && SN.str >= SN.int ? 0 : Math.max(0, 1 - v(sum, 'base_self_critical_strike_multiplier_-%', 'body_armour_grants_x_base_self_critical_strike_multiplier_-%') / 100);
   // Shaman's Sacred Flow: Spirit per charm slot (the belt's, the Ritualist's more) with no charm in it
-  c.emptyCharms = Math.max(0, Math.min(6, v(sum, 'local_charm_slots', 'local_additional_charm_slots', 'num_charm_slots')) - ['charm1', 'charm2', 'charm3', 'charm4', 'charm5', 'charm6'].filter(k => b.items?.[k]).length);
+  c.emptyCharms = Math.max(0, Math.min(6, v(sum, 'local_charm_slots', 'local_additional_charm_slots', 'num_charm_slots')) - Object.keys(SLOTS).filter(k => k.startsWith('charm')).filter(k => b.items?.[k]).length);
   c.spirit += v(sum, 'spirit_+_per_empty_charm_slot') * c.emptyCharms;
   c.spirit += per(pieceDef(b.items, 'body', 'evasion'), sum['+1_spirit_per_X_evasion_rating_on_body_armour']) + per(pieceDef(b.items, 'body', 'energy_shield'), sum['+1_spirit_per_X_energy_shield_on_body_armour']);
   // Acolyte of Chayula's Embrace the Darkness: no Spirit; maximum Darkness, its base and per level, with its increases (per 1% chaos
@@ -1478,7 +1478,7 @@ export function skill(g, b, treeGear) {
   // added damage per 15 (5) of the shield's armour / evasion (whole steps, PoB2's PerStat); a shield has no attack time,
   // so the skill's own, and its own critical chance
   const SH = { armour: 'armour', evasion: 'evasion', evasion_rating: 'evasion', armour_and_evasion_rating: 'both' };
-  const shield = attack && d.weapons?.some(x => /^(Shields|Bucklers|Tower Shields|Crest Shields|Targes)$/.test(x)) && d.weapons.includes(classOf(b.items?.offhand)) && armourItems({ offhand: b.items?.offhand });
+  const shield = attack && d.weapons?.some(x => isShield(x)) && d.weapons.includes(classOf(b.items?.offhand)) && armourItems({ offhand: b.items?.offhand });
   const shieldAdd = (t, i) => Object.entries(st).reduce((n, [k, x]) => {
     const m = k.match(new RegExp(`^off_hand_${i ? 'maximum' : 'minimum'}_added_${t}_damage_per_(\\d+)_shield_(\\w+)$`)), D = m && SH[m[2]];
     return D ? n + x * Math.floor((D === 'both' ? shield.armour + shield.evasion : shield[D]) / m[1]) : n; }, 0);
@@ -1580,7 +1580,7 @@ export function skill(g, b, treeGear) {
     + (spell ? (inc(sum, 'cast_speed_+%', tags) + v(sum, 'attack_and_cast_speed_+%', 'skill_speed_+%')) * v(sum, 'cast_speed_additive_modifiers_also_apply_to_projectile_speed_at_%_value') / 100 : 0);
   // Projectile Acceleration III: increases and reductions to projectile speed also apply to damage
   const rath = spell && !own.includes('channelling') && (sum['spell_damage_+%_per_100_max_life_with_non_channelling_skills'] || sum['spell_critical_strike_chance_+%_per_100_max_life_with_non_channelling_skills']) ? Math.floor((character(b, sum).life || 0) / 100) : 0;   // Rathpith Globe: per 100 maximum Life, Non-Channelling Spells
-  const incOf = (t, dot = false) => inc(sum, 'damage_+%', dmgTags) + rath * v(sum, 'spell_damage_+%_per_100_max_life_with_non_channelling_skills') + (tags.includes('bow') && sum.arrow_speed_additive_modifiers_also_apply_to_bow_damage ? v(sum, 'base_projectile_speed_+%') : 0) + (tags.includes('projectile') && sum.projectile_speed_additive_modifiers_also_apply_to_projectile_damage ? projInc : 0) + compInc + borrowed + perTotem + perAttr + trigSpell + (spell && out.lifeCost > 0 ? v(sum, 'spell_damage_+%_with_spells_that_cost_life') : 0) + (attack && /^(Shields|Bucklers|Tower Shields|Crest Shields|Targes)$/.test(classOf(b.items?.offhand)) ? v(sum, 'attack_skills_damage_+%_while_holding_shield') : 0) + (dual ? v(sum, 'damage_while_dual_wielding_+%') : 0) + (spell && (weaponStats(b.items)?.tags || []).includes('weapon') && !weaponStats(b.items).tags.includes('ranged') ? v(sum, 'spell_damage_+%_while_wielding_melee_weapon') : 0) + v(sum, `${t}_damage_+%`) + inc(typed[t], 'damage_+%', dmgTags) + (t !== 'physical' && t !== 'chaos' ? v(sum, 'elemental_damage_+%') + (attack ? v(sum, 'elemental_damage_with_attack_skills_+%') : 0) : 0) + mod(mods, 'INC', dmgMods(t), has(dot));
+  const incOf = (t, dot = false) => inc(sum, 'damage_+%', dmgTags) + rath * v(sum, 'spell_damage_+%_per_100_max_life_with_non_channelling_skills') + (tags.includes('bow') && sum.arrow_speed_additive_modifiers_also_apply_to_bow_damage ? v(sum, 'base_projectile_speed_+%') : 0) + (tags.includes('projectile') && sum.projectile_speed_additive_modifiers_also_apply_to_projectile_damage ? projInc : 0) + compInc + borrowed + perTotem + perAttr + trigSpell + (spell && out.lifeCost > 0 ? v(sum, 'spell_damage_+%_with_spells_that_cost_life') : 0) + (attack && isShield(classOf(b.items?.offhand)) ? v(sum, 'attack_skills_damage_+%_while_holding_shield') : 0) + (dual ? v(sum, 'damage_while_dual_wielding_+%') : 0) + (spell && (weaponStats(b.items)?.tags || []).includes('weapon') && !weaponStats(b.items).tags.includes('ranged') ? v(sum, 'spell_damage_+%_while_wielding_melee_weapon') : 0) + v(sum, `${t}_damage_+%`) + inc(typed[t], 'damage_+%', dmgTags) + (t !== 'physical' && t !== 'chaos' ? v(sum, 'elemental_damage_+%') + (attack ? v(sum, 'elemental_damage_with_attack_skills_+%') : 0) : 0) + mod(mods, 'INC', dmgMods(t), has(dot));
   const dual = w && weaponStats({ weapon: b.items?.offhand });   // a weapon in each hand
   const scale = (t, dot = false) => (1 + v(st, 'active_skill_damage_+%_final') / 100) * (1 + v(st, `active_skill_${t}_damage_+%_final`) / 100) * (1 + (dual ? v(st, 'active_skill_damage_+%_final_while_dual_wielding') : 0) / 100) * more(fin, 'damage_+%', tags, t, dot) * mod(mods, 'MORE', dmgMods(t), has(dot)) * metaDmg * measured * (1 + perX('str', 'unique_facebreaker_unarmed_attack_damage_+1%_final_per_X_strength') / 100) * (wild ? 1.5 : 1) * (1 + rage * (100 + rageEffect) / 1e4)
     * (1 + incOf(t, dot) / 100);
@@ -1614,7 +1614,7 @@ export function skill(g, b, treeGear) {
     + (tags.includes('channelling') ? v(sum, 'skill_speed_+%_with_channelling_skills') : 0) + (tags.includes('warcry') ? v(sum, 'warcry_speed_+%') : 0) + (tags.includes('mark') ? v(sum, 'mark_use_speed_+%') : 0)   // Warcry Speed: its use time
     + (byTotem && !tags.includes('totem') ? v(sum, attack ? 'totem_skill_attack_speed_+%' : 'totem_skill_cast_speed_+%') : 0);   // attacks / spells used by totems (a totem gem's own: inc() has it by its tag; the game's Shockwave Totem window, 27/11: 1.449 x (1 - 10% + 8%) x 50% = 0.71)
   const per = attack && (v(sum, 'attack_speed_+%_per_25_dex') || v(sum, 'attack_speed_+%_per_200_accuracy_rating')) && character(b, sum);
-  const atkSp = tagSp + (/^(Shields|Bucklers|Tower Shields|Crest Shields|Targes)$/.test(classOf(b.items?.offhand)) ? v(sum, 'attack_speed_+%_while_holding_shield') : 0) + (dual ? v(sum, 'attack_speed_while_dual_wielding_+%') : 0)
+  const atkSp = tagSp + (isShield(classOf(b.items?.offhand)) ? v(sum, 'attack_speed_+%_while_holding_shield') : 0) + (dual ? v(sum, 'attack_speed_while_dual_wielding_+%') : 0)
     + (per ? Math.floor((per.attrs?.dex || 0) / 25) * v(sum, 'attack_speed_+%_per_25_dex') + Math.floor((per.accuracy || 0) / 200) * v(sum, 'attack_speed_+%_per_200_accuracy_rating') : 0);
   if (attack && (w || shield || flaskThrow)) out.speed = (shield ? 1000 / (d.cast_time_ms || 1000) : flaskThrow ? 1000 / st.main_hand_base_weapon_attack_duration_ms : w.attacks_per_second) * (1 + (inc(sum, 'attack_speed_+%', spTags) + v(sum, 'attack_and_cast_speed_+%', 'skill_speed_+%') + (sum.additive_modifiers_to_minion_attack_speed_also_affect_you ? v(sum, 'minion_attack_speed_+%', 'minion_attack_and_cast_speed_+%') : 0) + speedInc + perTotemSpeed + atkSp) / 100) * (1 + v(st, 'active_skill_attack_speed_+%_final') / 100) * (1 + (dual ? v(st, 'active_skill_attack_speed_+%_final_while_dual_wielding') : 0) / 100) * more(fin, 'attack_speed_+%', tags) * speedMods * metaSpeed * dwd;
   else if (CT) out.speed = 1000 / CT * (1 + (inc(sum, 'cast_speed_+%', tags) + v(sum, 'attack_and_cast_speed_+%', 'skill_speed_+%') + speedInc + tagSp + (tags.includes('cold') ? v(sum, 'cast_speed_for_cold_skills_+%') : 0)) / 100) * (1 + v(st, 'active_skill_cast_speed_+%_final') / 100) * more(fin, 'cast_speed_+%', tags) * speedMods * dwd * metaCast;
