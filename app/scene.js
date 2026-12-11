@@ -102,6 +102,7 @@ const WITHER = { per: 5, max: 10 };   // note: keywords.json Withered: 5% increa
 const TRINITY_MAX = 100;   // note: keywords.json Affinity: a maximum of 100 of each type
 const CULL = { normal: 35, magic: 20, rare: 10, unique: 5 };   // note: keywords.json CullingStrike: the life % at or below which a hit kills
 const SLOW_FLOOR = .25;                   // note: keywords.json Slow: monsters cannot be slowed below 25% of their speed
+const SQ_CHARGES = 3;                     // the Squire's most of each (Monster.ot max_endurance_charges...)
 const CHARGE_TIME = 15;                   // note: keywords.json Charges: they last 15 s
 const IMMUNE = 1;                         // note: keywords.json Consume: a consumed ailment cannot be inflicted again for 1 s
 const GROUND_TIME = { burning: 4, chilled: 6, shocked: 6 };   // note: keywords.json Ignited / Chilled / Shocked Ground, in s
@@ -503,6 +504,7 @@ export function initScene(el, api) {
   const maxC = c => sheet().charges?.[c] || 0;   // the build's maximum (calc.js character())
   // a charge a skill grants, with its supports' chance of one more (Charge Profusion: "when you gain a Charge")
   function chargeBy(type, S) {
+    if (S.sq) return sqGain(S.sq, type, S);
     gainCharge(type, S.label); const M = S.dmg?.more || {};
     if (Math.random() * 100 < (sheet().more1?.[type] || 0)) gainCharge(type, S.label);   // Thirst for Power / Endurance
     if (Math.random() * 100 < M.one) gainCharge(type, S.label);
@@ -519,6 +521,15 @@ export function initScene(el, api) {
   function arcaneSurge(s) {
     if (!(s > 0)) return; me.surgeUntil = Math.max(me.surgeUntil || 0, time + s);
     setBuff({ label: api.info({ name: 'Arcane Surge' })?.label || 'Arcane Surge', name: 'Arcane Surge', c: css('arcane'), s: me.surgeUntil - time });
+  }
+  // the Squire's own charges (S.sq): up to 3 of each, as any monster's (Monster.ot max_*_charges), lasting as yours do
+  // (gaining one refreshes those of its type), with its skill's supports' chance of one more; none of your tree's
+  function sqGain(e, type, S) {
+    const M = S.dmg?.more || {}, ch = e.ch ||= { frenzy: 0, power: 0, endurance: 0 }, at = e.chAt ||= {};
+    const one = c => { at[c] = time; ch[c] = Math.min(SQ_CHARGES, ch[c] + 1); };
+    one(type); if (Math.random() * 100 < M.one) one(type);
+    if (Math.random() * 100 < M.random) one(['frenzy', 'power', 'endurance'][Math.floor(Math.random() * 3)]);
+    fx.glow({ x: e.pos.x, y: 1.5, z: e.pos.z }, 1.2, CHC[type], .45);
   }
   // Resonance: each kind of charge gained as the next one; Conduit: allies in your Presence get it instead (theirs are
   // not played: you get none), only Endurance with the Mercenary notable
@@ -1445,7 +1456,7 @@ export function initScene(el, api) {
     const rb = brk * (d.stat.rarity === 'normal' ? A.breakNormal : d.stat.rarity === 'magic' ? A.breakMagic : 1);
     if (brk > 0 && d.st.armour > 0 && sheet().overbreak) d.over = Math.min(d.stat.armour, (d.over || 0) + rb);
     if (brk > 0 && d.stat.armour > 0 && !(d.st.armour > 0) && !(d.riven?.until > time)) {
-      if (!S.src && Math.random() * 100 < (S.dmg.onHit?.breakEndurance || 0)) chargeBy('endurance', S);   // Armour Break II, Break Endurance
+      if ((!S.src || S.sq) && Math.random() * 100 < (S.dmg.onHit?.breakEndurance || 0)) chargeBy('endurance', S);   // Armour Break II, Break Endurance
       d.cut = (d.cut || 0) + rb;
       if (d.cut >= d.stat.armour) { if (S.name === 'Armour Piercing Rounds') aprShatter(d); d.cut = d.over = 0; d.brokenX = A.brokenEff || 1; inflict(d, 'armour', S, 1, raw, { dur: BROKEN.time * (A.brokenTime || 1) }); scavenge(d); daze(d, S.dmg.sum?.support_daze_break_duration_ms / 1000, S); if (A.maimOnBreak) inflict(d, 'maim', S, 1, null, { dur: MAIM.time }); }
     }
@@ -1476,8 +1487,8 @@ export function initScene(el, api) {
     // Impact Shockwave: an Aftershock (keywords.json: the same damage) on the other enemies within its radius of the one it Heavy Stuns
     const IW = a === 'stun' && !S.src && !S.shockwave && S.dmg?.sum?.support_impact_shockwave_base_non_slam_aftershock_on_heavy_stun_radius;
     if (IW) { const c = { x: d.pos.x, z: d.pos.z }; say(t('Aftershock of {0}', S.label), S.el); fx.explode(c, IW / 10, S.el, { soft: true }); for (const e of inside(c, IW / 10)) if (e !== d) hit(e, { ...S, shockwave: true }); }
-    if (a === 'stun' && ['rare', 'unique'].includes(d.stat.rarity)) { gainPct('life', recOn('stunRare')); if (sheet().endOnStunRare) gainCharge('endurance', S.label); }   // Cranial Impact
-    const H = a === 'stun' && !S.src && S.dmg?.onHit;   // Enduring Impact: endurance charges on heavy stunning
+    if (a === 'stun' && ['rare', 'unique'].includes(d.stat.rarity)) { if (!S.src) { gainPct('life', recOn('stunRare')); if (sheet().endOnStunRare) gainCharge('endurance', S.label); } }   // Cranial Impact
+    const H = a === 'stun' && (!S.src || S.sq) && S.dmg?.onHit;   // Enduring Impact: endurance charges on heavy stunning
     if (H) for (let k = d.stat.rarity === 'unique' ? H.stunEnduranceUnique : Math.random() * 100 < H.stunEndurance ? 1 : 0; k > 0; k--) chargeBy('endurance', S);
     if (a === 'stun' && !S.src) vanguard(S, true);
   }
@@ -2695,7 +2706,7 @@ export function initScene(el, api) {
     houndBlow(d, false); harbinger(d, S, true); if (!S?.src) swarm(d, true); popBoils(d); if (S) scKill(d);
     // Killing Palm, Cull the Weak: an enemy they kill grants their charges by its rarity
     const kr = { unique: 'unique', rare: 'rare' }[d.stat.rarity] || 'normal_and_magic';
-    const KG = S && !S.src ? ['power', 'frenzy'].filter(c => S.dmg?.stats?.[`skill_grant_X_${c}_charges_against_${kr}_monsters`]) : [];
+    const KG = S && (!S.src || S.sq) ? ['power', 'frenzy'].filter(c => S.dmg?.stats?.[`skill_grant_X_${c}_charges_against_${kr}_monsters`]) : [];
     for (const c of KG) for (let k = S.dmg.stats[`skill_grant_X_${c}_charges_against_${kr}_monsters`]; k > 0; k--) chargeBy(c, S);
     const r = d.stat.rarity || 'normal';   // the kill refills your flasks
     if (sheet().uEv?.soulEater && inSight(pp, d.pos) && dist(d.pos, pp) <= sheet().overgrow.r) eatSoul();   // Zerphi's Serape: the Souls of enemies that die in your Presence
@@ -2774,7 +2785,7 @@ export function initScene(el, api) {
         e.by = S; }
       if (list.length) say(t('{0} spreads to {1} enemies', sp.label, list.length), 'chaos');
     }
-    if (S.P.gain && !S.P.corpse && !S.src && !KG.length && !['aura', 'mark'].includes(S.P.kind)) chargeBy(S.P.gain, S);   // not on top of its own (Killing Palm's)
+    if (S.P.gain && !S.P.corpse && (!S.src || S.sq) && !KG.length && !['aura', 'mark'].includes(S.P.kind)) chargeBy(S.P.gain, S);   // not on top of its own (Killing Palm's)
     event('kill', p, S); if (S?.P?.melee && !dot) event('melee_kill', p, S, d);   // Reaper's Invocation: per its Power
     if (!S?.src) remnantOn('kill', d);
     if (S?.mantra) { const M = S.mantra, n = Math.min(10, (time < me.purple?.until ? me.purple.n : 0) + 1); me.purple = { n, pct: M.flame, until: time + M.flameFor }; setBuff({ label: t('Purple Flame of Chayula'), name: 'purple', c: css('chaos'), s: M.flameFor }); }   // up to 10 (keywords.json)
@@ -7992,11 +8003,13 @@ export function initScene(el, api) {
   // Howl's cold, Ferocious Roar's Armour Break. note: its figure is the mannequin; the order of its skills is the scene's
   // Its Warcries are its own (K.warcry, S.sq): their Rage and Guard its (its Rage a character's, as a Reaver's: 1% more
   // attack damage each), their Empowerments its attacks' (Seismic Cry's aftershocks from where it lands, Fortifying Cry's
-  // wave where it strikes). ponytail: its charges and Ancestral Cry's Kaom are not kept: none for it, none for you
+  // wave where it strikes). Its charges are its own (sqGain), not yours
   // the Squire's figure: the same mannequin as yours (with its own weapons), its colours cast steel blue so it is not
   // taken for you. note: the tint is the scene's
   const SQ_TINT = new THREE.Color(.38, .52, .9);
   const sqDye = m => { if (!m.isMesh || m.userData.dyed || !m.material?.color) return; m.userData.dyed = true; m.material = m.material.clone(); m.material.color.multiply(SQ_TINT); };
+  // a skill it cannot use without charges of its own (Requires Charges): one of them it has
+  const sqHas = (e, P) => !P?.needsCharges || !P.spend.length || P.spend.some(c => e.ch?.[c] > 0);
   function sqOpts(S) {
     const js = api.build().gems.map((_, j) => j).filter(j => api.usedBy(j)?.name === 'Summon Squire'), ready = {};
     let G, n = 0, last, emp = [];
@@ -8016,10 +8029,11 @@ export function initScene(el, api) {
       start(f, p) { f.group.traverse(m => { if (m.isMesh) m.visible = false; }); f.eyes.visible = false; G = makeHumanoid(fx); G.setLook(api.look?.(true)); f.group.add(G.group); last = { x: p.x, z: p.z }; },
       tick(dt, e) { const R = S.dmg?.squireRage; e.rageMax = R?.max; if (e.rage > 0 && R && time - (e.ragedAt ?? -9) > R.delay) e.rage = Math.max(0, e.rage - R.loss * dt);
         const step = dist(e.pos, last), moving = step > 1e-3; last = { x: e.pos.x, z: e.pos.z }; G.update(dt, { moving, speed: 4 }); kaomStep(e.kaom, step, e.pos);   // its Kaom's Volcanic Steps
-        G.group.traverse(sqDye); },   // its colours apart from yours (its model loads after)
+        G.group.traverse(sqDye);
+        for (const c in e.ch || {}) if (e.ch[c] && time - e.chAt[c] > CHARGE_TIME) e.ch[c] = 0; },   // its charges last as yours   // its colours apart from yours (its model loads after)
       end() { G.dispose(); } };
     const bomb = (e, d) => {
-      const k = js.map((_, i) => (n + i) % js.length).find(i => time >= (ready[i] ?? 0) && !base(js[i])?.dmg?.noUse && !['parry', 'shield'].includes(base(js[i])?.kind)), X = k != null && mk(js[k]);   // not one its gear cannot use (Shield Charge without a shield), nor Parry and Raise Shield (only your shield raised; its own block not simulated)
+      const k = js.map((_, i) => (n + i) % js.length).find(i => time >= (ready[i] ?? 0) && !base(js[i])?.dmg?.noUse && !['parry', 'shield'].includes(base(js[i])?.kind) && sqHas(e, base(js[i])?.P)), X = k != null && mk(js[k]);   // not one its gear cannot use (Shield Charge without a shield), nor Parry and Raise Shield (only your shield raised; its own block not simulated)
       if (!X?.dmg) return; n = k + 1;
       if (X.dmg.cooldown) ready[k] = time + X.dmg.cooldown / 1000;
       G.act(clipOf(X.P, X.kind, G.family()), .5);
@@ -10822,13 +10836,13 @@ export function initScene(el, api) {
         else { guardFor(g, durOf(S)); if (g > 0) fcShell(durOf(S)); }
         if (n) { empower = empower.filter(e => e.type !== 'wave'); empower.push({ type: 'wave', label: S.label, name: S.name, uses: n, s: durOf(S), X: { ...partOf(S, 'FortifyingCryShockwavePlayer'), mult: S.mult } }); }
       }
-      if (S.P.gain && list.length && !SQ) chargeBy(S.P.gain, S);
+      if (S.P.gain && list.length) chargeBy(S.P.gain, S);
       // Ancestral Cry: you embody Kaom for its duration (its more per endurance charge, which it removes): Volcanic Steps
       // every so far you travel (its shockwave), your melee Strikes and Slams Ancestrally Boosted, a Strike triggering
       // Volcanic Eruption (its projectile part)
       const st = S.dmg?.stats || {}, every = st.ancestral_cry_triggers_shockwave_every_X_units_travelled;
       const KO = every && { S, walked: 0, every: every / 10, more: st.ancestral_cry_empowered_attacks_strike_X_additional_enemies || 0, X: partOf(S, 'AncestralCryProjectilePlayer') };
-      if (KO && SQ) SQ.kaom = { ...KO, until: time + durOf(S) };   // the Squire's own Kaom (no endurance charges of its own)
+      if (KO && SQ) { const n = SQ.ch?.endurance || 0; if (n) SQ.ch.endurance = 0; SQ.kaom = { ...KO, until: time + durOf(S) * (1 + (st['ancestral_cry_duration_+%_final_per_removable_endurance_charge'] || 0) * n / 100) }; }   // the Squire's own Kaom, longer by its own endurance charges
       else if (KO) {
         const n = charges.endurance; charges.endurance = 0; chargesSpent(n, 'endurance');
         me.kaom = { ...KO,
@@ -16069,6 +16083,9 @@ export function initScene(el, api) {
         S.dmg = { ...S.dmg, hits: { ...H, physical: [ph[0] + sum(0) * g, ph[1] + sum(1) * g] } }; S.rune = FK;
       }
     }
+    // the Squire's charges (sqGain) spent as yours are, their more damage its skill's; none of your tree's for them
+    if (S.sq && S.kind !== 'oil' && !S.dmg?.sum?.['support_inhibitor_damage_+%_final_per_charge_type_or_infusion_type'] && !S.dmg?.stats?.active_skill_requires_X_power_or_endurance_charges)
+      for (const c of P.spend) if (S.sq.ch?.[c]) { const n = P.spendOne ? 1 : S.sq.ch[c], ch = S.dmg?.ail?.charge || {}; S.gm *= (1 + (ch[c]?.per || 0) * n / 100) * (1 + (ch[c]?.when || 0) / 100); S.spent += n; S.sq.ch[c] -= n; }
     // Glory: its requirement to use; spent on use, unless its chance not to (or to keep 40% of it)
     const GN = !auto && gloryNeed(S);
     if (GN && (me.glory[S.name] || 0) < GN) { toast(t('{0} needs {1} Glory', S.label, Math.ceil(GN))); return false; }
