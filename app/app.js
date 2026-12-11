@@ -1582,7 +1582,7 @@ scene3d = initScene($('scene'), { build: B, geo, playerSpeed, still: () => scene
     charms: sum.keystone_oasis ? [] : Object.keys(SLOTS).filter(k => k.startsWith('charm')).map(k => { const f = charmOf(B().items?.[k], { ...sum, 'charm_effect_+%': (sum['charm_effect_+%'] || 0) + (sum['charm_effect_+%_per_empty_charm_slot'] || 0) * c.emptyCharms }); return f && { ...f, img: gemImg(f.img), icon: gemImg(f.icon) }; }) }; },
   chargeIcon: c => gemImg(SK.charge_icons?.[c]), infusion: e => SK.infusions?.[e] && { icon: gemImg(SK.infusions[e].icon), name: tn(SK.infusions[e]) }, revive: { icon: gemImg(SK.revive.icon), name: tn(SK.revive) }, moveIcon: gemImg(SK.move_icon), wardOrb: k => gemImg(`art/textures/interface/2d/2dart/uiimages/ingame/hud/4k/orb_ward${k}.dds`), ailmentIcon: a => gemImg(SK.ailment_icons?.[a]), archonIcon: gemImg(SK.archon_nature_icon), archon: SK.archon_nature,
   swapSet: () => { swapSet(B(), B().wset === 2 ? 1 : 2); save(); renderSide(); return B().wset; },
-  look: () => ({ weapon: baseOf(B().items?.weapon)?.class, offhand: baseOf(B().items?.offhand)?.class }),   // what the figure holds
+  look: sq => { const I = (sq ? B().squire?.items : B().items) || {}; return { weapon: baseOf(I.weapon)?.class, offhand: baseOf(I.offhand)?.class }; },   // what the figure holds (sq: the Squire's)
   bar: () => sceneBars[cur], setBar: v => { sceneBars[cur] = v; put(BAR_KEY, sceneBars); renderSceneSkills(); } });
 renderDungeon();
 // Split Personality can't be taken out while passives hang from the start it opens (as in the game): that item change is

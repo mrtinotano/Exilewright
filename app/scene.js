@@ -7962,9 +7962,33 @@ export function initScene(el, api) {
     const plate = f.group.children.find(m => m.isSprite); if (plate) plate.position.y *= k;
     return { G, move, last: { x: f.group.position.x, z: f.group.position.z } };
   }
+  // The Knight's Squire (Summon Squire: a Companion using your skill gems, SquireCompanion's uses_owners_skill_gems). It
+  // uses the skills socketed in it one after another as they are off their cooldowns, from where it stands, with the
+  // damage calc.js gives them as its own (squireFor), holding the weapon and off hand you gave it (b.squire). Its Warcries
+  // do not Empower your attacks. note: its figure is the mannequin; the order of its skills is the scene's
+  // ponytail: the attacks its Warcries Empower for it are not simulated (use() spends Empowerments only on yours), and a
+  // Warcry it uses still gives you its Rage, charges, Guard and Ancestral Cry's Kaom; per-actor state if it matters
+  function sqOpts() {
+    const js = api.build().gems.map((_, j) => j).filter(j => api.usedBy(j)?.name === 'Summon Squire'), ready = {};
+    let G, n = 0, last;
+    const look = {
+      start(f, p) { f.group.traverse(m => { if (m.isMesh) m.visible = false; }); f.eyes.visible = false; G = makeHumanoid(fx); G.setLook(api.look?.(true)); f.group.add(G.group); last = { x: p.x, z: p.z }; },
+      tick(dt, e) { const moving = dist(e.pos, last) > 1e-3; last = { x: e.pos.x, z: e.pos.z }; G.update(dt, { moving, speed: 4 }); },
+      end() { G.dispose(); } };
+    const bomb = (e, d) => {
+      const k = js.map((_, i) => (n + i) % js.length).find(i => time >= (ready[i] ?? 0)), X = k != null && mk(js[k]);
+      if (!X?.dmg) return; n = k + 1;
+      if (X.dmg.cooldown) ready[k] = time + X.dmg.cooldown / 1000;
+      G.act(clipOf(X.P, X.kind, G.family()), .5);
+      const yours = empower; empower = [];
+      try { asImage(e.pos, () => use(js[k], { at: { x: d.pos.x, z: d.pos.z }, src: 'minionHit', here: true })); } finally { empower = yours; }
+      return X.dmg.useTime || (X.dmg.speed ? 1 / X.dmg.speed : 1);   // its time to use it (a Warcry's speed is its cooldown's)
+    };
+    return { look, bomb };
+  }
   function minionOpts(S) {
     const k = S.name;
-    return k === 'Supporting Fire' ? SF_OPTS : k === 'Spirit Vessel' ? svOpts(S) : k === 'Azmerian Wolf' ? { look: wolfLook() } : k === 'Wolf Pack' ? { look: wolfLook(WOLFC, 2.42, wolfIn, 1.13) } : k === 'Summon Infernal Hound' ? { look: houndLook() } : k === 'Cackling Companions' ? { look: hyenaLook(S) } : k === 'Manifest Weapon' ? { look: mwLook(S) } : k === 'Mist Raven' ? { look: ravenLook(S) } : k === 'Rhoa Mount' ? { look: rhoaLook() } : k === 'Wild Protector' ? wbsOpts() : k === 'Skeletal Arsonist' ? { bomb: arsBomb } : k === 'Skeletal Brute' ? { brute: true } : k === 'Skeletal Cleric' ? { idle: true } : k === 'Skeletal Frost Mage' ? { bomb: fmShard } : k === 'Skeletal Storm Mage' ? { chains: djScale(monSkill('ArcSkeletonMageMinion').sets[0], 'number_of_chains', S.dmg.stats), arc: true } : {};
+    return k === 'Supporting Fire' ? SF_OPTS : k === 'Spirit Vessel' ? svOpts(S) : k === 'Summon Squire' ? sqOpts() : k === 'Azmerian Wolf' ? { look: wolfLook() } : k === 'Wolf Pack' ? { look: wolfLook(WOLFC, 2.42, wolfIn, 1.13) } : k === 'Summon Infernal Hound' ? { look: houndLook() } : k === 'Cackling Companions' ? { look: hyenaLook(S) } : k === 'Manifest Weapon' ? { look: mwLook(S) } : k === 'Mist Raven' ? { look: ravenLook(S) } : k === 'Rhoa Mount' ? { look: rhoaLook() } : k === 'Wild Protector' ? wbsOpts() : k === 'Skeletal Arsonist' ? { bomb: arsBomb } : k === 'Skeletal Brute' ? { brute: true } : k === 'Skeletal Cleric' ? { idle: true } : k === 'Skeletal Frost Mage' ? { bomb: fmShard } : k === 'Skeletal Storm Mage' ? { chains: djScale(monSkill('ArcSkeletonMageMinion').sets[0], 'number_of_chains', S.dmg.stats), arc: true } : {};
   }
   // Skeletal Storm Mage (its text, its monster's skills: monsters.json). Each Mage casts Arc: lightning to the enemy,
   // Chaining on to its number of others (chain, Arc's look). Used again while they are out, the gem Commands the Mage
