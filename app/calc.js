@@ -1652,10 +1652,10 @@ export function skill(g, b, treeGear) {
   // The game's window: Cluster Grenade 10 s at -9% (16 + 45 - 70) = 10.99 s, 2 uses
   if (!st._cooldown_ms && sum.support_hourglass_display_cooldown_time_ms) st._cooldown_ms = sum.support_hourglass_display_cooldown_time_ms;   // Execrate, Excise, Expanse: a skill with no cooldown gains theirs
   if (st._cooldown_ms) {
-    out.cdInc = v(st, 'base_cooldown_speed_+%') + inc(sum, 'cooldown_speed_+%', tags) + mod(mods, 'INC', ['CooldownRecovery'], hit) + (GEM[g.name]?.types?.includes('CommandsMinions') ? v(sum, 'minion_command_skill_cooldown_speed_+%') : 0);   // its increased recovery rate (the scene adds Explosive Rhythm's)
+    out.cdInc = v(st, 'base_cooldown_speed_+%') + inc(sum, 'cooldown_speed_+%', tags) + mod(mods, 'INC', ['CooldownRecovery'], hit) + (GEM[g.name]?.types?.includes('CommandsMinions') ? v(sum, 'minion_command_skill_cooldown_speed_+%') : 0) + (GEM[g.name]?.types?.includes('ThrowsTrap') ? v(sum, 'placing_traps_cooldown_recovery_+%') : 0);   // its increased recovery rate (the scene adds Explosive Rhythm's)
     out.cooldown = Math.max(0, st._cooldown_ms + v(sum, 'unique_cooldown_modifier_ms')) / (1 + out.cdInc / 100) / mod(mods, 'MORE', ['CooldownRecovery'], hit);
     // Second Wind: less recovery rate, twice the uses (support_double_number_of_cooldown_uses)
-    out.uses = ((st._stored_uses || 1) + inc(sum, 'cooldown_count_+', tags) + (d.cast_time_ms ? v(sum, 'added_cooldown_count_if_not_instant') : 0)) * (sp.some(n => SK.skills[n]?.flags?.includes('support_double_number_of_cooldown_uses')) ? 2 : 1);
+    out.uses = ((st._stored_uses || 1) + inc(sum, 'cooldown_count_+', tags) + (d.cast_time_ms ? v(sum, 'added_cooldown_count_if_not_instant') : 0) + (GEM[g.name]?.types?.includes('ThrowsTrap') ? v(sum, 'trap_skill_added_cooldown_count') : 0)) * (sp.some(n => SK.skills[n]?.flags?.includes('support_double_number_of_cooldown_uses')) ? 2 : 1);
     out.useTime = out.speed && 1 / out.speed;   // the game's "Attack time", apart from the cooldown
     if (out.speed) out.speed = Math.min(out.speed, 1000 / out.cooldown);
   }

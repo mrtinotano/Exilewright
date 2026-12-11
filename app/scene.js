@@ -694,7 +694,7 @@ export function initScene(el, api) {
       const cm = twice ? cm1 * cm1 : cm1;   // a Twice-Critical Hit: its Critical Damage Bonus twice
       // The Spring Hare: its chance for your hits' damage to be Lucky (rolled twice, the higher)
       // and the tree's chance for lightning damage to be Lucky
-      const mine = !/minion/.test(S.src || ''), LK = mine && (Math.random() * 100 < (D.sum?.['chance_for_extra_damage_roll_%'] || 0) || D.attack && (sheet().luckySurr || D.sum?.attack_damage_is_lucky_if_surrounded) && meIs.Surrounded() || sheet().luckyLow && d.life <= d.max * LOW || sheet().luckyHeavy && d.st.stun > 0), LL = mine && Math.random() * 100 < (D.sum?.['chance_for_extra_damage_roll_with_lightning_damage_%'] || 0), LS = mine && crit && S.P.spell && Math.random() * 100 < (D.sum?.['spell_critical_hit_chance_%_for_lucky_damage'] || 0);   // Seed of Cataclysm: spell damage with critical hits
+      const mine = !/minion/.test(S.src || ''), LK = mine && (Math.random() * 100 < (S.lucky || 0) || Math.random() * 100 < (D.sum?.['chance_for_extra_damage_roll_%'] || 0) || D.attack && (sheet().luckySurr || D.sum?.attack_damage_is_lucky_if_surrounded) && meIs.Surrounded() || sheet().luckyLow && d.life <= d.max * LOW || sheet().luckyHeavy && d.st.stun > 0), LL = mine && Math.random() * 100 < (D.sum?.['chance_for_extra_damage_roll_with_lightning_damage_%'] || 0), LS = mine && crit && S.P.spell && Math.random() * 100 < (D.sum?.['spell_critical_hit_chance_%_for_lucky_damage'] || 0);   // Seed of Cataclysm: spell damage with critical hits
       const MM = D.attack && D.sum?.local_damage_roll_always_min_or_max;   // Skysliver: the least or the most of each type
       for (const el in D.hits) { const [lo, hi] = D.hits[el]; raw[el] = (lo + (MM ? Math.round(Math.random()) : LK || LS || LL && el === 'lightning' ? Math.max(Math.random(), Math.random()) : Math.random()) * (hi - lo)) * m * g * (el === 'physical' ? gp : 1) * cm * (W.dmg[el] ?? 1); }
       // gained as extra damage of another type against an enemy in a state: of the hit's damage after its modifiers, not
@@ -1043,6 +1043,8 @@ export function initScene(el, api) {
   // note: Corrupted Blood's debuffs share one duration, refreshed (the game times each one)
   const trigReady = {}, fields = { static: [], rift: [] }, crystals = [];
   // a triggered skill's cooldown and stored uses: false while none is left
+  // one cooldown use back for each skill of the build ok(B) picks: the soonest of its uses still to come
+  const regainUse = ok => api.build().gems.forEach((g, j) => { const B = base(j), R = B && ok(B) && cdReady[B.name]?.filter(at => at > time); if (R?.length) { R.sort((a, b) => a - b); R.shift(); cdReady[B.name] = R; } });
   const spend = T => { if (!T.cooldown) return true; const r = trigReady[T.id] = (trigReady[T.id] || []).filter(at => at > time); return r.length < (T.uses || 1) && r.push(time + T.cooldown / 1000) > 0; };
   const KINDS = [['base_number_of_living_lightning_allowed', null], ['shocking_rift_number_of_pulses', 'rift'], ['grounding_shocks_pulse_delay_ms', 'static'],
     ['chance_to_trigger_volcanic_eruption', 'erupt'], ['number_of_chains', 'current'], ['triggered_by_support_electrocute_lineage_%', 'fulminate'],
@@ -1187,7 +1189,8 @@ export function initScene(el, api) {
       if (a === 'ignite' && !S.src && !v.sim && sheet().igniteSelf) suffer('ignite', o?.dur ?? DUR.ignite, { dot: { dps: v.raw * (o?.eff || 1), el: v.el } });   // the tree's: your ignites reflected to you
     }
     if (a === 'maim') o = { ...o, mag: (o?.mag ?? MAIM.move) * slowK(S) };   // the skill's increased Slow Magnitude of the debuffs it inflicts
-    if (o?.mag && critHit === S && S.dmg.ail?.critAil?.[a]) o = { ...o, mag: o.mag * S.dmg.ail.critAil[a] };   // a shock / chill from a critical hit
+    if (o?.mag && critHit === S && S.dmg.ail?.critAil?.[a]) o = { ...o, mag: o.mag * S.dmg.ail.critAil[a] };
+    if (o?.mag && S.ndK) o = { ...o, mag: o.mag * S.ndK };   // a trap set off by breaking Stealth (Careful Planning)   // a shock / chill from a critical hit
     if (a === 'bleed') d.red = S.dmg?.sum?.['bleeding_monsters_attack_speed_+%'] != null && S.dmg.sum;   // See Red: they move and attack faster while bleeding
     if (a === 'ignite' && !S.src && !(time < me.earch) && time >= (me.earch ?? -99) + SK.archon_time[1] && Math.random() * 100 < (S.dmg?.sum?.['gain_archon_elemental_when_you_ignite_enemy_chance_%'] || 0)) earchGo(sheet().earch || { time: SK.archon_time[0] });   // Arbiter's Ignition: Elemental Archon
     if (a === 'stun' && !S.src && sheet().ancStun && ['rare', 'unique'].includes(d.stat.rarity)) me.ancNext = time + sheet().ancStun;   // the tree's: the next attack within its seconds is Ancestrally Boosted
@@ -1458,7 +1461,7 @@ export function initScene(el, api) {
   function build(d, a, n, S, A) {
     if (!(n > 0) || d.st[a] > 0 || d.imm[a] > 0) return;
     if (a === 'stun' && d.dazed > time) n *= 1 + DAZE.stun * (sheet().dazeMag || 1) / 100;
-    if (IMMOB.includes(a)) n *= 1 + (d.mark?.S.dmg?.stats?.['skill_buff_grants_enemy_immobilisation_buildup_+%'] || 0) / 100;   // Assassin's Mark: more Immobilisation buildup on the marked enemy
+    if (IMMOB.includes(a)) n *= (1 + (d.mark?.S.dmg?.stats?.['skill_buff_grants_enemy_immobilisation_buildup_+%'] || 0) / 100) * (S?.immobK || 1);   // Assassin's Mark: more Immobilisation buildup on the marked enemy
     const G = BAR[a], hard = d.lock[a] > 0 ? 1 + GC[G + 'ThresholdModifier'] / 100 : 1;
     d.bar[a] = (d.bar[a] || 0) + n / (Math.max(1, (a === 'stun' ? d.stat.poise : d.stat.ailPoise) * awe(d, a === 'stun' ? 'stun' : 'ailment')) * hard) * 100; d.calm = 0;
     if (a === 'stun' && S.dmg?.sum?.cannot_cause_stun_but_allow_stun_buildup) { d.bar.stun = Math.min(d.bar.stun, 100); return; }   // Brink: it builds up, and the hit of another skill Stuns
@@ -1692,7 +1695,7 @@ export function initScene(el, api) {
     const X = onS('Shard Scavenger'); if (!X || time < me.scavCd) return;
     me.scavCd = time + (X.dmg?.stats?.base_secondary_skill_effect_duration || 0) / 1000;
     for (const k in clips) delete clips[k];
-    api.build().gems.forEach((g, j) => { const B = base(j), R = B?.kind === 'grenade' && cdReady[B.name]; if (R?.length) { R.sort((a, b) => a - b); R.shift(); } });
+    regainUse(B => B.kind === 'grenade');
     me.scavUntil = time + durOf(X); setBuff({ label: X.label, name: X.name, c: css(SCAV.glow), s: durOf(X) }); say(t('{0}: crossbow reloaded', X.label), SCAV.glow);
     fx.glow(hand(), .5, SCAV.glint, .3, 2.4);
     for (let i = 0; i < 25; i++) later(rnd(0, .3), () => fx.emit(1, { p: { x: pp.x + rnd(-.15, .15), y: 1.1, z: pp.z + rnd(-.15, .15) }, r: .05, v: 1.6, up: 2.5, life: rnd(.5, 1), size: .09, c: SCAV.shell, c2: SCAV.glint, k: 2.6, g: 9, drag: .3 }));
@@ -2682,6 +2685,7 @@ export function initScene(el, api) {
     { const BH = S && d.stat.rarity === 'rare' && (S.dmg?.sum?.support_executioner_gain_two_rare_monster_mod_on_kill_ms ? 2 : S.dmg?.sum?.support_executioner_gain_one_rare_monster_mod_on_kill_ms ? 1 : 0), ids = BH ? (d.modKey || '').split(',').filter(Boolean).sort(() => Math.random() - .5).slice(0, BH) : [];
       if (ids.length) { (me.hh ||= []).push({ stats: modStats(ids), until: time + (S.dmg.sum.support_executioner_gain_two_rare_monster_mod_on_kill_ms || S.dmg.sum.support_executioner_gain_one_rare_monster_mod_on_kill_ms) / 1000 }); shC.at = -99; } }
     stalkKill(d);   // Bloodstalker's Prey
+    const CT = S && !/minion/.test(S.src || '') && S.dmg?.sum?.['%_chance_on_kill_per_ailment_on_enemy_to_reset_single_cooldown_charge_of_each_trap_skill_independently'], nA = CT && DRAINED.filter(a => d.st[a] > 0).length; if (nA) regainUse(B => B.P?.trap && Math.random() * 100 < CT * nA);   // Catalytic Trigger: its chance per ailment on it, for each trap skill apart
     d.dead = true; stats.kills++; if (S) me.killAt = time; if (S && d.st.shock > 0) me.es = Math.min(me.maxE, me.es + me.maxE * (S.dmg?.sum?.['support_recover_%_maximum_energy_shield_killing_shocked_enemies'] || 0) / 100);   /* Shock Siphon */ if (S && Math.random() * 100 < (sheet().volOnKill || 0)) { gainVol(1); }   /* Volatility on kill */ record('kill', S?.label || '?', d.mon.name); if (!S?.src) gainRage(sheet().rage?.gain.kill);
     // Headhunter: a rare monster you kill gives you its modifiers for the text's seconds
     const HH = S && !S.src && sheet().headhunter; if (HH && d.stat.rarity === 'rare' && Object.keys(d.stat.rare).length) { (me.hh ||= []).push({ stats: d.stat.rare, until: time + HH }); shC.at = -99; setBuff({ label: `${t('Headhunter')}: ${d.mon.name}`, c: css('gold'), s: HH }); }
@@ -4767,13 +4771,14 @@ export function initScene(el, api) {
   }
   function stealthIn(grace = STEALTH.grace) {
     me.stealth = { at: time, grace: time + grace };
-    api.build().gems.forEach((g, j) => { const B = base(j), R = B?.P?.trap && cdReady[B.name]; if (R?.length) { R.sort((a, b) => a - b); R.shift(); } });   // Traps regain one cooldown use upon entering it
+    regainUse(B => B.P?.trap);   // Traps regain one cooldown use upon entering it
     for (const d of dummies) if (!d.dead) { d.spot = 0; d.aggro = false; if (dist(d.pos, pp) <= STEALTH.alertR) d.alert = time + STEALTH.alertFor; }
     fx.emit(20, { p: { x: pp.x, y: .6, z: pp.z }, r: .4, h: 1.4, v: .6, up: .4, life: rnd(.5, 1), size: .4, grow: 1.8, c: SHD.smoke, smoke: true, a: .5, drag: 1.5 });
     fx.glow({ x: pp.x, y: 1.1, z: pp.z }, 1.2, SHD.glow, .35, 1.4);
   }
   function stealthOut() {
     if (!me.stealth) return; me.stealth = null;
+    objs.filter(o => o.trap && !o.dead && o.ready()).forEach((o, k) => o.fire(k));   // the Traps held while in it, in the order thrown (KeywordPopups Trap; its short delay between them is not in the data: none here)
     fx.emit(12, { p: { x: pp.x, y: .8, z: pp.z }, r: .3, h: 1.2, v: 1, up: .3, life: rnd(.3, .6), size: .3, grow: 1.6, c: SHD.smoke, smoke: true, a: .45, drag: 2 });
   }
   // an enemy that keeps you within its detection range for its detection time spots you, its range shown on the ground and
@@ -5489,14 +5494,27 @@ export function initScene(el, api) {
   function hazardAt(X, p, dur, o = {}) {
     const arm = o.arm || 0, hold = Math.max(arm, X.dmg?.sum?.hazards_cant_trigger_x_seconds_after_creation || 0), c = o.c || 'dust', reach = o.reach || X.A, g = holder(p);   // Controlled Hazard: not set off before its seconds
     const decal = !o.bare && fx.decal(p, reach, o.tex || 'patch', c, { a: .8, k: 1, ...o.look }); if (o.mesh) g.add(o.mesh);   // bare: no mark on the ground (a Caltrop)
-    const e = thing(g, dur, { name: X.name, hazard: true,
+    // Delayed Reaction: set off only as it can first be (an enemy there) or at the end of its duration, wherever they are
+    const DR = X.dmg?.sum?.hazards_trigger_at_end_of_duration_instead, near = () => dummies.some(d => !d.dead && inSight(p, d.pos) && dist(d.pos, p) <= reach + SIM.body);
+    // k: its place among the traps set off by breaking Stealth, for the tree's bonuses by that order (Careful Planning,
+    // Prospero's Pact, Devastating Devices: first, second, third)
+    const fire = k => {
+      const W = ['first', 'second', 'third'][k], b = n => W && X.dmg?.sum?.[`${W}_trap_triggered_by_breaking_stealth_${n}`] || 0;
+      const S2 = { ...X, haz: true, mult: X.mult * (e.s < .5 && o.early ? 1 + o.early / 100 : 1) * (o.more?.(e.s - arm) ?? 1) * (1 + b('damage_+%') / 100), lucky: b('lucky_damage_chance_+%'), immobK: 1 + b('immobilisation_buildup_+%') / 100, ndK: 1 + b('non_damaging_ailment_effect_+%') / 100 };   // its increased damage as more here
+      e.set = true; me.hazTrig = [...(me.hazTrig || []).filter(t => time - t <= RECENT), time];   // the Hazards triggered recently
+      o.set?.(p);
+      const RE = (X.dmg?.sum?.['hazard_rearm_surpassing_%_chance'] || 0) + (o.trap ? X.dmg?.sum?.['trap_rearm_surpassing_%_chance'] || 0 : 0) + b('surpassing_rearm_chance_+%');   // the tree's: none over 100% in the game
+      later(o.delay || 0, () => { if (!DR && Math.random() * 100 < RE) e.set = false; else e.dead = true; for (const d of inside(p, X.A)) d.hazAt = time; area(p, X.A, S2); o.then?.(p);
+        if (o.boom) o.boom(p); else fx.emit(10, { p: { x: p.x, y: .2, z: p.z }, r: X.A, v: 1.5, up: 1, life: .3, size: .1, c, c2: 'white' }); });
+    };
+    const e = thing(g, dur, { name: X.name, hazard: true, trap: !!o.trap, fire,
+      ready: () => !DR && !e.set && e.s >= hold && near(),
       tick() {
-        if (e.set || e.s < hold || !dummies.some(d => !d.dead && inSight(p, d.pos) && dist(d.pos, p) <= reach + SIM.body)) return;
-        const S2 = { ...X, haz: true, mult: X.mult * (e.s < .5 && o.early ? 1 + o.early / 100 : 1) * (o.more?.(e.s - arm) ?? 1) }; e.set = true; me.hazTrig = [...(me.hazTrig || []).filter(t => time - t <= RECENT), time];   // the Hazards triggered recently
-        o.set?.(p);
-        later(o.delay || 0, () => { if (Math.random() * 100 < (X.dmg?.sum?.['hazard_rearm_surpassing_%_chance'] || 0)) e.set = false; else e.dead = true; for (const d of inside(p, X.A)) d.hazAt = time; area(p, X.A, S2); o.then?.(p);
-          if (o.boom) o.boom(p); else fx.emit(10, { p: { x: p.x, y: .2, z: p.z }, r: X.A, v: 1.5, up: 1, life: .3, size: .1, c, c2: 'white' }); });
+        if (o.trap && me.stealth) return;   // Traps do not go off while you are in Stealth (KeywordPopups Trap)
+        if (DR) { if (!e.chk && e.s >= hold) { e.chk = true; if (near()) fire(); } return; }
+        if (e.ready()) fire();
       },
+      end: () => { if (DR && !e.set && !(o.trap && me.stealth)) { e.dead = false; e.dur = Infinity; fire(); } },
       off: () => decal && decal.remove() });
   }
   const around = (c, r) => { const a = rnd(TAU), k = rnd(r); return { x: c.x + Math.sin(a) * k, z: c.z + Math.cos(a) * k }; };
@@ -5874,6 +5892,19 @@ export function initScene(el, api) {
   }
   function calThrow(X, from, to, dur) {
     lob(calMesh(), V(from.x, .8, from.z), V(to.x, .07, to.z), .5, .8, () => hazardAt(X, to, dur, { bare: true, mesh: calMesh(), boom: q => calBoom(q, X.A) }), { spin: true, trail: CALT.smoke });
+  }
+  // Traps (KeywordPopups Trap): thrown to the spot (its flight the Caltrops'), each arms TrapBaseArmingTimeMs after landing
+  // and goes off as an enemy comes within TrapBaseDetectionRadius, up to the Trap Limit (the oldest gives way); none
+  // expire (TrapBaseExpirationDurationMs 0), unless Delayed Reaction gives them its duration. Their look is a stand-in
+  // till the skill's look review: the trap a dark box, its explosion the hazard's
+  function trapThrow(S) {
+    const sum = S.dmg?.sum || {}, from = S.from || pp, to = { x: S.at.x, z: S.at.z };
+    const dur = GC.TrapBaseExpirationDurationMs / 1000 || (sum.support_delayed_reaction_base_hazard_duration_override || 0) / 1000 || Infinity;
+    const box = () => { const m = new THREE.Mesh(new THREE.BoxGeometry(.3, .14, .3), new THREE.MeshStandardMaterial({ color: 0x4a3c2e, roughness: .7 })); m.position.y = .07; m.userData.own = true; return m; };
+    lob(box(), V(from.x, .8, from.z), V(to.x, .07, to.z), .5, .8, () => {
+      limit(o => o.trap, GC.TrapBaseLimit + (sum.base_number_of_traps_allowed || 0), S);
+      hazardAt(S, to, dur, { trap: true, arm: GC.TrapBaseArmingTimeMs / 1000, reach: GC.TrapBaseDetectionRadius / 10, mesh: box(), tex: 'rune', c: S.el, look: { a: .5 } });
+    }, { spin: true });
   }
   // Earthquake's look (quake_slam; its tutorial video). Its slam (quakeslam_one, quakeslam_second): a flash for 0.28 s
   // (flash: 0.53 / 0.45 / 0.33), a pulse for 0.4 s (0.37 / 0.3 / 0.27), dirt flung for 1 s (0.27 / 0.26 / 0.25), a ring of
@@ -11265,6 +11296,7 @@ export function initScene(el, api) {
     },
     zone(S) {
       if (S.name === 'Bone Blast') return boneBlast(S);
+      if (S.P.trap) return trapThrow(S);
       const P = S.P, R = S.A, dur = P.plant && P.dur || Math.min(P.dur || SIM.groundTime, 12); let c = S.at;   // a plant lasts its own duration (Nature's Archon's 200% more)
       // Spearfield: its spears burst out of the ground in front of you across its area, up to its most (the oldest give
       // way); each stays its duration or explodes when an enemy touches it, hitting around it (its secondary radius) with
