@@ -1,7 +1,7 @@
 // Skills tab laid out like the in-game skill panel: icon, level, name and support sockets per skill.
 // Everything from gems.json / skills.json (game tables): support compatibility (skill types, RPN with OR/AND/NOT),
 // support families, max sockets (Jeweller's Orb actions) and support gem capacity (ClientStrings: 5 attribute = 1).
-import { t, esc, tn, fmt, lang, kwPlain, kwHtml, fold, KW } from './i18n.js';
+import { t, esc, tn, fmt, lang, kwPlain, kwHtml, fold, termOf } from './i18n.js';
 import { attributes, skill, reservation, totem, usedBy, nthOfName, metasFor, linkMetas, condKey, GEM, gemName, subsOf, subDamage, typeSets, fitsGem, skillWindow, windowStats, offHand } from './calc.js';
 import { BINDABLE, UNDEAD, BEASTS, enemy } from './enemies.js';
 // a bindable monster as the picker lists it: varieties of one name (their skills differ) by the tail of their game id
@@ -37,8 +37,6 @@ const DTYPE = { physical: 'Physical Damage', fire: 'Fire Damage', cold: 'Cold Da
 
 // the conditions of the skill's bonuses (calc.js out.when) the player can say hold, one row each with the lines that need
 // it: a tick, or a count for a "per" one (empty: not counted). b.conds keeps them for every skill of the build
-// a condition's name: the game's term for it where it has one (KeywordPopups: Darkness), else its words
-const termOf = n => KW[n]?.['term_' + lang] || KW[n]?.term || n.replace(/([a-z])([A-Z0-9])/g, '$1 $2');
 function condRows(s, b, sum) {
   const by = new Map();
   for (const w of s.when || []) {

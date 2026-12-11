@@ -32,6 +32,8 @@ export const KW = await fetch('poe2_data/available/keywords.json').then(r => r.o
 // text to search by: no accents or other marks, lower case ("cañón" finds "Canon" and back)
 export const fold = s => String(s).normalize('NFD').replace(/\p{M}/gu, '').toLowerCase();
 export const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+// a keyword's name in the game's words (KeywordPopups: Darkness), else its id's words
+export const termOf = n => KW[n]?.['term_' + lang] || KW[n]?.term || n.replace(/([a-z])([A-Z0-9])/g, '$1 $2');
 export const kwPlain = s => (s || '').replace(KWRE, (m, k, x) => x ?? k);
 // as HTML: a keyword the game explains on hover (KeywordPopups) shows that explanation as its tooltip (escaping
 // leaves the markup's [ | ] alone)
