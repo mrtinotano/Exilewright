@@ -668,6 +668,7 @@ export function character(b, sum) {
   c.reserved = (b.gems || []).reduce((t, g) => t + (isOn(g) ? reservation(g, sum, b, false, c.life || 0) : 0), 0);   // spirit reserved by the build's persistent skills (here: Prism Guardian's is by the maximum life)
   // Embrace the Night (keystone_darkness; KeywordPopups EmbraceTheNight): no Spirit, Nightguard 100 + 10 per level, damage taken
   // reserved from it before life or energy shield, each reservation lasting 5 s (the former Darkness: *_old_darkness stats)
+  c.darkMax = darkMax(sum);   // 1.0's Darkness (Ambushing attacks expend it)
   if (sum.keystone_darkness) { c.spirit = 0; c.darkness = Math.round((100 + 10 * lvl) * (pct('maximum_old_darkness_+%') + v(sum, 'maximum_old_darkness_+%_per_capped_chaos_damage_resistance') * Math.max(0, c.res.chaos.capped) / 100)); c.darkFor = 5; }
   return c;
 }
@@ -1324,6 +1325,8 @@ export function charConds(sum) {
   return R;
 }
 // sum with what the states b.conds holds add (app.js sumOf: the planner's numbers, not the simulator's)
+// 1.0's maximum Darkness (KeywordPopups Darkness: 30 by default, GameConstants BaseMaximumDarkness), doubled by its stat
+function darkMax(sum) { return ((MON_K.game?.BaseMaximumDarkness ?? 0) + v(sum, 'maximum_darkness')) * (sum.maximum_darkness_is_doubled ? 2 : 1); }
 export const withConds = (sum, conds) => { if (conds) for (const [k, key, to, x = 1] of charConds(sum)) if (conds[key]) sum[to] = (sum[to] || 0) + sum[k] * x; return sum; };
 // a condition of out.when as the planner's panel keeps it: "enemy:Frozen", "Surrounded", "#PowerCharge" (a count)
 export const condKey = c => (/^Multiplier/.test(c.type) ? '#' : c.actor === 'enemy' ? 'enemy:' : '') + c.var;
@@ -1720,6 +1723,19 @@ export function skill(g, b, treeGear) {
   const EA = (tags.includes('melee') ? finals['support_elemental_assault_melee_damage_+%_final_per_elemental_ailment_on_target'] || 0 : 0) + (attack ? finals['support_elemental_armament_attack_damage_+%_final_per_elemental_ailment_on_target'] || 0 : 0);
   if (EA) out.when.push({ stat: 'support_elemental_assault_melee_damage_+%_final_per_elemental_ailment_on_target', cond: [{ type: 'Multiplier', var: 'ElementalAilments' }], val: EA, what: 'damage', w: Object.fromEntries(DMG.map(t => [t, 1])) });
   const XP = v(sum, 'critical_hit_damage_+%_against_enemies_exited_your_presence_recently'); if (XP) out.when.push({ stat: 'critical_hit_damage_+%_against_enemies_exited_your_presence_recently', cond: [{ type: 'ActorCondition', actor: 'enemy', var: 'ExitedPresenceRecently' }], val: XP, what: 'critBonus', w: cbW });
+  // 1.0's Opening Blows (KeywordPopups OpeningBlow): a hit on an enemy still above a share of its life (the scene's, on each hit)
+  for (const [k, what] of [['opening_strike_damage_+%', 'damage'], ['opening_strike_critical_strike_chance_+%', 'crit'], ['opening_strike_critical_damage_bonus_+', 'critBonus']]) {
+    const x = v(sum, k); if (x) out.when.push({ stat: k, cond: [{ type: 'ActorCondition', actor: 'enemy', var: 'OpeningBlow' }], val: x, what, w: what === 'damage' ? out.incW : what === 'crit' ? critW : cbW }); }
+  // Ambushing (KeywordPopups Ambushing): an attack used in Stealth that breaks it; it expends all your Darkness, 2% more
+  // damage each (GameConstants BaseMoreDamagePerDarkness), counted as more with "count as consuming increased Darkness"
+  if (attack) {
+    const AM = [{ type: 'Condition', var: 'Ambushing' }];
+    for (const [k, what] of [['ambushing_skill_damage_+%', 'damage'], ['ambushing_skill_critical_strike_chance_+%', 'crit'], ['ambushing_skill_critical_strike_damage_+%', 'critBonus']]) {
+      const x = v(sum, k); if (x) out.when.push({ stat: k, cond: AM, val: x, what, w: what === 'damage' ? out.incW : what === 'crit' ? critW : cbW }); }
+    const per = (MON_K.game?.BaseMoreDamagePerDarkness ?? 0) * (1 + v(sum, 'skills_count_as_consuming_darkness_amount_+%') / 100);
+    if (per) out.when.push({ cond: [...AM, { type: 'Multiplier', var: 'Darkness' }], val: per, what: 'damage', w: Object.fromEntries(DMG.map(t => [t, 1])), stacks: darkMax(sum) });
+  }
+  { const k = 'chaos_damage_+%_per_darkness_spent_in_the_past_8_seconds_up_to_30%', x = v(sum, k); if (x) out.when.push({ stat: k, cond: [{ type: 'Multiplier', var: 'DarknessSpentPast8' }], val: x, cap: 30, what: 'damage', w: { chaos: out.incW.chaos } }); }
   // the tree's per recent use: elemental penetration per Glory skill used in the last 6 s; increased damage per Glory consumed
   // in the last 6 s (attacks, up to 100%), per Combo the skill consumes (up to 40%), per Hazard triggered recently (up to 50%)
   const by = (k, cv, cap, ok = true) => { const x = ok && v(sum, k); if (x) out.when.push({ stat: k, cond: [{ type: 'Multiplier', var: cv }], val: x, cap, what: 'damage', w: out.incW }); };
@@ -2420,6 +2436,9 @@ function curseOf(st, sum, finals = {}) {
   console.assert(Math.round(c.cooldown) === 10989 && c.uses === 2 && c.cdInc === -9, 'cooldown and uses', c); }
 // a gem marked corrupted: the levels of corrupted gems (Atziri's Rule), not another's
 { const s = { 'corrupted_spell_skill_gem_level_+': 3 }, L = c => gemStats({ name: 'Fireball', level: 10, corrupted: c }, s)._level; console.assert(L(true) === 13 && L(false) === 10, 'corrupted gems', L(true), L(false)); }
+{ const g = { name: 'Mace Strike', level: 20 }, b = { gems: [], items: { weapon: newItem('Wooden Club') }, level: 50 }, s = { 'opening_strike_damage_+%': 40, maximum_darkness: 10 };
+  const x = skill(g, b, s).avg, y = skill(g, { ...b, conds: { Ambushing: 1, '#Darkness': 99, 'enemy:OpeningBlow': 1 } }, s).avg;
+  console.assert(Math.abs(y / x - 1.4 * 1.8) < .03 && !skill({ name: 'Spark', level: 20 }, b, { 'ambushing_skill_damage_+%': 50 }).when.some(w => w.cond.some(c => c.var === 'Ambushing')), 'Opening Blows; an Ambushing attack: 2% more per Darkness, 30 + 10 at most; spells never Ambush'); }
 console.assert(skill({ name: 'Mortar Cannon', level: 18, supports: ['Multishot II'] }, { gems: [], items: {} }, {}).speed === 1, 'meta gem supports');
 // self-check: mana cost. Orb of Storms 20 costs 129 (Efficiency I's 30% less: 91, up; Lifetap: 129 life instead); Shock Conduction II's x1.2 makes it 154 (154.8 down), 10% reduced
 // 139 (138.6 up), 25% cost efficiency 111; Runic Tempering costs per second, not rounded

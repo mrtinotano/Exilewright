@@ -269,6 +269,7 @@ save('gems.json', gems)
 # ones they use: {id: {term, def, term_<code>, def_<code>}}
 KW = re.compile(r'\[([^\]|]+)(?:\|[^\]]*)?\]')
 used = {m for g in gems for k, v in g.items() if k.startswith('description') and v for m in KW.findall(v)}
+used |= {'Darkness', 'OpeningBlow'}   # the planner's conditions name these (skills.js condRows)
 kw_langs = load_langs('KeywordPopups')
 save('keywords.json', {k['Id']: {'term': plain(k['Term']), 'def': plain(k['Definition']), **tr(kw_langs, i, 'Term', 'term'), **tr(kw_langs, i, 'Definition', 'def')}
                        for i, k in enumerate(load('KeywordPopups')) if k['Id'] in used})
@@ -1356,7 +1357,7 @@ with open(os.path.join(OUT, 'monsters.json'), 'w', encoding='utf8') as f:
             'poison_per_minute': game['PoisonHitDamagePercentPerMinute'], 'poison_duration': game['BasePoisonDuration'],
             # every other ailment rule on a monster, as GameConstants names it (chance multipliers, buildup scales, durations,
             # the harder-to-freeze / stun window after one), plus the monster's own heavy stun length and poise decay (monster.ot)
-            'game': {k: v for k, v in game.items() if re.match(r'(Shock|Ignite|MiscAilment|AilmentChance|Chill|Freeze|HeavyStun|Electrocute|Pin|BaseShock|BaseChill|BaseFlammability|CullingStrike|JaggedGround)', k) and not k.endswith('Player')},
+            'game': {k: v for k, v in game.items() if re.match(r'(Shock|Ignite|MiscAilment|AilmentChance|Chill|Freeze|HeavyStun|Electrocute|Pin|BaseShock|BaseChill|BaseFlammability|CullingStrike|JaggedGround|OpeningStrike|BaseMaximumDarkness|BaseMoreDamagePerDarkness|Stealth|TrapBase)', k) and not k.endswith('Player')},
             # the same rules where the game has its own for a player hit by a monster (FreezeDurationPlayer...), without "Player"
             'player': {k[:-6]: v for k, v in game.items() if k.endswith('Player') and re.match(r'(Freeze|BaseChill|BaseShock|BaseFlammability|HeavyStun|Electrocute|Pin)', k)},
             'heavy_stun_ms': mon_stats.get('base_heavy_stun_duration_ms'), 'poise_decay_delay_ms': mon_stats.get('poise_decay_delay_ms'), 'poise_decay_per_second': mon_stats.get('poise_decay_%_per_second'),
