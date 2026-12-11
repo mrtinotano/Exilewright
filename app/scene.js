@@ -8015,8 +8015,8 @@ export function initScene(el, api) {
     const look = {
       start(f, p) { f.group.traverse(m => { if (m.isMesh) m.visible = false; }); f.eyes.visible = false; G = makeHumanoid(fx); G.setLook(api.look?.(true)); f.group.add(G.group); last = { x: p.x, z: p.z }; },
       tick(dt, e) { const R = S.dmg?.squireRage; e.rageMax = R?.max; if (e.rage > 0 && R && time - (e.ragedAt ?? -9) > R.delay) e.rage = Math.max(0, e.rage - R.loss * dt);
-        const step = dist(e.pos, last), moving = step > 1e-3; last = { x: e.pos.x, z: e.pos.z }; G.update(dt, { moving, speed: 4 }); kaomStep(e.kaom, step, e.pos);
-        G.group.traverse(sqDye); },   // its colours a little apart from yours (its model loads after)   // its Kaom's Volcanic Steps
+        const step = dist(e.pos, last), moving = step > 1e-3; last = { x: e.pos.x, z: e.pos.z }; G.update(dt, { moving, speed: 4 }); kaomStep(e.kaom, step, e.pos);   // its Kaom's Volcanic Steps
+        G.group.traverse(sqDye); },   // its colours apart from yours (its model loads after)
       end() { G.dispose(); } };
     const bomb = (e, d) => {
       const k = js.map((_, i) => (n + i) % js.length).find(i => time >= (ready[i] ?? 0) && !base(js[i])?.dmg?.noUse && !['parry', 'shield'].includes(base(js[i])?.kind)), X = k != null && mk(js[k]);   // not one its gear cannot use (Shield Charge without a shield), nor Parry and Raise Shield (only your shield raised; its own block not simulated)
