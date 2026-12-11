@@ -1984,6 +1984,7 @@ export function initScene(el, api) {
     const st = S.dmg.stats, X = partOf(S, 'BloodHuntExplosionPlayer'), xs = X?.dmg.stats, n = d.blood || 0;
     if (!X || n < st.blood_hunt_X_blood_loss_consumed_to_explode) return;
     d.blood = 0; clear(d, 'bleed'); delete d.burn.bleed;
+    if (sheet().bloodEat) leechIn('life', n * sheet().bloodEat / 100);   // Blood of the Arena: the Blood Loss consumed leeched as life
     const c = { x: d.pos.x, z: d.pos.z }, R = X.A * Math.sqrt(1 + Math.min(500, xs['blood_hunt_skill_area_of_effect_+%_final_per_X_blood_loss_consumed_up_to_500%'] * Math.floor(n / xs['blood_hunt_X_blood_loss_consumed_for_skill_area_of_effect_+%_final'])) / 100);
     bhBlast(c, R); area(c, R, { ...X, mult: S.mult });
     for (const e of inside(c, R)) damage(e, n * xs['blood_hunt_explosion_%_blood_loss_to_deal_as_life_loss'] / 100, X, false, true);
@@ -2751,6 +2752,7 @@ export function initScene(el, api) {
     const TW = sheet().killTwice || has(d, 'bleed') && Math.random() * 100 < (S?.dmg?.sum?.['on_kill_effect_occur_twice_chance_%_vs_bleeding_enemies'] || 0);   // Tear: on a Bleeding enemy
     if (KR) for (let k = TW ? 2 : 1; k > 0; k--) { me.life = Math.min(me.maxL, Math.random() * 100 < KR.full ? me.maxL : me.life + KR.life + me.maxL * KR.lifePct / 100 + (has(d, 'poison') ? me.maxL * (KR.poisoned + sheet().poisonKill * (d.burn2?.until > time ? 2 : 1)) / 100 : 0)); if (!sheet().manaRegenOnly) me.mana = Math.max(0, Math.min(me.maxM, me.mana + me.maxM * KR.mana / 100 + KR.manaFlat)); }   // Blessed Bonds' flat mana (Bluetongue's a loss)
     if (S && sheet().onsKill) me.onsUntil = Math.max(me.onsUntil || 0, time + sheet().onsKill);   // Death Rush: Onslaught on kill
+    if (S && !dot && !/minion|totem/.test(S.src || '') && d.blood > 0 && sheet().bloodKill) leechIn('life', d.blood * sheet().bloodKill / 100);   // Blood of the Arena: its share of the enemy's Blood Loss leeched as life on your Killing Blow (a hit: keywords.json KillingBlow)
     // heralds: an enemy that dies with the ailment of their element explodes
     for (const k in tog) {
       const T = tog[k], a = T.kind === 'herald' && !['Herald of Ash', 'Herald of Plague', 'Herald of Chayula'].includes(k) && (k !== 'Herald of Thunder' || S?.P?.attack) && AILMENT[T.P.el];   // Herald of Ash: ash(); Herald of Thunder: attack kills

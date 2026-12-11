@@ -133,7 +133,8 @@ const AURA_GRANTS = { ...Object.fromEntries(['fire', 'cold', 'lightning', 'chaos
   'base_skill_buff_total_maximum_energy_shield_+_to_apply': 'total_maximum_energy_shield_+', 'base_skill_buff_energy_shield_recharge_rate_+%_to_apply': 'energy_shield_recharge_rate_+%' };
 // and what the buff of a persistent skill grants you (most from its quality: "Buff grants 20% increased Fire damage"),
 // as the stats of yours they are; Alchemist's Boon's and Charge Regulation's stay theirs (SPEED_WHILE, skill(): their condition)
-const BUFF_GRANTS = { 'herald_of_ash_fire_damage_+%': 'fire_damage_+%', 'herald_of_ice_cold_damage_+%': 'cold_damage_+%', 'herald_of_thunder_lightning_damage_+%': 'lightning_damage_+%',
+const BUFF_GRANTS = { 'herald_of_ash_fire_damage_+%': 'fire_damage_+%', 'skill_grants_%_of_physical_hit_damage_you_deal_causes_additional_blood_loss': '%_of_physical_hit_damage_you_deal_causes_additional_blood_loss',
+  'skill_grants_leech_%_blood_loss_of_target_on_kill': 'leech_%_blood_loss_of_target_on_kill', 'skill_grants_leech_life_equal_to_%_blood_loss_consumed': 'leech_life_equal_to_%_blood_loss_consumed',   // Blood of the Arena 'herald_of_ice_cold_damage_+%': 'cold_damage_+%', 'herald_of_thunder_lightning_damage_+%': 'lightning_damage_+%',
   'herald_of_blood_global_physical_damage_granted_+%': 'physical_damage_+%', 'mana_remnants_global_mana_regeneration_rate_granted_+%': 'mana_regeneration_rate_+%',
   'time_of_need_global_life_regeneration_rate_granted_+%': 'life_regeneration_rate_+%', 'magma_barrier_maximum_block_chance_granted_%': 'additional_maximum_block_%',
   'cast_on_crit_global_critical_hit_chance_granted_+%': 'critical_strike_chance_+%', 'cast_on_dodge_dodge_roll_distance_granted_+': 'dodge_roll_base_travel_distance',
@@ -554,7 +555,8 @@ export function character(b, sum) {
       shock: v(sum, 'vivid_stag_shock_effect_%_final_per_cascade'), onEnd: v(sum, 'ascendancy_vivid_stag_gain_wisps_on_end'), home: v(sum, 'ascendancy_vivid_stag_home_in_on_enemies_within_X_angle_in_front') } : null,
     lament: { life: v(sum, 'consume_X_life_instead_of_last_crossbow_bolt'), load: v(sum, 'chance_to_load_a_bolt_on_killing_an_enemy_%') },   // The Last Lament
     olro: v(sum, 'local_maximum_added_lightning_damage_equal_to_total_monster_power_of_enemies_hit_in_past_20_seconds_up_to_X'),   // Olrovasara: its most
-    bloodHit: v(sum, '%_of_physical_hit_damage_you_deal_causes_additional_blood_loss'),   // Atziri's Acuity
+    bloodHit: v(sum, '%_of_physical_hit_damage_you_deal_causes_additional_blood_loss'),   // Atziri's Acuity, Blood of the Arena
+    bloodKill: v(sum, 'leech_%_blood_loss_of_target_on_kill'), bloodEat: v(sum, 'leech_life_equal_to_%_blood_loss_consumed'),   // Blood of the Arena: Blood Loss leeched as life
     regrow: sum.base_maximum_fragile_regrowth ? { max: sum.base_maximum_fragile_regrowth, gain: v(sum, 'gain_x_fragile_regrowth_per_second'), life: v(sum, 'life_regeneration_rate_per_minute_%_per_fragile_regrowth'), mana: v(sum, 'mana_regeneration_rate_+%_per_fragile_regrowth'), lose: !!v(sum, 'lose_all_fragile_regrowth_when_hit') } : null,   // Dustbloom
     prowess: v(sum, 'gain_druidic_prowess_per_X_rage_spent'),   // Amor Mandragora
     volCold: v(sum, 'volatility_physical_damage_taken_%_as_cold'),   // Dream Fragments
