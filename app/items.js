@@ -742,7 +742,14 @@ export function known(it) {
     console.assert(Object.keys(one).length && Object.keys(one).every(k => two[k] === 2 * one[k] && !(k in tt)) && tt.base_life_gain_per_target > 0 && !w({ helmet: make('The Bringer of Rain'), body: make('Iron Cuirass') }).body && w({ ring1: r }).ring1 === r,
       "Kalandra's Touch, Thief's Torment, The Bringer of Rain", one, two, tt); }
   if (fb) console.assert(R['attack_area_of_effect_+%'] === 7 && !R.additional_strength && R.local_hand_wraps_evasion_rating_per_2_levels > 0 && local({ ...rare, fists: 10 }).evasion === R.local_hand_wraps_evasion_rating_per_2_levels * 5, 'Fists of Stone: the modifiers of a rare', R); }
-export const basesFor = slot => D.bases.filter(b => b.slots.includes(slotType(slot)));   // every base a slot can hold (the Optimizer's Surprise me!)
+// the highest tier of every modifier base `name` rolls (no desecrated ones), each at its best roll: what the Optimizer's
+// Surprise me! makes its rares of
+export function rollable(name) {
+  const base = BASE[name], top = new Map(), fk = a => a.family + '|' + a.stats.map(([id]) => id);
+  for (const a of D.affixes) if (canRoll(a, base) && !(top.get(fk(a))?.level >= a.level)) top.set(fk(a), a);
+  return [...top.values()].map(a => ({ id: a.id, affix: a.affix, family: a.family, values: fixVals(a.stats) }));
+}
+export const basesFor = slot =>D.bases.filter(b => b.slots.includes(slotType(slot)));   // every base a slot can hold (the Optimizer's Surprise me!)
 export const slotClasses = slot =>[...new Set(D.bases.filter(b => b.slots.includes(slotType(slot))).map(b => b.class))];
 // Which stat each number of a modifier's lines is: the one with that range, as shown (reduced: negated; per second:
 // stored per minute...). -> [{ hash, at: [{ k (index in stats), scale (shown / stored) } | null per number shown] }]

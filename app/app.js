@@ -957,13 +957,22 @@ function preview(id, b = B()) {
   if (id !== have[0] && !p.length) return [];
   return [...(b.nodes.length ? [] : have), ...p];
 }
-// the ascendancy points of b on its notables picked at random, each with the way to it (the Optimizer's Surprise me!)
-function ascRandom(b) {
+// the ascendancy points of b on the notables that raise fs[0](build) the most per point, each with the way to it; when
+// none raises it, those that raise the next of fs (the Optimizer's Surprise me!). tick: awaited after each one taken
+async function ascBest(b, fs, tick) {
   for (;;) {
-    const left = TOTAL.asc - ascPaid(b), cost = id => preview(id, b).filter(n => !N[n].option).length;
-    const can = (ASC[b.asc] || []).filter(id => N[id].type === 'notable' && !N[id].option && !b.ascNodes.includes(id) && (c => c > 0 && c <= left)(cost(id)));
-    if (!can.length) return b;
-    toggle(b, can[Math.floor(Math.random() * can.length)]);
+    const left = TOTAL.asc - ascPaid(b), ways = new Map();
+    for (const id of ASC[b.asc] || []) if (N[id].type === 'notable' && !N[id].option && !b.ascNodes.includes(id)) {
+      const p = preview(id, b), c = p.filter(n => !N[n].option).length; if (c > 0 && c <= left) ways.set(id, { p, c }); }
+    let pick = null;
+    for (const f of fs) {
+      const now = f(b);
+      for (const [id, { p, c }] of ways) { const r = (f({ ...b, ascNodes: [...b.ascNodes, ...p] }) - now) / c; if (r > 1e-9 * Math.max(1, Math.abs(now)) && (!pick || r > pick.r)) pick = { id, r }; }
+      if (pick) break;
+    }
+    if (!pick) return b;
+    toggle(b, pick.id);
+    await tick?.();
   }
 }
 // the passives another unlocked go with it (the Oracle's own, with The Unseen Path); had: what was allocated before
@@ -1662,7 +1671,7 @@ useGeo(geo);
 const renderOpt = initOpt($('opt'), { build: B, id: () => cur, rev: () => rev, sumOf, snap, tree, N, rootOf: b => classRoot(b.asc), splitRoots, jewels: optJewels, total: TOTAL.tree, sockets: b => [...sockOn(b)].filter(isSock), setNodes, showOnTree,
   change: fn => { fn(B()); save(); renderSide(); drawTree(); },
   // Surprise me!: a new build (the ascendancies with a tree of their own), saved and opened as an imported one is
-  blank, ascs: ascs.filter(a => ascStart(a.name)), add: addBuild, ascRandom });
+  blank, ascs: ascs.filter(a => ascStart(a.name)), add: addBuild, ascBest });
 const lootEl = document.createElement('section');   // the equipment comparison: a section of Settings
 const renderLoot = initLoot(lootEl, { build: B, id: () => cur, sumOf, snap,
   sockets });
