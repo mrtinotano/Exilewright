@@ -1340,13 +1340,13 @@ export const dealt = x => !!x && (x.avg != null || Object.keys(x.dot).length > 0
 // (mercenary_companion_level_equals_player_level_minus_1), with a StrDex class's base attributes (Characters: 11 / 11 / 7),
 // the gem's to all attributes, its per socketed gem (each attribute the gem requires, doubled for a single-attribute
 // gem; its supports counted too), what every player minion has (PlayerMinionIntrinsicStats), your minion and companion
-// modifiers, and its more damage per different skill used in the past 8 s: all its skills counted, as used in turn.
-// ponytail: the minion supports in it (Feeding Frenzy...) are not applied to its skills yet
+// modifiers and those of the supports in Summon Squire (Feeding Frenzy's more damage), and its more damage per
+// different skill used in the past 8 s: all its skills counted, as used in turn.
 const SQ_ATTR = { str: 'additional_strength', dex: 'additional_dexterity', int: 'additional_intelligence' };
 export function squireFor(b, g, sum) {
   const i = (b.gems || []).indexOf(g), sq = i >= 0 && usedBy(b, i); if (sq?.name !== 'Summon Squire') return null;
   const st = gemStats(sq, sum), per = st.mercenary_companion_attributes_per_socketed_gem_of_attribute || 0, held = (b.gems || []).filter((x, j) => usedBy(b, j) === sq);
-  const s = minionStats(st, companion(sum), { ...SK.minion_intrinsic });
+  const W = withSupports(sq, sum), s = minionStats(st, companion(W.sum), { ...SK.minion_intrinsic });
   for (const [k, x] of Object.entries(gearStats(b.squire?.items || {}))) s[k] = (s[k] || 0) + x;
   s.additional_all_attributes = (s.additional_all_attributes || 0) + (st.additional_all_attributes || 0);
   for (const n of [...held.map(x => x.name), ...(sq.supports || []).filter(Boolean)]) {
@@ -1354,7 +1354,7 @@ export function squireFor(b, g, sum) {
     for (const k of ks) s[SQ_ATTR[k]] = (s[SQ_ATTR[k]] || 0) + per * (ks.length === 1 ? 2 : 1);
   }
   const more = (st['dynamic_minion_skills_used_in_8_seconds_damage_+%_final'] || 0) * new Set(held.map(x => x.name)).size;
-  return { b: { ...b, asc: 'Mercenary', nodes: [], ascNodes: [], level: Math.max(1, (b.level || 1) - 1), items: b.squire?.items || {}, swap: {}, wset: 1, squireOf: sq, squireMore: more }, sum: s };
+  return { b: { ...b, asc: 'Mercenary', nodes: [], ascNodes: [], level: Math.max(1, (b.level || 1) - 1), items: b.squire?.items || {}, swap: {}, wset: 1, squireOf: sq, squireMore: more, squireFin: W.fin }, sum: s };
 }
 // 1.0's Parry without a Buckler or Targe: a one-handed sword in the off hand, a Parrying Dagger in the off hand
 // (local_grants_skill_parry_dagger_if_offhand) or a Flourished Longsword (local_grants_skill_parry_two_handed_sword)
@@ -1393,7 +1393,10 @@ export function skill(g, b, treeGear) {
   const T = [...PT ? PT.types || [] : [...G.types || [], ...!g.asHit && d.hit?.types || []], ...own.includes('meta') ? [] : metaAdds(b, g)];
   const sp = (g.supports || []).filter((n, i, a) => !T.length || GEM[n] && canSupport(GEM[n], new Set([...T, ...a.flatMap((m, j) => j === i ? [] : GEM[m]?.adds || [])])));   // those that apply to it
   const { sum, fin, mods, finals, twice = new Set(), own: supOwn = {} } = withSupports({ ...g, supports: sp }, treeGear, b?.wset);
-  if (b.squireMore) fin['squire_damage_+%_final'] = b.squireMore;   // the Squire's more damage per different skill used (squireFor)
+  if (b.squireOf) {   // the Squire's more damage per different skill used and its supports' (as its, the minion's: squireFor)
+    fin['squire_damage_+%_final'] = b.squireMore;
+    for (const [k, x] of Object.entries(b.squireFin)) fin['squire_' + k.replace('minion_', '')] = x;
+  }
   // the meta gem's own support part, per its level, for the skills in it (Hand of Chayula: increased effect of its Marks
   // and duration of its Curses; Cast on Hit's increased damage). Its "more" and Blasphemy's radius are read elsewhere
   const gi = (b.gems || []).indexOf(g), meta = usedBy(b, gi >= 0 ? gi : (b.gems || []).findIndex(x => x.name === g.name));

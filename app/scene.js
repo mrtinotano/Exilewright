@@ -7965,12 +7965,23 @@ export function initScene(el, api) {
   // The Knight's Squire (Summon Squire: a Companion using your skill gems, SquireCompanion's uses_owners_skill_gems). It
   // uses the skills socketed in it one after another as they are off their cooldowns, from where it stands, with the
   // damage calc.js gives them as its own (squireFor), holding the weapon and off hand you gave it (b.squire). Its Warcries
-  // do not Empower your attacks. note: its figure is the mannequin; the order of its skills is the scene's
-  // ponytail: the attacks its Warcries Empower for it are not simulated (use() spends Empowerments only on yours), and a
-  // Warcry it uses still gives you its Rage, charges, Guard and Ancestral Cry's Kaom; per-actor state if it matters
+  // Empower its own attacks, not yours, as use() does yours (spendEmp): Infernal Cry's fire (its melee attacks), Arctic
+  // Howl's cold, Ferocious Roar's Armour Break. note: its figure is the mannequin; the order of its skills is the scene's
+  // ponytail: Seismic Cry's aftershocks and Fortifying Cry's wave are not taken by its attacks, and a Warcry it uses still
+  // gives you its Rage, charges, Guard and Ancestral Cry's Kaom; per-actor state if it matters
   function sqOpts() {
     const js = api.build().gems.map((_, j) => j).filter(j => api.usedBy(j)?.name === 'Summon Squire'), ready = {};
-    let G, n = 0, last;
+    let G, n = 0, last, emp = [];
+    const cryOn = X => { const o = {}; if (!X.P.attack || NOHIT.has(X.kind) || !X.dmg || flagOf(X.name, 'cannot_be_empowered_by_warcries')) return o;
+      for (const E of [...emp]) {
+        const D = o.dmg || X.dmg, h = D.hits.cold || [0, 0];
+        if (E.type === 'fire' && X.P.melee) Object.assign(o, gainAs({ ...X, ...o }, 'fire', E.pct));
+        else if (E.type === 'cold') Object.assign(o, { dmg: { ...D, hits: { ...D.hits, cold: [h[0] + E.add[0], h[1] + E.add[1]] } }, els: [...new Set([...o.els || X.els, 'cold'])], howlFreeze: E.freeze, ...X.P.slams && { chillFor: E.chill } });
+        else if (E.type === 'break') o.breakAdd = E.n;
+        else continue;
+        if (spendEmp(E)) emp.splice(emp.indexOf(E), 1);
+      }
+      return o; };
     const look = {
       start(f, p) { f.group.traverse(m => { if (m.isMesh) m.visible = false; }); f.eyes.visible = false; G = makeHumanoid(fx); G.setLook(api.look?.(true)); f.group.add(G.group); last = { x: p.x, z: p.z }; },
       tick(dt, e) { const moving = dist(e.pos, last) > 1e-3; last = { x: e.pos.x, z: e.pos.z }; G.update(dt, { moving, speed: 4 }); },
@@ -7980,8 +7991,8 @@ export function initScene(el, api) {
       if (!X?.dmg) return; n = k + 1;
       if (X.dmg.cooldown) ready[k] = time + X.dmg.cooldown / 1000;
       G.act(clipOf(X.P, X.kind, G.family()), .5);
-      const yours = empower; empower = [];
-      try { asImage(e.pos, () => use(js[k], { at: { x: d.pos.x, z: d.pos.z }, src: 'minionHit', here: true })); } finally { empower = yours; }
+      const yours = empower; empower = emp;
+      try { asImage(e.pos, () => use(js[k], { at: { x: d.pos.x, z: d.pos.z }, src: 'minionHit', here: true, ...cryOn(X) })); } finally { emp = empower; empower = yours; }
       return X.dmg.useTime || (X.dmg.speed ? 1 / X.dmg.speed : 1);   // its time to use it (a Warcry's speed is its cooldown's)
     };
     return { look, bomb };
