@@ -982,13 +982,26 @@ const prop = (k, v) => `<div class="prop">${t(k)}: <span>${v}</span></div>`;
 // snapOf(items): calc.js snapshot() of the build if it wore `items` (what each candidate would change)
 // trade: { can(slot), money() -> [[currency, name]], go(slot, max, currency) }: the search for one like the item worn or better
 //   (and map(canvas, socket) / show(socket): where a jewel socket is on the tree)
-export function initItems(el, getBuild, changed, jewelSockets, snapOf, tree, trade) {
+// the Knight's Squire's gear (Summon Squire: Inventories MercenaryCompanion*): its weapon a non-Talisman melee martial
+// one (ActiveSkillWeaponRequirement Non-Talisman Melee Weapon), its off hand a shield or such a one-handed weapon
+const SQ_SLOTS = ['weapon', 'offhand', 'helmet', 'body', 'gloves', 'boots'];
+const SQ_HAND = /^(Daggers|Claws|One Hand (Maces|Swords|Axes)|Flails|Spears)$/, SQ_WEAPON = /^(Daggers|Claws|One Hand (Maces|Swords|Axes)|Two Hand (Maces|Swords|Axes)|Quarterstaves|Spears|Flails)$/, SQ_OFF = /^(Daggers|Claws|One Hand (Maces|Swords|Axes)|Flails|Spears|Bucklers|Targes|Crest Shields|Tower Shields)$/;
+export function initItems(el, getReal, changed, jewelSockets, snapOf0, tree, trade) {
+  // with the Squire picked, the tab edits its gear (b.squire.items) as if it were the build's own; its gains are those of
+  // the build with that gear on the Squire (its skills' damage)
+  let squire = false;
+  const sqOn = () => squire && (getReal().gems || []).some(g => g.name === 'Summon Squire');
+  const views = new WeakMap(), view = b => { if (!views.has(b)) views.set(b, new Proxy(b, {
+    get: (o, k) => k === 'items' ? ((o.squire ||= {}).items ||= {}) : o[k],
+    set: (o, k, x) => { if (k === 'items') (o.squire ||= {}).items = x; else o[k] = x; return true; } })); return views.get(b); };
+  const getBuild = () => sqOn() ? view(getReal()) : getReal();
+  const snapOf = items => sqOn() ? snapOf0(getReal().items, items) : snapOf0(items);
   const giant = () => tree().keystone_giants_blood || Object.values(getBuild().items || {}).some(it => uHas(it, 'can_wield_2h_axe_sword_mace_in_one_hand')), staffFocus = () => tree().can_equip_staff_with_focus;   // Giant's Blood, Instruments of Power
   // Waistgate: a life or mana flask in either flask slot
   const eitherFlask = () => uHas(getBuild().items?.belt, 'life_and_mana_flasks_can_be_equipped_in_either_slot'), FLASKS = ['flask1', 'flask2'];
   const slotsOf = b => eitherFlask() && FLASKS.includes(b?.slots?.[0]) ? FLASKS : b?.slots || [];
-  const listOf = slot => eitherFlask() && FLASKS.includes(slot) ? [...lists.flask1, ...lists.flask2] : lists[slotType(slot)];
-  const open = s => slotOpen(s, s === 'ring3' && tree());   // the build's stats only asked for the slot that needs them
+  const listOf = slot => sqOn() && (slot === 'weapon' || slot === 'offhand') ? lists[slot].filter(o => (slot === 'weapon' ? SQ_WEAPON : SQ_OFF).test(o.c)) : eitherFlask() && FLASKS.includes(slot) ? [...lists.flask1, ...lists.flask2] : lists[slotType(slot)];
+  const open = s => sqOn() ? SQ_SLOTS.includes(s) : slotOpen(s, s === 'ring3' && tree());   // the build's stats only asked for the slot that needs them
   const types = [...Object.keys(SLOTS), 'jewel'];
   // base / unique picker per slot type: uniques first, in the game's unique colour, each with its art. tell: what tells a
   // base from the others of its name (its implicits, the skill it grants, its defences, its damage)
@@ -996,9 +1009,9 @@ export function initItems(el, getBuild, changed, jewelSockets, snapOf, tree, tra
     ...DEFS.filter(([k]) => b.armour?.[k]).map(([k, l]) => `${t(l)} ${b.armour[k]}`), ...b.weapon ? [`${b.weapon.min}–${b.weapon.max}`] : []].join(' · ');
   const lists = Object.fromEntries(types.map(s => [s, [
     ...Object.values(UNIQ).filter(u => baseOf(u).slots.includes(s)).sort((a, b) => a.name.localeCompare(b.name))
-      .map(u => ({ v: u.name, cls: 'unique', name: tn(u), sub: t('Unique') + ' · ' + (tn(baseOf(u)) || u.base), img: D.unique_img[u.name] || baseOf(u).img })),
+      .map(u => ({ v: u.name, c: baseOf(u).class, cls: 'unique', name: tn(u), sub: t('Unique') + ' · ' + (tn(baseOf(u)) || u.base), img: D.unique_img[u.name] || baseOf(u).img })),
     ...D.bases.filter(b => b.slots.includes(s)).flatMap(b => [b, ...Object.values(b.variants || {})]).sort((a, b) => a.level - b.level)
-      .map(b => ({ v: b.name + (b.variant ? '#' + b.variant : ''), cls: 'normal', name: tn(b), sub: (tn(b) !== b.name ? b.name + ' · ' : '') + t('lv {0}', b.level) + (b.variants ? ' · ' + tell(b) : ''), img: b.img })),
+      .map(b => ({ v: b.name + (b.variant ? '#' + b.variant : ''), c: b.class, cls: 'normal', name: tn(b), sub: (tn(b) !== b.name ? b.name + ' · ' : '') + t('lv {0}', b.level) + (b.variants ? ' · ' + tell(b) : ''), img: b.img })),
   ].map(o => ({ ...o, key: (o.name + ' ' + o.sub + ' ' + o.v).toLowerCase(),
     html: `<li class="${o.cls}" data-base="${esc(o.v)}"><img src="${img(o.img)}" alt="" loading="lazy"><span>${esc(o.name)}<small>${esc(o.sub)}</small>` }))]));
   // what the build would gain or lose with `it` in `slot`, against how it is now; kept until the next render
@@ -1094,7 +1107,7 @@ export function initItems(el, getBuild, changed, jewelSockets, snapOf, tree, tra
         <div class="body"><div class="prop">${esc(base.class)} · ${t('level {0}', base.level)}</div>${reqs}${normal}${props}${impl ? '<hr>' + impl : ''}${expl ? '<hr>' + expl : ''}${fist}${socks}
         ${options.length ? `<hr><select data-slot="${slot}" data-act="add"><option value="">${uniq ? '+ ' + t('Desecrated') : t('+ Affix ({0}/{1} P, {2}/{1} S)', count('prefix'), MAX_AFFIX, count('suffix'))}</option>${options.map(a => {
           return `<option value="${a.id}" data-add>${a.affix === 'prefix' ? 'P' : 'S'} ${t('lv {0}', a.level)}${a.desecrated ? ' · ' + t('Desecrated') : ''} · ${esc(radLines(a, statLines(Object.fromEntries(a.stats.map(([id, lo, hi]) => [id, hi])))).join(' / '))}</option>`; }).join('')}</select>` : ''}
-      </div></div>${impactHtml(t('What this item adds'), diff(without, now))}${trade?.can(slot) ? `<div class="imp likebuy"><div class="imph">${t('Gear on the trade site')}</div>
+      </div></div>${impactHtml(t('What this item adds'), diff(without, now))}${!sqOn() && trade?.can(slot) ? `<div class="imp likebuy"><div class="imph">${t('Gear on the trade site')}</div>
         <div class="likelines"><small>${t('Modifiers it must have, at least as high as yours')}</small>${priceLines(it).filter(l => l.varies && l.text).map(l => { const k = String(l.hash ?? 'd:' + l.en);
           return `<label><input type="checkbox" data-act="likeline" data-k="${esc(k)}"${buy.skip.has(k) ? '' : ' checked'}> ${esc(l.text)}</label>`; }).join('')}</div><div class="likerow"><label>${t('Price up to')} <input type="number" min="0" data-act="likemax" value="${esc(buy.max)}" placeholder="—"></label>
         <select data-act="likecur" title="${esc(t('Currency of the price'))}">${trade.money().map(([c, n]) => `<option value="${esc(c)}"${c === buy.cur ? ' selected' : ''}>${esc(n)}</option>`).join('')}</select>
@@ -1176,7 +1189,7 @@ export function initItems(el, getBuild, changed, jewelSockets, snapOf, tree, tra
     }
     now = snapOf(items); gains.clear();
     const g = gearStats(items), charms = (g.local_charm_slots || 0) + (g.local_additional_charm_slots || 0) + (g.num_charm_slots || 0);
-    const sockets = jewelSockets(), names = Object.fromEntries(Object.entries(SLOTS).filter(([k]) => open(k)).map(([k, x]) => [k, t(x)]));
+    const sockets = sqOn() ? [] : jewelSockets(), names = Object.fromEntries(Object.entries(SLOTS).filter(([k]) => open(k)).map(([k, x]) => [k, t(x)]));
     sockets.forEach(j => names['jewel:' + j.id] = t('Jewel') + ' · ' + j.label);
     if (!names[sel]) sel = 'weapon';
     // a weapon that takes both hands shows in the off hand too, dimmed, as in the game (picking it there picks the weapon)
@@ -1188,11 +1201,13 @@ export function initItems(el, getBuild, changed, jewelSockets, snapOf, tree, tra
     };
     const set = getBuild().wset === 2 ? 2 : 1, tabs = area => `<div class="wsets" style="grid-area:${area}">${[1, 2].map(n =>
       `<button data-act="wset" data-n="${n}"${n === set ? ' class="on"' : ''} title="${esc(t('Weapon set {0}', n))}">${n === 1 ? 'I' : 'II'}</button>`).join('')}</div>`;
-    el.innerHTML = `<div class="inv"><div><div class="doll" style="grid-template-areas:${DOLL.map(r => `'${r}'`).join(' ')}">${
-      Object.keys(SLOTS).filter(s => names[s]).map(s => cell(s, AREA[s])).join('')}${tabs('v')}${tabs('u')}</div>
-      <h3>${t('Jewels ({0} sockets allocated on the tree)', sockets.length)}</h3>
+    const SQ = sqOn(), who = (getReal().gems || []).some(g => g.name === 'Summon Squire') ? `<div class="wsets sqwho">${[[false, t('You')], [true, t('Squire')]].map(([v, n]) =>
+      `<button data-act="squire" data-v="${v ? 1 : ''}"${v === SQ ? ' class="on"' : ''}>${esc(n)}</button>`).join('')}</div>` : '';
+    el.innerHTML = `<div class="inv"><div>${who}${SQ ? `<p class="note">${t("Your Squire's gear (Summon Squire). Weapon: any non-Talisman melee martial weapon.")}</p>` : ''}<div class="doll" style="grid-template-areas:${DOLL.map(r => `'${r}'`).join(' ')}">${
+      Object.keys(SLOTS).filter(s => names[s]).map(s => cell(s, AREA[s])).join('')}${SQ ? '' : tabs('v') + tabs('u')}</div>
+      ${SQ ? '' : `<h3>${t('Jewels ({0} sockets allocated on the tree)', sockets.length)}</h3>
       <div class="jewels">${sockets.map(j => cell('jewel:' + j.id, 'auto')).join('') || `<p class="note">${t('Allocate jewel sockets on the tree to add jewels.')}</p>`}</div>
-      <p class="note">${t('Charm slots from your gear mods: {0}. The belt base slot is not in the game data.', charms)}</p>
+      <p class="note">${t('Charm slots from your gear mods: {0}. The belt base slot is not in the game data.', charms)}</p>`}
       <textarea class="pasteItem" data-act="paste" rows="2" placeholder="${t('Paste an item here: Ctrl+C on it in the game, or copied from Path of Building')}"></textarea>
       <p class="note" data-msg>${msg}</p>${stashHtml()}</div>
       <div class="editor">${slotType(sel) === 'jewel' ? `<canvas class="jmap" data-act="jmap" title="${esc(t('Show on the tree'))}"></canvas>` : ''}${card(sel, names[sel], items[sel])}</div></div>`;
@@ -1281,6 +1296,7 @@ export function initItems(el, getBuild, changed, jewelSockets, snapOf, tree, tra
     else if (t.dataset.act === 'wear') { const it = getBuild().stash?.[+t.dataset.i], to = it && whereTo(it); if (!to) return; put(to, it); sel = to; }
     else if (t.dataset.act === 'drop') getBuild().stash.splice(+t.dataset.i, 1);
     else if (t.dataset.act === 'wset') swapSet(getBuild(), +t.dataset.n);
+    else if (t.dataset.act === 'squire') { squire = !!t.dataset.v; sel = 'weapon'; render(); return; }
     else if (t.dataset.act === 'del') items[t.dataset.slot].mods.splice(+t.dataset.i, 1);
     else if (t.dataset.act === 'sock+') (items[t.dataset.slot].socketed ||= []).push('');
     else if (t.dataset.act === 'sock-') { const it = items[t.dataset.slot]; it.socketed.splice(+t.dataset.i, 1); if (!it.socketed.length) delete it.socketed; }

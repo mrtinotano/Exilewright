@@ -1079,5 +1079,7 @@
  "Save this dungeon": "Enregistrer ce donjon",
  "Collision and hit detection: enemies are circles on flat ground. Nothing goes through your walls.": "Collisions et détection des coups : les ennemis sont des cercles sur un sol plat. Rien ne traverse vos murs.",
  "Planning mode · Esc: leave": "Mode planification · Esc : quitter",
- "Fan-made, not affiliated with or endorsed by Grinding Gear Games. Path of Exile, its data and images are © Grinding Gear Games.": "Projet de fan, sans lien avec Grinding Gear Games et non approuvé par celle-ci. Path of Exile, ses données et ses images sont © Grinding Gear Games."
+ "Fan-made, not affiliated with or endorsed by Grinding Gear Games. Path of Exile, its data and images are © Grinding Gear Games.": "Projet de fan, sans lien avec Grinding Gear Games et non approuvé par celle-ci. Path of Exile, ses données et ses images sont © Grinding Gear Games.",
+ "Squire": "Écuyer",
+ "Your Squire's gear (Summon Squire). Weapon: any non-Talisman melee martial weapon.": "L'équipement de votre Écuyer (Summon Squire). Arme : n'importe quelle Arme martiale de Mêlée sauf Talisman."
 }

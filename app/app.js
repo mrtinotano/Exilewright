@@ -103,14 +103,16 @@ function clean(b) {
   for (const g of b.gems) g.supports = Array.isArray(g.supports) ? g.supports.map(gemNow) : [];
   for (const k of ['items', 'swap']) if (b[k] && typeof b[k] === 'object') { for (const s of Object.keys(b[k])) if (!known(b[k][s])) delete b[k][s]; } else delete b[k];
   if (b.stash) b.stash = Array.isArray(b.stash) ? b.stash.filter(known) : [];
+  // the Squire's gear (items.js SQ_SLOTS): only its own slots, only items the planner knows
+  const SQ = b.squire?.items; if (SQ && typeof SQ === 'object' && !Array.isArray(SQ)) { for (const s of Object.keys(SQ)) if (!/^(weapon|offhand|helmet|body|gloves|boots)$/.test(s) || !known(SQ[s])) delete SQ[s]; b.squire = { items: SQ }; } else delete b.squire;
   if (!ascs.some(a => a.name === b.asc || a.class === b.asc)) b.asc = ascs[0].class;
   return b;
 }
 { const g = gems[0].name, n = Object.keys(N)[0];
   const b = clean({ name: 'a<"b', asc: '"><img>', gems: [{ name: g, level: '1"><img onerror=x>', supports: [g, 'gone'] }, { name: 'gone' }, 5], nodes: [n, 'gone'], ascNodes: 3, '<k': 1,
-    items: { 'he"lm': {}, body: { base: '<b>' } }, stash: [{ base: 'gone' }], swap: 5 });
+    items: { 'he"lm': {}, body: { base: '<b>' } }, stash: [{ base: 'gone' }], swap: 5, squire: { items: { ring1: {}, body: { base: 'gone' } }, x: 1 } });
   console.assert(b.name === 'a<"b' && b.notes === '' && b.asc === ascs[0].class && JSON.stringify(b.gems) === JSON.stringify([{ name: g, level: '1>img onerror=x>', supports: [g, null] }])
-    && b.nodes + '' === n && !b.ascNodes.length && !('<k' in b) && JSON.stringify(b.items) === '{}' && !b.stash.length && !('swap' in b), 'clean');
+    && b.nodes + '' === n && !b.ascNodes.length && !('<k' in b) && JSON.stringify(b.items) === '{}' && !b.stash.length && !('swap' in b) && JSON.stringify(b.squire) === '{"items":{}}' && clean({ squire: 5 }).squire === undefined, 'clean');
   const [old, now] = [...RENAMED][0] || [], r = old && clean({ gems: [{ name: old, supports: [old, 'constructor'] }, { name: 'constructor' }] }).gems;
   console.assert(!old || r.length === 1 && r[0].name === now && r[0].supports + '' === now + ',', 'clean: a renamed gem', r); }
 function select(id) {
@@ -1636,7 +1638,7 @@ const optJewels = b => jewelsOf(b, new Set(Object.keys(b.items || {}).map(s => s
 const sockets = () => [...sockOn(B())].filter(isSock).map((id, i) => ({ id, label: t('socket {0}', i + 1) }));   // the allocated jewel sockets, Voices' too
 const renderItems = initItems($('items'), B, () => { keepSplit(); save(); renderSide(); },
   sockets,
-  items => snap({ ...B(), items }), treeSum,
+  (items, sq) => snap({ ...B(), items, ...sq && { squire: { ...B().squire, items: sq } } }), treeSum,   // sq: the Squire's gear in its place
   { can: slot => SEARCH_SLOTS.includes(slot) || slot.startsWith('jewel:'), map: drawSocket, show: id => showOnTree([id]), money: () => renderOpt.money(), tough: items => { const b = { ...B(), items }; return toughness(character(b, sumOf(b))); }, find: (...a) => renderOpt.better(...a), price: p => renderOpt.price(p), site: siteQuery, item: (league, l, state) => siteQuery(league, listingQuery(l, state)) });
 const renderSkills = initSkills($('skills'), $('skillPanel'), B, () => { save(); renderSide(); }, treeSum, addGem, geo, () => builds[vsId] && vsId !== cur && { b: builds[vsId], sum: sumOf(builds[vsId]) });
 useGeo(geo);
