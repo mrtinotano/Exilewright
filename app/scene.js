@@ -8265,9 +8265,8 @@ export function initScene(el, api) {
   // (not_enough_leech.pet: a sphere for 0.5 s, flares for 0.2 s, 3 streaks for 0.2-0.4 s, 1 / 0.176 / 0.176, and 8-10
   // droplets for 0.5-1.5 s). note: the ribbons are motes swirling up round you; the counts and sizes are the scene's
   const BRV = { sheen: 0x210000, gain: 0x8a0a0a, cloud: 0x270000, rib: 0x830000, glow: 0xff2d2d, shard: 0x6a0a0c, skin: 0xb02020 };
-  const brvS = () => onS('Blood Reservoir')?.dmg.stats;
   function reservoir(n, how) {   // how: 'leech' (life recovered from it), 'remnant' (life a Life Remnant granted)
-    const st = brvS(); if (!st || !(n > 0)) return;
+    const st = onS('Blood Reservoir')?.dmg.stats; if (!st || !(n > 0)) return;
     const pct = st[`leech_bearer_gains_%_of_base_physical_damage_to_deal_per_second_from_${how === 'leech' ? 'total_life_recovery_per_minute_from_leech' : 'life_remnants_life_restored'}`] || 0;
     me.blood = Math.min(st.leech_bearer_maximum_stored_physical_damage, (me.blood || 0) + n * pct / 100);
     if (time - (me.brvGain ?? -9) >= .25) { me.brvGain = time; fx.ring(pp, .15, .6, BRV.gain, .2, { a: .5, y: 1.9, k: 2 }); fx.ring(pp, .1, .5, BRV.cloud, .25, { a: .7, y: 1.8, k: 2 }); }   // gaining
