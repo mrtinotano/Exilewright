@@ -18520,30 +18520,6 @@
  },
  {
   "stats": [
-   "damage_+%_final_from_lich_apparition_cloned_skill"
-  ],
-  "rows": [
-   {
-    "c": [
-     "1|#"
-    ],
-    "t": "Görüngülerin kullandığı [Spell|büyüler] %{0} daha fazla hasar verir",
-    "h": []
-   },
-   {
-    "c": [
-     "#|-1"
-    ],
-    "t": "Görüngülerin kullandığı [Spell|büyüler] %{0} daha az hasar verir",
-    "h": [
-     "negate",
-     "1"
-    ]
-   }
-  ]
- },
- {
-  "stats": [
    "damage_with_shades_+%"
   ],
   "rows": [

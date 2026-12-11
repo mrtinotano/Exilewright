@@ -96,7 +96,14 @@ support_ids = {s['SkillGem'] for s in supports}
 lineage_ids = {s['SkillGem'] for s in supports if s['IsLineage']}
 
 # where non-cuttable skills come from; anything left over is most likely unobtainable
-granted_by_passive = {p['GrantedSkill'] for p in load('PassiveSkills') if p['GrantedSkill'] is not None}
+# a passive's skill only if the passive is on the game's tree: on its graph, a variant of one there (1.0's ascendancy
+# choices) or one only ever granted (anointments). The tables keep some on no tree: Abyssal Lich's Steward of Kulemak,
+# the Knight's Engagement / Defensive / Mastery Training (the Squire's three Commands)
+on_graph = set(parse_psg(os.path.join(ROOT, 'files', 'metadata', 'passiveskillgraph.psg'))[0])
+_passives = load('PassiveSkills')
+_types = {p['VariantType'] for p in _passives if p['PassiveSkillGraphId'] in on_graph and p['VariantType'] is not None}
+_variants = {r['Variant'] for r in load('PassiveSkillVariants') if r['Type'] in _types}
+granted_by_passive = {p['GrantedSkill'] for i, p in enumerate(_passives) if p['GrantedSkill'] is not None and (p['PassiveSkillGraphId'] in on_graph or i in _variants or p['IsAnointmentOnly'])}
 granted_by_mod = {x['Skill'] for x in load('ModGrantedSkills')}
 granted_by_unique = {s for x in load('SkillGemsForUniqueStat') for s in x['SkillGems']}
 # a gem a skill makes when it captures a monster (His Grave Command's Soul Crystal, its gem's text): there while that skill is
