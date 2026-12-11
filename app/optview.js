@@ -487,7 +487,7 @@ export function initOpt(el, ctx) {
   async function mods(z, slot, f) {
     const it = z.items[slot], use = list => { z.items = { ...z.items, [slot]: { ...it, mods: list.map(m => ({ id: m.id, values: [...m.values] })) } }; };
     const v0 = f(), alone = [];
-    for (const m of rollable(it.base)) { use([m]); const d = f() - v0; if (above(v0 + d, v0)) alone.push([d, m]); }
+    for (const m of rollable(it.base)) { use([m]); const y = f(); if (above(y, v0)) alone.push([y, m]); }
     const L = alone.sort((p, q) => q[0] - p[0]).slice(0, 16).map(x => x[1]), got = [], fam = new Set(), n = { prefix: 0, suffix: 0 };
     for (;;) {
       use(got); let now = f(), top = null;
@@ -506,7 +506,7 @@ export function initOpt(el, ctx) {
     if (top) z.items = { ...z.items, [slot]: newItem(top.name) };
     else if (!had) { const { [slot]: _, ...rest } = z.items; z.items = rest; return; }
     else z.items = { ...z.items, [slot]: had };   // a weapon of its kind too heavy for the attributes: the one it had
-    if (!/^flask/.test(slot)) await mods(z, slot, f);
+    await mods(z, slot, f);
   }
   // the supports of g, one at a time: the one that raises its damage the most with those taken, of those that fit it
   // (with the types the others add), one of each family, each support in one skill only, within the support capacity
@@ -564,7 +564,7 @@ export function initOpt(el, ctx) {
     if (z.items.weapon) await dress(z, 'offhand', offsFor(z.items.weapon, arms.shields, A), f);
     for (const s of ['body', 'helmet', 'gloves', 'boots']) { await dress(z, s, tops(wearable(s, A)), f); if (me.stop) return null; }
     for (const s of ['amulet', 'ring1', 'ring2', 'belt']) { await dress(z, s, wearable(s), f); if (me.stop) return null; }
-    for (const s of ['flask1', 'flask2']) await dress(z, s, wearable(s).filter(x => x.level === Math.max(...wearable(s).map(y => y.level))), () => 0);
+    for (const s of ['flask1', 'flask2']) { const L = wearable(s), m = Math.max(...L.map(x => x.level)); z.items = { ...z.items, [s]: newItem(L.find(x => x.level === m).name) }; }
     if (!(dps(z, g) > 0)) return null;
     // a movement skill its weapons can use (one that needs no Spirit first, then the one that deals the most damage)
     const move = MOVES.filter(x => x.name !== g.name && usable(z, x.name) && reservation(gemOf(x.name), ctx.sumOf(z), z) <= roomOf(z))

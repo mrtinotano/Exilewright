@@ -749,8 +749,8 @@ export function rollable(name) {
   for (const a of D.affixes) if (canRoll(a, base) && !(top.get(fk(a))?.level >= a.level)) top.set(fk(a), a);
   return [...top.values()].map(a => ({ id: a.id, affix: a.affix, family: a.family, values: fixVals(a.stats) }));
 }
-export const basesFor = slot =>D.bases.filter(b => b.slots.includes(slotType(slot)));   // every base a slot can hold (the Optimizer's Surprise me!)
-export const slotClasses = slot =>[...new Set(D.bases.filter(b => b.slots.includes(slotType(slot))).map(b => b.class))];
+export const basesFor = slot => D.bases.filter(b => b.slots.includes(slotType(slot)));   // every base a slot can hold (the Optimizer's Surprise me!)
+export const slotClasses = slot => [...new Set(D.bases.filter(b => b.slots.includes(slotType(slot))).map(b => b.class))];
 // Which stat each number of a modifier's lines is: the one with that range, as shown (reduced: negated; per second:
 // stored per minute...). -> [{ hash, at: [{ k (index in stats), scale (shown / stored) } | null per number shown] }]
 const SHOWN_AS = [1, -1, 1 / 60, -1 / 60, 1 / 100, -1 / 100, 1 / 10, 1 / 1000], partsOf = new Map();
