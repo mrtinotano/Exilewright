@@ -1085,8 +1085,8 @@ export function initScene(el, api) {
   }
   function trigger(S, on, d) {
     if (on === 'mark' && d) weaken(d, S?.dmg?.sum?.apply_X_critical_weakness_on_consuming_mark || 0);   // Deadeye's Bullseye: Critical Weakness on consuming a Mark
-    const AW = on === 'mark' && d && S?.dmg?.stats;   // Assassin's Mark: its Critical Weakness as it activates, at its magnitude
-    if (AW?.apply_X_critical_weakness_when_your_marks_activate) weaken(d, AW.apply_X_critical_weakness_when_your_marks_activate, WEAK.time, 1 + (AW['critical_weakness_effect_+%'] || 0) / 100);
+    const AW = on === 'mark' && d && S?.dmg?.stats?.apply_X_critical_weakness_when_your_marks_activate;   // Assassin's Mark: its Critical Weakness as it activates, at its magnitude
+    if (AW) weaken(d, AW, WEAK.time, 1 + (S.dmg.stats['critical_weakness_effect_+%'] || 0) / 100);
     if (on === 'mark' && S?.called && Math.random() * 100 < (SK.skills['Called Shots'].meta_support?.['your_marks_spread_to_a_nearby_enemies_on_consume_%_chance'] || 0)) later(.1, () => { const e = unmarked(d.pos, CALLED.spread)[0]; if (e) markOn(e, S); });
     for (const T of S?.dmg?.trig || []) {
       const ts = T.stats || {}, U = T.support, kind = KINDS.find(([k]) => ts[k])?.[1];
@@ -1556,7 +1556,7 @@ export function initScene(el, api) {
     if (LB) { const on = dummies.filter(e => e !== d && e.mark?.name === S.name).sort((a, b) => a.mark.at - b.mark.at); while (on.length >= LB) on.shift().mark = null; }
     d.mark = { at: time, s: sh(S).duration || S.P.dur || 8, els: S.P.els, label: S.label, name: S.name, D: S.dmg?.mark, gain: S.P.gain, bomb: S.P.bomb, hits: 0, R: S.A, S: { ...S, src: 'mark', ail: ailOf(S.P.els) }, hound: S.dmg?.stats?.['hunters_mark_%_of_phys_damage_over_time_as_build_up'] != null && S };
     if (S.name === "Sniper's Mark") smLand(d);
-    else if (MARK_RUNE[S.name]) fx.glow(runeAt(d), .8, MARK_RUNE[S.name][2], S.name === 'Freezing Mark' || S.name === 'Voltaic Mark' ? 1 : S.name === "Assassin's Mark" ? .5 : .15, 3);   // its own flash as it lands (Freezing / Voltaic Mark's flare for 1 s)
+    else if (MARK_RUNE[S.name]) fx.glow(runeAt(d), .8, MARK_RUNE[S.name][2], MARK_RUNE[S.name][3] ?? .15, 3);   // its own flash as it lands (Freezing / Voltaic Mark's flare for 1 s)
     else if (LBP[S.name]) lbSeed(d, LBP[S.name]);
     else { fx.ring(d.pos, 2.2, .5, 'mark', .4); fx.bolt(hand(), V(d.pos.x, 2, d.pos.z), 'mark', .15, .02, .1); }
   }
@@ -1858,8 +1858,8 @@ export function initScene(el, api) {
   // (mark_assassin_start); activated (mark_assassin_break) Freezing Mark's break with its own core (assassin_break_core
   // 0.283 / 0.27 / 1). note: its dark shadow behind the rune and the wisps are not drawn (they darken; the scene adds light)
   const AMK = { rune: 0x4458ff, core: 0x4845ff };
-  const MARK_RUNE = { "Bloodhound's Mark": ['huntersmark', HM.rune, HM.flash], 'Freezing Mark': ['freezingmark', FMK.rune, FMK.flare], 'Voltaic Mark': ['thaumaturgistsmark', VMK.rune, VMK.rune],
-    "Sniper's Mark": ['snipersmark_msk_dxt1', 0x5bff37, 0x84ff35], "Predator's Mark": ['preyingmark', 0xffffff, 0xff9453], "Assassin's Mark": ['assassinsmark_msk_bc7', AMK.rune, AMK.rune] };
+  const MARK_RUNE = { "Bloodhound's Mark": ['huntersmark', HM.rune, HM.flash], 'Freezing Mark': ['freezingmark', FMK.rune, FMK.flare, 1], 'Voltaic Mark': ['thaumaturgistsmark', VMK.rune, VMK.rune, 1],
+    "Sniper's Mark": ['snipersmark_msk_dxt1', 0x5bff37, 0x84ff35], "Predator's Mark": ['preyingmark', 0xffffff, 0xff9453], "Assassin's Mark": ['assassinsmark_msk_bc7', AMK.rune, AMK.rune, .5] };   // [rune, its colour, its flash as it lands, the flash's seconds]
   function fmBreak(d, core = FMK.core, blur = FMK.snow) {
     const at = runeAt(d); fx.glow(at, 1.4, core, .2, 3); fx.glow(at, .9, blur, .1, 2);
     fx.emit(32, { p: at, r: .1, v: 3, life: rnd(.05, .15), size: .04, c: FMK.spark, c2: 'white', k: 2.5, drag: 2 });
