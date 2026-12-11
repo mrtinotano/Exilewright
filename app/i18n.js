@@ -1,7 +1,7 @@
 // UI language. Source strings are English; i18n/<code>.json maps English text -> translation (missing = English).
 // Game names come from the data: name (English) and name_<code> per game language (regenerated with available.py).
-export const LANGS = { en: 'English', es: 'Español', pt: 'Português', fr: 'Français', de: 'Deutsch', ru: 'Русский', ja: '日本語', ko: '한국어', th: 'ไทย', zh: '繁體中文' };
-const LOCALE = { en: 'en-US', es: 'es-ES', pt: 'pt-BR', fr: 'fr-FR', de: 'de-DE', ru: 'ru-RU', ja: 'ja-JP', ko: 'ko-KR', th: 'th-TH', zh: 'zh-TW' };
+export const LANGS = { en: 'English', es: 'Español', pt: 'Português', fr: 'Français', de: 'Deutsch', ru: 'Русский', ja: '日本語', ko: '한국어', th: 'ไทย', zh: '繁體中文', tr: 'Türkçe' };
+const LOCALE = { en: 'en-US', es: 'es-ES', pt: 'pt-BR', fr: 'fr-FR', de: 'de-DE', ru: 'ru-RU', ja: 'ja-JP', ko: 'ko-KR', th: 'th-TH', zh: 'zh-TW', tr: 'tr-TR' };
 const KEY = 'poe2lang';
 let saved = null;
 try { saved = localStorage.getItem(KEY); } catch {}
@@ -23,7 +23,7 @@ for (const el of document.querySelectorAll('[data-t]')) {
   if (el.children.length === 0 && el.textContent.trim()) el.textContent = t(el.textContent.trim());
   for (const a of ['title', 'placeholder', 'aria-label']) if (el.hasAttribute(a)) el.setAttribute(a, t(el.getAttribute(a)));
 }
-export const cap = s => s[0].toUpperCase() + s.slice(1);
+export const cap = s => s[0].toLocaleUpperCase(locale) + s.slice(1);   // Turkish: i -> İ
 
 // the game's keyword markup in a description: "[Ignite|ignited]" ("[Fire]": the word is its own key)
 const KWRE = /\[([^\]|]+)(?:\|([^\]]*))?\]/g;
