@@ -152,7 +152,7 @@ export function initScene(el, api) {
   // ---------- state
   const tpl = { mon: null, level: 1, attack: null, rarity: null, mods: [] };   // the enemy the next click places
   let divine = [];   // Fragments of Divinity lying in your Presence: { p, until, dec }
-  const me = { angAt: 0, requiem: 0, life: 0, es: 0, maxL: 0, maxE: 0, widow: 0, hurt: -9, safe: 0, recoup: [], known: false, mana: 0, maxM: 0, rage: 0, raged: -99, heat: 0,
+  const me = { thrown: [], rbf: 0, angAt: 0, requiem: 0, life: 0, es: 0, maxL: 0, maxE: 0, widow: 0, hurt: -9, safe: 0, recoup: [], known: false, mana: 0, maxM: 0, rage: 0, raged: -99, heat: 0,
     st: {}, mag: {}, burn: {}, flam: [], leech: noLeech(), bar: {}, lock: {}, stuns: [], calm: 0, tick: .5, by: null, fl: [null, null], drink: [], cc: [null, null, null], cu: [], guard: 0, ward: 0, jade: 0, maxW: 0, runes: [], tplates: 0, mimics: [], fuel: {}, fuelAt: {}, inf: {}, infUsed: -99, glory: {}, gloryAt: {}, aff: { fire: 0, cold: 0, lightning: 0 }, affAt: {}, arctic: 0, motes: {}, moteT: 0, travAt: {}, voltAt: {}, rifts: [], incs: [], bark: [], trav: 0, wind: 0, sealAt: {}, fallen: [], grim: 0 };   // your pools: life and energy shield against their attacks, mana for your skills, Rage; the ailments their hits put on you
   const camS = { yaw: 0, pitch: .93, dist: 16 }, camT = V(), cursor = V(0, 0, 6);
   const keys = {}, mouse = new THREE.Vector2(), ray = new THREE.Raycaster(), plane = new THREE.Plane(V(0, 1, 0), 0);
@@ -15809,7 +15809,7 @@ export function initScene(el, api) {
   // each), onSlam() a Slam of yours reaching it, touch(X) any other hit of yours reaching it (area's), onStrike() a Strike
   // you use. note: the weapon lands at the end of the use; the looks are stand-ins. ponytail: what it deals and what you
   // attack with meanwhile are reckoned with the weapons in hand (both when dual wielding)
-  function unthrow(S) { const mine = (me.thrown ||= []).filter(T => T.S.name === S.name); for (const T of mine) T.dur = T.s; if (mine.length) say(S.label, S.el); return mine.length > 0; }
+  function unthrow(S) { const mine = me.thrown.filter(T => T.S.name === S.name); if (!mine.length) return false; for (const T of mine) T.dur = T.s; say(S.label, S.el); return true; }
   const wset = () => api.build().wset === 2 ? 2 : 1;
   function hurl(S, id, at, col, make) {   // at: where each lands, the first the target
     const X = partOf(S, id), set = wset();
@@ -15819,7 +15819,7 @@ export function initScene(el, api) {
       for (const p of at) {
         let T; const o = make(p, () => T);
         T = thing(holder(p), durOf(S), { ...o, S, set, hitBy(n, how) { if ((T.left -= n) > 0) return; T.dur = T.s; o.broke?.(how); }, end(e) { me.thrown = me.thrown.filter(x => x !== T); o.end?.(e); } });
-        (me.thrown ||= []).push(T);
+        me.thrown.push(T);
       }
     });
   }
@@ -15862,10 +15862,10 @@ export function initScene(el, api) {
   // the Mirage stands are the scene's; the stacks last until used (no duration in the data); the Flare's pullback is not
   // modelled
   const RBF = { max: 10, glow: 0xff6a1a, core: 0xffc04a, body: 0x6a2a14 };   // BuffDefinitions redblade_forge: BuffLimit 10
-  const rbfGain = () => { me.rbf = Math.min(RBF.max, (me.rbf || 0) + 1); };
+  const rbfGain = () => { me.rbf = Math.min(RBF.max, me.rbf + 1); };
   K.rbforge = S => {
     if (unthrow(S)) return;
-    const st = S.dmg?.stats || {}, c = { ...(S.at || cursor) }, R = S.A, far = (st.titan_hand_distance_limit_for_recall || 0) / 10, every = st.redblade_forge_stack_interval_ms / 1000;
+    const st = S.dmg?.stats || {}, c = { ...(S.at || cursor) }, far = (st.titan_hand_distance_limit_for_recall || 0) / 10, every = st.redblade_forge_stack_interval_ms / 1000;
     hurl(S, 'RedbladeForgeImpactExplosionPlayer', [c], RBF.glow, (p, self) => ({ r: .5, left: st.redblade_forge_maximum_durability, near: 0,
       onSlam() {
         const X = partOf(S, 'RedbladeForgeEruptionPlayer'), T = self(), q = { x: T.pos.x, z: T.pos.z }, ch = sheet().rbErupt;
@@ -15875,7 +15875,7 @@ export function initScene(el, api) {
       },
       tick(dt, e) {
         const d = dist(pp, e.pos); if (far && d > far) { e.dur = e.s; return; }
-        if (d <= R && inSight(e.pos, pp)) { if ((e.near += dt) >= every) { e.near -= every; rbfGain(); } } else e.near = 0;
+        if (d <= S.A && inSight(e.pos, pp)) { if ((e.near += dt) >= every) { e.near -= every; rbfGain(); } } else e.near = 0;
         if (Math.random() < dt * 10) fx.emit(1, { p: { x: e.pos.x + rnd(-.3, .3), y: rnd(.6, 1.2), z: e.pos.z + rnd(-.3, .3) }, up: 1, life: .6, size: .16, c: RBF.glow, c2: 'ember', k: 1.6 });
       } }));
   };
@@ -16007,8 +16007,8 @@ export function initScene(el, api) {
     // Soaring Midnight: used while its Shield is in flight, Embrace the Fall (its part) in its place, no cooldown used
     const NF = !auto && S.name === 'Soaring Midnight' && objs.find(o => o.nfShield && !o.dead), NX = NF && partOf(S, 'NightfallEmbraceTheFallPlayer');
     if (NX) { const L = SK.skills[S.name]?.parts?.NightfallEmbraceTheFallPlayer; S = { ...NX, label: L?.['label_' + lang] || L?.label || S.label, g: S.g, nfAt: NF }; }
-    const mine = me.thrown?.some(T => T.S.name === S.name);   // reusing the skill whose weapon is thrown: a recall
-    if (!auto && !mine && P.attack && me.thrown?.some(T => T.set === wset()) && !weaponStats({ weapon: api.build().items?.offhand })) { toast(t('Cannot Attack with thrown weapon until recalled')); return false; }   // Master at Arms' thrown weapon
+    const mine = me.thrown.some(T => T.S.name === S.name);   // reusing the skill whose weapon is thrown: a recall
+    if (!auto && !mine && P.attack && me.thrown.some(T => T.set === wset()) && !weaponStats({ weapon: api.build().items?.offhand })) { toast(t('Cannot Attack with thrown weapon until recalled')); return false; }   // Master at Arms' thrown weapon
     const C = !auto && !FB && !NX && !mine /* recalling its weapon */ && !(S.kind === 'warcry' && sheet().bellow.free) && !(S.kind === 'grenade' && time < me.fervour) /* Explosive Fervour: no cooldown */ && !(S.P?.channel && time - (chanAt[S.name] ?? -9) <= chanGap(S)) /* a channelling going on (Flame Breath): its cooldown was paid as it started */ && S.dmg?.cooldown, ready = C && (cdReady[S.name] = (cdReady[S.name] || []).filter(at => at > time));
     // one whose game text says a charge can bypass its cooldown (Ice-Tipped Arrows a Frenzy Charge, Fortifying Cry an
     // Endurance Charge: the charge its types say it consumes) spends one instead of waiting
@@ -16413,7 +16413,7 @@ export function initScene(el, api) {
     if (!auto && P.attack && time < me.palm?.until && me.palm.X && S.name !== 'Staggering Palm' && SK.skills[S.name]?.weapons?.includes('Quarterstaves')) S.palmShot = { X: me.palm.X };
     const run = S.name === 'Bind Spectre' ? () => toast(t('{0}: choose its monster in the Skills tab', S.label)) : S.dmg?.cmd && (!P.toggle || tog[S.name]) ? djinnCast : S.name === "Kelari's Malediction" && tog[S.name] ? kmCommand : K[S.kind] || K.area;
     run(S); whirl(S);
-    if (!auto && P.strikes) { if (me.rbf > 0) rbfFlare(i, S); for (const T of me.thrown || []) T.onStrike?.(); }   // Master at Arms' thrown weapons
+    if (!auto && P.strikes) { if (me.rbf > 0) rbfFlare(i, S); for (const T of me.thrown) T.onStrike?.(); }   // Master at Arms' thrown weapons
     if (!auto) zealotry(S);
     if (archmage(S)) archLook(S);
     if (!auto) apparition(i, S);
