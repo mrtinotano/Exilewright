@@ -12,7 +12,7 @@
 // Click to move (or W A S D, chosen in Settings: settings.js), the skill bar on the game's keys for each, Space roll, 1 / 2 flasks,
 // Alt-drag orbit, wheel zoom, C corpse, G charges, V refill, X reset (all but the bar can be changed), and a controller when one is seen.
 import * as THREE from 'three';
-import { t, esc, tn, fmt, cap, lang } from './i18n.js';
+import { t, esc, tn, fmt, cap, lang, KW } from './i18n.js';
 import { K as GAME, enemy, monSkill, addStats, MON_MODS, modStats, mapGround, enemyStats, attackOf, attacksOf, hitChance, hitRaw, playerHitChance, playerTakes, enemyTakes, blockChance, deflection, armourNow } from './enemies.js';
 import { SIM, AILMENT, STATE, GROUND, GROUND_EL, CHARGE, profile } from './skillfx.js';
 import { css, createFx, buildArena, ROOM, makeDummy, makeMinion, makeTotem, makeEffigy, makeSpellTotem, makeBanner, makeWings } from './scenefx.js';
@@ -81,6 +81,16 @@ const SPECTRAL = 1.8;
 // Dark Whispers (KeywordPopups DarkWhispers): increased Curse magnitudes each, their maximum, how long they last since the last
 // one gained, and the share of life, mana and energy shield each takes when they expire, over that many seconds
 const WHISPER = { mag: 4, max: 10, time: 8, loss: 3, over: 4 };
+// Stealth (KeywordPopups Stealth; GameConstants Stealth*, HighAlert*): enemies lose track of you; one that keeps you within
+// its detection range for its detection time spots you (a Unique's range far larger, a Blinded one's far smaller, High
+// Alert's wider). Entering it puts the enemies near on High Alert. Shades (KeywordPopups Shade, GameConstants BaseShade*):
+// copies of you enemies take for you, for their time (skill effect duration), at most their limit. note: a bigger enemy's
+// range by its size here (the game's by its height, BaseHeight / HeightVariationCap: how is not in the data); its sight
+// cone and Sprinting are not the scene's
+const STEALTH = { r: GC.StealthMonsterDetectionRadius / 10, unique: GC.StealthUniqueMonsterDetectionRadius / 10, blind: GC.StealthBlindedMonsterDetectionRadius / 10,
+  spot: GC.StealthBaseDetectionTimeMs / 1000, grace: GC.StealthDetectionGracePeriodTime, alertR: GC.HighAlertEnemiesOnStealthBrokenRadius / 10,
+  alertFor: GC.HighAlertOnStealthBrokenDuration, alertWide: GC.HighAlertOnStealthDetectionRadiusPluspercent };
+const SHADE = { dur: GC.BaseShadeLifetimeMs / 1000, limit: GC.BaseMaximumNumberOfShadesLimit };
 const SURROUNDED = { n: 5, r: 3 };   // keywords.json Surrounded: at least 5 enemies within 3 metres of you
 const ARCANE = { cast: 15, regen: 20 };   // note: Arcane Surge's increased cast speed and more mana regeneration, PoB2's (CalcDefence): not in the game data here
 const CRUSH = 15;   // keywords.json Crushed: 15% less physical damage reduction, possibly below 0
@@ -450,6 +460,7 @@ export function initScene(el, api) {
     frags.forEach(f => f.dec && f.dec.remove()); frags = [];
     timers = []; empower = []; buffs = []; fissures = []; surges = []; archonAt = -Infinity; charge = held = move = null; for (const m of bst) fx.drop(m); bst = []; pp.y = 0; me.pup = []; me.uarch = me.uarchOff = -9;
     for (const k in charges) charges[k] = 0;
+    me.stealth = me.stalk = null; me.dkn = 0; me.dknLog = [];
     stats.kills = stats.dealt = stats.taken = stats.deaths = 0; clog = []; byS = {}; lastHit = null; dummies.forEach(restore); heal(); hudT = 0;
   }
   const nearest = (p, n, ok) => dummies.filter(e => !e.dead && ok(e) && inSight(p, e.pos)).sort((a, b) => dist(a.pos, p) - dist(b.pos, p)).slice(0, n);   // the n living enemies nearest p
@@ -802,6 +813,7 @@ export function initScene(el, api) {
     if (!S.src) remnantOn('hit', d, crit);
     if (!S.src && P.attack) { if (P.kind === 'projectile') me.projHit = time; if (P.melee) me.meleeHit = time; }   // for Pursuit and Retreat
     if (!S.src) me.hitAt = time;   // you have hit an enemy recently
+    if (me.stealth && !S.P?.trap && S.kind !== 'mark') stealthOut();   // a hit breaks Stealth
     if (!S.src && S.P.spell && Math.random() * 100 < (S.dmg?.sum?.['spells_chance_to_hinder_on_hit_%'] || 0)) d.slows.push({ until: time + HINDER.time * (sheet().hinderTime || 1), pct: -HINDER.slow * slowK(S) });   // the tree's chance to Hinder with spells
     // Rain of Blades: its blades (its chance) fall where the enemy is after its delay, hitting in its area for the attack's
     // damage at its own base multiplier. note: the attack's modifiers are kept (the weapon's base alone is not told apart)
@@ -907,12 +919,12 @@ export function initScene(el, api) {
     const is = en ? { LowLife: lifeK(d) <= LOW, FullLife: d.life >= d.max, Frozen: st('freeze'), Bleeding: st('bleed'), Poisoned: st('poison'), Ignited: st('ignite'), Burning: st('ignite'),
       Shocked: st('shock'), Chilled: st('chill'), Electrocuted: st('electrocute'), Pinned: st('pin'), Maimed: st('maim'), Blinded: st('blind'), Immobilised: st('immobilised'), HeavyStunned: st('stun'),
       Ailing: ['ignite', 'chill', 'freeze', 'shock', 'electrocute', 'poison', 'bleed'].some(st), ArmourFullyBroken: st('armour'), Dazed: d.dazed > time,
-      Stunned: st('stun') || d.lstun > time, Unique: d.stat.rarity === 'unique', RareOrUnique: ['rare', 'unique'].includes(d.stat.rarity), Hindered: hind,
+      OpeningBlow: openBlow(d), Stunned: st('stun') || d.lstun > time, Unique: d.stat.rarity === 'unique', RareOrUnique: ['rare', 'unique'].includes(d.stat.rarity), Hindered: hind,
       Further6m: dist(pp, d.pos) > 6, Within2m: dist(pp, d.pos) <= 2, Marked: !!d.mark, Exposed: d.st.expo > 0, Cursed: !!d.curse, Slowed: st('chill') || st('maim') || hind, Beast: d.mon?.category === 'Beast', Construct: d.mon?.category === 'Construct', Demon: d.mon?.category === 'Demon', Undead: d.mon?.category === 'Undead', ExitedPresenceRecently: time - (d.leftAt ?? -99) <= RECENT, EnteredPresenceRecently: time - (d.enterAt ?? -99) <= RECENT, InPresence: dist(pp, d.pos) <= sheet().overgrow.r, Humanoid: d.mon?.category === 'Humanoid' }
       : { FullMana: me.mana >= me.maxM * .9,   // Zenith: "above 90% of your Maximum Mana"; the rest of your states: meIs
         FullEnergyShield: me.maxE > 0 && me.es >= me.maxE, HaveMaximumRage: rageMax() > 0 && me.rage >= rageMax(), Moved2m: (S.moved || 0) >= 2,
         Stationary: (S.still || 0) > 0, Channelling: !!charge, EnemyHigherLifePercent: lifeK(d) > me.life / Math.max(1, me.maxL),
-        HitProjectileRecently: time - (me.projHit ?? -99) <= (c.secs || RECENT), HitMeleeRecently: time - (me.meleeHit ?? -99) <= (c.secs || RECENT), PerfectTiming: !!S.perfect, ConsumedInfusionRecently: time - me.infUsed <= RECENT };
+        HitProjectileRecently: time - (me.projHit ?? -99) <= (c.secs || RECENT), HitMeleeRecently: time - (me.meleeHit ?? -99) <= (c.secs || RECENT), PerfectTiming: !!S.perfect, Ambushing: !!S.ambush, ConsumedInfusionRecently: time - me.infUsed <= RECENT };
     const ge = (me.gloryEaten || []).filter(x => time - x.t <= 6);   // the Glory consumed in the last 6 s
     const count = { Rage: me.rage, CursesOnSelf: hexN(), ComboStacks: comboNow(), FrenzyCharge: charges.frenzy, PowerCharge: charges.power, EnduranceCharge: charges.endurance, Charges: charges.frenzy + charges.power + charges.endurance,
       StationarySeconds: S.still || 0, ChannellingTime: charge?.s || 0, PoisonStacks: st('poison') ? 1 : 0, ElementalAilments: EL_AIL.filter(st).length,
@@ -921,6 +933,7 @@ export function initScene(el, api) {
       EnduranceConsumedRecently: (me.spentLog || []).reduce((t, x) => t + (x.c === 'endurance' && time - x.t <= RECENT ? x.n : 0), 0),
       GloryConsumedPast6: ge.reduce((t, x) => t + x.n, 0), GlorySkillsUsedPast6: ge.length,
       ComboConsumed: S.comboSpent || 0, HazardsTriggeredRecently: (me.hazTrig || []).filter(t => time - t <= RECENT).length,
+      Darkness: S.ambush?.dark || 0, DarknessSpentPast8: (me.dknLog || []).reduce((t, x) => t + (time - x.t <= 8 ? x.n : 0), 0),
       WarcriesRecently: used.filter(u => u.warcry && time - u.t <= RECENT).length, DifferentWarcriesRecently: new Set(used.filter(u => u.warcry && time - u.t <= RECENT).map(u => u.name)).size };
     let n;
     if (c.type === 'ActorCondition' || c.type === 'Condition') n = (v in is ? is[v] : !en && meIs[v]?.()) ? 1 : 0;
@@ -2655,6 +2668,7 @@ export function initScene(el, api) {
     // Behead: killing a rare, one (two) of its modifiers for its time, as Headhunter's
     { const BH = S && d.stat.rarity === 'rare' && (S.dmg?.sum?.support_executioner_gain_two_rare_monster_mod_on_kill_ms ? 2 : S.dmg?.sum?.support_executioner_gain_one_rare_monster_mod_on_kill_ms ? 1 : 0), ids = BH ? (d.modKey || '').split(',').filter(Boolean).sort(() => Math.random() - .5).slice(0, BH) : [];
       if (ids.length) { (me.hh ||= []).push({ stats: modStats(ids), until: time + (S.dmg.sum.support_executioner_gain_two_rare_monster_mod_on_kill_ms || S.dmg.sum.support_executioner_gain_one_rare_monster_mod_on_kill_ms) / 1000 }); shC.at = -99; } }
+    stalkKill(d);   // Bloodstalker's Prey
     d.dead = true; stats.kills++; if (S) me.killAt = time; if (S && d.st.shock > 0) me.es = Math.min(me.maxE, me.es + me.maxE * (S.dmg?.sum?.['support_recover_%_maximum_energy_shield_killing_shocked_enemies'] || 0) / 100);   /* Shock Siphon */ if (S && Math.random() * 100 < (sheet().volOnKill || 0)) { gainVol(1); }   /* Volatility on kill */ record('kill', S?.label || '?', d.mon.name); if (!S?.src) gainRage(sheet().rage?.gain.kill);
     // Headhunter: a rare monster you kill gives you its modifiers for the text's seconds
     const HH = S && !S.src && sheet().headhunter; if (HH && d.stat.rarity === 'rare' && Object.keys(d.stat.rare).length) { (me.hh ||= []).push({ stats: d.stat.rare, until: time + HH }); shC.at = -99; setBuff({ label: `${t('Headhunter')}: ${d.mon.name}`, c: css('gold'), s: HH }); }
@@ -4652,8 +4666,8 @@ export function initScene(el, api) {
     shake = Math.max(shake, .08);
   }
   // the Shield Wall segment between enemy d and you, the nearest
-  const wallIn = d => { let best = null, k = dist(d.pos, pp);
-    for (const o of objs) if (o.segs && !o.dead && !(o.rhoa && me.mounted)) for (const q of o.segs) if (q.life > 0 && dist(d.pos, q.p) < k && (o.decoy || segDist(q.p, d.pos, pp) < q.r + SIM.body)) { best = q; k = dist(d.pos, q.p); }
+  const wallIn = d => { let best = null, k = me.stealth ? (d.mon.aggro || 0) / 10 : dist(d.pos, pp);   // in Stealth: a decoy within its aggro range
+    for (const o of objs) if (o.segs && !o.dead && !(o.rhoa && me.mounted)) for (const q of o.segs) if (q.life > 0 && dist(d.pos, q.p) < k && (o.decoy || !me.stealth && segDist(q.p, d.pos, pp) < q.r + SIM.body)) { best = q; k = dist(d.pos, q.p); }
     return best; };
   // Lingering Illusion: while it is on, a roll leaves a copy of you where it began, for its duration, with its share of
   // your maximum life; enemies nearer to it than to you attack it, and one they destroy drops its Remnant (a power charge).
@@ -4710,6 +4724,88 @@ export function initScene(el, api) {
         if (Math.random() < dt * 3) fx.glow({ x: p.x, y: 1, z: p.z }, .9, VOIDC.warm, .4, 1.4);
       },
       off() { G.dispose(); } });
+  }
+  // Stealth: the enemies lose track of you, those near on High Alert; grace: the time before one can spot you (STEALTH)
+  const SHD = { skin: 0x1a1030, glow: 0x6a4cff, smoke: 0x140c22, blood: 0x8a0010 };
+  // Darkness (KeywordPopups Darkness): its regeneration up to its maximum; once none was gained for its delay it is lost at
+  // its rate (GameConstants BaseDarkness*)
+  function darkness(dt) {
+    const c = sheet(), M = c.darkMax || 0, R = c.darkRegen || 0;
+    if (R > 0 && (me.dkn || 0) < M) { me.dkn = Math.min(M, (me.dkn || 0) + R / 60 * dt); me.dknAt = time; }
+    else if (me.dkn > 0 && time - (me.dknAt ?? -99) > GC.BaseDarknessDecayDelayMs / 1000) me.dkn = Math.max(0, me.dkn - GC.BaseDarknessLossPerMinute / 60 * dt);
+  }
+  function stealthIn(grace = STEALTH.grace) {
+    me.stealth = { at: time, grace: time + grace };
+    for (const d of dummies) if (!d.dead) { d.spot = 0; d.aggro = false; if (dist(d.pos, pp) <= STEALTH.alertR) d.alert = time + STEALTH.alertFor; }
+    fx.emit(20, { p: { x: pp.x, y: .6, z: pp.z }, r: .4, h: 1.4, v: .6, up: .4, life: rnd(.5, 1), size: .4, grow: 1.8, c: SHD.smoke, smoke: true, a: .5, drag: 1.5 });
+    fx.glow({ x: pp.x, y: 1.1, z: pp.z }, 1.2, SHD.glow, .35, 1.4);
+  }
+  function stealthOut() {
+    if (!me.stealth) return; me.stealth = null;
+    fx.emit(12, { p: { x: pp.x, y: .8, z: pp.z }, r: .3, h: 1.2, v: 1, up: .3, life: rnd(.3, .6), size: .3, grow: 1.6, c: SHD.smoke, smoke: true, a: .45, drag: 2 });
+  }
+  // an enemy that keeps you within its detection range for its detection time spots you, its range shown on the ground and
+  // its cone reaching for you as it does (KeywordPopups Stealth)
+  function spotting(d, far, dt) {
+    const r = (time < (d.dull || 0) || has(d, 'blind') ? STEALTH.blind : d.stat.rarity === 'unique' ? STEALTH.unique : STEALTH.r) * d.sc * (time < (d.alert || 0) ? 1 + STEALTH.alertWide / 100 : 1);
+    if (far <= r * 1.5 && (d.ringAt = (d.ringAt ?? 0) - dt) <= 0) { d.ringAt = .5; fx.ring(d.pos, r, r, SHD.glow, .55, { a: .25 }); }
+    if (time < me.stealth.grace || far > r || !inSight(pp, d.pos)) { d.spot = 0; return; }
+    d.spot = (d.spot || 0) + dt; const k = Math.min(1, d.spot / STEALTH.spot), dx = pp.x - d.pos.x, dz = pp.z - d.pos.z, l = Math.hypot(dx, dz) || 1;
+    if (Math.random() < dt * 10) fx.sector(d.pos, dx / l, dz / l, far * k, .35, SHD.blood, .12, { a: .35 });
+    if (k >= 1) { stealthOut(); d.aggro = true; say(t('{0} spotted you', d.mon.name), 'blood'); }
+  }
+  // Opening Blows (KeywordPopups OpeningBlow): a hit on an enemy still above its rarity's share of its life (GameConstants
+  // OpeningStrike*Threshold: the share below full), with its increased Threshold
+  function openBlow(d) {
+    const R = d.stat.rarity || 'normal', ru = R === 'rare' || R === 'unique', T = GC[`OpeningStrike${R[0].toUpperCase() + R.slice(1)}Threshold`] ?? GC.OpeningStrikeNormalThreshold;
+    return d.life / Math.max(1, d.max) >= 1 - T * (1 + ((sheet().openThr || 0) + (ru ? sheet().openThrRU || 0 : 0)) / 100) / 100;
+  }
+  // Ambushing (KeywordPopups Ambushing, Darkness): the attack expends all your Darkness (calc.js: its more damage per
+  // Darkness); your Shades echo a melee one at an enemy in their reach (KeywordPopups Shade)
+  function ambush(S) {
+    const n = sheet().darkAll ? sheet().darkMax : Math.floor(me.dkn || 0); me.dkn = 0;
+    S.ambush = { dark: n }; if (n) (me.dknLog = (me.dknLog || []).filter(x => time - x.t <= 8)).push({ t: time, n });
+    if (S.P.melee) for (const o of objs) if (o.shade && !o.dead) { const p = o.segs[0].p, d = near(p, SIM.meleeRange);
+      if (d) later(.15, () => { if (d.dead) return; const dx = d.pos.x - p.x, dz = d.pos.z - p.z, l = Math.hypot(dx, dz) || 1; fx.sector(p, dx / l, dz / l, l + .5, .7, SHD.glow, .22, { a: .5 }); hit(d, { ...S, src: 'shade' }); }); }
+  }
+  // a Shade where you stand (KeywordPopups Shade): its life the skill's, its time Shades' (skill effect duration); past their
+  // limit the oldest goes. note: its look the scene's, a dark copy of you
+  function shadeAt(S, p) {
+    const mine = objs.filter(o => o.shade && !o.dead); if (mine.length >= SHADE.limit) mine[0].dead = true;
+    const G = copyFig(p, SHD.skin, SHD.glow, .5, .6);
+    const q = { p, r: .3, life: S.dmg?.stats?.skill_shade_base_maximum_life || 1, hurt(n) { if (q.life > 0 && (q.life -= n) <= 0) { e.dead = true; pop(p, .5, SHD.glow); } } };
+    const e = thing(G.group, SHADE.dur * (1 + (S.dmg?.sum?.['skill_effect_duration_+%'] || 0) / 100), { name: S.name, decoy: true, shade: true, segs: [q],
+      tick(dt) { G.update(dt, {}); G.dye(); if (Math.random() < dt * 5) fx.emit(1, { p: { x: p.x, y: rnd(.2, 1.7), z: p.z }, r: .3, v: .15, up: .4, life: .6, size: .2, grow: 1.6, c: SHD.smoke, smoke: true, a: .4, drag: 1 }); },
+      off() { G.dispose(); } });
+  }
+  // Into The Shadows (Assassin), triggered when you are hit: Stealth with its own grace, a Shade, and the enemies in its
+  // area detect you as if Blinded for its secondary duration
+  function shadows(S) {
+    const st = S.dmg.stats || {};
+    stealthIn((st.skill_stealth_grace_period_override_ms ?? STEALTH.grace * 1000) / 1000); shadeAt(S, { x: pp.x, z: pp.z });
+    for (const d of inside(pp, S.A)) d.dull = time + (st.base_secondary_skill_effect_duration || 0) / 1000;
+    say(S.label, SHD.glow);
+  }
+  // Bloodstalker (Assassin): Stealth, a Shade, its movement speed for its duration; a random enemy in its area is your
+  // Prey, the others Deathtouched. Killing your Prey recovers its share of your life and sets off Death's Dagger (the skill's
+  // hit), chaining from it between the Deathtouched. note: how much Deathtouched shortens their detection is not in the
+  // data (not here)
+  function stalk(S) {
+    const st = S.dmg.stats || {}, foes = inside(pp, S.A).filter(d => !d.dead), prey = foes[Math.floor(Math.random() * foes.length)];
+    stealthIn(); shadeAt(S, { x: pp.x, z: pp.z });
+    me.stalk = { S, prey, touched: foes.filter(d => d !== prey), until: time + durOf(S) };
+    setBuff({ label: S.label, name: S.name, c: css(SHD.blood), s: durOf(S), move: st['base_skill_buff_movement_speed_+%_to_apply'] || 0 });
+    if (prey) { fx.ring(prey.pos, .3, 1.2, SHD.blood, .6, { a: .8 }); fx.glow(chest(prey), .8, SHD.blood, .6, 1.6); }
+    say(S.label, SHD.blood);
+  }
+  function stalkKill(d) {
+    const K = me.stalk; if (!K || K.prey !== d || time > K.until) return; me.stalk = null;
+    const S = K.S, back = me.maxL * (S.dmg.stats['bloodstalker_%_maximum_life_recovered_on_marked_kill'] || 0) / 100;
+    me.life = Math.min(me.maxL, me.life + back);
+    let from = { x: d.pos.x, z: d.pos.z }, at = 0; const left = K.touched.filter(e => !e.dead), sp = (S.dmg.projectile_speed || 320) / 10;
+    while (left.length) { left.sort((a, b) => dist(a.pos, from) - dist(b.pos, from)); const e = left.shift(), a = from, l = dist(e.pos, a);
+      at += l / sp; later(at, () => { if (e.dead) return; fx.bolt(V(a.x, 1, a.z), chest(e), SHD.blood, .1, .04, .25); hit(e, { ...S, src: 'trigger' }); });
+      from = { x: e.pos.x, z: e.pos.z }; }
   }
   function voidBoom(c, R) {
     const q = { x: c.x, y: .8, z: c.z };
@@ -11118,6 +11214,7 @@ export function initScene(el, api) {
         () => use(j, { at, src: 'meta' }), b.P, b);
     },
     buff(S) {
+      if (S.name === 'Bloodstalker') return stalk(S);
       const P = S.P, st = S.dmg?.stats || {};
       if (P.corpse && !useCorpse(S)) return;
       // Animus Exchange: it sacrifices up to its life (leaving you 1) for its share as Runic Ward, which can Overflow
@@ -14982,7 +15079,7 @@ export function initScene(el, api) {
     const on = me.kaom && time < me.kaom.until, k = kaomK = Math.max(0, Math.min(1, kaomK + (on ? dt * 4 : -dt * 2))), sk = me.skin, ch = time < (me.chayula?.until ?? -9);
     let w = sk ? Math.max(0, 1 - (time - sk.at) / sk.dur) : 0;
     const bz = berserkLook(); convLook(dt); palmLook(dt); auraLook(dt); fpLook(dt); galvLook(dt); confluxLook(dt); eaRods(dt); drainLook(dt); modLook(dt); medLook(dt); mzLook(dt); mirReady(dt); mcLook(dt);
-    if (w) WG.set(sk.hex); else if (ch) { w = .6; WG.set(CHAYULA.skin); }   // Archon of Chayula's
+    if (w) WG.set(sk.hex); else if (me.stealth) { w = .7; WG.set(SHD.skin); } else if (ch) { w = .6; WG.set(CHAYULA.skin); }   // Archon of Chayula's
     else if (bz) { w = bz; WG.set(BERSERK.skin); }   // Berserk: red over you while you have Rage
     const BR = empower.find(e => e.type === 'repeat' && e.name === 'Barrage');   // Barrage Empowering: your weapon glows
     if (BR) { const H = hand(), c = BR.charged ? BARRAGE.charged : BARRAGE.core; fx.emit(2, { p: H, r: .15, v: .2, up: .15, life: .4, size: .13, c, c2: 'white', k: 2.4, drag: 1 }); if (Math.random() < .25) fx.glow(H, .7, c, .2, 2); }
@@ -15970,6 +16067,8 @@ export function initScene(el, api) {
       const SAC = (S.P.spell ? U.spellES || 0 : 0) + (S.P.attack ? U.attackWard || 0 : 0), n = Math.min(me.life - 1, me.maxL * SAC / 100);
       if (n > 0) { me.life -= n; if (S.P.spell && U.spellES) me.es = Math.min(me.maxE, me.es + n); else if (me.maxW) me.ward = Math.min(me.maxW, me.ward + n / 2); } }
     if (!auto) { const T = S.dmg?.useTime || (S.dmg?.speed ? 1 / S.dmg.speed : SIM.castTime); me.use = { S, until: time + T, k: Math.floor(T / .25) }; }   // the skill you are using, for its use time; k: per 250 ms of it (Energy Barrier, Unyielding...)
+    // Stealth: a skill you use breaks it (not a trap, a mark or one that does not break it); an attack used in it is Ambushing
+    if (!auto && me.stealth && !S.P.keepsStealth && !S.P.trap && S.kind !== 'mark') { if (S.P.attack) ambush(S); stealthOut(); }
     used.push({ name: S.name, elemental: S.elemental, cd: !!S.dmg?.cooldown, spell: !!S.P.spell, attack: !!S.P.attack && S.kind !== 'totem', gren: S.kind === 'grenade', mark: S.kind === 'mark', warcry: S.kind === 'warcry', cmd: isCmd(S), dmg: damaging(S), t: time }); while (used[0]?.t < time - 15) used.shift(); if (S.P.attack && S.P.projectile && S.kind !== 'totem') me.shotAt = time;   // the last 15 s (Varashta's Blessing; Uhtred's Constellation: 8 s); placing a totem is not attacking
     // Dusk Vigil: casting a spell yourself triggers Ember Fusillade (the build's gem, as Earthbound's Spark: its own numbers are not in the data)
     if (S.P.spell && !auto && sheet().duskVigil && S.name !== 'Ember Fusillade') { const j = byName('Ember Fusillade'); if (j >= 0) later(.05, () => use(j, { src: 'meta' })); }
@@ -16681,7 +16780,7 @@ export function initScene(el, api) {
   const acting = () => time - castAt <= .3 || time < (me.actEnd ?? 0);
   let spdC = { at: -9, v: 0 };
   const spd = () => { if (time - spdC.at > .5) spdC = { at: time, v: api.playerSpeed(banner('movement_speed_+%') + (shrineOn()?.['base_movement_velocity_+%'] || 0) + (onsl() ? ONSLAUGHT.move : 0)
-    + (sheet().moveWhile || []).reduce((t, w) => t + (!w.cv || meIs[w.cv]?.() ? w.val : 0), 0) + (me.tail || 0) * TAILWIND.move + (openWeak(topD) ? sheet().weakness.move : 0) + charges.frenzy * sheet().movePerFrenzy + (me.gamble || 0)) }; return spdC.v; };   // the tree's while you are in a state (calc.js MOVE_WHILE); Darkray Vectors: per Frenzy Charge; monster modifiers you have taken (shrineOn)
+    + (sheet().moveWhile || []).reduce((t, w) => t + (!w.cv || meIs[w.cv]?.() ? w.val : 0), 0) + (me.tail || 0) * TAILWIND.move + (openWeak(topD) ? sheet().weakness.move : 0) + charges.frenzy * sheet().movePerFrenzy + (me.gamble || 0) + buffs.reduce((t, b) => t + (b.move || 0), 0)) }; return spdC.v; };   // the tree's while you are in a state (calc.js MOVE_WHILE); Darkray Vectors: per Frenzy Charge; monster modifiers you have taken (shrineOn)
   function drawHud() {
     const gems = api.build().gems, names = gems.map(g => g.name);
     for (const k in tog) if (!names.includes(k)) untoggle(k);
@@ -16712,7 +16811,7 @@ export function initScene(el, api) {
       + `${me.maxE > 0 ? row(t('Shield'), short(Math.max(0, Math.ceil(me.es))), short(me.maxE)) : ''}${me.maxW > 0 ? row(t('Ward'), short(Math.max(0, Math.floor(me.ward))), short(me.maxW)) : ''}</div>`
       + `<div class="s-orb"><i style="height:${pct(me.life, me.maxL)}%"></i>${me.maxE > 0 ? `<u style="--p:${pct(me.es, me.maxE)}%"></u>` : ''}${me.maxW > 0 ? wardRune(pct(me.ward, me.maxW)) : ''}</div>`);
     put(manaEl, `<div class="s-vtxt">${me.maxM ? row(t('Mana'), short(Math.max(0, Math.floor(me.mana))), short(me.maxM)) : ''}${c.spirit ? row(t('Spirit'), short(Math.max(0, free)), short(c.spirit)) : ''}`
-      + `${rm ? row(t('Rage'), short(Math.floor(me.rage)), short(rm)) : ''}</div><div class="s-orb"><i style="height:${pct(me.mana, me.maxM)}%"></i></div>`);
+      + `${rm ? row(t('Rage'), short(Math.floor(me.rage)), short(rm)) : ''}${me.dkn > 0 || c.darkRegen ? row(KW.Darkness?.['term_' + lang] || KW.Darkness?.term || 'Darkness', short(Math.floor(me.dkn || 0)), short(c.darkMax)) : ''}</div><div class="s-orb"><i style="height:${pct(me.mana, me.maxM)}%"></i></div>`);
   }
   // your buffs as the game shows them, top left: its icon (the game's buff art, else the skill's), the count in its
   // corner, the seconds left under it, its name over it; a minion skill's, the life of its minions under it, as the game's
@@ -16939,6 +17038,7 @@ export function initScene(el, api) {
         if (ok && U[w]) { const x = n * U[w] * me.use.k / 100; me.recoup.push({ k: r, left: x, rate: x / RT }); } }
     if (me.st.shock > 0) { const k = 1 + me.mag.shock / 100; n *= k; chaos *= k; }   // shocked, you take more damage
     if (hit) vbLose(d);   // Virtuous Barrier: a random Mote lost
+    if (hit) { stealthOut(); const j = byName('Into The Shadows'), IS = j >= 0 && base(j); if (IS?.dmg && spend({ id: IS.name, cooldown: IS.dmg.cooldown, uses: IS.dmg.uses })) shadows(IS); }   // a hit breaks Stealth; Into The Shadows
     if (hit && sheet().regrow?.lose) me.regrow = 0;   // Dustbloom: all Fragile Regrowth lost when hit
     if (hit && sheet().tailwind?.lose) me.tail = 0;   // Gathering Winds: all Tailwind lost when hit
     stats.taken += n; me.hurt = time; if (sheet().gambleMove) me.gamble = Math.random() * sheet().gambleMove; if (!(sheet().esKeep && time - (me.esRech ?? -99) <= RECENT) && !(time < me.conv)) me.esHurt = time, me.esRech = null, me.esEarly = 0; if (held && base(held.i)?.kind === 'meditate') held = null; shake = Math.min(.45, shake + .1); gainRage((sheet().rage?.gain.hurt || 0) + (hit ? flaskOn('rageHit') : 0));   // Blood of the Warrior: Rage when Hit during its effect
@@ -17948,14 +18048,16 @@ export function initScene(el, api) {
     if (d.wind) { if ((d.wind.s -= dt) <= 0) { const w = d.wind; d.wind = null; w.land(); } return; }
     if (me.safe > 0) return;
     const far = dist(d.pos, pp), R = reachOf(d), v = (d.mon.speed || 0) / 10 * d.stat.move * maim * (SR ? 1 + SR['bleeding_monsters_movement_velocity_+%'] / 100 : 1);
-    if (far <= (d.mon.aggro || 0) / 10) d.aggro = true;
-    const q = d.aggro && wallIn(d);   // a Shield Wall in the way: it walks to it and attacks it
+    if (me.stealth) spotting(d, far, dt);
+    if (!me.stealth && far <= (d.mon.aggro || 0) / 10) d.aggro = true;
+    const q = (d.aggro || me.stealth) && wallIn(d);   // a Shield Wall in the way: it walks to it and attacks it
     if (q) {
       const k = dist(d.pos, q.p), stop = q.r + SIM.body;
       if (k > stop && v > 0 && !(d.st.pin > 0) && !api.still?.()) { const m = Math.min(k - stop, v * dt) / k; d.pos.x += (q.p.x - d.pos.x) * m; d.pos.z += (q.p.z - d.pos.z) * m; }
       else if (d.wait <= 0 && k <= R + q.r && api.fight?.()) { d.wait = Math.max(.25, d.atk.period); d.lunge = 1; q.hurt(Object.entries(d.atk.hits || {}).reduce((t, [el, [lo, hi]]) => t + (lo + hi) / 2 * (1 - (q.res?.[el] || 0) / 100), 0), d); }   // less its resistance (a minion's: calc.js minionOf)
       return;
     }
+    if (me.stealth) return;   // it has lost track of you
     if (d.aggro && v > 0 && far > R * .8 && !(d.st.pin > 0) && !api.still?.()) {
       const T = walls.length ? roundWalls(d.pos, pp, SIM.body * d.sc) : pp, l = dist(d.pos, T) || 1, k = T === pp ? Math.min(far - R * .7, v * dt) / far : Math.min(l, v * dt) / l; d.pos.x += (T.x - d.pos.x) * k; d.pos.z += (T.z - d.pos.z) * k;   // round your walls
       for (const o of dummies) {   // they do not walk into each other
@@ -17972,6 +18074,7 @@ export function initScene(el, api) {
   }
   // your pools follow the build; life regenerates and the energy shield recharges after its delay without damage
   function vitals(dt) {
+    darkness(dt);
     const c = sheet(), L = c.life || 0, E = (c.es || 0) * (1 + banner('energy_shield_+%_final') / 100) * regulate('endurance', 'charge_mastery_armour_evasion_energy_shield_+%_final_with_endurance_charges')
       * (1 + (c.defWhile || []).filter(w => w.to.includes('s') && meIs[w.cv]?.()).reduce((t, w) => t + w.val, 0) / 100 / (c.esInc || 1)); me.known = c.life != null;   // the tree's increased energy shield while in a state (DEF_WHILE)
     if (L !== me.maxL) { me.life = me.maxL ? me.life / me.maxL * L : L; me.maxL = L; }

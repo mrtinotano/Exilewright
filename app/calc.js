@@ -668,7 +668,8 @@ export function character(b, sum) {
   c.reserved = (b.gems || []).reduce((t, g) => t + (isOn(g) ? reservation(g, sum, b, false, c.life || 0) : 0), 0);   // spirit reserved by the build's persistent skills (here: Prism Guardian's is by the maximum life)
   // Embrace the Night (keystone_darkness; KeywordPopups EmbraceTheNight): no Spirit, Nightguard 100 + 10 per level, damage taken
   // reserved from it before life or energy shield, each reservation lasting 5 s (the former Darkness: *_old_darkness stats)
-  c.darkMax = darkMax(sum);   // 1.0's Darkness (Ambushing attacks expend it)
+  c.darkMax = darkMax(sum); c.darkRegen = v(sum, 'base_darkness_regeneration_per_minute'); c.darkAll = !!sum.ambushing_skills_count_as_consuming_maximum_darkness_instead;   // 1.0's Darkness (Ambushing attacks expend it)
+  c.openThr = v(sum, 'base_opening_strike_threshold_+%'); c.openThrRU = v(sum, 'opening_strike_threshold_+%_against_rare_or_unique');   // increased Opening Blow Threshold (the scene's)
   if (sum.keystone_darkness) { c.spirit = 0; c.darkness = Math.round((100 + 10 * lvl) * (pct('maximum_old_darkness_+%') + v(sum, 'maximum_old_darkness_+%_per_capped_chaos_damage_resistance') * Math.max(0, c.res.chaos.capped) / 100)); c.darkFor = 5; }
   return c;
 }
@@ -1724,14 +1725,13 @@ export function skill(g, b, treeGear) {
   if (EA) out.when.push({ stat: 'support_elemental_assault_melee_damage_+%_final_per_elemental_ailment_on_target', cond: [{ type: 'Multiplier', var: 'ElementalAilments' }], val: EA, what: 'damage', w: Object.fromEntries(DMG.map(t => [t, 1])) });
   const XP = v(sum, 'critical_hit_damage_+%_against_enemies_exited_your_presence_recently'); if (XP) out.when.push({ stat: 'critical_hit_damage_+%_against_enemies_exited_your_presence_recently', cond: [{ type: 'ActorCondition', actor: 'enemy', var: 'ExitedPresenceRecently' }], val: XP, what: 'critBonus', w: cbW });
   // 1.0's Opening Blows (KeywordPopups OpeningBlow): a hit on an enemy still above a share of its life (the scene's, on each hit)
-  for (const [k, what] of [['opening_strike_damage_+%', 'damage'], ['opening_strike_critical_strike_chance_+%', 'crit'], ['opening_strike_critical_damage_bonus_+', 'critBonus']]) {
-    const x = v(sum, k); if (x) out.when.push({ stat: k, cond: [{ type: 'ActorCondition', actor: 'enemy', var: 'OpeningBlow' }], val: x, what, w: what === 'damage' ? out.incW : what === 'crit' ? critW : cbW }); }
+  const WW = { damage: out.incW, crit: critW, critBonus: cbW }, by3 = (ks, cond) => ks.forEach(([k, what]) => { const x = v(sum, k); if (x) out.when.push({ stat: k, cond, val: x, what, w: WW[what] }); });
+  by3([['opening_strike_damage_+%', 'damage'], ['opening_strike_critical_strike_chance_+%', 'crit'], ['opening_strike_critical_damage_bonus_+', 'critBonus']], [{ type: 'ActorCondition', actor: 'enemy', var: 'OpeningBlow' }]);
   // Ambushing (KeywordPopups Ambushing): an attack used in Stealth that breaks it; it expends all your Darkness, 2% more
   // damage each (GameConstants BaseMoreDamagePerDarkness), counted as more with "count as consuming increased Darkness"
   if (attack) {
     const AM = [{ type: 'Condition', var: 'Ambushing' }];
-    for (const [k, what] of [['ambushing_skill_damage_+%', 'damage'], ['ambushing_skill_critical_strike_chance_+%', 'crit'], ['ambushing_skill_critical_strike_damage_+%', 'critBonus']]) {
-      const x = v(sum, k); if (x) out.when.push({ stat: k, cond: AM, val: x, what, w: what === 'damage' ? out.incW : what === 'crit' ? critW : cbW }); }
+    by3([['ambushing_skill_damage_+%', 'damage'], ['ambushing_skill_critical_strike_chance_+%', 'crit'], ['ambushing_skill_critical_strike_damage_+%', 'critBonus']], AM);
     const per = (MON_K.game?.BaseMoreDamagePerDarkness ?? 0) * (1 + v(sum, 'skills_count_as_consuming_darkness_amount_+%') / 100);
     if (per) out.when.push({ cond: [...AM, { type: 'Multiplier', var: 'Darkness' }], val: per, what: 'damage', w: Object.fromEntries(DMG.map(t => [t, 1])), stacks: darkMax(sum) });
   }

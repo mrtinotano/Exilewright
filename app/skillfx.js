@@ -66,6 +66,7 @@ const NAMED = {
   'Hammer of the Gods': { kind: 'meteor' },
   'Lightning Bolt': { kind: 'meteor', delay: 0.05 },   // its impact 0.05 s after the bolt (lightning_lightningbolt/bolt.ao)
   'Hexblast': { kind: 'hexblast' },
+  'Bloodstalker': { kind: 'buff' },   // Stealth, a Shade and its Prey (scene.js stalk)
   'His Foul Emergence': { kind: 'meteor', ground: 'withering' },
   'Staggering Palm': { kind: 'strike' },   // its projectiles are its buff's, not the skill
   'Spark': { count: 4, wander: true },
@@ -210,7 +211,7 @@ export function profile(gem, d = {}) {
     barrageable: has('Barrageable'), unleashable: has('Unleashable') && !has('Cooldown'),   // Unleash: "Cannot Empower Skills with a Cooldown"
     triggerable: has('Triggerable') && !has('Persistent'),
     presence: has('AffectsPresence', 'Aura'),
-    melee: tag('melee'), nova: has('Nova') || tag('nova'),
+    melee: tag('melee'), nova: has('Nova') || tag('nova'), trap: tag('trap'), keepsStealth: has('DoesNotBreakStealth'),
     jump: has('Jumping'), blink: has('Travel', 'Movement') && spell, dash: N.dash || has('Movement') && has('MeleeSingleTarget'),
     ranged: /Sniper|Arsonist|Mage|Archer|Cleric|Brute/.test(name) ? !/Brute/.test(name) : tag('projectile'),
     radiusBonus: d.radius ? d.radius['1'] === 0 : false,
