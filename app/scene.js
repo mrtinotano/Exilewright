@@ -4140,7 +4140,7 @@ export function initScene(el, api) {
   const REMNANT = {
     'Lingering Illusion': { c: 'arcane', orb: 0x214aff, pow: true, get: (s, k, S) => gainCharge('power', S.label) },   // its copy's Remnant (liLoop, liPick)
     'Life Remnants': { c: 'blood', life: true, kill: s => s['life_remnants_chance_to_spawn_orb_on_killing_enemy_%'], every: s => s.life_remnants_spawn_remnant_on_hit_vs_enemy_every_X_ms,
-      get: (s, k) => { me.life = overflow(me.life, me.maxL, s.life_remnants_gain_per_globe * k); } },
+      get: (s, k) => { me.life = overflow(me.life, me.maxL, s.life_remnants_gain_per_globe * k); reservoir(s.life_remnants_gain_per_globe * k, 'remnant'); } },
     'Mana Remnants': { c: 'lightning', orb: MREM.core, mana: true, ail: true, kill: s => s['mana_remnants_chance_to_spawn_orb_on_killing_enemy_with_elemental_ailment_%'], crit: true,
       every: s => s.mana_remnants_spawn_remnant_on_crit_vs_elemental_ailment_enemy_every_X_ms, get: (s, k) => { me.mana = gain(me.mana, me.maxM, s.mana_remnants_mana_gain_per_globe * k); } },
     'Sanguine Revelry': { c: 'fire', orb: SREM.glow, sang: true, bleed: true, kill: s => s['sanguine_revelry_%_change_to_create_remnant_on_killing_bleeding_enemy'], every: s => s.create_furious_remnant_when_hitting_bleeding_enemies_once_every_x_ms,
@@ -8251,6 +8251,50 @@ export function initScene(el, api) {
     if (!(n > 0)) return pbFizzle();
     pbNova(R); area(pp, R, { ...S, el: 'chaos', els: ['chaos'], dmg: { ...S.dmg, hits: { chaos: [n, n] } } });
   }
+  // Blood Reservoir (Blood Mage's Sanguine Tides): while on, stores as blood its % of the life you recover from Leech and
+  // of the life Life Remnants grant you, up to its most; used, Blood Expulsion: for its duration, up to its % more as it
+  // holds more of its most (its incubation), the enemies within its radius around you take unscalable physical damage
+  // a second equal to the blood it stored (its text; its use time 1 s: GrantedEffects LeechBearerActivePlayer)
+  // Its look (bloodmage/leechbearer): while it stores, a dark red sheen on you (charging_leech_pass 0.128 / 0 / 0) and a
+  // shimmer and a cloud ring at your head for 0.2-0.25 s as it gains (gain_charge.pet: gain_cloud 0.154 / 0 / 0); used,
+  // blood gathering in your hands (surge_handcharge: drops; surge_bloodRibbon 0.512 / 0 / 0), then the expulsion round you
+  // (leechbearer_aoe.ao): its start (start.pet: 8 ribbons for 0.6-0.8 s, 0.512 / 0 / 0 glowing to 1 / 0.176 / 0.176, and 3
+  // blur rings for 1 s) and, while it lasts (loop.pet), ribbons of blood for 0.6-1.25 s (loopRibbons 0.512 / 0 / 0), bone
+  // shards for 0.35-0.65 s (0.416 / 0.039 / 0.049), a ring every 0.25 s for 1 s and blur rings; blood flowing over you
+  // (leechbearer_active_pass 0.29 / 0 / 0 to 1 / 0.54 / 0.54). With nothing stored it fizzles at your head instead
+  // (not_enough_leech.pet: a sphere for 0.5 s, flares for 0.2 s, 3 streaks for 0.2-0.4 s, 1 / 0.176 / 0.176, and 8-10
+  // droplets for 0.5-1.5 s). note: the ribbons are motes swirling up round you; the counts and sizes are the scene's
+  const BRV = { sheen: 0x210000, gain: 0x8a0a0a, cloud: 0x270000, rib: 0x830000, glow: 0xff2d2d, shard: 0x6a0a0c, skin: 0xb02020 };
+  const brvS = () => onS('Blood Reservoir')?.dmg.stats;
+  function reservoir(n, how) {   // how: 'leech' (life recovered from it), 'remnant' (life a Life Remnant granted)
+    const st = brvS(); if (!st || !(n > 0)) return;
+    const pct = st[`leech_bearer_gains_%_of_base_physical_damage_to_deal_per_second_from_${how === 'leech' ? 'total_life_recovery_per_minute_from_leech' : 'life_remnants_life_restored'}`] || 0;
+    me.blood = Math.min(st.leech_bearer_maximum_stored_physical_damage, (me.blood || 0) + n * pct / 100);
+    if (time - (me.brvGain ?? -9) >= .25) { me.brvGain = time; fx.ring(pp, .15, .6, BRV.gain, .2, { a: .5, y: 1.9, k: 2 }); fx.ring(pp, .1, .5, BRV.cloud, .25, { a: .7, y: 1.8, k: 2 }); }   // gaining
+  }
+  function brvIdle(dt) {   // while on (tog's loop): its sheen as it holds blood
+    if (me.blood > 0 && Math.random() < dt * 14) fx.emit(1, { p: { x: pp.x, y: rnd(.3, 1.6), z: pp.z }, r: .3, v: .05, up: .2, life: rnd(.6, 1), size: .14, grow: 1.5, c: BRV.sheen, smoke: true, k: 1.6, a: .6, drag: 1 });
+  }
+  function expel(S) {
+    const st = S.dmg.stats, n = me.blood || 0, T = Math.max(0, (me.actEnd || 0) - time);
+    me.blood = 0; say(S.label, 'blood');
+    for (const s of [-1, 1]) { const h = { x: pp.x + Math.cos(facing) * .3 * s, y: 1.1, z: pp.z - Math.sin(facing) * .3 * s }; fx.glow(h, .3, BRV.glow, T, 2); fx.emit(12, { p: h, r: .1, v: .3, up: .4, life: rnd(.5, T + .3), size: .05, c: BRV.rib, g: 4, drag: 1 }); }   // blood in your hands
+    if (!(n > 0)) return later(T, () => { const h = { x: pp.x, y: 1.9, z: pp.z }; fx.ball(h, .3, BRV.glow, .5, 1.6); fx.glow(h, .4, BRV.glow, .2, 2); fx.emit(9, { p: h, r: .15, v: 1, up: 1, life: rnd(.5, 1.5), size: .05, c: BRV.rib, g: 6 }); });   // nothing stored: it fizzles
+    const R = S.A, dur = durOf(S) * (1 + n / st.leech_bearer_maximum_stored_physical_damage * st['leech_bearer_duration_+%_final_per_incubation_+%']), X = { ...S, el: 'physical', els: ['physical'] };
+    later(T, () => {
+      for (let k = 0; k < 8; k++) { const a = k / 8 * Math.PI * 2; fx.emit(3, { p: { x: pp.x + Math.cos(a) * .4, y: .4, z: pp.z + Math.sin(a) * .4 }, r: .1, dir: V(Math.cos(a) * R * 1.4, 2, Math.sin(a) * R * 1.4), v: .3, life: rnd(.6, .8), size: .12, c: BRV.rib, c2: BRV.glow, drag: 1.5 }); }   // its start's ribbons
+      for (let k = 0; k < 3; k++) fx.ring(pp, .3, R, BRV.glow, 1, { a: .35, y: .3 + k * .5, k: 2 });   // its start's blur rings
+      let tk = 0, rg = 0;
+      thing(holder(pp), dur, { brv: 1, tick(dt, e) {
+        e.pos.set(pp.x, 0, pp.z); me.skin = { at: time, hex: BRV.skin, dur: .2 };   // round you; blood flowing over you
+        if (Math.random() < dt * 45) { const a = rnd(0, Math.PI * 2), r = rnd(.4, R); fx.emit(1, { p: { x: pp.x + Math.cos(a) * r, y: rnd(.1, .6), z: pp.z + Math.sin(a) * r }, r: .05, dir: V(-Math.sin(a) * 2, 1.6, Math.cos(a) * 2), v: .2, life: rnd(.6, 1.25), size: .15, grow: 1.4, c: BRV.rib, c2: BRV.glow, a: .95, drag: .8 }); }   // ribbons
+        if (Math.random() < dt * 14) fx.emit(1, { p: { x: pp.x, y: .5, z: pp.z }, r: .3, v: R * 2, up: 1.5, life: rnd(.35, .65), size: .09, c: BRV.shard, g: 8 });   // bone shards
+        if ((rg -= dt) <= 0) { rg = .25; fx.ring(pp, .3, R, BRV.rib, 1, { a: .3, y: .05, k: 2 }); }   // its ring
+        if ((tk -= dt) > 0) return; tk = .25;
+        for (const d of inside(pp, R)) damage(d, defence(d, 'physical', n * .25, false), X);   // its stored blood a second
+      } });
+    });
+  }
   // Briarpatch: while on, stores its permyriad of the physical attack damage you deal, up to its most; a spell you cast
   // spends it on its Thorny Ground at the spell's target (its area, duration and limit), once per its creation delay,
   // hitting the enemies that move in it for the stored damage. note: how often it hits is not in its data (the scene's half second)
@@ -10864,6 +10908,7 @@ export function initScene(el, api) {
       if (tog[k]?.cap) return invoke(tog[k]);   // an Invocation: used, it spends its energy
       if (tog[k] && k === 'Plague Bearer') return plague(S);   // Plague Bearer: used, it unleashes
       if (tog[k] && k === 'Grim Feast') return grim(S);   // Grim Feast: used, Grim Resurrection
+      if (tog[k] && k === 'Blood Reservoir') return expel(S);   // Blood Reservoir: used, Blood Expulsion
       if (tog[k] && k === 'Convalescence') return convalesce(S);   // Convalescence: used, its Recharge and Buff
       if (tog[k] && k === 'Rhoa Mount') return mount(S);   // Rhoa Mount: used again, you mount or dismount it
       if (tog[k] && k === 'Skeletal Arsonist') return arsLink(S);   // Skeletal Arsonist: used again, its Command (arsLink)
@@ -17214,7 +17259,7 @@ export function initScene(el, api) {
     const b = [], icon = n => { const g = gemBy(n), inf = g && api.info(g); return inf ? inf.buff || inf.icon : ''; };
     for (const c in charges) if (charges[c]) b.push(one(api.chargeIcon?.(c), css(CHC[c]), `${t(CHARGE[c])} ${charges[c]}/${maxC(c)}`, charges[c]));
     for (const e in me.inf) { const q = infNow(e), I = api.infusion?.(e); if (q.length) b.push(one(I?.icon, css(INF_C[e]), I?.name || e, q.length, q[0] - time)); }
-    for (const k in tog) { const T = tog[k], Q = (T.objs || []).filter(o => !o.dead && o.segs).map(o => o.segs[0]); b.push(one(icon(k), css(T.el), T.kind === 'meta' ? `${T.label}: ${Math.floor(T.energy)}/${Math.ceil(T.need)}` : k === 'Trinity' ? `${T.label}: ${ELEM.map(e => Math.floor(me.aff[e])).join(' / ')}` : T.label, T.kind === 'meta' ? `${Math.floor(100 * T.energy / (T.need || 1))}%` : k === 'Arctic Armour' ? Math.floor(me.arctic) : k === 'Virtuous Barrier' ? ATTRS.map(a => me.motes[a] || 0).join(' / ') : k === 'Wind Dancer' ? Math.floor(me.wind) : k === 'Plague Bearer' ? Math.floor(me.plague || 0) : k === 'Spiralling Conspiracy' ? me.ravens || 0 : '', null, false, Q.length ? Q.reduce((t, q) => t + Math.max(0, q.life), 0) / Q.reduce((t, q) => t + q.max, 0) : null)); }   // a meta gem: its Energy as a % of its maximum, as the game shows it (the Energy itself in its tooltip); Trinity: its Affinity, fire / cold / lightning, in its tooltip (the game shows its icon only)
+    for (const k in tog) { const T = tog[k], Q = (T.objs || []).filter(o => !o.dead && o.segs).map(o => o.segs[0]); b.push(one(icon(k), css(T.el), T.kind === 'meta' ? `${T.label}: ${Math.floor(T.energy)}/${Math.ceil(T.need)}` : k === 'Trinity' ? `${T.label}: ${ELEM.map(e => Math.floor(me.aff[e])).join(' / ')}` : T.label, T.kind === 'meta' ? `${Math.floor(100 * T.energy / (T.need || 1))}%` : k === 'Arctic Armour' ? Math.floor(me.arctic) : k === 'Virtuous Barrier' ? ATTRS.map(a => me.motes[a] || 0).join(' / ') : k === 'Wind Dancer' ? Math.floor(me.wind) : k === 'Plague Bearer' ? Math.floor(me.plague || 0) : k === 'Blood Reservoir' ? Math.floor(me.blood || 0) : k === 'Spiralling Conspiracy' ? me.ravens || 0 : '', null, false, Q.length ? Q.reduce((t, q) => t + Math.max(0, q.life), 0) / Q.reduce((t, q) => t + q.max, 0) : null)); }   // a meta gem: its Energy as a % of its maximum, as the game shows it (the Energy itself in its tooltip); Trinity: its Affinity, fire / cold / lightning, in its tooltip (the game shows its icon only)
     const sg = {}; for (const s of surges) if (s.until > time) (sg[s.name + s.el] ??= { s, n: 0 }).n++;
     for (const { s, n } of Object.values(sg)) { const I = api.info({ name: s.name }); b.push(one(I.icon, css(s.el), `${I.label}: ${t(s.el[0].toUpperCase() + s.el.slice(1))}`, n, s.until - time)); }
     if (sheet().owl) { const I = api.info({ name: 'Primal Bounty' }); b.push(one(I.icon, css('gold'), I.label, me.owls || 0)); }   // its Owl Feathers
@@ -18666,6 +18711,7 @@ export function initScene(el, api) {
     if (c.bloodPrice) for (const d of inside(pp, c.overgrow.r)) d.life = Math.min(d.life, d.max * (1 - c.bloodPrice / 100));   // Blood Price: enemies in your Presence keep that share reserved
     if (c.diadem && time - (me.diademAt ?? -9) >= 3) { const d = corpseAt(pp, c.overgrow.r); if (d) { me.diademAt = time; eat(d, 'blood'); me.life = Math.min(L, me.life + L * c.diadem / 100); } }   // The Devouring Diadem (note: "nearby" is not in the game's data: your Presence here)
     // leech recovers at its rate and is removed when the pool is full (Life Leech III's life leech is not)
+    const L0 = me.life;   // Blood Reservoir: the life leech recovers
     for (const [r, top] of [['life', RL], ['mana', c.mana || 0]]) {
       const q = me.leech[r], rk = r === 'life' ? c.recMore ?? 1 : 1; if (!(q.left > 0) || r === 'mana' && c.manaRegenOnly) continue;   // Indigon: no mana leech   // rk: a map's less recovery rate of life (leech, recoup and flasks below: slower, the same in all)
       if (r === 'life' && c.leechEs || r === 'mana' && c.manaLeechEs) { const n = Math.min(q.left, q.rate * rk * dt); if (me.es < E) me.es = Math.min(E, me.es + n); if (r === 'life') { q.left -= n; if (me.es >= E) q.left = 0; continue; } }   // Essentia Sanguis: life leech as energy shield leech, mana leech recovering it as well
@@ -18674,6 +18720,7 @@ export function initScene(el, api) {
       if (me[r] >= cap && !q.keep && !toES) { q.left = 0; continue; }
       const n = Math.min(q.left, q.rate * rk * dt), room = Math.max(0, cap - me[r]); q.left -= n; me[r] = Math.min(cap, me[r] + n); if (toES && n > room) me.es = Math.min(E, me.es + n - room);
     }
+    if (me.life > L0) reservoir(me.life - L0, 'leech');
     // Meditate: while you channel it your energy shield recharges at its more rate, without the delay, and can Overflow;
     // a hit ends it (hurt), as does a full Overflow
     const MD = held && base(held.i)?.kind === 'meditate' && base(held.i).dmg?.stats?.['meditate_energy_shield_recharge_rate_+%_final'];
@@ -18884,6 +18931,7 @@ export function initScene(el, api) {
         if (me.storm?.n > 0 && Math.random() < dt * 8) { const a = rnd(TAU); fx.bolt(V(h.x + Math.cos(a) * 1.2, h.y + rnd(-.4, .8), h.z + Math.sin(a) * 1.2), V(h.x, h.y, h.z), HOT.attract, rnd(.4, .8) / 2, .025, .35); fx.glow(h, .5, HOT.lit, .2, 3); }
       }
       else if (k === 'Plague Bearer') pbIdle(dt);
+      else if (k === 'Blood Reservoir') brvIdle(dt);
       else if (k === 'Herald of Plague') { if (Math.random() < dt * 10) fx.emit(1, { p: hand(), r: .1, v: .05, life: rnd(.5, 1), size: .04, c: HPL.drip, k: 1.6, g: 4, drag: .5 }); }   // its venom dripping
       else if (k === 'Herald of Ice') { if (Math.random() < dt * 16) fx.emit(1, { p: hand(), r: .15, v: .15, up: .3, life: rnd(1, 2), size: .04, c: HOI.snow, c2: HOI.snow2, k: 2.4, drag: 1 }); if (Math.random() < dt * 8) fx.emit(1, { p: hand(), r: .1, v: 0, life: 1, size: .07, c: HOI.shard, k: 2 }); }   // its embers and shards
       else if (k === 'Herald of Ash') { if (Math.random() < dt * 20) fx.emit(1, { p: hand(), r: .15, v: .15, up: .4, life: rnd(1.8, 2.5), size: .035, c: HOA.ember, k: 2.4, drag: 1 }); }

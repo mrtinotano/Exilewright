@@ -40438,7 +40438,7 @@
    "quality": {
     "skill_speed_+%": 1000
    },
-   "cast_time_ms": 0,
+   "cast_time_ms": 1125,
    "constant": {
     "imbue_weapon_max_exerts": 12,
     "channel_skill_end_animation_duration_override_ms": 83,
@@ -42339,7 +42339,7 @@
    "quality": {
     "base_power_charge_skip_consume_chance_%": 500
    },
-   "cast_time_ms": 0,
+   "cast_time_ms": 1000,
    "constant": {
     "active_skill_base_area_of_effect_radius": 60,
     "mantra_of_illusions_bonus_illusions_when_consuming_power_charge": 2,
@@ -59326,7 +59326,7 @@
    "alt_quality": {
     "leech_bearer_gains_%_of_base_physical_damage_to_deal_per_second_from_total_life_recovery_per_minute_from_leech": 1000
    },
-   "cast_time_ms": 0,
+   "cast_time_ms": 1000,
    "constant": {
     "active_skill_base_area_of_effect_radius": 30,
     "base_skill_effect_duration": 4000,
@@ -142473,7 +142473,7 @@
    "alt_quality": {
     "poison_effect_+%_vs_non_poisoned_enemies": 2500
    },
-   "cast_time_ms": 0,
+   "cast_time_ms": 1000,
    "constant": {
     "active_skill_base_area_of_effect_radius": 18,
     "movement_speed_+%_final_while_performing_action": -70,

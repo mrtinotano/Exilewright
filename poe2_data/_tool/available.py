@@ -660,7 +660,7 @@ for g in sorted(reversed(gems), key=lambda g: g['source'] == 'gem_cutting'):
     skills[g['name']] = {
         **{k: {sid(a): v for a, v in zip(q[s], q[s + 'ValuesPermille'] if k == 'quality' else q['AltStatValuesPermille'])}
            for k, s in (('quality', 'Stats'), ('alt_quality', 'AltStats')) if q.get(s)},
-        'cast_time_ms': effects[-1]['CastTime'],
+        'cast_time_ms': effects[-1]['CastTime'] or next((x['CastTime'] for x in effects if x['CastTime'] and x['ActiveSkill'] is not None and active_skills[x['ActiveSkill']].get('IsManuallyCasted') and active_skills[x['ActiveSkill']].get('DisplayedName') == g['name']), 0),   # a persistent buff's (none): its use's (Blood Reservoir), not a monster's part (Magma Barrier)
         'constant': const,
         'levels': levels or None,
         'radius': radius or None,
