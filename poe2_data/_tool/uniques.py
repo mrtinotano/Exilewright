@@ -30,7 +30,9 @@ for m in mods:
     if m['GenerationType'] == 3:
         for f in m['Families']:
             by_family.setdefault(fams[f]['Id'], []).append(m)
-mod_stats = lambda m: {norm(stats[m[f'Stat{k}']]['Id']): tuple(m[f'Stat{k}Value']) for k in range(1, 9) if m[f'Stat{k}'] is not None}
+# a stat that is 0 is left out on both sides: poe2db stopped listing them in 1.0 (the timeless jewels'
+# local_unique_jewel_break_timeless_jewel_calculators)
+mod_stats = lambda m: {norm(stats[m[f'Stat{k}']]['Id']): tuple(m[f'Stat{k}Value']) for k in range(1, 9) if m[f'Stat{k}'] is not None and tuple(m[f'Stat{k}Value']) != (0, 0)}
 
 base_types, skill_gems = load('BaseItemTypes'), load('SkillGems')
 # the skill a modifier grants, by the gem's name: a "Grants Skill" modifier has no stats to be told by
@@ -68,7 +70,8 @@ for page, name, _ in entries:
         want = {}
         for li in re.findall(r'<li>(.*?)</li>', row.get('Stats', ''), re.S):
             nums = [int(n) for n in re.findall(r'-?\d+', text(re.search(r'<span class="badge bg-primary">(.*?)</span>\s*(?:<span class="badge bg-secondary"|$)', li, re.S).group(1)))]
-            want[norm(text(li.split('<span')[0]))] = (nums[0], nums[-1])
+            if (nums[0], nums[-1]) != (0, 0):
+                want[norm(text(li.split('<span')[0]))] = (nums[0], nums[-1])
         fam = text(row.get('Family', ''))   # a modifier of two families is listed as "Strength, Intelligence"
         family = by_family.get(fam) or [m for f in fam.split(', ') for m in by_family.get(f, [])]
         cands = [m for m in family if mod_stats(m) == want]
@@ -80,6 +83,8 @@ for page, name, _ in entries:
             have = {f['id'] for f in found[fist or 0:]}
             pool = [m for m in family if granted.get(m['Id']) in skills and m['Id'] not in have]
             pool = sorted([m for m in pool if m['Id'].startswith('HandWraps') == (fist is not None)] or pool, key=lambda m: skills.index(granted[m['Id']]))
+            if not pool and not text(header):   # one with no text and no skill named (1.0's DisplayOnlyCharacterSkill on shields): nothing to match, never guessed
+                total -= 1; continue
             cands = pool[:1] or [m for m in cands if m['Id'] not in granted]
         if len(cands) >= 1 and len({json.dumps(mod_stats(c)) for c in cands}) == 1:  # same stats/values: any of them is the same mod
             m = cands[0]

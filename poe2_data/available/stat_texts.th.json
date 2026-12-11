@@ -13112,7 +13112,7 @@
     "c": [
      "#"
     ],
-    "t": "มอบ[Buff|บัฟ]ที่ทำให้การร่าย[Spell|เวท] {0} ครั้งถัดไปของคุณ [Trigger|ทริกเกอร์] [ChargedSparks|ประกายอาบชาร์จ (Charged Sparks)] เมื่อคุณสร้าง [Charges|Power Charge] ด้วยสกิลที่เสริม",
+    "t": "Generate a [Charges|Power Charge] with Supported Skills provides a [Buff] that causes your next {0} [Spell] casts to [Trigger] Spark",
     "h": []
    }
   ]
@@ -61645,6 +61645,20 @@
  },
  {
   "stats": [
+   "apply_X_stacks_of_critical_weakness_on_enemies_within_3m_of_shades_you_create"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "สร้างสถานะ [CriticalWeakness|แพ้คริติคอล] {0} ระดับ ต่อศัตรูในระยะ 3 เมตรของ[Shade|ร่างแฝง]ที่คุณสร้าง",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
    "apply_X_stacks_of_critical_weakness_on_hit"
   ],
   "rows": [
@@ -62847,6 +62861,37 @@
  },
  {
   "stats": [
+   "ascendancy_tactician_suppressing_fire_hit_damage_immobilisation_multiplier_+%_final"
+  ],
+  "rows": [
+   {
+    "c": [
+     "-100"
+    ],
+    "t": "ไม่สามารถสะสมค่า[Immobilised|ขยับไม่ได้]ได้",
+    "h": []
+   },
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "เพิ่มการสะสมค่า[Immobilised|ขยับไม่ได้] อีก {0}%",
+    "h": []
+   },
+   {
+    "c": [
+     "#|-1"
+    ],
+    "t": "ลดการสะสมค่า[Immobilised|ขยับไม่ได้] อีก {0}%",
+    "h": [
+     "negate",
+     "1"
+    ]
+   }
+  ]
+ },
+ {
+  "stats": [
    "ascendancy_titan_damage_reduction_rating_from_body_armour_+%_final"
   ],
   "rows": [
@@ -62962,6 +63007,20 @@
      "#"
     ],
     "t": "จิตวิญญาณนก (Aspect of the Avian) มอบสถานะ ความองอาจของนกและการโบยบินของนก ให้กับ เพื่อนที่อยู่ใกล้ เช่นกัน",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
+   "assassin_coin_mod_strikes_are_vampirically_boosted_once_every_6_sec"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "การ[Strike|ฟาด]ของคุณ ได้[VampiricBoost|รับพลังจากแวมไพร์] 1 ครั้งต่อ 6 วินาที",
     "h": []
    }
   ]
@@ -72153,6 +72212,30 @@
  },
  {
   "stats": [
+   "damage_+%_while_channelling"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "เพิ่มความเสียหาย {0}% ขณะแชนเนล",
+    "h": []
+   },
+   {
+    "c": [
+     "#|-1"
+    ],
+    "t": "ลดความเสียหาย {0}% ขณะแชนเนล",
+    "h": [
+     "negate",
+     "1"
+    ]
+   }
+  ]
+ },
+ {
+  "stats": [
    "damage_+%_while_using_charm"
   ],
   "rows": [
@@ -74137,6 +74220,146 @@
      "#"
     ],
     "t": "สลาย[Concentration|ความระวังตัว] ของศัตรู เมื่อ[Hit|ปะทะ] เท่ากับ {0}% ของความเสียหายที่สร้าง",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
+   "dummy_display_conquerors_decompose"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1"
+    ],
+    "t": "Grants Skill: Decompose",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
+   "dummy_display_conquerors_heart_of_ice"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1"
+    ],
+    "t": "Grants Skill: Heart of Ice",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
+   "dummy_display_conquerors_impurity"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1"
+    ],
+    "t": "Grants Skill: Impurity",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
+   "dummy_display_conquerors_purity_of_fire"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1"
+    ],
+    "t": "Grants Skill: Purity of Fire",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
+   "dummy_display_conquerors_purity_of_ice"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1"
+    ],
+    "t": "Grants Skill: Purity of Ice",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
+   "dummy_display_conquerors_purity_of_lightning"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1"
+    ],
+    "t": "Grants Skill: Purity of Lightning",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
+   "dummy_display_conquerors_sigil_of_power"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1"
+    ],
+    "t": "Grants Skill: Sigil of Power",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
+   "dummy_display_conquerors_spellslinger"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1"
+    ],
+    "t": "Grants Skill: Spellslinger",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
+   "dummy_display_conquerors_unleash"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1"
+    ],
+    "t": "Grants Skill: Unleash",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
+   "dummy_display_conquerors_withering_presence"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1"
+    ],
+    "t": "Grants Skill: Withering Presence",
     "h": []
    }
   ]
@@ -108397,6 +108620,20 @@
  },
  {
   "stats": [
+   "resist_all_elements_%_per_socketed_rune"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "[Resistances|ค่าต้านทาน] ทุกธาตุ {0:+d}% ต่อจำนวน [Rune|อักขระ] ใน[Equipment|ไอเทมสวมใส่]ของคุณ",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
    "resist_all_%"
   ],
   "rows": [
@@ -117665,37 +117902,6 @@
     ],
     "t": "สถานะ [Rage|คลั่ง] แต่ละ 2 ระดับ มอบม็อด: เพิ่มความเสียหาย [Spell|เวท] อีก {0}% เช่นกัน",
     "h": []
-   }
-  ]
- },
- {
-  "stats": [
-   "ascendancy_tactician_suppressing_fire_hit_damage_immobilisation_multiplier_+%_final"
-  ],
-  "rows": [
-   {
-    "c": [
-     "-100"
-    ],
-    "t": "ไม่สามารถสะสมค่า[Immobilised|ขยับไม่ได้]ได้",
-    "h": []
-   },
-   {
-    "c": [
-     "1|#"
-    ],
-    "t": "เพิ่มการสะสมค่า[Immobilised|ขยับไม่ได้] อีก {0}%",
-    "h": []
-   },
-   {
-    "c": [
-     "#|-1"
-    ],
-    "t": "ลดการสะสมค่า[Immobilised|ขยับไม่ได้] อีก {0}%",
-    "h": [
-     "negate",
-     "1"
-    ]
    }
   ]
  },

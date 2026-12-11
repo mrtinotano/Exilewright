@@ -13115,7 +13115,7 @@
     "c": [
      "#"
     ],
-    "t": "Дарует [Buff|положительный эффект], заставлющий {0} ваших следующих сотворений [Spell|чар] [Trigger|вызвать] [ChargedSparks|Заряженные искры], когда вы получаете [Charges|заряд энергии] усиленными умениями",
+    "t": "Generate a [Charges|Power Charge] with Supported Skills provides a [Buff] that causes your next {0} [Spell] casts to [Trigger] Spark",
     "h": []
    }
   ]
@@ -61648,6 +61648,20 @@
  },
  {
   "stats": [
+   "apply_X_stacks_of_critical_weakness_on_enemies_within_3m_of_shades_you_create"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Накладывает {0} заряда(-ов) [CriticalWeakness|критической уязвимости] на врагов в радиусе 3 м от созданных вами [Shade|теней]",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
    "apply_X_stacks_of_critical_weakness_on_hit"
   ],
   "rows": [
@@ -62850,6 +62864,37 @@
  },
  {
   "stats": [
+   "ascendancy_tactician_suppressing_fire_hit_damage_immobilisation_multiplier_+%_final"
+  ],
+  "rows": [
+   {
+    "c": [
+     "-100"
+    ],
+    "t": "Не может накапливать шкалу [Immobilised|обездвиженности]",
+    "h": []
+   },
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "На {0}% больше накопление шкалы [Immobilised|обездвиженности]",
+    "h": []
+   },
+   {
+    "c": [
+     "#|-1"
+    ],
+    "t": "На {0}% меньше накопление шкалы [Immobilised|обездвиженности]",
+    "h": [
+     "negate",
+     "1"
+    ]
+   }
+  ]
+ },
+ {
+  "stats": [
    "ascendancy_titan_damage_reduction_rating_from_body_armour_+%_final"
   ],
   "rows": [
@@ -62965,6 +63010,20 @@
      "#"
     ],
     "t": "Дух птицы также дарует Птичью силу и Птичий полет ближайшим союзникам",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
+   "assassin_coin_mod_strikes_are_vampirically_boosted_once_every_6_sec"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Ваши [Strike|удары] [VampiricBoost|подпитываются вампирами] раз в 6 секунд(-ы)",
     "h": []
    }
   ]
@@ -72156,6 +72215,30 @@
  },
  {
   "stats": [
+   "damage_+%_while_channelling"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "{0}% увеличение урона при поддержании",
+    "h": []
+   },
+   {
+    "c": [
+     "#|-1"
+    ],
+    "t": "{0}% уменьшение урона при поддержании",
+    "h": [
+     "negate",
+     "1"
+    ]
+   }
+  ]
+ },
+ {
+  "stats": [
    "damage_+%_while_using_charm"
   ],
   "rows": [
@@ -74140,6 +74223,146 @@
      "#"
     ],
     "t": "Ухудшает [Concentration|концентрацию] врага при нанесении [Hit|удара] в размере {0}% от нанесенного урона",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
+   "dummy_display_conquerors_decompose"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1"
+    ],
+    "t": "Grants Skill: Decompose",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
+   "dummy_display_conquerors_heart_of_ice"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1"
+    ],
+    "t": "Grants Skill: Heart of Ice",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
+   "dummy_display_conquerors_impurity"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1"
+    ],
+    "t": "Grants Skill: Impurity",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
+   "dummy_display_conquerors_purity_of_fire"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1"
+    ],
+    "t": "Grants Skill: Purity of Fire",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
+   "dummy_display_conquerors_purity_of_ice"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1"
+    ],
+    "t": "Grants Skill: Purity of Ice",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
+   "dummy_display_conquerors_purity_of_lightning"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1"
+    ],
+    "t": "Grants Skill: Purity of Lightning",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
+   "dummy_display_conquerors_sigil_of_power"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1"
+    ],
+    "t": "Grants Skill: Sigil of Power",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
+   "dummy_display_conquerors_spellslinger"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1"
+    ],
+    "t": "Grants Skill: Spellslinger",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
+   "dummy_display_conquerors_unleash"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1"
+    ],
+    "t": "Grants Skill: Unleash",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
+   "dummy_display_conquerors_withering_presence"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1"
+    ],
+    "t": "Grants Skill: Withering Presence",
     "h": []
    }
   ]
@@ -108397,6 +108620,20 @@
  },
  {
   "stats": [
+   "resist_all_elements_%_per_socketed_rune"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "{0:+d}% к [Resistances|сопротивлению] всем стихиям за каждую [Rune|руну] в вашем [Equipment|снаряжении]",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
    "resist_all_%"
   ],
   "rows": [
@@ -117665,37 +117902,6 @@
     ],
     "t": "Каждые 2 единицы [Rage|свирепости] также даруют на {0}% больше урона от [Spell|чар]",
     "h": []
-   }
-  ]
- },
- {
-  "stats": [
-   "ascendancy_tactician_suppressing_fire_hit_damage_immobilisation_multiplier_+%_final"
-  ],
-  "rows": [
-   {
-    "c": [
-     "-100"
-    ],
-    "t": "Не может накапливать шкалу [Immobilised|обездвиженности]",
-    "h": []
-   },
-   {
-    "c": [
-     "1|#"
-    ],
-    "t": "На {0}% больше накопление шкалы [Immobilised|обездвиженности]",
-    "h": []
-   },
-   {
-    "c": [
-     "#|-1"
-    ],
-    "t": "На {0}% меньше накопление шкалы [Immobilised|обездвиженности]",
-    "h": [
-     "negate",
-     "1"
-    ]
    }
   ]
  },

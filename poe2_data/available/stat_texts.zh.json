@@ -12993,7 +12993,7 @@
     "c": [
      "#"
     ],
-    "t": "當被輔助的技能啟用時，\\n你每6秒會使[Presence|存在範圍]內的友方獲得等同於你10%最大生命的[Guard|守護]",
+    "t": "Allies in your [Presence] gain [Guard] equal to 10% of your maximum Life for {0} seconds, every 6 seconds while\\na Supported Skill is active",
     "h": [
      "milliseconds_to_seconds_0dp",
      "1"
@@ -13112,7 +13112,7 @@
     "c": [
      "#"
     ],
-    "t": "當你以被輔助的技能生成一顆[Charges|暴擊球]時會賦予一個[Buff|增益]，使你接下來的{0}次[Spell|法術][Trigger|觸發][ChargedSparks|蓄能電球]",
+    "t": "Generate a [Charges|Power Charge] with Supported Skills provides a [Buff] that causes your next {0} [Spell] casts to [Trigger] Spark",
     "h": []
    }
   ]
@@ -28925,7 +28925,7 @@
     "c": [
      "#"
     ],
-    "t": "每25力量，此武器造成的擊中有5%機率觸發熔火噴濺",
+    "t": "Hits with this Weapon have {0}% chance to Trigger Molten Shower per 25 Strength",
     "h": []
    }
   ]
@@ -61646,6 +61646,20 @@
  },
  {
   "stats": [
+   "apply_X_stacks_of_critical_weakness_on_enemies_within_3m_of_shades_you_create"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "你所創造的[Shade|幽影]會對3公尺內的敵人施加{0}[CriticalWeakness|暴擊弱點]",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
    "apply_X_stacks_of_critical_weakness_on_hit"
   ],
   "rows": [
@@ -62858,6 +62872,37 @@
  },
  {
   "stats": [
+   "ascendancy_tactician_suppressing_fire_hit_damage_immobilisation_multiplier_+%_final"
+  ],
+  "rows": [
+   {
+    "c": [
+     "-100"
+    ],
+    "t": "不能造成[Immobilised|禁錮]累積",
+    "h": []
+   },
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "{0}%更多[Immobilised|禁錮]累積",
+    "h": []
+   },
+   {
+    "c": [
+     "#|-1"
+    ],
+    "t": "{0}%更少[Immobilised|禁錮]累積",
+    "h": [
+     "negate",
+     "1"
+    ]
+   }
+  ]
+ },
+ {
+  "stats": [
    "ascendancy_titan_damage_reduction_rating_from_body_armour_+%_final"
   ],
   "rows": [
@@ -62973,6 +63018,20 @@
      "#"
     ],
     "t": "飛羽祝福使附近友方也獲得飛羽意志和飛羽飄翔",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
+   "assassin_coin_mod_strikes_are_vampirically_boosted_once_every_6_sec"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "你的[Strike|打擊]每6秒會被[VampiricBoost|吸血強化]一次",
     "h": []
    }
   ]
@@ -72164,6 +72223,30 @@
  },
  {
   "stats": [
+   "damage_+%_while_channelling"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "引導施放時增加{0}%傷害",
+    "h": []
+   },
+   {
+    "c": [
+     "#|-1"
+    ],
+    "t": "引導施放時減少{0}%傷害",
+    "h": [
+     "negate",
+     "1"
+    ]
+   }
+  ]
+ },
+ {
+  "stats": [
    "damage_+%_while_using_charm"
   ],
   "rows": [
@@ -74148,6 +74231,146 @@
      "#"
     ],
     "t": "[Hit|擊中]敵人時，破壞等同於造成傷害{0}%的[Concentration|專注]",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
+   "dummy_display_conquerors_decompose"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1"
+    ],
+    "t": "Grants Skill: Decompose",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
+   "dummy_display_conquerors_heart_of_ice"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1"
+    ],
+    "t": "Grants Skill: Heart of Ice",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
+   "dummy_display_conquerors_impurity"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1"
+    ],
+    "t": "Grants Skill: Impurity",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
+   "dummy_display_conquerors_purity_of_fire"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1"
+    ],
+    "t": "Grants Skill: Purity of Fire",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
+   "dummy_display_conquerors_purity_of_ice"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1"
+    ],
+    "t": "Grants Skill: Purity of Ice",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
+   "dummy_display_conquerors_purity_of_lightning"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1"
+    ],
+    "t": "Grants Skill: Purity of Lightning",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
+   "dummy_display_conquerors_sigil_of_power"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1"
+    ],
+    "t": "Grants Skill: Sigil of Power",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
+   "dummy_display_conquerors_spellslinger"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1"
+    ],
+    "t": "Grants Skill: Spellslinger",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
+   "dummy_display_conquerors_unleash"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1"
+    ],
+    "t": "Grants Skill: Unleash",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
+   "dummy_display_conquerors_withering_presence"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1"
+    ],
+    "t": "Grants Skill: Withering Presence",
     "h": []
    }
   ]
@@ -108405,6 +108628,20 @@
  },
  {
   "stats": [
+   "resist_all_elements_%_per_socketed_rune"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "[Equipment|裝備]中每擁有一個[Rune|符文]，即{0:+d}%全元素[Resistances|抗性]",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
    "resist_all_%"
   ],
   "rows": [
@@ -117688,37 +117925,6 @@
  },
  {
   "stats": [
-   "ascendancy_tactician_suppressing_fire_hit_damage_immobilisation_multiplier_+%_final"
-  ],
-  "rows": [
-   {
-    "c": [
-     "-100"
-    ],
-    "t": "不能造成[Immobilised|禁錮]累積",
-    "h": []
-   },
-   {
-    "c": [
-     "1|#"
-    ],
-    "t": "{0}%更多[Immobilised|禁錮]累積",
-    "h": []
-   },
-   {
-    "c": [
-     "#|-1"
-    ],
-    "t": "{0}%更少[Immobilised|禁錮]累積",
-    "h": [
-     "negate",
-     "1"
-    ]
-   }
-  ]
- },
- {
-  "stats": [
    "ascendancy_whispers_of_the_flesh_cursed_enemies_have_at_least_life_reserved_%"
   ],
   "rows": [
@@ -124412,7 +124618,18 @@
      "#",
      "table_only"
     ],
-    "t": "最小[Charges|狂怒球]獲得間隔@{0}秒",
+    "t": "Minimum [Charges|Frenzy Charge] gain interval@{0}s",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#",
+     "gem_quality"
+    ],
+    "t": "{0} seconds to delay on gaining a [Charges|Frenzy Charge]",
     "h": [
      "milliseconds_to_seconds_2dp_if_required",
      "1"
@@ -124422,21 +124639,14 @@
     "c": [
      "1000"
     ],
-    "t": "當你[Freeze|冰凍]、[Electrocute|觸電]或[Pinned|釘身]一個敵人，獲得一顆[Charges|狂怒球]，每秒不超過一次",
-    "h": []
-   },
-   {
-    "c": [
-     "1000"
-    ],
-    "t": "當你[Freeze|冰凍]、[Electrocute|觸電]或[Pinned|釘身]一個敵人，獲得一顆[Charges|狂怒球]，每秒不超過一次",
+    "t": "Gain a [Charges|Frenzy Charge] when you [Freeze], [Electrocute] or [Pinned|Pin] an enemy, no more than once per second",
     "h": []
    },
    {
     "c": [
      "#"
     ],
-    "t": "當你[Freeze|冰凍]、[Electrocute|觸電]或[Pinned|釘身]一個敵人，獲得一顆[Charges|狂怒球]，每{0}秒不超過一次",
+    "t": "Gain a [Charges|Frenzy Charge] when you [Freeze], [Electrocute] or [Pinned|Pin] an enemy, no more than once every {0} seconds",
     "h": [
      "milliseconds_to_seconds_2dp_if_required",
      "1"

@@ -13112,7 +13112,7 @@
     "c": [
      "#"
     ],
-    "t": "Gewährt eine [Buff|Stärkung], durch die Eure nächsten {0} [Spell|Zauber] [ChargedSparks|geladene Funken] [Trigger|auslösen], wenn Ihr mit unterstützten Fertigkeiten eine [Charges|Energie-Ladung] generiert",
+    "t": "Generate a [Charges|Power Charge] with Supported Skills provides a [Buff] that causes your next {0} [Spell] casts to [Trigger] Spark",
     "h": []
    }
   ]
@@ -61646,6 +61646,20 @@
  },
  {
   "stats": [
+   "apply_X_stacks_of_critical_weakness_on_enemies_within_3m_of_shades_you_create"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Verursacht bei Gegnern innerhalb von 3 Metern Eurer erzeugter [Shade|Schatten] {0} Stapel [CriticalWeakness|kritische Schwäche]",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
    "apply_X_stacks_of_critical_weakness_on_hit"
   ],
   "rows": [
@@ -62848,6 +62862,37 @@
  },
  {
   "stats": [
+   "ascendancy_tactician_suppressing_fire_hit_damage_immobilisation_multiplier_+%_final"
+  ],
+  "rows": [
+   {
+    "c": [
+     "-100"
+    ],
+    "t": "Kann keinen [Immobilised|Immobilisierungs]aufbau verursachen",
+    "h": []
+   },
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "{0}% mehr [Immobilised|Immobilisierungs]aufbau",
+    "h": []
+   },
+   {
+    "c": [
+     "#|-1"
+    ],
+    "t": "{0}% weniger [Immobilised|Immobilisierungs]aufbau",
+    "h": [
+     "negate",
+     "1"
+    ]
+   }
+  ]
+ },
+ {
+  "stats": [
    "ascendancy_titan_damage_reduction_rating_from_body_armour_+%_final"
   ],
   "rows": [
@@ -62963,6 +63008,20 @@
      "#"
     ],
     "t": "'Aspekt des Vogels' gewährt Verbündeten im Umkreis auch 'Macht des Vogels' und 'Flug des Vogels'",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
+   "assassin_coin_mod_strikes_are_vampirically_boosted_once_every_6_sec"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Eure [Strike|Schläge] werden einmal alle 6 Sekunden [VampiricBoost|vampirisch verstärkt]",
     "h": []
    }
   ]
@@ -72154,6 +72213,30 @@
  },
  {
   "stats": [
+   "damage_+%_while_channelling"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "{0}% erhöhter Schaden während des Kanalisierens",
+    "h": []
+   },
+   {
+    "c": [
+     "#|-1"
+    ],
+    "t": "{0}% verringerter Schaden während des Kanalisierens",
+    "h": [
+     "negate",
+     "1"
+    ]
+   }
+  ]
+ },
+ {
+  "stats": [
    "damage_+%_while_using_charm"
   ],
   "rows": [
@@ -74138,6 +74221,146 @@
      "#"
     ],
     "t": "Brecht bei [Hit|Treffer] die gegnerische [Concentration|Konzentration] in Höhe von {0}% des verursachten Schadens",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
+   "dummy_display_conquerors_decompose"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1"
+    ],
+    "t": "Grants Skill: Decompose",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
+   "dummy_display_conquerors_heart_of_ice"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1"
+    ],
+    "t": "Grants Skill: Heart of Ice",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
+   "dummy_display_conquerors_impurity"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1"
+    ],
+    "t": "Grants Skill: Impurity",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
+   "dummy_display_conquerors_purity_of_fire"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1"
+    ],
+    "t": "Grants Skill: Purity of Fire",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
+   "dummy_display_conquerors_purity_of_ice"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1"
+    ],
+    "t": "Grants Skill: Purity of Ice",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
+   "dummy_display_conquerors_purity_of_lightning"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1"
+    ],
+    "t": "Grants Skill: Purity of Lightning",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
+   "dummy_display_conquerors_sigil_of_power"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1"
+    ],
+    "t": "Grants Skill: Sigil of Power",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
+   "dummy_display_conquerors_spellslinger"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1"
+    ],
+    "t": "Grants Skill: Spellslinger",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
+   "dummy_display_conquerors_unleash"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1"
+    ],
+    "t": "Grants Skill: Unleash",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
+   "dummy_display_conquerors_withering_presence"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1"
+    ],
+    "t": "Grants Skill: Withering Presence",
     "h": []
    }
   ]
@@ -108398,6 +108621,20 @@
  },
  {
   "stats": [
+   "resist_all_elements_%_per_socketed_rune"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "{0:+d}% zu allen Elementar[Resistances|widerständen] pro [Rune|Rune] in Eurer [Equipment|Ausrüstung]",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
    "resist_all_%"
   ],
   "rows": [
@@ -117666,37 +117903,6 @@
     ],
     "t": "Jede 2 [Rage|Rausch] gewähren auch {0}% mehr [Spell|Zauber]schaden",
     "h": []
-   }
-  ]
- },
- {
-  "stats": [
-   "ascendancy_tactician_suppressing_fire_hit_damage_immobilisation_multiplier_+%_final"
-  ],
-  "rows": [
-   {
-    "c": [
-     "-100"
-    ],
-    "t": "Kann keinen [Immobilised|Immobilisierungs]aufbau verursachen",
-    "h": []
-   },
-   {
-    "c": [
-     "1|#"
-    ],
-    "t": "{0}% mehr [Immobilised|Immobilisierungs]aufbau",
-    "h": []
-   },
-   {
-    "c": [
-     "#|-1"
-    ],
-    "t": "{0}% weniger [Immobilised|Immobilisierungs]aufbau",
-    "h": [
-     "negate",
-     "1"
-    ]
    }
   ]
  },

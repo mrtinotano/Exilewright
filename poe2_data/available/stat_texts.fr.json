@@ -13112,7 +13112,7 @@
     "c": [
      "#"
     ],
-    "t": "Confère un [Buff|Effet bénéfique] qui permet à vos {0} prochaines [Attack|Attaques] de déclencher des Étincelles chargées lorsque vous générez une [Charges|Charge de pouvoir] avec les Aptitudes modifiées",
+    "t": "Generate a [Charges|Power Charge] with Supported Skills provides a [Buff] that causes your next {0} [Spell] casts to [Trigger] Spark",
     "h": []
    }
   ]
@@ -45341,7 +45341,7 @@
     "c": [
      "2|#"
     ],
-    "t": "La Zone contient {0} {Shrine|Autels] supplémentaires",
+    "t": "La Zone contient {0} [Shrine|Autels] supplémentaires",
     "h": []
    }
   ]
@@ -46762,14 +46762,14 @@
     "c": [
      "1"
     ],
-    "t": "Le prochain [Spell|Sort] de [Fire|Feu] que vous lancez après avoir gagné une [ElementalInfusion|Infusion de Feu] est [AncestralBoost|Renforcé par les ancêtres]",
+    "t": "The next {0} [Fire] [Spell|Spell] you cast after gaining a [ElementalInfusion|Fire Infusion] is [AncestralBoost|Ancestrally Boosted]",
     "h": []
    },
    {
     "c": [
      "#"
     ],
-    "t": "Les {0} prochains [Spell|Sorts] de [Fire|Feu] que vous lancez après avoir gagné une [ElementalInfusion|Infusion de Feu] sont [AncestralBoost|Renforcés par les ancêtres]",
+    "t": "The next {0} [Fire] [Spell|Spells] you cast after gaining a [ElementalInfusion|Fire Infusion] are [AncestralBoost|Ancestrally Boosted]",
     "h": []
    }
   ]
@@ -61639,6 +61639,20 @@
  },
  {
   "stats": [
+   "apply_X_stacks_of_critical_weakness_on_enemies_within_3m_of_shades_you_create"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Vous infligez {0} cumuls de [CriticalWeakness|Sensibilité aux critiques] aux Ennemis dans un rayon de 3 mètres autour des [Shade|Ombres] que vous créez",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
    "apply_X_stacks_of_critical_weakness_on_hit"
   ],
   "rows": [
@@ -62841,6 +62855,37 @@
  },
  {
   "stats": [
+   "ascendancy_tactician_suppressing_fire_hit_damage_immobilisation_multiplier_+%_final"
+  ],
+  "rows": [
+   {
+    "c": [
+     "-100"
+    ],
+    "t": "Vous ne pouvez pas Accumuler de l'[Immobilised|Immobilisation]",
+    "h": []
+   },
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "{0}% Davantage d'Accumulation d'[Immobilised|Immobilisation]",
+    "h": []
+   },
+   {
+    "c": [
+     "#|-1"
+    ],
+    "t": "{0}% de Perte d'Accumulation d'[Immobilised|Immobilisation]",
+    "h": [
+     "negate",
+     "1"
+    ]
+   }
+  ]
+ },
+ {
+  "stats": [
    "ascendancy_titan_damage_reduction_rating_from_body_armour_+%_final"
   ],
   "rows": [
@@ -62956,6 +63001,20 @@
      "#"
     ],
     "t": "Aspect du Rapace octroie également Puissance du Rapace et Vol du Rapace aux Alliés à proximité",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
+   "assassin_coin_mod_strikes_are_vampirically_boosted_once_every_6_sec"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Vos [Strike|Frappes] sont [VampiricBoost|Vampiriquement Renforcées] une fois toutes les 6 secondes",
     "h": []
    }
   ]
@@ -70241,14 +70300,14 @@
     "c": [
      "1|#"
     ],
-    "t": "0}% d'Augmentation du [CriticalDamageBonus|Bonus de Dégâts critiques] si vous avez consommé une [Charges|Charge de pouvoir] au cours des 8 dernières secondes",
+    "t": "{0}% increased [CriticalDamageBonus|Critical Damage Bonus] if you've consumed a [Charges|Power Charge] in the past 8 seconds",
     "h": []
    },
    {
     "c": [
      "#|-1"
     ],
-    "t": "0}% de Réduction du [CriticalDamageBonus|Bonus de Dégâts critiques] si vous avez consommé une [Charges|Charge de pouvoir] au cours des 8 dernières secondes",
+    "t": "{0}% reduced [CriticalDamageBonus|Critical Damage Bonus] if you've consumed a [Charges|Power Charge] in the past 8 seconds",
     "h": [
      "negate",
      "1"
@@ -72141,6 +72200,30 @@
      "#|-1"
     ],
     "t": "{0}% de Réduction de Dégâts tant qu'une Aptitude de Héraut vous affecte",
+    "h": [
+     "negate",
+     "1"
+    ]
+   }
+  ]
+ },
+ {
+  "stats": [
+   "damage_+%_while_channelling"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "{0}% d'Augmentation de Dégâts tant que vous Canalisez",
+    "h": []
+   },
+   {
+    "c": [
+     "#|-1"
+    ],
+    "t": "{0}% de Réduction de Dégâts tant que vous Canalisez",
     "h": [
      "negate",
      "1"
@@ -74134,6 +74217,146 @@
      "#"
     ],
     "t": "Brise la [Concentration|Concentration] de l'Ennemi au [Hit|Toucher] à hauteur de {0}% des Dégâts infligés",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
+   "dummy_display_conquerors_decompose"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1"
+    ],
+    "t": "Grants Skill: Decompose",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
+   "dummy_display_conquerors_heart_of_ice"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1"
+    ],
+    "t": "Grants Skill: Heart of Ice",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
+   "dummy_display_conquerors_impurity"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1"
+    ],
+    "t": "Grants Skill: Impurity",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
+   "dummy_display_conquerors_purity_of_fire"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1"
+    ],
+    "t": "Grants Skill: Purity of Fire",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
+   "dummy_display_conquerors_purity_of_ice"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1"
+    ],
+    "t": "Grants Skill: Purity of Ice",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
+   "dummy_display_conquerors_purity_of_lightning"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1"
+    ],
+    "t": "Grants Skill: Purity of Lightning",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
+   "dummy_display_conquerors_sigil_of_power"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1"
+    ],
+    "t": "Grants Skill: Sigil of Power",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
+   "dummy_display_conquerors_spellslinger"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1"
+    ],
+    "t": "Grants Skill: Spellslinger",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
+   "dummy_display_conquerors_unleash"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1"
+    ],
+    "t": "Grants Skill: Unleash",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
+   "dummy_display_conquerors_withering_presence"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1"
+    ],
+    "t": "Grants Skill: Withering Presence",
     "h": []
    }
   ]
@@ -108397,6 +108620,20 @@
  },
  {
   "stats": [
+   "resist_all_elements_%_per_socketed_rune"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "{0:+d}% à toutes les [Resistances|Résistances] élémentaires par [Rune|Rune] dans votre [Equipment|Équipement]",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
    "resist_all_%"
   ],
   "rows": [
@@ -111377,9 +111614,16 @@
   "rows": [
    {
     "c": [
+     "100"
+    ],
+    "t": "Fissures Branch an additional time",
+    "h": []
+   },
+   {
+    "c": [
      "#"
     ],
-    "t": "Les Fissures ont {0}% de [Surpassing|Chances cumulatives] de se Ramifier une fois de plus",
+    "t": "{0}% [Surpassing|Surpassing Chance] for Fissures to Branch an additional time",
     "h": []
    }
   ]
@@ -117652,37 +117896,6 @@
     ],
     "t": "Tous les 2 cumuls de [Rage|Rage] octroient également {0}% Davantage de Dégâts des [Spell|Sorts]",
     "h": []
-   }
-  ]
- },
- {
-  "stats": [
-   "ascendancy_tactician_suppressing_fire_hit_damage_immobilisation_multiplier_+%_final"
-  ],
-  "rows": [
-   {
-    "c": [
-     "-100"
-    ],
-    "t": "Vous ne pouvez pas Accumuler de l'[Immobilised|Immobilisation]",
-    "h": []
-   },
-   {
-    "c": [
-     "1|#"
-    ],
-    "t": "{0}% Davantage d'Accumulation d'[Immobilised|Immobilisation]",
-    "h": []
-   },
-   {
-    "c": [
-     "#|-1"
-    ],
-    "t": "{0}% de Perte d'Accumulation d'[Immobilised|Immobilisation]",
-    "h": [
-     "negate",
-     "1"
-    ]
    }
   ]
  },
@@ -124381,7 +124594,18 @@
      "#",
      "table_only"
     ],
-    "t": "Intervalle minimal de gain de [Charges|Charge de frénésie]@{0}s",
+    "t": "Minimum [Charges|Frenzy Charge] gain interval@{0}s",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#",
+     "gem_quality"
+    ],
+    "t": "{0} seconds to delay on gaining a [Charges|Frenzy Charge]",
     "h": [
      "milliseconds_to_seconds_2dp_if_required",
      "1"
@@ -124391,21 +124615,14 @@
     "c": [
      "1000"
     ],
-    "t": "Vous obtenez une [Charges|Charge de frénésie] lorsque vous [Freeze|Gelez], [Electrocute|Électrocutez] ou [Pinned|Verrouillez] un ennemi, pas plus d'une fois par seconde",
-    "h": []
-   },
-   {
-    "c": [
-     "1000"
-    ],
-    "t": "Vous obtenez une [Charges|Charge de frénésie] lorsque vous [Freeze|Gelez], [Electrocute|Électrocutez] ou [Pinned|Verrouillez] un ennemi, pas plus d'une fois par seconde",
+    "t": "Gain a [Charges|Frenzy Charge] when you [Freeze], [Electrocute] or [Pinned|Pin] an enemy, no more than once per second",
     "h": []
    },
    {
     "c": [
      "#"
     ],
-    "t": "Vous obtenez une [Charges|Charge de frénésie] lorsque vous [Freeze|Gelez], [Electrocute|Électrocutez] ou [Pinned|Verrouillez] un ennemi, pas plus d'une fois toutes les {0} secondes",
+    "t": "Gain a [Charges|Frenzy Charge] when you [Freeze], [Electrocute] or [Pinned|Pin] an enemy, no more than once every {0} seconds",
     "h": [
      "milliseconds_to_seconds_2dp_if_required",
      "1"
@@ -124538,7 +124755,7 @@
      "1000",
      "gem_quality"
     ],
-    "t": "{0:+d} seconde au délai d'armement",
+    "t": "{0:+d} second to arming time",
     "h": [
      "milliseconds_to_seconds_2dp_if_required",
      "1"
@@ -124549,7 +124766,7 @@
      "#",
      "gem_quality"
     ],
-    "t": "{0:+d} secondes au délai d'armement",
+    "t": "{0:+d} seconds to arming time",
     "h": [
      "milliseconds_to_seconds_2dp_if_required",
      "1"
@@ -124560,7 +124777,27 @@
      "#",
      "table_only"
     ],
-    "t": "Délai avant armement@{0} s",
+    "t": "Time until armed@{0}s",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "1000"
+    ],
+    "t": "Runes arm after {0} second",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Runes arm after {0} seconds",
     "h": [
      "milliseconds_to_seconds_2dp_if_required",
      "1"
@@ -124660,7 +124897,14 @@
     "c": [
      "1"
     ],
-    "t": "Crée {0} Rune",
+    "t": "Creates {0} Rune",
+    "h": []
+   },
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "Creates {0} Runes",
     "h": []
    }
   ],
@@ -126260,14 +126504,14 @@
     "c": [
      "1000"
     ],
-    "t": "Les [Banner|Étendards] ajoutent un palier à un [Whirlwind|Tourbillon] dans leur zone d'effet chaque seconde",
+    "t": "Placed [Banner|Banners] add a stage to a [Whirlwind] in their area every second",
     "h": []
    },
    {
     "c": [
      "#"
     ],
-    "t": "Les [Banner|Étendards] ajoutent un palier à un [Whirlwind|Tourbillon] dans leur zone d'effet chaque seconde",
+    "t": "Placed [Banner|Banners] add a stage to a [Whirlwind] in their area every {0} seconds",
     "h": [
      "milliseconds_to_seconds_2dp_if_required",
      "1"
@@ -137757,21 +138001,21 @@
      "1|#",
      "table_only"
     ],
-    "t": "Chances de génération de [Remnant|Reliquat] en tuant@{0}%",
+    "t": "[Remnant] spawn on kill chance@{0}%",
     "h": []
    },
    {
     "c": [
      "1|99"
     ],
-    "t": "Fait apparaître un [Remnant|Reliquat] lorsque vous tuez un ennemi",
+    "t": "{0}% chance to spawn a [Remnant] on killing an enemy",
     "h": []
    },
    {
     "c": [
      "100|#"
     ],
-    "t": "Fait apparaître un [Remnant|Reliquat] lorsque vous tuez un ennemi",
+    "t": "Spawn a [Remnant] on killing an enemy",
     "h": []
    }
   ],
@@ -142564,7 +142808,29 @@
      "1|#",
      "table_only"
     ],
-    "t": "Chances de génération de [Remnant|Reliquat] en tuant@{0}%",
+    "t": "[Remnant] spawn on kill chance@{0}%",
+    "h": []
+   },
+   {
+    "c": [
+     "#",
+     "gem_quality"
+    ],
+    "t": "{0:+d}% chance to spawn a [Remnant] on killing an enemy",
+    "h": []
+   },
+   {
+    "c": [
+     "1|99"
+    ],
+    "t": "{0}% chance to spawn a [Remnant] on killing an enemy",
+    "h": []
+   },
+   {
+    "c": [
+     "100|#"
+    ],
+    "t": "Spawn a [Remnant] on killing an enemy",
     "h": []
    }
   ],

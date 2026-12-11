@@ -4732,6 +4732,7 @@
     "movement_speed_acceleration_+%_per_second_while_performing_action": 160,
     "movement_speed_while_performing_action_locked_duration_%": 50,
     "mutewind_slam_trigger_delay_ms": 300,
+    "active_skill_base_secondary_area_of_effect_radius": 8,
     "_cooldown_ms": 6000,
     "_stored_uses": 1
    },
@@ -10006,11 +10007,7 @@
    "constant": {
     "active_skill_base_area_of_effect_radius": 24,
     "base_minimum_channel_time_ms": 500,
-    "shield_charge_extra_distance": 80,
-    "shield_charge_acceleration_duration_ms": 0,
-    "active_skill_on_start_gain_pushiness_+": 35,
-    "shield_charge_pushiness_+_while_fully_charged": -10,
-    "shield_charge_pushiness_+_while_decelerating": -35,
+    "active_skill_on_start_gain_pushiness_+": -30,
     "active_skill_requires_X_glory": 100,
     "active_skill_generates_mp_%_glory_per_attack_hit": 100,
     "active_skill_hit_damage_stun_multiplier_+%_final": 400,
@@ -10018,6 +10015,7 @@
     "mounted_charge_buff_cultural_banner_cooldown_speed_+%": 100,
     "glory_generated_from_unique_monsters_+%_final": -50,
     "channel_skill_start_animation_duration_override_ms": 500,
+    "shield_charge_extra_distance": 80,
     "_cost": {
      "ManaPerSecond": 7.2
     }
