@@ -3334,6 +3334,20 @@
  },
  {
   "stats": [
+   "base_chaos_damage_can_ignite"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "[Hit|ヒット]による[Chaos|混沌]ダメージが[Flammability|可燃性]および[Ignite|発火]の[BuffMagnitude|強度]にも[Contributes|寄与]する",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
    "base_cooldown_speed_+%"
   ],
   "rows": [
@@ -34678,6 +34692,48 @@
  },
  {
   "stats": [
+   "strength_skill_gem_level_+"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "[Strength|筋力]の装備要求を持つ全てのスキルのレベル {0:+d}",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
+   "dexterity_skill_gem_level_+"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "[Dexterity|器用さ]の装備要求を持つ全てのスキルのレベル {0:+d}",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
+   "intelligence_skill_gem_level_+"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "[Intelligence|知性]の装備要求を持つ全てのスキルのレベル {0:+d}",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
    "physical_skill_gem_level_+"
   ],
   "rows": [
@@ -59464,6 +59520,23 @@
  },
  {
   "stats": [
+   "lose_permilliage_of_life_per_rage_over_4_seconds_instead"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "[Rage|憤怒]ごとに[Hit|ヒット]によるライフ喪失の{0}%を防ぐ、最大50%\\nその後4秒かけて同量のライフを失う",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ]
+ },
+ {
+  "stats": [
    "rage_effect_+%"
   ],
   "rows": [
@@ -59479,6 +59552,30 @@
      "#|-1"
     ],
     "t": "[Rage|憤怒]の効果が{0}%減少する",
+    "h": [
+     "negate",
+     "1"
+    ]
+   }
+  ]
+ },
+ {
+  "stats": [
+   "master_at_arms_restraint_rage_effect_+%_final"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "[Rage|憤怒]の効果が{0}%上昇する",
+    "h": []
+   },
+   {
+    "c": [
+     "#|-1"
+    ],
+    "t": "[Rage|憤怒]の効果が{0}%低下する",
     "h": [
      "negate",
      "1"
@@ -61391,6 +61488,20 @@
      "1|#"
     ],
     "t": "[SandIngrained|砂まみれ]になる",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
+   "always_deflect_if_you_havent_been_hit_recently"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "[Deflect] [Hit|Hits] you take if you haven't [Deflect|Deflected] [Recently]",
     "h": []
    }
   ]
@@ -72737,6 +72848,20 @@
  },
  {
   "stats": [
+   "deflect_all_hits_while_in_stealth"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "[Stealth|ステルス]中、すべての[Hit|ヒット]を[Deflect|受け流す]",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
    "deflect_chance_is_lucky_if_stealth_has_broken_recently"
   ],
   "rows": [
@@ -72787,6 +72912,20 @@
      "#"
     ],
     "t": "[Deflect|受け流した][Hit|ヒット]はプレイヤーに[Bleeding|出血]を付与できない",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
+   "deflected_hits_do_not_break_stealth"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "[Deflect|受け流した][Hit|ヒット]で[Stealth|ステルス]が解除されなくなる",
     "h": []
    }
   ]
@@ -84928,6 +85067,102 @@
     ],
     "t": "[Bow|弓]装備中に[Wand|ワンド]を装備できるようになる\\n[Equipped|装備中]の[Wand|ワンド]から得られるボーナスが50%低下する",
     "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
+   "knight_damage_+%_final_when_there_is_exactly_one_rare_or_unique_enemy_in_your_presence"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "レアまたはユニークの敵が1体だけプレイヤーの[Presence|存在下]に存在する間ダメージが{0}%上昇する",
+    "h": []
+   },
+   {
+    "c": [
+     "#|-1"
+    ],
+    "t": "レアまたはユニークの敵が1体だけプレイヤーの[Presence|存在下]に存在する間ダメージが{0}%低下する",
+    "h": [
+     "negate",
+     "1"
+    ]
+   }
+  ]
+ },
+ {
+  "stats": [
+   "knight_damage_+%_final_while_surrounded"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "[Surrounded|包囲]状態の間ダメージが{0}%上昇する",
+    "h": []
+   },
+   {
+    "c": [
+     "#|-1"
+    ],
+    "t": "[Surrounded|包囲]状態の間ダメージが{0}%低下する",
+    "h": [
+     "negate",
+     "1"
+    ]
+   }
+  ]
+ },
+ {
+  "stats": [
+   "knight_damage_taken_+%_final_when_there_is_exactly_one_rare_or_unique_enemy_in_your_presence"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "レアまたはユニークの敵が1体だけプレイヤーの[Presence|存在下]に存在する間受けるダメージが{0}%上昇する",
+    "h": []
+   },
+   {
+    "c": [
+     "#|-1"
+    ],
+    "t": "レアまたはユニークの敵が1体だけプレイヤーの[Presence|存在下]に存在する間受けるダメージが{0}%低下する",
+    "h": [
+     "negate",
+     "1"
+    ]
+   }
+  ]
+ },
+ {
+  "stats": [
+   "knight_damage_taken_+%_final_while_surrounded"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "[Surrounded|包囲]状態の間受けるダメージが{0}%上昇する",
+    "h": []
+   },
+   {
+    "c": [
+     "#|-1"
+    ],
+    "t": "[Surrounded|包囲]状態の間受けるダメージが{0}%低下する",
+    "h": [
+     "negate",
+     "1"
+    ]
    }
   ]
  },
@@ -114586,6 +114821,30 @@
  },
  {
   "stats": [
+   "weaponmaster_life_leech_+%_final_while_at_or_above_maximum_life"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "フルライフ状態の間[LifeLeech|ライフリーチ]量が{0}%上昇する",
+    "h": []
+   },
+   {
+    "c": [
+     "#|-1"
+    ],
+    "t": "フルライフ状態の間[LifeLeech|ライフリーチ]量が{0}%低下する",
+    "h": [
+     "negate",
+     "1"
+    ]
+   }
+  ]
+ },
+ {
+  "stats": [
    "when_placing_a_ballista_totem_place_totems_equal_to_your_max_totem_count"
   ],
   "rows": [
@@ -117094,6 +117353,55 @@
  },
  {
   "stats": [
+   "display_can_take_character_start_point"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1"
+    ],
+    "t": "ウォーリアーの開始地点からパッシブスキルを割り当てられるようになる",
+    "h": []
+   },
+   {
+    "c": [
+     "2"
+    ],
+    "t": "レンジャーの開始地点からパッシブスキルを割り当てられるようになる",
+    "h": []
+   },
+   {
+    "c": [
+     "3"
+    ],
+    "t": "ソーサレスの開始地点からパッシブスキルを割り当てられるようになる",
+    "h": []
+   },
+   {
+    "c": [
+     "4"
+    ],
+    "t": "マーセナリーの開始地点からパッシブスキルを割り当てられるようになる",
+    "h": []
+   },
+   {
+    "c": [
+     "5"
+    ],
+    "t": "テンプラーの開始地点からパッシブスキルを割り当てられるようになる",
+    "h": []
+   },
+   {
+    "c": [
+     "6"
+    ],
+    "t": "シャドウの開始地点からパッシブスキルを割り当てられるようになる",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
    "non_persistent_area_fire_skills_are_detonators"
   ],
   "rows": [
@@ -117535,6 +117843,48 @@
      "#"
     ],
     "t": "[Staff|スタッフ]装備中に[Focus|フォーカス]を装備できる",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
+   "can_only_spawn_blue_flame_of_chayula_remnants"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "出現させる全ての[FlamesOfChayula|チャユラの炎]は[BlueFlamesOfChayula|青色]になる",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
+   "can_only_spawn_purple_flame_of_chayula_remnants"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "出現させる全ての[FlamesOfChayula|チャユラの炎]は[PurpleFlamesOfChayula|紫色]になる",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
+   "can_only_spawn_red_flame_of_chayula_remnants"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "出現させる全ての[FlamesOfChayula|チャユラの炎]は[RedFlamesOfChayula|赤色]になる",
     "h": []
    }
   ]

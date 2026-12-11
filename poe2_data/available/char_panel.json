@@ -4554,8 +4554,8 @@
   },
   "data/statdescriptions/specific_skill_stat_descriptions/bloodhounds_mark_explosion.csd": {
    "active_skill_area_of_effect_radius": 0,
-   "hunters_mark_buildup_%_as_explosion_damage_+%_final": 46,
-   "hunters_mark_explosion_area_of_effect_+%_final_from_buildup": 46
+   "hunters_mark_explosion_area_of_effect_+%_final_from_buildup": 46,
+   "hunters_mark_buildup_%_as_explosion_damage_+%_final": 46
   },
   "data/statdescriptions/specific_skill_stat_descriptions/bloodstalker.csd": {
    "active_skill_area_of_effect_radius": 47,

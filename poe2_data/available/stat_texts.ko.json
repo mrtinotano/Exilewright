@@ -3335,6 +3335,20 @@
  },
  {
   "stats": [
+   "base_chaos_damage_can_ignite"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "[Hit|명중]의 [Chaos|카오스] 피해가 [Flammability|인화성] 및 [Ignite|점화] [BuffMagnitude|강도]에도 [Contributes|반영]",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
    "base_cooldown_speed_+%"
   ],
   "rows": [
@@ -34670,6 +34684,48 @@
  },
  {
   "stats": [
+   "strength_skill_gem_level_+"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "[Strength|힘] 요구사항이 있는 모든 스킬 레벨 {0:+d}",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
+   "dexterity_skill_gem_level_+"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "[Dexterity|민첩] 요구사항이 있는 모든 스킬 레벨 {0:+d}",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
+   "intelligence_skill_gem_level_+"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "[Intelligence|지능] 요구사항이 있는 모든 스킬 레벨 {0:+d}",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
    "physical_skill_gem_level_+"
   ],
   "rows": [
@@ -59456,6 +59512,23 @@
  },
  {
   "stats": [
+   "lose_permilliage_of_life_per_rage_over_4_seconds_instead"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "[Rage|격노] 하나당 [Hit|명중]으로 인한 생명력 상실량의 {0}%씩, 최대 50%를 예방하고,\\n이후 동일한 수치의 생명력을 4초에 걸쳐 상실",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ]
+ },
+ {
+  "stats": [
    "rage_effect_+%"
   ],
   "rows": [
@@ -59471,6 +59544,30 @@
      "#|-1"
     ],
     "t": "[Rage|격노] 효과 {0}% 감소",
+    "h": [
+     "negate",
+     "1"
+    ]
+   }
+  ]
+ },
+ {
+  "stats": [
+   "master_at_arms_restraint_rage_effect_+%_final"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "[Rage|격노] 효과 {0}% 증폭",
+    "h": []
+   },
+   {
+    "c": [
+     "#|-1"
+    ],
+    "t": "[Rage|격노] 효과 {0}% 감폭",
     "h": [
      "negate",
      "1"
@@ -61383,6 +61480,20 @@
      "1|#"
     ],
     "t": "[SandIngrained|모래투성이]가 됨",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
+   "always_deflect_if_you_havent_been_hit_recently"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "[Recently|최근 4초 이내] [Deflect|튕겨내지] 않은 경우 [Hit|명중]을 [Deflect|튕겨냄]",
     "h": []
    }
   ]
@@ -72729,6 +72840,20 @@
  },
  {
   "stats": [
+   "deflect_all_hits_while_in_stealth"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "[Stealth|은신] 상태일 때 모든 [Hit|명중]을 [Deflect|튕겨냄]",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
    "deflect_chance_is_lucky_if_stealth_has_broken_recently"
   ],
   "rows": [
@@ -72779,6 +72904,20 @@
      "#"
     ],
     "t": "[Deflected|튕겨낸] [Hit|명중]이 플레이어에게 [Bleeding|출혈]을 유발하지 않음",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
+   "deflected_hits_do_not_break_stealth"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "[Hit|명중]을 [Deflected|튕겨내도] [Stealth|은신]이 해제되지 않음",
     "h": []
    }
   ]
@@ -84920,6 +85059,102 @@
     ],
     "t": "[Bow|활] 장착 시 [Wand|마법봉] 장착 가능\\n장착 중인 [Wand|마법봉]으로 받는 보너스 50% 감폭",
     "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
+   "knight_damage_+%_final_when_there_is_exactly_one_rare_or_unique_enemy_in_your_presence"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "희귀 또는 고유 적 하나가 [Presence|접근]해 있는 동안 피해 {0}% 증폭",
+    "h": []
+   },
+   {
+    "c": [
+     "#|-1"
+    ],
+    "t": "희귀 또는 고유 적 하나가 [Presence|접근]해 있는 동안 피해 {0}% 감폭",
+    "h": [
+     "negate",
+     "1"
+    ]
+   }
+  ]
+ },
+ {
+  "stats": [
+   "knight_damage_+%_final_while_surrounded"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "[Surrounded|포위]된 상태에서 피해 {0}% 증폭",
+    "h": []
+   },
+   {
+    "c": [
+     "#|-1"
+    ],
+    "t": "[Surrounded|포위]된 상태에서 피해 {0}% 감폭",
+    "h": [
+     "negate",
+     "1"
+    ]
+   }
+  ]
+ },
+ {
+  "stats": [
+   "knight_damage_taken_+%_final_when_there_is_exactly_one_rare_or_unique_enemy_in_your_presence"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "희귀 또는 고유 적 하나가 [Presence|접근]해 있는 동안 받는 피해 {0}% 증폭",
+    "h": []
+   },
+   {
+    "c": [
+     "#|-1"
+    ],
+    "t": "희귀 또는 고유 적 하나가 [Presence|접근]해 있는 동안 받는 피해 {0}% 감폭",
+    "h": [
+     "negate",
+     "1"
+    ]
+   }
+  ]
+ },
+ {
+  "stats": [
+   "knight_damage_taken_+%_final_while_surrounded"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "[Surrounded|포위]된 상태에서 받는 피해 {0}% 증폭",
+    "h": []
+   },
+   {
+    "c": [
+     "#|-1"
+    ],
+    "t": "[Surrounded|포위]된 상태에서 받는 피해 {0}% 감폭",
+    "h": [
+     "negate",
+     "1"
+    ]
    }
   ]
  },
@@ -114578,6 +114813,30 @@
  },
  {
   "stats": [
+   "weaponmaster_life_leech_+%_final_while_at_or_above_maximum_life"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "최대 생명력 상태일 때 [LifeLeech|생명력 흡수량] {0}% 증폭",
+    "h": []
+   },
+   {
+    "c": [
+     "#|-1"
+    ],
+    "t": "최대 생명력 상태일 때 [LifeLeech|생명력 흡수량] {0}% 감폭",
+    "h": [
+     "negate",
+     "1"
+    ]
+   }
+  ]
+ },
+ {
+  "stats": [
    "when_placing_a_ballista_totem_place_totems_equal_to_your_max_totem_count"
   ],
   "rows": [
@@ -117086,6 +117345,55 @@
  },
  {
   "stats": [
+   "display_can_take_character_start_point"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1"
+    ],
+    "t": "워리어의 시작 지점에서 패시브 스킬 할당 가능",
+    "h": []
+   },
+   {
+    "c": [
+     "2"
+    ],
+    "t": "레인저의 시작 지점에서 패시브 스킬 할당 가능",
+    "h": []
+   },
+   {
+    "c": [
+     "3"
+    ],
+    "t": "소서리스의 시작 지점에서 패시브 스킬 할당 가능",
+    "h": []
+   },
+   {
+    "c": [
+     "4"
+    ],
+    "t": "머서너리의 시작 지점에서 패시브 스킬 할당 가능",
+    "h": []
+   },
+   {
+    "c": [
+     "5"
+    ],
+    "t": "템플러의 시작 지점에서 패시브 스킬 할당 가능",
+    "h": []
+   },
+   {
+    "c": [
+     "6"
+    ],
+    "t": "쉐도우의 시작 지점에서 패시브 스킬 할당 가능",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
    "non_persistent_area_fire_skills_are_detonators"
   ],
   "rows": [
@@ -117527,6 +117835,48 @@
      "#"
     ],
     "t": "[Staff|지팡이] 장착 시 [Focus|집중구] 장착 가능",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
+   "can_only_spawn_blue_flame_of_chayula_remnants"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "플레이어가 출현시키는 모든 [FlamesOfChayula|차율라의 화염]이 [BlueFlamesOfChayula|파란 화염]",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
+   "can_only_spawn_purple_flame_of_chayula_remnants"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "플레이어가 출현시키는 모든 [FlamesOfChayula|차율라의 화염]이 [PurpleFlamesOfChayula|보라색 화염]",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
+   "can_only_spawn_red_flame_of_chayula_remnants"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "플레이어가 출현시키는 모든 [FlamesOfChayula|차율라의 화염]이 [RedFlamesOfChayula|붉은 화염]",
     "h": []
    }
   ]

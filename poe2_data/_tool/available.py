@@ -281,13 +281,9 @@ passives = load('PassiveSkills')
 passives_tr = {c: {p['PassiveSkillGraphId']: p for p in rows} for c, rows in load_langs('PassiveSkills').items()}
 by_gid = {p['PassiveSkillGraphId']: p for p in passives}
 nodes = {}
-for gid, conns in graph.items():
-    p = by_gid[gid]
-    a = asc[p['Ascendancy']]['Name'] if p['Ascendancy'] is not None else None
-    if not ok(p['Name']) or (a and not ok(a)):
-        continue
+def passive(p, gid, a):
     vals = [p[f'Stat{k}Value'] for k in range(1, 8)]
-    nodes[gid] = {
+    return {
         'name': p['Name'], **tr(passives_tr, gid), 'id': p['Id'],
         'type': 'keystone' if p['IsKeystone'] else 'notable' if p['IsNotable'] else 'jewel' if p['IsJewelSocket']
                 else 'attribute' if p['IsAttribute'] else 'small',
@@ -302,14 +298,36 @@ for gid, conns in graph.items():
         'stats': {stats[s]['Id']: v for s, v in zip(p['Stats'], vals)},
         'grants_skill': bases[skill_gems[p['GrantedSkill']]['BaseItemType']]['Name'] if p['GrantedSkill'] is not None else None,
         'icon': p.get('Icon_DDSFile') or None,
-        'links': conns, 'x': pos[gid][0], 'y': pos[gid][1], 'group': orbit[gid][0], 'orbit': orbit[gid][1],
     }
+for gid, conns in graph.items():
+    p = by_gid[gid]
+    a = asc[p['Ascendancy']]['Name'] if p['Ascendancy'] is not None else None
+    if not ok(p['Name']) or (a and not ok(a)):
+        continue
+    nodes[gid] = {**passive(p, gid, a), 'links': conns, 'x': pos[gid][0], 'y': pos[gid][1], 'group': orbit[gid][0], 'orbit': orbit[gid][1]}
 for n in nodes.values():  # links are directed in the file; make undirected and drop removed nodes
     n['links'] = [c for c in n['links'] if c in nodes]
 for gid, n in nodes.items():
     for c in n['links']:
         if gid not in nodes[c]['links']:
             nodes[c]['links'].append(gid)
+# 1.0: an ascendancy notable with a choice (Formative Years, Infernal Covenant, Bannerlord...) has its options as variants
+# (PassiveSkills.VariantType -> PassiveSkillVariants), not on the graph as 0.5's multiple choice options were. Each is
+# added as such an option, linked to its notable ('of'), round it as 0.5 drew them: 126 away, the first above it, the
+# rest evenly round. note: where they are drawn is the planner's (the game picks a variant in a window of its own)
+variants = {}
+for r in load('PassiveSkillVariants'):
+    variants.setdefault(r['Type'], []).append(passives[r['Variant']])
+for gid, n in list(nodes.items()):
+    p = by_gid[gid]
+    if not n['ascendancy'] or p['VariantType'] is None:
+        continue
+    opts = [o for o in variants.get(p['VariantType'], []) if o['PassiveSkillGraphId'] not in nodes and ok(o['Name'])]
+    for k, o in enumerate(opts):
+        g, ang = o['PassiveSkillGraphId'], math.radians(-90 + k * 360 / len(opts))
+        nodes[g] = {**passive(o, g, n['ascendancy']), 'option': True, 'of': gid, 'links': [gid],
+                    'x': round(n['x'] + 126 * math.cos(ang)), 'y': round(n['y'] + 126 * math.sin(ang)), 'group': None, 'orbit': 0}
+        n['links'].append(g)
 # what an "Attribute" node turns into when you pick one (hidden passives the game swaps in)
 attr_opts = {k: {stats[st]['Id']: p[f'Stat{i + 1}Value'] for i, st in enumerate(p['Stats'])}
              for p in passives for k in ('strength', 'dexterity', 'intelligence') if p['Id'].startswith('generic_attribute_' + k)}

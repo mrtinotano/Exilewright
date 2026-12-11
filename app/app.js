@@ -963,6 +963,7 @@ function toggle(b, id) {   // what a click on `id` does to build b (false: nothi
     const st = ascStart(b.asc);
     if (id === st) return false;
     b.ascNodes = b.ascNodes.includes(id) ? prune([st, ...b.ascNodes.filter(n => n !== id)]).slice(1) : [...b.ascNodes, ...preview(id, b)];
+    if (N[id].of && b.ascNodes.includes(id)) b.ascNodes = b.ascNodes.filter(n => n === id || N[n].of !== N[id].of);   // one option of a choice at a time: picking one drops the other
     setNodes(b, prune(b.nodes, b));   // what hung from a class start one of them opened goes with it
   } else if (mode) {
     const own = setOf(b, mode);

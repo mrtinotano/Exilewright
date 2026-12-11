@@ -3335,6 +3335,20 @@
  },
  {
   "stats": [
+   "base_chaos_damage_can_ignite"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "[Hit|擊中]造成的[Chaos|混沌]傷害也會[Contributes|貢獻]至[Flammability|易燃]和[Ignite|點燃][BuffMagnitude|幅度]",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
    "base_cooldown_speed_+%"
   ],
   "rows": [
@@ -34677,6 +34691,48 @@
  },
  {
   "stats": [
+   "strength_skill_gem_level_+"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "{0:+d}全部具有[Strength|力量]需求的技能等級",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
+   "dexterity_skill_gem_level_+"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "{0:+d}全部具有[Dexterity|敏捷]需求的技能等級",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
+   "intelligence_skill_gem_level_+"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "{0:+d}全部具有[Intelligence|智慧]需求的技能等級",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
    "physical_skill_gem_level_+"
   ],
   "rows": [
@@ -59463,6 +59519,23 @@
  },
  {
   "stats": [
+   "lose_permilliage_of_life_per_rage_over_4_seconds_instead"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "每點[Rage|盛怒]會避免[Hit|擊中]造成的 {0}% 生命失去，至多 50%；\\n隨後在 4 秒內失去等量生命",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ]
+ },
+ {
+  "stats": [
    "rage_effect_+%"
   ],
   "rows": [
@@ -59478,6 +59551,30 @@
      "#|-1"
     ],
     "t": "減少{0}%[Rage|盛怒]效果",
+    "h": [
+     "negate",
+     "1"
+    ]
+   }
+  ]
+ },
+ {
+  "stats": [
+   "master_at_arms_restraint_rage_effect_+%_final"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "{0}%更多[Rage|盛怒]效果",
+    "h": []
+   },
+   {
+    "c": [
+     "#|-1"
+    ],
+    "t": "{0}%更少[Rage|盛怒]效果",
     "h": [
      "negate",
      "1"
@@ -61390,6 +61487,20 @@
      "1|#"
     ],
     "t": "你被[SandIngrained|沙埋]",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
+   "always_deflect_if_you_havent_been_hit_recently"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "[Deflect] [Hit|Hits] you take if you haven't [Deflect|Deflected] [Recently]",
     "h": []
    }
   ]
@@ -72746,6 +72857,20 @@
  },
  {
   "stats": [
+   "deflect_all_hits_while_in_stealth"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "[Stealth|潛行]期間[Deflect|偏斜]所有[Hit|擊中]",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
    "deflect_chance_is_lucky_if_stealth_has_broken_recently"
   ],
   "rows": [
@@ -72796,6 +72921,20 @@
      "#"
     ],
     "t": "[Deflect|偏斜]的[Hit|擊中]無法對你施加[Bleeding|流血]",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
+   "deflected_hits_do_not_break_stealth"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "被[Deflect|偏斜]的[Hit|擊中]不會破除[Stealth|潛行]",
     "h": []
    }
   ]
@@ -84934,6 +85073,102 @@
     ],
     "t": "你可以在裝備一把[Bow|弓]時裝備一根[Wand|法杖]\\n50%更少來自裝備[Wand|法杖]的加成",
     "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
+   "knight_damage_+%_final_when_there_is_exactly_one_rare_or_unique_enemy_in_your_presence"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "若你的[Presence|存在範圍]內僅有一名稀有或傳奇怪物，造成{0}%更多傷害",
+    "h": []
+   },
+   {
+    "c": [
+     "#|-1"
+    ],
+    "t": "若你的[Presence|存在範圍]內僅有一名稀有或傳奇怪物，造成{0}%更少傷害",
+    "h": [
+     "negate",
+     "1"
+    ]
+   }
+  ]
+ },
+ {
+  "stats": [
+   "knight_damage_+%_final_while_surrounded"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "[Surrounded|被包圍]時造成{0}%更多傷害",
+    "h": []
+   },
+   {
+    "c": [
+     "#|-1"
+    ],
+    "t": "[Surrounded|被包圍]時造成{0}%更少傷害",
+    "h": [
+     "negate",
+     "1"
+    ]
+   }
+  ]
+ },
+ {
+  "stats": [
+   "knight_damage_taken_+%_final_when_there_is_exactly_one_rare_or_unique_enemy_in_your_presence"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "若你的[Presence|存在範圍]內僅有一名稀有或傳奇怪物，承受{0}%更多傷害",
+    "h": []
+   },
+   {
+    "c": [
+     "#|-1"
+    ],
+    "t": "若你的[Presence|存在範圍]內僅有一名稀有或傳奇怪物，承受{0}%更少傷害",
+    "h": [
+     "negate",
+     "1"
+    ]
+   }
+  ]
+ },
+ {
+  "stats": [
+   "knight_damage_taken_+%_final_while_surrounded"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "[Surrounded|被包圍]時承受{0}%更多傷害",
+    "h": []
+   },
+   {
+    "c": [
+     "#|-1"
+    ],
+    "t": "[Surrounded|被包圍]時承受{0}%更少傷害",
+    "h": [
+     "negate",
+     "1"
+    ]
    }
   ]
  },
@@ -114602,6 +114837,30 @@
  },
  {
   "stats": [
+   "weaponmaster_life_leech_+%_final_while_at_or_above_maximum_life"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "滿血時擁有{0}%更多[LifeLeech|生命偷取]量",
+    "h": []
+   },
+   {
+    "c": [
+     "#|-1"
+    ],
+    "t": "滿血時擁有{0}%更少[LifeLeech|生命偷取]量",
+    "h": [
+     "negate",
+     "1"
+    ]
+   }
+  ]
+ },
+ {
+  "stats": [
    "when_placing_a_ballista_totem_place_totems_equal_to_your_max_totem_count"
   ],
   "rows": [
@@ -117110,6 +117369,55 @@
  },
  {
   "stats": [
+   "display_can_take_character_start_point"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1"
+    ],
+    "t": "可以從戰士的起點配置天賦",
+    "h": []
+   },
+   {
+    "c": [
+     "2"
+    ],
+    "t": "可以從遊俠的起點配置天賦",
+    "h": []
+   },
+   {
+    "c": [
+     "3"
+    ],
+    "t": "可以從女術者的起點配置天賦",
+    "h": []
+   },
+   {
+    "c": [
+     "4"
+    ],
+    "t": "可以從傭兵的起點配置天賦",
+    "h": []
+   },
+   {
+    "c": [
+     "5"
+    ],
+    "t": "可以從聖堂武僧的起點配置天賦",
+    "h": []
+   },
+   {
+    "c": [
+     "6"
+    ],
+    "t": "可以從暗影刺客的起點配置天賦",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
    "non_persistent_area_fire_skills_are_detonators"
   ],
   "rows": [
@@ -117551,6 +117859,48 @@
      "#"
     ],
     "t": "你可以在手持[Staff|長杖]時裝備[Focus|法器]",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
+   "can_only_spawn_blue_flame_of_chayula_remnants"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "所有你產生的[FlamesOfChayula|夏烏拉之炎]為[BlueFlamesOfChayula|藍炎]",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
+   "can_only_spawn_purple_flame_of_chayula_remnants"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "所有你產生的[FlamesOfChayula|夏烏拉之炎]為[PurpleFlamesOfChayula|紫炎]",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
+   "can_only_spawn_red_flame_of_chayula_remnants"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "所有你產生的[FlamesOfChayula|夏烏拉之炎]為[RedFlamesOfChayula|紅炎]",
     "h": []
    }
   ]

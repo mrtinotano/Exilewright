@@ -3039,6 +3039,20 @@
  },
  {
   "stats": [
+   "base_chaos_damage_can_ignite"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "[Chaos] Damage from [Hit|Hits] also [Contributes|Contributes] to [Flammability] and [Ignite] [BuffMagnitude|Magnitudes]",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
    "base_cooldown_speed_+%"
   ],
   "rows": [
@@ -32599,6 +32613,48 @@
  },
  {
   "stats": [
+   "strength_skill_gem_level_+"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "[Strength|Kuvvet] gereksinimi olan tüm yeteneklerin seviyesine {0:+d}",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
+   "dexterity_skill_gem_level_+"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "[Dexterity|Çeviklik] gereksinimi olan tüm yeteneklerin seviyesine {0:+d}",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
+   "intelligence_skill_gem_level_+"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "[Intelligence|Zekâ] gereksinimi olan tüm yeteneklerin seviyesine {0:+d}",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
    "physical_skill_gem_level_+"
   ],
   "rows": [
@@ -53537,6 +53593,23 @@
  },
  {
   "stats": [
+   "lose_permilliage_of_life_per_rage_over_4_seconds_instead"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Prevent {0}% of Life Loss from [Hit|Hits] per [Rage], up to a maximum of 50%, then lose\\nthat much Life over 4 seconds",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ]
+ },
+ {
+  "stats": [
    "rage_effect_+%"
   ],
   "rows": [
@@ -53552,6 +53625,30 @@
      "#|-1"
     ],
     "t": "{0}% reduced effects of [Rage]",
+    "h": [
+     "negate",
+     "1"
+    ]
+   }
+  ]
+ },
+ {
+  "stats": [
+   "master_at_arms_restraint_rage_effect_+%_final"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "{0}% more effects of [Rage]",
+    "h": []
+   },
+   {
+    "c": [
+     "#|-1"
+    ],
+    "t": "{0}% less effects of [Rage]",
     "h": [
      "negate",
      "1"
@@ -55423,6 +55520,20 @@
      "1|#"
     ],
     "t": "You are [SandIngrained|Sand-Ingrained]",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
+   "always_deflect_if_you_havent_been_hit_recently"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "[Deflect] [Hit|Hits] you take if you haven't [Deflect|Deflected] [Recently]",
     "h": []
    }
   ]
@@ -65955,6 +66066,20 @@
  },
  {
   "stats": [
+   "deflect_all_hits_while_in_stealth"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "[Deflect] all [Hit|Hits] while in [Stealth]",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
    "deflect_chance_is_lucky_if_stealth_has_broken_recently"
   ],
   "rows": [
@@ -66005,6 +66130,20 @@
      "#"
     ],
     "t": "[Deflect|Deflected] [Hit|Hits] cannot inflict [Bleeding] on you",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
+   "deflected_hits_do_not_break_stealth"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "[Deflect|Deflected] [Hit|Hits] do not break [Stealth]",
     "h": []
    }
   ]
@@ -77477,6 +77616,102 @@
     ],
     "t": "[Bow|Yay] kuşanıyorken bir [Wand|değnek] kuşanabilirsin\\nKuşanılan [Wand|değnekten] %50 daha az bonus kazanımı",
     "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
+   "knight_damage_+%_final_when_there_is_exactly_one_rare_or_unique_enemy_in_your_presence"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "{0}% more Damage while a single Rare or Unique enemy is in your [Presence]",
+    "h": []
+   },
+   {
+    "c": [
+     "#|-1"
+    ],
+    "t": "{0}% less Damage while a single Rare or Unique enemy is in your [Presence]",
+    "h": [
+     "negate",
+     "1"
+    ]
+   }
+  ]
+ },
+ {
+  "stats": [
+   "knight_damage_+%_final_while_surrounded"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "{0}% more Damage while [Surrounded]",
+    "h": []
+   },
+   {
+    "c": [
+     "#|-1"
+    ],
+    "t": "{0}% less Damage while [Surrounded]",
+    "h": [
+     "negate",
+     "1"
+    ]
+   }
+  ]
+ },
+ {
+  "stats": [
+   "knight_damage_taken_+%_final_when_there_is_exactly_one_rare_or_unique_enemy_in_your_presence"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "{0}% more Damage taken while a single Rare or Unique enemy is in your [Presence]",
+    "h": []
+   },
+   {
+    "c": [
+     "#|-1"
+    ],
+    "t": "{0}% less Damage taken while a single Rare or Unique enemy is in your [Presence]",
+    "h": [
+     "negate",
+     "1"
+    ]
+   }
+  ]
+ },
+ {
+  "stats": [
+   "knight_damage_taken_+%_final_while_surrounded"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "{0}% more Damage taken while [Surrounded]",
+    "h": []
+   },
+   {
+    "c": [
+     "#|-1"
+    ],
+    "t": "{0}% less Damage taken while [Surrounded]",
+    "h": [
+     "negate",
+     "1"
+    ]
    }
   ]
  },
@@ -104583,6 +104818,30 @@
  },
  {
   "stats": [
+   "weaponmaster_life_leech_+%_final_while_at_or_above_maximum_life"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "{0}% more amount of [LifeLeech|Life Leeched] while on Full Life",
+    "h": []
+   },
+   {
+    "c": [
+     "#|-1"
+    ],
+    "t": "{0}% less amount of [LifeLeech|Life Leeched] while on Full Life",
+    "h": [
+     "negate",
+     "1"
+    ]
+   }
+  ]
+ },
+ {
+  "stats": [
    "when_placing_a_ballista_totem_place_totems_equal_to_your_max_totem_count"
   ],
   "rows": [
@@ -107054,6 +107313,55 @@
  },
  {
   "stats": [
+   "display_can_take_character_start_point"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1"
+    ],
+    "t": "Pasif yetenekler Savaşçı'nın başlangıç noktasından dağıtılabilir",
+    "h": []
+   },
+   {
+    "c": [
+     "2"
+    ],
+    "t": "Pasif yetenekler Okçu'nun başlangıç noktasından dağıtılabilir",
+    "h": []
+   },
+   {
+    "c": [
+     "3"
+    ],
+    "t": "Pasif yetenekler Büyücü'nün başlangıç noktasından dağıtılabilir",
+    "h": []
+   },
+   {
+    "c": [
+     "4"
+    ],
+    "t": "Pasif yetenekler Paralı Asker'in başlangıç noktasından dağıtılabilir",
+    "h": []
+   },
+   {
+    "c": [
+     "5"
+    ],
+    "t": "Pasif yetenekler Tapınak Şövalyesi'nin başlangıç noktasından dağıtılabilir",
+    "h": []
+   },
+   {
+    "c": [
+     "6"
+    ],
+    "t": "Pasif yetenekler Gölge'nin başlangıç noktasından dağıtılabilir",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
    "non_persistent_area_fire_skills_are_detonators"
   ],
   "rows": [
@@ -107495,6 +107803,48 @@
      "#"
     ],
     "t": "[Staff|Asa] kuşanıyorken bir [Focus|odak] kuşanabilirsin",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
+   "can_only_spawn_blue_flame_of_chayula_remnants"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "Orataya çıkardığın tüm [FlamesOfChayula|Chayula'nın Alevleri] [BlueFlamesOfChayula|mavidir]",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
+   "can_only_spawn_purple_flame_of_chayula_remnants"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "Orataya çıkardığın tüm [FlamesOfChayula|Chayula'nın Alevleri] [PurpleFlamesOfChayula|mordur]",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
+   "can_only_spawn_red_flame_of_chayula_remnants"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "Orataya çıkardığın tüm [FlamesOfChayula|Chayula'nın Alevleri] [RedFlamesOfChayula|kırmızıdır]",
     "h": []
    }
   ]

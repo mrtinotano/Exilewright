@@ -3334,6 +3334,20 @@
  },
  {
   "stats": [
+   "base_chaos_damage_can_ignite"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "[Chaos|Chaos]schaden von [Hit|Treffern] wird auch auf die [BuffMagnitude|Magnituden] von [Flammability|Entflammbarkeit] und [Ignite|Entzünden] [Contributes|angerechnet]",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
    "base_cooldown_speed_+%"
   ],
   "rows": [
@@ -34677,6 +34691,48 @@
  },
  {
   "stats": [
+   "strength_skill_gem_level_+"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "{0:+d} zur Stufe aller Fertigkeiten mit einer [Strength|Stärke]-Anforderung",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
+   "dexterity_skill_gem_level_+"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "{0:+d} zur Stufe aller Fertigkeiten mit einer [Dexterity|Geschick]-Anforderung",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
+   "intelligence_skill_gem_level_+"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "{0:+d} zur Stufe aller Fertigkeiten mit einer [Intelligence|Intelligenz]-Anforderung",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
    "physical_skill_gem_level_+"
   ],
   "rows": [
@@ -59463,6 +59519,23 @@
  },
  {
   "stats": [
+   "lose_permilliage_of_life_per_rage_over_4_seconds_instead"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Verhindert pro [Rage|Rausch] {0}% des Lebensverlusts von [Hit|Treffern], bis zu 50%, und verliert\\ndann über 4 Sekunden dieselbe Menge an Leben",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ]
+ },
+ {
+  "stats": [
    "rage_effect_+%"
   ],
   "rows": [
@@ -59478,6 +59551,30 @@
      "#|-1"
     ],
     "t": "{0}% verringerte [Rage|Rausch]wirkung",
+    "h": [
+     "negate",
+     "1"
+    ]
+   }
+  ]
+ },
+ {
+  "stats": [
+   "master_at_arms_restraint_rage_effect_+%_final"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "{0}% mehr [Rage|Rausch]wirkung",
+    "h": []
+   },
+   {
+    "c": [
+     "#|-1"
+    ],
+    "t": "{0}% weniger [Rage|Rausch]wirkung",
     "h": [
      "negate",
      "1"
@@ -61390,6 +61487,20 @@
      "1|#"
     ],
     "t": "Ihr seid [SandIngrained|Sandbenetzt]",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
+   "always_deflect_if_you_havent_been_hit_recently"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "[Deflect] [Hit|Hits] you take if you haven't [Deflect|Deflected] [Recently]",
     "h": []
    }
   ]
@@ -72736,6 +72847,20 @@
  },
  {
   "stats": [
+   "deflect_all_hits_while_in_stealth"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "[Deflect|Wendet] alle [Hit|Treffer] ab, während Ihr [Stealth|verstohlen] seid",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
    "deflect_chance_is_lucky_if_stealth_has_broken_recently"
   ],
   "rows": [
@@ -72786,6 +72911,20 @@
      "#"
     ],
     "t": "[Deflect|Abgewendete] [Hit|Treffer] können bei Euch kein [Bleeding|Bluten] verursachen",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
+   "deflected_hits_do_not_break_stealth"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "[Deflect|Abgewendete] [Hit|Treffer] unterbrechen die [Stealth|Verstohlenheit] nicht",
     "h": []
    }
   ]
@@ -84927,6 +85066,102 @@
     ],
     "t": "Ihr könnt einen [Wand|Zauberstab] ausrüsten, während Ihr einen [Bow|Bogen] tragt\\n50% weniger erhaltene Boni vom [Equipped|ausgerüsteten] [Wand|Zauberstab]",
     "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
+   "knight_damage_+%_final_when_there_is_exactly_one_rare_or_unique_enemy_in_your_presence"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "{0}% mehr Schaden, während sich ein seltener oder einzigartiger Gegner in Eurer [Presence|Präsenz] befindet",
+    "h": []
+   },
+   {
+    "c": [
+     "#|-1"
+    ],
+    "t": "{0}% weniger Schaden, während sich ein seltener oder einzigartiger Gegner in Eurer [Presence|Präsenz] befindet",
+    "h": [
+     "negate",
+     "1"
+    ]
+   }
+  ]
+ },
+ {
+  "stats": [
+   "knight_damage_+%_final_while_surrounded"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "{0}% mehr Schaden während [Surrounded|umzingelt]",
+    "h": []
+   },
+   {
+    "c": [
+     "#|-1"
+    ],
+    "t": "{0}% weniger Schaden während [Surrounded|umzingelt]",
+    "h": [
+     "negate",
+     "1"
+    ]
+   }
+  ]
+ },
+ {
+  "stats": [
+   "knight_damage_taken_+%_final_when_there_is_exactly_one_rare_or_unique_enemy_in_your_presence"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "{0}% mehr erlittener Schaden, während sich ein seltener oder einzigartiger Gegner in Eurer [Presence|Präsenz] befindet",
+    "h": []
+   },
+   {
+    "c": [
+     "#|-1"
+    ],
+    "t": "{0}% weniger erlittener Schaden, während sich ein seltener oder einzigartiger Gegner in Eurer [Presence|Präsenz] befindet",
+    "h": [
+     "negate",
+     "1"
+    ]
+   }
+  ]
+ },
+ {
+  "stats": [
+   "knight_damage_taken_+%_final_while_surrounded"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "{0}% mehr erlittener Schaden während [Surrounded|umzingelt]",
+    "h": []
+   },
+   {
+    "c": [
+     "#|-1"
+    ],
+    "t": "{0}% weniger erlittener Schaden während [Surrounded|umzingelt]",
+    "h": [
+     "negate",
+     "1"
+    ]
    }
   ]
  },
@@ -114585,6 +114820,30 @@
  },
  {
   "stats": [
+   "weaponmaster_life_leech_+%_final_while_at_or_above_maximum_life"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "{0}% mehr Menge von [LifeLeech|geraubtem Leben] bei vollem Leben",
+    "h": []
+   },
+   {
+    "c": [
+     "#|-1"
+    ],
+    "t": "{0}% weniger Menge von [LifeLeech|geraubtem Leben] bei vollem Leben",
+    "h": [
+     "negate",
+     "1"
+    ]
+   }
+  ]
+ },
+ {
+  "stats": [
    "when_placing_a_ballista_totem_place_totems_equal_to_your_max_totem_count"
   ],
   "rows": [
@@ -117093,6 +117352,55 @@
  },
  {
   "stats": [
+   "display_can_take_character_start_point"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1"
+    ],
+    "t": "Kann passive Fertigkeiten vom Startpunkt des Kriegers zuweisen",
+    "h": []
+   },
+   {
+    "c": [
+     "2"
+    ],
+    "t": "Kann passive Fertigkeiten vom Startpunkt der Waldläuferin zuweisen",
+    "h": []
+   },
+   {
+    "c": [
+     "3"
+    ],
+    "t": "Kann passive Fertigkeiten vom Startpunkt der Zauberin zuweisen",
+    "h": []
+   },
+   {
+    "c": [
+     "4"
+    ],
+    "t": "Kann passive Fertigkeiten vom Startpunkt des Söldners zuweisen",
+    "h": []
+   },
+   {
+    "c": [
+     "5"
+    ],
+    "t": "Kann passive Fertigkeiten vom Startpunkt des Templers zuweisen",
+    "h": []
+   },
+   {
+    "c": [
+     "6"
+    ],
+    "t": "Kann passive Fertigkeiten vom Startpunkt des Schattens zuweisen",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
    "non_persistent_area_fire_skills_are_detonators"
   ],
   "rows": [
@@ -117534,6 +117842,48 @@
      "#"
     ],
     "t": "Ihr könnt beim Tragen eines [Staff|Stabs] einen [Focus|Fokus] ausrüsten",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
+   "can_only_spawn_blue_flame_of_chayula_remnants"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "Alle von Euch manifestierte [FlamesOfChayula|Flammen von Chayula] sind [BlueFlamesOfChayula|blau]",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
+   "can_only_spawn_purple_flame_of_chayula_remnants"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "Alle von Euch manifestierte [FlamesOfChayula|Flammen von Chayula] sind [PurpleFlamesOfChayula|violett]",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
+   "can_only_spawn_red_flame_of_chayula_remnants"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "Alle von Euch manifestierte [FlamesOfChayula|Flammen von Chayula] sind [RedFlamesOfChayula|rot]",
     "h": []
    }
   ]

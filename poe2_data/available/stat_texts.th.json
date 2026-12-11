@@ -3334,6 +3334,20 @@
  },
  {
   "stats": [
+   "base_chaos_damage_can_ignite"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "ความเสียหาย [Hit|ปะทะ] [Chaos|เคออส] [Contributes|ส่งผล]ต่อ [BuffMagnitude|จำนวนค่า]ของสถานะ [Flammability|ไวไฟ]และ[Ignite|ลุกไหม้] เช่นกัน",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
    "base_cooldown_speed_+%"
   ],
   "rows": [
@@ -34676,6 +34690,48 @@
  },
  {
   "stats": [
+   "strength_skill_gem_level_+"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "เลเวลของ สกิลที่ต้องการ [Strength|Strength] ทุกสกิล {0:+d}",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
+   "dexterity_skill_gem_level_+"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "เลเวลของ สกิลที่ต้องการ [Dexterity|Dexterity] ทุกสกิล {0:+d}",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
+   "intelligence_skill_gem_level_+"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "เลเวลของ สกิลที่ต้องการ [Intelligence|Intelligence] ทุกสกิล {0:+d}",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
    "physical_skill_gem_level_+"
   ],
   "rows": [
@@ -59462,6 +59518,23 @@
  },
  {
   "stats": [
+   "lose_permilliage_of_life_per_rage_over_4_seconds_instead"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "ยกเว้นการสูญเสียพลังชีวิตจากการ[Hit|ปะทะ] {0}% ต่อจำนวนของ[Rage|ความคลั่ง] สูงสุด 50%\\nแล้วสูญเสียพลังชีวิตเท่ากันในเวลา 4 วินาที",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ]
+ },
+ {
+  "stats": [
    "rage_effect_+%"
   ],
   "rows": [
@@ -59477,6 +59550,30 @@
      "#|-1"
     ],
     "t": "ลดผลของสถานะ [Rage|คลั่ง] {0}%",
+    "h": [
+     "negate",
+     "1"
+    ]
+   }
+  ]
+ },
+ {
+  "stats": [
+   "master_at_arms_restraint_rage_effect_+%_final"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "เพิ่มผลของ[Rage|ความคลั่ง] อีก {0}%",
+    "h": []
+   },
+   {
+    "c": [
+     "#|-1"
+    ],
+    "t": "ลดผลของ[Rage|ความคลั่ง] อีก {0}%",
     "h": [
      "negate",
      "1"
@@ -61389,6 +61486,20 @@
      "1|#"
     ],
     "t": "คุณมี[SandIngrained|ทรายฝังแน่น]เสมอ",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
+   "always_deflect_if_you_havent_been_hit_recently"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "[Deflect] [Hit|Hits] you take if you haven't [Deflect|Deflected] [Recently]",
     "h": []
    }
   ]
@@ -72735,6 +72846,20 @@
  },
  {
   "stats": [
+   "deflect_all_hits_while_in_stealth"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "[Deflect|ปัดป้อง]การ[Hit|ปะทะ] ทุกชนิด ขณะ[Stealth|พรางตัว]",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
    "deflect_chance_is_lucky_if_stealth_has_broken_recently"
   ],
   "rows": [
@@ -72785,6 +72910,20 @@
      "#"
     ],
     "t": "การ[Hit|ปะทะ]ที่ถูก[Deflect|ปัดป้อง] ไม่สามารถสร้างสถานะ [Bleeding|เลือดไหล] ต่อคุณได้",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
+   "deflected_hits_do_not_break_stealth"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "การ[Hit|ปะทะ]ที่ถูก[Deflect|ปัดป้อง] ไม่ทำให้สูญเสียการ[Stealth|พรางตัว]",
     "h": []
    }
   ]
@@ -84926,6 +85065,102 @@
     ],
     "t": "คุณสามารถสวม่ใส่ [Wand|ไม้กายสิทธิ์] ได้ขณะที่สวมใส่ [Bow|ธนู]\\nลดโบนัสที่ได้รับจาก [Wand|ไม้กายสิทธิ์]ที่สวม่ใส่ อีก 50%",
     "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
+   "knight_damage_+%_final_when_there_is_exactly_one_rare_or_unique_enemy_in_your_presence"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "เพิ่มความเสียหาย อีก {0}% ขณะที่มีศัตรูแรร์หรือยูนิคตัวเดียว ใน[Presence|ระยะปรากฏกาย]ของคุณ",
+    "h": []
+   },
+   {
+    "c": [
+     "#|-1"
+    ],
+    "t": "ลดความเสียหาย อีก {0}% ขณะที่มีศัตรูแรร์หรือยูนิคตัวเดียว ใน[Presence|ระยะปรากฏกาย]ของคุณ",
+    "h": [
+     "negate",
+     "1"
+    ]
+   }
+  ]
+ },
+ {
+  "stats": [
+   "knight_damage_+%_final_while_surrounded"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "เพิ่มความเสียหาย อีก {0}% ขณะที่ [Surrounded|ถูกล้อมรอบ]",
+    "h": []
+   },
+   {
+    "c": [
+     "#|-1"
+    ],
+    "t": "ลดความเสียหาย อีก {0}% ขณะที่ [Surrounded|ถูกล้อมรอบ]",
+    "h": [
+     "negate",
+     "1"
+    ]
+   }
+  ]
+ },
+ {
+  "stats": [
+   "knight_damage_taken_+%_final_when_there_is_exactly_one_rare_or_unique_enemy_in_your_presence"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "เพิ่มความเสียหายที่ได้รับ อีก {0}% ขณะที่มีศัตรูแรร์หรือยูนิคตัวเดียว ใน[Presence|ระยะปรากฏกาย]ของคุณ",
+    "h": []
+   },
+   {
+    "c": [
+     "#|-1"
+    ],
+    "t": "ลดความเสียหายที่ได้รับ อีก {0}% ขณะที่มีศัตรูแรร์หรือยูนิคตัวเดียว ใน[Presence|ระยะปรากฏกาย]ของคุณ",
+    "h": [
+     "negate",
+     "1"
+    ]
+   }
+  ]
+ },
+ {
+  "stats": [
+   "knight_damage_taken_+%_final_while_surrounded"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "เพิ่มความเสียหายที่ได้รับ อีก {0}% ขณะที่ [Surrounded|ถูกล้อมรอบ]",
+    "h": []
+   },
+   {
+    "c": [
+     "#|-1"
+    ],
+    "t": "ลดความเสียหายที่ได้รับ อีก {0}% ขณะที่ [Surrounded|ถูกล้อมรอบ]",
+    "h": [
+     "negate",
+     "1"
+    ]
    }
   ]
  },
@@ -114584,6 +114819,30 @@
  },
  {
   "stats": [
+   "weaponmaster_life_leech_+%_final_while_at_or_above_maximum_life"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "เพิ่มจำนวนของการ [LifeLeech|ดูดพลังชีวิต] อีก {0}% ขณะ พลังชีวิตเต็ม",
+    "h": []
+   },
+   {
+    "c": [
+     "#|-1"
+    ],
+    "t": "ลดจำนวนของการ [LifeLeech|ดูดพลังชีวิต] อีก {0}% ขณะ พลังชีวิตเต็ม",
+    "h": [
+     "negate",
+     "1"
+    ]
+   }
+  ]
+ },
+ {
+  "stats": [
    "when_placing_a_ballista_totem_place_totems_equal_to_your_max_totem_count"
   ],
   "rows": [
@@ -117092,6 +117351,55 @@
  },
  {
   "stats": [
+   "display_can_take_character_start_point"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1"
+    ],
+    "t": "สามารถอัพพาสซีฟจากจุดเริ่มต้นของ Warrior",
+    "h": []
+   },
+   {
+    "c": [
+     "2"
+    ],
+    "t": "สามารถอัพพาสซีฟจากจุดเริ่มต้นของ Ranger",
+    "h": []
+   },
+   {
+    "c": [
+     "3"
+    ],
+    "t": "สามารถอัพพาสซีฟจากจุดเริ่มต้นของ Sorceress",
+    "h": []
+   },
+   {
+    "c": [
+     "4"
+    ],
+    "t": "สามารถอัพพาสซีฟจากจุดเริ่มต้นของ Mercenary",
+    "h": []
+   },
+   {
+    "c": [
+     "5"
+    ],
+    "t": "สามารถอัพพาสซีฟจากจุดเริ่มต้นของ Templar",
+    "h": []
+   },
+   {
+    "c": [
+     "6"
+    ],
+    "t": "สามารถอัพพาสซีฟจากจุดเริ่มต้นของ Shadow",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
    "non_persistent_area_fire_skills_are_detonators"
   ],
   "rows": [
@@ -117533,6 +117841,48 @@
      "#"
     ],
     "t": "คุณสามารถสวมใส่ [Focus|โฟกัส] ได้ขณะที่สวมใส่ [Staff|ไม้พลอง]",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
+   "can_only_spawn_blue_flame_of_chayula_remnants"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "[FlamesOfChayula|เพลิงแห่งชายูล่า]ทั้งหมดที่ปรากฏจากคุณเป็น เพลิง[BlueFlamesOfChayula|สีฟ้า]",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
+   "can_only_spawn_purple_flame_of_chayula_remnants"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "[FlamesOfChayula|เพลิงแห่งชายูล่า]ทั้งหมดที่ปรากฏจากคุณเป็น เพลิง[PurpleFlamesOfChayula|สีม่วง]",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
+   "can_only_spawn_red_flame_of_chayula_remnants"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "[FlamesOfChayula|เพลิงแห่งชายูล่า]ทั้งหมดที่ปรากฏจากคุณเป็น เพลิง[RedFlamesOfChayula|สีแดง]",
     "h": []
    }
   ]
