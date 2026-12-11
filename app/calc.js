@@ -1656,6 +1656,7 @@ export function skill(g, b, treeGear) {
     const perMin = st[`base_${t}_damage_to_deal_per_minute`];
     if (perMin) out.dot[t] = perMin / 60 * scale(t, true);
   }
+  out.addK = Object.fromEntries(DMG.map(t => [t, mult * scale(t)]));   // what a hit of the skill makes of its base damage of a type (the scene's added base damage: Jagged Edge's shards)
   // Ignite of a hit with fire damage: GameConstants' share of it per second, for its base duration. note: no
   // ignite magnitude or duration modifiers yet (none on the build it was checked with, 163-354.4/s as the game)
   const igFrom = blackflame ? out.hits.chaos : out.hits.fire;
