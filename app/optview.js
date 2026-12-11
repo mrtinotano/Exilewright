@@ -477,7 +477,7 @@ export function initOpt(el, ctx) {
     veil.say(t('Picking a class, a skill and a weapon…'));
     const dps = (z, g) => rate('dps', z, g) || 0, list = shuffled(SKILLS);
     let first = null;
-    for (const x of list) { const arms = armsFor(x.name); if (!arms) continue; b.items = arms; if (dps(b, gemOf(x.name)) > 0) { first = gemOf(x.name); break; } }
+    for (const x of list) { const arms = armsFor(x.name); if (!arms) continue; b.items = arms; const g = gemOf(x.name); if (dps(b, g) > 0) { first = g; break; } }
     if (!first) return null;
     const goal = { key: 'mix', sub: '' }, sum0 = ctx.sumOf(b);
     if (!(val(goal, b, sum0, first) > 0)) return null;

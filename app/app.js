@@ -961,7 +961,7 @@ function preview(id, b = B()) {
 function ascRandom(b) {
   for (;;) {
     const left = TOTAL.asc - ascPaid(b), cost = id => preview(id, b).filter(n => !N[n].option).length;
-    const can = (ASC[b.asc] || []).filter(id => N[id].type === 'notable' && !N[id].option && !b.ascNodes.includes(id) && cost(id) > 0 && cost(id) <= left);
+    const can = (ASC[b.asc] || []).filter(id => N[id].type === 'notable' && !N[id].option && !b.ascNodes.includes(id) && (c => c > 0 && c <= left)(cost(id)));
     if (!can.length) return b;
     toggle(b, can[Math.floor(Math.random() * can.length)]);
   }
@@ -1662,7 +1662,7 @@ useGeo(geo);
 const renderOpt = initOpt($('opt'), { build: B, id: () => cur, rev: () => rev, sumOf, snap, tree, N, rootOf: b => classRoot(b.asc), splitRoots, jewels: optJewels, total: TOTAL.tree, sockets: b => [...sockOn(b)].filter(isSock), setNodes, showOnTree,
   change: fn => { fn(B()); save(); renderSide(); drawTree(); },
   // Surprise me!: a new build (the ascendancies with a tree of their own), saved and opened as an imported one is
-  blank, ascs: ascs.filter(a => ascStart(a.name)), add: b => addBuild(b), ascRandom });
+  blank, ascs: ascs.filter(a => ascStart(a.name)), add: addBuild, ascRandom });
 const lootEl = document.createElement('section');   // the equipment comparison: a section of Settings
 const renderLoot = initLoot(lootEl, { build: B, id: () => cur, sumOf, snap,
   sockets });
