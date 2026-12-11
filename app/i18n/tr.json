@@ -1083,5 +1083,11 @@
  "Squire": "Yaver",
  "Your Squire's gear (Summon Squire). Weapon: any non-Talisman melee martial weapon.": "Yaverinin ekipmanı (Yaver Çağırma). Silah: Talisman olmayan herhangi bir yakın dövüş savaş silahı.",
  "Cannot Attack with thrown weapon until recalled": "Fırlatılan silah geri çağrılana kadar onunla saldırı yapılamaz",
- "Redblade-Forged": "Erimiş Olan'ın Demirhanesi"
+ "Redblade-Forged": "Erimiş Olan'ın Demirhanesi",
+ "Surprise me!": "Beni şaşırt!",
+ "Picking a class, a skill and a weapon…": "Bir sınıf, bir yetenek ve bir silah seçiliyor…",
+ "Picking the supports and the gear…": "Destekler ve ekipman seçiliyor…",
+ "«{0}» is saved and open: try it in the planner and the simulator.": "«{0}» kaydedildi ve açıldı: planlayıcıda ve simülatörde deneyin.",
+ "No build that works came out: try again.": "Çalışan bir yapılandırma çıkmadı: yeniden deneyin.",
+ "Creates a whole new build by itself, at random, from the game's data: a class and ascendancy with its points on notables, a skill gem that deals damage with a weapon it can be used with, a second skill that weapon can use, supports that fit each skill and raise its damage within the support capacity, the passive tree that raises the skill's damage and toughness the most (as Find the best path, from the class start), and in every slot one of the highest bases the character can wear, without modifiers. It is saved as a new build and opened: your other builds do not change.": "Oyunun verilerinden kendi başına, rastgele, yepyeni bir yapılandırma oluşturur: puanları önemli pasiflerde olan bir sınıf ve Yükseliş, kullanılabildiği bir silahla hasar veren bir yetenek taşı, o silahın kullanabildiği ikinci bir yetenek, her yeteneğe uyan ve destek kapasitesi dahilinde hasarını artıran destekler, yeteneğin hasarını ve sağlamlığını en çok artıran pasif ağacı (En iyi yolu bul gibi, sınıf başlangıcından) ve her yuvada karakterin giyebileceği en yüksek taban eşyalardan biri, değiştiriciler olmadan. Yeni bir yapılandırma olarak kaydedilir ve açılır: diğer yapılandırmaların değişmez."
 }

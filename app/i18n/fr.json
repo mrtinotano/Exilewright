@@ -1083,5 +1083,11 @@
  "Squire": "Écuyer",
  "Your Squire's gear (Summon Squire). Weapon: any non-Talisman melee martial weapon.": "L'équipement de votre Écuyer (Summon Squire). Arme : n'importe quelle Arme martiale de Mêlée sauf Talisman.",
  "Cannot Attack with thrown weapon until recalled": "Impossible d'attaquer avec l'arme lancée tant qu'elle n'a pas été rappelée",
- "Redblade-Forged": "Redblade-Forged"
+ "Redblade-Forged": "Redblade-Forged",
+ "Surprise me!": "Surprenez-moi !",
+ "Picking a class, a skill and a weapon…": "Choix d'une classe, d'une aptitude et d'une arme…",
+ "Picking the supports and the gear…": "Choix des soutiens et de l'équipement…",
+ "«{0}» is saved and open: try it in the planner and the simulator.": "« {0} » est enregistré et ouvert : essayez-le dans le planificateur et le simulateur.",
+ "No build that works came out: try again.": "Aucun build qui fonctionne n'est sorti : réessayez.",
+ "Creates a whole new build by itself, at random, from the game's data: a class and ascendancy with its points on notables, a skill gem that deals damage with a weapon it can be used with, a second skill that weapon can use, supports that fit each skill and raise its damage within the support capacity, the passive tree that raises the skill's damage and toughness the most (as Find the best path, from the class start), and in every slot one of the highest bases the character can wear, without modifiers. It is saved as a new build and opened: your other builds do not change.": "Crée tout seul un build complet, au hasard, à partir des données du jeu : une classe et une ascendance avec ses points sur des talents éminents, une gemme d'aptitude qui inflige des dégâts avec une arme avec laquelle elle peut être utilisée, une deuxième aptitude que cette arme peut utiliser, des soutiens qui conviennent à chaque aptitude et augmentent ses dégâts dans la limite de la capacité de soutiens, l'arbre des talents passifs qui augmente le plus les dégâts et la robustesse de l'aptitude (comme Trouver le meilleur chemin, depuis le départ de la classe) et, dans chaque emplacement, l'une des bases les plus hautes que le personnage peut porter, sans modificateurs. Il est enregistré comme un nouveau build et ouvert : vos autres builds ne changent pas."
 }

@@ -1083,5 +1083,11 @@
  "Squire": "侍從",
  "Your Squire's gear (Summon Squire). Weapon: any non-Talisman melee martial weapon.": "你的侍從的裝備（召喚侍從）。武器：任意非魔符的近戰軍用武器。",
  "Cannot Attack with thrown weapon until recalled": "在召回前，無法使用投擲武器進行攻擊",
- "Redblade-Forged": "紅刃鍛造"
+ "Redblade-Forged": "紅刃鍛造",
+ "Surprise me!": "給我驚喜！",
+ "Picking a class, a skill and a weapon…": "正在選擇職業、技能與武器…",
+ "Picking the supports and the gear…": "正在選擇輔助與裝備…",
+ "«{0}» is saved and open: try it in the planner and the simulator.": "「{0}」已儲存並開啟：在規劃器與模擬器中試試看。",
+ "No build that works came out: try again.": "沒有產生可用的配置：請再試一次。",
+ "Creates a whole new build by itself, at random, from the game's data: a class and ascendancy with its points on notables, a skill gem that deals damage with a weapon it can be used with, a second skill that weapon can use, supports that fit each skill and raise its damage within the support capacity, the passive tree that raises the skill's damage and toughness the most (as Find the best path, from the class start), and in every slot one of the highest bases the character can wear, without modifiers. It is saved as a new build and opened: your other builds do not change.": "依遊戲資料自動隨機建立一整個新配置：職業與昇華（點數點在重要天賦上）、能以可使用的武器造成傷害的技能寶石、該武器能使用的第二個技能、適合各技能並在輔助寶石容量內提高其傷害的輔助、最能提高技能傷害與坦度的天賦樹（如同尋找最佳路徑，從職業起點開始），以及每個欄位中角色能穿戴的最高基底之一，不含詞綴。它會儲存為新配置並開啟：你的其他配置不會改變。"
 }

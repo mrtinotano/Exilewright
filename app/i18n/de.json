@@ -1083,5 +1083,11 @@
  "Squire": "Knappe",
  "Your Squire's gear (Summon Squire). Weapon: any non-Talisman melee martial weapon.": "Die Ausrüstung Eures Knappen (Knappen beschwören). Waffe: beliebige Nicht-Talisman Nahkampf-Kampfwaffe.",
  "Cannot Attack with thrown weapon until recalled": "Kann mit geworfener Waffe nicht angreifen, bis sie zurückgerufen wurde",
- "Redblade-Forged": "Rotklingengeschmiedet"
+ "Redblade-Forged": "Rotklingengeschmiedet",
+ "Surprise me!": "Überrasch mich!",
+ "Picking a class, a skill and a weapon…": "Wähle eine Klasse, eine Fertigkeit und eine Waffe…",
+ "Picking the supports and the gear…": "Wähle die Unterstützungen und die Ausrüstung…",
+ "«{0}» is saved and open: try it in the planner and the simulator.": "„{0}“ ist gespeichert und geöffnet: probiere ihn im Planer und im Simulator aus.",
+ "No build that works came out: try again.": "Es ist kein funktionierender Build herausgekommen: versuche es noch einmal.",
+ "Creates a whole new build by itself, at random, from the game's data: a class and ascendancy with its points on notables, a skill gem that deals damage with a weapon it can be used with, a second skill that weapon can use, supports that fit each skill and raise its damage within the support capacity, the passive tree that raises the skill's damage and toughness the most (as Find the best path, from the class start), and in every slot one of the highest bases the character can wear, without modifiers. It is saved as a new build and opened: your other builds do not change.": "Erstellt von selbst einen ganzen neuen Build, zufällig, aus den Daten des Spiels: eine Klasse und Aszendenz mit ihren Punkten auf Bemerkenswerten, eine Fertigkeitsgemme, die mit einer Waffe Schaden verursacht, mit der sie benutzt werden kann, eine zweite Fertigkeit, die diese Waffe benutzen kann, Unterstützungen, die zu jeder Fertigkeit passen und ihren Schaden innerhalb der Unterstützungskapazität erhöhen, den Passivbaum, der Schaden und Zähigkeit der Fertigkeit am meisten erhöht (wie Besten Pfad finden, vom Klassenstart aus), und in jedem Platz eine der höchsten Basen, die der Charakter tragen kann, ohne Modifikatoren. Er wird als neuer Build gespeichert und geöffnet: deine anderen Builds ändern sich nicht."
 }

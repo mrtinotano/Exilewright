@@ -7,8 +7,8 @@ import { t, esc, tn, fmt } from './i18n.js';
 import { OBJECTIVES, score, whyNot, optimizeTree, bestSupports, windowGoals } from './optimize.js';
 import { GEM, colour, supportText, tabName } from './skills.js';
 import { SK } from './skilldata.js';
-import { usedBy, skill, subsOf, dealt, character, requiredLevel } from './calc.js';
-import { SLOTS, classOf, slotClasses, slotOpen, flaskOf, flaskLabel, wear, priceLines, affixLines, uniqueLines, modsOf, unmet, radiusOf, newItem, uniqueName, pickSkill, itemImg, JEWEL_UNIQUES } from './items.js';
+import { usedBy, skill, subsOf, dealt, character, requiredLevel, attributes, typeSets, metaAdds, fitsGem } from './calc.js';
+import { SLOTS, classOf, slotClasses, slotOpen, flaskOf, flaskLabel, wear, priceLines, affixLines, uniqueLines, modsOf, unmet, radiusOf, newItem, uniqueName, pickSkill, itemImg, JEWEL_UNIQUES, basesFor, baseOf, isShield, offhandFits } from './items.js';
 import { diff, impactHtml, impactList } from './impact.js';
 import { stored, put, ask } from './settings.js';
 import { CATEGORY, SEARCH_SLOTS, STATUS, CURRENCY, MONEY, wanted, withIds, findGear, findLike, findBetter, leagues, weighted, siteQuery, listingQuery } from './trade.js';
@@ -431,6 +431,93 @@ export function initOpt(el, ctx) {
       ${busy ? `<p class="optrun"><span id="optBusy">${esc(busy.text)}</span></p>` : hit ? found(b, g, sel, hit) : ''}</section>`;
   }
 
+  // ---------- Surprise me!: a whole new build picked at random from the game's data, that works: a class and ascendancy
+  // (its points on notables at random), a skill gem the player can cut that deals damage with a weapon it can be used
+  // with, the tree the passive tree search finds for its damage and toughness (Balanced) from the class start, supports
+  // that fit it and raise its damage (at random among them, within the support capacity), a second skill the same
+  // weapon can use, and in every slot one of the highest bases the character can wear, without modifiers (no roll is
+  // made up). Saved as a new build and opened (ctx.add); the others are not touched
+  const LEVEL = 100;
+  const pick = L => L[Math.floor(Math.random() * L.length)];
+  const shuffled = L => L.map(x => [Math.random(), x]).sort((p, q) => p[0] - q[0]).map(x => x[1]);
+  const CASTER = ['Wands', 'Staves', 'Sceptres'];   // a skill with no weapon of its own (a spell, a minion): what a caster holds
+  const canWear = (x, A) => !A || Object.entries(x.req || {}).every(([k, n]) => n <= (A[k] || 0));
+  const wearable = (slot, A) => basesFor(slot).filter(x => x.level <= LEVEL && canWear(x, A));
+  // one of the bases of the highest level in L (any kind of the same tier: armour, evasion, energy shield...)
+  const topOf = L => { const m = Math.max(...L.map(x => x.level)); return pick(L.filter(x => x.level >= m - 10)); };
+  const ofClass = L => { const c = pick([...new Set(L.map(x => x.class))]); return topOf(L.filter(x => x.class === c)); };
+  // the weapon and off hand a skill is used with (ActiveSkills.WeaponRequirements, calc.js skill), or null: one whose
+  // weapons have no base in the game's trade list
+  function armsFor(name) {
+    const W = SK.skills[name]?.weapons?.length ? SK.skills[name].weapons : CASTER, all = wearable('weapon'), offs = wearable('offhand').filter(x => !x.weapon);
+    const own = all.filter(x => W.includes(x.class)), shields = offs.filter(x => W.includes(x.class) && isShield(x.class));
+    const w = own.length ? ofClass(own) : shields.length ? topOf(all.filter(x => x.tags.includes('onehand') && x.tags.includes('weapon'))) : null;
+    if (!w) return W.includes('') ? {} : null;   // used unarmed
+    const it = newItem(w.name), fits = (own.length ? offs : shields).filter(x => offhandFits(it, { base: x.name }));
+    return { weapon: it, ...fits.length && { offhand: newItem(ofClass(fits).name) } };
+  }
+  const SKILLS = Object.values(GEM).filter(x => x.kind === 'active' && x.source === 'gem_cutting' && !x.nodes && !x.tags?.includes('meta') && !(x.types || []).some(y => y === 'Persistent' || y === 'InbuiltTrigger'));
+  const gemOf = name => ({ name, level: 20, meta: '', supports: [], sockets: SK.max_support_sockets || 5 });
+  // supports for g in build z: at random among those that fit it and raise its damage, one of each family, within the
+  // capacity the attributes give (optimize.js bestSupports: its supports one by one, and the capacity the other skills leave)
+  async function randomSupports(z, g, me) {
+    const sum = ctx.sumOf(z), r = await bestSupports({ b: z, g, sum, rate: x => rate('dps', z, x, sum), sockets: 1, stop: () => me.stop, tick: breath });
+    if (r.error) return;
+    const types = typeSets(g.name, metaAdds(z, g)), names = [], fam = new Set(z.gems.flatMap(o => o === g ? [] : o.supports.flatMap(n => [n, ...GEM[n]?.family || []])));   // a support (and its family) in one skill only
+    for (const { name } of shuffled(r.singles)) {
+      const s = GEM[name], c = colour(s), now = [...names, name], more = n => now.flatMap(m => m === n ? [] : GEM[m].adds || []);   // a support may change the skill's types for the others
+      if (names.length >= g.sockets || fam.has(name) || s.family.some(f => fam.has(f)) || r.cap && c && r.cap[c] < 1) continue;
+      if (!now.every(n => fitsGem(GEM[n], types.map(T => new Set([...T, ...more(n)]))))) continue;
+      names.push(name); s.family.forEach(f => fam.add(f)); if (r.cap && c) r.cap[c]--;
+    }
+    g.supports = names; g.sockets = Math.max(2, names.length);
+  }
+  async function surprise(me, veil) {
+    const asc = pick(ctx.ascs), b = ctx.ascRandom({ ...ctx.blank(), asc: asc.name, level: LEVEL, items: {} });
+    veil.say(t('Picking a class, a skill and a weapon…'));
+    const dps = (z, g) => rate('dps', z, g) || 0, list = shuffled(SKILLS);
+    let first = null;
+    for (const x of list) { const arms = armsFor(x.name); if (!arms) continue; b.items = arms; if (dps(b, gemOf(x.name)) > 0) { first = gemOf(x.name); break; } }
+    if (!first) return null;
+    const goal = { key: 'mix', sub: '' }, sum0 = ctx.sumOf(b);
+    if (!(val(goal, b, sum0, first) > 0)) return null;
+    await breath();
+    const r = await optimizeTree({ tree: ctx.tree, b, base: sum0, root: ctx.rootOf(b), f: s => val(goal, b, s, first), points: ctx.total, pref: colour(GEM[first.name]) || 'str', stop: () => me.stop,
+      tick: p => { veil.say(t('{0} of {1} points placed…', p.spent, ctx.total)); return breath(); } });
+    if (me.stop) return null;
+    const z = withPath(b, r, false); z.level = LEVEL;
+    veil.say(t('Picking the supports and the gear…'));
+    // the gear the attributes the tree gives can wear: a weapon too heavy for them, the best of its kind they can hold
+    const A = attributes(ctx.sumOf(z), z.asc), dress = (slot, L) => { const x = L.length && topOf(L); if (x) z.items[slot] = newItem(x.name); else delete z.items[slot]; };
+    for (const s of ['weapon', 'offhand']) { const x = baseOf(z.items[s]); if (x && !canWear(x, A)) dress(s, wearable(s, A).filter(y => y.class === x.class)); }
+    for (const s of ['helmet', 'body', 'gloves', 'boots']) dress(s, wearable(s, A));
+    for (const s of ['amulet', 'ring1', 'ring2', 'belt']) z.items[s] = newItem(pick(wearable(s)).name);
+    for (const s of ['flask1', 'flask2']) dress(s, wearable(s));
+    if (!(dps(z, first) > 0)) return null;
+    // a second skill the same weapons can use, that deals damage too
+    const second = list.filter(x => x.name !== first.name).map(x => gemOf(x.name)).slice(0, 60).find(g => dps(z, g) > 0);
+    z.gems = [first, ...second ? [second] : []];
+    for (const g of z.gems) { await randomSupports(z, g, me); if (me.stop) return null; }
+    z.name = `${tn(GEM[first.name])} · ${tn(asc)}`;
+    return z;
+  }
+  async function runSurprise() {
+    const me = { stop: false }, veil = veilOf(me, t('This can take several minutes.'));
+    let z = null;
+    try {
+      await new Promise(r => setTimeout(r, 30));   // the veil gets on screen first
+      for (let i = 0; i < 5 && !z && !me.stop; i++) z = await surprise(me, veil);
+    } finally { veil.remove(); }
+    if (me.stop) return;
+    if (z) { ctx.add(z); render(); }   // the new build on screen (render forgets what was said for the other one)
+    msg.surprise = z ? t('«{0}» is saved and open: try it in the planner and the simulator.', z.name) : t('No build that works came out: try again.');
+    render();
+  }
+  const surpriseCard = () => `<section><h3>${t('Surprise me!')}</h3>
+    <p class="note">${t('Creates a whole new build by itself, at random, from the game\'s data: a class and ascendancy with its points on notables, a skill gem that deals damage with a weapon it can be used with, a second skill that weapon can use, supports that fit each skill and raise its damage within the support capacity, the passive tree that raises the skill\'s damage and toughness the most (as Find the best path, from the class start), and in every slot one of the highest bases the character can wear, without modifiers. It is saved as a new build and opened: your other builds do not change.')}</p>
+    <div class="optrow"><button class="optgo" data-do="surprise">${t('Surprise me!')}</button></div>
+    ${msg.surprise ? `<p class="optmsg">${esc(msg.surprise)}</p>` : ''}</section>`;
+
   // ---------- the searches stay apart: a change of the build keeps each result it does not undo, worked out again for the
   // build as it is now (supports applied: the tree's path stays; a path applied: the supports found stay)
   const treeOf = b => JSON.stringify([b.asc, b.nodes, b.set1, b.set2, b.attrs, b.ascNodes]);
@@ -469,7 +556,7 @@ export function initOpt(el, ctx) {
       ${kindsOf(b, sum, g).length ? `<div class="optrow">${chk('charges', S.charges, t('Count the charges the skill consumes as the most you can hold'), t('Unticked: as many as the Conditions of the Skills tab say.'))}</div>${chargesNote(b, g, sum)}` : ''}
       ${Object.keys(NOTES).filter(k => keys.has(k)).map(k => `<p class="note">${t(NOTES[k])}</p>`).join('')}
       ${gs.length > 1 ? `<p class="note">${t('Several objectives: each counts as its change against the build it starts from, all weighted the same (the geometric mean of the changes), so +10% of one is worth as much as +10% of another.')}</p>` : ''}</section>
-      ${treeCard(b, g, why)}${supCard(b, g, sum)}${gearCard(b, gearGem(b))}</div>`;
+      ${treeCard(b, g, why)}${supCard(b, g, sum)}${gearCard(b, gearGem(b))}${surpriseCard()}</div>`;
     el.scrollTop = top;
   }
   el.oninput = e => {   // the search over the list of modifiers: only those with its words
@@ -504,6 +591,7 @@ export function initOpt(el, ctx) {
     if (what === 'sup') return runSup();
     if (what === 'gear') return runGear();
     if (what === 'like') return runLike();
+    if (what === 'surprise') return runSurprise();
     const gs = gearSel(b), ls = gs.slot;
     if (what === 'likeOpen') { likeOpen = !likeOpen; render(); el.querySelector('[data-likefind]')?.focus(); return; }
     if (what === 'addlike') { const o = pickable(b, gs).find(o => String(lk(o)) === btn.dataset.k); likeOpen = false; if (o) { likeOf(ls).push({ hash: o.hash, en: o.en, text: o.text, value: 0 }); keep(); } return render(); }

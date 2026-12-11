@@ -957,6 +957,15 @@ function preview(id, b = B()) {
   if (id !== have[0] && !p.length) return [];
   return [...(b.nodes.length ? [] : have), ...p];
 }
+// the ascendancy points of b on its notables picked at random, each with the way to it (the Optimizer's Surprise me!)
+function ascRandom(b) {
+  for (;;) {
+    const left = TOTAL.asc - ascPaid(b), cost = id => preview(id, b).filter(n => !N[n].option).length;
+    const can = (ASC[b.asc] || []).filter(id => N[id].type === 'notable' && !N[id].option && !b.ascNodes.includes(id) && cost(id) > 0 && cost(id) <= left);
+    if (!can.length) return b;
+    toggle(b, can[Math.floor(Math.random() * can.length)]);
+  }
+}
 // the passives another unlocked go with it (the Oracle's own, with The Unseen Path); had: what was allocated before
 function relock(b, had) {
   for (;;) {
@@ -1651,7 +1660,9 @@ const renderItems = initItems($('items'), B, () => { keepSplit(); save(); render
 const renderSkills = initSkills($('skills'), $('skillPanel'), B, () => { save(); renderSide(); }, treeSum, addGem, geo, () => builds[vsId] && vsId !== cur && { b: builds[vsId], sum: sumOf(builds[vsId]) });
 useGeo(geo);
 const renderOpt = initOpt($('opt'), { build: B, id: () => cur, rev: () => rev, sumOf, snap, tree, N, rootOf: b => classRoot(b.asc), splitRoots, jewels: optJewels, total: TOTAL.tree, sockets: b => [...sockOn(b)].filter(isSock), setNodes, showOnTree,
-  change: fn => { fn(B()); save(); renderSide(); drawTree(); } });
+  change: fn => { fn(B()); save(); renderSide(); drawTree(); },
+  // Surprise me!: a new build (the ascendancies with a tree of their own), saved and opened as an imported one is
+  blank, ascs: ascs.filter(a => ascStart(a.name)), add: b => addBuild(b), ascRandom });
 const lootEl = document.createElement('section');   // the equipment comparison: a section of Settings
 const renderLoot = initLoot(lootEl, { build: B, id: () => cur, sumOf, snap,
   sockets });

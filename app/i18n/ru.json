@@ -1083,5 +1083,11 @@
  "Squire": "Оруженосец",
  "Your Squire's gear (Summon Squire). Weapon: any non-Talisman melee martial weapon.": "Снаряжение вашего оруженосца (Призыв оруженосца). Оружие: любое боевое оружие ближнего боя, кроме талисманов.",
  "Cannot Attack with thrown weapon until recalled": "Нельзя атаковать брошенным оружием до его возврата",
- "Redblade-Forged": "Redblade-Forged"
+ "Redblade-Forged": "Redblade-Forged",
+ "Surprise me!": "Удиви меня!",
+ "Picking a class, a skill and a weapon…": "Выбираем класс, умение и оружие…",
+ "Picking the supports and the gear…": "Выбираем поддержки и снаряжение…",
+ "«{0}» is saved and open: try it in the planner and the simulator.": "«{0}» сохранён и открыт: попробуйте его в планировщике и в симуляторе.",
+ "No build that works came out: try again.": "Не получилось ни одного рабочего билда: попробуйте ещё раз.",
+ "Creates a whole new build by itself, at random, from the game's data: a class and ascendancy with its points on notables, a skill gem that deals damage with a weapon it can be used with, a second skill that weapon can use, supports that fit each skill and raise its damage within the support capacity, the passive tree that raises the skill's damage and toughness the most (as Find the best path, from the class start), and in every slot one of the highest bases the character can wear, without modifiers. It is saved as a new build and opened: your other builds do not change.": "Сам создаёт целый новый билд, наугад, по данным игры: класс и восхождение с очками на значимых умениях, камень умения, наносящий урон оружием, с которым его можно использовать, второе умение, которое может использовать это оружие, поддержки, подходящие к каждому умению и повышающие его урон в пределах вместимости поддержек, дерево пассивных умений, которое сильнее всего повышает урон и живучесть умения (как Найти лучший путь, от старта класса), и в каждой ячейке одну из самых высоких основ, которые может носить персонаж, без свойств. Он сохраняется как новый билд и открывается: другие ваши билды не меняются."
 }

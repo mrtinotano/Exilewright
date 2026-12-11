@@ -1083,5 +1083,11 @@
  "Squire": "종자",
  "Your Squire's gear (Summon Squire). Weapon: any non-Talisman melee martial weapon.": "종자의 장비 (종자 소환). 무기: 아무 비-부적 근접 무도 무기.",
  "Cannot Attack with thrown weapon until recalled": "소환할 때까지 투척 무기록 공격 불가",
- "Redblade-Forged": "적검단 벼림"
+ "Redblade-Forged": "적검단 벼림",
+ "Surprise me!": "놀라게 해 줘!",
+ "Picking a class, a skill and a weapon…": "직업, 스킬, 무기를 고르는 중…",
+ "Picking the supports and the gear…": "보조 젬과 장비를 고르는 중…",
+ "«{0}» is saved and open: try it in the planner and the simulator.": "«{0}» 저장하고 열었습니다: 플래너와 시뮬레이터에서 써 보세요.",
+ "No build that works came out: try again.": "작동하는 빌드가 나오지 않았습니다: 다시 시도하세요.",
+ "Creates a whole new build by itself, at random, from the game's data: a class and ascendancy with its points on notables, a skill gem that deals damage with a weapon it can be used with, a second skill that weapon can use, supports that fit each skill and raise its damage within the support capacity, the passive tree that raises the skill's damage and toughness the most (as Find the best path, from the class start), and in every slot one of the highest bases the character can wear, without modifiers. It is saved as a new build and opened: your other builds do not change.": "게임 데이터에서 무작위로 새 빌드 전체를 스스로 만듭니다: 주요 패시브에 포인트를 찍은 직업과 전직, 사용할 수 있는 무기로 피해를 주는 스킬 젬, 그 무기로 쓸 수 있는 두 번째 스킬, 각 스킬에 맞고 보조 젬 수용량 내에서 피해를 올리는 보조 젬, 스킬의 피해와 생존력을 가장 많이 올리는 패시브 트리 (최적 경로 찾기처럼, 직업 시작 지점부터), 그리고 각 슬롯에는 캐릭터가 착용할 수 있는 가장 높은 베이스 중 하나를 속성 없이. 새 빌드로 저장하고 엽니다: 다른 빌드는 바뀌지 않습니다."
 }

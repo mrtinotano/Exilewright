@@ -1083,5 +1083,11 @@
  "Squire": "従者",
  "Your Squire's gear (Summon Squire). Weapon: any non-Talisman melee martial weapon.": "あなたの従者の装備 (従者召喚)。武器: タリスマン以外のいずれかの近接マーシャル武器。",
  "Cannot Attack with thrown weapon until recalled": "呼び戻すまで投げた武器でアタックできない",
- "Redblade-Forged": "レッドブレードの鍛造"
+ "Redblade-Forged": "レッドブレードの鍛造",
+ "Surprise me!": "おまかせ！",
+ "Picking a class, a skill and a weapon…": "クラス、スキル、武器を選んでいます…",
+ "Picking the supports and the gear…": "サポートと装備を選んでいます…",
+ "«{0}» is saved and open: try it in the planner and the simulator.": "「{0}」を保存して開きました：プランナーとシミュレーターで試してください。",
+ "No build that works came out: try again.": "動くビルドが出ませんでした：もう一度お試しください。",
+ "Creates a whole new build by itself, at random, from the game's data: a class and ascendancy with its points on notables, a skill gem that deals damage with a weapon it can be used with, a second skill that weapon can use, supports that fit each skill and raise its damage within the support capacity, the passive tree that raises the skill's damage and toughness the most (as Find the best path, from the class start), and in every slot one of the highest bases the character can wear, without modifiers. It is saved as a new build and opened: your other builds do not change.": "ゲームのデータから、ランダムに新しいビルドを丸ごと自動で作ります：アセンダンシーのポイントをノータブルに振ったクラスとアセンダンシー、使える武器でダメージを与えるスキルジェム、その武器で使える2つ目のスキル、各スキルに合いサポートジェム枠の範囲内でダメージを上げるサポート、スキルのダメージと耐久力を最も上げるパッシブツリー (最適なルートを探すと同じく、クラスの開始地点から)、そして各スロットにはキャラクターが装備できる最も高いベースの1つをモッドなしで。新しいビルドとして保存して開きます：ほかのビルドは変わりません。"
 }

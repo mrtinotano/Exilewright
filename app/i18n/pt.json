@@ -1083,5 +1083,11 @@
  "Squire": "Escudeiro",
  "Your Squire's gear (Summon Squire). Weapon: any non-Talisman melee martial weapon.": "O equipamento do seu Escudeiro (Invocar Escudeiro). Arma: qualquer Arma Marcial Corpo a Corpo não Talismã.",
  "Cannot Attack with thrown weapon until recalled": "Não é possível atacar com a arma arremessada até pegá-la de volta",
- "Redblade-Forged": "Forjado por Lâmina Vermelha"
+ "Redblade-Forged": "Forjado por Lâmina Vermelha",
+ "Surprise me!": "Surpreenda-me!",
+ "Picking a class, a skill and a weapon…": "Escolhendo uma classe, uma habilidade e uma arma…",
+ "Picking the supports and the gear…": "Escolhendo os reforços e o equipamento…",
+ "«{0}» is saved and open: try it in the planner and the simulator.": "«{0}» foi salva e está aberta: experimente-a no planejador e no simulador.",
+ "No build that works came out: try again.": "Não saiu nenhuma build que funcione: tente outra vez.",
+ "Creates a whole new build by itself, at random, from the game's data: a class and ascendancy with its points on notables, a skill gem that deals damage with a weapon it can be used with, a second skill that weapon can use, supports that fit each skill and raise its damage within the support capacity, the passive tree that raises the skill's damage and toughness the most (as Find the best path, from the class start), and in every slot one of the highest bases the character can wear, without modifiers. It is saved as a new build and opened: your other builds do not change.": "Cria sozinha uma build nova inteira, ao acaso, com os dados do jogo: uma classe e uma ascensão com seus pontos em notáveis, uma gema de habilidade que causa dano com uma arma com a qual pode ser usada, uma segunda habilidade que essa arma pode usar, reforços que servem em cada habilidade e aumentam seu dano dentro da capacidade de reforço, a árvore passiva que mais aumenta o dano e a robustez da habilidade (como Encontrar o melhor caminho, a partir do início da classe) e, em cada espaço, uma das bases mais altas que o personagem pode usar, sem modificadores. É salva como uma build nova e aberta: suas outras builds não mudam."
 }

@@ -742,7 +742,8 @@ export function known(it) {
     console.assert(Object.keys(one).length && Object.keys(one).every(k => two[k] === 2 * one[k] && !(k in tt)) && tt.base_life_gain_per_target > 0 && !w({ helmet: make('The Bringer of Rain'), body: make('Iron Cuirass') }).body && w({ ring1: r }).ring1 === r,
       "Kalandra's Touch, Thief's Torment, The Bringer of Rain", one, two, tt); }
   if (fb) console.assert(R['attack_area_of_effect_+%'] === 7 && !R.additional_strength && R.local_hand_wraps_evasion_rating_per_2_levels > 0 && local({ ...rare, fists: 10 }).evasion === R.local_hand_wraps_evasion_rating_per_2_levels * 5, 'Fists of Stone: the modifiers of a rare', R); }
-export const slotClasses = slot => [...new Set(D.bases.filter(b => b.slots.includes(slotType(slot))).map(b => b.class))];
+export const basesFor = slot => D.bases.filter(b => b.slots.includes(slotType(slot)));   // every base a slot can hold (the Optimizer's Surprise me!)
+export const slotClasses = slot =>[...new Set(D.bases.filter(b => b.slots.includes(slotType(slot))).map(b => b.class))];
 // Which stat each number of a modifier's lines is: the one with that range, as shown (reduced: negated; per second:
 // stored per minute...). -> [{ hash, at: [{ k (index in stats), scale (shown / stored) } | null per number shown] }]
 const SHOWN_AS = [1, -1, 1 / 60, -1 / 60, 1 / 100, -1 / 100, 1 / 10, 1 / 1000], partsOf = new Map();
