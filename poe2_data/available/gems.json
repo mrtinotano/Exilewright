@@ -8519,7 +8519,10 @@
   "description_ko": "활성화된 동안 [LifeLeech|흡수]로 회복하는 생명력의 일정 비율과 동일한 피를 저장합니다. 이 스킬을 사용하면 저장된 피가 격렬하게 방출되며 짧은 시간 동안 주위 적들에게 피해를 줍니다.",
   "description_th": "ขณะที่สกิลนี้ทำงาน จะสะสมโลหิตเท่ากับสัดส่วนหนึ่งของพลังชีวิตที่คุณเติมจากการ[LifeLeech|ดูด] การใช้สกิลนี้จะขับโลหิตที่สะสมไว้ออกมาอย่างรุนแรง สร้างความเสียหายต่อศัตรูรอบตัวคุณเป็นเวลาสั้นๆ",
   "description_zh": "啟動時，將你透過[LifeLeech|偷取]恢復的生命按一定比例儲存為血液。使用此技能會劇烈噴出儲存的血液，在短時間內對你周圍的敵人造成傷害。",
-  "description_tr": "Aktifken [LifeLeech|sömürü] yoluyla geri kazandığın canın belirli bir yüzdesine eşit miktarda kan depolar. Bu yetenek kullanıldığında depolanan kan kuvvetli bir şekilde dışarı salınarak etrafındaki düşmanlara kısa süreliğine hasar verir."
+  "description_tr": "Aktifken [LifeLeech|sömürü] yoluyla geri kazandığın canın belirli bir yüzdesine eşit miktarda kan depolar. Bu yetenek kullanıldığında depolanan kan kuvvetli bir şekilde dışarı salınarak etrafındaki düşmanlara kısa süreliğine hasar verir.",
+  "nodes": [
+   "52703"
+  ]
  },
  {
   "name": "Feeding Frenzy I",
@@ -9653,7 +9656,10 @@
   "description_ko": "자신의 피를 전방 부채꼴 범위에 [Chain|연쇄] 피 촉수로 방출합니다. 촉수가 [Hit|명중]한 적은 [Physical|물리] 피해를 받고 [CorruptedBlood|타락한 피]에 걸립니다.",
   "description_th": "ขับเลือดของคุณออกมาเป็นสายโลหิตชอนไช[Chain|ชิ่ง]ออกมาเป็นทรงกรวยตรงหน้าคุณ สายโลหิตจะสร้างความเสียหาย [Physical|กายภาพ] และสร้างสถานะ[CorruptedBlood|โลหิตมลทิน]เมื่อ[Hit|ปะทะ]ศัตรู",
   "description_zh": "以[Chain|連鎖]血液觸手的形式噴射你的血液，攻擊前方錐形範圍內的敵人。被觸手[Hit|擊中]的敵人會受到[Physical|物理]傷害，並被施加[CorruptedBlood|腐化之血]。",
-  "description_tr": "Kendi kanını dışarı püskürterek önündeki koni alanda [Chain|zincirlenen] kan damarları salar. Damarların [Hit|vurduğu] düşmanlar [Physical|fiziksel] hasar alır ve [CorruptedBlood|bozulmuş kan] etkisine maruz kalır."
+  "description_tr": "Kendi kanını dışarı püskürterek önündeki koni alanda [Chain|zincirlenen] kan damarları salar. Damarların [Hit|vurduğu] düşmanlar [Physical|fiziksel] hasar alır ve [CorruptedBlood|bozulmuş kan] etkisine maruz kalır.",
+  "nodes": [
+   "26282"
+  ]
  },
  {
   "name": "Reap",
@@ -10925,7 +10931,10 @@
     "UsedByProxy",
     "SupportedByDemonMagus"
    ]
-  }
+  },
+  "nodes": [
+   "13174"
+  ]
  },
  {
   "name": "Lightning Spear",
@@ -24174,7 +24183,10 @@
   "description_ko": "적의 피를 마셔 생명력을 회복합니다. 활성화된 동안 플레이어가 적을 처치하면 일정 확률로 생명력 잔류물이 생성되고, 대상을 [Hit|명중]시키면 몇 초마다 생명력 [Remnant|잔류물]이 생성됩니다. 생명력 [Remnant|잔류물]을 획득하면 생명력을 얻으며, 이 생명력은 최대 생명력을 초과하여 [Overflow|넘칠] 수 있습니다.",
   "description_th": "ดื่มโลหิตศัตรูเพื่อเติมพลังชีวิตของคุณ ขณะที่สกิลนี้ทำงาน ศัตรูที่คุณสังหารมีโอกาสเรียก[Remnant|หยาด]ชีวิตขึ้นมา และการ[Hit|ปะทะ]ต่อเป้าหมายจะสร้าง[Remnant|หยาด]ชีวิตขึ้นมาเป็นระยะ\r\nการเก็บ[Remnant|หยาด]ชีวิตทำให้คุณได้รับพลังชีวิตที่สามารถ[Overflow|เอ่อล้น]เกินพลังชีวิตสูงสุดได้",
   "description_zh": "飲下敵人的鮮血以恢復你的生命。啟動期間，你擊殺的敵人有機率生成生命[Remnant|痕跡]，並且每隔數秒[Hit|擊中]目標時會生成一個生命[Remnant|痕跡]。拾取生命[Remnant|痕跡]會賦予你生命值，且能[Overflow|溢出]至超過最大生命值。",
-  "description_tr": "Canını yenilemek için düşmanlarının kanını içer. Aktifken, öldürdüğün düşmanların bir yaşam [Remnant|kalıntısı] çıkarma şansı olur ve bir hedefe [Hit|vurmak] her birkaç saniyede bir yaşam [Remnant|kalıntısı] çıkarır. Bir yaşam [Remnant|kalıntısı] toplamak sana maksimum canını [Overflow|taşırabilen] can kazandırır."
+  "description_tr": "Canını yenilemek için düşmanlarının kanını içer. Aktifken, öldürdüğün düşmanların bir yaşam [Remnant|kalıntısı] çıkarma şansı olur ve bir hedefe [Hit|vurmak] her birkaç saniyede bir yaşam [Remnant|kalıntısı] çıkarır. Bir yaşam [Remnant|kalıntısı] toplamak sana maksimum canını [Overflow|taşırabilen] can kazandırır.",
+  "nodes": [
+   "8415"
+  ]
  },
  {
   "name": "Explosive Concoction",
@@ -24231,7 +24243,10 @@
   "description_ko": "마나 [Flask|플라스크] 충전을 소모하고 폭발하는 플라스크를 던져 범위 내에 [Fire|화염] [Attack|공격] 피해를 줍니다. 주변의 [Ignite|점화]된 적들에게 추가적인 작은 플라스크를 던집니다. 이 피해는 비무장 피해에 기반하지 않으므로, [UnarmedAttack|비무장 공격]으로 간주되지 않습니다.",
   "description_th": "กลืนกินชาร์จจาก[Flask|ขวดยา]มานาของคุณเพื่อโยนขวดยาระเบิดที่สร้างความเสียหาย [Attack|โจมตี] [Fire|ไฟ] ในพื้นที่ และโยนขวดยาขนาดเล็กเพิ่มเติมใส่ศัตรูที่อยู่ใกล้เคียงที่ติดสถานะ [Ignite|ลุกไหม้] ด้วย ความเสียหายนี้ไม่ได้ขึ้นอยู่กับความเสียหายที่คุณสร้างด้วยมือเปล่า ดังนั้นจึงไม่ถือเป็น [UnarmedAttack|การโจมตีด้วยมือเปล่า]",
   "description_zh": "消耗魔力[Flask|藥劑]的充能，投出一個爆炸瓶，對一片區域造成[Fire|火焰][Attack|攻擊]傷害。對附近受[Ignite|點燃]敵人投擲額外的小型藥劑。此傷害並不基於你的空手傷害，所以不視為[UnarmedAttack|空手攻擊]。",
-  "description_tr": "Bir alanda patlayarak [Fire|ateş] [Attack|saldırı] hasarı veren bir şişe fırlatmak için mana [Flask|şişenden] yük tüketir. Yakındaki [Ignite|tutuşmuş] düşmanlara fazladan küçük şişeler fırlatılır. Bu hasar silahsız hasarına bağlı olmadığından bir [UnarmedAttack|silahsız saldırı] olarak sayılmaz."
+  "description_tr": "Bir alanda patlayarak [Fire|ateş] [Attack|saldırı] hasarı veren bir şişe fırlatmak için mana [Flask|şişenden] yük tüketir. Yakındaki [Ignite|tutuşmuş] düşmanlara fazladan küçük şişeler fırlatılır. Bu hasar silahsız hasarına bağlı olmadığından bir [UnarmedAttack|silahsız saldırı] olarak sayılmaz.",
+  "nodes": [
+   "38004"
+  ]
  },
  {
   "name": "Fulminating Concoction",
@@ -24288,7 +24303,10 @@
   "description_ko": "마나 [Flask|플라스크] 충전을 소모하고 폭발하는 플라스크를 던져 범위 내에 [Lightning|번개] [Attack|공격] 피해를 주고 높은 확률로 [Shock|감전]시킵니다. 이 피해는 비무장 피해에 기반하지 않으므로, [UnarmedAttack|비무장 공격]으로 간주되지 않습니다.",
   "description_th": "กลืนกินชาร์จจาก[Flask|ขวดยา]มานาของคุณเพื่อโยนขวดยาระเบิดที่สร้างความเสียหาย [Attack|โจมตี] [Lightning|สายฟ้า] ในพื้นที่และมีโอกาสสูงที่จะสร้างสถานะ [Shock|ช็อค] ความเสียหายนี้ไม่ได้ขึ้นอยู่กับความเสียหายที่คุณสร้างด้วยมือเปล่า ดังนั้นจึงไม่ถือเป็น [UnarmedAttack|การโจมตีด้วยมือเปล่า]",
   "description_zh": "消耗魔力[Flask|藥劑]的充能，投出一個爆炸瓶，對一片區域造成[Lightning|閃電][Attack|攻擊]傷害，有高機率造成[Shock|感電]。此傷害並不基於你的空手傷害，所以不視為[UnarmedAttack|空手攻擊]。",
-  "description_tr": "Bir alanda patlayarak [Lightning|yıldırım] [Attack|saldırı] hasarı veren, [Shock|şok etme] şansı yüksek bir şişe fırlatmak için mana [Flask|şişenden] yük [Consume|tüketir]. Bu hasar silahsız hasarına bağlı olmadığından bir [UnarmedAttack|silahsız saldırı] olarak sayılmaz."
+  "description_tr": "Bir alanda patlayarak [Lightning|yıldırım] [Attack|saldırı] hasarı veren, [Shock|şok etme] şansı yüksek bir şişe fırlatmak için mana [Flask|şişenden] yük [Consume|tüketir]. Bu hasar silahsız hasarına bağlı olmadığından bir [UnarmedAttack|silahsız saldırı] olarak sayılmaz.",
+  "nodes": [
+   "56618"
+  ]
  },
  {
   "name": "Shattering Concoction",
@@ -24345,7 +24363,10 @@
   "description_ko": "마나 [Flask|플라스크] 충전을 소모하고 폭발하는 플라스크를 던져 범위 내에 [Cold|냉기] [Attack|공격] 피해를 주고 [Exposure|노출]을 유발합니다. 이 피해는 비무장 피해에 기반하지 않으므로, [UnarmedAttack|비무장 공격]으로 간주되지 않습니다.",
   "description_th": "กลืนกินชาร์จจาก[Flask|ขวดยา]มานาของคุณเพื่อโยนขวดยาระเบิดที่สร้างความเสียหาย [Attack|โจมตี] [Cold|น้ำแข็ง] ในพื้นที่พร้อมสร้างสถานะ [Exposure|พ่ายแก่ธาตุ] ความเสียหายนี้ไม่ได้ขึ้นอยู่กับความเสียหายที่คุณสร้างด้วยมือเปล่า ดังนั้นจึงไม่ถือเป็น [UnarmedAttack|การโจมตีด้วยมือเปล่า]",
   "description_zh": "消耗魔力[Flask|藥劑]的充能，投出一個爆炸瓶，對一片區域造成[Cold|冰冷][Attack|攻擊]傷害，並造成[Exposure|曝曬]。此傷害並不基於你的空手傷害，所以不視為[UnarmedAttack|空手攻擊]。",
-  "description_tr": "Bir alanda patlayarak [Cold|soğuk] [Attack|saldırı] hasarı veren ve [Exposure|maruziyet] uygulayan bir şişe fırlatmak için mana [Flask|şişenden] yük [Consume|tüketir]. Bu hasar silahsız hasarına bağlı olmadığından bir [UnarmedAttack|silahsız saldırı] olarak sayılmaz."
+  "description_tr": "Bir alanda patlayarak [Cold|soğuk] [Attack|saldırı] hasarı veren ve [Exposure|maruziyet] uygulayan bir şişe fırlatmak için mana [Flask|şişenden] yük [Consume|tüketir]. Bu hasar silahsız hasarına bağlı olmadığından bir [UnarmedAttack|silahsız saldırı] olarak sayılmaz.",
+  "nodes": [
+   "18940"
+  ]
  },
  {
   "name": "Acidic Concoction",
@@ -24407,7 +24428,10 @@
   "description_ko": "마나 [Flask|플라스크] 충전을 소모하고 폭발하는 플라스크를 던져 범위 내에 [Physical|물리] [Attack|공격] 피해를 줍니다. 플라스크가 [Poison|중독]된 대상에게 명중하면 가연성 [NecroticPoison|독성] 가스 구름이 생겨납니다. 구름에 [Detonator|기폭] 스킬이 명중하면 구름이 터지면서 화염 폭발이 일어납니다. 명중당한 대상이 [Poison|중독]된 경우, 대상에게 걸린 모든 일반 [Poison|중독]이 [NecroticPoison|괴사성 중독]으로 변하고 지속시간이 초기화됩니다. 이 피해는 비무장 피해에 기반하지 않으므로, [UnarmedAttack|비무장 공격]으로 간주되지 않습니다.",
   "description_th": "กลืนกินชาร์จจาก[Flask|ขวดยา]มานาของคุณเพื่อโยนขวดยาที่ระเบิดและสร้างความเสียหาย [Attack|โจมตี] [Physical|กายภาพ] ในพื้นที่ หากขวดยานี้ปะทะเป้าหมายที่ติดสถานะ [Poison|พิษ] จะสร้างกลุ่มแก๊ส[Poison|พิษ]ไวไฟขึ้นมา เมื่อกลุ่มแก๊สสัมผัสสกิล[Detonator|จุดระเบิด]หรือ[IgnitedGround|พื้นลุกไหม้] กลุ่มแก๊สจะระเบิดเป็นเพลิง\r\nหากเป้าหมายที่ถูกปะทะติดสถานะ [Poison|พิษ] สกิลนี้จะเปลี่ยน[Poison|พิษ]ปกติทั้งหมดบนเป้าหมายให้เป็น[NecroticPoison|พิษมรณะ]และรีเฟรชระยะเวลาของสถานะที่เปลี่ยน ความเสียหายนี้ไม่อิงตามความเสียหายที่คุณสร้างด้วยมือเปล่า จึงไม่ถือเป็น[UnarmedAttack|การโจมตีด้วยมือเปล่า]",
   "description_zh": "消耗魔力[Flask|藥劑]的充能，投出一個爆炸瓶，對一片區域造成[Physical|物理][Attack|攻擊]傷害，若擊中處於[Poison|中毒]狀態的目標則會創造一團易燃的[NecroticPoison|毒性]氣體雲霧。若該毒霧被[Detonator|引爆]技能擊中則將會引爆，產生火焰爆炸。若擊中的目標處於[Poison|中毒]狀態，目標身上所有的普通[Poison|中毒]皆會轉化為[NecroticPoison|壞死劇毒]並刷新其持續時間。此傷害並不基於你的空手傷害，所以不視為[UnarmedAttack|空手攻擊]。",
-  "description_tr": "Bir alanda patlayarak [Physical|fiziksel] [Attack|saldırı] hasarı veren bir şişe fırlatmak için mana [Flask|şişenden] yük [Consume|tüketir] ve [Poison|zehirlenmiş] bir hedefe vuruş yapıldığında yanıcı, [Poison|zehirli] bir gaz bulutu oluşturur. Bulut, [Detonator|patlatıcı] bir yetenekle veya [IgnitedGround|tutuşmuş zeminle] temas ettiğinde infilak ederek alevli bir patlama oluşturur. Vuruş yapılan bir hedef [Poison|zehirlenmişse], üzerindeki tüm normal [Poison|zehirler] [NecroticPoison|nekrotik zehre] dönüşür ve süreleri tazelenir. Bu hasar silahsız hasarına bağlı olmadığından bir [UnarmedAttack|silahsız saldırı] olarak sayılmaz."
+  "description_tr": "Bir alanda patlayarak [Physical|fiziksel] [Attack|saldırı] hasarı veren bir şişe fırlatmak için mana [Flask|şişenden] yük [Consume|tüketir] ve [Poison|zehirlenmiş] bir hedefe vuruş yapıldığında yanıcı, [Poison|zehirli] bir gaz bulutu oluşturur. Bulut, [Detonator|patlatıcı] bir yetenekle veya [IgnitedGround|tutuşmuş zeminle] temas ettiğinde infilak ederek alevli bir patlama oluşturur. Vuruş yapılan bir hedef [Poison|zehirlenmişse], üzerindeki tüm normal [Poison|zehirler] [NecroticPoison|nekrotik zehre] dönüşür ve süreleri tazelenir. Bu hasar silahsız hasarına bağlı olmadığından bir [UnarmedAttack|silahsız saldırı] olarak sayılmaz.",
+  "nodes": [
+   "58379"
+  ]
  },
  {
   "name": "Bleeding Concoction",
@@ -24464,7 +24488,10 @@
   "description_ko": "마나 [Flask|플라스크] 충전을 소모하고 폭발하는 플라스크를 던져, 범위 내에 [Physical|물리] [Attack|공격] 피해를 주고 명중시킨 적의 [Aggravate|출혈을 가중]합니다. 이 피해는 비무장 피해에 기반하지 않으므로, [UnarmedAttack|비무장 공격]으로 간주되지 않습니다.",
   "description_th": "กลืนกินชาร์จจาก[Flask|ขวดยา]มานาของคุณเพื่อโยนขวดยาระเบิดที่สร้างความเสียหาย [Attack|โจมตี] [Physical|กายภาพ] ในพื้นที่และทำให้สถานะเลือดไหลที่มีอยู่บนศัตรูที่ถูกปะทะ[Aggravate|รุนแรงขึ้น] ความเสียหายนี้ไม่ได้ขึ้นอยู่กับความเสียหายที่คุณสร้างด้วยมือเปล่า ดังนั้นจึงไม่ถือเป็น [UnarmedAttack|การโจมตีด้วยมือเปล่า]",
   "description_zh": "消耗魔力[Flask|藥劑]的充能，投出一個爆炸瓶，對一片區域造成[Physical|物理][Attack|攻擊]傷害，並使受擊中敵人的[Aggravate|流血加劇]。此傷害並不基於你的空手傷害，所以不視為[UnarmedAttack|空手攻擊]。",
-  "description_tr": "Bir alanda patlayarak [Physical|fiziksel] [Attack|saldırı] hasarı veren ve vuruş yaptığı düşmanlardaki [Aggravate|kanamayı şiddetlendiren] bir şişe fırlatmak için mana [Flask|şişenden] yük [Consume|tüketir]. Bu hasar silahsız hasarına bağlı olmadığından bir [UnarmedAttack|silahsız saldırı] olarak sayılmaz."
+  "description_tr": "Bir alanda patlayarak [Physical|fiziksel] [Attack|saldırı] hasarı veren ve vuruş yaptığı düşmanlardaki [Aggravate|kanamayı şiddetlendiren] bir şişe fırlatmak için mana [Flask|şişenden] yük [Consume|tüketir]. Bu hasar silahsız hasarına bağlı olmadığından bir [UnarmedAttack|silahsız saldırı] olarak sayılmaz.",
+  "nodes": [
+   "9710"
+  ]
  },
  {
   "name": "Meditate",
@@ -24513,7 +24540,10 @@
   "description_ko": "[Channelling|집중 유지]하여 [EnergyShield|에너지 보호막을 재충전]하고, 그 [ESRecharge|재충전]이 [Overflow|넘칠] 수 있게 합니다. 피해를 받거나 [EnergyShield|에너지 보호막]이 완전히 [Overflow|넘치면] [Channelling|집중 유지]가 종료됩니다.",
   "description_th": "[Channelling|แชนเนล]เพื่อ[ESRecharge|รีชาร์จโล่พลังงาน]และทำให้การ[ESRecharge|รีชาร์จ]นั้น[Overflow|ล้นเกิน]ค่าสูงสุดได้ การ[Channelling|แชนเนล]จะสิ้นสุดลงเมื่อคุณได้รับความเสียหายหรือเมื่อ[EnergyShield|โล่พลังงาน]ของคุณ[Overflow|เอ่อล้น]ค่าสูงสุดแล้ว",
   "description_zh": "[Channelling|引導]以[ESRecharge|回復能量護盾]。允許[ESRecharge|充能]至[Overflow|溢出]。[Channelling|引導]會在你受到傷害或[EnergyShield|能量護盾]達到平時上限的兩倍時結束。當你的[EnergyShield|能量護盾]已達平常上限的兩倍，或是並無[EnergyShield|能量護盾]上限時，則無法使用此技能。",
-  "description_tr": "[ESRecharge|Enerji kalkanını doldurmak] ve bu [ESRecharge|dolumun] [Overflow|taşmasını] sağlamak için [Channelling|odaklanır]. [Channelling|Odaklanma] hasar aldığında veya [EnergyShield|enerji kalkanın] tamamen [Overflow|taştığında] sona erer."
+  "description_tr": "[ESRecharge|Enerji kalkanını doldurmak] ve bu [ESRecharge|dolumun] [Overflow|taşmasını] sağlamak için [Channelling|odaklanır]. [Channelling|Odaklanma] hasar aldığında veya [EnergyShield|enerji kalkanın] tamamen [Overflow|taştığında] sona erer.",
+  "nodes": [
+   "12876"
+  ]
  },
  {
   "name": "Elemental Storm",
@@ -24578,7 +24608,10 @@
   "description_ko": "일정 시간 동안 목표 지점에 정지 상태의 [Fire|화염], [Cold|냉기] 또는 [Lightning|번개] 폭풍을 일으킵니다. 폭풍의 유형은 폭풍을 [Trigger|발동]시킨 [Hit|명중]의 가장 높은 [ElementalDamage|원소 피해]에 따라 정해집니다. [ElementalDamage|원소 피해]를 주지 않는 [Hit|명중]은 폭풍을 [Trigger|발동]시키지 않습니다.",
   "description_th": "สร้างพายุ [Fire|ไฟ], [Cold|น้ำแข็ง] หรือ [Lightning|สายฟ้า] ที่อยู่กับที่เป็นระยะเวลาหนึ่งตามชนิดของ[ElementalDamage|ความเสียหาย ธาตุ] สูงสุดในการ[Hit|ปะทะ]ที่[Trigger|ทริกเกอร์]พายุนี้ขึ้นมา\r\nการ[Hit|ปะทะ]ที่ไม่สร้าง[ElementalDamage|ความเสียหาย ธาตุ] จะไม่[Trigger|ทริกเกอร์]พายุนี้ขึ้นมา",
   "description_zh": "在指定位置創造一道[Fire|火焰]、[Cold|冰冷]或[Lightning|閃電]靜止風暴，並持續存在一段時間，以[Hit|擊中]而[Trigger|觸發]風暴的最高[ElementalDamage|元素傷害]類型為依據。[Hit|擊中]無法造成[ElementalDamage|元素傷害]則不會[Trigger|觸發]風暴。",
-  "description_tr": "[Trigger|Tetikleyen] [Hit|vuruşun] en yüksek [ElementalDamage|elemental hasar] türüne bağlı olarak hedef konumda bir süreliğine sabit duran bir [Fire|ateş], [Cold|soğuk] veya [Lightning|yıldırım] fırtınası oluşturur. [ElementalDamage|Elemental hasar] vermeyen [Hit|vuruşlar] fırtınayı [Trigger|tetiklemez]."
+  "description_tr": "[Trigger|Tetikleyen] [Hit|vuruşun] en yüksek [ElementalDamage|elemental hasar] türüne bağlı olarak hedef konumda bir süreliğine sabit duran bir [Fire|ateş], [Cold|soğuk] veya [Lightning|yıldırım] fırtınası oluşturur. [ElementalDamage|Elemental hasar] vermeyen [Hit|vuruşlar] fırtınayı [Trigger|tetiklemez].",
+  "nodes": [
+   "12882"
+  ]
  },
  {
   "name": "Unbound Avatar",
@@ -24637,7 +24670,10 @@
   "description_ko": "적을 [Hit|명중]시켜 [ElementalAilments|원소 상태 이상]을 유발하면 [UnboundFury|족쇄 풀린 광분]을 획득합니다. 족쇄 풀린 광분이 최대치에 도달하면 일정 시간 동안 족쇄 풀린 상태가 되어, 원소를 다루는 기량이 크게 향상됩니다.",
   "description_th": "เก็บสถานะ [UnboundFury|โทสะไร้พันธะ] ด้วยการสร้าง [ElementalAilments|สถานะเจ็บป่วยธาตุ] ให้กับศัตรูด้วยการ[Hit|ปะทะ] เมื่อคุณมีสถานะ โทสะไร้พันธะ\r\nจำนวนสูงสุด คุณสามารถกลืนกินสถานะนี้เพื่อกลายเป็นผู้ไร้พันธะเป็นระยะเวลาหนึ่ง ซึ่งจะเสริมสร้างศักยภาพธาตุ\r\nของคุณอย่างมหาศาล",
   "description_zh": "透過[Hit|擊中]敵人造成[ElementalAilments|元素異常狀態]以獲得[UnboundFury|無縛之怒]。無縛之怒達到上限後，將其消耗以進入持續一段時間的無縛狀態，大幅增強你的元素效力。",
-  "description_tr": "Düşmanlara [Hit|vuruşlarla] [ElementalAilments|elemental durum etkileri] uygulayarak [UnboundFury|zincirsiz öfke] kazanır. Maksimum zincirsiz öfkeye ulaştığında yükleri tüketerek bir süreliğine zincirsiz hâle gelir ve elemental hüneri büyük ölçüde artar."
+  "description_tr": "Düşmanlara [Hit|vuruşlarla] [ElementalAilments|elemental durum etkileri] uygulayarak [UnboundFury|zincirsiz öfke] kazanır. Maksimum zincirsiz öfkeye ulaştığında yükleri tüketerek bir süreliğine zincirsiz hâle gelir ve elemental hüneri büyük ölçüde artar.",
+  "nodes": [
+   "64031"
+  ]
  },
  {
   "name": "Covenant of Beidat",
@@ -24692,7 +24728,10 @@
   "description_ko": "베이다트의 계약을 형성합니다. 계약은 활성화된 동안 마나를 고갈시키고, 시전 시 플레이어의 모든 [Undead|언데드] [Minion|소환수]를 모두 희생시켜 [BeidatBuff|베이다트의 공물]을 부여합니다. 계약 안에 있는 동안 플레이어와 [Allies|동료들]의 [Spell|주문] 피해가 증폭되고 처치 시 마나를 회복합니다.",
   "description_th": "สร้างพันธสัญญาแด่เบย์แดท ซึ่งดูดมานาของคุณขณะที่ทำงานและสังเวย[Minion|มิเนียน][Undead|อันเดด]ทั้งหมดของคุณเมื่อร่ายเพื่อมอบ [BeidatBuff|บรรณาการแด่เบย์แดท] ให้กับคุณ คุณและ[Allies|เพื่อน]สร้างความเสียหาย [Spell|เวท] เพิ่มขึ้น อีก และเติมมานาเมื่อสังหารขณะที่อยู่ภายในพันธสัญญา",
   "description_zh": "獻祭你所有的[Undead|不死族][Minion|召喚物]以締結貝達特盟約，並賜予你貝達特貝達特獻禮。此盟約賦予[Allies|友方]更多[Spell|法術]傷害且擊殺時恢復魔力，但當你處於盟約之中時會持續消耗你的魔力。",
-  "description_tr": "Aktifken mananı emen ve kullanıldığında tüm [Undead|hortlak] [Minion|minyonlarını] feda ederek sana [BeidatBuff|Beidat'ın Takdiri] kazandıran bir Beidat Ahdi oluşturur. Ahde dâhilken sen ve [Allies|müttefiklerin] daha fazla [Spell|büyü] hasarı verir ve öldürmede mana geri kazanırsınız."
+  "description_tr": "Aktifken mananı emen ve kullanıldığında tüm [Undead|hortlak] [Minion|minyonlarını] feda ederek sana [BeidatBuff|Beidat'ın Takdiri] kazandıran bir Beidat Ahdi oluşturur. Ahde dâhilken sen ve [Allies|müttefiklerin] daha fazla [Spell|büyü] hasarı verir ve öldürmede mana geri kazanırsınız.",
+  "nodes": [
+   "60556"
+  ]
  },
  {
   "name": "Covenant of Ghorr",
@@ -24747,7 +24786,10 @@
   "description_ko": "고르의 계약을 형성합니다. 고르의 계약이 활성화된 동안 생명력이 고갈되며 몇 초마다 [Withered|위축]을 유발하는 거대 파리 떼가 생성됩니다. 플레이어와 [Allies|동료들]이 계약 안에 있는 동안 주는 지속 피해가 증폭되고 처치 시 생명력을 회복합니다.",
   "description_th": "สร้างพันธสัญญาแด่กอร์ ซึ่งดูดพลังชีวิตของคุณขณะที่ทำงานเพื่อสร้างฝูงแมลงวันอ้วนที่สร้างสถานะ [Withered|เหี่ยวเฉา] ทุกไม่กี่วินาที คุณและ[Allies|เพื่อน]สร้างความเสียหายต่อเนื่องเพิ่มขึ้น อีก และเติมพลังชีวิตเมื่อสังหารขณะที่อยู่ภายในพันธสัญญา",
   "description_zh": "締結戈沃盟約，當你處於盟約之中時會持續消耗你的生命，每隔數秒創造一隻腫蠅。此盟約賦予[Allies|友方]更多持續傷害，並使擊殺時恢復生命。",
-  "description_tr": "Aktifken birkaç saniyede bir [Withered|solduran] şişkin sinek sürüsü oluşturmak için canını emen bir Ghorr Ahdi oluşturur. Ahde dâhilken sen ve [Allies|müttefiklerin] daha fazla zamanla hasar verir ve öldürmede can geri kazanırsınız."
+  "description_tr": "Aktifken birkaç saniyede bir [Withered|solduran] şişkin sinek sürüsü oluşturmak için canını emen bir Ghorr Ahdi oluşturur. Ahde dâhilken sen ve [Allies|müttefiklerin] daha fazla zamanla hasar verir ve öldürmede can geri kazanırsınız.",
+  "nodes": [
+   "14424"
+  ]
  },
  {
   "name": "Covenant of K'Tash",
@@ -24800,7 +24842,10 @@
   "description_ko": "크타쉬의 계약을 형성합니다. 계약이 활성화되어 있는 동안 [EnergyShield|에너지 보호막]이 고갈되고 [ESRecharge|에너지 보호막 재충전]이 중단됩니다. 플레이어와 [Allies|동료들]이 계약 안에 있는 동안 [Minion|소환수] 피해가 증폭되고 처치 시 [EnergyShield|에너지 보호막]을 회복합니다. 계약 안에 있는 [Allies|동료]가 적을 처치하면 계약 안에 있는 모든 [Allies|동료] [Minion|소환수]가 [SoulEaterMonster|영혼]을 얻습니다.",
   "description_th": "สร้างพันธสัญญาแด่เค'แทช ซึ่งดูด[EnergyShield|โล่พลังงาน]ของคุณและขัด[ESRecharge|การรีชาร์จโล่พลังงาน]ขณะที่ทำงาน คุณและ[Allies|เพื่อน]มีความเสียหาย [Minion|มิเนียน] เพิ่มขึ้น อีก และเติม[EnergyShield|โล่พลังงาน]เมื่อสังหารขณะที่อยู่ภายในพันธสัญญา [Minion|มิเนียน]ของ[Allies|เพื่อน]ทั้งหมดภายในพันธสัญญาจะได้รับ [SoulEaterMonster|วิญญาณ] 1 ดวงเมื่อ[Allies|เพื่อน]คนใดก็ตามภายในพันธสัญญาสังหาร",
   "description_zh": "締結克塔什盟約，當你處於盟約之中時會持續消耗你的[EnergyShield|能量護盾]並中斷[ESRecharge|能量護盾充能]。此盟約會賦予[Allies|友方]更多[Minion|召喚物]傷害，並使其在擊殺時恢復[EnergyShield|能量護盾]。盟約內的所有[Allies|友方][Minion|召喚物]會於任意盟約內[Allies|友方]造成擊殺時吞噬一個[SoulEaterMonster|靈魂]。",
-  "description_tr": "Aktifken [EnergyShield|enerji kalkanını] emen ve [ESRecharge|enerji kalkanı dolumunu] kesintiye uğratan bir K'Tash Ahdi oluşturur. Ahde dâhilken sen ve [Allies|müttefiklerin] daha fazla [Minion|minyon] hasarı elde eder ve öldürmede [EnergyShield|enerji kalkanı] geri kazanırsınız. Ahdin içindeki [Allies|müttefikler] bir düşman öldürdüğünde tüm [Allies|müttefik] [Minion|minyonları] bir [SoulEaterMonster|tin] kazanır."
+  "description_tr": "Aktifken [EnergyShield|enerji kalkanını] emen ve [ESRecharge|enerji kalkanı dolumunu] kesintiye uğratan bir K'Tash Ahdi oluşturur. Ahde dâhilken sen ve [Allies|müttefiklerin] daha fazla [Minion|minyon] hasarı elde eder ve öldürmede [EnergyShield|enerji kalkanı] geri kazanırsınız. Ahdin içindeki [Allies|müttefikler] bir düşman öldürdüğünde tüm [Allies|müttefik] [Minion|minyonları] bir [SoulEaterMonster|tin] kazanır.",
+  "nodes": [
+   "10155"
+  ]
  },
  {
   "name": "Summon Infernal Hound",
@@ -24855,7 +24900,10 @@
   "description_ko": "[Reviving|부활]하는 지옥불 사냥개를 소환하여 근처의 적들을 [Ignite|점화]시킵니다. 대상에게 달려들어 폭발하라고 [Command|명령]할 수 있습니다.",
   "description_th": "อัญเชิญหมาโลกันตร์ที่[Reviving|คืนชีพ]ได้เอง ซึ่งจะสร้างสถานะ [Ignite|ลุกไหม้] ต่อศัตรูที่อยู่ใกล้ สามารถ[Command|สั่งการ]ให้มันระเบิดใส่เป้าหมายได้",
   "description_zh": "啟動以召喚一頭[Reviving|復甦]獄炎獵犬，[Ignite|點燃]其附近的敵人。可被[Command|號令]在目標身上引爆。",
-  "description_tr": "Yakınındaki düşmanları [Ignite|tutuşturan] bir [Reviving|canlanan] cehennem tazısı çağırır. Hedefte patlaması için [Command|emir] verilebilir."
+  "description_tr": "Yakınındaki düşmanları [Ignite|tutuşturan] bir [Reviving|canlanan] cehennem tazısı çağırır. Hedefte patlaması için [Command|emir] verilebilir.",
+  "nodes": [
+   "17754"
+  ]
  },
  {
   "name": "Navira, the Last Mirage",
@@ -24910,7 +24958,10 @@
   "description_ko": "무적의 물의 진 [Minion|소환수]인 나비라를 소환해 플레이어의 명을 따르도록 합니다. 나비라는 [Command|명령]을 내릴 때만 행동하며, 플레이어와 [Allies|동료들]에게 [Spell|주문]으로 회복의 축복을 내립니다.",
   "description_th": "อัญเชิญ[Minion|มิเนียน] นาวิร่า ภาพลวงตาสุดท้าย ผู้เป็นอมตะเพื่อปฏิบัติตามคำสั่งของคุณ นาวิร่าจะปฏิบัติการก็ต่อเมื่อคุณ[Command|สั่งการ]ให้เธอทำเช่นนั้น โดยจะมอบพรแห่งการฟื้นฟูให้กับคุณและ[Allies|เพื่อน]ของคุณด้วย[Spell|เวท]ของเธอ",
   "description_zh": "召喚納維拉，一名聽從你的號令的無敵水之巨靈[Minion|召喚物]。納維拉僅會在你對她發出[Command|號令]時行動，以[Spell|法術]為你和你的[Allies|友方]降下恢復性的賜福。",
-  "description_tr": "Emirlerini yerine getirmesi için dokunulmaz bir su cini [Minion|minyonu] olan Navira'yı çağırır. Navira yalnızca ona [Command|emir] verdiğinde harekete geçer ve [Spell|büyüleriyle] sana ve [Allies|müttefiklerine] iyileştirici kutsamalar bahşeder."
+  "description_tr": "Emirlerini yerine getirmesi için dokunulmaz bir su cini [Minion|minyonu] olan Navira'yı çağırır. Navira yalnızca ona [Command|emir] verdiğinde harekete geçer ve [Spell|büyüleriyle] sana ve [Allies|müttefiklerine] iyileştirici kutsamalar bahşeder.",
+  "nodes": [
+   "32705"
+  ]
  },
  {
   "name": "Navira's Fracturing",
@@ -24949,7 +25000,10 @@
   ],
   "cannot_be_supported": false,
   "buff_icon": null,
-  "description": ""
+  "description": "",
+  "nodes": [
+   "10561"
+  ]
  },
  {
   "name": "Navira's Well",
@@ -24987,7 +25041,10 @@
   ],
   "cannot_be_supported": false,
   "buff_icon": null,
-  "description": ""
+  "description": "",
+  "nodes": [
+   "43426"
+  ]
  },
  {
   "name": "Ruzhan, the Blazing Sword",
@@ -25042,7 +25099,10 @@
   "description_ko": "무적의 불의 진 [Minion|소환수]인 루잔을 소환하여 플레이어의 명을 따르도록 합니다. 루잔은 플레이어가 피해를 주는 스킬을 사용할 때마다 나타나 대검으로 적들을 [Strike|타격]하고, [Command|명령]을 내리면 파괴적인 [Fire|화염] [Spell|주문]을 시전합니다.",
   "description_th": "อัญเชิญ[Minion|มิเนียน]รูซาน ดาบโชติช่วง ผู้เป็นอมตะเพื่อปฏิบัติตามคำสั่งของคุณ รูซานจะปรากฏตัวขึ้นมาเพื่อ[Strike|ฟาด]ศัตรูด้วยดาบใหญ่ของเขาเมื่อใดก็ตามที่คุณใช้สกิลที่สร้างความเสียหาย และจะร่าย[Spell|เวท][Fire|ไฟ]อันทำลายล้างเมื่อคุณ[Command|สั่งการ]ให้ทำเช่นนั้น",
   "description_zh": "召喚魯兹安，一名聽從你的號令的無敵火之巨靈[Minion|召喚物]。魯兹安會在你使用傷害型技能時現身並以巨劍[Strike|打擊]敵人，並且在你對他下[Command|號令]時施放破壞性的[Fire|火焰][Spell|法術]。",
-  "description_tr": "Emirlerini yerine getirmesi için dokunulmaz bir alev cini [Minion|minyonu] olan Ruzhan'ı çağırır. Hasar veren bir yetenek kullandığında Ruzhan ortaya çıkarak büyük kılıcıyla düşmanlara [Strike|darbe] uygular. [Command|Emredildiğinde] ise yıkıcı [Fire|ateş] [Spell|büyüleri] kullanır."
+  "description_tr": "Emirlerini yerine getirmesi için dokunulmaz bir alev cini [Minion|minyonu] olan Ruzhan'ı çağırır. Hasar veren bir yetenek kullandığında Ruzhan ortaya çıkarak büyük kılıcıyla düşmanlara [Strike|darbe] uygular. [Command|Emredildiğinde] ise yıkıcı [Fire|ateş] [Spell|büyüleri] kullanır.",
+  "nodes": [
+   "34207"
+  ]
  },
  {
   "name": "Ruzhan's Gambit",
@@ -25084,7 +25144,10 @@
   ],
   "cannot_be_supported": false,
   "buff_icon": null,
-  "description": ""
+  "description": "",
+  "nodes": [
+   "64591"
+  ]
  },
  {
   "name": "Ruzhan's Reckoning",
@@ -25123,7 +25186,10 @@
   ],
   "cannot_be_supported": false,
   "buff_icon": null,
-  "description": ""
+  "description": "",
+  "nodes": [
+   "25683"
+  ]
  },
  {
   "name": "Ruzhan's Fury",
@@ -25163,7 +25229,10 @@
   ],
   "cannot_be_supported": false,
   "buff_icon": null,
-  "description": ""
+  "description": "",
+  "nodes": [
+   "14131"
+  ]
  },
  {
   "name": "Kelari, the Tainted Sands",
@@ -25218,7 +25287,10 @@
   "description_ko": "무적의 모래의 진 [Minion|소환수]인 켈라리를 소환하여 플레이어의 명을 따르도록 합니다. 켈라리는 [Command|명령]을 내릴 때만 행동합니다. 켈라리는 막대한 [Critical|치명타 명중] 잠재력을 지닌 빠른 [Hit|명중] 공격을 가합니다.",
   "description_th": "อัญเชิญ[Minion|มิเนียน] เคลารี ผืนทรายด่างพร้อย ผู้เป็นอมตะเพื่อปฏิบัติตามคำสั่งของคุณ เคลารีจะปฏิบัติการก็ต่อเมื่อคุณ[Command|สั่งการ]ให้เขาทำเช่นนั้น เคลารีจะ[Hit|ปะทะ]อย่างรวดเร็วและมีโอกาส[Critical|คริติคอล]สูงมาก",
   "description_zh": "召喚克拉里，一名聽從你的號令的無敵沙之巨靈[Minion|召喚物]。克拉里僅會在你對他發出[Command|號令]時行動，做出極易[Critical|暴擊]的迅捷[Hit|擊中]。",
-  "description_tr": "Emirlerini yerine getirmesi için dokunulmaz bir kum cini [Minion|minyonu] olan Kelari'yi çağırır. Kelari yalnızca ona [Command|emir] verdiğinde harekete geçer ve çok yüksek [Critical|kritik vuruş] potansiyeline sahip hızlı [Hit|vuruşlar] gerçekleştirir."
+  "description_tr": "Emirlerini yerine getirmesi için dokunulmaz bir kum cini [Minion|minyonu] olan Kelari'yi çağırır. Kelari yalnızca ona [Command|emir] verdiğinde harekete geçer ve çok yüksek [Critical|kritik vuruş] potansiyeline sahip hızlı [Hit|vuruşlar] gerçekleştirir.",
+  "nodes": [
+   "13289"
+  ]
  },
  {
   "name": "Kelari's Deception",
@@ -25258,7 +25330,10 @@
   ],
   "cannot_be_supported": false,
   "buff_icon": null,
-  "description": ""
+  "description": "",
+  "nodes": [
+   "23265"
+  ]
  },
  {
   "name": "Kelari's Judgement",
@@ -25299,7 +25374,10 @@
   ],
   "cannot_be_supported": false,
   "buff_icon": null,
-  "description": ""
+  "description": "",
+  "nodes": [
+   "25653"
+  ]
  },
  {
   "name": "Kelari's Malediction",
@@ -25356,7 +25434,10 @@
   "description_ko": "켈라리의 힘을 이용해 별도의 조작 없이 [Presence|접근] 범위 내에 있는 [Corpse|시신]을 [Consume|소모]하여, 시신 딱정벌레 [Minion|소환수]가 튀어나오게 합니다. 시신 딱정벌레들은 [Command|명령]을 받을 때까지 플레이어를 따라다닙니다. [Command|명령]을 내리면 딱정벌레들이 대상을 덮친 후 폭발합니다.",
   "description_th": "ใช้พลังของเคลารีเพื่อ[Consume|กลืนกิน][Corpse|ศพ]ใน[Presence|ระยะปรากฏกาย]ของคุณอย่างเงียบๆ ทำให้[Minion|มิเนียน] ด้วงซากศพโผล่ออกมา ด้วงซากศพจะติดตามคุณอย่างเงียบๆ จนกว่าจะได้รับ[Command|คำสั่ง] เมื่อคุณ[Command|สั่งการ] พวกมันจะพุ่งไปยังเป้าหมายและระเบิด",
   "description_zh": "利用克拉里的力量以被動的[Consume|消耗][Presence|存在]內的[Corpse|屍體]，使覆葬甲蟲[Minion|召喚物]迸發而出。這些甲蟲會被動地跟隨你，直到你下[Command|號令]。當收到你的[Command|號令]時，它們會衝刺至目標並爆炸。",
-  "description_tr": "Kelari'nin gücünü kullanarak [Presence|varlığındaki] [Corpse|cesetleri] pasif olarak [Consume|tüketir] ve ceset böceği [Minion|minyonlarının] ortaya çıkmasına sebep olur. Böcekler, [Command|emir] verilene kadar pasif olarak seni takip eder. [Command|Emrinle], hedefe doğru hücum eder ve patlarlar."
+  "description_tr": "Kelari'nin gücünü kullanarak [Presence|varlığındaki] [Corpse|cesetleri] pasif olarak [Consume|tüketir] ve ceset böceği [Minion|minyonlarının] ortaya çıkmasına sebep olur. Böcekler, [Command|emir] verilene kadar pasif olarak seni takip eder. [Command|Emrinle], hedefe doğru hücum eder ve patlarlar.",
+  "nodes": [
+   "36109"
+  ]
  },
  {
   "name": "Align Fate",
@@ -25409,7 +25490,10 @@
   "description_ko": "활성화된 동안, 대체 시간선에 존재하는 자신의 상이 간혹 나타나서 첫 번째 유효한 [WeaponSets|무기 세트]로 사용할 수 있는 [Spell|주문]을 하나 시전합니다. 다음 상이 나타날 때까지, 같은 [Spell|주문]을 시전하면 운명이 정렬되어 그 주문이 [Empowered|강화]됩니다. 상은 플레이어가 시전할 수 있는 상태이며 재사용 대기시간이 없고 피해를 주는 비-[Channelling|집중 유지] 비-[Buff|버프] 스킬만 시전할 수 있습니다.",
   "description_th": "ขณะที่สกิลนี้ทำงาน ร่างเสมือนของคุณจากเส้นเวลาอื่นจะปรากฏขึ้นเป็นครั้งคราวและร่ายหนึ่งใน[Spell|เวท]ของคุณจาก[WeaponSets|ชุดอาวุธ]ชุดแรกที่ใช้ได้ จนกว่าร่างเสมือนถัดไปจะปรากฏ การร่าย[Spell|เวท]เดียวกันครั้งถัดไปของคุณจะทำให้ชะตาบรรจบ โดย[Empowered|เสริมฤทธิ์][Spell|เวท]นั้น ร่างเสมือนสามารถร่ายได้เฉพาะ[Spell|เวท]ที่สร้างความเสียหาย ซึ่งไม่ใช่สกิล[Channelling|แชนเนล]หรือ[Buff|บัฟ] ที่คุณสามารถร่ายได้และไม่มีคูลดาวน์",
   "description_zh": "啟動時會間歇性的創造自身行動的有益平行時間線。這些時間線中的你會使用你第一組可用的[WeaponSets|武器組合]所能使用的一種[Spell|法術]。在下一道時間線幻影出現前，施放和該時間線的你所用的相同[Spell|法術]會使命運同調，並[Empowered|賦能]該[Spell|法術]。幻影僅能施放傷害性、非[Channelling|引導]、非[Buff|增益]且你可以施放的無冷卻時間[Spell|法術]。",
-  "description_tr": "Aktifken, alternatif zaman dilimlerinden görüntülerin ara sıra ortaya çıkar ve ilk geçerli [WeaponSets|silah setindeki] [Spell|büyülerinden] birini kullanır. Bir sonraki görüntü ortaya çıkana kadar, aynı [Spell|büyüyü] bir sonraki kullanışın kaderini hizalayarak o [Spell|büyüyü] [Empowered|kuvvetlendirir]. Görüntüler yalnızca; kullanabildiğin, hasar veren, [Channelling|odaklanma] ya da [Buff|güçlendirme] olmayan ve bekleme süresine sahip olmayan [Spell|büyüleri] kullanabilir."
+  "description_tr": "Aktifken, alternatif zaman dilimlerinden görüntülerin ara sıra ortaya çıkar ve ilk geçerli [WeaponSets|silah setindeki] [Spell|büyülerinden] birini kullanır. Bir sonraki görüntü ortaya çıkana kadar, aynı [Spell|büyüyü] bir sonraki kullanışın kaderini hizalayarak o [Spell|büyüyü] [Empowered|kuvvetlendirir]. Görüntüler yalnızca; kullanabildiğin, hasar veren, [Channelling|odaklanma] ya da [Buff|güçlendirme] olmayan ve bekleme süresine sahip olmayan [Spell|büyüleri] kullanabilir.",
+  "nodes": [
+   "37782"
+  ]
  },
  {
   "name": "Moment of Vulnerability",
@@ -25461,7 +25545,10 @@
   "description_ko": "적들의 취약한 순간을 이용하는 시간의 [Nova|폭발]을 방출합니다. [PrimedStun|기절], [PrimedElectrocution|전기 처형], 또는 [PrimedFreeze|동결 준비 완료] 상태의 적들을 [Hit|명중]하면 적들의 상이 나타납니다. 상은 그 상을 생성한 [Immobilised|이동 불가] 유형이 원래의 대상에게 적용되었을 경우의 지속시간만큼 지속됩니다. 상에게 가해지는 피애의 일부가 원래 대상에게도 가해집니다.",
   "description_th": "ปล่อยคลื่นกาลเวลา [Nova|กระจาย] ออกไปเพื่อใช้ประโยชน์จากช่วงเวลาบอบบางของศัตรู การ[Hit|ปะทะ]ศัตรูที่อยู่ในสถานะ [PrimedStun|พร้อมสตัน], [PrimedElectrocution|พร้อมช็อตประสาท] หรือ [PrimedFreeze|พร้อมแช่แข็ง] จะทำให้เกิดร่างเสมือนของพวกมันขึ้นมา โดยร่างเสมือนนี้จะคงอยู่ตราบเท่าที่เป้าหมายต้นฉบับจะได้รับผลกระทบจากรูปแบบของสถานะ [Immobilised|ขยับไม่ได้] ที่ใช้สร้างร่างเสมือนนี้ขึ้นมา ส่วนหนึ่งของความเสียหายที่เกิดขึ้นกับร่างเสมือนนี้จะถูกส่งต่อไปยังเป้าหมายต้นฉบับด้วย",
   "description_zh": "釋放一道暫時的[Nova|新星] 並利用敵人露出的可趁之機。[Hit|擊中][PrimedStun|可暈眩]、[PrimedElectrocution|可觸電]、或是[PrimedFreeze|可冰凍]的敵人會創造一道他們的幻象，幻象的持續時間等同於原目標用於創造分身所承受的[Immobilised|禁錮]效果持續時間。對幻象所造成的傷害有一部分會轉移至原主。",
-  "description_tr": "Düşmanların savunmasızlık anından yararlanmak için zamansal bir [Nova|nova] gönderir. [PrimedStun|Sersemletilmeye hazır], [PrimedElectrocution|çarpılmaya hazır] veya [PrimedFreeze|donmaya hazır] olan düşmanlara [Hit|vurmak], onların bir suretinin ortaya çıkmasına neden olur; bu suret, orijinal hedefin sureti oluşturmak için kullanılan [Immobilised|hareketsizlik] biçiminden etkileneceği süre boyunca kalır. Suretlere verilen hasarın bir kısmı orijinaline de verilir."
+  "description_tr": "Düşmanların savunmasızlık anından yararlanmak için zamansal bir [Nova|nova] gönderir. [PrimedStun|Sersemletilmeye hazır], [PrimedElectrocution|çarpılmaya hazır] veya [PrimedFreeze|donmaya hazır] olan düşmanlara [Hit|vurmak], onların bir suretinin ortaya çıkmasına neden olur; bu suret, orijinal hedefin sureti oluşturmak için kullanılan [Immobilised|hareketsizlik] biçiminden etkileneceği süre boyunca kalır. Suretlere verilen hasarın bir kısmı orijinaline de verilir.",
+  "nodes": [
+   "4197"
+  ]
  },
  {
   "name": "Temporal Rift",
@@ -25516,7 +25603,10 @@
   "description_ko": "활성화된 동안 따로 조작하지 않아도 가까운 과거의 잔상을 남깁니다. [Spell|주문]을 시전하면 가장 오래 전의 잔상으로 되돌아가, 해당 위치로 순간이동하고 생명력, 마나, [EnergyShield|에너지 보호막]이 당시 보유했던 수치로 변경됩니다. 위상 형상으로 지연된 예정 피해가 있을 경우 사용 시 모두 제거합니다.",
   "description_th": "ขณะที่สกิลนี้ทำงาน ทิ้งภาพตามติดของคุณจากอดีตที่ผ่านมาไม่นานนักโดยอัตโนมัติ ร่าย[Spell|เวท]นี้อีกครั้งเพื่อย้อนกลับไปสู่ภาพตามติดที่เก่าที่สุด\r\nและเทเลพอร์ตไปยังตำแหน่งนั้น รวมถึงรีเซ็ตพลังชีวิต, มานา, [EnergyShield|โล่พลังงาน] ให้เป็นค่าที่คุณเคยมีในตอนนั้น การใช้สกิลนี้จะลบความเสียหายที่ถูกผัดผ่อนไว้โดย Phased Form ในอนาคตออกไป",
   "description_zh": "啟動時，被動地留下你最近的過往殘影。施放[Spell|法術]時以返回至最舊的殘影處，將你傳送到該位置並使你的生命、魔力和[EnergyShield|能量護盾]重置為當時的值。在使用時移除所有由迷蹤形態延遲、且即將到來的傷害。",
-  "description_tr": "Aktif olduğu sürece ardında yakın geçmişinin ardıl görüntülerini bırakır. [Spell|Büyüyü] kullandığında en eski görüntüye geri dönerek o konuma ışınlanır ve o andaki can, mana ve [EnergyShield|enerji kalkanı] değerlerine geri dönersin. Kullanıldığında Saydam Form tarafından geciktirilen olası tüm hasarları ortadan kaldırır."
+  "description_tr": "Aktif olduğu sürece ardında yakın geçmişinin ardıl görüntülerini bırakır. [Spell|Büyüyü] kullandığında en eski görüntüye geri dönerek o konuma ışınlanır ve o andaki can, mana ve [EnergyShield|enerji kalkanı] değerlerine geri dönersin. Kullanıldığında Saydam Form tarafından geciktirilen olası tüm hasarları ortadan kaldırır.",
+  "nodes": [
+   "26638"
+  ]
  },
  {
   "name": "Time Freeze",
@@ -25567,7 +25657,10 @@
   "description_ko": "일정 시간 동안 영향을 받은 모든 적의 시간을 정지시키는 커다란 파도를 방출합니다. 적의 정지된 시간이 길수록 지속시간이 감소합니다.",
   "description_th": "ปล่อยคลื่นพลังขนาดใหญ่ที่หยุดเวลาของศัตรูทุกตัวที่อยู่ใกล้เป็นระยะเวลาหนึ่ง ศัตรูจะมีระยะเวลาที่ถูกหยุดเวลาน้อยลงตามจำนวนครั้งที่มันถูกหยุดเวลา",
   "description_zh": "釋放一道巨大的波動，在持續時間內暫停所有受影響敵人的時間。敵人被暫停時間的次數越多，效果的持續時間越短。",
-  "description_tr": "Etkilenen tüm düşmanlar için zamanı belirli bir süreliğine durduran büyük bir dalga salar. Düşman için zaman ne kadar çok durdurulmuşsa süre o kadar kısa olur."
+  "description_tr": "Etkilenen tüm düşmanlar için zamanı belirli bir süreliğine durduran büyük bir dalga salar. Düşman için zaman ne kadar çok durdurulmuşsa süre o kadar kısa olur.",
+  "nodes": [
+   "58747"
+  ]
  },
  {
   "name": "Time Snap",
@@ -25614,7 +25707,10 @@
   "description_ko": "시간을 조작하여 다른 스킬들의 재사용 대기시간을 초기화합니다.",
   "description_th": "ควบคุมกาลเวลาเพื่อรีเซ็ตคูลดาวน์สกิลอื่นๆ ของคุณ",
   "description_zh": "操縱時間以重置其他技能的冷卻時間。",
-  "description_tr": "Diğer yeteneklerinin bekleme sürelerini sıfırlayarak zamanı manipüle eder."
+  "description_tr": "Diğer yeteneklerinin bekleme sürelerini sıfırlayarak zamanı manipüle eder.",
+  "nodes": [
+   "3605"
+  ]
  },
  {
   "name": "Encase in Jade",
@@ -25666,7 +25762,10 @@
   "description_ko": "[Jade|비취] 중첩을 모두 [Consume|소모]하여, 소모한 [Jade|비취] 수에 따라 최대 생명력의 일정 비율과 동일한 [Guard|가호]를 부여합니다. [Guard|가호]가 부여되어 있는 동안에는 [Jade|비취] 중첩을 획득할 수 없습니다.",
   "description_th": "กลืนกินสถานะ [Jade|หยก] ทั้งหมดเพื่อรับ[Guard|พลังคุ้มกัน]ตามพลังชีวิตสูงสุดของคุณต่อจำนวนสถานะ [Jade|หยก] ที่กลืนกิน\r\nคุณไม่สามารถรับสถานะ [Jade|หยก] ได้ขณะที่คุณมี[Guard|พลังคุ้มกัน]",
   "description_zh": "消耗所有[Jade|翠玉]疊層，每層消耗的[Jade|翠玉]都會根據你的最大生命賦予[Guard|守護]。當你擁有[Guard|守護]時無法獲得[Jade|翠玉]疊層。",
-  "description_tr": "Tüketilen her [Jade|yeşim] başına maksimum canına bağlı olarak [Guard|muhafaza] kazandırmak için tüm [Jade|yeşim] birikimlerini tüketir. [Guard|Muhafaza] etkisindeyken [Jade|yeşim] birikimleri kazanamazsın."
+  "description_tr": "Tüketilen her [Jade|yeşim] başına maksimum canına bağlı olarak [Guard|muhafaza] kazandırmak için tüm [Jade|yeşim] birikimlerini tüketir. [Guard|Muhafaza] etkisindeyken [Jade|yeşim] birikimleri kazanamazsın.",
+  "nodes": [
+   "6127"
+  ]
  },
  {
   "name": "Demon Form",
@@ -25714,7 +25813,10 @@
   "description_ko": "악마로 [Shapeshift|형태 변환]하여 [Spell|주문]의 위력을 크게 증폭시킵니다. 악마 형상을 유지하는 동안 1초마다 악마불꽃을 얻어, 점점 증가하는 속도로 생명력을 잃습니다. 악마불꽃은 최대 10개 얻을 수 있습니다. 생명력이 1이 되거나 [Spell|주문]이 아닌 스킬을 사용하거나 이 스킬을 다시 활성화하면 다시 인간 형상으로 돌아옵니다.",
   "description_th": "[Shapeshift|กลายร่าง]เป็นอสูรเพื่อเพิ่มพลังมหาศาลให้กับ[Spell|เวท]ของคุณ คุณจะติดสถานะ เพลิงอสูร ในทุกวินาทีที่อยู่ในร่างอสูร ซึ่งจะทำให้คุณสูญเสียพลังชีวิตในอัตราที่สูงขึ้นเรื่อยๆ โดยสถานะ เพลิงอสูร มีได้สูงสุด 10 ระดับ\r\nคุณจะกลับไปเป็นร่างมนุษย์เมื่อมีพลังชีวิตเหลือ 1, ใช้สกิลที่ไม่ใช่[Spell|เวท] หรือเปิดใช้สกิลนี้\r\nอีกครั้ง",
   "description_zh": "[Shapeshift|變形]成惡魔，使你的[Spell|法術]變得更加強大。變形為惡魔時，你每秒會獲得惡魔烈焰，導致你以持續增加的速率失去生命。惡魔烈焰最多可疊加至 10 層。生命降至 1 、使用非[Spell|法術]技能，或是再次啟動此技能可以變回人類。",
-  "description_tr": "[Spell|Büyülerinin] gücünü büyük ölçüde artırmak için bir iblise [Shapeshift|dönüşür]. İblis formunda kaldığın her saniye iblis alevi kazanırsın ve canın giderek artan bir oranda kaybedilir. Maksimum 10 iblis alevine sahip olabilirsin. 1 cana düşersen, [Spell|büyü] olmayan bir yetenek kullanırsan veya bu yeteneği tekrar etkinleştirirsen insan formuna geri dönersin."
+  "description_tr": "[Spell|Büyülerinin] gücünü büyük ölçüde artırmak için bir iblise [Shapeshift|dönüşür]. İblis formunda kaldığın her saniye iblis alevi kazanırsın ve canın giderek artan bir oranda kaybedilir. Maksimum 10 iblis alevine sahip olabilirsin. 1 cana düşersen, [Spell|büyü] olmayan bir yetenek kullanırsan veya bu yeteneği tekrar etkinleştirirsen insan formuna geri dönersin.",
+  "nodes": [
+   "25239"
+  ]
  },
  {
   "name": "Sorcery Ward",
@@ -25773,7 +25875,10 @@
   "description_ko": "따로 조작하지 않아도, 고갈될 때까지 플레이어에게 [Hit|명중]한 [ElementalDamage|원소 피해]를 대신 받아주는 보호 방벽을 칩니다. 방벽은 피해를 받지 않게 되거나 완전히 고갈되면 잠시 후 즉시 최대치로 충전됩니다.",
   "description_th": "เรียกบาเรียคุ้มครองโดยอัตโนมัติมารับ[ElementalDamage|ความเสียหาย ธาตุ] จากการ[Hit|ปะทะ]ให้กับคุณจนกว่ามันจะหมดไป บาเรียนี้จะรีชาร์จ\r\nกลับไปสู่ค่าเต็มโดยทันทีหลังจากระยะเวลาสั้นๆ เมื่อมันไม่ได้รับความเสียหายหรือเมื่อมันหมดไปโดยสมบูรณ์",
   "description_zh": "被動地幻化出一道防護屏障，在耗盡之前可為你承受來自[Hit|擊中]的[ElementalDamage|元素傷害]。若你停止承受傷害或是完全耗盡了屏障，屏障會在短暫延遲後立即恢復到滿溢狀態。",
-  "description_tr": "Tüketilene kadar senin yerine [Hit|vuruşlardan] [ElementalDamage|elemental hasar] alan koruyucu bir bariyeri pasif olarak ortaya çıkarır. Bariyer; hasar almayı bıraktıktan veya tamamen tükendikten kısa bir süre sonra anında tam değerine yeniden dolar."
+  "description_tr": "Tüketilene kadar senin yerine [Hit|vuruşlardan] [ElementalDamage|elemental hasar] alan koruyucu bir bariyeri pasif olarak ortaya çıkarır. Bariyer; hasar almayı bıraktıktan veya tamamen tükendikten kısa bir süre sonra anında tam değerine yeniden dolar.",
+  "nodes": [
+   "38601"
+  ]
  },
  {
   "name": "Into the Breach",
@@ -25825,7 +25930,10 @@
   "description_ko": "주위에 균열을 생성하여 주변 [FlamesOfChayula|차율라의 화염]을 볼 수 있게 합니다. 이 스킬이 활성화된 동안 플레이어는 균열 안에 있는 것으로 간주됩니다.",
   "description_th": "สร้างบรีชรอบตัวคุณเพื่อให้คุณมองเห็น[FlamesOfChayula|เพลิงแห่งชายูล่า]ที่อยู่ใกล้ คุณจะถูกนับว่าอยู่ในบรีชขณะที่สกิลนี้ทำงานอยู่",
   "description_zh": "在你周圍製造一道裂痕，使你可以看見附近的[FlamesOfChayula|夏烏拉之炎]。此技能啟動時，你被視為處於裂痕中。",
-  "description_tr": "Etrafında bir yarık oluşturarak yakındaki [FlamesOfChayula|Chayula'nın alevlerini] görmeni sağlar. Bu yetenek aktifken bir yarığın içinde sayılırsın."
+  "description_tr": "Etrafında bir yarık oluşturarak yakındaki [FlamesOfChayula|Chayula'nın alevlerini] görmeni sağlar. Bu yetenek aktifken bir yarığın içinde sayılırsın.",
+  "nodes": [
+   "50098"
+  ]
  },
  {
   "name": "Ancestral Spirits",
@@ -25878,7 +25986,10 @@
   "description_ko": "[Totem|토템]을 소환할 때마다 이 스킬이 [Triggered|발동]되어, 시전자를 위해 싸우는 선대의 혼백 [Minion|소환수]를 소환합니다. 토템이 파괴되면 토템의 소환으로 발동된 선대의 혼백도 죽습니다.",
   "description_th": "สกิลนี้จะถูก [Trigger|ทริกเกอร์] ทุกครั้งที่คุณอัญเชิญ[Totem|โทเทม] ซึ่งจะอัญเชิญ[Minion|มิเนียน]วิญญาณบรรพชนมาต่อสู้เคียงข้างคุณ หากโทเทมที่อัญเชิญมิเนียนตาย วิญญาณบรรพชนที่มันอัญเชิญมาก็จะตายเช่นกัน",
   "description_zh": "此技能會於你召喚[Totem|圖騰]時[Triggered|觸發]，召喚一個先祖之靈[Minion|召喚物]為你作戰。若召喚出召喚物的圖騰死亡，由其觸發的先祖之靈也會死亡。",
-  "description_tr": "Bu yetenek, her bir [Totem|totem] çağırdığında senin için savaşacak bir atasal ruh [Minion|minyonu] çağırmak üzere [Trigger|tetiklenir]. Eğer totem ölürse onun çağrılmasıyla tetiklenen atasal ruh da ölür."
+  "description_tr": "Bu yetenek, her bir [Totem|totem] çağırdığında senin için savaşacak bir atasal ruh [Minion|minyonu] çağırmak üzere [Trigger|tetiklenir]. Eğer totem ölürse onun çağrılmasıyla tetiklenen atasal ruh da ölür.",
+  "nodes": [
+   "39411"
+  ]
  },
  {
   "name": "Ritual Sacrifice",
@@ -25926,7 +26037,10 @@
   "description_ko": "[Rarity|희귀] 몬스터의 [Corpse|시신]을 희생하여 일정 시간 동안 그 몬스터의 [MonsterModifiers|속성들]을 부여받거나, 자신의 생기를 희생하여 무작위 [MonsterModifiers|속성] 하나를 얻습니다.",
   "description_th": "สังเวย[Corpse|ศพ]ของมอนสเตอร์[Rarity|แรร์] เพื่อรับ[MonsterModifiers|ม็อดทั้งหมด]ของมันมาเป็นระยะเวลาหนึ่ง หรือรับ[MonsterModifiers|ม็อด]แบบสุ่มหนึ่งอย่างโดยเสียสละพลังชีวิตของคุณเอง",
   "description_zh": "獻祭一個[Rarity|稀有]怪物的[Corpse|屍體]，賦予你持續一段時間的該怪物[MonsterModifiers|詞綴]，或是以自身生命能量作為代價以獲得一條隨機的[MonsterModifiers|詞綴]。 ",
-  "description_tr": "Bir [Rarity|nadir] canavarın [Corpse|cesedini] feda ederek onun [MonsterModifiers|değiştiricilerini] bir süreliğine kazandırır veya kendi yaşam gücün pahasına tek bir rastgele [MonsterModifiers|değiştirici] kazandırır."
+  "description_tr": "Bir [Rarity|nadir] canavarın [Corpse|cesedini] feda ederek onun [MonsterModifiers|değiştiricilerini] bir süreliğine kazandırır veya kendi yaşam gücün pahasına tek bir rastgele [MonsterModifiers|değiştirici] kazandırır.",
+  "nodes": [
+   "30233"
+  ]
  },
  {
   "name": "Blood Boil",
@@ -25983,7 +26097,10 @@
   "description_ko": "[Presence|접근]해 있는 적들이 주기적으로 피 종기를 축적합니다. 적이 죽을 때 종기가 터지면서 주변의 적들에게 [CorruptedBlood|타락한 피]를 적용합니다.",
   "description_th": "ศัตรูใน[Presence|ระยะปรากฏกาย]ของคุณจะสะสมฝีโลหิตเป็นระยะ\r\nเมื่อพวกมันตาย ฝีเหล่านี้จะแตกออกแล้วสร้างสถานะ [CorruptedBlood|โลหิตมลทิน] ต่อศัตรูที่อยู่ใกล้พวกมัน",
   "description_zh": "在你[Presence|存在範圍]中的敵人會週期性地累積鮮血沸騰。當它們死亡後，沸騰的鮮血便會引爆，並對其附近的敵人施加[CorruptedBlood|腐化之血]。",
-  "description_tr": "[Presence|Varlığındaki] düşmanlar belirli aralıklarla kan çıbanı biriktirir. Öldüklerinde çıbanlar patlayarak yakınlarındaki düşmanlara [CorruptedBlood|bozulmuş kan] uygular."
+  "description_tr": "[Presence|Varlığındaki] düşmanlar belirli aralıklarla kan çıbanı biriktirir. Öldüklerinde çıbanlar patlayarak yakınlarındaki düşmanlara [CorruptedBlood|bozulmuş kan] uygular.",
+  "nodes": [
+   "37046"
+  ]
  },
  {
   "name": "Vivid Stampede",
@@ -26043,7 +26160,10 @@
   "description_ko": "수사슴의 혼백을 불러내, 전방으로 뛰어나가게 합니다. 수사슴은 각각 착지할 때마다 피해를 주는 충격파를 방출합니다. 가능한 최대 거리를 이동하는 수사슴은 추가로 [ShockedGround|감전 지대]를 남깁니다.",
   "description_th": "เรียกวิญญาณแห่งกวางออกมากระโจนไปด้านหน้า กวางแต่ละตัวจะปล่อยคลื่นกระแทกที่สร้างความเสียหายทุกครั้งที่มันลงสู่พื้น และกวางตัวใดที่เดินทางจนสุดระยะที่มันสามารถเดินทางได้ จะทิ้ง[ShockedGround|พื้นช็อค]เอาไว้",
   "description_zh": "呼喚靈鹿之魂，令其向前躍動。每一隻靈鹿在著地時都會釋放傷害性的震波，且任何行進至最大可行近距離的靈鹿都會留下[ShockedGround|感電地面]。",
-  "description_tr": "Geyik ruhlarını çağırarak ileriye doğru sıçramalarını sağlar. Her bir geyik yere her indiğinde hasar veren bir şok dalgası salar ve maksimum mesafeyi kat eden geyikler ayrıca ardında [ShockedGround|şoklanmış zemin] bırakır."
+  "description_tr": "Geyik ruhlarını çağırarak ileriye doğru sıçramalarını sağlar. Her bir geyik yere her indiğinde hasar veren bir şok dalgası salar ve maksimum mesafeyi kat eden geyikler ayrıca ardında [ShockedGround|şoklanmış zemin] bırakır.",
+  "nodes": [
+   "41401"
+  ]
  },
  {
   "name": "Wild Protector",
@@ -26098,7 +26218,10 @@
   "description_ko": "곰 혼백 [Companion|반려수]를 불러냅니다. 곰 혼백은 적들에게 달려들어 [Maim|힘줄을 절단]하고 강타로 생명력을 [Leech|흡수]하며, 주기적으로 포효하여 적을 [Intimidate|위협]합니다. 곰 혼백을 불러내도 [Companion|반려수] 제한까지 남은 수는 줄어들지 않습니다.",
   "description_th": "เรียก[Companion|สหาย]วิญญาณหมีให้ออกมาเพื่อตะปบศัตรูของคุณ วิญญาณหมีจะพุ่งไปยังศัตรูเพื่อ[Maim|หักขา]พวกมัน [Leech|ดูด]พลังชีวิตด้วยการทุบ และแผดเสียงคำรามเป็นระยะเพื่อ[Intimidate|ข่มขู่]ศัตรู วิญญาณหมีจะไม่ถูกนับรวมในการจำกัดจำนวน[Companion|สหาย]ของคุณ",
   "description_zh": "召喚熊之魂靈[Companion|盟友]爪擊敵人。熊之魂靈會躍向敵人並[Maim|癱瘓]他們，透過其重擊[Leech|偷取]生命，且週期性的怒吼以[Intimidate|威嚇]敵人。召喚熊之魂靈不視作占用[Companion|盟友]上限。",
-  "description_tr": "Düşmanlarını parçalaması için bir ayı ruhu [Companion|yoldaşı] çağırır. Ayı ruhu düşmanlara sıçrayarak onları [Maim|sakatlar], çarpmasıyla can [Leech|sömürür] ve belirli aralıklarla kükreyerek düşmanları [Intimidate|yıldırır]. Ayı ruhu, [Companion|yoldaş] limitine dâhil edilmez."
+  "description_tr": "Düşmanlarını parçalaması için bir ayı ruhu [Companion|yoldaşı] çağırır. Ayı ruhu düşmanlara sıçrayarak onları [Maim|sakatlar], çarpmasıyla can [Leech|sömürür] ve belirli aralıklarla kükreyerek düşmanları [Intimidate|yıldırır]. Ayı ruhu, [Companion|yoldaş] limitine dâhil edilmez.",
+  "nodes": [
+   "62743"
+  ]
  },
  {
   "name": "Hollow Form",
@@ -26178,7 +26301,10 @@
     "UsedByProxy",
     "SupportedByHollowForm"
    ]
-  }
+  },
+  "nodes": [
+   "1739"
+  ]
  },
  {
   "name": "Hollow Focus",
@@ -26237,7 +26363,10 @@
   "description_ko": "활성화된 동안, 실체 없는 종이 주기적으로 플레이어 근처에 나타납니다. [Hit|명중] 시 종이 즉시 파괴되며 충격파가 생성되어 주변 적들에게 피해를 주고 [PrimedStun|기절 준비 완료] 상태인 적에게는 [HeavyStun|강력 기절]을 유발합니다. 종은 항상 [PrimedStun|기절 준비 완료] 상태이고, [CullingStrike|마무리 타격]이 가능하며, 종에 대한 [Hit|명중]은 항상 [Critical|치명타로 명중]합니다.",
   "description_th": "ขณะที่สกิลนี้ทำงาน ระฆังวิญญาณจะปรากฏขึ้นเป็นระยะใกล้คุณ การ[Hit|ปะทะ]ของคุณจะทำลายระฆังทันที สร้างคลื่นกระแทกที่สร้างความเสียหายให้กับศัตรูใกล้เคียงและทำให้เกิด[HeavyStun|สตันหนัก]กับศัตรูที่[PrimedStun|พร้อมสตัน] ระฆังเหล่านี้เองก็[PrimedStun|พร้อมสตัน]เสมอ พวกมันสามารถถูก[CullingStrike|จู่โจมปลิดชีพ]ได้ และการ[Hit|ปะทะ]กับพวกมันจะเป็น[Critical|คริติคอล]เสมอ",
   "description_zh": "啟動時，幻影之鐘會週期性的在你周遭出現。你的[Hit|擊中]會立即摧毀鐘，創造一道會對周遭敵人造成傷害並[HeavyStun|沉重暈眩][PrimedStun|可暈眩]敵人的震波。這些鐘本身總是[PrimedStun|可暈眩]，且可以被[CullingStrike|撲殺]，且以其為目標的[Hit|擊中]總是[Critical|暴擊]。",
-  "description_tr": "Aktifken, yakınında belirli aralıklarla ruhani çanlar belirir. [Hit|Vuruşların] çanları anında yok ederek yakındaki düşmanlara hasar veren ve [PrimedStun|sersemletmeye hazır] düşmanlarda bir [HeavyStun|ağır sersemletmeye] neden olan bir şok dalgası oluşturur. Çanların kendisi her zaman [PrimedStun|sersemletmeye hazırdır], [CullingStrike|infaz edilebilirler] ve onlara yapılan [Hit|vuruşlar] her zaman [Critical|kritik vuruştur]."
+  "description_tr": "Aktifken, yakınında belirli aralıklarla ruhani çanlar belirir. [Hit|Vuruşların] çanları anında yok ederek yakındaki düşmanlara hasar veren ve [PrimedStun|sersemletmeye hazır] düşmanlarda bir [HeavyStun|ağır sersemletmeye] neden olan bir şok dalgası oluşturur. Çanların kendisi her zaman [PrimedStun|sersemletmeye hazırdır], [CullingStrike|infaz edilebilirler] ve onlara yapılan [Hit|vuruşlar] her zaman [Critical|kritik vuruştur].",
+  "nodes": [
+   "19370"
+  ]
  },
  {
   "name": "Hollow Resonance",
@@ -26291,7 +26420,10 @@
   "description_ko": "등에 실체 없는 종을 부착합니다. 다른 스킬이 [Critical|치명타 명중]하면 종소리가 울려퍼지며 주변 적들에게 피해를 줍니다.",
   "description_th": "ติดระฆังวิญญาณไว้ที่หลังของคุณ การ[Critical|ปะทะคริติคอล]ด้วยสกิลอื่นจะทำให้ระฆังส่งเสียงดัง สร้างความเสียหายให้กับศัตรูใกล้เคียง",
   "description_zh": "將一座幻影之鐘扛到你的背上。以其他技能[Critical|暴擊擊中]時會使鐘聲迴盪，對周遭敵人造成傷害。",
-  "description_tr": "Sırtına ruhani bir çan takar. Diğer yeteneklerle yapılan [Critical|kritik vuruşlar], çanın çalmasına ve yakındaki düşmanlara hasar vermesine neden olur."
+  "description_tr": "Sırtına ruhani bir çan takar. Diğer yeteneklerle yapılan [Critical|kritik vuruşlar], çanın çalmasına ve yakındaki düşmanlara hasar vermesine neden olur.",
+  "nodes": [
+   "17356"
+  ]
  },
  {
   "name": "Mirage Deadeye",
@@ -26370,7 +26502,10 @@
     "UsedByProxy",
     "SupportedByMirageDeadeye"
    ]
-  }
+  },
+  "nodes": [
+   "5817"
+  ]
  },
  {
   "name": "Inevitable Agony",
@@ -26428,7 +26563,10 @@
   "description_ko": "잠시 후 범위 내의 모든 적에게 [Debuff|디버프]를 걸어, 적이 [Hit|명중]으로 받는 피해의 일부를 [Debuff|디버프]로 추적합니다. [Debuff|디버프]의 지속시간이 만료되거나 [Debuff|디버프]가 대상을 죽일 수 있을 때 대상이 추적했던 피해와 동일한 양의 [LifeLoss|생명력을 잃습니다].",
   "description_th": "สร้าง [Debuff|ดีบัฟ] ให้กับทุกเป้าหมายในพื้นที่ เพื่อให้ความเสียหายบางส่วนที่พวกมันได้รับจาก [Hit|การปะทะ] ถูกสะสมไว้ใน[Debuff|ดีบัฟ]นี้ และเมื่อระยะเวลาของ[Debuff|ดีบัฟ]หมดลงหรือการสะสมสามารถสังหารเป้าหมายได้ เป้าหมายจะ[LifeLoss|สูญเสียพลังชีวิต]ทันทีเท่ากับความเสียหายที่ถูกสะสมไว้ทั้งหมด",
   "description_zh": "在短暫延遲後[Debuff|減益效果]一片區域內的所有目標，使其受到的一部分[Hit|擊中]傷害被[Debuff|減益效果]效果追蹤。當[Debuff|減益效果]效果的持續時間結束或目標會被其擊殺時，他們會[LifeLoss|失去]等同於追蹤傷害的生命。",
-  "description_tr": "Bir alandaki tüm hedefleri [Debuff|zayıflatarak] [Hit|vuruşlardan] aldıkları hasarın bir kısmının [Debuff|zayıflatma] tarafından takip edilmesine neden olur. [Debuff|Zayıflatmanın] süresi dolduğunda veya hedefi öldürebilecek duruma geldiğinde, hedef takip edilen hasarla eşit miktarda canı tek seferde [LifeLoss|kaybeder]."
+  "description_tr": "Bir alandaki tüm hedefleri [Debuff|zayıflatarak] [Hit|vuruşlardan] aldıkları hasarın bir kısmının [Debuff|zayıflatma] tarafından takip edilmesine neden olur. [Debuff|Zayıflatmanın] süresi dolduğunda veya hedefi öldürebilecek duruma geldiğinde, hedef takip edilen hasarla eşit miktarda canı tek seferde [LifeLoss|kaybeder].",
+  "nodes": [
+   "42035"
+  ]
  },
  {
   "name": "Called Shots",
@@ -26491,7 +26629,10 @@
    ],
    "exclude": [],
    "adds": []
-  }
+  },
+  "nodes": [
+   "59913"
+  ]
  },
  {
   "name": "Fire Spell on Hit",
@@ -26563,7 +26704,10 @@
    "adds": [
     "Triggered"
    ]
-  }
+  },
+  "nodes": [
+   "22541"
+  ]
  },
  {
   "name": "Manifest Weapon",
@@ -26616,7 +26760,10 @@
   "description_ko": "주 [Melee|근접] [MartialWeapon|무도 무기]의 복제품을 불멸의 [Companion|반려수]로 현현시켜 시전자의 편에서 싸우게 만듭니다. 통상적인 [Strike|타격]에 더해, 현현한 무기가 무기 유형에 따라 추가 [Attack|공격]을 획득합니다.",
   "description_th": "สำแดงร่างจำลองจาก [MartialWeapon|อาวุธจู่โจม][Melee|ประชิด]มือหลักของคุณ มาเป็น[Companion|สหาย]อมตะที่พร้อมต่อสู้เคียงข้างคุณ นอกจากมันจะทำการ[Strike|ฟาด]โดยทั่วไป อาวุธที่สำแดงออกมาจะมีการ[Attack|โจมตี]เพิ่มเติมตามชนิดของอาวุธนั้น",
   "description_zh": "幻化出一個你主手[Melee|近戰][MartialWeapon|軍用武器]的複製體，讓它成為不朽[Companion|盟友]與你並肩作戰。除了標準的[Strike|打擊]之外，幻化武器會根據其武器類型獲得一種額外的[Attack|攻擊]。",
-  "description_tr": "Yanında savaşması için birincil silahındaki [Melee|yakın dövüş] [MartialWeapon|savaş silahının] bir kopyasını ölümsüz bir [Companion|yoldaş] olarak ortaya çıkarır. Ortaya çıkarılan silah, standart [Strike|darbelerine] ek olarak silah türüne bağlı olarak ilave bir [Attack|saldırı] kazanır."
+  "description_tr": "Yanında savaşması için birincil silahındaki [Melee|yakın dövüş] [MartialWeapon|savaş silahının] bir kopyasını ölümsüz bir [Companion|yoldaş] olarak ortaya çıkarır. Ortaya çıkarılan silah, standart [Strike|darbelerine] ek olarak silah türüne bağlı olarak ilave bir [Attack|saldırı] kazanır.",
+  "nodes": [
+   "47184"
+  ]
  },
  {
   "name": "Temper Weapon",
@@ -26670,7 +26817,10 @@
   "description_ko": "[Channelling|집중을 유지]하여 주 [Melee|근접] [MartialWeapon|무도 무기]를 담금질합니다. 모루를 망치로 타격할 때마다 다음 [Attack|공격]이 [Empowered|강화]되어 적 [Hit|명중] 시 발화합니다.",
   "description_th": "[Channelling|แชนเนล]เพื่อตี[MartialWeapon|อาวุธจู่โจม][Melee|ประชิด]มือหลักของคุณ ค้อนที่ตีทั่งแต่ละครั้งจะ[Empowered|เสริมฤทธิ์]ให้การ[Attack|โจมตี]หลังจากนั้นเผาไหม้ (Combust) เมื่อ[Hit|ปะทะ]ศัตรู",
   "description_zh": "[Channelling|引導]以鍛鍊你的主手[Melee|近戰][MartialWeapon|軍用武器]。每次用錘子敲打鐵砧會[Empowered|賦能]後續的[Attack|攻擊]，在[Hit|擊中]敵人時造成戰燃。",
-  "description_tr": "Birincil silahındaki [Melee|yakın dövüş] [MartialWeapon|savaş silahını] dövmek için [Channelling|odaklanır]. Çekicin örse her vuruşu, düşmanlara [Hit|vurulduğunda] alev almaları için sonraki [Attack|saldırıları] [Empowered|kuvvetlendirir]."
+  "description_tr": "Birincil silahındaki [Melee|yakın dövüş] [MartialWeapon|savaş silahını] dövmek için [Channelling|odaklanır]. Çekicin örse her vuruşu, düşmanlara [Hit|vurulduğunda] alev almaları için sonraki [Attack|saldırıları] [Empowered|kuvvetlendirir].",
+  "nodes": [
+   "60298"
+  ]
  },
  {
   "name": "Supporting Fire",
@@ -26721,7 +26871,10 @@
   "description_ko": "플레이어 뒤에 자리를 잡는 포병대 [Minion|소환수]를 영입합니다. 포병대는 기다리다가 [Command|명령]을 받으면 목표 지점에 화살 포화를 퍼붓습니다.",
   "description_th": "เกณฑ์[Minion|มิเนียน]กองปืนใหญ่ที่ประจำตำแหน่งด้านหลังคุณ พวกเขาจะรอการ[Command|สั่งการ]ของคุณในการยิงศรเป็นระลอกลงมายังตำแหน่งเป้าหมาย",
   "description_zh": "招募會在你後方就定位的砲火[Minion|召喚物]。他們會等待你的[Command|號令]，隨後朝目標位置發射無數的箭矢。",
-  "description_tr": "Arkanda pozisyon alan topçu [Minion|minyonları] toplar. Senin [Command|emrini] beklerler, ardından hedef konuma ok yaylımı ateşlerler."
+  "description_tr": "Arkanda pozisyon alan topçu [Minion|minyonları] toplar. Senin [Command|emrini] beklerler, ardından hedef konuma ok yaylımı ateşlerler.",
+  "nodes": [
+   "1988"
+  ]
  },
  {
   "name": "Unleash",
@@ -26827,7 +26980,10 @@
   "description_ko": "활성화된 동안 구르기를 사용하면 단명하는 [Shade|음영]을 생성합니다. 이렇게 생성된 [Shade|음영]은 생명력이 1이며, 적 [Hit|명중]으로 파괴되면 폭발이 [Trigger|발동]합니다.",
   "description_th": "ขณะที่สกิลนี้ทำงาน จะสร้าง[Shade|ร่างแฝง]อายุสั้นทุกครั้งที่คุณกลิ้งหลบ [Shade|ร่างแฝง]ที่สร้างด้วยวิธีนี้มีพลังชีวิต 1 หน่วย และจะ[Trigger|ทริกเกอร์]ระเบิดหากถูกทำลายด้วยการ[Hit|ปะทะ]ของศัตรู",
   "description_zh": "啟動期間，每當你翻滾閃避時便會創造一個短暫存在的[Shade|幽影]。以此方式創造的[Shade|幽影]擁有 1 點生命，若被敵人[Hit|擊中]摧毀則會[Trigger|觸發]一次爆炸。",
-  "description_tr": "Aktifken, her yuvarlandığında kısa ömürlü bir [Shade|karaltı] oluşturur. Bu şekilde oluşturulan [Shade|karaltılar] 1 cana sahiptir ve bir düşman [Hit|vuruşuyla] yok edildiğinde bir patlama [Trigger|tetikler]."
+  "description_tr": "Aktifken, her yuvarlandığında kısa ömürlü bir [Shade|karaltı] oluşturur. Bu şekilde oluşturulan [Shade|karaltılar] 1 cana sahiptir ve bir düşman [Hit|vuruşuyla] yok edildiğinde bir patlama [Trigger|tetikler].",
+  "nodes": [
+   "31116"
+  ]
  },
  {
   "name": "Armour Explosion",
@@ -30740,7 +30896,10 @@
   "description_ko": "불타는 폭발이나 지직거리는 번개, 얼어붙은 투사체의 파동 등을 방출합니다. 폭발이 방출될 확률은 [Strength|힘], 번개는 [Dexterity|민첩], 파동은 [Intelligence|지능]에 비례합니다.",
   "description_th": "สร้างระเบิดไฟ, สายฟ้าชิ่ง หรือคลื่นพลังน้ำแข็งออกมา โดยมีโอกาสเป็นระเบิดไฟตามสัดส่วนของ [Strength] มีโอกาสเป็นสายฟ้าตามสัดส่วนของ [Dexterity] และมีโอกาสเป็นคลื่นพลังน้ำแข็งตามสัดส่วนของ [Intelligence]",
   "description_zh": "製造烈炎爆炸、電弧弩箭或冰之波動的投射物。爆炸的機率與你的[Strength|力量]成正比；弩箭的機率與你的[Dexterity|敏捷]成正比；波動的機率與你的[Intelligence|智慧]成正比。",
-  "description_tr": "Ateşli bir patlama, sıçrayan bir yıldırım atımı veya buzlu bir atış dalgası oluşturur. Patlama olasılığı [Strength|kuvvetin] ile, atım şansı [Dexterity|çevikliğin] ile ve dalga şansı [Intelligence|zekân] ile orantılıdır."
+  "description_tr": "Ateşli bir patlama, sıçrayan bir yıldırım atımı veya buzlu bir atış dalgası oluşturur. Patlama olasılığı [Strength|kuvvetin] ile, atım şansı [Dexterity|çevikliğin] ile ve dalga şansı [Intelligence|zekân] ile orantılıdır.",
+  "nodes": [
+   "52448"
+  ]
  },
  {
   "name": "Ice Shot",
@@ -33290,7 +33449,10 @@
   "description_ko": "비-[Channelling|집중 유지] [Spell|주문]이 최대 마나에 따라 추가 마나를 소모하여 현재 마나에 따라 추가 [Fire|화염] 피해를 줍니다. [HighMana|마나가 높은 상태]에서는 두 수치 모두 2배가 됩니다.",
   "description_th": "ทำให้[Spell|เวท]ที่ไม่ใช่สกิล[Channelling|แชนเนล]ของคุณมีค่าใช้งานมานาเพิ่มเติมตามมานาสูงสุด และสร้างความเสียหาย [Fire|ไฟ] เพิ่มเติมตามมานาปัจจุบันของคุณ ทั้งสองอย่างเพิ่มเป็นสองเท่าขณะที่คุณมี[HighMana|มานาสูง]",
   "description_zh": "使你的非[Channelling|引導][Spell|法術]根據你的最大魔力消耗額外魔力，並根據你當前的魔力造成額外[Fire|火焰]傷害。",
-  "description_tr": "[Channelling|Odaklanma] olmayan [Spell|büyülerinin] maksimum manana bağlı olarak fazladan mana tüketip mevcut manana göre ilave [Fire|ateş] hasarı vermesine neden olur. [HighMana|Yüksek manaya] sahipken iki etki de ikiye katlanır."
+  "description_tr": "[Channelling|Odaklanma] olmayan [Spell|büyülerinin] maksimum manana bağlı olarak fazladan mana tüketip mevcut manana göre ilave [Fire|ateş] hasarı vermesine neden olur. [HighMana|Yüksek manaya] sahipken iki etki de ikiye katlanır.",
+  "nodes": [
+   "34419"
+  ]
  },
  {
   "name": "Magnetic Salvo",
@@ -33654,7 +33816,10 @@
   "description_ko": "비-[Herald|전령] [Attack|공격] [Hit|명중] 시 [Decay|부패]를 유발하고, [Attack|공격]이 대상에게 [KillingBlow|최후의 일격]을 가할 경우 대상에게 걸린 [Decay|부패]를 소모하여 무기 피해에 기반하지 않은 [Chaos|카오스] 피해의 폭발을 일으킵니다. 이 폭발은 몽상가의 진노로 대상을 죽이기 전에도 일어날 수 있습니다.",
   "description_th": "การ[Hit|ปะทะ]ด้วยการ[Attack|โจมตี]ที่ไม่ใช่[Herald|สาสน์]ของคุณจะสร้างสถานะ [Decay|เสื่อมสลาย] เมื่อการ[Attack|โจมตี]ของคุณทำ[KillingBlow|การปะทะสังหาร]ต่อเป้าหมาย จะ[Consume|กลืนกิน]สถานะ [Decay|เสื่อมสลาย] บนเป้าหมายนั้นเพื่อให้เกิดระเบิดความเสียหาย [Chaos|เคออส] ซึ่งไม่ขึ้นอยู่กับอาวุธของคุณ คุณยังใช้ พิโรธของผู้ฝันใฝ่ เพื่อให้เกิดระเบิดเหล่านี้ก่อนที่เป้าหมายจะถูกสังหารได้",
   "description_zh": "使你的非[Herald|捷]類[Attack|攻擊][Hit|擊中]會施加[Decay|衰敗]，且當你的[Attack|攻擊]對目標造成[KillingBlow|致命一擊]時，會[Consume|消耗]該目標身上的[Decay|衰敗]並引發[Chaos|混沌]傷害爆炸，此傷害不取決於你的武器。使用「幻夢者之怒」亦可在目標被擊殺前引發此類爆炸。",
-  "description_tr": "[Herald|Elçi] olmayan [Attack|saldırı] [Hit|vuruşlarının] [Decay|çürüme] uygulamasını sağlar. Eğer [Attack|saldırıların] hedeflere [KillingBlow|öldürücü vuruş] yaparsa hedeflerin üzerindeki [Decay|çürümeyi] [Consume|tüketerek] silahına bağlı olmayan [Chaos|kaos] hasarı patlamalarına neden olur. Bu patlamalar, bir hedef Hayalperest'in Gazabı kullanılarak öldürülmeden önce de gerçekleştirilebilir."
+  "description_tr": "[Herald|Elçi] olmayan [Attack|saldırı] [Hit|vuruşlarının] [Decay|çürüme] uygulamasını sağlar. Eğer [Attack|saldırıların] hedeflere [KillingBlow|öldürücü vuruş] yaparsa hedeflerin üzerindeki [Decay|çürümeyi] [Consume|tüketerek] silahına bağlı olmayan [Chaos|kaos] hasarı patlamalarına neden olur. Bu patlamalar, bir hedef Hayalperest'in Gazabı kullanılarak öldürülmeden önce de gerçekleştirilebilir.",
+  "nodes": [
+   "34817"
+  ]
  },
  {
   "name": "Withering Presence",
@@ -46644,7 +46809,10 @@
   "description_ko": "자신의 무기에 [Surge|쇄도]를 부여합니다. 이 무기로 가하는 비-[Melee|근접] [Projectile|투사체] [Attack|공격]이 [Surge|쇄도]를 소모하여 발사되는 [Projectile|투사체]가 비행 종료 시 폭발하게 합니다.",
   "description_th": "มอบสถานะ [Surge|กระแสธาตุ] ให้กับอาวุธของคุณ การใช้อาวุธนั้น[Attack|โจมตี]ด้วย[Projectile|โพรเจกไทล์]ที่ไม่ใช่[Melee|ประชิด]จะกลืนกินสถานะ [Surge|กระแสธาตุ] เพื่อทำให้[Projectile|โพรเจกไทล์]ที่ยิงออกมาระเบิดออกเมื่อถึงปลายทาง",
   "description_zh": "賦予你的武器[Surge|波動]。該武器的非[Melee|近戰][Projectile|投射物][Attack|攻擊]會消耗[Surge|波動]，使得射出的[Projectile|投射物]在抵達飛行終點時爆炸。",
-  "description_tr": "Silahına [Surge|akın] kazandırır. Bu silahla yapılan [Melee|yakın dövüş] olmayan [Projectile|atış] [Attack|saldırıları], [Surge|akınları] tüketerek fırlatılan [Projectile|atışların] uçuşlarının sonunda patlamasına neden olur."
+  "description_tr": "Silahına [Surge|akın] kazandırır. Bu silahla yapılan [Melee|yakın dövüş] olmayan [Projectile|atış] [Attack|saldırıları], [Surge|akınları] tüketerek fırlatılan [Projectile|atışların] uçuşlarının sonunda patlamasına neden olur.",
+  "nodes": [
+   "7979"
+  ]
  },
  {
   "name": "Chaotic Surge",
@@ -50635,7 +50803,10 @@
   "description_ko": "다음으로 사용하는 [Projectile|투사체] 스킬이 [Empowered|강화]되어, 추가 [Projectile|투사체]를 생성하고 더 빨리 날아갑니다.",
   "description_th": "[Empowered|เสริมฤทธิ์]สกิล[Projectile|โพรเจกไทล์]ถัดไปที่คุณใช้ ทำให้มันสร้าง[Projectile|โพรเจกไทล์]เพิ่มเติมและมีความเร็วมากขึ้น",
   "description_zh": "[Empowered|賦能]下一個由你使用的[Projectile|投射物]技能，使其創造額外[Projectile|投射物]並飛的更快。",
-  "description_tr": "Kullandığın bir sonraki [Projectile|atış] yeteneğini [Empowered|kuvvetlendirerek] fazladan [Projectile|atış] oluşturmasını ve daha hızlı uçmasını sağlar."
+  "description_tr": "Kullandığın bir sonraki [Projectile|atış] yeteneğini [Empowered|kuvvetlendirerek] fazladan [Projectile|atış] oluşturmasını ve daha hızlı uçmasını sağlar.",
+  "nodes": [
+   "46070"
+  ]
  },
  {
   "name": "Feast of Flesh",
@@ -50794,7 +50965,10 @@
   ],
   "cannot_be_supported": false,
   "buff_icon": null,
-  "description": ""
+  "description": "",
+  "nodes": [
+   "45602"
+  ]
  },
  {
   "name": "Spellslinger",
@@ -51874,7 +52048,10 @@
   "description_ko": "적들을 [ElementalDamage|원소] 피해로 [Hit|명중]하여 [Glory|영광]을 축적합니다. [Glory|영광]이 최대일 때, 일정 시간 동안 걸어다니는 종말이 되어 이 [Buff|버프]가 지속되는 동안 여러 개의 강력한 [ElementalDamage|원소] 스킬 중 하나를 일정 간격으로 [Trigger|발동]시킵니다.",
   "description_th": "สั่งสม[Glory|บารมี]ด้วยการ[Hit|ปะทะ]ศัตรูด้วยความเสียหาย[ElementalDamage|ธาตุ] เมื่อคุณมี[Glory|บารมี]เต็ม คุณจะสามารถกลายร่างเป็นตัวนำพาความวินาศได้ในระยะเวลาหนึ่ง ซึ่งจะ [Trigger|ทริกเกอร์] หนึ่งในสกิล [ElementalDamage|ธาตุ] อันทรงพลังออกมาทีละสกิลอย่างต่อเนื่องขณะที่[Buff|บัฟ]ยังคงอยู่",
   "description_zh": "透過以[ElementalDamage|元素]傷害 [Hit|擊中] 敵人來累積[Glory|榮耀]。當你擁有最大[Glory|榮耀]時，你能在持續時間內成為行走災厄，在[Buff|增益效果]持續時間內週期性的[Trigger|觸發]多個強力[ElementalDamage|元素]技能中的一種。 ",
-  "description_tr": "Düşmanlara [ElementalDamage|elemental] hasar ile [Hit|vuruş] yaparak [Glory|görkem] biriktirir. Maksimum [Glory|görkeme] ulaştığında bir süreliğine yürüyen Kıyamet'e dönüşebilirsin; bu [Buff|güçlendirme] sürdüğü sürece belirli aralıklarla birden fazla güçlü [ElementalDamage|elemental] yetenekten birini [Trigger|tetikler]."
+  "description_tr": "Düşmanlara [ElementalDamage|elemental] hasar ile [Hit|vuruş] yaparak [Glory|görkem] biriktirir. Maksimum [Glory|görkeme] ulaştığında bir süreliğine yürüyen Kıyamet'e dönüşebilirsin; bu [Buff|güçlendirme] sürdüğü sürece belirli aralıklarla birden fazla güçlü [ElementalDamage|elemental] yetenekten birini [Trigger|tetikler].",
+  "nodes": [
+   "28745"
+  ]
  },
  {
   "name": "Mark of Siphoning I",
@@ -53831,7 +54008,10 @@
   "description_ko": "적들에게 [Chaos|카오스] 피해를 주어 [Glory|영광]을 축적합니다. [Glory|영광]이 최대치일 때는 몽상가에게 자신의 몸에 깃들어 달라고 청하여, 잠시 그의 [Archon|집정관]이 될 수 있습니다.",
   "description_th": "สั่งสม[Glory|บารมี]ด้วยการสร้างความเสียหาย [Chaos|เคออส] ต่อศัตรู เมื่อคุณมี[Glory|บารมี]เต็ม คุณสามารถเชื้อเชิญให้ผู้ฝันใฝ่เข้าทรงร่างของคุณได้ ทำให้คุณกลายเป็น[Archon|อาร์คอน]ของเขาชั่วขณะ",
   "description_zh": "透過對敵人造成[Chaos|混沌]傷害來累積[Glory|榮耀]。當你擁有最大[Glory|榮耀]時，你可以懇求幻夢者寄宿於你體內，短暫成為他的[Archon|統治者]。",
-  "description_tr": "Düşmanlara [Chaos|kaos] hasarı vererek [Glory|görkem] biriktirir. Maksimum [Glory|görkeme] ulaştığında bedenine yerleşmesi için Hayalperest'e yakarabilir ve kısa süreliğine onun [Archon|arkonu] olabilirsin."
+  "description_tr": "Düşmanlara [Chaos|kaos] hasarı vererek [Glory|görkem] biriktirir. Maksimum [Glory|görkeme] ulaştığında bedenine yerleşmesi için Hayalperest'e yakarabilir ve kısa süreliğine onun [Archon|arkonu] olabilirsin.",
+  "nodes": [
+   "34567"
+  ]
  },
  {
   "name": "Wildwood's Gifts",
@@ -55431,7 +55611,10 @@
   "description_ko": "활성화된 동안 번쩍이는 방어막을 소환합니다. 이 방어막은 [Attributes|능력치] 유형별로 플레이어를 보호해 주는 보석 티끌을 지속적으로 축적하지만, [Hit|명중]당할 시 무작위 티끌 하나를 잃습니다.",
   "description_th": "ขณะที่สกิลนี้ทำงาน เสกม่านพลังระยิบระยับขึ้นมาที่จะคอยสะสมพลังจากละอองมณีปกป้องของแต่ละ[Attributes|คุณสมบัติ]อย่างต่อเนื่อง แต่จะสูญเสียละอองแบบสุ่ม 1 ระดับ เมื่อคุณโดน[Hit|ปะทะ]",
   "description_zh": "啟動時，召喚一道閃耀屏障，隨時間積累每種[Attributes|屬性]類型的保護寶石碎片，但每次受到[Hit|擊中]時會失去一個隨機碎片。",
-  "description_tr": "Aktifken zamanla her [Attributes|nitelik] türünden koruyucu mücevher zerreleri biriktiren parıltılı bir bariyer oluşturur fakat [Hit|vuruş] aldığında rastgele bir zerre kaybolur."
+  "description_tr": "Aktifken zamanla her [Attributes|nitelik] türünden koruyucu mücevher zerreleri biriktiren parıltılı bir bariyer oluşturur fakat [Hit|vuruş] aldığında rastgele bir zerre kaybolur.",
+  "nodes": [
+   "11641"
+  ]
  },
  {
   "name": "Concussive Runes",
@@ -55592,7 +55775,10 @@
   "description_ko": "활성화된 동안 근처에 강렬한 룬 에너지가 깃든 지점이 드러납니다. 이러한 지점 위에 서 있으면 피해가 대폭 높아지지만, [Ward|룬 수호]가 계속 소진됩니다. [Ward|룬 수호]가 고갈되면 에너지가 일시적으로 소멸합니다.",
   "description_th": "ขณะที่สกิลนี้ทำงาน พื้นที่ใกล้ๆ ที่มีพลังงานอักขระหนาแน่นจะถูกเปิดเผยออกมา เมื่อคุณยืนอยู่บนพื้นที่นี้ คุณจะได้รับความเสียหายเพิ่มขึ้นอย่างมาก แต่จะสูญเสีย [Ward|วอร์ดอักขระ] อย่างต่อเนื่อง เมื่อ[Ward|วอร์ดอักขระ]หมด พลังงานนั้นจะสลายไปชั่วคราว",
   "description_zh": "啟動時，定期在你附近顯現強烈符文能量的區域。站在其上會給予你強大的傷害加成，但會持續消耗你的[Ward|符文保護]。[Ward|符文保護]耗盡時，能量將會暫時消散。",
-  "description_tr": "Aktifken yoğun rünik enerji alanları sana görünür hâle gelir. Bu alanların üzerinde durmak sana güçlü bir hasar geliştirmesi sağlar fakat sürekli olarak [Ward|rünik korumanı] emer. [Ward|Rünik koruman] tamamen tükendiğinde bu enerji geçici olarak dağılır."
+  "description_tr": "Aktifken yoğun rünik enerji alanları sana görünür hâle gelir. Bu alanların üzerinde durmak sana güçlü bir hasar geliştirmesi sağlar fakat sürekli olarak [Ward|rünik korumanı] emer. [Ward|Rünik koruman] tamamen tükendiğinde bu enerji geçici olarak dağılır.",
+  "nodes": [
+   "53147"
+  ]
  },
  {
   "name": "Frostflame Nova",
@@ -56682,7 +56868,10 @@
   "description_ko": "활성화된 동안 적에게 [Immobilised|이동 불가]를 유발하거나 처치하면 일정 확률로 [Ward|룬 수호] [Remnant|잔류물]이 생성됩니다. 이 [Remnant|잔류물]로 플레이어의 [Ward|룬 수호]가 [Overflow|넘칠] 수 있습니다.",
   "description_th": "ขณะที่สกิลนี้ทำงาน ศัตรูที่คุณ[Immobilised|ทำให้ขยับไม่ได้]หรือสังหารจะมีโอกาสสร้าง [Remnant|หยาด][Ward|วอร์ดอักขระ] ขึ้นมา ซึ่ง[Remnant|หยาด]เหล่านี้สามารถ[Overflow|เอ่อล้น][Ward|วอร์ดอักขระ]ของคุณได้",
   "description_zh": "啟動時，你[Immobilised|禁錮]或擊殺的敵人有機率生成[Ward|符文保護][Remnant|痕跡]。這些[Remnant|痕跡]可以[Overflow|溢出]你的[Ward|符文保護]。",
-  "description_tr": "Aktifken [Immobilised|hareketsiz bıraktığın] veya öldürdüğün düşmanların bir [Ward|rünik koruma] [Remnant|kalıntısı] oluşturma şansı vardır. Bu [Remnant|kalıntılar] [Ward|rünik korumanı] [Overflow|taşırabilir]."
+  "description_tr": "Aktifken [Immobilised|hareketsiz bıraktığın] veya öldürdüğün düşmanların bir [Ward|rünik koruma] [Remnant|kalıntısı] oluşturma şansı vardır. Bu [Remnant|kalıntılar] [Ward|rünik korumanı] [Overflow|taşırabilir].",
+  "nodes": [
+   "51605"
+  ]
  },
  {
   "name": "Wardbound Minions",
@@ -56917,7 +57106,10 @@
   "description_ko": "[Ward|룬 수호]를 사용해 베리시움 화산을 생성합니다. 이 화산은 처음 분출할 때 피해를 주고, [Fragment|얼음 파편]을 [Trigger|발동]합니다.",
   "description_th": "จ่าย [Ward|วอร์ดอักขระ] เพื่อสร้างภูเขาไฟเวริเซียมขึ้นมาและสร้างความเสียหายทันทีที่เกิดการปะทุ จากนั้น [Trigger|ทริกเกอร์] [Fragment|เศษน้ำแข็ง] ออกมา",
   "description_zh": "消耗[Ward|符文保護]以創造一座維里西姆火山，在初始噴發時造成傷害並[Trigger|觸發][Fragment|寒冰碎片]。",
-  "description_tr": "[Ward|Rünik koruma] harcayarak ilk patlamasında hasar veren ve [Fragment|buz parçaları] [Trigger|tetikleyen] bir verisyum volkanı oluşturur."
+  "description_tr": "[Ward|Rünik koruma] harcayarak ilk patlamasında hasar veren ve [Fragment|buz parçaları] [Trigger|tetikleyen] bir verisyum volkanı oluşturur.",
+  "nodes": [
+   "53928"
+  ]
  },
  {
   "name": "Conductive Runes",
@@ -57035,7 +57227,10 @@
   "description_ko": "[Ward|룬 수호]를 사용해 전방의 부채꼴 범위에 여러 [Hazard|위해 요소] 룬을 생성합니다. 이 룬들은 일정 시간이 흐르면 무장되고, 무장 후 적이 밟으면 작동해 폭발합니다. 폭발 시 [MartialWeapon|무기]의 피해에 기반하지 않은 [Attack|공격] 피해를 주고 [Electrocute|전기 처형] 축적을 적용합니다.",
   "description_th": "จ่าย [Ward|วอร์ดอักขระ] เพื่อสร้างอักขระ[Hazard|อันตราย]เป็นทรงกรวยตรงหน้าคุณและจะติดตั้งเสร็จเมื่อเวลาผ่านไป หลังจากติดตั้งเสร็จแล้วอักขระเหล่านี้จะออกฤทธิ์เมื่อศัตรูเหยียบพวกมัน และระเบิดสร้างความเสียหาย [Attack|โจมตี] ที่ไม่ได้ขึ้นอยู่กับความเสียหายของ[MartialWeapon|อาวุธ]ของคุณ และสะสมสถานะ [Electrocute|ช็อตประสาท]",
   "description_zh": "消耗[Ward|符文保護]以在你正前方的錐形區域內創造數個[Hazard|危險]符文，這些符文需要一段時間才能武裝。武裝後，當敵人踩上這些符文時會使其啟動並爆炸，造成不基於你[MartialWeapon|武器]傷害的[Attack|攻擊]傷害並施加[Electrocute|觸電]累積。",
-  "description_tr": "[Ward|Rünik koruma] harcayarak önündeki koni şeklinde bir alanda bir süre sonra kurulan bir dizi [Hazard|tehlikeli] rünler oluşturur. Bu rünler kurulduktan sonra, düşmanlar üzerinden geçtiğinde aktifleşerek patlar ve [MartialWeapon|silahının] hasarına bağlı olmayan [Attack|saldırı] hasarı verir. Ayrıca [Electrocute|çarpılma] birikimi uygular."
+  "description_tr": "[Ward|Rünik koruma] harcayarak önündeki koni şeklinde bir alanda bir süre sonra kurulan bir dizi [Hazard|tehlikeli] rünler oluşturur. Bu rünler kurulduktan sonra, düşmanlar üzerinden geçtiğinde aktifleşerek patlar ve [MartialWeapon|silahının] hasarına bağlı olmayan [Attack|saldırı] hasarı verir. Ayrıca [Electrocute|çarpılma] birikimi uygular.",
+  "nodes": [
+   "9043"
+  ]
  },
  {
   "name": "Herald of the Royal Queen",
@@ -57784,7 +57979,10 @@
   "description_ko": "활성화된 동안 달리면 메뚜기 떼로 변신해, 주변 지역에 [MartialWeapon|무기]의 피해에 기반하지 않은 [Physical|물리] [Attack|공격] 피해를 줍니다. 이것으로 [Hit|명중]시키는 대상이 있을 경우 플레이어가 피해를 받고 [HeavyStun|강력 기절] 축적을 획득하지만, 달리는 동안 다른 요인으로 받는 피해는 [HeavyStun|강력 기절]을 적용하거나 달리기를 중단시키지 않습니다.",
   "description_th": "ขณะที่สกิลนี้ทำงาน การวิ่งเร็วจะเปลี่ยนคุณให้กลายเป็นฝูงตั๊กแตนที่สร้างความเสียหาย [Attack|โจมตี] [Physical|กายภาพ] ซึ่งไม่ได้ขึ้นอยู่กับความเสียหายของ[MartialWeapon|อาวุธ]ของคุณ ในพื้นที่รอบตัวคุณ หากสกิลนี้[Hit|ปะทะ]เป้าหมายใดๆ คุณจะได้รับความเสียหายและสะสมค่า [HeavyStun|สตันหนัก] แต่ความเสียหายที่คุณได้รับจากแหล่งอื่นขณะวิ่งเร็วจะไม่ทำให้เกิด [HeavyStun|สตันหนัก] หรือขัดจังหวะการวิ่งเร็วของคุณ",
   "description_zh": "啟動時，衝刺會使你成為一陣蝗蟲群，在你周遭的區域內造成不基於[MartialWeapon|武器]傷害的[Physical|物理][Attack|攻擊]傷害。若此[Hit|擊中]任何目標，你會承受傷害並累積[HeavyStun|沉重暈眩]，但你衝刺期間不會受到來自其他來源的[HeavyStun|沉重暈眩]累積或被中斷衝刺。",
-  "description_tr": "Aktifken koşmak, seni çevrendeki alana [MartialWeapon|silahının] hasarına bağlı olmayan [Physical|fiziksel] [Attack|saldırı] hasarı veren bir çekirge sürüsüne dönüştürür. Bu saldırı herhangi bir hedefe [Hit|vurursa] hasar alır ve [HeavyStun|ağır sersemletme] birikimi kazanırsın. Ancak koşu sırasında başka kaynaklardan aldığın hasarlar [HeavyStun|ağır sersemletme] uygulamaz ve koşunu kesintiye uğratmaz."
+  "description_tr": "Aktifken koşmak, seni çevrendeki alana [MartialWeapon|silahının] hasarına bağlı olmayan [Physical|fiziksel] [Attack|saldırı] hasarı veren bir çekirge sürüsüne dönüştürür. Bu saldırı herhangi bir hedefe [Hit|vurursa] hasar alır ve [HeavyStun|ağır sersemletme] birikimi kazanırsın. Ancak koşu sırasında başka kaynaklardan aldığın hasarlar [HeavyStun|ağır sersemletme] uygulamaz ve koşunu kesintiye uğratmaz.",
+  "nodes": [
+   "38813"
+  ]
  },
  {
   "name": "Summon Squire",
@@ -57851,7 +58049,10 @@
     "SummonsTotem"
    ],
    "adds": []
-  }
+  },
+  "nodes": [
+   "52006"
+  ]
  },
  {
   "name": "Elemental Penetration",
@@ -57966,7 +58167,10 @@
   "description_ko": "적을 [Attack|공격]하여 [Glory|영광]을 축적합니다. [Glory|영광]이 최대치일 때, [Channelling|집중 유지]하여 해방자의 전차를 타고 전장으로 돌진합니다. 전차는 큰 [Stun|기절] 축적을 유발하고, 적들을 밀치며 나아가다가 밀리지 않는 장애물에 충돌하면 폭발합니다. [Channelling|집중 유지]하는 동안 돌진이 끝나면 꽂히는 [Banner|깃발] [Aura|오라]를 제공합니다. 이 스킬의 속도는 [Attack|공격] 속도가 아닌 이동 속도의 영향을 받습니다.",
   "description_th": "สะสม[Glory|บารมี]ด้วยการ[Attack|โจมตี]ศัตรู เมื่อมี[Glory|บารมี]สูงสุด คุณสามารถ[Channelling|แชนเนล]เพื่อขี่ รถศึกของผู้ปลดปล่อย เข้าสู่สนามรบ สะสมค่า[Stun|สตัน]อย่างมากและฝ่าศัตรูไป แล้วระเบิดเมื่อชนสิ่งกีดขวางที่ไม่สามารถผลักได้ มอบ[Aura|ออร่า]จาก[Banner|ธง]ขณะที่[Channelling|แชนเนล] และปักธงเมื่อการพุ่งสิ้นสุด",
   "description_zh": "透過[Attack|攻擊]敵人來累積[Glory|榮耀]。當你的[Glory|榮耀]達到上限時，你可以進行[Channelling|引導]並駕馭解放者戰車衝入戰場，造成顯著的[Stun|暈眩]累積，推擠並穿過敵人，並在撞擊無法被推擠的障礙物時引爆。在[Channelling|引導]期間提供[Banner|鬥旗][Aura|光環]，並在衝鋒結束時插下。此技能的速度受移動速度而非[Attack|攻擊]速度影響。",
-  "description_tr": "Düşmanlara [Attack|saldırarak] [Glory|görkem] biriktirir. Maksimum [Glory|görkeme] ulaştığında [Channelling|odaklanır] ve Azat Eden'in Savaş Atı üzerinde savaşın içine dalar; düşmanları iterek ilerler ve itilemeyen nesnelere çarptığında patlar. Bu saldırı büyük ölçüde [Stun|sersemletme] birikimi uygular. [Channelling|Odaklanırken] bir [Banner|sancak] [Aura|aurası] sağlar; [Banner|sancak] hücumun sonunda yere yerleştirilir."
+  "description_tr": "Düşmanlara [Attack|saldırarak] [Glory|görkem] biriktirir. Maksimum [Glory|görkeme] ulaştığında [Channelling|odaklanır] ve Azat Eden'in Savaş Atı üzerinde savaşın içine dalar; düşmanları iterek ilerler ve itilemeyen nesnelere çarptığında patlar. Bu saldırı büyük ölçüde [Stun|sersemletme] birikimi uygular. [Channelling|Odaklanırken] bir [Banner|sancak] [Aura|aurası] sağlar; [Banner|sancak] hücumun sonunda yere yerleştirilir.",
+  "nodes": [
+   "7040"
+  ]
  },
  {
   "name": "Keeper of the Flame",
@@ -58028,7 +58232,10 @@
    ],
    "exclude": [],
    "adds": []
-  }
+  },
+  "nodes": [
+   "18826"
+  ]
  },
  {
   "name": "Dreamer's Path",
@@ -58082,7 +58289,10 @@
   "description_ko": "불길의 수호자의 위치를 차지하고, 과거의 육신을 폭발시켜 주위에 [Chaos|카오스] 피해를 줍니다. 이 과정에서 불길의 수호자가 희생되고 잠시 후에 [Reviving|부활]합니다.",
   "description_th": "ย้ายไปอยู่ในตำแหน่งของผู้ธำรงเพลิงของคุณ แล้วระเบิดร่างเดิมเพื่อสร้างความเสียหาย [Chaos|เคออส] รอบตัวคุณ ผู้ธำรงเพลิงของคุณจะถูกสังเวยในกระบวนการนี้ และจะ[Reviving|คืนชีพ]หลังจากช่วงเวลาสั้นๆ",
   "description_zh": "移轉至你黯焰看守者的位置，並引爆你的舊軀體，對你周圍造成[Chaos|混沌]傷害。在此過程中，你的黯焰看守者會被犧牲，並在短暫延遲後[Reviving|復活]。",
-  "description_tr": "Alevin Bekçisi'nin yerine geçer ve eski bedenini patlatarak ve etrafında [Chaos|kaos] hasarı verir. Bu süreçte Alevin Bekçisi feda edilir ve kısa bir gecikmenin ardından [Reviving|canlanır]."
+  "description_tr": "Alevin Bekçisi'nin yerine geçer ve eski bedenini patlatarak ve etrafında [Chaos|kaos] hasarı verir. Bu süreçte Alevin Bekçisi feda edilir ve kısa bir gecikmenin ardından [Reviving|canlanır].",
+  "nodes": [
+   "41076"
+  ]
  },
  {
   "name": "Bloodstalker",
@@ -58141,7 +58351,10 @@
   "description_ko": "사냥감을 선별하고 거리를 좁히며, [Stealth|은신] 상태에 진입하고 [Shade|음영]을 생성합니다. 주변의 무작위 적이 사냥감으로 선택되고, 주변의 다른 모든 적은 죽음의 손길에 닿아 감지 범위가 감소합니다. 사냥감을 죽이면 생명력이 회복되고 피에 젖은 단검이 [Trigger|발동]하여 죽음의 손길에 닿은 적 사이에서 [Chain|연쇄]됩니다. 다른 스킬을 사용하는 동안 이 스킬을 사용하면 기존 스킬 시전이 중단됩니다.",
   "description_th": "หมายตัวเหยื่อแล้วประชิดเข้าไปเพื่อสังหาร โดยเข้าสู่การ[Stealth|พรางตัว]และสร้าง[Shade|ร่างแฝง] ศัตรูที่อยู่ใกล้หนึ่งตัวจะถูกสุ่มเป็น เหยื่อ ของคุณ และศัตรูที่อยู่ใกล้ตัวอื่นทั้งหมดจะติดสถานะ ถูกมรณะสัมผัส ซึ่งลดระยะตรวจจับของพวกมัน เมื่อสังหารเหยื่อ คุณจะฟื้นฟูพลังชีวิตและ[Trigger|ทริกเกอร์]มีดสั้นโชกเลือดที่[Chain|ชิ่ง]ระหว่างศัตรูที่ถูกมรณะสัมผัส คุณสามารถใช้สกิลนี้ขณะที่ใช้สกิลอื่นเพื่อขัดการใช้งานสกิลนั้นได้",
   "description_zh": "鎖定你的獵物並逼近取其性命，進入[Stealth|潛行]狀態並創造一個[Shade|幽影]。系統會隨機選擇附近一名敵人作為你的獵物，而附近所有其他敵人則會受到死神之觸影響，縮短其偵測範圍。擊殺你的獵物會治療你，並[Trigger|觸發]一把浸血匕首在受死神之觸影響的敵人之間[Chain|連鎖]彈射。此技能可在使用其他技能期間施放以中斷當前技能。",
-  "description_tr": "Avını belirler ve öldürmek için yaklaşır; [Stealth|gizliliğe] girer ve bir [Shade|karaltı] oluşturur. Yakındaki rastgele bir düşman avın olarak seçilir ve yakındaki diğer tüm düşmanlar ölüm dokunmuş hale gelerek tespit menzilleri azalır. Avını öldürmek seni iyileştirir ve ölüm dokunmuş düşmanların arasında [Chain|zincirlenen], kanla kaplı bir hançeri [Trigger|tetikler]. Bu yetenek, diğer yetenekleri bölmek için onlar kullanılırken kullanılabilir."
+  "description_tr": "Avını belirler ve öldürmek için yaklaşır; [Stealth|gizliliğe] girer ve bir [Shade|karaltı] oluşturur. Yakındaki rastgele bir düşman avın olarak seçilir ve yakındaki diğer tüm düşmanlar ölüm dokunmuş hale gelerek tespit menzilleri azalır. Avını öldürmek seni iyileştirir ve ölüm dokunmuş düşmanların arasında [Chain|zincirlenen], kanla kaplı bir hançeri [Trigger|tetikler]. Bu yetenek, diğer yetenekleri bölmek için onlar kullanılırken kullanılabilir.",
+  "nodes": [
+   "19530"
+  ]
  },
  {
   "name": "Maraketh Standard",
@@ -58198,7 +58411,10 @@
   "description_ko": "설치한 [Banner|깃발]이 주기적으로 [Whirlwind|와류]를 일으켜, 효과 범위 내의 적들을 [Slow|감속]시키고 [Blind|실명]시킵니다. [Whirlwind|와류]에 들어가거나 와류에서 나가면 와류가 붕괴하며 피해를 주고 [Knockback|밀어내기]를 유발하며, 주변 [Allies|동료들]에게 [Buff|버프]를 적용합니다.",
   "description_th": "[Banner|ธง]ที่คุณปักไว้จะก่อตัว[Whirlwind|ลมวน]เป็นระยะ ทำให้ศัตรูในพื้นที่ส่งผล[Slow|เชื่องช้า]และติดสถานะ [Blind|ตาบอด] การเข้าไปในหรือออกจาก[Whirlwind|ลมวน]จะทำให้มันยุบตัว สร้างความเสียหาย [Knockback|ผลัก]ศัตรู และให้[Buff|บัฟ]แก่[Allies|เพื่อน]ที่อยู่ใกล้",
   "description_zh": "你放置的[Banner|鬥旗]會定期捲起[Whirlwind|旋風]，使其作用區域內的敵人[Slow|緩速]並[Blind|致盲]。進入或離開[Whirlwind|旋風]會使其坍塌，造成傷害、引發[Knockback|擊退]，並[Buff|增益]附近的[Allies|友方]。",
-  "description_tr": "Yerleştirdiğin [Banner|sancaklar] belirli aralıklarla [Whirlwind|kasırga] oluşturarak etki alanındaki düşmanları [Slow|yavaşlatır] ve [Blind|kör] eder. [Whirlwind|Kasırgaya] girmek veya dışına çıkmak onu bozarak hasar verir, [Knockback|geri savurma] etkisi oluşturur ve yakındaki [Allies|müttefikleri] [Buff|güçlendirir]."
+  "description_tr": "Yerleştirdiğin [Banner|sancaklar] belirli aralıklarla [Whirlwind|kasırga] oluşturarak etki alanındaki düşmanları [Slow|yavaşlatır] ve [Blind|kör] eder. [Whirlwind|Kasırgaya] girmek veya dışına çıkmak onu bozarak hasar verir, [Knockback|geri savurma] etkisi oluşturur ve yakındaki [Allies|müttefikleri] [Buff|güçlendirir].",
+  "nodes": [
+   "20710"
+  ]
  },
  {
   "name": "Karui Standard",
@@ -58257,7 +58473,10 @@
   "description_ko": "설치한 [Banner|깃발]이 주기적으로 바닥에서 [Earthen|흙] 돌출물을 솟구치게 합니다. 이 돌출물 근처에서 [Warcry|함성]을 내지르면 돌출물이 부서지면서, 주위 적들을 [Slam|강타]하고 주변의 [Allies|동료들]에게 [Buff|버프]를 적용합니다.",
   "description_th": "[Banner|ธง]ที่คุณปักไว้จะดัน[Earthen|แท่นดิน]ขึ้นจากพื้นเป็นระยะ การ[Warcry|คำราม]ใกล้แท่นเหล่านี้จะทำให้มันแตกสลาย เพื่อ[Slam|ทุบ]ศัตรูรอบข้างและให้[Buff|บัฟ]แก่[Allies|เพื่อน]ที่อยู่ใกล้",
   "description_zh": "你放置的[Banner|鬥旗]會定期從地面突刺出[Earthen|大地]尖刺。在這些尖刺附近施展[Warcry|戰吼]會使其粉碎，[Slam|猛擊]周圍敵人並[Buff|增益]附近的[Allies|友方]。",
-  "description_tr": "Yerleştirdiğin [Banner|sancaklar] belirli aralıklarla yerden [Earthen|toprak] çıkıntılar çıkarır. Çıkıntıların yakınında gerçekleştirilen [Warcry|savaş naraları] onların parçalanarak çevredeki düşmanlara [Slam|çarpmalarına] ve yakındaki [Allies|müttefikleri] [Buff|güçlendirmelerine] sebep olur."
+  "description_tr": "Yerleştirdiğin [Banner|sancaklar] belirli aralıklarla yerden [Earthen|toprak] çıkıntılar çıkarır. Çıkıntıların yakınında gerçekleştirilen [Warcry|savaş naraları] onların parçalanarak çevredeki düşmanlara [Slam|çarpmalarına] ve yakındaki [Allies|müttefikleri] [Buff|güçlendirmelerine] sebep olur.",
+  "nodes": [
+   "21650"
+  ]
  },
  {
   "name": "Vaal Standard",
@@ -58315,7 +58534,10 @@
   "description_ko": "설치한 [Banner|깃발]이 주기적으로 [BloodGround|피의 지대]를 형성합니다. 피의 지대는 효과 범위 내의 적들에게 지속 피해를 주고, 효과 범위에 들어오는 [Allies|동료들]에게 짧은 시간 동안 [Buff|버프]를 적용합니다.",
   "description_th": "[Banner|ธง]ที่คุณปักไว้จะสร้างบริเวณ[BloodGround|พื้นโลหิต]เป็นระยะ สร้างความเสียหายต่อเนื่องต่อศัตรูในพื้นที่ส่งผล และให้[Buff|บัฟ]แก่[Allies|เพื่อน]ที่เข้ามาเป็นเวลาสั้นๆ",
   "description_zh": "你放置的[Banner|鬥旗]會定期形成[BloodGround|鮮血地面]區域，對其作用區域內的敵人造成持續性傷害，同時短暫地賦予進入該區域的[Allies|友方][Buff|增益]。",
-  "description_tr": "Yerleştirdiğin [Banner|sancaklar] belirli aralıklarla [BloodGround|kan zemini] alanları oluşturur. Zeminler etki alanındaki düşmanlara zamanla hasar verir ve içlerine giren [Allies|müttefikleri] kısa bir süreliğine [Buff|güçlendirir]."
+  "description_tr": "Yerleştirdiğin [Banner|sancaklar] belirli aralıklarla [BloodGround|kan zemini] alanları oluşturur. Zeminler etki alanındaki düşmanlara zamanla hasar verir ve içlerine giren [Allies|müttefikleri] kısa bir süreliğine [Buff|güçlendirir].",
+  "nodes": [
+   "44073"
+  ]
  },
  {
   "name": "Ezomyte Standard",
@@ -58389,7 +58611,10 @@
     "AuraAffectsEnemies",
     "Triggered"
    ]
-  }
+  },
+  "nodes": [
+   "55212"
+  ]
  },
  {
   "name": "Kalguuran Standard",
@@ -58448,7 +58673,10 @@
   "description_ko": "설치한 [Banner|깃발]이 주기적으로 바닥에 룬 징표를 남깁니다. 룬 징표는 적이 다가오면 폭발하며 [MartialWeapon|무기] 피해에 기반하지 않은 [Attack|공격] 피해를 주고 [Electrocute|전기 처형 축적]을 적용하고, 주변 [Allies|동료들]에게 [Buff|버프]를 적용합니다.",
   "description_th": "[Banner|ธง]ที่คุณปักไว้จะสร้างรอยอักขระบนพื้นเป็นระยะ รอยอักขระ เหล่านี้จะระเบิดเมื่อศัตรูเข้ามาใกล้ สร้างความเสียหาย [Attack|โจมตี] ที่ไม่ขึ้นอยู่กับความเสียหายของ [MartialWeapon|อาวุธ] ของคุณ สะสมค่า[Electrocute|ช็อตประสาท] และให้[Buff|บัฟ]แก่[Allies|เพื่อน]ที่อยู่ใกล้",
   "description_zh": "你放置的[Banner|鬥旗]會定期在地面上留下符文標記。當敵人靠近時，這些符文標記會爆炸，造成不基於你[MartialWeapon|武器]傷害的[Attack|攻擊]傷害、套用[Electrocute|觸電積累]，並[Buff|增益]附近的[Allies|友方]。",
-  "description_tr": "Yerleştirdiğin [Banner|sancaklar] belirli aralıklarla zemini rünlerle işaretler. Bu rün işaretleri düşmanlar yaklaştığında patlayarak [MartialWeapon|silahının] hasarına bağlı olmayan [Attack|saldırı] hasarı vererek [Electrocute|çarpılma birikimi] uygular ve yakındaki [Allies|müttefikleri] [Buff|güçlendirir]."
+  "description_tr": "Yerleştirdiğin [Banner|sancaklar] belirli aralıklarla zemini rünlerle işaretler. Bu rün işaretleri düşmanlar yaklaştığında patlayarak [MartialWeapon|silahının] hasarına bağlı olmayan [Attack|saldırı] hasarı vererek [Electrocute|çarpılma birikimi] uygular ve yakındaki [Allies|müttefikleri] [Buff|güçlendirir].",
+  "nodes": [
+   "4106"
+  ]
  },
  {
   "name": "Shrapnel Trap",
@@ -58553,7 +58781,10 @@
   "description_ko": "전투 중 [Valour|기백]을 생성하여 명예결속 상태가 됩니다. 이 상태에서는 [Strike|타격]이 [Valour|기백]을 소모하여 전방으로 심판의 파도를 내보냅니다.",
   "description_th": "สร้าง[Valour|อาจหาญ]ในการต่อสู้เพื่อเข้าสู่สภาวะพันธะเกียรติ ทำให้การ[Strike|ฟาด]ของคุณกลืนกิน[Valour|อาจหาญ]เพื่อปล่อย คลื่นยุติธรรม ไปข้างหน้า",
   "description_zh": "在戰鬥中產生[Valour|英勇]以進入榮譽附體狀態，使你的[Strike|打擊]會消耗[Valour|英勇]來向前發射正義浪湧。",
-  "description_tr": "Savaştayken onur bağlı olmak için [Valour|yiğitlik] üretir ve [Strike|darbelerinin] ileriye doğru Adalet Dalgaları fırlatması için [Valour|yiğitlik] tüketmesine neden olur."
+  "description_tr": "Savaştayken onur bağlı olmak için [Valour|yiğitlik] üretir ve [Strike|darbelerinin] ileriye doğru Adalet Dalgaları fırlatması için [Valour|yiğitlik] tüketmesine neden olur.",
+  "nodes": [
+   "39210"
+  ]
  },
  {
   "name": "Dominate",
@@ -58616,7 +58847,10 @@
   "description_ko": "잠시 후 범위 내 모든 대상에게 [Curse|저주]를 걸어, 처치한 몬스터들을 짧은 시간 동안 소환하여 조종합니다.",
   "description_th": "[Curse|สาป]เป้าหมายทั้งหมดในพื้นที่หลังจากช่วงเวลาสั้นๆ อัญเชิญมอนสเตอร์ที่ถูกสังหารให้มาอยู่ภายใต้การควบคุมของคุณเป็นเวลาสั้นๆ",
   "description_zh": "在短暫延遲後[Curse|詛咒]區域內的所有目標，並將短時間內被擊殺的任何怪物召喚至你的控制之下。",
-  "description_tr": "Kısa bir gecikmenin ardından bir alandaki tüm hedefleri [Curse|lanetleyerek] katledilen canavarları kısa bir süreliğine kontrolünün altında çağırır."
+  "description_tr": "Kısa bir gecikmenin ardından bir alandaki tüm hedefleri [Curse|lanetleyerek] katledilen canavarları kısa bir süreliğine kontrolünün altında çağırır.",
+  "nodes": [
+   "65518"
+  ]
  },
  {
   "name": "Izaro's Prototype",
@@ -58667,7 +58901,10 @@
   "description_ko": "이자로의 프로토타입 [Totem|토템]을 세웁니다. 토템은 플레이어의 [Hazard|위해 요소들]을 정지시켜, 적으로 인해 발동되지 않게 합니다. 프로토타입은 주기적으로 파동을 방출해, [Hazard|위해 요소들]을 발동시키고 [Rearm|재무장]시킵니다.",
   "description_th": "สร้าง[Totem|โทเทม] ต้นแบบของอีซาโร ซึ่งตรึง[Hazard|พื้นที่อันตราย]ของคุณไว้ในสภาวะหยุดนิ่งเพื่อป้องกันไม่ให้ศัตรู[Trigger|ทริกเกอร์]พวกมัน ต้นแบบนี้จะปล่อยคลื่นพลังเป็นระยะเพื่อจุดระเบิดและทำให้[Hazard|พื้นที่อันตราย]เหล่านั้น[Rearm|ติดตั้งอีกครั้ง]",
   "description_zh": "召喚伊澤洛的原型[Totem|圖騰]，將你的[Hazard|危險]維持在停滯狀態，防止它們被敵人[Trigger|觸發]。該原型會定期發出脈衝，引爆並[Rearm|再次武裝]這些[Hazard|危險]。",
-  "description_tr": "Izaro'nun Prototipi [Totem|totemini] yerleştirir. [Totem|Totem] [Hazard|tehlikelerini] durağan hâlde tutarak düşmanlar tarafından [Trigger|tetiklenmelerini] önler ve belirli aralıklarla bir dalga yayarak [Hazard|tehlikeleri] patlatır, ardından onları [Rearm|yeniden kurar]."
+  "description_tr": "Izaro'nun Prototipi [Totem|totemini] yerleştirir. [Totem|Totem] [Hazard|tehlikelerini] durağan hâlde tutarak düşmanlar tarafından [Trigger|tetiklenmelerini] önler ve belirli aralıklarla bir dalga yayarak [Hazard|tehlikeleri] patlatır, ardından onları [Rearm|yeniden kurar].",
+  "nodes": [
+   "42117"
+  ]
  },
  {
   "name": "Scapegoat",
@@ -58718,7 +58955,10 @@
   "description_ko": "궁지에 몰렸을 때 추격자를 따돌리기에는 미끼가 제격입니다. 활성화된 동안 [Hit|명중]당하면 주변에 [Shade|음영]을 생성합니다.",
   "description_th": "เมื่อคุณตกอยู่ในสถานการณ์คับขัน ร่างลวงย่อมช่วยเบี่ยงเบนผู้ไล่ล่าได้ดีที่สุด ขณะที่สกิลนี้ทำงาน การถูก[Hit|ปะทะ]จะ[Trigger|ทริกเกอร์]การสร้าง[Shade|ร่างแฝง]ใกล้ตัวคุณ",
   "description_zh": "當你陷入棘手險境時，誘餌正是甩開追兵的絕佳手段。啟動期間，被[Hit|擊中]會[Trigger|觸發]在你附近創造一個[Shade|幽影]。",
-  "description_tr": "Zor durumda kaldığında peşindekilere izini kaybettirmek için bir aldatmaca kullanmak en iyi çözümdür. Aktifken, [Hit|vuruş] almak yakınında bir [Shade|karaltının] oluşmasını [Trigger|tetikler]."
+  "description_tr": "Zor durumda kaldığında peşindekilere izini kaybettirmek için bir aldatmaca kullanmak en iyi çözümdür. Aktifken, [Hit|vuruş] almak yakınında bir [Shade|karaltının] oluşmasını [Trigger|tetikler].",
+  "nodes": [
+   "1226"
+  ]
  },
  {
   "name": "Dart Traps",
@@ -58773,7 +59013,10 @@
   "description_ko": "플레이어의 [Hazard|위해 요소]가 활성화될 때마다 이 스킬이 [Trigger|발동]하여, [Maim|힘줄을 절단]하고 [Poison|중독]을 유발하는 화살침이 십자 모양으로 발사됩니다.",
   "description_th": "สกิลนี้จะถูก[Trigger|ทริกเกอร์]เมื่อ[Hazard|พื้นที่อันตราย]ของคุณทำงาน แล้วยิงลูกดอกออกไปเป็นรูปกากบาทเพื่อสร้างสถานะ[Maim|ขาหัก]และ[Poison|พิษ]",
   "description_zh": "此技能會在你的[Hazard|危險]被啟動時[Trigger|觸發]，並朝十字方向發射可造成[Maim|癱瘓]與[Poison|中毒]的飛鏢。",
-  "description_tr": "Bu yetenek [Hazard|tehlikelerin] aktifleştiğinde [Trigger|tetiklenir] ve çapraz bir desen hâlinde [Maim|sakatlayan] ve [Poison|zehirleyen] dartlar fırlatır."
+  "description_tr": "Bu yetenek [Hazard|tehlikelerin] aktifleştiğinde [Trigger|tetiklenir] ve çapraz bir desen hâlinde [Maim|sakatlayan] ve [Poison|zehirleyen] dartlar fırlatır.",
+  "nodes": [
+   "38263"
+  ]
  },
  {
   "name": "Forge of the Molten One",
@@ -58829,7 +59072,10 @@
   "description_ko": "무기를 초고온으로 가열한 후 목표 지점에 던져 녹아내린 구체에 가둡니다. 구체 근처에 서 있으면 적검단 벼림을 얻으며, 플레이어의 [Strike|타격]이 이것을 소모하여 타오르는 섬광을 방출합니다. [Slam|강타]가 구체에 명중하면 용암 분출이 일어납니다. 이 스킬을 재사용하면 무기가 돌아옵니다.",
   "description_th": "ทำให้อาวุธของคุณร้อนจัดแล้วขว้างไปยังตำแหน่งเป้าหมาย โดยมีทรงกลมหลอมเหลวหุ้มอาวุธไว้ การยืนใกล้ทรงกลมจะมอบพลังหลอมเรดเบลดให้คุณเป็นระยะ การ[Strike|ฟาด]ของคุณจะกลืนกินพลังนี้เพื่อปล่อยเปลวไฟวาบ การ[Slam|ทุบ]ที่กระแทกทรงกลมจะทำให้ลาวาปะทุ ใช้สกิลนี้อีกครั้งเพื่อเรียกอาวุธคืน",
   "description_zh": "將你的武器過熱並擲向目標地點，使其被包裹在一顆熔岩球體之中。站在球體附近會週期性賦予你紅刃鍛造效果，你的[Strike|打擊]會消耗此效果以釋放一道閃焰。擊中球體的[Slam|重擊]會引發熔岩噴發。再次使用此技能可召回你的武器。",
-  "description_tr": "Silahını aşırı ısıtır ve onu hedef konuma fırlatarak erimiş bir küreye hapseder. Kürenin yanında durmak sana belirli aralıklarla, [Strike|darbelerinin] alevli kıvılcımlar çıkarmasına neden olmak için tüketilen kızılbıçak dövümlü etkisini kazandırır. Küreye isabet eden [Slam|çarpmalar] bir lav patlamasına neden olur. Bu yeteneği tekrar kullanmak silahını geri çağırır."
+  "description_tr": "Silahını aşırı ısıtır ve onu hedef konuma fırlatarak erimiş bir küreye hapseder. Kürenin yanında durmak sana belirli aralıklarla, [Strike|darbelerinin] alevli kıvılcımlar çıkarmasına neden olmak için tüketilen kızılbıçak dövümlü etkisini kazandırır. Küreye isabet eden [Slam|çarpmalar] bir lav patlamasına neden olur. Bu yeteneği tekrar kullanmak silahını geri çağırır.",
+  "nodes": [
+   "19007"
+  ]
  },
  {
   "name": "Conduit of the Stormy Seas",
@@ -58888,7 +59134,10 @@
   "description_ko": "무기를 충전한 후 목표 지점으로 던져, 전기를 띤 도관을 생성합니다. 도관을 [Strike|타격]하면 살아 있는 도관이 [Trigger|발동]되어 나타나고, 적들에게 번갯불을 발사합니다. [Projectile|투사체]가 도관을 통과하면 도관이 치명적인 부패한 염수단 연쇄 번개를 [Trigger|발동]시킵니다. 이 스킬을 재사용하면 무기가 돌아옵니다.",
   "description_th": "อัดประจุอาวุธของคุณแล้วขว้างไปยังตำแหน่งเป้าหมายเพื่อสร้างสื่อนำพลังที่อัดประจุไฟฟ้า การ[Strike|ฟาด]สื่อนำพลังจะ[Trigger|ทริกเกอร์]ให้สื่อนำพลังมีชีวิตผุดขึ้นมายิงลูกศรสายฟ้าใส่ศัตรู [Projectile|โพรเจกไทล์]ที่เคลื่อนผ่านสื่อนำพลังจะทำให้มัน[Trigger|ทริกเกอร์]สายฟ้าโค้งไบรน์ร็อทอันร้ายกาจ",
   "description_zh": "為你的武器充能並擲向目標地點，創造一個通電導引。[Strike|打擊]該導引會[Trigger|觸發]活體導引現身並朝敵人發射閃電箭。穿過該導引的[Projectile|投射物]會使其[Trigger|觸發]致命的鹽腐電弧。",
-  "description_tr": "Silahını yükle doldurur ve hedef konuma fırlatarak elektrikli bir aktarıcı oluşturur. Aktarıcıya [Strike|darbe] uygulamak düşmanlara yıldırımlar fırlatan yaşayan aktarıcıların ortaya çıkmasını [Trigger|tetikler]. Aktarıcının içinden geçen [Projectile|atışlar], ölümcül Tuzçürüğü Arkları [Trigger|tetiklemesine] neden olur. "
+  "description_tr": "Silahını yükle doldurur ve hedef konuma fırlatarak elektrikli bir aktarıcı oluşturur. Aktarıcıya [Strike|darbe] uygulamak düşmanlara yıldırımlar fırlatan yaşayan aktarıcıların ortaya çıkmasını [Trigger|tetikler]. Aktarıcının içinden geçen [Projectile|atışlar], ölümcül Tuzçürüğü Arkları [Trigger|tetiklemesine] neden olur. ",
+  "nodes": [
+   "20051"
+  ]
  },
  {
   "name": "Cadigan's Masterwork",
@@ -58937,7 +59186,10 @@
   "description_ko": "무작위 룬 속성을 부여하는 걸작 [ExpeditionSentinel|베리시움 보초]와 동행합니다. 부여되는 속성은 지역이 바뀌면 무작위로 변경됩니다.",
   "description_th": "[ExpeditionSentinel|หุ่นเฝ้าระวังเวรีเซียม]ผลงานชิ้นเอกจะติดตามคุณและมอบม็อดอักขระแบบสุ่มให้คุณ ม็อดที่ได้รับจะสุ่มใหม่เมื่อเปลี่ยนพื้นที่",
   "description_zh": "一具傑作級[ExpeditionSentinel|維里西姆哨兵]將與你同行，為你賦予隨機的符文詞綴。所賦予的詞綴會在切換區域時隨機變更。",
-  "description_tr": "Rastgele rünik değiştiriciler kazandıran bir başyapıt [ExpeditionSentinel|verisyum gözcüsü] sana eşlik eder. Kazanılan değiştiriciler bölgeler arasında rastgele değişir. "
+  "description_tr": "Rastgele rünik değiştiriciler kazandıran bir başyapıt [ExpeditionSentinel|verisyum gözcüsü] sana eşlik eder. Kazanılan değiştiriciler bölgeler arasında rastgele değişir. ",
+  "nodes": [
+   "54955"
+  ]
  },
  {
   "name": "Tempest of the Snowy Peaks",
@@ -58994,7 +59246,10 @@
   "description_ko": "무기에 서리를 도포하고 목표 지점으로 던져, 얼음장 같은 폭풍으로 휩쌉니다. 폭풍에 접촉하는 [Projectile|투사체]는 복제되고 비행 종료 시 얼음 격발을 [Trigger|발동]시킵니다. 폭풍을 [Slam|강타]하면 주변 적들의 아래에 얼음 격발이 [Trigger|발동]합니다. 이 스킬을 재사용하면 무기가 돌아옵니다.",
   "description_th": "เคลือบอาวุธของคุณด้วยน้ำค้างแข็งแล้วขว้างไปยังตำแหน่งเป้าหมาย ให้พายุเยือกแข็งโอบล้อมอาวุธไว้ [Projectile|โพรเจกไทล์]ที่สัมผัสพายุจะถูกจำลองและได้รับความเสียหาย[Cold|น้ำแข็ง]เสริม การ[Slam|ทุบ]พายุจะ[Trigger|ทริกเกอร์]ให้เกิดการ[Slam|ทุบ]เยือกแข็งใต้ศัตรูที่อยู่ใกล้",
   "description_zh": "將你的武器覆上寒霜並擲向目標地點，使其被籠罩在一場寒冰風暴之中。觸及此風暴的[Projectile|投射物]會被複製並在飛行結束時[Trigger|觸發]一次冰霜爆發。對此風暴使用[Slam|重擊]會於周遭敵人腳下[Trigger|觸發]冰霜爆發。再次使用此技能可召回你的武器。",
-  "description_tr": "Silahını ayazla kaplar ve onu hedef konuma fırlatarak buzlu bir fırtınaya hapseder. Fırtınaya temas eden [Projectile|atışlar] kopyalanır ve ek [Cold|soğuk] hasarı kazanır. Fırtınaya [Slam|çarpma] uygulamak yakındaki düşmanların altında buzlu [Slam|çarpmalar] [Trigger|tetikler]."
+  "description_tr": "Silahını ayazla kaplar ve onu hedef konuma fırlatarak buzlu bir fırtınaya hapseder. Fırtınaya temas eden [Projectile|atışlar] kopyalanır ve ek [Cold|soğuk] hasarı kazanır. Fırtınaya [Slam|çarpma] uygulamak yakındaki düşmanların altında buzlu [Slam|çarpmalar] [Trigger|tetikler].",
+  "nodes": [
+   "19993"
+  ]
  },
  {
   "name": "Blood of the Arena",
@@ -59045,7 +59300,10 @@
   "description_ko": "당신은 성격이 형성되던 시기에 피를 뒤집어썼습니다. [Physical|물리] [Hit|명중]이 [BloodLoss|혈액상실]을 유발하고, 대상의 [BloodLoss|혈액상실]에 따라 생명력을 [LifeLeech|흡수]합니다.",
   "description_th": "ช่วงวัยที่หล่อหลอมตัวคุณนั้นโชกไปด้วยโลหิต การ[Hit|ปะทะ]ที่สร้างความเสียหาย [Physical|กายภาพ] ของคุณทำให้เกิด[BloodLoss|การขาดเลือด] และ[LifeLeech|ดูดพลังชีวิต]ตาม[BloodLoss|การขาดเลือด]ของเป้าหมาย",
   "description_zh": "你的年少歲月在鮮血的洗禮中度過。你的[Physical|物理][Hit|擊中]會造成[BloodLoss|失血]，並依據目標的[BloodLoss|失血]進行生命[LifeLeech|偷取]。",
-  "description_tr": "Yetiştiğin yıllar kan içinde geçmişti. [Physical|Fiziksel] [Hit|vuruşların] [BloodLoss|kan kaybına] neden olur ve hedefin [BloodLoss|kan kaybına] bağlı olarak can [LifeLeech|sömürürsün]."
+  "description_tr": "Yetiştiğin yıllar kan içinde geçmişti. [Physical|Fiziksel] [Hit|vuruşların] [BloodLoss|kan kaybına] neden olur ve hedefin [BloodLoss|kan kaybına] bağlı olarak can [LifeLeech|sömürürsün].",
+  "nodes": [
+   "49529"
+  ]
  },
  {
   "name": "Into The Shadows",
@@ -59103,7 +59361,12 @@
   "description_ko": "초자연적으로 발달한 반사 신경으로 전세를 역전시킬 수 있습니다. [Hit|명중]당하면 이 스킬이 자동으로 [Trigger|발동]하여, [Stealth|은신] 상태에 진입하고 [Shade|음영]을 생성하고 주위 적들의 감각을 둔화하여 마치 [Blind|실명]한 것처럼 플레이어를 감지하는 능력을 감소시킵니다.",
   "description_th": "ปฏิกิริยาตอบสนองที่รวดเร็วเหนือธรรมชาติช่วยให้คุณพลิกสถานการณ์กลับมาได้ สกิลนี้จะถูก[Trigger|ทริกเกอร์]โดยอัตโนมัติเมื่อคุณถูก[Hit|ปะทะ] ทำให้คุณเข้าสู่ภาวะ[Stealth|พรางตัว] สร้าง[Shade|ร่างแฝง] และทำให้ประสาทสัมผัสของศัตรูรอบตัวทื่อลง พวกมันจึงตรวจพบคุณได้ยากขึ้นเสมือนอยู่ในสถานะ[Blind|ตาบอด]",
   "description_zh": "你超乎常人的強化反射神經能讓你反制敵人。此技能會在你被[Hit|擊中]時自動[Trigger|觸發]，使你進入[Stealth|潛行]狀態、創造一個[Shade|幽影]，並遲鈍周圍敵人的感官，降低他們偵測到你的能力，效果視同受到[Blind|致盲]。",
-  "description_tr": "Doğaüstü seviyeye ulaşan reflekslerin, düşmanlara karşı durumu lehine çevirmene olanak tanır. Bu yetenek, [Hit|vuruş] aldığında otomatik olarak [Trigger|tetiklenerek] seni [Stealth|gizliliğe] sokar, bir [Shade|karaltı] oluşturur ve etrafındaki düşmanların algılarını körelterek seni tespit etme yetilerini [Blind|kör olmuşlar] gibi azaltır."
+  "description_tr": "Doğaüstü seviyeye ulaşan reflekslerin, düşmanlara karşı durumu lehine çevirmene olanak tanır. Bu yetenek, [Hit|vuruş] aldığında otomatik olarak [Trigger|tetiklenerek] seni [Stealth|gizliliğe] sokar, bir [Shade|karaltı] oluşturur ve etrafındaki düşmanların algılarını körelterek seni tespit etme yetilerini [Blind|kör olmuşlar] gibi azaltır.",
+  "nodes": [
+   "11312",
+   "176",
+   "7897"
+  ]
  },
  {
   "name": "Sand of the Dunes",
@@ -59159,7 +59422,10 @@
   "description_ko": "당신은 험한 사막의 모래 속에서 간신히 목숨을 부지하며 살아온 세월 동안 많은 잔재주를 배웠습니다. 대상을 [HeavyStun|강력 기절]시킬 때 모래 원반이 [Trigger|발동]합니다.",
   "description_th": "การดิ้นรนเอาชีวิตรอดท่ามกลางผืนทรายของทะเลทรายอันโหดร้ายสอนกลเม็ดมากมายให้คุณ [Trigger|ทริกเกอร์]แผ่นทรายเมื่อคุณทำให้เป้าหมายติด[HeavyStun|สตันหนัก]",
   "description_zh": "在嚴酷沙漠的風沙中勉強度日的經歷教會了你許多手段。當你對一名目標造成[HeavyStun|沉重暈眩]時，[Trigger|觸發]一個沙盤。",
-  "description_tr": "Acımasız bir çölün kumlarında zar zor hayatta kalmak sana pek çok numara öğretti. Bir hedefi [HeavyStun|ağır sersemlettiğinde] bir kum diski [Trigger|tetiklersin]."
+  "description_tr": "Acımasız bir çölün kumlarında zar zor hayatta kalmak sana pek çok numara öğretti. Bir hedefi [HeavyStun|ağır sersemlettiğinde] bir kum diski [Trigger|tetiklersin].",
+  "nodes": [
+   "52303"
+  ]
  },
  {
   "name": "Assassin's Mark",
@@ -59213,7 +59479,10 @@
   "description_ko": "대상에게 [Mark|징표]를 찍어, [Immobilised|이동 불가] 상태가 되기 쉽게 합니다. 대상을 [Immobilised|이동 불가] 상태로 만들면 [Mark|징표]가 [MarkActivate|활성화]되며, 강력한 [CriticalWeakness|치명타 약화]를 유발하고 [Mark|징표]를 [Consume|소모]합니다.",
   "description_th": "ติด[Mark|คำแช่ง]ให้เป้าหมาย ทำให้เป้าหมาย[Immobilised|ขยับไม่ได้]ง่ายขึ้น การทำให้เป้าหมาย[Immobilised|ขยับไม่ได้]จะ[MarkActivate|กระตุ้น][Mark|คำแช่ง]ให้ออกฤทธิ์ สร้างสถานะ[CriticalWeakness|แพ้คริติคอล]อย่างรุนแรง แล้ว[Consume|กลืนกิน][Mark|คำแช่ง]นั้น",
   "description_zh": "[Mark|標記]一名目標，使其更容易被[Immobilised|禁錮]。將目標[Immobilised|禁錮]會[MarkActivate|啟動][Mark|印記]，施加強效的[CriticalWeakness|暴擊弱點]並[Consume|消耗]該[Mark|印記]。",
-  "description_tr": "Bir hedefi [Mark|işaretleyerek] [Immobilised|hareketsiz bırakılmaya] karşı daha savunmasız hale getirir. Hedefi [Immobilised|hareketsiz bırakmak], [Mark|işareti] [MarkActivate|etkinleştirerek] güçlü [CriticalWeakness|kritik zayıflığı] uygular ve [Mark|işareti] [Consume|tüketir]."
+  "description_tr": "Bir hedefi [Mark|işaretleyerek] [Immobilised|hareketsiz bırakılmaya] karşı daha savunmasız hale getirir. Hedefi [Immobilised|hareketsiz bırakmak], [Mark|işareti] [MarkActivate|etkinleştirerek] güçlü [CriticalWeakness|kritik zayıflığı] uygular ve [Mark|işareti] [Consume|tüketir].",
+  "nodes": [
+   "20159"
+  ]
  },
  {
   "name": "Blades of the Blackguard",
@@ -59274,6 +59543,9 @@
   "description_ko": "검은 근위대로 훈련받으며 충격적인 잔혹성의 위력을 알게 되었습니다. [Slam|강타] 시 목표 지점에서 검은 근위대의 칼날이 [Trigger|발동]되어 분출하며, 주변의 대상들에게 피해를 줍니다. 이 칼날을 [Chain|연쇄] [Lightning|번개] 광선으로 충전하면, 칼날이 스스로 주기적인 [Chain|연쇄] [Lightning|번개]를 발사합니다.",
   "description_th": "การฝึกของการ์ดดำสอนให้คุณรู้ถึงพลังของความโหดเหี้ยมอันน่าตกตะลึง การ[Slam|ทุบ]ของคุณจะ[Trigger|ทริกเกอร์]ให้คมดาบการ์ดดำผุดขึ้น ณ ตำแหน่งเป้าหมายของการทุบ สร้างความเสียหายต่อเป้าหมายใกล้เคียง ลำแสง[Lightning|สายฟ้า]ที่[Chain|ชิ่ง]สามารถชาร์จคมดาบเหล่านี้ได้ ทำให้คมดาบยิง[Lightning|สายฟ้า]ที่[Chain|ชิ่ง]ของมันเองออกมาเป็นระยะ",
   "description_zh": "你的烏旗守衛訓練向你展現了令人震撼的殘暴之力。你的[Slam|重擊]會於目標位置[Trigger|觸發]烏旗守衛之刃破土而出，對附近目標造成傷害。這些利刃可透過[Chain|連鎖][Lightning|閃電]光束充能，使其週期性地發射各自的[Chain|連鎖][Lightning|閃電]。",
-  "description_tr": "Kara muhafız eğitimin sana sarsıcı vahşetin gücünü gösterdi. [Slam|Çarpmaların] hedef konumda Kara Muhafız Kılıçları [Trigger|tetikleyerek] yakındaki düşmanlara hasar verir. Bu kılıçlar [Chain|zincirlenen] [Lightning|yıldırım] ışınlarıyla yüklü hâle getirilerek belirli aralıklarla kendi [Chain|zincirlenen] [Lightning|yıldırımlarını] fırlatır."
+  "description_tr": "Kara muhafız eğitimin sana sarsıcı vahşetin gücünü gösterdi. [Slam|Çarpmaların] hedef konumda Kara Muhafız Kılıçları [Trigger|tetikleyerek] yakındaki düşmanlara hasar verir. Bu kılıçlar [Chain|zincirlenen] [Lightning|yıldırım] ışınlarıyla yüklü hâle getirilerek belirli aralıklarla kendi [Chain|zincirlenen] [Lightning|yıldırımlarını] fırlatır.",
+  "nodes": [
+   "19496"
+  ]
  }
 ]

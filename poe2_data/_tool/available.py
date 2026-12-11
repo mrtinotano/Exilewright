@@ -271,7 +271,6 @@ def _renames():
         out[o] = n
     return {o: n for o, n in sorted(out.items()) if o not in names and n in names}   # a name a gem has again is that gem's
 renamed_gems = _renames()
-save('gems.json', gems)
 # what the keywords of those descriptions mean (KeywordPopups: the game's help on hovering "[Ignite|ignited]"), the
 # ones they use: {id: {term, def, term_<code>, def_<code>}}
 KW = re.compile(r'\[([^\]|]+)(?:\|[^\]]*)?\]')
@@ -393,6 +392,14 @@ words = load('Words')
 socketed = {**{bases[r['BaseItemTypesKey']]['Name']: r['SocketedImage'] for r in load('PassiveJewelArt')},
             **{words[r['Name']]['Text']: r['JewelArt'] for r in load('PassiveJewelUniqueArt')}}
 socket_art = {words[r['Name']]['Text']: r['KeystoneArt'] for r in load('PassiveJewelUniqueArt') if r['KeystoneArt']}   # and the art behind that socket
+# a gem only a passive grants (an ascendancy's Summon Squire): the passives that grant it, one of which the build must
+# have allocated for it to be used, as in the game
+for g in gems:
+    by = [str(k) for k, n in nodes.items() if n.get('grants_skill') == g['name']]
+    if by and g['source'] == 'passive_or_ascendancy':
+        g['nodes'] = by
+assert next(g for g in gems if g['name'] == 'Summon Squire').get('nodes'), 'Summon Squire lost its granting passive'
+save('gems.json', gems)
 save('passive_tree.json', {'class_roots': roots, 'socketed': socketed, 'socket_art': socket_art, 'attribute_options': attr_opts, 'attribute_icons': attr_icons, 'groups': centres, 'orbit_radii': radii, 'nodes': {str(k): v for k, v in nodes.items()},
                            'timeless': {'versions': alt_versions, 'keystones': conquerors, 'overrides': alt_over, 'notables': alt_notables},
                            # Flesh Crucible's keystone (local_vivisection_random_keystone_index, from 1): PassiveKeystoneList's rows

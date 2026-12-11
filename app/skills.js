@@ -231,7 +231,7 @@ export function initSkills(el, side, getBuild, changed, getSum, addGem, geo, get
   });
   // the skills one can add, each name once (the gem one cuts and an item's skill of the same name, Spark: the first),
   // found by its name in the language shown or in English, with or without accents
-  const addable = () => { const seen = new Set(); return GEMS.filter(g => g.kind !== 'support' && !seen.has(tn(g)) && seen.add(tn(g))).map(g => [tn(g), fold(tn(g) + ' ' + g.name)]); };
+  const addable = () => { const seen = new Set(); return GEMS.filter(g => g.kind !== 'support' && !g.nodes && !seen.has(tn(g)) && seen.add(tn(g))).map(g => [tn(g), fold(tn(g) + ' ' + g.name)]); };
   const sugs = q => (q = fold(q.trim())) ? addable().filter(([, f]) => f.includes(q)).slice(0, 15).map(([n]) => n) : [];
   el.addEventListener('keydown', e => {
     if (e.target.id !== 'gemSearch') return;

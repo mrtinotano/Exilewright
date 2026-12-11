@@ -63,7 +63,7 @@ const store = () => {
 // changed with, and says so while it is another (renderStats)
 const DATA = (await fetch('poe2_data/available/version.json').then(r => r.json()).catch(() => ({}))).data;
 const save = () => {
-  if (B()) { linkMetas(B()); if (DATA) B().data = DATA; }
+  if (B()) { treeGems(B()); linkMetas(B()); if (DATA) B().data = DATA; }
   const now = JSON.stringify(B() ?? null), h = hist[cur] ||= { undo: [], redo: [] };
   if (now !== shown && shown) {
     if (Date.now() - stepAt > 1000 || !h.undo.length || !document.activeElement?.matches('textarea, input:not([type]), input[type=text], input[type=number]')) { h.undo.push(shown); if (h.undo.length > HIST_MAX) h.undo.shift(); }
@@ -116,7 +116,7 @@ function clean(b) {
   const [old, now] = [...RENAMED][0] || [], r = old && clean({ gems: [{ name: old, supports: [old, 'constructor'] }, { name: 'constructor' }] }).gems;
   console.assert(!old || r.length === 1 && r[0].name === now && r[0].supports + '' === now + ',', 'clean: a renamed gem', r); }
 function select(id) {
-  cur = id; rev++; put(KEY + ':last', id); if (B()) { linkMetas(clean(B())); fixSplit(B()); } shown = JSON.stringify(B() ?? null); undoBtns();
+  cur = id; rev++; put(KEY + ':last', id); if (B()) { treeGems(clean(B())); linkMetas(B()); fixSplit(B()); } shown = JSON.stringify(B() ?? null); undoBtns();
   renderSide(); drawTree(); renderItems?.();
   checkStart();
 }
@@ -404,7 +404,7 @@ function gemTip(t) {
 document.addEventListener('mouseover', e => gemTip(e.target.closest?.('[data-tip]')));
 function addGem(name, level = 20) {   // level: the one an item that grants it says
   const g = gems.find(g => g.name === name || tn(g) === name || g.name_es === name);
-  if (!g) return false;
+  if (!g || g.nodes) return false;   // one a passive grants comes with that passive (treeGems)
   B().gems.push({ name: g.name, level, meta: '' });   // in no meta gem until one is chosen (not the one before it: calc.js usedBy)
   save(); renderSide(); return true;
 }
@@ -847,6 +847,14 @@ function jewelsOf(b, has = sockOn(b), scale = radiusScale(b)) {
 const radKind = id => N[id] && !N[id].ascendancy && (N[id].type === 'notable' ? 'notable' : N[id].type === 'small' || N[id].type === 'attribute' ? 'small' : null);
 // the passives jewels allocate: Megalomaniac's notables (by hash), Flesh Crucible's keystone (its index in keystone_list)
 const GRANTS = [[/^unique_jewel_grants_notable_hash_\d+$/, v => v], [/vivisection_random_keystone_index$/, v => tree.keystone_list?.[v - 1]]];
+// a skill only a passive grants (gems.json nodes: Summon Squire, the Standards, the Concoctions...): in the build while
+// one of its passives is allocated and only then, as in the game's skill panel; it cannot be added by hand (addGem)
+const TREE_GEMS = gems.filter(g => g.nodes);
+function treeGems(b) {
+  const on = new Set([...b.nodes, ...b.ascNodes, ...setOf(b, 1), ...setOf(b, 2), ...granted(b)]), has = g => g.nodes.some(id => on.has(id));
+  b.gems = b.gems.filter(x => { const g = TREE_GEMS.find(g => g.name === x.name); return !g || has(g); });
+  for (const g of TREE_GEMS) if (has(g) && !b.gems.some(x => x.name === g.name)) b.gems.push({ name: g.name, level: 20, meta: '' });
+}
 const granted = (b, has) => jewelsOf(b, has).flatMap(j => Object.entries(statsOf(j.it)).map(([k, v]) => GRANTS.find(([re]) => re.test(k))?.[1](v)).filter(x => x && N[x]).map(String));
 // Voices' Sinister jewel sockets (sockets with no links, voices_jewel_slot1..5, allocated in that order): the allocated
 // passives with those Voices in the tree's own sockets allocate
