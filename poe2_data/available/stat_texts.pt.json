@@ -20953,6 +20953,30 @@
  },
  {
   "stats": [
+   "grave_command_damage_+%_final_per_undead_minion"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "Lacaio causa +{0}% de dano para cada [Minion|lacaio] [Undead|morto-vivo] que você possui",
+    "h": []
+   },
+   {
+    "c": [
+     "#|-1"
+    ],
+    "t": "Lacaio causa -{0}% de dano para cada [Minion|lacaio] [Undead|morto-vivo] que você possui",
+    "h": [
+     "negate",
+     "1"
+    ]
+   }
+  ]
+ },
+ {
+  "stats": [
    "active_skill_ground_effect_radius_+%_final_per_second",
    "active_skill_ground_effect_radius_+%_final_per_second_max",
    "quality_display_active_skill_ground_effect_radius_+%_final_per_second_max_is_gem"
@@ -133764,6 +133788,61 @@
  },
  {
   "stats": [
+   "base_skill_effect_duration",
+   "quality_display_base_skill_effect_duration_is_gem"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1000",
+     "0"
+    ],
+    "t": "{0:+d} segundo à duração do Espírito",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#",
+     "0"
+    ],
+    "t": "{0:+d} segundos à duração do Espírito",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "1000",
+     "#"
+    ],
+    "t": "Espírito dura {0} segundo",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#",
+     "#"
+    ],
+    "t": "Espírito dura {0} segundos",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "His Grave Command"
+  ]
+ },
+ {
+  "stats": [
    "grim_remnant_health_stored_in_globe_%"
   ],
   "rows": [
@@ -135089,6 +135168,88 @@
   ],
   "skill": [
    "High Velocity Rounds"
+  ]
+ },
+ {
+  "stats": [
+   "active_skill_base_area_of_effect_radius"
+  ],
+  "rows": [
+   {
+    "c": [
+     "10"
+    ],
+    "t": "Raio de alcance do surgimento: {0} metro",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Raio de alcance do surgimento: {0} metro(s)",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "His Foul Emergence"
+  ]
+ },
+ {
+  "stats": [
+   "base_skill_effect_duration"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1000",
+     "gem_quality"
+    ],
+    "t": "{0:+d} segundo à duração de [WitheringGround|chão atrofiante]",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#",
+     "gem_quality"
+    ],
+    "t": "{0:+d} segundos à duração de [WitheringGround|chão atrofiante]",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "1000"
+    ],
+    "t": "[WitheringGround|Chão atrofiante] dura {0} segundo",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "[WitheringGround|Chão atrofiante] dura {0} segundo(s)",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "His Foul Emergence"
   ]
  },
  {
@@ -143420,6 +143581,168 @@
  },
  {
   "stats": [
+   "base_secondary_skill_effect_duration"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1000"
+    ],
+    "t": "Intervalo entre lançamentos de Espíritos do Poço é de {0} segundo",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Intervalo entre lançamentos de Espíritos do Poço é de {0} segundos",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "His Scattering Calamity"
+  ]
+ },
+ {
+  "stats": [
+   "base_skill_effect_duration"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1000"
+    ],
+    "t": "Flutuação dura {0} segundo",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Flutuação dura {0} segundos",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "His Scattering Calamity"
+  ]
+ },
+ {
+  "stats": [
+   "blazing_cluster_maximum_number_of_projectiles_allowed"
+  ],
+  "rows": [
+   {
+    "c": [
+     "2|#",
+     "table_only"
+    ],
+    "t": "Máximo de Espíritos do Poço acumulados@{0}",
+    "h": []
+   },
+   {
+    "c": [
+     "2|#"
+    ],
+    "t": "Pode acumular até {0} Espíritos do Poço\\nModificadores de quantidade de [Projectile|projéteis] passam\\na afetar a quantidade de Espíritos do Poço acumulados",
+    "h": []
+   }
+  ],
+  "skill": [
+   "His Scattering Calamity"
+  ]
+ },
+ {
+  "stats": [
+   "ember_fusillade_damage_+%_final_per_ember_fired",
+   "quality_display_ember_fusilade_is_gem"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#",
+     "#",
+     "table_only"
+    ],
+    "t": "Mais dano por Espírito do Poço disparado anteriormente@{0}%",
+    "h": []
+   },
+   {
+    "c": [
+     "1|#",
+     "0"
+    ],
+    "t": "{0:+d}% mais dano por Espírito do Poço disparado anteriormente em sequência",
+    "h": []
+   },
+   {
+    "c": [
+     "1|#",
+     "#"
+    ],
+    "t": "ㅤ+{0}% de dano por Espírito do Poço disparado anteriormente em sequência",
+    "h": []
+   },
+   {
+    "c": [
+     "#|-1",
+     "#"
+    ],
+    "t": "ㅤ-{0}% de dano por Espírito do Poço disparado anteriormente em sequência",
+    "h": [
+     "negate",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "His Scattering Calamity"
+  ]
+ },
+ {
+  "stats": [
+   "active_skill_base_area_of_effect_radius"
+  ],
+  "rows": [
+   {
+    "c": [
+     "10"
+    ],
+    "t": "Raio da explosão: {0} metro",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Raio da explosão: {0} metros",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "His Scattering Calamity"
+  ]
+ },
+ {
+  "stats": [
    "base_skill_effect_duration"
   ],
   "rows": [
@@ -150639,6 +150962,60 @@
  },
  {
   "stats": [
+   "active_skill_base_area_of_effect_radius"
+  ],
+  "rows": [
+   {
+    "c": [
+     "10"
+    ],
+    "t": "Raio de alcance do pilar: {0} metro",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Raio de alcance do pilar: {0} metros",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "His Winnowing Flame"
+  ]
+ },
+ {
+  "stats": [
+   "unique_flame_pillar_fire_damage_equal_to_%_of_remaining_ignite_damage"
+  ],
+  "rows": [
+   {
+    "c": [
+     "100"
+    ],
+    "t": "Grisly Pyres deal unscalable [Fire] damage equal to the highest expected remaining damage of the [Consume|Consumed] [Ignite|Ignites]",
+    "h": []
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Grisly Pyres deal unscalable [Fire] damage equal to {0}% of the highest expected remaining damage of the [Consume|Consumed] [Ignite|Ignites]",
+    "h": []
+   }
+  ],
+  "skill": [
+   "His Winnowing Flame"
+  ]
+ },
+ {
+  "stats": [
    "triskelion_cascade_cooldown_%_of_cast_time"
   ],
   "rows": [
@@ -151241,6 +151618,66 @@
   ],
   "skill": [
    "Verisium Manifestations"
+  ]
+ },
+ {
+  "stats": [
+   "active_skill_base_area_of_effect_radius"
+  ],
+  "rows": [
+   {
+    "c": [
+     "10"
+    ],
+    "t": "Raio da explosão: {0} metro",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Raio da explosão: {0} metros",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "His Vile Intrusion"
+  ]
+ },
+ {
+  "stats": [
+   "base_skill_effect_duration"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1000"
+    ],
+    "t": "[Debuff|Penalidade] dura {0} segundo",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "[Debuff|Penalidade] dura {0} segundos",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "His Vile Intrusion"
   ]
  },
  {
@@ -154151,6 +154588,7 @@
   ],
   "skill": [
    "Withering Presence",
+   "Withering Presence",
    "Withering Presence"
   ]
  },
@@ -154192,6 +154630,7 @@
    }
   ],
   "skill": [
+   "Withering Presence",
    "Withering Presence",
    "Withering Presence"
   ]

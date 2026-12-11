@@ -20950,6 +20950,30 @@
  },
  {
   "stats": [
+   "grave_command_damage_+%_final_per_undead_minion"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "El esbirro inflige un {0}% más de daño por cada [Minion|esbirro] [Undead|no muerto] que tengas",
+    "h": []
+   },
+   {
+    "c": [
+     "#|-1"
+    ],
+    "t": "El esbirro inflige un {0}% menos de daño por cada [Minion|esbirro] [Undead|no muerto] que tengas",
+    "h": [
+     "negate",
+     "1"
+    ]
+   }
+  ]
+ },
+ {
+  "stats": [
    "active_skill_ground_effect_radius_+%_final_per_second",
    "active_skill_ground_effect_radius_+%_final_per_second_max",
    "quality_display_active_skill_ground_effect_radius_+%_final_per_second_max_is_gem"
@@ -133776,6 +133800,61 @@
  },
  {
   "stats": [
+   "base_skill_effect_duration",
+   "quality_display_base_skill_effect_duration_is_gem"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1000",
+     "0"
+    ],
+    "t": "{0:+d} segundo a la duración de los espíritus",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#",
+     "0"
+    ],
+    "t": "{0:+d} segundos a la duración de los espíritus",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "1000",
+     "#"
+    ],
+    "t": "La duración de los espíritus es de {0} segundo",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#",
+     "#"
+    ],
+    "t": "La duración de los espíritus es de {0} segundos",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "His Grave Command"
+  ]
+ },
+ {
+  "stats": [
    "grim_remnant_health_stored_in_globe_%"
   ],
   "rows": [
@@ -135101,6 +135180,88 @@
   ],
   "skill": [
    "High Velocity Rounds"
+  ]
+ },
+ {
+  "stats": [
+   "active_skill_base_area_of_effect_radius"
+  ],
+  "rows": [
+   {
+    "c": [
+     "10"
+    ],
+    "t": "El radio de emergencia es de {0} metro",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "El radio de emergencia es de {0} metros",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "His Foul Emergence"
+  ]
+ },
+ {
+  "stats": [
+   "base_skill_effect_duration"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1000",
+     "gem_quality"
+    ],
+    "t": "{0:+d} segundo a la duración de [WitheringGround|suelo marchito]",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#",
+     "gem_quality"
+    ],
+    "t": "{0:+d} segundos a la duración de [WitheringGround|suelo marchito]",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "1000"
+    ],
+    "t": "La duración de [WitheringGround|suelo marchito] es de {0} segundo",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "La duración de [WitheringGround|suelo marchito] es de {0} segundos",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "His Foul Emergence"
   ]
  },
  {
@@ -143435,6 +143596,168 @@
  },
  {
   "stats": [
+   "base_secondary_skill_effect_duration"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1000"
+    ],
+    "t": "La duración entre los lanzamientos de las chispas espectrales es de {0} segundo",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "La duración entre los lanzamientos de las chispas espectrales es de {0} segundos",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "His Scattering Calamity"
+  ]
+ },
+ {
+  "stats": [
+   "base_skill_effect_duration"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1000"
+    ],
+    "t": "Las brasas flotan durante {0} segundo",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Las brasas flotan durante {0} segundos",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "His Scattering Calamity"
+  ]
+ },
+ {
+  "stats": [
+   "blazing_cluster_maximum_number_of_projectiles_allowed"
+  ],
+  "rows": [
+   {
+    "c": [
+     "2|#",
+     "table_only"
+    ],
+    "t": "Máximo de chispas espectrales acumuladas@{0}",
+    "h": []
+   },
+   {
+    "c": [
+     "2|#"
+    ],
+    "t": "Puede acumular hasta {0} chispas espectrales\\nLos modificadores de cantidad de [Projectile|proyectiles] se aplican\\na la cantidad de chispas espectrales acumuladas en su lugar",
+    "h": []
+   }
+  ],
+  "skill": [
+   "His Scattering Calamity"
+  ]
+ },
+ {
+  "stats": [
+   "ember_fusillade_damage_+%_final_per_ember_fired",
+   "quality_display_ember_fusilade_is_gem"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#",
+     "#",
+     "table_only"
+    ],
+    "t": "Más daño por cada chispa espectral anterior lanzada@{0}%",
+    "h": []
+   },
+   {
+    "c": [
+     "1|#",
+     "0"
+    ],
+    "t": "{0:+d}% más de daño por cada chispa espectral anterior lanzada en secuencia",
+    "h": []
+   },
+   {
+    "c": [
+     "1|#",
+     "#"
+    ],
+    "t": "{0}% más de daño por cada chispa espectral anterior lanzada en secuencia",
+    "h": []
+   },
+   {
+    "c": [
+     "#|-1",
+     "#"
+    ],
+    "t": "{0}% menos de daño por cada chispa espectral anterior lanzada en secuencia",
+    "h": [
+     "negate",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "His Scattering Calamity"
+  ]
+ },
+ {
+  "stats": [
+   "active_skill_base_area_of_effect_radius"
+  ],
+  "rows": [
+   {
+    "c": [
+     "10"
+    ],
+    "t": "El radio de la explosión es de {0} metro",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "El radio de la explosión es de {0} metros",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "His Scattering Calamity"
+  ]
+ },
+ {
+  "stats": [
    "base_skill_effect_duration"
   ],
   "rows": [
@@ -150660,6 +150983,60 @@
  },
  {
   "stats": [
+   "active_skill_base_area_of_effect_radius"
+  ],
+  "rows": [
+   {
+    "c": [
+     "10"
+    ],
+    "t": "El radio del pilar es de {0} metro",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "El radio del pilar es de {0} metros",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "His Winnowing Flame"
+  ]
+ },
+ {
+  "stats": [
+   "unique_flame_pillar_fire_damage_equal_to_%_of_remaining_ignite_damage"
+  ],
+  "rows": [
+   {
+    "c": [
+     "100"
+    ],
+    "t": "Grisly Pyres deal unscalable [Fire] damage equal to the highest expected remaining damage of the [Consume|Consumed] [Ignite|Ignites]",
+    "h": []
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Grisly Pyres deal unscalable [Fire] damage equal to {0}% of the highest expected remaining damage of the [Consume|Consumed] [Ignite|Ignites]",
+    "h": []
+   }
+  ],
+  "skill": [
+   "His Winnowing Flame"
+  ]
+ },
+ {
+  "stats": [
    "triskelion_cascade_cooldown_%_of_cast_time"
   ],
   "rows": [
@@ -151262,6 +151639,66 @@
   ],
   "skill": [
    "Verisium Manifestations"
+  ]
+ },
+ {
+  "stats": [
+   "active_skill_base_area_of_effect_radius"
+  ],
+  "rows": [
+   {
+    "c": [
+     "10"
+    ],
+    "t": "El radio de la explosión es de {0} metro",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "El radio de la explosión es de {0} metros",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "His Vile Intrusion"
+  ]
+ },
+ {
+  "stats": [
+   "base_skill_effect_duration"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1000"
+    ],
+    "t": "La duración del [Debuff|efecto nocivo] es de {0} segundo",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "La duración del [Debuff|efecto nocivo] es de {0} segundos",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "His Vile Intrusion"
   ]
  },
  {
@@ -154174,6 +154611,7 @@
   ],
   "skill": [
    "Withering Presence",
+   "Withering Presence",
    "Withering Presence"
   ]
  },
@@ -154215,6 +154653,7 @@
    }
   ],
   "skill": [
+   "Withering Presence",
    "Withering Presence",
    "Withering Presence"
   ]

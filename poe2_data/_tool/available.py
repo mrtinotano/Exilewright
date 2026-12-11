@@ -15,7 +15,7 @@ def load(t, lang='English'):
 
 # game languages: the app's code -> folder name under Data/Balance (extract.mjs dumps each to tables/<folder>)
 LANGS = {'es': 'Spanish', 'pt': 'Portuguese', 'fr': 'French', 'de': 'German', 'ru': 'Russian',
-         'ja': 'Japanese', 'ko': 'Korean', 'th': 'Thai', 'zh': 'Traditional Chinese'}
+         'ja': 'Japanese', 'ko': 'Korean', 'th': 'Thai', 'zh': 'Traditional Chinese', 'tr': 'Turkish'}
 
 
 def text(*path):
@@ -1276,7 +1276,7 @@ for i, m in enumerate(varieties):
         # note: MonsterTypes has this flag in a column the schema has no name for, so extract.mjs leaves it out; all
         # but 2 of the 598 monsters Path of Building 2 exports have it. Read that column if those two ever matter
         'ignores_attack_speed': True}
-    same = json.dumps({k: v for k, v in mon.items() if k not in ('id', 'areas', 'aggro')}, sort_keys=True)
+    same = json.dumps({k: v for k, v in mon.items() if k not in ('id', 'areas', 'aggro') and k != 'name_tr'}, sort_keys=True)   # (Turkish, added in 1.0, names some apart: the list and its saved ids stay as they were)
     if same in seen:   # the same monster placed somewhere else: one entry, all its areas
         seen[same]['areas'] = sorted(set(seen[same].get('areas', []) + mon.get('areas', [])))
         alias[m['Id']] = seen[same]['id']

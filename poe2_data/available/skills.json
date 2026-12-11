@@ -122,6 +122,7 @@
   "hazard_rearm_surpassing_%_chance",
   "hit_damage_immobilisation_multiplier_+%",
   "ice_crystal_maximum_life_+%",
+  "impale_magnitude_+%",
   "inflict_exposure_on_hit_%_chance",
   "melee_range_+",
   "minion_attack_speed_+%",
@@ -174,7 +175,8 @@
    "name_ja": "ファイヤーインフュージョン",
    "name_ko": "화염 주입",
    "name_th": "ชุบพลังไฟ",
-   "name_zh": "火焰灌注"
+   "name_zh": "火焰灌注",
+   "name_tr": "Ateş Aşılaması"
   },
   "cold": {
    "icon": "Art/2DArt/BuffIcons/ColdInfusionBuff.dds",
@@ -187,7 +189,8 @@
    "name_ja": "コールドインフュージョン",
    "name_ko": "냉기 주입",
    "name_th": "ชุบพลังน้ำแข็ง",
-   "name_zh": "冰冷灌注"
+   "name_zh": "冰冷灌注",
+   "name_tr": "Soğuk Aşılaması"
   },
   "lightning": {
    "icon": "Art/2DArt/BuffIcons/LightningInfusionBuff.dds",
@@ -200,7 +203,8 @@
    "name_ja": "ライトニングインフュージョン",
    "name_ko": "번개 주입",
    "name_th": "ชุบพลังสายฟ้า",
-   "name_zh": "閃電灌注"
+   "name_zh": "閃電灌注",
+   "name_tr": "Yıldırım Aşılaması"
   },
   "verisium": {
    "icon": "Art/2DArt/BuffIcons/ExpeditionVerisiumInfusionBuff.dds",
@@ -213,7 +217,8 @@
    "name_ja": "ヴェリシウム注入",
    "name_ko": "베리시움 주입",
    "name_th": "ชุบพลังเวริเซียม",
-   "name_zh": "維里西姆灌注"
+   "name_zh": "維里西姆灌注",
+   "name_tr": "Verisyum Aşılaması"
   }
  },
  "revive": {
@@ -227,7 +232,8 @@
   "name_ja": "復活するミニオン",
   "name_ko": "부활 소환수",
   "name_th": "มิเนียนคืนชีพ",
-  "name_zh": "復甦召喚物"
+  "name_zh": "復甦召喚物",
+  "name_tr": "Canlanan Minyonlar"
  },
  "ailment_icons": {
   "ignite": "Art/2DArt/BuffIcons/buffonfire.dds",
@@ -3377,6 +3383,7 @@
    "name_ko": "가속의 성소",
    "name_th": "แท่นบูชาเร่งความเร็ว",
    "name_zh": "迅速神殿",
+   "name_tr": "Hızlanma Mabedi",
    "stats": {
     "action_speed_-%": -10,
     "base_projectile_speed_+%": 30
@@ -3395,6 +3402,7 @@
    "name_ko": "난폭의 성소",
    "name_th": "แท่นบูชาโหดเหี้ยม",
    "name_zh": "狂擊神殿",
+   "name_tr": "Gaddar Mabet",
    "stats": {
     "damage_+%": 20,
     "global_knockback": 1,
@@ -3414,6 +3422,7 @@
    "name_ko": "회복의 성소",
    "name_th": "แท่นบูชาเติมพลัง",
    "name_zh": "回復神殿",
+   "name_tr": "Yenileyici Mabet",
    "stats": {
     "mana_regeneration_rate_per_minute_%": 200,
     "life_regeneration_rate_per_minute_%": 200
@@ -3432,6 +3441,7 @@
    "name_ko": "거대화의 성소",
    "name_th": "แท่นบูชายักษ์",
    "name_zh": "威猛神殿",
+   "name_tr": "Devasa Mabet",
    "stats": {
     "base_actor_scale_+%": 10,
     "base_skill_area_of_effect_+%": 20,
@@ -3451,6 +3461,7 @@
    "name_ko": "저항의 성소",
    "name_th": "แท่นบูชาความต้านทาน",
    "name_zh": "抗性神殿",
+   "name_tr": "Direnç Mabedi",
    "stats": {
     "base_resist_all_elements_%": 25,
     "additional_maximum_all_resistances_%": 2
@@ -3469,6 +3480,7 @@
    "name_ko": "중갑의 성소",
    "name_th": "แท่นบูชาป้องกัน",
    "name_zh": "無畏神殿",
+   "name_tr": "Delinmez Mabet",
    "stats": {
     "physical_damage_reduction_rating_+%": 50,
     "evasion_rating_+%": 50,
@@ -3818,6 +3830,7 @@
      "label_ko": "충전된 칼날",
      "label_th": "คมดาบชาร์จพลัง",
      "label_zh": "蓄能刀刃",
+     "label_tr": "Yüklü Kılıçlar",
      "types": [
       "Attack",
       "Hit",
@@ -4918,6 +4931,7 @@
     "label_ko": "얼음 격발",
     "label_th": "ทุบเยือกแข็ง",
     "label_zh": "冰霜爆發",
+    "label_tr": "Buzlu Çarpma",
     "types": [
      "Triggered",
      "InbuiltTrigger",
@@ -4943,6 +4957,7 @@
     "label_ko": "눈 덮인 봉우리의 폭풍",
     "label_th": "พายุแห่งยอดเขาหิมะ",
     "label_zh": "雪峰狂嵐",
+    "label_tr": "Karlı Zirvelerin Fırtınası",
     "types": [
      "Attack",
      "Area",
@@ -5442,6 +5457,7 @@
      "label_ko": "살아 있는 볼트",
      "label_th": "อสนีบาตมีชีวิต",
      "label_zh": "活體電矢",
+     "label_tr": "Yaşayan Atım",
      "types": [
       "Attack",
       "Hit",
@@ -5597,6 +5613,7 @@
      "label_ko": "부패한 염수단 연쇄 번개",
      "label_th": "สายฟ้าโค้งไบรน์ร็อท",
      "label_zh": "布琳洛特電弧",
+     "label_tr": "Tuzçürüğü Ark",
      "types": [
       "Attack",
       "Hit",
@@ -5624,6 +5641,7 @@
     "label_ko": "폭풍이 치는 바다의 도관",
     "label_th": "สื่อนำพลังแห่งทะเลพายุ",
     "label_zh": "怒海導引",
+    "label_tr": "Fırtınalı Denizlerin Aktarıcısı",
     "types": [
      "Attack",
      "Area",
@@ -5648,6 +5666,7 @@
     "label_ko": "폭풍이 치는 바다의 도관",
     "label_th": "สื่อนำพลังแห่งทะเลพายุ",
     "label_zh": "怒海導引",
+    "label_tr": "Fırtınalı Denizlerin Aktarıcısı",
     "types": [
      "Attack",
      "Area",
@@ -6131,6 +6150,7 @@
      "label_ko": "분출",
      "label_th": "การปะทุ",
      "label_zh": "爆發",
+     "label_tr": "Püskürme",
      "types": [
       "Attack",
       "Hit",
@@ -6157,6 +6177,7 @@
     "label_ko": "섬광",
     "label_th": "เปลว",
     "label_zh": "閃焰",
+    "label_tr": "Fişek",
     "types": [
      "Attack",
      "Hit",
@@ -6182,6 +6203,7 @@
     "label_ko": "녹아내린 신의 용광로",
     "label_th": "เตาของเทพผู้หลอมละลาย",
     "label_zh": "熔主鍛爐",
+    "label_tr": "Erimiş Olan'ın Demirhanesi",
     "types": [
      "Attack",
      "Area",
@@ -6755,6 +6777,7 @@
     "label_ko": "기폭의 파동",
     "label_th": "คลื่นจุดระเบิด",
     "label_zh": "引爆脈衝",
+    "label_tr": "Patlatıcı Dalga",
     "types": [
      "Area",
      "Nova",
@@ -6778,6 +6801,7 @@
     "label_ko": "이자로의 프로토타입",
     "label_th": "ต้นแบบของอีซาโร",
     "label_zh": "伊澤洛的原型",
+    "label_tr": "Izaro'nun Prototipi",
     "types": [
      "SummonsTotem",
      "Limit",
@@ -7230,6 +7254,7 @@
     "label_ko": "소환수 정보",
     "label_th": "ข้อมูลมิเนียน",
     "label_zh": "召喚物資訊",
+    "label_tr": "Minyon Bilgisi",
     "types": [
      "Minion",
      "MinionsCanExplode",
@@ -7256,6 +7281,7 @@
     "label_ko": "지배",
     "label_th": "ครอบงำ",
     "label_zh": "支配",
+    "label_tr": "Hükmet",
     "types": [
      "Spell",
      "Area",
@@ -7471,6 +7497,7 @@
     "label_ko": "심판의 파도",
     "label_th": "คลื่นยุติธรรม",
     "label_zh": "正義浪湧",
+    "label_tr": "Adalet Dalgası",
     "types": [
      "Triggered",
      "InbuiltTrigger",
@@ -7497,6 +7524,7 @@
     "label_ko": "명예결속",
     "label_th": "พันธะเกียรติ",
     "label_zh": "榮譽附體",
+    "label_tr": "Onur Bağlı",
     "types": [
      "Triggerable",
      "Triggered",
@@ -7743,6 +7771,7 @@
     "label_ko": "파편 덫",
     "label_th": "กับดักสะเก็ดระเบิด",
     "label_zh": "破片陷阱",
+    "label_tr": "Şarapnel Tuzağı",
     "types": [
      "TriggeredByTrap",
      "Attack",
@@ -7767,6 +7796,7 @@
     "label_ko": "투척",
     "label_th": "โยน",
     "label_zh": "投擲",
+    "label_tr": "Fırlatma",
     "types": [
      "ThrowsTrap",
      "Hazard",
@@ -8223,6 +8253,7 @@
      "label_ko": "폭파",
      "label_th": "ระเบิด",
      "label_zh": "爆炸",
+     "label_tr": "Patlama",
      "types": [
       "Attack",
       "Hit",
@@ -8628,6 +8659,7 @@
      "label_ko": "피의 장",
      "label_th": "เขตโลหิต",
      "label_zh": "鮮血之地",
+     "label_tr": "Kan Alanı",
      "types": [
       "Spell",
       "DamageOverTime",
@@ -8929,6 +8961,7 @@
      "label_ko": "폭파",
      "label_th": "ระเบิด",
      "label_zh": "爆炸",
+     "label_tr": "Patlama",
      "types": [
       "Attack",
       "Hit",
@@ -9241,6 +9274,7 @@
      "label_ko": "와류",
      "label_th": "ลมวน",
      "label_zh": "旋風",
+     "label_tr": "Kasırga",
      "types": [
       "Attack",
       "Hit",
@@ -9639,6 +9673,7 @@
     "label_ko": "죽음의 단검",
     "label_th": "มีดสั้นมรณะ",
     "label_zh": "死神匕首",
+    "label_tr": "Ölüm'ün Hançeri",
     "types": [
      "Projectile",
      "ProjectilesFromUser",
@@ -9662,6 +9697,7 @@
     "label_ko": "피추적자",
     "label_th": "นักล่าโลหิต",
     "label_zh": "嗜血潛獵",
+    "label_tr": "Kan Takipçisi",
     "types": [
      "Spell",
      "Area",
@@ -10298,6 +10334,7 @@
      "label_ko": "폭파",
      "label_th": "ระเบิด",
      "label_zh": "爆炸",
+     "label_tr": "Patlama",
      "types": [
       "Attack",
       "Hit",
@@ -11946,6 +11983,7 @@
     "label_ko": "떨어지는 칼날",
     "label_th": "มีดตก",
     "label_zh": "墜落刀刃",
+    "label_tr": "Düşen Bıçak",
     "types": [
      "InbuiltTrigger",
      "Instant",
@@ -11971,6 +12009,7 @@
     "label_ko": "칼날의 비",
     "label_th": "ฝนมีด",
     "label_zh": "刀刃之雨",
+    "label_tr": "Bıçak Yağmuru",
     "types": [
      "Buff",
      "Duration",
@@ -12509,6 +12548,7 @@
      "label_ko": "냉기",
      "label_th": "น้ำแข็ง",
      "label_zh": "冰冷",
+     "label_tr": "Soğuk",
      "types": [
       "Spell",
       "Area",
@@ -12703,6 +12743,7 @@
      "label_ko": "화염",
      "label_th": "ไฟ",
      "label_zh": "火焰",
+     "label_tr": "Ateş",
      "types": [
       "Spell",
       "Area",
@@ -12897,6 +12938,7 @@
      "label_ko": "번개",
      "label_th": "สายฟ้า",
      "label_zh": "閃電",
+     "label_tr": "Yıldırım",
      "types": [
       "Spell",
       "Area",
@@ -13091,6 +13133,7 @@
      "label_ko": "카오스",
      "label_th": "เคออส",
      "label_zh": "混沌",
+     "label_tr": "Kaos",
      "types": [
       "Spell",
       "Area",
@@ -13121,6 +13164,7 @@
     "label_ko": "물리",
     "label_th": "กายภาพ",
     "label_zh": "物理",
+    "label_tr": "Fiziksel",
     "types": [
      "Spell",
      "Area",
@@ -13151,6 +13195,7 @@
     "label_ko": "폭발성 변형",
     "label_th": "แปรผันเป็นระเบิด",
     "label_zh": "爆炸轉化",
+    "label_tr": "Patlayıcı Dönüşüm",
     "types": [
      "HasReservation",
      "OngoingSkill",
@@ -13670,6 +13715,7 @@
      "label_ko": "광선",
      "label_th": "ลำแสง",
      "label_zh": "射線",
+     "label_tr": "Işın",
      "description": "[Chain|Chaining] [Lightning] beams [Trigger|Triggered] by Energised [Projectile|Projectiles].",
      "description_es": "Haces de [Lightning|rayo] que se [Chain|encadenan] [Trigger|activados] por los [Projectile|proyectiles] energizados.",
      "description_pt": "[Chain|Propaga] feixes [Lightning|elétricos] [Trigger|ativados] por [Projectile|projéteis] energizados.",
@@ -13680,6 +13726,7 @@
      "description_ko": "에너지를 띤 [Projectile|투사체]로 [Trigger|발동]한 [Chain|연쇄] [Lightning|번개] 광선입니다.",
      "description_th": "ลำแสง [Lightning|สายฟ้า] ที่[Chain|ชิ่ง]ได้ซึ่งถูก[Trigger|ทริกเกอร์]โดย[Projectile|โพรเจกไทล์]ที่ได้รับพลังงาน",
      "description_zh": "由充能的[Projectile|投射物]所[Trigger|觸發]的[Chain|連鎖][Lightning|閃電]光束。",
+     "description_tr": "Enerji yüklü [Projectile|atışlar] tarafından [Trigger|tetiklenen] [Chain|zincirlenen] [Lightning|yıldırım] ışınları.",
      "types": [
       "InbuiltTrigger",
       "Triggerable",
@@ -14246,6 +14293,7 @@
     "label_ko": "숨겨짐",
     "label_th": "ซ่อน",
     "label_zh": "隱藏",
+    "label_tr": "Gizli",
     "types": [],
     "cast_time_ms": 0
    },
@@ -14260,6 +14308,7 @@
     "label_ko": "아니무스 파편",
     "label_th": "แยกเจตจำนง",
     "label_zh": "意志裂片",
+    "label_tr": "Animus Parçaları",
     "types": [
      "Meta",
      "Instant",
@@ -14467,6 +14516,7 @@
     "label_ko": "폭파",
     "label_th": "ระเบิด",
     "label_zh": "爆炸",
+    "label_tr": "Patlama",
     "types": [
      "OngoingSkill",
      "HasReservation",
@@ -14498,6 +14548,7 @@
     "label_ko": "버프",
     "label_th": "บัฟ",
     "label_zh": "增益效果",
+    "label_tr": "Güçlendirme",
     "types": [
      "OngoingSkill",
      "HasReservation",
@@ -14931,6 +14982,7 @@
     "label_ko": "폭파",
     "label_th": "ระเบิด",
     "label_zh": "爆炸",
+    "label_tr": "Patlama",
     "types": [
      "Area",
      "Hazard",
@@ -14959,6 +15011,7 @@
     "label_ko": "전도성 룬",
     "label_th": "อักขระนำกระแสไฟ",
     "label_zh": "導電符文",
+    "label_tr": "İletken Rünler",
     "types": [
      "Area",
      "Hazard",
@@ -15450,6 +15503,7 @@
      "label_ko": "얼음 파편",
      "label_th": "เศษน้ำแข็ง",
      "label_zh": "寒冰碎片",
+     "label_tr": "Buz Parçaları",
      "description": "Projectiles which explode to deal [Attack] [Cold] Damage in an area after a short delay.",
      "description_es": "Proyectiles que explotan para infligir daño de [Cold|hielo] de [Attack|ataques] en un área después de una breve demora.",
      "description_pt": "Projéteis que explodem para causar dano de [Cold|frio] de [Attack|ataque] em uma área após um breve período.",
@@ -15460,6 +15514,7 @@
      "description_ko": "잠시 후 폭발하여 범위 내에 [Attack|공격] [Cold|냉기] 피해를 주는 투사체입니다.",
      "description_th": "โพรเจกไทล์ที่จะระเบิดเพื่อสร้างความเสียหาย [Attack|โจมตี] [Cold|น้ำแข็ง] ในพื้นที่หลังจากระยะเวลาสั้นๆ",
      "description_zh": "發射投射物，在短暫延遲後引爆，於範圍內造成[Attack|攻擊][Cold|冰霜]傷害。",
+     "description_tr": "Kısa bir gecikmenin ardından patlayarak bir alanda [Attack|saldırı] [Cold|soğuk] hasarı veren atışlar.",
      "types": [
       "InbuiltTrigger",
       "Triggered",
@@ -16194,6 +16249,7 @@
     "label_ko": "룬 현신",
     "label_th": "สำแดงอักขระ",
     "label_zh": "幻化符文",
+    "label_tr": "Rün Ortaya Çıkarma",
     "description": "Summon a short-lived [TemporaryMinion|Verisium Manifestation] that launches [Projectile] [Attack|Attacks] at enemies.",
     "description_es": "Invoca una [TemporaryMinion|manifestación de verisium] de corta duración que lanza [Attack|ataques] de [Projectile|proyectiles] a los enemigos.",
     "description_pt": "Você invoca um [TemporaryMinion|lacaio temporário] de curta duração que dispara [Attack|ataques] de [Projectile|projétil] nos inimigos.",
@@ -16204,6 +16260,7 @@
     "description_ko": "적들에게 [Projectile|투사체] [Attack|공격]을 가하는 단명하는 [TemporaryMinion|베리시움 현신]을 소환합니다.",
     "description_th": "อัญเชิญ[TemporaryMinion|เวรีเซียมสำแดงตน]อายุสั้นออกมา 1 ตัว ที่จะยิง[Projectile|โพรเจกไทล์][Attack|โจมตี]เข้าใส่ศัตรู",
     "description_zh": "召喚一個會朝敵人發射[Projectile|投射物][Attack|攻擊]的短暫[TemporaryMinion|維里西姆顯化]。",
+    "description_tr": "Düşmanlara [Projectile|atış] [Attack|saldırıları] fırlatan kısa ömürlü bir [TemporaryMinion|verisyum tezahürü] çağırır.",
     "types": [
      "Minion",
      "Duration",
@@ -16231,6 +16288,7 @@
     "label_ko": "베리시움 현신",
     "label_th": "เวรีเซียมสำแดงตน",
     "label_zh": "維里西姆顯化",
+    "label_tr": "Verisyum Tezahürleri",
     "types": [
      "UsableWhileMoving",
      "OngoingSkill",
@@ -16857,6 +16915,7 @@
      "label_ko": "폭파",
      "label_th": "ระเบิด",
      "label_zh": "爆炸",
+     "label_tr": "Patlama",
      "types": [
       "Spell",
       "Hit",
@@ -17545,6 +17604,7 @@
      "label_ko": "폭파",
      "label_th": "ระเบิด",
      "label_zh": "爆炸",
+     "label_tr": "Patlama",
      "types": [
       "Spell",
       "Hit",
@@ -17739,6 +17799,7 @@
      "label_ko": "핵심",
      "label_th": "แก่น",
      "label_zh": "核心",
+     "label_tr": "Çekirdek",
      "types": [
       "Spell",
       "Hit",
@@ -17895,6 +17956,7 @@
      "label_ko": "룬",
      "label_th": "อักขระ",
      "label_zh": "符文",
+     "label_tr": "Rün",
      "types": [
       "Spell",
       "Hit",
@@ -18705,6 +18767,7 @@
      "label_ko": "폭파",
      "label_th": "ระเบิด",
      "label_zh": "爆炸",
+     "label_tr": "Patlama",
      "types": [
       "Spell",
       "Hit",
@@ -19451,6 +19514,7 @@
      "label_ko": "베리시움 주입",
      "label_th": "ชุบพลังเวริเซียม",
      "label_zh": "維里西姆灌注",
+     "label_tr": "Verisyum Aşılı",
      "types": [
       "Spell",
       "Hit",
@@ -19751,6 +19815,7 @@
     "label_ko": "얼음 격발",
     "label_th": "ระเบิดน้ำแข็ง",
     "label_zh": "寒冰爆破",
+    "label_tr": "Buz Patlaması",
     "types": [
      "Buff",
      "HasReservation",
@@ -19778,6 +19843,7 @@
     "label_ko": "극한 장법",
     "label_th": "ฝ่ามือเยือกแข็ง",
     "label_zh": "冰冽掌",
+    "label_tr": "Dondurucu Avuç",
     "types": [
      "Buff",
      "HasReservation",
@@ -20668,6 +20734,7 @@
     "label_ko": "반발의 파장",
     "label_th": "คลื่นขับไล่",
     "label_zh": "推斥波動",
+    "label_tr": "Defetme Dalgası",
     "description": "Deals [Physical] [Attack] damage in an area around the [Curse|Cursed] target that is not based on your [MartialWeapon|Weapon]'s damage. Other targets are [Knockback|Knocked back] and take more [Stun] buildup based on the Fragility they have.",
     "description_es": "Inflige daño [Physical|físico] de [Attack|ataques] en un área alrededor del objetivo [Curse|maldito] que no se basa en el daño de tu [MartialWeapon|arma]. A los demás objetivos los [Knockback|empuja] y hace que acumulen más [Stun|aturdimiento] en función de la Fragilidad que tengan.",
     "description_pt": "Você causa dano [Physical|físico] de [Attack|ataque] em uma área ao redor do alvo [Curse|amaldiçoado], que não é baseado em sua [MartialWeapon|arma]. Os outros alvos são [Knockback|empurrados] e sofrem mais acúmulo de [Stun|atordoamento] com base na Fragilidade aplicada.",
@@ -20678,6 +20745,7 @@
     "description_ko": "[Curse|저주]받은 대상 주변의 일정 범위 내에 플레이어의 [MartialWeapon|무기] 피해에 기반하지 않은 [Physical|물리] [Attack|공격] 피해를 줍니다. 다른 대상들은 [Knockback|밀려나고], 걸려 있는 허약에 따라 받는 [Stun|기절] 축적이 증폭됩니다.",
     "description_th": "สร้างความเสียหาย [Attack|โจมตี] [Physical|กายภาพ] ในพื้นที่รอบเป้าหมายที่ถูก[Curse|สาป]ซึ่งไม่ได้ขึ้นอยู่กับความเสียหายของ [MartialWeapon|อาวุธ] ของคุณ ศัตรูตัวอื่นจะถูก[Knockback|ผลักออกไป] และสะสมค่า[Stun|สตัน]เพิ่มขึ้นตามระดับความอ่อนแอบนตัวพวกมัน",
     "description_zh": "對[Curse|受詛咒]目標周圍的範圍造成不基於你[MartialWeapon|武器]傷害的[Physical|物理][Attack|攻擊]傷害。其他目標受到[Knockback|擊退]，並依據其易碎程度累積更多[Stun|暈眩]。",
+    "description_tr": "[Curse|Lanetlenmiş] hedefin çevresindeki alana [MartialWeapon|silahının] hasarına bağlı olmayan [Physical|fiziksel] [Attack|saldırı] hasarı verir. Diğer hedefler [Knockback|geri savrulur] ve sahip oldukları kırılganlık miktarına bağlı olarak daha fazla [Stun|sersemletme] birikimi alır.",
     "types": [
      "Attack",
      "Hit",
@@ -20707,6 +20775,7 @@
     "label_ko": "반발",
     "label_th": "ขับไล่",
     "label_zh": "推斥",
+    "label_tr": "Defetme",
     "types": [
      "Spell",
      "Area",
@@ -22313,6 +22382,7 @@
     "label_ko": "폭발성 얼음",
     "label_th": "น้ำแข็งย่องตาม",
     "label_zh": "易變寒冰",
+    "label_tr": "Dengesiz Buz",
     "types": [
      "Spell",
      "Hit",
@@ -22343,6 +22413,7 @@
     "label_ko": "파도",
     "label_th": "คลื่น",
     "label_zh": "白浪",
+    "label_tr": "Dalga",
     "types": [
      "Spell",
      "Hit",
@@ -22865,6 +22936,7 @@
      "label_ko": "룬 충격파",
      "label_th": "คลื่นกระแทกอักขระ",
      "label_zh": "符文震波",
+     "label_tr": "Rünik Şok Dalgası",
      "types": [
       "Attack",
       "Hit",
@@ -23595,6 +23667,66 @@
    "weapons": null,
    "meta_support": null
   },
+  "Spirit Vessel": {
+   "quality": {
+    "active_skill_minion_life_+%_final": 1000
+   },
+   "cast_time_ms": 1000,
+   "constant": {
+    "damage_+%_final_per_skill_socketed_into_minion_gem": 20,
+    "skill_desired_amount_override": 1
+   },
+   "levels": {
+    "1": {},
+    "2": {},
+    "3": {},
+    "4": {},
+    "5": {},
+    "6": {},
+    "7": {},
+    "8": {},
+    "9": {},
+    "10": {},
+    "11": {},
+    "12": {},
+    "13": {},
+    "14": {},
+    "15": {},
+    "16": {},
+    "17": {},
+    "18": {},
+    "19": {},
+    "20": {},
+    "21": {},
+    "22": {},
+    "23": {},
+    "24": {},
+    "25": {},
+    "26": {},
+    "27": {},
+    "28": {},
+    "29": {},
+    "30": {},
+    "31": {},
+    "32": {},
+    "33": {},
+    "34": {},
+    "35": {},
+    "36": {},
+    "37": {},
+    "38": {},
+    "39": {},
+    "40": {}
+   },
+   "radius": null,
+   "projectile": false,
+   "projectile_speed": null,
+   "projectile_range": null,
+   "duration_ms": null,
+   "projectile_collision": null,
+   "weapons": null,
+   "meta_support": null
+  },
   "Soaring Midnight": {
    "quality": {
     "projectile_base_number_of_targets_to_pierce": 100
@@ -24204,6 +24336,7 @@
      "label_ko": "추락 대비",
      "label_th": "โอบรับการตก",
      "label_zh": "夜殞之擁",
+     "label_tr": "Düşüş Kucaklaması",
      "description": "Teleport to your thrown [Shield], appearing in the air and [Slam|Slamming] it into the ground to deal damage in an area. Destroying an [IceCrystals|Ice Crystal] with this skill skips the cooldown of Soaring Midnight.",
      "description_es": "Te teletransportas al [Shield|escudo] que has lanzado, apareces en el aire y ejecutas un [Slam|embate] contra el suelo con él para infligir daño en un área. Si destruyes un [IceCrystals|cristal de hielo] con esta habilidad, se omite el enfriamiento de Vuelo de medianoche.",
      "description_pt": "Você se teletransporta para o seu [Shield|escudo] arremessado, aparecendo no ar e desferindo uma [Slam|pancada] no chão, causando dano em uma área. Destruir um [IceCrystals|Cristal de Gelo] com a habilidade redefine o tempo de recarga de Meia-noite Ascendente.",
@@ -24214,6 +24347,7 @@
      "description_ko": "던진 [Shield|방패]의 위치로 순간이동하여 공중에 나타난 후 방패로 바닥을 [Slam|강타]하여 범위 내에 피해를 줍니다. 이 스킬로 [IceCrystals|얼음 결정]을 파괴하면 솟구치는 심야의 재사용 대기시간이 끝납니다.",
      "description_th": "เทเลพอร์ตไปยัง[Shield|โล่]ที่คุณขว้างออกไป ปรากฏตัวในอากาศและ[Slam|ทุบ]มันลงดินสร้างความเสียหายเป็นวงกว้าง การทำลาย[IceCrystals|ผลึกน้ำแข็ง]ด้วยสกิลนี้จะข้ามคูลดาวน์ของสกิล ราตรีทะยานฟ้า (Soaring Midnight)",
      "description_zh": "將你傳送至已擲出的[Shield|盾牌]，出現在空中並[Slam|重擊]地面，在範圍內造成傷害。以此技能破壞一枚[IceCrystals|冰晶]時會無視午夜飛掠的冷卻時間。",
+     "description_tr": "Fırlatılmış [Shield|kalkanına] ışınlanarak havada belirir ve yere [Slam|çarparak] bir alanda hasar verir. Bu yetenekle bir [IceCrystals|buz kristali] yok etmek Yükselen Geceyarısı'nın bekleme süresini atlar.",
      "types": [
       "Attack",
       "Hit",
@@ -24938,6 +25072,7 @@
      "label_ko": "별의 추락",
      "label_th": "ดาราร่วงหล่น",
      "label_zh": "星殞",
+     "label_tr": "Yıldız Düşüşü",
      "types": [
       "Attack",
       "Hit",
@@ -25366,6 +25501,7 @@
     "label_ko": "차율라의 의지",
     "label_th": "ประสงค์ชายูล่า",
     "label_zh": "夏烏拉之志",
+    "label_tr": "Chayula'nın İradesi",
     "description": "Conjure a [Chaos] tornado that chases down and [Slow|Slows] enemies.",
     "description_es": "Invoca un tornado de [Chaos|caos] que persigue y [Slow|ralentiza] a los enemigos.",
     "description_pt": "Você conjura um tornado de [Chaos|caos] que persegue e [Slow|desacelera] inimigos.",
@@ -25376,6 +25512,7 @@
     "description_ko": "적들을 찾아가 [Slow|감속]시키는 [Chaos|카오스] 회오리를 구현합니다.",
     "description_th": "เสกพายุสลาตัน[Chaos|เคออส]ที่จะไล่ตามศัตรูและทำให้พวกมัน[Slow|เชื่องช้า]",
     "description_zh": "召喚一個[Chaos|混沌]龍捲風，追擊並[Slow|緩速]敵人。",
+    "description_tr": "Düşmanları kovalayan ve [Slow|yavaşlatan] bir [Chaos|kaos] hortumu oluşturur.",
     "types": [
      "Attack",
      "Hit",
@@ -25405,6 +25542,7 @@
     "label_ko": "아콘 오브 차율라",
     "label_th": "อาร์คอนแห่งชายูล่า",
     "label_zh": "夏烏拉統治者",
+    "label_tr": "Chayula'nın Arkonu",
     "types": [
      "Buff",
      "Duration",
@@ -26241,6 +26379,7 @@
      "label_ko": "유성",
      "label_th": "อุกกาบาต",
      "label_zh": "隕石",
+     "label_tr": "Meteor",
      "description": "Targets an area or an enemy, calling down a massive meteor to strike an area, dealing [Fire] damage and contributing to your enemies' extinction.",
      "description_es": "Selecciona un área o a un enemigo e invoca un meteorito gigantesco para que golpee un área, lo cual inflige daño de [Fire|fuego] y contribuye a la extinción de tus enemigos.",
      "description_pt": "Você seleciona uma área ou um inimigo para convocar um enorme meteoro que atinge o local, causando dano de [Fire|fogo] e contribuindo para a eliminação dos seus inimigos.",
@@ -26251,6 +26390,7 @@
      "description_ko": "범위 또는 적을 대상으로 지정하고, 일정 범위를 타격하는 거대 유성을 떨어뜨려 [Fire|화염] 피해를 주고 적들의 절멸에 기여합니다.",
      "description_th": "เลือกพื้นที่หรือศัตรูเป็นเป้าหมาย และเรียกอุกกาบาตขนาดมหึมาลงใส่พื้นที่ สร้างความเสียหาย [Fire|ไฟ] และเป็นปัจจัยหนึ่งที่ทำให้ศัตรูของคุณสูญพันธุ์",
      "description_zh": "以一個範圍或一名敵人為目標，呼喚巨大的隕石轟擊目標區域，造成滅絕性的[Fire|火焰]傷害。 ",
+     "description_tr": "Bir alanı veya bir düşmanı hedef alarak bir alana düşmesi için devasa bir meteor çağırır. Meteor [Fire|ateş] hasarı verir ve düşmanlarının yok olmasına katkıda bulunur.",
      "types": [
       "Triggered",
       "Triggerable",
@@ -26442,6 +26582,7 @@
      "label_ko": "충격 번개",
      "label_th": "ฟ้าคะนอง",
      "label_zh": "雷殞",
+     "label_tr": "Yıldırım Çarpması",
      "description": "Targets an area or an enemy, causing a rapid buildup of pulsing [Lightning] damage in an area that culminates in a powerful final [Lightning] strike.",
      "description_es": "Selecciona un área o a un enemigo para crear una acumulación rápida de daño de [Lightning|rayo] pulsante en un área que culmina en un golpe final poderoso de [Lightning|rayo].",
      "description_pt": "Você seleciona uma área ou um inimigo para causar um rápido acúmulo de dano [Lightning|elétrico] pulsante no local, que culmina em um poderoso [Lightning|relâmpago] final.",
@@ -26452,6 +26593,7 @@
      "description_ko": "범위 또는 적을 대상으로 지정하고, 범위 내에 맥동하는 [Lightning|번개] 파동 피해를 빠르게 축적하여 강력한 최후의 [Lightning|번개] 타격으로 마무리합니다.",
      "description_th": "เลือกพื้นที่หรือศัตรูเป็นเป้าหมาย และสร้างพื้นที่ความเสียหาย [Lightning|สายฟ้า] สะสมตัวขึ้นอย่างรวดเร็ว ปิดท้ายด้วย [Lightning|สายฟ้า] ผ่าอย่างรุนแรง",
      "description_zh": "以一個範圍或一名敵人為目標，在範圍內呼喚一連串脈動的崩裂閃電，造成[Lightning|閃電]傷害， 並以一道強力的最終[Lightning|閃電]轟擊收尾。",
+     "description_tr": "Bir alanı veya düşmanı hedef alarak bir alanda, hızlıca biriken ve dalgalanan [Lightning|yıldırım] hasarına neden olur. Dalgalar güçlü, son bir [Lightning|yıldırım] düşüşüyle sonuçlanır.",
      "types": [
       "Triggered",
       "Triggerable",
@@ -26638,6 +26780,7 @@
      "label_ko": "최후 타격",
      "label_th": "ผ่าสุดท้าย",
      "label_zh": "最終轟擊",
+     "label_tr": "Son Darbe",
      "description": "Targets an area or an enemy, causing a rapid buildup of pulsing [Lightning] damage in an area that culminates in a powerful final [Lightning] strike.",
      "description_es": "Selecciona un área o a un enemigo para crear una acumulación rápida de daño de [Lightning|rayo] pulsante en un área que culmina en un golpe final poderoso de [Lightning|rayo].",
      "description_pt": "Você seleciona uma área ou um inimigo para causar um rápido acúmulo de dano [Lightning|elétrico] pulsante no local, que culmina em um poderoso [Lightning|relâmpago] final.",
@@ -26648,6 +26791,7 @@
      "description_ko": "범위 또는 적을 대상으로 지정하고, 범위 내에 맥동하는 [Lightning|번개] 파동 피해를 빠르게 축적하여 강력한 최후의 [Lightning|번개] 타격으로 마무리합니다.",
      "description_th": "เลือกพื้นที่หรือศัตรูเป็นเป้าหมาย และสร้างพื้นที่ความเสียหาย [Lightning|สายฟ้า] สะสมตัวขึ้นอย่างรวดเร็ว ปิดท้ายด้วย [Lightning|สายฟ้า] ผ่าอย่างรุนแรง",
      "description_zh": "以一個範圍或一名敵人為目標，在範圍內呼喚一連串脈動的崩裂閃電，造成[Lightning|閃電]傷害， 並以一道強力的最終[Lightning|閃電]轟擊收尾。",
+     "description_tr": "Bir alanı veya düşmanı hedef alarak bir alanda, hızlıca biriken ve dalgalanan [Lightning|yıldırım] hasarına neden olur. Dalgalar güçlü, son bir [Lightning|yıldırım] düşüşüyle sonuçlanır.",
      "types": [
       "Triggered",
       "Triggerable",
@@ -26672,6 +26816,7 @@
     "label_ko": "우박폭풍",
     "label_th": "พายุลูกเห็บ",
     "label_zh": "冰雹",
+    "label_tr": "Dolu Fırtınası",
     "description": "Targets an area or an enemy, causing a series of icy hailstones to rain down in an area over a duration.",
     "description_es": "Selecciona un área o a un enemigo para hacer que lluevan una serie de bolas de granizo heladas en un área a lo largo de una duración.",
     "description_pt": "Você seleciona uma área ou um inimigo para fazer várias pedras de granizo caírem no local por um período.",
@@ -26682,6 +26827,7 @@
     "description_ko": "범위 또는 적을 대상으로 지정하고, 일정 시간 동안 범위 내에 얼어붙은 우박을 비처럼 떨어뜨립니다.",
     "description_th": "เลือกพื้นที่หรือศัตรูเป็นเป้าหมาย และเสกพายุลูกเห็บจู่โจมพื้นที่เป็นระยะเวลาหนึ่ง",
     "description_zh": "以一個範圍或一名敵人為目標，呼喚一陣刺骨的冰雹風暴在區域內肆虐一段時間。",
+    "description_tr": "Bir alanı veya bir düşmanı hedef alarak bir süre boyunca bir alana bir dizi buzlu dolu yağmasına neden olur.",
     "types": [
      "Triggered",
      "Triggerable",
@@ -26708,6 +26854,7 @@
     "label_ko": "종말",
     "label_th": "วินาศสันตะโร",
     "label_zh": "壞滅災變",
+    "label_tr": "Kıyamet",
     "types": [
      "TriggersOtherSkill",
      "Spell",
@@ -27295,6 +27442,7 @@
      "label_ko": "큰 별",
      "label_th": "ดาราใหญ่",
      "label_zh": "大型星辰",
+     "label_tr": "Büyük Yıldız",
      "description": "A star falls at a targeted location, dealing area damage on impact. Larger stars leave [ChilledGround|Chilled Ground] for a short duration.",
      "description_es": "Una estrella cae en una ubicación objetivo e inflige daño en área al chocar. Las estrellas grandes dejan [ChilledGround|suelo escarchado] durante una breve duración.",
      "description_pt": "Uma estrela cai no local escolhido, causando dano de área no impacto. Estrelas maiores deixam um [ChilledGround|chão congelado] por um breve período.",
@@ -27305,6 +27453,7 @@
      "description_ko": "대상 지점에 별이 떨어져, 충돌 시 범위 피해를 줍니다. 큰 별은 짧은 시간 동안 [ChilledGround|얼음 지대]를 남깁니다.",
      "description_th": "ดาราแห่งเวรีเซียมตกลงสู่ตำแหน่งที่กำหนด สร้างความเสียหายเป็นวงกว้างเมื่อกระทบพื้น ดาราที่ใหญ่กว่าจะทิ้ง [ChilledGround|พื้นหนาวเย็น] ไว้ชั่วคราว",
      "description_zh": "一顆殞星墜落在目標位置，在碰撞時造成範圍傷害。較大的殞星會留下短暫的[ChilledGround|冰緩地面]。",
+     "description_tr": "Hedef alınan konuma bir yıldız düşürürerek çarpma anında alan hasarı verir. Daha büyük yıldızlar kısa süreliğine [ChilledGround|soğutulmuş zemin] bırakır.",
      "types": [
       "Spell",
       "Triggered",
@@ -27331,6 +27480,7 @@
     "label_ko": "작은 별",
     "label_th": "ดาราน้อย",
     "label_zh": "小型星辰",
+    "label_tr": "Küçük Yıldız",
     "description": "A star falls at a targeted location, dealing area damage on impact. Larger stars leave [ChilledGround|Chilled Ground] for a short duration.",
     "description_es": "Una estrella cae en una ubicación objetivo e inflige daño en área al chocar. Las estrellas grandes dejan [ChilledGround|suelo escarchado] durante una breve duración.",
     "description_pt": "Uma estrela cai no local escolhido, causando dano de área no impacto. Estrelas maiores deixam um [ChilledGround|chão congelado] por um breve período.",
@@ -27341,6 +27491,7 @@
     "description_ko": "대상 지점에 별이 떨어져, 충돌 시 범위 피해를 줍니다. 큰 별은 짧은 시간 동안 [ChilledGround|얼음 지대]를 남깁니다.",
     "description_th": "ดาราแห่งเวรีเซียมตกลงสู่ตำแหน่งที่กำหนด สร้างความเสียหายเป็นวงกว้างเมื่อกระทบพื้น ดาราที่ใหญ่กว่าจะทิ้ง [ChilledGround|พื้นหนาวเย็น] ไว้ชั่วคราว",
     "description_zh": "一顆殞星墜落在目標位置，在碰撞時造成範圍傷害。較大的殞星會留下短暫的[ChilledGround|冰緩地面]。",
+    "description_tr": "Hedef alınan konuma bir yıldız düşürürerek çarpma anında alan hasarı verir. Daha büyük yıldızlar kısa süreliğine [ChilledGround|soğutulmuş zemin] bırakır.",
     "types": [
      "Spell",
      "Triggered",
@@ -27367,6 +27518,7 @@
     "label_ko": "별들의 응답",
     "label_th": "ดาราขานรับ",
     "label_zh": "群星回應",
+    "label_tr": "Yıldızların Cevabı",
     "types": [
      "Spell",
      "Buff",
@@ -27518,6 +27670,836 @@
    "projectile_collision": null,
    "weapons": null,
    "meta_support": null
+  },
+  "Soul Crystal: {0}": {
+   "quality": {
+    "active_skill_minion_life_+%_final": 1000
+   },
+   "cast_time_ms": 1000,
+   "constant": {
+    "skill_desired_initial_amount": 1,
+    "active_skill_hidden_minion_damage_+%_final": 25,
+    "grave_command_damage_+%_final_per_undead_minion": 5
+   },
+   "levels": {
+    "1": {
+     "active_skill_minion_damage_+%_final": 8
+    },
+    "2": {
+     "active_skill_minion_damage_+%_final": 12
+    },
+    "3": {
+     "active_skill_minion_damage_+%_final": 16
+    },
+    "4": {
+     "active_skill_minion_damage_+%_final": 20
+    },
+    "5": {
+     "active_skill_minion_damage_+%_final": 24
+    },
+    "6": {
+     "active_skill_minion_damage_+%_final": 28
+    },
+    "7": {
+     "active_skill_minion_damage_+%_final": 32
+    },
+    "8": {
+     "active_skill_minion_damage_+%_final": 36
+    },
+    "9": {
+     "active_skill_minion_damage_+%_final": 40
+    },
+    "10": {
+     "active_skill_minion_damage_+%_final": 44
+    },
+    "11": {
+     "active_skill_minion_damage_+%_final": 48
+    },
+    "12": {
+     "active_skill_minion_damage_+%_final": 52
+    },
+    "13": {
+     "active_skill_minion_damage_+%_final": 56
+    },
+    "14": {
+     "active_skill_minion_damage_+%_final": 60
+    },
+    "15": {
+     "active_skill_minion_damage_+%_final": 64
+    },
+    "16": {
+     "active_skill_minion_damage_+%_final": 68
+    },
+    "17": {
+     "active_skill_minion_damage_+%_final": 72
+    },
+    "18": {
+     "active_skill_minion_damage_+%_final": 76
+    },
+    "19": {
+     "active_skill_minion_damage_+%_final": 80
+    },
+    "20": {
+     "active_skill_minion_damage_+%_final": 84
+    },
+    "21": {
+     "active_skill_minion_damage_+%_final": 88
+    },
+    "22": {
+     "active_skill_minion_damage_+%_final": 92
+    },
+    "23": {
+     "active_skill_minion_damage_+%_final": 96
+    },
+    "24": {
+     "active_skill_minion_damage_+%_final": 100
+    },
+    "25": {
+     "active_skill_minion_damage_+%_final": 104
+    },
+    "26": {
+     "active_skill_minion_damage_+%_final": 108
+    },
+    "27": {
+     "active_skill_minion_damage_+%_final": 112
+    },
+    "28": {
+     "active_skill_minion_damage_+%_final": 116
+    },
+    "29": {
+     "active_skill_minion_damage_+%_final": 120
+    },
+    "30": {
+     "active_skill_minion_damage_+%_final": 124
+    },
+    "31": {
+     "active_skill_minion_damage_+%_final": 128
+    },
+    "32": {
+     "active_skill_minion_damage_+%_final": 132
+    },
+    "33": {
+     "active_skill_minion_damage_+%_final": 136
+    },
+    "34": {
+     "active_skill_minion_damage_+%_final": 140
+    },
+    "35": {
+     "active_skill_minion_damage_+%_final": 144
+    },
+    "36": {
+     "active_skill_minion_damage_+%_final": 148
+    },
+    "37": {
+     "active_skill_minion_damage_+%_final": 152
+    },
+    "38": {
+     "active_skill_minion_damage_+%_final": 156
+    },
+    "39": {
+     "active_skill_minion_damage_+%_final": 160
+    },
+    "40": {
+     "active_skill_minion_damage_+%_final": 164
+    }
+   },
+   "radius": null,
+   "projectile": false,
+   "projectile_speed": null,
+   "projectile_range": null,
+   "duration_ms": null,
+   "projectile_collision": null,
+   "weapons": [
+    "Staves"
+   ],
+   "meta_support": null
+  },
+  "His Grave Command": {
+   "quality": {
+    "base_skill_effect_duration": 80000
+   },
+   "cast_time_ms": 1000,
+   "constant": {
+    "spell_maximum_action_distance_+%": -82,
+    "movement_speed_+%_final_while_performing_action": -70,
+    "movement_speed_acceleration_+%_per_second_while_performing_action": 160,
+    "movement_speed_while_performing_action_locked_duration_%": 50,
+    "tame_beast_hinder_%": 30
+   },
+   "levels": {
+    "1": {
+     "base_skill_effect_duration": 8000
+    },
+    "2": {
+     "base_skill_effect_duration": 8200
+    },
+    "3": {
+     "base_skill_effect_duration": 8400
+    },
+    "4": {
+     "base_skill_effect_duration": 8600
+    },
+    "5": {
+     "base_skill_effect_duration": 8800
+    },
+    "6": {
+     "base_skill_effect_duration": 9000
+    },
+    "7": {
+     "base_skill_effect_duration": 9200
+    },
+    "8": {
+     "base_skill_effect_duration": 9400
+    },
+    "9": {
+     "base_skill_effect_duration": 9600
+    },
+    "10": {
+     "base_skill_effect_duration": 9800
+    },
+    "11": {
+     "base_skill_effect_duration": 10000
+    },
+    "12": {
+     "base_skill_effect_duration": 10200
+    },
+    "13": {
+     "base_skill_effect_duration": 10400
+    },
+    "14": {
+     "base_skill_effect_duration": 10600
+    },
+    "15": {
+     "base_skill_effect_duration": 10800
+    },
+    "16": {
+     "base_skill_effect_duration": 11000
+    },
+    "17": {
+     "base_skill_effect_duration": 11200
+    },
+    "18": {
+     "base_skill_effect_duration": 11400
+    },
+    "19": {
+     "base_skill_effect_duration": 11600
+    },
+    "20": {
+     "base_skill_effect_duration": 11800
+    },
+    "21": {
+     "base_skill_effect_duration": 12000
+    },
+    "22": {
+     "base_skill_effect_duration": 12200
+    },
+    "23": {
+     "base_skill_effect_duration": 12400
+    },
+    "24": {
+     "base_skill_effect_duration": 12600
+    },
+    "25": {
+     "base_skill_effect_duration": 12800
+    },
+    "26": {
+     "base_skill_effect_duration": 13000
+    },
+    "27": {
+     "base_skill_effect_duration": 13200
+    },
+    "28": {
+     "base_skill_effect_duration": 13400
+    },
+    "29": {
+     "base_skill_effect_duration": 13600
+    },
+    "30": {
+     "base_skill_effect_duration": 13800
+    },
+    "31": {
+     "base_skill_effect_duration": 13900
+    },
+    "32": {
+     "base_skill_effect_duration": 14000
+    },
+    "33": {
+     "base_skill_effect_duration": 14100
+    },
+    "34": {
+     "base_skill_effect_duration": 14200
+    },
+    "35": {
+     "base_skill_effect_duration": 14300
+    },
+    "36": {
+     "base_skill_effect_duration": 14400
+    },
+    "37": {
+     "base_skill_effect_duration": 14500
+    },
+    "38": {
+     "base_skill_effect_duration": 14600
+    },
+    "39": {
+     "base_skill_effect_duration": 14700
+    },
+    "40": {
+     "base_skill_effect_duration": 14800
+    }
+   },
+   "radius": null,
+   "projectile": false,
+   "projectile_speed": null,
+   "projectile_range": null,
+   "duration_ms": null,
+   "projectile_collision": null,
+   "weapons": null,
+   "meta_support": null,
+   "csd": "data/statdescriptions/specific_skill_stat_descriptions/grave_command.csd"
+  },
+  "His Foul Emergence": {
+   "quality": {
+    "base_skill_effect_duration": 50000
+   },
+   "cast_time_ms": 2400,
+   "constant": {
+    "range_backflip_conditional_distance": 30,
+    "active_skill_base_area_of_effect_radius": 28,
+    "base_skill_effect_duration": 8000,
+    "active_skill_withered_base_duration_ms": 10000,
+    "_cooldown_ms": 8000,
+    "_spell_crit": 1500,
+    "_stored_uses": 1
+   },
+   "levels": {
+    "1": {
+     "spell_minimum_base_physical_damage": 12,
+     "spell_maximum_base_physical_damage": 19,
+     "spell_minimum_base_chaos_damage": 22,
+     "spell_maximum_base_chaos_damage": 40
+    },
+    "2": {
+     "spell_minimum_base_physical_damage": 17,
+     "spell_maximum_base_physical_damage": 25,
+     "spell_minimum_base_chaos_damage": 29,
+     "spell_maximum_base_chaos_damage": 55
+    },
+    "3": {
+     "spell_minimum_base_physical_damage": 23,
+     "spell_maximum_base_physical_damage": 34,
+     "spell_minimum_base_chaos_damage": 40,
+     "spell_maximum_base_chaos_damage": 75
+    },
+    "4": {
+     "spell_minimum_base_physical_damage": 30,
+     "spell_maximum_base_physical_damage": 45,
+     "spell_minimum_base_chaos_damage": 53,
+     "spell_maximum_base_chaos_damage": 98
+    },
+    "5": {
+     "spell_minimum_base_physical_damage": 38,
+     "spell_maximum_base_physical_damage": 57,
+     "spell_minimum_base_chaos_damage": 67,
+     "spell_maximum_base_chaos_damage": 124
+    },
+    "6": {
+     "spell_minimum_base_physical_damage": 47,
+     "spell_maximum_base_physical_damage": 71,
+     "spell_minimum_base_chaos_damage": 82,
+     "spell_maximum_base_chaos_damage": 153
+    },
+    "7": {
+     "spell_minimum_base_physical_damage": 57,
+     "spell_maximum_base_physical_damage": 86,
+     "spell_minimum_base_chaos_damage": 100,
+     "spell_maximum_base_chaos_damage": 187
+    },
+    "8": {
+     "spell_minimum_base_physical_damage": 69,
+     "spell_maximum_base_physical_damage": 104,
+     "spell_minimum_base_chaos_damage": 121,
+     "spell_maximum_base_chaos_damage": 225
+    },
+    "9": {
+     "spell_minimum_base_physical_damage": 82,
+     "spell_maximum_base_physical_damage": 123,
+     "spell_minimum_base_chaos_damage": 144,
+     "spell_maximum_base_chaos_damage": 268
+    },
+    "10": {
+     "spell_minimum_base_physical_damage": 97,
+     "spell_maximum_base_physical_damage": 146,
+     "spell_minimum_base_chaos_damage": 170,
+     "spell_maximum_base_chaos_damage": 316
+    },
+    "11": {
+     "spell_minimum_base_physical_damage": 114,
+     "spell_maximum_base_physical_damage": 172,
+     "spell_minimum_base_chaos_damage": 200,
+     "spell_maximum_base_chaos_damage": 372
+    },
+    "12": {
+     "spell_minimum_base_physical_damage": 134,
+     "spell_maximum_base_physical_damage": 201,
+     "spell_minimum_base_chaos_damage": 234,
+     "spell_maximum_base_chaos_damage": 435
+    },
+    "13": {
+     "spell_minimum_base_physical_damage": 156,
+     "spell_maximum_base_physical_damage": 234,
+     "spell_minimum_base_chaos_damage": 273,
+     "spell_maximum_base_chaos_damage": 507
+    },
+    "14": {
+     "spell_minimum_base_physical_damage": 181,
+     "spell_maximum_base_physical_damage": 271,
+     "spell_minimum_base_chaos_damage": 317,
+     "spell_maximum_base_chaos_damage": 588
+    },
+    "15": {
+     "spell_minimum_base_physical_damage": 209,
+     "spell_maximum_base_physical_damage": 314,
+     "spell_minimum_base_chaos_damage": 367,
+     "spell_maximum_base_chaos_damage": 681
+    },
+    "16": {
+     "spell_minimum_base_physical_damage": 242,
+     "spell_maximum_base_physical_damage": 363,
+     "spell_minimum_base_chaos_damage": 423,
+     "spell_maximum_base_chaos_damage": 786
+    },
+    "17": {
+     "spell_minimum_base_physical_damage": 279,
+     "spell_maximum_base_physical_damage": 419,
+     "spell_minimum_base_chaos_damage": 488,
+     "spell_maximum_base_chaos_damage": 907
+    },
+    "18": {
+     "spell_minimum_base_physical_damage": 321,
+     "spell_maximum_base_physical_damage": 482,
+     "spell_minimum_base_chaos_damage": 562,
+     "spell_maximum_base_chaos_damage": 1044
+    },
+    "19": {
+     "spell_minimum_base_physical_damage": 370,
+     "spell_maximum_base_physical_damage": 555,
+     "spell_minimum_base_chaos_damage": 647,
+     "spell_maximum_base_chaos_damage": 1202
+    },
+    "20": {
+     "spell_minimum_base_physical_damage": 425,
+     "spell_maximum_base_physical_damage": 638,
+     "spell_minimum_base_chaos_damage": 744,
+     "spell_maximum_base_chaos_damage": 1381
+    },
+    "21": {
+     "spell_minimum_base_physical_damage": 488,
+     "spell_maximum_base_physical_damage": 733,
+     "spell_minimum_base_chaos_damage": 855,
+     "spell_maximum_base_chaos_damage": 1587
+    },
+    "22": {
+     "spell_minimum_base_physical_damage": 561,
+     "spell_maximum_base_physical_damage": 841,
+     "spell_minimum_base_chaos_damage": 982,
+     "spell_maximum_base_chaos_damage": 1823
+    },
+    "23": {
+     "spell_minimum_base_physical_damage": 644,
+     "spell_maximum_base_physical_damage": 966,
+     "spell_minimum_base_chaos_damage": 1127,
+     "spell_maximum_base_chaos_damage": 2094
+    },
+    "24": {
+     "spell_minimum_base_physical_damage": 740,
+     "spell_maximum_base_physical_damage": 1110,
+     "spell_minimum_base_chaos_damage": 1295,
+     "spell_maximum_base_chaos_damage": 2405
+    },
+    "25": {
+     "spell_minimum_base_physical_damage": 850,
+     "spell_maximum_base_physical_damage": 1275,
+     "spell_minimum_base_chaos_damage": 1487,
+     "spell_maximum_base_chaos_damage": 2762
+    },
+    "26": {
+     "spell_minimum_base_physical_damage": 977,
+     "spell_maximum_base_physical_damage": 1465,
+     "spell_minimum_base_chaos_damage": 1709,
+     "spell_maximum_base_chaos_damage": 3174
+    },
+    "27": {
+     "spell_minimum_base_physical_damage": 1123,
+     "spell_maximum_base_physical_damage": 1684,
+     "spell_minimum_base_chaos_damage": 1965,
+     "spell_maximum_base_chaos_damage": 3648
+    },
+    "28": {
+     "spell_minimum_base_physical_damage": 1291,
+     "spell_maximum_base_physical_damage": 1937,
+     "spell_minimum_base_chaos_damage": 2260,
+     "spell_maximum_base_chaos_damage": 4196
+    },
+    "29": {
+     "spell_minimum_base_physical_damage": 1486,
+     "spell_maximum_base_physical_damage": 2229,
+     "spell_minimum_base_chaos_damage": 2600,
+     "spell_maximum_base_chaos_damage": 4829
+    },
+    "30": {
+     "spell_minimum_base_physical_damage": 1711,
+     "spell_maximum_base_physical_damage": 2567,
+     "spell_minimum_base_chaos_damage": 2995,
+     "spell_maximum_base_chaos_damage": 5562
+    },
+    "31": {
+     "spell_minimum_base_physical_damage": 1973,
+     "spell_maximum_base_physical_damage": 2959,
+     "spell_minimum_base_chaos_damage": 3452,
+     "spell_maximum_base_chaos_damage": 6411
+    },
+    "32": {
+     "spell_minimum_base_physical_damage": 2276,
+     "spell_maximum_base_physical_damage": 3414,
+     "spell_minimum_base_chaos_damage": 3983,
+     "spell_maximum_base_chaos_damage": 7396
+    },
+    "33": {
+     "spell_minimum_base_physical_damage": 2628,
+     "spell_maximum_base_physical_damage": 3942,
+     "spell_minimum_base_chaos_damage": 4599,
+     "spell_maximum_base_chaos_damage": 8540
+    },
+    "34": {
+     "spell_minimum_base_physical_damage": 3037,
+     "spell_maximum_base_physical_damage": 4556,
+     "spell_minimum_base_chaos_damage": 5316,
+     "spell_maximum_base_chaos_damage": 9872
+    },
+    "35": {
+     "spell_minimum_base_physical_damage": 3515,
+     "spell_maximum_base_physical_damage": 5272,
+     "spell_minimum_base_chaos_damage": 6151,
+     "spell_maximum_base_chaos_damage": 11423
+    },
+    "36": {
+     "spell_minimum_base_physical_damage": 4071,
+     "spell_maximum_base_physical_damage": 6107,
+     "spell_minimum_base_chaos_damage": 7125,
+     "spell_maximum_base_chaos_damage": 13232
+    },
+    "37": {
+     "spell_minimum_base_physical_damage": 4722,
+     "spell_maximum_base_physical_damage": 7083,
+     "spell_minimum_base_chaos_damage": 8263,
+     "spell_maximum_base_chaos_damage": 15346
+    },
+    "38": {
+     "spell_minimum_base_physical_damage": 5483,
+     "spell_maximum_base_physical_damage": 8224,
+     "spell_minimum_base_chaos_damage": 9595,
+     "spell_maximum_base_chaos_damage": 17819
+    },
+    "39": {
+     "spell_minimum_base_physical_damage": 6374,
+     "spell_maximum_base_physical_damage": 9561,
+     "spell_minimum_base_chaos_damage": 11155,
+     "spell_maximum_base_chaos_damage": 20716
+    },
+    "40": {
+     "spell_minimum_base_physical_damage": 7420,
+     "spell_maximum_base_physical_damage": 11131,
+     "spell_minimum_base_chaos_damage": 12986,
+     "spell_maximum_base_chaos_damage": 24116
+    }
+   },
+   "radius": {
+    "1": 28,
+    "2": 28,
+    "3": 28,
+    "4": 28,
+    "5": 28,
+    "6": 28,
+    "7": 28,
+    "8": 28,
+    "9": 28,
+    "10": 28,
+    "11": 28,
+    "12": 28,
+    "13": 28,
+    "14": 28,
+    "15": 28,
+    "16": 28,
+    "17": 28,
+    "18": 28,
+    "19": 28,
+    "20": 28,
+    "21": 28,
+    "22": 28,
+    "23": 28,
+    "24": 28,
+    "25": 28,
+    "26": 28,
+    "27": 28,
+    "28": 28,
+    "29": 28,
+    "30": 28,
+    "31": 28,
+    "32": 28,
+    "33": 28,
+    "34": 28,
+    "35": 28,
+    "36": 28,
+    "37": 28,
+    "38": 28,
+    "39": 28,
+    "40": 28
+   },
+   "projectile": false,
+   "projectile_speed": null,
+   "projectile_range": null,
+   "duration_ms": 8000,
+   "projectile_collision": null,
+   "weapons": null,
+   "meta_support": null,
+   "csd": "data/statdescriptions/specific_skill_stat_descriptions/his_foul_emergence.csd"
+  },
+  "His Winnowing Flame": {
+   "quality": {
+    "base_cast_speed_+%": 500
+   },
+   "cast_time_ms": 700,
+   "constant": {
+    "active_skill_base_area_of_effect_radius": 35,
+    "flame_pillar_unique_maximum_pillars_per_skill_use": 20,
+    "unique_pillar_of_flame_consume_ignite_to_create_X_pillars": 1,
+    "unique_pillar_of_flame_X_additional_pillars_on_consuming_aggravated_ignite": 3,
+    "_spell_crit": 700
+   },
+   "levels": {
+    "1": {
+     "spell_minimum_base_fire_damage": 14,
+     "spell_maximum_base_fire_damage": 21
+    },
+    "2": {
+     "spell_minimum_base_fire_damage": 19,
+     "spell_maximum_base_fire_damage": 28
+    },
+    "3": {
+     "spell_minimum_base_fire_damage": 26,
+     "spell_maximum_base_fire_damage": 38
+    },
+    "4": {
+     "spell_minimum_base_fire_damage": 33,
+     "spell_maximum_base_fire_damage": 50
+    },
+    "5": {
+     "spell_minimum_base_fire_damage": 42,
+     "spell_maximum_base_fire_damage": 63
+    },
+    "6": {
+     "spell_minimum_base_fire_damage": 52,
+     "spell_maximum_base_fire_damage": 78
+    },
+    "7": {
+     "spell_minimum_base_fire_damage": 63,
+     "spell_maximum_base_fire_damage": 94
+    },
+    "8": {
+     "spell_minimum_base_fire_damage": 75,
+     "spell_maximum_base_fire_damage": 112
+    },
+    "9": {
+     "spell_minimum_base_fire_damage": 89,
+     "spell_maximum_base_fire_damage": 133
+    },
+    "10": {
+     "spell_minimum_base_fire_damage": 104,
+     "spell_maximum_base_fire_damage": 156
+    },
+    "11": {
+     "spell_minimum_base_fire_damage": 122,
+     "spell_maximum_base_fire_damage": 183
+    },
+    "12": {
+     "spell_minimum_base_fire_damage": 141,
+     "spell_maximum_base_fire_damage": 212
+    },
+    "13": {
+     "spell_minimum_base_fire_damage": 163,
+     "spell_maximum_base_fire_damage": 245
+    },
+    "14": {
+     "spell_minimum_base_fire_damage": 188,
+     "spell_maximum_base_fire_damage": 282
+    },
+    "15": {
+     "spell_minimum_base_fire_damage": 216,
+     "spell_maximum_base_fire_damage": 324
+    },
+    "16": {
+     "spell_minimum_base_fire_damage": 247,
+     "spell_maximum_base_fire_damage": 371
+    },
+    "17": {
+     "spell_minimum_base_fire_damage": 283,
+     "spell_maximum_base_fire_damage": 424
+    },
+    "18": {
+     "spell_minimum_base_fire_damage": 322,
+     "spell_maximum_base_fire_damage": 484
+    },
+    "19": {
+     "spell_minimum_base_fire_damage": 367,
+     "spell_maximum_base_fire_damage": 551
+    },
+    "20": {
+     "spell_minimum_base_fire_damage": 418,
+     "spell_maximum_base_fire_damage": 627
+    },
+    "21": {
+     "spell_minimum_base_fire_damage": 476,
+     "spell_maximum_base_fire_damage": 713
+    },
+    "22": {
+     "spell_minimum_base_fire_damage": 540,
+     "spell_maximum_base_fire_damage": 811
+    },
+    "23": {
+     "spell_minimum_base_fire_damage": 614,
+     "spell_maximum_base_fire_damage": 921
+    },
+    "24": {
+     "spell_minimum_base_fire_damage": 697,
+     "spell_maximum_base_fire_damage": 1046
+    },
+    "25": {
+     "spell_minimum_base_fire_damage": 792,
+     "spell_maximum_base_fire_damage": 1188
+    },
+    "26": {
+     "spell_minimum_base_fire_damage": 899,
+     "spell_maximum_base_fire_damage": 1349
+    },
+    "27": {
+     "spell_minimum_base_fire_damage": 1021,
+     "spell_maximum_base_fire_damage": 1532
+    },
+    "28": {
+     "spell_minimum_base_fire_damage": 1160,
+     "spell_maximum_base_fire_damage": 1740
+    },
+    "29": {
+     "spell_minimum_base_fire_damage": 1318,
+     "spell_maximum_base_fire_damage": 1977
+    },
+    "30": {
+     "spell_minimum_base_fire_damage": 1498,
+     "spell_maximum_base_fire_damage": 2248
+    },
+    "31": {
+     "spell_minimum_base_fire_damage": 1704,
+     "spell_maximum_base_fire_damage": 2556
+    },
+    "32": {
+     "spell_minimum_base_fire_damage": 1939,
+     "spell_maximum_base_fire_damage": 2909
+    },
+    "33": {
+     "spell_minimum_base_fire_damage": 2208,
+     "spell_maximum_base_fire_damage": 3312
+    },
+    "34": {
+     "spell_minimum_base_fire_damage": 2516,
+     "spell_maximum_base_fire_damage": 3774
+    },
+    "35": {
+     "spell_minimum_base_fire_damage": 2869,
+     "spell_maximum_base_fire_damage": 4303
+    },
+    "36": {
+     "spell_minimum_base_fire_damage": 3274,
+     "spell_maximum_base_fire_damage": 4911
+    },
+    "37": {
+     "spell_minimum_base_fire_damage": 3740,
+     "spell_maximum_base_fire_damage": 5609
+    },
+    "38": {
+     "spell_minimum_base_fire_damage": 4275,
+     "spell_maximum_base_fire_damage": 6413
+    },
+    "39": {
+     "spell_minimum_base_fire_damage": 4892,
+     "spell_maximum_base_fire_damage": 7338
+    },
+    "40": {
+     "spell_minimum_base_fire_damage": 5603,
+     "spell_maximum_base_fire_damage": 8405
+    }
+   },
+   "radius": {
+    "1": 35,
+    "2": 35,
+    "3": 35,
+    "4": 35,
+    "5": 35,
+    "6": 35,
+    "7": 35,
+    "8": 35,
+    "9": 35,
+    "10": 35,
+    "11": 35,
+    "12": 35,
+    "13": 35,
+    "14": 35,
+    "15": 35,
+    "16": 35,
+    "17": 35,
+    "18": 35,
+    "19": 35,
+    "20": 35,
+    "21": 35,
+    "22": 35,
+    "23": 35,
+    "24": 35,
+    "25": 35,
+    "26": 35,
+    "27": 35,
+    "28": 35,
+    "29": 35,
+    "30": 35,
+    "31": 35,
+    "32": 35,
+    "33": 35,
+    "34": 35,
+    "35": 35,
+    "36": 35,
+    "37": 35,
+    "38": 35,
+    "39": 35,
+    "40": 35
+   },
+   "projectile": false,
+   "projectile_speed": null,
+   "projectile_range": null,
+   "duration_ms": null,
+   "projectile_collision": null,
+   "weapons": null,
+   "flags": [
+    "cannot_cancel_skill_before_contact_point",
+    "kill_enemy_on_hit_if_under_10%_life",
+    "never_ignite"
+   ],
+   "part": {
+    "unique_flame_pillar_fire_damage_equal_to_%_of_remaining_ignite_damage": 30,
+    "pillar_radius": 20,
+    "pillar_spread": 10,
+    "pillar_delay_ms": 750
+   },
+   "meta_support": null,
+   "csd": "data/statdescriptions/specific_skill_stat_descriptions/his_winnowing_flame.csd"
   },
   "Runic Tempering": {
    "cast_time_ms": 1125,
@@ -28201,6 +29183,7 @@
     "label_ko": "볼트",
     "label_th": "ลูกพลัง",
     "label_zh": "雷擊",
+    "label_tr": "Atım",
     "types": [
      "Buff",
      "HasReservation",
@@ -28228,6 +29211,7 @@
     "label_ko": "치직대는 손바닥",
     "label_th": "ฝ่ามือสายฟ้าช็อต",
     "label_zh": "閃光掌",
+    "label_tr": "Çatırtılı Avuç",
     "types": [
      "Buff",
      "HasReservation",
@@ -28403,6 +29387,7 @@
     "label_ko": "주문투척",
     "label_th": "มือเวทจอมขมัง",
     "label_zh": "拋法者",
+    "label_tr": "Büyü Savuran",
     "types": [
      "HasReservation",
      "OngoingSkill",
@@ -30140,6 +31125,7 @@
     "label_ko": "진혼곡",
     "label_th": "เพลงสวดศพ",
     "label_zh": "安魂曲",
+    "label_tr": "Ağıt",
     "description": "Unleashes a torrent of anguish that bombard the target area, dealing damage in an area on impact. Does not use [Ammunition] and can be fired freely until the Requiem ends.",
     "description_es": "Descarga un torrente de angustia que bombardea el área objetivo para infligir daño en un área al chocar. No usa [Ammunition|munición] y se puede usar libremente hasta que finaliza el réquiem.",
     "description_pt": "Você libera uma torrente de angústia que bombardeia a área escolhida, causando dano em área no impacto. A habilidade não usa [Ammunition|munição] e pode ser disparada livremente enquanto durar o Réquiem.",
@@ -30150,6 +31136,7 @@
     "description_ko": "목표 지역을 폭격하여 충격 시에 일정 범위 내에 피해를 주는 고뇌의 기운을 내뿜습니다. [Ammunition|탄약]을 사용하지 않으며 진혼곡이 끝날 때까지 얼마든지 발사할 수 있습니다.",
     "description_th": "ปลดปล่อยห้วงความระทมให้ถาโถมพื้นที่เป้าหมายเพื่อสร้างความเสียหายในพื้นที่เมื่อกระทบ\r\nสกิลนี้ไม่ใช้[Ammunition|กระสุน]และสามารถยิงได้อย่างอิสระจนกว่าเพลงสวดศพจะจบลง",
     "description_zh": "釋放一道無盡悲痛肆虐目標區域，對撞擊區域造成傷害。不會使用[Ammunition|彈藥]且可持續自由發射，直到安魂曲結束。",
+    "description_tr": "Hedef bölgeyi bombalayan, çarpma anında bir alanda hasar veren bir keder selini serbest bırakır. [Ammunition|Mühimmat] kullanmaz ve ağıt bitene kadar serbestçe ateşlenebilir.",
     "types": [
      "Hit",
      "Area",
@@ -30179,6 +31166,7 @@
     "label_ko": "진혼곡 작곡",
     "label_th": "แต่งเพลงสวดศพ",
     "label_zh": "安魂之奏",
+    "label_tr": "Ağıt Bestele",
     "types": [
      "CrossbowAmmoSkill",
      "Attack",
@@ -30749,6 +31737,7 @@
      "label_ko": "강화된 볼트",
      "label_th": "ลูกไฟเพิ่มพลัง",
      "label_zh": "強化弩箭",
+     "label_tr": "İyileştirilmiş Atım",
      "types": [
       "Spell",
       "Hit",
@@ -31361,6 +32350,7 @@
      "label_ko": "화염 쇄도",
      "label_th": "กระแสไฟ",
      "label_zh": "火焰波動",
+     "label_tr": "Ateş Akını",
      "types": [
       "Attack",
       "Hit",
@@ -31575,6 +32565,7 @@
     "label_ko": "천둥신의 진노",
     "label_th": "โทสะเทพสายฟ้า",
     "label_zh": "雷神之怒",
+    "label_tr": "Fırtına Tanrısı'nın Gazabı",
     "types": [
      "HasReservation",
      "OngoingSkill",
@@ -32223,6 +33214,7 @@
      "label_ko": "화염 쇄도",
      "label_th": "กระแสไฟ",
      "label_zh": "火焰波動",
+     "label_tr": "Ateş Akını",
      "types": [
       "Attack",
       "Hit",
@@ -32377,6 +33369,7 @@
      "label_ko": "번개 쇄도",
      "label_th": "กระแสสายฟ้า",
      "label_zh": "閃電波動",
+     "label_tr": "Yıldırım Akını",
      "types": [
       "Attack",
       "Hit",
@@ -32553,6 +33546,7 @@
     "label_ko": "호신부 사용 시 시전",
     "label_th": "ร่ายเมื่อใช้ของขลัง",
     "label_zh": "使用護符時施放",
+    "label_tr": "Tılsım Kullanımında Büyü Kullan",
     "types": [
      "HasReservation",
      "OngoingSkill",
@@ -33273,6 +34267,7 @@
     "label_ko": "볼트",
     "label_th": "ลูกพลัง",
     "label_zh": "雷擊",
+    "label_tr": "Atım",
     "types": [
      "Buff",
      "HasReservation",
@@ -33301,6 +34296,7 @@
     "label_ko": "버프",
     "label_th": "บัฟ",
     "label_zh": "增益效果",
+    "label_tr": "Güçlendirme",
     "types": [
      "Buff",
      "HasReservation",
@@ -33534,6 +34530,7 @@
     "label_ko": "폭파",
     "label_th": "ระเบิด",
     "label_zh": "爆炸",
+    "label_tr": "Patlama",
     "types": [
      "Buff",
      "HasReservation",
@@ -33562,6 +34559,7 @@
     "label_ko": "버프",
     "label_th": "บัฟ",
     "label_zh": "增益效果",
+    "label_tr": "Güçlendirme",
     "types": [
      "Buff",
      "HasReservation",
@@ -33794,6 +34792,7 @@
     "label_ko": "폭파",
     "label_th": "ระเบิด",
     "label_zh": "爆炸",
+    "label_tr": "Patlama",
     "types": [
      "Buff",
      "Attack",
@@ -33824,6 +34823,7 @@
     "label_ko": "버프",
     "label_th": "บัฟ",
     "label_zh": "增益效果",
+    "label_tr": "Güçlendirme",
     "types": [
      "Buff",
      "Attack",
@@ -34743,6 +35743,7 @@
      "label_ko": "냉기 주입",
      "label_th": "ชุบพลังน้ำแข็ง",
      "label_zh": "冰冷灌注",
+     "label_tr": "Soğuk Aşılı",
      "types": [
       "Spell",
       "Projectile",
@@ -35332,6 +36333,7 @@
      "label_ko": "광선",
      "label_th": "ลำแสง",
      "label_zh": "射線",
+     "label_tr": "Işın",
      "types": [
       "Spell",
       "Hit",
@@ -36715,6 +37717,7 @@
     "label_ko": "막기 시 시전",
     "label_th": "ร่ายเมื่อบล็อค",
     "label_zh": "格擋時施放",
+    "label_tr": "Engellemede Büyü Kullan",
     "types": [
      "HasReservation",
      "OngoingSkill",
@@ -36993,6 +37996,7 @@
     "label_ko": "폭파",
     "label_th": "ระเบิด",
     "label_zh": "爆炸",
+    "label_tr": "Patlama",
     "types": [
      "OngoingSkill",
      "HasReservation",
@@ -37023,6 +38027,7 @@
     "label_ko": "버프",
     "label_th": "บัฟ",
     "label_zh": "增益效果",
+    "label_tr": "Güçlendirme",
     "types": [
      "OngoingSkill",
      "HasReservation",
@@ -37880,6 +38885,7 @@
      "label_ko": "얼음 파도",
      "label_th": "คลื่นน้ำแข็ง",
      "label_zh": "寒風之波",
+     "label_tr": "Buzlu Dalga",
      "types": [
       "Hit",
       "Triggerable",
@@ -38035,6 +39041,7 @@
      "label_ko": "지직거리는 번개",
      "label_th": "สายฟ้าชิ่ง",
      "label_zh": "電能弩箭",
+     "label_tr": "Sıçrayan Atım",
      "types": [
       "Hit",
       "Triggerable",
@@ -38065,6 +39072,7 @@
     "label_ko": "불타는 폭발",
     "label_th": "ระเบิดไฟ",
     "label_zh": "烈炎爆炸",
+    "label_tr": "Alevli Patlama",
     "types": [
      "Hit",
      "Triggerable",
@@ -38095,6 +39103,7 @@
     "label_ko": "원소 표현",
     "label_th": "สำแดงธาตุ",
     "label_zh": "元素表現",
+    "label_tr": "Elemental Dışa Vurum",
     "types": [
      "Hit",
      "Triggerable",
@@ -38377,6 +39386,7 @@
      "label_ko": "암울한 결과",
      "label_th": "บทสรุปอันมืดมน",
      "label_zh": "黑暗業報",
+     "label_tr": "Karanlık Sonuç",
      "description": "Explodes a Witchtoad to deal spell damage in an area.",
      "description_es": "Hace explotar a un sapo embrujado para infligir daño de hechizos en un área.",
      "description_pt": "Explode um sapo-bruxa para causar dano mágico em uma área.",
@@ -38387,6 +39397,7 @@
      "description_ko": "마녀두꺼비를 폭발시켜 범위 내에 주문 피해를 줍니다.",
      "description_th": "ทำให้ คางคกอาถรรพ์ เกิดการระเบิดสร้างความเสียหายเวทในพื้นที่",
      "description_zh": "引爆一隻巫蟾，在範圍內造成法術傷害。",
+     "description_tr": "Bir cadı kurbağasını patlatarak bir alanda büyü hasarı verir.",
      "types": [
       "Triggered",
       "InbuiltTrigger",
@@ -38774,6 +39785,7 @@
      "label_ko": "폭파",
      "label_th": "ระเบิด",
      "label_zh": "爆炸",
+     "label_tr": "Patlama",
      "types": [
       "Spell",
       "Hit",
@@ -39685,6 +40697,7 @@
     "label_ko": "발화",
     "label_th": "เผาไหม้",
     "label_zh": "戰燃",
+    "label_tr": "Alevlendir",
     "description": "Explode, dealing [Fire] damage in an area.",
     "description_es": "Explota para infligir daño de [Fire|fuego] en un área.",
     "description_pt": "Explode, causando dano de [Fire|fogo] em uma área.",
@@ -39695,6 +40708,7 @@
     "description_ko": "폭발하여 범위 내에 [Fire|화염] 피해를 줍니다.",
     "description_th": "ระเบิดเพื่อสร้างความเสียหาย [Fire|ไฟ] ในพื้นที่",
     "description_zh": "引發爆炸，在區域內造成[Fire|火焰]傷害。",
+    "description_tr": "Bir alanda [Fire|ateş] hasarı vererek patlar.",
     "types": [
      "Fire",
      "Triggered",
@@ -39722,6 +40736,7 @@
     "label_ko": "무기 담금질",
     "label_th": "ตีอาวุธ",
     "label_zh": "鍛鍊武器",
+    "label_tr": "Silahı Döv",
     "types": [
      "Buff",
      "EmpowersOtherSkill",
@@ -40001,6 +41016,7 @@
     "label_ko": "근접 명중 시 화염 주문",
     "label_th": "เวทไฟเมื่อปะทะประชิด",
     "label_zh": "近戰擊中時火焰法術",
+    "label_tr": "Yakın Dövüş Vuruşunda Ateş Büyüsü Kullan",
     "types": [
      "HasReservation",
      "OngoingSkill",
@@ -41202,6 +42218,7 @@
     "label_ko": "충격파",
     "label_th": "คลื่นกระแทก",
     "label_zh": "震波",
+    "label_tr": "Şok Dalgası",
     "types": [
      "OngoingSkill",
      "HasReservation",
@@ -41230,6 +42247,7 @@
     "label_ko": "종",
     "label_th": "ระฆัง",
     "label_zh": "鐘",
+    "label_tr": "Çanlar",
     "types": [
      "OngoingSkill",
      "HasReservation",
@@ -41389,6 +42407,7 @@
     "label_ko": "공허의 형상",
     "label_th": "ร่างทรงขลัง",
     "label_zh": "空無型態",
+    "label_tr": "Boş Form",
     "types": [
      "Meta",
      "Attack",
@@ -47252,6 +48271,7 @@
      "label_ko": "화염",
      "label_th": "ไฟ",
      "label_zh": "火焰",
+     "label_tr": "Ateş",
      "types": [
       "Spell",
       "Duration",
@@ -47445,6 +48465,7 @@
      "label_ko": "번개",
      "label_th": "สายฟ้า",
      "label_zh": "閃電",
+     "label_tr": "Yıldırım",
      "types": [
       "Spell",
       "Duration",
@@ -47638,6 +48659,7 @@
      "label_ko": "냉기",
      "label_th": "น้ำแข็ง",
      "label_zh": "冰冷",
+     "label_tr": "Soğuk",
      "types": [
       "Spell",
       "Duration",
@@ -48528,6 +49550,7 @@
      "label_ko": "가스 구름",
      "label_th": "ควันแก๊ส",
      "label_zh": "毒霧",
+     "label_tr": "Gaz Bulutu",
      "types": [
       "Attack",
       "Hit",
@@ -48682,6 +49705,7 @@
      "label_ko": "폭파",
      "label_th": "ระเบิด",
      "label_zh": "爆炸",
+     "label_tr": "Patlama",
      "types": [
       "Attack",
       "Hit",
@@ -49661,6 +50685,7 @@
      "label_ko": "마나 플라스크",
      "label_th": "ขวดยาจิ๋ว",
      "label_zh": "小型藥劑",
+     "label_tr": "Mini Şişeler",
      "types": [
       "Attack",
       "Hit",
@@ -50579,6 +51604,7 @@
      "label_ko": "폭파",
      "label_th": "ระเบิด",
      "label_zh": "爆炸",
+     "label_tr": "Patlama",
      "types": [
       "Attack",
       "Hit",
@@ -51295,6 +52321,7 @@
      "label_ko": "충격파",
      "label_th": "คลื่นกระแทก",
      "label_zh": "震波",
+     "label_tr": "Şok Dalgası",
      "types": [
       "Attack",
       "Hit",
@@ -51451,6 +52478,7 @@
      "label_ko": "피의 파장",
      "label_th": "คลื่นโลหิต",
      "label_zh": "血浪",
+     "label_tr": "Kan Dalgası",
      "types": [
       "Attack",
       "Hit",
@@ -51608,6 +52636,7 @@
      "label_ko": "모래 원반",
      "label_th": "แผ่นทราย",
      "label_zh": "沙盤",
+     "label_tr": "Kum Diski",
      "types": [
       "Attack",
       "Hit",
@@ -51920,6 +52949,315 @@
    "projectile_collision": null,
    "weapons": null,
    "meta_support": null
+  },
+  "His Scattering Calamity": {
+   "quality": {
+    "ember_fusillade_damage_+%_final_per_ember_fired": 100
+   },
+   "cast_time_ms": 400,
+   "constant": {
+    "base_skill_effect_duration": 700,
+    "base_secondary_skill_effect_duration": 1200,
+    "movement_speed_+%_final_while_performing_action": -70,
+    "movement_speed_acceleration_+%_per_second_while_performing_action": 160,
+    "movement_speed_while_performing_action_locked_duration_%": 50,
+    "blazing_cluster_subsequent_targeting_radius": 90,
+    "ember_fusillade_damage_+%_final_per_ember_fired": 10,
+    "_spell_crit": 1100,
+    "active_skill_base_area_of_effect_radius": 14
+   },
+   "levels": {
+    "1": {
+     "blazing_cluster_maximum_number_of_projectiles_allowed": 8,
+     "number_of_chains": 3,
+     "spell_minimum_base_lightning_damage": 11,
+     "spell_maximum_base_lightning_damage": 16
+    },
+    "2": {
+     "blazing_cluster_maximum_number_of_projectiles_allowed": 8,
+     "number_of_chains": 3,
+     "spell_minimum_base_lightning_damage": 15,
+     "spell_maximum_base_lightning_damage": 22
+    },
+    "3": {
+     "blazing_cluster_maximum_number_of_projectiles_allowed": 8,
+     "number_of_chains": 3,
+     "spell_minimum_base_lightning_damage": 20,
+     "spell_maximum_base_lightning_damage": 30
+    },
+    "4": {
+     "blazing_cluster_maximum_number_of_projectiles_allowed": 8,
+     "number_of_chains": 3,
+     "spell_minimum_base_lightning_damage": 26,
+     "spell_maximum_base_lightning_damage": 39
+    },
+    "5": {
+     "blazing_cluster_maximum_number_of_projectiles_allowed": 8,
+     "number_of_chains": 3,
+     "spell_minimum_base_lightning_damage": 33,
+     "spell_maximum_base_lightning_damage": 49
+    },
+    "6": {
+     "blazing_cluster_maximum_number_of_projectiles_allowed": 8,
+     "number_of_chains": 3,
+     "spell_minimum_base_lightning_damage": 40,
+     "spell_maximum_base_lightning_damage": 60
+    },
+    "7": {
+     "blazing_cluster_maximum_number_of_projectiles_allowed": 8,
+     "number_of_chains": 3,
+     "spell_minimum_base_lightning_damage": 49,
+     "spell_maximum_base_lightning_damage": 73
+    },
+    "8": {
+     "blazing_cluster_maximum_number_of_projectiles_allowed": 8,
+     "number_of_chains": 3,
+     "spell_minimum_base_lightning_damage": 58,
+     "spell_maximum_base_lightning_damage": 87
+    },
+    "9": {
+     "blazing_cluster_maximum_number_of_projectiles_allowed": 8,
+     "number_of_chains": 3,
+     "spell_minimum_base_lightning_damage": 69,
+     "spell_maximum_base_lightning_damage": 104
+    },
+    "10": {
+     "blazing_cluster_maximum_number_of_projectiles_allowed": 8,
+     "number_of_chains": 3,
+     "spell_minimum_base_lightning_damage": 81,
+     "spell_maximum_base_lightning_damage": 122
+    },
+    "11": {
+     "blazing_cluster_maximum_number_of_projectiles_allowed": 8,
+     "number_of_chains": 3,
+     "spell_minimum_base_lightning_damage": 95,
+     "spell_maximum_base_lightning_damage": 142
+    },
+    "12": {
+     "blazing_cluster_maximum_number_of_projectiles_allowed": 8,
+     "number_of_chains": 3,
+     "spell_minimum_base_lightning_damage": 110,
+     "spell_maximum_base_lightning_damage": 165
+    },
+    "13": {
+     "blazing_cluster_maximum_number_of_projectiles_allowed": 8,
+     "number_of_chains": 3,
+     "spell_minimum_base_lightning_damage": 127,
+     "spell_maximum_base_lightning_damage": 190
+    },
+    "14": {
+     "blazing_cluster_maximum_number_of_projectiles_allowed": 8,
+     "number_of_chains": 3,
+     "spell_minimum_base_lightning_damage": 146,
+     "spell_maximum_base_lightning_damage": 219
+    },
+    "15": {
+     "blazing_cluster_maximum_number_of_projectiles_allowed": 8,
+     "number_of_chains": 3,
+     "spell_minimum_base_lightning_damage": 168,
+     "spell_maximum_base_lightning_damage": 252
+    },
+    "16": {
+     "blazing_cluster_maximum_number_of_projectiles_allowed": 8,
+     "number_of_chains": 3,
+     "spell_minimum_base_lightning_damage": 192,
+     "spell_maximum_base_lightning_damage": 288
+    },
+    "17": {
+     "blazing_cluster_maximum_number_of_projectiles_allowed": 8,
+     "number_of_chains": 3,
+     "spell_minimum_base_lightning_damage": 220,
+     "spell_maximum_base_lightning_damage": 330
+    },
+    "18": {
+     "blazing_cluster_maximum_number_of_projectiles_allowed": 8,
+     "number_of_chains": 3,
+     "spell_minimum_base_lightning_damage": 251,
+     "spell_maximum_base_lightning_damage": 376
+    },
+    "19": {
+     "blazing_cluster_maximum_number_of_projectiles_allowed": 8,
+     "number_of_chains": 3,
+     "spell_minimum_base_lightning_damage": 286,
+     "spell_maximum_base_lightning_damage": 429
+    },
+    "20": {
+     "blazing_cluster_maximum_number_of_projectiles_allowed": 10,
+     "number_of_chains": 4,
+     "spell_minimum_base_lightning_damage": 325,
+     "spell_maximum_base_lightning_damage": 488
+    },
+    "21": {
+     "blazing_cluster_maximum_number_of_projectiles_allowed": 10,
+     "number_of_chains": 4,
+     "spell_minimum_base_lightning_damage": 370,
+     "spell_maximum_base_lightning_damage": 555
+    },
+    "22": {
+     "blazing_cluster_maximum_number_of_projectiles_allowed": 10,
+     "number_of_chains": 4,
+     "spell_minimum_base_lightning_damage": 420,
+     "spell_maximum_base_lightning_damage": 631
+    },
+    "23": {
+     "blazing_cluster_maximum_number_of_projectiles_allowed": 12,
+     "number_of_chains": 4,
+     "spell_minimum_base_lightning_damage": 478,
+     "spell_maximum_base_lightning_damage": 716
+    },
+    "24": {
+     "blazing_cluster_maximum_number_of_projectiles_allowed": 12,
+     "number_of_chains": 4,
+     "spell_minimum_base_lightning_damage": 542,
+     "spell_maximum_base_lightning_damage": 813
+    },
+    "25": {
+     "blazing_cluster_maximum_number_of_projectiles_allowed": 12,
+     "number_of_chains": 4,
+     "spell_minimum_base_lightning_damage": 616,
+     "spell_maximum_base_lightning_damage": 924
+    },
+    "26": {
+     "blazing_cluster_maximum_number_of_projectiles_allowed": 12,
+     "number_of_chains": 4,
+     "spell_minimum_base_lightning_damage": 699,
+     "spell_maximum_base_lightning_damage": 1049
+    },
+    "27": {
+     "blazing_cluster_maximum_number_of_projectiles_allowed": 12,
+     "number_of_chains": 5,
+     "spell_minimum_base_lightning_damage": 794,
+     "spell_maximum_base_lightning_damage": 1191
+    },
+    "28": {
+     "blazing_cluster_maximum_number_of_projectiles_allowed": 14,
+     "number_of_chains": 5,
+     "spell_minimum_base_lightning_damage": 902,
+     "spell_maximum_base_lightning_damage": 1353
+    },
+    "29": {
+     "blazing_cluster_maximum_number_of_projectiles_allowed": 14,
+     "number_of_chains": 5,
+     "spell_minimum_base_lightning_damage": 1025,
+     "spell_maximum_base_lightning_damage": 1538
+    },
+    "30": {
+     "blazing_cluster_maximum_number_of_projectiles_allowed": 14,
+     "number_of_chains": 5,
+     "spell_minimum_base_lightning_damage": 1165,
+     "spell_maximum_base_lightning_damage": 1748
+    },
+    "31": {
+     "blazing_cluster_maximum_number_of_projectiles_allowed": 14,
+     "number_of_chains": 5,
+     "spell_minimum_base_lightning_damage": 1325,
+     "spell_maximum_base_lightning_damage": 1988
+    },
+    "32": {
+     "blazing_cluster_maximum_number_of_projectiles_allowed": 16,
+     "number_of_chains": 5,
+     "spell_minimum_base_lightning_damage": 1508,
+     "spell_maximum_base_lightning_damage": 2262
+    },
+    "33": {
+     "blazing_cluster_maximum_number_of_projectiles_allowed": 16,
+     "number_of_chains": 5,
+     "spell_minimum_base_lightning_damage": 1717,
+     "spell_maximum_base_lightning_damage": 2576
+    },
+    "34": {
+     "blazing_cluster_maximum_number_of_projectiles_allowed": 16,
+     "number_of_chains": 5,
+     "spell_minimum_base_lightning_damage": 1957,
+     "spell_maximum_base_lightning_damage": 2935
+    },
+    "35": {
+     "blazing_cluster_maximum_number_of_projectiles_allowed": 16,
+     "number_of_chains": 5,
+     "spell_minimum_base_lightning_damage": 2231,
+     "spell_maximum_base_lightning_damage": 3347
+    },
+    "36": {
+     "blazing_cluster_maximum_number_of_projectiles_allowed": 18,
+     "number_of_chains": 6,
+     "spell_minimum_base_lightning_damage": 2547,
+     "spell_maximum_base_lightning_damage": 3820
+    },
+    "37": {
+     "blazing_cluster_maximum_number_of_projectiles_allowed": 18,
+     "number_of_chains": 6,
+     "spell_minimum_base_lightning_damage": 2909,
+     "spell_maximum_base_lightning_damage": 4363
+    },
+    "38": {
+     "blazing_cluster_maximum_number_of_projectiles_allowed": 18,
+     "number_of_chains": 6,
+     "spell_minimum_base_lightning_damage": 3325,
+     "spell_maximum_base_lightning_damage": 4988
+    },
+    "39": {
+     "blazing_cluster_maximum_number_of_projectiles_allowed": 18,
+     "number_of_chains": 6,
+     "spell_minimum_base_lightning_damage": 3805,
+     "spell_maximum_base_lightning_damage": 5707
+    },
+    "40": {
+     "blazing_cluster_maximum_number_of_projectiles_allowed": 20,
+     "number_of_chains": 7,
+     "spell_minimum_base_lightning_damage": 4358,
+     "spell_maximum_base_lightning_damage": 6537
+    }
+   },
+   "radius": {
+    "1": 14,
+    "2": 14,
+    "3": 14,
+    "4": 14,
+    "5": 14,
+    "6": 14,
+    "7": 14,
+    "8": 14,
+    "9": 14,
+    "10": 14,
+    "11": 14,
+    "12": 14,
+    "13": 14,
+    "14": 14,
+    "15": 14,
+    "16": 14,
+    "17": 14,
+    "18": 14,
+    "19": 14,
+    "20": 14,
+    "21": 14,
+    "22": 14,
+    "23": 14,
+    "24": 14,
+    "25": 14,
+    "26": 14,
+    "27": 14,
+    "28": 14,
+    "29": 14,
+    "30": 14,
+    "31": 14,
+    "32": 14,
+    "33": 14,
+    "34": 14,
+    "35": 14,
+    "36": 14,
+    "37": 14,
+    "38": 14,
+    "39": 14,
+    "40": 14
+   },
+   "projectile": true,
+   "projectile_speed": 300.0,
+   "projectile_range": null,
+   "duration_ms": 700,
+   "projectile_collision": 2,
+   "weapons": null,
+   "meta_support": null,
+   "csd": "data/statdescriptions/specific_skill_stat_descriptions/scattering_calamity/statset_0.csd"
   },
   "Untether": {
    "quality": {
@@ -52571,6 +53909,7 @@
     "label_ko": "폭파",
     "label_th": "ระเบิด",
     "label_zh": "爆炸",
+    "label_tr": "Patlama",
     "types": [
      "UsableWhileMoving",
      "Cooldown",
@@ -52598,6 +53937,7 @@
     "label_ko": "버프",
     "label_th": "บัฟ",
     "label_zh": "增益效果",
+    "label_tr": "Güçlendirme",
     "types": [
      "OngoingSkill",
      "HasReservation",
@@ -54291,6 +55631,7 @@
      "label_ko": "점화",
      "label_th": "ลุกไหม้",
      "label_zh": "點燃",
+     "label_tr": "Tutuşma",
      "types": [
       "Spell",
       "Hit",
@@ -54756,6 +56097,7 @@
      "label_ko": "폭파",
      "label_th": "ระเบิด",
      "label_zh": "爆炸",
+     "label_tr": "Patlama",
      "types": [
       "Attack",
       "Hit",
@@ -55384,6 +56726,7 @@
      "label_ko": "카오스",
      "label_th": "เคออส",
      "label_zh": "混沌",
+     "label_tr": "Kaos",
      "types": [
       "Projectile",
       "ProjectilesFromUser",
@@ -56232,6 +57575,7 @@
      "label_ko": "충격파",
      "label_th": "คลื่นกระแทก",
      "label_zh": "震波",
+     "label_tr": "Şok Dalgası",
      "types": [
       "Attack",
       "Hit",
@@ -56823,6 +58167,7 @@
     "label_ko": "보주",
     "label_th": "ลูกแก้ว",
     "label_zh": "球體",
+    "label_tr": "Küre",
     "types": [
      "Spell",
      "Hit",
@@ -56853,6 +58198,7 @@
     "label_ko": "버프",
     "label_th": "บัฟ",
     "label_zh": "增益效果",
+    "label_tr": "Güçlendirme",
     "types": [
      "Spell",
      "Hit",
@@ -58105,6 +59451,7 @@
     "label_ko": "피 저장고",
     "label_th": "คลังโลหิต",
     "label_zh": "蓄血儲備",
+    "label_tr": "Kan Haznesi",
     "types": [
      "Area",
      "UsableWhileMoving",
@@ -58128,6 +59475,7 @@
     "label_ko": "피 저장고",
     "label_th": "คลังโลหิต",
     "label_zh": "蓄血儲備",
+    "label_tr": "Kan Haznesi",
     "types": [
      "Buff",
      "OngoingSkill",
@@ -59026,6 +60374,7 @@
      "label_ko": "강화",
      "label_th": "ถูกเสริมฤทธิ์",
      "label_zh": "強化的",
+     "label_tr": "Kuvvetlendirilmiş",
      "types": [
       "Attack",
       "Hit",
@@ -60273,6 +61622,7 @@
      "label_ko": "볼트",
      "label_th": "ลูกพลัง",
      "label_zh": "雷擊",
+     "label_tr": "Atım",
      "types": [
       "Spell",
       "Hit",
@@ -60676,6 +62026,276 @@
     "cannot_cause_bleeding"
    ],
    "meta_support": null
+  },
+  "His Vile Intrusion": {
+   "quality": {
+    "impale_magnitude_+%": 500
+   },
+   "cast_time_ms": 500,
+   "constant": {
+    "active_skill_base_area_of_effect_radius": 40,
+    "base_secondary_skill_effect_duration": 0,
+    "movement_speed_+%_final_while_performing_action": -70,
+    "movement_speed_acceleration_+%_per_second_while_performing_action": 160,
+    "movement_speed_while_performing_action_locked_duration_%": 50,
+    "inflict_impale_X_times_on_hit": 1,
+    "base_skill_effect_duration": 4000,
+    "impale_magnitude_+%": 100,
+    "impale_art_variation": 1,
+    "_spell_crit": 1500
+   },
+   "levels": {
+    "1": {
+     "inflict_impale_X_times_on_hit": 1,
+     "spell_minimum_base_physical_damage": 13,
+     "spell_maximum_base_physical_damage": 19
+    },
+    "2": {
+     "inflict_impale_X_times_on_hit": 1,
+     "spell_minimum_base_physical_damage": 17,
+     "spell_maximum_base_physical_damage": 26
+    },
+    "3": {
+     "inflict_impale_X_times_on_hit": 1,
+     "spell_minimum_base_physical_damage": 24,
+     "spell_maximum_base_physical_damage": 35
+    },
+    "4": {
+     "inflict_impale_X_times_on_hit": 1,
+     "spell_minimum_base_physical_damage": 31,
+     "spell_maximum_base_physical_damage": 46
+    },
+    "5": {
+     "inflict_impale_X_times_on_hit": 1,
+     "spell_minimum_base_physical_damage": 39,
+     "spell_maximum_base_physical_damage": 58
+    },
+    "6": {
+     "inflict_impale_X_times_on_hit": 1,
+     "spell_minimum_base_physical_damage": 48,
+     "spell_maximum_base_physical_damage": 72
+    },
+    "7": {
+     "inflict_impale_X_times_on_hit": 1,
+     "spell_minimum_base_physical_damage": 59,
+     "spell_maximum_base_physical_damage": 88
+    },
+    "8": {
+     "inflict_impale_X_times_on_hit": 1,
+     "spell_minimum_base_physical_damage": 71,
+     "spell_maximum_base_physical_damage": 106
+    },
+    "9": {
+     "inflict_impale_X_times_on_hit": 1,
+     "spell_minimum_base_physical_damage": 84,
+     "spell_maximum_base_physical_damage": 126
+    },
+    "10": {
+     "inflict_impale_X_times_on_hit": 1,
+     "spell_minimum_base_physical_damage": 100,
+     "spell_maximum_base_physical_damage": 149
+    },
+    "11": {
+     "inflict_impale_X_times_on_hit": 1,
+     "spell_minimum_base_physical_damage": 117,
+     "spell_maximum_base_physical_damage": 175
+    },
+    "12": {
+     "inflict_impale_X_times_on_hit": 1,
+     "spell_minimum_base_physical_damage": 137,
+     "spell_maximum_base_physical_damage": 205
+    },
+    "13": {
+     "inflict_impale_X_times_on_hit": 1,
+     "spell_minimum_base_physical_damage": 159,
+     "spell_maximum_base_physical_damage": 239
+    },
+    "14": {
+     "inflict_impale_X_times_on_hit": 1,
+     "spell_minimum_base_physical_damage": 185,
+     "spell_maximum_base_physical_damage": 277
+    },
+    "15": {
+     "inflict_impale_X_times_on_hit": 1,
+     "spell_minimum_base_physical_damage": 214,
+     "spell_maximum_base_physical_damage": 321
+    },
+    "16": {
+     "inflict_impale_X_times_on_hit": 1,
+     "spell_minimum_base_physical_damage": 247,
+     "spell_maximum_base_physical_damage": 371
+    },
+    "17": {
+     "inflict_impale_X_times_on_hit": 1,
+     "spell_minimum_base_physical_damage": 285,
+     "spell_maximum_base_physical_damage": 428
+    },
+    "18": {
+     "inflict_impale_X_times_on_hit": 1,
+     "spell_minimum_base_physical_damage": 329,
+     "spell_maximum_base_physical_damage": 493
+    },
+    "19": {
+     "inflict_impale_X_times_on_hit": 1,
+     "spell_minimum_base_physical_damage": 378,
+     "spell_maximum_base_physical_damage": 567
+    },
+    "20": {
+     "inflict_impale_X_times_on_hit": 2,
+     "spell_minimum_base_physical_damage": 435,
+     "spell_maximum_base_physical_damage": 652
+    },
+    "21": {
+     "inflict_impale_X_times_on_hit": 2,
+     "spell_minimum_base_physical_damage": 499,
+     "spell_maximum_base_physical_damage": 749
+    },
+    "22": {
+     "inflict_impale_X_times_on_hit": 2,
+     "spell_minimum_base_physical_damage": 574,
+     "spell_maximum_base_physical_damage": 860
+    },
+    "23": {
+     "inflict_impale_X_times_on_hit": 2,
+     "spell_minimum_base_physical_damage": 659,
+     "spell_maximum_base_physical_damage": 988
+    },
+    "24": {
+     "inflict_impale_X_times_on_hit": 2,
+     "spell_minimum_base_physical_damage": 757,
+     "spell_maximum_base_physical_damage": 1135
+    },
+    "25": {
+     "inflict_impale_X_times_on_hit": 3,
+     "spell_minimum_base_physical_damage": 869,
+     "spell_maximum_base_physical_damage": 1303
+    },
+    "26": {
+     "inflict_impale_X_times_on_hit": 3,
+     "spell_minimum_base_physical_damage": 999,
+     "spell_maximum_base_physical_damage": 1498
+    },
+    "27": {
+     "inflict_impale_X_times_on_hit": 3,
+     "spell_minimum_base_physical_damage": 1148,
+     "spell_maximum_base_physical_damage": 1722
+    },
+    "28": {
+     "inflict_impale_X_times_on_hit": 3,
+     "spell_minimum_base_physical_damage": 1320,
+     "spell_maximum_base_physical_damage": 1980
+    },
+    "29": {
+     "inflict_impale_X_times_on_hit": 3,
+     "spell_minimum_base_physical_damage": 1519,
+     "spell_maximum_base_physical_damage": 2279
+    },
+    "30": {
+     "inflict_impale_X_times_on_hit": 3,
+     "spell_minimum_base_physical_damage": 1750,
+     "spell_maximum_base_physical_damage": 2625
+    },
+    "31": {
+     "inflict_impale_X_times_on_hit": 3,
+     "spell_minimum_base_physical_damage": 2017,
+     "spell_maximum_base_physical_damage": 3026
+    },
+    "32": {
+     "inflict_impale_X_times_on_hit": 3,
+     "spell_minimum_base_physical_damage": 2327,
+     "spell_maximum_base_physical_damage": 3490
+    },
+    "33": {
+     "inflict_impale_X_times_on_hit": 3,
+     "spell_minimum_base_physical_damage": 2687,
+     "spell_maximum_base_physical_damage": 4030
+    },
+    "34": {
+     "inflict_impale_X_times_on_hit": 3,
+     "spell_minimum_base_physical_damage": 3106,
+     "spell_maximum_base_physical_damage": 4659
+    },
+    "35": {
+     "inflict_impale_X_times_on_hit": 3,
+     "spell_minimum_base_physical_damage": 3594,
+     "spell_maximum_base_physical_damage": 5391
+    },
+    "36": {
+     "inflict_impale_X_times_on_hit": 3,
+     "spell_minimum_base_physical_damage": 4163,
+     "spell_maximum_base_physical_damage": 6245
+    },
+    "37": {
+     "inflict_impale_X_times_on_hit": 3,
+     "spell_minimum_base_physical_damage": 4828,
+     "spell_maximum_base_physical_damage": 7242
+    },
+    "38": {
+     "inflict_impale_X_times_on_hit": 3,
+     "spell_minimum_base_physical_damage": 5606,
+     "spell_maximum_base_physical_damage": 8409
+    },
+    "39": {
+     "inflict_impale_X_times_on_hit": 3,
+     "spell_minimum_base_physical_damage": 6518,
+     "spell_maximum_base_physical_damage": 9777
+    },
+    "40": {
+     "inflict_impale_X_times_on_hit": 3,
+     "spell_minimum_base_physical_damage": 7587,
+     "spell_maximum_base_physical_damage": 11381
+    }
+   },
+   "radius": {
+    "1": 40,
+    "2": 40,
+    "3": 40,
+    "4": 40,
+    "5": 40,
+    "6": 40,
+    "7": 40,
+    "8": 40,
+    "9": 40,
+    "10": 40,
+    "11": 40,
+    "12": 40,
+    "13": 40,
+    "14": 40,
+    "15": 40,
+    "16": 40,
+    "17": 40,
+    "18": 40,
+    "19": 40,
+    "20": 40,
+    "21": 40,
+    "22": 40,
+    "23": 40,
+    "24": 40,
+    "25": 40,
+    "26": 40,
+    "27": 40,
+    "28": 40,
+    "29": 40,
+    "30": 40,
+    "31": 40,
+    "32": 40,
+    "33": 40,
+    "34": 40,
+    "35": 40,
+    "36": 40,
+    "37": 40,
+    "38": 40,
+    "39": 40,
+    "40": 40
+   },
+   "projectile": false,
+   "projectile_speed": null,
+   "projectile_range": null,
+   "duration_ms": 4000,
+   "projectile_collision": null,
+   "weapons": null,
+   "meta_support": null,
+   "csd": "data/statdescriptions/specific_skill_stat_descriptions/vile_disruption.csd"
   },
   "Enervating Nova": {
    "quality": {
@@ -61301,6 +62921,7 @@
      "label_ko": "폭파",
      "label_th": "ระเบิด",
      "label_zh": "爆炸",
+     "label_tr": "Patlama",
      "types": [
       "Spell",
       "Hit",
@@ -61495,6 +63116,7 @@
      "label_ko": "핵심",
      "label_th": "แก่น",
      "label_zh": "核心",
+     "label_tr": "Çekirdek",
      "types": [
       "Spell",
       "Hit",
@@ -61962,6 +63584,7 @@
      "label_ko": "균열",
      "label_th": "รอยแยก",
      "label_zh": "裂縫",
+     "label_tr": "Çatlaklar",
      "types": [
       "Attack",
       "Hit",
@@ -63295,6 +64918,7 @@
      "label_ko": "대형 유성",
      "label_th": "อุกกาบาตใหญ่",
      "label_zh": "大型隕石",
+     "label_tr": "Büyük Meteor",
      "types": [
       "Attack",
       "Hit",
@@ -63320,6 +64944,7 @@
     "label_ko": "소형 유성",
     "label_th": "อุกกาบาตเล็ก",
     "label_zh": "小型隕石",
+    "label_tr": "Küçük Meteor",
     "types": [
      "Attack",
      "Hit",
@@ -63345,6 +64970,7 @@
     "label_ko": "걸어다니는 대재난",
     "label_th": "มหันตภัยเดินดิน",
     "label_zh": "行走災厄",
+    "label_tr": "Yürüyen Felaket",
     "types": [
      "Attack",
      "Hit",
@@ -63567,6 +65193,7 @@
      "label_ko": "야만적인 광분",
      "label_th": "โทสะป่าเถื่อน",
      "label_zh": "殘猛怒氣",
+     "label_tr": "Vahşi Öfke",
      "types": [
       "Buff",
       "Duration",
@@ -64425,6 +66052,7 @@
      "label_ko": "폭파",
      "label_th": "ระเบิด",
      "label_zh": "爆炸",
+     "label_tr": "Patlama",
      "types": [
       "Spell",
       "Hit",
@@ -64619,6 +66247,7 @@
      "label_ko": "얼음덩어리",
      "label_th": "ก้อนน้ำแข็ง",
      "label_zh": "冰岩",
+     "label_tr": "Buz Kütlesi",
      "types": [
       "Spell",
       "Hit",
@@ -65160,6 +66789,7 @@
      "label_ko": "얼음 파편",
      "label_th": "เศษน้ำแข็ง",
      "label_zh": "寒冰碎片",
+     "label_tr": "Buz Parçaları",
      "description": "Projectiles which explode to deal [Attack] [Cold] Damage in an area after a short delay.",
      "description_es": "Proyectiles que explotan para infligir daño de [Cold|hielo] de [Attack|ataques] en un área después de una breve demora.",
      "description_pt": "Projéteis que explodem para causar dano de [Cold|frio] de [Attack|ataque] em uma área após um breve período.",
@@ -65170,6 +66800,7 @@
      "description_ko": "잠시 후 폭발하여 범위 내에 [Attack|공격] [Cold|냉기] 피해를 주는 투사체입니다.",
      "description_th": "โพรเจกไทล์ที่จะระเบิดเพื่อสร้างความเสียหาย [Attack|โจมตี] [Cold|น้ำแข็ง] ในพื้นที่หลังจากระยะเวลาสั้นๆ",
      "description_zh": "發射投射物，在短暫延遲後引爆，於範圍內造成[Attack|攻擊][Cold|冰霜]傷害。",
+     "description_tr": "Kısa bir gecikmenin ardından patlayarak bir alanda [Attack|saldırı] [Cold|soğuk] hasarı veren atışlar.",
      "types": [
       "InbuiltTrigger",
       "Triggered",
@@ -65685,6 +67316,7 @@
     "label_ko": "맹독성 농포",
     "label_th": "ตุ่มพิษ",
     "label_zh": "劇毒膿包",
+    "label_tr": "Toksik Püstül",
     "description": "Attach a Toxic Pustule to the enemy, which [DetonationTime|Detonates] after a delay, dealing [Attack] damage. Damage the enemy takes from [Poison] while the Pustule is attached will cause it to [DetonationTime|Detonate] faster and more violently.",
     "description_es": "Adhiere una pústula tóxica al enemigo que [DetonationTime|detona] después de una demora e inflige daño de [Attack|ataques]. El daño que el enemigo recibe del [Poison|veneno] mientras la pústula está adherida hará que [DetonationTime|detone] más rápido y con más violencia.",
     "description_pt": "Você gruda uma Pústula Tóxica no inimigo, que [DetonationTime|detona] após um período, causando dano de [Attack|ataque]. O dano de [Poison|veneno] sofrido pelo inimigo enquanto a Pústula estiver fixada fará com que ela [DetonationTime|detone] mais rápido e com mais violência.",
@@ -65695,6 +67327,7 @@
     "description_ko": "적에게 맹독성 농포를 부착합니다. 농포는 일정 시간 후 [DetonationTime|기폭]되어 [Attack|공격] 피해를 줍니다. 농포가 부착되어 있는 동안 적이 [Poison|중독]피해를 받으면, 농포가 더 빠르고 더 격렬하게 [DetonationTime|기폭]됩니다.",
     "description_th": "แปะตุ่มพิษลงบนศัตรู ซึ่งจะ[DetonationTime|ระเบิด]หลังจากช่วงเวลาหนึ่งเพื่อสร้างความเสียหาย [Attack|โจมตี] ความเสียหายจาก [Poison|พิษ] ที่ศัตรูได้รับขณะที่ตุ่มนี้ติดอยู่จะทำให้ตุ่ม[DetonationTime|ระเบิด]เร็วและรุนแรงขึ้น",
     "description_zh": "將一枚劇毒膿包附著至敵人身上，使其在短暫延遲後[DetonationTime|引爆]，造成[Attack|攻擊]傷害。在膿包附著期間，敵人所承受的[Poison|中毒]傷害會使它們[DetonationTime|引爆]的更加迅速和猛烈。",
+    "description_tr": "Düşmana bir toksik püstül yapıştırır. Püstül bir gecikmenin ardından [DetonationTime|patlayarak] [Attack|saldırı] hasarı verir. Düşmanın püstül yapışıkken aldığı [Poison|zehir] hasarı püstülün daha hızlı ve şiddetli bir şekilde [DetonationTime|patlamasına] neden olur.",
     "types": [
      "Area",
      "Duration",
@@ -65722,6 +67355,7 @@
     "label_ko": "맹독성 영역",
     "label_th": "อาณาเขตพิษ",
     "label_zh": "毒素領域",
+    "label_tr": "Toksik Bölge",
     "types": [
      "Area",
      "Duration",
@@ -66216,6 +67850,7 @@
      "label_ko": "화산 분출",
      "label_th": "ภูเขาไฟปะทุ",
      "label_zh": "火山迸發",
+     "label_tr": "Volkanik Patlama",
      "description": "Fire molten [Projectile|Projectiles] from the struck enemy, which will land nearby dealing [Attack] damage in an area.",
      "description_es": "Dispara [Projectile|proyectiles] fundidos desde el enemigo golpeado, que aterrizan cerca para infligir daño de [Attack|ataques] en un área.",
      "description_pt": "Você dispara [Projectile|projéteis] incandescentes do inimigo atingido, que caem nas proximidades e causam dano de [Attack|ataque] em uma área.",
@@ -66226,6 +67861,7 @@
      "description_ko": "타격한 적으로부터 용암 [Projectile|투사체]를 발사합니다. 투사체는 가까운 곳에 떨어지며 범위 내에 [Attack|공격] 피해를 줍니다.",
      "description_th": "ปล่อย[Projectile|โพรเจกไทล์]หลอมละลายออกมาจากศัตรูที่ถูกปะทะ มันจะตกลงพื้นเพื่อสร้างความเสียหาย [Attack|โจมตี] ในพื้นที่",
      "description_zh": "從命中的敵人身上發射熔岩[Projectile|投射物]，落在附近後會在範圍內造成[Attack|攻擊]傷害。",
+     "description_tr": "Vurulan düşmandan, yakına düşerek bir alanda [Attack|saldırı] hasarı veren erimiş [Projectile|atışlar] çıkarır.",
      "types": [
       "Projectile",
       "Area",
@@ -66257,6 +67893,7 @@
     "label_ko": "화산 걸음",
     "label_th": "เท้าเพลิงภูเขาไฟ",
     "label_zh": "熔火步伐",
+    "label_tr": "Volkanik Adım",
     "description": "[Slam] the ground around you, dealing damage to nearby enemies.",
     "description_es": "Ejecutas un [Slam|embate] contra el suelo a tu alrededor para infligir daño a los enemigos cercanos.",
     "description_pt": "Você desfere [Slam|pancadas] no chão, causando dano aos inimigos próximos.",
@@ -66267,6 +67904,7 @@
     "description_ko": "주위의 바닥을 [Slam|강타]하여 주변의 적들에게 피해를 줍니다.",
     "description_th": "[Slam|ทุบ]แผ่นดินรายรอบตัว สร้างความเสียหายให้แก่ศัตรูที่อยู่ใกล้",
     "description_zh": "[Slam|重擊]周圍的地面，對附近的敵人造成傷害。",
+    "description_tr": "Çevrendeki yere [Slam|çarparak] yakındaki düşmanlara hasar verir.",
     "types": [
      "Area",
      "Attack",
@@ -66295,6 +67933,7 @@
     "label_ko": "함성",
     "label_th": "คำราม",
     "label_zh": "戰吼",
+    "label_tr": "Savaş Narası",
     "types": [
      "Buff",
      "Area",
@@ -67096,6 +68735,7 @@
      "label_ko": "균열",
      "label_th": "รอยแยก",
      "label_zh": "裂縫",
+     "label_tr": "Çatlaklar",
      "types": [
       "Attack",
       "Hit",
@@ -67248,6 +68888,7 @@
      "label_ko": "숨겨짐",
      "label_th": "ซ่อน",
      "label_zh": "隱藏",
+     "label_tr": "Gizli",
      "types": [
       "Attack",
       "Hit",
@@ -68026,6 +69667,7 @@
      "label_ko": "살아 있는 볼트 (<<support_context_attack>>)",
      "label_th": "อสนีบาตมีชีวิต (<<support_context_attack>>)",
      "label_zh": "活體電光(<<support_context_attack>>)",
+     "label_tr": "Yaşayan Atım (<<support_context_attack>>)",
      "description": "Teleports through a target by becoming a [Chain|Chaining] beam that deals [Lightning] [Attack] Damage.",
      "description_es": "Te teletransportas a través de un objetivo al convertirte en un haz que se [Chain|encadena] y que inflige daño de [Attack|ataques] de [Lightning|rayo].",
      "description_pt": "Teletransporta-se através de um alvo ao se transformar em um raio [Chain|propagável] que causa dano de [Attack|ataque] [Lightning|elétrico].",
@@ -68036,6 +69678,7 @@
      "description_ko": "[Lightning|번개] [Attack|공격] 피해를 주는 [Chain|연쇄] 광선이 되어, 대상을 통과해 순간이동합니다.",
      "description_th": "เทเลพอร์ตผ่านเป้าหมายโดยกลายเป็นลำแสงที่[Chain|ชิ่ง]และสร้างความเสียหาย [Attack|โจมตี] [Lightning|สายฟ้า]",
      "description_zh": "化為一道會[Chain|連鎖]的光束穿過目標進行傳送，造成[Lightning|閃電][Attack|攻擊]傷害。",
+     "description_tr": "[Lightning|Yıldırım] [Attack|saldırı] hasarı veren, [Chain|zincirlenen] bir ışına dönüşerek bir hedefin içinden ışınlanarak geçer.",
      "types": [
       "Attack",
       "Hit",
@@ -68230,6 +69873,7 @@
      "label_ko": "살아 있는 볼트 (<<support_context_attack>>)",
      "label_th": "อสนีบาตมีชีวิต (<<support_context_spell>>)",
      "label_zh": "活體電光(<<support_context_spell>>)",
+     "label_tr": "Yaşayan Atım (<<support_context_spell>>)",
      "description": "Teleports through a target by becoming a [Chain|Chaining] beam that deals [Lightning] [Spell] Damage.",
      "description_es": "Te teletransportas a través de un objetivo al convertirte en un haz que se [Chain|encadena] y que inflige daño de [Spell|hechizos] de [Lightning|rayo].",
      "description_pt": "Teletransporta-se através de um alvo ao se transformar em um raio [Chain|propagável] que causa dano [Spell|mágico] [Lightning|elétrico].",
@@ -68240,6 +69884,7 @@
      "description_ko": "[Lightning|번개] [Spell|주문] 피해를 주는 [Chain|연쇄] 광선이 되어, 대상을 통과해 순간이동합니다.",
      "description_th": "เทเลพอร์ตผ่านเป้าหมายโดยกลายเป็นลำแสงที่[Chain|ชิ่ง]และสร้างความเสียหาย [Spell|เวท] [Lightning|สายฟ้า]",
      "description_zh": "化為一道會[Chain|連鎖]的光束穿過目標進行傳送，造成[Lightning|閃電][Spell|法術]傷害。",
+     "description_tr": "[Lightning|Yıldırım] [Spell|büyü] hasarı veren, [Chain|zincirlenen] bir ışına dönüşerek bir hedefin içinden ışınlanarak geçer.",
      "types": [
       "Spell",
       "Hit",
@@ -68422,6 +70067,7 @@
      "label_ko": "살아 있는 볼트 (<<support_context_attack>>)",
      "label_th": "อสนีบาตมีชีวิต (<<support_context_attack>>)",
      "label_zh": "活體電光(<<support_context_attack>>)",
+     "label_tr": "Yaşayan Atım (<<support_context_attack>>)",
      "description": "Teleports through a target by becoming a [Chain|Chaining] beam that deals [Lightning] [Attack] Damage.",
      "description_es": "Te teletransportas a través de un objetivo al convertirte en un haz que se [Chain|encadena] y que inflige daño de [Attack|ataques] de [Lightning|rayo].",
      "description_pt": "Teletransporta-se através de um alvo ao se transformar em um raio [Chain|propagável] que causa dano de [Attack|ataque] [Lightning|elétrico].",
@@ -68432,6 +70078,7 @@
      "description_ko": "[Lightning|번개] [Attack|공격] 피해를 주는 [Chain|연쇄] 광선이 되어, 대상을 통과해 순간이동합니다.",
      "description_th": "เทเลพอร์ตผ่านเป้าหมายโดยกลายเป็นลำแสงที่[Chain|ชิ่ง]และสร้างความเสียหาย [Attack|โจมตี] [Lightning|สายฟ้า]",
      "description_zh": "化為一道會[Chain|連鎖]的光束穿過目標進行傳送，造成[Lightning|閃電][Attack|攻擊]傷害。",
+     "description_tr": "[Lightning|Yıldırım] [Attack|saldırı] hasarı veren, [Chain|zincirlenen] bir ışına dönüşerek bir hedefin içinden ışınlanarak geçer.",
      "types": [
       "Attack",
       "Hit",
@@ -68626,6 +70273,7 @@
      "label_ko": "살아 있는 볼트 (<<support_context_attack>>)",
      "label_th": "อสนีบาตมีชีวิต (<<support_context_spell>>)",
      "label_zh": "活體電光(<<support_context_spell>>)",
+     "label_tr": "Yaşayan Atım (<<support_context_spell>>)",
      "description": "Teleports through a target by becoming a [Chain|Chaining] beam that deals [Lightning] [Spell] Damage.",
      "description_es": "Te teletransportas a través de un objetivo al convertirte en un haz que se [Chain|encadena] y que inflige daño de [Spell|hechizos] de [Lightning|rayo].",
      "description_pt": "Teletransporta-se através de um alvo ao se transformar em um raio [Chain|propagável] que causa dano [Spell|mágico] [Lightning|elétrico].",
@@ -68636,6 +70284,7 @@
      "description_ko": "[Lightning|번개] [Spell|주문] 피해를 주는 [Chain|연쇄] 광선이 되어, 대상을 통과해 순간이동합니다.",
      "description_th": "เทเลพอร์ตผ่านเป้าหมายโดยกลายเป็นลำแสงที่[Chain|ชิ่ง]และสร้างความเสียหาย [Spell|เวท] [Lightning|สายฟ้า]",
      "description_zh": "化為一道會[Chain|連鎖]的光束穿過目標進行傳送，造成[Lightning|閃電][Spell|法術]傷害。",
+     "description_tr": "[Lightning|Yıldırım] [Spell|büyü] hasarı veren, [Chain|zincirlenen] bir ışına dönüşerek bir hedefin içinden ışınlanarak geçer.",
      "types": [
       "Spell",
       "Hit",
@@ -69675,6 +71324,7 @@
      "label_ko": "달의 광선",
      "label_th": "ลำแสงจันทรา",
      "label_zh": "映月光束",
+     "label_tr": "Ayışını",
      "types": [
       "Attack",
       "Hit",
@@ -71204,6 +72854,7 @@
      "label_ko": "충격파",
      "label_th": "คลื่นกระแทก",
      "label_zh": "震波",
+     "label_tr": "Şok Dalgası",
      "types": [
       "Attack",
       "Hit",
@@ -72109,6 +73760,7 @@
      "label_ko": "덩굴",
      "label_th": "เถาวัลย์",
      "label_zh": "藤蔓",
+     "label_tr": "Sarmaşıklar",
      "types": [
       "Spell",
       "Physical",
@@ -72732,6 +74384,7 @@
     "label_ko": "철의 수호",
     "label_th": "เหล็กคุ้มภัย",
     "label_zh": "鋼鐵守護",
+    "label_tr": "Demir Koruma",
     "types": [
      "Area",
      "UsableWhileMoving",
@@ -72755,6 +74408,7 @@
     "label_ko": "철의 수호",
     "label_th": "เหล็กคุ้มภัย",
     "label_zh": "鋼鐵守護",
+    "label_tr": "Demir Koruma",
     "types": [
      "Buff",
      "OngoingSkill",
@@ -73268,6 +74922,7 @@
      "label_ko": "강화",
      "label_th": "ถูกเสริมฤทธิ์",
      "label_zh": "強化的",
+     "label_tr": "Kuvvetlendirilmiş",
      "types": [
       "Attack",
       "Hit",
@@ -73743,6 +75398,7 @@
      "label_ko": "충격파",
      "label_th": "คลื่นกระแทก",
      "label_zh": "震波",
+     "label_tr": "Şok Dalgası",
      "types": [
       "Attack",
       "Hit",
@@ -74195,6 +75851,7 @@
     "label_ko": "마름쇠",
     "label_th": "ขวาก",
     "label_zh": "蒺藜",
+    "label_tr": "Boğadikeni",
     "description": "[Maim|Maims] and deals [Attack] area damage when triggered by an Enemy. Caltrops are destroyed when triggered, and a maximum of 20 Caltrops can be active at once.",
     "description_es": "[Maim|Lisia] e inflige daño de [Attack|ataques] en área cuando la activa un enemigo. Los abrojos se destruyen cuando se activa, y puede haber un máximo de 20 abrojos activos a la vez.",
     "description_pt": "A habilidade [Maim|mutila] e causa dano de [Attack|ataque] em área quando ativada por um inimigo. Ao serem ativados, os estrepes são destruídos, e no máximo 20 deles podem estar ativos ao mesmo tempo.",
@@ -74205,6 +75862,7 @@
     "description_ko": "적에 의해 발동하면 [Maim|힘줄 절단]을 유발하고 [Attack|공격] 범위 피해를 줍니다. 마름쇠는 발동 시 파괴되고, 한 번에 최대 20개의 마름쇠가 활성화되어 있을 수 있습니다.",
     "description_th": "สร้างสถานะ [Maim|ขาหัก] และสร้างความเสียหาย [Attack|โจมตี] พื้นที่ เมื่อศัตรูทริกเกอร์\r\nขวากที่ถูกทริกเกอร์จะถูกทำลาย และสามารถทิ้งขวากได้พร้อมกันสูงสุด 20 ชิ้น",
     "description_zh": "受敵人觸發時施加[Maim|癱瘓]並造成[Attack|攻擊]範圍傷害。蒺藜受觸發時會摧毀，同一時間最多可設置 20 個蒺藜。",
+    "description_tr": "Bir düşman tarafından tetiklendiğinde [Maim|sakatlayarak] [Attack|saldırı] alan hasarı verir. Boğadikenleri tetiklendiğinde yok edilir ve aynı anda en fazla 20 boğadikeni aktif olabilir.",
     "types": [
      "Triggerable",
      "Triggered",
@@ -74237,6 +75895,7 @@
     "label_ko": "마름쇠의 발자취",
     "label_th": "ขวากไล่หลัง",
     "label_zh": "蒺藜之徑",
+    "label_tr": "Boğadikeni İzi",
     "types": [
      "HasReservation",
      "OngoingSkill",
@@ -74884,6 +76543,7 @@
      "label_ko": "화염",
      "label_th": "ไฟ",
      "label_zh": "火焰",
+     "label_tr": "Ateş",
      "types": [
       "Attack",
       "Hit",
@@ -75038,6 +76698,7 @@
      "label_ko": "번개",
      "label_th": "สายฟ้า",
      "label_zh": "閃電",
+     "label_tr": "Yıldırım",
      "types": [
       "Attack",
       "Hit",
@@ -75067,6 +76728,7 @@
     "label_ko": "냉기",
     "label_th": "น้ำแข็ง",
     "label_zh": "冰冷",
+    "label_tr": "Soğuk",
     "types": [
      "Attack",
      "Hit",
@@ -75096,6 +76758,7 @@
     "label_ko": "파동",
     "label_th": "คลื่นพลัง",
     "label_zh": "脈搏",
+    "label_tr": "Pulse",
     "types": [
      "Attack",
      "Hit",
@@ -75575,6 +77238,7 @@
      "label_ko": "격분 충전됨",
      "label_th": "เมื่อใช้ Frenzy Charge",
      "label_zh": "狂怒球充能",
+     "label_tr": "Coşku Yüklü",
      "types": [
       "Projectile",
       "ProjectilesFromUser",
@@ -75775,6 +77439,7 @@
      "label_ko": "꽂힌 창",
      "label_th": "หอกปักพื้น",
      "label_zh": "附著長矛",
+     "label_tr": "Saplı Mızrak",
      "types": [
       "Projectile",
       "ProjectilesFromUser",
@@ -75934,6 +77599,7 @@
      "label_ko": "기폭",
      "label_th": "การจุดระเบิด",
      "label_zh": "引爆",
+     "label_tr": "Patlatma",
      "types": [
       "Projectile",
       "ProjectilesFromUser",
@@ -76412,6 +78078,7 @@
      "label_ko": "파동",
      "label_th": "คลื่นพลัง",
      "label_zh": "脈搏",
+     "label_tr": "Pulse",
      "types": [
       "Attack",
       "Hit",
@@ -76569,6 +78236,7 @@
      "label_ko": "점화 지대",
      "label_th": "พื้นลุกไหม้",
      "label_zh": "點燃地面",
+     "label_tr": "Tutuşmuş Zemin",
      "types": [
       "Attack",
       "Hit",
@@ -77268,6 +78936,7 @@
     "label_ko": "피의 폭발",
     "label_th": "ระเบิดเลือด",
     "label_zh": "鮮血爆炸",
+    "label_tr": "Kan Patlaması",
     "description": "A violent explosion of blood that deals [Physical] [Attack] damage which is not based on your [MartialWeapon|Weapon]'s damage.",
     "description_es": "Una explosión de sangre violenta que inflige daño [Physical|físico] de [Attack|ataques] pero que no se basa en el daño de tu [MartialWeapon|arma].",
     "description_pt": "Você provoca uma violenta explosão sangrenta que causa dano de [Attack|ataque] [Physical|físico], que não é baseado em sua [MartialWeapon|arma].",
@@ -77278,6 +78947,7 @@
     "description_ko": "피가 격렬하게 폭발합니다. 이 폭발은 플레이어의 [MartialWeapon|무기] 피해에 기반하지 않은 [Physical|물리] [Attack|공격] 피해를 줍니다.",
     "description_th": "ระเบิดเลือดรุนแรงที่สร้างความเสียหาย [Attack|โจมตี] [Physical|กายภาพ] ซึ่งไม่ได้ขึ้นอยู่กับความเสียหายของ [MartialWeapon|อาวุธ] ของคุณ",
     "description_zh": "以鮮血猛爆，造成不基於[MartialWeapon|武器]傷害的[Physical|物理][Attack|攻擊]傷害。",
+    "description_tr": "[MartialWeapon|Silahının] hasarına bağlı olmayan, [Physical|fiziksel] [Attack|saldırı] hasarı veren şiddetli bir kan patlaması oluşturur.",
     "types": [
      "Attack",
      "Hit",
@@ -77306,6 +78976,7 @@
     "label_ko": "징표",
     "label_th": "คำแช่ง",
     "label_zh": "印記",
+    "label_tr": "İşaret",
     "types": [
      "Totemable",
      "Multicastable",
@@ -78043,6 +79714,7 @@
      "label_ko": "독사",
      "label_th": "งู",
      "label_zh": "蝮蛇",
+     "label_tr": "Yılan",
      "types": [
       "Attack",
       "Hit",
@@ -78630,6 +80302,7 @@
      "label_ko": "폭파",
      "label_th": "ระเบิด",
      "label_zh": "爆炸",
+     "label_tr": "Patlama",
      "types": [
       "Attack",
       "Hit",
@@ -79420,6 +81093,7 @@
      "label_ko": "최후 타격",
      "label_th": "ฟาดสุดท้าย",
      "label_zh": "最終打擊",
+     "label_tr": "Son Darbe",
      "types": [
       "Attack",
       "Hit",
@@ -79572,6 +81246,7 @@
      "label_ko": "혼백",
      "label_th": "วิญญาณ",
      "label_zh": "魂靈",
+     "label_tr": "Ruhlar",
      "types": [
       "Attack",
       "Hit",
@@ -80003,6 +81678,7 @@
      "label_ko": "와류",
      "label_th": "ลมวน",
      "label_zh": "旋風",
+     "label_tr": "Kasırga",
      "types": [
       "Attack",
       "Hit",
@@ -83044,6 +84720,7 @@
      "label_ko": "완벽한 질주",
      "label_th": "พุ่งตัวตรงจังหวะ",
      "label_zh": "完美衝刺",
+     "label_tr": "Kusursuz Atılma",
      "types": [
       "Attack",
       "Hit",
@@ -83197,6 +84874,7 @@
      "label_ko": "충격파",
      "label_th": "คลื่นกระแทก",
      "label_zh": "震波",
+     "label_tr": "Şok Dalgası",
      "types": [
       "Attack",
       "Hit",
@@ -83351,6 +85029,7 @@
      "label_ko": "폭풍의 충격파",
      "label_th": "คลื่นกระแทกวายุ",
      "label_zh": "風暴震波",
+     "label_tr": "Fırtına Şok Dalgası",
      "types": [
       "Attack",
       "Hit",
@@ -84196,6 +85875,7 @@
     "label_ko": "폭파",
     "label_th": "ระเบิด",
     "label_zh": "爆炸",
+    "label_tr": "Patlama",
     "types": [
      "OngoingSkill",
      "HasReservation",
@@ -84227,6 +85907,7 @@
     "label_ko": "버프",
     "label_th": "บัฟ",
     "label_zh": "增益效果",
+    "label_tr": "Güçlendirme",
     "types": [
      "OngoingSkill",
      "HasReservation",
@@ -85431,6 +87112,7 @@
      "label_ko": "폭파",
      "label_th": "ระเบิด",
      "label_zh": "爆炸",
+     "label_tr": "Patlama",
      "types": [
       "Hit",
       "Area",
@@ -85899,6 +87581,7 @@
     "label_ko": "수확자의 기원",
     "label_th": "มนต์ยมทูต",
     "label_zh": "收割者的祈願",
+    "label_tr": "Azrail Çağrısı",
     "types": [
      "HasReservation",
      "OngoingSkill",
@@ -87414,6 +89097,7 @@
      "label_ko": "회오리",
      "label_th": "พายุสลาตัน",
      "label_zh": "龍捲風",
+     "label_tr": "Hortum",
      "types": [
       "Attack",
       "Hit",
@@ -87908,6 +89592,7 @@
      "label_ko": "소형 유탄",
      "label_th": "ลูกระเบิดจิ๋ว",
      "label_zh": "小型擲彈",
+     "label_tr": "Mini Bombalar",
      "types": [
       "Attack",
       "Hit",
@@ -88780,6 +90465,7 @@
     "label_ko": "원소 기원",
     "label_th": "มนต์ธาตุ",
     "label_zh": "元素祈願",
+    "label_tr": "Elemental Çağrı",
     "types": [
      "HasReservation",
      "OngoingSkill",
@@ -92171,6 +93857,7 @@
      "label_ko": "혼미 상대",
      "label_th": "ต่อศัตรูที่งุนงง",
      "label_zh": "對目眩",
+     "label_tr": "Afallamışlara Karşı",
      "types": [
       "Attack",
       "Hit",
@@ -92601,6 +94288,7 @@
      "label_ko": "충격파",
      "label_th": "คลื่นกระแทก",
      "label_zh": "震波",
+     "label_tr": "Şok Dalgası",
      "types": [
       "Attack",
       "Hit",
@@ -93137,6 +94825,7 @@
      "label_ko": "충격파",
      "label_th": "คลื่นกระแทก",
      "label_zh": "震波",
+     "label_tr": "Şok Dalgası",
      "types": [
       "Attack",
       "Hit",
@@ -93592,6 +95281,7 @@
     "label_ko": "투사체",
     "label_th": "โพรเจกไทล์",
     "label_zh": "投射物",
+    "label_tr": "Atış",
     "description": "Rapidly fire charged bolts which emit [Chain|Chaining] [Lightning] beams when they [Hit] enemies. Can fire a limited number of bolts before needing to [Reload].",
     "description_es": "Dispara rápidamente saetas cargadas que emiten haces de [Lightning|rayo] que se [Chain|encadenan] cuando [Hit|impactan] a los enemigos. Puedes disparar una cantidad limitada de saetas antes de que tengas que [Reload|recargar].",
     "description_pt": "Você dispara setas energizadas em rápida sucessão, que emitem raios [Lightning|elétricos] que se [Chain|propagam] ao [Hit|atingir] os inimigos. É possível disparar um número limitado de setas antes de [Reload|recarregar].",
@@ -93602,6 +95292,7 @@
     "description_ko": "적에게 [Hit|명중]하면 [Chain|연쇄] [Lightning|번개] 광선을 방출하는 충전된 볼트를 고속으로 발사합니다. 볼트는 제한된 개수만 발사한 후 [Reload|재장전]해야 합니다.",
     "description_th": "ยิงรัวลูกศรอัดพลัง เพื่อปล่อยลำแสง[Lightning|สายฟ้า]ที่[Chain|ชิ่ง]ออกมาเมื่อ[Hit|ปะทะ]ศัตรู\r\nคุณสามารถยิงลูกศรได้จำนวนจำกัดก่อนที่จะต้อง[Reload|รีโหลด]",
     "description_zh": "迅速射出多發充能子彈，子彈在[Hit|擊中]敵人時會釋放出[Chain|連鎖][Lightning|閃電]光束。可在需要重新[Reload|裝填]前發射一定數量的弩箭。",
+    "description_tr": "Düşmana [Hit|vuruş] yaptığında [Chain|zincirlenen] [Lightning|yıldırım] ışınları çıkaran yüklü okları hızla fırlatır. [Reload|Yeniden doldurma] gerekmeden önce sınırlı sayıda ok ateşlenebilir.",
     "types": [
      "Attack",
      "Hit",
@@ -93629,6 +95320,7 @@
     "label_ko": "탄약",
     "label_th": "กระสุน",
     "label_zh": "彈藥",
+    "label_tr": "Mühimmat",
     "types": [
      "CrossbowAmmoSkill",
      "ReservesManually",
@@ -94096,6 +95788,7 @@
      "label_ko": "폭파",
      "label_th": "ระเบิด",
      "label_zh": "爆炸",
+     "label_tr": "Patlama",
      "description": "Aims skyward and fires charged bolts that land around the target location, dealing damage and lodging in the ground for a duration. [Lightning] beams and [Detonator] Skills will cause these bolts to explode. Can fire a limited number of bolts before needing to [Reload].",
      "description_es": "Apunta hacia el cielo y dispara saetas cargadas que aterrizan cerca de la ubicación objetivo para infligir daño y clavarse en el suelo durante un tiempo. Los haces de [Lightning|rayo] y las habilidades [Detonator|detonadoras] harán detonar estas saetas. Puede disparar una cantidad limitada de saetas antes de que tengas que [Reload|recargar].",
      "description_pt": "Você aponta para o alto e dispara setas energizadas, que caem ao redor do local escolhido, causando dano e se fincando temporariamente no chão. Feixes [Lightning|elétricos] e habilidades de [Detonator|detonação] fazem essas setas explodirem. É possível disparar um número limitado de setas antes de [Reload|recarregar].",
@@ -94106,6 +95799,7 @@
      "description_ko": "하늘을 조준하여 충전된 볼트를 발사하고 목표 지점 주위에 떨어트려 피해를 주고 일정 시간 동안 지면에 꽂습니다. [Lightning|번개] 광선과 [Detonator|기폭 장치] 스킬은 이 볼트를 폭발시킵니다. 볼트는 제한된 개수만 발사한 후 [Reload|재장전]해야 합니다.",
      "description_th": "เล็งขึ้นฟ้าแล้วยิงลูกศรอัดพลังที่ตกลงมารอบตำแหน่งเป้าหมาย\r\nเพื่อสร้างความเสียหายและปักลงพื้นเป็นระยะเวลาหนึ่ง\r\nลำแสง[Lightning|สายฟ้า]และสกิล[Detonator|จุดระเบิด]จะทำให้ลูกศรเหล่านี้ระเบิดออก\r\nคุณสามารถยิงลูกศรได้จำนวนจำกัดก่อนที่จะต้อง[Reload|รีโหลด]",
      "description_zh": "朝天空瞄準並發射雷暴彈藥，其會落在目標地點周圍造成傷害並插在地面上持續一段時間。[Lightning|閃電]光束與[Detonator|引爆]技能會使這些矢發生爆炸。在需要[Reload|裝填]前可發射有限數量的彈藥。",
+     "description_tr": "Gökyüzünü hedef alarak hedef konumun çevresine düşen, hasar verip bir süreliğine yere saplanan yüklü oklar fırlatır. [Lightning|Yıldırım] ışınları ve [Detonator|patlatma] yetenekleri bu okların patlamasına sebep olur. [Reload|Yeniden doldurma] gerekmeden önce sınırlı sayıda ok fırlatılabilir.",
      "types": [
       "Attack",
       "Hit",
@@ -94136,6 +95830,7 @@
     "label_ko": "충격",
     "label_th": "กระทบ",
     "label_zh": "衝擊",
+    "label_tr": "Çarpma Anı",
     "description": "Aims skyward and fires charged bolts that land around the target location, dealing damage and lodging in the ground for a duration. [Lightning] beams and [Detonator] Skills will cause these bolts to explode. Can fire a limited number of bolts before needing to [Reload].",
     "description_es": "Apunta hacia el cielo y dispara saetas cargadas que aterrizan cerca de la ubicación objetivo para infligir daño y clavarse en el suelo durante un tiempo. Los haces de [Lightning|rayo] y las habilidades [Detonator|detonadoras] harán detonar estas saetas. Puede disparar una cantidad limitada de saetas antes de que tengas que [Reload|recargar].",
     "description_pt": "Você aponta para o alto e dispara setas energizadas, que caem ao redor do local escolhido, causando dano e se fincando temporariamente no chão. Feixes [Lightning|elétricos] e habilidades de [Detonator|detonação] fazem essas setas explodirem. É possível disparar um número limitado de setas antes de [Reload|recarregar].",
@@ -94146,6 +95841,7 @@
     "description_ko": "하늘을 조준하여 충전된 볼트를 발사하고 목표 지점 주위에 떨어트려 피해를 주고 일정 시간 동안 지면에 꽂습니다. [Lightning|번개] 광선과 [Detonator|기폭 장치] 스킬은 이 볼트를 폭발시킵니다. 볼트는 제한된 개수만 발사한 후 [Reload|재장전]해야 합니다.",
     "description_th": "เล็งขึ้นฟ้าแล้วยิงลูกศรอัดพลังที่ตกลงมารอบตำแหน่งเป้าหมาย\r\nเพื่อสร้างความเสียหายและปักลงพื้นเป็นระยะเวลาหนึ่ง\r\nลำแสง[Lightning|สายฟ้า]และสกิล[Detonator|จุดระเบิด]จะทำให้ลูกศรเหล่านี้ระเบิดออก\r\nคุณสามารถยิงลูกศรได้จำนวนจำกัดก่อนที่จะต้อง[Reload|รีโหลด]",
     "description_zh": "朝天空瞄準並發射雷暴彈藥，其會落在目標地點周圍造成傷害並插在地面上持續一段時間。[Lightning|閃電]光束與[Detonator|引爆]技能會使這些矢發生爆炸。在需要[Reload|裝填]前可發射有限數量的彈藥。",
+    "description_tr": "Gökyüzünü hedef alarak hedef konumun çevresine düşen, hasar verip bir süreliğine yere saplanan yüklü oklar fırlatır. [Lightning|Yıldırım] ışınları ve [Detonator|patlatma] yetenekleri bu okların patlamasına sebep olur. [Reload|Yeniden doldurma] gerekmeden önce sınırlı sayıda ok fırlatılabilir.",
     "types": [
      "Attack",
      "Hit",
@@ -94176,6 +95872,7 @@
     "label_ko": "탄약",
     "label_th": "กระสุน",
     "label_zh": "彈藥",
+    "label_tr": "Mühimmat",
     "types": [
      "CrossbowAmmoSkill",
      "ReservesManually",
@@ -94609,6 +96306,7 @@
      "label_ko": "파동",
      "label_th": "คลื่นพลัง",
      "label_zh": "脈搏",
+     "label_tr": "Pulse",
      "description": "Rapidly fire charged bolts that fragment in flight, releasing damaging pulses upon [Hit|Hitting] an enemy affected by a [LightningAilment|Lightning Ailment]. Can fire a limited number of bursts before needing to [Reload]. These fragments can [Merging|Merge].",
      "description_es": "Dispara rápidamente saetas cargadas que se fragmentan durante el vuelo y liberan pulsos dañinos al [Hit|impactar] a un enemigo afectado por un [LightningAilment|estado alterado de rayo]. Puedes disparar una cantidad limitada de estallidos antes de que tengas que [Reload|recargar]. Estos fragmentos se pueden [Merging|fusionar].",
      "description_pt": "Você dispara setas energizadas em rápida sucessão, que se fragmentam em voo e liberam pulsos danosos ao [Hit|atingir] um inimigo afetado por uma [LightningAilment|afecção elétrica]. É possível disparar um número limitado de rajadas antes de [Reload|recarregar]. Os fragmentos podem ser [Merging|fundidos].",
@@ -94619,6 +96317,7 @@
      "description_ko": "날아가면서 파편이 되고 [LightningAilment|번개 상태 이상]의 영향을 받는 적에게 [Hit|명중]하면 파동이 방출되어 피해를 주는 충전된 볼트를 고속으로 발사합니다. 제한된 횟수만 점사로 발사한 후 [Reload|재장전]해야 합니다.",
      "description_th": "ยิงรัวลูกศรอัดพลังที่แตกสะเก็ดกลางอากาศ เพื่อปล่อยคลื่นพลังสร้างความเสียหายเมื่อ[Hit|ปะทะ]ศัตรูที่ได้รับผลจาก [LightningAilment|สถานะเจ็บป่วยสายฟ้า]\r\nคุณสามารถยิงเป็นชุดได้จำนวนจำกัดก่อนที่จะต้อง[Reload|รีโหลด] สะเก็ดเหล่านี้สามารถ[Merging|ผสานความเสียหาย]ได้",
      "description_zh": "迅速射出飛行時會分裂的蓄能箭矢，並在[Hit|擊中]受到[LightningAilment|閃電異常狀態]影響的敵人時釋放出傷害脈衝。可在需要重新[Reload|裝填]前發射一定數量的弩箭。這些碎片可[Merging|融合]。",
+     "description_tr": "Uçuşu sırasında parçalanan, [LightningAilment|yıldırım durum etkisinden] etkilenen bir düşmana [Hit|vuruş] yaptığında hasar veren dalgalar çıkaran yüklü okları hızlıca fırlatır. [Reload|Yeniden doldurma] gerekmeden önce sınırlı sayıda ok ateşlenebilir. Bu parçalar [Merging|birleşebilir].",
      "types": [
       "Attack",
       "Hit",
@@ -94648,6 +96347,7 @@
     "label_ko": "투사체",
     "label_th": "โพรเจกไทล์",
     "label_zh": "投射物",
+    "label_tr": "Atış",
     "description": "Rapidly fire charged bolts that fragment in flight, releasing damaging pulses upon [Hit|Hitting] an enemy affected by a [LightningAilment|Lightning Ailment]. Can fire a limited number of bursts before needing to [Reload]. These fragments can [Merging|Merge].",
     "description_es": "Dispara rápidamente saetas cargadas que se fragmentan durante el vuelo y liberan pulsos dañinos al [Hit|impactar] a un enemigo afectado por un [LightningAilment|estado alterado de rayo]. Puedes disparar una cantidad limitada de estallidos antes de que tengas que [Reload|recargar]. Estos fragmentos se pueden [Merging|fusionar].",
     "description_pt": "Você dispara setas energizadas em rápida sucessão, que se fragmentam em voo e liberam pulsos danosos ao [Hit|atingir] um inimigo afetado por uma [LightningAilment|afecção elétrica]. É possível disparar um número limitado de rajadas antes de [Reload|recarregar]. Os fragmentos podem ser [Merging|fundidos].",
@@ -94658,6 +96358,7 @@
     "description_ko": "날아가면서 파편이 되고 [LightningAilment|번개 상태 이상]의 영향을 받는 적에게 [Hit|명중]하면 파동이 방출되어 피해를 주는 충전된 볼트를 고속으로 발사합니다. 제한된 횟수만 점사로 발사한 후 [Reload|재장전]해야 합니다.",
     "description_th": "ยิงรัวลูกศรอัดพลังที่แตกสะเก็ดกลางอากาศ เพื่อปล่อยคลื่นพลังสร้างความเสียหายเมื่อ[Hit|ปะทะ]ศัตรูที่ได้รับผลจาก [LightningAilment|สถานะเจ็บป่วยสายฟ้า]\r\nคุณสามารถยิงเป็นชุดได้จำนวนจำกัดก่อนที่จะต้อง[Reload|รีโหลด] สะเก็ดเหล่านี้สามารถ[Merging|ผสานความเสียหาย]ได้",
     "description_zh": "迅速射出飛行時會分裂的蓄能箭矢，並在[Hit|擊中]受到[LightningAilment|閃電異常狀態]影響的敵人時釋放出傷害脈衝。可在需要重新[Reload|裝填]前發射一定數量的弩箭。這些碎片可[Merging|融合]。",
+    "description_tr": "Uçuşu sırasında parçalanan, [LightningAilment|yıldırım durum etkisinden] etkilenen bir düşmana [Hit|vuruş] yaptığında hasar veren dalgalar çıkaran yüklü okları hızlıca fırlatır. [Reload|Yeniden doldurma] gerekmeden önce sınırlı sayıda ok ateşlenebilir. Bu parçalar [Merging|birleşebilir].",
     "types": [
      "Attack",
      "Hit",
@@ -94686,6 +96387,7 @@
     "label_ko": "탄약",
     "label_th": "กระสุน",
     "label_zh": "彈藥",
+    "label_tr": "Mühimmat",
     "types": [
      "CrossbowAmmoSkill",
      "ReservesManually",
@@ -95115,6 +96817,7 @@
      "label_ko": "폭파",
      "label_th": "ระเบิด",
      "label_zh": "爆炸",
+     "label_tr": "Patlama",
      "description": "[Channelling|Channel] to charge an unstable bolt. The bolt deals devastating damage and explodes on hitting terrain, but cannot be fired at all unless fully charged. Additional [Projectile|Projectiles] are fired in a spread, unlike other [Crossbow|Crossbow] Skills.",
      "description_es": "[Channelling|Canaliza] para cargar una saeta inestable. La saeta inflige un daño devastador y explota al impactar contra el terreno, pero no se puede disparar a menos que esté totalmente cargada. Los [Projectile|proyectiles] adicionales se disparan en forma de dispersión, a diferencia de las demás habilidades de [Crossbow|ballesta].",
      "description_pt": "Você [Channelling|canaliza] para energizar uma seta instável, que causa dano devastador e explode ao atingir o terreno, mas não pode ser disparada se não estiver totalmente energizada. Ao contrário de outras habilidades de [Crossbow|besta], os [Projectile|projéteis] adicionais são disparados em dispersão.",
@@ -95125,6 +96828,7 @@
      "description_ko": "[Channelling|집중 유지]하여 불안정한 볼트를 충전합니다. 볼트는 지형에 부딪치면 파괴적인 피해를 주고 폭발하지만, 완전히 충전하지 않으면 발사할 수 없습니다. 다른 [Crossbow|석궁] 스킬과 달리, 추가적인 [Projectile|투사체]가 확산되어 발사됩니다.",
      "description_th": "[Channelling|แชนเนล]เพื่อชาร์จลูกศรที่ไร้ความเสถียร ลูกศรนี้จะสร้างความเสียหายแรงสูงและระเบิดเมื่อกระทบพื้นผิว แต่จะไม่สามารถยิงออกมาได้จนกว่าจะชาร์จเต็ม\r\nหากมี[Projectile|โพรเจกไทล์]เพิ่มเติม สกิลนี้จะยิงกระจายออกมา ซึ่งต่างไปจากสกิล[Crossbow|หน้าไม้]อื่นๆ",
      "description_zh": "[Channelling|引導]並裝填一發不穩定的弩箭至十字弓。該弩箭會造成毀滅性的傷害並在擊中地形時爆炸，但只有在完全充能時才能擊發。與其他[Crossbow|十字弓] 技能不同的是，額外的投射物會以擴散狀射出。",
+     "description_tr": "Dengesiz bir oku yüklü hâle getirmek için [Channelling|odaklanır]. Bu ok yıkıcı hasar verir ve araziye çarptığında patlar ancak tamamen yüklü hâle getirilmediği sürece kullanılamaz. Diğer [Crossbow|arbalet] yeteneklerinin aksine fazladan [Projectile|atışlar] dağılımlı bir şekilde fırlatılır.",
      "types": [
       "Attack",
       "Hit",
@@ -95154,6 +96858,7 @@
     "label_ko": "투사체",
     "label_th": "โพรเจกไทล์",
     "label_zh": "投射物",
+    "label_tr": "Atış",
     "description": "[Channelling|Channel] to charge an unstable bolt. The bolt deals devastating damage and explodes on hitting terrain, but cannot be fired at all unless fully charged. Additional [Projectile|Projectiles] are fired in a spread, unlike other [Crossbow|Crossbow] Skills.",
     "description_es": "[Channelling|Canaliza] para cargar una saeta inestable. La saeta inflige un daño devastador y explota al impactar contra el terreno, pero no se puede disparar a menos que esté totalmente cargada. Los [Projectile|proyectiles] adicionales se disparan en forma de dispersión, a diferencia de las demás habilidades de [Crossbow|ballesta].",
     "description_pt": "Você [Channelling|canaliza] para energizar uma seta instável, que causa dano devastador e explode ao atingir o terreno, mas não pode ser disparada se não estiver totalmente energizada. Ao contrário de outras habilidades de [Crossbow|besta], os [Projectile|projéteis] adicionais são disparados em dispersão.",
@@ -95164,6 +96869,7 @@
     "description_ko": "[Channelling|집중 유지]하여 불안정한 볼트를 충전합니다. 볼트는 지형에 부딪치면 파괴적인 피해를 주고 폭발하지만, 완전히 충전하지 않으면 발사할 수 없습니다. 다른 [Crossbow|석궁] 스킬과 달리, 추가적인 [Projectile|투사체]가 확산되어 발사됩니다.",
     "description_th": "[Channelling|แชนเนล]เพื่อชาร์จลูกศรที่ไร้ความเสถียร ลูกศรนี้จะสร้างความเสียหายแรงสูงและระเบิดเมื่อกระทบพื้นผิว แต่จะไม่สามารถยิงออกมาได้จนกว่าจะชาร์จเต็ม\r\nหากมี[Projectile|โพรเจกไทล์]เพิ่มเติม สกิลนี้จะยิงกระจายออกมา ซึ่งต่างไปจากสกิล[Crossbow|หน้าไม้]อื่นๆ",
     "description_zh": "[Channelling|引導]並裝填一發不穩定的弩箭至十字弓。該弩箭會造成毀滅性的傷害並在擊中地形時爆炸，但只有在完全充能時才能擊發。與其他[Crossbow|十字弓] 技能不同的是，額外的投射物會以擴散狀射出。",
+    "description_tr": "Dengesiz bir oku yüklü hâle getirmek için [Channelling|odaklanır]. Bu ok yıkıcı hasar verir ve araziye çarptığında patlar ancak tamamen yüklü hâle getirilmediği sürece kullanılamaz. Diğer [Crossbow|arbalet] yeteneklerinin aksine fazladan [Projectile|atışlar] dağılımlı bir şekilde fırlatılır.",
     "types": [
      "Attack",
      "Hit",
@@ -95192,6 +96898,7 @@
     "label_ko": "탄약",
     "label_th": "กระสุน",
     "label_zh": "彈藥",
+    "label_tr": "Mühimmat",
     "types": [
      "CrossbowAmmoSkill",
      "ReservesManually",
@@ -95665,6 +97372,7 @@
      "label_ko": "조각",
      "label_th": "สะเก็ด",
      "label_zh": "碎片",
+     "label_tr": "Parçacık",
      "description": "Rapidly fire icy bolts at the ground, leaving a shard of ice at the impact location that arms after a duration. After arming, the ice shards explode when enemies step on them, dealing more damage the longer they have been armed, up to a maximum. Can fire a limited number of bolts before needing to [Reload].",
      "description_es": "Dispara saetas heladas contra el suelo rápidamente para dejar una esquirla de hielo en la ubicación donde chocan que se arma después de una duración. Después de armarse, las esquirlas de hielo explotan cuando los enemigos las pisan e infligen más daño cuanto más tiempo hayan estado armadas. Puedes disparar una cantidad limitada de saetas antes de que tengas que [Reload|recargar].",
      "description_pt": "Você dispara setas de gelo em rápida sucessão contra o chão, que deixam estilhaços de gelo no local do impacto que se armam após um período. Após se armarem, os estilhaços explodem quando pisados pelos inimigos, causando mais dano se tiverem ficado armados por mais tempo, até um limite. É possível disparar um número limitado de setas antes de [Reload|recarregar].",
@@ -95675,6 +97383,7 @@
      "description_ko": "얼음 볼트를 지면을 향해 고속으로 발사합니다. 볼트는 충돌 지점에 얼음 파편을 남깁니다. 얼음 파편은 잠시 후 무장되고, 무장 후에는 적이 밟으면 폭발합니다. 무장되어 있었던 시간이 길수록 주는 피해가 일정 한도까지 커집니다. 볼트는 제한된 개수만 발사한 후 [Reload|재장전]해야 합니다.",
      "description_th": "ยิงรัวลูกศรน้ำแข็งลงพื้นเพื่อทิ้งเกล็ดน้ำแข็งไว้ที่ตำแหน่งที่กระทบ ซึ่งจะติดตั้งเสร็จหลังจากระยะเวลาหนึ่ง เมื่อติดตั้งเสร็จแล้ว เกล็ดน้ำแข็งจะระเบิดเมื่อศัตรูเหยียบ โดยยิ่งติดตั้งเสร็จมานานเท่าไรก็ยิ่งสร้างความเสียหายมากขึ้นจนถึงค่าสูงสุด\r\nคุณสามารถยิงลูกศรได้จำนวนจำกัดก่อนที่จะต้อง[Reload|รีโหลด]",
      "description_zh": "迅速向地面射出冰冷的弩箭，在擊中處留下一段時間後會武裝的寒冰碎片。在碎片武裝後，當敵人踩到寒冰碎片時會使其爆炸，武裝時間越長則造成更多傷害，直到達最大值。可在需要重新[Reload|裝填]前發射一定數量的弩箭。",
+     "description_tr": "Hızlı bir şekilde yere buzlu oklar fırlatarak çarpma noktasında belirli bir süre sonra kurulan buz parçacıkları bırakır. Buz parçaları kurulduktan sonra düşmanlar üzerinden geçtiğinde patlayarak kurulu kalma sürelerine bağlı olarak belirli bir sınıra kadar daha fazla hasar verir. [Reload|Yeniden doldurma] gerekmeden önce sınırlı sayıda ok ateşlenebilir.",
      "types": [
       "Attack",
       "Hit",
@@ -95707,6 +97416,7 @@
     "label_ko": "투사체",
     "label_th": "โพรเจกไทล์",
     "label_zh": "投射物",
+    "label_tr": "Atış",
     "description": "Rapidly fire icy bolts at the ground, leaving a shard of ice at the impact location that arms after a duration. After arming, the ice shards explode when enemies step on them, dealing more damage the longer they have been armed, up to a maximum. Can fire a limited number of bolts before needing to [Reload].",
     "description_es": "Dispara saetas heladas contra el suelo rápidamente para dejar una esquirla de hielo en la ubicación donde chocan que se arma después de una duración. Después de armarse, las esquirlas de hielo explotan cuando los enemigos las pisan e infligen más daño cuanto más tiempo hayan estado armadas. Puedes disparar una cantidad limitada de saetas antes de que tengas que [Reload|recargar].",
     "description_pt": "Você dispara setas de gelo em rápida sucessão contra o chão, que deixam estilhaços de gelo no local do impacto que se armam após um período. Após se armarem, os estilhaços explodem quando pisados pelos inimigos, causando mais dano se tiverem ficado armados por mais tempo, até um limite. É possível disparar um número limitado de setas antes de [Reload|recarregar].",
@@ -95717,6 +97427,7 @@
     "description_ko": "얼음 볼트를 지면을 향해 고속으로 발사합니다. 볼트는 충돌 지점에 얼음 파편을 남깁니다. 얼음 파편은 잠시 후 무장되고, 무장 후에는 적이 밟으면 폭발합니다. 무장되어 있었던 시간이 길수록 주는 피해가 일정 한도까지 커집니다. 볼트는 제한된 개수만 발사한 후 [Reload|재장전]해야 합니다.",
     "description_th": "ยิงรัวลูกศรน้ำแข็งลงพื้นเพื่อทิ้งเกล็ดน้ำแข็งไว้ที่ตำแหน่งที่กระทบ ซึ่งจะติดตั้งเสร็จหลังจากระยะเวลาหนึ่ง เมื่อติดตั้งเสร็จแล้ว เกล็ดน้ำแข็งจะระเบิดเมื่อศัตรูเหยียบ โดยยิ่งติดตั้งเสร็จมานานเท่าไรก็ยิ่งสร้างความเสียหายมากขึ้นจนถึงค่าสูงสุด\r\nคุณสามารถยิงลูกศรได้จำนวนจำกัดก่อนที่จะต้อง[Reload|รีโหลด]",
     "description_zh": "迅速向地面射出冰冷的弩箭，在擊中處留下一段時間後會武裝的寒冰碎片。在碎片武裝後，當敵人踩到寒冰碎片時會使其爆炸，武裝時間越長則造成更多傷害，直到達最大值。可在需要重新[Reload|裝填]前發射一定數量的弩箭。",
+    "description_tr": "Hızlı bir şekilde yere buzlu oklar fırlatarak çarpma noktasında belirli bir süre sonra kurulan buz parçacıkları bırakır. Buz parçaları kurulduktan sonra düşmanlar üzerinden geçtiğinde patlayarak kurulu kalma sürelerine bağlı olarak belirli bir sınıra kadar daha fazla hasar verir. [Reload|Yeniden doldurma] gerekmeden önce sınırlı sayıda ok ateşlenebilir.",
     "types": [
      "Attack",
      "Hit",
@@ -95748,6 +97459,7 @@
     "label_ko": "탄약",
     "label_th": "กระสุน",
     "label_zh": "彈藥",
+    "label_tr": "Mühimmat",
     "types": [
      "CrossbowAmmoSkill",
      "ReservesManually",
@@ -96207,6 +97919,7 @@
     "label_ko": "충격",
     "label_th": "กระทบ",
     "label_zh": "衝擊",
+    "label_tr": "Çarpma Anı",
     "description": "Fire all loaded bolts into the sky, causing them to rain down over the target area, starting at the centre and spreading outward.",
     "description_es": "Disparas todas las saetas cargadas al cielo para que caigan en el área objetivo, empezando en el centro y extendiéndose hacia fuera.",
     "description_pt": "Você dispara todos os projéteis carregados para o alto, que caem na área selecionada, iniciando-se pelo centro e se espalhando para fora.",
@@ -96217,6 +97930,7 @@
     "description_ko": "장전된 볼트를 모두 하늘로 발사하여, 대상 지역의 중앙에서 시작해 바깥으로 가며 비처럼 쏟아붓습니다.",
     "description_th": "ยิงลูกศรที่บรรจุทั้งหมดขึ้นฟ้าเพื่อให้โปรยปรายลงมายังพื้นที่เป้าหมาย โดยเริ่มจากจุดศูนย์กลางและแผ่ขยายออกไป",
     "description_zh": "朝空中射出所有已裝填的弩箭，使其如雨般傾瀉在目標區域，會以中心點向外擴散。",
+    "description_tr": "Arbaletinde yüklü tüm okları gökyüzüne ateşleyerek hedef alanın üzerine yağdırır. Oklar merkezden başlayarak dışa doğru yayılır.",
     "types": [
      "Attack",
      "Hit",
@@ -96248,6 +97962,7 @@
     "label_ko": "탄약",
     "label_th": "กระสุน",
     "label_zh": "彈藥",
+    "label_tr": "Mühimmat",
     "types": [
      "CrossbowAmmoSkill",
      "ReservesManually",
@@ -96715,6 +98430,7 @@
     "label_ko": "투사체",
     "label_th": "โพรเจกไทล์",
     "label_zh": "投射物",
+    "label_tr": "Atış",
     "description": "Fire icy bolts that  fragment in flight, damaging enemies on hit and in a small cone behind their final target. The icy coating on the bolts makes them extremely potent at [Freeze|Freezing] enemies. These fragments can [Merging|Merge].",
     "description_es": "Dispara saetas heladas que se fragmentan durante el vuelo e infligen daño a los enemigos al impactarlos y en un cono pequeño detrás de su objetivo final. El recubrimiento helado de las saetas las vuelve extremadamente eficaces a la hora de [Freeze|congelar] a los enemigos. Estos fragmentos se pueden [Merging|fusionar].",
     "description_pt": "Você dispara setas de gelo que se fragmentam em voo, causando dano aos inimigos atingidos e àqueles em uma pequena área cônica atrás do alvo final. A camada de gelo das setas faz com que [Freeze|congelem] inimigos facilmente. Os fragmentos podem ser [Merging|fundidos].",
@@ -96725,6 +98441,7 @@
     "description_ko": "날아가면서 파편이 되는 얼음 볼트를 발사하여 명중한 적들과 마지막 대상 뒤쪽 작은 부채꼴 범위에 피해를 줍니다. 볼트를 감싼 얼음장이 매우 강력하게 적을 [Freeze|동결]시킵니다. 이 파편들은 [Merging|합쳐질] 수 있습니다.",
     "description_th": "ยิงลูกศรน้ำแข็งที่แตกสะเก็ดกลางอากาศ เพื่อสร้างความเสียหายต่อศัตรูที่ปะทะและในพื้นที่ทรงกรวยขนาดเล็กเบื้องหลังเป้าหมายสุดท้าย ลูกศรเคลือบสารเยือกแข็งนี้มีศักยภาพสูงในการสร้างสถานะ [Freeze|แช่แข็ง] ต่อศัตรู สะเก็ดเหล่านี้สามารถ[Merging|ผสานความเสียหาย]ได้",
     "description_zh": "發射飛行時會分裂的寒冰弩箭，對被擊中的敵人及最終目標後方小型扇形區域造成傷害。弩箭上的冰冷塗層在對敵人造成[Freeze|冰凍]上極其有效。這些碎片可[Merging|融合]。",
+    "description_tr": "Uçuşu sırasında parçalanan, son hedefin arkasındaki küçük bir koni şeklindeki alana ve isabet ettiği düşmanlara hasar veren buzlu oklar fırlatır. Oklar, üzerlerindeki buzlu kaplama sayesinde düşmanları [Freeze|dondurma] konusunda son derece etkilidir. Bu parçalar [Merging|birleşebilir].",
     "types": [
      "Attack",
      "Hit",
@@ -96754,6 +98471,7 @@
     "label_ko": "탄약",
     "label_th": "กระสุน",
     "label_zh": "彈藥",
+    "label_tr": "Mühimmat",
     "types": [
      "CrossbowAmmoSkill",
      "ReservesManually",
@@ -97228,6 +98946,7 @@
      "label_ko": "벽",
      "label_th": "กำแพง",
      "label_zh": "牆壁",
+     "label_tr": "Duvar",
      "description": "Fire an icy bolt that creates two walls of [IceCrystals|Ice Crystals] at the end of its flight.",
      "description_es": "Dispara una saeta helada que crea dos muros de [IceCrystals|cristales de hielo] al final de su recorrido.",
      "description_pt": "Você dispara uma seta gélida que cria duas paredes de [IceCrystals|cristais de gelo] ao final do trajeto.",
@@ -97238,6 +98957,7 @@
      "description_ko": "비행 종료 시 [IceCrystals|얼음 결정] 벽 2개를 생성하는 얼음 볼트를 발사합니다.",
      "description_th": "ยิงลูกศรน้ำแข็งที่สร้างกำแพง[IceCrystals|ผลึกน้ำแข็ง] 2 แถวเมื่อถึงปลายทาง",
      "description_zh": "射出一發寒冰弩箭，抵達飛行終點時豎立起兩道[IceCrystals|冰晶]之牆。",
+     "description_tr": "Uçuşunun sonunda iki [IceCrystals|buz kristali] duvarı oluşturan buzlu bir ok fırlatır.",
      "types": [
       "Attack",
       "Hit",
@@ -97269,6 +98989,7 @@
     "label_ko": "투사체",
     "label_th": "โพรเจกไทล์",
     "label_zh": "投射物",
+    "label_tr": "Atış",
     "description": "Fire an icy bolt that creates two walls of [IceCrystals|Ice Crystals] at the end of its flight.",
     "description_es": "Dispara una saeta helada que crea dos muros de [IceCrystals|cristales de hielo] al final de su recorrido.",
     "description_pt": "Você dispara uma seta gélida que cria duas paredes de [IceCrystals|cristais de gelo] ao final do trajeto.",
@@ -97279,6 +99000,7 @@
     "description_ko": "비행 종료 시 [IceCrystals|얼음 결정] 벽 2개를 생성하는 얼음 볼트를 발사합니다.",
     "description_th": "ยิงลูกศรน้ำแข็งที่สร้างกำแพง[IceCrystals|ผลึกน้ำแข็ง] 2 แถวเมื่อถึงปลายทาง",
     "description_zh": "射出一發寒冰弩箭，抵達飛行終點時豎立起兩道[IceCrystals|冰晶]之牆。",
+    "description_tr": "Uçuşunun sonunda iki [IceCrystals|buz kristali] duvarı oluşturan buzlu bir ok fırlatır.",
     "types": [
      "Attack",
      "Hit",
@@ -97309,6 +99031,7 @@
     "label_ko": "탄약",
     "label_th": "กระสุน",
     "label_zh": "彈藥",
+    "label_tr": "Mühimmat",
     "types": [
      "CrossbowAmmoSkill",
      "ReservesManually",
@@ -97649,6 +99372,7 @@
     "label_ko": "투사체",
     "label_th": "โพรเจกไทล์",
     "label_zh": "投射物",
+    "label_tr": "Atış",
     "description": "Fire a stream of heated bolts. [Heat] builds up on your [Crossbow] as you fire up to a maximum. Other Skills can Consume [Heat] for extra benefits.",
     "description_es": "Dispara un torrente de saetas calientes. A medida que disparas, se acumula [Heat|calor] en tu [Crossbow|ballesta] hasta un máximo. Otras habilidades pueden consumir el [Heat|calor] para obtener beneficios adicionales.",
     "description_pt": "Você dispara uma sequência de setas aquecidas. Sua [Crossbow|besta] acumula [Heat|calor] conforme dispara, até um máximo. Outras habilidades podem consumir esse [Heat|calor] para obter benefícios adicionais.",
@@ -97659,6 +99383,7 @@
     "description_ko": "가열된 볼트를 연달아 발사합니다. 발사하는 동안 [Crossbow|석궁]에 [Heat|열기]가 일정 상한까지 축적됩니다. 다른 스킬들이 [Heat|열기]를 소모하여 추가 혜택을 볼 수 있습니다.",
     "description_th": "ยิงลูกศรความร้อนออกมาเป็นสาย ระหว่างที่ยิงจะสะสม[Heat|ความร้อน]ภายใน[Crossbow|หน้าไม้]ของคุณจนถึงค่าสูงสุด สกิลอื่นสามารถกลืนกิน[Heat|ความร้อน]เพื่อรับประโยชน์เพิ่มเติมได้",
     "description_zh": "發射一連串熱能弩箭。在你發射時，[Heat|熱能]會在你的[Crossbow|十字弓]上累積至上限。其他技能可消耗[Heat|熱能]來獲得額外效果。",
+    "description_tr": "Arka arkaya ısıtılmış oklar fırlatır. Belirli bir sınıra kadar ateş ettikçe [Crossbow|arbaletinde] [Heat|ısınma] birikir. Diğer yetenekler ilave faydalar için [Heat|ısınmayı] tüketebilir.",
     "types": [
      "Attack",
      "Hit",
@@ -97685,6 +99410,7 @@
     "label_ko": "탄약",
     "label_th": "กระสุน",
     "label_zh": "彈藥",
+    "label_tr": "Mühimmat",
     "types": [
      "CrossbowAmmoSkill",
      "ReservesManually",
@@ -98039,6 +99765,7 @@
     "label_ko": "투사체",
     "label_th": "โพรเจกไทล์",
     "label_zh": "投射物",
+    "label_tr": "Atış",
     "description": "Fire flaming bolts that fragment in flight, damaging and [Ignite|Igniting] enemies on hit, and in a small cone behind their final target. These fragments can [Merging|Merge].",
     "description_es": "Dispara saetas ardientes que se fragmentan durante el vuelo e infligen daño y [Ignite|queman] a los enemigos al impactarlos y en un cono pequeño detrás de su objetivo final. Estos fragmentos se pueden [Merging|fusionar].",
     "description_pt": "Você dispara setas flamejantes que se fragmentam em voo, causando dano e [Ignite|incendiando] os inimigos atingidos e aqueles em uma pequena área cônica atrás do alvo final. Os fragmentos podem ser [Merging|fundidos].",
@@ -98049,6 +99776,7 @@
     "description_ko": "날아가면서 파편으로 흩어지며 명중한 적들과 마지막 대상 뒤쪽 작은 부채꼴 범위에 피해를 주고 [Ignite|점화]시키는 화염 볼트를 발사합니다. 이 파편들은 [Merging|합쳐질] 수 있습니다.",
     "description_th": "ยิงลูกศรเพลิงที่แตกสะเก็ดกลางอากาศ เพื่อสร้างความเสียหายและสร้างสถานะ [Ignite|ลุกไหม้] ต่อศัตรูที่ปะทะและในพื้นที่ทรงกรวยขนาดเล็กเบื้องหลังเป้าหมายสุดท้าย สะเก็ดเหล่านี้สามารถ[Merging|ผสานความเสียหาย]ได้",
     "description_zh": "發射飛行時會分裂的燃燒弩箭，對被擊中的敵人及最終目標後方小型扇形區域造成傷害並[Ignite|點燃]。這些碎片可[Merging|融合]。",
+    "description_tr": "Uçuşu sırasında parçalanan, son hedefin arkasındaki küçük bir koni şeklindeki alana ve isabet ettiği düşmanlara hasar verip onları [Ignite|tutuşturan] alevli oklar fırlatır. Bu parçalar [Merging|birleşebilir].",
     "types": [
      "Attack",
      "Hit",
@@ -98078,6 +99806,7 @@
     "label_ko": "탄약",
     "label_th": "กระสุน",
     "label_zh": "彈藥",
+    "label_tr": "Mühimmat",
     "types": [
      "CrossbowAmmoSkill",
      "ReservesManually",
@@ -98384,6 +100113,7 @@
     "label_ko": "투사체",
     "label_th": "โพรเจกไทล์",
     "label_zh": "投射物",
+    "label_tr": "Atış",
     "description": "Fire a flaming bolt that explodes on impact. The explosion will cause a secondary [Fire] damage explosion from each [Ignite|Ignited] target Hit, and cause any [Grenade|Grenades] in its area of effect to also explode.",
     "description_es": "Dispara una saeta ardiente que explota al chocar. La explosión también provocará una explosión secundaria de daño de [Fire|fuego] en cada objetivo [Ignite|quemado] impactado y hará que cualquier [Grenade|granada] que esté en su área de efecto explote también.",
     "description_pt": "Você dispara uma seta flamejante que explode no impacto. Essa explosão gera uma detonação secundária de dano de [Fire|fogo] a partir de cada alvo [Ignite|incendiado] atingido e detona qualquer [Grenade|granada] na área de efeito.",
@@ -98394,6 +100124,7 @@
     "description_ko": "충돌 시 폭발하는 화염의 화살을 발사합니다. 폭발이 [Ignite|점화]된 적에게 명중할 때마다 2차적인 [Fire|화염] 피해의 폭발이 일어나고, 효과 범위 내에 [Grenade|유탄]이 있을 경우 모두 폭발합니다.",
     "description_th": "ยิงลูกศรเพลิงที่ระเบิดเมื่อกระทบ การระเบิดนี้จะทำให้เกิดระเบิดรองจากเป้าหมายแต่ละตัวที่ถูกปะทะและติดสถานะ [Ignite|ลุกไหม้] โดยระเบิดรองจะสร้างความเสียหาย [Fire|ไฟ] นอกจากนี้ยังทำให้[Grenade|ลูกระเบิด]ทุกลูกที่อยู่ในพื้นที่ส่งผลของการระเบิดแรกระเบิดตามไปด้วย",
     "description_zh": "發射一支碰撞時會爆炸的火焰弩箭。該爆炸會使每個被擊中的[Ignite|點燃]目標產生一次次要的[Fire|火焰]傷害爆炸，並使其效果範圍內的任何[Grenade|擲彈]一同爆炸。",
+    "description_tr": "Çarpma anında patlayan alevli bir ok fırlatır. Patlama, vuruş yapılan her [Ignite|tutuşmuş] hedeften ikincil bir [Fire|ateş] hasarı patlamasına yol açar ve etki alanındaki tüm [Grenade|bombaların] patlamasına sebep olur.",
     "types": [
      "Attack",
      "Hit",
@@ -98422,6 +100153,7 @@
     "label_ko": "탄약",
     "label_th": "กระสุน",
     "label_zh": "彈藥",
+    "label_tr": "Mühimmat",
     "types": [
      "CrossbowAmmoSkill",
      "ReservesManually",
@@ -98800,6 +100532,7 @@
     "label_ko": "투사체",
     "label_th": "โพรเจกไทล์",
     "label_zh": "投射物",
+    "label_tr": "Atış",
     "description": "Rapidly fire bolts that [ArmourBreak|Break enemy Armour]. Can fire a limited number of bolts before needing to [Reload].",
     "description_es": "Dispara rápidamente saetas que [ArmourBreak|rompen la armadura de los enemigos]. Puedes disparar una cantidad limitada de saetas antes de que tengas que [Reload|recargar].",
     "description_pt": "Você dispara setas em rápida sucessão que [ArmourBreak|quebram a armadura do inimigo]. É possível disparar um número limitado de setas antes de [Reload|recarregar].",
@@ -98810,6 +100543,7 @@
     "description_ko": "볼트를 고속으로 발사하여 [ArmourBreak|적의 방어구를 파괴]합니다. 볼트는 제한된 개수만 발사한 후 [Reload|재장전]해야 합니다.",
     "description_th": "ยิงรัวลูกศรที่ [ArmourBreak|หักเกราะ] ศัตรู\r\nคุณสามารถยิงลูกศรได้จำนวนจำกัดก่อนที่จะต้อง[Reload|รีโหลด]",
     "description_zh": "快速發射可[ArmourBreak|破壞敵人護甲]的弩矢。在需要[Reload|裝填]前可發射有限數量的弩矢。",
+    "description_tr": "Düşmanın [ArmourBreak|zırhını kıran] okları hızla fırlatır. [Reload|Yeniden doldurma] gerekmeden önce sınırlı sayıda ok ateşlenebilir.",
     "types": [
      "Attack",
      "Hit",
@@ -98836,6 +100570,7 @@
     "label_ko": "탄약",
     "label_th": "กระสุน",
     "label_zh": "彈藥",
+    "label_tr": "Mühimmat",
     "types": [
      "CrossbowAmmoSkill",
      "ReservesManually",
@@ -99305,6 +101040,7 @@
      "label_ko": "폭파",
      "label_th": "ระเบิด",
      "label_zh": "爆炸",
+     "label_tr": "Patlama",
      "description": "Aim skyward and fires an enemy-seeking payload which drops a bolt near every enemy in the target area. These bolts lodge in the ground and explode after a short delay.",
      "description_es": "Apunta al cielo y disparas una carga explosiva que se dirige hacia los enemigos para dejar caer una saeta cerca de cada enemigo que esté en el área objetivo. Estas saetas se clavan en el suelo y explotan tras una pequeña demora.",
      "description_pt": "Você aponta para o alto e dispara uma ogiva teleguiada que lança um projétil próximo a cada inimigo na área selecionada. Os projéteis se fincam no chão e explodem após um breve período.",
@@ -99315,6 +101051,7 @@
      "description_ko": "공중을 조준하고 적을 추적하는 탄두를 발사하여 대상 지역 내 모든 적 근처에 볼트를 떨어뜨립니다. 이 볼트는 지면에 박히고 잠시 후 폭발합니다.",
      "description_th": "เล็งขึ้นฟ้าแล้วยิงลูกศรบรรทุกที่ติดตามศัตรู เพื่อให้ทิ้งลูกศรลงมาใกล้กับศัตรูทุกตัวในพื้นที่เป้าหมาย ลูกศรเหล่านี้จะปักลงพื้นและระเบิดหลังจากระยะเวลาสั้นๆ",
      "description_zh": "使用射向天空的自動尋敵彈頭裝填你的十字弓，在目標範圍內所有敵人附近掉落一支追蹤弩箭。這些弩箭會停留在地面，並在短暫延遲後爆炸。",
+     "description_tr": "Gökyüzünü hedef alarak düşmanları arayan, hedeflenen alandaki her düşmanın yakınına ok düşüren bir mühimmat fırlatır. Bu oklar yere saplanarak kısa bir süre sonra patlar.",
      "types": [
       "Attack",
       "Hit",
@@ -99346,6 +101083,7 @@
     "label_ko": "충격",
     "label_th": "กระทบ",
     "label_zh": "衝擊",
+    "label_tr": "Çarpma Anı",
     "description": "Aim skyward and fires an enemy-seeking payload which drops a bolt near every enemy in the target area. These bolts lodge in the ground and explode after a short delay.",
     "description_es": "Apunta al cielo y disparas una carga explosiva que se dirige hacia los enemigos para dejar caer una saeta cerca de cada enemigo que esté en el área objetivo. Estas saetas se clavan en el suelo y explotan tras una pequeña demora.",
     "description_pt": "Você aponta para o alto e dispara uma ogiva teleguiada que lança um projétil próximo a cada inimigo na área selecionada. Os projéteis se fincam no chão e explodem após um breve período.",
@@ -99356,6 +101094,7 @@
     "description_ko": "공중을 조준하고 적을 추적하는 탄두를 발사하여 대상 지역 내 모든 적 근처에 볼트를 떨어뜨립니다. 이 볼트는 지면에 박히고 잠시 후 폭발합니다.",
     "description_th": "เล็งขึ้นฟ้าแล้วยิงลูกศรบรรทุกที่ติดตามศัตรู เพื่อให้ทิ้งลูกศรลงมาใกล้กับศัตรูทุกตัวในพื้นที่เป้าหมาย ลูกศรเหล่านี้จะปักลงพื้นและระเบิดหลังจากระยะเวลาสั้นๆ",
     "description_zh": "使用射向天空的自動尋敵彈頭裝填你的十字弓，在目標範圍內所有敵人附近掉落一支追蹤弩箭。這些弩箭會停留在地面，並在短暫延遲後爆炸。",
+    "description_tr": "Gökyüzünü hedef alarak düşmanları arayan, hedeflenen alandaki her düşmanın yakınına ok düşüren bir mühimmat fırlatır. Bu oklar yere saplanarak kısa bir süre sonra patlar.",
     "types": [
      "Attack",
      "Hit",
@@ -99387,6 +101126,7 @@
     "label_ko": "탄약",
     "label_th": "กระสุน",
     "label_zh": "彈藥",
+    "label_tr": "Mühimmat",
     "types": [
      "CrossbowAmmoSkill",
      "ReservesManually",
@@ -99860,6 +101600,7 @@
      "label_ko": "동결 상대",
      "label_th": "ต่อศัตรูที่ถูกแช่แข็ง",
      "label_zh": "對凍結者",
+     "label_tr": "Donmuşlara Karşı",
      "description": "Fire [Pierce|Piercing] bolts that fragment in flight. Bolts that hit a [Frozen] enemy [Consume] the [Freeze] and cause an explosion of ice shards. These fragments can [Merging|Merge].",
      "description_es": "Dispara saetas [Pierce|perforantes] que se fragmentan durante el vuelo. Las saetas que impactan a un enemigo [Frozen|congelado] [Consume|consumen] su [Freeze|congelamiento] y provocan una explosión de esquirlas de hielo. Estos fragmentos se pueden [Merging|fusionar].",
      "description_pt": "Você dispara setas [Pierce|perfurantes] que se fragmentam em voo. Se elas atingirem um inimigo [Frozen|congelado], o [Freeze|congelamento] é [Consume|consumido] e causam uma explosão de estilhaços. Os fragmentos podem ser [Merging|fundidos].",
@@ -99870,6 +101611,7 @@
      "description_ko": "날아가면서 파편이 되는 [Pierce|관통] 볼트를 발사합니다. [Frozen|동결] 상태의 적에 명중하는 볼트는 [Freeze|동결]을 [Consume|소모]하고 얼음 파편의 폭발을 일으킵니다. 이 파편들은 [Merging|합쳐질] 수 있습니다.",
      "description_th": "ยิงลูกศร[Pierce|เจาะทะลุ]ที่แตกสะเก็ดกลางอากาศ ลูกศรที่ปะทะศัตรูที่ติดสถานะ [Frozen|แช่แข็ง] จะ[Consume|กลืนกิน]สถานะ [Freeze|แช่แข็ง] เพื่อให้เกิดระเบิดเกล็ดน้ำแข็ง สะเก็ดเหล่านี้สามารถ[Merging|ผสานความเสียหาย]ได้",
      "description_zh": "發射飛行時會分裂的[Pierce|穿透]弩箭。弩箭擊中[Frozen|冰凍]的敵人時會[Consume|消耗][Freeze|冰凍]效果，並引發寒冰碎片爆炸。這些碎片可[Merging|融合]。",
+     "description_tr": "Uçuşu sırasında parçalanan, [Pierce|delip geçen] oklar fırlatır. [Frozen|Donmuş] bir düşmana isabet eden oklar [Freeze|donma] etkisini [Consume|tüketerek] bir buz parçacığı patlamasına sebep olur. Bu parçalar [Merging|birleşebilir].",
      "types": [
       "Attack",
       "Hit",
@@ -99899,6 +101641,7 @@
     "label_ko": "투사체",
     "label_th": "โพรเจกไทล์",
     "label_zh": "投射物",
+    "label_tr": "Atış",
     "description": "Fire [Pierce|Piercing] bolts that fragment in flight. Bolts that hit a [Frozen] enemy [Consume] the [Freeze] and cause an explosion of ice shards. These fragments can [Merging|Merge].",
     "description_es": "Dispara saetas [Pierce|perforantes] que se fragmentan durante el vuelo. Las saetas que impactan a un enemigo [Frozen|congelado] [Consume|consumen] su [Freeze|congelamiento] y provocan una explosión de esquirlas de hielo. Estos fragmentos se pueden [Merging|fusionar].",
     "description_pt": "Você dispara setas [Pierce|perfurantes] que se fragmentam em voo. Se elas atingirem um inimigo [Frozen|congelado], o [Freeze|congelamento] é [Consume|consumido] e causam uma explosão de estilhaços. Os fragmentos podem ser [Merging|fundidos].",
@@ -99909,6 +101652,7 @@
     "description_ko": "날아가면서 파편이 되는 [Pierce|관통] 볼트를 발사합니다. [Frozen|동결] 상태의 적에 명중하는 볼트는 [Freeze|동결]을 [Consume|소모]하고 얼음 파편의 폭발을 일으킵니다. 이 파편들은 [Merging|합쳐질] 수 있습니다.",
     "description_th": "ยิงลูกศร[Pierce|เจาะทะลุ]ที่แตกสะเก็ดกลางอากาศ ลูกศรที่ปะทะศัตรูที่ติดสถานะ [Frozen|แช่แข็ง] จะ[Consume|กลืนกิน]สถานะ [Freeze|แช่แข็ง] เพื่อให้เกิดระเบิดเกล็ดน้ำแข็ง สะเก็ดเหล่านี้สามารถ[Merging|ผสานความเสียหาย]ได้",
     "description_zh": "發射飛行時會分裂的[Pierce|穿透]弩箭。弩箭擊中[Frozen|冰凍]的敵人時會[Consume|消耗][Freeze|冰凍]效果，並引發寒冰碎片爆炸。這些碎片可[Merging|融合]。",
+    "description_tr": "Uçuşu sırasında parçalanan, [Pierce|delip geçen] oklar fırlatır. [Frozen|Donmuş] bir düşmana isabet eden oklar [Freeze|donma] etkisini [Consume|tüketerek] bir buz parçacığı patlamasına sebep olur. Bu parçalar [Merging|birleşebilir].",
     "types": [
      "Attack",
      "Hit",
@@ -99937,6 +101681,7 @@
     "label_ko": "탄약",
     "label_th": "กระสุน",
     "label_zh": "彈藥",
+    "label_tr": "Mühimmat",
     "types": [
      "CrossbowAmmoSkill",
      "ReservesManually",
@@ -100368,6 +102113,7 @@
      "label_ko": "방어구 파괴 상태의 적 상대",
      "label_th": "ต่อศัตรูที่เกราะหักโดยสมบูรณ์",
      "label_zh": "對破甲者",
+     "label_tr": "Kırık Zırha Karşı",
      "description": "Fire a powerful [Pierce|Piercing] bolt that applies [RivenArmour|Riven Armour] to enemies with [ArmourBreak|Fully Broken Armour], causing any [Hit|Hits] against those enemies to deal extra damage.",
      "description_es": "Dispara una saeta [Pierce|perforante] poderosa que aplica [RivenArmour|armadura rajada] a los enemigos que tienen la [ArmourBreak|armadura completamente rota] para que cualquier [Hit|impacto] contra esos enemigos inflija daño extra.",
      "description_pt": "Você dispara uma poderosa seta [Pierce|perfurante] que aplica [RivenArmour|Armadura Fendida] aos inimigos com [ArmourBreak|armadura destruída], fazendo com que os [Hit|ataques] contra eles causem dano adicional.",
@@ -100378,6 +102124,7 @@
      "description_ko": "[ArmourBreak|방어구가 완전히 파괴된] 적에게 [RivenArmour|갈라진 방어구]를 부여하는 강력한 [Pierce|관통] 볼트를 발사합니다. 해당 적에 대한 [Hit|명중]이 추가 피해를 줍니다.",
      "description_th": "ยิงลูกศร[Pierce|เจาะทะลุ]ทรงพลังที่จะสร้างสถานะ[RivenArmour|เกราะฉีกขาด]ให้กับศัตรูที่มีสถานะ [ArmourBreak|เกราะหักโดยสมบูรณ์] ซึ่งจะทำให้การ[Hit|ปะทะ]ใดก็ตามต่อศัตรูตัวดังกล่าวสร้างความเสียหายเพิ่มขึ้น",
      "description_zh": "發射一支強力的[Pierce|穿透]弩箭，其會對[ArmourBreak|完全破甲]的敵人施加[RivenArmour|碎甲]，使任何對該敵人的[Hit|擊中]造成額外傷害。",
+     "description_tr": "[ArmourBreak|Zırhı tamamen kırılmış] düşmanlara [RivenArmour|parçalanmış zırh] uygulayan [Pierce|delip geçen] güçlü bir ok fırlatır. Bu düşmanlara yapılan tüm [Hit|vuruşlar] ilave hasar verir.",
      "types": [
       "Attack",
       "Hit",
@@ -100407,6 +102154,7 @@
     "label_ko": "투사체",
     "label_th": "โพรเจกไทล์",
     "label_zh": "投射物",
+    "label_tr": "Atış",
     "description": "Fire a powerful [Pierce|Piercing] bolt that applies [RivenArmour|Riven Armour] to enemies with [ArmourBreak|Fully Broken Armour], causing any [Hit|Hits] against those enemies to deal extra damage.",
     "description_es": "Dispara una saeta [Pierce|perforante] poderosa que aplica [RivenArmour|armadura rajada] a los enemigos que tienen la [ArmourBreak|armadura completamente rota] para que cualquier [Hit|impacto] contra esos enemigos inflija daño extra.",
     "description_pt": "Você dispara uma poderosa seta [Pierce|perfurante] que aplica [RivenArmour|Armadura Fendida] aos inimigos com [ArmourBreak|armadura destruída], fazendo com que os [Hit|ataques] contra eles causem dano adicional.",
@@ -100417,6 +102165,7 @@
     "description_ko": "[ArmourBreak|방어구가 완전히 파괴된] 적에게 [RivenArmour|갈라진 방어구]를 부여하는 강력한 [Pierce|관통] 볼트를 발사합니다. 해당 적에 대한 [Hit|명중]이 추가 피해를 줍니다.",
     "description_th": "ยิงลูกศร[Pierce|เจาะทะลุ]ทรงพลังที่จะสร้างสถานะ[RivenArmour|เกราะฉีกขาด]ให้กับศัตรูที่มีสถานะ [ArmourBreak|เกราะหักโดยสมบูรณ์] ซึ่งจะทำให้การ[Hit|ปะทะ]ใดก็ตามต่อศัตรูตัวดังกล่าวสร้างความเสียหายเพิ่มขึ้น",
     "description_zh": "發射一支強力的[Pierce|穿透]弩箭，其會對[ArmourBreak|完全破甲]的敵人施加[RivenArmour|碎甲]，使任何對該敵人的[Hit|擊中]造成額外傷害。",
+    "description_tr": "[ArmourBreak|Zırhı tamamen kırılmış] düşmanlara [RivenArmour|parçalanmış zırh] uygulayan [Pierce|delip geçen] güçlü bir ok fırlatır. Bu düşmanlara yapılan tüm [Hit|vuruşlar] ilave hasar verir.",
     "types": [
      "Attack",
      "Hit",
@@ -100445,6 +102194,7 @@
     "label_ko": "탄약",
     "label_th": "กระสุน",
     "label_zh": "彈藥",
+    "label_tr": "Mühimmat",
     "types": [
      "CrossbowAmmoSkill",
      "ReservesManually",
@@ -100999,6 +102749,7 @@
      "label_ko": "방어 파장",
      "label_th": "โล่คลื่นพลัง",
      "label_zh": "盾之波動",
+     "label_tr": "Kalkan Dalgası",
      "types": [
       "Attack",
       "Hit",
@@ -101910,6 +103661,7 @@
      "label_ko": "강타",
      "label_th": "ทุบ",
      "label_zh": "重擊",
+     "label_tr": "Çarpma",
      "types": [
       "Attack",
       "Hit",
@@ -101981,6 +103733,7 @@
      "label_ko": "폭파",
      "label_th": "ระเบิด",
      "label_zh": "爆炸",
+     "label_tr": "Patlama",
      "types": [
       "Attack",
       "Hit",
@@ -103125,6 +104878,7 @@
      "label_ko": "파편",
      "label_th": "สะเก็ดระเบิด",
      "label_zh": "彈片",
+     "label_tr": "Şarapnel",
      "types": [
       "Attack",
       "Hit",
@@ -103727,6 +105481,7 @@
     "label_ko": "소환수 사망 시 시전",
     "label_th": "ร่ายเมื่อมิเนียนตาย",
     "label_zh": "召喚物死亡時施放",
+    "label_tr": "Minyon Ölümünde Büyü Kullan",
     "types": [
      "HasReservation",
      "OngoingSkill",
@@ -105647,6 +107402,7 @@
     "label_ko": "강풍의 힘",
     "label_th": "พลังกระแสลม",
     "label_zh": "颶風之力",
+    "label_tr": "Bora Gücü",
     "types": [
      "Attack",
      "Hit",
@@ -105673,6 +107429,7 @@
     "label_ko": "버프",
     "label_th": "บัฟ",
     "label_zh": "增益效果",
+    "label_tr": "Güçlendirme",
     "types": [
      "Buff",
      "HasReservation",
@@ -106447,6 +108204,7 @@
      "label_ko": "폭파",
      "label_th": "ระเบิด",
      "label_zh": "爆炸",
+     "label_tr": "Patlama",
      "types": [
       "Projectile",
       "ProjectilesFromUser",
@@ -106653,6 +108411,7 @@
      "label_ko": "격분 충전됨",
      "label_th": "เมื่อใช้ Frenzy Charge",
      "label_zh": "狂怒球充能",
+     "label_tr": "Coşku Yüklü",
      "types": [
       "Projectile",
       "ProjectilesFromUser",
@@ -107971,6 +109730,7 @@
      "label_ko": "덩굴",
      "label_th": "เถาวัลย์",
      "label_zh": "藤蔓",
+     "label_tr": "Sarmaşıklar",
      "types": [
       "Attack",
       "Hit",
@@ -108284,6 +110044,7 @@
     "label_ko": "마그마 뿌리기",
     "label_th": "พ่นหินหลอม",
     "label_zh": "岩漿噴濺",
+    "label_tr": "Magma Püskürtüsü",
     "types": [
      "Attack",
      "Hit",
@@ -108312,6 +110073,7 @@
     "label_ko": "버프",
     "label_th": "บัฟ",
     "label_zh": "增益效果",
+    "label_tr": "Güçlendirme",
     "types": [
      "Buff",
      "OngoingSkill",
@@ -109323,6 +111085,7 @@
      "label_ko": "완벽한 타격",
      "label_th": "ฟาดไร้พลาด",
      "label_zh": "完美打擊",
+     "label_tr": "Kusursuz Darbe",
      "types": [
       "Attack",
       "Hit",
@@ -109870,6 +111633,7 @@
      "label_ko": "번개",
      "label_th": "สายฟ้า",
      "label_zh": "閃電",
+     "label_tr": "Yıldırım",
      "types": [
       "Spell",
       "Hit",
@@ -110069,6 +111833,7 @@
      "label_ko": "화염",
      "label_th": "ไฟ",
      "label_zh": "火焰",
+     "label_tr": "Ateş",
      "types": [
       "Spell",
       "Hit",
@@ -110937,6 +112702,7 @@
      "label_ko": "화염 화살",
      "label_th": "ลูกพลังไฟ",
      "label_zh": "火焰彈",
+     "label_tr": "Ateş Atımı",
      "types": [
       "Spell",
       "Projectile",
@@ -111404,6 +113170,7 @@
      "label_ko": "가스 구름",
      "label_th": "ควันแก๊ส",
      "label_zh": "毒霧",
+     "label_tr": "Gaz Bulutu",
      "types": [
       "Attack",
       "Hit",
@@ -111563,6 +113330,7 @@
      "label_ko": "폭파",
      "label_th": "ระเบิด",
      "label_zh": "爆炸",
+     "label_tr": "Patlama",
      "types": [
       "Attack",
       "Hit",
@@ -112000,6 +113768,7 @@
      "label_ko": "폭파",
      "label_th": "ระเบิด",
      "label_zh": "爆炸",
+     "label_tr": "Patlama",
      "types": [
       "Attack",
       "Hit",
@@ -112155,6 +113924,7 @@
      "label_ko": "얼어붙은 폭발",
      "label_th": "ระเบิดน้ำแข็ง",
      "label_zh": "寒冰爆破",
+     "label_tr": "Buzlu Patlama",
      "types": [
       "Attack",
       "Hit",
@@ -112979,6 +114749,7 @@
      "label_ko": "볼트",
      "label_th": "ลูกพลัง",
      "label_zh": "雷擊",
+     "label_tr": "Atım",
      "types": [
       "Attack",
       "Hit",
@@ -113573,6 +115344,7 @@
      "label_ko": "폭파",
      "label_th": "ระเบิด",
      "label_zh": "爆炸",
+     "label_tr": "Patlama",
      "types": [
       "Attack",
       "Hit",
@@ -115636,6 +117408,7 @@
      "label_ko": "폭파",
      "label_th": "ระเบิด",
      "label_zh": "爆炸",
+     "label_tr": "Patlama",
      "types": [
       "Spell",
       "Channel",
@@ -116057,6 +117830,7 @@
     "label_ko": "폭파",
     "label_th": "ระเบิด",
     "label_zh": "爆炸",
+    "label_tr": "Patlama",
     "types": [
      "Melee",
      "Attack",
@@ -116086,6 +117860,7 @@
     "label_ko": "수정",
     "label_th": "ผลึก",
     "label_zh": "水晶",
+    "label_tr": "Kristal",
     "types": [
      "Melee",
      "Attack",
@@ -116682,6 +118457,7 @@
      "label_ko": "충격파",
      "label_th": "คลื่นกระแทก",
      "label_zh": "震波",
+     "label_tr": "Şok Dalgası",
      "types": [
       "ComboStacking",
       "Melee",
@@ -116715,6 +118491,7 @@
     "label_ko": "충격",
     "label_th": "การกระทบ",
     "label_zh": "衝擊",
+    "label_tr": "Çarpma Anı",
     "types": [
      "ComboStacking",
      "Melee",
@@ -116748,6 +118525,7 @@
     "label_ko": "폭풍의 종",
     "label_th": "ระฆังวายุ",
     "label_zh": "風暴之鐘",
+    "label_tr": "Fırtına Çanı",
     "types": [
      "ComboStacking",
      "Melee",
@@ -117179,6 +118957,7 @@
      "label_ko": "충격파",
      "label_th": "คลื่นกระแทก",
      "label_zh": "震波",
+     "label_tr": "Şok Dalgası",
      "types": [
       "Attack",
       "Hit",
@@ -117640,6 +119419,7 @@
      "label_ko": "충격파",
      "label_th": "คลื่นกระแทก",
      "label_zh": "震波",
+     "label_tr": "Şok Dalgası",
      "types": [
       "Attack",
       "Hit",
@@ -118062,6 +119842,7 @@
      "label_ko": "투사체",
      "label_th": "โพรเจกไทล์",
      "label_zh": "投射物",
+     "label_tr": "Atış",
      "types": [
       "RangedAttack",
       "Hit",
@@ -118487,6 +120268,7 @@
      "label_ko": "4차 타격",
      "label_th": "ฟาดที่สี่",
      "label_zh": "第四次打擊",
+     "label_tr": "Dördüncü Darbe",
      "types": [
       "Attack",
       "Hit",
@@ -119827,6 +121609,7 @@
      "label_ko": "가스 구름",
      "label_th": "ควันแก๊ส",
      "label_zh": "毒霧",
+     "label_tr": "Gaz Bulutu",
      "types": [
       "Attack",
       "Hit",
@@ -119986,6 +121769,7 @@
      "label_ko": "폭파",
      "label_th": "ระเบิด",
      "label_zh": "爆炸",
+     "label_tr": "Patlama",
      "types": [
       "Attack",
       "Hit",
@@ -122379,6 +124163,7 @@
     "label_ko": "회피 구르기 시 시전",
     "label_th": "ร่ายเมื่อหลบ",
     "label_zh": "閃避時施放",
+    "label_tr": "Yuvarlanmada Büyü Kullan",
     "types": [
      "HasReservation",
      "OngoingSkill",
@@ -122554,6 +124339,7 @@
     "label_ko": "방어 기원",
     "label_th": "มนต์บาเรีย",
     "label_zh": "屏障祈願",
+    "label_tr": "Bariyer Çağrısı",
     "types": [
      "HasReservation",
      "OngoingSkill",
@@ -122750,6 +124536,7 @@
     "label_ko": "치명타 시 시전",
     "label_th": "ร่ายเมื่อคริติคอล",
     "label_zh": "暴擊時施放",
+    "label_tr": "Kritik Vuruşta Büyü Kullan",
     "types": [
      "HasReservation",
      "OngoingSkill",
@@ -122925,6 +124712,7 @@
     "label_ko": "원소 상태 이상 시 시전",
     "label_th": "ร่ายเมื่อเจ็บป่วยธาตุ",
     "label_zh": "元素異常狀態時施放",
+    "label_tr": "Elemental Durum Etkisinde Büyü Kullan",
     "types": [
      "HasReservation",
      "OngoingSkill",
@@ -123870,6 +125658,7 @@
      "label_ko": "격앙됨",
      "label_th": "คลั่ง",
      "label_zh": "狂怒",
+     "label_tr": "Hiddetli",
      "types": [
       "Attack",
       "Hit",
@@ -126446,6 +128235,7 @@
      "label_ko": "투사체",
      "label_th": "โพรเจกไทล์",
      "label_zh": "投射物",
+     "label_tr": "Atışlar",
      "types": [
       "Spell",
       "Area",
@@ -126682,6 +128472,7 @@
      "label_ko": "숨겨짐",
      "label_th": "ซ่อน",
      "label_zh": "隱藏",
+     "label_tr": "Gizli",
      "types": [
       "Spell",
       "Area",
@@ -127193,6 +128984,7 @@
      "label_ko": "폭파",
      "label_th": "ระเบิด",
      "label_zh": "爆炸",
+     "label_tr": "Patlama",
      "types": [
       "Attack",
       "Hit",
@@ -128171,6 +129963,7 @@
     "label_ko": "볼트",
     "label_th": "ลูกศร",
     "label_zh": "弩箭",
+    "label_tr": "Atımlar",
     "types": [
      "Attack",
      "Hit",
@@ -128203,6 +129996,7 @@
     "label_ko": "쇠뇌",
     "label_th": "ป้อมหน้าไม้",
     "label_zh": "砲塔",
+    "label_tr": "Balista",
     "types": [
      "ProjectilesFromUser",
      "SummonsTotem",
@@ -128822,6 +130616,7 @@
      "label_ko": "화염 주입",
      "label_th": "ชุบพลังไฟ",
      "label_zh": "火焰灌注",
+     "label_tr": "Ateş Aşılı",
      "types": [
       "Spell",
       "Hit",
@@ -129339,6 +131134,7 @@
      "label_ko": "마지막 격발",
      "label_th": "ปะทุสุดท้าย",
      "label_zh": "最終爆裂",
+     "label_tr": "Son Patlama",
      "types": [
       "Attack",
       "Hit",
@@ -129968,6 +131764,7 @@
      "label_ko": "3차 타격",
      "label_th": "ฟาดสาม",
      "label_zh": "第三次打擊",
+     "label_tr": "Üçüncü Darbe",
      "types": [
       "Attack",
       "Hit",
@@ -131577,6 +133374,7 @@
      "label_ko": "얼음 파편",
      "label_th": "เศษน้ำแข็ง",
      "label_zh": "寒冰碎片",
+     "label_tr": "Buz Parçaları",
      "description": "Projectiles which explode to deal [Attack] [Cold] Damage in an area after a short delay.",
      "description_es": "Proyectiles que explotan para infligir daño de [Cold|hielo] de [Attack|ataques] en un área después de una breve demora.",
      "description_pt": "Projéteis que explodem para causar dano de [Cold|frio] de [Attack|ataque] em uma área após um breve período.",
@@ -131587,6 +133385,7 @@
      "description_ko": "잠시 후 폭발하여 범위 내에 [Attack|공격] [Cold|냉기] 피해를 주는 투사체입니다.",
      "description_th": "โพรเจกไทล์ที่จะระเบิดเพื่อสร้างความเสียหาย [Attack|โจมตี] [Cold|น้ำแข็ง] ในพื้นที่หลังจากระยะเวลาสั้นๆ",
      "description_zh": "發射投射物，在短暫延遲後引爆，於範圍內造成[Attack|攻擊][Cold|冰霜]傷害。",
+     "description_tr": "Kısa bir gecikmenin ardından patlayarak bir alanda [Attack|saldırı] [Cold|soğuk] hasarı veren atışlar.",
      "types": [
       "InbuiltTrigger",
       "Triggered",
@@ -132059,6 +133858,7 @@
      "label_ko": "2차 강타",
      "label_th": "ทุบสอง",
      "label_zh": "第二下重擊",
+     "label_tr": "İkinci Çarpma",
      "types": [
       "Attack",
       "Hit",
@@ -132082,6 +133882,7 @@
     "label_ko": "1차 강타",
     "label_th": "ทุบแรก",
     "label_zh": "第一下重擊",
+    "label_tr": "İlk Çarpma",
     "types": [
      "Attack",
      "Hit",
@@ -132105,6 +133906,7 @@
     "label_ko": "몰려오는 강타",
     "label_th": "เหวี่ยงตัวทุบ",
     "label_zh": "翻騰重擊",
+    "label_tr": "Yuvarlanan Çarpma",
     "types": [
      "Attack",
      "Hit",
@@ -132922,6 +134724,7 @@
      "label_ko": "폭파",
      "label_th": "ระเบิด",
      "label_zh": "爆炸",
+     "label_tr": "Patlama",
      "types": [
       "Attack",
       "Hit",
@@ -133402,6 +135205,7 @@
      "label_ko": "낙뢰",
      "label_th": "ฟ้าผ่า",
      "label_zh": "雷彈",
+     "label_tr": "Yıldırım Atımları",
      "types": [
       "Attack",
       "Hit",
@@ -133787,6 +135591,7 @@
     "label_ko": "폭파",
     "label_th": "ระเบิด",
     "label_zh": "爆炸",
+    "label_tr": "Patlama",
     "types": [
      "Attack",
      "Hit",
@@ -133812,6 +135617,7 @@
     "label_ko": "창의 지대",
     "label_th": "สนามหอก",
     "label_zh": "長矛之錐",
+    "label_tr": "Mızrak Sahası",
     "types": [
      "Attack",
      "Hit",
@@ -134241,6 +136047,7 @@
      "label_ko": "와류",
      "label_th": "ลมวน",
      "label_zh": "旋風",
+     "label_tr": "Kasırga",
      "types": [
       "Attack",
       "Hit",
@@ -134706,6 +136513,7 @@
      "label_ko": "폭파",
      "label_th": "ระเบิด",
      "label_zh": "爆炸",
+     "label_tr": "Patlama",
      "types": [
       "Attack",
       "Hit",
@@ -135173,6 +136981,7 @@
      "label_ko": "충격파",
      "label_th": "คลื่นกระแทก",
      "label_zh": "震波",
+     "label_tr": "Şok Dalgası",
      "types": [
       "Attack",
       "Hit",
@@ -135601,6 +137410,7 @@
      "label_ko": "최후 타격",
      "label_th": "ฟาดสุดท้าย",
      "label_zh": "最終打擊",
+     "label_tr": "Son Darbe",
      "types": [
       "Attack",
       "Hit",
@@ -135753,6 +137563,7 @@
      "label_ko": "폭파",
      "label_th": "ระเบิด",
      "label_zh": "爆炸",
+     "label_tr": "Patlama",
      "types": [
       "Attack",
       "Hit",
@@ -137525,6 +139336,7 @@
      "label_ko": "충격파",
      "label_th": "คลื่นกระแทก",
      "label_zh": "震波",
+     "label_tr": "Şok Dalgası",
      "types": [
       "Attack",
       "Hit",
@@ -138234,6 +140046,7 @@
      "label_ko": "멸망 폭발",
      "label_th": "ระเบิดหายนะ",
      "label_zh": "厄運枯萎",
+     "label_tr": "Ölüm Patlaması",
      "description": "Deal [Chaos] damage in an area around the previously [Curse|Cursed] enemy.",
      "description_es": "Inflige daño de [Chaos|caos] en un área alrededor del enemigo que ha sido [Curse|maldecido] anteriormente.",
      "description_pt": "Você causa dano de [Chaos|caos] em uma área ao redor do inimigo que tenha sido [Curse|amaldiçoado].",
@@ -138244,6 +140057,7 @@
      "description_ko": "이전에 [Curse|저주]받은 적의 주변 지역에 [Chaos|카오스] 피해를 줍니다.",
      "description_th": "สร้างความเสียหาย [Chaos|เคออส] ในพื้นที่รอบศัตรูที่ถูก[Curse|สาป]มาก่อนหน้านี้",
      "description_zh": "對先前[Curse|受詛咒]的敵人周圍區域造成[Chaos|混沌]傷害。",
+     "description_tr": "Daha önce [Curse|lanetlenmiş] düşmanın etrafındaki bir alanda [Chaos|kaos] hasarı verir.",
      "types": [
       "Spell",
       "Area",
@@ -138944,6 +140758,7 @@
      "label_ko": "투사체 피해",
      "label_th": "ความเสียหายโพรเจกไทล์",
      "label_zh": "投射物傷害",
+     "label_tr": "Atış Hasarı",
      "types": [
       "Spell",
       "DamageOverTime",
@@ -139454,6 +141269,7 @@
      "label_ko": "폭파",
      "label_th": "ระเบิด",
      "label_zh": "爆炸",
+     "label_tr": "Patlama",
      "types": [
       "Attack",
       "Hit",
@@ -140389,6 +142205,7 @@
      "label_ko": "폭파",
      "label_th": "ระเบิด",
      "label_zh": "爆炸",
+     "label_tr": "Patlama",
      "types": [
       "Attack",
       "Hit",
@@ -140420,6 +142237,7 @@
     "label_ko": "포대",
     "label_th": "ลูกศรระฟ้า",
     "label_zh": "砲火",
+    "label_tr": "Topçu",
     "types": [
      "Attack",
      "Hit",
@@ -140450,6 +142268,7 @@
     "label_ko": "쇠뇌",
     "label_th": "ป้อมหน้าไม้",
     "label_zh": "砲塔",
+    "label_tr": "Balista",
     "types": [
      "ProjectilesFromUser",
      "SummonsTotem",
@@ -140779,6 +142598,7 @@
     "label_ko": "독성 운반자",
     "label_th": "พาหะโรคระบาด",
     "label_zh": "病疫之難",
+    "label_tr": "Salgın Taşıyıcısı",
     "types": [
      "Area",
      "UsableWhileMoving",
@@ -140803,6 +142623,7 @@
     "label_ko": "독성 운반자",
     "label_th": "พาหะโรคระบาด",
     "label_zh": "病疫之難",
+    "label_tr": "Salgın Taşıyıcısı",
     "types": [
      "Buff",
      "OngoingSkill",
@@ -142982,6 +144803,7 @@
      "label_ko": "폭파",
      "label_th": "ระเบิด",
      "label_zh": "爆炸",
+     "label_tr": "Patlama",
      "types": [
       "Spell",
       "Projectile",
@@ -143456,6 +145278,7 @@
      "label_ko": "충격파",
      "label_th": "คลื่นกระแทก",
      "label_zh": "震波",
+     "label_tr": "Şok Dalgası",
      "types": [
       "Attack",
       "Hit",
@@ -143975,6 +145798,7 @@
      "label_ko": "지속 피해",
      "label_th": "ความเสียหายต่อเนื่อง",
      "label_zh": "持續傷害",
+     "label_tr": "Zamanla Hasar",
      "types": [
       "Spell",
       "Projectile",
@@ -144871,6 +146695,7 @@
      "label_ko": "여진",
      "label_th": "คลื่นสะท้อน",
      "label_zh": "餘震",
+     "label_tr": "Artçı Şok",
      "types": [
       "Attack",
       "Hit",
@@ -146653,6 +148478,7 @@
      "label_ko": "발화",
      "label_th": "เผาไหม้",
      "label_zh": "戰燃",
+     "label_tr": "Alevlendir",
      "description": "The enemy's [Corpse|Corpse] violently explodes, dealing [Fire|Fire] damage in an area around it.",
      "description_es": "El [Corpse|cadáver] del enemigo explota violentamente para infligir daño de [Fire|fuego] en un área a su alrededor.",
      "description_pt": "O [Corpse|cadáver] do inimigo explode violentamente, causando dano de [Fire|fogo] em uma área ao redor dele.",
@@ -146663,6 +148489,7 @@
      "description_ko": "적의 [Corpse|시신]이 격렬하게 폭발하여 주위 범위에 [Fire|화염] 피해를 줍니다.",
      "description_th": "[Corpse|ศพ]ของศัตรูระเบิดอย่างรุนแรงเพื่อสร้างความเสียหาย [Fire|ไฟ] ในพื้นที่รอบศพนั้น",
      "description_zh": "敵人的[Corpse|屍體]猛烈爆炸，對周圍的敵人造成[Fire|火焰]傷害。",
+     "description_tr": "Düşmanın [Corpse|cesedi] şiddetle patlayarak çevresindeki alanda [Fire|ateş] hasarı verir.",
      "types": [
       "Fire",
       "Triggered",
@@ -146874,6 +148701,7 @@
     "label_ko": "저주",
     "label_th": "คำสาป",
     "label_zh": "詛咒",
+    "label_tr": "Lanetler",
     "types": [],
     "cast_time_ms": 0
    },
@@ -146888,6 +148716,7 @@
     "label_ko": "버프",
     "label_th": "บัฟ",
     "label_zh": "增益效果",
+    "label_tr": "Güçlendirme",
     "types": [
      "Area",
      "Buff",
@@ -147903,6 +149732,7 @@
      "label_ko": "화염 주입",
      "label_th": "ชุบพลังไฟ",
      "label_zh": "火焰灌注",
+     "label_tr": "Ateş Aşılı",
      "types": [
       "Spell",
       "Hit",
@@ -148102,6 +149932,7 @@
      "label_ko": "점화 지대",
      "label_th": "พื้นลุกไหม้",
      "label_zh": "點燃地面",
+     "label_tr": "Tutuşmuş Zemin",
      "types": [
       "Spell",
       "Hit",
@@ -149277,6 +151108,7 @@
      "label_ko": "점화 지대",
      "label_th": "พื้นลุกไหม้",
      "label_zh": "點燃地面",
+     "label_tr": "Tutuşmuş Zemin",
      "types": [
       "Spell",
       "Hit",
@@ -150996,6 +152828,7 @@
      "label_ko": "요철 지대 분출",
      "label_th": "การปะทุของพื้นหยัก",
      "label_zh": "碎裂地面爆炸",
+     "label_tr": "Kırılmış Zemin Patlaması",
      "types": [
       "Area",
       "Attack",
@@ -152223,6 +154056,7 @@
      "label_ko": "얼음 볼트",
      "label_th": "ลูกศรน้ำแข็ง",
      "label_zh": "冰彈",
+     "label_tr": "Buz Atımları",
      "types": [
       "Spell",
       "Hit",
@@ -152421,6 +154255,7 @@
      "label_ko": "낙뢰",
      "label_th": "ฟ้าผ่า",
      "label_zh": "雷彈",
+     "label_tr": "Yıldırım Atımları",
      "types": [
       "Spell",
       "Hit",
@@ -155712,6 +157547,7 @@
      "label_ko": "번개 주입",
      "label_th": "ชุบพลังสายฟ้า",
      "label_zh": "閃電灌注",
+     "label_tr": "Yıldırım Aşılı",
      "types": [
       "Spell",
       "Hit",
@@ -157711,6 +159547,7 @@
      "label_ko": "충돌",
      "label_th": "การชน",
      "label_zh": "碰撞",
+     "label_tr": "Çarpışma",
      "types": [
       "Attack",
       "Hit",
@@ -158695,6 +160532,7 @@
      "label_ko": "냉기 주입",
      "label_th": "ชุบพลังน้ำแข็ง",
      "label_zh": "冰冷灌注",
+     "label_tr": "Soğuk Aşılı",
      "types": [
       "Spell",
       "Hit",
@@ -158731,6 +160569,7 @@
    "name_ko": "전도성 뇌전",
    "name_th": "ฟ้าลั่นประจุ",
    "name_zh": "伏打轟鳴",
+   "name_tr": "Voltik Gürleme",
    "triggered_by": "Eonyr's Thunder",
    "types": [
     "SkillGrantedBySupport",
@@ -158852,6 +160691,7 @@
    "name_ko": "원소 방출",
    "name_th": "ระเบิดพลังธาตุ",
    "name_zh": "元素解放",
+   "name_tr": "Elemental Salınım",
    "triggered_by": "Elemental Discharge",
    "types": [
     "Spell",
@@ -159258,6 +161098,7 @@
    "name_ko": "불타는 죽음",
    "name_th": "ตายระอุเพลิง",
    "name_zh": "火熱死寂",
+   "name_tr": "Alevli Ölüm",
    "triggered_by": "Fiery Death",
    "types": [
     "Spell",
@@ -159302,6 +161143,7 @@
    "name_ko": "마나 섬광 (<<support_context_spell>>)",
    "name_th": "เปลวมานา (<<support_context_spell>>)",
    "name_zh": "魔力閃焰(<<support_context_spell>>)",
+   "name_tr": "Mana Parlaması (<<support_context_spell>>)",
    "triggered_by": "Mana Flare",
    "types": [
     "Spell",
@@ -159346,6 +161188,7 @@
    "name_ko": "마나 섬광 (<<support_context_spell>>)",
    "name_th": "เปลวมานา (<<support_context_attack>>)",
    "name_zh": "魔力閃焰(<<support_context_attack>>)",
+   "name_tr": "Mana Parlaması (<<support_context_attack>>)",
    "triggered_by": "Mana Flare",
    "types": [
     "Attack",
@@ -159391,6 +161234,7 @@
    "name_ko": "부정한 부패",
    "name_th": "เสื่อมสลายนอกรีต",
    "name_zh": "瀆神衰敗",
+   "name_tr": "Lanet Çürümesi",
    "triggered_by": "Decaying Hex",
    "types": [
     "Duration",
@@ -159549,6 +161393,7 @@
    "name_ko": "불타는 폭발",
    "name_th": "ระเบิดไฟ",
    "name_zh": "火焰爆炸",
+   "name_tr": "Alevli Patlama",
    "triggered_by": "Armour Explosion",
    "types": [
     "Attack",
@@ -159752,6 +161597,7 @@
    "name_ko": "타락한 함성",
    "name_th": "คำรามมลทิน",
    "name_zh": "汙染戰吼",
+   "name_tr": "Bozulmuş Nara",
    "triggered_by": "Corrupting Cry I",
    "types": [
     "Duration",
@@ -159904,6 +161750,7 @@
    "name_ko": "타락한 함성",
    "name_th": "คำรามมลทิน",
    "name_zh": "汙染戰吼",
+   "name_tr": "Bozulmuş Nara",
    "triggered_by": "Corrupting Cry II",
    "types": [
     "Duration",
@@ -160056,6 +161903,7 @@
    "name_ko": "뒤틀린 맹약",
    "name_th": "สัญญาวิปลาส",
    "name_zh": "扭曲契約",
+   "name_tr": "Çarpık Ahit",
    "triggered_by": "Paquate's Pact",
    "types": [
     "Duration",
@@ -160248,6 +162096,7 @@
    "name_ko": "용암 명문",
    "name_th": "อักขระลุกโชน",
    "name_zh": "爆燃銘文",
+   "name_tr": "Yanan Yazıt",
    "triggered_by": "Burning Inscription",
    "types": [
     "Triggerable",
@@ -160370,6 +162219,7 @@
    "name_ko": "뼈 파편 폭발",
    "name_th": "ระเบิดสะเก็ดกระดูก",
    "name_zh": "骨片爆炸",
+   "name_tr": "Kemik Şarapneli Patlaması",
    "triggered_by": "Bone Shrapnel",
    "types": [
     "Triggerable",
@@ -160414,6 +162264,7 @@
    "name_ko": "구타하는 고함",
    "name_th": "ตะเบ็งทารุณ",
    "name_zh": "猛擊吶喊",
+   "name_tr": "Sarsan Haykırış",
    "triggered_by": "Battershout",
    "types": [
     "Triggerable",
@@ -160657,6 +162508,7 @@
    "name_ko": "마름쇠",
    "name_th": "ขวาก",
    "name_zh": "蒺藜",
+   "name_tr": "Boğadikeni",
    "triggered_by": "Caltrops",
    "types": [
     "Triggerable",
@@ -160865,6 +162717,7 @@
    "name_ko": "혈액수정",
    "name_th": "ผลึกโลหิต",
    "name_zh": "血晶",
+   "name_tr": "Kan Kristali",
    "triggered_by": "Haemocrystals",
    "types": [
     "Triggerable",
@@ -160919,6 +162772,7 @@
    "name_ko": "가시 격발",
    "name_th": "ระเบิดขนหนาม",
    "name_zh": "驟羽爆發",
+   "name_tr": "Diken Patlaması",
    "triggered_by": "Quill Burst",
    "types": [
     "Triggerable",
@@ -160961,6 +162815,7 @@
    "name_ko": "화산 분출",
    "name_th": "ภูเขาไฟปะทุ",
    "name_zh": "火山迸發",
+   "name_tr": "Volkanik Patlama",
    "triggered_by": "Volcanic Eruption",
    "types": [
     "Triggerable",
@@ -161171,6 +163026,7 @@
    "name_ko": "가시나무",
    "name_th": "พุ่มหนาม",
    "name_zh": "荊棘",
+   "name_tr": "Dikenlik",
    "triggered_by": "Brambleslam",
    "types": [
     "Triggerable",
@@ -161382,6 +163238,7 @@
    "name_ko": "정전기 감전 (<<support_context_attack>>)",
    "name_th": "ประจุช็อค (<<support_context_spell>>)",
    "name_zh": "靜電震盪(<<support_context_spell>>)",
+   "name_tr": "Statik Şok (<<support_context_spell>>)",
    "triggered_by": "Static Shocks",
    "types": [
     "Triggerable",
@@ -161635,6 +163492,7 @@
    "name_ko": "정전기 감전 (<<support_context_attack>>)",
    "name_th": "ประจุช็อค (<<support_context_attack>>)",
    "name_zh": "靜電震盪(<<support_context_attack>>)",
+   "name_tr": "Statik Şok (<<support_context_attack>>)",
    "triggered_by": "Static Shocks",
    "types": [
     "Triggerable",
@@ -161889,6 +163747,7 @@
    "name_ko": "타호아의 복수",
    "name_th": "ทาฟัวทวงแค้น",
    "name_zh": "塔赫亞的復仇",
+   "name_tr": "Tawhoa'nın İntikamı",
    "triggered_by": "Tawhoa's Tending",
    "types": [
     "Triggerable",
@@ -161931,6 +163790,7 @@
    "name_ko": "살아 있는 번개",
    "name_th": "สายฟ้ามีชีวิต",
    "name_zh": "活體閃電",
+   "name_tr": "Yaşayan Yıldırım",
    "triggered_by": "Living Lightning I",
    "types": [
     "Triggerable",
@@ -162010,6 +163870,7 @@
    "name_ko": "살아 있는 번개",
    "name_th": "สายฟ้ามีชีวิต",
    "name_zh": "活體閃電",
+   "name_tr": "Yaşayan Yıldırım",
    "triggered_by": "Living Lightning I",
    "types": [
     "Triggerable",
@@ -162089,6 +163950,7 @@
    "name_ko": "살아 있는 번개",
    "name_th": "สายฟ้ามีชีวิต",
    "name_zh": "活體閃電",
+   "name_tr": "Yaşayan Yıldırım",
    "triggered_by": "Living Lightning II",
    "types": [
     "Triggerable",
@@ -162168,6 +164030,7 @@
    "name_ko": "살아 있는 번개",
    "name_th": "สายฟ้ามีชีวิต",
    "name_zh": "活體閃電",
+   "name_tr": "Yaşayan Yıldırım",
    "triggered_by": "Living Lightning II",
    "types": [
     "Triggerable",
@@ -162247,6 +164110,7 @@
    "name_ko": "얼음 파편",
    "name_th": "เศษน้ำแข็ง",
    "name_zh": "寒冰碎片",
+   "name_tr": "Buz Parçaları",
    "triggered_by": "Frozen Spite",
    "types": [
     "InbuiltTrigger",
@@ -162301,6 +164165,7 @@
    "name_ko": "감전의 균열 (<<support_context_attack>>)",
    "name_th": "รอยแยกช็อค (<<support_context_spell>>)",
    "name_zh": "電極裂隙(<<support_context_spell>>)",
+   "name_tr": "Şok Yarığı (<<support_context_spell>>)",
    "triggered_by": "Electromagnetism",
    "types": [
     "Triggerable",
@@ -162719,6 +164584,7 @@
    "name_ko": "감전의 균열 (<<support_context_attack>>)",
    "name_th": "รอยแยกช็อค (<<support_context_attack>>)",
    "name_zh": "電極裂隙(<<support_context_attack>>)",
+   "name_tr": "Şok Yarığı (<<support_context_attack>>)",
    "triggered_by": "Electromagnetism",
    "types": [
     "Triggerable",
@@ -163058,6 +164924,7 @@
    "name_ko": "분화구",
    "name_th": "หลุมอุกกาบาต",
    "name_zh": "隕坑衝擊",
+   "name_tr": "Krater",
    "triggered_by": "Crater",
    "types": [
     "SkillGrantedBySupport",
@@ -163266,6 +165133,7 @@
    "name_ko": "달리는 돌",
    "name_th": "หินกระดอน",
    "name_zh": "飛掠之石",
+   "name_tr": "Hışırtı Taşı",
    "triggered_by": "Skittering Stone I",
    "types": [
     "SkillGrantedBySupport",
@@ -163342,6 +165210,7 @@
    "name_ko": "달리는 돌",
    "name_th": "หินกระดอน",
    "name_zh": "飛掠之石",
+   "name_tr": "Hışırtı Taşı",
    "triggered_by": "Skittering Stone II",
    "types": [
     "SkillGrantedBySupport",
@@ -163418,6 +165287,7 @@
    "name_ko": "불타는 교화",
    "name_th": "เพลิงเรียกคืน",
    "name_zh": "燃炎回收",
+   "name_tr": "Yakıcı Islah",
    "triggered_by": "Xibaqua's Rending",
    "types": [
     "SkillGrantedBySupport",
@@ -163460,6 +165330,7 @@
    "name_ko": "엄습하는 오한",
    "name_th": "หนาวเย็นคืบคลาน",
    "name_zh": "寒冰蔓延",
+   "name_tr": "Sinsi Soğuk",
    "triggered_by": "Creeping Chill",
    "types": [
     "Triggerable",
@@ -163665,6 +165536,7 @@
    "name_ko": "가속된 성장 (<<support_context_spell>>)",
    "name_th": "เร่งโต (<<support_context_spell>>)",
    "name_zh": "飛速生長(<<support_context_spell>>)",
+   "name_tr": "Hızlandırılmış Büyüme (<<support_context_spell>>)",
    "triggered_by": "Accelerated Growth",
    "types": [
     "Triggerable",
@@ -163906,6 +165778,7 @@
    "name_ko": "가속된 성장 (<<support_context_spell>>)",
    "name_th": "เร่งโต (<<support_context_attack>>)",
    "name_zh": "飛速生長(<<support_context_attack>>)",
+   "name_tr": "Hızlandırılmış Büyüme (<<support_context_attack>>)",
    "triggered_by": "Accelerated Growth",
    "types": [
     "Triggerable",
@@ -164106,6 +165979,7 @@
    "name_ko": "가속된 성장 (<<support_context_spell>>)",
    "name_th": "เร่งโต (<<support_context_spell>>)",
    "name_zh": "飛速生長(<<support_context_spell>>)",
+   "name_tr": "Hızlandırılmış Büyüme (<<support_context_spell>>)",
    "triggered_by": "Malignant Growth",
    "types": [
     "Triggerable",
@@ -164347,6 +166221,7 @@
    "name_ko": "가속된 성장 (<<support_context_spell>>)",
    "name_th": "เร่งโต (<<support_context_attack>>)",
    "name_zh": "飛速生長(<<support_context_attack>>)",
+   "name_tr": "Hızlandırılmış Büyüme (<<support_context_attack>>)",
    "triggered_by": "Malignant Growth",
    "types": [
     "Triggerable",
@@ -164547,6 +166422,7 @@
    "name_ko": "불난 집 부채질 (<<support_context_spell>)",
    "name_th": "โหมไฟ (<<support_context_spell>>)",
    "name_zh": "灼炎扇舞(<<support_context_spell>>)",
+   "name_tr": "Alevleri Körükle (<<support_context_spell>>)",
    "triggered_by": "Fan The Flames I",
    "types": [
     "Triggerable",
@@ -164832,6 +166708,7 @@
    "name_ko": "불난 집 부채질 (<<support_context_attack>)",
    "name_th": "โหมไฟ (<<support_context_attack>>)",
    "name_zh": "灼炎扇舞(<<support_context_attack>>)",
+   "name_tr": "Alevleri Körükle (<<support_context_attack>>)",
    "triggered_by": "Fan The Flames I",
    "types": [
     "Triggerable",
@@ -165119,6 +166996,7 @@
    "name_ko": "불난 집 부채질 (<<support_context_spell>)",
    "name_th": "โหมไฟ (<<support_context_spell>>)",
    "name_zh": "灼炎扇舞(<<support_context_spell>>)",
+   "name_tr": "Alevleri Körükle (<<support_context_spell>>)",
    "triggered_by": "Fan The Flames II",
    "types": [
     "Triggerable",
@@ -165404,6 +167282,7 @@
    "name_ko": "불난 집 부채질 (<<support_context_attack>)",
    "name_th": "โหมไฟ (<<support_context_attack>>)",
    "name_zh": "灼炎扇舞(<<support_context_attack>>)",
+   "name_tr": "Alevleri Körükle (<<support_context_attack>>)",
    "triggered_by": "Fan The Flames II",
    "types": [
     "Triggerable",
@@ -165691,6 +167570,7 @@
    "name_ko": "세차게 흐르는 전류 (<<support_context_spell>>)",
    "name_th": "กระแสไล่ล่า (<<support_context_spell>>)",
    "name_zh": "雷鳴湍流(<<support_context_spell>>)",
+   "name_tr": "Şiddetli Akım (<<support_context_spell>>)",
    "triggered_by": "Coursing Current",
    "types": [
     "Triggerable",
@@ -165897,6 +167777,7 @@
    "name_ko": "세차게 흐르는 전류 (<<support_context_spell>>)",
    "name_th": "กระแสไล่ล่า (<<support_context_attack>>)",
    "name_zh": "雷鳴湍流([Matching|A)",
+   "name_tr": "Şiddetli Akım (<<support_context_attack>>)",
    "triggered_by": "Coursing Current",
    "types": [
     "Triggerable",
@@ -166064,6 +167945,7 @@
    "name_ko": "독성 농포",
    "name_th": "ตุ่มพิษ",
    "name_zh": "劇毒膿包",
+   "name_tr": "Zehirli Püstül",
    "triggered_by": "Poison Spores",
    "types": [
     "Area",
@@ -166394,6 +168276,7 @@
    "name_ko": "치명적인 투지",
    "name_th": "หมายชีวิต",
    "name_zh": "致死決意",
+   "name_tr": "Ölümcül Kararlılık",
    "triggered_by": "Deadly Resolve",
    "types": [
     "Triggered",
@@ -166718,6 +168601,7 @@
    "name_ko": "전기불꽃",
    "name_th": "ประกายสายฟ้า",
    "name_zh": "電球",
+   "name_tr": "Kıvılcım",
    "triggered_by": "Charged Sparks",
    "types": [
     "SkillGrantedBySupport",
@@ -166955,6 +168839,7 @@
    "name_ko": "전기불꽃",
    "name_th": "ประกายสายฟ้า",
    "name_zh": "電球",
+   "name_tr": "Kıvılcım",
    "triggered_by": "Polar Sparks",
    "types": [
     "SkillGrantedBySupport",
@@ -167192,6 +169077,7 @@
    "name_ko": "촉진시키는 방출 (<<support_context_attack>>)",
    "name_th": "ระเบิดเร่งปฏิกิริยา (<<support_context_spell>>)",
    "name_zh": "催化解放(<<support_context_spell>>)",
+   "name_tr": "Katalizli Salınım (<<support_context_spell>>)",
    "triggered_by": "Catalysing Elements",
    "types": [
     "Spell",
@@ -167821,6 +169707,7 @@
    "name_ko": "촉진시키는 방출 (<<support_context_attack>>)",
    "name_th": "ระเบิดเร่งปฏิกิริยา (<<support_context_attack>>)",
    "name_zh": "催化解放(<<support_context_attack>>)",
+   "name_tr": "Katalizli Salınım (<<support_context_attack>>)",
    "triggered_by": "Catalysing Elements",
    "types": [
     "Attack",
@@ -168642,6 +170529,7 @@
    "name_ko": "자기 파편화",
    "name_th": "ตัวตนแตกร้าว",
    "name_zh": "破碎仿身",
+   "name_tr": "Benlik Parçalanması",
    "triggered_by": "Trickster's Shard",
    "types": [
     "SkillGrantedBySupport",
@@ -168760,6 +170648,7 @@
    "name_ko": "자연의 교환",
    "name_th": "พันธะพฤกษา",
    "name_zh": "自然交換",
+   "name_tr": "Doğanın Takası",
    "triggered_by": "Mórrigan's Insight",
    "types": [
     "SkillGrantedBySupport",
@@ -168997,6 +170886,7 @@
    "name_ko": "룬벼림 칼날",
    "name_th": "มีดหลอมอักขระ",
    "name_zh": "符鍛刀刃",
+   "name_tr": "Ründövümlü Bıçaklar",
    "triggered_by": "Runeforged Blades",
    "types": [
     "Attack",
@@ -169274,6 +171164,7 @@
    "name_ko": "칼구르의 주먹",
    "name_th": "หมัดแห่งคาลเกอร์",
    "name_zh": "卡爾葛之拳",
+   "name_tr": "Kalguur Yumruğu",
    "triggered_by": "Fist Of Kalguur",
    "types": [
     "Triggerable",

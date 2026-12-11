@@ -25,6 +25,7 @@
    "name_ko": "감정 주문서",
    "name_th": "Scroll of Wisdom",
    "name_zh": "知識卷軸",
+   "name_tr": "Bilgelik Parşömeni",
    "img": "Art/2DItems/Currency/CurrencyIdentification.dds"
   },
   "transmute": {
@@ -38,6 +39,7 @@
    "name_ko": "진화의 오브",
    "name_th": "Orb of Transmutation",
    "name_zh": "蛻變石",
+   "name_tr": "Dönüşüm Küresi",
    "img": "Art/2DItems/Currency/CurrencyUpgradeToMagic.dds"
   },
   "greater-orb-of-transmutation": {
@@ -51,6 +53,7 @@
    "name_ko": "상위 진화의 오브",
    "name_th": "Orb of Transmutation ชั้นสูง",
    "name_zh": "高階蛻變石",
+   "name_tr": "Üstün Dönüşüm Küresi",
    "img": "Art/2DItems/Currency/CurrencyUpgradeToMagic.dds"
   },
   "perfect-orb-of-transmutation": {
@@ -64,6 +67,7 @@
    "name_ko": "완벽한 진화의 오브",
    "name_th": "Orb of Transmutation ไร้ที่ติ",
    "name_zh": "完美蛻變石",
+   "name_tr": "Kusursuz Dönüşüm Küresi",
    "img": "Art/2DItems/Currency/CurrencyUpgradeToMagic.dds"
   },
   "aug": {
@@ -77,6 +81,7 @@
    "name_ko": "확장의 오브",
    "name_th": "Orb of Augmentation",
    "name_zh": "增幅石",
+   "name_tr": "Takviye Küresi",
    "img": "Art/2DItems/Currency/CurrencyAddModToMagic.dds"
   },
   "greater-orb-of-augmentation": {
@@ -90,6 +95,7 @@
    "name_ko": "상위 확장의 오브",
    "name_th": "Orb of Augmentation ชั้นสูง",
    "name_zh": "高階增幅石",
+   "name_tr": "Üstün Takviye Küresi",
    "img": "Art/2DItems/Currency/CurrencyAddModToMagic.dds"
   },
   "perfect-orb-of-augmentation": {
@@ -103,6 +109,7 @@
    "name_ko": "완벽한 확장의 오브",
    "name_th": "Orb of Augmentation ไร้ที่ติ",
    "name_zh": "完美增幅石",
+   "name_tr": "Kusursuz Takviye Küresi",
    "img": "Art/2DItems/Currency/CurrencyAddModToMagic.dds"
   },
   "chance": {
@@ -116,6 +123,7 @@
    "name_ko": "기회의 오브",
    "name_th": "Orb of Chance",
    "name_zh": "機會石",
+   "name_tr": "Şans Küresi",
    "img": "Art/2DItems/Currency/CurrencyUpgradeToUnique.dds"
   },
   "alch": {
@@ -129,6 +137,7 @@
    "name_ko": "연금술의 오브",
    "name_th": "Orb of Alchemy",
    "name_zh": "點金石",
+   "name_tr": "Simya Küresi",
    "img": "Art/2DItems/Currency/CurrencyUpgradeToRare.dds"
   },
   "chaos": {
@@ -142,6 +151,7 @@
    "name_ko": "카오스 오브",
    "name_th": "Chaos Orb",
    "name_zh": "混沌石",
+   "name_tr": "Kaos Küresi",
    "img": "Art/2DItems/Currency/CurrencyRerollRare.dds"
   },
   "greater-chaos-orb": {
@@ -155,6 +165,7 @@
    "name_ko": "상위 카오스 오브",
    "name_th": "Chaos Orb ชั้นสูง",
    "name_zh": "高階混沌石",
+   "name_tr": "Üstün Kaos Küresi",
    "img": "Art/2DItems/Currency/CurrencyRerollRare.dds"
   },
   "perfect-chaos-orb": {
@@ -168,6 +179,7 @@
    "name_ko": "완벽한 카오스 오브",
    "name_th": "Chaos Orb ไร้ที่ติ",
    "name_zh": "完美混沌石",
+   "name_tr": "Kusursuz Kaos Küresi",
    "img": "Art/2DItems/Currency/CurrencyRerollRare.dds"
   },
   "vaal": {
@@ -181,6 +193,7 @@
    "name_ko": "바알 오브",
    "name_th": "Vaal Orb",
    "name_zh": "瓦爾寶珠",
+   "name_tr": "Vaal Küresi",
    "img": "Art/2DItems/Currency/CurrencyVaal.dds"
   },
   "regal": {
@@ -194,6 +207,7 @@
    "name_ko": "제왕의 오브",
    "name_th": "Regal Orb",
    "name_zh": "富豪石",
+   "name_tr": "<if:possessive>{Asil Küresi}<else>{Asil Küre}",
    "img": "Art/2DItems/Currency/CurrencyUpgradeMagicToRare.dds"
   },
   "greater-regal-orb": {
@@ -207,6 +221,7 @@
    "name_ko": "상위 제왕의 오브",
    "name_th": "Regal Orb ชั้นสูง",
    "name_zh": "高階富豪石",
+   "name_tr": "<if:possessive>{Üstün Asil Küresi}<else>{Üstün Asil Küre}",
    "img": "Art/2DItems/Currency/CurrencyUpgradeMagicToRare.dds"
   },
   "perfect-regal-orb": {
@@ -220,6 +235,7 @@
    "name_ko": "완벽한 제왕의 오브",
    "name_th": "Regal Orb ไร้ที่ติ",
    "name_zh": "完美富豪石",
+   "name_tr": "<if:possessive>{Kusursuz Asil Küresi}<else>{Kusursuz Asil Küre}",
    "img": "Art/2DItems/Currency/CurrencyUpgradeMagicToRare.dds"
   },
   "exalted": {
@@ -233,6 +249,7 @@
    "name_ko": "엑잘티드 오브",
    "name_th": "Exalted Orb",
    "name_zh": "崇高石",
+   "name_tr": "<if:possessive>{Yüce Küresi}<else>{Yüce Küre}",
    "img": "Art/2DItems/Currency/CurrencyAddModToRare.dds"
   },
   "greater-exalted-orb": {
@@ -246,6 +263,7 @@
    "name_ko": "상위 엑잘티드 오브",
    "name_th": "Exalted Orb ชั้นสูง",
    "name_zh": "高階崇高石",
+   "name_tr": "<if:possessive>{Üstün Yüce Küresi}<else>{Üstün Yüce Küre}",
    "img": "Art/2DItems/Currency/CurrencyAddModToRare.dds"
   },
   "perfect-exalted-orb": {
@@ -259,6 +277,7 @@
    "name_ko": "완벽한 엑잘티드 오브",
    "name_th": "Exalted Orb ไร้ที่ติ",
    "name_zh": "完美崇高石",
+   "name_tr": "<if:possessive>{Kusursuz Yüce Küresi}<else>{Kusursuz Yüce Küre}",
    "img": "Art/2DItems/Currency/CurrencyAddModToRare.dds"
   },
   "divine": {
@@ -272,6 +291,7 @@
    "name_ko": "신성한 오브",
    "name_th": "Divine Orb",
    "name_zh": "神聖石",
+   "name_tr": "<if:possessive>{İlahi Küresi}<else>{İlahi Küre}",
    "img": "Art/2DItems/Currency/CurrencyModValues.dds"
   },
   "annul": {
@@ -285,6 +305,7 @@
    "name_ko": "소멸의 오브",
    "name_th": "Orb of Annulment",
    "name_zh": "無效石",
+   "name_tr": "Hükümsüzlük Küresi",
    "img": "Art/2DItems/Currency/AnnullOrb.dds"
   },
   "artificers": {
@@ -298,6 +319,7 @@
    "name_ko": "숙련공의 오브",
    "name_th": "Artificer's Orb",
    "name_zh": "巧匠石",
+   "name_tr": "Zanaatkârın Küresi",
    "img": "Art/2DItems/Currency/CurrencyAddEquipmentSocket.dds"
   },
   "fracturing-orb": {
@@ -311,6 +333,7 @@
    "name_ko": "분열의 오브",
    "name_th": "Fracturing Orb",
    "name_zh": "破裂石",
+   "name_tr": "Kırılma Küresi",
    "img": "Art/2DItems/Currency/FracturingOrb.dds"
   },
   "mirror": {
@@ -324,6 +347,7 @@
    "name_ko": "칼란드라의 거울",
    "name_th": "Mirror of Kalandra",
    "name_zh": "卡蘭德的魔鏡",
+   "name_tr": "Kalandra'nın Aynası",
    "img": "Art/2DItems/Currency/CurrencyDuplicate.dds"
   },
   "hinekoras-lock": {
@@ -337,6 +361,7 @@
    "name_ko": "히네코라의 머리카락",
    "name_th": "ปอยผมของฮิเนโครา",
    "name_zh": "悉妮蔻拉的髮絲",
+   "name_tr": "Hinekora'nın Buklesi",
    "img": "Art/2DItems/Currency/HinekorasLock.dds"
   },
   "cryptic-key": {
@@ -350,6 +375,7 @@
    "name_ko": "난해한 열쇠",
    "name_th": "กุญแจลึกลับ",
    "name_zh": "晦澀之鑰",
+   "name_tr": "Şifreli Anahtar",
    "img": "Art/2DItems/Currency/StrongboxSkeletonKey.dds"
   },
   "lesser-jewellers-orb": {
@@ -363,6 +389,7 @@
    "name_ko": "하위 쥬얼러 오브",
    "name_th": "Jeweller's Orb ชั้นต่ำ",
    "name_zh": "低階工匠石",
+   "name_tr": "Zayıf Mücevhercinin Küresi",
    "img": "Art/2DItems/Currency/CurrencyRerollSocketNumbers01.dds"
   },
   "greater-jewellers-orb": {
@@ -376,6 +403,7 @@
    "name_ko": "상위 쥬얼러 오브",
    "name_th": "Jeweller's Orb ชั้นสูง",
    "name_zh": "高階工匠石",
+   "name_tr": "Üstün Mücevhercinin Küresi",
    "img": "Art/2DItems/Currency/CurrencyRerollSocketNumbers02.dds"
   },
   "perfect-jewellers-orb": {
@@ -389,6 +417,7 @@
    "name_ko": "완벽한 쥬얼러 오브",
    "name_th": "Jeweller's Orb ไร้ที่ติ",
    "name_zh": "完美工匠石",
+   "name_tr": "Kusursuz Mücevhercinin Küresi",
    "img": "Art/2DItems/Currency/CurrencyRerollSocketNumbers03.dds"
   },
   "scrap": {
@@ -402,6 +431,7 @@
    "name_ko": "방어구 장인의 고철",
    "name_th": "Armourer's Scrap",
    "name_zh": "護甲片",
+   "name_tr": "Zırhçının Hurdası",
    "img": "Art/2DItems/Currency/CurrencyArmourQuality.dds"
   },
   "whetstone": {
@@ -415,6 +445,7 @@
    "name_ko": "대장장이의 숫돌",
    "name_th": "Blacksmith's Whetstone",
    "name_zh": "磨刀石",
+   "name_tr": "Demircinin Bileği Taşı",
    "img": "Art/2DItems/Currency/CurrencyWeaponQuality.dds"
   },
   "etcher": {
@@ -428,6 +459,7 @@
    "name_ko": "신비학자의 식각기",
    "name_th": "Arcanist's Etcher",
    "name_zh": "奧術蝕刻師",
+   "name_tr": "Gizemcinin Oymacı",
    "img": "Art/2DItems/Currency/CurrencyWeaponMagicQuality.dds"
   },
   "bauble": {
@@ -441,6 +473,7 @@
    "name_ko": "유리직공의 방울",
    "name_th": "Glassblower's Bauble",
    "name_zh": "玻璃彈珠",
+   "name_tr": "Cam Ustasının Boncuğu",
    "img": "Art/2DItems/Currency/CurrencyFlaskQuality.dds"
   },
   "gcp": {
@@ -454,6 +487,7 @@
    "name_ko": "세공사의 프리즘",
    "name_th": "Gemcutter's Prism",
    "name_zh": "寶石匠的稜鏡",
+   "name_tr": "Mücevher İşlemecisinin Prizması",
    "img": "Art/2DItems/Currency/CurrencyGemQuality.dds"
   },
   "transmutation-shard": {
@@ -467,6 +501,7 @@
    "name_ko": "진화의 파편",
    "name_th": "เศษ Transmutation",
    "name_zh": "蛻變石碎片",
+   "name_tr": "Dönüşüm Parçacığı",
    "img": "Art/2DItems/Currency/CurrencyUpgradeToMagicShard.dds"
   },
   "chance-shard": {
@@ -480,6 +515,7 @@
    "name_ko": "기회의 파편",
    "name_th": "เศษ Chance",
    "name_zh": "機率碎片",
+   "name_tr": "Şans Parçacığı",
    "img": "Art/2DItems/Currency/CurrencyUpgradeToUniqueShard.dds"
   },
   "regal-shard": {
@@ -493,6 +529,7 @@
    "name_ko": "제왕의 파편",
    "name_th": "เศษ Regal",
    "name_zh": "富豪石碎片",
+   "name_tr": "Asil Parçacığı",
    "img": "Art/2DItems/Currency/CurrencyUpgradeMagicToRareShard.dds"
   },
   "artificers-shard": {
@@ -506,6 +543,7 @@
    "name_ko": "숙련공의 파편",
    "name_th": "เศษ Artificer",
    "name_zh": "工匠碎片",
+   "name_tr": "Zanaakâr Parçacığı",
    "img": "Art/2DItems/Currency/CurrencyAddEquipmentSocketShard.dds"
   }
  }

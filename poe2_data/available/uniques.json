@@ -10,6 +10,7 @@
   "name_ko": "아브 아이테르노",
   "name_th": "Ab Aeterno",
   "name_zh": "源於永恆",
+  "name_tr": "Ab Aeterno",
   "hidden_in_stash_tab": false
  },
  {
@@ -23,6 +24,7 @@
   "name_ko": "깊은 심연",
   "name_th": "Abyssus",
   "name_zh": "深淵之喚",
+  "name_tr": "Dipsiz Uçurum",
   "hidden_in_stash_tab": false
  },
  {
@@ -36,6 +38,7 @@
   "name_ko": "아도니아의 자아",
   "name_th": "Adonia's Ego",
   "name_zh": "艾多尼亞的自負",
+  "name_tr": "Adonia'nın Kibri",
   "hidden_in_stash_tab": false
  },
  {
@@ -49,6 +52,7 @@
   "name_ko": "비호의 오로라",
   "name_th": "Aegis Aurora",
   "name_zh": "幻芒聖盾",
+  "name_tr": "Kuzey Işıkları Kalkanı",
   "hidden_in_stash_tab": false
  },
  {
@@ -62,6 +66,7 @@
   "name_ko": "어둠 저항",
   "name_th": "Against the Darkness",
   "name_zh": "力抗黑暗",
+  "name_tr": "Karanlığa Karşı",
   "hidden_in_stash_tab": false
  },
  {
@@ -75,6 +80,7 @@
   "name_ko": "아그나",
   "name_th": "Agnar",
   "name_zh": "艾格納",
+  "name_tr": "Agnar",
   "hidden_in_stash_tab": false
  },
  {
@@ -88,6 +94,7 @@
   "name_ko": "아코의 대답",
   "name_th": "Ako's Answer",
   "name_zh": "艾寇的答案",
+  "name_tr": "Ako'nun Yanıtı",
   "hidden_in_stash_tab": false
  },
  {
@@ -101,6 +108,7 @@
   "name_ko": "알켐 에이라",
   "name_th": "Alkem Eira",
   "name_zh": "神諭",
+  "name_tr": "Alkem Eira",
   "hidden_in_stash_tab": false
  },
  {
@@ -114,6 +122,7 @@
   "name_ko": "우두머리의 울부짖음",
   "name_th": "Alpha's Howl",
   "name_zh": "極地之嗥",
+  "name_tr": "Alfanın Uluması",
   "hidden_in_stash_tab": false
  },
  {
@@ -127,6 +136,7 @@
   "name_ko": "아모르 만드라고라",
   "name_th": "Amor Mandragora",
   "name_zh": "阿莫爾．曼德拉戈拉",
+  "name_tr": "Mandragora Aşkı",
   "hidden_in_stash_tab": false
  },
  {
@@ -140,6 +150,7 @@
   "name_ko": "선대의 쇠뇌",
   "name_th": "Ancestral Arbalest",
   "name_zh": "先祖鋼弩",
+  "name_tr": "Atasal Arbalet",
   "hidden_in_stash_tab": false
  },
  {
@@ -153,6 +164,7 @@
   "name_ko": "앤드바리우스",
   "name_th": "Andvarius",
   "name_zh": "貪慾之記",
+  "name_tr": "Andvaryus",
   "hidden_in_stash_tab": false
  },
  {
@@ -166,6 +178,7 @@
   "name_ko": "아펩의 패권",
   "name_th": "Apep's Supremacy",
   "name_zh": "艾普霸權",
+  "name_tr": "Apep'in Hâkimiyeti",
   "hidden_in_stash_tab": false
  },
  {
@@ -179,6 +192,7 @@
   "name_ko": "에미란의 앞치마",
   "name_th": "Apron of Emiran",
   "name_zh": "埃米蘭之裙",
+  "name_tr": "Emiran'ın Önlüğü",
   "hidden_in_stash_tab": false
  },
  {
@@ -192,6 +206,7 @@
   "name_ko": "아라칼리의 선물",
   "name_th": "Arakaali's Gift",
   "name_zh": "艾爾卡莉的贈禮",
+  "name_tr": "Arakaali'nin Armağanı",
   "hidden_in_stash_tab": false
  },
  {
@@ -205,6 +220,7 @@
   "name_ko": "아르빌의 바퀴",
   "name_th": "Arvil's Wheel",
   "name_zh": "阿瓦爾之輪",
+  "name_tr": "Arvil'in Dümeni",
   "hidden_in_stash_tab": false
  },
  {
@@ -218,6 +234,7 @@
   "name_ko": "재 소환사",
   "name_th": "Ashcaller",
   "name_zh": "灰燼行者",
+  "name_tr": "Kül Çağıran",
   "hidden_in_stash_tab": false
  },
  {
@@ -231,6 +248,7 @@
   "name_ko": "부서진 잿더미",
   "name_th": "Ashrend",
   "name_zh": "拂燼",
+  "name_tr": "Külyırtığı",
   "hidden_in_stash_tab": false
  },
  {
@@ -244,6 +262,7 @@
   "name_ko": "질식의 진노",
   "name_th": "Asphyxia's Wrath",
   "name_zh": "冰靈之吼",
+  "name_tr": "Asphyxia'nın Gazabı",
   "hidden_in_stash_tab": false
  },
  {
@@ -257,6 +276,7 @@
   "name_ko": "공격병동",
   "name_th": "Assailum",
   "name_zh": "刺殺",
+  "name_tr": "Saldırı Maskesi",
   "hidden_in_stash_tab": false
  },
  {
@@ -270,6 +290,7 @@
   "name_ko": "별의 보석",
   "name_th": "Astramentis",
   "name_zh": "均衡之符",
+  "name_tr": "Astramentis",
   "hidden_in_stash_tab": false
  },
  {
@@ -283,6 +304,7 @@
   "name_ko": "아차크의 시야",
   "name_th": "Atsak's Sight",
   "name_zh": "阿札克之瞳",
+  "name_tr": "Atsak'ın Bakışı",
   "hidden_in_stash_tab": false
  },
  {
@@ -296,6 +318,7 @@
   "name_ko": "앗지리의 예리함",
   "name_th": "Atziri's Acuity",
   "name_zh": "阿茲里的捷思",
+  "name_tr": "Atziri'nin Feraseti",
   "hidden_in_stash_tab": false
  },
  {
@@ -309,6 +332,7 @@
   "name_ko": "앗지리의 경멸",
   "name_th": "Atziri's Contempt",
   "name_zh": "阿茲里的輕視",
+  "name_tr": "Atziri'nin Küçümsemesi",
   "hidden_in_stash_tab": false
  },
  {
@@ -322,6 +346,7 @@
   "name_ko": "앗지리의 멸시",
   "name_th": "Atziri's Disdain",
   "name_zh": "阿茲里的蔑視",
+  "name_tr": "Atziri'nin Kibri",
   "hidden_in_stash_tab": false
  },
  {
@@ -335,6 +360,7 @@
   "name_ko": "앗지리의 통치",
   "name_th": "Atziri's Rule",
   "name_zh": "阿茲里的統御",
+  "name_tr": "Atziri'nin Hükmü",
   "hidden_in_stash_tab": false
  },
  {
@@ -348,6 +374,7 @@
   "name_ko": "앗지리의 위풍",
   "name_th": "Atziri's Splendour",
   "name_zh": "阿茲里的威權",
+  "name_tr": "Atziri'nin İhtişamı",
   "hidden_in_stash_tab": false
  },
  {
@@ -361,6 +388,7 @@
   "name_ko": "앗지리의 걸음",
   "name_th": "Atziri's Step",
   "name_zh": "阿茲里的金履",
+  "name_tr": "Atziri'nin Adımı",
   "hidden_in_stash_tab": false
  },
  {
@@ -374,6 +402,7 @@
   "name_ko": "아우르시즈",
   "name_th": "Aurseize",
   "name_zh": "富貴之運",
+  "name_tr": "Altınpençe",
   "hidden_in_stash_tab": false
  },
  {
@@ -387,6 +416,7 @@
   "name_ko": "아지스의 등불",
   "name_th": "Beacon of Azis",
   "name_zh": "阿基斯的信標",
+  "name_tr": "Azis'in Feneri",
   "hidden_in_stash_tab": false
  },
  {
@@ -400,6 +430,7 @@
   "name_ko": "딱정벌레 이빨",
   "name_th": "Beetlebite",
   "name_zh": "甲蟲噬咬",
+  "name_tr": "Böcek Isırığı",
   "hidden_in_stash_tab": false
  },
  {
@@ -413,6 +444,7 @@
   "name_ko": "베이라의 비통",
   "name_th": "Beira's Anguish",
   "name_zh": "貝伊拉的悲痛",
+  "name_tr": "Beira'nın Azabı",
   "hidden_in_stash_tab": false
  },
  {
@@ -426,6 +458,7 @@
   "name_ko": "짐승의 소굴",
   "name_th": "Belly of the Beast",
   "name_zh": "獸腹",
+  "name_tr": "Yaratığın Böğrü",
   "hidden_in_stash_tab": false
  },
  {
@@ -439,6 +472,7 @@
   "name_ko": "벨문드의 탄띠",
   "name_th": "Belmund's Bandolier",
   "name_zh": "貝爾蒙德的彈袋",
+  "name_tr": "Belmund's Bandolier",
   "hidden_in_stash_tab": false
  },
  {
@@ -452,6 +486,7 @@
   "name_ko": "벨문드의 파멸",
   "name_th": "Belmund's Bane",
   "name_zh": "貝爾蒙德之災",
+  "name_tr": "Belmund'un Felaketi",
   "hidden_in_stash_tab": false
  },
  {
@@ -465,6 +500,7 @@
   "name_ko": "자애",
   "name_th": "Benevolence",
   "name_zh": "仁",
+  "name_tr": "Cömertlik",
   "hidden_in_stash_tab": false
  },
  {
@@ -478,6 +514,7 @@
   "name_ko": "베렉의 손아귀",
   "name_th": "Berek's Grip",
   "name_zh": "貝雷克的冰與雷之曲",
+  "name_tr": "Berek'in Kavrayışı",
   "hidden_in_stash_tab": false
  },
  {
@@ -491,6 +528,7 @@
   "name_ko": "베렉의 길",
   "name_th": "Berek's Pass",
   "name_zh": "貝雷克的冰與火之歌",
+  "name_tr": "Berek'in Geçidi",
   "hidden_in_stash_tab": false
  },
  {
@@ -504,6 +542,7 @@
   "name_ko": "베렉의 유예",
   "name_th": "Berek's Respite",
   "name_zh": "貝雷克的火與雷之樂",
+  "name_tr": "Berek'in Sükûneti",
   "hidden_in_stash_tab": false
  },
  {
@@ -517,6 +556,7 @@
   "name_ko": "요원한 저 너머",
   "name_th": "Beyond Reach",
   "name_zh": "無法到達",
+  "name_tr": "Erişilmezin Ötesi",
   "hidden_in_stash_tab": false
  },
  {
@@ -530,6 +570,7 @@
   "name_ko": "보석박이",
   "name_th": "Bijouborne",
   "name_zh": "寶石之源",
+  "name_tr": "Mücevher Tutucu",
   "hidden_in_stash_tab": false
  },
  {
@@ -543,6 +584,7 @@
   "name_ko": "광분의 탄생",
   "name_th": "Birth of Fury",
   "name_zh": "憤怒的誕生",
+  "name_tr": "Öfkenin Doğuşu",
   "hidden_in_stash_tab": false
  },
  {
@@ -556,6 +598,7 @@
   "name_ko": "생득권 버클",
   "name_th": "Birthright Buckle",
   "name_zh": "天生權利扣環",
+  "name_tr": "Miras Toka",
   "hidden_in_stash_tab": false
  },
  {
@@ -569,6 +612,7 @@
   "name_ko": "독살꽃",
   "name_th": "Bitterbloom",
   "name_zh": "苦心花",
+  "name_tr": "Acıçiçek",
   "hidden_in_stash_tab": false
  },
  {
@@ -582,6 +626,7 @@
   "name_ko": "검은 태양 문양",
   "name_th": "Black Sun Crest",
   "name_zh": "黑陽之冠",
+  "name_tr": "Kara Güneş Arması",
   "hidden_in_stash_tab": false
  },
  {
@@ -595,6 +640,7 @@
   "name_ko": "검은끈",
   "name_th": "Blackbraid",
   "name_zh": "黑辮",
+  "name_tr": "Karaörgü",
   "hidden_in_stash_tab": false
  },
  {
@@ -608,6 +654,7 @@
   "name_ko": "검은화염",
   "name_th": "Blackflame",
   "name_zh": "黯炎",
+  "name_tr": "Karaalev",
   "hidden_in_stash_tab": false
  },
  {
@@ -621,6 +668,7 @@
   "name_ko": "검은 섬광",
   "name_th": "Blackgleam",
   "name_zh": "黑炎之芒",
+  "name_tr": "Karanur",
   "hidden_in_stash_tab": false
  },
  {
@@ -634,6 +682,7 @@
   "name_ko": "검은 심장",
   "name_th": "Blackheart",
   "name_zh": "幽暗之語",
+  "name_tr": "Karayürek",
   "hidden_in_stash_tab": false
  },
  {
@@ -647,6 +696,7 @@
   "name_ko": "축복받은 유대",
   "name_th": "Blessed Bonds",
   "name_zh": "祝福之絆",
+  "name_tr": "Kutsanmış Bağlar",
   "hidden_in_stash_tab": false
  },
  {
@@ -660,6 +710,7 @@
   "name_ko": "물집을 잡는 결속",
   "name_th": "Blistering Bond",
   "name_zh": "極熱護環",
+  "name_tr": "Yakıcı Bağ",
   "hidden_in_stash_tab": false
  },
  {
@@ -673,6 +724,7 @@
   "name_ko": "피의 대가",
   "name_th": "Blood Price",
   "name_zh": "血之代價",
+  "name_tr": "Kan Bedeli",
   "hidden_in_stash_tab": false
  },
  {
@@ -686,6 +738,7 @@
   "name_ko": "전사의 피",
   "name_th": "Blood of the Warrior",
   "name_zh": "戰士之血",
+  "name_tr": "Savaşçının Kanı",
   "hidden_in_stash_tab": false
  },
  {
@@ -699,6 +752,7 @@
   "name_ko": "혈장벽",
   "name_th": "Bloodbarrier",
   "name_zh": "鮮血屏障",
+  "name_tr": "Kan Siperi",
   "hidden_in_stash_tab": false
  },
  {
@@ -712,6 +766,7 @@
   "name_ko": "푸른불길 팔보호구",
   "name_th": "Blueflame Bracers",
   "name_zh": "藍焰護腕",
+  "name_tr": "Mavialev Kolçağı",
   "hidden_in_stash_tab": false
  },
  {
@@ -725,6 +780,7 @@
   "name_ko": "푸른혀",
   "name_th": "Bluetongue",
   "name_zh": "藍舌",
+  "name_tr": "Mavidil",
   "hidden_in_stash_tab": false
  },
  {
@@ -738,6 +794,7 @@
   "name_ko": "뼈결합",
   "name_th": "Bonemeld",
   "name_zh": "骨融",
+  "name_tr": "Bonemeld",
   "hidden_in_stash_tab": false
  },
  {
@@ -751,6 +808,7 @@
   "name_ko": "울러의 뼈",
   "name_th": "Bones of Ullr",
   "name_zh": "烏勒爾之骨",
+  "name_tr": "Ullr'ın Kemikleri",
   "hidden_in_stash_tab": false
  },
  {
@@ -764,6 +822,7 @@
   "name_ko": "요동치는 두뇌",
   "name_th": "Brain Rattler",
   "name_zh": "腦亂者",
+  "name_tr": "Beyin Sarsan",
   "hidden_in_stash_tab": false
  },
  {
@@ -777,6 +836,7 @@
   "name_ko": "가시나무 갑옷",
   "name_th": "Bramblejack",
   "name_zh": "刺棘寶甲",
+  "name_tr": "Dikenyaka",
   "hidden_in_stash_tab": false
  },
  {
@@ -790,6 +850,7 @@
   "name_ko": "산맥의 숨결",
   "name_th": "Breath of the Mountains",
   "name_zh": "山地之息",
+  "name_tr": "Dağın Nefesi",
   "hidden_in_stash_tab": false
  },
  {
@@ -803,6 +864,7 @@
   "name_ko": "가시밭",
   "name_th": "Briarpatch",
   "name_zh": "薔薇眼罩",
+  "name_tr": "Karaçalı",
   "hidden_in_stash_tab": false
  },
  {
@@ -816,6 +878,7 @@
   "name_ko": "활력의 겉옷",
   "name_th": "Briskwrap",
   "name_zh": "荒途",
+  "name_tr": "Ölünün İhsanı",
   "hidden_in_stash_tab": false
  },
  {
@@ -829,6 +892,7 @@
   "name_ko": "가시털멧돼지",
   "name_th": "Bristleboar",
   "name_zh": "鬃豬",
+  "name_tr": "Domuz Kılığı",
   "hidden_in_stash_tab": false
  },
  {
@@ -842,6 +906,7 @@
   "name_ko": "황동의 턱수염",
   "name_th": "Bronzebeard",
   "name_zh": "銅鬚",
+  "name_tr": "Bronzsakal",
   "hidden_in_stash_tab": false
  },
  {
@@ -855,6 +920,7 @@
   "name_ko": "브루투스의 리드 스프링클러",
   "name_th": "Brutus' Lead Sprinkler",
   "name_zh": "布魯特斯的刑具",
+  "name_tr": "Brutus'un Kurşun Yağdıranı",
   "hidden_in_stash_tab": false
  },
  {
@@ -868,6 +934,7 @@
   "name_ko": "브린핸드의 징표",
   "name_th": "Brynhand's Mark",
   "name_zh": "布林漢的印記",
+  "name_tr": "Brynhand'in İşareti",
   "hidden_in_stash_tab": false
  },
  {
@@ -881,6 +948,7 @@
   "name_ko": "터져 나오는 부패",
   "name_th": "Bursting Decay",
   "name_zh": "爆發腐蝕",
+  "name_tr": "Patlayan Çürüme",
   "hidden_in_stash_tab": false
  },
  {
@@ -894,6 +962,7 @@
   "name_ko": "덤불 매복",
   "name_th": "Bushwhack",
   "name_zh": "突襲",
+  "name_tr": "Çalı Yürüyüşü",
   "hidden_in_stash_tab": false
  },
  {
@@ -907,6 +976,7 @@
   "name_ko": "비르나바스",
   "name_th": "Byrnabas",
   "name_zh": "布萊納巴斯",
+  "name_tr": "Byrnabas",
   "hidden_in_stash_tab": false
  },
  {
@@ -920,6 +990,7 @@
   "name_ko": "카디로의 책략",
   "name_th": "Cadiro's Gambit",
   "name_zh": "卡迪羅的詭計",
+  "name_tr": "Cadiro'nun Oyunu",
   "hidden_in_stash_tab": false
  },
  {
@@ -933,6 +1004,7 @@
   "name_ko": "칼기라의 원호",
   "name_th": "Calgyra's Arc",
   "name_zh": "凱爾捷拉之弧",
+  "name_tr": "Calgyra'nın Yarım Çemberi",
   "hidden_in_stash_tab": false
  },
  {
@@ -946,6 +1018,7 @@
   "name_ko": "형제의 부름",
   "name_th": "Call of the Brotherhood",
   "name_zh": "意志呼喚",
+  "name_tr": "Kardeşlik Çağrısı",
   "hidden_in_stash_tab": false
  },
  {
@@ -959,6 +1032,7 @@
   "name_ko": "양초 제작자",
   "name_th": "Candlemaker",
   "name_zh": "製燭者",
+  "name_tr": "Mum Ustası",
   "hidden_in_stash_tab": false
  },
  {
@@ -972,6 +1046,7 @@
   "name_ko": "학살 심장",
   "name_th": "Carnage Heart",
   "name_zh": "屠戮之心",
+  "name_tr": "Katliam Kalbi",
   "hidden_in_stash_tab": false
  },
  {
@@ -985,6 +1060,7 @@
   "name_ko": "부패하는 부름",
   "name_th": "Carrion Call",
   "name_zh": "腐肉呼喚",
+  "name_tr": "Leş Borazanı",
   "hidden_in_stash_tab": false
  },
  {
@@ -998,6 +1074,7 @@
   "name_ko": "아홉 꼬리 고양이",
   "name_th": "Cat O' Nine Tails",
   "name_zh": "九尾貓",
+  "name_tr": "Dokuz Kamçılı Kırbaç",
   "hidden_in_stash_tab": false
  },
  {
@@ -1011,6 +1088,7 @@
   "name_ko": "사슬침",
   "name_th": "Chainsting",
   "name_zh": "鏈鎖之刺",
+  "name_tr": "Zinciriğne",
   "hidden_in_stash_tab": false
  },
  {
@@ -1024,6 +1102,7 @@
   "name_ko": "체르노보그의 기둥",
   "name_th": "Chernobog's Pillar",
   "name_zh": "五芒屏障",
+  "name_tr": "Chernobog'un Sütunu",
   "hidden_in_stash_tab": false
  },
  {
@@ -1037,6 +1116,7 @@
   "name_ko": "초버 차버",
   "name_th": "Chober Chaber",
   "name_zh": "忠誠之錘",
+  "name_tr": "Bam-Güm",
   "hidden_in_stash_tab": false
  },
  {
@@ -1050,6 +1130,7 @@
   "name_ko": "태풍의 합창",
   "name_th": "Choir of the Storm",
   "name_zh": "暴風之語",
+  "name_tr": "Fırtınanın Korosu",
   "hidden_in_stash_tab": false
  },
  {
@@ -1063,6 +1144,7 @@
   "name_ko": "맑은 하늘",
   "name_th": "Clear Skies",
   "name_zh": "蒼空",
+  "name_tr": "Açık Gökyüzü",
   "hidden_in_stash_tab": false
  },
  {
@@ -1076,6 +1158,7 @@
   "name_ko": "저항의 망토",
   "name_th": "Cloak of Defiance",
   "name_zh": "衛道之袍",
+  "name_tr": "İsyan Pelerini",
   "hidden_in_stash_tab": false
  },
  {
@@ -1089,6 +1172,7 @@
   "name_ko": "화염의 망토",
   "name_th": "Cloak of Flame",
   "name_zh": "烈炎之袍",
+  "name_tr": "Alevlerin Pelerini",
   "hidden_in_stash_tab": false
  },
  {
@@ -1102,6 +1186,7 @@
   "name_ko": "붉은색의 외투",
   "name_th": "Coat of Red",
   "name_zh": "腥紅外衣",
+  "name_tr": "Kızıl Kaftan",
   "hidden_in_stash_tab": false
  },
  {
@@ -1115,6 +1200,7 @@
   "name_ko": "무너지는 지평선",
   "name_th": "Collapsing Horizon",
   "name_zh": "崩塌的地平線",
+  "name_tr": "Çöken Ufuk",
   "hidden_in_stash_tab": false
  },
  {
@@ -1128,6 +1214,7 @@
   "name_ko": "목 죄이는 명령",
   "name_th": "Constricting Command",
   "name_zh": "限制之令",
+  "name_tr": "Boğucu Emir",
   "hidden_in_stash_tab": false
  },
  {
@@ -1141,6 +1228,7 @@
   "name_ko": "제어된 변형",
   "name_th": "Controlled Metamorphosis",
   "name_zh": "受控的蛻變",
+  "name_tr": "Kontrollü Metamorfoz",
   "hidden_in_stash_tab": false
  },
  {
@@ -1154,6 +1242,7 @@
   "name_ko": "코르나타움",
   "name_th": "Cornathaum",
   "name_zh": "科那索姆",
+  "name_tr": "Cornathaum",
   "hidden_in_stash_tab": false
  },
  {
@@ -1167,6 +1256,7 @@
   "name_ko": "붉은 태양의 광환",
   "name_th": "Corona of the Red Sun",
   "name_zh": "紅日之冕",
+  "name_tr": "Kızıl Güneşin Tacı",
   "hidden_in_stash_tab": false
  },
  {
@@ -1180,6 +1270,7 @@
   "name_ko": "시신걸음",
   "name_th": "Corpsewade",
   "name_zh": "屍骨之靴",
+  "name_tr": "Ölüler İçinden",
   "hidden_in_stash_tab": false
  },
  {
@@ -1193,6 +1284,7 @@
   "name_ko": "코스프리의 의지",
   "name_th": "Cospri's Will",
   "name_zh": "卡斯普里意志",
+  "name_tr": "Cospri'nin İradesi",
   "hidden_in_stash_tab": false
  },
  {
@@ -1206,6 +1298,7 @@
   "name_ko": "진홍의 예복",
   "name_th": "Couture of Crimson",
   "name_zh": "緋紅訂製服",
+  "name_tr": "Kırmızı Moda",
   "hidden_in_stash_tab": false
  },
  {
@@ -1219,6 +1312,7 @@
   "name_ko": "겁쟁이의 유물",
   "name_th": "Coward's Legacy",
   "name_zh": "懦夫的遺產",
+  "name_tr": "Korkağın Mirası",
   "hidden_in_stash_tab": false
  },
  {
@@ -1232,6 +1326,7 @@
   "name_ko": "살금박살",
   "name_th": "Cracklecreep",
   "name_zh": "裂紋怪客",
+  "name_tr": "Ani Çatırtı",
   "hidden_in_stash_tab": false
  },
  {
@@ -1245,6 +1340,7 @@
   "name_ko": "피의 요람",
   "name_th": "Cradle of Blood",
   "name_zh": "鮮血搖籃",
+  "name_tr": "Kan Beşiği",
   "hidden_in_stash_tab": false
  },
  {
@@ -1258,6 +1354,7 @@
   "name_ko": "아르듀라의 문양",
   "name_th": "Crest of Ardura",
   "name_zh": "阿杜拉之冠",
+  "name_tr": "Ardura Arması",
   "hidden_in_stash_tab": false
  },
  {
@@ -1271,6 +1368,7 @@
   "name_ko": "눈알 왕관",
   "name_th": "Crown of Eyes",
   "name_zh": "邪眼之冠",
+  "name_tr": "Göz Tacı",
   "hidden_in_stash_tab": false
  },
  {
@@ -1284,6 +1382,7 @@
   "name_ko": "가시 왕관",
   "name_th": "Crown of Thorns",
   "name_zh": "刺棘之冠",
+  "name_tr": "Diken Tacı",
   "hidden_in_stash_tab": false
  },
  {
@@ -1297,6 +1396,7 @@
   "name_ko": "창백한 왕의 왕관",
   "name_th": "Crown of the Pale King",
   "name_zh": "殞皇之冠",
+  "name_tr": "Solgun Kralın Tacı",
   "hidden_in_stash_tab": false
  },
  {
@@ -1310,6 +1410,7 @@
   "name_ko": "승리자의 왕관",
   "name_th": "Crown of the Victor",
   "name_zh": "勝者之冠",
+  "name_tr": "Galibin Tacı",
   "hidden_in_stash_tab": false
  },
  {
@@ -1323,6 +1424,7 @@
   "name_ko": "잔혹한 헤게모니",
   "name_th": "Cruel Hegemony",
   "name_zh": "殘暴霸權",
+  "name_tr": "Zalim Üstünlük",
   "hidden_in_stash_tab": false
  },
  {
@@ -1336,6 +1438,7 @@
   "name_ko": "저주난자",
   "name_th": "Cursecarver",
   "name_zh": "咒刻者",
+  "name_tr": "Lanetyontan",
   "hidden_in_stash_tab": false
  },
  {
@@ -1349,6 +1452,7 @@
   "name_ko": "다이바타의 바람",
   "name_th": "Daevata's Wind",
   "name_zh": "德瓦塔之風",
+  "name_tr": "Daevata'nın Rüzgârı",
   "hidden_in_stash_tab": false
  },
  {
@@ -1362,6 +1466,7 @@
   "name_ko": "다레소의 저항",
   "name_th": "Daresso's Defiance",
   "name_zh": "德瑞索的衛衣",
+  "name_tr": "Daresso'nun Direnişi",
   "hidden_in_stash_tab": false
  },
  {
@@ -1375,6 +1480,7 @@
   "name_ko": "어둠에 대한 경외",
   "name_th": "Darkness Enthroned",
   "name_zh": "夜惡降臨",
+  "name_tr": "Taht-ı Karanlık",
   "hidden_in_stash_tab": false
  },
  {
@@ -1388,6 +1494,7 @@
   "name_ko": "어두운 빛의 궤적",
   "name_th": "Darkray Vectors",
   "name_zh": "暗雷",
+  "name_tr": "Karanlık Rotası",
   "hidden_in_stash_tab": false
  },
  {
@@ -1401,6 +1508,7 @@
   "name_ko": "또렷하게 들려오는 죽음",
   "name_th": "Death Articulated",
   "name_zh": "死亡之聲",
+  "name_tr": "Dile Gelen Ölüm",
   "hidden_in_stash_tab": false
  },
  {
@@ -1414,6 +1522,7 @@
   "name_ko": "죽음의 재촉",
   "name_th": "Death Rush",
   "name_zh": "亡者呼喚",
+  "name_tr": "Tez Ölüm",
   "hidden_in_stash_tab": false
  },
  {
@@ -1427,6 +1536,7 @@
   "name_ko": "죽음의 손길",
   "name_th": "Death's Hand",
   "name_zh": "死神之手",
+  "name_tr": "Ölümün Eli",
   "hidden_in_stash_tab": false
  },
  {
@@ -1440,6 +1550,7 @@
   "name_ko": "죽음의 하프",
   "name_th": "Death's Harp",
   "name_zh": "冥使之琴",
+  "name_tr": "Ölümün Harpı",
   "hidden_in_stash_tab": false
  },
  {
@@ -1453,6 +1564,7 @@
   "name_ko": "죽음의 일격",
   "name_th": "Deathblow",
   "name_zh": "致命一擊",
+  "name_tr": "Ölüm Yumruğu",
   "hidden_in_stash_tab": false
  },
  {
@@ -1466,6 +1578,7 @@
   "name_ko": "단말마의 숨소리",
   "name_th": "Deathrattle",
   "name_zh": "死亡之聲",
+  "name_tr": "Son Hırıltı",
   "hidden_in_stash_tab": false
  },
  {
@@ -1479,6 +1592,7 @@
   "name_ko": "예민함의 법령",
   "name_th": "Decree of Acuity",
   "name_zh": "敏銳敕令",
+  "name_tr": "Feraset Fermanı",
   "hidden_in_stash_tab": false
  },
  {
@@ -1492,6 +1606,7 @@
   "name_ko": "비행의 법령",
   "name_th": "Decree of Flight",
   "name_zh": "翔天敕令",
+  "name_tr": "Uçuş Fermanı",
   "hidden_in_stash_tab": false
  },
  {
@@ -1505,6 +1620,7 @@
   "name_ko": "충성의 법령",
   "name_th": "Decree of Loyalty",
   "name_zh": "忠誠敕令",
+  "name_tr": "Sadakat Fermanı",
   "hidden_in_stash_tab": false
  },
  {
@@ -1518,6 +1634,7 @@
   "name_ko": "운명의 저항",
   "name_th": "Defiance of Destiny",
   "name_zh": "拒絕命運",
+  "name_tr": "Kaderin Başkaldırısı",
   "hidden_in_stash_tab": false
  },
  {
@@ -1531,6 +1648,7 @@
   "name_ko": "죽음의 종",
   "name_th": "Deidbell",
   "name_zh": "喪鐘",
+  "name_tr": "Ölüm Çanı",
   "hidden_in_stash_tab": false
  },
  {
@@ -1544,6 +1662,7 @@
   "name_ko": "반신의 미덕",
   "name_th": "Demigod's Virtue",
   "name_zh": "半神的美德",
+  "name_tr": "Yarıtanrının Erdemi",
   "hidden_in_stash_tab": false
  },
  {
@@ -1557,6 +1676,7 @@
   "name_ko": "악마 봉합자",
   "name_th": "Demon Stitcher",
   "name_zh": "縫魔",
+  "name_tr": "İblis Dikişçi",
   "hidden_in_stash_tab": false
  },
  {
@@ -1570,6 +1690,7 @@
   "name_ko": "다이오나데어",
   "name_th": "Dionadair",
   "name_zh": "捍衛者",
+  "name_tr": "Müdafi",
   "hidden_in_stash_tab": false
  },
  {
@@ -1583,6 +1704,7 @@
   "name_ko": "도이드리의 파멸",
   "name_th": "Doedre's Damning",
   "name_zh": "德瑞的魔具",
+  "name_tr": "Doedre'nin Laneti",
   "hidden_in_stash_tab": false
  },
  {
@@ -1596,6 +1718,7 @@
   "name_ko": "도이드리의 임기",
   "name_th": "Doedre's Tenure",
   "name_zh": "德瑞的精神手套",
+  "name_tr": "Doedre'nin Vazifesi",
   "hidden_in_stash_tab": false
  },
  {
@@ -1609,6 +1732,7 @@
   "name_ko": "죽음의 깃",
   "name_th": "Doomfletch",
   "name_zh": "滅世",
+  "name_tr": "Ölümtüyü",
   "hidden_in_stash_tab": false
  },
  {
@@ -1622,6 +1746,7 @@
   "name_ko": "멸망문",
   "name_th": "Doomgate",
   "name_zh": "末日之門",
+  "name_tr": "Mahşer Kapısı",
   "hidden_in_stash_tab": false
  },
  {
@@ -1635,6 +1760,7 @@
   "name_ko": "도리아니의 프로토타입",
   "name_th": "Doryani's Prototype",
   "name_zh": "多里亞尼之型",
+  "name_tr": "Doryani'nin Prototipi",
   "hidden_in_stash_tab": false
  },
  {
@@ -1648,6 +1774,7 @@
   "name_ko": "이중 시각",
   "name_th": "Double Vision",
   "name_zh": "雙重視界",
+  "name_tr": "İkiz Görü",
   "hidden_in_stash_tab": false
  },
  {
@@ -1661,6 +1788,7 @@
   "name_ko": "공포주먹",
   "name_th": "Dreadfist",
   "name_zh": "驚懼之拳",
+  "name_tr": "Dehşetyumruk",
   "hidden_in_stash_tab": false
  },
  {
@@ -1674,6 +1802,7 @@
   "name_ko": "불안의 포효",
   "name_th": "Dreadroar",
   "name_zh": "懼吼",
+  "name_tr": "Dehşet Kükremesi",
   "hidden_in_stash_tab": false
  },
  {
@@ -1687,6 +1816,7 @@
   "name_ko": "꿈의 조각",
   "name_th": "Dream Fragments",
   "name_zh": "夢語之痕",
+  "name_tr": "Rüya Kırıntıları",
   "hidden_in_stash_tab": false
  },
  {
@@ -1700,6 +1830,7 @@
   "name_ko": "몽상가의 축도",
   "name_th": "Dreamer's Benediction",
   "name_zh": "幻夢者之賜福",
+  "name_tr": "Hayalperest'in Kutsaması",
   "hidden_in_stash_tab": false
  },
  {
@@ -1713,6 +1844,7 @@
   "name_ko": "치명적 송곳",
   "name_th": "Drillneck",
   "name_zh": "穿心",
+  "name_tr": "Yakadelen",
   "hidden_in_stash_tab": false
  },
  {
@@ -1726,6 +1858,7 @@
   "name_ko": "이중성",
   "name_th": "Duality",
   "name_zh": "二元性",
+  "name_tr": "İkilik",
   "hidden_in_stash_tab": false
  },
  {
@@ -1739,6 +1872,7 @@
   "name_ko": "둥켈할트",
   "name_th": "Dunkelhalt",
   "name_zh": "唐克哈特",
+  "name_tr": "Karanlık Aynası",
   "hidden_in_stash_tab": false
  },
  {
@@ -1752,6 +1886,7 @@
   "name_ko": "황혼의 불침번",
   "name_th": "Dusk Vigil",
   "name_zh": "暗暮守夜",
+  "name_tr": "Gün Batımı Nöbeti",
   "hidden_in_stash_tab": false
  },
  {
@@ -1765,6 +1900,7 @@
   "name_ko": "황혼의 황폐",
   "name_th": "Duskblight",
   "name_zh": "日落破滅",
+  "name_tr": "Alacakaranlık İlleti",
   "hidden_in_stash_tab": false
  },
  {
@@ -1778,6 +1914,7 @@
   "name_ko": "황혼꽃",
   "name_th": "Dustbloom",
   "name_zh": "塵土之花",
+  "name_tr": "Tozçiçek",
   "hidden_in_stash_tab": false
  },
  {
@@ -1791,6 +1928,7 @@
   "name_ko": "대지결속",
   "name_th": "Earthbound",
   "name_zh": "地縛者",
+  "name_tr": "Toprakbağlı",
   "hidden_in_stash_tab": false
  },
  {
@@ -1804,6 +1942,7 @@
   "name_ko": "칼란드라의 메아리",
   "name_th": "Echo of Kalandra",
   "name_zh": "卡蘭德的迴響",
+  "name_tr": "Kalandra'nın Yankısı",
   "hidden_in_stash_tab": false
  },
  {
@@ -1817,6 +1956,7 @@
   "name_ko": "합류의 칼날",
   "name_th": "Edge of Confluence",
   "name_zh": "匯流之刃",
+  "name_tr": "Birleşimin Kıyısı",
   "hidden_in_stash_tab": false
  },
  {
@@ -1830,6 +1970,7 @@
   "name_ko": "에디른의 엄니",
   "name_th": "Edyrn's Tusks",
   "name_zh": "埃狄恩的曲牙",
+  "name_tr": "Edyrn'in Dişleri",
   "hidden_in_stash_tab": false
  },
  {
@@ -1843,6 +1984,7 @@
   "name_ko": "잔혹성의 인형",
   "name_th": "Effigy of Cruelty",
   "name_zh": "殘酷塑像",
+  "name_tr": "Zulüm Kuklası",
   "hidden_in_stash_tab": false
  },
  {
@@ -1856,6 +1998,7 @@
   "name_ko": "원소포식",
   "name_th": "Elevore",
   "name_zh": "愛勒弗",
+  "name_tr": "Elementobur",
   "hidden_in_stash_tab": false
  },
  {
@@ -1869,6 +2012,7 @@
   "name_ko": "극락",
   "name_th": "Elysium",
   "name_zh": "至福樂土",
+  "name_tr": "Cennetvari",
   "hidden_in_stash_tab": false
  },
  {
@@ -1882,6 +2026,7 @@
   "name_ko": "제국의 손아귀",
   "name_th": "Empire's Grasp",
   "name_zh": "帝國之掌",
+  "name_tr": "İmparatorun Kavrayışı",
   "hidden_in_stash_tab": false
  },
  {
@@ -1895,6 +2040,7 @@
   "name_ko": "에네준의 돌진",
   "name_th": "Enezun's Charge",
   "name_zh": "艾尼尊的衝鋒",
+  "name_tr": "Enezun'un Hücumu",
   "hidden_in_stash_tab": false
  },
  {
@@ -1908,6 +2054,7 @@
   "name_ko": "감싸 안는 여명",
   "name_th": "Enfolding Dawn",
   "name_zh": "晨曦之擁",
+  "name_tr": "Saran Şafak",
   "hidden_in_stash_tab": false
  },
  {
@@ -1921,6 +2068,7 @@
   "name_ko": "에리안의 수선",
   "name_th": "Erian's Cobble",
   "name_zh": "埃里安的鵝卵石",
+  "name_tr": "Erian'ın Yaması",
   "hidden_in_stash_tab": false
  },
  {
@@ -1934,6 +2082,7 @@
   "name_ko": "에르빅의 지팡이",
   "name_th": "Ervig's Cane",
   "name_zh": "厄維格之杖",
+  "name_tr": "Ervig'in Bastonu",
   "hidden_in_stash_tab": false
  },
  {
@@ -1947,6 +2096,7 @@
   "name_ko": "에슈테라의 길",
   "name_th": "Eshtera's Path",
   "name_zh": "艾許特拉之路",
+  "name_tr": "Eshtera'nın Yolu",
   "hidden_in_stash_tab": false
  },
  {
@@ -1960,6 +2110,7 @@
   "name_ko": "피의 정수",
   "name_th": "Essentia Sanguis",
   "name_zh": "精華收割器",
+  "name_tr": "Kan Özü",
   "hidden_in_stash_tab": false
  },
  {
@@ -1973,6 +2124,7 @@
   "name_ko": "해거름 꽃잎",
   "name_th": "Eventide Petals",
   "name_zh": "暮色瓣落",
+  "name_tr": "Akşam Yaprakları",
   "hidden_in_stash_tab": false
  },
  {
@@ -1986,6 +2138,7 @@
   "name_ko": "거머쥐는 손아귀의 반지",
   "name_th": "Evergrasping Ring",
   "name_zh": "永恆之握戒指",
+  "name_tr": "Sonsuz Kavrayış Yüzüğü",
   "hidden_in_stash_tab": false
  },
  {
@@ -1999,6 +2152,7 @@
   "name_ko": "차율라의 눈",
   "name_th": "Eye of Chayula",
   "name_zh": "夏烏拉之眼",
+  "name_tr": "Chayula'nın Gözü",
   "hidden_in_stash_tab": false
  },
  {
@@ -2012,6 +2166,7 @@
   "name_ko": "룬 아버지의 눈",
   "name_th": "Eyes of the Runefather",
   "name_zh": "符文之父的視界",
+  "name_tr": "Rünatasının Gözü",
   "hidden_in_stash_tab": false
  },
  {
@@ -2025,6 +2180,7 @@
   "name_ko": "에조미어의 면갑",
   "name_th": "Ezomyte Peak",
   "name_zh": "艾茲麥的榮光",
+  "name_tr": "Ezomit Zirvesi",
   "hidden_in_stash_tab": false
  },
  {
@@ -2038,6 +2194,7 @@
   "name_ko": "페이스브레이커",
   "name_th": "Facebreaker",
   "name_zh": "毀面者",
+  "name_tr": "Çehrekıran",
   "hidden_in_stash_tab": false
  },
  {
@@ -2051,6 +2208,7 @@
   "name_ko": "페어그레이브즈의 저주",
   "name_th": "Fairgraves' Curse",
   "name_zh": "費爾的詛咒",
+  "name_tr": "Gairgraves'in Laneti",
   "hidden_in_stash_tab": false
  },
  {
@@ -2064,6 +2222,7 @@
   "name_ko": "깃털 달린 요새",
   "name_th": "Feathered Fortress",
   "name_zh": "羽毛堡壘",
+  "name_tr": "Kanatlı Kale",
   "hidden_in_stash_tab": false
  },
  {
@@ -2077,6 +2236,7 @@
   "name_ko": "지옥비행",
   "name_th": "Fellflight",
   "name_zh": "邪掠",
+  "name_tr": "Karauçuş",
   "hidden_in_stash_tab": false
  },
  {
@@ -2090,6 +2250,7 @@
   "name_ko": "피델리오",
   "name_th": "Fidelio",
   "name_zh": "費德里歐",
+  "name_tr": "Fidelio",
   "hidden_in_stash_tab": false
  },
  {
@@ -2103,6 +2264,7 @@
   "name_ko": "화염꽃",
   "name_th": "Fireflower",
   "name_zh": "火焰之花",
+  "name_tr": "Ateşçiçek",
   "hidden_in_stash_tab": false
  },
  {
@@ -2116,6 +2278,7 @@
   "name_ko": "익스의 집착",
   "name_th": "Fixation of Yix",
   "name_zh": "伊克斯的依戀",
+  "name_tr": "Yix'in Saplantısı",
   "hidden_in_stash_tab": false
  },
  {
@@ -2129,6 +2292,7 @@
   "name_ko": "살점 도가니",
   "name_th": "Flesh Crucible",
   "name_zh": "血肉坩堝",
+  "name_tr": "Et Testi",
   "hidden_in_stash_tab": false
  },
  {
@@ -2142,6 +2306,7 @@
   "name_ko": "힘의 샘",
   "name_th": "Font of Power",
   "name_zh": "力量水晶塔",
+  "name_tr": "Güç Pınarı",
   "hidden_in_stash_tab": false
  },
  {
@@ -2155,6 +2320,7 @@
   "name_ko": "유토피아를 위해",
   "name_th": "For Utopia",
   "name_zh": "為了烏托邦",
+  "name_tr": "Ütopya İçin",
   "hidden_in_stash_tab": false
  },
  {
@@ -2168,6 +2334,7 @@
   "name_ko": "금단의 응시",
   "name_th": "Forbidden Gaze",
   "name_zh": "禁忌凝視",
+  "name_tr": "Yasak Bakış",
   "hidden_in_stash_tab": true
  },
  {
@@ -2181,6 +2348,7 @@
   "name_ko": "시간에 잊힌 존재",
   "name_th": "Forgotten By Time",
   "name_zh": "時間之遺",
+  "name_tr": "Zamanla Unutulmuş",
   "hidden_in_stash_tab": false
  },
  {
@@ -2194,6 +2362,7 @@
   "name_ko": "잊혀진 간수",
   "name_th": "Forgotten Warden",
   "name_zh": "遺忘看守",
+  "name_tr": "Unutulmuş Gardiyan",
   "hidden_in_stash_tab": false
  },
  {
@@ -2207,6 +2376,7 @@
   "name_ko": "버림받은 팔찌",
   "name_th": "Forsaken Bangle",
   "name_zh": "遺落的手鐲",
+  "name_tr": "Terk Edilmiş Bilezik",
   "hidden_in_stash_tab": false
  },
  {
@@ -2220,6 +2390,7 @@
   "name_ko": "여우 그림자",
   "name_th": "Foxshade",
   "name_zh": "狐毛鎧",
+  "name_tr": "Tilki Kılığı",
   "hidden_in_stash_tab": false
  },
  {
@@ -2233,6 +2404,7 @@
   "name_ko": "신념의 자유",
   "name_th": "Freedom of Faith",
   "name_zh": "信仰的自由",
+  "name_tr": "İnanç Özgürlüğü",
   "hidden_in_stash_tab": false
  },
  {
@@ -2246,6 +2418,7 @@
   "name_ko": "허무의 산물",
   "name_th": "From Nothing",
   "name_zh": "從無到有",
+  "name_tr": "Yokluktan",
   "hidden_in_stash_tab": false
  },
  {
@@ -2259,6 +2432,7 @@
   "name_ko": "서리 숨결",
   "name_th": "Frostbreath",
   "name_zh": "霜息",
+  "name_tr": "Kış Nefesi",
   "hidden_in_stash_tab": false
  },
  {
@@ -2272,6 +2446,7 @@
   "name_ko": "왕의 광분",
   "name_th": "Fury of the King",
   "name_zh": "帝王之怒",
+  "name_tr": "Hükümdarın Öfkesi",
   "hidden_in_stash_tab": false
  },
  {
@@ -2285,6 +2460,7 @@
   "name_ko": "도박질주",
   "name_th": "Gamblesprint",
   "name_zh": "豪賭",
+  "name_tr": "Talih Koşusu",
   "hidden_in_stash_tab": false
  },
  {
@@ -2298,6 +2474,7 @@
   "name_ko": "관문파괴자",
   "name_th": "Gatecrasher",
   "name_zh": "破門者",
+  "name_tr": "Davetsiz Misafir",
   "hidden_in_stash_tab": false
  },
  {
@@ -2311,6 +2488,7 @@
   "name_ko": "조프리의 성역",
   "name_th": "Geofri's Sanctuary",
   "name_zh": "吉爾菲的聖殿",
+  "name_tr": "Geofri'nin Mabedi",
   "hidden_in_stash_tab": false
  },
  {
@@ -2324,6 +2502,7 @@
   "name_ko": "유령의 행진",
   "name_th": "Ghostmarch",
   "name_zh": "鬼行",
+  "name_tr": "Ruh Yürüyüşü",
   "hidden_in_stash_tab": false
  },
  {
@@ -2337,6 +2516,7 @@
   "name_ko": "유령의 몸서리",
   "name_th": "Ghostwrithe",
   "name_zh": "鬧鬼",
+  "name_tr": "Ruhsarmalı",
   "hidden_in_stash_tab": false
  },
  {
@@ -2350,6 +2530,7 @@
   "name_ko": "하늘에서 내려준 선물",
   "name_th": "Gifts from Above",
   "name_zh": "神賜",
+  "name_tr": "Bereket",
   "hidden_in_stash_tab": false
  },
  {
@@ -2363,6 +2544,7 @@
   "name_ko": "혼돈의 섬광",
   "name_th": "Glimpse of Chaos",
   "name_zh": "混沌一瞥",
+  "name_tr": "Kaosun Gölgesi",
   "hidden_in_stash_tab": false
  },
  {
@@ -2376,6 +2558,7 @@
   "name_ko": "석양법복",
   "name_th": "Gloamgown",
   "name_zh": "暮光長袍",
+  "name_tr": "Tan Elbisesi",
   "hidden_in_stash_tab": false
  },
  {
@@ -2389,6 +2572,7 @@
   "name_ko": "순흑체",
   "name_th": "Gloomform",
   "name_zh": "幽暗之衣",
+  "name_tr": "Kasvetdoğumlu",
   "hidden_in_stash_tab": false
  },
  {
@@ -2402,6 +2586,7 @@
   "name_ko": "빛무리",
   "name_th": "Glowswarm",
   "name_zh": "發光蟲群",
+  "name_tr": "Işık Sürüsü",
   "hidden_in_stash_tab": false
  },
  {
@@ -2415,6 +2600,7 @@
   "name_ko": "금테",
   "name_th": "Goldrim",
   "name_zh": "金縷帽",
+  "name_tr": "Yaldızlı Kenar",
   "hidden_in_stash_tab": false
  },
  {
@@ -2428,6 +2614,7 @@
   "name_ko": "선혈의 요대",
   "name_th": "Goregirdle",
   "name_zh": "血肉束腰",
+  "name_tr": "Kankorse",
   "hidden_in_stash_tab": false
  },
  {
@@ -2441,6 +2628,7 @@
   "name_ko": "장대한 파장",
   "name_th": "Grand Spectrum",
   "name_zh": "巨光譜",
+  "name_tr": "Büyük Spektrum",
   "hidden_in_stash_tab": false
  },
  {
@@ -2454,6 +2642,7 @@
   "name_ko": "장대한 파장",
   "name_th": "Grand Spectrum",
   "name_zh": "巨光譜",
+  "name_tr": "Büyük Spektrum",
   "hidden_in_stash_tab": false
  },
  {
@@ -2467,6 +2656,7 @@
   "name_ko": "장대한 파장",
   "name_th": "Grand Spectrum",
   "name_zh": "巨光譜",
+  "name_tr": "Büyük Spektrum",
   "hidden_in_stash_tab": false
  },
  {
@@ -2480,6 +2670,7 @@
   "name_ko": "불사의 손아귀",
   "name_th": "Grasp of Undeath",
   "name_zh": "不死之握",
+  "name_tr": "Güçsüzleştirme Değneği",
   "hidden_in_stash_tab": false
  },
  {
@@ -2493,6 +2684,7 @@
   "name_ko": "무덤의 속박",
   "name_th": "Gravebind",
   "name_zh": "幽墓束縛",
+  "name_tr": "Mezarbağı",
   "hidden_in_stash_tab": false
  },
  {
@@ -2506,6 +2698,7 @@
   "name_ko": "무덤회전 종",
   "name_th": "Graveturn Bell",
   "name_zh": "喚墓之鐘",
+  "name_tr": "Mezar Dönüşü Çanı",
   "hidden_in_stash_tab": false
  },
  {
@@ -2519,6 +2712,7 @@
   "name_ko": "탐욕의 포옹",
   "name_th": "Greed's Embrace",
   "name_zh": "貪婪之擁",
+  "name_tr": "Tamahkârlık Kucaklayışı",
   "hidden_in_stash_tab": false
  },
  {
@@ -2532,6 +2726,7 @@
   "name_ko": "초록엄니",
   "name_th": "Greentusk",
   "name_zh": "綠獠牙",
+  "name_tr": "Yeşildiş",
   "hidden_in_stash_tab": false
  },
  {
@@ -2545,6 +2740,7 @@
   "name_ko": "회색작품",
   "name_th": "Greymake",
   "name_zh": "灰製",
+  "name_tr": "Külçehre",
   "hidden_in_stash_tab": false
  },
  {
@@ -2558,6 +2754,7 @@
   "name_ko": "쿨레막의 손아귀",
   "name_th": "Grip of Kulemak",
   "name_zh": "骷髏馬克的掌握",
+  "name_tr": "Kulemak'ın Kontrolü",
   "hidden_in_stash_tab": false
  },
  {
@@ -2571,6 +2768,7 @@
   "name_ko": "쿨레막의 손아귀",
   "name_th": "Grip of Kulemak",
   "name_zh": "骷髏馬克的掌握",
+  "name_tr": "Kulemak'ın Kontrolü",
   "hidden_in_stash_tab": false
  },
  {
@@ -2584,6 +2782,7 @@
   "name_ko": "쿨레막의 손아귀",
   "name_th": "Grip of Kulemak",
   "name_zh": "骷髏馬克的掌握",
+  "name_tr": "Kulemak'ın Kontrolü",
   "hidden_in_stash_tab": false
  },
  {
@@ -2597,6 +2796,7 @@
   "name_ko": "쿨레막의 손아귀",
   "name_th": "Grip of Kulemak",
   "name_zh": "骷髏馬克的掌握",
+  "name_tr": "Kulemak'ın Kontrolü",
   "hidden_in_stash_tab": false
  },
  {
@@ -2610,6 +2810,7 @@
   "name_ko": "쿨레막의 손아귀",
   "name_th": "Grip of Kulemak",
   "name_zh": "骷髏馬克的掌握",
+  "name_tr": "Kulemak'ın Kontrolü",
   "hidden_in_stash_tab": false
  },
  {
@@ -2623,6 +2824,7 @@
   "name_ko": "겨울의 손아귀",
   "name_th": "Grip of Winter",
   "name_zh": "凜冬之握",
+  "name_tr": "Kışın Kavrayışı",
   "hidden_in_stash_tab": false
  },
  {
@@ -2636,6 +2838,7 @@
   "name_ko": "인도하는 손바닥",
   "name_th": "Guiding Palm",
   "name_zh": "引導之掌",
+  "name_tr": "Kılavuz Avuç",
   "hidden_in_stash_tab": false
  },
  {
@@ -2649,6 +2852,7 @@
   "name_ko": "인도하는 손바닥",
   "name_th": "Guiding Palm",
   "name_zh": "引導之掌",
+  "name_tr": "Kılavuz Avuç",
   "hidden_in_stash_tab": true
  },
  {
@@ -2662,6 +2866,7 @@
   "name_ko": "인도하는 손바닥",
   "name_th": "Guiding Palm",
   "name_zh": "引導之掌",
+  "name_tr": "Kılavuz Avuç",
   "hidden_in_stash_tab": true
  },
  {
@@ -2675,6 +2880,7 @@
   "name_ko": "눈의 인도하는 손바닥",
   "name_th": "Guiding Palm of the Eye",
   "name_zh": "引導之掌：眼",
+  "name_tr": "Gözün Yolgösteren Avucu",
   "hidden_in_stash_tab": false
  },
  {
@@ -2688,6 +2894,7 @@
   "name_ko": "심장의 인도하는 손바닥",
   "name_th": "Guiding Palm of the Heart",
   "name_zh": "引導之掌：心",
+  "name_tr": "Kalbin Yolgösteren Avucu",
   "hidden_in_stash_tab": false
  },
  {
@@ -2701,6 +2908,7 @@
   "name_ko": "정신의 인도하는 손바닥",
   "name_th": "Guiding Palm of the Mind",
   "name_zh": "引導之掌：靈",
+  "name_tr": "Zihnin Yolgösteren Avucu",
   "hidden_in_stash_tab": false
  },
  {
@@ -2714,6 +2922,7 @@
   "name_ko": "검은 눈물의 손",
   "name_th": "Hand of Weeping Black",
   "name_zh": "潸黯之手",
+  "name_tr": "Hand of Weeping Black",
   "hidden_in_stash_tab": false
  },
  {
@@ -2727,6 +2936,7 @@
   "name_ko": "지혜와 행동의 손아귀",
   "name_th": "Hand of Wisdom and Action",
   "name_zh": "智行之手",
+  "name_tr": "Hikmet ve Eylemin Eli",
   "hidden_in_stash_tab": false
  },
  {
@@ -2740,6 +2950,7 @@
   "name_ko": "증오의 탄생",
   "name_th": "Hateforge",
   "name_zh": "怨恨鍛造",
+  "name_tr": "Kin Ocağı",
   "hidden_in_stash_tab": false
  },
  {
@@ -2753,6 +2964,7 @@
   "name_ko": "헤드헌터",
   "name_th": "Headhunter",
   "name_zh": "獵首",
+  "name_tr": "Kelle Avcısı",
   "hidden_in_stash_tab": false
  },
  {
@@ -2766,6 +2978,7 @@
   "name_ko": "우물의 심장",
   "name_th": "Heart of the Well",
   "name_zh": "水井之心",
+  "name_tr": "Kuyunun Kalbi",
   "hidden_in_stash_tab": false
  },
  {
@@ -2779,6 +2992,7 @@
   "name_ko": "마음에 묶인 고리",
   "name_th": "Heartbound Loop",
   "name_zh": "結魂之環",
+  "name_tr": "Kalpbağı Yüzüğü",
   "hidden_in_stash_tab": false
  },
  {
@@ -2792,6 +3006,7 @@
   "name_ko": "열기와 오한",
   "name_th": "Heatshiver",
   "name_zh": "寒焰",
+  "name_tr": "Korayaz",
   "hidden_in_stash_tab": false
  },
  {
@@ -2805,6 +3020,7 @@
   "name_ko": "영웅적인 비극",
   "name_th": "Heroic Tragedy",
   "name_zh": "英雄悲劇",
+  "name_tr": "Kahramanca Facia",
   "hidden_in_stash_tab": false
  },
  {
@@ -2818,6 +3034,7 @@
   "name_ko": "고통의 검",
   "name_th": "Hiltless",
   "name_zh": "長卷",
+  "name_tr": "Kabzasız",
   "hidden_in_stash_tab": false
  },
  {
@@ -2831,6 +3048,7 @@
   "name_ko": "히네코라의 통찰력",
   "name_th": "Hinekora's Sight",
   "name_zh": "悉妮蔻拉之眼",
+  "name_tr": "Hinekora'nın Gözü",
   "hidden_in_stash_tab": false
  },
  {
@@ -2844,6 +3062,7 @@
   "name_ko": "히네코라의 의지",
   "name_th": "Hinekora's Will",
   "name_zh": "悉妮蔻拉之志",
+  "name_tr": "Hinekora'nın İradesi",
   "hidden_in_stash_tab": false
  },
  {
@@ -2857,6 +3076,7 @@
   "name_ko": "돼지사냥",
   "name_th": "Hoghunt",
   "name_zh": "獵豬",
+  "name_tr": "Domuz Avı",
   "hidden_in_stash_tab": false
  },
  {
@@ -2870,6 +3090,7 @@
   "name_ko": "브린덴의 뿔",
   "name_th": "Horns of Brynden",
   "name_zh": "賓登之角",
+  "name_tr": "Brynden'in Boynuzları",
   "hidden_in_stash_tab": false
  },
  {
@@ -2883,6 +3104,7 @@
   "name_ko": "경악의 비행",
   "name_th": "Horror's Flight",
   "name_zh": "驚懼飛掠",
+  "name_tr": "Dehşet Uçuşu",
   "hidden_in_stash_tab": false
  },
  {
@@ -2896,6 +3118,7 @@
   "name_ko": "흐림노르의 찬가",
   "name_th": "Hrimnor's Hymn",
   "name_zh": "雷姆諾的奪命樂具",
+  "name_tr": "Hrimnor'un İlahisi",
   "hidden_in_stash_tab": false
  },
  {
@@ -2909,6 +3132,7 @@
   "name_ko": "하이리의 노여움",
   "name_th": "Hyrri's Ire",
   "name_zh": "西里的戰衣",
+  "name_tr": "Hyrri'nin Gazabı",
   "hidden_in_stash_tab": false
  },
  {
@@ -2922,6 +3146,7 @@
   "name_ko": "히세그의 발톱",
   "name_th": "Hysseg's Claw",
   "name_zh": "希塞格之爪",
+  "name_tr": "Hysseg'in Pençesi",
   "hidden_in_stash_tab": false
  },
  {
@@ -2935,6 +3160,7 @@
   "name_ko": "얼음송곳니의 위력",
   "name_th": "Icefang Orbit",
   "name_zh": "冰風軌跡",
+  "name_tr": "Buzdiş Heyeti",
   "hidden_in_stash_tab": false
  },
  {
@@ -2948,6 +3174,7 @@
   "name_ko": "얼음 묘지",
   "name_th": "Icetomb",
   "name_zh": "冰息",
+  "name_tr": "Buzlahit",
   "hidden_in_stash_tab": false
  },
  {
@@ -2961,6 +3188,7 @@
   "name_ko": "게으른 손",
   "name_th": "Idle Hands",
   "name_zh": "遊手好閒",
+  "name_tr": "Başıboş Eller",
   "hidden_in_stash_tab": false
  },
  {
@@ -2974,6 +3202,7 @@
   "name_ko": "울던의 우상",
   "name_th": "Idol of Uldurn",
   "name_zh": "奧敦塑像",
+  "name_tr": "Uldurn'un İdolü",
   "hidden_in_stash_tab": false
  },
  {
@@ -2987,6 +3216,7 @@
   "name_ko": "이그니페리스",
   "name_th": "Igniferis",
   "name_zh": "烈焰之擊",
+  "name_tr": "Ateş Püskürten",
   "hidden_in_stash_tab": false
  },
  {
@@ -3000,6 +3230,7 @@
   "name_ko": "완전무결한 준수",
   "name_th": "Immaculate Adherence",
   "name_zh": "完美契合",
+  "name_tr": "Kusursuz Sadakat",
   "hidden_in_stash_tab": false
  },
  {
@@ -3013,6 +3244,7 @@
   "name_ko": "인디곤",
   "name_th": "Indigon",
   "name_zh": "地印之環",
+  "name_tr": "Indigon",
   "hidden_in_stash_tab": false
  },
  {
@@ -3026,6 +3258,7 @@
   "name_ko": "기발함",
   "name_th": "Ingenuity",
   "name_zh": "獨創",
+  "name_tr": "Marifet",
   "hidden_in_stash_tab": false
  },
  {
@@ -3039,6 +3272,7 @@
   "name_ko": "인즈머스",
   "name_th": "Innsmouth",
   "name_zh": "印斯茅斯",
+  "name_tr": "Karanlığın Ağzı",
   "hidden_in_stash_tab": false
  },
  {
@@ -3052,6 +3286,7 @@
   "name_ko": "철결속",
   "name_th": "Ironbound",
   "name_zh": "鐵縛者",
+  "name_tr": "Demirbağlı",
   "hidden_in_stash_tab": false
  },
  {
@@ -3065,6 +3300,7 @@
   "name_ko": "철손아귀",
   "name_th": "Irongrasp",
   "name_zh": "鐵握",
+  "name_tr": "Demir Kavrayış",
   "hidden_in_stash_tab": false
  },
  {
@@ -3078,6 +3314,7 @@
   "name_ko": "철의 질주",
   "name_th": "Ironride",
   "name_zh": "鐵騎",
+  "name_tr": "Demir Atlı",
   "hidden_in_stash_tab": false
  },
  {
@@ -3091,6 +3328,7 @@
   "name_ko": "야릉그레이프",
   "name_th": "Jarngreipr",
   "name_zh": "雅恩格利佩爾",
+  "name_tr": "Jarngreipr",
   "hidden_in_stash_tab": false
  },
  {
@@ -3104,6 +3342,7 @@
   "name_ko": "칼란드라의 손길",
   "name_th": "Kalandra's Touch",
   "name_zh": "卡蘭德之觸",
+  "name_tr": "Kalandra'nın Dokunuşu",
   "hidden_in_stash_tab": false
  },
  {
@@ -3117,6 +3356,7 @@
   "name_ko": "붙잡은 냉기",
   "name_th": "Kaltenhalt",
   "name_zh": "冰霜之鏡",
+  "name_tr": "Soğuk Aynası",
   "hidden_in_stash_tab": false
  },
  {
@@ -3130,6 +3370,7 @@
   "name_ko": "카옴의 심장",
   "name_th": "Kaom's Heart",
   "name_zh": "岡姆的壯志",
+  "name_tr": "Kaom'un Kalbi",
   "hidden_in_stash_tab": false
  },
  {
@@ -3143,6 +3384,7 @@
   "name_ko": "카옴의 근본",
   "name_th": "Kaom's Roots",
   "name_zh": "岡姆的穩重之靴",
+  "name_tr": "Kaom'un Kökleri",
   "hidden_in_stash_tab": false
  },
  {
@@ -3156,6 +3398,7 @@
   "name_ko": "용골쓸기",
   "name_th": "Keelhaul",
   "name_zh": "船拖刑",
+  "name_tr": "Azarlama",
   "hidden_in_stash_tab": false
  },
  {
@@ -3169,6 +3412,7 @@
   "name_ko": "전호의 보관자",
   "name_th": "Keeper of the Arc",
   "name_zh": "弧之守護者",
+  "name_tr": "Ark Bekçisi",
   "hidden_in_stash_tab": false
  },
  {
@@ -3182,6 +3426,7 @@
   "name_ko": "깨진 흥",
   "name_th": "Killjoy",
   "name_zh": "掃興之人",
+  "name_tr": "Neşekıran",
   "hidden_in_stash_tab": false
  },
  {
@@ -3195,6 +3440,7 @@
   "name_ko": "키토코의 흐름",
   "name_th": "Kitoko's Current",
   "name_zh": "奇多可之流",
+  "name_tr": "Kitoko'nun Akımı",
   "hidden_in_stash_tab": false
  },
  {
@@ -3208,6 +3454,7 @@
   "name_ko": "라비앙가의 혼백",
   "name_th": "Lavianga's Spirits",
   "name_zh": "拉維安加之泉",
+  "name_tr": "Lavianga'nın Ruhu",
   "hidden_in_stash_tab": false
  },
  {
@@ -3221,6 +3468,7 @@
   "name_ko": "음흉한 시선",
   "name_th": "Leer Cast",
   "name_zh": "共鳴之面",
+  "name_tr": "Kem Göz",
   "hidden_in_stash_tab": false
  },
  {
@@ -3234,6 +3482,7 @@
   "name_ko": "군단의 보조",
   "name_th": "Legionstride",
   "name_zh": "帝國之靴",
+  "name_tr": "Lejyon Yürüyüşü",
   "hidden_in_stash_tab": false
  },
  {
@@ -3247,6 +3496,7 @@
   "name_ko": "레오폴드의 갈채",
   "name_th": "Leopold's Applause",
   "name_zh": "里歐波德的掌聲",
+  "name_tr": "Leopold'un Alkışı",
   "hidden_in_stash_tab": false
  },
  {
@@ -3260,6 +3510,7 @@
   "name_ko": "전광석",
   "name_th": "Levinstone",
   "name_zh": "浮游石",
+  "name_tr": "Yıldırım Taşı",
   "hidden_in_stash_tab": false
  },
  {
@@ -3273,6 +3524,7 @@
   "name_ko": "생명의 가지",
   "name_th": "Lifesprig",
   "name_zh": "生機之記",
+  "name_tr": "Can Filizi",
   "hidden_in_stash_tab": false
  },
  {
@@ -3286,6 +3538,7 @@
   "name_ko": "번개 도선",
   "name_th": "Lightning Coil",
   "name_zh": "雷語",
+  "name_tr": "Yıldırım Zırhı",
   "hidden_in_stash_tab": false
  },
  {
@@ -3299,6 +3552,7 @@
   "name_ko": "리구리움 부적",
   "name_th": "Ligurium Talisman",
   "name_zh": "豐金巫符",
+  "name_tr": "Liguryum Kolyesi",
   "hidden_in_stash_tab": false
  },
  {
@@ -3312,6 +3566,7 @@
   "name_ko": "경계 감개",
   "name_th": "Liminal Coil",
   "name_zh": "臨界纏繞",
+  "name_tr": "Araf Sarmalı",
   "hidden_in_stash_tab": false
  },
  {
@@ -3325,6 +3580,7 @@
   "name_ko": "라이온아이의 섬광",
   "name_th": "Lioneye's Glare",
   "name_zh": "獅眼的戰弓",
+  "name_tr": "Lioneye'ın Bakışı",
   "hidden_in_stash_tab": false
  },
  {
@@ -3338,6 +3594,7 @@
   "name_ko": "록토니얼의 손길",
   "name_th": "Lochtonial Caress",
   "name_zh": "意識之緣",
+  "name_tr": "Lochtonyal Şefkati",
   "hidden_in_stash_tab": false
  },
  {
@@ -3351,6 +3608,7 @@
   "name_ko": "지식의 매듭",
   "name_th": "Loreweave",
   "name_zh": "智者織衫",
+  "name_tr": "Kaderdokuma",
   "hidden_in_stash_tab": false
  },
  {
@@ -3364,6 +3622,7 @@
   "name_ko": "빛나는 발걸음",
   "name_th": "Luminous Pace",
   "name_zh": "閃爍步伐",
+  "name_tr": "Nurlu Adım",
   "hidden_in_stash_tab": false
  },
  {
@@ -3377,6 +3636,7 @@
   "name_ko": "늑대 거미",
   "name_th": "Lycosidae",
   "name_zh": "狼蛛",
+  "name_tr": "Lycosidae",
   "hidden_in_stash_tab": false
  },
  {
@@ -3390,6 +3650,7 @@
   "name_ko": "마법사의 피",
   "name_th": "Mageblood",
   "name_zh": "魔血",
+  "name_tr": "Büyükanı",
   "hidden_in_stash_tab": false
  },
  {
@@ -3403,6 +3664,7 @@
   "name_ko": "마훅소틀의 계책",
   "name_th": "Mahuxotl's Machination",
   "name_zh": "瑪哈薩多的陰謀",
+  "name_tr": "Mahuxoltl'un Hilesi",
   "hidden_in_stash_tab": false
  },
  {
@@ -3416,6 +3678,7 @@
   "name_ko": "마코토",
   "name_th": "Makoto",
   "name_zh": "誠",
+  "name_tr": "Makoto",
   "hidden_in_stash_tab": false
  },
  {
@@ -3429,6 +3692,7 @@
   "name_ko": "말리가로의 기교",
   "name_th": "Maligaro's Virtuosity",
   "name_zh": "馬雷葛蘿的血染手套",
+  "name_tr": "Maligaro'nun Hüneri",
   "hidden_in_stash_tab": false
  },
  {
@@ -3442,6 +3706,7 @@
   "name_ko": "마로히 에르키",
   "name_th": "Marohi Erqi",
   "name_zh": "爾奇的巨靈之錘",
+  "name_tr": "Marohi Erqi",
   "hidden_in_stash_tab": false
  },
  {
@@ -3455,6 +3720,7 @@
   "name_ko": "혈액술사의 가면",
   "name_th": "Mask of the Sanguimancer",
   "name_zh": "占血之面",
+  "name_tr": "Kan Efendisinin Maskesi",
   "hidden_in_stash_tab": false
  },
  {
@@ -3468,6 +3734,7 @@
   "name_ko": "꿰맨 악마의 가면",
   "name_th": "Mask of the Stitched Demon",
   "name_zh": "惡縫之面",
+  "name_tr": "Dikişli İblis Maskesi",
   "hidden_in_stash_tab": false
  },
  {
@@ -3481,6 +3748,7 @@
   "name_ko": "통달한 영토",
   "name_th": "Mastered Domain",
   "name_zh": "主宰領地",
+  "name_tr": "Alanında Uzman",
   "hidden_in_stash_tab": false
  },
  {
@@ -3494,6 +3762,7 @@
   "name_ko": "마챠",
   "name_th": "Matsya",
   "name_zh": "摩蹉",
+  "name_tr": "Matsya",
   "hidden_in_stash_tab": false
  },
  {
@@ -3507,6 +3776,7 @@
   "name_ko": "과대망상",
   "name_th": "Megalomaniac",
   "name_zh": "妄想症",
+  "name_tr": "Megaloman",
   "hidden_in_stash_tab": false
  },
  {
@@ -3520,6 +3790,7 @@
   "name_ko": "메기노드의 허리띠",
   "name_th": "Meginord's Girdle",
   "name_zh": "梅吉諾德的力量泉源",
+  "name_tr": "Meginord'un Kuşağı",
   "hidden_in_stash_tab": false
  },
  {
@@ -3533,6 +3804,7 @@
   "name_ko": "녹아내리는 소용돌이",
   "name_th": "Melting Maelstrom",
   "name_zh": "融解漩渦",
+  "name_tr": "Eriyen Girdap",
   "hidden_in_stash_tab": false
  },
  {
@@ -3546,6 +3818,7 @@
   "name_ko": "근정훈장",
   "name_th": "Merit of Service",
   "name_zh": "服役功績",
+  "name_tr": "Hizmetin Mükâfatı",
   "hidden_in_stash_tab": true
  },
  {
@@ -3559,6 +3832,7 @@
   "name_ko": "심야의 끈",
   "name_th": "Midnight Braid",
   "name_zh": "午夜護鏈",
+  "name_tr": "Gece Örgüsü",
   "hidden_in_stash_tab": false
  },
  {
@@ -3572,6 +3846,7 @@
   "name_ko": "의회의 정신",
   "name_th": "Mind of the Council",
   "name_zh": "議會之心",
+  "name_tr": "Meclis Aklı",
   "hidden_in_stash_tab": false
  },
  {
@@ -3585,6 +3860,7 @@
   "name_ko": "밍의 심장",
   "name_th": "Ming's Heart",
   "name_zh": "明恩的慧心",
+  "name_tr": "Ming'in Kalbi",
   "hidden_in_stash_tab": false
  },
  {
@@ -3598,6 +3874,7 @@
   "name_ko": "연무의 속삭임",
   "name_th": "Mist Whisper",
   "name_zh": "迷霧低語者",
+  "name_tr": "Sis Fısıltısı",
   "hidden_in_stash_tab": false
  },
  {
@@ -3611,6 +3888,7 @@
   "name_ko": "묠니르",
   "name_th": "Mjölner",
   "name_zh": "沉默之雷",
+  "name_tr": "Mjölnir",
   "hidden_in_stash_tab": false
  },
  {
@@ -3624,6 +3902,7 @@
   "name_ko": "녹아내린 신조",
   "name_th": "Molten Tenet",
   "name_zh": "熔火信條",
+  "name_tr": "Cehennem Kopçası",
   "hidden_in_stash_tab": true
  },
  {
@@ -3637,6 +3916,7 @@
   "name_ko": "모리오르 인빅투스",
   "name_th": "Morior Invictus",
   "name_zh": "不敗亡者",
+  "name_tr": "Morior Invictus",
   "hidden_in_stash_tab": false
  },
  {
@@ -3650,6 +3930,7 @@
   "name_ko": "진창 수갱",
   "name_th": "Murkshaft",
   "name_zh": "陰暗通道",
+  "name_tr": "Karanlık Kabza",
   "hidden_in_stash_tab": false
  },
  {
@@ -3663,6 +3944,7 @@
   "name_ko": "미리스 욱소르",
   "name_th": "Myris Uxor",
   "name_zh": "米立斯之妻",
+  "name_tr": "Myris Uxor",
   "hidden_in_stash_tab": false
  },
  {
@@ -3676,6 +3958,7 @@
   "name_ko": "태동하는 희망",
   "name_th": "Nascent Hope",
   "name_zh": "萌芽希望",
+  "name_tr": "Yeni Doğan Umut",
   "hidden_in_stash_tab": false
  },
  {
@@ -3689,6 +3972,7 @@
   "name_ko": "나지르의 심판",
   "name_th": "Nazir's Judgement",
   "name_zh": "納齊爾的審判",
+  "name_tr": "Nazir'in Hükmü",
   "hidden_in_stash_tab": false
  },
  {
@@ -3702,6 +3986,7 @@
   "name_ko": "네뷸록",
   "name_th": "Nebuloch",
   "name_zh": "銀河眾星",
+  "name_tr": "Nebulok",
   "hidden_in_stash_tab": false
  },
  {
@@ -3715,6 +4000,7 @@
   "name_ko": "강령외투",
   "name_th": "Necromantle",
   "name_zh": "亡者披肩",
+  "name_tr": "Ölüm Mantosu",
   "hidden_in_stash_tab": false
  },
  {
@@ -3728,6 +4014,7 @@
   "name_ko": "나마후의 선택받은 자",
   "name_th": "Ngamahu's Chosen",
   "name_zh": "拿瑪乎之選",
+  "name_tr": "Ngamahu Seçilmişi",
   "hidden_in_stash_tab": false
  },
  {
@@ -3741,6 +4028,7 @@
   "name_ko": "해질녘",
   "name_th": "Nightfall",
   "name_zh": "夜墜",
+  "name_tr": "Gece Çanı",
   "hidden_in_stash_tab": false
  },
  {
@@ -3754,6 +4042,7 @@
   "name_ko": "밤의 울부짖음",
   "name_th": "Nighthowl",
   "name_zh": "夜嚎",
+  "name_tr": "Gece Uluması",
   "hidden_in_stash_tab": false
  },
  {
@@ -3767,6 +4056,7 @@
   "name_ko": "밤비늘",
   "name_th": "Nightscale",
   "name_zh": "夜鱗",
+  "name_tr": "Gecepulu",
   "hidden_in_stash_tab": false
  },
  {
@@ -3780,6 +4070,7 @@
   "name_ko": "밤의 방랑자",
   "name_th": "Nightwalker",
   "name_zh": "夜行者",
+  "name_tr": "Gölge Takibi",
   "hidden_in_stash_tab": false
  },
  {
@@ -3793,6 +4084,7 @@
   "name_ko": "야상곡",
   "name_th": "Nocturne",
   "name_zh": "夜曲",
+  "name_tr": "Gece Vakti",
   "hidden_in_stash_tab": false
  },
  {
@@ -3806,6 +4098,7 @@
   "name_ko": "북방발",
   "name_th": "Northpaw",
   "name_zh": "北方之爪",
+  "name_tr": "Kuzeypençe",
   "hidden_in_stash_tab": false
  },
  {
@@ -3819,6 +4112,7 @@
   "name_ko": "참나무맹세",
   "name_th": "Oaksworn",
   "name_zh": "橡誓者",
+  "name_tr": "Meşeyeminli",
   "hidden_in_stash_tab": false
  },
  {
@@ -3832,6 +4126,7 @@
   "name_ko": "오베른의 보루",
   "name_th": "Obern's Bastion",
   "name_zh": "歐伯恩的壁壘",
+  "name_tr": "Obern'in Tabyası",
   "hidden_in_stash_tab": false
  },
  {
@@ -3845,6 +4140,7 @@
   "name_ko": "올로스의 결의",
   "name_th": "Olroth's Resolve",
   "name_zh": "奧爾羅斯的決心",
+  "name_tr": "Olroth'un Kararlılığı",
   "hidden_in_stash_tab": false
  },
  {
@@ -3858,6 +4154,7 @@
   "name_ko": "올로바사라",
   "name_th": "Olrovasara",
   "name_zh": "歐洛瓦沙拉",
+  "name_tr": "Olrovasara",
   "hidden_in_stash_tab": false
  },
  {
@@ -3871,6 +4168,7 @@
   "name_ko": "기회",
   "name_th": "Opportunity",
   "name_zh": "契機",
+  "name_tr": "Fırsat",
   "hidden_in_stash_tab": false
  },
  {
@@ -3884,6 +4182,7 @@
   "name_ko": "원죄",
   "name_th": "Original Sin",
   "name_zh": "原罪",
+  "name_tr": "Asıl Günah",
   "hidden_in_stash_tab": false
  },
  {
@@ -3897,6 +4196,7 @@
   "name_ko": "오로의 희생",
   "name_th": "Oro's Sacrifice",
   "name_zh": "歐羅的貢品",
+  "name_tr": "Oro'nun Fedakârlığı",
   "hidden_in_stash_tab": false
  },
  {
@@ -3910,6 +4210,7 @@
   "name_ko": "화가의 종",
   "name_th": "Painter's Servant",
   "name_zh": "畫家的侍從",
+  "name_tr": "Ressamın Hizmetkârı",
   "hidden_in_stash_tab": false
  },
  {
@@ -3923,6 +4224,7 @@
   "name_ko": "창백한 군주의 요구",
   "name_th": "Pale Sovereign's Demand",
   "name_zh": "蒼白君主的號令",
+  "name_tr": "Pale Sovereign's Demand",
   "hidden_in_stash_tab": false
  },
  {
@@ -3936,6 +4238,7 @@
   "name_ko": "몽상가의 손바닥",
   "name_th": "Palm of the Dreamer",
   "name_zh": "幻夢者之掌",
+  "name_tr": "Hayalperestin Avucu",
   "hidden_in_stash_tab": false
  },
  {
@@ -3949,6 +4252,7 @@
   "name_ko": "부랑자의 포옹",
   "name_th": "Pariah's Embrace",
   "name_zh": "草民之擁",
+  "name_tr": "Sürgün Kucaklaması",
   "hidden_in_stash_tab": false
  },
  {
@@ -3962,6 +4266,7 @@
   "name_ko": "속죄",
   "name_th": "Penance",
   "name_zh": "贖罪",
+  "name_tr": "Penance",
   "hidden_in_stash_tab": false
  },
  {
@@ -3975,6 +4280,7 @@
   "name_ko": "페란두스 봉인",
   "name_th": "Perandus Seal",
   "name_zh": "普蘭德斯之印",
+  "name_tr": "Perandus Mührü",
   "hidden_in_stash_tab": false
  },
  {
@@ -3988,6 +4294,7 @@
   "name_ko": "배반",
   "name_th": "Perfidy",
   "name_zh": "背信忘義",
+  "name_tr": "Hıyanet",
   "hidden_in_stash_tab": false
  },
  {
@@ -4001,6 +4308,7 @@
   "name_ko": "주변부",
   "name_th": "Periphery",
   "name_zh": "邊陲",
+  "name_tr": "Çevre",
   "hidden_in_stash_tab": false
  },
  {
@@ -4014,6 +4322,7 @@
   "name_ko": "갇힌 신의 기둥",
   "name_th": "Pillar of the Caged God",
   "name_zh": "囚神杵",
+  "name_tr": "Tutsak Tanrının Sütunu",
   "hidden_in_stash_tab": false
  },
  {
@@ -4027,6 +4336,7 @@
   "name_ko": "역병손가락",
   "name_th": "Plaguefinger",
   "name_zh": "瘟疫之指",
+  "name_tr": "Vebaparmak",
   "hidden_in_stash_tab": false
  },
  {
@@ -4040,6 +4350,7 @@
   "name_ko": "면죄의 맹약",
   "name_th": "Pledge of Absolution",
   "name_zh": "赦免宣言",
+  "name_tr": "Arınma Yemini",
   "hidden_in_stash_tab": false
  },
  {
@@ -4053,6 +4364,7 @@
   "name_ko": "폴시르켈른",
   "name_th": "Polcirkeln",
   "name_zh": "極圈",
+  "name_tr": "Polcirkeln",
   "hidden_in_stash_tab": false
  },
  {
@@ -4066,6 +4378,7 @@
   "name_ko": "위세의 발 보호대",
   "name_th": "Powertread",
   "name_zh": "動力圖樣",
+  "name_tr": "Güçlütaban",
   "hidden_in_stash_tab": false
  },
  {
@@ -4079,6 +4392,7 @@
   "name_ko": "실용주의",
   "name_th": "Pragmatism",
   "name_zh": "務實主義",
+  "name_tr": "Gerçekçilik",
   "hidden_in_stash_tab": false
  },
  {
@@ -4092,6 +4406,7 @@
   "name_ko": "기우 기도",
   "name_th": "Prayers for Rain",
   "name_zh": "祈雨禱言",
+  "name_tr": "Yağmura Yakarış",
   "hidden_in_stash_tab": false
  },
  {
@@ -4105,6 +4420,7 @@
   "name_ko": "분광의 수호자",
   "name_th": "Prism Guardian",
   "name_zh": "元素的庇護",
+  "name_tr": "Prizma Muhafızı",
   "hidden_in_stash_tab": false
  },
  {
@@ -4118,6 +4434,7 @@
   "name_ko": "믿음의 분광기",
   "name_th": "Prism of Belief",
   "name_zh": "信仰棱鏡",
+  "name_tr": "İnanç Prizması",
   "hidden_in_stash_tab": false
  },
  {
@@ -4131,6 +4448,7 @@
   "name_ko": "귀한 고통",
   "name_th": "Prized Pain",
   "name_zh": "珍貴苦痛",
+  "name_tr": "Kıymetli Acı",
   "hidden_in_stash_tab": false
  },
  {
@@ -4144,6 +4462,7 @@
   "name_ko": "콰틀의 허물",
   "name_th": "Quatl's Molt",
   "name_zh": "夸特之帶",
+  "name_tr": "Quatl'ın Eski Pulu",
   "hidden_in_stash_tab": false
  },
  {
@@ -4157,6 +4476,7 @@
   "name_ko": "퀘촐리",
   "name_th": "Quecholli",
   "name_zh": "重擊之錘",
+  "name_tr": "Quecholli",
   "hidden_in_stash_tab": false
  },
  {
@@ -4170,6 +4490,7 @@
   "name_ko": "숲의 여왕",
   "name_th": "Queen of the Forest",
   "name_zh": "森林之后",
+  "name_tr": "Ormanın Kraliçesi",
   "hidden_in_stash_tab": false
  },
  {
@@ -4183,6 +4504,7 @@
   "name_ko": "화살 비",
   "name_th": "Quill Rain",
   "name_zh": "驟雨之弦",
+  "name_tr": "Tüy Sağanağı",
   "hidden_in_stash_tab": false
  },
  {
@@ -4196,6 +4518,7 @@
   "name_ko": "찬란한 슬픔",
   "name_th": "Radiant Grief",
   "name_zh": "聖光哀痛",
+  "name_tr": "Nurlu Keder",
   "hidden_in_stash_tab": false
  },
  {
@@ -4209,6 +4532,7 @@
   "name_ko": "성벽 랩터",
   "name_th": "Rampart Raptor",
   "name_zh": "壁壘猛禽",
+  "name_tr": "Surkıran",
   "hidden_in_stash_tab": false
  },
  {
@@ -4222,6 +4546,7 @@
   "name_ko": "래스피스 구체",
   "name_th": "Rathpith Globe",
   "name_zh": "獻祭之心",
+  "name_tr": "Rathpith Küresi",
   "hidden_in_stash_tab": false
  },
  {
@@ -4235,6 +4560,7 @@
   "name_ko": "후위 경계",
   "name_th": "Rearguard",
   "name_zh": "寒鋒之衛",
+  "name_tr": "Artçı Muhafız",
   "hidden_in_stash_tab": false
  },
  {
@@ -4248,6 +4574,7 @@
   "name_ko": "붉은 부리",
   "name_th": "Redbeak",
   "name_zh": "赤紅短刃",
+  "name_tr": "Kızılgaga",
   "hidden_in_stash_tab": false
  },
  {
@@ -4261,6 +4588,7 @@
   "name_ko": "적검단 깃발",
   "name_th": "Redblade Banner",
   "name_zh": "紅刃旗幟",
+  "name_tr": "Kızılbıçak Sancağı",
   "hidden_in_stash_tab": false
  },
  {
@@ -4274,6 +4602,7 @@
   "name_ko": "구원",
   "name_th": "Redemption",
   "name_zh": "救贖",
+  "name_tr": "Kefaret",
   "hidden_in_stash_tab": false
  },
  {
@@ -4287,6 +4616,7 @@
   "name_ko": "붉은섬광 도관",
   "name_th": "Redflare Conduit",
   "name_zh": "紅焰導體",
+  "name_tr": "Kızılalev Akımı",
   "hidden_in_stash_tab": false
  },
  {
@@ -4300,6 +4630,7 @@
   "name_ko": "군주의 고삐",
   "name_th": "Reins of the Lord",
   "name_zh": "君主之韁",
+  "name_tr": "Reins of the Lord",
   "hidden_in_stash_tab": false
  },
  {
@@ -4313,6 +4644,7 @@
   "name_ko": "진혼곡",
   "name_th": "Requiem",
   "name_zh": "鎮魂曲",
+  "name_tr": "Ağıt",
   "hidden_in_stash_tab": false
  },
  {
@@ -4326,6 +4658,7 @@
   "name_ko": "신성한 수지",
   "name_th": "Revered Resin",
   "name_zh": "崇敬樹脂",
+  "name_tr": "Saygıdeğer Reçine",
   "hidden_in_stash_tab": false
  },
  {
@@ -4339,6 +4672,7 @@
   "name_ko": "몽상",
   "name_th": "Reverie",
   "name_zh": "綺夢",
+  "name_tr": "Düşlem",
   "hidden_in_stash_tab": false
  },
  {
@@ -4352,6 +4686,7 @@
   "name_ko": "역류",
   "name_th": "Riptide",
   "name_zh": "碎浪",
+  "name_tr": "Girdap Dalgası",
   "hidden_in_stash_tab": false
  },
  {
@@ -4365,6 +4700,7 @@
   "name_ko": "불사조의 비상",
   "name_th": "Rise of the Phoenix",
   "name_zh": "烈炎之翼",
+  "name_tr": "Anka'nın Yükselişi",
   "hidden_in_stash_tab": false
  },
  {
@@ -4378,6 +4714,7 @@
   "name_ko": "통과의례",
   "name_th": "Rite of Passage",
   "name_zh": "儀式通道",
+  "name_tr": "Dönüm Noktası",
   "hidden_in_stash_tab": false
  },
  {
@@ -4391,6 +4728,7 @@
   "name_ko": "론델 드 에조",
   "name_th": "Rondel de Ezo",
   "name_zh": "隆德爾．德．艾佐",
+  "name_tr": "Rondel de Ezo",
   "hidden_in_stash_tab": false
  },
  {
@@ -4404,6 +4742,7 @@
   "name_ko": "허약의 론델",
   "name_th": "Rondel of Fragility",
   "name_zh": "弱化圓飾",
+  "name_tr": "Kırılganlık Madalyası",
   "hidden_in_stash_tab": false
  },
  {
@@ -4417,6 +4756,7 @@
   "name_ko": "룬 탐구자의 소명",
   "name_th": "Runeseeker's Call",
   "name_zh": "符文探求者之喚",
+  "name_tr": "Rünarayan Çağrısı",
   "hidden_in_stash_tab": false
  },
  {
@@ -4430,6 +4770,7 @@
   "name_ko": "리슬라사의 감개",
   "name_th": "Ryslatha's Coil",
   "name_zh": "瑞斯拉薩之纏",
+  "name_tr": "Ruslatha'nın Sarmalı",
   "hidden_in_stash_tab": false
  },
  {
@@ -4443,6 +4784,7 @@
   "name_ko": "흑담비 칼날",
   "name_th": "Sable Edge",
   "name_zh": "漆黑之刃",
+  "name_tr": "Sable Edge",
   "hidden_in_stash_tab": false
  },
  {
@@ -4456,6 +4798,7 @@
   "name_ko": "신성한 불꽃",
   "name_th": "Sacred Flame",
   "name_zh": "神聖烈焰",
+  "name_tr": "Kutsal Alev",
   "hidden_in_stash_tab": false
  },
  {
@@ -4469,6 +4812,7 @@
   "name_ko": "천골성소",
   "name_th": "Sacrosanctum",
   "name_zh": "神聖殿堂",
+  "name_tr": "Kutsal Mabet",
   "hidden_in_stash_tab": false
  },
  {
@@ -4482,6 +4826,7 @@
   "name_ko": "가학자의 자비",
   "name_th": "Sadist's Mercy",
   "name_zh": "殘虐者的慈悲",
+  "name_tr": "Sadistin İnsafı",
   "hidden_in_stash_tab": false
  },
  {
@@ -4495,6 +4840,7 @@
   "name_ko": "사펠의 골격",
   "name_th": "Saffell's Frame",
   "name_zh": "薩費爾的智慧",
+  "name_tr": "Saffell'in Çerçevesi",
   "hidden_in_stash_tab": false
  },
  {
@@ -4508,6 +4854,7 @@
   "name_ko": "사프린의 결의",
   "name_th": "Safrin's Resolve",
   "name_zh": "薩弗林的決心",
+  "name_tr": "Safrin'in Azmi",
   "hidden_in_stash_tab": false
  },
  {
@@ -4521,6 +4868,7 @@
   "name_ko": "사이타의 창",
   "name_th": "Saitha's Spear",
   "name_zh": "賽塔的長矛",
+  "name_tr": "Saitha'nın Mızrağı",
   "hidden_in_stash_tab": false
  },
  {
@@ -4534,6 +4882,7 @@
   "name_ko": "실크의 모래",
   "name_th": "Sands of Silk",
   "name_zh": "絲綢之沙",
+  "name_tr": "Kumsu İpek",
   "hidden_in_stash_tab": false
  },
  {
@@ -4547,6 +4896,7 @@
   "name_ko": "모래 폭풍의 얼굴",
   "name_th": "Sandstorm Visage",
   "name_zh": "沙瀑面紗",
+  "name_tr": "Kum Fırtınası Başlığı",
   "hidden_in_stash_tab": false
  },
  {
@@ -4560,6 +4910,7 @@
   "name_ko": "핏빛 예언자",
   "name_th": "Sanguine Diviner",
   "name_zh": "血色聖者",
+  "name_tr": "Kan Kâhini",
   "hidden_in_stash_tab": false
  },
  {
@@ -4573,6 +4924,7 @@
   "name_ko": "상귀스 헤로움",
   "name_th": "Sanguis Heroum",
   "name_zh": "嗜血英雄",
+  "name_tr": "Sanguis Heroum",
   "hidden_in_stash_tab": false
  },
  {
@@ -4586,6 +4938,7 @@
   "name_ko": "꾸짖음의 굴레",
   "name_th": "Scold's Bridle",
   "name_zh": "禁語",
+  "name_tr": "Boyunduruk Maskesi",
   "hidden_in_stash_tab": false
  },
  {
@@ -4599,6 +4952,7 @@
   "name_ko": "비명을 잡는 그물",
   "name_th": "Screamcatcher",
   "name_zh": "捕嘯者",
+  "name_tr": "Çığlık Kapanı",
   "hidden_in_stash_tab": false
  },
  {
@@ -4612,6 +4966,7 @@
   "name_ko": "조각된 고통",
   "name_th": "Sculpted Suffering",
   "name_zh": "雕刻苦難",
+  "name_tr": "Yontulmuş Izdırap",
   "hidden_in_stash_tab": false
  },
  {
@@ -4625,6 +4980,7 @@
   "name_ko": "사냥철",
   "name_th": "Season of the Hunt",
   "name_zh": "狩獵季節",
+  "name_tr": "Av Mevsimi",
   "hidden_in_stash_tab": false
  },
  {
@@ -4638,6 +4994,7 @@
   "name_ko": "대재앙의 씨앗",
   "name_th": "Seed of Cataclysm",
   "name_zh": "浩劫種子",
+  "name_tr": "Felaket Tohumu",
   "hidden_in_stash_tab": false
  },
  {
@@ -4651,6 +5008,7 @@
   "name_ko": "눈앞의 별",
   "name_th": "Seeing Stars",
   "name_zh": "見證群星",
+  "name_tr": "Yıldız Gözlemi",
   "hidden_in_stash_tab": false
  },
  {
@@ -4664,6 +5022,7 @@
   "name_ko": "세를의 근성",
   "name_th": "Serle's Grit",
   "name_zh": "瑟雷的毅力",
+  "name_tr": "Serle'nin Azmi",
   "hidden_in_stash_tab": false
  },
  {
@@ -4677,6 +5036,7 @@
   "name_ko": "독사의 알",
   "name_th": "Serpent's Egg",
   "name_zh": "毒蛇之卵",
+  "name_tr": "Yılan Yumurtası",
   "hidden_in_stash_tab": false
  },
  {
@@ -4690,6 +5050,7 @@
   "name_ko": "독사의 교훈",
   "name_th": "Serpent's Lesson",
   "name_zh": "巨蛇教誨",
+  "name_tr": "Yılan Öğretisi",
   "hidden_in_stash_tab": false
  },
  {
@@ -4703,6 +5064,7 @@
   "name_ko": "세스케의 숟가락",
   "name_th": "Seske's Spoon",
   "name_zh": "瑟絲可的湯匙",
+  "name_tr": "Seske'nin Kaşığı",
   "hidden_in_stash_tab": false
  },
  {
@@ -4716,6 +5078,7 @@
   "name_ko": "바람의 걸음",
   "name_th": "Seven-League Step",
   "name_zh": "盟誓之跡",
+  "name_tr": "Yedi Fersahlık Adım",
   "hidden_in_stash_tab": false
  },
  {
@@ -4729,6 +5092,7 @@
   "name_ko": "불운아의 족쇄",
   "name_th": "Shackles of the Wretched",
   "name_zh": "悲運之縛",
+  "name_tr": "Bedbahtların Prangası",
   "hidden_in_stash_tab": false
  },
  {
@@ -4742,6 +5106,7 @@
   "name_ko": "정강이대",
   "name_th": "Shankgonne",
   "name_zh": "香克戈涅",
+  "name_tr": "Gülleayak",
   "hidden_in_stash_tab": false
  },
  {
@@ -4755,6 +5120,7 @@
   "name_ko": "조각난 달",
   "name_th": "Shattered Moon",
   "name_zh": "破碎之月",
+  "name_tr": "Parçalanmış Ay",
   "hidden_in_stash_tab": false
  },
  {
@@ -4768,6 +5134,7 @@
   "name_ko": "샤브론의 가방",
   "name_th": "Shavronne's Satchel",
   "name_zh": "薛朗的背包",
+  "name_tr": "Shavronne'un Çantası",
   "hidden_in_stash_tab": false
  },
  {
@@ -4781,6 +5148,7 @@
   "name_ko": "오한의 검",
   "name_th": "Shiversting",
   "name_zh": "寒光劍",
+  "name_tr": "Ayazdiş",
   "hidden_in_stash_tab": false
  },
  {
@@ -4794,6 +5162,7 @@
   "name_ko": "샤바",
   "name_th": "Shyaba",
   "name_zh": "沙阿巴",
+  "name_tr": "Şaba",
   "hidden_in_stash_tab": false
  },
  {
@@ -4807,6 +5176,7 @@
   "name_ko": "공성분쇄기",
   "name_th": "Siegebreaker",
   "name_zh": "突圍",
+  "name_tr": "Kuşatmayaran",
   "hidden_in_stash_tab": false
  },
  {
@@ -4820,6 +5190,7 @@
   "name_ko": "시에라의 유산",
   "name_th": "Sierran Inheritance",
   "name_zh": "錫耶拉的遺產",
+  "name_tr": "Sierra'nın Mirası",
   "hidden_in_stash_tab": false
  },
  {
@@ -4833,6 +5204,7 @@
   "name_ko": "숭배의 비단",
   "name_th": "Silks of Veneration",
   "name_zh": "敬重絲綢",
+  "name_tr": "Hürmet İpeği",
   "hidden_in_stash_tab": false
  },
  {
@@ -4846,6 +5218,7 @@
   "name_ko": "은 늑대 가보",
   "name_th": "Silver Wolves Heirloom",
   "name_zh": "銀狼傳家寶",
+  "name_tr": "Gümüş Kurtlar Aile Yadigârı",
   "hidden_in_stash_tab": false
  },
  {
@@ -4859,6 +5232,7 @@
   "name_ko": "은빛가시",
   "name_th": "Silverthorne",
   "name_zh": "銀白索恩",
+  "name_tr": "Gümüşdiken",
   "hidden_in_stash_tab": false
  },
  {
@@ -4872,6 +5246,7 @@
   "name_ko": "시네 아이쿠오",
   "name_th": "Sine Aequo",
   "name_zh": "無與倫比",
+  "name_tr": "Sine Aequo",
   "hidden_in_stash_tab": false
  },
  {
@@ -4885,6 +5260,7 @@
   "name_ko": "파편의 영주",
   "name_th": "Sire of Shards",
   "name_zh": "破碎傳承者",
+  "name_tr": "Kıymıkların Efendisi",
   "hidden_in_stash_tab": false
  },
  {
@@ -4898,6 +5274,7 @@
   "name_ko": "충신의 가죽",
   "name_th": "Skin of the Loyal",
   "name_zh": "忠誠之膚",
+  "name_tr": "Sadakatin Derisi",
   "hidden_in_stash_tab": false
  },
  {
@@ -4911,6 +5288,7 @@
   "name_ko": "하늘의 편린",
   "name_th": "Skysliver",
   "name_zh": "天銀",
+  "name_tr": "Gökparça",
   "hidden_in_stash_tab": false
  },
  {
@@ -4924,6 +5302,7 @@
   "name_ko": "슬리버텅",
   "name_th": "Slivertongue",
   "name_zh": "裂舌",
+  "name_tr": "Gümüşdil",
   "hidden_in_stash_tab": false
  },
  {
@@ -4937,6 +5316,7 @@
   "name_ko": "뱀 이빨",
   "name_th": "Snakebite",
   "name_zh": "蝮吻",
+  "name_tr": "Yılan Isırığı",
   "hidden_in_stash_tab": false
  },
  {
@@ -4950,6 +5330,7 @@
   "name_ko": "뱀 구덩이",
   "name_th": "Snakepit",
   "name_zh": "蛇巢",
+  "name_tr": "Yılan Çukuru",
   "hidden_in_stash_tab": false
  },
  {
@@ -4963,6 +5344,7 @@
   "name_ko": "솔레라이의 광휘",
   "name_th": "Solerai's Radiance",
   "name_zh": "索拉萊的輝耀",
+  "name_tr": "Solerai'nin Işıltısı",
   "hidden_in_stash_tab": false
  },
  {
@@ -4976,6 +5358,7 @@
   "name_ko": "솔루스 입세",
   "name_th": "Solus Ipse",
   "name_zh": "唯我論",
+  "name_tr": "Solus Ipse",
   "hidden_in_stash_tab": false
  },
  {
@@ -4989,6 +5372,7 @@
   "name_ko": "슬픔의 연막",
   "name_th": "Sorrowshroud",
   "name_zh": "哀傷幽影",
+  "name_tr": "Keder Kefeni",
   "hidden_in_stash_tab": false
  },
  {
@@ -5002,6 +5386,7 @@
   "name_ko": "영혼의 외투",
   "name_th": "Soul Mantle",
   "name_zh": "祖靈之約",
+  "name_tr": "Ruh Mantosu",
   "hidden_in_stash_tab": false
  },
  {
@@ -5015,6 +5400,7 @@
   "name_ko": "영혼 올가미",
   "name_th": "Soul Tether",
   "name_zh": "靈魂束縛",
+  "name_tr": "Ruh Zinciri",
   "hidden_in_stash_tab": false
  },
  {
@@ -5028,6 +5414,7 @@
   "name_ko": "가시우박",
   "name_th": "Spinehail",
   "name_zh": "脊雹",
+  "name_tr": "Diken Dolusu",
   "hidden_in_stash_tab": false
  },
  {
@@ -5041,6 +5428,7 @@
   "name_ko": "노여움의 첨탑",
   "name_th": "Spire of Ire",
   "name_zh": "怒火之塔",
+  "name_tr": "Gazap Zirvesi",
   "hidden_in_stash_tab": false
  },
  {
@@ -5054,6 +5442,7 @@
   "name_ko": "악의에 찬 소화",
   "name_th": "Spiteful Floret",
   "name_zh": "決恨花簇",
+  "name_tr": "Kin Çiçeği",
   "hidden_in_stash_tab": false
  },
  {
@@ -5067,6 +5456,7 @@
   "name_ko": "로라타의 파편",
   "name_th": "Splinter of Lorrata",
   "name_zh": "蘿拉塔裂片",
+  "name_tr": "Lorrata'nın Parçası",
   "hidden_in_stash_tab": false
  },
  {
@@ -5080,6 +5470,7 @@
   "name_ko": "파편심장",
   "name_th": "Splinterheart",
   "name_zh": "裂心",
+  "name_tr": "Kalp Kıymığı",
   "hidden_in_stash_tab": false
  },
  {
@@ -5093,6 +5484,7 @@
   "name_ko": "이중 인격",
   "name_th": "Split Personality",
   "name_zh": "人格分裂",
+  "name_tr": "Kişilik Bölünmesi",
   "hidden_in_stash_tab": false
  },
  {
@@ -5106,6 +5498,7 @@
   "name_ko": "견고한 찬가",
   "name_th": "Stalwart Ode",
   "name_zh": "堅毅頌歌",
+  "name_tr": "Cesur Kaside",
   "hidden_in_stash_tab": false
  },
  {
@@ -5119,6 +5512,7 @@
   "name_ko": "스타콘자의 머리",
   "name_th": "Starkonja's Head",
   "name_zh": "斯塔空加之首",
+  "name_tr": "Starkonja'nın Kellesi",
   "hidden_in_stash_tab": false
  },
  {
@@ -5132,6 +5526,7 @@
   "name_ko": "라즈워의 보석",
   "name_th": "Stone of Lazhwar",
   "name_zh": "拉茲瓦的靈石",
+  "name_tr": "Lazhwar'ın Taşı",
   "hidden_in_stash_tab": false
  },
  {
@@ -5145,6 +5540,7 @@
   "name_ko": "몸부림치는 비명",
   "name_th": "Strugglescream",
   "name_zh": "掙扎吶喊",
+  "name_tr": "Mücadele Çığlığı",
   "hidden_in_stash_tab": false
  },
  {
@@ -5158,6 +5554,7 @@
   "name_ko": "태양분열자",
   "name_th": "Sunsplinter",
   "name_zh": "烈日碎片",
+  "name_tr": "Güneş Kıymığı",
   "hidden_in_stash_tab": false
  },
  {
@@ -5171,6 +5568,7 @@
   "name_ko": "굳건한 부적",
   "name_th": "Surefooted Sigil",
   "name_zh": "穩健印記",
+  "name_tr": "Eminadım Mührü",
   "hidden_in_stash_tab": false
  },
  {
@@ -5184,6 +5582,7 @@
   "name_ko": "밀려드는 파도",
   "name_th": "Surge of the Tide",
   "name_zh": "潮汐浪湧",
+  "name_tr": "Gelgit Akıntısı",
   "hidden_in_stash_tab": false
  },
  {
@@ -5197,6 +5596,7 @@
   "name_ko": "스발린",
   "name_th": "Svalinn",
   "name_zh": "史瓦林",
+  "name_tr": "Svalinn",
   "hidden_in_stash_tab": false
  },
  {
@@ -5210,6 +5610,7 @@
   "name_ko": "숲의 제웅",
   "name_th": "Sylvan's Effigy",
   "name_zh": "林木塑像",
+  "name_tr": "Sylvan'ın Heykeli",
   "hidden_in_stash_tab": false
  },
  {
@@ -5223,6 +5624,7 @@
   "name_ko": "타뷸라 라사",
   "name_th": "Tabula Rasa",
   "name_zh": "無盡之衣",
+  "name_tr": "Tabula Rasa",
   "hidden_in_stash_tab": false
  },
  {
@@ -5236,6 +5638,7 @@
   "name_ko": "꼬인혀",
   "name_th": "Tangletongue",
   "name_zh": "縛舌",
+  "name_tr": "Düğümdil",
   "hidden_in_stash_tab": false
  },
  {
@@ -5249,6 +5652,7 @@
   "name_ko": "타린의 오한",
   "name_th": "Taryn's Shiver",
   "name_zh": "塔林的顫慄之語",
+  "name_tr": "Taryn'in Soğuk Nefesi",
   "hidden_in_stash_tab": false
  },
  {
@@ -5262,6 +5666,7 @@
   "name_ko": "템포랄리스",
   "name_th": "Temporalis",
   "name_zh": "時空之物",
+  "name_tr": "Temporalis",
   "hidden_in_stash_tab": false
  },
  {
@@ -5275,6 +5680,7 @@
   "name_ko": "테츨라포칼의 갈망",
   "name_th": "Tetzlapokal's Desire",
   "name_zh": "特沙波卡爾之慾",
+  "name_tr": "Tetzlapokal'ın Arzusu",
   "hidden_in_stash_tab": false
  },
  {
@@ -5288,6 +5694,7 @@
   "name_ko": "치장한 자",
   "name_th": "The Adorned",
   "name_zh": "朝氣之靈",
+  "name_tr": "Bezeli",
   "hidden_in_stash_tab": false
  },
  {
@@ -5301,6 +5708,7 @@
   "name_ko": "모루",
   "name_th": "The Anvil",
   "name_zh": "信念之砧",
+  "name_tr": "Örs",
   "hidden_in_stash_tab": false
  },
  {
@@ -5314,6 +5722,7 @@
   "name_ko": "복점관",
   "name_th": "The Auspex",
   "name_zh": "觀鳥者",
+  "name_tr": "Kâhin",
   "hidden_in_stash_tab": false
  },
  {
@@ -5327,6 +5736,7 @@
   "name_ko": "고분의 주민",
   "name_th": "The Barrow Dweller",
   "name_zh": "遺塚居民",
+  "name_tr": "Höyük Sakini",
   "hidden_in_stash_tab": false
  },
  {
@@ -5340,6 +5750,7 @@
   "name_ko": "살을 에는 강풍",
   "name_th": "The Biting Gale",
   "name_zh": "噬咬狂風",
+  "name_tr": "Kraliyet Muhafızı",
   "hidden_in_stash_tab": false
  },
  {
@@ -5353,6 +5764,7 @@
   "name_ko": "검은 고양이",
   "name_th": "The Black Cat",
   "name_zh": "黑貓",
+  "name_tr": "Kara Kedi",
   "hidden_in_stash_tab": false
  },
  {
@@ -5366,6 +5778,7 @@
   "name_ko": "검은 의혹",
   "name_th": "The Black Doubt",
   "name_zh": "黑色之疑",
+  "name_tr": "Kara Şüphe",
   "hidden_in_stash_tab": false
  },
  {
@@ -5379,6 +5792,7 @@
   "name_ko": "검은 휘장",
   "name_th": "The Black Insignia",
   "name_zh": "漆黑徽章",
+  "name_tr": "Kara Nişan",
   "hidden_in_stash_tab": false
  },
  {
@@ -5392,6 +5806,7 @@
   "name_ko": "피의 가시",
   "name_th": "The Blood Thorn",
   "name_zh": "血棘",
+  "name_tr": "Kanlı Gül",
   "hidden_in_stash_tab": false
  },
  {
@@ -5405,6 +5820,7 @@
   "name_ko": "황동 철갑",
   "name_th": "The Brass Dome",
   "name_zh": "堅銅戰罩",
+  "name_tr": "Tunç Kubbe",
   "hidden_in_stash_tab": false
  },
  {
@@ -5418,6 +5834,7 @@
   "name_ko": "비의 인도자",
   "name_th": "The Bringer of Rain",
   "name_zh": "祭禮之雨",
+  "name_tr": "Fırtına Habercisi",
   "hidden_in_stash_tab": false
  },
  {
@@ -5431,6 +5848,7 @@
   "name_ko": "통솔의 짐",
   "name_th": "The Burden of Leadership",
   "name_zh": "領袖的重擔",
+  "name_tr": "Liderliğin Yükü",
   "hidden_in_stash_tab": false
  },
  {
@@ -5444,6 +5862,7 @@
   "name_ko": "그림자의 짐",
   "name_th": "The Burden of Shadows",
   "name_zh": "暗影重擔",
+  "name_tr": "Gölgenin Yükü",
   "hidden_in_stash_tab": false
  },
  {
@@ -5457,6 +5876,7 @@
   "name_ko": "굴착자",
   "name_th": "The Burrower",
   "name_zh": "掘地者",
+  "name_tr": "Kazıcı",
   "hidden_in_stash_tab": false
  },
  {
@@ -5470,6 +5890,7 @@
   "name_ko": "천공의 죔쇠",
   "name_th": "The Celestial Brace",
   "name_zh": "眾星援護",
+  "name_tr": "Göksel Destek",
   "hidden_in_stash_tab": false
  },
  {
@@ -5483,6 +5904,7 @@
   "name_ko": "변화하는 계절",
   "name_th": "The Changing Seasons",
   "name_zh": "流轉的季節",
+  "name_tr": "Değişen Mevsimler",
   "hidden_in_stash_tab": false
  },
  {
@@ -5496,6 +5918,7 @@
   "name_ko": "다가오는 대재난",
   "name_th": "The Coming Calamity",
   "name_zh": "災難臨頭",
+  "name_tr": "Ufuktaki Felaket",
   "hidden_in_stash_tab": false
  },
  {
@@ -5509,6 +5932,7 @@
   "name_ko": "계약",
   "name_th": "The Covenant",
   "name_zh": "血誓",
+  "name_tr": "Kadim Ahit",
   "hidden_in_stash_tab": false
  },
  {
@@ -5522,6 +5946,7 @@
   "name_ko": "춤추는 수도승",
   "name_th": "The Dancing Dervish",
   "name_zh": "狂舞德爾維希",
+  "name_tr": "Dans Eden Derviş",
   "hidden_in_stash_tab": false
  },
  {
@@ -5535,6 +5960,7 @@
   "name_ko": "어둠의 모독자",
   "name_th": "The Dark Defiler",
   "name_zh": "黑暗玷汙者",
+  "name_tr": "Karanlık Bozucu",
   "hidden_in_stash_tab": false
  },
  {
@@ -5548,6 +5974,7 @@
   "name_ko": "가장 깊은 탑",
   "name_th": "The Deepest Tower",
   "name_zh": "深邃尖塔",
+  "name_tr": "En Derin Kule",
   "hidden_in_stash_tab": true
  },
  {
@@ -5561,6 +5988,7 @@
   "name_ko": "필사적인 동맹",
   "name_th": "The Desperate Alliance",
   "name_zh": "絕望的同盟",
+  "name_tr": "Çaresiz İttifak",
   "hidden_in_stash_tab": false
  },
  {
@@ -5574,6 +6002,7 @@
   "name_ko": "걸신들린 왕관",
   "name_th": "The Devouring Diadem",
   "name_zh": "吞噬之冠",
+  "name_tr": "Yutucu Taç",
   "hidden_in_stash_tab": false
  },
  {
@@ -5587,6 +6016,7 @@
   "name_ko": "공허한 포효",
   "name_th": "The Empty Roar",
   "name_zh": "空洞怒吼",
+  "name_tr": "Boş Kükreme",
   "hidden_in_stash_tab": false
  },
  {
@@ -5600,6 +6030,7 @@
   "name_ko": "영원한 불꽃",
   "name_th": "The Eternal Spark",
   "name_zh": "永恆火花",
+  "name_tr": "Ebedî Kıvılcım",
   "hidden_in_stash_tab": false
  },
  {
@@ -5613,6 +6044,7 @@
   "name_ko": "영원한 응시",
   "name_th": "The Everlasting Gaze",
   "name_zh": "永恆凝視",
+  "name_tr": "Sonsuz Bakış",
   "hidden_in_stash_tab": false
  },
  {
@@ -5626,6 +6058,7 @@
   "name_ko": "도끼의 추락",
   "name_th": "The Fall of the Axe",
   "name_zh": "斧頭之隕",
+  "name_tr": "Balta Düşüşü",
   "hidden_in_stash_tab": false
  },
  {
@@ -5639,6 +6072,7 @@
   "name_ko": "몰락자 진형",
   "name_th": "The Fallen Formation",
   "name_zh": "殞落之形",
+  "name_tr": "Düşen Saflar",
   "hidden_in_stash_tab": true
  },
  {
@@ -5652,6 +6086,7 @@
   "name_ko": "희망의 불길",
   "name_th": "The Flame of Hope",
   "name_zh": "希望之火",
+  "name_tr": "The Flame of Hope",
   "hidden_in_stash_tab": false
  },
  {
@@ -5665,6 +6100,7 @@
   "name_ko": "살점 귀염둥이",
   "name_th": "The Flesh Poppet",
   "name_zh": "血肉傀儡",
+  "name_tr": "Et Kuklası",
   "hidden_in_stash_tab": false
  },
  {
@@ -5678,6 +6114,7 @@
   "name_ko": "악무는 띠",
   "name_th": "The Gnashing Sash",
   "name_zh": "憤恨飾帶",
+  "name_tr": "Öğütücü",
   "hidden_in_stash_tab": false
  },
  {
@@ -5691,6 +6128,7 @@
   "name_ko": "대공사",
   "name_th": "The Grand Project",
   "name_zh": "偉大計劃",
+  "name_tr": "Büyük Proje",
   "hidden_in_stash_tab": false
  },
  {
@@ -5704,6 +6142,7 @@
   "name_ko": "거룩한 국왕",
   "name_th": "The Hallowed Monarch",
   "name_zh": "受祈聖君",
+  "name_tr": "Mukaddes Hükümdar",
   "hidden_in_stash_tab": false
  },
  {
@@ -5717,6 +6156,7 @@
   "name_ko": "신념의 망치",
   "name_th": "The Hammer of Faith",
   "name_zh": "信仰之錘",
+  "name_tr": "İnancın Çekici",
   "hidden_in_stash_tab": false
  },
  {
@@ -5730,6 +6170,7 @@
   "name_ko": "텅 빈 가면",
   "name_th": "The Hollow Mask",
   "name_zh": "聖潔面具",
+  "name_tr": "İçi Boş Maske",
   "hidden_in_stash_tab": false
  },
  {
@@ -5743,6 +6184,7 @@
   "name_ko": "칭송받는 망자",
   "name_th": "The Honoured Dead",
   "name_zh": "光榮死者",
+  "name_tr": "Devoto'nun Bağlılığı",
   "hidden_in_stash_tab": false
  },
  {
@@ -5756,6 +6198,7 @@
   "name_ko": "끝없는 추적",
   "name_th": "The Infinite Pursuit",
   "name_zh": "無盡之距",
+  "name_tr": "Sonu Gelmez Takip",
   "hidden_in_stash_tab": false
  },
  {
@@ -5769,6 +6212,7 @@
   "name_ko": "무사 수행 기사",
   "name_th": "The Knight-errant",
   "name_zh": "漂泊騎士",
+  "name_tr": "Gezgin Şövalye",
   "hidden_in_stash_tab": false
  },
  {
@@ -5782,6 +6226,7 @@
   "name_ko": "마지막 불길",
   "name_th": "The Last Flame",
   "name_zh": "終焉烈焰",
+  "name_tr": "Son Alev",
   "hidden_in_stash_tab": false
  },
  {
@@ -5795,6 +6240,7 @@
   "name_ko": "최후의 한탄",
   "name_th": "The Last Lament",
   "name_zh": "臨終悲歌",
+  "name_tr": "Son Ağıt",
   "hidden_in_stash_tab": false
  },
  {
@@ -5808,6 +6254,7 @@
   "name_ko": "죽음을 부르는 무승부",
   "name_th": "The Lethal Draw",
   "name_zh": "致命抽取",
+  "name_tr": "Ölümcül Ok",
   "hidden_in_stash_tab": false
  },
  {
@@ -5821,6 +6268,7 @@
   "name_ko": "레비아탄",
   "name_th": "The Leviathan",
   "name_zh": "利維坦",
+  "name_tr": "Leviathan",
   "hidden_in_stash_tab": false
  },
  {
@@ -5834,6 +6282,7 @@
   "name_ko": "대가의 깜냥",
   "name_th": "The Master's Reach",
   "name_zh": "主宰之觸",
+  "name_tr": "Üstadın Eli",
   "hidden_in_stash_tab": false
  },
  {
@@ -5847,6 +6296,7 @@
   "name_ko": "변이하는 별",
   "name_th": "The Mutable Star",
   "name_zh": "多變之星",
+  "name_tr": "Değişken Yıldız",
   "hidden_in_stash_tab": false
  },
  {
@@ -5860,6 +6310,7 @@
   "name_ko": "명을 받은 자",
   "name_th": "The Ordained",
   "name_zh": "神授命使",
+  "name_tr": "Haham",
   "hidden_in_stash_tab": false
  },
  {
@@ -5873,6 +6324,7 @@
   "name_ko": "대혼란",
   "name_th": "The Pandemonius",
   "name_zh": "群魔殿",
+  "name_tr": "Curcuna Efendisi",
   "hidden_in_stash_tab": false
  },
  {
@@ -5886,6 +6338,7 @@
   "name_ko": "평화주의자의 영약",
   "name_th": "The Peacemaker's Draught",
   "name_zh": "和平使者藥水",
+  "name_tr": "Arabulucu İlacı",
   "hidden_in_stash_tab": false
  },
  {
@@ -5899,6 +6352,7 @@
   "name_ko": "죄수의 수갑",
   "name_th": "The Prisoner's Manacles",
   "name_zh": "囚犯的鐐銬",
+  "name_tr": "Mahkûm Kelepçesi",
   "hidden_in_stash_tab": false
  },
  {
@@ -5912,6 +6366,7 @@
   "name_ko": "쥐덫",
   "name_th": "The Rat Cage",
   "name_zh": "疫鼠囚籠",
+  "name_tr": "Sıçan Kafesi",
   "hidden_in_stash_tab": false
  },
  {
@@ -5925,6 +6380,7 @@
   "name_ko": "큰까마귀의 떼",
   "name_th": "The Raven's Flock",
   "name_zh": "渡鴉集束",
+  "name_tr": "Kuzgun Sürüsü",
   "hidden_in_stash_tab": false
  },
  {
@@ -5938,6 +6394,7 @@
   "name_ko": "기억된 이야기들",
   "name_th": "The Remembered Tales",
   "name_zh": "被銘記的故事",
+  "name_tr": "Hatırlanan Hikâyeler",
   "hidden_in_stash_tab": false
  },
  {
@@ -5951,6 +6408,7 @@
   "name_ko": "도로의 전사",
   "name_th": "The Road Warrior",
   "name_zh": "無畏戰士",
+  "name_tr": "Sefer Savaşçısı",
   "hidden_in_stash_tab": false
  },
  {
@@ -5964,6 +6422,7 @@
   "name_ko": "시간의 모래",
   "name_th": "The Sands of Time",
   "name_zh": "時間之砂",
+  "name_tr": "Zamanın Kumları",
   "hidden_in_stash_tab": false
  },
  {
@@ -5977,6 +6436,7 @@
   "name_ko": "이글거리는 손길",
   "name_th": "The Searing Touch",
   "name_zh": "熾炎之使",
+  "name_tr": "Kavurucu Dokunuş",
   "hidden_in_stash_tab": false
  },
  {
@@ -5990,6 +6450,7 @@
   "name_ko": "보초",
   "name_th": "The Sentry",
   "name_zh": "哨兵",
+  "name_tr": "Nöbetçi",
   "hidden_in_stash_tab": false
  },
  {
@@ -6003,6 +6464,7 @@
   "name_ko": "미소 짓는 기사",
   "name_th": "The Smiling Knight",
   "name_zh": "微笑騎士",
+  "name_tr": "Gülümseyen Şövalye",
   "hidden_in_stash_tab": false
  },
  {
@@ -6016,6 +6478,7 @@
   "name_ko": "가라앉은 함선",
   "name_th": "The Sunken Vessel",
   "name_zh": "沉船",
+  "name_tr": "Batık Gemi",
   "hidden_in_stash_tab": false
  },
  {
@@ -6029,6 +6492,7 @@
   "name_ko": "포기",
   "name_th": "The Surrender",
   "name_zh": "降伏",
+  "name_tr": "Teslimiyet",
   "hidden_in_stash_tab": false
  },
  {
@@ -6042,6 +6506,7 @@
   "name_ko": "조련",
   "name_th": "The Taming",
   "name_zh": "元素之章",
+  "name_tr": "Terbiye",
   "hidden_in_stash_tab": false
  },
  {
@@ -6055,6 +6520,7 @@
   "name_ko": "마력 깃든 활시위",
   "name_th": "The Thaumic Draw",
   "name_zh": "奇術凝矢",
+  "name_tr": "The Thaumic Draw",
   "hidden_in_stash_tab": false
  },
  {
@@ -6068,6 +6534,7 @@
   "name_ko": "세 마리의 용",
   "name_th": "The Three Dragons",
   "name_zh": "三龍戰紀",
+  "name_tr": "Üçlü Ejderha",
   "hidden_in_stash_tab": false
  },
  {
@@ -6081,6 +6548,7 @@
   "name_ko": "태어나지 않은 리치",
   "name_th": "The Unborn Lich",
   "name_zh": "未誕生的巫妖",
+  "name_tr": "Doğmamış Lich",
   "hidden_in_stash_tab": false
  },
  {
@@ -6094,6 +6562,7 @@
   "name_ko": "해방된 자",
   "name_th": "The Unleashed",
   "name_zh": "釋放者",
+  "name_tr": "Hür",
   "hidden_in_stash_tab": false
  },
  {
@@ -6107,6 +6576,7 @@
   "name_ko": "최정점",
   "name_th": "The Vertex",
   "name_zh": "謎容",
+  "name_tr": "Doruk",
   "hidden_in_stash_tab": false
  },
  {
@@ -6120,6 +6590,7 @@
   "name_ko": "끔찍한 기사",
   "name_th": "The Vile Knight",
   "name_zh": "惡劣騎士",
+  "name_tr": "Alçak Şövalye",
   "hidden_in_stash_tab": false
  },
  {
@@ -6133,6 +6604,7 @@
   "name_ko": "울부짖는 벽",
   "name_th": "The Wailing Wall",
   "name_zh": "哀嚎之牆",
+  "name_tr": "Ağıt Duvarı",
   "hidden_in_stash_tab": true
  },
  {
@@ -6146,6 +6618,7 @@
   "name_ko": "방랑자",
   "name_th": "The Wanderer",
   "name_zh": "漂泊旅者",
+  "name_tr": "Gezgin",
   "hidden_in_stash_tab": false
  },
  {
@@ -6159,6 +6632,7 @@
   "name_ko": "어둠 속의 감시자",
   "name_th": "The Watcher in the Dark",
   "name_zh": "黑暗中的看守者",
+  "name_tr": "Karanlıkta Bekleyen",
   "hidden_in_stash_tab": false
  },
  {
@@ -6172,6 +6646,7 @@
   "name_ko": "속삭이는 얼음",
   "name_th": "The Whispering Ice",
   "name_zh": "冰點低語",
+  "name_tr": "Fısıldayan Buz",
   "hidden_in_stash_tab": false
  },
  {
@@ -6185,6 +6660,7 @@
   "name_ko": "부도덕한 깃펜",
   "name_th": "The Wicked Quill",
   "name_zh": "邪惡羽毛",
+  "name_tr": "Melun Tüykalem",
   "hidden_in_stash_tab": false
  },
  {
@@ -6198,6 +6674,7 @@
   "name_ko": "도둑의 고통",
   "name_th": "Thief's Torment",
   "name_zh": "竊罪",
+  "name_tr": "Hırsızın Azabı",
   "hidden_in_stash_tab": false
  },
  {
@@ -6211,6 +6688,7 @@
   "name_ko": "실오라기 같은 빛",
   "name_th": "Threaded Light",
   "name_zh": "縫紉之光",
+  "name_tr": "Dokuma Işık",
   "hidden_in_stash_tab": false
  },
  {
@@ -6224,6 +6702,7 @@
   "name_ko": "전율강철",
   "name_th": "Thrillsteel",
   "name_zh": "顫慄之鋼",
+  "name_tr": "Çelikcoşku",
   "hidden_in_stash_tab": false
  },
  {
@@ -6237,6 +6716,7 @@
   "name_ko": "천둥 주먹",
   "name_th": "Thunderfist",
   "name_zh": "轟天雷",
+  "name_tr": "Fırtınayumruk",
   "hidden_in_stash_tab": false
  },
  {
@@ -6250,6 +6730,7 @@
   "name_ko": "우레걸음",
   "name_th": "Thunderstep",
   "name_zh": "雷霆步伐",
+  "name_tr": "Yıldırım Adımı",
   "hidden_in_stash_tab": true
  },
  {
@@ -6263,6 +6744,7 @@
   "name_ko": "물결 분쇄기",
   "name_th": "Tidebreaker",
   "name_zh": "破浪者",
+  "name_tr": "Gelgitkıran",
   "hidden_in_stash_tab": false
  },
  {
@@ -6276,6 +6758,7 @@
   "name_ko": "거신부패 비늘 갑옷",
   "name_th": "Titanrot Cataphract",
   "name_zh": "泰坦腐化重騎兵",
+  "name_tr": "Titançürüğü Savaş Zırhı",
   "hidden_in_stash_tab": false
  },
  {
@@ -6289,6 +6772,7 @@
   "name_ko": "횃불 참나무 층계",
   "name_th": "Torchoak Step",
   "name_zh": "火柳之步",
+  "name_tr": "Kormeşe Adımı",
   "hidden_in_stash_tab": false
  },
  {
@@ -6302,6 +6786,7 @@
   "name_ko": "짓발가락",
   "name_th": "Trampletoe",
   "name_zh": "踐踏之鞋",
+  "name_tr": "Ezici Adım",
   "hidden_in_stash_tab": false
  },
  {
@@ -6315,6 +6800,7 @@
   "name_ko": "나무손가락",
   "name_th": "Treefingers",
   "name_zh": "樹木之指",
+  "name_tr": "Ağaçparmak",
   "hidden_in_stash_tab": false
  },
  {
@@ -6328,6 +6814,7 @@
   "name_ko": "참호목",
   "name_th": "Trenchtimbre",
   "name_zh": "壕溝之音",
+  "name_tr": "Siper Tınısı",
   "hidden_in_stash_tab": false
  },
  {
@@ -6341,6 +6828,7 @@
   "name_ko": "트레피나",
   "name_th": "Trephina",
   "name_zh": "崔非那",
+  "name_tr": "Cerrah Testeresi",
   "hidden_in_stash_tab": false
  },
  {
@@ -6354,6 +6842,7 @@
   "name_ko": "뒤틀린 천공인",
   "name_th": "Twisted Empyrean",
   "name_zh": "畸變星穹",
+  "name_tr": "Çarpık Sema",
   "hidden_in_stash_tab": false
  },
  {
@@ -6367,6 +6856,7 @@
   "name_ko": "폭정의 손아귀",
   "name_th": "Tyranny's Grip",
   "name_zh": "暴政之握",
+  "name_tr": "Zorba Yumruğu",
   "hidden_in_stash_tab": false
  },
  {
@@ -6380,6 +6870,7 @@
   "name_ko": "우트레드의 성배",
   "name_th": "Uhtred's Chalice",
   "name_zh": "烏特雷的聖杯",
+  "name_tr": "Uhtred'in Kadehi",
   "hidden_in_stash_tab": false
  },
  {
@@ -6393,6 +6884,7 @@
   "name_ko": "불멸의 탯줄",
   "name_th": "Umbilicus Immortalis",
   "name_zh": "不朽繫命",
+  "name_tr": "Ölümsüzlük Kordonu",
   "hidden_in_stash_tab": false
  },
  {
@@ -6406,6 +6898,7 @@
   "name_ko": "죽지 않는 증오",
   "name_th": "Undying Hate",
   "name_zh": "不朽恨意",
+  "name_tr": "Dinmeyen Nefret",
   "hidden_in_stash_tab": false
  },
  {
@@ -6419,6 +6912,7 @@
   "name_ko": "예기치 못한 결과",
   "name_th": "Unforeseen Consequences",
   "name_zh": "始料未及的後果",
+  "name_tr": "Beklenmedik Sonuç",
   "hidden_in_stash_tab": false
  },
  {
@@ -6432,6 +6926,7 @@
   "name_ko": "웅힐의 조화",
   "name_th": "Ungil's Harmony",
   "name_zh": "恩吉爾的和諧",
+  "name_tr": "Ungil'in Uyumu",
   "hidden_in_stash_tab": false
  },
  {
@@ -6445,6 +6940,7 @@
   "name_ko": "발라코의 포효",
   "name_th": "Valako's Roar",
   "name_zh": "瓦拉庫之吼",
+  "name_tr": "Valako'nun Kükremesi",
   "hidden_in_stash_tab": false
  },
  {
@@ -6458,6 +6954,7 @@
   "name_ko": "발라코의 악덕",
   "name_th": "Valako's Vice",
   "name_zh": "瓦拉庫之惡",
+  "name_tr": "Valako'nun Habisliği",
   "hidden_in_stash_tab": false
  },
  {
@@ -6471,6 +6968,7 @@
   "name_ko": "밤의 장막",
   "name_th": "Veil of the Night",
   "name_zh": "夜幕",
+  "name_tr": "Gece Miğferi",
   "hidden_in_stash_tab": false
  },
  {
@@ -6484,6 +6982,7 @@
   "name_ko": "장막송곳",
   "name_th": "Veilpiercer",
   "name_zh": "破帷者",
+  "name_tr": "Örtüdelen",
   "hidden_in_stash_tab": false
  },
  {
@@ -6497,6 +6996,7 @@
   "name_ko": "혈관 관통",
   "name_th": "Venopuncture",
   "name_zh": "脈絡針刺",
+  "name_tr": "Venopunktur",
   "hidden_in_stash_tab": false
  },
  {
@@ -6510,6 +7010,7 @@
   "name_ko": "벤토의 도박",
   "name_th": "Ventor's Gamble",
   "name_zh": "賭神芬多",
+  "name_tr": "Ventor'un Kumarı",
   "hidden_in_stash_tab": false
  },
  {
@@ -6523,6 +7024,7 @@
   "name_ko": "어둠의 자취",
   "name_th": "Vestige of Darkness",
   "name_zh": "幽暗殘餘",
+  "name_tr": "Karanlık Kalıntısı",
   "hidden_in_stash_tab": false
  },
  {
@@ -6536,6 +7038,7 @@
   "name_ko": "경계하는 시야",
   "name_th": "Vigilant View",
   "name_zh": "警戒之視",
+  "name_tr": "Tedbirli Bakış",
   "hidden_in_stash_tab": false
  },
  {
@@ -6549,6 +7052,7 @@
   "name_ko": "끔찍한 성찬식",
   "name_th": "Vile Communion",
   "name_zh": "穢惡聖餐",
+  "name_tr": "Vile Communion",
   "hidden_in_stash_tab": false
  },
  {
@@ -6562,6 +7066,7 @@
   "name_ko": "독사의 서약",
   "name_th": "Viper's Pledge",
   "name_zh": "毒蛇之誓",
+  "name_tr": "Engereğin Yemini",
   "hidden_in_stash_tab": false
  },
  {
@@ -6575,6 +7080,7 @@
   "name_ko": "비스 모티스",
   "name_th": "Vis Mortis",
   "name_zh": "兀鳴",
+  "name_tr": "Ölümün Gücü",
   "hidden_in_stash_tab": false
  },
  {
@@ -6588,6 +7094,7 @@
   "name_ko": "아야의 얼굴",
   "name_th": "Visage of Ayah",
   "name_zh": "艾雅面紗",
+  "name_tr": "Ayah'ın Başlığı",
   "hidden_in_stash_tab": false
  },
  {
@@ -6601,6 +7108,7 @@
   "name_ko": "낙원의 환영",
   "name_th": "Visions of Paradise",
   "name_zh": "天堂異象",
+  "name_tr": "Cennet Görüsü",
   "hidden_in_stash_tab": false
  },
  {
@@ -6614,6 +7122,7 @@
   "name_ko": "목소리",
   "name_th": "Voices",
   "name_zh": "嗓音",
+  "name_tr": "Fikir",
   "hidden_in_stash_tab": false
  },
  {
@@ -6627,6 +7136,7 @@
   "name_ko": "볼의 보호자",
   "name_th": "Voll's Protector",
   "name_zh": "福爾的戰鎧",
+  "name_tr": "Voll'un Muhafızı",
   "hidden_in_stash_tab": false
  },
  {
@@ -6640,6 +7150,7 @@
   "name_ko": "전도성 균열",
   "name_th": "Voltaxic Rift",
   "name_zh": "魔暴之痕",
+  "name_tr": "Voltik Yırtık",
   "hidden_in_stash_tab": false
  },
  {
@@ -6653,6 +7164,7 @@
   "name_ko": "나오마의 맹세",
   "name_th": "Vow of Naoma",
   "name_zh": "納歐瑪之誓",
+  "name_tr": "Naoma'nın Yemini",
   "hidden_in_stash_tab": false
  },
  {
@@ -6666,6 +7178,7 @@
   "name_ko": "허리문",
   "name_th": "Waistgate",
   "name_zh": "腰閥",
+  "name_tr": "Bel Koruması",
   "hidden_in_stash_tab": false
  },
  {
@@ -6679,6 +7192,7 @@
   "name_ko": "파괴의 경야",
   "name_th": "Wake of Destruction",
   "name_zh": "覆滅之兆",
+  "name_tr": "Harabe Yolu",
   "hidden_in_stash_tab": false
  },
  {
@@ -6692,6 +7206,7 @@
   "name_ko": "방랑하는 성유물 보관실",
   "name_th": "Wandering Reliquary",
   "name_zh": "流浪寶庫",
+  "name_tr": "Seyyar Emanet Sandığı",
   "hidden_in_stash_tab": false
  },
  {
@@ -6705,6 +7220,7 @@
   "name_ko": "방랑벽",
   "name_th": "Wanderlust",
   "name_zh": "苦行之履",
+  "name_tr": "Keşfetme Arzusu",
   "hidden_in_stash_tab": false
  },
  {
@@ -6718,6 +7234,7 @@
   "name_ko": "파도형성자",
   "name_th": "Waveshaper",
   "name_zh": "浪湧塑形器",
+  "name_tr": "Dalgabiçen",
   "hidden_in_stash_tab": false
  },
  {
@@ -6731,6 +7248,7 @@
   "name_ko": "형제의 속삭임",
   "name_th": "Whisper of the Brotherhood",
   "name_zh": "意志低語",
+  "name_tr": "Kardeşlik Fısıltısı",
   "hidden_in_stash_tab": false
  },
  {
@@ -6744,6 +7262,7 @@
   "name_ko": "과부의 치세",
   "name_th": "Widow's Reign",
   "name_zh": "寡婦統治",
+  "name_tr": "Dulun Saltanatı",
   "hidden_in_stash_tab": false
  },
  {
@@ -6757,6 +7276,7 @@
   "name_ko": "과부우박",
   "name_th": "Widowhail",
   "name_zh": "鰥寡之托",
+  "name_tr": "Dulağıdı",
   "hidden_in_stash_tab": false
  },
  {
@@ -6770,6 +7290,7 @@
   "name_ko": "낙원으로 열린 창",
   "name_th": "Window to Paradise",
   "name_zh": "通往天堂之窗",
+  "name_tr": "Cennete Açılan Pencere",
   "hidden_in_stash_tab": false
  },
  {
@@ -6783,6 +7304,7 @@
   "name_ko": "윈드리퍼",
   "name_th": "Windripper",
   "name_zh": "裂風",
+  "name_tr": "Rüzgârbiçen",
   "hidden_in_stash_tab": false
  },
  {
@@ -6796,6 +7318,7 @@
   "name_ko": "바람의 괴성",
   "name_th": "Windscream",
   "name_zh": "惡風足跡",
+  "name_tr": "Rüzgârferyadı",
   "hidden_in_stash_tab": false
  },
  {
@@ -6809,6 +7332,7 @@
   "name_ko": "카일린의 날개",
   "name_th": "Wings of Caelyn",
   "name_zh": "凱林之翼",
+  "name_tr": "Caelyn'in Kanatları",
   "hidden_in_stash_tab": false
  },
  {
@@ -6822,6 +7346,7 @@
   "name_ko": "겨울의 추위",
   "name_th": "Winter's Bite",
   "name_zh": "寒冬嚙蝕",
+  "name_tr": "Kış Isırığı",
   "hidden_in_stash_tab": false
  },
  {
@@ -6835,6 +7360,7 @@
   "name_ko": "기적의 발판",
   "name_th": "Wondertrap",
   "name_zh": "迴光之跡",
+  "name_tr": "Mucizekapan",
   "hidden_in_stash_tab": false
  },
  {
@@ -6848,6 +7374,7 @@
   "name_ko": "포위당한 레이클라스트",
   "name_th": "Wraeclast Besieged",
   "name_zh": "被圍攻的瓦爾克拉斯",
+  "name_tr": "Wraeclast Kuşatması",
   "hidden_in_stash_tab": false
  },
  {
@@ -6861,6 +7388,7 @@
   "name_ko": "늑대의 천적",
   "name_th": "Wulfsbane",
   "name_zh": "狼之禍",
+  "name_tr": "Kurtkıran",
   "hidden_in_stash_tab": false
  },
  {
@@ -6874,6 +7402,7 @@
   "name_ko": "와일룬드의 말뚝",
   "name_th": "Wylund's Stake",
   "name_zh": "威倫德的木樁",
+  "name_tr": "Wylund'un Kazığı",
   "hidden_in_stash_tab": true
  },
  {
@@ -6887,6 +7416,7 @@
   "name_ko": "조프의 피",
   "name_th": "Xoph's Blood",
   "name_zh": "索伏之血",
+  "name_tr": "Xoph'un Kanı",
   "hidden_in_stash_tab": false
  },
  {
@@ -6900,6 +7430,7 @@
   "name_ko": "고통의 멍에",
   "name_th": "Yoke of Suffering",
   "name_zh": "磨難之軛",
+  "name_tr": "Çile Boyunduruğu",
   "hidden_in_stash_tab": false
  },
  {
@@ -6913,6 +7444,7 @@
   "name_ko": "이리엘의 훈육",
   "name_th": "Yriel's Fostering",
   "name_zh": "伊瑞的栽培",
+  "name_tr": "Yriel'in Himayesi",
   "hidden_in_stash_tab": false
  },
  {
@@ -6926,6 +7458,7 @@
   "name_ko": "자이다의 장수",
   "name_th": "Zaida's Longevity",
   "name_zh": "扎伊達的長壽",
+  "name_tr": "Zaida'nın Uzun Ömrü",
   "hidden_in_stash_tab": false
  },
  {
@@ -6939,6 +7472,7 @@
   "name_ko": "잘라틀의 노여움",
   "name_th": "Zalatl's Ire",
   "name_zh": "札爾特之怒",
+  "name_tr": "Zalatl's Ire",
   "hidden_in_stash_tab": false
  },
  {
@@ -6952,6 +7486,7 @@
   "name_ko": "제르피의 시원",
   "name_th": "Zerphi's Genesis",
   "name_zh": "澤佛伊的創世紀",
+  "name_tr": "Zerphi'nin Yaratılışı",
   "hidden_in_stash_tab": false
  },
  {
@@ -6965,6 +7500,7 @@
   "name_ko": "제르피의 모포",
   "name_th": "Zerphi's Serape",
   "name_zh": "澤佛伊披肩",
+  "name_tr": "Zerphi'nin Serapesi",
   "hidden_in_stash_tab": false
  }
 ]

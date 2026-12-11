@@ -10,7 +10,8 @@
   "name_ja": "鑑定の巻物",
   "name_ko": "감정 주문서",
   "name_th": "Scroll of Wisdom",
-  "name_zh": "知識卷軸"
+  "name_zh": "知識卷軸",
+  "name_tr": "Bilgelik Parşömeni"
  },
  {
   "id": "transmute",
@@ -23,7 +24,8 @@
   "name_ja": "変成のオーブ",
   "name_ko": "진화의 오브",
   "name_th": "Orb of Transmutation",
-  "name_zh": "蛻變石"
+  "name_zh": "蛻變石",
+  "name_tr": "Dönüşüm Küresi"
  },
  {
   "id": "greater-orb-of-transmutation",
@@ -36,7 +38,8 @@
   "name_ja": "変成のオーブ (上級)",
   "name_ko": "상위 진화의 오브",
   "name_th": "Orb of Transmutation ชั้นสูง",
-  "name_zh": "高階蛻變石"
+  "name_zh": "高階蛻變石",
+  "name_tr": "Üstün Dönüşüm Küresi"
  },
  {
   "id": "perfect-orb-of-transmutation",
@@ -49,7 +52,8 @@
   "name_ja": "変成のオーブ (完全)",
   "name_ko": "완벽한 진화의 오브",
   "name_th": "Orb of Transmutation ไร้ที่ติ",
-  "name_zh": "完美蛻變石"
+  "name_zh": "完美蛻變石",
+  "name_tr": "Kusursuz Dönüşüm Küresi"
  },
  {
   "id": "aug",
@@ -62,7 +66,8 @@
   "name_ja": "増強のオーブ",
   "name_ko": "확장의 오브",
   "name_th": "Orb of Augmentation",
-  "name_zh": "增幅石"
+  "name_zh": "增幅石",
+  "name_tr": "Takviye Küresi"
  },
  {
   "id": "greater-orb-of-augmentation",
@@ -75,7 +80,8 @@
   "name_ja": "増強のオーブ (上級)",
   "name_ko": "상위 확장의 오브",
   "name_th": "Orb of Augmentation ชั้นสูง",
-  "name_zh": "高階增幅石"
+  "name_zh": "高階增幅石",
+  "name_tr": "Üstün Takviye Küresi"
  },
  {
   "id": "perfect-orb-of-augmentation",
@@ -88,7 +94,8 @@
   "name_ja": "増強のオーブ (完全)",
   "name_ko": "완벽한 확장의 오브",
   "name_th": "Orb of Augmentation ไร้ที่ติ",
-  "name_zh": "完美增幅石"
+  "name_zh": "完美增幅石",
+  "name_tr": "Kusursuz Takviye Küresi"
  },
  {
   "id": "chance",
@@ -101,7 +108,8 @@
   "name_ja": "可能性のオーブ",
   "name_ko": "기회의 오브",
   "name_th": "Orb of Chance",
-  "name_zh": "機會石"
+  "name_zh": "機會石",
+  "name_tr": "Şans Küresi"
  },
  {
   "id": "alch",
@@ -114,7 +122,8 @@
   "name_ja": "錬金術のオーブ",
   "name_ko": "연금술의 오브",
   "name_th": "Orb of Alchemy",
-  "name_zh": "點金石"
+  "name_zh": "點金石",
+  "name_tr": "Simya Küresi"
  },
  {
   "id": "chaos",
@@ -127,7 +136,8 @@
   "name_ja": "カオスオーブ",
   "name_ko": "카오스 오브",
   "name_th": "Chaos Orb",
-  "name_zh": "混沌石"
+  "name_zh": "混沌石",
+  "name_tr": "Kaos Küresi"
  },
  {
   "id": "greater-chaos-orb",
@@ -140,7 +150,8 @@
   "name_ja": "カオスオーブ (上級)",
   "name_ko": "상위 카오스 오브",
   "name_th": "Chaos Orb ชั้นสูง",
-  "name_zh": "高階混沌石"
+  "name_zh": "高階混沌石",
+  "name_tr": "Üstün Kaos Küresi"
  },
  {
   "id": "perfect-chaos-orb",
@@ -153,7 +164,8 @@
   "name_ja": "カオスオーブ (完全)",
   "name_ko": "완벽한 카오스 오브",
   "name_th": "Chaos Orb ไร้ที่ติ",
-  "name_zh": "完美混沌石"
+  "name_zh": "完美混沌石",
+  "name_tr": "Kusursuz Kaos Küresi"
  },
  {
   "id": "vaal",
@@ -166,7 +178,8 @@
   "name_ja": "ヴァールオーブ",
   "name_ko": "바알 오브",
   "name_th": "Vaal Orb",
-  "name_zh": "瓦爾寶珠"
+  "name_zh": "瓦爾寶珠",
+  "name_tr": "Vaal Küresi"
  },
  {
   "id": "regal",
@@ -179,7 +192,8 @@
   "name_ja": "王者のオーブ",
   "name_ko": "제왕의 오브",
   "name_th": "Regal Orb",
-  "name_zh": "富豪石"
+  "name_zh": "富豪石",
+  "name_tr": "<if:possessive>{Asil Küresi}<else>{Asil Küre}"
  },
  {
   "id": "greater-regal-orb",
@@ -192,7 +206,8 @@
   "name_ja": "王者のオーブ (上級)",
   "name_ko": "상위 제왕의 오브",
   "name_th": "Regal Orb ชั้นสูง",
-  "name_zh": "高階富豪石"
+  "name_zh": "高階富豪石",
+  "name_tr": "<if:possessive>{Üstün Asil Küresi}<else>{Üstün Asil Küre}"
  },
  {
   "id": "perfect-regal-orb",
@@ -205,7 +220,8 @@
   "name_ja": "王者のオーブ (完全)",
   "name_ko": "완벽한 제왕의 오브",
   "name_th": "Regal Orb ไร้ที่ติ",
-  "name_zh": "完美富豪石"
+  "name_zh": "完美富豪石",
+  "name_tr": "<if:possessive>{Kusursuz Asil Küresi}<else>{Kusursuz Asil Küre}"
  },
  {
   "id": "exalted",
@@ -218,7 +234,8 @@
   "name_ja": "高貴なオーブ",
   "name_ko": "엑잘티드 오브",
   "name_th": "Exalted Orb",
-  "name_zh": "崇高石"
+  "name_zh": "崇高石",
+  "name_tr": "<if:possessive>{Yüce Küresi}<else>{Yüce Küre}"
  },
  {
   "id": "greater-exalted-orb",
@@ -231,7 +248,8 @@
   "name_ja": "高貴なオーブ (上級)",
   "name_ko": "상위 엑잘티드 오브",
   "name_th": "Exalted Orb ชั้นสูง",
-  "name_zh": "高階崇高石"
+  "name_zh": "高階崇高石",
+  "name_tr": "<if:possessive>{Üstün Yüce Küresi}<else>{Üstün Yüce Küre}"
  },
  {
   "id": "perfect-exalted-orb",
@@ -244,7 +262,8 @@
   "name_ja": "高貴なオーブ (完全)",
   "name_ko": "완벽한 엑잘티드 오브",
   "name_th": "Exalted Orb ไร้ที่ติ",
-  "name_zh": "完美崇高石"
+  "name_zh": "完美崇高石",
+  "name_tr": "<if:possessive>{Kusursuz Yüce Küresi}<else>{Kusursuz Yüce Küre}"
  },
  {
   "id": "divine",
@@ -257,7 +276,8 @@
   "name_ja": "神のオーブ",
   "name_ko": "신성한 오브",
   "name_th": "Divine Orb",
-  "name_zh": "神聖石"
+  "name_zh": "神聖石",
+  "name_tr": "<if:possessive>{İlahi Küresi}<else>{İlahi Küre}"
  },
  {
   "id": "annul",
@@ -270,7 +290,8 @@
   "name_ja": "消去のオーブ",
   "name_ko": "소멸의 오브",
   "name_th": "Orb of Annulment",
-  "name_zh": "無效石"
+  "name_zh": "無效石",
+  "name_tr": "Hükümsüzlük Küresi"
  },
  {
   "id": "artificers",
@@ -283,7 +304,8 @@
   "name_ja": "熟練工のオーブ",
   "name_ko": "숙련공의 오브",
   "name_th": "Artificer's Orb",
-  "name_zh": "巧匠石"
+  "name_zh": "巧匠石",
+  "name_tr": "Zanaatkârın Küresi"
  },
  {
   "id": "fracturing-orb",
@@ -296,7 +318,8 @@
   "name_ja": "フラクチャーオーブ",
   "name_ko": "분열의 오브",
   "name_th": "Fracturing Orb",
-  "name_zh": "破裂石"
+  "name_zh": "破裂石",
+  "name_tr": "Kırılma Küresi"
  },
  {
   "id": "mirror",
@@ -309,7 +332,8 @@
   "name_ja": "カランドラの鏡",
   "name_ko": "칼란드라의 거울",
   "name_th": "Mirror of Kalandra",
-  "name_zh": "卡蘭德的魔鏡"
+  "name_zh": "卡蘭德的魔鏡",
+  "name_tr": "Kalandra'nın Aynası"
  },
  {
   "id": "hinekoras-lock",
@@ -322,7 +346,8 @@
   "name_ja": "ヒネコラの髪束",
   "name_ko": "히네코라의 머리카락",
   "name_th": "ปอยผมของฮิเนโครา",
-  "name_zh": "悉妮蔻拉的髮絲"
+  "name_zh": "悉妮蔻拉的髮絲",
+  "name_tr": "Hinekora'nın Buklesi"
  },
  {
   "id": "cryptic-key",
@@ -335,7 +360,8 @@
   "name_ja": "謎の鍵",
   "name_ko": "난해한 열쇠",
   "name_th": "กุญแจลึกลับ",
-  "name_zh": "晦澀之鑰"
+  "name_zh": "晦澀之鑰",
+  "name_tr": "Şifreli Anahtar"
  },
  {
   "id": "lesser-jewellers-orb",
@@ -348,7 +374,8 @@
   "name_ja": "宝飾職人のオーブ (見習い)",
   "name_ko": "하위 쥬얼러 오브",
   "name_th": "Jeweller's Orb ชั้นต่ำ",
-  "name_zh": "低階工匠石"
+  "name_zh": "低階工匠石",
+  "name_tr": "Zayıf Mücevhercinin Küresi"
  },
  {
   "id": "greater-jewellers-orb",
@@ -361,7 +388,8 @@
   "name_ja": "宝飾職人のオーブ (上級)",
   "name_ko": "상위 쥬얼러 오브",
   "name_th": "Jeweller's Orb ชั้นสูง",
-  "name_zh": "高階工匠石"
+  "name_zh": "高階工匠石",
+  "name_tr": "Üstün Mücevhercinin Küresi"
  },
  {
   "id": "perfect-jewellers-orb",
@@ -374,7 +402,8 @@
   "name_ja": "宝飾職人のオーブ (完全)",
   "name_ko": "완벽한 쥬얼러 오브",
   "name_th": "Jeweller's Orb ไร้ที่ติ",
-  "name_zh": "完美工匠石"
+  "name_zh": "完美工匠石",
+  "name_tr": "Kusursuz Mücevhercinin Küresi"
  },
  {
   "id": "scrap",
@@ -387,7 +416,8 @@
   "name_ja": "鎧鍛冶の端材",
   "name_ko": "방어구 장인의 고철",
   "name_th": "Armourer's Scrap",
-  "name_zh": "護甲片"
+  "name_zh": "護甲片",
+  "name_tr": "Zırhçının Hurdası"
  },
  {
   "id": "whetstone",
@@ -400,7 +430,8 @@
   "name_ja": "鍛冶屋の砥石",
   "name_ko": "대장장이의 숫돌",
   "name_th": "Blacksmith's Whetstone",
-  "name_zh": "磨刀石"
+  "name_zh": "磨刀石",
+  "name_tr": "Demircinin Bileği Taşı"
  },
  {
   "id": "etcher",
@@ -413,7 +444,8 @@
   "name_ja": "秘術師の彫刻針",
   "name_ko": "신비학자의 식각기",
   "name_th": "Arcanist's Etcher",
-  "name_zh": "奧術蝕刻師"
+  "name_zh": "奧術蝕刻師",
+  "name_tr": "Gizemcinin Oymacı"
  },
  {
   "id": "bauble",
@@ -426,7 +458,8 @@
   "name_ja": "ガラス吹きの飾り玉",
   "name_ko": "유리직공의 방울",
   "name_th": "Glassblower's Bauble",
-  "name_zh": "玻璃彈珠"
+  "name_zh": "玻璃彈珠",
+  "name_tr": "Cam Ustasının Boncuğu"
  },
  {
   "id": "gcp",
@@ -439,7 +472,8 @@
   "name_ja": "宝石細工師のプリズム",
   "name_ko": "세공사의 프리즘",
   "name_th": "Gemcutter's Prism",
-  "name_zh": "寶石匠的稜鏡"
+  "name_zh": "寶石匠的稜鏡",
+  "name_tr": "Mücevher İşlemecisinin Prizması"
  },
  {
   "id": "transmutation-shard",
@@ -452,7 +486,8 @@
   "name_ja": "変成のシャード",
   "name_ko": "진화의 파편",
   "name_th": "เศษ Transmutation",
-  "name_zh": "蛻變石碎片"
+  "name_zh": "蛻變石碎片",
+  "name_tr": "Dönüşüm Parçacığı"
  },
  {
   "id": "chance-shard",
@@ -465,7 +500,8 @@
   "name_ja": "可能性のシャード",
   "name_ko": "기회의 파편",
   "name_th": "เศษ Chance",
-  "name_zh": "機率碎片"
+  "name_zh": "機率碎片",
+  "name_tr": "Şans Parçacığı"
  },
  {
   "id": "regal-shard",
@@ -478,7 +514,8 @@
   "name_ja": "王者のシャード",
   "name_ko": "제왕의 파편",
   "name_th": "เศษ Regal",
-  "name_zh": "富豪石碎片"
+  "name_zh": "富豪石碎片",
+  "name_tr": "Asil Parçacığı"
  },
  {
   "id": "artificers-shard",
@@ -491,7 +528,8 @@
   "name_ja": "熟練工のシャード",
   "name_ko": "숙련공의 파편",
   "name_th": "เศษ Artificer",
-  "name_zh": "工匠碎片"
+  "name_zh": "工匠碎片",
+  "name_tr": "Zanaakâr Parçacığı"
  },
  {
   "id": "idol-of-estazunti",
@@ -504,7 +542,8 @@
   "name_ja": "エスタズンティの偶像",
   "name_ko": "에스타준티의 우상",
   "name_th": "เทวรูปแห่งเอสตาซุนที",
-  "name_zh": "艾斯祖太之偶"
+  "name_zh": "艾斯祖太之偶",
+  "name_tr": "Estazunti'nin İdolü"
  },
  {
   "id": "runic-splinter",
@@ -517,7 +556,8 @@
   "name_ja": "ルーニックスプリンター",
   "name_ko": "룬 파편",
   "name_th": "สะเก็ดอักขรา",
-  "name_zh": "符文斷片"
+  "name_zh": "符文斷片",
+  "name_tr": "<if:possessive>{Rünik Parçası}<else>{Rünik Parça}"
  },
  {
   "id": "kulemaks-invitation",
@@ -530,7 +570,8 @@
   "name_ja": "クーラマクの招待状",
   "name_ko": "쿨레막의 초대",
   "name_th": "คำเชิญของคูเลมาค",
-  "name_zh": "骷髏馬克的邀請"
+  "name_zh": "骷髏馬克的邀請",
+  "name_tr": "Kulemak'ın Daveti"
  },
  {
   "id": "breachlord-sac",
@@ -543,7 +584,8 @@
   "name_ja": "ブリーチロードの供物",
   "name_ko": "균열 군주 낭",
   "name_th": "ถุงน้ำบรีชลอร์ด",
-  "name_zh": "裂痕領主囊腫"
+  "name_zh": "裂痕領主囊腫",
+  "name_tr": "Yarıkefendisi Kesesi"
  },
  {
   "id": "cowardly-fate",
@@ -556,7 +598,8 @@
   "name_ja": "臆病者の運命",
   "name_ko": "비겁한 운명",
   "name_th": "ชะตาขี้ขลาด",
-  "name_zh": "怯懦之運"
+  "name_zh": "怯懦之運",
+  "name_tr": "Korkak Kader"
  },
  {
   "id": "deadly-fate",
@@ -569,7 +612,8 @@
   "name_ja": "致死の運命",
   "name_ko": "치명적인 운명",
   "name_th": "ชะตาอันตราย",
-  "name_zh": "致命之運"
+  "name_zh": "致命之運",
+  "name_tr": "Ölümcül Kader"
  },
  {
   "id": "victorious-fate",
@@ -582,7 +626,8 @@
   "name_ja": "勝利の運命",
   "name_ko": "승리의 운명",
   "name_th": "ชะตานำชัย",
-  "name_zh": "勝利之運"
+  "name_zh": "勝利之運",
+  "name_tr": "Galip Kader"
  },
  {
   "id": "ancient-crisis-fragment",
@@ -595,7 +640,8 @@
   "name_ja": "古代の危機のフラグメント",
   "name_ko": "고대 위기 조각",
   "name_th": "ชิ้นส่วนวิกฤตโบราณ",
-  "name_zh": "遠古危機碎片"
+  "name_zh": "遠古危機碎片",
+  "name_tr": "Kadim Buhran Parçası"
  },
  {
   "id": "faded-crisis-fragment",
@@ -608,7 +654,8 @@
   "name_ja": "色褪せた危機のフラグメント",
   "name_ko": "빛바랜 위기 조각",
   "name_th": "ชิ้นส่วนวิกฤตเลือนหาย",
-  "name_zh": "褪色危機碎片"
+  "name_zh": "褪色危機碎片",
+  "name_tr": "Solmuş Buhran Parçası"
  },
  {
   "id": "weathered-crisis-fragment",
@@ -621,7 +668,8 @@
   "name_ja": "風化した危機のフラグメント",
   "name_ko": "풍화된 위기 조각",
   "name_th": "ชิ้นส่วนวิกฤตสึกกร่อน",
-  "name_zh": "風化危機碎片"
+  "name_zh": "風化危機碎片",
+  "name_tr": "Aşınmış Buhran Parçası"
  },
  {
   "id": "primary-calamity-fragment",
@@ -634,7 +682,8 @@
   "name_ja": "第一の災厄のフラグメント",
   "name_ko": "1차 대재난 조각",
   "name_th": "ชิ้นส่วนเภทภัยเอก",
-  "name_zh": "第一血禍碎片"
+  "name_zh": "第一血禍碎片",
+  "name_tr": "Birincil Felaket Parçası"
  },
  {
   "id": "secondary-calamity-fragment",
@@ -647,7 +696,8 @@
   "name_ja": "第二の災厄のフラグメント",
   "name_ko": "2차 대재난 조각",
   "name_th": "ชิ้นส่วนเภทภัยโท",
-  "name_zh": "第二血禍碎片"
+  "name_zh": "第二血禍碎片",
+  "name_tr": "İkincil Felaket Parçası"
  },
  {
   "id": "tertiary-calamity-fragment",
@@ -660,7 +710,8 @@
   "name_ja": "第三の災厄のフラグメント",
   "name_ko": "3차 대재난 조각",
   "name_th": "ชิ้นส่วนเภทภัยตรี",
-  "name_zh": "第三血禍碎片"
+  "name_zh": "第三血禍碎片",
+  "name_tr": "Üçüncül Felaket Parçası"
  },
  {
   "id": "origin-spark",
@@ -673,7 +724,8 @@
   "name_ja": "起源の火花",
   "name_ko": "기원 전기불꽃",
   "name_th": "ประกายต้นกำเนิด",
-  "name_zh": "原初光輝"
+  "name_zh": "原初光輝",
+  "name_tr": "Köken Kıvılcımı"
  },
  {
   "id": "origin-cradle",
@@ -686,7 +738,8 @@
   "name_ja": "起源の揺りかご",
   "name_ko": "기원 요람",
   "name_th": "ไข่ต้นกำเนิด",
-  "name_zh": "原初搖籃"
+  "name_zh": "原初搖籃",
+  "name_tr": "Köken Beşiği"
  },
  {
   "id": "origin-core",
@@ -699,7 +752,8 @@
   "name_ja": "起源のコア",
   "name_ko": "기원 핵",
   "name_th": "แกนต้นกำเนิด",
-  "name_zh": "原初核心"
+  "name_zh": "原初核心",
+  "name_tr": "Köken Çekirdeği"
  },
  {
   "id": "seviras-first-signet",
@@ -712,7 +766,8 @@
   "name_ja": "セヴィラの第一の印章",
   "name_ko": "세비라의 첫 번째 인장",
   "name_th": "แหวนตราเซวิร่าวงแรก",
-  "name_zh": "瑟薇拉的第一圖印"
+  "name_zh": "瑟薇拉的第一圖印",
+  "name_tr": "Sevira'nın İlk Mührü"
  },
  {
   "id": "seviras-second-signet",
@@ -725,7 +780,8 @@
   "name_ja": "セヴィラの第二の印章",
   "name_ko": "세비라의 두 번째 인장",
   "name_th": "แหวนตราเซวิร่าวงที่สอง",
-  "name_zh": "瑟薇拉的第二圖印"
+  "name_zh": "瑟薇拉的第二圖印",
+  "name_tr": "Sevira'nın İkinci Mührü"
  },
  {
   "id": "seviras-third-signet",
@@ -738,7 +794,8 @@
   "name_ja": "セヴィラの第三の印章",
   "name_ko": "세비라의 세 번째 인장",
   "name_th": "แหวนตราเซวิร่าวงที่สาม",
-  "name_zh": "瑟薇拉的第三圖印"
+  "name_zh": "瑟薇拉的第三圖印",
+  "name_tr": "Sevira'nın Üçüncü Mührü"
  },
  {
   "id": "twilight-reliquary-key",
@@ -751,7 +808,8 @@
   "name_ja": "黄昏の聖廟の鍵",
   "name_ko": "황혼 성유물 보관실 열쇠",
   "name_th": "กุญแจคลังวัตถุโบราณสนธยา",
-  "name_zh": "黎明寶庫鑰匙"
+  "name_zh": "黎明寶庫鑰匙",
+  "name_tr": "Alacakaranlık Mahzen Anahtarı"
  },
  {
   "id": "xeshts-reliquary-key",
@@ -764,7 +822,8 @@
   "name_ja": "ゼシュトの聖廟の鍵",
   "name_ko": "제쉬트의 성유물 보관실 열쇠",
   "name_th": "กุญแจคลังวัตถุโบราณเซ็ชท์",
-  "name_zh": "烈許的寶庫鑰匙"
+  "name_zh": "烈許的寶庫鑰匙",
+  "name_tr": "Xesht'in Mahzen Anahtarı"
  },
  {
   "id": "the-trialmasters-reliquary-key",
@@ -777,7 +836,8 @@
   "name_ja": "トライアルマスターの聖廟の鍵",
   "name_ko": "시련의 대가의 성유물 보관실 열쇠",
   "name_th": "กุญแจคลังวัตถุโบราณผู้คุมบททดสอบ",
-  "name_zh": "試煉大師的寶庫鑰匙"
+  "name_zh": "試煉大師的寶庫鑰匙",
+  "name_tr": "İmtihan Ustası'nın Mahzen Anahtarı"
  },
  {
   "id": "ritualistic-reliquary-key",
@@ -790,7 +850,8 @@
   "name_ja": "リチュアルの聖廟の鍵",
   "name_ko": "의식의 성유물 보관실 열쇠",
   "name_th": "กุญแจคลังวัตถุโบราณพิธีกรรม",
-  "name_zh": "儀式寶庫鑰匙"
+  "name_zh": "儀式寶庫鑰匙",
+  "name_tr": "Ayinsel Mahzen Anahtarı"
  },
  {
   "id": "tangmazus-reliquary-key",
@@ -803,7 +864,8 @@
   "name_ja": "タングマズーの聖廟の鍵",
   "name_ko": "탕마주의 성유물 보관실 열쇠",
   "name_th": "กุญแจคลังวัตถุโบราณทังมาซู",
-  "name_zh": "湯馬祖的寶庫鑰匙"
+  "name_zh": "湯馬祖的寶庫鑰匙",
+  "name_tr": "Tangmazu'nun Mahzen Anahtarı"
  },
  {
   "id": "olroths-reliquary-key",
@@ -816,7 +878,8 @@
   "name_ja": "オルロスの聖廟の鍵",
   "name_ko": "올로스의 성유물 보관실 열쇠",
   "name_th": "กุญแจคลังวัตถุโบราณออลรอธ",
-  "name_zh": "奧爾羅斯的寶庫鑰匙"
+  "name_zh": "奧爾羅斯的寶庫鑰匙",
+  "name_tr": "Olroth'un Mahzen Anahtarı"
  },
  {
   "id": "the-arbiters-reliquary-key",
@@ -829,7 +892,8 @@
   "name_ja": "アービターの聖廟の鍵",
   "name_ko": "중재자의 성유물 보관실 열쇠",
   "name_th": "กุญแจคลังวัตถุโบราณตุลาการ",
-  "name_zh": "仲裁者的寶庫鑰匙"
+  "name_zh": "仲裁者的寶庫鑰匙",
+  "name_tr": "Hakemin Mahzen Anahtarı"
  },
  {
   "id": "against-the-darkness",
@@ -842,7 +906,8 @@
   "name_ja": "ザロクの聖廟の鍵：闇との対立",
   "name_ko": "자로크의 성유물 보관실 열쇠: 어둠 저항",
   "name_th": "กุญแจคลังวัตถุโบราณซาร็อกห์: Against the Darkness",
-  "name_zh": "澤洛克的寶庫鑰匙：力抗黑暗"
+  "name_zh": "澤洛克的寶庫鑰匙：力抗黑暗",
+  "name_tr": "Zarokh'un Mahzen Anahtarı: Karanlığa Karşı"
  },
  {
   "id": "sandstorm-visage",
@@ -855,7 +920,8 @@
   "name_ja": "ザロクの聖廟の鍵：砂嵐の容貌",
   "name_ko": "자로크의 성유물 보관실 열쇠: 모래 폭풍의 얼굴",
   "name_th": "กุญแจคลังวัตถุโบราณซาร็อกห์: Sandstorm Visage",
-  "name_zh": "澤洛克的寶庫鑰匙：沙瀑面紗"
+  "name_zh": "澤洛克的寶庫鑰匙：沙瀑面紗",
+  "name_tr": "Zarokh'un Mahzen Anahtarı: Kum Fırtınası Başlığı"
  },
  {
   "id": "blessed-bonds",
@@ -868,7 +934,8 @@
   "name_ja": "ザロクの聖廟の鍵：祝福されし絆",
   "name_ko": "자로크의 성유물 보관실 열쇠: 축복받은 유대",
   "name_th": "กุญแจคลังวัตถุโบราณซาร็อกห์: Blessed Bonds",
-  "name_zh": "澤洛克的寶庫鑰匙：祝福之絆"
+  "name_zh": "澤洛克的寶庫鑰匙：祝福之絆",
+  "name_tr": "Zarokh'un Mahzen Anahtarı: Kutsanmış Bağlar"
  },
  {
   "id": "sekhemas-resolve",
@@ -881,7 +948,8 @@
   "name_ja": "ザロクの聖廟の鍵：セケマの決意",
   "name_ko": "자로크의 성유물 보관실 열쇠: 세케마의 결의",
   "name_th": "กุญแจคลังวัตถุโบราณซาร็อกห์: Sekhema's Resolve",
-  "name_zh": "澤洛克的寶庫鑰匙：絲克瑪的決意"
+  "name_zh": "澤洛克的寶庫鑰匙：絲克瑪的決意",
+  "name_tr": "Zarokh'un Mahzen Anahtarı: Sekhama'nın Azmi"
  },
  {
   "id": "temporalis",
@@ -894,7 +962,8 @@
   "name_ja": "ザロクの聖廟の鍵：テンポラリス",
   "name_ko": "자로크의 성유물 보관실 열쇠: 템포랄리스",
   "name_th": "กุญแจคลังวัตถุโบราณซาร็อกห์: Temporalis",
-  "name_zh": "澤洛克的寶庫鑰匙：時空之物"
+  "name_zh": "澤洛克的寶庫鑰匙：時空之物",
+  "name_tr": "Zarokh'un Mahzen Anahtarı: Temporalis"
  },
  {
   "id": "azmeri-reliquary-key",
@@ -907,7 +976,8 @@
   "name_ja": "アズメリの聖廟の鍵",
   "name_ko": "아즈메리 성유물 보관실 열쇠",
   "name_th": "กุญแจคลังวัตถุโบราณแอสเมรี",
-  "name_zh": "阿茲莫里的寶庫鑰匙"
+  "name_zh": "阿茲莫里的寶庫鑰匙",
+  "name_tr": "Azmeri Mahzen Anahtarı"
  },
  {
   "id": "crimson-iron",
@@ -920,7 +990,8 @@
   "name_ja": "クリムゾンアイアン",
   "name_ko": "진홍철",
   "name_th": "เหล็กเลือดนก",
-  "name_zh": "腥紅鐵錠"
+  "name_zh": "腥紅鐵錠",
+  "name_tr": "Kızıl Demir"
  },
  {
   "id": "sanguine-iron",
@@ -933,7 +1004,8 @@
   "name_ja": "サングインアイアン",
   "name_ko": "핏빛철",
   "name_th": "เหล็กสีเลือด",
-  "name_zh": "緋紅鐵錠"
+  "name_zh": "緋紅鐵錠",
+  "name_tr": "Kanlı Demir"
  },
  {
   "id": "sovereign-iron",
@@ -946,7 +1018,8 @@
   "name_ja": "ソヴリンアイアン",
   "name_ko": "군왕철",
   "name_th": "เหล็กประมุข",
-  "name_zh": "君王鐵錠"
+  "name_zh": "君王鐵錠",
+  "name_tr": "Egemen Demir"
  },
  {
   "id": "crimson-copper",
@@ -959,7 +1032,8 @@
   "name_ja": "クリムゾンカッパー",
   "name_ko": "진홍 구리",
   "name_th": "ทองแดงเลือดนก",
-  "name_zh": "腥紅銅錠"
+  "name_zh": "腥紅銅錠",
+  "name_tr": "Crimson Copper"
  },
  {
   "id": "scarlet-hide",
@@ -972,7 +1046,8 @@
   "name_ja": "緋色の皮",
   "name_ko": "다홍색 가죽",
   "name_th": "หนังแดงสด",
-  "name_zh": "鮮紅皮革"
+  "name_zh": "鮮紅皮革",
+  "name_tr": "Al Post"
  },
  {
   "id": "incurable-hide",
@@ -985,7 +1060,8 @@
   "name_ja": "不治の皮",
   "name_ko": "보존 불가능한 가죽",
   "name_th": "หนังที่ไม่อาจฟอก",
-  "name_zh": "無救皮革"
+  "name_zh": "無救皮革",
+  "name_tr": "İşlenemez Post"
  },
  {
   "id": "undying-hide",
@@ -998,7 +1074,8 @@
   "name_ja": "不死の皮",
   "name_ko": "죽지 않는 가죽",
   "name_th": "หนังไร้มรณา",
-  "name_zh": "不死皮革"
+  "name_zh": "不死皮革",
+  "name_tr": "Çürümez Post"
  },
  {
   "id": "crimson-leather",
@@ -1011,7 +1088,8 @@
   "name_ja": "深紅の皮",
   "name_ko": "진홍 가죽",
   "name_th": "หนังเลือดนก",
-  "name_zh": "腥紅皮革"
+  "name_zh": "腥紅皮革",
+  "name_tr": "Crimson Leather"
  },
  {
   "id": "vermilion-gold",
@@ -1024,7 +1102,8 @@
   "name_ja": "朱色の皮",
   "name_ko": "주홍빛 골드",
   "name_th": "ทองแดงชาด",
-  "name_zh": "朱紅金錠"
+  "name_zh": "朱紅金錠",
+  "name_tr": "Parlak Kırmızı Altın"
  },
  {
   "id": "auric-gold",
@@ -1037,7 +1116,8 @@
   "name_ja": "黄金の金",
   "name_ko": "금빛 골드",
   "name_th": "ทองออริค",
-  "name_zh": "燦燿金錠"
+  "name_zh": "燦燿金錠",
+  "name_tr": "Som Altın"
  },
  {
   "id": "eternal-gold",
@@ -1050,7 +1130,8 @@
   "name_ja": "永遠の金",
   "name_ko": "영원의 골드",
   "name_th": "ทองนิรันดร์",
-  "name_zh": "永恆金錠"
+  "name_zh": "永恆金錠",
+  "name_tr": "Ebedî Altın"
  },
  {
   "id": "crimson-silver",
@@ -1063,7 +1144,8 @@
   "name_ja": "深紅の銀",
   "name_ko": "진홍 은",
   "name_th": "เงินเลือดนก",
-  "name_zh": "腥紅銀錠"
+  "name_zh": "腥紅銀錠",
+  "name_tr": "Crimson Silver"
  },
  {
   "id": "raw-bloodstone",
@@ -1076,7 +1158,8 @@
   "name_ja": "血石の原石",
   "name_ko": "미가공 혈석",
   "name_th": "ศิลาเลือดดิบ",
-  "name_zh": "粗劣血石"
+  "name_zh": "粗劣血石",
+  "name_tr": "Ham Kantaşı"
  },
  {
   "id": "bloodvial-of-komaki",
@@ -1089,7 +1172,8 @@
   "name_ja": "コマキの血の小瓶",
   "name_ko": "코마키의 피 약병",
   "name_th": "ขวดเลือดโคมากิ",
-  "name_zh": "科馬凱的血瓶"
+  "name_zh": "科馬凱的血瓶",
+  "name_tr": "Komaki'nin Kan Özütü"
  },
  {
   "id": "bloodvial-of-eldra",
@@ -1102,7 +1186,8 @@
   "name_ja": "エルドラの血の小瓶",
   "name_ko": "엘드라의 피 약병",
   "name_th": "ขวดเลือดเอลดรา",
-  "name_zh": "艾爾德拉的血瓶"
+  "name_zh": "艾爾德拉的血瓶",
+  "name_tr": "Eldra'nın Kan Özütü"
  },
  {
   "id": "bloodvial-of-rithva",
@@ -1115,7 +1200,8 @@
   "name_ja": "リスヴァの血の小瓶",
   "name_ko": "리트바의 피 약병",
   "name_th": "ขวดเลือดริธวา",
-  "name_zh": "瑞瑟瓦的血瓶"
+  "name_zh": "瑞瑟瓦的血瓶",
+  "name_tr": "Rithva'nın Kan Özütü"
  },
  {
   "id": "bloodvial-of-sevira",
@@ -1128,7 +1214,8 @@
   "name_ja": "セヴィラの血の小瓶",
   "name_ko": "세비라의 피 약병",
   "name_th": "ขวดเลือดเซวิร่า",
-  "name_zh": "瑟薇拉的血瓶"
+  "name_zh": "瑟薇拉的血瓶",
+  "name_tr": "Sevira'nın Kan Özütü"
  },
  {
   "id": "bloodstone-of-sevira",
@@ -1141,7 +1228,8 @@
   "name_ja": "セヴィラの血石",
   "name_ko": "세비라의 혈석",
   "name_th": "ศิลาเลือดแห่งเซวิร่า",
-  "name_zh": "瑟薇拉的血石"
+  "name_zh": "瑟薇拉的血石",
+  "name_tr": "Bloodstone of Sevira"
  },
  {
   "id": "verisium",
@@ -1154,7 +1242,8 @@
   "name_ja": "ヴェリシウム",
   "name_ko": "베리시움",
   "name_th": "เวรีเซียม",
-  "name_zh": "維里西姆"
+  "name_zh": "維里西姆",
+  "name_tr": "<if:possessive>{Verisyumu}<else>{Verisyum}"
  },
  {
   "id": "exceptional-verisium",
@@ -1167,7 +1256,8 @@
   "name_ja": "希少なヴェリシウム",
   "name_ko": "특출난 베리시움",
   "name_th": "เวรีเซียมเลอเลิศ",
-  "name_zh": "卓越維里西姆"
+  "name_zh": "卓越維里西姆",
+  "name_tr": "<if:possessive>{Olağanüstü Verisyumu}<else>{Olağanüstü Verisyum}"
  },
  {
   "id": "medveds-crest-of-the-circle",
@@ -1180,7 +1270,8 @@
   "name_ja": "メドヴェッドの円環の紋章",
   "name_ko": "메드베드의 원 문양",
   "name_th": "ตราวัฏจักรเม็ดเว็ด",
-  "name_zh": "梅德偉的圓環之徽"
+  "name_zh": "梅德偉的圓環之徽",
+  "name_tr": "Medved'in Çember Arması"
  },
  {
   "id": "voranas-crest-of-the-scythe",
@@ -1193,7 +1284,8 @@
   "name_ja": "ヴォラナの黒鎌の紋章",
   "name_ko": "보라나의 낫 문양",
   "name_th": "ตราเคียววอราน่า",
-  "name_zh": "沃拉娜的鐮刀之徽"
+  "name_zh": "沃拉娜的鐮刀之徽",
+  "name_tr": "Vorana'nın Tırpan Arması"
  },
  {
   "id": "uhtreds-crest-of-the-chalice",
@@ -1206,7 +1298,8 @@
   "name_ja": "ウートレドの聖杯の紋章",
   "name_ko": "우트레드의 성배 문양",
   "name_th": "ตราถ้วยจอกเออห์เทร็ด",
-  "name_zh": "烏特雷的聖杯之徽"
+  "name_zh": "烏特雷的聖杯之徽",
+  "name_tr": "Uhtred'in Kadeh Arması"
  },
  {
   "id": "olroths-crest-of-the-sun",
@@ -1219,7 +1312,8 @@
   "name_ja": "オルロスの太陽の紋章",
   "name_ko": "올로스의 태양 문양",
   "name_th": "ตราตะวันออลรอธ",
-  "name_zh": "奧爾羅斯的烈陽之徽"
+  "name_zh": "奧爾羅斯的烈陽之徽",
+  "name_tr": "Olroth'un Güneş Arması"
  },
  {
   "id": "runic-alloy",
@@ -1232,7 +1326,8 @@
   "name_ja": "ルーンの合金",
   "name_ko": "룬 합금",
   "name_th": "โลหะเจืออักขระ",
-  "name_zh": "符文合金"
+  "name_zh": "符文合金",
+  "name_tr": "<if:possessive>{Rünik Alaşımı}<else>{Rünik Alaşım}"
  },
  {
   "id": "adaptive-alloy",
@@ -1245,7 +1340,8 @@
   "name_ja": "適応の合金",
   "name_ko": "적응형 합금",
   "name_th": "โลหะปรับตัว",
-  "name_zh": "適應合金"
+  "name_zh": "適應合金",
+  "name_tr": "<if:possessive>{Adaptif Alaşımı}<else>{Adaptif Alaşım}"
  },
  {
   "id": "protective-alloy",
@@ -1258,7 +1354,8 @@
   "name_ja": "保護の合金",
   "name_ko": "보호의 합금",
   "name_th": "โลหะคุ้มครอง",
-  "name_zh": "防護合金"
+  "name_zh": "防護合金",
+  "name_tr": "<if:possessive>{Koruyucu Alaşımı}<else>{Koruyucu Alaşım}"
  },
  {
   "id": "expansive-alloy",
@@ -1271,7 +1368,8 @@
   "name_ja": "拡張の合金",
   "name_ko": "팽창하는 합금",
   "name_th": "โลหะขยายตัว",
-  "name_zh": "延展合金"
+  "name_zh": "延展合金",
+  "name_tr": "<if:possessive>{Geniş Alaşımı}<else>{Geniş Alaşım}"
  },
  {
   "id": "swift-alloy",
@@ -1284,7 +1382,8 @@
   "name_ja": "迅速の合金",
   "name_ko": "재빠른 합금",
   "name_th": "โลหะว่องไว",
-  "name_zh": "迅捷合金"
+  "name_zh": "迅捷合金",
+  "name_tr": "<if:possessive>{Hızlı Alaşımı}<else>{Hızlı Alaşım}"
  },
  {
   "id": "cyclonic-alloy",
@@ -1297,7 +1396,8 @@
   "name_ja": "旋風の合金",
   "name_ko": "회오리바람 합금",
   "name_th": "โลหะพายุหมุน",
-  "name_zh": "氣旋合金"
+  "name_zh": "氣旋合金",
+  "name_tr": "Girdap Alaşımı"
  },
  {
   "id": "prismatic-alloy",
@@ -1310,7 +1410,8 @@
   "name_ja": "プリズム合金",
   "name_ko": "분광 합금",
   "name_th": "โลหะหลากสี",
-  "name_zh": "煥彩合金"
+  "name_zh": "煥彩合金",
+  "name_tr": "<if:possessive>{Prizmatik Alaşımı}<else>{Prizmatik Alaşım}"
  },
  {
   "id": "mystic-alloy",
@@ -1323,7 +1424,8 @@
   "name_ja": "神秘の合金",
   "name_ko": "신비한 합금",
   "name_th": "โลหะลี้ลับ",
-  "name_zh": "秘能合金"
+  "name_zh": "秘能合金",
+  "name_tr": "<if:possessive>{Mistik Alaşımı}<else>{Mistik Alaşım}"
  },
  {
   "id": "sovereign-alloy",
@@ -1336,7 +1438,8 @@
   "name_ja": "王権の合金",
   "name_ko": "군왕의 합금",
   "name_th": "โลหะประมุข",
-  "name_zh": "君主合金"
+  "name_zh": "君主合金",
+  "name_tr": "Hükümdar Alaşımı"
  },
  {
   "id": "celestial-alloy",
@@ -1349,7 +1452,8 @@
   "name_ja": "天体の合金",
   "name_ko": "천공의 합금",
   "name_th": "โลหะดวงดาว",
-  "name_zh": "星界合金"
+  "name_zh": "星界合金",
+  "name_tr": "<if:possessive>{Göksel Alaşımı}<else>{Göksel Alaşım}"
  },
  {
   "id": "transcendent-alloy",
@@ -1362,7 +1466,8 @@
   "name_ja": "超越の合金",
   "name_ko": "초월의 합금",
   "name_th": "โลหะเหนือธรรมชาติ",
-  "name_zh": "超凡合金"
+  "name_zh": "超凡合金",
+  "name_tr": "<if:possessive>{Deneyüstü Alaşımı}<else>{Deneyüstü Alaşım}"
  },
  {
   "id": "the-runebinders-alloy",
@@ -1375,7 +1480,8 @@
   "name_ja": "ルーンバインダーの合金",
   "name_ko": "룬 결속사의 합금",
   "name_th": "โลหะผู้ผนึกอักขระ",
-  "name_zh": "符文縛者的合金"
+  "name_zh": "符文縛者的合金",
+  "name_tr": "Rünbağlayanın Alaşımı"
  },
  {
   "id": "the-runefathers-alloy",
@@ -1388,7 +1494,8 @@
   "name_ja": "ルーンファーザーの合金",
   "name_ko": "룬 아버지의 합금",
   "name_th": "โลหะอักขรบิดา",
-  "name_zh": "符文之父的合金"
+  "name_zh": "符文之父的合金",
+  "name_tr": "Rün Atasının Alaşımı"
  },
  {
   "id": "venerable-starlit-ore",
@@ -1401,7 +1508,8 @@
   "name_ja": "由緒ある星明りの鉱石",
   "name_ko": "덕망 있는 별빛 광석",
   "name_th": "แร่แสงดาราสักการะ",
-  "name_zh": "古老星耀礦石"
+  "name_zh": "古老星耀礦石",
+  "name_tr": "Ulu Yıldızışığı Cevheri"
  },
  {
   "id": "revered-starlit-ore",
@@ -1414,7 +1522,8 @@
   "name_ja": "崇敬される星明りの鉱石",
   "name_ko": "존경받는 별빛 광석",
   "name_th": "แร่แสงดาราศักดิ์สิทธิ์",
-  "name_zh": "崇敬星耀礦石"
+  "name_zh": "崇敬星耀礦石",
+  "name_tr": "Saygın Yıldızışığı Cevheri"
  },
  {
   "id": "veridical-starlit-ore",
@@ -1427,7 +1536,8 @@
   "name_ja": "真実の星明りの鉱石",
   "name_ko": "진실한 별빛 광석",
   "name_th": "แร่แสงดาราสัจจริง",
-  "name_zh": "真切星耀礦石"
+  "name_zh": "真切星耀礦石",
+  "name_tr": "Hakiki Yıldızışığı Cevheri"
  },
  {
   "id": "warding-starlit-ore",
@@ -1440,7 +1550,8 @@
   "name_ja": "防護の星明りの鉱石",
   "name_ko": "수호하는 별빛 광석",
   "name_th": "แร่แสงดาราปัดเป่า",
-  "name_zh": "庇護星耀礦石"
+  "name_zh": "庇護星耀礦石",
+  "name_tr": "Koruyucu Yıldızışığı Cevheri"
  },
  {
   "id": "starlit-ore",
@@ -1453,7 +1564,8 @@
   "name_ja": "星明りの鉱石",
   "name_ko": "별빛 광석",
   "name_th": "แร่แสงดารา",
-  "name_zh": "星耀礦石"
+  "name_zh": "星耀礦石",
+  "name_tr": "Yıldızışığı Cevheri"
  },
  {
   "id": "liquid-verisium",
@@ -1466,7 +1578,8 @@
   "name_ja": "リキッドヴェリシウム",
   "name_ko": "액체 베리시움",
   "name_th": "เวรีเซียมเหลว",
-  "name_zh": "液態維里西姆"
+  "name_zh": "液態維里西姆",
+  "name_tr": "<if:possessive>{Sıvı Verisyumu}<else>{Sıvı Verisyum}"
  },
  {
   "id": "lesser-desert-rune",
@@ -1479,7 +1592,8 @@
   "name_ja": "砂漠のレッサールーン",
   "name_ko": "하위 사막 룬",
   "name_th": "อักขระทะเลทรายชั้นต่ำ",
-  "name_zh": "低階沙漠符文"
+  "name_zh": "低階沙漠符文",
+  "name_tr": "Zayıf Çöl Rünü"
  },
  {
   "id": "lesser-glacial-rune",
@@ -1492,7 +1606,8 @@
   "name_ja": "氷河のレッサールーン",
   "name_ko": "하위 빙하 룬",
   "name_th": "อักขระน้ำค้างแข็งชั้นต่ำ",
-  "name_zh": "低階冰川符文"
+  "name_zh": "低階冰川符文",
+  "name_tr": "Zayıf Buzul Rünü"
  },
  {
   "id": "lesser-storm-rune",
@@ -1505,7 +1620,8 @@
   "name_ja": "嵐のレッサールーン",
   "name_ko": "하위 폭풍 룬",
   "name_th": "อักขระพายุชั้นต่ำ",
-  "name_zh": "低階暴風符文"
+  "name_zh": "低階暴風符文",
+  "name_tr": "Zayıf Fırtına Rünü"
  },
  {
   "id": "lesser-iron-rune",
@@ -1518,7 +1634,8 @@
   "name_ja": "鉄のレッサールーン",
   "name_ko": "하위 철 룬",
   "name_th": "อักขระเหล็กชั้นต่ำ",
-  "name_zh": "低階鍛鐵符文"
+  "name_zh": "低階鍛鐵符文",
+  "name_tr": "Zayıf Demir Rünü"
  },
  {
   "id": "lesser-body-rune",
@@ -1531,7 +1648,8 @@
   "name_ja": "肉体のレッサールーン",
   "name_ko": "하위 육신 룬",
   "name_th": "อักขระกายชั้นต่ำ",
-  "name_zh": "低階肉體符文"
+  "name_zh": "低階肉體符文",
+  "name_tr": "Zayıf Vücut Rünü"
  },
  {
   "id": "lesser-mind-rune",
@@ -1544,7 +1662,8 @@
   "name_ja": "精神のレッサールーン",
   "name_ko": "하위 정신 룬",
   "name_th": "อักขระจิตชั้นต่ำ",
-  "name_zh": "低階心靈符文"
+  "name_zh": "低階心靈符文",
+  "name_tr": "Zayıf Zihin Rünü"
  },
  {
   "id": "lesser-rebirth-rune",
@@ -1557,7 +1676,8 @@
   "name_ja": "復活のレッサールーン",
   "name_ko": "하위 부활 룬",
   "name_th": "อักขระกำเนิดใหม่ชั้นต่ำ",
-  "name_zh": "低階重生符文"
+  "name_zh": "低階重生符文",
+  "name_tr": "Zayıf Yeniden Doğuş Rünü"
  },
  {
   "id": "lesser-inspiration-rune",
@@ -1570,7 +1690,8 @@
   "name_ja": "鼓舞のレッサールーン",
   "name_ko": "하위 영감 룬",
   "name_th": "อักขระแรงบันดาลใจชั้นต่ำ",
-  "name_zh": "低階啟發符文"
+  "name_zh": "低階啟發符文",
+  "name_tr": "Zayıf İlham Rünü"
  },
  {
   "id": "lesser-stone-rune",
@@ -1583,7 +1704,8 @@
   "name_ja": "石のレッサールーン",
   "name_ko": "하위 돌 룬",
   "name_th": "อักขระศิลาชั้นต่ำ",
-  "name_zh": "低階岩石符文"
+  "name_zh": "低階岩石符文",
+  "name_tr": "Zayıf Taş Rünü"
  },
  {
   "id": "lesser-vision-rune",
@@ -1596,7 +1718,8 @@
   "name_ja": "先見のレッサールーン",
   "name_ko": "하위 환영 룬",
   "name_th": "อักขระวิสัยทัศน์ชั้นต่ำ",
-  "name_zh": "低階遠見符文"
+  "name_zh": "低階遠見符文",
+  "name_tr": "Zayıf Görüş Rünü"
  },
  {
   "id": "lesser-robust-rune",
@@ -1609,7 +1732,8 @@
   "name_ja": "強固のレッサールーン",
   "name_ko": "하위 왕성 룬",
   "name_th": "อักขระกำยำชั้นต่ำ",
-  "name_zh": "低階堅實符文"
+  "name_zh": "低階堅實符文",
+  "name_tr": "Zayıf Sağlamlık Rünü"
  },
  {
   "id": "lesser-adept-rune",
@@ -1622,7 +1746,8 @@
   "name_ja": "熟達のレッサールーン",
   "name_ko": "하위 숙달 룬",
   "name_th": "อักขระช่ำชองชั้นต่ำ",
-  "name_zh": "低階嫻熟符文"
+  "name_zh": "低階嫻熟符文",
+  "name_tr": "Zayıf Hüner Rünü"
  },
  {
   "id": "lesser-resolve-rune",
@@ -1635,7 +1760,8 @@
   "name_ja": "決意のレッサールーン",
   "name_ko": "하위 투지 룬",
   "name_th": "อักขระมุ่งมั่นชั้นต่ำ",
-  "name_zh": "低階決心符文"
+  "name_zh": "低階決心符文",
+  "name_tr": "Zayıf Azim Rünü"
  },
  {
   "id": "lesser-ward-rune",
@@ -1648,7 +1774,8 @@
   "name_ja": "レッサーワードルーン",
   "name_ko": "하위 수호 룬",
   "name_th": "อักขระวอร์ดชั้นต่ำ",
-  "name_zh": "低階保護符文"
+  "name_zh": "低階保護符文",
+  "name_tr": "Zayıf Koruma Rünü"
  },
  {
   "id": "lesser-charging-rune",
@@ -1661,7 +1788,8 @@
   "name_ja": "レッサーチャージルーン",
   "name_ko": "하위 충전 룬",
   "name_th": "อักขระชาร์จชั้นต่ำ",
-  "name_zh": "低階充能符文"
+  "name_zh": "低階充能符文",
+  "name_tr": "Zayıf Doldurma Rünü"
  },
  {
   "id": "desert-rune",
@@ -1674,7 +1802,8 @@
   "name_ja": "砂漠のルーン",
   "name_ko": "사막 룬",
   "name_th": "อักขระทะเลทราย",
-  "name_zh": "沙漠符文"
+  "name_zh": "沙漠符文",
+  "name_tr": "Çöl Rünü"
  },
  {
   "id": "glacial-rune",
@@ -1687,7 +1816,8 @@
   "name_ja": "氷河のルーン",
   "name_ko": "빙하 룬",
   "name_th": "อักขระน้ำค้างแข็ง",
-  "name_zh": "冰川符文"
+  "name_zh": "冰川符文",
+  "name_tr": "Buzul Rünü"
  },
  {
   "id": "storm-rune",
@@ -1700,7 +1830,8 @@
   "name_ja": "嵐のルーン",
   "name_ko": "폭풍 룬",
   "name_th": "อักขระพายุ",
-  "name_zh": "暴風符文"
+  "name_zh": "暴風符文",
+  "name_tr": "Fırtına Rünü"
  },
  {
   "id": "iron-rune",
@@ -1713,7 +1844,8 @@
   "name_ja": "鉄のルーン",
   "name_ko": "철 룬",
   "name_th": "อักขระเหล็ก",
-  "name_zh": "鍛鐵符文"
+  "name_zh": "鍛鐵符文",
+  "name_tr": "Demir Rünü"
  },
  {
   "id": "body-rune",
@@ -1726,7 +1858,8 @@
   "name_ja": "肉体のルーン",
   "name_ko": "육신 룬",
   "name_th": "อักขระกาย",
-  "name_zh": "肉體符文"
+  "name_zh": "肉體符文",
+  "name_tr": "Vücut Rünü"
  },
  {
   "id": "mind-rune",
@@ -1739,7 +1872,8 @@
   "name_ja": "精神のルーン",
   "name_ko": "정신 룬",
   "name_th": "อักขระจิต",
-  "name_zh": "心靈符文"
+  "name_zh": "心靈符文",
+  "name_tr": "Zihin Rünü"
  },
  {
   "id": "rebirth-rune",
@@ -1752,7 +1886,8 @@
   "name_ja": "復活のルーン",
   "name_ko": "부활 룬",
   "name_th": "อักขระกำเนิดใหม่",
-  "name_zh": "重生符文"
+  "name_zh": "重生符文",
+  "name_tr": "Yeniden Doğuş Rünü"
  },
  {
   "id": "inspiration-rune",
@@ -1765,7 +1900,8 @@
   "name_ja": "鼓舞のルーン",
   "name_ko": "영감 룬",
   "name_th": "อักขระแรงบันดาลใจ",
-  "name_zh": "啟發符文"
+  "name_zh": "啟發符文",
+  "name_tr": "İlham Rünü"
  },
  {
   "id": "stone-rune",
@@ -1778,7 +1914,8 @@
   "name_ja": "石のルーン",
   "name_ko": "돌 룬",
   "name_th": "อักขระศิลา",
-  "name_zh": "岩石符文"
+  "name_zh": "岩石符文",
+  "name_tr": "Taş Rünü"
  },
  {
   "id": "vision-rune",
@@ -1791,7 +1928,8 @@
   "name_ja": "先見のルーン",
   "name_ko": "환영 룬",
   "name_th": "อักขระวิสัยทัศน์",
-  "name_zh": "遠見符文"
+  "name_zh": "遠見符文",
+  "name_tr": "Görüş Rünü"
  },
  {
   "id": "robust-rune",
@@ -1804,7 +1942,8 @@
   "name_ja": "強固のルーン",
   "name_ko": "왕성한 룬",
   "name_th": "อักขระกำยำ",
-  "name_zh": "堅實符文"
+  "name_zh": "堅實符文",
+  "name_tr": "Sağlamlık Rünü"
  },
  {
   "id": "adept-rune",
@@ -1817,7 +1956,8 @@
   "name_ja": "熟達のルーン",
   "name_ko": "숙달 룬",
   "name_th": "อักขระช่ำชอง",
-  "name_zh": "嫻熟符文"
+  "name_zh": "嫻熟符文",
+  "name_tr": "Hüner Rünü"
  },
  {
   "id": "resolve-rune",
@@ -1830,7 +1970,8 @@
   "name_ja": "決意のルーン",
   "name_ko": "투지 룬",
   "name_th": "อักขระมุ่งมั่น",
-  "name_zh": "決心符文"
+  "name_zh": "決心符文",
+  "name_tr": "Azim Rünü"
  },
  {
   "id": "ward-rune",
@@ -1843,7 +1984,8 @@
   "name_ja": "ワードルーン",
   "name_ko": "수호 룬",
   "name_th": "อักขระวอร์ด",
-  "name_zh": "保護符文"
+  "name_zh": "保護符文",
+  "name_tr": "Koruma Rünü"
  },
  {
   "id": "charging-rune",
@@ -1856,7 +1998,8 @@
   "name_ja": "チャージルーン",
   "name_ko": "충전 룬",
   "name_th": "อักขระชาร์จ",
-  "name_zh": "充能符文"
+  "name_zh": "充能符文",
+  "name_tr": "Doldurma Rünü"
  },
  {
   "id": "greater-desert-rune",
@@ -1869,7 +2012,8 @@
   "name_ja": "砂漠のグレータールーン",
   "name_ko": "상위 사막 룬",
   "name_th": "อักขระทะเลทรายชั้นสูง",
-  "name_zh": "高階沙漠符文"
+  "name_zh": "高階沙漠符文",
+  "name_tr": "Üstün Çöl Rünü"
  },
  {
   "id": "greater-glacial-rune",
@@ -1882,7 +2026,8 @@
   "name_ja": "氷河のグレータールーン",
   "name_ko": "상위 빙하 룬",
   "name_th": "อักขระน้ำค้างแข็งชั้นสูง",
-  "name_zh": "高階冰川符文"
+  "name_zh": "高階冰川符文",
+  "name_tr": "Üstün Buzul Rünü"
  },
  {
   "id": "greater-storm-rune",
@@ -1895,7 +2040,8 @@
   "name_ja": "嵐のグレータールーン",
   "name_ko": "상위 폭풍 룬",
   "name_th": "อักขระพายุชั้นสูง",
-  "name_zh": "高階暴風符文"
+  "name_zh": "高階暴風符文",
+  "name_tr": "Üstün Fırtına Rünü"
  },
  {
   "id": "greater-iron-rune",
@@ -1908,7 +2054,8 @@
   "name_ja": "鉄のグレータールーン",
   "name_ko": "상위 철 룬",
   "name_th": "อักขระเหล็กชั้นสูง",
-  "name_zh": "高階鍛鐵符文"
+  "name_zh": "高階鍛鐵符文",
+  "name_tr": "Üstün Demir Rünü"
  },
  {
   "id": "greater-body-rune",
@@ -1921,7 +2068,8 @@
   "name_ja": "肉体のグレータールーン",
   "name_ko": "상위 육신 룬",
   "name_th": "อักขระกายชั้นสูง",
-  "name_zh": "高階肉體符文"
+  "name_zh": "高階肉體符文",
+  "name_tr": "Üstün Vücut Rünü"
  },
  {
   "id": "greater-mind-rune",
@@ -1934,7 +2082,8 @@
   "name_ja": "精神のグレータールーン",
   "name_ko": "상위 정신 룬",
   "name_th": "อักขระจิตชั้นสูง",
-  "name_zh": "高階心靈符文"
+  "name_zh": "高階心靈符文",
+  "name_tr": "Üstün Zihin Rünü"
  },
  {
   "id": "greater-rebirth-rune",
@@ -1947,7 +2096,8 @@
   "name_ja": "復活のグレータールーン",
   "name_ko": "상위 부활 룬",
   "name_th": "อักขระกำเนิดใหม่ชั้นสูง",
-  "name_zh": "高階重生符文"
+  "name_zh": "高階重生符文",
+  "name_tr": "Üstün Yeniden Doğuş Rünü"
  },
  {
   "id": "greater-inspiration-rune",
@@ -1960,7 +2110,8 @@
   "name_ja": "鼓舞のグレータールーン",
   "name_ko": "상위 영감 룬",
   "name_th": "อักขระแรงบันดาลใจชั้นสูง",
-  "name_zh": "高階啟發符文"
+  "name_zh": "高階啟發符文",
+  "name_tr": "Üstün İlham Rünü"
  },
  {
   "id": "greater-stone-rune",
@@ -1973,7 +2124,8 @@
   "name_ja": "石のグレータールーン",
   "name_ko": "상위 돌 룬",
   "name_th": "อักขระศิลาชั้นสูง",
-  "name_zh": "高階岩石符文"
+  "name_zh": "高階岩石符文",
+  "name_tr": "Üstün Taş Rünü"
  },
  {
   "id": "greater-vision-rune",
@@ -1986,7 +2138,8 @@
   "name_ja": "先見のグレータールーン",
   "name_ko": "상위 환영 룬",
   "name_th": "อักขระวิสัยทัศน์ชั้นสูง",
-  "name_zh": "高階遠見符文"
+  "name_zh": "高階遠見符文",
+  "name_tr": "Üstün Görüş Rünü"
  },
  {
   "id": "greater-robust-rune",
@@ -1999,7 +2152,8 @@
   "name_ja": "強固のグレータールーン",
   "name_ko": "상위 왕성 룬",
   "name_th": "อักขระกำยำชั้นสูง",
-  "name_zh": "高階堅實符文"
+  "name_zh": "高階堅實符文",
+  "name_tr": "Üstün Sağlamlık Rünü"
  },
  {
   "id": "greater-adept-rune",
@@ -2012,7 +2166,8 @@
   "name_ja": "熟達のグレータールーン",
   "name_ko": "상위 숙달 룬",
   "name_th": "อักขระช่ำชองชั้นสูง",
-  "name_zh": "高階嫻熟符文"
+  "name_zh": "高階嫻熟符文",
+  "name_tr": "Üstün Hüner Rünü"
  },
  {
   "id": "greater-resolve-rune",
@@ -2025,7 +2180,8 @@
   "name_ja": "決意のグレータールーン",
   "name_ko": "상위 투지 룬",
   "name_th": "อักขระมุ่งมั่นชั้นสูง",
-  "name_zh": "高階決心符文"
+  "name_zh": "高階決心符文",
+  "name_tr": "Üstün Azim Rünü"
  },
  {
   "id": "greater-ward-rune",
@@ -2038,7 +2194,8 @@
   "name_ja": "グレーターワードルーン",
   "name_ko": "상위 수호 룬",
   "name_th": "อักขระวอร์ดชั้นสูง",
-  "name_zh": "高階保護符文"
+  "name_zh": "高階保護符文",
+  "name_tr": "Üstün Koruma Rünü"
  },
  {
   "id": "greater-charging-rune",
@@ -2051,7 +2208,8 @@
   "name_ja": "グレーターチャージルーン",
   "name_ko": "상위 충전 룬",
   "name_th": "อักขระชาร์จชั้นสูง",
-  "name_zh": "高階充能符文"
+  "name_zh": "高階充能符文",
+  "name_tr": "Üstün Doldurma Rünü"
  },
  {
   "id": "perfect-desert-rune",
@@ -2064,7 +2222,8 @@
   "name_ja": "砂漠のパーフェクトルーン",
   "name_ko": "완벽한 사막 룬",
   "name_th": "อักขระทะเลทรายไร้ที่ติ",
-  "name_zh": "完美沙漠符文"
+  "name_zh": "完美沙漠符文",
+  "name_tr": "Kusursuz Çöl Rünü"
  },
  {
   "id": "perfect-glacial-rune",
@@ -2077,7 +2236,8 @@
   "name_ja": "氷河のパーフェクトルーン",
   "name_ko": "완벽한 빙하 룬",
   "name_th": "อักขระน้ำค้างแข็งไร้ที่ติ",
-  "name_zh": "完美冰川符文"
+  "name_zh": "完美冰川符文",
+  "name_tr": "Kusursuz Buzul Rünü"
  },
  {
   "id": "perfect-storm-rune",
@@ -2090,7 +2250,8 @@
   "name_ja": "嵐のパーフェクトルーン",
   "name_ko": "완벽한 폭풍 룬",
   "name_th": "อักขระพายุไร้ที่ติ",
-  "name_zh": "完美暴風符文"
+  "name_zh": "完美暴風符文",
+  "name_tr": "Kusursuz Fırtına Rünü"
  },
  {
   "id": "perfect-iron-rune",
@@ -2103,7 +2264,8 @@
   "name_ja": "鉄のパーフェクトルーン",
   "name_ko": "완벽한 철 룬",
   "name_th": "อักขระเหล็กไร้ที่ติ",
-  "name_zh": "完美鍛鐵符文"
+  "name_zh": "完美鍛鐵符文",
+  "name_tr": "Kusursuz Demir Rünü"
  },
  {
   "id": "perfect-body-rune",
@@ -2116,7 +2278,8 @@
   "name_ja": "肉体のパーフェクトルーン",
   "name_ko": "완벽한 육신 룬",
   "name_th": "อักขระกายไร้ที่ติ",
-  "name_zh": "完美肉體符文"
+  "name_zh": "完美肉體符文",
+  "name_tr": "Kusursuz Vücut Rünü"
  },
  {
   "id": "perfect-mind-rune",
@@ -2129,7 +2292,8 @@
   "name_ja": "精神のパーフェクトルーン",
   "name_ko": "완벽한 정신 룬",
   "name_th": "อักขระจิตไร้ที่ติ",
-  "name_zh": "完美心靈符文"
+  "name_zh": "完美心靈符文",
+  "name_tr": "Kusursuz Zihin Rünü"
  },
  {
   "id": "perfect-rebirth-rune",
@@ -2142,7 +2306,8 @@
   "name_ja": "復活のパーフェクトルーン",
   "name_ko": "완벽한 부활 룬",
   "name_th": "อักขระกำเนิดใหม่ไร้ที่ติ",
-  "name_zh": "完美重生符文"
+  "name_zh": "完美重生符文",
+  "name_tr": "Kusursuz Yeniden Doğuş Rünü"
  },
  {
   "id": "perfect-inspiration-rune",
@@ -2155,7 +2320,8 @@
   "name_ja": "鼓舞のパーフェクトルーン",
   "name_ko": "완벽한 영감 룬",
   "name_th": "อักขระแรงบันดาลใจไร้ที่ติ",
-  "name_zh": "完美啟發符文"
+  "name_zh": "完美啟發符文",
+  "name_tr": "Kusursuz İlham Rünü"
  },
  {
   "id": "perfect-stone-rune",
@@ -2168,7 +2334,8 @@
   "name_ja": "石のパーフェクトルーン",
   "name_ko": "완벽한 돌 룬",
   "name_th": "อักขระศิลาไร้ที่ติ",
-  "name_zh": "完美岩石符文"
+  "name_zh": "完美岩石符文",
+  "name_tr": "Kusursuz Taş Rünü"
  },
  {
   "id": "perfect-vision-rune",
@@ -2181,7 +2348,8 @@
   "name_ja": "先見のパーフェクトルーン",
   "name_ko": "완벽한 환영 룬",
   "name_th": "อักขระวิสัยทัศน์ไร้ที่ติ",
-  "name_zh": "完美遠見符文"
+  "name_zh": "完美遠見符文",
+  "name_tr": "Kusursuz Görüş Rünü"
  },
  {
   "id": "perfect-robust-rune",
@@ -2194,7 +2362,8 @@
   "name_ja": "強固のパーフェクトルーン",
   "name_ko": "완벽한 왕성한 룬",
   "name_th": "อักขระกำยำไร้ที่ติ",
-  "name_zh": "完美堅實符文"
+  "name_zh": "完美堅實符文",
+  "name_tr": "Kusursuz Sağlamlık Rünü"
  },
  {
   "id": "perfect-adept-rune",
@@ -2207,7 +2376,8 @@
   "name_ja": "熟達のパーフェクトルーン",
   "name_ko": "완벽한 숙달 룬",
   "name_th": "อักขระช่ำชองไร้ที่ติ",
-  "name_zh": "完美嫻熟符文"
+  "name_zh": "完美嫻熟符文",
+  "name_tr": "Kusursuz Hüner Rünü"
  },
  {
   "id": "perfect-resolve-rune",
@@ -2220,7 +2390,8 @@
   "name_ja": "決意のパーフェクトルーン",
   "name_ko": "완벽한 투지 룬",
   "name_th": "อักขระมุ่งมั่นไร้ที่ติ",
-  "name_zh": "完美決心符文"
+  "name_zh": "完美決心符文",
+  "name_tr": "Kusursuz Azim Rünü"
  },
  {
   "id": "perfect-ward-rune",
@@ -2233,7 +2404,8 @@
   "name_ja": "パーフェクトワードルーン",
   "name_ko": "완벽한 수호 룬",
   "name_th": "อักขระวอร์ดไร้ที่ติ",
-  "name_zh": "完美保護符文"
+  "name_zh": "完美保護符文",
+  "name_tr": "Kusursuz Koruma Rünü"
  },
  {
   "id": "perfect-charging-rune",
@@ -2246,7 +2418,8 @@
   "name_ja": "パーフェクトチャージルーン",
   "name_ko": "완벽한 충전 룬",
   "name_th": "อักขระชาร์จไร้ที่ติ",
-  "name_zh": "完美充能符文"
+  "name_zh": "完美充能符文",
+  "name_tr": "Kusursuz Doldurma Rünü"
  },
  {
   "id": "greater-rune-of-leadership",
@@ -2259,7 +2432,8 @@
   "name_ja": "統率力のグレータールーン",
   "name_ko": "통솔의 상위 룬",
   "name_th": "อักขระชั้นสูงแห่งภาวะผู้นำ",
-  "name_zh": "高階領導符文"
+  "name_zh": "高階領導符文",
+  "name_tr": "Üstün Liderlik Rünü"
  },
  {
   "id": "greater-rune-of-tithing",
@@ -2272,7 +2446,8 @@
   "name_ja": "十分の一税のグレータールーン",
   "name_ko": "십일조의 상위 룬",
   "name_th": "อักขระชั้นสูงแห่งอากร",
-  "name_zh": "高階奉獻符文"
+  "name_zh": "高階奉獻符文",
+  "name_tr": "Üstün Haraç Rünü"
  },
  {
   "id": "greater-rune-of-alacrity",
@@ -2285,7 +2460,8 @@
   "name_ja": "積極性のグレータールーン",
   "name_ko": "기민성의 상위 룬",
   "name_th": "อักขระชั้นสูงแห่งความคล่องแคล่ว",
-  "name_zh": "高階迅捷符文"
+  "name_zh": "高階迅捷符文",
+  "name_tr": "Üstün Şevk Rünü"
  },
  {
   "id": "greater-rune-of-nobility",
@@ -2298,7 +2474,8 @@
   "name_ja": "高潔なグレータールーン",
   "name_ko": "고결성의 상위 룬",
   "name_th": "อักขระชั้นสูงแห่งความสง่างาม",
-  "name_zh": "高階崇高符文"
+  "name_zh": "高階崇高符文",
+  "name_tr": "Üstün Asalet Rünü"
  },
  {
   "id": "hedgewitch-assandras-rune-of-wisdom",
@@ -2311,7 +2488,8 @@
   "name_ja": "ヘッジウィッチ・アサンドラの知恵のルーン",
   "name_ko": "산울마녀 아산드라의 지혜의 룬",
   "name_th": "อักขระปัญญาของแม่มดเขตแดนแอซันดรา",
-  "name_zh": "流浪女巫艾珊德菈的智慧符文"
+  "name_zh": "流浪女巫艾珊德菈的智慧符文",
+  "name_tr": "Yalnız Cadı Assandra'nın Bilgelik Rünü"
  },
  {
   "id": "saqawals-rune-of-the-sky",
@@ -2324,7 +2502,8 @@
   "name_ja": "サカワルの空のルーン",
   "name_ko": "사카왈의 하늘의 룬",
   "name_th": "อักขระนภาของซาคาวอล",
-  "name_zh": "斯卡沃的天空符文"
+  "name_zh": "斯卡沃的天空符文",
+  "name_tr": "Saqawal'ın Gök Rünü"
  },
  {
   "id": "fenumus-rune-of-agony",
@@ -2337,7 +2516,8 @@
   "name_ja": "フィヌムスの苦痛のルーン",
   "name_ko": "페누무스의 괴로움의 룬",
   "name_th": "อักขระทุกข์ระทมของเฟนูมัส",
-  "name_zh": "菲恩絲的苦痛符文"
+  "name_zh": "菲恩絲的苦痛符文",
+  "name_tr": "Fenumus'un Izdırap Rünü"
  },
  {
   "id": "farruls-rune-of-grace",
@@ -2350,7 +2530,8 @@
   "name_ja": "ファルウルの気品のルーン",
   "name_ko": "페룰의 은총의 룬",
   "name_th": "อักขระสง่างามของฟาร์รุล",
-  "name_zh": "費爾羅的優雅符文"
+  "name_zh": "費爾羅的優雅符文",
+  "name_tr": "Farrul'un Zarafet Rünü"
  },
  {
   "id": "farruls-rune-of-the-chase",
@@ -2363,7 +2544,8 @@
   "name_ja": "ファルウルの追跡のルーン",
   "name_ko": "페룰의 추격의 룬",
   "name_th": "อักขระไล่ตามของฟาร์รุล",
-  "name_zh": "費爾羅的追擊符文"
+  "name_zh": "費爾羅的追擊符文",
+  "name_tr": "Farrul'un Takip Rünü"
  },
  {
   "id": "craiceanns-rune-of-warding",
@@ -2376,7 +2558,8 @@
   "name_ja": "クレイシアンの守りのルーン",
   "name_ko": "크라칸의 수호의 룬",
   "name_th": "อักขระคุ้มภัยของเครเชียนน์",
-  "name_zh": "奎爾珊的守護符文"
+  "name_zh": "奎爾珊的守護符文",
+  "name_tr": "Craiceann'ın Koruma Rünü"
  },
  {
   "id": "saqawals-rune-of-memory",
@@ -2389,7 +2572,8 @@
   "name_ja": "サカワルの記憶のルーン",
   "name_ko": "사카왈의 기억의 룬",
   "name_th": "อักขระความทรงจำของซาคาวอล",
-  "name_zh": "斯卡沃的記憶符文"
+  "name_zh": "斯卡沃的記憶符文",
+  "name_tr": "Saqawal'ın Hafıza Rünü"
  },
  {
   "id": "saqawals-rune-of-erosion",
@@ -2402,7 +2586,8 @@
   "name_ja": "サカワルの浸食のルーン",
   "name_ko": "사카왈의 침식의 룬",
   "name_th": "อักขระกัดกร่อนของซาคาวอล",
-  "name_zh": "斯卡沃的侵蝕符文"
+  "name_zh": "斯卡沃的侵蝕符文",
+  "name_tr": "Saqaval'ın Yıpranma Rünü"
  },
  {
   "id": "farruls-rune-of-the-hunt",
@@ -2415,7 +2600,8 @@
   "name_ja": "ファルウルの狩りのルーン",
   "name_ko": "페룰의 사냥의 룬",
   "name_th": "อักขระออกล่าของฟาร์รุล",
-  "name_zh": "費爾羅的狩獵符文"
+  "name_zh": "費爾羅的狩獵符文",
+  "name_tr": "Farrul'un Av Rünü"
  },
  {
   "id": "craiceanns-rune-of-recovery",
@@ -2428,7 +2614,8 @@
   "name_ja": "クレイシアンの回復のルーン",
   "name_ko": "크라칸의 회복의 룬",
   "name_th": "อักขระรักษาของเครเชียนน์",
-  "name_zh": "奎爾珊的恢復符文"
+  "name_zh": "奎爾珊的恢復符文",
+  "name_tr": "Craiceann'ın Yenilenme Rünü"
  },
  {
   "id": "courtesan-mannans-rune-of-cruelty",
@@ -2441,7 +2628,8 @@
   "name_ja": "宮廷女官マンナンの残虐のルーン",
   "name_ko": "매춘부 마난의 잔혹의 룬",
   "name_th": "อักขระอำมหิตของนางคณิกาแมนแน่น",
-  "name_zh": "花魁蔓南的殘酷符文"
+  "name_zh": "花魁蔓南的殘酷符文",
+  "name_tr": "Kurtizan Mannan'ın Zulüm Rünü"
  },
  {
   "id": "thane-grannells-rune-of-mastery",
@@ -2454,7 +2642,8 @@
   "name_ja": "族長グラネルの熟達のルーン",
   "name_ko": "테인 그라넬의 숙련의 룬",
   "name_th": "อักขระช่ำชองของเธนแกรนเรล",
-  "name_zh": "爵士格蘭內爾的專精符文"
+  "name_zh": "爵士格蘭內爾的專精符文",
+  "name_tr": "Baron Grannell'ın Ustalık Rünü"
  },
  {
   "id": "fenumus-rune-of-spinning",
@@ -2467,7 +2656,8 @@
   "name_ja": "フィヌムスの紡績のルーン",
   "name_ko": "페누무스의 회전의 룬",
   "name_th": "อักขระชักใยของเฟนูมัส",
-  "name_zh": "菲恩絲的轉動符文"
+  "name_zh": "菲恩絲的轉動符文",
+  "name_tr": "Fenumus'un Örme Rünü"
  },
  {
   "id": "countess-seskes-rune-of-archery",
@@ -2480,7 +2670,8 @@
   "name_ja": "セスケ女伯爵の弓のルーン",
   "name_ko": "세스케 백작 부인의 궁술의 룬",
   "name_th": "อักขระยิงธนูของเคาน์เตสเซสเก้",
-  "name_zh": "伯爵夫人瑟絲可的箭術符文"
+  "name_zh": "伯爵夫人瑟絲可的箭術符文",
+  "name_tr": "Kontes Seske'nin Okçuluk Rünü"
  },
  {
   "id": "thane-girts-rune-of-wildness",
@@ -2493,7 +2684,8 @@
   "name_ja": "族長ガートの野生のルーン",
   "name_ko": "테인 거트의 야생의 룬",
   "name_th": "อักขระดุร้ายของเธนเกิร์ท",
-  "name_zh": "爵士格特的野性符文"
+  "name_zh": "爵士格特的野性符文",
+  "name_tr": "Baron Girt'ün Vahşilik Rünü"
  },
  {
   "id": "fenumus-rune-of-draining",
@@ -2506,7 +2698,8 @@
   "name_ja": "フィヌムスの吸収のルーン",
   "name_ko": "페누무스의 고갈의 룬",
   "name_th": "อักขระดูดกลืนของเฟนูมัส",
-  "name_zh": "菲恩絲的流失符文"
+  "name_zh": "菲恩絲的流失符文",
+  "name_tr": "Fenumus'un Sömürü Rünü"
  },
  {
   "id": "thane-myrks-rune-of-summer",
@@ -2519,7 +2712,8 @@
   "name_ja": "族長ミュルクの夏のルーン",
   "name_ko": "테인 머크의 여름의 룬",
   "name_th": "อักขระฤดูร้อนของเธนมิร์ค",
-  "name_zh": "爵士邁爾克的盛夏符文"
+  "name_zh": "爵士邁爾克的盛夏符文",
+  "name_tr": "Baron Myrk'ün Yaz Rünü"
  },
  {
   "id": "lady-hestras-rune-of-winter",
@@ -2532,7 +2726,8 @@
   "name_ja": "ヘストラ婦人の冬のルーン",
   "name_ko": "헤스트라 부인의 겨울의 룬",
   "name_th": "อักขระฤดูหนาวของคุณหญิงเฮสตรา",
-  "name_zh": "赫絲緹菈女士的寒冬符文"
+  "name_zh": "赫絲緹菈女士的寒冬符文",
+  "name_tr": "Leydi Hestra'nın Kış Rünü"
  },
  {
   "id": "thane-lelds-rune-of-spring",
@@ -2545,7 +2740,8 @@
   "name_ja": "族長レルドの春のルーン",
   "name_ko": "테인 렐드의 봄의 룬",
   "name_th": "อักขระฤดูใบไม้ผลิของเธนเลลด์",
-  "name_zh": "爵士勒爾德的暖春符文"
+  "name_zh": "爵士勒爾德的暖春符文",
+  "name_tr": "Baron Leld'in Bahar Rünü"
  },
  {
   "id": "the-greatwolfs-rune-of-claws",
@@ -2558,7 +2754,8 @@
   "name_ja": "大狼の鉤爪のルーン",
   "name_ko": "위대한 늑대의 발톱의 룬",
   "name_th": "อักขระอุ้งเล็บขององค์หมาป่า",
-  "name_zh": "巨狼之爪符文"
+  "name_zh": "巨狼之爪符文",
+  "name_tr": "Ulu Kurt'un Pençe Rünü"
  },
  {
   "id": "the-greatwolfs-rune-of-willpower",
@@ -2571,7 +2768,8 @@
   "name_ja": "大狼の意志力のルーン",
   "name_ko": "위대한 늑대의 의지의 룬",
   "name_th": "อักขระอำนาจจิตขององค์หมาป่า",
-  "name_zh": "巨狼意志符文"
+  "name_zh": "巨狼意志符文",
+  "name_tr": "Ulu Kurt'un İrade Rünü"
  },
  {
   "id": "rune-of-vitality",
@@ -2584,7 +2782,8 @@
   "name_ja": "生命力のルーン",
   "name_ko": "활력의 룬",
   "name_th": "อักขระแห่งกำลังวังชา",
-  "name_zh": "崇敬活力符文"
+  "name_zh": "崇敬活力符文",
+  "name_tr": "Yaşam Gücü Rünü"
  },
  {
   "id": "rune-of-the-hunt",
@@ -2597,7 +2796,8 @@
   "name_ja": "狩猟のルーン",
   "name_ko": "사냥의 룬",
   "name_th": "อักขระแห่งการออกล่า",
-  "name_zh": "崇敬狩獵符文"
+  "name_zh": "崇敬狩獵符文",
+  "name_tr": "Av Rünü"
  },
  {
   "id": "rune-of-acrobatics",
@@ -2610,7 +2810,8 @@
   "name_ja": "解放のルーン",
   "name_ko": "해방의 룬",
   "name_th": "อักขระแห่งการปลดแอก",
-  "name_zh": "崇敬解放符文"
+  "name_zh": "崇敬解放符文",
+  "name_tr": "Azat Rünü"
  },
  {
   "id": "rune-of-culmination",
@@ -2623,7 +2824,8 @@
   "name_ja": "集大成のルーン",
   "name_ko": "고조의 룬",
   "name_th": "อักขระแห่งจุดสูงสุด",
-  "name_zh": "崇敬終點符文"
+  "name_zh": "崇敬終點符文",
+  "name_tr": "Doruk Rünü"
  },
  {
   "id": "rune-of-renown",
@@ -2636,7 +2838,8 @@
   "name_ja": "名声のルーン",
   "name_ko": "명성의 룬",
   "name_th": "อักขระแห่งการเลื่องลือ",
-  "name_zh": "崇敬聲望符文"
+  "name_zh": "崇敬聲望符文",
+  "name_tr": "Ün Rünü"
  },
  {
   "id": "rune-of-accumulation",
@@ -2649,7 +2852,8 @@
   "name_ja": "蓄積のルーン",
   "name_ko": "축적의 룬",
   "name_th": "อักขระแห่งการสะสม",
-  "name_zh": "崇敬積累符文"
+  "name_zh": "崇敬積累符文",
+  "name_tr": "Birikme Rünü"
  },
  {
   "id": "rune-of-foundations",
@@ -2662,7 +2866,8 @@
   "name_ja": "基礎のルーン",
   "name_ko": "기초의 룬",
   "name_th": "อักขระแห่งรากฐาน",
-  "name_zh": "崇敬基準符文"
+  "name_zh": "崇敬基準符文",
+  "name_tr": "Temel Rünü"
  },
  {
   "id": "rune-of-the-prism",
@@ -2675,7 +2880,8 @@
   "name_ja": "プリズムのルーン",
   "name_ko": "분광기의 룬",
   "name_th": "อักขระแห่งปริซึม",
-  "name_zh": "崇敬稜鏡符文"
+  "name_zh": "崇敬稜鏡符文",
+  "name_tr": "Prizma Rünü"
  },
  {
   "id": "rune-of-the-blossom",
@@ -2688,7 +2894,8 @@
   "name_ja": "開花のルーン",
   "name_ko": "만개의 룬",
   "name_th": "อักขระแห่งการผลิบาน",
-  "name_zh": "崇敬精通符文"
+  "name_zh": "崇敬精通符文",
+  "name_tr": "Serpilme Rünü"
  },
  {
   "id": "rune-of-consistency",
@@ -2701,7 +2908,8 @@
   "name_ja": "一貫性のルーン",
   "name_ko": "일관성의 룬",
   "name_th": "อักขระแห่งความคงเส้นคงวา",
-  "name_zh": "崇敬連貫符文"
+  "name_zh": "崇敬連貫符文",
+  "name_tr": "Tutarlılık Rünü"
  },
  {
   "id": "rune-of-reach",
@@ -2714,7 +2922,8 @@
   "name_ja": "射程のルーン",
   "name_ko": "범위의 룬",
   "name_th": "อักขระแห่งเงื้อมมือ",
-  "name_zh": "崇敬觸及符文"
+  "name_zh": "崇敬觸及符文",
+  "name_tr": "Uzanma Rünü"
  },
  {
   "id": "rune-of-vital-flame",
@@ -2727,7 +2936,8 @@
   "name_ja": "生命の炎のルーン",
   "name_ko": "활력 불길의 룬",
   "name_th": "อักขระแห่งเพลิงชีวิต",
-  "name_zh": "崇敬生命火焰符文"
+  "name_zh": "崇敬生命火焰符文",
+  "name_tr": "Yaşam Ateşi Rünü"
  },
  {
   "id": "rune-of-confrontation",
@@ -2740,7 +2950,8 @@
   "name_ja": "対峙のルーン",
   "name_ko": "대적의 룬",
   "name_th": "อักขระแห่งการเผชิญหน้า",
-  "name_zh": "崇敬對峙符文"
+  "name_zh": "崇敬對峙符文",
+  "name_tr": "Yüzleşme Rünü"
  },
  {
   "id": "ancient-rune-of-extraction",
@@ -2753,7 +2964,8 @@
   "name_ja": "抽出の古代ルーン",
   "name_ko": "추출의 고대 룬",
   "name_th": "อักขระโบราณแห่งการสกัด",
-  "name_zh": "遠古榨取符文"
+  "name_zh": "遠古榨取符文",
+  "name_tr": "Ancient Rune of Extraction"
  },
  {
   "id": "ancient-rune-of-blades",
@@ -2766,7 +2978,8 @@
   "name_ja": "刃の古代ルーン",
   "name_ko": "칼날의 고대 룬",
   "name_th": "อักขระโบราณแห่งคมดาบ",
-  "name_zh": "遠古刀刃符文"
+  "name_zh": "遠古刀刃符文",
+  "name_tr": "Ancient Rune of Blades"
  },
  {
   "id": "ancient-rune-of-mechanism",
@@ -2779,7 +2992,8 @@
   "name_ja": "機構の古代ルーン",
   "name_ko": "기계 장치의 고대 룬",
   "name_th": "อักขระโบราณแห่งกลไก",
-  "name_zh": "遠古機關符文"
+  "name_zh": "遠古機關符文",
+  "name_tr": "Ancient Rune of Mechanism"
  },
  {
   "id": "masterwork-rune",
@@ -2792,7 +3006,8 @@
   "name_ja": "傑作のルーン",
   "name_ko": "일품 룬",
   "name_th": "อักขระชิ้นเอก",
-  "name_zh": "匠鍛符文"
+  "name_zh": "匠鍛符文",
+  "name_tr": "Ustalık Rünü"
  },
  {
   "id": "passion-of-aldur",
@@ -2805,7 +3020,8 @@
   "name_ja": "アルダーの情熱",
   "name_ko": "알두르의 열정",
   "name_th": "แรงปรารถนาอัลเดอร์",
-  "name_zh": "阿德爾的熱情"
+  "name_zh": "阿德爾的熱情",
+  "name_tr": "Aldur'un Tutkusu"
  },
  {
   "id": "breath-of-aldur",
@@ -2818,7 +3034,8 @@
   "name_ja": "アルダーの息吹",
   "name_ko": "알두르의 숨결",
   "name_th": "ลมหายใจอัลเดอร์",
-  "name_zh": "阿德爾的吐息"
+  "name_zh": "阿德爾的吐息",
+  "name_tr": "Aldur'un Nefesi"
  },
  {
   "id": "ire-of-aldur",
@@ -2831,7 +3048,8 @@
   "name_ja": "アルダーの怒り",
   "name_ko": "알두르의 노여움",
   "name_th": "โทสะอัลเดอร์",
-  "name_zh": "阿德爾的聖怒"
+  "name_zh": "阿德爾的聖怒",
+  "name_tr": "Aldur'un Gazabı"
  },
  {
   "id": "betrayal-of-aldur",
@@ -2844,7 +3062,8 @@
   "name_ja": "アルダーの裏切り",
   "name_ko": "알두르의 배신",
   "name_th": "การหักหลังอัลเดอร์",
-  "name_zh": "阿德爾的背叛"
+  "name_zh": "阿德爾的背叛",
+  "name_tr": "Aldur'un İhaneti"
  },
  {
   "id": "serles-triumph",
@@ -2857,7 +3076,8 @@
   "name_ja": "セールの凱旋",
   "name_ko": "세를의 승리",
   "name_th": "ชัยชนะของเซอร์ล",
-  "name_zh": "瑟雷的凱旋"
+  "name_zh": "瑟雷的凱旋",
+  "name_tr": "Serle'in Zaferi"
  },
  {
   "id": "cadigans-epiphany",
@@ -2870,7 +3090,8 @@
   "name_ja": "カディガンの啓示",
   "name_ko": "캐디건의 통찰",
   "name_th": "การตระหนักรู้ของแคดิแกน",
-  "name_zh": "卡迪根的頓悟"
+  "name_zh": "卡迪根的頓悟",
+  "name_tr": "Cadigan'ın Aydınlanması"
  },
  {
   "id": "astrids-creativity",
@@ -2883,7 +3104,8 @@
   "name_ja": "アストリッドの創造性",
   "name_ko": "아스트리드의 창의성",
   "name_th": "ความสร้างสรรค์ของแอสทริด",
-  "name_zh": "阿斯垂德的創造"
+  "name_zh": "阿斯垂德的創造",
+  "name_tr": "Astrid'in Yaratıcılığı"
  },
  {
   "id": "uhtreds-sidereus",
@@ -2896,7 +3118,8 @@
   "name_ja": "ウートレドの星読み",
   "name_ko": "우트레드의 성좌",
   "name_th": "ห้วงดาราของเออห์เทร็ด",
-  "name_zh": "烏特雷的星空"
+  "name_zh": "烏特雷的星空",
+  "name_tr": "Uhtred'in Sidereus'u"
  },
  {
   "id": "kolrs-hunt",
@@ -2909,7 +3132,8 @@
   "name_ja": "コルの狩り",
   "name_ko": "콜르의 사냥",
   "name_th": "การล่าของโคลร์",
-  "name_zh": "克洛爾的狩獵"
+  "name_zh": "克洛爾的狩獵",
+  "name_tr": "Kolr'un Avı"
  },
  {
   "id": "voranas-carnage",
@@ -2922,7 +3146,8 @@
   "name_ja": "ヴォラナの虐殺",
   "name_ko": "보라나의 학살",
   "name_th": "การนองเลือดของวอราน่า",
-  "name_zh": "沃拉娜的殘殺"
+  "name_zh": "沃拉娜的殘殺",
+  "name_tr": "Vorana'nın Katliamı"
  },
  {
   "id": "thruds-might",
@@ -2935,7 +3160,8 @@
   "name_ja": "スルードの力",
   "name_ko": "스루드의 완력",
   "name_th": "ความองอาจของธรัด",
-  "name_zh": "索魯德的強權"
+  "name_zh": "索魯德的強權",
+  "name_tr": "Thrud'un Kudreti"
  },
  {
   "id": "medveds-tending",
@@ -2948,7 +3174,8 @@
   "name_ja": "メドヴェッドの世話",
   "name_ko": "메드베드의 보살핌",
   "name_th": "การดูแลของเม็ดเว็ด",
-  "name_zh": "梅德偉的照料"
+  "name_zh": "梅德偉的照料",
+  "name_tr": "Medved'in Bakımı"
  },
  {
   "id": "katlas-gloom",
@@ -2961,7 +3188,8 @@
   "name_ja": "カトラの陰鬱",
   "name_ko": "카틀라의 순흑",
   "name_th": "ความมืดมัวของแคทล่า",
-  "name_zh": "卡特拉的愁悵"
+  "name_zh": "卡特拉的愁悵",
+  "name_tr": "Katla'nın Kasveti"
  },
  {
   "id": "aldurs-legacy",
@@ -2974,7 +3202,8 @@
   "name_ja": "アルダーの遺産",
   "name_ko": "알두르의 유산",
   "name_th": "มรดกของอัลเดอร์",
-  "name_zh": "阿德爾的傳承"
+  "name_zh": "阿德爾的傳承",
+  "name_tr": "Aldur'un Mirası"
  },
  {
   "id": "warding-rune-of-reinforcement",
@@ -2987,7 +3216,8 @@
   "name_ja": "補強のワードルーン",
   "name_ko": "보강의 수호하는 룬",
   "name_th": "อักขระปัดเป่าแห่งกำลังเสริม",
-  "name_zh": "增援保護符文"
+  "name_zh": "增援保護符文",
+  "name_tr": "Koruyucu Pekiştirme Rünü"
  },
  {
   "id": "warding-rune-of-protection",
@@ -3000,7 +3230,8 @@
   "name_ja": "保護のワードルーン",
   "name_ko": "보호의 수호하는 룬",
   "name_th": "อักขระปัดเป่าแห่งการคุ้มครอง",
-  "name_zh": "護佑保護符文"
+  "name_zh": "護佑保護符文",
+  "name_tr": "Koruyucu Koruma Rünü"
  },
  {
   "id": "warding-rune-of-disintegration",
@@ -3013,7 +3244,8 @@
   "name_ja": "分解のワードルーン",
   "name_ko": "분해의 수호하는 룬",
   "name_th": "อักขระปัดเป่าแห่งการแหลกสลาย",
-  "name_zh": "崩解保護符文"
+  "name_zh": "崩解保護符文",
+  "name_tr": "Koruyucu Ayrıştırma Rünü"
  },
  {
   "id": "warding-rune-of-desperation",
@@ -3026,7 +3258,8 @@
   "name_ja": "窮地のワードルーン",
   "name_ko": "필사의 수호하는 룬",
   "name_th": "อักขระปัดเป่าแห่งความจนตรอก",
-  "name_zh": "絕望保護符文"
+  "name_zh": "絕望保護符文",
+  "name_tr": "Koruyucu Çaresizlik Rünü"
  },
  {
   "id": "warding-rune-of-symbiosis",
@@ -3039,7 +3272,8 @@
   "name_ja": "共生のワードルーン",
   "name_ko": "공생의 수호하는 룬",
   "name_th": "อักขระปัดเป่าแห่งการพึ่งพา",
-  "name_zh": "共生保護符文"
+  "name_zh": "共生保護符文",
+  "name_tr": "Koruyucu Simbiyoz Rünü"
  },
  {
   "id": "warding-rune-of-courage",
@@ -3052,7 +3286,8 @@
   "name_ja": "勇気のワードルーン",
   "name_ko": "용기의 수호하는 룬",
   "name_th": "อักขระปัดเป่าแห่งความกล้าหาญ",
-  "name_zh": "勇氣保護符文"
+  "name_zh": "勇氣保護符文",
+  "name_tr": "Koruyucu Cesaret Rünü"
  },
  {
   "id": "warding-rune-of-stability",
@@ -3065,7 +3300,8 @@
   "name_ja": "安定のワードルーン",
   "name_ko": "안정성의 수호하는 룬",
   "name_th": "อักขระปัดเป่าแห่งความเสถียร",
-  "name_zh": "穩定保護符文"
+  "name_zh": "穩定保護符文",
+  "name_tr": "Koruyucu İstikrar Rünü"
  },
  {
   "id": "warding-rune-of-glancing",
@@ -3078,7 +3314,8 @@
   "name_ja": "浅い傷のワードルーン",
   "name_ko": "튕김의 수호하는 룬",
   "name_th": "อักขระปัดเป่าแห่งการแฉลบ",
-  "name_zh": "斜擦保護符文"
+  "name_zh": "斜擦保護符文",
+  "name_tr": "Koruyucu Sıyırma Rünü"
  },
  {
   "id": "warding-rune-of-heart",
@@ -3091,7 +3328,8 @@
   "name_ja": "心臓のワードルーン",
   "name_ko": "심장의 수호하는 룬",
   "name_th": "อักขระปัดเป่าแห่งหัวใจ",
-  "name_zh": "心源保護符文"
+  "name_zh": "心源保護符文",
+  "name_tr": "Koruyucu Kalp Rünü"
  },
  {
   "id": "warding-rune-of-nourishment",
@@ -3104,7 +3342,8 @@
   "name_ja": "滋養のワードルーン",
   "name_ko": "자양분의 수호하는 룬",
   "name_th": "อักขระปัดเป่าแห่งการบำรุง",
-  "name_zh": "滋養保護符文"
+  "name_zh": "滋養保護符文",
+  "name_tr": "Koruyucu Beslenme Rünü"
  },
  {
   "id": "warding-rune-of-annihilation",
@@ -3117,7 +3356,8 @@
   "name_ja": "殲滅のワードルーン",
   "name_ko": "전멸의 수호하는 룬",
   "name_th": "อักขระปัดเป่าแห่งการทำลายล้าง",
-  "name_zh": "殲滅保護符文"
+  "name_zh": "殲滅保護符文",
+  "name_tr": "Koruyucu Yıkım Rünü"
  },
  {
   "id": "warding-rune-of-armature",
@@ -3130,7 +3370,8 @@
   "name_ja": "骨組みのワードルーン",
   "name_ko": "골조의 수호하는 룬",
   "name_th": "อักขระปัดเป่าแห่งโครงเกราะ",
-  "name_zh": "鎧甲保護符文"
+  "name_zh": "鎧甲保護符文",
+  "name_tr": "Koruyucu Teçhizat Rünü"
  },
  {
   "id": "warding-rune-of-obsession",
@@ -3143,7 +3384,8 @@
   "name_ja": "執着のワードルーン",
   "name_ko": "집착의 수호하는 룬",
   "name_th": "อักขระปัดเป่าแห่งความหมกมุ่น",
-  "name_zh": "執念保護符文"
+  "name_zh": "執念保護符文",
+  "name_tr": "Koruyucu Saplantı Rünü"
  },
  {
   "id": "warding-rune-of-equinox",
@@ -3156,7 +3398,8 @@
   "name_ja": "分点のワードルーン",
   "name_ko": "지점의 수호하는 룬",
   "name_th": "อักขระปัดเป่าแห่งวิษุวัต",
-  "name_zh": "均衡保護符文"
+  "name_zh": "均衡保護符文",
+  "name_tr": "Koruyucu Ekinoks Rünü"
  },
  {
   "id": "warding-rune-of-salvaging",
@@ -3169,7 +3412,8 @@
   "name_ja": "回収のワードルーン",
   "name_ko": "분해의 수호하는 룬",
   "name_th": "อักขระปัดเป่าแห่งการเก็บกู้",
-  "name_zh": "救援保護符文"
+  "name_zh": "救援保護符文",
+  "name_tr": "Koruyucu Geri Kazanım Rünü"
  },
  {
   "id": "warding-rune-of-bodyguards",
@@ -3182,7 +3426,8 @@
   "name_ja": "護衛のワードルーン",
   "name_ko": "호위병의 수호하는 룬",
   "name_th": "อักขระปัดเป่าแห่งองครักษ์",
-  "name_zh": "護衛保護符文"
+  "name_zh": "護衛保護符文",
+  "name_tr": "Koruyucu Muhafız Rünü"
  },
  {
   "id": "warding-rune-of-hollowing",
@@ -3195,7 +3440,8 @@
   "name_ja": "空洞のワードルーン",
   "name_ko": "공동화의 수호하는 룬",
   "name_th": "อักขระปัดเป่าแห่งการคว้าน",
-  "name_zh": "空蝕保護符文"
+  "name_zh": "空蝕保護符文",
+  "name_tr": "Koruyucu Oyulma Rünü"
  },
  {
   "id": "ancient-rune-of-splinters",
@@ -3208,7 +3454,8 @@
   "name_ja": "破片の古代ルーン",
   "name_ko": "파편의 고대 룬",
   "name_th": "อักขระโบราณแห่งสะเก็ด",
-  "name_zh": "遠古分裂符文"
+  "name_zh": "遠古分裂符文",
+  "name_tr": "Kadim Saçılma Rünü"
  },
  {
   "id": "ancient-rune-of-dueling",
@@ -3221,7 +3468,8 @@
   "name_ja": "決闘の古代ルーン",
   "name_ko": "결투의 고대 룬",
   "name_th": "อักขระโบราณแห่งการประลอง",
-  "name_zh": "遠古決鬥符文"
+  "name_zh": "遠古決鬥符文",
+  "name_tr": "Kadim Düello Rünü"
  },
  {
   "id": "ancient-rune-of-the-titan",
@@ -3234,7 +3482,8 @@
   "name_ja": "タイタンの古代ルーン",
   "name_ko": "거신의 고대 룬",
   "name_th": "อักขระโบราณแห่งไททัน",
-  "name_zh": "遠古泰坦符文"
+  "name_zh": "遠古泰坦符文",
+  "name_tr": "Kadim Titanın Rünü"
  },
  {
   "id": "ancient-rune-of-shattering",
@@ -3247,7 +3496,8 @@
   "name_ja": "破砕の古代ルーン",
   "name_ko": "산산조각의 고대 룬",
   "name_th": "อักขระโบราณแห่งการแตกสลาย",
-  "name_zh": "遠古粉碎符文"
+  "name_zh": "遠古粉碎符文",
+  "name_tr": "Kadim Parçalama Rünü"
  },
  {
   "id": "ancient-rune-of-prowess",
@@ -3260,7 +3510,8 @@
   "name_ja": "武勇の古代ルーン",
   "name_ko": "기량의 고대 룬",
   "name_th": "อักขระโบราณแห่งความแกร่งกล้า",
-  "name_zh": "遠古卓越符文"
+  "name_zh": "遠古卓越符文",
+  "name_tr": "Kadim Ustalık Rünü"
  },
  {
   "id": "ancient-rune-of-control",
@@ -3273,7 +3524,8 @@
   "name_ja": "制御の古代ルーン",
   "name_ko": "통제의 고대 룬",
   "name_th": "อักขระโบราณแห่งการควบคุม",
-  "name_zh": "遠古控制符文"
+  "name_zh": "遠古控制符文",
+  "name_tr": "Kadim Kontrol Rünü"
  },
  {
   "id": "ancient-rune-of-discovery",
@@ -3286,7 +3538,8 @@
   "name_ja": "発見の古代ルーン",
   "name_ko": "발견의 고대 룬",
   "name_th": "อักขระโบราณแห่งการค้นพบ",
-  "name_zh": "遠古探索符文"
+  "name_zh": "遠古探索符文",
+  "name_tr": "Kadim Keşif Rünü"
  },
  {
   "id": "ancient-rune-of-decay",
@@ -3299,7 +3552,8 @@
   "name_ja": "腐敗の古代ルーン",
   "name_ko": "부패의 고대 룬",
   "name_th": "อักขระโบราณแห่งการเสื่อมสลาย",
-  "name_zh": "遠古腐朽符文"
+  "name_zh": "遠古腐朽符文",
+  "name_tr": "Kadim Çürüme Rünü"
  },
  {
   "id": "ancient-rune-of-witchcraft",
@@ -3312,7 +3566,8 @@
   "name_ja": "妖術の古代ルーン",
   "name_ko": "마술의 고대 룬",
   "name_th": "อักขระโบราณแห่งศาสตร์แม่มด",
-  "name_zh": "遠古巫術符文"
+  "name_zh": "遠古巫術符文",
+  "name_tr": "Kadim Kara Büyü Rünü"
  },
  {
   "id": "ancient-rune-of-the-horde",
@@ -3325,7 +3580,8 @@
   "name_ja": "大群の古代ルーン",
   "name_ko": "떼의 고대 룬",
   "name_th": "อักขระโบราณแห่งฝูง",
-  "name_zh": "遠古部族符文"
+  "name_zh": "遠古部族符文",
+  "name_tr": "Kadim Sürünün Rünü"
  },
  {
   "id": "ancient-rune-of-animosity",
@@ -3338,7 +3594,8 @@
   "name_ja": "敵意の古代ルーン",
   "name_ko": "적대감의 고대 룬",
   "name_th": "อักขระโบราณแห่งความเป็นปรปักษ์",
-  "name_zh": "遠古敵意符文"
+  "name_zh": "遠古敵意符文",
+  "name_tr": "Kadim Husumet Rünü"
  },
  {
   "id": "ancient-rune-of-detonation",
@@ -3351,7 +3608,8 @@
   "name_ja": "起爆の古代ルーン",
   "name_ko": "기폭의 고대 룬",
   "name_th": "อักขระโบราณแห่งการจุดระเบิด",
-  "name_zh": "遠古引爆符文"
+  "name_zh": "遠古引爆符文",
+  "name_tr": "Kadim Patlatma Rünü"
  },
  {
   "id": "ancient-rune-of-retaliation",
@@ -3364,7 +3622,8 @@
   "name_ja": "報復の古代ルーン",
   "name_ko": "보복의 고대 룬",
   "name_th": "อักขระโบราณแห่งการโต้กลับ",
-  "name_zh": "遠古復仇符文"
+  "name_zh": "遠古復仇符文",
+  "name_tr": "Kadim Misilleme Rünü"
  },
  {
   "id": "expedition-logbook",
@@ -3377,7 +3636,8 @@
   "name_ja": "エクスペディションログブック",
   "name_ko": "탐험 일지",
   "name_th": "สมุดปูมเดินทางกองสำรวจ",
-  "name_zh": "探險日誌"
+  "name_zh": "探險日誌",
+  "name_tr": "Keşif Sefer Defteri"
  },
  {
   "id": "aldurs-saga",
@@ -3390,7 +3650,8 @@
   "name_ja": "アルダーの叙事詩",
   "name_ko": "알두르의 영웅담",
   "name_th": "มหากาพย์ของอัลเดอร์",
-  "name_zh": "阿德爾的傳奇"
+  "name_zh": "阿德爾的傳奇",
+  "name_tr": "Aldur Destanı"
  },
  {
   "id": "medveds-saga",
@@ -3403,7 +3664,8 @@
   "name_ja": "メドヴェッドの叙事詩",
   "name_ko": "메드베드의 영웅담",
   "name_th": "มหากาพย์ของเม็ดเว็ด",
-  "name_zh": "梅德偉的傳奇"
+  "name_zh": "梅德偉的傳奇",
+  "name_tr": "Medved'in Destanı"
  },
  {
   "id": "voranas-saga",
@@ -3416,7 +3678,8 @@
   "name_ja": "ヴォラナの叙事詩",
   "name_ko": "보라나의 영웅담",
   "name_th": "มหากาพย์ของวอราน่า",
-  "name_zh": "沃拉娜的傳奇"
+  "name_zh": "沃拉娜的傳奇",
+  "name_tr": "Vorana'nın Destanı"
  },
  {
   "id": "uhtreds-saga",
@@ -3429,7 +3692,8 @@
   "name_ja": "ウートレッドの叙事詩",
   "name_ko": "우트레드의 영웅담",
   "name_th": "มหากาพย์ของเออห์เทร็ด",
-  "name_zh": "烏特雷的傳奇"
+  "name_zh": "烏特雷的傳奇",
+  "name_tr": "Uhtred'in Destanı"
  },
  {
   "id": "olroths-saga",
@@ -3442,7 +3706,8 @@
   "name_ja": "オルロスの叙事詩",
   "name_ko": "올로스의 영웅담",
   "name_th": "มหากาพย์ของออลรอธ",
-  "name_zh": "奧爾羅斯的傳奇"
+  "name_zh": "奧爾羅斯的傳奇",
+  "name_tr": "Olroth'un Destanı"
  },
  {
   "id": "blazing-flux",
@@ -3455,7 +3720,8 @@
   "name_ja": "火炎フラックス",
   "name_ko": "맹렬한 유동체",
   "name_th": "เปลวไหลเวียน",
-  "name_zh": "烈火熔劑"
+  "name_zh": "烈火熔劑",
+  "name_tr": "<if:possessive>{Yanıcı Akışı}<else>{Yanıcı Akış}"
  },
  {
   "id": "chilling-flux",
@@ -3468,7 +3734,8 @@
   "name_ja": "冷却フラックス",
   "name_ko": "오싹한 유동체",
   "name_th": "ไอเย็นไหลเวียน",
-  "name_zh": "冰寒熔劑"
+  "name_zh": "冰寒熔劑",
+  "name_tr": "<if:possessive>{Soğutucu Akışı}<else>{Soğutucu Akış}"
  },
  {
   "id": "crackling-flux",
@@ -3481,7 +3748,8 @@
   "name_ja": "雷撃フラックス",
   "name_ko": "치직대는 유동체",
   "name_th": "ประจุไหลเวียน",
-  "name_zh": "碎雷熔劑"
+  "name_zh": "碎雷熔劑",
+  "name_tr": "<if:possessive>{Çatırdayan Akışı}<else>{Çatırdayan Akış}"
  },
  {
   "id": "void-flux",
@@ -3494,7 +3762,8 @@
   "name_ja": "虚無フラックス",
   "name_ko": "공허 유동체",
   "name_th": "ห้วงว่างไหลเวียน",
-  "name_zh": "虛空熔劑"
+  "name_zh": "虛空熔劑",
+  "name_tr": "Hiçlik Akışı"
  },
  {
   "id": "thaumaturgic-flux-8",
@@ -3507,7 +3776,8 @@
   "name_ja": "ソーマタージ・フラックス (レベル8)",
   "name_ko": "마석학 유동체 (8레벨)",
   "name_th": "มนต์มณีไหลเวียน (เลเวล 8)",
-  "name_zh": "奇術熔劑（等級8）"
+  "name_zh": "奇術熔劑（等級8）",
+  "name_tr": "Sihirsel Akış (Seviye 8)"
  },
  {
   "id": "thaumaturgic-flux-9",
@@ -3520,7 +3790,8 @@
   "name_ja": "ソーマタージ・フラックス (レベル9)",
   "name_ko": "마석학 유동체 (9레벨)",
   "name_th": "มนต์มณีไหลเวียน (เลเวล 9)",
-  "name_zh": "奇術熔劑（等級9）"
+  "name_zh": "奇術熔劑（等級9）",
+  "name_tr": "Sihirsel Akış (Seviye 9)"
  },
  {
   "id": "thaumaturgic-flux-10",
@@ -3533,7 +3804,8 @@
   "name_ja": "ソーマタージ・フラックス (レベル10)",
   "name_ko": "마석학 유동체 (10레벨)",
   "name_th": "มนต์มณีไหลเวียน (เลเวล 10)",
-  "name_zh": "奇術熔劑（等級10）"
+  "name_zh": "奇術熔劑（等級10）",
+  "name_tr": "Sihirsel Akış (Seviye 10)"
  },
  {
   "id": "thaumaturgic-flux-11",
@@ -3546,7 +3818,8 @@
   "name_ja": "ソーマタージ・フラックス (レベル11)",
   "name_ko": "마석학 유동체 (11레벨)",
   "name_th": "มนต์มณีไหลเวียน (เลเวล 11)",
-  "name_zh": "奇術熔劑（等級11）"
+  "name_zh": "奇術熔劑（等級11）",
+  "name_tr": "Sihirsel Akış (Seviye 11)"
  },
  {
   "id": "thaumaturgic-flux-12",
@@ -3559,7 +3832,8 @@
   "name_ja": "ソーマタージ・フラックス (レベル12)",
   "name_ko": "마석학 유동체 (12레벨)",
   "name_th": "มนต์มณีไหลเวียน (เลเวล 12)",
-  "name_zh": "奇術熔劑（等級12）"
+  "name_zh": "奇術熔劑（等級12）",
+  "name_tr": "Sihirsel Akış (Seviye 12)"
  },
  {
   "id": "thaumaturgic-flux-13",
@@ -3572,7 +3846,8 @@
   "name_ja": "ソーマタージ・フラックス (レベル13)",
   "name_ko": "마석학 유동체 (13레벨)",
   "name_th": "มนต์มณีไหลเวียน (เลเวล 13)",
-  "name_zh": "奇術熔劑（等級13）"
+  "name_zh": "奇術熔劑（等級13）",
+  "name_tr": "Sihirsel Akış (Seviye 13)"
  },
  {
   "id": "thaumaturgic-flux-14",
@@ -3585,7 +3860,8 @@
   "name_ja": "ソーマタージ・フラックス (レベル14)",
   "name_ko": "마석학 유동체 (14레벨)",
   "name_th": "มนต์มณีไหลเวียน (เลเวล 14)",
-  "name_zh": "奇術熔劑（等級14）"
+  "name_zh": "奇術熔劑（等級14）",
+  "name_tr": "Sihirsel Akış (Seviye 14)"
  },
  {
   "id": "thaumaturgic-flux-15",
@@ -3598,7 +3874,8 @@
   "name_ja": "ソーマタージ・フラックス (レベル15)",
   "name_ko": "마석학 유동체 (15레벨)",
   "name_th": "มนต์มณีไหลเวียน (เลเวล 15)",
-  "name_zh": "奇術熔劑（等級15）"
+  "name_zh": "奇術熔劑（等級15）",
+  "name_tr": "Sihirsel Akış (Seviye 15)"
  },
  {
   "id": "thaumaturgic-flux-16",
@@ -3611,7 +3888,8 @@
   "name_ja": "ソーマタージ・フラックス (レベル16)",
   "name_ko": "마석학 유동체 (16레벨)",
   "name_th": "มนต์มณีไหลเวียน (เลเวล 16)",
-  "name_zh": "奇術熔劑（等級16）"
+  "name_zh": "奇術熔劑（等級16）",
+  "name_tr": "Sihirsel Akış (Seviye 16)"
  },
  {
   "id": "thaumaturgic-flux-17",
@@ -3624,7 +3902,8 @@
   "name_ja": "ソーマタージ・フラックス (レベル17)",
   "name_ko": "마석학 유동체 (17레벨)",
   "name_th": "มนต์มณีไหลเวียน (เลเวล 17)",
-  "name_zh": "奇術熔劑（等級17）"
+  "name_zh": "奇術熔劑（等級17）",
+  "name_tr": "Sihirsel Akış (Seviye 17)"
  },
  {
   "id": "thaumaturgic-flux-18",
@@ -3637,7 +3916,8 @@
   "name_ja": "ソーマタージ・フラックス (レベル18)",
   "name_ko": "마석학 유동체 (18레벨)",
   "name_th": "มนต์มณีไหลเวียน (เลเวล 18)",
-  "name_zh": "奇術熔劑（等級18）"
+  "name_zh": "奇術熔劑（等級18）",
+  "name_tr": "Sihirsel Akış (Seviye 18)"
  },
  {
   "id": "thaumaturgic-flux-19",
@@ -3650,7 +3930,8 @@
   "name_ja": "ソーマタージ・フラックス (レベル19)",
   "name_ko": "마석학 유동체 (19레벨)",
   "name_th": "มนต์มณีไหลเวียน (เลเวล 19)",
-  "name_zh": "奇術熔劑（等級19）"
+  "name_zh": "奇術熔劑（等級19）",
+  "name_tr": "Sihirsel Akış (Seviye 19)"
  },
  {
   "id": "thaumaturgic-flux-20",
@@ -3663,7 +3944,8 @@
   "name_ja": "ソーマタージ・フラックス (レベル20)",
   "name_ko": "마석학 유동체 (20레벨)",
   "name_th": "มนต์มณีไหลเวียน (เลเวล 20)",
-  "name_zh": "奇術熔劑（等級20）"
+  "name_zh": "奇術熔劑（等級20）",
+  "name_tr": "Sihirsel Akış (Seviye 20)"
  },
  {
   "id": "perfect-flux",
@@ -3676,7 +3958,8 @@
   "name_ja": "パーフェクトフラックス",
   "name_ko": "완벽한 유동체",
   "name_th": "ความสมบูรณ์แบบไหลเวียน",
-  "name_zh": "完美熔劑"
+  "name_zh": "完美熔劑",
+  "name_tr": "<if:possessive>{Kusursuz Akışı}<else>{Kusursuz Akış}"
  },
  {
   "id": "emergent-vigour",
@@ -3689,7 +3972,8 @@
   "name_ja": "発現する活力",
   "name_ko": "발현된 활력",
   "name_th": "ศักดาอุบัติ",
-  "name_zh": "活力湧現"
+  "name_zh": "活力湧現",
+  "name_tr": "<if:possessive>{Filizlenen Kuvveti}<else>{Filizlenen Kuvvet}"
  },
  {
   "id": "emergent-possibility",
@@ -3702,7 +3986,8 @@
   "name_ja": "発現する可能性",
   "name_ko": "발현된 가능성",
   "name_th": "โอกาสอุบัติ",
-  "name_zh": "潛能湧現"
+  "name_zh": "潛能湧現",
+  "name_tr": "<if:possessive>{Filizlenen Olasılığı}<else>{Filizlenen Olasılık}"
  },
  {
   "id": "emergent-protection",
@@ -3715,7 +4000,8 @@
   "name_ja": "発現する加護",
   "name_ko": "발현된 보호",
   "name_th": "อารักขาอุบัติ",
-  "name_zh": "護佑湧現"
+  "name_zh": "護佑湧現",
+  "name_tr": "<if:possessive>{Filizlenen Muhafazası}<else>{Filizlenen Muhafaza}"
  },
  {
   "id": "emergent-instinct",
@@ -3728,7 +4014,8 @@
   "name_ja": "発現する本能",
   "name_ko": "발현된 본능",
   "name_th": "สัญชาตญาณอุบัติ",
-  "name_zh": "直覺湧現"
+  "name_zh": "直覺湧現",
+  "name_tr": "<if:possessive>{Filizlenen İçgüdüsü}<else>{Filizlenen İçgüdü}"
  },
  {
   "id": "carved-cunning",
@@ -3741,7 +4028,8 @@
   "name_ja": "刻印された狡猾さ",
   "name_ko": "조각된 교활함",
   "name_th": "รูปสลักเจ้าเล่ห์",
-  "name_zh": "雕紋狡詰"
+  "name_zh": "雕紋狡詰",
+  "name_tr": "<if:possessive>{Oyma Kurnazlığı}<else>{Oyma Kurnazlık}"
  },
  {
   "id": "carved-majesty",
@@ -3754,7 +4042,8 @@
   "name_ja": "刻印された威厳",
   "name_ko": "조각된 위엄",
   "name_th": "รูปสลักสง่างาม",
-  "name_zh": "雕紋威嚴"
+  "name_zh": "雕紋威嚴",
+  "name_tr": "<if:possessive>{Oyma İhtişamı}<else>{Oyma İhtişam}"
  },
  {
   "id": "carved-mischief",
@@ -3767,7 +4056,8 @@
   "name_ja": "刻印された悪戯",
   "name_ko": "조각된 장난기",
   "name_th": "รูปสลักมุ่งร้าย",
-  "name_zh": "雕紋惡戲"
+  "name_zh": "雕紋惡戲",
+  "name_tr": "<if:possessive>{Oyma Yaramazlığı}<else>{Oyma Yaramazlık}"
  },
  {
   "id": "carved-tenacity",
@@ -3780,7 +4070,8 @@
   "name_ja": "刻印された不屈",
   "name_ko": "조각된 참을성",
   "name_th": "รูปสลักทรหด",
-  "name_zh": "雕紋堅韌"
+  "name_zh": "雕紋堅韌",
+  "name_tr": "<if:possessive>{Oyma Metaneti}<else>{Oyma Metanet}"
  },
  {
   "id": "architects-orb",
@@ -3793,7 +4084,8 @@
   "name_ja": "アーキテクトオーブ",
   "name_ko": "건축가의 오브",
   "name_th": "ลูกแก้วสถาปนิก",
-  "name_zh": "策匠石"
+  "name_zh": "策匠石",
+  "name_tr": "Mimarın Küresi"
  },
  {
   "id": "crystallised-corruption",
@@ -3806,7 +4098,8 @@
   "name_ja": "コラプトの結晶",
   "name_ko": "결정화된 타락",
   "name_th": "ผลึกพลังมลทิน",
-  "name_zh": "結晶腐化"
+  "name_zh": "結晶腐化",
+  "name_tr": "<if:possessive>{Kristalize Bozulması}<else>{Kristalize Bozulma}"
  },
  {
   "id": "core-destabiliser",
@@ -3819,7 +4112,8 @@
   "name_ja": "コア不安定化装置",
   "name_ko": "핵 불안정화기",
   "name_th": "เครื่องระงับเสถียรภาพแกน",
-  "name_zh": "核心擾亂器"
+  "name_zh": "核心擾亂器",
+  "name_tr": "Çekirdek Dengesizleştiricisi"
  },
  {
   "id": "ancient-infuser",
@@ -3832,7 +4126,8 @@
   "name_ja": "古代のインフューザー",
   "name_ko": "고대 주입기",
   "name_th": "เครื่องถ่ายพลังโบราณ",
-  "name_zh": "遠古灌注器"
+  "name_zh": "遠古灌注器",
+  "name_tr": "<if:possessive>{Kadim Aşılayıcısı}<else>{Kadim Aşılayıcı}"
  },
  {
   "id": "vaal-cultivation-orb",
@@ -3845,7 +4140,8 @@
   "name_ja": "ヴァール培養のオーブ",
   "name_ko": "바알 함양 오브",
   "name_th": "ลูกแก้วบ่มเพาะวาล์",
-  "name_zh": "瓦爾栽培寶珠"
+  "name_zh": "瓦爾栽培寶珠",
+  "name_tr": "Vaal Yetişim Küresi"
  },
  {
   "id": "yaomacs-orb-of-sacrifice",
@@ -3858,7 +4154,8 @@
   "name_ja": "ヤオマックの生贄のオーブ",
   "name_ko": "야오맥의 희생의 오브",
   "name_th": "ลูกแก้วสังเวยของเยาแมค",
-  "name_zh": "堯馬克奉獻寶珠"
+  "name_zh": "堯馬克奉獻寶珠",
+  "name_tr": "Yaomac'ın Fedakârlık Küresi"
  },
  {
   "id": "kopecs-orb-of-sacrifice",
@@ -3871,7 +4168,8 @@
   "name_ja": "コペックの生贄のオーブ",
   "name_ko": "코펙의 희생의 오브",
   "name_th": "ลูกแก้วสังเวยของโคเปค",
-  "name_zh": "科佩克奉獻寶珠"
+  "name_zh": "科佩克奉獻寶珠",
+  "name_tr": "Kopec'in Fedakârlık Küresi"
  },
  {
   "id": "kamasas-orb-of-sacrifice",
@@ -3884,7 +4182,8 @@
   "name_ja": "カマサの生贄のオーブ",
   "name_ko": "카마사의 희생의 오브",
   "name_th": "ลูกแก้วสังเวยของคามาซา",
-  "name_zh": "卡瑪薩奉獻寶珠"
+  "name_zh": "卡瑪薩奉獻寶珠",
+  "name_tr": "Kamasa'nın Fedakârlık Küresi"
  },
  {
   "id": "yuguls-orb-of-sacrifice",
@@ -3897,7 +4196,8 @@
   "name_ja": "ユグルの生贄のオーブ",
   "name_ko": "유굴의 희생의 오브",
   "name_th": "ลูกแก้วสังเวยของยูกูล",
-  "name_zh": "伊果奉獻寶珠"
+  "name_zh": "伊果奉獻寶珠",
+  "name_tr": "Yugul'un Fedakârlık Küresi"
  },
  {
   "id": "vaal-armourers-infuser",
@@ -3910,7 +4210,8 @@
   "name_ja": "ヴァール鎧鍛冶のインフューザー",
   "name_ko": "바알 방어구 장인의 주입기",
   "name_th": "เครื่องถ่ายพลังช่างตีเกราะวาล์",
-  "name_zh": "瓦爾護甲鍛造師的灌注器"
+  "name_zh": "瓦爾護甲鍛造師的灌注器",
+  "name_tr": "Vaal Zırhçının Aşılayıcısı"
  },
  {
   "id": "vaal-blacksmiths-infuser",
@@ -3923,7 +4224,8 @@
   "name_ja": "ヴァール鍛冶屋のインフューザー",
   "name_ko": "바알 대장장이의 주입기",
   "name_th": "เครื่องถ่ายพลังช่างเหล็กวาล์",
-  "name_zh": "瓦爾鐵匠的灌注器"
+  "name_zh": "瓦爾鐵匠的灌注器",
+  "name_tr": "Vaal Demircinin Aşılayıcısı"
  },
  {
   "id": "vaal-arcanists-infuser",
@@ -3936,7 +4238,8 @@
   "name_ja": "ヴァールアルカニストのインフューザー",
   "name_ko": "바알 신비학자의 주입기",
   "name_th": "เครื่องถ่ายพลังผู้ชำนาญอาคมวาล์",
-  "name_zh": "瓦爾奧術師的灌注器"
+  "name_zh": "瓦爾奧術師的灌注器",
+  "name_tr": "Vaal Gizemcinin Aşılayıcısı"
  },
  {
   "id": "vaal-catalysing-infuser",
@@ -3949,7 +4252,8 @@
   "name_ja": "ヴァールカタリストのインフューザー",
   "name_ko": "바알 촉진시키는 주입기",
   "name_th": "เครื่องถ่ายพลังเร่งปฏิกิริยาวาล์",
-  "name_zh": "瓦爾催化灌注器"
+  "name_zh": "瓦爾催化灌注器",
+  "name_tr": "Vaal Kataliz Aşılayıcısı"
  },
  {
   "id": "orb-of-extraction",
@@ -3962,7 +4266,8 @@
   "name_ja": "抽出のオーブ",
   "name_ko": "추출의 오브",
   "name_th": "ลูกแก้วถอนวัตถุ",
-  "name_zh": "萃取石"
+  "name_zh": "萃取石",
+  "name_tr": "Ayıklama Küresi"
  },
  {
   "id": "vaal-siphoner",
@@ -3975,7 +4280,8 @@
   "name_ja": "ヴァールサイフォナー",
   "name_ko": "바알 착취기",
   "name_th": "เครื่องลักพลังวาล์",
-  "name_zh": "瓦爾虹吸器"
+  "name_zh": "瓦爾虹吸器",
+  "name_tr": "Vaal Özçekeri"
  },
  {
   "id": "guatelitzis-thesis",
@@ -3988,7 +4294,8 @@
   "name_ja": "グアテリッツィの命題",
   "name_ko": "과텔리치의 명제",
   "name_th": "วิทยานิพนธ์กวาทาลิตซี",
-  "name_zh": "瓜特利斯的假說"
+  "name_zh": "瓜特利斯的假說",
+  "name_tr": "Guatelitzi'nin Tezi"
  },
  {
   "id": "citaqualotls-thesis",
@@ -4001,7 +4308,8 @@
   "name_ja": "シタクアロトルの命題",
   "name_ko": "시타콰로틀의 명제",
   "name_th": "วิทยานิพนธ์ซีทาคัวลอทัล",
-  "name_zh": "希特克拉多的假說"
+  "name_zh": "希特克拉多的假說",
+  "name_tr": "Citaqualotl'ın Tezi"
  },
  {
   "id": "jiquanis-thesis",
@@ -4014,7 +4322,8 @@
   "name_ja": "ジクアニの命題",
   "name_ko": "지콰니의 명제",
   "name_th": "วิทยานิพนธ์ฮิควานี",
-  "name_zh": "吉卡尼的假說"
+  "name_zh": "吉卡尼的假說",
+  "name_tr": "Jiquani'nin Tezi"
  },
  {
   "id": "quipolatls-thesis",
@@ -4027,7 +4336,8 @@
   "name_ja": "キポラトルの命題",
   "name_ko": "퀴폴라틀의 명제",
   "name_th": "วิทยานิพนธ์คุยโปลาทัล",
-  "name_zh": "克特帕托的假說"
+  "name_zh": "克特帕托的假說",
+  "name_tr": "Quipolatl'ın Tezi"
  },
  {
   "id": "soul-core-of-tacati",
@@ -4040,7 +4350,8 @@
   "name_ja": "タカティのソウルコア",
   "name_ko": "타카티의 영혼 핵",
   "name_th": "แกนวิญญาณแห่งทาคาที",
-  "name_zh": "特卡蒂靈魂核心"
+  "name_zh": "特卡蒂靈魂核心",
+  "name_tr": "Tacati'nin Ruh Çekirdeği"
  },
  {
   "id": "soul-core-of-opiloti",
@@ -4053,7 +4364,8 @@
   "name_ja": "オピロティのソウルコア",
   "name_ko": "오필로티의 영혼 핵",
   "name_th": "แกนวิญญาณแห่งโอพิโลที",
-  "name_zh": "歐派理堤靈魂核心"
+  "name_zh": "歐派理堤靈魂核心",
+  "name_tr": "Opiloti'nin Ruh Çekirdeği"
  },
  {
   "id": "soul-core-of-jiquani",
@@ -4066,7 +4378,8 @@
   "name_ja": "ジクアニのソウルコア",
   "name_ko": "지콰니의 영혼 핵",
   "name_th": "แกนวิญญาณแห่งฮิคัวนี",
-  "name_zh": "吉卡尼靈魂核心"
+  "name_zh": "吉卡尼靈魂核心",
+  "name_tr": "Jiquani'nin Ruh Çekirdeği"
  },
  {
   "id": "soul-core-of-zalatl",
@@ -4079,7 +4392,8 @@
   "name_ja": "ザラトルのソウルコア",
   "name_ko": "잘라틀의 영혼 핵",
   "name_th": "แกนวิญญาณแห่งซาลาทัล",
-  "name_zh": "札爾特靈魂核心"
+  "name_zh": "札爾特靈魂核心",
+  "name_tr": "Zalatl'ın Ruh Çekirdeği"
  },
  {
   "id": "soul-core-of-citaqualotl",
@@ -4092,7 +4406,8 @@
   "name_ja": "シアクラトルのソウルコア",
   "name_ko": "시타콰로틀의 영혼 핵",
   "name_th": "แกนวิญญาณแห่งซีทาคัวลอทัล",
-  "name_zh": "希特克拉多靈魂核心"
+  "name_zh": "希特克拉多靈魂核心",
+  "name_tr": "Citaqualotl'ın Ruh Çekirdeği"
  },
  {
   "id": "soul-core-of-puhuarte",
@@ -4105,7 +4420,8 @@
   "name_ja": "プフアーテのソウルコア",
   "name_ko": "푸후알테의 영혼 핵",
   "name_th": "แกนวิญญาณแห่งพูฮวาเท",
-  "name_zh": "普希瓦爾靈魂核心"
+  "name_zh": "普希瓦爾靈魂核心",
+  "name_tr": "Puhuarte'nin Ruh Çekirdeği"
  },
  {
   "id": "soul-core-of-tzamoto",
@@ -4118,7 +4434,8 @@
   "name_ja": "ザモトのソウルコア",
   "name_ko": "자모토의 영혼 핵",
   "name_th": "แกนวิญญาณแห่งซาโมโท",
-  "name_zh": "薩摩特靈魂核心"
+  "name_zh": "薩摩特靈魂核心",
+  "name_tr": "Tzamoto'nun Ruh Çekirdeği"
  },
  {
   "id": "soul-core-of-xopec",
@@ -4131,7 +4448,8 @@
   "name_ja": "ゾペックのソウルコア",
   "name_ko": "조펙의 영혼 핵",
   "name_th": "แกนวิญญาณแห่งโจเพค",
-  "name_zh": "柔派克靈魂核心"
+  "name_zh": "柔派克靈魂核心",
+  "name_tr": "Xopec'in Ruh Çekirdeği"
  },
  {
   "id": "soul-core-of-azcapa",
@@ -4144,7 +4462,8 @@
   "name_ja": "アズカパのソウルコア",
   "name_ko": "아즈카파의 영혼 핵",
   "name_th": "แกนวิญญาณแห่งแอซคาพา",
-  "name_zh": "艾斯卡巴靈魂核心"
+  "name_zh": "艾斯卡巴靈魂核心",
+  "name_tr": "Azcapa'nın Ruh Çekirdeği"
  },
  {
   "id": "soul-core-of-topotante",
@@ -4157,7 +4476,8 @@
   "name_ja": "トポタンテのソウルコア",
   "name_ko": "토포탄테의 영혼 핵",
   "name_th": "แกนวิญญาณแห่งโทโปทันเท",
-  "name_zh": "塔普塔特靈魂核心"
+  "name_zh": "塔普塔特靈魂核心",
+  "name_tr": "Topotante'nin Ruh Çekirdeği"
  },
  {
   "id": "soul-core-of-quipolatl",
@@ -4170,7 +4490,8 @@
   "name_ja": "クイポラトルのソウルコア",
   "name_ko": "퀴폴라틀의 영혼 핵",
   "name_th": "แกนวิญญาณแห่งคุยโปลาทัล",
-  "name_zh": "克特帕托靈魂核心"
+  "name_zh": "克特帕托靈魂核心",
+  "name_tr": "Quipolatl'ın Ruh Çekirdeği"
  },
  {
   "id": "soul-core-of-ticaba",
@@ -4183,7 +4504,8 @@
   "name_ja": "ティカバのソウルコア",
   "name_ko": "티카바의 영혼 핵",
   "name_th": "แกนวิญญาณแห่งทีคาบา",
-  "name_zh": "堤卡巴靈魂核心"
+  "name_zh": "堤卡巴靈魂核心",
+  "name_tr": "Ticaba'nın Ruh Çekirdeği"
  },
  {
   "id": "soul-core-of-atmohua",
@@ -4196,7 +4518,8 @@
   "name_ja": "アトモフアのソウルコア",
   "name_ko": "앗모후아의 영혼 핵",
   "name_th": "แกนวิญญาณแห่งแอตโมฮัว",
-  "name_zh": "艾特瑪哈靈魂核心"
+  "name_zh": "艾特瑪哈靈魂核心",
+  "name_tr": "Atmohua'nın Ruh Çekirdeği"
  },
  {
   "id": "soul-core-of-cholotl",
@@ -4209,7 +4532,8 @@
   "name_ja": "チョロトルのソウルコア",
   "name_ko": "촐로틀의 영혼 핵",
   "name_th": "แกนวิญญาณแห่งโชโลทัล",
-  "name_zh": "斯拉托靈魂核心"
+  "name_zh": "斯拉托靈魂核心",
+  "name_tr": "Cholotl'un Ruh Çekirdeği"
  },
  {
   "id": "soul-core-of-zantipi",
@@ -4222,7 +4546,8 @@
   "name_ja": "ザンティーピのソウルコア",
   "name_ko": "잔티피의 영혼 핵",
   "name_th": "แกนวิญญาณแห่งซานทีพี",
-  "name_zh": "善堤比靈魂核心"
+  "name_zh": "善堤比靈魂核心",
+  "name_tr": "Zantipi'nin Ruh Çekirdeği"
  },
  {
   "id": "hayoxis-soul-core-of-heatproofing",
@@ -4235,7 +4560,8 @@
   "name_ja": "ハヨキの耐熱のソウルコア",
   "name_ko": "하욕시의 내열의 영혼 핵",
   "name_th": "แกนวิญญาณกันความร้อนของเฮโยคี",
-  "name_zh": "荷霖蔡的隔熱靈魂核心"
+  "name_zh": "荷霖蔡的隔熱靈魂核心",
+  "name_tr": "Hayoxi'nin Isıya Dayanıklılık Ruh Çekirdeği"
  },
  {
   "id": "zalatls-soul-core-of-insulation",
@@ -4248,7 +4574,8 @@
   "name_ja": "ザラトルの絶縁のソウルコア",
   "name_ko": "잘라틀의 절연의 영혼 핵",
   "name_th": "แกนวิญญาณกันประจุของซาลาทัล",
-  "name_zh": "札爾特的絕緣靈魂核心"
+  "name_zh": "札爾特的絕緣靈魂核心",
+  "name_tr": "Zalatl'ın Yalıtım Ruh Çekirdeği"
  },
  {
   "id": "topotantes-soul-core-of-dampening",
@@ -4261,7 +4588,8 @@
   "name_ja": "トポタンテの軽減のソウルコア",
   "name_ko": "토포탄테의 완화의 영혼 핵",
   "name_th": "แกนวิญญาณลดทอนของโทโปทันเท",
-  "name_zh": "托波譚提的阻挫靈魂核心"
+  "name_zh": "托波譚提的阻挫靈魂核心",
+  "name_tr": "Topotante'nin Sönümleme Ruh Çekirdeği"
  },
  {
   "id": "atmohuas-soul-core-of-retreat",
@@ -4274,7 +4602,8 @@
   "name_ja": "アトモフアの退却のソウルコア",
   "name_ko": "앗모후아의 후퇴의 영혼 핵",
   "name_th": "แกนวิญญาณหลบหนีของแอตโมฮัว ",
-  "name_zh": "艾特瑪哈的撤退靈魂核心"
+  "name_zh": "艾特瑪哈的撤退靈魂核心",
+  "name_tr": "Atmohua'nın Geri Çekiliş Ruh Çekirdeği"
  },
  {
   "id": "quipolatls-soul-core-of-flow",
@@ -4287,7 +4616,8 @@
   "name_ja": "キポラトルの流れのソウルコア",
   "name_ko": "퀴폴라틀의 흐름의 영혼 핵",
   "name_th": "แกนวิญญาณลื่นไหลของคุยโปลาทัล",
-  "name_zh": "克特帕托的流動靈魂核心"
+  "name_zh": "克特帕托的流動靈魂核心",
+  "name_tr": "Quipolatl'ın Akış Ruh Çekirdeği"
  },
  {
   "id": "tzamotos-soul-core-of-ferocity",
@@ -4300,7 +4630,8 @@
   "name_ja": "ザモトの凶暴性のソウルコア",
   "name_ko": "자모토의 흉포함의 영혼 핵",
   "name_th": "แกนวิญญาณเกรี้ยวกราดของซาโมโท",
-  "name_zh": "薩摩特的狂暴靈魂核心"
+  "name_zh": "薩摩特的狂暴靈魂核心",
+  "name_tr": "Tzamoto'nun Vahşet Ruh Çekirdeği"
  },
  {
   "id": "uromotis-soul-core-of-attenuation",
@@ -4313,7 +4644,8 @@
   "name_ja": "ウルモティの希薄化のソウルコア",
   "name_ko": "우로모티의 감쇠의 영혼 핵",
   "name_th": "แกนวิญญาณบั่นทอนของอูรูมอที",
-  "name_zh": "烏爾摩堤的消減靈魂核心"
+  "name_zh": "烏爾摩堤的消減靈魂核心",
+  "name_tr": "Uromoti'nin Zayıflatma Ruh Çekirdeği"
  },
  {
   "id": "opilotis-soul-core-of-assault",
@@ -4326,7 +4658,8 @@
   "name_ja": "オピロティの強襲のソウルコア",
   "name_ko": "오필로티의 맹공의 영혼 핵",
   "name_th": "แกนวิญญาณจู่โจมของโอพิโลที",
-  "name_zh": "歐派理堤的攻擊靈魂核心"
+  "name_zh": "歐派理堤的攻擊靈魂核心",
+  "name_tr": "Opiloti'nin Taarruz Ruh Çekirdeği"
  },
  {
   "id": "guatelitzis-soul-core-of-endurance",
@@ -4339,7 +4672,8 @@
   "name_ja": "グアテリッツィの忍耐のソウルコア",
   "name_ko": "과텔리치의 인내의 영혼 핵",
   "name_th": "แกนวิญญาณทนทานของกวาทาลิตซี",
-  "name_zh": "瓜特利斯的的耐久靈魂核心"
+  "name_zh": "瓜特利斯的的耐久靈魂核心",
+  "name_tr": "Guatelitzi'nin Dayanıklılık Ruh Çekirdeği"
  },
  {
   "id": "xopecs-soul-core-of-power",
@@ -4352,7 +4686,8 @@
   "name_ja": "ゾペックの力のソウルコア",
   "name_ko": "조펙의 힘의 영혼 핵",
   "name_th": "แกนวิญญาณพลังของโจเพค",
-  "name_zh": "柔派克的力量靈魂核心"
+  "name_zh": "柔派克的力量靈魂核心",
+  "name_tr": "Xopec'in Güç Ruh Çekirdeği"
  },
  {
   "id": "estazuntis-soul-core-of-convalescence",
@@ -4365,7 +4700,8 @@
   "name_ja": "エスタザンティの再起のソウルコア",
   "name_ko": "에스타준티의 요양의 영혼 핵",
   "name_th": "แกนวิญญาณพักฟื้นของเอสตาซุนที",
-  "name_zh": "艾斯祖太的康復靈魂核心"
+  "name_zh": "艾斯祖太的康復靈魂核心",
+  "name_tr": "Estazunti'nin Nekahet Ruh Çekirdeği"
  },
  {
   "id": "tacatis-soul-core-of-affliction",
@@ -4378,7 +4714,8 @@
   "name_ja": "タカティの病苦のソウルコア",
   "name_ko": "타카티의 수난의 영혼 핵",
   "name_th": "แกนวิญญาณโรคภัยของทาคาที",
-  "name_zh": "特卡蒂的苦痛靈魂核心"
+  "name_zh": "特卡蒂的苦痛靈魂核心",
+  "name_tr": "Tacati'nin Bela Ruh Çekirdeği"
  },
  {
   "id": "cholotls-soul-core-of-war",
@@ -4391,7 +4728,8 @@
   "name_ja": "チョロトルの戦のソウルコア",
   "name_ko": "촐로틀의 전쟁의 영혼 핵",
   "name_th": "แกนวิญญาณสงครามของโชโลทัล",
-  "name_zh": "斯拉托的戰爭靈魂核心"
+  "name_zh": "斯拉托的戰爭靈魂核心",
+  "name_tr": "Cholotl'un Savaş Ruh Çekirdeği"
  },
  {
   "id": "citaqualotls-soul-core-of-foulness",
@@ -4404,7 +4742,8 @@
   "name_ja": "シタクアロトルの不快のソウルコア",
   "name_ko": "시타콰로틀의 부정의 영혼 핵",
   "name_th": "แกนวิญญาณโสมมของซีทาคัวลอทัล",
-  "name_zh": "希特克拉多的腐壞靈魂核心"
+  "name_zh": "希特克拉多的腐壞靈魂核心",
+  "name_tr": "Citaqualotl'un Habislik Ruh Çekirdeği"
  },
  {
   "id": "xipocados-soul-core-of-dominion",
@@ -4417,7 +4756,8 @@
   "name_ja": "ジポカドの支配のソウルコア",
   "name_ko": "지포카도의 지배의 영혼 핵",
   "name_th": "แกนวิญญาณปกครองของจีโปคาโด",
-  "name_zh": "賽匹卡托的支配靈魂核心"
+  "name_zh": "賽匹卡托的支配靈魂核心",
+  "name_tr": "Xipocado'nun Hâkimiyet Ruh Çekirdeği"
  },
  {
   "id": "jiquanis-soul-core-of-automation",
@@ -4430,7 +4770,8 @@
   "name_ja": "ジクアニの自動化のソウルコア",
   "name_ko": "지콰니의 자동화 영혼 핵",
   "name_th": "แกนวิญญาณอัตโนมัติของฮิคัวนี",
-  "name_zh": "吉卡尼的自動化靈魂核心"
+  "name_zh": "吉卡尼的自動化靈魂核心",
+  "name_tr": "Jiquani'nin Öz Devinim Ruh Çekirdeği"
  },
  {
   "id": "jiquanis-soul-core-of-malediction",
@@ -4443,7 +4784,8 @@
   "name_ja": "ジクアニの呪詛のソウルコア",
   "name_ko": "지콰니의 악담 영혼 핵",
   "name_th": "แกนวิญญาณสาปแช่งของฮิคัวนี",
-  "name_zh": "吉卡尼的惡語靈魂核心"
+  "name_zh": "吉卡尼的惡語靈魂核心",
+  "name_tr": "Jiquani'nin Lanetleme Ruh Çekirdeği"
  },
  {
   "id": "jiquanis-soul-core-of-targeting",
@@ -4456,7 +4798,8 @@
   "name_ja": "ジクアニの照準のソウルコア",
   "name_ko": "지콰니의 대상 지정 영혼 핵",
   "name_th": "แกนวิญญาณตั้งเป้าหมายของฮิคัวนี",
-  "name_zh": "吉卡尼的索敵靈魂核心"
+  "name_zh": "吉卡尼的索敵靈魂核心",
+  "name_tr": "Jiquani'nin Hedefleme Ruh Çekirdeği"
  },
  {
   "id": "jiquanis-soul-core-of-rallying",
@@ -4469,7 +4812,8 @@
   "name_ja": "ジクアニの決起のソウルコア",
   "name_ko": "지콰니의 재집결 영혼 핵",
   "name_th": "แกนวิญญาณระดมทัพของฮิคัวนี",
-  "name_zh": "吉卡尼的號召靈魂核心"
+  "name_zh": "吉卡尼的號召靈魂核心",
+  "name_tr": "Jiquani'nin Birlik Ruh Çekirdeği"
  },
  {
   "id": "jiquanis-soul-core-of-radiance",
@@ -4482,7 +4826,8 @@
   "name_ja": "ジクアニの光輝のソウルコア",
   "name_ko": "지콰니의 광휘 영혼 핵",
   "name_th": "แกนวิญญาณแผ่รังสีของฮิคัวนี",
-  "name_zh": "吉卡尼的輝耀靈魂核心"
+  "name_zh": "吉卡尼的輝耀靈魂核心",
+  "name_tr": "Jiquani'nin Işıltı Ruh Çekirdeği"
  },
  {
   "id": "jiquanis-soul-core-of-severing",
@@ -4495,7 +4840,8 @@
   "name_ja": "ジクアニの切断のソウルコア",
   "name_ko": "지콰니의 단절 영혼 핵",
   "name_th": "แกนวิญญาณตัดขาดของฮิคัวนี",
-  "name_zh": "吉卡尼的斷切靈魂核心"
+  "name_zh": "吉卡尼的斷切靈魂核心",
+  "name_tr": "Jiquani'nin Koparma Ruh Çekirdeği"
  },
  {
   "id": "jiquanis-soul-core-of-rippling",
@@ -4508,7 +4854,8 @@
   "name_ja": "ジクアニの波動のソウルコア",
   "name_ko": "지콰니의 물결 영혼 핵",
   "name_th": "แกนวิญญาณกระเพื่อมของฮิคัวนี",
-  "name_zh": "吉卡尼的漣漪靈魂核心"
+  "name_zh": "吉卡尼的漣漪靈魂核心",
+  "name_tr": "Jiquani'nin Dalgalanma Ruh Çekirdeği"
  },
  {
   "id": "jiquanis-soul-core-of-quaking",
@@ -4521,7 +4868,8 @@
   "name_ja": "ジクアニの震動のソウルコア",
   "name_ko": "지콰니의 진동 영혼 핵",
   "name_th": "แกนวิญญาณสั่นไหวของฮิคัวนี",
-  "name_zh": "吉卡尼的震顫靈魂核心"
+  "name_zh": "吉卡尼的震顫靈魂核心",
+  "name_tr": "Jiquani'nin Sarsıntı Ruh Çekirdeği"
  },
  {
   "id": "jiquanis-soul-core-of-munitions",
@@ -4534,7 +4882,8 @@
   "name_ja": "ジクアニの弾薬のソウルコア",
   "name_ko": "지콰니의 군수품 영혼 핵",
   "name_th": "แกนวิญญาณยุทโธปกรณ์ของฮิคัวนี",
-  "name_zh": "吉卡尼的彈藥靈魂核心"
+  "name_zh": "吉卡尼的彈藥靈魂核心",
+  "name_tr": "Jiquani'nin Mühimmat Ruh Çekirdeği"
  },
  {
   "id": "jiquanis-soul-core-of-snares",
@@ -4547,7 +4896,8 @@
   "name_ja": "ジクアニの罠のソウルコア",
   "name_ko": "지콰니의 올가미 영혼 핵",
   "name_th": "แกนวิญญาณบ่วงของฮิคัวนี",
-  "name_zh": "吉卡尼的陷阱靈魂核心"
+  "name_zh": "吉卡尼的陷阱靈魂核心",
+  "name_tr": "Jiquani'nin Kapan Ruh Çekirdeği"
  },
  {
   "id": "jiquanis-soul-core-of-abundance",
@@ -4560,7 +4910,8 @@
   "name_ja": "ジクアニの豊富さのソウルコア",
   "name_ko": "지콰니의 풍부 영혼 핵",
   "name_th": "แกนวิญญาณอุดมสมบูรณ์ของฮิคัวนี",
-  "name_zh": "吉卡尼的豐饒靈魂核心"
+  "name_zh": "吉卡尼的豐饒靈魂核心",
+  "name_tr": "Jiquani'nin Bereket Ruh Çekirdeği"
  },
  {
   "id": "jiquanis-soul-core-of-squalls",
@@ -4573,7 +4924,8 @@
   "name_ja": "ジクアニの突風のソウルコア",
   "name_ko": "지콰니의 돌풍 영혼 핵",
   "name_th": "แกนวิญญาณพายุฝนของฮิคัวนี",
-  "name_zh": "吉卡尼的狂風靈魂核心"
+  "name_zh": "吉卡尼的狂風靈魂核心",
+  "name_tr": "Jiquani'nin Bora Ruh Çekirdeği"
  },
  {
   "id": "jiquanis-soul-core-of-thundering",
@@ -4586,7 +4938,8 @@
   "name_ja": "ジクアニの雷鳴のソウルコア",
   "name_ko": "지콰니의 천둥 영혼 핵",
   "name_th": "แกนวิญญาณกัมปนาทของฮิคัวนี",
-  "name_zh": "吉卡尼的雷鳴靈魂核心"
+  "name_zh": "吉卡尼的雷鳴靈魂核心",
+  "name_tr": "Jiquani'nin Gürleme Ruh Çekirdeği"
  },
  {
   "id": "atziris-soul-core-of-devotion",
@@ -4599,7 +4952,8 @@
   "name_ja": "アッツィリの献身のソウルコア",
   "name_ko": "앗지리의 헌신 영혼 핵",
   "name_th": "แกนวิญญาณจงรักภักดีของอัถสิริ",
-  "name_zh": "阿茲里的奉獻靈魂核心"
+  "name_zh": "阿茲里的奉獻靈魂核心",
+  "name_tr": "Atziri'nin Adanmışlık Ruh Çekirdeği"
  },
  {
   "id": "atziris-soul-core-of-vitality",
@@ -4612,7 +4966,8 @@
   "name_ja": "アッツィリの活力のソウルコア",
   "name_ko": "앗지리의 활력 영혼 핵",
   "name_th": "แกนวิญญาณกำลังวังชาของอัถสิริ",
-  "name_zh": "阿茲里的活力靈魂核心"
+  "name_zh": "阿茲里的活力靈魂核心",
+  "name_tr": "Atziri'nin Canlılık Ruh Çekirdeği"
  },
  {
   "id": "atziris-soul-core-of-alacrity",
@@ -4625,7 +4980,8 @@
   "name_ja": "アッツィリの俊敏のソウルコア",
   "name_ko": "앗지리의 기민성 영혼 핵",
   "name_th": "แกนวิญญาณกระชุ่มกระชวยของอัถสิริ",
-  "name_zh": "阿茲里的敏捷靈魂核心"
+  "name_zh": "阿茲里的敏捷靈魂核心",
+  "name_tr": "Atziri'nin Atiklik Ruh Çekirdeği"
  },
  {
   "id": "atziris-soul-core-of-inoculation",
@@ -4638,7 +4994,8 @@
   "name_ja": "アッツィリの接種のソウルコア",
   "name_ko": "앗지리의 접종 영혼 핵",
   "name_th": "แกนวิญญาณปลูกเชื้อของอัถสิริ",
-  "name_zh": "阿茲里的免疫靈魂核心"
+  "name_zh": "阿茲里的免疫靈魂核心",
+  "name_tr": "Atziri'nin Aşılama Ruh Çekirdeği"
  },
  {
   "id": "simulacrum-splinter",
@@ -4651,7 +5008,8 @@
   "name_ja": "シミュラクラムスプリンター",
   "name_ko": "복제된 영토 파편",
   "name_th": "สะเก็ดเมืองจำแลง",
-  "name_zh": "幻像斷片"
+  "name_zh": "幻像斷片",
+  "name_tr": "Benzetim Parçası"
  },
  {
   "id": "simulacrum",
@@ -4664,7 +5022,8 @@
   "name_ja": "シミュラクラム",
   "name_ko": "복제된 영토",
   "name_th": "เมืองจำแลง",
-  "name_zh": "幻像異界"
+  "name_zh": "幻像異界",
+  "name_tr": "<if:possessive>{Benzetimi}<else>{Benzetim}"
  },
  {
   "id": "diluted-liquid-ire",
@@ -4677,7 +5036,8 @@
   "name_ja": "希釈された液化した怒り",
   "name_ko": "희석된 액체 진노",
   "name_th": "กระสาย Ire เจือจาง",
-  "name_zh": "稀釋的液態憤怒"
+  "name_zh": "稀釋的液態憤怒",
+  "name_tr": "<if:possessive>{Seyreltilmiş Sıvı Gazabı}<else>{Seyreltilmiş Sıvı Gazap}"
  },
  {
   "id": "diluted-liquid-guilt",
@@ -4690,7 +5050,8 @@
   "name_ja": "希釈された液化した罪悪感",
   "name_ko": "희석된 액체 죄책감",
   "name_th": "กระสาย Guilt เจือจาง",
-  "name_zh": "稀釋的液態罪惡"
+  "name_zh": "稀釋的液態罪惡",
+  "name_tr": "<if:possessive>{Seyreltilmiş Sıvı Suçluluğu}<else>{Seyreltilmiş Sıvı Suçluluk}"
  },
  {
   "id": "diluted-liquid-greed",
@@ -4703,7 +5064,8 @@
   "name_ja": "希釈された液化した貪欲",
   "name_ko": "희석된 액체 탐욕",
   "name_th": "กระสาย Greed เจือจาง",
-  "name_zh": "稀釋的液態貪婪"
+  "name_zh": "稀釋的液態貪婪",
+  "name_tr": "<if:possessive>{Seyreltilmiş Sıvı Açgözlülüğü}<else>{Seyreltilmiş Sıvı Açgözlülük}"
  },
  {
   "id": "liquid-paranoia",
@@ -4716,7 +5078,8 @@
   "name_ja": "液化した偏執症",
   "name_ko": "액체 집착",
   "name_th": "กระสาย Paranoia",
-  "name_zh": "液態偏執"
+  "name_zh": "液態偏執",
+  "name_tr": "<if:possessive>{Sıvı Paranoyası}<else>{Sıvı Paranoya}"
  },
  {
   "id": "liquid-envy",
@@ -4729,7 +5092,8 @@
   "name_ja": "液化した嫉妬",
   "name_ko": "액체 선망",
   "name_th": "กระสาย Envy",
-  "name_zh": "液態忌妒"
+  "name_zh": "液態忌妒",
+  "name_tr": "<if:possessive>{Sıvı Kıskançlığı}<else>{Sıvı Kıskançlık}"
  },
  {
   "id": "liquid-disgust",
@@ -4742,7 +5106,8 @@
   "name_ja": "液化した嫌悪",
   "name_ko": "액체 혐오",
   "name_th": "กระสาย Disgust",
-  "name_zh": "液態厭惡"
+  "name_zh": "液態厭惡",
+  "name_tr": "<if:possessive>{Sıvı Tiksintisi}<else>{Sıvı Tiksinti}"
  },
  {
   "id": "liquid-despair",
@@ -4755,7 +5120,8 @@
   "name_ja": "液化した絶望",
   "name_ko": "액체 절망",
   "name_th": "กระสาย Despair",
-  "name_zh": "液態絕望"
+  "name_zh": "液態絕望",
+  "name_tr": "<if:possessive>{Sıvı Umutsuzluğu}<else>{Sıvı Umutsuzluk}"
  },
  {
   "id": "concentrated-liquid-fear",
@@ -4768,7 +5134,8 @@
   "name_ja": "濃縮された液化した恐怖",
   "name_ko": "농축된 액체 두려움",
   "name_th": "กระสาย Fear เข้มข้น",
-  "name_zh": "濃縮液態恐懼"
+  "name_zh": "濃縮液態恐懼",
+  "name_tr": "<if:possessive>{Yoğunlaştırılmış Sıvı Korkusu}<else>{Yoğunlaştırılmış Sıvı Korku}"
  },
  {
   "id": "concentrated-liquid-suffering",
@@ -4781,7 +5148,8 @@
   "name_ja": "濃縮された液化した苦悩",
   "name_ko": "농축된 액체 고통",
   "name_th": "กระสาย Suffering เข้มข้น",
-  "name_zh": "濃縮液態苦難"
+  "name_zh": "濃縮液態苦難",
+  "name_tr": "<if:possessive>{Yoğunlaştırılmış Sıvı Izdırabı}<else>{Yoğunlaştırılmış Sıvı Izdırap}"
  },
  {
   "id": "concentrated-liquid-isolation",
@@ -4794,7 +5162,8 @@
   "name_ja": "濃縮された液化した孤立感",
   "name_ko": "농축된 액체 고립",
   "name_th": "กระสาย Isolation เข้มข้น",
-  "name_zh": "濃縮液態孤立"
+  "name_zh": "濃縮液態孤立",
+  "name_tr": "<if:possessive>{Yoğunlaştırılmış Sıvı Yalnızlığı}<else>{Yoğunlaştırılmış Sıvı Yalnızlık}"
  },
  {
   "id": "potent-liquid-melancholy",
@@ -4807,7 +5176,8 @@
   "name_ja": "強力な液化した憂鬱",
   "name_ko": "위력적인 액체 우울",
   "name_th": "กระสาย Melancholy ศักยภาพสูง",
-  "name_zh": "增幅液態憂鬱"
+  "name_zh": "增幅液態憂鬱",
+  "name_tr": "<if:possessive>{Kuvvetli Sıvı Melankolisi}<else>{Kuvvetli Sıvı Melankoli}"
  },
  {
   "id": "potent-liquid-ferocity",
@@ -4820,7 +5190,8 @@
   "name_ja": "強力な液化した獰猛",
   "name_ko": "위력적인 액체 흉포함",
   "name_th": "กระสาย Ferocity ศักยภาพสูง",
-  "name_zh": "增幅液態蔑視"
+  "name_zh": "增幅液態蔑視",
+  "name_tr": "<if:possessive>{Kuvvetli Sıvı Vahşeti}<else>{Kuvvetli Sıvı Vahşet}"
  },
  {
   "id": "potent-liquid-contempt",
@@ -4833,7 +5204,8 @@
   "name_ja": "強力な液化した軽蔑",
   "name_ko": "위력적인 액체 경멸",
   "name_th": "กระสาย Contempt ศักยภาพสูง",
-  "name_zh": "增幅液態怨恨"
+  "name_zh": "增幅液態怨恨",
+  "name_tr": "<if:possessive>{Kuvvetli Sıvı Küçümsemesi}<else>{Kuvvetli Sıvı Küçümseme}"
  },
  {
   "id": "ancient-potent-liquid-melancholy",
@@ -4846,7 +5218,8 @@
   "name_ja": "古代の強力な液化した憂鬱",
   "name_ko": "고대 위력적인 액체 우울",
   "name_th": "กระสาย Melancholy โบราณศักยภาพสูง",
-  "name_zh": "遠古增幅液態憂鬱"
+  "name_zh": "遠古增幅液態憂鬱",
+  "name_tr": "<if:possessive>{Kadim Kuvvetli Sıvı Melankolisi}<else>{Kadim Kuvvetli Sıvı Melankoli}"
  },
  {
   "id": "ancient-potent-liquid-ferocity",
@@ -4859,7 +5232,8 @@
   "name_ja": "古代の強力な液化した獰猛",
   "name_ko": "고대 위력적인 액체 흉포함",
   "name_th": "กระสาย Ferocity โบราณศักยภาพสูง",
-  "name_zh": "遠古增幅液態蔑視"
+  "name_zh": "遠古增幅液態蔑視",
+  "name_tr": "<if:possessive>{Kadim Kuvvetli Sıvı Vahşeti}<else>{Kadim Kuvvetli Sıvı Vahşet}"
  },
  {
   "id": "ancient-potent-liquid-contempt",
@@ -4872,7 +5246,8 @@
   "name_ja": "古代の強力な液化した軽蔑",
   "name_ko": "고대 위력적인 액체 경멸",
   "name_th": "กระสาย Contempt โบราณศักยภาพสูง",
-  "name_zh": "遠古增幅液態怨恨"
+  "name_zh": "遠古增幅液態怨恨",
+  "name_tr": "<if:possessive>{Kadim Kuvvetli Sıvı Küçümsemesi}<else>{Kadim Kuvvetli Sıvı Küçümseme}"
  },
  {
   "id": "ancient-diluted-liquid-ire",
@@ -4885,7 +5260,8 @@
   "name_ja": "古代の希釈された液化した怒り",
   "name_ko": "고대 희석된 액체 진노",
   "name_th": "กระสาย Ire โบราณเจือจาง",
-  "name_zh": "遠古稀釋的液態憤怒"
+  "name_zh": "遠古稀釋的液態憤怒",
+  "name_tr": "<if:possessive>{Kadim Seyreltilmiş Sıvı Gazabı}<else>{Kadim Seyreltilmiş Sıvı Gazap}"
  },
  {
   "id": "ancient-diluted-liquid-guilt",
@@ -4898,7 +5274,8 @@
   "name_ja": "古代の希釈された液化した罪悪感",
   "name_ko": "고대 희석된 액체 죄책감",
   "name_th": "กระสาย Guilt โบราณเจือจาง",
-  "name_zh": "遠古稀釋的液態罪惡"
+  "name_zh": "遠古稀釋的液態罪惡",
+  "name_tr": "<if:possessive>{Kadim Seyreltilmiş Sıvı Suçluluğu}<else>{Kadim Seyreltilmiş Sıvı Suçluluk}"
  },
  {
   "id": "ancient-diluted-liquid-greed",
@@ -4911,7 +5288,8 @@
   "name_ja": "古代の希釈された液化した貪欲",
   "name_ko": "고대 희석된 액체 탐욕",
   "name_th": "กระสาย Greed โบราณเจือจาง",
-  "name_zh": "遠古稀釋的液態貪婪"
+  "name_zh": "遠古稀釋的液態貪婪",
+  "name_tr": "<if:possessive>{Kadim Seyreltilmiş Sıvı Açgözlülüğü}<else>{Kadim Seyreltilmiş Sıvı Açgözlülük}"
  },
  {
   "id": "ancient-liquid-paranoia",
@@ -4924,7 +5302,8 @@
   "name_ja": "古代の液化した偏執症",
   "name_ko": "고대 액체 집착",
   "name_th": "กระสาย Paranoia โบราณ",
-  "name_zh": "遠古液態偏執"
+  "name_zh": "遠古液態偏執",
+  "name_tr": "<if:possessive>{Kadim Sıvı Paranoyası}<else>{Kadim Sıvı Paranoya}"
  },
  {
   "id": "ancient-liquid-envy",
@@ -4937,7 +5316,8 @@
   "name_ja": "古代の液化した嫉妬",
   "name_ko": "고대 액체 선망",
   "name_th": "กระสาย Envy โบราณ",
-  "name_zh": "遠古液態忌妒"
+  "name_zh": "遠古液態忌妒",
+  "name_tr": "<if:possessive>{Kadim Sıvı Kıskançlığı}<else>{Kadim Sıvı Kıskançlık}"
  },
  {
   "id": "ancient-liquid-disgust",
@@ -4950,7 +5330,8 @@
   "name_ja": "古代の液化した嫌悪",
   "name_ko": "고대 액체 혐오",
   "name_th": "กระสาย Disgust โบราณ",
-  "name_zh": "遠古液態厭惡"
+  "name_zh": "遠古液態厭惡",
+  "name_tr": "<if:possessive>{Kadim Sıvı Tiksintisi}<else>{Kadim Sıvı Tiksinti}"
  },
  {
   "id": "ancient-liquid-despair",
@@ -4963,7 +5344,8 @@
   "name_ja": "古代の液化した絶望",
   "name_ko": "고대 액체 절망",
   "name_th": "กระสาย Despair โบราณ",
-  "name_zh": "遠古液態絕望"
+  "name_zh": "遠古液態絕望",
+  "name_tr": "<if:possessive>{KadimSıvı Umutsuzluğu}<else>{Kadim Sıvı Umutsuzluk}"
  },
  {
   "id": "ancient-concentrated-liquid-fear",
@@ -4976,7 +5358,8 @@
   "name_ja": "古代の濃縮された液化した恐怖",
   "name_ko": "고대 농축된 액체 두려움",
   "name_th": "กระสาย Fear โบราณเข้มข้น",
-  "name_zh": "遠古濃縮液態恐懼"
+  "name_zh": "遠古濃縮液態恐懼",
+  "name_tr": "<if:possessive>{Kadim Yoğunlaştırılmış Sıvı Korkusu}<else>{Kadim Yoğunlaştırılmış Sıvı Korku}"
  },
  {
   "id": "ancient-concentrated-liquid-suffering",
@@ -4989,7 +5372,8 @@
   "name_ja": "古代の濃縮された液化した苦悩",
   "name_ko": "고대 농축된 액체 고통",
   "name_th": "กระสาย Suffering โบราณเข้มข้น",
-  "name_zh": "遠古濃縮液態苦難"
+  "name_zh": "遠古濃縮液態苦難",
+  "name_tr": "<if:possessive>{Kadim Yoğunlaştırılmış Sıvı Izdırabı}<else>{Kadim Yoğunlaştırılmış Sıvı Izdırap}"
  },
  {
   "id": "ancient-concentrated-liquid-isolation",
@@ -5002,7 +5386,8 @@
   "name_ja": "古代の濃縮された液化した孤立感",
   "name_ko": "고대 농축된 액체 고립",
   "name_th": "กระสาย Isolation โบราณเข้มข้น",
-  "name_zh": "遠古濃縮液態孤立"
+  "name_zh": "遠古濃縮液態孤立",
+  "name_tr": "<if:possessive>{Kadim Yoğunlaştırılmış Sıvı Yalnızlığı}<else>{Kadim Yoğunlaştırılmış Sıvı Yalnızlık}"
  },
  {
   "id": "breach-splinter",
@@ -5015,7 +5400,8 @@
   "name_ja": "ブリーチスプリンター",
   "name_ko": "균열 파편",
   "name_th": "สะเก็ดบรีช",
-  "name_zh": "裂痕斷片"
+  "name_zh": "裂痕斷片",
+  "name_tr": "Yarık Kıymığı"
  },
  {
   "id": "breachstone",
@@ -5028,7 +5414,8 @@
   "name_ja": "ブリーチストーン",
   "name_ko": "균열석",
   "name_th": "ศิลาบรีช",
-  "name_zh": "裂痕石"
+  "name_zh": "裂痕石",
+  "name_tr": "Yarık Taşı"
  },
  {
   "id": "lavish-wombgift",
@@ -5041,7 +5428,8 @@
   "name_ja": "豪華な母胎ギフト",
   "name_ko": "화려한 생명의 결실",
   "name_th": "ผลฝากครรภ์ร่ำรวย",
-  "name_zh": "奢華之胎贈"
+  "name_zh": "奢華之胎贈",
+  "name_tr": "Gösterişli Rahim Armağanı"
  },
  {
   "id": "ornate-wombgift",
@@ -5054,7 +5442,8 @@
   "name_ja": "装飾の母胎ギフト",
   "name_ko": "현란한 생명의 결실",
   "name_th": "ผลฝากครรภ์สร้อยประดับ",
-  "name_zh": "華麗之胎贈"
+  "name_zh": "華麗之胎贈",
+  "name_tr": "Bezemeli Rahim Armağanı"
  },
  {
   "id": "banded-wombgift",
@@ -5067,7 +5456,8 @@
   "name_ja": "帯飾りの母胎ギフト",
   "name_ko": "줄로 묶인 생명의 결실",
   "name_th": "ผลฝากครรภ์สายคาด",
-  "name_zh": "捆扎之胎贈"
+  "name_zh": "捆扎之胎贈",
+  "name_tr": "Halkalı Rahim Armağanı"
  },
  {
   "id": "signet-wombgift",
@@ -5080,7 +5470,8 @@
   "name_ja": "印章の母胎ギフト",
   "name_ko": "인장 생명의 결실",
   "name_th": "ผลฝากครรภ์แหวนตรา",
-  "name_zh": "圖章之胎贈"
+  "name_zh": "圖章之胎贈",
+  "name_tr": "Mühürlü Rahim Armağanı"
  },
  {
   "id": "revelatory-wombgift",
@@ -5093,7 +5484,8 @@
   "name_ja": "啓示の母胎ギフト",
   "name_ko": "드러내는 생명의 결실",
   "name_th": "ผลฝากครรภ์แสดงสัจธรรม",
-  "name_zh": "啟示之胎贈"
+  "name_zh": "啟示之胎贈",
+  "name_tr": "Aydınlatıcı Rahim Armağanı"
  },
  {
   "id": "flesh-catalyst",
@@ -5106,7 +5498,8 @@
   "name_ja": "肉体のカタリスト",
   "name_ko": "육체 기폭제",
   "name_th": "ตัวเร่งปฏิกิริยา Flesh",
-  "name_zh": "血肉催化劑"
+  "name_zh": "血肉催化劑",
+  "name_tr": "Vücut Katalizörü"
  },
  {
   "id": "neural-catalyst",
@@ -5119,7 +5512,8 @@
   "name_ja": "神経のカタリスト",
   "name_ko": "신경 기폭제",
   "name_th": "ตัวเร่งปฏิกิริยา Neural",
-  "name_zh": "神經催化劑"
+  "name_zh": "神經催化劑",
+  "name_tr": "<if:possessive>{Sinirsel Katalizörü}<else>{Sinirsel Katalizör}"
  },
  {
   "id": "carapace-catalyst",
@@ -5132,7 +5526,8 @@
   "name_ja": "甲羅のカタリスト",
   "name_ko": "갑각 기폭제",
   "name_th": "ตัวเร่งปฏิกิริยา Carapace",
-  "name_zh": "甲殼催化劑"
+  "name_zh": "甲殼催化劑",
+  "name_tr": "Kabuk Katalizörü"
  },
  {
   "id": "uul-netols-catalyst",
@@ -5145,7 +5540,8 @@
   "name_ja": "ウール・ネトルのカタリスト",
   "name_ko": "울네톨의 기폭제",
   "name_th": "ตัวเร่งปฏิกิริยา Uul-Netol",
-  "name_zh": "烏爾尼多的催化劑"
+  "name_zh": "烏爾尼多的催化劑",
+  "name_tr": "Uul-Netol'un Katalizörü"
  },
  {
   "id": "xophs-catalyst",
@@ -5158,7 +5554,8 @@
   "name_ja": "ゾフのカタリスト",
   "name_ko": "조프의 기폭제",
   "name_th": "ตัวเร่งปฏิกิริยา Xoph",
-  "name_zh": "索伏的催化劑"
+  "name_zh": "索伏的催化劑",
+  "name_tr": "Xoph'un Katalizörü"
  },
  {
   "id": "tuls-catalyst",
@@ -5171,7 +5568,8 @@
   "name_ja": "トゥルのカタリスト",
   "name_ko": "툴의 기폭제",
   "name_th": "ตัวเร่งปฏิกิริยา Tul",
-  "name_zh": "托沃的催化劑"
+  "name_zh": "托沃的催化劑",
+  "name_tr": "Tul'un Katalizörü"
  },
  {
   "id": "eshs-catalyst",
@@ -5184,7 +5582,8 @@
   "name_ja": "エシュのカタリスト",
   "name_ko": "에쉬의 기폭제",
   "name_th": "ตัวเร่งปฏิกิริยา Esh",
-  "name_zh": "艾許的催化劑"
+  "name_zh": "艾許的催化劑",
+  "name_tr": "Esh'in Katalizörü"
  },
  {
   "id": "chayulas-catalyst",
@@ -5197,7 +5596,8 @@
   "name_ja": "チャユラのカタリスト",
   "name_ko": "차율라의 기폭제",
   "name_th": "ตัวเร่งปฏิกิริยา Chayula",
-  "name_zh": "夏烏拉的催化劑"
+  "name_zh": "夏烏拉的催化劑",
+  "name_tr": "Chayula'nın Katalizörü"
  },
  {
   "id": "reaver-catalyst",
@@ -5210,7 +5610,8 @@
   "name_ja": "強奪者のカタリスト",
   "name_ko": "강탈자 기폭제",
   "name_th": "ตัวเร่งปฏิกิริยา Reaver",
-  "name_zh": "掠奪催化劑"
+  "name_zh": "掠奪催化劑",
+  "name_tr": "Biçici Katalizörü"
  },
  {
   "id": "sibilant-catalyst",
@@ -5223,7 +5624,8 @@
   "name_ja": "歯擦音のカタリスト",
   "name_ko": "쇳소리 기폭제",
   "name_th": "ตัวเร่งปฏิกิริยา Sibilant",
-  "name_zh": "嘶鳴催化劑"
+  "name_zh": "嘶鳴催化劑",
+  "name_tr": "Fısıltı Katalizörü"
  },
  {
   "id": "skittering-catalyst",
@@ -5236,7 +5638,8 @@
   "name_ja": "軽快のカタリスト",
   "name_ko": "달리는 기폭제",
   "name_th": "ตัวเร่งปฏิกิริยา Skittering",
-  "name_zh": "飛掠催化劑"
+  "name_zh": "飛掠催化劑",
+  "name_tr": "<if:possessive>{Kıvrak Katalizörü}<else>{Kıvrak Katalizör}"
  },
  {
   "id": "adaptive-catalyst",
@@ -5249,7 +5652,8 @@
   "name_ja": "適応のカタリスト",
   "name_ko": "적응형 기폭제",
   "name_th": "ตัวเร่งปฏิกิริยา Adaptive",
-  "name_zh": "適性催化劑"
+  "name_zh": "適性催化劑",
+  "name_tr": "<if:possessive>{Adaptif Katalizörü}<else>{Adaptif Katalizör}"
  },
  {
   "id": "necrotic-catalyst",
@@ -5262,7 +5666,8 @@
   "name_ja": "死霊術のカタリスト",
   "name_ko": "괴사의 기폭제",
   "name_th": "ตัวเร่งปฏิกิริยา Necrotic",
-  "name_zh": "死靈催化劑"
+  "name_zh": "死靈催化劑",
+  "name_tr": "<if:possessive>{Nekrotik Katalizörü}<else>{Nekrotik Katalizör}"
  },
  {
   "id": "refined-flesh-catalyst",
@@ -5275,7 +5680,8 @@
   "name_ja": "精製された肉体のカタリスト",
   "name_ko": "제련된 육체 기폭제",
   "name_th": "ตัวเร่งปฏิกิริยาชั้นดี Flesh",
-  "name_zh": "精製血肉催化劑"
+  "name_zh": "精製血肉催化劑",
+  "name_tr": "Geliştirilmiş Vücut Katalizörü"
  },
  {
   "id": "refined-neural-catalyst",
@@ -5288,7 +5694,8 @@
   "name_ja": "精製された神経のカタリスト",
   "name_ko": "제련된 신경 기폭제",
   "name_th": "ตัวเร่งปฏิกิริยาชั้นดี Neural",
-  "name_zh": "精製神經催化劑"
+  "name_zh": "精製神經催化劑",
+  "name_tr": "<if:possessive>{Geliştirilmiş Sinirsel Katalizörü}<else>{Geliştirilmiş Sinirsel Katalizör}"
  },
  {
   "id": "refined-carapace-catalyst",
@@ -5301,7 +5708,8 @@
   "name_ja": "精製された甲羅のカタリスト",
   "name_ko": "제련된 갑각 기폭제",
   "name_th": "ตัวเร่งปฏิกิริยาชั้นดี Carapace",
-  "name_zh": "精製甲殼催化劑"
+  "name_zh": "精製甲殼催化劑",
+  "name_tr": "Geliştirilmiş Kabuk Katalizörü"
  },
  {
   "id": "refined-uul-netols-catalyst",
@@ -5314,7 +5722,8 @@
   "name_ja": "精製されたウール・ネトルのカタリスト",
   "name_ko": "제련된 울네톨의 기폭제",
   "name_th": "ตัวเร่งปฏิกิริยาชั้นดี Uul-Netol",
-  "name_zh": "精製烏爾尼多的催化劑"
+  "name_zh": "精製烏爾尼多的催化劑",
+  "name_tr": "Geliştirilmiş Uul-Netol'un Katalizörü"
  },
  {
   "id": "refined-xophs-catalyst",
@@ -5327,7 +5736,8 @@
   "name_ja": "精製されたゾフのカタリスト",
   "name_ko": "제련된 조프의 기폭제",
   "name_th": "ตัวเร่งปฏิกิริยาชั้นดี Xoph",
-  "name_zh": "精製索伏的催化劑"
+  "name_zh": "精製索伏的催化劑",
+  "name_tr": "Geliştirilmiş Xoph'un Katalizörü"
  },
  {
   "id": "refined-tuls-catalyst",
@@ -5340,7 +5750,8 @@
   "name_ja": "精製されたトゥルのカタリスト",
   "name_ko": "제련된 툴의 기폭제",
   "name_th": "ตัวเร่งปฏิกิริยาชั้นดี Tul",
-  "name_zh": "精製托沃的催化劑"
+  "name_zh": "精製托沃的催化劑",
+  "name_tr": "Geliştirilmiş Tul'un Katalizörü"
  },
  {
   "id": "refined-eshs-catalyst",
@@ -5353,7 +5764,8 @@
   "name_ja": "精製されたエシュのカタリスト",
   "name_ko": "제련된 에쉬의 기폭제",
   "name_th": "ตัวเร่งปฏิกิริยาชั้นดี Esh",
-  "name_zh": "精製艾許的催化劑"
+  "name_zh": "精製艾許的催化劑",
+  "name_tr": "Geliştirilmiş Esh'in Katalizörü"
  },
  {
   "id": "refined-chayulas-catalyst",
@@ -5366,7 +5778,8 @@
   "name_ja": "精製されたチャユラのカタリスト",
   "name_ko": "제련된 차율라의 기폭제",
   "name_th": "ตัวเร่งปฏิกิริยาชั้นดี Chayula",
-  "name_zh": "精製夏烏拉的催化劑"
+  "name_zh": "精製夏烏拉的催化劑",
+  "name_tr": "Geliştirilmiş Chayula'nın Katalizörü"
  },
  {
   "id": "refined-reaver-catalyst",
@@ -5379,7 +5792,8 @@
   "name_ja": "精製された強奪者のカタリスト",
   "name_ko": "제련된 강탈자 기폭제",
   "name_th": "ตัวเร่งปฏิกิริยาชั้นดี Reaver",
-  "name_zh": "精製掠奪催化劑"
+  "name_zh": "精製掠奪催化劑",
+  "name_tr": "Geliştirilmiş Biçici Katalizörü"
  },
  {
   "id": "refined-sibilant-catalyst",
@@ -5392,7 +5806,8 @@
   "name_ja": "精製された歯擦音のカタリスト",
   "name_ko": "제련된 쇳소리 기폭제",
   "name_th": "ตัวเร่งปฏิกิริยาชั้นดี Sibilant",
-  "name_zh": "精製嘶鳴催化劑"
+  "name_zh": "精製嘶鳴催化劑",
+  "name_tr": "Geliştirilmiş Fısıltı Katalizörü"
  },
  {
   "id": "refined-skittering-catalyst",
@@ -5405,7 +5820,8 @@
   "name_ja": "精製された軽快のカタリスト",
   "name_ko": "제련된 달리는 기폭제",
   "name_th": "ตัวเร่งปฏิกิริยาชั้นดี Skittering",
-  "name_zh": "精製飛掠催化劑"
+  "name_zh": "精製飛掠催化劑",
+  "name_tr": "<if:possessive>{Geliştirilmiş Kıvrak Katalizörü}<else>{Geliştirilmiş Kıvrak Katalizör}"
  },
  {
   "id": "refined-adaptive-catalyst",
@@ -5418,7 +5834,8 @@
   "name_ja": "精製された適応のカタリスト",
   "name_ko": "제련된 적응형 기폭제",
   "name_th": "ตัวเร่งปฏิกิริยาชั้นดี Adaptive",
-  "name_zh": "精製適性催化劑"
+  "name_zh": "精製適性催化劑",
+  "name_tr": "Geliştirilmiş Adaptif Katalizör"
  },
  {
   "id": "refined-necrotic-catalyst",
@@ -5431,7 +5848,8 @@
   "name_ja": "精製された死霊術のカタリスト",
   "name_ko": "제련된 괴사의 기폭제",
   "name_th": "ตัวเร่งปฏิกิริยาชั้นดี Necrotic",
-  "name_zh": "精製死靈催化劑"
+  "name_zh": "精製死靈催化劑",
+  "name_tr": "<if:possessive>{Geliştirilmiş Nekrotik Katalizörü}<else>{Geliştirilmiş Nekrotik Katalizör}"
  },
  {
   "id": "petition-splinter",
@@ -5444,7 +5862,8 @@
   "name_ja": "請願のスプリンター",
   "name_ko": "탄원 파편",
   "name_th": "สะเก็ดฎีกา",
-  "name_zh": "願力斷片"
+  "name_zh": "願力斷片",
+  "name_tr": "Talep Parçası"
  },
  {
   "id": "an-audience-with-the-king",
@@ -5457,7 +5876,8 @@
   "name_ja": "王への謁見",
   "name_ko": "왕 알현",
   "name_th": "เข้าเฝ้าราชัน",
-  "name_zh": "覲見國王"
+  "name_zh": "覲見國王",
+  "name_tr": "Kral ile Görüşme"
  },
  {
   "id": "call-of-the-shadows",
@@ -5470,7 +5890,8 @@
   "name_ja": "影の呼び声",
   "name_ko": "그림자의 부름",
   "name_th": "เสียงเงาที่เพรียกหา",
-  "name_zh": "闇影呼喚"
+  "name_zh": "闇影呼喚",
+  "name_tr": "Gölgelerin Çağrısı"
  },
  {
   "id": "head-of-the-king",
@@ -5483,7 +5904,8 @@
   "name_ja": "王の首",
   "name_ko": "왕의 머리",
   "name_th": "เศียรราชัน",
-  "name_zh": "國王首級"
+  "name_zh": "國王首級",
+  "name_tr": "Kralın Kellesi"
  },
  {
   "id": "sacred-bloom",
@@ -5496,7 +5918,8 @@
   "name_ja": "聖なる花",
   "name_ko": "신성한 꽃",
   "name_th": "บุปผาศักดิ์สิทธิ์",
-  "name_zh": "聖綻之花"
+  "name_zh": "聖綻之花",
+  "name_tr": "Kutsal Çiçeklenme"
  },
  {
   "id": "omen-of-refreshment",
@@ -5509,7 +5932,8 @@
   "name_ja": "補給のお告げ",
   "name_ko": "원기 회복의 징조",
   "name_th": "ลางบอกเหตุสดชื่น",
-  "name_zh": "刷新之兆"
+  "name_zh": "刷新之兆",
+  "name_tr": "Yenilenme Alameti"
  },
  {
   "id": "omen-of-resurgence",
@@ -5522,7 +5946,8 @@
   "name_ja": "再生のお告げ",
   "name_ko": "재기의 징조",
   "name_th": "ลางบอกเหตุฟื้นคืน",
-  "name_zh": "復興之兆"
+  "name_zh": "復興之兆",
+  "name_tr": "Diriliş Alameti"
  },
  {
   "id": "omen-of-amelioration",
@@ -5535,7 +5960,8 @@
   "name_ja": "改善のお告げ",
   "name_ko": "개량의 징조",
   "name_th": "ลางบอกเหตุสงเคราะห์",
-  "name_zh": "改善之兆"
+  "name_zh": "改善之兆",
+  "name_tr": "Gelişme Alameti"
  },
  {
   "id": "omen-of-whittling",
@@ -5548,7 +5974,8 @@
   "name_ja": "削減のお告げ",
   "name_ko": "절사의 징조",
   "name_th": "ลางบอกเหตุคัดกรอง",
-  "name_zh": "削切之兆"
+  "name_zh": "削切之兆",
+  "name_tr": "Yontma Alameti"
  },
  {
   "id": "omen-of-sinistral-erasure",
@@ -5561,7 +5988,8 @@
   "name_ja": "左側の抹消のお告げ",
   "name_ko": "좌측 말소의 징조",
   "name_th": "ลางบอกเหตุลบซ้าย",
-  "name_zh": "左旋抺除之兆"
+  "name_zh": "左旋抺除之兆",
+  "name_tr": "Öncül Silme Alameti"
  },
  {
   "id": "omen-of-dextral-erasure",
@@ -5574,7 +6002,8 @@
   "name_ja": "右側の抹消のお告げ",
   "name_ko": "우측 말소의 징조",
   "name_th": "ลางบอกเหตุลบขวา",
-  "name_zh": "右旋抺除之兆"
+  "name_zh": "右旋抺除之兆",
+  "name_tr": "Artçıl Silme Alameti"
  },
  {
   "id": "omen-of-corruption",
@@ -5587,7 +6016,8 @@
   "name_ja": "穢れのお告げ",
   "name_ko": "타락의 징조",
   "name_th": "ลางบอกเหตุพลังมลทิน",
-  "name_zh": "腐化之兆"
+  "name_zh": "腐化之兆",
+  "name_tr": "Bozulma Alameti"
  },
  {
   "id": "omen-of-greater-exaltation",
@@ -5600,7 +6030,8 @@
   "name_ja": "偉大なる高貴なお告げ",
   "name_ko": "상위 찬미의 징조",
   "name_th": "ลางบอกเหตุปีติชั้นสูง",
-  "name_zh": "大幅提升之兆"
+  "name_zh": "大幅提升之兆",
+  "name_tr": "Üstün Yüceltme Alameti"
  },
  {
   "id": "omen-of-sinistral-exaltation",
@@ -5613,7 +6044,8 @@
   "name_ja": "左側の高貴なお告げ",
   "name_ko": "좌측 찬미의 징조",
   "name_th": "ลางบอกเหตุซ้ายปีติ",
-  "name_zh": "左旋提升之兆"
+  "name_zh": "左旋提升之兆",
+  "name_tr": "Öncül Yüceltme Alameti"
  },
  {
   "id": "omen-of-dextral-exaltation",
@@ -5626,7 +6058,8 @@
   "name_ja": "右側の高貴なお告げ",
   "name_ko": "우측 찬미의 징조",
   "name_th": "ลางบอกเหตุขวาปีติ",
-  "name_zh": "右旋提升之兆"
+  "name_zh": "右旋提升之兆",
+  "name_tr": "Artçıl Yüceltme Alameti"
  },
  {
   "id": "omen-of-sinistral-annulment",
@@ -5639,7 +6072,8 @@
   "name_ja": "左側の消去のお告げ",
   "name_ko": "좌측 소멸의 징조",
   "name_th": "ลางบอกเหตุขจัดซ้าย",
-  "name_zh": "左旋廢止之兆"
+  "name_zh": "左旋廢止之兆",
+  "name_tr": "Öncül Hükümsüzlük Alameti"
  },
  {
   "id": "omen-of-dextral-annulment",
@@ -5652,7 +6086,8 @@
   "name_ja": "右側の消去のお告げ",
   "name_ko": "우측 소멸의 징조",
   "name_th": "ลางบอกเหตุขจัดขวา",
-  "name_zh": "右旋廢止之兆"
+  "name_zh": "右旋廢止之兆",
+  "name_tr": "Artçıl Hükümsüzlük Alameti"
  },
  {
   "id": "omen-of-answered-prayers",
@@ -5665,7 +6100,8 @@
   "name_ja": "成就のお告げ",
   "name_ko": "응답받은 기도의 징조",
   "name_th": "ลางบอกเหตุคำอธิษฐานที่เกิดผล",
-  "name_zh": "回應祈禱之兆"
+  "name_zh": "回應祈禱之兆",
+  "name_tr": "Kabul Olan Dualar Alameti"
  },
  {
   "id": "omen-of-the-hunt",
@@ -5678,7 +6114,8 @@
   "name_ja": "狩りのお告げ",
   "name_ko": "사냥의 징조",
   "name_th": "ลางบอกเหตุการออกล่า",
-  "name_zh": "狩獵之兆"
+  "name_zh": "狩獵之兆",
+  "name_tr": "Av Alameti"
  },
  {
   "id": "omen-of-reinforcements",
@@ -5691,7 +6128,8 @@
   "name_ja": "増援のお告げ",
   "name_ko": "보강의 징조",
   "name_th": "ลางบอกเหตุกำลังเสริม",
-  "name_zh": "增援之兆"
+  "name_zh": "增援之兆",
+  "name_tr": "Pekiştirme Alameti"
  },
  {
   "id": "omen-of-secret-compartments",
@@ -5704,7 +6142,8 @@
   "name_ja": "秘密の区画のお告げ",
   "name_ko": "비밀 공간의 징조",
   "name_th": "ลางบอกเหตุช่องเร้นลับ",
-  "name_zh": "密室之兆"
+  "name_zh": "密室之兆",
+  "name_tr": "Gizli Bölmeler Alameti"
  },
  {
   "id": "omen-of-homogenising-exaltation",
@@ -5717,7 +6156,8 @@
   "name_ja": "均質化の高貴のお告げ",
   "name_ko": "동질화하는 찬미의 징조",
   "name_th": "ลางบอกเหตุปีติซ้ำซ้อน",
-  "name_zh": "均勻喜悅之兆"
+  "name_zh": "均勻喜悅之兆",
+  "name_tr": "Homojenleştirici Yüceltme Alameti"
  },
  {
   "id": "omen-of-homogenising-coronation",
@@ -5730,7 +6170,8 @@
   "name_ja": "均質化の王者のお告げ",
   "name_ko": "동질화하는 대관식의 징조",
   "name_th": "ลางบอกเหตุแต่งตั้งซ้ำซ้อน",
-  "name_zh": "均勻加冕之兆"
+  "name_zh": "均勻加冕之兆",
+  "name_tr": "Homojenleştirici Taçlandırma Alameti"
  },
  {
   "id": "omen-of-gambling",
@@ -5743,7 +6184,8 @@
   "name_ja": "ギャンブルのお告げ",
   "name_ko": "도박의 징조",
   "name_th": "ลางบอกเหตุเดิมพัน",
-  "name_zh": "博弈之兆"
+  "name_zh": "博弈之兆",
+  "name_tr": "Kumar Alameti"
  },
  {
   "id": "omen-of-bartering",
@@ -5756,7 +6198,8 @@
   "name_ja": "取引のお告げ",
   "name_ko": "물물교환의 징조",
   "name_th": "ลางบอกเหตุต่อรอง",
-  "name_zh": "還價之兆"
+  "name_zh": "還價之兆",
+  "name_tr": "Takas Alameti"
  },
  {
   "id": "omen-of-the-blessed",
@@ -5769,7 +6212,8 @@
   "name_ja": "祝福のお告げ",
   "name_ko": "축복받은 자의 징조",
   "name_th": "ลางบอกเหตุประสาทพร",
-  "name_zh": "祝福之兆"
+  "name_zh": "祝福之兆",
+  "name_tr": "Kutsanmışın Alameti"
  },
  {
   "id": "omen-of-chaotic-rarity",
@@ -5782,7 +6226,8 @@
   "name_ja": "カオスのレアリティのお告げ",
   "name_ko": "혼란스러운 희귀도의 징조",
   "name_th": "ลางบอกเหตุความหายากโกลาหล",
-  "name_zh": "混沌稀有度之兆"
+  "name_zh": "混沌稀有度之兆",
+  "name_tr": "Kaotik Nadirlik Alameti"
  },
  {
   "id": "omen-of-chaotic-quantity",
@@ -5795,7 +6240,8 @@
   "name_ja": "カオスの数量のお告げ",
   "name_ko": "혼란스러운 수량의 징조",
   "name_th": "ลางบอกเหตุจำนวนโกลาหล",
-  "name_zh": "混沌數量之兆"
+  "name_zh": "混沌數量之兆",
+  "name_tr": "Kaotik Miktar Alameti"
  },
  {
   "id": "omen-of-chaotic-monsters",
@@ -5808,7 +6254,8 @@
   "name_ja": "カオスのモンスターのお告げ",
   "name_ko": "혼란스러운 괴물의 징조",
   "name_th": "ลางบอกเหตุมอนสเตอร์โกลาหล",
-  "name_zh": "混沌怪物之兆"
+  "name_zh": "混沌怪物之兆",
+  "name_tr": "Kaotik Canavarlar Alameti"
  },
  {
   "id": "omen-of-chaotic-effectiveness",
@@ -5821,7 +6268,8 @@
   "name_ja": "カオスのエフェクティブのお告げ",
   "name_ko": "혼란스러운 효율의 징조",
   "name_th": "ลางบอกเหตุประสิทธิภาพโกลาหล",
-  "name_zh": "混沌效用之兆"
+  "name_zh": "混沌效用之兆",
+  "name_tr": "Kaotik Etkililik Alameti"
  },
  {
   "id": "omen-of-chance",
@@ -5834,7 +6282,8 @@
   "name_ja": "可能性のお告げ",
   "name_ko": "기회의 징조",
   "name_th": "ลางบอกเหตุเสี่ยงเคราะห์",
-  "name_zh": "機會之兆"
+  "name_zh": "機會之兆",
+  "name_tr": "Şans Alameti"
  },
  {
   "id": "omen-of-the-ancients",
@@ -5847,7 +6296,8 @@
   "name_ja": "古代のお告げ",
   "name_ko": "고대인의 징조",
   "name_th": "ลางบอกเหตุโบราณกาล",
-  "name_zh": "遠古之兆"
+  "name_zh": "遠古之兆",
+  "name_tr": "Kadimlerin Alameti"
  },
  {
   "id": "omen-of-sanctification",
@@ -5860,7 +6310,8 @@
   "name_ja": "聖別のお告げ",
   "name_ko": "축성의 징조",
   "name_th": "ลางบอกเหตุพิสุทธิ์",
-  "name_zh": "聖化之兆"
+  "name_zh": "聖化之兆",
+  "name_tr": "Kutsama Alameti"
  },
  {
   "id": "omen-of-dextral-crystallisation",
@@ -5873,7 +6324,8 @@
   "name_ja": "右側の結晶化のお告げ",
   "name_ko": "우측 결정화의 징조",
   "name_th": "ลางบอกเหตุตกผลึกขวา",
-  "name_zh": "右旋結晶之兆"
+  "name_zh": "右旋結晶之兆",
+  "name_tr": "Artçıl Kristalleşme Alameti"
  },
  {
   "id": "omen-of-sinistral-crystallisation",
@@ -5886,7 +6338,8 @@
   "name_ja": "左側の結晶化のお告げ",
   "name_ko": "좌측 결정화의 징조",
   "name_th": "ลางบอกเหตุตกผลึกซ้าย",
-  "name_zh": "左旋結晶之兆"
+  "name_zh": "左旋結晶之兆",
+  "name_tr": "Öncül Kristalleşme Alameti"
  },
  {
   "id": "omen-of-catalysing-exaltation",
@@ -5899,7 +6352,8 @@
   "name_ja": "触媒の高貴のお告げ",
   "name_ko": "촉진하는 찬미의 징조",
   "name_th": "ลางบอกเหตุปฏิกิริยาปีติ",
-  "name_zh": "催化喜悅之兆"
+  "name_zh": "催化喜悅之兆",
+  "name_tr": "Katalizleyici Yüceltme Alameti"
  },
  {
   "id": "omen-of-abyssal-echoes",
@@ -5912,7 +6366,8 @@
   "name_ja": "アビスの反響のお告げ",
   "name_ko": "심연의 메아리의 징조",
   "name_th": "ลางบอกเหตุเสียงสะท้อนอะบิส",
-  "name_zh": "深淵迴響之兆"
+  "name_zh": "深淵迴響之兆",
+  "name_tr": "Uçurum Yankıları Alameti"
  },
  {
   "id": "omen-of-the-sovereign",
@@ -5925,7 +6380,8 @@
   "name_ja": "支配者のお告げ",
   "name_ko": "군주의 징조",
   "name_th": "ลางบอกเหตุประมุข",
-  "name_zh": "領主之兆"
+  "name_zh": "領主之兆",
+  "name_tr": "Hükümdar Alameti"
  },
  {
   "id": "omen-of-the-liege",
@@ -5938,7 +6394,8 @@
   "name_ja": "君主のお告げ",
   "name_ko": "군왕의 징조",
   "name_th": "ลางบอกเหตุขุนนาง",
-  "name_zh": "諸侯之兆"
+  "name_zh": "諸侯之兆",
+  "name_tr": "Derebeyi Alameti"
  },
  {
   "id": "omen-of-the-blackblooded",
@@ -5951,7 +6408,8 @@
   "name_ja": "ブラックブラッドのお告げ",
   "name_ko": "검은 피의 징조",
   "name_th": "ลางบอกเหตุโลหิตดำ",
-  "name_zh": "黑血者之兆"
+  "name_zh": "黑血者之兆",
+  "name_tr": "Kara Kanlıların Alameti"
  },
  {
   "id": "omen-of-putrefaction",
@@ -5964,7 +6422,8 @@
   "name_ja": "腐食のお告げ",
   "name_ko": "부패의 징조",
   "name_th": "ลางบอกเหตุเน่าเปื่อย",
-  "name_zh": "腐敗之兆"
+  "name_zh": "腐敗之兆",
+  "name_tr": "Çürüme Alameti"
  },
  {
   "id": "omen-of-light",
@@ -5977,7 +6436,8 @@
   "name_ja": "光のお告げ",
   "name_ko": "빛의 징조",
   "name_th": "ลางบอกเหตุแสง",
-  "name_zh": "光明之兆"
+  "name_zh": "光明之兆",
+  "name_tr": "Işık Alameti"
  },
  {
   "id": "omen-of-sinistral-necromancy",
@@ -5990,7 +6450,8 @@
   "name_ja": "左手のネクロマンシーのお告げ",
   "name_ko": "좌측 강령술의 징조",
   "name_th": "ลางบอกเหตุศาสตร์ผีซ้าย",
-  "name_zh": "左旋死靈術之兆"
+  "name_zh": "左旋死靈術之兆",
+  "name_tr": "Öncül Nekromansi Alameti"
  },
  {
   "id": "omen-of-dextral-necromancy",
@@ -6003,7 +6464,8 @@
   "name_ja": "右手のネクロマンシーのお告げ",
   "name_ko": "우측 강령술의 징조",
   "name_th": "ลางบอกเหตุศาสตร์ผีขวา",
-  "name_zh": "右旋死靈術之兆"
+  "name_zh": "右旋死靈術之兆",
+  "name_tr": "Artçıl Nekromansi Alameti"
  },
  {
   "id": "raven-touched-shard",
@@ -6016,7 +6478,8 @@
   "name_ja": "レイヴンタッチシャード",
   "name_ko": "큰까마귀의 손길에 닿은 파편",
   "name_th": "สะเก็ดสัมผัสเรเวน",
-  "name_zh": "渡鴉碎片"
+  "name_zh": "渡鴉碎片",
+  "name_tr": "<if:possessive>{Kuzgun Dokunmuş Parçacığı}<else>{Kuzgun Dokunmuş Parçacık}"
  },
  {
   "id": "bear-idol",
@@ -6029,7 +6492,8 @@
   "name_ja": "クマのアイドル",
   "name_ko": "곰 우상",
   "name_th": "เทวรูปหมี",
-  "name_zh": "巨熊魔偶"
+  "name_zh": "巨熊魔偶",
+  "name_tr": "Ayı İdolü"
  },
  {
   "id": "primate-idol",
@@ -6042,7 +6506,8 @@
   "name_ja": "サルのアイドル",
   "name_ko": "영장류 우상",
   "name_th": "เทวรูปไพรเมต",
-  "name_zh": "靈長魔偶"
+  "name_zh": "靈長魔偶",
+  "name_tr": "Primat İdolü"
  },
  {
   "id": "stag-idol",
@@ -6055,7 +6520,8 @@
   "name_ja": "シカのアイドル",
   "name_ko": "수사슴 우상",
   "name_th": "เทวรูปกวาง",
-  "name_zh": "雄鹿魔偶"
+  "name_zh": "雄鹿魔偶",
+  "name_tr": "Geyik İdolü"
  },
  {
   "id": "boar-idol",
@@ -6068,7 +6534,8 @@
   "name_ja": "イノシシのアイドル",
   "name_ko": "멧돼지 우상",
   "name_th": "เทวรูปหมูป่า",
-  "name_zh": "野豬魔偶"
+  "name_zh": "野豬魔偶",
+  "name_tr": "Domuz İdolü"
  },
  {
   "id": "snake-idol",
@@ -6081,7 +6548,8 @@
   "name_ja": "ヘビのアイドル",
   "name_ko": "독사 우상",
   "name_th": "เทวรูปงูใหญ่",
-  "name_zh": "蝮蛇魔偶"
+  "name_zh": "蝮蛇魔偶",
+  "name_tr": "Yılan İdolü"
  },
  {
   "id": "wolf-idol",
@@ -6094,7 +6562,8 @@
   "name_ja": "オオカミのアイドル",
   "name_ko": "늑대 우상",
   "name_th": "เทวรูปหมาป่า",
-  "name_zh": "野狼魔偶"
+  "name_zh": "野狼魔偶",
+  "name_tr": "Kurt İdolü"
  },
  {
   "id": "cat-idol",
@@ -6107,7 +6576,8 @@
   "name_ja": "ネコのアイドル",
   "name_ko": "고양이 우상",
   "name_th": "เทวรูปแมว",
-  "name_zh": "靈貓魔偶"
+  "name_zh": "靈貓魔偶",
+  "name_tr": "Kedi İdolü"
  },
  {
   "id": "owl-idol",
@@ -6120,7 +6590,8 @@
   "name_ja": "フクロウのアイドル",
   "name_ko": "올빼미 우상",
   "name_th": "เทวรูปนกฮูก",
-  "name_zh": "夜梟魔偶"
+  "name_zh": "夜梟魔偶",
+  "name_tr": "Baykuş İdolü"
  },
  {
   "id": "ox-idol",
@@ -6133,7 +6604,8 @@
   "name_ja": "ウシのアイドル",
   "name_ko": "소 우상",
   "name_th": "เทวรูปวัว",
-  "name_zh": "公牛魔偶"
+  "name_zh": "公牛魔偶",
+  "name_tr": "Öküz İdolü"
  },
  {
   "id": "fox-idol",
@@ -6146,7 +6618,8 @@
   "name_ja": "キツネのアイドル",
   "name_ko": "여우 우상",
   "name_th": "เทวรูปจิ้งจอก",
-  "name_zh": "狐狸魔偶"
+  "name_zh": "狐狸魔偶",
+  "name_tr": "Tilki İdolü"
  },
  {
   "id": "rabbit-idol",
@@ -6159,7 +6632,8 @@
   "name_ja": "ウサギのアイドル",
   "name_ko": "토끼 우상",
   "name_th": "เทวรูปกระต่าย",
-  "name_zh": "狡兔魔偶"
+  "name_zh": "狡兔魔偶",
+  "name_tr": "Tavşan İdolü"
  },
  {
   "id": "idol-of-sirrius",
@@ -6172,7 +6646,8 @@
   "name_ja": "シリウスのアイドル",
   "name_ko": "시리우스의 우상",
   "name_th": "เทวรูปแห่งเซอร์เรียส",
-  "name_zh": "席里斯魔偶"
+  "name_zh": "席里斯魔偶",
+  "name_tr": "Sirrius'un İdolü"
  },
  {
   "id": "idol-of-thruldana",
@@ -6185,7 +6660,8 @@
   "name_ja": "スルルダーナのアイドル",
   "name_ko": "스룰다나의 우상",
   "name_th": "เทวรูปแห่งธรุลดานา",
-  "name_zh": "特盧達納魔偶"
+  "name_zh": "特盧達納魔偶",
+  "name_tr": "Thruldana'nın İdolü"
  },
  {
   "id": "idol-of-grold",
@@ -6198,7 +6674,8 @@
   "name_ja": "グロルドのアイドル",
   "name_ko": "그롤드의 우상",
   "name_th": "เทวรูปแห่งโกรลด์",
-  "name_zh": "格羅德魔偶"
+  "name_zh": "格羅德魔偶",
+  "name_tr": "Grold'un İdolü"
  },
  {
   "id": "idol-of-eeshta",
@@ -6211,7 +6688,8 @@
   "name_ja": "イーシュタのアイドル",
   "name_ko": "이쉬타의 우상",
   "name_th": "เทวรูปแห่งอีชตา",
-  "name_zh": "義許塔魔偶"
+  "name_zh": "義許塔魔偶",
+  "name_tr": "Eeshta'nın İdolü"
  },
  {
   "id": "idol-of-egrin",
@@ -6224,7 +6702,8 @@
   "name_ja": "エグリンのアイドル",
   "name_ko": "에그린의 우상",
   "name_th": "เทวรูปแห่งอีกริน",
-  "name_zh": "埃格林魔偶"
+  "name_zh": "埃格林魔偶",
+  "name_tr": "Egrin'in İdolü"
  },
  {
   "id": "idol-of-maxarius",
@@ -6237,7 +6716,8 @@
   "name_ja": "マクサリウスのアイドル",
   "name_ko": "막사리우스의 우상",
   "name_th": "เทวรูปแห่งแม็กซาเรียส",
-  "name_zh": "瑪薩里歐斯魔偶"
+  "name_zh": "瑪薩里歐斯魔偶",
+  "name_tr": "Maxarius'un İdolü"
  },
  {
   "id": "idol-of-ralakesh",
@@ -6250,7 +6730,8 @@
   "name_ja": "ララケシュのアイドル",
   "name_ko": "랄라케쉬의 우상",
   "name_th": "เทวรูปแห่งราลาเคช",
-  "name_zh": "芮勒蓋許魔偶"
+  "name_zh": "芮勒蓋許魔偶",
+  "name_tr": "Ralakesh'in İdolü"
  },
  {
   "id": "idol-of-the-sycophant",
@@ -6263,7 +6744,8 @@
   "name_ja": "へつらう者のアイドル",
   "name_ko": "아첨꾼의 우상",
   "name_th": "เทวรูปแห่งผู้ประจบประแจง",
-  "name_zh": "奉承魔偶"
+  "name_zh": "奉承魔偶",
+  "name_tr": "Dalkavuğun İdolü"
  },
  {
   "id": "idol-of-the-martyr",
@@ -6276,7 +6758,8 @@
   "name_ja": "殉教者のアイドル",
   "name_ko": "순교자의 우상",
   "name_th": "เทวรูปแห่งผู้พลีชีพ",
-  "name_zh": "烈士魔偶"
+  "name_zh": "烈士魔偶",
+  "name_tr": "Şehidin İdolü"
  },
  {
   "id": "idol-of-the-pharisee",
@@ -6289,7 +6772,8 @@
   "name_ja": "パリサイ人のアイドル",
   "name_ko": "바리새인의 우상",
   "name_th": "เทวรูปแห่งผู้หลอกลวง",
-  "name_zh": "偽善魔偶"
+  "name_zh": "偽善魔偶",
+  "name_tr": "Pharisee'nin İdolü"
  },
  {
   "id": "idol-of-greust",
@@ -6302,7 +6786,8 @@
   "name_ja": "グルーストのアイドル",
   "name_ko": "그루스트의 우상",
   "name_th": "เทวรูปแห่งกรูสท์",
-  "name_zh": "古斯特魔偶"
+  "name_zh": "古斯特魔偶",
+  "name_tr": "Greust'un İdolü"
  },
  {
   "id": "idol-of-yeena",
@@ -6315,7 +6800,8 @@
   "name_ja": "イーナのアイドル",
   "name_ko": "이이나의 우상",
   "name_th": "เทวรูปแห่งยีนา",
-  "name_zh": "伊娜魔偶"
+  "name_zh": "伊娜魔偶",
+  "name_tr": "Yeena'nın İdolü"
  },
  {
   "id": "idol-of-eramir",
@@ -6328,7 +6814,8 @@
   "name_ja": "エラミアのアイドル",
   "name_ko": "에라미어의 우상",
   "name_th": "เทวรูปแห่งเอระเมียร์",
-  "name_zh": "艾米爾魔偶"
+  "name_zh": "艾米爾魔偶",
+  "name_tr": "Eramir'in İdolü"
  },
  {
   "id": "idol-of-oak",
@@ -6341,7 +6828,8 @@
   "name_ja": "オークのアイドル",
   "name_ko": "오크의 우상",
   "name_th": "เทวรูปแห่งโอ๊ค",
-  "name_zh": "歐克魔偶"
+  "name_zh": "歐克魔偶",
+  "name_tr": "Meşe İdolü"
  },
  {
   "id": "idol-of-alira",
@@ -6354,7 +6842,8 @@
   "name_ja": "アリラのアイドル",
   "name_ko": "알리라의 우상",
   "name_th": "เทวรูปแห่งอลิร่า",
-  "name_zh": "阿莉亞魔偶"
+  "name_zh": "阿莉亞魔偶",
+  "name_tr": "Alira'nın İdolü"
  },
  {
   "id": "idol-of-kraityn",
@@ -6367,7 +6856,8 @@
   "name_ja": "クライティンのアイドル",
   "name_ko": "크레이틴의 우상",
   "name_th": "เทวรูปแห่งเครทิน",
-  "name_zh": "克雷頓魔偶"
+  "name_zh": "克雷頓魔偶",
+  "name_tr": "Kraityn İdolü"
  },
  {
   "id": "idol-of-silk",
@@ -6380,7 +6870,8 @@
   "name_ja": "シルクのアイドル",
   "name_ko": "실크의 우상",
   "name_th": "เทวรูปแห่งซิลค์",
-  "name_zh": "斯克魔偶"
+  "name_zh": "斯克魔偶",
+  "name_tr": "İpek İdolü"
  },
  {
   "id": "gnawed-jawbone",
@@ -6393,7 +6884,8 @@
   "name_ja": "噛み切られた顎骨",
   "name_ko": "갉힌 턱뼈",
   "name_th": "ขากรรไกรสึกหรอ",
-  "name_zh": "破碎的顎骨"
+  "name_zh": "破碎的顎骨",
+  "name_tr": "Kemirilmiş Çene Kemiği"
  },
  {
   "id": "preserved-jawbone",
@@ -6406,7 +6898,8 @@
   "name_ja": "保存された顎骨",
   "name_ko": "보존된 턱뼈",
   "name_th": "ขากรรไกรคงสภาพ",
-  "name_zh": "保存良好的顎骨"
+  "name_zh": "保存良好的顎骨",
+  "name_tr": "Korunmuş Çene Kemiği"
  },
  {
   "id": "ancient-jawbone",
@@ -6419,7 +6912,8 @@
   "name_ja": "古代の顎骨",
   "name_ko": "고대 턱뼈",
   "name_th": "ขากรรไกรโบราณ",
-  "name_zh": "古老的顎骨"
+  "name_zh": "古老的顎骨",
+  "name_tr": "Kadim Çene Kemiği"
  },
  {
   "id": "gnawed-rib",
@@ -6432,7 +6926,8 @@
   "name_ja": "噛み切られた肋骨",
   "name_ko": "갉힌 갈비뼈",
   "name_th": "ซี่โครงสึกหรอ",
-  "name_zh": "破碎的肋骨"
+  "name_zh": "破碎的肋骨",
+  "name_tr": "<if:possessive>{Kemirilmiş Kaburgası}<else>{Kemirilmiş Kaburga}"
  },
  {
   "id": "preserved-rib",
@@ -6445,7 +6940,8 @@
   "name_ja": "保存された肋骨",
   "name_ko": "보존된 갈비뼈",
   "name_th": "ซี่โครงคงสภาพ",
-  "name_zh": "保存良好的肋骨"
+  "name_zh": "保存良好的肋骨",
+  "name_tr": "<if:possessive>{Korunmuş Kaburgası}<else>{Korunmuş Kaburga}"
  },
  {
   "id": "ancient-rib",
@@ -6458,7 +6954,8 @@
   "name_ja": "古代の肋骨",
   "name_ko": "고대 갈비뼈",
   "name_th": "ซี่โครงโบราณ",
-  "name_zh": "古老的肋骨"
+  "name_zh": "古老的肋骨",
+  "name_tr": "<if:possessive>{Kadim Kaburgası}<else>{Kadim Kaburga}"
  },
  {
   "id": "gnawed-collarbone",
@@ -6471,7 +6968,8 @@
   "name_ja": "噛み切られた鎖骨",
   "name_ko": "갉힌 빗장뼈",
   "name_th": "ไหปลาร้าสึกหรอ",
-  "name_zh": "破碎的鎖骨"
+  "name_zh": "破碎的鎖骨",
+  "name_tr": "Kemirilmiş Köprücük Kemiği"
  },
  {
   "id": "preserved-collarbone",
@@ -6484,7 +6982,8 @@
   "name_ja": "保存された鎖骨",
   "name_ko": "보존된 빗장뼈",
   "name_th": "ไหปลาร้าคงสภาพ",
-  "name_zh": "保存良好的鎖骨"
+  "name_zh": "保存良好的鎖骨",
+  "name_tr": "Korunmuş Köprücük Kemiği"
  },
  {
   "id": "ancient-collarbone",
@@ -6497,7 +6996,8 @@
   "name_ja": "古代の鎖骨",
   "name_ko": "고대 빗장뼈",
   "name_th": "ไหปลาร้าโบราณ",
-  "name_zh": "古老的鎖骨"
+  "name_zh": "古老的鎖骨",
+  "name_tr": "Kadim Köprücük Kemiği"
  },
  {
   "id": "altered-collarbone",
@@ -6510,7 +7010,8 @@
   "name_ja": "変質した鎖骨",
   "name_ko": "뒤바뀐 빗장뼈",
   "name_th": "ไหปลาร้าดัดแปลง",
-  "name_zh": "畸變的鎖骨"
+  "name_zh": "畸變的鎖骨",
+  "name_tr": "Başkalaşmış Köprücük Kemiği"
  },
  {
   "id": "preserved-cranium",
@@ -6523,7 +7024,8 @@
   "name_ja": "保存された頭蓋骨",
   "name_ko": "보존된 두개골",
   "name_th": "กะโหลกคงสภาพ",
-  "name_zh": "保存良好的顱骨"
+  "name_zh": "保存良好的顱骨",
+  "name_tr": "Korunmuş Kafatası"
  },
  {
   "id": "preserved-vertebrae",
@@ -6536,7 +7038,8 @@
   "name_ja": "保存された背骨",
   "name_ko": "보존된 등골",
   "name_th": "สันหลังคงสภาพ",
-  "name_zh": "保存良好的脊椎"
+  "name_zh": "保存良好的脊椎",
+  "name_tr": "<if:possessive>{Korunmuş Omurgası}<else>{Korunmuş Omurga}"
  },
  {
   "id": "amanamus-gaze",
@@ -6549,7 +7052,8 @@
   "name_ja": "アマナムの凝視",
   "name_ko": "아마나무의 응시",
   "name_th": "เนตรอามานามู",
-  "name_zh": "阿姆那姆的邪眼"
+  "name_zh": "阿姆那姆的邪眼",
+  "name_tr": "Amanamu'nun Bakışı"
  },
  {
   "id": "tecrods-gaze",
@@ -6562,7 +7066,8 @@
   "name_ja": "テクロッドの凝視",
   "name_ko": "테크로드의 응시",
   "name_th": "เนตรเทคร็อด",
-  "name_zh": "特克羅德的邪眼"
+  "name_zh": "特克羅德的邪眼",
+  "name_tr": "Tecrod'un Bakışı"
  },
  {
   "id": "kurgals-gaze",
@@ -6575,7 +7080,8 @@
   "name_ja": "クルガルの凝視",
   "name_ko": "쿠르갈의 응시",
   "name_th": "เนตรเคอร์กัล",
-  "name_zh": "柯戈的邪眼"
+  "name_zh": "柯戈的邪眼",
+  "name_tr": "Kurgal'ın Bakışı"
  },
  {
   "id": "ulamans-gaze",
@@ -6588,7 +7094,8 @@
   "name_ja": "ウラマンの凝視",
   "name_ko": "울라만의 응시",
   "name_th": "เนตรอูลามาน",
-  "name_zh": "烏拉曼的邪眼"
+  "name_zh": "烏拉曼的邪眼",
+  "name_tr": "Ulaman'ın Bakışı"
  },
  {
   "id": "lesser-essence-of-the-body",
@@ -6601,7 +7108,8 @@
   "name_ja": "肉体のレッサーエッセンス",
   "name_ko": "하위 육신의 에센스",
   "name_th": "เอสเซนส์กายชั้นต่ำ",
-  "name_zh": "低階肉體精髓"
+  "name_zh": "低階肉體精髓",
+  "name_tr": "Zayıf Vücut Özü"
  },
  {
   "id": "lesser-essence-of-the-mind",
@@ -6614,7 +7122,8 @@
   "name_ja": "精神のレッサーエッセンス",
   "name_ko": "하위 정신의 에센스",
   "name_th": "เอสเซนส์จิตชั้นต่ำ",
-  "name_zh": "低階心智精髓"
+  "name_zh": "低階心智精髓",
+  "name_tr": "Zayıf Zihin Özü"
  },
  {
   "id": "lesser-essence-of-enhancement",
@@ -6627,7 +7136,8 @@
   "name_ja": "強化のレッサーエッセンス",
   "name_ko": "하위 강화의 에센스",
   "name_th": "เอสเซนส์เสริมสร้างชั้นต่ำ",
-  "name_zh": "低階強化精髓"
+  "name_zh": "低階強化精髓",
+  "name_tr": "Zayıf Geliştirme Özü"
  },
  {
   "id": "lesser-essence-of-abrasion",
@@ -6640,7 +7150,8 @@
   "name_ja": "擦傷のレッサーエッセンス",
   "name_ko": "하위 마모의 에센스",
   "name_th": "เอสเซนส์ลับคมชั้นต่ำ",
-  "name_zh": "低階磨礪精髓"
+  "name_zh": "低階磨礪精髓",
+  "name_tr": "Zayıf Aşınma Özü"
  },
  {
   "id": "lesser-essence-of-flames",
@@ -6653,7 +7164,8 @@
   "name_ja": "火炎のレッサーエッセンス",
   "name_ko": "하위 화염의 에센스",
   "name_th": "เอสเซนส์เพลิงชั้นต่ำ",
-  "name_zh": "低階烈焰精髓"
+  "name_zh": "低階烈焰精髓",
+  "name_tr": "Zayıf Alev Özü"
  },
  {
   "id": "lesser-essence-of-insulation",
@@ -6666,7 +7178,8 @@
   "name_ja": "断熱のレッサーエッセンス",
   "name_ko": "하위 절연의 에센스",
   "name_th": "เอสเซนส์กันร้อนชั้นต่ำ",
-  "name_zh": "低階隔絕精髓"
+  "name_zh": "低階隔絕精髓",
+  "name_tr": "Zayıf Yalıtım Özü"
  },
  {
   "id": "lesser-essence-of-ice",
@@ -6679,7 +7192,8 @@
   "name_ja": "氷のレッサーエッセンス",
   "name_ko": "하위 얼음의 에센스",
   "name_th": "เอสเซนส์เยือกแข็งชั้นต่ำ",
-  "name_zh": "低階寒冰精髓"
+  "name_zh": "低階寒冰精髓",
+  "name_tr": "Zayıf Buz Özü"
  },
  {
   "id": "lesser-essence-of-thawing",
@@ -6692,7 +7206,8 @@
   "name_ja": "解凍のレッサーエッセンス",
   "name_ko": "하위 해동의 에센스",
   "name_th": "เอสเซนส์ละลายชั้นต่ำ",
-  "name_zh": "低階解凍精髓"
+  "name_zh": "低階解凍精髓",
+  "name_tr": "Zayıf Çözülme Özü"
  },
  {
   "id": "lesser-essence-of-electricity",
@@ -6705,7 +7220,8 @@
   "name_ja": "電気のレッサーエッセンス",
   "name_ko": "하위 전기의 에센스",
   "name_th": "เอสเซนส์ไฟฟ้าชั้นต่ำ",
-  "name_zh": "低階電能精髓"
+  "name_zh": "低階電能精髓",
+  "name_tr": "Zayıf Elektrik Özü"
  },
  {
   "id": "lesser-essence-of-grounding",
@@ -6718,7 +7234,8 @@
   "name_ja": "接地のレッサーエッセンス",
   "name_ko": "하위 접지의 에센스",
   "name_th": "เอสเซนส์ฉนวนชั้นต่ำ",
-  "name_zh": "低階接地精髓"
+  "name_zh": "低階接地精髓",
+  "name_tr": "Zayıf Topraklama Özü"
  },
  {
   "id": "lesser-essence-of-ruin",
@@ -6731,7 +7248,8 @@
   "name_ja": "破滅のレッサーエッセンス",
   "name_ko": "하위 폐허의 에센스",
   "name_th": "เอสเซนส์ย่อยยับชั้นต่ำ",
-  "name_zh": "低階毀滅精髓"
+  "name_zh": "低階毀滅精髓",
+  "name_tr": "Zayıf Yıkım Özü"
  },
  {
   "id": "lesser-essence-of-command",
@@ -6744,7 +7262,8 @@
   "name_ja": "命令のレッサーエッセンス",
   "name_ko": "하위 지휘의 에센스",
   "name_th": "เอสเซนส์สั่งการชั้นต่ำ",
-  "name_zh": "低階命令精髓"
+  "name_zh": "低階命令精髓",
+  "name_tr": "Zayıf Emir Özü"
  },
  {
   "id": "lesser-essence-of-battle",
@@ -6757,7 +7276,8 @@
   "name_ja": "戦闘のレッサーエッセンス",
   "name_ko": "하위 전투의 에센스",
   "name_th": "เอสเซนส์การศึกชั้นต่ำ",
-  "name_zh": "低階戰鬥精髓"
+  "name_zh": "低階戰鬥精髓",
+  "name_tr": "Zayıf Savaş Özü"
  },
  {
   "id": "lesser-essence-of-sorcery",
@@ -6770,7 +7290,8 @@
   "name_ja": "魔法のレッサーエッセンス",
   "name_ko": "하위 마술의 에센스",
   "name_th": "เอสเซนส์มนตราชั้นต่ำ",
-  "name_zh": "低階巫術精髓"
+  "name_zh": "低階巫術精髓",
+  "name_tr": "Zayıf Büyü Özü"
  },
  {
   "id": "lesser-essence-of-haste",
@@ -6783,7 +7304,8 @@
   "name_ja": "迅速のレッサーエッセンス",
   "name_ko": "하위 가속의 에센스",
   "name_th": "เอสเซนส์ว่องไวชั้นต่ำ",
-  "name_zh": "低階迅捷精髓"
+  "name_zh": "低階迅捷精髓",
+  "name_tr": "Zayıf Hız Özü"
  },
  {
   "id": "lesser-essence-of-alacrity",
@@ -6796,7 +7318,8 @@
   "name_ja": "敏速のレッサーエッセンス",
   "name_ko": "하위 기민성의 에센스",
   "name_th": "เอสเซนส์ฮึกเหิมชั้นต่ำ",
-  "name_zh": "低階輕快精髓"
+  "name_zh": "低階輕快精髓",
+  "name_tr": "Zayıf Şevk Özü"
  },
  {
   "id": "lesser-essence-of-the-infinite",
@@ -6809,7 +7332,8 @@
   "name_ja": "無限のレッサーエッセンス",
   "name_ko": "하위 무한의 에센스",
   "name_th": "เอสเซนส์อนันต์ชั้นต่ำ",
-  "name_zh": "低階無限精髓"
+  "name_zh": "低階無限精髓",
+  "name_tr": "Zayıf Sonsuzun Özü"
  },
  {
   "id": "lesser-essence-of-seeking",
@@ -6822,7 +7346,8 @@
   "name_ja": "探求のレッサーエッセンス",
   "name_ko": "하위 추구의 에센스",
   "name_th": "เอสเซนส์เสาะแสวงชั้นต่ำ",
-  "name_zh": "低階探尋精髓"
+  "name_zh": "低階探尋精髓",
+  "name_tr": "Zayıf Arayış Özü"
  },
  {
   "id": "lesser-essence-of-opulence",
@@ -6835,7 +7360,8 @@
   "name_ja": "絢爛のレッサーエッセンス",
   "name_ko": "하위 풍요의 에센스",
   "name_th": "เอสเซนส์มั่งมีชั้นต่ำ",
-  "name_zh": "低階豐裕精髓"
+  "name_zh": "低階豐裕精髓",
+  "name_tr": "Zayıf Gösteriş Özü"
  },
  {
   "id": "essence-of-the-body",
@@ -6848,7 +7374,8 @@
   "name_ja": "肉体のエッセンス",
   "name_ko": "육신의 에센스",
   "name_th": "เอสเซนส์กาย",
-  "name_zh": "肉體精髓"
+  "name_zh": "肉體精髓",
+  "name_tr": "Vücut Özü"
  },
  {
   "id": "essence-of-the-mind",
@@ -6861,7 +7388,8 @@
   "name_ja": "精神のエッセンス",
   "name_ko": "정신의 에센스",
   "name_th": "เอสเซนส์จิต",
-  "name_zh": "心智精髓"
+  "name_zh": "心智精髓",
+  "name_tr": "Zihin Özü"
  },
  {
   "id": "essence-of-enhancement",
@@ -6874,7 +7402,8 @@
   "name_ja": "強化のエッセンス",
   "name_ko": "강화의 에센스",
   "name_th": "เอสเซนส์เสริมสร้าง",
-  "name_zh": "強化精髓"
+  "name_zh": "強化精髓",
+  "name_tr": "Geliştirme Özü"
  },
  {
   "id": "essence-of-abrasion",
@@ -6887,7 +7416,8 @@
   "name_ja": "擦傷のエッセンス",
   "name_ko": "마모의 에센스",
   "name_th": "เอสเซนส์ลับคม",
-  "name_zh": "磨礪精髓"
+  "name_zh": "磨礪精髓",
+  "name_tr": "Aşınma Özü"
  },
  {
   "id": "essence-of-flames",
@@ -6900,7 +7430,8 @@
   "name_ja": "火炎のエッセンス",
   "name_ko": "화염의 에센스",
   "name_th": "เอสเซนส์เพลิง",
-  "name_zh": "烈焰精髓"
+  "name_zh": "烈焰精髓",
+  "name_tr": "Alev Özü"
  },
  {
   "id": "essence-of-insulation",
@@ -6913,7 +7444,8 @@
   "name_ja": "断熱のエッセンス",
   "name_ko": "절연의 에센스",
   "name_th": "เอสเซนส์กันร้อน",
-  "name_zh": "隔絕精髓"
+  "name_zh": "隔絕精髓",
+  "name_tr": "Yalıtım Özü"
  },
  {
   "id": "essence-of-ice",
@@ -6926,7 +7458,8 @@
   "name_ja": "氷晶のエッセンス",
   "name_ko": "얼음의 에센스",
   "name_th": "เอสเซนส์เยือกแข็ง",
-  "name_zh": "寒冰精髓"
+  "name_zh": "寒冰精髓",
+  "name_tr": "Buz Özü"
  },
  {
   "id": "essence-of-thawing",
@@ -6939,7 +7472,8 @@
   "name_ja": "解凍のエッセンス",
   "name_ko": "해동의 에센스",
   "name_th": "เอสเซนส์ละลาย",
-  "name_zh": "解凍精髓"
+  "name_zh": "解凍精髓",
+  "name_tr": "Çözülme Özü"
  },
  {
   "id": "essence-of-electricity",
@@ -6952,7 +7486,8 @@
   "name_ja": "電気のエッセンス",
   "name_ko": "전기의 에센스",
   "name_th": "เอสเซนส์ไฟฟ้า",
-  "name_zh": "電能精髓"
+  "name_zh": "電能精髓",
+  "name_tr": "Elektrik Özü"
  },
  {
   "id": "essence-of-grounding",
@@ -6965,7 +7500,8 @@
   "name_ja": "接地のエッセンス",
   "name_ko": "접지의 에센스",
   "name_th": "เอสเซนส์ฉนวน",
-  "name_zh": "接地精髓"
+  "name_zh": "接地精髓",
+  "name_tr": "Topraklama Özü"
  },
  {
   "id": "essence-of-ruin",
@@ -6978,7 +7514,8 @@
   "name_ja": "破滅のエッセンス",
   "name_ko": "폐허의 에센스",
   "name_th": "เอสเซนส์ย่อยยับ",
-  "name_zh": "毀滅精髓"
+  "name_zh": "毀滅精髓",
+  "name_tr": "Yıkım Özü"
  },
  {
   "id": "essence-of-command",
@@ -6991,7 +7528,8 @@
   "name_ja": "命令のエッセンス",
   "name_ko": "지휘의 에센스",
   "name_th": "เอสเซนส์สั่งการ",
-  "name_zh": "命令精髓"
+  "name_zh": "命令精髓",
+  "name_tr": "Emir Özü"
  },
  {
   "id": "essence-of-battle",
@@ -7004,7 +7542,8 @@
   "name_ja": "戦闘のエッセンス",
   "name_ko": "전투의 에센스",
   "name_th": "เอสเซนส์การศึก",
-  "name_zh": "戰鬥精髓"
+  "name_zh": "戰鬥精髓",
+  "name_tr": "Savaş Özü"
  },
  {
   "id": "essence-of-sorcery",
@@ -7017,7 +7556,8 @@
   "name_ja": "魔法のエッセンス",
   "name_ko": "마술의 에센스",
   "name_th": "เอสเซนส์มนตรา",
-  "name_zh": "巫術精髓"
+  "name_zh": "巫術精髓",
+  "name_tr": "Büyü Özü"
  },
  {
   "id": "essence-of-haste",
@@ -7030,7 +7570,8 @@
   "name_ja": "迅速のエッセンス",
   "name_ko": "가속의 에센스",
   "name_th": "เอสเซนส์ว่องไว",
-  "name_zh": "迅捷精髓"
+  "name_zh": "迅捷精髓",
+  "name_tr": "Hız Özü"
  },
  {
   "id": "essence-of-alacrity",
@@ -7043,7 +7584,8 @@
   "name_ja": "敏速のエッセンス",
   "name_ko": "기민성의 에센스",
   "name_th": "เอสเซนส์ฮึกเหิม",
-  "name_zh": "輕快精髓"
+  "name_zh": "輕快精髓",
+  "name_tr": "Şevk Özü"
  },
  {
   "id": "essence-of-the-infinite",
@@ -7056,7 +7598,8 @@
   "name_ja": "無限のエッセンス",
   "name_ko": "무한의 에센스",
   "name_th": "เอสเซนส์อนันต์",
-  "name_zh": "無限精髓"
+  "name_zh": "無限精髓",
+  "name_tr": "Sonsuzun Özü"
  },
  {
   "id": "essence-of-seeking",
@@ -7069,7 +7612,8 @@
   "name_ja": "探求のエッセンス",
   "name_ko": "추구의 에센스",
   "name_th": "เอสเซนส์เสาะแสวง",
-  "name_zh": "探尋精髓"
+  "name_zh": "探尋精髓",
+  "name_tr": "Arayış Özü"
  },
  {
   "id": "essence-of-opulence",
@@ -7082,7 +7626,8 @@
   "name_ja": "絢爛のエッセンス",
   "name_ko": "풍요의 에센스",
   "name_th": "เอสเซนส์มั่งมี",
-  "name_zh": "豐裕精髓"
+  "name_zh": "豐裕精髓",
+  "name_tr": "Gösteriş Özü"
  },
  {
   "id": "greater-essence-of-the-body",
@@ -7095,7 +7640,8 @@
   "name_ja": "肉体のグレーターエッセンス",
   "name_ko": "상위 육신의 에센스",
   "name_th": "เอสเซนส์กายชั้นสูง",
-  "name_zh": "高階肉體精髓"
+  "name_zh": "高階肉體精髓",
+  "name_tr": "Üstün Vücut Özü"
  },
  {
   "id": "greater-essence-of-the-mind",
@@ -7108,7 +7654,8 @@
   "name_ja": "精神のグレーターエッセンス",
   "name_ko": "상위 정신의 에센스",
   "name_th": "เอสเซนส์จิตชั้นสูง",
-  "name_zh": "高階心智精髓"
+  "name_zh": "高階心智精髓",
+  "name_tr": "Üstün Zihin Özü"
  },
  {
   "id": "greater-essence-of-enhancement",
@@ -7121,7 +7668,8 @@
   "name_ja": "強化のグレーターエッセンス",
   "name_ko": "상위 강화의 에센스",
   "name_th": "เอสเซนส์เสริมสร้างชั้นสูง",
-  "name_zh": "高階強化精髓"
+  "name_zh": "高階強化精髓",
+  "name_tr": "Üstün Geliştirme Özü"
  },
  {
   "id": "greater-essence-of-abrasion",
@@ -7134,7 +7682,8 @@
   "name_ja": "擦傷のグレーターエッセンス",
   "name_ko": "상위 마모의 에센스",
   "name_th": "เอสเซนส์ลับคมชั้นสูง",
-  "name_zh": "高階磨礪精髓"
+  "name_zh": "高階磨礪精髓",
+  "name_tr": "Üstün Aşınma Özü"
  },
  {
   "id": "greater-essence-of-flames",
@@ -7147,7 +7696,8 @@
   "name_ja": "火炎のグレーターエッセンス",
   "name_ko": "상위 화염의 에센스",
   "name_th": "เอสเซนส์เพลิงชั้นสูง",
-  "name_zh": "高階烈焰精髓"
+  "name_zh": "高階烈焰精髓",
+  "name_tr": "Üstün Alev Özü"
  },
  {
   "id": "greater-essence-of-insulation",
@@ -7160,7 +7710,8 @@
   "name_ja": "断熱のグレーターエッセンス",
   "name_ko": "상위 절연의 에센스",
   "name_th": "เอสเซนส์กันร้อนชั้นสูง",
-  "name_zh": "高階隔絕精髓"
+  "name_zh": "高階隔絕精髓",
+  "name_tr": "Üstün Yalıtım Özü"
  },
  {
   "id": "greater-essence-of-ice",
@@ -7173,7 +7724,8 @@
   "name_ja": "氷のグレーターエッセンス",
   "name_ko": "상위 얼음의 에센스",
   "name_th": "เอสเซนส์เยือกแข็งชั้นสูง",
-  "name_zh": "高階寒冰精髓"
+  "name_zh": "高階寒冰精髓",
+  "name_tr": "Üstün Buz Özü"
  },
  {
   "id": "greater-essence-of-thawing",
@@ -7186,7 +7738,8 @@
   "name_ja": "解凍のグレーターエッセンス",
   "name_ko": "상위 해동의 에센스",
   "name_th": "เอสเซนส์ละลายชั้นสูง",
-  "name_zh": "高階解凍精髓"
+  "name_zh": "高階解凍精髓",
+  "name_tr": "Üstün Çözülme Özü"
  },
  {
   "id": "greater-essence-of-electricity",
@@ -7199,7 +7752,8 @@
   "name_ja": "電気のグレーターエッセンス",
   "name_ko": "상위 전기의 에센스",
   "name_th": "เอสเซนส์ไฟฟ้าชั้นสูง",
-  "name_zh": "高階電能精髓"
+  "name_zh": "高階電能精髓",
+  "name_tr": "Üstün Elektrik Özü"
  },
  {
   "id": "greater-essence-of-grounding",
@@ -7212,7 +7766,8 @@
   "name_ja": "接地のグレーターエッセンス",
   "name_ko": "상위 접지의 에센스",
   "name_th": "เอสเซนส์ฉนวนชั้นสูง",
-  "name_zh": "高階接地精髓"
+  "name_zh": "高階接地精髓",
+  "name_tr": "Üstün Topraklama Özü"
  },
  {
   "id": "greater-essence-of-ruin",
@@ -7225,7 +7780,8 @@
   "name_ja": "破滅のグレーターエッセンス",
   "name_ko": "상위 폐허의 에센스",
   "name_th": "เอสเซนส์ย่อยยับชั้นสูง",
-  "name_zh": "高階毀滅精髓"
+  "name_zh": "高階毀滅精髓",
+  "name_tr": "Üstün Yıkım Özü"
  },
  {
   "id": "greater-essence-of-command",
@@ -7238,7 +7794,8 @@
   "name_ja": "命令のグレーターエッセンス",
   "name_ko": "상위 지휘의 에센스",
   "name_th": "เอสเซนส์สั่งการชั้นสูง",
-  "name_zh": "高階命令精髓"
+  "name_zh": "高階命令精髓",
+  "name_tr": "Üstün Emir Özü"
  },
  {
   "id": "greater-essence-of-battle",
@@ -7251,7 +7808,8 @@
   "name_ja": "戦闘のグレーターエッセンス",
   "name_ko": "상위 전투의 에센스",
   "name_th": "เอสเซนส์การศึกชั้นสูง",
-  "name_zh": "高階戰鬥精髓"
+  "name_zh": "高階戰鬥精髓",
+  "name_tr": "Üstün Savaş Özü"
  },
  {
   "id": "greater-essence-of-sorcery",
@@ -7264,7 +7822,8 @@
   "name_ja": "魔法のグレーターエッセンス",
   "name_ko": "상위 마술의 에센스",
   "name_th": "เอสเซนส์มนตราชั้นสูง",
-  "name_zh": "高階巫術精髓"
+  "name_zh": "高階巫術精髓",
+  "name_tr": "Üstün Büyü Özü"
  },
  {
   "id": "greater-essence-of-haste",
@@ -7277,7 +7836,8 @@
   "name_ja": "迅速のグレーターエッセンス",
   "name_ko": "상위 가속의 에센스",
   "name_th": "เอสเซนส์ว่องไวชั้นสูง",
-  "name_zh": "高階迅捷精髓"
+  "name_zh": "高階迅捷精髓",
+  "name_tr": "Üstün Hız Özü"
  },
  {
   "id": "greater-essence-of-alacrity",
@@ -7290,7 +7850,8 @@
   "name_ja": "敏速のグレーターエッセンス",
   "name_ko": "상위 기민성의 에센스",
   "name_th": "เอสเซนส์ฮึกเหิมชั้นสูง",
-  "name_zh": "高階輕快精髓"
+  "name_zh": "高階輕快精髓",
+  "name_tr": "Üstün Şevk Özü"
  },
  {
   "id": "greater-essence-of-the-infinite",
@@ -7303,7 +7864,8 @@
   "name_ja": "無限のグレーターエッセンス",
   "name_ko": "상위 무한의 에센스",
   "name_th": "เอสเซนส์อนันต์ชั้นสูง",
-  "name_zh": "高階無限精髓"
+  "name_zh": "高階無限精髓",
+  "name_tr": "Üstün Sonsuzun Özü"
  },
  {
   "id": "greater-essence-of-seeking",
@@ -7316,7 +7878,8 @@
   "name_ja": "探求のグレーターエッセンス",
   "name_ko": "상위 추구의 에센스",
   "name_th": "เอสเซนส์เสาะแสวงชั้นสูง",
-  "name_zh": "高階探尋精髓"
+  "name_zh": "高階探尋精髓",
+  "name_tr": "Üstün Arayış Özü"
  },
  {
   "id": "greater-essence-of-opulence",
@@ -7329,7 +7892,8 @@
   "name_ja": "絢爛のグレーターエッセンス",
   "name_ko": "상위 풍요의 에센스",
   "name_th": "เอสเซนส์มั่งมีชั้นสูง",
-  "name_zh": "高階豐裕精髓"
+  "name_zh": "高階豐裕精髓",
+  "name_tr": "Üstün Gösteriş Özü"
  },
  {
   "id": "perfect-essence-of-the-body",
@@ -7342,7 +7906,8 @@
   "name_ja": "肉体のパーフェクトエッセンス",
   "name_ko": "완벽한 육신의 에센스",
   "name_th": "เอสเซนส์กายไร้ที่ติ",
-  "name_zh": "完美肉體精髓"
+  "name_zh": "完美肉體精髓",
+  "name_tr": "Kusursuz Vücut Özü"
  },
  {
   "id": "perfect-essence-of-the-mind",
@@ -7355,7 +7920,8 @@
   "name_ja": "精神のパーフェクトエッセンス",
   "name_ko": "완벽한 정신의 에센스",
   "name_th": "เอสเซนส์จิตไร้ที่ติ",
-  "name_zh": "完美心智精髓"
+  "name_zh": "完美心智精髓",
+  "name_tr": "Kusursuz Zihin Özü"
  },
  {
   "id": "perfect-essence-of-enhancement",
@@ -7368,7 +7934,8 @@
   "name_ja": "強化のパーフェクトエッセンス",
   "name_ko": "완벽한 강화의 에센스",
   "name_th": "เอสเซนส์เสริมสร้างไร้ที่ติ",
-  "name_zh": "完美強化精髓"
+  "name_zh": "完美強化精髓",
+  "name_tr": "Kusursuz Geliştirme Özü"
  },
  {
   "id": "perfect-essence-of-abrasion",
@@ -7381,7 +7948,8 @@
   "name_ja": "擦傷のパーフェクトエッセンス",
   "name_ko": "완벽한 마모의 에센스",
   "name_th": "เอสเซนส์ลับคมไร้ที่ติ",
-  "name_zh": "完美磨礪精髓"
+  "name_zh": "完美磨礪精髓",
+  "name_tr": "Kusursuz Aşınma Özü"
  },
  {
   "id": "perfect-essence-of-flames",
@@ -7394,7 +7962,8 @@
   "name_ja": "火炎のパーフェクトエッセンス",
   "name_ko": "완벽한 화염의 에센스",
   "name_th": "เอสเซนส์เพลิงไร้ที่ติ",
-  "name_zh": "完美烈焰精髓"
+  "name_zh": "完美烈焰精髓",
+  "name_tr": "Kusursuz Alev Özü"
  },
  {
   "id": "perfect-essence-of-insulation",
@@ -7407,7 +7976,8 @@
   "name_ja": "断熱のパーフェクトエッセンス",
   "name_ko": "완벽한 절연의 에센스",
   "name_th": "เอสเซนส์กันร้อนไร้ที่ติ",
-  "name_zh": "完美隔絕精髓"
+  "name_zh": "完美隔絕精髓",
+  "name_tr": "Kusursuz Yalıtım Özü"
  },
  {
   "id": "perfect-essence-of-ice",
@@ -7420,7 +7990,8 @@
   "name_ja": "氷のパーフェクトエッセンス",
   "name_ko": "완벽한 얼음의 에센스",
   "name_th": "เอสเซนส์เยือกแข็งไร้ที่ติ",
-  "name_zh": "完美寒冰精髓"
+  "name_zh": "完美寒冰精髓",
+  "name_tr": "Kusursuz Buz Özü"
  },
  {
   "id": "perfect-essence-of-thawing",
@@ -7433,7 +8004,8 @@
   "name_ja": "解凍のパーフェクトエッセンス",
   "name_ko": "완벽한 해동의 에센스",
   "name_th": "เอสเซนส์ละลายไร้ที่ติ",
-  "name_zh": "完美解凍精髓"
+  "name_zh": "完美解凍精髓",
+  "name_tr": "Kusursuz Çözülme Özü"
  },
  {
   "id": "perfect-essence-of-electricity",
@@ -7446,7 +8018,8 @@
   "name_ja": "電気のパーフェクトエッセンス",
   "name_ko": "완벽한 전기의 에센스",
   "name_th": "เอสเซนส์ไฟฟ้าไร้ที่ติ",
-  "name_zh": "完美電能精髓"
+  "name_zh": "完美電能精髓",
+  "name_tr": "Kusursuz Elektrik Özü"
  },
  {
   "id": "perfect-essence-of-grounding",
@@ -7459,7 +8032,8 @@
   "name_ja": "接地のパーフェクトエッセンス",
   "name_ko": "완벽한 접지의 에센스",
   "name_th": "เอสเซนส์ฉนวนไร้ที่ติ",
-  "name_zh": "完美接地精髓"
+  "name_zh": "完美接地精髓",
+  "name_tr": "Kusursuz Topraklama Özü"
  },
  {
   "id": "perfect-essence-of-ruin",
@@ -7472,7 +8046,8 @@
   "name_ja": "破滅のパーフェクトエッセンス",
   "name_ko": "완벽한 폐허의 에센스",
   "name_th": "เอสเซนส์ย่อยยับไร้ที่ติ",
-  "name_zh": "完美毀滅精髓"
+  "name_zh": "完美毀滅精髓",
+  "name_tr": "Kusursuz Yıkım Özü"
  },
  {
   "id": "perfect-essence-of-command",
@@ -7485,7 +8060,8 @@
   "name_ja": "命令のパーフェクトエッセンス",
   "name_ko": "완벽한 지휘의 에센스",
   "name_th": "เอสเซนส์สั่งการไร้ที่ติ",
-  "name_zh": "完美命令精髓"
+  "name_zh": "完美命令精髓",
+  "name_tr": "Kusursuz Emir Özü"
  },
  {
   "id": "perfect-essence-of-battle",
@@ -7498,7 +8074,8 @@
   "name_ja": "戦闘のパーフェクトエッセンス",
   "name_ko": "완벽한 전투의 에센스",
   "name_th": "เอสเซนส์การศึกไร้ที่ติ",
-  "name_zh": "完美戰鬥精髓"
+  "name_zh": "完美戰鬥精髓",
+  "name_tr": "Kusursuz Savaş Özü"
  },
  {
   "id": "perfect-essence-of-sorcery",
@@ -7511,7 +8088,8 @@
   "name_ja": "魔法のパーフェクトエッセンス",
   "name_ko": "완벽한 마술의 에센스",
   "name_th": "เอสเซนส์มนตราไร้ที่ติ",
-  "name_zh": "完美巫術精髓"
+  "name_zh": "完美巫術精髓",
+  "name_tr": "Kusursuz Büyü Özü"
  },
  {
   "id": "perfect-essence-of-haste",
@@ -7524,7 +8102,8 @@
   "name_ja": "迅速のパーフェクトエッセンス",
   "name_ko": "완벽한 가속의 에센스",
   "name_th": "เอสเซนส์ว่องไวไร้ที่ติ",
-  "name_zh": "完美迅捷精髓"
+  "name_zh": "完美迅捷精髓",
+  "name_tr": "Kusursuz Hız Özü"
  },
  {
   "id": "perfect-essence-of-alacrity",
@@ -7537,7 +8116,8 @@
   "name_ja": "敏速のパーフェクトエッセンス",
   "name_ko": "완벽한 기민성의 에센스",
   "name_th": "เอสเซนส์ฮึกเหิมไร้ที่ติ",
-  "name_zh": "完美輕快精髓"
+  "name_zh": "完美輕快精髓",
+  "name_tr": "Kusursuz Şevk Özü"
  },
  {
   "id": "perfect-essence-of-the-infinite",
@@ -7550,7 +8130,8 @@
   "name_ja": "無限のパーフェクトエッセンス",
   "name_ko": "완벽한 무한의 에센스",
   "name_th": "เอสเซนส์อนันต์ไร้ที่ติ",
-  "name_zh": "完美無限精髓"
+  "name_zh": "完美無限精髓",
+  "name_tr": "Kusursuz Sonsuzun Özü"
  },
  {
   "id": "perfect-essence-of-seeking",
@@ -7563,7 +8144,8 @@
   "name_ja": "探求のパーフェクトエッセンス",
   "name_ko": "완벽한 추구의 에센스",
   "name_th": "เอสเซนส์เสาะแสวงไร้ที่ติ",
-  "name_zh": "完美探尋精髓"
+  "name_zh": "完美探尋精髓",
+  "name_tr": "Kusursuz Arayış Özü"
  },
  {
   "id": "perfect-essence-of-opulence",
@@ -7576,7 +8158,8 @@
   "name_ja": "絢爛のパーフェクトエッセンス",
   "name_ko": "완벽한 풍요의 에센스",
   "name_th": "เอสเซนส์มั่งมีไร้ที่ติ",
-  "name_zh": "完美豐裕精髓"
+  "name_zh": "完美豐裕精髓",
+  "name_tr": "Kusursuz Gösteriş Özü"
  },
  {
   "id": "essence-of-hysteria",
@@ -7589,7 +8172,8 @@
   "name_ja": "ヒステリーのエッセンス",
   "name_ko": "발작의 에센스",
   "name_th": "เอสเซนส์แห่งฮิสทีเรีย",
-  "name_zh": "浮誇精髓"
+  "name_zh": "浮誇精髓",
+  "name_tr": "Histeri Özü"
  },
  {
   "id": "essence-of-delirium",
@@ -7602,7 +8186,8 @@
   "name_ja": "錯乱のエッセンス",
   "name_ko": "섬망의 에센스",
   "name_th": "เอสเซนส์แห่งเดลิเรียม",
-  "name_zh": "譫妄精髓"
+  "name_zh": "譫妄精髓",
+  "name_tr": "Hezeyan Özü"
  },
  {
   "id": "essence-of-horror",
@@ -7615,7 +8200,8 @@
   "name_ja": "戦慄のエッセンス",
   "name_ko": "경악의 에센스",
   "name_th": "เอสเซนส์แห่งความสยดสยอง",
-  "name_zh": "極恐精髓"
+  "name_zh": "極恐精髓",
+  "name_tr": "Korku Özü"
  },
  {
   "id": "essence-of-insanity",
@@ -7628,7 +8214,8 @@
   "name_ja": "狂気のエッセンス",
   "name_ko": "광기의 에센스",
   "name_th": "เอสเซนส์แห่งการเสียสติ",
-  "name_zh": "錯亂精髓"
+  "name_zh": "錯亂精髓",
+  "name_tr": "Delilik Özü"
  },
  {
   "id": "essence-of-the-abyss",
@@ -7641,7 +8228,8 @@
   "name_ja": "アビスのエッセンス",
   "name_ko": "심연의 에센스",
   "name_th": "เอสเซนส์แห่งอะบิส",
-  "name_zh": "深淵精髓"
+  "name_zh": "深淵精髓",
+  "name_tr": "Uçurum Özü"
  },
  {
   "id": "essence-of-the-breach",
@@ -7654,7 +8242,8 @@
   "name_ja": "ブリーチのエッセンス",
   "name_ko": "균열의 에센스",
   "name_th": "เอสเซนส์แห่งบรีช",
-  "name_zh": "裂痕精髓"
+  "name_zh": "裂痕精髓",
+  "name_tr": "Yarık Özü"
  },
  {
   "id": "uncut-support-gem-1",
@@ -7667,7 +8256,8 @@
   "name_ja": "サポートジェムの原石 (レベル1)",
   "name_ko": "미가공 보조 젬 (1레벨)",
   "name_th": "หินเสริมหยาบ (เลเวล 1)",
-  "name_zh": "未切割的輔助寶石（等級 1）"
+  "name_zh": "未切割的輔助寶石（等級 1）",
+  "name_tr": "İşlenmemiş Destek Taşı (Seviye 1)"
  },
  {
   "id": "uncut-support-gem-2",
@@ -7680,7 +8270,8 @@
   "name_ja": "サポートジェムの原石 (レベル2)",
   "name_ko": "미가공 보조 젬 (2레벨)",
   "name_th": "หินเสริมหยาบ (เลเวล 2)",
-  "name_zh": "未切割的輔助寶石（等級 2）"
+  "name_zh": "未切割的輔助寶石（等級 2）",
+  "name_tr": "İşlenmemiş Destek Taşı (Seviye 2)"
  },
  {
   "id": "uncut-support-gem-3",
@@ -7693,7 +8284,8 @@
   "name_ja": "サポートジェムの原石 (レベル3)",
   "name_ko": "미가공 보조 젬 (3레벨)",
   "name_th": "หินเสริมหยาบ (เลเวล 3)",
-  "name_zh": "未切割的輔助寶石（等級 3）"
+  "name_zh": "未切割的輔助寶石（等級 3）",
+  "name_tr": "İşlenmemiş Destek Taşı (Seviye 3)"
  },
  {
   "id": "uncut-support-gem-4",
@@ -7706,7 +8298,8 @@
   "name_ja": "サポートジェムの原石 (レベル4)",
   "name_ko": "미가공 보조 젬 (4레벨)",
   "name_th": "หินเสริมหยาบ (เลเวล 4)",
-  "name_zh": "未切割的輔助寶石（等級 4）"
+  "name_zh": "未切割的輔助寶石（等級 4）",
+  "name_tr": "İşlenmemiş Destek Taşı (Seviye 4)"
  },
  {
   "id": "uncut-support-gem-5",
@@ -7719,7 +8312,8 @@
   "name_ja": "サポートジェムの原石 (レベル5)",
   "name_ko": "미가공 보조 젬 (5레벨)",
   "name_th": "หินเสริมหยาบ (เลเวล 5)",
-  "name_zh": "未切割的輔助寶石（等級 5）"
+  "name_zh": "未切割的輔助寶石（等級 5）",
+  "name_tr": "İşlenmemiş Destek Taşı (Seviye 5)"
  },
  {
   "id": "uncut-spirit-gem-4",
@@ -7732,7 +8326,8 @@
   "name_ja": "スピリットジェムの原石 (レベル4)",
   "name_ko": "미가공 정신력 젬 (4레벨)",
   "name_th": "หินพลังวิญญาณหยาบ (เลเวล 4)",
-  "name_zh": "未切割的精魂寶石（等級 4）"
+  "name_zh": "未切割的精魂寶石（等級 4）",
+  "name_tr": "İşlenmemiş Ruh Taşı (Seviye 4)"
  },
  {
   "id": "uncut-spirit-gem-5",
@@ -7745,7 +8340,8 @@
   "name_ja": "スピリットジェムの原石 (レベル5)",
   "name_ko": "미가공 정신력 젬 (5레벨)",
   "name_th": "หินพลังวิญญาณหยาบ (เลเวล 5)",
-  "name_zh": "未切割的精魂寶石（等級 5）"
+  "name_zh": "未切割的精魂寶石（等級 5）",
+  "name_tr": "İşlenmemiş Ruh Taşı (Seviye 5)"
  },
  {
   "id": "uncut-spirit-gem-6",
@@ -7758,7 +8354,8 @@
   "name_ja": "スピリットジェムの原石 (レベル6)",
   "name_ko": "미가공 정신력 젬 (6레벨)",
   "name_th": "หินพลังวิญญาณหยาบ (เลเวล 6)",
-  "name_zh": "未切割的精魂寶石（等級 6）"
+  "name_zh": "未切割的精魂寶石（等級 6）",
+  "name_tr": "İşlenmemiş Ruh Taşı (Seviye 6)"
  },
  {
   "id": "uncut-spirit-gem-7",
@@ -7771,7 +8368,8 @@
   "name_ja": "スピリットジェムの原石 (レベル7)",
   "name_ko": "미가공 정신력 젬 (7레벨)",
   "name_th": "หินพลังวิญญาณหยาบ (เลเวล 7)",
-  "name_zh": "未切割的精魂寶石（等級 7）"
+  "name_zh": "未切割的精魂寶石（等級 7）",
+  "name_tr": "İşlenmemiş Ruh Taşı (Seviye 7)"
  },
  {
   "id": "uncut-spirit-gem-8",
@@ -7784,7 +8382,8 @@
   "name_ja": "スピリットジェムの原石 (レベル8)",
   "name_ko": "미가공 정신력 젬 (8레벨)",
   "name_th": "หินพลังวิญญาณหยาบ (เลเวล 8)",
-  "name_zh": "未切割的精魂寶石（等級 8）"
+  "name_zh": "未切割的精魂寶石（等級 8）",
+  "name_tr": "İşlenmemiş Ruh Taşı (Seviye 8)"
  },
  {
   "id": "uncut-spirit-gem-9",
@@ -7797,7 +8396,8 @@
   "name_ja": "スピリットジェムの原石 (レベル9)",
   "name_ko": "미가공 정신력 젬 (9레벨)",
   "name_th": "หินพลังวิญญาณหยาบ (เลเวล 9)",
-  "name_zh": "未切割的精魂寶石（等級 9）"
+  "name_zh": "未切割的精魂寶石（等級 9）",
+  "name_tr": "İşlenmemiş Ruh Taşı (Seviye 9)"
  },
  {
   "id": "uncut-spirit-gem-10",
@@ -7810,7 +8410,8 @@
   "name_ja": "スピリットジェムの原石 (レベル10)",
   "name_ko": "미가공 정신력 젬 (10레벨)",
   "name_th": "หินพลังวิญญาณหยาบ (เลเวล 10)",
-  "name_zh": "未切割的精魂寶石（等級 10）"
+  "name_zh": "未切割的精魂寶石（等級 10）",
+  "name_tr": "İşlenmemiş Ruh Taşı (Seviye 10)"
  },
  {
   "id": "uncut-spirit-gem-11",
@@ -7823,7 +8424,8 @@
   "name_ja": "スピリットジェムの原石 (レベル11)",
   "name_ko": "미가공 정신력 젬 (11레벨)",
   "name_th": "หินพลังวิญญาณหยาบ (เลเวล 11)",
-  "name_zh": "未切割的精魂寶石（等級 11）"
+  "name_zh": "未切割的精魂寶石（等級 11）",
+  "name_tr": "İşlenmemiş Ruh Taşı (Seviye 11)"
  },
  {
   "id": "uncut-spirit-gem-12",
@@ -7836,7 +8438,8 @@
   "name_ja": "スピリットジェムの原石 (レベル12)",
   "name_ko": "미가공 정신력 젬 (12레벨)",
   "name_th": "หินพลังวิญญาณหยาบ (เลเวล 12)",
-  "name_zh": "未切割的精魂寶石（等級 12）"
+  "name_zh": "未切割的精魂寶石（等級 12）",
+  "name_tr": "İşlenmemiş Ruh Taşı (Seviye 12)"
  },
  {
   "id": "uncut-spirit-gem-13",
@@ -7849,7 +8452,8 @@
   "name_ja": "スピリットジェムの原石 (レベル13)",
   "name_ko": "미가공 정신력 젬 (13레벨)",
   "name_th": "หินพลังวิญญาณหยาบ (เลเวล 13)",
-  "name_zh": "未切割的精魂寶石（等級 13）"
+  "name_zh": "未切割的精魂寶石（等級 13）",
+  "name_tr": "İşlenmemiş Ruh Taşı (Seviye 13)"
  },
  {
   "id": "uncut-spirit-gem-14",
@@ -7862,7 +8466,8 @@
   "name_ja": "スピリットジェムの原石 (レベル14)",
   "name_ko": "미가공 정신력 젬 (14레벨)",
   "name_th": "หินพลังวิญญาณหยาบ (เลเวล 14)",
-  "name_zh": "未切割的精魂寶石（等級 14）"
+  "name_zh": "未切割的精魂寶石（等級 14）",
+  "name_tr": "İşlenmemiş Ruh Taşı (Seviye 14)"
  },
  {
   "id": "uncut-spirit-gem-15",
@@ -7875,7 +8480,8 @@
   "name_ja": "スピリットジェムの原石 (レベル15)",
   "name_ko": "미가공 정신력 젬 (15레벨)",
   "name_th": "หินพลังวิญญาณหยาบ (เลเวล 15)",
-  "name_zh": "未切割的精魂寶石（等級 15）"
+  "name_zh": "未切割的精魂寶石（等級 15）",
+  "name_tr": "İşlenmemiş Ruh Taşı (Seviye 15)"
  },
  {
   "id": "uncut-spirit-gem-16",
@@ -7888,7 +8494,8 @@
   "name_ja": "スピリットジェムの原石 (レベル16)",
   "name_ko": "미가공 정신력 젬 (16레벨)",
   "name_th": "หินพลังวิญญาณหยาบ (เลเวล 16)",
-  "name_zh": "未切割的精魂寶石（等級 16）"
+  "name_zh": "未切割的精魂寶石（等級 16）",
+  "name_tr": "İşlenmemiş Ruh Taşı (Seviye 16)"
  },
  {
   "id": "uncut-spirit-gem-17",
@@ -7901,7 +8508,8 @@
   "name_ja": "スピリットジェムの原石 (レベル17)",
   "name_ko": "미가공 정신력 젬 (17레벨)",
   "name_th": "หินพลังวิญญาณหยาบ (เลเวล 17)",
-  "name_zh": "未切割的精魂寶石（等級 17）"
+  "name_zh": "未切割的精魂寶石（等級 17）",
+  "name_tr": "İşlenmemiş Ruh Taşı (Seviye 17)"
  },
  {
   "id": "uncut-spirit-gem-18",
@@ -7914,7 +8522,8 @@
   "name_ja": "スピリットジェムの原石 (レベル18)",
   "name_ko": "미가공 정신력 젬 (18레벨)",
   "name_th": "หินพลังวิญญาณหยาบ (เลเวล 18)",
-  "name_zh": "未切割的精魂寶石（等級 18）"
+  "name_zh": "未切割的精魂寶石（等級 18）",
+  "name_tr": "İşlenmemiş Ruh Taşı (Seviye 18)"
  },
  {
   "id": "uncut-spirit-gem-19",
@@ -7927,7 +8536,8 @@
   "name_ja": "スピリットジェムの原石 (レベル19)",
   "name_ko": "미가공 정신력 젬 (19레벨)",
   "name_th": "หินพลังวิญญาณหยาบ (เลเวล 19)",
-  "name_zh": "未切割的精魂寶石（等級 19）"
+  "name_zh": "未切割的精魂寶石（等級 19）",
+  "name_tr": "İşlenmemiş Ruh Taşı (Seviye 19)"
  },
  {
   "id": "uncut-spirit-gem-20",
@@ -7940,7 +8550,8 @@
   "name_ja": "スピリットジェムの原石 (レベル20)",
   "name_ko": "미가공 정신력 젬 (20레벨)",
   "name_th": "หินพลังวิญญาณหยาบ (เลเวล 20)",
-  "name_zh": "未切割的精魂寶石（等級 20）"
+  "name_zh": "未切割的精魂寶石（等級 20）",
+  "name_tr": "İşlenmemiş Ruh Taşı (Seviye 20)"
  },
  {
   "id": "uncut-skill-gem-1",
@@ -7953,7 +8564,8 @@
   "name_ja": "スキルジェムの原石 (レベル1)",
   "name_ko": "미가공 스킬 젬 (1레벨)",
   "name_th": "หินสกิลหยาบ (เลเวล 1)",
-  "name_zh": "未切割的技能寶石（等級 1）"
+  "name_zh": "未切割的技能寶石（等級 1）",
+  "name_tr": "İşlenmemiş Yetenek Taşı (Seviye 1)"
  },
  {
   "id": "uncut-skill-gem-2",
@@ -7966,7 +8578,8 @@
   "name_ja": "スキルジェムの原石 (レベル2)",
   "name_ko": "미가공 스킬 젬 (2레벨)",
   "name_th": "หินสกิลหยาบ (เลเวล 2)",
-  "name_zh": "未切割的技能寶石（等級 2）"
+  "name_zh": "未切割的技能寶石（等級 2）",
+  "name_tr": "İşlenmemiş Yetenek Taşı (Seviye 2)"
  },
  {
   "id": "uncut-skill-gem-3",
@@ -7979,7 +8592,8 @@
   "name_ja": "スキルジェムの原石 (レベル3)",
   "name_ko": "미가공 스킬 젬 (3레벨)",
   "name_th": "หินสกิลหยาบ (เลเวล 3)",
-  "name_zh": "未切割的技能寶石（等級 3）"
+  "name_zh": "未切割的技能寶石（等級 3）",
+  "name_tr": "İşlenmemiş Yetenek Taşı (Seviye 3)"
  },
  {
   "id": "uncut-skill-gem-4",
@@ -7992,7 +8606,8 @@
   "name_ja": "スキルジェムの原石 (レベル4)",
   "name_ko": "미가공 스킬 젬 (4레벨)",
   "name_th": "หินสกิลหยาบ (เลเวล 4)",
-  "name_zh": "未切割的技能寶石（等級 4）"
+  "name_zh": "未切割的技能寶石（等級 4）",
+  "name_tr": "İşlenmemiş Yetenek Taşı (Seviye 4)"
  },
  {
   "id": "uncut-skill-gem-5",
@@ -8005,7 +8620,8 @@
   "name_ja": "スキルジェムの原石 (レベル5)",
   "name_ko": "미가공 스킬 젬 (5레벨)",
   "name_th": "หินสกิลหยาบ (เลเวล 5)",
-  "name_zh": "未切割的技能寶石（等級 5）"
+  "name_zh": "未切割的技能寶石（等級 5）",
+  "name_tr": "İşlenmemiş Yetenek Taşı (Seviye 5)"
  },
  {
   "id": "uncut-skill-gem-6",
@@ -8018,7 +8634,8 @@
   "name_ja": "スキルジェムの原石 (レベル6)",
   "name_ko": "미가공 스킬 젬 (6레벨)",
   "name_th": "หินสกิลหยาบ (เลเวล 6)",
-  "name_zh": "未切割的技能寶石（等級 6）"
+  "name_zh": "未切割的技能寶石（等級 6）",
+  "name_tr": "İşlenmemiş Yetenek Taşı (Seviye 6)"
  },
  {
   "id": "uncut-skill-gem-7",
@@ -8031,7 +8648,8 @@
   "name_ja": "スキルジェムの原石 (レベル7)",
   "name_ko": "미가공 스킬 젬 (7레벨)",
   "name_th": "หินสกิลหยาบ (เลเวล 7)",
-  "name_zh": "未切割的技能寶石（等級 7）"
+  "name_zh": "未切割的技能寶石（等級 7）",
+  "name_tr": "İşlenmemiş Yetenek Taşı (Seviye 7)"
  },
  {
   "id": "uncut-skill-gem-8",
@@ -8044,7 +8662,8 @@
   "name_ja": "スキルジェムの原石 (レベル8)",
   "name_ko": "미가공 스킬 젬 (8레벨)",
   "name_th": "หินสกิลหยาบ (เลเวล 8)",
-  "name_zh": "未切割的技能寶石（等級 8）"
+  "name_zh": "未切割的技能寶石（等級 8）",
+  "name_tr": "İşlenmemiş Yetenek Taşı (Seviye 8)"
  },
  {
   "id": "uncut-skill-gem-9",
@@ -8057,7 +8676,8 @@
   "name_ja": "スキルジェムの原石 (レベル9)",
   "name_ko": "미가공 스킬 젬 (9레벨)",
   "name_th": "หินสกิลหยาบ (เลเวล 9)",
-  "name_zh": "未切割的技能寶石（等級 9）"
+  "name_zh": "未切割的技能寶石（等級 9）",
+  "name_tr": "İşlenmemiş Yetenek Taşı (Seviye 9)"
  },
  {
   "id": "uncut-skill-gem-10",
@@ -8070,7 +8690,8 @@
   "name_ja": "スキルジェムの原石 (レベル10)",
   "name_ko": "미가공 스킬 젬 (10레벨)",
   "name_th": "หินสกิลหยาบ (เลเวล 10)",
-  "name_zh": "未切割的技能寶石（等級 10）"
+  "name_zh": "未切割的技能寶石（等級 10）",
+  "name_tr": "İşlenmemiş Yetenek Taşı (Seviye 10)"
  },
  {
   "id": "uncut-skill-gem-11",
@@ -8083,7 +8704,8 @@
   "name_ja": "スキルジェムの原石 (レベル11)",
   "name_ko": "미가공 스킬 젬 (11레벨)",
   "name_th": "หินสกิลหยาบ (เลเวล 11)",
-  "name_zh": "未切割的技能寶石（等級 11）"
+  "name_zh": "未切割的技能寶石（等級 11）",
+  "name_tr": "İşlenmemiş Yetenek Taşı (Seviye 11)"
  },
  {
   "id": "uncut-skill-gem-12",
@@ -8096,7 +8718,8 @@
   "name_ja": "スキルジェムの原石 (レベル12)",
   "name_ko": "미가공 스킬 젬 (12레벨)",
   "name_th": "หินสกิลหยาบ (เลเวล 12)",
-  "name_zh": "未切割的技能寶石（等級 12）"
+  "name_zh": "未切割的技能寶石（等級 12）",
+  "name_tr": "İşlenmemiş Yetenek Taşı (Seviye 12)"
  },
  {
   "id": "uncut-skill-gem-13",
@@ -8109,7 +8732,8 @@
   "name_ja": "スキルジェムの原石 (レベル13)",
   "name_ko": "미가공 스킬 젬 (13레벨)",
   "name_th": "หินสกิลหยาบ (เลเวล 13)",
-  "name_zh": "未切割的技能寶石（等級 13）"
+  "name_zh": "未切割的技能寶石（等級 13）",
+  "name_tr": "İşlenmemiş Yetenek Taşı (Seviye 13)"
  },
  {
   "id": "uncut-skill-gem-14",
@@ -8122,7 +8746,8 @@
   "name_ja": "スキルジェムの原石 (レベル14)",
   "name_ko": "미가공 스킬 젬 (14레벨)",
   "name_th": "หินสกิลหยาบ (เลเวล 14)",
-  "name_zh": "未切割的技能寶石（等級 14）"
+  "name_zh": "未切割的技能寶石（等級 14）",
+  "name_tr": "İşlenmemiş Yetenek Taşı (Seviye 14)"
  },
  {
   "id": "uncut-skill-gem-15",
@@ -8135,7 +8760,8 @@
   "name_ja": "スキルジェムの原石 (レベル15)",
   "name_ko": "미가공 스킬 젬 (15레벨)",
   "name_th": "หินสกิลหยาบ (เลเวล 15)",
-  "name_zh": "未切割的技能寶石（等級 15）"
+  "name_zh": "未切割的技能寶石（等級 15）",
+  "name_tr": "İşlenmemiş Yetenek Taşı (Seviye 15)"
  },
  {
   "id": "uncut-skill-gem-16",
@@ -8148,7 +8774,8 @@
   "name_ja": "スキルジェムの原石 (レベル16)",
   "name_ko": "미가공 스킬 젬 (16레벨)",
   "name_th": "หินสกิลหยาบ (เลเวล 16)",
-  "name_zh": "未切割的技能寶石（等級 16）"
+  "name_zh": "未切割的技能寶石（等級 16）",
+  "name_tr": "İşlenmemiş Yetenek Taşı (Seviye 16)"
  },
  {
   "id": "uncut-skill-gem-17",
@@ -8161,7 +8788,8 @@
   "name_ja": "スキルジェムの原石 (レベル17)",
   "name_ko": "미가공 스킬 젬 (17레벨)",
   "name_th": "หินสกิลหยาบ (เลเวล 17)",
-  "name_zh": "未切割的技能寶石（等級 17）"
+  "name_zh": "未切割的技能寶石（等級 17）",
+  "name_tr": "İşlenmemiş Yetenek Taşı (Seviye 17)"
  },
  {
   "id": "uncut-skill-gem-18",
@@ -8174,7 +8802,8 @@
   "name_ja": "スキルジェムの原石 (レベル18)",
   "name_ko": "미가공 스킬 젬 (18레벨)",
   "name_th": "หินสกิลหยาบ (เลเวล 18)",
-  "name_zh": "未切割的技能寶石（等級 18）"
+  "name_zh": "未切割的技能寶石（等級 18）",
+  "name_tr": "İşlenmemiş Yetenek Taşı (Seviye 18)"
  },
  {
   "id": "uncut-skill-gem-19",
@@ -8187,7 +8816,8 @@
   "name_ja": "スキルジェムの原石 (レベル19)",
   "name_ko": "미가공 스킬 젬 (19레벨)",
   "name_th": "หินสกิลหยาบ (เลเวล 19)",
-  "name_zh": "未切割的技能寶石（等級 19）"
+  "name_zh": "未切割的技能寶石（等級 19）",
+  "name_tr": "İşlenmemiş Yetenek Taşı (Seviye 19)"
  },
  {
   "id": "uncut-skill-gem-20",
@@ -8200,7 +8830,8 @@
   "name_ja": "スキルジェムの原石 (レベル20)",
   "name_ko": "미가공 스킬 젬 (20레벨)",
   "name_th": "หินสกิลหยาบ (เลเวล 20)",
-  "name_zh": "未切割的技能寶石（等級 20）"
+  "name_zh": "未切割的技能寶石（等級 20）",
+  "name_tr": "İşlenmemiş Yetenek Taşı (Seviye 20)"
  },
  {
   "id": "waystone-1",
@@ -8213,7 +8844,8 @@
   "name_ja": "ウェイストーン (ティア1)",
   "name_ko": "경로석 (1등급)",
   "name_th": "ศิลานำทาง (ระดับ 1)",
-  "name_zh": "換界石（階級 1）"
+  "name_zh": "換界石（階級 1）",
+  "name_tr": "Yoltaşı (Kademe 1)"
  },
  {
   "id": "waystone-2",
@@ -8226,7 +8858,8 @@
   "name_ja": "ウェイストーン (ティア2)",
   "name_ko": "경로석 (2등급)",
   "name_th": "ศิลานำทาง (ระดับ 2)",
-  "name_zh": "換界石（階級 2）"
+  "name_zh": "換界石（階級 2）",
+  "name_tr": "Yoltaşı (Kademe 2)"
  },
  {
   "id": "waystone-3",
@@ -8239,7 +8872,8 @@
   "name_ja": "ウェイストーン (ティア3)",
   "name_ko": "경로석 (3등급)",
   "name_th": "ศิลานำทาง (ระดับ 3)",
-  "name_zh": "換界石（階級 3）"
+  "name_zh": "換界石（階級 3）",
+  "name_tr": "Yoltaşı (Kademe 3)"
  },
  {
   "id": "waystone-4",
@@ -8252,7 +8886,8 @@
   "name_ja": "ウェイストーン (ティア4)",
   "name_ko": "경로석 (4등급)",
   "name_th": "ศิลานำทาง (ระดับ 4)",
-  "name_zh": "換界石（階級 4）"
+  "name_zh": "換界石（階級 4）",
+  "name_tr": "Yoltaşı (Kademe 4)"
  },
  {
   "id": "waystone-5",
@@ -8265,7 +8900,8 @@
   "name_ja": "ウェイストーン (ティア5)",
   "name_ko": "경로석 (5등급)",
   "name_th": "ศิลานำทาง (ระดับ 5)",
-  "name_zh": "換界石（階級 5）"
+  "name_zh": "換界石（階級 5）",
+  "name_tr": "Yoltaşı (Kademe 5)"
  },
  {
   "id": "waystone-6",
@@ -8278,7 +8914,8 @@
   "name_ja": "ウェイストーン (ティア6)",
   "name_ko": "경로석 (6등급)",
   "name_th": "ศิลานำทาง (ระดับ 6)",
-  "name_zh": "換界石（階級 6）"
+  "name_zh": "換界石（階級 6）",
+  "name_tr": "Yoltaşı (Kademe 6)"
  },
  {
   "id": "waystone-7",
@@ -8291,7 +8928,8 @@
   "name_ja": "ウェイストーン (ティア7)",
   "name_ko": "경로석 (7등급)",
   "name_th": "ศิลานำทาง (ระดับ 7)",
-  "name_zh": "換界石（階級 7）"
+  "name_zh": "換界石（階級 7）",
+  "name_tr": "Yoltaşı (Kademe 7)"
  },
  {
   "id": "waystone-8",
@@ -8304,7 +8942,8 @@
   "name_ja": "ウェイストーン (ティア8)",
   "name_ko": "경로석 (8등급)",
   "name_th": "ศิลานำทาง (ระดับ 8)",
-  "name_zh": "換界石（階級 8）"
+  "name_zh": "換界石（階級 8）",
+  "name_tr": "Yoltaşı (Kademe 8)"
  },
  {
   "id": "waystone-9",
@@ -8317,7 +8956,8 @@
   "name_ja": "ウェイストーン (ティア9)",
   "name_ko": "경로석 (9등급)",
   "name_th": "ศิลานำทาง (ระดับ 9)",
-  "name_zh": "換界石（階級 9）"
+  "name_zh": "換界石（階級 9）",
+  "name_tr": "Yoltaşı (Kademe 9)"
  },
  {
   "id": "waystone-10",
@@ -8330,7 +8970,8 @@
   "name_ja": "ウェイストーン (ティア10)",
   "name_ko": "경로석 (10등급)",
   "name_th": "ศิลานำทาง (ระดับ 10)",
-  "name_zh": "換界石（階級 10）"
+  "name_zh": "換界石（階級 10）",
+  "name_tr": "Yoltaşı (Kademe 10)"
  },
  {
   "id": "waystone-11",
@@ -8343,7 +8984,8 @@
   "name_ja": "ウェイストーン (ティア11)",
   "name_ko": "경로석 (11등급)",
   "name_th": "ศิลานำทาง (ระดับ 11)",
-  "name_zh": "換界石（階級 11）"
+  "name_zh": "換界石（階級 11）",
+  "name_tr": "Yoltaşı (Kademe 11)"
  },
  {
   "id": "waystone-12",
@@ -8356,7 +8998,8 @@
   "name_ja": "ウェイストーン (ティア12)",
   "name_ko": "경로석 (12등급)",
   "name_th": "ศิลานำทาง (ระดับ 12)",
-  "name_zh": "換界石（階級 12）"
+  "name_zh": "換界石（階級 12）",
+  "name_tr": "Yoltaşı (Kademe 12)"
  },
  {
   "id": "waystone-13",
@@ -8369,7 +9012,8 @@
   "name_ja": "ウェイストーン (ティア13)",
   "name_ko": "경로석 (13등급)",
   "name_th": "ศิลานำทาง (ระดับ 13)",
-  "name_zh": "換界石（階級 13）"
+  "name_zh": "換界石（階級 13）",
+  "name_tr": "Yoltaşı (Kademe 13)"
  },
  {
   "id": "waystone-14",
@@ -8382,7 +9026,8 @@
   "name_ja": "ウェイストーン (ティア14)",
   "name_ko": "경로석 (14등급)",
   "name_th": "ศิลานำทาง (ระดับ 14)",
-  "name_zh": "換界石（階級 14）"
+  "name_zh": "換界石（階級 14）",
+  "name_tr": "Yoltaşı (Kademe 14)"
  },
  {
   "id": "waystone-15",
@@ -8395,7 +9040,8 @@
   "name_ja": "ウェイストーン (ティア15)",
   "name_ko": "경로석 (15등급)",
   "name_th": "ศิลานำทาง (ระดับ 15)",
-  "name_zh": "換界石（階級 15）"
+  "name_zh": "換界石（階級 15）",
+  "name_tr": "Yoltaşı (Kademe 15)"
  },
  {
   "id": "waystone-16",
@@ -8408,6 +9054,7 @@
   "name_ja": "ウェイストーン (ティア16)",
   "name_ko": "경로석 (16등급)",
   "name_th": "ศิลานำทาง (ระดับ 16)",
-  "name_zh": "換界石（階級 16）"
+  "name_zh": "換界石（階級 16）",
+  "name_tr": "Yoltaşı (Kademe 16)"
  }
 ]
