@@ -12,7 +12,7 @@
 <p align="center">
   <a href="https://github.com/mrtinotano/Exilewright/releases/latest"><img src="https://img.shields.io/github/v/release/mrtinotano/Exilewright?style=flat-square&label=version&color=d8b46a" alt="Последняя версия"></a>
   <img src="https://img.shields.io/badge/platform-Windows%20%7C%20macOS-4a4a4a?style=flat-square" alt="Windows и macOS">
-  <img src="https://img.shields.io/badge/languages-10-4a4a4a?style=flat-square" alt="Десять языков">
+  <img src="https://img.shields.io/badge/languages-11-4a4a4a?style=flat-square" alt="Одиннадцать языков">
   <a href="../LICENSE"><img src="https://img.shields.io/github/license/mrtinotano/Exilewright?style=flat-square&color=4a4a4a" alt="Лицензия MIT"></a>
   <a href="https://ko-fi.com/adriamartin"><img src="https://img.shields.io/badge/Ko--fi-support%20the%20project-FF5E5B?style=flat-square&logo=ko-fi&logoColor=white" alt="Поддержать на Ko-fi"></a>
 </p>
@@ -27,7 +27,8 @@
   <a href="README.ja.md">日本語</a> ·
   <a href="README.ko.md">한국어</a> ·
   <a href="README.th.md">ไทย</a> ·
-  <a href="README.zh.md">繁體中文</a>
+  <a href="README.zh.md">繁體中文</a> ·
+  <a href="README.tr.md">Türkçe</a>
 </p>
 
 <p align="center">
@@ -46,8 +47,8 @@
 - **Оптимизируйте его:** распределяйте очки пассивных умений, подбирайте поддержки и ищите снаряжение на торговом сайте под нужную характеристику.
 - **Испытайте в 3D:** симулятор выставляет ваш билд против монстров игры с её собственными эффектами умений.
 - **Инструменты для игры:** сравнение снаряжения и проверка цен поверх игры, а также создание фильтра предметов.
-- **На десяти языках игры:** English, Español, Português, Français, Deutsch, Русский, 日本語, 한국어, ไทย и
-  繁體中文, с терминами самой игры.
+- **На одиннадцати языках игры:** English, Español, Português, Français, Deutsch, Русский, 日本語, 한국어, ไทย,
+  繁體中文 и Türkçe, с терминами самой игры.
 - **Приватно:** без аккаунта и телеметрии; ваши билды остаются на вашем компьютере.
 
 Все числа берутся из данных самой игры (см. `poe2_data/README.md`).
@@ -339,7 +340,7 @@ python -I uniques.py
 python images.py "C:/Program Files (x86)/Steam/steamapps/common/Path of Exile 2"   # needs Pillow
 python -I pob2.py
 ```
-- Всё берётся из собственных таблиц игры на её десяти языках: камни со статами по уровням, предметы, уникальные предметы,
+- Всё берётся из собственных таблиц игры на её одиннадцати языках: камни со статами по уровням, предметы, уникальные предметы,
   дерево пассивных умений и монстры симулятора.
 - `available.py` завершается самопроверкой, которая падает, если патч переименует нужный ему столбец.
 - `pob2.py` берёт из Path of Building 2 две вещи, которых нет в таблицах: как статы каждой поддержки влияют

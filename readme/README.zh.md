@@ -12,7 +12,7 @@
 <p align="center">
   <a href="https://github.com/mrtinotano/Exilewright/releases/latest"><img src="https://img.shields.io/github/v/release/mrtinotano/Exilewright?style=flat-square&label=version&color=d8b46a" alt="最新版本"></a>
   <img src="https://img.shields.io/badge/platform-Windows%20%7C%20macOS-4a4a4a?style=flat-square" alt="Windows 與 macOS">
-  <img src="https://img.shields.io/badge/languages-10-4a4a4a?style=flat-square" alt="十種語言">
+  <img src="https://img.shields.io/badge/languages-11-4a4a4a?style=flat-square" alt="十一種語言">
   <a href="../LICENSE"><img src="https://img.shields.io/github/license/mrtinotano/Exilewright?style=flat-square&color=4a4a4a" alt="MIT 授權"></a>
   <a href="https://ko-fi.com/adriamartin"><img src="https://img.shields.io/badge/Ko--fi-support%20the%20project-FF5E5B?style=flat-square&logo=ko-fi&logoColor=white" alt="在 Ko-fi 支持"></a>
 </p>
@@ -27,7 +27,8 @@
   <a href="README.ja.md">日本語</a> ·
   <a href="README.ko.md">한국어</a> ·
   <a href="README.th.md">ไทย</a> ·
-  <b>繁體中文</b>
+  <b>繁體中文</b> ·
+  <a href="README.tr.md">Türkçe</a>
 </p>
 
 <p align="center">
@@ -46,8 +47,8 @@
 - **最佳化：** 分配你的天賦點數、挑選輔助寶石，並在交易網站上依你想要的數值尋找裝備。
 - **3D 試玩：** 模擬器讓你的 build 對抗遊戲中的怪物，並使用遊戲本身的技能效果。
 - **遊玩輔助工具：** 疊加在遊戲上的裝備比較與查價，以及物品過濾器建立工具。
-- **支援遊戲的十種語言：** English、Español、Português、Français、Deutsch、Русский、日本語、한국어、ไทย 與
-  繁體中文，並使用遊戲本身的用語。
+- **支援遊戲的十一種語言：** English、Español、Português、Français、Deutsch、Русский、日本語、한국어、ไทย、
+  繁體中文與 Türkçe，並使用遊戲本身的用語。
 - **隱私：** 無需帳號、無遙測；你的 build 只會留在你的電腦上。
 
 所有數值都來自遊戲本身的資料（見 `poe2_data/README.md`）。
@@ -339,7 +340,7 @@ python -I uniques.py
 python images.py "C:/Program Files (x86)/Steam/steamapps/common/Path of Exile 2"   # needs Pillow
 python -I pob2.py
 ```
-- 一切都來自遊戲本身的資料表，涵蓋其十種語言：寶石及其各等級數值、物品、傳奇、
+- 一切都來自遊戲本身的資料表，涵蓋其十一種語言：寶石及其各等級數值、物品、傳奇、
   天賦樹與模擬器的怪物。
 - `available.py` 結尾有一個自我檢查，若改版重新命名了它需要的欄位就會失敗。
 - `pob2.py` 從 Path of Building 2 讀取資料表沒有說明的兩件事：每個輔助寶石的數值對

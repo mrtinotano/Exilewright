@@ -12,7 +12,7 @@
 <p align="center">
   <a href="https://github.com/mrtinotano/Exilewright/releases/latest"><img src="https://img.shields.io/github/v/release/mrtinotano/Exilewright?style=flat-square&label=version&color=d8b46a" alt="Dernière version"></a>
   <img src="https://img.shields.io/badge/platform-Windows%20%7C%20macOS-4a4a4a?style=flat-square" alt="Windows et macOS">
-  <img src="https://img.shields.io/badge/languages-10-4a4a4a?style=flat-square" alt="Dix langues">
+  <img src="https://img.shields.io/badge/languages-11-4a4a4a?style=flat-square" alt="Onze langues">
   <a href="../LICENSE"><img src="https://img.shields.io/github/license/mrtinotano/Exilewright?style=flat-square&color=4a4a4a" alt="Licence MIT"></a>
   <a href="https://ko-fi.com/adriamartin"><img src="https://img.shields.io/badge/Ko--fi-support%20the%20project-FF5E5B?style=flat-square&logo=ko-fi&logoColor=white" alt="Soutenir sur Ko-fi"></a>
 </p>
@@ -27,7 +27,8 @@
   <a href="README.ja.md">日本語</a> ·
   <a href="README.ko.md">한국어</a> ·
   <a href="README.th.md">ไทย</a> ·
-  <a href="README.zh.md">繁體中文</a>
+  <a href="README.zh.md">繁體中文</a> ·
+  <a href="README.tr.md">Türkçe</a>
 </p>
 
 <p align="center">
@@ -46,8 +47,8 @@
 - **Optimisez-le :** dépensez vos points de talent, choisissez vos soutiens et trouvez sur le site d'échange l'équipement qui apporte la statistique voulue.
 - **Essayez-le en 3D :** un simulateur qui oppose votre build aux monstres du jeu, avec les effets d'aptitudes du jeu.
 - **Des outils pour jouer :** un comparateur d'équipement et une vérification des prix par-dessus le jeu, ainsi qu'un créateur de filtres d'objets.
-- **Dans les dix langues du jeu :** English, Español, Português, Français, Deutsch, Русский, 日本語, 한국어, ไทย et
-  繁體中文, avec la terminologie du jeu.
+- **Dans les onze langues du jeu :** English, Español, Português, Français, Deutsch, Русский, 日本語, 한국어, ไทย,
+  繁體中文 et Türkçe, avec la terminologie du jeu.
 - **Privé :** ni compte, ni télémétrie ; vos builds restent sur votre ordinateur.
 
 Tous les chiffres proviennent des données du jeu (voir `poe2_data/README.md`).
@@ -338,7 +339,7 @@ python -I uniques.py
 python images.py "C:/Program Files (x86)/Steam/steamapps/common/Path of Exile 2"   # needs Pillow
 python -I pob2.py
 ```
-- Tout provient des tables du jeu, dans ses dix langues : gemmes avec leurs statistiques par niveau, objets, uniques,
+- Tout provient des tables du jeu, dans ses onze langues : gemmes avec leurs statistiques par niveau, objets, uniques,
   arbre des talents passifs et monstres du simulateur.
 - `available.py` se termine par une auto-vérification qui échoue si un patch renomme une colonne dont il a besoin.
 - `pob2.py` lit dans Path of Building 2 les deux choses que les tables ne disent pas : ce que font les statistiques de chaque soutien au

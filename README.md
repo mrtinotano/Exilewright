@@ -12,7 +12,7 @@
 <p align="center">
   <a href="https://github.com/mrtinotano/Exilewright/releases/latest"><img src="https://img.shields.io/github/v/release/mrtinotano/Exilewright?style=flat-square&label=version&color=d8b46a" alt="Latest version"></a>
   <img src="https://img.shields.io/badge/platform-Windows%20%7C%20macOS-4a4a4a?style=flat-square" alt="Windows and macOS">
-  <img src="https://img.shields.io/badge/languages-10-4a4a4a?style=flat-square" alt="Ten languages">
+  <img src="https://img.shields.io/badge/languages-11-4a4a4a?style=flat-square" alt="Eleven languages">
   <a href="LICENSE"><img src="https://img.shields.io/github/license/mrtinotano/Exilewright?style=flat-square&color=4a4a4a" alt="MIT license"></a>
   <a href="https://ko-fi.com/adriamartin"><img src="https://img.shields.io/badge/Ko--fi-support%20the%20project-FF5E5B?style=flat-square&logo=ko-fi&logoColor=white" alt="Support on Ko-fi"></a>
 </p>
@@ -27,7 +27,8 @@
   <a href="readme/README.ja.md">日本語</a> ·
   <a href="readme/README.ko.md">한국어</a> ·
   <a href="readme/README.th.md">ไทย</a> ·
-  <a href="readme/README.zh.md">繁體中文</a>
+  <a href="readme/README.zh.md">繁體中文</a> ·
+  <a href="readme/README.tr.md">Türkçe</a>
 </p>
 
 <p align="center">
@@ -46,8 +47,8 @@
 - **Optimize it:** spend your passive points, pick supports and find gear on the trade site for the stat you want.
 - **Try it in 3D:** a simulator that puts your build against the game's monsters, with the game's own skill effects.
 - **Tools for playing:** an equipment comparison and a price check over the game, and a loot filter creator.
-- **In the game's ten languages:** English, Español, Português, Français, Deutsch, Русский, 日本語, 한국어, ไทย and
-  繁體中文, with the game's own terms.
+- **In the game's eleven languages:** English, Español, Português, Français, Deutsch, Русский, 日本語, 한국어, ไทย,
+  繁體中文 and Türkçe, with the game's own terms.
 - **Private:** no account, no telemetry; your builds stay on your computer.
 
 Every number comes from the game's own data (see `poe2_data/README.md`).
@@ -339,7 +340,7 @@ python -I uniques.py
 python images.py "C:/Program Files (x86)/Steam/steamapps/common/Path of Exile 2"   # needs Pillow
 python -I pob2.py
 ```
-- Everything comes from the game's own tables, in its ten languages: gems with their stats per level, items, uniques,
+- Everything comes from the game's own tables, in its eleven languages: gems with their stats per level, items, uniques,
   the passive tree and the simulator's monsters.
 - `available.py` ends with a self-check that fails if a patch renames a column it needs.
 - `pob2.py` reads from Path of Building 2 the two things the tables do not say: what each support's stats do to the

@@ -1,7 +1,7 @@
 // Language: each one has its own page (en at the root, the others in <code>/, made by tools/site_pages.py).
 // The root sends a visitor on to ?lang=xx, else the one picked before, else the browser's if the game has it.
 (() => {
-  const LANGS = ['en', 'es', 'pt', 'fr', 'de', 'ru', 'ja', 'ko', 'th', 'zh'];
+  const LANGS = ['en', 'es', 'pt', 'fr', 'de', 'ru', 'ja', 'ko', 'th', 'zh', 'tr'];
   const sel = document.getElementById('lang');
   const root = new URL('.', document.currentScript.src);
   const go = (lang, how) => location[how](new URL(lang === 'en' ? './' : `${lang}/`, root).href + location.hash);

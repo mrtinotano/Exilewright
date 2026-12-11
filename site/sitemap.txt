@@ -8,3 +8,4 @@ https://mrtinotano.github.io/Exilewright/ja/
 https://mrtinotano.github.io/Exilewright/ko/
 https://mrtinotano.github.io/Exilewright/th/
 https://mrtinotano.github.io/Exilewright/zh/
+https://mrtinotano.github.io/Exilewright/tr/

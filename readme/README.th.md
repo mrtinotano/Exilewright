@@ -12,7 +12,7 @@
 <p align="center">
   <a href="https://github.com/mrtinotano/Exilewright/releases/latest"><img src="https://img.shields.io/github/v/release/mrtinotano/Exilewright?style=flat-square&label=version&color=d8b46a" alt="เวอร์ชันล่าสุด"></a>
   <img src="https://img.shields.io/badge/platform-Windows%20%7C%20macOS-4a4a4a?style=flat-square" alt="Windows และ macOS">
-  <img src="https://img.shields.io/badge/languages-10-4a4a4a?style=flat-square" alt="สิบภาษา">
+  <img src="https://img.shields.io/badge/languages-11-4a4a4a?style=flat-square" alt="สิบเอ็ดภาษา">
   <a href="../LICENSE"><img src="https://img.shields.io/github/license/mrtinotano/Exilewright?style=flat-square&color=4a4a4a" alt="สัญญาอนุญาต MIT"></a>
   <a href="https://ko-fi.com/adriamartin"><img src="https://img.shields.io/badge/Ko--fi-support%20the%20project-FF5E5B?style=flat-square&logo=ko-fi&logoColor=white" alt="สนับสนุนบน Ko-fi"></a>
 </p>
@@ -27,7 +27,8 @@
   <a href="README.ja.md">日本語</a> ·
   <a href="README.ko.md">한국어</a> ·
   <b>ไทย</b> ·
-  <a href="README.zh.md">繁體中文</a>
+  <a href="README.zh.md">繁體中文</a> ·
+  <a href="README.tr.md">Türkçe</a>
 </p>
 
 <p align="center">
@@ -46,8 +47,8 @@
 - **ปรับแต่งให้ดีที่สุด:** ใช้แต้มพาสซีฟ เลือกหินเสริม และค้นหาอุปกรณ์ในเว็บซื้อขายตามค่าสถานะที่ต้องการ
 - **ลองในแบบ 3 มิติ:** เครื่องจำลองที่ให้บิลด์ของคุณสู้กับมอนสเตอร์ของเกม พร้อมเอฟเฟกต์สกิลแบบเดียวกับในเกม
 - **เครื่องมือสำหรับตอนเล่น:** เปรียบเทียบอุปกรณ์และเช็กราคาบนหน้าจอเกม รวมถึงตัวสร้างไอเทมฟิลเตอร์
-- **ครบทั้งสิบภาษาของเกม:** English, Español, Português, Français, Deutsch, Русский, 日本語, 한국어, ไทย และ
-  繁體中文 โดยใช้ศัพท์ของเกมเอง
+- **ครบทั้งสิบเอ็ดภาษาของเกม:** English, Español, Português, Français, Deutsch, Русский, 日本語, 한국어, ไทย, 繁體中文 และ
+  Türkçe โดยใช้ศัพท์ของเกมเอง
 - **เป็นส่วนตัว:** ไม่ต้องมีบัญชี ไม่มีการเก็บข้อมูลการใช้งาน บิลด์ของคุณอยู่ในคอมพิวเตอร์ของคุณเท่านั้น
 
 ตัวเลขทุกค่ามาจากข้อมูลของเกมเอง (ดู `poe2_data/README.md`)
@@ -338,7 +339,7 @@ python -I uniques.py
 python images.py "C:/Program Files (x86)/Steam/steamapps/common/Path of Exile 2"   # needs Pillow
 python -I pob2.py
 ```
-- ทุกอย่างมาจากตารางของเกมเอง ครบสิบภาษา: หินสกิลพร้อมค่าสถานะต่อเลเวล ไอเทม ยูนีค
+- ทุกอย่างมาจากตารางของเกมเอง ครบสิบเอ็ดภาษา: หินสกิลพร้อมค่าสถานะต่อเลเวล ไอเทม ยูนีค
   ทรีพาสซีฟ และมอนสเตอร์ของเครื่องจำลอง
 - `available.py` ปิดท้ายด้วยการตรวจตัวเองที่จะล้มเหลวหากแพตช์เปลี่ยนชื่อคอลัมน์ที่ต้องใช้
 - `pob2.py` อ่านจาก Path of Building 2 สองสิ่งที่ตารางไม่ได้บอก: ค่าสถานะของหินเสริมแต่ละตัวมีผลอย่างไรกับ

@@ -15,7 +15,7 @@ URL = 'https://mrtinotano.github.io/Exilewright/'
 # code: (html lang / hreflang, og:locale)
 LANGS = {'en': ('en', 'en_US'), 'es': ('es', 'es_ES'), 'pt': ('pt', 'pt_BR'), 'fr': ('fr', 'fr_FR'),
          'de': ('de', 'de_DE'), 'ru': ('ru', 'ru_RU'), 'ja': ('ja', 'ja_JP'), 'ko': ('ko', 'ko_KR'),
-         'th': ('th', 'th_TH'), 'zh': ('zh-Hant', 'zh_TW')}
+         'th': ('th', 'th_TH'), 'zh': ('zh-Hant', 'zh_TW'), 'tr': ('tr', 'tr_TR')}
 SEO = re.compile(r'(<!-- seo: made by tools/site_pages.py -->\n).*?(<!-- /seo -->)', re.S)
 
 

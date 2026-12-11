@@ -12,7 +12,7 @@
 <p align="center">
   <a href="https://github.com/mrtinotano/Exilewright/releases/latest"><img src="https://img.shields.io/github/v/release/mrtinotano/Exilewright?style=flat-square&label=version&color=d8b46a" alt="最新バージョン"></a>
   <img src="https://img.shields.io/badge/platform-Windows%20%7C%20macOS-4a4a4a?style=flat-square" alt="Windows と macOS">
-  <img src="https://img.shields.io/badge/languages-10-4a4a4a?style=flat-square" alt="10 言語">
+  <img src="https://img.shields.io/badge/languages-11-4a4a4a?style=flat-square" alt="11 言語">
   <a href="../LICENSE"><img src="https://img.shields.io/github/license/mrtinotano/Exilewright?style=flat-square&color=4a4a4a" alt="MIT ライセンス"></a>
   <a href="https://ko-fi.com/adriamartin"><img src="https://img.shields.io/badge/Ko--fi-support%20the%20project-FF5E5B?style=flat-square&logo=ko-fi&logoColor=white" alt="Ko-fi で支援"></a>
 </p>
@@ -27,7 +27,8 @@
   <b>日本語</b> ·
   <a href="README.ko.md">한국어</a> ·
   <a href="README.th.md">ไทย</a> ·
-  <a href="README.zh.md">繁體中文</a>
+  <a href="README.zh.md">繁體中文</a> ·
+  <a href="README.tr.md">Türkçe</a>
 </p>
 
 <p align="center">
@@ -46,8 +47,8 @@
 - **最適化する：** パッシブポイントの割り振り、サポートの選択、狙ったステータスの装備探しをトレードサイトで行えます。
 - **3D で試す：** ゲームのモンスター相手にビルドを戦わせるシミュレーター。スキルエフェクトもゲームそのものです。
 - **プレイ中のツール：** 装備の比較と価格チェックをゲーム上で行え、アイテムフィルターも作成できます。
-- **ゲームの 10 言語に対応：** English、Español、Português、Français、Deutsch、Русский、日本語、한국어、ไทย、
-  繁體中文。用語もゲームのものを使っています。
+- **ゲームの 11 言語に対応：** English、Español、Português、Français、Deutsch、Русский、日本語、한국어、ไทย、
+  繁體中文、Türkçe。用語もゲームのものを使っています。
 - **プライベート：** アカウント不要、テレメトリーなし。ビルドはお使いのコンピューターから出ません。
 
 すべての数値はゲームのデータに基づいています（`poe2_data/README.md` を参照）。
@@ -330,7 +331,7 @@ python -I uniques.py
 python images.py "C:/Program Files (x86)/Steam/steamapps/common/Path of Exile 2"   # needs Pillow
 python -I pob2.py
 ```
-- すべてゲーム自身のテーブルから、10 言語で取得します：レベルごとのステータス付きジェム、アイテム、ユニーク、
+- すべてゲーム自身のテーブルから、11 言語で取得します：レベルごとのステータス付きジェム、アイテム、ユニーク、
   パッシブツリー、シミュレーターのモンスター。
 - `available.py` は最後に自己チェックを行い、パッチで必要な列の名前が変わると失敗します。
 - `pob2.py` は、テーブルに書かれていない 2 つの情報を Path of Building 2 から読み取ります：各サポートのステータスが計算に与える影響

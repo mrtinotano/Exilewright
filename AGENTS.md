@@ -41,7 +41,7 @@ npm for the app) served by one Python file, `serve.py`, from `app/`. Read `READM
 - **Eleven languages.** Every new piece of UI text is written in English in the code and added, translated, to all ten
   files in `app/i18n/` (pt, es, fr, de, ru, ja, ko, th, zh, tr), using the game's own terms in each language. Game names
   (items, gems, passives) come translated from the data (`name_<lang>`), never from `i18n/`.
-  The README and the website are in ten of them (not Turkish yet): a change to `README.md` goes into every
+  The README and the website are in the same eleven languages: a change to `README.md` goes into every
   `readme/README.<lang>.md`, and new website text into every `site/i18n/<lang>.json`.
 - **Generated files are not edited by hand.** Change the script in `poe2_data/_tool/` and regenerate.
 - **One key press, one action.** The app never reads the game's memory or screen and never sends input on its own,

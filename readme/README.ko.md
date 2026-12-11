@@ -12,7 +12,7 @@
 <p align="center">
   <a href="https://github.com/mrtinotano/Exilewright/releases/latest"><img src="https://img.shields.io/github/v/release/mrtinotano/Exilewright?style=flat-square&label=version&color=d8b46a" alt="최신 버전"></a>
   <img src="https://img.shields.io/badge/platform-Windows%20%7C%20macOS-4a4a4a?style=flat-square" alt="Windows 및 macOS">
-  <img src="https://img.shields.io/badge/languages-10-4a4a4a?style=flat-square" alt="10개 언어">
+  <img src="https://img.shields.io/badge/languages-11-4a4a4a?style=flat-square" alt="11개 언어">
   <a href="../LICENSE"><img src="https://img.shields.io/github/license/mrtinotano/Exilewright?style=flat-square&color=4a4a4a" alt="MIT 라이선스"></a>
   <a href="https://ko-fi.com/adriamartin"><img src="https://img.shields.io/badge/Ko--fi-support%20the%20project-FF5E5B?style=flat-square&logo=ko-fi&logoColor=white" alt="Ko-fi에서 후원하기"></a>
 </p>
@@ -27,7 +27,8 @@
   <a href="README.ja.md">日本語</a> ·
   <b>한국어</b> ·
   <a href="README.th.md">ไทย</a> ·
-  <a href="README.zh.md">繁體中文</a>
+  <a href="README.zh.md">繁體中文</a> ·
+  <a href="README.tr.md">Türkçe</a>
 </p>
 
 <p align="center">
@@ -46,8 +47,8 @@
 - **최적화:** 패시브 포인트 배분, 보조 젬 선택, 원하는 능력치에 맞는 장비 검색을 거래 사이트에서 해 줍니다.
 - **3D로 시험:** 게임 속 몬스터를 상대로 빌드를 시험하는 시뮬레이터로, 게임 고유의 스킬 효과를 그대로 사용합니다.
 - **플레이 도구:** 게임 위에 띄우는 장비 비교와 시세 확인, 그리고 아이템 필터 제작기.
-- **게임의 10개 언어 지원:** English, Español, Português, Français, Deutsch, Русский, 日本語, 한국어, ไทย,
-  繁體中文를 게임 고유 용어로 지원합니다.
+- **게임의 11개 언어 지원:** English, Español, Português, Français, Deutsch, Русский, 日本語, 한국어, ไทย, 繁體中文,
+  Türkçe를 게임 고유 용어로 지원합니다.
 - **개인정보 보호:** 계정도 텔레메트리도 없으며, 빌드는 내 컴퓨터에만 보관됩니다.
 
 모든 수치는 게임 자체 데이터에서 가져옵니다(`poe2_data/README.md` 참고).
@@ -335,7 +336,7 @@ python -I uniques.py
 python images.py "C:/Program Files (x86)/Steam/steamapps/common/Path of Exile 2"   # needs Pillow
 python -I pob2.py
 ```
-- 모든 것은 게임 자체 테이블에서 10개 언어로 가져옵니다: 레벨별 능력치가 있는 젬, 아이템, 고유 아이템,
+- 모든 것은 게임 자체 테이블에서 11개 언어로 가져옵니다: 레벨별 능력치가 있는 젬, 아이템, 고유 아이템,
   패시브 트리, 시뮬레이터의 몬스터.
 - `available.py`는 패치로 필요한 열의 이름이 바뀌면 실패하는 자체 점검으로 끝납니다.
 - `pob2.py`는 테이블에 없는 두 가지를 Path of Building 2에서 읽어 옵니다: 각 보조 젬의 능력치가 계산에
