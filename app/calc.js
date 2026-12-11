@@ -134,7 +134,7 @@ const AURA_GRANTS = { ...Object.fromEntries(['fire', 'cold', 'lightning', 'chaos
 // and what the buff of a persistent skill grants you (most from its quality: "Buff grants 20% increased Fire damage"),
 // as the stats of yours they are; Alchemist's Boon's and Charge Regulation's stay theirs (SPEED_WHILE, skill(): their condition)
 const BUFF_GRANTS = { 'herald_of_ash_fire_damage_+%': 'fire_damage_+%', 'skill_grants_%_of_physical_hit_damage_you_deal_causes_additional_blood_loss': '%_of_physical_hit_damage_you_deal_causes_additional_blood_loss',
-  'skill_grants_leech_%_blood_loss_of_target_on_kill': 'leech_%_blood_loss_of_target_on_kill', 'skill_grants_leech_life_equal_to_%_blood_loss_consumed': 'leech_life_equal_to_%_blood_loss_consumed',   // Blood of the Arena 'herald_of_ice_cold_damage_+%': 'cold_damage_+%', 'herald_of_thunder_lightning_damage_+%': 'lightning_damage_+%',
+  'skill_grants_leech_%_blood_loss_of_target_on_kill': 'leech_%_blood_loss_of_target_on_kill', 'skill_grants_leech_life_equal_to_%_blood_loss_consumed': 'leech_life_equal_to_%_blood_loss_consumed', 'herald_of_ice_cold_damage_+%': 'cold_damage_+%', 'herald_of_thunder_lightning_damage_+%': 'lightning_damage_+%',   // Blood of the Arena
   'herald_of_blood_global_physical_damage_granted_+%': 'physical_damage_+%', 'mana_remnants_global_mana_regeneration_rate_granted_+%': 'mana_regeneration_rate_+%',
   'time_of_need_global_life_regeneration_rate_granted_+%': 'life_regeneration_rate_+%', 'magma_barrier_maximum_block_chance_granted_%': 'additional_maximum_block_%',
   'cast_on_crit_global_critical_hit_chance_granted_+%': 'critical_strike_chance_+%', 'cast_on_dodge_dodge_roll_distance_granted_+': 'dodge_roll_base_travel_distance',
