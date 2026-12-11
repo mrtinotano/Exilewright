@@ -2052,6 +2052,33 @@
  },
  {
   "stats": [
+   "support_vampiric_strikes_empower_after_x_ms"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1000"
+    ],
+    "t": "Las habilidades asistidas se [VampiricBoost|fortalecen vampíricamente]\\nuna vez cada {0} segundo",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Las habilidades asistidas se [VampiricBoost|fortalecen vampíricamente]\\nuna vez cada {0} segundos",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   }
+  ]
+ },
+ {
+  "stats": [
    "number_of_branching_fissures"
   ],
   "rows": [
@@ -13191,6 +13218,30 @@
  },
  {
   "stats": [
+   "support_physical_damage_taken_while_bleeding_+%"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "Los objetivos reciben el daño [Physical|físico] aumentado un {0}% mientras tengan [Bleeding|sangrado] de las habilidades asistidas",
+    "h": []
+   },
+   {
+    "c": [
+     "#|-1"
+    ],
+    "t": "Los objetivos reciben el daño [Physical|físico] reducido un {0}% mientras tengan [Bleeding|sangrado] de las habilidades asistidas",
+    "h": [
+     "negate",
+     "1"
+    ]
+   }
+  ]
+ },
+ {
+  "stats": [
    "support_pierce_damage_+%_final_per_pierced_target"
   ],
   "rows": [
@@ -14551,6 +14602,58 @@
  },
  {
   "stats": [
+   "support_trigger_buried_blade_on_hit_%",
+   "support_trigger_buried_blade_on_hit_base_minimum_interval_ms"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|99",
+     "1000"
+    ],
+    "t": "Las habilidades asistidas tienen un {0}% de probabilidad de [Trigger|activar] Filo enterrado al [Hit|impactar], con un máximo de una vez por segundo",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "2"
+    ]
+   },
+   {
+    "c": [
+     "1|99",
+     "#"
+    ],
+    "t": "Las habilidades asistidas tienen un {0}% de probabilidad de [Trigger|activar] Filo enterrado al [Hit|impactar], con un máximo de una vez cada {1} segundos",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "2"
+    ]
+   },
+   {
+    "c": [
+     "100|#",
+     "1000"
+    ],
+    "t": "Las habilidades asistidas [Trigger|activan] Filo enterrado al [Hit|impactar], con un máximo de una vez por segundo",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "2"
+    ]
+   },
+   {
+    "c": [
+     "100|#",
+     "#"
+    ],
+    "t": "Las habilidades asistidas [Trigger|activan] Filo enterrado al [Hit|impactar], con un máximo de una vez cada {1} segundos",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "2"
+    ]
+   }
+  ]
+ },
+ {
+  "stats": [
    "support_trusty_companion_minion_life_+%_final"
   ],
   "rows": [
@@ -15900,6 +16003,30 @@
  },
  {
   "stats": [
+   "active_skill_projectile_count_+%_final_while_dual_wielding"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "Dispara un {0}% más de [Projectile|proyectiles] mientras uses [DualWield|doble empuñadura], distribuidos entre tus armas",
+    "h": []
+   },
+   {
+    "c": [
+     "#|-1"
+    ],
+    "t": "Dispara un {0}% menos de [Projectile|proyectiles] mientras uses [DualWield|doble empuñadura], distribuidos entre tus armas",
+    "h": [
+     "negate",
+     "1"
+    ]
+   }
+  ]
+ },
+ {
+  "stats": [
    "sunder_wave_radius_+_per_step"
   ],
   "rows": [
@@ -16927,6 +17054,28 @@
  },
  {
   "stats": [
+   "active_skill_base_all_damage_%_to_gain_as_chaos_vs_engulfed_enemies"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#",
+     "table_only"
+    ],
+    "t": "Daño [Gain|ganado] como [Chaos|caos] vs. [EngulfedInDarkness|Envuelto]@{0}%",
+    "h": []
+   },
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "[Gain|Gana] el {0}% del daño como daño de [Chaos|caos] contra los objetivos que\\nestán [EngulfedInDarkness|envueltos en la oscuridad]",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
    "active_skill_base_all_damage_%_to_gain_as_cold"
   ],
   "rows": [
@@ -17060,6 +17209,49 @@
      "#|-1"
     ],
     "t": "[Consume|Consume] el [Freeze|congelamiento] de los enemigos para infligir un {0}% menos de daño",
+    "h": [
+     "negate",
+     "1"
+    ]
+   }
+  ]
+ },
+ {
+  "stats": [
+   "active_skill_consume_wind_blade_with_magnitude_+%_final_on_hit"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#",
+     "table_only"
+    ],
+    "t": "Los [WindBlades|filos de viento] se activan como si hubieran almacenado más daño@{0}%",
+    "h": []
+   },
+   {
+    "c": [
+     "#|1",
+     "table_only"
+    ],
+    "t": "Los [WindBlades|filos de viento] se activan como si hubieran almacenado menos daño@{0}%",
+    "h": [
+     "negate",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "Los [Hit|impactos] activan inmediatamente los [WindBlades|filos de viento] en los objetivos, como si hubieran almacenado un {0}% más de daño",
+    "h": []
+   },
+   {
+    "c": [
+     "#|-1"
+    ],
+    "t": "Los [Hit|impactos] activan inmediatamente los [WindBlades|filos de viento] en los objetivos, como si hubieran acumulado un {0}% menos de daño",
     "h": [
      "negate",
      "1"
@@ -18513,6 +18705,20 @@
  },
  {
   "stats": [
+   "base_cooldown_count"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "{0:+d} usos del enfriamiento",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
    "base_damage_taken_+%"
   ],
   "rows": [
@@ -19758,6 +19964,101 @@
      "1|#"
     ],
     "t": "{0}% de probabilidad de una onda expansiva adicional",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
+   "display_attack_X_hits_with_both_weapons_while_dual_wielding"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1"
+    ],
+    "t": "El primer [Attack|ataque] [Hit|impacta] de forma independiente\\ncon ambas armas cuando usas [DualWield|doble empuñadura]",
+    "h": []
+   },
+   {
+    "c": [
+     "2"
+    ],
+    "t": "El segundo [Attack|ataque] [Hit|impacta] de forma independiente\\ncon ambas armas cuando usas [DualWield|doble empuñadura]",
+    "h": []
+   },
+   {
+    "c": [
+     "3"
+    ],
+    "t": "El tercer [Attack|ataque] [Hit|impacta] de forma independiente\\ncon ambas armas cuando usas [DualWield|doble empuñadura]",
+    "h": []
+   },
+   {
+    "c": [
+     "4"
+    ],
+    "t": "El cuarto [Attack|ataque] [Hit|impacta] de forma independiente\\ncon ambas armas cuando usas [DualWield|doble empuñadura]",
+    "h": []
+   },
+   {
+    "c": [
+     "5"
+    ],
+    "t": "El quinto [Attack|ataque] [Hit|impacta] de forma independiente\\ncon ambas armas cuando usas [DualWield|doble empuñadura]",
+    "h": []
+   },
+   {
+    "c": [
+     "6"
+    ],
+    "t": "El sexto [Attack|ataque] [Hit|impacta] de forma independiente\\ncon ambas armas cuando usas [DualWield|doble empuñadura]",
+    "h": []
+   },
+   {
+    "c": [
+     "23"
+    ],
+    "t": "El segundo y tercer [Attack|ataque] [Hit|impactan] de forma independiente\\ncon ambas armas cuando usas [DualWield|doble empuñadura]",
+    "h": []
+   },
+   {
+    "c": [
+     "23"
+    ],
+    "t": "El segundo y tercer [Attack|ataque] [Hit|impactan] de forma independiente\\ncon ambas armas cuando usas [DualWield|doble empuñadura]",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
+   "display_hits_X_additional_times_while_dual_wielding",
+   "display_additional_dual_wield_hits_use_off_hand"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1",
+     "0"
+    ],
+    "t": "Ejecuta un [Hit|impacto] adicional con la mano principal mientras uses [DualWield|doble empuñadura]",
+    "h": []
+   },
+   {
+    "c": [
+     "1",
+     "1"
+    ],
+    "t": "Ejecuta un [Hit|impacto] adicional con la mano secundaria mientras uses [DualWield|doble empuñadura]",
+    "h": []
+   },
+   {
+    "c": [
+     "2|#",
+     "0"
+    ],
+    "t": "Ejecuta {0} [Hit|impactos] adicionales mientras uses [DualWield|doble empuñadura]",
     "h": []
    }
   ]
@@ -21949,6 +22250,78 @@
  },
  {
   "stats": [
+   "number_of_additional_chains_to_add_after_hitting_the_first_poisoned_target"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#",
+     "table_only"
+    ],
+    "t": "Se [Chain|encadena] después de [Poison|envenenar] con un [Hit|impacto]@{0:+d}",
+    "h": []
+   },
+   {
+    "c": [
+     "1"
+    ],
+    "t": "Se [Chain|encadena] {0:+d} vez después de [Hit|impactar] a un objetivo [Poison|envenenado]",
+    "h": []
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Se [Chain|encadena] {0:+d} veces después de [Hit|impactar] a un objetivo [Poison|envenenado]",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
+   "number_of_additional_chains_when_ambushing"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#",
+     "table_only"
+    ],
+    "t": "[Chain|Encadenamientos] cuando [Ambushing|embosca]@{0:+d}",
+    "h": []
+   },
+   {
+    "c": [
+     "1"
+    ],
+    "t": "Se [Chain|encadena] {0:+d} vez cuando [Ambushing|embosca]",
+    "h": []
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Se [Chain|encadena] {0:+d} veces cuando [Ambushing|embosca]",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
+   "number_of_additional_poison_stacks_while_dual_wielding"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Los objetivos pueden estar afectados por {0:+d} de tus [Poison|venenos] a la vez mientras uses [DualWield|doble empuñadura]",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
    "number_of_marks_allowed_per_type"
   ],
   "rows": [
@@ -22843,6 +23216,30 @@
  },
  {
   "stats": [
+   "skill_reset_a_cooldown_charge_only_from_empty_on_kill_with_any_skill",
+   "skill_cannot_reset_cooldown_charges_when_above_X_level"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#",
+     "0"
+    ],
+    "t": "Matar a un enemigo reinicia el enfriamiento de esta habilidad si\\nno tiene ningún uso disponible",
+    "h": []
+   },
+   {
+    "c": [
+     "#",
+     "#"
+    ],
+    "t": "Matar a un enemigo reinicia el enfriamiento de esta habilidad si\\nno tiene usos disponibles y estás en el nivel {1} o inferior",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
    "skill_shade_base_maximum_life"
   ],
   "rows": [
@@ -23074,6 +23471,51 @@
      "milliseconds_to_seconds",
      "2"
     ]
+   }
+  ]
+ },
+ {
+  "stats": [
+   "sword_dash_consume_%_of_blood_loss",
+   "sword_dash_%_consumed_blood_loss_to_deal_as_life_loss",
+   "sword_dash_blood_loss_percent_of_max_life_consumed_to_apply_1_sec_life_loss"
+  ],
+  "rows": [
+   {
+    "c": [
+     "100",
+     "100",
+     "#"
+    ],
+    "t": "Consume la [BloodLoss|pérdida de sangre] del objetivo para que [LifeLoss|pierda] esa misma cantidad de vida a una velocidad de {2}% de la vida máxima por segundo",
+    "h": []
+   },
+   {
+    "c": [
+     "100",
+     "#",
+     "#"
+    ],
+    "t": "Consume la [BloodLoss|pérdida de sangre] del objetivo para que [LifeLoss|pierda] una cantidad de vida equivalente al {1}% de la [BloodLoss|pérdida de sangre] consumida a una velocidad de {2}% de la vida máxima por segundo",
+    "h": []
+   },
+   {
+    "c": [
+     "#",
+     "100",
+     "#"
+    ],
+    "t": "Consume el {0}% de la [BloodLoss|pérdida de sangre] del objetivo para que [LifeLoss|pierda] esa misma cantidad de vida a una velocidad de {2}% de la vida máxima por segundo",
+    "h": []
+   },
+   {
+    "c": [
+     "#",
+     "#",
+     "#"
+    ],
+    "t": "Consume el {0}% de la [BloodLoss|pérdida de sangre] del objetivo para que [LifeLoss|pierda] una cantidad de vida equivalente al {1}% de la [BloodLoss|pérdida de sangre] consumida a una velocidad de {2}% de la vida máxima por segundo",
+    "h": []
    }
   ]
  },
@@ -23437,6 +23879,43 @@
      "#"
     ],
     "t": "Genera {0} [VerisiumInfusion|infusiones de verisium]",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
+   "viper_strike_on_first_hit_from_stealth_empower_the_next_X_melee_attacks_to_trigger_poison_nova"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#",
+     "table_only"
+    ],
+    "t": "[Attack|ataques] [Melee|cuerpo a cuerpo] [Empowered|potenciados]@{0}",
+    "h": []
+   },
+   {
+    "c": [
+     "#",
+     "gem_quality"
+    ],
+    "t": "[Empowered|Potencia] {0:+d} [Attack|ataques] [Melee|cuerpo a cuerpo]",
+    "h": []
+   },
+   {
+    "c": [
+     "1"
+    ],
+    "t": "[Ambushing|Emboscar] a un enemigo [Empowered|potencia] tu siguiente [Attack|ataque] [Melee|cuerpo a cuerpo] para que [Trigger|active] Estallido virulento al [Hit|impactar]",
+    "h": []
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "[Ambushing|Emboscar] a un enemigo [Empowered|potencia] tus {0} [Attack|ataques] [Melee|cuerpo a cuerpo] siguientes para que [Trigger|activen] Estallido virulento al [Hit|impactar]",
     "h": []
    }
   ]
@@ -23835,6 +24314,44 @@
     ],
     "t": "Los golpes optimizados toman como objetivo a {0} enemigos adicionales",
     "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
+   "warcry_intimidate_for_ms"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#",
+     "table_only"
+    ],
+    "t": "Duración de la [Intimidate|intimidación]@{0} s",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "1000"
+    ],
+    "t": "[Intimidate|Intimida] a los enemigos durante {0} segundo",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "[Intimidate|Intimida] a los enemigos durante {0} segundos",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
    }
   ]
  },
@@ -38843,6 +39360,23 @@
      "1|#"
     ],
     "t": "Inflige {0} de daño de [Chaos|caos] por segundo",
+    "h": [
+     "per_minute_to_per_second",
+     "1"
+    ]
+   }
+  ]
+ },
+ {
+  "stats": [
+   "base_chaos_damage_to_deal_per_minute_if_target_has_decay"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "Inflige {0:+} de daño de [Chaos|caos] por segundo si el objetivo tiene decaimiento",
     "h": [
      "per_minute_to_per_second",
      "1"
@@ -60305,6 +60839,20 @@
  },
  {
   "stats": [
+   "active_skill_base_number_of_rapid_fire_repeats"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Se repite {0} veces",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
    "active_skill_life_gained_on_cull"
   ],
   "rows": [
@@ -61793,6 +62341,28 @@
      "milliseconds_to_seconds_2dp_if_required",
      "1"
     ]
+   }
+  ]
+ },
+ {
+  "stats": [
+   "apply_ruptured_bleeding_as_%_of_physical_damage_dealt"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#",
+     "table_only"
+    ],
+    "t": "[Bleeding|Sangrado] [Rupture|agudizado] por el daño [Physical|físico]@{0}%",
+    "h": []
+   },
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "Si [Hit|impactas] a un objetivo con [Bleeding|sangrado], el [Bleeding|sangrado] se [Rupture|agudiza] en un valor equivalente al {0}% del daño [Physical|físico] infligido por el [Hit|impacto]",
+    "h": []
    }
   ]
  },
@@ -124237,6 +124807,264 @@
    }
   ],
   "skill": [
+   "Bloodied Blade"
+  ]
+ },
+ {
+  "stats": [
+   "active_skill_base_area_of_effect_radius"
+  ],
+  "rows": [
+   {
+    "c": [
+     "10"
+    ],
+    "t": "El radio de la explosión es de {0} metro",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "El radio de la explosión es de {0} metros",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Bloodied Blade"
+  ]
+ },
+ {
+  "stats": [
+   "active_skill_base_area_of_effect_radius"
+  ],
+  "rows": [
+   {
+    "c": [
+     "10"
+    ],
+    "t": "El radio de los discos es de {0} metro",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "El radio de los discos es de {0} metros",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Sand Scour"
+  ]
+ },
+ {
+  "stats": [
+   "base_skill_effect_duration"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1000"
+    ],
+    "t": "La duración de los discos es de {0} segundo",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "La duración de los discos es de {0} segundos",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Sand Scour"
+  ]
+ },
+ {
+  "stats": [
+   "sand_disk_final_area_of_effect_+%_final"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "Los discos ganan hasta un {0}% más de área de\\nefecto a lo largo de su duración base",
+    "h": []
+   },
+   {
+    "c": [
+     "#|-1"
+    ],
+    "t": "Los discos pierden hasta un {0}% de\\nárea de efecto a lo largo de su duración base",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Sand Scour"
+  ]
+ },
+ {
+  "stats": [
+   "active_skill_base_area_of_effect_radius"
+  ],
+  "rows": [
+   {
+    "c": [
+     "10"
+    ],
+    "t": "El radio de las cuchillas es de {0} metro",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "El radio de las cuchillas es de {0} metros",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Sand Scour"
+  ]
+ },
+ {
+  "stats": [
+   "active_skill_base_area_of_effect_radius"
+  ],
+  "rows": [
+   {
+    "c": [
+     "10"
+    ],
+    "t": "El radio de los discos es de {0} metro",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "El radio de los discos es de {0} metros",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Sand Scour"
+  ]
+ },
+ {
+  "stats": [
+   "base_skill_effect_duration"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1000"
+    ],
+    "t": "La duración de los discos es de {0} segundo",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "La duración de los discos es de {0} segundos",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Sand Scour"
+  ]
+ },
+ {
+  "stats": [
+   "sand_disk_final_area_of_effect_+%_final"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "Los discos ganan hasta un {0}% más de área de efecto a lo largo de su duración base",
+    "h": []
+   },
+   {
+    "c": [
+     "#|-1"
+    ],
+    "t": "Los discos pierden hasta un {0}% de área de efecto a lo largo de su duración base",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Sand Scour"
+  ]
+ },
+ {
+  "stats": [
+   "active_skill_base_area_of_effect_radius"
+  ],
+  "rows": [
+   {
+    "c": [
+     "10"
+    ],
+    "t": "El radio de la explosión es de {0} metro",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "El radio de la explosión es de {0} metros",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
    "Chaotic Surge"
   ]
  },
@@ -124591,6 +125419,23 @@
  },
  {
   "stats": [
+   "skill_specific_stat_description_mode"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "No puede aplicar [Poison|veneno] de ninguna otra forma",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Cobra Lash"
+  ]
+ },
+ {
+  "stats": [
    "skill_combat_frenzy_x_ms_cooldown"
   ],
   "rows": [
@@ -124696,6 +125541,168 @@
   ],
   "skill": [
    "Concussive Runes"
+  ]
+ },
+ {
+  "stats": [
+   "active_skill_base_area_of_effect_radius"
+  ],
+  "rows": [
+   {
+    "c": [
+     "10"
+    ],
+    "t": "El radio de la onda expansiva es de {0} metro",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "El radio de la onda expansiva es de {0} metros",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Concussive Trap"
+  ]
+ },
+ {
+  "stats": [
+   "skill_specific_stat_description_mode"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "[Consume|Consumes] [Freeze] on [Hit] to cause an icy blast\\n[Consume|Consumes] [Ignite] on [Hit] to create a burst of embers",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Concussive Trap"
+  ]
+ },
+ {
+  "stats": [
+   "concussive_trap_gas_cloud_total_%_expansion"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#",
+     "table_only"
+    ],
+    "t": "Área de efecto otorgada a las nubes de gas@{0}%",
+    "h": []
+   },
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "Las nubes de gas del área ganan un {0}% más de área de efecto",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Concussive Trap"
+  ]
+ },
+ {
+  "stats": [
+   "active_skill_base_area_of_effect_radius"
+  ],
+  "rows": [
+   {
+    "c": [
+     "10"
+    ],
+    "t": "El radio de la explosión es de {0} metro",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "El radio de la explosión es de {0} metros",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Concussive Trap"
+  ]
+ },
+ {
+  "stats": [
+   "active_skill_base_area_of_effect_radius"
+  ],
+  "rows": [
+   {
+    "c": [
+     "10"
+    ],
+    "t": "El radio del [IgnitedGround|suelo quemado] es de {0} metro",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "El radio del [IgnitedGround|suelo quemado] es de {0} metros",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Concussive Trap"
+  ]
+ },
+ {
+  "stats": [
+   "base_skill_effect_duration"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1000"
+    ],
+    "t": "La duración del [IgnitedGround|suelo quemado] es de {0} segundo",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "La duración del [IgnitedGround|suelo quemado] es de {0} segundos",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Concussive Trap"
   ]
  },
  {
@@ -126071,6 +127078,151 @@
  },
  {
   "stats": [
+   "active_skill_base_area_of_effect_radius"
+  ],
+  "rows": [
+   {
+    "c": [
+     "10"
+    ],
+    "t": "El radio del choque es de {0} metro",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "El radio del choque es de {0} metros",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Crushing Earth"
+  ]
+ },
+ {
+  "stats": [
+   "crushing_earth_area_of_effect_+%_final_per_stage"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "{0}% más de área de efecto por cada [GainsStages|fase]",
+    "h": []
+   },
+   {
+    "c": [
+     "#|-1"
+    ],
+    "t": "{0}% menos de área de efecto por cada [GainsStages|fase]",
+    "h": [
+     "negate",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Crushing Earth"
+  ]
+ },
+ {
+  "stats": [
+   "crushing_earth_damage_+%_final_per_stage"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "Inflige un {0}% más de daño por cada [GainsStages|fase]",
+    "h": []
+   },
+   {
+    "c": [
+     "#|-1"
+    ],
+    "t": "Inflige un {0}% menos de daño por cada [GainsStages|fase]",
+    "h": [
+     "negate",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Crushing Earth"
+  ]
+ },
+ {
+  "stats": [
+   "crushing_earth_max_stages"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Fases máximas: {0}",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Crushing Earth"
+  ]
+ },
+ {
+  "stats": [
+   "crushing_earth_max_stages_per_additional_projectile"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Los modificadores de cantidad de [Projectile|proyectiles] se aplican a la cantidad máxima de [GainsStages|fases] en su lugar",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Crushing Earth"
+  ]
+ },
+ {
+  "stats": [
+   "crushing_earth_stun_buildup_+%_final_per_stage"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "{0}% más de acumulación de [Stun|aturdimiento] por cada [GainsStages|fase]",
+    "h": []
+   },
+   {
+    "c": [
+     "#|-1"
+    ],
+    "t": "{0}% menos de acumulación de [Stun|aturdimiento] por cada [GainsStages|fase]",
+    "h": [
+     "negate",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Crushing Earth"
+  ]
+ },
+ {
+  "stats": [
    "crushing_fear_area_of_effect_+%_final_per_power_of_culled_enemy"
   ],
   "rows": [
@@ -126864,6 +128016,342 @@
   ],
   "skill": [
    "Vaal Standard"
+  ]
+ },
+ {
+  "stats": [
+   "cyclone_empower_duration_ms"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1000",
+     "gem_quality"
+    ],
+    "t": "Las mejoras de sangre y arena duran {0} segundo adicional",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#",
+     "gem_quality"
+    ],
+    "t": "Las mejoras de sangre y arena duran {0} segundos adicionales",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "1000"
+    ],
+    "t": "Las mejoras de sangre y arena duran {0} segundo",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Las mejoras de sangre y arena duran {0} segundos",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Cyclone"
+  ]
+ },
+ {
+  "stats": [
+   "skill_specific_stat_description_mode"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "No te pueden [Knockback|empujar] mientras estés [Channelling|canalizando]",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Cyclone"
+  ]
+ },
+ {
+  "stats": [
+   "twister_gain_%_elemental_damage_of_corresponding_type"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#",
+     "table_only"
+    ],
+    "t": "[Gain|Ganancia] de daño de los ciclones elementales@{0}%",
+    "h": []
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Los ciclones elementales [Gain|ganan] el {0}% del daño como daño del [ElementalDamage|tipo] correspondiente",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Cyclone"
+  ]
+ },
+ {
+  "stats": [
+   "sand_disk_base_number_of_disks_to_create",
+   "cyclone_sand_coating_disk_frequency_ms"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1",
+     "1000"
+    ],
+    "t": "Envía {0} disco por segundo",
+    "h": []
+   },
+   {
+    "c": [
+     "1",
+     "#"
+    ],
+    "t": "Envía {0} disco cada {1} segundos",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "2"
+    ]
+   },
+   {
+    "c": [
+     "#",
+     "1000"
+    ],
+    "t": "Envía {0} discos por segundo",
+    "h": []
+   },
+   {
+    "c": [
+     "#",
+     "#"
+    ],
+    "t": "Envía {0} discos cada {1} segundos",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "2"
+    ]
+   }
+  ],
+  "skill": [
+   "Cyclone"
+  ]
+ },
+ {
+  "stats": [
+   "sand_disk_hit_frequency_ms"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#",
+     "table_only"
+    ],
+    "t": "Intervalo entre [Hit|impactos] de los discos@{0} s",
+    "h": [
+     "milliseconds_to_seconds_2dp",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "1000"
+    ],
+    "t": "Los discos [Hit|impactan] una vez por segundo",
+    "h": [
+     "milliseconds_to_seconds_2dp",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "Los discos [Hit|impactan] cada {0} segundos",
+    "h": [
+     "milliseconds_to_seconds_2dp",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Cyclone"
+  ]
+ },
+ {
+  "stats": [
+   "active_skill_base_area_of_effect_radius"
+  ],
+  "rows": [
+   {
+    "c": [
+     "10"
+    ],
+    "t": "El radio de los discos es de {0} metro",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "El radio de los discos es de {0} metros",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Cyclone"
+  ]
+ },
+ {
+  "stats": [
+   "base_skill_effect_duration"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1000"
+    ],
+    "t": "La duración de los discos es de {0} segundo",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "La duración de los discos es de {0} segundos",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Cyclone"
+  ]
+ },
+ {
+  "stats": [
+   "sand_disk_final_area_of_effect_+%_final"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "Los discos ganan hasta un {0}% más de área de efecto a lo largo de su duración base",
+    "h": []
+   },
+   {
+    "c": [
+     "#|-1"
+    ],
+    "t": "Los discos pierden hasta un {0}% de área de efecto a lo largo de su duración base",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Cyclone"
+  ]
+ },
+ {
+  "stats": [
+   "active_skill_base_area_of_effect_radius"
+  ],
+  "rows": [
+   {
+    "c": [
+     "10"
+    ],
+    "t": "El radio de la ola es de {0} metro",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "El radio de la ola es de {0} metros",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Cyclone"
+  ]
+ },
+ {
+  "stats": [
+   "blood_slash_number_of_waves",
+   "cyclone_blood_coating_wave_frequency_ms"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1",
+     "1000"
+    ],
+    "t": "Envía {0} ola por segundo en forma de espiral",
+    "h": []
+   },
+   {
+    "c": [
+     "1",
+     "#"
+    ],
+    "t": "Envía {0} ola cada {1} segundos en forma de espiral",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "2"
+    ]
+   },
+   {
+    "c": [
+     "#",
+     "1000"
+    ],
+    "t": "Envía {0} olas por segundo en espiral",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Cyclone"
   ]
  },
  {
@@ -127839,6 +129327,23 @@
   ],
   "skill": [
    "Earthquake"
+  ]
+ },
+ {
+  "stats": [
+   "skill_specific_stat_description_mode"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "[Trigger|Activa] Filo enterrado en la ubicación de final de la fisura",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Earthrend"
   ]
  },
  {
@@ -129090,6 +130595,151 @@
   "rows": [
    {
     "c": [
+     "10",
+     "gem_quality"
+    ],
+    "t": "{0:+d} metro al radio de la explosión",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#",
+     "gem_quality"
+    ],
+    "t": "{0:+d} metros al radio de la explosión",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "10"
+    ],
+    "t": "El radio de la explosión es de {0} metro",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "El radio de la explosión es de {0} metros",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Engage"
+  ]
+ },
+ {
+  "stats": [
+   "active_skill_base_area_of_effect_radius"
+  ],
+  "rows": [
+   {
+    "c": [
+     "10",
+     "gem_quality"
+    ],
+    "t": "{0:+d} metro al radio de la explosión",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#",
+     "gem_quality"
+    ],
+    "t": "{0:+d} metros al radio de la explosión",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "10"
+    ],
+    "t": "El radio de la explosión es de {0} metro",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "El radio de la explosión es de {0} metros",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Blade of Night"
+  ]
+ },
+ {
+  "stats": [
+   "base_skill_effect_duration"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#",
+     "gem_quality"
+    ],
+    "t": "{0:+d} segundos a la duración de Envuelto en la oscuridad",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "1000"
+    ],
+    "t": "La duración de Envuelto en la oscuridad es de {0} segundo",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "La duración de Envuelto en la oscuridad es de {0} segundos",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Blade of Night"
+  ]
+ },
+ {
+  "stats": [
+   "active_skill_base_area_of_effect_radius"
+  ],
+  "rows": [
+   {
+    "c": [
      "10"
     ],
     "t": "La longitud de la fisura es de {0} metro",
@@ -129544,6 +131194,30 @@
   ],
   "skill": [
    "Eternal Rage"
+  ]
+ },
+ {
+  "stats": [
+   "inflict_impale_X_times_on_hit"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1"
+    ],
+    "t": "No [Hit|impacta], pero [Impale|empala] a los objetivos como si los [Hit|impactara]",
+    "h": []
+   },
+   {
+    "c": [
+     "2|#"
+    ],
+    "t": "No [Hit|impacta], pero [Impale|empala] a los objetivos {0} veces como si los [Hit|impactara]",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Ethereal Knives"
   ]
  },
  {
@@ -130813,6 +132487,36 @@
   ],
   "skill": [
    "Ferocious Roar"
+  ]
+ },
+ {
+  "stats": [
+   "active_skill_base_area_of_effect_radius"
+  ],
+  "rows": [
+   {
+    "c": [
+     "10"
+    ],
+    "t": "El radio de la explosión es de {0} metro",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "El radio de la explosión es de {0} metros",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Fire Trap"
   ]
  },
  {
@@ -132536,6 +134240,87 @@
   ],
   "skill": [
    "Freezing Salvo"
+  ]
+ },
+ {
+  "stats": [
+   "active_skill_base_area_of_effect_radius"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#",
+     "gem_quality"
+    ],
+    "t": "{0:+d} metros al radio de la explosión",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "10"
+    ],
+    "t": "El radio de la explosión es de {0} metro",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "El radio de la explosión es de {0} metros",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Freezing Trap"
+  ]
+ },
+ {
+  "stats": [
+   "freezing_trap_number_of_secondary_explosions"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#",
+     "gem_quality"
+    ],
+    "t": "Crea {0:+d} explosiones pequeñas",
+    "h": []
+   },
+   {
+    "c": [
+     "#",
+     "table_only"
+    ],
+    "t": "Explosiones pequeñas@{0}",
+    "h": []
+   },
+   {
+    "c": [
+     "1"
+    ],
+    "t": "Crea {0} explosión pequeña",
+    "h": []
+   },
+   {
+    "c": [
+     "2|#"
+    ],
+    "t": "Crea {0} explosiones pequeñas",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Freezing Trap"
   ]
  },
  {
@@ -134700,6 +136485,96 @@
     "c": [
      "10"
     ],
+    "t": "La longitud del corte es de {0} metro",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "La longitud del corte es de {0} metros",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Haemorrhage"
+  ]
+ },
+ {
+  "stats": [
+   "active_skill_base_area_of_effect_radius"
+  ],
+  "rows": [
+   {
+    "c": [
+     "10"
+    ],
+    "t": "La longitud del corte es de {0} metro",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "La longitud del corte es de {0} metros",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Haemorrhage"
+  ]
+ },
+ {
+  "stats": [
+   "active_skill_base_area_of_effect_radius"
+  ],
+  "rows": [
+   {
+    "c": [
+     "10"
+    ],
+    "t": "El radio de la explosión es de {0} metro",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "El radio de la explosión es de {0} metros",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Haemorrhage"
+  ]
+ },
+ {
+  "stats": [
+   "active_skill_base_area_of_effect_radius"
+  ],
+  "rows": [
+   {
+    "c": [
+     "10"
+    ],
     "t": "El radio del choque es de {0} metro",
     "h": [
      "divide_by_ten_1dp_if_required",
@@ -136345,6 +138220,7 @@
   "skill": [
    "Fragments Of The Past",
    "Fragments Of The Past",
+   "Freezing Trap",
    "Ice-Tipped Arrows",
    "Escape Shot"
   ]
@@ -137468,6 +139344,63 @@
  },
  {
   "stats": [
+   "active_skill_base_area_of_effect_radius"
+  ],
+  "rows": [
+   {
+    "c": [
+     "10"
+    ],
+    "t": "El radio del grito de guerra es de {0} metro",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "El radio del grito de guerra es de {0} metros",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Intimidate"
+  ]
+ },
+ {
+  "stats": [
+   "skill_specific_stat_description_mode",
+   "insulting_cry_max_triggered_shockwaves_per_action"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#",
+     "1"
+    ],
+    "t": "Los [Attack|ataques] [Empowered|potenciados] [Trigger|activan] una onda expansiva en el primer enemigo [Hit|impactado]",
+    "h": []
+   },
+   {
+    "c": [
+     "#",
+     "#"
+    ],
+    "t": "Los [Attack|ataques] [Empowered|potenciados] [Trigger|activan] una onda expansiva en hasta los {1} primeros enemigos [Hit|impactados]",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Intimidate"
+  ]
+ },
+ {
+  "stats": [
    "base_remnant_duration_ms"
   ],
   "rows": [
@@ -137588,6 +139521,100 @@
   ],
   "skill": [
    "Into The Shadows"
+  ]
+ },
+ {
+  "stats": [
+   "skill_buff_grants_jagged_edge_melee_attack_minimum_added_physical_damage",
+   "skill_buff_grants_jagged_edge_melee_attack_maximum_added_physical_damage"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#",
+     "#",
+     "table_only"
+    ],
+    "t": "Daño [Physical|físico] [Melee|cuerpo a cuerpo] agregado por cada esquirla@{0} a {1}",
+    "h": []
+   },
+   {
+    "c": [
+     "#",
+     "#"
+    ],
+    "t": "Otorga de {0} a {1} de daño [Physical|físico] agregado a los\\n[Attack|ataques] [Melee|cuerpo a cuerpo] por cada esquirla",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Jagged Edge"
+  ]
+ },
+ {
+  "stats": [
+   "skill_buff_grants_jagged_edge_base_buff_duration_ms"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#",
+     "table_only"
+    ],
+    "t": "La duración de las esquirlas es de {0} segundo",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "1000"
+    ],
+    "t": "La duración de las esquirlas es de {0} segundo",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "La duración de las esquirlas es de {0} segundos",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Jagged Edge"
+  ]
+ },
+ {
+  "stats": [
+   "skill_buff_grants_maximum_jagged_edges_+"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#",
+     "table_only"
+    ],
+    "t": "Máximo de esquirlas@{0}",
+    "h": []
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Máximo de esquirlas: {0}",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Jagged Edge"
   ]
  },
  {
@@ -139757,6 +141784,203 @@
  },
  {
   "stats": [
+   "anvil_hit_limit"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#",
+     "gem_quality"
+    ],
+    "t": "El yunque se destruye después de {0:+d} [Hit|impactos]",
+    "h": []
+   },
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "El yunque se destruye después de {0} [Hit|impactos]",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Molten Forge"
+  ]
+ },
+ {
+  "stats": [
+   "active_skill_base_area_of_effect_radius"
+  ],
+  "rows": [
+   {
+    "c": [
+     "10"
+    ],
+    "t": "El radio de la onda expansiva es de {0} metro",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "El radio de la onda expansiva es de {0} metros",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Molten Forge"
+  ]
+ },
+ {
+  "stats": [
+   "anvil_area_of_effect_+%_final_per_1_unit_of_knockback"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "{0}% más de área de efecto por cada 0.1 metros de\\ndistancia del [Knockback|empujón] que habría provocado el impacto activador",
+    "h": []
+   },
+   {
+    "c": [
+     "#|-1"
+    ],
+    "t": "{0}% menos de área de efecto por cada 0.1 metros de\\ndistancia del [Knockback|empujón] que habría provocado el impacto activador",
+    "h": [
+     "negate",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Molten Forge"
+  ]
+ },
+ {
+  "stats": [
+   "anvil_shockwave_cooldown_ms"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1000"
+    ],
+    "t": "La onda expansiva se puede activar una vez por segundo",
+    "h": []
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "La onda expansiva se puede activar una vez cada {0} segundos",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Molten Forge"
+  ]
+ },
+ {
+  "stats": [
+   "anvil_physical_damage_%_as_fire_if_ignited"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Gana el {0}% del daño [Physical|físico] como daño de [Fire|fuego] [Gain|extra] mientras el yunque esté [Ignite|quemado]",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Molten Forge"
+  ]
+ },
+ {
+  "stats": [
+   "active_skill_base_area_of_effect_radius"
+  ],
+  "rows": [
+   {
+    "c": [
+     "10"
+    ],
+    "t": "El radio del choque es de {0} metro",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "El radio del choque es de {0} metros",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Molten Forge"
+  ]
+ },
+ {
+  "stats": [
+   "skill_unscalable_fall_time_ms"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#",
+     "table_only"
+    ],
+    "t": "Demora de caída del yunque@{0} s",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "1000"
+    ],
+    "t": "La demora de la caída del yunque es de {0} segundo",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "La demora de la caída del yunque es de {0} segundos",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Molten Forge"
+  ]
+ },
+ {
+  "stats": [
    "active_skill_base_area_of_effect_radius"
   ],
   "rows": [
@@ -140846,6 +143070,374 @@
  },
  {
   "stats": [
+   "surpassing_chance_%_to_gain_x_scrap_part_remnants_on_grenade_or_trap_detonation"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#",
+     "table_only"
+    ],
+    "t": "[Surpassing|Probabilidad sobrepasante] de generar un [Remnant|remanente] de chatarra@{0}%",
+    "h": []
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "{0}% de [Surpassing|probabilidad sobrepasante] de generar un [Remnant|remanente] de chatarra cuando detona una de tus [Grenade|granadas] o [Trap|trampas]",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Scrap Collector"
+  ]
+ },
+ {
+  "stats": [
+   "base_remnant_duration_ms"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1000"
+    ],
+    "t": "Los [Remnant|remanentes] de chatarra duran {0} segundo",
+    "h": [
+     "milliseconds_to_seconds_0dp",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Los [Remnant|remanentes] de chatarra duran {0} segundos",
+    "h": [
+     "milliseconds_to_seconds_0dp",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Scrap Collector"
+  ]
+ },
+ {
+  "stats": [
+   "x_scrap_parts_become_1_ordnance"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Ganas un [Ordnance|perdigón] después de recolectar {0} piezas de chatarra",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Scrap Collector"
+  ]
+ },
+ {
+  "stats": [
+   "skill_buff_grants_maximum_ordnance_+"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "{0:+d} al máximo de [Ordnance|perdigones]",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Scrap Collector"
+  ]
+ },
+ {
+  "stats": [
+   "active_skill_base_area_of_effect_radius"
+  ],
+  "rows": [
+   {
+    "c": [
+     "10"
+    ],
+    "t": "La longitud de los taladros es de {0} metro",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "La longitud de los taladros es de {0} metros",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Perforate"
+  ]
+ },
+ {
+  "stats": [
+   "perforate_area_of_effect_+%_final_with_two_handed_weapon"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "{0}% más de área de efecto con [Two-Handed|armas a dos manos]",
+    "h": []
+   },
+   {
+    "c": [
+     "#|-1"
+    ],
+    "t": "{0}% menos de área de efecto con [Two-Handed|armas a dos manos]",
+    "h": [
+     "negate",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Perforate"
+  ]
+ },
+ {
+  "stats": [
+   "perforate_drill_hit_frequency_ms"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#",
+     "table_only"
+    ],
+    "t": "Intervalo entre [Hit|impactos] de los taladros@{0} s",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "1000"
+    ],
+    "t": "El taladro [Hit|impacta] una vez por segundo",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "El taladro [Hit|impacta] cada {0} segundos",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Perforate"
+  ]
+ },
+ {
+  "stats": [
+   "active_skill_base_area_of_effect_radius"
+  ],
+  "rows": [
+   {
+    "c": [
+     "10"
+    ],
+    "t": "El radio de la ola es de {0} metro",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "El radio de la ola es de {0} metros",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Perforate"
+  ]
+ },
+ {
+  "stats": [
+   "blood_slash_nova",
+   "blood_slash_number_of_waves"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#",
+     "1"
+    ],
+    "t": "Envía {1} onda en una nova",
+    "h": []
+   },
+   {
+    "c": [
+     "#",
+     "1"
+    ],
+    "t": "Envía {1} onda en una nova",
+    "h": []
+   },
+   {
+    "c": [
+     "#",
+     "#"
+    ],
+    "t": "Envía {1} ondas en una nova",
+    "h": []
+   },
+   {
+    "c": [
+     "#",
+     "#"
+    ],
+    "t": "Envía {1} ondas en una nova",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Perforate"
+  ]
+ },
+ {
+  "stats": [
+   "active_skill_base_area_of_effect_radius"
+  ],
+  "rows": [
+   {
+    "c": [
+     "10"
+    ],
+    "t": "El radio de los discos es de {0} metro",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "El radio de los discos es de {0} metros",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Perforate"
+  ]
+ },
+ {
+  "stats": [
+   "base_skill_effect_duration"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1000"
+    ],
+    "t": "La duración de los discos es de {0} segundo",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "La duración de los discos es de {0} segundos",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Perforate"
+  ]
+ },
+ {
+  "stats": [
+   "sand_disk_base_number_of_disks_to_create"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1"
+    ],
+    "t": "Envía {0} disco por cada lado",
+    "h": []
+   },
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "Envía {0} discos por cada lado",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Perforate"
+  ]
+ },
+ {
+  "stats": [
+   "sand_disk_final_area_of_effect_+%_final"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "Los discos ganan hasta un {0}% más de área de efecto a lo largo de su duración base",
+    "h": []
+   },
+   {
+    "c": [
+     "#|-1"
+    ],
+    "t": "Los discos pierden hasta un {0}% de área de efecto a lo largo de su duración base",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Perforate"
+  ]
+ },
+ {
+  "stats": [
    "active_skill_base_area_of_effect_radius"
   ],
   "rows": [
@@ -140892,6 +143484,115 @@
   ],
   "skill": [
    "Permafrost Bolts"
+  ]
+ },
+ {
+  "stats": [
+   "active_skill_base_area_of_effect_radius",
+   "pestilent_volley_explosion_radius_+_if_target_poisoned"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#",
+     "!0",
+     "gem_quality"
+    ],
+    "t": "{1:+d} metros al radio de la explosión cuando se clava en un objetivo [Poison|envenenado]",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "2"
+    ]
+   },
+   {
+    "c": [
+     "#",
+     "!0",
+     "table_only"
+    ],
+    "t": "Radio base adicional del [Poison|envenenamiento]@{1:+d} m",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "2"
+    ]
+   },
+   {
+    "c": [
+     "10",
+     "0"
+    ],
+    "t": "El radio de la explosión es de {0} metro",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#",
+     "0"
+    ],
+    "t": "El radio de la explosión es de {0} metros",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "10",
+     "10"
+    ],
+    "t": "El radio de la explosión es de {0} metro, {1:+d} metro si\\nse clava en un objetivo [Poison|envenenado]",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1",
+     "divide_by_ten_1dp_if_required",
+     "2"
+    ]
+   },
+   {
+    "c": [
+     "#",
+     "10"
+    ],
+    "t": "El radio de la explosión es de {0} metros, {1:+d} metro si\\nse clava en un objetivo [Poison|envenenado]",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1",
+     "divide_by_ten_1dp_if_required",
+     "2"
+    ]
+   },
+   {
+    "c": [
+     "10",
+     "#"
+    ],
+    "t": "El radio de la explosión es de {0} metro, {1:+d} metros si\\nse clava en un objetivo [Poison|envenenado]",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1",
+     "divide_by_ten_1dp_if_required",
+     "2"
+    ]
+   },
+   {
+    "c": [
+     "#",
+     "#"
+    ],
+    "t": "El radio de la explosión es de {0} metros, {1:+d} metros si\\nse clava en un objetivo [Poison|envenenado]",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1",
+     "divide_by_ten_1dp_if_required",
+     "2"
+    ]
+   }
+  ],
+  "skill": [
+   "Pestilent Volley"
   ]
  },
  {
@@ -141560,6 +144261,77 @@
   ],
   "skill": [
    "Spear Throw"
+  ]
+ },
+ {
+  "stats": [
+   "active_skill_base_area_of_effect_radius"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#",
+     "gem_quality"
+    ],
+    "t": "{0:+d} metros al radio de la nube",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "10"
+    ],
+    "t": "El radio de la nube es de {0} metro",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "El radio de la nube es de {0} metros",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Release Toxins"
+  ]
+ },
+ {
+  "stats": [
+   "base_skill_effect_duration"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1000"
+    ],
+    "t": "La duración de la nube es de {0} segundo",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "La duración de la nube es de {0} segundos",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Release Toxins"
   ]
  },
  {
@@ -142945,6 +145717,58 @@
   "skill": [
    "Remnants of Kalguur",
    "Remnants of Kalguur"
+  ]
+ },
+ {
+  "stats": [
+   "active_skill_base_area_of_effect_radius"
+  ],
+  "rows": [
+   {
+    "c": [
+     "10",
+     "gem_quality"
+    ],
+    "t": "{0:+d} metro a la anchura de las arremetidas",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#",
+     "gem_quality"
+    ],
+    "t": "{0:+d} metros a la anchura de las arremetidas",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "10"
+    ],
+    "t": "La anchura de las arremetidas es de {0} metro",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "La anchura de las arremetidas es de {0} metros",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Rending Dash"
   ]
  },
  {
@@ -144444,6 +147268,236 @@
     "c": [
      "10"
     ],
+    "t": "El radio del choque es de {0} metro",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "El radio del choque es de {0} metros",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Seething Metal"
+  ]
+ },
+ {
+  "stats": [
+   "base_cooldown_modifiable_repeat_interval_ms",
+   "sword_assault_buried_blades_to_consume_per_interval"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#",
+     "#",
+     "table_only"
+    ],
+    "t": "Intervalo entre licuaciones de [BuriedBlade|filos enterrados]@{0} s",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "1000",
+     "1"
+    ],
+    "t": "Licua un [BuriedBlade|filo enterrado] cada segundo",
+    "h": []
+   },
+   {
+    "c": [
+     "1|#",
+     "1"
+    ],
+    "t": "Licua un [BuriedBlade|filo enterrado] cada {0} segundos",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "1000",
+     "#"
+    ],
+    "t": "Licua {1} [BuriedBlade|filos enterrados] cada segundo",
+    "h": []
+   },
+   {
+    "c": [
+     "1|#",
+     "#"
+    ],
+    "t": "Licua {1} [BuriedBlade|filos enterrados] cada {0} segundos",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Seething Metal"
+  ]
+ },
+ {
+  "stats": [
+   "base_skill_effect_duration"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1000"
+    ],
+    "t": "La duración de las espadas flotantes es de {0} segundo",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "La duración de las espadas flotantes es de {0} segundos",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Seething Metal"
+  ]
+ },
+ {
+  "stats": [
+   "sword_assault_surpassing_chance_%_to_generate_another_blade_per_additional_projectile"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Los modificadores de cantidad de [Projectile|proyectiles] otorgan, en su lugar, un {0}% de probabilidad [Surpassing|sobrepasante] de ganar una espada flotante adicional",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Seething Metal"
+  ]
+ },
+ {
+  "stats": [
+   "maximum_sword_assault_projectiles"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#",
+     "table_only"
+    ],
+    "t": "Máximo de espadas flotantes@{0}",
+    "h": []
+   },
+   {
+    "c": [
+     "1"
+    ],
+    "t": "Puede tener hasta {0} espada flotante",
+    "h": []
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Puede tener hasta {0} espadas flotantes",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Seething Metal"
+  ]
+ },
+ {
+  "stats": [
+   "active_skill_base_area_of_effect_radius"
+  ],
+  "rows": [
+   {
+    "c": [
+     "10"
+    ],
+    "t": "El radio del choque es de {0} metro",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "El radio del choque es de {0} metros",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Seething Metal"
+  ]
+ },
+ {
+  "stats": [
+   "base_skill_effect_duration"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1000"
+    ],
+    "t": "La duración de Espada hirviente es de {0} segundo",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "La duración de Espada hirviente es de {0} segundos",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Seething Metal"
+  ]
+ },
+ {
+  "stats": [
+   "active_skill_base_area_of_effect_radius"
+  ],
+  "rows": [
+   {
+    "c": [
+     "10"
+    ],
     "t": "El radio del grito de guerra es de {0} metro",
     "h": [
      "divide_by_ten_1dp_if_required",
@@ -145274,6 +148328,73 @@
   ],
   "skill": [
    "Shrapnel Trap"
+  ]
+ },
+ {
+  "stats": [
+   "active_skill_base_area_of_effect_radius"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "[Hit|Impacta] y [Blind|ciega] a los objetivos que se encuentran en un radio de {0} m",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Shroud"
+  ]
+ },
+ {
+  "stats": [
+   "active_skill_base_secondary_area_of_effect_radius"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "[Blind|Ciega] a los monstruos [Rarity|únicos] que se encuentran en un radio de {0} m",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Shroud"
+  ]
+ },
+ {
+  "stats": [
+   "skill_reset_a_cooldown_charge_only_from_empty_on_kill_with_any_skill",
+   "skill_cannot_reset_cooldown_charges_when_above_X_level"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#",
+     "0"
+    ],
+    "t": "Matar a un enemigo reinicia el enfriamiento de esta habilidad si no\\ntiene ningún uso disponible y no estás en [Stealth|sigilo]",
+    "h": []
+   },
+   {
+    "c": [
+     "#",
+     "#"
+    ],
+    "t": "Matar a un enemigo reinicia el enfriamiento de esta habilidad si no tiene\\nningún uso disponible, no estás en [Stealth|sigilo] y estás en el nivel {1} o inferior",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Shroud"
   ]
  },
  {
@@ -146364,6 +149485,56 @@
   ],
   "skill": [
    "Soul Offering"
+  ]
+ },
+ {
+  "stats": [
+   "base_decay_to_consume_per_minute"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "Elimina {0} de [Decay|decaimiento] de los objetivos por segundo",
+    "h": [
+     "per_minute_to_per_second",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Soulrend"
+  ]
+ },
+ {
+  "stats": [
+   "base_skill_effect_duration"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1000"
+    ],
+    "t": "La duración del [Debuff|efecto nocivo] es de {0} segundo",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "La duración del [Debuff|efecto nocivo] es de {0} segundos",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Soulrend"
   ]
  },
  {
@@ -151210,6 +154381,276 @@
     "c": [
      "10"
     ],
+    "t": "El radio del alcance de los haces es de {0} metro",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "El radio del alcance de los haces es de {0} metros",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Conduit"
+  ]
+ },
+ {
+  "stats": [
+   "active_skill_base_area_of_effect_radius"
+  ],
+  "rows": [
+   {
+    "c": [
+     "10",
+     "gem_quality"
+    ],
+    "t": "{0:+d} metro al radio de la erupción",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#",
+     "gem_quality"
+    ],
+    "t": "{0:+d} metros al radio de la erupción",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "10"
+    ],
+    "t": "El radio de la erupción es de {0} metro",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "El radio de la erupción es de {0} metros",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Earthrend"
+  ]
+ },
+ {
+  "stats": [
+   "base_skill_effect_duration"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1000"
+    ],
+    "t": "La duración de los filos es de {0} segundo",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "La duración de los filos es de {0} segundos",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Earthrend"
+  ]
+ },
+ {
+  "stats": [
+   "base_maximum_number_of_blade_pillars_allowed"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1"
+    ],
+    "t": "[Limit|Límite] de filos que pueden estar activos: {0}",
+    "h": []
+   },
+   {
+    "c": [
+     "2|#"
+    ],
+    "t": "[Limit|Límite] de filos que pueden estar activos: {0}",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Earthrend"
+  ]
+ },
+ {
+  "stats": [
+   "base_secondary_skill_effect_duration"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1000"
+    ],
+    "t": "Los filos se cargan durante {0} segundo cuando reciben un [Hit|impacto] de haces de [Lightning|rayo]",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Los filos se cargan durante {0} segundos cuando reciben un [Hit|impacto] de haces de [Lightning|rayo]",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Earthrend"
+  ]
+ },
+ {
+  "stats": [
+   "blade_pillar_beam_frequency_ms"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#",
+     "table_only"
+    ],
+    "t": "Intervalo entre las descargas@{0} s",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "1000"
+    ],
+    "t": "Lanza descargas una vez por segundo",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Lanza descargas cada {0} segundos",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Earthrend"
+  ]
+ },
+ {
+  "stats": [
+   "active_skill_base_area_of_effect_radius"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#",
+     "gem_quality"
+    ],
+    "t": "{0:+d} metros al radio de las descargas",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Lanza descargas a los objetivos en un radio de {0} m",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Earthrend"
+  ]
+ },
+ {
+  "stats": [
+   "blade_pillar_number_of_beams_to_create"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#",
+     "table_only"
+    ],
+    "t": "Objetivos que pueden recibir descargas@{0}",
+    "h": []
+   },
+   {
+    "c": [
+     "1"
+    ],
+    "t": "Lanza descargas sobre {0} objetivo",
+    "h": []
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Lanza descargas sobre {0} objetivos",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Earthrend"
+  ]
+ },
+ {
+  "stats": [
+   "active_skill_base_area_of_effect_radius"
+  ],
+  "rows": [
+   {
+    "c": [
+     "10"
+    ],
     "t": "El radio de la explosión es de {0} metro",
     "h": [
      "divide_by_ten_1dp_if_required",
@@ -151305,6 +154746,36 @@
    }
   ],
   "skill": [
+   "Intimidate"
+  ]
+ },
+ {
+  "stats": [
+   "active_skill_base_area_of_effect_radius"
+  ],
+  "rows": [
+   {
+    "c": [
+     "10"
+    ],
+    "t": "El radio de la explosión es de {0} metro",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "El radio de la explosión es de {0} metros",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
    "Molten Shower"
   ]
  },
@@ -151358,6 +154829,36 @@
   ],
   "skill": [
    "Sand of the Dunes"
+  ]
+ },
+ {
+  "stats": [
+   "active_skill_base_area_of_effect_radius"
+  ],
+  "rows": [
+   {
+    "c": [
+     "10"
+    ],
+    "t": "El radio de la explosión es de {0} metro",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "El radio de la explosión es de {0} metros",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Viper Strike"
   ]
  },
  {

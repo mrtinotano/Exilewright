@@ -2052,6 +2052,33 @@
  },
  {
   "stats": [
+   "support_vampiric_strikes_empower_after_x_ms"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1000"
+    ],
+    "t": "สกิลที่เสริม ได้[VampiricBoost|รับพลังจากแวมไพร์]\\n1 ครั้งทุก {0} วินาที",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "สกิลที่เสริม ได้[VampiricBoost|รับพลังจากแวมไพร์]\\n1 ครั้งทุก {0} วินาที",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   }
+  ]
+ },
+ {
+  "stats": [
    "number_of_branching_fissures"
   ],
   "rows": [
@@ -13188,6 +13215,30 @@
  },
  {
   "stats": [
+   "support_physical_damage_taken_while_bleeding_+%"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "เป้าหมาย ได้รับความเสียหาย [Physical|กายภาพ] เพิ่มขึ้น {0}% ขณะที่ติดสถานะ [Bleeding|เลือดไหล] จากสกิลที่เสริม",
+    "h": []
+   },
+   {
+    "c": [
+     "#|-1"
+    ],
+    "t": "เป้าหมาย ได้รับความเสียหาย [Physical|กายภาพ] ลดลง {0}% ขณะที่ติดสถานะ [Bleeding|เลือดไหล] จากสกิลที่เสริม",
+    "h": [
+     "negate",
+     "1"
+    ]
+   }
+  ]
+ },
+ {
+  "stats": [
    "support_pierce_damage_+%_final_per_pierced_target"
   ],
   "rows": [
@@ -14548,6 +14599,58 @@
  },
  {
   "stats": [
+   "support_trigger_buried_blade_on_hit_%",
+   "support_trigger_buried_blade_on_hit_base_minimum_interval_ms"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|99",
+     "1000"
+    ],
+    "t": "สกิลที่เสริม มีโอกาส[Trigger|ทริกเกอร์] ดาบฝังดิน (Buried Blade) {0}% เมื่อ[Hit|ปะทะ] สูงสุด 1 ครั้งทุก 1 วินาที",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "2"
+    ]
+   },
+   {
+    "c": [
+     "1|99",
+     "#"
+    ],
+    "t": "สกิลที่เสริม มีโอกาส[Trigger|ทริกเกอร์] ดาบฝังดิน (Buried Blade) {0}% เมื่อ[Hit|ปะทะ] สูงสุด 1 ครั้งทุก {1} วินาที",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "2"
+    ]
+   },
+   {
+    "c": [
+     "100|#",
+     "1000"
+    ],
+    "t": "สกิลที่เสริม [Trigger|ทริกเกอร์] ดาบฝังดิน (Buried Blade) เมื่อ[Hit|ปะทะ] สูงสุด 1 ครั้งทุก 1 วินาที",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "2"
+    ]
+   },
+   {
+    "c": [
+     "100|#",
+     "#"
+    ],
+    "t": "สกิลที่เสริม [Trigger|ทริกเกอร์] ดาบฝังดิน (Buried Blade) เมื่อ[Hit|ปะทะ] สูงสุด 1 ครั้งทุก {1} วินาที",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "2"
+    ]
+   }
+  ]
+ },
+ {
+  "stats": [
    "support_trusty_companion_minion_life_+%_final"
   ],
   "rows": [
@@ -15897,6 +16000,30 @@
  },
  {
   "stats": [
+   "active_skill_projectile_count_+%_final_while_dual_wielding"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "ยิง[Projectile|โพรเจกไทล์] เพิ่มขึ้น อีก {0}% ขณะ[DualWield|ถืออาวุธคู่] ที่แบ่งกันไปตามอาวุธของคุณ",
+    "h": []
+   },
+   {
+    "c": [
+     "#|-1"
+    ],
+    "t": "ยิง[Projectile|โพรเจกไทล์] ลดลง อีก {0}% ขณะ[DualWield|ถืออาวุธคู่] ที่แบ่งกันไปตามอาวุธของคุณ",
+    "h": [
+     "negate",
+     "1"
+    ]
+   }
+  ]
+ },
+ {
+  "stats": [
    "sunder_wave_radius_+_per_step"
   ],
   "rows": [
@@ -16924,6 +17051,28 @@
  },
  {
   "stats": [
+   "active_skill_base_all_damage_%_to_gain_as_chaos_vs_engulfed_enemies"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#",
+     "table_only"
+    ],
+    "t": "ความเสียหายที่[Gain|เสริม]เป็น [Chaos|เคออส] ต่อศัตรูที่ติดสถานะ [EngulfedInDarkness|อาบความมืด]@{0}%",
+    "h": []
+   },
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "นำความเสียหาย {0}% ไป[Gain|เสริม]เป็น [Chaos|เคออส]\\nต่อเป้าหมายที่ติดสถานะ [EngulfedInDarkness|อาบความมืด]",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
    "active_skill_base_all_damage_%_to_gain_as_cold"
   ],
   "rows": [
@@ -17057,6 +17206,49 @@
      "#|-1"
     ],
     "t": "[Consume|กลืนกิน]สถานะ [Freeze|แช่แข็ง] บนตัวศัตรู เพื่อสร้างความเสียหาย ลดลง อีก {0}%",
+    "h": [
+     "negate",
+     "1"
+    ]
+   }
+  ]
+ },
+ {
+  "stats": [
+   "active_skill_consume_wind_blade_with_magnitude_+%_final_on_hit"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#",
+     "table_only"
+    ],
+    "t": "[WindBlades|ใบมีดลม] ออกฤทธิ์ราวกับเก็บความเสียหาย เพิ่มขึ้น อีก@{0}%",
+    "h": []
+   },
+   {
+    "c": [
+     "#|1",
+     "table_only"
+    ],
+    "t": "[WindBlades|ใบมีดลม] ออกฤทธิ์ราวกับเก็บความเสียหาย ลดลง อีก@{0}%",
+    "h": [
+     "negate",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "การ[Hit|ปะทะ]จะทำให้ [WindBlades|ใบมีดลม] บนตัวเป้าหมายออกฤทธิ์ทันทีราวกับสร้างความเสียหาย เพิ่มขึ้น อีก {0}%",
+    "h": []
+   },
+   {
+    "c": [
+     "#|-1"
+    ],
+    "t": "การ[Hit|ปะทะ]จะทำให้ [WindBlades|ใบมีดลม] บนตัวเป้าหมายออกฤทธิ์ทันทีราวกับสร้างความเสียหาย ลดลง อีก {0}%",
     "h": [
      "negate",
      "1"
@@ -18510,6 +18702,20 @@
  },
  {
   "stats": [
+   "base_cooldown_count"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "เก็บการใช้งานได้ {0:+d} ครั้ง",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
    "base_damage_taken_+%"
   ],
   "rows": [
@@ -19756,6 +19962,101 @@
      "1|#"
     ],
     "t": "มีโอกาสสร้าง คลื่นกระแทก เพิ่มเติม 1 ลูก {0}%",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
+   "display_attack_X_hits_with_both_weapons_while_dual_wielding"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1"
+    ],
+    "t": "การ[Attack|โจมตี]ครั้งแรก [Hit|ปะทะ]แยกจากกัน\\nด้วยอาวุธทั้งคู่ ขณะ[DualWield|ถืออาวุธคู่]",
+    "h": []
+   },
+   {
+    "c": [
+     "2"
+    ],
+    "t": "การ[Attack|โจมตี]ครั้งที่สอง [Hit|ปะทะ]แยกจากกัน\\nด้วยอาวุธทั้งคู่ ขณะ[DualWield|ถืออาวุธคู่]",
+    "h": []
+   },
+   {
+    "c": [
+     "3"
+    ],
+    "t": "การ[Attack|โจมตี]ครั้งที่สาม [Hit|ปะทะ]แยกจากกัน\\nด้วยอาวุธทั้งคู่ ขณะ[DualWield|ถืออาวุธคู่]",
+    "h": []
+   },
+   {
+    "c": [
+     "4"
+    ],
+    "t": "การ[Attack|โจมตี]ครั้งที่สี่ [Hit|ปะทะ]แยกจากกัน\\nด้วยอาวุธทั้งคู่ ขณะ[DualWield|ถืออาวุธคู่]",
+    "h": []
+   },
+   {
+    "c": [
+     "5"
+    ],
+    "t": "การ[Attack|โจมตี]ครั้งที่ห้า [Hit|ปะทะ]แยกจากกัน\\nด้วยอาวุธทั้งคู่ ขณะ[DualWield|ถืออาวุธคู่]",
+    "h": []
+   },
+   {
+    "c": [
+     "6"
+    ],
+    "t": "การ[Attack|โจมตี]ครั้งที่หก [Hit|ปะทะ]แยกจากกัน\\nด้วยอาวุธทั้งคู่ ขณะ[DualWield|ถืออาวุธคู่]",
+    "h": []
+   },
+   {
+    "c": [
+     "13"
+    ],
+    "t": "การ[Attack|โจมตี]ครั้งที่หนึ่งและสาม [Hit|ปะทะ]แยกจากกัน\\nด้วยอาวุธทั้งคู่ ขณะ[DualWield|ถืออาวุธคู่]",
+    "h": []
+   },
+   {
+    "c": [
+     "23"
+    ],
+    "t": "การ[Attack|โจมตี]ครั้งที่สองและสาม [Hit|ปะทะ]แยกจากกัน\\nด้วยอาวุธทั้งคู่ ขณะ[DualWield|ถืออาวุธคู่]",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
+   "display_hits_X_additional_times_while_dual_wielding",
+   "display_additional_dual_wield_hits_use_off_hand"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1",
+     "0"
+    ],
+    "t": "[Hit|ปะทะ]ด้วยมือหลัก เพิ่มเติม 1 ครั้ง ขณะ[DualWield|ถืออาวุธคู่]",
+    "h": []
+   },
+   {
+    "c": [
+     "1",
+     "1"
+    ],
+    "t": "[Hit|ปะทะ]ด้วยมือรอง เพิ่มเติม 1 ครั้ง ขณะ[DualWield|ถืออาวุธคู่]",
+    "h": []
+   },
+   {
+    "c": [
+     "2|#",
+     "0"
+    ],
+    "t": "[Hit|ปะทะ] เพิ่มเติม {0} ครั้ง ขณะ[DualWield|ถืออาวุธคู่]",
     "h": []
    }
   ]
@@ -21949,6 +22250,78 @@
  },
  {
   "stats": [
+   "number_of_additional_chains_to_add_after_hitting_the_first_poisoned_target"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#",
+     "table_only"
+    ],
+    "t": "[Chain|ชิ่ง] หลังจากที่[Hit|ปะทะ]เป้าหมายที่ติดสถานะ [Poison|พิษ]@{0:+d}",
+    "h": []
+   },
+   {
+    "c": [
+     "1"
+    ],
+    "t": "[Chain|ชิ่ง] {0:+d} ครั้ง หลังจากที่[Hit|ปะทะ]เป้าหมายที่ติดสถานะ [Poison|พิษ]",
+    "h": []
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "[Chain|ชิ่ง] {0:+d} ครั้ง หลังจากที่[Hit|ปะทะ]เป้าหมายที่ติดสถานะ [Poison|พิษ]",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
+   "number_of_additional_chains_when_ambushing"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#",
+     "table_only"
+    ],
+    "t": "จำนวนครั้งที่[Chain|ชิ่ง] เมื่อ[Ambushing|ซุ่มโจมตี]@{0:+d}",
+    "h": []
+   },
+   {
+    "c": [
+     "1"
+    ],
+    "t": "[Chain|ชิ่ง] {0:+d} ครั้ง เมื่อ[Ambushing|ซุ่มโจมตี]",
+    "h": []
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "[Chain|ชิ่ง] {0:+d} ครั้ง เมื่อ[Ambushing|ซุ่มโจมตี]",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
+   "number_of_additional_poison_stacks_while_dual_wielding"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "เป้าหมาย ได้รับผลจากสถานะ [Poison|พิษ] ของคุณได้พร้อมกัน {0:+d} ระดับ ขณะที่คุณ [DualWield|ถืออาวุธคู่]",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
    "number_of_marks_allowed_per_type"
   ],
   "rows": [
@@ -22844,6 +23217,30 @@
  },
  {
   "stats": [
+   "skill_reset_a_cooldown_charge_only_from_empty_on_kill_with_any_skill",
+   "skill_cannot_reset_cooldown_charges_when_above_X_level"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#",
+     "0"
+    ],
+    "t": "การสังหารศัตรู รีเซ็ตคูลดาวน์ของสกิลนี้\\nหากมันไม่เหลือจำนวนการใช้งานอีกต่อไป",
+    "h": []
+   },
+   {
+    "c": [
+     "#",
+     "#"
+    ],
+    "t": "การสังหารศัตรู รีเซ็ตคูลดาวน์ของสกิลนี้\\nหากมันไม่เหลือจำนวนการใช้งานอีกต่อไป และคุณมีเลเวล {1} ลงไป",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
    "skill_shade_base_maximum_life"
   ],
   "rows": [
@@ -23075,6 +23472,51 @@
      "milliseconds_to_seconds",
      "2"
     ]
+   }
+  ]
+ },
+ {
+  "stats": [
+   "sword_dash_consume_%_of_blood_loss",
+   "sword_dash_%_consumed_blood_loss_to_deal_as_life_loss",
+   "sword_dash_blood_loss_percent_of_max_life_consumed_to_apply_1_sec_life_loss"
+  ],
+  "rows": [
+   {
+    "c": [
+     "100",
+     "100",
+     "#"
+    ],
+    "t": "กลืนกินการ[BloodLoss|ขาดเลือด]ของเป้าหมาย เพื่อให้มัน[LifeLoss|สูญเสีย]พลังชีวิตเท่ากันในอัตรา {2}% ของ พลังชีวิตสูงสุด ต่อวินาที",
+    "h": []
+   },
+   {
+    "c": [
+     "100",
+     "#",
+     "#"
+    ],
+    "t": "กลืนกินการ[BloodLoss|ขาดเลือด]ของเป้าหมาย เพื่อให้มัน[LifeLoss|สูญเสีย]พลังชีวิตเท่ากับ {1}% ของ การ[BloodLoss|ขาดเลือด]ที่กลืนกิน ในอัตรา {2}% ของ พลังชีวิตสูงสุด ต่อวินาที",
+    "h": []
+   },
+   {
+    "c": [
+     "#",
+     "100",
+     "#"
+    ],
+    "t": "กลืนกินการ[BloodLoss|ขาดเลือด]ของเป้าหมาย {0}% เพื่อให้มัน[LifeLoss|สูญเสีย]พลังชีวิตเท่ากันในอัตรา {2}% ของ พลังชีวิตสูงสุด ต่อวินาที",
+    "h": []
+   },
+   {
+    "c": [
+     "#",
+     "#",
+     "#"
+    ],
+    "t": "กลืนกินการ[BloodLoss|ขาดเลือด]ของเป้าหมาย {0}% เพื่อให้มัน[LifeLoss|สูญเสีย]พลังชีวิตเท่ากับ {1}% ของ การ[BloodLoss|ขาดเลือด]ที่กลืนกิน ในอัตรา {2}% ของ พลังชีวิตสูงสุด ต่อวินาที",
+    "h": []
    }
   ]
  },
@@ -23438,6 +23880,43 @@
      "#"
     ],
     "t": "สร้าง [VerisiumInfusion|ชุบพลังเวรีเซียม] {0} ลูก",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
+   "viper_strike_on_first_hit_from_stealth_empower_the_next_X_melee_attacks_to_trigger_poison_nova"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#",
+     "table_only"
+    ],
+    "t": "จำนวนการ[Attack|โจมตี][Melee|ประชิด]ที่ถูก[Empowered|เสริมฤทธิ์]@{0}",
+    "h": []
+   },
+   {
+    "c": [
+     "#",
+     "gem_quality"
+    ],
+    "t": "[Empowered|เสริมฤทธิ์]ให้กับการ[Attack|โจมตี][Melee|ประชิด] {0:+d} ครั้ง",
+    "h": []
+   },
+   {
+    "c": [
+     "1"
+    ],
+    "t": "การ[Ambushing|ซุ่มโจมตี] จะ[Empowered|เสริมฤทธิ์]ให้กับการ[Attack|โจมตี][Melee|ประชิด]ครั้งถัดไปของคุณ เพื่อให้[Trigger|ทริกเกอร์] ระเบิดพิษร้าย (Virulent Burst) เมื่อ[Hit|ปะทะ]",
+    "h": []
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "การ[Ambushing|ซุ่มโจมตี] จะ[Empowered|เสริมฤทธิ์]ให้กับการ[Attack|โจมตี][Melee|ประชิด] {0} ครั้งถัดไปของคุณ เพื่อให้[Trigger|ทริกเกอร์] ระเบิดพิษร้าย (Virulent Burst) เมื่อ[Hit|ปะทะ]",
     "h": []
    }
   ]
@@ -23836,6 +24315,44 @@
     ],
     "t": "การฟาดที่ ฮึกเหิม เล็งศัตรู เพิ่มเติม {0} เป้าหมาย",
     "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
+   "warcry_intimidate_for_ms"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#",
+     "table_only"
+    ],
+    "t": "ระยะเวลา ของสถานะ [Intimidate|ข่มขู่]@{0} วิ",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "1000"
+    ],
+    "t": "สร้างสถานะ [Intimidate|ข่มขู่] {0} วินาที ต่อศัตรู",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "สร้างสถานะ [Intimidate|ข่มขู่] {0} วินาที ต่อศัตรู",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
    }
   ]
  },
@@ -38844,6 +39361,23 @@
      "1|#"
     ],
     "t": "สร้างความเสียหาย [Chaos|เคออส] {0} ต่อวินาที",
+    "h": [
+     "per_minute_to_per_second",
+     "1"
+    ]
+   }
+  ]
+ },
+ {
+  "stats": [
+   "base_chaos_damage_to_deal_per_minute_if_target_has_decay"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "สร้างความเสียหาย [Chaos|เคออส] {0:+} ต่อวินาที หากเป้าหมายติดสถานะ เสื่อมสลาย",
     "h": [
      "per_minute_to_per_second",
      "1"
@@ -60306,6 +60840,20 @@
  },
  {
   "stats": [
+   "active_skill_base_number_of_rapid_fire_repeats"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "เกิดซ้ำ {0} ครั้ง",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
    "active_skill_life_gained_on_cull"
   ],
   "rows": [
@@ -61794,6 +62342,28 @@
      "milliseconds_to_seconds_2dp_if_required",
      "1"
     ]
+   }
+  ]
+ },
+ {
+  "stats": [
+   "apply_ruptured_bleeding_as_%_of_physical_damage_dealt"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#",
+     "table_only"
+    ],
+    "t": "สถานะ [Bleeding|เลือดไหล] ที่[Rupture|ฉีกแผล]ด้วยความเสียหาย [Physical|กายภาพ]@{0}%",
+    "h": []
+   },
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "การ[Hit|ปะทะ]เป้าหมายที่ติดสถานะ [Bleeding|เลือดไหล] จะ[Rupture|ฉีกแผล]สถานะ [Bleeding|เลือดไหล] เท่ากับ {0}% ของความเสียหาย [Hit|ปะทะ] [Physical|กายภาพ] ที่สร้าง",
+    "h": []
    }
   ]
  },
@@ -124238,6 +124808,264 @@
    }
   ],
   "skill": [
+   "Bloodied Blade"
+  ]
+ },
+ {
+  "stats": [
+   "active_skill_base_area_of_effect_radius"
+  ],
+  "rows": [
+   {
+    "c": [
+     "10"
+    ],
+    "t": "ระเบิด มีรัศมี {0} เมตร",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "ระเบิด มีรัศมี {0} เมตร",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Bloodied Blade"
+  ]
+ },
+ {
+  "stats": [
+   "active_skill_base_area_of_effect_radius"
+  ],
+  "rows": [
+   {
+    "c": [
+     "10"
+    ],
+    "t": "แผ่นทราย มีรัศมี {0} เมตร",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "แผ่นทราย มีรัศมี {0} เมตร",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Sand Scour"
+  ]
+ },
+ {
+  "stats": [
+   "base_skill_effect_duration"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1000"
+    ],
+    "t": "แผ่นทราย มีระยะเวลา {0} วินาที",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "แผ่นทราย มีระยะเวลา {0} วินาที",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Sand Scour"
+  ]
+ },
+ {
+  "stats": [
+   "sand_disk_final_area_of_effect_+%_final"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "แผ่นทราย เพิ่มพื้นที่ส่งผลไปเรื่อยๆ\\nเพิ่มขึ้น อีก สูงสุด {0}% ตลอดระยะเวลาพื้นฐานของมัน",
+    "h": []
+   },
+   {
+    "c": [
+     "#|-1"
+    ],
+    "t": "แผ่นทราย สูญเสียพื้นที่ส่งผลไปเรื่อยๆ\\nสูงสุด {0}% ตลอดระยะเวลาพื้นฐานของมัน",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Sand Scour"
+  ]
+ },
+ {
+  "stats": [
+   "active_skill_base_area_of_effect_radius"
+  ],
+  "rows": [
+   {
+    "c": [
+     "10"
+    ],
+    "t": "ดาบ มีรัศมี {0} เมตร",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "ดาบ มีรัศมี {0} เมตร",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Sand Scour"
+  ]
+ },
+ {
+  "stats": [
+   "active_skill_base_area_of_effect_radius"
+  ],
+  "rows": [
+   {
+    "c": [
+     "10"
+    ],
+    "t": "แผ่นทราย มีรัศมี {0} เมตร",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "แผ่นทราย มีรัศมี {0} เมตร",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Sand Scour"
+  ]
+ },
+ {
+  "stats": [
+   "base_skill_effect_duration"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1000"
+    ],
+    "t": "แผ่นทราย มีระยะเวลา {0} วินาที",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "แผ่นทราย มีระยะเวลา {0} วินาที",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Sand Scour"
+  ]
+ },
+ {
+  "stats": [
+   "sand_disk_final_area_of_effect_+%_final"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "แผ่นทราย เพิ่มพื้นที่ส่งผลไปเรื่อยๆ เพิ่มขึ้น อีก สูงสุด {0}% ตลอดระยะเวลาพื้นฐานของมัน",
+    "h": []
+   },
+   {
+    "c": [
+     "#|-1"
+    ],
+    "t": "แผ่นทราย สูญเสียพื้นที่ส่งผลไปเรื่อยๆ สูงสุด {0}% ตลอดระยะเวลาพื้นฐานของมัน",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Sand Scour"
+  ]
+ },
+ {
+  "stats": [
+   "active_skill_base_area_of_effect_radius"
+  ],
+  "rows": [
+   {
+    "c": [
+     "10"
+    ],
+    "t": "ระเบิด มีรัศมี {0} เมตร",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "ระเบิด มีรัศมี {0} เมตร",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
    "Chaotic Surge"
   ]
  },
@@ -124592,6 +125420,23 @@
  },
  {
   "stats": [
+   "skill_specific_stat_description_mode"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "ไม่สามารถสร้างสถานะ [Poison|พิษ] ด้วยวิธีอื่นได้",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Cobra Lash"
+  ]
+ },
+ {
+  "stats": [
    "skill_combat_frenzy_x_ms_cooldown"
   ],
   "rows": [
@@ -124697,6 +125542,168 @@
   ],
   "skill": [
    "Concussive Runes"
+  ]
+ },
+ {
+  "stats": [
+   "active_skill_base_area_of_effect_radius"
+  ],
+  "rows": [
+   {
+    "c": [
+     "10"
+    ],
+    "t": "คลื่นกระแทก มีรัศมี {0} เมตร",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "คลื่นกระแทก มีรัศมี {0} เมตร",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Concussive Trap"
+  ]
+ },
+ {
+  "stats": [
+   "skill_specific_stat_description_mode"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "[Consume|กลืนกิน]สถานะ [Freeze|แช่แข็ง] เมื่อ[Hit|ปะทะ] เพื่อสร้างระเบิดน้ำแข็ง\\n[Consume|กลืนกิน]สถานะ [Ignite|ลุกไหม้] เมื่อ[Hit|ปะทะ] เพื่อสร้างเปลวปะทุ",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Concussive Trap"
+  ]
+ },
+ {
+  "stats": [
+   "concussive_trap_gas_cloud_total_%_expansion"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#",
+     "table_only"
+    ],
+    "t": "พื้นที่ส่งผล ที่เพิ่มขึ้น อีก ของควันแก๊ส@{0}%",
+    "h": []
+   },
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "ควันแก๊สในพื้นที่ มีพื้นที่ส่งผล เพิ่มขึ้น อีก {0}%",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Concussive Trap"
+  ]
+ },
+ {
+  "stats": [
+   "active_skill_base_area_of_effect_radius"
+  ],
+  "rows": [
+   {
+    "c": [
+     "10"
+    ],
+    "t": "ระเบิด มีรัศมี {0} เมตร",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "ระเบิด มีรัศมี {0} เมตร",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Concussive Trap"
+  ]
+ },
+ {
+  "stats": [
+   "active_skill_base_area_of_effect_radius"
+  ],
+  "rows": [
+   {
+    "c": [
+     "10"
+    ],
+    "t": "[IgnitedGround|พื้นลุกไหม้] มีรัศมี {0} เมตร",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "[IgnitedGround|พื้นลุกไหม้] มีรัศมี {0} เมตร",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Concussive Trap"
+  ]
+ },
+ {
+  "stats": [
+   "base_skill_effect_duration"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1000"
+    ],
+    "t": "[IgnitedGround|พื้นลุกไหม้] มีระยะเวลา {0} วินาที",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "[IgnitedGround|พื้นลุกไหม้] มีระยะเวลา {0} วินาที",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Concussive Trap"
   ]
  },
  {
@@ -126072,6 +127079,151 @@
  },
  {
   "stats": [
+   "active_skill_base_area_of_effect_radius"
+  ],
+  "rows": [
+   {
+    "c": [
+     "10"
+    ],
+    "t": "จุดกระทบ มีรัศมี {0} เมตร",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "จุดกระทบ มีรัศมี {0} เมตร",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Crushing Earth"
+  ]
+ },
+ {
+  "stats": [
+   "crushing_earth_area_of_effect_+%_final_per_stage"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "เพิ่มพื้นที่ส่งผล อีก {0}% ต่อจำนวน[GainsStages|สเตจ]",
+    "h": []
+   },
+   {
+    "c": [
+     "#|-1"
+    ],
+    "t": "ลดพื้นที่ส่งผล อีก {0}% ต่อจำนวน[GainsStages|สเตจ]",
+    "h": [
+     "negate",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Crushing Earth"
+  ]
+ },
+ {
+  "stats": [
+   "crushing_earth_damage_+%_final_per_stage"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "สร้างความเสียหาย เพิ่มขึ้น อีก {0}% ต่อจำนวน[GainsStages|สเตจ]",
+    "h": []
+   },
+   {
+    "c": [
+     "#|-1"
+    ],
+    "t": "สร้างความเสียหาย ลดลง อีก {0}% ต่อจำนวน[GainsStages|สเตจ]",
+    "h": [
+     "negate",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Crushing Earth"
+  ]
+ },
+ {
+  "stats": [
+   "crushing_earth_max_stages"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "สูงสุด {0} สเตจ",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Crushing Earth"
+  ]
+ },
+ {
+  "stats": [
+   "crushing_earth_max_stages_per_additional_projectile"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "ม็อดที่ส่งผลต่อ จำนวนของ[Projectile|โพรเจกไทล์] ส่งผลต่อ จำนวน[GainsStages|สเตจ]สูงสุด แทน",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Crushing Earth"
+  ]
+ },
+ {
+  "stats": [
+   "crushing_earth_stun_buildup_+%_final_per_stage"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "เพิ่มการสะสมค่า[Stun|สตัน] อีก {0}% ต่อจำนวน[GainsStages|สเตจ]",
+    "h": []
+   },
+   {
+    "c": [
+     "#|-1"
+    ],
+    "t": "ลดการสะสมค่า[Stun|สตัน] อีก {0}% ต่อจำนวน[GainsStages|สเตจ]",
+    "h": [
+     "negate",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Crushing Earth"
+  ]
+ },
+ {
+  "stats": [
    "crushing_fear_area_of_effect_+%_final_per_power_of_culled_enemy"
   ],
   "rows": [
@@ -126865,6 +128017,342 @@
   ],
   "skill": [
    "Vaal Standard"
+  ]
+ },
+ {
+  "stats": [
+   "cyclone_empower_duration_ms"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1000",
+     "gem_quality"
+    ],
+    "t": "การเสริมพลังโลหิตและวาลุกา มีระยะเวลา เพิ่มเติม {0} วินาที",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#",
+     "gem_quality"
+    ],
+    "t": "การเสริมพลังโลหิตและวาลุกา มีระยะเวลา เพิ่มเติม {0} วินาที",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "1000"
+    ],
+    "t": "การเสริมพลังโลหิตและวาลุกา มีระยะเวลา {0} วินาที",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "การเสริมพลังโลหิตและวาลุกา มีระยะเวลา {0} วินาที",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Cyclone"
+  ]
+ },
+ {
+  "stats": [
+   "skill_specific_stat_description_mode"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "ไม่ถูก[Knockback|ผลักออกไป] ขณะ[Channelling|แชนเนล]",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Cyclone"
+  ]
+ },
+ {
+  "stats": [
+   "twister_gain_%_elemental_damage_of_corresponding_type"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#",
+     "table_only"
+    ],
+    "t": "ความเสียหายที่[Gain|เสริม] ของพายุหมุนธาตุ@{0}%",
+    "h": []
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "พายุหมุนธาตุ นำความเสียหาย {0}% ไป[Gain|เสริม]เป็น [ElementalDamage|ชนิด]ที่เกี่ยวข้อง",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Cyclone"
+  ]
+ },
+ {
+  "stats": [
+   "sand_disk_base_number_of_disks_to_create",
+   "cyclone_sand_coating_disk_frequency_ms"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1",
+     "1000"
+    ],
+    "t": "ปล่อยแผ่นทราย {0} แผ่น ต่อวินาที",
+    "h": []
+   },
+   {
+    "c": [
+     "1",
+     "#"
+    ],
+    "t": "ปล่อยแผ่นทราย {0} แผ่น ทุก {1} วินาที",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "2"
+    ]
+   },
+   {
+    "c": [
+     "#",
+     "1000"
+    ],
+    "t": "ปล่อยแผ่นทราย {0} แผ่น",
+    "h": []
+   },
+   {
+    "c": [
+     "#",
+     "#"
+    ],
+    "t": "ปล่อยแผ่นทราย {0} แผ่น ทุก {1} วินาที",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "2"
+    ]
+   }
+  ],
+  "skill": [
+   "Cyclone"
+  ]
+ },
+ {
+  "stats": [
+   "sand_disk_hit_frequency_ms"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#",
+     "table_only"
+    ],
+    "t": "ช่วงเวลาระหว่างการ[Hit|ปะทะ]ของแผ่นทราย@{0} วิ",
+    "h": [
+     "milliseconds_to_seconds_2dp",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "1000"
+    ],
+    "t": "แผ่นทราย[Hit|ปะทะ] 1 ครั้ง ต่อ 1 วินาที",
+    "h": [
+     "milliseconds_to_seconds_2dp",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "แผ่นทราย[Hit|ปะทะ] ทุก {0} วินาที",
+    "h": [
+     "milliseconds_to_seconds_2dp",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Cyclone"
+  ]
+ },
+ {
+  "stats": [
+   "active_skill_base_area_of_effect_radius"
+  ],
+  "rows": [
+   {
+    "c": [
+     "10"
+    ],
+    "t": "แผ่นทราย มีรัศมี {0} เมตร",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "แผ่นทราย มีรัศมี {0} เมตร",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Cyclone"
+  ]
+ },
+ {
+  "stats": [
+   "base_skill_effect_duration"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1000"
+    ],
+    "t": "แผ่น มีระยะเวลา {0} วินาที",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "แผ่น มีระยะเวลา {0} วินาที",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Cyclone"
+  ]
+ },
+ {
+  "stats": [
+   "sand_disk_final_area_of_effect_+%_final"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "แผ่น เพิ่มพื้นที่ส่งผลไปเรื่อยๆ จนเพิ่มขึ้น อีก สูงสุด {0}% ตลอดระยะเวลาพื้นฐานของมัน",
+    "h": []
+   },
+   {
+    "c": [
+     "#|-1"
+    ],
+    "t": "แผ่น สูญเสียพื้นที่ส่งผลไปเรื่อยๆ สูงสุด {0}% ตลอดระยะเวลาพื้นฐานของมัน",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Cyclone"
+  ]
+ },
+ {
+  "stats": [
+   "active_skill_base_area_of_effect_radius"
+  ],
+  "rows": [
+   {
+    "c": [
+     "10"
+    ],
+    "t": "คลื่น มีรัศมี {0} เมตร",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "คลื่น มีรัศมี {0} เมตร",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Cyclone"
+  ]
+ },
+ {
+  "stats": [
+   "blood_slash_number_of_waves",
+   "cyclone_blood_coating_wave_frequency_ms"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1",
+     "1000"
+    ],
+    "t": "ส่งคลื่น {0} ลูกออกมาเป็นเกลียว ต่อวินาที",
+    "h": []
+   },
+   {
+    "c": [
+     "1",
+     "#"
+    ],
+    "t": "ส่งคลื่น {0} ลูกออกมาเป็นเกลียว ทุก {1} วินาที",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "2"
+    ]
+   },
+   {
+    "c": [
+     "#",
+     "1000"
+    ],
+    "t": "ส่งคลื่น {0} ลูกออกมาเป็นเกลียว ต่อวินาที",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Cyclone"
   ]
  },
  {
@@ -127840,6 +129328,23 @@
   ],
   "skill": [
    "Earthquake"
+  ]
+ },
+ {
+  "stats": [
+   "skill_specific_stat_description_mode"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "[Trigger|ทริกเกอร์] ดาบฝังดิน (Buried Blade) ตรงปลายตำแหน่งของรอยแยก",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Earthrend"
   ]
  },
  {
@@ -129091,6 +130596,151 @@
   "rows": [
    {
     "c": [
+     "10",
+     "gem_quality"
+    ],
+    "t": "รัศมีระเบิด {0:+d} เมตร",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#",
+     "gem_quality"
+    ],
+    "t": "รัศมีระเบิด {0:+d} เมตร",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "10"
+    ],
+    "t": "ระเบิด มีรัศมี {0} เมตร",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "ระเบิด มีรัศมี {0} เมตร",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Engage"
+  ]
+ },
+ {
+  "stats": [
+   "active_skill_base_area_of_effect_radius"
+  ],
+  "rows": [
+   {
+    "c": [
+     "10",
+     "gem_quality"
+    ],
+    "t": "รัศมีระเบิด {0:+d} เมตร",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#",
+     "gem_quality"
+    ],
+    "t": "รัศมีระเบิด {0:+d} เมตร",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "10"
+    ],
+    "t": "ระเบิด มีรัศมี {0} เมตร",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "ระเบิด มีรัศมี {0} เมตร",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Blade of Night"
+  ]
+ },
+ {
+  "stats": [
+   "base_skill_effect_duration"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#",
+     "gem_quality"
+    ],
+    "t": "ระยะเวลาของสถานะ อาบความมืด {0:+d} วินาที",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "สถานะ อาบความมืด มีระยะเวลา {0} วินาที",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "สถานะ อาบความมืด มีระยะเวลา {0} วินาที",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Blade of Night"
+  ]
+ },
+ {
+  "stats": [
+   "active_skill_base_area_of_effect_radius"
+  ],
+  "rows": [
+   {
+    "c": [
      "10"
     ],
     "t": "รอยแยก มีความยาว {0} เมตร",
@@ -129545,6 +131195,30 @@
   ],
   "skill": [
    "Eternal Rage"
+  ]
+ },
+ {
+  "stats": [
+   "inflict_impale_X_times_on_hit"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1"
+    ],
+    "t": "ไม่[Hit|ปะทะ] แต่สร้างสถานะ [Impale|ทิ่มแทง] ต่อเป้าหมายราวกับได้[Hit|ปะทะ]มัน",
+    "h": []
+   },
+   {
+    "c": [
+     "2|#"
+    ],
+    "t": "ไม่[Hit|ปะทะ] แต่สร้างสถานะ [Impale|ทิ่มแทง] ต่อเป้าหมาย {0} ครั้ง ราวกับได้[Hit|ปะทะ]มัน",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Ethereal Knives"
   ]
  },
  {
@@ -130814,6 +132488,36 @@
   ],
   "skill": [
    "Ferocious Roar"
+  ]
+ },
+ {
+  "stats": [
+   "active_skill_base_area_of_effect_radius"
+  ],
+  "rows": [
+   {
+    "c": [
+     "10"
+    ],
+    "t": "ระเบิด มีรัศมี {0} เมตร",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "ระเบิด มีรัศมี {0} เมตร",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Fire Trap"
   ]
  },
  {
@@ -132537,6 +134241,87 @@
   ],
   "skill": [
    "Freezing Salvo"
+  ]
+ },
+ {
+  "stats": [
+   "active_skill_base_area_of_effect_radius"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#",
+     "gem_quality"
+    ],
+    "t": "รัศมีระเบิด {0:+d} เมตร",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "ระเบิด มีรัศมี {0} เมตร",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "ระเบิด มีรัศมี {0} เมตร",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Freezing Trap"
+  ]
+ },
+ {
+  "stats": [
+   "freezing_trap_number_of_secondary_explosions"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#",
+     "gem_quality"
+    ],
+    "t": "สร้างระเบิดเล็ก {0:+d} ลูก",
+    "h": []
+   },
+   {
+    "c": [
+     "#",
+     "table_only"
+    ],
+    "t": "จำนวน ของระเบิดเล็ก@{0}",
+    "h": []
+   },
+   {
+    "c": [
+     "1"
+    ],
+    "t": "สร้างระเบิดเล็ก {0} ลูก",
+    "h": []
+   },
+   {
+    "c": [
+     "2|#"
+    ],
+    "t": "สร้างระเบิดเล็ก {0} ลูก",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Freezing Trap"
   ]
  },
  {
@@ -134701,6 +136486,96 @@
     "c": [
      "10"
     ],
+    "t": "การฟัน มีความยาว {0} เมตร",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "การฟัน มีความยาว {0} เมตร",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Haemorrhage"
+  ]
+ },
+ {
+  "stats": [
+   "active_skill_base_area_of_effect_radius"
+  ],
+  "rows": [
+   {
+    "c": [
+     "10"
+    ],
+    "t": "การฟัน มีความยาว {0} เมตร",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "การฟัน มีความยาว {0} เมตร",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Haemorrhage"
+  ]
+ },
+ {
+  "stats": [
+   "active_skill_base_area_of_effect_radius"
+  ],
+  "rows": [
+   {
+    "c": [
+     "10"
+    ],
+    "t": "ระเบิด มีรัศมี {0} เมตร",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "ระเบิด มีรัศมี {0} เมตร",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Haemorrhage"
+  ]
+ },
+ {
+  "stats": [
+   "active_skill_base_area_of_effect_radius"
+  ],
+  "rows": [
+   {
+    "c": [
+     "10"
+    ],
     "t": "จุดกระทบ มีรัศมี {0} เมตร",
     "h": [
      "divide_by_ten_1dp_if_required",
@@ -136346,6 +138221,7 @@
   "skill": [
    "Fragments Of The Past",
    "Fragments Of The Past",
+   "Freezing Trap",
    "Ice-Tipped Arrows",
    "Escape Shot"
   ]
@@ -137469,6 +139345,63 @@
  },
  {
   "stats": [
+   "active_skill_base_area_of_effect_radius"
+  ],
+  "rows": [
+   {
+    "c": [
+     "10"
+    ],
+    "t": "การคำราม มีรัศมี {0} เมตร",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "การคำราม มีรัศมี {0} เมตร",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Intimidate"
+  ]
+ },
+ {
+  "stats": [
+   "skill_specific_stat_description_mode",
+   "insulting_cry_max_triggered_shockwaves_per_action"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#",
+     "1"
+    ],
+    "t": "การ[Attack|โจมตี]ที่ถูก[Empowered|เสริมฤทธิ์] [Trigger|ทริกเกอร์] คลื่นกระแทก 1 ลูกต่อศัตรูตัวแรกที่ถูก[Hit|ปะทะ]",
+    "h": []
+   },
+   {
+    "c": [
+     "#",
+     "#"
+    ],
+    "t": "การ[Attack|โจมตี]ที่ถูก[Empowered|เสริมฤทธิ์] [Trigger|ทริกเกอร์] คลื่นกระแทก 1 ลูกต่อศัตรู {1} ตัวแรกที่ถูก[Hit|ปะทะ]",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Intimidate"
+  ]
+ },
+ {
+  "stats": [
    "base_remnant_duration_ms"
   ],
   "rows": [
@@ -137589,6 +139522,100 @@
   ],
   "skill": [
    "Into The Shadows"
+  ]
+ },
+ {
+  "stats": [
+   "skill_buff_grants_jagged_edge_melee_attack_minimum_added_physical_damage",
+   "skill_buff_grants_jagged_edge_melee_attack_maximum_added_physical_damage"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#",
+     "#",
+     "table_only"
+    ],
+    "t": "ความเสียหาย [Physical|กายภาพ] [Melee|ประชิด] ที่เพิ่มเติม ต่อจำนวนสะเก็ด@{0} ถึง {1}",
+    "h": []
+   },
+   {
+    "c": [
+     "#",
+     "#"
+    ],
+    "t": "เสริมความเสียหาย [Physical|กายภาพ] {0} ถึง {1} ให้กับการ[Attack|โจมตี][Melee|ประชิด] ต่อจำนวนสะเก็ด",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Jagged Edge"
+  ]
+ },
+ {
+  "stats": [
+   "skill_buff_grants_jagged_edge_base_buff_duration_ms"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#",
+     "table_only"
+    ],
+    "t": "ระยะเวลา ของสะเก็ด@{0}",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "1000"
+    ],
+    "t": "สะเก็ด มีระยะเวลา {0} วินาที",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "สะเก็ด มีระยะเวลา {0} วินาที",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Jagged Edge"
+  ]
+ },
+ {
+  "stats": [
+   "skill_buff_grants_maximum_jagged_edges_+"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#",
+     "table_only"
+    ],
+    "t": "จำนวนสะเก็ดสูงสุด@{0}",
+    "h": []
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "สูงสุด {0} สะเก็ด",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Jagged Edge"
   ]
  },
  {
@@ -139758,6 +141785,203 @@
  },
  {
   "stats": [
+   "anvil_hit_limit"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#",
+     "gem_quality"
+    ],
+    "t": "ทั่ง ถูกทำลายเมื่อถูก[Hit|ปะทะ]ครบ {0:+d} ครั้ง",
+    "h": []
+   },
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "ระฆัง ถูกทำลายเมื่อถูก[Hit|ปะทะ]ครบ {0} ครั้ง",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Molten Forge"
+  ]
+ },
+ {
+  "stats": [
+   "active_skill_base_area_of_effect_radius"
+  ],
+  "rows": [
+   {
+    "c": [
+     "10"
+    ],
+    "t": "คลื่นกระแทก มีรัศมี {0} เมตร",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "คลื่นกระแทก มีรัศมี {0} เมตร",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Molten Forge"
+  ]
+ },
+ {
+  "stats": [
+   "anvil_area_of_effect_+%_final_per_1_unit_of_knockback"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "เพิ่มพื้นที่ส่งผล อีก {0}% ต่อระยะการ[Knockback|ผลักออกไป] 0.1 เมตรที่ควรเกิดจากการปะทะที่ทริกเกอร์",
+    "h": []
+   },
+   {
+    "c": [
+     "#|-1"
+    ],
+    "t": "ลดพื้นที่ส่งผล อีก {0}% ต่อระยะการ[Knockback|ผลักออกไป] 0.1 เมตรที่ควรเกิดจากการปะทะที่ทริกเกอร์",
+    "h": [
+     "negate",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Molten Forge"
+  ]
+ },
+ {
+  "stats": [
+   "anvil_shockwave_cooldown_ms"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1000"
+    ],
+    "t": "คลื่นกระแทก สามารถทริกเกอร์ได้ 1 ครั้งต่อวินาที",
+    "h": []
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "คลื่นกระแทก สามารถทริกเกอร์ได้ 1 ครั้งต่อ {0} วินาที",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Molten Forge"
+  ]
+ },
+ {
+  "stats": [
+   "anvil_physical_damage_%_as_fire_if_ignited"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "นำความเสียหาย [Physical|กายภาพ] {0}% ไป[Gain|เสริม]เป็น [Fire|ไฟ] ขณะที่ทั่งติดสถานะ [Ignite|ลุกไหม้]",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Molten Forge"
+  ]
+ },
+ {
+  "stats": [
+   "active_skill_base_area_of_effect_radius"
+  ],
+  "rows": [
+   {
+    "c": [
+     "10"
+    ],
+    "t": "จุดกระทบ มีรัศมี {0} เมตร",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "จุดกระทบ มีรัศมี {0} เมตร",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Molten Forge"
+  ]
+ },
+ {
+  "stats": [
+   "skill_unscalable_fall_time_ms"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#",
+     "table_only"
+    ],
+    "t": "ช่วงเวลารอร่วงหล่น ของทั่ง@{0} วิ",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "1000"
+    ],
+    "t": "การร่วงหล่นของทั่ง มีระยะเวลารอ {0} วินาที",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "การร่วงหล่นของทั่ง มีระยะเวลารอ {0} วินาที",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Molten Forge"
+  ]
+ },
+ {
+  "stats": [
    "active_skill_base_area_of_effect_radius"
   ],
   "rows": [
@@ -140847,6 +143071,374 @@
  },
  {
   "stats": [
+   "surpassing_chance_%_to_gain_x_scrap_part_remnants_on_grenade_or_trap_detonation"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#",
+     "table_only"
+    ],
+    "t": "โอกาสเกิด[Remnant|หยาด]เศษชิ้นส่วน โดย[Surpassing|ไม่จำกัดโอกาสสูงสุด]@{0}%",
+    "h": []
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "มีโอกาสเกิด [Remnant|หยาด]เศษชิ้นส่วน {0}% เมื่อ[Grenade|ลูกระเบิด]หรือ[Trap|กับดัก]ของคุณจุดระเบิด โดย[Surpassing|ไม่จำกัดโอกาสสูงสุด]",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Scrap Collector"
+  ]
+ },
+ {
+  "stats": [
+   "base_remnant_duration_ms"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1000"
+    ],
+    "t": "[Remnant|หยาด]เศษชิ้นส่วน มีระยะเวลา {0} วินาที",
+    "h": [
+     "milliseconds_to_seconds_0dp",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "[Remnant|หยาด]เศษชิ้นส่วน มีระยะเวลา {0} วินาที",
+    "h": [
+     "milliseconds_to_seconds_0dp",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Scrap Collector"
+  ]
+ },
+ {
+  "stats": [
+   "x_scrap_parts_become_1_ordnance"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "ได้รับ [Ordnance|สรรพาวุธ] 1 ชิ้น หลังจากที่เก็บ เศษชิ้นส่วน {0} ชิ้น",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Scrap Collector"
+  ]
+ },
+ {
+  "stats": [
+   "skill_buff_grants_maximum_ordnance_+"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "จำนวนสูงสุดของ[Ordnance|สรรพาวุธ] {0:+d}",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Scrap Collector"
+  ]
+ },
+ {
+  "stats": [
+   "active_skill_base_area_of_effect_radius"
+  ],
+  "rows": [
+   {
+    "c": [
+     "10"
+    ],
+    "t": "การเจาะทะลวง มีความยาว {0} เมตร",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "การเจาะทะลวง มีความยาว {0} เมตร",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Perforate"
+  ]
+ },
+ {
+  "stats": [
+   "perforate_area_of_effect_+%_final_with_two_handed_weapon"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "เพิ่มพื้นที่ส่งผลด้วย [Two-Handed|อาวุธสองมือ] อีก {0}%",
+    "h": []
+   },
+   {
+    "c": [
+     "#|-1"
+    ],
+    "t": "ลดพื้นที่ส่งผลด้วย [Two-Handed|อาวุธสองมือ] อีก {0}%",
+    "h": [
+     "negate",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Perforate"
+  ]
+ },
+ {
+  "stats": [
+   "perforate_drill_hit_frequency_ms"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#",
+     "table_only"
+    ],
+    "t": "ช่วงเวลาระหว่างการ[Hit|ปะทะ]ของการเจาะทะลวง@{0} วิ",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "1000"
+    ],
+    "t": "การเจาะทะลวง [Hit|ปะทะ] 1 ครั้ง ต่อวินาที",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "การเจาะทะลวง [Hit|ปะทะ] 1 ครั้ง ทุก {0} วินาที",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Perforate"
+  ]
+ },
+ {
+  "stats": [
+   "active_skill_base_area_of_effect_radius"
+  ],
+  "rows": [
+   {
+    "c": [
+     "10"
+    ],
+    "t": "คลื่น มีรัศมี {0} เมตร",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "คลื่น มีรัศมี {0} เมตร",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Perforate"
+  ]
+ },
+ {
+  "stats": [
+   "blood_slash_nova",
+   "blood_slash_number_of_waves"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#",
+     "1"
+    ],
+    "t": "ส่งคลื่นพลัง {1} ลูก ออกมาเป็นวง",
+    "h": []
+   },
+   {
+    "c": [
+     "#",
+     "1"
+    ],
+    "t": "ส่งคลื่นพลัง {1} ลูก ออกมาเป็นวง",
+    "h": []
+   },
+   {
+    "c": [
+     "#",
+     "#"
+    ],
+    "t": "ส่งคลื่นพลัง {1} ลูก ออกมาเป็นวง",
+    "h": []
+   },
+   {
+    "c": [
+     "#",
+     "#"
+    ],
+    "t": "ส่งคลื่นพลัง {1} ลูก ออกมาเป็นวง",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Perforate"
+  ]
+ },
+ {
+  "stats": [
+   "active_skill_base_area_of_effect_radius"
+  ],
+  "rows": [
+   {
+    "c": [
+     "10"
+    ],
+    "t": "แผ่นทราย มีรัศมี {0} เมตร",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "แผ่นทราย มีรัศมี {0} เมตร",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Perforate"
+  ]
+ },
+ {
+  "stats": [
+   "base_skill_effect_duration"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1000"
+    ],
+    "t": "แผ่น มีระยะเวลา {0} วินาที",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "แผ่น มีระยะเวลา {0} วินาที",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Perforate"
+  ]
+ },
+ {
+  "stats": [
+   "sand_disk_base_number_of_disks_to_create"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1"
+    ],
+    "t": "ปล่อยแผ่นทราย {0} แผ่นในแต่ละด้าน",
+    "h": []
+   },
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "ปล่อยแผ่นทราย {0} แผ่นในแต่ละด้าน",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Perforate"
+  ]
+ },
+ {
+  "stats": [
+   "sand_disk_final_area_of_effect_+%_final"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "แผ่น เพิ่มพื้นที่ส่งผลไปเรื่อยๆ จนเพิ่มขึ้น อีก สูงสุด {0}% ตลอดระยะเวลาพื้นฐานของมัน",
+    "h": []
+   },
+   {
+    "c": [
+     "#|-1"
+    ],
+    "t": "แผ่น สูญเสียพื้นที่ส่งผลไปเรื่อยๆ สูงสุด {0}% ตลอดระยะเวลาพื้นฐานของมัน",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Perforate"
+  ]
+ },
+ {
+  "stats": [
    "active_skill_base_area_of_effect_radius"
   ],
   "rows": [
@@ -140893,6 +143485,115 @@
   ],
   "skill": [
    "Permafrost Bolts"
+  ]
+ },
+ {
+  "stats": [
+   "active_skill_base_area_of_effect_radius",
+   "pestilent_volley_explosion_radius_+_if_target_poisoned"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#",
+     "!0",
+     "gem_quality"
+    ],
+    "t": "ระเบิด มีรัศมี {1:+d} เมตร เมื่อปักอยู่ในเป้าหมายที่ติดสถานะ [Poison|พิษ]",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "2"
+    ]
+   },
+   {
+    "c": [
+     "#",
+     "!0",
+     "table_only"
+    ],
+    "t": "รัศมี ที่เพิ่มเติม ของสถานะ [Poison|พิษ]@{1:+d} ม.",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "2"
+    ]
+   },
+   {
+    "c": [
+     "#",
+     "0"
+    ],
+    "t": "ระเบิด มีรัศมี {0} เมตร",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#",
+     "0"
+    ],
+    "t": "ระเบิด มีรัศมี {0} เมตร",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "10",
+     "10"
+    ],
+    "t": "ระเบิด มีรัศมี {0} เมตร\\nและ {1:+d} เมตรหากปักอยู่ในเป้าหมายที่ติดสถานะ [Poison|พิษ]",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1",
+     "divide_by_ten_1dp_if_required",
+     "2"
+    ]
+   },
+   {
+    "c": [
+     "#",
+     "10"
+    ],
+    "t": "ระเบิด มีรัศมี {0} เมตร\\nและ {1:+d} เมตรหากปักอยู่ในเป้าหมายที่ติดสถานะ [Poison|พิษ]",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1",
+     "divide_by_ten_1dp_if_required",
+     "2"
+    ]
+   },
+   {
+    "c": [
+     "10",
+     "#"
+    ],
+    "t": "ระเบิด มีรัศมี {0} เมตร\\nและ {1:+d} เมตรหากปักอยู่ในเป้าหมายที่ติดสถานะ [Poison|พิษ]",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1",
+     "divide_by_ten_1dp_if_required",
+     "2"
+    ]
+   },
+   {
+    "c": [
+     "#",
+     "#"
+    ],
+    "t": "ระเบิด มีรัศมี {0} เมตร\\nและ {1:+d} เมตรหากปักอยู่ในเป้าหมายที่ติดสถานะ [Poison|พิษ]",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1",
+     "divide_by_ten_1dp_if_required",
+     "2"
+    ]
+   }
+  ],
+  "skill": [
+   "Pestilent Volley"
   ]
  },
  {
@@ -141561,6 +144262,77 @@
   ],
   "skill": [
    "Spear Throw"
+  ]
+ },
+ {
+  "stats": [
+   "active_skill_base_area_of_effect_radius"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#",
+     "gem_quality"
+    ],
+    "t": "รัศมีของกลุ่มแก๊ส {0:+d}",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "10"
+    ],
+    "t": "กลุ่มแก๊ส มีรัศมี {0} เมตร",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "กลุ่มแก๊ส มีรัศมี {0} เมตร",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Release Toxins"
+  ]
+ },
+ {
+  "stats": [
+   "base_skill_effect_duration"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1000"
+    ],
+    "t": "กลุ่มแก๊ส มีระยะเวลา {0} วินาที",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "กลุ่มแก๊ส มีระยะเวลา {0} วินาที",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Release Toxins"
   ]
  },
  {
@@ -142946,6 +145718,58 @@
   "skill": [
    "Remnants of Kalguur",
    "Remnants of Kalguur"
+  ]
+ },
+ {
+  "stats": [
+   "active_skill_base_area_of_effect_radius"
+  ],
+  "rows": [
+   {
+    "c": [
+     "10",
+     "gem_quality"
+    ],
+    "t": "ความกว้างของการพุ่งตัว {0:+d} เมตร",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#",
+     "gem_quality"
+    ],
+    "t": "ความกว้างของการพุ่งตัว {0:+d} เมตร",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "10"
+    ],
+    "t": "การพุ่งตัว มีความกว้าง {0} เมตร",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "การพุ่งตัว มีความกว้าง {0} เมตร",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Rending Dash"
   ]
  },
  {
@@ -144445,6 +147269,236 @@
     "c": [
      "10"
     ],
+    "t": "จุดกระทบ มีรัศมี {0} เมตร",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "จุดกระทบ มีรัศมี {0} เมตร",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Seething Metal"
+  ]
+ },
+ {
+  "stats": [
+   "base_cooldown_modifiable_repeat_interval_ms",
+   "sword_assault_buried_blades_to_consume_per_interval"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#",
+     "#",
+     "table_only"
+    ],
+    "t": "ช่วงเวลาระหว่างการหลอมเหลว[BuriedBlade|ดาบฝังดิน]@{0} วิ",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "1000",
+     "1"
+    ],
+    "t": "หลอมเหลว[BuriedBlade|ดาบฝังดิน] 1 เล่ม ต่อวินาที",
+    "h": []
+   },
+   {
+    "c": [
+     "1|#",
+     "1"
+    ],
+    "t": "หลอมเหลว[BuriedBlade|ดาบฝังดิน] 1 เล่ม ทุก {0} วินาที",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "1000",
+     "#"
+    ],
+    "t": "หลอมเหลว[BuriedBlade|ดาบฝังดิน] {1} เล่ม ต่อวินาที",
+    "h": []
+   },
+   {
+    "c": [
+     "1|#",
+     "#"
+    ],
+    "t": "หลอมเหลว[BuriedBlade|ดาบฝังดิน] {1} เล่ม ทุก {0} วินาที",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Seething Metal"
+  ]
+ },
+ {
+  "stats": [
+   "base_skill_effect_duration"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1000"
+    ],
+    "t": "ดาบลอย มีระยะเวลา {0} วินาที",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "ดาบลอย มีระยะเวลา {0} วินาที",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Seething Metal"
+  ]
+ },
+ {
+  "stats": [
+   "sword_assault_surpassing_chance_%_to_generate_another_blade_per_additional_projectile"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "ม็อดที่ส่งผลต่อ จำนวนของ[Projectile|โพรเจกไทล์] จะทำให้มีโอกาสมี ดาบลอย เพิ่มเติม 1 เล่ม {0}% โดย[Surpassing|ไม่จำกัดโอกาสสูงสุด]",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Seething Metal"
+  ]
+ },
+ {
+  "stats": [
+   "maximum_sword_assault_projectiles"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#",
+     "table_only"
+    ],
+    "t": "จำนวนสูงสุด ของดาบลอย@{0}",
+    "h": []
+   },
+   {
+    "c": [
+     "1"
+    ],
+    "t": "เรียกดาบลอยได้สูงสุด {0} เล่ม",
+    "h": []
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "เรียกดาบลอยได้สูงสุด {0} เล่ม",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Seething Metal"
+  ]
+ },
+ {
+  "stats": [
+   "active_skill_base_area_of_effect_radius"
+  ],
+  "rows": [
+   {
+    "c": [
+     "10"
+    ],
+    "t": "จุดกระทบ มีรัศมี {0} เมตร",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "จุดกระทบ มีรัศมี {0} เมตร",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Seething Metal"
+  ]
+ },
+ {
+  "stats": [
+   "base_skill_effect_duration"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1000"
+    ],
+    "t": "ดาบเดือดพล่าน มีระยะเวลา {0} วินาที",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "ดาบเดือดพล่าน มีระยะเวลา {0} วินาที",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Seething Metal"
+  ]
+ },
+ {
+  "stats": [
+   "active_skill_base_area_of_effect_radius"
+  ],
+  "rows": [
+   {
+    "c": [
+     "10"
+    ],
     "t": "การคำราม มีรัศมี {0} เมตร",
     "h": [
      "divide_by_ten_1dp_if_required",
@@ -145275,6 +148329,73 @@
   ],
   "skill": [
    "Shrapnel Trap"
+  ]
+ },
+ {
+  "stats": [
+   "active_skill_base_area_of_effect_radius"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "[Hit|ปะทะ]และสร้างสถานะ [Blind|ตาบอด] ต่อเป้าหมายในระยะ {0} เมตร",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Shroud"
+  ]
+ },
+ {
+  "stats": [
+   "active_skill_base_secondary_area_of_effect_radius"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "สร้างสถานะ [Blind|ตาบอด] ต่อมอนสเตอร์[Rarity|ยูนิค]ในรัศมี {0} เมตร",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Shroud"
+  ]
+ },
+ {
+  "stats": [
+   "skill_reset_a_cooldown_charge_only_from_empty_on_kill_with_any_skill",
+   "skill_cannot_reset_cooldown_charges_when_above_X_level"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#",
+     "0"
+    ],
+    "t": "การสังหารศัตรู รีเซ็ตคูลดาวน์ของสกิลนี้ หากมันไม่เหลือจำนวนการใช้งานอีกต่อไป\\nและคุณไม่ได้[Stealth|พรางตัว]อยู่",
+    "h": []
+   },
+   {
+    "c": [
+     "#",
+     "#"
+    ],
+    "t": "การสังหารศัตรู รีเซ็ตคูลดาวน์ของสกิลนี้ หากมันไม่เหลือจำนวนการใช้งานอีกต่อไป,\\nคุณไม่ได้[Stealth|พรางตัว]อยู่ และคุณมีเลเวล {1} ลงไป",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Shroud"
   ]
  },
  {
@@ -146365,6 +149486,56 @@
   ],
   "skill": [
    "Soul Offering"
+  ]
+ },
+ {
+  "stats": [
+   "base_decay_to_consume_per_minute"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "กำจัดสถานะ [Decay|เสื่อมสลาย] {0} ระดับจากเป้าหมาย ต่อวินาที",
+    "h": [
+     "per_minute_to_per_second",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Soulrend"
+  ]
+ },
+ {
+  "stats": [
+   "base_skill_effect_duration"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1000"
+    ],
+    "t": "[Debuff|ดีบัฟ] มีระยะเวลา {0} วินาที",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "[Debuff|ดีบัฟ] มีระยะเวลา {0} วินาที",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Soulrend"
   ]
  },
  {
@@ -151193,6 +154364,276 @@
     "c": [
      "10"
     ],
+    "t": "การเลือกเป้าหมายของลำแสง มีรัศมี {0} เมตร",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "การเลือกเป้าหมายของลำแสง มีรัศมี {0} เมตร",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Conduit"
+  ]
+ },
+ {
+  "stats": [
+   "active_skill_base_area_of_effect_radius"
+  ],
+  "rows": [
+   {
+    "c": [
+     "10",
+     "gem_quality"
+    ],
+    "t": "รัศมีการปะทุ {0:+d} เมตร",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#",
+     "gem_quality"
+    ],
+    "t": "รัศมีการปะทุ {0:+d} เมตร",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "10"
+    ],
+    "t": "การปะทุ มีรัศมี {0} เมตร",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "การปะทุ มีรัศมี {0} เมตร",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Earthrend"
+  ]
+ },
+ {
+  "stats": [
+   "base_skill_effect_duration"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1000"
+    ],
+    "t": "ดาบ มีระยะเวลา {0} วินาที",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "ดาบ มีระยะเวลา {0} วินาที",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Earthrend"
+  ]
+ },
+ {
+  "stats": [
+   "base_maximum_number_of_blade_pillars_allowed"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1"
+    ],
+    "t": "ดาบที่ทำงาน มี[Limit|จำนวนจำกัด] {0} เล่ม",
+    "h": []
+   },
+   {
+    "c": [
+     "2|#"
+    ],
+    "t": "ดาบที่ทำงาน มี[Limit|จำนวนจำกัด] {0} เล่ม",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Earthrend"
+  ]
+ },
+ {
+  "stats": [
+   "base_secondary_skill_effect_duration"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1000"
+    ],
+    "t": "ดาบ ชาร์จ {0} วินาที เมื่อถูก[Hit|ปะทะ]ด้วยลำแสง[Lightning|สายฟ้า]",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "ดาบ ชาร์จ {0} วินาที เมื่อถูก[Hit|ปะทะ]ด้วยลำแสง[Lightning|สายฟ้า]",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Earthrend"
+  ]
+ },
+ {
+  "stats": [
+   "blade_pillar_beam_frequency_ms"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#",
+     "table_only"
+    ],
+    "t": "ช่วงเวลาระหว่างการส่งสายฟ้า@{0} วิ",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "1000"
+    ],
+    "t": "ส่งสายฟ้า 1 ครั้ง ต่อวินาที",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "ส่งสายฟ้าทุก {0} วินาที",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Earthrend"
+  ]
+ },
+ {
+  "stats": [
+   "active_skill_base_area_of_effect_radius"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#",
+     "gem_quality"
+    ],
+    "t": "รัศมีของการส่งสายฟ้า {0:+d} เมตร",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "ส่งสายฟ้าไปยังเป้าหมายในรัศมี {0} เมตร",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Earthrend"
+  ]
+ },
+ {
+  "stats": [
+   "blade_pillar_number_of_beams_to_create"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#",
+     "table_only"
+    ],
+    "t": "จำนวนเป้าหมายที่ส่งสายฟ้า@{0}",
+    "h": []
+   },
+   {
+    "c": [
+     "1"
+    ],
+    "t": "ส่งสายฟ้าไปยัง {0} เป้าหมาย",
+    "h": []
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "ส่งสายฟ้าไปยัง {0} เป้าหมาย",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Earthrend"
+  ]
+ },
+ {
+  "stats": [
+   "active_skill_base_area_of_effect_radius"
+  ],
+  "rows": [
+   {
+    "c": [
+     "10"
+    ],
     "t": "ระเบิด มีรัศมี {0} เมตร",
     "h": [
      "divide_by_ten_1dp_if_required",
@@ -151288,6 +154729,36 @@
    }
   ],
   "skill": [
+   "Intimidate"
+  ]
+ },
+ {
+  "stats": [
+   "active_skill_base_area_of_effect_radius"
+  ],
+  "rows": [
+   {
+    "c": [
+     "10"
+    ],
+    "t": "ระเบิด มีรัศมี {0} เมตร",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "ระเบิด มีรัศมี {0} เมตร",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
    "Molten Shower"
   ]
  },
@@ -151341,6 +154812,36 @@
   ],
   "skill": [
    "Sand of the Dunes"
+  ]
+ },
+ {
+  "stats": [
+   "active_skill_base_area_of_effect_radius"
+  ],
+  "rows": [
+   {
+    "c": [
+     "10"
+    ],
+    "t": "ระเบิด มีรัศมี {0} เมตร",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "ระเบิด มีรัศมี {0} เมตร",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Viper Strike"
   ]
  },
  {

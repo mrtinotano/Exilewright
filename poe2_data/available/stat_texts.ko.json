@@ -2052,6 +2052,33 @@
  },
  {
   "stats": [
+   "support_vampiric_strikes_empower_after_x_ms"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1000"
+    ],
+    "t": "보조 대상 스킬이 {0}초에 1번씩\\n[VampiricBoost|흡혈귀의 힘으로 증폭]",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "보조 대상 스킬이 {0}초에 1번씩\\n[VampiricBoost|흡혈귀의 힘으로 증폭]",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   }
+  ]
+ },
+ {
+  "stats": [
    "number_of_branching_fissures"
   ],
   "rows": [
@@ -13189,6 +13216,30 @@
  },
  {
   "stats": [
+   "support_physical_damage_taken_while_bleeding_+%"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "대상이 보조 대상 스킬로 인해 [Bleeding|출혈]하는 동안 받는 [Physical|물리] 피해 {0}% 증가",
+    "h": []
+   },
+   {
+    "c": [
+     "#|-1"
+    ],
+    "t": "대상이 보조 대상 스킬로 인해 [Bleeding|출혈]하는 동안 받는 [Physical|물리] 피해 {0}% 감소",
+    "h": [
+     "negate",
+     "1"
+    ]
+   }
+  ]
+ },
+ {
+  "stats": [
    "support_pierce_damage_+%_final_per_pierced_target"
   ],
   "rows": [
@@ -14552,6 +14603,58 @@
  },
  {
   "stats": [
+   "support_trigger_buried_blade_on_hit_%",
+   "support_trigger_buried_blade_on_hit_base_minimum_interval_ms"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|99",
+     "1000"
+    ],
+    "t": "Supported Skills have {0}% chance to [Trigger] Buried Blade on [Hit], no more than once every second",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "2"
+    ]
+   },
+   {
+    "c": [
+     "1|99",
+     "#"
+    ],
+    "t": "Supported Skills have {0}% chance to [Trigger] Buried Blade on [Hit], no more than once every {1} seconds",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "2"
+    ]
+   },
+   {
+    "c": [
+     "100|#",
+     "1000"
+    ],
+    "t": "Supported Skills [Trigger] Buried Blade on [Hit], no more than once every second",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "2"
+    ]
+   },
+   {
+    "c": [
+     "100|#",
+     "#"
+    ],
+    "t": "Supported Skills [Trigger] Buried Blade on [Hit], no more than once every {1} seconds",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "2"
+    ]
+   }
+  ]
+ },
+ {
+  "stats": [
    "support_trusty_companion_minion_life_+%_final"
   ],
   "rows": [
@@ -15900,6 +16003,30 @@
  },
  {
   "stats": [
+   "active_skill_projectile_count_+%_final_while_dual_wielding"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "[DualWield|쌍수 장착] 시 {0}% 증폭된 [Projectile|투사체]를 무기들로 나누어 발사함",
+    "h": []
+   },
+   {
+    "c": [
+     "#|-1"
+    ],
+    "t": "[DualWield|쌍수 장착] 시 {0}% 감폭된 [Projectile|투사체]를 무기들로 나누어 발사함",
+    "h": [
+     "negate",
+     "1"
+    ]
+   }
+  ]
+ },
+ {
+  "stats": [
    "sunder_wave_radius_+_per_step"
   ],
   "rows": [
@@ -16928,6 +17055,28 @@
  },
  {
   "stats": [
+   "active_skill_base_all_damage_%_to_gain_as_chaos_vs_engulfed_enemies"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#",
+     "table_only"
+    ],
+    "t": "[EngulfedInDarkness|휩싸인] 대상에게 [Chaos|카오스]로 [Gain|획득]하는 피해@{0}%",
+    "h": []
+   },
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "[EngulfedInDarkness|어둠에 휩싸인] 대상에게 주는 피해의 {0}%를\\n[Chaos|카오스] 피해로 [Gain|획득]",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
    "active_skill_base_all_damage_%_to_gain_as_cold"
   ],
   "rows": [
@@ -17061,6 +17210,49 @@
      "#|-1"
     ],
     "t": "적의 [Freeze|동결]을 [Consume|소모]하여 {0}% 감폭한 피해를 줌",
+    "h": [
+     "negate",
+     "1"
+    ]
+   }
+  ]
+ },
+ {
+  "stats": [
+   "active_skill_consume_wind_blade_with_magnitude_+%_final_on_hit"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#",
+     "table_only"
+    ],
+    "t": "[WindBlades|바람 칼날]이 증폭된 피해를 저장한 것처럼 활성화@{0}%",
+    "h": []
+   },
+   {
+    "c": [
+     "#|1",
+     "table_only"
+    ],
+    "t": "[WindBlades|바람 칼날]이 감폭된 피해를 저장한 것처럼 활성화@{0}%",
+    "h": [
+     "negate",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "[Hit|명중] 시 대상의 [WindBlades|바람 칼날]이 {0}% 증폭된 피해를 저장한 것처럼 즉시 활성화",
+    "h": []
+   },
+   {
+    "c": [
+     "#|-1"
+    ],
+    "t": "[Hit|명중] 시 대상의 [WindBlades|바람 칼날]이 {0}% 감폭된 피해를 저장한 것처럼 즉시 활성화",
     "h": [
      "negate",
      "1"
@@ -18517,6 +18709,20 @@
  },
  {
   "stats": [
+   "base_cooldown_count"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "재사용 횟수 {0:+d}회",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
    "base_damage_taken_+%"
   ],
   "rows": [
@@ -19754,6 +19960,101 @@
      "1|#"
     ],
     "t": "{0}% 확률로 추가 충격파",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
+   "display_attack_X_hits_with_both_weapons_while_dual_wielding"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1"
+    ],
+    "t": "[DualWield|쌍수 장착] 시 첫 번째 [Attack|공격]이\\n두 무기를 모두 각각 [Hit|명중]시킴",
+    "h": []
+   },
+   {
+    "c": [
+     "2"
+    ],
+    "t": "[DualWield|쌍수 장착] 시 두 번째 [Attack|공격]이\\n두 무기를 모두 각각 [Hit|명중]시킴",
+    "h": []
+   },
+   {
+    "c": [
+     "3"
+    ],
+    "t": "[DualWield|쌍수 장착] 시 세 번째 [Attack|공격]이\\n두 무기를 모두 각각 [Hit|명중]시킴",
+    "h": []
+   },
+   {
+    "c": [
+     "4"
+    ],
+    "t": "[DualWield|쌍수 장착] 시 세 번째 [Attack|공격]이\\n두 무기를 모두 각각 [Hit|명중]시킴",
+    "h": []
+   },
+   {
+    "c": [
+     "5"
+    ],
+    "t": "[DualWield|쌍수 장착] 시 다섯 번째 [Attack|공격]이\\n두 무기를 모두 각각 [Hit|명중]시킴",
+    "h": []
+   },
+   {
+    "c": [
+     "6"
+    ],
+    "t": "[DualWield|쌍수 장착] 시 여섯 번째 [Attack|공격]이\\n두 무기를 모두 각각 [Hit|명중]시킴",
+    "h": []
+   },
+   {
+    "c": [
+     "23"
+    ],
+    "t": "[DualWield|쌍수 장착] 시 두 번째 및 세 번째 [Attack|공격]이\\n두 무기를 모두 각각 [Hit|명중]시킴",
+    "h": []
+   },
+   {
+    "c": [
+     "23"
+    ],
+    "t": "[DualWield|쌍수 장착] 시 두 번째 및 세 번째 [Attack|공격]이\\n두 무기를 모두 각각 [Hit|명중]시킴",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
+   "display_hits_X_additional_times_while_dual_wielding",
+   "display_additional_dual_wield_hits_use_off_hand"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1",
+     "0"
+    ],
+    "t": "[DualWield|쌍수 장착] 시 주 무기를 추가로 [Hit|명중]시킴",
+    "h": []
+   },
+   {
+    "c": [
+     "1",
+     "1"
+    ],
+    "t": "[DualWield|쌍수 장착] 시 보조 장비를 추가로 [Hit|명중]시킴",
+    "h": []
+   },
+   {
+    "c": [
+     "2|#",
+     "0"
+    ],
+    "t": "[DualWield|쌍수 장착] 시 추가로 {0}회 [Hit|명중]시킴",
     "h": []
    }
   ]
@@ -21949,6 +22250,78 @@
  },
  {
   "stats": [
+   "number_of_additional_chains_to_add_after_hitting_the_first_poisoned_target"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#",
+     "table_only"
+    ],
+    "t": "[Poison|중독]된 대상 [Hit|명중] 후 [Chain|연쇄]@{0:+d}",
+    "h": []
+   },
+   {
+    "c": [
+     "1"
+    ],
+    "t": "[Poison|중독]된 대상 [Hit|명중] 후 [Chain|연쇄]되는 횟수 {0:+d}",
+    "h": []
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "[Poison|중독]된 대상 [Hit|명중] 후 [Chain|연쇄]되는 횟수 {0:+d}",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
+   "number_of_additional_chains_when_ambushing"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#",
+     "table_only"
+    ],
+    "t": "[Ambushing|매복] 시 [Chain|연쇄]@{0:+d}%",
+    "h": []
+   },
+   {
+    "c": [
+     "1"
+    ],
+    "t": "[Ambushing|매복] 시 [Chain|연쇄] 횟수 {0:+d}",
+    "h": []
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "[Ambushing|매복] 시 [Chain|연쇄] 횟수 {0:+d}",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
+   "number_of_additional_poison_stacks_while_dual_wielding"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "[DualWield|쌍수 장착] 중 대상이 동시에 영향을 받을 수 있는 플레이어의 [Poison|중독] 효과 개수 {0:+d}",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
    "number_of_marks_allowed_per_type"
   ],
   "rows": [
@@ -22841,6 +23214,30 @@
  },
  {
   "stats": [
+   "skill_reset_a_cooldown_charge_only_from_empty_on_kill_with_any_skill",
+   "skill_cannot_reset_cooldown_charges_when_above_X_level"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#",
+     "0"
+    ],
+    "t": "이 스킬의 사용 횟수가 없을 때 적 처치 시\\n이 스킬의 재사용 대기시간 초기화",
+    "h": []
+   },
+   {
+    "c": [
+     "#",
+     "#"
+    ],
+    "t": "이 스킬의 사용 횟수가 없고 플레이어가 {1}레벨 이하일 때\\n적 처치 시 이 스킬의 재사용 대기시간 초기화",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
    "skill_shade_base_maximum_life"
   ],
   "rows": [
@@ -23072,6 +23469,51 @@
      "milliseconds_to_seconds",
      "2"
     ]
+   }
+  ]
+ },
+ {
+  "stats": [
+   "sword_dash_consume_%_of_blood_loss",
+   "sword_dash_%_consumed_blood_loss_to_deal_as_life_loss",
+   "sword_dash_blood_loss_percent_of_max_life_consumed_to_apply_1_sec_life_loss"
+  ],
+  "rows": [
+   {
+    "c": [
+     "100",
+     "100",
+     "#"
+    ],
+    "t": "대상의 [BloodLoss|혈액상실]을 소모하여 대상이 그만큼의 생명력을 1초당 최대 생명력의 {2}% 속도로 [LifeLoss|잃게] 만듦",
+    "h": []
+   },
+   {
+    "c": [
+     "100",
+     "#",
+     "#"
+    ],
+    "t": "대상의 [BloodLoss|혈액상실]을 소모하여 대상이 소모한 [BloodLoss|혈액상실]의 {1}%와 동일한 생명력을 1초당 최대 생명력의 {2}% 속도로 [LifeLoss|잃게] 만듦",
+    "h": []
+   },
+   {
+    "c": [
+     "#",
+     "100",
+     "#"
+    ],
+    "t": "대상에게 적용된 [BloodLoss|혈액상실]의 {0}%를 소모하여 대상이 그만큼의 생명력을 1초당 최대 생명력의 {2}% 속도로 [LifeLoss|잃게] 만듦",
+    "h": []
+   },
+   {
+    "c": [
+     "#",
+     "#",
+     "#"
+    ],
+    "t": "대상에게 적용된 [BloodLoss|혈액상실]의 {0}%를 소모하여 대상이 소모한 [BloodLoss|혈액상실]의 {1}%와 동일한 생명력을 1초당 최대 생명력의 {2}% 속도로 [LifeLoss|잃게] 만듦",
+    "h": []
    }
   ]
  },
@@ -23432,6 +23874,43 @@
      "#"
     ],
     "t": "[VerisiumInfusion|베리시움 주입] {0} 생성",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
+   "viper_strike_on_first_hit_from_stealth_empower_the_next_X_melee_attacks_to_trigger_poison_nova"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#",
+     "table_only"
+    ],
+    "t": "[Melee] [Attack|Attacks] [Empowered]@{0}",
+    "h": []
+   },
+   {
+    "c": [
+     "#",
+     "gem_quality"
+    ],
+    "t": "[Empowered|Empowers] {0:+d} [Melee] [Attack|Attacks]",
+    "h": []
+   },
+   {
+    "c": [
+     "1"
+    ],
+    "t": "[Ambushing] an enemy [Empowered|Empowers] your next [Melee] [Attack] to [Trigger] Virulent Burst on [Hit]",
+    "h": []
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "[Ambushing] an enemy [Empowered|Empowers] your next {0} [Melee] [Attack|Attacks] to [Trigger] Virulent Burst on [Hit]",
     "h": []
    }
   ]
@@ -23830,6 +24309,44 @@
     ],
     "t": "전력 타격이 적 {0}명을 추가 대상으로 지정",
     "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
+   "warcry_intimidate_for_ms"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#",
+     "table_only"
+    ],
+    "t": "[Intimidate|위협] 지속시간@{0}초",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "1000"
+    ],
+    "t": "{0}초 동안 적 [Intimidate|위협]",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "{0}초 동안 적 [Intimidate|위협]",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
    }
   ]
  },
@@ -38838,6 +39355,23 @@
      "1|#"
     ],
     "t": "1초마다 {0}의 [Chaos|카오스] 피해를 줌",
+    "h": [
+     "per_minute_to_per_second",
+     "1"
+    ]
+   }
+  ]
+ },
+ {
+  "stats": [
+   "base_chaos_damage_to_deal_per_minute_if_target_has_decay"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "대상에게 부패가 걸려 있을 때 1초마다 주는 [Chaos|카오스] 피해 {0:+}",
     "h": [
      "per_minute_to_per_second",
      "1"
@@ -60300,6 +60834,20 @@
  },
  {
   "stats": [
+   "active_skill_base_number_of_rapid_fire_repeats"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "{0}회 반복",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
    "active_skill_life_gained_on_cull"
   ],
   "rows": [
@@ -61788,6 +62336,28 @@
      "milliseconds_to_seconds_2dp_if_required",
      "1"
     ]
+   }
+  ]
+ },
+ {
+  "stats": [
+   "apply_ruptured_bleeding_as_%_of_physical_damage_dealt"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#",
+     "table_only"
+    ],
+    "t": "[Physical|물리] 피해로 인해 [Rupture|파열]되는 [Bleeding|출혈]@{0}%",
+    "h": []
+   },
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "[Bleeding|출혈] 중인 대상 [Hit|명중] 시 준 [Physical|물리] [Hit|명중] 피해의 {0}%와 동일한 [Bleeding|출혈] [Rupture|파열]",
+    "h": []
    }
   ]
  },
@@ -124227,6 +124797,264 @@
    }
   ],
   "skill": [
+   "Bloodied Blade"
+  ]
+ },
+ {
+  "stats": [
+   "active_skill_base_area_of_effect_radius"
+  ],
+  "rows": [
+   {
+    "c": [
+     "10"
+    ],
+    "t": "폭발 반경 {0}미터",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "폭발 반경 {0}미터",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Bloodied Blade"
+  ]
+ },
+ {
+  "stats": [
+   "active_skill_base_area_of_effect_radius"
+  ],
+  "rows": [
+   {
+    "c": [
+     "10"
+    ],
+    "t": "원반 반경 {0}미터",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "원반 반경 {0}미터",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Sand Scour"
+  ]
+ },
+ {
+  "stats": [
+   "base_skill_effect_duration"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1000"
+    ],
+    "t": "원반 지속시간 {0}초",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "원반 지속시간 {0}초",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Sand Scour"
+  ]
+ },
+ {
+  "stats": [
+   "sand_disk_final_area_of_effect_+%_final"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "원반의 효과 범위가 기본 지속시간에 걸쳐\\n최대 {0}% 확장",
+    "h": []
+   },
+   {
+    "c": [
+     "#|-1"
+    ],
+    "t": "원반의 효과 범위가 기본 지속시간에 걸쳐\\n최대 {0}% 축소",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Sand Scour"
+  ]
+ },
+ {
+  "stats": [
+   "active_skill_base_area_of_effect_radius"
+  ],
+  "rows": [
+   {
+    "c": [
+     "10"
+    ],
+    "t": "칼날 반경 {0}미터",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "칼날 반경 {0}미터",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Sand Scour"
+  ]
+ },
+ {
+  "stats": [
+   "active_skill_base_area_of_effect_radius"
+  ],
+  "rows": [
+   {
+    "c": [
+     "10"
+    ],
+    "t": "원반 반경 {0}미터",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "원반 반경 {0}미터",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Sand Scour"
+  ]
+ },
+ {
+  "stats": [
+   "base_skill_effect_duration"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1000"
+    ],
+    "t": "원반 지속시간 {0}초",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "원반 지속시간 {0}초",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Sand Scour"
+  ]
+ },
+ {
+  "stats": [
+   "sand_disk_final_area_of_effect_+%_final"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "원반의 효과 범위가 기본 지속시간에 걸쳐 최대 {0}% 확장",
+    "h": []
+   },
+   {
+    "c": [
+     "#|-1"
+    ],
+    "t": "원반의 효과 범위가 기본 지속시간에 걸쳐 최대 {0}% 축소",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Sand Scour"
+  ]
+ },
+ {
+  "stats": [
+   "active_skill_base_area_of_effect_radius"
+  ],
+  "rows": [
+   {
+    "c": [
+     "10"
+    ],
+    "t": "폭발 반경 {0}미터",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "폭발 반경 {0}미터",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
    "Chaotic Surge"
   ]
  },
@@ -124591,6 +125419,23 @@
  },
  {
   "stats": [
+   "skill_specific_stat_description_mode"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "다른 방법으로는 [Poison|중독]을 유발할 수 없음",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Cobra Lash"
+  ]
+ },
+ {
+  "stats": [
    "skill_combat_frenzy_x_ms_cooldown"
   ],
   "rows": [
@@ -124696,6 +125541,168 @@
   ],
   "skill": [
    "Concussive Runes"
+  ]
+ },
+ {
+  "stats": [
+   "active_skill_base_area_of_effect_radius"
+  ],
+  "rows": [
+   {
+    "c": [
+     "10"
+    ],
+    "t": "충격파 반경 {0}미터",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "충격파 반경 {0}미터",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Concussive Trap"
+  ]
+ },
+ {
+  "stats": [
+   "skill_specific_stat_description_mode"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "[Hit|명중] 시 [Freeze|동결]을 [Consume|소모]하여 얼어붙은 폭발을 일으킴\\n[Hit|명중] 시 [Ignite|점화]를 [Consume|소모]하여 잉걸불 격발을 일으킴",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Concussive Trap"
+  ]
+ },
+ {
+  "stats": [
+   "concussive_trap_gas_cloud_total_%_expansion"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#",
+     "table_only"
+    ],
+    "t": "부여되는 가스 구름 효과 범위@{0}%",
+    "h": []
+   },
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "범위 내 가스 구름의 효과 범위 {0}% 증폭",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Concussive Trap"
+  ]
+ },
+ {
+  "stats": [
+   "active_skill_base_area_of_effect_radius"
+  ],
+  "rows": [
+   {
+    "c": [
+     "10"
+    ],
+    "t": "폭발 반경 {0}미터",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "폭발 반경 {0}미터",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Concussive Trap"
+  ]
+ },
+ {
+  "stats": [
+   "active_skill_base_area_of_effect_radius"
+  ],
+  "rows": [
+   {
+    "c": [
+     "10"
+    ],
+    "t": "[IgnitedGround|점화 지대] 반경 {0}미터",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "[IgnitedGround|점화 지대] 반경 {0}미터",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Concussive Trap"
+  ]
+ },
+ {
+  "stats": [
+   "base_skill_effect_duration"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1000"
+    ],
+    "t": "[IgnitedGround|점화 지대] 지속시간 {0}초",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "[IgnitedGround|점화 지대] 지속시간 {0}초",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Concussive Trap"
   ]
  },
  {
@@ -126070,6 +127077,151 @@
  },
  {
   "stats": [
+   "active_skill_base_area_of_effect_radius"
+  ],
+  "rows": [
+   {
+    "c": [
+     "10"
+    ],
+    "t": "충격 반경 {0}미터",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "충격 반경 {0}미터",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Crushing Earth"
+  ]
+ },
+ {
+  "stats": [
+   "crushing_earth_area_of_effect_+%_final_per_stage"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "[GainsStages|단계] 하나당 효과 범위 {0}% 증폭",
+    "h": []
+   },
+   {
+    "c": [
+     "#|-1"
+    ],
+    "t": "[GainsStages|단계] 하나당 효과 범위 {0}% 감폭",
+    "h": [
+     "negate",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Crushing Earth"
+  ]
+ },
+ {
+  "stats": [
+   "crushing_earth_damage_+%_final_per_stage"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "[GainsStages|단계] 하나당 주는 피해 {0}% 증폭",
+    "h": []
+   },
+   {
+    "c": [
+     "#|-1"
+    ],
+    "t": "[GainsStages|단계] 하나당 주는 피해 {0}% 감폭",
+    "h": [
+     "negate",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Crushing Earth"
+  ]
+ },
+ {
+  "stats": [
+   "crushing_earth_max_stages"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "{0}의 최대 단계",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Crushing Earth"
+  ]
+ },
+ {
+  "stats": [
+   "crushing_earth_max_stages_per_additional_projectile"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "[Projectile|투사체] 개수 속성이 투사체 개수가 아닌 [GainsStages|단계] 최대치에 적용",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Crushing Earth"
+  ]
+ },
+ {
+  "stats": [
+   "crushing_earth_stun_buildup_+%_final_per_stage"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "[GainsStages|단계] 하나당 [Stun|기절] 축적 {0}% 증폭",
+    "h": []
+   },
+   {
+    "c": [
+     "#|-1"
+    ],
+    "t": "[GainsStages|단계] 하나당 [Stun|기절] 축적 {0}% 감폭",
+    "h": [
+     "negate",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Crushing Earth"
+  ]
+ },
+ {
+  "stats": [
    "crushing_fear_area_of_effect_+%_final_per_power_of_culled_enemy"
   ],
   "rows": [
@@ -126863,6 +128015,341 @@
   ],
   "skill": [
    "Vaal Standard"
+  ]
+ },
+ {
+  "stats": [
+   "cyclone_empower_duration_ms"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1000",
+     "gem_quality"
+    ],
+    "t": "피와 모래 강화 효과가 {0}초 추가로 지속",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#",
+     "gem_quality"
+    ],
+    "t": "피와 모래 강화 효과가 {0}초 추가로 지속",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "1000"
+    ],
+    "t": "피와 모래 강화 효과가 {0}초 지속",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "피와 모래 강화 효과가 {0}초 지속",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Cyclone"
+  ]
+ },
+ {
+  "stats": [
+   "skill_specific_stat_description_mode"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "[Channelling|집중 유지]하는 동안 [Knockback|밀려날] 수 없음",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Cyclone"
+  ]
+ },
+ {
+  "stats": [
+   "twister_gain_%_elemental_damage_of_corresponding_type"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#",
+     "table_only"
+    ],
+    "t": "원소 회오리바람 피해 [Gain|획득]@{0}%",
+    "h": []
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "원소 회오리바람이 피해의 {0}%를 해당하는 [ElementalDamage|유형]의 피해로 [Gain|획득]",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Cyclone"
+  ]
+ },
+ {
+  "stats": [
+   "sand_disk_base_number_of_disks_to_create",
+   "cyclone_sand_coating_disk_frequency_ms"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1",
+     "1000"
+    ],
+    "t": "1초마다 원반 {0}개 방출",
+    "h": []
+   },
+   {
+    "c": [
+     "1",
+     "#"
+    ],
+    "t": "{1}초마다 원반 {0}개 방출",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "2"
+    ]
+   },
+   {
+    "c": [
+     "#",
+     "1000"
+    ],
+    "t": "1초마다 원반 {0}개 방출",
+    "h": []
+   },
+   {
+    "c": [
+     "#",
+     "#"
+    ],
+    "t": "{1}초마다 원반 {0}개 방출",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "2"
+    ]
+   }
+  ],
+  "skill": [
+   "Cyclone"
+  ]
+ },
+ {
+  "stats": [
+   "sand_disk_hit_frequency_ms"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1000"
+    ],
+    "t": "원반이 {0}초마다 적중",
+    "h": [
+     "milliseconds_to_seconds_2dp",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "원반이 {0}초마다 적중",
+    "h": [
+     "milliseconds_to_seconds_2dp",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "원반들이 {0}초마다 [Hit|명중]",
+    "h": [
+     "milliseconds_to_seconds_2dp",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Cyclone"
+  ]
+ },
+ {
+  "stats": [
+   "active_skill_base_area_of_effect_radius"
+  ],
+  "rows": [
+   {
+    "c": [
+     "10"
+    ],
+    "t": "원반 반경 {0}미터",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "원반 반경 {0}미터",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Cyclone"
+  ]
+ },
+ {
+  "stats": [
+   "base_skill_effect_duration"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1000"
+    ],
+    "t": "원반 지속시간 {0}초",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "원반 지속시간 {0}초",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Cyclone"
+  ]
+ },
+ {
+  "stats": [
+   "sand_disk_final_area_of_effect_+%_final"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "원반의 효과 범위가 기본 지속시간에 걸쳐 최대 {0}% 확장",
+    "h": []
+   },
+   {
+    "c": [
+     "#|-1"
+    ],
+    "t": "원반의 효과 범위가 기본 지속시간에 걸쳐 최대 {0}% 축소",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Cyclone"
+  ]
+ },
+ {
+  "stats": [
+   "active_skill_base_area_of_effect_radius"
+  ],
+  "rows": [
+   {
+    "c": [
+     "10"
+    ],
+    "t": "파장 반경 {0}미터",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "파장 반경 {0}미터",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Cyclone"
+  ]
+ },
+ {
+  "stats": [
+   "blood_slash_number_of_waves",
+   "cyclone_blood_coating_wave_frequency_ms"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1",
+     "1000"
+    ],
+    "t": "1초마다 소용돌이 모양으로 파장 {0}개 방출",
+    "h": []
+   },
+   {
+    "c": [
+     "1",
+     "#"
+    ],
+    "t": "{1}초마다 소용돌이 모양으로 파장 {0}개 방출",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "2"
+    ]
+   },
+   {
+    "c": [
+     "#",
+     "1000"
+    ],
+    "t": "1초마다 소용돌이 모양으로 파장 {0}개 방출",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Cyclone"
   ]
  },
  {
@@ -127841,6 +129328,23 @@
   ],
   "skill": [
    "Earthquake"
+  ]
+ },
+ {
+  "stats": [
+   "skill_specific_stat_description_mode"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "균열이 끝나는 위치에서 매장된 칼날 [Trigger|발동]",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Earthrend"
   ]
  },
  {
@@ -129096,6 +130600,146 @@
   "rows": [
    {
     "c": [
+     "1"
+    ],
+    "t": "폭발 반경 {0}미터",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "폭발 반경 {0}미터",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "10"
+    ],
+    "t": "폭발 반경 {0}미터",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "폭발 반경 {0}미터",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Engage"
+  ]
+ },
+ {
+  "stats": [
+   "active_skill_base_area_of_effect_radius"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1"
+    ],
+    "t": "폭발 반경 {0}미터",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "폭발 반경 {0}미터",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "10"
+    ],
+    "t": "폭발 반경 {0}미터",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "폭발 반경 {0}미터",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Blade of Night"
+  ]
+ },
+ {
+  "stats": [
+   "base_skill_effect_duration"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1000"
+    ],
+    "t": "어둠에 휩싸임 지속시간 {0}초",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "어둠에 휩싸임 지속시간 {0}초",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "어둠에 휩싸임 지속시간 {0}초",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Blade of Night"
+  ]
+ },
+ {
+  "stats": [
+   "active_skill_base_area_of_effect_radius"
+  ],
+  "rows": [
+   {
+    "c": [
      "10"
     ],
     "t": "균열 길이 {0}미터",
@@ -129550,6 +131194,30 @@
   ],
   "skill": [
    "Eternal Rage"
+  ]
+ },
+ {
+  "stats": [
+   "inflict_impale_X_times_on_hit"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1"
+    ],
+    "t": "[Hit|명중]하지 않지만, [Hit|명중]한 것처럼 대상들을 [Impale|꿰뚫음]",
+    "h": []
+   },
+   {
+    "c": [
+     "2|#"
+    ],
+    "t": "[Hit|명중]하지 않지만, [Hit|명중]한 것처럼 대상들을 {0}회 [Impale|꿰뚫음]",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Ethereal Knives"
   ]
  },
  {
@@ -130822,6 +132490,36 @@
   ],
   "skill": [
    "Ferocious Roar"
+  ]
+ },
+ {
+  "stats": [
+   "active_skill_base_area_of_effect_radius"
+  ],
+  "rows": [
+   {
+    "c": [
+     "10"
+    ],
+    "t": "폭발 반경 {0}미터",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "폭발 반경 {0}미터",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Fire Trap"
   ]
  },
  {
@@ -132530,6 +134228,84 @@
   ],
   "skill": [
    "Freezing Salvo"
+  ]
+ },
+ {
+  "stats": [
+   "active_skill_base_area_of_effect_radius"
+  ],
+  "rows": [
+   {
+    "c": [
+     "10"
+    ],
+    "t": "폭발 반경 {0}미터",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "폭발 반경 {0}미터",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "폭발 반경 {0}미터",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Freezing Trap"
+  ]
+ },
+ {
+  "stats": [
+   "freezing_trap_number_of_secondary_explosions"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1"
+    ],
+    "t": "소규모 폭발 {0}회 생성",
+    "h": []
+   },
+   {
+    "c": [
+     "2|#"
+    ],
+    "t": "소규모 폭발 {0}회 생성",
+    "h": []
+   },
+   {
+    "c": [
+     "1"
+    ],
+    "t": "소규모 폭발 {0}회 생성",
+    "h": []
+   },
+   {
+    "c": [
+     "2|#"
+    ],
+    "t": "소규모 폭발 {0}회 생성",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Freezing Trap"
   ]
  },
  {
@@ -134691,6 +136467,96 @@
     "c": [
      "10"
     ],
+    "t": "베기 길이 {0}미터",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "베기 길이 {0}미터",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Haemorrhage"
+  ]
+ },
+ {
+  "stats": [
+   "active_skill_base_area_of_effect_radius"
+  ],
+  "rows": [
+   {
+    "c": [
+     "10"
+    ],
+    "t": "베기 길이 {0}미터",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "베기 길이 {0}미터",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Haemorrhage"
+  ]
+ },
+ {
+  "stats": [
+   "active_skill_base_area_of_effect_radius"
+  ],
+  "rows": [
+   {
+    "c": [
+     "10"
+    ],
+    "t": "폭발 반경 {0}미터",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "폭발 반경 {0}미터",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Haemorrhage"
+  ]
+ },
+ {
+  "stats": [
+   "active_skill_base_area_of_effect_radius"
+  ],
+  "rows": [
+   {
+    "c": [
+     "10"
+    ],
     "t": "충격 반경 {0}미터",
     "h": [
      "divide_by_ten_1dp_if_required",
@@ -136334,6 +138200,7 @@
   "skill": [
    "Fragments Of The Past",
    "Fragments Of The Past",
+   "Freezing Trap",
    "Ice-Tipped Arrows",
    "Escape Shot"
   ]
@@ -137452,6 +139319,63 @@
  },
  {
   "stats": [
+   "active_skill_base_area_of_effect_radius"
+  ],
+  "rows": [
+   {
+    "c": [
+     "10"
+    ],
+    "t": "함성 반경 {0}미터",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "함성 반경 {0}미터",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Intimidate"
+  ]
+ },
+ {
+  "stats": [
+   "skill_specific_stat_description_mode",
+   "insulting_cry_max_triggered_shockwaves_per_action"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#",
+     "1"
+    ],
+    "t": "[Empowered|강화]된 [Attack|공격]이 처음 [Hit|명중]한 적 1마리에게서 충격파 [Trigger|발동]",
+    "h": []
+   },
+   {
+    "c": [
+     "#",
+     "#"
+    ],
+    "t": "[Empowered|강화]된 [Attack|공격]이 처음 [Hit|명중]한 적 최대 {1}마리에게서 충격파 [Trigger|발동]",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Intimidate"
+  ]
+ },
+ {
+  "stats": [
    "base_remnant_duration_ms"
   ],
   "rows": [
@@ -137572,6 +139496,100 @@
   ],
   "skill": [
    "Into The Shadows"
+  ]
+ },
+ {
+  "stats": [
+   "skill_buff_grants_jagged_edge_melee_attack_minimum_added_physical_damage",
+   "skill_buff_grants_jagged_edge_melee_attack_maximum_added_physical_damage"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#",
+     "#",
+     "table_only"
+    ],
+    "t": "파편 하나당 추가 [Melee|근접] [Physical|물리] 피해@{0}~{1}",
+    "h": []
+   },
+   {
+    "c": [
+     "#",
+     "#"
+    ],
+    "t": "파편 하나당 [Melee|근접] [Attack|공격] 시 [Physical|물리] 피해 {0}~{1} 추가",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Jagged Edge"
+  ]
+ },
+ {
+  "stats": [
+   "skill_buff_grants_jagged_edge_base_buff_duration_ms"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#",
+     "table_only"
+    ],
+    "t": "파편 지속시간@{0}",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "1000"
+    ],
+    "t": "파편 지속시간 {0}초",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "파편 지속시간 {0}초",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Jagged Edge"
+  ]
+ },
+ {
+  "stats": [
+   "skill_buff_grants_maximum_jagged_edges_+"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#",
+     "table_only"
+    ],
+    "t": "파편 최대치@{0}개",
+    "h": []
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "파편 최대 {0}개",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Jagged Edge"
   ]
  },
  {
@@ -139739,6 +141757,203 @@
  },
  {
   "stats": [
+   "anvil_hit_limit"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#",
+     "gem_quality"
+    ],
+    "t": "모루가 파괴되기까지 [Hit|명중] 횟수 {0:+d}",
+    "h": []
+   },
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "모루가 {0}회 [Hit|명중] 후 파괴됨",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Molten Forge"
+  ]
+ },
+ {
+  "stats": [
+   "active_skill_base_area_of_effect_radius"
+  ],
+  "rows": [
+   {
+    "c": [
+     "10"
+    ],
+    "t": "충격파 반경 {0}미터",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "충격파 반경 {0}미터",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Molten Forge"
+  ]
+ },
+ {
+  "stats": [
+   "anvil_area_of_effect_+%_final_per_1_unit_of_knockback"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "명중이 유발했을 [Knockback|밀어내기]\\n0.1미터당 효과 범위 {0}% 증폭",
+    "h": []
+   },
+   {
+    "c": [
+     "#|-1"
+    ],
+    "t": "명중이 유발했을 [Knockback|밀어내기]\\n0.1미터당 효과 범위 {0}% 감폭",
+    "h": [
+     "negate",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Molten Forge"
+  ]
+ },
+ {
+  "stats": [
+   "anvil_shockwave_cooldown_ms"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1000"
+    ],
+    "t": "충격파가 1초마다 1번씩 발동 가능",
+    "h": []
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "충격파가 {0}초마다 1번씩 발동 가능",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Molten Forge"
+  ]
+ },
+ {
+  "stats": [
+   "anvil_physical_damage_%_as_fire_if_ignited"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "모루가 [Ignite|점화]된 동안 [Physical|물리] 피해의 {0}%를 [Gain|추가] [Fire|화염] 피해로 획득",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Molten Forge"
+  ]
+ },
+ {
+  "stats": [
+   "active_skill_base_area_of_effect_radius"
+  ],
+  "rows": [
+   {
+    "c": [
+     "10"
+    ],
+    "t": "충격 반경 {0}미터",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "충격 반경 {0}미터",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Molten Forge"
+  ]
+ },
+ {
+  "stats": [
+   "skill_unscalable_fall_time_ms"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#",
+     "table_only"
+    ],
+    "t": "떨어지는 모루 지연시간@{0}초",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "1000"
+    ],
+    "t": "떨어지는 모루 지연시간 {0}초",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "떨어지는 모루 지연시간 {0}초",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Molten Forge"
+  ]
+ },
+ {
+  "stats": [
    "active_skill_base_area_of_effect_radius"
   ],
   "rows": [
@@ -140830,6 +143045,374 @@
  },
  {
   "stats": [
+   "surpassing_chance_%_to_gain_x_scrap_part_remnants_on_grenade_or_trap_detonation"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#",
+     "table_only"
+    ],
+    "t": "고철 부품 [Remnant|잔류물]을 생성할 [Surpassing|초과 확률]@{0}%",
+    "h": []
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "플레이어의 [Grenade|유탄] 또는 [Trap|덫] 기폭 시 {0}%의 [Surpassing|초과 확률]로 고철 부품 [Remnant|잔류물] 생성",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Scrap Collector"
+  ]
+ },
+ {
+  "stats": [
+   "base_remnant_duration_ms"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1000"
+    ],
+    "t": "고철 [Remnant|잔류물] {0}초 동안 지속",
+    "h": [
+     "milliseconds_to_seconds_0dp",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "고철 [Remnant|잔류물] {0}초 동안 지속",
+    "h": [
+     "milliseconds_to_seconds_0dp",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Scrap Collector"
+  ]
+ },
+ {
+  "stats": [
+   "x_scrap_parts_become_1_ordnance"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "고철 부품 {0}개 획득 후 [Ordnance|군수품] 1개 획득",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Scrap Collector"
+  ]
+ },
+ {
+  "stats": [
+   "skill_buff_grants_maximum_ordnance_+"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "[Ordnance|군수품] 최대 {0:+d}개",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Scrap Collector"
+  ]
+ },
+ {
+  "stats": [
+   "active_skill_base_area_of_effect_radius"
+  ],
+  "rows": [
+   {
+    "c": [
+     "10"
+    ],
+    "t": "드릴 길이 {0}미터",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "드릴 길이 {0}미터",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Perforate"
+  ]
+ },
+ {
+  "stats": [
+   "perforate_area_of_effect_+%_final_with_two_handed_weapon"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "[Two-Handed|양손 무기]의 효과 범위 {0}% 증폭",
+    "h": []
+   },
+   {
+    "c": [
+     "#|-1"
+    ],
+    "t": "[Two-Handed|양손 무기]의 효과 범위 {0}% 감폭",
+    "h": [
+     "negate",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Perforate"
+  ]
+ },
+ {
+  "stats": [
+   "perforate_drill_hit_frequency_ms"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#",
+     "table_only"
+    ],
+    "t": "드릴 [Hit|명중] 간격@{0}초",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "1000"
+    ],
+    "t": "드릴이 1초마다 1번 [Hit|명중]",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "드릴이 {0}초마다 [Hit|명중]",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Perforate"
+  ]
+ },
+ {
+  "stats": [
+   "active_skill_base_area_of_effect_radius"
+  ],
+  "rows": [
+   {
+    "c": [
+     "10"
+    ],
+    "t": "파장 반경 {0}미터",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "파장 반경 {0}미터",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Perforate"
+  ]
+ },
+ {
+  "stats": [
+   "blood_slash_nova",
+   "blood_slash_number_of_waves"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#",
+     "1"
+    ],
+    "t": "폭발 형태로 파장 {1}개 방출",
+    "h": []
+   },
+   {
+    "c": [
+     "#",
+     "1"
+    ],
+    "t": "폭발 형태로 파장 {1}개 방출",
+    "h": []
+   },
+   {
+    "c": [
+     "#",
+     "#"
+    ],
+    "t": "폭발 형태로 파장 {1}개 방출",
+    "h": []
+   },
+   {
+    "c": [
+     "#",
+     "#"
+    ],
+    "t": "폭발 형태로 파장 {1}개 방출",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Perforate"
+  ]
+ },
+ {
+  "stats": [
+   "active_skill_base_area_of_effect_radius"
+  ],
+  "rows": [
+   {
+    "c": [
+     "10"
+    ],
+    "t": "원반 반경 {0}미터",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "원반 반경 {0}미터",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Perforate"
+  ]
+ },
+ {
+  "stats": [
+   "base_skill_effect_duration"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1000"
+    ],
+    "t": "원반 지속시간 {0}초",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "원반 지속시간 {0}초",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Perforate"
+  ]
+ },
+ {
+  "stats": [
+   "sand_disk_base_number_of_disks_to_create"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1"
+    ],
+    "t": "면 하나당 원반 {0}개 방출",
+    "h": []
+   },
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "면 하나당 원반 {0}개 방출",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Perforate"
+  ]
+ },
+ {
+  "stats": [
+   "sand_disk_final_area_of_effect_+%_final"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "원반의 효과 범위가 기본 지속시간에 걸쳐 최대 {0}% 확장",
+    "h": []
+   },
+   {
+    "c": [
+     "#|-1"
+    ],
+    "t": "원반의 효과 범위가 기본 지속시간에 걸쳐 최대 {0}% 축소",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Perforate"
+  ]
+ },
+ {
+  "stats": [
    "active_skill_base_area_of_effect_radius"
   ],
   "rows": [
@@ -140876,6 +143459,116 @@
   ],
   "skill": [
    "Permafrost Bolts"
+  ]
+ },
+ {
+  "stats": [
+   "active_skill_base_area_of_effect_radius",
+   "pestilent_volley_explosion_radius_+_if_target_poisoned"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#",
+     "!0",
+     "table_only"
+    ],
+    "t": "추가 [Poison|중독] 기본 반경@{1:+d}미터",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "2"
+    ]
+   },
+   {
+    "c": [
+     "10",
+     "0"
+    ],
+    "t": "폭발 반경 {0}미터",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#",
+     "0"
+    ],
+    "t": "폭발 반경 {0}미터",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "10",
+     "10"
+    ],
+    "t": "폭발 반경 {0}미터, [Poison|중독]된 대상에게\\n꽂히는 경우 {1:+d}미터",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1",
+     "divide_by_ten_1dp_if_required",
+     "2"
+    ]
+   },
+   {
+    "c": [
+     "#",
+     "10"
+    ],
+    "t": "폭발 반경 {0}미터, [Poison|중독]된 대상에게\\n꽂히는 경우 {1:+d}미터",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1",
+     "divide_by_ten_1dp_if_required",
+     "2"
+    ]
+   },
+   {
+    "c": [
+     "10",
+     "#"
+    ],
+    "t": "폭발 반경 {0}미터, [Poison|중독]된 대상에게\\n꽂히는 경우 {1:+d}미터",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1",
+     "divide_by_ten_1dp_if_required",
+     "2"
+    ]
+   },
+   {
+    "c": [
+     "#",
+     "#"
+    ],
+    "t": "폭발 반경 {0}미터, [Poison|중독]된 대상에게\\n꽂히는 경우 {1:+d}미터",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1",
+     "divide_by_ten_1dp_if_required",
+     "2"
+    ]
+   },
+   {
+    "c": [
+     "#",
+     "#"
+    ],
+    "t": "폭발 반경 {0}미터, [Poison|중독]된 대상에게\\n꽂히는 경우 {1:+d}미터",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1",
+     "divide_by_ten_1dp_if_required",
+     "2"
+    ]
+   }
+  ],
+  "skill": [
+   "Pestilent Volley"
   ]
  },
  {
@@ -141543,6 +144236,77 @@
   ],
   "skill": [
    "Spear Throw"
+  ]
+ },
+ {
+  "stats": [
+   "active_skill_base_area_of_effect_radius"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#",
+     "gem_quality"
+    ],
+    "t": "구름 반경 {0:+d}미터",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "10"
+    ],
+    "t": "구름 반경 {0}미터",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "구름 반경 {0}미터",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Release Toxins"
+  ]
+ },
+ {
+  "stats": [
+   "base_skill_effect_duration"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1000"
+    ],
+    "t": "구름 지속시간 {0}초",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "구름 지속시간 {0}초",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Release Toxins"
   ]
  },
  {
@@ -142927,6 +145691,58 @@
   "skill": [
    "Remnants of Kalguur",
    "Remnants of Kalguur"
+  ]
+ },
+ {
+  "stats": [
+   "active_skill_base_area_of_effect_radius"
+  ],
+  "rows": [
+   {
+    "c": [
+     "10",
+     "gem_quality"
+    ],
+    "t": "질주 폭 {0:+d}미터",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#",
+     "gem_quality"
+    ],
+    "t": "질주 폭 {0:+d}미터",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "10"
+    ],
+    "t": "질주 폭 {0}미터",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "질주 폭 {0}미터",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Rending Dash"
   ]
  },
  {
@@ -144424,6 +147240,236 @@
     "c": [
      "10"
     ],
+    "t": "충격 반경 {0}미터",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "충격 반경 {0}미터",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Seething Metal"
+  ]
+ },
+ {
+  "stats": [
+   "base_cooldown_modifiable_repeat_interval_ms",
+   "sword_assault_buried_blades_to_consume_per_interval"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#",
+     "#",
+     "table_only"
+    ],
+    "t": "매장된 칼날 액화 간격@{0}초",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "1000",
+     "1"
+    ],
+    "t": "1초마다 매장된 칼날 1개 액화",
+    "h": []
+   },
+   {
+    "c": [
+     "1|#",
+     "1"
+    ],
+    "t": "{0}초마다 매장된 칼날 1개 액화",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "1000",
+     "#"
+    ],
+    "t": "1초마다 매장된 칼날 {1}개 액화",
+    "h": []
+   },
+   {
+    "c": [
+     "1|#",
+     "#"
+    ],
+    "t": "{0}초마다 매장된 칼날 {1}개 액화",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Seething Metal"
+  ]
+ },
+ {
+  "stats": [
+   "base_skill_effect_duration"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1000"
+    ],
+    "t": "떠 있는 검 지속시간 {0}초",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "떠 있는 검 지속시간 {0}초",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Seething Metal"
+  ]
+ },
+ {
+  "stats": [
+   "sword_assault_surpassing_chance_%_to_generate_another_blade_per_additional_projectile"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "[Projectile|투사체] 개수 속성이 그 대신 추가 떠 있는 검을 획득할 [Surpassing|초과] 확률 {0}% 부여",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Seething Metal"
+  ]
+ },
+ {
+  "stats": [
+   "maximum_sword_assault_projectiles"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#",
+     "table_only"
+    ],
+    "t": "떠 있는 검 최대치@{0}",
+    "h": []
+   },
+   {
+    "c": [
+     "1"
+    ],
+    "t": "떠 있는 검 최대 {0}개 보유 가능",
+    "h": []
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "떠 있는 검 최대 {0}개 보유 가능",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Seething Metal"
+  ]
+ },
+ {
+  "stats": [
+   "active_skill_base_area_of_effect_radius"
+  ],
+  "rows": [
+   {
+    "c": [
+     "10"
+    ],
+    "t": "충격 반경 {0}미터",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "충격 반경 {0}미터",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Seething Metal"
+  ]
+ },
+ {
+  "stats": [
+   "base_skill_effect_duration"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1000"
+    ],
+    "t": "끓어오르는 검 지속시간 {0}초",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "끓어오르는 검 지속시간 {0}초",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Seething Metal"
+  ]
+ },
+ {
+  "stats": [
+   "active_skill_base_area_of_effect_radius"
+  ],
+  "rows": [
+   {
+    "c": [
+     "10"
+    ],
     "t": "함성 반경 {0}미터",
     "h": [
      "divide_by_ten_1dp_if_required",
@@ -145253,6 +148299,73 @@
   ],
   "skill": [
    "Shrapnel Trap"
+  ]
+ },
+ {
+  "stats": [
+   "active_skill_base_area_of_effect_radius"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "{0}미터 반경 내의 대상에게 [Hit|명중]하고 [Blind|실명]시킴",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Shroud"
+  ]
+ },
+ {
+  "stats": [
+   "active_skill_base_secondary_area_of_effect_radius"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "{0}미터 반경 내의 [Rarity|고유] 몬스터에게 [Blind|실명] 유발",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Shroud"
+  ]
+ },
+ {
+  "stats": [
+   "skill_reset_a_cooldown_charge_only_from_empty_on_kill_with_any_skill",
+   "skill_cannot_reset_cooldown_charges_when_above_X_level"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#",
+     "0"
+    ],
+    "t": "이 스킬의 사용 횟수가 없고 [Stealth|은신] 중이 아닐 때 적 처치 시\\n이 스킬의 재사용 대기시간이 초기화됨",
+    "h": []
+   },
+   {
+    "c": [
+     "#",
+     "#"
+    ],
+    "t": "이 스킬의 사용 횟수가 없고 [Stealth|은신] 중이 아니며 {1}레벨 이하일 때\\n적 처치 시 이 스킬의 재사용 대기시간 초기화",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Shroud"
   ]
  },
  {
@@ -146342,6 +149455,56 @@
   ],
   "skill": [
    "Soul Offering"
+  ]
+ },
+ {
+  "stats": [
+   "base_decay_to_consume_per_minute"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "1초마다 대상에게서 [Decay|부패] {0} 제거",
+    "h": [
+     "per_minute_to_per_second",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Soulrend"
+  ]
+ },
+ {
+  "stats": [
+   "base_skill_effect_duration"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1000"
+    ],
+    "t": "[Debuff|디버프] 지속시간 {0}초",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "[Debuff|디버프] 지속시간 {0}초",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Soulrend"
   ]
  },
  {
@@ -151176,6 +154339,274 @@
     "c": [
      "10"
     ],
+    "t": "광선의 대상 지정 반경 {0}미터",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "광선의 대상 지정 반경 {0}미터",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Conduit"
+  ]
+ },
+ {
+  "stats": [
+   "active_skill_base_area_of_effect_radius"
+  ],
+  "rows": [
+   {
+    "c": [
+     "10"
+    ],
+    "t": "분출 반경 {0}미터",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "분출 반경 {0}미터",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "10"
+    ],
+    "t": "분출 반경 {0}미터",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "분출 반경 {0}미터",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Earthrend"
+  ]
+ },
+ {
+  "stats": [
+   "base_skill_effect_duration"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1000"
+    ],
+    "t": "칼날 지속시간 {0}초",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "칼날 지속시간 {0}초",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Earthrend"
+  ]
+ },
+ {
+  "stats": [
+   "base_maximum_number_of_blade_pillars_allowed"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1"
+    ],
+    "t": "활성화된 칼날 {0}개로 [Limit|제한]",
+    "h": []
+   },
+   {
+    "c": [
+     "2|#"
+    ],
+    "t": "활성화된 칼날 {0}개로 [Limit|제한]",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Earthrend"
+  ]
+ },
+ {
+  "stats": [
+   "base_secondary_skill_effect_duration"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1000"
+    ],
+    "t": "칼날이 [Lightning|번개] 광선에 [Hit|명중]당할 시 {0}초 충전",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "칼날이 [Lightning|번개] 광선에 [Hit|명중]당할 시 {0}초 충전",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Earthrend"
+  ]
+ },
+ {
+  "stats": [
+   "blade_pillar_beam_frequency_ms"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#",
+     "table_only"
+    ],
+    "t": "전기 뿜기 간격@{0}초",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "1000"
+    ],
+    "t": "1초마다 전기를 뿜음",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "{0}초마다 전기를 뿜음",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Earthrend"
+  ]
+ },
+ {
+  "stats": [
+   "active_skill_base_area_of_effect_radius"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#",
+     "gem_quality"
+    ],
+    "t": "전기 뿜기 반경 {0:+d}미터",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "{0}미터 반경 내의 대상에게 전기를 뿜음",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Earthrend"
+  ]
+ },
+ {
+  "stats": [
+   "blade_pillar_number_of_beams_to_create"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#",
+     "table_only"
+    ],
+    "t": "전기 뿜기 대상@{0}",
+    "h": []
+   },
+   {
+    "c": [
+     "1"
+    ],
+    "t": "대상 {0}마리에게 전기를 뿜음",
+    "h": []
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "대상 {0}마리에게 전기를 뿜음",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Earthrend"
+  ]
+ },
+ {
+  "stats": [
+   "active_skill_base_area_of_effect_radius"
+  ],
+  "rows": [
+   {
+    "c": [
+     "10"
+    ],
     "t": "폭발 반경 {0}미터",
     "h": [
      "divide_by_ten_1dp_if_required",
@@ -151271,6 +154702,36 @@
    }
   ],
   "skill": [
+   "Intimidate"
+  ]
+ },
+ {
+  "stats": [
+   "active_skill_base_area_of_effect_radius"
+  ],
+  "rows": [
+   {
+    "c": [
+     "10"
+    ],
+    "t": "폭발 반경 {0}미터",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "폭발 반경 {0}미터",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
    "Molten Shower"
   ]
  },
@@ -151322,6 +154783,36 @@
   ],
   "skill": [
    "Sand of the Dunes"
+  ]
+ },
+ {
+  "stats": [
+   "active_skill_base_area_of_effect_radius"
+  ],
+  "rows": [
+   {
+    "c": [
+     "10"
+    ],
+    "t": "폭발 반경 {0}미터",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "폭발 반경 {0}미터",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Viper Strike"
   ]
  },
  {

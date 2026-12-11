@@ -2753,57 +2753,7 @@
     ]
    }
   ],
-  "unmatched": [],
-  "mutated": [
-   {
-    "id": "UniqueMutatedVaalSpellChanceToFireTwoAdditionalProjectiles1",
-    "text": "(10—25)% chance for Spell Skills to fire 2 additional Projectiles",
-    "stats": [
-     [
-      "spell_skills_fire_2_additional_projectiles_final_chance_%",
-      10,
-      25
-     ]
-    ]
-   },
-   {
-    "id": "UniqueMutatedVaalLifeCostEfficiency2",
-    "text": "(10—20)% increased Life Cost Efficiency",
-    "stats": [
-     [
-      "base_life_cost_efficiency_+%",
-      10,
-      20
-     ]
-    ]
-   },
-   {
-    "id": "UniqueMutatedVaalMaximumLifeConvertedToEnergyShield",
-    "text": "(10—15)% of Maximum Life Converted to Energy Shield",
-    "stats": [
-     [
-      "maximum_life_%_to_convert_to_maximum_energy_shield",
-      10,
-      15
-     ]
-    ]
-   },
-   {
-    "id": "UniqueMutatedVaalSpellDamageLifeLeech",
-    "text": "5% of Spell Damage Leeched as Life",
-    "stats": [
-     [
-      "base_life_leech_from_all_spell_damage_permyriad",
-      500,
-      500
-     ]
-    ]
-   }
-  ],
-  "replaceable": [
-   "UniqueGlobalCorruptedSpellSkillLevel1",
-   "UniqueSpellsThatCostLifeGainDamageAsExtraPhys1"
-  ]
+  "unmatched": []
  },
  {
   "name": "The Whispering Ice",
@@ -3459,62 +3409,7 @@
     ]
    }
   ],
-  "unmatched": [],
-  "mutated": [
-   {
-    "id": "UniqueMutatedVaalAreaOfEffectIfKilledRecently",
-    "text": "(10—25)% increased Area of Effect if you've Killed Recently",
-    "stats": [
-     [
-      "skill_area_of_effect_+%_if_enemy_killed_recently",
-      10,
-      25
-     ]
-    ]
-   },
-   {
-    "id": "UniqueMutatedVaalAftershockChance",
-    "text": "(5—10)% Surpassing chance for Slam Skills you use yourself to cause an Aftershock",
-    "stats": [
-     [
-      "your_slam_aftershock_chance_%",
-      5,
-      10
-     ]
-    ]
-   },
-   {
-    "id": "UniqueMutatedVaalPercentageStrength",
-    "text": "(5—10)% increased Strength",
-    "stats": [
-     [
-      "strength_+%",
-      5,
-      10
-     ]
-    ]
-   },
-   {
-    "id": "UniqueMutatedVaalLocalPhysicalDamage1",
-    "text": "Adds (40—60) to (70—90) Physical Damage",
-    "stats": [
-     [
-      "local_minimum_added_physical_damage",
-      40,
-      60
-     ],
-     [
-      "local_maximum_added_physical_damage",
-      70,
-      90
-     ]
-    ]
-   }
-  ],
-  "replaceable": [
-   "UniqueLifeGainedFromEnemyDeath8",
-   "UniqueLocalCritChanceOverride1"
-  ]
+  "unmatched": []
  },
  {
   "name": "Tidebreaker",
@@ -5541,70 +5436,7 @@
     ]
    }
   ],
-  "unmatched": [],
-  "mutated": [
-   {
-    "id": "UniqueMutatedVaalFireExposureOnHit",
-    "text": "(30—50)% chance to inflict Exposure on Hit",
-    "stats": [
-     [
-      "base_inflict_fire_exposure_on_hit_%_chance",
-      30,
-      50
-     ]
-    ]
-   },
-   {
-    "id": "UniqueMutatedVaalIgniteChanceIncrease1",
-    "text": "(15—25)% increased Flammability Magnitude",
-    "stats": [
-     [
-      "ignite_chance_+%",
-      15,
-      25
-     ]
-    ]
-   },
-   {
-    "id": "UniqueMutatedVaalLocalPhysicalDamagePercent",
-    "text": "(300—400)% increased Physical Damage",
-    "stats": [
-     [
-      "local_physical_damage_+%",
-      300,
-      400
-     ]
-    ]
-   },
-   {
-    "id": "UniqueMutatedVaalGlobalFireGemLevel",
-    "text": "+1 to Level of all Fire Skills",
-    "stats": [
-     [
-      "fire_skill_gem_level_+",
-      1,
-      1
-     ]
-    ]
-   },
-   {
-    "id": "UniqueMutatedVaalCullingStrikeLocalVsBleeding",
-    "text": "Hits with this Weapon have Culling Strike against Bleeding Enemies",
-    "stats": [
-     [
-      "local_culling_strike_vs_bleeding_enemies",
-      1,
-      1
-     ]
-    ]
-   }
-  ],
-  "replaceable": [
-   "UniqueLocalAddedPhysicalDamage20",
-   "UniqueLocalAddedFireDamage1",
-   "UniqueAggravateIgnites1",
-   "UniqueLocalChanceToAggravateBleed1"
-  ]
+  "unmatched": []
  },
  {
   "name": "Spire of Ire",
@@ -5796,60 +5628,7 @@
     ]
    }
   ],
-  "unmatched": [],
-  "mutated": [
-   {
-    "id": "UniqueMutatedVaalIncreasedWeaponElementalDamagePercent",
-    "text": "(100—150)% increased Elemental Damage with Attacks",
-    "stats": [
-     [
-      "elemental_damage_with_attack_skills_+%",
-      100,
-      150
-     ]
-    ]
-   },
-   {
-    "id": "UniqueMutatedVaalLocalBaseCriticalStrikeChance",
-    "text": "+(2—4)% to Critical Hit Chance",
-    "stats": [
-     [
-      "local_critical_strike_chance",
-      200,
-      400
-     ]
-    ]
-   },
-   {
-    "id": "UniqueMutatedVaalTreatResistsAsInvertedChance",
-    "text": "Hits have (15—30)% chance to treat Enemy Monster Elemental Resistance values as inverted",
-    "stats": [
-     [
-      "treat_enemy_resistances_as_negated_on_elemental_damage_hit_%_chance",
-      15,
-      30
-     ]
-    ]
-   },
-   {
-    "id": "UniqueMutatedVaalProjectileForkChanceIfMeleeRecently",
-    "text": "Projectiles have (50—75)% chance to Fork if you've dealt a Melee Hit in the past eight seconds",
-    "stats": [
-     [
-      "projectiles_fork_chance_%_if_youve_dealt_melee_hit_recently",
-      50,
-      75
-     ]
-    ]
-   }
-  ],
-  "replaceable": [
-   "UniqueLocalIncreasedPhysicalDamagePercent20",
-   "UniqueLocalAddedFireDamage8",
-   "UniqueLocalAddedLightningDamage8",
-   "UniqueLocalIncreasedAttackSpeed27",
-   "UniquePresenceRadius5"
-  ]
+  "unmatched": []
  },
  {
   "name": "The Ordained",
@@ -6638,53 +6417,7 @@
     ]
    }
   ],
-  "unmatched": [],
-  "mutated": [
-   {
-    "id": "UniqueMutatedVaalLocalBaseCriticalStrikeChance",
-    "text": "+(2—4)% to Critical Hit Chance",
-    "stats": [
-     [
-      "local_critical_strike_chance",
-      200,
-      400
-     ]
-    ]
-   },
-   {
-    "id": "UniqueMutatedVaalLocalPhysicalDamage",
-    "text": "Adds (41—47) to (53—61) Physical Damage",
-    "stats": [
-     [
-      "local_minimum_added_physical_damage",
-      41,
-      47
-     ],
-     [
-      "local_maximum_added_physical_damage",
-      53,
-      61
-     ]
-    ]
-   },
-   {
-    "id": "UniqueMutatedVaalDamageAsExtraFire",
-    "text": "Gain (25—40)% of Damage as Extra Fire Damage",
-    "stats": [
-     [
-      "non_skill_base_all_damage_%_to_gain_as_fire",
-      25,
-      40
-     ]
-    ]
-   }
-  ],
-  "replaceable": [
-   "UniqueLocalIncreasedPhysicalDamagePercent18",
-   "UniqueLocalIncreasedAttackSpeed24",
-   "UniquePresenceRadius4",
-   "UniqueGainAModifierFromEachEnemyInPresenceOnShapeshift1"
-  ]
+  "unmatched": []
  },
  {
   "name": "Surge of the Tide",
@@ -7414,58 +7147,6 @@
      ]
     ]
    }
-  ],
-  "mutated": [
-   {
-    "id": "UniqueMutatedVaalGlobalChaosGemLevel",
-    "text": "+1 to Level of all Chaos Skills",
-    "stats": [
-     [
-      "chaos_skill_gem_level_+",
-      1,
-      1
-     ]
-    ]
-   },
-   {
-    "id": "UniqueMutatedVaalGlobalChanceToBlindOnHit",
-    "text": "(5—10)% Global chance to Blind Enemies on Hit",
-    "stats": [
-     [
-      "global_chance_to_blind_on_hit_%",
-      5,
-      10
-     ]
-    ]
-   },
-   {
-    "id": "UniqueMutatedVaalPoisonEffect",
-    "text": "(10—16)% increased Magnitude of Poison you inflict",
-    "stats": [
-     [
-      "base_poison_effect_+%",
-      10,
-      16
-     ]
-    ]
-   },
-   {
-    "id": "UniqueMutatedVaalPoisonEffectOnNonPoisoned",
-    "text": "(30—60)% increased Magnitude of Poison you inflict on targets that are not Poisoned",
-    "stats": [
-     [
-      "poison_effect_+%_vs_non_poisoned_enemies",
-      30,
-      60
-     ]
-    ]
-   }
-  ],
-  "replaceable": [
-   "UniqueLocalIncreasedEvasionAndEnergyShield4",
-   "UniqueIncreasedAttackSpeed1",
-   "UniqueBaseChanceToPoison1",
-   "UniqueAllDamageCanPoison1"
   ]
  },
  {
@@ -8688,81 +8369,6 @@
      ]
     ]
    }
-  ],
-  "mutated": [
-   {
-    "id": "UniqueMutatedVaalCurseEffectiveness",
-    "text": "(10—20)% increased Curse Magnitudes",
-    "stats": [
-     [
-      "curse_effect_+%",
-      10,
-      20
-     ]
-    ]
-   },
-   {
-    "id": "UniqueMutatedVaalFreezeDuration",
-    "text": "(10—20)% increased Freeze Duration on Enemies",
-    "stats": [
-     [
-      "freeze_duration_+%",
-      10,
-      20
-     ]
-    ]
-   },
-   {
-    "id": "UniqueMutatedVaalIgniteEffect1",
-    "text": "(20—40)% increased Ignite Magnitude",
-    "stats": [
-     [
-      "base_ignite_effect_+%",
-      20,
-      40
-     ]
-    ]
-   },
-   {
-    "id": "UniqueMutatedVaalShockEffect",
-    "text": "(20—40)% increased Magnitude of Shock you inflict",
-    "stats": [
-     [
-      "shock_effect_+%",
-      20,
-      40
-     ]
-    ]
-   },
-   {
-    "id": "UniqueMutatedVaalChillEffect",
-    "text": "(20—40)% increased Magnitude of Chill you inflict",
-    "stats": [
-     [
-      "chill_effect_+%",
-      20,
-      40
-     ]
-    ]
-   },
-   {
-    "id": "UniqueMutatedVaalDamagePerCurse",
-    "text": "(10—15)% increased Damage per Curse on you",
-    "stats": [
-     [
-      "damage_+%_per_active_curse_on_self",
-      10,
-      15
-     ]
-    ]
-   }
-  ],
-  "replaceable": [
-   "UniqueChillImmunityWhenChilled1",
-   "UniqueFreezeImmunityWhenFrozen1",
-   "UniqueIgniteImmunityWhenIgnited1",
-   "UniqueShockImmunityWhenShocked1",
-   "UniqueReflectCurseToSelf1"
   ]
  },
  {
@@ -9239,59 +8845,6 @@
      ]
     ]
    }
-  ],
-  "mutated": [
-   {
-    "id": "UniqueMutatedVaalManaLeechPermyriad",
-    "text": "Leech (4—6)% of Physical Attack Damage as Mana",
-    "stats": [
-     [
-      "base_mana_leech_from_physical_attack_damage_permyriad",
-      400,
-      600
-     ]
-    ]
-   },
-   {
-    "id": "UniqueMutatedVaalMaximumManaIncreasePercent",
-    "text": "(10—20)% increased maximum Mana",
-    "stats": [
-     [
-      "maximum_mana_+%",
-      10,
-      20
-     ]
-    ]
-   },
-   {
-    "id": "UniqueMutatedVaalManaCostEfficiency",
-    "text": "25% increased Mana Cost Efficiency",
-    "stats": [
-     [
-      "base_mana_cost_efficiency_+%",
-      25,
-      25
-     ]
-    ]
-   },
-   {
-    "id": "UniqueMutatedVaalEnergyOnFullMana",
-    "text": "Meta Skills gain 25% increased Energy while on Full Mana",
-    "stats": [
-     [
-      "energy_generated_+%_on_full_mana",
-      25,
-      25
-     ]
-    ]
-   }
-  ],
-  "replaceable": [
-   "UniqueLocalIncreasedEvasionRatingPercent7",
-   "UniqueFullManaThreshold1",
-   "UniqueIncreasedAttackSpeedFullMana1",
-   "UniqueIncreasedAccuracy4",
-   "UniqueIntelligence19"
   ]
  },
  {
@@ -9448,47 +9001,6 @@
      ]
     ]
    }
-  ],
-  "mutated": [
-   {
-    "id": "UniqueMutatedVaalAddedMaximumEnergyShield",
-    "text": "+(100—150) to maximum Energy Shield",
-    "stats": [
-     [
-      "local_energy_shield",
-      100,
-      150
-     ]
-    ]
-   },
-   {
-    "id": "UniqueMutatedVaalMaximumLifeIncreasePercent",
-    "text": "(5—10)% increased maximum Life",
-    "stats": [
-     [
-      "maximum_life_+%",
-      5,
-      10
-     ]
-    ]
-   },
-   {
-    "id": "UniqueMutatedVaalChanceToBleed",
-    "text": "(30—50)% increased chance to inflict Bleeding",
-    "stats": [
-     [
-      "bleed_chance_+%",
-      30,
-      50
-     ]
-    ]
-   }
-  ],
-  "replaceable": [
-   "UniqueLocalIncreasedPhysicalDamageReductionRatingPercent11",
-   "UniqueIncreasedLife25",
-   "PercentOfPhysicalHitDamageAsAdditionalBloodLoss",
-   "UniqueVaalPact1"
   ]
  },
  {
@@ -9623,47 +9135,6 @@
      ]
     ]
    }
-  ],
-  "mutated": [
-   {
-    "id": "UniqueMutatedVaalPoisonDurationIfConsumedFrenzyChargeRecently",
-    "text": "(30—40)% increased Duration of Poisons you inflict when you've consumed a Frenzy Charge Recently",
-    "stats": [
-     [
-      "poison_duration_+%_if_consumed_frenzy_charge_recently",
-      30,
-      40
-     ]
-    ]
-   },
-   {
-    "id": "UniqueMutatedVaalReducedPoisonDuration",
-    "text": "(40—60)% reduced Poison Duration on you",
-    "stats": [
-     [
-      "self_poison_duration_+%",
-      -60,
-      -40
-     ]
-    ]
-   },
-   {
-    "id": "UniqueMutatedVaalRecoverLifeOnKillingPoisonedEnemyPerPoison",
-    "text": "Recover (0.5—1)% of maximum Life per Poison affecting Enemies you Kill",
-    "stats": [
-     [
-      "recover_permyriad_maximum_life_per_poison_on_enemy_on_kill",
-      50,
-      100
-     ]
-    ]
-   }
-  ],
-  "replaceable": [
-   "UniqueLocalIncreasedEvasionRatingPercent7",
-   "UniqueChaosResist6",
-   "UniqueBaseChanceToPoison1",
-   "UniqueLifeRegeneration12"
   ]
  },
  {
@@ -9771,58 +9242,6 @@
      ]
     ]
    }
-  ],
-  "mutated": [
-   {
-    "id": "UniqueMutatedVaalSkillCostEfficiency",
-    "text": "(20—30)% increased Cost Efficiency",
-    "stats": [
-     [
-      "base_skill_cost_efficiency_+%",
-      20,
-      30
-     ]
-    ]
-   },
-   {
-    "id": "UniqueMutatedVaalMaximumLifeConvertedToEnergyShield",
-    "text": "(10—15)% of Maximum Life Converted to Energy Shield",
-    "stats": [
-     [
-      "maximum_life_%_to_convert_to_maximum_energy_shield",
-      10,
-      15
-     ]
-    ]
-   },
-   {
-    "id": "UniqueMutatedVaalSpellLifeCostPercent",
-    "text": "(25—50)% of Spell Mana Cost Converted to Life Cost",
-    "stats": [
-     [
-      "spells_cost_life_instead_of_mana_%",
-      25,
-      50
-     ]
-    ]
-   },
-   {
-    "id": "UniqueMutatedVaalArcaneSurgeEffect",
-    "text": "(20—40)% increased effect of Arcane Surge on you",
-    "stats": [
-     [
-      "arcane_surge_effect_on_self_+%",
-      20,
-      40
-     ]
-    ]
-   }
-  ],
-  "replaceable": [
-   "UniqueIncreasedCastSpeed7",
-   "UniqueLocalIncreasedEnergyShield4",
-   "UniqueIncreasedLife15",
-   "UniqueSacrificeLifeToGainEnergyShield1"
   ]
  },
  {
@@ -10081,48 +9500,6 @@
      ]
     ]
    }
-  ],
-  "mutated": [
-   {
-    "id": "UniqueMutatedVaalIncreasedAttackSpeed",
-    "text": "25% increased Attack Speed",
-    "stats": [
-     [
-      "attack_speed_+%",
-      25,
-      25
-     ]
-    ]
-   },
-   {
-    "id": "UniqueMutatedVaalMaximumRagePerGlorySkillUsed",
-    "text": "+(8—10) maximum Rage if you've used a Skill that Requires Glory in the past 20 seconds",
-    "stats": [
-     [
-      "max_rage_+_if_glory_skill_used_in_last_20_seconds",
-      8,
-      10
-     ]
-    ]
-   },
-   {
-    "id": "UniqueMutatedVaalMaxRageFromRageOnHitChance",
-    "text": "(12—16)% chance that if you would gain Rage on Hit, you instead gain up to your maximum Rage",
-    "stats": [
-     [
-      "gain_max_rage_on_rage_gain_from_hit_%_chance",
-      12,
-      16
-     ]
-    ]
-   }
-  ],
-  "replaceable": [
-   "UniqueLocalIncreasedPhysicalDamageReductionRatingPercent23",
-   "UniqueGainChargesOnMaximumRage1",
-   "UniqueLoseRageOnMaximumRage1",
-   "UniqueMaximumRage1",
-   "UniqueRageOnAnyHit1"
   ]
  },
  {
@@ -13197,47 +12574,7 @@
     ]
    }
   ],
-  "unmatched": [],
-  "mutated": [
-   {
-    "id": "UniqueMutatedVaalCriticalStrikeMultiplierIfConsumedPowerChargeRecently",
-    "text": "(-60—60)% reduced Critical Damage Bonus if you've consumed a Power Charge Recently",
-    "stats": [
-     [
-      "critical_hit_damage_bonus_+%_if_consumed_power_charge_recently",
-      -60,
-      60
-     ]
-    ]
-   },
-   {
-    "id": "UniqueMutatedVaalIncreasedPowerChargeDuration",
-    "text": "(-60—60)% reduced Power Charge Duration",
-    "stats": [
-     [
-      "power_charge_duration_+%",
-      -60,
-      60
-     ]
-    ]
-   },
-   {
-    "id": "UniqueMutatedVaalChanceToGainAdditionalPowerCharge",
-    "text": "10% chance when you gain a Power Charge to gain an additional Power Charge",
-    "stats": [
-     [
-      "chance_to_gain_1_more_power_charge_%",
-      10,
-      10
-     ]
-    ]
-   }
-  ],
-  "replaceable": [
-   "UniqueLocalIncreasedEvasionAndEnergyShield11",
-   "UniqueMaximumPowerCharges1",
-   "UniqueCriticalMultiplierPerPowerCharge1"
-  ]
+  "unmatched": []
  },
  {
   "name": "Windscream",
@@ -13627,7 +12964,7 @@
   "name_th": "Beetlebite",
   "name_zh": "甲蟲噬咬",
   "name_tr": "Böcek Isırığı",
-  "base": "Velour Shoes",
+  "base": "Threaded Shoes",
   "mods": [
    {
     "id": "UniqueMovementVelocity14",
@@ -13829,47 +13166,7 @@
     ]
    }
   ],
-  "unmatched": [],
-  "mutated": [
-   {
-    "id": "UniqueMutatedVaalGlobalDeflectionRatingWhileMoving",
-    "text": "(15—25)% increased Deflection Rating while moving",
-    "stats": [
-     [
-      "deflection_rating_+%_while_moving",
-      15,
-      25
-     ]
-    ]
-   },
-   {
-    "id": "UniqueMutatedVaalLocalEvasionRating",
-    "text": "+(50—150) to Evasion Rating",
-    "stats": [
-     [
-      "local_base_evasion_rating",
-      50,
-      150
-     ]
-    ]
-   },
-   {
-    "id": "UniqueMutatedVaalGlancingBlows",
-    "text": "Glancing Blows",
-    "stats": [
-     [
-      "keystone_glancing_blows",
-      1,
-      1
-     ]
-    ]
-   }
-  ],
-  "replaceable": [
-   "UniqueEvasionAppliesToDeflection2",
-   "UniqueDeflectDamagePrevented1",
-   "UniqueCannotBeLightStunnedByDeflectedHits1"
-  ]
+  "unmatched": []
  },
  {
   "name": "Decree of Flight",
@@ -16132,58 +15429,7 @@
     ]
    }
   ],
-  "unmatched": [],
-  "mutated": [
-   {
-    "id": "UniqueMutatedVaalLocalIncreasedEvasionAndEnergyShield",
-    "text": "(150—300)% increased Evasion and Energy Shield",
-    "stats": [
-     [
-      "local_evasion_and_energy_shield_+%",
-      150,
-      300
-     ]
-    ]
-   },
-   {
-    "id": "UniqueMutatedVaalManaGainedOnPowerChargeConsumption",
-    "text": "Recover (2—5)% of maximum Mana when you consume a Power Charge",
-    "stats": [
-     [
-      "recover_x%_of_maximum_mana_when_you_consume_a_power_charge",
-      2,
-      5
-     ]
-    ]
-   },
-   {
-    "id": "UniqueMutatedVaalGainPowerChargesNotLostRecently",
-    "text": "Gain a Power Charge every Second if you haven't lost Power Charges Recently",
-    "stats": [
-     [
-      "gain_power_charge_per_second_if_have_not_lost_power_charge_recently",
-      1,
-      1
-     ]
-    ]
-   },
-   {
-    "id": "UniqueMutatedVaalReducedShockEffectOnSelf",
-    "text": "(25—50)% reduced effect of Shock on you",
-    "stats": [
-     [
-      "shocked_effect_on_self_+%",
-      -50,
-      -25
-     ]
-    ]
-   }
-  ],
-  "replaceable": [
-   "UniquePowerChargeOnHit1",
-   "UniqueLosePowerChargesOnMaxCharges1",
-   "UniqueShockOnMaxPowerCharges1"
-  ]
+  "unmatched": []
  },
  {
   "name": "Tetzlapokal's Desire",
@@ -16255,46 +15501,7 @@
     ]
    }
   ],
-  "unmatched": [],
-  "mutated": [
-   {
-    "id": "UniqueMutatedVaalEnergyShieldRechargeRatePer4Strength",
-    "text": "1% increased Energy Shield Recharge Rate per 4 Strength",
-    "stats": [
-     [
-      "energy_shield_recharge_rate_+%_per_4_strength",
-      1,
-      1
-     ]
-    ]
-   },
-   {
-    "id": "UniqueMutatedVaalMaximumLifeConvertedToEnergyShield",
-    "text": "(10—15)% of Maximum Life Converted to Energy Shield",
-    "stats": [
-     [
-      "maximum_life_%_to_convert_to_maximum_energy_shield",
-      10,
-      15
-     ]
-    ]
-   },
-   {
-    "id": "UniqueMutatedVaalIncreasedLife",
-    "text": "+(70—100) to maximum Life",
-    "stats": [
-     [
-      "base_maximum_life",
-      70,
-      100
-     ]
-    ]
-   }
-  ],
-  "replaceable": [
-   "UniqueLocalIncreasedEnergyShieldPercent11",
-   "UniqueLifeRecharge1"
-  ]
+  "unmatched": []
  },
  {
   "name": "Belly of the Beast",
@@ -16371,58 +15578,7 @@
     ]
    }
   ],
-  "unmatched": [],
-  "mutated": [
-   {
-    "id": "UniqueMutatedVaalLifeFlaskChargePercentGeneration",
-    "text": "(15—30)% increased Life Flask Charges gained",
-    "stats": [
-     [
-      "life_flask_charges_gained_+%",
-      15,
-      30
-     ]
-    ]
-   },
-   {
-    "id": "UniqueMutatedVaalGlobalFlaskLifeRecovery",
-    "text": "(25—50)% increased Life Recovery from Flasks",
-    "stats": [
-     [
-      "flask_life_to_recover_+%",
-      25,
-      50
-     ]
-    ]
-   },
-   {
-    "id": "UniqueMutatedVaalLifeLeechFromThorns",
-    "text": "(5—10)% of Thorns Damage Leeched as Life",
-    "stats": [
-     [
-      "base_life_leech_from_all_thorns_damage_permyriad",
-      500,
-      1000
-     ]
-    ]
-   },
-   {
-    "id": "UniqueMutatedVaalLocalPhysicalDamageReductionRating2",
-    "text": "+(220—320) to Armour",
-    "stats": [
-     [
-      "local_base_physical_damage_reduction_rating",
-      220,
-      320
-     ]
-    ]
-   }
-  ],
-  "replaceable": [
-   "UniqueIncreasedLife25",
-   "UniqueInstantLifeFlaskRecovery1",
-   "UniqueAttackerTakesDamage6"
-  ]
+  "unmatched": []
  },
  {
   "name": "Pragmatism",
@@ -16566,48 +15722,7 @@
     ]
    }
   ],
-  "unmatched": [],
-  "mutated": [
-   {
-    "id": "UniqueMutatedVaalIncreasedChaosDamage",
-    "text": "(60—80)% increased Chaos Damage",
-    "stats": [
-     [
-      "chaos_damage_+%",
-      60,
-      80
-     ]
-    ]
-   },
-   {
-    "id": "UniqueMutatedVaalDeflectDamageTakenRecoupedAsLife",
-    "text": "(10—20)% of Damage taken from Deflected Hits Recouped as Life",
-    "stats": [
-     [
-      "deflected_hit_damage_taken_%_recouped_as_life",
-      10,
-      20
-     ]
-    ]
-   },
-   {
-    "id": "UniqueMutatedVaalPoisonStackCount",
-    "text": "Targets can be affected by +1 of your Poisons at the same time",
-    "stats": [
-     [
-      "number_of_additional_poison_stacks",
-      1,
-      1
-     ]
-    ]
-   }
-  ],
-  "replaceable": [
-   "UniqueChaosResist8",
-   "UniqueLifeRegeneration1",
-   "UniqueCannotBePoisoned1",
-   "UniqueEvasionAppliesToDeflection2"
-  ]
+  "unmatched": []
  },
  {
   "name": "Soul Mantle",
@@ -16690,70 +15805,7 @@
     ]
    }
   ],
-  "unmatched": [],
-  "mutated": [
-   {
-    "id": "UniqueMutatedVaalAttackAndCastSpeedOnPlacingTotem",
-    "text": "25% increased Attack and Cast Speed if you've summoned a Totem Recently",
-    "stats": [
-     [
-      "attack_and_cast_speed_+%_on_placing_totem",
-      25,
-      25
-     ]
-    ]
-   },
-   {
-    "id": "UniqueMutatedVaalTotemDamagePerCurseOnSelf",
-    "text": "(10—20)% increased Totem Damage per Curse on you",
-    "stats": [
-     [
-      "totem_damage_+%_per_active_curse_on_self",
-      10,
-      20
-     ]
-    ]
-   },
-   {
-    "id": "UniqueMutatedVaalTotemDuration",
-    "text": "(-30—30)% reduced Totem Duration",
-    "stats": [
-     [
-      "totem_duration_+%",
-      -30,
-      30
-     ]
-    ]
-   },
-   {
-    "id": "UniqueMutatedVaalBaseSpirit1",
-    "text": "+(40—50) to Spirit",
-    "stats": [
-     [
-      "base_spirit_from_equipment",
-      40,
-      50
-     ]
-    ]
-   },
-   {
-    "id": "UniqueMutatedVaalLocalEnergyShield3",
-    "text": "+(50—80) to maximum Energy Shield",
-    "stats": [
-     [
-      "local_energy_shield",
-      50,
-      80
-     ]
-    ]
-   }
-  ],
-  "replaceable": [
-   "UniqueIntelligence40",
-   "UniqueAdditionalTotems1",
-   "UniqueRandomlyCursedWhenTotemsDie1",
-   "UniqueIncreasedSpirit15"
-  ]
+  "unmatched": []
  },
  {
   "name": "Greed's Embrace",
@@ -16825,36 +15877,7 @@
     ]
    }
   ],
-  "unmatched": [],
-  "mutated": [
-   {
-    "id": "UniqueMutatedVaalPresenceRadius",
-    "text": "100% reduced Presence Area of Effect",
-    "stats": [
-     [
-      "presence_area_+%",
-      -100,
-      -100
-     ]
-    ]
-   },
-   {
-    "id": "UniqueMutatedVaalAttackDamageWhileSurrounded",
-    "text": "(-40—40)% reduced Attack Damage while Surrounded",
-    "stats": [
-     [
-      "attack_damage_+%_while_surrounded",
-      -40,
-      40
-     ]
-    ]
-   }
-  ],
-  "replaceable": [
-   "UniqueIncreasedStrengthRequirements1",
-   "UniqueMovementVelocity8",
-   "UniqueItemFoundRarityIncrease12"
-  ]
+  "unmatched": []
  },
  {
   "name": "Doryani's Prototype",
@@ -16926,58 +15949,7 @@
     ]
    }
   ],
-  "unmatched": [],
-  "mutated": [
-   {
-    "id": "UniqueMutatedVaalLightningResistancePenetration",
-    "text": "Damage Penetrates (10—20)% Lightning Resistance",
-    "stats": [
-     [
-      "base_reduce_enemy_lightning_resistance_%",
-      10,
-      20
-     ]
-    ]
-   },
-   {
-    "id": "UniqueMutatedVaalLightningResistance",
-    "text": "(-60—60)% to Lightning Resistance",
-    "stats": [
-     [
-      "base_lightning_damage_resistance_%",
-      -60,
-      60
-     ]
-    ]
-   },
-   {
-    "id": "UniqueMutatedVaalElementalPenetrationBelowZero",
-    "text": "Your Hits can Penetrate Elemental Resistances down to a minimum of -50%",
-    "stats": [
-     [
-      "elemental_penetration_can_go_down_to_override",
-      1,
-      1
-     ]
-    ]
-   },
-   {
-    "id": "UniqueMutatedVaalLocalPhysicalDamageReductionRating3",
-    "text": "+(260—400) to Armour",
-    "stats": [
-     [
-      "local_base_physical_damage_reduction_rating",
-      260,
-      400
-     ]
-    ]
-   }
-  ],
-  "replaceable": [
-   "UniqueArmourAppliesToLightningDamage1",
-   "UniqueNearbyEnemyLightningResistanceEqual1",
-   "UniqueLightningResistNoReduction1"
-  ]
+  "unmatched": []
  },
  {
   "name": "Zerphi's Serape",
@@ -17060,60 +16032,7 @@
     ]
    }
   ],
-  "unmatched": [],
-  "mutated": [
-   {
-    "id": "UniqueMutatedVaalPresenceRadius1",
-    "text": "(15—30)% increased Presence Area of Effect",
-    "stats": [
-     [
-      "presence_area_+%",
-      15,
-      30
-     ]
-    ]
-   },
-   {
-    "id": "UniqueMutatedVaalLocalEnergyShield",
-    "text": "+(90—120) to maximum Energy Shield",
-    "stats": [
-     [
-      "local_energy_shield",
-      90,
-      120
-     ]
-    ]
-   },
-   {
-    "id": "UniqueMutatedVaalGainSoulEaterStackOnHit",
-    "text": "Eat a Soul when you Hit a Unique Enemy, no more than once every 0.5 seconds",
-    "stats": [
-     [
-      "gain_soul_eater_stack_on_hit_vs_unique_cooldown_ms",
-      500,
-      500
-     ]
-    ]
-   },
-   {
-    "id": "UniqueMutatedVaalSkillCostEfficiency1",
-    "text": "(-30—30)% reduced Cost Efficiency",
-    "stats": [
-     [
-      "base_skill_cost_efficiency_+%",
-      -30,
-      30
-     ]
-    ]
-   }
-  ],
-  "replaceable": [
-   "UniqueLocalIncreasedEvasionAndEnergyShield9",
-   "UniqueReducedLocalAttributeRequirements3",
-   "UniqueLifeRegenerationRate2",
-   "UniqueManaRegeneration31",
-   "UniqueHasSoulEater1"
-  ]
+  "unmatched": []
  },
  {
   "name": "The Covenant",
@@ -17179,48 +16098,7 @@
     ]
    }
   ],
-  "unmatched": [],
-  "mutated": [
-   {
-    "id": "UniqueMutatedVaalLifeCostEfficiency1",
-    "text": "(10—25)% increased Life Cost Efficiency",
-    "stats": [
-     [
-      "base_life_cost_efficiency_+%",
-      10,
-      25
-     ]
-    ]
-   },
-   {
-    "id": "UniqueMutatedVaalMaximumLifeIncreasePercent",
-    "text": "(5—10)% increased maximum Life",
-    "stats": [
-     [
-      "maximum_life_+%",
-      5,
-      10
-     ]
-    ]
-   },
-   {
-    "id": "UniqueMutatedVaalLifeRegenerationRatePercentage1",
-    "text": "Regenerate (1—3)% of maximum Life per second",
-    "stats": [
-     [
-      "life_regeneration_rate_per_minute_%",
-      60,
-      180
-     ]
-    ]
-   }
-  ],
-  "replaceable": [
-   "UniqueLocalIncreasedEnergyShieldPercent11",
-   "UniqueIncreasedLife25",
-   "UniqueSpellDamageLifeLeech1",
-   "UniqueLifeCostAsManaCost1"
-  ]
+  "unmatched": []
  },
  {
   "name": "Loreweave",
@@ -18759,101 +17637,7 @@
     ]
    }
   ],
-  "unmatched": [],
-  "mutated": [
-   {
-    "id": "UniqueMutatedVaalSkillCostEfficiency2",
-    "text": "(10—20)% increased Cost Efficiency",
-    "stats": [
-     [
-      "base_skill_cost_efficiency_+%",
-      10,
-      20
-     ]
-    ]
-   },
-   {
-    "id": "UniqueMutatedVaalLocalSoulCoreEffect",
-    "text": "(10—20)% increased effect of Socketed Soul Cores",
-    "stats": [
-     [
-      "local_soul_core_effect_+%",
-      10,
-      20
-     ]
-    ]
-   },
-   {
-    "id": "UniqueMutatedVaalAtziriSplendourArmour1",
-    "text": "+(100—200) to Armour",
-    "stats": [
-     [
-      "local_base_physical_damage_reduction_rating",
-      100,
-      200
-     ]
-    ]
-   },
-   {
-    "id": "UniqueMutatedVaalAtziriSplendourEvasion1",
-    "text": "+(100—200) to Evasion Rating",
-    "stats": [
-     [
-      "local_base_evasion_rating",
-      100,
-      200
-     ]
-    ]
-   },
-   {
-    "id": "UniqueMutatedVaalAtziriSplendourEnergyShield1",
-    "text": "+(66—100) to maximum Energy Shield",
-    "stats": [
-     [
-      "local_energy_shield",
-      66,
-      100
-     ]
-    ]
-   },
-   {
-    "id": "UniqueMutatedVaalLocalSoulCoreAlsoGainBenefitsFromBoots",
-    "text": "This item gains bonuses from Socketed Soul Cores as though it was also Boots",
-    "stats": [
-     [
-      "local_soul_core_gain_benefits_from_boots_as_well",
-      1,
-      1
-     ]
-    ]
-   },
-   {
-    "id": "UniqueMutatedVaalLocalSoulCoreAlsoGainBenefitsFromGloves",
-    "text": "This item gains bonuses from Socketed Soul Cores as though it was also Gloves",
-    "stats": [
-     [
-      "local_soul_core_gain_benefits_from_gloves_as_well",
-      1,
-      1
-     ]
-    ]
-   },
-   {
-    "id": "UniqueMutatedVaalLocalSoulCoreAlsoGainBenefitsFromHelmet",
-    "text": "This item gains bonuses from Socketed Soul Cores as though it was also a Helmet",
-    "stats": [
-     [
-      "local_soul_core_gain_benefits_from_helmet_as_well",
-      1,
-      1
-     ]
-    ]
-   }
-  ],
-  "replaceable": [
-   "UniqueAtziriSplendourArmourEvasionAndEnergyShield1",
-   "UniqueCorruptedSkillGemManaCostConvertedToLife1"
-  ]
+  "unmatched": []
  },
  {
   "name": "Kaom's Heart",
@@ -21245,56 +20029,7 @@
     ]
    }
   ],
-  "unmatched": [],
-  "mutated": [
-   {
-    "id": "UniqueMutatedVaalPercentageAllAttributes",
-    "text": "(5—10)% increased Attributes",
-    "stats": [
-     [
-      "all_attributes_+%",
-      5,
-      10
-     ]
-    ]
-   },
-   {
-    "id": "UniqueMutatedVaalManaCostEfficiency2",
-    "text": "(13—17)% increased Mana Cost Efficiency",
-    "stats": [
-     [
-      "base_mana_cost_efficiency_+%",
-      13,
-      17
-     ]
-    ]
-   },
-   {
-    "id": "UniqueMutatedVaalAilmentChance",
-    "text": "(20—30)% increased chance to inflict Ailments",
-    "stats": [
-     [
-      "ailment_chance_+%",
-      20,
-      30
-     ]
-    ]
-   },
-   {
-    "id": "UniqueMutatedVaalCurseGemLevel",
-    "text": "+(3—5) to Level of all Curse Skills",
-    "stats": [
-     [
-      "curse_skill_gem_level_+",
-      3,
-      5
-     ]
-    ]
-   }
-  ],
-  "replaceable": [
-   "UniqueGlobalGemAttributeRequirements1"
-  ]
+  "unmatched": []
  },
  {
   "name": "Mask of the Stitched Demon",
@@ -21355,46 +20090,7 @@
     ]
    }
   ],
-  "unmatched": [],
-  "mutated": [
-   {
-    "id": "UniqueMutatedVaalLocalEnergyShield2",
-    "text": "+(70—100) to maximum Energy Shield",
-    "stats": [
-     [
-      "local_energy_shield",
-      70,
-      100
-     ]
-    ]
-   },
-   {
-    "id": "UniqueMutatedVaalIncreasedLife1",
-    "text": "+(60—80) to maximum Life",
-    "stats": [
-     [
-      "base_maximum_life",
-      60,
-      80
-     ]
-    ]
-   },
-   {
-    "id": "UniqueMutatedVaalAllAttributes",
-    "text": "+(17—23) to all Attributes",
-    "stats": [
-     [
-      "additional_all_attributes",
-      17,
-      23
-     ]
-    ]
-   }
-  ],
-  "replaceable": [
-   "UniqueLocalIncreasedEnergyShieldPercent18",
-   "UniqueLifeRegenPerEnergyShield1"
-  ]
+  "unmatched": []
  },
  {
   "name": "The Vile Knight",
@@ -21516,48 +20212,7 @@
     ]
    }
   ],
-  "unmatched": [],
-  "mutated": [
-   {
-    "id": "UniqueMutatedVaalLocalArmourAndEnergyShield",
-    "text": "(100—150)% increased Armour and Energy Shield",
-    "stats": [
-     [
-      "local_armour_and_energy_shield_+%",
-      100,
-      150
-     ]
-    ]
-   },
-   {
-    "id": "UniqueMutatedVaalGoldFoundIncrease1",
-    "text": "(5—10)% increased Quantity of Gold Dropped by Slain Enemies",
-    "stats": [
-     [
-      "gold_+%_from_enemies",
-      5,
-      10
-     ]
-    ]
-   },
-   {
-    "id": "UniqueMutatedVaalLightRadiusModifiersApplyToAreaOfEffect",
-    "text": "Increases and Reductions to Light Radius also apply to Area of Effect at (25—50)% of their value",
-    "stats": [
-     [
-      "light_radius_additive_modifiers_apply_to_area_%_value",
-      25,
-      50
-     ]
-    ]
-   }
-  ],
-  "replaceable": [
-   "UniqueItemFoundRarityIncrease10",
-   "UniqueIntelligence16",
-   "UniqueLightRadius7",
-   "UniqueExperienceIncrease1"
-  ]
+  "unmatched": []
  },
  {
   "name": "Glimpse of Chaos",
@@ -21651,83 +20306,7 @@
     ]
    }
   ],
-  "unmatched": [],
-  "mutated": [
-   {
-    "id": "UniqueMutatedVaalLocalEnegyShield",
-    "text": "+(50—150) to maximum Energy Shield",
-    "stats": [
-     [
-      "local_energy_shield",
-      50,
-      150
-     ]
-    ]
-   },
-   {
-    "id": "UniqueMutatedVaalChaosDamagePercentage",
-    "text": "(1—60)% increased Chaos Damage",
-    "stats": [
-     [
-      "chaos_damage_+%",
-      1,
-      60
-     ]
-    ]
-   },
-   {
-    "id": "UniqueMutatedVaalColdDamagePercentage",
-    "text": "(1—60)% increased Cold Damage",
-    "stats": [
-     [
-      "cold_damage_+%",
-      1,
-      60
-     ]
-    ]
-   },
-   {
-    "id": "UniqueMutatedVaalLightningDamagePercentage",
-    "text": "(1—60)% increased Lightning Damage",
-    "stats": [
-     [
-      "lightning_damage_+%",
-      1,
-      60
-     ]
-    ]
-   },
-   {
-    "id": "UniqueMutatedVaalFireDamagePercentage",
-    "text": "(1—60)% increased Fire Damage",
-    "stats": [
-     [
-      "fire_damage_+%",
-      1,
-      60
-     ]
-    ]
-   },
-   {
-    "id": "UniqueMutatedVaalChaosResistance",
-    "text": "+(1—60)% to Chaos Resistance",
-    "stats": [
-     [
-      "base_chaos_damage_resistance_%",
-      1,
-      60
-     ]
-    ]
-   }
-  ],
-  "replaceable": [
-   "UniqueModifyableWhileCorrupted1",
-   "UniqueIncreasedLife37",
-   "UniqueIncreasedMana33",
-   "UniqueFireResist22",
-   "UniqueColdResist19",
-   "UniqueLightningResist17"
-  ]
+  "unmatched": []
  },
  {
   "name": "Corona of the Red Sun",
@@ -21799,46 +20378,7 @@
     ]
    }
   ],
-  "unmatched": [],
-  "mutated": [
-   {
-    "id": "UniqueMutatedVaalGlobalIncreaseMinionSpellSkillGemLevel",
-    "text": "+(1—2) to Level of all Minion Skills",
-    "stats": [
-     [
-      "minion_skill_gem_level_+",
-      1,
-      2
-     ]
-    ]
-   },
-   {
-    "id": "UniqueMutatedVaalPresenceRadius2",
-    "text": "(25—50)% increased Presence Area of Effect",
-    "stats": [
-     [
-      "presence_area_+%",
-      25,
-      50
-     ]
-    ]
-   },
-   {
-    "id": "UniqueMutatedVaalLocalPhysicalDamageReductionRating",
-    "text": "+(100—150) to Armour",
-    "stats": [
-     [
-      "local_base_physical_damage_reduction_rating",
-      100,
-      150
-     ]
-    ]
-   }
-  ],
-  "replaceable": [
-   "UniqueIncreasedAccuracy5",
-   "UniqueLifeLeechToAllies1"
-  ]
+  "unmatched": []
  },
  {
   "name": "Constricting Command",
@@ -21899,57 +20439,7 @@
     ]
    }
   ],
-  "unmatched": [],
-  "mutated": [
-   {
-    "id": "UniqueMutatedVaalAttackDamageWhileSurrounded",
-    "text": "(-40—40)% reduced Attack Damage while Surrounded",
-    "stats": [
-     [
-      "attack_damage_+%_while_surrounded",
-      -40,
-      40
-     ]
-    ]
-   },
-   {
-    "id": "UniqueMutatedVaalLifeRegenerationWhileSurrounded",
-    "text": "Regenerate (0.5—1.5)% of maximum Life per second while Surrounded",
-    "stats": [
-     [
-      "life_regeneration_rate_per_minute_%_while_surrounded",
-      30,
-      90
-     ]
-    ]
-   },
-   {
-    "id": "UniqueMutatedVaalLocalPhysicalDamageReductionRating1",
-    "text": "+(60—75) to Armour",
-    "stats": [
-     [
-      "local_base_physical_damage_reduction_rating",
-      60,
-      75
-     ]
-    ]
-   },
-   {
-    "id": "UniqueMutatedVaalSurroundedAreaOfEffect1",
-    "text": "(20—60)% increased Surrounded Area of Effect",
-    "stats": [
-     [
-      "surrounded_area_of_effect_+%",
-      20,
-      60
-     ]
-    ]
-   }
-  ],
-  "replaceable": [
-   "UniqueIncreasedLife15",
-   "UniqueLessEnemiesToBeSurrounded1"
-  ]
+  "unmatched": []
  },
  {
   "name": "Atziri's Disdain",
@@ -22010,48 +20500,7 @@
     ]
    }
   ],
-  "unmatched": [],
-  "mutated": [
-   {
-    "id": "UniqueMutatedVaalDamageRemovedFromManaBeforeLife",
-    "text": "10% of Damage is taken from Mana before Life",
-    "stats": [
-     [
-      "base_damage_removed_from_mana_before_life_%",
-      10,
-      10
-     ]
-    ]
-   },
-   {
-    "id": "UniqueMutatedVaalMaximumLifeIncreasePercent",
-    "text": "(5—10)% increased maximum Life",
-    "stats": [
-     [
-      "maximum_life_+%",
-      5,
-      10
-     ]
-    ]
-   },
-   {
-    "id": "UniqueMutatedVaalPercentDamageGoesToMana",
-    "text": "(6—10)% of Damage taken Recouped as Mana",
-    "stats": [
-     [
-      "damage_taken_goes_to_mana_%",
-      6,
-      10
-     ]
-    ]
-   }
-  ],
-  "replaceable": [
-   "UniqueIncreasedMana12",
-   "UniqueItemFoundRarityIncrease10",
-   "UniqueEnergyShieldAsPercentOfLife1",
-   "UniqueDamageBypassEnergyShieldPercent1"
-  ]
+  "unmatched": []
  },
  {
   "name": "Assailum",
@@ -25123,45 +23572,7 @@
     ]
    }
   ],
-  "unmatched": [],
-  "mutated": [
-   {
-    "id": "UniqueMutatedVaalChanceToGainAdditionalRandomCharge",
-    "text": "50% chance to gain an additional random Charge when you gain a Charge",
-    "stats": [
-     [
-      "chance_to_gain_1_more_random_charge_%",
-      50,
-      50
-     ]
-    ]
-   },
-   {
-    "id": "UniqueMutatedVaalChargeDuration",
-    "text": "(-60—60)% reduced Endurance, Frenzy and Power Charge Duration",
-    "stats": [
-     [
-      "charge_duration_+%",
-      -60,
-      60
-     ]
-    ]
-   },
-   {
-    "id": "UniqueMutatedVaalChargeChanceToNotConsume",
-    "text": "Skills have (10—15)% chance to not remove Charges but still count as consuming them",
-    "stats": [
-     [
-      "charge_skip_consume_chance_%",
-      10,
-      15
-     ]
-    ]
-   }
-  ],
-  "replaceable": [
-   "UniqueAdditionalChargeGeneration1"
-  ]
+  "unmatched": []
  },
  {
   "name": "Eventide Petals",
@@ -25636,46 +24047,7 @@
     ]
    }
   ],
-  "unmatched": [],
-  "mutated": [
-   {
-    "id": "UniqueMutatedVaalCastSpeedIfCriticalStrikeDealtRecently",
-    "text": "(-15—15)% reduced Cast Speed if you've dealt a Critical Hit Recently",
-    "stats": [
-     [
-      "cast_speed_+%_if_have_crit_recently",
-      -15,
-      15
-     ]
-    ]
-   },
-   {
-    "id": "UniqueMutatedVaalVolatilityOnCritChance",
-    "text": "(30—50)% chance to grant Volatility on Critical Hit",
-    "stats": [
-     [
-      "instability_on_critical_%_chance",
-      30,
-      50
-     ]
-    ]
-   },
-   {
-    "id": "UniqueMutatedVaalSpellsFire8AdditionalProjectileChance",
-    "text": "(5—10)% chance for Spell Skills to fire 8 additional Projectiles in a circle",
-    "stats": [
-     [
-      "spell_skill_%_chance_to_fire_8_additional_projectiles_in_nova",
-      5,
-      10
-     ]
-    ]
-   }
-  ],
-  "replaceable": [
-   "UniqueSpellCriticalStrikeChance3",
-   "UniqueManaCostReduction2"
-  ]
+  "unmatched": []
  },
  {
   "name": "Venopuncture",
@@ -26218,57 +24590,7 @@
     ]
    }
   ],
-  "unmatched": [],
-  "mutated": [
-   {
-    "id": "UniqueMutatedVaalDamageRemovedFromManaBeforeLife",
-    "text": "10% of Damage is taken from Mana before Life",
-    "stats": [
-     [
-      "base_damage_removed_from_mana_before_life_%",
-      10,
-      10
-     ]
-    ]
-   },
-   {
-    "id": "UniqueMutatedVaalIceCrystalMaximumLife",
-    "text": "(40—60)% increased Ice Crystal Life",
-    "stats": [
-     [
-      "ice_crystal_maximum_life_+%",
-      40,
-      60
-     ]
-    ]
-   },
-   {
-    "id": "UniqueMutatedVaalMaximumManaOnKillPercent",
-    "text": "Recover (1—2)% of maximum Mana on Kill",
-    "stats": [
-     [
-      "recover_%_maximum_mana_on_kill",
-      1,
-      2
-     ]
-    ]
-   },
-   {
-    "id": "UniqueMutatedVaalVolatilityDamageTakenAsColdPercent",
-    "text": "(50—100)% of Volatility Physical Damage Taken as Cold Damage",
-    "stats": [
-     [
-      "volatility_physical_damage_taken_%_as_cold",
-      50,
-      100
-     ]
-    ]
-   }
-  ],
-  "replaceable": [
-   "UniqueMaximumManaIncrease1",
-   "UniqueManaRegeneration3"
-  ]
+  "unmatched": []
  },
  {
   "name": "Whisper of the Brotherhood",
@@ -27132,72 +25454,7 @@
     ]
    }
   ],
-  "unmatched": [],
-  "mutated": [
-   {
-    "id": "UniqueMutatedVaalSpellChanceToFireTwoAdditionalProjectiles",
-    "text": "(5—10)% chance for Spell Skills to fire 2 additional Projectiles",
-    "stats": [
-     [
-      "spell_skills_fire_2_additional_projectiles_final_chance_%",
-      5,
-      10
-     ]
-    ]
-   },
-   {
-    "id": "UniqueMutatedVaalManaCostEfficiency3",
-    "text": "(-30—30)% reduced Mana Cost Efficiency",
-    "stats": [
-     [
-      "base_mana_cost_efficiency_+%",
-      -30,
-      30
-     ]
-    ]
-   },
-   {
-    "id": "UniqueMutatedVaalEnergyGeneration",
-    "text": "Meta Skills gain (-30—30)% reduced Energy",
-    "stats": [
-     [
-      "energy_generated_+%",
-      -30,
-      30
-     ]
-    ]
-   },
-   {
-    "id": "UniqueMutatedVaalSpellSkillProjectileSpeed",
-    "text": "(-30—30)% reduced Projectile Speed for Spell Skills",
-    "stats": [
-     [
-      "spell_skill_projectile_speed_+%",
-      -30,
-      30
-     ]
-    ]
-   },
-   {
-    "id": "UniqueMutatedVaalChanceToNotConsumeInfusion",
-    "text": "Skills have (5—10)% chance to not remove Elemental Infusions but still count as consuming them",
-    "stats": [
-     [
-      "chance_to_not_consume_infusion_%",
-      5,
-      10
-     ]
-    ]
-   }
-  ],
-  "replaceable": [
-   "UniqueSpellDamage2",
-   "UniqueIncreasedCastSpeed9",
-   "UniqueLeftRingSpellProjectilesCannotChain1",
-   "UniqueLeftRingSpellProjectilesFork1",
-   "UniqueRightRingSpellProjectilesChain1",
-   "UniqueRightRingSpellProjectilesCannotFork1"
-  ]
+  "unmatched": []
  },
  {
   "name": "Heartbound Loop",
@@ -28175,58 +26432,7 @@
     ]
    }
   ],
-  "unmatched": [],
-  "mutated": [
-   {
-    "id": "UniqueMutatedVaalLocalEvasionRating",
-    "text": "+(50—150) to Evasion Rating",
-    "stats": [
-     [
-      "local_base_evasion_rating",
-      50,
-      150
-     ]
-    ]
-   },
-   {
-    "id": "UniqueMutatedVaalSurroundedAreaOfEffect",
-    "text": "(20—30)% increased Surrounded Area of Effect",
-    "stats": [
-     [
-      "surrounded_area_of_effect_+%",
-      20,
-      30
-     ]
-    ]
-   },
-   {
-    "id": "UniqueMutatedVaalIncreasedAttackSpeed",
-    "text": "25% increased Attack Speed",
-    "stats": [
-     [
-      "attack_speed_+%",
-      25,
-      25
-     ]
-    ]
-   },
-   {
-    "id": "UniqueMutatedVaalGlobalDeflectionRating",
-    "text": "(15—25)% increased Deflection Rating",
-    "stats": [
-     [
-      "deflection_rating_+%",
-      15,
-      25
-     ]
-    ]
-   }
-  ],
-  "replaceable": [
-   "UniqueAddedPhysicalDamage5",
-   "UniqueIncreasedPhysicalDamageReductionRating4",
-   "UniqueBlockPercent2"
-  ]
+  "unmatched": []
  },
  {
   "name": "Murkshaft",
@@ -28425,49 +26631,7 @@
     ]
    }
   ],
-  "unmatched": [],
-  "mutated": [
-   {
-    "id": "UniqueMutatedVaalProjectileSpeed",
-    "text": "(16—24)% increased Projectile Speed",
-    "stats": [
-     [
-      "base_projectile_speed_+%",
-      16,
-      24
-     ]
-    ]
-   },
-   {
-    "id": "UniqueMutatedVaalEvasionRatingPercentWhileSprinting",
-    "text": "(100—150)% increased Evasion Rating while Sprinting",
-    "stats": [
-     [
-      "evasion_rating_+%_if_sprinting",
-      100,
-      150
-     ]
-    ]
-   },
-   {
-    "id": "UniqueMutatedVaalAdditionalArrowPierce",
-    "text": "Arrows Pierce 1 additional Targets",
-    "stats": [
-     [
-      "arrow_base_number_of_targets_to_pierce",
-      1,
-      1
-     ]
-    ]
-   }
-  ],
-  "replaceable": [
-   "UniqueIncreasedAttackSpeed15",
-   "UniqueEvasionAppliesToDeflection5",
-   "UniqueArrowsReturnAfterPiercingXTimes1",
-   "UniqueProjectileIncreasedDamagePerPierce1",
-   "UniqueProjectileIncreasedCriticalHitChancePerPierce1"
-  ]
+  "unmatched": []
  },
  {
   "name": "Beyond Reach",
@@ -28603,8 +26767,19 @@
   "name_th": "Midnight Braid",
   "name_zh": "午夜護鏈",
   "name_tr": "Gece Örgüsü",
-  "base": "Rawhide Belt",
+  "base": "Linen Belt",
   "mods": [
+   {
+    "id": "BeltImplicitFlaskLifeRecovery1",
+    "text": "(30—40)% increased Life Recovery from Flasks",
+    "stats": [
+     [
+      "flask_life_to_recover_+%",
+      30,
+      40
+     ]
+    ]
+   },
    {
     "id": "UniqueDamageTakenGoesToMana1",
     "text": "50% of Damage taken Recouped as Mana",
@@ -28714,8 +26889,19 @@
   "name_th": "Umbilicus Immortalis",
   "name_zh": "不朽繫命",
   "name_tr": "Ölümsüzlük Kordonu",
-  "base": "Linen Belt",
+  "base": "Rawhide Belt",
   "mods": [
+   {
+    "id": "BeltImplicitFlaskManaRecovery1",
+    "text": "(30—40)% increased Mana Recovery from Flasks",
+    "stats": [
+     [
+      "flask_mana_to_recover_+%",
+      30,
+      40
+     ]
+    ]
+   },
    {
     "id": "UniqueBeltFlaskDuration1",
     "text": "(30—40)% reduced Flask Effect Duration",
@@ -29027,58 +27213,7 @@
     ]
    }
   ],
-  "unmatched": [],
-  "mutated": [
-   {
-    "id": "UniqueMutatedVaalEnergyShieldRecoveryRate",
-    "text": "(10—15)% increased Energy Shield Recovery rate",
-    "stats": [
-     [
-      "energy_shield_recovery_rate_+%",
-      10,
-      15
-     ]
-    ]
-   },
-   {
-    "id": "UniqueMutatedVaalLifeDegenerationPercentGracePeriod",
-    "text": "Lose (2.5—5)% of maximum Life per second",
-    "stats": [
-     [
-      "life_degeneration_%_per_minute_not_in_grace",
-      150,
-      300
-     ]
-    ]
-   },
-   {
-    "id": "UniqueMutatedVaalIncreasedLifeLeechRate",
-    "text": "Leech Life (-25—25)% slower",
-    "stats": [
-     [
-      "base_life_leech_rate_+%",
-      -25,
-      25
-     ]
-    ]
-   },
-   {
-    "id": "UniqueMutatedVaalZealotsOath",
-    "text": "Life Regeneration is applied to Energy Shield instead",
-    "stats": [
-     [
-      "regenerate_energy_shield_instead_of_life",
-      1,
-      1
-     ]
-    ]
-   }
-  ],
-  "replaceable": [
-   "UniqueIncreasedEnergyShield2",
-   "UniqueLoseEnergyShieldPerSecond1",
-   "UniqueLifeLeechExcessToEnergyShield1"
-  ]
+  "unmatched": []
  },
  {
   "name": "Goregirdle",
@@ -29203,6 +27338,45 @@
   "unmatched": []
  },
  {
+  "name": "Siegebreaker",
+  "name_es": "Rompeasedios",
+  "name_pt": "Rompe-cercos",
+  "name_fr": "Brise-siège",
+  "name_de": "Zermürber",
+  "name_ru": "Конец осаде",
+  "name_ja": "シージブレイカー",
+  "name_ko": "공성분쇄기",
+  "name_th": "Siegebreaker",
+  "name_zh": "突圍",
+  "name_tr": "Kuşatmayaran",
+  "base": "Ornate Belt",
+  "mods": [
+   {
+    "id": "UniqueGrantsSkillBunkerbuster1",
+    "text": "",
+    "stats": [
+     [
+      "dummy_stat_display_nothing",
+      1,
+      1
+     ]
+    ]
+   },
+   {
+    "id": "UniqueMinionResummonTimeBunkerbuster1",
+    "text": "-1.5 seconds to Minion Revival timer when you cast Bunkerbuster",
+    "stats": [
+     [
+      "minion_resummon_time_ms_removed_on_bunkerbuster_use",
+      1500,
+      1500
+     ]
+    ]
+   }
+  ],
+  "unmatched": []
+ },
+ {
   "name": "Coward's Legacy",
   "name_es": "El legado del cobarde",
   "name_pt": "Legado do Covarde",
@@ -29261,48 +27435,7 @@
     ]
    }
   ],
-  "unmatched": [],
-  "mutated": [
-   {
-    "id": "UniqueMutatedVaalLifeRegenerationOnLowLife",
-    "text": "Regenerate (2—3)% of maximum Life per second while on Low Life",
-    "stats": [
-     [
-      "life_regeneration_rate_per_minute_%_when_on_low_life",
-      120,
-      180
-     ]
-    ]
-   },
-   {
-    "id": "UniqueMutatedVaalBeltIncreasedFlaskChargesGained",
-    "text": "(20—30)% increased Flask Charges gained",
-    "stats": [
-     [
-      "flask_charges_gained_+%",
-      20,
-      30
-     ]
-    ]
-   },
-   {
-    "id": "UniqueMutatedVaalEvasionOnLowLife",
-    "text": "+(100—150) to Evasion Rating while on Low Life",
-    "stats": [
-     [
-      "evasion_rating_+_when_on_low_life",
-      100,
-      150
-     ]
-    ]
-   }
-  ],
-  "replaceable": [
-   "UniqueStrength4",
-   "UniqueDexterity3",
-   "UniqueBeltFlaskRecoveryRate1",
-   "UniqueLowLifeThreshold1"
-  ]
+  "unmatched": []
  },
  {
   "name": "Bijouborne",
@@ -29584,58 +27717,7 @@
     ]
    }
   ],
-  "unmatched": [],
-  "mutated": [
-   {
-    "id": "UniqueMutatedVaalBeltIncreasedCharmChargesGained",
-    "text": "(10—30)% increased Charm Charges gained",
-    "stats": [
-     [
-      "charm_charges_gained_+%",
-      10,
-      30
-     ]
-    ]
-   },
-   {
-    "id": "UniqueMutatedVaalBeltFlaskLifeRecovery",
-    "text": "(10—30)% increased Life Recovery from Flasks",
-    "stats": [
-     [
-      "flask_life_to_recover_+%",
-      10,
-      30
-     ]
-    ]
-   },
-   {
-    "id": "UniqueMutatedVaalCharmChargeGeneration",
-    "text": "Charms gain 0.5 charges per Second",
-    "stats": [
-     [
-      "generate_x_charges_for_charms_per_minute",
-      30,
-      30
-     ]
-    ]
-   },
-   {
-    "id": "UniqueMutatedVaalRemoveBleedOnLifeFlaskUse",
-    "text": "Remove Bleeding on you when you use a Life Flask",
-    "stats": [
-     [
-      "remove_bleed_on_life_flask_use",
-      1,
-      1
-     ]
-    ]
-   }
-  ],
-  "replaceable": [
-   "UniqueStrength28",
-   "UniqueCorruptedBloodImmunity1",
-   "UniqueCharmChargesToLifeFlasks1"
-  ]
+  "unmatched": []
  },
  {
   "name": "Cat O' Nine Tails",
@@ -31261,122 +29343,7 @@
     ]
    }
   ],
-  "unmatched": [],
-  "mutated": [
-   {
-    "id": "UniqueMutatedVaalPhysicalDamagePercent",
-    "text": "(-30—30)% reduced Global Physical Damage",
-    "stats": [
-     [
-      "physical_damage_+%",
-      -30,
-      30
-     ]
-    ]
-   },
-   {
-    "id": "UniqueMutatedVaalCorruptedRareJewelModEffect",
-    "text": "(3—29)% increased Effect of Jewel Socket Passive Skills containing Corrupted Rare Jewels",
-    "stats": [
-     [
-      "local_unique_jewel_passive_jewel_socket_mod_effect_+%_with_corrupted_rare_jewel_socketed",
-      3,
-      29
-     ]
-    ]
-   },
-   {
-    "id": "UniqueMutatedVaalFireDamagePercentage1",
-    "text": "(-30—30)% reduced Fire Damage",
-    "stats": [
-     [
-      "fire_damage_+%",
-      -30,
-      30
-     ]
-    ]
-   },
-   {
-    "id": "UniqueMutatedVaalColdDamagePercentage1",
-    "text": "(-30—30)% reduced Cold Damage",
-    "stats": [
-     [
-      "cold_damage_+%",
-      -30,
-      30
-     ]
-    ]
-   },
-   {
-    "id": "UniqueMutatedVaalLightningDamagePercentage1",
-    "text": "(-30—30)% reduced Lightning Damage",
-    "stats": [
-     [
-      "lightning_damage_+%",
-      -30,
-      30
-     ]
-    ]
-   },
-   {
-    "id": "UniqueMutatedVaalIncreasedChaosDamage1",
-    "text": "(-30—30)% reduced Chaos Damage",
-    "stats": [
-     [
-      "chaos_damage_+%",
-      -30,
-      30
-     ]
-    ]
-   },
-   {
-    "id": "UniqueMutatedVaalIncreasedArmourForJewel",
-    "text": "(-30—30)% reduced Armour",
-    "stats": [
-     [
-      "physical_damage_reduction_rating_+%",
-      -30,
-      30
-     ]
-    ]
-   },
-   {
-    "id": "UniqueMutatedVaalIncreasedEvasionForJewel",
-    "text": "(-30—30)% reduced Evasion Rating",
-    "stats": [
-     [
-      "evasion_rating_+%",
-      -30,
-      30
-     ]
-    ]
-   },
-   {
-    "id": "UniqueMutatedVaalIncreasedEnergyShieldForJewel",
-    "text": "(-30—30) to maximum Energy Shield",
-    "stats": [
-     [
-      "base_maximum_energy_shield",
-      -30,
-      30
-     ]
-    ]
-   },
-   {
-    "id": "UniqueMutatedVaalMinionDamage",
-    "text": "Minions deal (-30—30)% reduced Damage",
-    "stats": [
-     [
-      "minion_damage_+%",
-      -30,
-      30
-     ]
-    ]
-   }
-  ],
-  "replaceable": [
-   "CorruptedMagicJewelModEffectUnique__1"
-  ]
+  "unmatched": []
  },
  {
   "name": "Against the Darkness",
@@ -31494,78 +29461,7 @@
     ]
    }
   ],
-  "unmatched": [],
-  "mutated": [
-   {
-    "id": "UniqueMutatedVaalVivisectionPriceDamage",
-    "text": "(10—20)% less Damage",
-    "stats": [
-     [
-      "vivisection_damage_+%_final",
-      -20,
-      -10
-     ]
-    ]
-   },
-   {
-    "id": "UniqueMutatedVaalVivisectionPriceDefences",
-    "text": "(10—20)% less Armour, Evasion and Energy Shield",
-    "stats": [
-     [
-      "vivisection_armour_evasion_energy_shield_+%_final",
-      -20,
-      -10
-     ]
-    ]
-   },
-   {
-    "id": "UniqueMutatedVaalVivisectionPriceLife",
-    "text": "(10—20)% less maximum Life",
-    "stats": [
-     [
-      "vivisection_maximum_life_+%_final",
-      -20,
-      -10
-     ]
-    ]
-   },
-   {
-    "id": "UniqueMutatedVaalVivisectionPriceMana",
-    "text": "(10—20)% less maximum Mana",
-    "stats": [
-     [
-      "vivisection_maximum_mana_+%_final",
-      -20,
-      -10
-     ]
-    ]
-   },
-   {
-    "id": "UniqueMutatedVaalVivisectionPriceMovementSpeed",
-    "text": "(10—20)% less Movement Speed",
-    "stats": [
-     [
-      "vivisection_movement_speed_+%_final",
-      -20,
-      -10
-     ]
-    ]
-   },
-   {
-    "id": "UniqueMutatedVaalVivisectionPriceSpirit",
-    "text": "(10—20)% less Spirit",
-    "stats": [
-     [
-      "vivisection_spirit_+%_final",
-      -20,
-      -10
-     ]
-    ]
-   }
-  ],
-  "replaceable": [
-   "UniqueRandomKeystoneFromTable1"
-  ]
+  "unmatched": []
  },
  {
   "name": "Voices",
@@ -31948,36 +29844,7 @@
     ]
    }
   ],
-  "unmatched": [],
-  "mutated": [
-   {
-    "id": "UniqueMutatedVaalLocalEnergyShield1",
-    "text": "+(60—100) to maximum Energy Shield",
-    "stats": [
-     [
-      "local_energy_shield",
-      60,
-      100
-     ]
-    ]
-   },
-   {
-    "id": "UniqueMutatedVaalDamageTakenGoesToLifeManaESPercent",
-    "text": "(5—10)% of Damage Taken Recouped as Life, Mana and Energy Shield",
-    "stats": [
-     [
-      "damage_taken_goes_to_life_mana_es_over_4_seconds_%",
-      5,
-      10
-     ]
-    ]
-   }
-  ],
-  "replaceable": [
-   "UniqueIncreasedMana12",
-   "UniqueLowLifeOnManaThreshold1",
-   "UniqueLowManaOnLifeThreshold1"
-  ]
+  "unmatched": []
  },
  {
   "name": "The Eternal Spark",
@@ -32121,47 +29988,7 @@
     ]
    }
   ],
-  "unmatched": [],
-  "mutated": [
-   {
-    "id": "UniqueMutatedVaalChaosResistance1",
-    "text": "+(16—26)% to Chaos Resistance",
-    "stats": [
-     [
-      "base_chaos_damage_resistance_%",
-      16,
-      26
-     ]
-    ]
-   },
-   {
-    "id": "UniqueMutatedVaalLifeRegenerationRatePercentage",
-    "text": "Regenerate (1.5—3)% of maximum Life per second",
-    "stats": [
-     [
-      "life_regeneration_rate_per_minute_%",
-      90,
-      180
-     ]
-    ]
-   },
-   {
-    "id": "UniqueMutatedVaalPoisonEffectWhilePoisoned",
-    "text": "(30—40)% increased Magnitude of Poison you inflict while Poisoned",
-    "stats": [
-     [
-      "base_poison_effect_+%_while_poisoned",
-      30,
-      40
-     ]
-    ]
-   }
-  ],
-  "replaceable": [
-   "UniqueLocalIncreasedEnergyShieldPercent13",
-   "UniqueElementalDamageTakenAsChaos1",
-   "UniqueChanceToBePoisoned1"
-  ]
+  "unmatched": []
  },
  {
   "name": "Rathpith Globe",
@@ -32248,54 +30075,7 @@
     ]
    }
   ],
-  "unmatched": [],
-  "mutated": [
-   {
-    "id": "UniqueMutatedVaalLifeCostEfficiency",
-    "text": "(8—15)% increased Life Cost Efficiency",
-    "stats": [
-     [
-      "base_life_cost_efficiency_+%",
-      8,
-      15
-     ]
-    ]
-   },
-   {
-    "id": "UniqueMutatedVaalSpellAilmentEffectPerLife",
-    "text": "Non-Channelling Spells have 3% increased Magnitude of Ailments per 100 maximum Life",
-    "stats": [
-     [
-      "spell_ailment_magnitude_+%_per_100_max_life_with_non_channelling_skills",
-      3,
-      3
-     ]
-    ]
-   },
-   {
-    "id": "UniqueMutatedVaalSpellCriticalChancePerMana",
-    "text": "Non-Channelling Skills have 3% increased Spell Critical Hit Chance per 100 maximum Mana",
-    "stats": [
-     [
-      "spell_critical_strike_chance_+%_per_100_max_mana_with_non_channelling_skills",
-      3,
-      3
-     ]
-    ]
-   },
-   {
-    "id": "UniqueMutatedVaalSpellDamagePerMana",
-    "text": "Non-Channelling Skills deal 6% increased Spell Damage per 100 maximum Mana",
-    "stats": [
-     [
-      "spell_damage_+%_per_100_max_mana_with_non_channelling_skills",
-      6,
-      6
-     ]
-    ]
-   }
-  ],
-  "replaceable": []
+  "unmatched": []
  },
  {
   "name": "The Peacemaker's Draught",
@@ -32849,46 +30629,7 @@
     ]
    }
   ],
-  "unmatched": [],
-  "mutated": [
-   {
-    "id": "UniqueMutatedVaalIncreasedStunThreshold",
-    "text": "(20—30)% increased Stun Threshold",
-    "stats": [
-     [
-      "stun_threshold_+%",
-      20,
-      30
-     ]
-    ]
-   },
-   {
-    "id": "UniqueMutatedVaalDamageTakenGainedAsLife",
-    "text": "(5—10)% of Damage taken Recouped as Life",
-    "stats": [
-     [
-      "damage_taken_goes_to_life_over_4_seconds_%",
-      5,
-      10
-     ]
-    ]
-   },
-   {
-    "id": "UniqueMutatedVaalMaximumLifeIncreasePercent",
-    "text": "(5—10)% increased maximum Life",
-    "stats": [
-     [
-      "maximum_life_+%",
-      5,
-      10
-     ]
-    ]
-   }
-  ],
-  "replaceable": [
-   "UniqueLifeRegeneration21",
-   "UniqueApplyCorruptedBloodOnBlock1"
-  ]
+  "unmatched": []
  },
  {
   "name": "Kaltenhalt",
@@ -34058,36 +31799,7 @@
     ]
    }
   ],
-  "unmatched": [],
-  "mutated": [
-   {
-    "id": "UniqueMutatedVaalEnergyShieldDelay1",
-    "text": "(33—66)% faster start of Energy Shield Recharge",
-    "stats": [
-     [
-      "energy_shield_delay_-%",
-      33,
-      66
-     ]
-    ]
-   },
-   {
-    "id": "UniqueMutatedVaalArmourAppliesToElementalDamage",
-    "text": "+(33—66)% of Armour also applies to Elemental Damage",
-    "stats": [
-     [
-      "armour_%_applies_to_fire_cold_lightning_damage",
-      33,
-      66
-     ]
-    ]
-   }
-  ],
-  "replaceable": [
-   "UniqueLocalIncreasedArmourAndEnergyShield16",
-   "UniqueLocalSoulCoreEffect1",
-   "UniqueEverlastingSacrifice1"
-  ]
+  "unmatched": []
  },
  {
   "name": "Rise of the Phoenix",
@@ -34159,59 +31871,7 @@
     ]
    }
   ],
-  "unmatched": [],
-  "mutated": [
-   {
-    "id": "UniqueMutatedVaalBurningEnemiesExplodeChance",
-    "text": "Burning Enemies you kill have a (5—10)% chance to Explode, dealing a tenth of their maximum Life as Fire Damage",
-    "stats": [
-     [
-      "explode_burning_enemies_for_10%_life_as_fire_on_kill_chance_%",
-      5,
-      10
-     ]
-    ]
-   },
-   {
-    "id": "UniqueMutatedVaalIgniteChanceIncrease",
-    "text": "25% increased Flammability Magnitude",
-    "stats": [
-     [
-      "ignite_chance_+%",
-      25,
-      25
-     ]
-    ]
-   },
-   {
-    "id": "UniqueMutatedVaalGlobalFireGemLevel",
-    "text": "+1 to Level of all Fire Skills",
-    "stats": [
-     [
-      "fire_skill_gem_level_+",
-      1,
-      1
-     ]
-    ]
-   },
-   {
-    "id": "UniqueMutatedVaalLifeRegenerationRatePercentageWhileIgnited",
-    "text": "Regenerate 3% of maximum Life per second while Ignited",
-    "stats": [
-     [
-      "life_regeneration_per_minute_%_while_ignited",
-      180,
-      180
-     ]
-    ]
-   }
-  ],
-  "replaceable": [
-   "UniqueMaximumFireResist2",
-   "UniqueLifeRegenerationPercent1",
-   "UniqueLifeRegenerationPercentOnLowLife1",
-   "UniqueFireResistOnLowLife1"
-  ]
+  "unmatched": []
  },
  {
   "name": "Prism Guardian",
@@ -34279,6 +31939,105 @@
       "base_spirit_from_equipment",
       50,
       50
+     ]
+    ]
+   }
+  ],
+  "unmatched": []
+ },
+ {
+  "name": "Agnar",
+  "name_es": "Agnar",
+  "name_pt": "Agnar",
+  "name_fr": "Agnar",
+  "name_de": "Agnar",
+  "name_ru": "Агнар",
+  "name_ja": "アグナー",
+  "name_ko": "아그나",
+  "name_th": "Agnar",
+  "name_zh": "艾格納",
+  "name_tr": "Agnar",
+  "base": "Vampiric Longsword",
+  "mods": [
+   {
+    "id": "UniqueFangsOfAgnarSkill1",
+    "text": "",
+    "stats": [
+     [
+      "dummy_stat_display_nothing",
+      1,
+      1
+     ]
+    ]
+   },
+   {
+    "id": "UniqueColdDamagePerPlayerLevel1",
+    "text": "Hits with this Weapon have (2—4) to (5—7) Added Cold Damage per Player Level",
+    "stats": [
+     [
+      "local_minimum_added_cold_damage_per_player_level",
+      2,
+      4
+     ],
+     [
+      "local_maximum_added_cold_damage_per_player_level",
+      5,
+      7
+     ]
+    ]
+   },
+   {
+    "id": "UniqueLocalCriticalStrikeChance3",
+    "text": "+5% to Critical Hit Chance",
+    "stats": [
+     [
+      "local_critical_strike_chance",
+      500,
+      500
+     ]
+    ]
+   },
+   {
+    "id": "UniqueLocalCriticalMultiplier4",
+    "text": "+(10—20)% to Critical Damage Bonus",
+    "stats": [
+     [
+      "local_critical_strike_multiplier_+",
+      10,
+      20
+     ]
+    ]
+   },
+   {
+    "id": "UniqueColdPenetrationVsFrozen1",
+    "text": "Hits with this Weapon Penetrate 50% Cold Resistance against Frozen Enemies",
+    "stats": [
+     [
+      "local_cold_penetration_%_vs_frozen_enemies",
+      50,
+      50
+     ]
+    ]
+   },
+   {
+    "id": "UniqueImmobilisationBuildup1",
+    "text": "(50—100)% increased Immobilisation Buildup",
+    "stats": [
+     [
+      "hit_damage_immobilisation_multiplier_+%",
+      50,
+      100
+     ]
+    ]
+   },
+   {
+    "id": "UniqueLifeLeechAlsoBasedOnColdDamage1",
+    "text": "Life Leech recovers based on your Cold damage as well as Physical damage",
+    "stats": [
+     [
+      "life_leech_also_recovers_based_on_cold_damage",
+      1,
+      1
      ]
     ]
    }
@@ -34429,6 +32188,38 @@
   "unmatched": []
  },
  {
+  "name": "Bonemeld",
+  "name_es": "Fusión de huesos",
+  "name_pt": "Ossofusão",
+  "name_fr": "Amalgos",
+  "name_de": "Knochenverschmelzung",
+  "name_ru": "Слияние костей",
+  "name_ja": "ボーンメルド",
+  "name_ko": "뼈결합",
+  "name_th": "Bonemeld",
+  "name_zh": "骨融",
+  "name_tr": "Bonemeld",
+  "base": "Gold Amulet",
+  "mods": [],
+  "unmatched": []
+ },
+ {
+  "name": "Death's Hand",
+  "name_es": "Mano de la muerte",
+  "name_pt": "Mão da Morte",
+  "name_fr": "Main de la Mort",
+  "name_de": "Hand des Todes",
+  "name_ru": "Рука смерти",
+  "name_ja": "死の手",
+  "name_ko": "죽음의 손길",
+  "name_th": "Death's Hand",
+  "name_zh": "死神之手",
+  "name_tr": "Ölümün Eli",
+  "base": "Clasped Sceptre",
+  "mods": [],
+  "unmatched": []
+ },
+ {
   "name": "Demigod's Virtue",
   "name_es": "Virtud del semidiós",
   "name_pt": "Virtude do Semideus",
@@ -34465,6 +32256,77 @@
     ]
    }
   ],
+  "unmatched": []
+ },
+ {
+  "name": "Edge of Confluence",
+  "name_es": "Filo de la confluencia",
+  "name_pt": "Gume de Confluência",
+  "name_fr": "Lame de la Confluence",
+  "name_de": "Klinge der Vereinigung",
+  "name_ru": "Край стечения вод",
+  "name_ja": "合流の刃",
+  "name_ko": "합류의 칼날",
+  "name_th": "Edge of Confluence",
+  "name_zh": "匯流之刃",
+  "name_tr": "Birleşimin Kıyısı",
+  "base": "Arced Blade",
+  "mods": [],
+  "unmatched": []
+ },
+ {
+  "name": "Elysium",
+  "name_es": "Elysium",
+  "name_pt": "Elísio",
+  "name_fr": "Elysium",
+  "name_de": "Elysium",
+  "name_ru": "Элизиум",
+  "name_ja": "エリジウム",
+  "name_ko": "극락",
+  "name_th": "Elysium",
+  "name_zh": "至福樂土",
+  "name_tr": "Cennetvari",
+  "base": "Sickle Sword",
+  "mods": [
+   {
+    "id": "UniqueGrantsSiegeOfSands1",
+    "text": "",
+    "stats": [
+     [
+      "dummy_stat_display_nothing",
+      1,
+      1
+     ]
+    ]
+   },
+   {
+    "id": "UniqueGainCoatedInSandOnReadiedSkillUse1",
+    "text": "Gain Sand-Ingrained after using a Skill from Ready Stance",
+    "stats": [
+     [
+      "gain_coated_in_sand_after_readied_skill_use",
+      1,
+      1
+     ]
+    ]
+   }
+  ],
+  "unmatched": []
+ },
+ {
+  "name": "Ervig's Cane",
+  "name_es": "Vara de Ervig",
+  "name_pt": "Cajado de Ervig",
+  "name_fr": "Canne d'Ervig",
+  "name_de": "Ervigs Stock",
+  "name_ru": "Трость Эрвига",
+  "name_ja": "エルヴィグの杖",
+  "name_ko": "에르빅의 지팡이",
+  "name_th": "Ervig's Cane",
+  "name_zh": "厄維格之杖",
+  "name_tr": "Ervig'in Bastonu",
+  "base": "Druidic Staff",
+  "mods": [],
   "unmatched": []
  },
  {
@@ -34540,6 +32402,77 @@
   "unmatched": []
  },
  {
+  "name": "Greentusk",
+  "name_es": "Colmillo verde",
+  "name_pt": "Presa Verde",
+  "name_fr": "Défenseverte",
+  "name_de": "Grüner Stoßzahn",
+  "name_ru": "Зелёный бивень",
+  "name_ja": "グリーンタスク",
+  "name_ko": "초록엄니",
+  "name_th": "Greentusk",
+  "name_zh": "綠獠牙",
+  "name_tr": "Yeşildiş",
+  "base": "Sanctuary Sword",
+  "mods": [],
+  "unmatched": []
+ },
+ {
+  "name": "Hiltless",
+  "name_es": "La sin empuñadura",
+  "name_pt": "Sem Punho",
+  "name_fr": "Lame nue",
+  "name_de": "Grifflos",
+  "name_ru": "Сплошное лезвие",
+  "name_ja": "柄無し",
+  "name_ko": "고통의 검",
+  "name_th": "Hiltless",
+  "name_zh": "長卷",
+  "name_tr": "Kabzasız",
+  "base": "Arced Blade",
+  "mods": [
+   {
+    "id": "UniqueAlwaysCoatedInBlood1",
+    "text": "You are Blood-Soaked",
+    "stats": [
+     [
+      "always_coated_in_blood",
+      1,
+      1
+     ]
+    ]
+   },
+   {
+    "id": "UniqueBloodLossAppliesToBloodiedSkillsDamage1",
+    "text": "Attacks that consume Blood-Soaked deal 3 to 6 Added Physical Damage per 10 Blood Loss on you",
+    "stats": [
+     [
+      "skills_that_consume_coatings_minimum_added_physical_damage_per_10_blood_loss_you_have",
+      3,
+      3
+     ],
+     [
+      "skills_that_consume_coatings_maximum_added_physical_damage_per_10_blood_loss_you_have",
+      6,
+      6
+     ]
+    ]
+   },
+   {
+    "id": "UniqueTakeDamageEqualToPercentMaxLifeAsBloodLossOnAttack1",
+    "text": "Take Physical Damage equal to 8% of your maximum Life when you use an Attack Physical damage taken this way causes Blood Loss",
+    "stats": [
+     [
+      "unique_take_damage_equal_to_%_of_maximum_life_inflicting_blood_loss_when_you_use_an_attack",
+      8,
+      8
+     ]
+    ]
+   }
+  ],
+  "unmatched": []
+ },
+ {
   "name": "Horns of Brynden",
   "name_es": "Cuernos de Brynden",
   "name_pt": "Chifres de Brynden",
@@ -34569,6 +32502,56 @@
   "name_tr": "Megaloman",
   "base": "Diamond",
   "mods": [],
+  "unmatched": []
+ },
+ {
+  "name": "Nightwalker",
+  "name_es": "Caminante nocturno",
+  "name_pt": "Andarilho da Noite",
+  "name_fr": "Rôdenuit",
+  "name_de": "Nachtläufer",
+  "name_ru": "Тенеступы",
+  "name_ja": "ナイトウォーカー",
+  "name_ko": "밤의 방랑자",
+  "name_th": "Nightwalker",
+  "name_zh": "夜行者",
+  "name_tr": "Gölge Takibi",
+  "base": "Frayed Shoes",
+  "mods": [
+   {
+    "id": "UniqueShadowstepSkill1",
+    "text": "unique shadowstep [1]",
+    "stats": [
+     [
+      "unique_shadowstep",
+      1,
+      1
+     ]
+    ]
+   },
+   {
+    "id": "UniqueMaximumShades1",
+    "text": "+(1—2) to Shade Limit",
+    "stats": [
+     [
+      "base_number_of_shades_limit_+",
+      1,
+      2
+     ]
+    ]
+   },
+   {
+    "id": "UniqueMovementSpeedWhileStealth1",
+    "text": "10% increased Movement Speed while in Stealth",
+    "stats": [
+     [
+      "movement_speed_+%_while_in_stealth",
+      10,
+      10
+     ]
+    ]
+   }
+  ],
   "unmatched": []
  },
  {
@@ -34710,6 +32693,54 @@
     ]
    }
   ],
+  "unmatched": []
+ },
+ {
+  "name": "Screamcatcher",
+  "name_es": "Atrapagritos",
+  "name_pt": "Apanha-gritos",
+  "name_fr": "Attrape-cris",
+  "name_de": "Schreifänger",
+  "name_ru": "Ловец воплей",
+  "name_ja": "スクリームキャッチャー",
+  "name_ko": "비명을 잡는 그물",
+  "name_th": "Screamcatcher",
+  "name_zh": "捕嘯者",
+  "name_tr": "Çığlık Kapanı",
+  "base": "Roaring Staff",
+  "mods": [],
+  "unmatched": []
+ },
+ {
+  "name": "Seske's Spoon",
+  "name_es": "Cuchara de Seske",
+  "name_pt": "Colher de Seske",
+  "name_fr": "Seske's Spoon",
+  "name_de": "Seskes Löffel",
+  "name_ru": "Ложка Сеске",
+  "name_ja": "セスケのスプーン",
+  "name_ko": "세스케의 숟가락",
+  "name_th": "Seske's Spoon",
+  "name_zh": "瑟絲可的湯匙",
+  "name_tr": "Seske'nin Kaşığı",
+  "base": "Crone Knife",
+  "mods": [],
+  "unmatched": []
+ },
+ {
+  "name": "Shiversting",
+  "name_es": "Aguja escalofriante",
+  "name_pt": "Ferroada Arrepiante",
+  "name_fr": "Piqûre frissonnante",
+  "name_de": "Stechender Frost",
+  "name_ru": "Дрожащее жало",
+  "name_ja": "シヴァースティング",
+  "name_ko": "오한의 검",
+  "name_th": "Shiversting",
+  "name_zh": "寒光劍",
+  "name_tr": "Ayazdiş",
+  "base": "Bastard Sword",
+  "mods": [],
   "unmatched": []
  },
  {

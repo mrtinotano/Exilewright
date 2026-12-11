@@ -2052,6 +2052,33 @@
  },
  {
   "stats": [
+   "support_vampiric_strikes_empower_after_x_ms"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1000"
+    ],
+    "t": "被輔助的技能每{0}秒會被[VampiricBoost|吸血強化]",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "被輔助的技能每{0}秒會被[VampiricBoost|吸血強化]",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   }
+  ]
+ },
+ {
+  "stats": [
    "number_of_branching_fissures"
   ],
   "rows": [
@@ -13188,6 +13215,30 @@
  },
  {
   "stats": [
+   "support_physical_damage_taken_while_bleeding_+%"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "被輔助技能所施加的[Bleeding|流血]同時會增加{0}%敵人所承受的[Physical|物理]傷害",
+    "h": []
+   },
+   {
+    "c": [
+     "#|-1"
+    ],
+    "t": "被輔助技能所施加的[Bleeding|流血]同時會減少{0}%敵人所承受的[Physical|物理]傷害",
+    "h": [
+     "negate",
+     "1"
+    ]
+   }
+  ]
+ },
+ {
+  "stats": [
    "support_pierce_damage_+%_final_per_pierced_target"
   ],
   "rows": [
@@ -14548,6 +14599,58 @@
  },
  {
   "stats": [
+   "support_trigger_buried_blade_on_hit_%",
+   "support_trigger_buried_blade_on_hit_base_minimum_interval_ms"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|99",
+     "1000"
+    ],
+    "t": "被輔助的技能有{0}%機率會於[Hit|擊中]時[Trigger|觸發]埋藏之刃，每秒不超過一次",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "2"
+    ]
+   },
+   {
+    "c": [
+     "1|99",
+     "#"
+    ],
+    "t": "被輔助的技能有{0}%機率會於[Hit|擊中]時[Trigger|觸發]埋藏之刃，每{1}秒不超過一次",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "2"
+    ]
+   },
+   {
+    "c": [
+     "100|#",
+     "1000"
+    ],
+    "t": "被輔助的技能會於[Hit|擊中]時[Trigger|觸發]埋藏之刃，每秒不超過一次",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "2"
+    ]
+   },
+   {
+    "c": [
+     "100|#",
+     "#"
+    ],
+    "t": "被輔助的技能會於[Hit|擊中]時[Trigger|觸發]埋藏之刃，每{1}秒不超過一次",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "2"
+    ]
+   }
+  ]
+ },
+ {
+  "stats": [
    "support_trusty_companion_minion_life_+%_final"
   ],
   "rows": [
@@ -15898,6 +16001,30 @@
  },
  {
   "stats": [
+   "active_skill_projectile_count_+%_final_while_dual_wielding"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "[DualWield|雙持時]發射{0}%更多[Projectile|投射物]，在你的兩把武器之間平均分配",
+    "h": []
+   },
+   {
+    "c": [
+     "#|-1"
+    ],
+    "t": "[DualWield|雙持時]發射{0}%更少[Projectile|投射物]，在你的兩把武器之間平均分配",
+    "h": [
+     "negate",
+     "1"
+    ]
+   }
+  ]
+ },
+ {
+  "stats": [
    "sunder_wave_radius_+_per_step"
   ],
   "rows": [
@@ -16925,6 +17052,28 @@
  },
  {
   "stats": [
+   "active_skill_base_all_damage_%_to_gain_as_chaos_vs_engulfed_enemies"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#",
+     "table_only"
+    ],
+    "t": "對[EngulfedInDarkness|沒於影中]的目標[Gain|獲得][Chaos|混沌]傷害@{0}%",
+    "h": []
+   },
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "對[EngulfedInDarkness|沒於影中]的目標\\n[Gain|獲得]等同於{0}%傷害的[Chaos|混沌]傷害",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
    "active_skill_base_all_damage_%_to_gain_as_cold"
   ],
   "rows": [
@@ -17058,6 +17207,49 @@
      "#|-1"
     ],
     "t": "[Consume|消耗]敵人身上的[Freeze|冰凍]以造成{0}%更少傷害",
+    "h": [
+     "negate",
+     "1"
+    ]
+   }
+  ]
+ },
+ {
+  "stats": [
+   "active_skill_consume_wind_blade_with_magnitude_+%_final_on_hit"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#",
+     "table_only"
+    ],
+    "t": "[WindBlades|疾風刀刃]會視同儲存更多傷害啟動@{0}%",
+    "h": []
+   },
+   {
+    "c": [
+     "#|1",
+     "table_only"
+    ],
+    "t": "[WindBlades|疾風刀刃]會視同儲存更少傷害啟動@{0}%",
+    "h": [
+     "negate",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "目標身上的[WindBlades|疾風刀刃]會於[Hit|擊中]時立即啟動，視同其已儲存{0}%更多傷害",
+    "h": []
+   },
+   {
+    "c": [
+     "#|-1"
+    ],
+    "t": "目標身上的[WindBlades|疾風刀刃]會於[Hit|擊中]時立即啟動，視同其已儲存{0}%更少傷害",
     "h": [
      "negate",
      "1"
@@ -18511,6 +18703,20 @@
  },
  {
   "stats": [
+   "base_cooldown_count"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "{0:+d}冷卻使用次數",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
    "base_damage_taken_+%"
   ],
   "rows": [
@@ -19757,6 +19963,101 @@
      "1|#"
     ],
     "t": "有{0}%機率產生一道額外的震波",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
+   "display_attack_X_hits_with_both_weapons_while_dual_wielding"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1"
+    ],
+    "t": "[DualWield|雙持]時第一次[Attack|攻擊]會\\n分別以兩把武器[Hit|擊中]",
+    "h": []
+   },
+   {
+    "c": [
+     "2"
+    ],
+    "t": "[DualWield|雙持]時第二次[Attack|攻擊]會\\n分別以兩把武器[Hit|擊中]",
+    "h": []
+   },
+   {
+    "c": [
+     "3"
+    ],
+    "t": "[DualWield|雙持]時第三次[Attack|攻擊]會\\n分別以兩把武器[Hit|擊中]",
+    "h": []
+   },
+   {
+    "c": [
+     "4"
+    ],
+    "t": "[DualWield|雙持]時第四次[Attack|攻擊]會\\n分別以兩把武器[Hit|擊中]",
+    "h": []
+   },
+   {
+    "c": [
+     "5"
+    ],
+    "t": "[DualWield|雙持]時第五次[Attack|攻擊]會\\n分別以兩把武器[Hit|擊中]",
+    "h": []
+   },
+   {
+    "c": [
+     "6"
+    ],
+    "t": "[DualWield|雙持]時第六次[Attack|攻擊]會\\n分別以兩把武器[Hit|擊中]",
+    "h": []
+   },
+   {
+    "c": [
+     "13"
+    ],
+    "t": "[DualWield|雙持]時第一和第三次[Attack|攻擊]會\\n分別以兩把武器[Hit|擊中]",
+    "h": []
+   },
+   {
+    "c": [
+     "23"
+    ],
+    "t": "[DualWield|雙持]時第二和第三次[Attack|攻擊]會\\n分別以兩把武器[Hit|擊中]",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
+   "display_hits_X_additional_times_while_dual_wielding",
+   "display_additional_dual_wield_hits_use_off_hand"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1",
+     "0"
+    ],
+    "t": "[DualWield|雙持時]會施展額外一次主手[Hit|擊中]",
+    "h": []
+   },
+   {
+    "c": [
+     "1",
+     "1"
+    ],
+    "t": "[DualWield|雙持時]會施展額外一次副手[Hit|擊中]",
+    "h": []
+   },
+   {
+    "c": [
+     "2|#",
+     "0"
+    ],
+    "t": "[DualWield|雙持時]會施展額外{0}次[Hit|擊中]",
     "h": []
    }
   ]
@@ -21950,6 +22251,78 @@
  },
  {
   "stats": [
+   "number_of_additional_chains_to_add_after_hitting_the_first_poisoned_target"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#",
+     "table_only"
+    ],
+    "t": "在[Poison|中毒][Hit|擊中]後[Chain|連鎖]@{0:+d}",
+    "h": []
+   },
+   {
+    "c": [
+     "1"
+    ],
+    "t": "在[Hit|擊中]一名[Poison|中毒]目標後[Chain|連鎖]{0:+d}次",
+    "h": []
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "在[Hit|擊中]一名[Poison|中毒]目標後[Chain|連鎖]{0:+d}次",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
+   "number_of_additional_chains_when_ambushing"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#",
+     "table_only"
+    ],
+    "t": "[Ambushing|伏擊]時[Chain|連鎖]@{0:+d}",
+    "h": []
+   },
+   {
+    "c": [
+     "1"
+    ],
+    "t": "[Ambushing|伏擊]時[Chain|連鎖]{0:+d}次",
+    "h": []
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "[Ambushing|伏擊]時[Chain|連鎖]{0:+d}次",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
+   "number_of_additional_poison_stacks_while_dual_wielding"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "當你[DualWield|雙持時]，目標可以同時受到{0:+d}你的[Poison|中毒]影響",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
    "number_of_marks_allowed_per_type"
   ],
   "rows": [
@@ -22845,6 +23218,30 @@
  },
  {
   "stats": [
+   "skill_reset_a_cooldown_charge_only_from_empty_on_kill_with_any_skill",
+   "skill_cannot_reset_cooldown_charges_when_above_X_level"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#",
+     "0"
+    ],
+    "t": "擊殺一名敵人時，若其沒有可用的冷卻時間，\\n則會重置此技能的冷卻時間",
+    "h": []
+   },
+   {
+    "c": [
+     "#",
+     "#"
+    ],
+    "t": "擊殺一名敵人時，若其沒有可用的冷卻時間、\\n且你的等級為{1}或更低，則會重置此技能的冷卻時間",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
    "skill_shade_base_maximum_life"
   ],
   "rows": [
@@ -23076,6 +23473,51 @@
      "milliseconds_to_seconds",
      "2"
     ]
+   }
+  ]
+ },
+ {
+  "stats": [
+   "sword_dash_consume_%_of_blood_loss",
+   "sword_dash_%_consumed_blood_loss_to_deal_as_life_loss",
+   "sword_dash_blood_loss_percent_of_max_life_consumed_to_apply_1_sec_life_loss"
+  ],
+  "rows": [
+   {
+    "c": [
+     "100",
+     "100",
+     "#"
+    ],
+    "t": "消耗目標的[BloodLoss|失血]以使其[LifeLoss|失去]等同於該數值的生命，速率為每秒{2}%最大生命",
+    "h": []
+   },
+   {
+    "c": [
+     "100",
+     "#",
+     "#"
+    ],
+    "t": "消耗目標的[BloodLoss|失血]以使其[LifeLoss|失去]等同於該數值{1}%的生命，速率為每秒{2}%最大生命",
+    "h": []
+   },
+   {
+    "c": [
+     "#",
+     "100",
+     "#"
+    ],
+    "t": "消耗目標{0}%的[BloodLoss|失血]以使其[LifeLoss|失去]等同於該數值的生命，速率為每秒{2}%最大生命",
+    "h": []
+   },
+   {
+    "c": [
+     "#",
+     "#",
+     "#"
+    ],
+    "t": "消耗目標{0}%的[BloodLoss|失血]以使其[LifeLoss|失去]等同於該數值{1}%的生命，速率為每秒{2}%最大生命",
+    "h": []
    }
   ]
  },
@@ -23439,6 +23881,43 @@
      "#"
     ],
     "t": "生成{0}[VerisiumInfusion|維里西姆灌注]",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
+   "viper_strike_on_first_hit_from_stealth_empower_the_next_X_melee_attacks_to_trigger_poison_nova"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#",
+     "table_only"
+    ],
+    "t": "[Melee|近戰][Attack|攻擊][Empowered|賦能]@{0}",
+    "h": []
+   },
+   {
+    "c": [
+     "#",
+     "gem_quality"
+    ],
+    "t": "[Empowered|賦能]{0:+d}[Melee|近戰][Attack|攻擊]",
+    "h": []
+   },
+   {
+    "c": [
+     "1"
+    ],
+    "t": "[Ambushing|伏擊]一名敵人時，會[Empowered|賦能]你的下一次[Melee|近戰][Attack|攻擊]，使其[Hit|擊中]時[Trigger|觸發]劇毒炸裂",
+    "h": []
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "[Ambushing|伏擊]一名敵人時，會[Empowered|賦能]你的下{0}次[Melee|近戰][Attack|攻擊]，使其[Hit|擊中]時[Trigger|觸發]劇毒炸裂",
     "h": []
    }
   ]
@@ -23837,6 +24316,44 @@
     ],
     "t": "竭盡打擊瞄準{0}個額外敵人",
     "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
+   "warcry_intimidate_for_ms"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#",
+     "table_only"
+    ],
+    "t": "[Intimidate|威嚇]持續時間@{0}秒",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "1000"
+    ],
+    "t": "[Intimidate|威嚇]敵人，持續{0}秒",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "[Intimidate|威嚇]敵人，持續{0}秒",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
    }
   ]
  },
@@ -38845,6 +39362,23 @@
      "1|#"
     ],
     "t": "每秒造成{0}[Chaos|混沌]傷害",
+    "h": [
+     "per_minute_to_per_second",
+     "1"
+    ]
+   }
+  ]
+ },
+ {
+  "stats": [
+   "base_chaos_damage_to_deal_per_minute_if_target_has_decay"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "若目標擁有腐蝕，每秒造成{0:+}[Chaos|混沌]傷害",
     "h": [
      "per_minute_to_per_second",
      "1"
@@ -60307,6 +60841,20 @@
  },
  {
   "stats": [
+   "active_skill_base_number_of_rapid_fire_repeats"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "重複{0}次",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
    "active_skill_life_gained_on_cull"
   ],
   "rows": [
@@ -61795,6 +62343,28 @@
      "milliseconds_to_seconds_2dp_if_required",
      "1"
     ]
+   }
+  ]
+ },
+ {
+  "stats": [
+   "apply_ruptured_bleeding_as_%_of_physical_damage_dealt"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#",
+     "table_only"
+    ],
+    "t": "[Bleeding|流血][Rupture|撕裂流血]來自[Physical|物理]傷害@{0}%",
+    "h": []
+   },
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "[Hit|擊中]一名[Bleeding|流血]的目標時會使其[Rupture|撕裂][Bleeding|流血]，等同於{0}%造成的[Physical|物理][Hit|擊中]傷害",
+    "h": []
    }
   ]
  },
@@ -124256,6 +124826,264 @@
    }
   ],
   "skill": [
+   "Bloodied Blade"
+  ]
+ },
+ {
+  "stats": [
+   "active_skill_base_area_of_effect_radius"
+  ],
+  "rows": [
+   {
+    "c": [
+     "10"
+    ],
+    "t": "爆炸範圍為{0}公尺",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "爆炸範圍為{0}公尺",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Bloodied Blade"
+  ]
+ },
+ {
+  "stats": [
+   "active_skill_base_area_of_effect_radius"
+  ],
+  "rows": [
+   {
+    "c": [
+     "10"
+    ],
+    "t": "沙盤半徑為{0}公尺",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "沙盤半徑為{0}公尺",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Sand Scour"
+  ]
+ },
+ {
+  "stats": [
+   "base_skill_effect_duration"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1000"
+    ],
+    "t": "沙盤持續時間為{0}秒",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "沙盤持續時間為{0}秒",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Sand Scour"
+  ]
+ },
+ {
+  "stats": [
+   "sand_disk_final_area_of_effect_+%_final"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "沙盤會在其基礎持續時間內\\n獲得至多{0}%更多範圍效果",
+    "h": []
+   },
+   {
+    "c": [
+     "#|-1"
+    ],
+    "t": "沙盤會在其基礎持續時間內\\n失去至多{0}%更多範圍效果",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Sand Scour"
+  ]
+ },
+ {
+  "stats": [
+   "active_skill_base_area_of_effect_radius"
+  ],
+  "rows": [
+   {
+    "c": [
+     "10"
+    ],
+    "t": "刀刃半徑為{0}公尺",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "刀刃半徑為{0}公尺",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Sand Scour"
+  ]
+ },
+ {
+  "stats": [
+   "active_skill_base_area_of_effect_radius"
+  ],
+  "rows": [
+   {
+    "c": [
+     "10"
+    ],
+    "t": "沙盤半徑為{0}公尺",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "沙盤半徑為{0}公尺",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Sand Scour"
+  ]
+ },
+ {
+  "stats": [
+   "base_skill_effect_duration"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1000"
+    ],
+    "t": "沙盤持續時間為{0}秒",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "沙盤持續時間為{0}秒",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Sand Scour"
+  ]
+ },
+ {
+  "stats": [
+   "sand_disk_final_area_of_effect_+%_final"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "沙盤會在其基礎持續時間內獲得至多{0}%更多範圍效果",
+    "h": []
+   },
+   {
+    "c": [
+     "#|-1"
+    ],
+    "t": "沙盤會在其基礎持續時間內失去至多{0}%更多範圍效果",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Sand Scour"
+  ]
+ },
+ {
+  "stats": [
+   "active_skill_base_area_of_effect_radius"
+  ],
+  "rows": [
+   {
+    "c": [
+     "10"
+    ],
+    "t": "爆炸範圍為{0}公尺",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "爆炸範圍為{0}公尺",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
    "Chaotic Surge"
   ]
  },
@@ -124610,6 +125438,23 @@
  },
  {
   "stats": [
+   "skill_specific_stat_description_mode"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "無法以其他方式施加[Poison|中毒]",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Cobra Lash"
+  ]
+ },
+ {
+  "stats": [
    "skill_combat_frenzy_x_ms_cooldown"
   ],
   "rows": [
@@ -124715,6 +125560,168 @@
   ],
   "skill": [
    "Concussive Runes"
+  ]
+ },
+ {
+  "stats": [
+   "active_skill_base_area_of_effect_radius"
+  ],
+  "rows": [
+   {
+    "c": [
+     "10"
+    ],
+    "t": "震波範圍為{0}公尺",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "震波範圍為{0}公尺",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Concussive Trap"
+  ]
+ },
+ {
+  "stats": [
+   "skill_specific_stat_description_mode"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "[Hit|擊中]時[Consume|消耗][Freeze|冰凍]以觸發一陣冰霜爆炸\\n[Hit|擊中]時[Consume|消耗][Ignite|點燃]以觸發一陣餘燼爆破",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Concussive Trap"
+  ]
+ },
+ {
+  "stats": [
+   "concussive_trap_gas_cloud_total_%_expansion"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#",
+     "table_only"
+    ],
+    "t": "賦予毒雲範圍效果@{0}%",
+    "h": []
+   },
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "範圍內的毒霧獲得{0}%更多範圍效果",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Concussive Trap"
+  ]
+ },
+ {
+  "stats": [
+   "active_skill_base_area_of_effect_radius"
+  ],
+  "rows": [
+   {
+    "c": [
+     "10"
+    ],
+    "t": "爆炸範圍為{0}公尺",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "爆炸範圍為{0}公尺",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Concussive Trap"
+  ]
+ },
+ {
+  "stats": [
+   "active_skill_base_area_of_effect_radius"
+  ],
+  "rows": [
+   {
+    "c": [
+     "10"
+    ],
+    "t": "[IgnitedGround|點燃地面]範圍為{0}公尺",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "[IgnitedGround|點燃地面]範圍為{0}公尺",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Concussive Trap"
+  ]
+ },
+ {
+  "stats": [
+   "base_skill_effect_duration"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1000"
+    ],
+    "t": "[IgnitedGround|點燃地面]持續時間為{0}秒",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "[IgnitedGround|點燃地面]持續時間為{0}秒",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Concussive Trap"
   ]
  },
  {
@@ -126090,6 +127097,151 @@
  },
  {
   "stats": [
+   "active_skill_base_area_of_effect_radius"
+  ],
+  "rows": [
+   {
+    "c": [
+     "10"
+    ],
+    "t": "衝擊範圍為{0}公尺",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "衝擊範圍為{0}公尺",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Crushing Earth"
+  ]
+ },
+ {
+  "stats": [
+   "crushing_earth_area_of_effect_+%_final_per_stage"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "每一[GainsStages|階段]擁有{0}%更多範圍效果",
+    "h": []
+   },
+   {
+    "c": [
+     "#|-1"
+    ],
+    "t": "每一[GainsStages|階段]擁有{0}%更少範圍效果",
+    "h": [
+     "negate",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Crushing Earth"
+  ]
+ },
+ {
+  "stats": [
+   "crushing_earth_damage_+%_final_per_stage"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "每一[GainsStages|階段]造成{0}%更多傷害",
+    "h": []
+   },
+   {
+    "c": [
+     "#|-1"
+    ],
+    "t": "每一[GainsStages|階段]造成{0}%更少傷害",
+    "h": [
+     "negate",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Crushing Earth"
+  ]
+ },
+ {
+  "stats": [
+   "crushing_earth_max_stages"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "至多{0}層",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Crushing Earth"
+  ]
+ },
+ {
+  "stats": [
+   "crushing_earth_max_stages_per_additional_projectile"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "影響[Projectile|投射物]數量的ˊ詞綴會改為套用至最大[GainsStages|階段]",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Crushing Earth"
+  ]
+ },
+ {
+  "stats": [
+   "crushing_earth_stun_buildup_+%_final_per_stage"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "每一[GainsStages|階段]擁有{0}%更多[Stun|暈眩]累積",
+    "h": []
+   },
+   {
+    "c": [
+     "#|-1"
+    ],
+    "t": "每一[GainsStages|階段]擁有{0}%更少[Stun|暈眩]累積",
+    "h": [
+     "negate",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Crushing Earth"
+  ]
+ },
+ {
+  "stats": [
    "crushing_fear_area_of_effect_+%_final_per_power_of_culled_enemy"
   ],
   "rows": [
@@ -126883,6 +128035,342 @@
   ],
   "skill": [
    "Vaal Standard"
+  ]
+ },
+ {
+  "stats": [
+   "cyclone_empower_duration_ms"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1000",
+     "gem_quality"
+    ],
+    "t": "血與沙附魔額外持續{0}秒",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#",
+     "gem_quality"
+    ],
+    "t": "血與沙附魔額外持續{0}秒",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "1000"
+    ],
+    "t": "血與沙附魔額外持續{0}秒",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "血與沙附魔額外持續{0}秒",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Cyclone"
+  ]
+ },
+ {
+  "stats": [
+   "skill_specific_stat_description_mode"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "[Channelling|引導]時無法被[Knockback|擊退]",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Cyclone"
+  ]
+ },
+ {
+  "stats": [
+   "twister_gain_%_elemental_damage_of_corresponding_type"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#",
+     "table_only"
+    ],
+    "t": "元素旋風[Gain|獲得]@{0}%",
+    "h": []
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "元素旋風斬[Gain|獲得]等同於{0}%傷害的對應[ElementalDamage|元素類型]傷害",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Cyclone"
+  ]
+ },
+ {
+  "stats": [
+   "sand_disk_base_number_of_disks_to_create",
+   "cyclone_sand_coating_disk_frequency_ms"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1",
+     "1000"
+    ],
+    "t": "每秒發射{0}個沙盤",
+    "h": []
+   },
+   {
+    "c": [
+     "1",
+     "#"
+    ],
+    "t": "每{1}秒發射{0}個沙盤",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "2"
+    ]
+   },
+   {
+    "c": [
+     "#",
+     "1000"
+    ],
+    "t": "每秒發射{0}個沙盤",
+    "h": []
+   },
+   {
+    "c": [
+     "#",
+     "#"
+    ],
+    "t": "每{1}秒發射{0}個沙盤",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "2"
+    ]
+   }
+  ],
+  "skill": [
+   "Cyclone"
+  ]
+ },
+ {
+  "stats": [
+   "sand_disk_hit_frequency_ms"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#",
+     "table_only"
+    ],
+    "t": "圓盤[Hit|擊中]間隔@{0}秒",
+    "h": [
+     "milliseconds_to_seconds_2dp",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "1000"
+    ],
+    "t": "圓盤每秒[Hit|擊中]一次",
+    "h": [
+     "milliseconds_to_seconds_2dp",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "圓盤每{0}秒[Hit|擊中]一次",
+    "h": [
+     "milliseconds_to_seconds_2dp",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Cyclone"
+  ]
+ },
+ {
+  "stats": [
+   "active_skill_base_area_of_effect_radius"
+  ],
+  "rows": [
+   {
+    "c": [
+     "10"
+    ],
+    "t": "沙盤半徑為{0}公尺",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "沙盤半徑為{0}公尺",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Cyclone"
+  ]
+ },
+ {
+  "stats": [
+   "base_skill_effect_duration"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1000"
+    ],
+    "t": "沙盤持續時間為{0}秒",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "沙盤持續時間為{0}秒",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Cyclone"
+  ]
+ },
+ {
+  "stats": [
+   "sand_disk_final_area_of_effect_+%_final"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "沙盤會在其基礎持續時間內獲得至多{0}%更多範圍效果",
+    "h": []
+   },
+   {
+    "c": [
+     "#|-1"
+    ],
+    "t": "沙盤會在其基礎持續時間內失去至多{0}%更多範圍效果",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Cyclone"
+  ]
+ },
+ {
+  "stats": [
+   "active_skill_base_area_of_effect_radius"
+  ],
+  "rows": [
+   {
+    "c": [
+     "10"
+    ],
+    "t": "波動範圍為{0}公尺",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "波動範圍為{0}公尺",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Cyclone"
+  ]
+ },
+ {
+  "stats": [
+   "blood_slash_number_of_waves",
+   "cyclone_blood_coating_wave_frequency_ms"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1",
+     "1000"
+    ],
+    "t": "每秒以螺旋型發出{0}道波",
+    "h": []
+   },
+   {
+    "c": [
+     "1",
+     "#"
+    ],
+    "t": "每 {1} 秒以螺旋型發出{0}道波",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "2"
+    ]
+   },
+   {
+    "c": [
+     "#",
+     "1000"
+    ],
+    "t": "每秒以螺旋型發出{0}道波",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Cyclone"
   ]
  },
  {
@@ -127856,6 +129344,23 @@
   ],
   "skill": [
    "Earthquake"
+  ]
+ },
+ {
+  "stats": [
+   "skill_specific_stat_description_mode"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "在裂隙尾端的位置[Trigger|觸發]埋藏之刃",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Earthrend"
   ]
  },
  {
@@ -129107,6 +130612,147 @@
   "rows": [
    {
     "c": [
+     "1"
+    ],
+    "t": "爆炸範圍為{0}公尺",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "爆炸範圍為{0}公尺",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "10"
+    ],
+    "t": "爆炸範圍為{0}公尺",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "爆炸範圍為{0}公尺",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Engage"
+  ]
+ },
+ {
+  "stats": [
+   "active_skill_base_area_of_effect_radius"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1"
+    ],
+    "t": "爆炸範圍為{0}公尺",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "爆炸範圍為{0}公尺",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "10"
+    ],
+    "t": "爆炸範圍為{0}公尺",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "爆炸範圍為{0}公尺",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Blade of Night"
+  ]
+ },
+ {
+  "stats": [
+   "base_skill_effect_duration"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#",
+     "gem_quality"
+    ],
+    "t": "{0:+d}秒沒於影中的持續時間",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "沒於影中的持續時間為{0}秒",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "沒於影中的持續時間為{0}秒",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Blade of Night"
+  ]
+ },
+ {
+  "stats": [
+   "active_skill_base_area_of_effect_radius"
+  ],
+  "rows": [
+   {
+    "c": [
      "10"
     ],
     "t": "裂縫長度為{0}公尺",
@@ -129561,6 +131207,30 @@
   ],
   "skill": [
    "Eternal Rage"
+  ]
+ },
+ {
+  "stats": [
+   "inflict_impale_X_times_on_hit"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1"
+    ],
+    "t": "無法[Hit|擊中]，但會視同[Hit|擊中]的[Impale|穿刺]目標",
+    "h": []
+   },
+   {
+    "c": [
+     "2|#"
+    ],
+    "t": "無法[Hit|擊中]，但會視同[Hit|擊中]的[Impale|穿刺]目標{0}次",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Ethereal Knives"
   ]
  },
  {
@@ -130830,6 +132500,36 @@
   ],
   "skill": [
    "Ferocious Roar"
+  ]
+ },
+ {
+  "stats": [
+   "active_skill_base_area_of_effect_radius"
+  ],
+  "rows": [
+   {
+    "c": [
+     "10"
+    ],
+    "t": "爆炸範圍為{0}公尺",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "爆炸範圍為{0}公尺",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Fire Trap"
   ]
  },
  {
@@ -132553,6 +134253,87 @@
   ],
   "skill": [
    "Freezing Salvo"
+  ]
+ },
+ {
+  "stats": [
+   "active_skill_base_area_of_effect_radius"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#",
+     "gem_quality"
+    ],
+    "t": "{0:+d}公尺爆炸範圍",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "爆炸範圍為{0}公尺",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "爆炸範圍為{0}公尺",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Freezing Trap"
+  ]
+ },
+ {
+  "stats": [
+   "freezing_trap_number_of_secondary_explosions"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#",
+     "gem_quality"
+    ],
+    "t": "創造{0:+d}個小型爆炸",
+    "h": []
+   },
+   {
+    "c": [
+     "#",
+     "table_only"
+    ],
+    "t": "小型爆炸@{0}",
+    "h": []
+   },
+   {
+    "c": [
+     "1"
+    ],
+    "t": "創造{0}個小型爆炸",
+    "h": []
+   },
+   {
+    "c": [
+     "2|#"
+    ],
+    "t": "創造{0}個小型爆炸",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Freezing Trap"
   ]
  },
  {
@@ -134717,6 +136498,96 @@
     "c": [
      "10"
     ],
+    "t": "斬擊長度為{0}公尺",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "斬擊長度為{0}公尺",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Haemorrhage"
+  ]
+ },
+ {
+  "stats": [
+   "active_skill_base_area_of_effect_radius"
+  ],
+  "rows": [
+   {
+    "c": [
+     "10"
+    ],
+    "t": "斬擊長度為{0}公尺",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "斬擊長度為{0}公尺",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Haemorrhage"
+  ]
+ },
+ {
+  "stats": [
+   "active_skill_base_area_of_effect_radius"
+  ],
+  "rows": [
+   {
+    "c": [
+     "10"
+    ],
+    "t": "爆炸範圍為{0}公尺",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "爆炸範圍為{0}公尺",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Haemorrhage"
+  ]
+ },
+ {
+  "stats": [
+   "active_skill_base_area_of_effect_radius"
+  ],
+  "rows": [
+   {
+    "c": [
+     "10"
+    ],
     "t": "衝擊範圍為{0}公尺",
     "h": [
      "divide_by_ten_1dp_if_required",
@@ -136362,6 +138233,7 @@
   "skill": [
    "Fragments Of The Past",
    "Fragments Of The Past",
+   "Freezing Trap",
    "Ice-Tipped Arrows",
    "Escape Shot"
   ]
@@ -137485,6 +139357,63 @@
  },
  {
   "stats": [
+   "active_skill_base_area_of_effect_radius"
+  ],
+  "rows": [
+   {
+    "c": [
+     "10"
+    ],
+    "t": "戰吼範圍為{0}公尺",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "戰吼範圍為{0}公尺",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Intimidate"
+  ]
+ },
+ {
+  "stats": [
+   "skill_specific_stat_description_mode",
+   "insulting_cry_max_triggered_shockwaves_per_action"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#",
+     "1"
+    ],
+    "t": "[Empowered|強化的][Attack|攻擊]會於[Hit|擊中]第一名敵人時[Trigger|觸發]震波",
+    "h": []
+   },
+   {
+    "c": [
+     "#",
+     "#"
+    ],
+    "t": "[Empowered|強化的][Attack|攻擊]會於[Hit|擊中]第{1}名敵人時[Trigger|觸發]震波",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Intimidate"
+  ]
+ },
+ {
+  "stats": [
    "base_remnant_duration_ms"
   ],
   "rows": [
@@ -137605,6 +139534,100 @@
   ],
   "skill": [
    "Into The Shadows"
+  ]
+ },
+ {
+  "stats": [
+   "skill_buff_grants_jagged_edge_melee_attack_minimum_added_physical_damage",
+   "skill_buff_grants_jagged_edge_melee_attack_maximum_added_physical_damage"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#",
+     "#",
+     "table_only"
+    ],
+    "t": "每一碎片附加[Melee|近戰][Physical|物理]傷害@{0}至{1}",
+    "h": []
+   },
+   {
+    "c": [
+     "#",
+     "#"
+    ],
+    "t": "每一碎片會使[Melee|近戰][Attack|攻擊]附加{0}至{1}[Physical|物理]傷害",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Jagged Edge"
+  ]
+ },
+ {
+  "stats": [
+   "skill_buff_grants_jagged_edge_base_buff_duration_ms"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#",
+     "table_only"
+    ],
+    "t": "碎片持續時間@{0}",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "1000"
+    ],
+    "t": "碎片持續時間為{0}秒",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "碎片持續時間為{0}秒",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Jagged Edge"
+  ]
+ },
+ {
+  "stats": [
+   "skill_buff_grants_maximum_jagged_edges_+"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#",
+     "table_only"
+    ],
+    "t": "最大碎片數@{0}",
+    "h": []
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "最多{0}片碎片",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Jagged Edge"
   ]
  },
  {
@@ -139774,6 +141797,203 @@
  },
  {
   "stats": [
+   "anvil_hit_limit"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#",
+     "gem_quality"
+    ],
+    "t": "鐵砧會於{0:+d}次[Hit|擊中]後破壞",
+    "h": []
+   },
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "鐵砧會於{0}次[Hit|擊中]後破壞",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Molten Forge"
+  ]
+ },
+ {
+  "stats": [
+   "active_skill_base_area_of_effect_radius"
+  ],
+  "rows": [
+   {
+    "c": [
+     "10"
+    ],
+    "t": "震波範圍為{0}公尺",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "震波範圍為{0}公尺",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Molten Forge"
+  ]
+ },
+ {
+  "stats": [
+   "anvil_area_of_effect_+%_final_per_1_unit_of_knockback"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "觸發的擊中每有0.1公尺的[Knockback|擊退]效果，\\n即擁有{0}%更多範圍效果",
+    "h": []
+   },
+   {
+    "c": [
+     "#|-1"
+    ],
+    "t": "觸發的擊中每有0.1公尺的[Knockback|擊退]效果，\\n即擁有{0}%更少範圍效果",
+    "h": [
+     "negate",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Molten Forge"
+  ]
+ },
+ {
+  "stats": [
+   "anvil_shockwave_cooldown_ms"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1000"
+    ],
+    "t": "每秒可觸發一次震波",
+    "h": []
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "每{0}秒可觸發一次震波",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Molten Forge"
+  ]
+ },
+ {
+  "stats": [
+   "anvil_physical_damage_%_as_fire_if_ignited"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "當鐵砧[Ignite|被點燃]時獲得等同於{0}%[Physical|物理]傷害的[Gain|額外][Fire|火焰]傷害",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Molten Forge"
+  ]
+ },
+ {
+  "stats": [
+   "active_skill_base_area_of_effect_radius"
+  ],
+  "rows": [
+   {
+    "c": [
+     "10"
+    ],
+    "t": "衝擊範圍為{0}公尺",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "衝擊範圍為{0}公尺",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Molten Forge"
+  ]
+ },
+ {
+  "stats": [
+   "skill_unscalable_fall_time_ms"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#",
+     "table_only"
+    ],
+    "t": "鐵砧墜落延遲@{0}秒",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "1000"
+    ],
+    "t": "鐵砧墜落延遲為{0}秒",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "鐵砧墜落延遲為{0}秒",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Molten Forge"
+  ]
+ },
+ {
+  "stats": [
    "active_skill_base_area_of_effect_radius"
   ],
   "rows": [
@@ -140863,6 +143083,374 @@
  },
  {
   "stats": [
+   "surpassing_chance_%_to_gain_x_scrap_part_remnants_on_grenade_or_trap_detonation"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#",
+     "table_only"
+    ],
+    "t": "碎屑[Remnant|痕跡]生成[Surpassing|滿溢機率]@{0}%",
+    "h": []
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "當你的[Grenade|擲彈]和[Trap|陷阱]印爆時，有{0}%[Surpassing|滿溢機率]生成一個碎屑[Remnant|痕跡]",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Scrap Collector"
+  ]
+ },
+ {
+  "stats": [
+   "base_remnant_duration_ms"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1000"
+    ],
+    "t": "碎屑[Remnant|痕跡]會持續{0}秒",
+    "h": [
+     "milliseconds_to_seconds_0dp",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "碎屑[Remnant|痕跡]會持續{0}秒",
+    "h": [
+     "milliseconds_to_seconds_0dp",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Scrap Collector"
+  ]
+ },
+ {
+  "stats": [
+   "x_scrap_parts_become_1_ordnance"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "在收集{0}片碎屑後獲得一層[Ordnance|軍械補充]",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Scrap Collector"
+  ]
+ },
+ {
+  "stats": [
+   "skill_buff_grants_maximum_ordnance_+"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "{0:+d}最大[Ordnance|軍械補充]",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Scrap Collector"
+  ]
+ },
+ {
+  "stats": [
+   "active_skill_base_area_of_effect_radius"
+  ],
+  "rows": [
+   {
+    "c": [
+     "10"
+    ],
+    "t": "鑽頭長度為{0}公尺",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "鑽頭長度為{0}公尺",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Perforate"
+  ]
+ },
+ {
+  "stats": [
+   "perforate_area_of_effect_+%_final_with_two_handed_weapon"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "使用[Two-Handed|雙手武器]時擁有{0}%更多範圍效果",
+    "h": []
+   },
+   {
+    "c": [
+     "#|-1"
+    ],
+    "t": "使用[Two-Handed|雙手武器]時擁有{0}%更少範圍效果",
+    "h": [
+     "negate",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Perforate"
+  ]
+ },
+ {
+  "stats": [
+   "perforate_drill_hit_frequency_ms"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#",
+     "table_only"
+    ],
+    "t": "鑽頭[Hit|擊中]間隔@{0}秒",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "1000"
+    ],
+    "t": "鑽頭每秒[Hit|擊中]一次",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "鑽頭每{0}秒[Hit|擊中]一次",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Perforate"
+  ]
+ },
+ {
+  "stats": [
+   "active_skill_base_area_of_effect_radius"
+  ],
+  "rows": [
+   {
+    "c": [
+     "10"
+    ],
+    "t": "波動範圍為{0}公尺",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "波動範圍為{0}公尺",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Perforate"
+  ]
+ },
+ {
+  "stats": [
+   "blood_slash_nova",
+   "blood_slash_number_of_waves"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#",
+     "1"
+    ],
+    "t": "以新星狀射出{1}道波動",
+    "h": []
+   },
+   {
+    "c": [
+     "#",
+     "1"
+    ],
+    "t": "以新星狀射出{1}道波動",
+    "h": []
+   },
+   {
+    "c": [
+     "#",
+     "#"
+    ],
+    "t": "以新星狀射出{1}道波動",
+    "h": []
+   },
+   {
+    "c": [
+     "#",
+     "#"
+    ],
+    "t": "以新星狀射出{1}道波動",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Perforate"
+  ]
+ },
+ {
+  "stats": [
+   "active_skill_base_area_of_effect_radius"
+  ],
+  "rows": [
+   {
+    "c": [
+     "10"
+    ],
+    "t": "沙盤半徑為{0}公尺",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "沙盤半徑為{0}公尺",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Perforate"
+  ]
+ },
+ {
+  "stats": [
+   "base_skill_effect_duration"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1000"
+    ],
+    "t": "沙盤持續時間為{0}秒",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "沙盤持續時間為{0}秒",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Perforate"
+  ]
+ },
+ {
+  "stats": [
+   "sand_disk_base_number_of_disks_to_create"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1"
+    ],
+    "t": "每一側發射{0}個沙盤",
+    "h": []
+   },
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "每一側發射{0}個沙盤",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Perforate"
+  ]
+ },
+ {
+  "stats": [
+   "sand_disk_final_area_of_effect_+%_final"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "沙盤會在其基礎持續時間內獲得至多{0}%更多範圍效果",
+    "h": []
+   },
+   {
+    "c": [
+     "#|-1"
+    ],
+    "t": "沙盤會在其基礎持續時間內失去至多{0}%更多範圍效果",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Perforate"
+  ]
+ },
+ {
+  "stats": [
    "active_skill_base_area_of_effect_radius"
   ],
   "rows": [
@@ -140909,6 +143497,115 @@
   ],
   "skill": [
    "Permafrost Bolts"
+  ]
+ },
+ {
+  "stats": [
+   "active_skill_base_area_of_effect_radius",
+   "pestilent_volley_explosion_radius_+_if_target_poisoned"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#",
+     "!0",
+     "gem_quality"
+    ],
+    "t": "若嵌入至一名[Poison|中毒]目標，則{1:+d}公尺爆炸範圍",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "2"
+    ]
+   },
+   {
+    "c": [
+     "#",
+     "!0",
+     "table_only"
+    ],
+    "t": "額外[Poison|中毒]基礎範圍@{1:+d}公尺",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "2"
+    ]
+   },
+   {
+    "c": [
+     "#",
+     "0"
+    ],
+    "t": "爆炸範圍為{0}公尺",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#",
+     "0"
+    ],
+    "t": "爆炸範圍為{0}公尺",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "10",
+     "10"
+    ],
+    "t": "爆炸範圍為{0}公尺，若其\\n嵌入至一名[Poison|中毒]目標，則{1:+d}公尺",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1",
+     "divide_by_ten_1dp_if_required",
+     "2"
+    ]
+   },
+   {
+    "c": [
+     "#",
+     "10"
+    ],
+    "t": "爆炸範圍為{0}公尺，若其\\n嵌入至一名[Poison|中毒]目標，則{1:+d}公尺",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1",
+     "divide_by_ten_1dp_if_required",
+     "2"
+    ]
+   },
+   {
+    "c": [
+     "10",
+     "#"
+    ],
+    "t": "爆炸範圍為{0}公尺，若其\\n嵌入至一名[Poison|中毒]目標，則{1:+d}公尺",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1",
+     "divide_by_ten_1dp_if_required",
+     "2"
+    ]
+   },
+   {
+    "c": [
+     "#",
+     "#"
+    ],
+    "t": "爆炸範圍為{0}公尺，若其\\n嵌入至一名[Poison|中毒]目標，則{1:+d}公尺",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1",
+     "divide_by_ten_1dp_if_required",
+     "2"
+    ]
+   }
+  ],
+  "skill": [
+   "Pestilent Volley"
   ]
  },
  {
@@ -141577,6 +144274,77 @@
   ],
   "skill": [
    "Spear Throw"
+  ]
+ },
+ {
+  "stats": [
+   "active_skill_base_area_of_effect_radius"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#",
+     "gem_quality"
+    ],
+    "t": "{0:+d}公尺毒霧範圍",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "10"
+    ],
+    "t": "毒霧範圍為{0}公尺",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "毒霧範圍為{0}公尺",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Release Toxins"
+  ]
+ },
+ {
+  "stats": [
+   "base_skill_effect_duration"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1000"
+    ],
+    "t": "雲霧持續時間為{0}秒",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "雲霧持續時間為{0}秒",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Release Toxins"
   ]
  },
  {
@@ -142962,6 +145730,58 @@
   "skill": [
    "Remnants of Kalguur",
    "Remnants of Kalguur"
+  ]
+ },
+ {
+  "stats": [
+   "active_skill_base_area_of_effect_radius"
+  ],
+  "rows": [
+   {
+    "c": [
+     "10",
+     "gem_quality"
+    ],
+    "t": "{0:+d}公尺突進寬度",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#",
+     "gem_quality"
+    ],
+    "t": "{0:+d}公尺突進寬度",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "10"
+    ],
+    "t": "突進寬度為{0}公尺",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "突進寬度為{0}公尺",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Rending Dash"
   ]
  },
  {
@@ -144461,6 +147281,236 @@
     "c": [
      "10"
     ],
+    "t": "衝擊範圍為{0}公尺",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "衝擊範圍為{0}公尺",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Seething Metal"
+  ]
+ },
+ {
+  "stats": [
+   "base_cooldown_modifiable_repeat_interval_ms",
+   "sword_assault_buried_blades_to_consume_per_interval"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#",
+     "#",
+     "table_only"
+    ],
+    "t": "埋藏之刃液化間隔@{0}秒",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "1000",
+     "1"
+    ],
+    "t": "每秒會液化一把埋藏之刃",
+    "h": []
+   },
+   {
+    "c": [
+     "1|#",
+     "1"
+    ],
+    "t": "每{0}秒會液化一把埋藏之刃",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "1000",
+     "#"
+    ],
+    "t": "每秒會液化{1}把埋藏之刃",
+    "h": []
+   },
+   {
+    "c": [
+     "1|#",
+     "#"
+    ],
+    "t": "每{0}秒會液化{1}把埋藏之刃",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Seething Metal"
+  ]
+ },
+ {
+  "stats": [
+   "base_skill_effect_duration"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1000"
+    ],
+    "t": "漂浮劍刃的持續時間為{0}秒",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "漂浮劍刃的持續時間為{0}秒",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Seething Metal"
+  ]
+ },
+ {
+  "stats": [
+   "sword_assault_surpassing_chance_%_to_generate_another_blade_per_additional_projectile"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "影響[Projectile|投射物]數量的詞綴會改為賦予{0}%[Surpassing|滿溢]機率獲得一把額外漂浮劍刃",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Seething Metal"
+  ]
+ },
+ {
+  "stats": [
+   "maximum_sword_assault_projectiles"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#",
+     "table_only"
+    ],
+    "t": "最大漂浮劍刃@{0}",
+    "h": []
+   },
+   {
+    "c": [
+     "1"
+    ],
+    "t": "可以擁有至多{0}把漂浮劍刃",
+    "h": []
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "可以擁有至多{0}把漂浮劍刃",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Seething Metal"
+  ]
+ },
+ {
+  "stats": [
+   "active_skill_base_area_of_effect_radius"
+  ],
+  "rows": [
+   {
+    "c": [
+     "10"
+    ],
+    "t": "衝擊範圍為{0}公尺",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "衝擊範圍為{0}公尺",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Seething Metal"
+  ]
+ },
+ {
+  "stats": [
+   "base_skill_effect_duration"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1000"
+    ],
+    "t": "狂躁劍刃持續時間為{0}秒",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "狂躁劍刃持續時間為{0}秒",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Seething Metal"
+  ]
+ },
+ {
+  "stats": [
+   "active_skill_base_area_of_effect_radius"
+  ],
+  "rows": [
+   {
+    "c": [
+     "10"
+    ],
     "t": "戰吼範圍為{0}公尺",
     "h": [
      "divide_by_ten_1dp_if_required",
@@ -145291,6 +148341,73 @@
   ],
   "skill": [
    "Shrapnel Trap"
+  ]
+ },
+ {
+  "stats": [
+   "active_skill_base_area_of_effect_radius"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "會[Hit|擊中]並使{0}公尺範圍內的目標[Blind|致盲]",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Shroud"
+  ]
+ },
+ {
+  "stats": [
+   "active_skill_base_secondary_area_of_effect_radius"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "[Blind|致盲]{0}公尺範圍內的[Rarity|傳奇]敵人",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Shroud"
+  ]
+ },
+ {
+  "stats": [
+   "skill_reset_a_cooldown_charge_only_from_empty_on_kill_with_any_skill",
+   "skill_cannot_reset_cooldown_charges_when_above_X_level"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#",
+     "0"
+    ],
+    "t": "擊殺一名敵人時，若其沒有可用的冷卻時間、且你\\n不處於[Stealth|潛行]狀態，則會重置此技能的冷卻時間",
+    "h": []
+   },
+   {
+    "c": [
+     "#",
+     "#"
+    ],
+    "t": "擊殺一名敵人時，若其沒有可用的冷卻時間、你不處於[Stealth|潛行]狀態、\\n且等級為{1}或更低，則會重置此技能的冷卻時間",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Shroud"
   ]
  },
  {
@@ -146381,6 +149498,56 @@
   ],
   "skill": [
    "Soul Offering"
+  ]
+ },
+ {
+  "stats": [
+   "base_decay_to_consume_per_minute"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "每秒移除目標身上{0}層的腐蝕",
+    "h": [
+     "per_minute_to_per_second",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Soulrend"
+  ]
+ },
+ {
+  "stats": [
+   "base_skill_effect_duration"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1000"
+    ],
+    "t": "[Debuff|減益效果]持續時間為{0}秒",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "[Debuff|減益效果]持續時間為{0}秒",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Soulrend"
   ]
  },
  {
@@ -151215,6 +154382,276 @@
     "c": [
      "10"
     ],
+    "t": "光束目標鎖定範圍為{0}公尺",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "光束目標鎖定範圍為{0}公尺",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Conduit"
+  ]
+ },
+ {
+  "stats": [
+   "active_skill_base_area_of_effect_radius"
+  ],
+  "rows": [
+   {
+    "c": [
+     "10",
+     "gem_quality"
+    ],
+    "t": "{0:+d}公尺噴發範圍",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#",
+     "gem_quality"
+    ],
+    "t": "{0:+d}公尺噴發範圍",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "10"
+    ],
+    "t": "噴發範圍為{0}公尺",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "噴發範圍為{0}公尺",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Earthrend"
+  ]
+ },
+ {
+  "stats": [
+   "base_skill_effect_duration"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1000"
+    ],
+    "t": "刀刃持續時間為{0}秒",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "刀刃持續時間為{0}秒",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Earthrend"
+  ]
+ },
+ {
+  "stats": [
+   "base_maximum_number_of_blade_pillars_allowed"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1"
+    ],
+    "t": "啟用的刀刃[Limit|上限]為{0}把",
+    "h": []
+   },
+   {
+    "c": [
+     "2|#"
+    ],
+    "t": "啟用的刀刃[Limit|上限]為{0}把",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Earthrend"
+  ]
+ },
+ {
+  "stats": [
+   "base_secondary_skill_effect_duration"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1000"
+    ],
+    "t": "刀刃會於被[Lightning|閃電]光束[Hit|擊中]時蓄能，持續{0}秒",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "刀刃會於被[Lightning|閃電]光束[Hit|擊中]時蓄能，持續{0}秒",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Earthrend"
+  ]
+ },
+ {
+  "stats": [
+   "blade_pillar_beam_frequency_ms"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#",
+     "table_only"
+    ],
+    "t": "電擊間隔@{0}秒",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "1000"
+    ],
+    "t": "每秒電擊一次",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "每{0}秒電擊一次",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Earthrend"
+  ]
+ },
+ {
+  "stats": [
+   "active_skill_base_area_of_effect_radius"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#",
+     "gem_quality"
+    ],
+    "t": "電擊範圍{0:+d}公尺",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "電擊位於{0}公尺範圍內的目標",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Earthrend"
+  ]
+ },
+ {
+  "stats": [
+   "blade_pillar_number_of_beams_to_create"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#",
+     "table_only"
+    ],
+    "t": "被電擊的目標數@{0}",
+    "h": []
+   },
+   {
+    "c": [
+     "1"
+    ],
+    "t": "電擊{0}個目標",
+    "h": []
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "電擊{0}個目標",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Earthrend"
+  ]
+ },
+ {
+  "stats": [
+   "active_skill_base_area_of_effect_radius"
+  ],
+  "rows": [
+   {
+    "c": [
+     "10"
+    ],
     "t": "爆炸範圍為{0}公尺",
     "h": [
      "divide_by_ten_1dp_if_required",
@@ -151310,6 +154747,36 @@
    }
   ],
   "skill": [
+   "Intimidate"
+  ]
+ },
+ {
+  "stats": [
+   "active_skill_base_area_of_effect_radius"
+  ],
+  "rows": [
+   {
+    "c": [
+     "10"
+    ],
+    "t": "爆炸範圍為{0}公尺",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "爆炸範圍為{0}公尺",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
    "Molten Shower"
   ]
  },
@@ -151363,6 +154830,36 @@
   ],
   "skill": [
    "Sand of the Dunes"
+  ]
+ },
+ {
+  "stats": [
+   "active_skill_base_area_of_effect_radius"
+  ],
+  "rows": [
+   {
+    "c": [
+     "10"
+    ],
+    "t": "爆炸範圍為{0}公尺",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "爆炸範圍為{0}公尺",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Viper Strike"
   ]
  },
  {
