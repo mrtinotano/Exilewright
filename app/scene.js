@@ -5963,7 +5963,7 @@ export function initScene(el, api) {
   function bbSlam(S, c, R) {
     if (S.src || S.bbDone) return; S.bbDone = true;   // once a use (Molten Crash slams twice)
     const per = S.dmg?.sum?.weaponmaster_trigger_buried_blade_once_every_X_meters_squared_of_slam_area, j = per ? byName('Blades of the Blackguard') : -1, D = j >= 0 && base(j)?.dmg; if (!D) return;
-    const n = Math.min(S.dmg.sum.weaponmaster_skills_can_only_trigger_up_to_X_buried_blades || Infinity, Math.floor(Math.PI * R * R / (per / 100))), gap = 2 * (D.stats?.active_skill_base_area_of_effect_radius || 10) / 10 * BBG.overlap, at = [];
+    const n = Math.min(S.dmg.sum.weaponmaster_skills_can_only_trigger_up_to_X_buried_blades || Infinity, Math.floor(Math.PI * R * R / (per / 100))), gap = 2 * (D.stats?.active_skill_base_area_of_effect_radius || 0) / 10 * BBG.overlap, at = [];
     for (let k = 0, tries = 0; k < n && tries < 60; tries++) { const q = k ? around(c, R) : { x: c.x, z: c.z }; if (inSight(c, q) && at.every(p => dist(p, q) >= gap)) { at.push(q); k++; } }
     at.forEach((q, k) => later(k * BBG.spawn, () => { if (spend({ id: 'Blades of the Blackguard', cooldown: D.cooldown, uses: D.uses })) use(j, { at: q, src: 'meta' }); }));
   }
@@ -5987,7 +5987,7 @@ export function initScene(el, api) {
     b.rotation.y = spin; b.position.y = -BBG.h * k; g.add(b);
     const base = fx.decal(c, .45 * k, 'cracks', BBG.rock, { a: .7, dark: true, rot: spin });
     bbErupt(c, S.A); area(c, S.A, S);
-    const e = thing(g, durOf(S), { r: .3, bb: true, name: S.name, chUntil: -1,
+    const e = thing(g, durOf(S), { r: .3, bb: true, name: S.name,
       tick(dt) {
         b.position.y = -BBG.h * k * (1 - Math.min(1, e.s / BBG.rise));
         const ch = time < e.chUntil, heat = ch ? Math.min(1, (time - e.chAt) / BBG.heat) : 0;
@@ -5996,7 +5996,7 @@ export function initScene(el, api) {
         if (Math.random() < dt * 16) fx.glow(on(rnd(.2, BBG.h)), .25, BBG.heated, rnd(.125, .5), 2);
         if (Math.random() < dt * 6) fx.emit(1, { p: on(rnd(.3, BBG.h)), r: .05, v: .8, up: 1, life: rnd(.25, 1.7), size: .03, c: BBG.string, c2: 'white', k: 2.6, g: 4, drag: 1 });
         if (Math.random() < dt * 8) fx.glow(on(rnd(.2, 1.2)), .18, BBG.crack, .3, 2.2);
-        if (time >= e.zapAt) { e.zapAt += (xs.blade_pillar_beam_frequency_ms || 800) / 1000; zap(); }
+        if (time >= e.zapAt) { e.zapAt += xs.blade_pillar_beam_frequency_ms / 1000; zap(); }
       },
       pulse(by) {   // a Chaining Lightning beam reached it
         if (by.name === S.name || e.dead) return;
