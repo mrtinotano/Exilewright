@@ -202,8 +202,10 @@ export function initScene(el, api) {
     else { logs.push({ text, c: css(c), at: time, n: 1 }); if (logs.length > 7) logs.shift(); }
   };
   const toast = text => { toastEl.textContent = text; toastEl.classList.add('on'); toastT = 2.2; };
-  const later = (sec, fn) => { timers.push({ s: sec, fn }); };
-  const hand = () => beastL?.mouth(V()) || player.hand(V());   // a beast's mouth when you are one
+  // what a use by an image of you (asImage) leaves for later runs from that image too, not from you
+  let imaging = null;
+  const later = (sec, fn) => { const I = imaging; timers.push({ s: sec, fn: I ? () => asImage(I.p, fn, I.moves) : fn }); };
+  const hand = () => imaging ? V(pp.x, 1.3, pp.z) : beastL?.mouth(V()) || player.hand(V());   // a beast's mouth when you are one; an image's: where it stands
   // the character of the build (calc.js): defences, accuracy and recovery
   let shC = { at: -9, v: {} };
   // The Hammer of Faith's lesser Shrine buff and the modifiers Headhunter took from rare monsters, while they last, and the
@@ -725,7 +727,7 @@ export function initScene(el, api) {
       const CL = d.boils > 0 && D?.sum?.['ascendancy_ritualist_damage_+%_final_vs_enemies_affected_by_blood_boil']; if (CL) for (const e in raw) raw[e] *= 1 + CL / 100;   // Corrupted Lifeforce: more damage against an enemy with Blood Boils
       const DC = S.P.spell && !S.src && sheet().rage?.spellPer2; if (DC) for (const e in raw) raw[e] *= 1 + Math.floor(me.rage / 2) * DC / 100;   // Druidic Champion: more spell damage per 2 Rage
       if (S.P.spell && !S.src && demon()) for (const e in raw) raw[e] *= 1 + demon() * me.demon.st['demon_form_spell_damage_+%_final_per_stack'] / 100;   // Demon Form
-      const AF = !S.src && time < me.kaom?.until && me.kaom.S.dmg?.stats?.['gem_quality_ancestral_cry_global_fire_damage_granted_+%_final']; if (AF && raw.fire) raw.fire *= 1 + AF / 100;   // Ancestral Cry's quality: more fire damage while you embody Kaom
+      const KQ = S.sq ? S.sq.kaom : !S.src && me.kaom, AF = time < KQ?.until && KQ.S.dmg?.stats?.['gem_quality_ancestral_cry_global_fire_damage_granted_+%_final']; if (AF && raw.fire) raw.fire *= 1 + AF / 100;   // Ancestral Cry's quality: more fire damage while you embody Kaom
       const CM = S.comp && d.mark && sheet().compMarked; if (CM) for (const e in raw) raw[e] *= 1 + CM / 100;   // Sylvan's Effigy: your Companions' increased damage to your Marked targets. note: as a factor
       const VK = !S.src && d.vile >= 1 && sheet().vile; if (VK) for (const e in raw) raw[e] *= 1 + Math.min(200, VK * Math.floor(d.vile)) / 100;   // The Vile Knight: increased hit damage per second, up to 200% (its text's). note: as a factor
       const AT = d.attr >= 1 && attr();   // Attrition
@@ -2136,7 +2138,8 @@ export function initScene(el, api) {
     const T = useTime(S);
     later(.305 * T, lbHowl);
     later(.253 * T, () => {
-      const st = S.dmg.stats, n = me.rage, dur = durOf(S) + n * st.skill_lunar_blessing_extend_buff_by_X_ms_per_rage / 1000;
+      const st = S.dmg.stats, SQ = S.sq, n = SQ ? SQ.rage || 0 : me.rage, dur = durOf(S) + n * st.skill_lunar_blessing_extend_buff_by_X_ms_per_rage / 1000;
+      if (SQ) { SQ.rage = 0; SQ.lunar = { until: time + dur, pct: st['wolf_lunar_blessing_all_damage_%_to_gain_as_cold_damage'] }; return lbRay(S.A); }   // the Squire's own: its Rage, its damage
       me.rage = 0; me.lunar = { until: time + dur, S, busy: 0, at: time };
       setBuff({ label: S.label, name: 'lunar', c: css('cold'), s: dur, gain: { el: 'cold', pct: st['wolf_lunar_blessing_all_damage_%_to_gain_as_cold_damage'] } });
       lbRay(S.A); say(t('{0} active', S.label), 'cold');
@@ -3836,6 +3839,7 @@ export function initScene(el, api) {
   // ---------- things that live in the scene for a while
   function thing(mesh, dur, o = {}) {
     scene.add(mesh);
+    const I = imaging, o0 = o; if (I) o = { ...o0, ...Object.fromEntries(['tick', 'end'].filter(k => o0[k]).map(k => [k, (...a) => asImage(I.p, () => o0[k](...a), I.moves)])) };   // an image's: from it
     const e = { pos: mesh.position, r: 0, dead: false, s: 0, dur, ...o,
       update(dt) { e.s += dt; o.tick?.(dt, e); if (e.s >= e.dur && !e.dead) { e.dead = true; o.end?.(e); } },
       remove() { fx.drop(mesh); o.off?.(e); } };
@@ -5305,10 +5309,29 @@ export function initScene(el, api) {
       off() { mirOut(p); G.dispose(); } });
   }
   // a use by an image of you standing at p (aim reads your position): a leap or dash it starts lands at once where it
-  // goes, never carrying you there
-  function asImage(p, f) {
-    const o = { x: pp.x, z: pp.z }, m0 = move; pp.x = p.x; pp.z = p.z; f(); pp.x = o.x; pp.z = o.z;
-    if (move !== m0) { const m = move; move = m0; m.land?.(m.to); }
+  // goes (one may start another: Stampede's hop), never carrying you there. What it leaves for later (later, thing) runs
+  // from p too; moves: p is one that goes where the skill would carry you (the Squire: Rolling Slam, Whirling Assault)
+  // a move an image that moves (asImage) starts: played over its time as the main loop plays yours (its steps, what it
+  // runs into), carrying it, then its landing (which may start another: Stampede's hop)
+  function imgMove(m) {
+    m.to = wallCut(m.from, m.to, SIM.body);
+    thing(new THREE.Group(), m.dur, { tick(dt) {
+      m.k = Math.min(1, m.k + dt / m.dur); pp.x = m.from.x + (m.to.x - m.from.x) * m.k; pp.z = m.from.z + (m.to.z - m.from.z) * m.k;
+      if (m.feet && (m.step -= dt) <= 0) { m.step += m.feet[m.n++ % 2]; stpStep(m.S); }
+      if (m.S && !m.h && !m.feet) for (const d of dummies) if (!d.dead && !m.seen.has(d) && inSight(pp, d.pos) && dist(d.pos, pp) <= 1 + SIM.body) { m.seen.add(d); hit(d, m.S, { mult: .6, noPay: true }); }
+    }, end() { pp.x = m.to.x; pp.z = m.to.z; m.land?.(m.to); } });
+  }
+  // Ancestral Cry's Kaom: a Volcanic Step every its distance travelled (yours, or the Squire's own), a wave of fire on the
+  // ground from the feet, flames rising (hires_shockwave, fire_flare .mat)
+  function kaomStep(KA, step, p) {
+    if (!KA || !(time < KA.until) || (KA.walked += step) < KA.every) return; KA.walked = 0;
+    const c = { x: p.x, z: p.z }, R = KA.S.A; fx.ring(c, .3, R, 'fire', .4, { a: .7 }); fx.emit(30, { p: { x: c.x, y: .15, z: c.z }, r: .3, v: R * 2.2, flat: true, life: .4, size: .22, c: 'fire', c2: 'ember', drag: 1.5 });
+    fx.emit(14, { p: { x: c.x, y: .1, z: c.z }, r: .4, up: 2.4, v: .8, life: .45, size: .3, c: 'fire', c2: 'ember', k: 1.8, drag: 1.5 }); KA.S.sq ? asImage(c, () => area(c, R, KA.S, { soft: true })) : area(c, R, KA.S, { soft: true });
+  }
+  function asImage(p, f, moves = false) {
+    const o = { x: pp.x, z: pp.z }, m0 = move, i0 = imaging; imaging = { p, moves }; pp.x = p.x; pp.z = p.z;
+    try { f(); for (let n = 0; move !== m0 && n < 4; n++) { const m = move; move = m0; if (moves) imgMove(m); else m.land?.(m.to); } }
+    finally { if (moves) { p.x = pp.x; p.z = pp.z; } pp.x = o.x; pp.z = o.z; imaging = i0; }
   }
   // Abyssal Apparition (the Lich's): a damaging spell you cast consumes a Power Charge and an Apparition casts that spell
   // too, with its less damage (skills.json). Not channelled, cooldown, triggered or item-granted spells, nor those that
@@ -6589,9 +6612,9 @@ export function initScene(el, api) {
   // and a thin orange ring at its edge. note: the colours, counts and sizes are the scene's, from the video
   const RSH = { dust: 0x6b6258, ring: 0xffa64d, spark: 0xffc070 };
   function rshDrum(S) {
-    me.raised = { ...me.raised, S, until: time + chanGap(S) };
-    later(.3 * useTime(S), () => { if (!(time < me.raised?.until)) return;
-      const c = { x: pp.x, z: pp.z }, R = S.R || meleeR(S), q = player.shield(V()) || hand();
+    if (!S.sq) me.raised = { ...me.raised, S, until: time + chanGap(S) };   // the Squire's: its blows, not your shield raised
+    later(.3 * useTime(S), () => { if (!S.sq && !(time < me.raised?.until)) return;
+      const c = { x: pp.x, z: pp.z }, R = S.R || meleeR(S), q = S.sq ? hand() : player.shield(V()) || hand();
       fx.glow(q, .5, RSH.spark, .15, 2.6); fx.emit(10, { p: q, r: .05, v: 2, up: .6, life: rnd(.2, .5), size: .03, c: RSH.spark, c2: 'white', k: 2.4, g: 4, drag: 2 });
       fx.ring(c, .3, R, RSH.ring, .35, { a: .8, y: .15, tex: 'outline' });
       fx.emit(24, { p: { x: c.x, y: .15, z: c.z }, r: .4, v: R * 2.2, flat: true, life: rnd(.6, 1.1), size: .45, grow: 2, c: RSH.dust, smoke: true, a: .5, drag: 2.5 });
@@ -7970,6 +7993,8 @@ export function initScene(el, api) {
   // Its Warcries are its own (K.warcry, S.sq): their Rage and Guard its (its Rage a character's, as a Reaver's: 1% more
   // attack damage each), their Empowerments its attacks' (Seismic Cry's aftershocks from where it lands, Fortifying Cry's
   // wave where it strikes). ponytail: its charges and Ancestral Cry's Kaom are not kept: none for it, none for you
+  // what the Squire does not use: Parry and Raise Shield only raise your shield (note: its own block is not simulated)
+  const YOURS = new Set(['parry', 'shield']);
   function sqOpts(S) {
     const js = api.build().gems.map((_, j) => j).filter(j => api.usedBy(j)?.name === 'Summon Squire'), ready = {};
     let G, n = 0, last, emp = [];
@@ -7988,16 +8013,17 @@ export function initScene(el, api) {
     const look = {
       start(f, p) { f.group.traverse(m => { if (m.isMesh) m.visible = false; }); f.eyes.visible = false; G = makeHumanoid(fx); G.setLook(api.look?.(true)); f.group.add(G.group); last = { x: p.x, z: p.z }; },
       tick(dt, e) { const R = S.dmg?.squireRage; e.rageMax = R?.max; if (e.rage > 0 && R && time - (e.ragedAt ?? -9) > R.delay) e.rage = Math.max(0, e.rage - R.loss * dt);
-        const moving = dist(e.pos, last) > 1e-3; last = { x: e.pos.x, z: e.pos.z }; G.update(dt, { moving, speed: 4 }); },
+        const step = dist(e.pos, last), moving = step > 1e-3; last = { x: e.pos.x, z: e.pos.z }; G.update(dt, { moving, speed: 4 }); kaomStep(e.kaom, step, e.pos); },   // its Kaom's Volcanic Steps
       end() { G.dispose(); } };
     const bomb = (e, d) => {
-      const k = js.map((_, i) => (n + i) % js.length).find(i => time >= (ready[i] ?? 0) && !base(js[i])?.dmg?.noUse), X = k != null && mk(js[k]);   // not one its gear cannot use (Shield Charge without a shield)
+      const k = js.map((_, i) => (n + i) % js.length).find(i => time >= (ready[i] ?? 0) && !base(js[i])?.dmg?.noUse && !YOURS.has(base(js[i])?.kind)), X = k != null && mk(js[k]);   // not one its gear cannot use (Shield Charge without a shield)
       if (!X?.dmg) return; n = k + 1;
       if (X.dmg.cooldown) ready[k] = time + X.dmg.cooldown / 1000;
       G.act(clipOf(X.P, X.kind, G.family()), .5);
       const yours = empower; empower = emp;
       const at = { x: d.pos.x, z: d.pos.z };
-      try { asImage(e.pos, () => use(js[k], { at, src: 'minionHit', here: true, sq: e, more: X.P.attack ? 1 + (e.rage || 0) / 100 : 1, ...cryOn(X, at) })); } finally { emp = empower; empower = yours; }
+      const o = cryOn(X, at); if (time < e.lunar?.until && X.dmg.hits) Object.assign(o, gainAs({ ...X, ...o }, 'cold', e.lunar.pct));   // its Lunar Blessing
+      try { asImage(e.pos, () => use(js[k], { at, src: 'minionHit', here: true, sq: e, more: X.P.attack ? 1 + (e.rage || 0) / 100 : 1, ...o }), true); } finally { emp = empower; empower = yours; }
       return X.dmg.useTime || (X.dmg.speed ? 1 / X.dmg.speed : 1);   // its time to use it (a Warcry's speed is its cooldown's)
     };
     return { look, bomb, taken: S.dmg?.squireTaken };   // its share of the damage (calc.js squireLife)
@@ -10732,7 +10758,7 @@ export function initScene(el, api) {
       const d = near(S.at, SIM.snap);
       if (LBP[S.name] && !S.cast) { const T = .3 * useTime(S), M = LBP[S.name]; lbSurge(T, M); return later(T, () => d && !d.dead ? K.mark({ ...S, cast: true }) : lbWhiff(d ? d.pos : S.at, M)); }   // its contact (living_bomb.atl, abyssal_living_bomb.atl: 0.3 of its 1 s)
       if (!d) return toast(t('No enemy at the cursor'));
-      for (const e of dummies) if (e.mark && !e.mark.S.called) e.mark = null;   // one mark at a time (besides Called Shots')
+      for (const e of dummies) if (e.mark && !e.mark.S.called && !e.mark.S.sq === !S.sq) e.mark = null;   // one mark at a time (besides Called Shots'), the Squire's its own
       markOn(d, S); say(t('{0} marks the target', S.label), 'mark');
     },
     warcry(S) {
@@ -10798,7 +10824,8 @@ export function initScene(el, api) {
       // every so far you travel (its shockwave), your melee Strikes and Slams Ancestrally Boosted, a Strike triggering
       // Volcanic Eruption (its projectile part)
       const st = S.dmg?.stats || {}, every = st.ancestral_cry_triggers_shockwave_every_X_units_travelled;
-      if (every && !SQ) {
+      if (every && SQ) SQ.kaom = { S, walked: 0, every: every / 10, more: st.ancestral_cry_empowered_attacks_strike_X_additional_enemies || 0, X: partOf(S, 'AncestralCryProjectilePlayer'), until: time + durOf(S) };   // the Squire's own Kaom (no endurance charges of its own)
+      else if (every) {
         const n = charges.endurance; charges.endurance = 0; chargesSpent(n, 'endurance');
         me.kaom = { S, walked: 0, every: every / 10, more: st.ancestral_cry_empowered_attacks_strike_X_additional_enemies || 0, X: partOf(S, 'AncestralCryProjectilePlayer'),
           until: time + durOf(S) * (1 + (st['ancestral_cry_duration_+%_final_per_removable_endurance_charge'] || 0) * n / 100) };
@@ -11874,8 +11901,8 @@ export function initScene(el, api) {
     const T = useTime(S), R = meleeR(S), v = WAS.go / (T * WAS.hits.at(-1)); let left = WAS.go;
     fx.emit(8, { p: { x: pp.x, y: .1, z: pp.z }, r: .3, v: 1, up: .3, life: .85, size: .5, grow: 1.6, c: WAS.dust, smoke: true, a: .3, drag: 2 });
     thing(new THREE.Group(), T * WAS.hits.at(-1), { tick: dt => {
-      const ux = cursor.x - pp.x, uz = cursor.z - pp.z, l = Math.hypot(ux, uz), step = Math.min(left, l, v * dt);
-      if (step > 1e-3) { pp.x += ux / l * step; pp.z += uz / l * step; left -= step; facing = Math.atan2(ux, uz); }
+      const to = S.src ? S.at : cursor, ux = to.x - pp.x, uz = to.z - pp.z, l = Math.hypot(ux, uz), step = Math.min(left, l, v * dt);   // an image's (the Squire's): towards its target
+      if (step > 1e-3) { pp.x += ux / l * step; pp.z += uz / l * step; left -= step; if (!S.src) facing = Math.atan2(ux, uz); }
     } });
     for (const f of WAS.hits) later(T * f, () => {
       const c = { x: pp.x, z: pp.z };
@@ -16041,7 +16068,7 @@ export function initScene(el, api) {
     // Glory: its requirement to use; spent on use, unless its chance not to (or to keep 40% of it)
     const GN = !auto && gloryNeed(S);
     if (GN && (me.glory[S.name] || 0) < GN) { toast(t('{0} needs {1} Glory', S.label, Math.ceil(GN))); return false; }
-    const KA = !auto && P.melee && time < me.kaom?.until && me.kaom;
+    const KO = S.sq ? S.sq.kaom : !auto && me.kaom, KA = P.melee && time < KO?.until && KO;   // the Squire's: its own Kaom
     if (!auto && P.projectile && meIs.HitMeleeRecently() && Math.random() * 100 < (sheet().forkMelee || 0)) S = { ...S, dmg: { ...S.dmg, shape: { ...sh(S), forks: (sh(S).forks || 0) + 1 } } };   // the tree's Fork after a melee hit. ponytail: rolled per use, not per projectile
     if (!auto && P.attack && me.wisps > 0) stampede(S);   // Vivid Stampede: an attack expends all Vivid Wisps
     if (!auto && P.attack && P.projectile && (walk || move) && Math.random() * 100 < sheet().moveProj) S = { ...S, dmg: { ...S.dmg, shape: { ...sh(S), projectiles: (sh(S).projectiles || 1) + 2 } } };   // the tree's two more projectiles while moving
@@ -18633,10 +18660,7 @@ export function initScene(el, api) {
     unwall(pp, SIM.body);   // and yours
     const step = Math.hypot(pp.x - (me.lastX ?? pp.x), pp.z - (me.lastZ ?? pp.z)); me.lastX = pp.x; me.lastZ = pp.z;
     if (step > 1e-4) { me.walked = (me.walked || 0) + step; me.trav += step; me.movedAt = time; }
-    const KA = me.kaom; if (KA && time < KA.until && (KA.walked += step) >= KA.every) {
-      KA.walked = 0;   // a Volcanic Step: a wave of fire on the ground from your feet, flames rising (hires_shockwave, fire_flare .mat)
-      const c = { x: pp.x, z: pp.z }, R = KA.S.A; fx.ring(c, .3, R, 'fire', .4, { a: .7 }); fx.emit(30, { p: { x: c.x, y: .15, z: c.z }, r: .3, v: R * 2.2, flat: true, life: .4, size: .22, c: 'fire', c2: 'ember', drag: 1.5 });
-      fx.emit(14, { p: { x: c.x, y: .1, z: c.z }, r: .4, up: 2.4, v: .8, life: .45, size: .3, c: 'fire', c2: 'ember', k: 1.8, drag: 1.5 }); area(c, R, KA.S, { soft: true }); }
+    kaomStep(me.kaom, step, pp);
     // Corpsewade: Decompose (the build's, as the boots grant it) triggered every its distance travelled, on a corpse near
     // you. note: how near is not in the data: the scene's targeting reach around you
     const CW = step > 1e-4 && sheet().corpsewade ? byName('Decompose') : -1;
