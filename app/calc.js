@@ -1172,7 +1172,8 @@ const WHILE = { while_surrounded: 'Surrounded', while_moving: 'Moving', while_in
   if_youve_dealt_projectile_attack_hit_recently: 'HitProjectileRecently', if_youve_dealt_melee_hit_recently: 'HitMeleeRecently', if_consumed_frenzy_charge_recently: 'ConsumedFrenzyRecently',
   while_ignited: 'Ignited', if_enemy_chilled_recently: 'ChilledEnemyRecently', if_enemy_ignited_recently: 'IgnitedEnemyRecently', if_enemy_shocked_recently: 'ShockedEnemyRecently',
   if_you_have_consumed_a_corpse_recently: 'ConsumedCorpseRecently', when_no_remaining_life_flask_uses: 'NoLifeFlaskUses', if_been_heavy_stunned_recently: 'HeavyStunnedRecently',
-  during_flask_effect: 'FlaskEffect', if_used_flask_in_past_8_seconds: 'FlaskPast8', if_used_life_flask_in_past_8_seconds: 'LifeFlaskPast8', if_used_mana_flask_in_past_8_seconds: 'ManaFlaskPast8',   // 1.0's flask nodes: a fixed 8 s while_using_charm: 'UsingCharm', for_4_seconds_on_crit: 'CritRecently', for_4_seconds_on_cast: 'CastRecently', if_minion_died_recently: 'MinionDiedRecently',
+  during_flask_effect: 'FlaskEffect', if_used_flask_in_past_8_seconds: 'FlaskPast8', if_used_life_flask_in_past_8_seconds: 'LifeFlaskPast8', if_used_mana_flask_in_past_8_seconds: 'ManaFlaskPast8',
+  while_using_charm: 'UsingCharm', for_4_seconds_on_crit: 'CritRecently', for_4_seconds_on_cast: 'CastRecently', if_minion_died_recently: 'MinionDiedRecently',   // 1.0's flask nodes: a fixed 8 s
   if_triggered_skill_recently: 'TriggeredRecently', while_shapeshifted: 'Shapeshifted', if_youve_shapeshifted_to_animal_recently: 'ShapeshiftedRecently', if_youve_reverted_recently: 'RevertedRecently',
   ...Object.fromEntries(['Ice', 'Ash', 'Thunder', 'Plague', 'Blood'].map(h => [`while_affected_by_herald_of_${h.toLowerCase()}`, `HeraldOf${h}`])) };
 // the tree's critical hit chance (crit) / damage bonus (critBonus) while you, or the enemy (e), are in a state
