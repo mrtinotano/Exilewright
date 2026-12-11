@@ -16386,7 +16386,7 @@ export function initScene(el, api) {
   function release() {
     const c = charge; charge = null; held = null; player.grow(1);
     const RS = me.raised; me.raised = null;   // Raise Shield: its Shield Bash when released soon after a block
-    if (RS && time - (RS.blocked ?? -9) <= RS.S.dmg.stats.raise_shield_base_retaliation_duration_ms / 1000 && near(pp, meleeR(RS.S) + SIM.body)) shBash({ ...RS.S, from: { x: pp.x, z: pp.z }, own: true, parries: sheet().raiseParry && { more: RS.S.dmg.stats['base_parry_buff_damage_taken_+%_final_to_apply'] * (1 + (sheet().parryMag || 0) / 100), until: time + sheet().raiseParry * (sheet().parryTime || 1) } });   // Bastion of Light: Parried on Hit
+    if (RS && time - (RS.blocked ?? -9) <= RS.S.dmg.stats.raise_shield_base_retaliation_duration_ms / 1000 && near(pp, meleeR(RS.S) + SIM.body)) shBash({ ...RS.S, from: { x: pp.x, z: pp.z }, own: true, parries: sheet().raiseParry && parriedFor({}, sheet().raiseParry * 1000) });   // Bastion of Light: Parried on Hit
     const P = c && base(c.i)?.P; if (!P) return;
     const PB = base(c.i).name === 'Plasma Blast' && plbAt(base(c.i)); if (PB && c.s < PB) return;   // Plasma Blast: only fully charged
     // Assailum, Tasalio's Rhythm: a longer Perfect Timing window; each stack of the Rhythm a shorter one. note: its 30% shorter as less
@@ -17661,6 +17661,12 @@ export function initScene(el, api) {
       hexOld(d, 'Enfeeble');
       d.curse = { s: SIM.curseTime, full: SIM.curseTime, label: api.info({ name: 'Enfeeble' }).label, name: 'Enfeeble', C: E.C, k: E.C.effect * d.stat.curseEffect * (1 + (sheet().coil?.zero || 0) / 100) }; hexMe('Enfeeble', E.C, SIM.curseTime); }
   }
+  // the Parried debuff you inflict (keywords.json ParriedDebuff): its more damage taken and its duration the game's
+  // (GameConstants ParryBase*), its magnitude increased by the tree's, its duration longer by what adds to it (the
+  // skill's own: Refutation's per level; the gear's: Sanctuary Sword's) and by increased Parry duration. ms: a duration
+  // of its own (Bastion of Light's)
+  const parriedFor = (st, ms) => ({ more: GC.ParryBaseDamageTakenPluspercentFinalMagnitude * (1 + (sheet().parryMag || 0) / 100),
+    until: time + (ms ?? GC.ParryBaseDurationMS + (st['parry_duration_ms_+'] || 0) + (sheet().parryAdd || 0)) / 1000 * (sheet().parryTime || 1) });
   const blocked = (d, P) => { blockU(d); me.blockAt = time; me.blockN = (me.blockN || 0) + 1; me.life = Math.min(me.maxL, me.life + recOn('block') + me.maxL * recOn('blockPct') / 100); if (!P) fx.ring(pp, .4, 1.1, 'white', .25, { a: .6 });   /* a parry has its own look */ fx.text(above(), t('Blocked'), GREY, .32); event('block', pp, {}); record('avoid', d.mon.name, t('Blocked'), 0, GREY); };   // Cast / Curse on Block: its energy per block
   // Charge Regulation: while on, each kind of charge you have grants its buff (frenzy: its skill speed, power: its more
   // critical hit chance, endurance: its more armour, evasion and energy shield), and it consumes one of each every its interval.
@@ -17720,14 +17726,14 @@ export function initScene(el, api) {
   function activeBlock(d, a) {
     if (frozen() || me.st.stun > 0) return false;   // not while Stunned or Frozen (keywords.json Block)
     const P = time < me.parry?.until && me.parry.S, R = time < me.raised?.until && me.raised, RF = time < me.refute?.until && me.refute.st;
-    if (RF) { weaken(d, sheet().uEv?.parryWeak || 0); me.parryAt = time; d.parried = { more: RF['base_parry_buff_damage_taken_+%_final_to_apply'] * (1 + (sheet().parryMag || 0) / 100), until: time + RF.base_parry_duration_ms / 1000 * (sheet().parryTime || 1) }; blocked(d, true); rfHit(d); const est = wouldTake(sheet(), a); ailed(d, est, est, 'heavy', me.refute.S); return true; }
+    if (RF) { weaken(d, sheet().uEv?.parryWeak || 0); me.parryAt = time; d.parried = parriedFor(RF); blocked(d, true); rfHit(d); const est = wouldTake(sheet(), a); ailed(d, est, est, 'heavy', me.refute.S); return true; }
     if (!P && !R) return false;
     if (P) {
       const st = P.dmg.stats, far = (a.shape === 'projectile' ? st.base_maximum_active_block_distance_for_projectiles : st.base_maximum_active_block_distance_for_non_projectiles) / 10 * (1 + (sheet().parryRange || 0) / 100), l = dist(d.pos, pp) || 1;
       if (l > far + SIM.body * (1 + d.sc)) return false;   // between your body's edge and its
       const PN = sheet().parryNext; if (PN) me.parryNext = a.shape === 'projectile' ? PN.melee && { melee: PN.melee } : a.melee && PN.ranged ? { ranged: PN.ranged } : me.parryNext;   // the tree's: your next attack of the other kind
       me.parry = null; parryFx(); K.sweep({ ...P, from: { x: pp.x, z: pp.z }, dx: (d.pos.x - pp.x) / l, dz: (d.pos.z - pp.z) / l });
-      me.parryAt = time; d.parried = { more: st['base_parry_buff_damage_taken_+%_final_to_apply'] * (1 + (sheet().parryMag || 0) / 100), until: time + st.base_parry_duration_ms / 1000 * (sheet().parryTime || 1) };
+      me.parryAt = time; d.parried = parriedFor(st);
     } else { R.blocked = me.rblockAt = time; spray(d); if (Math.random() * 100 < (sheet().blockDaze || 0)) daze(d, DAZE.time); }   // the tree's Daze on blocking with a raised shield
     const SM = (P || R.S).dmg?.sum?.['knights_legacy_non_active_blocking_melee_skill_damage_+%_final_to_grant_if_active_blocked_with_supported_skills_recently']; if (SM) me.styrn = { more: SM, until: time + RECENT };   // Styrn's Mountain
     // the stun of a hit you block yourself (keywords.json Block, HeavyStunPlayer): Heavy Stun buildup, and behind a raised

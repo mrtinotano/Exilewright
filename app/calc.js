@@ -194,6 +194,7 @@ const first = (...xs) => xs.find(x => x != null) ?? null;
 const QG = new Set(SK.quality_generic || []);
 export function gemStats(g, sum = {}, split = false) {
   const d = actData(g.name) || {}, tags = [...actGem(g.name)?.tags || d.tags || [], ...g.corrupted ? ['corrupted'] : []], end = '_skill_gem_level_+';
+  const DW = g.pw && d.by_weapon?.[g.pw] || d;   // a Parry of a weapon (parryWeapon): its own constant and levels
   // (a support's "+1 to Level of Supported Fire Skills": supported_fire_skill_gem_level_+; supported_active_: any)
   const fits = w => w === 'all' || w === 'supported' || w === 'active' || tags.includes(w) || w === 'elemental' && ['fire', 'cold', 'lightning'].some(e => tags.includes(e));
   let level = g.level;
@@ -202,7 +203,7 @@ export function gemStats(g, sum = {}, split = false) {
   level += v(sum, 'supported_active_skill_gem_level_+_if_' + ['no_other_supports', 'one_other_support', 'two_other_supports'][(g.supports || []).filter(Boolean).length - 1]);
   if (GEM[g.name]?.specific && GEM[g.name].specific === sum['unique_jewel_specific_skill_level_+_skill']) level += v(sum, 'unique_jewel_specific_skill_level_+_level');   // Prism of Belief
   const quality = (g.quality || 0) + v(sum, 'all_skill_gem_quality_+', 'supported_active_skill_gem_quality_%');
-  const st = { ...(d.constant || {}), ...(d.levels?.[level] || d.levels?.[g.level] || {}), _level: level, _quality: quality, _mods: {} };
+  const st = { ...(DW.constant || {}), ...(DW.levels?.[level] || DW.levels?.[g.level] || {}), _level: level, _quality: quality, _mods: {} };
   for (const q of [d.quality, sum.ascendancy_gemling_enable_thaumaturgy_quality_stats && d.alt_quality])
     for (const [k, x] of Object.entries(q || {})) { const to = split && QG.has(k) && !(k in st) ? st._mods : st; to[k] = (to[k] || 0) + Math.trunc(x * quality / 1000); }
   const P = g.part && d.parts?.[g.part];   // a part of the gem (Earthshatter's spike): its own stats over the gem's
@@ -814,7 +815,7 @@ export function recovery(c, sum) {
     unluckyCrit: !!sum.critical_chance_vs_self_is_unlucky,   // Oracle
     manaFirst: !!sum.hit_damage_remove_from_mana_before_life_while_mana_higher_than_life,
     curseLimit: 1 + v(sum, 'number_of_additional_curses_allowed') + (sum.keystone_hex_master ? 1 : 0), curseForever: !!sum.curses_never_expire,   // Lich
-    parryMag: v(sum, 'parried_magnitude_+%'), parryTime: 1 + v(sum, 'parry_skill_effect_duration_+%') / 100, debuffTime: v(sum, 'debuff_time_passed_+%'),   // the Parried debuff you inflict; how fast debuffs on you expire
+    parryMag: v(sum, 'parried_magnitude_+%'), parryAdd: v(sum, 'parry_duration_ms_+'), parryTime: 1 + v(sum, 'parry_skill_effect_duration_+%') / 100, debuffTime: v(sum, 'debuff_time_passed_+%'),   // the Parried debuff you inflict; how fast debuffs on you expire
     pain: !!sum.keystone_pain_attunement, unwavering: !!sum.keystone_unwavering_stance, bulwark: !!sum.keystone_bulwark, glancing: !!sum.keystone_glancing_blows, heart: !!sum.keystone_heartstopper, equilibrium: !!sum.keystone_elemental_equilibrium, actMove: { none: !!sum.no_movement_penalty_while_shield_is_raised, inc: v(sum, 'movement_speed_penalty_+%_while_performing_action'), shield: v(sum, 'movement_speed_penalty_+%_while_raising_shield'), fire: v(sum, 'movement_speed_penalty_+%_while_performing_fire_skills'), cold: v(sum, 'movement_speed_penalty_+%_while_performing_cold_skills'), more: v(sum, 'deadeye_movement_speed_penalty_+%_final_while_performing_action') }, ancestral: !!sum.keystone_ancestral_bond, ritual: !!sum.keystone_auto_invocation, resonance: !!sum.keystone_charge_cycle, conduit: sum.keystone_conduit ? 'all' : sum.endurance_only_conduit ? 'endurance' : null,   // keystones the scene plays
     regenWhile: REGEN_WHILE.filter(([k]) => sum[k]).map(([k, to, cv, x = 1]) => ({ to, cv, val: sum[k] * x })),
     // what a kill recovers: flat life, a share of your maximum mana, of your life when it was Poisoned, the chance for all your life
@@ -1355,7 +1356,16 @@ export function squireFor(b, g, sum) {
   const more = (st['dynamic_minion_skills_used_in_8_seconds_damage_+%_final'] || 0) * new Set(held.map(x => x.name)).size;
   return { b: { ...b, asc: 'Mercenary', nodes: [], ascNodes: [], level: Math.max(1, (b.level || 1) - 1), items: b.squire?.items || {}, swap: {}, wset: 1, squireOf: sq, squireMore: more }, sum: s };
 }
+// 1.0's Parry without a Buckler or Targe: a one-handed sword in the off hand, a Parrying Dagger in the off hand
+// (local_grants_skill_parry_dagger_if_offhand) or a Flourished Longsword (local_grants_skill_parry_two_handed_sword)
+// grants its own Parry (skills.json by_weapon), with that weapon's damage: [its class, the weapon]
+export function parryWeapon(b) {
+  const off = b?.items?.offhand, w = b?.items?.weapon;
+  if (!off || isShield(classOf(off))) return off ? null : classOf(w) === 'Two Hand Swords' && statsOf(w).local_grants_skill_parry_two_handed_sword ? ['Two Hand Swords', w] : null;
+  return classOf(off) === 'One Hand Swords' || classOf(off) === 'Daggers' && statsOf(off).local_grants_skill_parry_dagger_if_offhand ? [classOf(off), off] : null;
+}
 export function skill(g, b, treeGear) {
+  if (g.name === 'Parry' && !g.pw) { const PW = parryWeapon(b); if (PW) return skill({ ...g, pw: PW[0] }, { ...b, items: { ...b.items, weapon: PW[1], offhand: undefined } }, treeGear); }
   if (!b.squireOf) { const SQ = squireFor(b, g, treeGear); if (SQ) return skill(g, SQ.b, SQ.sum); }   // a skill socketed in Summon Squire: the Squire's
   if (!onSet(b, g) && SUM_OF) {   // used only with the other weapon set: its weapons, passives and persistent skills
     const o = { ...b, items: { ...b.items }, swap: { ...b.swap } }; swapSet(o, g.wset);
@@ -1430,6 +1440,7 @@ export function skill(g, b, treeGear) {
   // the weapons the skill is used with (ActiveSkills.WeaponRequirements; a shield skill names what the off hand holds)
   if (w?.noThrow && gt.includes('Projectile')) return { ...out, reason: 'This skill cannot be used with the weapon in hand' };   // a weapon that Cannot use Projectile Attacks (Tyranny's Grip)
   const noUse = w && !bare && !palm && !fbG && d.weapons && !['weapon', 'offhand'].some(s => d.weapons.includes(classOf(b.items[s])))
+    || g.name === 'Parry' && !g.pw && !isShield(classOf(b.items?.offhand))   // Parry: a Buckler or Targe, else a weapon's own (parryWeapon)
     || g.name === 'Soul Crystal: {0}' && !grantedSkills(wornItems(b, sum)).some(([n]) => n === 'His Grave Command');   // a Soul Crystal: disabled without His Grave Command (skill_is_disabled_without_grave_command), the skill The Unborn Lich grants
   // the skill a meta totem uses (Mortar Cannon's Cluster Grenade: the gem right after it, with the same supports, as a
   // Path of Building group comes in) is a totem's ballista attack: "increased Ballista / Totem Damage" count, "per active
@@ -2521,6 +2532,9 @@ console.assert(attributes({ base_strength: 100, 'strength_and_dexterity_+%': 10 
 // Kaltenhalt: Parry's modifiers to Stun buildup go to its Freeze buildup, its physical damage is cold; a shield skill's Hits are off-hand ones
 { const b = { gems: [], items: { offhand: newItem('Ridged Buckler') } }, run = s => skill({ name: 'Parry', level: 10, supports: [] }, b, s), a = run({}), k = run({ parry_modifiers_to_stun_buildup_instead_apply_to_freeze: 1, 'parry_physical_damage_%_to_convert_to_cold': 100 });
   console.assert(a.ail.stun > 1 && a.offhand && k.ail.stun === 1 && k.ail.freeze === a.ail.stun * a.ail.freeze && k.hits.cold && !k.hits.physical, "Kaltenhalt's Parry", a.ail, k.ail, k.hits); }
+// 1.0's Parry of a weapon (parryWeapon): an off-hand one-handed sword's damage at its own multiplier; a sword in the main hand alone grants none
+{ const P = items => skill({ name: 'Parry', level: 20, supports: [] }, { gems: [], items }, {}), o = P({ weapon: newItem('Shortsword'), offhand: newItem('Broadsword') }), m = P({ weapon: newItem('Shortsword') });
+  console.assert(String(o.hits.physical) === '10,14' && !o.reason && m.reason, "a weapon's Parry", o.hits, m.reason); }
 // Rathpith Globe: a non-channelling spell's damage and critical hit chance per 100 maximum Life; Tyranny's Grip: no Projectile Attacks
 { const b = { gems: [], items: {}, level: 80, asc: 'Stormweaver' }, n = Math.floor(character(b, {}).life / 100), run = s => skill({ name: 'Fireball', level: 10, supports: [] }, b, s);
   const a = run({}), d = run({ 'spell_damage_+%_per_100_max_life_with_non_channelling_skills': 6 }), c = run({ 'spell_critical_strike_chance_+%_per_100_max_life_with_non_channelling_skills': 3 });

@@ -697,6 +697,12 @@ for g in sorted(reversed(gems), key=lambda g: g['source'] == 'gem_cutting'):
             rows = {b.split()[1] for b in text(csd.lower()).split('description')[1:] if 'table_only' in b and b.split()[0] == '1'}
             if 'active_skill_secondary_area_of_effect_radius' in rows and 'active_skill_area_of_effect_radius' not in rows:
                 skills[g['name']]['radius'] = rad('active_skill_base_secondary_area_of_effect_radius')
+# 1.0's other Parries: a one-handed sword in the off hand (its implicit), a Parrying Dagger in the off hand and a Flourished
+# Longsword (their implicits' local_grants_skill_parry_*): each a skill of its own with that weapon's damage and its own
+# multiplier, by the class that holds it (calc.js parryWeapon)
+PARRY = {'ParrySwordPlayer': 'One Hand Swords', 'ParryDaggerPlayer': 'Daggers', 'ParrySwordTwoHandPlayer': 'Two Hand Swords'}
+skills['Parry']['by_weapon'] = {PARRY[x['Id']]: dict(zip(('constant', 'levels'), stat_levels([x], [x['StatSet']]))) for x in ge_tab if x['Id'] in PARRY}
+skills['Parry']['weapons'] = list(dict.fromkeys(skills['Parry']['weapons'] + list(skills['Parry']['by_weapon'])))
 # the skills supports set off (Shocking Rift, Volcanic Eruption, Fiery Death...) as skills of their own, under their
 # GrantedEffects id: per level, as they take the level of the skill the support is on (Path of Building 2,
 # CalcActiveSkill: "Active skills granted by support gems inherit the level of the skill that support applied to")
@@ -1380,7 +1386,7 @@ with open(os.path.join(OUT, 'monsters.json'), 'w', encoding='utf8') as f:
             'poison_per_minute': game['PoisonHitDamagePercentPerMinute'], 'poison_duration': game['BasePoisonDuration'],
             # every other ailment rule on a monster, as GameConstants names it (chance multipliers, buildup scales, durations,
             # the harder-to-freeze / stun window after one), plus the monster's own heavy stun length and poise decay (monster.ot)
-            'game': {k: v for k, v in game.items() if re.match(r'(Shock|Ignite|MiscAilment|AilmentChance|Chill|Freeze|HeavyStun|Electrocute|Pin|BaseShock|BaseChill|BaseFlammability|CullingStrike|JaggedGround|OpeningStrike|BaseMaximumDarkness|BaseMoreDamagePerDarkness|Stealth|TrapBase|HighAlert|BaseShade|BaseMaximumNumberOfShades|BaseDarkness)', k) and not k.endswith('Player')},
+            'game': {k: v for k, v in game.items() if re.match(r'(Shock|Ignite|MiscAilment|AilmentChance|Chill|Freeze|HeavyStun|Electrocute|Pin|BaseShock|BaseChill|BaseFlammability|CullingStrike|JaggedGround|OpeningStrike|BaseMaximumDarkness|BaseMoreDamagePerDarkness|Stealth|TrapBase|HighAlert|BaseShade|BaseMaximumNumberOfShades|BaseDarkness|ParryBase)', k) and not k.endswith('Player')},
             # the same rules where the game has its own for a player hit by a monster (FreezeDurationPlayer...), without "Player"
             'player': {k[:-6]: v for k, v in game.items() if k.endswith('Player') and re.match(r'(Freeze|BaseChill|BaseShock|BaseFlammability|HeavyStun|Electrocute|Pin)', k)},
             'heavy_stun_ms': mon_stats.get('base_heavy_stun_duration_ms'), 'poise_decay_delay_ms': mon_stats.get('poise_decay_delay_ms'), 'poise_decay_per_second': mon_stats.get('poise_decay_%_per_second'),

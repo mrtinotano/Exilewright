@@ -33064,7 +33064,8 @@
     "One Hand Swords",
     "Two Hand Swords",
     "Bucklers",
-    "Targes"
+    "Targes",
+    "Daggers"
    ],
    "flags": [
     "always_light_stun",
@@ -33074,7 +33075,417 @@
     "light_stun_on_hit_once_every_X_ms_per_target": 6000
    },
    "meta_support": null,
-   "csd": "data/statdescriptions/specific_skill_stat_descriptions/parry.csd"
+   "csd": "data/statdescriptions/specific_skill_stat_descriptions/parry.csd",
+   "by_weapon": {
+    "One Hand Swords": {
+     "constant": {
+      "movement_speed_+%_final_while_performing_action": -50,
+      "movement_speed_acceleration_+%_per_second_while_performing_action": 160,
+      "movement_speed_while_performing_action_locked_duration_%": 50,
+      "base_maximum_active_block_distance_for_non_projectiles": 10,
+      "base_maximum_active_block_distance_for_projectiles": 15,
+      "active_skill_hit_damage_stun_multiplier_+%_final": 400,
+      "active_skill_heavy_stun_decay_after_action_delay_ms": 2000,
+      "stun_threshold_+%_final_while_performing_action": -20,
+      "active_skill_override_turn_duration_ms": 100,
+      "melee_strike_bonus_attack_distance": 0
+     },
+     "levels": {
+      "1": {
+       "_base_multiplier": 4000
+      },
+      "2": {
+       "_base_multiplier": 4400
+      },
+      "3": {
+       "_base_multiplier": 4800
+      },
+      "4": {
+       "_base_multiplier": 5300
+      },
+      "5": {
+       "_base_multiplier": 5700
+      },
+      "6": {
+       "_base_multiplier": 6100
+      },
+      "7": {
+       "_base_multiplier": 6500
+      },
+      "8": {
+       "_base_multiplier": 6900
+      },
+      "9": {
+       "_base_multiplier": 7200
+      },
+      "10": {
+       "_base_multiplier": 7500
+      },
+      "11": {
+       "_base_multiplier": 7900
+      },
+      "12": {
+       "_base_multiplier": 8200
+      },
+      "13": {
+       "_base_multiplier": 8600
+      },
+      "14": {
+       "_base_multiplier": 9000
+      },
+      "15": {
+       "_base_multiplier": 9400
+      },
+      "16": {
+       "_base_multiplier": 9800
+      },
+      "17": {
+       "_base_multiplier": 10200
+      },
+      "18": {
+       "_base_multiplier": 10700
+      },
+      "19": {
+       "_base_multiplier": 11100
+      },
+      "20": {
+       "_base_multiplier": 11600
+      },
+      "21": {
+       "_base_multiplier": 12100
+      },
+      "22": {
+       "_base_multiplier": 12600
+      },
+      "23": {
+       "_base_multiplier": 13100
+      },
+      "24": {
+       "_base_multiplier": 13700
+      },
+      "25": {
+       "_base_multiplier": 14300
+      },
+      "26": {
+       "_base_multiplier": 14900
+      },
+      "27": {
+       "_base_multiplier": 15500
+      },
+      "28": {
+       "_base_multiplier": 16100
+      },
+      "29": {
+       "_base_multiplier": 16800
+      },
+      "30": {
+       "_base_multiplier": 17500
+      },
+      "31": {
+       "_base_multiplier": 18200
+      },
+      "32": {
+       "_base_multiplier": 19000
+      },
+      "33": {
+       "_base_multiplier": 19800
+      },
+      "34": {
+       "_base_multiplier": 20600
+      },
+      "35": {
+       "_base_multiplier": 21500
+      },
+      "36": {
+       "_base_multiplier": 22400
+      },
+      "37": {
+       "_base_multiplier": 23400
+      },
+      "38": {
+       "_base_multiplier": 24300
+      },
+      "39": {
+       "_base_multiplier": 25400
+      },
+      "40": {
+       "_base_multiplier": 26400
+      }
+     }
+    },
+    "Daggers": {
+     "constant": {
+      "movement_speed_+%_final_while_performing_action": -40,
+      "movement_speed_acceleration_+%_per_second_while_performing_action": 160,
+      "movement_speed_while_performing_action_locked_duration_%": 50,
+      "base_maximum_active_block_distance_for_non_projectiles": 10,
+      "base_maximum_active_block_distance_for_projectiles": 15,
+      "active_skill_hit_damage_stun_multiplier_+%_final": 400,
+      "active_skill_heavy_stun_decay_after_action_delay_ms": 2000,
+      "stun_threshold_+%_final_while_performing_action": -20,
+      "active_skill_override_turn_duration_ms": 100,
+      "melee_strike_bonus_attack_distance": 0
+     },
+     "levels": {
+      "1": {
+       "_base_multiplier": 3000
+      },
+      "2": {
+       "_base_multiplier": 3300
+      },
+      "3": {
+       "_base_multiplier": 3600
+      },
+      "4": {
+       "_base_multiplier": 4000
+      },
+      "5": {
+       "_base_multiplier": 4300
+      },
+      "6": {
+       "_base_multiplier": 4600
+      },
+      "7": {
+       "_base_multiplier": 4900
+      },
+      "8": {
+       "_base_multiplier": 5200
+      },
+      "9": {
+       "_base_multiplier": 5400
+      },
+      "10": {
+       "_base_multiplier": 5700
+      },
+      "11": {
+       "_base_multiplier": 5900
+      },
+      "12": {
+       "_base_multiplier": 6200
+      },
+      "13": {
+       "_base_multiplier": 6500
+      },
+      "14": {
+       "_base_multiplier": 6800
+      },
+      "15": {
+       "_base_multiplier": 7100
+      },
+      "16": {
+       "_base_multiplier": 7400
+      },
+      "17": {
+       "_base_multiplier": 7700
+      },
+      "18": {
+       "_base_multiplier": 8000
+      },
+      "19": {
+       "_base_multiplier": 8400
+      },
+      "20": {
+       "_base_multiplier": 8700
+      },
+      "21": {
+       "_base_multiplier": 9100
+      },
+      "22": {
+       "_base_multiplier": 9400
+      },
+      "23": {
+       "_base_multiplier": 9800
+      },
+      "24": {
+       "_base_multiplier": 10300
+      },
+      "25": {
+       "_base_multiplier": 10700
+      },
+      "26": {
+       "_base_multiplier": 11100
+      },
+      "27": {
+       "_base_multiplier": 11600
+      },
+      "28": {
+       "_base_multiplier": 12100
+      },
+      "29": {
+       "_base_multiplier": 12600
+      },
+      "30": {
+       "_base_multiplier": 13100
+      },
+      "31": {
+       "_base_multiplier": 13700
+      },
+      "32": {
+       "_base_multiplier": 14300
+      },
+      "33": {
+       "_base_multiplier": 14900
+      },
+      "34": {
+       "_base_multiplier": 15500
+      },
+      "35": {
+       "_base_multiplier": 16100
+      },
+      "36": {
+       "_base_multiplier": 16800
+      },
+      "37": {
+       "_base_multiplier": 17500
+      },
+      "38": {
+       "_base_multiplier": 18300
+      },
+      "39": {
+       "_base_multiplier": 19000
+      },
+      "40": {
+       "_base_multiplier": 19800
+      }
+     }
+    },
+    "Two Hand Swords": {
+     "constant": {
+      "movement_speed_+%_final_while_performing_action": -60,
+      "movement_speed_acceleration_+%_per_second_while_performing_action": 160,
+      "movement_speed_while_performing_action_locked_duration_%": 50,
+      "base_maximum_active_block_distance_for_non_projectiles": 10,
+      "base_maximum_active_block_distance_for_projectiles": 15,
+      "active_skill_hit_damage_stun_multiplier_+%_final": 400,
+      "active_skill_heavy_stun_decay_after_action_delay_ms": 2000,
+      "stun_threshold_+%_final_while_performing_action": -20,
+      "active_skill_override_turn_duration_ms": 100,
+      "melee_strike_bonus_attack_distance": 0
+     },
+     "levels": {
+      "1": {
+       "_base_multiplier": 5000
+      },
+      "2": {
+       "_base_multiplier": 5500
+      },
+      "3": {
+       "_base_multiplier": 6000
+      },
+      "4": {
+       "_base_multiplier": 6600
+      },
+      "5": {
+       "_base_multiplier": 7100
+      },
+      "6": {
+       "_base_multiplier": 7600
+      },
+      "7": {
+       "_base_multiplier": 8100
+      },
+      "8": {
+       "_base_multiplier": 8600
+      },
+      "9": {
+       "_base_multiplier": 9000
+      },
+      "10": {
+       "_base_multiplier": 9400
+      },
+      "11": {
+       "_base_multiplier": 9900
+      },
+      "12": {
+       "_base_multiplier": 10300
+      },
+      "13": {
+       "_base_multiplier": 10800
+      },
+      "14": {
+       "_base_multiplier": 11300
+      },
+      "15": {
+       "_base_multiplier": 11800
+      },
+      "16": {
+       "_base_multiplier": 12300
+      },
+      "17": {
+       "_base_multiplier": 12800
+      },
+      "18": {
+       "_base_multiplier": 13400
+      },
+      "19": {
+       "_base_multiplier": 13900
+      },
+      "20": {
+       "_base_multiplier": 14500
+      },
+      "21": {
+       "_base_multiplier": 15100
+      },
+      "22": {
+       "_base_multiplier": 15800
+      },
+      "23": {
+       "_base_multiplier": 16400
+      },
+      "24": {
+       "_base_multiplier": 17100
+      },
+      "25": {
+       "_base_multiplier": 17800
+      },
+      "26": {
+       "_base_multiplier": 18600
+      },
+      "27": {
+       "_base_multiplier": 19300
+      },
+      "28": {
+       "_base_multiplier": 20200
+      },
+      "29": {
+       "_base_multiplier": 21000
+      },
+      "30": {
+       "_base_multiplier": 21900
+      },
+      "31": {
+       "_base_multiplier": 22800
+      },
+      "32": {
+       "_base_multiplier": 23800
+      },
+      "33": {
+       "_base_multiplier": 24800
+      },
+      "34": {
+       "_base_multiplier": 25800
+      },
+      "35": {
+       "_base_multiplier": 26900
+      },
+      "36": {
+       "_base_multiplier": 28000
+      },
+      "37": {
+       "_base_multiplier": 29200
+      },
+      "38": {
+       "_base_multiplier": 30400
+      },
+      "39": {
+       "_base_multiplier": 31700
+      },
+      "40": {
+       "_base_multiplier": 33000
+      }
+     }
+    }
+   }
   },
   "Withering Presence": {
    "quality": {
