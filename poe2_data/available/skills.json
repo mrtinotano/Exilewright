@@ -4720,7 +4720,7 @@
    },
    "cast_time_ms": 1000,
    "constant": {
-    "active_skill_base_area_of_effect_radius": 30,
+    "active_skill_base_area_of_effect_radius": 40,
     "skill_specific_stat_description_mode": 1,
     "active_skill_base_physical_damage_%_to_convert_to_cold": 100,
     "active_skill_damage_+%_final_while_dual_wielding": -30,
@@ -4859,46 +4859,46 @@
     }
    },
    "radius": {
-    "1": 30,
-    "2": 30,
-    "3": 30,
-    "4": 30,
-    "5": 30,
-    "6": 30,
-    "7": 30,
-    "8": 30,
-    "9": 30,
-    "10": 30,
-    "11": 30,
-    "12": 30,
-    "13": 30,
-    "14": 30,
-    "15": 30,
-    "16": 30,
-    "17": 30,
-    "18": 30,
-    "19": 30,
-    "20": 30,
-    "21": 30,
-    "22": 30,
-    "23": 30,
-    "24": 30,
-    "25": 30,
-    "26": 30,
-    "27": 30,
-    "28": 30,
-    "29": 30,
-    "30": 30,
-    "31": 30,
-    "32": 30,
-    "33": 30,
-    "34": 30,
-    "35": 30,
-    "36": 30,
-    "37": 30,
-    "38": 30,
-    "39": 30,
-    "40": 30
+    "1": 40,
+    "2": 40,
+    "3": 40,
+    "4": 40,
+    "5": 40,
+    "6": 40,
+    "7": 40,
+    "8": 40,
+    "9": 40,
+    "10": 40,
+    "11": 40,
+    "12": 40,
+    "13": 40,
+    "14": 40,
+    "15": 40,
+    "16": 40,
+    "17": 40,
+    "18": 40,
+    "19": 40,
+    "20": 40,
+    "21": 40,
+    "22": 40,
+    "23": 40,
+    "24": 40,
+    "25": 40,
+    "26": 40,
+    "27": 40,
+    "28": 40,
+    "29": 40,
+    "30": 40,
+    "31": 40,
+    "32": 40,
+    "33": 40,
+    "34": 40,
+    "35": 40,
+    "36": 40,
+    "37": 40,
+    "38": 40,
+    "39": 40,
+    "40": 40
    },
    "projectile": false,
    "projectile_speed": null,
@@ -4921,6 +4921,158 @@
    "flags": [
     "cannot_damage_bell_or_anvil"
    ],
+   "parts": {
+    "MutewindTempestImpactExplosionPlayer": {
+     "constant": {
+      "active_skill_base_area_of_effect_radius": 30
+     },
+     "levels": {
+      "1": {
+       "_base_multiplier": 10000
+      },
+      "2": {
+       "_base_multiplier": 10000
+      },
+      "3": {
+       "_base_multiplier": 10000
+      },
+      "4": {
+       "_base_multiplier": 10000
+      },
+      "5": {
+       "_base_multiplier": 10000
+      },
+      "6": {
+       "_base_multiplier": 10000
+      },
+      "7": {
+       "_base_multiplier": 10000
+      },
+      "8": {
+       "_base_multiplier": 10000
+      },
+      "9": {
+       "_base_multiplier": 10000
+      },
+      "10": {
+       "_base_multiplier": 10000
+      },
+      "11": {
+       "_base_multiplier": 10000
+      },
+      "12": {
+       "_base_multiplier": 10000
+      },
+      "13": {
+       "_base_multiplier": 10000
+      },
+      "14": {
+       "_base_multiplier": 10000
+      },
+      "15": {
+       "_base_multiplier": 10000
+      },
+      "16": {
+       "_base_multiplier": 10000
+      },
+      "17": {
+       "_base_multiplier": 10000
+      },
+      "18": {
+       "_base_multiplier": 10000
+      },
+      "19": {
+       "_base_multiplier": 10000
+      },
+      "20": {
+       "_base_multiplier": 10000
+      },
+      "21": {
+       "_base_multiplier": 10000
+      },
+      "22": {
+       "_base_multiplier": 10000
+      },
+      "23": {
+       "_base_multiplier": 10000
+      },
+      "24": {
+       "_base_multiplier": 10000
+      },
+      "25": {
+       "_base_multiplier": 10000
+      },
+      "26": {
+       "_base_multiplier": 10000
+      },
+      "27": {
+       "_base_multiplier": 10000
+      },
+      "28": {
+       "_base_multiplier": 10000
+      },
+      "29": {
+       "_base_multiplier": 10000
+      },
+      "30": {
+       "_base_multiplier": 10000
+      },
+      "31": {
+       "_base_multiplier": 10000
+      },
+      "32": {
+       "_base_multiplier": 10000
+      },
+      "33": {
+       "_base_multiplier": 10000
+      },
+      "34": {
+       "_base_multiplier": 10000
+      },
+      "35": {
+       "_base_multiplier": 10000
+      },
+      "36": {
+       "_base_multiplier": 10000
+      },
+      "37": {
+       "_base_multiplier": 10000
+      },
+      "38": {
+       "_base_multiplier": 10000
+      },
+      "39": {
+       "_base_multiplier": 10000
+      },
+      "40": {
+       "_base_multiplier": 10000
+      }
+     },
+     "label": "Tempest of the Snowy Peaks",
+     "label_es": "Tempestad de las cimas heladas",
+     "label_pt": "Tempestade dos Picos Nevados",
+     "label_fr": "Tempest of the Snowy Peaks",
+     "label_de": "Sturm der Schneebedeckten Gipfel",
+     "label_ru": "Буря снежных вершин",
+     "label_ja": "雪の山脈のテンペスト",
+     "label_ko": "눈 덮인 봉우리의 폭풍",
+     "label_th": "พายุแห่งยอดเขาหิมะ",
+     "label_zh": "雪峰狂嵐",
+     "label_tr": "Karlı Zirvelerin Fırtınası",
+     "types": [
+      "Attack",
+      "Area",
+      "Duration",
+      "ToggleSpawnedObjectTargetable_DefaultOn",
+      "Cooldown",
+      "TriggersOtherSkill",
+      "Cold",
+      "ObjectDurability"
+     ],
+     "cast_time_ms": 1000,
+     "csd": "data/statdescriptions/specific_skill_stat_descriptions/tempest_of_the_mutewind.csd"
+    }
+   },
    "hit": {
     "label": "Ice Burst",
     "label_es": "Estallido helado",
@@ -6010,6 +6162,156 @@
     "cannot_damage_bell_or_anvil"
    ],
    "parts": {
+    "RedbladeForgeImpactExplosionPlayer": {
+     "constant": {
+      "active_skill_base_area_of_effect_radius": 30
+     },
+     "levels": {
+      "1": {
+       "_base_multiplier": 10000
+      },
+      "2": {
+       "_base_multiplier": 10000
+      },
+      "3": {
+       "_base_multiplier": 10000
+      },
+      "4": {
+       "_base_multiplier": 10000
+      },
+      "5": {
+       "_base_multiplier": 10000
+      },
+      "6": {
+       "_base_multiplier": 10000
+      },
+      "7": {
+       "_base_multiplier": 10000
+      },
+      "8": {
+       "_base_multiplier": 10000
+      },
+      "9": {
+       "_base_multiplier": 10000
+      },
+      "10": {
+       "_base_multiplier": 10000
+      },
+      "11": {
+       "_base_multiplier": 10000
+      },
+      "12": {
+       "_base_multiplier": 10000
+      },
+      "13": {
+       "_base_multiplier": 10000
+      },
+      "14": {
+       "_base_multiplier": 10000
+      },
+      "15": {
+       "_base_multiplier": 10000
+      },
+      "16": {
+       "_base_multiplier": 10000
+      },
+      "17": {
+       "_base_multiplier": 10000
+      },
+      "18": {
+       "_base_multiplier": 10000
+      },
+      "19": {
+       "_base_multiplier": 10000
+      },
+      "20": {
+       "_base_multiplier": 10000
+      },
+      "21": {
+       "_base_multiplier": 10000
+      },
+      "22": {
+       "_base_multiplier": 10000
+      },
+      "23": {
+       "_base_multiplier": 10000
+      },
+      "24": {
+       "_base_multiplier": 10000
+      },
+      "25": {
+       "_base_multiplier": 10000
+      },
+      "26": {
+       "_base_multiplier": 10000
+      },
+      "27": {
+       "_base_multiplier": 10000
+      },
+      "28": {
+       "_base_multiplier": 10000
+      },
+      "29": {
+       "_base_multiplier": 10000
+      },
+      "30": {
+       "_base_multiplier": 10000
+      },
+      "31": {
+       "_base_multiplier": 10000
+      },
+      "32": {
+       "_base_multiplier": 10000
+      },
+      "33": {
+       "_base_multiplier": 10000
+      },
+      "34": {
+       "_base_multiplier": 10000
+      },
+      "35": {
+       "_base_multiplier": 10000
+      },
+      "36": {
+       "_base_multiplier": 10000
+      },
+      "37": {
+       "_base_multiplier": 10000
+      },
+      "38": {
+       "_base_multiplier": 10000
+      },
+      "39": {
+       "_base_multiplier": 10000
+      },
+      "40": {
+       "_base_multiplier": 10000
+      }
+     },
+     "label": "Forge of the Molten One",
+     "label_es": "Forja del Fundido",
+     "label_pt": "Forja do Derretido",
+     "label_fr": "Forge du Grand fondu",
+     "label_de": "Schmiede des Geschmolzenen",
+     "label_ru": "Кузня Расплавленного",
+     "label_ja": "フォージオブモルテンワン",
+     "label_ko": "녹아내린 신의 용광로",
+     "label_th": "เตาของเทพผู้หลอมละลาย",
+     "label_zh": "熔主鍛爐",
+     "label_tr": "Erimiş Olan'ın Demirhanesi",
+     "types": [
+      "Attack",
+      "Area",
+      "Duration",
+      "ToggleSpawnedObjectTargetable_DefaultOn",
+      "Cooldown",
+      "TriggersOtherSkill",
+      "Fire",
+      "ObjectDurability"
+     ],
+     "cast_time_ms": 1000,
+     "csd": "data/statdescriptions/specific_skill_stat_descriptions/forge_of_the_redblade.csd"
+    },
     "RedbladeForgeEruptionPlayer": {
      "constant": {
       "active_skill_base_area_of_effect_radius": 32,

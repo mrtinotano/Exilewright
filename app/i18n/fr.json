@@ -1081,5 +1081,6 @@
  "Planning mode · Esc: leave": "Mode planification · Esc : quitter",
  "Fan-made, not affiliated with or endorsed by Grinding Gear Games. Path of Exile, its data and images are © Grinding Gear Games.": "Projet de fan, sans lien avec Grinding Gear Games et non approuvé par celle-ci. Path of Exile, ses données et ses images sont © Grinding Gear Games.",
  "Squire": "Écuyer",
- "Your Squire's gear (Summon Squire). Weapon: any non-Talisman melee martial weapon.": "L'équipement de votre Écuyer (Summon Squire). Arme : n'importe quelle Arme martiale de Mêlée sauf Talisman."
+ "Your Squire's gear (Summon Squire). Weapon: any non-Talisman melee martial weapon.": "L'équipement de votre Écuyer (Summon Squire). Arme : n'importe quelle Arme martiale de Mêlée sauf Talisman.",
+ "Cannot Attack with thrown weapon until recalled": "Impossible d'attaquer avec l'arme lancée tant qu'elle n'a pas été rappelée"
 }

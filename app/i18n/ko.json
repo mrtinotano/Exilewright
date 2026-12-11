@@ -1081,5 +1081,6 @@
  "Planning mode · Esc: leave": "계획 모드 · Esc: 나가기",
  "Fan-made, not affiliated with or endorsed by Grinding Gear Games. Path of Exile, its data and images are © Grinding Gear Games.": "팬이 만든 도구이며 Grinding Gear Games와 제휴하거나 승인받지 않았습니다. Path of Exile와 그 데이터 및 이미지의 저작권은 © Grinding Gear Games에 있습니다.",
  "Squire": "종자",
- "Your Squire's gear (Summon Squire). Weapon: any non-Talisman melee martial weapon.": "종자의 장비 (종자 소환). 무기: 아무 비-부적 근접 무도 무기."
+ "Your Squire's gear (Summon Squire). Weapon: any non-Talisman melee martial weapon.": "종자의 장비 (종자 소환). 무기: 아무 비-부적 근접 무도 무기.",
+ "Cannot Attack with thrown weapon until recalled": "소환할 때까지 투척 무기록 공격 불가"
 }

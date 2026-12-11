@@ -536,9 +536,12 @@ for g in sorted(reversed(gems), key=lambda g: g['source'] == 'gem_cutting'):
     effects = [e] + [ge_tab[x] for x in fx['AdditionalGrantedEffects'][:1] if idle(e['StatSet'])
                      or is_totem(implicit_of(e)) and 'skill_used_by_totem' in implicit_of(ge_tab[x]) and not ge_tab[x]['Id'].startswith('Support')]
     # ...unless the skill sets that part off by itself (Ancestral Cry's shockwave): then the cry's own cast time, cost and area stay on top
-    if 'display_statset_hide_usage_stats' in implicit_of(effects[-1]):
+    rev = 'display_statset_hide_usage_stats' in implicit_of(effects[-1])
+    if rev:
         effects.reverse()
-    sets = [i for x in effects for i in [x['StatSet']] + ([j for j in x['AdditionalStatSets'] if not idle(j)][:1] if idle(x['StatSet']) else [])]
+    # an idle set's first damaging one laid over it (Rolling Slam), unless the gem's damage is the skill it sets off: then
+    # that set is a part of its own (Tempest of the Snowy Peaks: its weapon's impact apart from its Ice Bursts)
+    sets = [i for x in effects for i in [x['StatSet']] + ([j for j in x['AdditionalStatSets'] if not idle(j)][:1] if idle(x['StatSet']) and not rev else [])]
     implicit = {sid(a) for i in sets for a in ss_tab[i]['ImplicitStats']}
     const, levels = stat_levels(effects, sets)
     # ...the idle set's own radius, which the damaging one's covers: where the skill places what it makes (Conductive Runes' cone)
@@ -588,8 +591,11 @@ for g in sorted(reversed(gems), key=lambda g: g['source'] == 'gem_cutting'):
             base = dict(zip(map(sid, m['ConstantStats']), m['ConstantStatsValues']))
             c.update({k: v + base[k] for k, v in c.items() if k in base and k not in skip})
         return c
-    parts = {ss_tab[i]['Id']: {'constant': over(i, c), 'levels': lv, **tab(i)} for i in more_sets for c, lv in [stat_levels([] if ge_of[i] in effects else [ge_of[i]], [i])]
-             if any('_base_multiplier' in x or 'wild_beast_damage_+%_final' in x or any(k.startswith(('spell_minimum_base_', 'flame_wall_minimum_added_')) or k.startswith('secondary_minimum_base_') and ge_of[i] not in effects or k.endswith('_damage_to_deal_per_minute') for k in x) for x in [c, *lv.values()])}   # an attack's multiplier or a spell's own damage (Volcano's projectiles); Savage Fury's frenzy; a skill it sets off (Infernal Cry's Combust); what Flame Wall adds to the projectiles through it
+    # ...and the damaging set of an idle skill, its BaseMultiplier 0 being 100% of the weapon (Tempest of the Snowy
+    # Peaks' impact)
+    hits_alone = lambda i: rev and not idle(i) and i in ge_of[i]['AdditionalStatSets'] and idle(ge_of[i]['StatSet'])
+    parts = {ss_tab[i]['Id']: {'constant': over(i, c), 'levels': {l: {'_base_multiplier': 10000, **x} for l, x in lv.items()} if hits_alone(i) else lv, **tab(i)} for i in more_sets for c, lv in [stat_levels([] if ge_of[i] in effects else [ge_of[i]], [i])]
+             if hits_alone(i) or any('_base_multiplier' in x or 'wild_beast_damage_+%_final' in x or any(k.startswith(('spell_minimum_base_', 'flame_wall_minimum_added_')) or k.startswith('secondary_minimum_base_') and ge_of[i] not in effects or k.endswith('_damage_to_deal_per_minute') for k in x) for x in [c, *lv.values()])}   # an attack's multiplier or a spell's own damage (Volcano's projectiles); Savage Fury's frenzy; a skill it sets off (Infernal Cry's Combust); what Flame Wall adds to the projectiles through it
     # the rules of its other stat sets without damage of their own, for its hit (Supercharged Slam's Aftershocks); a set
     # with its own damage keeps its own (Toxic Growth's burst poisons, its Pustules' impact does not)
     part, part_levels = {}, {}
