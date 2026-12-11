@@ -81,7 +81,7 @@ const NAMED = {
   'Spiral Volley': { aoe: false, explodes: false },   // its radius is where its arrows seek their targets (scene.js svVolley)
   'Permafrost Bolts': { aoe: false, explodes: false },   // its area is the cone behind its final target (scene.js incCone)
   'Frostbolt': { aoe: false, explodes: false },   // it pierces; its explosion is its part's, at the end of its flight (scene.js)
-  "Kelari's Judgment": { stages: true, ownStages: true },   // channelled to its stages, released to slam (scene.js kjHold)
+  "Kelari's Judgement": { stages: true, ownStages: true },   // channelled to its stages, released to slam (scene.js kjHold)
   'Frost Darts': { aoe: false },   // its darts hit one enemy; its areas are its parts' (the explosion, the ice chunks: scene.js darts)
   'Poisonburst Arrow': { aoe: false },   // its arrow hits one enemy; its area is its burst of poison (scene.js pbaBurst)
   'Powered by Verisium': { kind: 'verisium', aoe: false },   // on you: its Verisium Infusions (scene.js K.verisium)

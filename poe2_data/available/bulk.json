@@ -702,6 +702,45 @@
   "name_zh": "原初核心"
  },
  {
+  "id": "seviras-first-signet",
+  "name": "Sevira's First Signet",
+  "name_es": "Primer sello de Sevira",
+  "name_pt": "Primeiro Sinete de Sevira",
+  "name_fr": "Première chevalière de Sévira",
+  "name_de": "Seviras erstes Siegel",
+  "name_ru": "Первая печатка Севиры",
+  "name_ja": "セヴィラの第一の印章",
+  "name_ko": "세비라의 첫 번째 인장",
+  "name_th": "แหวนตราเซวิร่าวงแรก",
+  "name_zh": "瑟薇拉的第一圖印"
+ },
+ {
+  "id": "seviras-second-signet",
+  "name": "Sevira's Second Signet",
+  "name_es": "Segundo sello de Sevira",
+  "name_pt": "Segundo Sinete de Sevira",
+  "name_fr": "Deuxième chevalière de Sévira",
+  "name_de": "Seviras zweites Siegel",
+  "name_ru": "Вторая печатка Севиры",
+  "name_ja": "セヴィラの第二の印章",
+  "name_ko": "세비라의 두 번째 인장",
+  "name_th": "แหวนตราเซวิร่าวงที่สอง",
+  "name_zh": "瑟薇拉的第二圖印"
+ },
+ {
+  "id": "seviras-third-signet",
+  "name": "Sevira's Third Signet",
+  "name_es": "Tercer sello de Sevira",
+  "name_pt": "Terceiro Sinete de Sevira",
+  "name_fr": "Troisième chevalière de Sévira",
+  "name_de": "Seviras drittes Siegel",
+  "name_ru": "Третья печатка Севиры",
+  "name_ja": "セヴィラの第三の印章",
+  "name_ko": "세비라의 세 번째 인장",
+  "name_th": "แหวนตราเซวิร่าวงที่สาม",
+  "name_zh": "瑟薇拉的第三圖印"
+ },
+ {
   "id": "twilight-reliquary-key",
   "name": "Twilight Reliquary Key",
   "name_es": "Llave del Relicario del crepúsculo",
@@ -871,6 +910,240 @@
   "name_zh": "阿茲莫里的寶庫鑰匙"
  },
  {
+  "id": "crimson-iron",
+  "name": "Crimson Iron",
+  "name_es": "Hierro carmesí",
+  "name_pt": "Ferro Carmesim",
+  "name_fr": "Fer cramoisi",
+  "name_de": "Bluteisen",
+  "name_ru": "Алое железо",
+  "name_ja": "クリムゾンアイアン",
+  "name_ko": "진홍철",
+  "name_th": "เหล็กเลือดนก",
+  "name_zh": "腥紅鐵錠"
+ },
+ {
+  "id": "sanguine-iron",
+  "name": "Sanguine Iron",
+  "name_es": "Hierro sanguino",
+  "name_pt": "Ferro Sanguíneo",
+  "name_fr": "Fer sanguin",
+  "name_de": "Blutüberzogenes Eisen",
+  "name_ru": "Багровое железо",
+  "name_ja": "サングインアイアン",
+  "name_ko": "핏빛철",
+  "name_th": "เหล็กสีเลือด",
+  "name_zh": "緋紅鐵錠"
+ },
+ {
+  "id": "sovereign-iron",
+  "name": "Sovereign Iron",
+  "name_es": "Hierro soberano",
+  "name_pt": "Ferro Soberano",
+  "name_fr": "Fer souverain",
+  "name_de": "Reines Eisen",
+  "name_ru": "Царское железо",
+  "name_ja": "ソヴリンアイアン",
+  "name_ko": "군왕철",
+  "name_th": "เหล็กประมุข",
+  "name_zh": "君王鐵錠"
+ },
+ {
+  "id": "crimson-copper",
+  "name": "Crimson Copper",
+  "name_es": "Cobre carmesí",
+  "name_pt": "Cobre Carmesim",
+  "name_fr": "Cuivre cramoisi",
+  "name_de": "Blutkupfer",
+  "name_ru": "Алая медь",
+  "name_ja": "クリムゾンカッパー",
+  "name_ko": "진홍 구리",
+  "name_th": "ทองแดงเลือดนก",
+  "name_zh": "腥紅銅錠"
+ },
+ {
+  "id": "scarlet-hide",
+  "name": "Scarlet Hide",
+  "name_es": "Piel escarlata",
+  "name_pt": "Couro Escarlate",
+  "name_fr": "Peau écarlate",
+  "name_de": "Blutiges Leder",
+  "name_ru": "Червлёная шкура",
+  "name_ja": "緋色の皮",
+  "name_ko": "다홍색 가죽",
+  "name_th": "หนังแดงสด",
+  "name_zh": "鮮紅皮革"
+ },
+ {
+  "id": "incurable-hide",
+  "name": "Incurable Hide",
+  "name_es": "Piel incurable",
+  "name_pt": "Couro Incurável",
+  "name_fr": "Peau incurable",
+  "name_de": "Abgewetztes Leder",
+  "name_ru": "Неизлечимая шкура",
+  "name_ja": "不治の皮",
+  "name_ko": "보존 불가능한 가죽",
+  "name_th": "หนังที่ไม่อาจฟอก",
+  "name_zh": "無救皮革"
+ },
+ {
+  "id": "undying-hide",
+  "name": "Undying Hide",
+  "name_es": "Piel imperecedera",
+  "name_pt": "Couro Eterno",
+  "name_fr": "Peau immortelle",
+  "name_de": "Unverwüstliches Leder",
+  "name_ru": "Бессмертная шкура",
+  "name_ja": "不死の皮",
+  "name_ko": "죽지 않는 가죽",
+  "name_th": "หนังไร้มรณา",
+  "name_zh": "不死皮革"
+ },
+ {
+  "id": "crimson-leather",
+  "name": "Crimson Leather",
+  "name_es": "Cuero carmesí",
+  "name_pt": "Couro Carmesim",
+  "name_fr": "Cuir cramoisi",
+  "name_de": "Blutleder",
+  "name_ru": "Алая кожа",
+  "name_ja": "深紅の皮",
+  "name_ko": "진홍 가죽",
+  "name_th": "หนังเลือดนก",
+  "name_zh": "腥紅皮革"
+ },
+ {
+  "id": "vermilion-gold",
+  "name": "Vermilion Gold",
+  "name_es": "Oro bermellón",
+  "name_pt": "Ouro Cinábrio",
+  "name_fr": "Or vermillon",
+  "name_de": "Zinnobergold",
+  "name_ru": "Киноварное золото",
+  "name_ja": "朱色の皮",
+  "name_ko": "주홍빛 골드",
+  "name_th": "ทองแดงชาด",
+  "name_zh": "朱紅金錠"
+ },
+ {
+  "id": "auric-gold",
+  "name": "Auric Gold",
+  "name_es": "Oro áurico",
+  "name_pt": "Ouro Áurico",
+  "name_fr": "Or aurique",
+  "name_de": "Aurisches Gold",
+  "name_ru": "Янтарное золото",
+  "name_ja": "黄金の金",
+  "name_ko": "금빛 골드",
+  "name_th": "ทองออริค",
+  "name_zh": "燦燿金錠"
+ },
+ {
+  "id": "eternal-gold",
+  "name": "Eternal Gold",
+  "name_es": "Oro eterno",
+  "name_pt": "Ouro Eterno",
+  "name_fr": "Or éternel",
+  "name_de": "Ewiges Gold",
+  "name_ru": "Вечное золото",
+  "name_ja": "永遠の金",
+  "name_ko": "영원의 골드",
+  "name_th": "ทองนิรันดร์",
+  "name_zh": "永恆金錠"
+ },
+ {
+  "id": "crimson-silver",
+  "name": "Crimson Silver",
+  "name_es": "Plata carmesí",
+  "name_pt": "Prata Carmesim",
+  "name_fr": "Argent cramoisi",
+  "name_de": "Blutsilber",
+  "name_ru": "Алое серебро",
+  "name_ja": "深紅の銀",
+  "name_ko": "진홍 은",
+  "name_th": "เงินเลือดนก",
+  "name_zh": "腥紅銀錠"
+ },
+ {
+  "id": "raw-bloodstone",
+  "name": "Raw Bloodstone",
+  "name_es": "Piedra de sangre pura",
+  "name_pt": "Heliotrópio Bruto",
+  "name_fr": "Pierre de sang brute",
+  "name_de": "Roher Blutstein",
+  "name_ru": "Необработанный Камень крови",
+  "name_ja": "血石の原石",
+  "name_ko": "미가공 혈석",
+  "name_th": "ศิลาเลือดดิบ",
+  "name_zh": "粗劣血石"
+ },
+ {
+  "id": "bloodvial-of-komaki",
+  "name": "Bloodvial of Komaki",
+  "name_es": "Vial de sangre de Komaki",
+  "name_pt": "Frasco de Sangue de Komaki",
+  "name_fr": "Fiole de sang de Komaki",
+  "name_de": "Blutviole von Komaki",
+  "name_ru": "Сосуд крови Комаки",
+  "name_ja": "コマキの血の小瓶",
+  "name_ko": "코마키의 피 약병",
+  "name_th": "ขวดเลือดโคมากิ",
+  "name_zh": "科馬凱的血瓶"
+ },
+ {
+  "id": "bloodvial-of-eldra",
+  "name": "Bloodvial of Eldra",
+  "name_es": "Vial de sangre de Eldra",
+  "name_pt": "Frasco de Sangue de Eldra",
+  "name_fr": "Fiole de sang d'Eldra",
+  "name_de": "Blutviole von Eldra",
+  "name_ru": "Сосуд крови Эльдры",
+  "name_ja": "エルドラの血の小瓶",
+  "name_ko": "엘드라의 피 약병",
+  "name_th": "ขวดเลือดเอลดรา",
+  "name_zh": "艾爾德拉的血瓶"
+ },
+ {
+  "id": "bloodvial-of-rithva",
+  "name": "Bloodvial of Rithva",
+  "name_es": "Vial de sangre de Rithva",
+  "name_pt": "Frasco de Sangue de Rithva",
+  "name_fr": "Fiole de sang de Rithva",
+  "name_de": "Blutviole von Rithva",
+  "name_ru": "Сосуд крови Ритвы",
+  "name_ja": "リスヴァの血の小瓶",
+  "name_ko": "리트바의 피 약병",
+  "name_th": "ขวดเลือดริธวา",
+  "name_zh": "瑞瑟瓦的血瓶"
+ },
+ {
+  "id": "bloodvial-of-sevira",
+  "name": "Bloodvial of Sevira",
+  "name_es": "Vial de sangre de Sevira",
+  "name_pt": "Frasco de Sangue de Sevira",
+  "name_fr": "Fiole de sang de Sévira",
+  "name_de": "Blutviole von Sevira",
+  "name_ru": "Сосуд крови Севиры",
+  "name_ja": "セヴィラの血の小瓶",
+  "name_ko": "세비라의 피 약병",
+  "name_th": "ขวดเลือดเซวิร่า",
+  "name_zh": "瑟薇拉的血瓶"
+ },
+ {
+  "id": "bloodstone-of-sevira",
+  "name": "Bloodstone of Sevira",
+  "name_es": "Piedra de sangre de Sevira",
+  "name_pt": "Heliotrópio de Sevira",
+  "name_fr": "Pierre de sang de Sévira",
+  "name_de": "Blutstein von Sevira",
+  "name_ru": "Камень крови Севиры",
+  "name_ja": "セヴィラの血石",
+  "name_ko": "세비라의 혈석",
+  "name_th": "ศิลาเลือดแห่งเซวิร่า",
+  "name_zh": "瑟薇拉的血石"
+ },
+ {
   "id": "verisium",
   "name": "Verisium",
   "name_es": "Verisium",
@@ -895,45 +1168,6 @@
   "name_ko": "특출난 베리시움",
   "name_th": "เวรีเซียมเลอเลิศ",
   "name_zh": "卓越維里西姆"
- },
- {
-  "id": "mutated-verisium",
-  "name": "Mutated Verisium",
-  "name_es": "Verisium mutado",
-  "name_pt": "Verísio Deformado",
-  "name_fr": "Vérisium altéré",
-  "name_de": "Mutiertes Verisium",
-  "name_ru": "Мутировавший веризий",
-  "name_ja": "変異したヴェリシウム",
-  "name_ko": "변종 베리시움",
-  "name_th": "เวรีเซียมกลายพันธุ์",
-  "name_zh": "突變維里西姆"
- },
- {
-  "id": "corrupted-verisium",
-  "name": "Corrupted Verisium",
-  "name_es": "Verisium corrupto",
-  "name_pt": "Verísio Corrompido",
-  "name_fr": "Vérisium corrompu",
-  "name_de": "Verderbtes Verisium",
-  "name_ru": "Осквернённый веризий",
-  "name_ja": "コラプト化したヴェリシウム",
-  "name_ko": "타락한 베리시움",
-  "name_th": "เวรีเซียมอาบมลทิน",
-  "name_zh": "汙染維里西姆"
- },
- {
-  "id": "founders-verisium",
-  "name": "Founders Verisium",
-  "name_es": "Verisium del fundador",
-  "name_pt": "Verísio dos Fundadores",
-  "name_fr": "Vérisium des fondateurs",
-  "name_de": "Verisium der Gründer",
-  "name_ru": "Первоначальный веризий",
-  "name_ja": "創設者のヴェリシウム",
-  "name_ko": "시조의 베리시움",
-  "name_th": "เวรีเซียมผู้ก่อตั้ง",
-  "name_zh": "始創維里西姆"
  },
  {
   "id": "medveds-crest-of-the-circle",
@@ -2316,7 +2550,7 @@
  {
   "id": "the-greatwolfs-rune-of-claws",
   "name": "The Greatwolf's Rune of Claws",
-  "name_es": "Runa de garras del Gran lobo",
+  "name_es": "Runa de garras del Gran Lobo",
   "name_pt": "Runa das Garras do Grande Lobo",
   "name_fr": "Rune des Griffes du Grand loup",
   "name_de": "Großwolfs Rune der Klauen",
@@ -2329,7 +2563,7 @@
  {
   "id": "the-greatwolfs-rune-of-willpower",
   "name": "The Greatwolf's Rune of Willpower",
-  "name_es": "Runa de voluntad del Gran lobo",
+  "name_es": "Runa de voluntad del Gran Lobo",
   "name_pt": "Runa da Determinação do Grande Lobo",
   "name_fr": "Rune de la Volonté du Grand loup",
   "name_de": "Großwolfs Rune der Willenskraft",
@@ -2349,7 +2583,7 @@
   "name_ru": "Руна живучести",
   "name_ja": "生命力のルーン",
   "name_ko": "활력의 룬",
-  "name_th": "อักขระกำลังวังชา",
+  "name_th": "อักขระแห่งกำลังวังชา",
   "name_zh": "崇敬活力符文"
  },
  {
@@ -2362,21 +2596,21 @@
   "name_ru": "Руна охоты",
   "name_ja": "狩猟のルーン",
   "name_ko": "사냥의 룬",
-  "name_th": "อักขระออกล่า",
+  "name_th": "อักขระแห่งการออกล่า",
   "name_zh": "崇敬狩獵符文"
  },
  {
   "id": "rune-of-acrobatics",
-  "name": "Rune of Acrobatics",
-  "name_es": "Runa de acrobacia",
-  "name_pt": "Runa das Acrobacias",
-  "name_fr": "Rune des Acrobaties",
-  "name_de": "Rune der Akrobatik",
-  "name_ru": "Руна акробатики",
-  "name_ja": "軽業のルーン",
-  "name_ko": "곡예의 룬",
-  "name_th": "อักขระกายกรรม",
-  "name_zh": "崇敬巧技符文"
+  "name": "Rune of Liberation",
+  "name_es": "Runa de liberación",
+  "name_pt": "Runa da Libertação",
+  "name_fr": "Rune de la Libération",
+  "name_de": "Rune der Befreiung",
+  "name_ru": "Руна освобождения",
+  "name_ja": "解放のルーン",
+  "name_ko": "해방의 룬",
+  "name_th": "อักขระแห่งการปลดแอก",
+  "name_zh": "崇敬解放符文"
  },
  {
   "id": "rune-of-culmination",
@@ -2388,7 +2622,7 @@
   "name_ru": "Руна кульминации",
   "name_ja": "集大成のルーン",
   "name_ko": "고조의 룬",
-  "name_th": "อักขระบันดาล",
+  "name_th": "อักขระแห่งจุดสูงสุด",
   "name_zh": "崇敬終點符文"
  },
  {
@@ -2401,7 +2635,7 @@
   "name_ru": "Руна славы",
   "name_ja": "名声のルーン",
   "name_ko": "명성의 룬",
-  "name_th": "อักขระเลื่องลือ",
+  "name_th": "อักขระแห่งการเลื่องลือ",
   "name_zh": "崇敬聲望符文"
  },
  {
@@ -2414,7 +2648,7 @@
   "name_ru": "Руна накопления",
   "name_ja": "蓄積のルーン",
   "name_ko": "축적의 룬",
-  "name_th": "อักขระสะสม",
+  "name_th": "อักขระแห่งการสะสม",
   "name_zh": "崇敬積累符文"
  },
  {
@@ -2427,7 +2661,7 @@
   "name_ru": "Руна основ",
   "name_ja": "基礎のルーン",
   "name_ko": "기초의 룬",
-  "name_th": "อักขระรากฐาน",
+  "name_th": "อักขระแห่งรากฐาน",
   "name_zh": "崇敬基準符文"
  },
  {
@@ -2440,7 +2674,7 @@
   "name_ru": "Руна призмы",
   "name_ja": "プリズムのルーン",
   "name_ko": "분광기의 룬",
-  "name_th": "อักขระปริซึม",
+  "name_th": "อักขระแห่งปริซึม",
   "name_zh": "崇敬稜鏡符文"
  },
  {
@@ -2453,7 +2687,7 @@
   "name_ru": "Руна цветения",
   "name_ja": "開花のルーン",
   "name_ko": "만개의 룬",
-  "name_th": "อักขระผลิบาน",
+  "name_th": "อักขระแห่งการผลิบาน",
   "name_zh": "崇敬精通符文"
  },
  {
@@ -2466,7 +2700,7 @@
   "name_ru": "Руна постоянства",
   "name_ja": "一貫性のルーン",
   "name_ko": "일관성의 룬",
-  "name_th": "อักขระคงเส้นคงวา",
+  "name_th": "อักขระแห่งความคงเส้นคงวา",
   "name_zh": "崇敬連貫符文"
  },
  {
@@ -2479,7 +2713,7 @@
   "name_ru": "Руна охвата",
   "name_ja": "射程のルーン",
   "name_ko": "범위의 룬",
-  "name_th": "อักขระเงื้อมมือ",
+  "name_th": "อักขระแห่งเงื้อมมือ",
   "name_zh": "崇敬觸及符文"
  },
  {
@@ -2492,7 +2726,7 @@
   "name_ru": "Руна живого пламени",
   "name_ja": "生命の炎のルーン",
   "name_ko": "활력 불길의 룬",
-  "name_th": "อักขระเพลิงชีวิต",
+  "name_th": "อักขระแห่งเพลิงชีวิต",
   "name_zh": "崇敬生命火焰符文"
  },
  {
@@ -2505,8 +2739,47 @@
   "name_ru": "Руна противоборства",
   "name_ja": "対峙のルーン",
   "name_ko": "대적의 룬",
-  "name_th": "อักขระเผชิญหน้า",
+  "name_th": "อักขระแห่งการเผชิญหน้า",
   "name_zh": "崇敬對峙符文"
+ },
+ {
+  "id": "ancient-rune-of-extraction",
+  "name": "Ancient Rune of Extraction",
+  "name_es": "Runa antigua de extracción",
+  "name_pt": "Runa da Extração Antiga",
+  "name_fr": "Ancient Rune of Extraction",
+  "name_de": "Uralte Rune der Extraktion",
+  "name_ru": "Древняя руна извлечения",
+  "name_ja": "抽出の古代ルーン",
+  "name_ko": "추출의 고대 룬",
+  "name_th": "อักขระโบราณแห่งการสกัด",
+  "name_zh": "遠古榨取符文"
+ },
+ {
+  "id": "ancient-rune-of-blades",
+  "name": "Ancient Rune of Blades",
+  "name_es": "Runa antigua de cuchillas",
+  "name_pt": "Runa de Lâminas Antiga",
+  "name_fr": "Ancient Rune of Blades",
+  "name_de": "Uralte Rune der Klingen",
+  "name_ru": "Древняя руна клинков",
+  "name_ja": "刃の古代ルーン",
+  "name_ko": "칼날의 고대 룬",
+  "name_th": "อักขระโบราณแห่งคมดาบ",
+  "name_zh": "遠古刀刃符文"
+ },
+ {
+  "id": "ancient-rune-of-mechanism",
+  "name": "Ancient Rune of Mechanism",
+  "name_es": "Runa antigua de mecanismo",
+  "name_pt": "Runa do Mecanismo Antiga",
+  "name_fr": "Ancient Rune of Mechanism",
+  "name_de": "Uralte Rune der Mechanismen",
+  "name_ru": "Древняя руна механизма",
+  "name_ja": "機構の古代ルーン",
+  "name_ko": "기계 장치의 고대 룬",
+  "name_th": "อักขระโบราณแห่งกลไก",
+  "name_zh": "遠古機關符文"
  },
  {
   "id": "masterwork-rune",
@@ -2713,7 +2986,7 @@
   "name_ru": "Барьерная руна укрепления",
   "name_ja": "補強のワードルーン",
   "name_ko": "보강의 수호하는 룬",
-  "name_th": "อักขระปัดเป่า กำลังเสริม",
+  "name_th": "อักขระปัดเป่าแห่งกำลังเสริม",
   "name_zh": "增援保護符文"
  },
  {
@@ -2726,7 +2999,7 @@
   "name_ru": "Барьерная руна защиты",
   "name_ja": "保護のワードルーン",
   "name_ko": "보호의 수호하는 룬",
-  "name_th": "อักขระปัดเป่า คุ้มครอง",
+  "name_th": "อักขระปัดเป่าแห่งการคุ้มครอง",
   "name_zh": "護佑保護符文"
  },
  {
@@ -2739,7 +3012,7 @@
   "name_ru": "Барьерная руна расщепления",
   "name_ja": "分解のワードルーン",
   "name_ko": "분해의 수호하는 룬",
-  "name_th": "อักขระปัดเป่า แหลกสลาย",
+  "name_th": "อักขระปัดเป่าแห่งการแหลกสลาย",
   "name_zh": "崩解保護符文"
  },
  {
@@ -2752,7 +3025,7 @@
   "name_ru": "Барьерная руна отчаяния",
   "name_ja": "窮地のワードルーン",
   "name_ko": "필사의 수호하는 룬",
-  "name_th": "อักขระปัดเป่า จนตรอก",
+  "name_th": "อักขระปัดเป่าแห่งความจนตรอก",
   "name_zh": "絕望保護符文"
  },
  {
@@ -2765,7 +3038,7 @@
   "name_ru": "Барьерная руна симбиоза",
   "name_ja": "共生のワードルーン",
   "name_ko": "공생의 수호하는 룬",
-  "name_th": "อักขระปัดเป่า พึ่งพา",
+  "name_th": "อักขระปัดเป่าแห่งการพึ่งพา",
   "name_zh": "共生保護符文"
  },
  {
@@ -2778,7 +3051,7 @@
   "name_ru": "Барьерная руна храбрости",
   "name_ja": "勇気のワードルーン",
   "name_ko": "용기의 수호하는 룬",
-  "name_th": "อักขระปัดเป่า กล้าหาญ",
+  "name_th": "อักขระปัดเป่าแห่งความกล้าหาญ",
   "name_zh": "勇氣保護符文"
  },
  {
@@ -2791,7 +3064,7 @@
   "name_ru": "Барьерная руна устойчивости",
   "name_ja": "安定のワードルーン",
   "name_ko": "안정성의 수호하는 룬",
-  "name_th": "อักขระปัดเป่า เสถียร",
+  "name_th": "อักขระปัดเป่าแห่งความเสถียร",
   "name_zh": "穩定保護符文"
  },
  {
@@ -2804,7 +3077,7 @@
   "name_ru": "Барьерная руна скольжения",
   "name_ja": "浅い傷のワードルーン",
   "name_ko": "튕김의 수호하는 룬",
-  "name_th": "อักขระปัดเป่า แฉลบ",
+  "name_th": "อักขระปัดเป่าแห่งการแฉลบ",
   "name_zh": "斜擦保護符文"
  },
  {
@@ -2817,7 +3090,7 @@
   "name_ru": "Барьерная руна сердца",
   "name_ja": "心臓のワードルーン",
   "name_ko": "심장의 수호하는 룬",
-  "name_th": "อักขระปัดเป่า หัวใจ",
+  "name_th": "อักขระปัดเป่าแห่งหัวใจ",
   "name_zh": "心源保護符文"
  },
  {
@@ -2830,7 +3103,7 @@
   "name_ru": "Барьерная руна пропитания",
   "name_ja": "滋養のワードルーン",
   "name_ko": "자양분의 수호하는 룬",
-  "name_th": "อักขระปัดเป่า บำรุง",
+  "name_th": "อักขระปัดเป่าแห่งการบำรุง",
   "name_zh": "滋養保護符文"
  },
  {
@@ -2843,7 +3116,7 @@
   "name_ru": "Барьерная руна уничтожения",
   "name_ja": "殲滅のワードルーン",
   "name_ko": "전멸의 수호하는 룬",
-  "name_th": "อักขระปัดเป่า ทำลายล้าง",
+  "name_th": "อักขระปัดเป่าแห่งการทำลายล้าง",
   "name_zh": "殲滅保護符文"
  },
  {
@@ -2856,7 +3129,7 @@
   "name_ru": "Барьерная руна панциря",
   "name_ja": "骨組みのワードルーン",
   "name_ko": "골조의 수호하는 룬",
-  "name_th": "อักขระปัดเป่า กระดอง",
+  "name_th": "อักขระปัดเป่าแห่งโครงเกราะ",
   "name_zh": "鎧甲保護符文"
  },
  {
@@ -2869,7 +3142,7 @@
   "name_ru": "Барьерная руна одержимости",
   "name_ja": "執着のワードルーン",
   "name_ko": "집착의 수호하는 룬",
-  "name_th": "อักขระปัดเป่า หมกมุ่น",
+  "name_th": "อักขระปัดเป่าแห่งความหมกมุ่น",
   "name_zh": "執念保護符文"
  },
  {
@@ -2882,7 +3155,7 @@
   "name_ru": "Барьерная руна равноденствия",
   "name_ja": "分点のワードルーン",
   "name_ko": "지점의 수호하는 룬",
-  "name_th": "อักขระปัดเป่า วิษุวัต",
+  "name_th": "อักขระปัดเป่าแห่งวิษุวัต",
   "name_zh": "均衡保護符文"
  },
  {
@@ -2895,7 +3168,7 @@
   "name_ru": "Барьерная руна обломков",
   "name_ja": "回収のワードルーン",
   "name_ko": "분해의 수호하는 룬",
-  "name_th": "อักขระปัดเป่า เก็บกู้",
+  "name_th": "อักขระปัดเป่าแห่งการเก็บกู้",
   "name_zh": "救援保護符文"
  },
  {
@@ -2908,7 +3181,7 @@
   "name_ru": "Барьерная руна телохранителей",
   "name_ja": "護衛のワードルーン",
   "name_ko": "호위병의 수호하는 룬",
-  "name_th": "อักขระปัดเป่า องครักษ์",
+  "name_th": "อักขระปัดเป่าแห่งองครักษ์",
   "name_zh": "護衛保護符文"
  },
  {
@@ -2921,7 +3194,7 @@
   "name_ru": "Барьерная руна опустевания",
   "name_ja": "空洞のワードルーン",
   "name_ko": "공동화의 수호하는 룬",
-  "name_th": "อักขระปัดเป่า ขุดรู",
+  "name_th": "อักขระปัดเป่าแห่งการคว้าน",
   "name_zh": "空蝕保護符文"
  },
  {
@@ -2934,7 +3207,7 @@
   "name_ru": "Древняя руна осколков",
   "name_ja": "破片の古代ルーン",
   "name_ko": "파편의 고대 룬",
-  "name_th": "อักขระโบราณ สะเก็ด",
+  "name_th": "อักขระโบราณแห่งสะเก็ด",
   "name_zh": "遠古分裂符文"
  },
  {
@@ -2947,7 +3220,7 @@
   "name_ru": "Древняя руна поединка",
   "name_ja": "決闘の古代ルーン",
   "name_ko": "결투의 고대 룬",
-  "name_th": "อักขระโบราณ ดวล",
+  "name_th": "อักขระโบราณแห่งการประลอง",
   "name_zh": "遠古決鬥符文"
  },
  {
@@ -2960,7 +3233,7 @@
   "name_ru": "Древняя руна Титана",
   "name_ja": "タイタンの古代ルーン",
   "name_ko": "거신의 고대 룬",
-  "name_th": "อักขระโบราณ ไททัน",
+  "name_th": "อักขระโบราณแห่งไททัน",
   "name_zh": "遠古泰坦符文"
  },
  {
@@ -2973,7 +3246,7 @@
   "name_ru": "Древняя руна разбивания",
   "name_ja": "破砕の古代ルーン",
   "name_ko": "산산조각의 고대 룬",
-  "name_th": "อักขระโบราณ แตกสลาย",
+  "name_th": "อักขระโบราณแห่งการแตกสลาย",
   "name_zh": "遠古粉碎符文"
  },
  {
@@ -2986,7 +3259,7 @@
   "name_ru": "Древняя руна мастерства",
   "name_ja": "武勇の古代ルーン",
   "name_ko": "기량의 고대 룬",
-  "name_th": "อักขระโบราณ แกร่งกล้า",
+  "name_th": "อักขระโบราณแห่งความแกร่งกล้า",
   "name_zh": "遠古卓越符文"
  },
  {
@@ -2999,7 +3272,7 @@
   "name_ru": "Древняя руна правления",
   "name_ja": "制御の古代ルーン",
   "name_ko": "통제의 고대 룬",
-  "name_th": "อักขระโบราณ ควบคุม",
+  "name_th": "อักขระโบราณแห่งการควบคุม",
   "name_zh": "遠古控制符文"
  },
  {
@@ -3012,7 +3285,7 @@
   "name_ru": "Древняя руна находки",
   "name_ja": "発見の古代ルーン",
   "name_ko": "발견의 고대 룬",
-  "name_th": "อักขระโบราณ ค้นพบ",
+  "name_th": "อักขระโบราณแห่งการค้นพบ",
   "name_zh": "遠古探索符文"
  },
  {
@@ -3025,7 +3298,7 @@
   "name_ru": "Древняя руна тлена",
   "name_ja": "腐敗の古代ルーン",
   "name_ko": "부패의 고대 룬",
-  "name_th": "อักขระโบราณ เสื่อมสลาย",
+  "name_th": "อักขระโบราณแห่งการเสื่อมสลาย",
   "name_zh": "遠古腐朽符文"
  },
  {
@@ -3038,7 +3311,7 @@
   "name_ru": "Древняя руна ведьмовства",
   "name_ja": "妖術の古代ルーン",
   "name_ko": "마술의 고대 룬",
-  "name_th": "อักขระโบราณ ศาสตร์แม่มด",
+  "name_th": "อักขระโบราณแห่งศาสตร์แม่มด",
   "name_zh": "遠古巫術符文"
  },
  {
@@ -3051,7 +3324,7 @@
   "name_ru": "Древняя руна орды",
   "name_ja": "大群の古代ルーン",
   "name_ko": "떼의 고대 룬",
-  "name_th": "อักขระโบราณ ฝูง",
+  "name_th": "อักขระโบราณแห่งฝูง",
   "name_zh": "遠古部族符文"
  },
  {
@@ -3064,7 +3337,7 @@
   "name_ru": "Древняя руна вражды",
   "name_ja": "敵意の古代ルーン",
   "name_ko": "적대감의 고대 룬",
-  "name_th": "อักขระโบราณ ปรปักษ์",
+  "name_th": "อักขระโบราณแห่งความเป็นปรปักษ์",
   "name_zh": "遠古敵意符文"
  },
  {
@@ -3077,7 +3350,7 @@
   "name_ru": "Древняя руна подрыва",
   "name_ja": "起爆の古代ルーン",
   "name_ko": "기폭의 고대 룬",
-  "name_th": "อักขระโบราณ จุดระเบิด",
+  "name_th": "อักขระโบราณแห่งการจุดระเบิด",
   "name_zh": "遠古引爆符文"
  },
  {
@@ -3090,827 +3363,8 @@
   "name_ru": "Древняя руна расплаты",
   "name_ja": "報復の古代ルーン",
   "name_ko": "보복의 고대 룬",
-  "name_th": "อักขระโบราณ โต้กลับ",
+  "name_th": "อักขระโบราณแห่งการโต้กลับ",
   "name_zh": "遠古復仇符文"
- },
- {
-  "id": "legacy-of-bramblejack",
-  "name": "Legacy of Bramblejack",
-  "name_es": "Legado de Zarzacoraza",
-  "name_pt": "Legado de Espinhoral",
-  "name_fr": "Héritage de « Veste de ronces »",
-  "name_de": "Vermächtnis: Dornenpanzer",
-  "name_ru": "Наследие Колючего панциря",
-  "name_ja": "ブランブルジャックの遺産",
-  "name_ko": "가시나무 갑옷의 유산",
-  "name_th": "มรดกแห่ง Bramblejack",
-  "name_zh": "傳承．刺棘寶甲"
- },
- {
-  "id": "legacy-of-blackbraid",
-  "name": "Legacy of Blackbraid",
-  "name_es": "Legado de Trenza negra",
-  "name_pt": "Legado de Trança Negra",
-  "name_fr": "Héritage de « Tressenoire »",
-  "name_de": "Vermächtnis: Schwarzes Geflecht",
-  "name_ru": "Наследие Чёрного плетения",
-  "name_ja": "黒い組紐の遺産",
-  "name_ko": "검은끈의 유산",
-  "name_th": "มรดกแห่ง Blackbraid",
-  "name_zh": "傳承．黑辮"
- },
- {
-  "id": "legacy-of-edyrns-tusks",
-  "name": "Legacy of Edyrn's Tusks",
-  "name_es": "Legado de Colmillos de Edyrn",
-  "name_pt": "Legado de Presas de Edyrn",
-  "name_fr": "Héritage de « Défenses d'Édyrn » ",
-  "name_de": "Vermächtnis: Edyrns Stoßzähne",
-  "name_ru": "Наследие Бивней Эдирна",
-  "name_ja": "エディルンの牙の遺産",
-  "name_ko": "에디른의 엄니의 유산",
-  "name_th": "มรดกแห่ง Edyrn's Tusks",
-  "name_zh": "傳承．埃狄恩的曲牙"
- },
- {
-  "id": "legacy-of-kingsguard",
-  "name": "Legacy of Kingsguard",
-  "name_es": "Legado de Guardia de reyes",
-  "name_pt": "Legado de Regiguarda",
-  "name_fr": "Héritage de « La Bise glaçante »",
-  "name_de": "Vermächtnis: Königswache",
-  "name_ru": "Наследие Хранителя царей",
-  "name_ja": "キングスガードの遺産",
-  "name_ko": "왕의 보호구의 유산",
-  "name_th": "มรดกแห่ง Kingsguard",
-  "name_zh": "傳承．皇家衛甲"
- },
- {
-  "id": "legacy-of-bristleboar",
-  "name": "Legacy of Bristleboar",
-  "name_es": "Legado de Cuero de jabalí",
-  "name_pt": "Legado de Javali de Cerdas",
-  "name_fr": "Héritage de « Soie de sanglier »",
-  "name_de": "Vermächtnis: Borstenschwein",
-  "name_ru": "Наследие Ощетинившегося вепря",
-  "name_ja": "毛深い猪の遺産",
-  "name_ko": "가시털멧돼지의 유산",
-  "name_th": "มรดกแห่ง Bristleboar",
-  "name_zh": "傳承．鬃豬"
- },
- {
-  "id": "legacy-of-foxshade",
-  "name": "Legacy of Foxshade",
-  "name_es": "Legado de Sombra de zorro",
-  "name_pt": "Legado de Sombra da Raposa",
-  "name_fr": "Héritage de « Ombrenard »",
-  "name_de": "Vermächtnis: Fuchsschatten",
-  "name_ru": "Наследие Лисьей тени",
-  "name_ja": "フォックスシェードの遺産",
-  "name_ko": "여우 그림자의 유산",
-  "name_th": "มรดกแห่ง Foxshade",
-  "name_zh": "傳承．狐毛鎧"
- },
- {
-  "id": "legacy-of-ashrend",
-  "name": "Legacy of Ashrend",
-  "name_es": "Legado de Desgarro de cenizas",
-  "name_pt": "Legado de Cinzarrada",
-  "name_fr": "Héritage de « Cendrelambeaux »",
-  "name_de": "Vermächtnis: Aschefetzen",
-  "name_ru": "Наследие Пепла",
-  "name_ja": "アッシュレンドの遺産",
-  "name_ko": "부서진 잿더미의 유산",
-  "name_th": "มรดกแห่ง Ashrend",
-  "name_zh": "傳承．拂燼"
- },
- {
-  "id": "legacy-of-briskwrap",
-  "name": "Legacy of Briskwrap",
-  "name_es": "Legado de Peto brioso",
-  "name_pt": "Legado de Envoltágil",
-  "name_fr": "Héritage de « Vifharnais »",
-  "name_de": "Vermächtnis: Strammriemen",
-  "name_ru": "Наследие Ремней проворства",
-  "name_ja": "ブリスクラップのルーン",
-  "name_ko": "활력의 겉옷의 유산",
-  "name_th": "มรดกแห่ง Briskwrap",
-  "name_zh": "傳承．荒途"
- },
- {
-  "id": "legacy-of-the-unleashed",
-  "name": "Legacy of The Unleashed",
-  "name_es": "Legado de El desatado",
-  "name_pt": "Legado de O Liberto",
-  "name_fr": "Héritage de « Le Déchaîné »",
-  "name_de": "Vermächtnis: Der Entfesselte",
-  "name_ru": "Наследие Высвобожденного",
-  "name_ja": "解き放たれし者の遺産",
-  "name_ko": "해방된 자의 유산",
-  "name_th": "มรดกแห่ง The Unleashed",
-  "name_zh": "傳承．束縛"
- },
- {
-  "id": "legacy-of-horns-of-bynden",
-  "name": "Legacy of Horns of Bynden",
-  "name_es": "Legado de Cuernos de Bynden",
-  "name_pt": "Legado de Chifres de Bynden",
-  "name_fr": "Héritage de « Cornes de Bynden »",
-  "name_de": "Vermächtnis: Hörner von Bynden",
-  "name_ru": "Наследие Рогов Биндена",
-  "name_ja": "ビンデンの角笛の遺産",
-  "name_ko": "빈덴의 뿔의 유산",
-  "name_th": "มรดกแห่ง Horns of Bynden",
-  "name_zh": "傳承．賓登之角"
- },
- {
-  "id": "legacy-of-wings-of-caelyn",
-  "name": "Legacy of Wings of Caelyn",
-  "name_es": "Legado de Alas de Caelyn",
-  "name_pt": "Legado de Asas de Caelyn",
-  "name_fr": "Héritage de « Ailes de Caelyn »",
-  "name_de": "Vermächtnis: Schwingen von Caelyn",
-  "name_ru": "Наследие Крыльев Кейлин",
-  "name_ja": "ケイリンの翼の遺産",
-  "name_ko": "카일린의 날개의 유산",
-  "name_th": "มรดกแห่ง Wings of Caelyn",
-  "name_zh": "傳承．凱林之翼"
- },
- {
-  "id": "legacy-of-ezomyte-peak",
-  "name": "Legacy of Ezomyte Peak",
-  "name_es": "Legado de Cresta ezomita",
-  "name_pt": "Legado de Apogeu Ezomyta",
-  "name_fr": "Héritage de « Pointe ézomyte »",
-  "name_de": "Vermächtnis: Höhepunkt der Ezomyten",
-  "name_ru": "Наследие Триумфа эзомита",
-  "name_ja": "エゾマイトピークの遺産",
-  "name_ko": "에조미어의 면갑의 유산",
-  "name_th": "มรดกแห่ง Ezomyte Peak",
-  "name_zh": "傳承．艾茲麥的榮光"
- },
- {
-  "id": "legacy-of-deidbell",
-  "name": "Legacy of Deidbell",
-  "name_es": "Legado de Campana de Deid",
-  "name_pt": "Legado de Morte Badalante",
-  "name_fr": "Héritage de « Glas du Trépas »",
-  "name_de": "Vermächtnis: Totenglocke",
-  "name_ru": "Наследие Колокола мёртвых",
-  "name_ja": "ディードベルの遺産",
-  "name_ko": "죽음의 종의 유산",
-  "name_th": "มรดกแห่ง Deidbell",
-  "name_zh": "傳承．喪鐘"
- },
- {
-  "id": "legacy-of-elevore",
-  "name": "Legacy of Elevore",
-  "name_es": "Legado de Elevore",
-  "name_pt": "Legado de Elevore",
-  "name_fr": "Héritage de « Élévore »",
-  "name_de": "Vermächtnis: Elevore",
-  "name_ru": "Наследие Поедателя стихий",
-  "name_ja": "エレボアーの遺産",
-  "name_ko": "원소포식의 유산",
-  "name_th": "มรดกแห่ง Elevore",
-  "name_zh": "傳承．愛勒弗"
- },
- {
-  "id": "legacy-of-starkonjas-head",
-  "name": "Legacy of Starkonja's Head",
-  "name_es": "Legado de Cabeza de Starkonja",
-  "name_pt": "Legado de Cabeça de Starkonja",
-  "name_fr": "Héritage de « Tête de Starkonja »",
-  "name_de": "Vermächtnis: Starkonjas Schädel",
-  "name_ru": "Наследие Головы Старконжи",
-  "name_ja": "スターコンジャの頭の遺産",
-  "name_ko": "스타콘자의 머리의 유산",
-  "name_th": "มรดกแห่ง Starkonja's Head",
-  "name_zh": "傳承．斯塔空加之首"
- },
- {
-  "id": "legacy-of-crown-of-thorns",
-  "name": "Legacy of Crown of Thorns",
-  "name_es": "Legado de Corona de espinas",
-  "name_pt": "Legado de Coroa de Espinhos",
-  "name_fr": "Héritage de « Couronne d'épines »",
-  "name_de": "Vermächtnis: Dornenkrone",
-  "name_ru": "Наследие Тернового венца",
-  "name_ja": "茨の冠の遺産",
-  "name_ko": "가시 왕관의 유산",
-  "name_th": "มรดกแห่ง Crown of Thorns",
-  "name_zh": "傳承．刺棘之冠"
- },
- {
-  "id": "legacy-of-greymake",
-  "name": "Legacy of Greymake",
-  "name_es": "Legado de Marca gris",
-  "name_pt": "Legado de Criação Gris",
-  "name_fr": "Héritage de « Grisaille »",
-  "name_de": "Vermächtnis: Vergrauung",
-  "name_ru": "Наследие Серого мрака",
-  "name_ja": "グレイメイクの遺産",
-  "name_ko": "회색작품의 유산",
-  "name_th": "มรดกแห่ง Greymake",
-  "name_zh": "傳承．灰製"
- },
- {
-  "id": "legacy-of-erians-cobble",
-  "name": "Legacy of Erian's Cobble",
-  "name_es": "Legado de Yelmo de Erian",
-  "name_pt": "Legado de Calçamento de Erian",
-  "name_fr": "Héritage de « Rafistolage d'Érian »",
-  "name_de": "Vermächtnis: Erians Kopfsteinpflaster",
-  "name_ru": "Наследие Шишака Эриана",
-  "name_ja": "エリアンの玉石の遺産",
-  "name_ko": "에리안의 수선의 유산",
-  "name_th": "มรดกแห่ง Erian's Cobble",
-  "name_zh": "傳承．埃里安的鵝卵石"
- },
- {
-  "id": "legacy-of-the-smiling-knight",
-  "name": "Legacy of The Smiling Knight",
-  "name_es": "Legado de El caballero sonriente",
-  "name_pt": "Legado de O Cavaleiro Sorridente",
-  "name_fr": "Héritage de « Le Chevalier au sourire »",
-  "name_de": "Vermächtnis: Der lächelnde Ritter",
-  "name_ru": "Наследие Улыбающегося рыцаря",
-  "name_ja": "微笑む騎士の遺産",
-  "name_ko": "미소 짓는 기사의 유산",
-  "name_th": "มรดกแห่ง The Smiling Knight",
-  "name_zh": "傳承．微笑騎士"
- },
- {
-  "id": "legacy-of-the-vile-knight",
-  "name": "Legacy of The Vile Knight",
-  "name_es": "Legado de El caballero vil",
-  "name_pt": "Legado de O Cavaleiro Vil",
-  "name_fr": "Héritage de « Le vil Chevalier »",
-  "name_de": "Vermächtnis: Der niederträchtige Ritter",
-  "name_ru": "Наследие Подлого рыцаря",
-  "name_ja": "卑劣な騎士の遺産",
-  "name_ko": "끔찍한 기사의 유산",
-  "name_th": "มรดกแห่ง The Vile Knight",
-  "name_zh": "傳承．惡劣騎士"
- },
- {
-  "id": "legacy-of-northpaw",
-  "name": "Legacy of Northpaw",
-  "name_es": "Legado de Garra del norte",
-  "name_pt": "Legado de Pata do Norte",
-  "name_fr": "Héritage de « Griffe du Nord »",
-  "name_de": "Vermächtnis: Nordpfote",
-  "name_ru": "Наследие Северных лап",
-  "name_ja": "北の脚の遺産",
-  "name_ko": "북방발의 유산",
-  "name_th": "มรดกแห่ง Northpaw",
-  "name_zh": "傳承．北方之爪"
- },
- {
-  "id": "legacy-of-candlemaker",
-  "name": "Legacy of Candlemaker",
-  "name_es": "Legado de Fabricante de velas",
-  "name_pt": "Legado de Fabricante de Velas",
-  "name_fr": "Héritage de « Attise-cierge »",
-  "name_de": "Vermächtnis: Kerzenmacher",
-  "name_ru": "Наследие Свечеделов",
-  "name_ja": "キャンドルメーカーの遺産",
-  "name_ko": "양초 제작자의 유산",
-  "name_th": "มรดกแห่ง Candlemaker",
-  "name_zh": "傳承．製燭者"
- },
- {
-  "id": "legacy-of-deathblow",
-  "name": "Legacy of Deathblow",
-  "name_es": "Legado de Golpe mortal",
-  "name_pt": "Legado de Golpe Mortal",
-  "name_fr": "Héritage de « Coup fatal »",
-  "name_de": "Vermächtnis: Schicksalsschlag",
-  "name_ru": "Наследие Смертельного удара",
-  "name_ja": "デスブローの遺産",
-  "name_ko": "죽음의 일격의 유산",
-  "name_th": "มรดกแห่ง Deathblow",
-  "name_zh": "傳承．致命一擊"
- },
- {
-  "id": "legacy-of-legionstride",
-  "name": "Legacy of Legionstride",
-  "name_es": "Legado de Avance de la legión",
-  "name_pt": "Legado de Passada de Legião",
-  "name_fr": "Héritage de « Marche de la Légion »",
-  "name_de": "Vermächtnis: Schritt der Legion",
-  "name_ru": "Наследие Поступи легиона",
-  "name_ja": "リージョンストライドの遺産",
-  "name_ko": "군단의 보조의 유산",
-  "name_th": "มรดกแห่ง Legionstride",
-  "name_zh": "傳承．帝國之靴"
- },
- {
-  "id": "legacy-of-trampletoe",
-  "name": "Legacy of Trampletoe",
-  "name_es": "Legado de Aplastadedos",
-  "name_pt": "Legado de Marcha Pesada",
-  "name_fr": "Héritage de « Piétineur »",
-  "name_de": "Vermächtnis: Trampelzeh",
-  "name_ru": "Наследие Плоскостопов",
-  "name_ja": "踏みつぶす爪先の遺産",
-  "name_ko": "짓발가락의 유산",
-  "name_th": "มรดกแห่ง Trampletoe",
-  "name_zh": "傳承．踐踏之鞋"
- },
- {
-  "id": "legacy-of-briarpatch",
-  "name": "Legacy of Briarpatch",
-  "name_es": "Legado de Remiendos de espino",
-  "name_pt": "Legado de Espinheiro",
-  "name_fr": "Héritage de « Rapiéceronces »",
-  "name_de": "Vermächtnis: Dornenhecke",
-  "name_ru": "Наследие Терновников",
-  "name_ja": "ブライアパッチの遺産",
-  "name_ko": "가시밭의 유산",
-  "name_th": "มรดกแห่ง Briarpatch",
-  "name_zh": "傳承．薔薇眼罩"
- },
- {
-  "id": "legacy-of-bushwhack",
-  "name": "Legacy of Bushwhack",
-  "name_es": "Legado de Zancada forestal",
-  "name_pt": "Legado de Arboscuro",
-  "name_fr": "Héritage de « Bushwhack »",
-  "name_de": "Vermächtnis: Buschwerk",
-  "name_ru": "Наследие Кустоломов",
-  "name_ja": "ブッシュワックの遺産",
-  "name_ko": "덤불 매복의 유산",
-  "name_th": "มรดกแห่ง Bushwhack",
-  "name_zh": "傳承．突襲"
- },
- {
-  "id": "legacy-of-wanderlust",
-  "name": "Legacy of Wanderlust",
-  "name_es": "Legado de Deseos del viajero",
-  "name_pt": "Legado de Sede de Viajar",
-  "name_fr": "Héritage de « Pérambulations »",
-  "name_de": "Vermächtnis: Wanderlust",
-  "name_ru": "Наследие Странников",
-  "name_ja": "ワンダーラストの遺産",
-  "name_ko": "방랑벽의 유산",
-  "name_th": "มรดกแห่ง Wanderlust",
-  "name_zh": "傳承．苦行之履"
- },
- {
-  "id": "legacy-of-the-knight-errant",
-  "name": "Legacy of The Knight-errant",
-  "name_es": "Legado de Pisadas del caballero",
-  "name_pt": "Legado de O Cavaleiro Errante",
-  "name_fr": "Héritage de « Le Chevalier errant »",
-  "name_de": "Vermächtnis: Der fahrende Ritter",
-  "name_ru": "Наследие Странствующего рыцаря",
-  "name_ja": "放浪騎士の遺産",
-  "name_ko": "무사 수행 기사의 유산",
-  "name_th": "มรดกแห่ง The Knight-errant",
-  "name_zh": "傳承．漂泊騎士"
- },
- {
-  "id": "legacy-of-oberns-bastion",
-  "name": "Legacy of Obern's Bastion",
-  "name_es": "Legado de Bastión de Obern",
-  "name_pt": "Legado de Bastião de Obern",
-  "name_fr": "Héritage de « Bastion d'Obern »",
-  "name_de": "Vermächtnis: Oberns Bastion",
-  "name_ru": "Наследие Бастиона Оберна",
-  "name_ja": "オバーンの砦の遺産",
-  "name_ko": "오베른의 보루의 유산",
-  "name_th": "มรดกแห่ง Obern's Bastion",
-  "name_zh": "傳承．歐伯恩的壁壘"
- },
- {
-  "id": "legacy-of-dionadair",
-  "name": "Legacy of Dionadair",
-  "name_es": "Legado de Defensor",
-  "name_pt": "Legado de Dionadair",
-  "name_fr": "Héritage de « Dionadair »",
-  "name_de": "Vermächtnis: Dionadair",
-  "name_ru": "Наследие Защитника",
-  "name_ja": "ディオナデアの遺産",
-  "name_ko": "다이오나데어의 유산",
-  "name_th": "มรดกแห่ง Dionadair",
-  "name_zh": "傳承．捍衛者"
- },
- {
-  "id": "legacy-of-wulfsbane",
-  "name": "Legacy of Wulfsbane",
-  "name_es": "Legado de Azote de lobos",
-  "name_pt": "Legado de Veneno de Lobo",
-  "name_fr": "Héritage de « Fléau des loups »",
-  "name_de": "Vermächtnis: Wolfsfluch",
-  "name_ru": "Наследие Погибели Вульфа",
-  "name_ja": "ウルフスベインの遺産",
-  "name_ko": "늑대의 천적의 유산",
-  "name_th": "มรดกแห่ง Wulfsbane",
-  "name_zh": "傳承．狼之禍"
- },
- {
-  "id": "legacy-of-chernobogs-pillar",
-  "name": "Legacy of Chernobog's Pillar",
-  "name_es": "Legado de Pilar de Chernobog",
-  "name_pt": "Legado de Pilar de Chernobog",
-  "name_fr": "Héritage de « Chernobog's Pillar »",
-  "name_de": "Vermächtnis: Chernobogs Pfeiler",
-  "name_ru": "Наследие Столпа Чернобога",
-  "name_ja": "チェルノボグの柱の遺産",
-  "name_ko": "체르노보그의 기둥의 유산",
-  "name_th": "มรดกแห่ง Chernobog's Pillar",
-  "name_zh": "傳承．五芒屏障"
- },
- {
-  "id": "legacy-of-alkem-eira",
-  "name": "Legacy of Alkem Eira",
-  "name_es": "Legado de Alkem Eira",
-  "name_pt": "Legado de Alkem Eira",
-  "name_fr": "Héritage de « Alkem Eira »",
-  "name_de": "Vermächtnis: Alkem Eira",
-  "name_ru": "Наследие Альким Эира",
-  "name_ja": "アルケム・エイラの遺産",
-  "name_ko": "알켐 에이라의 유산",
-  "name_th": "มรดกแห่ง Alkem Eira",
-  "name_zh": "傳承．神諭"
- },
- {
-  "id": "legacy-of-oaksworn",
-  "name": "Legacy of Oaksworn",
-  "name_es": "Legado de Juramento del roble",
-  "name_pt": "Legado de Juramento do Carvalho",
-  "name_fr": "Héritage de « Serment du Chêne »",
-  "name_de": "Vermächtnis: Eichenschwur",
-  "name_ru": "Наследие Старого дуба",
-  "name_ja": "楢の誓いの遺産",
-  "name_ko": "참나무맹세의 유산",
-  "name_th": "มรดกแห่ง Oaksworn",
-  "name_zh": "傳承．橡誓者"
- },
- {
-  "id": "legacy-of-dunkelhalt",
-  "name": "Legacy of Dunkelhalt",
-  "name_es": "Legado de Fin de la oscuridad",
-  "name_pt": "Legado de Tenebrário",
-  "name_fr": "Héritage de « Dunkelhalt »",
-  "name_de": "Vermächtnis: Dunkelhalt",
-  "name_ru": "Наследие Тёмной хватки",
-  "name_ja": "ダンケルハルトの遺産",
-  "name_ko": "둥켈할트의 유산",
-  "name_th": "มรดกแห่ง Dunkelhalt",
-  "name_zh": "傳承．唐克哈特"
- },
- {
-  "id": "legacy-of-rondel-de-ezo",
-  "name": "Legacy of Rondel de Ezo",
-  "name_es": "Legado de Rondel de Ezo",
-  "name_pt": "Legado de Rondel de Ezo",
-  "name_fr": "Héritage de « Rondeau d'Ezo »",
-  "name_de": "Vermächtnis: Rondel de Ezo",
-  "name_ru": "Наследие Ронделя де Эзо",
-  "name_ja": "ロンデル・デ・エゾの遺産",
-  "name_ko": "론델 데 에소의 유산",
-  "name_th": "มรดกแห่ง Rondel de Ezo",
-  "name_zh": "傳承．隆德爾．德．艾佐"
- },
- {
-  "id": "legacy-of-brynhands-mark",
-  "name": "Legacy of Brynhand's Mark",
-  "name_es": "Legado de Marca de Brynhand",
-  "name_pt": "Legado de Marca de Brynhand",
-  "name_fr": "Héritage de « Marque de Brynhand »",
-  "name_de": "Vermächtnis: Brynhands Zeichen",
-  "name_ru": "Наследие Клейма Бринханда",
-  "name_ja": "ブリンハンドの印の遺産",
-  "name_ko": "브린핸드의 징표의 유산",
-  "name_th": "มรดกแห่ง Brynhand's Mark",
-  "name_zh": "傳承．布林漢的印記"
- },
- {
-  "id": "legacy-of-trenchtimbre",
-  "name": "Legacy of Trenchtimbre",
-  "name_es": "Legado de Timbre de trinchera",
-  "name_pt": "Legado de Abissotimbral",
-  "name_fr": "Héritage de « À l'unisson »",
-  "name_de": "Vermächtnis: Grabenruf",
-  "name_ru": "Наследие Траншейного звона",
-  "name_ja": "トレンチティンバーの遺産",
-  "name_ko": "참호목의 유산",
-  "name_th": "มรดกแห่ง Trenchtimbre",
-  "name_zh": "傳承．壕溝之音"
- },
- {
-  "id": "legacy-of-mjölner",
-  "name": "Legacy of Mjölner",
-  "name_es": "Legado de Mjölner",
-  "name_pt": "Legado de Mjölner",
-  "name_fr": "Héritage de « Mjöllnir »",
-  "name_de": "Vermächtnis: Mjölner",
-  "name_ru": "Наследие Мьёльнира",
-  "name_ja": "ミョルナーの遺産",
-  "name_ko": "묠니르의 유산",
-  "name_th": "มรดกแห่ง Mjölner",
-  "name_zh": "傳承．沉默之雷"
- },
- {
-  "id": "legacy-of-twisted-empyrean",
-  "name": "Legacy of Twisted Empyrean",
-  "name_es": "Legado de Empíreo retorcido",
-  "name_pt": "Legado de Empyreano Distorcido",
-  "name_fr": "Héritage de « Empyrée déformé »",
-  "name_de": "Vermächtnis: Verzerrter Lichthimmel",
-  "name_ru": "Наследие Искажённой тверди",
-  "name_ja": "歪んだ天空の遺産",
-  "name_ko": "뒤틀린 천공인의 유산",
-  "name_th": "มรดกแห่ง Twisted Empyrean",
-  "name_zh": "傳承．畸變星穹"
- },
- {
-  "id": "legacy-of-hoghunt",
-  "name": "Legacy of Hoghunt",
-  "name_es": "Legado de La caza del puerco",
-  "name_pt": "Legado de Caçada ao Javali",
-  "name_fr": "Héritage de « Porchasse »",
-  "name_de": "Vermächtnis: Treibjagd",
-  "name_ru": "Наследие Кабаньего промысла",
-  "name_ja": "豚狩りの遺産",
-  "name_ko": "돼지사냥의 유산",
-  "name_th": "มรดกแห่ง Hoghunt",
-  "name_zh": "傳承．獵豬"
- },
- {
-  "id": "legacy-of-hrimnors-hymn",
-  "name": "Legacy of Hrimnor's Hymn",
-  "name_es": "Legado de Himno de Hrimnor",
-  "name_pt": "Legado de Hino de Hrimnor",
-  "name_fr": "Héritage de « Hymne de Hrimnor »",
-  "name_de": "Vermächtnis: Hrimnors Hymne",
-  "name_ru": "Наследие Гимна Гримнора",
-  "name_ja": "フリムノーの聖歌の遺産",
-  "name_ko": "흐림노르의 찬가의 유산",
-  "name_th": "มรดกแห่ง Hrimnor's Hymn",
-  "name_zh": "傳承．雷姆諾的奪命樂具"
- },
- {
-  "id": "legacy-of-brain-rattler",
-  "name": "Legacy of Brain Rattler",
-  "name_es": "Legado de Devanador de cerebros",
-  "name_pt": "Legado de Sacode-cérebros",
-  "name_fr": "Héritage de « Secoueur de Cervelle »",
-  "name_de": "Vermächtnis: Hirnschleuder",
-  "name_ru": "Наследие Мозготряса",
-  "name_ja": "脳揺らしの遺産",
-  "name_ko": "요동치는 두뇌의 유산",
-  "name_th": "มรดกแห่ง Brain Rattler",
-  "name_zh": "傳承．腦亂者"
- },
- {
-  "id": "legacy-of-lifesprig",
-  "name": "Legacy of Lifesprig",
-  "name_es": "Legado de Ramito de vida",
-  "name_pt": "Legado de Vergôntea",
-  "name_fr": "Héritage de « Bourgeon de vie »",
-  "name_de": "Vermächtnis: Lebenszweiglein",
-  "name_ru": "Наследие Живого побега",
-  "name_ja": "ライフスプリグの遺産",
-  "name_ko": "생명의 가지의 유산",
-  "name_th": "มรดกแห่ง Lifesprig",
-  "name_zh": "傳承．生機之記"
- },
- {
-  "id": "legacy-of-duality",
-  "name": "Legacy of Duality",
-  "name_es": "Legado de Dualidad",
-  "name_pt": "Legado de Dualidade",
-  "name_fr": "Héritage de « Dualité »",
-  "name_de": "Vermächtnis: Dualität",
-  "name_ru": "Наследие Двойственности",
-  "name_ja": "二面性の遺産",
-  "name_ko": "이중성의 유산",
-  "name_th": "มรดกแห่ง Duality",
-  "name_zh": "傳承．二元性"
- },
- {
-  "id": "legacy-of-tyrannys-grip",
-  "name": "Legacy of Tyranny's Grip",
-  "name_es": "Legado de Garras de la tiranía",
-  "name_pt": "Legado de Punho da Tirania",
-  "name_fr": "Héritage de « Poigne de la tyrannie »",
-  "name_de": "Vermächtnis: Griff der Tyrannei",
-  "name_ru": "Наследие Хватки тирании",
-  "name_ja": "圧政の手の遺産",
-  "name_ko": "폭정의 손아귀의 유산",
-  "name_th": "มรดกแห่ง Tyranny's Grip",
-  "name_zh": "傳承．暴政之握"
- },
- {
-  "id": "legacy-of-the-sentry",
-  "name": "Legacy of The Sentry",
-  "name_es": "Legado de El centinela",
-  "name_pt": "Legado de Sentinela",
-  "name_fr": "Héritage de « La Sentinelle »",
-  "name_de": "Vermächtnis: Der Wachposten",
-  "name_ru": "Наследие Часового",
-  "name_ja": "哨兵の遺産",
-  "name_ko": "보초의 유산",
-  "name_th": "มรดกแห่ง The Sentry",
-  "name_zh": "傳承．哨兵"
- },
- {
-  "id": "legacy-of-adonias-ego",
-  "name": "Legacy of Adonia's Ego",
-  "name_es": "Legado de Ego de Adonia",
-  "name_pt": "Legado de Ego de Adonia",
-  "name_fr": "Héritage de « Ego d'Adonia »",
-  "name_de": "Vermächtnis: Adonias Ego",
-  "name_ru": "Наследие Эго Адонии",
-  "name_ja": "アドニアのエゴの遺産",
-  "name_ko": "아도니아의 자아의 유산",
-  "name_th": "มรดกแห่ง Adonia's Ego",
-  "name_zh": "傳承．艾多尼亞的自負"
- },
- {
-  "id": "legacy-of-cursecarver",
-  "name": "Legacy of Cursecarver",
-  "name_es": "Legado de Talladora de maldiciones",
-  "name_pt": "Legado de Talha-maldição",
-  "name_fr": "Héritage de « Graveuse de malédictions »",
-  "name_de": "Vermächtnis: Fluchschnitzer",
-  "name_ru": "Наследие Резчика проклятий",
-  "name_ja": "呪い刻みの遺産",
-  "name_ko": "저주난자의 유산",
-  "name_th": "มรดกแห่ง Cursecarver",
-  "name_zh": "傳承．咒刻者"
- },
- {
-  "id": "legacy-of-dusk-vigil",
-  "name": "Legacy of Dusk Vigil",
-  "name_es": "Legado de Vigilia crepuscular",
-  "name_pt": "Legado de Vigília do Crepúsculo",
-  "name_fr": "Héritage de « Vigile crépusculaire »",
-  "name_de": "Vermächtnis: Mahnwache in der Dunkelheit",
-  "name_ru": "Наследие Сумеречного дозора",
-  "name_ja": "夕闇の番の遺産",
-  "name_ko": "황혼의 불침번의 유산",
-  "name_th": "มรดกแห่ง Dusk Vigil",
-  "name_zh": "傳承．暗暮守夜"
- },
- {
-  "id": "legacy-of-the-blood-thorn",
-  "name": "Legacy of The Blood Thorn",
-  "name_es": "Legado de La espina de sangre",
-  "name_pt": "Legado de O Espinho Sangrento",
-  "name_fr": "Héritage de « L'Épine de sang »",
-  "name_de": "Vermächtnis: Der Blutdorn",
-  "name_ru": "Наследие Кровавого шипа",
-  "name_ja": "血の棘の遺産",
-  "name_ko": "피의 가시의 유산",
-  "name_th": "มรดกแห่ง The Blood Thorn",
-  "name_zh": "傳承．血棘"
- },
- {
-  "id": "legacy-of-quill-rain",
-  "name": "Legacy of Quill Rain",
-  "name_es": "Legado de Lluvia de plumas",
-  "name_pt": "Legado de Chuva de Espinhos",
-  "name_fr": "Héritage de « Pluie d'aiguillons »",
-  "name_de": "Vermächtnis: Stachelregen",
-  "name_ru": "Наследие Ливня перьев",
-  "name_ja": "針の雨の遺産",
-  "name_ko": "화살 비의 유산",
-  "name_th": "มรดกแห่ง Quill Rain",
-  "name_zh": "傳承．驟雨之弦"
- },
- {
-  "id": "legacy-of-ironbound",
-  "name": "Legacy of Ironbound",
-  "name_es": "Legado de Unión de hierro",
-  "name_pt": "Legado de Ferrofirme",
-  "name_fr": "Héritage de « Ricochefer »",
-  "name_de": "Vermächtnis: Eisenbund",
-  "name_ru": "Наследие Железного плеча",
-  "name_ja": "アイアンバウンドの遺産",
-  "name_ko": "철결속의 유산",
-  "name_th": "มรดกแห่ง Ironbound",
-  "name_zh": "傳承．鐵縛者"
- },
- {
-  "id": "legacy-of-amor-mandragora",
-  "name": "Legacy of Amor Mandragora",
-  "name_es": "Legado de Amor de mandrágora",
-  "name_pt": "Legado de Mandrágora Amor",
-  "name_fr": "Héritage de « Amor Mandragora »",
-  "name_de": "Vermächtnis: Amor Mandragora",
-  "name_ru": "Наследие Амор Мандрагора",
-  "name_ja": "マンドラゴラの愛の遺産",
-  "name_ko": "아모르 만드라고라의 유산",
-  "name_th": "มรดกแห่ง Amor Mandragora",
-  "name_zh": "傳承．阿莫爾．曼德拉戈拉"
- },
- {
-  "id": "legacy-of-spiteful-floret",
-  "name": "Legacy of Spiteful Floret",
-  "name_es": "Legado de Brote malicioso",
-  "name_pt": "Legado de Florete Maligno",
-  "name_fr": "Héritage de « Fleuron malveillant »",
-  "name_de": "Vermächtnis: Boshafte Knospe",
-  "name_ru": "Наследие Злобного соцветия",
-  "name_ja": "悪意の小花の遺産",
-  "name_ko": "악의에 찬 소화의 유산",
-  "name_th": "มรดกแห่ง Spiteful Floret",
-  "name_zh": "傳承．怨毒花蕊"
- },
- {
-  "id": "legacy-of-svalinn",
-  "name": "Legacy of Svalinn",
-  "name_es": "Legado de Svalinn",
-  "name_pt": "Legado de Svalinn",
-  "name_fr": "Héritage de « Svalinn »",
-  "name_de": "Vermächtnis: Svalinn",
-  "name_ru": "Наследие Свалинна",
-  "name_ja": "スヴァリンの遺産",
-  "name_ko": "스발린의 유산",
-  "name_th": "มรดกแห่ง Svalinn",
-  "name_zh": "傳承．史瓦林"
- },
- {
-  "id": "legacy-of-keeper-of-the-arc",
-  "name": "Legacy of Keeper of the Arc",
-  "name_es": "Legado de Guardián del arco",
-  "name_pt": "Legado de Protetor da Arca",
-  "name_fr": "Héritage de « Gardien de la destinée »",
-  "name_de": "Vermächtnis: Hüter des Arkus",
-  "name_ru": "Наследие Хранителя свода",
-  "name_ja": "アークの守り手の遺産",
-  "name_ko": "전호의 보관자의 유산",
-  "name_th": "มรดกแห่ง Keeper of the Arc",
-  "name_zh": "傳承．弧之守護者"
- },
- {
-  "id": "legacy-of-olrovasara",
-  "name": "Legacy of Olrovasara",
-  "name_es": "Legado de Olrovasara",
-  "name_pt": "Legado de Olrovasara",
-  "name_fr": "Héritage de « Olrovasara »",
-  "name_de": "Vermächtnis: Olrovasara",
-  "name_ru": "Наследие Олровасары",
-  "name_ja": "オルロヴァサラの遺産",
-  "name_ko": "올로바사라의 유산",
-  "name_th": "มรดกแห่ง Olrovasara",
-  "name_zh": "傳承．歐洛瓦沙拉"
- },
- {
-  "id": "legacy-of-a-worthy-foe",
-  "name": "Legacy of A Worthy Foe",
-  "name_es": "Legado de Un oponente digno",
-  "name_pt": "Legado de Um Inimigo à Altura",
-  "name_fr": "Héritage de « Yeux du Père des runes »",
-  "name_de": "Vermächtnis: Ein würdiger Gegner",
-  "name_ru": "Наследие Достойного противника",
-  "name_ja": "ふさわしい相手の遺産",
-  "name_ko": "호적수의 유산",
-  "name_th": "มรดกแห่ง A Worthy Foe",
-  "name_zh": "傳承．崇敬之敵"
- },
- {
-  "id": "legacy-of-serles-grit",
-  "name": "Legacy of Serle's Grit",
-  "name_es": "Legado de Determinación de Serle",
-  "name_pt": "Legado de Firmeza de Serle",
-  "name_fr": "Héritage de « Détermination de Serle »",
-  "name_de": "Vermächtnis: Serles Durchhaltevermögen",
-  "name_ru": "Наследие Выдержки Серли",
-  "name_ja": "サールの根性の遺産",
-  "name_ko": "세를의 근성의 유산",
-  "name_th": "มรดกแห่ง Serle's Grit",
-  "name_zh": "傳承．瑟雷之握"
- },
- {
-  "id": "legacy-of-runeseekers-call",
-  "name": "Legacy of Runeseeker's Call",
-  "name_es": "Legado de Llamada del buscador de runas",
-  "name_pt": "Legado de Vocação do Caça-runas",
-  "name_fr": "Héritage de « Appel du Chercheur de runes »",
-  "name_de": "Vermächtnis: Ruf des Runensuchers",
-  "name_ru": "Наследие Клича искателя рун",
-  "name_ja": "ルーンシーカーの呼び声の遺産",
-  "name_ko": "룬 탐구자의 소명의 유산",
-  "name_th": "มรดกแห่ง Runeseeker's Call",
-  "name_zh": "傳承．符文探求者之喚"
- },
- {
-  "id": "legacy-of-facebreaker",
-  "name": "Legacy of Facebreaker",
-  "name_es": "Legado de Rompecaras",
-  "name_pt": "Legado de Quebra-Cara",
-  "name_fr": "Héritage de « Brise-face »",
-  "name_de": "Vermächtnis: Gesichtsbrecher",
-  "name_ru": "Наследие Мордобоев",
-  "name_ja": "フェースブレーカーの遺産",
-  "name_ko": "페이스브레이커의 유산",
-  "name_th": "มรดกแห่ง Facebreaker",
-  "name_zh": "傳承．毀面者"
  },
  {
   "id": "expedition-logbook",
@@ -4041,84 +3495,6 @@
   "name_ko": "공허 유동체",
   "name_th": "ห้วงว่างไหลเวียน",
   "name_zh": "虛空熔劑"
- },
- {
-  "id": "thaumaturgic-flux-2",
-  "name": "Thaumaturgic Flux (Level 2)",
-  "name_es": "Flujo taumatúrgico (nivel 2)",
-  "name_pt": "Fluxo Taumatúrgico (Nível 2)",
-  "name_fr": "Flux thaumaturgique (Niveau 2)",
-  "name_de": "Thaumaturgisches Flussmittel (Stufe 2)",
-  "name_ru": "Чародейский расплав (Уровень 2)",
-  "name_ja": "ソーマタージ・フラックス (レベル2)",
-  "name_ko": "마석학 유동체 (2레벨)",
-  "name_th": "มนต์มณีไหลเวียน (เลเวล 2)",
-  "name_zh": "奇術熔劑（等級2）"
- },
- {
-  "id": "thaumaturgic-flux-3",
-  "name": "Thaumaturgic Flux (Level 3)",
-  "name_es": "Flujo taumatúrgico (nivel 3)",
-  "name_pt": "Fluxo Taumatúrgico (Nível 3)",
-  "name_fr": "Flux thaumaturgique (Niveau 3)",
-  "name_de": "Thaumaturgisches Flussmittel (Stufe 3)",
-  "name_ru": "Чародейский расплав (Уровень 3)",
-  "name_ja": "ソーマタージ・フラックス (レベル3)",
-  "name_ko": "마석학 유동체 (3레벨)",
-  "name_th": "มนต์มณีไหลเวียน (เลเวล 3)",
-  "name_zh": "奇術熔劑（等級3）"
- },
- {
-  "id": "thaumaturgic-flux-4",
-  "name": "Thaumaturgic Flux (Level 4)",
-  "name_es": "Flujo taumatúrgico (nivel 4)",
-  "name_pt": "Fluxo Taumatúrgico (Nível 4)",
-  "name_fr": "Flux thaumaturgique (Niveau 4)",
-  "name_de": "Thaumaturgisches Flussmittel (Stufe 4)",
-  "name_ru": "Чародейский расплав (Уровень 4)",
-  "name_ja": "ソーマタージ・フラックス (レベル4)",
-  "name_ko": "마석학 유동체 (4레벨)",
-  "name_th": "มนต์มณีไหลเวียน (เลเวล 4)",
-  "name_zh": "奇術熔劑（等級4）"
- },
- {
-  "id": "thaumaturgic-flux-5",
-  "name": "Thaumaturgic Flux (Level 5)",
-  "name_es": "Flujo taumatúrgico (nivel 5)",
-  "name_pt": "Fluxo Taumatúrgico (Nível 5)",
-  "name_fr": "Flux thaumaturgique (Niveau 5)",
-  "name_de": "Thaumaturgisches Flussmittel (Stufe 5)",
-  "name_ru": "Чародейский расплав (Уровень 5)",
-  "name_ja": "ソーマタージ・フラックス (レベル5)",
-  "name_ko": "마석학 유동체 (5레벨)",
-  "name_th": "มนต์มณีไหลเวียน (เลเวล 5)",
-  "name_zh": "奇術熔劑（等級5）"
- },
- {
-  "id": "thaumaturgic-flux-6",
-  "name": "Thaumaturgic Flux (Level 6)",
-  "name_es": "Flujo taumatúrgico (nivel 6)",
-  "name_pt": "Fluxo Taumatúrgico (Nível 6)",
-  "name_fr": "Flux thaumaturgique (Niveau 6)",
-  "name_de": "Thaumaturgisches Flussmittel (Stufe 6)",
-  "name_ru": "Чародейский расплав (Уровень 6)",
-  "name_ja": "ソーマタージ・フラックス (レベル6)",
-  "name_ko": "마석학 유동체 (6레벨)",
-  "name_th": "มนต์มณีไหลเวียน (เลเวล 6)",
-  "name_zh": "奇術熔劑（等級6）"
- },
- {
-  "id": "thaumaturgic-flux-7",
-  "name": "Thaumaturgic Flux (Level 7)",
-  "name_es": "Flujo taumatúrgico (nivel 7)",
-  "name_pt": "Fluxo Taumatúrgico (Nível 7)",
-  "name_fr": "Flux thaumaturgique (Niveau 7)",
-  "name_de": "Thaumaturgisches Flussmittel (Stufe 7)",
-  "name_ru": "Чародейский расплав (Уровень 7)",
-  "name_ja": "ソーマタージ・フラックス (レベル7)",
-  "name_ko": "마석학 유동체 (7레벨)",
-  "name_th": "มนต์มณีไหลเวียน (เลเวล 7)",
-  "name_zh": "奇術熔劑（等級7）"
  },
  {
   "id": "thaumaturgic-flux-8",
@@ -4663,7 +4039,7 @@
   "name_ru": "Ядро душ Такати",
   "name_ja": "タカティのソウルコア",
   "name_ko": "타카티의 영혼 핵",
-  "name_th": "แกนวิญญาณ ทาคาที",
+  "name_th": "แกนวิญญาณแห่งทาคาที",
   "name_zh": "特卡蒂靈魂核心"
  },
  {
@@ -4676,7 +4052,7 @@
   "name_ru": "Ядро душ Опилоти",
   "name_ja": "オピロティのソウルコア",
   "name_ko": "오필로티의 영혼 핵",
-  "name_th": "แกนวิญญาณ โอพิโลที",
+  "name_th": "แกนวิญญาณแห่งโอพิโลที",
   "name_zh": "歐派理堤靈魂核心"
  },
  {
@@ -4689,7 +4065,7 @@
   "name_ru": "Ядро душ Джиквани",
   "name_ja": "ジクアニのソウルコア",
   "name_ko": "지콰니의 영혼 핵",
-  "name_th": "แกนวิญญาณ ฮิคัวนี",
+  "name_th": "แกนวิญญาณแห่งฮิคัวนี",
   "name_zh": "吉卡尼靈魂核心"
  },
  {
@@ -4702,7 +4078,7 @@
   "name_ru": "Ядро душ Залатля",
   "name_ja": "ザラトルのソウルコア",
   "name_ko": "잘라틀의 영혼 핵",
-  "name_th": "แกนวิญญาณ ซาลาทัล",
+  "name_th": "แกนวิญญาณแห่งซาลาทัล",
   "name_zh": "札爾特靈魂核心"
  },
  {
@@ -4715,7 +4091,7 @@
   "name_ru": "Ядро душ Ситаквалотля",
   "name_ja": "シアクラトルのソウルコア",
   "name_ko": "시타콰로틀의 영혼 핵",
-  "name_th": "แกนวิญญาณ ซีทาคัวลอทัล",
+  "name_th": "แกนวิญญาณแห่งซีทาคัวลอทัล",
   "name_zh": "希特克拉多靈魂核心"
  },
  {
@@ -4728,7 +4104,7 @@
   "name_ru": "Ядро душ Пухварте",
   "name_ja": "プフアーテのソウルコア",
   "name_ko": "푸후알테의 영혼 핵",
-  "name_th": "แกนวิญญาณ พูฮวาเท",
+  "name_th": "แกนวิญญาณแห่งพูฮวาเท",
   "name_zh": "普希瓦爾靈魂核心"
  },
  {
@@ -4741,7 +4117,7 @@
   "name_ru": "Ядро душ Цамото",
   "name_ja": "ザモトのソウルコア",
   "name_ko": "자모토의 영혼 핵",
-  "name_th": "แกนวิญญาณ ซาโมโท",
+  "name_th": "แกนวิญญาณแห่งซาโมโท",
   "name_zh": "薩摩特靈魂核心"
  },
  {
@@ -4754,7 +4130,7 @@
   "name_ru": "Ядро душ Шопека",
   "name_ja": "ゾペックのソウルコア",
   "name_ko": "조펙의 영혼 핵",
-  "name_th": "แกนวิญญาณ โจเพค",
+  "name_th": "แกนวิญญาณแห่งโจเพค",
   "name_zh": "柔派克靈魂核心"
  },
  {
@@ -4767,7 +4143,7 @@
   "name_ru": "Ядро душ Азкапы",
   "name_ja": "アズカパのソウルコア",
   "name_ko": "아즈카파의 영혼 핵",
-  "name_th": "แกนวิญญาณ แอซคาพา",
+  "name_th": "แกนวิญญาณแห่งแอซคาพา",
   "name_zh": "艾斯卡巴靈魂核心"
  },
  {
@@ -4780,7 +4156,7 @@
   "name_ru": "Ядро душ Топотанте",
   "name_ja": "トポタンテのソウルコア",
   "name_ko": "토포탄테의 영혼 핵",
-  "name_th": "แกนวิญญาณ โทโปทันเท",
+  "name_th": "แกนวิญญาณแห่งโทโปทันเท",
   "name_zh": "塔普塔特靈魂核心"
  },
  {
@@ -4793,7 +4169,7 @@
   "name_ru": "Ядро душ Квиполатля",
   "name_ja": "クイポラトルのソウルコア",
   "name_ko": "퀴폴라틀의 영혼 핵",
-  "name_th": "แกนวิญญาณ คุยโปลาทัล",
+  "name_th": "แกนวิญญาณแห่งคุยโปลาทัล",
   "name_zh": "克特帕托靈魂核心"
  },
  {
@@ -4806,7 +4182,7 @@
   "name_ru": "Ядро душ Тикабы",
   "name_ja": "ティカバのソウルコア",
   "name_ko": "티카바의 영혼 핵",
-  "name_th": "แกนวิญญาณ ทีคาบา",
+  "name_th": "แกนวิญญาณแห่งทีคาบา",
   "name_zh": "堤卡巴靈魂核心"
  },
  {
@@ -4819,7 +4195,7 @@
   "name_ru": "Ядро душ Атмохвы",
   "name_ja": "アトモフアのソウルコア",
   "name_ko": "앗모후아의 영혼 핵",
-  "name_th": "แกนวิญญาณ แอตโมฮัว",
+  "name_th": "แกนวิญญาณแห่งแอตโมฮัว",
   "name_zh": "艾特瑪哈靈魂核心"
  },
  {
@@ -4832,7 +4208,7 @@
   "name_ru": "Ядро душ Чолотля",
   "name_ja": "チョロトルのソウルコア",
   "name_ko": "촐로틀의 영혼 핵",
-  "name_th": "แกนวิญญาณ โชโลทัล",
+  "name_th": "แกนวิญญาณแห่งโชโลทัล",
   "name_zh": "斯拉托靈魂核心"
  },
  {
@@ -4845,7 +4221,7 @@
   "name_ru": "Ядро душ Зантипи",
   "name_ja": "ザンティーピのソウルコア",
   "name_ko": "잔티피의 영혼 핵",
-  "name_th": "แกนวิญญาณ ซานทีพี",
+  "name_th": "แกนวิญญาณแห่งซานทีพี",
   "name_zh": "善堤比靈魂核心"
  },
  {
@@ -4858,7 +4234,7 @@
   "name_ru": "Ядро душ жаростойкости Хайоши",
   "name_ja": "ハヨキの耐熱のソウルコア",
   "name_ko": "하욕시의 내열의 영혼 핵",
-  "name_th": "แกนวิญญาณเฮโยคี กันหนาว",
+  "name_th": "แกนวิญญาณกันความร้อนของเฮโยคี",
   "name_zh": "荷霖蔡的隔熱靈魂核心"
  },
  {
@@ -4871,7 +4247,7 @@
   "name_ru": "Ядро душ изоляции Залатля",
   "name_ja": "ザラトルの絶縁のソウルコア",
   "name_ko": "잘라틀의 절연의 영혼 핵",
-  "name_th": "แกนวิญญาณซาลาทัล กันประจุ",
+  "name_th": "แกนวิญญาณกันประจุของซาลาทัล",
   "name_zh": "札爾特的絕緣靈魂核心"
  },
  {
@@ -4884,7 +4260,7 @@
   "name_ru": "Ядро душ подавления Топотанте",
   "name_ja": "トポタンテの軽減のソウルコア",
   "name_ko": "토포탄테의 완화의 영혼 핵",
-  "name_th": "แกนวิญญาณโทโปทันเท กันร้อน",
+  "name_th": "แกนวิญญาณลดทอนของโทโปทันเท",
   "name_zh": "托波譚提的阻挫靈魂核心"
  },
  {
@@ -4897,7 +4273,7 @@
   "name_ru": "Ядро душ отступления Атмохвы",
   "name_ja": "アトモフアの退却のソウルコア",
   "name_ko": "앗모후아의 후퇴의 영혼 핵",
-  "name_th": "แกนวิญญาณแอตโมฮัว หลบหนี",
+  "name_th": "แกนวิญญาณหลบหนีของแอตโมฮัว ",
   "name_zh": "艾特瑪哈的撤退靈魂核心"
  },
  {
@@ -4910,7 +4286,7 @@
   "name_ru": "Ядро душ потока Квиполатля",
   "name_ja": "キポラトルの流れのソウルコア",
   "name_ko": "퀴폴라틀의 흐름의 영혼 핵",
-  "name_th": "แกนวิญญาณคุยโปลาทัล ลื่นไหล",
+  "name_th": "แกนวิญญาณลื่นไหลของคุยโปลาทัล",
   "name_zh": "克特帕托的流動靈魂核心"
  },
  {
@@ -4923,7 +4299,7 @@
   "name_ru": "Ядро душ свирепости Цамото",
   "name_ja": "ザモトの凶暴性のソウルコア",
   "name_ko": "자모토의 흉포함의 영혼 핵",
-  "name_th": "แกนวิญญาณซาโมโท เกรี้ยวกราด",
+  "name_th": "แกนวิญญาณเกรี้ยวกราดของซาโมโท",
   "name_zh": "薩摩特的狂暴靈魂核心"
  },
  {
@@ -4936,7 +4312,7 @@
   "name_ru": "Ядро душ истощения Уромоти",
   "name_ja": "ウルモティの希薄化のソウルコア",
   "name_ko": "우로모티의 감쇠의 영혼 핵",
-  "name_th": "แกนวิญญาณอูรูมอที บั่นทอน",
+  "name_th": "แกนวิญญาณบั่นทอนของอูรูมอที",
   "name_zh": "烏爾摩堤的消減靈魂核心"
  },
  {
@@ -4949,7 +4325,7 @@
   "name_ru": "Ядро душ нападения Опилоти",
   "name_ja": "オピロティの強襲のソウルコア",
   "name_ko": "오필로티의 맹공의 영혼 핵",
-  "name_th": "แกนวิญญาณโอพิโลที จู่โจม",
+  "name_th": "แกนวิญญาณจู่โจมของโอพิโลที",
   "name_zh": "歐派理堤的攻擊靈魂核心"
  },
  {
@@ -4962,7 +4338,7 @@
   "name_ru": "Ядро душ выносливости Гвателитзи",
   "name_ja": "グアテリッツィの忍耐のソウルコア",
   "name_ko": "과텔리치의 인내의 영혼 핵",
-  "name_th": "แกนวิญญาณกวาทาลิตซี ทนทาน",
+  "name_th": "แกนวิญญาณทนทานของกวาทาลิตซี",
   "name_zh": "瓜特利斯的的耐久靈魂核心"
  },
  {
@@ -4975,7 +4351,7 @@
   "name_ru": "Ядро душ могущества Шопека",
   "name_ja": "ゾペックの力のソウルコア",
   "name_ko": "조펙의 힘의 영혼 핵",
-  "name_th": "แกนวิญญาณโจเพค พลัง",
+  "name_th": "แกนวิญญาณพลังของโจเพค",
   "name_zh": "柔派克的力量靈魂核心"
  },
  {
@@ -4988,7 +4364,7 @@
   "name_ru": "Ядро душ оздоровления Эстазунти",
   "name_ja": "エスタザンティの再起のソウルコア",
   "name_ko": "에스타준티의 요양의 영혼 핵",
-  "name_th": "แกนวิญญาณเอสตาซุนที พักฟื้น",
+  "name_th": "แกนวิญญาณพักฟื้นของเอสตาซุนที",
   "name_zh": "艾斯祖太的康復靈魂核心"
  },
  {
@@ -5001,7 +4377,7 @@
   "name_ru": "Ядро душ недуга Такати",
   "name_ja": "タカティの病苦のソウルコア",
   "name_ko": "타카티의 수난의 영혼 핵",
-  "name_th": "แกนวิญญาณทาคาที โรคภัย",
+  "name_th": "แกนวิญญาณโรคภัยของทาคาที",
   "name_zh": "特卡蒂的苦痛靈魂核心"
  },
  {
@@ -5014,7 +4390,7 @@
   "name_ru": "Ядро душ войны Чолотля",
   "name_ja": "チョロトルの戦のソウルコア",
   "name_ko": "촐로틀의 전쟁의 영혼 핵",
-  "name_th": "แกนวิญญาณโชโลทัล สงคราม",
+  "name_th": "แกนวิญญาณสงครามของโชโลทัล",
   "name_zh": "斯拉托的戰爭靈魂核心"
  },
  {
@@ -5027,7 +4403,7 @@
   "name_ru": "Ядро душ гнусности Ситаквалотля",
   "name_ja": "シタクアロトルの不快のソウルコア",
   "name_ko": "시타콰로틀의 부정의 영혼 핵",
-  "name_th": "แกนวิญญาณซีทาคัวลอทัล โสมม",
+  "name_th": "แกนวิญญาณโสมมของซีทาคัวลอทัล",
   "name_zh": "希特克拉多的腐壞靈魂核心"
  },
  {
@@ -5040,7 +4416,7 @@
   "name_ru": "Ядро душ господства Шипокадо",
   "name_ja": "ジポカドの支配のソウルコア",
   "name_ko": "지포카도의 지배의 영혼 핵",
-  "name_th": "แกนวิญญาณจีโปคาโด ปกครอง",
+  "name_th": "แกนวิญญาณปกครองของจีโปคาโด",
   "name_zh": "賽匹卡托的支配靈魂核心"
  },
  {
@@ -5053,7 +4429,7 @@
   "name_ru": "Ядро душ автоматизации Джиквани",
   "name_ja": "ジクアニの自動化のソウルコア",
   "name_ko": "지콰니의 자동화 영혼 핵",
-  "name_th": "แกนวิญญาณฮิคัวนี อัตโนมัติ",
+  "name_th": "แกนวิญญาณอัตโนมัติของฮิคัวนี",
   "name_zh": "吉卡尼的自動化靈魂核心"
  },
  {
@@ -5066,7 +4442,7 @@
   "name_ru": "Ядро душ злословия Джиквани",
   "name_ja": "ジクアニの呪詛のソウルコア",
   "name_ko": "지콰니의 악담 영혼 핵",
-  "name_th": "แกนวิญญาณฮิคัวนี สาปแช่ง",
+  "name_th": "แกนวิญญาณสาปแช่งของฮิคัวนี",
   "name_zh": "吉卡尼的惡語靈魂核心"
  },
  {
@@ -5079,7 +4455,7 @@
   "name_ru": "Ядро душ нацеливания Джиквани",
   "name_ja": "ジクアニの照準のソウルコア",
   "name_ko": "지콰니의 대상 지정 영혼 핵",
-  "name_th": "แกนวิญญาณฮิคัวนี ตั้งเป้าหมาย",
+  "name_th": "แกนวิญญาณตั้งเป้าหมายของฮิคัวนี",
   "name_zh": "吉卡尼的索敵靈魂核心"
  },
  {
@@ -5092,7 +4468,7 @@
   "name_ru": "Ядро душ сплочения Джиквани",
   "name_ja": "ジクアニの決起のソウルコア",
   "name_ko": "지콰니의 재집결 영혼 핵",
-  "name_th": "แกนวิญญาณฮิคัวนี ระดมทัพ",
+  "name_th": "แกนวิญญาณระดมทัพของฮิคัวนี",
   "name_zh": "吉卡尼的號召靈魂核心"
  },
  {
@@ -5105,7 +4481,7 @@
   "name_ru": "Ядро душ сияния Джиквани",
   "name_ja": "ジクアニの光輝のソウルコア",
   "name_ko": "지콰니의 광휘 영혼 핵",
-  "name_th": "แกนวิญญาณฮิคัวนี แผ่รังสี",
+  "name_th": "แกนวิญญาณแผ่รังสีของฮิคัวนี",
   "name_zh": "吉卡尼的輝耀靈魂核心"
  },
  {
@@ -5118,7 +4494,7 @@
   "name_ru": "Ядро душ отсечения Джиквани",
   "name_ja": "ジクアニの切断のソウルコア",
   "name_ko": "지콰니의 단절 영혼 핵",
-  "name_th": "แกนวิญญาณฮิคัวนี ตัดขาด",
+  "name_th": "แกนวิญญาณตัดขาดของฮิคัวนี",
   "name_zh": "吉卡尼的斷切靈魂核心"
  },
  {
@@ -5131,7 +4507,7 @@
   "name_ru": "Ядро душ зыбкости Джиквани",
   "name_ja": "ジクアニの波動のソウルコア",
   "name_ko": "지콰니의 물결 영혼 핵",
-  "name_th": "แกนวิญญาณฮิคัวนี กระเพื่อม",
+  "name_th": "แกนวิญญาณกระเพื่อมของฮิคัวนี",
   "name_zh": "吉卡尼的漣漪靈魂核心"
  },
  {
@@ -5144,7 +4520,7 @@
   "name_ru": "Ядро душ сотрясения Джиквани",
   "name_ja": "ジクアニの震動のソウルコア",
   "name_ko": "지콰니의 진동 영혼 핵",
-  "name_th": "แกนวิญญาณฮิคัวนี สั่นไหว",
+  "name_th": "แกนวิญญาณสั่นไหวของฮิคัวนี",
   "name_zh": "吉卡尼的震顫靈魂核心"
  },
  {
@@ -5157,7 +4533,7 @@
   "name_ru": "Ядро душ боеприпасов Джиквани",
   "name_ja": "ジクアニの弾薬のソウルコア",
   "name_ko": "지콰니의 군수품 영혼 핵",
-  "name_th": "แกนวิญญาณฮิคัวนี ยุทโธปกรณ์",
+  "name_th": "แกนวิญญาณยุทโธปกรณ์ของฮิคัวนี",
   "name_zh": "吉卡尼的彈藥靈魂核心"
  },
  {
@@ -5170,7 +4546,7 @@
   "name_ru": "Ядро душ ловушек Джиквани",
   "name_ja": "ジクアニの罠のソウルコア",
   "name_ko": "지콰니의 올가미 영혼 핵",
-  "name_th": "แกนวิญญาณฮิคัวนี บ่วง",
+  "name_th": "แกนวิญญาณบ่วงของฮิคัวนี",
   "name_zh": "吉卡尼的陷阱靈魂核心"
  },
  {
@@ -5183,7 +4559,7 @@
   "name_ru": "Ядро душ изобилия Джиквани",
   "name_ja": "ジクアニの豊富さのソウルコア",
   "name_ko": "지콰니의 풍부 영혼 핵",
-  "name_th": "แกนวิญญาณฮิคัวนี อุดมสมบูรณ์",
+  "name_th": "แกนวิญญาณอุดมสมบูรณ์ของฮิคัวนี",
   "name_zh": "吉卡尼的豐饒靈魂核心"
  },
  {
@@ -5196,7 +4572,7 @@
   "name_ru": "Ядро душ шквалов Джиквани",
   "name_ja": "ジクアニの突風のソウルコア",
   "name_ko": "지콰니의 돌풍 영혼 핵",
-  "name_th": "แกนวิญญาณฮิคัวนี พายุฝน",
+  "name_th": "แกนวิญญาณพายุฝนของฮิคัวนี",
   "name_zh": "吉卡尼的狂風靈魂核心"
  },
  {
@@ -5209,7 +4585,7 @@
   "name_ru": "Ядро душ раскатов Джиквани",
   "name_ja": "ジクアニの雷鳴のソウルコア",
   "name_ko": "지콰니의 천둥 영혼 핵",
-  "name_th": "แกนวิญญาณฮิคัวนี กัมปนาท",
+  "name_th": "แกนวิญญาณกัมปนาทของฮิคัวนี",
   "name_zh": "吉卡尼的雷鳴靈魂核心"
  },
  {
@@ -5222,7 +4598,7 @@
   "name_ru": "Ядро душ служения Атзири",
   "name_ja": "アッツィリの献身のソウルコア",
   "name_ko": "앗지리의 헌신 영혼 핵",
-  "name_th": "แกนวิญญาณอัถสิริ จงรักภักดี",
+  "name_th": "แกนวิญญาณจงรักภักดีของอัถสิริ",
   "name_zh": "阿茲里的奉獻靈魂核心"
  },
  {
@@ -5235,7 +4611,7 @@
   "name_ru": "Ядро душ жизнеспособности Атзири",
   "name_ja": "アッツィリの活力のソウルコア",
   "name_ko": "앗지리의 활력 영혼 핵",
-  "name_th": "แกนวิญญาณอัถสิริ กำลังวังชา",
+  "name_th": "แกนวิญญาณกำลังวังชาของอัถสิริ",
   "name_zh": "阿茲里的活力靈魂核心"
  },
  {
@@ -5248,7 +4624,7 @@
   "name_ru": "Ядро душ ревности Атзири",
   "name_ja": "アッツィリの俊敏のソウルコア",
   "name_ko": "앗지리의 기민성 영혼 핵",
-  "name_th": "แกนวิญญาณอัถสิริ กระชุ่มกระชวย",
+  "name_th": "แกนวิญญาณกระชุ่มกระชวยของอัถสิริ",
   "name_zh": "阿茲里的敏捷靈魂核心"
  },
  {
@@ -5261,7 +4637,7 @@
   "name_ru": "Ядро душ привития Атзири",
   "name_ja": "アッツィリの接種のソウルコア",
   "name_ko": "앗지리의 접종 영혼 핵",
-  "name_th": "แกนวิญญาณอัถสิริ ปลูกเชื้อ",
+  "name_th": "แกนวิญญาณปลูกเชื้อของอัถสิริ",
   "name_zh": "阿茲里的免疫靈魂核心"
  },
  {
@@ -8825,994 +8201,6 @@
   "name_ko": "미가공 스킬 젬 (20레벨)",
   "name_th": "หินสกิลหยาบ (เลเวล 20)",
   "name_zh": "未切割的技能寶石（等級 20）"
- },
- {
-  "id": "ataluis-bloodletting",
-  "name": "Atalui's Bloodletting",
-  "name_es": "Sangría de Atalui",
-  "name_pt": "Dessangramento de Atalui",
-  "name_fr": "Saignée d'Atalui",
-  "name_de": "Ataluis Aderlass",
-  "name_ru": "Кровопускание Аталуи",
-  "name_ja": "アタルイの血抜き",
-  "name_ko": "아탈루이의 사혈",
-  "name_th": "Atalui's Bloodletting",
-  "name_zh": "阿特路伊的出血"
- },
- {
-  "id": "einhars-beastrite",
-  "name": "Einhar's Beastrite",
-  "name_es": "Rito bestial de Einhar",
-  "name_pt": "Rito da Fera de Einhar",
-  "name_fr": "Rituel bestial d'Einhar",
-  "name_de": "Einhars Bestienritus",
-  "name_ru": "Ритуал Эйнара",
-  "name_ja": "アイナーの獣の儀式",
-  "name_ko": "아인하르의 야수의식",
-  "name_th": "Einhar's Beastrite",
-  "name_zh": "埃哈的野獸儀式"
- },
- {
-  "id": "brutus-brain",
-  "name": "Brutus' Brain",
-  "name_es": "El Cerebro de Brutus",
-  "name_pt": "Cérebro do Brutus",
-  "name_fr": "Cerveau de Brutus",
-  "name_de": "Gehirn von Brutus",
-  "name_ru": "Мозг Изувера",
-  "name_ja": "ブルータスの脳",
-  "name_ko": "브루투스의 두뇌",
-  "name_th": "Brutus' Brain",
-  "name_zh": "布魯特斯的腦"
- },
- {
-  "id": "uruks-smelting",
-  "name": "Uruk's Smelting",
-  "name_es": "Fundición de Uruk",
-  "name_pt": "Fundição de Uruk",
-  "name_fr": "Fonderie d'Uruk",
-  "name_de": "Uruks Verhüttung",
-  "name_ru": "Плавильня Урука",
-  "name_ja": "ウルクの製錬",
-  "name_ko": "우루크의 제련",
-  "name_th": "Uruk's Smelting",
-  "name_zh": "厄羅克的鍛鍊"
- },
- {
-  "id": "paquates-pact",
-  "name": "Paquate's Pact",
-  "name_es": "Pacto de Paquate",
-  "name_pt": "Pacto de Paquate",
-  "name_fr": "Pacte de Paquate",
-  "name_de": "Paquates Pakt",
-  "name_ru": "Пакт Паквате",
-  "name_ja": "パクアテの契約",
-  "name_ko": "파콰테의 맹약",
-  "name_th": "Paquate's Pact",
-  "name_zh": "帕科特的協議"
- },
- {
-  "id": "vilentas-propulsion",
-  "name": "Vilenta's Propulsion",
-  "name_es": "Propulsión de Vilenta",
-  "name_pt": "Propulsão de Vilenta",
-  "name_fr": "Propulsion de Vilenta",
-  "name_de": "Vilentas Antrieb",
-  "name_ru": "Разгон Виленты",
-  "name_ja": "ヴィレンタの推進力",
-  "name_ko": "바일렌타의 추진",
-  "name_th": "Vilenta's Propulsion",
-  "name_zh": "范尼達的奮進"
- },
- {
-  "id": "ailiths-chimes",
-  "name": "Ailith's Chimes",
-  "name_es": "Campanas de Ailith",
-  "name_pt": "Carrilhão de Ailith",
-  "name_fr": "Carillons d'Ailith",
-  "name_de": "Ailiths Glockenspiel",
-  "name_ru": "Мелодия Эйлит",
-  "name_ja": "エイリスの鐘",
-  "name_ko": "아일리트의 종",
-  "name_th": "Ailith's Chimes",
-  "name_zh": "艾里絲的管鐘"
- },
- {
-  "id": "tecrods-revenge",
-  "name": "Tecrod's Revenge",
-  "name_es": "Venganza de Tecrod",
-  "name_pt": "Vingança de Tecrod",
-  "name_fr": "Vengeance de Tecrod",
-  "name_de": "Tecrods Rache",
-  "name_ru": "Месть Текрода",
-  "name_ja": "テクロッドの復讐",
-  "name_ko": "테크로드의 복수",
-  "name_th": "Tecrod's Revenge",
-  "name_zh": "特克羅德的復仇"
- },
- {
-  "id": "doedres-undoing",
-  "name": "Doedre's Undoing",
-  "name_es": "Destrucción de Doedre",
-  "name_pt": "Destruição de Doedre",
-  "name_fr": "Annulation de Doedre",
-  "name_de": "Doedres Ruin",
-  "name_ru": "Пагуба Доэдре",
-  "name_ja": "ドゥードリの災厄",
-  "name_ko": "도이드리의 파멸",
-  "name_th": "Doedre's Undoing",
-  "name_zh": "德瑞的毀滅"
- },
- {
-  "id": "rathas-assault",
-  "name": "Ratha's Assault",
-  "name_es": "Ataque de Ratha",
-  "name_pt": "Ataque de Ratha",
-  "name_fr": "Assaut de Ratha",
-  "name_de": "Rathas Angriff",
-  "name_ru": "Нападение Раты",
-  "name_ja": "ラサの強襲",
-  "name_ko": "라타의 공격",
-  "name_th": "Ratha's Assault",
-  "name_zh": "菈妲的強襲"
- },
- {
-  "id": "arjuns-medal",
-  "name": "Arjun's Medal",
-  "name_es": "Medalla de Arjun",
-  "name_pt": "Medalha de Arjun",
-  "name_fr": "Médaille d’Arjun",
-  "name_de": "Arjuns Medaille",
-  "name_ru": "Медаль Аржуна",
-  "name_ja": "アルジュンの勲章",
-  "name_ko": "아르준의 메달",
-  "name_th": "Arjun's Medal",
-  "name_zh": "亞瓊的獎章"
- },
- {
-  "id": "kaoms-madness",
-  "name": "Kaom's Madness",
-  "name_es": "Locura de Kaom",
-  "name_pt": "Loucura de Kaom",
-  "name_fr": "Folie de Kaom",
-  "name_de": "Kaoms Wahnsinn",
-  "name_ru": "Безумие Каома",
-  "name_ja": "カオムの狂気",
-  "name_ko": "카옴의 광기",
-  "name_th": "Kaom's Madness",
-  "name_zh": "岡姆的癲狂"
- },
- {
-  "id": "siones-temper",
-  "name": "Sione's Temper",
-  "name_es": "Temperamento de Sione",
-  "name_pt": "Temperamento de Sione",
-  "name_fr": "Tempérament de Sione",
-  "name_de": "Siones Temperament",
-  "name_ru": "Гнев Сионы",
-  "name_ja": "シオネの闘志",
-  "name_ko": "시온의 성미",
-  "name_th": "Sione's Temper",
-  "name_zh": "西奧妮的鍛鍊"
- },
- {
-  "id": "ixchels-torment",
-  "name": "Ixchel's Torment",
-  "name_es": "Tormento de Ixchel",
-  "name_pt": "Tormento de Ixchel",
-  "name_fr": "Tourment d'Ixchel",
-  "name_de": "Ixchels Qual",
-  "name_ru": "Мука Ишчейла",
-  "name_ja": "イシュチェルの苦悩",
-  "name_ko": "익스첼의 고통",
-  "name_th": "Ixchel's Torment",
-  "name_zh": "薩雷許的折磨"
- },
- {
-  "id": "romiras-requital",
-  "name": "Romira's Requital",
-  "name_es": "Compensación de Romira",
-  "name_pt": "Retribuição de Romira",
-  "name_fr": "Récompense de Romira",
-  "name_de": "Romiras Vergeltung",
-  "name_ru": "Расплата Ромиры",
-  "name_ja": "ロミラの報い",
-  "name_ko": "로미라의 보답",
-  "name_th": "Romira's Requital",
-  "name_zh": "羅米拉的報復"
- },
- {
-  "id": "tawhoas-tending",
-  "name": "Tawhoa's Tending",
-  "name_es": "Predisposición de Tawhoa",
-  "name_pt": "Trato de Tawhoa",
-  "name_fr": "Garde de Tawhoa",
-  "name_de": "Tawhoas Pflege",
-  "name_ru": "Забота Тахоа",
-  "name_ja": "タウホアの加護",
-  "name_ko": "타호아의 보살핌",
-  "name_th": "Tawhoa's Tending",
-  "name_zh": "塔赫亞的照顧"
- },
- {
-  "id": "dominus-grasp",
-  "name": "Dominus' Grasp",
-  "name_es": "Control de Dóminus",
-  "name_pt": "Domínio de Dominus",
-  "name_fr": "Poigne de Dominus",
-  "name_de": "Dominus' Griff",
-  "name_ru": "Хватка Владыки",
-  "name_ja": "ドミナスの掌握",
-  "name_ko": "도미누스의 장악",
-  "name_th": "Dominus' Grasp",
-  "name_zh": "神主的掌握"
- },
- {
-  "id": "diallas-desire",
-  "name": "Dialla's Desire",
-  "name_es": "Deseo de Dialla",
-  "name_pt": "Desejo de Dialla",
-  "name_fr": "Désir de Dialla",
-  "name_de": "Diallas Verlangen",
-  "name_ru": "Желание Диаллы",
-  "name_ja": "ディアーラの欲望",
-  "name_ko": "디알라의 갈망",
-  "name_th": "Dialla's Desire",
-  "name_zh": "達拉的渴望"
- },
- {
-  "id": "kalisas-crescendo",
-  "name": "Kalisa's Crescendo",
-  "name_es": "Crescendo de Kalisa",
-  "name_pt": "Crescente de Kalisa",
-  "name_fr": "Crescendo de Kalisa",
-  "name_de": "Kalisas Crescendo",
-  "name_ru": "Крещендо Калисы",
-  "name_ja": "カリサのクレッシェンド",
-  "name_ko": "칼리사의 크레센도",
-  "name_th": "Kalisa's Crescendo",
-  "name_zh": "卡莉莎的漸強"
- },
- {
-  "id": "kulemaks-dominion",
-  "name": "Kulemak's Dominion",
-  "name_es": "Dominio de Kulemak",
-  "name_pt": "Domínio de Kulemak",
-  "name_fr": "Domination de Kulemak",
-  "name_de": "Kulemaks Herrschaft",
-  "name_ru": "Господство Кулемака",
-  "name_ja": "クーラマクの支配",
-  "name_ko": "쿨레막의 지배",
-  "name_th": "Kulemak's Dominion",
-  "name_zh": "骷髏馬克的支配"
- },
- {
-  "id": "amanamus-tithe",
-  "name": "Amanamu's Tithe",
-  "name_es": "Diezmo de Amanamu",
-  "name_pt": "Dízimo de Amanamu",
-  "name_fr": "Dîme d'Amanamu",
-  "name_de": "Amanamus Zehnt",
-  "name_ru": "Десятина Аманаму",
-  "name_ja": "アマナムの十分の一税",
-  "name_ko": "아마나무의 십일조",
-  "name_th": "Amanamu's Tithe",
-  "name_zh": "阿姆那姆的稅賦"
- },
- {
-  "id": "xophs-pyre",
-  "name": "Xoph's Pyre",
-  "name_es": "Pira de Xoph",
-  "name_pt": "Pira de Xoph",
-  "name_fr": "Bûcher de Xoph",
-  "name_de": "Xophs Scheiterhaufen",
-  "name_ru": "Костёр Ксофа",
-  "name_ja": "ゾフの火葬",
-  "name_ko": "조프의 장작",
-  "name_th": "Xoph's Pyre",
-  "name_zh": "索伏的燃焰"
- },
- {
-  "id": "eshs-radiance",
-  "name": "Esh's Radiance",
-  "name_es": "Resplandor de Esh",
-  "name_pt": "Esplendor de Esh",
-  "name_fr": "Radiance d'Esh",
-  "name_de": "Eshs Glanz",
-  "name_ru": "Сияние Иш",
-  "name_ja": "エシュの輝き",
-  "name_ko": "에쉬의 광휘",
-  "name_th": "Esh's Radiance",
-  "name_zh": "艾許的光芒"
- },
- {
-  "id": "tuls-stillness",
-  "name": "Tul's Stillness",
-  "name_es": "Quietud de Tul",
-  "name_pt": "Quietude de Tul",
-  "name_fr": "Immobilité de Tul",
-  "name_de": "Tuls Stille",
-  "name_ru": "Безмолвие Тул",
-  "name_ja": "トゥルの静寂",
-  "name_ko": "툴의 고요",
-  "name_th": "Tul's Stillness",
-  "name_zh": "托沃的寧靜"
- },
- {
-  "id": "uul-netols-embrace",
-  "name": "Uul-Netol's Embrace",
-  "name_es": "Abrazo de Uul-Netol",
-  "name_pt": "Abraço de Uul-Netol",
-  "name_fr": "Étreinte d'Uul-Netol",
-  "name_de": "Uul-Netols Umarmung",
-  "name_ru": "Объятия Уул-Нетол",
-  "name_ja": "ウール・ネトルの抱擁",
-  "name_ko": "울네톨의 포옹",
-  "name_th": "Uul-Netol's Embrace",
-  "name_zh": "烏爾尼多的擁抱"
- },
- {
-  "id": "rakiatas-flow",
-  "name": "Rakiata's Flow",
-  "name_es": "Flujo de Rakiata",
-  "name_pt": "Fluxo de Rakiata",
-  "name_fr": "Flux de Rakiata",
-  "name_de": "Rakiatas Fluss",
-  "name_ru": "Поток Ракиаты",
-  "name_ja": "ラキアタの流れ",
-  "name_ko": "라키아타의 흐름",
-  "name_th": "Rakiata's Flow",
-  "name_zh": "萊基亞塔的流動"
- },
- {
-  "id": "garukhans-resolve",
-  "name": "Garukhan's Resolve",
-  "name_es": "Resolución de Garukhan",
-  "name_pt": "Determinação de Garukhan",
-  "name_fr": "Détermination de Garukhan",
-  "name_de": "Garukhans Entschlossenheit",
-  "name_ru": "Решимость Гарухан",
-  "name_ja": "ガルカーンの決意",
-  "name_ko": "가루칸의 투지",
-  "name_th": "Garukhan's Resolve",
-  "name_zh": "卡洛翰的決心"
- },
- {
-  "id": "tasalios-rhythm",
-  "name": "Tasalio's Rhythm",
-  "name_es": "Ritmo de Tasalio",
-  "name_pt": "Cadência de Tasalio",
-  "name_fr": "Rythme de Tasalio",
-  "name_de": "Tasalios Rhythmus",
-  "name_ru": "Ритм Тасалио",
-  "name_ja": "タサリオのリズム",
-  "name_ko": "타살리오의 리듬",
-  "name_th": "Tasalio's Rhythm",
-  "name_zh": "塔薩里奧的律動"
- },
- {
-  "id": "tacatis-ire",
-  "name": "Tacati's Ire",
-  "name_es": "Ira de Tacati",
-  "name_pt": "Ira de Tacati",
-  "name_fr": "Ire de Tacati",
-  "name_de": "Tacatis Zorn",
-  "name_ru": "Гнев Такати",
-  "name_ja": "タカティの怒り",
-  "name_ko": "타카티의 진노",
-  "name_th": "Tacati's Ire",
-  "name_zh": "特卡蒂的憤怒"
- },
- {
-  "id": "rigwalds-ferocity",
-  "name": "Rigwald's Ferocity",
-  "name_es": "Ferocidad de Rigwald",
-  "name_pt": "Ferocidade de Rigwald",
-  "name_fr": "Férocité de Rigwald",
-  "name_de": "Rigwalds Wildheit",
-  "name_ru": "Свирепость Ригвальда",
-  "name_ja": "リグワルドの獰猛",
-  "name_ko": "리그월드의 흉포함",
-  "name_th": "Rigwald's Ferocity",
-  "name_zh": "瑞佛的狂暴"
- },
- {
-  "id": "khatals-rejuvenation",
-  "name": "Khatal's Rejuvenation",
-  "name_es": "Rejuvenecimiento de Khatal",
-  "name_pt": "Rejuvenescimento de Khatal",
-  "name_fr": "Dynamisation de Khatal",
-  "name_de": "Khatals Verjüngung",
-  "name_ru": "Оживление Хаталя",
-  "name_ja": "カタルの活力",
-  "name_ko": "카탈의 회춘",
-  "name_th": "Khatal's Rejuvenation",
-  "name_zh": "卡塔爾的恢復"
- },
- {
-  "id": "bhatairs-vengeance",
-  "name": "Bhatair's Vengeance",
-  "name_es": "La venganza de Bhatair",
-  "name_pt": "Vingança de Bhatair",
-  "name_fr": "Vengeance de Bhatair",
-  "name_de": "Bhatairs Rache",
-  "name_ru": "Возмездие Батира",
-  "name_ja": "バタイルの復讐",
-  "name_ko": "바타이르의 복수",
-  "name_th": "Bhatair's Vengeance",
-  "name_zh": "瓦特爾的復仇"
- },
- {
-  "id": "uhtreds-exodus",
-  "name": "Uhtred's Exodus",
-  "name_es": "Éxodo de Uhtred",
-  "name_pt": "Êxodo de Uhtred",
-  "name_fr": "Exode d'Uthred",
-  "name_de": "Uhtreds Exodus",
-  "name_ru": "Исход Утреда",
-  "name_ja": "ウートレドの大移動",
-  "name_ko": "우트레드의 탈출",
-  "name_th": "Uhtred's Exodus",
-  "name_zh": "烏特雷的出走"
- },
- {
-  "id": "uhtreds-omen",
-  "name": "Uhtred's Omen",
-  "name_es": "Augurio de Uhtred",
-  "name_pt": "Presságio de Uhtred",
-  "name_fr": "Présage d'Uthred",
-  "name_de": "Uhtreds Omen",
-  "name_ru": "Знамение Утреда",
-  "name_ja": "ウートレドの前兆",
-  "name_ko": "우트레드의 징조",
-  "name_th": "Uhtred's Omen",
-  "name_zh": "烏特雷的徵兆"
- },
- {
-  "id": "uhtreds-augury",
-  "name": "Uhtred's Augury",
-  "name_es": "Presagio de Uhtred",
-  "name_pt": "Augúrio de Uhtred",
-  "name_fr": "Augure d'Uthred",
-  "name_de": "Uhtreds Wahrsagung",
-  "name_ru": "Предчувствие Утреда",
-  "name_ja": "ウートレドの予兆",
-  "name_ko": "우트레드의 점술",
-  "name_th": "Uhtred's Augury",
-  "name_zh": "烏特雷的占卜術"
- },
- {
-  "id": "daressos-passion",
-  "name": "Daresso's Passion",
-  "name_es": "Pasión de Daresso",
-  "name_pt": "Paixão de Daresso",
-  "name_fr": "Passion de Daresso",
-  "name_de": "Daressos Leidenschaft",
-  "name_ru": "Страсть Дарессо",
-  "name_ja": "ダレッソの熱情",
-  "name_ko": "다레소의 열정",
-  "name_th": "Daresso's Passion",
-  "name_zh": "德瑞索的熱情"
- },
- {
-  "id": "ahns-citadel",
-  "name": "Ahn's Citadel",
-  "name_es": "Ciudadela de Ahn",
-  "name_pt": "Cidadela de Ahn",
-  "name_fr": "Citadelle d'Ahn",
-  "name_de": "Ahns Zitadelle",
-  "name_ru": "Цитадель Ахна",
-  "name_ja": "アーンの城塞",
-  "name_ko": "안의 성채",
-  "name_th": "Ahn's Citadel",
-  "name_zh": "漢恩的城塞"
- },
- {
-  "id": "atziris-allure",
-  "name": "Atziri's Allure",
-  "name_es": "Atracción de Atziri",
-  "name_pt": "Charme de Atziri",
-  "name_fr": "Envoûtement d'Atziri",
-  "name_de": "Atziris Verlockung",
-  "name_ru": "Искушение Атзири",
-  "name_ja": "アッツィリの魅惑",
-  "name_ko": "앗지리의 매혹",
-  "name_th": "Atziri's Allure",
-  "name_zh": "阿茲里的魅惑"
- },
- {
-  "id": "hayoxis-fulmination",
-  "name": "Hayoxi's Fulmination",
-  "name_es": "Fulminación de Hayoxi",
-  "name_pt": "Fulminação de Hayoxi",
-  "name_fr": "Fulmination d'Hayoxi",
-  "name_de": "Hayoxis Wutausbruch",
-  "name_ru": "Взрыв Хайоши",
-  "name_ja": "ハヨキの電撃",
-  "name_ko": "하욕시의 뇌전",
-  "name_th": "Hayoxi's Fulmination",
-  "name_zh": "荷霖蔡的轟鳴"
- },
- {
-  "id": "zarokhs-refrain",
-  "name": "Zarokh's Refrain",
-  "name_es": "Inhibición de Zarokh",
-  "name_pt": "Lamento de Zarokh",
-  "name_fr": "Refrain de Zarokh",
-  "name_de": "Zarokhs Refrain",
-  "name_ru": "Рефрен Зарока",
-  "name_ja": "ザロクの反復",
-  "name_ko": "자로크의 절제",
-  "name_th": "Zarokh's Refrain",
-  "name_zh": "澤洛克的克制"
- },
- {
-  "id": "kurgals-leash",
-  "name": "Kurgal's Leash",
-  "name_es": "Control de Kurgal",
-  "name_pt": "Coleira de Kurgal",
-  "name_fr": "Laisse de Kurgal",
-  "name_de": "Kurgals Leine",
-  "name_ru": "Поводок Каргала",
-  "name_ja": "クルガルの鎖",
-  "name_ko": "쿠르갈의 가죽끈",
-  "name_th": "Kurgal's Leash",
-  "name_zh": "柯戈的繩索"
- },
- {
-  "id": "varashtas-blessing",
-  "name": "Varashta's Blessing",
-  "name_es": "Bendición de Varashta",
-  "name_pt": "Bênção de Varashta",
-  "name_fr": "Bénédiction de Varashta",
-  "name_de": "Varashtas Segen",
-  "name_ru": "Благословение Варашты",
-  "name_ja": "ヴァラシュタの祝福",
-  "name_ko": "바라시타의 축복",
-  "name_th": "Varashta's Blessing",
-  "name_zh": "瓦拉什塔的祝福"
- },
- {
-  "id": "arbiters-ignition",
-  "name": "Arbiter's Ignition",
-  "name_es": "Ignición del árbitro",
-  "name_pt": "Deflagração do Árbitro",
-  "name_fr": "Ignition de l'Arbitre",
-  "name_de": "Zündung des Richters",
-  "name_ru": "Воспламенение Арбитра",
-  "name_ja": "アービターの着火",
-  "name_ko": "중재자의 점화",
-  "name_th": "Arbiter's Ignition",
-  "name_zh": "仲裁者的燃灼"
- },
- {
-  "id": "arakaalis-lust",
-  "name": "Arakaali's Lust",
-  "name_es": "Lujuria de Arakaali",
-  "name_pt": "Lúxuria de Arakaali",
-  "name_fr": "Convoitise d'Arakaali",
-  "name_de": "Arakaalis Lust",
-  "name_ru": "Похоть Аракаали",
-  "name_ja": "アラカーリの肉欲",
-  "name_ko": "아라칼리의 욕망",
-  "name_th": "Arakaali's Lust",
-  "name_zh": "艾爾卡莉之慾"
- },
- {
-  "id": "xibaquas-rending",
-  "name": "Xibaqua's Rending",
-  "name_es": "Desgarro de Xibaqua",
-  "name_pt": "Ruptura de Xibaqua",
-  "name_fr": "Déchirure de Xibaqua",
-  "name_de": "Xibaquas Zerfleischung",
-  "name_ru": "Разрывание Шибаквы",
-  "name_ja": "シバクアの引き裂き",
-  "name_ko": "지바콰의 분리",
-  "name_th": "Xibaqua's Rending",
-  "name_zh": "賽巴昆的撕裂"
- },
- {
-  "id": "guatelitzis-ablation",
-  "name": "Guatelitzi's Ablation",
-  "name_es": "Ablación de Guatelitzi",
-  "name_pt": "Ablação de Guatelitzi",
-  "name_fr": "Ablation de Guatelitzi",
-  "name_de": "Guatelitzis Ablation",
-  "name_ru": "Отсечение Гвателитзи",
-  "name_ja": "グアテリッツィの切除",
-  "name_ko": "과텔리치의 삭마",
-  "name_th": "Guatelitzi's Ablation",
-  "name_zh": "瓜特利斯的消融"
- },
- {
-  "id": "atziris-communion",
-  "name": "Atziri's Communion",
-  "name_es": "Comunión de Atziri",
-  "name_pt": "Comunhão de Atziri",
-  "name_fr": "Communion d'Atziri",
-  "name_de": "Atziris Verbundenheit",
-  "name_ru": "Причастие Атзири",
-  "name_ja": "アッツィリの交感",
-  "name_ko": "앗지리의 성찬식",
-  "name_th": "Atziri's Communion",
-  "name_zh": "阿茲里的共融"
- },
- {
-  "id": "atziris-impatience",
-  "name": "Atziri's Impatience",
-  "name_es": "Impaciencia de Atziri",
-  "name_pt": "Impaciência de Atziri",
-  "name_fr": "Impatience d'Atziri",
-  "name_de": "Atziris Ungeduld",
-  "name_ru": "Нетерпение Атзири",
-  "name_ja": "アッツィリの短気",
-  "name_ko": "앗지리의 조바심",
-  "name_th": "Atziri's Impatience",
-  "name_zh": "阿茲里的不耐"
- },
- {
-  "id": "zerphis-infamy",
-  "name": "Zerphi's Infamy",
-  "name_es": "Infamia de Zerphi",
-  "name_pt": "Infâmia de Zerphi",
-  "name_fr": "Infamie de Zerphi",
-  "name_de": "Zerphis Schande",
-  "name_ru": "Бесславие Зерфи",
-  "name_ja": "ゼルフィの悪名",
-  "name_ko": "제르피의 악명",
-  "name_th": "Zerphi's Infamy",
-  "name_zh": "澤佛伊的惡名"
- },
- {
-  "id": "zarokhs-revolt",
-  "name": "Zarokh's Revolt",
-  "name_es": "Rebelión de Zarokh",
-  "name_pt": "Revolta de Zarokh",
-  "name_fr": "Révolte de Zarokh",
-  "name_de": "Zarokhs Aufstand",
-  "name_ru": "Мятеж Зарока",
-  "name_ja": "ザロクの反逆",
-  "name_ko": "자로크의 봉기",
-  "name_th": "Zarokh's Revolt",
-  "name_zh": "澤洛克的反叛"
- },
- {
-  "id": "oisins-oath",
-  "name": "Oisín's Oath",
-  "name_es": "Juramento de Oisín",
-  "name_pt": "Juramento de Oisín",
-  "name_fr": "Serment d'Oisín",
-  "name_de": "Oisíns Schwur",
-  "name_ru": "Клятва Исина",
-  "name_ja": "オシーンの誓い",
-  "name_ko": "오이신의 서약",
-  "name_th": "Oisín's Oath",
-  "name_zh": "歐辛的誓言"
- },
- {
-  "id": "cirels-cultivation",
-  "name": "Cirel's Cultivation",
-  "name_es": "Cultivo de Cirel",
-  "name_pt": "Cultivo de Cirel",
-  "name_fr": "Culture de Cirel",
-  "name_de": "Cirels Kultivierung",
-  "name_ru": "Культивация Сирэл",
-  "name_ja": "シレルの栽培",
-  "name_ko": "키렐의 함양",
-  "name_th": "Cirel's Cultivation",
-  "name_zh": "西瑞爾的耕植"
- },
- {
-  "id": "morganas-tempest",
-  "name": "Morgana's Tempest",
-  "name_es": "Tempestad de Morgana",
-  "name_pt": "Tormenta de Morgana",
-  "name_fr": "Tempête de Morgana",
-  "name_de": "Morganas Sturm",
-  "name_ru": "Буря Морганы",
-  "name_ja": "モルガナのテンペスト",
-  "name_ko": "모르가나의 폭풍",
-  "name_th": "Morgana's Tempest",
-  "name_zh": "魔甘娜的風暴"
- },
- {
-  "id": "her-declaration",
-  "name": "Her Declaration",
-  "name_es": "Su declaración",
-  "name_pt": "Sua Declaração",
-  "name_fr": "Sa déclaration",
-  "name_de": "Ihre Kundgebung",
-  "name_ru": "Её заявление",
-  "name_ja": "彼女の宣言",
-  "name_ko": "그녀의 선언",
-  "name_th": "Her Declaration",
-  "name_zh": "她的宣告"
- },
- {
-  "id": "prototype-seventeen",
-  "name": "Prototype Seventeen",
-  "name_es": "Prototipo diecisiete",
-  "name_pt": "Protótipo Dezessete",
-  "name_fr": "Prototype dix-sept",
-  "name_de": "Prototyp 17",
-  "name_ru": "Прототип семнадцать",
-  "name_ja": "プロトタイプ17号",
-  "name_ko": "프로토타입 17호",
-  "name_th": "Prototype Seventeen",
-  "name_zh": "十七號原型機"
- },
- {
-  "id": "seraphs-heart",
-  "name": "Seraph's Heart",
-  "name_es": "Corazón del serafín",
-  "name_pt": "Coração do Serafim",
-  "name_fr": "Cœur de Séraphin",
-  "name_de": "Seraphs Herz",
-  "name_ru": "Сердце серафима",
-  "name_ja": "セラフの心臓",
-  "name_ko": "고위 천사의 심장",
-  "name_th": "Seraph's Heart",
-  "name_zh": "神使之心"
- },
- {
-  "id": "uhtreds-rite",
-  "name": "Uhtred's Rite",
-  "name_es": "Rito de Uhtred",
-  "name_pt": "Rito de Uhtred",
-  "name_fr": "Rite d'Uhtred",
-  "name_de": "Uhtreds Ritus",
-  "name_ru": "Ритуал Утреда",
-  "name_ja": "ウートレドの儀式",
-  "name_ko": "우트레드의 의례",
-  "name_th": "Uhtred's Rite",
-  "name_zh": "烏特雷的儀式"
- },
- {
-  "id": "tricksters-shard",
-  "name": "Trickster's Shard",
-  "name_es": "Esquirla del Embaucador",
-  "name_pt": "Fragmento do Trapaceiro",
-  "name_fr": "Éclat du Malicieux",
-  "name_de": "Splitter des Schwindlers",
-  "name_ru": "Осколок Плута",
-  "name_ja": "トリックスターの破片",
-  "name_ko": "협잡꾼의 파편",
-  "name_th": "Trickster's Shard",
-  "name_zh": "欺詐者的碎片"
- },
- {
-  "id": "arbiters-reach",
-  "name": "Arbiter's Reach",
-  "name_es": "Alcance del árbitro",
-  "name_pt": "Alcance do Árbitro",
-  "name_fr": "Allonge de l'Arbitre",
-  "name_de": "Einfluss des Richters",
-  "name_ru": "Охват Арбитра",
-  "name_ja": "アービターの射程",
-  "name_ko": "중재자의 역량",
-  "name_th": "Arbiter's Reach",
-  "name_zh": "仲裁者的延伸"
- },
- {
-  "id": "tangmazus-thurible",
-  "name": "Tangmazu's Thurible",
-  "name_es": "Incensario de Tangmazu",
-  "name_pt": "Turíbulo de Tangmazu",
-  "name_fr": "Encensoir de Tangmazu",
-  "name_de": "Tangmazus Weihrauchfass",
-  "name_ru": "Кадильница Тангмазу",
-  "name_ja": "タングマズの香炉",
-  "name_ko": "탕마주의 향로",
-  "name_th": "Tangmazu's Thurible",
-  "name_zh": "湯馬祖的提爐"
- },
- {
-  "id": "eshs-prowess",
-  "name": "Esh's Prowess",
-  "name_es": "Destreza de Esh",
-  "name_pt": "Proeza de Esh",
-  "name_fr": "Prouesse d'Esh",
-  "name_de": "Eshs Tapferkeit",
-  "name_ru": "Умение Иш",
-  "name_ja": "エシュの武勇",
-  "name_ko": "에쉬의 기량",
-  "name_th": "Esh's Prowess",
-  "name_zh": "艾許的威能"
- },
- {
-  "id": "breachlords-rift",
-  "name": "Breachlord's Rift",
-  "name_es": "Grieta del Señor de la fisura",
-  "name_pt": "Fissura do Lorde da Fenda",
-  "name_fr": "Rupture du Seigneur de Brèche",
-  "name_de": "Riss des Riss-Fürsten",
-  "name_ru": "Разрыв повелителя Разлома",
-  "name_ja": "ブリーチロードの亀裂",
-  "name_ko": "균열 군주의 틈새",
-  "name_th": "Breachlord's Rift",
-  "name_zh": "裂痕領主的裂隙"
- },
- {
-  "id": "breachlords-amalgam",
-  "name": "Breachlord's Amalgam",
-  "name_es": "Amalgama del Señor de la fisura",
-  "name_pt": "Amálgama do Lorde da Fenda",
-  "name_fr": "Amalgame du Seigneur de Brèche",
-  "name_de": "Vereinigung der Rissfürsten",
-  "name_ru": "Слияние Повелителя Разлома",
-  "name_ja": "ブリーチロードの融合体",
-  "name_ko": "균열 군주의 융합체",
-  "name_th": "Breachlord's Amalgam",
-  "name_zh": "裂痕領主的融合"
- },
- {
-  "id": "vruuns-aftermath",
-  "name": "Vruun's Aftermath",
-  "name_es": "Repercusión de Vrunn",
-  "name_pt": "Sequelas de Vruun",
-  "name_fr": "Répercussions de Vruun",
-  "name_de": "Vruuns Nachwirkungen",
-  "name_ru": "Последствие Рууна",
-  "name_ja": "ヴルーンの余波",
-  "name_ko": "브룬의 여파",
-  "name_th": "Vruun's Aftermath",
-  "name_zh": "弗倫的餘波"
- },
- {
-  "id": "vruuns-inevitability",
-  "name": "Vruun's Inevitability",
-  "name_es": "Inevitabilidad de Vruun",
-  "name_pt": "Inevitabilidade de Vruun",
-  "name_fr": "Inévitabilité de Vruun",
-  "name_de": "Vruuns Unausweichlichkeit",
-  "name_ru": "Неизбежность Рууна",
-  "name_ja": "ヴルーンの必然",
-  "name_ko": "브룬의 필연",
-  "name_th": "Vruun's Inevitability",
-  "name_zh": "弗倫的必然"
- },
- {
-  "id": "uhtreds-constellation",
-  "name": "Uhtred's Constellation",
-  "name_es": "Constelación de Uhtred",
-  "name_pt": "Constelação de Uhtred",
-  "name_fr": "Constellation d'Uthred",
-  "name_de": "Uhtreds Sternbild",
-  "name_ru": "Созвездие Утреда",
-  "name_ja": "ウートレドの星座",
-  "name_ko": "우트레드의 별자리",
-  "name_th": "Uhtred's Constellation",
-  "name_zh": "烏特雷的星座"
- },
- {
-  "id": "medveds-felling",
-  "name": "Medved's Felling",
-  "name_es": "Sentimiento de Medved",
-  "name_pt": "Sentimento de Medved",
-  "name_fr": "Chute de Medved",
-  "name_de": "Medveds Fall",
-  "name_ru": "Неистовство Медведя",
-  "name_ja": "メドヴェッドの伐採",
-  "name_ko": "메드베드의 살상",
-  "name_th": "Medved's Felling",
-  "name_zh": "梅德偉的殞落"
- },
- {
-  "id": "voranas-siege",
-  "name": "Vorana's Siege",
-  "name_es": "Asedio de Vorana",
-  "name_pt": "Cerco de Vorana",
-  "name_fr": "Siège de Vorana",
-  "name_de": "Voranas Belagerung",
-  "name_ru": "Осада Вораны",
-  "name_ja": "ヴォラナの包囲",
-  "name_ko": "보라나의 공성",
-  "name_th": "Vorana's Siege",
-  "name_zh": "沃拉娜的圍攻"
- },
- {
-  "id": "styrns-mountain",
-  "name": "Styrn's Mountain",
-  "name_es": "Montaña de Styrn",
-  "name_pt": "Montanha de Styrn",
-  "name_fr": "Montagne de Styrn",
-  "name_de": "Styrns Berg",
-  "name_ru": "Гора Стирна",
-  "name_ja": "スターンの山",
-  "name_ko": "스티른의 산",
-  "name_th": "Styrn's Mountain",
-  "name_zh": "斯塔恩的山巔"
- },
- {
-  "id": "styrns-ferocity",
-  "name": "Styrn's Ferocity",
-  "name_es": "Ferocidad de Styrn",
-  "name_pt": "Ferocidade de Styrn",
-  "name_fr": "Férocité de Styrn",
-  "name_de": "Styrns Wildheit",
-  "name_ru": "Свирепость Стирна",
-  "name_ja": "スターンの獰猛さ",
-  "name_ko": "스티른의 흉포함",
-  "name_th": "Styrn's Ferocity",
-  "name_zh": "斯塔恩的暴行"
- },
- {
-  "id": "styrns-anthem",
-  "name": "Styrn's Anthem",
-  "name_es": "Himno de Styrn",
-  "name_pt": "Hino de Styrn",
-  "name_fr": "Hymne de Styrn",
-  "name_de": "Styrns Hymne",
-  "name_ru": "Гимн Стирна",
-  "name_ja": "スターンの賛歌",
-  "name_ko": "스티른의 찬가",
-  "name_th": "Styrn's Anthem",
-  "name_zh": "斯塔恩的贊歌"
- },
- {
-  "id": "cathas-brilliance",
-  "name": "Catha's Brilliance",
-  "name_es": "Genio de Catha",
-  "name_pt": "Genialidade de Catha",
-  "name_fr": "Brillance de Catha",
-  "name_de": "Cathas Brillanz",
-  "name_ru": "Великолепие Каты",
-  "name_ja": "キャサの輝き",
-  "name_ko": "캐사의 광채",
-  "name_th": "Catha's Brilliance",
-  "name_zh": "凱莎的輝煌"
- },
- {
-  "id": "mórrigans-insight",
-  "name": "Mórrigan's Insight",
-  "name_es": "Percepción de Mórrigan",
-  "name_pt": "Perspicácia de Mórrigan",
-  "name_fr": "Clairvoyance de la Mórrigan",
-  "name_de": "Mórrigans Erkenntnis",
-  "name_ru": "Проницательность Морриган",
-  "name_ja": "モリガンの洞察",
-  "name_ko": "모리건의 통찰",
-  "name_th": "Mórrigan's Insight",
-  "name_zh": "莫里根的洞察"
- },
- {
-  "id": "tuls-avalanche",
-  "name": "Tul's Avalanche",
-  "name_es": "Avalancha de Tul",
-  "name_pt": "Avalanche de Tul",
-  "name_fr": "Avalanche de Tul",
-  "name_de": "Tuls Lawine",
-  "name_ru": "Лавина Тул",
-  "name_ja": "トゥルの雪崩",
-  "name_ko": "툴의 산사태",
-  "name_th": "Tul's Avalanche",
-  "name_zh": "托沃的雪崩"
- },
- {
-  "id": "olroths-hubris",
-  "name": "Olroth's Hubris",
-  "name_es": "Arrogancia de Olroth",
-  "name_pt": "Arrogância de Olroth",
-  "name_fr": "Orgueil d'Olroth",
-  "name_de": "Olroths Hochmut",
-  "name_ru": "Гордыня Олрота",
-  "name_ja": "オルロスの驕り",
-  "name_ko": "올로스의 오만",
-  "name_th": "Olroth's Hubris",
-  "name_zh": "奧爾羅斯的傲慢"
- },
- {
-  "id": "olroths-conviction",
-  "name": "Olroth's Conviction",
-  "name_es": "Convicción de Olroth",
-  "name_pt": "Convicção de Olroth",
-  "name_fr": "Conviction d'Olroth",
-  "name_de": "Olroths Überzeugung",
-  "name_ru": "Убеждённость Олрота",
-  "name_ja": "オルロスの信念",
-  "name_ko": "올로스의 신념",
-  "name_th": "Olroth's Conviction",
-  "name_zh": "奧爾羅斯的信念"
  },
  {
   "id": "waystone-1",

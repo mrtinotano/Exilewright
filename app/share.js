@@ -12,7 +12,7 @@ const POB_ASC = { Deadeye: 'Ranger1', Pathfinder: 'Ranger3', Amazon: 'Huntress1'
   'Abyssal Lich': 'Witch3b', Stormweaver: 'Sorceress1', Chronomancer: 'Sorceress2', 'Disciple of Varashta': 'Sorceress3',
   'Martial Artist': 'Monk1', Invoker: 'Monk2', 'Acolyte of Chayula': 'Monk3' };
 const POB_SLOT = { weapon: 'Weapon 1', offhand: 'Weapon 2', helmet: 'Helmet', body: 'Body Armour', gloves: 'Gloves', boots: 'Boots',
-  amulet: 'Amulet', ring1: 'Ring 1', ring2: 'Ring 2', ring3: 'Ring 3', belt: 'Belt', flask1: 'Flask 1', flask2: 'Flask 2', charm1: 'Charm 1', charm2: 'Charm 2', charm3: 'Charm 3',
+  amulet: 'Amulet', ring1: 'Ring 1', ring2: 'Ring 2', ring3: 'Ring 3', belt: 'Belt', flask1: 'Flask 1', flask2: 'Flask 2', charm1: 'Charm 1', charm2: 'Charm 2', charm3: 'Charm 3', charm4: 'Charm 4', charm5: 'Charm 5', charm6: 'Charm 6',
   'swap:weapon': 'Weapon 1 Swap', 'swap:offhand': 'Weapon 2 Swap' };   // weapon set II
 const rev = o => Object.fromEntries(Object.entries(o).map(([k, v]) => [String(v), k]));
 const ASC_OF = rev(POB_ASC), SLOT_OF = rev(POB_SLOT), CLASS_OF = rev(POB_CLASS);
@@ -164,7 +164,7 @@ const INVENTORY = {   // game InventoryId + position, from PoB's generated src/D
   weapon: ['Weapon1', 0], offhand: ['Offhand1', 0], helmet: ['Helm1', 0], body: ['BodyArmour1', 0], gloves: ['Gloves1', 0],
   boots: ['Boots1', 0], amulet: ['Amulet1', 0], ring1: ['Ring1', 0], ring2: ['Ring2', 0], belt: ['Belt1', 0],
   flask1: ['Flask1', 0], flask2: ['Flask1', 1], charm1: ['Flask1', 2], charm2: ['Flask1', 3], charm3: ['Flask1', 4] };
-export const TREE_VERSION = '0.5';
+export const TREE_VERSION = '1.0';
 export function toBuildFile(b, ctx, en = false) {   // en: in English, not the page's language
   const st = ctx.ascStart(b.asc), byName = Object.fromEntries(ctx.gems.map(g => [g.name, g]));
   // the game's ascendancy id is the one in its start node's id (AscendancyWitch1Start__ -> Witch1)

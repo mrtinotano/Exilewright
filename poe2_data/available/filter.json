@@ -109,6 +109,18 @@
    "name_zh": "護符"
   },
   {
+   "name": "Crest Shields",
+   "name_es": "Escudos heráldicos",
+   "name_pt": "Escudos-brasão",
+   "name_fr": "Écus ",
+   "name_de": "Wappenschilde",
+   "name_ru": "Гербовые щиты",
+   "name_ja": "クレストシールド",
+   "name_ko": "문양 방패",
+   "name_th": "โล่สลักตรา",
+   "name_zh": "紋章盾"
+  },
+  {
    "name": "Crossbows",
    "name_es": "Ballestas",
    "name_pt": "Bestas",
@@ -119,6 +131,18 @@
    "name_ko": "쇠뇌",
    "name_th": "หน้าไม้",
    "name_zh": "十字弓"
+  },
+  {
+   "name": "Daggers",
+   "name_es": "Dagas",
+   "name_pt": "Adagas",
+   "name_fr": "Dagues",
+   "name_de": "Dolche",
+   "name_ru": "Кинжалы",
+   "name_ja": "短剣",
+   "name_ko": "단검",
+   "name_th": "มีด",
+   "name_zh": "匕首"
   },
   {
    "name": "Expedition Logbook",
@@ -289,6 +313,18 @@
    "name_zh": "單手錘"
   },
   {
+   "name": "One Hand Swords",
+   "name_es": "Espadas a una mano",
+   "name_pt": "Espadas de Uma Mão",
+   "name_fr": "Épées à une main",
+   "name_de": "Einhandschwerter",
+   "name_ru": "Одноручные мечи",
+   "name_ja": "片手剣",
+   "name_ko": "한손 검",
+   "name_th": "ดาบมือเดียว",
+   "name_zh": "單手劍"
+  },
+  {
    "name": "Pinnacle Keys",
    "name_es": "Llaves de jefes finales",
    "name_pt": "Chaves Supremas",
@@ -371,18 +407,6 @@
    "name_ko": "셉터",
    "name_th": "คทา",
    "name_zh": "權杖"
-  },
-  {
-   "name": "Shields",
-   "name_es": "Escudos",
-   "name_pt": "Escudos",
-   "name_fr": "Boucliers",
-   "name_de": "Schilde",
-   "name_ru": "Щиты",
-   "name_ja": "盾",
-   "name_ko": "방패",
-   "name_th": "โล่",
-   "name_zh": "盾"
   },
   {
    "name": "Skill Gems",
@@ -469,6 +493,30 @@
    "name_zh": "魔符"
   },
   {
+   "name": "Targes",
+   "name_es": "Targes",
+   "name_pt": "Tarjas",
+   "name_fr": "Targes",
+   "name_de": "Tartschen",
+   "name_ru": "Тарджеты",
+   "name_ja": "タージ",
+   "name_ko": "타지",
+   "name_th": "ทาร์จ",
+   "name_zh": "圓盾"
+  },
+  {
+   "name": "Tower Shields",
+   "name_es": "Escudos torre",
+   "name_pt": "Escudos Torreões",
+   "name_fr": "Pavois",
+   "name_de": "Turmschilde",
+   "name_ru": "Ростовые щиты",
+   "name_ja": "タワーシールド",
+   "name_ko": "거대 방패",
+   "name_th": "โล่สูง",
+   "name_zh": "塔盾"
+  },
+  {
    "name": "Trial Coins",
    "name_es": "Monedas de la prueba",
    "name_pt": "Moedas da Provação",
@@ -491,6 +539,18 @@
    "name_ko": "양손 철퇴",
    "name_th": "กระบองสองมือ",
    "name_zh": "雙手錘"
+  },
+  {
+   "name": "Two Hand Swords",
+   "name_es": "Espadas a dos manos",
+   "name_pt": "Espadas de Duas Mãos",
+   "name_fr": "Épées à deux mains",
+   "name_de": "Zweihandschwerter",
+   "name_ru": "Двуручные мечи",
+   "name_ja": "両手剣",
+   "name_ko": "양손 검",
+   "name_th": "ดาบสองมือ",
+   "name_zh": "雙手劍"
   },
   {
    "name": "Uncut Skill Gems",
@@ -4844,7 +4904,7 @@
   },
   {
    "name": "The Greatwolf's Rune of Claws",
-   "name_es": "Runa de garras del Gran lobo",
+   "name_es": "Runa de garras del Gran Lobo",
    "name_pt": "Runa das Garras do Grande Lobo",
    "name_fr": "Rune des Griffes du Grand loup",
    "name_de": "Großwolfs Rune der Klauen",
@@ -4857,7 +4917,7 @@
   },
   {
    "name": "The Greatwolf's Rune of Willpower",
-   "name_es": "Runa de voluntad del Gran lobo",
+   "name_es": "Runa de voluntad del Gran Lobo",
    "name_pt": "Runa da Determinação do Grande Lobo",
    "name_fr": "Rune de la Volonté du Grand loup",
    "name_de": "Großwolfs Rune der Willenskraft",
@@ -5150,7 +5210,7 @@
    "name_ru": "Ядро душ жаростойкости Хайоши",
    "name_ja": "ハヨキの耐熱のソウルコア",
    "name_ko": "하욕시의 내열의 영혼 핵",
-   "name_th": "แกนวิญญาณเฮโยคี กันหนาว",
+   "name_th": "แกนวิญญาณกันความร้อนของเฮโยคี",
    "name_zh": "荷霖蔡的隔熱靈魂核心",
    "class": "Augment"
   },
@@ -5163,7 +5223,7 @@
    "name_ru": "Ядро душ изоляции Залатля",
    "name_ja": "ザラトルの絶縁のソウルコア",
    "name_ko": "잘라틀의 절연의 영혼 핵",
-   "name_th": "แกนวิญญาณซาลาทัล กันประจุ",
+   "name_th": "แกนวิญญาณกันประจุของซาลาทัล",
    "name_zh": "札爾特的絕緣靈魂核心",
    "class": "Augment"
   },
@@ -5176,7 +5236,7 @@
    "name_ru": "Ядро душ подавления Топотанте",
    "name_ja": "トポタンテの軽減のソウルコア",
    "name_ko": "토포탄테의 완화의 영혼 핵",
-   "name_th": "แกนวิญญาณโทโปทันเท กันร้อน",
+   "name_th": "แกนวิญญาณลดทอนของโทโปทันเท",
    "name_zh": "托波譚提的阻挫靈魂核心",
    "class": "Augment"
   },
@@ -5189,7 +5249,7 @@
    "name_ru": "Ядро душ отступления Атмохвы",
    "name_ja": "アトモフアの退却のソウルコア",
    "name_ko": "앗모후아의 후퇴의 영혼 핵",
-   "name_th": "แกนวิญญาณแอตโมฮัว หลบหนี",
+   "name_th": "แกนวิญญาณหลบหนีของแอตโมฮัว ",
    "name_zh": "艾特瑪哈的撤退靈魂核心",
    "class": "Augment"
   },
@@ -5202,7 +5262,7 @@
    "name_ru": "Ядро душ потока Квиполатля",
    "name_ja": "キポラトルの流れのソウルコア",
    "name_ko": "퀴폴라틀의 흐름의 영혼 핵",
-   "name_th": "แกนวิญญาณคุยโปลาทัล ลื่นไหล",
+   "name_th": "แกนวิญญาณลื่นไหลของคุยโปลาทัล",
    "name_zh": "克特帕托的流動靈魂核心",
    "class": "Augment"
   },
@@ -5215,7 +5275,7 @@
    "name_ru": "Ядро душ свирепости Цамото",
    "name_ja": "ザモトの凶暴性のソウルコア",
    "name_ko": "자모토의 흉포함의 영혼 핵",
-   "name_th": "แกนวิญญาณซาโมโท เกรี้ยวกราด",
+   "name_th": "แกนวิญญาณเกรี้ยวกราดของซาโมโท",
    "name_zh": "薩摩特的狂暴靈魂核心",
    "class": "Augment"
   },
@@ -5228,7 +5288,7 @@
    "name_ru": "Ядро душ истощения Уромоти",
    "name_ja": "ウルモティの希薄化のソウルコア",
    "name_ko": "우로모티의 감쇠의 영혼 핵",
-   "name_th": "แกนวิญญาณอูรูมอที บั่นทอน",
+   "name_th": "แกนวิญญาณบั่นทอนของอูรูมอที",
    "name_zh": "烏爾摩堤的消減靈魂核心",
    "class": "Augment"
   },
@@ -5241,7 +5301,7 @@
    "name_ru": "Ядро душ нападения Опилоти",
    "name_ja": "オピロティの強襲のソウルコア",
    "name_ko": "오필로티의 맹공의 영혼 핵",
-   "name_th": "แกนวิญญาณโอพิโลที จู่โจม",
+   "name_th": "แกนวิญญาณจู่โจมของโอพิโลที",
    "name_zh": "歐派理堤的攻擊靈魂核心",
    "class": "Augment"
   },
@@ -5254,7 +5314,7 @@
    "name_ru": "Ядро душ выносливости Гвателитзи",
    "name_ja": "グアテリッツィの忍耐のソウルコア",
    "name_ko": "과텔리치의 인내의 영혼 핵",
-   "name_th": "แกนวิญญาณกวาทาลิตซี ทนทาน",
+   "name_th": "แกนวิญญาณทนทานของกวาทาลิตซี",
    "name_zh": "瓜特利斯的的耐久靈魂核心",
    "class": "Augment"
   },
@@ -5267,7 +5327,7 @@
    "name_ru": "Ядро душ могущества Шопека",
    "name_ja": "ゾペックの力のソウルコア",
    "name_ko": "조펙의 힘의 영혼 핵",
-   "name_th": "แกนวิญญาณโจเพค พลัง",
+   "name_th": "แกนวิญญาณพลังของโจเพค",
    "name_zh": "柔派克的力量靈魂核心",
    "class": "Augment"
   },
@@ -5280,7 +5340,7 @@
    "name_ru": "Ядро душ оздоровления Эстазунти",
    "name_ja": "エスタザンティの再起のソウルコア",
    "name_ko": "에스타준티의 요양의 영혼 핵",
-   "name_th": "แกนวิญญาณเอสตาซุนที พักฟื้น",
+   "name_th": "แกนวิญญาณพักฟื้นของเอสตาซุนที",
    "name_zh": "艾斯祖太的康復靈魂核心",
    "class": "Augment"
   },
@@ -5293,7 +5353,7 @@
    "name_ru": "Ядро душ недуга Такати",
    "name_ja": "タカティの病苦のソウルコア",
    "name_ko": "타카티의 수난의 영혼 핵",
-   "name_th": "แกนวิญญาณทาคาที โรคภัย",
+   "name_th": "แกนวิญญาณโรคภัยของทาคาที",
    "name_zh": "特卡蒂的苦痛靈魂核心",
    "class": "Augment"
   },
@@ -5306,7 +5366,7 @@
    "name_ru": "Ядро душ войны Чолотля",
    "name_ja": "チョロトルの戦のソウルコア",
    "name_ko": "촐로틀의 전쟁의 영혼 핵",
-   "name_th": "แกนวิญญาณโชโลทัล สงคราม",
+   "name_th": "แกนวิญญาณสงครามของโชโลทัล",
    "name_zh": "斯拉托的戰爭靈魂核心",
    "class": "Augment"
   },
@@ -5319,7 +5379,7 @@
    "name_ru": "Ядро душ гнусности Ситаквалотля",
    "name_ja": "シタクアロトルの不快のソウルコア",
    "name_ko": "시타콰로틀의 부정의 영혼 핵",
-   "name_th": "แกนวิญญาณซีทาคัวลอทัล โสมม",
+   "name_th": "แกนวิญญาณโสมมของซีทาคัวลอทัล",
    "name_zh": "希特克拉多的腐壞靈魂核心",
    "class": "Augment"
   },
@@ -5332,7 +5392,7 @@
    "name_ru": "Ядро душ господства Шипокадо",
    "name_ja": "ジポカドの支配のソウルコア",
    "name_ko": "지포카도의 지배의 영혼 핵",
-   "name_th": "แกนวิญญาณจีโปคาโด ปกครอง",
+   "name_th": "แกนวิญญาณปกครองของจีโปคาโด",
    "name_zh": "賽匹卡托的支配靈魂核心",
    "class": "Augment"
   },
@@ -5345,7 +5405,7 @@
    "name_ru": "Ядро душ автоматизации Джиквани",
    "name_ja": "ジクアニの自動化のソウルコア",
    "name_ko": "지콰니의 자동화 영혼 핵",
-   "name_th": "แกนวิญญาณฮิคัวนี อัตโนมัติ",
+   "name_th": "แกนวิญญาณอัตโนมัติของฮิคัวนี",
    "name_zh": "吉卡尼的自動化靈魂核心",
    "class": "Augment"
   },
@@ -5358,7 +5418,7 @@
    "name_ru": "Ядро душ злословия Джиквани",
    "name_ja": "ジクアニの呪詛のソウルコア",
    "name_ko": "지콰니의 악담 영혼 핵",
-   "name_th": "แกนวิญญาณฮิคัวนี สาปแช่ง",
+   "name_th": "แกนวิญญาณสาปแช่งของฮิคัวนี",
    "name_zh": "吉卡尼的惡語靈魂核心",
    "class": "Augment"
   },
@@ -5371,7 +5431,7 @@
    "name_ru": "Ядро душ нацеливания Джиквани",
    "name_ja": "ジクアニの照準のソウルコア",
    "name_ko": "지콰니의 대상 지정 영혼 핵",
-   "name_th": "แกนวิญญาณฮิคัวนี ตั้งเป้าหมาย",
+   "name_th": "แกนวิญญาณตั้งเป้าหมายของฮิคัวนี",
    "name_zh": "吉卡尼的索敵靈魂核心",
    "class": "Augment"
   },
@@ -5384,7 +5444,7 @@
    "name_ru": "Ядро душ сплочения Джиквани",
    "name_ja": "ジクアニの決起のソウルコア",
    "name_ko": "지콰니의 재집결 영혼 핵",
-   "name_th": "แกนวิญญาณฮิคัวนี ระดมทัพ",
+   "name_th": "แกนวิญญาณระดมทัพของฮิคัวนี",
    "name_zh": "吉卡尼的號召靈魂核心",
    "class": "Augment"
   },
@@ -5397,7 +5457,7 @@
    "name_ru": "Ядро душ сияния Джиквани",
    "name_ja": "ジクアニの光輝のソウルコア",
    "name_ko": "지콰니의 광휘 영혼 핵",
-   "name_th": "แกนวิญญาณฮิคัวนี แผ่รังสี",
+   "name_th": "แกนวิญญาณแผ่รังสีของฮิคัวนี",
    "name_zh": "吉卡尼的輝耀靈魂核心",
    "class": "Augment"
   },
@@ -5410,7 +5470,7 @@
    "name_ru": "Ядро душ отсечения Джиквани",
    "name_ja": "ジクアニの切断のソウルコア",
    "name_ko": "지콰니의 단절 영혼 핵",
-   "name_th": "แกนวิญญาณฮิคัวนี ตัดขาด",
+   "name_th": "แกนวิญญาณตัดขาดของฮิคัวนี",
    "name_zh": "吉卡尼的斷切靈魂核心",
    "class": "Augment"
   },
@@ -5423,7 +5483,7 @@
    "name_ru": "Ядро душ зыбкости Джиквани",
    "name_ja": "ジクアニの波動のソウルコア",
    "name_ko": "지콰니의 물결 영혼 핵",
-   "name_th": "แกนวิญญาณฮิคัวนี กระเพื่อม",
+   "name_th": "แกนวิญญาณกระเพื่อมของฮิคัวนี",
    "name_zh": "吉卡尼的漣漪靈魂核心",
    "class": "Augment"
   },
@@ -5436,7 +5496,7 @@
    "name_ru": "Ядро душ сотрясения Джиквани",
    "name_ja": "ジクアニの震動のソウルコア",
    "name_ko": "지콰니의 진동 영혼 핵",
-   "name_th": "แกนวิญญาณฮิคัวนี สั่นไหว",
+   "name_th": "แกนวิญญาณสั่นไหวของฮิคัวนี",
    "name_zh": "吉卡尼的震顫靈魂核心",
    "class": "Augment"
   },
@@ -5449,7 +5509,7 @@
    "name_ru": "Ядро душ боеприпасов Джиквани",
    "name_ja": "ジクアニの弾薬のソウルコア",
    "name_ko": "지콰니의 군수품 영혼 핵",
-   "name_th": "แกนวิญญาณฮิคัวนี ยุทโธปกรณ์",
+   "name_th": "แกนวิญญาณยุทโธปกรณ์ของฮิคัวนี",
    "name_zh": "吉卡尼的彈藥靈魂核心",
    "class": "Augment"
   },
@@ -5462,7 +5522,7 @@
    "name_ru": "Ядро душ ловушек Джиквани",
    "name_ja": "ジクアニの罠のソウルコア",
    "name_ko": "지콰니의 올가미 영혼 핵",
-   "name_th": "แกนวิญญาณฮิคัวนี บ่วง",
+   "name_th": "แกนวิญญาณบ่วงของฮิคัวนี",
    "name_zh": "吉卡尼的陷阱靈魂核心",
    "class": "Augment"
   },
@@ -5475,7 +5535,7 @@
    "name_ru": "Ядро душ изобилия Джиквани",
    "name_ja": "ジクアニの豊富さのソウルコア",
    "name_ko": "지콰니의 풍부 영혼 핵",
-   "name_th": "แกนวิญญาณฮิคัวนี อุดมสมบูรณ์",
+   "name_th": "แกนวิญญาณอุดมสมบูรณ์ของฮิคัวนี",
    "name_zh": "吉卡尼的豐饒靈魂核心",
    "class": "Augment"
   },
@@ -5488,7 +5548,7 @@
    "name_ru": "Ядро душ шквалов Джиквани",
    "name_ja": "ジクアニの突風のソウルコア",
    "name_ko": "지콰니의 돌풍 영혼 핵",
-   "name_th": "แกนวิญญาณฮิคัวนี พายุฝน",
+   "name_th": "แกนวิญญาณพายุฝนของฮิคัวนี",
    "name_zh": "吉卡尼的狂風靈魂核心",
    "class": "Augment"
   },
@@ -5501,7 +5561,7 @@
    "name_ru": "Ядро душ раскатов Джиквани",
    "name_ja": "ジクアニの雷鳴のソウルコア",
    "name_ko": "지콰니의 천둥 영혼 핵",
-   "name_th": "แกนวิญญาณฮิคัวนี กัมปนาท",
+   "name_th": "แกนวิญญาณกัมปนาทของฮิคัวนี",
    "name_zh": "吉卡尼的雷鳴靈魂核心",
    "class": "Augment"
   },
@@ -5514,7 +5574,7 @@
    "name_ru": "Ядро душ служения Атзири",
    "name_ja": "アッツィリの献身のソウルコア",
    "name_ko": "앗지리의 헌신 영혼 핵",
-   "name_th": "แกนวิญญาณอัถสิริ จงรักภักดี",
+   "name_th": "แกนวิญญาณจงรักภักดีของอัถสิริ",
    "name_zh": "阿茲里的奉獻靈魂核心",
    "class": "Augment"
   },
@@ -5527,7 +5587,7 @@
    "name_ru": "Ядро душ жизнеспособности Атзири",
    "name_ja": "アッツィリの活力のソウルコア",
    "name_ko": "앗지리의 활력 영혼 핵",
-   "name_th": "แกนวิญญาณอัถสิริ กำลังวังชา",
+   "name_th": "แกนวิญญาณกำลังวังชาของอัถสิริ",
    "name_zh": "阿茲里的活力靈魂核心",
    "class": "Augment"
   },
@@ -5540,7 +5600,7 @@
    "name_ru": "Ядро душ ревности Атзири",
    "name_ja": "アッツィリの俊敏のソウルコア",
    "name_ko": "앗지리의 기민성 영혼 핵",
-   "name_th": "แกนวิญญาณอัถสิริ กระชุ่มกระชวย",
+   "name_th": "แกนวิญญาณกระชุ่มกระชวยของอัถสิริ",
    "name_zh": "阿茲里的敏捷靈魂核心",
    "class": "Augment"
   },
@@ -5553,7 +5613,7 @@
    "name_ru": "Ядро душ привития Атзири",
    "name_ja": "アッツィリの接種のソウルコア",
    "name_ko": "앗지리의 접종 영혼 핵",
-   "name_th": "แกนวิญญาณอัถสิริ ปลูกเชื้อ",
+   "name_th": "แกนวิญญาณปลูกเชื้อของอัถสิริ",
    "name_zh": "阿茲里的免疫靈魂核心",
    "class": "Augment"
   },
@@ -5566,7 +5626,7 @@
    "name_ru": "Ядро душ Визомы",
    "name_ja": "ヴィゾマのソウルコア",
    "name_ko": "비조마의 영혼 핵",
-   "name_th": "แกนวิญญาณ วิโซมา",
+   "name_th": "แกนวิญญาณแห่งวิโซมา",
    "name_zh": "威索瑪靈魂核心",
    "class": "Augment"
   },
@@ -5579,7 +5639,7 @@
    "name_ru": "Ядро душ Такати",
    "name_ja": "タカティのソウルコア",
    "name_ko": "타카티의 영혼 핵",
-   "name_th": "แกนวิญญาณ ทาคาที",
+   "name_th": "แกนวิญญาณแห่งทาคาที",
    "name_zh": "特卡蒂靈魂核心",
    "class": "Augment"
   },
@@ -5592,7 +5652,7 @@
    "name_ru": "Ядро душ Опилоти",
    "name_ja": "オピロティのソウルコア",
    "name_ko": "오필로티의 영혼 핵",
-   "name_th": "แกนวิญญาณ โอพิโลที",
+   "name_th": "แกนวิญญาณแห่งโอพิโลที",
    "name_zh": "歐派理堤靈魂核心",
    "class": "Augment"
   },
@@ -5605,7 +5665,7 @@
    "name_ru": "Ядро душ Джиквани",
    "name_ja": "ジクアニのソウルコア",
    "name_ko": "지콰니의 영혼 핵",
-   "name_th": "แกนวิญญาณ ฮิคัวนี",
+   "name_th": "แกนวิญญาณแห่งฮิคัวนี",
    "name_zh": "吉卡尼靈魂核心",
    "class": "Augment"
   },
@@ -5618,7 +5678,7 @@
    "name_ru": "Ядро душ Залатля",
    "name_ja": "ザラトルのソウルコア",
    "name_ko": "잘라틀의 영혼 핵",
-   "name_th": "แกนวิญญาณ ซาลาทัล",
+   "name_th": "แกนวิญญาณแห่งซาลาทัล",
    "name_zh": "札爾特靈魂核心",
    "class": "Augment"
   },
@@ -5631,7 +5691,7 @@
    "name_ru": "Ядро душ Ситаквалотля",
    "name_ja": "シアクラトルのソウルコア",
    "name_ko": "시타콰로틀의 영혼 핵",
-   "name_th": "แกนวิญญาณ ซีทาคัวลอทัล",
+   "name_th": "แกนวิญญาณแห่งซีทาคัวลอทัล",
    "name_zh": "希特克拉多靈魂核心",
    "class": "Augment"
   },
@@ -5644,7 +5704,7 @@
    "name_ru": "Ядро душ Пухварте",
    "name_ja": "プフアーテのソウルコア",
    "name_ko": "푸후알테의 영혼 핵",
-   "name_th": "แกนวิญญาณ พูฮวาเท",
+   "name_th": "แกนวิญญาณแห่งพูฮวาเท",
    "name_zh": "普希瓦爾靈魂核心",
    "class": "Augment"
   },
@@ -5657,7 +5717,7 @@
    "name_ru": "Ядро душ Цамото",
    "name_ja": "ザモトのソウルコア",
    "name_ko": "자모토의 영혼 핵",
-   "name_th": "แกนวิญญาณ ซาโมโท",
+   "name_th": "แกนวิญญาณแห่งซาโมโท",
    "name_zh": "薩摩特靈魂核心",
    "class": "Augment"
   },
@@ -5670,7 +5730,7 @@
    "name_ru": "Ядро душ Шопека",
    "name_ja": "ゾペックのソウルコア",
    "name_ko": "조펙의 영혼 핵",
-   "name_th": "แกนวิญญาณ โจเพค",
+   "name_th": "แกนวิญญาณแห่งโจเพค",
    "name_zh": "柔派克靈魂核心",
    "class": "Augment"
   },
@@ -5683,7 +5743,7 @@
    "name_ru": "Ядро душ Азкапы",
    "name_ja": "アズカパのソウルコア",
    "name_ko": "아즈카파의 영혼 핵",
-   "name_th": "แกนวิญญาณ แอซคาพา",
+   "name_th": "แกนวิญญาณแห่งแอซคาพา",
    "name_zh": "艾斯卡巴靈魂核心",
    "class": "Augment"
   },
@@ -5696,7 +5756,7 @@
    "name_ru": "Ядро душ Топотанте",
    "name_ja": "トポタンテのソウルコア",
    "name_ko": "토포탄테의 영혼 핵",
-   "name_th": "แกนวิญญาณ โทโปทันเท",
+   "name_th": "แกนวิญญาณแห่งโทโปทันเท",
    "name_zh": "塔普塔特靈魂核心",
    "class": "Augment"
   },
@@ -5709,7 +5769,7 @@
    "name_ru": "Ядро душ Квиполатля",
    "name_ja": "クイポラトルのソウルコア",
    "name_ko": "퀴폴라틀의 영혼 핵",
-   "name_th": "แกนวิญญาณ คุยโปลาทัล",
+   "name_th": "แกนวิญญาณแห่งคุยโปลาทัล",
    "name_zh": "克特帕托靈魂核心",
    "class": "Augment"
   },
@@ -5722,7 +5782,7 @@
    "name_ru": "Ядро душ Тикабы",
    "name_ja": "ティカバのソウルコア",
    "name_ko": "티카바의 영혼 핵",
-   "name_th": "แกนวิญญาณ ทีคาบา",
+   "name_th": "แกนวิญญาณแห่งทีคาบา",
    "name_zh": "堤卡巴靈魂核心",
    "class": "Augment"
   },
@@ -5735,7 +5795,7 @@
    "name_ru": "Ядро душ Атмохвы",
    "name_ja": "アトモフアのソウルコア",
    "name_ko": "앗모후아의 영혼 핵",
-   "name_th": "แกนวิญญาณ แอตโมฮัว",
+   "name_th": "แกนวิญญาณแห่งแอตโมฮัว",
    "name_zh": "艾特瑪哈靈魂核心",
    "class": "Augment"
   },
@@ -5748,7 +5808,7 @@
    "name_ru": "Ядро душ Чолотля",
    "name_ja": "チョロトルのソウルコア",
    "name_ko": "촐로틀의 영혼 핵",
-   "name_th": "แกนวิญญาณ โชโลทัล",
+   "name_th": "แกนวิญญาณแห่งโชโลทัล",
    "name_zh": "斯拉托靈魂核心",
    "class": "Augment"
   },
@@ -5761,7 +5821,7 @@
    "name_ru": "Ядро душ Зантипи",
    "name_ja": "ザンティーピのソウルコア",
    "name_ko": "잔티피의 영혼 핵",
-   "name_th": "แกนวิญญาณ ซานทีพี",
+   "name_th": "แกนวิญญาณแห่งซานทีพี",
    "name_zh": "善堤比靈魂核心",
    "class": "Augment"
   },
@@ -7183,6 +7243,344 @@
    "class": "Trial Coins"
   },
   {
+   "name": "Shortsword",
+   "name_es": "Espada corta",
+   "name_pt": "Espada Curta",
+   "name_fr": "Épée courte",
+   "name_de": "Kurzschwert",
+   "name_ru": "Короткий меч",
+   "name_ja": "ショートソード",
+   "name_ko": "절단도",
+   "name_th": "Shortsword",
+   "name_zh": "短劍",
+   "class": "One Hand Swords"
+  },
+  {
+   "name": "Broadsword",
+   "name_es": "Espada ancha",
+   "name_pt": "Espada Larga",
+   "name_fr": "Épée large",
+   "name_de": "Breitschwert",
+   "name_ru": "Широкий меч",
+   "name_ja": "ブロードソード",
+   "name_ko": "넓적검",
+   "name_th": "Broadsword",
+   "name_zh": "闊劍",
+   "class": "One Hand Swords"
+  },
+  {
+   "name": "Sanctuary Sword",
+   "name_es": "Espada de santuario",
+   "name_pt": "Lâmina do Santuário",
+   "name_fr": "Lame du sanctuaire",
+   "name_de": "Heiliges Schwert",
+   "name_ru": "Алтарный меч",
+   "name_ja": "サンクチュアリーソード",
+   "name_ko": "성역 칼날",
+   "name_th": "Sanctuary Sword",
+   "name_zh": "聖域之劍",
+   "class": "One Hand Swords"
+  },
+  {
+   "name": "Scimitar",
+   "name_es": "Cimitarra",
+   "name_pt": "Cimitarra",
+   "name_fr": "Cimeterre",
+   "name_de": "Krummsäbel",
+   "name_ru": "Скимитар",
+   "name_ja": "シミター",
+   "name_ko": "시미터",
+   "name_th": "Scimitar",
+   "name_zh": "短彎刀",
+   "class": "One Hand Swords"
+  },
+  {
+   "name": "Charred Shortsword",
+   "name_es": "Espada corta quemada",
+   "name_pt": "Espada Curta Carbonizada",
+   "name_fr": "Épée courte roussie",
+   "name_de": "Verkohltes Kurzschwert",
+   "name_ru": "Обугленный короткий меч",
+   "name_ja": "黒焦げのショートソード",
+   "name_ko": "까맣게 탄 절단도",
+   "name_th": "Charred Shortsword",
+   "name_zh": "焦黑短劍",
+   "class": "One Hand Swords"
+  },
+  {
+   "name": "Sickle Sword",
+   "name_es": "Espada segadora",
+   "name_pt": "Espada-falce",
+   "name_fr": "Épée falciforme",
+   "name_de": "Sichelschwert",
+   "name_ru": "Хопеш",
+   "name_ja": "シックルソード",
+   "name_ko": "낫 검",
+   "name_th": "Sickle Sword",
+   "name_zh": "鐮劍",
+   "class": "One Hand Swords"
+  },
+  {
+   "name": "Slaughter Blade",
+   "name_es": "Hoja de sacrificio",
+   "name_pt": "Lâmina de Massacre",
+   "name_fr": "Lame meurtrière",
+   "name_de": "Schlachtklinge",
+   "name_ru": "Клинок бойни",
+   "name_ja": "スローターブレード",
+   "name_ko": "살육 칼날",
+   "name_th": "Slaughter Blade",
+   "name_zh": "殘暴之刃",
+   "class": "One Hand Swords"
+  },
+  {
+   "name": "Treasured Blade",
+   "name_es": "Hoja atesorada",
+   "name_pt": "Lâmina Preciosa",
+   "name_fr": "Lame précieuse",
+   "name_de": "Geschätzte Klinge",
+   "name_ru": "Драгоценный клинок",
+   "name_ja": "宝剣",
+   "name_ko": "간수해둔 칼날",
+   "name_th": "Treasured Blade",
+   "name_zh": "貴重刀刃",
+   "class": "One Hand Swords"
+  },
+  {
+   "name": "Cutlass",
+   "name_es": "Alfanje",
+   "name_pt": "Cutlass",
+   "name_fr": "Sabre d'abordage",
+   "name_de": "Entermesser",
+   "name_ru": "Абордажная сабля",
+   "name_ja": "カットラス",
+   "name_ko": "커틀라스",
+   "name_th": "Cutlass",
+   "name_zh": "軍用長刃",
+   "class": "One Hand Swords"
+  },
+  {
+   "name": "Runic Shortsword",
+   "name_es": "Espada corta rúnica",
+   "name_pt": "Espada Curta Rúnica",
+   "name_fr": "Épée courte runique",
+   "name_de": "Runenbesetztes Kurzschwert",
+   "name_ru": "Рунический короткий меч",
+   "name_ja": "ルーンのショートソード",
+   "name_ko": "룬 절단도",
+   "name_th": "Runic Shortsword",
+   "name_zh": "符文短劍",
+   "class": "One Hand Swords"
+  },
+  {
+   "name": "Kopis",
+   "name_es": "Kopis",
+   "name_pt": "Cópis",
+   "name_fr": "Kopis",
+   "name_de": "Kopis",
+   "name_ru": "Копис",
+   "name_ja": "コピス",
+   "name_ko": "코피스",
+   "name_th": "Kopis",
+   "name_zh": "柯庇斯彎刀",
+   "class": "One Hand Swords"
+  },
+  {
+   "name": "Commander Sword",
+   "name_es": "Espada de comandante",
+   "name_pt": "Espada de Comandante",
+   "name_fr": "Épée de commandant",
+   "name_de": "Kommandantenschwert",
+   "name_ru": "Меч командира",
+   "name_ja": "指揮官の剣",
+   "name_ko": "지휘관 검",
+   "name_th": "Commander Sword",
+   "name_zh": "指揮官劍",
+   "class": "One Hand Swords"
+  },
+  {
+   "name": "Falchion",
+   "name_es": "Bracamarte",
+   "name_pt": "Alfanje",
+   "name_fr": "Fauchon",
+   "name_de": "Falchion",
+   "name_ru": "Фальшион",
+   "name_ja": "ファルシオン",
+   "name_ko": "언월도",
+   "name_th": "Falchion",
+   "name_zh": "厚背刀",
+   "class": "One Hand Swords"
+  },
+  {
+   "name": "Corroded Longsword",
+   "name_es": "Espada larga corroída",
+   "name_pt": "Espada Longa Corroída",
+   "name_fr": "Épée longue corrodée",
+   "name_de": "Korrodiertes Langschwert",
+   "name_ru": "Ржавый длинный меч",
+   "name_ja": "腐食したロングソード",
+   "name_ko": "부식된 장검",
+   "name_th": "Corroded Longsword",
+   "name_zh": "腐蝕長劍",
+   "class": "Two Hand Swords"
+  },
+  {
+   "name": "Bastard Sword",
+   "name_es": "Espada bastarda",
+   "name_pt": "Espada Bastarda",
+   "name_fr": "Épée bâtarde",
+   "name_de": "Anderthalbhänder",
+   "name_ru": "Меч-бастард",
+   "name_ja": "バスタードソード",
+   "name_ko": "바스타드",
+   "name_th": "Bastard Sword",
+   "name_zh": "半手劍",
+   "class": "Two Hand Swords"
+  },
+  {
+   "name": "Vampiric Longsword",
+   "name_es": "Espada larga vampírica",
+   "name_pt": "Espada Longa Vampírica",
+   "name_fr": "Épée longue vampirique",
+   "name_de": "Vampirisches Langschwert",
+   "name_ru": "Длинный меч-кровопийца",
+   "name_ja": "吸血のロングソード",
+   "name_ko": "흡혈 장검",
+   "name_th": "Vampiric Longsword",
+   "name_zh": "吸血長劍",
+   "class": "Two Hand Swords"
+  },
+  {
+   "name": "Rippled Longsword",
+   "name_es": "Espada larga ondulada",
+   "name_pt": "Espada Longa Ondulada",
+   "name_fr": "Épée longue ondulée",
+   "name_de": "Geriffeltes Langschwert",
+   "name_ru": "Волнообразный длинный меч",
+   "name_ja": "波紋のロングソード",
+   "name_ko": "파문 장검",
+   "name_th": "Rippled Longsword",
+   "name_zh": "波紋長劍",
+   "class": "Two Hand Swords"
+  },
+  {
+   "name": "Ritual Sword",
+   "name_es": "Espada de ritual",
+   "name_pt": "Espada Ritualística",
+   "name_fr": "Épée rituelle",
+   "name_de": "Ritualschwert",
+   "name_ru": "Ритуальный меч",
+   "name_ja": "リチュアルソード",
+   "name_ko": "의식 검",
+   "name_th": "Ritual Sword",
+   "name_zh": "祭儀長劍",
+   "class": "Two Hand Swords"
+  },
+  {
+   "name": "Arced Blade",
+   "name_es": "Hoja arqueada",
+   "name_pt": "Lâmina Arqueada",
+   "name_fr": "Épée longue arquée",
+   "name_de": "Gebogene Klinge",
+   "name_ru": "Изогнутый клинок",
+   "name_ja": "アークドブレード",
+   "name_ko": "원호 칼날",
+   "name_th": "Arced Blade",
+   "name_zh": "弧形彎刀",
+   "class": "Two Hand Swords"
+  },
+  {
+   "name": "Flourished Longsword",
+   "name_es": "Espada larga con florituras",
+   "name_pt": "Espada Longa Ornamentada",
+   "name_fr": "Épée longue ornée",
+   "name_de": "Verziertes Langschwert",
+   "name_ru": "Расцвеченный длинный меч",
+   "name_ja": "装飾のロングソード",
+   "name_ko": "과시용 장검",
+   "name_th": "Flourished Longsword",
+   "name_zh": "華飾長劍",
+   "class": "Two Hand Swords"
+  },
+  {
+   "name": "Saw Blade",
+   "name_es": "Hoja serrada",
+   "name_pt": "Lâmina Serrilhada",
+   "name_fr": "Lame de scie",
+   "name_de": "Sägeklinge",
+   "name_ru": "Зазубренный клинок",
+   "name_ja": "ソーブレード",
+   "name_ko": "톱날",
+   "name_th": "Saw Blade",
+   "name_zh": "鋸齒大劍",
+   "class": "Two Hand Swords"
+  },
+  {
+   "name": "Arming Longsword",
+   "name_es": "Espada larga armada",
+   "name_pt": "Espada Longa de Combate",
+   "name_fr": "Épée longue d'armement",
+   "name_de": "Geschärftes Langschwert",
+   "name_ru": "Эспадон",
+   "name_ja": "アーミングロングソード",
+   "name_ko": "무장 장검",
+   "name_th": "Arming Longsword",
+   "name_zh": "武裝長劍",
+   "class": "Two Hand Swords"
+  },
+  {
+   "name": "Chieftain Sword",
+   "name_es": "Espada de Jefe de guerra",
+   "name_pt": "Espada do Caudilho",
+   "name_fr": "Épée de chef tribal",
+   "name_de": "Stammesführerschwert",
+   "name_ru": "Меч вождя",
+   "name_ja": "チーフテンソード",
+   "name_ko": "부족장 검",
+   "name_th": "Chieftain Sword",
+   "name_zh": "酋長長劍",
+   "class": "Two Hand Swords"
+  },
+  {
+   "name": "Claymore",
+   "name_es": "Espadón",
+   "name_pt": "Espadão",
+   "name_fr": "Claymore",
+   "name_de": "Claymore",
+   "name_ru": "Клеймор",
+   "name_ja": "クレイモア",
+   "name_ko": "클레이모어",
+   "name_th": "Claymore",
+   "name_zh": "雙手大劍",
+   "class": "Two Hand Swords"
+  },
+  {
+   "name": "Twilight Longsword",
+   "name_es": "Espada larga de crepúsculo",
+   "name_pt": "Espada Longa do Crepúsculo",
+   "name_fr": "Épée longue du crépuscule",
+   "name_de": "Zwielicht-Langschwert",
+   "name_ru": "Сумеречный длинный меч",
+   "name_ja": "黄昏のロングソード",
+   "name_ko": "황혼 장검",
+   "name_th": "Twilight Longsword",
+   "name_zh": "暮光長劍",
+   "class": "Two Hand Swords"
+  },
+  {
+   "name": "Montante",
+   "name_es": "Montante",
+   "name_pt": "Montante",
+   "name_fr": "Montante",
+   "name_de": "Montante",
+   "name_ru": "Монтанте",
+   "name_ja": "マンタンテ",
+   "name_ko": "몬탄테",
+   "name_th": "Montante",
+   "name_zh": "蒙坦特大劍",
+   "class": "Two Hand Swords"
+  },
+  {
    "name": "Wooden Club",
    "name_es": "Porra de madera",
    "name_pt": "Clava de Madeira",
@@ -7306,7 +7704,7 @@
    "name_fr": "Gourdin en jade",
    "name_de": "Jadekeule",
    "name_ru": "Нефритовая дубинка",
-   "name_ja": "翡翠の棍棒",
+   "name_ja": "ヒスイの棍棒",
    "name_ko": "비취 곤봉",
    "name_th": "Jade Club",
    "name_zh": "玉製棍棒",
@@ -7372,9 +7770,9 @@
    "name_de": "Gefällte Großkeule",
    "name_ru": "Дубина из пня",
    "name_ja": "倒木のグレートクラブ",
-   "name_ko": "쓰러진 대곤봉",
+   "name_ko": "벌채목 대곤봉",
    "name_th": "Felled Greatclub",
-   "name_zh": "墮落巨棍棒",
+   "name_zh": "伐倒巨棍棒",
    "class": "Two Hand Maces"
   },
   {
@@ -7395,7 +7793,7 @@
    "name_es": "Mazo de forja",
    "name_pt": "Marreta de Forja",
    "name_fr": "Massue forgée",
-   "name_de": "Ambosshammer",
+   "name_de": "Berserkerhammer",
    "name_ru": "Кузнечный молот",
    "name_ja": "鍜治場の大槌",
    "name_ko": "대장간 대형 망치",
@@ -7638,15 +8036,15 @@
    "class": "Spears"
   },
   {
-   "name": "Sword Spear",
-   "name_es": "Lanza espada",
-   "name_pt": "Lança-espada",
-   "name_fr": "Lance-épée",
-   "name_de": "Schwertspeer",
+   "name": "Bladed Spear",
+   "name_es": "Lanza de cuchillas",
+   "name_pt": "Lança Laminada",
+   "name_fr": "Lance à lame",
+   "name_de": "Klingenspeer",
    "name_ru": "Копьё-меч",
-   "name_ja": "ソードスピア",
-   "name_ko": "검 창",
-   "name_th": "Sword Spear",
+   "name_ja": "刃付きのスピア",
+   "name_ko": "칼날 창",
+   "name_th": "Bladed Spear",
    "name_zh": "劍刃長矛",
    "class": "Spears"
   },
@@ -7675,6 +8073,175 @@
    "name_th": "Helix Spear",
    "name_zh": "螺旋長矛",
    "class": "Spears"
+  },
+  {
+   "name": "Glass Shank",
+   "name_es": "Navaja de vidrio",
+   "name_pt": "Punhal de Vidro",
+   "name_fr": "Surin en verre",
+   "name_de": "Umwickelte Scherbe",
+   "name_ru": "Осколок стекла",
+   "name_ja": "ガラスの短剣",
+   "name_ko": "유리 단도",
+   "name_th": "Glass Shank",
+   "name_zh": "玻璃利片",
+   "class": "Daggers"
+  },
+  {
+   "name": "Crone Knife",
+   "name_es": "Cuchillo de bruja",
+   "name_pt": "Faca da Bruxa Velha",
+   "name_fr": "Couteau de mégère",
+   "name_de": "Küchenmesser",
+   "name_ru": "Старый нож",
+   "name_ja": "老婆のナイフ",
+   "name_ko": "노파 단도",
+   "name_th": "Crone Knife",
+   "name_zh": "巫婆小刀",
+   "class": "Daggers"
+  },
+  {
+   "name": "Simple Dagger",
+   "name_es": "Daga simple",
+   "name_pt": "Adaga Simples",
+   "name_fr": "Dague simple",
+   "name_de": "Einfacher Dolch",
+   "name_ru": "Простой кинжал",
+   "name_ja": "簡素な短剣",
+   "name_ko": "단순한 단검",
+   "name_th": "Simple Dagger",
+   "name_zh": "簡易匕首",
+   "class": "Daggers"
+  },
+  {
+   "name": "Skinning Knife",
+   "name_es": "Cuchillo para despellejar",
+   "name_pt": "Faca de Esfolar",
+   "name_fr": "Couteau à dépecer",
+   "name_de": "Kürschnermesser",
+   "name_ru": "Нож скорняка",
+   "name_ja": "剥ぎ取りナイフ",
+   "name_ko": "무두질용 단도",
+   "name_th": "Skinning Knife",
+   "name_zh": "剝皮刀",
+   "class": "Daggers"
+  },
+  {
+   "name": "Moon Dagger",
+   "name_es": "Daga de la luna",
+   "name_pt": "Adaga da Lua",
+   "name_fr": "Dague lunaire",
+   "name_de": "Monddolch",
+   "name_ru": "Лунный кинжал",
+   "name_ja": "月の短剣",
+   "name_ko": "달의 단검",
+   "name_th": "Moon Dagger",
+   "name_zh": "月之匕首",
+   "class": "Daggers"
+  },
+  {
+   "name": "Engraved Knife",
+   "name_es": "Cuchillo grabado",
+   "name_pt": "Faca Gravada",
+   "name_fr": "Couteau gravé",
+   "name_de": "Graviertes Messer",
+   "name_ru": "Нож с гравировкой",
+   "name_ja": "彫刻のナイフ",
+   "name_ko": "아로새긴 단도",
+   "name_th": "Engraved Knife",
+   "name_zh": "紋刻小刀",
+   "class": "Daggers"
+  },
+  {
+   "name": "Obsidian Dagger",
+   "name_es": "Daga de obsidiana",
+   "name_pt": "Adaga de Obsidiana",
+   "name_fr": "Dague en obsidienne",
+   "name_de": "Obsidiandolch",
+   "name_ru": "Обсидиановый кинжал",
+   "name_ja": "黒曜石の短剣",
+   "name_ko": "흑요석 단검",
+   "name_th": "Obsidian Dagger",
+   "name_zh": "黑曜石匕首",
+   "class": "Daggers"
+  },
+  {
+   "name": "Bloodletting Dagger",
+   "name_es": "Daga de sangría",
+   "name_pt": "Adaga Dessangradora",
+   "name_fr": "Dague de saignée",
+   "name_de": "Aderlass-Dolch",
+   "name_ru": "Кинжал кровопускателя",
+   "name_ja": "瀉血の短剣",
+   "name_ko": "출혈 과다 단검",
+   "name_th": "Bloodletting Dagger",
+   "name_zh": "出血匕首",
+   "class": "Daggers"
+  },
+  {
+   "name": "Mail Breaker",
+   "name_es": "Rompemallas",
+   "name_pt": "Fura-malhas",
+   "name_fr": "Brise-mailles",
+   "name_de": "Kettenbrecher",
+   "name_ru": "Пробиватель доспеха",
+   "name_ja": "メイルブレイカー",
+   "name_ko": "사슬옷 분쇄기",
+   "name_th": "Mail Breaker",
+   "name_zh": "鎖甲破壞者",
+   "class": "Daggers"
+  },
+  {
+   "name": "Phantom Kris",
+   "name_es": "Kris fantasmal",
+   "name_pt": "Kris Fantasma",
+   "name_fr": "Kriss fantôme",
+   "name_de": "Phantom-Kris",
+   "name_ru": "Фантомный крис",
+   "name_ja": "ファントムクリス",
+   "name_ko": "혼령 크리스",
+   "name_th": "Phantom Kris",
+   "name_zh": "幻影曲刃",
+   "class": "Daggers"
+  },
+  {
+   "name": "Parrying Dagger",
+   "name_es": "Daga de quite",
+   "name_pt": "Adaga de Aparamento",
+   "name_fr": "Dague de parade",
+   "name_de": "Parierdolch",
+   "name_ru": "Дага",
+   "name_ja": "受け流しの短剣",
+   "name_ko": "흘려보내는 단검",
+   "name_th": "Parrying Dagger",
+   "name_zh": "格擋匕首",
+   "class": "Daggers"
+  },
+  {
+   "name": "Charged Dirk",
+   "name_es": "Dirk cargado",
+   "name_pt": "Dirk Carregada",
+   "name_fr": "Poignard chargé",
+   "name_de": "Geladener Langdolch",
+   "name_ru": "Заряженный кортик",
+   "name_ja": "チャージダーク",
+   "name_ko": "충전된 날붙이",
+   "name_th": "Charged Dirk",
+   "name_zh": "充能短劍",
+   "class": "Daggers"
+  },
+  {
+   "name": "Cinquedea",
+   "name_es": "Cinquedea",
+   "name_pt": "Cinquedea",
+   "name_fr": "Cinquedea",
+   "name_de": "Cinquedea",
+   "name_ru": "Чинкуэда",
+   "name_ja": "チンクエディア",
+   "name_ko": "친퀘디아",
+   "name_th": "Cinquedea",
+   "name_zh": "五指短劍",
+   "class": "Daggers"
   },
   {
    "name": "Wrapped Quarterstaff",
@@ -7807,16 +8374,16 @@
    "class": "Quarterstaves"
   },
   {
-   "name": "Wyrm Quarterstaff",
-   "name_es": "Bastón de guiverno",
-   "name_pt": "Bastão da Serpe",
-   "name_fr": "Bâton de combat du wyrm",
-   "name_de": "Wyrm-Kampfstab",
-   "name_ru": "Боевой посох змия",
-   "name_ja": "ワームクォータースタッフ",
-   "name_ko": "아룡 육척봉",
-   "name_th": "Wyrm Quarterstaff",
-   "name_zh": "蠕蟲細杖",
+   "name": "Aeonic Quarterstaff",
+   "name_es": "Bastón de eones",
+   "name_pt": "Bastão Eônico",
+   "name_fr": "Bâton de combat éonique",
+   "name_de": "Äonenkampfstab",
+   "name_ru": "Извечный боевой посох",
+   "name_ja": "永劫のクォータースタッフ",
+   "name_ko": "영겁의 육척봉",
+   "name_th": "Aeonic Quarterstaff",
+   "name_zh": "亙古細杖",
    "class": "Quarterstaves"
   },
   {
@@ -8912,16 +9479,16 @@
    "class": "Body Armours"
   },
   {
-   "name": "Armoured Vest",
-   "name_es": "Jubón acorazado",
-   "name_pt": "Colete Blindado",
-   "name_fr": "Tunique blindée",
-   "name_de": "Gepanzerte Weste",
-   "name_ru": "Бригантный доспех",
-   "name_ja": "装甲ベスト",
-   "name_ko": "장갑을 두른 조끼",
-   "name_th": "Armoured Vest",
-   "name_zh": "裝甲背心",
+   "name": "Adorned Coat",
+   "name_es": "Coselete adornado",
+   "name_pt": "Casaco Adornado",
+   "name_fr": "Pardessus adorné",
+   "name_de": "Verziertes Wams",
+   "name_ru": "Украшенная куртка",
+   "name_ja": "装飾コート",
+   "name_ko": "치장된 외투",
+   "name_th": "Adorned Coat",
+   "name_zh": "飾裝大衣",
    "class": "Body Armours"
   },
   {
@@ -9055,16 +9622,16 @@
    "class": "Body Armours"
   },
   {
-   "name": "Plated Raiment",
-   "name_es": "Atuendo blindado",
-   "name_pt": "Indumentária de Placas",
-   "name_fr": "Vêtement plaqué",
-   "name_de": "Plattiertes Gewand",
-   "name_ru": "Окованное одеяние",
-   "name_ja": "装甲の装束",
-   "name_ko": "판금 의복",
-   "name_th": "Plated Raiment",
-   "name_zh": "鎧甲之衣",
+   "name": "Scholar's Raiment",
+   "name_es": "Atuendo del erudito",
+   "name_pt": "Indumentária do Erudito",
+   "name_fr": "Vêtement d'érudit",
+   "name_de": "Gelehrtengewand",
+   "name_ru": "Одеяние учёного",
+   "name_ja": "学者の装束",
+   "name_ko": "학자의 의복",
+   "name_th": "Scholar's Raiment",
+   "name_zh": "學士法衣",
    "class": "Body Armours"
   },
   {
@@ -9081,16 +9648,16 @@
    "class": "Body Armours"
   },
   {
-   "name": "Enlightened Robe",
-   "name_es": "Túnica iluminada",
-   "name_pt": "Traje Iluminado",
-   "name_fr": "Robe éclairée",
-   "name_de": "Erleuchtete Robe",
-   "name_ru": "Наряд просвещённого",
-   "name_ja": "覚者のローブ",
-   "name_ko": "계몽의 로브",
-   "name_th": "Enlightened Robe",
-   "name_zh": "啟蒙長袍",
+   "name": "Arcane Raiment",
+   "name_es": "Atuendo arcano",
+   "name_pt": "Indumentária Arcana",
+   "name_fr": "Vêtement arcanique",
+   "name_de": "Arkanes Gewand",
+   "name_ru": "Колдовские одежды",
+   "name_ja": "アーケインの装束",
+   "name_ko": "비전 의복",
+   "name_th": "Arcane Raiment",
+   "name_zh": "奧術之衣",
    "class": "Body Armours"
   },
   {
@@ -9127,7 +9694,7 @@
    "name_de": "Vagabunden-Rüstung",
    "name_ru": "Доспех бродяги",
    "name_ja": "放浪者の鎧",
-   "name_ko": "방랑자 방어구",
+   "name_ko": "떠돌이 방어구",
    "name_th": "Vagabond Armour",
    "name_zh": "流浪者護甲",
    "class": "Body Armours"
@@ -9744,16 +10311,16 @@
    "class": "Helmets"
   },
   {
-   "name": "Armoured Cap",
-   "name_es": "Gorro reforzado",
-   "name_pt": "Gorro Blindado",
-   "name_fr": "Capuchon blindé",
-   "name_de": "Panzerkappe",
-   "name_ru": "Защитный капюшон",
-   "name_ja": "装甲帽子",
-   "name_ko": "장갑을 두른 모자",
-   "name_th": "Armoured Cap",
-   "name_zh": "裝甲便帽",
+   "name": "Plumed Cap",
+   "name_es": "Capucha emplumada",
+   "name_pt": "Gorro Emplumado",
+   "name_fr": "Capuchon à plumes",
+   "name_de": "Federkappe",
+   "name_ru": "Павлиний капюшон",
+   "name_ja": "羽飾りの帽子",
+   "name_ko": "깃털 달린 모자",
+   "name_th": "Plumed Cap",
+   "name_zh": "羽毛便帽",
    "class": "Helmets"
   },
   {
@@ -9854,7 +10421,7 @@
    "name_fr": "Tiare en jade",
    "name_de": "Jadetiara",
    "name_ru": "Нефритовая тиара",
-   "name_ja": "翡翠のティアラ",
+   "name_ja": "ヒスイのティアラ",
    "name_ko": "비취 티아라",
    "name_th": "Jade Tiara",
    "name_zh": "翠玉頭冠",
@@ -10310,7 +10877,7 @@
    "name_de": "Gezackte Armschienen",
    "name_ru": "Щетинистые наручи",
    "name_ja": "針付きの弓籠手",
-   "name_ko": "가시 팔보호구",
+   "name_ko": "돌기 팔보호구",
    "name_th": "Spined Bracers",
    "name_zh": "棘刺護腕",
    "class": "Gloves"
@@ -10758,16 +11325,16 @@
    "class": "Boots"
   },
   {
-   "name": "Steeltoe Boots",
-   "name_es": "Botas con tacón de acero",
-   "name_pt": "Botas de Bico de Aço",
-   "name_fr": "Bottes à embout d'acier",
-   "name_de": "Stahlkappenstiefel",
-   "name_ru": "Сапоги со стальным носком",
-   "name_ja": "鋼製つま先ブーツ",
-   "name_ko": "강철코 장화",
-   "name_th": "Steeltoe Boots",
-   "name_zh": "鐵趾長靴",
+   "name": "Studded Boots",
+   "name_es": "Botas reforzadas",
+   "name_pt": "Botas Cravejadas",
+   "name_fr": "Bottes cloutées",
+   "name_de": "Nietenstiefel",
+   "name_ru": "Клёпаные сапоги",
+   "name_ja": "スタッドブーツ",
+   "name_ko": "징 박힌 장화",
+   "name_th": "Studded Boots",
+   "name_zh": "鉚釘長靴",
    "class": "Boots"
   },
   {
@@ -11067,7 +11634,7 @@
    "name_ko": "쪼개진 거대 방패",
    "name_th": "Splintered Tower Shield",
    "name_zh": "朽木塔盾",
-   "class": "Shields"
+   "class": "Tower Shields"
   },
   {
    "name": "Painted Tower Shield",
@@ -11080,7 +11647,7 @@
    "name_ko": "도색된 거대 방패",
    "name_th": "Painted Tower Shield",
    "name_zh": "彩繪塔盾",
-   "class": "Shields"
+   "class": "Tower Shields"
   },
   {
    "name": "Braced Tower Shield",
@@ -11093,7 +11660,7 @@
    "name_ko": "죔쇠 거대 방패",
    "name_th": "Braced Tower Shield",
    "name_zh": "加固塔盾",
-   "class": "Shields"
+   "class": "Tower Shields"
   },
   {
    "name": "Barricade Tower Shield",
@@ -11106,7 +11673,7 @@
    "name_ko": "방벽 거대 방패",
    "name_th": "Barricade Tower Shield",
    "name_zh": "障壁塔盾",
-   "class": "Shields"
+   "class": "Tower Shields"
   },
   {
    "name": "Effigial Tower Shield",
@@ -11119,7 +11686,7 @@
    "name_ko": "제웅 거대 방패",
    "name_th": "Effigial Tower Shield",
    "name_zh": "靈像塔盾",
-   "class": "Shields"
+   "class": "Tower Shields"
   },
   {
    "name": "Rampart Tower Shield",
@@ -11132,7 +11699,7 @@
    "name_ko": "성벽 거대 방패",
    "name_th": "Rampart Tower Shield",
    "name_zh": "壁壘塔盾",
-   "class": "Shields"
+   "class": "Tower Shields"
   },
   {
    "name": "Heraldric Tower Shield",
@@ -11145,7 +11712,7 @@
    "name_ko": "전령 거대 방패",
    "name_th": "Heraldric Tower Shield",
    "name_zh": "紋章塔盾",
-   "class": "Shields"
+   "class": "Tower Shields"
   },
   {
    "name": "Stone Tower Shield",
@@ -11158,7 +11725,7 @@
    "name_ko": "돌 거대 방패",
    "name_th": "Stone Tower Shield",
    "name_zh": "岩石塔盾",
-   "class": "Shields"
+   "class": "Tower Shields"
   },
   {
    "name": "Crucible Tower Shield",
@@ -11171,7 +11738,7 @@
    "name_ko": "도가니 거대 방패",
    "name_th": "Crucible Tower Shield",
    "name_zh": "磨煉塔盾",
-   "class": "Shields"
+   "class": "Tower Shields"
   },
   {
    "name": "Ancestor Tower Shield",
@@ -11184,7 +11751,7 @@
    "name_ko": "선조 거대 방패",
    "name_th": "Ancestor Tower Shield",
    "name_zh": "先祖塔盾",
-   "class": "Shields"
+   "class": "Tower Shields"
   },
   {
    "name": "Blacksteel Tower Shield",
@@ -11197,7 +11764,7 @@
    "name_ko": "검은강철 거대 방패",
    "name_th": "Blacksteel Tower Shield",
    "name_zh": "黑鋼塔盾",
-   "class": "Shields"
+   "class": "Tower Shields"
   },
   {
    "name": "Hardwood Targe",
@@ -11210,7 +11777,7 @@
    "name_ko": "견목 타지",
    "name_th": "Hardwood Targe",
    "name_zh": "硬木圓盾",
-   "class": "Shields"
+   "class": "Targes"
   },
   {
    "name": "Pelage Targe",
@@ -11223,7 +11790,7 @@
    "name_ko": "털가죽 타지",
    "name_th": "Pelage Targe",
    "name_zh": "毛皮圓盾",
-   "class": "Shields"
+   "class": "Targes"
   },
   {
    "name": "Studded Targe",
@@ -11236,7 +11803,7 @@
    "name_ko": "징 박힌 타지",
    "name_th": "Studded Targe",
    "name_zh": "鑲釘圓盾",
-   "class": "Shields"
+   "class": "Targes"
   },
   {
    "name": "Crescent Targe",
@@ -11249,7 +11816,7 @@
    "name_ko": "초승달 타지",
    "name_th": "Crescent Targe",
    "name_zh": "新月圓盾",
-   "class": "Shields"
+   "class": "Targes"
   },
   {
    "name": "Chiseled Targe",
@@ -11262,7 +11829,7 @@
    "name_ko": "깎아놓은 타지",
    "name_th": "Chiseled Targe",
    "name_zh": "鑿刻圓盾",
-   "class": "Shields"
+   "class": "Targes"
   },
   {
    "name": "Feathered Targe",
@@ -11275,7 +11842,7 @@
    "name_ko": "깃털 타지",
    "name_th": "Feathered Targe",
    "name_zh": "羽毛圓盾",
-   "class": "Shields"
+   "class": "Targes"
   },
   {
    "name": "Stratified Targe",
@@ -11288,7 +11855,7 @@
    "name_ko": "계층화된 타지",
    "name_th": "Stratified Targe",
    "name_zh": "分層圓盾",
-   "class": "Shields"
+   "class": "Targes"
   },
   {
    "name": "Carved Targe",
@@ -11301,7 +11868,7 @@
    "name_ko": "조각된 타지",
    "name_th": "Carved Targe",
    "name_zh": "雕刻圓盾",
-   "class": "Shields"
+   "class": "Targes"
   },
   {
    "name": "Blazon Crest Shield",
@@ -11314,7 +11881,7 @@
    "name_ko": "문장 문양 방패",
    "name_th": "Blazon Crest Shield",
    "name_zh": "家徽紋章盾",
-   "class": "Shields"
+   "class": "Crest Shields"
   },
   {
    "name": "Sigil Crest Shield",
@@ -11327,7 +11894,7 @@
    "name_ko": "부적 문양 방패",
    "name_th": "Sigil Crest Shield",
    "name_zh": "符印紋章盾",
-   "class": "Shields"
+   "class": "Crest Shields"
   },
   {
    "name": "Emblem Crest Shield",
@@ -11340,7 +11907,7 @@
    "name_ko": "상징 문양 방패",
    "name_th": "Emblem Crest Shield",
    "name_zh": "徽印紋章盾",
-   "class": "Shields"
+   "class": "Crest Shields"
   },
   {
    "name": "Jingling Crest Shield",
@@ -11353,7 +11920,7 @@
    "name_ko": "방울 문양 방패",
    "name_th": "Jingling Crest Shield",
    "name_zh": "響聲紋章盾",
-   "class": "Shields"
+   "class": "Crest Shields"
   },
   {
    "name": "Sectarian Crest Shield",
@@ -11366,7 +11933,7 @@
    "name_ko": "종파 문양 방패",
    "name_th": "Sectarian Crest Shield",
    "name_zh": "宗派紋章盾",
-   "class": "Shields"
+   "class": "Crest Shields"
   },
   {
    "name": "Omen Crest Shield",
@@ -11379,7 +11946,7 @@
    "name_ko": "징조 문양 방패",
    "name_th": "Omen Crest Shield",
    "name_zh": "預兆紋章盾",
-   "class": "Shields"
+   "class": "Crest Shields"
   },
   {
    "name": "Wayward Crest Shield",
@@ -11392,7 +11959,7 @@
    "name_ko": "버릇없는 문양 방패",
    "name_th": "Wayward Crest Shield",
    "name_zh": "剛愎紋章盾",
-   "class": "Shields"
+   "class": "Crest Shields"
   },
   {
    "name": "Seer Crest Shield",
@@ -11405,7 +11972,7 @@
    "name_ko": "예견자 문양 방패",
    "name_th": "Seer Crest Shield",
    "name_zh": "先知紋章盾",
-   "class": "Shields"
+   "class": "Crest Shields"
   },
   {
    "name": "Leather Buckler",
@@ -11882,7 +12449,7 @@
    "name_fr": "Amulette de jade",
    "name_de": "Jadeamulett",
    "name_ru": "Амулет с нефритом",
-   "name_ja": "翡翠のアミュレット",
+   "name_ja": "ヒスイのアミュレット",
    "name_ko": "비취 목걸이",
    "name_th": "Jade Amulet",
    "name_zh": "翠玉護身符",
@@ -13419,7 +13986,7 @@
    "name_ja": "蝋塗りのクォータースタッフ",
    "name_ko": "차오르는 육척봉",
    "name_th": "Waxing Quarterstaff",
-   "name_zh": "白蠟細杖",
+   "name_zh": "月盈細杖",
    "class": "Quarterstaves"
   },
   {
@@ -13568,7 +14135,7 @@
   {
    "name": "Twin Crossbow",
    "name_es": "Ballesta melliza",
-   "name_pt": "Besta Gêmea",
+   "name_pt": "Besta Dupla",
    "name_fr": "Arbalète jumelée",
    "name_de": "Zwillingsarmbrust",
    "name_ru": "Сдвоенный самострел",
@@ -14918,19 +15485,6 @@
    "class": "Boots"
   },
   {
-   "name": "Studded Boots",
-   "name_es": "Botas remachadas",
-   "name_pt": "Botas Cravejadas",
-   "name_fr": "Bottes cloutées",
-   "name_de": "Nietenstiefel",
-   "name_ru": "Клёпаные сапоги",
-   "name_ja": "鋲付きのブーツ",
-   "name_ko": "징 박힌 장화",
-   "name_th": "Studded Boots",
-   "name_zh": "鑲釘長靴",
-   "class": "Boots"
-  },
-  {
    "name": "Serpentscale Boots",
    "name_es": "Botas de piel de serpiente",
    "name_pt": "Botas de Escamas de Serpente",
@@ -15123,7 +15677,7 @@
    "name_ko": "오래된 거대 방패",
    "name_th": "Aged Tower Shield",
    "name_zh": "陳舊塔盾",
-   "class": "Shields"
+   "class": "Tower Shields"
   },
   {
    "name": "Metalworked Tower Shield",
@@ -15136,7 +15690,7 @@
    "name_ko": "금속가공 거대 방패",
    "name_th": "Metalworked Tower Shield",
    "name_zh": "金屬塔盾",
-   "class": "Shields"
+   "class": "Tower Shields"
   },
   {
    "name": "Cultist Tower Shield",
@@ -15149,7 +15703,7 @@
    "name_ko": "광신자 거대 방패",
    "name_th": "Cultist Tower Shield",
    "name_zh": "教徒塔盾",
-   "class": "Shields"
+   "class": "Tower Shields"
   },
   {
    "name": "Bulwark Tower Shield",
@@ -15162,7 +15716,7 @@
    "name_ko": "방벽 거대 방패",
    "name_th": "Bulwark Tower Shield",
    "name_zh": "守護塔盾",
-   "class": "Shields"
+   "class": "Tower Shields"
   },
   {
    "name": "Noble Tower Shield",
@@ -15175,7 +15729,7 @@
    "name_ko": "귀족 거대 방패",
    "name_th": "Noble Tower Shield",
    "name_zh": "高貴塔盾",
-   "class": "Shields"
+   "class": "Tower Shields"
   },
   {
    "name": "Goldworked Tower Shield",
@@ -15188,7 +15742,7 @@
    "name_ko": "금가공 거대 방패",
    "name_th": "Goldworked Tower Shield",
    "name_zh": "黃金塔盾",
-   "class": "Shields"
+   "class": "Tower Shields"
   },
   {
    "name": "Ironwood Targe",
@@ -15201,7 +15755,7 @@
    "name_ko": "철목 타지",
    "name_th": "Ironwood Targe",
    "name_zh": "鐵木圓盾",
-   "class": "Shields"
+   "class": "Targes"
   },
   {
    "name": "Fur-lined Targe",
@@ -15214,7 +15768,7 @@
    "name_ko": "모피 안감 타지",
    "name_th": "Fur-lined Targe",
    "name_zh": "皮襯圓盾",
-   "class": "Shields"
+   "class": "Targes"
   },
   {
    "name": "Mercenary Targe",
@@ -15227,7 +15781,7 @@
    "name_ko": "용병 타지",
    "name_th": "Mercenary Targe",
    "name_zh": "傭兵圓盾",
-   "class": "Shields"
+   "class": "Targes"
   },
   {
    "name": "Polished Targe",
@@ -15240,7 +15794,7 @@
    "name_ko": "광택 나는 타지",
    "name_th": "Polished Targe",
    "name_zh": "拋光圓盾",
-   "class": "Shields"
+   "class": "Targes"
   },
   {
    "name": "Stone Targe",
@@ -15253,7 +15807,7 @@
    "name_ko": "돌 타지",
    "name_th": "Stone Targe",
    "name_zh": "岩石圓盾",
-   "class": "Shields"
+   "class": "Targes"
   },
   {
    "name": "Avian Targe",
@@ -15266,7 +15820,7 @@
    "name_ko": "새의 타지",
    "name_th": "Avian Targe",
    "name_zh": "飛羽圓盾",
-   "class": "Shields"
+   "class": "Targes"
   },
   {
    "name": "Painted Crest Shield",
@@ -15279,7 +15833,7 @@
    "name_ko": "도색된 문양 방패",
    "name_th": "Painted Crest Shield",
    "name_zh": "彩繪紋章盾",
-   "class": "Shields"
+   "class": "Crest Shields"
   },
   {
    "name": "Engraved Crest Shield",
@@ -15292,7 +15846,7 @@
    "name_ko": "아로새긴 문양 방패",
    "name_th": "Engraved Crest Shield",
    "name_zh": "紋刻紋章盾",
-   "class": "Shields"
+   "class": "Crest Shields"
   },
   {
    "name": "Descry Crest Shield",
@@ -15305,7 +15859,7 @@
    "name_ko": "성표 문양 방패",
    "name_th": "Descry Crest Shield",
    "name_zh": "遠見紋章盾",
-   "class": "Shields"
+   "class": "Crest Shields"
   },
   {
    "name": "Dekharan Crest Shield",
@@ -15318,7 +15872,7 @@
    "name_ko": "데카란 문양 방패",
    "name_th": "Dekharan Crest Shield",
    "name_zh": "部下紋章盾",
-   "class": "Shields"
+   "class": "Crest Shields"
   },
   {
    "name": "Quartered Crest Shield",
@@ -15331,7 +15885,7 @@
    "name_ko": "쪼개진 문양 방패",
    "name_th": "Quartered Crest Shield",
    "name_zh": "四分紋章盾",
-   "class": "Shields"
+   "class": "Crest Shields"
   },
   {
    "name": "Glowering Crest Shield",
@@ -15344,7 +15898,7 @@
    "name_ko": "험한 눈빛의 문양 방패",
    "name_th": "Glowering Crest Shield",
    "name_zh": "怒視紋章盾",
-   "class": "Shields"
+   "class": "Crest Shields"
   },
   {
    "name": "Oak Buckler",
@@ -16787,7 +17341,7 @@
    "name_ko": "왕실 거대 방패",
    "name_th": "Royal Tower Shield",
    "name_zh": "皇族塔盾",
-   "class": "Shields"
+   "class": "Tower Shields"
   },
   {
    "name": "Fortress Tower Shield",
@@ -16800,7 +17354,7 @@
    "name_ko": "요새 거대 방패",
    "name_th": "Fortress Tower Shield",
    "name_zh": "要塞塔盾",
-   "class": "Shields"
+   "class": "Tower Shields"
   },
   {
    "name": "Vaal Tower Shield",
@@ -16813,7 +17367,7 @@
    "name_ko": "바알 거대 방패",
    "name_th": "Vaal Tower Shield",
    "name_zh": "瓦爾塔盾",
-   "class": "Shields"
+   "class": "Tower Shields"
   },
   {
    "name": "Tawhoan Tower Shield",
@@ -16826,7 +17380,7 @@
    "name_ko": "타호아의 거대 방패",
    "name_th": "Tawhoan Tower Shield",
    "name_zh": "塔赫亞塔盾",
-   "class": "Shields"
+   "class": "Tower Shields"
   },
   {
    "name": "Glacial Fortress",
@@ -16839,7 +17393,7 @@
    "name_ko": "빙하 요새",
    "name_th": "Glacial Fortress",
    "name_zh": "冰川堡壘",
-   "class": "Shields"
+   "class": "Tower Shields"
   },
   {
    "name": "Mammoth Targe",
@@ -16852,7 +17406,7 @@
    "name_ko": "매머드 타지",
    "name_th": "Mammoth Targe",
    "name_zh": "猛獁圓盾",
-   "class": "Shields"
+   "class": "Targes"
   },
   {
    "name": "Baroque Targe",
@@ -16865,7 +17419,7 @@
    "name_ko": "바로크 타지",
    "name_th": "Baroque Targe",
    "name_zh": "巴洛克圓盾",
-   "class": "Shields"
+   "class": "Targes"
   },
   {
    "name": "Soaring Targe",
@@ -16878,7 +17432,7 @@
    "name_ko": "솟구치는 타지",
    "name_th": "Soaring Targe",
    "name_zh": "翱翔圓盾",
-   "class": "Shields"
+   "class": "Targes"
   },
   {
    "name": "Golden Targe",
@@ -16891,7 +17445,7 @@
    "name_ko": "금색 타지",
    "name_th": "Golden Targe",
    "name_zh": "耀金圓盾",
-   "class": "Shields"
+   "class": "Targes"
   },
   {
    "name": "Venerable Defender",
@@ -16904,7 +17458,7 @@
    "name_ko": "덕망 있는 방어자",
    "name_th": "Venerable Defender",
    "name_zh": "古老護衛盾",
-   "class": "Shields"
+   "class": "Targes"
   },
   {
    "name": "Intricate Crest Shield",
@@ -16917,7 +17471,7 @@
    "name_ko": "복잡한 문양 방패",
    "name_th": "Intricate Crest Shield",
    "name_zh": "錯綜紋章盾",
-   "class": "Shields"
+   "class": "Crest Shields"
   },
   {
    "name": "Sekheman Crest Shield",
@@ -16930,7 +17484,7 @@
    "name_ko": "세케마의 문양 방패",
    "name_th": "Sekheman Crest Shield",
    "name_zh": "絲克瑪紋章盾",
-   "class": "Shields"
+   "class": "Crest Shields"
   },
   {
    "name": "Vaal Crest Shield",
@@ -16943,7 +17497,7 @@
    "name_ko": "바알 문양 방패",
    "name_th": "Vaal Crest Shield",
    "name_zh": "瓦爾紋章盾",
-   "class": "Shields"
+   "class": "Crest Shields"
   },
   {
    "name": "Blacksteel Crest Shield",
@@ -16956,7 +17510,7 @@
    "name_ko": "검은강철 문양 방패",
    "name_th": "Blacksteel Crest Shield",
    "name_zh": "烏鋼紋章盾",
-   "class": "Shields"
+   "class": "Crest Shields"
   },
   {
    "name": "Gutspike Buckler",
@@ -17499,7 +18053,7 @@
    "name_de": "Runengeschmiedete Vagabunden-Rüstung",
    "name_ru": "Руннокованый доспех бродяги",
    "name_ja": "ルーンフォージの放浪者の鎧",
-   "name_ko": "룬벼림 방랑자 방어구",
+   "name_ko": "룬벼림 떠돌이 방어구",
    "name_th": "Runeforged Vagabond Armour",
    "name_zh": "符鍛流浪者護甲",
    "class": "Body Armours"
@@ -18343,7 +18897,7 @@
    "name_fr": "Tiare en jade runeforgée",
    "name_de": "Runengeschmiedete Jadetiara",
    "name_ru": "Руннокованая нефритовая тиара",
-   "name_ja": "ルーンフォージの翡翠のティアラ",
+   "name_ja": "ルーンフォージのヒスイのティアラ",
    "name_ko": "룬벼림 비취 티아라",
    "name_th": "Runeforged Jade Tiara",
    "name_zh": "符鍛翠玉頭冠",
@@ -18877,7 +19431,7 @@
    "name_de": "Runengeschmiedete Gezackte Armschienen",
    "name_ru": "Руннокованые щетинистые наручи",
    "name_ja": "ルーンフォージの針付きの弓籠手",
-   "name_ko": "룬벼림 가시 팔보호구",
+   "name_ko": "룬벼림 돌기 팔보호구",
    "name_th": "Runeforged Spined Bracers",
    "name_zh": "符鍛棘刺護腕",
    "class": "Gloves"
@@ -19364,16 +19918,16 @@
    "class": "Boots"
   },
   {
-   "name": "Runeforged Steeltoe Boots",
-   "name_es": "Botas con tacón de acero forjadas con runas",
-   "name_pt": "Botas de Bico de Aço Runiforjadas",
-   "name_fr": "Bottes à embout d'acier runeforgées",
-   "name_de": "Runengeschmiedete Stahlkappenstiefel",
-   "name_ru": "Руннокованые сапоги со стальным носком",
-   "name_ja": "ルーンフォージの鋼製つま先ブーツ",
-   "name_ko": "룬벼림 강철코 장화",
-   "name_th": "Runeforged Steeltoe Boots",
-   "name_zh": "符鍛鐵趾長靴",
+   "name": "Runeforged Studded Boots",
+   "name_es": "Botas reforzadas forjadas con runas",
+   "name_pt": "Botas Cravejadas Runiforjadas",
+   "name_fr": "Bottes cloutées runeforgées",
+   "name_de": "Runengeschmiedete Nietenstiefel",
+   "name_ru": "Руннокованые клёпаные сапоги",
+   "name_ja": "ルーンフォージのスタッドブーツ",
+   "name_ko": "룬벼림 징 박힌 장화",
+   "name_th": "Runeforged Studded Boots",
+   "name_zh": "符鍛鉚釘長靴",
    "class": "Boots"
   },
   {
@@ -19663,19 +20217,6 @@
    "class": "Boots"
   },
   {
-   "name": "Runeforged Studded Boots",
-   "name_es": "Botas remachadas forjadas con runas",
-   "name_pt": "Botas Cravejadas Runiforjadas",
-   "name_fr": "Bottes cloutées runeforgées",
-   "name_de": "Runengeschmiedete Nietenstiefel",
-   "name_ru": "Руннокованые клёпаные сапоги",
-   "name_ja": "ルーンフォージの鋲付きのブーツ",
-   "name_ko": "룬벼림 징 박힌 장화",
-   "name_th": "Runeforged Studded Boots",
-   "name_zh": "符鍛鑲釘長靴",
-   "class": "Boots"
-  },
-  {
    "name": "Runeforged Serpentscale Boots",
    "name_es": "Botas de piel de serpiente forjadas con runas",
    "name_pt": "Botas de Escamas de Serpente Runiforjadas",
@@ -19764,7 +20305,7 @@
    "name_ko": "룬벼림 쪼개진 거대 방패",
    "name_th": "Runeforged Splintered Tower Shield",
    "name_zh": "符鍛朽木塔盾",
-   "class": "Shields"
+   "class": "Tower Shields"
   },
   {
    "name": "Runeforged Painted Tower Shield",
@@ -19777,7 +20318,7 @@
    "name_ko": "룬벼림 도색된 거대 방패",
    "name_th": "Runeforged Painted Tower Shield",
    "name_zh": "符鍛彩繪塔盾",
-   "class": "Shields"
+   "class": "Tower Shields"
   },
   {
    "name": "Runeforged Braced Tower Shield",
@@ -19790,7 +20331,7 @@
    "name_ko": "룬벼림 죔쇠 거대 방패",
    "name_th": "Runeforged Braced Tower Shield",
    "name_zh": "符鍛加固塔盾",
-   "class": "Shields"
+   "class": "Tower Shields"
   },
   {
    "name": "Runeforged Barricade Tower Shield",
@@ -19803,7 +20344,7 @@
    "name_ko": "룬벼림 방벽 거대 방패",
    "name_th": "Runeforged Barricade Tower Shield",
    "name_zh": "符鍛障壁塔盾",
-   "class": "Shields"
+   "class": "Tower Shields"
   },
   {
    "name": "Runeforged Effigial Tower Shield",
@@ -19816,7 +20357,7 @@
    "name_ko": "룬벼림 제웅 거대 방패",
    "name_th": "Runeforged Effigial Tower Shield",
    "name_zh": "符鍛靈像塔盾",
-   "class": "Shields"
+   "class": "Tower Shields"
   },
   {
    "name": "Runeforged Rampart Tower Shield",
@@ -19829,7 +20370,7 @@
    "name_ko": "룬벼림 성벽 거대 방패",
    "name_th": "Runeforged Rampart Tower Shield",
    "name_zh": "符鍛壁壘塔盾",
-   "class": "Shields"
+   "class": "Tower Shields"
   },
   {
    "name": "Runeforged Heraldric Tower Shield",
@@ -19842,7 +20383,7 @@
    "name_ko": "룬벼림 전령 거대 방패",
    "name_th": "Runeforged Heraldric Tower Shield",
    "name_zh": "符鍛紋章塔盾",
-   "class": "Shields"
+   "class": "Tower Shields"
   },
   {
    "name": "Runeforged Stone Tower Shield",
@@ -19855,7 +20396,7 @@
    "name_ko": "룬벼림 돌 거대 방패",
    "name_th": "Runeforged Stone Tower Shield",
    "name_zh": "符鍛岩石塔盾",
-   "class": "Shields"
+   "class": "Tower Shields"
   },
   {
    "name": "Runeforged Crucible Tower Shield",
@@ -19868,7 +20409,7 @@
    "name_ko": "룬벼림 도가니 거대 방패",
    "name_th": "Runeforged Crucible Tower Shield",
    "name_zh": "符鍛磨煉塔盾",
-   "class": "Shields"
+   "class": "Tower Shields"
   },
   {
    "name": "Runeforged Ancestor Tower Shield",
@@ -19881,7 +20422,7 @@
    "name_ko": "룬벼림 선조 거대 방패",
    "name_th": "Runeforged Ancestor Tower Shield",
    "name_zh": "符鍛先祖塔盾",
-   "class": "Shields"
+   "class": "Tower Shields"
   },
   {
    "name": "Runeforged Hardwood Targe",
@@ -19894,7 +20435,7 @@
    "name_ko": "룬벼림 견목 타지",
    "name_th": "Runeforged Hardwood Targe",
    "name_zh": "符鍛硬木圓盾",
-   "class": "Shields"
+   "class": "Targes"
   },
   {
    "name": "Runeforged Pelage Targe",
@@ -19907,7 +20448,7 @@
    "name_ko": "룬벼림 털가죽 타지",
    "name_th": "Runeforged Pelage Targe",
    "name_zh": "符鍛毛皮圓盾",
-   "class": "Shields"
+   "class": "Targes"
   },
   {
    "name": "Runeforged Studded Targe",
@@ -19920,7 +20461,7 @@
    "name_ko": "룬벼림 징 박힌 타지",
    "name_th": "Runeforged Studded Targe",
    "name_zh": "符鍛鑲釘圓盾",
-   "class": "Shields"
+   "class": "Targes"
   },
   {
    "name": "Runeforged Crescent Targe",
@@ -19933,7 +20474,7 @@
    "name_ko": "룬벼림 초승달 타지",
    "name_th": "Runeforged Crescent Targe",
    "name_zh": "符鍛新月圓盾",
-   "class": "Shields"
+   "class": "Targes"
   },
   {
    "name": "Runeforged Chiseled Targe",
@@ -19946,7 +20487,7 @@
    "name_ko": "룬벼림 깎아놓은 타지",
    "name_th": "Runeforged Chiseled Targe",
    "name_zh": "符鍛鑿刻圓盾",
-   "class": "Shields"
+   "class": "Targes"
   },
   {
    "name": "Runeforged Feathered Targe",
@@ -19959,7 +20500,7 @@
    "name_ko": "룬벼림 깃털 타지",
    "name_th": "Runeforged Feathered Targe",
    "name_zh": "符鍛羽毛圓盾",
-   "class": "Shields"
+   "class": "Targes"
   },
   {
    "name": "Runeforged Stratified Targe",
@@ -19972,7 +20513,7 @@
    "name_ko": "룬벼림 계층화된 타지",
    "name_th": "Runeforged Stratified Targe",
    "name_zh": "符鍛分層圓盾",
-   "class": "Shields"
+   "class": "Targes"
   },
   {
    "name": "Runeforged Carved Targe",
@@ -19985,7 +20526,7 @@
    "name_ko": "룬벼림 조각된 타지",
    "name_th": "Runeforged Carved Targe",
    "name_zh": "符鍛雕刻圓盾",
-   "class": "Shields"
+   "class": "Targes"
   },
   {
    "name": "Runeforged Blazon Crest Shield",
@@ -19998,7 +20539,7 @@
    "name_ko": "룬벼림 문장 문양 방패",
    "name_th": "Runeforged Blazon Crest Shield",
    "name_zh": "符鍛家徽紋章盾",
-   "class": "Shields"
+   "class": "Crest Shields"
   },
   {
    "name": "Runeforged Sigil Crest Shield",
@@ -20011,7 +20552,7 @@
    "name_ko": "룬벼림 부적 문양 방패",
    "name_th": "Runeforged Sigil Crest Shield",
    "name_zh": "符鍛符印紋章盾",
-   "class": "Shields"
+   "class": "Crest Shields"
   },
   {
    "name": "Runeforged Emblem Crest Shield",
@@ -20024,7 +20565,7 @@
    "name_ko": "룬벼림 상징 문양 방패",
    "name_th": "Runeforged Emblem Crest Shield",
    "name_zh": "符鍛徽印紋章盾",
-   "class": "Shields"
+   "class": "Crest Shields"
   },
   {
    "name": "Runeforged Jingling Crest Shield",
@@ -20037,7 +20578,7 @@
    "name_ko": "룬벼림 방울 문양 방패",
    "name_th": "Runeforged Jingling Crest Shield",
    "name_zh": "符鍛響聲紋章盾",
-   "class": "Shields"
+   "class": "Crest Shields"
   },
   {
    "name": "Runeforged Sectarian Crest Shield",
@@ -20050,7 +20591,7 @@
    "name_ko": "룬벼림 종파 문양 방패",
    "name_th": "Runeforged Sectarian Crest Shield",
    "name_zh": "符鍛宗派紋章盾",
-   "class": "Shields"
+   "class": "Crest Shields"
   },
   {
    "name": "Runeforged Omen Crest Shield",
@@ -20063,7 +20604,7 @@
    "name_ko": "룬벼림 징조 문양 방패",
    "name_th": "Runeforged Omen Crest Shield",
    "name_zh": "符鍛預兆紋章盾",
-   "class": "Shields"
+   "class": "Crest Shields"
   },
   {
    "name": "Runeforged Wayward Crest Shield",
@@ -20076,7 +20617,7 @@
    "name_ko": "룬벼림 버릇없는 문양 방패",
    "name_th": "Runeforged Wayward Crest Shield",
    "name_zh": "符鍛剛愎紋章盾",
-   "class": "Shields"
+   "class": "Crest Shields"
   },
   {
    "name": "Runeforged Seer Crest Shield",
@@ -20089,7 +20630,7 @@
    "name_ko": "룬벼림 예견자 문양 방패",
    "name_th": "Runeforged Seer Crest Shield",
    "name_zh": "符鍛先知紋章盾",
-   "class": "Shields"
+   "class": "Crest Shields"
   },
   {
    "name": "Runeforged Leather Buckler",
@@ -20245,7 +20786,7 @@
    "name_ko": "룬벼림 방벽 거대 방패",
    "name_th": "Runeforged Bulwark Tower Shield",
    "name_zh": "符鍛守護塔盾",
-   "class": "Shields"
+   "class": "Tower Shields"
   },
   {
    "name": "Runeforged Noble Tower Shield",
@@ -20258,7 +20799,7 @@
    "name_ko": "룬벼림 귀족 거대 방패",
    "name_th": "Runeforged Noble Tower Shield",
    "name_zh": "符鍛高貴塔盾",
-   "class": "Shields"
+   "class": "Tower Shields"
   },
   {
    "name": "Runeforged Goldworked Tower Shield",
@@ -20271,7 +20812,7 @@
    "name_ko": "룬벼림 금가공 거대 방패",
    "name_th": "Runeforged Goldworked Tower Shield",
    "name_zh": "符鍛黃金塔盾",
-   "class": "Shields"
+   "class": "Tower Shields"
   },
   {
    "name": "Runeforged Polished Targe",
@@ -20284,7 +20825,7 @@
    "name_ko": "룬벼림 광택 나는 타지",
    "name_th": "Runeforged Polished Targe",
    "name_zh": "符鍛拋光圓盾",
-   "class": "Shields"
+   "class": "Targes"
   },
   {
    "name": "Runeforged Stone Targe",
@@ -20297,7 +20838,7 @@
    "name_ko": "룬벼림 돌 타지",
    "name_th": "Runeforged Stone Targe",
    "name_zh": "符鍛岩石圓盾",
-   "class": "Shields"
+   "class": "Targes"
   },
   {
    "name": "Runeforged Avian Targe",
@@ -20310,7 +20851,7 @@
    "name_ko": "룬벼림 새의 타지",
    "name_th": "Runeforged Avian Targe",
    "name_zh": "符鍛飛羽圓盾",
-   "class": "Shields"
+   "class": "Targes"
   },
   {
    "name": "Runeforged Dekharan Crest Shield",
@@ -20323,7 +20864,7 @@
    "name_ko": "룬벼림 데카란 문양 방패",
    "name_th": "Runeforged Dekharan Crest Shield",
    "name_zh": "符鍛部下紋章盾",
-   "class": "Shields"
+   "class": "Crest Shields"
   },
   {
    "name": "Runeforged Quartered Crest Shield",
@@ -20336,7 +20877,7 @@
    "name_ko": "룬벼림 쪼개진 문양 방패",
    "name_th": "Runeforged Quartered Crest Shield",
    "name_zh": "符鍛四分紋章盾",
-   "class": "Shields"
+   "class": "Crest Shields"
   },
   {
    "name": "Runeforged Glowering Crest Shield",
@@ -20349,7 +20890,7 @@
    "name_ko": "룬벼림 험한 눈빛의 문양 방패",
    "name_th": "Runeforged Glowering Crest Shield",
    "name_zh": "符鍛怒視紋章盾",
-   "class": "Shields"
+   "class": "Crest Shields"
   },
   {
    "name": "Runeforged Spikeward Buckler",
@@ -21805,7 +22346,7 @@
    "name_ko": "룬벼림 왕실 거대 방패",
    "name_th": "Runeforged Royal Tower Shield",
    "name_zh": "符鍛皇族塔盾",
-   "class": "Shields"
+   "class": "Tower Shields"
   },
   {
    "name": "Runeforged Fortress Tower Shield",
@@ -21818,7 +22359,7 @@
    "name_ko": "룬벼림 요새 거대 방패",
    "name_th": "Runeforged Fortress Tower Shield",
    "name_zh": "符鍛要塞塔盾",
-   "class": "Shields"
+   "class": "Tower Shields"
   },
   {
    "name": "Runeforged Vaal Tower Shield",
@@ -21831,7 +22372,7 @@
    "name_ko": "룬벼림 바알 거대 방패",
    "name_th": "Runeforged Vaal Tower Shield",
    "name_zh": "符鍛瓦爾塔盾",
-   "class": "Shields"
+   "class": "Tower Shields"
   },
   {
    "name": "Runeforged Tawhoan Tower Shield",
@@ -21844,7 +22385,7 @@
    "name_ko": "룬벼림 타호아의 거대 방패",
    "name_th": "Runeforged Tawhoan Tower Shield",
    "name_zh": "符鍛塔赫亞塔盾",
-   "class": "Shields"
+   "class": "Tower Shields"
   },
   {
    "name": "Runeforged Mammoth Targe",
@@ -21857,7 +22398,7 @@
    "name_ko": "룬벼림 매머드 타지",
    "name_th": "Runeforged Mammoth Targe",
    "name_zh": "符鍛猛獁圓盾",
-   "class": "Shields"
+   "class": "Targes"
   },
   {
    "name": "Runeforged Baroque Targe",
@@ -21870,7 +22411,7 @@
    "name_ko": "룬벼림 바로크 타지",
    "name_th": "Runeforged Baroque Targe",
    "name_zh": "符鍛巴洛克圓盾",
-   "class": "Shields"
+   "class": "Targes"
   },
   {
    "name": "Runeforged Soaring Targe",
@@ -21883,7 +22424,7 @@
    "name_ko": "룬벼림 솟구치는 타지",
    "name_th": "Runeforged Soaring Targe",
    "name_zh": "符鍛翱翔圓盾",
-   "class": "Shields"
+   "class": "Targes"
   },
   {
    "name": "Runeforged Golden Targe",
@@ -21896,7 +22437,7 @@
    "name_ko": "룬벼림 금색 타지",
    "name_th": "Runeforged Golden Targe",
    "name_zh": "符鍛耀金圓盾",
-   "class": "Shields"
+   "class": "Targes"
   },
   {
    "name": "Runeforged Intricate Crest Shield",
@@ -21909,7 +22450,7 @@
    "name_ko": "룬벼림 복잡한 문양 방패",
    "name_th": "Runeforged Intricate Crest Shield",
    "name_zh": "符鍛錯綜紋章盾",
-   "class": "Shields"
+   "class": "Crest Shields"
   },
   {
    "name": "Runeforged Sekheman Crest Shield",
@@ -21922,7 +22463,7 @@
    "name_ko": "룬벼림 세케마의 문양 방패",
    "name_th": "Runeforged Sekheman Crest Shield",
    "name_zh": "符鍛絲克瑪紋章盾",
-   "class": "Shields"
+   "class": "Crest Shields"
   },
   {
    "name": "Runeforged Vaal Crest Shield",
@@ -21935,7 +22476,7 @@
    "name_ko": "룬벼림 바알 문양 방패",
    "name_th": "Runeforged Vaal Crest Shield",
    "name_zh": "符鍛瓦爾紋章盾",
-   "class": "Shields"
+   "class": "Crest Shields"
   },
   {
    "name": "Runeforged Blacksteel Crest Shield",
@@ -21948,7 +22489,7 @@
    "name_ko": "룬벼림 검은강철 문양 방패",
    "name_th": "Runeforged Blacksteel Crest Shield",
    "name_zh": "符鍛烏鋼紋章盾",
-   "class": "Shields"
+   "class": "Crest Shields"
   },
   {
    "name": "Runeforged Gutspike Buckler",
@@ -22040,6 +22581,19 @@
    "name_th": "Runeforged Tasalian Focus",
    "name_zh": "符鍛塔薩里奧法器",
    "class": "Foci"
+  },
+  {
+   "name": "Runemastered Lace Hood",
+   "name_es": "Capucha de tela perfeccionada con runas",
+   "name_pt": "Capuz de Renda Runimor",
+   "name_fr": "Capuche en dentelle runomaîtrisée",
+   "name_de": "Runenveredelte Bestickte Haube",
+   "name_ru": "Рунномастерский вышитый капюшон",
+   "name_ja": "ルーンマスターのレースのフード",
+   "name_ko": "룬숙련 레이스 두건",
+   "name_th": "Runemastered Lace Hood",
+   "name_zh": "符煉綁帶兜帽",
+   "class": "Helmets"
   },
   {
    "name": "Runeforged Wooden Club",
@@ -22140,9 +22694,9 @@
    "name_de": "Runengeschmiedete Gefällte Großkeule",
    "name_ru": "Руннокованая дубина из пня",
    "name_ja": "ルーンフォージの倒木のグレートクラブ",
-   "name_ko": "룬벼림 쓰러진 대곤봉",
+   "name_ko": "룬벼림 벌채목 대곤봉",
    "name_th": "Runeforged Felled Greatclub",
-   "name_zh": "符鍛墮落巨棍棒",
+   "name_zh": "符鍛伐倒巨棍棒",
    "class": "Two Hand Maces"
   },
   {
@@ -22153,9 +22707,9 @@
    "name_de": "Runenveredelte Gefällte Großkeule",
    "name_ru": "Рунномастерская дубина из пня",
    "name_ja": "ルーンマスターの倒木のグレートクラブ",
-   "name_ko": "룬숙련 쓰러진 대곤봉",
+   "name_ko": "룬숙련 벌채목 대곤봉",
    "name_th": "Runemastered Felled Greatclub",
-   "name_zh": "符煉墮落巨棍棒",
+   "name_zh": "符煉伐倒巨棍棒",
    "class": "Two Hand Maces"
   },
   {
@@ -22189,7 +22743,7 @@
    "name_es": "Mazo de forja forjado con runas",
    "name_pt": "Marreta de Forja Runiforjada",
    "name_fr": "Massue forgée runeforgée",
-   "name_de": "Runengeschmiedeter Ambosshammer",
+   "name_de": "Runengeschmiedeter Berserkerhammer",
    "name_ru": "Руннокованый кузнечный молот",
    "name_ja": "ルーンフォージの鍜治場の大槌",
    "name_ko": "룬벼림 대장간 대형 망치",
@@ -22784,7 +23338,7 @@
   },
   {
    "name": "Marauding Mace",
-   "name_es": "Maza merodeador",
+   "name_es": "Maza merodeadora",
    "name_pt": "Maça Espoliadora",
    "name_fr": "Masse de maraude",
    "name_de": "Plündererkeule",
@@ -22966,7 +23520,7 @@
   },
   {
    "name": "Bolting Quarterstaff",
-   "name_es": "Bastón tormentoso experto",
+   "name_es": "Bastón tormentoso",
    "name_pt": "Bastão de Arremesso",
    "name_fr": "Bâton de combat fulminant",
    "name_de": "Verwehrender Kampfstab",
@@ -23163,7 +23717,7 @@
    "name": "Stout Crossbow",
    "name_es": "Ballesta gruesa",
    "name_pt": "Besta Robusta",
-   "name_fr": "Arbalète solide",
+   "name_fr": "Arbalète résistante",
    "name_de": "Starke Armbrust",
    "name_ru": "Добротный самострел",
    "name_ja": "堅牢なクロスボウ",
@@ -24330,16 +24884,16 @@
    "class": "Support Gems"
   },
   {
-   "name": "Stun III",
-   "name_es": "Aturdimiento III",
-   "name_pt": "Atordoamento III",
-   "name_fr": "Étourdissement III",
-   "name_de": "Betäuben III",
-   "name_ru": "Оглушение III",
-   "name_ja": "スタン III",
-   "name_ko": "기절 III",
-   "name_th": "Stun III",
-   "name_zh": "暈眩 III",
+   "name": "Relentless Stun",
+   "name_es": "Aturdimiento incesante",
+   "name_pt": "Atordoamento Implacável",
+   "name_fr": "Étourdissement incessant",
+   "name_de": "Erbarmungsloses Betäuben",
+   "name_ru": "Беспрестанное оглушение",
+   "name_ja": "絶え間なきスタン",
+   "name_ko": "가차 없는 기절",
+   "name_th": "Relentless Stun",
+   "name_zh": "無情暈眩",
    "class": "Support Gems"
   },
   {
@@ -24564,29 +25118,29 @@
    "class": "Support Gems"
   },
   {
-   "name": "Jagged Ground I",
-   "name_es": "Suelo irregular I",
-   "name_pt": "Chão de Estacas I",
-   "name_fr": "Sol irrégulier I",
-   "name_de": "Zerklüfteter Boden I",
-   "name_ru": "Вздыбленная земля I",
-   "name_ja": "ギザギザ領域 I",
-   "name_ko": "요철 지대 I",
-   "name_th": "Jagged Ground I",
-   "name_zh": "碎裂地面 I",
+   "name": "Jagged Ground",
+   "name_es": "Suelo irregular",
+   "name_pt": "Chão de Estacas",
+   "name_fr": "Sol irrégulier",
+   "name_de": "Zerklüfteter Boden",
+   "name_ru": "Вздыбленная земля",
+   "name_ja": "ギザギザ領域",
+   "name_ko": "요철 지대",
+   "name_th": "Jagged Ground",
+   "name_zh": "碎裂地面",
    "class": "Support Gems"
   },
   {
-   "name": "Jagged Ground II",
-   "name_es": "Suelo irregular II",
-   "name_pt": "Chão de Estacas II",
-   "name_fr": "Sol irrégulier II",
-   "name_de": "Zerklüfteter Boden II",
-   "name_ru": "Вздыбленная земля II",
-   "name_ja": "ギザギザ領域 II",
-   "name_ko": "요철 지대 II",
-   "name_th": "Jagged Ground II",
-   "name_zh": "碎裂地面 II",
+   "name": "Tectonic Ground",
+   "name_es": "Suelo tectónico",
+   "name_pt": "Chão Tectônico",
+   "name_fr": "Sol tectonique",
+   "name_de": "Tektonischer Boden",
+   "name_ru": "Тектоническая земля",
+   "name_ja": "地殻変動領域",
+   "name_ko": "단층 지대",
+   "name_th": "Tectonic Ground",
+   "name_zh": "震構地面",
    "class": "Support Gems"
   },
   {
@@ -24616,16 +25170,16 @@
    "class": "Support Gems"
   },
   {
-   "name": "Fire Penetration I",
-   "name_es": "Penetración de fuego I",
-   "name_pt": "Penetração de Fogo I",
-   "name_fr": "Pénétration du feu I",
-   "name_de": "Durchdringendes Feuer I",
-   "name_ru": "Пронизывающий жар I",
-   "name_ja": "火耐性貫通 I",
-   "name_ko": "화염 관통 I",
-   "name_th": "Fire Penetration I",
-   "name_zh": "火焰穿透 I",
+   "name": "Elemental Penetration",
+   "name_es": "Penetración elemental",
+   "name_pt": "Penetração Elemental",
+   "name_fr": "Pénétration élémentaire",
+   "name_de": "Elementardurchdringung",
+   "name_ru": "Пронизывающие стихии",
+   "name_ja": "元素耐性貫通",
+   "name_ko": "원소 관통",
+   "name_th": "Elemental Penetration",
+   "name_zh": "元素穿透",
    "class": "Support Gems"
   },
   {
@@ -24811,16 +25365,16 @@
    "class": "Support Gems"
   },
   {
-   "name": "Brutality III",
-   "name_es": "Brutalidad III",
-   "name_pt": "Brutalidade III",
-   "name_fr": "Brutalité III",
-   "name_de": "Brutalität III",
-   "name_ru": "Жестокость III",
-   "name_ja": "ブルータリティ III",
-   "name_ko": "포악함 III",
-   "name_th": "Brutality III",
-   "name_zh": "野性殘暴 III",
+   "name": "Pure Brutality",
+   "name_es": "Brutalidad pura",
+   "name_pt": "Brutalidade Pura",
+   "name_fr": "Brutalité pure",
+   "name_de": "Reine Brutalität",
+   "name_ru": "Чистая жестокость",
+   "name_ja": "純粋なブルータリティ",
+   "name_ko": "순수한 잔인성",
+   "name_th": "Pure Brutality",
+   "name_zh": "純粹殘暴",
    "class": "Support Gems"
   },
   {
@@ -24915,16 +25469,16 @@
    "class": "Support Gems"
   },
   {
-   "name": "Eternal Flame III",
-   "name_es": "Llama eterna III",
-   "name_pt": "Chama Eterna III",
-   "name_fr": "Flamme éternelle III",
-   "name_de": "Ewige Flamme III",
-   "name_ru": "Вечное пламя III",
-   "name_ja": "永遠の炎 III",
-   "name_ko": "영원한 화염 III",
-   "name_th": "Eternal Flame III",
-   "name_zh": "永恆烈焰 III",
+   "name": "Inferno",
+   "name_es": "Infierno",
+   "name_pt": "Inferno",
+   "name_fr": "Brasier",
+   "name_de": "Inferno",
+   "name_ru": "Пекло",
+   "name_ja": "インフェルノ",
+   "name_ko": "지옥불",
+   "name_th": "Inferno",
+   "name_zh": "煉獄",
    "class": "Support Gems"
   },
   {
@@ -25201,16 +25755,16 @@
    "class": "Support Gems"
   },
   {
-   "name": "Armour Break I",
-   "name_es": "Rotura de armadura I",
-   "name_pt": "Quebrar Armadura I",
-   "name_fr": "Bris d'armure I",
-   "name_de": "Rüstung brechen I",
-   "name_ru": "Разрушение брони I",
-   "name_ja": "アーマー破壊 I",
-   "name_ko": "방어구 파괴 I",
-   "name_th": "Armour Break I",
-   "name_zh": "護甲破壞 I",
+   "name": "Armour Break",
+   "name_es": "Rotura de armadura",
+   "name_pt": "Quebrar Armadura",
+   "name_fr": "Bris d'armure",
+   "name_de": "Rüstung brechen",
+   "name_ru": "Разрушение брони",
+   "name_ja": "アーマー破壊",
+   "name_ko": "방어구 파괴",
+   "name_th": "Armour Break",
+   "name_zh": "護甲破壞",
    "class": "Support Gems"
   },
   {
@@ -25240,7 +25794,7 @@
    "class": "Support Gems"
   },
   {
-   "name": "Rupture",
+   "name": "Compound Fracture",
    "name_es": "Ruptura",
    "name_pt": "Ruptura",
    "name_fr": "Rupture",
@@ -25292,16 +25846,16 @@
    "class": "Support Gems"
   },
   {
-   "name": "Elemental Armament III",
-   "name_es": "Armamento elemental III",
-   "name_pt": "Armamento Elemental III",
-   "name_fr": "Armement élémentaire III",
-   "name_de": "Elementare Bewaffnung III",
-   "name_ru": "Стихийное оружие III",
-   "name_ja": "元素武装 III",
-   "name_ko": "원소 병기 III",
-   "name_th": "Elemental Armament III",
-   "name_zh": "元素武裝 III",
+   "name": "Elemental Confluence",
+   "name_es": "Confluencia elemental",
+   "name_pt": "Confluência Elemental",
+   "name_fr": "Confluence élémentaire",
+   "name_de": "Zusammenfluss der Elemente",
+   "name_ru": "Слияние стихий",
+   "name_ja": "元素コンフラックス",
+   "name_ko": "원소 융합",
+   "name_th": "Elemental Conflux",
+   "name_zh": "元素匯流",
    "class": "Support Gems"
   },
   {
@@ -25500,16 +26054,16 @@
    "class": "Support Gems"
   },
   {
-   "name": "Nova Projectiles I",
-   "name_es": "Proyectiles de nova I",
-   "name_pt": "Projéteis de Nova I",
-   "name_fr": "Nova de projectiles I",
-   "name_de": "Nova-Projektile I",
-   "name_ru": "Кольцо снарядов I",
-   "name_ja": "ノヴァの投射物 I",
+   "name": "Nova Projectiles",
+   "name_es": "Proyectiles de nova",
+   "name_pt": "Projéteis de Nova",
+   "name_fr": "Nova de projectiles",
+   "name_de": "Nova-Projektile",
+   "name_ru": "Кольцо снарядов",
+   "name_ja": "ノヴァの投射物",
    "name_ko": "폭발 투사체 I",
-   "name_th": "Nova Projectiles I",
-   "name_zh": "新星投射物I",
+   "name_th": "Nova Projectiles",
+   "name_zh": "新星投射物",
    "class": "Support Gems"
   },
   {
@@ -25578,94 +26132,94 @@
    "class": "Support Gems"
   },
   {
-   "name": "Blind I",
-   "name_es": "Cegar I",
-   "name_pt": "Cegueira I",
-   "name_fr": "Aveuglement I",
-   "name_de": "Blenden I",
-   "name_ru": "Ослепление I",
-   "name_ja": "盲目 I",
-   "name_ko": "실명 I",
-   "name_th": "Blind I",
-   "name_zh": "致盲 I",
+   "name": "Surprise Attack",
+   "name_es": "Ataque sorpresa",
+   "name_pt": "Ataque-surpresa",
+   "name_fr": "Attaque surprise",
+   "name_de": "Überraschungsangriff",
+   "name_ru": "Внезапная атака",
+   "name_ja": "奇襲",
+   "name_ko": "기습 공격",
+   "name_th": "Surprise Attack",
+   "name_zh": "奇襲",
    "class": "Support Gems"
   },
   {
-   "name": "Blind II",
-   "name_es": "Cegar II",
-   "name_pt": "Cegueira II",
-   "name_fr": "Aveuglement II",
-   "name_de": "Blenden II",
-   "name_ru": "Ослепление II",
-   "name_ja": "盲目 II",
-   "name_ko": "실명 II",
-   "name_th": "Blind II",
-   "name_zh": "致盲 II",
+   "name": "Blinding Potency",
+   "name_es": "Potencia cegadora",
+   "name_pt": "Potência Ofuscante",
+   "name_fr": "Puissance aveuglante",
+   "name_de": "Blendwirksamkeit",
+   "name_ru": "Сила ослепления",
+   "name_ja": "盲目ポテンシャル",
+   "name_ko": "눈부신 효력",
+   "name_th": "Blinding Potency",
+   "name_zh": "致盲強度",
    "class": "Support Gems"
   },
   {
-   "name": "Projectile Acceleration I",
-   "name_es": "Aceleración de proyectiles I",
-   "name_pt": "Aceleração de Projétil I",
-   "name_fr": "Accélération des projectiles I",
-   "name_de": "Projektilbeschleunigung I",
-   "name_ru": "Ускорение cнарядов I",
-   "name_ja": "投射物加速 I",
-   "name_ko": "투사체 가속 I",
-   "name_th": "Projectile Acceleration I",
-   "name_zh": "投射物加速 I",
+   "name": "Projectile Acceleration",
+   "name_es": "Aceleración de proyectiles",
+   "name_pt": "Aceleração de Projétil",
+   "name_fr": "Accélération des projectiles",
+   "name_de": "Projektilbeschleunigung",
+   "name_ru": "Ускорение cнарядов",
+   "name_ja": "投射物加速",
+   "name_ko": "투사체 가속",
+   "name_th": "Projectile Acceleration",
+   "name_zh": "投射物加速",
    "class": "Support Gems"
   },
   {
-   "name": "Projectile Acceleration II",
-   "name_es": "Aceleración de proyectiles II",
-   "name_pt": "Aceleração de Projétil II",
-   "name_fr": "Accélération des projectiles II",
-   "name_de": "Projektilbeschleunigung II",
-   "name_ru": "Ускорение cнарядов II",
-   "name_ja": "投射物加速 II",
-   "name_ko": "투사체 가속 II",
-   "name_th": "Projectile Acceleration II",
-   "name_zh": "投射物加速 II",
+   "name": "Phasing",
+   "name_es": "Traspasar",
+   "name_pt": "Forma Etérea",
+   "name_fr": "Déphasage",
+   "name_de": "Schemenform",
+   "name_ru": "Форма призрака",
+   "name_ja": "非実体化",
+   "name_ko": "차원 능력",
+   "name_th": "Phasing",
+   "name_zh": "相位",
    "class": "Support Gems"
   },
   {
-   "name": "Projectile Acceleration III",
-   "name_es": "Aceleración de proyectiles III",
-   "name_pt": "Aceleração de Projétil III",
-   "name_fr": "Accélération des projectiles III",
-   "name_de": "Projektilbeschleunigung III",
-   "name_ru": "Ускорение cнарядов III",
-   "name_ja": "投射物加速 III",
-   "name_ko": "투사체 가속 III",
-   "name_th": "Projectile Acceleration III",
-   "name_zh": "投射物加速 III",
+   "name": "Ballistics",
+   "name_es": "Balística",
+   "name_pt": "Balística",
+   "name_fr": "Balistique",
+   "name_de": "Ballistik",
+   "name_ru": "Баллистика",
+   "name_ja": "バリスティック",
+   "name_ko": "탄도학",
+   "name_th": "Ballistics",
+   "name_zh": "彈道學",
    "class": "Support Gems"
   },
   {
-   "name": "Projectile Deceleration I",
-   "name_es": "Desaceleración de proyectiles I",
-   "name_pt": "Desaceleração de Projétil I",
-   "name_fr": "Décélération des projectiles I",
-   "name_de": "Projektilverlangsamung I",
-   "name_ru": "Замедление снарядов I",
-   "name_ja": "投射物減速 I",
-   "name_ko": "투사체 감속 I",
-   "name_th": "Projectile Deceleration I",
-   "name_zh": "投射物減速 I",
+   "name": "Heavy Projectiles I",
+   "name_es": "Proyectiles pesados I",
+   "name_pt": "Projéteis Pesados I",
+   "name_fr": "Projectiles lourds I",
+   "name_de": "Schwere Projektile I",
+   "name_ru": "Тяжёлые снаряды I",
+   "name_ja": "重量投射物 I",
+   "name_ko": "무거운 투사체 I",
+   "name_th": "Heavy Projectiles I",
+   "name_zh": "沉重投射物 I",
    "class": "Support Gems"
   },
   {
-   "name": "Projectile Deceleration II",
-   "name_es": "Desaceleración de proyectiles II",
-   "name_pt": "Desaceleração de Projétil II",
-   "name_fr": "Décélération des projectiles II",
-   "name_de": "Projektilverlangsamung II",
-   "name_ru": "Замедление снарядов II",
-   "name_ja": "投射物減速 II",
-   "name_ko": "투사체 감속 II",
-   "name_th": "Projectile Deceleration II",
-   "name_zh": "投射物減速 II",
+   "name": "Heavy Projectiles II",
+   "name_es": "Proyectiles pesados II",
+   "name_pt": "Projéteis Pesados II",
+   "name_fr": "Projectiles lourds II",
+   "name_de": "Schwere Projektile II",
+   "name_ru": "Тяжёлые снаряды II",
+   "name_ja": "重量投射物 I",
+   "name_ko": "무거운 투사체 II",
+   "name_th": "Heavy Projectiles II",
+   "name_zh": "沉重投射物 II",
    "class": "Support Gems"
   },
   {
@@ -25747,16 +26301,16 @@
    "class": "Support Gems"
   },
   {
-   "name": "Overcharge",
-   "name_es": "Sobrecarga",
-   "name_pt": "Sobrecarga",
-   "name_fr": "Surcharge",
-   "name_de": "Überladen",
-   "name_ru": "Перегрузка",
-   "name_ja": "過剰感電",
-   "name_ko": "과충전",
-   "name_th": "Overcharge",
-   "name_zh": "強化聚能",
+   "name": "Overamplification",
+   "name_es": "Amplificación excesiva",
+   "name_pt": "Superamplificação",
+   "name_fr": "Suramplification",
+   "name_de": "Übermäßige Verstärkung",
+   "name_ru": "Переусиление",
+   "name_ja": "過剰増幅",
+   "name_ko": "과증폭",
+   "name_th": "Overamplification",
+   "name_zh": "超載增幅",
    "class": "Support Gems"
   },
   {
@@ -25773,16 +26327,16 @@
    "class": "Support Gems"
   },
   {
-   "name": "Pin I",
-   "name_es": "Retener I",
-   "name_pt": "Aprisionamento I",
-   "name_fr": "Verrouillage I",
-   "name_de": "Festsetzen I",
-   "name_ru": "Пригвождение I",
-   "name_ja": "足止め I",
-   "name_ko": "고정 I",
-   "name_th": "Pin I",
-   "name_zh": "釘身 I",
+   "name": "Pin",
+   "name_es": "Retención",
+   "name_pt": "Aprisionamento",
+   "name_fr": "Verrouillage",
+   "name_de": "Festsetzen",
+   "name_ru": "Пригвождение",
+   "name_ja": "足止め",
+   "name_ko": "고정",
+   "name_th": "Pin",
+   "name_zh": "釘身",
    "class": "Support Gems"
   },
   {
@@ -25848,19 +26402,6 @@
    "name_ko": "연쇄 III",
    "name_th": "Chain III",
    "name_zh": "連鎖 III",
-   "class": "Support Gems"
-  },
-  {
-   "name": "Lightning Penetration",
-   "name_es": "Penetración de rayo",
-   "name_pt": "Penetração Elétrica",
-   "name_fr": "Pénétration de la foudre",
-   "name_de": "Durchdringender Blitz",
-   "name_ru": "Пронизывающие молнии",
-   "name_ja": "雷耐性貫通",
-   "name_ko": "번개 관통",
-   "name_th": "Lightning Penetration",
-   "name_zh": "閃電穿透",
    "class": "Support Gems"
   },
   {
@@ -25945,7 +26486,7 @@
    "name": "Deadly Herald",
    "name_es": "Heraldo mortal",
    "name_pt": "Arauto Mortal",
-   "name_fr": "Hérauts mortels",
+   "name_fr": "Héraut mortel",
    "name_de": "Tödlicher Herold",
    "name_ru": "Смертоносный вестник",
    "name_ja": "デッドリーヘラルド",
@@ -25994,16 +26535,16 @@
    "class": "Support Gems"
   },
   {
-   "name": "Bounty I",
-   "name_es": "Botín I",
-   "name_pt": "Recompensa I",
-   "name_fr": "Prime I",
-   "name_de": "Kopfgeld I",
-   "name_ru": "Щедрость I",
-   "name_ja": "バウンティ I",
-   "name_ko": "하사품 I",
-   "name_th": "Bounty I",
-   "name_zh": "寶物 I",
+   "name": "Bounty",
+   "name_es": "Botín",
+   "name_pt": "Recompensa",
+   "name_fr": "Prime",
+   "name_de": "Kopfgeld",
+   "name_ru": "Щедрость",
+   "name_ja": "バウンティ",
+   "name_ko": "하사품",
+   "name_th": "Bounty",
+   "name_zh": "懸賞",
    "class": "Support Gems"
   },
   {
@@ -26124,16 +26665,16 @@
    "class": "Support Gems"
   },
   {
-   "name": "Rapid Attacks III",
-   "name_es": "Ataques rápidos III",
-   "name_pt": "Ataques Rápidos III",
-   "name_fr": "Attaques rapides III",
-   "name_de": "Schnelle Angriffe III",
-   "name_ru": "Быстрые атаки III",
-   "name_ja": "アタックスピード増加 III",
-   "name_ko": "빠른 공격 III",
-   "name_th": "Rapid Attacks III",
-   "name_zh": "疾速攻擊 III",
+   "name": "Frantic Rapid Attacks",
+   "name_es": "Ataques rápidos frenéticos",
+   "name_pt": "Ataques Rápidos Frenéticos",
+   "name_fr": "Attaques rapides frénétiques",
+   "name_de": "Frenetische schnelle Angriffe",
+   "name_ru": "Остервенелые быстрые атаки",
+   "name_ja": "狂乱のアタックスピード増加",
+   "name_ko": "정신없이 빠른 공격",
+   "name_th": "Frantic Rapid Attacks",
+   "name_zh": "驟雨狂襲",
    "class": "Support Gems"
   },
   {
@@ -26267,16 +26808,16 @@
    "class": "Support Gems"
   },
   {
-   "name": "Crescendo III",
-   "name_es": "Crescendo III",
-   "name_pt": "Crescente III",
-   "name_fr": "Crescendo III",
-   "name_de": "Crescendo III",
-   "name_ru": "Крещендо III",
-   "name_ja": "クレッシェンド III",
-   "name_ko": "크레센도 III",
-   "name_th": "Crescendo III",
-   "name_zh": "逐漸增強 III",
+   "name": "Ancestral Crescendo",
+   "name_es": "Crescendo ancestral",
+   "name_pt": "Crescimento Ancestral",
+   "name_fr": "Crescendo ancestral",
+   "name_de": "Ahnenverstärktes Crescendo",
+   "name_ru": "Крещендо предков",
+   "name_ja": "先祖のクレッシェンド",
+   "name_ko": "선대의 크레센도",
+   "name_th": "Ancestral Crescendo",
+   "name_zh": "先祖漸強",
    "class": "Support Gems"
   },
   {
@@ -26358,16 +26899,16 @@
    "class": "Support Gems"
   },
   {
-   "name": "Swift Affliction III",
-   "name_es": "Aflicción veloz III",
-   "name_pt": "Aflição Rápida III",
-   "name_fr": "Affliction fulgurante III",
-   "name_de": "Schneller Verfall III",
-   "name_ru": "Стремительный недуг III",
-   "name_ja": "スウィフトアフリクション III",
-   "name_ko": "고통 격화 III",
-   "name_th": "Swift Affliction III",
-   "name_zh": "極速苦痛 III",
+   "name": "Acute Affliction",
+   "name_es": "Aflicción aguda",
+   "name_pt": "Aflição Aguda",
+   "name_fr": "Affliction aiguë",
+   "name_de": "Akuter Verfall",
+   "name_ru": "Острый недуг",
+   "name_ja": "急性アフリクション",
+   "name_ko": "격심한 고통",
+   "name_th": "Acute Affliction",
+   "name_zh": "迅疾苦痛",
    "class": "Support Gems"
   },
   {
@@ -26380,7 +26921,7 @@
    "name_ja": "コンボフィニッシャー I",
    "name_ko": "연계 마무리 I",
    "name_th": "Combo Finisher I",
-   "name_zh": "連擊終結輔助 I",
+   "name_zh": "連擊終結 I",
    "class": "Support Gems"
   },
   {
@@ -26393,7 +26934,7 @@
    "name_ja": "コンボフィニッシャー II",
    "name_ko": "연계 마무리 II",
    "name_th": "Combo Finisher II",
-   "name_zh": "連擊終結輔助 II",
+   "name_zh": "連擊終結 II",
    "class": "Support Gems"
   },
   {
@@ -26605,16 +27146,16 @@
    "class": "Support Gems"
   },
   {
-   "name": "Shock Conduction",
-   "name_es": "Conducción eléctrica",
-   "name_pt": "Condutividade Elétrica",
-   "name_fr": "Électrocution propagée",
-   "name_de": "Schockleitung",
-   "name_ru": "Проводник шока",
-   "name_ja": "感電伝染",
-   "name_ko": "감전 전도",
-   "name_th": "Shock Conduction",
-   "name_zh": "感電傳導",
+   "name": "Shock Conduction I",
+   "name_es": "Conducción eléctrica I",
+   "name_pt": "Condutividade Elétrica I",
+   "name_fr": "Électrocution propagée I",
+   "name_de": "Schockleitung I",
+   "name_ru": "Проводник шока I",
+   "name_ja": "感電伝染 I",
+   "name_ko": "감전 전도 I",
+   "name_th": "Shock Conduction I",
+   "name_zh": "感電傳導 I",
    "class": "Support Gems"
   },
   {
@@ -26722,16 +27263,16 @@
    "class": "Support Gems"
   },
   {
-   "name": "Ambush",
-   "name_es": "Emboscada",
-   "name_pt": "Emboscada",
-   "name_fr": "Embuscade",
-   "name_de": "Hinterhalt",
-   "name_ru": "Засада",
-   "name_ja": "アンブッシュ",
-   "name_ko": "매복",
-   "name_th": "Ambush",
-   "name_zh": "伏擊",
+   "name": "Find Weakness",
+   "name_es": "Encontrar debilidad",
+   "name_pt": "Encontrar Fraqueza",
+   "name_fr": "Exploitation des faiblesses",
+   "name_de": "Schwachstellen finden",
+   "name_ru": "Поиск уязвимости",
+   "name_ja": "弱点看破",
+   "name_ko": "약점 찾기",
+   "name_th": "Find Weakness",
+   "name_zh": "弱點感知",
    "class": "Support Gems"
   },
   {
@@ -26744,7 +27285,7 @@
    "name_ja": "バイティングフロスト I",
    "name_ko": "살을 에는 서리 I",
    "name_th": "Biting Frost I",
-   "name_zh": "刺骨冰霜I",
+   "name_zh": "刺骨冰霜 I",
    "class": "Support Gems"
   },
   {
@@ -26757,7 +27298,7 @@
    "name_ja": "バイティングフロスト II",
    "name_ko": "살을 에는 서리 II",
    "name_th": "Biting Frost II",
-   "name_zh": "刺骨冰霜II",
+   "name_zh": "刺骨冰霜 II",
    "class": "Support Gems"
   },
   {
@@ -26826,19 +27367,6 @@
    "class": "Support Gems"
   },
   {
-   "name": "Cold Penetration",
-   "name_es": "Penetración de hielo",
-   "name_pt": "Penetração de Frio",
-   "name_fr": "Pénétration du froid",
-   "name_de": "Durchdringende Kälte",
-   "name_ru": "Пронизывающий холод",
-   "name_ja": "冷気耐性貫通",
-   "name_ko": "냉기 관통",
-   "name_th": "Cold Penetration",
-   "name_zh": "冰冷穿透",
-   "class": "Support Gems"
-  },
-  {
    "name": "Cold Exposure",
    "name_es": "Exposición al hielo",
    "name_pt": "Exposição ao Frio",
@@ -26904,29 +27432,29 @@
    "class": "Support Gems"
   },
   {
-   "name": "Inexorable Critical I",
-   "name_es": "Crítico inexorable I",
-   "name_pt": "Crítico Inexorável I",
-   "name_fr": "Critique inexorable I",
-   "name_de": "Erbarmungslose kritische Treffer I",
-   "name_ru": "Неотвратимые критические удары I",
+   "name": "Inexorable Critical",
+   "name_es": "Crítico inexorable",
+   "name_pt": "Crítico Inexorável",
+   "name_fr": "Critique inexorable",
+   "name_de": "Erbarmungslose kritische Treffer",
+   "name_ru": "Неотвратимые критические удары",
    "name_ja": "クリティカル蓄積 I",
-   "name_ko": "거침없는 치명타 I",
-   "name_th": "Inexorable Critical I",
-   "name_zh": "無情暴擊 I",
+   "name_ko": "거침없는 치명타",
+   "name_th": "Inexorable Critical",
+   "name_zh": "無情暴擊",
    "class": "Support Gems"
   },
   {
-   "name": "Inexorable Critical II",
-   "name_es": "Crítico inexorable II",
-   "name_pt": "Crítico Inexorável II",
-   "name_fr": "Critique inexorable II",
-   "name_de": "Erbarmungslose kritische Treffer II",
+   "name": "Avowed Inexorable Critical",
+   "name_es": "Crítico inexorable declarado",
+   "name_pt": "Crítico Inexorável Consagrado",
+   "name_fr": "Critique inexorable assumée",
+   "name_de": "Unausweichliche kritische Treffer",
    "name_ru": "Неотвратимые критические удары II",
-   "name_ja": "クリティカル蓄積 II",
-   "name_ko": "거침없는 치명타 II",
-   "name_th": "Inexorable Critical II",
-   "name_zh": "無情暴擊 II",
+   "name_ja": "保証されたクリティカル蓄積 II",
+   "name_ko": "공공연한 거침없는 치명타",
+   "name_th": "Avowed Inexorable Critical",
+   "name_zh": "宣誓無情暴擊",
    "class": "Support Gems"
   },
   {
@@ -27151,16 +27679,16 @@
    "class": "Support Gems"
   },
   {
-   "name": "Rapid Casting III",
-   "name_es": "Lanzamiento rápido III",
-   "name_pt": "Conjuração Rápida III",
-   "name_fr": "Incantation rapide III",
-   "name_de": "Schnelles Zaubern III",
-   "name_ru": "Быстрое сотворение III",
-   "name_ja": "キャストスピード増加 III",
-   "name_ko": "빠른 시전 III",
-   "name_th": "Rapid Casting III",
-   "name_zh": "疾速施法 III",
+   "name": "Shifting Rapid Casting",
+   "name_es": "Lanzamiento rápido cambiante",
+   "name_pt": "Conjuração Rápida Variável",
+   "name_fr": "Incantation rapide alternée",
+   "name_de": "Veränderliches schnelles Zaubern",
+   "name_ru": "Смешанное быстрое сотворение",
+   "name_ja": "変移するキャストスピード増加",
+   "name_ko": "변화하는 빠른 시전",
+   "name_th": "Shifting Rapid Casting",
+   "name_zh": "變形疾速施法",
    "class": "Support Gems"
   },
   {
@@ -27818,7 +28346,7 @@
    "name_es": "Torbellino",
    "name_pt": "Tufão",
    "name_fr": "Trombe",
-   "name_de": "Wirbelwind",
+   "name_de": "Windhose",
    "name_ru": "Смерч",
    "name_ja": "ツイスター",
    "name_ko": "돌개바람",
@@ -27999,7 +28527,7 @@
    "name": "Shield Wall",
    "name_es": "Muro protector",
    "name_pt": "Parede de Escudos",
-   "name_fr": "Mur de bouclier",
+   "name_fr": "Mur de boucliers",
    "name_de": "Schildmauer",
    "name_ru": "Стена щитов",
    "name_ja": "シールドウォール",
@@ -28191,16 +28719,16 @@
    "class": "Skill Gems"
   },
   {
-   "name": "Galvanic Shards",
-   "name_es": "Esquirlas galvánicas",
-   "name_pt": "Fragmentos Galvânicos",
-   "name_fr": "Éclats galvaniques",
-   "name_de": "Galvanische Splitter",
-   "name_ru": "Электризующие осколки",
-   "name_ja": "ガルヴァニックシャード",
-   "name_ko": "충격 파편",
-   "name_th": "<size:37>{ลูกศรกระแสไฟ}",
-   "name_zh": "電能碎片",
+   "name": "Shockburst Shards",
+   "name_es": "Esquirlas de estallido eléctrico",
+   "name_pt": "Estilhaços Eletrosivos",
+   "name_fr": "Éclats électrochoquants",
+   "name_de": "Schockexplosion-Splitter",
+   "name_ru": "Электровспышечные осколки",
+   "name_ja": "ショックバーストシャード",
+   "name_ko": "감전 파열 파편",
+   "name_th": "<size:37>{ลูกศรช็อคสะท้าน}",
+   "name_zh": "震爆碎片",
    "class": "Skill Gems"
   },
   {
@@ -28217,16 +28745,16 @@
    "class": "Skill Gems"
   },
   {
-   "name": "Shockburst Rounds",
-   "name_es": "Saetas de estallido eléctrico",
-   "name_pt": "Munições Eletrosivas",
-   "name_fr": "Carreaux électrochoquants",
-   "name_de": "Schockexplosion-Bolzen",
-   "name_ru": "Электровспышечные снаряды",
-   "name_ja": "ショックバースト弾",
-   "name_ko": "감전 파열 탄환",
-   "name_th": "<size:37>{ลูกศรช็อคสะท้าน}",
-   "name_zh": "震爆彈藥",
+   "name": "Galvanic Rounds",
+   "name_es": "Saetas galvánicas",
+   "name_pt": "Munições Galvânicas",
+   "name_fr": "Carreaux galvaniques",
+   "name_de": "Galvanische Bolzen",
+   "name_ru": "Электризующие снаряды",
+   "name_ja": "ガルヴァニックラウンド",
+   "name_ko": "충격 탄환",
+   "name_th": "<size:37>{ลูกศรกระแสไฟ}",
+   "name_zh": "電能彈藥",
    "class": "Skill Gems"
   },
   {
@@ -29253,7 +29781,7 @@
    "name_ja": "聖なる着地",
    "name_ko": "상서로운 비탈",
    "name_th": "Holy Descent",
-   "name_zh": "神聖血統",
+   "name_zh": "神聖降臨",
    "class": "Support Gems"
   },
   {
@@ -29374,16 +29902,16 @@
    "class": "Support Gems"
   },
   {
-   "name": "Ammo Conservation III",
-   "name_es": "Conservación de munición III",
-   "name_pt": "Preservar Munição III",
-   "name_fr": "Conservation de munitions III",
-   "name_de": "Munitionsverwaltung III",
-   "name_ru": "Сохранение боеприпаса III",
-   "name_ja": "弾薬温存 III",
-   "name_ko": "탄약 보존 III",
-   "name_th": "Ammo Conservation III",
-   "name_zh": "彈藥保存 III",
+   "name": "Measured Ammo Conservation",
+   "name_es": "Conservación de munición medida",
+   "name_pt": "Preservação de Munição Calculada",
+   "name_fr": "Conservation de munitions mesurée",
+   "name_de": "Wohlüberlegte Munitionsverwaltung",
+   "name_ru": "Отмеренное сохранение боеприпаса",
+   "name_ja": "計算された弾薬温存",
+   "name_ko": "계획적인 탄약 보존",
+   "name_th": "Measured Ammo Conservation",
+   "name_zh": "記量彈藥保存",
    "class": "Support Gems"
   },
   {
@@ -29413,29 +29941,29 @@
    "class": "Support Gems"
   },
   {
-   "name": "Fresh Clip I",
-   "name_es": "Peine recargado I",
-   "name_pt": "Pente Novo I",
-   "name_fr": "Chargeur flambant neuf I",
-   "name_de": "Neues Magazin I",
-   "name_ru": "Сменный магазин I",
-   "name_ja": "新弾倉 I",
-   "name_ko": "새 탄창 I",
-   "name_th": "Fresh Clip I",
-   "name_zh": "全新彈夾 I",
+   "name": "Fresh Clip",
+   "name_es": "Peine recargado",
+   "name_pt": "Pente Novo",
+   "name_fr": "Chargeur flambant neuf",
+   "name_de": "Neues Magazin",
+   "name_ru": "Сменный магазин",
+   "name_ja": "新弾倉",
+   "name_ko": "새 탄창",
+   "name_th": "Fresh Clip",
+   "name_zh": "全新彈匣",
    "class": "Support Gems"
   },
   {
-   "name": "Fresh Clip II",
-   "name_es": "Peine recargado II",
-   "name_pt": "Pente Novo II",
-   "name_fr": "Chargeur flambant neuf II",
-   "name_de": "Neues Magazin II",
-   "name_ru": "Сменный магазин II",
-   "name_ja": "新弾倉 II",
-   "name_ko": "새 탄창 II",
-   "name_th": "Fresh Clip II",
-   "name_zh": "全新彈夾 II",
+   "name": "Rapid Clip",
+   "name_es": "Peine rápido",
+   "name_pt": "Pente Rápido",
+   "name_fr": "Chargeur rapide",
+   "name_de": "Schnelles Magazin",
+   "name_ru": "Быстрый магазин",
+   "name_ja": "速射弾倉",
+   "name_ko": "신속한 탄창",
+   "name_th": "Rapid Clip",
+   "name_zh": "迅敏彈匣",
    "class": "Support Gems"
   },
   {
@@ -29660,29 +30188,29 @@
    "class": "Support Gems"
   },
   {
-   "name": "Upheaval I",
-   "name_es": "Agitación I",
-   "name_pt": "Turbulência I",
-   "name_fr": "Soulèvement I",
-   "name_de": "Aufruhr I",
-   "name_ru": "Возмущение I",
-   "name_ja": "隆起 I",
-   "name_ko": "격변 I",
-   "name_th": "Upheaval I",
-   "name_zh": "動亂 I",
+   "name": "Upheaval",
+   "name_es": "Agitación",
+   "name_pt": "Turbulência",
+   "name_fr": "Soulèvement",
+   "name_de": "Aufruhr",
+   "name_ru": "Возмущение",
+   "name_ja": "隆起",
+   "name_ko": "격변",
+   "name_th": "Upheaval",
+   "name_zh": "動盪",
    "class": "Support Gems"
   },
   {
-   "name": "Upheaval II",
-   "name_es": "Agitación II",
-   "name_pt": "Turbulência II",
-   "name_fr": "Soulèvement II",
-   "name_de": "Aufruhr II",
-   "name_ru": "Возмущение II",
-   "name_ja": "隆起 II",
-   "name_ko": "격변 II",
-   "name_th": "Upheaval II",
-   "name_zh": "動亂 II",
+   "name": "Seismic Upheaval",
+   "name_es": "Agitación sísmica",
+   "name_pt": "Turbulência Sísmica",
+   "name_fr": "Soulèvement sismique",
+   "name_de": "Seismische Aufruhr",
+   "name_ru": "Сейсмическое возмущение",
+   "name_ja": "地震隆起",
+   "name_ko": "지각 격변",
+   "name_th": "Seismic Upheaval",
+   "name_zh": "地層動盪",
    "class": "Support Gems"
   },
   {
@@ -30215,7 +30743,7 @@
    "name_ja": "共鳴のレムナント I",
    "name_ko": "조화로운 잔류물 I",
    "name_th": "Harmonic Remnants I",
-   "name_zh": "和諧的痕跡 I",
+   "name_zh": "和諧痕跡 I",
    "class": "Support Gems"
   },
   {
@@ -30228,7 +30756,7 @@
    "name_ja": "共鳴のレムナント II",
    "name_ko": "조화로운 잔류물 II",
    "name_th": "Harmonic Remnants II",
-   "name_zh": "和諧的痕跡 II",
+   "name_zh": "和諧痕跡 II",
    "class": "Support Gems"
   },
   {
@@ -30310,16 +30838,16 @@
    "class": "Support Gems"
   },
   {
-   "name": "Bidding III",
-   "name_es": "Comando III",
-   "name_pt": "Ordem III",
-   "name_fr": "Exigences III",
-   "name_de": "Auf Geheiß III",
-   "name_ru": "Приказание III",
-   "name_ja": "命令 III",
-   "name_ko": "지시 III",
-   "name_th": "Bidding III",
-   "name_zh": "出價 III",
+   "name": "Master's Will",
+   "name_es": "Voluntad del maestro",
+   "name_pt": "Vontade do Mestre",
+   "name_fr": "Volonté du maître",
+   "name_de": "Wille des Meisters",
+   "name_ru": "Воля хозяина",
+   "name_ja": "主人の意志",
+   "name_ko": "주인의 뜻",
+   "name_th": "Master's Will",
+   "name_zh": "主人之令",
    "class": "Support Gems"
   },
   {
@@ -30544,29 +31072,29 @@
    "class": "Support Gems"
   },
   {
-   "name": "Profanity I",
-   "name_es": "Obscenidad I",
-   "name_pt": "Profanação I",
-   "name_fr": "Sacrilège I",
-   "name_de": "Profanität I",
-   "name_ru": "Нечестивость I",
-   "name_ja": "死体冒涜 I",
-   "name_ko": "불경 I",
-   "name_th": "Profanity I",
-   "name_zh": "褻瀆 I",
+   "name": "Profanity",
+   "name_es": "Obscenidad",
+   "name_pt": "Profanidade",
+   "name_fr": "Sacrilège",
+   "name_de": "Profanität",
+   "name_ru": "Нечестивость",
+   "name_ja": "死体冒涜",
+   "name_ko": "불경",
+   "name_th": "Profanity",
+   "name_zh": "瀆神",
    "class": "Support Gems"
   },
   {
-   "name": "Profanity II",
-   "name_es": "Obscenidad II",
-   "name_pt": "Profanação II",
-   "name_fr": "Sacrilège II",
-   "name_de": "Profanität II",
-   "name_ru": "Нечестивость II",
-   "name_ja": "死体冒涜 II",
-   "name_ko": "불경 II",
-   "name_th": "Profanity II",
-   "name_zh": "褻瀆 II",
+   "name": "Pervasive Profanity",
+   "name_es": "Obscenidad penetrante",
+   "name_pt": "Profanidade Generalizada",
+   "name_fr": "Sacrilège omniprésent",
+   "name_de": "Tiefgreifende Profanität",
+   "name_ru": "Повсеместная нечестивость",
+   "name_ja": "蔓延する死体冒涜",
+   "name_ko": "만연한 불경",
+   "name_th": "Pervasive Profanity",
+   "name_zh": "全境瀆神",
    "class": "Support Gems"
   },
   {
@@ -30622,29 +31150,29 @@
    "class": "Support Gems"
   },
   {
-   "name": "Flamepierce",
-   "name_es": "Perforación de llamas",
-   "name_pt": "Furachama",
-   "name_fr": "Transperce-flammes",
-   "name_de": "Flammende Durchbohrung",
-   "name_ru": "Пронзание пламени",
-   "name_ja": "発火貫通",
-   "name_ko": "화염관통",
-   "name_th": "Flamepierce",
-   "name_zh": "烈焰穿透",
+   "name": "Innocence's Ambition",
+   "name_es": "Ambición de Inocencia",
+   "name_pt": "Ambição de Inocência",
+   "name_fr": "Ambition d'Innocence",
+   "name_de": "Innocences Ehrgeiz",
+   "name_ru": "Честолюбие Невинности",
+   "name_ja": "イノセンスの野望",
+   "name_ko": "이노센스의 야심",
+   "name_th": "Innocence's Ambition",
+   "name_zh": "善的雄心",
    "class": "Support Gems"
   },
   {
-   "name": "Freezefork",
-   "name_es": "Bifurcación helada",
-   "name_pt": "Bifurcagelo",
-   "name_fr": "Scinde-gel",
-   "name_de": "Einfrierendes Aufgabeln",
-   "name_ru": "Морозное разветвление",
-   "name_ja": "凍結分岐",
-   "name_ko": "동결갈래",
-   "name_th": "Freezefork",
-   "name_zh": "冰凍之叉",
+   "name": "Sin's Lament",
+   "name_es": "Lamento de Pecado",
+   "name_pt": "Lamento de Pecado",
+   "name_fr": "Lamentation de Péché",
+   "name_de": "Sins Klage",
+   "name_ru": "Сожаление Греха",
+   "name_ja": "シンの悲嘆",
+   "name_ko": "씬의 한탄",
+   "name_th": "Sin's Lament",
+   "name_zh": "罪的哀嘆",
    "class": "Support Gems"
   },
   {
@@ -30817,16 +31345,16 @@
    "class": "Support Gems"
   },
   {
-   "name": "Ambrosia",
-   "name_es": "Ambrosía",
-   "name_pt": "Ambrosia",
-   "name_fr": "Ambroisie",
-   "name_de": "Ambrosia",
-   "name_ru": "Амброзия",
+   "name": "Ambrosia I",
+   "name_es": "Ambrosía I",
+   "name_pt": "Ambrosia I",
+   "name_fr": "Ambroisie I",
+   "name_de": "Ambrosia I",
+   "name_ru": "Амброзия I",
    "name_ja": "電撃薬品 I",
-   "name_ko": "암브로시아",
-   "name_th": "Ambrosia",
-   "name_zh": "仙饌蜜酒",
+   "name_ko": "암브로시아 I",
+   "name_th": "Ambrosia I",
+   "name_zh": "仙饌蜜酒 I",
    "class": "Support Gems"
   },
   {
@@ -30895,29 +31423,29 @@
    "class": "Support Gems"
   },
   {
-   "name": "Remnant Potency I",
-   "name_es": "Potencia de remanentes I",
-   "name_pt": "Potência dos Vestígios I",
-   "name_fr": "Reliquats puissants I",
-   "name_de": "Potente Überreste I",
-   "name_ru": "Сила сгустков I",
-   "name_ja": "レムナントブースト I",
-   "name_ko": "잔류물 효력 I",
-   "name_th": "Remnant Potency I",
-   "name_zh": "痕跡強度 I",
+   "name": "Remnant Potency",
+   "name_es": "Potencia de remanentes",
+   "name_pt": "Potência dos Vestígios",
+   "name_fr": "Puissance des Reliquats",
+   "name_de": "Potente Überreste",
+   "name_ru": "Сила сгустков",
+   "name_ja": "レムナントポテンシャル",
+   "name_ko": "잔류물 효력",
+   "name_th": "Remnant Potency",
+   "name_zh": "痕跡強度",
    "class": "Support Gems"
   },
   {
-   "name": "Remnant Potency II",
-   "name_es": "Potencia de remanentes II",
-   "name_pt": "Potência dos Vestígios II",
-   "name_fr": "Reliquats puissants II",
-   "name_de": "Potente Überreste II",
-   "name_ru": "Сила сгустков II",
-   "name_ja": "レムナントブースト II",
-   "name_ko": "잔류물 효력 II",
-   "name_th": "Remnant Potency II",
-   "name_zh": "痕跡強度 II",
+   "name": "Remnant Resonance",
+   "name_es": "Resonancia de remanentes",
+   "name_pt": "Ressonância Vestigial",
+   "name_fr": "Résonance des Reliquats",
+   "name_de": "Resonierende Überreste",
+   "name_ru": "Резонанс сгустков",
+   "name_ja": "レムナントレゾナンス",
+   "name_ko": "잔류하는 공명",
+   "name_th": "Remnant Resonance",
+   "name_zh": "痕跡迴響",
    "class": "Support Gems"
   },
   {
@@ -31170,7 +31698,7 @@
   {
    "name": "Blindside",
    "name_es": "Punto ciego",
-   "name_pt": "Ataque Surpresa",
+   "name_pt": "Ataque Repentino",
    "name_fr": "Angle mort",
    "name_de": "Blindflug",
    "name_ru": "Удар врасплох",
@@ -31593,7 +32121,7 @@
    "name_ja": "溢れる魔力の加護 II",
    "name_ko": "용승 II",
    "name_th": "Upwelling II",
-   "name_zh": "湧升流 I",
+   "name_zh": "湧升流 II",
    "class": "Support Gems"
   },
   {
@@ -31662,16 +32190,16 @@
    "class": "Support Gems"
   },
   {
-   "name": "Refraction III",
-   "name_es": "Refracción III",
-   "name_pt": "Refração III",
-   "name_fr": "Réfraction III",
-   "name_de": "Refraktion III",
-   "name_ru": "Преломление III",
-   "name_ja": "屈折装甲 III",
-   "name_ko": "굴절 III",
-   "name_th": "Refraction III",
-   "name_zh": "折射 III",
+   "name": "Subjugation",
+   "name_es": "Subyugación",
+   "name_pt": "Subjugação",
+   "name_fr": "Soumission",
+   "name_de": "Unterwerfung",
+   "name_ru": "Подчинение",
+   "name_ja": "隷属",
+   "name_ko": "예속",
+   "name_th": "Subjugation",
+   "name_zh": "征服",
    "class": "Support Gems"
   },
   {
@@ -31762,7 +32290,7 @@
    "name_ja": "正拳狙撃",
    "name_ko": "흘려 치기",
    "name_th": "Punch Through",
-   "name_zh": "透勁拳",
+   "name_zh": "貫穿打擊",
    "class": "Support Gems"
   },
   {
@@ -31967,7 +32495,7 @@
    "name_fr": "Réarmement I",
    "name_de": "Wiederbewaffnung I",
    "name_ru": "Повторное взведение I",
-   "name_ja": "再配置 I",
+   "name_ja": "再武装 I",
    "name_ko": "재무장 I",
    "name_th": "Rearm I",
    "name_zh": "重新佈署 I",
@@ -31980,7 +32508,7 @@
    "name_fr": "Réarmement II",
    "name_de": "Wiederbewaffnung I",
    "name_ru": "Повторное взведение II",
-   "name_ja": "再配置 II",
+   "name_ja": "再武装 II",
    "name_ko": "재무장 II",
    "name_th": "Rearm II",
    "name_zh": "重新佈署 II",
@@ -32130,16 +32658,16 @@
    "class": "Support Gems"
   },
   {
-   "name": "Mark for Death",
-   "name_es": "Señal de muerte",
-   "name_pt": "Marcar para Morrer",
-   "name_fr": "Marquage funeste",
-   "name_de": "Dem Tod geweiht",
-   "name_ru": "Метка смерти",
-   "name_ja": "死の呪印",
-   "name_ko": "죽음의 징표",
-   "name_th": "Mark for Death",
-   "name_zh": "死亡標記",
+   "name": "Mark for Death I",
+   "name_es": "Señal de muerte I",
+   "name_pt": "Marcar para Morrer I",
+   "name_fr": "Marquage funeste I",
+   "name_de": "Dem Tod geweiht I",
+   "name_ru": "Метка смерти I",
+   "name_ja": "死の呪印 I",
+   "name_ko": "죽음의 징표 I",
+   "name_th": "Mark for Death I",
+   "name_zh": "死亡標記 I",
    "class": "Support Gems"
   },
   {
@@ -32221,21 +32749,21 @@
    "class": "Support Gems"
   },
   {
-   "name": "Inhibitor",
-   "name_es": "Inhibidor",
-   "name_pt": "Inibidor",
-   "name_fr": "Inhibiteur",
-   "name_de": "Ladungshemmung",
-   "name_ru": "Ингибитор",
+   "name": "Charge Inhibitor",
+   "name_es": "Inhibidor de cargas",
+   "name_pt": "Inibidor de Cargas",
+   "name_fr": "Inhibiteur de charges",
+   "name_de": "Ladungshemmer",
+   "name_ru": "Ингибитор зарядов",
    "name_ja": "チャージ消費抑制",
-   "name_ko": "억제자",
-   "name_th": "Inhibitor",
-   "name_zh": "抑制劑",
+   "name_ko": "충전 억제자",
+   "name_th": "Charge Inhibitor",
+   "name_zh": "能量抑制",
    "class": "Support Gems"
   },
   {
    "name": "Static Shocks",
-   "name_es": "Choques electrostáticos",
+   "name_es": "Descargas electrostáticas",
    "name_pt": "Choques Estáticos",
    "name_fr": "Décharges statiques",
    "name_de": "Statische Schocks",
@@ -32637,16 +33165,16 @@
    "class": "Skill Gems"
   },
   {
-   "name": "Living Lightning",
-   "name_es": "Rayo viviente",
-   "name_pt": "Relâmpago Vivo",
-   "name_fr": "Foudre vivante",
-   "name_de": "Lebendiger Blitz",
-   "name_ru": "Живая молния",
-   "name_ja": "リビングライトニング",
-   "name_ko": "살아 있는 번개",
-   "name_th": "Living Lightning",
-   "name_zh": "活躍閃電",
+   "name": "Living Lightning I",
+   "name_es": "Rayo viviente I",
+   "name_pt": "Relâmpago Vivo I",
+   "name_fr": "Foudre vivante I",
+   "name_de": "Lebendiger Blitz I",
+   "name_ru": "Живая молния I",
+   "name_ja": "リビングライトニング I",
+   "name_ko": "살아 있는 번개 I",
+   "name_th": "Living Lightning I",
+   "name_zh": "活體閃電 I",
    "class": "Support Gems"
   },
   {
@@ -32659,7 +33187,7 @@
    "name_ja": "リビングライトニング II",
    "name_ko": "살아 있는 번개 II",
    "name_th": "Living Lightning II",
-   "name_zh": "活躍閃電 II",
+   "name_zh": "活體閃電 II",
    "class": "Support Gems"
   },
   {
@@ -32858,16 +33386,16 @@
    "class": "Support Gems"
   },
   {
-   "name": "Durability",
-   "name_es": "Durabilidad",
-   "name_pt": "Durabilidade",
-   "name_fr": "Durabilité",
-   "name_de": "Haltbarkeit",
-   "name_ru": "Прочность",
-   "name_ja": "耐久性",
-   "name_ko": "내구도",
-   "name_th": "Durability",
-   "name_zh": "耐久",
+   "name": "Durability I",
+   "name_es": "Durabilidad I",
+   "name_pt": "Durabilidade I",
+   "name_fr": "Durabilité I",
+   "name_de": "Haltbarkeit I",
+   "name_ru": "Прочность I",
+   "name_ja": "耐久性 I",
+   "name_ko": "내구도 I",
+   "name_th": "Durability I",
+   "name_zh": "耐久 I",
    "class": "Support Gems"
   },
   {
@@ -33379,9 +33907,9 @@
   },
   {
    "name": "Medved's Felling",
-   "name_es": "Sentimiento de Medved",
+   "name_es": "Caída de Medved",
    "name_pt": "Sentimento de Medved",
-   "name_fr": "Chute de Medved",
+   "name_fr": "Abattage de Medved",
    "name_de": "Medveds Fall",
    "name_ru": "Неистовство Медведя",
    "name_ja": "メドヴェッドの伐採",
@@ -34613,16 +35141,16 @@
    "class": "Skill Gems"
   },
   {
-   "name": "Mark of Siphoning",
-   "name_es": "Señal de absorción",
-   "name_pt": "Marca do Sifão",
-   "name_fr": "Marque de siphonnement",
-   "name_de": "Mal des Raubs",
-   "name_ru": "Метка вытягивания",
-   "name_ja": "吸収の呪印",
-   "name_ko": "착취의 징표",
-   "name_th": "Mark of Siphoning",
-   "name_zh": "汲取印記",
+   "name": "Mark of Siphoning I",
+   "name_es": "Señal de absorción I",
+   "name_pt": "Marca do Sifão I",
+   "name_fr": "Marque de siphonnement I",
+   "name_de": "Mal des Raubs I",
+   "name_ru": "Метка вытягивания I",
+   "name_ja": "吸収の呪印 I",
+   "name_ko": "착취의 징표 I",
+   "name_th": "Mark of Siphoning I",
+   "name_zh": "汲取印記 I",
    "class": "Support Gems"
   },
   {
@@ -34639,16 +35167,16 @@
    "class": "Support Gems"
   },
   {
-   "name": "Thrill of the Kill",
-   "name_es": "Emoción asesina",
-   "name_pt": "Emoção da Matança",
-   "name_fr": "Ivresse meurtrière",
-   "name_de": "Tötungsrausch",
-   "name_ru": "Азарт убийства",
-   "name_ja": "スリルオブキル",
-   "name_ko": "살인의 전율",
-   "name_th": "Thrill of the Kill",
-   "name_zh": "殺戮渴望",
+   "name": "Thrill of the Kill I",
+   "name_es": "Emoción asesina I",
+   "name_pt": "Emoção da Matança I",
+   "name_fr": "Ivresse meurtrière I",
+   "name_de": "Tötungsrausch I",
+   "name_ru": "Азарт убийства I",
+   "name_ja": "スリルオブキル I",
+   "name_ko": "살인의 전율 I",
+   "name_th": "Thrill of the Kill I",
+   "name_zh": "殺戮渴望 I",
    "class": "Support Gems"
   },
   {
@@ -34693,40 +35221,40 @@
   {
    "name": "Accelerated Growth",
    "name_es": "Crecimiento acelerado",
-   "name_pt": "Crescimento Rápido",
-   "name_fr": "Croissance rapide",
+   "name_pt": "Crescimento Acelerado",
+   "name_fr": "Croissance accélérée",
    "name_de": "Beschleunigtes Wachstum",
    "name_ru": "Ускоренный рост",
-   "name_ja": "急速な成長",
-   "name_ko": "재빠른 성장",
+   "name_ja": "成長の加速",
+   "name_ko": "가속된 성장",
    "name_th": "Accelerated Growth",
    "name_zh": "飛速生長",
    "class": "Support Gems"
   },
   {
-   "name": "Accelerated Growth II",
-   "name_es": "Crecimiento acelerado II",
-   "name_pt": "Crescimento Acelerado II",
-   "name_fr": "Croissance accélérée II",
-   "name_de": "Beschleunigtes Wachstum II",
-   "name_ru": "Ускоренный рост II",
-   "name_ja": "成長の加速 II",
-   "name_ko": "가속된 성장 II",
-   "name_th": "Accelerated Growth II",
-   "name_zh": "飛速生長II",
+   "name": "Malignant Growth",
+   "name_es": "Crecimiento maligno",
+   "name_pt": "Crescimento Maligno",
+   "name_fr": "Croissance maligne",
+   "name_de": "Bösartiges Wachstum",
+   "name_ru": "Злокачественный рост",
+   "name_ja": "悪性成長",
+   "name_ko": "불길한 성장",
+   "name_th": "Malignant Growth",
+   "name_zh": "惡性生長",
    "class": "Support Gems"
   },
   {
-   "name": "Fan The Flames",
-   "name_es": "Avivar las llamas",
-   "name_pt": "Lenha na Fogueira",
-   "name_fr": "Attisement des flammes",
-   "name_de": "Funkenflug",
-   "name_ru": "Раздувшееся пламя",
-   "name_ja": "ファンザフレイム",
-   "name_ko": "불난 집 부채질",
-   "name_th": "Fan the Flames",
-   "name_zh": "灼炎扇舞I",
+   "name": "Fan The Flames I",
+   "name_es": "Avivar las llamas I",
+   "name_pt": "Lenha na Fogueira I",
+   "name_fr": "Attisement des flammes I",
+   "name_de": "Funkenflug I",
+   "name_ru": "Раздувшееся пламя I",
+   "name_ja": "ファンザフレイム I",
+   "name_ko": "불난 집 부채질 I",
+   "name_th": "Fan The Flames I",
+   "name_zh": "灼炎扇舞 I",
    "class": "Support Gems"
   },
   {
@@ -34834,29 +35362,29 @@
    "class": "Support Gems"
   },
   {
-   "name": "Empowered Sparks I",
-   "name_es": "Chispas potenciadas I",
-   "name_pt": "Centelhas Fortalecidas I",
-   "name_fr": "Étincelles améliorées I",
-   "name_de": "Ermächtigte Funken I",
-   "name_ru": "Заряженные искры I",
-   "name_ja": "強化のスパーク I",
-   "name_ko": "강화된 전기불꽃 I",
-   "name_th": "Empowered Sparks I",
-   "name_zh": "強化電球I",
+   "name": "Charged Sparks",
+   "name_es": "Chispas cargadas",
+   "name_pt": "Centelhas Carregadas",
+   "name_fr": "Étincelles chargées",
+   "name_de": "Aufgeladene Funken",
+   "name_ru": "Заряженные искры",
+   "name_ja": "チャージスパーク",
+   "name_ko": "충전된 전기불꽃",
+   "name_th": "Charged Sparks",
+   "name_zh": "蓄能電球",
    "class": "Support Gems"
   },
   {
-   "name": "Empowered Sparks II",
-   "name_es": "Chispas potenciadas II",
-   "name_pt": "Centelhas Fortalecidas II",
-   "name_fr": "Étincelles améliorées II",
-   "name_de": "Ermächtigte Funken II",
-   "name_ru": "Заряженные искры II",
-   "name_ja": "強化のスパーク II",
-   "name_ko": "강화된 전기불꽃 II",
-   "name_th": "Empowered Sparks II",
-   "name_zh": "強化電球II",
+   "name": "Polar Sparks",
+   "name_es": "Chispas polares",
+   "name_pt": "Centelhas Polares",
+   "name_fr": "Étincelles polaires",
+   "name_de": "Polarfunken",
+   "name_ru": "Полярные искры",
+   "name_ja": "ポーラースパーク",
+   "name_ko": "극지 전기불꽃",
+   "name_th": "Polar Sparks",
+   "name_zh": "極性電球",
    "class": "Support Gems"
   },
   {
@@ -34899,16 +35427,16 @@
    "class": "Support Gems"
   },
   {
-   "name": "Practical Magic I",
-   "name_es": "Magia práctica I",
-   "name_pt": "Magia Realista I",
-   "name_fr": "Magie pratique I",
-   "name_de": "Praktische Magie I",
-   "name_ru": "Практическая магия I",
-   "name_ja": "実践的魔術 I",
-   "name_ko": "실전 마법 I",
-   "name_th": "Practical Magic I",
-   "name_zh": "實用魔法 I",
+   "name": "Practical Magic",
+   "name_es": "Magia práctica",
+   "name_pt": "Magia Realista",
+   "name_fr": "Magie pratique",
+   "name_de": "Praktische Magie",
+   "name_ru": "Практическая магия",
+   "name_ja": "実践的魔術",
+   "name_ko": "실전 마법",
+   "name_th": "Practical Magic",
+   "name_zh": "實用魔法",
    "class": "Support Gems"
   },
   {
@@ -34977,16 +35505,16 @@
    "class": "Support Gems"
   },
   {
-   "name": "Nova Projectiles II",
-   "name_es": "Proyectiles de nova II",
-   "name_pt": "Projéteis de Nova II",
-   "name_fr": "Nova de projectiles II",
-   "name_de": "Nova-Projektile II",
+   "name": "Burst Nova",
+   "name_es": "Nova explosiva",
+   "name_pt": "Nova Explosiva",
+   "name_fr": "Nova déferlante",
+   "name_de": "Berstende Nova",
    "name_ru": "Кольцо снарядов II",
-   "name_ja": "ノヴァの投射物 II",
-   "name_ko": "폭발 투사체 II",
-   "name_th": "Nova Projectiles II",
-   "name_zh": "新星投射物II",
+   "name_ja": "バーストノヴァ",
+   "name_ko": "격발 폭발",
+   "name_th": "Burst Nova",
+   "name_zh": "新星迸裂",
    "class": "Support Gems"
   },
   {
@@ -35492,7 +36020,7 @@
    "name_ru": "Барьерная руна укрепления",
    "name_ja": "補強のワードルーン",
    "name_ko": "보강의 수호하는 룬",
-   "name_th": "อักขระปัดเป่า กำลังเสริม",
+   "name_th": "อักขระปัดเป่าแห่งกำลังเสริม",
    "name_zh": "增援保護符文",
    "class": "Augment"
   },
@@ -35505,7 +36033,7 @@
    "name_ru": "Барьерная руна защиты",
    "name_ja": "保護のワードルーン",
    "name_ko": "보호의 수호하는 룬",
-   "name_th": "อักขระปัดเป่า คุ้มครอง",
+   "name_th": "อักขระปัดเป่าแห่งการคุ้มครอง",
    "name_zh": "護佑保護符文",
    "class": "Augment"
   },
@@ -35518,7 +36046,7 @@
    "name_ru": "Барьерная руна расщепления",
    "name_ja": "分解のワードルーン",
    "name_ko": "분해의 수호하는 룬",
-   "name_th": "อักขระปัดเป่า แหลกสลาย",
+   "name_th": "อักขระปัดเป่าแห่งการแหลกสลาย",
    "name_zh": "崩解保護符文",
    "class": "Augment"
   },
@@ -35531,7 +36059,7 @@
    "name_ru": "Барьерная руна отчаяния",
    "name_ja": "窮地のワードルーン",
    "name_ko": "필사의 수호하는 룬",
-   "name_th": "อักขระปัดเป่า จนตรอก",
+   "name_th": "อักขระปัดเป่าแห่งความจนตรอก",
    "name_zh": "絕望保護符文",
    "class": "Augment"
   },
@@ -35544,7 +36072,7 @@
    "name_ru": "Барьерная руна симбиоза",
    "name_ja": "共生のワードルーン",
    "name_ko": "공생의 수호하는 룬",
-   "name_th": "อักขระปัดเป่า พึ่งพา",
+   "name_th": "อักขระปัดเป่าแห่งการพึ่งพา",
    "name_zh": "共生保護符文",
    "class": "Augment"
   },
@@ -35557,7 +36085,7 @@
    "name_ru": "Барьерная руна храбрости",
    "name_ja": "勇気のワードルーン",
    "name_ko": "용기의 수호하는 룬",
-   "name_th": "อักขระปัดเป่า กล้าหาญ",
+   "name_th": "อักขระปัดเป่าแห่งความกล้าหาญ",
    "name_zh": "勇氣保護符文",
    "class": "Augment"
   },
@@ -35570,7 +36098,7 @@
    "name_ru": "Барьерная руна устойчивости",
    "name_ja": "安定のワードルーン",
    "name_ko": "안정성의 수호하는 룬",
-   "name_th": "อักขระปัดเป่า เสถียร",
+   "name_th": "อักขระปัดเป่าแห่งความเสถียร",
    "name_zh": "穩定保護符文",
    "class": "Augment"
   },
@@ -35583,7 +36111,7 @@
    "name_ru": "Барьерная руна скольжения",
    "name_ja": "浅い傷のワードルーン",
    "name_ko": "튕김의 수호하는 룬",
-   "name_th": "อักขระปัดเป่า แฉลบ",
+   "name_th": "อักขระปัดเป่าแห่งการแฉลบ",
    "name_zh": "斜擦保護符文",
    "class": "Augment"
   },
@@ -35596,7 +36124,7 @@
    "name_ru": "Барьерная руна сердца",
    "name_ja": "心臓のワードルーン",
    "name_ko": "심장의 수호하는 룬",
-   "name_th": "อักขระปัดเป่า หัวใจ",
+   "name_th": "อักขระปัดเป่าแห่งหัวใจ",
    "name_zh": "心源保護符文",
    "class": "Augment"
   },
@@ -35609,7 +36137,7 @@
    "name_ru": "Барьерная руна пропитания",
    "name_ja": "滋養のワードルーン",
    "name_ko": "자양분의 수호하는 룬",
-   "name_th": "อักขระปัดเป่า บำรุง",
+   "name_th": "อักขระปัดเป่าแห่งการบำรุง",
    "name_zh": "滋養保護符文",
    "class": "Augment"
   },
@@ -35622,7 +36150,7 @@
    "name_ru": "Барьерная руна уничтожения",
    "name_ja": "殲滅のワードルーン",
    "name_ko": "전멸의 수호하는 룬",
-   "name_th": "อักขระปัดเป่า ทำลายล้าง",
+   "name_th": "อักขระปัดเป่าแห่งการทำลายล้าง",
    "name_zh": "殲滅保護符文",
    "class": "Augment"
   },
@@ -35635,7 +36163,7 @@
    "name_ru": "Барьерная руна панциря",
    "name_ja": "骨組みのワードルーン",
    "name_ko": "골조의 수호하는 룬",
-   "name_th": "อักขระปัดเป่า กระดอง",
+   "name_th": "อักขระปัดเป่าแห่งโครงเกราะ",
    "name_zh": "鎧甲保護符文",
    "class": "Augment"
   },
@@ -35648,7 +36176,7 @@
    "name_ru": "Барьерная руна одержимости",
    "name_ja": "執着のワードルーン",
    "name_ko": "집착의 수호하는 룬",
-   "name_th": "อักขระปัดเป่า หมกมุ่น",
+   "name_th": "อักขระปัดเป่าแห่งความหมกมุ่น",
    "name_zh": "執念保護符文",
    "class": "Augment"
   },
@@ -35661,7 +36189,7 @@
    "name_ru": "Барьерная руна равноденствия",
    "name_ja": "分点のワードルーン",
    "name_ko": "지점의 수호하는 룬",
-   "name_th": "อักขระปัดเป่า วิษุวัต",
+   "name_th": "อักขระปัดเป่าแห่งวิษุวัต",
    "name_zh": "均衡保護符文",
    "class": "Augment"
   },
@@ -35674,7 +36202,7 @@
    "name_ru": "Барьерная руна обломков",
    "name_ja": "回収のワードルーン",
    "name_ko": "분해의 수호하는 룬",
-   "name_th": "อักขระปัดเป่า เก็บกู้",
+   "name_th": "อักขระปัดเป่าแห่งการเก็บกู้",
    "name_zh": "救援保護符文",
    "class": "Augment"
   },
@@ -35687,7 +36215,7 @@
    "name_ru": "Барьерная руна телохранителей",
    "name_ja": "護衛のワードルーン",
    "name_ko": "호위병의 수호하는 룬",
-   "name_th": "อักขระปัดเป่า องครักษ์",
+   "name_th": "อักขระปัดเป่าแห่งองครักษ์",
    "name_zh": "護衛保護符文",
    "class": "Augment"
   },
@@ -35700,7 +36228,7 @@
    "name_ru": "Барьерная руна опустевания",
    "name_ja": "空洞のワードルーン",
    "name_ko": "공동화의 수호하는 룬",
-   "name_th": "อักขระปัดเป่า ขุดรู",
+   "name_th": "อักขระปัดเป่าแห่งการคว้าน",
    "name_zh": "空蝕保護符文",
    "class": "Augment"
   },
@@ -35765,7 +36293,7 @@
    "name_ru": "Древняя руна осколков",
    "name_ja": "破片の古代ルーン",
    "name_ko": "파편의 고대 룬",
-   "name_th": "อักขระโบราณ สะเก็ด",
+   "name_th": "อักขระโบราณแห่งสะเก็ด",
    "name_zh": "遠古分裂符文",
    "class": "Augment"
   },
@@ -35778,7 +36306,7 @@
    "name_ru": "Древняя руна поединка",
    "name_ja": "決闘の古代ルーン",
    "name_ko": "결투의 고대 룬",
-   "name_th": "อักขระโบราณ ดวล",
+   "name_th": "อักขระโบราณแห่งการประลอง",
    "name_zh": "遠古決鬥符文",
    "class": "Augment"
   },
@@ -35791,7 +36319,7 @@
    "name_ru": "Древняя руна Титана",
    "name_ja": "タイタンの古代ルーン",
    "name_ko": "거신의 고대 룬",
-   "name_th": "อักขระโบราณ ไททัน",
+   "name_th": "อักขระโบราณแห่งไททัน",
    "name_zh": "遠古泰坦符文",
    "class": "Augment"
   },
@@ -35804,7 +36332,7 @@
    "name_ru": "Древняя руна разбивания",
    "name_ja": "破砕の古代ルーン",
    "name_ko": "산산조각의 고대 룬",
-   "name_th": "อักขระโบราณ แตกสลาย",
+   "name_th": "อักขระโบราณแห่งการแตกสลาย",
    "name_zh": "遠古粉碎符文",
    "class": "Augment"
   },
@@ -35817,7 +36345,7 @@
    "name_ru": "Древняя руна мастерства",
    "name_ja": "武勇の古代ルーン",
    "name_ko": "기량의 고대 룬",
-   "name_th": "อักขระโบราณ แกร่งกล้า",
+   "name_th": "อักขระโบราณแห่งความแกร่งกล้า",
    "name_zh": "遠古卓越符文",
    "class": "Augment"
   },
@@ -35830,7 +36358,7 @@
    "name_ru": "Древняя руна правления",
    "name_ja": "制御の古代ルーン",
    "name_ko": "통제의 고대 룬",
-   "name_th": "อักขระโบราณ ควบคุม",
+   "name_th": "อักขระโบราณแห่งการควบคุม",
    "name_zh": "遠古控制符文",
    "class": "Augment"
   },
@@ -35843,7 +36371,7 @@
    "name_ru": "Древняя руна находки",
    "name_ja": "発見の古代ルーン",
    "name_ko": "발견의 고대 룬",
-   "name_th": "อักขระโบราณ ค้นพบ",
+   "name_th": "อักขระโบราณแห่งการค้นพบ",
    "name_zh": "遠古探索符文",
    "class": "Augment"
   },
@@ -35856,7 +36384,7 @@
    "name_ru": "Древняя руна тлена",
    "name_ja": "腐敗の古代ルーン",
    "name_ko": "부패의 고대 룬",
-   "name_th": "อักขระโบราณ เสื่อมสลาย",
+   "name_th": "อักขระโบราณแห่งการเสื่อมสลาย",
    "name_zh": "遠古腐朽符文",
    "class": "Augment"
   },
@@ -35869,7 +36397,7 @@
    "name_ru": "Древняя руна ведьмовства",
    "name_ja": "妖術の古代ルーン",
    "name_ko": "마술의 고대 룬",
-   "name_th": "อักขระโบราณ ศาสตร์แม่มด",
+   "name_th": "อักขระโบราณแห่งศาสตร์แม่มด",
    "name_zh": "遠古巫術符文",
    "class": "Augment"
   },
@@ -35882,7 +36410,7 @@
    "name_ru": "Древняя руна орды",
    "name_ja": "大群の古代ルーン",
    "name_ko": "떼의 고대 룬",
-   "name_th": "อักขระโบราณ ฝูง",
+   "name_th": "อักขระโบราณแห่งฝูง",
    "name_zh": "遠古部族符文",
    "class": "Augment"
   },
@@ -35895,7 +36423,7 @@
    "name_ru": "Древняя руна вражды",
    "name_ja": "敵意の古代ルーン",
    "name_ko": "적대감의 고대 룬",
-   "name_th": "อักขระโบราณ ปรปักษ์",
+   "name_th": "อักขระโบราณแห่งความเป็นปรปักษ์",
    "name_zh": "遠古敵意符文",
    "class": "Augment"
   },
@@ -35908,7 +36436,7 @@
    "name_ru": "Древняя руна подрыва",
    "name_ja": "起爆の古代ルーン",
    "name_ko": "기폭의 고대 룬",
-   "name_th": "อักขระโบราณ จุดระเบิด",
+   "name_th": "อักขระโบราณแห่งการจุดระเบิด",
    "name_zh": "遠古引爆符文",
    "class": "Augment"
   },
@@ -35921,7 +36449,7 @@
    "name_ru": "Древняя руна расплаты",
    "name_ja": "報復の古代ルーン",
    "name_ko": "보복의 고대 룬",
-   "name_th": "อักขระโบราณ โต้กลับ",
+   "name_th": "อักขระโบราณแห่งการโต้กลับ",
    "name_zh": "遠古復仇符文",
    "class": "Augment"
   },
@@ -35934,7 +36462,7 @@
    "name_ru": "Руна живучести",
    "name_ja": "生命力のルーン",
    "name_ko": "활력의 룬",
-   "name_th": "อักขระกำลังวังชา",
+   "name_th": "อักขระแห่งกำลังวังชา",
    "name_zh": "崇敬活力符文",
    "class": "Augment"
   },
@@ -35947,21 +36475,21 @@
    "name_ru": "Руна охоты",
    "name_ja": "狩猟のルーン",
    "name_ko": "사냥의 룬",
-   "name_th": "อักขระออกล่า",
+   "name_th": "อักขระแห่งการออกล่า",
    "name_zh": "崇敬狩獵符文",
    "class": "Augment"
   },
   {
-   "name": "Rune of Acrobatics",
-   "name_es": "Runa de acrobacia",
-   "name_pt": "Runa das Acrobacias",
-   "name_fr": "Rune des Acrobaties",
-   "name_de": "Rune der Akrobatik",
-   "name_ru": "Руна акробатики",
-   "name_ja": "軽業のルーン",
-   "name_ko": "곡예의 룬",
-   "name_th": "อักขระกายกรรม",
-   "name_zh": "崇敬巧技符文",
+   "name": "Rune of Liberation",
+   "name_es": "Runa de liberación",
+   "name_pt": "Runa da Libertação",
+   "name_fr": "Rune de la Libération",
+   "name_de": "Rune der Befreiung",
+   "name_ru": "Руна освобождения",
+   "name_ja": "解放のルーン",
+   "name_ko": "해방의 룬",
+   "name_th": "อักขระแห่งการปลดแอก",
+   "name_zh": "崇敬解放符文",
    "class": "Augment"
   },
   {
@@ -35973,7 +36501,7 @@
    "name_ru": "Руна кульминации",
    "name_ja": "集大成のルーン",
    "name_ko": "고조의 룬",
-   "name_th": "อักขระบันดาล",
+   "name_th": "อักขระแห่งจุดสูงสุด",
    "name_zh": "崇敬終點符文",
    "class": "Augment"
   },
@@ -35986,7 +36514,7 @@
    "name_ru": "Руна славы",
    "name_ja": "名声のルーン",
    "name_ko": "명성의 룬",
-   "name_th": "อักขระเลื่องลือ",
+   "name_th": "อักขระแห่งการเลื่องลือ",
    "name_zh": "崇敬聲望符文",
    "class": "Augment"
   },
@@ -35999,7 +36527,7 @@
    "name_ru": "Руна накопления",
    "name_ja": "蓄積のルーン",
    "name_ko": "축적의 룬",
-   "name_th": "อักขระสะสม",
+   "name_th": "อักขระแห่งการสะสม",
    "name_zh": "崇敬積累符文",
    "class": "Augment"
   },
@@ -36012,7 +36540,7 @@
    "name_ru": "Руна основ",
    "name_ja": "基礎のルーン",
    "name_ko": "기초의 룬",
-   "name_th": "อักขระรากฐาน",
+   "name_th": "อักขระแห่งรากฐาน",
    "name_zh": "崇敬基準符文",
    "class": "Augment"
   },
@@ -36025,7 +36553,7 @@
    "name_ru": "Руна призмы",
    "name_ja": "プリズムのルーン",
    "name_ko": "분광기의 룬",
-   "name_th": "อักขระปริซึม",
+   "name_th": "อักขระแห่งปริซึม",
    "name_zh": "崇敬稜鏡符文",
    "class": "Augment"
   },
@@ -36038,7 +36566,7 @@
    "name_ru": "Руна цветения",
    "name_ja": "開花のルーン",
    "name_ko": "만개의 룬",
-   "name_th": "อักขระผลิบาน",
+   "name_th": "อักขระแห่งการผลิบาน",
    "name_zh": "崇敬精通符文",
    "class": "Augment"
   },
@@ -36051,7 +36579,7 @@
    "name_ru": "Руна постоянства",
    "name_ja": "一貫性のルーン",
    "name_ko": "일관성의 룬",
-   "name_th": "อักขระคงเส้นคงวา",
+   "name_th": "อักขระแห่งความคงเส้นคงวา",
    "name_zh": "崇敬連貫符文",
    "class": "Augment"
   },
@@ -36064,7 +36592,7 @@
    "name_ru": "Руна охвата",
    "name_ja": "射程のルーン",
    "name_ko": "범위의 룬",
-   "name_th": "อักขระเงื้อมมือ",
+   "name_th": "อักขระแห่งเงื้อมมือ",
    "name_zh": "崇敬觸及符文",
    "class": "Augment"
   },
@@ -36077,7 +36605,7 @@
    "name_ru": "Руна живого пламени",
    "name_ja": "生命の炎のルーン",
    "name_ko": "활력 불길의 룬",
-   "name_th": "อักขระเพลิงชีวิต",
+   "name_th": "อักขระแห่งเพลิงชีวิต",
    "name_zh": "崇敬生命火焰符文",
    "class": "Augment"
   },
@@ -36090,7 +36618,7 @@
    "name_ru": "Руна противоборства",
    "name_ja": "対峙のルーン",
    "name_ko": "대적의 룬",
-   "name_th": "อักขระเผชิญหน้า",
+   "name_th": "อักขระแห่งการเผชิญหน้า",
    "name_zh": "崇敬對峙符文",
    "class": "Augment"
   },
@@ -36355,15 +36883,15 @@
    "class": "Augment"
   },
   {
-   "name": "Legacy of Horns of Bynden",
-   "name_es": "Legado de Cuernos de Bynden",
-   "name_pt": "Legado de Chifres de Bynden",
-   "name_fr": "Héritage de « Cornes de Bynden »",
-   "name_de": "Vermächtnis: Hörner von Bynden",
-   "name_ru": "Наследие Рогов Биндена",
-   "name_ja": "ビンデンの角笛の遺産",
-   "name_ko": "빈덴의 뿔의 유산",
-   "name_th": "มรดกแห่ง Horns of Bynden",
+   "name": "Legacy of Horns of Brynden",
+   "name_es": "Legado de Cuernos de Brynden",
+   "name_pt": "Legado de Chifres de Brynden",
+   "name_fr": "Héritage de « Cornes de Brynden »",
+   "name_de": "Vermächtnis: Hörner von Brynden",
+   "name_ru": "Наследие Рогов Бриндена",
+   "name_ja": "ブリンデンの角笛の遺産",
+   "name_ko": "브린덴의 뿔의 유산",
+   "name_th": "มรดกแห่ง Horns of Brynden",
    "name_zh": "傳承．賓登之角",
    "class": "Augment"
   },
@@ -36623,7 +37151,7 @@
    "name_ru": "Наследие Бастиона Оберна",
    "name_ja": "オバーンの砦の遺産",
    "name_ko": "오베른의 보루의 유산",
-   "name_th": "มรดกแห่ง Obern's Bastion",
+   "name_th": "มรดกแห่งป้อมปราการของโอเบิร์น",
    "name_zh": "傳承．歐伯恩的壁壘",
    "class": "Augment"
   },
@@ -36657,7 +37185,7 @@
    "name": "Legacy of Chernobog's Pillar",
    "name_es": "Legado de Pilar de Chernobog",
    "name_pt": "Legado de Pilar de Chernobog",
-   "name_fr": "Héritage de « Chernobog's Pillar »",
+   "name_fr": "Héritage de « Pilier de Chernobog »",
    "name_de": "Vermächtnis: Chernobogs Pfeiler",
    "name_ru": "Наследие Столпа Чернобога",
    "name_ja": "チェルノボグの柱の遺産",
@@ -36683,7 +37211,7 @@
    "name": "Legacy of Oaksworn",
    "name_es": "Legado de Juramento del roble",
    "name_pt": "Legado de Juramento do Carvalho",
-   "name_fr": "Héritage de « Serment du Chêne »",
+   "name_fr": "Héritage de « Chênelié »",
    "name_de": "Vermächtnis: Eichenschwur",
    "name_ru": "Наследие Старого дуба",
    "name_ja": "楢の誓いの遺産",
@@ -36713,7 +37241,7 @@
    "name_de": "Vermächtnis: Rondel de Ezo",
    "name_ru": "Наследие Ронделя де Эзо",
    "name_ja": "ロンデル・デ・エゾの遺産",
-   "name_ko": "론델 데 에소의 유산",
+   "name_ko": "론델 드 에조의 유산",
    "name_th": "มรดกแห่ง Rondel de Ezo",
    "name_zh": "傳承．隆德爾．德．艾佐",
    "class": "Augment"
@@ -37005,16 +37533,16 @@
    "class": "Augment"
   },
   {
-   "name": "Legacy of A Worthy Foe",
-   "name_es": "Legado de Un oponente digno",
-   "name_pt": "Legado de Um Inimigo à Altura",
+   "name": "Legacy of Eyes of the Runefather",
+   "name_es": "Legado de Ojos del padre de las runas",
+   "name_pt": "Legado de Olhos do Pai das Runas",
    "name_fr": "Héritage de « Yeux du Père des runes »",
-   "name_de": "Vermächtnis: Ein würdiger Gegner",
-   "name_ru": "Наследие Достойного противника",
-   "name_ja": "ふさわしい相手の遺産",
-   "name_ko": "호적수의 유산",
-   "name_th": "มรดกแห่ง A Worthy Foe",
-   "name_zh": "傳承．崇敬之敵",
+   "name_de": "Vermächtnis: Augen des Runenvaters",
+   "name_ru": "Наследие Глаз Рунного отца",
+   "name_ja": "ルーンファーザーの目の遺産",
+   "name_ko": "룬 아버지의 눈의 유산",
+   "name_th": "มรดกแห่ง Eyes of the Runefather",
+   "name_zh": "傳承．符文之父的視界",
    "class": "Augment"
   },
   {
@@ -37655,16 +38183,16 @@
    "class": "Body Armours"
   },
   {
-   "name": "Runemastered Armoured Vest",
-   "name_es": "Jubón acorazado perfeccionado con runas",
-   "name_pt": "Colete Blindado Runimor",
-   "name_fr": "Tunique blindée runomaîtrisée",
-   "name_de": "Runenveredelte Gepanzerte Weste",
-   "name_ru": "Рунномастерский бригантный доспех",
-   "name_ja": "ルーンマスターの装甲ベスト",
-   "name_ko": "룬숙련 장갑을 두른 조끼",
-   "name_th": "Runemastered Armoured Vest",
-   "name_zh": "符煉裝甲背心",
+   "name": "Runemastered Adorned Coat",
+   "name_es": "Coselete adornado perfeccionado con runas",
+   "name_pt": "Casaco Adornado Runimor",
+   "name_fr": "Pardessus adorné runomaîtrisé",
+   "name_de": "Runenveredeltes Verziertes Wams",
+   "name_ru": "Рунномастерская украшенная куртка",
+   "name_ja": "ルーンマスターの装飾ベスト",
+   "name_ko": "룬숙련 치장된 외투",
+   "name_th": "Runemastered Adorned Coat",
+   "name_zh": "符煉飾裝大衣",
    "class": "Body Armours"
   },
   {
@@ -37785,16 +38313,16 @@
    "class": "Body Armours"
   },
   {
-   "name": "Runemastered Plated Raiment",
-   "name_es": "Atuendo blindado perfeccionado con runas",
-   "name_pt": "Indumentária de Placas Runimor",
-   "name_fr": "Vêtement plaqué runomaîtrisé",
-   "name_de": "Runenveredeltes Plattiertes Gewand",
-   "name_ru": "Рунномастерское окованное одеяние",
-   "name_ja": "ルーンマスターの装甲の装束",
-   "name_ko": "룬숙련 판금 의복",
-   "name_th": "Runemastered Plated Raiment",
-   "name_zh": "符煉鎧甲之衣",
+   "name": "Runemastered Scholar's Raiment",
+   "name_es": "Atuendo del erudito perfeccionado con runas",
+   "name_pt": "Indumentária do Erudito Runimor",
+   "name_fr": "Vêtement d'érudit runomaîtrisé",
+   "name_de": "Runenveredeltes Gelehrtengewand",
+   "name_ru": "Рунномастерское одеяние учёного",
+   "name_ja": "ルーンマスターの学者の装束",
+   "name_ko": "룬숙련 학자의 의복",
+   "name_th": "Runemastered Scholar's Raiment",
+   "name_zh": "符煉學士法衣",
    "class": "Body Armours"
   },
   {
@@ -37811,16 +38339,16 @@
    "class": "Body Armours"
   },
   {
-   "name": "Runemastered Enlightened Robe",
-   "name_es": "Túnica iluminada perfeccionada con runas",
-   "name_pt": "Traje Iluminado Runimor",
-   "name_fr": "Robe éclairée runomaîtrisée",
-   "name_de": "Runenveredelte Erleuchtete Robe",
-   "name_ru": "Рунномастерский наряд просвещённого",
-   "name_ja": "ルーンマスターの覚者のローブ",
-   "name_ko": "룬숙련 계몽의 로브",
-   "name_th": "Runemastered Enlightened Robe",
-   "name_zh": "符煉啟蒙長袍",
+   "name": "Runemastered Arcane Raiment",
+   "name_es": "Atuendo arcano perfeccionado con runas",
+   "name_pt": "Indumentária Arcana Runimor",
+   "name_fr": "Vêtement arcanique runomaîtrisée",
+   "name_de": "Runenveredeltes Arkanes Gewand",
+   "name_ru": "Рунномастерские колдовские одежды",
+   "name_ja": "ルーンマスターのアーケインの装束",
+   "name_ko": "룬숙련 비전 의복",
+   "name_th": "Runemastered Arcane Raiment",
+   "name_zh": "符煉奧術之衣",
    "class": "Body Armours"
   },
   {
@@ -37857,7 +38385,7 @@
    "name_de": "Runenveredelte Vagabunden-Rüstung",
    "name_ru": "Рунномастерский доспех бродяги",
    "name_ja": "ルーンマスターの放浪者の鎧",
-   "name_ko": "룬숙련 방랑자 방어구",
+   "name_ko": "룬숙련 떠돌이 방어구",
    "name_th": "Runemastered Vagabond Armour",
    "name_zh": "符煉流浪者護甲",
    "class": "Body Armours"
@@ -38409,16 +38937,16 @@
    "class": "Helmets"
   },
   {
-   "name": "Runemastered Armoured Cap",
-   "name_es": "Gorro reforzado perfeccionado con runas",
-   "name_pt": "Gorro Blindado Runimor",
-   "name_fr": "Capuchon blindé runomaîtrisé",
-   "name_de": "Runenveredelte Panzerkappe",
-   "name_ru": "Рунномастерский защитный капюшон",
-   "name_ja": "ルーンマスターの装甲帽子",
-   "name_ko": "룬숙련 장갑을 두른 모자",
-   "name_th": "Runemastered Armoured Cap",
-   "name_zh": "符煉裝甲便帽",
+   "name": "Runemastered Plumed Cap",
+   "name_es": "Capucha emplumada perfeccionada con runas",
+   "name_pt": "Gorro Emplumado Runimor",
+   "name_fr": "Capuchon à plumes runomaîtrisé",
+   "name_de": "Runenveredelte Federkappe",
+   "name_ru": "Рунномастерский павлиний капюшон",
+   "name_ja": "ルーンマスターの羽根飾りの帽子",
+   "name_ko": "룬숙련 깃털 달린 모자",
+   "name_th": "Runemastered Plumed Cap",
+   "name_zh": "符煉羽毛便帽",
    "class": "Helmets"
   },
   {
@@ -38519,7 +39047,7 @@
    "name_fr": "Tiare en jade runomaîtrisée",
    "name_de": "Runenveredelte Jadetiara",
    "name_ru": "Рунномастерская нефритовая тиара",
-   "name_ja": "ルーンマスターの翡翠のティアラ",
+   "name_ja": "ルーンマスターのヒスイのティアラ",
    "name_ko": "룬숙련 비취 티아라",
    "name_th": "Runemastered Jade Tiara",
    "name_zh": "符煉翠玉頭冠",
@@ -38949,7 +39477,7 @@
    "name_de": "Runenveredelte Gezackte Armschienen",
    "name_ru": "Рунномастерские щетинистые наручи",
    "name_ja": "ルーンマスターの針付きの弓籠手",
-   "name_ko": "룬숙련 가시 팔보호구",
+   "name_ko": "룬숙련 돌기 팔보호구",
    "name_th": "Runemastered Spined Bracers",
    "name_zh": "符煉棘刺護腕",
    "class": "Gloves"
@@ -39563,7 +40091,7 @@
    "name_ko": "룬숙련 쪼개진 거대 방패",
    "name_th": "Runemastered Splintered Tower Shield",
    "name_zh": "符煉朽木塔盾",
-   "class": "Shields"
+   "class": "Tower Shields"
   },
   {
    "name": "Runemastered Painted Tower Shield",
@@ -39576,7 +40104,7 @@
    "name_ko": "룬숙련 도색된 거대 방패",
    "name_th": "Runemastered Painted Tower Shield",
    "name_zh": "符煉彩繪塔盾",
-   "class": "Shields"
+   "class": "Tower Shields"
   },
   {
    "name": "Runemastered Braced Tower Shield",
@@ -39589,7 +40117,7 @@
    "name_ko": "룬숙련 죔쇠 거대 방패",
    "name_th": "Runemastered Braced Tower Shield",
    "name_zh": "符煉加固塔盾",
-   "class": "Shields"
+   "class": "Tower Shields"
   },
   {
    "name": "Runemastered Barricade Tower Shield",
@@ -39602,7 +40130,7 @@
    "name_ko": "룬숙련 방벽 거대 방패",
    "name_th": "Runemastered Barricade Tower Shield",
    "name_zh": "符煉障壁塔盾",
-   "class": "Shields"
+   "class": "Tower Shields"
   },
   {
    "name": "Runemastered Rampart Tower Shield",
@@ -39615,7 +40143,7 @@
    "name_ko": "룬숙련 성벽 거대 방패",
    "name_th": "Runemastered Rampart Tower Shield",
    "name_zh": "符煉壁壘塔盾",
-   "class": "Shields"
+   "class": "Tower Shields"
   },
   {
    "name": "Runemastered Heraldric Tower Shield",
@@ -39628,7 +40156,7 @@
    "name_ko": "룬숙련 전령 거대 방패",
    "name_th": "Runemastered Heraldric Tower Shield",
    "name_zh": "符煉紋章塔盾",
-   "class": "Shields"
+   "class": "Tower Shields"
   },
   {
    "name": "Runemastered Grand Cuisses",
@@ -39654,7 +40182,7 @@
    "name_ko": "룬숙련 도가니 거대 방패",
    "name_th": "Runemastered Crucible Tower Shield",
    "name_zh": "符煉磨煉塔盾",
-   "class": "Shields"
+   "class": "Tower Shields"
   },
   {
    "name": "Runemastered Blacksteel Tower Shield",
@@ -39667,7 +40195,7 @@
    "name_ko": "룬숙련 검은강철 거대 방패",
    "name_th": "Runemastered Blacksteel Tower Shield",
    "name_zh": "符煉黑鋼塔盾",
-   "class": "Shields"
+   "class": "Tower Shields"
   },
   {
    "name": "Runemastered Vaal Tower Shield",
@@ -39680,7 +40208,7 @@
    "name_ko": "룬숙련 바알 거대 방패",
    "name_th": "Runemastered Vaal Tower Shield",
    "name_zh": "符煉瓦爾塔盾",
-   "class": "Shields"
+   "class": "Tower Shields"
   },
   {
    "name": "Runemastered Glacial Fortress",
@@ -39693,7 +40221,7 @@
    "name_ko": "룬숙련 빙하 요새",
    "name_th": "Runemastered Glacial Fortress",
    "name_zh": "符煉冰川堡壘",
-   "class": "Shields"
+   "class": "Tower Shields"
   },
   {
    "name": "Runemastered Hardwood Targe",
@@ -39706,7 +40234,7 @@
    "name_ko": "룬숙련 견목 타지",
    "name_th": "Runemastered Hardwood Targe",
    "name_zh": "符煉硬木圓盾",
-   "class": "Shields"
+   "class": "Targes"
   },
   {
    "name": "Runemastered Crescent Targe",
@@ -39719,7 +40247,7 @@
    "name_ko": "룬숙련 초승달 타지",
    "name_th": "Runemastered Crescent Targe",
    "name_zh": "符煉新月圓盾",
-   "class": "Shields"
+   "class": "Targes"
   },
   {
    "name": "Runemastered Blazon Crest Shield",
@@ -39732,7 +40260,7 @@
    "name_ko": "룬숙련 문장 문양 방패",
    "name_th": "Runemastered Blazon Crest Shield",
    "name_zh": "符煉家徽紋章盾",
-   "class": "Shields"
+   "class": "Crest Shields"
   },
   {
    "name": "Runemastered Sigil Crest Shield",
@@ -39745,7 +40273,7 @@
    "name_ko": "룬숙련 부적 문양 방패",
    "name_th": "Runemastered Sigil Crest Shield",
    "name_zh": "符煉符印紋章盾",
-   "class": "Shields"
+   "class": "Crest Shields"
   },
   {
    "name": "Runemastered Emblem Crest Shield",
@@ -39758,7 +40286,7 @@
    "name_ko": "룬숙련 상징 문양 방패",
    "name_th": "Runemastered Emblem Crest Shield",
    "name_zh": "符煉徽印紋章盾",
-   "class": "Shields"
+   "class": "Crest Shields"
   },
   {
    "name": "Runemastered Jingling Crest Shield",
@@ -39771,7 +40299,7 @@
    "name_ko": "룬숙련 방울 문양 방패",
    "name_th": "Runemastered Jingling Crest Shield",
    "name_zh": "符煉響聲紋章盾",
-   "class": "Shields"
+   "class": "Crest Shields"
   },
   {
    "name": "Runemastered Omen Crest Shield",
@@ -39784,7 +40312,7 @@
    "name_ko": "룬숙련 징조 문양 방패",
    "name_th": "Runemastered Omen Crest Shield",
    "name_zh": "符煉預兆紋章盾",
-   "class": "Shields"
+   "class": "Crest Shields"
   },
   {
    "name": "Runemastered Leather Buckler",
@@ -39901,20 +40429,7 @@
    "name_ko": "룬숙련 덕망 있는 방어자",
    "name_th": "Runemastered Venerable Defender",
    "name_zh": "符煉古老護衛盾",
-   "class": "Shields"
-  },
-  {
-   "name": "Runemastered Venerable Defender",
-   "name_es": "Defensor venerable perfeccionado con runas",
-   "name_pt": "Defensor Respeitável Runimor",
-   "name_fr": "Défenseur vénérable runomaîtrisé",
-   "name_de": "Runenveredelter Ehrwürdiger Verteidiger",
-   "name_ru": "Рунномастерский почётный защитник",
-   "name_ja": "ルーンマスターの尊き守護者",
-   "name_ko": "룬숙련 덕망 있는 방어자",
-   "name_th": "Runemastered Venerable Defender",
-   "name_zh": "符煉古老護衛盾",
-   "class": "Bucklers"
+   "class": "Targes"
   },
   {
    "name": "Runemastered Intricate Crest Shield",
@@ -39927,7 +40442,7 @@
    "name_ko": "룬숙련 복잡한 문양 방패",
    "name_th": "Runemastered Intricate Crest Shield",
    "name_zh": "符煉錯綜紋章盾",
-   "class": "Shields"
+   "class": "Crest Shields"
   },
   {
    "name": "Runemastered Twig Focus",
@@ -40162,6 +40677,58 @@
    "name_th": "บุปผาศักดิ์สิทธิ์",
    "name_zh": "聖綻之花",
    "class": "Map Fragments"
+  },
+  {
+   "name": "Elemental Discharge",
+   "name_es": "Elemental Discharge",
+   "name_pt": "Elemental Discharge",
+   "name_fr": "Elemental Discharge",
+   "name_de": "Elemental Discharge",
+   "name_ru": "Elemental Discharge",
+   "name_ja": "Elemental Discharge",
+   "name_ko": "Elemental Discharge",
+   "name_th": "Elemental Discharge",
+   "name_zh": "Elemental Discharge",
+   "class": "Skill Gems"
+  },
+  {
+   "name": "Bone Shrapnel",
+   "name_es": "Bone Shrapnel",
+   "name_pt": "Bone Shrapnel",
+   "name_fr": "Bone Shrapnel",
+   "name_de": "Bone Shrapnel",
+   "name_ru": "Bone Shrapnel",
+   "name_ja": "Bone Shrapnel",
+   "name_ko": "Bone Shrapnel",
+   "name_th": "Bone Shrapnel",
+   "name_zh": "Bone Shrapnel",
+   "class": "Skill Gems"
+  },
+  {
+   "name": "Accelerated Growth",
+   "name_es": "Accelerated Growth",
+   "name_pt": "Accelerated Growth",
+   "name_fr": "Accelerated Growth",
+   "name_de": "Accelerated Growth",
+   "name_ru": "Accelerated Growth",
+   "name_ja": "Accelerated Growth",
+   "name_ko": "Accelerated Growth",
+   "name_th": "Accelerated Growth",
+   "name_zh": "Accelerated Growth",
+   "class": "Skill Gems"
+  },
+  {
+   "name": "Crater",
+   "name_es": "Crater",
+   "name_pt": "Crater",
+   "name_fr": "Crater",
+   "name_de": "Crater",
+   "name_ru": "Crater",
+   "name_ja": "Crater",
+   "name_ko": "Crater",
+   "name_th": "Crater",
+   "name_zh": "Crater",
+   "class": "Skill Gems"
   }
  ]
 }

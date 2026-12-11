@@ -120,7 +120,7 @@ except Exception as e:
 trade = {c['id']: c['entries'] for c in json.load(open(trade_file, encoding='utf8'))['result']}
 # weapon classes the trade list has but the live patch does not (poe2wiki: "unreleased content"; their uniques are
 # INCOMPLETE or "Drop disabled" on poe2db): their bases and uniques are left out. Take a class off once it is released.
-UNRELEASED = {'Claws', 'Daggers', 'Flails', 'One Hand Axes', 'Two Hand Axes', 'One Hand Swords', 'Two Hand Swords'}
+UNRELEASED = {'Claws', 'Flails', 'One Hand Axes', 'Two Hand Axes'}   # 1.0 released Daggers and Swords (Shadow, Duelist)
 _ic = load('ItemClasses'); _cls_of = {x['Name']: _ic[x['ItemClass']]['Name'] for x in bases if x['ItemClass'] is not None}
 trade = {k: [e for e in v if _cls_of.get(e['type']) not in UNRELEASED] for k, v in trade.items()}
 # a weapon's own attack (Mace Strike, Punch...), while one pair of hands it is used with is all live classes (or unarmed)
@@ -240,9 +240,30 @@ for f in os.listdir(os.path.join(ROOT, 'poe2db_cache')):
         if m and html.unescape(m.group(1)) in _uq_titles:   # its name, or its name and base
             _uq_pages.append(html.unescape(re.sub(r'<[^>]+>', '', t)))
 _uq_text = ' '.join(_uq_pages)
-gems = [g for g in gems if not any(b in (g.get('description') or '') for b in BAD) and (g['source'] != 'item_mod'
+# (a skill a live base grants stays, though a modifier grants it too: 1.0's Purity of Fire on the Shrine Sceptre)
+gems = [g for g in gems if not any(b in (g.get('description') or '') for b in BAD) and (g['source'] != 'item_mod' or g['skill_gems_index'] in granted_by_base
         or _grant_mods.get(g['skill_gems_index'], set()) & _uq_mods or re.search(r'Grants Skill:\s*(?:Level \d+ )?' + re.escape(g['name']), _uq_text))]
 gems = [g for g in gems if g['source'] != 'captured' or made_by[g['id']] in {x['id'] for x in gems}]
+# a gem a patch renamed (1.0's "Pin I" is "Pin"): its old name -> its new one, by its id in the gems.json this run replaces,
+# with the ones already known (skills.json renamed_gems), so a build saved before the patch keeps it (app.js clean)
+def _renames():
+    try:
+        before = {g['id']: g['name'] for g in json.load(open(os.path.join(OUT, 'gems.json'), encoding='utf8'))}
+        known = json.load(open(os.path.join(OUT, 'skills.json'), encoding='utf8')).get('renamed_gems', {})
+    except (OSError, ValueError):
+        return {}
+    now = {}
+    for g in gems:
+        now.setdefault(g['id'], g['name'])
+    names = set(now.values())
+    out = {**known, **{o: now[i] for i, o in before.items() if i in now and now[i] != o and o not in names}}
+    for o, n in out.items():   # renamed again since (A -> B, then B -> C)
+        for _ in range(len(out)):
+            if n in names or n not in out: break
+            n = out[n]
+        out[o] = n
+    return {o: n for o, n in sorted(out.items()) if o not in names and n in names}   # a name a gem has again is that gem's
+renamed_gems = _renames()
 save('gems.json', gems)
 # what the keywords of those descriptions mean (KeywordPopups: the game's help on hovering "[Ignite|ignited]"), the
 # ones they use: {id: {term, def, term_<code>, def_<code>}}
@@ -412,7 +433,8 @@ quality_tab = {r['GrantedEffect']: r for r in load('GrantedEffectQualityStats')}
 # a totem is a monster: ActiveSkills.SkillTotemId -> SkillTotemVariations -> MonsterVarieties (its life multiplier)
 totem_variety, varieties, monster_types = {}, load('MonsterVarieties'), load('MonsterTypes')
 for r in load('SkillTotemVariations'):
-    totem_variety.setdefault(r['SkillTotemsKey'], varieties[r['MonsterVarietiesKey']])
+    if r['MonsterVarietiesKey'] is not None:   # 1.0: some rows have none
+        totem_variety.setdefault(r['SkillTotemsKey'], varieties[r['MonsterVarietiesKey']])
 # ...unless a stat of the skill says which monster it is: totem_has_<X> -> MonsterVarietiesArtVariations X
 # (Ancestral Warrior Totem's spirit: life x1 and no x4 armour, as the game's window shows, not SkillTotemId's SlamTotem)
 art_variety = {}
@@ -465,7 +487,9 @@ def stat_levels(effects, sets):
 
 
 kind_of = {}   # each name's gem kind so far
-for g in sorted(gems, key=lambda g: g['source'] == 'gem_cutting'):   # skills go by name: of two gems with one name (Herald of Ash and a unique's own) the one you can cut stays
+# skills go by name: of two gems with one name (Herald of Ash and a unique's own) the one you can cut stays, otherwise the first
+# (calc.js GEM's choice: 1.0's Parry is the buckler's, not the sword's ParrySwordPlayer)
+for g in sorted(reversed(gems), key=lambda g: g['source'] == 'gem_cutting'):
     if g['kind'] not in ('active', 'support', 'spirit'):   # supports too: their stat lines describe them in the picker; spirit: meta gems (Mortar Cannon)
         continue
     fx = gfx[skill_gems[g['skill_gems_index']]['GemEffects'][0]]
@@ -475,9 +499,11 @@ for g in sorted(gems, key=lambda g: g['source'] == 'gem_cutting'):   # skills go
     # main stat set of a skill made of several parts (Rolling Slam) under its first part that deals damage
     # ...and a totem's own attack over the totem it raises (Shockwave Totem's quake: its damage, speed and area)
     implicit_of = lambda x: {sid(a) for a in ss_tab[x['StatSet']]['ImplicitStats']}
+    # 1.0: a totem skill has base_skill_summons_<kind>_totems (was is_totem); the skill its totem uses skill_used_by_totem
+    is_totem = lambda st: any(k.startswith('base_skill_summons_') and k.endswith('_totems') for k in st)
     idle = lambda i: 'base_deal_no_damage' in {sid(a) for a in ss_tab[i]['ImplicitStats']}
     effects = [e] + [ge_tab[x] for x in fx['AdditionalGrantedEffects'][:1] if idle(e['StatSet'])
-                     or 'is_totem' in implicit_of(e) and 'base_skill_is_totemified' in implicit_of(ge_tab[x]) and not ge_tab[x]['Id'].startswith('Support')]
+                     or is_totem(implicit_of(e)) and 'skill_used_by_totem' in implicit_of(ge_tab[x]) and not ge_tab[x]['Id'].startswith('Support')]
     # ...unless the skill sets that part off by itself (Ancestral Cry's shockwave): then the cry's own cast time, cost and area stay on top
     if 'display_statset_hide_usage_stats' in implicit_of(effects[-1]):
         effects.reverse()
@@ -564,7 +590,7 @@ for g in sorted(gems, key=lambda g: g['source'] == 'gem_cutting'):   # skills go
     for i in more_sets:
         c = dict(zip(map(sid, ss_tab[i]['ConstantStats']), ss_tab[i]['ConstantStatsValues']))
         if 'unique_pillar_of_flame_creation_radius' in c:
-            part.update(pillar_radius=c['active_skill_base_area_of_effect_radius'], pillar_spread=c['unique_pillar_of_flame_creation_radius'], pillar_delay_ms=c['base_skill_effect_duration'])
+            part.update(pillar_radius=c['active_skill_base_area_of_effect_radius'], pillar_spread=c['unique_pillar_of_flame_creation_radius'], pillar_delay_ms=c.get('flame_pillar_explosion_delay_ms', c.get('base_skill_effect_duration')))
     # Ice Shot's shards (a part of their own without damage: the arrow's): their spread, speed and number per gem level
     for i in more_sets:
         c = dict(zip(map(sid, ss_tab[i]['ConstantStats']), ss_tab[i]['ConstantStatsValues']))
@@ -625,8 +651,8 @@ for g in sorted(gems, key=lambda g: g['source'] == 'gem_cutting'):   # skills go
     kind_of[g['name']] = g['kind']
     totem = next((art_variety[k[10:]] for k in implicit | set(const) if k.startswith('totem_has_') and k[10:] in art_variety), None) \
         or next((totem_variety[a['SkillTotemId']] for a in acts if a.get('SkillTotemId') in totem_variety), None)
-    if totem and 'is_totem' in implicit:   # the totem's life: a monster of its level times its variety's multiplier
-        skills[g['name']]['totem'] = {'life_mult': totem['LifeMultiplier'] / 100, 'ballista': 'is_ranged_attack_totem' in implicit,
+    if totem and is_totem(implicit):   # the totem's life: a monster of its level times its variety's multiplier
+        skills[g['name']]['totem'] = {'life_mult': totem['LifeMultiplier'] / 100, 'ballista': 'base_skill_summons_ballista_totems' in implicit,
                                       'armour': monster_types[totem['MonsterType']]['Armour']}   # MonsterTypes.Armour: 0 or 100 for totems
     # the skill's own stat texts (Berserk's Rage effect, Virtuous Barrier's Motes): ActiveSkills.StatDescription
     # (the gem's own skill's first, then those of the skills it sets off: Ancestral Cry's, then Volcanic Steps')
@@ -692,6 +718,8 @@ attr_text = {k: cs.get(k + 'Description') for k in ('Strength', 'Dexterity', 'In
 # and the elemental resistance penalty of an area by its level, level 1 first
 quest_rewards = [r for r in ([[stats[s]['Id'], v] for s, v in zip(q['RewardStats'], q['RewardStatsValues']) if stats[s]['Id'] != 'number_of_broken_faces']
                              for q in load('QuestStaticRewards')) if r]
+# 1.0: most campaign rewards are passives tied to a quest flag (Gembloom Skull's +30 Spirit, the Clan Relics, the Venom Draughts...)
+quest_rewards += [r for r in ([[stats[s]['Id'], p[f'Stat{i + 1}Value']] for i, s in enumerate(p['Stats'])] for p in passives if p.get('QuestFlag') is not None) if r and r not in quest_rewards]
 res_penalty = [r['Penalty'] for r in sorted(load('ResistancePenaltyPerAreaLevel'), key=lambda r: r['AreaLevel'])]
 # monster stats per level (character panel: armour % against a hit of a monster of your level, evade chance against its accuracy)
 try:
@@ -725,7 +753,7 @@ _generic = ({sid(m[f'Stat{i}']) for m in mods for i in range(1, 7) if m.get(f'St
             | {k for g in gems if g['kind'] == 'support' for d in [skills.get(g['name']) or {}] for k in [*d.get('constant', {}), *(k for lv in d.get('levels', {}).values() for k in lv)]})
 quality_generic = sorted({k for d in skills.values() for q in ('quality', 'alt_quality') for k in d.get(q, {}) if k in _generic})
 _rv = next(i for i, r in enumerate(buff_defs) if r['Id'] == 'minion_resummon_timer')
-save('skills.json', {'quality_generic': quality_generic, 'move_icon': 'Art/2DArt/SkillIcons/iconmoveonly.dds',   # the bar's Move, on left click by default (the game's icon; no table names it)
+save('skills.json', {'renamed_gems': renamed_gems, 'quality_generic': quality_generic, 'move_icon': 'Art/2DArt/SkillIcons/iconmoveonly.dds',   # the bar's Move, on left click by default (the game's icon; no table names it)
                      'charge_icons': {c: _buff_icon[c + '_charge'] for c in ('frenzy', 'power', 'endurance')},
                      # the Elemental Infusions you have: their buff's icon and name (BuffDefinitions), in every language
                      'infusions': {e: {'icon': _buff_icon[e + '_infusion'], 'name': buff_defs[k]['Name'], **tr(load_langs('BuffDefinitions'), k)}
@@ -872,10 +900,10 @@ tags_tab = load('Tags')
 tag_ids = {t['Id'] for t in tags_tab}
 SLOT_CLASSES = {  # ItemClasses.Name -> slots it can go in
     'Amulets': ['amulet'], 'Rings': ['ring1', 'ring2', 'ring3'], 'Belts': ['belt'], 'Gloves': ['gloves'], 'Boots': ['boots'],
-    'Body Armours': ['body'], 'Helmets': ['helmet'], 'Shields': ['offhand'], 'Foci': ['offhand'], 'Bucklers': ['offhand'], 'Quivers': ['offhand'],
+    'Body Armours': ['body'], 'Helmets': ['helmet'], 'Shields': ['offhand'], 'Tower Shields': ['offhand'], 'Crest Shields': ['offhand'], 'Targes': ['offhand'], 'Foci': ['offhand'], 'Bucklers': ['offhand'], 'Quivers': ['offhand'],
     **{c: ['weapon', 'offhand'] for c in ('Claws', 'Daggers', 'Wands', 'One Hand Swords', 'One Hand Axes', 'One Hand Maces', 'Sceptres', 'Spears', 'Flails')},
-    'Jewels': ['jewel'], 'Life Flasks': ['flask1'], 'Mana Flasks': ['flask2'], 'Charms': ['charm1', 'charm2', 'charm3'],
-    **{c: ['weapon'] for c in ('Bows', 'Staves', 'Two Hand Swords', 'Two Hand Axes', 'Two Hand Maces', 'Quarterstaves', 'Crossbows', 'Talismans')},
+    'Jewels': ['jewel'], 'Life Flasks': ['flask1'], 'Mana Flasks': ['flask2'], 'Charms': ['charm1', 'charm2', 'charm3', 'charm4', 'charm5', 'charm6'],
+    **{c: ['weapon'] for c in ('Bows', 'Staves', 'Two Hand Swords', 'Two Hand Axes', 'Two Hand Maces', 'Quarterstaves', 'Crossbows', 'Talismans', 'Traps')},   # 1.0: Traps are two-handed weapons
 }
 armour = {a['BaseItemType']: a for a in load('ArmourTypes')}
 weapon = {w['BaseItemType']: w for w in load('WeaponTypes')}
@@ -1364,7 +1392,7 @@ assert plain('[Knockback|Knocking Back] a [Projectile]') == 'Knocking Back a Pro
 assert all(s['levels'] for s in skills.values()), 'a gem without stats per level'
 assert skills['Fireball']['cast_time_ms'] and skills['Fireball']['levels'][20]['spell_minimum_base_fire_damage'] > 0
 assert all(char_stats.get(k) for k in ('life_per_level', 'mana_per_level', 'energy_shield_delay_ms', 'ailment_threshold_life_%')), 'character.ot / GameConstants'
-assert char_stats['ignite_%_per_second'] == 20 and char_stats['ignite_duration_s'] == 4, 'GameConstants: Ignite'
+assert char_stats['ignite_%_per_second'] == 20 and char_stats['ignite_duration_s'] == 5, 'GameConstants: Ignite'
 assert char_stats['base_maximum_rage'] == 30, 'GameConstants: BaseMaximumRage'
 assert minion_stats['minion_damage_+%'] == 'damage_+%' and minion_intrinsic['base_critical_hit_damage_bonus'] == 70, 'MinionStats / PlayerMinionIntrinsicStats'
 assert next(m for m in monsters if m['id'] == 'Metadata/Monsters/RagingSpirit/RagingSpiritPlayerSummoned')['attack_speed'] == {'active_skill_attack_speed_+%_final': 40}, "a monster variety's mods"
@@ -1377,8 +1405,8 @@ assert next(m for m in mods if m['Id'] == 'JewelRadiusPhysicalDamage')['RadiusJe
 assert all(k in game for k in ('ShockChanceMultiplier', 'IgniteChanceMultiplier', 'BaseShockMagnitude', 'ChillEffectMultiplier', 'ChillMaxEffect', 'BaseChillDuration',
     'BaseShockDuration', 'FreezeDuration', 'FreezeDamageScale', 'FreezeThresholdModifier', 'FreezeModifierDuration', 'HeavyStunDamageScale',
     'HeavyStunThresholdModifier', 'HeavyStunModifierDuration', 'BaseFlammabilityDuration')) and all(mon_stats.get(k) for k in ('base_heavy_stun_duration_ms', 'poise_decay_delay_ms', 'poise_decay_%_per_second')), 'GameConstants / monster.ot: ailment rules'
-assert skills['Shockwave Totem']['levels'][20]['_base_multiplier'] == 6600 and skills['Artillery Ballista']['levels'][20]['_base_multiplier'] == 4000, "a totem's own attack"
-assert skills['Glacial Cascade']['parts']['GlacialCascadeLastSpikePlayer']['constant']['active_skill_consume_enemy_freeze_to_gain_damage_against_unique_+%_final'] > 0 and 'never_freeze' in skills['Glacial Cascade']['flags'], 'other stat sets of a skill'
+assert skills['Shockwave Totem']['levels'][20]['_base_multiplier'] == 6600 and skills['Artillery Ballista']['levels'][20]['_base_multiplier'] == 5200, "a totem's own attack"
+assert skills['Glacial Cascade']['parts']['GlacialCascadeLastSpikePlayer']['constant']['glacial_cascade_attack_final_spike_rect_length'] > 0 and 'never_freeze' in skills['Glacial Cascade']['flags'], 'other stat sets of a skill'
 assert 'part' not in skills['Toxic Growth'] and skills['Supercharged Slam']['part'], "a set with its own damage keeps its rules (Toxic Growth's burst poisons, its Pustules' impact does not)"
 assert rarity['unique']['poise'] == 500 and rarity['rare']['curse'] == -30, 'monster rarity: poise / curse effect'
 assert sorted(map_tiers) == list(range(1, 17)) and map_tiers[16] == {**map_tiers[16], 'level': 80, 'tag': 'highest'}, 'waystone tiers (BaseItemTypes MapKeyTier<n>, MapTiers)'
@@ -1387,7 +1415,7 @@ assert rarity['unique']['life'] > rarity['rare']['life'] > rarity['magic']['life
 assert skills['Orb of Storms']['radius'][12] == 36, 'the radius of a table_only row'
 assert skills['Mortar Cannon']['meta_support']['support_grenade_ballista_attack_speed_+%_final'] == -50, 'meta_support'
 assert skills['Hand of Chayula']['meta_support_levels'][20] == {'base_curse_duration_+%': 100, 'mark_effect_+%': 29}, 'meta_support_levels'
-assert skills['Mortar Cannon']['totem'] == {'life_mult': 1, 'ballista': True, 'armour': 100} and skills['Shockwave Totem']['totem']['armour'] == 0 and skills['Ancestral Warrior Totem']['totem'] == {'life_mult': 1, 'ballista': False, 'armour': 0} and minion_level[17] == 36, 'SkillTotemVariations / MinionGemLevelScaling'
+assert skills['Mortar Cannon']['totem'] == {'life_mult': .65, 'ballista': True, 'armour': 100} and skills['Shockwave Totem']['totem']['armour'] == 0 and skills['Ancestral Warrior Totem']['totem'] == {'life_mult': 1.2, 'ballista': False, 'armour': 100} and minion_level[17] == 36, 'SkillTotemVariations / MinionGemLevelScaling'
 assert any('Berserk' in d.get('skill', ()) and 'skill_base_rage_effect_+%_to_apply' in d['stats'] for d in kept), 'ActiveSkills.StatDescription'
 assert skills['Rolling Slam']['weapons'] == ['One Hand Maces', 'Two Hand Maces'] and not skills['Fireball']['weapons'], 'ActiveSkillWeaponRequirement'
 assert {'One Hand Maces', 'Two Hand Maces'} <= set(skills['Mace Strike']['weapons']), 'Mace Strike: the weapons of all its gems'

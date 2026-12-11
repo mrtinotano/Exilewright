@@ -277,7 +277,7 @@ const WEAPON = {   // item class → family and model
   'One Hand Maces': ['one', 'mace'], 'One Hand Swords': ['one', 'sword'], 'One Hand Axes': ['one', 'axe'], Flails: ['one', 'flail'], Daggers: ['one', 'dagger'],
   'Two Hand Maces': ['two', 'maul'], 'Two Hand Swords': ['two', 'greatsword'], 'Two Hand Axes': ['two', 'greataxe'],
   Quarterstaves: ['qstaff', 'qstaff'], Spears: ['spear', 'spear'], Bows: ['bow', 'bow'], Crossbows: ['crossbow', 'crossbow'],
-  Staves: ['staff', 'staff'], Talismans: ['unarmed', ''], Wands: ['wand', 'wand'], Sceptres: ['wand', 'sceptre'],   // a Talisman worn on the fists: nothing in the hand
+  Staves: ['staff', 'staff'], Traps: ['unarmed', ''], Talismans: ['unarmed', ''], Wands: ['wand', 'wand'], Sceptres: ['wand', 'sceptre'],   // a Talisman worn on the fists: nothing in the hand
   // the summoned skeletons' own (Metadata/Monsters/Skeletons/PlayerSummoned/*: SkeletonSword02, SkeletonAxe04, BruteWarriorWeapon,
   // SkeletonBow02, Sceptre2, Staff1), at their meshes' sizes (the skeleton's 189 units = 1.75 m) in their textures' colours
   'Skeleton Sword': ['one', 'skelSword'], 'Skeleton Axe': ['one', 'skelAxe'], 'Skeleton Hammer': ['two', 'skelHammer'], 'Skeleton Bow': ['bow', 'skelBow'],
@@ -406,7 +406,7 @@ export function makeHumanoid(fx, file = 'models/mannequin.glb', parts = []) {   
 
   // the weapon: drawn along +Y from the hand that holds it, then laid across the palm
   function equip(cls, off) {
-    const [f, model] = WEAPON[cls] || ['unarmed', ''], left = f === 'bow', shield = off === 'Shields' || off === 'Bucklers' || off === 'Skeleton Shield', dual = WEAPON[off]?.[0] === 'one';
+    const [f, model] = WEAPON[cls] || ['unarmed', ''], left = f === 'bow', shield = /^(Shields|Bucklers|Tower Shields|Crest Shields|Targes)$/.test(off) || off === 'Skeleton Shield', dual = WEAPON[off]?.[0] === 'one';
     let g = group(left ? jt.haL : jt.haR, 0, -PALM, 0);
     fam = f; held = g; stance = STANCE[f]; glow = string = spark = null;
     g.rotation.x = model === 'crossbow' ? Math.PI : Math.PI / 2;
@@ -450,8 +450,8 @@ export function makeHumanoid(fx, file = 'models/mannequin.glb', parts = []) {   
     if (off === 'Skeleton Shield') {   // SkeletonShield05: 0.49 m across, its spiked boss out to 0.21 m
       const m = SK.shield; shieldM = put(jt.elL, cyl(.245, .245, .035, 16).rotateZ(Math.PI / 2), m, .07, -.15, 0); put(jt.elL, new THREE.ConeGeometry(.06, .17, 8).rotateZ(-Math.PI / 2), m, .17, -.15, 0);
     } else if (shield) {
-      const r = off === 'Shields' ? .3 : .19;
-      shieldM = put(jt.elL, cyl(r, r, .035, 16).rotateZ(Math.PI / 2), off === 'Shields' ? M.wood : M.metal, .07, -.15, 0); put(jt.elL, ball(.07, 8, 6), M.metal, .09, -.15, 0);
+      const r = /Shields$/.test(off) ? .3 : .19;
+      shieldM = put(jt.elL, cyl(r, r, .035, 16).rotateZ(Math.PI / 2), /Shields$/.test(off) ? M.wood : M.metal, .07, -.15, 0); put(jt.elL, ball(.07, 8, 6), M.metal, .09, -.15, 0);
     } else if (dual) { const k = [g, top, low]; g = group(jt.haL, 0, -PALM, 0); g.rotation.x = Math.PI / 2; build[WEAPON[off][1]]?.(); [g, top, low] = k; }   // a second one-handed weapon in the other hand
     else if (off === 'Foci') { const o = fx.orb('arcane', .05); o.position.set(0, -.12, .1); jt.haL.add(o); orbs.push(o); glow ||= o; }
     if (skel) for (const m of new Set(made.map(m => m.material).filter(Boolean))) rim(m, FADE, GLOW.has(m), LIT, HEAL, SURGE);

@@ -165,12 +165,14 @@ def reading(body, val):
 
 shared = dict(re.findall(STAT_MAP % ('', ''), get('SkillStatMap.lua'), re.M | re.S))
 support_names = {g['name'] for g in json.load(open(os.path.join(ROOT, 'available', 'gems.json'), encoding='utf8')) if g['kind'] == 'support'}
+# PoB2 can still name a support as before a patch renamed it ("Pin I", 1.0's "Pin"): available.py's renamed_gems
+renamed = json.load(open(os.path.join(ROOT, 'available', 'skills.json'), encoding='utf8')).get('renamed_gems', {})
 supports = {}
 for path in ('Skills/sup_str.lua', 'Skills/sup_dex.lua', 'Skills/sup_int.lua'):
     src = get(path)
     found = list(entries(src, 'skills'))
     for n, (sid, s, pos) in enumerate(found):
-        name = s.get('name')
+        name = renamed.get(s.get('name'), s.get('name'))
         if not s.get('support') or name not in support_names or name in supports:
             continue
         sets = s.get('statSets') or {}

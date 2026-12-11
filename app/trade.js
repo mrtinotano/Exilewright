@@ -16,13 +16,13 @@ export const CATEGORY = {
   'One Hand Maces': 'weapon.onemace', 'Two Hand Maces': 'weapon.twomace', Quarterstaves: 'weapon.warstaff', Bows: 'weapon.bow', Crossbows: 'weapon.crossbow',
   Spears: 'weapon.spear', Wands: 'weapon.wand', Sceptres: 'weapon.sceptre', Staves: 'weapon.staff', Talismans: 'weapon.talisman',
   'One Hand Swords': 'weapon.onesword', 'Two Hand Swords': 'weapon.twosword', 'One Hand Axes': 'weapon.oneaxe', 'Two Hand Axes': 'weapon.twoaxe',
-  Daggers: 'weapon.dagger', Flails: 'weapon.flail', Claws: 'weapon.claw',
+  Daggers: 'weapon.dagger', Flails: 'weapon.flail', Claws: 'weapon.claw', Traps: 'weapon.trap',
   Helmets: 'armour.helmet', 'Body Armours': 'armour.chest', Gloves: 'armour.gloves', Boots: 'armour.boots', Quivers: 'armour.quiver',
-  Shields: 'armour.shield', Foci: 'armour.focus', Bucklers: 'armour.buckler', Amulets: 'accessory.amulet', Belts: 'accessory.belt', Rings: 'accessory.ring',
+  Shields: 'armour.shield', 'Tower Shields': 'armour.shield', 'Crest Shields': 'armour.shield', Targes: 'armour.shield', Foci: 'armour.focus', Bucklers: 'armour.buckler', Amulets: 'accessory.amulet', Belts: 'accessory.belt', Rings: 'accessory.ring',
   'Life Flasks': 'flask.life', 'Mana Flasks': 'flask.mana', Charms: 'flask.charm', Jewels: 'jewel',   // the rest of the site's list (data/filters) is nothing a build wears: gems, waystones, relics, currency
 };
 // the slots a search can be for; an allocated jewel socket too ("jewel:<node id>")
-export const SEARCH_SLOTS = ['weapon', 'offhand', 'helmet', 'body', 'gloves', 'boots', 'amulet', 'ring1', 'ring2', 'ring3', 'belt', 'flask1', 'flask2', 'charm1', 'charm2', 'charm3'];
+export const SEARCH_SLOTS = ['weapon', 'offhand', 'helmet', 'body', 'gloves', 'boots', 'amulet', 'ring1', 'ring2', 'ring3', 'belt', 'flask1', 'flask2', 'charm1', 'charm2', 'charm3', 'charm4', 'charm5', 'charm6'];
 export const STATUS = { securable: 'Instant buyout', available: 'Instant buyout or in person', any: 'Any' };
 // the currencies the site prices in: the game's names and art (available.py: currency.json); `price` is the site's price
 // filter, whose first option ('': no currency) is any currency worth the same in Exalted Orbs

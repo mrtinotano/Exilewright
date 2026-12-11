@@ -21,7 +21,7 @@ const $ = id => document.getElementById(id);
 import { load } from './data.js';
 // a number box keeps to its own min and max (typing lets anything in), before any module reads it on its change
 document.addEventListener('change', ({ target: x }) => { if (x.validity?.rangeUnderflow) x.value = x.min; else if (x.validity?.rangeOverflow) x.value = x.max; }, true);
-const [tree, gems, ascs] = await Promise.all([load('passive_tree.json'), load('gems.json'), load('ascendancies.json')]);
+const [tree, gems, ascs, SKD] = await Promise.all([load('passive_tree.json'), load('gems.json'), load('ascendancies.json'), load('skills.json')]);
 const N = tree.nodes, NODE_BY_NAME = new Map(Object.entries(N).filter(([, n]) => !n.ascendancy).map(([id, n]) => [n.name, id]));
 // the passives an anointed amulet allocates ("Allocates Cooked", items.js parseItem; a Distilled Emotion's "Zarokh's Gift" jewel socket)
 const anointed = b => Object.values(b.items || {}).flatMap(it => [it.anoint || []].flat().map(n => NODE_BY_NAME.get(n))).filter(Boolean);
@@ -91,14 +91,16 @@ addEventListener('keydown', e => {   // Ctrl+Z / Ctrl+Y (Ctrl+Shift+Z); a text b
 // and names end up in the page's markup: nothing in it keeps the characters that start markup, but its name and its
 // notes, which are only ever shown as text; what the page walks through is a list, and its class one the game has.
 // So are its passives, gems, pieces and their modifiers: what this version's data lacks (a patch took it away) is left out.
-const GEM_NAMES = new Set(gems.map(g => g.name));
+// A gem a patch renamed is the gem of its new name (skills.json renamed_gems, by the game's id: 1.0's "Pin I" is "Pin")
+const GEM_NAMES = new Set(gems.map(g => g.name)), RENAMED = new Map(Object.entries(SKD.renamed_gems || {}));
+const gemNow = n => GEM_NAMES.has(n) ? n : RENAMED.get(n) ?? null;
 function clean(b) {
   const strip = o => { for (const k of Object.keys(o)) { const v = o[k]; if (/[<"]/.test(k)) delete o[k]; else if (typeof v === 'string') o[k] = v.replace(/[<"]/g, ''); else if (v && typeof v === 'object') strip(v); } };
   const { name, notes } = b;
   strip(b); b.name = String(name ?? ''); b.notes = String(notes ?? '');
   for (const k of ['nodes', 'ascNodes', 'set1', 'set2']) b[k] = Array.isArray(b[k]) ? b[k].filter(id => N[id]) : [];
-  b.gems = Array.isArray(b.gems) ? b.gems.filter(g => GEM_NAMES.has(g?.name)) : [];
-  for (const g of b.gems) g.supports = Array.isArray(g.supports) ? g.supports.map(n => GEM_NAMES.has(n) ? n : null) : [];
+  b.gems = Array.isArray(b.gems) ? b.gems.filter(g => g && typeof g === 'object' && (g.name = gemNow(g.name))) : [];
+  for (const g of b.gems) g.supports = Array.isArray(g.supports) ? g.supports.map(gemNow) : [];
   for (const k of ['items', 'swap']) if (b[k] && typeof b[k] === 'object') { for (const s of Object.keys(b[k])) if (!known(b[k][s])) delete b[k][s]; } else delete b[k];
   if (b.stash) b.stash = Array.isArray(b.stash) ? b.stash.filter(known) : [];
   if (!ascs.some(a => a.name === b.asc || a.class === b.asc)) b.asc = ascs[0].class;
@@ -108,7 +110,9 @@ function clean(b) {
   const b = clean({ name: 'a<"b', asc: '"><img>', gems: [{ name: g, level: '1"><img onerror=x>', supports: [g, 'gone'] }, { name: 'gone' }, 5], nodes: [n, 'gone'], ascNodes: 3, '<k': 1,
     items: { 'he"lm': {}, body: { base: '<b>' } }, stash: [{ base: 'gone' }], swap: 5 });
   console.assert(b.name === 'a<"b' && b.notes === '' && b.asc === ascs[0].class && JSON.stringify(b.gems) === JSON.stringify([{ name: g, level: '1>img onerror=x>', supports: [g, null] }])
-    && b.nodes + '' === n && !b.ascNodes.length && !('<k' in b) && JSON.stringify(b.items) === '{}' && !b.stash.length && !('swap' in b), 'clean'); }
+    && b.nodes + '' === n && !b.ascNodes.length && !('<k' in b) && JSON.stringify(b.items) === '{}' && !b.stash.length && !('swap' in b), 'clean');
+  const [old, now] = [...RENAMED][0] || [], r = old && clean({ gems: [{ name: old, supports: [old, 'constructor'] }, { name: 'constructor' }] }).gems;
+  console.assert(!old || r.length === 1 && r[0].name === now && r[0].supports + '' === now + ',', 'clean: a renamed gem', r); }
 function select(id) {
   cur = id; rev++; put(KEY + ':last', id); if (B()) { linkMetas(clean(B())); fixSplit(B()); } shown = JSON.stringify(B() ?? null); undoBtns();
   renderSide(); drawTree(); renderItems?.();
@@ -818,14 +822,14 @@ function reroot(nodes, root) {
   return have;
 }
 // Split Personality: a jewel in an allocated socket lets passives be allocated from another class start (its stat names
-// the start's attributes; the tree's starts are named by the old classes). The start itself costs no point. An ascendancy
-// passive does the same (the Pathfinder's Path of the Warrior: display_can_take_character_start_point, 1 to 6 in that order)
+// the start's attributes; the tree's starts are named by the old classes). The start itself costs no point. (0.5's
+// Pathfinder passives that did the same, Path of the Warrior..., are gone in 1.0)
 const SPLIT = { str: 'MARAUDER', dex: 'RANGER', int: 'WITCH', strdex: 'DUELIST', strint: 'TEMPLAR', dexint: 'SIX' };
 const ROOT_OF = Object.fromEntries([...ROOTS].map(id => [N[id].name, id]));
-const splitRoots = (b, has = new Set(b.nodes)) => [...Object.entries(b.items || {}).flatMap(([slot, it]) => !slot.startsWith('jewel:') || !has.has(slot.slice(6)) ? []
-  : Object.keys(statsOf(it)).map(k => ROOT_OF[SPLIT[k.match(/^local_jewel_can_allocate_passives_from_(\w+)_start$/)?.[1]]])),
-  ...(b.ascNodes || []).map(id => ROOT_OF[Object.values(SPLIT)[N[id]?.stats?.display_can_take_character_start_point - 1]])].filter(Boolean);
-console.assert(splitRoots({ nodes: [], ascNodes: ['57253'] })[0] === ROOT_OF.MARAUDER && !splitRoots({ nodes: [], ascNodes: [] }).length, "Path of the Warrior opens the Warrior's start");
+const splitRoots = (b, has = new Set(b.nodes)) => Object.entries(b.items || {}).flatMap(([slot, it]) => !slot.startsWith('jewel:') || !has.has(slot.slice(6)) ? []
+  : Object.keys(statsOf(it)).map(k => ROOT_OF[SPLIT[k.match(/^local_jewel_can_allocate_passives_from_(\w+)_start$/)?.[1]]])).filter(Boolean);
+console.assert((items => splitRoots({ nodes: ['26196'], items })[0] === ROOT_OF.MARAUDER && !splitRoots({ nodes: [], items }).length)({ 'jewel:26196': { base: 'Ruby', implicits: [], mods: [{ id: 'UniqueJewelSplitPersonalityClassStart1', values: [1] }], unique: 'Split Personality' } }),
+  "Split Personality opens the Warrior's start");
 // the jewels in allocated sockets (has: the allocated passives): its socket, the item, its radius (items.js radiusOf) and
 // in(id): whether a passive is within that radius, or its ring, of the socket or of the keystone it names (From Nothing)
 const radiusScale = b => 1 + (b.ascNodes || []).reduce((a, id) => a + (N[id]?.stats?.['ascendancy_non_unique_jewel_radius_+%'] || 0), 0) / 100;   // Baryanic Leylines: a larger radius for a non-unique jewel
@@ -878,9 +882,10 @@ function conquest(b, js = jewelsOf(b)) {
   }
   return out;
 }
-// as seen in the game: an Undying Hate of seed 6858 turns Melting Flames into Domineering Commands
-console.assert((b => conquest(b).get('43939')?.over?.name === 'Domineering Commands' && conquest({ ...b, conq: {} }).get('43939')?.seed)({ nodes: ['26196'], conq: { '6858:43939': 'abyss_notable_20' },
-  items: { 'jewel:26196': { base: 'Timeless Jewel', implicits: [], mods: [{ id: 'UniqueJewelAlternateTreeInRadiusAbyssal', values: [7, 6858, 1, 1500, 1, 1, 0] }], unique: 'Undying Hate' } } }),
+// as seen in the game (0.5.5): an Undying Hate of seed 6858 turns Melting Flames into Domineering Commands; its socket in
+// 1.0's tree is one with Melting Flames in its Very Large radius
+console.assert((b => conquest(b).get('43939')?.over?.name === 'Domineering Commands' && conquest({ ...b, conq: {} }).get('43939')?.seed)({ nodes: ['38615'], conq: { '6858:43939': 'abyss_notable_20' },
+  items: { 'jewel:38615': { base: 'Timeless Jewel', implicits: [], mods: [{ id: 'UniqueJewelAlternateTreeInRadiusAbyssal', values: [7, 6858, 1, 1500, 1, 1, 0] }], unique: 'Undying Hate' } } }),
   'a conquered notable is what the player said the game shows, and only marked until then');
 // the passives that can be allocated without being connected (Controlled Metamorphosis' radius, From Nothing's keystone's)
 // Entwined Realities: non-keystone passives in a Medium radius of an allocated keystone, unconnected
@@ -1571,7 +1576,7 @@ scene3d = initScene($('scene'), { build: B, geo, playerSpeed, still: () => scene
   // x: a buff the scene has on (The Hammer of Faith's Shrine), its stats added to the tree's and gear's
   sheet: x => { const sum = simSum(); for (const [k, n] of Object.entries(x || {})) sum[k] = (sum[k] || 0) + n; const c = character(B(), sum); return { ...c, ...recovery(c, sum), rage: rageOf(B(), sum), sprint: { speed: (SK.character_stats?.['sprint_movement_speed_+%'] || 0) + (sum['sprint_movement_speed_+%'] || 0), min: SK.character_stats?.dodge_roll_sprint_minimum_time_ms, turn: SK.character_stats?.dodge_roll_sprint_turn_rate }, noFall: !!sum.cannot_be_heavy_stunned_while_sprinting, owl: sum.owl_feather_max_bonus_to_stack ? { stack: sum.owl_feather_max_bonus_to_stack, faster: sum['owl_feather_gain_frequency_+%'] || 0 } : null, jade: sum.buildup_jade_every_x_ms && { every: sum.buildup_jade_every_x_ms, max: sum.max_jade_stacks, dr: sum['additional_physical_damage_reduction_%_per_jade'] }, ailments: ailmentDefence(c, sum),
     flasks: ['flask1', 'flask2'].map(k => { const f = flaskOf(B().items?.[k], sum); return f && { ...f, img: gemImg(f.img) }; }),
-    charms: sum.keystone_oasis ? [] : ['charm1', 'charm2', 'charm3'].map(k => { const f = charmOf(B().items?.[k], { ...sum, 'charm_effect_+%': (sum['charm_effect_+%'] || 0) + (sum['charm_effect_+%_per_empty_charm_slot'] || 0) * c.emptyCharms }); return f && { ...f, img: gemImg(f.img), icon: gemImg(f.icon) }; }) }; },
+    charms: sum.keystone_oasis ? [] : ['charm1', 'charm2', 'charm3', 'charm4', 'charm5', 'charm6'].map(k => { const f = charmOf(B().items?.[k], { ...sum, 'charm_effect_+%': (sum['charm_effect_+%'] || 0) + (sum['charm_effect_+%_per_empty_charm_slot'] || 0) * c.emptyCharms }); return f && { ...f, img: gemImg(f.img), icon: gemImg(f.icon) }; }) }; },
   chargeIcon: c => gemImg(SK.charge_icons?.[c]), infusion: e => SK.infusions?.[e] && { icon: gemImg(SK.infusions[e].icon), name: tn(SK.infusions[e]) }, revive: { icon: gemImg(SK.revive.icon), name: tn(SK.revive) }, moveIcon: gemImg(SK.move_icon), wardOrb: k => gemImg(`art/textures/interface/2d/2dart/uiimages/ingame/hud/4k/orb_ward${k}.dds`), ailmentIcon: a => gemImg(SK.ailment_icons?.[a]), archonIcon: gemImg(SK.archon_nature_icon), archon: SK.archon_nature,
   swapSet: () => { swapSet(B(), B().wset === 2 ? 1 : 2); save(); renderSide(); return B().wset; },
   look: () => ({ weapon: baseOf(B().items?.weapon)?.class, offhand: baseOf(B().items?.offhand)?.class }),   // what the figure holds

@@ -13,6 +13,19 @@
   "hidden_in_stash_tab": false
  },
  {
+  "name": "Abyssus",
+  "name_es": "Abyssus",
+  "name_pt": "Abyssus",
+  "name_fr": "Abyssus",
+  "name_de": "Abyssus",
+  "name_ru": "Бездна",
+  "name_ja": "アビサス",
+  "name_ko": "깊은 심연",
+  "name_th": "Abyssus",
+  "name_zh": "深淵之喚",
+  "hidden_in_stash_tab": false
+ },
+ {
   "name": "Adonia's Ego",
   "name_es": "Ego de Adonia",
   "name_pt": "Ego de Adonia",
@@ -26,16 +39,16 @@
   "hidden_in_stash_tab": false
  },
  {
-  "name": "Aerisvane's Wings",
-  "name_es": "Alas de Aerisvane",
-  "name_pt": "Asas de Aerisvane",
-  "name_fr": "Ailes d'Aerisvane",
-  "name_de": "Aerisvanes Flügel",
-  "name_ru": "Крылья Эрисвейна",
-  "name_ja": "エーリスヴェインの翼",
-  "name_ko": "아이리스베인의 날개",
-  "name_th": "Aerisvane's Wings",
-  "name_zh": "艾瑞斯凡恩之翼",
+  "name": "Aegis Aurora",
+  "name_es": "Égida de la aurora",
+  "name_pt": "Égide Aurora",
+  "name_fr": "Égide de l'aurore",
+  "name_de": "Aegis Aurora",
+  "name_ru": "Эгида Авроры",
+  "name_ja": "イージス・オーロラ",
+  "name_ko": "비호의 오로라",
+  "name_th": "Aegis Aurora",
+  "name_zh": "幻芒聖盾",
   "hidden_in_stash_tab": false
  },
  {
@@ -49,6 +62,32 @@
   "name_ko": "어둠 저항",
   "name_th": "Against the Darkness",
   "name_zh": "力抗黑暗",
+  "hidden_in_stash_tab": false
+ },
+ {
+  "name": "Agnar",
+  "name_es": "Agnar",
+  "name_pt": "Agnar",
+  "name_fr": "Agnar",
+  "name_de": "Agnar",
+  "name_ru": "Агнар",
+  "name_ja": "アグナー",
+  "name_ko": "아그나",
+  "name_th": "Agnar",
+  "name_zh": "艾格納",
+  "hidden_in_stash_tab": false
+ },
+ {
+  "name": "Ako's Answer",
+  "name_es": "Respuesta de Ako",
+  "name_pt": "Resposta de Ako",
+  "name_fr": "Ako's Answer",
+  "name_de": "Akos Antwort",
+  "name_ru": "Ответ Ако",
+  "name_ja": "アコの答え",
+  "name_ko": "아코의 대답",
+  "name_th": "Ako's Answer",
+  "name_zh": "艾寇的答案",
   "hidden_in_stash_tab": false
  },
  {
@@ -88,6 +127,19 @@
   "name_ko": "아모르 만드라고라",
   "name_th": "Amor Mandragora",
   "name_zh": "阿莫爾．曼德拉戈拉",
+  "hidden_in_stash_tab": false
+ },
+ {
+  "name": "Ancestral Arbalest",
+  "name_es": "Arbalesta ancestral",
+  "name_pt": "Arbalesta Ancestral",
+  "name_fr": "Arbalète ancestrale",
+  "name_de": "Armbrustschütze der Ahnen",
+  "name_ru": "Арбалет предков",
+  "name_ja": "アンセストラルアルバレスト",
+  "name_ko": "선대의 쇠뇌",
+  "name_th": "Ancestral Arbalest",
+  "name_zh": "先祖鋼弩",
   "hidden_in_stash_tab": false
  },
  {
@@ -153,6 +205,19 @@
   "name_ko": "아르빌의 바퀴",
   "name_th": "Arvil's Wheel",
   "name_zh": "阿瓦爾之輪",
+  "hidden_in_stash_tab": false
+ },
+ {
+  "name": "Ashcaller",
+  "name_es": "Visitante de ceniza",
+  "name_pt": "Despertar das Cinzas",
+  "name_fr": "Mande-cendres",
+  "name_de": "Aschenbringer",
+  "name_ru": "Призывающий пепел",
+  "name_ja": "アッシュコーラー",
+  "name_ko": "재 소환사",
+  "name_th": "Ashcaller",
+  "name_zh": "灰燼行者",
   "hidden_in_stash_tab": false
  },
  {
@@ -364,6 +429,45 @@
   "hidden_in_stash_tab": false
  },
  {
+  "name": "Belmund's Bandolier",
+  "name_es": "Bandolera de Belmund",
+  "name_pt": "Bandoleira de Belmund",
+  "name_fr": "Cartouchière de Belmund",
+  "name_de": "Belmunds Patronengurt",
+  "name_ru": "Бандольер Бельмунда",
+  "name_ja": "ベルムンドの弾帯",
+  "name_ko": "벨문드의 탄띠",
+  "name_th": "Belmund's Bandolier",
+  "name_zh": "貝爾蒙德的彈袋",
+  "hidden_in_stash_tab": false
+ },
+ {
+  "name": "Belmund's Bane",
+  "name_es": "Perdición de Belmund",
+  "name_pt": "Perdição de Belmund",
+  "name_fr": "Fléau de Belmund",
+  "name_de": "Belmunds Fluch",
+  "name_ru": "Погибель Бельмунда",
+  "name_ja": "ベルムンドの災厄",
+  "name_ko": "벨문드의 파멸",
+  "name_th": "Belmund's Bane",
+  "name_zh": "貝爾蒙德之災",
+  "hidden_in_stash_tab": false
+ },
+ {
+  "name": "Benevolence",
+  "name_es": "Benevolencia",
+  "name_pt": "Benevolência",
+  "name_fr": "Bienveillance",
+  "name_de": "Güte",
+  "name_ru": "Благослонность",
+  "name_ja": "慈愛",
+  "name_ko": "자애",
+  "name_th": "Benevolence",
+  "name_zh": "仁",
+  "hidden_in_stash_tab": false
+ },
+ {
   "name": "Berek's Grip",
   "name_es": "Sujeción de Berek",
   "name_pt": "Empunhadura de Berek",
@@ -568,7 +672,7 @@
   "name_ja": "血の対価",
   "name_ko": "피의 대가",
   "name_th": "Blood Price",
-  "name_zh": "血償",
+  "name_zh": "血之代價",
   "hidden_in_stash_tab": false
  },
  {
@@ -591,7 +695,7 @@
   "name_fr": "Barrière de sang",
   "name_de": "Blutbarriere",
   "name_ru": "Кровавый заслон",
-  "name_ja": "血の関門",
+  "name_ja": "ブラッドバリア",
   "name_ko": "혈장벽",
   "name_th": "Bloodbarrier",
   "name_zh": "鮮血屏障",
@@ -608,6 +712,32 @@
   "name_ko": "푸른불길 팔보호구",
   "name_th": "Blueflame Bracers",
   "name_zh": "藍焰護腕",
+  "hidden_in_stash_tab": false
+ },
+ {
+  "name": "Bluetongue",
+  "name_es": "Lengua azul",
+  "name_pt": "Língua Azul",
+  "name_fr": "Languebleue",
+  "name_de": "Blauzunge",
+  "name_ru": "Синее жало",
+  "name_ja": "青い舌",
+  "name_ko": "푸른혀",
+  "name_th": "Bluetongue",
+  "name_zh": "藍舌",
+  "hidden_in_stash_tab": false
+ },
+ {
+  "name": "Bonemeld",
+  "name_es": "Fusión de huesos",
+  "name_pt": "Ossofusão",
+  "name_fr": "Amalgos",
+  "name_de": "Knochenverschmelzung",
+  "name_ru": "Слияние костей",
+  "name_ja": "ボーンメルド",
+  "name_ko": "뼈결합",
+  "name_th": "Bonemeld",
+  "name_zh": "骨融",
   "hidden_in_stash_tab": false
  },
  {
@@ -1105,6 +1235,19 @@
   "hidden_in_stash_tab": false
  },
  {
+  "name": "Cradle of Blood",
+  "name_es": "Cuna de sangre",
+  "name_pt": "Berço de Sangue",
+  "name_fr": "Berceau de Sang",
+  "name_de": "Wiege des Blutes",
+  "name_ru": "Колыбель крови",
+  "name_ja": "血の揺りかご",
+  "name_ko": "피의 요람",
+  "name_th": "Cradle of Blood",
+  "name_zh": "鮮血搖籃",
+  "hidden_in_stash_tab": false
+ },
+ {
   "name": "Crest of Ardura",
   "name_es": "Cresta de los ardura",
   "name_pt": "Emblema de Ardura",
@@ -1209,6 +1352,19 @@
   "hidden_in_stash_tab": false
  },
  {
+  "name": "Daresso's Defiance",
+  "name_es": "Desafío de Daresso",
+  "name_pt": "Desafio de Daresso",
+  "name_fr": "Défi de Daresso",
+  "name_de": "Daressos Ungehorsam",
+  "name_ru": "Непокорность Дарессо",
+  "name_ja": "ダレッソの反抗",
+  "name_ko": "다레소의 저항",
+  "name_th": "Daresso's Defiance",
+  "name_zh": "德瑞索的衛衣",
+  "hidden_in_stash_tab": false
+ },
+ {
   "name": "Darkness Enthroned",
   "name_es": "Oscuridad entronizada",
   "name_pt": "Trevas Entronizadas",
@@ -1258,6 +1414,19 @@
   "name_ko": "죽음의 재촉",
   "name_th": "Death Rush",
   "name_zh": "亡者呼喚",
+  "hidden_in_stash_tab": false
+ },
+ {
+  "name": "Death's Hand",
+  "name_es": "Mano de la muerte",
+  "name_pt": "Mão da Morte",
+  "name_fr": "Main de la Mort",
+  "name_de": "Hand des Todes",
+  "name_ru": "Рука смерти",
+  "name_ja": "死の手",
+  "name_ko": "죽음의 손길",
+  "name_th": "Death's Hand",
+  "name_zh": "死神之手",
   "hidden_in_stash_tab": false
  },
  {
@@ -1473,7 +1642,7 @@
   "name_es": "Visión doble",
   "name_pt": "Visão Dupla",
   "name_fr": "Vision double",
-  "name_de": "Doppelte Sicht",
+  "name_de": "Doppeltsehen",
   "name_ru": "Двойное видение",
   "name_ja": "複視",
   "name_ko": "이중 시각",
@@ -1495,6 +1664,19 @@
   "hidden_in_stash_tab": false
  },
  {
+  "name": "Dreadroar",
+  "name_es": "Rugido de pavor",
+  "name_pt": "Rugido Aterrorizante",
+  "name_fr": "Hurleffroi",
+  "name_de": "Schreckensbrüllen",
+  "name_ru": "Ужасный рёв",
+  "name_ja": "ドレッドロア",
+  "name_ko": "불안의 포효",
+  "name_th": "Dreadroar",
+  "name_zh": "懼吼",
+  "hidden_in_stash_tab": false
+ },
+ {
   "name": "Dream Fragments",
   "name_es": "Fragmentos de sueño",
   "name_pt": "Fragmentos dos Sonhos",
@@ -1505,6 +1687,19 @@
   "name_ko": "꿈의 조각",
   "name_th": "Dream Fragments",
   "name_zh": "夢語之痕",
+  "hidden_in_stash_tab": false
+ },
+ {
+  "name": "Dreamer's Benediction",
+  "name_es": "Bendición del Soñador",
+  "name_pt": "Bênção do Sonhador",
+  "name_fr": "Bénédiction du Rêveur",
+  "name_de": "Segen des Träumers",
+  "name_ru": "Благоволение Спящего",
+  "name_ja": "夢見人の祝福",
+  "name_ko": "몽상가의 축도",
+  "name_th": "Dreamer's Benediction",
+  "name_zh": "幻夢者之賜福",
   "hidden_in_stash_tab": false
  },
  {
@@ -1560,6 +1755,19 @@
   "hidden_in_stash_tab": false
  },
  {
+  "name": "Duskblight",
+  "name_es": "Plaga del atardecer",
+  "name_pt": "Ruína Crepuscular",
+  "name_fr": "Peste-nuit",
+  "name_de": "Dämmerschritt",
+  "name_ru": "Сумрачная пагуба",
+  "name_ja": "ダスクブライト",
+  "name_ko": "황혼의 황폐",
+  "name_th": "Duskblight",
+  "name_zh": "日落破滅",
+  "hidden_in_stash_tab": false
+ },
+ {
   "name": "Dustbloom",
   "name_es": "Eclosión de polvo",
   "name_pt": "Flor da Poeira",
@@ -1583,6 +1791,32 @@
   "name_ko": "대지결속",
   "name_th": "Earthbound",
   "name_zh": "地縛者",
+  "hidden_in_stash_tab": false
+ },
+ {
+  "name": "Echo of Kalandra",
+  "name_es": "Eco de Kalandra",
+  "name_pt": "Eco de Kalandra",
+  "name_fr": "Echo of Kalandra",
+  "name_de": "Echo von Kalandra",
+  "name_ru": "Эхо Каландры",
+  "name_ja": "カランドラの残響",
+  "name_ko": "칼란드라의 메아리",
+  "name_th": "Echo of Kalandra",
+  "name_zh": "卡蘭德的迴響",
+  "hidden_in_stash_tab": false
+ },
+ {
+  "name": "Edge of Confluence",
+  "name_es": "Filo de la confluencia",
+  "name_pt": "Gume de Confluência",
+  "name_fr": "Lame de la Confluence",
+  "name_de": "Klinge der Vereinigung",
+  "name_ru": "Край стечения вод",
+  "name_ja": "合流の刃",
+  "name_ko": "합류의 칼날",
+  "name_th": "Edge of Confluence",
+  "name_zh": "匯流之刃",
   "hidden_in_stash_tab": false
  },
  {
@@ -1622,6 +1856,19 @@
   "name_ko": "원소포식",
   "name_th": "Elevore",
   "name_zh": "愛勒弗",
+  "hidden_in_stash_tab": false
+ },
+ {
+  "name": "Elysium",
+  "name_es": "Elysium",
+  "name_pt": "Elísio",
+  "name_fr": "Elysium",
+  "name_de": "Elysium",
+  "name_ru": "Элизиум",
+  "name_ja": "エリジウム",
+  "name_ko": "극락",
+  "name_th": "Elysium",
+  "name_zh": "至福樂土",
   "hidden_in_stash_tab": false
  },
  {
@@ -1674,6 +1921,19 @@
   "name_ko": "에리안의 수선",
   "name_th": "Erian's Cobble",
   "name_zh": "埃里安的鵝卵石",
+  "hidden_in_stash_tab": false
+ },
+ {
+  "name": "Ervig's Cane",
+  "name_es": "Vara de Ervig",
+  "name_pt": "Cajado de Ervig",
+  "name_fr": "Canne d'Ervig",
+  "name_de": "Ervigs Stock",
+  "name_ru": "Трость Эрвига",
+  "name_ja": "エルヴィグの杖",
+  "name_ko": "에르빅의 지팡이",
+  "name_th": "Ervig's Cane",
+  "name_zh": "厄維格之杖",
   "hidden_in_stash_tab": false
  },
  {
@@ -1804,6 +2064,32 @@
   "name_ko": "깃털 달린 요새",
   "name_th": "Feathered Fortress",
   "name_zh": "羽毛堡壘",
+  "hidden_in_stash_tab": false
+ },
+ {
+  "name": "Fellflight",
+  "name_es": "Vuelo letal",
+  "name_pt": "Voo Funesto",
+  "name_fr": "Funestevol",
+  "name_de": "Fallflug",
+  "name_ru": "Павший полёт",
+  "name_ja": "フェルフライト",
+  "name_ko": "지옥비행",
+  "name_th": "Fellflight",
+  "name_zh": "邪掠",
+  "hidden_in_stash_tab": false
+ },
+ {
+  "name": "Fidelio",
+  "name_es": "Fidelio",
+  "name_pt": "Fidelio",
+  "name_fr": "Fidelio",
+  "name_de": "Fidelio",
+  "name_ru": "Фиделио",
+  "name_ja": "フィデリオ",
+  "name_ko": "피델리오",
+  "name_th": "Fidelio",
+  "name_zh": "費德里歐",
   "hidden_in_stash_tab": false
  },
  {
@@ -2002,6 +2288,19 @@
   "hidden_in_stash_tab": false
  },
  {
+  "name": "Gatecrasher",
+  "name_es": "Intruso",
+  "name_pt": "Quebra-portões",
+  "name_fr": "Briseportes",
+  "name_de": "Pfortenbrecher",
+  "name_ru": "Незваный гость",
+  "name_ja": "ゲートクラッシャー",
+  "name_ko": "관문파괴자",
+  "name_th": "Gatecrasher",
+  "name_zh": "破門者",
+  "hidden_in_stash_tab": false
+ },
+ {
   "name": "Geofri's Sanctuary",
   "name_es": "Santuario de Geofri",
   "name_pt": "Santuário de Geofri",
@@ -2171,6 +2470,19 @@
   "hidden_in_stash_tab": false
  },
  {
+  "name": "Grasp of Undeath",
+  "name_es": "Agarre de la no muerte",
+  "name_pt": "Aperto da Morte-viva",
+  "name_fr": "Étreinte de la Non-mort",
+  "name_de": "Griff der Untoten",
+  "name_ru": "Хватка несмертия",
+  "name_ja": "不死の掌握",
+  "name_ko": "불사의 손아귀",
+  "name_th": "Grasp of Undeath",
+  "name_zh": "不死之握",
+  "hidden_in_stash_tab": false
+ },
+ {
   "name": "Gravebind",
   "name_es": "Atadura solemne",
   "name_pt": "Vínculo Sepulcral",
@@ -2184,6 +2496,19 @@
   "hidden_in_stash_tab": false
  },
  {
+  "name": "Graveturn Bell",
+  "name_es": "Campana revuelvetumbas",
+  "name_pt": "Sino Revira-túmulos",
+  "name_fr": "Cloche retournetombe",
+  "name_de": "Grabglocke",
+  "name_ru": "Погребальный колокол",
+  "name_ja": "墓返しの鐘",
+  "name_ko": "무덤회전 종",
+  "name_th": "Graveturn Bell",
+  "name_zh": "喚墓之鐘",
+  "hidden_in_stash_tab": false
+ },
+ {
   "name": "Greed's Embrace",
   "name_es": "Abrazo de avaricia",
   "name_pt": "Abraço da Ganância",
@@ -2194,6 +2519,19 @@
   "name_ko": "탐욕의 포옹",
   "name_th": "Greed's Embrace",
   "name_zh": "貪婪之擁",
+  "hidden_in_stash_tab": false
+ },
+ {
+  "name": "Greentusk",
+  "name_es": "Colmillo verde",
+  "name_pt": "Presa Verde",
+  "name_fr": "Défenseverte",
+  "name_de": "Grüner Stoßzahn",
+  "name_ru": "Зелёный бивень",
+  "name_ja": "グリーンタスク",
+  "name_ko": "초록엄니",
+  "name_th": "Greentusk",
+  "name_zh": "綠獠牙",
   "hidden_in_stash_tab": false
  },
  {
@@ -2366,6 +2704,19 @@
   "hidden_in_stash_tab": false
  },
  {
+  "name": "Hand of Weeping Black",
+  "name_es": "Mano de lágrimas negras",
+  "name_pt": "Mão das Lágrimas Negras",
+  "name_fr": "Main de la Noirceur purulente",
+  "name_de": "Hand der Triefenden Schwärze",
+  "name_ru": "Рука Чёрного Плача",
+  "name_ja": "嘆きの黒の手",
+  "name_ko": "검은 눈물의 손",
+  "name_th": "Hand of Weeping Black",
+  "name_zh": "潸黯之手",
+  "hidden_in_stash_tab": false
+ },
+ {
   "name": "Hand of Wisdom and Action",
   "name_es": "Mano de sabiduría y acción",
   "name_pt": "Mão do Saber e Agir",
@@ -2457,6 +2808,19 @@
   "hidden_in_stash_tab": false
  },
  {
+  "name": "Hiltless",
+  "name_es": "La sin empuñadura",
+  "name_pt": "Sem Punho",
+  "name_fr": "Lame nue",
+  "name_de": "Grifflos",
+  "name_ru": "Сплошное лезвие",
+  "name_ja": "柄無し",
+  "name_ko": "고통의 검",
+  "name_th": "Hiltless",
+  "name_zh": "長卷",
+  "hidden_in_stash_tab": false
+ },
+ {
   "name": "Hinekora's Sight",
   "name_es": "Visión de Hinekora",
   "name_pt": "Visão de Hinekora",
@@ -2467,6 +2831,19 @@
   "name_ko": "히네코라의 통찰력",
   "name_th": "Hinekora's Sight",
   "name_zh": "悉妮蔻拉之眼",
+  "hidden_in_stash_tab": false
+ },
+ {
+  "name": "Hinekora's Will",
+  "name_es": "Voluntad de Hinekora",
+  "name_pt": "Vontade de Hinekora",
+  "name_fr": "Volonté d'Hinekora",
+  "name_de": "Hinekoras Wille",
+  "name_ru": "Воля Хинекоры",
+  "name_ja": "ヒネコラの意志",
+  "name_ko": "히네코라의 의지",
+  "name_th": "Hinekora's Will",
+  "name_zh": "悉妮蔻拉之志",
   "hidden_in_stash_tab": false
  },
  {
@@ -2483,15 +2860,15 @@
   "hidden_in_stash_tab": false
  },
  {
-  "name": "Horns of Bynden",
-  "name_es": "Cuernos de Bynden",
-  "name_pt": "Chifres de Bynden",
-  "name_fr": "Cornes de Bynden",
-  "name_de": "Hörner von Bynden",
-  "name_ru": "Рога Биндена",
-  "name_ja": "ビンデンの角笛",
-  "name_ko": "빈덴의 뿔",
-  "name_th": "Horns of Bynden",
+  "name": "Horns of Brynden",
+  "name_es": "Cuernos de Brynden",
+  "name_pt": "Chifres de Brynden",
+  "name_fr": "Cornes de Brynden",
+  "name_de": "Hörner von Brynden",
+  "name_ru": "Рога Бриндена",
+  "name_ja": "ブリンデンの角笛",
+  "name_ko": "브린덴의 뿔",
+  "name_th": "Horns of Brynden",
   "name_zh": "賓登之角",
   "hidden_in_stash_tab": false
  },
@@ -2639,19 +3016,6 @@
   "hidden_in_stash_tab": false
  },
  {
-  "name": "Infernoclasp",
-  "name_es": "Hebilla infernal",
-  "name_pt": "Braçadeira Infernal",
-  "name_fr": "Infernoboucle",
-  "name_de": "Infernoschnalle",
-  "name_ru": "Адская пряжка",
-  "name_ja": "地獄の留め金",
-  "name_ko": "지옥불 죔쇠",
-  "name_th": "Infernoclasp",
-  "name_zh": "地獄之握",
-  "hidden_in_stash_tab": true
- },
- {
   "name": "Ingenuity",
   "name_es": "Ingenuidad",
   "name_pt": "Engenhosidade",
@@ -2769,6 +3133,19 @@
   "hidden_in_stash_tab": false
  },
  {
+  "name": "Kaom's Roots",
+  "name_es": "Raíces de Kaom",
+  "name_pt": "Raízes de Kaom",
+  "name_fr": "Racines de Kaom",
+  "name_de": "Kaoms Wurzeln",
+  "name_ru": "Корни Каома",
+  "name_ja": "カオムの根",
+  "name_ko": "카옴의 근본",
+  "name_th": "Kaom's Roots",
+  "name_zh": "岡姆的穩重之靴",
+  "hidden_in_stash_tab": false
+ },
+ {
   "name": "Keelhaul",
   "name_es": "Reprimenda",
   "name_pt": "Arrastilha",
@@ -2805,19 +3182,6 @@
   "name_ko": "깨진 흥",
   "name_th": "Killjoy",
   "name_zh": "掃興之人",
-  "hidden_in_stash_tab": false
- },
- {
-  "name": "Kingsguard",
-  "name_es": "Guardia de reyes",
-  "name_pt": "Regiguarda",
-  "name_fr": "Garderoi",
-  "name_de": "Königswache",
-  "name_ru": "Хранитель царей",
-  "name_ja": "キングスガード",
-  "name_ko": "왕의 보호구",
-  "name_th": "Kingsguard",
-  "name_zh": "皇家衛甲",
   "hidden_in_stash_tab": false
  },
  {
@@ -3042,6 +3406,19 @@
   "hidden_in_stash_tab": false
  },
  {
+  "name": "Makoto",
+  "name_es": "Makoto",
+  "name_pt": "Makoto",
+  "name_fr": "Makoto",
+  "name_de": "Makoto",
+  "name_ru": "Макото",
+  "name_ja": "マコト",
+  "name_ko": "마코토",
+  "name_th": "Makoto",
+  "name_zh": "誠",
+  "hidden_in_stash_tab": false
+ },
+ {
   "name": "Maligaro's Virtuosity",
   "name_es": "El virtuosismo de Maligaro",
   "name_pt": "Virtuosidade de Maligaro",
@@ -3237,6 +3614,19 @@
   "hidden_in_stash_tab": false
  },
  {
+  "name": "Molten Tenet",
+  "name_es": "Dogma fundido",
+  "name_pt": "Dogma Fundido",
+  "name_fr": "Précepte incandescent",
+  "name_de": "Geschmolzene Lehre",
+  "name_ru": "Литой догмат",
+  "name_ja": "モルテンテネット",
+  "name_ko": "녹아내린 신조",
+  "name_th": "Molten Tenet",
+  "name_zh": "熔火信條",
+  "hidden_in_stash_tab": true
+ },
+ {
   "name": "Morior Invictus",
   "name_es": "Morior Invictus",
   "name_pt": "Morior Invictus",
@@ -3354,16 +3744,42 @@
   "hidden_in_stash_tab": false
  },
  {
+  "name": "Nighthowl",
+  "name_es": "Aullido nocturno",
+  "name_pt": "Uivo Noturno",
+  "name_fr": "Hurlenuit",
+  "name_de": "Nächtliches Heulen",
+  "name_ru": "Вой в ночи",
+  "name_ja": "ナイトハウル",
+  "name_ko": "밤의 울부짖음",
+  "name_th": "Nighthowl",
+  "name_zh": "夜嚎",
+  "hidden_in_stash_tab": false
+ },
+ {
   "name": "Nightscale",
   "name_es": "Escama nocturna",
   "name_pt": "Escama Noturna",
   "name_fr": "Sombrécaille",
   "name_de": "Nachtschuppe",
-  "name_ru": "Хваты ночи",
+  "name_ru": "Ночная чешуя",
   "name_ja": "ナイトスケール",
   "name_ko": "밤비늘",
   "name_th": "Nightscale",
   "name_zh": "夜鱗",
+  "hidden_in_stash_tab": false
+ },
+ {
+  "name": "Nightwalker",
+  "name_es": "Caminante nocturno",
+  "name_pt": "Andarilho da Noite",
+  "name_fr": "Rôdenuit",
+  "name_de": "Nachtläufer",
+  "name_ru": "Тенеступы",
+  "name_ja": "ナイトウォーカー",
+  "name_ko": "밤의 방랑자",
+  "name_th": "Nightwalker",
+  "name_zh": "夜行者",
   "hidden_in_stash_tab": false
  },
  {
@@ -3396,7 +3812,7 @@
   "name": "Oaksworn",
   "name_es": "Juramento del roble",
   "name_pt": "Juramento do Carvalho",
-  "name_fr": "Serment du Chêne",
+  "name_fr": "Chênelié",
   "name_de": "Eichenschwur",
   "name_ru": "Старый дуб",
   "name_ja": "楢の誓い",
@@ -3471,9 +3887,22 @@
   "hidden_in_stash_tab": false
  },
  {
+  "name": "Oro's Sacrifice",
+  "name_es": "Sacrificio de oro",
+  "name_pt": "Sacrifício de Oro",
+  "name_fr": "Sacrifice d'Oro",
+  "name_de": "Oros Opfer",
+  "name_ru": "Жертва Оро",
+  "name_ja": "オロの生贄",
+  "name_ko": "오로의 희생",
+  "name_th": "Oro's Sacrifice",
+  "name_zh": "歐羅的貢品",
+  "hidden_in_stash_tab": false
+ },
+ {
   "name": "Painter's Servant",
   "name_es": "Sirviente del pintor",
-  "name_pt": "Servo do Pintor",
+  "name_pt": "Servas do Pintor",
   "name_fr": "Servant du peintre",
   "name_de": "Diener des Malers",
   "name_ru": "Подручный творца",
@@ -3481,6 +3910,19 @@
   "name_ko": "화가의 종",
   "name_th": "Painter's Servant",
   "name_zh": "畫家的侍從",
+  "hidden_in_stash_tab": false
+ },
+ {
+  "name": "Pale Sovereign's Demand",
+  "name_es": "Exigencia del Soberano pálido",
+  "name_pt": "Exigência do Soberano Pálido",
+  "name_fr": "Exigence de la Souveraine pâle",
+  "name_de": "Forderung der Blassen Herrscherin",
+  "name_ru": "Pale Sovereign's Demand",
+  "name_ja": "青白い君主の要求",
+  "name_ko": "창백한 군주의 요구",
+  "name_th": "Pale Sovereign's Demand",
+  "name_zh": "蒼白君主的號令",
   "hidden_in_stash_tab": false
  },
  {
@@ -3507,6 +3949,19 @@
   "name_ko": "부랑자의 포옹",
   "name_th": "Pariah's Embrace",
   "name_zh": "草民之擁",
+  "hidden_in_stash_tab": false
+ },
+ {
+  "name": "Penance",
+  "name_es": "Penitencia",
+  "name_pt": "Penitência",
+  "name_fr": "Penance",
+  "name_de": "Buße",
+  "name_ru": "Наказание",
+  "name_ja": "苦行",
+  "name_ko": "속죄",
+  "name_th": "Penance",
+  "name_zh": "贖罪",
   "hidden_in_stash_tab": false
  },
  {
@@ -3572,6 +4027,19 @@
   "name_ko": "역병손가락",
   "name_th": "Plaguefinger",
   "name_zh": "瘟疫之指",
+  "hidden_in_stash_tab": false
+ },
+ {
+  "name": "Pledge of Absolution",
+  "name_es": "Promesa de absolución",
+  "name_pt": "Promessa de Absolvição",
+  "name_fr": "Vœu d'absolution",
+  "name_de": "Gelübde der Absolution",
+  "name_ru": "Обет прощения",
+  "name_ja": "赦免の誓約",
+  "name_ko": "면죄의 맹약",
+  "name_th": "Pledge of Absolution",
+  "name_zh": "赦免宣言",
   "hidden_in_stash_tab": false
  },
  {
@@ -3770,6 +4238,19 @@
   "hidden_in_stash_tab": false
  },
  {
+  "name": "Redbeak",
+  "name_es": "Pico rojo",
+  "name_pt": "Ponta Vermelha",
+  "name_fr": "Rougebec",
+  "name_de": "Rotspitze",
+  "name_ru": "Красный клюв",
+  "name_ja": "レッドビーク",
+  "name_ko": "붉은 부리",
+  "name_th": "Redbeak",
+  "name_zh": "赤紅短刃",
+  "hidden_in_stash_tab": false
+ },
+ {
   "name": "Redblade Banner",
   "name_es": "Estandarte de los Cuchilla roja",
   "name_pt": "Estandarte da Lâmina Vermelha",
@@ -3809,6 +4290,32 @@
   "hidden_in_stash_tab": false
  },
  {
+  "name": "Reins of the Lord",
+  "name_es": "Riendas del Señor",
+  "name_pt": "Rédeas do Lorde",
+  "name_fr": "Rênes du Seigneur",
+  "name_de": "Zügel des Fürsten",
+  "name_ru": "Бразды правителя",
+  "name_ja": "君主の手綱",
+  "name_ko": "군주의 고삐",
+  "name_th": "Reins of the Lord",
+  "name_zh": "君主之韁",
+  "hidden_in_stash_tab": false
+ },
+ {
+  "name": "Requiem",
+  "name_es": "Réquiem",
+  "name_pt": "Réquiem",
+  "name_fr": "Requiem",
+  "name_de": "Requiem",
+  "name_ru": "Реквием",
+  "name_ja": "レクイエム",
+  "name_ko": "진혼곡",
+  "name_th": "Requiem",
+  "name_zh": "鎮魂曲",
+  "hidden_in_stash_tab": false
+ },
+ {
   "name": "Revered Resin",
   "name_es": "Resina respetada",
   "name_pt": "Resina Reverenciada",
@@ -3835,6 +4342,19 @@
   "hidden_in_stash_tab": false
  },
  {
+  "name": "Riptide",
+  "name_es": "Corriente traicionera",
+  "name_pt": "Maré Violenta",
+  "name_fr": "Déferlance",
+  "name_de": "Reißende Flut",
+  "name_ru": "Быстрина",
+  "name_ja": "リップタイド",
+  "name_ko": "역류",
+  "name_th": "Riptide",
+  "name_zh": "碎浪",
+  "hidden_in_stash_tab": false
+ },
+ {
   "name": "Rise of the Phoenix",
   "name_es": "Renacer del fénix",
   "name_pt": "Ascensão da Fênix",
@@ -3852,7 +4372,7 @@
   "name_es": "Rito de paso",
   "name_pt": "Rito de Passagem",
   "name_fr": "Rite de passage",
-  "name_de": "Ritus der Passage",
+  "name_de": "Übergangsritus",
   "name_ru": "Обряд инициации",
   "name_ja": "通過儀礼",
   "name_ko": "통과의례",
@@ -3868,7 +4388,7 @@
   "name_de": "Rondel de Ezo",
   "name_ru": "Рондель де Эзо",
   "name_ja": "ロンデル・デ・エゾ",
-  "name_ko": "론델 데 에소",
+  "name_ko": "론델 드 에조",
   "name_th": "Rondel de Ezo",
   "name_zh": "隆德爾．德．艾佐",
   "hidden_in_stash_tab": false
@@ -3910,6 +4430,19 @@
   "name_ko": "리슬라사의 감개",
   "name_th": "Ryslatha's Coil",
   "name_zh": "瑞斯拉薩之纏",
+  "hidden_in_stash_tab": false
+ },
+ {
+  "name": "Sable Edge",
+  "name_es": "Hoja de sable",
+  "name_pt": "Gume de Zibelina",
+  "name_fr": "Lame de sable",
+  "name_de": "Schwarzkante",
+  "name_ru": "Чёрная грань",
+  "name_ja": "漆黒の刃",
+  "name_ko": "흑담비 칼날",
+  "name_th": "Sable Edge",
+  "name_zh": "漆黑之刃",
   "hidden_in_stash_tab": false
  },
  {
@@ -4056,6 +4589,19 @@
   "hidden_in_stash_tab": false
  },
  {
+  "name": "Screamcatcher",
+  "name_es": "Atrapagritos",
+  "name_pt": "Apanha-gritos",
+  "name_fr": "Attrape-cris",
+  "name_de": "Schreifänger",
+  "name_ru": "Ловец воплей",
+  "name_ja": "スクリームキャッチャー",
+  "name_ko": "비명을 잡는 그물",
+  "name_th": "Screamcatcher",
+  "name_zh": "捕嘯者",
+  "hidden_in_stash_tab": false
+ },
+ {
   "name": "Sculpted Suffering",
   "name_es": "Sufrimiento esculpido",
   "name_pt": "Sofrimento da Escultura",
@@ -4073,7 +4619,7 @@
   "name_es": "Temporada de caza",
   "name_pt": "Temporada de Caça",
   "name_fr": "Saison de la chasse",
-  "name_de": "Saison der Jagd",
+  "name_de": "Jagdsaison",
   "name_ru": "Сезон охоты",
   "name_ja": "狩りの季節",
   "name_ko": "사냥철",
@@ -4147,6 +4693,32 @@
   "hidden_in_stash_tab": false
  },
  {
+  "name": "Seske's Spoon",
+  "name_es": "Cuchara de Seske",
+  "name_pt": "Colher de Seske",
+  "name_fr": "Seske's Spoon",
+  "name_de": "Seskes Löffel",
+  "name_ru": "Ложка Сеске",
+  "name_ja": "セスケのスプーン",
+  "name_ko": "세스케의 숟가락",
+  "name_th": "Seske's Spoon",
+  "name_zh": "瑟絲可的湯匙",
+  "hidden_in_stash_tab": false
+ },
+ {
+  "name": "Seven-League Step",
+  "name_es": "Paso de siete leguas",
+  "name_pt": "Passo das Sete Léguas",
+  "name_fr": "Foulées de sept lieues",
+  "name_de": "Sieben-Meilen-Schritt",
+  "name_ru": "Скороходы",
+  "name_ja": "セブンリーグ・ステップ",
+  "name_ko": "바람의 걸음",
+  "name_th": "Seven-League Step",
+  "name_zh": "盟誓之跡",
+  "hidden_in_stash_tab": false
+ },
+ {
   "name": "Shackles of the Wretched",
   "name_es": "Grilletes de los desdichados",
   "name_pt": "Grilhões dos Miseráveis",
@@ -4173,6 +4745,19 @@
   "hidden_in_stash_tab": false
  },
  {
+  "name": "Shattered Moon",
+  "name_es": "Luna destrozada",
+  "name_pt": "Lua Estilhaçada",
+  "name_fr": "Lune brisée",
+  "name_de": "Zerschmetterter Mond",
+  "name_ru": "Расколотая луна",
+  "name_ja": "砕けた月",
+  "name_ko": "조각난 달",
+  "name_th": "Shattered Moon",
+  "name_zh": "破碎之月",
+  "hidden_in_stash_tab": false
+ },
+ {
   "name": "Shavronne's Satchel",
   "name_es": "Saco de Shavronne",
   "name_pt": "Bolsa de Shavronne",
@@ -4186,6 +4771,19 @@
   "hidden_in_stash_tab": false
  },
  {
+  "name": "Shiversting",
+  "name_es": "Aguja escalofriante",
+  "name_pt": "Ferroada Arrepiante",
+  "name_fr": "Piqûre frissonnante",
+  "name_de": "Stechender Frost",
+  "name_ru": "Дрожащее жало",
+  "name_ja": "シヴァースティング",
+  "name_ko": "오한의 검",
+  "name_th": "Shiversting",
+  "name_zh": "寒光劍",
+  "hidden_in_stash_tab": false
+ },
+ {
   "name": "Shyaba",
   "name_es": "Shyaba",
   "name_pt": "Shyaba",
@@ -4196,6 +4794,19 @@
   "name_ko": "샤바",
   "name_th": "Shyaba",
   "name_zh": "沙阿巴",
+  "hidden_in_stash_tab": false
+ },
+ {
+  "name": "Siegebreaker",
+  "name_es": "Rompeasedios",
+  "name_pt": "Rompe-cercos",
+  "name_fr": "Brise-siège",
+  "name_de": "Zermürber",
+  "name_ru": "Конец осаде",
+  "name_ja": "シージブレイカー",
+  "name_ko": "공성분쇄기",
+  "name_th": "Siegebreaker",
+  "name_zh": "突圍",
   "hidden_in_stash_tab": false
  },
  {
@@ -4222,6 +4833,19 @@
   "name_ko": "숭배의 비단",
   "name_th": "Silks of Veneration",
   "name_zh": "敬重絲綢",
+  "hidden_in_stash_tab": false
+ },
+ {
+  "name": "Silver Wolves Heirloom",
+  "name_es": "Reliquia de lobos plateados",
+  "name_pt": "Relíquia dos Lobos de Prata",
+  "name_fr": "Silver Wolves Heirloom",
+  "name_de": "Erbstück der Silberwölfe",
+  "name_ru": "Наследство Серебряных Волков",
+  "name_ja": "銀狼の家宝",
+  "name_ko": "은 늑대 가보",
+  "name_th": "Silver Wolves Heirloom",
+  "name_zh": "銀狼傳家寶",
   "hidden_in_stash_tab": false
  },
  {
@@ -4329,6 +4953,19 @@
   "hidden_in_stash_tab": false
  },
  {
+  "name": "Solerai's Radiance",
+  "name_es": "Resplandor de Solerai",
+  "name_pt": "Esplendor de Solerai",
+  "name_fr": "Éclat de Soléraï",
+  "name_de": "Solerais Glanz",
+  "name_ru": "Сияние Солераи",
+  "name_ja": "ソレライの輝き",
+  "name_ko": "솔레라이의 광휘",
+  "name_th": "Solerai's Radiance",
+  "name_zh": "索拉萊的輝耀",
+  "hidden_in_stash_tab": false
+ },
+ {
   "name": "Solus Ipse",
   "name_es": "Solus Ipse",
   "name_pt": "Solus Ipse",
@@ -4339,6 +4976,19 @@
   "name_ko": "솔루스 입세",
   "name_th": "Solus Ipse",
   "name_zh": "唯我論",
+  "hidden_in_stash_tab": false
+ },
+ {
+  "name": "Sorrowshroud",
+  "name_es": "Sudario de amargura",
+  "name_pt": "Pesarvéu",
+  "name_fr": "Linceul du chagrin",
+  "name_de": "Trauerschleier",
+  "name_ru": "Покров печали",
+  "name_ja": "ソローシュラウド",
+  "name_ko": "슬픔의 연막",
+  "name_th": "Sorrowshroud",
+  "name_zh": "哀傷幽影",
   "hidden_in_stash_tab": false
  },
  {
@@ -4365,6 +5015,19 @@
   "name_ko": "영혼 올가미",
   "name_th": "Soul Tether",
   "name_zh": "靈魂束縛",
+  "hidden_in_stash_tab": false
+ },
+ {
+  "name": "Spinehail",
+  "name_es": "Lluvia de espinas",
+  "name_pt": "Salva Espinhal",
+  "name_fr": "Grêlépines",
+  "name_de": "Wirbelsäulenhagel",
+  "name_ru": "Хребтоград",
+  "name_ja": "スパインヘイル",
+  "name_ko": "가시우박",
+  "name_th": "Spinehail",
+  "name_zh": "脊雹",
   "hidden_in_stash_tab": false
  },
  {
@@ -4398,7 +5061,7 @@
   "name_es": "Astilla de Lorrata",
   "name_pt": "Fragmento de Lorrata",
   "name_fr": "Esquille de Lorrata",
-  "name_de": "Splitter von Lorrata",
+  "name_de": "Splitter von Loratta",
   "name_ru": "Осколок Лоратты",
   "name_ja": "ロラッタの破片",
   "name_ko": "로라타의 파편",
@@ -4430,6 +5093,19 @@
   "name_ko": "이중 인격",
   "name_th": "Split Personality",
   "name_zh": "人格分裂",
+  "hidden_in_stash_tab": false
+ },
+ {
+  "name": "Stalwart Ode",
+  "name_es": "Oda a la lealtad",
+  "name_pt": "Ode Inabalável",
+  "name_fr": "Ode au fidèle",
+  "name_de": "Standhafte Ode",
+  "name_ru": "Ода верности",
+  "name_ja": "不屈の賛歌",
+  "name_ko": "견고한 찬가",
+  "name_th": "Stalwart Ode",
+  "name_zh": "堅毅頌歌",
   "hidden_in_stash_tab": false
  },
  {
@@ -4554,7 +5230,7 @@
   "name_es": "Lengua enredada",
   "name_pt": "Enrolíngua",
   "name_fr": "Entortilangue",
-  "name_de": "Tangletongue",
+  "name_de": "Spaltzunge",
   "name_ru": "Плетёный язык",
   "name_ja": "タングルタン",
   "name_ko": "꼬인혀",
@@ -4651,6 +5327,19 @@
   "name_ko": "고분의 주민",
   "name_th": "The Barrow Dweller",
   "name_zh": "遺塚居民",
+  "hidden_in_stash_tab": false
+ },
+ {
+  "name": "The Biting Gale",
+  "name_es": "Vendaval cortante",
+  "name_pt": "O Vendaval Cortante",
+  "name_fr": "La Bise glaçante",
+  "name_de": "Der beißende Sturm",
+  "name_ru": "Кусачий шквал",
+  "name_ja": "凍てつく旋風",
+  "name_ko": "살을 에는 강풍",
+  "name_th": "The Biting Gale",
+  "name_zh": "噬咬狂風",
   "hidden_in_stash_tab": false
  },
  {
@@ -4771,6 +5460,19 @@
   "hidden_in_stash_tab": false
  },
  {
+  "name": "The Celestial Brace",
+  "name_es": "Protector celestial",
+  "name_pt": "A Braçadeira Celestial",
+  "name_fr": "L'Attache céleste",
+  "name_de": "Himmlischer Griff",
+  "name_ru": "Небесный хват",
+  "name_ja": "セレスティアルブレース",
+  "name_ko": "천공의 죔쇠",
+  "name_th": "The Celestial Brace",
+  "name_zh": "眾星援護",
+  "hidden_in_stash_tab": false
+ },
+ {
   "name": "The Changing Seasons",
   "name_es": "El cambio de las estaciones",
   "name_pt": "As Estações Alternantes",
@@ -4810,16 +5512,16 @@
   "hidden_in_stash_tab": false
  },
  {
-  "name": "The Dancing Mirage",
-  "name_es": "El espejismo bailarín",
-  "name_pt": "A Miragem Dançante",
-  "name_fr": "Le Mirage dansant",
-  "name_de": "Das tanzende Trugbild",
-  "name_ru": "Танцующий мираж",
-  "name_ja": "舞う蜃気楼",
-  "name_ko": "춤추는 신기루",
-  "name_th": "The Dancing Mirage",
-  "name_zh": "舞動幻影",
+  "name": "The Dancing Dervish",
+  "name_es": "El derviche bailarín",
+  "name_pt": "O Dervixe Dançarino",
+  "name_fr": "Le Derviche dansant",
+  "name_de": "Der tanzende Derwisch",
+  "name_ru": "Танцующий дервиш",
+  "name_ja": "ダルヴィーシュの舞",
+  "name_ko": "춤추는 수도승",
+  "name_th": "The Dancing Dervish",
+  "name_zh": "狂舞德爾維希",
   "hidden_in_stash_tab": false
  },
  {
@@ -4940,6 +5642,19 @@
   "hidden_in_stash_tab": true
  },
  {
+  "name": "The Flame of Hope",
+  "name_es": "La llama de la esperanza",
+  "name_pt": "A Chama da Esperança",
+  "name_fr": "La Flamme de l'Espoir",
+  "name_de": "Die Flamme der Hoffnung",
+  "name_ru": "Пламя надежды",
+  "name_ja": "希望の炎",
+  "name_ko": "희망의 불길",
+  "name_th": "The Flame of Hope",
+  "name_zh": "希望之火",
+  "hidden_in_stash_tab": false
+ },
+ {
   "name": "The Flesh Poppet",
   "name_es": "Marioneta de carne",
   "name_pt": "A Boneca de Carne",
@@ -4968,7 +5683,7 @@
  {
   "name": "The Grand Project",
   "name_es": "El gran proyecto",
-  "name_pt": "O Grande Projeto",
+  "name_pt": "O Projeto Grandioso",
   "name_fr": "Le Grand Projet",
   "name_de": "Das große Projekt",
   "name_ru": "Великий план",
@@ -4976,6 +5691,19 @@
   "name_ko": "대공사",
   "name_th": "The Grand Project",
   "name_zh": "偉大計劃",
+  "hidden_in_stash_tab": false
+ },
+ {
+  "name": "The Hallowed Monarch",
+  "name_es": "El monarca sagrado",
+  "name_pt": "O Monarca Santificado",
+  "name_fr": "Le Monarque sacré",
+  "name_de": "Der geheiligte Monarch",
+  "name_ru": "Святейший монарх",
+  "name_ja": "神聖なる王",
+  "name_ko": "거룩한 국왕",
+  "name_th": "The Hallowed Monarch",
+  "name_zh": "受祈聖君",
   "hidden_in_stash_tab": false
  },
  {
@@ -5002,6 +5730,19 @@
   "name_ko": "텅 빈 가면",
   "name_th": "The Hollow Mask",
   "name_zh": "聖潔面具",
+  "hidden_in_stash_tab": false
+ },
+ {
+  "name": "The Honoured Dead",
+  "name_es": "Los muertos honorables",
+  "name_pt": "Os Mortos Honrados",
+  "name_fr": "Les Défunts honorés",
+  "name_de": "Die ehrwürdigen Toten",
+  "name_ru": "Почтенные умершие",
+  "name_ja": "誉れある死者",
+  "name_ko": "칭송받는 망자",
+  "name_th": "The Honoured Dead",
+  "name_zh": "光榮死者",
   "hidden_in_stash_tab": false
  },
  {
@@ -5058,7 +5799,7 @@
  },
  {
   "name": "The Lethal Draw",
-  "name_es": "Desenvaine letal",
+  "name_es": "El desenvaine letal",
   "name_pt": "A Escolha Letal",
   "name_fr": "Le Tir mortel",
   "name_de": "Der tödliche Zug",
@@ -5067,6 +5808,19 @@
   "name_ko": "죽음을 부르는 무승부",
   "name_th": "The Lethal Draw",
   "name_zh": "致命抽取",
+  "hidden_in_stash_tab": false
+ },
+ {
+  "name": "The Leviathan",
+  "name_es": "El leviatán",
+  "name_pt": "O Leviatã",
+  "name_fr": "Le Léviathan",
+  "name_de": "Der Leviathan",
+  "name_ru": "Левиафан",
+  "name_ja": "リヴァイアサン",
+  "name_ko": "레비아탄",
+  "name_th": "The Leviathan",
+  "name_zh": "利維坦",
   "hidden_in_stash_tab": false
  },
  {
@@ -5200,6 +5954,19 @@
   "hidden_in_stash_tab": false
  },
  {
+  "name": "The Sands of Time",
+  "name_es": "Las arenas del tiempo",
+  "name_pt": "As Areias do Tempo",
+  "name_fr": "Les Sables du Temps",
+  "name_de": "Die Sande der Zeit",
+  "name_ru": "Пески времени",
+  "name_ja": "時の砂",
+  "name_ko": "시간의 모래",
+  "name_th": "The Sands of Time",
+  "name_zh": "時間之砂",
+  "hidden_in_stash_tab": false
+ },
+ {
   "name": "The Searing Touch",
   "name_es": "El toque abrasador",
   "name_pt": "O Toque Lancinante",
@@ -5275,6 +6042,19 @@
   "name_ko": "조련",
   "name_th": "The Taming",
   "name_zh": "元素之章",
+  "hidden_in_stash_tab": false
+ },
+ {
+  "name": "The Thaumic Draw",
+  "name_es": "El desenvaine mágico",
+  "name_pt": "O Ataque Taúmico",
+  "name_fr": "La Traction thaumique",
+  "name_de": "Der thaumische Sog",
+  "name_ru": "Чародейский натяг",
+  "name_ja": "魔術の引き絞り",
+  "name_ko": "마력 깃든 활시위",
+  "name_th": "The Thaumic Draw",
+  "name_zh": "奇術凝矢",
   "hidden_in_stash_tab": false
  },
  {
@@ -5354,6 +6134,32 @@
   "name_th": "The Wailing Wall",
   "name_zh": "哀嚎之牆",
   "hidden_in_stash_tab": true
+ },
+ {
+  "name": "The Wanderer",
+  "name_es": "El errante",
+  "name_pt": "O Andarilho",
+  "name_fr": "Le Vagabond",
+  "name_de": "Die Wanderin",
+  "name_ru": "Странник",
+  "name_ja": "放浪者",
+  "name_ko": "방랑자",
+  "name_th": "The Wanderer",
+  "name_zh": "漂泊旅者",
+  "hidden_in_stash_tab": false
+ },
+ {
+  "name": "The Watcher in the Dark",
+  "name_es": "El vigilante de la oscuridad",
+  "name_pt": "O Vigilante nas Trevas",
+  "name_fr": "Le Guetteur dans l'Obscurité",
+  "name_de": "Der Wächter in der Dunkelheit",
+  "name_ru": "Смотрящий в темноте",
+  "name_ja": "闇に潜む監視者",
+  "name_ko": "어둠 속의 감시자",
+  "name_th": "The Watcher in the Dark",
+  "name_zh": "黑暗中的看守者",
+  "hidden_in_stash_tab": false
  },
  {
   "name": "The Whispering Ice",
@@ -5462,7 +6268,7 @@
  {
   "name": "Titanrot Cataphract",
   "name_es": "Catafracto de titán",
-  "name_pt": "Catafrato de Titã Podre",
+  "name_pt": "Catafrato de Podridão Titânica",
   "name_fr": "Cataphracte titanpourrit",
   "name_de": "Titanenfäulnis-Kataphrakt",
   "name_ru": "Ржавый катафракт",
@@ -5470,6 +6276,19 @@
   "name_ko": "거신부패 비늘 갑옷",
   "name_th": "Titanrot Cataphract",
   "name_zh": "泰坦腐化重騎兵",
+  "hidden_in_stash_tab": false
+ },
+ {
+  "name": "Torchoak Step",
+  "name_es": "Pisada de roble incendiado",
+  "name_pt": "Passo Carvalhígneo",
+  "name_fr": "Foulées de Boisbrasier",
+  "name_de": "Eichenschritt",
+  "name_ru": "Поступь древесного факела",
+  "name_ja": "トーチオークの歩み",
+  "name_ko": "횃불 참나무 층계",
+  "name_th": "Torchoak Step",
+  "name_zh": "火柳之步",
   "hidden_in_stash_tab": false
  },
  {
@@ -5720,6 +6539,32 @@
   "hidden_in_stash_tab": false
  },
  {
+  "name": "Vile Communion",
+  "name_es": "Comunión vil",
+  "name_pt": "Comunhão Vil",
+  "name_fr": "Vile Communion",
+  "name_de": "Schändliche Gemeinschaft",
+  "name_ru": "Мерзкое причастие",
+  "name_ja": "邪悪な交感",
+  "name_ko": "끔찍한 성찬식",
+  "name_th": "Vile Communion",
+  "name_zh": "穢惡聖餐",
+  "hidden_in_stash_tab": false
+ },
+ {
+  "name": "Viper's Pledge",
+  "name_es": "Promesa de la víbora",
+  "name_pt": "Juramento da Víbora",
+  "name_fr": "Viper's Pledge",
+  "name_de": "Gelübde der Viper",
+  "name_ru": "Верность Гадюки",
+  "name_ja": "毒蛇の誓約",
+  "name_ko": "독사의 서약",
+  "name_th": "Viper's Pledge",
+  "name_zh": "毒蛇之誓",
+  "hidden_in_stash_tab": false
+ },
+ {
   "name": "Vis Mortis",
   "name_es": "Vis Mortis",
   "name_pt": "Vis Mortis",
@@ -5795,6 +6640,19 @@
   "name_ko": "전도성 균열",
   "name_th": "Voltaxic Rift",
   "name_zh": "魔暴之痕",
+  "hidden_in_stash_tab": false
+ },
+ {
+  "name": "Vow of Naoma",
+  "name_es": "Promesa de Naoma",
+  "name_pt": "Voto de Naoma",
+  "name_fr": "Vœu de Naoma",
+  "name_de": "Naomas Gelübde",
+  "name_ru": "Клятва Наомы",
+  "name_ja": "ナオマの誓い",
+  "name_ko": "나오마의 맹세",
+  "name_th": "Vow of Naoma",
+  "name_zh": "納歐瑪之誓",
   "hidden_in_stash_tab": false
  },
  {
@@ -5915,6 +6773,19 @@
   "hidden_in_stash_tab": false
  },
  {
+  "name": "Windripper",
+  "name_es": "Cortavientos",
+  "name_pt": "Estripavento",
+  "name_fr": "Tranchevent",
+  "name_de": "Windschlitzer",
+  "name_ru": "Рассекатель ветра",
+  "name_ja": "ウィンドリッパー",
+  "name_ko": "윈드리퍼",
+  "name_th": "Windripper",
+  "name_zh": "裂風",
+  "hidden_in_stash_tab": false
+ },
+ {
   "name": "Windscream",
   "name_es": "Grito de viento",
   "name_pt": "Grito do Vento",
@@ -5938,6 +6809,19 @@
   "name_ko": "카일린의 날개",
   "name_th": "Wings of Caelyn",
   "name_zh": "凱林之翼",
+  "hidden_in_stash_tab": false
+ },
+ {
+  "name": "Winter's Bite",
+  "name_es": "Filo del invierno",
+  "name_pt": "Mordida do Inverno",
+  "name_fr": "Morsure de l'hiver",
+  "name_de": "Winterbiss",
+  "name_ru": "Укус зимы",
+  "name_ja": "冬の牙",
+  "name_ko": "겨울의 추위",
+  "name_th": "Winter's Bite",
+  "name_zh": "寒冬嚙蝕",
   "hidden_in_stash_tab": false
  },
  {
@@ -6045,6 +6929,19 @@
   "hidden_in_stash_tab": false
  },
  {
+  "name": "Zalatl's Ire",
+  "name_es": "Ira de Zalatl",
+  "name_pt": "Ira de Zalatl",
+  "name_fr": "Courroux de Zalatl",
+  "name_de": "Zalatls Zorn",
+  "name_ru": "Гнев Залатля",
+  "name_ja": "ザラトルの怒り",
+  "name_ko": "잘라틀의 노여움",
+  "name_th": "Zalatl's Ire",
+  "name_zh": "札爾特之怒",
+  "hidden_in_stash_tab": false
+ },
+ {
   "name": "Zerphi's Genesis",
   "name_es": "Génesis de Zerphi",
   "name_pt": "Gênese de Zerphi",
@@ -6067,7 +6964,7 @@
   "name_ja": "ゼルフィのセラーペ",
   "name_ko": "제르피의 모포",
   "name_th": "Zerphi's Serape",
-  "name_zh": "澤菲披肩",
+  "name_zh": "澤佛伊披肩",
   "hidden_in_stash_tab": false
  }
 ]

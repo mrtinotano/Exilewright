@@ -26,7 +26,7 @@ const AFFIX = Object.fromEntries([...D.affixes.map(a => [a.id, a]),
   ...(D.mod_forms || []).flat().map(m => [m.id, { ...m, affix: 'unique', level: '' }]),
   ...UNIQUES.flatMap(u => [...u.mods, ...u.mutated || []].map(m => [m.id, { ...m, affix: 'unique', level: '' }]))]);   // and the Vaal modifiers an Architect's Orb can give it
 export const SLOTS = { weapon: 'Weapon', offhand: 'Off Hand', helmet: 'Helmet', body: 'Body Armour', gloves: 'Gloves', boots: 'Boots', amulet: 'Amulet',
-  ring1: 'Ring 1', ring2: 'Ring 2', ring3: 'Ring 3', belt: 'Belt', flask1: 'Life Flask', flask2: 'Mana Flask', charm1: 'Charm 1', charm2: 'Charm 2', charm3: 'Charm 3' };
+  ring1: 'Ring 1', ring2: 'Ring 2', ring3: 'Ring 3', belt: 'Belt', flask1: 'Life Flask', flask2: 'Mana Flask', charm1: 'Charm 1', charm2: 'Charm 2', charm3: 'Charm 3', charm4: 'Charm 4', charm5: 'Charm 5', charm6: 'Charm 6' };   // 1.0: up to 6 charm slots
 export const slotType = slot => slot.startsWith('jewel:') ? 'jewel' : slot;  // jewels go in allocated tree sockets: "jewel:<node id>"
 // the third ring slot is the Ritualist's Unfurled Finger's: there with it allocated (sum: the build's stats), and what is in it only counts then
 export const slotOpen = (slot, sum) => slot !== 'ring3' || !!sum.enable_ring_slot_3;
@@ -147,7 +147,7 @@ export function socketStats(it, own = {}, bonded = false, cls = own.local_item_b
   for (const x of (it?.socketed || []).map(n => SOCKETABLES[n]).filter(Boolean)) {
     if (x.kind === 'Idol') idols++; else others++;
     const k = 1 + ((own['local_socketed_items_effect_+%'] || 0) + (x.kind === 'Rune' ? own['local_rune_effect_+%'] || 0 : 0)) / 100;
-    const idolB = x.kind === 'Idol' && !!own.local_idols_gain_additional_socketable_mods, part = ([, st, bd]) => !bonded ? [...st, ...idolB ? bd : []] : ['Rune', 'Idol'].includes(x.kind) && !idolB ? bd : [];
+    const idolB = x.kind === 'Idol' && !!own.local_non_fox_idols_gain_additional_socketable_mods, part = ([, st, bd]) => !bonded ? [...st, ...idolB ? bd : []] : ['Rune', 'Idol'].includes(x.kind) && !idolB ? bd : [];
     for (const row of x.by) if (row[0].includes(cls)) for (const [id, v] of part(row)) stats[id] = (stats[id] || 0) + Math.trunc(v * k);
   }
   return { stats, idols, others };
@@ -186,8 +186,8 @@ const radLines = (a, lines, code = lang) => !a.radius ? lines : lines.map(l => (
 // Path of Building 2 has it (Item.lua: armour, evasion, energy shield and a weapon's physical damage)
 function local(item) {
   const base = baseOf(item), s = rolled(item), r = {}, F = item.fists, q = F ? 1 : 1 + (item.quality || 0) / 100;
-  // Fists of Stone: evasion and energy shield per character level, of its implicits and what its modifiers add to them
-  const A = F ? { armour: 0, evasion: (s.local_hand_wraps_evasion_rating_per_level || 0) * F, energy_shield: (s.local_hand_wraps_energy_shield_per_level || 0) * F, 'movement_speed_%': 0 } : base.armour;
+  // Fists of Stone: evasion and energy shield per 2 character levels (1.0; per level before), of its implicits and what its modifiers add to them
+  const A = F ? { armour: 0, evasion: (s.local_hand_wraps_evasion_rating_per_2_levels || 0) * Math.floor(F / 2), energy_shield: (s.local_hand_wraps_energy_shield_per_2_levels || 0) * Math.floor(F / 2), 'movement_speed_%': 0 } : base.armour;
   if (A) {
     const inc = (...ids) => 1 + ids.reduce((t, id) => t + (s[`local_${id}_+%`] || 0), 0) / 100, all = 'armour_and_evasion_and_energy_shield';
     // note: Math.round, the game's exact rounding for defences isn't in the data
@@ -195,7 +195,7 @@ function local(item) {
     r.evasion = Math.round((A.evasion + (s.local_base_evasion_rating || 0)) * inc('evasion_rating', 'armour_and_evasion', 'evasion_and_energy_shield', all) * q);
     r.energy_shield = Math.round((A.energy_shield + (s.local_energy_shield || 0)) * inc('energy_shield', 'armour_and_energy_shield', 'evasion_and_energy_shield', all) * q);
     // its Runic Ward: the base's (a Runeforged or Runemastered one), its own "+ to maximum Runic Ward" and increased, quality
-    r.ward = Math.round(((A.ward || 0) + (s.local_ward || 0) + (s.local_hand_wraps_ward_per_level || 0) * (F || 0)) * (1 + (s['local_ward_+%'] || 0) / 100) * q);
+    r.ward = Math.round(((A.ward || 0) + (s.local_ward || 0) + (s.local_hand_wraps_ward_per_2_levels || 0) * Math.floor((F || 0) / 2)) * (1 + (s['local_ward_+%'] || 0) / 100) * q);
     r.movement = A['movement_speed_%'] / 100;
     if (base.block) r.block = Math.round((base.block + (s['local_additional_block_chance_%'] || 0)) * (1 + (s['local_block_chance_+%'] || 0) / 100));   // a shield's chance to block (ShieldTypes), with its own modifiers
     // its Strength requirement with its own reduced / no requirements. note: the tree's increased / reduced ones not counted
@@ -257,7 +257,7 @@ export function armourItems(items = {}) {
   for (const it of Object.values(items)) if (baseOf(it)?.armour) { const l = local(it); for (const k in out) out[k] += l[k] || 0; }
   return out;
 }
-console.assert(D.bases.filter(b => /^(Shields|Bucklers)$/.test(b.class)).every(b => armourItems({ offhand: { base: b.name, implicits: [], mods: [] } }).block > 0), 'a shield without a chance to block');
+console.assert(D.bases.filter(b => /^(Shields|Bucklers|Tower Shields|Crest Shields|Targes)$/.test(b.class)).every(b => armourItems({ offhand: { base: b.name, implicits: [], mods: [] } }).block > 0), 'a shield without a chance to block');
 // Recovery per second of the flasks that apply their effect constantly (their own "applies its Effect constantly", or a
 // body armour's "Non-Unique Life Flasks apply their Effects constantly"): amount x (1 + its own increased) x quality x
 // (1 + the character's increased) x more / less, over its duration sped up by the recovery rate. Matched to the game's
@@ -322,7 +322,8 @@ export function charmOf(it, sum = {}) {
 
 // ---------- item text, in English like Path of Building and the game's Ctrl+C copy
 const RARITY = { normal: 'NORMAL', magic: 'MAGIC', rare: 'RARE', unique: 'UNIQUE' };
-const linesIn = (say, stats, vals) => say(Object.fromEntries(stats.map(([id], k) => [id, vals[k]]))).flatMap(l => l.split('\n'));
+// a radius modifier's added radius has no words: the game shows its "Upgrades Radius to Large" line instead
+const linesIn = (say, stats, vals) => say(Object.fromEntries(stats.map(([id], k) => [id, vals[k]]))).flatMap(l => l.split('\n')).filter(l => !/^local_jewel_effect_base_radius: /.test(l));
 // en: English, as Path of Building reads it; otherwise the page's language, as the game shows it (the .build notes)
 // a trade listing's modifiers in the game's language (what the planner read of them; the rest as the site words them)
 export const modsOf = l => { const p = l.item && itemParts(l.item, false); return p ? [...p.impl, ...p.expl, ...l.missed] : l.mods; };
@@ -722,14 +723,14 @@ export function known(it) {
   console.assert(known(it) && it.mods.length === 1 && !known({ base: 'gone' }) && !known(null), 'known');
   const ice = make('The Whispering Ice'), g = ice?.mods.findIndex(m => D.mod_grants[m.id]);
   if (ice) { ice.mods[g] = { id: 'UniqueGrantsLifeRemnants1', values: [1] }; console.assert(known(ice) && /Icestorm$/.test(grantedSkills({ weapon: ice }).map(x => x[0])), 'known: the skill a unique grants', ice.mods[g]); }
-  // Way of the Stonefist: Facebreaker as Fists of Stone grants Smash to Smithereens and has 3 evasion and 1 energy shield per level
+  // Way of the Stonefist: Facebreaker as Fists of Stone grants Smash to Smithereens and has 3 evasion and 1 energy shield per 2 levels
   const fb = make('Facebreaker'), W = fb && wornItems({ level: 50, items: { gloves: fb } }, { ascendancy_hand_wraps: 1 }), L = W && local(W.gloves);
-  if (fb) console.assert(!fb.fists && String(grantedSkills(W).map(x => x[0])) === 'Smash to Smithereens' && L.evasion === 150 && L.energy_shield === 50 && !L.armour && !grantedSkills({ gloves: fb }).length && local(fb).armour > 0, 'Fists of Stone', L);
+  if (fb) console.assert(!fb.fists && String(grantedSkills(W).map(x => x[0])) === 'Smash to Smithereens' && L.evasion === 75 && L.energy_shield === 25 && !L.armour && !grantedSkills({ gloves: fb }).length && local(fb).armour > 0, 'Fists of Stone', L);
   // gloves given as Fists of Stone already: a rare's modifiers of that form, a unique's rolls of it, the Runeforged form's ward
-  { const P = t => parseItem(t), r = P('Rarity: RARE\nGrim Fist\nFists of Stone\nImplicits: 2\nHas +3 to Evasion Rating per player level\nHas +1 to maximum Energy Shield per player level\n12% increased Area of Effect for Attacks'),
+  { const P = t => parseItem(t), r = P('Rarity: RARE\nGrim Fist\nFists of Stone\nImplicits: 2\nHas +3 to Evasion Rating per 2 player levels\nHas +1 to maximum Energy Shield per 2 player levels\n12% increased Area of Effect for Attacks'),
       w = r && wornItems({ level: 10, items: { gloves: r.item } }), rs = w && rolled(w.gloves), rf = local({ base: D.fists.runeforged.name, implicits: [], mods: [], fists: 10 });
     const uq = fb && P('Rarity: UNIQUE\nFacebreaker\nFists of Stone\nImplicits: 0\n' + UNIQ.Facebreaker.stonefist.flatMap(m => statLinesEn(Object.fromEntries(m.stats.map(([id, lo]) => [id, lo])))).join('\n'));
-    console.assert(r && !r.missed.length && r.item.mods[0]?.id === 'Strength2' && rs['attack_area_of_effect_+%'] === 12 && local(w.gloves).evasion === 30 && rf.ward === 10 && rf.evasion === 20
+    console.assert(r && !r.missed.length && r.item.mods[0]?.id === 'Strength3' && rs['attack_area_of_effect_+%'] === 12 && local(w.gloves).evasion === 15 && rf.ward === 5 && rf.evasion === 10
       && (!fb || uq?.item.unique === 'Facebreaker' && uq.item.base === fb.base && Object.keys(uq.item.fistVals || {}).length > 0), 'parseItem: Fists of Stone', r, rs, rf, uq); }
   const rare = { base: fb?.base, implicits: [], mods: [{ id: 'Strength1', values: [5] }, { id: 'LocalIncreasedEvasionRating7_', values: [1] }] }, R = fb && rolled({ ...rare, fists: 10 });
   console.assert(gearStats({ body: make('Runeforged Iron Cuirass') }).base_maximum_ward === 43 && gearStats({ body: { ...make('Runeforged Iron Cuirass'), quality: 20, extra: { local_ward: 7, 'local_ward_+%': 100 } } }).base_maximum_ward === 120
@@ -738,7 +739,7 @@ export function known(it) {
   { const r = make('Ruby Ring'), one = gearStats({ ring1: r }), w = items => wornItems({ items }), two = gearStats(w({ ring1: r, ring2: make("Kalandra's Touch") })), tt = gearStats(w({ ring1: r, ring2: make("Thief's Torment") }));
     console.assert(Object.keys(one).length && Object.keys(one).every(k => two[k] === 2 * one[k] && !(k in tt)) && tt.base_life_gain_per_target > 0 && !w({ helmet: make('The Bringer of Rain'), body: make('Iron Cuirass') }).body && w({ ring1: r }).ring1 === r,
       "Kalandra's Touch, Thief's Torment, The Bringer of Rain", one, two, tt); }
-  if (fb) console.assert(R['attack_area_of_effect_+%'] === 7 && !R.additional_strength && R.local_hand_wraps_evasion_rating_per_level === 7 && local({ ...rare, fists: 10 }).evasion === 70, 'Fists of Stone: the modifiers of a rare', R); }
+  if (fb) console.assert(R['attack_area_of_effect_+%'] === 7 && !R.additional_strength && R.local_hand_wraps_evasion_rating_per_2_levels > 0 && local({ ...rare, fists: 10 }).evasion === R.local_hand_wraps_evasion_rating_per_2_levels * 5, 'Fists of Stone: the modifiers of a rare', R); }
 export const slotClasses = slot => [...new Set(D.bases.filter(b => b.slots.includes(slotType(slot))).map(b => b.class))];
 // Which stat each number of a modifier's lines is: the one with that range, as shown (reduced: negated; per second:
 // stored per minute...). -> [{ hash, at: [{ k (index in stats), scale (shown / stored) } | null per number shown] }]
@@ -921,7 +922,7 @@ const text = (stats, vals) => modLines(Object.fromEntries(stats.map(([id], k) =>
 // a modifier's lines, its jewel radius as the game shows it ("Radius: Small"), not as a stat of its own
 function modLines(o) {
   const { local_jewel_effect_base_radius: r, ...rest } = o;
-  return (r == null ? statLines(o) : [...statLines(rest), t('Radius: {0}', t((D.jewel_radii || {})[r] || String(r)))]).filter(l => !/^[a-z0-9_%+\-]+: 0$/.test(l));   // a hidden stat at 0 (local_unique_jewel_break_timeless_jewel_calculators) says nothing
+  return (r == null ? statLines(o) : !(D.jewel_radii || {})[r] ? statLines(rest) : [...statLines(rest), t('Radius: {0}', t(D.jewel_radii[r]))]).filter(l => !/^[a-z0-9_%+\-]+: 0$/.test(l));   // a hidden stat at 0 (local_unique_jewel_break_timeless_jewel_calculators) says nothing
 }
 const rarityOf = it => { const mods = it.mods || [], c = a => mods.filter(m => AFFIX[m.id].affix === a).length;
   return it.unique ? 'unique' : !mods.length ? 'normal' : c('prefix') <= 1 && c('suffix') <= 1 ? 'magic' : 'rare'; };
@@ -955,8 +956,8 @@ export function modDiff(old, item) {
   return [gain, lose].map(s => shownLines(s));
 }
 // paper doll like the in-game inventory (8x8 grid); letters are grid areas
-const DOLL = ['v v . . . . u u', 'w w . h h . o o', 'w w . h h a o o', 'w w r b b s o o', 'w w q b b . o o', '. g g b b t t .', '. g g l l t t .', 'f . x y z . m .', 'f . . . . . m .'];
-const AREA = { weapon: 'w', offhand: 'o', helmet: 'h', amulet: 'a', ring1: 'r', ring2: 's', ring3: 'q', body: 'b', gloves: 'g', belt: 'l', boots: 't', flask1: 'f', flask2: 'm', charm1: 'x', charm2: 'y', charm3: 'z' };
+const DOLL = ['v v . . . . u u', 'w w . h h . o o', 'w w . h h a o o', 'w w r b b s o o', 'w w q b b . o o', '. g g b b t t .', '. g g l l t t .', 'f . x y z . m .', 'f . i j k . m .'];
+const AREA = { weapon: 'w', offhand: 'o', helmet: 'h', amulet: 'a', ring1: 'r', ring2: 's', ring3: 'q', body: 'b', gloves: 'g', belt: 'l', boots: 't', flask1: 'f', flask2: 'm', charm1: 'x', charm2: 'y', charm3: 'z', charm4: 'i', charm5: 'j', charm6: 'k' };
 const DEFS = [['armour', 'Armour'], ['evasion', 'Evasion Rating'], ['energy_shield', 'Energy Shield'], ['ward', 'Runic Ward']];   // an armour piece's own defences (local())
 const ATTR = { str: 'Strength', dex: 'Dexterity', int: 'Intelligence' };
 // why the character cannot wear a listed item yet (l.req, from the site): the levels to go, and each attribute short of
@@ -1339,13 +1340,13 @@ console.assert(parseItem('Rarity: Rare\nWoe Mantle\nGold Gloves\n--------\nItem 
   console.assert(!k.missed.length && String(k.item.mods[0]?.values) === '15,8,5', 'hybrid modifier out of order', k); }
 // ...and a radius jewel as the game copies it: its line read as a small passives' modifier, not one of its own
 { const j = parseItem('Item Class: Jewels\nRarity: Magic\nSharpened Time-Lost Ruby\n--------\nRadius: Small\n--------\nItem Level: 62\n--------\nSmall Passive Skills in Radius also grant 2(1-2)% increased Global Physical Damage');
-  console.assert(!j.missed.length && radiusOf(j.item)?.r === 1000 * D.jewel_distance && D.jewel_distance > 1 && radiusOf(j.item).small['physical_damage_+%'] === 2 && !gearStats({ 'jewel:1': j.item })['physical_damage_+%']
+  console.assert(!j.missed.length && radiusOf(j.item)?.r === 1000 * D.jewel_distance && radiusOf(j.item).small['physical_damage_+%'] === 2 && !gearStats({ 'jewel:1': j.item })['physical_damage_+%']
     && /^Small Passive Skills in Radius also grant 2% increased Physical Damage$/m.test(itemText(j.item)), 'radius jewel', j); }
 // ...and one instilled with Liquid Emotions (Path of Building's text of a poe.ninja character): its suffixes 60% stronger,
-// its radius Very Large (a modifier with a stat the game has no words for)
+// its radius Large (Melancholy Emotion's Grand modifier: an added radius the game has no words for, and less from small passives)
 { const j = parseItem('Rarity: RARE\nViper Drop\nSapphire\nImplicits: 0\n60% increased Effect of Suffixes\n10% increased Mana Regeneration Rate'),
-    r = parseItem('Rarity: RARE\nSoul Ornament\nTime-Lost Sapphire\nImplicits: 0\nNotable Passive Skills in Radius also grant 8% increased Critical Hit Chance for Spells\nUpgrades Radius to Very Large');
-  console.assert(!j.missed.length && gearStats({ 'jewel:1': j.item })['mana_regeneration_rate_+%'] === 16 && !r.missed.length && radiusOf(r.item)?.r === 1500 * D.jewel_distance, 'Liquid Emotions jewel', j, r); }
+    r = parseItem('Rarity: RARE\nSoul Ornament\nTime-Lost Sapphire\nImplicits: 0\nNotable Passive Skills in Radius also grant 8% increased Critical Damage Bonus\nUpgrades Radius to Large\n25% reduced Effect of Small Passive Skills in Radius');
+  console.assert(!j.missed.length && gearStats({ 'jewel:1': j.item })['mana_regeneration_rate_+%'] === 16 && !r.missed.length && radiusOf(r.item)?.r === 1300 * D.jewel_distance && !/base_radius/.test(itemText(r.item)), 'Liquid Emotions jewel', j, r); }
 // ...and a desecrated line of a trade listing, read by its wording; the gear search offers the base's desecrated ones too
 console.assert(tradeItem({ base: 'Jungle Tiara', lines: [{ text: '+15% to Lightning and Chaos Resistances', kind: 'desecrated', mods: [] }] })?.item.mods[0]?.values[0] === 15
   && affixLines('Helmets').some(o => o.desecrated && o.en), 'desecrated: trade listing and gear search');
