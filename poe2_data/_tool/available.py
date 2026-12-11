@@ -100,10 +100,10 @@ lineage_ids = {s['SkillGem'] for s in supports if s['IsLineage']}
 # choices) or one only ever granted (anointments). The tables keep some on no tree: Abyssal Lich's Steward of Kulemak,
 # the Knight's Engagement / Defensive / Mastery Training (the Squire's three Commands)
 graph, roots, pos, centres, orbit, radii = parse_psg(os.path.join(ROOT, 'files', 'metadata', 'passiveskillgraph.psg'))
-_passives = load('PassiveSkills')
-_types = {p['VariantType'] for p in _passives if p['PassiveSkillGraphId'] in graph and p['VariantType'] is not None}
+passives = load('PassiveSkills')
+_types = {p['VariantType'] for p in passives if p['PassiveSkillGraphId'] in graph and p['VariantType'] is not None}
 _variants = {r['Variant'] for r in load('PassiveSkillVariants') if r['Type'] in _types}
-granted_by_passive = {p['GrantedSkill'] for i, p in enumerate(_passives) if p['GrantedSkill'] is not None and (p['PassiveSkillGraphId'] in graph or i in _variants or p['IsAnointmentOnly'])}
+granted_by_passive = {p['GrantedSkill'] for i, p in enumerate(passives) if p['GrantedSkill'] is not None and (p['PassiveSkillGraphId'] in graph or i in _variants or p['IsAnointmentOnly'])}
 granted_by_mod = {x['Skill'] for x in load('ModGrantedSkills')}
 granted_by_unique = {s for x in load('SkillGemsForUniqueStat') for s in x['SkillGems']}
 # a gem a skill makes when it captures a monster (His Grave Command's Soul Crystal, its gem's text): there while that skill is
@@ -283,7 +283,6 @@ save('keywords.json', {k['Id']: {'term': plain(k['Term']), 'def': plain(k['Defin
 
 # --- passive tree (only nodes on the real graph, not from unused ascendancies)
 asc = load('Ascendancy')
-passives = load('PassiveSkills')
 passives_tr = {c: {p['PassiveSkillGraphId']: p for p in rows} for c, rows in load_langs('PassiveSkills').items()}
 by_gid = {p['PassiveSkillGraphId']: p for p in passives}
 nodes = {}
