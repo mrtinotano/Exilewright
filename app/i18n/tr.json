@@ -385,6 +385,7 @@
  "{0} off": "{0} kapalı",
  "{0} on": "{0} açık",
  "{0} pulses: struck by {1}": "{0} titreşir: {1} isabet etti",
+ "{0}: a blade is charged by {1}": "{0}: bir kılıç {1} ile yüklü hâle geldi",
  "{0} repeats {1} times ({2})": "{0} {1} kez tekrarlanır ({2})",
  "{0} spends {1} charges": "{0}, {1} yük harcar",
  "{0} spreads to {1} enemies": "{0}, {1} düşmana yayılır",

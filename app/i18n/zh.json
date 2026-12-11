@@ -385,6 +385,7 @@
  "{0} off": "{0}關閉",
  "{0} on": "{0}開啟",
  "{0} pulses: struck by {1}": "{0}脈衝：被{1}擊中",
+ "{0}: a blade is charged by {1}": "{0}：刀刃被{1}蓄能",
  "{0} repeats {1} times ({2})": "{0}重複 {1} 次（{2}）",
  "{0} spends {1} charges": "{0}消耗{1}球",
  "{0} spreads to {1} enemies": "{0}散播至 {1} 名敵人",

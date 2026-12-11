@@ -3778,8 +3778,8 @@ export function initScene(el, api) {
     const free = d.curse && flagOf(S.name, 'always_chain_from_cursed_enemies');   // Coiling Bolts: through any number of Cursed targets
     if (n <= 0 && !free) return;
     later(.07, () => {
-      // a lightning rod within reach takes the bolt and pulses over its whole area
-      if (S.els.includes('lightning')) for (const o of objs) if (o.rod && !o.dead && !seen.has(o) && o !== S.self && inSight(d.pos, o.pos) && dist(o.pos, d.pos) <= R) { seen.add(o); fx.bolt(to, V(o.pos.x, LRD.top, o.pos.z), S.el, .18); o.pulse(S); break; }
+      // a lightning rod within reach takes the bolt and pulses over its whole area; a Blade of the Blackguard is charged
+      if (S.els.includes('lightning')) for (const o of objs) if ((o.rod || o.bb) && !o.dead && !seen.has(o) && o !== S.self && inSight(d.pos, o.pos) && dist(o.pos, d.pos) <= R) { seen.add(o); fx.bolt(to, V(o.pos.x, LRD.top, o.pos.z), S.el, .18); o.pulse(S); break; }
       const e = near(d.pos, R, e => !seen.has(e));
       if (e) chain(to, e, S.perChain ? { ...S, chained: (S.chained || 0) + 1 } : S, free ? n : n - 1, seen, mult);
     });
@@ -5908,12 +5908,114 @@ export function initScene(el, api) {
   // A Slam reaching the ground: it sets off the Crater fissures it reaches; Brambleslam leaves its brambles in the slam's
   // area (where in it the data does not say), Hazards that arm and deal less if set off early, and Maim; its cooldown
   function slammed(S, c, R) {
-    quake(c, R, S);
+    quake(c, R, S); bbSlam(S, c, R);
     for (const o of objs) if (o.volcano && !o.dead && inSight(c, o.pos) && dist(o.pos, c) <= R + o.r) o.volcano();   // a Volcano slammed sprays again
     const T = !S.src && S.dmg?.trig?.find(T => T.stats?.['triggered_by_briarpatch_support_on_slam_%']), ts = T?.stats; if (!T) return;
     if (!spend(T)) return;
     const X = asTrig(S, T), dur = sh(X).duration || ts.base_skill_effect_duration / 1000; say(X.label, X.el);
     for (let k = 0; k < (T.support.create_X_briar_thorns_on_slam || 1); k++) hazardAt(X, around(c, R), dur, { arm: ts.briarpatches_arming_time_ms / 1000, early: ts['hazard_damage_+%_final_for_first_500_ms_when_not_killed_by_self'], c: 'poison' });
+  }
+  // Blades of the Blackguard (its gem; Master at Arms' Blackguard Training). A Slam you use triggers a blade per its
+  // square metres of the slam's area, up to its most (the passive's stats; 2.5 and 5), each within the gem's cooldown and
+  // stored uses, erupting at a spot in the slam's area 0.05 s after the last (triggered_blade_pillar.geal spawn_delay_ms),
+  // their eruptions apart by a quarter of their width (overlap_percent 25). Each erupts over its radius and stays for its
+  // duration, up to its Limit. A Chaining Lightning beam that reaches one (as a Lightning Rod) charges it for its
+  // secondary duration, and while charged it zaps its number of enemies within its part's radius every its frequency
+  // (Charged Blades: TriggeredBladePillarZapPlayer), its first zap 0.05-0.15 s after it is charged, each beam 0-0.1 s apart
+  // (the geal). note: where in the slam's area the game puts them the data does not say: the first at its centre, the
+  // others anywhere in it; a charged blade's zaps reach enemies only (the geal's zaps at the ground when none are near
+  // and its blade-to-blade beams are left out)
+  // Its look (duelist_plungingblades; plungingBlade_Object_01.ao, impale_AoE.ao, chargedUp_Lightning.epk, chargeup_hit.epk,
+  // elemental_beams beam_LIGHTNING_01.ao). The blade (plungingBlade.fmt: 30 units wide, its tip 162 over the ground, from
+  // 15 to 0 units a side over its last 50; a crossguard 45 wide at the ground; UltraGreatsword's colour, lit 2 / 1.61 /
+  // 1.1) sized 90% with a two-handed weapon, 75% with a one-handed one (two_hand_scale, one_hand_scale), rising out of
+  // the ground in 0.25 s (bladeImpale_01), glowing faintly at rest (bladeGlow_01: 1 / 0.65 / 0.4) and sinking back in
+  // 0.55 s when it ends (bladeRetract_01: 5-7 ground shards for 5-6 s, 5-11 rocks for 4-8 s, 5 puffs of dust for
+  // 1.425-2.175 s). Its eruption (blade_Impale_AoE): a ring for 0.3 s, 7-10 spikes up for 0.075-0.175 s (8 / 4.83 / 2.8),
+  // a wave for 0.425 s, 15-19 ground shards for 5-6 s, 5-11 rocks for 4-8 s and 4 puffs of dust (0.61 grey) for
+  // 1.425-2.175 s; as it appears (blade_Appear_01) 11-32 sparks for 0.075-0.3 s (5 / 3.88 / 2.12), 3-9 rocks, 2-4 puffs of
+  // dust. Struck by lightning (lightning_Hit_01): 3-11 bolts for 0.065-0.4 s (1.5 / 1.92 / 12), 9-21 sparks for 0.75-2 s
+  // and a blue glow on the blade for 0.2-0.275 s (0.22 / 0.3 / 1); charged (lightning_Charge_01) 2-3 bolts for 0.065-0.5 s
+  // (0.25 / 0.43 / 2), a blue glow for 0.125-0.35 s (0.4 / 0.46 / 1) and drops of lightning for 0.1-0.625 s; the blade
+  // heating over 2 s (bladeCharge_01: its glow 1 / 0.78 / 0.49, its cracks 1 / 0.32 / 0.09), then while charged
+  // (bladeChargeLoop_01) 7-9 flares every 0.5 s for 0.125-0.5 s and 5-7 strings of sparks a second for 0.25-1.7 s
+  // (8 / 5.94 / 3.2). Each zap a beam for 0.5 s (beam_LIGHTNING: 0.05 / 0.06 / 0.2) from one of the blade's four beam
+  // origins (50-125 units up) and on the enemy (beamHit_LIGHTNING_01) a flash for 0.15 s (0.25 / 0.33 / 1), an afterglow
+  // for 0.3 s (0.7 / 0.91 / 4), 24-32 sparks for 0.1-0.3 s (0.1 / 0.19 / 1) and a ring of light for 0.35 s (0.61 / 0.65 /
+  // 1). note: the blade's thickness, the ground's cracks under it and the sizes of the effects are the scene's; the
+  // blur and distortion effects (impale_blurUP, its streaks) are left out
+  const BBG = { spawn: .05, overlap: .25, rise: .25, sink: .55, heat: 2, first: [.05, .15], gap: .1, origins: [.5, .75, 1, 1.25], h: 1.62, w: .3, t: .05, guard: .45,
+    lit: 0xffcd8c, rest: 0xffa666, heated: 0xffc77d, crack: 0xff5217, string: 0xffbd66, spike: 0xff9a59, spark: 0xffc66c, bolt: 0x2029ff, up: 0x2037ff, blue: 0x6675ff, hit: 0x384dff,
+    beam: 0x404dff, flash: 0x4054ff, after: 0x2b3aff, bspark: 0x1a30ff, ring: 0x9ca6ff, dust: 0x9c9c9c, rock: 0x3a3229 };
+  let BBM;
+  function bbMesh(k) {
+    BBM ||= (() => {
+      const s = new THREE.Shape(), w = BBG.w / 2, h = BBG.h;
+      s.moveTo(-w, 0); s.lineTo(w, 0); s.lineTo(w, h - .4); s.lineTo(w * .97, h - .3); s.lineTo(w * .87, h - .2); s.lineTo(w * .4, h - .1); s.lineTo(0, h);
+      s.lineTo(-w * .4, h - .1); s.lineTo(-w * .87, h - .2); s.lineTo(-w * .97, h - .3); s.lineTo(-w, h - .4); s.closePath();
+      const tex = fx.T[artTex('bbBlade', 'models/items/weapons/twohandweapons/twohandswords/basetypes/textures/ultragreatsword_blade')];
+      tex.repeat.set(1 / BBG.w, 1 / BBG.h); tex.offset.set(.5, 0);
+      return { blade: new THREE.ExtrudeGeometry(s, { depth: BBG.t, bevelEnabled: false }).translate(0, 0, -BBG.t / 2), guard: new THREE.BoxGeometry(BBG.guard, .1, BBG.t * 2), tex };
+    })();
+    const M = new THREE.MeshStandardMaterial({ map: BBM.tex, emissiveMap: BBM.tex, color: BBG.lit, roughness: .6, metalness: 0, emissive: BBG.rest, emissiveIntensity: .15 }), g = new THREE.Group();
+    g.add(new THREE.Mesh(BBM.blade, M), new THREE.Mesh(BBM.guard, M)); g.scale.setScalar(k); g.userData.M = M; return g;
+  }
+  function bbSlam(S, c, R) {
+    if (S.src || S.bbDone) return; S.bbDone = true;   // once a use (Molten Crash slams twice)
+    const per = S.dmg?.sum?.weaponmaster_trigger_buried_blade_once_every_X_meters_squared_of_slam_area, j = per ? byName('Blades of the Blackguard') : -1, D = j >= 0 && base(j)?.dmg; if (!D) return;
+    const n = Math.min(S.dmg.sum.weaponmaster_skills_can_only_trigger_up_to_X_buried_blades || Infinity, Math.floor(Math.PI * R * R / (per / 100))), gap = 2 * (D.stats?.active_skill_base_area_of_effect_radius || 10) / 10 * BBG.overlap, at = [];
+    for (let k = 0, tries = 0; k < n && tries < 60; tries++) { const q = k ? around(c, R) : { x: c.x, z: c.z }; if (inSight(c, q) && at.every(p => dist(p, q) >= gap)) { at.push(q); k++; } }
+    at.forEach((q, k) => later(k * BBG.spawn, () => { if (spend({ id: 'Blades of the Blackguard', cooldown: D.cooldown, uses: D.uses })) use(j, { at: q, src: 'meta' }); }));
+  }
+  function bbErupt(c, A) {
+    const q = { x: c.x, y: .3, z: c.z };
+    fx.ring(c, .1, A, BBG.spike, .3, { a: .7, k: 2 }); fx.ball(q, A * .7, 'white', .425, .6);
+    for (let i = 0, n = rnd(7, 11) | 0; i < n; i++) { const a = rnd(TAU), r = rnd(A * .6); fx.pillar({ x: c.x + Math.sin(a) * r, z: c.z + Math.cos(a) * r }, .06, rnd(.5, 1.1), BBG.spike, rnd(.075, .175), 3); }
+    fx.emit(rnd(11, 33) | 0, { p: { x: c.x, y: .1, z: c.z }, r: .1, v: 3, up: 3, life: rnd(.075, .3), size: .035, c: BBG.spark, c2: 'white', k: 2.6, g: 6, drag: 1 });
+    fx.shatter(c, { n: rnd(23, 39) | 0, c: BBG.rock, e: 0, life: [4, 8] });
+    fx.emit(rnd(6, 9) | 0, { p: { x: c.x, y: .2, z: c.z }, r: A * .5, v: .5, up: .6, life: rnd(1.425, 2.175), size: .5, grow: 2, c: BBG.dust, smoke: true, a: .35, drag: 1.2 });
+    shake = Math.max(shake, .03);
+  }
+  function bbZap(from, to) {
+    fx.bolt(from, to, BBG.beam, .5, .04, .3); fx.flash(to, BBG.flash, 10, .15, 5); fx.glow(to, .8, BBG.after, .3, 2); fx.ring({ x: to.x, z: to.z }, .1, .6, BBG.ring, .35, { a: .5, y: to.y });
+    fx.emit(rnd(24, 33) | 0, { p: to, r: .1, v: 3, life: rnd(.1, .3), size: .03, c: BBG.bspark, c2: 'white', k: 3, drag: 2 });
+  }
+  function bbBlade(S, c) {
+    const st = S.dmg?.stats || {}, X = partOf(S, 'TriggeredBladePillarZapPlayer'), xs = X?.dmg?.stats || {}, k = player.family() === 'two' ? .9 : .75;
+    limit(o => o.bb && !o.dead, st.base_maximum_number_of_blade_pillars_allowed, S);
+    const g = holder(c), b = bbMesh(k), M = b.userData.M, spin = rnd(TAU), on = h => V(c.x, h * k, c.z);
+    b.rotation.y = spin; b.position.y = -BBG.h * k; g.add(b);
+    const base = fx.decal(c, .45 * k, 'cracks', BBG.rock, { a: .7, dark: true, rot: spin });
+    bbErupt(c, S.A); area(c, S.A, S);
+    const e = thing(g, durOf(S), { r: .3, bb: true, name: S.name, chUntil: -1,
+      tick(dt) {
+        b.position.y = -BBG.h * k * (1 - Math.min(1, e.s / BBG.rise));
+        const ch = time < e.chUntil, heat = ch ? Math.min(1, (time - e.chAt) / BBG.heat) : 0;
+        M.emissive.setHex(ch ? BBG.heated : BBG.rest); M.emissiveIntensity = ch ? .15 + heat * (1.1 + Math.sin(time * 9) * .15) : .15;
+        if (!ch) return;
+        if (Math.random() < dt * 16) fx.glow(on(rnd(.2, BBG.h)), .25, BBG.heated, rnd(.125, .5), 2);
+        if (Math.random() < dt * 6) fx.emit(1, { p: on(rnd(.3, BBG.h)), r: .05, v: .8, up: 1, life: rnd(.25, 1.7), size: .03, c: BBG.string, c2: 'white', k: 2.6, g: 4, drag: 1 });
+        if (Math.random() < dt * 8) fx.glow(on(rnd(.2, 1.2)), .18, BBG.crack, .3, 2.2);
+        if (time >= e.zapAt) { e.zapAt += (xs.blade_pillar_beam_frequency_ms || 800) / 1000; zap(); }
+      },
+      pulse(by) {   // a Chaining Lightning beam reached it
+        if (by.name === S.name || e.dead) return;
+        const was = time < e.chUntil, top = on(1.1);
+        e.chUntil = time + (st.base_secondary_skill_effect_duration || 0) / 1000;
+        for (let i = 0, n = rnd(3, 12) | 0; i < n; i++) later(rnd(0, .15), () => fx.bolt(on(rnd(.3, 1.4)), on(rnd(.3, 1.4)).add(V(rnd(-.4, .4), 0, rnd(-.4, .4))), BBG.bolt, rnd(.065, .4), .02, .35));
+        fx.emit(rnd(9, 22) | 0, { p: top, r: .2, v: 1.5, up: 1.5, life: rnd(.75, 2), size: .03, c: BBG.spark, c2: 'white', k: 2.6, g: 6, drag: 1 }); fx.glow(top, 1, BBG.hit, rnd(.2, .275), 2.4);
+        if (was) return;
+        e.chAt = time; e.zapAt = time + rnd(...BBG.first); say(t('{0}: a blade is charged by {1}', S.label, by.label), 'lightning');
+        for (let i = 0, n = rnd(2, 4) | 0; i < n; i++) fx.bolt(on(rnd(.4, 1.5)), on(rnd(.4, 1.5)), BBG.up, rnd(.065, .5), .02, .4);
+        fx.glow(top, 1.2, BBG.blue, rnd(.125, .35), 2.4); fx.emit(8, { p: top, r: .3, v: .2, up: -1, life: rnd(.1, .625), size: .04, c: BBG.up, c2: 'white', k: 2.6, g: 6, drag: 1 });
+      },
+      off() {
+        base.remove(); const r = holder(c), s = bbMesh(k); s.rotation.y = spin; r.add(s);
+        thing(r, BBG.sink, { tick: (dt, x) => { s.position.y = -BBG.h * k * x.s / BBG.sink; } });
+        fx.shatter(c, { n: rnd(10, 19) | 0, c: BBG.rock, e: 0, life: [4, 8] });
+        fx.emit(5, { p: { x: c.x, y: .2, z: c.z }, r: .3, v: .4, up: .5, life: rnd(1.425, 2.175), size: .4, grow: 2, c: BBG.dust, smoke: true, a: .35, drag: 1.2 });
+      } });
+    const zap = () => { if (X) for (const d of nearest(c, xs.blade_pillar_number_of_beams_to_create || 0, d => dist(d.pos, c) <= X.A)) later(rnd(0, BBG.gap), () => { if (d.dead || e.dead) return; bbZap(on(BBG.origins[rnd(4) | 0]), chest(d)); hit(d, X); }); };
   }
   const tint = (m, c) => m.traverse(x => { if (x.material) x.material.color.copy(fx.color(c, x.isSprite ? 1.5 : 3)); });
   // Frost Darts: a dart that hits a chilled or frozen enemy drops chunks of ice that hit where they land (its mortar part);
@@ -7292,8 +7394,8 @@ export function initScene(el, api) {
         for (const e of nearest(hitD.pos, D.extraTargets || 0, e => !seen.has(e) && inSight(hitD.pos, e.pos) && dist(e.pos, hitD.pos) <= S.A)) {
           seen.add(e); const k = mult(); laArc(by, chest(e)); later(LAR.contact, () => { if (!e.dead) { laHit(chest(e), e, true); hit(e, cur, { mult: k }); } });
         }
-        // and to the Lightning Rods in its area (its burst sooner: Lightning Rod's text). note: on top of its extra targets
-        if (D.extraTargets) for (const o of objs) if (o.rod && !o.dead && inSight(hitD.pos, o.pos) && dist(o.pos, hitD.pos) <= S.A) { const q = V(o.pos.x, LRD.top, o.pos.z); laArc(by, q); later(LAR.contact, () => { if (!o.dead) { laHit(q, null, true); o.pulse(cur); } }); }
+        // and to the Lightning Rods in its area (its burst sooner: Lightning Rod's text) and Blades of the Blackguard. note: on top of its extra targets
+        if (D.extraTargets) for (const o of objs) if ((o.rod || o.bb) && !o.dead && inSight(hitD.pos, o.pos) && dist(o.pos, hitD.pos) <= S.A) { const q = V(o.pos.x, LRD.top, o.pos.z); laArc(by, q); later(LAR.contact, () => { if (!o.dead) { laHit(q, null, true); o.pulse(cur); } }); }
       }
       else if (cur.perfect && cur.dmg?.parts?.SnipeExplosionPlayer) snipeBlast(cur, hitD, p, mult());
       else if (SN) { if (hitD) { hit(hitD, cur, how()); snHit(m.position, SN); } }   // Snipe off time: its arrow alone, no explosion
@@ -11301,6 +11403,7 @@ export function initScene(el, api) {
     },
     area(S) {
       if (S.name === 'Smash to Smithereens') { smashLook(S.at, S.A); return area(S.at, S.A, S); }
+      if (S.name === 'Blades of the Blackguard') return bbBlade(S, S.at);
       if (S.name === 'Reap' && !S.src) return rpCast(S);
       if (S.name === 'Lightning Conduit' && !S.src && !S.lc) {
         const U = useTime(S), T = LCD.contact * U, BF = (S.dmg?.stats?.range_backflip_conditional_distance ?? 0) / 10, back = BF && dist(S.at, pp) <= BF ? { x: -S.dx, z: -S.dz } : null;

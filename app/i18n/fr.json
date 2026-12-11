@@ -385,6 +385,7 @@
  "{0} off": "{0} désactivé",
  "{0} on": "{0} activé",
  "{0} pulses: struck by {1}": "{0} pulse : frappé par {1}",
+ "{0}: a blade is charged by {1}": "{0} : une Lame est chargée par {1}",
  "{0} repeats {1} times ({2})": "{0} se répète {1} fois ({2})",
  "{0} spends {1} charges": "{0} dépense {1} charges",
  "{0} spreads to {1} enemies": "{0} se propage à {1} ennemis",
