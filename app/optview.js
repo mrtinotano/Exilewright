@@ -8,7 +8,7 @@ import { OBJECTIVES, score, whyNot, optimizeTree, bestSupports, windowGoals } fr
 import { GEM, colour, supportText, tabName } from './skills.js';
 import { SK } from './skilldata.js';
 import { usedBy, skill, subsOf, dealt, character, requiredLevel, attributes, typeSets, metaAdds, fitsGem, reservation, recovery } from './calc.js';
-import { SLOTS, classOf, slotClasses, slotOpen, flaskOf, flaskLabel, wear, priceLines, affixLines, uniqueLines, modsOf, unmet, radiusOf, newItem, uniqueName, pickSkill, itemImg, JEWEL_UNIQUES, basesFor, rollable, statsOf, isShield, offhandFits } from './items.js';
+import { SLOTS, classOf, slotClasses, slotOpen, flaskOf, flaskLabel, wear, priceLines, affixLines, uniqueLines, modsOf, unmet, radiusOf, newItem, uniqueName, pickSkill, itemImg, JEWEL_UNIQUES, basesFor, rollable, statsOf, isShield, offhandFits, swapSet } from './items.js';
 import { diff, impactHtml, impactList } from './impact.js';
 import { K as MON_K } from './enemies.js';
 import { stored, put, ask } from './settings.js';
@@ -442,7 +442,8 @@ export function initOpt(el, ctx) {
   //   the gear: per slot the base and then, one at a time, the highest tier of its modifiers (best rolls) that raises
   //   Balanced the most. The toughness weighs every kind of hit (optimize.js toughness), so resistances count up to
   //   their maximum, with the penalty of the level;
-  //   the persistent buffs the Spirit holds that raise Balanced the most, and a movement skill its weapon can use;
+  //   the persistent buffs the Spirit holds that raise Balanced the most, and a movement skill its weapon can use (else one
+  //   used with the second weapon set, holding a weapon for it);
   //   the supports: one at a time, the one that raises the skill's damage the most, within the support capacity.
   // Saved as a new build and opened (ctx.add); the others are not touched
   const LEVEL = 95;   // a character that has done the campaign and maps, not the last levels
@@ -603,9 +604,25 @@ export function initOpt(el, ctx) {
     for (const k of Object.keys(z.items).filter(k => k.startsWith('jewel:'))) { z.items = { ...z.items, [k]: newItem(z.items[k].base) }; await mods(z, k, f, 2); if (me.stop) return null; }
     if (!(dps(z, g) > 0)) return null;
     // a movement skill its weapons can use (one that needs no Spirit first, then the one that deals the most damage)
-    const move = MOVES.filter(x => x.name !== g.name && usable(z, x.name) && reservation(gemOf(x.name), ctx.sumOf(z), z) <= roomOf(z))
+    const moves = !MOVES.some(x => x.name === g.name);   // the skill a movement skill itself: none more
+    const move = moves && MOVES.filter(x => usable(z, x.name) && reservation(gemOf(x.name), ctx.sumOf(z), z) <= roomOf(z))
       .map(x => [reservation(gemOf(x.name), ctx.sumOf(z), z) > 0, -dps(z, gemOf(x.name)), x.name]).sort((p, q) => p[0] - q[0] || p[1] - q[1])[0];
     if (move) z.gems.push(gemOf(move[2]));
+    // none with them: one used with the second weapon set (the game swaps to it for the skill), that set holding the highest
+    // weapon of the skill's kind the character can wear (and its shield); the same order, worked out with that set in hand
+    else if (moves) {
+      const A2 = attributes(ctx.sumOf(z), z.asc), two = [];
+      for (const x of MOVES) {
+        const ar = armsFor(x.name), wb = ar && ar.weapons.filter(q => canWear(q, A2)).sort((p, q) => q.level - p.level)[0];
+        if (!wb) continue;
+        const it = newItem(wb.name), off = ar.shields && offsFor(it, ar.shields, A2)[0], arm = { weapon: it, ...off && { offhand: newItem(off.name) } };
+        if (ar.shields && !off) continue;
+        const hm = { ...gemOf(x.name), wset: 2 }, ym = { ...z, items: { ...z.items }, swap: arm }; swapSet(ym, 2);
+        const res = reservation(hm, ctx.sumOf(ym), ym); if (res <= roomOf(z)) two.push([res > 0, -dps(ym, hm), hm, arm]);
+      }
+      const best = two.sort((p, q) => p[0] - q[0] || p[1] - q[1])[0];
+      if (best) { z.swap = best[3]; z.gems.push(best[2]); }
+    }
     // the persistent buffs the Spirit holds: one at a time, the one that raises Balanced the most; then, for what the
     // calculation cannot weigh, the one that shares the most with the skill (synergy), if it does not lower Balanced
     for (const by of ['value', 'synergy']) for (;;) {
@@ -650,7 +667,7 @@ export function initOpt(el, ctx) {
     render();
   }
   const surpriseCard = () => `<section><h3>${t('Surprise me!')}</h3>
-    <p class="note">${t('Builds a whole new character around one skill with the planner\'s own calculations. Only the skill is picked at random: a skill gem you can cut that deals damage. Everything else is chosen because it works with it: the kind of weapon it deals the most damage with; the class whose start on the tree is among the attributes of the skill and its weapon, and of its ascendancies the one whose notables raise the skill\'s damage and the character\'s toughness the most; the passive tree that raises both the most (as Find the best path) with every point of level {0}; in every slot the base and the modifiers (highest tiers, best rolls) that raise them the most, weighing every kind of hit, so resistances count up to their maximum, as maps and bosses need; rare jewels in the tree\'s jewel sockets, their modifiers chosen the same way (the tree search counts each socket with its jewel); the persistent buffs your Spirit holds that help it most, a movement skill its weapon can use, and the supports that raise its damage the most within the support capacity. The skill\'s damage only counts as far as its mana lasts, so the tree, the gear and the supports make up for its cost; a build whose mana regeneration and leech still do not cover the cost is not kept. It is saved as a new build and opened: your other builds do not change.', LEVEL)}</p>
+    <p class="note">${t('Builds a whole new character around one skill with the planner\'s own calculations. Only the skill is picked at random: a skill gem you can cut that deals damage. Everything else is chosen because it works with it: the kind of weapon it deals the most damage with; the class whose start on the tree is among the attributes of the skill and its weapon, and of its ascendancies the one whose notables raise the skill\'s damage and the character\'s toughness the most; the passive tree that raises both the most with every point of level {0} (the search of Find the best path, each step walking to the 80 passives that give the most per point); in every slot the base and the modifiers (highest tiers, best rolls) that raise them the most, weighing every kind of hit, so resistances count up to their maximum, as maps and bosses need; rare jewels in the tree\'s jewel sockets, their modifiers chosen the same way (the tree search counts each socket with its jewel); the persistent buffs your Spirit holds that help it most, a movement skill its weapon can use (or, if none, one used with the second weapon set, which holds a weapon for it), and the supports that raise its damage the most within the support capacity. The skill\'s damage only counts as far as its mana lasts, so the tree, the gear and the supports make up for its cost; a build whose mana regeneration and leech still do not cover the cost is not kept. It is saved as a new build and opened: your other builds do not change.', LEVEL)}</p>
     <div class="optrow"><button class="optgo" data-do="surprise">${t('Surprise me!')}</button></div>
     ${msg.surprise ? `<p class="optmsg">${esc(msg.surprise)}</p>` : ''}</section>`;
 
