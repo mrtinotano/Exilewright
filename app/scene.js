@@ -7967,32 +7967,36 @@ export function initScene(el, api) {
   // damage calc.js gives them as its own (squireFor), holding the weapon and off hand you gave it (b.squire). Its Warcries
   // Empower its own attacks, not yours, as use() does yours (spendEmp): Infernal Cry's fire (its melee attacks), Arctic
   // Howl's cold, Ferocious Roar's Armour Break. note: its figure is the mannequin; the order of its skills is the scene's
-  // ponytail: Seismic Cry's aftershocks and Fortifying Cry's wave are not taken by its attacks, and a Warcry it uses still
-  // gives you its Rage, charges, Guard and Ancestral Cry's Kaom; per-actor state if it matters
+  // Its Warcries are its own (K.warcry, S.sq): their Rage and Guard its (its Rage a character's, as a Reaver's: 1% more
+  // attack damage each), their Empowerments its attacks' (Seismic Cry's aftershocks from where it lands, Fortifying Cry's
+  // wave where it strikes). ponytail: its charges and Ancestral Cry's Kaom are not kept: none for it, none for you
   function sqOpts(S) {
     const js = api.build().gems.map((_, j) => j).filter(j => api.usedBy(j)?.name === 'Summon Squire'), ready = {};
     let G, n = 0, last, emp = [];
-    const cryOn = X => { const o = {}; if (!X.P.attack || NOHIT.has(X.kind) || !X.dmg || flagOf(X.name, 'cannot_be_empowered_by_warcries')) return o;
+    const cryOn = (X, at) => { const o = {}; if (!X.P.attack || NOHIT.has(X.kind) || !X.dmg || flagOf(X.name, 'cannot_be_empowered_by_warcries')) return o;
       for (const E of [...emp]) {
         const D = o.dmg || X.dmg, h = D.hits.cold || [0, 0];
         if (E.type === 'fire' && X.P.melee) Object.assign(o, gainAs({ ...X, ...o }, 'fire', E.pct));
         else if (E.type === 'cold') Object.assign(o, { dmg: { ...D, hits: { ...D.hits, cold: [h[0] + E.add[0], h[1] + E.add[1]] } }, els: [...new Set([...o.els || X.els, 'cold'])], howlFreeze: E.freeze, ...X.P.slams && { chillFor: E.chill } });
         else if (E.type === 'break') o.breakAdd = E.n;
+        else if (E.type === 'echo' && X.P.slams) Object.assign(o, { echo: E.label, echoN: E.slam, echoX: E.slamX });
+        else if (E.type === 'wave' && X.P.shield) later(.15, () => { fcWave(at, E.X.A); area(at, E.X.A, E.X); });
         else continue;
         if (spendEmp(E)) emp.splice(emp.indexOf(E), 1);
       }
       return o; };
     const look = {
       start(f, p) { f.group.traverse(m => { if (m.isMesh) m.visible = false; }); f.eyes.visible = false; G = makeHumanoid(fx); G.setLook(api.look?.(true)); f.group.add(G.group); last = { x: p.x, z: p.z }; },
-      tick(dt, e) { const moving = dist(e.pos, last) > 1e-3; last = { x: e.pos.x, z: e.pos.z }; G.update(dt, { moving, speed: 4 }); },
+      tick(dt, e) { const R = S.dmg?.squireRage; e.rageMax = R?.max; if (e.rage > 0 && R && time - (e.ragedAt ?? -9) > R.delay) e.rage = Math.max(0, e.rage - R.loss * dt);
+        const moving = dist(e.pos, last) > 1e-3; last = { x: e.pos.x, z: e.pos.z }; G.update(dt, { moving, speed: 4 }); },
       end() { G.dispose(); } };
     const bomb = (e, d) => {
-      const k = js.map((_, i) => (n + i) % js.length).find(i => time >= (ready[i] ?? 0)), X = k != null && mk(js[k]);
+      const k = js.map((_, i) => (n + i) % js.length).find(i => time >= (ready[i] ?? 0) && !base(js[i])?.dmg?.noUse), X = k != null && mk(js[k]);   // not one its gear cannot use (Shield Charge without a shield)
       if (!X?.dmg) return; n = k + 1;
       if (X.dmg.cooldown) ready[k] = time + X.dmg.cooldown / 1000;
       G.act(clipOf(X.P, X.kind, G.family()), .5);
       const yours = empower; empower = emp;
-      try { asImage(e.pos, () => use(js[k], { at: { x: d.pos.x, z: d.pos.z }, src: 'minionHit', here: true, ...cryOn(X) })); } finally { emp = empower; empower = yours; }
+      try { asImage(e.pos, () => use(js[k], { at: { x: d.pos.x, z: d.pos.z }, src: 'minionHit', here: true, sq: e, more: X.P.attack ? 1 + (e.rage || 0) / 100 : 1, ...cryOn(X, { x: d.pos.x, z: d.pos.z }) })); } finally { emp = empower; empower = yours; }
       return X.dmg.useTime || (X.dmg.speed ? 1 / X.dmg.speed : 1);   // its time to use it (a Warcry's speed is its cooldown's)
     };
     return { look, bomb, taken: S.dmg?.squireTaken };   // its share of the damage (calc.js squireLife)
@@ -9866,11 +9870,14 @@ export function initScene(el, api) {
       fx.ring(f, .05, .35, SHC.wave, rnd(.36, .64), { a: .5, y: .03 }); fx.glow({ x: f.x, y: .05, z: f.z }, .3, SHC.glow, .18, 1.6);
       fx.emit(1, { p: { x: f.x, y: .1, z: f.z }, r: .1, v: .1, up: .2, life: rnd(2.5, 3.5), size: .35, grow: 1.8, c: SHC.smoke, smoke: true, a: .2, drag: 1 }); }
   }
-  function shcCrash(C, d) {
-    const S = C.S, st = S.dmg.stats, at = { x: pp.x, z: pp.z }, far = st['base_additional_damage_from_distance_+%_final'] || 0;
-    const k = Math.min(1, C.run / (sh(S).travel ?? SIM.travelRange)), Y = { ...S, mult: S.mult * (1 + far * k / 100) }, X = partOf(S, 'ShieldChargeFinalConePlayer');
+  function shcCrash(C, d) { me.shch = null; me.raised = { ...me.raised, until: time }; shcHit(C.S, C.run, { x: pp.x, z: pp.z }, d); }
+  // the Squire's (S.sq): it uses it once in reach of its target, so it crashes where it stands. ponytail: no run (its
+  // channel, its distance's more damage) for a minion
+  function sqCharge(S) { const d = dummies.filter(x => !x.dead).sort((a, b) => dist(a.pos, S.at) - dist(b.pos, S.at))[0]; if (d) shcHit(S, 0, { x: pp.x, z: pp.z }, d); }
+  function shcHit(S, run, at, d) {
+    const st = S.dmg.stats, far = st['base_additional_damage_from_distance_+%_final'] || 0;
+    const k = Math.min(1, run / (sh(S).travel ?? SIM.travelRange)), Y = { ...S, mult: S.mult * (1 + far * k / 100) }, X = partOf(S, 'ShieldChargeFinalConePlayer');
     const FS = k >= 1 && st['shield_charge_hit_damage_stun_multiplier_when_fully_charged_+%_final'], so = FS ? { stunX: 1 + FS / 100 } : {};
-    me.shch = null; me.raised = { ...me.raised, until: time };
     shcImpact(at, d, S.A);
     area(at, S.A, Y, so); if (X && !d.dead) hit(d, { ...X, mult: Y.mult }, so);
   }
@@ -10728,16 +10735,16 @@ export function initScene(el, api) {
       markOn(d, S); say(t('{0} marks the target', S.label), 'mark');
     },
     warcry(S) {
-      const CY = sheet().cry || {}; if (CY.noIgnite) { me.st.ignite = 0; delete me.burn.ignite; }   // the tree's: a warcry removes your Ignite
-      const CH = !S.echoK && sheet().cryHeal; if (CH) { me.life = Math.min(me.maxL, me.life + me.maxL * CH / 100); me.mana = Math.min(me.maxM, me.mana + me.maxM * CH / 100); }   // Urgent Call
+      const SQ = S.sq, CY = SQ ? {} : sheet().cry || {}; if (CY.noIgnite) { me.st.ignite = 0; delete me.burn.ignite; }   // the tree's: a warcry removes your Ignite (SQ: the Squire's, your tree's Warcry passives not its)
+      const CH = !S.echoK && !SQ && sheet().cryHeal; if (CH) { me.life = Math.min(me.maxL, me.life + me.maxL * CH / 100); me.mana = Math.min(me.maxM, me.mana + me.maxM * CH / 100); }   // Urgent Call
       if (S.name === 'Lunar Blessing') return lunar(S);
       // Echoing Cry: it Echoes its times after its delay, its area larger each time (its description: "grows larger")
       const ES = !S.echoK && S.dmg?.sum || {}, EN = ES.base_warcry_echo_X_times;
-      for (let k = 1; k <= (EN || 0); k++) later(k * ES.warcry_echo_delay_ms_from_support / 1000, () => K.warcry({ ...S, echoK: k, from: { x: pp.x, z: pp.z }, A: S.A * Math.sqrt(1 + (ES['warcry_echo_area_of_effect_+%_final_per_repeat'] || 0) * k / 100) }));
+      for (let k = 1; k <= (EN || 0); k++) later(k * ES.warcry_echo_delay_ms_from_support / 1000, () => K.warcry({ ...S, echoK: k, from: SQ ? { x: SQ.pos.x, z: SQ.pos.z } : { x: pp.x, z: pp.z }, A: S.A * Math.sqrt(1 + (ES['warcry_echo_area_of_effect_+%_final_per_repeat'] || 0) * k / 100) }));
       const c = S.from, R = S.A, col = S.P.els.length ? S.el : 'gold';
       // Warcaller's Bellow: the corpses in its area explode for their share of their life as physical damage. note: the
       // explosion's area is not in the data: the scene's
-      const BC = !S.echoK && sheet().bellow.corpse;
+      const BC = !S.echoK && !SQ && sheet().bellow.corpse;
       if (BC) for (const d of corpses(c, R)) { const p = { x: d.pos.x, z: d.pos.z }, x = d.max * BC / 100; eat(d, 'blood'); boom(p, SIM.area, { ...S, dmg: { ...S.dmg, hits: { physical: [x, x] }, trig: [] }, els: ['physical'], el: 'physical', mult: 1, src: 'trigger' }); }
       if (S.name === 'Arctic Howl') howlLook(c, R);
       else if (S.name === 'Ferocious Roar') roarLook(c, R);
@@ -10768,9 +10775,10 @@ export function initScene(el, api) {
       // Ground for its secondary duration
       // note: that added damage as the gem gives it, without your modifiers
       const wc = ws.wolf_warcry_empowered_attack_cold_damage_min_per_5_power_up_to_cap, k5 = wc && Math.floor(mp / 5), IC = ws['infernal_cry_exerted_attack_all_damage_%_to_gain_as_fire_%'];
-      gainRage(Math.floor(pw / 5) * S.dmg?.sum?.warcry_grant_X_rage_per_5_power);   // Raging Cry: its Rage per 5 Power of the enemies in its area
+      const rage = n => { if (!SQ) return gainRage(n); const M = SQ.rageMax; if (n > 0 && M) { SQ.rage = Math.min(M, (SQ.rage || 0) + n); SQ.ragedAt = time; } };
+      rage(Math.floor(pw / 5) * S.dmg?.sum?.warcry_grant_X_rage_per_5_power);   // Raging Cry: its Rage per 5 Power of the enemies in its area
       // Ferocious Roar: its Rage per Power of the enemies in its area (centirage); its Empowered attacks Break its Armour
-      const FR = ws.warcry_grant_break_X_armour_on_hit; gainRage(pw * (ws.bear_warcry_gain_X_centirage_per_enemy_power || 0) / 100);
+      const FR = ws.warcry_grant_break_X_armour_on_hit; rage(pw * (ws.bear_warcry_gain_X_centirage_per_enemy_power || 0) / 100);
       if (FR && uses) { empower = empower.filter(e => e.type !== 'break'); empower.push({ type: 'break', label: S.label, name: S.name, uses, s: 12, n: FR }); say(`${S.label} ×${uses}`, 'dust'); }
       else if (wc && uses) { empower = empower.filter(e => e.type !== 'cold'); empower.push({ type: 'cold', label: S.label, name: S.name, uses, keep: ws._mods?.['chance_for_exerted_attacks_to_not_reduce_count_%'], freeze: ws['wolf_warcry_buff_freeze_buildup_+%'] ?? ws._mods?.['wolf_warcry_buff_freeze_buildup_+%'] ?? 0, s: 12, add: [wc * k5, ws.wolf_warcry_empowered_attack_cold_damage_max_per_5_power_up_to_cap * k5], chill: (ws.base_secondary_skill_effect_duration || 0) / 1000 }); say(t('{0} gains {1} from {2}', t('Attack'), t('Cold'), S.label) + ` ×${uses}`, 'cold'); }
       // Infernal Cry: its Empowered melee attacks gain its share of all their damage as fire
@@ -10780,15 +10788,16 @@ export function initScene(el, api) {
       // per its Power, up to its cap) trigger its Shield Wave where they land
       if (FG) {
         const g = FG * Math.floor(Math.min(pw, ws.shielding_cry_grant_X_guard_per_5_mp_mp_cap) / 5) * (1 + (ws['fortifying_cry_guard_gained_+%_final'] || 0) / 100), n = Math.floor(Math.min(pw, ws.shielding_cry_an_additional_empowered_attack_per_X_mp_mp_cap) / ws.shielding_cry_an_additional_empowered_attack_per_X_mp);
-        guardFor(g, durOf(S)); if (g > 0) fcShell(durOf(S));
+        if (SQ) { const G = Math.min(g, 2 * (SQ.segs?.[0]?.max || 0)); if (G > 0 && !(time < SQ.guard?.until && SQ.guard.n >= G)) SQ.guard = { n: G, until: time + durOf(S) }; }   // the higher one stays
+        else { guardFor(g, durOf(S)); if (g > 0) fcShell(durOf(S)); }
         if (n) { empower = empower.filter(e => e.type !== 'wave'); empower.push({ type: 'wave', label: S.label, name: S.name, uses: n, s: durOf(S), X: { ...partOf(S, 'FortifyingCryShockwavePlayer'), mult: S.mult } }); }
       }
-      if (S.P.gain && list.length) chargeBy(S.P.gain, S);
+      if (S.P.gain && list.length && !SQ) chargeBy(S.P.gain, S);
       // Ancestral Cry: you embody Kaom for its duration (its more per endurance charge, which it removes): Volcanic Steps
       // every so far you travel (its shockwave), your melee Strikes and Slams Ancestrally Boosted, a Strike triggering
       // Volcanic Eruption (its projectile part)
       const st = S.dmg?.stats || {}, every = st.ancestral_cry_triggers_shockwave_every_X_units_travelled;
-      if (every) {
+      if (every && !SQ) {
         const n = charges.endurance; charges.endurance = 0; chargesSpent(n, 'endurance');
         me.kaom = { S, walked: 0, every: every / 10, more: st.ancestral_cry_empowered_attacks_strike_X_additional_enemies || 0, X: partOf(S, 'AncestralCryProjectilePlayer'),
           until: time + durOf(S) * (1 + (st['ancestral_cry_duration_+%_final_per_removable_endurance_charge'] || 0) * n / 100) };
@@ -10949,7 +10958,7 @@ export function initScene(el, api) {
     travel(S) {
       if (S.name === 'Rampage') return rampage(S);
       if (S.name === 'Gathering Storm') return gStorm(S);
-      if (S.name === 'Shield Charge') return shcCharge(S);
+      if (S.name === 'Shield Charge') return S.sq ? sqCharge(S) : shcCharge(S);
       if (S.nfAt) return nfFall(S);   // Soaring Midnight: Embrace the Fall (use)
       if (S.name === 'Soaring Midnight') return nfThrow(S);
       if (S.name === 'Molten Crash' && !S.src && me.form !== S.name) mcShift();   // shifting into its monstrosity
@@ -16274,7 +16283,7 @@ export function initScene(el, api) {
     used.push({ name: S.name, elemental: S.elemental, cd: !!S.dmg?.cooldown, spell: !!S.P.spell, attack: !!S.P.attack && S.kind !== 'totem', gren: S.kind === 'grenade', mark: S.kind === 'mark', warcry: S.kind === 'warcry', cmd: isCmd(S), dmg: damaging(S), t: time }); while (used[0]?.t < time - 15) used.shift(); if (S.P.attack && S.P.projectile && S.kind !== 'totem') me.shotAt = time;   // the last 15 s (Varashta's Blessing; Uhtred's Constellation: 8 s); placing a totem is not attacking
     // Dusk Vigil: casting a spell yourself triggers Ember Fusillade (the build's gem, as Earthbound's Spark: its own numbers are not in the data)
     if (S.P.spell && !auto && sheet().duskVigil && S.name !== 'Ember Fusillade') { const j = byName('Ember Fusillade'); if (j >= 0) later(.05, () => use(j, { src: 'meta' })); }
-    if (S.echo) for (let k = 1; k <= S.echoN; k++) later(.42 * k, () => { say(t('Aftershock of {0} ({1})', S.label, S.echo), 'gold'); shake = Math.max(shake, .25); run({ ...S, mult: S.mult * S.echoX, echo: null, spent: 0 }); });
+    if (S.echo) for (let k = 1; k <= S.echoN; k++) later(.42 * k, () => { say(t('Aftershock of {0} ({1})', S.label, S.echo), 'gold'); shake = Math.max(shake, .25); const go = () => run({ ...S, mult: S.mult * S.echoX, echo: null, spent: 0 }); S.sq ? asImage(S.at, go) : go(); });   // the Squire's: where it landed
     // Triskelion Cascade: the empowered spell cascades from you to its areas along three arms, its number on each, each
     // area touching the one before it (twice its radius on from it) and turned clockwise from it (a Triskelion's curl);
     // each spot marked by a swirl, then the spell there, a step at a time. The whole pattern is turned at random. note:

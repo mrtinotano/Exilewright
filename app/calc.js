@@ -1379,6 +1379,7 @@ function squireLife(b, g, sum, finals) {
   const T = (v(companion(sum), 'minion_maximum_life_+%') + v(SQ.sum, 'maximum_life_+%')) * (st['combined_life_+%_instead_applies_%_to_monster_difficulty_tankiness_+%'] ?? 0) / 100;
   return { minionLife: Math.round((Math.floor(monster(SQ.b.level, 'AllyLife') * m.life) + v(SQ.sum, 'base_maximum_life')) * moreLife(ms)),
     squireTaken: (T >= 0 ? 1 / (1 + T / 100) : 1 - T / 100) * (1 + (st['active_skill_minion_damage_taken_+%_final'] || 0) / 100),
+    squireRage: { max: (CHAR.base_maximum_rage || 0) + v(SQ.sum, 'maximum_rage'), loss: (CHAR.rage_loss_per_minute || 0) / 60, delay: (CHAR.rage_loss_delay_ms || 0) / 1000 },   // its Rage as a character's (a Reaver's)
     minionRes: minionRes([...Array(3).fill(+(SK.skills[g.name]?.flags || []).map(f => f.match(/^minion_elemental_resistance_(\d+)%$/)?.[1]).find(Boolean) || 0), 0], SQ.sum) };
 }
 export function skill(g, b, treeGear) {
