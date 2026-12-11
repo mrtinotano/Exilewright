@@ -15823,8 +15823,8 @@ export function initScene(el, api) {
     const st = S.dmg?.stats || {}, c = { ...(S.at || cursor) }, R0 = SK.skills[S.name]?.constant?.active_skill_base_area_of_effect_radius || 40;
     const RB = S.A * (SK.skills[S.name]?.hit?.radius || 10) / R0, r = S.A * (st.active_skill_base_secondary_area_of_effect_radius || 0) / R0;   // its Ice Burst's and its own size, grown as its radius is
     const three = sheet().mwt3, life = Math.round(st.tempest_of_the_mutewind_base_durability * (three ? .6 : 1)), X = partOf(S, 'MutewindTempestImpactExplosionPlayer');
-    const W = weaponStats(api.build().items), wd = ['physical', 'fire', 'cold', 'lightning', 'chaos'].map(k => W?.[k] || [0, 0]), QA = st['tempest_of_the_mutewind_projectile_added_cold_damage_%_of_weapon_damage'] || 0;
-    const add = QA ? [0, 1].map(j => wd.reduce((a, h) => a + h[j], 0) * QA / 100) : null;   // its copies' added cold
+    const W = weaponStats(api.build().items), QA = st['tempest_of_the_mutewind_projectile_added_cold_damage_%_of_weapon_damage'] || 0;
+    const add = QA ? ['physical', 'fire', 'cold', 'lightning', 'chaos'].reduce(([a, b], k) => [a + (W?.[k]?.[0] || 0), b + (W?.[k]?.[1] || 0)], [0, 0]).map(x => x * QA / 100) : null;   // its copies' added cold
     later(useTime(S), () => {
       fx.glow({ x: c.x, y: .4, z: c.z }, 2, MWT.ice, .3, 2);
       if (X) area(c, X.A, X);
@@ -15835,12 +15835,12 @@ export function initScene(el, api) {
           touch(X) { if (X.name !== S.name && !X.P?.slams && !X.P?.projectile) T.hitBy(1, false); },   // another hit of yours reaching it (area's touch)
           mwtTouch(C, q, dx, dz, k) {
             if (!three) { const H = add && C.dmg ? { ...C.dmg.hits, cold: [(C.dmg.hits.cold?.[0] || 0) + add[0], (C.dmg.hits.cold?.[1] || 0) + add[1]] } : C.dmg?.hits;
-              shoot({ ...C, copied: true, mult: C.mult * k, ...(H && { dmg: { ...C.dmg, hits: H }, els: [...new Set([...C.els, ...(add ? ['cold'] : [])])] }) }, q, dx, dz, { range: st.tornado_shot_projectile_range / 10, land: e => mwtBurst(S, e, RB) }); }
+              shoot({ ...C, copied: true, mult: C.mult * k, ...(H && { dmg: { ...C.dmg, hits: H }, els: add ? [...new Set([...C.els, 'cold'])] : C.els }) }, q, dx, dz, { range: st.tornado_shot_projectile_range / 10, land: e => mwtBurst(S, e, RB) }); }
             T.hitBy(1, true);
           },
           slam() { later(st.mutewind_slam_trigger_delay_ms / 1000, () => mwtIcySlam(S, T)); T.hitBy(st.tempest_of_the_mutewind_durability_consumed_by_slams, false); },
           tick(dt, e) { if (Math.random() < dt * 12) { const a = rnd(TAU), h = rnd(2), w = r * (.4 + h * .4); fx.emit(1, { p: { x: e.pos.x + Math.cos(a) * w, y: h, z: e.pos.z + Math.sin(a) * w }, dir: V(-Math.sin(a) * 3, .6, Math.cos(a) * 3), life: .45, size: .2, c: MWT.ice, c2: 'white', k: 1.4 }); } },
-          end() { me.mwt = (me.mwt || []).filter(x => x !== T); } });
+          end() { me.mwt = me.mwt.filter(x => x !== T); } });
         me.mwt.push(T);
       }
     });
