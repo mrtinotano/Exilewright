@@ -10496,6 +10496,9 @@
    "duration_ms": null,
    "projectile_collision": null,
    "weapons": null,
+   "flags": [
+    "minion_elemental_resistance_30%"
+   ],
    "meta_support": null,
    "csd": "data/statdescriptions/specific_skill_stat_descriptions/squire_companion.csd"
   },

@@ -1368,6 +1368,8 @@ export function parryWeapon(b) {
 // its gear's added life, with the more life minions get. Increases and reductions to its life apply to its Toughness
 // instead (the gem's combined_life_+%_instead_applies_%_to_monster_difficulty_tankiness_+%; keywords.json Toughness: at
 // +T% it takes 1 / (1 + T%) of the damage, at -T% 1 + T% of it); with the gem's 80% less damage taken, its share: taken.
+// Its resistances (minionRes): the gem's to elemental ones (its flag minion_elemental_resistance_30%), its gear's and
+// those you give minions. note: its armour and evasion are not counted, as no minion's are
 // note: not yet checked against the game's window
 const SQUIRE = 'Metadata/Monsters/Companions/SquirePlayerSummoned';
 const moreLife = ms => Object.entries(ms).filter(([k]) => /^max(imum)?_life_\+%_final/.test(k)).reduce((t, [, x]) => t * (1 + x / 100), 1);   // a minion's more life (its gem's, its supports')
@@ -1376,7 +1378,8 @@ function squireLife(b, g, sum, finals) {
   const st = gemStats(g, sum), ms = minionStats(st, { ...companion(sum), ...finals }, {});
   const T = (v(companion(sum), 'minion_maximum_life_+%') + v(SQ.sum, 'maximum_life_+%')) * (st['combined_life_+%_instead_applies_%_to_monster_difficulty_tankiness_+%'] ?? 0) / 100;
   return { minionLife: Math.round((Math.floor(monster(SQ.b.level, 'AllyLife') * m.life) + v(SQ.sum, 'base_maximum_life')) * moreLife(ms)),
-    squireTaken: (T >= 0 ? 1 / (1 + T / 100) : 1 - T / 100) * (1 + (st['active_skill_minion_damage_taken_+%_final'] || 0) / 100) };
+    squireTaken: (T >= 0 ? 1 / (1 + T / 100) : 1 - T / 100) * (1 + (st['active_skill_minion_damage_taken_+%_final'] || 0) / 100),
+    minionRes: minionRes([...Array(3).fill(+(SK.skills[g.name]?.flags || []).map(f => f.match(/^minion_elemental_resistance_(\d+)%$/)?.[1]).find(Boolean) || 0), 0], SQ.sum) };
 }
 export function skill(g, b, treeGear) {
   if (g.name === 'Parry' && !g.pw) { const PW = parryWeapon(b); if (PW) return skill({ ...g, pw: PW[0] }, { ...b, items: { ...b.items, weapon: PW[1], offhand: undefined } }, treeGear); }
@@ -2386,6 +2389,14 @@ function minionStats(st, sum, ms) {
   for (const src of [sum, st]) for (const [k, x] of Object.entries(src)) { const to = SK.minion_stats?.[k] || MS_ALSO[k] || src === sum && k.startsWith('minion:') && k.slice(7); if (to && typeof x === 'number') ms[to] = (ms[to] || 0) + x; }   // "minion:<stat>": the minion's own (Necromantic Talisman's amulet)
   return ms;
 }
+// a minion's resistances: its monster's own (own: fire, cold, lightning, chaos) and what the build gives minions, up to
+// the monsters' maximum (more with its maximum); its physical damage reduction
+function minionRes(own, ms) {
+  const res = Object.fromEntries(['fire', 'cold', 'lightning', 'chaos'].map((e, i) => [e, Math.min((MON_K.monster_max_resistance ?? 75) + (e === 'chaos' ? 0 : v(ms, `base_maximum_${e}_damage_resistance_%`, 'additional_maximum_all_elemental_resistances_%')),
+    (own?.[i] || 0) + v(ms, `base_${e}_damage_resistance_%`) + (e === 'chaos' ? 0 : v(ms, 'base_resist_all_elements_%')))]));
+  res.physical = v(ms, 'base_additional_physical_damage_reduction_%');
+  return res;
+}
 function minionOf(st, sum, fin, id, at = {}, wAdd = null, key0 = null, si = 0) {   // key0, si: that skill of the monster and that part of it (a djinn's), not its first
   const m = enemy(id), level = SK.minion_level?.[st._level - 1];
   const key = m && (key0 || attacksOf(m)[0].key);   // none of its skills deals damage (Skeletal Cleric heals): no hits of its own
@@ -2417,9 +2428,7 @@ function minionOf(st, sum, fin, id, at = {}, wAdd = null, key0 = null, si = 0) {
   const speed = a.attack ? (1 + (inc(ms, 'attack_speed_+%', tags) + both) / 100) * (1 + v(ms, 'attack_speed_+%_final_for_minions') / 100) * (1 + v(st, 'active_skill_minion_attack_speed_+%_final') / 100) : 1 + (inc(ms, 'cast_speed_+%', tags) + both) / 100;
   const period = st.living_lightning_beam_attack_time_ms ? st.living_lightning_beam_attack_time_ms / 1000 : a.period;   // Living Lightning: its beam's attack time
   // its resistances: the monster's own (up to the monsters' maximum, more with its maximum) and what the build gives minions
-  const res = Object.fromEntries(['fire', 'cold', 'lightning', 'chaos'].map((e, i) => [e, Math.min((MON_K.monster_max_resistance ?? 75) + (e === 'chaos' ? 0 : v(ms, `base_maximum_${e}_damage_resistance_%`, 'additional_maximum_all_elemental_resistances_%')),
-    (m.res?.[i] || 0) + v(ms, `base_${e}_damage_resistance_%`) + (e === 'chaos' ? 0 : v(ms, 'base_resist_all_elements_%')))]));
-  res.physical = v(ms, 'base_additional_physical_damage_reduction_%');
+  const res = minionRes(m.res, ms);
   // what keeps it alive, for the scene: life regenerated a minute and damage taken Recouped (both %, with its life
   // recovery rate), its share of life as extra energy shield; its Stun buildup and Armour Break
   const rec = 1 + v(ms, 'life_recovery_rate_+%') / 100;
