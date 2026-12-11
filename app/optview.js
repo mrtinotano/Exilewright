@@ -7,8 +7,8 @@ import { t, esc, tn, fmt } from './i18n.js';
 import { OBJECTIVES, score, whyNot, optimizeTree, bestSupports, windowGoals } from './optimize.js';
 import { GEM, colour, supportText, tabName } from './skills.js';
 import { SK } from './skilldata.js';
-import { usedBy, skill, subsOf, dealt, character, requiredLevel, attributes, typeSets, metaAdds, fitsGem, reservation } from './calc.js';
-import { SLOTS, classOf, slotClasses, slotOpen, flaskOf, flaskLabel, wear, priceLines, affixLines, uniqueLines, modsOf, unmet, radiusOf, newItem, uniqueName, pickSkill, itemImg, JEWEL_UNIQUES, basesFor, rollable, isShield, offhandFits } from './items.js';
+import { usedBy, skill, subsOf, dealt, character, requiredLevel, attributes, typeSets, metaAdds, fitsGem, reservation, recovery } from './calc.js';
+import { SLOTS, classOf, slotClasses, slotOpen, flaskOf, flaskLabel, wear, priceLines, affixLines, uniqueLines, modsOf, unmet, radiusOf, newItem, uniqueName, pickSkill, itemImg, JEWEL_UNIQUES, basesFor, rollable, statsOf, isShield, offhandFits } from './items.js';
 import { diff, impactHtml, impactList } from './impact.js';
 import { stored, put, ask } from './settings.js';
 import { CATEGORY, SEARCH_SLOTS, STATUS, CURRENCY, MONEY, wanted, withIds, findGear, findLike, findBetter, leagues, weighted, siteQuery, listingQuery } from './trade.js';
@@ -475,23 +475,34 @@ export function initOpt(el, ctx) {
   // spells) and the skill is not; else the tags they share (Herald of Ice for a cold attack, Briarpatch for a physical spell)
   const KINDS = ['fire', 'cold', 'lightning', 'chaos', 'physical'];
   const synergy = (x, G) => { const own = new Set(G.tags || []); return !KINDS.some(k => own.has(k) && x.tags.includes(k)) || ['attack', 'spell'].some(k => x.tags.includes(k) && !own.has(k)) ? 0 : x.tags.filter(k => own.has(k)).length; };
+  // the tree's jewel sockets (none an ascendancy's or only ever granted) and the jewel bases a rare can have (no unique-only one, no radius)
+  const SOCKETS = Object.keys(ctx.N).filter(id => ctx.N[id].type === 'jewel' && !ctx.N[id].ascendancy && !ctx.N[id].granted);
+  const JEWELS = basesFor('jewel').filter(x => x.level <= LEVEL && !x.tags.includes('not_for_sale') && !radiusOf(newItem(x.name)));
+  const plusOf = (a, o) => { const s = { ...a }; for (const k in o) s[k] = (s[k] || 0) + o[k]; return s; };
   const gemOf = name => ({ name, level: 20, meta: '', supports: [], sockets: SK.max_support_sockets || 5 });
   const BAL = { key: 'mix', sub: '' };
-  const dps = (z, g) => rate('dps', z, g) || 0, bal = (z, g) => val(BAL, z, ctx.sumOf(z), g) || 0;
+  // the skill's mana: what it spends a second (its cost after supports and gear, by its uses a second; a sustained skill's
+  // is a second already) and what regeneration gives back (calc.js recovery). s, c: its skill() and character() if worked out
+  const manaOf = (z, sum, g, s = skill(g, z, sum), c = character(z, sum)) => ({ spend: (s.cost || 0) * (s.costPerSecond ? 1 : s.speed || 0), regen: recovery(c, sum).manaRegen || 0 });
+  // Balanced (damage x toughness), the damage only as far as the mana lasts: so the tree, the gear and the supports picked
+  // by it make up for a cost the mana does not cover, as the player would have to
+  const balOf = (z, sum, g) => { const box = {}, v = val(BAL, z, sum, g, box) || 0; if (!(v > 0)) return 0;
+    const m = manaOf(z, sum, g, box.s, box.c); return m.spend > 0 ? v * Math.min(1, m.regen / m.spend) : v; };
+  const dps = (z, g) => rate('dps', z, g) || 0, bal = (z, g) => balOf(z, ctx.sumOf(z), g);
   const above = (y, x) => y > x + 1e-9 * Math.max(1, Math.abs(x));
   // the class's own attributes (Characters) against those of the skill gem and its weapon: how close its start is (cosine)
   const closeness = (a, want) => { const K = ['str', 'dex', 'int'], x = K.map(k => a.attrs?.[k] || 0), y = K.map(k => want[k] || 0);
     return K.reduce((s, _, i) => s + x[i] * y[i], 0) / (Math.hypot(...x) || 1) / (Math.hypot(...y) || 1); };
   // the modifiers of the item in `slot`, one at a time: of the 16 best by themselves, the one that raises f the most with
-  // those taken, up to 3 prefixes and 3 suffixes, one of each family (the game's rare)
-  async function mods(z, slot, f) {
+  // those taken, up to `most` prefixes and as many suffixes (a rare: 3, a jewel: 2), one of each family
+  async function mods(z, slot, f, most = 3) {
     const it = z.items[slot], use = list => { z.items = { ...z.items, [slot]: { ...it, mods: list.map(m => ({ id: m.id, values: [...m.values] })) } }; };
     const v0 = f(), alone = [];
     for (const m of rollable(it.base)) { use([m]); const y = f(); if (above(y, v0)) alone.push([y, m]); }
     const L = alone.sort((p, q) => q[0] - p[0]).slice(0, 16).map(x => x[1]), got = [], fam = new Set(), n = { prefix: 0, suffix: 0 };
     for (;;) {
       use(got); let now = f(), top = null;
-      for (const m of L) { if (fam.has(m.family) || n[m.affix] >= 3) continue; use([...got, m]); const y = f(); if (above(y, now)) { now = y; top = m; } }
+      for (const m of L) { if (fam.has(m.family) || n[m.affix] >= most) continue; use([...got, m]); const y = f(); if (above(y, now)) { now = y; top = m; } }
       use(got);
       if (!top) return;
       got.push(top); fam.add(top.family); n[top.affix]++;
@@ -512,16 +523,16 @@ export function initOpt(el, ctx) {
   // (with the types the others add), one of each family, each support in one skill only, within the support capacity
   // (optimize.js bestSupports: the supports one by one, and the capacity the other skills leave)
   async function supportsFor(z, g, me) {
-    const sum = ctx.sumOf(z), r = await bestSupports({ b: z, g, sum, rate: x => rate('dps', z, x, sum), sockets: 1, stop: () => me.stop, tick: breath });
+    const sum = ctx.sumOf(z), r = await bestSupports({ b: z, g, sum, rate: x => balOf(z, sum, x), sockets: 1, stop: () => me.stop, tick: breath });
     if (r.error) return;
     const types = typeSets(g.name, metaAdds(z, g)), names = [], fam = new Set(z.gems.flatMap(o => o === g ? [] : o.supports.flatMap(n => [n, ...GEM[n]?.family || []])));
     const fits = now => now.every(n => fitsGem(GEM[n], types.map(ts => new Set([...ts, ...now.flatMap(m => m === n ? [] : GEM[m].adds || [])]))));
     while (names.length < g.sockets) {
-      let now = rate('dps', z, { ...g, supports: names }, sum) || 0, top = null;
+      let now = balOf(z, sum, { ...g, supports: names }), top = null;
       for (const { name } of r.singles) {
         const s = GEM[name], c = colour(s);
         if (fam.has(name) || s.family.some(f => fam.has(f)) || r.cap && c && r.cap[c] < 1 || !fits([...names, name])) continue;
-        const y = rate('dps', z, { ...g, supports: [...names, name] }, sum) || 0; if (above(y, now)) { now = y; top = name; }
+        const y = balOf(z, sum, { ...g, supports: [...names, name] }); if (above(y, now)) { now = y; top = name; }
       }
       if (!top) break;
       const c = colour(GEM[top]); names.push(top); fam.add(top); GEM[top].family.forEach(f => fam.add(f)); if (r.cap && c) r.cap[c]--;
@@ -552,11 +563,21 @@ export function initOpt(el, ctx) {
       if (me.stop) return null;
     }
     if (!b || !(bv > 0)) return null;
+    // a rare jewel for the skill (of the bases without a radius, the one whose modifiers raise Balanced the most, its
+    // stats added to the class start's) in every jewel socket of the tree, so the tree search weighs each socket with it
+    const s0 = ctx.sumOf(b), J = { v: -Infinity };
+    for (const x of JEWELS) {
+      const y = { items: { j: newItem(x.name) } }, fj = () => balOf(b, plusOf(s0, statsOf(y.items.j)), g);
+      await mods(y, 'j', fj, 2); const v = fj(); if (v > J.v) Object.assign(J, { v, it: y.items.j });
+    }
+    if (J.it) b.items = { ...b.items, ...Object.fromEntries(SOCKETS.map(id => ['jewel:' + id, J.it])) };
     // the passive tree
-    const r = await optimizeTree({ tree: ctx.tree, b, base: ctx.sumOf(b), root: ctx.rootOf(b), f: s => val(BAL, b, s, g), points: POINTS, pref: colour(GEM[g.name]) || 'str', stop: () => me.stop,
+    const r = await optimizeTree({ tree: ctx.tree, b, base: s0, root: ctx.rootOf(b), jewels: ctx.jewels(b), f: s => balOf(b, s, g), points: POINTS, pref: colour(GEM[g.name]) || 'str', stop: () => me.stop,
       tick: p => { veil.say(t('{0} of {1} points placed…', p.spent, POINTS)); return breath(); } });
     if (me.stop) return null;
     const z = withPath(b, r, false); z.level = LEVEL; z.gems = [g];
+    const taken = new Set(ctx.sockets(z));   // the jewels of the sockets the tree did not take go
+    z.items = Object.fromEntries(Object.entries(z.items).filter(([k]) => !k.startsWith('jewel:') || taken.has(k.slice(6))));
     // the gear, for what the tree's attributes can wear
     veil.say(t('Picking the supports and the gear…'));
     const A = attributes(ctx.sumOf(z), z.asc), f = () => bal(z, g), cls = classOf(z.items.weapon);
@@ -565,6 +586,8 @@ export function initOpt(el, ctx) {
     for (const s of ['body', 'helmet', 'gloves', 'boots']) { await dress(z, s, tops(wearable(s, A)), f); if (me.stop) return null; }
     for (const s of ['amulet', 'ring1', 'ring2', 'belt']) { await dress(z, s, wearable(s), f); if (me.stop) return null; }
     for (const s of ['flask1', 'flask2']) { const L = wearable(s), m = Math.max(...L.map(x => x.level)); z.items = { ...z.items, [s]: newItem(L.find(x => x.level === m).name) }; }
+    // each jewel's modifiers again in its own socket, for the build as it is now (what the gear gives already counts less)
+    for (const k of Object.keys(z.items).filter(k => k.startsWith('jewel:'))) { z.items = { ...z.items, [k]: newItem(z.items[k].base) }; await mods(z, k, f, 2); if (me.stop) return null; }
     if (!(dps(z, g) > 0)) return null;
     // a movement skill its weapons can use (one that needs no Spirit first, then the one that deals the most damage)
     const move = MOVES.filter(x => x.name !== g.name && usable(z, x.name) && reservation(gemOf(x.name), ctx.sumOf(z), z) <= roomOf(z))
@@ -588,9 +611,13 @@ export function initOpt(el, ctx) {
     await supportsFor(z, g, me);
     for (const x of z.gems.slice(1)) { x.sockets = 2; }
     if (me.stop) return null;
+    // the mana has to last: one whose regeneration still does not cover the skill's cost is not kept (another skill is tried)
+    const mana = manaOf(z, ctx.sumOf(z), g);
+    if (mana.spend > mana.regen * (1 + 1e-9)) return null;
     const asc = ctx.ascs.find(a => a.name === z.asc);
     z.name = `${tn(GEM[g.name])} · ${tn(asc)}`;
-    z.notes = t('{0} starts on the tree among the attributes {1} and its weapon use; of its ascendancies, {2} is the one whose notables raise its damage and toughness the most.', tn(asc.class_names) || asc.class, tn(GEM[g.name]), tn(asc));
+    z.notes = t('{0} starts on the tree among the attributes {1} and its weapon use; of its ascendancies, {2} is the one whose notables raise its damage and toughness the most.', tn(asc.class_names) || asc.class, tn(GEM[g.name]), tn(asc))
+      + ' ' + t('Mana: {0} spent a second, {1} regenerated.', fmt(mana.spend, 1), fmt(mana.regen, 1));
     return z;
   }
   async function runSurprise() {
@@ -606,7 +633,7 @@ export function initOpt(el, ctx) {
     render();
   }
   const surpriseCard = () => `<section><h3>${t('Surprise me!')}</h3>
-    <p class="note">${t('Builds a whole new character around one skill with the planner\'s own calculations. Only the skill is picked at random: a skill gem you can cut that deals damage. Everything else is chosen because it works with it: the kind of weapon it deals the most damage with; the class whose start on the tree is among the attributes of the skill and its weapon, and of its ascendancies the one whose notables raise the skill\'s damage and the character\'s toughness the most; the passive tree that raises both the most (as Find the best path) with every point of level {0}; in every slot the base and the modifiers (highest tiers, best rolls) that raise them the most, weighing every kind of hit, so resistances count up to their maximum, as maps and bosses need; the persistent buffs your Spirit holds that help it most, a movement skill its weapon can use, and the supports that raise its damage the most within the support capacity. It is saved as a new build and opened: your other builds do not change.', LEVEL)}</p>
+    <p class="note">${t('Builds a whole new character around one skill with the planner\'s own calculations. Only the skill is picked at random: a skill gem you can cut that deals damage. Everything else is chosen because it works with it: the kind of weapon it deals the most damage with; the class whose start on the tree is among the attributes of the skill and its weapon, and of its ascendancies the one whose notables raise the skill\'s damage and the character\'s toughness the most; the passive tree that raises both the most (as Find the best path) with every point of level {0}; in every slot the base and the modifiers (highest tiers, best rolls) that raise them the most, weighing every kind of hit, so resistances count up to their maximum, as maps and bosses need; rare jewels in the tree\'s jewel sockets, their modifiers chosen the same way (the tree search counts each socket with its jewel); the persistent buffs your Spirit holds that help it most, a movement skill its weapon can use, and the supports that raise its damage the most within the support capacity. The skill\'s damage only counts as far as its mana lasts, so the tree, the gear and the supports make up for its cost; a build whose mana regeneration still does not cover the cost is not kept. It is saved as a new build and opened: your other builds do not change.', LEVEL)}</p>
     <div class="optrow"><button class="optgo" data-do="surprise">${t('Surprise me!')}</button></div>
     ${msg.surprise ? `<p class="optmsg">${esc(msg.surprise)}</p>` : ''}</section>`;
 
