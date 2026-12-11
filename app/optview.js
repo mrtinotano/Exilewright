@@ -10,6 +10,7 @@ import { SK } from './skilldata.js';
 import { usedBy, skill, subsOf, dealt, character, requiredLevel, attributes, typeSets, metaAdds, fitsGem, reservation, recovery } from './calc.js';
 import { SLOTS, classOf, slotClasses, slotOpen, flaskOf, flaskLabel, wear, priceLines, affixLines, uniqueLines, modsOf, unmet, radiusOf, newItem, uniqueName, pickSkill, itemImg, JEWEL_UNIQUES, basesFor, rollable, statsOf, isShield, offhandFits } from './items.js';
 import { diff, impactHtml, impactList } from './impact.js';
+import { K as MON_K } from './enemies.js';
 import { stored, put, ask } from './settings.js';
 import { CATEGORY, SEARCH_SLOTS, STATUS, CURRENCY, MONEY, wanted, withIds, findGear, findLike, findBetter, leagues, weighted, siteQuery, listingQuery } from './trade.js';
 
@@ -482,12 +483,19 @@ export function initOpt(el, ctx) {
   const gemOf = name => ({ name, level: 20, meta: '', supports: [], sockets: SK.max_support_sockets || 5 });
   const BAL = { key: 'mix', sub: '' };
   // the skill's mana: what it spends a second (its cost after supports and gear, by its uses a second; a sustained skill's
-  // is a second already) and what regeneration gives back (calc.js recovery). s, c: its skill() and character() if worked out
-  const manaOf = (z, sum, g, s = skill(g, z, sum), c = character(z, sum)) => ({ spend: (s.cost || 0) * (s.costPerSecond ? 1 : s.speed || 0), regen: recovery(c, sum).manaRegen || 0 });
+  // is a second already), what regeneration gives back (calc.js recovery) and what its hits leech, as the simulator's
+  // (scene.js leech: of each hit's damage of the types it leeches and of a spell's whole, its increase, the damage of a hit
+  // counted up to leech_max_damage; none with Lochtonial Caress or Indigon). s, c: its skill() and character() if worked out
+  const manaOf = (z, sum, g, s = skill(g, z, sum), c = character(z, sum)) => {
+    const r = recovery(c, sum), x = s.leech?.mana, mid = e => s.hits?.[e] ? (s.hits[e][0] + s.hits[e][1]) / 2 : 0;
+    const leech = !x || !(s.avg > 0) || !(s.dps > 0) || r.noManaLeech || r.manaRegenOnly ? 0
+      : s.dps * (x.of.reduce((n, e) => n + mid(e), 0) * x.phys + s.avg * x.all) / 100 / s.avg * x.more * Math.min(1, MON_K.leech_max_damage / s.perHit);
+    return { spend: (s.cost || 0) * (s.costPerSecond ? 1 : s.speed || 0), regen: r.manaRegen || 0, leech };
+  };
   // Balanced (damage x toughness), the damage only as far as the mana lasts: so the tree, the gear and the supports picked
   // by it make up for a cost the mana does not cover, as the player would have to
   const balOf = (z, sum, g) => { const box = {}, v = val(BAL, z, sum, g, box) || 0; if (!(v > 0)) return 0;
-    const m = manaOf(z, sum, g, box.s, box.c); return m.spend > 0 ? v * Math.min(1, m.regen / m.spend) : v; };
+    const m = manaOf(z, sum, g, box.s, box.c); return m.spend > 0 ? v * Math.min(1, (m.regen + m.leech) / m.spend) : v; };
   const dps = (z, g) => rate('dps', z, g) || 0, bal = (z, g) => balOf(z, ctx.sumOf(z), g);
   const above = (y, x) => y > x + 1e-9 * Math.max(1, Math.abs(x));
   // the class's own attributes (Characters) against those of the skill gem and its weapon: how close its start is (cosine)
@@ -611,13 +619,14 @@ export function initOpt(el, ctx) {
     await supportsFor(z, g, me);
     for (const x of z.gems.slice(1)) { x.sockets = 2; }
     if (me.stop) return null;
-    // the mana has to last: one whose regeneration still does not cover the skill's cost is not kept (another skill is tried)
+    // the mana has to last: one whose regeneration and leech still do not cover the skill's cost is not kept (another skill is tried)
     const mana = manaOf(z, ctx.sumOf(z), g);
-    if (above(mana.spend, mana.regen)) return null;
+    if (above(mana.spend, mana.regen + mana.leech)) return null;
     const asc = ctx.ascs.find(a => a.name === z.asc);
     z.name = `${tn(GEM[g.name])} · ${tn(asc)}`;
     z.notes = t('{0} starts on the tree among the attributes {1} and its weapon use; of its ascendancies, {2} is the one whose notables raise its damage and toughness the most.', tn(asc.class_names) || asc.class, tn(GEM[g.name]), tn(asc))
-      + ' ' + t('Mana: {0} spent a second, {1} regenerated.', fmt(mana.spend, 1), fmt(mana.regen, 1));
+      + ' ' + (mana.leech > 0 ? t('Mana: {0} spent a second, {1} regenerated, {2} leeched.', fmt(mana.spend, 1), fmt(mana.regen, 1), fmt(mana.leech, 1))
+      : t('Mana: {0} spent a second, {1} regenerated.', fmt(mana.spend, 1), fmt(mana.regen, 1)));
     return z;
   }
   async function runSurprise() {
@@ -633,7 +642,7 @@ export function initOpt(el, ctx) {
     render();
   }
   const surpriseCard = () => `<section><h3>${t('Surprise me!')}</h3>
-    <p class="note">${t('Builds a whole new character around one skill with the planner\'s own calculations. Only the skill is picked at random: a skill gem you can cut that deals damage. Everything else is chosen because it works with it: the kind of weapon it deals the most damage with; the class whose start on the tree is among the attributes of the skill and its weapon, and of its ascendancies the one whose notables raise the skill\'s damage and the character\'s toughness the most; the passive tree that raises both the most (as Find the best path) with every point of level {0}; in every slot the base and the modifiers (highest tiers, best rolls) that raise them the most, weighing every kind of hit, so resistances count up to their maximum, as maps and bosses need; rare jewels in the tree\'s jewel sockets, their modifiers chosen the same way (the tree search counts each socket with its jewel); the persistent buffs your Spirit holds that help it most, a movement skill its weapon can use, and the supports that raise its damage the most within the support capacity. The skill\'s damage only counts as far as its mana lasts, so the tree, the gear and the supports make up for its cost; a build whose mana regeneration still does not cover the cost is not kept. It is saved as a new build and opened: your other builds do not change.', LEVEL)}</p>
+    <p class="note">${t('Builds a whole new character around one skill with the planner\'s own calculations. Only the skill is picked at random: a skill gem you can cut that deals damage. Everything else is chosen because it works with it: the kind of weapon it deals the most damage with; the class whose start on the tree is among the attributes of the skill and its weapon, and of its ascendancies the one whose notables raise the skill\'s damage and the character\'s toughness the most; the passive tree that raises both the most (as Find the best path) with every point of level {0}; in every slot the base and the modifiers (highest tiers, best rolls) that raise them the most, weighing every kind of hit, so resistances count up to their maximum, as maps and bosses need; rare jewels in the tree\'s jewel sockets, their modifiers chosen the same way (the tree search counts each socket with its jewel); the persistent buffs your Spirit holds that help it most, a movement skill its weapon can use, and the supports that raise its damage the most within the support capacity. The skill\'s damage only counts as far as its mana lasts, so the tree, the gear and the supports make up for its cost; a build whose mana regeneration and leech still do not cover the cost is not kept. It is saved as a new build and opened: your other builds do not change.', LEVEL)}</p>
     <div class="optrow"><button class="optgo" data-do="surprise">${t('Surprise me!')}</button></div>
     ${msg.surprise ? `<p class="optmsg">${esc(msg.surprise)}</p>` : ''}</section>`;
 
