@@ -984,8 +984,8 @@ const prop = (k, v) => `<div class="prop">${t(k)}: <span>${v}</span></div>`;
 //   (and map(canvas, socket) / show(socket): where a jewel socket is on the tree)
 // the Knight's Squire's gear (Summon Squire: Inventories MercenaryCompanion*): its weapon a non-Talisman melee martial
 // one (ActiveSkillWeaponRequirement Non-Talisman Melee Weapon), its off hand a shield or such a one-handed weapon
-const SQ_SLOTS = ['weapon', 'offhand', 'helmet', 'body', 'gloves', 'boots'];
-const SQ_HAND = /^(Daggers|Claws|One Hand (Maces|Swords|Axes)|Flails|Spears)$/, SQ_WEAPON = /^(Daggers|Claws|One Hand (Maces|Swords|Axes)|Two Hand (Maces|Swords|Axes)|Quarterstaves|Spears|Flails)$/, SQ_OFF = /^(Daggers|Claws|One Hand (Maces|Swords|Axes)|Flails|Spears|Bucklers|Targes|Crest Shields|Tower Shields)$/;
+export const SQ_SLOTS = ['weapon', 'offhand', 'helmet', 'body', 'gloves', 'boots'];
+const SQ_HAND = 'Daggers|Claws|One Hand (Maces|Swords|Axes)|Flails|Spears', SQ_WEAPON = RegExp(`^(${SQ_HAND}|Two Hand (Maces|Swords|Axes)|Quarterstaves)$`), SQ_OFF = RegExp(`^(${SQ_HAND}|Bucklers|Targes|Crest Shields|Tower Shields)$`);
 export function initItems(el, getReal, changed, jewelSockets, snapOf0, tree, trade) {
   // with the Squire picked, the tab edits its gear (b.squire.items) as if it were the build's own; its gains are those of
   // the build with that gear on the Squire (its skills' damage)

@@ -5,7 +5,7 @@ import { statLines, shownLines, NAMES } from './stats.js';
 import { renderChar, skillTip } from './charpanel.js';
 import { useSumOf, gemName, withConds, skill, withSupports, character, attributes, recovery, snapshot, QUESTS, questPick, questStats, requiredLevel, skillStats, auraStats, linkMetas, usedBy, byHand, reservation, rageOf, ailmentDefence, inc, GEM, actGem, actData, tributeOf, subsOf, dealt, gemStats } from './calc.js';
 import { PLACED, enemy, search as findEnemies, enemyStats, attacksOf, attackOf, versusPlayer, versusEnemy, RARITIES, rarityOf, MON_MODS, MAP, setMap, mapPlayer } from './enemies.js';
-import { SLOTS, initItems, slotOpen, gearStats, wornItems, statsOf, radiusOf, itemView, setNames, flaskOf, charmOf, swapSet, pieceDef, isQuiver, isFocus, baseOf, known, parseWaystone, formsOf, radiusNamed, socketStats, SOCKETABLES, CHAKRA } from './items.js';
+import { SLOTS, SQ_SLOTS, initItems, slotOpen, gearStats, wornItems, statsOf, radiusOf, itemView, setNames, flaskOf, charmOf, swapSet, pieceDef, isQuiver, isFocus, baseOf, known, parseWaystone, formsOf, radiusNamed, socketStats, SOCKETABLES, CHAKRA } from './items.js';
 import { initSkills } from './skills.js';
 import { initOpt } from './optview.js';
 import { toughness, useGeo } from './optimize.js';
@@ -104,7 +104,7 @@ function clean(b) {
   for (const k of ['items', 'swap']) if (b[k] && typeof b[k] === 'object') { for (const s of Object.keys(b[k])) if (!known(b[k][s])) delete b[k][s]; } else delete b[k];
   if (b.stash) b.stash = Array.isArray(b.stash) ? b.stash.filter(known) : [];
   // the Squire's gear (items.js SQ_SLOTS): only its own slots, only items the planner knows
-  const SQ = b.squire?.items; if (SQ && typeof SQ === 'object' && !Array.isArray(SQ)) { for (const s of Object.keys(SQ)) if (!/^(weapon|offhand|helmet|body|gloves|boots)$/.test(s) || !known(SQ[s])) delete SQ[s]; b.squire = { items: SQ }; } else delete b.squire;
+  const SQ = b.squire?.items; if (SQ && typeof SQ === 'object' && !Array.isArray(SQ)) { for (const s of Object.keys(SQ)) if (!SQ_SLOTS.includes(s) || !known(SQ[s])) delete SQ[s]; b.squire = { items: SQ }; } else delete b.squire;
   if (!ascs.some(a => a.name === b.asc || a.class === b.asc)) b.asc = ascs[0].class;
   return b;
 }
