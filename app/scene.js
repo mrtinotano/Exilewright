@@ -222,7 +222,8 @@ export function initScene(el, api) {
   const embank = () => shC.v.embank ? [...new Set(objs.filter(o => o.embank && !o.dead && inSight(pp, o.pos) && dist(o.pos, pp) <= (shC.v.overgrow?.r || 4)).map(o => o.embank))].map(k => EMBANK[k]) : [];
   // Virtuous Barrier: the sheet counts every Mote it can hold; the Motes you lack taken off it
   const moteGap = () => { const b = api.build(), M = moteMax(b); if (!M) return null; const all = moteStats(b, M), now = moteStats(b, tog?.['Virtuous Barrier'] ? me.motes : {}); return Object.fromEntries(Object.keys(all).map(k => [k, now[k] - all[k]])); };
-  const sheet = () => { if (time - shC.at > .5) shC = { at: time, v: api.sheet?.(shrineOn()) || {} }; return shC.v; };
+  // no Presence while in Stealth (KeywordPopups Stealth): its radius 0 meanwhile
+  const sheet = () => { if (time - shC.at > .5 || shC.st !== !!me.stealth) { const v = api.sheet?.(shrineOn()) || {}; shC = { at: time, st: !!me.stealth, v: me.stealth && v.overgrow ? { ...v, overgrow: { ...v.overgrow, r: 0 } } : v }; } return shC.v; };
   const short = n => n < 99999.5 ? fmt(Math.round(n)) : n < 999950 ? fmt(n / 1e3, 1) + 'k' : fmt(n / 1e6, 2) + 'M';
   const NUMC = el => el === 'physical' ? '#f2ead8' : css(el);
 
@@ -4766,6 +4767,7 @@ export function initScene(el, api) {
   }
   function stealthIn(grace = STEALTH.grace) {
     me.stealth = { at: time, grace: time + grace };
+    api.build().gems.forEach((g, j) => { const B = base(j), R = B?.P?.trap && cdReady[B.name]; if (R?.length) { R.sort((a, b) => a - b); R.shift(); } });   // Traps regain one cooldown use upon entering it
     for (const d of dummies) if (!d.dead) { d.spot = 0; d.aggro = false; if (dist(d.pos, pp) <= STEALTH.alertR) d.alert = time + STEALTH.alertFor; }
     fx.emit(20, { p: { x: pp.x, y: .6, z: pp.z }, r: .4, h: 1.4, v: .6, up: .4, life: rnd(.5, 1), size: .4, grow: 1.8, c: SHD.smoke, smoke: true, a: .5, drag: 1.5 });
     fx.glow({ x: pp.x, y: 1.1, z: pp.z }, 1.2, SHD.glow, .35, 1.4);
@@ -18502,6 +18504,7 @@ export function initScene(el, api) {
     for (const w of walls) w.m.material = crossAt(cam.position, pp, w.a, w.b) != null ? wallFade : wallMat;
   }
   function step(dt) {
+    if (me.stealth) for (const r of [cdReady, trigReady]) for (const k in r) r[k] = r[k].map(at => at > time - dt ? at + dt : at);   // Skill Cooldowns do not recover while in Stealth (KeywordPopups Stealth)
     // movement: a roll or a dash, else W A S D or the stick (not while a skill is being used: note: the game's own lock is
     // the skill's animation, the scene's the .3 s its cast pose lasts), else to the point clicked
     let moving = false;
