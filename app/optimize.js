@@ -117,8 +117,10 @@ const plus = (to, stats) => { for (const id in stats) to[id] = (to[id] || 0) + s
 //   swap (Map id -> the stats a timeless jewel adds to that passive, below 0 what it takes away)
 //   tick({ spent, left, value }) may return a promise (lets the page breathe): after each group taken, and every 40 ms
 //   of work within one, which can take seconds; stop() true ends the search, without the group it was working out.
+//   top: how many of the useful passives each step walks to (with the ones around them), the most per point by themselves
+//   first; all of them if not given (the Optimizer's search). Fewer is faster, and may miss a group worth more together
 // Returns { nodes (new ids, in order), attrs ({id: str|dex|int}), from, to (objective before / after), steps }.
-export async function optimizeTree({ tree, b, base, root, extra = [], jewels = [], f, points, pref = 'str', tick, stop }) {
+export async function optimizeTree({ tree, b, base, root, extra = [], jewels = [], f, points, pref = 'str', tick, stop, top = Infinity }) {
   const N = tree.nodes, roots = new Set(tree.class_roots.map(String));
   // nor a passive that is only ever granted, or that others unlock (the Oracle's own) until the build has those
   const got = new Set([...b.nodes, ...b.ascNodes || []]);
@@ -174,7 +176,8 @@ export async function optimizeTree({ tree, b, base, root, extra = [], jewels = [
       const g = f(s) - cur, r = g / ids.length;
       if (g > eps && (!pick || r > pick.r + eps || Math.abs(r - pick.r) <= eps && g > pick.g)) pick = { ids: [...ids], g, r };
     };
-    for (const u of own.keys()) {
+    const walk = top < own.size ? [...own].sort((p, q) => q[1] / dist.get(q[0]) - p[1] / dist.get(p[0])).slice(0, top).map(x => x[0]) : own.keys();
+    for (const u of walk) {
       if (due()) await pause();
       if (stop?.()) break;
       const ids = []; for (let x = u; dist.get(x) > 0; x = prev.get(x)) ids.push(x);

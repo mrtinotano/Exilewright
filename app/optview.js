@@ -496,6 +496,10 @@ export function initOpt(el, ctx) {
   // by it make up for a cost the mana does not cover, as the player would have to
   const balOf = (z, sum, g) => { const box = {}, v = val(BAL, z, sum, g, box) || 0; if (!(v > 0)) return 0;
     const m = manaOf(z, sum, g, box.s, box.c); return m.spend > 0 ? v * Math.min(1, (m.regen + m.leech) / m.spend) : v; };
+  // Balanced if the mana lasts; else below every build it lasts for, higher the less mana a second it lacks: the supports
+  // and a gear made up again pick by it, so the build ends with a skill it can keep using
+  const kept = (z, sum, g) => { const box = {}, v = val(BAL, z, sum, g, box) || 0, m = manaOf(z, sum, g, box.s, box.c), gap = m.spend - m.regen - m.leech;
+    return gap > 1e-9 * Math.max(1, m.spend) ? -gap : v; };
   const dps = (z, g) => rate('dps', z, g) || 0, bal = (z, g) => balOf(z, ctx.sumOf(z), g);
   const above = (y, x) => y > x + 1e-9 * Math.max(1, Math.abs(x));
   // the class's own attributes (Characters) against those of the skill gem and its weapon: how close its start is (cosine)
@@ -536,11 +540,11 @@ export function initOpt(el, ctx) {
     const types = typeSets(g.name, metaAdds(z, g)), names = [], fam = new Set(z.gems.flatMap(o => o === g ? [] : o.supports.flatMap(n => [n, ...GEM[n]?.family || []])));
     const fits = now => now.every(n => fitsGem(GEM[n], types.map(ts => new Set([...ts, ...now.flatMap(m => m === n ? [] : GEM[m].adds || [])]))));
     while (names.length < g.sockets) {
-      let now = balOf(z, sum, { ...g, supports: names }), top = null;
+      let now = kept(z, sum, { ...g, supports: names }), top = null;
       for (const { name } of r.singles) {
         const s = GEM[name], c = colour(s);
         if (fam.has(name) || s.family.some(f => fam.has(f)) || r.cap && c && r.cap[c] < 1 || !fits([...names, name])) continue;
-        const y = balOf(z, sum, { ...g, supports: [...names, name] }); if (above(y, now)) { now = y; top = name; }
+        const y = kept(z, sum, { ...g, supports: [...names, name] }); if (above(y, now)) { now = y; top = name; }
       }
       if (!top) break;
       const c = colour(GEM[top]); names.push(top); fam.add(top); GEM[top].family.forEach(f => fam.add(f)); if (r.cap && c) r.cap[c]--;
@@ -579,8 +583,9 @@ export function initOpt(el, ctx) {
       await mods(y, 'j', fj, 2); const v = fj(); if (v > J.v) Object.assign(J, { v, it: y.items.j });
     }
     if (J.it) b.items = { ...b.items, ...Object.fromEntries(SOCKETS.map(id => ['jewel:' + id, J.it])) };
-    // the passive tree
-    const r = await optimizeTree({ tree: ctx.tree, b, base: s0, root: ctx.rootOf(b), jewels: ctx.jewels(b), f: s => balOf(b, s, g), points: POINTS, pref: colour(GEM[g.name]) || 'str', stop: () => me.stop,
+    // the passive tree: each step walks to the 80 useful passives that give the most per point (all of them took about
+    // three times as long for the same tree or a worse one, on Hexblast and Toxic Growth)
+    const r = await optimizeTree({ tree: ctx.tree, b, base: s0, root: ctx.rootOf(b), jewels: ctx.jewels(b), f: s => balOf(b, s, g), points: POINTS, pref: colour(GEM[g.name]) || 'str', stop: () => me.stop, top: 80,
       tick: p => { veil.say(t('{0} of {1} points placed…', p.spent, POINTS)); return breath(); } });
     if (me.stop) return null;
     const z = withPath(b, r, false); z.level = LEVEL; z.gems = [g];
@@ -619,6 +624,9 @@ export function initOpt(el, ctx) {
     await supportsFor(z, g, me);
     for (const x of z.gems.slice(1)) { x.sockets = 2; }
     if (me.stop) return null;
+    // the mana still short with no support adding to the cost: the armour and the jewellery made up again for it, piece by piece
+    const fk = () => kept(z, ctx.sumOf(z), g), short = () => fk() < 0;
+    for (const s of ['amulet', 'ring1', 'ring2', 'belt', 'helmet', 'gloves', 'boots', 'body']) { if (!short()) break; await dress(z, s, ['amulet', 'ring1', 'ring2', 'belt'].includes(s) ? wearable(s) : tops(wearable(s, A)), fk); if (me.stop) return null; }
     // the mana has to last: one whose regeneration and leech still do not cover the skill's cost is not kept (another skill is tried)
     const mana = manaOf(z, ctx.sumOf(z), g);
     if (above(mana.spend, mana.regen + mana.leech)) return null;
