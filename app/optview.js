@@ -613,7 +613,7 @@ export function initOpt(el, ctx) {
     if (me.stop) return null;
     // the mana has to last: one whose regeneration still does not cover the skill's cost is not kept (another skill is tried)
     const mana = manaOf(z, ctx.sumOf(z), g);
-    if (mana.spend > mana.regen * (1 + 1e-9)) return null;
+    if (above(mana.spend, mana.regen)) return null;
     const asc = ctx.ascs.find(a => a.name === z.asc);
     z.name = `${tn(GEM[g.name])} · ${tn(asc)}`;
     z.notes = t('{0} starts on the tree among the attributes {1} and its weapon use; of its ascendancies, {2} is the one whose notables raise its damage and toughness the most.', tn(asc.class_names) || asc.class, tn(GEM[g.name]), tn(asc))
