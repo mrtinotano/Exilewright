@@ -58,6 +58,7 @@ const EVERLASTING = { res: 5, time: 4 };   // KeywordPopups EverlastingSacrifice
 const HINDER = { slow: 30, time: 4 };   // keywords.json Hinder: 30% slower movement for 4 seconds
 const DAZE = { time: 8, stun: 50 };   // keywords.json Daze: lasts 8 seconds, 50% more stun buildup
 const WEAK = { per: 1, max: 10, time: 8 };   // keywords.json CriticalWeakness: +1% to Total critical hit chance per stack (added after its modifiers), up to 10, 8 seconds each
+const IMMOB = ['freeze', 'electrocute', 'pin', 'stun'];   // keywords.json Immobilised: Frozen, Electrocuted, Pinned or Heavy Stunned (the scene's stun is a heavy one)
 const TAILWIND = { move: 1, speed: 2, evasion: 10, deflect: 1, max: 10 };   // KeywordPopups Tailwind, per stack: increased movement speed, skill speed and evasion, damage of deflected hits prevented
 const DEBIL = { slow: 20, less: 10, time: 1 };   // KeywordPopups Debilitate: reduced movement speed and damage dealt, its seconds
 const UARCHON = { more: 25, cd: 100, limit: 100 }, PUPPET = { cmdSpeed: 10, cmdMove: 10, cmdDmg: 10, move: 2, speed: 3, time: 8, max: 5 };   // KeywordPopups UndeadArchon (more undead minion damage, increased undead command cooldown recovery, temporary minion limit) and PuppetMaster (per stack)
@@ -1084,6 +1085,8 @@ export function initScene(el, api) {
   }
   function trigger(S, on, d) {
     if (on === 'mark' && d) weaken(d, S?.dmg?.sum?.apply_X_critical_weakness_on_consuming_mark || 0);   // Deadeye's Bullseye: Critical Weakness on consuming a Mark
+    const AW = on === 'mark' && d && S?.dmg?.stats;   // Assassin's Mark: its Critical Weakness as it activates, at its magnitude
+    if (AW?.apply_X_critical_weakness_when_your_marks_activate) weaken(d, AW.apply_X_critical_weakness_when_your_marks_activate, WEAK.time, 1 + (AW['critical_weakness_effect_+%'] || 0) / 100);
     if (on === 'mark' && S?.called && Math.random() * 100 < (SK.skills['Called Shots'].meta_support?.['your_marks_spread_to_a_nearby_enemies_on_consume_%_chance'] || 0)) later(.1, () => { const e = unmarked(d.pos, CALLED.spread)[0]; if (e) markOn(e, S); });
     for (const T of S?.dmg?.trig || []) {
       const ts = T.stats || {}, U = T.support, kind = KINDS.find(([k]) => ts[k])?.[1];
@@ -1236,6 +1239,8 @@ export function initScene(el, api) {
       buffs.push({ label: M.label, name: M.name, c: css(MD.gain.el), s: MD.gain.time, gain: MD.gain }); say(t('{0} consumes {1}', S.label, M.label), 'mark');
       if (M.name === 'Freezing Mark') { fmBreak(d); fmSurge(MD.gain.time); } else if (M.name === 'Voltaic Mark') fmBreak(d, VMK.core, VMK.rune);
     }
+    // Assassin's Mark: Immobilising the marked enemy (Freezing, Electrocuting, Pinning, Heavy Stunning) activates it and consumes it
+    if (IMMOB.includes(a) && d.mark?.name === "Assassin's Mark") { say(t('{0} consumes {1}', S.label, d.mark.label), 'mark'); markOff(d); fmBreak(d, AMK.core, AMK.rune); }
     if (a === 'freeze') gainBuff(S, 'freeze');
     if (a === 'ignite') { d.ignBy = S; if (!S?.src) gainRage(S?.dmg?.sum?.gain_X_rage_on_ignite_hit || 0); }   // Fiery Death: the enemies the supported skill ignites
     const p = chest(d);
@@ -1452,6 +1457,7 @@ export function initScene(el, api) {
   function build(d, a, n, S, A) {
     if (!(n > 0) || d.st[a] > 0 || d.imm[a] > 0) return;
     if (a === 'stun' && d.dazed > time) n *= 1 + DAZE.stun * (sheet().dazeMag || 1) / 100;
+    if (IMMOB.includes(a)) n *= 1 + (d.mark?.S.dmg?.stats?.['skill_buff_grants_enemy_immobilisation_buildup_+%'] || 0) / 100;   // Assassin's Mark: more Immobilisation buildup on the marked enemy
     const G = BAR[a], hard = d.lock[a] > 0 ? 1 + GC[G + 'ThresholdModifier'] / 100 : 1;
     d.bar[a] = (d.bar[a] || 0) + n / (Math.max(1, (a === 'stun' ? d.stat.poise : d.stat.ailPoise) * awe(d, a === 'stun' ? 'stun' : 'ailment')) * hard) * 100; d.calm = 0;
     if (a === 'stun' && S.dmg?.sum?.cannot_cause_stun_but_allow_stun_buildup) { d.bar.stun = Math.min(d.bar.stun, 100); return; }   // Brink: it builds up, and the hit of another skill Stuns
@@ -1550,7 +1556,7 @@ export function initScene(el, api) {
     if (LB) { const on = dummies.filter(e => e !== d && e.mark?.name === S.name).sort((a, b) => a.mark.at - b.mark.at); while (on.length >= LB) on.shift().mark = null; }
     d.mark = { at: time, s: sh(S).duration || S.P.dur || 8, els: S.P.els, label: S.label, name: S.name, D: S.dmg?.mark, gain: S.P.gain, bomb: S.P.bomb, hits: 0, R: S.A, S: { ...S, src: 'mark', ail: ailOf(S.P.els) }, hound: S.dmg?.stats?.['hunters_mark_%_of_phys_damage_over_time_as_build_up'] != null && S };
     if (S.name === "Sniper's Mark") smLand(d);
-    else if (MARK_RUNE[S.name]) fx.glow(runeAt(d), .8, MARK_RUNE[S.name][2], S.name === 'Freezing Mark' || S.name === 'Voltaic Mark' ? 1 : .15, 3);   // its own flash as it lands (Freezing / Voltaic Mark's flare for 1 s)
+    else if (MARK_RUNE[S.name]) fx.glow(runeAt(d), .8, MARK_RUNE[S.name][2], S.name === 'Freezing Mark' || S.name === 'Voltaic Mark' ? 1 : S.name === "Assassin's Mark" ? .5 : .15, 3);   // its own flash as it lands (Freezing / Voltaic Mark's flare for 1 s)
     else if (LBP[S.name]) lbSeed(d, LBP[S.name]);
     else { fx.ring(d.pos, 2.2, .5, 'mark', .4); fx.bolt(hand(), V(d.pos.x, 2, d.pos.z), 'mark', .15, .02, .1); }
   }
@@ -1847,8 +1853,13 @@ export function initScene(el, api) {
   // 0.6 / 0.74 / 2): a core for 0.2 s, a blur for 0.1 s, sparks for 0.05-0.15 s and embers for 1-3 s (Freezing Mark's);
   // it has no buff effect of its own on you
   const VMK = { rune: 0x6676ff, core: 0x95a4ff };
+  // Assassin's Mark's look (ascendancy_classes/assassin/assassin_mark mark_assassin.ao): its own rune over the marked enemy
+  // (mark_runes AssassinsMark_msk, mark_icon_idle_loop 0.243 / 0.313 / 0.91), its ring as it lands for 0.5 s
+  // (mark_assassin_start); activated (mark_assassin_break) Freezing Mark's break with its own core (assassin_break_core
+  // 0.283 / 0.27 / 1). note: its dark shadow behind the rune and the wisps are not drawn (they darken; the scene adds light)
+  const AMK = { rune: 0x4458ff, core: 0x4845ff };
   const MARK_RUNE = { "Bloodhound's Mark": ['huntersmark', HM.rune, HM.flash], 'Freezing Mark': ['freezingmark', FMK.rune, FMK.flare], 'Voltaic Mark': ['thaumaturgistsmark', VMK.rune, VMK.rune],
-    "Sniper's Mark": ['snipersmark_msk_dxt1', 0x5bff37, 0x84ff35], "Predator's Mark": ['preyingmark', 0xffffff, 0xff9453] };
+    "Sniper's Mark": ['snipersmark_msk_dxt1', 0x5bff37, 0x84ff35], "Predator's Mark": ['preyingmark', 0xffffff, 0xff9453], "Assassin's Mark": ['assassinsmark_msk_bc7', AMK.rune, AMK.rune] };
   function fmBreak(d, core = FMK.core, blur = FMK.snow) {
     const at = runeAt(d); fx.glow(at, 1.4, core, .2, 3); fx.glow(at, .9, blur, .1, 2);
     fx.emit(32, { p: at, r: .1, v: 3, life: rnd(.05, .15), size: .04, c: FMK.spark, c2: 'white', k: 2.5, drag: 2 });
@@ -12217,13 +12228,13 @@ export function initScene(el, api) {
       if (VK) d.vile = (d.vile || 0) + dt;   // The Vile Knight: every second ever in your Presence
     }
   }
-  // Critical Weakness: each stack adds critical hit chance to hits against the enemy. Malice: while on, a stack every its
-  // interval on the enemies in your Presence, for its duration
-  const weakOf = d => (d.weak = (d.weak || []).filter(u => u > time)).length * WEAK.per;
+  // Critical Weakness: each stack adds critical hit chance to hits against the enemy, by its magnitude (Assassin's Mark's
+  // critical_weakness_effect_+%). Malice: while on, a stack every its interval on the enemies in your Presence, for its duration
+  const weakOf = d => (d.weak = (d.weak || []).filter(w => w.u > time)).reduce((a, w) => a + w.m, 0) * WEAK.per;
   // Revealed Weaknesses (KeywordPopups RevealWeakness): segments of the enemy's life bar, 45% of it in all, at random; while its
   // life is within one it has an Open Weakness. note: how many segments is not in the data (three of 15% here)
   const openWeak = d => { const W = sheet().weakness; if (!d || !W || d.dead || W.rareOnly && !/rare|unique/.test(d.stat.rarity || '')) return false; d.gaps ||= [0, 1, 2].map(k => { const a = k / 3 + Math.random() * (1 / 3 - .15); return [a, a + .15]; }); const f = d.life / d.max; return d.gaps.some(([a, b]) => f >= a && f < b); };
-  const weaken = (d, n, s = WEAK.time) => { weakOf(d); for (let k = 0; k < n; k++) d.weak.push(time + s); d.weak.sort((a, b) => a - b); d.weak.splice(0, d.weak.length - WEAK.max); };
+  const weaken = (d, n, s = WEAK.time, m = 1) => { weakOf(d); for (let k = 0; k < n; k++) d.weak.push({ u: time + s, m }); d.weak.sort((a, b) => a.u - b.u); d.weak.splice(0, d.weak.length - WEAK.max); };
   function malice() {
     const S = onS('Malice'), st = S?.dmg?.stats; if (!st || time - (me.maliceAt ?? -99) < st.critical_chance_against_aura_apply_brittle_every_x_ms / 1000) return;
     me.maliceAt = time; for (const d of inside(pp, sheet().overgrow.r)) weaken(d, 1, durOf(S));
