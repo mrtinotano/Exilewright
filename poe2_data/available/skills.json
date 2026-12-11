@@ -5350,17 +5350,16 @@
    "cast_time_ms": 1000,
    "constant": {
     "base_skill_effect_duration": 30000,
+    "base_number_of_living_lightning_allowed": 8,
+    "living_lightning_maximum_number_of_attacks": 3,
     "brinerot_conduit_maximum_durability": 10,
-    "active_skill_base_area_of_effect_radius": 30,
+    "active_skill_base_area_of_effect_radius": 40,
     "movement_speed_+%_final_while_performing_action": -50,
     "movement_speed_acceleration_+%_per_second_while_performing_action": 160,
     "movement_speed_while_performing_action_locked_duration_%": 50,
     "active_skill_base_secondary_area_of_effect_radius": 50,
-    "base_number_of_living_lightning_allowed": 8,
-    "living_lightning_maximum_number_of_attacks": 3,
-    "_cooldown_ms": 200,
-    "_stored_uses": 5,
-    "_placement_radius": 40
+    "_cooldown_ms": 6000,
+    "_stored_uses": 1
    },
    "levels": {
     "1": {},
@@ -5405,46 +5404,46 @@
     "40": {}
    },
    "radius": {
-    "1": 30,
-    "2": 30,
-    "3": 30,
-    "4": 30,
-    "5": 30,
-    "6": 30,
-    "7": 30,
-    "8": 30,
-    "9": 30,
-    "10": 30,
-    "11": 30,
-    "12": 30,
-    "13": 30,
-    "14": 30,
-    "15": 30,
-    "16": 30,
-    "17": 30,
-    "18": 30,
-    "19": 30,
-    "20": 30,
-    "21": 30,
-    "22": 30,
-    "23": 30,
-    "24": 30,
-    "25": 30,
-    "26": 30,
-    "27": 30,
-    "28": 30,
-    "29": 30,
-    "30": 30,
-    "31": 30,
-    "32": 30,
-    "33": 30,
-    "34": 30,
-    "35": 30,
-    "36": 30,
-    "37": 30,
-    "38": 30,
-    "39": 30,
-    "40": 30
+    "1": 40,
+    "2": 40,
+    "3": 40,
+    "4": 40,
+    "5": 40,
+    "6": 40,
+    "7": 40,
+    "8": 40,
+    "9": 40,
+    "10": 40,
+    "11": 40,
+    "12": 40,
+    "13": 40,
+    "14": 40,
+    "15": 40,
+    "16": 40,
+    "17": 40,
+    "18": 40,
+    "19": 40,
+    "20": 40,
+    "21": 40,
+    "22": 40,
+    "23": 40,
+    "24": 40,
+    "25": 40,
+    "26": 40,
+    "27": 40,
+    "28": 40,
+    "29": 40,
+    "30": 40,
+    "31": 40,
+    "32": 40,
+    "33": 40,
+    "34": 40,
+    "35": 40,
+    "36": 40,
+    "37": 40,
+    "38": 40,
+    "39": 40,
+    "40": 40
    },
    "projectile": false,
    "projectile_speed": null,
@@ -5468,6 +5467,155 @@
     "cannot_damage_bell_or_anvil"
    ],
    "parts": {
+    "BrinerotConduitImpactExplosionPlayer": {
+     "constant": {
+      "active_skill_base_area_of_effect_radius": 30
+     },
+     "levels": {
+      "1": {
+       "_base_multiplier": 10000
+      },
+      "2": {
+       "_base_multiplier": 10000
+      },
+      "3": {
+       "_base_multiplier": 10000
+      },
+      "4": {
+       "_base_multiplier": 10000
+      },
+      "5": {
+       "_base_multiplier": 10000
+      },
+      "6": {
+       "_base_multiplier": 10000
+      },
+      "7": {
+       "_base_multiplier": 10000
+      },
+      "8": {
+       "_base_multiplier": 10000
+      },
+      "9": {
+       "_base_multiplier": 10000
+      },
+      "10": {
+       "_base_multiplier": 10000
+      },
+      "11": {
+       "_base_multiplier": 10000
+      },
+      "12": {
+       "_base_multiplier": 10000
+      },
+      "13": {
+       "_base_multiplier": 10000
+      },
+      "14": {
+       "_base_multiplier": 10000
+      },
+      "15": {
+       "_base_multiplier": 10000
+      },
+      "16": {
+       "_base_multiplier": 10000
+      },
+      "17": {
+       "_base_multiplier": 10000
+      },
+      "18": {
+       "_base_multiplier": 10000
+      },
+      "19": {
+       "_base_multiplier": 10000
+      },
+      "20": {
+       "_base_multiplier": 10000
+      },
+      "21": {
+       "_base_multiplier": 10000
+      },
+      "22": {
+       "_base_multiplier": 10000
+      },
+      "23": {
+       "_base_multiplier": 10000
+      },
+      "24": {
+       "_base_multiplier": 10000
+      },
+      "25": {
+       "_base_multiplier": 10000
+      },
+      "26": {
+       "_base_multiplier": 10000
+      },
+      "27": {
+       "_base_multiplier": 10000
+      },
+      "28": {
+       "_base_multiplier": 10000
+      },
+      "29": {
+       "_base_multiplier": 10000
+      },
+      "30": {
+       "_base_multiplier": 10000
+      },
+      "31": {
+       "_base_multiplier": 10000
+      },
+      "32": {
+       "_base_multiplier": 10000
+      },
+      "33": {
+       "_base_multiplier": 10000
+      },
+      "34": {
+       "_base_multiplier": 10000
+      },
+      "35": {
+       "_base_multiplier": 10000
+      },
+      "36": {
+       "_base_multiplier": 10000
+      },
+      "37": {
+       "_base_multiplier": 10000
+      },
+      "38": {
+       "_base_multiplier": 10000
+      },
+      "39": {
+       "_base_multiplier": 10000
+      },
+      "40": {
+       "_base_multiplier": 10000
+      }
+     },
+     "label": "Conduit of the Stormy Seas",
+     "label_es": "Conducto de mares tormentosos",
+     "label_pt": "Condutor dos Mares Revoltos",
+     "label_fr": "Conduit of the Stormy Seas",
+     "label_de": "Leitung der Stürmischen See",
+     "label_ru": "Проводник штормовых морей",
+     "label_ja": "嵐の海のコンジット",
+     "label_ko": "폭풍이 치는 바다의 도관",
+     "label_th": "สื่อนำพลังแห่งทะเลพายุ",
+     "label_zh": "怒海導引",
+     "label_tr": "Fırtınalı Denizlerin Aktarıcısı",
+     "types": [
+      "Attack",
+      "Area",
+      "Duration",
+      "ToggleSpawnedObjectTargetable_DefaultOn",
+      "Cooldown",
+      "TriggersOtherSkill",
+      "Lightning",
+      "ObjectDurability"
+     ],
+     "cast_time_ms": 1000
+    },
     "BrinerotLivingLightningZapPlayer": {
      "constant": {
       "living_lightning_beam_attack_time_ms": 140,
@@ -5784,29 +5932,28 @@
     }
    },
    "hit": {
-    "label": "Conduit of the Stormy Seas",
-    "label_es": "Conducto de mares tormentosos",
-    "label_pt": "Condutor dos Mares Revoltos",
-    "label_fr": "Conduit of the Stormy Seas",
-    "label_de": "Leitung der Stürmischen See",
-    "label_ru": "Проводник штормовых морей",
-    "label_ja": "嵐の海のコンジット",
-    "label_ko": "폭풍이 치는 바다의 도관",
-    "label_th": "สื่อนำพลังแห่งทะเลพายุ",
-    "label_zh": "怒海導引",
-    "label_tr": "Fırtınalı Denizlerin Aktarıcısı",
+    "label": "Living Conduit",
+    "label_es": "Conducto viviente",
+    "label_pt": "Condutor Vivo",
+    "label_fr": "Living Conduit",
+    "label_de": "Lebendige Leitung",
+    "label_ru": "Living Conduit",
+    "label_ja": "リビングコンジット",
+    "label_ko": "살아 있는 도관",
+    "label_th": "สื่อนำพลังมีชีวิต",
+    "label_zh": "活體導雷",
+    "label_tr": "Yaşayan Aktarıcı",
     "types": [
-     "Attack",
-     "Area",
-     "Duration",
-     "ToggleSpawnedObjectTargetable_DefaultOn",
-     "Cooldown",
-     "TriggersOtherSkill",
+     "Triggerable",
+     "Triggered",
+     "InbuiltTrigger",
      "Lightning",
-     "ObjectDurability"
+     "Limit",
+     "Duration",
+     "Cooldown"
     ],
     "cast_time_ms": 1000,
-    "radius": 30
+    "csd": "data/statdescriptions/specific_skill_stat_descriptions/brinerot_conduit_living_lightning.csd"
    },
    "tab": {
     "label": "Conduit of the Stormy Seas",

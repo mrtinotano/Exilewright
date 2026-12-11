@@ -32,7 +32,7 @@ function segDist(p, a, b) {
 }
 const noLeech = () => ({ life: { left: 0, rate: 0 }, mana: { left: 0, rate: 0 } });
 const ailOf = els => els.flatMap(e => e === 'cold' ? ['chill', 'freeze'] : AILMENT[e] ? [AILMENT[e]] : []);
-const ONCE = new Set(['mwtempest', 'buff', 'tsnap', 'splinters', 'warcry', 'mark', 'curse', 'orb', 'wall', 'totem', 'raise', 'triskelion', 'sigil', 'banner', 'galvanic', 'cstaff', 'feast', 'tempest', 'pain', 'bone', 'mantra', 'demon', 'soul', 'drain', 'trift', 'pinnacle', 'tfreeze', 'iron', 'sacrifice', 'agony', 'jade']);   // one use per key press
+const ONCE = new Set(['mwtempest', 'rbforge', 'brconduit', 'buff', 'tsnap', 'splinters', 'warcry', 'mark', 'curse', 'orb', 'wall', 'totem', 'raise', 'triskelion', 'sigil', 'banner', 'galvanic', 'cstaff', 'feast', 'tempest', 'pain', 'bone', 'mantra', 'demon', 'soul', 'drain', 'trift', 'pinnacle', 'tfreeze', 'iron', 'sacrifice', 'agony', 'jade']);   // one use per key press
 const NOHIT = new Set(['meditate', 'tsnap', 'march', 'temper', 'hollow', 'banner', 'calamity', 'apocalypse', 'chayula', 'curse', 'mark', 'aura', 'herald', 'meta', 'buff', 'warcry', 'minion', 'raise', 'field', 'triskelion', 'sigil', 'parry', 'shield', 'reprieve', 'galvanic', 'cstaff', 'feast', 'tempering', 'tempest', 'pain', 'bone', 'mantra', 'demon', 'soul', 'drain', 'trift', 'pinnacle', 'tfreeze', 'iron', 'sacrifice', 'agony', 'jade', 'wardbound']);
 const PIP = { ignite: 'fire', chill: 'cold', freeze: 'ice', shock: 'lightning', poison: 'poison', bleed: 'blood', armour: 'dust', stun: 'white', expo: 'gold', curse: 'curse', mark: 'mark', electrocute: 'lightning', pin: 'dust', maim: 'blood', blind: 'white' };
 // The game's ailment rules (GameConstants in monsters.json), and the few its tables do not hold: the glossary's (keywords.json)
@@ -463,7 +463,7 @@ export function initScene(el, api) {
     hazards.forEach(h => h.decal.remove()); hazards = [];
     divine.forEach(f => f.dec.remove()); divine = [];
     frags.forEach(f => f.dec && f.dec.remove()); frags = [];
-    timers = []; empower = []; buffs = []; fissures = []; surges = []; archonAt = -Infinity; charge = held = move = null; for (const m of bst) fx.drop(m); bst = []; pp.y = 0; me.pup = []; me.uarch = me.uarchOff = -9;
+    timers = []; empower = []; buffs = []; fissures = []; surges = []; archonAt = -Infinity; charge = held = move = null; for (const m of bst) fx.drop(m); bst = []; pp.y = 0; me.pup = []; me.uarch = me.uarchOff = -9; me.thrown = []; me.rbf = 0;
     for (const k in charges) charges[k] = 0;
     me.stealth = me.stalk = null; me.dkn = 0; me.dknLog = [];
     stats.kills = stats.dealt = stats.taken = stats.deaths = 0; clog = []; byS = {}; lastHit = null; dummies.forEach(restore); heal(); hudT = 0;
@@ -5977,7 +5977,7 @@ export function initScene(el, api) {
   function slammed(S, c, R) {
     quake(c, R, S); bbSlam(S, c, R);
     for (const o of objs) if (o.volcano && !o.dead && inSight(c, o.pos) && dist(o.pos, c) <= R + o.r) o.volcano();   // a Volcano slammed sprays again
-    if (!S.src) for (const o of objs) if (o.mwt && !o.dead && inSight(c, o.pos) && dist(o.pos, c) <= R + o.r) o.slam();   // a Tempest of the Snowy Peaks slammed
+    if (!S.src) for (const o of objs) if (o.onSlam && !o.dead && inSight(c, o.pos) && dist(o.pos, c) <= R + o.r) o.onSlam();   // a thrown weapon's slammed (Master at Arms)
     const T = !S.src && S.dmg?.trig?.find(T => T.stats?.['triggered_by_briarpatch_support_on_slam_%']), ts = T?.stats; if (!T) return;
     if (!spend(T)) return;
     const X = asTrig(S, T), dur = sh(X).duration || ts.base_skill_effect_duration / 1000; say(X.label, X.el);
@@ -7515,7 +7515,7 @@ export function initScene(el, api) {
           }
           if (!cur.vb) for (const w of objs) if (w.volt && !w.dead && w.near(m.position) < .45) { cur = { ...cur, vb: { ...w.volt, mult: w.S.mult } }; tint(m, 'lightning'); say(t('{0} is energised by {1}', S.label, w.label), 'lightning'); break; }
           if (cur.vb && Math.random() < s * 25) fx.emit(1, { p: m.position, r: .08, v: .6, life: rnd(.3, 1.1), size: .03, c: VBAR.trail, c2: 'white', k: 2.4, drag: 2 });
-          if (!cur.copied) for (const w of objs) if (w.mwt && !w.dead && !(o.mwtSeen ||= new Set()).has(w) && inSight(m.position, w.pos) && dist(w.pos, m.position) <= cr + w.r) { o.mwtSeen.add(w); w.mwtTouch(cur, { x: m.position.x, z: m.position.z }, dx, dz, mult()); }   // Tempest of the Snowy Peaks: copied, once a Tempest
+          if (!cur.copied) for (const w of objs) if (w.onProj && !w.dead && !(o.thrownSeen ||= new Set()).has(w) && inSight(m.position, w.pos) && dist(w.pos, m.position) <= cr + w.r) { o.thrownSeen.add(w); w.onProj(cur, { x: m.position.x, z: m.position.z }, dx, dz, mult()); }   // a thrown weapon's (Master at Arms): once each
           if (cur.P.attack && !cur.copied) for (const w of objs) if (w.copy && !w.dead && inSight(m.position, w.pos) && dist(w.pos, m.position) <= w.R) { w.spit(cur, mult()); q.dead = true; break; }
           if (q.dead) break;
           if (cur.P.spell) for (const w of objs) if (w.mirror && !w.dead && inSight(m.position, w.pos) && dist(w.pos, m.position) <= cr + w.r) w.shatter(cur, o);
@@ -15800,49 +15800,128 @@ export function initScene(el, api) {
     me.cstaff = { S, n: Math.min(maxC('power'), (on ? me.cstaff.n : 0) + n), until: (on ? me.cstaff.until : time) + n * S.dmg.stats.charged_staff_buff_duration_per_stack_ms / 1000 * (sh(S).durMore || 1) };
     setBuff({ label: S.label, name: S.name, c: css('lightning'), s: me.cstaff.until - time }); say(`${S.label}: ${me.cstaff.n}`, 'lightning');
   };
-  // Tempest of the Snowy Peaks (Master at Arms' Mutewind; its text and stats). Its use hurls your weapon at the target,
-  // where it lands with its Impact Explosion (its own part: 100% of the weapon over its radius) and stays in an icy
-  // Tempest for its duration, until it has been Hit its durability's times. A projectile that touches it (any, yours) is
-  // copied, once a Tempest: the copy flies on its way for its range (tornado_shot_projectile_range), not copied again,
-  // with its quality's added cold damage (a % of the thrown weapon's), and Triggers an Ice Burst (its Snowball part, its
-  // own radius) where its flight ends; a touch is a Hit, as any other hit of yours reaching it. A Slam of yours reaching
-  // it is its Hits by slams and Triggers Icy Slam after its delay: an Ice Burst under each enemy within its radius of the
-  // Tempest. The tree's Myriad Flurry:
+  // Master at Arms' thrown weapons (Tempest of the Snowy Peaks, Forge of the Molten One, Conduit of the Stormy Seas; their
+  // text and stats): the use hurls your weapon at the target, where it lands with its Impact Explosion (its own part:
+  // 100% of the weapon over its radius) and stays for its duration, until it has been Hit its durability's times.
+  // Reusing the skill recalls the weapon (no cooldown paid), as does the last one's end; until then you cannot Attack
+  // with that weapon set in hand (display_thrown_weapon_is_unusable): the other set's weapon, or the one in your other
+  // hand, attacks. Each thrown one: onProj(C, q, dx, dz, k) a projectile of yours touching it (once
+  // each), onSlam() a Slam of yours reaching it, touch(X) any other hit of yours reaching it (area's), onStrike() a Strike
+  // you use. note: the weapon lands at the end of the use; the looks are stand-ins. ponytail: what it deals and what you
+  // attack with meanwhile are reckoned with the weapons in hand (both when dual wielding)
+  function unthrow(S) { const mine = (me.thrown ||= []).filter(T => T.S.name === S.name); for (const T of mine) T.dur = T.s; if (mine.length) say(S.label, S.el); return mine.length > 0; }
+  const wset = () => api.build().wset === 2 ? 2 : 1;
+  function hurl(S, id, at, col, make) {   // at: where each lands, the first the target
+    const X = partOf(S, id), set = wset();
+    later(useTime(S), () => {
+      fx.glow({ x: at[0].x, y: .4, z: at[0].z }, 2, col, .3, 2);
+      if (X) area(at[0], X.A, X);
+      for (const p of at) {
+        let T; const o = make(p, () => T);
+        T = thing(holder(p), durOf(S), { ...o, S, set, hitBy(n, how) { if ((T.left -= n) > 0) return; T.dur = T.s; o.broke?.(how); }, end(e) { me.thrown = me.thrown.filter(x => x !== T); o.end?.(e); } });
+        (me.thrown ||= []).push(T);
+      }
+    });
+  }
+  // Tempest of the Snowy Peaks (Mutewind): an icy Tempest. A projectile that touches it is copied, once a Tempest: the copy
+  // flies on its way for its range (tornado_shot_projectile_range), not copied again, with its quality's added cold damage
+  // (a % of the thrown weapon's), and Triggers an Ice Burst (its Snowball part, its own radius) where its flight ends; a
+  // touch is a Hit, as any other hit of yours reaching it. A Slam of yours reaching it is its Hits by slams and Triggers
+  // Icy Slam after its delay: an Ice Burst under each enemy within its radius of the Tempest. The tree's Myriad Flurry:
   // three Tempests with 40% less durability, none copying; Avalanche: one destroyed by a projectile sets off Icy Slam.
-  // Reusing it recalls the weapon (no cooldown paid), as does the last Tempest's end; until then you cannot Attack (its
-  // display_thrown_weapon_is_unusable). note: the weapon lands at the end of its use; the Tempest's size is its secondary
-  // radius (as Tornado Shot's tornado) and Myriad Flurry's three stand side by side at the target: the scene's; its look
-  // is a stand-in. ponytail: dual wielding you attack on, with both weapons' damage (the one left in hand alone is not
-  // modelled)
+  // note: the Tempest's size is its secondary radius (as Tornado Shot's tornado); Myriad Flurry's three stand side by
+  // side at the target: the scene's
   const MWT = { ice: 0xbfe3ff, frost: 0x7fb8ff };
   function mwtBurst(S, q, R) { fx.glow({ x: q.x, y: .3, z: q.z }, R * 1.4, MWT.ice, .25, 2); fx.ring(q, R * .2, R, MWT.frost, .3, { a: .6 }); area(q, R, S); }
   function mwtIcySlam(S, T) { for (const d of inside(T.pos, S.A)) if (inSight(T.pos, d.pos)) mwtBurst(S, { x: d.pos.x, z: d.pos.z }, T.RB); }
   K.mwtempest = S => {
-    me.mwt ||= [];
-    if (me.mwt.length) { for (const T of me.mwt) T.dur = T.s; me.mwt = []; say(S.label, 'cold'); return; }   // recalled
+    if (unthrow(S)) return;
     const st = S.dmg?.stats || {}, c = { ...(S.at || cursor) }, R0 = SK.skills[S.name]?.constant?.active_skill_base_area_of_effect_radius || 40;
     const RB = S.A * (SK.skills[S.name]?.hit?.radius || 10) / R0, r = S.A * (st.active_skill_base_secondary_area_of_effect_radius || 0) / R0;   // its Ice Burst's and its own size, grown as its radius is
-    const three = sheet().mwt3, life = Math.round(st.tempest_of_the_mutewind_base_durability * (three ? .6 : 1)), X = partOf(S, 'MutewindTempestImpactExplosionPlayer');
+    const three = sheet().mwt3, life = Math.round(st.tempest_of_the_mutewind_base_durability * (three ? .6 : 1)), delay = st.mutewind_slam_trigger_delay_ms / 1000;
     const W = weaponStats(api.build().items), QA = st['tempest_of_the_mutewind_projectile_added_cold_damage_%_of_weapon_damage'] || 0;
     const add = QA ? ['physical', 'fire', 'cold', 'lightning', 'chaos'].reduce(([a, b], k) => [a + (W?.[k]?.[0] || 0), b + (W?.[k]?.[1] || 0)], [0, 0]).map(x => x * QA / 100) : null;   // its copies' added cold
-    later(useTime(S), () => {
-      fx.glow({ x: c.x, y: .4, z: c.z }, 2, MWT.ice, .3, 2);
-      if (X) area(c, X.A, X);
-      const at = three ? [0, 1, 2].map(k => ({ x: c.x + Math.sin(k * TAU / 3) * 2 * r, z: c.z + Math.cos(k * TAU / 3) * 2 * r })) : [c];
-      for (const p of at) {
-        const T = thing(holder(p), durOf(S), { mwt: true, r, RB, left: life, S,
-          hitBy(n, proj) { if ((T.left -= n) > 0) return; T.dur = T.s; if (proj && sheet().mwtNova) later(st.mutewind_slam_trigger_delay_ms / 1000, () => mwtIcySlam(S, T)); },
-          touch(X) { if (X.name !== S.name && !X.P?.slams && !X.P?.projectile) T.hitBy(1, false); },   // another hit of yours reaching it (area's touch)
-          mwtTouch(C, q, dx, dz, k) {
-            if (!three) { const H = add && C.dmg ? { ...C.dmg.hits, cold: [(C.dmg.hits.cold?.[0] || 0) + add[0], (C.dmg.hits.cold?.[1] || 0) + add[1]] } : C.dmg?.hits;
-              shoot({ ...C, copied: true, mult: C.mult * k, ...(H && { dmg: { ...C.dmg, hits: H }, els: add ? [...new Set([...C.els, 'cold'])] : C.els }) }, q, dx, dz, { range: st.tornado_shot_projectile_range / 10, land: e => mwtBurst(S, e, RB) }); }
-            T.hitBy(1, true);
-          },
-          slam() { later(st.mutewind_slam_trigger_delay_ms / 1000, () => mwtIcySlam(S, T)); T.hitBy(st.tempest_of_the_mutewind_durability_consumed_by_slams, false); },
-          tick(dt, e) { if (Math.random() < dt * 12) { const a = rnd(TAU), h = rnd(2), w = r * (.4 + h * .4); fx.emit(1, { p: { x: e.pos.x + Math.cos(a) * w, y: h, z: e.pos.z + Math.sin(a) * w }, dir: V(-Math.sin(a) * 3, .6, Math.cos(a) * 3), life: .45, size: .2, c: MWT.ice, c2: 'white', k: 1.4 }); } },
-          end() { me.mwt = me.mwt.filter(x => x !== T); } });
-        me.mwt.push(T);
-      }
+    const at = three ? [0, 1, 2].map(k => ({ x: c.x + Math.sin(k * TAU / 3) * 2 * r, z: c.z + Math.cos(k * TAU / 3) * 2 * r })) : [c];
+    hurl(S, 'MutewindTempestImpactExplosionPlayer', at, MWT.ice, (p, self) => ({ r, RB, left: life,
+      broke(proj) { if (proj && sheet().mwtNova) later(delay, () => mwtIcySlam(S, self())); },
+      touch(X) { if (X.name !== S.name && !X.P?.slams && !X.P?.projectile) self().hitBy(1); },
+      onProj(C, q, dx, dz, k) {
+        if (!three) { const H = add && C.dmg ? { ...C.dmg.hits, cold: [(C.dmg.hits.cold?.[0] || 0) + add[0], (C.dmg.hits.cold?.[1] || 0) + add[1]] } : C.dmg?.hits;
+          shoot({ ...C, copied: true, mult: C.mult * k, ...(H && { dmg: { ...C.dmg, hits: H }, els: add ? [...new Set([...C.els, 'cold'])] : C.els }) }, q, dx, dz, { range: st.tornado_shot_projectile_range / 10, land: e => mwtBurst(S, e, RB) }); }
+        self().hitBy(1, true);
+      },
+      onSlam() { later(delay, () => mwtIcySlam(S, self())); self().hitBy(st.tempest_of_the_mutewind_durability_consumed_by_slams); },
+      tick(dt, e) { if (Math.random() < dt * 12) { const a = rnd(TAU), h = rnd(2), w = r * (.4 + h * .4); fx.emit(1, { p: { x: e.pos.x + Math.cos(a) * w, y: h, z: e.pos.z + Math.sin(a) * w }, dir: V(-Math.sin(a) * 3, .6, Math.cos(a) * 3), life: .45, size: .2, c: MWT.ice, c2: 'white', k: 1.4 }); } } }));
+  };
+  // Forge of the Molten One (Redblade): a Molten Sphere. Standing within its radius you gain Redblade-Forged every stack
+  // interval, up to its limit; each Strike you use consumes one to unleash a Flare (the gem's hit: a cone of its length
+  // ahead of you). A Slam of yours reaching it is a Hit on its durability and makes it erupt (its Eruption part over its
+  // radius). The tree's Forged in Pain: its Eruptions' hits grant Redblade-Forged at its chance; Heat Mirage: consuming
+  // one makes a Forged Mirage Echo the Strike (a figure of you uses it again). Going farther from it than its
+  // titan_hand_distance_limit_for_recall recalls the weapon (the stat's name; no text). note: the sphere's size and where
+  // the Mirage stands are the scene's; the stacks last until used (no duration in the data); the Flare's pullback is not
+  // modelled
+  const RBF = { max: 10, glow: 0xff6a1a, core: 0xffc04a, body: 0x6a2a14 };   // BuffDefinitions redblade_forge: BuffLimit 10
+  const rbfGain = () => { me.rbf = Math.min(RBF.max, (me.rbf || 0) + 1); };
+  K.rbforge = S => {
+    if (unthrow(S)) return;
+    const st = S.dmg?.stats || {}, c = { ...(S.at || cursor) }, R = S.A, far = (st.titan_hand_distance_limit_for_recall || 0) / 10, every = st.redblade_forge_stack_interval_ms / 1000;
+    hurl(S, 'RedbladeForgeImpactExplosionPlayer', [c], RBF.glow, (p, self) => ({ r: .5, left: st.redblade_forge_maximum_durability, near: 0,
+      onSlam() {
+        const X = partOf(S, 'RedbladeForgeEruptionPlayer'), T = self(), q = { x: T.pos.x, z: T.pos.z }, ch = sheet().rbErupt;
+        if (X) { fx.glow({ x: q.x, y: .3, z: q.z }, X.A * 1.3, RBF.glow, .4, 2); fx.ring(q, .3, X.A, RBF.core, .4, { a: .7 }); area(q, X.A, X);
+          if (ch) for (const d of inside(q, X.A)) if (!d.dead && inSight(q, d.pos) && Math.random() * 100 < ch) rbfGain(); }
+        T.hitBy(1);
+      },
+      tick(dt, e) {
+        const d = dist(pp, e.pos); if (far && d > far) { e.dur = e.s; return; }
+        if (d <= R && inSight(e.pos, pp)) { if ((e.near += dt) >= every) { e.near -= every; rbfGain(); } } else e.near = 0;
+        if (Math.random() < dt * 10) fx.emit(1, { p: { x: e.pos.x + rnd(-.3, .3), y: rnd(.6, 1.2), z: e.pos.z + rnd(-.3, .3) }, up: 1, life: .6, size: .16, c: RBF.glow, c2: 'ember', k: 1.6 });
+      } }));
+  };
+  // a Strike of yours consuming Redblade-Forged: the Forge's Flare from you along the Strike, and Heat Mirage's echo
+  function rbfFlare(i, S) {
+    const j = byName('Forge of the Molten One'), F = j >= 0 && base(j); if (!F) return;
+    me.rbf--;
+    const L = F.A * (SK.skills[F.name]?.hit?.radius || 10) / (SK.skills[F.name]?.constant?.active_skill_base_area_of_effect_radius || 10);
+    K.sweep({ ...F, src: 'flare', from: { x: pp.x, z: pp.z }, dx: S.dx, dz: S.dz, R: L });
+    if (sheet().rbMirage) { const at = { ...(S.at || cursor) }, p = { x: pp.x - S.dz * 1.2, z: pp.z + S.dx * 1.2 };
+      visage(p, at, { name: 'Forged Mirage', c: RBF.glow, body: RBF.body, glow: .35, a: .85, dark: RBF.body, back: { x: -S.dx, z: -S.dz } }, () => use(i, { at, src: 'mirage', here: true }), S.P, S); }
+  }
+  // Conduit of the Stormy Seas (Brinerot): an electrified Conduit. A Strike of yours reaching it (a Hit on its durability)
+  // Triggers a Living Conduit, up to its limit: each lasts its duration and fires its Living Bolt (a part, chaining its
+  // times) at the nearest enemy at the bolt's cooldown, dispersing after its most bolts. A projectile of yours passing
+  // through it (a Hit) makes it Trigger Brinerot Arc (a part: its projectiles, chaining) at the Arc's cooldown. The tree's
+  // Deadly Current: two Conduits, its Arcs chaining once more; Lightning Strikes: a Strike you use within its radius
+  // Triggers Brinerot Arc too. note: the Conduit's size (the Tempest's), where Living Conduits emerge, how far their bolts
+  // reach (both its secondary radius) and the Arcs' spread (evenly around) are the scene's. ponytail: the Living
+  // Conduits' trigger cooldown (0.2 s, 5 uses) is not modelled, a Strike's pace is slower
+  const BRC = { bolt: 0x9fd4ff, deep: 0x3a7bd5 };
+  K.brconduit = S => {
+    if (unthrow(S)) return;
+    const st = S.dmg?.stats || {}, c = { ...(S.at || cursor) }, R0 = SK.skills[S.name]?.constant?.active_skill_base_area_of_effect_radius || 40;
+    const R2 = S.A * (st.active_skill_base_secondary_area_of_effect_radius || 0) / R0, r = .8, two = sheet().br2;
+    const Z = partOf(S, 'BrinerotLivingLightningZapPlayer'), A = partOf(S, 'BrinerotArcingLightningPlayer');
+    const at = two ? [-1, 1].map(k => ({ x: c.x - (S.dz || 0) * k * 2 * r, z: c.z + (S.dx || 0) * k * 2 * r })) : [c];
+    hurl(S, 'BrinerotConduitImpactExplosionPlayer', at, BRC.bolt, (p, self) => {
+      const arc = () => { const T = self(); if (!A || time < T.arcAt) return; T.arcAt = time + (A.dmg.cooldown || 0) / 1000;
+        const n = A.dmg.stats.base_number_of_projectiles || 1, a0 = rnd(TAU), q = { x: T.pos.x, z: T.pos.z }, ch = (A.dmg.stats.number_of_chains || 0) + (sheet().brChains || 0);
+        fx.ring(q, .2, 1.5, BRC.bolt, .25, { a: .6, y: 1 });
+        for (let k = 0; k < n; k++) { const a = a0 + k * TAU / n; shoot({ ...A, copied: true, arcBeam: true, P: { ...A.P, projectile: true, chains: true }, addChains: ch - (sh(A).chains || 0) }, q, Math.sin(a), Math.cos(a)); } };
+      const living = () => { const T = self(); if (!Z || objs.filter(o => o.brl && !o.dead).length >= st.base_number_of_living_lightning_allowed) return;
+        const a = rnd(TAU), w = rnd(.5, 1) * R2, q = { x: T.pos.x + Math.cos(a) * w, z: T.pos.z + Math.sin(a) * w }, m = fx.orb('lightning', .22); m.position.set(q.x, 1.2, q.z);
+        let left = st.living_lightning_maximum_number_of_attacks, wait = 0;
+        const L = thing(m, st.base_skill_effect_duration / 1000, { brl: true, tick(dt) {
+          if ((wait -= dt) > 0) return; const d = near(q, R2); if (!d) return;
+          wait = Math.max((Z.dmg.cooldown || 0) / 1000, Z.dmg.speed > 0 ? 1 / Z.dmg.speed : 0);
+          chain(m.position.clone(), d, { ...Z, arcBeam: true }, Z.dmg.stats.number_of_chains || 0);
+          if (--left <= 0) L.dur = L.s; } });
+      };
+      return { r, left: st.brinerot_conduit_maximum_durability, arcAt: -9,
+        touch(X) { if (X.name === S.name) return; self().hitBy(1); if (X.P?.strikes) living(); },
+        onProj() { self().hitBy(1); arc(); },
+        onStrike() { if (sheet().brStrike && dist(pp, self().pos) <= S.A) arc(); },
+        tick(dt, e) { if (Math.random() < dt * 14) { const a = rnd(TAU), h = rnd(.2, 2.2); fx.emit(1, { p: { x: e.pos.x + Math.cos(a) * r * .5, y: h, z: e.pos.z + Math.sin(a) * r * .5 }, v: 1.5, life: .2, size: .12, c: BRC.bolt, c2: 'white', k: 2.2 }); } } };
     });
   };
   // Galvanic Field: a buff that raises your shock chance; shocking an enemy consumes it to attach its orb to that enemy,
@@ -15928,8 +16007,9 @@ export function initScene(el, api) {
     // Soaring Midnight: used while its Shield is in flight, Embrace the Fall (its part) in its place, no cooldown used
     const NF = !auto && S.name === 'Soaring Midnight' && objs.find(o => o.nfShield && !o.dead), NX = NF && partOf(S, 'NightfallEmbraceTheFallPlayer');
     if (NX) { const L = SK.skills[S.name]?.parts?.NightfallEmbraceTheFallPlayer; S = { ...NX, label: L?.['label_' + lang] || L?.label || S.label, g: S.g, nfAt: NF }; }
-    if (!auto && me.mwt?.length && S.kind !== 'mwtempest' && P.attack && !weaponStats({ weapon: api.build().items?.offhand })) { toast(t('Cannot Attack with thrown weapon until recalled')); return false; }   // Tempest of the Snowy Peaks
-    const C = !auto && !FB && !NX && !(S.kind === 'mwtempest' && me.mwt?.length) /* recalling its weapon */ && !(S.kind === 'warcry' && sheet().bellow.free) && !(S.kind === 'grenade' && time < me.fervour) /* Explosive Fervour: no cooldown */ && !(S.P?.channel && time - (chanAt[S.name] ?? -9) <= chanGap(S)) /* a channelling going on (Flame Breath): its cooldown was paid as it started */ && S.dmg?.cooldown, ready = C && (cdReady[S.name] = (cdReady[S.name] || []).filter(at => at > time));
+    const mine = me.thrown?.some(T => T.S.name === S.name);   // reusing the skill whose weapon is thrown: a recall
+    if (!auto && !mine && P.attack && me.thrown?.some(T => T.set === wset()) && !weaponStats({ weapon: api.build().items?.offhand })) { toast(t('Cannot Attack with thrown weapon until recalled')); return false; }   // Master at Arms' thrown weapon
+    const C = !auto && !FB && !NX && !mine /* recalling its weapon */ && !(S.kind === 'warcry' && sheet().bellow.free) && !(S.kind === 'grenade' && time < me.fervour) /* Explosive Fervour: no cooldown */ && !(S.P?.channel && time - (chanAt[S.name] ?? -9) <= chanGap(S)) /* a channelling going on (Flame Breath): its cooldown was paid as it started */ && S.dmg?.cooldown, ready = C && (cdReady[S.name] = (cdReady[S.name] || []).filter(at => at > time));
     // one whose game text says a charge can bypass its cooldown (Ice-Tipped Arrows a Frenzy Charge, Fortifying Cry an
     // Endurance Charge: the charge its types say it consumes) spends one instead of waiting
     // (its only use of charges: none spent otherwise)
@@ -16333,6 +16413,7 @@ export function initScene(el, api) {
     if (!auto && P.attack && time < me.palm?.until && me.palm.X && S.name !== 'Staggering Palm' && SK.skills[S.name]?.weapons?.includes('Quarterstaves')) S.palmShot = { X: me.palm.X };
     const run = S.name === 'Bind Spectre' ? () => toast(t('{0}: choose its monster in the Skills tab', S.label)) : S.dmg?.cmd && (!P.toggle || tog[S.name]) ? djinnCast : S.name === "Kelari's Malediction" && tog[S.name] ? kmCommand : K[S.kind] || K.area;
     run(S); whirl(S);
+    if (!auto && P.strikes) { if (me.rbf > 0) rbfFlare(i, S); for (const T of me.thrown || []) T.onStrike?.(); }   // Master at Arms' thrown weapons
     if (!auto) zealotry(S);
     if (archmage(S)) archLook(S);
     if (!auto) apparition(i, S);
@@ -17140,6 +17221,7 @@ export function initScene(el, api) {
     if (me.fallen.length && me.reviveAt < Infinity) b.push(one(api.revive.icon, css('gold'), api.revive.name, '', me.reviveAt - time));   // Reforming Minions: your fallen Reviving Minions come back when it ends
     if (pup()) b.push(one(null, css('chaos'), t('Puppet Master'), me.pup.length, Math.max(...me.pup) - time));
     if (me.demon) b.push(one(icon(me.demon.name), css('fire'), me.demon.label, demon()));
+    if (me.rbf) b.push(one(icon('Forge of the Molten One'), css('fire'), t('Redblade-Forged'), me.rbf));
     if (me.jade) b.push(one(icon('Encase in Jade'), css('cold'), t('Jade'), me.jade));
     if (me.boast) b.push(one(null, css('physical'), t("Runefather's Boast"), me.boast));
     if (souls()) b.push(one(null, css('chaos'), t('Soul Eater'), souls()));
