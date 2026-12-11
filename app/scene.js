@@ -382,7 +382,7 @@ export function initScene(el, api) {
     hudT = 0; keepDungeon(); return d;
   }
   // what an enemy carries from the fight: states, ailment bars, curse and mark, damage over time
-  const clean = d => { d.impales = []; d.burnX = null; d.slows = []; d.gm = d.riven = d.erod = d.spears = d.rfc = d.spectral = null; d.blood = 0; d.dazed = d.smelt = d.attr = d.vile = d.wasting = d.inc = d.halt = d.crushed = d.intim = 0; d.agony = d.destab = null; d.weak = []; d.shards = null; d.pustule = null; d.st = {}; d.burn = {}; d.dots = []; d.curse = d.mark = d.hexes = d.focusMax = d.mag2 = d.burn2 = d.gaps = null; d.frz = d.brk = 0; d.flam = []; d.oil = 0; d.oilSlow = null; d.bar = {}; d.lock = {}; d.imm = {}; d.mag = {}; d.cut = 0; };
+  const clean = d => { d.decay = 0; d.impales = []; d.burnX = null; d.slows = []; d.gm = d.riven = d.erod = d.spears = d.rfc = d.spectral = null; d.blood = 0; d.dazed = d.smelt = d.attr = d.vile = d.wasting = d.inc = d.halt = d.crushed = d.intim = 0; d.agony = d.destab = null; d.weak = []; d.shards = null; d.pustule = null; d.st = {}; d.burn = {}; d.dots = []; d.curse = d.mark = d.hexes = d.focusMax = d.mag2 = d.burn2 = d.gaps = null; d.frz = d.brk = 0; d.flam = []; d.oil = 0; d.oilSlow = null; d.bar = {}; d.lock = {}; d.imm = {}; d.mag = {}; d.cut = 0; };
   const restore = d => {
     const f = d.fig; d.pos.set(d.home.x, 0, d.home.z); d.aggro = false; d.dead = false; d.life = d.max; d.es = d.maxEs; d.fall = d.corpse = d.back = d.lances = d.ignSec = 0; d.by = null; d.sig = ''; d.wind = null; d.wait = rnd(.6, 1.2);
     clean(d);
@@ -813,6 +813,7 @@ export function initScene(el, api) {
     if (!S.src) remnantOn('hit', d, crit);
     if (!S.src && P.attack) { if (P.kind === 'projectile') me.projHit = time; if (P.melee) me.meleeHit = time; }   // for Pursuit and Retreat
     if (!S.src) me.hitAt = time;   // you have hit an enemy recently
+    const HC = S.P?.attack && !HERALD.test(S.src) && onS('Herald of Chayula'); if (HC) d.decay = (d.decay || 0) + (HC.dmg.stats.skill_grants_apply_X_decay_on_hit_with_non_herald_attacks || 0) * decayK(S);   // Herald of Chayula: a non-Herald attack hit inflicts its Decay
     if (!S.P?.trap && S.kind !== 'mark') stealthOut();   // a hit breaks Stealth
     if (!S.src && S.P.spell && Math.random() * 100 < (S.dmg?.sum?.['spells_chance_to_hinder_on_hit_%'] || 0)) d.slows.push({ until: time + HINDER.time * (sheet().hinderTime || 1), pct: -HINDER.slow * slowK(S) });   // the tree's chance to Hinder with spells
     // Rain of Blades: its blades (its chance) fall where the enemy is after its delay, hitting in its area for the attack's
@@ -2722,11 +2723,14 @@ export function initScene(el, api) {
     if (S && sheet().onsKill) me.onsUntil = Math.max(me.onsUntil || 0, time + sheet().onsKill);   // Death Rush: Onslaught on kill
     // heralds: an enemy that dies with the ailment of their element explodes
     for (const k in tog) {
-      const T = tog[k], a = T.kind === 'herald' && !['Herald of Ash', 'Herald of Plague'].includes(k) && (k !== 'Herald of Thunder' || S?.P?.attack) && AILMENT[T.P.el];   // Herald of Ash: ash(); Herald of Thunder: attack kills
+      const T = tog[k], a = T.kind === 'herald' && !['Herald of Ash', 'Herald of Plague', 'Herald of Chayula'].includes(k) && (k !== 'Herald of Thunder' || S?.P?.attack) && AILMENT[T.P.el];   // Herald of Ash: ash(); Herald of Thunder: attack kills
       const ok = k === 'Herald of Blood' || k === 'Herald of the Royal Queen' ? d.blood > 0 : k === 'Herald of Ice' ? frozen && S?.P?.attack && !HERALD.test(S.src) && !dot : st[a] > 0;   // Herald of Ice: an enemy Shattered by a non-Herald attack hit (its text)
       if (a && ok && k === 'Herald of Thunder') { if (!HERALD.test(S?.src) && !dot) hotStorm(T); }   // a Shocked enemy killed by a non-Herald attack hit (its text)
       else if (a && ok) { const bl = d.blood; later(.1, () => herald(T, p, bl, d)); }   // its Blood Loss, before the corpse is cleaned (Herald of Blood: an enemy with Blood Loss, its text)
     }
+    // Herald of Chayula: a non-Herald attack's killing blow Consumes the enemy's Decay for its explosion (hcBlast)
+    if (d.decay > 0 && tog['Herald of Chayula'] && S?.P?.attack && !dot && !HERALD.test(S.src)) { const n = d.decay; later(.1, () => hcBlast(p, n)); }
+    d.decay = 0;
     // Herald of Plague: a poisoned enemy killed spreads its poison to the enemies within its radius, its chance to Hinder them
     const hs = st.poison > 0 && onS('Herald of Plague')?.dmg.stats;
     if (hs) for (const e of inside(p, hs.herald_of_agony_poison_spread_on_kill_radius_base_magnitude_to_grant / 10)) {
@@ -2827,6 +2831,22 @@ export function initScene(el, api) {
     fx.emit(30, { p: at, r: R * .2, v: R * 4, up: 2, life: rnd(.2, .4), size: .05, c: HOT.flash, c2: HOT.spark, k: 2.4, drag: 2 });
     for (let k = 0; k < 4; k++) { const a = rnd(TAU); fx.bolt(V(c.x + Math.cos(a) * R * 1.5, rnd(.2, 1), c.z + Math.sin(a) * R * 1.5), V(c.x, .5, c.z), HOT.ring, rnd(.4, .8), .03, .4); }
     area(c, R, { ...b, src: 'heraldHit', ail: [] });   // its own attack's hit (not the heralds' stand-in, APPROX); never_shock: no ailment of its own (all lightning)
+  }
+  // Decay (KeywordPopups Decay): a skill's rate per minute (its own stats, else its damage over time part's at its level:
+  // Essence Drain), and how much more of it you inflict (increased, per 100 maximum life, a support's more)
+  function decayRate(S) {
+    if (!S || S.dmg?.sum?.cannot_inflict_decay) return 0;
+    const own = S.dmg?.stats?.base_decay_to_inflict_per_minute; if (own) return own;
+    for (const P of Object.values(SK.skills[S.name]?.parts || {})) { const x = P.levels?.[S.dmg?.stats?._level]?.base_decay_to_inflict_per_minute ?? P.constant?.base_decay_to_inflict_per_minute; if (x) return x; }
+    return 0;
+  }
+  const decayK = S => { const u = S?.dmg?.sum || {}; return (1 + ((u['decay_inflicted_+%'] || 0) + (u['decay_inflicted_+%_per_100_max_life'] || 0) * Math.floor(me.maxL / 100)) / 100) * (1 + (u['support_decay_decay_inflicted_+%_final'] || 0) / 100); };
+  // Herald of Chayula's explosion: its chaos damage per Decay consumed over its area (its Explosion: an attack hit not
+  // based on your weapon). note: its base is the Decay consumed, its modifiers not applied here (how is the game's)
+  function hcBlast(p, n) {
+    const i = byName('Herald of Chayula'), b = i >= 0 && mk(i); if (!b) return;
+    say(t('{0} explodes on the kill', b.label), 'chaos'); fx.explode(p, b.A, 'chaos', { soft: true });
+    lifeBlast(p, b.A, { ...b, src: 'herald' }, 'chaos', n * (b.dmg?.stats?.skill_deal_X_chaos_damage_per_decay_consumed || 0));
   }
   function herald(T, p, blood = 0, d) {
     const i = byName(T.name), b = i >= 0 && mk(i); if (!b) return;
@@ -16909,6 +16929,7 @@ export function initScene(el, api) {
       if (d.mark.hound) hmBreak(d); if (d.mark.name === "Sniper's Mark") fx.glow(runeAt(d), .6, SMK.flash, .5, 2.4);   // its rune fading (mark_sniper_end)
       d.mark = null; }   // a seed (Living Bomb, Untether) bursts only from the damage or the kill (their text), not as it runs out
     for (let i = d.dots.length - 1; i >= 0; i--) if ((d.dots[i].s -= dt) <= 0) d.dots.splice(i, 1);
+    for (const o of d.dots) { const R = decayRate(o.S); if (R) d.decay = (d.decay || 0) + R / 60 * dt * decayK(o.S); }   // Decay, while a skill's damage over time that inflicts it is on it
     if (d.pustule) pustule(d, dt);
     if (d.spectral && time >= d.spectral.until) spectralBlow(d);
     if ((d.tick -= dt) <= 0) {   // damage over time: ignite, poison, bleeding and the skills' own, one number per tick
