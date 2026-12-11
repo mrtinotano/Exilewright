@@ -219,7 +219,7 @@ export function initScene(el, api) {
   const EMBANK = { 'Artillery Ballista': { 'skill_speed_+%': 20 }, 'Siege Ballista': { 'tactician_artillery_ballista_aura_damage_+%_final_vs_immobilised_enemies': 25 },
     'Mortar Cannon': { 'non_skill_base_all_damage_%_to_gain_as_fire': 25 }, 'Shockwave Totem': { 'base_skill_area_of_effect_+%': 30 }, 'Ancestral Warrior Totem': { 'glory_generation_+%': 40 },
     'Dark Effigy': { 'damage_over_time_+%': 40 }, 'Spell Totem': { 'critical_strike_chance_+%': 50 } };
-  const embank = () => shC.v.embank ? [...new Set(objs.filter(o => o.embank && !o.dead && inSight(pp, o.pos) && dist(o.pos, pp) <= (shC.v.overgrow?.r || 4)).map(o => o.embank))].map(k => EMBANK[k]) : [];
+  const embank = () => shC.v.embank ? [...new Set(objs.filter(o => o.embank && !o.dead && inSight(pp, o.pos) && dist(o.pos, pp) <= (shC.v.overgrow?.r ?? 4)).map(o => o.embank))].map(k => EMBANK[k]) : [];
   // Virtuous Barrier: the sheet counts every Mote it can hold; the Motes you lack taken off it
   const moteGap = () => { const b = api.build(), M = moteMax(b); if (!M) return null; const all = moteStats(b, M), now = moteStats(b, tog?.['Virtuous Barrier'] ? me.motes : {}); return Object.fromEntries(Object.keys(all).map(k => [k, now[k] - all[k]])); };
   // no Presence while in Stealth (KeywordPopups Stealth): its radius 0 meanwhile
