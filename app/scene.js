@@ -1189,8 +1189,8 @@ export function initScene(el, api) {
       if (a === 'ignite' && !S.src && !v.sim && sheet().igniteSelf) suffer('ignite', o?.dur ?? DUR.ignite, { dot: { dps: v.raw * (o?.eff || 1), el: v.el } });   // the tree's: your ignites reflected to you
     }
     if (a === 'maim') o = { ...o, mag: (o?.mag ?? MAIM.move) * slowK(S) };   // the skill's increased Slow Magnitude of the debuffs it inflicts
-    if (o?.mag && critHit === S && S.dmg.ail?.critAil?.[a]) o = { ...o, mag: o.mag * S.dmg.ail.critAil[a] };
-    if (o?.mag && S.ndK) o = { ...o, mag: o.mag * S.ndK };   // a trap set off by breaking Stealth (Careful Planning)   // a shock / chill from a critical hit
+    if (o?.mag && critHit === S && S.dmg.ail?.critAil?.[a]) o = { ...o, mag: o.mag * S.dmg.ail.critAil[a] };   // a shock / chill from a critical hit
+    if (o?.mag && S.ndK) o = { ...o, mag: o.mag * S.ndK };   // a trap set off by breaking Stealth (Careful Planning)
     if (a === 'bleed') d.red = S.dmg?.sum?.['bleeding_monsters_attack_speed_+%'] != null && S.dmg.sum;   // See Red: they move and attack faster while bleeding
     if (a === 'ignite' && !S.src && !(time < me.earch) && time >= (me.earch ?? -99) + SK.archon_time[1] && Math.random() * 100 < (S.dmg?.sum?.['gain_archon_elemental_when_you_ignite_enemy_chance_%'] || 0)) earchGo(sheet().earch || { time: SK.archon_time[0] });   // Arbiter's Ignition: Elemental Archon
     if (a === 'stun' && !S.src && sheet().ancStun && ['rare', 'unique'].includes(d.stat.rarity)) me.ancNext = time + sheet().ancStun;   // the tree's: the next attack within its seconds is Ancestrally Boosted
