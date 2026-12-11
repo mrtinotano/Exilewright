@@ -7995,7 +7995,7 @@ export function initScene(el, api) {
   // wave where it strikes). ponytail: its charges and Ancestral Cry's Kaom are not kept: none for it, none for you
   // the Squire's figure: the same mannequin as yours (with its own weapons), its colours cast steel blue so it is not
   // taken for you. note: the tint is the scene's
-  const SQ_TINT = new THREE.Color(.62, .74, .95);
+  const SQ_TINT = new THREE.Color(.38, .52, .9);
   const sqDye = m => { if (!m.isMesh || m.userData.dyed || !m.material?.color) return; m.userData.dyed = true; m.material = m.material.clone(); m.material.color.multiply(SQ_TINT); };
   function sqOpts(S) {
     const js = api.build().gems.map((_, j) => j).filter(j => api.usedBy(j)?.name === 'Summon Squire'), ready = {};
