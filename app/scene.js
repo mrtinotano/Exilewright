@@ -7996,7 +7996,8 @@ export function initScene(el, api) {
       if (X.dmg.cooldown) ready[k] = time + X.dmg.cooldown / 1000;
       G.act(clipOf(X.P, X.kind, G.family()), .5);
       const yours = empower; empower = emp;
-      try { asImage(e.pos, () => use(js[k], { at: { x: d.pos.x, z: d.pos.z }, src: 'minionHit', here: true, sq: e, more: X.P.attack ? 1 + (e.rage || 0) / 100 : 1, ...cryOn(X, { x: d.pos.x, z: d.pos.z }) })); } finally { emp = empower; empower = yours; }
+      const at = { x: d.pos.x, z: d.pos.z };
+      try { asImage(e.pos, () => use(js[k], { at, src: 'minionHit', here: true, sq: e, more: X.P.attack ? 1 + (e.rage || 0) / 100 : 1, ...cryOn(X, at) })); } finally { emp = empower; empower = yours; }
       return X.dmg.useTime || (X.dmg.speed ? 1 / X.dmg.speed : 1);   // its time to use it (a Warcry's speed is its cooldown's)
     };
     return { look, bomb, taken: S.dmg?.squireTaken };   // its share of the damage (calc.js squireLife)
@@ -9873,7 +9874,7 @@ export function initScene(el, api) {
   function shcCrash(C, d) { me.shch = null; me.raised = { ...me.raised, until: time }; shcHit(C.S, C.run, { x: pp.x, z: pp.z }, d); }
   // the Squire's (S.sq): it uses it once in reach of its target, so it crashes where it stands. ponytail: no run (its
   // channel, its distance's more damage) for a minion
-  function sqCharge(S) { const d = dummies.filter(x => !x.dead).sort((a, b) => dist(a.pos, S.at) - dist(b.pos, S.at))[0]; if (d) shcHit(S, 0, { x: pp.x, z: pp.z }, d); }
+  function sqCharge(S) { const d = nearest(S.at, 1, e => inSight(pp, e.pos))[0]; if (d) shcHit(S, 0, { x: pp.x, z: pp.z }, d); }
   function shcHit(S, run, at, d) {
     const st = S.dmg.stats, far = st['base_additional_damage_from_distance_+%_final'] || 0;
     const k = Math.min(1, run / (sh(S).travel ?? SIM.travelRange)), Y = { ...S, mult: S.mult * (1 + far * k / 100) }, X = partOf(S, 'ShieldChargeFinalConePlayer');
