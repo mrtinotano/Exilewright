@@ -1344,7 +1344,7 @@ export const dealt = x => !!x && (x.avg != null || Object.keys(x.dot).length > 0
 // different skill used in the past 8 s: all its skills counted, as used in turn.
 const SQ_ATTR = { str: 'additional_strength', dex: 'additional_dexterity', int: 'additional_intelligence' };
 export function squireFor(b, g, sum) {
-  const i = (b.gems || []).indexOf(g), sq = i >= 0 && usedBy(b, i); if (sq?.name !== 'Summon Squire') return null;
+  const i = (b.gems || []).indexOf(g), sq = g.name === 'Summon Squire' ? g : i >= 0 && usedBy(b, i); if (sq?.name !== 'Summon Squire') return null;
   const st = gemStats(sq, sum), per = st.mercenary_companion_attributes_per_socketed_gem_of_attribute || 0, held = (b.gems || []).filter((x, j) => usedBy(b, j) === sq);
   const W = withSupports(sq, sum), s = minionStats(st, companion(W.sum), { ...SK.minion_intrinsic });
   for (const [k, x] of Object.entries(gearStats(b.squire?.items || {}))) s[k] = (s[k] || 0) + x;
@@ -1364,9 +1364,23 @@ export function parryWeapon(b) {
   if (!off || isShield(classOf(off))) return off ? null : classOf(w) === 'Two Hand Swords' && statsOf(w).local_grants_skill_parry_two_handed_sword ? ['Two Hand Swords', w] : null;
   return classOf(off) === 'One Hand Swords' || classOf(off) === 'Daggers' && statsOf(off).local_grants_skill_parry_dagger_if_offhand ? [classOf(off), off] : null;
 }
+// The Squire's life (Summon Squire): the allies' at its level (squireFor) times its monster's (MonsterVarieties 10%), plus
+// its gear's added life, with the more life minions get. Increases and reductions to its life apply to its Toughness
+// instead (the gem's combined_life_+%_instead_applies_%_to_monster_difficulty_tankiness_+%; keywords.json Toughness: at
+// +T% it takes 1 / (1 + T%) of the damage, at -T% 1 + T% of it); with the gem's 80% less damage taken, its share: taken.
+// note: not yet checked against the game's window
+const SQUIRE = 'Metadata/Monsters/Companions/SquirePlayerSummoned';
+function squireLife(b, g, sum, finals) {
+  const SQ = squireFor(b, g, sum), m = enemy(SQUIRE); if (!SQ || !m) return {};
+  const st = gemStats(g, sum), ms = minionStats(st, { ...companion(sum), ...finals }, {});
+  const more = Object.entries(ms).filter(([k]) => /^max(imum)?_life_\+%_final/.test(k)).reduce((t, [, x]) => t * (1 + x / 100), 1);
+  const T = (v(companion(sum), 'minion_maximum_life_+%') + v(SQ.sum, 'maximum_life_+%')) * (st['combined_life_+%_instead_applies_%_to_monster_difficulty_tankiness_+%'] ?? 0) / 100;
+  return { minionLife: Math.round((Math.floor(monster(SQ.b.level, 'AllyLife') * m.life) + v(SQ.sum, 'base_maximum_life')) * more), squireTough: T,
+    squireTaken: (T >= 0 ? 1 / (1 + T / 100) : 1 - T / 100) * (1 + (st['active_skill_minion_damage_taken_+%_final'] || 0) / 100) };
+}
 export function skill(g, b, treeGear) {
   if (g.name === 'Parry' && !g.pw) { const PW = parryWeapon(b); if (PW) return skill({ ...g, pw: PW[0] }, { ...b, items: { ...b.items, weapon: PW[1], offhand: undefined } }, treeGear); }
-  if (!b.squireOf) { const SQ = squireFor(b, g, treeGear); if (SQ) return skill(g, SQ.b, SQ.sum); }   // a skill socketed in Summon Squire: the Squire's
+  if (!b.squireOf && g.name !== 'Summon Squire') { const SQ = squireFor(b, g, treeGear); if (SQ) return skill(g, SQ.b, SQ.sum); }   // a skill socketed in Summon Squire: the Squire's
   if (!onSet(b, g) && SUM_OF) {   // used only with the other weapon set: its weapons, passives and persistent skills
     const o = { ...b, items: { ...b.items }, swap: { ...b.swap } }; swapSet(o, g.wset);
     if (!OTHER_SUM.has(treeGear)) OTHER_SUM.set(treeGear, SUM_OF(o));
@@ -2020,6 +2034,7 @@ export function skill(g, b, treeGear) {
     out.cmd.ail = k.sets.map(s => { const a = ailments({ ...mst, ...s.const }, sum, finals, tags, flags); return { ...a, stun: a.stun * (1 + (mn?.stun || 0) / 100), breakPct: a.breakPct + (mn?.breakPct || 0) }; });
   }
   out.minionLife = mid && !DJ ? minionLife(st, gsum, mid, finals) : null;   // a djinn cannot be damaged
+  if (g.name === 'Summon Squire') Object.assign(out, squireLife(b, g, sum, finals));
   // Pounce's Summon Wolf (Predator's Mark Activating as the marked enemy dies): its Wolf Minion, Wolf Pack's monster
   // (Path of Building 2's minionList: WolfMinion), at the gem's level with the gem's supports, as hits the scene uses
   const WID = part.number_of_wolves_allowed && SK.minions['Wolf Pack']?.[0], wm = WID && minionOf(st, sum, fin, WID, attributes(sum, b?.asc));

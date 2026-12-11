@@ -7969,7 +7969,7 @@ export function initScene(el, api) {
   // Howl's cold, Ferocious Roar's Armour Break. note: its figure is the mannequin; the order of its skills is the scene's
   // ponytail: Seismic Cry's aftershocks and Fortifying Cry's wave are not taken by its attacks, and a Warcry it uses still
   // gives you its Rage, charges, Guard and Ancestral Cry's Kaom; per-actor state if it matters
-  function sqOpts() {
+  function sqOpts(S) {
     const js = api.build().gems.map((_, j) => j).filter(j => api.usedBy(j)?.name === 'Summon Squire'), ready = {};
     let G, n = 0, last, emp = [];
     const cryOn = X => { const o = {}; if (!X.P.attack || NOHIT.has(X.kind) || !X.dmg || flagOf(X.name, 'cannot_be_empowered_by_warcries')) return o;
@@ -7995,11 +7995,11 @@ export function initScene(el, api) {
       try { asImage(e.pos, () => use(js[k], { at: { x: d.pos.x, z: d.pos.z }, src: 'minionHit', here: true, ...cryOn(X) })); } finally { emp = empower; empower = yours; }
       return X.dmg.useTime || (X.dmg.speed ? 1 / X.dmg.speed : 1);   // its time to use it (a Warcry's speed is its cooldown's)
     };
-    return { look, bomb };
+    return { look, bomb, taken: S.dmg?.squireTaken };   // its share of the damage (calc.js squireLife)
   }
   function minionOpts(S) {
     const k = S.name;
-    return k === 'Supporting Fire' ? SF_OPTS : k === 'Spirit Vessel' ? svOpts(S) : k === 'Summon Squire' ? sqOpts() : k === 'Azmerian Wolf' ? { look: wolfLook() } : k === 'Wolf Pack' ? { look: wolfLook(WOLFC, 2.42, wolfIn, 1.13) } : k === 'Summon Infernal Hound' ? { look: houndLook() } : k === 'Cackling Companions' ? { look: hyenaLook(S) } : k === 'Manifest Weapon' ? { look: mwLook(S) } : k === 'Mist Raven' ? { look: ravenLook(S) } : k === 'Rhoa Mount' ? { look: rhoaLook() } : k === 'Wild Protector' ? wbsOpts() : k === 'Skeletal Arsonist' ? { bomb: arsBomb } : k === 'Skeletal Brute' ? { brute: true } : k === 'Skeletal Cleric' ? { idle: true } : k === 'Skeletal Frost Mage' ? { bomb: fmShard } : k === 'Skeletal Storm Mage' ? { chains: djScale(monSkill('ArcSkeletonMageMinion').sets[0], 'number_of_chains', S.dmg.stats), arc: true } : {};
+    return k === 'Supporting Fire' ? SF_OPTS : k === 'Spirit Vessel' ? svOpts(S) : k === 'Summon Squire' ? sqOpts(S) : k === 'Azmerian Wolf' ? { look: wolfLook() } : k === 'Wolf Pack' ? { look: wolfLook(WOLFC, 2.42, wolfIn, 1.13) } : k === 'Summon Infernal Hound' ? { look: houndLook() } : k === 'Cackling Companions' ? { look: hyenaLook(S) } : k === 'Manifest Weapon' ? { look: mwLook(S) } : k === 'Mist Raven' ? { look: ravenLook(S) } : k === 'Rhoa Mount' ? { look: rhoaLook() } : k === 'Wild Protector' ? wbsOpts() : k === 'Skeletal Arsonist' ? { bomb: arsBomb } : k === 'Skeletal Brute' ? { brute: true } : k === 'Skeletal Cleric' ? { idle: true } : k === 'Skeletal Frost Mage' ? { bomb: fmShard } : k === 'Skeletal Storm Mage' ? { chains: djScale(monSkill('ArcSkeletonMageMinion').sets[0], 'number_of_chains', S.dmg.stats), arc: true } : {};
   }
   // Skeletal Storm Mage (its text, its monster's skills: monsters.json). Each Mage casts Arc: lightning to the enemy,
   // Chaining on to its number of others (chain, Arc's look). Used again while they are out, the gem Commands the Mage
