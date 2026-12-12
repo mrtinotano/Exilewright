@@ -68,5 +68,7 @@
  "maker.title": "Ein Build-Ersteller",
  "maker.text": "Gib die Fertigkeiten an, die du spielen willst, und wähle eine Klasse: Er baut den ganzen Charakter um sie herum, von der Waffe und dem Passivbaum bis zur Ausrüstung, den Unterstützungen und einer Bewegungsfertigkeit. Oder drück auf Überrasch mich!",
  "chat.title": "Frag eine KI zu deinem Build",
- "chat.text": "Sprich mit einer KI deiner Wahl über deinen Build: einer auf deinem Computer, der API eines Anbieters mit deinem eigenen Schlüssel oder deinem Claude- oder ChatGPT-Abo. Sie bekommt den Build so, wie ihn der Planer sieht."
+ "chat.text": "Sprich mit einer KI deiner Wahl über deinen Build: einer auf deinem Computer, der API eines Anbieters mit deinem eigenen Schlüssel oder deinem Claude- oder ChatGPT-Abo. Sie bekommt den Build so, wie ihn der Planer sieht.",
+ "alt.maker": "Der Build-Ersteller baut einen Duellanten um Verbluten und Geladener Schlag",
+ "alt.chat": "Claude Code fragen, wie der geöffnete Build widerstandsfähiger wird"
 }

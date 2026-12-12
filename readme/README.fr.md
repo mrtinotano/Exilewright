@@ -167,6 +167,8 @@ bouclier d'énergie, armure, évasion, résistances...
   - L'application respecte les limites de débit du site, une recherche prend donc quelques secondes.
 
 ## Créateur de builds
+<p align="center"><img src="../site/media/maker.webp" width="820" alt="Le créateur de builds faisant un Duelliste autour d'Hémorragie et de Taillade chargée"></p>
+
 Un onglet à part. Il crée un personnage entièrement nouveau autour des aptitudes que vous listez :
 
 - **Aptitudes :** une ou plusieurs, écrites dans n'importe laquelle des onze langues. Chaque aptitude qui inflige des
@@ -182,6 +184,8 @@ Un onglet à part. Il crée un personnage entièrement nouveau autour des aptitu
   build, enregistré et ouvert : celui que vous aviez ne change pas.
 
 ## Chat IA
+<p align="center"><img src="../site/media/chat.webp" width="820" alt="Demander à Claude Code comment rendre le build ouvert plus résistant"></p>
+
 Un onglet à part, pour parler du build ouvert avec l'IA de votre choix. À chaque message, elle reçoit le build tel que
 le planificateur le décrit : classe et ascension, passifs, aptitudes et soutiens, l'équipement avec ses modificateurs et
 les chiffres du planificateur.

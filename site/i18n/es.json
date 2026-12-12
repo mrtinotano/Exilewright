@@ -68,5 +68,7 @@
  "maker.title": "Un creador de builds",
  "maker.text": "Pon las habilidades que quieres jugar y elige una clase: crea el personaje entero en torno a ellas, desde el arma y el árbol de pasivas hasta el equipo, los soportes y una habilidad de movimiento. O pulsa ¡Sorpréndeme!",
  "chat.title": "Pregúntale a una IA por tu build",
- "chat.text": "Habla de tu build con la IA que elijas: una en tu ordenador, la API de un proveedor con tu propia clave o tu suscripción de Claude o ChatGPT. Recibe la build tal como la ve el planificador."
+ "chat.text": "Habla de tu build con la IA que elijas: una en tu ordenador, la API de un proveedor con tu propia clave o tu suscripción de Claude o ChatGPT. Recibe la build tal como la ve el planificador.",
+ "alt.maker": "El creador de builds haciendo un Duelista en torno a Hemorragia y Corte cargado",
+ "alt.chat": "Preguntándole a Claude Code cómo hacer más resistente la build abierta"
 }

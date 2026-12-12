@@ -168,6 +168,8 @@ escudo de energia, armadura, evasão, resistências...
   - O aplicativo respeita os limites de requisições do site, então uma busca leva alguns segundos.
 
 ## Criador de builds
+<p align="center"><img src="../site/media/maker.webp" width="820" alt="O criador de builds fazendo um Duelista em torno de Hemorragia e Corte Energizado"></p>
+
 Tem sua própria aba. Cria um personagem inteiro novo em torno das habilidades que você listar:
 
 - **Habilidades:** uma ou várias, escritas em qualquer um dos onze idiomas. Cada habilidade que causa dano recebe seus
@@ -183,6 +185,8 @@ Tem sua própria aba. Cria um personagem inteiro novo em torno das habilidades q
   que você tinha não muda.
 
 ## Chat de IA
+<p align="center"><img src="../site/media/chat.webp" width="820" alt="Perguntando ao Claude Code como deixar a build aberta mais resistente"></p>
+
 Tem sua própria aba, para conversar sobre a build aberta com a IA que você escolher. A cada mensagem ela recebe a
 build como o planejador a descreve: classe e ascendência, passivas, habilidades e suportes, o equipamento com seus
 modificadores e os números do planejador.

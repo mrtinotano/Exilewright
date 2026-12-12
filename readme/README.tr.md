@@ -168,6 +168,8 @@ enerji kalkanı, zırh, kaçınma, dirençler...
   - Uygulama sitenin istek sınırlarına uyar, bu yüzden bir arama birkaç saniye sürer.
 
 ## Yapılandırma oluşturucu
+<p align="center"><img src="../site/media/maker.webp" width="820" alt="Yapılandırma oluşturucu, İç Kanama ve Yüklü Savuruş etrafında bir Düellocu kuruyor"></p>
+
 Kendi sekmesi var. Listelediğin yeteneklerin etrafında baştan yeni bir karakter kurar:
 
 - **Yetenekler:** bir ya da birkaç tane, on bir dilden herhangi biriyle yazılır. Hasar veren her yetenek kendi destek
@@ -182,6 +184,8 @@ Kendi sekmesi var. Listelediğin yeteneklerin etrafında baştan yeni bir karakt
   açılmış yeni bir yapılandırmadır: elindeki değişmez.
 
 ## Yapay zekâ sohbeti
+<p align="center"><img src="../site/media/chat.webp" width="820" alt="Claude Code'a açık yapılandırmanın nasıl daha dayanıklı olacağını sormak"></p>
+
 Açık yapılandırma hakkında seçtiğin bir yapay zekâyla konuşmak için kendi sekmesi var. Her mesajla yapılandırmayı
 planlayıcının tarif ettiği şekilde alır: sınıf ve yükseliş, pasifler, yetenekler ve destekler, değiştiricileriyle
 ekipman ve planlayıcının sayıları.

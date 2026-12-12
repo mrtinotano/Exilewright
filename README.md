@@ -168,6 +168,8 @@ energy shield, armour, evasion, resistances...
   - The app keeps to the site's rate limits, so a search takes a few seconds.
 
 ## Build creator
+<p align="center"><img src="site/media/maker.webp" width="820" alt="The build creator making a Duelist around Haemorrhage and Charged Slash"></p>
+
 Its own tab. It makes a whole new character around the skills you list:
 
 - **Skills:** one or more, typed in any of the eleven languages. Each skill that deals damage gets its own supports;
@@ -182,6 +184,8 @@ Its own tab. It makes a whole new character around the skills you list:
   the one you had is not changed.
 
 ## AI chat
+<p align="center"><img src="site/media/chat.webp" width="820" alt="Asking Claude Code how to make the build open tankier"></p>
+
 Its own tab, to talk about the build open with an AI of your choice. With each message it gets the build as the
 planner describes it: class and ascendancy, passives, skills and supports, gear with its modifiers, and the planner's
 numbers.
