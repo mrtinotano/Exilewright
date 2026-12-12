@@ -1096,5 +1096,16 @@
  "Mana: {0} spent a second, {1} regenerated, {2} leeched.": "Mana: saniyede {0} harcanan, {1} yenilenen, {2} sömürülen.",
  "Vampirically Boosted": "Vampirik Olarak Geliştirilmiş",
  "Blood Stance": "Blood Stance",
- "Sand Stance": "Sand Stance"
+ "Sand Stance": "Sand Stance",
+ "Build creator": "Yapılandırma oluşturucu",
+ "Picking a weapon and a class…": "Bir silah ve bir sınıf seçiliyor…",
+ "Of the ascendancies of {0}, {1} is the one whose notables raise the damage and toughness the most.": "{0} yükselişleri arasında, kayda değer pasifleriyle hasarı ve sağlamlığı en çok artıran {1}.",
+ "The mana does not last for {0}: its regeneration and leech do not cover the cost.": "{0} için mana yetmiyor: yenilenmesi ve emilimi maliyeti karşılamıyor.",
+ "No build came out for these skills: none of them deals damage the planner can work out with a weapon they can all be used with.": "Bu yetenekler için yapılandırma çıkmadı: hiçbiri, hepsinin kullanılabildiği bir silahla planlayıcının hesaplayabildiği hasar vermiyor.",
+ "Builds a whole new character for the skills you list, with the class and ascendancy you pick or the ones that suit them best. It works as Surprise me! below, with your skills: the weapon is the kind all of them can be used with that deals them the most damage; the tree, the gear and the buffs raise the damage of every skill that deals damage, all weighted the same, and the toughness; each skill gets its own supports. A skill whose mana does not last is said, not left out.": "Listene eklediğin yetenekler için, seçtiğin sınıf ve yükselişle ya da onlara en uygun olanlarla tamamen yeni bir karakter oluşturur. Aşağıdaki Beni şaşırt! gibi çalışır ama senin yeteneklerinle: silah, hepsinin kullanılabildiği ve onlara en çok hasarı veren türdür; ağaç, ekipman ve güçlendirmeler hasar veren her yeteneğin hasarını (hepsi aynı ağırlıkta) ve sağlamlığı artırır; her yetenek kendi destek taşlarını alır. Manası yetmeyen bir yetenek belirtilir ama çıkarılmaz.",
+ "Add a skill…": "Yetenek ekle…",
+ "Class and ascendancy": "Sınıf ve yükseliş",
+ "The one that suits the skills best": "Yeteneklere en uygun olan",
+ "{0}: its best ascendancy": "{0}: en iyi yükselişi",
+ "Create build": "Yapılandırma oluştur"
 }

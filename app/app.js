@@ -1412,6 +1412,7 @@ document.querySelectorAll('nav button').forEach(btn => btn.onclick = () => {
   $('sceneSkills').hidden = v !== 'scene';
   if (v === 'items') renderItems();     // what each item would change depends on the tree and skills as they are now
   if (v === 'opt') renderOpt();
+  if (v === 'maker') renderOpt.maker();
   if (v === 'settings') { renderSettings(); renderLoot(); }
   if (v === 'filter') renderFilter();
   dispatchEvent(new Event('resize'));  // canvas / 3D renderer follow the new width
@@ -1678,8 +1679,8 @@ const renderSkills = initSkills($('skills'), $('skillPanel'), B, () => { save();
 useGeo(geo);
 const renderOpt = initOpt($('opt'), { build: B, id: () => cur, rev: () => rev, sumOf, snap, tree, N, rootOf: b => classRoot(b.asc), splitRoots, jewels: optJewels, total: TOTAL.tree, sockets: b => [...sockOn(b)].filter(isSock), setNodes, showOnTree,
   change: fn => { fn(B()); save(); renderSide(); drawTree(); },
-  // Surprise me!: a new build (the ascendancies with a tree of their own), saved and opened as an imported one is
-  blank, ascs: ascs.filter(a => ascStart(a.name)), add: addBuild, ascBest });
+  // the Build creator's tab and Surprise me!: a new build (the ascendancies with a tree of their own), saved and opened as an imported one is
+  maker: $('maker'), blank, ascs: ascs.filter(a => ascStart(a.name)), add: addBuild, ascBest });
 const lootEl = document.createElement('section');   // the equipment comparison: a section of Settings
 const renderLoot = initLoot(lootEl, { build: B, id: () => cur, sumOf, snap,
   sockets });

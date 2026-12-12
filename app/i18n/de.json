@@ -1096,5 +1096,16 @@
  "Mana: {0} spent a second, {1} regenerated, {2} leeched.": "Mana: {0} pro Sekunde verbraucht, {1} regeneriert, {2} geraubt.",
  "Vampirically Boosted": "Vampirisch verstärkt",
  "Blood Stance": "Bluthaltung",
- "Sand Stance": "Sandhaltung"
+ "Sand Stance": "Sandhaltung",
+ "Build creator": "Build-Ersteller",
+ "Picking a weapon and a class…": "Wähle eine Waffe und eine Klasse…",
+ "Of the ascendancies of {0}, {1} is the one whose notables raise the damage and toughness the most.": "Von den Aszendenzen der Klasse {0} ist {1} die, deren bemerkenswerte Passive den Schaden und die Zähigkeit am meisten erhöhen.",
+ "The mana does not last for {0}: its regeneration and leech do not cover the cost.": "Das Mana reicht nicht für {0}: Regeneration und Raub decken die Kosten nicht.",
+ "No build came out for these skills: none of them deals damage the planner can work out with a weapon they can all be used with.": "Für diese Fertigkeiten ist kein Build herausgekommen: keine verursacht Schaden, den der Planer mit einer Waffe berechnen kann, mit der sich alle verwenden lassen.",
+ "Builds a whole new character for the skills you list, with the class and ascendancy you pick or the ones that suit them best. It works as Surprise me! below, with your skills: the weapon is the kind all of them can be used with that deals them the most damage; the tree, the gear and the buffs raise the damage of every skill that deals damage, all weighted the same, and the toughness; each skill gets its own supports. A skill whose mana does not last is said, not left out.": "Erstellt einen ganz neuen Charakter für die Fertigkeiten deiner Liste, mit der Klasse und Aszendenz, die du wählst, oder denen, die am besten zu ihnen passen. Es funktioniert wie Überrasch mich! (unten), aber mit deinen Fertigkeiten: Die Waffe ist die Art, mit der sich alle verwenden lassen und die ihnen den meisten Schaden gibt; Baum, Ausrüstung und Buffs erhöhen den Schaden jeder Fertigkeit, die Schaden verursacht, alle gleich gewichtet, und die Zähigkeit; jede Fertigkeit bekommt ihre eigenen Unterstützungen. Reicht das Mana für eine Fertigkeit nicht, wird das gesagt, sie wird aber nicht weggelassen.",
+ "Add a skill…": "Fertigkeit hinzufügen…",
+ "Class and ascendancy": "Klasse und Aszendenz",
+ "The one that suits the skills best": "Die, die am besten zu den Fertigkeiten passt",
+ "{0}: its best ascendancy": "{0}: ihre beste Aszendenz",
+ "Create build": "Build erstellen"
 }

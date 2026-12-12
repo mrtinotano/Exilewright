@@ -1096,5 +1096,16 @@
  "Mana: {0} spent a second, {1} regenerated, {2} leeched.": "マナ：毎秒{0}消費、{1}再生、{2}リーチ。",
  "Vampirically Boosted": "吸血の加護",
  "Blood Stance": "ブラッドスタンス",
- "Sand Stance": "サンドスタンス"
+ "Sand Stance": "サンドスタンス",
+ "Build creator": "ビルドクリエイター",
+ "Picking a weapon and a class…": "武器とクラスを選んでいます…",
+ "Of the ascendancies of {0}, {1} is the one whose notables raise the damage and toughness the most.": "{0}のアセンダンシーのうち、ノータブルでダメージと耐久力を最も上げるのは{1}です。",
+ "The mana does not last for {0}: its regeneration and leech do not cover the cost.": "{0}のマナが足りません：再生とリーチでコストをまかなえません。",
+ "No build came out for these skills: none of them deals damage the planner can work out with a weapon they can all be used with.": "これらのスキルではビルドが出ませんでした：すべてを使える武器で、プランナーが計算できるダメージを与えるスキルがありません。",
+ "Builds a whole new character for the skills you list, with the class and ascendancy you pick or the ones that suit them best. It works as Surprise me! below, with your skills: the weapon is the kind all of them can be used with that deals them the most damage; the tree, the gear and the buffs raise the damage of every skill that deals damage, all weighted the same, and the toughness; each skill gets its own supports. A skill whose mana does not last is said, not left out.": "リストに入れたスキルのために、選んだクラスとアセンダンシー（または最も合うもの）で、まったく新しいキャラクターを作ります。下の「おまかせ！」と同じ仕組みで、スキルだけがあなたのものです：武器はすべてのスキルを使えて最もダメージが出る種類。パッシブツリー、装備、バフはダメージを与える各スキルのダメージ（すべて同じ重み）と耐久力を上げ、各スキルに専用のサポートが付きます。マナが足りないスキルはその旨を表示しますが、外しません。",
+ "Add a skill…": "スキルを追加…",
+ "Class and ascendancy": "クラスとアセンダンシー",
+ "The one that suits the skills best": "スキルに最も合うもの",
+ "{0}: its best ascendancy": "{0}：最良のアセンダンシー",
+ "Create build": "ビルドを作成"
 }

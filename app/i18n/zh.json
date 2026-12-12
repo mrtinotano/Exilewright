@@ -1096,5 +1096,16 @@
  "Mana: {0} spent a second, {1} regenerated, {2} leeched.": "魔力：每秒消耗 {0}，回復 {1}，偷取 {2}。",
  "Vampirically Boosted": "吸血強化",
  "Blood Stance": "血腥姿態",
- "Sand Stance": "沙戮姿態"
+ "Sand Stance": "沙戮姿態",
+ "Build creator": "配置產生器",
+ "Picking a weapon and a class…": "正在選擇武器與職業…",
+ "Of the ascendancies of {0}, {1} is the one whose notables raise the damage and toughness the most.": "在{0}的昇華中，{1}的天賦最能提升傷害與坦度。",
+ "The mana does not last for {0}: its regeneration and leech do not cover the cost.": "{0}的魔力不夠：其再生與竊取無法支付消耗。",
+ "No build came out for these skills: none of them deals damage the planner can work out with a weapon they can all be used with.": "這些技能沒有產生配置：沒有任何技能能用一把可使用所有技能的武器，造成規劃器能計算的傷害。",
+ "Builds a whole new character for the skills you list, with the class and ascendancy you pick or the ones that suit them best. It works as Surprise me! below, with your skills: the weapon is the kind all of them can be used with that deals them the most damage; the tree, the gear and the buffs raise the damage of every skill that deals damage, all weighted the same, and the toughness; each skill gets its own supports. A skill whose mana does not last is said, not left out.": "為你列出的技能建立一個全新的角色，使用你選擇的職業與昇華，或最適合它們的。運作方式與下方的「給我驚喜！」相同，只是技能由你決定：武器是所有技能都能使用且傷害最高的種類；天賦樹、裝備與增益會提升每個造成傷害之技能的傷害（權重相同）與坦度；每個技能都有自己的輔助寶石。魔力不夠的技能會註明，但不會被移除。",
+ "Add a skill…": "新增技能…",
+ "Class and ascendancy": "職業與昇華",
+ "The one that suits the skills best": "最適合這些技能的",
+ "{0}: its best ascendancy": "{0}：最佳昇華",
+ "Create build": "建立配置"
 }

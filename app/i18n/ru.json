@@ -1096,5 +1096,16 @@
  "Mana: {0} spent a second, {1} regenerated, {2} leeched.": "Мана: {0} тратится в секунду, {1} восстанавливается, {2} похищается.",
  "Vampirically Boosted": "Подпитка вампирами",
  "Blood Stance": "Стойка крови",
- "Sand Stance": "Стойка песка"
+ "Sand Stance": "Стойка песка",
+ "Build creator": "Создатель билдов",
+ "Picking a weapon and a class…": "Выбираем оружие и класс…",
+ "Of the ascendancies of {0}, {1} is the one whose notables raise the damage and toughness the most.": "Из восхождений класса {0} {1} — то, чьи особые пассивные умения больше всего повышают урон и живучесть.",
+ "The mana does not last for {0}: its regeneration and leech do not cover the cost.": "Маны не хватает для {0}: её регенерация и похищение не покрывают стоимость.",
+ "No build came out for these skills: none of them deals damage the planner can work out with a weapon they can all be used with.": "Для этих умений билд не получился: ни одно не наносит урон, который планировщик может рассчитать с оружием, с которым можно использовать их все.",
+ "Builds a whole new character for the skills you list, with the class and ascendancy you pick or the ones that suit them best. It works as Surprise me! below, with your skills: the weapon is the kind all of them can be used with that deals them the most damage; the tree, the gear and the buffs raise the damage of every skill that deals damage, all weighted the same, and the toughness; each skill gets its own supports. A skill whose mana does not last is said, not left out.": "Создаёт совершенно нового персонажа для умений из вашего списка, с выбранными вами классом и восхождением или с теми, что подходят им лучше всего. Работает как «Удиви меня!» (ниже), но с вашими умениями: оружие — того типа, с которым можно использовать их все и который даёт им больше всего урона; дерево, снаряжение и баффы повышают урон каждого умения, наносящего урон, все с одинаковым весом, и живучесть; у каждого умения свои поддержки. Если маны не хватает для умения, об этом сказано, но умение не убирается.",
+ "Add a skill…": "Добавить умение…",
+ "Class and ascendancy": "Класс и восхождение",
+ "The one that suits the skills best": "Лучше всего подходящее умениям",
+ "{0}: its best ascendancy": "{0}: лучшее восхождение",
+ "Create build": "Создать билд"
 }

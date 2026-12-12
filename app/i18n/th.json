@@ -1096,5 +1096,16 @@
  "Mana: {0} spent a second, {1} regenerated, {2} leeched.": "มานา: ใช้ {0} ต่อวินาที ฟื้นฟู {1} ดูด {2}",
  "Vampirically Boosted": "รับพลังจากแวมไพร์",
  "Blood Stance": "กระบวนท่าโลหิต",
- "Sand Stance": "กระบวนท่าวาลุกา"
+ "Sand Stance": "กระบวนท่าวาลุกา",
+ "Build creator": "ตัวสร้างบิลด์",
+ "Picking a weapon and a class…": "กำลังเลือกอาวุธและคลาส…",
+ "Of the ascendancies of {0}, {1} is the one whose notables raise the damage and toughness the most.": "ในบรรดา Ascendancy ของ {0} {1} คือตัวที่ Notable เพิ่มความเสียหายและความทนทานได้มากที่สุด",
+ "The mana does not last for {0}: its regeneration and leech do not cover the cost.": "มานาไม่พอสำหรับ {0}: การฟื้นฟูและการดูดไม่ครอบคลุมค่าใช้จ่าย",
+ "No build came out for these skills: none of them deals damage the planner can work out with a weapon they can all be used with.": "ไม่ได้บิลด์สำหรับสกิลเหล่านี้: ไม่มีสกิลใดสร้างความเสียหายที่ตัววางแผนคำนวณได้ด้วยอาวุธที่ใช้ได้กับทุกสกิล",
+ "Builds a whole new character for the skills you list, with the class and ascendancy you pick or the ones that suit them best. It works as Surprise me! below, with your skills: the weapon is the kind all of them can be used with that deals them the most damage; the tree, the gear and the buffs raise the damage of every skill that deals damage, all weighted the same, and the toughness; each skill gets its own supports. A skill whose mana does not last is said, not left out.": "สร้างตัวละครใหม่ทั้งหมดสำหรับสกิลในรายการของคุณ ด้วยคลาสและ Ascendancy ที่คุณเลือก หรือที่เข้ากับสกิลมากที่สุด ทำงานเหมือน เซอร์ไพรส์ฉันหน่อย! (ด้านล่าง) แต่ใช้สกิลของคุณ: อาวุธเป็นประเภทที่ใช้ได้กับทุกสกิลและให้ความเสียหายมากที่สุด ต้นไม้ อุปกรณ์ และบัฟเพิ่มความเสียหายของทุกสกิลที่สร้างความเสียหาย (น้ำหนักเท่ากัน) และความทนทาน แต่ละสกิลได้ซัพพอร์ตของตัวเอง สกิลที่มานาไม่พอจะแจ้งให้ทราบ แต่จะไม่ถูกตัดออก",
+ "Add a skill…": "เพิ่มสกิล…",
+ "Class and ascendancy": "คลาสและ Ascendancy",
+ "The one that suits the skills best": "ตัวที่เข้ากับสกิลมากที่สุด",
+ "{0}: its best ascendancy": "{0}: Ascendancy ที่ดีที่สุด",
+ "Create build": "สร้างบิลด์"
 }

@@ -1096,5 +1096,16 @@
  "Mana: {0} spent a second, {1} regenerated, {2} leeched.": "Maná: {0} gastado por segundo, {1} regenerado, {2} absorbido.",
  "Vampirically Boosted": "Fortalecido vampíricamente",
  "Blood Stance": "Postura de sangre",
- "Sand Stance": "Postura de arena"
+ "Sand Stance": "Postura de arena",
+ "Build creator": "Creador de builds",
+ "Picking a weapon and a class…": "Eligiendo un arma y una clase…",
+ "Of the ascendancies of {0}, {1} is the one whose notables raise the damage and toughness the most.": "De las ascendencias de {0}, {1} es la que con sus notables más sube el daño y el aguante.",
+ "The mana does not last for {0}: its regeneration and leech do not cover the cost.": "El maná no alcanza para {0}: su regeneración y su robo no cubren el coste.",
+ "No build came out for these skills: none of them deals damage the planner can work out with a weapon they can all be used with.": "No ha salido ninguna build para estas habilidades: ninguna hace daño que el planificador pueda calcular con un arma con la que se puedan usar todas.",
+ "Builds a whole new character for the skills you list, with the class and ascendancy you pick or the ones that suit them best. It works as Surprise me! below, with your skills: the weapon is the kind all of them can be used with that deals them the most damage; the tree, the gear and the buffs raise the damage of every skill that deals damage, all weighted the same, and the toughness; each skill gets its own supports. A skill whose mana does not last is said, not left out.": "Crea un personaje nuevo entero para las habilidades que pongas en la lista, con la clase y la ascendencia que elijas o las que mejor les vayan. Funciona como ¡Sorpréndeme! (abajo), pero con tus habilidades: el arma es la del tipo con el que se pueden usar todas y que más daño les da; el árbol, el equipo y los beneficios suben el daño de cada habilidad que hace daño, todas con el mismo peso, y el aguante; cada habilidad lleva sus propios soportes. Si el maná no alcanza para una habilidad, se dice, pero no se quita.",
+ "Add a skill…": "Añade una habilidad…",
+ "Class and ascendancy": "Clase y ascendencia",
+ "The one that suits the skills best": "La que mejor les vaya a las habilidades",
+ "{0}: its best ascendancy": "{0}: su mejor ascendencia",
+ "Create build": "Crear build"
 }

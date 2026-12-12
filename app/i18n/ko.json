@@ -1096,5 +1096,16 @@
  "Mana: {0} spent a second, {1} regenerated, {2} leeched.": "마나: 초당 {0} 소비, {1} 재생, {2} 흡수.",
  "Vampirically Boosted": "흡혈귀의 힘 증폭",
  "Blood Stance": "핏빛 태세",
- "Sand Stance": "모래 태세"
+ "Sand Stance": "모래 태세",
+ "Build creator": "빌드 생성기",
+ "Picking a weapon and a class…": "무기와 직업을 고르는 중…",
+ "Of the ascendancies of {0}, {1} is the one whose notables raise the damage and toughness the most.": "{0}의 전직 중 특화 패시브로 피해와 생존력을 가장 많이 올리는 것은 {1}입니다.",
+ "The mana does not last for {0}: its regeneration and leech do not cover the cost.": "{0}의 마나가 부족합니다: 재생과 흡수로 비용을 감당하지 못합니다.",
+ "No build came out for these skills: none of them deals damage the planner can work out with a weapon they can all be used with.": "이 스킬들로는 빌드가 나오지 않았습니다: 모두 사용할 수 있는 무기로 플래너가 계산할 수 있는 피해를 주는 스킬이 없습니다.",
+ "Builds a whole new character for the skills you list, with the class and ascendancy you pick or the ones that suit them best. It works as Surprise me! below, with your skills: the weapon is the kind all of them can be used with that deals them the most damage; the tree, the gear and the buffs raise the damage of every skill that deals damage, all weighted the same, and the toughness; each skill gets its own supports. A skill whose mana does not last is said, not left out.": "목록에 넣은 스킬을 위해, 고른 직업과 전직(또는 가장 잘 맞는 것)으로 완전히 새로운 캐릭터를 만듭니다. 아래 '놀라게 해 줘!'와 같은 방식이지만 스킬은 당신이 고른 것입니다: 무기는 모든 스킬을 쓸 수 있고 피해가 가장 큰 종류이며, 패시브 트리, 장비, 버프는 피해를 주는 각 스킬의 피해(모두 같은 비중)와 생존력을 올리고, 스킬마다 자체 보조 젬이 붙습니다. 마나가 부족한 스킬은 그렇다고 알려 주지만 빼지는 않습니다.",
+ "Add a skill…": "스킬 추가…",
+ "Class and ascendancy": "직업과 전직",
+ "The one that suits the skills best": "스킬에 가장 잘 맞는 것",
+ "{0}: its best ascendancy": "{0}: 가장 좋은 전직",
+ "Create build": "빌드 생성"
 }

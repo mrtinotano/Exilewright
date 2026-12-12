@@ -1096,5 +1096,16 @@
  "Mana: {0} spent a second, {1} regenerated, {2} leeched.": "Mana : {0} dépensé par seconde, {1} régénéré, {2} drainé.",
  "Vampirically Boosted": "Vampiriquement Renforcée",
  "Blood Stance": "Posture du sang",
- "Sand Stance": "Posture du sable"
+ "Sand Stance": "Posture du sable",
+ "Build creator": "Créateur de builds",
+ "Picking a weapon and a class…": "Choix d'une arme et d'une classe…",
+ "Of the ascendancies of {0}, {1} is the one whose notables raise the damage and toughness the most.": "Parmi les ascendances de {0}, {1} est celle dont les passifs notables augmentent le plus les dégâts et la robustesse.",
+ "The mana does not last for {0}: its regeneration and leech do not cover the cost.": "Le mana ne suffit pas pour {0} : sa régénération et son vol ne couvrent pas le coût.",
+ "No build came out for these skills: none of them deals damage the planner can work out with a weapon they can all be used with.": "Aucun build n'est sorti pour ces aptitudes : aucune n'inflige de dégâts que le planificateur puisse calculer avec une arme avec laquelle toutes peuvent être utilisées.",
+ "Builds a whole new character for the skills you list, with the class and ascendancy you pick or the ones that suit them best. It works as Surprise me! below, with your skills: the weapon is the kind all of them can be used with that deals them the most damage; the tree, the gear and the buffs raise the damage of every skill that deals damage, all weighted the same, and the toughness; each skill gets its own supports. A skill whose mana does not last is said, not left out.": "Crée un personnage entièrement nouveau pour les aptitudes de votre liste, avec la classe et l'ascendance que vous choisissez ou celles qui leur conviennent le mieux. Il fonctionne comme Surprenez-moi ! (ci-dessous), mais avec vos aptitudes : l'arme est le type avec lequel toutes peuvent être utilisées et qui leur donne le plus de dégâts ; l'arbre, l'équipement et les bonus augmentent les dégâts de chaque aptitude qui inflige des dégâts, toutes avec le même poids, et la robustesse ; chaque aptitude reçoit ses propres soutiens. Si le mana ne suffit pas pour une aptitude, c'est indiqué, mais elle n'est pas retirée.",
+ "Add a skill…": "Ajouter une aptitude…",
+ "Class and ascendancy": "Classe et ascendance",
+ "The one that suits the skills best": "Celle qui convient le mieux aux aptitudes",
+ "{0}: its best ascendancy": "{0} : sa meilleure ascendance",
+ "Create build": "Créer le build"
 }
