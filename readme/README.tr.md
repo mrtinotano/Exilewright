@@ -305,6 +305,9 @@ Kendi sekmesi var:
 - Bunun dışındaki her şey yalnızca sen istediğinde dışarı gider: seçtiğin site üzerinden içeri aktarılan ya da paylaşılan bir yapılandırma (pobb.in,
   poe.ninja, Maxroll, poe2db, pastebin, rentry), bir eşyayı fiyatladığında ya da ekipman aradığında resmî takas sitesi
   ve para birimini ya da istiflenen bir şeyi fiyatladığında poe2scout.
+- Yapay zekâ sohbeti mesajlarını ve açık yapılandırmayı yalnızca bağladığın yapay zekâya gönderir: bilgisayarındaki bir
+  model sunucusu, API anahtarını kaydettiğin sağlayıcı (Anthropic, OpenAI, Google; anahtar bilgisayarında kalır ve
+  yalnızca o sağlayıcıya gider) ya da aboneliğinle oturum açtığın sağlayıcının kendi programı (Claude Code, Codex).
 
 ## Geri bildirim
 Bir hata ya da oyunla uyuşmayan bir sayı mı buldun, yoksa bir fikrin mi var?

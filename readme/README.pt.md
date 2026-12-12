@@ -305,6 +305,9 @@ Aba própria:
 - Todo o resto só sai quando você pede: uma build importada ou compartilhada pelo site que você escolher (pobb.in,
   poe.ninja, Maxroll, poe2db, pastebin, rentry), o site oficial de comércio quando você avalia um item ou busca equipamento,
   e o poe2scout quando você avalia moedas ou algo empilhável.
+- O chat de IA envia suas mensagens e a build aberta só para a IA que você conectar: um servidor de modelos no seu
+  computador, o provedor cuja chave de API você salvou (Anthropic, OpenAI, Google; a chave fica no seu computador e só vai
+  para esse provedor) ou o programa do próprio provedor em que você entrou com a sua assinatura (Claude Code, Codex).
 
 ## Feedback
 Encontrou um erro, um número que não bate com o jogo ou tem uma ideia?

@@ -301,6 +301,9 @@ macOS에서는 빌드가 `~/Library/Application Support/Exilewright`에 저장�
 - 그 밖의 통신은 내가 요청할 때만 이루어집니다: 선택한 사이트(pobb.in,
   poe.ninja, Maxroll, poe2db, pastebin, rentry)로 가져오거나 공유하는 빌드, 아이템 시세를 확인하거나 장비를 검색할 때의 공식 거래 사이트,
   그리고 화폐나 중첩되는 아이템의 시세를 확인할 때의 poe2scout.
+- AI 채팅은 내 메시지와 열린 빌드를 내가 연결한 AI에만 보냅니다: 내 컴퓨터의 모델 서버, API 키를 저장한 제공업체
+  (Anthropic, OpenAI, Google. 키는 내 컴퓨터에 남고 해당 제공업체에만 전송됩니다), 또는 구독으로 로그인한
+  제공업체의 자체 프로그램(Claude Code, Codex).
 
 ## 피드백
 버그, 게임과 맞지 않는 수치를 발견했거나 아이디어가 있나요?

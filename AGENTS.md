@@ -67,6 +67,13 @@ task seems to need it, stop and ask the maintainer first.
   path the page gives.
 - **What goes out** goes to the fixed hosts in `serve.py` only, never to an address the page gives whole, and never
   with an account's cookie, session, password or token.
+- **The AI chat** (approved by the maintainer on 2026-12-12) is the one place a key is kept: the player's own API key,
+  in the profile's `ai.json` (owner-only), sent to its provider only (the fixed `AI` table in `serve.py`) and never
+  given back to the page. Local models only on `127.0.0.1`. A subscription is used only through the provider's own
+  program, which the player installs and signs in to (the app never sees that sign-in): Claude Code with `--tools ""`
+  and `--safe-mode`, Codex in its read-only sandbox in an empty folder, the API key variables removed from their
+  environment. The build goes to the model as the planner describes it (no text of the build's own), and the answer is
+  text, escaped. Never a sign-in to a provider's website, its cookies or session, or a URL from the page.
 - **The updater** takes only `Exilewright-setup.exe` (Windows) or `Exilewright.dmg` (macOS) from this repository's
   releases, over HTTPS, when the user asks.
 - **The app's window** exposes nothing of Python to the page (no `js_api`).

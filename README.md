@@ -305,6 +305,9 @@ Its own tab:
 - Anything else goes out only when you ask for it: a build imported or shared through the site you pick (pobb.in,
   poe.ninja, Maxroll, poe2db, pastebin, rentry), the official trade site when you price an item or search for gear,
   and poe2scout when you price currency or something that stacks.
+- The AI chat sends your messages and the build open only to the AI you connect: a model server on your computer, the
+  provider whose API key you saved (Anthropic, OpenAI, Google; the key stays on your computer and goes to that provider
+  only), or the provider's own program you signed in to with your subscription (Claude Code, Codex).
 
 ## Feedback
 Found a bug, a number that does not match the game, or have an idea?

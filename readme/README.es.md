@@ -305,6 +305,9 @@ Tiene su propia pestaña:
 - Cualquier otra cosa sale solo cuando la pides: una build importada o compartida a través del sitio que elijas (pobb.in,
   poe.ninja, Maxroll, poe2db, pastebin, rentry), la web de comercio oficial cuando valoras un objeto o buscas equipo,
   y poe2scout cuando valoras moneda o algo que se apila.
+- El chat de IA envía tus mensajes y la build abierta solo a la IA que conectes: un servidor de modelos en tu ordenador,
+  el proveedor cuya clave de API guardaste (Anthropic, OpenAI, Google; la clave se queda en tu ordenador y solo va a ese
+  proveedor) o el programa propio del proveedor en el que iniciaste sesión con tu suscripción (Claude Code, Codex).
 
 ## Comentarios
 ¿Has encontrado un error, un número que no coincide con el juego, o tienes una idea?

@@ -8,6 +8,7 @@ import { PLACED, enemy, search as findEnemies, enemyStats, attacksOf, attackOf, 
 import { SLOTS, SQ_SLOTS, initItems, slotOpen, gearStats, wornItems, statsOf, radiusOf, itemView, setNames, flaskOf, charmOf, swapSet, pieceDef, isQuiver, isFocus, baseOf, known, parseWaystone, formsOf, radiusNamed, socketStats, SOCKETABLES, CHAKRA } from './items.js';
 import { initSkills } from './skills.js';
 import { initOpt } from './optview.js';
+import { initChat } from './chat.js';
 import { toughness, useGeo } from './optimize.js';
 import { initLoot } from './loot.js';
 import { initSettings, watchUpdates, stored, put, ask } from './settings.js';
@@ -1413,6 +1414,7 @@ document.querySelectorAll('nav button').forEach(btn => btn.onclick = () => {
   if (v === 'items') renderItems();     // what each item would change depends on the tree and skills as they are now
   if (v === 'opt') renderOpt();
   if (v === 'maker') renderOpt.maker();
+  if (v === 'chat') renderChat();
   if (v === 'settings') { renderSettings(); renderLoot(); }
   if (v === 'filter') renderFilter();
   dispatchEvent(new Event('resize'));  // canvas / 3D renderer follow the new width
@@ -1687,6 +1689,7 @@ const renderLoot = initLoot(lootEl, { build: B, id: () => cur, sumOf, snap,
 const renderSettings = initSettings($('settings'), lootEl);
 watchUpdates($('updNote'));
 const renderFilter = initFilter($('filter'));
+const renderChat = initChat($('chat'), { build: B, sumOf, N, ascs });
 select(builds[localStorage.getItem(KEY + ':last')] ? localStorage.getItem(KEY + ':last') : Object.keys(builds)[0]);
 $('boot')?.remove();   // the page is ready
 

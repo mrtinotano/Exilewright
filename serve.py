@@ -34,6 +34,9 @@ here.
 folder for the Filter tab; GET plays it from there. Local only.
 /save (POST, body = {"kind": "game" | "json", "name", "text"}) saves a build as a file: a .build in the game's
 BuildPlanner folder, or JSON in Downloads; 200 with the file's path. Local only.
+/ai (GET; POST {provider, model, system, messages}) and /ai/key (POST) are the AI chat's (do_ai): a model on this
+computer, a provider's API with the player's key (kept in the profile's ai.json, never given back to the page), or the
+provider's own program signed in with the player's subscription (AI). Local only.
 /filter (POST, body = {"name", "text", "overwrite"}) saves the Filter tab's .filter in the game's folder (Documents/My
 Games/Path of Exile 2): 409 when that file is there and overwrite is not set, else 200 with the file's path. Local only.
 /settings (GET) -> {"app": the window can go to the notification area, "tray", "startup": it can open with Windows (the
@@ -85,6 +88,7 @@ import shutil
 import signal
 import subprocess
 import sys
+import tempfile
 import threading
 import time
 import webbrowser
@@ -149,6 +153,125 @@ def trade(path, body=None):
             return r.status, r.read(), {k: r.headers[k] for k in PASS if r.headers[k]}
     except HTTPError as e:
         return e.code, e.read(), {k: e.headers[k] for k in PASS if e.headers[k]}
+
+
+# The AI chat (its tab): a model the player connects, in one of three ways, each reaching fixed places only (SECURITY.md):
+#   local: a model server on this computer, on its own port of 127.0.0.1 (Ollama, LM Studio);
+#   key: a provider's API with the player's own key, kept in the profile (ai.json) and sent to that provider only; the
+#     page is told whether there is one, never the key;
+#   plan: the provider's own program, signed in by the player with their subscription (the app never sees that sign-in):
+#     Claude Code with every tool off, Codex in its read-only sandbox in an empty folder; the conversation on its input.
+# What comes back is text the page shows escaped, never runs.
+AI = {
+    'ollama': ('local', 'http://127.0.0.1:11434/v1/'),
+    'lmstudio': ('local', 'http://127.0.0.1:1234/v1/'),
+    'anthropic': ('key', 'https://api.anthropic.com/v1/'),
+    'openai': ('key', 'https://api.openai.com/v1/'),
+    'gemini': ('key', 'https://generativelanguage.googleapis.com/v1beta/openai/'),
+    'claude': ('plan', None),
+    'codex': ('plan', None),
+}
+AI_MODEL = re.compile(r'\w[\w.:/-]{0,99}')   # a model's name ('qwen3:8b', 'hf.co/a/b'): never an option nor a URL of its own
+AI_KEY = re.compile(r'[\x21-\x7e]{8,400}')
+AI_CLAUDE = {'anthropic-version': '2026-10-21'}
+AI_LOCK = threading.Lock()
+
+
+def ai_keys(new=None):
+    """the player's API keys ({provider: key}, in the profile's ai.json); new: {provider: key or '' to forget it}"""
+    path = os.path.join(profile(), 'ai.json')
+    with AI_LOCK:
+        try:
+            with open(path, encoding='utf-8') as f:
+                keys = {k: v for k, v in json.load(f).items() if AI.get(k, ('',))[0] == 'key' and isinstance(v, str)}
+        except (OSError, ValueError, AttributeError):
+            keys = {}
+        if new is None:
+            return keys
+        keys = {k: v for k, v in {**keys, **new}.items() if v}
+        os.makedirs(profile(), exist_ok=True)
+        fd = os.open(path + '.tmp', os.O_WRONLY | os.O_CREAT | os.O_TRUNC, 0o600)   # the owner only (the profile is the user's own folder on Windows)
+        with os.fdopen(fd, 'w', encoding='utf-8') as f:
+            json.dump(keys, f)
+        os.replace(path + '.tmp', path)
+        return keys
+
+
+def ai_call(url, payload=None, headers=None, timeout=300):
+    """a provider's answer (JSON); its error message as the error"""
+    req = Request(url, data=payload and json.dumps(payload).encode(), headers={'Content-Type': 'application/json', **UA, **(headers or {})})
+    try:
+        with urlopen(req, timeout=timeout) as r:
+            return json.loads(r.read())
+    except HTTPError as e:
+        raise RuntimeError(f'{e.code}: {e.read()[:600].decode(errors="replace").strip()}') from None
+
+
+def ai_auth(name):
+    kind, _ = AI[name]
+    if kind == 'local':
+        return {}
+    key = ai_keys().get(name)
+    if not key:
+        raise RuntimeError('no API key saved')
+    return dict(AI_CLAUDE, **{'x-api-key': key}) if name == 'anthropic' else {'Authorization': 'Bearer ' + key}
+
+
+def ai_models(name):
+    """the models a local server or a provider has, by its own list (the chat models only, for OpenAI)"""
+    data = ai_call(AI[name][1] + 'models', headers=ai_auth(name), timeout=3 if AI[name][0] == 'local' else 20).get('data', [])
+    ids = [m['id'].removeprefix('models/') for m in data if isinstance(m, dict) and isinstance(m.get('id'), str)]
+    if name == 'openai':
+        ids = [i for i in ids if re.match(r'(gpt|o\d|chatgpt)', i) and not re.search(r'audio|realtime|transcribe|tts|image|search', i)]
+    if name == 'gemini':
+        ids = [i for i in ids if i.startswith('gemini')]
+    return sorted(i for i in ids if AI_MODEL.fullmatch(i))
+
+
+def ai_cli(name, model, system, messages):
+    """the answer of the provider's own program: one run per message, the conversation so far on its input"""
+    exe = shutil.which(name)
+    if not exe:
+        raise RuntimeError(f'{name} is not installed')
+    talk = '\n\n'.join(('Player: ' if m['role'] == 'user' else 'You: ') + m['content'] for m in messages)
+    prompt = f'{system}\n\nThe conversation so far (answer its last message):\n\n{talk}'
+    gone = {'claude': ('ANTHROPIC_API_KEY', 'ANTHROPIC_AUTH_TOKEN'), 'codex': ('OPENAI_API_KEY',)}[name]   # the plan pays, not an API key
+    env = {k: v for k, v in os.environ.items() if k not in gone}
+    with tempfile.TemporaryDirectory(prefix='exilewright-ai-') as room:   # an empty folder: nothing of the player's around it
+        out = os.path.join(room, 'answer.txt')
+        if name == 'claude':
+            args = [exe, '-p', '--output-format', 'text', '--tools', '', '--safe-mode', '--no-session-persistence']
+        else:
+            args = [exe, 'exec', '--skip-git-repo-check', '--ephemeral', '--ignore-user-config', '--sandbox', 'read-only',
+                    '--disable', 'browser_use', '--disable', 'computer_use', '--disable', 'apps', '-C', room, '-o', out]
+        args += ['--model', model] if model else []
+        if name == 'codex':
+            args.append('-')   # the prompt on its input
+        try:
+            r = subprocess.run(args, input=prompt.encode(), capture_output=True, cwd=room, env=env, timeout=600,
+                               creationflags=getattr(subprocess, 'CREATE_NO_WINDOW', 0))
+        except subprocess.TimeoutExpired:
+            raise RuntimeError(f'{name} did not answer in 10 minutes') from None
+        text = (open(out, encoding='utf-8', errors='replace').read() if name == 'codex' and os.path.exists(out) else r.stdout.decode(errors='replace')).strip()
+        if r.returncode or not text:
+            raise RuntimeError(f'{name}: {(r.stderr or r.stdout).decode(errors="replace").strip()[-600:] or r.returncode}')
+        return text
+
+
+def ai_answer(name, model, system, messages):
+    kind, base = AI[name]
+    if kind == 'plan':
+        return ai_cli(name, model, system, messages)
+    if name == 'anthropic':
+        payload = {'model': model, 'max_tokens': 16000, 'system': system, 'messages': messages}
+        headers = ai_auth(name)
+        if re.match(r'claude-(opus-5|fable-5|sonnet-5-5)', model):   # another model's answer when this one declines
+            payload['fallbacks'], headers['anthropic-beta'] = 'default', 'server-side-fallback-2026-07-01'
+        r = ai_call(base + 'messages', payload, headers)
+        text = ''.join(b.get('text', '') for b in r.get('content', []) if b.get('type') == 'text').strip()
+        return text or ('(the model declined to answer)' if r.get('stop_reason') == 'refusal' else '')
+    r = ai_call(base + 'chat/completions', {'model': model, 'messages': [{'role': 'system', 'content': system}, *messages]}, ai_auth(name))
+    return ((r.get('choices') or [{}])[0].get('message') or {}).get('content') or ''
 
 
 def clipboard():
@@ -868,6 +991,39 @@ class Handler(SimpleHTTPRequestHandler):
         self.reply(200, 'ok')
         threading.Timer(.5, os._exit, (0,)).start()   # once the page has its answer: the new version replaces these files
 
+    def do_ai(self, u, body=None):
+        """the AI chat. GET /ai: what can be used ({keys: providers with a key saved, plans: {program: installed}});
+        GET /ai?models=<provider>: that provider's models; POST /ai/key {provider, key ('' forgets it)};
+        POST /ai {provider, model, system, messages [{role user|assistant, content}]} -> {text}"""
+        q = parse_qs(u.query)
+        try:
+            if body is None and 'models' in q:
+                name = q['models'][0]
+                if AI.get(name, ('',))[0] not in ('local', 'key'):
+                    return self.reply(400, 'not a provider')
+                return self.reply_json(200, json.dumps({'models': ai_models(name)}).encode())
+            if body is None:
+                return self.reply_json(200, json.dumps({'keys': sorted(ai_keys()), 'plans': {k: bool(shutil.which(k)) for k, v in AI.items() if v[0] == 'plan'}}).encode())
+            v = json.loads(body)
+            if u.path == '/ai/key':
+                name, key = v.get('provider'), v.get('key')
+                if AI.get(name, ('',))[0] != 'key' or not isinstance(key, str) or key and not AI_KEY.fullmatch(key):
+                    return self.reply(400, 'not a key')
+                return self.reply_json(200, json.dumps({'keys': sorted(ai_keys({name: key}))}).encode())
+            name, model, system, msgs = v.get('provider'), v.get('model') or '', v.get('system'), v.get('messages')
+            ok = (name in AI and isinstance(model, str) and (not model or AI_MODEL.fullmatch(model)) and (model or AI[name][0] == 'plan')
+                  and isinstance(system, str) and isinstance(msgs, list) and 0 < len(msgs) <= 200
+                  and all(isinstance(m, dict) and m.get('role') in ('user', 'assistant') and isinstance(m.get('content'), str) for m in msgs)
+                  and msgs[-1]['role'] == 'user')
+            if not ok:
+                return self.reply(400, 'not a conversation')
+            msgs = [{'role': m['role'], 'content': m['content']} for m in msgs]
+            return self.reply_json(200, json.dumps({'text': ai_answer(name, model, system, msgs)}).encode())
+        except (ValueError, AttributeError, TypeError):
+            return self.reply(400, 'not JSON')
+        except Exception as e:   # the provider's or the program's own explanation
+            return self.reply(502, str(e))
+
     def do_backup(self, body=None):
         """the builds in a file of their own too (builds.json in the profile), each save of the page: the window's storage
         once lost a week of them (WebView2's leveldb kept the tables it wrote out of its index); the page takes the
@@ -935,6 +1091,8 @@ class Handler(SimpleHTTPRequestHandler):
             return self.do_settings()
         if u.path == '/backup':
             return self.do_backup()
+        if u.path == '/ai':
+            return self.do_ai(u)
         if u.path == '/game':   # the language the game is played in ('en'; '' when its settings file cannot be read)
             return self.reply_json(200, json.dumps({'language': game_setting('language')[:2].lower()}).encode())
         if u.path != '/share/download':
@@ -965,6 +1123,8 @@ class Handler(SimpleHTTPRequestHandler):
             return self.do_settings(body)
         if u.path == '/backup':
             return self.do_backup(body)
+        if u.path in ('/ai', '/ai/key'):
+            return self.do_ai(u, body)
         if u.path == '/filter':
             return self.do_filter(body)
         if u.path == '/filtersound':

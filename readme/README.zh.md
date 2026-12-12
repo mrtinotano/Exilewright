@@ -305,6 +305,8 @@ Grinding Gear Games 所有；輔助寶石數值的解讀來自 Path of Building 
 - 其他一切只有在你要求時才會送出：透過你選擇的網站匯入或分享的 build（pobb.in、
   poe.ninja、Maxroll、poe2db、pastebin、rentry）、你為物品查價或搜尋裝備時的官方交易網站，
   以及你為通貨或可堆疊物品查價時的 poe2scout。
+- AI 聊天只會把你的訊息與開啟的配置送給你連接的 AI：你電腦上的模型伺服器、你儲存了 API 金鑰的提供者
+  （Anthropic、OpenAI、Google；金鑰留在你的電腦，只會傳給該提供者），或你以訂閱登入的提供者自己的程式（Claude Code、Codex）。
 
 ## 意見回饋
 發現錯誤、與遊戲不符的數值，或有想法？

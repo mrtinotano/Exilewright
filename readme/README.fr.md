@@ -304,6 +304,10 @@ Ils ont leur propre onglet :
 - Tout le reste ne sort que lorsque vous le demandez : un build importé ou partagé via le site que vous choisissez (pobb.in,
   poe.ninja, Maxroll, poe2db, pastebin, rentry), le site d'échange officiel quand vous évaluez un objet ou cherchez de l'équipement,
   et poe2scout quand vous évaluez une devise ou un objet empilable.
+- Le chat IA envoie vos messages et le build ouvert uniquement à l'IA que vous connectez : un serveur de modèles sur
+  votre ordinateur, le fournisseur dont vous avez enregistré la clé d'API (Anthropic, OpenAI, Google ; la clé reste sur
+  votre ordinateur et ne va qu'à ce fournisseur), ou le programme du fournisseur auquel vous vous êtes connecté avec
+  votre abonnement (Claude Code, Codex).
 
 ## Retours
 Vous avez trouvé un bug, un chiffre qui ne correspond pas au jeu, ou vous avez une idée ?

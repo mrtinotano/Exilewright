@@ -22,5 +22,8 @@ Only the latest release is supported: a fix goes into the next one.
 - It writes only its own data (`%LOCALAPPDATA%\Exilewright`, on macOS `~/Library/Application Support/Exilewright`) and the files you ask for: a loot filter, its sounds and a
   build for the game's planner in the game's folder (`Documents\My Games\Path of Exile 2`), and an exported build in
   Downloads.
+- The AI chat, if you use it, keeps the API key you paste in that same folder (`ai.json`, readable by your account
+  only) and sends it only to that provider. With your subscription it runs the provider's own program (Claude Code with
+  every tool off, Codex in its read-only sandbox in an empty folder), which you sign in to yourself.
 - It never asks for your Path of Exile account, password or session. What goes out, and when, is listed under
   [Privacy](README.md#privacy).

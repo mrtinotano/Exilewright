@@ -305,6 +305,10 @@ Ein eigener Reiter:
 - Alles andere wird nur gesendet, wenn du es veranlasst: ein Build, der über die von dir gewählte Seite importiert oder geteilt wird (pobb.in,
   poe.ninja, Maxroll, poe2db, pastebin, rentry), die offizielle Handelsseite, wenn du einen Gegenstand bepreist oder Ausrüstung suchst,
   und poe2scout, wenn du Währung oder Stapelbares bepreist.
+- Der KI-Chat sendet deine Nachrichten und den geöffneten Build nur an die KI, die du verbindest: einen Modellserver auf
+  deinem Computer, den Anbieter, dessen API-Schlüssel du gespeichert hast (Anthropic, OpenAI, Google; der Schlüssel bleibt
+  auf deinem Computer und geht nur an diesen Anbieter), oder das eigene Programm des Anbieters, bei dem du dich mit deinem
+  Abo angemeldet hast (Claude Code, Codex).
 
 ## Feedback
 Einen Fehler gefunden, eine Zahl, die nicht zum Spiel passt, oder eine Idee?
