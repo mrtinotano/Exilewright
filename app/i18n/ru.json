@@ -1125,5 +1125,14 @@
  "{0} is not running on this computer, or has no model downloaded.": "{0} не запущен на этом компьютере или в нём нет загруженных моделей.",
  "On this computer": "На этом компьютере",
  "With an API key": "С API-ключом",
- "With your subscription": "С вашей подпиской"
+ "With your subscription": "С вашей подпиской",
+ "Effort": "Усилие",
+ "its own default ({0})": "его значение по умолчанию ({0})",
+ "No reasoning": "Без рассуждений",
+ "Minimal effort": "Минимальное усилие",
+ "Low effort": "Низкое усилие",
+ "Medium effort": "Среднее усилие",
+ "High effort": "Высокое усилие",
+ "Extra-high effort": "Очень высокое усилие",
+ "Maximum effort": "Максимальное усилие"
 }

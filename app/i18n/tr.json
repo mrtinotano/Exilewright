@@ -1125,5 +1125,14 @@
  "{0} is not running on this computer, or has no model downloaded.": "{0} bu bilgisayarda çalışmıyor ya da indirilmiş bir modeli yok.",
  "On this computer": "Bu bilgisayarda",
  "With an API key": "API anahtarıyla",
- "With your subscription": "Aboneliğinle"
+ "With your subscription": "Aboneliğinle",
+ "Effort": "Çaba",
+ "its own default ({0})": "kendi varsayılanı ({0})",
+ "No reasoning": "Akıl yürütme yok",
+ "Minimal effort": "En az çaba",
+ "Low effort": "Düşük çaba",
+ "Medium effort": "Orta çaba",
+ "High effort": "Yüksek çaba",
+ "Extra-high effort": "Çok yüksek çaba",
+ "Maximum effort": "En yüksek çaba"
 }

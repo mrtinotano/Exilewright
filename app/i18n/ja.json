@@ -1125,5 +1125,14 @@
  "{0} is not running on this computer, or has no model downloaded.": "{0}はこのコンピューターで起動していないか、モデルがダウンロードされていません。",
  "On this computer": "このコンピューター",
  "With an API key": "APIキー",
- "With your subscription": "サブスクリプション"
+ "With your subscription": "サブスクリプション",
+ "Effort": "思考レベル",
+ "its own default ({0})": "プログラムの既定（{0}）",
+ "No reasoning": "推論なし",
+ "Minimal effort": "最小",
+ "Low effort": "低",
+ "Medium effort": "中",
+ "High effort": "高",
+ "Extra-high effort": "非常に高い",
+ "Maximum effort": "最大"
 }

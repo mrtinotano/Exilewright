@@ -1125,5 +1125,14 @@
  "{0} is not running on this computer, or has no model downloaded.": "{0} ไม่ได้ทำงานอยู่บนคอมพิวเตอร์นี้ หรือยังไม่มีโมเดลที่ดาวน์โหลดไว้",
  "On this computer": "บนคอมพิวเตอร์นี้",
  "With an API key": "ด้วยคีย์ API",
- "With your subscription": "ด้วยการสมัครสมาชิก"
+ "With your subscription": "ด้วยการสมัครสมาชิก",
+ "Effort": "ระดับความพยายาม",
+ "its own default ({0})": "ค่าเริ่มต้นของโปรแกรม ({0})",
+ "No reasoning": "ไม่ใช้การให้เหตุผล",
+ "Minimal effort": "ความพยายามต่ำสุด",
+ "Low effort": "ความพยายามต่ำ",
+ "Medium effort": "ความพยายามปานกลาง",
+ "High effort": "ความพยายามสูง",
+ "Extra-high effort": "ความพยายามสูงมาก",
+ "Maximum effort": "ความพยายามสูงสุด"
 }

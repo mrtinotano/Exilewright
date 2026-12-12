@@ -1125,5 +1125,14 @@
  "{0} is not running on this computer, or has no model downloaded.": "{0} 沒有在這台電腦上執行，或沒有下載任何模型。",
  "On this computer": "在這台電腦上",
  "With an API key": "使用 API 金鑰",
- "With your subscription": "使用你的訂閱"
+ "With your subscription": "使用你的訂閱",
+ "Effort": "思考程度",
+ "its own default ({0})": "程式預設（{0}）",
+ "No reasoning": "不推理",
+ "Minimal effort": "最低",
+ "Low effort": "低",
+ "Medium effort": "中",
+ "High effort": "高",
+ "Extra-high effort": "很高",
+ "Maximum effort": "最高"
 }

@@ -1125,5 +1125,14 @@
  "{0} is not running on this computer, or has no model downloaded.": "{0} läuft auf diesem Computer nicht oder hat kein Modell heruntergeladen.",
  "On this computer": "Auf diesem Computer",
  "With an API key": "Mit einem API-Schlüssel",
- "With your subscription": "Mit deinem Abo"
+ "With your subscription": "Mit deinem Abo",
+ "Effort": "Aufwand",
+ "its own default ({0})": "sein Standard ({0})",
+ "No reasoning": "Kein Nachdenken",
+ "Minimal effort": "Minimaler Aufwand",
+ "Low effort": "Geringer Aufwand",
+ "Medium effort": "Mittlerer Aufwand",
+ "High effort": "Hoher Aufwand",
+ "Extra-high effort": "Sehr hoher Aufwand",
+ "Maximum effort": "Maximaler Aufwand"
 }

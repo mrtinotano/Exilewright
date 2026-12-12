@@ -172,6 +172,7 @@ AI = {
     'codex': ('plan', None),
 }
 AI_MODEL = re.compile(r'\w[\w.:/-]{0,99}')   # a model's name ('qwen3:8b', 'hf.co/a/b'): never an option nor a URL of its own
+AI_EFFORT = re.compile(r'[a-z]{1,12}')   # a model's effort as its provider names it ('low', 'xhigh'): a word, nothing else
 AI_KEY = re.compile(r'[\x21-\x7e]{8,400}')
 AI_CLAUDE = {'anthropic-version': '2026-10-21'}
 AI_LOCK = threading.Lock()
@@ -218,19 +219,29 @@ def ai_auth(name):
 
 
 def ai_models(name):
-    """the models a provider offers, by its own list: [[id, name]...] and the one it uses unless told (None: the app picks).
+    """the models a provider offers, by its own list: [[id, name, efforts it takes, its own effort]...] and the one it uses
+    unless told (None: the app picks). The efforts as the provider lists them (Claude's API, Claude Code, Codex); [] where its
+    list says nothing of them.
     A local server or an API: its models endpoint (the chat models only, for OpenAI and Google). The provider's own program:
     Claude Code answers its initialize request with its models, Codex's app server its model/list: no model runs."""
     if AI[name][0] == 'plan':
         return ai_plan_models(name)
     data = ai_call(AI[name][1] + ('models?limit=1000' if name == 'anthropic' else 'models'), headers=ai_auth(name),
                    timeout=3 if AI[name][0] == 'local' else 20).get('data', [])
+    if name == 'anthropic':
+        L = [m for m in data if isinstance(m, dict) and isinstance(m.get('id'), str) and AI_MODEL.fullmatch(m['id'])]
+        eff = lambda m: [e for e in ('low', 'medium', 'high', 'xhigh', 'max') if (((m.get('capabilities') or {}).get('effort') or {}).get(e) or {}).get('supported')]
+        return [[m['id'], str(m.get('display_name') or m['id'])[:60], eff(m), None] for m in L], None
     ids = [m['id'].removeprefix('models/') for m in data if isinstance(m, dict) and isinstance(m.get('id'), str)]
     if name == 'openai':
         ids = [i for i in ids if re.match(r'(gpt|o\d|chatgpt)', i) and not re.search(r'audio|realtime|transcribe|tts|image|search', i)]
     if name == 'gemini':
         ids = [i for i in ids if i.startswith('gemini')]
-    return [[i, i] for i in sorted(i for i in ids if AI_MODEL.fullmatch(i))], None
+    return [[i, i, [], None] for i in sorted(i for i in ids if AI_MODEL.fullmatch(i))], None
+
+
+def efforts(L):
+    return [e for e in L if isinstance(e, str) and AI_EFFORT.fullmatch(e)] if isinstance(L, list) else []
 
 
 def ai_plan_models(name):
@@ -262,12 +273,15 @@ def ai_plan_models(name):
                     continue
                 if name == 'claude' and isinstance(j, dict) and j.get('type') == 'control_response':
                     L = ((j.get('response') or {}).get('response') or {}).get('models') or []
-                    L = [[m['value'], m.get('displayName') or m['value']] for m in L if isinstance(m, dict) and isinstance(m.get('value'), str)]
-                    return [[i, str(n)[:60]] for i, n in L if AI_MODEL.fullmatch(i)], 'default'
+                    L = [m for m in L if isinstance(m, dict) and isinstance(m.get('value'), str) and AI_MODEL.fullmatch(m['value'])]
+                    return [[m['value'], str(m.get('displayName') or m['value'])[:60], efforts(m.get('supportedEffortLevels')), None] for m in L], 'default'
                 if name == 'codex' and isinstance(j, dict) and j.get('id') == 2:
                     L = [m for m in (j.get('result') or {}).get('data') or [] if isinstance(m, dict) and isinstance(m.get('model'), str) and not m.get('hidden')]
                     L = [m for m in L if AI_MODEL.fullmatch(m['model'])]
-                    return [[m['model'], str(m.get('displayName') or m['model'])[:60]] for m in L], next((m['model'] for m in L if m.get('isDefault')), None)
+                    return [[m['model'], str(m.get('displayName') or m['model'])[:60],
+                             efforts([e.get('reasoningEffort') for e in m.get('supportedReasoningEfforts') or [] if isinstance(e, dict)]),
+                             m.get('defaultReasoningEffort') if AI_EFFORT.fullmatch(str(m.get('defaultReasoningEffort'))) else None]
+                            for m in L], next((m['model'] for m in L if m.get('isDefault')), None)
             raise RuntimeError(f'{name} did not list its models: sign in to it in a terminal first')
         finally:
             late.cancel()
@@ -275,7 +289,7 @@ def ai_plan_models(name):
             p.wait()
 
 
-def ai_cli(name, model, system, messages):
+def ai_cli(name, model, system, messages, effort=''):
     """the answer of the provider's own program: one run per message, the conversation so far on its input"""
     exe = shutil.which(name)
     if not exe:
@@ -292,6 +306,8 @@ def ai_cli(name, model, system, messages):
             args = [exe, 'exec', '--skip-git-repo-check', '--ephemeral', '--ignore-user-config', '--sandbox', 'read-only',
                     '--disable', 'browser_use', '--disable', 'computer_use', '--disable', 'apps', '-C', room, '-o', out]
         args += ['--model', model] if model and model != 'default' else []   # Claude Code's 'default': its own choice
+        if effort:   # one of those the program listed for the model
+            args += ['--effort', effort] if name == 'claude' else ['-c', f'model_reasoning_effort="{effort}"']
         if name == 'codex':
             args.append('-')   # the prompt on its input
         try:
@@ -305,12 +321,14 @@ def ai_cli(name, model, system, messages):
         return text
 
 
-def ai_answer(name, model, system, messages):
+def ai_answer(name, model, system, messages, effort=''):
     kind, base = AI[name]
     if kind == 'plan':
-        return ai_cli(name, model, system, messages)
+        return ai_cli(name, model, system, messages, effort)
     if name == 'anthropic':
         payload = {'model': model, 'max_tokens': 16000, 'system': system, 'messages': messages}
+        if effort:
+            payload['output_config'] = {'effort': effort}
         headers = ai_auth(name)
         if re.match(r'claude-(opus-5|fable-5|sonnet-5-5)', model):   # another model's answer when this one declines
             payload['fallbacks'], headers['anthropic-beta'] = 'default', 'server-side-fallback-2026-07-01'
@@ -1058,15 +1076,16 @@ class Handler(SimpleHTTPRequestHandler):
                 if AI.get(name, ('',))[0] != 'key' or not isinstance(key, str) or key and not AI_KEY.fullmatch(key):
                     return self.reply(400, 'not a key')
                 return self.reply_json(200, json.dumps({'keys': sorted(ai_keys({name: key}))}).encode())
-            name, model, system, msgs = v.get('provider'), v.get('model') or '', v.get('system'), v.get('messages')
+            name, model, system, msgs, effort = v.get('provider'), v.get('model') or '', v.get('system'), v.get('messages'), v.get('effort') or ''
             ok = (name in AI and isinstance(model, str) and (not model or AI_MODEL.fullmatch(model)) and (model or AI[name][0] == 'plan')
+                  and isinstance(effort, str) and (not effort or AI_EFFORT.fullmatch(effort) and name in ('anthropic', 'claude', 'codex'))
                   and isinstance(system, str) and isinstance(msgs, list) and 0 < len(msgs) <= 200
                   and all(isinstance(m, dict) and m.get('role') in ('user', 'assistant') and isinstance(m.get('content'), str) for m in msgs)
                   and msgs[-1]['role'] == 'user')
             if not ok:
                 return self.reply(400, 'not a conversation')
             msgs = [{'role': m['role'], 'content': m['content']} for m in msgs]
-            return self.reply_json(200, json.dumps({'text': ai_answer(name, model, system, msgs)}).encode())
+            return self.reply_json(200, json.dumps({'text': ai_answer(name, model, system, msgs, effort)}).encode())
         except (ValueError, AttributeError, TypeError):
             return self.reply(400, 'not JSON')
         except Exception as e:   # the provider's or the program's own explanation
