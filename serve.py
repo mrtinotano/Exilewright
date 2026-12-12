@@ -10,6 +10,8 @@ Endpoints are the ones Path of Building 2 uses (src/Modules/BuildSiteTools.lua).
 /pob (GET) gives the page the builds saved in Path of Building 2 on this computer, to import one without copying its
 code: their file names, the last saved first, or with ?name=<one of them> its XML. A character of the account gets
 here that way: the game's site hands characters only to programs registered with it, and Path of Building is one.
+With ?character, the game's answer for the character Path of Building 2 imported last (poe_api_response.json, a fixed
+file it keeps): its gear and gems even where Path of Building does not know them yet (a new patch's bases and gems).
 
 /trade/... passes the gear search (trade.js) on to the official trade site's API, pathofexile.com/api/trade2:
   GET  /trade/data/<stats|filters|leagues|static>   what can be searched (kept in memory)
@@ -702,6 +704,12 @@ class Handler(SimpleHTTPRequestHandler):
         except OSError:   # no Path of Building 2 here
             names = []
         name = parse_qs(u.query).get('name', [''])[0]
+        if 'character' in parse_qs(u.query, keep_blank_values=True):   # that file as it is: the page reads it as data
+            try:
+                with open(POB_API, 'rb') as f:
+                    return self.reply_json(200, f.read())
+            except OSError:
+                return self.reply(404, 'no character imported in Path of Building 2')
         if 'order' in parse_qs(u.query, keep_blank_values=True):   # that character's skill gems in the game's skill slots, left to right
             try:
                 with open(POB_API, encoding='utf-8') as f:

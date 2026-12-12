@@ -15,7 +15,7 @@ import { initFilter } from './filter.js';
 import { SEARCH_SLOTS, siteQuery, listingQuery } from './trade.js';
 import { diff, impactHtml } from './impact.js';
 import { SK } from './skilldata.js';
-import { encode, decode, toXML, fromXML, SITES, upload, download, toBuildFile, buildFileName } from './share.js';
+import { encode, decode, toXML, fromXML, fromCharacter, SITES, upload, download, toBuildFile, buildFileName } from './share.js';
 
 const $ = id => document.getElementById(id);
 import { load } from './data.js';
@@ -145,7 +145,7 @@ function renderSide() {
   // builds of the same name (versions of one build) told apart by their level
   const names = Object.values(builds).map(x => x.name);
   $('buildList').innerHTML = Object.entries(builds).map(([id, x]) => `<option value="${id}" ${id === cur ? 'selected' : ''}>${esc(x.name)}${names.indexOf(x.name) !== names.lastIndexOf(x.name) ? ' · ' + t('Level {0}', x.level) : ''}</option>`).join('');
-  $('pobAgain').hidden = !b.pob; if (b.pob) $('pobAgain').title = t('Import «{0}» again from Path of Building 2, with the changes made there', b.pob.split('#')[0]);
+  $('pobAgain').hidden = !b.pob; if (b.pob) $('pobAgain').title = t('Import «{0}» again from Path of Building 2, with the changes made there', b.pob.split('#')[0].replace(/^character:/, ''));
   $('notes').value = b.notes;
   $('notesBtn').textContent = t('Notes') + (b.notes ? ' •' : '');
   renderStats();
@@ -531,7 +531,7 @@ $('sceneSkills').onclick = e => {
 };
 const markCard = i => { document.querySelectorAll('#sceneSkills .sk-card').forEach(c => c.classList.toggle('on', +c.dataset.card === i)); renderEnemy(); };
 // ---------- share: Path of Building 2 code, build sites, JSON file
-const shareCtx = () => ({ stats: b => character(b, treeSum()), N, gems, ascs, clsOf, ascStart, classRoot, roots: ROOTS, maxSockets: SK.max_support_sockets || 5, quests: QUESTS, questPick });
+const shareCtx = () => ({ stats: b => character(b, treeSum()), N, gems, ascs, clsOf, ascStart, classRoot, roots: ROOTS, jewelSlots: (tree.jewel_slots || []).map(String), maxSockets: SK.max_support_sockets || 5, quests: QUESTS, questPick });
 // what makes two builds the same one, whatever their name: an import of a build that is already here opens that one
 // instead of adding a copy (clicking Import again, or the same Path of Building file twice, used to pile them up)
 const canon = x => Array.isArray(x) ? '[' + x.map(canon).join() + ']' : x && typeof x === 'object' ? '{' + Object.keys(x).sort().map(k => k + ':' + canon(x[k])).join() + '}' : JSON.stringify(x ?? null);
@@ -587,12 +587,19 @@ const openShare = async (exporting, again) => {
   // the builds saved in Path of Building 2 on this computer (serve.py lists them): picking one imports it. That is how a
   // character of the account gets here, the game's site hands them to registered programs only
   const pob = d.querySelector('[data-pob]');
-  if (pob) fetch('pob').then(r => r.ok ? r.json() : []).catch(() => []).then(names => {
-    if (again && !names.includes(again)) inmsg.textContent = t('«{0}» is not among the builds of Path of Building 2 on this computer.', again.replace(/\.xml$/i, ''));
-    if (!names.length) return;
-    pob.innerHTML = `<option value="">${t('From Path of Building 2 on this computer…')}</option>` + names.map(n => `<option value="${esc(n)}">${esc(n.replace(/\.xml$/i, ''))}</option>`).join('');
+  // and first the character it imported last, as the game gave it (pob?character): all its gear and gems, those of a patch
+  // Path of Building does not know yet too (the build it saves leaves them out)
+  let char = null;
+  if (pob) Promise.all([fetch('pob').then(r => r.ok ? r.json() : []).catch(() => []), fetch('pob?character').then(r => r.ok ? r.json() : null).catch(() => null)]).then(([names, j]) => {
+    const c = j?.character;
+    char = c && typeof c.name === 'string' && Array.isArray(c.equipment) ? j : null;
+    const mine = char && again === 'character:' + c.name + '.xml';   // a character's build again: that character, if it is still the last one imported
+    if (again && !names.includes(again) && !mine) inmsg.textContent = t('«{0}» is not among the builds of Path of Building 2 on this computer.', again.replace(/^character:|\.xml$/gi, ''));
+    if (!names.length && !char) return;
+    pob.innerHTML = `<option value="">${t('From Path of Building 2 on this computer…')}</option>` + (char ? `<option value="\u0001">${esc(t('The character it imported last: {0}', `${c.name} (${c.class} ${c.level})`))}</option>` : '')
+      + names.map(n => `<option value="${esc(n)}">${esc(n.replace(/\.xml$/i, ''))}</option>`).join('');
     pob.hidden = false;
-    if (names.includes(again)) { pob.value = again; pob.onchange(); }
+    if (names.includes(again) || mine) { pob.value = mine ? '\u0001' : again; pob.onchange(); }
   });
   // a build's skills in the order of the game's skill panel: first the skills the tree and items grant, in the order Path
   // of Building 2 lists them (its groups with a source: the tree's, then the items'), then those in the skill slots, left
@@ -606,9 +613,9 @@ const openShare = async (exporting, again) => {
     b.gems = groups.sort((x, y) => at(x[0].name) - at(y[0].name)).flat();
   };
   // a build from Path of Building's XML; one picked there goes by its file's name, the one it was saved under
-  const importXML = (xml, name, order) => {
-    const ctx = shareCtx(), { build, warn, specs, active, granted } = fromXML(xml, ctx, blank);
-    if (name) build.name = name;
+  const importXML = (xml, name, order) => {   // xml: or a reader of the build, given the context (a character)
+    const ctx = shareCtx(), { build, warn, specs, active, granted } = typeof xml === 'function' ? xml(ctx) : fromXML(xml, ctx, blank);
+    if (name) build.name = name.replace(/^character:/, '');   // a character keeps its own name, its key apart from the files'
     // one from a Path of Building file replaces the build that came from that file (the newest, if several; before builds
     // kept their file, the one of the same name), so changing it there and importing it again updates it; Undo brings it back
     let upd = false, what = '';
@@ -638,7 +645,8 @@ const openShare = async (exporting, again) => {
   };
   if (pob) pob.onchange = async () => {
     if (!pob.value) return;
-    try { importXML(await (await fetch('pob?name=' + encodeURIComponent(pob.value))).text(), pob.value.replace(/\.xml$/i, ''), await fetch('pob?order').then(r => r.ok ? r.json() : []).catch(() => [])); }
+    try { if (pob.value === '\u0001') return importXML(ctx => fromCharacter(char, ctx, blank), 'character:' + char.character.name);
+      importXML(await (await fetch('pob?name=' + encodeURIComponent(pob.value))).text(), pob.value.replace(/\.xml$/i, ''), await fetch('pob?order').then(r => r.ok ? r.json() : []).catch(() => [])); }
     catch (err) { inmsg.textContent = t('Could not import: {0}', err.message); }
   };
   const close = () => { d.remove(); removeEventListener('keydown', key); };

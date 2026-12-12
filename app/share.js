@@ -157,6 +157,80 @@ export function fromXML(xml, ctx, blank, at) {
     granted: [...doc.querySelectorAll('Skill[source]')].map(s => s.querySelector('Gem')?.getAttribute('nameSpec')) };   // the tree's and items' skills, in Path of Building's order
 }
 
+// ---------- the game's answer for a character, as Path of Building 2 keeps the last one it imported (serve.py pob?character):
+// its gear and gems by their names, also those of a patch Path of Building does not know yet (its own file leaves them out)
+const API_SLOT = { Weapon: 'weapon', Offhand: 'offhand', Weapon2: 'swap:weapon', Offhand2: 'swap:offhand', Helm: 'helmet', BodyArmour: 'body',
+  Gloves: 'gloves', Boots: 'boots', Amulet: 'amulet', Ring: 'ring1', Ring2: 'ring2', Ring3: 'ring3', Belt: 'belt' };   // Path of Building's ImportTab slotMap
+const plain = s => String(s ?? '').replace(/\[(?:[^\]|]*\|)?([^\]]*)\]/g, '$1');   // the game's markup: "[Sword|Two Hand Sword]" -> "Two Hand Sword"
+const modLines = (mods, tag) => (mods || []).flatMap(m => plain(m?.description ?? m).split('\n')).map(l => l.trim()).filter(Boolean).map(l => tag ? `${l} (${tag})` : l);
+// an item as the game's own text (Ctrl+C), which parseItem reads: names, then blocks of runes, implicits and modifiers
+export function apiItemText(it) {
+  const q = it.properties?.find(p => plain(p.name) === 'Quality')?.values?.[0]?.[0], block = a => a.length ? ['--------', ...a] : [];
+  return [`Rarity: ${it.rarity || ['Normal', 'Magic', 'Rare', 'Unique'][it.frameType] || 'Normal'}`, ...it.name ? [plain(it.name)] : [], plain(it.typeLine),
+    '--------', `Item Level: ${it.ilvl || 1}`, ...q ? [`Quality: ${q} (augmented)`] : [],
+    ...block([...it.sockets?.length ? ['Sockets: ' + it.sockets.map(() => 'S').join(' ')] : [], ...(it.socketedItems || []).map(r => 'Rune: ' + plain(r.typeLine))]),
+    ...block([...modLines(it.enchantMods, 'enchant'), ...modLines(it.runeMods, 'rune')]), ...block(modLines(it.implicitMods, 'implicit')),
+    ...block([...modLines(it.fracturedMods, 'fractured'), ...modLines(it.explicitMods), ...modLines(it.mutatedMods), ...modLines(it.desecratedMods, 'desecrated'), ...modLines(it.craftedMods, 'crafted')]),
+    ...it.corrupted ? ['--------', 'Corrupted'] : []].join('\n');
+}
+export function fromCharacter(j, ctx, blank) {
+  const c = j?.character || j, P = c?.passives, warn = [], b = blank();
+  if (!c || !Array.isArray(c.equipment) || !P) throw new Error('not a character');
+  b.name = plain(c.name) || b.name; b.level = b.lvl = Math.min(100, Math.max(1, +c.level || 1));
+  b.asc = ctx.ascs.find(a => a.name === c.class)?.name || ctx.ascs.find(a => a.class === c.class)?.class || b.asc;   // the ascendancy's name once taken, else the class's
+  // the tree as fromXML takes it: the weapon sets' passives apart (specialisations set1, set2), and the attributes chosen
+  const has = x => ctx.N[x], sets = [1, 2].map(k => new Set((P.specialisations?.['set' + k] || []).map(String).filter(has))), main = [], ascN = [];
+  for (const id of (P.hashes || []).map(String).filter(has)) {
+    const n = ctx.N[id];
+    if (n.ascendancy) { if (n.ascendancy === b.asc && !n.ascendancy_start) ascN.push(id); }
+    else if (!sets[0].has(id) && !sets[1].has(id) && !ctx.roots.has(id)) main.push(id);
+  }
+  b.nodes = main.length || sets[0].size || sets[1].size ? [ctx.classRoot(b.asc), ...main] : [];
+  b.ascNodes = ascN; b.set1 = [...sets[0]]; b.set2 = [...sets[1]]; b.attrs = {};
+  for (const [id, o] of Object.entries(P.skill_overrides || {})) { const k = o?.id?.match(/^generic_attribute_(str|dex|int)/)?.[1]; if (k && has(id)) b.attrs[id] = k; }
+  // the gems in the skill slots, left to right, each with the supports in it; a meta gem's skills go in it (fromXML)
+  const byName = Object.fromEntries(ctx.gems.map(g => [g.name.toLowerCase(), g])), gem = n => byName[plain(n).toLowerCase()] || byName[plain(n).toLowerCase().replace(/ support$/, '')];
+  const prop = (s, name) => parseInt(s.properties?.find(p => plain(p.name) === name)?.values?.[0]?.[0]) || 0;
+  b.gems = [];
+  for (const s of [...c.skills || []].sort((x, y) => (x.x ?? 1e3) - (y.x ?? 1e3))) {
+    const g = gem(s.typeLine);
+    if (!g) { warn.push(plain(s.typeLine)); continue; }
+    const parts = (s.socketedItems || []).map(x => ({ x, g: gem(x.typeLine) })).filter(o => o.g || void warn.push(plain(o.x.typeLine)));
+    const sup = parts.filter(o => o.g.kind === 'support').map(o => o.g.name).slice(0, ctx.maxSockets), inner = parts.filter(o => o.g.kind !== 'support');
+    const metaN = inner.length && b.gems.filter(x => x.name === g.name).length, one = (x, o, n) => ({ name: o.name, level: prop(x, 'Level') || 1,
+      ...prop(x, 'Quality') ? { quality: prop(x, 'Quality') } : {}, sockets: Math.min(ctx.maxSockets, Math.max(2, n, sup.length)), supports: [...sup] });
+    b.gems.push(one(s, g, s.gemSockets?.length || 0));
+    for (const o of inner) b.gems.push({ ...one(o.x, o.g, 0), meta: g.name, ...metaN && { metaN } });
+  }
+  // the gear: flasks then charms in the belt's row, the jewels by the game's order of the tree's sockets (PassiveJewelSlots)
+  b.items = {}; delete b.swap;
+  for (const it of [...c.equipment, ...c.jewels || []]) {
+    const at = ctx.jewelSlots?.[it.x], slot = it.inventoryId === 'Flask' ? (it.x > 1 ? 'charm' + (it.x - 1) : 'flask' + (it.x + 1))
+      : it.inventoryId === 'PassiveJewels' ? at && 'jewel:' + at : API_SLOT[it.inventoryId];
+    if (!slot) continue;
+    const r = parseItem(apiItemText(it));
+    if (!r) { warn.push([it.name, it.typeLine].filter(Boolean).map(plain).join(' ')); continue; }
+    const o = r.name ? { ...r.item, name: r.name } : r.item;
+    if (slot.startsWith('swap:')) (b.swap ||= {})[slot.slice(5)] = o; else b.items[slot] = o;
+    warn.push(...r.missed);
+  }
+  b.wset = 1;
+  // the campaign's rewards: those whose lines the character's reward stats hold (quest_stats), the earliest first, as
+  // Path of Building 2 reads them (ImportQuestRewardConfig); one stat several quests give (Spirit) goes by its total
+  const key = l => plain(l).toLowerCase().trim().replace(/\d+(\.\d+)?/g, '#'), val = l => +(plain(l).match(/\d+(\.\d+)?/)?.[0] || 0), tot = {}, took = new Set();
+  for (const l of P.quest_stats || []) tot[key(l)] = (tot[key(l)] || 0) + val(l);
+  const quests = ctx.quests || [], one = quests.filter(q => !q.pick && q.options.length === 1 && !q.options[0].text.trim().includes('\n'));
+  for (const k of new Set(one.map(q => key(q.options[0].text)))) {
+    const qs = one.filter(q => key(q.options[0].text) === k);
+    if (qs.length > 1) for (let m = 1; m < 1 << qs.length; m++)
+      if (qs.reduce((t, q, i) => t + (m >> i & 1) * val(q.options[0].text), 0) === tot[k]) { qs.forEach((q, i) => m >> i & 1 && took.add(q.key)); tot[k] = 0; break; }
+  }
+  const fits = text => { const ls = text.split('\n').map(l => l.trim()).filter(Boolean); if (!ls.every(l => (tot[key(l)] || 0) >= val(l))) return false; ls.forEach(l => tot[key(l)] -= val(l)); return true; };
+  b.quests = {};
+  for (const q of quests) b.quests[q.key] = q.pick ? q.options.findIndex(o => fits(o.text)) + 1 : +(took.has(q.key) || fits(q.options[0].text));
+  return { build: b, warn, specs: [], active: 0, granted: [] };
+}
+
 // ---------- the game's own build planner (0.5): a .build JSON file, read from Documents/My Games/Path of Exile 2/BuildPlanner
 // Layout as Path of Building 2 writes it (src/Modules/BuildExportPoE2.lua). The file has no levels, attributes or items:
 // gem levels and the gear go in as notes the planner shows.
