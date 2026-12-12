@@ -16,7 +16,7 @@ import { initFilter } from './filter.js';
 import { SEARCH_SLOTS, siteQuery, listingQuery } from './trade.js';
 import { diff, impactHtml } from './impact.js';
 import { SK } from './skilldata.js';
-import { encode, decode, toXML, fromXML, fromCharacter, SITES, upload, download, toBuildFile, buildFileName } from './share.js';
+import { encode, decode, toXML, fromXML, fromCharacter, ASC_OF, SITES, upload, download, toBuildFile, buildFileName } from './share.js';
 
 const $ = id => document.getElementById(id);
 import { load } from './data.js';
@@ -597,7 +597,7 @@ const openShare = async (exporting, again) => {
     const mine = char && again === 'character:' + c.name + '.xml';   // a character's build again: that character, if it is still the last one imported
     if (again && !names.includes(again) && !mine) inmsg.textContent = t('«{0}» is not among the builds of Path of Building 2 on this computer.', again.replace(/^character:|\.xml$/gi, ''));
     if (!names.length && !char) return;
-    pob.innerHTML = `<option value="">${t('From Path of Building 2 on this computer…')}</option>` + (char ? `<option value="\u0001">${esc(t('The character it imported last: {0}', `${c.name} (${c.class} ${c.level})`))}</option>` : '')
+    pob.innerHTML = `<option value="">${t('From Path of Building 2 on this computer…')}</option>` + (char ? `<option value="\u0001">${esc(t('The character it imported last: {0}', `${c.name} (${tn(ascs.find(a => a.name === (ASC_OF[c.class] || c.class))) || c.class} ${c.level})`))}</option>` : '')
       + names.map(n => `<option value="${esc(n)}">${esc(n.replace(/\.xml$/i, ''))}</option>`).join('');
     pob.hidden = false;
     if (names.includes(again) || mine) { pob.value = mine ? '\u0001' : again; pob.onchange(); }
