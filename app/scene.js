@@ -6222,6 +6222,23 @@ export function initScene(el, api) {
   // Cyclone's blood waves (one every its interval, each turned on round you: a spiral) or Sand Disks (one every its
   // interval, the way you face) while you channel it, for its time. note: how far each wave turns from the last is not
   // in the data: a quarter turn
+  // Cyclone itself: you spin where you are (moving slower meanwhile: its movement speed while performing it), hitting
+  // all within its area once a use (its attack time: paced); its look (its tutorial video) a whirl of pale wind round
+  // you, the colour of the element it has picked up from the ground (absorb). note: its streaks' number, speed and
+  // sizes are the scene's
+  const CYC = { wind: 0xf4ece8, fire: 0xffa040, cold: 0xeaf4ff, lightning: 0xb4baff, glow: 0xfff6ee };
+  function cycSpin(S) {
+    const c = { x: pp.x, z: pp.z }, R = S.A, T = useTime(S), col = CYC[['fire', 'cold', 'lightning'].find(e => S.els?.includes(e))] ?? CYC.wind;
+    const g = new THREE.Group(), mats = [];
+    for (let k = 0; k < 5; k++) { const r = rnd(.45, 1), m = new THREE.MeshBasicMaterial({ color: col, transparent: true, opacity: 0, depthWrite: false, blending: THREE.AdditiveBlending, side: THREE.DoubleSide }), w = new THREE.Mesh(new THREE.RingGeometry(R * r * .93, R * r, 32, 1, rnd(TAU), rnd(.8, 1.6)).rotateX(-Math.PI / 2), m); w.position.y = (1 - r) * 1.2 + rnd(-.15, .15); w.userData.v = rnd(11, 17); mats.push(m); g.add(w); }   // a dome of streaks: the inner ones higher
+    const dur = T * 1.4; g.position.set(c.x, .4, c.z);
+    thing(g, dur, { tick: (dt, e) => {
+      const f = e.s / dur; g.position.set(pp.x, .4, pp.z); g.children.forEach(w => w.rotation.y -= dt * w.userData.v); mats.forEach(m => m.opacity = .3 * Math.min(1, f * 6) * Math.min(1, (1 - f) * 4));
+      if (Math.random() < dt * 30) { const a = rnd(TAU); fx.emit(1, { p: { x: pp.x + Math.cos(a) * R * .95, y: .9, z: pp.z + Math.sin(a) * R * .95 }, r: .05, v: 1.5, life: .25, size: .05, c: col, c2: 'white', k: 2, drag: 2 }); }
+    }, off: () => mats.forEach(m => m.dispose()) });
+    area(c, R, S);
+    return true;
+  }
   function cyclone() {
     const C = me.cyc; if (!C) return;
     if (time > C.until || me.use?.S?.name !== 'Cyclone' || time > me.use.until) { me.cyc = null; return; }
@@ -11356,6 +11373,7 @@ export function initScene(el, api) {
     },
     travel(S) {
       if (S.name === 'Rampage') return rampage(S);
+      if (S.name === 'Cyclone') return cycSpin(S);
       if (S.name === 'Gathering Storm') return gStorm(S);
       if (S.name === 'Shield Charge') return S.sq ? sqCharge(S) : shcCharge(S);
       if (S.nfAt) return nfFall(S);   // Soaring Midnight: Embrace the Fall (use)
@@ -16964,7 +16982,7 @@ export function initScene(el, api) {
   // a crossbow fires its clip at its firing rate and reloads when the last bolt is gone (Ammo Conservation may keep one)
   const clips = {}, cdReady = {}, castK = {};   // castK: a use's cast time against its skill's (Spark's Cold Infusion)
   // how long between two uses of a channel still counts as one channelling (a channelled Slam's pounds: its attack time)
-  const paced = S => S.kind === 'slam' && !S.P?.stages || S.kind === 'oil' || S.name === 'Resonating Shield';   // a channel that repeats at its attack time
+  const paced = S => S.kind === 'slam' && !S.P?.stages || S.kind === 'oil' || S.name === 'Resonating Shield' || S.name === 'Cyclone';   // a channel that repeats at its attack time
   // Oil Barrage without a Power Charge: each use one group of its projectiles (its channelling ends after it), spat over its
   // channel start (its share of its attack time), the use as long as its displayed attack time, its upfront mana cost
   const oilUse = S => S.kind === 'oil' && S.dmg?.costUse != null && !(time < me.oilUntil) && !(charges.power > 0);
