@@ -556,7 +556,7 @@ def watch_keys():
                     user.keybd_event(k, 0, how, 0)
 
 
-VERSION = '0.105'   # the app's version: the window's title, the update check and the installer (build_app.py) take it from here
+VERSION = '0.106'   # the app's version: the window's title, the update check and the installer (build_app.py) take it from here
 RELEASES = 'mrtinotano/Exilewright'   # the GitHub repository whose latest release is the newest version
 # GGG's developer guidelines (the trade site) and poe2scout ask apps for contact information in the User-Agent: where
 # the app lives
