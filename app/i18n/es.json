@@ -1134,5 +1134,17 @@
  "Medium effort": "Esfuerzo medio",
  "High effort": "Esfuerzo alto",
  "Extra-high effort": "Esfuerzo muy alto",
- "Maximum effort": "Esfuerzo máximo"
+ "Maximum effort": "Esfuerzo máximo",
+ "Stop": "Detener",
+ "Stopped.": "Detenido.",
+ "{0} h": "{0} h",
+ "{0} days": "{0} días",
+ "{0} tokens: {1} in ({2} cached), {3} out": "{0} tokens: {1} de entrada ({2} en caché), {3} de salida",
+ "≈ {0} US$": "≈ {0} US$",
+ "This chat: {0} tokens": "Esta conversación: {0} tokens",
+ "≈ {0} US$ at the list prices of {1}": "≈ {0} US$ a los precios de lista del {1}",
+ "{0}: {1}% of the plan used, renews {2}": "{0}: {1}% del plan usado, se renueva {2}",
+ "Ask about this build, or ask the AI to change it…": "Pregunta sobre esta build, o pide a la IA que la cambie…",
+ "The AI stopped after {0} rounds of changes: ask it to go on if it was not done.": "La IA se paró tras {0} rondas de cambios: pídele que siga si no había acabado.",
+ "Ask it to change the build and it does: passives, ascendancy, skills and supports, equipment. Each round of its changes is one step of Undo (Ctrl+Z).": "Pídele que cambie la build y lo hace: pasivas, ascendencia, habilidades y soportes, equipo. Cada ronda de sus cambios es un paso de Deshacer (Ctrl+Z)."
 }

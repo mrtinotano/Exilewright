@@ -73,7 +73,10 @@ task seems to need it, stop and ask the maintainer first.
   program, which the player installs and signs in to (the app never sees that sign-in): Claude Code with `--tools ""`
   and `--safe-mode`, Codex in its read-only sandbox in an empty folder, the API key variables removed from their
   environment. The build goes to the model as the planner describes it (no text of the build's own), and the answer is
-  text, escaped. Never a sign-in to a provider's website, its cookies or session, or a URL from the page.
+  text, escaped. What the model changes in the build is data: a JSON list of actions in `<actions>` that `aiAct` in
+  `app.js` takes one by one as a player's click would be (names matched against the game's data, item text through
+  `parseItem`), never code. `/ai/stop` (behind `mine()`, a checked run name) ends an answer: it kills the program's
+  process tree or drops the provider's connection. Never a sign-in to a provider's website, its cookies or session, or a URL from the page.
 - **The updater** takes only `Exilewright-setup.exe` (Windows) or `Exilewright.dmg` (macOS) from this repository's
   releases, over HTTPS, when the user asks.
 - **The app's window** exposes nothing of Python to the page (no `js_api`).

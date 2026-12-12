@@ -3,9 +3,9 @@ import { initScene } from './scene.js';
 import { profile, chips } from './skillfx.js';
 import { statLines, shownLines, NAMES } from './stats.js';
 import { renderChar, skillTip } from './charpanel.js';
-import { useSumOf, gemName, withConds, skill, withSupports, character, attributes, recovery, snapshot, QUESTS, questPick, questStats, requiredLevel, skillStats, auraStats, linkMetas, usedBy, byHand, reservation, rageOf, ailmentDefence, inc, GEM, actGem, actData, tributeOf, subsOf, dealt, gemStats } from './calc.js';
+import { useSumOf, gemName, withConds, skill, withSupports, character, attributes, recovery, snapshot, QUESTS, questPick, questStats, requiredLevel, skillStats, auraStats, linkMetas, usedBy, byHand, reservation, rageOf, ailmentDefence, inc, GEM, actGem, actData, tributeOf, subsOf, dealt, gemStats, typeSets, fitsGem } from './calc.js';
 import { PLACED, enemy, search as findEnemies, enemyStats, attacksOf, attackOf, versusPlayer, versusEnemy, RARITIES, rarityOf, MON_MODS, MAP, setMap, mapPlayer } from './enemies.js';
-import { SLOTS, SQ_SLOTS, initItems, slotOpen, gearStats, wornItems, statsOf, radiusOf, itemView, setNames, flaskOf, charmOf, swapSet, pieceDef, isQuiver, isFocus, baseOf, known, parseWaystone, formsOf, radiusNamed, socketStats, SOCKETABLES, CHAKRA } from './items.js';
+import { SLOTS, SQ_SLOTS, initItems, slotOpen, gearStats, wornItems, statsOf, radiusOf, itemView, setNames, flaskOf, charmOf, swapSet, pieceDef, isQuiver, isFocus, baseOf, known, parseItem, newItem, wear, keep as stashItem, slotType, itemNames, parseWaystone, formsOf, radiusNamed, socketStats, SOCKETABLES, CHAKRA } from './items.js';
 import { initSkills } from './skills.js';
 import { initOpt } from './optview.js';
 import { initChat } from './chat.js';
@@ -1014,6 +1014,93 @@ function toggle(b, id) {   // what a click on `id` does to build b (false: nothi
   }
   relock(b, had);
 }
+// ---------- the AI chat's actions on the build open (chat.js asks, the model wrote them): data, each taken as a click of
+// the player's would be (the tree from the class start, the points the game has, supports that fit the skill, items the
+// app's data knows); the answer, in English for the model, says what was done or why not
+const nameIs = (x, s) => !!x && (fold(x.name) === fold(s) || fold(tn(x)) === fold(s));
+function aiAct(ops) {
+  const b = B(), was = structuredClone(b), m = mode, results = [];
+  mode = 0;   // normal points, whatever the tree view has
+  try { for (const o of ops.slice(0, 40)) { try { results.push(aiOp(b, o)); } catch (e) { results.push('failed: ' + e.message); } } }
+  finally { mode = m; }
+  const said = changes(was, b);
+  if (sig(was) !== sig(b) || canon(was.items) !== canon(b.items)) { save(); renderSide(); drawTree(); if (!$('items').hidden) renderItems(); }
+  return { results, said };
+}
+function aiOp(b, o) {
+  const s = v => typeof v === 'string' ? v.trim().slice(0, 4000) : '', what = s(o?.do);
+  if (what === 'find') {   // names to use: passives by their name or what they do, skill and support gems, uniques and bases
+    const q = fold(s(o.text)), kind = s(o.kind); if (!q) return 'find: give a text';
+    const has = new Set([...b.nodes, ...b.ascNodes]), away = id => has.has(id) ? 0 : preview(id, b).filter(n => !N[n].option && !isRoot(n)).length || Infinity;   // points to it from what is allocated
+    const L = kind === 'passive' ? visible().filter(id => !isRoot(id) && (N[id].type !== 'small' || N[id].ascendancy) && (!N[id].ascendancy || N[id].ascendancy === b.asc) && searchText(id).includes(q))
+        .map(id => [id, away(id)]).sort((x, y) => x[1] - y[1])
+        .map(([id, d]) => `${N[id].name} (${N[id].ascendancy ? 'ascendancy ' : ''}${N[id].type}, ${!d ? 'allocated' : d === Infinity ? 'not reachable' : d + ' points away'}): ${statLines(nodeStats(id)).join('; ')}`)
+      : kind === 'skill' || kind === 'support' ? gems.filter(g => (kind === 'support') === (GEM[g.name]?.kind === 'support') && !g.nodes && (fold(g.name).includes(q) || fold(tn(g)).includes(q))).map(g => g.name)
+      : kind === 'item' ? itemNames().filter(n => fold(n).includes(q)) : null;
+    if (!L) return 'find: kind is passive, skill, support or item';
+    return `find ${kind} "${o.text}": ${L.slice(0, 25).join(' | ') || 'nothing'}${L.length > 25 ? ` (+${L.length - 25} more)` : ''}`;
+  }
+  if (what === 'allocate' || what === 'deallocate') {
+    const name = s(o.passive), ids = visible().filter(id => nameIs(N[id], name) && !isRoot(id) && (!N[id].ascendancy || N[id].ascendancy === b.asc));
+    if (!ids.length) return `${what} "${name}": no such passive for this class (use find)`;
+    const has = new Set([...b.nodes, ...b.ascNodes]);
+    if (what === 'deallocate') {
+      const id = ids.find(x => has.has(x)); if (!id) return `deallocate "${name}": not allocated`;
+      const n = has.size; toggle(b, id); return `deallocated "${name}" (${n - b.nodes.length - b.ascNodes.length} passives with what hung from it)`;
+    }
+    if (ids.some(x => has.has(x)) && ids.length === 1) return `allocate "${name}": allocated already`;
+    const best = ids.filter(x => !has.has(x)).map(id => [id, preview(id, b)]).filter(([, p]) => p.length).sort((x, y) => x[1].length - y[1].length)[0];
+    if (!best) return `allocate "${name}": not reachable from what is allocated`;
+    const [id, p] = best, asc = !!N[id].ascendancy, cost = p.filter(n => !N[n].option && !isRoot(n)).length;
+    const left = asc ? TOTAL.asc - ascPaid(b) : TOTAL.tree - Math.max(0, b.nodes.length - 1);
+    if (cost > left) return `allocate "${name}": needs ${cost} points, ${left} left`;
+    toggle(b, id); return `allocated "${name}" with ${cost} points (its path: ${p.map(n => N[n].name).join(', ')})`;
+  }
+  if (what === 'class') {   // a class, and an ascendancy of it ('' or none: the class alone)
+    const A = ascs.find(a => nameIs(a, s(o.ascendancy))), cls = CLASSES.find(c => fold(c) === fold(s(o.class)) || nameIs({ name: c, ...ascs.find(a => a.class === c)?.class_names }, s(o.class))) || A?.class;
+    if (!cls || A && A.class !== cls) return `class "${o.class}"/"${o.ascendancy}": no such class or ascendancy of it`;
+    const asc = A ? A.name : cls; if (asc === b.asc) return 'class: it is that already';
+    const had = [...b.nodes, ...b.ascNodes], same = classRoot(asc) === b.nodes[0];
+    b.asc = asc; b.ascNodes = []; setNodes(b, same ? prune(b.nodes, b) : []); relock(b, had);
+    return `class now ${cls}${A ? ', ascendancy ' + A.name : ''}${same ? '' : '; it starts elsewhere on the tree, so the tree was emptied'}`;
+  }
+  if (what === 'skill') {   // a skill gem with its supports, added or changed
+    const G = gems.find(g => nameIs(g, s(o.name)) && GEM[g.name]?.kind !== 'support');
+    if (!G) return `skill "${o.name}": no such skill gem (use find)`;
+    if (G.nodes) return `skill "${G.name}": a passive grants it, allocate that passive`;
+    let g = b.gems.find(x => x.name === G.name), out = [];
+    if (!g) { g = { name: G.name, level: 20, meta: '' }; b.gems.push(g); out.push(`added ${G.name}`); }
+    if (Number.isInteger(o.level) && o.level >= 1 && o.level <= 40) { g.level = o.level; out.push('level ' + o.level); }
+    if (Array.isArray(o.supports)) {
+      const T = typeSets(G.name), fams = new Set(), sup = [];
+      for (const n of o.supports.slice(0, 10).map(s)) {
+        const S = gems.find(x => nameIs(x, n) && GEM[x.name]?.kind === 'support'), F = S && GEM[S.name];
+        if (!S) out.push(`no support "${n}"`);
+        else if (!fitsGem(F, T)) out.push(`${S.name} cannot support ${G.name}`);
+        else if (F.family?.some(f => fams.has(f))) out.push(`${S.name}: one of its family is there already`);
+        else if (sup.length >= SK.max_support_sockets) out.push(`${S.name}: no socket left (max ${SK.max_support_sockets})`);
+        else { sup.push(S.name); F.family?.forEach(f => fams.add(f)); }
+      }
+      g.supports = sup; g.sockets = Math.max(g.sockets || 2, sup.length); out.push(`supports: ${sup.join(', ') || 'none'}`);
+    }
+    return `skill ${G.name}: ${out.join('; ') || 'unchanged'}`;
+  }
+  if (what === 'remove_skill') {
+    const i = b.gems.findIndex(g => nameIs(gems.find(x => x.name === g.name), s(o.name)));
+    if (i < 0) return `remove_skill "${o.name}": not in the build`;
+    if (gems.find(x => x.name === b.gems[i].name)?.nodes) return `remove_skill "${o.name}": a passive grants it, deallocate that passive`;
+    return `removed ${b.gems.splice(i, 1)[0].name}`;
+  }
+  if (what === 'equip') {   // the item's text as the game copies it, or a unique's or base's name
+    const slot = s(o.slot); if (!SLOTS[slot]) return `equip: slot is one of ${Object.keys(SLOTS).join(', ')}`;
+    const r = s(o.item) ? parseItem(s(o.item)) : null, it = r ? (r.name ? { ...r.item, name: r.name } : r.item) : s(o.name) && itemNames().find(n => fold(n) === fold(s(o.name))) && newItem(itemNames().find(n => fold(n) === fold(s(o.name))));
+    if (!it) return `equip ${slot}: not an item the app knows (text as the game copies it, or a unique or base name from find)`;
+    if (!baseOf(it)?.slots?.includes(slotType(slot))) return `equip ${slot}: ${it.unique || it.base} does not go there`;
+    wear(b, slot, it); return `equipped ${it.unique || it.name || it.base} in ${slot}${r?.missed.length ? `; lines not understood: ${r.missed.join(' | ')}` : ''}`;
+  }
+  if (what === 'unequip') { const slot = s(o.slot); if (!b.items?.[slot]) return `unequip ${slot}: nothing there`; stashItem(b, b.items[slot]); delete b.items[slot]; return `unequipped ${slot}`; }
+  return `unknown action "${what}"`;
+}
 function clickNode(id) {
   if (lvlAt != null && B().nodes.includes(id)) { takeSooner(B(), id); save(); renderSide(); drawTree(); return; }   // the levelling view
   if (toggle(B(), id) !== false) { save(); renderSide(); drawTree(); }
@@ -1689,7 +1776,7 @@ const renderLoot = initLoot(lootEl, { build: B, id: () => cur, sumOf, snap,
 const renderSettings = initSettings($('settings'), lootEl);
 watchUpdates($('updNote'));
 const renderFilter = initFilter($('filter'));
-const renderChat = initChat($('chat'), { build: B, sumOf, N, ascs });
+const renderChat = initChat($('chat'), { build: B, sumOf, N, ascs, act: aiAct, total: TOTAL });
 select(builds[localStorage.getItem(KEY + ':last')] ? localStorage.getItem(KEY + ':last') : Object.keys(builds)[0]);
 $('boot')?.remove();   // the page is ready
 

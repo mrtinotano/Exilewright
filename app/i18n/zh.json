@@ -1134,5 +1134,17 @@
  "Medium effort": "中",
  "High effort": "高",
  "Extra-high effort": "很高",
- "Maximum effort": "最高"
+ "Maximum effort": "最高",
+ "Stop": "停止",
+ "Stopped.": "已停止。",
+ "{0} h": "{0} 小時",
+ "{0} days": "{0} 天",
+ "{0} tokens: {1} in ({2} cached), {3} out": "{0} 個 token：輸入 {1}（快取 {2}），輸出 {3}",
+ "≈ {0} US$": "≈ {0} US$",
+ "This chat: {0} tokens": "本次對話：{0} 個 token",
+ "≈ {0} US$ at the list prices of {1}": "依 {1} 的牌價 ≈ {0} US$",
+ "{0}: {1}% of the plan used, renews {2}": "{0}：方案已用 {1}%，{2} 重置",
+ "Ask about this build, or ask the AI to change it…": "詢問這個 Build，或請 AI 修改它…",
+ "The AI stopped after {0} rounds of changes: ask it to go on if it was not done.": "AI 在 {0} 輪修改後停下：若還沒做完，請它繼續。",
+ "Ask it to change the build and it does: passives, ascendancy, skills and supports, equipment. Each round of its changes is one step of Undo (Ctrl+Z).": "請 AI 修改 Build 它就會改：天賦、昇華、技能與輔助、裝備。它的每一輪修改都是一步復原（Ctrl+Z）。"
 }

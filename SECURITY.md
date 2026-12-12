@@ -24,6 +24,7 @@ Only the latest release is supported: a fix goes into the next one.
   Downloads.
 - The AI chat, if you use it, keeps the API key you paste in that same folder (`ai.json`, readable by your account
   only) and sends it only to that provider. With your subscription it runs the provider's own program (Claude Code with
-  every tool off, Codex in its read-only sandbox in an empty folder), which you sign in to yourself.
+  every tool off, Codex in its read-only sandbox in an empty folder), which you sign in to yourself. When it changes
+  your build, it does so through the planner's own actions, checked as your clicks are; what it writes never runs.
 - It never asks for your Path of Exile account, password or session. What goes out, and when, is listed under
   [Privacy](README.md#privacy).

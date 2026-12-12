@@ -78,6 +78,7 @@ from urllib.parse import urlparse, parse_qs, quote
 from urllib.error import HTTPError
 from urllib.request import Request, urlopen
 import base64
+import http.client
 import ctypes
 import hashlib
 import json
@@ -86,6 +87,7 @@ import queue
 import re
 import shutil
 import signal
+import socket
 import subprocess
 import sys
 import tempfile
@@ -176,6 +178,40 @@ AI_EFFORT = re.compile(r'[a-z]{1,12}')   # a model's effort as its provider name
 AI_KEY = re.compile(r'[\x21-\x7e]{8,400}')
 AI_CLAUDE = {'anthropic-version': '2026-10-21'}
 AI_LOCK = threading.Lock()
+AI_RUN = re.compile(r'[\w-]{8,64}')   # the page's name for one answer being made, to stop it
+AI_RUNS = {}   # run -> what makes its answer (a program, a connection), or 'stop' once the player stopped it
+
+
+def ai_hold(run, what):
+    """what makes the answer of run, to stop it (None: done)"""
+    with AI_LOCK:
+        if AI_RUNS.get(run) == 'stop':
+            AI_RUNS.pop(run)
+            raise RuntimeError('stopped')
+        if what is None:
+            AI_RUNS.pop(run, None)
+        else:
+            AI_RUNS[run] = what
+
+
+def ai_kill(p):
+    """the program and what it started (Codex runs more processes), so its empty folder can go too"""
+    if sys.platform == 'win32' and p.poll() is None:
+        subprocess.run(['taskkill', '/T', '/F', '/PID', str(p.pid)], capture_output=True, creationflags=subprocess.CREATE_NO_WINDOW)
+    p.kill()
+    p.wait()
+
+
+def ai_stop(run):
+    with AI_LOCK:
+        what, AI_RUNS[run] = AI_RUNS.get(run), 'stop'
+    if isinstance(what, subprocess.Popen):
+        ai_kill(what)
+    elif isinstance(what, http.client.HTTPConnection) and what.sock:
+        try:
+            what.sock.shutdown(socket.SHUT_RDWR)   # the provider sees the request dropped
+        except OSError:
+            pass
 
 
 def ai_keys(new=None):
@@ -198,14 +234,28 @@ def ai_keys(new=None):
         return keys
 
 
-def ai_call(url, payload=None, headers=None, timeout=300):
-    """a provider's answer (JSON); its error message as the error"""
-    req = Request(url, data=payload and json.dumps(payload).encode(), headers={'Content-Type': 'application/json', **UA, **(headers or {})})
+def ai_call(url, payload=None, headers=None, timeout=300, run=None):
+    """a provider's answer (JSON); its error message as the error. run: the page's name for it, to stop it"""
+    u = urlparse(url)
+    conn = (http.client.HTTPSConnection if u.scheme == 'https' else http.client.HTTPConnection)(u.hostname, u.port, timeout=timeout)
     try:
-        with urlopen(req, timeout=timeout) as r:
-            return json.loads(r.read())
-    except HTTPError as e:
-        raise RuntimeError(f'{e.code}: {e.read()[:600].decode(errors="replace").strip()}') from None
+        if run:
+            ai_hold(run, conn)
+        conn.request('POST' if payload else 'GET', u.path + ('?' + u.query if u.query else ''), payload and json.dumps(payload).encode(),
+                     {'Content-Type': 'application/json', **UA, **(headers or {})})
+        r = conn.getresponse()
+        data = r.read()
+    except (OSError, http.client.HTTPException):
+        if run:
+            ai_hold(run, None)   # stopped: says so
+        raise
+    finally:
+        conn.close()
+    if run:
+        ai_hold(run, None)
+    if r.status >= 400:
+        raise RuntimeError(f'{r.status}: {data[:600].decode(errors="replace").strip()}')
+    return json.loads(data)
 
 
 def ai_auth(name):
@@ -245,19 +295,47 @@ def efforts(L):
 
 
 def ai_plan_models(name):
+    def pick(j):
+        if name == 'claude' and j.get('type') == 'control_response':
+            L = ((j.get('response') or {}).get('response') or {}).get('models') or []
+            L = [m for m in L if isinstance(m, dict) and isinstance(m.get('value'), str) and AI_MODEL.fullmatch(m['value'])]
+            return [[m['value'], str(m.get('displayName') or m['value'])[:60], efforts(m.get('supportedEffortLevels')), None] for m in L], 'default'
+        if name == 'codex' and j.get('id') == 2:
+            L = [m for m in (j.get('result') or {}).get('data') or [] if isinstance(m, dict) and isinstance(m.get('model'), str) and not m.get('hidden')]
+            L = [m for m in L if AI_MODEL.fullmatch(m['model'])]
+            return [[m['model'], str(m.get('displayName') or m['model'])[:60],
+                     efforts([e.get('reasoningEffort') for e in m.get('supportedReasoningEfforts') or [] if isinstance(e, dict)]),
+                     m.get('defaultReasoningEffort') if AI_EFFORT.fullmatch(str(m.get('defaultReasoningEffort'))) else None]
+                    for m in L], next((m['model'] for m in L if m.get('isDefault')), None)
+    if name == 'claude':
+        return ai_ask(name, [{'type': 'control_request', 'request_id': 'models', 'request': {'subtype': 'initialize'}}], pick) \
+            or ai_fail(f'{name} did not list its models: sign in to it in a terminal first')
+    return ai_ask(name, [{'id': 2, 'method': 'model/list', 'params': {}}], pick) or ai_fail(f'{name} did not list its models: sign in to it in a terminal first')
+
+
+def ai_fail(why):
+    raise RuntimeError(why)
+
+
+def ai_env(name):
+    """the environment the program runs in: no API key of the player's, so the plan pays"""
+    gone = {'claude': ('ANTHROPIC_API_KEY', 'ANTHROPIC_AUTH_TOKEN'), 'codex': ('OPENAI_API_KEY',)}[name]
+    return {k: v for k, v in os.environ.items() if k not in gone}
+
+
+def ai_ask(name, asks, pick):
+    """one question to the program's own server mode (Claude Code's stream-json, Codex's app server): pick(message) ->
+    the answer, None while it is not that one; None when the program ends without it"""
     exe = shutil.which(name)
     if not exe:
         raise RuntimeError(f'{name} is not installed')
-    gone = {'claude': ('ANTHROPIC_API_KEY', 'ANTHROPIC_AUTH_TOKEN'), 'codex': ('OPENAI_API_KEY',)}[name]
-    env = {k: v for k, v in os.environ.items() if k not in gone}
     if name == 'claude':
         args = [exe, '-p', '--input-format', 'stream-json', '--output-format', 'stream-json', '--verbose', '--tools', '',
                 '--safe-mode', '--no-session-persistence']
-        asks = [{'type': 'control_request', 'request_id': 'models', 'request': {'subtype': 'initialize'}}]
     else:
         args = [exe, 'app-server']
-        asks = [{'id': 1, 'method': 'initialize', 'params': {'clientInfo': {'name': 'exilewright', 'version': VERSION}}},
-                {'method': 'initialized'}, {'id': 2, 'method': 'model/list', 'params': {}}]
+        asks = [{'id': 1, 'method': 'initialize', 'params': {'clientInfo': {'name': 'exilewright', 'version': VERSION}}}, {'method': 'initialized'}, *asks]
+    env = ai_env(name)
     with tempfile.TemporaryDirectory(prefix='exilewright-ai-', ignore_cleanup_errors=True) as room:
         p = subprocess.Popen(args, stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.DEVNULL, cwd=room, env=env,
                              creationflags=getattr(subprocess, 'CREATE_NO_WINDOW', 0))
@@ -271,60 +349,90 @@ def ai_plan_models(name):
                     j = json.loads(line)
                 except ValueError:
                     continue
-                if name == 'claude' and isinstance(j, dict) and j.get('type') == 'control_response':
-                    L = ((j.get('response') or {}).get('response') or {}).get('models') or []
-                    L = [m for m in L if isinstance(m, dict) and isinstance(m.get('value'), str) and AI_MODEL.fullmatch(m['value'])]
-                    return [[m['value'], str(m.get('displayName') or m['value'])[:60], efforts(m.get('supportedEffortLevels')), None] for m in L], 'default'
-                if name == 'codex' and isinstance(j, dict) and j.get('id') == 2:
-                    L = [m for m in (j.get('result') or {}).get('data') or [] if isinstance(m, dict) and isinstance(m.get('model'), str) and not m.get('hidden')]
-                    L = [m for m in L if AI_MODEL.fullmatch(m['model'])]
-                    return [[m['model'], str(m.get('displayName') or m['model'])[:60],
-                             efforts([e.get('reasoningEffort') for e in m.get('supportedReasoningEfforts') or [] if isinstance(e, dict)]),
-                             m.get('defaultReasoningEffort') if AI_EFFORT.fullmatch(str(m.get('defaultReasoningEffort'))) else None]
-                            for m in L], next((m['model'] for m in L if m.get('isDefault')), None)
-            raise RuntimeError(f'{name} did not list its models: sign in to it in a terminal first')
+                x = pick(j) if isinstance(j, dict) else None
+                if x is not None:
+                    return x
+            return None
         finally:
             late.cancel()
-            p.kill()
-            p.wait()
+            ai_kill(p)
 
 
-def ai_cli(name, model, system, messages, effort=''):
+def ai_cli(name, model, system, messages, effort='', run=None):
     """the answer of the provider's own program: one run per message, the conversation so far on its input"""
     exe = shutil.which(name)
     if not exe:
         raise RuntimeError(f'{name} is not installed')
     talk = '\n\n'.join(('Player: ' if m['role'] == 'user' else 'You: ') + m['content'] for m in messages)
     prompt = f'{system}\n\nThe conversation so far (answer its last message):\n\n{talk}'
-    gone = {'claude': ('ANTHROPIC_API_KEY', 'ANTHROPIC_AUTH_TOKEN'), 'codex': ('OPENAI_API_KEY',)}[name]   # the plan pays, not an API key
-    env = {k: v for k, v in os.environ.items() if k not in gone}
-    with tempfile.TemporaryDirectory(prefix='exilewright-ai-') as room:   # an empty folder: nothing of the player's around it
-        out = os.path.join(room, 'answer.txt')
+    env = ai_env(name)
+    with tempfile.TemporaryDirectory(prefix='exilewright-ai-', ignore_cleanup_errors=True) as room:   # an empty folder: nothing of the player's around it
         if name == 'claude':
-            args = [exe, '-p', '--output-format', 'text', '--tools', '', '--safe-mode', '--no-session-persistence']
+            args = [exe, '-p', '--output-format', 'stream-json', '--verbose', '--tools', '', '--safe-mode', '--no-session-persistence']
         else:
-            args = [exe, 'exec', '--skip-git-repo-check', '--ephemeral', '--ignore-user-config', '--sandbox', 'read-only',
-                    '--disable', 'browser_use', '--disable', 'computer_use', '--disable', 'apps', '-C', room, '-o', out]
+            args = [exe, 'exec', '--json', '--skip-git-repo-check', '--ephemeral', '--ignore-user-config', '--sandbox', 'read-only',
+                    '--disable', 'browser_use', '--disable', 'computer_use', '--disable', 'apps', '-C', room]
         args += ['--model', model] if model and model != 'default' else []   # Claude Code's 'default': its own choice
         if effort:   # one of those the program listed for the model
             args += ['--effort', effort] if name == 'claude' else ['-c', f'model_reasoning_effort="{effort}"']
         if name == 'codex':
             args.append('-')   # the prompt on its input
+        p = subprocess.Popen(args, stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.PIPE, cwd=room, env=env,
+                             creationflags=getattr(subprocess, 'CREATE_NO_WINDOW', 0))
         try:
-            r = subprocess.run(args, input=prompt.encode(), capture_output=True, cwd=room, env=env, timeout=600,
-                               creationflags=getattr(subprocess, 'CREATE_NO_WINDOW', 0))
+            if run:
+                ai_hold(run, p)
+            out, err = p.communicate(prompt.encode(), timeout=600)
         except subprocess.TimeoutExpired:
             raise RuntimeError(f'{name} did not answer in 10 minutes') from None
-        text = (open(out, encoding='utf-8', errors='replace').read() if name == 'codex' and os.path.exists(out) else r.stdout.decode(errors='replace')).strip()
-        if r.returncode or not text:
-            raise RuntimeError(f'{name}: {(r.stderr or r.stdout).decode(errors="replace").strip()[-600:] or r.returncode}')
-        return text
+        finally:
+            ai_kill(p)
+            if run:
+                ai_hold(run, None)   # stopped: says so
+        text, usage, quota, why = '', None, [], ''
+        for line in out.decode(errors='replace').splitlines():   # its events, one JSON a line
+            try:
+                j = json.loads(line)
+            except ValueError:
+                continue
+            if not isinstance(j, dict):
+                continue
+            kind, u = j.get('type'), j.get('usage') if isinstance(j.get('usage'), dict) else {}
+            if kind == 'result':   # Claude Code's answer and what it took
+                text, why = str(j.get('result') or ''), str(j.get('result') or '') if j.get('is_error') else why
+                usage = [num(u.get('input_tokens')) + num(u.get('cache_creation_input_tokens')), num(u.get('cache_read_input_tokens')), num(u.get('output_tokens'))]
+            elif kind == 'rate_limit_event':   # the plan's limits: how much of each window is used
+                W = ((j.get('rate_limit_info') or {}).get('unifiedWindows') or {})
+                quota = [[k, num(w.get('utilization')) * 100, num(w.get('resetsAt'))] for k, w in W.items() if isinstance(w, dict) and isinstance(k, str)]
+            elif kind == 'item.completed' and (j.get('item') or {}).get('type') == 'agent_message':   # Codex's
+                text = str(j['item'].get('text') or '')
+            elif kind == 'turn.completed':
+                usage = [num(u.get('input_tokens')) - num(u.get('cached_input_tokens')), num(u.get('cached_input_tokens')), num(u.get('output_tokens'))]
+            elif kind in ('turn.failed', 'error'):
+                why = str((j.get('error') or {}).get('message') if isinstance(j.get('error'), dict) else j.get('message') or '')
+        text = text.strip()
+        if why or not text:
+            raise RuntimeError(f'{name}: {(why or err.decode(errors="replace").strip() or out.decode(errors="replace").strip())[-600:] or p.returncode}')
+    if name == 'codex':   # its plan's limits, asked apart (its answer does not bring them)
+        try:
+            L = ai_ask(name, [{'id': 2, 'method': 'account/rateLimits/read', 'params': None}],
+                       lambda j: ((j.get('result') or {}).get('rateLimits') or {}) if j.get('id') == 2 else None) or {}
+            quota = [[num(w.get('windowDurationMins')), num(w.get('usedPercent')), num(w.get('resetsAt'))] for w in (L.get('primary'), L.get('secondary')) if isinstance(w, dict)]
+        except Exception:
+            quota = []   # the answer is there: the limits only go unseen
+    return {'text': text, 'usage': usage, 'quota': quota}
 
 
-def ai_answer(name, model, system, messages, effort=''):
+def num(x):
+    return x if isinstance(x, (int, float)) and not isinstance(x, bool) else 0
+
+
+def ai_answer(name, model, system, messages, effort='', run=None):
+    """{text, usage: [new input tokens, cached input tokens, output tokens] or None, quota: the plan's limits [[window, % used,
+    when it resets]...]}"""
     kind, base = AI[name]
     if kind == 'plan':
-        return ai_cli(name, model, system, messages, effort)
+        return ai_cli(name, model, system, messages, effort, run)
     if name == 'anthropic':
         payload = {'model': model, 'max_tokens': 16000, 'system': system, 'messages': messages}
         if effort:
@@ -332,11 +440,16 @@ def ai_answer(name, model, system, messages, effort=''):
         headers = ai_auth(name)
         if re.match(r'claude-(opus-5|fable-5|sonnet-5-5)', model):   # another model's answer when this one declines
             payload['fallbacks'], headers['anthropic-beta'] = 'default', 'server-side-fallback-2026-07-01'
-        r = ai_call(base + 'messages', payload, headers)
+        r = ai_call(base + 'messages', payload, headers, run=run)
         text = ''.join(b.get('text', '') for b in r.get('content', []) if b.get('type') == 'text').strip()
-        return text or ('(the model declined to answer)' if r.get('stop_reason') == 'refusal' else '')
-    r = ai_call(base + 'chat/completions', {'model': model, 'messages': [{'role': 'system', 'content': system}, *messages]}, ai_auth(name))
-    return ((r.get('choices') or [{}])[0].get('message') or {}).get('content') or ''
+        u = r.get('usage') if isinstance(r.get('usage'), dict) else {}
+        return {'text': text or ('(the model declined to answer)' if r.get('stop_reason') == 'refusal' else ''), 'quota': [], 'model': str(r.get('model') or model),
+                'usage': [num(u.get('input_tokens')) + num(u.get('cache_creation_input_tokens')), num(u.get('cache_read_input_tokens')), num(u.get('output_tokens'))]}
+    r = ai_call(base + 'chat/completions', {'model': model, 'messages': [{'role': 'system', 'content': system}, *messages]}, ai_auth(name), run=run)
+    u = r.get('usage') if isinstance(r.get('usage'), dict) else {}
+    cached = num((u.get('prompt_tokens_details') or {}).get('cached_tokens'))
+    return {'text': ((r.get('choices') or [{}])[0].get('message') or {}).get('content') or '', 'quota': [], 'model': model,
+            'usage': [num(u.get('prompt_tokens')) - cached, cached, num(u.get('completion_tokens'))] if u else None}
 
 
 def clipboard():
@@ -1059,7 +1172,8 @@ class Handler(SimpleHTTPRequestHandler):
     def do_ai(self, u, body=None):
         """the AI chat. GET /ai: what can be used ({keys: providers with a key saved, plans: {program: installed}});
         GET /ai?models=<provider>: that provider's models; POST /ai/key {provider, key ('' forgets it)};
-        POST /ai {provider, model, system, messages [{role user|assistant, content}]} -> {text}"""
+        POST /ai {provider, model, effort, run, system, messages [{role user|assistant, content}]} -> ai_answer's;
+        POST /ai/stop {run}: stops that answer"""
         q = parse_qs(u.query)
         try:
             if body is None and 'models' in q:
@@ -1076,16 +1190,22 @@ class Handler(SimpleHTTPRequestHandler):
                 if AI.get(name, ('',))[0] != 'key' or not isinstance(key, str) or key and not AI_KEY.fullmatch(key):
                     return self.reply(400, 'not a key')
                 return self.reply_json(200, json.dumps({'keys': sorted(ai_keys({name: key}))}).encode())
-            name, model, system, msgs, effort = v.get('provider'), v.get('model') or '', v.get('system'), v.get('messages'), v.get('effort') or ''
+            if u.path == '/ai/stop':
+                if not isinstance(v.get('run'), str) or not AI_RUN.fullmatch(v['run']):
+                    return self.reply(400, 'not a run')
+                ai_stop(v['run'])
+                return self.reply_json(200, b'{}')
+            name, model, system, msgs, effort, run = v.get('provider'), v.get('model') or '', v.get('system'), v.get('messages'), v.get('effort') or '', v.get('run') or None
             ok = (name in AI and isinstance(model, str) and (not model or AI_MODEL.fullmatch(model)) and (model or AI[name][0] == 'plan')
                   and isinstance(effort, str) and (not effort or AI_EFFORT.fullmatch(effort) and name in ('anthropic', 'claude', 'codex'))
+                  and (run is None or isinstance(run, str) and AI_RUN.fullmatch(run))
                   and isinstance(system, str) and isinstance(msgs, list) and 0 < len(msgs) <= 200
                   and all(isinstance(m, dict) and m.get('role') in ('user', 'assistant') and isinstance(m.get('content'), str) for m in msgs)
                   and msgs[-1]['role'] == 'user')
             if not ok:
                 return self.reply(400, 'not a conversation')
             msgs = [{'role': m['role'], 'content': m['content']} for m in msgs]
-            return self.reply_json(200, json.dumps({'text': ai_answer(name, model, system, msgs, effort)}).encode())
+            return self.reply_json(200, json.dumps(ai_answer(name, model, system, msgs, effort, run)).encode())
         except (ValueError, AttributeError, TypeError):
             return self.reply(400, 'not JSON')
         except Exception as e:   # the provider's or the program's own explanation
@@ -1190,7 +1310,7 @@ class Handler(SimpleHTTPRequestHandler):
             return self.do_settings(body)
         if u.path == '/backup':
             return self.do_backup(body)
-        if u.path in ('/ai', '/ai/key'):
+        if u.path in ('/ai', '/ai/key', '/ai/stop'):
             return self.do_ai(u, body)
         if u.path == '/filter':
             return self.do_filter(body)

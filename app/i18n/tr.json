@@ -1134,5 +1134,17 @@
  "Medium effort": "Orta çaba",
  "High effort": "Yüksek çaba",
  "Extra-high effort": "Çok yüksek çaba",
- "Maximum effort": "En yüksek çaba"
+ "Maximum effort": "En yüksek çaba",
+ "Stop": "Durdur",
+ "Stopped.": "Durduruldu.",
+ "{0} h": "{0} sa",
+ "{0} days": "{0} gün",
+ "{0} tokens: {1} in ({2} cached), {3} out": "{0} token: {1} giriş ({2} önbellekten), {3} çıkış",
+ "≈ {0} US$": "≈ {0} US$",
+ "This chat: {0} tokens": "Bu sohbet: {0} token",
+ "≈ {0} US$ at the list prices of {1}": "{1} liste fiyatlarıyla ≈ {0} US$",
+ "{0}: {1}% of the plan used, renews {2}": "{0}: planın %{1} kadarı kullanıldı, yenilenme {2}",
+ "Ask about this build, or ask the AI to change it…": "Bu build hakkında sor ya da yapay zekâdan değiştirmesini iste…",
+ "The AI stopped after {0} rounds of changes: ask it to go on if it was not done.": "Yapay zekâ {0} tur değişiklikten sonra durdu: bitirmediyse devam etmesini iste.",
+ "Ask it to change the build and it does: passives, ascendancy, skills and supports, equipment. Each round of its changes is one step of Undo (Ctrl+Z).": "Build'i değiştirmesini iste, o yapar: pasifler, yükseliş, yetenekler ve destekler, ekipman. Her değişiklik turu bir Geri Al (Ctrl+Z) adımıdır."
 }

@@ -1134,5 +1134,17 @@
  "Medium effort": "中",
  "High effort": "高",
  "Extra-high effort": "非常に高い",
- "Maximum effort": "最大"
+ "Maximum effort": "最大",
+ "Stop": "停止",
+ "Stopped.": "停止しました。",
+ "{0} h": "{0}時間",
+ "{0} days": "{0}日",
+ "{0} tokens: {1} in ({2} cached), {3} out": "{0}トークン: 入力 {1}（キャッシュ {2}）、出力 {3}",
+ "≈ {0} US$": "≈ {0} US$",
+ "This chat: {0} tokens": "この会話: {0}トークン",
+ "≈ {0} US$ at the list prices of {1}": "{1}時点の定価で ≈ {0} US$",
+ "{0}: {1}% of the plan used, renews {2}": "{0}: プランの{1}%を使用、{2}にリセット",
+ "Ask about this build, or ask the AI to change it…": "このビルドについて質問するか、AIに変更を頼んでください…",
+ "The AI stopped after {0} rounds of changes: ask it to go on if it was not done.": "AIは{0}回の変更で止まりました。終わっていなければ続けるよう頼んでください。",
+ "Ask it to change the build and it does: passives, ascendancy, skills and supports, equipment. Each round of its changes is one step of Undo (Ctrl+Z).": "ビルドの変更を頼むとAIが行います: パッシブ、アセンダンシー、スキルとサポート、装備。変更1回ごとに元に戻す (Ctrl+Z) の1ステップです。"
 }

@@ -1134,5 +1134,17 @@
  "Medium effort": "보통",
  "High effort": "높음",
  "Extra-high effort": "매우 높음",
- "Maximum effort": "최대"
+ "Maximum effort": "최대",
+ "Stop": "중지",
+ "Stopped.": "중지했습니다.",
+ "{0} h": "{0}시간",
+ "{0} days": "{0}일",
+ "{0} tokens: {1} in ({2} cached), {3} out": "토큰 {0}개: 입력 {1}개(캐시 {2}개), 출력 {3}개",
+ "≈ {0} US$": "≈ {0} US$",
+ "This chat: {0} tokens": "이 대화: 토큰 {0}개",
+ "≈ {0} US$ at the list prices of {1}": "{1} 기준 정가로 ≈ {0} US$",
+ "{0}: {1}% of the plan used, renews {2}": "{0}: 플랜의 {1}% 사용, {2}에 초기화",
+ "Ask about this build, or ask the AI to change it…": "이 빌드에 대해 묻거나 AI에게 바꿔 달라고 하세요…",
+ "The AI stopped after {0} rounds of changes: ask it to go on if it was not done.": "AI가 변경 {0}회 후 멈췄습니다. 끝나지 않았다면 계속하라고 요청하세요.",
+ "Ask it to change the build and it does: passives, ascendancy, skills and supports, equipment. Each round of its changes is one step of Undo (Ctrl+Z).": "빌드를 바꿔 달라고 하면 AI가 바꿉니다: 패시브, 전직, 스킬과 보조, 장비. 변경 한 번이 실행 취소(Ctrl+Z) 한 단계입니다."
 }

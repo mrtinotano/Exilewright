@@ -658,6 +658,7 @@ function socketsOf(item, names, n) {
 // nothing here depends on how a line is worded or in which language.
 const TRADE = await fetch('poe2_data/available/trade_mods.json').then(r => r.ok ? r.json() : {}).then(j => j.mods || {}).catch(() => ({}));
 // a base or unique as it is when first equipped: every roll at its best
+export const itemNames = () => [...Object.keys(UNIQ), ...D.bases.map(b => b.name)];   // what newItem makes (the AI chat's find)
 export const newItem = name => make(name);   // a base or unique as first equipped, for the optimizer's suggestions
 const make = name => { const [n, variant] = name.split('#'), u = UNIQ[n], b = baseOf({ base: u ? u.base : n, variant });
   return b && { ...(u && { unique: u.name }), base: b.name, ...(b.variant && { variant: b.variant }), implicits: b.implicits.map(id => fixVals(D.implicits[id])), mods: u ? u.mods.map(m => ({ id: m.id, values: fixVals(m.stats) })) : [] }; };
