@@ -3881,7 +3881,7 @@ export function initScene(el, api) {
   function chain(from, d, S, n, seen = new Set(), mult = 1) {
     const to = chest(d), R = sh(S).chainRange || SIM.chainRange;
     if (!seen.size && S.els?.includes('lightning') && Math.random() * 100 < (S.dmg?.sum?.['lightning_skill_additional_chain_chance_%'] || 0)) n++;   // the tree's chance for Lightning skills to chain once more
-    if (S.name === 'Spiral Volley') svChain(from, to); else if ((S.name === 'Arc' || S.arcBeam) && S.el === 'lightning') arcLook(from, to, !seen.size); else if (S.expr) exBolt(from, to); else if (S.name === 'Lightning Arrow' && !seen.size) laHit(to, d); else if (S.name === 'Galvanic Field') galvBeam(from, to); else if (S.src === 'discharge') vbArc(from, to); else if (S.vk) vkBeam(from, to); else { fx.bolt(from, to, S.el, .18); fx.flash(to, S.el, 12, .2, 6); }
+    if (S.name === 'Spiral Volley') svChain(from, to); else if ((S.name === 'Arc' || S.arcBeam) && S.el === 'lightning') arcLook(from, to, !seen.size); else if (S.expr) exBolt(from, to); else if (S.name === 'Lightning Arrow' && !seen.size) laHit(to, d); else if (S.name === 'Galvanic Field') galvBeam(from, to); else if (S.src === 'discharge') vbArc(from, to); else if (S.vk) vkBeam(from, to); else if (S.name === 'Charged Slash') { fx.bolt(from, to, CSL.bolt, .4, .06, .35); csCrackle(d); } else { fx.bolt(from, to, S.el, .18); fx.flash(to, S.el, 12, .2, 6); }
     const cst = S.dmg?.stats || {}, RC = cst['active_skill_projectile_damage_+%_final_for_each_remaining_chain'] || 0;   // Arc's quality: more per chain it has left
     seen.add(d); hit(d, S, { mult: mult * (1 + (S.perChain || 0) * (S.chained || 0) / 100) * (1 + RC * Math.max(0, n) / 100) });   // Crescendo Arrows: per time it has Chained
     const free = d.curse && flagOf(S.name, 'always_chain_from_cursed_enemies');   // Coiling Bolts: through any number of Cursed targets
@@ -4871,17 +4871,27 @@ export function initScene(el, api) {
   // Bloodied Blade's look (its tutorial video): two bright crescents swept across its strikes, one way then back, with
   // sparks off their edge; the second at 45% of its use. note: their widths and times the scene's
   const BBS = { edge: 0xfff2d8, glow: 0xffd8a0 };
-  function bbSlash(c, dx, dz, R, half, T) {
+  function bbSlash(c, dx, dz, R, half, T, L = BBS, n = 2) {
     const a0 = Math.atan2(dz, dx);
-    [0, .45 * T].forEach((at, k) => later(at, () => {
-      const g = new THREE.Group(), m = new THREE.MeshBasicMaterial({ color: BBS.edge, transparent: true, opacity: 0, depthWrite: false, blending: THREE.AdditiveBlending, side: THREE.DoubleSide });
+    [0, .45 * T].slice(0, n).forEach((at, k) => later(at, () => {
+      const g = new THREE.Group(), m = new THREE.MeshBasicMaterial({ color: L.edge, transparent: true, opacity: 0, depthWrite: false, blending: THREE.AdditiveBlending, side: THREE.DoubleSide });
       g.add(new THREE.Mesh(new THREE.RingGeometry(R * .78, R, 24, 1, -.35, .7).rotateX(-Math.PI / 2), m)); g.position.set(c.x, 1, c.z);
       const from = a0 + (k ? half : -half), to = a0 + (k ? -half : half);
-      thing(g, .2, { tick: (dt, e) => {
-        const f = Math.min(1, e.s / .2), a = from + (to - from) * f; g.rotation.y = -a; m.opacity = .8 * Math.min(1, e.s / .03) * (1 - f * f);
-        if (Math.random() < dt * 60) fx.emit(1, { p: { x: c.x + Math.cos(a) * R * .9, y: 1, z: c.z + Math.sin(a) * R * .9 }, r: .05, v: 2, life: .25, size: .05, c: BBS.glow, c2: 'white', k: 2, drag: 2 });
+      const dur = half > 2 ? .3 : .2; let pa = from;
+      thing(g, dur, { tick: (dt, e) => {
+        const f = Math.min(1, e.s / dur), a = from + (to - from) * f; g.rotation.y = -a; m.opacity = .8 * Math.min(1, e.s / .03) * (1 - f * f);
+        if (L.bolt && Math.abs(a - pa) > .3) { const at = (t, r) => V(c.x + Math.cos(t) * R * r, 1, c.z + Math.sin(t) * R * r); fx.bolt(at(pa, rnd(.8, 1)), at(a, rnd(.8, 1)), L.bolt, .35, .05, .5); fx.bolt(at(pa, rnd(.5, .8)), at(a, rnd(.5, .8)), L.bolt, .25, .03, .7); pa = a; }   // Charged Slash: lightning along its crescent
+        if (L.bolt && Math.random() < dt * 40) { const h = hand(); fx.bolt(h, V(h.x + rnd(-.5, .5), h.y + rnd(-.4, .4), h.z + rnd(-.5, .5)), L.bolt, .1, .025, .6); }   // and over the sword
+        if (Math.random() < dt * 60) fx.emit(1, { p: { x: c.x + Math.cos(a) * R * .9, y: 1, z: c.z + Math.sin(a) * R * .9 }, r: .05, v: 2, life: .25, size: .05, c: L.glow, c2: 'white', k: 2, drag: 2 });
       }, off: () => m.dispose() });
     }));
+  }
+  // Charged Slash's look (its tutorial video): a blue-violet crescent, swept across its slash or, from Ready Stance, a full
+  // turn round you; electricity crackling over each enemy it hits; its Projectiles of electricity jagged bolts running out
+  // low over the ground (shoot, chain). note: the crackles' number and times the scene's
+  const CSL = { edge: 0xa8a6ff, glow: 0x7a78ff, bolt: 0x8f8cff };
+  function csCrackle(d) {
+    for (let k = 0; k < 3; k++) later(k * .08, () => { if (d.dead) return; const c = chest(d), a = V(c.x + rnd(-.4, .4), c.y + rnd(-.5, .4), c.z + rnd(-.4, .4)), b = V(c.x + rnd(-.4, .4), c.y + rnd(-.5, .4), c.z + rnd(-.4, .4)); fx.bolt(a, b, CSL.bolt, .12, .03, .5); });
   }
   // Ready Stance turned Blood or Sand Stance by the skill that entered it (me.stance.up), and its look on you
   const STANCE = { ready: 0xd8c8a0, blood: 0xa00010, sand: 0xd8b070 };
@@ -6160,11 +6170,11 @@ export function initScene(el, api) {
       if (S.name === 'Earthrend') return earthrend(S);
       const SP = P('ChargedSlashReadyStancePlayer'); if (!SP) return false;
       const B = P('ChargedSlashReadyStanceBeamPlayer'), R = meleeR(SP);
-      fx.ring(c, .3, R, SP.el, .3, { a: .7 }); fx.sector(c, S.dx, S.dz, R, Math.PI, SP.el, .3, { grow: true, a: .5 });
-      for (const d of inside(c, R)) hit(d, SP);
+      bbSlash(c, S.dx, S.dz, R, Math.PI, useTime(S), CSL, 1);
+      for (const d of inside(c, R)) if (hit(d, SP)) csCrackle(d);
       chargeBlades(c, R, S);
       const n = B && (sh(B).projectiles || B.dmg.stats.base_number_of_projectiles || 1), a0 = Math.atan2(S.dx, S.dz);
-      for (let k = 0; k < (n || 0); k++) { const a = a0 + k * TAU / n, dx = Math.sin(a), dz = Math.cos(a); K.projectile({ ...B, from: c, dx, dz, at: { x: c.x + dx * 10, z: c.z + dz * 10 }, dmg: { ...B.dmg, shape: { ...sh(B), projectiles: 1 } } }); }
+      for (let k = 0; k < (n || 0); k++) { const a = a0 + k * TAU / n, dx = Math.sin(a), dz = Math.cos(a); K.projectile({ ...B, aoe: false, from: c, dx, dz, at: { x: c.x + dx * 10, z: c.z + dz * 10 }, dmg: { ...B.dmg, shape: { ...sh(B), projectiles: 1 } } }); }   // aoe: they have the gem's Area type but no area of their own (no radius, nothing in its text explodes)
       return true;
     }
     const SW = P({ ready: 'MeleeReadiedSlashPlayer', blood: 'MeleeReadiedSlashBloodPlayer', sand: 'MeleeReadiedSlashSandPlayer' }[S.readied]);
@@ -7709,6 +7719,7 @@ export function initScene(el, api) {
     const LS = S.name === 'Lightning Spear'; if (LS) { tint(m, LSP.core); m.scale.set(.9, .9, 2.4); if (!S.src && !o.forked && !o.split && !o.back) lsSurge(S.spent); }
     const SPK = !!S.sparkHits; if (SPK) { tint(m, SPKC.bolt); m.scale.setScalar(rnd(.85, 2.35) * .15); m.position.y = SPKC.y; }   // Spark (spkFly)
     const SPL = SPK && Math.min(rnd(1, 4.55), spd * .5), SPW = SPK && (S.dmg.stats.spark_pathing_width_bounds || 0) / 20, A0 = a0, F0 = { x: from.x, z: from.z };
+    const CSB = S.name === 'Charged Slash'; if (CSB) { m.visible = false; m.position.y = .5; }   // its bolts of electricity (CSL)
     const LA = S.name === 'Lightning Arrow'; if (LA) { tint(m, LAR.arrow); if (!S.src && !o.forked && !o.split && !o.back) fx.glow({ x: from.x, y: 1.1, z: from.z }, .5, LAR.light, .15, 2.6); }
     const FTB = S.name === 'Frostbolt'; let ftT = 0; if (FTB) { tint(m, FBT.sphere); m.scale.setScalar(.7); if (!S.src) fbtLaunch(m.position.clone()); }
     const FD = S.name === 'Frost Darts'; if (FD) { tint(m, FDT.ice); m.scale.set(.5, .5, 1.6); }
@@ -7717,7 +7728,7 @@ export function initScene(el, api) {
     const ED = S.name === 'Essence Drain'; if (ED) tint(m, EDR.body);
     const DA = S.name === 'Detonating Arrow' && DARR[S.detonate ? 'charged' : S.fireGain ? 'mid' : 'base']; if (DA) m.children[1].material.color.copy(fx.color(DA.head, 2));
     const CO = S.name === 'Coiling Bolts' && (S.dmg?.parts ? COIL.physical : COIL.chaos); if (CO) tint(m, CO.trail);   // the skill's own bolt is the physical one, its part the chaos one
-    const XS = S.name === 'Crossbow Shot', SBR = S.name === 'Galvanic Rounds', SCA = S.name === 'Shockchain Arrow', AP = S.name === 'Armour Piercing Rounds', ES = S.name === 'Explosive Shot', FRB = S.name === 'Fragmentation Rounds', GS = S.name === 'Shockburst Shards', HV = S.name === 'High Velocity Rounds', PFR = S.name === 'Permafrost Bolts', PA = S.name === 'Phantasmal Arrow', PLS = S.name === 'Plasma Blast', INS = BURST.has(S.name), RPS = S.name === 'Rapid Shot', ROUND = XS ? XBOLT : SBR ? SBRL : RPS ? RSB : AP ? APR : HV ? HVR : FRB ? FRG : GS ? GSH : PFR ? PFB : PLS ? PLBR : INS ? INC : ES && XSHOT; let xp = (SN || XS || HV || EI && !EW || FTP || FD || FZ || ISO || LA || STC || LS || PA || PLS || SPK || STW || SV || SGW) && m.position.clone(), sp = HV && [0, 1].map(() => m.position.clone());   // a crossbow's bolt: its colours, muzzle and hit
+    const XS = S.name === 'Crossbow Shot', SBR = S.name === 'Galvanic Rounds', SCA = S.name === 'Shockchain Arrow', AP = S.name === 'Armour Piercing Rounds', ES = S.name === 'Explosive Shot', FRB = S.name === 'Fragmentation Rounds', GS = S.name === 'Shockburst Shards', HV = S.name === 'High Velocity Rounds', PFR = S.name === 'Permafrost Bolts', PA = S.name === 'Phantasmal Arrow', PLS = S.name === 'Plasma Blast', INS = BURST.has(S.name), RPS = S.name === 'Rapid Shot', ROUND = XS ? XBOLT : SBR ? SBRL : RPS ? RSB : AP ? APR : HV ? HVR : FRB ? FRG : GS ? GSH : PFR ? PFB : PLS ? PLBR : INS ? INC : ES && XSHOT; let xp = (SN || XS || HV || EI && !EW || FTP || FD || FZ || ISO || LA || STC || LS || PA || PLS || SPK || STW || SV || SGW || CSB) && m.position.clone(), sp = HV && [0, 1].map(() => m.position.clone());   // a crossbow's bolt: its colours, muzzle and hit
     if (SCA) { tint(m, SCAL.arrow); m.children[1]?.material.color.copy(fx.color(SCAL.head, 1.5)); }
     if (ROUND) { tint(m, ROUND.trail); m.children[1].material.color.copy(fx.color(ROUND.head, 1.5)); m.children[1].scale.setScalar(.3); if (INS) m.scale.set(.6, .6, 1.8); if (!o.forked && !o.split && !o.back) ROUND.shoot(dx, dz); }
     // Pierce, then Fork, then Chain (calc.js shape): a fractional pierce is a chance, rolled per projectile. The forks
@@ -7849,6 +7860,7 @@ export function initScene(el, api) {
         }
         else if (SPK) { if (dist(xp, m.position) >= .4) { spkFly(xp, m.position, SPL / spd); xp = m.position.clone(); } }
         else if (LA || STC) { fx.bolt(xp.clone(), m.position.clone(), LAR.light, rnd(.25, .75), .05, .25); xp = m.position.clone(); }
+        else if (CSB) { if (dist(xp, m.position) >= .9) { fx.bolt(xp.clone(), m.position.clone(), CSL.bolt, rnd(.3, .6), .06, .8); xp = m.position.clone(); } }
         else if (LS) { lsFly(xp, m.position, cur.spent); xp = m.position.clone(); }
         else if (WL) { wlFly(xp, m.position, dt); xp = m.position.clone(); }
         else if (STW) { stFly(xp, m.position, dt); xp = m.position.clone(); }
@@ -11635,12 +11647,13 @@ export function initScene(el, api) {
       else if (S.name === 'Wind Blast') wbGust(c, S.dx, S.dz, R);
       else if (S.name === 'Wing Blast') wgbGust(c, S.dx, S.dz, R, half);
       else if (S.name === 'Bloodied Blade') bbSlash(c, S.dx, S.dz, R, half, useTime(S));
+      else if (S.name === 'Charged Slash') bbSlash(c, S.dx, S.dz, R, half, useTime(S), CSL, 1);
       else {
         if (!S.own) fx.sector(c, S.dx, S.dz, R, half, S.el, ch ? .22 : .35, { grow: !ch, a: ch ? .2 : .7 });   // own: the skill draws its own look
         if (!S.own) fx.emit(ch ? 7 : 24, { p: { x: c.x + S.dx * .8, y: 1, z: c.z + S.dz * .8 }, dir: V(S.dx * R * 2.2, .2, S.dz * R * 2.2), v: R * half * 1.1, life: .42, size: .32, c: S.el, c2: 'white', drag: .9 });
         if (ch) fx.emit(36, { p: { x: c.x + S.dx * .6, y: 1, z: c.z + S.dz * .6 }, r: .1, dir: V(S.dx * R * 1.7, .3, S.dz * R * 1.7), v: R * half * 1.3, life: .5, size: .2, grow: 4, k: 1.6, c: S.el, c2: S.el === 'fire' ? 'ember' : 'white', drag: .8 });   // a jet widening from the hand
       }
-      for (const d of inside(c, R)) if (inCone(c, a0, half, d.pos) && hit(d, S)) { if (S.parries) d.parried = S.parries; if (S.name === 'Wind Blast' || S.name === 'Wing Blast') wbPush(c, d, S.dmg.stats); }
+      for (const d of inside(c, R)) if (inCone(c, a0, half, d.pos) && hit(d, S)) { if (S.name === 'Charged Slash') csCrackle(d); if (S.parries) d.parried = S.parries; if (S.name === 'Wind Blast' || S.name === 'Wing Blast') wbPush(c, d, S.dmg.stats); }
       if (S.name === 'Wing Blast' && !S.src) for (let i = 1; i <= 6; i++) later(i * WGB.time / 6, () => { pp.x -= S.dx * WGB.leap / 6; pp.z -= S.dz * WGB.leap / 6; });   // your leap back
       touch({ x: c.x + S.dx * R * .55, z: c.z + S.dz * R * .55 }, R * .5, S);
       // Incinerate's Fire Infusion: Ignited Ground in front of you as its channelling starts (its ground part)
