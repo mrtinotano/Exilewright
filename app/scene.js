@@ -6226,7 +6226,7 @@ export function initScene(el, api) {
   // all within its area once a use (its attack time: paced); its look (its tutorial video) a whirl of pale wind round
   // you, the colour of the element it has picked up from the ground (absorb). note: its streaks' number, speed and
   // sizes are the scene's
-  const CYC = { wind: 0xf4ece8, fire: 0xffa040, cold: 0xeaf4ff, lightning: 0xb4baff, glow: 0xfff6ee };
+  const CYC = { wind: 0xf4ece8, fire: 0xffa040, cold: 0xeaf4ff, lightning: 0xb4baff };
   function cycSpin(S) {
     const c = { x: pp.x, z: pp.z }, R = S.A, T = useTime(S), col = CYC[['fire', 'cold', 'lightning'].find(e => S.els?.includes(e))] ?? CYC.wind;
     const g = new THREE.Group(), mats = [];
