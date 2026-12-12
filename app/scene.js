@@ -825,7 +825,7 @@ export function initScene(el, api) {
       // burst (its part) where it stands and Chilled Ground for that part's duration
       const FoF = !S.src && time < d.parried?.until && D?.parts?.FangsOfFrostBurstPlayer && partOf(S, 'FangsOfFrostBurstPlayer');
       if (!S.src && S.P.attack && me.storm?.n > 0) { me.storm.n--; const c = { x: d.pos.x, z: d.pos.z }, T = me.storm.T; later(0, () => hotBolt(T, c)); }   // Herald of Thunder's storm (hotBolt)
-      if (S.intim?.n > 0) { S.intim.n--; const c = { x: d.pos.x, z: d.pos.z }, X = S.intim.X; later(0, () => { fx.ring(c, .2, X.A, 'dust', .3, { a: .7 }); boom(c, X.A, X); }); }   // Intimidate's shockwave
+      if (S.intim?.n > 0) { S.intim.n--; const c = { x: d.pos.x, z: d.pos.z }, X = S.intim.X; later(0, () => { intWave(c, X.A); area(c, X.A, X); }); }   // Intimidate's shockwave
       // Rending Dash: its hit consumes its share of the enemy's Blood Loss, its share of that lost as life at its % of the
       // enemy's maximum life a second
       const RB = !S.src && D.stats?.['sword_dash_consume_%_of_blood_loss'];
@@ -4905,6 +4905,26 @@ export function initScene(el, api) {
     const c = chest(d), q = { x: c.x, y: c.y, z: c.z };
     fx.glow(q, .9, HMS.flash, .2, 3); fx.glow(q, .6, HMS.edge, rnd(.85, 1) * .4, 2);
     later(.11, () => fx.emit(18 + Math.floor(rnd(7)), { p: q, r: .1, dir: V(Math.cos(a0) * 3, 1, Math.sin(a0) * 3), v: 2.5, up: 1.5, life: rnd(.25, .35), size: .08, c: HMS.blood, smoke: true, a: .95, g: 9, drag: .5 }));
+  }
+  // Intimidate's look (warcry_insulting insulting_Cry.ao: insulting_Cry.pet; its tutorial video): a ring of light out to
+  // its area for 0.65 s (warCry_Base: 0.76 / 0.72 / 0.52, its edge 1 / 0.7 / 0.35), 9-17 spikes for 0.3-0.5 s
+  // (echoSpikes: dark red to 1 / 0.79 / 0.59), 11-32 sparks at 0.05 s and 96-256 at 0.065 s for up to 0.9 s
+  // (spillSparks: 1 / 0.77 / 0.5), each enemy it reaches lit gold (its video). Its shockwave (empowered_AoE.ao) the ring
+  // for 0.375 s from 0.025 s and 7-11 spikes for 0.2-0.375 s, with a 0.2 s shake. note: the sparks' count capped at 120,
+  // sizes and speeds the scene's
+  const INTC = { base: 0xc1b884, edge: 0xffb359, spike: 0xffcaa0, spark: 0xffc480 };
+  const intSpikes = (c, R, n, a, b) => { for (let i = 0; i < n; i++) { const t = rnd(TAU), l = R * rnd(.6, 1.1); fx.streak(V(c.x, .6, c.z), V(c.x + Math.cos(t) * l, .6 + rnd(.5), c.z + Math.sin(t) * l), INTC.spike, rnd(a, b), .05, 1.2, 1.6); } };
+  function intCry(c, R) {
+    fx.ring(c, .5, R, INTC.edge, .65, { k: 2.8 }); fx.ring(c, .3, R * .8, INTC.base, .65, { a: .5 });
+    intSpikes(c, R, 9 + Math.floor(rnd(9)), .3, .5);
+    const q = { x: c.x, y: .6, z: c.z };
+    later(.05, () => fx.emit(11 + Math.floor(rnd(22)), { p: q, r: .3, v: R * 2, up: 1, life: rnd(.25, .625), size: .06, c: INTC.spark, c2: 'white', k: 2.4, drag: 1.5 }));
+    later(.065, () => fx.emit(96 + Math.floor(rnd(25)), { p: q, r: .3, v: R * 1.6, up: .6, life: rnd(.075, .9), size: .04, c: INTC.spark, c2: 'white', k: 2, drag: 1.5, flat: true }));
+    for (const d of inside(c, R)) fx.glow(chest(d), 1, INTC.base, .4, 2.4);
+  }
+  function intWave(c, R) {
+    later(.025, () => { fx.ring(c, .3, R, INTC.edge, .375, { k: 2.8 }); fx.ring(c, .2, R * .8, INTC.base, .375, { a: .5 }); });
+    intSpikes(c, R, 7 + Math.floor(rnd(5)), .2, .375); shake = Math.max(shake, .15);
   }
   // Charged Slash's look (its tutorial video): a blue-violet crescent, swept across its slash or, from Ready Stance, a full
   // turn round you; electricity crackling over each enemy it hits; its Projectiles of electricity jagged bolts running out
@@ -11183,6 +11203,7 @@ export function initScene(el, api) {
       else if (S.dmg?.stats?.shielding_cry_grant_X_guard_per_5_mp) fcCry(c, R);
       else if (S.name === 'Infernal Cry') icLook(c, R);
       else if (S.name === 'Seismic Cry') scLook(c, R);
+      else if (S.name === 'Intimidate') intCry(c, R);
       else { fx.ring(c, .5, R, col, .55, { k: 2.8 }); fx.ring(c, .3, R * .7, 'white', .4, { a: .5 }); fx.emit(40, { p: { x: c.x, y: .3, z: c.z }, v: R * 2, flat: true, life: .4, size: .2, c: col, c2: 'white', drag: 1.5 }); }
       shake = Math.max(shake, .22);
       const list = inside(c, R);
