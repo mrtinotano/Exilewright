@@ -849,7 +849,7 @@ export function initScene(el, api) {
       const GK = !S.src && (D?.parts?.ChannelledBloodiedBladeExplodePlayer ? 'ChannelledBloodiedBladeExplodePlayer' : D?.parts?.EngageShockwavePlayer ? 'EngageShockwavePlayer' : null), PAR = GK && time < (d.parried?.until ?? -1);
       if (GK && (PAR || GK[0] === 'C' && S.spent > 0)) { const Y = partOf(S, GK), c = { x: d.pos.x, z: d.pos.z };
         if (PAR) { d.parried = null; stanceUp(S); for (let k = 0; k < (D.stats.consume_parry_debuff_on_hit_to_gain_X_frenzy_charges || 0); k++) gainCharge('frenzy', S.label); }
-        later(0, () => { if (GK[0] === 'C') { bloodBurst(c, Y.A); area(c, Y.A, { ...Y, mult: S.mult, dmg: { ...Y.dmg, ail: { ...Y.dmg.ail, bleed: 100 } } }); } else boom(c, Y.A, { ...Y, mult: S.mult }); }); }
+        later(0, () => { if (GK[0] === 'C') { bloodBurst(c, Y.A); area(c, Y.A, { ...Y, mult: S.mult, dmg: { ...Y.dmg, ail: { ...Y.dmg.ail, bleed: 100 } } }); } else { disWave(c, Y.A); area(c, Y.A, { ...Y, mult: S.mult }); } }); }   // Engage's: Disengage's shockwave
       // Concussive Trap: its blast consumes a Frozen enemy's Freeze for its icy blast and an Ignited one's Ignite for its
       // embers, which leave Ignited Ground there (its parts). note: the embers' cone as a circle
       if (S.haz && D?.parts?.ConcussiveTrapFrozenExplosionPlayer) for (const [a, k] of [['freeze', 'ConcussiveTrapFrozenExplosionPlayer'], ['ignite', 'ConcussiveTrapFireExplosionPlayer']]) if (d.st[a] > 0) {
@@ -11665,6 +11665,7 @@ export function initScene(el, api) {
     sweep(S) {
       if (S.name === 'Resonating Shield') return rshDrum(S);
       const half = coneHalf(S), R = S.R || meleeR(S), c = S.from, a0 = Math.atan2(S.dz, S.dx), ch = S.P.channel;
+      if (S.name === 'Engage') return engage(S, R, half);
       if (S.dmg?.stats?.incinerate_maximum_fuel) incLook(S, R, half);
       else if (S.name === 'Wind Blast') wbGust(c, S.dx, S.dz, R);
       else if (S.name === 'Wing Blast') wgbGust(c, S.dx, S.dz, R, half);
@@ -13861,6 +13862,38 @@ export function initScene(el, api) {
   // (shockwave.ao): a flash for 0.35 s from 0.04 s, a ring for 0.3 s from 0.08 s (1 / 0.58 / 0.2), a wave of smoke for
   // 1.3 s from 0.06 s (0.2), 64 sparks for 2-3 s and a 0.125 s shake. note: its ground decal, its blurs and the spear's
   // trail are left out; the shake's strength, the spikes' length, counts, speeds and sizes are the scene's
+  // Engage's look (duelist_engage engageStrike_01.ao: engageThrust01.pet; its tutorial video): its blade of light along
+  // its 3.15 m line for 0.255 s (bladeThrust: dark red 0.115 / 0 / 0 to 1.25 / 0.82 / 0.38), 4-7 flashes for
+  // 0.125-0.5 s (welding 2 / 1.7 / 1.3), 5-15 sparks for 0.125-1.25 s (16 / 9.76 / 4), 32-64 puffs of dust for
+  // 0.6-1.25 s (0.61) and a 0.1 s shake; a Parried enemy's shockwave is Disengage's (its video: disWave). note: the
+  // flashes and sparks where it strikes; their sizes and speeds the scene's
+  const ENG = { edge: 0x8c0000, core: 0xffa84c, flash: 0xffd9a6, spark: 0xff9c40, dust: 0x9c9c9c };
+  function engThrust(a, dx, dz, p) {
+    const b = { x: a.x + dx * 3.15, z: a.z + dz * 3.15 }, at = { x: p.x, y: 1, z: p.z };
+    fx.strip(a, b, .4, ENG.edge, .255, { y: 1, a: .7 }); fx.strip(a, b, .12, ENG.core, .255, { y: 1.01, k: 3 });
+    for (let i = 4 + Math.floor(rnd(4)); i > 0; i--) fx.glow(at, rnd(.6, 1.2), ENG.flash, rnd(.125, .5), 3);
+    fx.emit(5 + Math.floor(rnd(11)), { p: at, r: .2, v: 3.5, up: 1.5, life: rnd(.125, 1.25), size: .05, c: ENG.spark, c2: 'white', k: 2.4, g: 4, drag: 1 });
+    fx.emit(32 + Math.floor(rnd(33)), { p: { x: (a.x + b.x) / 2, y: .15, z: (a.z + b.z) / 2 }, r: 1.2, v: 1, up: .3, life: rnd(.6, 1.25), size: .5, grow: 1.8, c: ENG.dust, smoke: true, a: .25, drag: 1.5 });
+    shake = Math.max(shake, .1);
+  }
+  // Engage aimed at an enemy past its weapon's reach steps you to it first, up to its melee_conditional_step_distance
+  // (2 m), then stabs; its hit Knocks Back the enemies away from you (KNOCK), its more distance, less while dual wielding
+  // (its stats). note: its step takes 0.15 s here
+  const ENG_STEP = .15;
+  function engage(S, R, half) {
+    const st = S.dmg.stats, d0 = near(S.at, SIM.snap, e => dist(e.pos, pp) <= strikeR(S) && inSight(pp, e.pos)), l = d0 ? dist(d0.pos, pp) || 1 : 1, past = d0 ? Math.min(l - meleeR(S) - SIM.body, stepR(S)) : 0;
+    const dx = d0 ? (d0.pos.x - pp.x) / l : S.dx, dz = d0 ? (d0.pos.z - pp.z) / l : S.dz;
+    const stab = () => {
+      const c = { x: pp.x, z: pp.z }, a0 = Math.atan2(dz, dx), I = api.build().items, dual = weaponStats(I) && weaponStats({ weapon: I?.offhand }), hits = inside(c, R).filter(d => inCone(c, a0, half, d.pos));
+      const L = KNOCK.base * (1 + (st['active_skill_knockback_distance_+%_final'] || 0) / 100) * (1 + (dual ? st['active_skill_knockback_distance_+%_final_while_dual_wielding'] || 0 : 0) / 100);
+      engThrust(c, dx, dz, hits[0]?.pos || { x: c.x + dx * R, z: c.z + dz * R });
+      for (const d of hits) if (hit(d, S) && !d.dead) knock(c, d, L);
+      touch({ x: c.x + dx * R * .55, z: c.z + dz * R * .55 }, R * .5, S);
+    };
+    facing = Math.atan2(dx, dz);
+    if (past > 0) { move = { from: { x: pp.x, z: pp.z }, to: { x: pp.x + dx * past, z: pp.z + dz * past }, k: 0, dur: ENG_STEP, h: 0, seen: new Set() }; later(ENG_STEP, stab); }
+    else stab();
+  }
   const DISG = { spike: 0x4a4542, glow: 0xff5733, spark: 0xff4d26, smoke: 0x5c5c5c, ring: 0xff9433 };
   function disCone(c, dx, dz) {
     const a0 = Math.atan2(dz, dx), at = (r, s) => V(c.x + Math.cos(a0 + s) * r, .3, c.z + Math.sin(a0 + s) * r);
@@ -14048,7 +14081,7 @@ export function initScene(el, api) {
   // (clawSlash_Glow 1 / 0.72 / 0.43), cracks lit orange for 2.5-4 s (clawSlash_Cracks 1 / 0.64 / 0.3), sparks drifting for
   // 0.75-4 s (clawSlash_Sparks 5 / 3.88 / 2.12) and dust (0.17) for 1-1.5 s; your claws glowing as you strike, here your hands
   // (onACT_PounceClawGlow 1.25 / 0.93 / 0.5, 0.42 s)
-  const CLIP_OF = { 'Cross Slash': 'gouge', Spearfield: 'slam' };   // a skill's own move of the figure (humanoid.js MOVES), over clipOf's
+  const CLIP_OF = { 'Cross Slash': 'gouge', Spearfield: 'slam', Engage: 'thrust' };   // a skill's own move of the figure (humanoid.js MOVES), over clipOf's
   const CONTACT_AT = { 'Tempest Bell': TB_CONTACT, 'Spear Throw': GL_CONTACT, 'Glacial Lance': GL_CONTACT, 'Lightning Spear': GL_CONTACT, Spearfield: SF_CONTACT };   // the share of its use where the figure's blow lands (its timeline's contact)
   const GOUGE = { glow: 0xffb86e, crack: 0xffa34d, spark: 0xffc66c, dust: 0x2b2b2b, claw: 0xffbe66, dark: 0x1c120c };
   K.cross = S => {
