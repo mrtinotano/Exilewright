@@ -6187,10 +6187,14 @@ export function initScene(el, api) {
   // erupting at its end; from Ready Stance its fissure the Readied part's reach, Buried Blades all along it, side by side
   // note: the fissure's width and the most it reaches without Ready Stance are not in the data: the scene's 0.8 m, the
   // Readied part's area
+  // its look (its tutorial video): the sword dragged along the ground, a run of golden sparks up its fissure. note: the
+  // sparks' number, sizes and colours the scene's
+  const ERS = { spark: 0xffd27a, glow: 0xffb04a };
+  const erStep = p => { fx.emit(8, { p: { x: p.x, y: .1, z: p.z }, r: .15, v: 2.5, up: 2, life: rnd(.2, .45), size: .04, c: ERS.spark, c2: 'white', k: 2.6, g: 6, drag: 1 }); fx.glow({ x: p.x, y: .15, z: p.z }, .5, ERS.glow, .2, 2.4); };
   function earthrend(S) {
     const st = S.dmg.stats, B = bladeOf(S, 'TriggeredBladePillarPlayer'), RP = partOf(S, 'EarthrendReadiedPlayer'), c = { x: pp.x, z: pp.z }, top = RP?.A || SIM.travelRange;
     const len = S.readied ? top : Math.max((st.plunging_blade_minimum_target_distance || 0) / 10, Math.min(top, dist(S.at, c)));
-    fissure(S, c, Math.atan2(S.dx, S.dz), len, .8, 1);
+    fissure(S, c, Math.atan2(S.dx, S.dz), len, .8, 1, { step: erStep });
     const at = k => ({ x: c.x + S.dx * k, z: c.z + S.dz * k });
     if (B && !S.readied) later(.06 * len, () => { if (inSight(c, at(len))) bbBlade(B, at(len)); });
     if (B && S.readied) for (let k = B.A; k <= len; k += 2 * B.A) later(.06 * k, () => { if (inSight(c, at(k))) bbBlade(B, at(k)); });
