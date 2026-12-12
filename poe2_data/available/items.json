@@ -45813,6 +45813,53 @@
    }
   },
   {
+   "name": "Runeforged Havoc Raiment",
+   "name_es": "Atuendo caótico forjado con runas",
+   "name_pt": "Indumentária do Caos Runiforjada",
+   "name_fr": "Vêtement dévastateur runeforgé",
+   "name_de": "Runengeschmiedetes Zerzaustes Gewand",
+   "name_ru": "Руннокованые одежды хаоса",
+   "name_ja": "ルーンフォージの破壊の装束",
+   "name_ko": "룬벼림 혼란의 의복",
+   "name_th": "Runeforged Havoc Raiment",
+   "name_zh": "符鍛禍害之衣",
+   "name_tr": "Ründövümlü Yıkım Elbisesi",
+   "class": "Body Armours",
+   "slots": [
+    "body"
+   ],
+   "level": 61,
+   "domain": 1,
+   "tags": [
+    "armour",
+    "body_armour",
+    "default",
+    "int_armour",
+    "runeforged"
+   ],
+   "implicits": [
+    "BodyArmourImplicitOfferingEffect1"
+   ],
+   "armour": {
+    "armour": 0,
+    "evasion": 0,
+    "energy_shield": 88,
+    "movement_speed_%": -300,
+    "ward": 277
+   },
+   "img": "Art/2DItems/Armours/BodyArmours/Basetypes/BodyInt13.dds",
+   "size": [
+    2,
+    3
+   ],
+   "flask": null,
+   "weapon": null,
+   "spirit": null,
+   "req": {
+    "int": 113
+   }
+  },
+  {
    "name": "Runeforged Reckoner Jacket",
    "name_es": "Chaqueta de tormento forjada con runas",
    "name_pt": "Jaqueta do Tormento Runiforjada",
@@ -46176,6 +46223,51 @@
    "req": {
     "str": 42,
     "dex": 42
+   }
+  },
+  {
+   "name": "Runeforged Totemic Greaves",
+   "name_es": "Grebas totémicas forjadas con runas",
+   "name_pt": "Grevas Totêmicas Runiforjadas",
+   "name_fr": "Grèves totémiques runeforgées",
+   "name_de": "Runengeschmiedete Totem-Beinschienen",
+   "name_ru": "Руннокованые тотемные поножи",
+   "name_ja": "ルーンフォージのトーテムのグリーヴ",
+   "name_ko": "룬벼림 토템의 각반",
+   "name_th": "Runeforged Totemic Greaves",
+   "name_zh": "符鍛圖騰脛甲",
+   "name_tr": "<if:possessive>{Ründövümlü Totemik Zırhlı Tozluğu}<else>{Ründövümlü Totemik Zırhlı Tozluk}",
+   "class": "Boots",
+   "slots": [
+    "boots"
+   ],
+   "level": 61,
+   "domain": 1,
+   "tags": [
+    "armour",
+    "boots",
+    "default",
+    "runeforged",
+    "str_armour"
+   ],
+   "implicits": [],
+   "armour": {
+    "armour": 207,
+    "evasion": 0,
+    "energy_shield": 0,
+    "movement_speed_%": 0,
+    "ward": 70
+   },
+   "img": "Art/2DItems/Armours/Boots/Basetypes/BootsStr08.dds",
+   "size": [
+    2,
+    2
+   ],
+   "flask": null,
+   "weapon": null,
+   "spirit": null,
+   "req": {
+    "str": 81
    }
   },
   {

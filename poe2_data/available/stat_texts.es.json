@@ -17606,6 +17606,27 @@
  },
  {
   "stats": [
+   "cast_when_hit_%"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|99"
+    ],
+    "t": "{0}% de probabilidad de que se active este hechizo cuando recibes un impacto",
+    "h": []
+   },
+   {
+    "c": [
+     "100|#"
+    ],
+    "t": "Este hechizo se activa cuando recibes un impacto",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
    "active_skill_attack_speed_+%_final"
   ],
   "rows": [
@@ -20972,6 +20993,27 @@
      "divide_by_ten_1dp_if_required",
      "1"
     ]
+   }
+  ]
+ },
+ {
+  "stats": [
+   "cover_in_ash_on_hit_%"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|99"
+    ],
+    "t": "{0}% de probabilidad de [CoverInAsh|cubrir a los enemigos con ceniza al impactarlos]",
+    "h": []
+   },
+   {
+    "c": [
+     "100|#"
+    ],
+    "t": "[CoverInAsh|Cubres a los enemigos con ceniza al impactarlos]",
+    "h": []
    }
   ]
  },
@@ -81669,6 +81711,20 @@
  },
  {
   "stats": [
+   "gain_x_tailwind_stacks_on_skill_use"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Ganas {0} acumulaciones de [Tailwind|viento a favor] al usar la habilidad",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
    "gem_requirements_can_be_satisfied_by_highest_attribute"
   ],
   "rows": [
@@ -126127,6 +126183,231 @@
     "c": [
      "10"
     ],
+    "t": "El radio del choque es de {0} metro",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "El radio del choque es de {0} metros",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Blazing Vortex"
+  ]
+ },
+ {
+  "stats": [
+   "base_number_of_projectiles",
+   "skill_can_fire_arrows"
+  ],
+  "rows": [
+   {
+    "c": [
+     "2|#",
+     "#"
+    ],
+    "t": "Vórtice escupe {0} copias de los [Projectile|proyectiles] que se disparan a su interior",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Blazing Vortex"
+  ]
+ },
+ {
+  "stats": [
+   "base_number_of_tornado_shots_allowed"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#",
+     "gem_quality"
+    ],
+    "t": "+{0} al [Limit|límite] de vórtices",
+    "h": []
+   },
+   {
+    "c": [
+     "1"
+    ],
+    "t": "[Limit|Límite] de vórtices: {0}",
+    "h": []
+   },
+   {
+    "c": [
+     "2|#"
+    ],
+    "t": "[Limit|Límite] de vórtices: {0}",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Blazing Vortex"
+  ]
+ },
+ {
+  "stats": [
+   "base_skill_effect_duration"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1000"
+    ],
+    "t": "La duración máxima de los vórtices es de {0} segundo",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "La duración máxima de los vórtices es de {0} segundos",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Blazing Vortex"
+  ]
+ },
+ {
+  "stats": [
+   "tornado_shot_number_of_hits_allowed"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1"
+    ],
+    "t": "El vórtice desaparece después de recibir un [Hit|impacto]",
+    "h": []
+   },
+   {
+    "c": [
+     "2|#"
+    ],
+    "t": "El vórtice desaparece después de recibir {0} [Hit|impactos]",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Blazing Vortex"
+  ]
+ },
+ {
+  "stats": [
+   "tornado_shot_projectile_damage_+%_final",
+   "quality_display_tornado_shot_is_gem"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#",
+     "#",
+     "table_only"
+    ],
+    "t": "Penalización de daño de los [Projectile|proyectiles] copiados@{0}%",
+    "h": [
+     "negate",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "1|#",
+     "#",
+     "table_only"
+    ],
+    "t": "Bonificación de daño de los [Projectile|proyectiles] copiados@{0}%",
+    "h": []
+   },
+   {
+    "c": [
+     "1|#",
+     "0"
+    ],
+    "t": "Los [Projectile|proyectiles] copiados infligen {0:+d}% más de daño",
+    "h": []
+   },
+   {
+    "c": [
+     "1|#",
+     "#"
+    ],
+    "t": "Los [Projectile|proyectiles] copiados infligen un {0}% más de daño",
+    "h": []
+   },
+   {
+    "c": [
+     "#|-1",
+     "#"
+    ],
+    "t": "Los [Projectile|proyectiles] copiados infligen un {0}% menos de daño",
+    "h": [
+     "negate",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Blazing Vortex"
+  ]
+ },
+ {
+  "stats": [
+   "tornado_shot_projectile_range"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#",
+     "table_only"
+    ],
+    "t": "Alcance máximo de los [Projectile|proyectiles] copiados@{0} m",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Los [Projectile|proyectiles] copiados tienen una distancia de viaje máxima de {0} metros",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Blazing Vortex"
+  ]
+ },
+ {
+  "stats": [
+   "active_skill_base_area_of_effect_radius"
+  ],
+  "rows": [
+   {
+    "c": [
+     "10"
+    ],
     "t": "El radio de la explosión es de {0} metro",
     "h": [
      "divide_by_ten_1dp_if_required",
@@ -126517,6 +126798,60 @@
   ],
   "skill": [
    "Blood Hunt"
+  ]
+ },
+ {
+  "stats": [
+   "blood_sacrament_duration_ms_+_per_100_life_sacrificed"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "La duración de Sacramento de sangre aumenta en {0} segundos por cada 100 de vida sacrificada",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Blood Sacrifice"
+  ]
+ },
+ {
+  "stats": [
+   "blood_sacrament_enemies_in_presence_gain_%_of_your_maximum_life_as_corrupted_blood_per_second"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Los enemigos que están en tu [Presence|presencia] ganan el {0}% de tu vida máxima como [CorruptedBlood|sangre corrupta] por segundo",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Blood Sacrifice"
+  ]
+ },
+ {
+  "stats": [
+   "blood_sacrament_life_%_to_sacrifice"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Sacrifica el {0}% de la vida máxima",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Blood Sacrifice"
   ]
  },
  {
@@ -128447,6 +128782,140 @@
   ],
   "skill": [
    "Charged Staff"
+  ]
+ },
+ {
+  "stats": [
+   "base_breach_hand_mine_limit"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Máximo de manos de fisura: {0}\\nLos modificadores de cantidad de [Curse|maldiciones] adicionales también se aplican a la cantidad máxima de manos de fisura",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Chayula's Grasp"
+  ]
+ },
+ {
+  "stats": [
+   "breach_hand_mine_arming_delay_ms"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Las manos se arman después de {0} segundos",
+    "h": [
+     "milliseconds_to_seconds_1dp",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Chayula's Grasp"
+  ]
+ },
+ {
+  "stats": [
+   "breach_hand_mine_trigger_radius"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Las manos se activan cuando los enemigos se mueven a menos de {0} metros",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Chayula's Grasp"
+  ]
+ },
+ {
+  "stats": [
+   "active_skill_base_area_of_effect_radius"
+  ],
+  "rows": [
+   {
+    "c": [
+     "10"
+    ],
+    "t": "El radio de la explosión es de {0} metro",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "El radio de la explosión es de {0} metros",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Chayula's Grasp"
+  ]
+ },
+ {
+  "stats": [
+   "active_skill_gain_%_of_damage_as_extra_chaos_per_curse_on_target"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "[Gain|Gana] el {0}% del daño como daño de [Chaos|caos] extra por cada [Curse|maldición] que esté afectando a los objetivos",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Chayula's Grasp"
+  ]
+ },
+ {
+  "stats": [
+   "base_skill_effect_duration"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1000"
+    ],
+    "t": "La duración de las manos es de {0} segundo",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "La duración de las manos es de {0} segundos",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Chayula's Grasp"
   ]
  },
  {
@@ -131420,6 +131889,26 @@
  },
  {
   "stats": [
+   "active_skill_base_area_of_effect_radius"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "[Blind|Ciega] a los monstruos en un radio de {0} m",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Curtain Call"
+  ]
+ },
+ {
+  "stats": [
    "cyclone_empower_duration_ms"
   ],
   "rows": [
@@ -131752,6 +132241,87 @@
   ],
   "skill": [
    "Cyclone"
+  ]
+ },
+ {
+  "stats": [
+   "temporal_rift_maximum_snapshots"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#",
+     "table_only"
+    ],
+    "t": "Máximo de imágenes residuales@{0}",
+    "h": []
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Máximo de imágenes residuales: {0}",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Dancing Mirages"
+  ]
+ },
+ {
+  "stats": [
+   "temporal_rift_snapshot_interval"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#",
+     "table_only"
+    ],
+    "t": "Intervalo entre creaciones de imágenes residuales@{0} s",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Crea una imagen residual cada {0} segundos",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Dancing Mirages"
+  ]
+ },
+ {
+  "stats": [
+   "gain_x_tailwind_stacks_on_skill_use"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#",
+     "table_only"
+    ],
+    "t": "Acumulaciones de [Tailwind|Viento a favor] ganadas al usarse@{0}",
+    "h": []
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Ganas {0} acumulaciones de [Tailwind|Viento a favor] al usar la habilidad",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Dancing Mirages"
   ]
  },
  {
@@ -142369,6 +142939,62 @@
  },
  {
   "stats": [
+   "flame_link_added_fire_attack_damage_from_life_%"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Los objetivos [Link|vinculados] [Gain|ganan] el {0}% de tu vida máxima como daño de [Fire|fuego] agregado para los [Attack|ataques]",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Holyflame Link"
+  ]
+ },
+ {
+  "stats": [
+   "flame_link_minimum_fire_attack_damage",
+   "flame_link_maximum_fire_attack_damage"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#",
+     "#"
+    ],
+    "t": "El objetivo [Link|vinculado] gana de {0} a {1} de daño de [Fire|fuego] agregado para los [Attack|ataques]",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Holyflame Link"
+  ]
+ },
+ {
+  "stats": [
+   "flame_link_minions_take_damage_+%_final"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Los [Minion|esbirros] [Link|vinculados] reciben un {0}% menos de daño",
+    "h": [
+     "negate",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Holyflame Link"
+  ]
+ },
+ {
+  "stats": [
    "honourbound_blade_consumes_X_valour_per_attack"
   ],
   "rows": [
@@ -142460,6 +143086,7 @@
   "skill": [
    "Fragments Of The Past",
    "Fragments Of The Past",
+   "Shred",
    "Shard of Winter",
    "Freezing Trap",
    "Ice-Tipped Arrows",
@@ -143585,6 +144212,112 @@
  },
  {
   "stats": [
+   "gain_1_sacrificial_flame_on_skill_use",
+   "take_x_fire_damage_per_sacrificial_flame_stack_on_skill_use"
+  ],
+  "rows": [
+   {
+    "c": [
+     "!0",
+     "!0"
+    ],
+    "t": "Cuando usas esta habilidad, ganas 1 de [SacrificialFlame|llama sacrificial] y luego recibes {1} de daño de [Fire|fuego] por cada [SacrificialFlame|llama sacrificial]",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Infernal Step"
+  ]
+ },
+ {
+  "stats": [
+   "damage_+%_final_per_sacrificial_flame_stack"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "{0}% más de daño por cada [SacrificialFlame|llama sacrificial]",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Infernal Step"
+  ]
+ },
+ {
+  "stats": [
+   "passions_rebuke_base_flicker_count",
+   "passions_rebuke_extra_flickers_per_sacrificial_flame_stack"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1",
+     "1"
+    ],
+    "t": "Te teletransporta y [Strike|golpea] {0} vez, más una vez\\nadicional por cada [SacrificialFlame|llama sacrificial]",
+    "h": []
+   },
+   {
+    "c": [
+     "2|#",
+     "1"
+    ],
+    "t": "Te teletransporta y [Strike|golpea] {0} veces, más una vez\\nadicional por cada [SacrificialFlame|llama sacrificial]",
+    "h": []
+   },
+   {
+    "c": [
+     "1",
+     "2|#"
+    ],
+    "t": "Te teletransporta y [Strike|golpea] {0} vez, más {1} veces\\nadicionales por cada [SacrificialFlame|llama sacrificial]",
+    "h": []
+   },
+   {
+    "c": [
+     "2|#",
+     "2|#"
+    ],
+    "t": "Te teletransporta y [Strike|golpea] {0} veces, más {1} veces\\nadicionales por cada [SacrificialFlame|llama sacrificial]",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Infernal Step"
+  ]
+ },
+ {
+  "stats": [
+   "flicker_strike_repeat_attack_speed_+%_final"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "Los [Strike|golpes] adicionales tienen un {0}% más de velocidad de [Attack|ataque]",
+    "h": []
+   },
+   {
+    "c": [
+     "#|-1"
+    ],
+    "t": "Los [Strike|golpes] adicionales tienen un {0}% menos de velocidad de [Attack|ataque]",
+    "h": [
+     "negate",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Infernal Step"
+  ]
+ },
+ {
+  "stats": [
    "active_skill_base_area_of_effect_radius"
   ],
   "rows": [
@@ -144355,6 +145088,64 @@
   ],
   "skill": [
    "Life Remnants"
+  ]
+ },
+ {
+  "stats": [
+   "phantasmal_eye_spawn_surpassing_chance_on_kill_%_per_monster_power"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Los [Hit|impactos] del Acechador oscuro colocan a los objetivos bajo la Mirada del observador durante 6 segundos\\n{0}% de probabilidad [Surpassing|sobrepasante] por cada punto [Power|poder] del enemigo de [Trigger|activar] al [Minion|esbirro] Ojo vil cuando tú o tus [Minion|esbirros] matan a un enemigo bajo la Mirada del observador",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Lightless Stalker"
+  ]
+ },
+ {
+  "stats": [
+   "phantasmal_eye_spawn_chance_on_hit_%_against_rare_unique"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "{0}% de probabilidad de [Trigger|activar] Ojo vil cuando tú o tus [Minion|esbirros] [Hit|impactan] a un enemigo [Rarity|raro o único] bajo la Mirada del observador",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Lightless Stalker"
+  ]
+ },
+ {
+  "stats": [
+   "base_maximum_phantasmal_eye_allowed"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1"
+    ],
+    "t": "[Limit|Límite] de ojos maliciosos: {0}",
+    "h": []
+   },
+   {
+    "c": [
+     "2|#"
+    ],
+    "t": "[Limit|Límite] de ojos maliciosos: {0}",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Lightless Stalker"
   ]
  },
  {
@@ -147467,6 +148258,289 @@
     "c": [
      "10"
     ],
+    "t": "El radio de las borrascas es de {0} metro",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "El radio de las borrascas es de {0} metros",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Perfect Squall"
+  ]
+ },
+ {
+  "stats": [
+   "base_skill_effect_duration"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1000"
+    ],
+    "t": "La duración de las borrascas es de {0} segundo",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "La duración de las borrascas es de {0} segundos",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Perfect Squall"
+  ]
+ },
+ {
+  "stats": [
+   "twister_gain_%_elemental_damage_of_corresponding_type"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#",
+     "table_only"
+    ],
+    "t": "[Gain|Ganancia] de daño de la borrasca elemental@{0}%",
+    "h": []
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "La borrasca elemental [Gain|gana] el {0}% del daño como daño extra del [ElementalDamage|tipo] correspondiente",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Perfect Squall"
+  ]
+ },
+ {
+  "stats": [
+   "twister_hit_interval_ms"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#",
+     "table_only"
+    ],
+    "t": "Intervalo entre [Hit|impactos] a un objetivo@{0} s",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "1000"
+    ],
+    "t": "La borrasca puede [Hit|impactar] a cada objetivo un máximo\\nde una vez cada {0} segundo",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "La borrasca puede [Hit|impactar] a cada objetivo un máximo\\nde una vez cada {0} segundos",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Perfect Squall"
+  ]
+ },
+ {
+  "stats": [
+   "active_skill_base_area_of_effect_radius"
+  ],
+  "rows": [
+   {
+    "c": [
+     "10"
+    ],
+    "t": "El radio de las borrascas es de {0} metro",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "El radio de las borrascas es de {0} metros",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Perfect Squall"
+  ]
+ },
+ {
+  "stats": [
+   "base_number_of_projectiles",
+   "skill_can_fire_arrows",
+   "quality_display_base_number_of_projectiles_is_gem"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#",
+     "#",
+     "#",
+     "gem_quality"
+    ],
+    "t": "Dispara {0:+d} borrascas",
+    "h": []
+   },
+   {
+    "c": [
+     "2|#",
+     "#",
+     "#"
+    ],
+    "t": "Dispara {0} borrascas",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Perfect Squall"
+  ]
+ },
+ {
+  "stats": [
+   "base_skill_effect_duration"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1000"
+    ],
+    "t": "La duración de las borrascas es de {0} segundo",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "La duración de las borrascas es de {0} segundos",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Perfect Squall"
+  ]
+ },
+ {
+  "stats": [
+   "twister_gain_%_elemental_damage_of_corresponding_type"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#",
+     "table_only"
+    ],
+    "t": "[Gain|Ganancia] de daño de las borrascas elementales@{0}%",
+    "h": []
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Las borrascas elementales [Gain|ganan] el {0}% del daño como daño del [ElementalDamage|tipo] correspondiente",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Perfect Squall"
+  ]
+ },
+ {
+  "stats": [
+   "twister_hit_interval_ms"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#",
+     "table_only"
+    ],
+    "t": "Intervalo entre [Hit|impactos] a un objetivo@{0} s",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "1000"
+    ],
+    "t": "Las borrascas que se disparan a la vez pueden [Hit|impactar] a un mismo\\nobjetivo un máximo de una vez por segundo",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Las borrascas que se disparan a la vez pueden [Hit|impactar] a un mismo\\nobjetivo un máximo de una vez cada {0} segundos",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Perfect Squall"
+  ]
+ },
+ {
+  "stats": [
+   "active_skill_base_area_of_effect_radius"
+  ],
+  "rows": [
+   {
+    "c": [
+     "10"
+    ],
     "t": "La longitud de los taladros es de {0} metro",
     "h": [
      "divide_by_ten_1dp_if_required",
@@ -149467,6 +150541,73 @@
     "c": [
      "1000"
     ],
+    "t": "La duración del cascarón es de {0} segundo",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "La duración del cascarón es de {0} segundos",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Raise Husk"
+  ]
+ },
+ {
+  "stats": [
+   "zombie_base_decay_rate_permyriad"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Los cascarones pierden el {0}% de su vida máxima por segundo",
+    "h": [
+     "divide_by_one_hundred_0dp",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Raise Husk"
+  ]
+ },
+ {
+  "stats": [
+   "zombie_decay_rate_increase_+%_final"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Los cascarones pierden un {0}% más de vida cada segundo",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Raise Husk"
+  ]
+ },
+ {
+  "stats": [
+   "base_skill_effect_duration"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1000"
+    ],
     "t": "Los zombis duran {0} segundo",
     "h": [
      "milliseconds_to_seconds_2dp_if_required",
@@ -150151,6 +151292,78 @@
   "skill": [
    "Remnants of Kalguur",
    "Remnants of Kalguur"
+  ]
+ },
+ {
+  "stats": [
+   "base_skill_effect_duration"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1000"
+    ],
+    "t": "La duración del [Buff|efecto beneficioso] es de {0} segundo",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "La duración del [Buff|efecto beneficioso] es de {0} segundos",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Rend"
+  ]
+ },
+ {
+  "stats": [
+   "skill_specific_stat_description_mode"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "150% más de área de efecto",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Rend"
+  ]
+ },
+ {
+  "stats": [
+   "wyvern_devour_base_all_damage_%_to_gain_as_lightning"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#",
+     "table_only"
+    ],
+    "t": "Daño [Gain|ganado] como [Lightning|rayo]@{0}%",
+    "h": []
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "El [Buff|efecto beneficioso] otorga un {0}% del daño [Gain|ganado] como [Lightning|rayo]",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Rend"
   ]
  },
  {
@@ -156768,6 +157981,107 @@
  },
  {
   "stats": [
+   "skill_grants_%_chance_to_summon_ancestral_raging_spirit_on_hit_with_ancestrally_boosted_fire_spell"
+  ],
+  "rows": [
+   {
+    "c": [
+     "100"
+    ],
+    "t": "Invoca un espíritu de Ngamahu cuando [Hit|impactas] con un [Spell|hechizo] de [Fire|fuego] [AncestralBoost|fortalecido ancestralmente]",
+    "h": []
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "{0}% de probabilidad de invocar un espíritu de Ngamahu cuando [Hit|impactas] con un [Spell|hechizo] de [Fire|fuego] [AncestralBoost|fortalecido ancestralmente]",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Spirit of Ngamahu"
+  ]
+ },
+ {
+  "stats": [
+   "base_skill_effect_duration"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1000"
+    ],
+    "t": "La duración del espíritu es de {0} segundo",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "La duración del espíritu es de {0} segundos",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Spirit of Ngamahu"
+  ]
+ },
+ {
+  "stats": [
+   "skill_specific_stat_description_mode"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "La cantidad máxima de espíritus de Ngamahu es igual a tu cantidad máxima de [ElementalInfusion|infusiones de fuego]",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Spirit of Ngamahu"
+  ]
+ },
+ {
+  "stats": [
+   "active_skill_base_area_of_effect_radius"
+  ],
+  "rows": [
+   {
+    "c": [
+     "10"
+    ],
+    "t": "La longitud del cono es de {0} metro",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "La longitud del cono es de {0} metros",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Spirit of Ngamahu"
+  ]
+ },
+ {
+  "stats": [
    "water_djinn_mana_wave_mana_regeneration_rate_+%"
   ],
   "rows": [
@@ -157009,6 +158323,110 @@
  },
  {
   "stats": [
+   "active_skill_base_area_of_effect_radius"
+  ],
+  "rows": [
+   {
+    "c": [
+     "10"
+    ],
+    "t": "Se crean imitadores de arena a {0} metro",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Se crean imitadores de arena a {0} metros",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Suspend in Time"
+  ]
+ },
+ {
+  "stats": [
+   "base_skill_effect_duration"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1000"
+    ],
+    "t": "La duración de los imitadores de arena es de {0} segundo",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "La duración de los imitadores de arena es de {0} segundos",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Suspend in Time"
+  ]
+ },
+ {
+  "stats": [
+   "sands_of_time_maximum_active_mimics"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1"
+    ],
+    "t": "[Limit|Límite] de imitadores de arena: {0}",
+    "h": []
+   },
+   {
+    "c": [
+     "2|#"
+    ],
+    "t": "[Limit|Límite] de imitadores de arena: {0}",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Suspend in Time"
+  ]
+ },
+ {
+  "stats": [
+   "skill_used_by_sand_mimic_spell_damage_+%_final"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#|-1"
+    ],
+    "t": "Los [Spell|hechizos] de los imitadores de arena infligen un {0}% menos de daño",
+    "h": [
+     "negate",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Suspend in Time"
+  ]
+ },
+ {
+  "stats": [
    "base_skill_effect_duration",
    "quality_display_base_skill_effect_duration_is_gem"
   ],
@@ -157060,6 +158478,215 @@
   ],
   "skill": [
    "Tame Beast"
+  ]
+ },
+ {
+  "stats": [
+   "active_skill_base_area_of_effect_radius"
+  ],
+  "rows": [
+   {
+    "c": [
+     "10"
+    ],
+    "t": "El radio de la implosión es de {0} metro",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "El radio de la implosión es de {0} metros",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Tasalio's Charge"
+  ]
+ },
+ {
+  "stats": [
+   "active_skill_base_area_of_effect_radius"
+  ],
+  "rows": [
+   {
+    "c": [
+     "10"
+    ],
+    "t": "El radio de la explosión es de {0} metro",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "El radio de la explosión es de {0} metros",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Tasalio's Charge"
+  ]
+ },
+ {
+  "stats": [
+   "skill_base_drench_on_hit_duration_ms"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "[Drenched|Empapa] a los objetivos durante {0} segundos al [Hit|impactarlos]",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Tasalio's Charge"
+  ]
+ },
+ {
+  "stats": [
+   "skill_riptide_explosion_damage_+%_final_per_target_monster_power"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "La explosión inflige un {0}% más de daño por cada punto de [Power|poder] que tenga el objetivo",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Tasalio's Charge"
+  ]
+ },
+ {
+  "stats": [
+   "active_skill_base_area_of_effect_radius"
+  ],
+  "rows": [
+   {
+    "c": [
+     "10",
+     "gem_quality"
+    ],
+    "t": "{0:+d} metro a la anchura de las arremetidas",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#",
+     "gem_quality"
+    ],
+    "t": "{0:+d} metros a la anchura de las arremetidas",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "10"
+    ],
+    "t": "La anchura de las arremetidas es de {0} metro",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "La anchura de las arremetidas es de {0} metros",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Tear Through Reality"
+  ]
+ },
+ {
+  "stats": [
+   "active_skill_base_area_of_effect_radius"
+  ],
+  "rows": [
+   {
+    "c": [
+     "10"
+    ],
+    "t": "El ancho de la grieta es de {0} metro",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "El ancho de la grieta es de {0} metros",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Tear Through Reality"
+  ]
+ },
+ {
+  "stats": [
+   "base_skill_effect_duration"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1000"
+    ],
+    "t": "La duración de la grieta es de {0} segundo",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "La duración de la grieta es de {0} segundos",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Tear Through Reality"
   ]
  },
  {
@@ -160076,6 +161703,90 @@
    }
   ],
   "skill": [
+   "Bloodmoon Crystals"
+  ]
+ },
+ {
+  "stats": [
+   "active_skill_global_maximum_fragments_limit"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1"
+    ],
+    "t": "Máximo de [Fragment|fragmentos] de cristal de la luna de sangre que puedes tener: {0}",
+    "h": []
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Máximo de [Fragment|fragmentos] de cristal de la luna de sangre que puedes tener: {0}",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Bloodmoon Crystals"
+  ]
+ },
+ {
+  "stats": [
+   "triggered_blood_moon_crystals_physical_damage_equal_to_x_permilliage_of_remaining_bleed_damage"
+  ],
+  "rows": [
+   {
+    "c": [
+     "100"
+    ],
+    "t": "Inflige daño [Physical|físico] inescalable equivalente al daño más alto de [Bleeding|sangrado] restante esperado del objetivo",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Inflige daño [Physical|físico] inescalable equivalente al {0}% del daño más alto de [Bleeding|sangrado] restante esperado del objetivo",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Bloodmoon Crystals"
+  ]
+ },
+ {
+  "stats": [
+   "active_skill_base_area_of_effect_radius"
+  ],
+  "rows": [
+   {
+    "c": [
+     "10"
+    ],
+    "t": "El radio de la explosión es de {0} metro",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "El radio de la explosión es de {0} metros",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
    "Doedre's Undoing"
   ]
  },
@@ -160184,6 +161895,36 @@
   ],
   "skill": [
    "Molten Shower"
+  ]
+ },
+ {
+  "stats": [
+   "active_skill_base_area_of_effect_radius"
+  ],
+  "rows": [
+   {
+    "c": [
+     "10"
+    ],
+    "t": "El radio del choque es de {0} metro",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "El radio del choque es de {0} metros",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Mountain's Wake"
   ]
  },
  {

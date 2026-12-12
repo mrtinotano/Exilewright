@@ -5347,6 +5347,190 @@
    "weapons": null,
    "meta_support": null
   },
+  "Curtain Call": {
+   "quality": {
+    "active_skill_area_of_effect_+%_final": 1000
+   },
+   "cast_time_ms": 1000,
+   "constant": {
+    "skill_stealth_grace_period_override_ms": 2000,
+    "_cooldown_ms": 500,
+    "_stored_uses": 1,
+    "active_skill_base_area_of_effect_radius": 30
+   },
+   "levels": {
+    "1": {
+     "skill_shade_base_maximum_life": 25
+    },
+    "2": {
+     "skill_shade_base_maximum_life": 45
+    },
+    "3": {
+     "skill_shade_base_maximum_life": 77
+    },
+    "4": {
+     "skill_shade_base_maximum_life": 116
+    },
+    "5": {
+     "skill_shade_base_maximum_life": 162
+    },
+    "6": {
+     "skill_shade_base_maximum_life": 215
+    },
+    "7": {
+     "skill_shade_base_maximum_life": 275
+    },
+    "8": {
+     "skill_shade_base_maximum_life": 342
+    },
+    "9": {
+     "skill_shade_base_maximum_life": 416
+    },
+    "10": {
+     "skill_shade_base_maximum_life": 497
+    },
+    "11": {
+     "skill_shade_base_maximum_life": 586
+    },
+    "12": {
+     "skill_shade_base_maximum_life": 683
+    },
+    "13": {
+     "skill_shade_base_maximum_life": 788
+    },
+    "14": {
+     "skill_shade_base_maximum_life": 901
+    },
+    "15": {
+     "skill_shade_base_maximum_life": 1022
+    },
+    "16": {
+     "skill_shade_base_maximum_life": 1151
+    },
+    "17": {
+     "skill_shade_base_maximum_life": 1288
+    },
+    "18": {
+     "skill_shade_base_maximum_life": 1433
+    },
+    "19": {
+     "skill_shade_base_maximum_life": 1586
+    },
+    "20": {
+     "skill_shade_base_maximum_life": 1747
+    },
+    "21": {
+     "skill_shade_base_maximum_life": 1917
+    },
+    "22": {
+     "skill_shade_base_maximum_life": 2096
+    },
+    "23": {
+     "skill_shade_base_maximum_life": 2284
+    },
+    "24": {
+     "skill_shade_base_maximum_life": 2481
+    },
+    "25": {
+     "skill_shade_base_maximum_life": 2687
+    },
+    "26": {
+     "skill_shade_base_maximum_life": 2902
+    },
+    "27": {
+     "skill_shade_base_maximum_life": 3126
+    },
+    "28": {
+     "skill_shade_base_maximum_life": 3359
+    },
+    "29": {
+     "skill_shade_base_maximum_life": 3601
+    },
+    "30": {
+     "skill_shade_base_maximum_life": 3852
+    },
+    "31": {
+     "skill_shade_base_maximum_life": 4113
+    },
+    "32": {
+     "skill_shade_base_maximum_life": 4384
+    },
+    "33": {
+     "skill_shade_base_maximum_life": 4665
+    },
+    "34": {
+     "skill_shade_base_maximum_life": 4956
+    },
+    "35": {
+     "skill_shade_base_maximum_life": 5257
+    },
+    "36": {
+     "skill_shade_base_maximum_life": 5568
+    },
+    "37": {
+     "skill_shade_base_maximum_life": 5889
+    },
+    "38": {
+     "skill_shade_base_maximum_life": 6220
+    },
+    "39": {
+     "skill_shade_base_maximum_life": 6561
+    },
+    "40": {
+     "skill_shade_base_maximum_life": 6912
+    }
+   },
+   "radius": {
+    "1": 30,
+    "2": 30,
+    "3": 30,
+    "4": 30,
+    "5": 30,
+    "6": 30,
+    "7": 30,
+    "8": 30,
+    "9": 30,
+    "10": 30,
+    "11": 30,
+    "12": 30,
+    "13": 30,
+    "14": 30,
+    "15": 30,
+    "16": 30,
+    "17": 30,
+    "18": 30,
+    "19": 30,
+    "20": 30,
+    "21": 30,
+    "22": 30,
+    "23": 30,
+    "24": 30,
+    "25": 30,
+    "26": 30,
+    "27": 30,
+    "28": 30,
+    "29": 30,
+    "30": 30,
+    "31": 30,
+    "32": 30,
+    "33": 30,
+    "34": 30,
+    "35": 30,
+    "36": 30,
+    "37": 30,
+    "38": 30,
+    "39": 30,
+    "40": 30
+   },
+   "projectile": false,
+   "projectile_speed": null,
+   "projectile_range": null,
+   "duration_ms": null,
+   "projectile_collision": null,
+   "weapons": null,
+   "meta_support": null,
+   "csd": "data/statdescriptions/specific_skill_stat_descriptions/curtain_call.csd"
+  },
   "Conduit of the Stormy Seas": {
    "quality": {
     "brinerot_conduit_maximum_durability": 200
@@ -6674,6 +6858,148 @@
    "meta_support": null,
    "csd": "data/statdescriptions/specific_skill_stat_descriptions/forge_of_the_redblade.csd"
   },
+  "Blood Sacrifice": {
+   "quality": {
+    "skill_effect_duration_+%": 1000
+   },
+   "cast_time_ms": 1000,
+   "constant": {
+    "base_skill_effect_duration": 8000,
+    "blood_sacrament_life_%_to_sacrifice": 25,
+    "blood_sacrament_duration_ms_+_per_100_life_sacrificed": 1000
+   },
+   "levels": {
+    "1": {
+     "blood_sacrament_enemies_in_presence_gain_%_of_your_maximum_life_as_corrupted_blood_per_second": 40
+    },
+    "2": {
+     "blood_sacrament_enemies_in_presence_gain_%_of_your_maximum_life_as_corrupted_blood_per_second": 40
+    },
+    "3": {
+     "blood_sacrament_enemies_in_presence_gain_%_of_your_maximum_life_as_corrupted_blood_per_second": 40
+    },
+    "4": {
+     "blood_sacrament_enemies_in_presence_gain_%_of_your_maximum_life_as_corrupted_blood_per_second": 40
+    },
+    "5": {
+     "blood_sacrament_enemies_in_presence_gain_%_of_your_maximum_life_as_corrupted_blood_per_second": 40
+    },
+    "6": {
+     "blood_sacrament_enemies_in_presence_gain_%_of_your_maximum_life_as_corrupted_blood_per_second": 40
+    },
+    "7": {
+     "blood_sacrament_enemies_in_presence_gain_%_of_your_maximum_life_as_corrupted_blood_per_second": 40
+    },
+    "8": {
+     "blood_sacrament_enemies_in_presence_gain_%_of_your_maximum_life_as_corrupted_blood_per_second": 40
+    },
+    "9": {
+     "blood_sacrament_enemies_in_presence_gain_%_of_your_maximum_life_as_corrupted_blood_per_second": 40
+    },
+    "10": {
+     "blood_sacrament_enemies_in_presence_gain_%_of_your_maximum_life_as_corrupted_blood_per_second": 40
+    },
+    "11": {
+     "blood_sacrament_enemies_in_presence_gain_%_of_your_maximum_life_as_corrupted_blood_per_second": 40
+    },
+    "12": {
+     "blood_sacrament_enemies_in_presence_gain_%_of_your_maximum_life_as_corrupted_blood_per_second": 50
+    },
+    "13": {
+     "blood_sacrament_enemies_in_presence_gain_%_of_your_maximum_life_as_corrupted_blood_per_second": 60
+    },
+    "14": {
+     "blood_sacrament_enemies_in_presence_gain_%_of_your_maximum_life_as_corrupted_blood_per_second": 70
+    },
+    "15": {
+     "blood_sacrament_enemies_in_presence_gain_%_of_your_maximum_life_as_corrupted_blood_per_second": 80
+    },
+    "16": {
+     "blood_sacrament_enemies_in_presence_gain_%_of_your_maximum_life_as_corrupted_blood_per_second": 90
+    },
+    "17": {
+     "blood_sacrament_enemies_in_presence_gain_%_of_your_maximum_life_as_corrupted_blood_per_second": 100
+    },
+    "18": {
+     "blood_sacrament_enemies_in_presence_gain_%_of_your_maximum_life_as_corrupted_blood_per_second": 110
+    },
+    "19": {
+     "blood_sacrament_enemies_in_presence_gain_%_of_your_maximum_life_as_corrupted_blood_per_second": 120
+    },
+    "20": {
+     "blood_sacrament_enemies_in_presence_gain_%_of_your_maximum_life_as_corrupted_blood_per_second": 130
+    },
+    "21": {
+     "blood_sacrament_enemies_in_presence_gain_%_of_your_maximum_life_as_corrupted_blood_per_second": 135
+    },
+    "22": {
+     "blood_sacrament_enemies_in_presence_gain_%_of_your_maximum_life_as_corrupted_blood_per_second": 140
+    },
+    "23": {
+     "blood_sacrament_enemies_in_presence_gain_%_of_your_maximum_life_as_corrupted_blood_per_second": 145
+    },
+    "24": {
+     "blood_sacrament_enemies_in_presence_gain_%_of_your_maximum_life_as_corrupted_blood_per_second": 150
+    },
+    "25": {
+     "blood_sacrament_enemies_in_presence_gain_%_of_your_maximum_life_as_corrupted_blood_per_second": 155
+    },
+    "26": {
+     "blood_sacrament_enemies_in_presence_gain_%_of_your_maximum_life_as_corrupted_blood_per_second": 160
+    },
+    "27": {
+     "blood_sacrament_enemies_in_presence_gain_%_of_your_maximum_life_as_corrupted_blood_per_second": 165
+    },
+    "28": {
+     "blood_sacrament_enemies_in_presence_gain_%_of_your_maximum_life_as_corrupted_blood_per_second": 170
+    },
+    "29": {
+     "blood_sacrament_enemies_in_presence_gain_%_of_your_maximum_life_as_corrupted_blood_per_second": 175
+    },
+    "30": {
+     "blood_sacrament_enemies_in_presence_gain_%_of_your_maximum_life_as_corrupted_blood_per_second": 180
+    },
+    "31": {
+     "blood_sacrament_enemies_in_presence_gain_%_of_your_maximum_life_as_corrupted_blood_per_second": 185
+    },
+    "32": {
+     "blood_sacrament_enemies_in_presence_gain_%_of_your_maximum_life_as_corrupted_blood_per_second": 190
+    },
+    "33": {
+     "blood_sacrament_enemies_in_presence_gain_%_of_your_maximum_life_as_corrupted_blood_per_second": 195
+    },
+    "34": {
+     "blood_sacrament_enemies_in_presence_gain_%_of_your_maximum_life_as_corrupted_blood_per_second": 200
+    },
+    "35": {
+     "blood_sacrament_enemies_in_presence_gain_%_of_your_maximum_life_as_corrupted_blood_per_second": 205
+    },
+    "36": {
+     "blood_sacrament_enemies_in_presence_gain_%_of_your_maximum_life_as_corrupted_blood_per_second": 210
+    },
+    "37": {
+     "blood_sacrament_enemies_in_presence_gain_%_of_your_maximum_life_as_corrupted_blood_per_second": 215
+    },
+    "38": {
+     "blood_sacrament_enemies_in_presence_gain_%_of_your_maximum_life_as_corrupted_blood_per_second": 220
+    },
+    "39": {
+     "blood_sacrament_enemies_in_presence_gain_%_of_your_maximum_life_as_corrupted_blood_per_second": 225
+    },
+    "40": {
+     "blood_sacrament_enemies_in_presence_gain_%_of_your_maximum_life_as_corrupted_blood_per_second": 230
+    }
+   },
+   "radius": null,
+   "projectile": false,
+   "projectile_speed": null,
+   "projectile_range": null,
+   "duration_ms": 8000,
+   "projectile_collision": null,
+   "weapons": null,
+   "meta_support": null,
+   "csd": "data/statdescriptions/specific_skill_stat_descriptions/blood_sacrifice.csd"
+  },
   "Dart Traps": {
    "quality": {
     "maim_effect_+%": 1000
@@ -7271,6 +7597,110 @@
     "armour": 0
    },
    "csd": "data/statdescriptions/specific_skill_stat_descriptions/charge_detonator_pulse.csd"
+  },
+  "Suspend in Time": {
+   "quality": {
+    "base_skill_effect_duration": 100000
+   },
+   "cast_time_ms": 1000,
+   "constant": {
+    "base_skill_effect_duration": 5000,
+    "active_skill_base_area_of_effect_radius": 15,
+    "sands_of_time_maximum_active_mimics": 4,
+    "skill_used_by_sand_mimic_spell_damage_+%_final": -50
+   },
+   "levels": {
+    "1": {},
+    "2": {},
+    "3": {},
+    "4": {},
+    "5": {},
+    "6": {},
+    "7": {},
+    "8": {},
+    "9": {},
+    "10": {},
+    "11": {},
+    "12": {},
+    "13": {},
+    "14": {},
+    "15": {},
+    "16": {},
+    "17": {},
+    "18": {},
+    "19": {},
+    "20": {},
+    "21": {},
+    "22": {},
+    "23": {},
+    "24": {},
+    "25": {},
+    "26": {},
+    "27": {},
+    "28": {},
+    "29": {},
+    "30": {},
+    "31": {},
+    "32": {},
+    "33": {},
+    "34": {},
+    "35": {},
+    "36": {},
+    "37": {},
+    "38": {},
+    "39": {},
+    "40": {}
+   },
+   "radius": {
+    "1": 15,
+    "2": 15,
+    "3": 15,
+    "4": 15,
+    "5": 15,
+    "6": 15,
+    "7": 15,
+    "8": 15,
+    "9": 15,
+    "10": 15,
+    "11": 15,
+    "12": 15,
+    "13": 15,
+    "14": 15,
+    "15": 15,
+    "16": 15,
+    "17": 15,
+    "18": 15,
+    "19": 15,
+    "20": 15,
+    "21": 15,
+    "22": 15,
+    "23": 15,
+    "24": 15,
+    "25": 15,
+    "26": 15,
+    "27": 15,
+    "28": 15,
+    "29": 15,
+    "30": 15,
+    "31": 15,
+    "32": 15,
+    "33": 15,
+    "34": 15,
+    "35": 15,
+    "36": 15,
+    "37": 15,
+    "38": 15,
+    "39": 15,
+    "40": 15
+   },
+   "projectile": false,
+   "projectile_speed": null,
+   "projectile_range": null,
+   "duration_ms": 5000,
+   "projectile_collision": null,
+   "weapons": null,
+   "meta_support": null,
+   "csd": "data/statdescriptions/specific_skill_stat_descriptions/suspend_in_time.csd"
   },
   "Bunkerbuster": {
    "quality": {
@@ -8245,6 +8675,406 @@
    },
    "meta_support": null,
    "csd": "data/statdescriptions/specific_skill_stat_descriptions/dominate.csd"
+  },
+  "Spirit of Ngamahu": {
+   "quality": {
+    "active_skill_ignite_effect_+%_final": 1000
+   },
+   "cast_time_ms": 1000,
+   "constant": {
+    "base_skill_effect_duration": 12000,
+    "skill_grants_%_chance_to_summon_ancestral_raging_spirit_on_hit_with_ancestrally_boosted_fire_spell": 100,
+    "skill_specific_stat_description_mode": 1,
+    "skill_raging_spirit_per_x_radius": 1,
+    "skill_raging_spirits_max_per_action": 1,
+    "active_skill_base_area_of_effect_radius": 18,
+    "skill_disabled_unless_cloned": 1,
+    "cover_in_ash_on_hit_%": 100,
+    "spell_maximum_action_distance_+%": -85,
+    "_spell_crit": 700
+   },
+   "levels": {
+    "1": {
+     "spell_minimum_base_fire_damage": 8,
+     "spell_maximum_base_fire_damage": 12
+    },
+    "2": {
+     "spell_minimum_base_fire_damage": 10,
+     "spell_maximum_base_fire_damage": 16
+    },
+    "3": {
+     "spell_minimum_base_fire_damage": 14,
+     "spell_maximum_base_fire_damage": 21
+    },
+    "4": {
+     "spell_minimum_base_fire_damage": 19,
+     "spell_maximum_base_fire_damage": 28
+    },
+    "5": {
+     "spell_minimum_base_fire_damage": 23,
+     "spell_maximum_base_fire_damage": 35
+    },
+    "6": {
+     "spell_minimum_base_fire_damage": 29,
+     "spell_maximum_base_fire_damage": 43
+    },
+    "7": {
+     "spell_minimum_base_fire_damage": 35,
+     "spell_maximum_base_fire_damage": 52
+    },
+    "8": {
+     "spell_minimum_base_fire_damage": 42,
+     "spell_maximum_base_fire_damage": 62
+    },
+    "9": {
+     "spell_minimum_base_fire_damage": 49,
+     "spell_maximum_base_fire_damage": 74
+    },
+    "10": {
+     "spell_minimum_base_fire_damage": 58,
+     "spell_maximum_base_fire_damage": 87
+    },
+    "11": {
+     "spell_minimum_base_fire_damage": 68,
+     "spell_maximum_base_fire_damage": 101
+    },
+    "12": {
+     "spell_minimum_base_fire_damage": 78,
+     "spell_maximum_base_fire_damage": 118
+    },
+    "13": {
+     "spell_minimum_base_fire_damage": 91,
+     "spell_maximum_base_fire_damage": 136
+    },
+    "14": {
+     "spell_minimum_base_fire_damage": 104,
+     "spell_maximum_base_fire_damage": 157
+    },
+    "15": {
+     "spell_minimum_base_fire_damage": 120,
+     "spell_maximum_base_fire_damage": 180
+    },
+    "16": {
+     "spell_minimum_base_fire_damage": 137,
+     "spell_maximum_base_fire_damage": 206
+    },
+    "17": {
+     "spell_minimum_base_fire_damage": 157,
+     "spell_maximum_base_fire_damage": 235
+    },
+    "18": {
+     "spell_minimum_base_fire_damage": 179,
+     "spell_maximum_base_fire_damage": 269
+    },
+    "19": {
+     "spell_minimum_base_fire_damage": 204,
+     "spell_maximum_base_fire_damage": 306
+    },
+    "20": {
+     "spell_minimum_base_fire_damage": 232,
+     "spell_maximum_base_fire_damage": 348
+    },
+    "21": {
+     "spell_minimum_base_fire_damage": 264,
+     "spell_maximum_base_fire_damage": 396
+    },
+    "22": {
+     "spell_minimum_base_fire_damage": 300,
+     "spell_maximum_base_fire_damage": 450
+    },
+    "23": {
+     "spell_minimum_base_fire_damage": 341,
+     "spell_maximum_base_fire_damage": 512
+    },
+    "24": {
+     "spell_minimum_base_fire_damage": 387,
+     "spell_maximum_base_fire_damage": 581
+    },
+    "25": {
+     "spell_minimum_base_fire_damage": 440,
+     "spell_maximum_base_fire_damage": 660
+    },
+    "26": {
+     "spell_minimum_base_fire_damage": 500,
+     "spell_maximum_base_fire_damage": 749
+    },
+    "27": {
+     "spell_minimum_base_fire_damage": 567,
+     "spell_maximum_base_fire_damage": 851
+    },
+    "28": {
+     "spell_minimum_base_fire_damage": 644,
+     "spell_maximum_base_fire_damage": 967
+    },
+    "29": {
+     "spell_minimum_base_fire_damage": 732,
+     "spell_maximum_base_fire_damage": 1098
+    },
+    "30": {
+     "spell_minimum_base_fire_damage": 832,
+     "spell_maximum_base_fire_damage": 1249
+    },
+    "31": {
+     "spell_minimum_base_fire_damage": 947,
+     "spell_maximum_base_fire_damage": 1420
+    },
+    "32": {
+     "spell_minimum_base_fire_damage": 1077,
+     "spell_maximum_base_fire_damage": 1616
+    },
+    "33": {
+     "spell_minimum_base_fire_damage": 1227,
+     "spell_maximum_base_fire_damage": 1840
+    },
+    "34": {
+     "spell_minimum_base_fire_damage": 1398,
+     "spell_maximum_base_fire_damage": 2097
+    },
+    "35": {
+     "spell_minimum_base_fire_damage": 1594,
+     "spell_maximum_base_fire_damage": 2391
+    },
+    "36": {
+     "spell_minimum_base_fire_damage": 1819,
+     "spell_maximum_base_fire_damage": 2728
+    },
+    "37": {
+     "spell_minimum_base_fire_damage": 2078,
+     "spell_maximum_base_fire_damage": 3116
+    },
+    "38": {
+     "spell_minimum_base_fire_damage": 2375,
+     "spell_maximum_base_fire_damage": 3563
+    },
+    "39": {
+     "spell_minimum_base_fire_damage": 2718,
+     "spell_maximum_base_fire_damage": 4077
+    },
+    "40": {
+     "spell_minimum_base_fire_damage": 3113,
+     "spell_maximum_base_fire_damage": 4669
+    }
+   },
+   "radius": {
+    "1": 18,
+    "2": 18,
+    "3": 18,
+    "4": 18,
+    "5": 18,
+    "6": 18,
+    "7": 18,
+    "8": 18,
+    "9": 18,
+    "10": 18,
+    "11": 18,
+    "12": 18,
+    "13": 18,
+    "14": 18,
+    "15": 18,
+    "16": 18,
+    "17": 18,
+    "18": 18,
+    "19": 18,
+    "20": 18,
+    "21": 18,
+    "22": 18,
+    "23": 18,
+    "24": 18,
+    "25": 18,
+    "26": 18,
+    "27": 18,
+    "28": 18,
+    "29": 18,
+    "30": 18,
+    "31": 18,
+    "32": 18,
+    "33": 18,
+    "34": 18,
+    "35": 18,
+    "36": 18,
+    "37": 18,
+    "38": 18,
+    "39": 18,
+    "40": 18
+   },
+   "projectile": false,
+   "projectile_speed": null,
+   "projectile_range": null,
+   "duration_ms": 12000,
+   "projectile_collision": null,
+   "weapons": null,
+   "hit": {
+    "label": "Ancestral Flame",
+    "label_es": "Llama ancestral",
+    "label_pt": "Chama Ancestral",
+    "label_fr": "Flamme ancestrale",
+    "label_de": "Flamme der Ahnen",
+    "label_ru": "Пламя предков",
+    "label_ja": "アンセストラルフレイム",
+    "label_ko": "선대의 불길",
+    "label_th": "เพลิงบรรพชน",
+    "label_zh": "先祖怒炎",
+    "label_tr": "Atasal Alev",
+    "description": "Deals fire damage and [CoverInAsh|Covering targets in Ash] in a cone-shaped area. You cannot cast this [Spell] yourself.",
+    "description_es": "Inflige daño de fuego y [CoverInAsh|cubre a los objetivos con ceniza] en un área en forma de cono. No puedes lanzar este [Spell|hechizo] tú mismo.",
+    "description_pt": "Causa dano de fogo e aplica [CoverInAsh|Camada de Cinzas] nos alvos em uma área em forma de cone. Não é possível conjurar esta [Spell|magia] por conta própria.",
+    "description_fr": "Inflige des dégâts de feu et [CoverInAsh|Recouvre les cibles de Cendres] dans une zone conique. Vous ne pouvez pas lancer ce [Spell|Sort] vous-même.",
+    "description_de": "Verursacht Feuerschaden und bedeckt Ziele in einem kegelförmigen Bereich mit [CoverInAsh|Asche]. Ihr könnt diesen [Spell|Zauber] nicht selbst wirken.",
+    "description_ru": "Наносит урон от огня и [CoverInAsh|покрывает цели пеплом] в конической области. Вы не можете сотворять эти [Spell|чары] самостоятельно.",
+    "description_ja": "コーン状範囲に火ダメージを与え、[CoverInAsh|対象を灰まみれ]にする。このスペルをプレイヤー自身がキャストすることはできない。",
+    "description_ko": "부채꼴 형태 범위 내에 화염 피해를 주고 [CoverInAsh|대상을 재로 뒤덮습니다]. 이 [Spell|주문]은 직접 사용할 수 없습니다.",
+    "description_th": "สร้างความเสียหายไฟและ[CoverInAsh|อาบขี้เถ้า]ในพื้นที่ทรงกรวย คุณไม่สามารถร่าย[Spell|เวท]นี้ได้ด้วยตนเอง",
+    "description_zh": "在錐形區域內造成火焰傷害並使目標[CoverInAsh|餘燼纏身]。你自身無法施放此[Spell|法術]。",
+    "description_tr": "Ateş hasarı verir ve koni şeklinde bir alanda [CoverInAsh|hedefleri külle kaplar]. Bu [Spell|büyüyü] kendin kullanamazsın.",
+    "types": [
+     "Spell",
+     "Hit",
+     "Duration",
+     "UsedByProxy",
+     "Area",
+     "Fire",
+     "AreaSpell"
+    ],
+    "cast_time_ms": 1000,
+    "csd": "data/statdescriptions/specific_skill_stat_descriptions/summon_spirit_of_ngamahu_spell.csd",
+    "radius": 18
+   },
+   "tab": {
+    "label": "Spirits of Ngamahu",
+    "label_es": "Espíritus de Ngamahu",
+    "label_pt": "Espíritos de Ngamahu",
+    "label_fr": "Esprits de Ngamahu",
+    "label_de": "Geister von Ngamahu",
+    "label_ru": "Духи Нгамаху",
+    "label_ja": "スピリットオブナマフ",
+    "label_ko": "나마후의 혼백",
+    "label_th": "วิญญาณแห่งนามาฮู",
+    "label_zh": "拿馬乎之魂",
+    "label_tr": "Ngamahu'nun Ruhları",
+    "types": [
+     "Spell",
+     "Duration",
+     "Triggerable",
+     "Fire",
+     "UsableWhileMoving",
+     "OngoingSkill",
+     "HasReservation",
+     "Persistent",
+     "Buff",
+     "AreaSpell"
+    ],
+    "cast_time_ms": 1000,
+    "csd": "data/statdescriptions/specific_skill_stat_descriptions/summon_spirit_of_ngamahu.csd"
+   },
+   "meta_support": null,
+   "csd": "data/statdescriptions/specific_skill_stat_descriptions/summon_spirit_of_ngamahu.csd"
+  },
+  "Blazing Glare": {
+   "quality": {
+    "base_cooldown_speed_+%": 1000
+   },
+   "cast_time_ms": 1000,
+   "constant": {
+    "active_skill_base_area_of_effect_radius": 30,
+    "global_chance_to_blind_on_hit_%": 100,
+    "cast_when_hit_%": 100,
+    "_cooldown_ms": 1000,
+    "_spell_crit": 500,
+    "_stored_uses": 1,
+    "spell_maximum_base_fire_damage": 520,
+    "spell_minimum_base_fire_damage": 300
+   },
+   "levels": {
+    "1": {},
+    "2": {},
+    "3": {},
+    "4": {},
+    "5": {},
+    "6": {},
+    "7": {},
+    "8": {},
+    "9": {},
+    "10": {},
+    "11": {},
+    "12": {},
+    "13": {},
+    "14": {},
+    "15": {},
+    "16": {},
+    "17": {},
+    "18": {},
+    "19": {},
+    "20": {},
+    "21": {},
+    "22": {},
+    "23": {},
+    "24": {},
+    "25": {},
+    "26": {},
+    "27": {},
+    "28": {},
+    "29": {},
+    "30": {},
+    "31": {},
+    "32": {},
+    "33": {},
+    "34": {},
+    "35": {},
+    "36": {},
+    "37": {},
+    "38": {},
+    "39": {},
+    "40": {}
+   },
+   "radius": {
+    "1": 30,
+    "2": 30,
+    "3": 30,
+    "4": 30,
+    "5": 30,
+    "6": 30,
+    "7": 30,
+    "8": 30,
+    "9": 30,
+    "10": 30,
+    "11": 30,
+    "12": 30,
+    "13": 30,
+    "14": 30,
+    "15": 30,
+    "16": 30,
+    "17": 30,
+    "18": 30,
+    "19": 30,
+    "20": 30,
+    "21": 30,
+    "22": 30,
+    "23": 30,
+    "24": 30,
+    "25": 30,
+    "26": 30,
+    "27": 30,
+    "28": 30,
+    "29": 30,
+    "30": 30,
+    "31": 30,
+    "32": 30,
+    "33": 30,
+    "34": 30,
+    "35": 30,
+    "36": 30,
+    "37": 30,
+    "38": 30,
+    "39": 30,
+    "40": 30
+   },
+   "projectile": false,
+   "projectile_speed": null,
+   "projectile_range": null,
+   "duration_ms": null,
+   "projectile_collision": null,
+   "weapons": null,
+   "meta_support": null
   },
   "Honourbound Blade": {
    "quality": {
@@ -9281,6 +10111,428 @@
    },
    "meta_support": null,
    "csd": "data/statdescriptions/specific_skill_stat_descriptions/trap_throw.csd"
+  },
+  "Chayula's Grasp": {
+   "quality": {
+    "active_skill_gain_%_of_damage_as_extra_chaos_per_curse_on_target": 250
+   },
+   "cast_time_ms": 1000,
+   "constant": {
+    "movement_speed_+%_final_while_performing_action": -70,
+    "movement_speed_acceleration_+%_per_second_while_performing_action": 160,
+    "movement_speed_while_performing_action_locked_duration_%": 50,
+    "breach_hand_mine_arming_delay_ms": 150,
+    "breach_hand_mine_trigger_radius": 15
+   },
+   "levels": {
+    "1": {
+     "base_breach_hand_mine_limit": 3
+    },
+    "2": {
+     "base_breach_hand_mine_limit": 3
+    },
+    "3": {
+     "base_breach_hand_mine_limit": 3
+    },
+    "4": {
+     "base_breach_hand_mine_limit": 3
+    },
+    "5": {
+     "base_breach_hand_mine_limit": 3
+    },
+    "6": {
+     "base_breach_hand_mine_limit": 3
+    },
+    "7": {
+     "base_breach_hand_mine_limit": 3
+    },
+    "8": {
+     "base_breach_hand_mine_limit": 3
+    },
+    "9": {
+     "base_breach_hand_mine_limit": 3
+    },
+    "10": {
+     "base_breach_hand_mine_limit": 3
+    },
+    "11": {
+     "base_breach_hand_mine_limit": 3
+    },
+    "12": {
+     "base_breach_hand_mine_limit": 4
+    },
+    "13": {
+     "base_breach_hand_mine_limit": 4
+    },
+    "14": {
+     "base_breach_hand_mine_limit": 4
+    },
+    "15": {
+     "base_breach_hand_mine_limit": 4
+    },
+    "16": {
+     "base_breach_hand_mine_limit": 5
+    },
+    "17": {
+     "base_breach_hand_mine_limit": 5
+    },
+    "18": {
+     "base_breach_hand_mine_limit": 5
+    },
+    "19": {
+     "base_breach_hand_mine_limit": 5
+    },
+    "20": {
+     "base_breach_hand_mine_limit": 5
+    },
+    "21": {
+     "base_breach_hand_mine_limit": 6
+    },
+    "22": {
+     "base_breach_hand_mine_limit": 6
+    },
+    "23": {
+     "base_breach_hand_mine_limit": 6
+    },
+    "24": {
+     "base_breach_hand_mine_limit": 6
+    },
+    "25": {
+     "base_breach_hand_mine_limit": 6
+    },
+    "26": {
+     "base_breach_hand_mine_limit": 6
+    },
+    "27": {
+     "base_breach_hand_mine_limit": 7
+    },
+    "28": {
+     "base_breach_hand_mine_limit": 7
+    },
+    "29": {
+     "base_breach_hand_mine_limit": 7
+    },
+    "30": {
+     "base_breach_hand_mine_limit": 7
+    },
+    "31": {
+     "base_breach_hand_mine_limit": 7
+    },
+    "32": {
+     "base_breach_hand_mine_limit": 7
+    },
+    "33": {
+     "base_breach_hand_mine_limit": 7
+    },
+    "34": {
+     "base_breach_hand_mine_limit": 8
+    },
+    "35": {
+     "base_breach_hand_mine_limit": 8
+    },
+    "36": {
+     "base_breach_hand_mine_limit": 8
+    },
+    "37": {
+     "base_breach_hand_mine_limit": 8
+    },
+    "38": {
+     "base_breach_hand_mine_limit": 8
+    },
+    "39": {
+     "base_breach_hand_mine_limit": 8
+    },
+    "40": {
+     "base_breach_hand_mine_limit": 9
+    }
+   },
+   "radius": null,
+   "projectile": false,
+   "projectile_speed": null,
+   "projectile_range": null,
+   "duration_ms": null,
+   "projectile_collision": null,
+   "weapons": null,
+   "parts": {
+    "ChayulasGraspPlacedPlayer": {
+     "constant": {
+      "active_skill_base_area_of_effect_radius": 25,
+      "active_skill_gain_%_of_damage_as_extra_chaos_per_curse_on_target": 30,
+      "hazard_damage_+%_final_for_first_500_ms_when_not_killed_by_self": -80,
+      "base_skill_effect_duration": 8000,
+      "_spell_crit": 1300
+     },
+     "levels": {
+      "1": {
+       "spell_minimum_base_physical_damage": 4,
+       "spell_maximum_base_physical_damage": 6,
+       "spell_minimum_base_chaos_damage": 14,
+       "spell_maximum_base_chaos_damage": 25
+      },
+      "2": {
+       "spell_minimum_base_physical_damage": 5,
+       "spell_maximum_base_physical_damage": 8,
+       "spell_minimum_base_chaos_damage": 18,
+       "spell_maximum_base_chaos_damage": 34
+      },
+      "3": {
+       "spell_minimum_base_physical_damage": 7,
+       "spell_maximum_base_physical_damage": 11,
+       "spell_minimum_base_chaos_damage": 25,
+       "spell_maximum_base_chaos_damage": 47
+      },
+      "4": {
+       "spell_minimum_base_physical_damage": 9,
+       "spell_maximum_base_physical_damage": 14,
+       "spell_minimum_base_chaos_damage": 33,
+       "spell_maximum_base_chaos_damage": 61
+      },
+      "5": {
+       "spell_minimum_base_physical_damage": 12,
+       "spell_maximum_base_physical_damage": 18,
+       "spell_minimum_base_chaos_damage": 42,
+       "spell_maximum_base_chaos_damage": 77
+      },
+      "6": {
+       "spell_minimum_base_physical_damage": 15,
+       "spell_maximum_base_physical_damage": 22,
+       "spell_minimum_base_chaos_damage": 52,
+       "spell_maximum_base_chaos_damage": 96
+      },
+      "7": {
+       "spell_minimum_base_physical_damage": 18,
+       "spell_maximum_base_physical_damage": 27,
+       "spell_minimum_base_chaos_damage": 63,
+       "spell_maximum_base_chaos_damage": 117
+      },
+      "8": {
+       "spell_minimum_base_physical_damage": 22,
+       "spell_maximum_base_physical_damage": 32,
+       "spell_minimum_base_chaos_damage": 76,
+       "spell_maximum_base_chaos_damage": 140
+      },
+      "9": {
+       "spell_minimum_base_physical_damage": 26,
+       "spell_maximum_base_physical_damage": 39,
+       "spell_minimum_base_chaos_damage": 90,
+       "spell_maximum_base_chaos_damage": 167
+      },
+      "10": {
+       "spell_minimum_base_physical_damage": 30,
+       "spell_maximum_base_physical_damage": 46,
+       "spell_minimum_base_chaos_damage": 106,
+       "spell_maximum_base_chaos_damage": 198
+      },
+      "11": {
+       "spell_minimum_base_physical_damage": 36,
+       "spell_maximum_base_physical_damage": 54,
+       "spell_minimum_base_chaos_damage": 125,
+       "spell_maximum_base_chaos_damage": 232
+      },
+      "12": {
+       "spell_minimum_base_physical_damage": 42,
+       "spell_maximum_base_physical_damage": 63,
+       "spell_minimum_base_chaos_damage": 146,
+       "spell_maximum_base_chaos_damage": 272
+      },
+      "13": {
+       "spell_minimum_base_physical_damage": 49,
+       "spell_maximum_base_physical_damage": 73,
+       "spell_minimum_base_chaos_damage": 170,
+       "spell_maximum_base_chaos_damage": 317
+      },
+      "14": {
+       "spell_minimum_base_physical_damage": 57,
+       "spell_maximum_base_physical_damage": 85,
+       "spell_minimum_base_chaos_damage": 198,
+       "spell_maximum_base_chaos_damage": 367
+      },
+      "15": {
+       "spell_minimum_base_physical_damage": 65,
+       "spell_maximum_base_physical_damage": 98,
+       "spell_minimum_base_chaos_damage": 229,
+       "spell_maximum_base_chaos_damage": 425
+      },
+      "16": {
+       "spell_minimum_base_physical_damage": 76,
+       "spell_maximum_base_physical_damage": 113,
+       "spell_minimum_base_chaos_damage": 265,
+       "spell_maximum_base_chaos_damage": 491
+      },
+      "17": {
+       "spell_minimum_base_physical_damage": 87,
+       "spell_maximum_base_physical_damage": 131,
+       "spell_minimum_base_chaos_damage": 305,
+       "spell_maximum_base_chaos_damage": 567
+      },
+      "18": {
+       "spell_minimum_base_physical_damage": 100,
+       "spell_maximum_base_physical_damage": 151,
+       "spell_minimum_base_chaos_damage": 351,
+       "spell_maximum_base_chaos_damage": 653
+      },
+      "19": {
+       "spell_minimum_base_physical_damage": 116,
+       "spell_maximum_base_physical_damage": 173,
+       "spell_minimum_base_chaos_damage": 404,
+       "spell_maximum_base_chaos_damage": 751
+      },
+      "20": {
+       "spell_minimum_base_physical_damage": 133,
+       "spell_maximum_base_physical_damage": 199,
+       "spell_minimum_base_chaos_damage": 465,
+       "spell_maximum_base_chaos_damage": 863
+      },
+      "21": {
+       "spell_minimum_base_physical_damage": 153,
+       "spell_maximum_base_physical_damage": 229,
+       "spell_minimum_base_chaos_damage": 534,
+       "spell_maximum_base_chaos_damage": 992
+      },
+      "22": {
+       "spell_minimum_base_physical_damage": 175,
+       "spell_maximum_base_physical_damage": 263,
+       "spell_minimum_base_chaos_damage": 614,
+       "spell_maximum_base_chaos_damage": 1139
+      },
+      "23": {
+       "spell_minimum_base_physical_damage": 201,
+       "spell_maximum_base_physical_damage": 302,
+       "spell_minimum_base_chaos_damage": 705,
+       "spell_maximum_base_chaos_damage": 1309
+      },
+      "24": {
+       "spell_minimum_base_physical_damage": 231,
+       "spell_maximum_base_physical_damage": 347,
+       "spell_minimum_base_chaos_damage": 809,
+       "spell_maximum_base_chaos_damage": 1503
+      },
+      "25": {
+       "spell_minimum_base_physical_damage": 266,
+       "spell_maximum_base_physical_damage": 398,
+       "spell_minimum_base_chaos_damage": 930,
+       "spell_maximum_base_chaos_damage": 1726
+      },
+      "26": {
+       "spell_minimum_base_physical_damage": 305,
+       "spell_maximum_base_physical_damage": 458,
+       "spell_minimum_base_chaos_damage": 1068,
+       "spell_maximum_base_chaos_damage": 1984
+      },
+      "27": {
+       "spell_minimum_base_physical_damage": 351,
+       "spell_maximum_base_physical_damage": 526,
+       "spell_minimum_base_chaos_damage": 1228,
+       "spell_maximum_base_chaos_damage": 2280
+      },
+      "28": {
+       "spell_minimum_base_physical_damage": 403,
+       "spell_maximum_base_physical_damage": 605,
+       "spell_minimum_base_chaos_damage": 1412,
+       "spell_maximum_base_chaos_damage": 2623
+      },
+      "29": {
+       "spell_minimum_base_physical_damage": 464,
+       "spell_maximum_base_physical_damage": 697,
+       "spell_minimum_base_chaos_damage": 1625,
+       "spell_maximum_base_chaos_damage": 3018
+      },
+      "30": {
+       "spell_minimum_base_physical_damage": 535,
+       "spell_maximum_base_physical_damage": 802,
+       "spell_minimum_base_chaos_damage": 1872,
+       "spell_maximum_base_chaos_damage": 3476
+      },
+      "31": {
+       "spell_minimum_base_physical_damage": 616,
+       "spell_maximum_base_physical_damage": 925,
+       "spell_minimum_base_chaos_damage": 2158,
+       "spell_maximum_base_chaos_damage": 4007
+      },
+      "32": {
+       "spell_minimum_base_physical_damage": 711,
+       "spell_maximum_base_physical_damage": 1067,
+       "spell_minimum_base_chaos_damage": 2489,
+       "spell_maximum_base_chaos_damage": 4623
+      },
+      "33": {
+       "spell_minimum_base_physical_damage": 821,
+       "spell_maximum_base_physical_damage": 1232,
+       "spell_minimum_base_chaos_damage": 2874,
+       "spell_maximum_base_chaos_damage": 5338
+      },
+      "34": {
+       "spell_minimum_base_physical_damage": 949,
+       "spell_maximum_base_physical_damage": 1424,
+       "spell_minimum_base_chaos_damage": 3322,
+       "spell_maximum_base_chaos_damage": 6170
+      },
+      "35": {
+       "spell_minimum_base_physical_damage": 1098,
+       "spell_maximum_base_physical_damage": 1648,
+       "spell_minimum_base_chaos_damage": 3844,
+       "spell_maximum_base_chaos_damage": 7139
+      },
+      "36": {
+       "spell_minimum_base_physical_damage": 1272,
+       "spell_maximum_base_physical_damage": 1908,
+       "spell_minimum_base_chaos_damage": 4453,
+       "spell_maximum_base_chaos_damage": 8270
+      },
+      "37": {
+       "spell_minimum_base_physical_damage": 1476,
+       "spell_maximum_base_physical_damage": 2213,
+       "spell_minimum_base_chaos_damage": 5165,
+       "spell_maximum_base_chaos_damage": 9591
+      },
+      "38": {
+       "spell_minimum_base_physical_damage": 1713,
+       "spell_maximum_base_physical_damage": 2570,
+       "spell_minimum_base_chaos_damage": 5997,
+       "spell_maximum_base_chaos_damage": 11137
+      },
+      "39": {
+       "spell_minimum_base_physical_damage": 1992,
+       "spell_maximum_base_physical_damage": 2988,
+       "spell_minimum_base_chaos_damage": 6972,
+       "spell_maximum_base_chaos_damage": 12948
+      },
+      "40": {
+       "spell_minimum_base_physical_damage": 2319,
+       "spell_maximum_base_physical_damage": 3478,
+       "spell_minimum_base_chaos_damage": 8116,
+       "spell_maximum_base_chaos_damage": 15073
+      }
+     },
+     "label": "Crushing Vacuum",
+     "label_es": "Vacío aplastante",
+     "label_pt": "Vácuo Esmagador",
+     "label_fr": "Crushing Vacuum",
+     "label_de": "Zermalmende Vakuen",
+     "label_ru": "Сокрушающий вакуум",
+     "label_ja": "クラッシュバキューム",
+     "label_ko": "타쇄하는 진공",
+     "label_th": "สุญญากาศบดขยี้",
+     "label_zh": "粉碎真空",
+     "label_tr": "Ezici Vakum",
+     "types": [
+      "Spell",
+      "Area",
+      "Hit",
+      "Physical",
+      "Chaos",
+      "Cascadable",
+      "Unleashable",
+      "AreaSpell",
+      "Hazard",
+      "Duration"
+     ],
+     "cast_time_ms": 1000,
+     "csd": "data/statdescriptions/specific_skill_stat_descriptions/chayulas_grasp/statset_1.csd"
+    }
+   },
+   "meta_support": null,
+   "csd": "data/statdescriptions/specific_skill_stat_descriptions/chayulas_grasp/statset_0.csd"
   },
   "Kalguuran Standard": {
    "quality": {
@@ -11187,6 +12439,198 @@
    "meta_support": null,
    "csd": "data/statdescriptions/specific_skill_stat_descriptions/bloodstalker.csd"
   },
+  "Bloodmoon Crystals": {
+   "quality": {
+    "active_skill_area_of_effect_+%_final": 1000
+   },
+   "cast_time_ms": 1000,
+   "constant": {
+    "active_skill_base_area_of_effect_radius": 10,
+    "base_skill_detonation_time": 1500,
+    "skill_fragment_min_firing_distance": 4,
+    "skill_fragment_max_firing_distance": 25,
+    "active_skill_projectile_speed_+%_final": 60,
+    "base_number_of_projectiles": 4,
+    "active_skill_global_maximum_fragments_limit": 20,
+    "_cooldown_ms": 330,
+    "_stored_uses": 3
+   },
+   "levels": {
+    "1": {
+     "triggered_blood_moon_crystals_physical_damage_equal_to_x_permilliage_of_remaining_bleed_damage": 71
+    },
+    "2": {
+     "triggered_blood_moon_crystals_physical_damage_equal_to_x_permilliage_of_remaining_bleed_damage": 72
+    },
+    "3": {
+     "triggered_blood_moon_crystals_physical_damage_equal_to_x_permilliage_of_remaining_bleed_damage": 73
+    },
+    "4": {
+     "triggered_blood_moon_crystals_physical_damage_equal_to_x_permilliage_of_remaining_bleed_damage": 74
+    },
+    "5": {
+     "triggered_blood_moon_crystals_physical_damage_equal_to_x_permilliage_of_remaining_bleed_damage": 75
+    },
+    "6": {
+     "triggered_blood_moon_crystals_physical_damage_equal_to_x_permilliage_of_remaining_bleed_damage": 76
+    },
+    "7": {
+     "triggered_blood_moon_crystals_physical_damage_equal_to_x_permilliage_of_remaining_bleed_damage": 77
+    },
+    "8": {
+     "triggered_blood_moon_crystals_physical_damage_equal_to_x_permilliage_of_remaining_bleed_damage": 78
+    },
+    "9": {
+     "triggered_blood_moon_crystals_physical_damage_equal_to_x_permilliage_of_remaining_bleed_damage": 79
+    },
+    "10": {
+     "triggered_blood_moon_crystals_physical_damage_equal_to_x_permilliage_of_remaining_bleed_damage": 80
+    },
+    "11": {
+     "triggered_blood_moon_crystals_physical_damage_equal_to_x_permilliage_of_remaining_bleed_damage": 81
+    },
+    "12": {
+     "triggered_blood_moon_crystals_physical_damage_equal_to_x_permilliage_of_remaining_bleed_damage": 82
+    },
+    "13": {
+     "triggered_blood_moon_crystals_physical_damage_equal_to_x_permilliage_of_remaining_bleed_damage": 83
+    },
+    "14": {
+     "triggered_blood_moon_crystals_physical_damage_equal_to_x_permilliage_of_remaining_bleed_damage": 84
+    },
+    "15": {
+     "triggered_blood_moon_crystals_physical_damage_equal_to_x_permilliage_of_remaining_bleed_damage": 85
+    },
+    "16": {
+     "triggered_blood_moon_crystals_physical_damage_equal_to_x_permilliage_of_remaining_bleed_damage": 86
+    },
+    "17": {
+     "triggered_blood_moon_crystals_physical_damage_equal_to_x_permilliage_of_remaining_bleed_damage": 87
+    },
+    "18": {
+     "triggered_blood_moon_crystals_physical_damage_equal_to_x_permilliage_of_remaining_bleed_damage": 88
+    },
+    "19": {
+     "triggered_blood_moon_crystals_physical_damage_equal_to_x_permilliage_of_remaining_bleed_damage": 89
+    },
+    "20": {
+     "triggered_blood_moon_crystals_physical_damage_equal_to_x_permilliage_of_remaining_bleed_damage": 90
+    },
+    "21": {
+     "triggered_blood_moon_crystals_physical_damage_equal_to_x_permilliage_of_remaining_bleed_damage": 91
+    },
+    "22": {
+     "triggered_blood_moon_crystals_physical_damage_equal_to_x_permilliage_of_remaining_bleed_damage": 92
+    },
+    "23": {
+     "triggered_blood_moon_crystals_physical_damage_equal_to_x_permilliage_of_remaining_bleed_damage": 93
+    },
+    "24": {
+     "triggered_blood_moon_crystals_physical_damage_equal_to_x_permilliage_of_remaining_bleed_damage": 94
+    },
+    "25": {
+     "triggered_blood_moon_crystals_physical_damage_equal_to_x_permilliage_of_remaining_bleed_damage": 95
+    },
+    "26": {
+     "triggered_blood_moon_crystals_physical_damage_equal_to_x_permilliage_of_remaining_bleed_damage": 96
+    },
+    "27": {
+     "triggered_blood_moon_crystals_physical_damage_equal_to_x_permilliage_of_remaining_bleed_damage": 97
+    },
+    "28": {
+     "triggered_blood_moon_crystals_physical_damage_equal_to_x_permilliage_of_remaining_bleed_damage": 98
+    },
+    "29": {
+     "triggered_blood_moon_crystals_physical_damage_equal_to_x_permilliage_of_remaining_bleed_damage": 99
+    },
+    "30": {
+     "triggered_blood_moon_crystals_physical_damage_equal_to_x_permilliage_of_remaining_bleed_damage": 100
+    },
+    "31": {
+     "triggered_blood_moon_crystals_physical_damage_equal_to_x_permilliage_of_remaining_bleed_damage": 101
+    },
+    "32": {
+     "triggered_blood_moon_crystals_physical_damage_equal_to_x_permilliage_of_remaining_bleed_damage": 102
+    },
+    "33": {
+     "triggered_blood_moon_crystals_physical_damage_equal_to_x_permilliage_of_remaining_bleed_damage": 103
+    },
+    "34": {
+     "triggered_blood_moon_crystals_physical_damage_equal_to_x_permilliage_of_remaining_bleed_damage": 104
+    },
+    "35": {
+     "triggered_blood_moon_crystals_physical_damage_equal_to_x_permilliage_of_remaining_bleed_damage": 105
+    },
+    "36": {
+     "triggered_blood_moon_crystals_physical_damage_equal_to_x_permilliage_of_remaining_bleed_damage": 106
+    },
+    "37": {
+     "triggered_blood_moon_crystals_physical_damage_equal_to_x_permilliage_of_remaining_bleed_damage": 107
+    },
+    "38": {
+     "triggered_blood_moon_crystals_physical_damage_equal_to_x_permilliage_of_remaining_bleed_damage": 108
+    },
+    "39": {
+     "triggered_blood_moon_crystals_physical_damage_equal_to_x_permilliage_of_remaining_bleed_damage": 109
+    },
+    "40": {
+     "triggered_blood_moon_crystals_physical_damage_equal_to_x_permilliage_of_remaining_bleed_damage": 110
+    }
+   },
+   "radius": {
+    "1": 10,
+    "2": 10,
+    "3": 10,
+    "4": 10,
+    "5": 10,
+    "6": 10,
+    "7": 10,
+    "8": 10,
+    "9": 10,
+    "10": 10,
+    "11": 10,
+    "12": 10,
+    "13": 10,
+    "14": 10,
+    "15": 10,
+    "16": 10,
+    "17": 10,
+    "18": 10,
+    "19": 10,
+    "20": 10,
+    "21": 10,
+    "22": 10,
+    "23": 10,
+    "24": 10,
+    "25": 10,
+    "26": 10,
+    "27": 10,
+    "28": 10,
+    "29": 10,
+    "30": 10,
+    "31": 10,
+    "32": 10,
+    "33": 10,
+    "34": 10,
+    "35": 10,
+    "36": 10,
+    "37": 10,
+    "38": 10,
+    "39": 10,
+    "40": 10
+   },
+   "projectile": true,
+   "projectile_speed": 32.0,
+   "projectile_range": null,
+   "duration_ms": null,
+   "projectile_collision": 2,
+   "weapons": null,
+   "flags": [
+    "cannot_cause_bleeding"
+   ],
+   "meta_support": null,
+   "csd": "data/statdescriptions/specific_skill_stat_descriptions/triggered_blood_moon_crystal.csd"
+  },
   "Dreamer's Path": {
    "quality": {
     "active_skill_base_area_of_effect_radius": 200
@@ -12363,6 +13807,1792 @@
    ],
    "meta_support": null,
    "csd": "data/statdescriptions/specific_skill_stat_descriptions/squire_companion.csd"
+  },
+  "Tear Through Reality": {
+   "quality": {
+    "active_skill_ignite_chance_+%_final": 1000
+   },
+   "cast_time_ms": 1000,
+   "constant": {
+    "active_skill_base_area_of_effect_radius": 12,
+    "base_melee_dash_range": 107,
+    "active_skill_base_all_damage_%_to_gain_as_fire": 100,
+    "active_skill_base_physical_damage_%_to_convert_to_chaos": 100,
+    "_cooldown_ms": 4000,
+    "_stored_uses": 1,
+    "active_skill_attack_speed_+%_final": 47
+   },
+   "levels": {
+    "1": {
+     "_base_multiplier": 14000,
+     "_cost": {
+      "Mana": 12
+     }
+    },
+    "2": {
+     "_base_multiplier": 15400,
+     "_cost": {
+      "Mana": 13
+     }
+    },
+    "3": {
+     "_base_multiplier": 17100,
+     "_cost": {
+      "Mana": 14
+     }
+    },
+    "4": {
+     "_base_multiplier": 18700,
+     "_cost": {
+      "Mana": 15
+     }
+    },
+    "5": {
+     "_base_multiplier": 20300,
+     "_cost": {
+      "Mana": 17
+     }
+    },
+    "6": {
+     "_base_multiplier": 22000,
+     "_cost": {
+      "Mana": 18
+     }
+    },
+    "7": {
+     "_base_multiplier": 23800,
+     "_cost": {
+      "Mana": 19
+     }
+    },
+    "8": {
+     "_base_multiplier": 25400,
+     "_cost": {
+      "Mana": 21
+     }
+    },
+    "9": {
+     "_base_multiplier": 27000,
+     "_cost": {
+      "Mana": 22
+     }
+    },
+    "10": {
+     "_base_multiplier": 28700,
+     "_cost": {
+      "Mana": 23
+     }
+    },
+    "11": {
+     "_base_multiplier": 30600,
+     "_cost": {
+      "Mana": 25
+     }
+    },
+    "12": {
+     "_base_multiplier": 32600,
+     "_cost": {
+      "Mana": 26
+     }
+    },
+    "13": {
+     "_base_multiplier": 34900,
+     "_cost": {
+      "Mana": 27
+     }
+    },
+    "14": {
+     "_base_multiplier": 37300,
+     "_cost": {
+      "Mana": 29
+     }
+    },
+    "15": {
+     "_base_multiplier": 39900,
+     "_cost": {
+      "Mana": 30
+     }
+    },
+    "16": {
+     "_base_multiplier": 42800,
+     "_cost": {
+      "Mana": 31
+     }
+    },
+    "17": {
+     "_base_multiplier": 45900,
+     "_cost": {
+      "Mana": 33
+     }
+    },
+    "18": {
+     "_base_multiplier": 49300,
+     "_cost": {
+      "Mana": 34
+     }
+    },
+    "19": {
+     "_base_multiplier": 53100,
+     "_cost": {
+      "Mana": 35
+     }
+    },
+    "20": {
+     "_base_multiplier": 57200,
+     "_cost": {
+      "Mana": 37
+     }
+    },
+    "21": {
+     "_base_multiplier": 61600,
+     "_cost": {
+      "Mana": 38
+     }
+    },
+    "22": {
+     "_base_multiplier": 66300,
+     "_cost": {
+      "Mana": 39
+     }
+    },
+    "23": {
+     "_base_multiplier": 71500,
+     "_cost": {
+      "Mana": 41
+     }
+    },
+    "24": {
+     "_base_multiplier": 77000,
+     "_cost": {
+      "Mana": 42
+     }
+    },
+    "25": {
+     "_base_multiplier": 82900,
+     "_cost": {
+      "Mana": 43
+     }
+    },
+    "26": {
+     "_base_multiplier": 89300,
+     "_cost": {
+      "Mana": 45
+     }
+    },
+    "27": {
+     "_base_multiplier": 96300,
+     "_cost": {
+      "Mana": 46
+     }
+    },
+    "28": {
+     "_base_multiplier": 103700,
+     "_cost": {
+      "Mana": 47
+     }
+    },
+    "29": {
+     "_base_multiplier": 111700,
+     "_cost": {
+      "Mana": 48
+     }
+    },
+    "30": {
+     "_base_multiplier": 120300,
+     "_cost": {
+      "Mana": 50
+     }
+    },
+    "31": {
+     "_base_multiplier": 129600,
+     "_cost": {
+      "Mana": 51
+     }
+    },
+    "32": {
+     "_base_multiplier": 139700,
+     "_cost": {
+      "Mana": 52
+     }
+    },
+    "33": {
+     "_base_multiplier": 150500,
+     "_cost": {
+      "Mana": 54
+     }
+    },
+    "34": {
+     "_base_multiplier": 162100,
+     "_cost": {
+      "Mana": 55
+     }
+    },
+    "35": {
+     "_base_multiplier": 174600,
+     "_cost": {
+      "Mana": 56
+     }
+    },
+    "36": {
+     "_base_multiplier": 188100,
+     "_cost": {
+      "Mana": 58
+     }
+    },
+    "37": {
+     "_base_multiplier": 202700,
+     "_cost": {
+      "Mana": 59
+     }
+    },
+    "38": {
+     "_base_multiplier": 218300,
+     "_cost": {
+      "Mana": 60
+     }
+    },
+    "39": {
+     "_base_multiplier": 235200,
+     "_cost": {
+      "Mana": 62
+     }
+    },
+    "40": {
+     "_base_multiplier": 253400,
+     "_cost": {
+      "Mana": 63
+     }
+    }
+   },
+   "radius": {
+    "1": 12,
+    "2": 12,
+    "3": 12,
+    "4": 12,
+    "5": 12,
+    "6": 12,
+    "7": 12,
+    "8": 12,
+    "9": 12,
+    "10": 12,
+    "11": 12,
+    "12": 12,
+    "13": 12,
+    "14": 12,
+    "15": 12,
+    "16": 12,
+    "17": 12,
+    "18": 12,
+    "19": 12,
+    "20": 12,
+    "21": 12,
+    "22": 12,
+    "23": 12,
+    "24": 12,
+    "25": 12,
+    "26": 12,
+    "27": 12,
+    "28": 12,
+    "29": 12,
+    "30": 12,
+    "31": 12,
+    "32": 12,
+    "33": 12,
+    "34": 12,
+    "35": 12,
+    "36": 12,
+    "37": 12,
+    "38": 12,
+    "39": 12,
+    "40": 12
+   },
+   "projectile": false,
+   "projectile_speed": null,
+   "projectile_range": null,
+   "duration_ms": null,
+   "projectile_collision": null,
+   "weapons": [
+    "One Hand Swords",
+    "Two Hand Swords"
+   ],
+   "parts": {
+    "TearThroughRealityFakeIgnitePlayer": {
+     "constant": {
+      "active_skill_base_area_of_effect_radius": 24,
+      "base_skill_effect_duration": 7000,
+      "active_skill_base_physical_damage_%_to_convert_to_chaos": 100
+     },
+     "levels": {
+      "1": {
+       "_base_multiplier": 20000
+      },
+      "2": {
+       "_base_multiplier": 22000
+      },
+      "3": {
+       "_base_multiplier": 24300
+      },
+      "4": {
+       "_base_multiplier": 26600
+      },
+      "5": {
+       "_base_multiplier": 28900
+      },
+      "6": {
+       "_base_multiplier": 31400
+      },
+      "7": {
+       "_base_multiplier": 34100
+      },
+      "8": {
+       "_base_multiplier": 36700
+      },
+      "9": {
+       "_base_multiplier": 39300
+      },
+      "10": {
+       "_base_multiplier": 42100
+      },
+      "11": {
+       "_base_multiplier": 45300
+      },
+      "12": {
+       "_base_multiplier": 48800
+      },
+      "13": {
+       "_base_multiplier": 52700
+      },
+      "14": {
+       "_base_multiplier": 57100
+      },
+      "15": {
+       "_base_multiplier": 62000
+      },
+      "16": {
+       "_base_multiplier": 67500
+      },
+      "17": {
+       "_base_multiplier": 73700
+      },
+      "18": {
+       "_base_multiplier": 80700
+      },
+      "19": {
+       "_base_multiplier": 88500
+      },
+      "20": {
+       "_base_multiplier": 97400
+      },
+      "21": {
+       "_base_multiplier": 107100
+      },
+      "22": {
+       "_base_multiplier": 117800
+      },
+      "23": {
+       "_base_multiplier": 129600
+      },
+      "24": {
+       "_base_multiplier": 142600
+      },
+      "25": {
+       "_base_multiplier": 156800
+      },
+      "26": {
+       "_base_multiplier": 172500
+      },
+      "27": {
+       "_base_multiplier": 189700
+      },
+      "28": {
+       "_base_multiplier": 208700
+      },
+      "29": {
+       "_base_multiplier": 229600
+      },
+      "30": {
+       "_base_multiplier": 252600
+      },
+      "31": {
+       "_base_multiplier": 277800
+      },
+      "32": {
+       "_base_multiplier": 305600
+      },
+      "33": {
+       "_base_multiplier": 336200
+      },
+      "34": {
+       "_base_multiplier": 369800
+      },
+      "35": {
+       "_base_multiplier": 406800
+      },
+      "36": {
+       "_base_multiplier": 447400
+      },
+      "37": {
+       "_base_multiplier": 492200
+      },
+      "38": {
+       "_base_multiplier": 541400
+      },
+      "39": {
+       "_base_multiplier": 595500
+      },
+      "40": {
+       "_base_multiplier": 655100
+      }
+     },
+     "label": "Tear",
+     "label_es": "Desgarro",
+     "label_pt": "Fenda",
+     "label_fr": "Déchirure",
+     "label_de": "Riss",
+     "label_ru": "Разрыв",
+     "label_ja": "裂け目",
+     "label_ko": "틈새",
+     "label_th": "เปิดรอยแยก",
+     "label_zh": "撕裂",
+     "label_tr": "Yırt",
+     "types": [
+      "Attack",
+      "Hit",
+      "Area",
+      "Melee",
+      "Cooldown",
+      "Chaos",
+      "Fire",
+      "Duration",
+      "KillingBlowsSliceEnemies",
+      "ReadiedSkill"
+     ],
+     "cast_time_ms": 1000,
+     "csd": "data/statdescriptions/specific_skill_stat_descriptions/tear_through_reality/statset_1.csd"
+    }
+   },
+   "meta_support": null,
+   "csd": "data/statdescriptions/specific_skill_stat_descriptions/tear_through_reality/statset_0.csd"
+  },
+  "Infernal Step": {
+   "quality": {
+    "damage_+%_final_per_sacrificial_flame_stack": 200
+   },
+   "cast_time_ms": 1000,
+   "constant": {
+    "take_x_fire_damage_per_sacrificial_flame_stack_on_skill_use": 400,
+    "damage_+%_final_per_sacrificial_flame_stack": 15,
+    "passions_rebuke_base_flicker_count": 2,
+    "passions_rebuke_extra_flickers_per_sacrificial_flame_stack": 3,
+    "flicker_strike_repeat_attack_speed_+%_final": 113,
+    "active_skill_attack_speed_+%_final": -51
+   },
+   "levels": {
+    "1": {
+     "_base_multiplier": 6000
+    },
+    "2": {
+     "_base_multiplier": 6600
+    },
+    "3": {
+     "_base_multiplier": 7300
+    },
+    "4": {
+     "_base_multiplier": 8000
+    },
+    "5": {
+     "_base_multiplier": 8700
+    },
+    "6": {
+     "_base_multiplier": 9400
+    },
+    "7": {
+     "_base_multiplier": 10200
+    },
+    "8": {
+     "_base_multiplier": 10900
+    },
+    "9": {
+     "_base_multiplier": 11600
+    },
+    "10": {
+     "_base_multiplier": 12300
+    },
+    "11": {
+     "_base_multiplier": 13100
+    },
+    "12": {
+     "_base_multiplier": 14000
+    },
+    "13": {
+     "_base_multiplier": 14900
+    },
+    "14": {
+     "_base_multiplier": 16000
+    },
+    "15": {
+     "_base_multiplier": 17100
+    },
+    "16": {
+     "_base_multiplier": 18300
+    },
+    "17": {
+     "_base_multiplier": 19700
+    },
+    "18": {
+     "_base_multiplier": 21100
+    },
+    "19": {
+     "_base_multiplier": 22700
+    },
+    "20": {
+     "_base_multiplier": 24500
+    },
+    "21": {
+     "_base_multiplier": 26400
+    },
+    "22": {
+     "_base_multiplier": 28400
+    },
+    "23": {
+     "_base_multiplier": 30600
+    },
+    "24": {
+     "_base_multiplier": 33000
+    },
+    "25": {
+     "_base_multiplier": 35500
+    },
+    "26": {
+     "_base_multiplier": 38300
+    },
+    "27": {
+     "_base_multiplier": 41300
+    },
+    "28": {
+     "_base_multiplier": 44400
+    },
+    "29": {
+     "_base_multiplier": 47900
+    },
+    "30": {
+     "_base_multiplier": 51600
+    },
+    "31": {
+     "_base_multiplier": 55600
+    },
+    "32": {
+     "_base_multiplier": 59900
+    },
+    "33": {
+     "_base_multiplier": 64500
+    },
+    "34": {
+     "_base_multiplier": 69500
+    },
+    "35": {
+     "_base_multiplier": 74800
+    },
+    "36": {
+     "_base_multiplier": 80600
+    },
+    "37": {
+     "_base_multiplier": 86900
+    },
+    "38": {
+     "_base_multiplier": 93600
+    },
+    "39": {
+     "_base_multiplier": 100800
+    },
+    "40": {
+     "_base_multiplier": 108600
+    }
+   },
+   "radius": null,
+   "projectile": false,
+   "projectile_speed": null,
+   "projectile_range": null,
+   "duration_ms": null,
+   "projectile_collision": null,
+   "weapons": [
+    "Two Hand Swords"
+   ],
+   "meta_support": null,
+   "csd": "data/statdescriptions/specific_skill_stat_descriptions/infernal_step.csd"
+  },
+  "Perfect Squall": {
+   "quality": {
+    "base_projectile_speed_+%": 1000
+   },
+   "cast_time_ms": 1000,
+   "constant": {
+    "active_skill_override_turn_duration_ms": 120,
+    "skill_animation_duration_multiplier_override": 2,
+    "perfect_strike_timing_window_base_ms": 150,
+    "channel_start_lock_cancelling_of_attack_time_%": 16,
+    "base_minimum_channel_time_ms": 300,
+    "channel_skill_end_animation_duration_multiplier_permyriad": 2500,
+    "channel_end_duration_as_%_of_use_time": 133
+   },
+   "levels": {
+    "1": {
+     "_base_multiplier": 10000,
+     "active_skill_attack_speed_+%_final": -40
+    },
+    "2": {
+     "_base_multiplier": 11000,
+     "active_skill_attack_speed_+%_final": -40
+    },
+    "3": {
+     "_base_multiplier": 12100,
+     "active_skill_attack_speed_+%_final": -40
+    },
+    "4": {
+     "_base_multiplier": 13200,
+     "active_skill_attack_speed_+%_final": -40
+    },
+    "5": {
+     "_base_multiplier": 14200,
+     "active_skill_attack_speed_+%_final": -40
+    },
+    "6": {
+     "_base_multiplier": 15300,
+     "active_skill_attack_speed_+%_final": -40
+    },
+    "7": {
+     "_base_multiplier": 16400,
+     "active_skill_attack_speed_+%_final": -40
+    },
+    "8": {
+     "_base_multiplier": 17400,
+     "active_skill_attack_speed_+%_final": -40
+    },
+    "9": {
+     "_base_multiplier": 18200,
+     "active_skill_attack_speed_+%_final": -40
+    },
+    "10": {
+     "_base_multiplier": 19100,
+     "active_skill_attack_speed_+%_final": -40
+    },
+    "11": {
+     "_base_multiplier": 20100,
+     "active_skill_attack_speed_+%_final": -40
+    },
+    "12": {
+     "_base_multiplier": 21100,
+     "active_skill_attack_speed_+%_final": -40
+    },
+    "13": {
+     "_base_multiplier": 22200,
+     "active_skill_attack_speed_+%_final": -40
+    },
+    "14": {
+     "_base_multiplier": 23300,
+     "active_skill_attack_speed_+%_final": -40
+    },
+    "15": {
+     "_base_multiplier": 24400,
+     "active_skill_attack_speed_+%_final": -40
+    },
+    "16": {
+     "_base_multiplier": 25700,
+     "active_skill_attack_speed_+%_final": -40
+    },
+    "17": {
+     "_base_multiplier": 26900,
+     "active_skill_attack_speed_+%_final": -40
+    },
+    "18": {
+     "_base_multiplier": 28300,
+     "active_skill_attack_speed_+%_final": -40
+    },
+    "19": {
+     "_base_multiplier": 29700,
+     "active_skill_attack_speed_+%_final": -40
+    },
+    "20": {
+     "_base_multiplier": 31200,
+     "active_skill_attack_speed_+%_final": -40
+    },
+    "21": {
+     "_base_multiplier": 32700,
+     "active_skill_attack_speed_+%_final": -40
+    },
+    "22": {
+     "_base_multiplier": 34400,
+     "active_skill_attack_speed_+%_final": -40
+    },
+    "23": {
+     "_base_multiplier": 36100,
+     "active_skill_attack_speed_+%_final": -40
+    },
+    "24": {
+     "_base_multiplier": 37900,
+     "active_skill_attack_speed_+%_final": -40
+    },
+    "25": {
+     "_base_multiplier": 39800,
+     "active_skill_attack_speed_+%_final": -40
+    },
+    "26": {
+     "_base_multiplier": 41800,
+     "active_skill_attack_speed_+%_final": -40
+    },
+    "27": {
+     "_base_multiplier": 43900,
+     "active_skill_attack_speed_+%_final": -40
+    },
+    "28": {
+     "_base_multiplier": 46100,
+     "active_skill_attack_speed_+%_final": -40
+    },
+    "29": {
+     "_base_multiplier": 48400,
+     "active_skill_attack_speed_+%_final": -40
+    },
+    "30": {
+     "_base_multiplier": 50800,
+     "active_skill_attack_speed_+%_final": -40
+    },
+    "31": {
+     "_base_multiplier": 53300,
+     "active_skill_attack_speed_+%_final": -40
+    },
+    "32": {
+     "_base_multiplier": 56000,
+     "active_skill_attack_speed_+%_final": -40
+    },
+    "33": {
+     "_base_multiplier": 58800
+    },
+    "34": {
+     "_base_multiplier": 61800,
+     "active_skill_attack_speed_+%_final": -40
+    },
+    "35": {
+     "_base_multiplier": 64800,
+     "active_skill_attack_speed_+%_final": -40
+    },
+    "36": {
+     "_base_multiplier": 68100,
+     "active_skill_attack_speed_+%_final": -40
+    },
+    "37": {
+     "_base_multiplier": 71500,
+     "active_skill_attack_speed_+%_final": -40
+    },
+    "38": {
+     "_base_multiplier": 75100,
+     "active_skill_attack_speed_+%_final": -40
+    },
+    "39": {
+     "_base_multiplier": 78800,
+     "active_skill_attack_speed_+%_final": -40
+    },
+    "40": {
+     "_base_multiplier": 82800,
+     "active_skill_attack_speed_+%_final": -40
+    }
+   },
+   "radius": null,
+   "projectile": true,
+   "projectile_speed": 326.0,
+   "projectile_range": null,
+   "duration_ms": null,
+   "projectile_collision": 1,
+   "weapons": [
+    "Bows"
+   ],
+   "flags": [
+    "always_pierce"
+   ],
+   "parts": {
+    "PerfectSquallLargePlayer": {
+     "constant": {
+      "base_skill_effect_duration": 3000,
+      "twister_base_movement_speed": 30,
+      "active_skill_base_area_of_effect_radius": 15,
+      "twister_hit_interval_ms": 660,
+      "attacks_chance_to_blind_on_hit_%": 100,
+      "minimum_per_projectile_spread_angle_degrees": 15,
+      "twister_bounce_check_angle": 360,
+      "active_skill_projectile_speed_+%_final": -60
+     },
+     "levels": {
+      "1": {
+       "twister_gain_%_elemental_damage_of_corresponding_type": 31,
+       "_base_multiplier": 12000
+      },
+      "2": {
+       "twister_gain_%_elemental_damage_of_corresponding_type": 32,
+       "_base_multiplier": 13200
+      },
+      "3": {
+       "twister_gain_%_elemental_damage_of_corresponding_type": 33,
+       "_base_multiplier": 14600
+      },
+      "4": {
+       "twister_gain_%_elemental_damage_of_corresponding_type": 34,
+       "_base_multiplier": 16000
+      },
+      "5": {
+       "twister_gain_%_elemental_damage_of_corresponding_type": 35,
+       "_base_multiplier": 17400
+      },
+      "6": {
+       "twister_gain_%_elemental_damage_of_corresponding_type": 36,
+       "_base_multiplier": 18900
+      },
+      "7": {
+       "twister_gain_%_elemental_damage_of_corresponding_type": 37,
+       "_base_multiplier": 20500
+      },
+      "8": {
+       "twister_gain_%_elemental_damage_of_corresponding_type": 38,
+       "_base_multiplier": 22000
+      },
+      "9": {
+       "twister_gain_%_elemental_damage_of_corresponding_type": 39,
+       "_base_multiplier": 23600
+      },
+      "10": {
+       "twister_gain_%_elemental_damage_of_corresponding_type": 40,
+       "_base_multiplier": 25300
+      },
+      "11": {
+       "twister_gain_%_elemental_damage_of_corresponding_type": 42,
+       "_base_multiplier": 27200
+      },
+      "12": {
+       "twister_gain_%_elemental_damage_of_corresponding_type": 44,
+       "_base_multiplier": 29300
+      },
+      "13": {
+       "twister_gain_%_elemental_damage_of_corresponding_type": 46,
+       "_base_multiplier": 31600
+      },
+      "14": {
+       "twister_gain_%_elemental_damage_of_corresponding_type": 48,
+       "_base_multiplier": 34300
+      },
+      "15": {
+       "twister_gain_%_elemental_damage_of_corresponding_type": 50,
+       "_base_multiplier": 37200
+      },
+      "16": {
+       "twister_gain_%_elemental_damage_of_corresponding_type": 52,
+       "_base_multiplier": 40500
+      },
+      "17": {
+       "twister_gain_%_elemental_damage_of_corresponding_type": 54,
+       "_base_multiplier": 44200
+      },
+      "18": {
+       "twister_gain_%_elemental_damage_of_corresponding_type": 56,
+       "_base_multiplier": 48400
+      },
+      "19": {
+       "twister_gain_%_elemental_damage_of_corresponding_type": 58,
+       "_base_multiplier": 53100
+      },
+      "20": {
+       "twister_gain_%_elemental_damage_of_corresponding_type": 60,
+       "_base_multiplier": 58400
+      },
+      "21": {
+       "twister_gain_%_elemental_damage_of_corresponding_type": 63,
+       "_base_multiplier": 64300
+      },
+      "22": {
+       "twister_gain_%_elemental_damage_of_corresponding_type": 66,
+       "_base_multiplier": 70700
+      },
+      "23": {
+       "twister_gain_%_elemental_damage_of_corresponding_type": 69,
+       "_base_multiplier": 77800
+      },
+      "24": {
+       "twister_gain_%_elemental_damage_of_corresponding_type": 72,
+       "_base_multiplier": 85500
+      },
+      "25": {
+       "twister_gain_%_elemental_damage_of_corresponding_type": 75,
+       "_base_multiplier": 94100
+      },
+      "26": {
+       "twister_gain_%_elemental_damage_of_corresponding_type": 78,
+       "_base_multiplier": 103500
+      },
+      "27": {
+       "twister_gain_%_elemental_damage_of_corresponding_type": 81,
+       "_base_multiplier": 113800
+      },
+      "28": {
+       "twister_gain_%_elemental_damage_of_corresponding_type": 84,
+       "_base_multiplier": 125200
+      },
+      "29": {
+       "twister_gain_%_elemental_damage_of_corresponding_type": 87,
+       "_base_multiplier": 137800
+      },
+      "30": {
+       "twister_gain_%_elemental_damage_of_corresponding_type": 90,
+       "_base_multiplier": 151500
+      },
+      "31": {
+       "twister_gain_%_elemental_damage_of_corresponding_type": 93,
+       "_base_multiplier": 166700
+      },
+      "32": {
+       "twister_gain_%_elemental_damage_of_corresponding_type": 96,
+       "_base_multiplier": 183400
+      },
+      "33": {
+       "twister_gain_%_elemental_damage_of_corresponding_type": 99,
+       "_base_multiplier": 201700
+      },
+      "34": {
+       "twister_gain_%_elemental_damage_of_corresponding_type": 102,
+       "_base_multiplier": 221900
+      },
+      "35": {
+       "twister_gain_%_elemental_damage_of_corresponding_type": 105,
+       "_base_multiplier": 244100
+      },
+      "36": {
+       "twister_gain_%_elemental_damage_of_corresponding_type": 108,
+       "_base_multiplier": 268500
+      },
+      "37": {
+       "twister_gain_%_elemental_damage_of_corresponding_type": 111,
+       "_base_multiplier": 295300
+      },
+      "38": {
+       "twister_gain_%_elemental_damage_of_corresponding_type": 114,
+       "_base_multiplier": 324800
+      },
+      "39": {
+       "twister_gain_%_elemental_damage_of_corresponding_type": 117,
+       "_base_multiplier": 357300
+      },
+      "40": {
+       "twister_gain_%_elemental_damage_of_corresponding_type": 120,
+       "_base_multiplier": 393100
+      }
+     },
+     "label": "Large Squall",
+     "label_es": "Borrasca grande",
+     "label_pt": "Borrasca Grande",
+     "label_fr": "Large Squall",
+     "label_de": "Große Sturmböe",
+     "label_ru": "Большой шквал",
+     "label_ja": "巨大なスコール",
+     "label_ko": "큰 돌풍",
+     "label_th": "ลมกระโชกใหญ่",
+     "label_zh": "大型颮風",
+     "label_tr": "Büyük Fırtına",
+     "types": [
+      "Attack",
+      "Hit",
+      "Area",
+      "Duration",
+      "Wind",
+      "Channel",
+      "PerfectTiming",
+      "Barrageable",
+      "Projectile",
+      "ProjectileSpeed",
+      "Bow",
+      "MirageArcherCanUse",
+      "RangedAttack",
+      "InteractsWithElementalGround",
+      "CannotTerrainChain",
+      "Sustained"
+     ],
+     "cast_time_ms": 1000,
+     "csd": "data/statdescriptions/specific_skill_stat_descriptions/perfect_squall/statset_1.csd"
+    },
+    "PerfectSquallSmallPlayer": {
+     "constant": {
+      "base_skill_effect_duration": 3000,
+      "twister_base_movement_speed": 30,
+      "active_skill_base_area_of_effect_radius": 5,
+      "twister_hit_interval_ms": 660,
+      "attacks_chance_to_blind_on_hit_%": 100,
+      "minimum_per_projectile_spread_angle_degrees": 15,
+      "twister_bounce_check_angle": 360,
+      "base_number_of_projectiles": 5,
+      "active_skill_projectile_speed_+%_final": -70
+     },
+     "levels": {
+      "1": {
+       "twister_gain_%_elemental_damage_of_corresponding_type": 31,
+       "_base_multiplier": 6000
+      },
+      "2": {
+       "twister_gain_%_elemental_damage_of_corresponding_type": 32,
+       "_base_multiplier": 6600
+      },
+      "3": {
+       "twister_gain_%_elemental_damage_of_corresponding_type": 33,
+       "_base_multiplier": 7300
+      },
+      "4": {
+       "twister_gain_%_elemental_damage_of_corresponding_type": 34,
+       "_base_multiplier": 8000
+      },
+      "5": {
+       "twister_gain_%_elemental_damage_of_corresponding_type": 35,
+       "_base_multiplier": 8700
+      },
+      "6": {
+       "twister_gain_%_elemental_damage_of_corresponding_type": 36,
+       "_base_multiplier": 9400
+      },
+      "7": {
+       "twister_gain_%_elemental_damage_of_corresponding_type": 37,
+       "_base_multiplier": 10200
+      },
+      "8": {
+       "twister_gain_%_elemental_damage_of_corresponding_type": 38,
+       "_base_multiplier": 11000
+      },
+      "9": {
+       "twister_gain_%_elemental_damage_of_corresponding_type": 39,
+       "_base_multiplier": 11800
+      },
+      "10": {
+       "twister_gain_%_elemental_damage_of_corresponding_type": 40,
+       "_base_multiplier": 12600
+      },
+      "11": {
+       "twister_gain_%_elemental_damage_of_corresponding_type": 42,
+       "_base_multiplier": 13600
+      },
+      "12": {
+       "twister_gain_%_elemental_damage_of_corresponding_type": 44,
+       "_base_multiplier": 14600
+      },
+      "13": {
+       "twister_gain_%_elemental_damage_of_corresponding_type": 46,
+       "_base_multiplier": 15800
+      },
+      "14": {
+       "twister_gain_%_elemental_damage_of_corresponding_type": 48,
+       "_base_multiplier": 17100
+      },
+      "15": {
+       "twister_gain_%_elemental_damage_of_corresponding_type": 50,
+       "_base_multiplier": 18600
+      },
+      "16": {
+       "twister_gain_%_elemental_damage_of_corresponding_type": 52,
+       "_base_multiplier": 20300
+      },
+      "17": {
+       "twister_gain_%_elemental_damage_of_corresponding_type": 54,
+       "_base_multiplier": 22100
+      },
+      "18": {
+       "twister_gain_%_elemental_damage_of_corresponding_type": 56,
+       "_base_multiplier": 24200
+      },
+      "19": {
+       "twister_gain_%_elemental_damage_of_corresponding_type": 58,
+       "_base_multiplier": 26600
+      },
+      "20": {
+       "twister_gain_%_elemental_damage_of_corresponding_type": 60,
+       "_base_multiplier": 29200
+      },
+      "21": {
+       "twister_gain_%_elemental_damage_of_corresponding_type": 63,
+       "_base_multiplier": 32100
+      },
+      "22": {
+       "twister_gain_%_elemental_damage_of_corresponding_type": 66,
+       "_base_multiplier": 35300
+      },
+      "23": {
+       "twister_gain_%_elemental_damage_of_corresponding_type": 69,
+       "_base_multiplier": 38900
+      },
+      "24": {
+       "twister_gain_%_elemental_damage_of_corresponding_type": 72,
+       "_base_multiplier": 42800
+      },
+      "25": {
+       "twister_gain_%_elemental_damage_of_corresponding_type": 75,
+       "_base_multiplier": 47000
+      },
+      "26": {
+       "twister_gain_%_elemental_damage_of_corresponding_type": 78,
+       "_base_multiplier": 51700
+      },
+      "27": {
+       "twister_gain_%_elemental_damage_of_corresponding_type": 81,
+       "_base_multiplier": 56900
+      },
+      "28": {
+       "twister_gain_%_elemental_damage_of_corresponding_type": 84,
+       "_base_multiplier": 62600
+      },
+      "29": {
+       "twister_gain_%_elemental_damage_of_corresponding_type": 87,
+       "_base_multiplier": 68900
+      },
+      "30": {
+       "twister_gain_%_elemental_damage_of_corresponding_type": 90,
+       "_base_multiplier": 75800
+      },
+      "31": {
+       "twister_gain_%_elemental_damage_of_corresponding_type": 93,
+       "_base_multiplier": 83300
+      },
+      "32": {
+       "twister_gain_%_elemental_damage_of_corresponding_type": 96,
+       "_base_multiplier": 91700
+      },
+      "33": {
+       "twister_gain_%_elemental_damage_of_corresponding_type": 99,
+       "_base_multiplier": 100800
+      },
+      "34": {
+       "twister_gain_%_elemental_damage_of_corresponding_type": 102,
+       "_base_multiplier": 110900
+      },
+      "35": {
+       "twister_gain_%_elemental_damage_of_corresponding_type": 105,
+       "_base_multiplier": 122000
+      },
+      "36": {
+       "twister_gain_%_elemental_damage_of_corresponding_type": 108,
+       "_base_multiplier": 134200
+      },
+      "37": {
+       "twister_gain_%_elemental_damage_of_corresponding_type": 111,
+       "_base_multiplier": 147700
+      },
+      "38": {
+       "twister_gain_%_elemental_damage_of_corresponding_type": 114,
+       "_base_multiplier": 162400
+      },
+      "39": {
+       "twister_gain_%_elemental_damage_of_corresponding_type": 117,
+       "_base_multiplier": 178700
+      },
+      "40": {
+       "twister_gain_%_elemental_damage_of_corresponding_type": 120,
+       "_base_multiplier": 196500
+      }
+     },
+     "label": "Small Squall",
+     "label_es": "Borrasca pequeña",
+     "label_pt": "Borrasca Pequena",
+     "label_fr": "Small Squall",
+     "label_de": "Kleine Sturmböe",
+     "label_ru": "Малый шквал",
+     "label_ja": "小さなスコール",
+     "label_ko": "작은 돌풍",
+     "label_th": "ลมกระโชกเล็ก",
+     "label_zh": "小型颮風",
+     "label_tr": "Küçük Fırtına",
+     "types": [
+      "Attack",
+      "Hit",
+      "Area",
+      "Duration",
+      "Wind",
+      "Channel",
+      "PerfectTiming",
+      "Barrageable",
+      "Projectile",
+      "ProjectileSpeed",
+      "Bow",
+      "MirageArcherCanUse",
+      "RangedAttack",
+      "InteractsWithElementalGround",
+      "CannotTerrainChain",
+      "Sustained"
+     ],
+     "cast_time_ms": 1000,
+     "csd": "data/statdescriptions/specific_skill_stat_descriptions/perfect_squall/statset_2.csd"
+    }
+   },
+   "meta_support": null,
+   "csd": "data/statdescriptions/specific_skill_stat_descriptions/perfect_squall/statset_0.csd"
+  },
+  "Tasalio's Charge": {
+   "quality": {
+    "active_skill_base_area_of_effect_radius": 200
+   },
+   "cast_time_ms": 1000,
+   "constant": {
+    "base_melee_dash_range": 50,
+    "melee_conditional_step_distance": 15,
+    "base_additional_damage_from_distance_+%_final": 100,
+    "active_skill_base_physical_damage_%_to_convert_to_cold": 40
+   },
+   "levels": {
+    "1": {
+     "_base_multiplier": 7500
+    },
+    "2": {
+     "_base_multiplier": 8200
+    },
+    "3": {
+     "_base_multiplier": 9100
+    },
+    "4": {
+     "_base_multiplier": 9900
+    },
+    "5": {
+     "_base_multiplier": 10700
+    },
+    "6": {
+     "_base_multiplier": 11600
+    },
+    "7": {
+     "_base_multiplier": 12500
+    },
+    "8": {
+     "_base_multiplier": 13300
+    },
+    "9": {
+     "_base_multiplier": 14000
+    },
+    "10": {
+     "_base_multiplier": 14800
+    },
+    "11": {
+     "_base_multiplier": 15700
+    },
+    "12": {
+     "_base_multiplier": 16600
+    },
+    "13": {
+     "_base_multiplier": 17600
+    },
+    "14": {
+     "_base_multiplier": 18700
+    },
+    "15": {
+     "_base_multiplier": 19800
+    },
+    "16": {
+     "_base_multiplier": 21100
+    },
+    "17": {
+     "_base_multiplier": 22400
+    },
+    "18": {
+     "_base_multiplier": 23900
+    },
+    "19": {
+     "_base_multiplier": 25500
+    },
+    "20": {
+     "_base_multiplier": 27200
+    },
+    "21": {
+     "_base_multiplier": 29000
+    },
+    "22": {
+     "_base_multiplier": 30900
+    },
+    "23": {
+     "_base_multiplier": 33000
+    },
+    "24": {
+     "_base_multiplier": 35200
+    },
+    "25": {
+     "_base_multiplier": 37500
+    },
+    "26": {
+     "_base_multiplier": 40000
+    },
+    "27": {
+     "_base_multiplier": 42700
+    },
+    "28": {
+     "_base_multiplier": 45500
+    },
+    "29": {
+     "_base_multiplier": 48500
+    },
+    "30": {
+     "_base_multiplier": 51800
+    },
+    "31": {
+     "_base_multiplier": 55200
+    },
+    "32": {
+     "_base_multiplier": 58900
+    },
+    "33": {
+     "_base_multiplier": 62800
+    },
+    "34": {
+     "_base_multiplier": 67000
+    },
+    "35": {
+     "_base_multiplier": 71500
+    },
+    "36": {
+     "_base_multiplier": 76200
+    },
+    "37": {
+     "_base_multiplier": 81300
+    },
+    "38": {
+     "_base_multiplier": 86700
+    },
+    "39": {
+     "_base_multiplier": 92500
+    },
+    "40": {
+     "_base_multiplier": 98700
+    }
+   },
+   "radius": null,
+   "projectile": false,
+   "projectile_speed": null,
+   "projectile_range": null,
+   "duration_ms": null,
+   "projectile_collision": null,
+   "weapons": [
+    "Spears"
+   ],
+   "flags": [
+    "never_freeze"
+   ],
+   "parts": {
+    "TasaliosChargePlayerExplosion": {
+     "constant": {
+      "active_skill_base_area_of_effect_radius": 23,
+      "skill_riptide_explosion_damage_+%_final_per_target_monster_power": 3,
+      "active_skill_base_physical_damage_%_to_convert_to_cold": 80,
+      "skill_base_drench_on_hit_duration_ms": 4000
+     },
+     "levels": {
+      "1": {
+       "_base_multiplier": 48000
+      },
+      "2": {
+       "_base_multiplier": 52800
+      },
+      "3": {
+       "_base_multiplier": 58200
+      },
+      "4": {
+       "_base_multiplier": 63800
+      },
+      "5": {
+       "_base_multiplier": 69500
+      },
+      "6": {
+       "_base_multiplier": 75500
+      },
+      "7": {
+       "_base_multiplier": 81800
+      },
+      "8": {
+       "_base_multiplier": 88100
+      },
+      "9": {
+       "_base_multiplier": 94200
+      },
+      "10": {
+       "_base_multiplier": 101000
+      },
+      "11": {
+       "_base_multiplier": 108600
+      },
+      "12": {
+       "_base_multiplier": 117000
+      },
+      "13": {
+       "_base_multiplier": 126500
+      },
+      "14": {
+       "_base_multiplier": 137000
+      },
+      "15": {
+       "_base_multiplier": 148800
+      },
+      "16": {
+       "_base_multiplier": 162000
+      },
+      "17": {
+       "_base_multiplier": 176900
+      },
+      "18": {
+       "_base_multiplier": 193600
+      },
+      "19": {
+       "_base_multiplier": 212400
+      },
+      "20": {
+       "_base_multiplier": 233700
+      },
+      "21": {
+       "_base_multiplier": 257000
+      },
+      "22": {
+       "_base_multiplier": 282700
+      },
+      "23": {
+       "_base_multiplier": 311000
+      },
+      "24": {
+       "_base_multiplier": 342100
+      },
+      "25": {
+       "_base_multiplier": 376300
+      },
+      "26": {
+       "_base_multiplier": 414000
+      },
+      "27": {
+       "_base_multiplier": 455400
+      },
+      "28": {
+       "_base_multiplier": 500900
+      },
+      "29": {
+       "_base_multiplier": 551000
+      },
+      "30": {
+       "_base_multiplier": 606100
+      },
+      "31": {
+       "_base_multiplier": 666700
+      },
+      "32": {
+       "_base_multiplier": 733400
+      },
+      "33": {
+       "_base_multiplier": 806800
+      },
+      "34": {
+       "_base_multiplier": 887500
+      },
+      "35": {
+       "_base_multiplier": 976200
+      },
+      "36": {
+       "_base_multiplier": 1073800
+      },
+      "37": {
+       "_base_multiplier": 1181200
+      },
+      "38": {
+       "_base_multiplier": 1299400
+      },
+      "39": {
+       "_base_multiplier": 1429300
+      },
+      "40": {
+       "_base_multiplier": 1572200
+      }
+     },
+     "label": "Explosion",
+     "label_es": "Explosión",
+     "label_pt": "Explosão",
+     "label_fr": "Explosion",
+     "label_de": "Explosion",
+     "label_ru": "Взрыв",
+     "label_ja": "爆発",
+     "label_ko": "폭파",
+     "label_th": "ระเบิด",
+     "label_zh": "爆炸",
+     "label_tr": "Patlama",
+     "types": [
+      "Attack",
+      "Hit",
+      "Physical",
+      "Strike",
+      "Cold",
+      "Area",
+      "Movement",
+      "Spear",
+      "Area",
+      "SkillConsumesFreeze",
+      "CannotSpiritStrike",
+      "AttackInPlace"
+     ],
+     "cast_time_ms": 1000,
+     "csd": "data/statdescriptions/specific_skill_stat_descriptions/tasalios_charge/statset_2.csd"
+    }
+   },
+   "meta_support": null,
+   "csd": "data/statdescriptions/specific_skill_stat_descriptions/tasalios_charge/statset_0.csd"
+  },
+  "Mountain's Wake": {
+   "quality": {
+    "active_skill_area_of_effect_+%_final": 1000
+   },
+   "cast_time_ms": 1000,
+   "constant": {
+    "skill_desired_amount_override": 1,
+    "active_skill_base_area_of_effect_radius": 20,
+    "_attack_crit": 700
+   },
+   "levels": {
+    "1": {
+     "main_hand_weapon_minimum_physical_damage": 6,
+     "main_hand_weapon_maximum_physical_damage": 9,
+     "_base_multiplier": 12000
+    },
+    "2": {
+     "main_hand_weapon_minimum_physical_damage": 10,
+     "main_hand_weapon_maximum_physical_damage": 16,
+     "_base_multiplier": 13200
+    },
+    "3": {
+     "main_hand_weapon_minimum_physical_damage": 16,
+     "main_hand_weapon_maximum_physical_damage": 24,
+     "_base_multiplier": 14600
+    },
+    "4": {
+     "main_hand_weapon_minimum_physical_damage": 22,
+     "main_hand_weapon_maximum_physical_damage": 33,
+     "_base_multiplier": 16000
+    },
+    "5": {
+     "main_hand_weapon_minimum_physical_damage": 28,
+     "main_hand_weapon_maximum_physical_damage": 43,
+     "_base_multiplier": 17400
+    },
+    "6": {
+     "main_hand_weapon_minimum_physical_damage": 35,
+     "main_hand_weapon_maximum_physical_damage": 53,
+     "_base_multiplier": 18900
+    },
+    "7": {
+     "main_hand_weapon_minimum_physical_damage": 42,
+     "main_hand_weapon_maximum_physical_damage": 64,
+     "_base_multiplier": 20500
+    },
+    "8": {
+     "main_hand_weapon_minimum_physical_damage": 50,
+     "main_hand_weapon_maximum_physical_damage": 75,
+     "_base_multiplier": 22000
+    },
+    "9": {
+     "main_hand_weapon_minimum_physical_damage": 58,
+     "main_hand_weapon_maximum_physical_damage": 87,
+     "_base_multiplier": 23600
+    },
+    "10": {
+     "main_hand_weapon_minimum_physical_damage": 66,
+     "main_hand_weapon_maximum_physical_damage": 99,
+     "_base_multiplier": 25300
+    },
+    "11": {
+     "main_hand_weapon_minimum_physical_damage": 75,
+     "main_hand_weapon_maximum_physical_damage": 112,
+     "_base_multiplier": 27200
+    },
+    "12": {
+     "main_hand_weapon_minimum_physical_damage": 84,
+     "main_hand_weapon_maximum_physical_damage": 126,
+     "_base_multiplier": 29300
+    },
+    "13": {
+     "main_hand_weapon_minimum_physical_damage": 94,
+     "main_hand_weapon_maximum_physical_damage": 140,
+     "_base_multiplier": 31600
+    },
+    "14": {
+     "main_hand_weapon_minimum_physical_damage": 103,
+     "main_hand_weapon_maximum_physical_damage": 155,
+     "_base_multiplier": 34300
+    },
+    "15": {
+     "main_hand_weapon_minimum_physical_damage": 114,
+     "main_hand_weapon_maximum_physical_damage": 170,
+     "_base_multiplier": 37200
+    },
+    "16": {
+     "main_hand_weapon_minimum_physical_damage": 124,
+     "main_hand_weapon_maximum_physical_damage": 186,
+     "_base_multiplier": 40500
+    },
+    "17": {
+     "main_hand_weapon_minimum_physical_damage": 135,
+     "main_hand_weapon_maximum_physical_damage": 203,
+     "_base_multiplier": 44200
+    },
+    "18": {
+     "main_hand_weapon_minimum_physical_damage": 147,
+     "main_hand_weapon_maximum_physical_damage": 220,
+     "_base_multiplier": 48400
+    },
+    "19": {
+     "main_hand_weapon_minimum_physical_damage": 158,
+     "main_hand_weapon_maximum_physical_damage": 238,
+     "_base_multiplier": 53100
+    },
+    "20": {
+     "main_hand_weapon_minimum_physical_damage": 171,
+     "main_hand_weapon_maximum_physical_damage": 256,
+     "_base_multiplier": 58400
+    },
+    "21": {
+     "main_hand_weapon_minimum_physical_damage": 183,
+     "main_hand_weapon_maximum_physical_damage": 275,
+     "_base_multiplier": 64300
+    },
+    "22": {
+     "main_hand_weapon_minimum_physical_damage": 196,
+     "main_hand_weapon_maximum_physical_damage": 294,
+     "_base_multiplier": 70700
+    },
+    "23": {
+     "main_hand_weapon_minimum_physical_damage": 209,
+     "main_hand_weapon_maximum_physical_damage": 314,
+     "_base_multiplier": 77800
+    },
+    "24": {
+     "main_hand_weapon_minimum_physical_damage": 223,
+     "main_hand_weapon_maximum_physical_damage": 335,
+     "_base_multiplier": 85500
+    },
+    "25": {
+     "main_hand_weapon_minimum_physical_damage": 237,
+     "main_hand_weapon_maximum_physical_damage": 356,
+     "_base_multiplier": 94100
+    },
+    "26": {
+     "main_hand_weapon_minimum_physical_damage": 252,
+     "main_hand_weapon_maximum_physical_damage": 378,
+     "_base_multiplier": 103500
+    },
+    "27": {
+     "main_hand_weapon_minimum_physical_damage": 267,
+     "main_hand_weapon_maximum_physical_damage": 400,
+     "_base_multiplier": 113800
+    },
+    "28": {
+     "main_hand_weapon_minimum_physical_damage": 282,
+     "main_hand_weapon_maximum_physical_damage": 423,
+     "_base_multiplier": 125200
+    },
+    "29": {
+     "main_hand_weapon_minimum_physical_damage": 297,
+     "main_hand_weapon_maximum_physical_damage": 446,
+     "_base_multiplier": 137800
+    },
+    "30": {
+     "main_hand_weapon_minimum_physical_damage": 313,
+     "main_hand_weapon_maximum_physical_damage": 470,
+     "_base_multiplier": 151500
+    },
+    "31": {
+     "main_hand_weapon_minimum_physical_damage": 330,
+     "main_hand_weapon_maximum_physical_damage": 495,
+     "_base_multiplier": 166700
+    },
+    "32": {
+     "main_hand_weapon_minimum_physical_damage": 347,
+     "main_hand_weapon_maximum_physical_damage": 520,
+     "_base_multiplier": 183400
+    },
+    "33": {
+     "main_hand_weapon_minimum_physical_damage": 364,
+     "main_hand_weapon_maximum_physical_damage": 546,
+     "_base_multiplier": 201700
+    },
+    "34": {
+     "main_hand_weapon_minimum_physical_damage": 381,
+     "main_hand_weapon_maximum_physical_damage": 572,
+     "_base_multiplier": 221900
+    },
+    "35": {
+     "main_hand_weapon_minimum_physical_damage": 399,
+     "main_hand_weapon_maximum_physical_damage": 599,
+     "_base_multiplier": 244100
+    },
+    "36": {
+     "main_hand_weapon_minimum_physical_damage": 418,
+     "main_hand_weapon_maximum_physical_damage": 626,
+     "_base_multiplier": 268500
+    },
+    "37": {
+     "main_hand_weapon_minimum_physical_damage": 436,
+     "main_hand_weapon_maximum_physical_damage": 654,
+     "_base_multiplier": 295300
+    },
+    "38": {
+     "main_hand_weapon_minimum_physical_damage": 455,
+     "main_hand_weapon_maximum_physical_damage": 683,
+     "_base_multiplier": 324800
+    },
+    "39": {
+     "main_hand_weapon_minimum_physical_damage": 475,
+     "main_hand_weapon_maximum_physical_damage": 712,
+     "_base_multiplier": 357300
+    },
+    "40": {
+     "main_hand_weapon_minimum_physical_damage": 495,
+     "main_hand_weapon_maximum_physical_damage": 742,
+     "_base_multiplier": 393100
+    }
+   },
+   "radius": {
+    "1": 20,
+    "2": 20,
+    "3": 20,
+    "4": 20,
+    "5": 20,
+    "6": 20,
+    "7": 20,
+    "8": 20,
+    "9": 20,
+    "10": 20,
+    "11": 20,
+    "12": 20,
+    "13": 20,
+    "14": 20,
+    "15": 20,
+    "16": 20,
+    "17": 20,
+    "18": 20,
+    "19": 20,
+    "20": 20,
+    "21": 20,
+    "22": 20,
+    "23": 20,
+    "24": 20,
+    "25": 20,
+    "26": 20,
+    "27": 20,
+    "28": 20,
+    "29": 20,
+    "30": 20,
+    "31": 20,
+    "32": 20,
+    "33": 20,
+    "34": 20,
+    "35": 20,
+    "36": 20,
+    "37": 20,
+    "38": 20,
+    "39": 20,
+    "40": 20
+   },
+   "projectile": false,
+   "projectile_speed": null,
+   "projectile_range": null,
+   "duration_ms": null,
+   "projectile_collision": null,
+   "weapons": null,
+   "meta_support": null,
+   "csd": "data/statdescriptions/specific_skill_stat_descriptions/triggered_mountains_wake.csd"
   },
   "Queen's Procession": {
    "quality": {
@@ -31230,6 +34460,68 @@
    "weapons": null,
    "meta_support": null
   },
+  "Lightless Stalker": {
+   "quality": {
+    "base_maximum_phantasmal_eye_allowed": 100
+   },
+   "cast_time_ms": 1000,
+   "constant": {
+    "skill_desired_amount_override": 1,
+    "phantasmal_eye_spawn_chance_on_hit_%_against_rare_unique": 20,
+    "phantasmal_eye_spawn_surpassing_chance_on_kill_%_per_monster_power": 75
+   },
+   "levels": {
+    "1": {},
+    "2": {},
+    "3": {},
+    "4": {},
+    "5": {},
+    "6": {},
+    "7": {},
+    "8": {},
+    "9": {},
+    "10": {},
+    "11": {},
+    "12": {},
+    "13": {},
+    "14": {},
+    "15": {},
+    "16": {},
+    "17": {},
+    "18": {},
+    "19": {},
+    "20": {},
+    "21": {},
+    "22": {},
+    "23": {},
+    "24": {},
+    "25": {},
+    "26": {},
+    "27": {},
+    "28": {},
+    "29": {},
+    "30": {},
+    "31": {},
+    "32": {},
+    "33": {},
+    "34": {},
+    "35": {},
+    "36": {},
+    "37": {},
+    "38": {},
+    "39": {},
+    "40": {}
+   },
+   "radius": null,
+   "projectile": false,
+   "projectile_speed": null,
+   "projectile_range": null,
+   "duration_ms": null,
+   "projectile_collision": null,
+   "weapons": null,
+   "meta_support": null,
+   "csd": "data/statdescriptions/specific_skill_stat_descriptions/lightless_stalker.csd"
+  },
   "Feast of Flesh": {
    "quality": {
     "feast_of_flesh_number_of_corpses": 150
@@ -31636,6 +34928,230 @@
    "projectile_collision": null,
    "weapons": null,
    "meta_support": null
+  },
+  "Holyflame Link": {
+   "quality": {
+    "flame_link_minions_take_damage_+%_final": 250
+   },
+   "cast_time_ms": 1000,
+   "constant": {
+    "link_grace_period_ms_override": 5000,
+    "flame_link_added_fire_attack_damage_from_life_%": 2,
+    "_cost": {
+     "ManaPerSecond": 2.9
+    }
+   },
+   "levels": {
+    "1": {
+     "flame_link_minions_take_damage_+%_final": -35,
+     "flame_link_minimum_fire_attack_damage": 8,
+     "flame_link_maximum_fire_attack_damage": 11
+    },
+    "2": {
+     "flame_link_minions_take_damage_+%_final": -36,
+     "flame_link_minimum_fire_attack_damage": 9,
+     "flame_link_maximum_fire_attack_damage": 12
+    },
+    "3": {
+     "flame_link_minions_take_damage_+%_final": -37,
+     "flame_link_minimum_fire_attack_damage": 10,
+     "flame_link_maximum_fire_attack_damage": 14
+    },
+    "4": {
+     "flame_link_minions_take_damage_+%_final": -38,
+     "flame_link_minimum_fire_attack_damage": 12,
+     "flame_link_maximum_fire_attack_damage": 16
+    },
+    "5": {
+     "flame_link_minions_take_damage_+%_final": -39,
+     "flame_link_minimum_fire_attack_damage": 13,
+     "flame_link_maximum_fire_attack_damage": 19
+    },
+    "6": {
+     "flame_link_minions_take_damage_+%_final": -40,
+     "flame_link_minimum_fire_attack_damage": 15,
+     "flame_link_maximum_fire_attack_damage": 21
+    },
+    "7": {
+     "flame_link_minions_take_damage_+%_final": -41,
+     "flame_link_minimum_fire_attack_damage": 17,
+     "flame_link_maximum_fire_attack_damage": 24
+    },
+    "8": {
+     "flame_link_minions_take_damage_+%_final": -42,
+     "flame_link_minimum_fire_attack_damage": 19,
+     "flame_link_maximum_fire_attack_damage": 26
+    },
+    "9": {
+     "flame_link_minions_take_damage_+%_final": -43,
+     "flame_link_minimum_fire_attack_damage": 21,
+     "flame_link_maximum_fire_attack_damage": 29
+    },
+    "10": {
+     "flame_link_minions_take_damage_+%_final": -44,
+     "flame_link_minimum_fire_attack_damage": 23,
+     "flame_link_maximum_fire_attack_damage": 32
+    },
+    "11": {
+     "flame_link_minions_take_damage_+%_final": -45,
+     "flame_link_minimum_fire_attack_damage": 25,
+     "flame_link_maximum_fire_attack_damage": 35
+    },
+    "12": {
+     "flame_link_minions_take_damage_+%_final": -46,
+     "flame_link_minimum_fire_attack_damage": 27,
+     "flame_link_maximum_fire_attack_damage": 38
+    },
+    "13": {
+     "flame_link_minions_take_damage_+%_final": -47,
+     "flame_link_minimum_fire_attack_damage": 30,
+     "flame_link_maximum_fire_attack_damage": 42
+    },
+    "14": {
+     "flame_link_minions_take_damage_+%_final": -48,
+     "flame_link_minimum_fire_attack_damage": 32,
+     "flame_link_maximum_fire_attack_damage": 45
+    },
+    "15": {
+     "flame_link_minions_take_damage_+%_final": -49,
+     "flame_link_minimum_fire_attack_damage": 35,
+     "flame_link_maximum_fire_attack_damage": 49
+    },
+    "16": {
+     "flame_link_minions_take_damage_+%_final": -50,
+     "flame_link_minimum_fire_attack_damage": 37,
+     "flame_link_maximum_fire_attack_damage": 52
+    },
+    "17": {
+     "flame_link_minions_take_damage_+%_final": -51,
+     "flame_link_minimum_fire_attack_damage": 40,
+     "flame_link_maximum_fire_attack_damage": 56
+    },
+    "18": {
+     "flame_link_minions_take_damage_+%_final": -52,
+     "flame_link_minimum_fire_attack_damage": 43,
+     "flame_link_maximum_fire_attack_damage": 60
+    },
+    "19": {
+     "flame_link_minions_take_damage_+%_final": -53,
+     "flame_link_minimum_fire_attack_damage": 46,
+     "flame_link_maximum_fire_attack_damage": 64
+    },
+    "20": {
+     "flame_link_minions_take_damage_+%_final": -54,
+     "flame_link_minimum_fire_attack_damage": 49,
+     "flame_link_maximum_fire_attack_damage": 69
+    },
+    "21": {
+     "flame_link_minions_take_damage_+%_final": -55,
+     "flame_link_minimum_fire_attack_damage": 52,
+     "flame_link_maximum_fire_attack_damage": 73
+    },
+    "22": {
+     "flame_link_minions_take_damage_+%_final": -56,
+     "flame_link_minimum_fire_attack_damage": 56,
+     "flame_link_maximum_fire_attack_damage": 78
+    },
+    "23": {
+     "flame_link_minions_take_damage_+%_final": -57,
+     "flame_link_minimum_fire_attack_damage": 59,
+     "flame_link_maximum_fire_attack_damage": 82
+    },
+    "24": {
+     "flame_link_minions_take_damage_+%_final": -58,
+     "flame_link_minimum_fire_attack_damage": 62,
+     "flame_link_maximum_fire_attack_damage": 87
+    },
+    "25": {
+     "flame_link_minions_take_damage_+%_final": -59,
+     "flame_link_minimum_fire_attack_damage": 66,
+     "flame_link_maximum_fire_attack_damage": 92
+    },
+    "26": {
+     "flame_link_minions_take_damage_+%_final": -60,
+     "flame_link_minimum_fire_attack_damage": 69,
+     "flame_link_maximum_fire_attack_damage": 97
+    },
+    "27": {
+     "flame_link_minions_take_damage_+%_final": -61,
+     "flame_link_minimum_fire_attack_damage": 73,
+     "flame_link_maximum_fire_attack_damage": 102
+    },
+    "28": {
+     "flame_link_minions_take_damage_+%_final": -62,
+     "flame_link_minimum_fire_attack_damage": 77,
+     "flame_link_maximum_fire_attack_damage": 108
+    },
+    "29": {
+     "flame_link_minions_take_damage_+%_final": -63,
+     "flame_link_minimum_fire_attack_damage": 81,
+     "flame_link_maximum_fire_attack_damage": 113
+    },
+    "30": {
+     "flame_link_minions_take_damage_+%_final": -64,
+     "flame_link_minimum_fire_attack_damage": 85,
+     "flame_link_maximum_fire_attack_damage": 119
+    },
+    "31": {
+     "flame_link_minions_take_damage_+%_final": -65,
+     "flame_link_minimum_fire_attack_damage": 89,
+     "flame_link_maximum_fire_attack_damage": 125
+    },
+    "32": {
+     "flame_link_minions_take_damage_+%_final": -66,
+     "flame_link_minimum_fire_attack_damage": 93,
+     "flame_link_maximum_fire_attack_damage": 131
+    },
+    "33": {
+     "flame_link_minions_take_damage_+%_final": -67,
+     "flame_link_minimum_fire_attack_damage": 98,
+     "flame_link_maximum_fire_attack_damage": 137
+    },
+    "34": {
+     "flame_link_minions_take_damage_+%_final": -68,
+     "flame_link_minimum_fire_attack_damage": 102,
+     "flame_link_maximum_fire_attack_damage": 143
+    },
+    "35": {
+     "flame_link_minions_take_damage_+%_final": -69,
+     "flame_link_minimum_fire_attack_damage": 107,
+     "flame_link_maximum_fire_attack_damage": 149
+    },
+    "36": {
+     "flame_link_minions_take_damage_+%_final": -70,
+     "flame_link_minimum_fire_attack_damage": 111,
+     "flame_link_maximum_fire_attack_damage": 156
+    },
+    "37": {
+     "flame_link_minions_take_damage_+%_final": -71,
+     "flame_link_minimum_fire_attack_damage": 116,
+     "flame_link_maximum_fire_attack_damage": 162
+    },
+    "38": {
+     "flame_link_minions_take_damage_+%_final": -72,
+     "flame_link_minimum_fire_attack_damage": 121,
+     "flame_link_maximum_fire_attack_damage": 169
+    },
+    "39": {
+     "flame_link_minions_take_damage_+%_final": -73,
+     "flame_link_minimum_fire_attack_damage": 126,
+     "flame_link_maximum_fire_attack_damage": 176
+    },
+    "40": {
+     "flame_link_minions_take_damage_+%_final": -74,
+     "flame_link_minimum_fire_attack_damage": 131,
+     "flame_link_maximum_fire_attack_damage": 183
+    }
+   },
+   "radius": null,
+   "projectile": false,
+   "projectile_speed": null,
+   "projectile_range": null,
+   "duration_ms": null,
+   "projectile_collision": null,
+   "weapons": null,
+   "meta_support": null,
+   "csd": "data/statdescriptions/specific_skill_stat_descriptions/holyflame_link.csd"
   },
   "Fulmination": {
    "quality": {
@@ -33367,6 +36883,634 @@
    },
    "meta_support": null,
    "csd": "data/statdescriptions/specific_skill_stat_descriptions/icestorm.csd"
+  },
+  "Shred": {
+   "quality": {
+    "attack_speed_+%": 1000
+   },
+   "cast_time_ms": 1000,
+   "constant": {
+    "statset_index_for_third_animation_combo_index": 1,
+    "statset_index_for_fourth_animation_combo_index": 1,
+    "statset_index_for_fifth_animation_combo_index": 1,
+    "statset_index_for_final_animation_combo_index": 2,
+    "base_melee_dash_range": 40,
+    "melee_conditional_step_distance": 10,
+    "frozen_claws_dash_cooldown_ms": 1500,
+    "active_skill_attack_speed_+%_final": 100
+   },
+   "levels": {
+    "1": {
+     "_base_multiplier": 4000
+    },
+    "2": {
+     "_base_multiplier": 4400
+    },
+    "3": {
+     "_base_multiplier": 4800
+    },
+    "4": {
+     "_base_multiplier": 5300
+    },
+    "5": {
+     "_base_multiplier": 5700
+    },
+    "6": {
+     "_base_multiplier": 6100
+    },
+    "7": {
+     "_base_multiplier": 6600
+    },
+    "8": {
+     "_base_multiplier": 6900
+    },
+    "9": {
+     "_base_multiplier": 7300
+    },
+    "10": {
+     "_base_multiplier": 7700
+    },
+    "11": {
+     "_base_multiplier": 8000
+    },
+    "12": {
+     "_base_multiplier": 8400
+    },
+    "13": {
+     "_base_multiplier": 8900
+    },
+    "14": {
+     "_base_multiplier": 9300
+    },
+    "15": {
+     "_base_multiplier": 9800
+    },
+    "16": {
+     "_base_multiplier": 10300
+    },
+    "17": {
+     "_base_multiplier": 10800
+    },
+    "18": {
+     "_base_multiplier": 11300
+    },
+    "19": {
+     "_base_multiplier": 11900
+    },
+    "20": {
+     "_base_multiplier": 12500
+    },
+    "21": {
+     "_base_multiplier": 13100
+    },
+    "22": {
+     "_base_multiplier": 13800
+    },
+    "23": {
+     "_base_multiplier": 14400
+    },
+    "24": {
+     "_base_multiplier": 15200
+    },
+    "25": {
+     "_base_multiplier": 15900
+    },
+    "26": {
+     "_base_multiplier": 16700
+    },
+    "27": {
+     "_base_multiplier": 17600
+    },
+    "28": {
+     "_base_multiplier": 18400
+    },
+    "29": {
+     "_base_multiplier": 19400
+    },
+    "30": {
+     "_base_multiplier": 20300
+    },
+    "31": {
+     "_base_multiplier": 21300
+    },
+    "32": {
+     "_base_multiplier": 22400
+    },
+    "33": {
+     "_base_multiplier": 23500
+    },
+    "34": {
+     "_base_multiplier": 24700
+    },
+    "35": {
+     "_base_multiplier": 25900
+    },
+    "36": {
+     "_base_multiplier": 27200
+    },
+    "37": {
+     "_base_multiplier": 28600
+    },
+    "38": {
+     "_base_multiplier": 30000
+    },
+    "39": {
+     "_base_multiplier": 31500
+    },
+    "40": {
+     "_base_multiplier": 33100
+    }
+   },
+   "radius": null,
+   "projectile": false,
+   "projectile_speed": null,
+   "projectile_range": null,
+   "duration_ms": null,
+   "projectile_collision": null,
+   "weapons": [
+    "Talismans"
+   ],
+   "flags": [
+    "never_freeze"
+   ],
+   "parts": {
+    "WolfShredThirdPlayer": {
+     "constant": {
+      "supplementary_stat_container_attack_speed_+%_final": 35
+     },
+     "levels": {
+      "1": {
+       "_base_multiplier": 3500
+      },
+      "2": {
+       "_base_multiplier": 3800
+      },
+      "3": {
+       "_base_multiplier": 4200
+      },
+      "4": {
+       "_base_multiplier": 4600
+      },
+      "5": {
+       "_base_multiplier": 5000
+      },
+      "6": {
+       "_base_multiplier": 5400
+      },
+      "7": {
+       "_base_multiplier": 5700
+      },
+      "8": {
+       "_base_multiplier": 6100
+      },
+      "9": {
+       "_base_multiplier": 6400
+      },
+      "10": {
+       "_base_multiplier": 6700
+      },
+      "11": {
+       "_base_multiplier": 7000
+      },
+      "12": {
+       "_base_multiplier": 7400
+      },
+      "13": {
+       "_base_multiplier": 7800
+      },
+      "14": {
+       "_base_multiplier": 8100
+      },
+      "15": {
+       "_base_multiplier": 8600
+      },
+      "16": {
+       "_base_multiplier": 9000
+      },
+      "17": {
+       "_base_multiplier": 9400
+      },
+      "18": {
+       "_base_multiplier": 9900
+      },
+      "19": {
+       "_base_multiplier": 10400
+      },
+      "20": {
+       "_base_multiplier": 10900
+      },
+      "21": {
+       "_base_multiplier": 11500
+      },
+      "22": {
+       "_base_multiplier": 12000
+      },
+      "23": {
+       "_base_multiplier": 12600
+      },
+      "24": {
+       "_base_multiplier": 13300
+      },
+      "25": {
+       "_base_multiplier": 13900
+      },
+      "26": {
+       "_base_multiplier": 14600
+      },
+      "27": {
+       "_base_multiplier": 15400
+      },
+      "28": {
+       "_base_multiplier": 16100
+      },
+      "29": {
+       "_base_multiplier": 16900
+      },
+      "30": {
+       "_base_multiplier": 17800
+      },
+      "31": {
+       "_base_multiplier": 18700
+      },
+      "32": {
+       "_base_multiplier": 19600
+      },
+      "33": {
+       "_base_multiplier": 20600
+      },
+      "34": {
+       "_base_multiplier": 21600
+      },
+      "35": {
+       "_base_multiplier": 22700
+      },
+      "36": {
+       "_base_multiplier": 23800
+      },
+      "37": {
+       "_base_multiplier": 25000
+      },
+      "38": {
+       "_base_multiplier": 26300
+      },
+      "39": {
+       "_base_multiplier": 27600
+      },
+      "40": {
+       "_base_multiplier": 29000
+      }
+     },
+     "label": "Fast Strikes",
+     "label_es": "Golpes rápidos",
+     "label_pt": "Golpes Rápidos",
+     "label_fr": "Frappes rapides",
+     "label_de": "Schnelle Schläge",
+     "label_ru": "Быстрые удары",
+     "label_ja": "素早いストライク",
+     "label_ko": "빠른 타격",
+     "label_th": "ฟาดรวดเร็ว",
+     "label_zh": "快速打擊",
+     "label_tr": "Hızlı Darbeler",
+     "types": [
+      "Attack",
+      "Hit",
+      "Melee",
+      "Strike",
+      "Shapeshift",
+      "Wolf",
+      "PerformsFinalStrike"
+     ],
+     "cast_time_ms": 1000,
+     "csd": "data/statdescriptions/specific_skill_stat_descriptions/shred.csd"
+    },
+    "WolfShredFinalPlayer": {
+     "constant": {
+      "melee_range_+": 6,
+      "melee_conditional_step_distance": 16,
+      "supplementary_stat_container_attack_speed_+%_final": -55
+     },
+     "levels": {
+      "1": {
+       "_base_multiplier": 6000
+      },
+      "2": {
+       "_base_multiplier": 6600
+      },
+      "3": {
+       "_base_multiplier": 7300
+      },
+      "4": {
+       "_base_multiplier": 7900
+      },
+      "5": {
+       "_base_multiplier": 8500
+      },
+      "6": {
+       "_base_multiplier": 9200
+      },
+      "7": {
+       "_base_multiplier": 9800
+      },
+      "8": {
+       "_base_multiplier": 10400
+      },
+      "9": {
+       "_base_multiplier": 10900
+      },
+      "10": {
+       "_base_multiplier": 11500
+      },
+      "11": {
+       "_base_multiplier": 12100
+      },
+      "12": {
+       "_base_multiplier": 12700
+      },
+      "13": {
+       "_base_multiplier": 13300
+      },
+      "14": {
+       "_base_multiplier": 14000
+      },
+      "15": {
+       "_base_multiplier": 14700
+      },
+      "16": {
+       "_base_multiplier": 15400
+      },
+      "17": {
+       "_base_multiplier": 16200
+      },
+      "18": {
+       "_base_multiplier": 17000
+      },
+      "19": {
+       "_base_multiplier": 17800
+      },
+      "20": {
+       "_base_multiplier": 18700
+      },
+      "21": {
+       "_base_multiplier": 19600
+      },
+      "22": {
+       "_base_multiplier": 20600
+      },
+      "23": {
+       "_base_multiplier": 21700
+      },
+      "24": {
+       "_base_multiplier": 22700
+      },
+      "25": {
+       "_base_multiplier": 23900
+      },
+      "26": {
+       "_base_multiplier": 25100
+      },
+      "27": {
+       "_base_multiplier": 26300
+      },
+      "28": {
+       "_base_multiplier": 27600
+      },
+      "29": {
+       "_base_multiplier": 29000
+      },
+      "30": {
+       "_base_multiplier": 30500
+      },
+      "31": {
+       "_base_multiplier": 32000
+      },
+      "32": {
+       "_base_multiplier": 33600
+      },
+      "33": {
+       "_base_multiplier": 35300
+      },
+      "34": {
+       "_base_multiplier": 37100
+      },
+      "35": {
+       "_base_multiplier": 38900
+      },
+      "36": {
+       "_base_multiplier": 40800
+      },
+      "37": {
+       "_base_multiplier": 42900
+      },
+      "38": {
+       "_base_multiplier": 45000
+      },
+      "39": {
+       "_base_multiplier": 47300
+      },
+      "40": {
+       "_base_multiplier": 49700
+      }
+     },
+     "label": "Final Strike",
+     "label_es": "Golpe final",
+     "label_pt": "Golpe Final",
+     "label_fr": "Frappe finale",
+     "label_de": "Finaler Schlag",
+     "label_ru": "Завершающий удар",
+     "label_ja": "最終ストライク",
+     "label_ko": "최후 타격",
+     "label_th": "ฟาดสุดท้าย",
+     "label_zh": "最終打擊",
+     "label_tr": "Son Darbe",
+     "types": [
+      "Attack",
+      "Hit",
+      "Melee",
+      "Strike",
+      "Shapeshift",
+      "Wolf",
+      "PerformsFinalStrike"
+     ],
+     "cast_time_ms": 1000,
+     "csd": "data/statdescriptions/specific_skill_stat_descriptions/shred.csd"
+    },
+    "IceFragmentsPlayer": {
+     "constant": {
+      "active_skill_base_area_of_effect_radius": 18,
+      "active_skill_base_physical_damage_%_to_convert_to_cold": 100,
+      "skill_fragment_firing_cone_angle": 100,
+      "base_skill_detonation_time": 2500,
+      "base_number_of_projectiles": 3,
+      "skill_fragment_min_firing_distance": 1,
+      "skill_fragment_max_firing_distance": 40,
+      "active_skill_projectile_speed_+%_final": 60
+     },
+     "levels": {
+      "1": {
+       "_base_multiplier": 4500
+      },
+      "2": {
+       "_base_multiplier": 4900
+      },
+      "3": {
+       "_base_multiplier": 5400
+      },
+      "4": {
+       "_base_multiplier": 5900
+      },
+      "5": {
+       "_base_multiplier": 6400
+      },
+      "6": {
+       "_base_multiplier": 6900
+      },
+      "7": {
+       "_base_multiplier": 7400
+      },
+      "8": {
+       "_base_multiplier": 7800
+      },
+      "9": {
+       "_base_multiplier": 8200
+      },
+      "10": {
+       "_base_multiplier": 8600
+      },
+      "11": {
+       "_base_multiplier": 9000
+      },
+      "12": {
+       "_base_multiplier": 9500
+      },
+      "13": {
+       "_base_multiplier": 10000
+      },
+      "14": {
+       "_base_multiplier": 10500
+      },
+      "15": {
+       "_base_multiplier": 11000
+      },
+      "16": {
+       "_base_multiplier": 11500
+      },
+      "17": {
+       "_base_multiplier": 12100
+      },
+      "18": {
+       "_base_multiplier": 12700
+      },
+      "19": {
+       "_base_multiplier": 13400
+      },
+      "20": {
+       "_base_multiplier": 14000
+      },
+      "21": {
+       "_base_multiplier": 14700
+      },
+      "22": {
+       "_base_multiplier": 15500
+      },
+      "23": {
+       "_base_multiplier": 16200
+      },
+      "24": {
+       "_base_multiplier": 17100
+      },
+      "25": {
+       "_base_multiplier": 17900
+      },
+      "26": {
+       "_base_multiplier": 18800
+      },
+      "27": {
+       "_base_multiplier": 19700
+      },
+      "28": {
+       "_base_multiplier": 20700
+      },
+      "29": {
+       "_base_multiplier": 21800
+      },
+      "30": {
+       "_base_multiplier": 22900
+      },
+      "31": {
+       "_base_multiplier": 24000
+      },
+      "32": {
+       "_base_multiplier": 25200
+      },
+      "33": {
+       "_base_multiplier": 26500
+      },
+      "34": {
+       "_base_multiplier": 27800
+      },
+      "35": {
+       "_base_multiplier": 29200
+      },
+      "36": {
+       "_base_multiplier": 30600
+      },
+      "37": {
+       "_base_multiplier": 32200
+      },
+      "38": {
+       "_base_multiplier": 33800
+      },
+      "39": {
+       "_base_multiplier": 35500
+      },
+      "40": {
+       "_base_multiplier": 37200
+      }
+     },
+     "label": "Ice Fragments",
+     "label_es": "Fragmentos de hielo",
+     "label_pt": "Fragmentos de Gelo",
+     "label_fr": "Fragments de glace",
+     "label_de": "Eisfragmente",
+     "label_ru": "Куски льда",
+     "label_ja": "アイスフラグメント",
+     "label_ko": "얼음 파편",
+     "label_th": "เศษน้ำแข็ง",
+     "label_zh": "寒冰碎片",
+     "label_tr": "Buz Parçaları",
+     "description": "Projectiles which explode to deal [Attack] [Cold] Damage in an area after a short delay.",
+     "description_es": "Proyectiles que explotan para infligir daño de [Cold|hielo] de [Attack|ataques] en un área después de una breve demora.",
+     "description_pt": "Projéteis que explodem para causar dano de [Cold|frio] de [Attack|ataque] em uma área após um breve período.",
+     "description_fr": "Des Projectiles qui explosent pour infliger des Dégâts d'[Attack|Attaque] de [Cold|Froid] dans une zone après un court délai.",
+     "description_de": "Projektile, die nach einer kurzen Verzögerung explodieren und in einem Bereich [Attack|Angriffs]-[Cold|Kälte]schaden verursachen.",
+     "description_ru": "Взрывающиеся снаряды, наносящие урон от [Attack|атак] от [Cold|холода] по области после короткой задержки.",
+     "description_ja": "投射物が爆発し、短い遅延の後に範囲に[Attack|アタック][Cold|冷気]ダメージを与える。",
+     "description_ko": "잠시 후 폭발하여 범위 내에 [Attack|공격] [Cold|냉기] 피해를 주는 투사체입니다.",
+     "description_th": "โพรเจกไทล์ที่จะระเบิดเพื่อสร้างความเสียหาย [Attack|โจมตี] [Cold|น้ำแข็ง] ในพื้นที่หลังจากระยะเวลาสั้นๆ",
+     "description_zh": "發射投射物，在短暫延遲後引爆，於範圍內造成[Attack|攻擊][Cold|冰霜]傷害。",
+     "description_tr": "Kısa bir gecikmenin ardından patlayarak bir alanda [Attack|saldırı] [Cold|soğuk] hasarı veren atışlar.",
+     "types": [
+      "InbuiltTrigger",
+      "Triggered",
+      "Triggerable",
+      "Hit",
+      "Projectile",
+      "ProjectileNoCollision",
+      "DetonatesAfterTime",
+      "Area",
+      "Cold",
+      "AttackInPlace",
+      "Fragment",
+      "IceFragment",
+      "Attack",
+      "RangedAttack"
+     ],
+     "cast_time_ms": 1000,
+     "csd": "data/statdescriptions/specific_skill_stat_descriptions/ice_fragments.csd"
+    }
+   },
+   "meta_support": null,
+   "csd": "data/statdescriptions/specific_skill_stat_descriptions/shred.csd"
   },
   "Bursting Fen Toad": {
    "quality": {
@@ -40440,6 +44584,568 @@
    "weapons": null,
    "meta_support": null
   },
+  "Blazing Vortex": {
+   "quality": {
+    "base_number_of_tornado_shots_allowed": 100
+   },
+   "cast_time_ms": 1000,
+   "constant": {
+    "active_skill_base_area_of_effect_radius": 10,
+    "active_skill_base_secondary_area_of_effect_radius": 40,
+    "movement_speed_+%_final_while_performing_action": -70,
+    "movement_speed_acceleration_+%_per_second_while_performing_action": 160,
+    "movement_speed_while_performing_action_locked_duration_%": 50,
+    "base_number_of_tornado_shots_allowed": 8,
+    "console_cast_on_self_custom_range": 10,
+    "number_of_additional_projectiles": 7,
+    "active_skill_fire_tornado_cooldown_ms": 500,
+    "_cooldown_ms": 8000,
+    "_stored_uses": 1,
+    "active_skill_attack_speed_+%_final": 20,
+    "tornado_shot_number_of_hits_allowed": 3
+   },
+   "levels": {
+    "1": {
+     "_base_multiplier": 5000,
+     "_cost": {
+      "Mana": 13
+     }
+    },
+    "2": {
+     "_base_multiplier": 5500,
+     "_cost": {
+      "Mana": 15
+     }
+    },
+    "3": {
+     "_base_multiplier": 6000,
+     "_cost": {
+      "Mana": 17
+     }
+    },
+    "4": {
+     "_base_multiplier": 6600,
+     "_cost": {
+      "Mana": 19
+     }
+    },
+    "5": {
+     "_base_multiplier": 7100,
+     "_cost": {
+      "Mana": 22
+     }
+    },
+    "6": {
+     "_base_multiplier": 7700,
+     "_cost": {
+      "Mana": 25
+     }
+    },
+    "7": {
+     "_base_multiplier": 8200,
+     "_cost": {
+      "Mana": 28
+     }
+    },
+    "8": {
+     "_base_multiplier": 8700,
+     "_cost": {
+      "Mana": 31
+     }
+    },
+    "9": {
+     "_base_multiplier": 9100,
+     "_cost": {
+      "Mana": 34
+     }
+    },
+    "10": {
+     "_base_multiplier": 9600,
+     "_cost": {
+      "Mana": 37
+     }
+    },
+    "11": {
+     "_base_multiplier": 10100,
+     "_cost": {
+      "Mana": 41
+     }
+    },
+    "12": {
+     "_base_multiplier": 10600,
+     "_cost": {
+      "Mana": 45
+     }
+    },
+    "13": {
+     "_base_multiplier": 11100,
+     "_cost": {
+      "Mana": 50
+     }
+    },
+    "14": {
+     "_base_multiplier": 11600,
+     "_cost": {
+      "Mana": 54
+     }
+    },
+    "15": {
+     "_base_multiplier": 12200,
+     "_cost": {
+      "Mana": 59
+     }
+    },
+    "16": {
+     "_base_multiplier": 12800,
+     "_cost": {
+      "Mana": 64
+     }
+    },
+    "17": {
+     "_base_multiplier": 13500,
+     "_cost": {
+      "Mana": 70
+     }
+    },
+    "18": {
+     "_base_multiplier": 14100,
+     "_cost": {
+      "Mana": 76
+     }
+    },
+    "19": {
+     "_base_multiplier": 14900,
+     "_cost": {
+      "Mana": 82
+     }
+    },
+    "20": {
+     "_base_multiplier": 15600,
+     "_cost": {
+      "Mana": 88
+     }
+    },
+    "21": {
+     "_base_multiplier": 16400,
+     "_cost": {
+      "Mana": 96
+     }
+    },
+    "22": {
+     "_base_multiplier": 17200,
+     "_cost": {
+      "Mana": 103
+     }
+    },
+    "23": {
+     "_base_multiplier": 18100,
+     "_cost": {
+      "Mana": 111
+     }
+    },
+    "24": {
+     "_base_multiplier": 19000,
+     "_cost": {
+      "Mana": 119
+     }
+    },
+    "25": {
+     "_base_multiplier": 19900,
+     "_cost": {
+      "Mana": 128
+     }
+    },
+    "26": {
+     "_base_multiplier": 20900,
+     "_cost": {
+      "Mana": 138
+     }
+    },
+    "27": {
+     "_base_multiplier": 21900,
+     "_cost": {
+      "Mana": 148
+     }
+    },
+    "28": {
+     "_base_multiplier": 23000,
+     "_cost": {
+      "Mana": 158
+     }
+    },
+    "29": {
+     "_base_multiplier": 24200,
+     "_cost": {
+      "Mana": 170
+     }
+    },
+    "30": {
+     "_base_multiplier": 25400,
+     "_cost": {
+      "Mana": 182
+     }
+    },
+    "31": {
+     "_base_multiplier": 26700,
+     "_cost": {
+      "Mana": 194
+     }
+    },
+    "32": {
+     "_base_multiplier": 28000,
+     "_cost": {
+      "Mana": 208
+     }
+    },
+    "33": {
+     "_base_multiplier": 29400,
+     "_cost": {
+      "Mana": 222
+     }
+    },
+    "34": {
+     "_base_multiplier": 30900,
+     "_cost": {
+      "Mana": 237
+     }
+    },
+    "35": {
+     "_base_multiplier": 32400,
+     "_cost": {
+      "Mana": 253
+     }
+    },
+    "36": {
+     "_base_multiplier": 34000,
+     "_cost": {
+      "Mana": 269
+     }
+    },
+    "37": {
+     "_base_multiplier": 35700,
+     "_cost": {
+      "Mana": 287
+     }
+    },
+    "38": {
+     "_base_multiplier": 37500,
+     "_cost": {
+      "Mana": 306
+     }
+    },
+    "39": {
+     "_base_multiplier": 39400,
+     "_cost": {
+      "Mana": 326
+     }
+    },
+    "40": {
+     "_base_multiplier": 41400,
+     "_cost": {
+      "Mana": 346
+     }
+    }
+   },
+   "radius": {
+    "1": 10,
+    "2": 10,
+    "3": 10,
+    "4": 10,
+    "5": 10,
+    "6": 10,
+    "7": 10,
+    "8": 10,
+    "9": 10,
+    "10": 10,
+    "11": 10,
+    "12": 10,
+    "13": 10,
+    "14": 10,
+    "15": 10,
+    "16": 10,
+    "17": 10,
+    "18": 10,
+    "19": 10,
+    "20": 10,
+    "21": 10,
+    "22": 10,
+    "23": 10,
+    "24": 10,
+    "25": 10,
+    "26": 10,
+    "27": 10,
+    "28": 10,
+    "29": 10,
+    "30": 10,
+    "31": 10,
+    "32": 10,
+    "33": 10,
+    "34": 10,
+    "35": 10,
+    "36": 10,
+    "37": 10,
+    "38": 10,
+    "39": 10,
+    "40": 10
+   },
+   "projectile": true,
+   "projectile_speed": 217.3,
+   "projectile_range": null,
+   "duration_ms": null,
+   "projectile_collision": 1,
+   "weapons": [
+    "Bows"
+   ],
+   "parts": {
+    "BlazingVortexNovaPlayer": {
+     "constant": {
+      "tornado_shot_projectile_range": 60,
+      "base_skill_effect_duration": 15000
+     },
+     "levels": {
+      "1": {
+       "tornado_shot_projectile_damage_+%_final": -20,
+       "base_number_of_projectiles": 3,
+       "base_fire_damage_to_deal_per_minute": 259
+      },
+      "2": {
+       "tornado_shot_projectile_damage_+%_final": -20,
+       "base_number_of_projectiles": 3,
+       "base_fire_damage_to_deal_per_minute": 377
+      },
+      "3": {
+       "tornado_shot_projectile_damage_+%_final": -20,
+       "base_number_of_projectiles": 3,
+       "base_fire_damage_to_deal_per_minute": 545
+      },
+      "4": {
+       "tornado_shot_projectile_damage_+%_final": -20,
+       "base_number_of_projectiles": 4,
+       "base_fire_damage_to_deal_per_minute": 738
+      },
+      "5": {
+       "tornado_shot_projectile_damage_+%_final": -20,
+       "base_number_of_projectiles": 4,
+       "base_fire_damage_to_deal_per_minute": 958
+      },
+      "6": {
+       "tornado_shot_projectile_damage_+%_final": -20,
+       "base_number_of_projectiles": 4,
+       "base_fire_damage_to_deal_per_minute": 1210
+      },
+      "7": {
+       "tornado_shot_projectile_damage_+%_final": -20,
+       "base_number_of_projectiles": 4,
+       "base_fire_damage_to_deal_per_minute": 1497
+      },
+      "8": {
+       "tornado_shot_projectile_damage_+%_final": -20,
+       "base_number_of_projectiles": 5,
+       "base_fire_damage_to_deal_per_minute": 1826
+      },
+      "9": {
+       "tornado_shot_projectile_damage_+%_final": -20,
+       "base_number_of_projectiles": 5,
+       "base_fire_damage_to_deal_per_minute": 2202
+      },
+      "10": {
+       "tornado_shot_projectile_damage_+%_final": -20,
+       "base_number_of_projectiles": 5,
+       "base_fire_damage_to_deal_per_minute": 2631
+      },
+      "11": {
+       "tornado_shot_projectile_damage_+%_final": -20,
+       "base_number_of_projectiles": 5,
+       "base_fire_damage_to_deal_per_minute": 3123
+      },
+      "12": {
+       "tornado_shot_projectile_damage_+%_final": -20,
+       "base_number_of_projectiles": 5,
+       "base_fire_damage_to_deal_per_minute": 3685
+      },
+      "13": {
+       "tornado_shot_projectile_damage_+%_final": -20,
+       "base_number_of_projectiles": 6,
+       "base_fire_damage_to_deal_per_minute": 4330
+      },
+      "14": {
+       "tornado_shot_projectile_damage_+%_final": -19,
+       "base_number_of_projectiles": 6,
+       "base_fire_damage_to_deal_per_minute": 5070
+      },
+      "15": {
+       "tornado_shot_projectile_damage_+%_final": -18,
+       "base_number_of_projectiles": 6,
+       "base_fire_damage_to_deal_per_minute": 5919
+      },
+      "16": {
+       "tornado_shot_projectile_damage_+%_final": -17,
+       "base_number_of_projectiles": 6,
+       "base_fire_damage_to_deal_per_minute": 6895
+      },
+      "17": {
+       "tornado_shot_projectile_damage_+%_final": -16,
+       "base_number_of_projectiles": 6,
+       "base_fire_damage_to_deal_per_minute": 8018
+      },
+      "18": {
+       "tornado_shot_projectile_damage_+%_final": -15,
+       "base_number_of_projectiles": 6,
+       "base_fire_damage_to_deal_per_minute": 9311
+      },
+      "19": {
+       "tornado_shot_projectile_damage_+%_final": -14,
+       "base_number_of_projectiles": 7,
+       "base_fire_damage_to_deal_per_minute": 10801
+      },
+      "20": {
+       "tornado_shot_projectile_damage_+%_final": -13,
+       "base_number_of_projectiles": 7,
+       "base_fire_damage_to_deal_per_minute": 12522
+      },
+      "21": {
+       "tornado_shot_projectile_damage_+%_final": -12,
+       "base_number_of_projectiles": 7,
+       "base_fire_damage_to_deal_per_minute": 14510
+      },
+      "22": {
+       "tornado_shot_projectile_damage_+%_final": -12,
+       "base_number_of_projectiles": 7,
+       "base_fire_damage_to_deal_per_minute": 16810
+      },
+      "23": {
+       "tornado_shot_projectile_damage_+%_final": -11,
+       "base_number_of_projectiles": 7,
+       "base_fire_damage_to_deal_per_minute": 19474
+      },
+      "24": {
+       "tornado_shot_projectile_damage_+%_final": -11,
+       "base_number_of_projectiles": 7,
+       "base_fire_damage_to_deal_per_minute": 22564
+      },
+      "25": {
+       "tornado_shot_projectile_damage_+%_final": -10,
+       "base_number_of_projectiles": 7,
+       "base_fire_damage_to_deal_per_minute": 26153
+      },
+      "26": {
+       "tornado_shot_projectile_damage_+%_final": -10,
+       "base_number_of_projectiles": 8,
+       "base_fire_damage_to_deal_per_minute": 30328
+      },
+      "27": {
+       "tornado_shot_projectile_damage_+%_final": -9,
+       "base_number_of_projectiles": 8,
+       "base_fire_damage_to_deal_per_minute": 35189
+      },
+      "28": {
+       "tornado_shot_projectile_damage_+%_final": -9,
+       "base_number_of_projectiles": 8,
+       "base_fire_damage_to_deal_per_minute": 40858
+      },
+      "29": {
+       "tornado_shot_projectile_damage_+%_final": -8,
+       "base_number_of_projectiles": 8,
+       "base_fire_damage_to_deal_per_minute": 47479
+      },
+      "30": {
+       "tornado_shot_projectile_damage_+%_final": -8,
+       "base_number_of_projectiles": 8,
+       "base_fire_damage_to_deal_per_minute": 55223
+      },
+      "31": {
+       "tornado_shot_projectile_damage_+%_final": -7,
+       "base_number_of_projectiles": 8,
+       "base_fire_damage_to_deal_per_minute": 64293
+      },
+      "32": {
+       "tornado_shot_projectile_damage_+%_final": -7,
+       "base_number_of_projectiles": 8,
+       "base_fire_damage_to_deal_per_minute": 74932
+      },
+      "33": {
+       "tornado_shot_projectile_damage_+%_final": -6,
+       "base_number_of_projectiles": 8,
+       "base_fire_damage_to_deal_per_minute": 87431
+      },
+      "34": {
+       "tornado_shot_projectile_damage_+%_final": -6,
+       "base_number_of_projectiles": 8,
+       "base_fire_damage_to_deal_per_minute": 102136
+      },
+      "35": {
+       "tornado_shot_projectile_damage_+%_final": -5,
+       "base_number_of_projectiles": 9,
+       "base_fire_damage_to_deal_per_minute": 119466
+      },
+      "36": {
+       "tornado_shot_projectile_damage_+%_final": -5,
+       "base_number_of_projectiles": 9,
+       "base_fire_damage_to_deal_per_minute": 139919
+      },
+      "37": {
+       "tornado_shot_projectile_damage_+%_final": -4,
+       "base_number_of_projectiles": 9,
+       "base_fire_damage_to_deal_per_minute": 164098
+      },
+      "38": {
+       "tornado_shot_projectile_damage_+%_final": -4,
+       "base_number_of_projectiles": 9,
+       "base_fire_damage_to_deal_per_minute": 192728
+      },
+      "39": {
+       "tornado_shot_projectile_damage_+%_final": -3,
+       "base_number_of_projectiles": 9,
+       "base_fire_damage_to_deal_per_minute": 226682
+      },
+      "40": {
+       "tornado_shot_projectile_damage_+%_final": -3,
+       "base_number_of_projectiles": 10,
+       "base_fire_damage_to_deal_per_minute": 267018
+      }
+     },
+     "label": "Tornado",
+     "label_es": "Tornado",
+     "label_pt": "Tornado",
+     "label_fr": "Tornade",
+     "label_de": "Tornado",
+     "label_ru": "Торнадо",
+     "label_ja": "トルネード",
+     "label_ko": "회오리",
+     "label_th": "พายุสลาตัน",
+     "label_zh": "龍捲風",
+     "label_tr": "Hortum",
+     "types": [
+      "Attack",
+      "Hit",
+      "RangedAttack",
+      "MirageArcherCanUse",
+      "Area",
+      "ProjectileSpeed",
+      "ProjectileNumber",
+      "Totemable",
+      "Triggerable",
+      "Rain",
+      "Barrageable",
+      "Physical",
+      "DamageOverTime",
+      "Duration",
+      "Limit",
+      "UsableWhileMoving",
+      "ProjectileNoCollision",
+      "CannotChain",
+      "Bow",
+      "ObjectDurability",
+      "Wind",
+      "Cooldown"
+     ],
+     "cast_time_ms": 1000,
+     "csd": "data/statdescriptions/specific_skill_stat_descriptions/blazing_vortex/statset_1.csd"
+    }
+   },
+   "meta_support": null,
+   "csd": "data/statdescriptions/specific_skill_stat_descriptions/blazing_vortex/statset_0.csd"
+  },
   "Font of Rage": {
    "cast_time_ms": 0,
    "constant": {
@@ -46247,6 +50953,151 @@
    ],
    "meta_support": null,
    "csd": "data/statdescriptions/specific_skill_stat_descriptions/time_freeze.csd"
+  },
+  "Dancing Mirages": {
+   "quality": {
+    "base_cooldown_speed_+%": 500
+   },
+   "cast_time_ms": 100,
+   "constant": {
+    "skill_desired_amount_override": 1,
+    "temporal_rift_snapshot_interval": 250,
+    "temporal_rift_maximum_snapshots": 16,
+    "skill_specific_stat_description_mode": 1,
+    "gain_x_tailwind_stacks_on_skill_use": 10,
+    "_stored_uses": 1
+   },
+   "levels": {
+    "1": {
+     "_cooldown_ms": 7000
+    },
+    "2": {
+     "_cooldown_ms": 6900
+    },
+    "3": {
+     "_cooldown_ms": 6800
+    },
+    "4": {
+     "_cooldown_ms": 6700
+    },
+    "5": {
+     "_cooldown_ms": 6600
+    },
+    "6": {
+     "_cooldown_ms": 6500
+    },
+    "7": {
+     "_cooldown_ms": 6400
+    },
+    "8": {
+     "_cooldown_ms": 6300
+    },
+    "9": {
+     "_cooldown_ms": 6200
+    },
+    "10": {
+     "_cooldown_ms": 6100
+    },
+    "11": {
+     "_cooldown_ms": 6000
+    },
+    "12": {
+     "_cooldown_ms": 5900
+    },
+    "13": {
+     "_cooldown_ms": 5800
+    },
+    "14": {
+     "_cooldown_ms": 5700
+    },
+    "15": {
+     "_cooldown_ms": 5600
+    },
+    "16": {
+     "_cooldown_ms": 5500
+    },
+    "17": {
+     "_cooldown_ms": 5400
+    },
+    "18": {
+     "_cooldown_ms": 5300
+    },
+    "19": {
+     "_cooldown_ms": 5200
+    },
+    "20": {
+     "_cooldown_ms": 5100
+    },
+    "21": {
+     "_cooldown_ms": 5000
+    },
+    "22": {
+     "_cooldown_ms": 4900
+    },
+    "23": {
+     "_cooldown_ms": 4800
+    },
+    "24": {
+     "_cooldown_ms": 4700
+    },
+    "25": {
+     "_cooldown_ms": 4600
+    },
+    "26": {
+     "_cooldown_ms": 4500
+    },
+    "27": {
+     "_cooldown_ms": 4400
+    },
+    "28": {
+     "_cooldown_ms": 4300
+    },
+    "29": {
+     "_cooldown_ms": 4200
+    },
+    "30": {
+     "_cooldown_ms": 4100
+    },
+    "31": {
+     "_cooldown_ms": 4050
+    },
+    "32": {
+     "_cooldown_ms": 4000
+    },
+    "33": {
+     "_cooldown_ms": 3950
+    },
+    "34": {
+     "_cooldown_ms": 3900
+    },
+    "35": {
+     "_cooldown_ms": 3850
+    },
+    "36": {
+     "_cooldown_ms": 3800
+    },
+    "37": {
+     "_cooldown_ms": 3750
+    },
+    "38": {
+     "_cooldown_ms": 3700
+    },
+    "39": {
+     "_cooldown_ms": 3650
+    },
+    "40": {
+     "_cooldown_ms": 3600
+    }
+   },
+   "radius": null,
+   "projectile": false,
+   "projectile_speed": null,
+   "projectile_range": null,
+   "duration_ms": null,
+   "projectile_collision": null,
+   "weapons": null,
+   "meta_support": null,
+   "csd": "data/statdescriptions/specific_skill_stat_descriptions/dancing_mirages.csd"
   },
   "Temporal Rift": {
    "quality": {
@@ -59963,6 +64814,450 @@
    "weapons": null,
    "meta_support": null
   },
+  "Rend": {
+   "quality": {
+    "wyvern_devour_base_all_damage_%_to_gain_as_lightning": 500
+   },
+   "cast_time_ms": 1000,
+   "constant": {
+    "base_melee_dash_range": 20,
+    "melee_conditional_step_distance": 10,
+    "wyvern_devour_base_all_damage_%_to_gain_as_lightning": 50,
+    "base_skill_effect_duration": 10000,
+    "active_skill_attack_speed_+%_final": -10
+   },
+   "levels": {
+    "1": {
+     "_base_multiplier": 11000
+    },
+    "2": {
+     "_base_multiplier": 12100
+    },
+    "3": {
+     "_base_multiplier": 13300
+    },
+    "4": {
+     "_base_multiplier": 14500
+    },
+    "5": {
+     "_base_multiplier": 15700
+    },
+    "6": {
+     "_base_multiplier": 16800
+    },
+    "7": {
+     "_base_multiplier": 18000
+    },
+    "8": {
+     "_base_multiplier": 19100
+    },
+    "9": {
+     "_base_multiplier": 20100
+    },
+    "10": {
+     "_base_multiplier": 21100
+    },
+    "11": {
+     "_base_multiplier": 22100
+    },
+    "12": {
+     "_base_multiplier": 23200
+    },
+    "13": {
+     "_base_multiplier": 24400
+    },
+    "14": {
+     "_base_multiplier": 25600
+    },
+    "15": {
+     "_base_multiplier": 26900
+    },
+    "16": {
+     "_base_multiplier": 28200
+    },
+    "17": {
+     "_base_multiplier": 29600
+    },
+    "18": {
+     "_base_multiplier": 31100
+    },
+    "19": {
+     "_base_multiplier": 32700
+    },
+    "20": {
+     "_base_multiplier": 34300
+    },
+    "21": {
+     "_base_multiplier": 36000
+    },
+    "22": {
+     "_base_multiplier": 37800
+    },
+    "23": {
+     "_base_multiplier": 39700
+    },
+    "24": {
+     "_base_multiplier": 41700
+    },
+    "25": {
+     "_base_multiplier": 43800
+    },
+    "26": {
+     "_base_multiplier": 46000
+    },
+    "27": {
+     "_base_multiplier": 48300
+    },
+    "28": {
+     "_base_multiplier": 50700
+    },
+    "29": {
+     "_base_multiplier": 53200
+    },
+    "30": {
+     "_base_multiplier": 55900
+    },
+    "31": {
+     "_base_multiplier": 58700
+    },
+    "32": {
+     "_base_multiplier": 61600
+    },
+    "33": {
+     "_base_multiplier": 64700
+    },
+    "34": {
+     "_base_multiplier": 67900
+    },
+    "35": {
+     "_base_multiplier": 71300
+    },
+    "36": {
+     "_base_multiplier": 74900
+    },
+    "37": {
+     "_base_multiplier": 78600
+    },
+    "38": {
+     "_base_multiplier": 82600
+    },
+    "39": {
+     "_base_multiplier": 86700
+    },
+    "40": {
+     "_base_multiplier": 91000
+    }
+   },
+   "radius": null,
+   "projectile": false,
+   "projectile_speed": null,
+   "projectile_range": null,
+   "duration_ms": 10000,
+   "projectile_collision": null,
+   "weapons": [
+    "Talismans"
+   ],
+   "parts": {
+    "WyvernRendEmpoweredPlayer": {
+     "constant": {
+      "supplementary_stat_container_attack_speed_+%_final": -20,
+      "skill_specific_stat_description_mode": 1
+     },
+     "levels": {
+      "1": {
+       "_base_multiplier": 13000
+      },
+      "2": {
+       "_base_multiplier": 14300
+      },
+      "3": {
+       "_base_multiplier": 15700
+      },
+      "4": {
+       "_base_multiplier": 17100
+      },
+      "5": {
+       "_base_multiplier": 18500
+      },
+      "6": {
+       "_base_multiplier": 19900
+      },
+      "7": {
+       "_base_multiplier": 21300
+      },
+      "8": {
+       "_base_multiplier": 22600
+      },
+      "9": {
+       "_base_multiplier": 23700
+      },
+      "10": {
+       "_base_multiplier": 24900
+      },
+      "11": {
+       "_base_multiplier": 26100
+      },
+      "12": {
+       "_base_multiplier": 27400
+      },
+      "13": {
+       "_base_multiplier": 28800
+      },
+      "14": {
+       "_base_multiplier": 30300
+      },
+      "15": {
+       "_base_multiplier": 31800
+      },
+      "16": {
+       "_base_multiplier": 33400
+      },
+      "17": {
+       "_base_multiplier": 35000
+      },
+      "18": {
+       "_base_multiplier": 36800
+      },
+      "19": {
+       "_base_multiplier": 38600
+      },
+      "20": {
+       "_base_multiplier": 40500
+      },
+      "21": {
+       "_base_multiplier": 42600
+      },
+      "22": {
+       "_base_multiplier": 44700
+      },
+      "23": {
+       "_base_multiplier": 46900
+      },
+      "24": {
+       "_base_multiplier": 49300
+      },
+      "25": {
+       "_base_multiplier": 51700
+      },
+      "26": {
+       "_base_multiplier": 54300
+      },
+      "27": {
+       "_base_multiplier": 57100
+      },
+      "28": {
+       "_base_multiplier": 59900
+      },
+      "29": {
+       "_base_multiplier": 62900
+      },
+      "30": {
+       "_base_multiplier": 66000
+      },
+      "31": {
+       "_base_multiplier": 69300
+      },
+      "32": {
+       "_base_multiplier": 72800
+      },
+      "33": {
+       "_base_multiplier": 76500
+      },
+      "34": {
+       "_base_multiplier": 80300
+      },
+      "35": {
+       "_base_multiplier": 84300
+      },
+      "36": {
+       "_base_multiplier": 88500
+      },
+      "37": {
+       "_base_multiplier": 92900
+      },
+      "38": {
+       "_base_multiplier": 97600
+      },
+      "39": {
+       "_base_multiplier": 102500
+      },
+      "40": {
+       "_base_multiplier": 107600
+      }
+     },
+     "label": "Lightning-Charged",
+     "label_es": "Cargado con rayo",
+     "label_pt": "Carregado de Eletricidade",
+     "label_fr": "Imprégné de foudre",
+     "label_de": "Blitzgeladen",
+     "label_ru": "Зарядка молнией",
+     "label_ja": "ライトニングチャージ",
+     "label_ko": "번개 충전",
+     "label_th": "ชาร์จสายฟ้า",
+     "label_zh": "電流充能",
+     "label_tr": "Yıldırım Yüklü",
+     "types": [
+      "Attack",
+      "Hit",
+      "Strike",
+      "Melee",
+      "Area",
+      "Shapeshift",
+      "Wyvern",
+      "ConsumesCharges",
+      "Duration"
+     ],
+     "cast_time_ms": 1000,
+     "csd": "data/statdescriptions/specific_skill_stat_descriptions/rend.csd"
+    }
+   },
+   "meta_support": null,
+   "csd": "data/statdescriptions/specific_skill_stat_descriptions/rend.csd"
+  },
+  "Maul": {
+   "quality": {
+    "gain_x_rage_on_attack_hit": 100
+   },
+   "cast_time_ms": 1000,
+   "constant": {
+    "melee_conditional_step_distance": 5,
+    "moving_melee_conditional_step_distance": 15,
+    "gain_x_rage_on_attack_hit": 5,
+    "use_time_+_ms_if_shapeshift_required": 300
+   },
+   "levels": {
+    "1": {
+     "_base_multiplier": 8000
+    },
+    "2": {
+     "_base_multiplier": 8800
+    },
+    "3": {
+     "_base_multiplier": 9700
+    },
+    "4": {
+     "_base_multiplier": 10600
+    },
+    "5": {
+     "_base_multiplier": 11500
+    },
+    "6": {
+     "_base_multiplier": 12400
+    },
+    "7": {
+     "_base_multiplier": 13300
+    },
+    "8": {
+     "_base_multiplier": 14200
+    },
+    "9": {
+     "_base_multiplier": 15000
+    },
+    "10": {
+     "_base_multiplier": 15800
+    },
+    "11": {
+     "_base_multiplier": 16700
+    },
+    "12": {
+     "_base_multiplier": 17700
+    },
+    "13": {
+     "_base_multiplier": 18800
+    },
+    "14": {
+     "_base_multiplier": 19900
+    },
+    "15": {
+     "_base_multiplier": 21200
+    },
+    "16": {
+     "_base_multiplier": 22500
+    },
+    "17": {
+     "_base_multiplier": 23900
+    },
+    "18": {
+     "_base_multiplier": 25500
+    },
+    "19": {
+     "_base_multiplier": 27200
+    },
+    "20": {
+     "_base_multiplier": 29000
+    },
+    "21": {
+     "_base_multiplier": 30900
+    },
+    "22": {
+     "_base_multiplier": 33000
+    },
+    "23": {
+     "_base_multiplier": 35200
+    },
+    "24": {
+     "_base_multiplier": 37500
+    },
+    "25": {
+     "_base_multiplier": 40000
+    },
+    "26": {
+     "_base_multiplier": 42700
+    },
+    "27": {
+     "_base_multiplier": 45500
+    },
+    "28": {
+     "_base_multiplier": 48500
+    },
+    "29": {
+     "_base_multiplier": 51800
+    },
+    "30": {
+     "_base_multiplier": 55200
+    },
+    "31": {
+     "_base_multiplier": 58900
+    },
+    "32": {
+     "_base_multiplier": 62800
+    },
+    "33": {
+     "_base_multiplier": 67000
+    },
+    "34": {
+     "_base_multiplier": 71500
+    },
+    "35": {
+     "_base_multiplier": 76200
+    },
+    "36": {
+     "_base_multiplier": 81300
+    },
+    "37": {
+     "_base_multiplier": 86700
+    },
+    "38": {
+     "_base_multiplier": 92500
+    },
+    "39": {
+     "_base_multiplier": 98700
+    },
+    "40": {
+     "_base_multiplier": 105200
+    }
+   },
+   "radius": null,
+   "projectile": false,
+   "projectile_speed": null,
+   "projectile_range": null,
+   "duration_ms": null,
+   "projectile_collision": null,
+   "weapons": [
+    "Talismans"
+   ],
+   "meta_support": null
+  },
   "Cackling Companions": {
    "quality": {
     "active_skill_minion_life_+%_final": 1000
@@ -66690,6 +71985,73 @@
    "projectile_collision": null,
    "weapons": null,
    "meta_support": null
+  },
+  "Raise Husk": {
+   "quality": {
+    "base_number_of_husks_allowed": 100
+   },
+   "cast_time_ms": 600,
+   "constant": {
+    "display_minion_monster_type": 1,
+    "zombie_decay_rate_increase_+%_final": 50,
+    "base_number_of_husks_allowed": 10,
+    "zombie_base_decay_rate_permyriad": 600,
+    "movement_speed_+%_final_while_performing_action": -70,
+    "movement_speed_acceleration_+%_per_second_while_performing_action": 160,
+    "movement_speed_while_performing_action_locked_duration_%": 50,
+    "base_skill_effect_duration": 20000
+   },
+   "levels": {
+    "1": {},
+    "2": {},
+    "3": {},
+    "4": {},
+    "5": {},
+    "6": {},
+    "7": {},
+    "8": {},
+    "9": {},
+    "10": {},
+    "11": {},
+    "12": {},
+    "13": {},
+    "14": {},
+    "15": {},
+    "16": {},
+    "17": {},
+    "18": {},
+    "19": {},
+    "20": {},
+    "21": {},
+    "22": {},
+    "23": {},
+    "24": {},
+    "25": {},
+    "26": {},
+    "27": {},
+    "28": {},
+    "29": {},
+    "30": {},
+    "31": {},
+    "32": {},
+    "33": {},
+    "34": {},
+    "35": {},
+    "36": {},
+    "37": {},
+    "38": {},
+    "39": {},
+    "40": {}
+   },
+   "radius": null,
+   "projectile": false,
+   "projectile_speed": null,
+   "projectile_range": null,
+   "duration_ms": 20000,
+   "projectile_collision": null,
+   "weapons": null,
+   "meta_support": null,
+   "csd": "data/statdescriptions/specific_skill_stat_descriptions/raise_husk.csd"
   },
   "Ballistics": {
    "cast_time_ms": 0,

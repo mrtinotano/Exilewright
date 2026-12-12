@@ -17603,6 +17603,27 @@
  },
  {
   "stats": [
+   "cast_when_hit_%"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|99"
+    ],
+    "t": "มีโอกาสทริกเกอร์ เวทนี้ {0}% เมื่อคุณถูกปะทะ",
+    "h": []
+   },
+   {
+    "c": [
+     "100|#"
+    ],
+    "t": "ทริกเกอร์ เวทนี้ เมื่อคุณถูกปะทะ",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
    "active_skill_attack_speed_+%_final"
   ],
   "rows": [
@@ -20970,6 +20991,27 @@
      "divide_by_ten_1dp_if_required",
      "1"
     ]
+   }
+  ]
+ },
+ {
+  "stats": [
+   "cover_in_ash_on_hit_%"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|99"
+    ],
+    "t": "มีโอกาสสร้างสถานะ [CoverInAsh|อาบขี้เถ้า] ต่อศัตรู {0}% เมื่อปะทะ",
+    "h": []
+   },
+   {
+    "c": [
+     "100|#"
+    ],
+    "t": "สร้างสถานะ [CoverInAsh|อาบขี้เถ้า] ต่อศัตรูเมื่อปะทะ",
+    "h": []
    }
   ]
  },
@@ -81670,6 +81712,20 @@
  },
  {
   "stats": [
+   "gain_x_tailwind_stacks_on_skill_use"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "ได้รับสถานะ [Tailwind|ลมหนุน] {0} ระดับ เมื่อใช้สกิล",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
    "gem_requirements_can_be_satisfied_by_highest_attribute"
   ],
   "rows": [
@@ -126128,6 +126184,231 @@
     "c": [
      "10"
     ],
+    "t": "จุดกระทบ มีรัศมี {0} เมตร",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "จุดกระทบ มีรัศมี {0} เมตร",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Blazing Vortex"
+  ]
+ },
+ {
+  "stats": [
+   "base_number_of_projectiles",
+   "skill_can_fire_arrows"
+  ],
+  "rows": [
+   {
+    "c": [
+     "2|#",
+     "#"
+    ],
+    "t": "วังวนเพลิง ปล่อย[Projectile|โพรเจกไทล์] {0} ลูกที่จำลองจากโพรเจกไทล์ที่ยิงเข้าไป",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Blazing Vortex"
+  ]
+ },
+ {
+  "stats": [
+   "base_number_of_tornado_shots_allowed"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#",
+     "gem_quality"
+    ],
+    "t": "[Limit|จำนวนจำกัด] ของวังวนเพลิง +{0} ลูก",
+    "h": []
+   },
+   {
+    "c": [
+     "1"
+    ],
+    "t": "วังวนเพลิง มี[Limit|จำนวนจำกัด] {0} ลูก",
+    "h": []
+   },
+   {
+    "c": [
+     "2|#"
+    ],
+    "t": "วังวนเพลิง มี[Limit|จำนวนจำกัด] {0} ลูก",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Blazing Vortex"
+  ]
+ },
+ {
+  "stats": [
+   "base_skill_effect_duration"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1000"
+    ],
+    "t": "วังวนเพลิง มีระยะเวลาสูงสุด {0} วินาที",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "วังวนเพลิง มีระยะเวลาสูงสุด {0} วินาที",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Blazing Vortex"
+  ]
+ },
+ {
+  "stats": [
+   "tornado_shot_number_of_hits_allowed"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1"
+    ],
+    "t": "วังวนเพลิง จะหายไป หลังจากที่ถูก[Hit|ปะทะ]ครั้งเดียว",
+    "h": []
+   },
+   {
+    "c": [
+     "2|#"
+    ],
+    "t": "วังวนเพลิง จะหายไป หลังจากที่ถูก[Hit|ปะทะ] {0} ครั้ง",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Blazing Vortex"
+  ]
+ },
+ {
+  "stats": [
+   "tornado_shot_projectile_damage_+%_final",
+   "quality_display_tornado_shot_is_gem"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#",
+     "#",
+     "table_only"
+    ],
+    "t": "ผลลบต่อความเสียหาย ของ[Projectile|โพรเจกไทล์]จำลอง@{0}%",
+    "h": [
+     "negate",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "1|#",
+     "#",
+     "table_only"
+    ],
+    "t": "โบนัสความเสียหาย ของ[Projectile|โพรเจกไทล์]จำลอง@{0}%",
+    "h": []
+   },
+   {
+    "c": [
+     "1|#",
+     "0"
+    ],
+    "t": "[Projectile|โพรเจกไทล์]จำลอง สร้างความเสียหาย เพิ่มขึ้น อีก {0:+d}%",
+    "h": []
+   },
+   {
+    "c": [
+     "1|#",
+     "#"
+    ],
+    "t": "[Projectile|โพรเจกไทล์]จำลอง สร้างความเสียหาย เพิ่มขึ้น อีก {0}%",
+    "h": []
+   },
+   {
+    "c": [
+     "#|-1",
+     "#"
+    ],
+    "t": "[Projectile|โพรเจกไทล์]จำลอง สร้างความเสียหาย ลดลง อีก {0}%",
+    "h": [
+     "negate",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Blazing Vortex"
+  ]
+ },
+ {
+  "stats": [
+   "tornado_shot_projectile_range"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#",
+     "table_only"
+    ],
+    "t": "ระยะเดินทางสูงสุด ของ[Projectile|โพรเจกไทล์]จำลอง@{0} ม.",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "[Projectile|โพรเจกไทล์]จำลอง มีระยะเดินทางสูงสุด {0} เมตร",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Blazing Vortex"
+  ]
+ },
+ {
+  "stats": [
+   "active_skill_base_area_of_effect_radius"
+  ],
+  "rows": [
+   {
+    "c": [
+     "10"
+    ],
     "t": "ระเบิด มีรัศมี {0} เมตร",
     "h": [
      "divide_by_ten_1dp_if_required",
@@ -126518,6 +126799,60 @@
   ],
   "skill": [
    "Blood Hunt"
+  ]
+ },
+ {
+  "stats": [
+   "blood_sacrament_duration_ms_+_per_100_life_sacrificed"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "สัตยาบันโลหิต มีระยะเวลา เพิ่มขึ้น {0} ต่อ พลังชีวิตที่สละไป 100",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Blood Sacrifice"
+  ]
+ },
+ {
+  "stats": [
+   "blood_sacrament_enemies_in_presence_gain_%_of_your_maximum_life_as_corrupted_blood_per_second"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "ศัตรูใน[Presence|ระยะปรากฏกาย]ของคุณ ติด[CorruptedBlood|โลหิตมลทิน] เท่ากับ {0}% ของ พลังชีวิตสูงสุดของคุณ ต่อวินาที",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Blood Sacrifice"
+  ]
+ },
+ {
+  "stats": [
+   "blood_sacrament_life_%_to_sacrifice"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "สละพลังชีวิต {0}%",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Blood Sacrifice"
   ]
  },
  {
@@ -128448,6 +128783,140 @@
   ],
   "skill": [
    "Charged Staff"
+  ]
+ },
+ {
+  "stats": [
+   "base_breach_hand_mine_limit"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "เรียก มือบรีช ได้สูงสุด {0} มือ\\nม็อดที่ส่งผลต่อ จำนวน[Curse|คำสาป]เพิ่มเติม จะส่งผลต่อ จำนวนสูงสุดของมือบรีช เช่นกัน",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Chayula's Grasp"
+  ]
+ },
+ {
+  "stats": [
+   "breach_hand_mine_arming_delay_ms"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "มือ ติดตั้งใน {0} วินาทีให้หลัง",
+    "h": [
+     "milliseconds_to_seconds_1dp",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Chayula's Grasp"
+  ]
+ },
+ {
+  "stats": [
+   "breach_hand_mine_trigger_radius"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "มือ ทำงานเมื่อศัตรูเคลื่อนเข้ามาในระยะ {0} เมตร",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Chayula's Grasp"
+  ]
+ },
+ {
+  "stats": [
+   "active_skill_base_area_of_effect_radius"
+  ],
+  "rows": [
+   {
+    "c": [
+     "10"
+    ],
+    "t": "ระเบิด มีรัศมี {0} เมตร",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "ระเบิด มีรัศมี {0} เมตร",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Chayula's Grasp"
+  ]
+ },
+ {
+  "stats": [
+   "active_skill_gain_%_of_damage_as_extra_chaos_per_curse_on_target"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "นำความเสียหาย {0}% ไป[Gain|เสริม]เป็น [Chaos|เคออส] ต่อจำนวน[Curse|คำสาป]ที่ส่งผลต่อเป้าหมาย",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Chayula's Grasp"
+  ]
+ },
+ {
+  "stats": [
+   "base_skill_effect_duration"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1000"
+    ],
+    "t": "มือ มีระยะเวลา {0} วินาที",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "มือ มีระยะเวลา {0} วินาที",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Chayula's Grasp"
   ]
  },
  {
@@ -131421,6 +131890,26 @@
  },
  {
   "stats": [
+   "active_skill_base_area_of_effect_radius"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "สร้างสถานะ [Blind|ตาบอด] ต่อมอนสเตอร์ในรัศมี {0} เมตร",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Curtain Call"
+  ]
+ },
+ {
+  "stats": [
    "cyclone_empower_duration_ms"
   ],
   "rows": [
@@ -131753,6 +132242,87 @@
   ],
   "skill": [
    "Cyclone"
+  ]
+ },
+ {
+  "stats": [
+   "temporal_rift_maximum_snapshots"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#",
+     "table_only"
+    ],
+    "t": "จำนวนภาพตามติดสูงสุด@{0} ร่าง",
+    "h": []
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "เรียก ภาพตามติด ได้สูงสุด {0} ร่าง",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Dancing Mirages"
+  ]
+ },
+ {
+  "stats": [
+   "temporal_rift_snapshot_interval"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#",
+     "table_only"
+    ],
+    "t": "ช่วงเวลาระหว่างการสร้างภาพตามติด@{0} วิ",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "สร้าง ภาพตามติด ทุก {0} วินาที",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Dancing Mirages"
+  ]
+ },
+ {
+  "stats": [
+   "gain_x_tailwind_stacks_on_skill_use"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#",
+     "table_only"
+    ],
+    "t": "สถานะ [Tailwind|ลมหนุน] ที่ได้รับ เมื่อใช้งาน@{0}",
+    "h": []
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "ได้รับสถานะ [Tailwind|ลมหนุน] {0} ระดับ เมื่อใช้สกิล",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Dancing Mirages"
   ]
  },
  {
@@ -142370,6 +142940,62 @@
  },
  {
   "stats": [
+   "flame_link_added_fire_attack_damage_from_life_%"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "เป้าหมายที่ถูก[Link|ประสาน] [Gain|เสริม]ความเสียหาย [Fire|ไฟ] เท่ากับ {0}% ของ พลังชีวิตสูงสุดของคุณ ให้กับการ[Attack|โจมตี]",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Holyflame Link"
+  ]
+ },
+ {
+  "stats": [
+   "flame_link_minimum_fire_attack_damage",
+   "flame_link_maximum_fire_attack_damage"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#",
+     "#"
+    ],
+    "t": "เป้าหมายที่ถูก[Link|ประสาน] เสริมความเสียหาย [Fire|ไฟ] {0} ถึง {1} ให้กับการ[Attack|โจมตี]",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Holyflame Link"
+  ]
+ },
+ {
+  "stats": [
+   "flame_link_minions_take_damage_+%_final"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "[Minion|มิเนียน]ที่ถูก[Link|ประสาน] ได้รับความเสียหาย ลดลง อีก {0}%",
+    "h": [
+     "negate",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Holyflame Link"
+  ]
+ },
+ {
+  "stats": [
    "honourbound_blade_consumes_X_valour_per_attack"
   ],
   "rows": [
@@ -142461,6 +143087,7 @@
   "skill": [
    "Fragments Of The Past",
    "Fragments Of The Past",
+   "Shred",
    "Shard of Winter",
    "Freezing Trap",
    "Ice-Tipped Arrows",
@@ -143586,6 +144213,112 @@
  },
  {
   "stats": [
+   "gain_1_sacrificial_flame_on_skill_use",
+   "take_x_fire_damage_per_sacrificial_flame_stack_on_skill_use"
+  ],
+  "rows": [
+   {
+    "c": [
+     "!0",
+     "!0"
+    ],
+    "t": "เมื่อคุณใช้สกิลนี้ ได้รับสถานะ [SacrificialFlame|เพลิงสังเวย] 1 ระดับ แล้วรับความเสียหาย [Fire|ไฟ] {1} ต่อจำนวนสถานะ [SacrificialFlame|เพลิงสังเวย]",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Infernal Step"
+  ]
+ },
+ {
+  "stats": [
+   "damage_+%_final_per_sacrificial_flame_stack"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "เพิ่มความเสียหาย อีก {0}% ต่อจำนวนสถานะ [SacrificialFlame|เพลิงสังเวย]",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Infernal Step"
+  ]
+ },
+ {
+  "stats": [
+   "passions_rebuke_base_flicker_count",
+   "passions_rebuke_extra_flickers_per_sacrificial_flame_stack"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1",
+     "1"
+    ],
+    "t": "เทเลพอร์ตและ[Strike|ฟาด] {0} ครั้ง\\nและเพิ่มเติม 1 ครั้งต่อจำนวนสถานะ [SacrificialFlame|เพลิงสังเวย]",
+    "h": []
+   },
+   {
+    "c": [
+     "2|#",
+     "1"
+    ],
+    "t": "เทเลพอร์ตและ[Strike|ฟาด] {0} ครั้ง\\nและเพิ่มเติม 1 ครั้งต่อจำนวนสถานะ [SacrificialFlame|เพลิงสังเวย]",
+    "h": []
+   },
+   {
+    "c": [
+     "1",
+     "2|#"
+    ],
+    "t": "เทเลพอร์ตและ[Strike|ฟาด] {0} ครั้ง\\nและเพิ่มเติม {1} ครั้งต่อจำนวนสถานะ [SacrificialFlame|เพลิงสังเวย]",
+    "h": []
+   },
+   {
+    "c": [
+     "2|#",
+     "2|#"
+    ],
+    "t": "เทเลพอร์ตและ[Strike|ฟาด] {0} ครั้ง\\nและเพิ่มเติม {1} ครั้งต่อจำนวนสถานะ [SacrificialFlame|เพลิงสังเวย]",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Infernal Step"
+  ]
+ },
+ {
+  "stats": [
+   "flicker_strike_repeat_attack_speed_+%_final"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "การ[Strike|ฟาด]เพิ่มเติม มีความเร็วในการ[Attack|โจมตี] เพิ่มขึ้น อีก {0}%",
+    "h": []
+   },
+   {
+    "c": [
+     "#|-1"
+    ],
+    "t": "การ[Strike|ฟาด]เพิ่มเติม มีความเร็วในการ[Attack|โจมตี] ลดลง อีก {0}%",
+    "h": [
+     "negate",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Infernal Step"
+  ]
+ },
+ {
+  "stats": [
    "active_skill_base_area_of_effect_radius"
   ],
   "rows": [
@@ -144356,6 +145089,64 @@
   ],
   "skill": [
    "Life Remnants"
+  ]
+ },
+ {
+  "stats": [
+   "phantasmal_eye_spawn_surpassing_chance_on_kill_%_per_monster_power"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "การ[Hit|ปะทะ]ของตัวย่องตามสิ้นแสง ทำให้เป้าหมายติดสถานะ การจับจ้องของผู้เฝ้ามอง 6 วินาที\\nมีโอกาส[Trigger|ทริกเกอร์] [Minion|มิเนียน]ดวงตาชั่วช้า 1 ดวง {0}% ต่อ[Power|พลัง]ของศัตรู เมื่อคุณหรือ[Minion|มิเนียน]สังหารศัตรูที่ติดสถานะ การจับจ้องของผู้เฝ้ามอง โดย[Surpassing|ไม่จำกัดโอกาสสูงสุด]",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Lightless Stalker"
+  ]
+ },
+ {
+  "stats": [
+   "phantasmal_eye_spawn_chance_on_hit_%_against_rare_unique"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "มีโอกาส[Trigger|ทริกเกอร์] ดวงตาชั่วช้า 1 ดวง {0}% เมื่อคุณหรือ[Minion|มิเนียน][Hit|ปะทะ] ศัตรู[Rarity|แรร์หรือยูนิค] ที่ติดสถานะ การจับจ้องของผู้เฝ้ามอง",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Lightless Stalker"
+  ]
+ },
+ {
+  "stats": [
+   "base_maximum_phantasmal_eye_allowed"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1"
+    ],
+    "t": "ลูกตาชั่วร้าย มี[Limit|จำนวนจำกัด] {0} ดวง",
+    "h": []
+   },
+   {
+    "c": [
+     "2|#"
+    ],
+    "t": "ลูกตาชั่วร้าย มี[Limit|จำนวนจำกัด] {0} ดวง",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Lightless Stalker"
   ]
  },
  {
@@ -147468,6 +148259,289 @@
     "c": [
      "10"
     ],
+    "t": "ลมกระโชก มีรัศมี {0} เมตร",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "ลมกระโชก มีรัศมี {0} เมตร",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Perfect Squall"
+  ]
+ },
+ {
+  "stats": [
+   "base_skill_effect_duration"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1000"
+    ],
+    "t": "ลมกระโชก มีระยะเวลา {0} วินาที",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "ลมกระโชก มีระยะเวลา {0} วินาที",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Perfect Squall"
+  ]
+ },
+ {
+  "stats": [
+   "twister_gain_%_elemental_damage_of_corresponding_type"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#",
+     "table_only"
+    ],
+    "t": "ความเสียหายที่[Gain|เสริม] ของลมกระโชกธาตุ@{0}%",
+    "h": []
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "ลมกระโชกธาตุ นำความเสียหาย {0}% ไป[Gain|เสริม]เป็น [ElementalDamage|ชนิด]ที่เกี่ยวข้อง",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Perfect Squall"
+  ]
+ },
+ {
+  "stats": [
+   "twister_hit_interval_ms"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#",
+     "table_only"
+    ],
+    "t": "ช่วงเวลาระหว่าง การ[Hit|ปะทะ]เป้าหมายซ้ำ@{0} วิ",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "1000"
+    ],
+    "t": "ลมกระโชก[Hit|ปะทะ]แต่ละเป้าหมาย\\nได้สูงสุด 1 ครั้งทุก {0} วินาที",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "ลมกระโชก[Hit|ปะทะ]แต่ละเป้าหมาย\\nได้สูงสุด 1 ครั้งทุก {0} วินาที",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Perfect Squall"
+  ]
+ },
+ {
+  "stats": [
+   "active_skill_base_area_of_effect_radius"
+  ],
+  "rows": [
+   {
+    "c": [
+     "10"
+    ],
+    "t": "ลมกระโชก มีรัศมี {0} เมตร",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "ลมกระโชก มีรัศมี {0} เมตร",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Perfect Squall"
+  ]
+ },
+ {
+  "stats": [
+   "base_number_of_projectiles",
+   "skill_can_fire_arrows",
+   "quality_display_base_number_of_projectiles_is_gem"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#",
+     "#",
+     "#",
+     "gem_quality"
+    ],
+    "t": "ยิงลมกระโชก {0:+d} ลูก",
+    "h": []
+   },
+   {
+    "c": [
+     "2|#",
+     "#",
+     "#"
+    ],
+    "t": "ยิงลมกระโชก {0} ลูก",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Perfect Squall"
+  ]
+ },
+ {
+  "stats": [
+   "base_skill_effect_duration"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1000"
+    ],
+    "t": "ลมกระโชก มีระยะเวลา {0} วินาที",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "ลมกระโชก มีระยะเวลา {0} วินาที",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Perfect Squall"
+  ]
+ },
+ {
+  "stats": [
+   "twister_gain_%_elemental_damage_of_corresponding_type"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#",
+     "table_only"
+    ],
+    "t": "ความเสียหายที่[Gain|เสริม] ของลมกระโชกธาตุ@{0}%",
+    "h": []
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "ลมกระโชกธาตุ นำความเสียหาย {0}% ไป[Gain|เสริม]เป็น [ElementalDamage|ชนิด]ที่เกี่ยวข้อง",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Perfect Squall"
+  ]
+ },
+ {
+  "stats": [
+   "twister_hit_interval_ms"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#",
+     "table_only"
+    ],
+    "t": "ช่วงเวลาระหว่าง การ[Hit|ปะทะ]เป้าหมายซ้ำ@{0} วิ",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "1000"
+    ],
+    "t": "ลมกระโชก ที่ยิงออกมาพร้อมกัน\\n[Hit|ปะทะ]เป้าหมายเดียวกันได้สูงสุด 1 ครั้งทุก 1 วินาที",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "ลมกระโชก ที่ยิงออกมาพร้อมกัน\\n[Hit|ปะทะ]เป้าหมายเดียวกันได้สูงสุด 1 ครั้งทุก {0} วินาที",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Perfect Squall"
+  ]
+ },
+ {
+  "stats": [
+   "active_skill_base_area_of_effect_radius"
+  ],
+  "rows": [
+   {
+    "c": [
+     "10"
+    ],
     "t": "การเจาะทะลวง มีความยาว {0} เมตร",
     "h": [
      "divide_by_ten_1dp_if_required",
@@ -149468,6 +150542,73 @@
     "c": [
      "1000"
     ],
+    "t": "ซาก มีระยะเวลา {0} วินาที",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "ซาก มีระยะเวลา {0} วินาที",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Raise Husk"
+  ]
+ },
+ {
+  "stats": [
+   "zombie_base_decay_rate_permyriad"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "ซาก สูญเสียพลังชีวิต {0}% ต่อวินาที",
+    "h": [
+     "divide_by_one_hundred_0dp",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Raise Husk"
+  ]
+ },
+ {
+  "stats": [
+   "zombie_decay_rate_increase_+%_final"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "ซาก สูญเสียพลังชีวิต เพิ่มขึ้น อีก {0}% ต่อวินาที",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Raise Husk"
+  ]
+ },
+ {
+  "stats": [
+   "base_skill_effect_duration"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1000"
+    ],
     "t": "ซอมบี้ มีระยะเวลา {0} วินาที",
     "h": [
      "milliseconds_to_seconds_2dp_if_required",
@@ -150152,6 +151293,78 @@
   "skill": [
    "Remnants of Kalguur",
    "Remnants of Kalguur"
+  ]
+ },
+ {
+  "stats": [
+   "base_skill_effect_duration"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1000"
+    ],
+    "t": "[Buff|บัฟ] มีระยะเวลา {0} วินาที",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "[Buff|บัฟ] มีระยะเวลา {0} วินาที",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Rend"
+  ]
+ },
+ {
+  "stats": [
+   "skill_specific_stat_description_mode"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "เพิ่มพื้นที่ส่งผล อีก 150%",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Rend"
+  ]
+ },
+ {
+  "stats": [
+   "wyvern_devour_base_all_damage_%_to_gain_as_lightning"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#",
+     "table_only"
+    ],
+    "t": "ความเสียหาย ที่[Gain|เสริม]เป็น [Lightning|สายฟ้า]@{0}%",
+    "h": []
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "[Buff|บัฟ]มอบม็อด: นำความเสียหาย {0}% ไป[Gain|เสริม]เป็น [Lightning|สายฟ้า]",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Rend"
   ]
  },
  {
@@ -156769,6 +157982,107 @@
  },
  {
   "stats": [
+   "skill_grants_%_chance_to_summon_ancestral_raging_spirit_on_hit_with_ancestrally_boosted_fire_spell"
+  ],
+  "rows": [
+   {
+    "c": [
+     "100"
+    ],
+    "t": "อัญเชิญวิญญาณนามาฮู 1 ตน เมื่อคุณ[Hit|ปะทะ]ด้วย [Spell|เวท][Fire|ไฟ]ที่[AncestralBoost|รับพลังจากบรรพชน]",
+    "h": []
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "มีโอกาสอัญเชิญวิญญาณนามาฮู 1 ตน {0}% เมื่อคุณ[Hit|ปะทะ]ด้วย [Spell|เวท][Fire|ไฟ]ที่[AncestralBoost|รับพลังจากบรรพชน]",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Spirit of Ngamahu"
+  ]
+ },
+ {
+  "stats": [
+   "base_skill_effect_duration"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1000"
+    ],
+    "t": "วิญญาณ มีระยะเวลา {0} วินาที",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "วิญญาณ มีระยะเวลา {0} วินาที",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Spirit of Ngamahu"
+  ]
+ },
+ {
+  "stats": [
+   "skill_specific_stat_description_mode"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "จำนวนสูงสุดของ วิญญาณนามาฮู เท่ากับจำนวนสูงสุดของ [ElementalInfusion|ชุบพลังธาตุ]ของคุณ",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Spirit of Ngamahu"
+  ]
+ },
+ {
+  "stats": [
+   "active_skill_base_area_of_effect_radius"
+  ],
+  "rows": [
+   {
+    "c": [
+     "10"
+    ],
+    "t": "ทรงกรวย มีความยาว {0} เมตร",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "ทรงกรวย มีความยาว {0} เมตร",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Spirit of Ngamahu"
+  ]
+ },
+ {
+  "stats": [
    "water_djinn_mana_wave_mana_regeneration_rate_+%"
   ],
   "rows": [
@@ -157010,6 +158324,110 @@
  },
  {
   "stats": [
+   "active_skill_base_area_of_effect_radius"
+  ],
+  "rows": [
+   {
+    "c": [
+     "10"
+    ],
+    "t": "ร่างทรายจำลอง ถูกสร้างในระยะ {0} เมตร",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "ร่างทรายจำลอง ถูกสร้างในระยะ {0} เมตร",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Suspend in Time"
+  ]
+ },
+ {
+  "stats": [
+   "base_skill_effect_duration"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1000"
+    ],
+    "t": "ร่างทรายจำลอง มีระยะเวลา {0} วินาที",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "ร่างทรายจำลอง มีระยะเวลา {0} วินาที",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Suspend in Time"
+  ]
+ },
+ {
+  "stats": [
+   "sands_of_time_maximum_active_mimics"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1"
+    ],
+    "t": "ร่างทรายจำลอง มี[Limit|จำนวนจำกัด] {0} ร่าง",
+    "h": []
+   },
+   {
+    "c": [
+     "2|#"
+    ],
+    "t": "ร่างทรายจำลอง มี[Limit|จำนวนจำกัด] {0} ร่าง",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Suspend in Time"
+  ]
+ },
+ {
+  "stats": [
+   "skill_used_by_sand_mimic_spell_damage_+%_final"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#|-1"
+    ],
+    "t": "[Spell|เวท]ของร่างทรายจำลอง สร้างความเสียหาย ลดลง อีก {0}%",
+    "h": [
+     "negate",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Suspend in Time"
+  ]
+ },
+ {
+  "stats": [
    "base_skill_effect_duration",
    "quality_display_base_skill_effect_duration_is_gem"
   ],
@@ -157061,6 +158479,215 @@
   ],
   "skill": [
    "Tame Beast"
+  ]
+ },
+ {
+  "stats": [
+   "active_skill_base_area_of_effect_radius"
+  ],
+  "rows": [
+   {
+    "c": [
+     "10"
+    ],
+    "t": "ระเบิดยุบตัว มีรัศมี {0} เมตร",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "ระเบิดยุบตัว มีรัศมี {0} เมตร",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Tasalio's Charge"
+  ]
+ },
+ {
+  "stats": [
+   "active_skill_base_area_of_effect_radius"
+  ],
+  "rows": [
+   {
+    "c": [
+     "10"
+    ],
+    "t": "ระเบิด มีรัศมี {0} เมตร",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "ระเบิด มีรัศมี {0} เมตร",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Tasalio's Charge"
+  ]
+ },
+ {
+  "stats": [
+   "skill_base_drench_on_hit_duration_ms"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "สร้างสถานะ [Drenched|เปียกปอน] {0} วินาที ต่อเป้าหมาย เมื่อ[Hit|ปะทะ]",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Tasalio's Charge"
+  ]
+ },
+ {
+  "stats": [
+   "skill_riptide_explosion_damage_+%_final_per_target_monster_power"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "ระเบิด สร้างความเสียหาย เพิ่มขึ้น อีก {0}% ต่อจำนวน[Power|พลัง]ของเป้าหมาย",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Tasalio's Charge"
+  ]
+ },
+ {
+  "stats": [
+   "active_skill_base_area_of_effect_radius"
+  ],
+  "rows": [
+   {
+    "c": [
+     "10",
+     "gem_quality"
+    ],
+    "t": "ความกว้างของการพุ่งตัว {0:+d} เมตร",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#",
+     "gem_quality"
+    ],
+    "t": "ความกว้างของการพุ่งตัว {0:+d} เมตร",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "10"
+    ],
+    "t": "การพุ่งตัว มีความกว้าง {0} เมตร",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "การพุ่งตัว มีความกว้าง {0} เมตร",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Tear Through Reality"
+  ]
+ },
+ {
+  "stats": [
+   "active_skill_base_area_of_effect_radius"
+  ],
+  "rows": [
+   {
+    "c": [
+     "10"
+    ],
+    "t": "รอยแยกในมิติ มีความกว้าง {0} เมตร",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "รอยแยกในมิติ มีความกว้าง {0} เมตร",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Tear Through Reality"
+  ]
+ },
+ {
+  "stats": [
+   "base_skill_effect_duration"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1000"
+    ],
+    "t": "รอยแยกในมิติ มีระยะเวลา {0} วินาที",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "รอยแยกในมิติ มีระยะเวลา {0} วินาที",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Tear Through Reality"
   ]
  },
  {
@@ -160059,6 +161686,90 @@
    }
   ],
   "skill": [
+   "Bloodmoon Crystals"
+  ]
+ },
+ {
+  "stats": [
+   "active_skill_global_maximum_fragments_limit"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1"
+    ],
+    "t": "สร้าง[Fragment|เศษ]ผลึกจันทร์สีเลือด ได้สูงสุด {0} ชิ้น",
+    "h": []
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "สร้าง[Fragment|เศษ]ผลึกจันทร์สีเลือด ได้สูงสุด {0} ชิ้น",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Bloodmoon Crystals"
+  ]
+ },
+ {
+  "stats": [
+   "triggered_blood_moon_crystals_physical_damage_equal_to_x_permilliage_of_remaining_bleed_damage"
+  ],
+  "rows": [
+   {
+    "c": [
+     "100"
+    ],
+    "t": "สร้างความเสียหาย [Physical|กายภาพ] ที่ไม่สามารถเพิ่มผลได้ เท่ากับ ความเสียหายเต็มระยะเวลาที่เหลือของสถานะ [Bleeding|เลือดไหล] ที่สูงที่สุดบนตัวเป้าหมาย",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "สร้างความเสียหาย [Physical|กายภาพ] ที่ไม่สามารถเพิ่มผลได้ เท่ากับ {0}% ของ ความเสียหายเต็มระยะเวลาที่เหลือของสถานะ [Bleeding|เลือดไหล] ที่สูงที่สุดบนตัวเป้าหมาย",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Bloodmoon Crystals"
+  ]
+ },
+ {
+  "stats": [
+   "active_skill_base_area_of_effect_radius"
+  ],
+  "rows": [
+   {
+    "c": [
+     "10"
+    ],
+    "t": "ระเบิด มีรัศมี {0} เมตร",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "ระเบิด มีรัศมี {0} เมตร",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
    "Doedre's Undoing"
   ]
  },
@@ -160167,6 +161878,36 @@
   ],
   "skill": [
    "Molten Shower"
+  ]
+ },
+ {
+  "stats": [
+   "active_skill_base_area_of_effect_radius"
+  ],
+  "rows": [
+   {
+    "c": [
+     "10"
+    ],
+    "t": "จุดกระทบ มีรัศมี {0} เมตร",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "จุดกระทบ มีรัศมี {0} เมตร",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Mountain's Wake"
   ]
  },
  {

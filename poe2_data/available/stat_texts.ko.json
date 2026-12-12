@@ -17605,6 +17605,27 @@
  },
  {
   "stats": [
+   "cast_when_hit_%"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|99"
+    ],
+    "t": "피격 시 {0}%의 확률로 이 주문 발동",
+    "h": []
+   },
+   {
+    "c": [
+     "100|#"
+    ],
+    "t": "피격 시 이 주문 발동",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
    "active_skill_attack_speed_+%_final"
   ],
   "rows": [
@@ -20969,6 +20990,27 @@
      "divide_by_ten_1dp_if_required",
      "1"
     ]
+   }
+  ]
+ },
+ {
+  "stats": [
+   "cover_in_ash_on_hit_%"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|99"
+    ],
+    "t": "명중 시 {0}%의 확률로 적을 재로 덮음",
+    "h": []
+   },
+   {
+    "c": [
+     "100|#"
+    ],
+    "t": "명중 시 적을 재로 덮음",
+    "h": []
    }
   ]
  },
@@ -81665,6 +81707,20 @@
  },
  {
   "stats": [
+   "gain_x_tailwind_stacks_on_skill_use"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "스킬 사용 시 [Tailwind|순풍] {0}중첩 [Gain|획득]",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
    "gem_requirements_can_be_satisfied_by_highest_attribute"
   ],
   "rows": [
@@ -126118,6 +126174,232 @@
     "c": [
      "10"
     ],
+    "t": "충격 반경 {0}미터",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "충격 반경 {0}미터",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Blazing Vortex"
+  ]
+ },
+ {
+  "stats": [
+   "base_number_of_projectiles",
+   "skill_can_fire_arrows"
+  ],
+  "rows": [
+   {
+    "c": [
+     "2|#",
+     "#"
+    ],
+    "t": "소용돌이가 소용돌이 안으로 발사된 [Projectile|투사체]를 {0}개 복사하여 방출",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Blazing Vortex"
+  ]
+ },
+ {
+  "stats": [
+   "base_number_of_tornado_shots_allowed"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#",
+     "gem_quality"
+    ],
+    "t": "소용돌이 [Limit|제한] +{0}",
+    "h": []
+   },
+   {
+    "c": [
+     "1"
+    ],
+    "t": "소용돌이 {0}개로 [Limit|제한]",
+    "h": []
+   },
+   {
+    "c": [
+     "2|#"
+    ],
+    "t": "소용돌이 {0}개로 [Limit|제한]",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Blazing Vortex"
+  ]
+ },
+ {
+  "stats": [
+   "base_skill_effect_duration"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1000"
+    ],
+    "t": "최대 소용돌이 지속시간 {0}초",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "최대 소용돌이 지속시간 {0}초",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Blazing Vortex"
+  ]
+ },
+ {
+  "stats": [
+   "tornado_shot_number_of_hits_allowed"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1"
+    ],
+    "t": "소용돌이가 1번 [Hit|명중]당한 후 사라짐",
+    "h": []
+   },
+   {
+    "c": [
+     "2|#"
+    ],
+    "t": "소용돌이가 {0}번 [Hit|명중]당한 후 사라짐",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Blazing Vortex"
+  ]
+ },
+ {
+  "stats": [
+   "tornado_shot_projectile_damage_+%_final",
+   "quality_display_tornado_shot_is_gem"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#",
+     "#",
+     "table_only"
+    ],
+    "t": "복사된 [Projectile|투사체] 피해 페널티@{0}%",
+    "h": [
+     "negate",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "1|#",
+     "#"
+    ],
+    "t": "복사된 [Projectile|투사체]가 주는 피해 {0}% 증폭",
+    "h": []
+   },
+   {
+    "c": [
+     "#|-1",
+     "#"
+    ],
+    "t": "복사된 [Projectile|투사체]가 주는 피해 {0}% 감폭",
+    "h": [
+     "negate",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "1|#",
+     "#"
+    ],
+    "t": "복사된 [Projectile|투사체]가 주는 피해 {0}% 증폭",
+    "h": []
+   },
+   {
+    "c": [
+     "#|-1",
+     "#"
+    ],
+    "t": "복사된 [Projectile|투사체]가 주는 피해 {0}% 감폭",
+    "h": [
+     "negate",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Blazing Vortex"
+  ]
+ },
+ {
+  "stats": [
+   "tornado_shot_projectile_range"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "복사된 [Projectile|투사체]의 최대 이동 거리 {0}미터",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "복사된 [Projectile|투사체]의 최대 이동 거리 {0}미터",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Blazing Vortex"
+  ]
+ },
+ {
+  "stats": [
+   "active_skill_base_area_of_effect_radius"
+  ],
+  "rows": [
+   {
+    "c": [
+     "10"
+    ],
     "t": "폭발 반경 {0}미터",
     "h": [
      "divide_by_ten_1dp_if_required",
@@ -126508,6 +126790,60 @@
   ],
   "skill": [
    "Blood Hunt"
+  ]
+ },
+ {
+  "stats": [
+   "blood_sacrament_duration_ms_+_per_100_life_sacrificed"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "희생한 생명력 100당 피 성체의 지속시간 {0}초 증가",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Blood Sacrifice"
+  ]
+ },
+ {
+  "stats": [
+   "blood_sacrament_enemies_in_presence_gain_%_of_your_maximum_life_as_corrupted_blood_per_second"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "플레이어에게 [Presence|접근]해 있는 적들이 1초마다 플레이어의 생명력 최대치의 {0}%와 동일한 [CorruptedBlood|타락한 피] 획득",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Blood Sacrifice"
+  ]
+ },
+ {
+  "stats": [
+   "blood_sacrament_life_%_to_sacrifice"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "최대 생명력의 {0}% 희생",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Blood Sacrifice"
   ]
  },
  {
@@ -128448,6 +128784,140 @@
   ],
   "skill": [
    "Charged Staff"
+  ]
+ },
+ {
+  "stats": [
+   "base_breach_hand_mine_limit"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "균열 손 최대 {0}개 \\n추가 [Curse|저주] 수에 적용되는 속성이 균열 손의 최대 개수에도 적용",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Chayula's Grasp"
+  ]
+ },
+ {
+  "stats": [
+   "breach_hand_mine_arming_delay_ms"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "{0}초 후 손 무장",
+    "h": [
+     "milliseconds_to_seconds_1dp",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Chayula's Grasp"
+  ]
+ },
+ {
+  "stats": [
+   "breach_hand_mine_trigger_radius"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "적들이 {0}미터 내로 들어오면 손이 활성화됨",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Chayula's Grasp"
+  ]
+ },
+ {
+  "stats": [
+   "active_skill_base_area_of_effect_radius"
+  ],
+  "rows": [
+   {
+    "c": [
+     "10"
+    ],
+    "t": "폭발 반경 {0}미터",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "폭발 반경 {0}미터",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Chayula's Grasp"
+  ]
+ },
+ {
+  "stats": [
+   "active_skill_gain_%_of_damage_as_extra_chaos_per_curse_on_target"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "대상들에게 걸린 [Curse|저주] 하나당 피해의 {0}%를 추가 [Chaos|카오스] 피해로 [Gain|획득]",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Chayula's Grasp"
+  ]
+ },
+ {
+  "stats": [
+   "base_skill_effect_duration"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1000"
+    ],
+    "t": "손 지속시간 {0}초",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "손 지속시간 {0}초",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Chayula's Grasp"
   ]
  },
  {
@@ -131420,6 +131890,26 @@
  },
  {
   "stats": [
+   "active_skill_base_area_of_effect_radius"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "{0}미터 반경 내의 몬스터에게 [Blind|실명] 유발",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Curtain Call"
+  ]
+ },
+ {
+  "stats": [
    "cyclone_empower_duration_ms"
   ],
   "rows": [
@@ -131751,6 +132241,87 @@
   ],
   "skill": [
    "Cyclone"
+  ]
+ },
+ {
+  "stats": [
+   "temporal_rift_maximum_snapshots"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#",
+     "table_only"
+    ],
+    "t": "최대 잔상@{0}",
+    "h": []
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "최대 잔상 {0}개",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Dancing Mirages"
+  ]
+ },
+ {
+  "stats": [
+   "temporal_rift_snapshot_interval"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#",
+     "table_only"
+    ],
+    "t": "잔상 생성 간격@{0}초",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "{0}초마다 잔상 생성",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Dancing Mirages"
+  ]
+ },
+ {
+  "stats": [
+   "gain_x_tailwind_stacks_on_skill_use"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#",
+     "table_only"
+    ],
+    "t": "사용 시 획득하는 [Tailwind|순풍] 중첩@{0}",
+    "h": []
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "스킬 사용 시 [Tailwind|순풍] {0}중첩 [Gain|획득]",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Dancing Mirages"
   ]
  },
  {
@@ -142349,6 +142920,62 @@
  },
  {
   "stats": [
+   "flame_link_added_fire_attack_damage_from_life_%"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "[Link|연결]된 대상이 [Attack|공격] 시 플레이어의 생명력 최대치의 {0}%와 동일한 추가 [Fire|화염] 피해 [Gain|획득]",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Holyflame Link"
+  ]
+ },
+ {
+  "stats": [
+   "flame_link_minimum_fire_attack_damage",
+   "flame_link_maximum_fire_attack_damage"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#",
+     "#"
+    ],
+    "t": "[Link|연결]된 대상이 [Attack|공격] 시 {0}~{1}의 추가 [Fire|화염] 피해 [Gain|획득]",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Holyflame Link"
+  ]
+ },
+ {
+  "stats": [
+   "flame_link_minions_take_damage_+%_final"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "[Link|연결]된 [Minion|소환수]가 받는 피해 {0}% 감폭",
+    "h": [
+     "negate",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Holyflame Link"
+  ]
+ },
+ {
+  "stats": [
    "honourbound_blade_consumes_X_valour_per_attack"
   ],
   "rows": [
@@ -142440,6 +143067,7 @@
   "skill": [
    "Fragments Of The Past",
    "Fragments Of The Past",
+   "Shred",
    "Shard of Winter",
    "Freezing Trap",
    "Ice-Tipped Arrows",
@@ -143560,6 +144188,112 @@
  },
  {
   "stats": [
+   "gain_1_sacrificial_flame_on_skill_use",
+   "take_x_fire_damage_per_sacrificial_flame_stack_on_skill_use"
+  ],
+  "rows": [
+   {
+    "c": [
+     "!0",
+     "!0"
+    ],
+    "t": "이 스킬 사용 시, [SacrificialFlame|희생의 불길]을 1 획득한 후 [SacrificialFlame|희생의 불길] 하나당 {1}의 [Fire|화염] 피해를 받음",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Infernal Step"
+  ]
+ },
+ {
+  "stats": [
+   "damage_+%_final_per_sacrificial_flame_stack"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "[SacrificialFlame|희생의 불길] 하나당 피해 {0}% 증폭",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Infernal Step"
+  ]
+ },
+ {
+  "stats": [
+   "passions_rebuke_base_flicker_count",
+   "passions_rebuke_extra_flickers_per_sacrificial_flame_stack"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1",
+     "1"
+    ],
+    "t": "순간이동하여 {0}번 [Strike|타격], 이에 더해 [SacrificialFlame|희생의 불길] 1개당\\n1번 추가로 [Strike|타격]",
+    "h": []
+   },
+   {
+    "c": [
+     "2|#",
+     "1"
+    ],
+    "t": "순간이동하여 {0}번 [Strike|타격], 이에 더해 [SacrificialFlame|희생의 불길] 1개당\\n1번 추가로 [Strike|타격]",
+    "h": []
+   },
+   {
+    "c": [
+     "1",
+     "2|#"
+    ],
+    "t": "순간이동하여 {0}번 [Strike|타격], 이에 더해 [SacrificialFlame|희생의 불길] 1개당\\n{1}번 추가로 [Strike|타격]",
+    "h": []
+   },
+   {
+    "c": [
+     "2|#",
+     "2|#"
+    ],
+    "t": "순간이동하여 {0}번 [Strike|타격], 이에 더해 [SacrificialFlame|희생의 불길] 1개당\\n{1}번 추가로 [Strike|타격]",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Infernal Step"
+  ]
+ },
+ {
+  "stats": [
+   "flicker_strike_repeat_attack_speed_+%_final"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "추가 [Strike|타격]의 [Attack|공격] 속도 {0}% 증폭",
+    "h": []
+   },
+   {
+    "c": [
+     "#|-1"
+    ],
+    "t": "추가 [Strike|타격]의 [Attack|공격] 속도 {0}% 감폭",
+    "h": [
+     "negate",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Infernal Step"
+  ]
+ },
+ {
+  "stats": [
    "active_skill_base_area_of_effect_radius"
   ],
   "rows": [
@@ -144330,6 +145064,64 @@
   ],
   "skill": [
    "Life Remnants"
+  ]
+ },
+ {
+  "stats": [
+   "phantasmal_eye_spawn_surpassing_chance_on_kill_%_per_monster_power"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "무광의 추적자가 [Hit|명중]시킨 대상에게 6초 동안 감시자의 응시 적용\\n플레이어 또는 플레이어의 [Minion|소환수]가 감시자의 응시가 적용된 적을 처치할 시 적 [Power|위세]당 {0}%의 [Surpassing|초과] 확률로 추악한 눈 [Minion|소환수] [Trigger|발동]",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Lightless Stalker"
+  ]
+ },
+ {
+  "stats": [
+   "phantasmal_eye_spawn_chance_on_hit_%_against_rare_unique"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "플레이어 또는 플레이어의 [Minion|소환수]가 감시자의 응시가 적용된 [Rarity|희귀 또는 고유] 적 [Hit|명중] 시 {0}%의 확률로 추악한 눈 [Trigger|발동]",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Lightless Stalker"
+  ]
+ },
+ {
+  "stats": [
+   "base_maximum_phantasmal_eye_allowed"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1"
+    ],
+    "t": "추악한 눈 {0}개로 [Limit|제한]",
+    "h": []
+   },
+   {
+    "c": [
+     "2|#"
+    ],
+    "t": "추악한 눈 {0}개로 [Limit|제한]",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Lightless Stalker"
   ]
  },
  {
@@ -147442,6 +148234,289 @@
     "c": [
      "10"
     ],
+    "t": "돌풍 반경 {0}미터",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "돌풍 반경 {0}미터",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Perfect Squall"
+  ]
+ },
+ {
+  "stats": [
+   "base_skill_effect_duration"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1000"
+    ],
+    "t": "돌풍 지속시간 {0}초",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "돌풍 지속시간 {0}초",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Perfect Squall"
+  ]
+ },
+ {
+  "stats": [
+   "twister_gain_%_elemental_damage_of_corresponding_type"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#",
+     "table_only"
+    ],
+    "t": "원소 돌풍 피해 [Gain|획득]@{0}%",
+    "h": []
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "원소 돌풍이 피해의 {0}%를 해당하는 [ElementalDamage|유형]의 추가 피해로 [Gain|획득]",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Perfect Squall"
+  ]
+ },
+ {
+  "stats": [
+   "twister_hit_interval_ms"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#",
+     "table_only"
+    ],
+    "t": "대상 재-[HitDamage|명중] 간격@{0}초",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "1000"
+    ],
+    "t": "돌풍이 {0}초마다 최대 1번만 각 대상에게\\n[Hit|명중]할 수 있음",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "돌풍이 {0}초마다 최대 1번만 각 대상에게\\n[Hit|명중]할 수 있음",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Perfect Squall"
+  ]
+ },
+ {
+  "stats": [
+   "active_skill_base_area_of_effect_radius"
+  ],
+  "rows": [
+   {
+    "c": [
+     "10"
+    ],
+    "t": "돌풍 반경 {0}미터",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "돌풍 반경 {0}미터",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Perfect Squall"
+  ]
+ },
+ {
+  "stats": [
+   "base_number_of_projectiles",
+   "skill_can_fire_arrows",
+   "quality_display_base_number_of_projectiles_is_gem"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#",
+     "#",
+     "#",
+     "gem_quality"
+    ],
+    "t": "돌풍 {0:+d}개 발사",
+    "h": []
+   },
+   {
+    "c": [
+     "2|#",
+     "#",
+     "#"
+    ],
+    "t": "돌풍 {0}개 발사",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Perfect Squall"
+  ]
+ },
+ {
+  "stats": [
+   "base_skill_effect_duration"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1000"
+    ],
+    "t": "돌풍 지속시간 {0}초",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "돌풍 지속시간 {0}초",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Perfect Squall"
+  ]
+ },
+ {
+  "stats": [
+   "twister_gain_%_elemental_damage_of_corresponding_type"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#",
+     "table_only"
+    ],
+    "t": "원소 돌풍 피해 [Gain|획득]@{0}%",
+    "h": []
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "원소 돌풍이 피해의 {0}%를 해당하는 [ElementalDamage|유형]의 피해로 [Gain|획득]",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Perfect Squall"
+  ]
+ },
+ {
+  "stats": [
+   "twister_hit_interval_ms"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#",
+     "table_only"
+    ],
+    "t": "대상 재[HitDamage|명중] 간격@{0}초",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "1000"
+    ],
+    "t": "동시에 발사된 돌풍이 동일한 대상에게\\n1초마다 최대 1번 [Hit|명중] 가능",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "동시에 발사된 돌풍이 동일한 대상에게\\n{0}초마다 최대 1번 [Hit|명중] 가능",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Perfect Squall"
+  ]
+ },
+ {
+  "stats": [
+   "active_skill_base_area_of_effect_radius"
+  ],
+  "rows": [
+   {
+    "c": [
+     "10"
+    ],
     "t": "드릴 길이 {0}미터",
     "h": [
      "divide_by_ten_1dp_if_required",
@@ -149442,6 +150517,73 @@
     "c": [
      "1000"
     ],
+    "t": "허스크 지속시간 {0}초",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "허스크 지속시간 {0}초",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Raise Husk"
+  ]
+ },
+ {
+  "stats": [
+   "zombie_base_decay_rate_permyriad"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "허스크가 1초마다 생명력 최대치의 {0}% 상실",
+    "h": [
+     "divide_by_one_hundred_0dp",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Raise Husk"
+  ]
+ },
+ {
+  "stats": [
+   "zombie_decay_rate_increase_+%_final"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "허스크가 1초마다 상실하는 생명력 {0}% 증폭",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Raise Husk"
+  ]
+ },
+ {
+  "stats": [
+   "base_skill_effect_duration"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1000"
+    ],
     "t": "좀비 지속시간 {0}초",
     "h": [
      "milliseconds_to_seconds_2dp_if_required",
@@ -150125,6 +151267,78 @@
   "skill": [
    "Remnants of Kalguur",
    "Remnants of Kalguur"
+  ]
+ },
+ {
+  "stats": [
+   "base_skill_effect_duration"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1000"
+    ],
+    "t": "[Buff|버프] 지속시간 {0}초",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "[Buff|버프] 지속시간 {0}초",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Rend"
+  ]
+ },
+ {
+  "stats": [
+   "skill_specific_stat_description_mode"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "효과 범위 150% 증폭",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Rend"
+  ]
+ },
+ {
+  "stats": [
+   "wyvern_devour_base_all_damage_%_to_gain_as_lightning"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#",
+     "table_only"
+    ],
+    "t": "[Lightning|번개] 피해로 [Gain|획득]하는 피해@{0}%",
+    "h": []
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "[Buff|버프]가 피해의 {0}%를 [Lightning|번개] 피해로 [Gain|획득] 효과 부여",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Rend"
   ]
  },
  {
@@ -156733,6 +157947,107 @@
  },
  {
   "stats": [
+   "skill_grants_%_chance_to_summon_ancestral_raging_spirit_on_hit_with_ancestrally_boosted_fire_spell"
+  ],
+  "rows": [
+   {
+    "c": [
+     "100"
+    ],
+    "t": "[AncestralBoost|선대의 힘으로 증폭]된 [Fire|화염] [Spell|주문] [Hit|명중] 시 나마후의 혼백이 소환됨",
+    "h": []
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "[AncestralBoost|선대의 힘으로 증폭]된 [Fire|화염] [Spell|주문] [Hit|명중] 시 {0}% 확률로 나마후의 혼백이 소환됨",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Spirit of Ngamahu"
+  ]
+ },
+ {
+  "stats": [
+   "base_skill_effect_duration"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1000"
+    ],
+    "t": "혼백 지속시간 {0}초",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "혼백 지속시간 {0}초",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Spirit of Ngamahu"
+  ]
+ },
+ {
+  "stats": [
+   "skill_specific_stat_description_mode"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "나마후의 혼백 최대 수가 플레이어의 최대 [ElementalInfusion|화염 주입]과 동일",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Spirit of Ngamahu"
+  ]
+ },
+ {
+  "stats": [
+   "active_skill_base_area_of_effect_radius"
+  ],
+  "rows": [
+   {
+    "c": [
+     "10"
+    ],
+    "t": "부채꼴 길이 {0}미터",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "부채꼴 길이 {0}미터",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Spirit of Ngamahu"
+  ]
+ },
+ {
+  "stats": [
    "water_djinn_mana_wave_mana_regeneration_rate_+%"
   ],
   "rows": [
@@ -156978,6 +158293,110 @@
  },
  {
   "stats": [
+   "active_skill_base_area_of_effect_radius"
+  ],
+  "rows": [
+   {
+    "c": [
+     "10"
+    ],
+    "t": "모래 모방물이 {0}미터 내에 생성",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "모래 모방물이 {0}미터 내에 생성",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Suspend in Time"
+  ]
+ },
+ {
+  "stats": [
+   "base_skill_effect_duration"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1000"
+    ],
+    "t": "모래 모방물 지속시간 {0}초",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "모래 모방물 지속시간 {0}초",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Suspend in Time"
+  ]
+ },
+ {
+  "stats": [
+   "sands_of_time_maximum_active_mimics"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1"
+    ],
+    "t": "모래 모방물 {0}개로 [Limit|제한]",
+    "h": []
+   },
+   {
+    "c": [
+     "2|#"
+    ],
+    "t": "모래 모방물 {0}개로 [Limit|제한]",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Suspend in Time"
+  ]
+ },
+ {
+  "stats": [
+   "skill_used_by_sand_mimic_spell_damage_+%_final"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#|-1"
+    ],
+    "t": "모래 모방물 [Spell|주문]으로 주는 피해 {0}% 감폭",
+    "h": [
+     "negate",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Suspend in Time"
+  ]
+ },
+ {
+  "stats": [
    "base_skill_effect_duration",
    "quality_display_base_skill_effect_duration_is_gem"
   ],
@@ -157029,6 +158448,215 @@
   ],
   "skill": [
    "Tame Beast"
+  ]
+ },
+ {
+  "stats": [
+   "active_skill_base_area_of_effect_radius"
+  ],
+  "rows": [
+   {
+    "c": [
+     "10"
+    ],
+    "t": "내파 반경 {0}미터",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "내파 반경 {0}미터",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Tasalio's Charge"
+  ]
+ },
+ {
+  "stats": [
+   "active_skill_base_area_of_effect_radius"
+  ],
+  "rows": [
+   {
+    "c": [
+     "10"
+    ],
+    "t": "폭발 반경 {0}미터",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "폭발 반경 {0}미터",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Tasalio's Charge"
+  ]
+ },
+ {
+  "stats": [
+   "skill_base_drench_on_hit_duration_ms"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "[Hit|명중] 시 대상이 {0}초 동안 [Drenched|흠뻑 젖음]",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Tasalio's Charge"
+  ]
+ },
+ {
+  "stats": [
+   "skill_riptide_explosion_damage_+%_final_per_target_monster_power"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "대상의 [Power|위세] 하나당 폭발이 주는 피해 {0}% 증폭",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Tasalio's Charge"
+  ]
+ },
+ {
+  "stats": [
+   "active_skill_base_area_of_effect_radius"
+  ],
+  "rows": [
+   {
+    "c": [
+     "10",
+     "gem_quality"
+    ],
+    "t": "질주 폭 {0:+d}미터",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#",
+     "gem_quality"
+    ],
+    "t": "질주 폭 {0:+d}미터",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "10"
+    ],
+    "t": "질주 폭 {0}미터",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "질주 폭 {0}미터",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Tear Through Reality"
+  ]
+ },
+ {
+  "stats": [
+   "active_skill_base_area_of_effect_radius"
+  ],
+  "rows": [
+   {
+    "c": [
+     "10"
+    ],
+    "t": "틈새 폭 {0}미터",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "틈새 폭 {0}미터",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Tear Through Reality"
+  ]
+ },
+ {
+  "stats": [
+   "base_skill_effect_duration"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1000"
+    ],
+    "t": "틈새 지속시간 {0}초",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "틈새 지속시간 {0}초",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Tear Through Reality"
   ]
  },
  {
@@ -160027,6 +161655,90 @@
    }
   ],
   "skill": [
+   "Bloodmoon Crystals"
+  ]
+ },
+ {
+  "stats": [
+   "active_skill_global_maximum_fragments_limit"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1"
+    ],
+    "t": "혈월 수정 [Fragment|파편] 최대치 {0}",
+    "h": []
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "혈월 수정 [Fragment|파편] 최대치 {0}",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Bloodmoon Crystals"
+  ]
+ },
+ {
+  "stats": [
+   "triggered_blood_moon_crystals_physical_damage_equal_to_x_permilliage_of_remaining_bleed_damage"
+  ],
+  "rows": [
+   {
+    "c": [
+     "100"
+    ],
+    "t": "대상에게 걸린 [Bleeding|출혈]의 예상되는 남은 피해의 최고치와 동일한 변경이 불가능한 [Physical|물리] 피해를 줌",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "대상에게 걸린 [Bleeding|출혈]의 예상되는 남은 피해의 최고치의 {0}%와 동일한 변경이 불가능한 [Physical|물리] 피해를 줌",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Bloodmoon Crystals"
+  ]
+ },
+ {
+  "stats": [
+   "active_skill_base_area_of_effect_radius"
+  ],
+  "rows": [
+   {
+    "c": [
+     "10"
+    ],
+    "t": "폭발 반경 {0}미터",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "폭발 반경 {0}미터",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
    "Doedre's Undoing"
   ]
  },
@@ -160135,6 +161847,36 @@
   ],
   "skill": [
    "Molten Shower"
+  ]
+ },
+ {
+  "stats": [
+   "active_skill_base_area_of_effect_radius"
+  ],
+  "rows": [
+   {
+    "c": [
+     "10"
+    ],
+    "t": "충격 반경 {0}미터",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "충격 반경 {0}미터",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Mountain's Wake"
   ]
  },
  {

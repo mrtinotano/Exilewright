@@ -306,7 +306,7 @@ def passive(p, gid, a):
 for gid, conns in graph.items():
     p = by_gid[gid]
     a = asc[p['Ascendancy']]['Name'] if p['Ascendancy'] is not None else None
-    if not ok(p['Name']) or (a and not ok(a)):
+    if not ok(p['Name']) or (a and not ok(a)) or p['IsJustIcon']:   # IsJustIcon: a mastery, only art at its group's middle (1.0's graph links it)
         continue
     nodes[gid] = {**passive(p, gid, a), 'links': conns, 'x': pos[gid][0], 'y': pos[gid][1], 'group': orbit[gid][0], 'orbit': orbit[gid][1]}
 for n in nodes.values():  # links are directed in the file; make undirected and drop removed nodes

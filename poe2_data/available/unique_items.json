@@ -34242,6 +34242,22 @@
   "unmatched": []
  },
  {
+  "name": "Pale Sovereign's Demand",
+  "name_es": "Exigencia del Soberano pálido",
+  "name_pt": "Exigência do Soberano Pálido",
+  "name_fr": "Exigence de la Souveraine pâle",
+  "name_de": "Forderung der Blassen Herrscherin",
+  "name_ru": "Pale Sovereign's Demand",
+  "name_ja": "青白い君主の要求",
+  "name_ko": "창백한 군주의 요구",
+  "name_th": "Pale Sovereign's Demand",
+  "name_zh": "蒼白君主的號令",
+  "name_tr": "Pale Sovereign's Demand",
+  "base": "Diamond",
+  "mods": [],
+  "unmatched": []
+ },
+ {
   "name": "Pledge of Absolution",
   "name_es": "Promesa de absolución",
   "name_pt": "Promessa de Absolvição",
