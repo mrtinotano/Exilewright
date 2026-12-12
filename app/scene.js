@@ -849,7 +849,7 @@ export function initScene(el, api) {
       const GK = !S.src && (D?.parts?.ChannelledBloodiedBladeExplodePlayer ? 'ChannelledBloodiedBladeExplodePlayer' : D?.parts?.EngageShockwavePlayer ? 'EngageShockwavePlayer' : null), PAR = GK && time < (d.parried?.until ?? -1);
       if (GK && (PAR || GK[0] === 'C' && S.spent > 0)) { const Y = partOf(S, GK), c = { x: d.pos.x, z: d.pos.z };
         if (PAR) { d.parried = null; stanceUp(S); for (let k = 0; k < (D.stats.consume_parry_debuff_on_hit_to_gain_X_frenzy_charges || 0); k++) gainCharge('frenzy', S.label); }
-        later(0, () => { if (GK[0] === 'C') bloodBurst(c, Y.A); boom(c, Y.A, GK[0] === 'C' ? { ...Y, mult: S.mult, dmg: { ...Y.dmg, ail: { ...Y.dmg.ail, bleed: 100 } } } : { ...Y, mult: S.mult }); }); }
+        later(0, () => { if (GK[0] === 'C') { bloodBurst(c, Y.A); area(c, Y.A, { ...Y, mult: S.mult, dmg: { ...Y.dmg, ail: { ...Y.dmg.ail, bleed: 100 } } }); } else boom(c, Y.A, { ...Y, mult: S.mult }); }); }
       // Concussive Trap: its blast consumes a Frozen enemy's Freeze for its icy blast and an Ignited one's Ignite for its
       // embers, which leave Ignited Ground there (its parts). note: the embers' cone as a circle
       if (S.haz && D?.parts?.ConcussiveTrapFrozenExplosionPlayer) for (const [a, k] of [['freeze', 'ConcussiveTrapFrozenExplosionPlayer'], ['ignite', 'ConcussiveTrapFireExplosionPlayer']]) if (d.st[a] > 0) {
@@ -4868,8 +4868,24 @@ export function initScene(el, api) {
       },
       off() { G.dispose(); } });
   }
+  // Bloodied Blade's look (its tutorial video): two bright crescents swept across its strikes, one way then back, with
+  // sparks off their edge; the second at 45% of its use. note: their widths and times the scene's
+  const BBS = { edge: 0xfff2d8, glow: 0xffd8a0 };
+  function bbSlash(c, dx, dz, R, half, T) {
+    const a0 = Math.atan2(dz, dx);
+    [0, .45 * T].forEach((at, k) => later(at, () => {
+      const g = new THREE.Group(), m = new THREE.MeshBasicMaterial({ color: BBS.edge, transparent: true, opacity: 0, depthWrite: false, blending: THREE.AdditiveBlending, side: THREE.DoubleSide });
+      g.add(new THREE.Mesh(new THREE.RingGeometry(R * .78, R, 24, 1, -.35, .7).rotateX(-Math.PI / 2), m)); g.position.set(c.x, 1, c.z);
+      const from = a0 + (k ? half : -half), to = a0 + (k ? -half : half);
+      thing(g, .2, { tick: (dt, e) => {
+        const f = Math.min(1, e.s / .2), a = from + (to - from) * f; g.rotation.y = -a; m.opacity = .8 * Math.min(1, e.s / .03) * (1 - f * f);
+        if (Math.random() < dt * 60) fx.emit(1, { p: { x: c.x + Math.cos(a) * R * .9, y: 1, z: c.z + Math.sin(a) * R * .9 }, r: .05, v: 2, life: .25, size: .05, c: BBS.glow, c2: 'white', k: 2, drag: 2 });
+      }, off: () => m.dispose() });
+    }));
+  }
   // Ready Stance turned Blood or Sand Stance by the skill that entered it (me.stance.up), and its look on you
   const STANCE = { ready: 0xd8c8a0, blood: 0xa00010, sand: 0xd8b070 };
+  function stanceLook(dt) { if (me.stance?.type === 'blood' && Math.random() < dt * 60) fx.emit(1, { p: player.hand(V()), r: .08, v: .3, up: 1.4, life: .4, size: .18, grow: .6, c: STANCE.blood, c2: BLD.core, k: 1.5, drag: 1 }); }
   function stanceUp(S) {
     const R = me.stance; if (!R || R.S.name !== S.name || R.type !== 'ready') return;
     R.type = R.up; say(`${S.label}: ${t(R.type === 'sand' ? 'Sand Stance' : 'Blood Stance')}`, STANCE[R.type]); fx.glow({ x: pp.x, y: 1, z: pp.z }, 1, STANCE[R.type], .4, 1.8);
@@ -6103,9 +6119,16 @@ export function initScene(el, api) {
   // cone (blood_dash_slash_cone_angle; a nova's share of the circle) out to its radius, hitting each enemy in it once as it
   // passes. note: how fast it goes out is not in the data: the scene's projectile speed (SIM)
   const BWAVE = { blood: 0xa00010, shock: 0xe8dcc0, sand: 0xd8b070, dust: 0xc8a060 };
+  // Its look (Bloodied Blade's tutorial video): a band of its colour along the arc going out, bright at its front. note:
+  // the band's width the scene's
   function bloodWave(X, c, dx, dz, half, col = BWAVE.blood) {
-    const R = X.A, a0 = Math.atan2(dz, dx);
-    fx.sector(c, dx, dz, R, half, col, R / SIM.projSpeed + .2, { grow: true, a: .7 });
+    const R = X.A, a0 = Math.atan2(dz, dx), T = R / SIM.projSpeed, W = Math.min(.8, R * .3);
+    const m = new THREE.MeshBasicMaterial({ color: col, transparent: true, opacity: 0, depthWrite: false, side: THREE.DoubleSide }), g = new THREE.Group();
+    const band = new THREE.Mesh(new THREE.RingGeometry(1 - W / R, 1, 32, 1, -half, 2 * half).rotateX(-Math.PI / 2), m); g.add(band); g.position.set(c.x, .6, c.z); g.rotation.y = -a0;
+    thing(g, T + .15, { tick: (dt, e) => {
+      const f = Math.min(1, e.s / T), r = Math.max(W, R * f); band.scale.set(r, 1, r); m.opacity = .85 * Math.min(1, e.s / .05) * (e.s > T ? 1 - (e.s - T) / .15 : 1);
+      if (col === BWAVE.blood && Math.random() < dt * 50) fx.emit(1, { p: { x: c.x + Math.cos(a0) * r, y: .6, z: c.z + Math.sin(a0) * r }, r: .1, v: .5, life: .2, size: .08, c: 'white', c2: BLD.core, k: 2, drag: 2 });
+    }, off: () => m.dispose() });
     for (const d of inside(c, R)) if (inCone(c, a0, half, d.pos)) later(dist(d.pos, c) / SIM.projSpeed, () => { if (!d.dead) hit(d, X); });
   }
   // a Sand Disk (Sand Scour's, Perforate's and Cyclone's from Sand Stance, Sword Slash's): it flies on for its duration,
@@ -11611,6 +11634,7 @@ export function initScene(el, api) {
       if (S.dmg?.stats?.incinerate_maximum_fuel) incLook(S, R, half);
       else if (S.name === 'Wind Blast') wbGust(c, S.dx, S.dz, R);
       else if (S.name === 'Wing Blast') wgbGust(c, S.dx, S.dz, R, half);
+      else if (S.name === 'Bloodied Blade') bbSlash(c, S.dx, S.dz, R, half, useTime(S));
       else {
         if (!S.own) fx.sector(c, S.dx, S.dz, R, half, S.el, ch ? .22 : .35, { grow: !ch, a: ch ? .2 : .7 });   // own: the skill draws its own look
         if (!S.own) fx.emit(ch ? 7 : 24, { p: { x: c.x + S.dx * .8, y: 1, z: c.z + S.dz * .8 }, dir: V(S.dx * R * 2.2, .2, S.dz * R * 2.2), v: R * half * 1.1, life: .42, size: .32, c: S.el, c2: 'white', drag: .9 });
@@ -18852,7 +18876,7 @@ export function initScene(el, api) {
   }
   // your pools follow the build; life regenerates and the energy shield recharges after its delay without damage
   function vitals(dt) {
-    darkness(dt); cyclone(); seething();
+    darkness(dt); cyclone(); seething(); stanceLook(dt);
     const c = sheet(), L = c.life || 0, E = (c.es || 0) * (1 + banner('energy_shield_+%_final') / 100) * regulate('endurance', 'charge_mastery_armour_evasion_energy_shield_+%_final_with_endurance_charges')
       * (1 + (c.defWhile || []).filter(w => w.to.includes('s') && meIs[w.cv]?.()).reduce((t, w) => t + w.val, 0) / 100 / (c.esInc || 1)); me.known = c.life != null;   // the tree's increased energy shield while in a state (DEF_WHILE)
     if (L !== me.maxL) { me.life = me.maxL ? me.life / me.maxL * L : L; me.maxL = L; }
