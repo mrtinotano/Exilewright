@@ -1425,6 +1425,30 @@
  },
  {
   "stats": [
+   "support_trap_damage_+%_final"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "{0}% Davantage de Dégâts du Piège",
+    "h": []
+   },
+   {
+    "c": [
+     "#|-1"
+    ],
+    "t": "{0}% de Perte de Dégâts du Piège",
+    "h": [
+     "negate",
+     "1"
+    ]
+   }
+  ]
+ },
+ {
+  "stats": [
    "cast_on_damage_taken_%",
    "virtual_cast_when_damage_taken_threshold",
    "cast_on_damage_taken_threshold"
@@ -2440,6 +2464,99 @@
  },
  {
   "stats": [
+   "sharpened_blades_duration_ms"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1000"
+    ],
+    "t": "Vous gagnez Lame affûtée pendant {0} seconde lorsqu'une Aptitude modifiée [Dismember|Démembre] une cible",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Vous gagnez Lame affûtée pendant {0} secondes lorsqu'une Aptitude modifiée [Dismember|Démembre] une cible",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   }
+  ]
+ },
+ {
+  "stats": [
+   "sharpened_blades_gain_%_of_damage_as_physical_on_slicing"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "Lame affûtée [Gain|Rajoute] {0}% de vos Dégâts sous forme de Dégâts [Physical|Physiques]",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
+   "sharpened_blades_max_stacks"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Maximum {0} cumuls de Lame affûtée",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
+   "support_consume_X_frenzy_charge_to_create_chilled_ground_around_buried_blades"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Supported Skills [Consume] a [Charges|Frenzy Charge] if able to cause [BuriedBlade|Buried Blades] they [Trigger] to create [ChilledGround|Chilled Ground]",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   }
+  ]
+ },
+ {
+  "stats": [
+   "apply_x_wind_blade_stacks_on_hit"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1"
+    ],
+    "t": "Les [Hit|Touches] infligent {0} [WindBlades|Lame de vent]",
+    "h": []
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Les [Hit|Touches] infligent {0} [WindBlades|Lames de vent]",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
    "accuracy_rating"
   ],
   "rows": [
@@ -2770,6 +2887,25 @@
  },
  {
   "stats": [
+   "allies_in_font_of_anger_radius_non_skill_base_all_damage_%_to_gain_as_fire_with_attacks",
+   "font_of_anger_radius"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#",
+     "#"
+    ],
+    "t": "Les [Totem|Totems] créés par les Aptitudes modifiées créent une Source de Colère ayant un rayon de {1} mètres\\nLes [Allies|Alliés] à portée des Sources de Colère [Gain|Rajoutent] {0}% de leurs Dégâts sous forme de Dégâts de [Fire|Feu] avec les [Attack|Attaques]",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "2"
+    ]
+   }
+  ]
+ },
+ {
+  "stats": [
    "allies_in_font_of_blood_radius_leech_%_of_my_physical_damage_as_life",
    "font_of_blood_radius"
   ],
@@ -2801,6 +2937,52 @@
     "t": "Les [Totem|Totems] créés par les Aptitudes modifiées créent une Fontaine de Mana ayant un rayon de {1} mètres\\nLes [Allies|Alliés] à portée des Fontaines de Mana [ManaLeech|Drainent] du Mana équivalent à {0}% des Dégâts [Physical|Physiques] infligés par les [Totem|Totems] modifiés",
     "h": [
      "divide_by_ten_1dp_if_required",
+     "2"
+    ]
+   }
+  ]
+ },
+ {
+  "stats": [
+   "ancestral_advantage_ancestrally_boost_next_X_attacks_on_consuming_parried",
+   "ancestral_advantage_cooldown_ms"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1",
+     "1000"
+    ],
+    "t": "[Consume|Consommer] [ParriedDebuff|Paré] avec une Aptitude modifiée permet à votre prochaine [Strike|Frappe] ou à votre prochain [Slam|Fracas] d'être [AncestralBoost|Renforcé par les ancêtres], pas plus d'une fois par seconde",
+    "h": []
+   },
+   {
+    "c": [
+     "2|#",
+     "1000"
+    ],
+    "t": "[Consume|Consommer] [ParriedDebuff|Paré] avec une Aptitude modifiée permet à vos {0} prochaines [Strike|Frappes] ou [Slam|Fracas] d'être [AncestralBoost|Renforcés par les ancêtres], pas plus d'une fois par seconde",
+    "h": []
+   },
+   {
+    "c": [
+     "1",
+     "#"
+    ],
+    "t": "[Consume|Consommer] [ParriedDebuff|Paré] avec une Aptitude modifiée permet à votre prochaine [Strike|Frappe] ou à votre prochain [Slam|Fracas] d'être [AncestralBoost|Renforcé par les ancêtres], pas plus d'une fois toutes les {1} secondes",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "2"
+    ]
+   },
+   {
+    "c": [
+     "2|#",
+     "#"
+    ],
+    "t": "[Consume|Consommer] [ParriedDebuff|Paré] avec une Aptitude modifiée permet à vos {0} prochaines [Strike|Frappes] ou [Slam|Fracas] d'être [AncestralBoost|Renforcés par les ancêtres], pas plus d'une fois toutes les {1} secondes",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
      "2"
     ]
    }
@@ -3509,6 +3691,20 @@
  },
  {
   "stats": [
+   "base_grenade_limit"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Supported Skills have a [Grenade] [Limit] of {0}",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
    "base_inflict_cold_exposure_on_hit_%_chance"
   ],
   "rows": [
@@ -3687,6 +3883,27 @@
      "2|#"
     ],
     "t": "Les Aptitudes modifiées génèrent {0} Fissures supplémentaires",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
+   "base_number_of_additional_traps_to_attempt_to_throw"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1"
+    ],
+    "t": "Les Aptitudes modifiées jettent un [Trap|Piège] supplémentaire",
+    "h": []
+   },
+   {
+    "c": [
+     "2|#"
+    ],
+    "t": "Les Aptitudes modifiées jettent {0} [Trap|Pièges] supplémentaires",
     "h": []
    }
   ]
@@ -6033,6 +6250,33 @@
  },
  {
   "stats": [
+   "entering_readied_stance_guard_duration_X_ms"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1000"
+    ],
+    "t": "La durée de la [Guard|Garde] est de {0} seconde",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "La durée de la [Guard|Garde] est de {0} secondes",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   }
+  ]
+ },
+ {
+  "stats": [
    "evasion_+%_while_performing_action_per_250_ms_attack_time"
   ],
   "rows": [
@@ -6370,6 +6614,22 @@
  },
  {
   "stats": [
+   "gain_X_guard_on_entering_readied_stance",
+   "gain_%_of_maximum_life_as_guard_on_entering_readied_stance"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#",
+     "1|#"
+    ],
+    "t": "Lorsque vous entrez en [ReadyStance|Posture de préparation] avec les Aptitudes modifiées, vous gagnez un montant de [Guard|Garde] équivalent à {1}% de votre Vie maximale plus {0}",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
    "gain_X_guard_on_heavy_stun",
    "gain_X_guard_on_stun"
   ],
@@ -6603,6 +6863,20 @@
      "milliseconds_to_seconds_2dp_if_required",
      "1"
     ]
+   }
+  ]
+ },
+ {
+  "stats": [
+   "gain_x_rage_on_hit_bleeding_enemy"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Les Aptitudes modifiées octroient {0} de [Rage|Rage] en [Hit|Touchant] un ennemi qui [Bleeding|Saigne]",
+    "h": []
    }
   ]
  },
@@ -8411,6 +8685,34 @@
  },
  {
   "stats": [
+   "pinned_enemies_have_physical_damage_taken_+%"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Les Ennemis [Pinned|Verrouillés] par les Aptitudes modifiées ont {0}% d'Augmentation des Dégâts [Physical|Physiques] subis tant qu'ils sont [Pinned|Verrouillés]",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
+   "pinned_enemies_take_X_armour_break_when_hit"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Le [Pinned|Verrouillage] infligé par les Aptitudes modifiées permet également aux [Hit|Touches] contre les ennemis de [ArmourBreak|Briser] {0} d'[Armour|Armure]",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
    "placing_traps_cooldown_recovery_+%"
   ],
   "rows": [
@@ -8891,6 +9193,44 @@
     ],
     "t": "Vie [Sacrifice|Sacrifiée] à l'utilisation@{0}%",
     "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
+   "sand_disk_non_skill_physical_damage_%_to_gain_as_lightning"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Les Disques de sable générés par les Aptitudes modifiées [Gain|Rajoutent] {0}% de leurs Dégâts sous forme de Dégâts de [Lightning|Foudre]",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
+   "support_shade_maximum_life_+%_final"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "Les [Shade|Ombres] créées par les Aptitudes modifiées ont {0}% Davantage de Vie maximale",
+    "h": []
+   },
+   {
+    "c": [
+     "#|-1"
+    ],
+    "t": "Les [Shade|Ombres] créées par les Aptitudes modifiées ont {0}% de Perte de Vie maximale",
+    "h": [
+     "negate",
+     "1"
+    ]
    }
   ]
  },
@@ -9529,6 +9869,48 @@
  },
  {
   "stats": [
+   "support_%_chance_trigger_flesh_chunks_on_applying_bleed"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|99"
+    ],
+    "t": "Les Aptitudes modifiées ont {0}% de chances de [Trigger|Déclencher]\\nMorceaux de chair lorsqu'elles infligent un [Bleeding|Saignement]",
+    "h": []
+   },
+   {
+    "c": [
+     "100|#"
+    ],
+    "t": "Les Aptitudes modifiées [Trigger|Déclenchent] Morceaux de chair lorsqu'elles\\ninfligent un [Bleeding|Saignement]",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
+   "support_%_chance_trigger_flesh_chunks_on_slice"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|99"
+    ],
+    "t": "Les Aptitudes modifiées ont {0}% de chances de [Trigger|Déclencher]\\nMorceaux de chair lorsqu'elles [Dismember|Démembrent] une cible",
+    "h": []
+   },
+   {
+    "c": [
+     "100|#"
+    ],
+    "t": "Les Aptitudes modifiées [Trigger|Déclenchent] Morceaux de chair lorsqu'elles\\n[Dismember|Démembrent] une cible",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
    "support_ablation_offering_skill_damage_+%_final"
   ],
   "rows": [
@@ -10015,6 +10397,50 @@
  },
  {
   "stats": [
+   "support_buried_blade_%_damage_to_gain_as_cold_when_consuming_frenzy_charges_for_chilled_ground"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "Les Aptitudes modifiées [Gain|Rajoutent] {0}% de leurs Dégâts sous forme de Dégâts de [Cold|Froid] si une [Charges|Charge de frénésie] a été [Consume|Consommée]",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
+   "support_buried_blade_fountain_melee_weapon_damage_+%_final",
+   "buried_blade_damage_font_radius"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#",
+     "10"
+    ],
+    "t": "You and [Allies] deal {0}% more [Melee] damage with [Melee] [MartialWeapon|Weapons] per Supported [BuriedBlade|Buried Blade] within {1} metre, up to a maximum of 5 Blades",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "2"
+    ]
+   },
+   {
+    "c": [
+     "1|#",
+     "#"
+    ],
+    "t": "You and [Allies] deal {0}% more [Melee] damage with [Melee] [MartialWeapon|Weapons] per Supported [BuriedBlade|Buried Blade] within {1} metres, up to a maximum of 5 Blades",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "2"
+    ]
+   }
+  ]
+ },
+ {
+  "stats": [
    "support_burning_runes_base_fire_damage_equal_to_%_maximum_mana"
   ],
   "rows": [
@@ -10114,6 +10540,54 @@
      "#|-1"
     ],
     "t": "Les Aptitudes modifiées ont {0}% de Réduction de Vitesse d'incantation par [Spell|Sort] différent que vous avez Lancé au cours des huit dernières secondes",
+    "h": [
+     "negate",
+     "1"
+    ]
+   }
+  ]
+ },
+ {
+  "stats": [
+   "support_chain_reaction_damage_+%_final"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "Supported Skills deal {0}% more Trap Damage",
+    "h": []
+   },
+   {
+    "c": [
+     "#|-1"
+    ],
+    "t": "Supported Skills deal {0}% less Trap Damage",
+    "h": [
+     "negate",
+     "1"
+    ]
+   }
+  ]
+ },
+ {
+  "stats": [
+   "support_chain_reaction_damage_+%_final_per_trap_in_stealth_trigger_sequence"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "Supported Skills deal {0}% more Damage for each previous [Trap] [Trigger|Triggered] when leaving [Stealth]",
+    "h": []
+   },
+   {
+    "c": [
+     "#|-1"
+    ],
+    "t": "Supported Skills deal {0}% less Damage for each previous [Trap] [Trigger|Triggered] when leaving [Stealth]",
     "h": [
      "negate",
      "1"
@@ -10336,6 +10810,49 @@
  },
  {
   "stats": [
+   "support_chilly_blade_ground_effect_radius_+%_per_second",
+   "support_chilly_blade_ground_effect_radius_+%_max"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#",
+     "1|#"
+    ],
+    "t": "Le [ChilledGround|Sol frigorifiant] gagne {0}% Davantage de Rayon par seconde, jusqu'à un maximum de {1}%",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
+   "support_chilly_blades_chilled_ground_radius"
+  ],
+  "rows": [
+   {
+    "c": [
+     "10"
+    ],
+    "t": "Rayon du [ChilledGround|Sol frigorifiant] : {0} mètre",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Rayon du [ChilledGround|Sol frigorifiant] : {0} mètres",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ]
+ },
+ {
+  "stats": [
    "support_clarity_mana_regeneration_rate_+%"
   ],
   "rows": [
@@ -10361,6 +10878,30 @@
     ],
     "t": "Davantage de Dégâts d'[Attack|Attaque] contre les ennemis à 1m ou moins@{0}%",
     "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
+   "support_clustertrap_damage_+%_final"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "Les Aptitudes modifiées ont {0}% Davantage de Dégâts",
+    "h": []
+   },
+   {
+    "c": [
+     "#|-1"
+    ],
+    "t": "Les Aptitudes modifiées ont {0}% de Perte de Dégâts",
+    "h": [
+     "negate",
+     "1"
+    ]
    }
   ]
  },
@@ -10970,6 +11511,54 @@
      "#|-1"
     ],
     "t": "Le [Poison|Poison] infligé par les Aptitudes modifiées a {0}% de Perte d'[BuffMagnitude|Amplitude]",
+    "h": [
+     "negate",
+     "1"
+    ]
+   }
+  ]
+ },
+ {
+  "stats": [
+   "support_decay_damage_+%_final"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "Les Aptitudes modifiées ont {0}% Davantage de Dégâts",
+    "h": []
+   },
+   {
+    "c": [
+     "#|-1"
+    ],
+    "t": "Les Aptitudes modifiées ont {0}% de Perte de Dégâts",
+    "h": [
+     "negate",
+     "1"
+    ]
+   }
+  ]
+ },
+ {
+  "stats": [
+   "support_decay_decay_inflicted_+%_final"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "Les Aptitudes modifiées infligent {0}% Davantage de [Decay|Décomposition]",
+    "h": []
+   },
+   {
+    "c": [
+     "#|-1"
+    ],
+    "t": "Les Aptitudes modifiées ont {0}% de Perte de [Decay|Décomposition] infligée",
     "h": [
      "negate",
      "1"
@@ -11628,6 +12217,27 @@
  },
  {
   "stats": [
+   "support_fiery_demise_buff_grant_minimum_added_fire_damage",
+   "support_fiery_demise_buff_grant_maximum_added_fire_damage",
+   "support_fiery_demise_base_buff_duration"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#",
+     "1|#",
+     "#"
+    ],
+    "t": "Adds {0} to {1} [Fire] damage to [Attack|Attacks] for {2} seconds on Killing Enemies [Ignite|Ignited] by Supported Skills",
+    "h": [
+     "milliseconds_to_seconds",
+     "3"
+    ]
+   }
+  ]
+ },
+ {
+  "stats": [
    "support_fire_and_lightning_damage_+%_final"
   ],
   "rows": [
@@ -11691,6 +12301,70 @@
      "#|-1"
     ],
     "t": "Les [Ignite|Embrasements] infligés aux ennemis avec les Aptitudes modifiées ont {0}% de Perte d'[BuffMagnitude|Amplitude] par consommation de [Freeze|Gel]",
+    "h": [
+     "negate",
+     "1"
+    ]
+   }
+  ]
+ },
+ {
+  "stats": [
+   "support_frozen_fragments_create_ice_fragment_every_X_life_lost"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "[IceCrystals|Ice Crystals] created by Supported Skills [Trigger] Ice Fragment for every {0} Life they lose",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
+   "support_fury_buff_grant_%_added_physical_damage",
+   "support_fury_base_buff_duration"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#",
+     "#"
+    ],
+    "t": "Vous [Gain|Rajoutez] {0}% de vos Dégâts sous forme de Dégâts [Physical|Physiques] pendant {1} secondes lorsque vous infligez un [HeavyStun|Étourdissement massif] à un ennemi avec les Aptitudes modifiées",
+    "h": [
+     "milliseconds_to_seconds",
+     "2"
+    ]
+   }
+  ]
+ },
+ {
+  "stats": [
+   "support_fury_hit_damage_stun_multiplier_+%_final"
+  ],
+  "rows": [
+   {
+    "c": [
+     "-100"
+    ],
+    "t": "Les Aptitudes modifiées n'entraînent pas d'Accumulation d'[Stun|Étourdissement]",
+    "h": []
+   },
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "Les Aptitudes modifiées ont {0}% Davantage d'Accumulation d'[Stun|Étourdissement]",
+    "h": []
+   },
+   {
+    "c": [
+     "#|-1"
+    ],
+    "t": "Les Aptitudes modifiées ont {0}% de Perte d'Accumulation d'[Stun|Étourdissement]",
     "h": [
      "negate",
      "1"
@@ -12309,6 +12983,30 @@
      "#|-1"
     ],
     "t": "Perte de [CriticalDamageBonus|Bonus de Dégâts critiques] gagné par seconde sans infliger de [Critical|Touche critique]@{0}% (max {1}%)",
+    "h": [
+     "negate",
+     "1"
+    ]
+   }
+  ]
+ },
+ {
+  "stats": [
+   "support_infusion_inhibitor_damage_+%_final_if_you_have_infusion"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "Les Aptitudes modifiées infligent {0}% Davantage de Dégâts si vous avez une [ElementalInfusion|Infusion]",
+    "h": []
+   },
+   {
+    "c": [
+     "#|-1"
+    ],
+    "t": "Les Aptitudes modifiées ont {0}% de Perte de Dégâts si vous avez une [ElementalInfusion|Infusion]",
     "h": [
      "negate",
      "1"
@@ -13055,6 +13753,30 @@
  },
  {
   "stats": [
+   "support_next_skill_used_from_readied_gains_area_of_effect_+%"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "Les Aptitudes modifiées utilisées en [ReadyStance|Posture de préparation] ont {0}% d'Augmentation de Zone d'effet",
+    "h": []
+   },
+   {
+    "c": [
+     "#|-1"
+    ],
+    "t": "Les Aptitudes modifiées utilisées en [ReadyStance|Posture de préparation] ont {0}% de Réduction de Zone d'effet",
+    "h": [
+     "negate",
+     "1"
+    ]
+   }
+  ]
+ },
+ {
+  "stats": [
    "support_no_energy_shield_recharge_delay_for_duration_ms_on_stunned"
   ],
   "rows": [
@@ -13132,6 +13854,20 @@
  },
  {
   "stats": [
+   "support_on_frenzy_charge_gain_next_X_attacks_trigger_empowered_moonbeam_on_use"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Confère un [Buff|Effet bénéfique] qui permet à vos {0} prochaines [Attack|Attaques] de déclencher des Rayons lunaires lorsque vous générez une [Charges|Charge de frénésie] avec les Aptitudes modifiées",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
    "support_on_power_charge_gain_next_X_spells_trigger_charged_spark_on_use"
   ],
   "rows": [
@@ -13165,6 +13901,65 @@
      "negate",
      "1"
     ]
+   }
+  ]
+ },
+ {
+  "stats": [
+   "support_overflowing_channel_become_prepared_after_X_ms_of_channel_time"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1000"
+    ],
+    "t": "Vous gagnez Surcanalisation après avoir [Channelling|Canalisé] les Aptitudes\\nmodifiées pendant {0} seconde",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Vous gagnez Surcanalisation après avoir [Channelling|Canalisé] les Aptitudes\\nmodifiées pendant {0} secondes",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   }
+  ]
+ },
+ {
+  "stats": [
+   "support_overflowing_channel_damage_+%_final",
+   "overflowing_channel_support_area_of_effect_+%"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#",
+     "0"
+    ],
+    "t": "Overchannel grants Skills {0}% more damage",
+    "h": []
+   },
+   {
+    "c": [
+     "0",
+     "1|#"
+    ],
+    "t": "Overchannel grants Skills {0}% increased area of effect",
+    "h": []
+   },
+   {
+    "c": [
+     "1|#",
+     "1|#"
+    ],
+    "t": "Overchannel grants Skills {0}% more\\ndamage and {1}% increased area of effect",
+    "h": []
    }
   ]
  },
@@ -13329,6 +14124,30 @@
  },
  {
   "stats": [
+   "support_pinned_pin_duration_+%_final"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "Le [Pinned|Verrouillage] entraîné par les Aptitudes modifiées a {0}% Davantage de Durée",
+    "h": []
+   },
+   {
+    "c": [
+     "#|-1"
+    ],
+    "t": "Le [Pinned|Verrouillage] entraîné par les Aptitudes modifiées a {0}% de Perte de Durée",
+    "h": [
+     "negate",
+     "1"
+    ]
+   }
+  ]
+ },
+ {
+  "stats": [
    "support_pinpoint_critical_strike_chance_+%_final"
   ],
   "rows": [
@@ -13385,6 +14204,20 @@
      "1|#"
     ],
     "t": "Augmentation de Score de [Accuracy|Précision] qui vous est octroyée@{0}%",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
+   "support_puppet_master_surpassing_chance_%_to_gain_1_puppeteer_stack_when_one_of_your_minions_is_revived"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "{0}% de [Surpassing|Chances cumulatives] de gagner un cumul de [PuppetMaster|Marionnettiste] lorsque l'une de vos [Minion|Créatures] [Reviving|Revient à la vie] alors qu'une Aptitude modifiée est active",
     "h": []
    }
   ]
@@ -13696,6 +14529,47 @@
      "divide_by_ten_1dp_if_required",
      "1"
     ]
+   }
+  ]
+ },
+ {
+  "stats": [
+   "support_sacrificial_shades_detection_immunity_ms"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1000"
+    ],
+    "t": "Sacrificing a [Shade] avoids detection for {0} second",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Sacrificing a [Shade] avoids detection for {0} seconds",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   }
+  ]
+ },
+ {
+  "stats": [
+   "support_sand_disk_break_X_armour_on_hit"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Les [Hit|Touches] découlant des Disques de sable générés par les Aptitudes\\nmodifiées [ArmourBreak|Brisent] {0} d'[Armour|Armure]",
+    "h": []
    }
   ]
  },
@@ -14361,6 +15235,65 @@
      "negate",
      "1"
     ]
+   }
+  ]
+ },
+ {
+  "stats": [
+   "support_stunforged_forged_in_flame_base_gain_cooldown_ms"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Targets grant [ForgedInFlame|Forged in Flame] when [HeavyStun|Heavily Stunned] by Supported Skills, or when [Hit] by [Strike|Strikes] while [HeavyStun|Heavily Stunned] by Supported Skills\\nEach Targets can grant [ForgedInFlame|Forged in Flame] this way no more than once per different [Strike] every {0} seconds",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   }
+  ]
+ },
+ {
+  "stats": [
+   "support_stunforged_gain_X_forged_in_flame_on_striking_anvil_enemy"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "[Rarity|Normal] and [Rarity|Magic] targets grant {0} [ForgedInFlame|Forged in Flame]",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
+   "support_stunforged_gain_X_forged_in_flame_on_striking_rare_anvil_enemy"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "[Rarity|Rare] targets grant {0} [ForgedInFlame|Forged in Flame]",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
+   "support_stunforged_gain_X_forged_in_flame_on_striking_unique_anvil_enemy"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "[Rarity|Unique] targets grant {0} [ForgedInFlame|Forged in Flame]",
+    "h": []
    }
   ]
  },
@@ -15107,6 +16040,30 @@
      "#|-1"
     ],
     "t": "{0}% de Réduction des Dégâts des [Trap|Pièges]",
+    "h": [
+     "negate",
+     "1"
+    ]
+   }
+  ]
+ },
+ {
+  "stats": [
+   "trap_detonation_radius_+%"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "[Trap|Traps] thrown by Supported Skills have {0}% more [Trigger] range",
+    "h": []
+   },
+   {
+    "c": [
+     "#|-1"
+    ],
+    "t": "[Trap|Traps] thrown by Supported Skills have {0}% less [Trigger] range",
     "h": [
      "negate",
      "1"
@@ -15995,6 +16952,35 @@
      "#"
     ],
     "t": "Tire {0} Flèches",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
+   "num_additional_projectiles_per_darkness_consumed"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#",
+     "table_only"
+    ],
+    "t": "[Projectile|Projectiles] de base supplémentaires par [Darkness|Ténèbres]@{0}",
+    "h": []
+   },
+   {
+    "c": [
+     "1"
+    ],
+    "t": "Tire un [Projectile|Projectile] supplémentaire par\\n[Darkness|Ténèbres] dépensées lors d'une [Ambushing|Embuscade]",
+    "h": []
+   },
+   {
+    "c": [
+     "2|#"
+    ],
+    "t": "Tire {0} [Projectile|Projectiles] supplémentaires par\\n[Darkness|Ténèbres] dépensées lors d'une [Ambushing|Embuscade]",
     "h": []
    }
   ]
@@ -16933,6 +17919,35 @@
  },
  {
   "stats": [
+   "blade_vortex_number_of_extractions_per_use_time"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#",
+     "gem_quality"
+    ],
+    "t": "[Hit|Hits] up to {0:+d} targets per [Attack] time",
+    "h": []
+   },
+   {
+    "c": [
+     "1"
+    ],
+    "t": "[Hit|Hits] one [Impale|Impaled] target per [Attack] time to create a blade\\nRemoves an [Impale] from a [Corpse] instead if no target was [Hit]",
+    "h": []
+   },
+   {
+    "c": [
+     "2|#"
+    ],
+    "t": "[Hit|Hits] up to {0} targets per [Attack] time\\nRemoves [Impale|Impales] from [Corpse|Corpses] instead if no target was [Hit]",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
    "active_skill_impale_magnitude_+%_final"
   ],
   "rows": [
@@ -16966,6 +17981,102 @@
     ],
     "t": "• Les [Impale|Empalements] infligés sont [SpectralImpale|Spectraux]",
     "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
+   "eclipse_base_darkness_drain_per_minute",
+   "eclipse_darkness_drain_+%",
+   "eclipse_duration_until_darkness_drain_starts_ms",
+   "eclipse_darkness_drain_update_delay_ms"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#",
+     "#",
+     "#",
+     "#",
+     "gem_quality"
+    ],
+    "t": "{2:+d} seconds to [Darkness] loss grace period\\n{0:+d} [Darkness] lost per second",
+    "h": [
+     "per_minute_to_per_second_2dp_if_required",
+     "1",
+     "milliseconds_to_seconds_2dp_if_required",
+     "3"
+    ]
+   },
+   {
+    "c": [
+     "#",
+     "#",
+     "#",
+     "1000",
+     "table_only"
+    ],
+    "t": "[Darkness] loss grace period\\n[Darkness] lost per second\\nIncreased [Darkness] lost per second@{2}s\\n{0}\\n{1}%",
+    "h": [
+     "per_minute_to_per_second_2dp_if_required",
+     "1",
+     "milliseconds_to_seconds_2dp_if_required",
+     "3",
+     "milliseconds_to_seconds_2dp_if_required",
+     "4"
+    ]
+   },
+   {
+    "c": [
+     "#",
+     "#",
+     "#",
+     "#",
+     "table_only"
+    ],
+    "t": "[Darkness] loss grace period\\n[Darkness] lost per {3} seconds\\nIncreased [Darkness] lost per {3} seconds@{2}s\\n{0}\\n{1}%",
+    "h": [
+     "per_minute_to_per_second_2dp_if_required",
+     "1",
+     "milliseconds_to_seconds_2dp_if_required",
+     "3",
+     "milliseconds_to_seconds_2dp_if_required",
+     "4"
+    ]
+   },
+   {
+    "c": [
+     "#",
+     "#",
+     "#",
+     "1000"
+    ],
+    "t": "[Attack|Attacks] count as being used from [Stealth] and\\nexpending maximum [Darkness]\\n[Shade|Shades]' durations are paused\\nAfter the first {2} seconds, drains {0} [Darkness] per\\nsecond, increasing by {1}% each second",
+    "h": [
+     "per_minute_to_per_second_2dp_if_required",
+     "1",
+     "milliseconds_to_seconds_2dp_if_required",
+     "3",
+     "milliseconds_to_seconds_2dp_if_required",
+     "4"
+    ]
+   },
+   {
+    "c": [
+     "#",
+     "#",
+     "#",
+     "#"
+    ],
+    "t": "[Attack|Attacks] count as being used from [Stealth] and\\nexpending maximum [Darkness]\\n[Shade|Shades]' durations are paused\\nAfter the first {2} seconds, drains {0} [Darkness] per\\n{3} seconds, increasing by {1}% each time",
+    "h": [
+     "per_minute_to_per_second_2dp_if_required",
+     "1",
+     "milliseconds_to_seconds_2dp_if_required",
+     "3",
+     "milliseconds_to_seconds_2dp_if_required",
+     "4"
+    ]
    }
   ]
  },
@@ -17250,6 +18361,30 @@
      "#|-1"
     ],
     "t": "Les [Hit|Touches] activent immédiatement les [WindBlades|Lames de vent] présentes sur les cibles, comme si elles avaient emmagasinné {0}% de Perte de Dégâts",
+    "h": [
+     "negate",
+     "1"
+    ]
+   }
+  ]
+ },
+ {
+  "stats": [
+   "active_skill_cooldown_speed_+%_while_in_stealth"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "{0}% increased Cooldown Recovery Speed if used while you have [Stealth]",
+    "h": []
+   },
+   {
+    "c": [
+     "#|-1"
+    ],
+    "t": "{0}% reduced Cooldown Recovery Speed if used while you have [Stealth]",
     "h": [
      "negate",
      "1"
@@ -18358,6 +19493,20 @@
  },
  {
   "stats": [
+   "apply_weakness_for_%_of_max_health_on_hit"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "[InflictWeakness|Inflicts] a [Weakness] equal to {0}% of the target's maximum Life, or 16% if they are [HeavyStun|Heavy Stunned]",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
    "arc_chains_gained_from_infusion_consumption"
   ],
   "rows": [
@@ -18832,6 +19981,33 @@
     "t": "Peut [Block|Bloquer] les [Hit|Dégâts] des [Projectile|Projectiles] des Ennemis dans un rayon de {0} mètres",
     "h": [
      "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ]
+ },
+ {
+  "stats": [
+   "base_maximum_channel_time_ms"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1000"
+    ],
+    "t": "Le temps de [Channelling|Canalisation] maximal est de {0} seconde",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Le temps de [Channelling|Canalisation] maximal est de {0} secondes",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
      "1"
     ]
    }
@@ -19896,6 +21072,41 @@
  },
  {
   "stats": [
+   "darkness_gained_+%_final_from_eclipse_to_grant"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#|-1",
+     "table_only"
+    ],
+    "t": "Less [Darkness] gained@{0}%",
+    "h": [
+     "negate",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "{0}% more [Darkness] gained while active",
+    "h": []
+   },
+   {
+    "c": [
+     "#|-1"
+    ],
+    "t": "{0}% less [Darkness] gained while active",
+    "h": [
+     "negate",
+     "1"
+    ]
+   }
+  ]
+ },
+ {
+  "stats": [
    "debuff_time_passed_+%"
   ],
   "rows": [
@@ -20499,6 +21710,20 @@
      "negate",
      "3"
     ]
+   }
+  ]
+ },
+ {
+  "stats": [
+   "dummy_+_maximum_number_of_blade_pillars_allowed"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "{0:+d} à la [Limit|Limite] de Lames enfouies [Trigger|Déclenchées] de cette manière",
+    "h": []
    }
   ]
  },
@@ -21815,6 +23040,70 @@
     ],
     "t": "{0}% de chances qu'il y ait une Éruption supplémentaire au premier impact",
     "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
+   "machinations_area_of_effect_+%_final"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#",
+     "table_only"
+    ],
+    "t": "Davantage de Zone d'effet octroyé@{0}%",
+    "h": []
+   },
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "Les [Trap|Pièges] [Trigger|Déclenchés] ont {0}% Davantage de Zone d'effet",
+    "h": []
+   },
+   {
+    "c": [
+     "#|-1"
+    ],
+    "t": "Les [Trap|Pièges] [Trigger|Déclenchés] ont {0}% de Perte de Zone d'effet",
+    "h": [
+     "negate",
+     "1"
+    ]
+   }
+  ]
+ },
+ {
+  "stats": [
+   "machinations_damage_+%_final"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#",
+     "table_only"
+    ],
+    "t": "Davantage de Dégâts octroyé@{0}%",
+    "h": []
+   },
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "Les [Trap|Pièges] [Trigger|Déclenchés] ont {0}% Davantage de Dégâts",
+    "h": []
+   },
+   {
+    "c": [
+     "#|-1"
+    ],
+    "t": "Les [Trap|Pièges] [Trigger|Déclenchés] ont {0}% de Perte de Dégâts",
+    "h": [
+     "negate",
+     "1"
+    ]
    }
   ]
  },
@@ -24489,6 +25778,38 @@
     "t": "Peut Toucher chaque Ennemi une seule fois toutes les {0} secondes",
     "h": [
      "milliseconds_to_seconds_2dp",
+     "1"
+    ]
+   }
+  ]
+ },
+ {
+  "stats": [
+   "world_cutter_damage_+%_final_per_additional_stage"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#",
+     "table_only"
+    ],
+    "t": "Davantage de Dégâts par Palier@{0}%",
+    "h": []
+   },
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "{0}% Davantage de Dégâts par Palier",
+    "h": []
+   },
+   {
+    "c": [
+     "#|-1"
+    ],
+    "t": "{0}% de Perte de Dégâts par Palier",
+    "h": [
+     "negate",
      "1"
     ]
    }
@@ -48196,6 +49517,20 @@
  },
  {
   "stats": [
+   "apply_X_armour_break_to_targets_when_applying_parry_with_supported_skills"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Supported skills [ArmourBreak|Break] {0} [Armour] when inflicting [ParriedDebuff|Parried]",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
    "armour_break_%_of_armour_on_heavy_stunning"
   ],
   "rows": [
@@ -65822,6 +67157,20 @@
  },
  {
   "stats": [
+   "base_frenzy_charge_skip_consume_chance_%"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "Les Aptitudes ont {0}% de chances de ne pas retirer de [Charges|Charges] de frénésie tout en bénéficiant de l'effet de la consommation",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
    "base_gain_x_rage_on_hit"
   ],
   "rows": [
@@ -71971,6 +73320,30 @@
      "#|-1"
     ],
     "t": "{0}% de Réduction de Dégâts si vous avez consommé une [Charges|Charge de frénésie] au cours des 8 dernières secondes",
+    "h": [
+     "negate",
+     "1"
+    ]
+   }
+  ]
+ },
+ {
+  "stats": [
+   "damage_+%_if_consumed_frenzy_charge_recently"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "Vous avez {0}% d'Augmentation de Dégâts si vous avez consommé une [Charges|Charge de frénésie] [Recently|Récemment]",
+    "h": []
+   },
+   {
+    "c": [
+     "#|-1"
+    ],
+    "t": "Vous avez {0}% de Réduction de Dégâts si vous avez consommé une [Charges|Charge de frénésie] [Recently|Récemment]",
     "h": [
      "negate",
      "1"
@@ -78694,6 +80067,20 @@
      "#"
     ],
     "t": "Les Aptitudes gagnent {0} de [Glory|Gloire] toutes les 2 secondes pour chaque monstre [Rarity|Rare ou Unique] dans votre [Presence|Présence]",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
+   "gain_X_glory_when_a_shade_is_created"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "Vous générez {0} de [Glory|Gloire] pour chaque [Shade|Ombre] que vous créez",
     "h": []
    }
   ]
@@ -112134,6 +113521,20 @@
  },
  {
   "stats": [
+   "support_deaths_fury_gain_x%_of_darkness_consumed_as_rage"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Supported Skills grant [Rage] equal to {0}% of [Darkness] [Consume|Consumed]",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
    "support_fast_forward_detonation_time_+%_final"
   ],
   "rows": [
@@ -120751,6 +122152,61 @@
  },
  {
   "stats": [
+   "skeletal_chains_aoe_%_health_dealt_as_physical_damage"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#",
+     "table_only"
+    ],
+    "t": "Vie de [Minion|Créature] Sacrifiée pour des Dégâts [Physical|Physiques]@{0}%",
+    "h": []
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Sacrifie {0}% de la Vie maximale d'une [Minion|Créature] pouvant subir des Dégâts pour infliger un montant équivalent de Dégâts [Physical|Physiques]",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Abyssal Pact"
+  ]
+ },
+ {
+  "stats": [
+   "active_skill_base_area_of_effect_radius"
+  ],
+  "rows": [
+   {
+    "c": [
+     "10"
+    ],
+    "t": "Rayon des dégâts : {0} mètre",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Rayon des dégâts : {0} mètres",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Abyssal Pact"
+  ]
+ },
+ {
+  "stats": [
    "active_skill_base_area_of_effect_radius"
   ],
   "rows": [
@@ -121890,6 +123346,161 @@
   ],
   "skill": [
    "Apocalypse"
+  ]
+ },
+ {
+  "stats": [
+   "base_cooldown_modifiable_repeat_interval_ms"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1000"
+    ],
+    "t": "Imprègne complètement votre [Parry|Parade] en {0} seconde",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Imprègne complètement votre [Parry|Parade] en {0} secondes",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Arcane Parry"
+  ]
+ },
+ {
+  "stats": [
+   "skill_grants_maximum_active_block_distance_+"
+  ],
+  "rows": [
+   {
+    "c": [
+     "10"
+    ],
+    "t": "{0:+d} mètre à la portée de la [Parry|Parade] tant qu'elle est complètement Imprégnée",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "{0:+d} mètres à la portée de la [Parry|Parade] tant qu'elle est complètement Imprégnée",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Arcane Parry"
+  ]
+ },
+ {
+  "stats": [
+   "active_skill_base_area_of_effect_radius"
+  ],
+  "rows": [
+   {
+    "c": [
+     "10"
+    ],
+    "t": "Rayon de la Vague : {0} mètre",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Rayon de la Vague : {0} mètres",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Arcane Parry"
+  ]
+ },
+ {
+  "stats": [
+   "skill_grants_mana_leech_from_physical_main_hand_attack_damage_permyriad"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "Grants the Arcane Enhancement [Buff], causing you to [ManaLeech|Leech] {0}% of [Physical] [Attack] damage as Mana",
+    "h": [
+     "divide_by_one_hundred",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Arcane Parry"
+  ]
+ },
+ {
+  "stats": [
+   "base_skill_effect_duration",
+   "skill_effect_duration"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#",
+     "#",
+     "table_only"
+    ],
+    "t": "Arcane Enhancement duration@{1}s",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "2"
+    ]
+   },
+   {
+    "c": [
+     "1000",
+     "#"
+    ],
+    "t": "Arcane Enhancement duration is {0} second",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#",
+     "#"
+    ],
+    "t": "Arcane Enhancement duration is {0} seconds",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Arcane Parry"
   ]
  },
  {
@@ -123312,6 +124923,1204 @@
     "c": [
      "10"
     ],
+    "t": "Rayon de l'explosion et de [ShockedGround|Sol électrocutant] : {0} mètre",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Rayon de l'explosion et de [ShockedGround|Sol électrocutant] : {0} mètres",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Blade Conduit"
+  ]
+ },
+ {
+  "stats": [
+   "base_skill_effect_duration"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1000"
+    ],
+    "t": "Durée du [ShockedGround|Sol électrocutant] : {0} seconde",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Durée du [ShockedGround|Sol électrocutant] : {0} secondes",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Blade Conduit"
+  ]
+ },
+ {
+  "stats": [
+   "active_skill_base_secondary_area_of_effect_radius"
+  ],
+  "rows": [
+   {
+    "c": [
+     "10"
+    ],
+    "t": "Le rayon des dégâts de la Plongée est de {0} mètre",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Le rayon des dégâts de la Plongée est de {0} mètres",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Blade Plunge"
+  ]
+ },
+ {
+  "stats": [
+   "base_skill_effect_duration"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1"
+    ],
+    "t": "La durée des Lames est de {0} seconde",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "La durée des Lames est de {0} secondes",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Blade Plunge"
+  ]
+ },
+ {
+  "stats": [
+   "skill_specific_stat_description_mode"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "[Trigger|Déclenche] Lame enfouie à l'endroit où la fissure prend fin",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Blade Plunge"
+  ]
+ },
+ {
+  "stats": [
+   "active_skill_base_area_of_effect_radius"
+  ],
+  "rows": [
+   {
+    "c": [
+     "10",
+     "gem_quality"
+    ],
+    "t": "Rayon de l'explosion : {0} mètre",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "10"
+    ],
+    "t": "Rayon de l'explosion : {0} mètre",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "10"
+    ],
+    "t": "Rayon de l'explosion : {0} mètre",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Rayon de l'explosion : {0} mètres",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Blade Plunge"
+  ]
+ },
+ {
+  "stats": [
+   "plunging_blade_damage_+%_final_at_max_charge"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#|-1"
+    ],
+    "t": "Les explosions des Lames préparées ont {0}% de Perte de Dégâts",
+    "h": []
+   },
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "Les explosions des Lames préparées infligent {0}% Davantage de Dégâts",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Blade Plunge"
+  ]
+ },
+ {
+  "stats": [
+   "plunging_blade_explosion_base_radius_+_at_max_charge"
+  ],
+  "rows": [
+   {
+    "c": [
+     "10"
+    ],
+    "t": "Les explosions des Lames préparées ont {0:+d} mètre de rayon",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Les explosions des Lames préparées ont {0:+d} mètres de rayon",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Blade Plunge"
+  ]
+ },
+ {
+  "stats": [
+   "plunging_blade_physical_damage_%_to_convert_to_lightning_when_blade_is_charged"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Les explosions des Lames chargées [Conversion|Convertissent] {0}% de leurs Dégâts [Physical|Physiques] en Dégâts de [Lightning|Foudre] et projettent des éclairs sur les ennemis à proximité",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Blade Plunge"
+  ]
+ },
+ {
+  "stats": [
+   "display_skill_hits_with_both_weapons_when_dual_wielding",
+   "active_skill_damage_+%_final_while_dual_wielding",
+   "active_skill_attack_speed_+%_final_while_dual_wielding",
+   "attack_speed_modifiers_apply_to_over_time_cost"
+  ],
+  "rows": [
+   {
+    "c": [
+     "0",
+     "0",
+     "0",
+     "#"
+    ],
+    "t": "Les Modificateurs affectant la Vitesse d'[Attack|Attaque] affectent également le coût de cette Aptitude",
+    "h": []
+   },
+   {
+    "c": [
+     "#",
+     "0",
+     "0",
+     "0"
+    ],
+    "t": "Les deux armes [Hit|Touchent] séparément tant que vous [DualWield|Maniez deux armes]",
+    "h": []
+   },
+   {
+    "c": [
+     "0",
+     "1|#",
+     "0",
+     "0"
+    ],
+    "t": "{1}% Davantage de Dégâts tant que vous [DualWield|Maniez deux armes]",
+    "h": []
+   },
+   {
+    "c": [
+     "0",
+     "#|-1",
+     "0",
+     "0"
+    ],
+    "t": "{1}% de Perte de Dégâts tant que vous [DualWield|Maniez deux armes]",
+    "h": [
+     "negate",
+     "2"
+    ]
+   },
+   {
+    "c": [
+     "#",
+     "1|#",
+     "0",
+     "0"
+    ],
+    "t": "Tant que vous [DualWield|Maniez deux armes], les deux armes [Hit|Touchent] séparément avec {1}%\\nDavantage de Dégâts",
+    "h": []
+   },
+   {
+    "c": [
+     "#",
+     "#|-1",
+     "0",
+     "0"
+    ],
+    "t": "Tant que vous [DualWield|Maniez deux armes], les deux armes [Hit|Touchent] séparément avec {1}%\\nde Perte de Dégâts",
+    "h": [
+     "negate",
+     "2"
+    ]
+   },
+   {
+    "c": [
+     "0",
+     "0",
+     "1|#",
+     "0"
+    ],
+    "t": "{2}% Davantage de Vitesse d'attaque tant que vous [DualWield|Maniez deux armes]",
+    "h": []
+   },
+   {
+    "c": [
+     "0",
+     "0",
+     "#|-1",
+     "0"
+    ],
+    "t": "{2}% de Perte de Vitesse d'attaque tant que vous [DualWield|Maniez deux armes]",
+    "h": [
+     "negate",
+     "3"
+    ]
+   },
+   {
+    "c": [
+     "#",
+     "0",
+     "1|#",
+     "0"
+    ],
+    "t": "Tant que vous [DualWield|Maniez deux armes], {2}% Davantage de Vitesse d'attaque et les deux armes [Hit|Touchent] séparément",
+    "h": []
+   },
+   {
+    "c": [
+     "#",
+     "0",
+     "#|-1",
+     "0"
+    ],
+    "t": "Tant que vous [DualWield|Maniez deux armes], {2}% de Perte de Vitesse d'attaque et les deux armes [Hit|Touchent] séparément",
+    "h": [
+     "negate",
+     "3"
+    ]
+   },
+   {
+    "c": [
+     "0",
+     "1|#",
+     "1|#",
+     "0"
+    ],
+    "t": "{1}% Davantage de Dégâts et {2}% Davantage de\\nVitesse d'attaque tant que vous [DualWield|Maniez deux armes]",
+    "h": []
+   },
+   {
+    "c": [
+     "0",
+     "1|#",
+     "#|-1",
+     "0"
+    ],
+    "t": "{1}% Davantage de Dégâts et {2}% de Perte de\\nVitesse d'attaque tant que vous [DualWield|Maniez deux armes]",
+    "h": [
+     "negate",
+     "3"
+    ]
+   },
+   {
+    "c": [
+     "0",
+     "#|-1",
+     "1|#",
+     "0"
+    ],
+    "t": "{1}% de Perte de Dégâts et {2}% Davantage de\\nVitesse d'attaque tant que vous [DualWield|Maniez deux armes]",
+    "h": [
+     "negate",
+     "2"
+    ]
+   },
+   {
+    "c": [
+     "0",
+     "#|-1",
+     "#|-1",
+     "0"
+    ],
+    "t": "{1}% de Perte de Dégâts et {2}% de Perte de\\nVitesse d'attaque tant que vous [DualWield|Maniez deux armes]",
+    "h": [
+     "negate",
+     "2",
+     "negate",
+     "3"
+    ]
+   },
+   {
+    "c": [
+     "#",
+     "1|#",
+     "1|#",
+     "0"
+    ],
+    "t": "Tant que vous [DualWield|Maniez deux armes], {2}% Davantage de Vitesse d'attaque et les deux armes [Hit|Touchent] séparément avec {1}% Davantage de Dégâts",
+    "h": []
+   },
+   {
+    "c": [
+     "#",
+     "1|#",
+     "#|-1",
+     "0"
+    ],
+    "t": "Tant que vous [DualWield|Maniez deux armes], {2}% de Perte de Vitesse d'attaque et les deux armes [Hit|Touchent] séparément avec {1}% Davantage de Dégâts",
+    "h": [
+     "negate",
+     "3"
+    ]
+   },
+   {
+    "c": [
+     "#",
+     "#|-1",
+     "1|#",
+     "0"
+    ],
+    "t": "Tant que vous [DualWield|Maniez deux armes], {2}% Davantage de Vitesse d'attaque et les deux armes [Hit|Touchent] séparément avec {1}% de Perte de Dégâts",
+    "h": [
+     "negate",
+     "2"
+    ]
+   },
+   {
+    "c": [
+     "#",
+     "#|-1",
+     "#|-1",
+     "0"
+    ],
+    "t": "Tant que vous [DualWield|Maniez deux armes], {2}% de Perte de Vitesse d'attaque et les deux armes [Hit|Touchent] séparément avec {1}% de Perte de Dégâts",
+    "h": [
+     "negate",
+     "2",
+     "negate",
+     "3"
+    ]
+   },
+   {
+    "c": [
+     "#",
+     "0",
+     "0",
+     "#"
+    ],
+    "t": "Les deux armes [Hit|Touchent] séparément tant que vous [DualWield|Maniez deux armes]\\nLes Modificateurs affectant la Vitesse d'[Attack|Attaque] affectent également le coût de cette Aptitude",
+    "h": []
+   },
+   {
+    "c": [
+     "0",
+     "1|#",
+     "0",
+     "#"
+    ],
+    "t": "{1}% Davantage de Dégâts tant que vous [DualWield|Maniez deux armes]\\nLes Modificateurs affectant la Vitesse d'[Attack|Attaque] affectent également le coût de cette Aptitude",
+    "h": []
+   },
+   {
+    "c": [
+     "0",
+     "#|-1",
+     "0",
+     "#"
+    ],
+    "t": "{1}% de Perte de Dégâts tant que vous [DualWield|Maniez deux armes]\\nLes Modificateurs affectant la Vitesse d'[Attack|Attaque] affectent également le coût de cette Aptitude",
+    "h": [
+     "negate",
+     "2"
+    ]
+   },
+   {
+    "c": [
+     "#",
+     "1|#",
+     "0",
+     "#"
+    ],
+    "t": "Tant que vous [DualWield|Maniez deux armes], les deux armes [Hit|Touchent] séparément avec {1}% Davantage de Dégâts\\nLes Modificateurs affectant la Vitesse d'[Attack|Attaque] affectent également le coût de cette Aptitude",
+    "h": []
+   },
+   {
+    "c": [
+     "#",
+     "#|-1",
+     "0",
+     "#"
+    ],
+    "t": "Tant que vous [DualWield|Maniez deux armes], les deux armes [Hit|Touchent] séparément avec {1}% de Perte de Dégâts\\nLes Modificateurs affectant la Vitesse d'[Attack|Attaque] affectent également le coût de cette Aptitude",
+    "h": [
+     "negate",
+     "2"
+    ]
+   },
+   {
+    "c": [
+     "0",
+     "0",
+     "1|#",
+     "#"
+    ],
+    "t": "{2}% Davantage de Vitesse d'attaque tant que vous [DualWield|Maniez deux armes]\\nLes autres Modificateurs affectant la Vitesse d'[Attack|Attaque] affectent également le coût de cette Aptitude",
+    "h": []
+   },
+   {
+    "c": [
+     "0",
+     "0",
+     "#|-1",
+     "#"
+    ],
+    "t": "{2}% de Perte de Vitesse d'attaque tant que vous [DualWield|Maniez deux armes]\\nLes autres Modificateurs affectant la Vitesse d'[Attack|Attaque] affectent également le coût de cette Aptitude",
+    "h": [
+     "negate",
+     "3"
+    ]
+   },
+   {
+    "c": [
+     "#",
+     "0",
+     "1|#",
+     "#"
+    ],
+    "t": "Tant que vous [DualWield|Maniez deux armes], {2}% Davantage de Vitesse d'attaque et les deux armes [Hit|Touchent] séparément\\nLes autres Modificateurs affectant la Vitesse d'[Attack|Attaque] affectent également le coût de cette Aptitude",
+    "h": []
+   },
+   {
+    "c": [
+     "#",
+     "0",
+     "#|-1",
+     "#"
+    ],
+    "t": "Tant que vous [DualWield|Maniez deux armes], {2}% de Perte de Vitesse d'attaque et les deux armes [Hit|Touchent] séparément\\nLes autres Modificateurs affectant la Vitesse d'[Attack|Attaque] affectent également le coût de cette Aptitude",
+    "h": [
+     "negate",
+     "3"
+    ]
+   },
+   {
+    "c": [
+     "0",
+     "1|#",
+     "1|#",
+     "#"
+    ],
+    "t": "{1}% Davantage de Dégâts et {2}% Davantage de\\nVitesse d'attaque tant que vous [DualWield|Maniez deux armes]\\nLes autres Modificateurs affectant la Vitesse d'[Attack|Attaque] affectent également le coût de cette Aptitude",
+    "h": []
+   },
+   {
+    "c": [
+     "0",
+     "1|#",
+     "#|-1",
+     "#"
+    ],
+    "t": "{1}% Davantage de Dégâts et {2}% de Perte de\\nVitesse d'attaque tant que vous [DualWield|Maniez deux armes]\\nLes autres Modificateurs affectant la Vitesse d'[Attack|Attaque] affectent également le coût de cette Aptitude",
+    "h": [
+     "negate",
+     "3"
+    ]
+   },
+   {
+    "c": [
+     "0",
+     "#|-1",
+     "1|#",
+     "#"
+    ],
+    "t": "{1}% de Perte de Dégâts et {2}% Davantage de\\nVitesse d'attaque tant que vous [DualWield|Maniez deux armes]\\nLes autres Modificateurs affectant la Vitesse d'[Attack|Attaque] affectent également le coût de cette Aptitude",
+    "h": [
+     "negate",
+     "2"
+    ]
+   },
+   {
+    "c": [
+     "0",
+     "#|-1",
+     "#|-1",
+     "#"
+    ],
+    "t": "{1}% de Perte de Dégâts et {2}% de Perte de\\nVitesse d'attaque tant que vous [DualWield|Maniez deux armes]\\nLes autres Modificateurs affectant la Vitesse d'[Attack|Attaque] affectent également le coût de cette Aptitude",
+    "h": [
+     "negate",
+     "2",
+     "negate",
+     "3"
+    ]
+   },
+   {
+    "c": [
+     "#",
+     "1|#",
+     "1|#",
+     "#"
+    ],
+    "t": "Tant que vous [DualWield|Maniez deux armes], {2}% Davantage de Vitesse d'attaque et les deux armes [Hit|Touchent] séparément avec {1}% Davantage de Dégâts\\nLes autres Modificateurs affectant la Vitesse d'[Attack|Attaque] affectent également le coût de cette Aptitude",
+    "h": []
+   },
+   {
+    "c": [
+     "#",
+     "1|#",
+     "#|-1",
+     "#"
+    ],
+    "t": "Tant que vous [DualWield|Maniez deux armes], {2}% de Perte de Vitesse d'attaque et les deux armes [Hit|Touchent] séparément avec {1}% Davantage de Dégâts\\nLes autres Modificateurs affectant la Vitesse d'[Attack|Attaque] affectent également le coût de cette Aptitude",
+    "h": [
+     "negate",
+     "3"
+    ]
+   },
+   {
+    "c": [
+     "#",
+     "#|-1",
+     "1|#",
+     "#"
+    ],
+    "t": "Tant que vous [DualWield|Maniez deux armes], {2}% Davantage de Vitesse d'attaque et les deux armes [Hit|Touchent] séparément avec {1}% de Perte de Dégâts\\nLes autres Modificateurs affectant la Vitesse d'[Attack|Attaque] affectent également le coût de cette Aptitude",
+    "h": [
+     "negate",
+     "2"
+    ]
+   },
+   {
+    "c": [
+     "#",
+     "#|-1",
+     "#|-1",
+     "#"
+    ],
+    "t": "Tant que vous [DualWield|Maniez deux armes], {2}% de Perte de Vitesse d'attaque et les deux armes [Hit|Touchent] séparément avec {1}% de Perte de Dégâts\\nLes autres Modificateurs affectant la Vitesse d'[Attack|Attaque] affectent également le coût de cette Aptitude",
+    "h": [
+     "negate",
+     "2",
+     "negate",
+     "3"
+    ]
+   }
+  ],
+  "skill": [
+   "Blade Plunge"
+  ]
+ },
+ {
+  "stats": [
+   "active_skill_base_area_of_effect_radius"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#",
+     "gem_quality"
+    ],
+    "t": "{0:+d} mètres au rayon de projection des rayons",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Projette des rayons sur les cibles dans un rayon de {0} mètre",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Blade Plunge"
+  ]
+ },
+ {
+  "stats": [
+   "blade_pillar_number_of_beams_to_create"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#",
+     "table_only"
+    ],
+    "t": "Cibles frappées par des rayons@{0}",
+    "h": []
+   },
+   {
+    "c": [
+     "1"
+    ],
+    "t": "Projette des rayons sur {0} cible",
+    "h": []
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Projette des rayons sur {0} cibles",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Blade Plunge"
+  ]
+ },
+ {
+  "stats": [
+   "plunging_blade_damage_+%_final_at_max_charge"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#|-1"
+    ],
+    "t": "Les explosions des Lames préparées ont {0}% de Perte de Dégâts",
+    "h": []
+   },
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "Les explosions des Lames préparées infligent {0}% Davantage de Dégâts",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Blade Plunge"
+  ]
+ },
+ {
+  "stats": [
+   "plunging_blade_explosion_base_radius_+_at_max_charge"
+  ],
+  "rows": [
+   {
+    "c": [
+     "10"
+    ],
+    "t": "Les explosions des Lames préparées ont {0:+d} mètre de rayon",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Les explosions des Lames préparées ont {0:+d} mètres de rayon",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Blade Plunge"
+  ]
+ },
+ {
+  "stats": [
+   "active_skill_base_area_of_effect_radius"
+  ],
+  "rows": [
+   {
+    "c": [
+     "10"
+    ],
+    "t": "Le rayon du [BloodGround|Sol ensanglanté] est de {0} mètre",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Le rayon du [BloodGround|Sol ensanglanté] est de {0} mètres",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Blade Plunge"
+  ]
+ },
+ {
+  "stats": [
+   "base_skill_effect_duration"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1"
+    ],
+    "t": "La durée du [BloodGround|Sol ensanglanté] une fois la [Channelling|Canalisation] terminée est de {0} seconde",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "La durée du [BloodGround|Sol ensanglanté] une fois la [Channelling|Canalisation] terminée est de {0} secondes",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Blade Plunge"
+  ]
+ },
+ {
+  "stats": [
+   "active_skill_base_area_of_effect_radius"
+  ],
+  "rows": [
+   {
+    "c": [
+     "10"
+    ],
+    "t": "Le rayon des Disques est de {0} mètre",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Le rayon des Disques est de {0} mètres",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Blade Plunge"
+  ]
+ },
+ {
+  "stats": [
+   "base_skill_effect_duration"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1000"
+    ],
+    "t": "La durée des Disques est de {0} seconde",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "La durée des Disques est de {0} secondes",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Blade Plunge"
+  ]
+ },
+ {
+  "stats": [
+   "sand_disk_final_area_of_effect_+%_final"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "Les Disques gagnent jusqu'à {0}% Davantage de Zone d'effet à mesure que leur durée de base s'écoule",
+    "h": []
+   },
+   {
+    "c": [
+     "#|-1"
+    ],
+    "t": "Les Disques perdent jusqu'à {0}% de Zone d'effet à mesure que leur durée de base s'écoule",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Blade Plunge"
+  ]
+ },
+ {
+  "stats": [
+   "active_skill_base_area_of_effect_radius"
+  ],
+  "rows": [
+   {
+    "c": [
+     "10"
+    ],
+    "t": "Le rayon d'Extraction est de {0} mètre",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Le rayon d'Extraction est de {0} mètres",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Blade Vortex"
+  ]
+ },
+ {
+  "stats": [
+   "blade_vortex_remove_up_to_X_impale_stacks_from_corpses"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Les Modificateurs affectant le nombre d'[Impale|Empalements] Extraits s'appliquent également au nombre d'[Impale|Empalements] retirés des [Corpse|Cadavres]",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Blade Vortex"
+  ]
+ },
+ {
+  "stats": [
+   "active_skill_base_area_of_effect_radius"
+  ],
+  "rows": [
+   {
+    "c": [
+     "10"
+    ],
+    "t": "Le rayon des Lames est de {0} mètre",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Le rayon des Lames est de {0} mètres",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Blade Vortex"
+  ]
+ },
+ {
+  "stats": [
+   "active_skill_base_secondary_area_of_effect_radius"
+  ],
+  "rows": [
+   {
+    "c": [
+     "10"
+    ],
+    "t": "Le rayon d'orbite des Lames est de {0} mètre",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Le rayon d'orbite des Lames est de {0} mètres",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Blade Vortex"
+  ]
+ },
+ {
+  "stats": [
+   "blade_vortex_maximum_number_of_hits_per_blade"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#",
+     "gem_quality"
+    ],
+    "t": "Nombre maximal de [Hit|Touches] par Lame@{0}",
+    "h": []
+   },
+   {
+    "c": [
+     "1"
+    ],
+    "t": "Les Lames (hors armes) se désintègrent après {0} [Hit|Touche]",
+    "h": []
+   },
+   {
+    "c": [
+     "2|#"
+    ],
+    "t": "Les Lames (hors armes) se désintègrent après {0} [Hit|Touches]",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Blade Vortex"
+  ]
+ },
+ {
+  "stats": [
+   "blade_vortex_blade_hits_vs_normal_and_magic_monsters_use_+%_durability"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#|-1",
+     "table_only"
+    ],
+    "t": "Désintégration plus lente contre Monstres [Rarity|Normaux]/[Rarity|Magiques]@{0}%",
+    "h": [
+     "negate",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "Les Lames se désintègrent {0}% plus rapidement contre\\nles Monstres [Rarity|Normaux] et [Rarity|Magiques]",
+    "h": []
+   },
+   {
+    "c": [
+     "#|-1"
+    ],
+    "t": "Les Lames se désintègrent {0}% plus lentement contre\\nles Monstres [Rarity|Normaux] et [Rarity|Magiques]",
+    "h": [
+     "negate",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Blade Vortex"
+  ]
+ },
+ {
+  "stats": [
+   "blade_vortex_poisoned_blades_have_poison_effect_+%_final"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#",
+     "table_only"
+    ],
+    "t": "Davantage d'[BuffMagnitude|Amplitude] du [Poison|Poison] pour les Lames empoisonnées@{0}%",
+    "h": []
+   },
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "Les Lames Extraites sur des cibles [Poison|Empoisonnées] [Poison|Empoisonnent] au\\n[Hit|Toucher], avec {0}% Davantage d'[BuffMagnitude|Amplitude]",
+    "h": []
+   },
+   {
+    "c": [
+     "#|-1"
+    ],
+    "t": "Les Lames Extraites sur des cibles [Poison|Empoisonnées] [Poison|Empoisonnent] au\\n[Hit|Toucher], avec {0}% de Perte d'[BuffMagnitude|Amplitude]",
+    "h": [
+     "negate",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Blade Vortex"
+  ]
+ },
+ {
+  "stats": [
+   "blade_vortex_damage_+%_final_per_additional_impale_extracted"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#",
+     "table_only"
+    ],
+    "t": "Davantage de Dégâts par [Impale|Empalement] supplémentaire Extrait@{0}%",
+    "h": []
+   },
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "Les Lames infligent {0}% Davantage de Dégâts pour chaque [Impale|Empalement]\\nsupplémentaire Extrait pour les créer",
+    "h": []
+   },
+   {
+    "c": [
+     "#|-1"
+    ],
+    "t": "Les Lames ont {0}% de Perte de Dégâts pour chaque [Impale|Empalement]\\nsupplémentaire Extrait pour les créer",
+    "h": [
+     "negate",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Blade Vortex"
+  ]
+ },
+ {
+  "stats": [
+   "active_skill_base_area_of_effect_radius"
+  ],
+  "rows": [
+   {
+    "c": [
+     "10"
+    ],
     "t": "Rayon de l'explosion : {0} mètre",
     "h": [
      "divide_by_ten_1dp_if_required",
@@ -123355,6 +126164,113 @@
   ],
   "skill": [
    "Bleeding Concoction"
+  ]
+ },
+ {
+  "stats": [
+   "active_skill_base_area_of_effect_radius"
+  ],
+  "rows": [
+   {
+    "c": [
+     "10"
+    ],
+    "t": "Longueur du Cône : {0} mètre",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Longueur du Cône : {0} mètres",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Soul Extraction"
+  ]
+ },
+ {
+  "stats": [
+   "base_chaos_damage_to_deal_per_minute"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "Inflige {0} Dégâts de [Chaos|Chaos] par seconde",
+    "h": [
+     "per_minute_to_per_second",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Soul Extraction"
+  ]
+ },
+ {
+  "stats": [
+   "base_chaos_damage_to_deal_per_minute_if_target_has_decay"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "Inflige {0:+} Dégâts de [Chaos|Chaos] par seconde si la cible est affectée par Décomposition",
+    "h": [
+     "per_minute_to_per_second",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Soul Extraction"
+  ]
+ },
+ {
+  "stats": [
+   "base_decay_to_consume_per_minute"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "Retire {0} de [Decay|Décomposition] des cibles par seconde",
+    "h": [
+     "per_minute_to_per_second",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Soul Extraction"
+  ]
+ },
+ {
+  "stats": [
+   "blight_cone_angle_+%"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "{0}% d'Augmentation de l'angle du cône",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Soul Extraction"
   ]
  },
  {
@@ -123733,6 +126649,23 @@
   ],
   "skill": [
    "Bloodhound's Mark"
+  ]
+ },
+ {
+  "stats": [
+   "blood_rage_surpassing_chance_%_to_gain_frenzy_charge_per_rage_consumed"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Consomme toute la [Rage|Rage] à l'utilisation\\n{0}% de [Surpassing|Chances cumulatives] de gagner une [Charges|Charge de frénésie] par cumul de [Rage|Rage] Consommé",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Blood Rage"
   ]
  },
  {
@@ -124729,6 +127662,134 @@
  },
  {
   "stats": [
+   "bunkerbuster_minion_permillage_max_life_as_fire_damage"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#",
+     "table_only"
+    ],
+    "t": "Dégâts de [Fire|Feu] provenant de la Vie de la [Minion|Créature]@{0}%",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Inflige un montant de Dégâts de [Fire|Feu] équivalent à {0}% de la Vie maximale de la [Minion|Créature]",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Bunkerbuster"
+  ]
+ },
+ {
+  "stats": [
+   "active_skill_base_area_of_effect_radius"
+  ],
+  "rows": [
+   {
+    "c": [
+     "10"
+    ],
+    "t": "Rayon de l'explosion : {0} mètre",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Rayon de l'explosion : {0} mètres",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Bunkerbuster"
+  ]
+ },
+ {
+  "stats": [
+   "bunkerbuster_maximum_explosion_delay_ms"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1000"
+    ],
+    "t": "Explose après {0} seconde ou lorsque la [Minion|Créature] choisie atteint sa cible",
+    "h": [
+     "milliseconds_to_seconds_1dp",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Explose après {0} secondes ou lorsque la [Minion|Créature] choisie atteint sa cible",
+    "h": [
+     "milliseconds_to_seconds_1dp",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Bunkerbuster"
+  ]
+ },
+ {
+  "stats": [
+   "bunkerbuster_minion_damage_taken_+%"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "La [Minion|Créature] choisie a {0}% de Perte des Dégâts subis",
+    "h": [
+     "negate",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Bunkerbuster"
+  ]
+ },
+ {
+  "stats": [
+   "bunkerbuster_minion_movement_speed_+%"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "La [Minion|Créature] choisie a {0}% d'Augmentation de Vitesse de déplacement",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Bunkerbuster"
+  ]
+ },
+ {
+  "stats": [
    "active_skill_base_area_of_effect_radius"
   ],
   "rows": [
@@ -125389,6 +128450,192 @@
   "rows": [
    {
     "c": [
+     "10",
+     "gem_quality"
+    ],
+    "t": "{0:+d} mètre à la largeur de la ruée",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#",
+     "gem_quality"
+    ],
+    "t": "{0:+d} mètres à la largeur de la ruée",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "10"
+    ],
+    "t": "La largeur de la ruée est de {0} mètre",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "La largeur de la ruée est de {0} mètres",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Siege of Sands"
+  ]
+ },
+ {
+  "stats": [
+   "cloud_of_vipers_apply_vipers_every_X_ms"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#",
+     "table_only"
+    ],
+    "t": "Viper attach interval@{0}s",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "1000"
+    ],
+    "t": "Vipers attach every second",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Vipers attach every {0} seconds",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Cloud Of Vipers"
+  ]
+ },
+ {
+  "stats": [
+   "cloud_of_vipers_base_movement_speed_+%_final_per_applied_stack"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#|-1"
+    ],
+    "t": "Each attached Viper [Slow|Slows] enemy by {0}%",
+    "h": [
+     "negate",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Cloud Of Vipers"
+  ]
+ },
+ {
+  "stats": [
+   "cloud_of_vipers_maximum_number_of_vipers_allowed"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#",
+     "table_only"
+    ],
+    "t": "Maximum Vipers attached@{0}",
+    "h": []
+   },
+   {
+    "c": [
+     "1"
+    ],
+    "t": "Can attach {0} Viper to each enemy",
+    "h": []
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Can attach up to {0} Vipers to each enemy",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Cloud Of Vipers"
+  ]
+ },
+ {
+  "stats": [
+   "cloud_of_vipers_vine_duration_ms"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#",
+     "table_only"
+    ],
+    "t": "Maximum viper attachment time@{0}s",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "1000"
+    ],
+    "t": "Vipers remain attached for up to {0} second",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Vipers remain attached for up to {0} seconds",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Cloud Of Vipers"
+  ]
+ },
+ {
+  "stats": [
+   "active_skill_base_area_of_effect_radius"
+  ],
+  "rows": [
+   {
+    "c": [
      "10"
     ],
     "t": "Rayon de l'explosion : {0} mètre",
@@ -125410,6 +128657,36 @@
   ],
   "skill": [
    "Cluster Grenade"
+  ]
+ },
+ {
+  "stats": [
+   "active_skill_base_area_of_effect_radius"
+  ],
+  "rows": [
+   {
+    "c": [
+     "10"
+    ],
+    "t": "Rayon de l'explosion : {0} mètre",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Rayon de l'explosion : {0} mètres",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Cluster Trap"
   ]
  },
  {
@@ -126097,6 +129374,128 @@
   ],
   "skill": [
    "Contagion"
+  ]
+ },
+ {
+  "stats": [
+   "base_skill_effect_duration"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1000"
+    ],
+    "t": "Durée de l'[Buff|Effet bénéfique] : {0} seconde",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Durée de l'[Buff|Effet bénéfique] : {0} secondes",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Contingency Plan"
+  ]
+ },
+ {
+  "stats": [
+   "contingency_plan_additional_traps_to_attempt_to_throw"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#",
+     "table_only"
+    ],
+    "t": "Additional [Trap|Traps] thrown granted@{0}",
+    "h": []
+   },
+   {
+    "c": [
+     "1"
+    ],
+    "t": "[Trap] Skills throw an additional [Trap] during [Buff] effect",
+    "h": []
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "[Trap] Skills throw {0} additional [Trap|Traps] during [Buff] effect",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Contingency Plan"
+  ]
+ },
+ {
+  "stats": [
+   "contingency_plan_additional_max_number_of_active_traps"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#",
+     "table_only"
+    ],
+    "t": "Additional [Trap] [Limit] granted@{0}",
+    "h": []
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "{0:+d} to [Trap] [Limit] during [Buff] effect",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Contingency Plan"
+  ]
+ },
+ {
+  "stats": [
+   "contingency_plan_trap_cooldown_speed_granted_+%"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#",
+     "table_only"
+    ],
+    "t": "Increased [Trap] [CooldownRecovery|Cooldown Recovery Rate] granted@{0}%",
+    "h": []
+   },
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "{0}% increased [Trap] [CooldownRecovery|Cooldown Recovery Rate] during\\n[Buff] effect",
+    "h": []
+   },
+   {
+    "c": [
+     "#|-1"
+    ],
+    "t": "{0}% reduced [Trap] [CooldownRecovery|Cooldown Recovery Rate] during\\n[Buff] effect",
+    "h": [
+     "negate",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Contingency Plan"
   ]
  },
  {
@@ -129174,6 +132573,26 @@
   "rows": [
    {
     "c": [
+     "#"
+    ],
+    "t": "[Trigger|Triggers] Grasp of Darkness on enemies within {0} metre radius",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Duplicity"
+  ]
+ },
+ {
+  "stats": [
+   "active_skill_base_area_of_effect_radius"
+  ],
+  "rows": [
+   {
+    "c": [
      "10"
     ],
     "t": "Rayon de l'impact : {0} mètre",
@@ -129464,6 +132883,92 @@
  },
  {
   "stats": [
+   "skill_echoing_strikes_duplicant_damage_+%_final"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#|-1"
+    ],
+    "t": "{0}% de Perte de Dégâts avec les Images résiduelles",
+    "h": [
+     "negate",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "{0}% Davantage de Dégâts avec les Images résiduelles",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Echoing Strikes"
+  ]
+ },
+ {
+  "stats": [
+   "skill_echoing_strikes_spawn_x_duplicants_per_frenzy_charge_consumed",
+   "skill_echoing_strikes_spawn_x_duplicants"
+  ],
+  "rows": [
+   {
+    "c": [
+     "0",
+     "1"
+    ],
+    "t": "Crée {1} Image résiduelle",
+    "h": []
+   },
+   {
+    "c": [
+     "1",
+     "1"
+    ],
+    "t": "Crée {1} Image résiduelle et {0} Image rédisuelle supplémentaire par [Charges|Charge de frénésie] Consommée",
+    "h": []
+   },
+   {
+    "c": [
+     "#",
+     "1"
+    ],
+    "t": "Crée {1} Image résiduelle et {0} Images rédisuelles supplémentaires par [Charges|Charge de frénésie] Consommée",
+    "h": []
+   },
+   {
+    "c": [
+     "0",
+     "#"
+    ],
+    "t": "Crée {1} Images résiduelles",
+    "h": []
+   },
+   {
+    "c": [
+     "1",
+     "#"
+    ],
+    "t": "Crée {1} Images résiduelles et {0} Image rédisuelle supplémentaire par [Charges|Charge de frénésie] Consommée",
+    "h": []
+   },
+   {
+    "c": [
+     "1|#",
+     "#"
+    ],
+    "t": "Crée {1} Images résiduelles et {0} Images rédisuelles supplémentaires par [Charges|Charge de frénésie] Consommée",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Echoing Strikes"
+  ]
+ },
+ {
+  "stats": [
    "electrocuting_arrow_%_damage_gained_as_extra_lightning_on_debuffed_target"
   ],
   "rows": [
@@ -129575,6 +133080,36 @@
   ],
   "skill": [
    "Electrocuting Arrow"
+  ]
+ },
+ {
+  "stats": [
+   "active_skill_base_area_of_effect_radius"
+  ],
+  "rows": [
+   {
+    "c": [
+     "10"
+    ],
+    "t": "Rayon de l'explosion : {0} mètre",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Rayon de l'explosion : {0} mètres",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Electrocution Trap"
   ]
  },
  {
@@ -130680,6 +134215,8 @@
    }
   ],
   "skill": [
+   "Duplicity",
+   "Null Trap",
    "Blade of Night"
   ]
  },
@@ -130721,6 +134258,8 @@
    }
   ],
   "skill": [
+   "Duplicity",
+   "Null Trap",
    "Blade of Night"
   ]
  },
@@ -131209,6 +134748,261 @@
   ],
   "skill": [
    "Ethereal Knives"
+  ]
+ },
+ {
+  "stats": [
+   "active_skill_requires_X_frenzy_charges"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#",
+     "table_only"
+    ],
+    "t": "[Charges|Frenzy Charges] required@{0}",
+    "h": []
+   },
+   {
+    "c": [
+     "1"
+    ],
+    "t": "Requires {0} [Charges|Frenzy Charge] to use this Skill",
+    "h": []
+   },
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "Requires {0} [Charges|Frenzy Charge] to use this Skill",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Eviscerate"
+  ]
+ },
+ {
+  "stats": [
+   "eviscerate_additional_flickers_from_normal_kills",
+   "eviscerate_additional_flickers_from_magic_kills",
+   "eviscerate_additional_flickers_from_rare_and_unique_kills"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1",
+     "1",
+     "1"
+    ],
+    "t": "[Rarity|Normal] monsters grant {0} additional [Strike]\\n[Rarity|Magic] monsters grant {1} additional [Strike]\\n[Rarity|Rare and Unique] monsters grant {2} additional [Strike]",
+    "h": []
+   },
+   {
+    "c": [
+     "1",
+     "1",
+     "#"
+    ],
+    "t": "[Rarity|Normal] monsters grant {0} additional [Strike]\\n[Rarity|Magic] monsters grant {1} additional [Strike]\\n[Rarity|Rare and Unique] monsters grant {2} additional [Strike|Strikes]",
+    "h": []
+   },
+   {
+    "c": [
+     "1",
+     "#",
+     "#"
+    ],
+    "t": "[Rarity|Normal] monsters grant {0} additional [Strike]\\n[Rarity|Magic] monsters grant {1} additional [Strike|Strikes]\\n[Rarity|Rare and Unique] monsters grant {2} additional [Strike|Strikes]",
+    "h": []
+   },
+   {
+    "c": [
+     "#",
+     "1",
+     "1"
+    ],
+    "t": "[Rarity|Normal] monsters grant {0} additional [Strike|Strikes]\\n[Rarity|Magic] monsters grant {1} additional [Strike]\\n[Rarity|Rare and Unique] monsters grant {2} additional [Strike]",
+    "h": []
+   },
+   {
+    "c": [
+     "#",
+     "1",
+     "#"
+    ],
+    "t": "[Rarity|Normal] monsters grant {0} additional [Strike|Strikes]\\n[Rarity|Magic] monsters grant {1} additional [Strike]\\n[Rarity|Rare and Unique] monsters grant {2} additional [Strike|Strikes]",
+    "h": []
+   },
+   {
+    "c": [
+     "#",
+     "#",
+     "1"
+    ],
+    "t": "[Rarity|Normal] monsters grant {0} additional [Strike|Strikes]\\n[Rarity|Magic] monsters grant {1} additional [Strike|Strikes]\\n[Rarity|Rare and Unique] monsters grant {2} additional [Strike]",
+    "h": []
+   },
+   {
+    "c": [
+     "1",
+     "#",
+     "1"
+    ],
+    "t": "[Rarity|Normal] monsters grant {0} additional [Strike]\\n[Rarity|Magic] monsters grant {1} additional [Strike|Strikes]\\n[Rarity|Rare and Unique] monsters grant {2} additional [Strike]",
+    "h": []
+   },
+   {
+    "c": [
+     "#",
+     "#",
+     "#"
+    ],
+    "t": "[Rarity|Normal] monsters grant {0} additional [Strike|Strikes]\\n[Rarity|Magic] monsters grant {1} additional [Strike|Strikes]\\n[Rarity|Rare and Unique] monsters grant {2} additional [Strike|Strikes]",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Eviscerate"
+  ]
+ },
+ {
+  "stats": [
+   "eviscerate_base_zone_radius"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#",
+     "table_only"
+    ],
+    "t": "Base Zone radius@{0}m",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "10"
+    ],
+    "t": "Base Zone radius is {0} metre",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Base Zone radius is {0} metres",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Eviscerate"
+  ]
+ },
+ {
+  "stats": [
+   "eviscerate_number_of_flickers_per_frenzy_charges_consumed",
+   "eviscerate_attack_speed_+%_final_while_flickering"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1",
+     "#",
+     "gem_quality"
+    ],
+    "t": "[Strike|Strikes] {0:+d} time per [Charges|Frenzy Charge] Consumed",
+    "h": []
+   },
+   {
+    "c": [
+     "1",
+     "#",
+     "table_only"
+    ],
+    "t": "[Strike] per [Charges|Frenzy Charge]@{0}",
+    "h": []
+   },
+   {
+    "c": [
+     "#",
+     "#",
+     "table_only"
+    ],
+    "t": "[Strike|Strikes] per [Charges|Frenzy Charge]@{0}",
+    "h": []
+   },
+   {
+    "c": [
+     "1",
+     "#"
+    ],
+    "t": "[Strike|Strikes] {0} time per [Charges|Frenzy Charge] Consumed, with {1}% more Attack Speed",
+    "h": []
+   },
+   {
+    "c": [
+     "1|#",
+     "#"
+    ],
+    "t": "[Strike|Strikes] {0} times per [Charges|Frenzy Charge] Consumed, with {1}% more Attack Speed",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Eviscerate"
+  ]
+ },
+ {
+  "stats": [
+   "eviscerate_radius_+%_per_kill",
+   "eviscerate_radius_+%_per_kill_maximum"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#",
+     "#"
+    ],
+    "t": "Zone radius is increased by {0}% per [KillingBlow|Killing Blow] with this Skill during its use, up to {1}%",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Eviscerate"
+  ]
+ },
+ {
+  "stats": [
+   "skill_kill_zone_damage_+%_final_per_flicker"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#",
+     "table_only"
+    ],
+    "t": "{0}% more damage per previous [Strike]",
+    "h": []
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Deals {0}% more damage per previous [Strike] during Skill use",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Eviscerate"
   ]
  },
  {
@@ -132254,6 +136048,203 @@
     "c": [
      "10"
     ],
+    "t": "Rayon de l'impact : {0} mètre",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Rayon de l'impact : {0} mètres",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Fangs of Agnar"
+  ]
+ },
+ {
+  "stats": [
+   "active_skill_base_area_of_effect_radius"
+  ],
+  "rows": [
+   {
+    "c": [
+     "10"
+    ],
+    "t": "Rayon de l'explosion : {0} mètre",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Rayon de l'explosion : {0} mètres",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Fangs of Agnar"
+  ]
+ },
+ {
+  "stats": [
+   "base_skill_effect_duration"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1000"
+    ],
+    "t": "Durée de [IceCrystals|Cristal de glace] : {0} seconde",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Durée de [IceCrystals|Cristal de glace] : {0} secondes",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Fangs of Agnar"
+  ]
+ },
+ {
+  "stats": [
+   "frost_wall_maximum_life",
+   "frozen_locus_crystal_display_stat"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#",
+     "#",
+     "table_only"
+    ],
+    "t": "Vie maximale du [IceCrystals|Cristal de glace]@{0}",
+    "h": []
+   },
+   {
+    "c": [
+     "1|#",
+     "0"
+    ],
+    "t": "Les [IceCrystals|Cristaux de glace] ont {0} de vie maximale",
+    "h": []
+   },
+   {
+    "c": [
+     "1|#",
+     "#"
+    ],
+    "t": "Le [IceCrystals|Cristal de glace] a {0} de vie maximale",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Fangs of Agnar"
+  ]
+ },
+ {
+  "stats": [
+   "wall_maximum_length"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#",
+     "table_only"
+    ],
+    "t": "Longueur du mur@{0} m",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "10"
+    ],
+    "t": "Longueur du mur : {0} mètre",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "Longueur du mur : {0} mètres",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Fangs of Agnar"
+  ]
+ },
+ {
+  "stats": [
+   "active_skill_base_area_of_effect_radius"
+  ],
+  "rows": [
+   {
+    "c": [
+     "10"
+    ],
+    "t": "Le rayon est de {0} mètre",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Le rayon est de {0} mètres",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Fangs of Agnar"
+  ]
+ },
+ {
+  "stats": [
+   "active_skill_base_area_of_effect_radius"
+  ],
+  "rows": [
+   {
+    "c": [
+     "10"
+    ],
     "t": "Le rayon de l'explosion et de [ChilledGround|Sol frigorifiant] est de {0} mètre",
     "h": [
      "divide_by_ten_1dp_if_required",
@@ -133054,6 +137045,58 @@
   ],
   "skill": [
    "Firestorm"
+  ]
+ },
+ {
+  "stats": [
+   "active_skill_base_secondary_area_of_effect_radius"
+  ],
+  "rows": [
+   {
+    "c": [
+     "10",
+     "gem_quality"
+    ],
+    "t": "{0:+d} mètre de Rayon d'impact",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#",
+     "gem_quality"
+    ],
+    "t": "{0:+d} mètres de Rayon d'impact",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "10"
+    ],
+    "t": "Rayon de l'impact : {0} mètre",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Rayon de l'impact : {0} mètres",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Burning Effigy"
   ]
  },
  {
@@ -136103,6 +140146,120 @@
  },
  {
   "stats": [
+   "active_skill_base_area_of_effect_radius"
+  ],
+  "rows": [
+   {
+    "c": [
+     "10"
+    ],
+    "t": "Rayon de l'explosion : {0} mètre",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Rayon de l'explosion : {0} mètres",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Gladiator's Prowess"
+  ]
+ },
+ {
+  "stats": [
+   "active_skill_base_area_of_effect_radius"
+  ],
+  "rows": [
+   {
+    "c": [
+     "10"
+    ],
+    "t": "Le rayon des Disques est de {0} mètre",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Le rayon des Disques est de {0} mètres",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Gladiator's Prowess"
+  ]
+ },
+ {
+  "stats": [
+   "base_skill_effect_duration"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1000"
+    ],
+    "t": "La durée des Disques est de {0} seconde",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "La durée des Disques est de {0} secondes",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Gladiator's Prowess"
+  ]
+ },
+ {
+  "stats": [
+   "sand_disk_final_area_of_effect_+%_final"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "Les Disques gagnent jusqu'à {0}% Davantage de Zone\\nd'effet à mesure que leur durée de base s'écoule",
+    "h": []
+   },
+   {
+    "c": [
+     "#|-1"
+    ],
+    "t": "Les Disques perdent jusqu'à {0}% de Zone\\nd'effet à mesure que leur durée de base s'écoule",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Gladiator's Prowess"
+  ]
+ },
+ {
+  "stats": [
    "base_skill_effect_duration",
    "quality_display_base_skill_effect_duration_is_gem"
   ],
@@ -136154,6 +140311,88 @@
   ],
   "skill": [
    "His Grave Command"
+  ]
+ },
+ {
+  "stats": [
+   "skill_buff_grants_base_darkness_regeneration_per_minute_if_have_crit_recently"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "Regenerate {0} [Darkness] per second if you've\\ndealt a [Critical|Critical Hit] [Recently]",
+    "h": [
+     "per_minute_to_per_second",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Grim Bargain"
+  ]
+ },
+ {
+  "stats": [
+   "skill_buff_grants_critical_strike_chance_+%_while_not_at_maximum_darkness"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "{0}% increased [Critical|Critical Hit] Chance while not at maximum [Darkness]",
+    "h": []
+   },
+   {
+    "c": [
+     "#|-1"
+    ],
+    "t": "{0}% reduced [Critical|Critical Hit] Chance while not at maximum [Darkness]",
+    "h": [
+     "negate",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Grim Bargain"
+  ]
+ },
+ {
+  "stats": [
+   "skill_buff_grants_skills_count_as_consuming_darkness_amount_+%"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#",
+     "table_only"
+    ],
+    "t": "[Darkness] consumption modifier@{0}%",
+    "h": []
+   },
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "Skills that consume [Darkness] count as consuming {0}% increased amount of [Darkness]",
+    "h": []
+   },
+   {
+    "c": [
+     "#|-1"
+    ],
+    "t": "Skills that consume [Darkness] count as consuming {0}% reduced amount of [Darkness]",
+    "h": [
+     "negate",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Grim Bargain"
   ]
  },
  {
@@ -138206,6 +142445,7 @@
   "skill": [
    "Fragments Of The Past",
    "Fragments Of The Past",
+   "Shard of Winter",
    "Freezing Trap",
    "Ice-Tipped Arrows",
    "Escape Shot"
@@ -142424,6 +146664,66 @@
  },
  {
   "stats": [
+   "base_skill_effect_duration"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1000"
+    ],
+    "t": "La durée des [Shade|Ombres] démoniaques est {0} seconde",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "La durée des [Shade|Ombres] démoniaques est {0} secondes",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Nightmare"
+  ]
+ },
+ {
+  "stats": [
+   "active_skill_base_area_of_effect_radius"
+  ],
+  "rows": [
+   {
+    "c": [
+     "10"
+    ],
+    "t": "Rayon de l'explosion : {0} mètre",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Rayon de l'explosion : {0} mètres",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Null Trap"
+  ]
+ },
+ {
+  "stats": [
    "active_skill_base_area_of_effect_radius"
   ],
   "rows": [
@@ -144285,7 +148585,8 @@
    }
   ],
   "skill": [
-   "Release Toxins"
+   "Release Toxins",
+   "Poison Trap"
   ]
  },
  {
@@ -144315,7 +148616,8 @@
    }
   ],
   "skill": [
-   "Release Toxins"
+   "Release Toxins",
+   "Poison Trap"
   ]
  },
  {
@@ -145006,6 +149308,137 @@
   ],
   "skill": [
    "Rain of Blades"
+  ]
+ },
+ {
+  "stats": [
+   "base_number_of_projectiles"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1"
+    ],
+    "t": "Tire {0} [Projectile|Projectiles] qui [Trigger|Déclenchent] Lame enfouie à l'impact",
+    "h": []
+   },
+   {
+    "c": [
+     "2|#"
+    ],
+    "t": "Tire {0} [Projectile|Projectiles] qui [Trigger|Déclenchent] Lame enfouie à l'impact",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Rain of Steel"
+  ]
+ },
+ {
+  "stats": [
+   "dummy_+_maximum_number_of_blade_pillars_allowed"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "{0:+d} à la [Limit|Limite] de Lames enfouies [Trigger|Déclenchées] de cette manière",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Rain of Steel"
+  ]
+ },
+ {
+  "stats": [
+   "active_skill_base_area_of_effect_radius"
+  ],
+  "rows": [
+   {
+    "c": [
+     "10"
+    ],
+    "t": "La longueur de l'Orage est de {0} mètre",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "La longueur de l'Orage est de {0} mètres",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Rain of Steel"
+  ]
+ },
+ {
+  "stats": [
+   "active_skill_base_secondary_area_of_effect_radius"
+  ],
+  "rows": [
+   {
+    "c": [
+     "10"
+    ],
+    "t": "La largeur de l'Orage est de {0} mètre",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "La largeur de l'Orage est de {0} mètres",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Rain of Steel"
+  ]
+ },
+ {
+  "stats": [
+   "active_skill_base_tertiary_area_of_effect_radius"
+  ],
+  "rows": [
+   {
+    "c": [
+     "10"
+    ],
+    "t": "Rayon de l'impact : {0} mètre",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Rayon de l'impact : {0} mètres",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Rain of Steel"
   ]
  },
  {
@@ -146691,6 +151124,323 @@
  },
  {
   "stats": [
+   "active_skill_base_area_of_effect_radius"
+  ],
+  "rows": [
+   {
+    "c": [
+     "10"
+    ],
+    "t": "Le rayon des Disques est de {0} mètre",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Le rayon des Disques est de {0} mètres",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Sandblast"
+  ]
+ },
+ {
+  "stats": [
+   "base_skill_effect_duration"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1000"
+    ],
+    "t": "La durée des Disques est de {0} seconde",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "La durée des Disques est de {0} secondes",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "1000"
+    ],
+    "t": "La durée des Disques est de {0} seconde",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "La durée des Disques est de {0} secondes",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Sandblast"
+  ]
+ },
+ {
+  "stats": [
+   "sand_disk_final_area_of_effect_+%_final"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "Les Disques gagnent jusqu'à {0}% Davantage de Zone d'effet à mesure que leur durée de base s'écoule",
+    "h": []
+   },
+   {
+    "c": [
+     "#|-1"
+    ],
+    "t": "Les Disques perdent jusqu'à {0}% de Zone d'effet à mesure que leur durée de base s'écoule",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Sandblast"
+  ]
+ },
+ {
+  "stats": [
+   "sand_disk_hit_frequency_ms"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#",
+     "table_only"
+    ],
+    "t": "Disk [Hit] interval@{0}s",
+    "h": [
+     "milliseconds_to_seconds_2dp",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "1000"
+    ],
+    "t": "Disks [Hit] once per second",
+    "h": [
+     "milliseconds_to_seconds_2dp",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "Disks [Hit] every {0} seconds",
+    "h": [
+     "milliseconds_to_seconds_2dp",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Sandblast"
+  ]
+ },
+ {
+  "stats": [
+   "active_skill_base_area_of_effect_radius"
+  ],
+  "rows": [
+   {
+    "c": [
+     "10"
+    ],
+    "t": "Le rayon des Disques est de {0} mètre",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Le rayon des Disques est de {0} mètres",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Sandblast"
+  ]
+ },
+ {
+  "stats": [
+   "base_skill_effect_duration"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1000"
+    ],
+    "t": "La durée des Disques est de {0} seconde",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "La durée des Disques est de {0} secondes",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "1000"
+    ],
+    "t": "La durée des Disques est de {0} seconde",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "La durée des Disques est de {0} secondes",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Sandblast"
+  ]
+ },
+ {
+  "stats": [
+   "sand_disk_final_area_of_effect_+%_final"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "Les Disques gagnent jusqu'à {0}% Davantage de Zone d'effet à mesure que leur durée de base s'écoule",
+    "h": []
+   },
+   {
+    "c": [
+     "#|-1"
+    ],
+    "t": "Les Disques perdent jusqu'à {0}% de Zone d'effet à mesure que leur durée de base s'écoule",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Sandblast"
+  ]
+ },
+ {
+  "stats": [
+   "sand_disk_hit_frequency_ms"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#",
+     "table_only"
+    ],
+    "t": "Intervalle entre les [Hit|Touches] du Disque@{0}s",
+    "h": [
+     "milliseconds_to_seconds_2dp",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "1000"
+    ],
+    "t": "Le Disque [Hit|Touche] une fois par seconde",
+    "h": [
+     "milliseconds_to_seconds_2dp",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "Le Disque [Hit|Touche] une fois toutes les {0} secondes",
+    "h": [
+     "milliseconds_to_seconds_2dp",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Sandblast"
+  ]
+ },
+ {
+  "stats": [
+   "sand_vortex_duration_+%_final_per_newly_created_disk_radius",
+   "sand_vortex_maximum_duration_+%_final_per_newly_created_disk_radius"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#",
+     "#"
+    ],
+    "t": "Disk gains {0}% more duration per 1.0 metre radius of Sand Disks created during effect, up to {1}% more",
+    "h": []
+   },
+   {
+    "c": [
+     "#|1",
+     "#"
+    ],
+    "t": "Disk gains {0}% less duration per 1.0 metre radius of Sand Disks created during effect, up to {1}% less",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Sandblast"
+  ]
+ },
+ {
+  "stats": [
    "create_furious_remnant_when_hitting_bleeding_enemies_once_every_x_ms"
   ],
   "rows": [
@@ -147575,6 +152325,111 @@
  },
  {
   "stats": [
+   "active_skill_base_area_of_effect_radius"
+  ],
+  "rows": [
+   {
+    "c": [
+     "10"
+    ],
+    "t": "Rayon de l'explosion : {0} mètre",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Rayon de l'explosion : {0} mètres",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Shard of Winter"
+  ]
+ },
+ {
+  "stats": [
+   "base_skill_effect_duration"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1000"
+    ],
+    "t": "Durée de lévitation : {0} seconde",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Durée de lévitation : {0} secondes",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Shard of Winter"
+  ]
+ },
+ {
+  "stats": [
+   "winter_fusillade_maximum_number_of_stages"
+  ],
+  "rows": [
+   {
+    "c": [
+     "2|#",
+     "table_only"
+    ],
+    "t": "Maximum accumulated [GainsStages|Stage]@{0}",
+    "h": []
+   },
+   {
+    "c": [
+     "2|#"
+    ],
+    "t": "Ice Shard can accumulate up to {0} [GainsStages|Stage]\\nModifiers to number of [Projectile|Projectiles] instead\\napply to number of [GainsStages|Stage] accumulated",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Shard of Winter"
+  ]
+ },
+ {
+  "stats": [
+   "winter_fusillade_radius_+_per_stage"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "{0:+d} to Explosion radius per [GainsStages|Stage]",
+    "h": [
+     "divide_by_ten_1dp",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Shard of Winter"
+  ]
+ },
+ {
+  "stats": [
    "base_secondary_skill_effect_duration"
   ],
   "rows": [
@@ -147980,6 +152835,86 @@
   ],
   "skill": [
    "Shield Wall"
+  ]
+ },
+ {
+  "stats": [
+   "skill_buff_minimum_added_attack_lightning_damage_to_grant",
+   "skill_buff_maximum_added_attack_lightning_damage_to_grant"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#",
+     "#",
+     "table_only"
+    ],
+    "t": "Added [Lightning|Lightning] damage with [Attack|Attacks]",
+    "h": []
+   },
+   {
+    "c": [
+     "#",
+     "#"
+    ],
+    "t": "Buff grants {0} to {1} added [Attack|Attack] [Lightning|Lightning] damage",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Shock and Awe"
+  ]
+ },
+ {
+  "stats": [
+   "base_skill_effect_duration"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1",
+     "gem_quality"
+    ],
+    "t": "Durée de l'[Buff|effet bénéfique]@{0} s",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#",
+     "gem_quality"
+    ],
+    "t": "Durée de l'[Buff|Effet bénéfique] : {0} seconde",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "1000"
+    ],
+    "t": "Durée de l'[Buff|Effet bénéfique] : {0} seconde",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Durée de l'[Buff|Effet bénéfique] : {0} secondes",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Shock and Awe"
   ]
  },
  {
@@ -148432,6 +153367,194 @@
  },
  {
   "stats": [
+   "sandstorm_waltz_stage_gain_delay_ms"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1000"
+    ],
+    "t": "Gagne un Palier toutes les {0} seconde",
+    "h": [
+     "milliseconds_to_seconds",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Gagne un Palier toutes les {0} secondes",
+    "h": [
+     "milliseconds_to_seconds",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Siege of Sands"
+  ]
+ },
+ {
+  "stats": [
+   "sandstorm_waltz_attack_speed_+%_final_per_stage"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#",
+     "table_only"
+    ],
+    "t": "Vitesse de gain de Paliers par Palier@{0:+d}%",
+    "h": []
+   },
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "Gagne des Paliers {0}% plus rapidement par Palier\\nLes Modificateurs affectant la Vitesse d'attaque s'appliquent également à la fréquence de gain de Paliers",
+    "h": []
+   },
+   {
+    "c": [
+     "#|-1"
+    ],
+    "t": "Gagne des Paliers {0}% plus lentement par Palier\\nLes Modificateurs affectant la Vitesse d'attaque s'appliquent également à la fréquence de gain de Paliers",
+    "h": [
+     "negate",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Siege of Sands"
+  ]
+ },
+ {
+  "stats": [
+   "sandstorm_waltz_max_stages"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#",
+     "table_only"
+    ],
+    "t": "Maximum Stages@{0}",
+    "h": []
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Maximum {0} Stages",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Siege of Sands"
+  ]
+ },
+ {
+  "stats": [
+   "active_skill_base_area_of_effect_radius"
+  ],
+  "rows": [
+   {
+    "c": [
+     "10",
+     "gem_quality"
+    ],
+    "t": "{0:+d} mètre à la largeur de la ruée",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#",
+     "gem_quality"
+    ],
+    "t": "{0:+d} mètres à la largeur de la ruée",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "10"
+    ],
+    "t": "La largeur de la ruée est de {0} mètre",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "La largeur de la ruée est de {0} mètres",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Siege of Sands"
+  ]
+ },
+ {
+  "stats": [
+   "active_skill_consume_wind_blade_with_magnitude_+%_final_on_hit"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#",
+     "table_only"
+    ],
+    "t": "Les [WindBlades|Lames de vent] s'activent comme si Davantage de Dégâts avaient été emmagasinés@{0}%",
+    "h": []
+   },
+   {
+    "c": [
+     "#|1",
+     "table_only"
+    ],
+    "t": "Les [WindBlades|Lames de vent] s'activent comme si une Perte de Dégâts avaient été emmagasinés@{0}%",
+    "h": [
+     "negate",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "Les [Hit|Touches] activent immédiatement les [WindBlades|Lames de vent] présentes sur les cibles, comme si elles avaient emmagasiné {0}% Davantage de Dégâts",
+    "h": []
+   },
+   {
+    "c": [
+     "#|-1"
+    ],
+    "t": "Les [Hit|Touches] activent immédiatement les [WindBlades|Lames de vent] présentes sur les cibles, comme si elles avaient emmagasiné {0}% de Perte de Dégâts",
+    "h": [
+     "negate",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Siege of Sands"
+  ]
+ },
+ {
+  "stats": [
    "active_skill_base_area_of_effect_radius"
   ],
   "rows": [
@@ -148841,6 +153964,40 @@
  },
  {
   "stats": [
+   "apply_weakness_for_%_of_max_health_on_hit"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "[InflictWeakness|Inflicts] a [Weakness] equal to {0}% of the target's maximum Life, or 16% if they are [HeavyStun|Heavy Stunned]",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Skewer"
+  ]
+ },
+ {
+  "stats": [
+   "skill_specific_stat_description_mode"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Applies Immune to Weakness on [Hit]\\nImmune to Weakness is removed when the target is [HeavyStun|Heavy Stunned]",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Skewer"
+  ]
+ },
+ {
+  "stats": [
    "verisium_comet_number_of_minions_to_create"
   ],
   "rows": [
@@ -148915,6 +154072,94 @@
   ],
   "skill": [
    "Skyfall"
+  ]
+ },
+ {
+  "stats": [
+   "charged_sword_buff_duration_per_stack_ms"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1000"
+    ],
+    "t": "La durée de l'[Buff|Effet bénéfique] est de {0} seconde par [Charges|Charge de frénésie] consommée",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "La durée de l'[Buff|Effet bénéfique] est de {0} secondes par [Charges|Charge de frénésie] consommée",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Slicing Winds"
+  ]
+ },
+ {
+  "stats": [
+   "skill_charged_sword_buff_minimum_physical_damage",
+   "skill_charged_sword_buff_maximum_physical_damage"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#",
+     "#",
+     "table_only"
+    ],
+    "t": "Dégâts [Physical|Physiques] supplémentaires@{0} à {1}",
+    "h": []
+   },
+   {
+    "c": [
+     "#",
+     "#"
+    ],
+    "t": "L'[Buff|Effet bénéfique] octroie {0} à {1} Dégâts d'[Attack|Attaque] [Physical|Physiques] supplémentaires avec les [Sword|Épées] par [Charges|Charge de frénésie] Consommée, jusqu'à votre nombre maximal de [Charges|Charges de frénésie]",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Slicing Winds"
+  ]
+ },
+ {
+  "stats": [
+   "active_skill_base_area_of_effect_radius"
+  ],
+  "rows": [
+   {
+    "c": [
+     "10"
+    ],
+    "t": "Longueur de la Vague : {0} mètre",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Longueur de la Vague : {0} mètres",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Slicing Winds"
   ]
  },
  {
@@ -150053,6 +155298,115 @@
   ],
   "skill": [
    "Spiral Volley"
+  ]
+ },
+ {
+  "stats": [
+   "base_number_of_spirits_of_solerai_allowed"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#",
+     "gem_quality"
+    ],
+    "t": "{0:+d} to Spirit [Limit]",
+    "h": []
+   },
+   {
+    "c": [
+     "1"
+    ],
+    "t": "[Limit] {0} Spirit",
+    "h": []
+   },
+   {
+    "c": [
+     "2|#"
+    ],
+    "t": "[Limit] {0} Spirits",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Spirits of Solerai"
+  ]
+ },
+ {
+  "stats": [
+   "base_skill_effect_duration"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1000"
+    ],
+    "t": "La durée des Esprits est de {0} seconde",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "La durée des Esprits est de {0} seconde",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Spirits of Solerai"
+  ]
+ },
+ {
+  "stats": [
+   "skill_raging_spirits_max_per_action"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1"
+    ],
+    "t": "[Fire] Area [Spell|Spells] summon a Spirit on use\\n[Fire] [Projectile] [Spell|Spells] summon a Spirit on first target [Hit]",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Spirits of Solerai"
+  ]
+ },
+ {
+  "stats": [
+   "active_skill_base_area_of_effect_radius"
+  ],
+  "rows": [
+   {
+    "c": [
+     "10"
+    ],
+    "t": "Longueur du Cône : {0} mètre",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Longueur du Cône : {0} mètres",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Spirits of Solerai"
   ]
  },
  {
@@ -154320,6 +159674,40 @@
  },
  {
   "stats": [
+   "base_skill_aura_buff_cooldown_recovery_speed_+%_to_apply"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "[Aura] grants {0}% increased [CooldownRecovery|Cooldown Recovery Rate]",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Transience"
+  ]
+ },
+ {
+  "stats": [
+   "base_skill_aura_buff_skill_speed_+%_to_apply"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "[Aura] grants {0}% increased [SkillSpeed|Skill Speed]",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Transience"
+  ]
+ },
+ {
+  "stats": [
    "skill_specific_stat_description_mode"
   ],
   "rows": [
@@ -154414,6 +159802,8 @@
    }
   ],
   "skill": [
+   "Rain of Steel",
+   "Blade Plunge",
    "Earthrend"
   ]
  },
@@ -154444,6 +159834,8 @@
    }
   ],
   "skill": [
+   "Rain of Steel",
+   "Blade Plunge",
    "Earthrend"
   ]
  },
@@ -154468,6 +159860,8 @@
    }
   ],
   "skill": [
+   "Rain of Steel",
+   "Blade Plunge",
    "Earthrend"
   ]
  },
@@ -154498,6 +159892,8 @@
    }
   ],
   "skill": [
+   "Rain of Steel",
+   "Blade Plunge",
    "Earthrend"
   ]
  },
@@ -154539,6 +159935,8 @@
    }
   ],
   "skill": [
+   "Rain of Steel",
+   "Blade Plunge",
    "Earthrend"
   ]
  },
@@ -154570,6 +159968,8 @@
    }
   ],
   "skill": [
+   "Rain of Steel",
+   "Blade Plunge",
    "Earthrend"
   ]
  },
@@ -154602,6 +160002,8 @@
    }
   ],
   "skill": [
+   "Rain of Steel",
+   "Blade Plunge",
    "Earthrend"
   ]
  },
@@ -155867,6 +161269,126 @@
   ],
   "skill": [
    "Vine Arrow"
+  ]
+ },
+ {
+  "stats": [
+   "active_skill_base_area_of_effect_radius"
+  ],
+  "rows": [
+   {
+    "c": [
+     "10"
+    ],
+    "t": "Le rayon de la Morsure est de {0} mètre",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Le rayon de la Morsure est de {0} mètres",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Viper's Bite"
+  ]
+ },
+ {
+  "stats": [
+   "viper_bite_%_chance_to_summon_additional_snake"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|99",
+     "table_only"
+    ],
+    "t": "Additional serpent chance@{0}%",
+    "h": []
+   },
+   {
+    "c": [
+     "100|#",
+     "table_only"
+    ],
+    "t": "Additional serpent chance@{100%",
+    "h": []
+   },
+   {
+    "c": [
+     "1|99"
+    ],
+    "t": "{0}% chance to create an additional serpent to attack a different target at least 2 metres away",
+    "h": []
+   },
+   {
+    "c": [
+     "100|#"
+    ],
+    "t": "Creates an additional serpent to attack a different target at least 2 metres away",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Viper's Bite"
+  ]
+ },
+ {
+  "stats": [
+   "viper_bite_expected_ailment_threshold_%_poison_damage_to_create_serpent"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#",
+     "table_only"
+    ],
+    "t": "Predicted [Poison] damage to lure serpent@{0}% [AilmentThreshold|Ailment Threshold]",
+    "h": []
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Inflicting [NecroticPoison|Necrotic Poison] with total predicted damage of at least {0}% of target's [AilmentThreshold|Ailment Threshold] lures a serpent",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Viper's Bite"
+  ]
+ },
+ {
+  "stats": [
+   "viper_bite_serpent_area_on_kill_+%_final_magnitude"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#",
+     "table_only"
+    ],
+    "t": "Davantage de Zone d'effet par élimination (max)@{0}% (50%)",
+    "h": []
+   },
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "Le Serpent gagne {0}% Davantage de Zone d'effet pour chaque\\nennemi qu'il a tué dans cette zone, jusqu'à un maximum de 50%",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Viper's Bite"
   ]
  },
  {
@@ -158170,6 +163692,199 @@
     "c": [
      "10"
     ],
+    "t": "Rayon du Cri de guerre : {0} mètre",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Rayon du Cri de guerre : {0} mètres",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Whispers of the Damned"
+  ]
+ },
+ {
+  "stats": [
+   "base_skill_effect_duration"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#",
+     "gem_quality"
+    ],
+    "t": "{0:+d} secondes à la durée du Lien",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Lie les destins des ennemis pendant une durée de {0} secondes",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Whispers of the Damned"
+  ]
+ },
+ {
+  "stats": [
+   "dark_whispers_cry_share_%_damage"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#",
+     "table_only"
+    ],
+    "t": "Life loss from linked [Chaos] damage@{0}%",
+    "h": []
+   },
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "[Chaos] damage taken by a linked target causes other linked targets to lose Life equal to {0}% of damage taken",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Whispers of the Damned"
+  ]
+ },
+ {
+  "stats": [
+   "dark_whispers_cry_damage_shared_per_affected_target_+%_final",
+   "dark_whispers_cry_damage_shared_per_affected_target_+%_final_min"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#|-1",
+     "#|-1",
+     "table_only"
+    ],
+    "t": "Less life loss per target (max)@{0}% ({1}%)",
+    "h": [
+     "negate",
+     "1",
+     "negate",
+     "2"
+    ]
+   },
+   {
+    "c": [
+     "#|-1",
+     "#|-1"
+    ],
+    "t": "{0}% less life loss per linked target, up to {1}%",
+    "h": [
+     "negate",
+     "1",
+     "negate",
+     "2"
+    ]
+   }
+  ],
+  "skill": [
+   "Whispers of the Damned"
+  ]
+ },
+ {
+  "stats": [
+   "warcry_empowers_per_X_monster_power",
+   "warcry_empowers_per_X_monster_power_mp_cap"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#",
+     "#",
+     "table_only"
+    ],
+    "t": "[Power|Puissance] ennemie requise par [Attack|Attaque] [Empowered|Améliorée] (max)@{0} ({1})",
+    "h": []
+   },
+   {
+    "c": [
+     "1",
+     "#"
+    ],
+    "t": "[Empowered|Améliore] une [Attack|Attaque] par [Power|Puissance] ennemie à\\nportée, comptabilisant jusqu'à {1} de [Power|Puissance]",
+    "h": []
+   },
+   {
+    "c": [
+     "#",
+     "#"
+    ],
+    "t": "[Empowered|Améliore] une [Attack|Attaque] tous les {0} de [Power|Puissance] ennemie à\\nportée, comptabilisant jusqu'à {1} de [Power|Puissance]",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Whispers of the Damned"
+  ]
+ },
+ {
+  "stats": [
+   "dark_whispers_cry_gain_all_damage_%_as_chaos"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#",
+     "gem_quality"
+    ],
+    "t": "Les [Attack|Attaques] [Empowered|Améliorées] [Gain|Rajoutent] {0:+d}% de leurs Dégâts sous forme de Dégâts de [Chaos|Chaos]",
+    "h": []
+   },
+   {
+    "c": [
+     "#",
+     "table_only"
+    ],
+    "t": "Dégâts des [Attack|Attaques] [Empowered|Améliorées] [Gain|Rajoutés] sous forme de Dégâts de [Chaos|Chaos]@{0}%",
+    "h": []
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Les [Attack|Attaques] [Empowered|Améliorées] [Gain|Rajoutent] {0}% de leurs Dégâts sous forme de Dégâts de [Chaos|Chaos]",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Whispers of the Damned"
+  ]
+ },
+ {
+  "stats": [
+   "active_skill_base_area_of_effect_radius"
+  ],
+  "rows": [
+   {
+    "c": [
+     "10"
+    ],
     "t": "Longueur du Cône : {0} mètre",
     "h": [
      "divide_by_ten_1dp_if_required",
@@ -159041,6 +164756,176 @@
   ],
   "skill": [
    "Pounce"
+  ]
+ },
+ {
+  "stats": [
+   "active_skill_base_area_of_effect_radius"
+  ],
+  "rows": [
+   {
+    "c": [
+     "10"
+    ],
+    "t": "La longueur de l'impact est de {0} mètre",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "La longueur de l'impact est de {0} mètres",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Worldcutter"
+  ]
+ },
+ {
+  "stats": [
+   "sword_slam_maximum_number_of_stages"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1",
+     "gem_quality"
+    ],
+    "t": "{0} Palier au maximum",
+    "h": []
+   },
+   {
+    "c": [
+     "#",
+     "gem_quality"
+    ],
+    "t": "{0} Paliers au maximum",
+    "h": []
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Maximum {0} Paliers\\nLa Canalisation prend fin 1 seconde après avoir atteint le nombre maximal de Paliers",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Worldcutter"
+  ]
+ },
+ {
+  "stats": [
+   "world_cutter_damage_+%_final_per_additional_stage"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "{0}% Davantage de Dégâts par Palier supplémentaire",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Worldcutter"
+  ]
+ },
+ {
+  "stats": [
+   "base_skill_effect_duration"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1000"
+    ],
+    "t": "La durée du [BloodGround|Sol ensanglanté] est de {0} seconde",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "La durée du [BloodGround|Sol ensanglanté] est de {0} secondes",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Worldcutter"
+  ]
+ },
+ {
+  "stats": [
+   "base_skill_effect_duration"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1000"
+    ],
+    "t": "La durée de la Tempête de sable est de {0} seconde",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "La durée de la Tempête de sable est de {0} secondes",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Worldcutter"
+  ]
+ },
+ {
+  "stats": [
+   "world_cutter_sand_hit_frequency_ms"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1000"
+    ],
+    "t": "La Tempête de sable touche toutes les {0} seconde",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "La Tempête de sable touche toutes les {0} secondes",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Worldcutter"
   ]
  },
  {

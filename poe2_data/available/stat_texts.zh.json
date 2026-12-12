@@ -1425,6 +1425,30 @@
  },
  {
   "stats": [
+   "support_trap_damage_+%_final"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "{0}%更多陷阱傷害",
+    "h": []
+   },
+   {
+    "c": [
+     "#|-1"
+    ],
+    "t": "{0}%更少陷阱傷害",
+    "h": [
+     "negate",
+     "1"
+    ]
+   }
+  ]
+ },
+ {
+  "stats": [
    "cast_on_damage_taken_%",
    "virtual_cast_when_damage_taken_threshold",
    "cast_on_damage_taken_threshold"
@@ -2440,6 +2464,99 @@
  },
  {
   "stats": [
+   "sharpened_blades_duration_ms"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1000"
+    ],
+    "t": "當被輔助的技能[Dismember|肢解]一名目標時獲得銳利刀鋒，持續{0}秒",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "當被輔助的技能[Dismember|肢解]一名目標時獲得銳利刀鋒，持續{0}秒",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   }
+  ]
+ },
+ {
+  "stats": [
+   "sharpened_blades_gain_%_of_damage_as_physical_on_slicing"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "銳利刀鋒賦予[Gain|獲得]等同於{0}%傷害的[Physical|物理]傷害",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
+   "sharpened_blades_max_stacks"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "最大銳利刀鋒層數為{0}",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
+   "support_consume_X_frenzy_charge_to_create_chilled_ground_around_buried_blades"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "被輔助的技能若允許，則會[Consume|消耗]一顆[Charges|狂怒球]並使其[Trigger|觸發]的[BuriedBlade|埋藏之刃]創造[ChilledGround|冰緩地面]",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   }
+  ]
+ },
+ {
+  "stats": [
+   "apply_x_wind_blade_stacks_on_hit"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1"
+    ],
+    "t": "[Hit|擊中]施加{0}把[WindBlades|疾風刀刃]",
+    "h": []
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "[Hit|擊中]施加{0}把[WindBlades|疾風刀刃]",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
    "accuracy_rating"
   ],
   "rows": [
@@ -2770,6 +2887,25 @@
  },
  {
   "stats": [
+   "allies_in_font_of_anger_radius_non_skill_base_all_damage_%_to_gain_as_fire_with_attacks",
+   "font_of_anger_radius"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#",
+     "#"
+    ],
+    "t": "透過被輔助技能創造的[Totem|圖騰]會創造一座半徑為{1}公尺的憤怒之泉\\n憤怒之泉中的[Allies|友方][Gain|獲得]等同於{0}%傷害的額外[Fire|火焰][Attack|攻擊]傷害",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "2"
+    ]
+   }
+  ]
+ },
+ {
+  "stats": [
    "allies_in_font_of_blood_radius_leech_%_of_my_physical_damage_as_life",
    "font_of_blood_radius"
   ],
@@ -2801,6 +2937,52 @@
     "t": "被輔助技能創造出的[Totem|圖騰]會產生一個範圍為{1}公尺的魔力之泉\\n身處於魔力之泉內的[Allies|友方]得到等同於被輔助[Totem|圖騰]所造成[Physical|物理]傷害{0}%的[ManaLeech|魔力偷取]",
     "h": [
      "divide_by_ten_1dp_if_required",
+     "2"
+    ]
+   }
+  ]
+ },
+ {
+  "stats": [
+   "ancestral_advantage_ancestrally_boost_next_X_attacks_on_consuming_parried",
+   "ancestral_advantage_cooldown_ms"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1",
+     "1000"
+    ],
+    "t": "以被輔助技能[Consume|消耗][ParriedDebuff|受招架]時會使你的下一次[Strike|打擊]或[Slam|重擊]受到[AncestralBoost|先祖強化]，每秒不超過一次",
+    "h": []
+   },
+   {
+    "c": [
+     "2|#",
+     "1000"
+    ],
+    "t": "以被輔助技能[Consume|消耗][ParriedDebuff|受招架]時會使你的下{0}次[Strike|打擊]或[Slam|重擊]受到[AncestralBoost|先祖強化]，每秒不超過一次",
+    "h": []
+   },
+   {
+    "c": [
+     "1",
+     "#"
+    ],
+    "t": "以被輔助技能[Consume|消耗][ParriedDebuff|受招架]時會使你的下一次[Strike|打擊]或[Slam|重擊]受到[AncestralBoost|先祖強化]，每{1}秒不超過一次",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "2"
+    ]
+   },
+   {
+    "c": [
+     "2|#",
+     "#"
+    ],
+    "t": "以被輔助技能[Consume|消耗][ParriedDebuff|受招架]時會使你的下{0}次[Strike|打擊]或[Slam|重擊]受到[AncestralBoost|先祖強化]，每{1}秒不超過一次",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
      "2"
     ]
    }
@@ -3510,6 +3692,20 @@
  },
  {
   "stats": [
+   "base_grenade_limit"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "被輔助的技能[Grenade|擲彈][Limit|上限]為{0}",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
    "base_inflict_cold_exposure_on_hit_%_chance"
   ],
   "rows": [
@@ -3688,6 +3884,27 @@
      "2|#"
     ],
     "t": "被輔助技能會創造{0}個額外裂縫",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
+   "base_number_of_additional_traps_to_attempt_to_throw"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1"
+    ],
+    "t": "被輔助的技能會投擲一個額外[Trap|陷阱]",
+    "h": []
+   },
+   {
+    "c": [
+     "2|#"
+    ],
+    "t": "被輔助的技能會投擲{0}個額外[Trap|陷阱]",
     "h": []
    }
   ]
@@ -6034,6 +6251,33 @@
  },
  {
   "stats": [
+   "entering_readied_stance_guard_duration_X_ms"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1000"
+    ],
+    "t": "[Guard|守護]持續時間為{0}秒",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "[Guard|守護]持續時間為{0}秒",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   }
+  ]
+ },
+ {
+  "stats": [
    "evasion_+%_while_performing_action_per_250_ms_attack_time"
   ],
   "rows": [
@@ -6371,6 +6615,22 @@
  },
  {
   "stats": [
+   "gain_X_guard_on_entering_readied_stance",
+   "gain_%_of_maximum_life_as_guard_on_entering_readied_stance"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#",
+     "1|#"
+    ],
+    "t": "當你以被輔助的技能進入[ReadyStance|準備姿態]時，獲得等同於{1}%最大生命加上{0}的[Guard|守護]",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
    "gain_X_guard_on_heavy_stun",
    "gain_X_guard_on_stun"
   ],
@@ -6604,6 +6864,20 @@
      "milliseconds_to_seconds_2dp_if_required",
      "1"
     ]
+   }
+  ]
+ },
+ {
+  "stats": [
+   "gain_x_rage_on_hit_bleeding_enemy"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "被輔助技能會在[Hit|擊中]一名[Bleeding|流血]敵人時賦予{0}[Rage|盛怒]",
+    "h": []
    }
   ]
  },
@@ -8412,6 +8686,34 @@
  },
  {
   "stats": [
+   "pinned_enemies_have_physical_damage_taken_+%"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "受到被輔助技能所[Pinned|釘身]的敵人會於被[Pinned|釘身]期間增加{0}%承受的[Physical|物理]傷害",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
+   "pinned_enemies_take_X_armour_break_when_hit"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "由被輔助技能所施加的[Pinned|釘身]會使被[Hit|擊中]的敵人[ArmourBreak|破壞]{0}[Armour|護甲]",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
    "placing_traps_cooldown_recovery_+%"
   ],
   "rows": [
@@ -8891,6 +9193,44 @@
     ],
     "t": "使用時[Sacrifice|獻祭]生命@{0}%",
     "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
+   "sand_disk_non_skill_physical_damage_%_to_gain_as_lightning"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "由被輔助技能所創造的沙盤[Gain|獲得]等同於{0}%傷害的額外[Lightning|閃電]傷害",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
+   "support_shade_maximum_life_+%_final"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "被輔助技能的[Shade|幽影]擁有{0}%更多最大生命",
+    "h": []
+   },
+   {
+    "c": [
+     "#|-1"
+    ],
+    "t": "被輔助技能的[Shade|幽影]擁有{0}%更少最大生命",
+    "h": [
+     "negate",
+     "1"
+    ]
    }
   ]
  },
@@ -9529,6 +9869,48 @@
  },
  {
   "stats": [
+   "support_%_chance_trigger_flesh_chunks_on_applying_bleed"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|99"
+    ],
+    "t": "被輔助的技能有{0}%機率會於施加[Bleeding|流血]時[Trigger|觸發]血肉塊",
+    "h": []
+   },
+   {
+    "c": [
+     "100|#"
+    ],
+    "t": "被輔助的技能會於施加[Bleeding|流血]時[Trigger|觸發]血肉塊",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
+   "support_%_chance_trigger_flesh_chunks_on_slice"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|99"
+    ],
+    "t": "被輔助的技能有{0}%機率會於[Dismember|肢解]一名目標時[Trigger|觸發]血肉塊",
+    "h": []
+   },
+   {
+    "c": [
+     "100|#"
+    ],
+    "t": "被輔助的技能會於[Dismember|肢解]一名目標時[Trigger|觸發]血肉塊",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
    "support_ablation_offering_skill_damage_+%_final"
   ],
   "rows": [
@@ -10015,6 +10397,50 @@
  },
  {
   "stats": [
+   "support_buried_blade_%_damage_to_gain_as_cold_when_consuming_frenzy_charges_for_chilled_ground"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "被輔助的技能若[Consume|消耗]了一顆[Charges|狂怒球]，則[Gain|獲得]等同於{0}%傷害的額外[Cold|冰冷]傷害",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
+   "support_buried_blade_fountain_melee_weapon_damage_+%_final",
+   "buried_blade_damage_font_radius"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#",
+     "10"
+    ],
+    "t": "{1} 公尺內每有一把被輔助的[BuriedBlade|埋藏之刃]，你和[Allies|友方]有{0}%更多[Melee|近戰][MartialWeapon|武器]造成的[Melee|近戰]傷害，最多計算 5 把刀刃",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "2"
+    ]
+   },
+   {
+    "c": [
+     "1|#",
+     "#"
+    ],
+    "t": "{1} 公尺內每有一把被輔助的[BuriedBlade|埋藏之刃]，你和[Allies|友方]有{0}%更多[Melee|近戰][MartialWeapon|武器]造成的[Melee|近戰]傷害，最多計算 5 把刀刃",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "2"
+    ]
+   }
+  ]
+ },
+ {
+  "stats": [
    "support_burning_runes_base_fire_damage_equal_to_%_maximum_mana"
   ],
   "rows": [
@@ -10114,6 +10540,54 @@
      "#|-1"
     ],
     "t": "你過去8秒內每施放1種不同的[Spell|法術]，被輔助的技能減少{0}%施法速度",
+    "h": [
+     "negate",
+     "1"
+    ]
+   }
+  ]
+ },
+ {
+  "stats": [
+   "support_chain_reaction_damage_+%_final"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "被輔助的技能會造成{0}%更多陷阱傷害",
+    "h": []
+   },
+   {
+    "c": [
+     "#|-1"
+    ],
+    "t": "被輔助的技能會造成{0}%更少陷阱傷害",
+    "h": [
+     "negate",
+     "1"
+    ]
+   }
+  ]
+ },
+ {
+  "stats": [
+   "support_chain_reaction_damage_+%_final_per_trap_in_stealth_trigger_sequence"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "Supported Skills deal {0}% more Damage for each previous [Trap] [Trigger|Triggered] when leaving [Stealth]",
+    "h": []
+   },
+   {
+    "c": [
+     "#|-1"
+    ],
+    "t": "Supported Skills deal {0}% less Damage for each previous [Trap] [Trigger|Triggered] when leaving [Stealth]",
     "h": [
      "negate",
      "1"
@@ -10336,6 +10810,49 @@
  },
  {
   "stats": [
+   "support_chilly_blade_ground_effect_radius_+%_per_second",
+   "support_chilly_blade_ground_effect_radius_+%_max"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#",
+     "1|#"
+    ],
+    "t": "[ChilledGround|冰緩地面]每秒會獲得{0}%更多範圍，至多{1}%",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
+   "support_chilly_blades_chilled_ground_radius"
+  ],
+  "rows": [
+   {
+    "c": [
+     "10"
+    ],
+    "t": "[ChilledGround|冰緩地面]範圍為{0}公尺",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "[ChilledGround|冰緩地面]範圍為{0}公尺",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ]
+ },
+ {
+  "stats": [
    "support_clarity_mana_regeneration_rate_+%"
   ],
   "rows": [
@@ -10361,6 +10878,30 @@
     ],
     "t": "對1公尺內敵人的更多[Attack|攻擊]傷害@{0}%",
     "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
+   "support_clustertrap_damage_+%_final"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "被輔助的技能造成{0}%更多傷害",
+    "h": []
+   },
+   {
+    "c": [
+     "#|-1"
+    ],
+    "t": "被輔助的技能造成{0}%更少傷害",
+    "h": [
+     "negate",
+     "1"
+    ]
    }
   ]
  },
@@ -10970,6 +11511,54 @@
      "#|-1"
     ],
     "t": "被輔助的技能所施加之[Poison|中毒]具有{0}%更少[BuffMagnitude|幅度]",
+    "h": [
+     "negate",
+     "1"
+    ]
+   }
+  ]
+ },
+ {
+  "stats": [
+   "support_decay_damage_+%_final"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "被輔助的技能造成{0}%更多傷害",
+    "h": []
+   },
+   {
+    "c": [
+     "#|-1"
+    ],
+    "t": "被輔助的技能造成{0}%更少傷害",
+    "h": [
+     "negate",
+     "1"
+    ]
+   }
+  ]
+ },
+ {
+  "stats": [
+   "support_decay_decay_inflicted_+%_final"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "被輔助的技能施加{0}%更多[Decay|腐蝕]",
+    "h": []
+   },
+   {
+    "c": [
+     "#|-1"
+    ],
+    "t": "被輔助的技能施加{0}%更少[Decay|腐蝕]",
     "h": [
      "negate",
      "1"
@@ -11628,6 +12217,27 @@
  },
  {
   "stats": [
+   "support_fiery_demise_buff_grant_minimum_added_fire_damage",
+   "support_fiery_demise_buff_grant_maximum_added_fire_damage",
+   "support_fiery_demise_base_buff_duration"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#",
+     "1|#",
+     "#"
+    ],
+    "t": "以被輔助的技能擊殺[Ignite|點燃]敵人時，為[Attack|攻擊]附加{0}至{1}[Fire|火焰]傷害，持續{2}秒",
+    "h": [
+     "milliseconds_to_seconds",
+     "3"
+    ]
+   }
+  ]
+ },
+ {
+  "stats": [
    "support_fire_and_lightning_damage_+%_final"
   ],
   "rows": [
@@ -11691,6 +12301,70 @@
      "#|-1"
     ],
     "t": "以被輔助技能每消耗一次[Freeze|冰凍]，即擁有{0}%更少施加於敵人的[Ignite|點燃][BuffMagnitude|幅度]",
+    "h": [
+     "negate",
+     "1"
+    ]
+   }
+  ]
+ },
+ {
+  "stats": [
+   "support_frozen_fragments_create_ice_fragment_every_X_life_lost"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "由被輔助技能所創造的[IceCrystals|冰晶]每失去{0}生命，即會[Trigger|觸發]寒冰碎片",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
+   "support_fury_buff_grant_%_added_physical_damage",
+   "support_fury_base_buff_duration"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#",
+     "#"
+    ],
+    "t": "以被輔助的技能[HeavyStun|沉重暈眩]一名敵人時，[Gain|獲得]等同於{0}%傷害的[Physical|物理]傷害，持續{1}秒",
+    "h": [
+     "milliseconds_to_seconds",
+     "2"
+    ]
+   }
+  ]
+ },
+ {
+  "stats": [
+   "support_fury_hit_damage_stun_multiplier_+%_final"
+  ],
+  "rows": [
+   {
+    "c": [
+     "-100"
+    ],
+    "t": "被輔助的技能無法造成[Stun|暈眩]累積",
+    "h": []
+   },
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "被輔助的技能有{0}%更多[Stun|暈眩]累積",
+    "h": []
+   },
+   {
+    "c": [
+     "#|-1"
+    ],
+    "t": "被輔助的技能有{0}%更少[Stun|暈眩]累積",
     "h": [
      "negate",
      "1"
@@ -12309,6 +12983,30 @@
      "#|-1"
     ],
     "t": "未造成[Critical|暴擊]時每秒獲得@{0}%更少[CriticalDamageBonus|暴擊傷害加成]，最多{1}%",
+    "h": [
+     "negate",
+     "1"
+    ]
+   }
+  ]
+ },
+ {
+  "stats": [
+   "support_infusion_inhibitor_damage_+%_final_if_you_have_infusion"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "被輔助的技能會在你擁有[ElementalInfusion|灌注]時造成{0}%更多傷害",
+    "h": []
+   },
+   {
+    "c": [
+     "#|-1"
+    ],
+    "t": "被輔助的技能會在你擁有[ElementalInfusion|灌注]時造成{0}%更少傷害",
     "h": [
      "negate",
      "1"
@@ -13055,6 +13753,30 @@
  },
  {
   "stats": [
+   "support_next_skill_used_from_readied_gains_area_of_effect_+%"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "增加{0}%在被輔助的[ReadyStance|準備姿態]下所使用技能的範圍效果",
+    "h": []
+   },
+   {
+    "c": [
+     "#|-1"
+    ],
+    "t": "減少{0}%在被輔助的[ReadyStance|準備姿態]下所使用技能的範圍效果",
+    "h": [
+     "negate",
+     "1"
+    ]
+   }
+  ]
+ },
+ {
+  "stats": [
    "support_no_energy_shield_recharge_delay_for_duration_ms_on_stunned"
   ],
   "rows": [
@@ -13132,6 +13854,20 @@
  },
  {
   "stats": [
+   "support_on_frenzy_charge_gain_next_X_attacks_trigger_empowered_moonbeam_on_use"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "當你以被輔助的技能生成一顆[Charges|狂怒球]時會賦予一個[Buff|增益]，使你接下來的{0}次[Attack|攻擊]觸發映月光束",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
    "support_on_power_charge_gain_next_X_spells_trigger_charged_spark_on_use"
   ],
   "rows": [
@@ -13165,6 +13901,65 @@
      "negate",
      "1"
     ]
+   }
+  ]
+ },
+ {
+  "stats": [
+   "support_overflowing_channel_become_prepared_after_X_ms_of_channel_time"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1000"
+    ],
+    "t": "[Channelling|引導]被輔助技能{0}秒後獲得過度引導",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "[Channelling|引導]被輔助技能{0}秒後獲得過度引導",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   }
+  ]
+ },
+ {
+  "stats": [
+   "support_overflowing_channel_damage_+%_final",
+   "overflowing_channel_support_area_of_effect_+%"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#",
+     "0"
+    ],
+    "t": "過度引導賦予技能造成{0}%更多傷害",
+    "h": []
+   },
+   {
+    "c": [
+     "0",
+     "1|#"
+    ],
+    "t": "過度引導賦予技能增加{0}%範圍效果",
+    "h": []
+   },
+   {
+    "c": [
+     "1|#",
+     "1|#"
+    ],
+    "t": "過度引導賦予技能造成{0}%更多傷害\\n和增加{1}%範圍效果",
+    "h": []
    }
   ]
  },
@@ -13329,6 +14124,30 @@
  },
  {
   "stats": [
+   "support_pinned_pin_duration_+%_final"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "被輔助技能造成的[Pinned|釘身]有{0}%更多持續時間",
+    "h": []
+   },
+   {
+    "c": [
+     "#|-1"
+    ],
+    "t": "被輔助技能造成的[Pinned|釘身]有{0}%更少持續時間",
+    "h": [
+     "negate",
+     "1"
+    ]
+   }
+  ]
+ },
+ {
+  "stats": [
    "support_pinpoint_critical_strike_chance_+%_final"
   ],
   "rows": [
@@ -13385,6 +14204,20 @@
      "1|#"
     ],
     "t": "增加賦予你的[Accuracy|命中]值@{0}%",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
+   "support_puppet_master_surpassing_chance_%_to_gain_1_puppeteer_stack_when_one_of_your_minions_is_revived"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "當被輔助的技能啟用時，若你的其中一名[Minion|召喚物]受到[Reviving|復甦]，即擁有{0}%[Surpassing|滿溢機率]獲得一層[PuppetMaster|魁儡大師]",
     "h": []
    }
   ]
@@ -13696,6 +14529,47 @@
      "divide_by_ten_1dp_if_required",
      "1"
     ]
+   }
+  ]
+ },
+ {
+  "stats": [
+   "support_sacrificial_shades_detection_immunity_ms"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1000"
+    ],
+    "t": "獻祭一道[Shade|幽影]以避免被偵測，持續{0}秒",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "獻祭一道[Shade|幽影]以避免被偵測，持續{0}秒",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   }
+  ]
+ },
+ {
+  "stats": [
+   "support_sand_disk_break_X_armour_on_hit"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "由被輔助技能創造的沙盤所造成的[Hit|擊中]會[ArmourBreak|破壞]{0}[Armour|護甲]",
+    "h": []
    }
   ]
  },
@@ -14361,6 +15235,65 @@
      "negate",
      "1"
     ]
+   }
+  ]
+ },
+ {
+  "stats": [
+   "support_stunforged_forged_in_flame_base_gain_cooldown_ms"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "當目標被受輔助技能造成[HeavyStun|沉重暈眩]時，或在處於被輔助技能所造成的[HeavyStun|沉重暈眩]狀態期間被[Strike|打擊][Hit|擊中]時，會賦予[ForgedInFlame|鑄於烈火]\\n每個目標以此方式賦予[ForgedInFlame|鑄於烈火]時，每種不同的[Strike|打擊]每 {0} 秒最多觸發一次",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   }
+  ]
+ },
+ {
+  "stats": [
+   "support_stunforged_gain_X_forged_in_flame_on_striking_anvil_enemy"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "[Rarity|普通]和[Rarity|魔法]目標會賦予{0}層[ForgedInFlame|鑄於烈火]",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
+   "support_stunforged_gain_X_forged_in_flame_on_striking_rare_anvil_enemy"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "[Rarity|稀有]目標會賦予{0}層[ForgedInFlame|鑄於烈火]",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
+   "support_stunforged_gain_X_forged_in_flame_on_striking_unique_anvil_enemy"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "[Rarity|傳奇]目標會賦予{0}層[ForgedInFlame|鑄於烈火]",
+    "h": []
    }
   ]
  },
@@ -15107,6 +16040,30 @@
      "#|-1"
     ],
     "t": "減少{0}%[Trap|陷阱]傷害",
+    "h": [
+     "negate",
+     "1"
+    ]
+   }
+  ]
+ },
+ {
+  "stats": [
+   "trap_detonation_radius_+%"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "由被輔助的技能所投擲的[Trap|陷阱]有{0}%更多[Trigger|觸發]範圍",
+    "h": []
+   },
+   {
+    "c": [
+     "#|-1"
+    ],
+    "t": "由被輔助的技能所投擲的[Trap|陷阱]有{0}%更少[Trigger|觸發]範圍",
     "h": [
      "negate",
      "1"
@@ -15995,6 +16952,35 @@
      "#"
     ],
     "t": "發射{0}支箭矢",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
+   "num_additional_projectiles_per_darkness_consumed"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#",
+     "table_only"
+    ],
+    "t": "每一[Darkness]額外基礎[Projectile|投射物]@{0}",
+    "h": []
+   },
+   {
+    "c": [
+     "1"
+    ],
+    "t": "[Ambushing|伏擊]期間每消耗一點[Darkness]，\\n即額外發射一個[Projectile|投射物]",
+    "h": []
+   },
+   {
+    "c": [
+     "2|#"
+    ],
+    "t": "[Ambushing|伏擊]期間每消耗一點[Darkness]，\\n即額外發射{0}個[Projectile|投射物]",
     "h": []
    }
   ]
@@ -16933,6 +17919,35 @@
  },
  {
   "stats": [
+   "blade_vortex_number_of_extractions_per_use_time"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#",
+     "gem_quality"
+    ],
+    "t": "每一[Attack|攻擊]時間[Hit|擊中]至多{0:+d}目標",
+    "h": []
+   },
+   {
+    "c": [
+     "1"
+    ],
+    "t": "每次[Attack|攻擊]時間[Hit|擊中]一個被[Impale|穿刺]的目標以創造一把刀刃\\n若沒有[Hit|擊中]任何目標，則改為從一具[Corpse|屍體]上移除一層[Impale|穿刺]",
+    "h": []
+   },
+   {
+    "c": [
+     "2|#"
+    ],
+    "t": "每次[Attack|攻擊]時間[Hit|擊中]{0}次\\n若沒有[Hit|擊中]任何目標，則改為從一具[Corpse|屍體]上移除一層[Impale|穿刺]",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
    "active_skill_impale_magnitude_+%_final"
   ],
   "rows": [
@@ -16966,6 +17981,102 @@
     ],
     "t": "•施加的[Impale|穿刺]為[SpectralImpale|靈體穿刺]",
     "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
+   "eclipse_base_darkness_drain_per_minute",
+   "eclipse_darkness_drain_+%",
+   "eclipse_duration_until_darkness_drain_starts_ms",
+   "eclipse_darkness_drain_update_delay_ms"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#",
+     "#",
+     "#",
+     "#",
+     "gem_quality"
+    ],
+    "t": "{2:+d}秒[Darkness|黑暗]失去的緩衝時間\\n{0:+d}每秒失去[Darkness|黑暗]",
+    "h": [
+     "per_minute_to_per_second_2dp_if_required",
+     "1",
+     "milliseconds_to_seconds_2dp_if_required",
+     "3"
+    ]
+   },
+   {
+    "c": [
+     "#",
+     "#",
+     "#",
+     "1000",
+     "table_only"
+    ],
+    "t": "失去[Darkness|黑暗]緩衝時間\\n每秒失去[Darkness|黑暗]\\n每秒增加失去的[Darkness|黑暗]量@{2}秒\\n{0}\\n{1}%",
+    "h": [
+     "per_minute_to_per_second_2dp_if_required",
+     "1",
+     "milliseconds_to_seconds_2dp_if_required",
+     "3",
+     "milliseconds_to_seconds_2dp_if_required",
+     "4"
+    ]
+   },
+   {
+    "c": [
+     "#",
+     "#",
+     "#",
+     "#",
+     "table_only"
+    ],
+    "t": "失去[Darkness|黑暗]緩衝時間\\n每{3}秒失去[Darkness|黑暗]\\n每{3}秒增加失去的[Darkness|黑暗]量@{2}秒\\n{0}\\n{1}%",
+    "h": [
+     "per_minute_to_per_second_2dp_if_required",
+     "1",
+     "milliseconds_to_seconds_2dp_if_required",
+     "3",
+     "milliseconds_to_seconds_2dp_if_required",
+     "4"
+    ]
+   },
+   {
+    "c": [
+     "#",
+     "#",
+     "#",
+     "1000"
+    ],
+    "t": "[Attack|攻擊]視為從[Stealth|潛行]中使用\\n且會消耗最大[Darkness|黑暗]\\n暫停[Shade|幽影]的持續時間\\n在最初的{2}秒後，每秒消耗{0}[Darkness|黑暗]\\n並增加{1}%消耗量",
+    "h": [
+     "per_minute_to_per_second_2dp_if_required",
+     "1",
+     "milliseconds_to_seconds_2dp_if_required",
+     "3",
+     "milliseconds_to_seconds_2dp_if_required",
+     "4"
+    ]
+   },
+   {
+    "c": [
+     "#",
+     "#",
+     "#",
+     "#"
+    ],
+    "t": "[Attack|攻擊]視為從[Stealth|潛行]中使用\\n且會消耗最大[Darkness|黑暗]\\n暫停[Shade|幽影]的持續時間\\n在最初的{2}秒後，每{3}秒消耗{0}[Darkness|黑暗]\\n並增加{1}%消耗量",
+    "h": [
+     "per_minute_to_per_second_2dp_if_required",
+     "1",
+     "milliseconds_to_seconds_2dp_if_required",
+     "3",
+     "milliseconds_to_seconds_2dp_if_required",
+     "4"
+    ]
    }
   ]
  },
@@ -17250,6 +18361,30 @@
      "#|-1"
     ],
     "t": "目標身上的[WindBlades|疾風刀刃]會於[Hit|擊中]時立即啟動，視同其已儲存{0}%更少傷害",
+    "h": [
+     "negate",
+     "1"
+    ]
+   }
+  ]
+ },
+ {
+  "stats": [
+   "active_skill_cooldown_speed_+%_while_in_stealth"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "當你在[Stealth|潛行]期間使用時，增加{0}%冷卻時間恢復速度",
+    "h": []
+   },
+   {
+    "c": [
+     "#|-1"
+    ],
+    "t": "當你在[Stealth|潛行]期間使用時，減少{0}%冷卻時間恢復速度",
     "h": [
      "negate",
      "1"
@@ -18358,6 +19493,20 @@
  },
  {
   "stats": [
+   "apply_weakness_for_%_of_max_health_on_hit"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "[InflictWeakness|施加]等同於{0}%目標最大生命的[Weakness|弱點]",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
    "arc_chains_gained_from_infusion_consumption"
   ],
   "rows": [
@@ -18834,6 +19983,33 @@
     "t": "可以[Block|格檔]距離{0}公尺內的敵人[Projectile|投射物][Hit|傷害]",
     "h": [
      "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ]
+ },
+ {
+  "stats": [
+   "base_maximum_channel_time_ms"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1000"
+    ],
+    "t": "最大[Channelling|引導]時間為{0}秒",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "最大[Channelling|引導]時間為{0}秒",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
      "1"
     ]
    }
@@ -19899,6 +21075,41 @@
  },
  {
   "stats": [
+   "darkness_gained_+%_final_from_eclipse_to_grant"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#|-1",
+     "table_only"
+    ],
+    "t": "更少[Darkness|黑暗]獲取@{0}%",
+    "h": [
+     "negate",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "啟動時擁有{0}%更多[Darkness|黑暗]獲取",
+    "h": []
+   },
+   {
+    "c": [
+     "#|-1"
+    ],
+    "t": "啟動時擁有{0}%更少[Darkness|黑暗]獲取",
+    "h": [
+     "negate",
+     "1"
+    ]
+   }
+  ]
+ },
+ {
+  "stats": [
    "debuff_time_passed_+%"
   ],
   "rows": [
@@ -20502,6 +21713,20 @@
      "negate",
      "3"
     ]
+   }
+  ]
+ },
+ {
+  "stats": [
+   "dummy_+_maximum_number_of_blade_pillars_allowed"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "{0:+d}以此方式[Trigger|觸發]的埋藏之刃[Limit|上限]",
+    "h": []
    }
   ]
  },
@@ -21818,6 +23043,70 @@
     ],
     "t": "首次衝擊有{0}%機率額外爆發1次",
     "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
+   "machinations_area_of_effect_+%_final"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#",
+     "table_only"
+    ],
+    "t": "賦予更多範圍效果@{0}%",
+    "h": []
+   },
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "[Trigger|觸發的][Trap|陷阱]擁有{0}%更多範圍效果",
+    "h": []
+   },
+   {
+    "c": [
+     "#|-1"
+    ],
+    "t": "[Trigger|觸發的][Trap|陷阱]擁有{0}%更少範圍效果",
+    "h": [
+     "negate",
+     "1"
+    ]
+   }
+  ]
+ },
+ {
+  "stats": [
+   "machinations_damage_+%_final"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#",
+     "table_only"
+    ],
+    "t": "賦予更多傷害@{0}%",
+    "h": []
+   },
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "[Trigger|觸發的][Trap|陷阱]造成{0}%更多傷害",
+    "h": []
+   },
+   {
+    "c": [
+     "#|-1"
+    ],
+    "t": "[Trigger|觸發的][Trap|陷阱]造成{0}%更少傷害",
+    "h": [
+     "negate",
+     "1"
+    ]
    }
   ]
  },
@@ -24492,6 +25781,38 @@
     "t": "每{0}秒只能擊中各個敵人一次",
     "h": [
      "milliseconds_to_seconds_2dp",
+     "1"
+    ]
+   }
+  ]
+ },
+ {
+  "stats": [
+   "world_cutter_damage_+%_final_per_additional_stage"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#",
+     "table_only"
+    ],
+    "t": "每層更多傷害@{0}%",
+    "h": []
+   },
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "每層擁有{0}%更多傷害",
+    "h": []
+   },
+   {
+    "c": [
+     "#|-1"
+    ],
+    "t": "每層擁有{0}%更少傷害",
+    "h": [
+     "negate",
      "1"
     ]
    }
@@ -48202,6 +49523,20 @@
  },
  {
   "stats": [
+   "apply_X_armour_break_to_targets_when_applying_parry_with_supported_skills"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "以被輔助的技能施加[ParriedDebuff|受招架]時會[ArmourBreak|破壞]{0}[Armour|護甲]",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
    "armour_break_%_of_armour_on_heavy_stunning"
   ],
   "rows": [
@@ -65836,6 +67171,20 @@
  },
  {
   "stats": [
+   "base_frenzy_charge_skip_consume_chance_%"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "技能有{0}%的機率不會移除狂怒[Charges|能量球]，但依然會視為將其消耗",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
    "base_gain_x_rage_on_hit"
   ],
   "rows": [
@@ -71985,6 +73334,30 @@
      "#|-1"
     ],
     "t": "若你在過去8秒內消耗了一顆[Charges|狂怒球]，減少{0}%傷害",
+    "h": [
+     "negate",
+     "1"
+    ]
+   }
+  ]
+ },
+ {
+  "stats": [
+   "damage_+%_if_consumed_frenzy_charge_recently"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "若你[Recently|近期]消耗過一顆[Charges|狂怒球]，增加{0}%傷害",
+    "h": []
+   },
+   {
+    "c": [
+     "#|-1"
+    ],
+    "t": "若你[Recently|近期]消耗過一顆[Charges|狂怒球]，減少{0}%傷害",
     "h": [
      "negate",
      "1"
@@ -78708,6 +80081,20 @@
      "#"
     ],
     "t": "你的[Presence|存在範圍]內每擁有一名[Rarity|稀有或傳奇]怪物，技能每2秒即獲得{0}[Glory|榮耀]",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
+   "gain_X_glory_when_a_shade_is_created"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "你所創造的每一道[Shade|幽影]都會生成{0}[Glory|榮耀]",
     "h": []
    }
   ]
@@ -112148,6 +113535,20 @@
  },
  {
   "stats": [
+   "support_deaths_fury_gain_x%_of_darkness_consumed_as_rage"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "被輔助的技能會獲得等同於{0}%[Consume|消耗][Darkness|黑暗]的[Rage|盛怒]",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
    "support_fast_forward_detonation_time_+%_final"
   ],
   "rows": [
@@ -120775,6 +122176,61 @@
  },
  {
   "stats": [
+   "skeletal_chains_aoe_%_health_dealt_as_physical_damage"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#",
+     "table_only"
+    ],
+    "t": "[Minion|召喚物]生命獻祭換取[Physical|物理]傷害@{0}%",
+    "h": []
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "獻祭{0}%可傷害[Minion|召喚物]的最大生命已造成等值[Physical|物理]傷害",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Abyssal Pact"
+  ]
+ },
+ {
+  "stats": [
+   "active_skill_base_area_of_effect_radius"
+  ],
+  "rows": [
+   {
+    "c": [
+     "10"
+    ],
+    "t": "傷害半徑為{0}公尺",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "傷害半徑為{0}公尺",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Abyssal Pact"
+  ]
+ },
+ {
+  "stats": [
    "active_skill_base_area_of_effect_radius"
   ],
   "rows": [
@@ -121914,6 +123370,161 @@
   ],
   "skill": [
    "Apocalypse"
+  ]
+ },
+ {
+  "stats": [
+   "base_cooldown_modifiable_repeat_interval_ms"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1000"
+    ],
+    "t": "在{0}秒內為你的[Parry|招架]完全注能",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "在{0}秒內為你的[Parry|招架]完全注能",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Arcane Parry"
+  ]
+ },
+ {
+  "stats": [
+   "skill_grants_maximum_active_block_distance_+"
+  ],
+  "rows": [
+   {
+    "c": [
+     "10"
+    ],
+    "t": "完全注能時{0:+d}公尺[Parry|招架]距離",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "完全注能時{0:+d}公尺[Parry|招架]距離",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Arcane Parry"
+  ]
+ },
+ {
+  "stats": [
+   "active_skill_base_area_of_effect_radius"
+  ],
+  "rows": [
+   {
+    "c": [
+     "10"
+    ],
+    "t": "波動範圍為{0}公尺",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "波動範圍為{0}公尺",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Arcane Parry"
+  ]
+ },
+ {
+  "stats": [
+   "skill_grants_mana_leech_from_physical_main_hand_attack_damage_permyriad"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "賦予秘能強化[Buff|增益]，使你{0}%的[Physical|物理][Attack|攻擊]傷害[ManaLeech|偷取]為魔力",
+    "h": [
+     "divide_by_one_hundred",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Arcane Parry"
+  ]
+ },
+ {
+  "stats": [
+   "base_skill_effect_duration",
+   "skill_effect_duration"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#",
+     "#",
+     "table_only"
+    ],
+    "t": "秘能強化持續時間@{1}秒",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "2"
+    ]
+   },
+   {
+    "c": [
+     "1000",
+     "#"
+    ],
+    "t": "秘能強化持續{0}秒",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#",
+     "#"
+    ],
+    "t": "秘能強化持續{0}秒",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Arcane Parry"
   ]
  },
  {
@@ -123336,6 +124947,1203 @@
     "c": [
      "10"
     ],
+    "t": "爆炸和[ShockedGround|感電地面]範圍為{0}公尺",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "爆炸和[ShockedGround|感電地面]範圍為{0}公尺",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Blade Conduit"
+  ]
+ },
+ {
+  "stats": [
+   "base_skill_effect_duration"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1000"
+    ],
+    "t": "[ShockedGround|感電地面]持續時間為{0}秒",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "[ShockedGround|感電地面]持續時間為{0}秒",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Blade Conduit"
+  ]
+ },
+ {
+  "stats": [
+   "active_skill_base_secondary_area_of_effect_radius"
+  ],
+  "rows": [
+   {
+    "c": [
+     "10"
+    ],
+    "t": "刀刃插入的傷害範圍為{0}公尺",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "刀刃插入的傷害範圍為{0}公尺",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Blade Plunge"
+  ]
+ },
+ {
+  "stats": [
+   "base_skill_effect_duration"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1"
+    ],
+    "t": "刀刃持續時間為{0}秒",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "刀刃持續時間為{0}秒",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Blade Plunge"
+  ]
+ },
+ {
+  "stats": [
+   "skill_specific_stat_description_mode"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "在裂隙尾端的位置[Trigger|觸發]埋藏之刃",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Blade Plunge"
+  ]
+ },
+ {
+  "stats": [
+   "active_skill_base_area_of_effect_radius"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1"
+    ],
+    "t": "爆炸範圍為{0}公尺",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "爆炸範圍為{0}公尺",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "10"
+    ],
+    "t": "爆炸範圍為{0}公尺",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "爆炸範圍為{0}公尺",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Blade Plunge"
+  ]
+ },
+ {
+  "stats": [
+   "plunging_blade_damage_+%_final_at_max_charge"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#|-1"
+    ],
+    "t": "主要刀刃爆破造成{0}%更少傷害",
+    "h": []
+   },
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "主要刀刃爆破造成{0}%更多傷害",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Blade Plunge"
+  ]
+ },
+ {
+  "stats": [
+   "plunging_blade_explosion_base_radius_+_at_max_charge"
+  ],
+  "rows": [
+   {
+    "c": [
+     "10"
+    ],
+    "t": "主要刀刃爆破擁有{0:+d}公尺半徑",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "主要刀刃爆破擁有{0:+d}公尺半徑",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Blade Plunge"
+  ]
+ },
+ {
+  "stats": [
+   "plunging_blade_physical_damage_%_to_convert_to_lightning_when_blade_is_charged"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "蓄能刀刃爆炸會將{0}%的[Physical|物理]傷害[Conversion|轉換]為[Lightning|閃電]傷害，並對周遭敵人發射雷彈",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Blade Plunge"
+  ]
+ },
+ {
+  "stats": [
+   "display_skill_hits_with_both_weapons_when_dual_wielding",
+   "active_skill_damage_+%_final_while_dual_wielding",
+   "active_skill_attack_speed_+%_final_while_dual_wielding",
+   "attack_speed_modifiers_apply_to_over_time_cost"
+  ],
+  "rows": [
+   {
+    "c": [
+     "0",
+     "0",
+     "0",
+     "#"
+    ],
+    "t": "影響[Attack|攻擊]速度的詞綴同時會影響此技能的消耗",
+    "h": []
+   },
+   {
+    "c": [
+     "#",
+     "0",
+     "0",
+     "0"
+    ],
+    "t": "[DualWield|雙持]時會以兩把武器分別[Hit|擊中]",
+    "h": []
+   },
+   {
+    "c": [
+     "0",
+     "1|#",
+     "0",
+     "0"
+    ],
+    "t": "[DualWield|雙持]時造成{1}%更多傷害",
+    "h": []
+   },
+   {
+    "c": [
+     "0",
+     "#|-1",
+     "0",
+     "0"
+    ],
+    "t": "[DualWield|雙持]時造成{1}%更少傷害",
+    "h": [
+     "negate",
+     "2"
+    ]
+   },
+   {
+    "c": [
+     "#",
+     "1|#",
+     "0",
+     "0"
+    ],
+    "t": "[DualWield|雙持]時，會以兩把武器分別[Hit|擊中]\\n並造成{1}%更多傷害",
+    "h": []
+   },
+   {
+    "c": [
+     "#",
+     "#|-1",
+     "0",
+     "0"
+    ],
+    "t": "[DualWield|雙持]時，會以兩把武器分別[Hit|擊中]\\n並造成{1}%更少傷害",
+    "h": [
+     "negate",
+     "2"
+    ]
+   },
+   {
+    "c": [
+     "0",
+     "0",
+     "1|#",
+     "0"
+    ],
+    "t": "[DualWield|雙持]時擁有{2}%更多攻擊速度",
+    "h": []
+   },
+   {
+    "c": [
+     "0",
+     "0",
+     "#|-1",
+     "0"
+    ],
+    "t": "[DualWield|雙持]時擁有{2}%更少攻擊速度",
+    "h": [
+     "negate",
+     "3"
+    ]
+   },
+   {
+    "c": [
+     "#",
+     "0",
+     "1|#",
+     "0"
+    ],
+    "t": "[DualWield|雙持]時，擁有{2}%更多攻擊速度且會以兩把武器分別[Hit|擊中]",
+    "h": []
+   },
+   {
+    "c": [
+     "#",
+     "0",
+     "#|-1",
+     "0"
+    ],
+    "t": "[DualWield|雙持]時，擁有{2}%更少攻擊速度且會以兩把武器分別[Hit|擊中]",
+    "h": [
+     "negate",
+     "3"
+    ]
+   },
+   {
+    "c": [
+     "0",
+     "1|#",
+     "1|#",
+     "0"
+    ],
+    "t": "[DualWield|雙持]時，造成{1}%更多傷害\\n和擁有{2}%更多攻擊速度",
+    "h": []
+   },
+   {
+    "c": [
+     "0",
+     "1|#",
+     "#|-1",
+     "0"
+    ],
+    "t": "[DualWield|雙持]時，造成{1}%更多傷害\\n和擁有{2}%更少攻擊速度",
+    "h": [
+     "negate",
+     "3"
+    ]
+   },
+   {
+    "c": [
+     "0",
+     "#|-1",
+     "1|#",
+     "0"
+    ],
+    "t": "[DualWield|雙持]時，造成{1}%更少傷害\\n和擁有{2}%更多攻擊速度",
+    "h": [
+     "negate",
+     "2"
+    ]
+   },
+   {
+    "c": [
+     "0",
+     "#|-1",
+     "#|-1",
+     "0"
+    ],
+    "t": "[DualWield|雙持]時，造成{1}%更少傷害\\n和擁有{2}%更少攻擊速度",
+    "h": [
+     "negate",
+     "2",
+     "negate",
+     "3"
+    ]
+   },
+   {
+    "c": [
+     "#",
+     "1|#",
+     "1|#",
+     "0"
+    ],
+    "t": "[DualWield|雙持]時，擁有{2}%更多攻擊速度且會以兩把武器分別[Hit|擊中]，造成{1}%更多傷害",
+    "h": []
+   },
+   {
+    "c": [
+     "#",
+     "1|#",
+     "#|-1",
+     "0"
+    ],
+    "t": "[DualWield|雙持]時，擁有{2}%更少攻擊速度且會以兩把武器分別[Hit|擊中]，造成{1}%更多傷害",
+    "h": [
+     "negate",
+     "3"
+    ]
+   },
+   {
+    "c": [
+     "#",
+     "#|-1",
+     "1|#",
+     "0"
+    ],
+    "t": "[DualWield|雙持]時，擁有{2}%更多攻擊速度且會以兩把武器分別[Hit|擊中]，造成{1}%更少傷害",
+    "h": [
+     "negate",
+     "2"
+    ]
+   },
+   {
+    "c": [
+     "#",
+     "#|-1",
+     "#|-1",
+     "0"
+    ],
+    "t": "[DualWield|雙持]時，擁有{2}%更少攻擊速度且會以兩把武器分別[Hit|擊中]，造成{1}%更少傷害",
+    "h": [
+     "negate",
+     "2",
+     "negate",
+     "3"
+    ]
+   },
+   {
+    "c": [
+     "#",
+     "0",
+     "0",
+     "#"
+    ],
+    "t": "[DualWield|雙持]時會以兩把武器分別[Hit|擊中]，且影響[Attack|攻擊]速度\\n的詞綴同時會影響此技能的消耗",
+    "h": []
+   },
+   {
+    "c": [
+     "0",
+     "1|#",
+     "0",
+     "#"
+    ],
+    "t": "[DualWield|雙持]時造成{1}%更多傷害，且影響[Attack|攻擊]速度\\n的詞綴同時會影響此技能的消耗",
+    "h": []
+   },
+   {
+    "c": [
+     "0",
+     "#|-1",
+     "0",
+     "#"
+    ],
+    "t": "[DualWield|雙持]時造成{1}%更少傷害，且影響[Attack|攻擊]速度\\n的詞綴同時會影響此技能的消耗",
+    "h": [
+     "negate",
+     "2"
+    ]
+   },
+   {
+    "c": [
+     "#",
+     "1|#",
+     "0",
+     "#"
+    ],
+    "t": "[DualWield|雙持]時會以兩把武器分別[Hit|擊中]，造成{1}%更多傷害，\\n且影響[Attack|攻擊]速度的詞綴同時會影響此技能的消耗",
+    "h": []
+   },
+   {
+    "c": [
+     "#",
+     "#|-1",
+     "0",
+     "#"
+    ],
+    "t": "[DualWield|雙持]時會以兩把武器分別[Hit|擊中]，造成{1}%更少傷害，\\n且影響[Attack|攻擊]速度的詞綴同時會影響此技能的消耗",
+    "h": [
+     "negate",
+     "2"
+    ]
+   },
+   {
+    "c": [
+     "0",
+     "0",
+     "1|#",
+     "#"
+    ],
+    "t": "[DualWield|雙持]時擁有{2}%更多攻擊速度，且影響[Attack|攻擊]\\n速度的詞綴同時會影響此技能的消耗",
+    "h": []
+   },
+   {
+    "c": [
+     "0",
+     "0",
+     "#|-1",
+     "#"
+    ],
+    "t": "[DualWield|雙持]時擁有{2}%更少攻擊速度，且影響[Attack|攻擊]\\n速度的詞綴同時會影響此技能的消耗",
+    "h": [
+     "negate",
+     "3"
+    ]
+   },
+   {
+    "c": [
+     "#",
+     "0",
+     "1|#",
+     "#"
+    ],
+    "t": "[DualWield|雙持]時擁有{2}%更多攻擊速度、會以兩把武器分別[Hit|擊中]，\\n且影響[Attack|攻擊]速度的詞綴同時會影響此技能的消耗",
+    "h": []
+   },
+   {
+    "c": [
+     "#",
+     "0",
+     "#|-1",
+     "#"
+    ],
+    "t": "[DualWield|雙持]時擁有{2}%更少攻擊速度、會以兩把武器分別[Hit|擊中]，\\n且影響[Attack|攻擊]速度的詞綴同時會影響此技能的消耗",
+    "h": [
+     "negate",
+     "3"
+    ]
+   },
+   {
+    "c": [
+     "0",
+     "1|#",
+     "1|#",
+     "#"
+    ],
+    "t": "[DualWield|雙持]時造成{1}%更多傷害和擁有{2}%更多攻擊速度，\\n且影響[Attack|攻擊]速度的詞綴同時會影響此技能的消耗",
+    "h": []
+   },
+   {
+    "c": [
+     "0",
+     "1|#",
+     "#|-1",
+     "#"
+    ],
+    "t": "[DualWield|雙持]時造成{1}%更多傷害和擁有{2}%更少攻擊速度，\\n且影響[Attack|攻擊]速度的詞綴同時會影響此技能的消耗",
+    "h": [
+     "negate",
+     "3"
+    ]
+   },
+   {
+    "c": [
+     "0",
+     "#|-1",
+     "1|#",
+     "#"
+    ],
+    "t": "[DualWield|雙持]時造成{1}%更少傷害和擁有{2}%更多攻擊速度，\\n且影響[Attack|攻擊]速度的詞綴同時會影響此技能的消耗",
+    "h": [
+     "negate",
+     "2"
+    ]
+   },
+   {
+    "c": [
+     "0",
+     "#|-1",
+     "#|-1",
+     "#"
+    ],
+    "t": "[DualWield|雙持]時造成{1}%更少傷害和擁有{2}%更少攻擊速度，\\n且影響[Attack|攻擊]速度的詞綴同時會影響此技能的消耗",
+    "h": [
+     "negate",
+     "2",
+     "negate",
+     "3"
+    ]
+   },
+   {
+    "c": [
+     "#",
+     "1|#",
+     "1|#",
+     "#"
+    ],
+    "t": "[DualWield|雙持]時擁有{2}%更多攻擊速度、會以兩把武器分別[Hit|擊中]、造成{1}%更多傷害，\\n且影響[Attack|攻擊]速度的詞綴同時會影響此技能的消耗",
+    "h": []
+   },
+   {
+    "c": [
+     "#",
+     "1|#",
+     "#|-1",
+     "#"
+    ],
+    "t": "[DualWield|雙持]時擁有{2}%更少攻擊速度、會以兩把武器分別[Hit|擊中]、造成{1}%更多傷害，\\n且影響[Attack|攻擊]速度的詞綴同時會影響此技能的消耗",
+    "h": [
+     "negate",
+     "3"
+    ]
+   },
+   {
+    "c": [
+     "#",
+     "#|-1",
+     "1|#",
+     "#"
+    ],
+    "t": "[DualWield|雙持]時擁有{2}%更多攻擊速度、會以兩把武器分別[Hit|擊中]、造成{1}%更少傷害，\\n且影響[Attack|攻擊]速度的詞綴同時會影響此技能的消耗",
+    "h": [
+     "negate",
+     "2"
+    ]
+   },
+   {
+    "c": [
+     "#",
+     "#|-1",
+     "#|-1",
+     "#"
+    ],
+    "t": "[DualWield|雙持]時擁有{2}%更少攻擊速度、會以兩把武器分別[Hit|擊中]、造成{1}%更少傷害，\\n且影響[Attack|攻擊]速度的詞綴同時會影響此技能的消耗",
+    "h": [
+     "negate",
+     "2",
+     "negate",
+     "3"
+    ]
+   }
+  ],
+  "skill": [
+   "Blade Plunge"
+  ]
+ },
+ {
+  "stats": [
+   "active_skill_base_area_of_effect_radius"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#",
+     "gem_quality"
+    ],
+    "t": "電擊範圍{0:+d}公尺",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "電擊位於{0}公尺範圍內的目標",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Blade Plunge"
+  ]
+ },
+ {
+  "stats": [
+   "blade_pillar_number_of_beams_to_create"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#",
+     "table_only"
+    ],
+    "t": "被電擊的目標數@{0}",
+    "h": []
+   },
+   {
+    "c": [
+     "1"
+    ],
+    "t": "電擊{0}個目標",
+    "h": []
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "電擊{0}個目標",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Blade Plunge"
+  ]
+ },
+ {
+  "stats": [
+   "plunging_blade_damage_+%_final_at_max_charge"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#|-1"
+    ],
+    "t": "主要刀刃爆破造成{0}%更少傷害",
+    "h": []
+   },
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "主要刀刃爆破造成{0}%更多傷害",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Blade Plunge"
+  ]
+ },
+ {
+  "stats": [
+   "plunging_blade_explosion_base_radius_+_at_max_charge"
+  ],
+  "rows": [
+   {
+    "c": [
+     "10"
+    ],
+    "t": "主要刀刃爆破擁有{0:+d}公尺半徑",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "主要刀刃爆破擁有{0:+d}公尺半徑",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Blade Plunge"
+  ]
+ },
+ {
+  "stats": [
+   "active_skill_base_area_of_effect_radius"
+  ],
+  "rows": [
+   {
+    "c": [
+     "10"
+    ],
+    "t": "[BloodGround|鮮血地面]的範圍為{0}公尺",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "[BloodGround|鮮血地面]的範圍為{0}公尺",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Blade Plunge"
+  ]
+ },
+ {
+  "stats": [
+   "base_skill_effect_duration"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1"
+    ],
+    "t": "[BloodGround|鮮血地面]在[Channelling|引導]結束後會持續{0}秒",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "[BloodGround|鮮血地面]在[Channelling|引導]結束後會持續{0}秒",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Blade Plunge"
+  ]
+ },
+ {
+  "stats": [
+   "active_skill_base_area_of_effect_radius"
+  ],
+  "rows": [
+   {
+    "c": [
+     "10"
+    ],
+    "t": "沙盤半徑為{0}公尺",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "沙盤半徑為{0}公尺",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Blade Plunge"
+  ]
+ },
+ {
+  "stats": [
+   "base_skill_effect_duration"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1000"
+    ],
+    "t": "沙盤持續時間為{0}秒",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "沙盤持續時間為{0}秒",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Blade Plunge"
+  ]
+ },
+ {
+  "stats": [
+   "sand_disk_final_area_of_effect_+%_final"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "沙盤會在其基礎持續時間內獲得至多{0}%更多範圍效果",
+    "h": []
+   },
+   {
+    "c": [
+     "#|-1"
+    ],
+    "t": "沙盤會在其基礎持續時間內失去至多{0}%更多範圍效果",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Blade Plunge"
+  ]
+ },
+ {
+  "stats": [
+   "active_skill_base_area_of_effect_radius"
+  ],
+  "rows": [
+   {
+    "c": [
+     "10"
+    ],
+    "t": "抽取範圍為{0}公尺",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "抽取範圍為{0}公尺",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Blade Vortex"
+  ]
+ },
+ {
+  "stats": [
+   "blade_vortex_remove_up_to_X_impale_stacks_from_corpses"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "影響[Impale|穿刺]抽取數量的詞綴同時會套用至從[Corpse|屍體]上移除的[Impale|穿刺]數",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Blade Vortex"
+  ]
+ },
+ {
+  "stats": [
+   "active_skill_base_area_of_effect_radius"
+  ],
+  "rows": [
+   {
+    "c": [
+     "10"
+    ],
+    "t": "刀刃範圍為{0}公尺",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "刀刃範圍為{0}公尺",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Blade Vortex"
+  ]
+ },
+ {
+  "stats": [
+   "active_skill_base_secondary_area_of_effect_radius"
+  ],
+  "rows": [
+   {
+    "c": [
+     "10"
+    ],
+    "t": "刀刃繞行範圍為{0}公尺",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "刀刃繞行範圍為{0}公尺",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Blade Vortex"
+  ]
+ },
+ {
+  "stats": [
+   "blade_vortex_maximum_number_of_hits_per_blade"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#",
+     "gem_quality"
+    ],
+    "t": "{0:+d}消散前的[Hit|擊中]次數",
+    "h": []
+   },
+   {
+    "c": [
+     "1"
+    ],
+    "t": "非武器的刀刃會於{0}次[Hit|擊中]後消散",
+    "h": []
+   },
+   {
+    "c": [
+     "2|#"
+    ],
+    "t": "非武器的刀刃會於{0}次[Hit|擊中]後消散",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Blade Vortex"
+  ]
+ },
+ {
+  "stats": [
+   "blade_vortex_blade_hits_vs_normal_and_magic_monsters_use_+%_durability"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#|-1",
+     "table_only"
+    ],
+    "t": "對[Rarity|普通]/[Rarity|魔法]更慢消散@{0}%",
+    "h": [
+     "negate",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "刀刃會對[Rarity|普通]和[Rarity|魔法]怪物\\n加快{0}%消散速度",
+    "h": []
+   },
+   {
+    "c": [
+     "#|-1"
+    ],
+    "t": "刀刃會對[Rarity|普通]和[Rarity|魔法]怪物\\n減緩{0}%消散速度",
+    "h": [
+     "negate",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Blade Vortex"
+  ]
+ },
+ {
+  "stats": [
+   "blade_vortex_poisoned_blades_have_poison_effect_+%_final"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#",
+     "table_only"
+    ],
+    "t": "中毒刀刃更多[Poison|中毒][BuffMagnitude|幅度]@{0}%",
+    "h": []
+   },
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "從[Poison|中毒]目標抽取的刀刃會於[Hit|擊中]時\\n施加[Poison|中毒]，且擁有{0}%更多[BuffMagnitude|幅度]",
+    "h": []
+   },
+   {
+    "c": [
+     "#|-1"
+    ],
+    "t": "從[Poison|中毒]目標抽取的刀刃會於[Hit|擊中]時\\n施加[Poison|中毒]，且擁有{0}%更少[BuffMagnitude|幅度]",
+    "h": [
+     "negate",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Blade Vortex"
+  ]
+ },
+ {
+  "stats": [
+   "blade_vortex_damage_+%_final_per_additional_impale_extracted"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#",
+     "table_only"
+    ],
+    "t": "每1抽取[Impale|穿刺]更多傷害@{0}%",
+    "h": []
+   },
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "每一用於創造刀刃的抽取[Impale|穿刺]\\n都會使其造成{0}%更多傷害",
+    "h": []
+   },
+   {
+    "c": [
+     "#|-1"
+    ],
+    "t": "每一用於創造刀刃的抽取[Impale|穿刺]\\n都會使其造成{0}%更少傷害",
+    "h": [
+     "negate",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Blade Vortex"
+  ]
+ },
+ {
+  "stats": [
+   "active_skill_base_area_of_effect_radius"
+  ],
+  "rows": [
+   {
+    "c": [
+     "10"
+    ],
     "t": "爆炸範圍為{0}公尺",
     "h": [
      "divide_by_ten_1dp_if_required",
@@ -123379,6 +126187,113 @@
   ],
   "skill": [
    "Bleeding Concoction"
+  ]
+ },
+ {
+  "stats": [
+   "active_skill_base_area_of_effect_radius"
+  ],
+  "rows": [
+   {
+    "c": [
+     "10"
+    ],
+    "t": "扇形長度為{0}公尺",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "扇形長度為{0}公尺",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Soul Extraction"
+  ]
+ },
+ {
+  "stats": [
+   "base_chaos_damage_to_deal_per_minute"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "每秒造成{0}[Chaos|混沌]傷害",
+    "h": [
+     "per_minute_to_per_second",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Soul Extraction"
+  ]
+ },
+ {
+  "stats": [
+   "base_chaos_damage_to_deal_per_minute_if_target_has_decay"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "若目標擁有腐蝕，每秒造成{0:+}[Chaos|混沌]傷害",
+    "h": [
+     "per_minute_to_per_second",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Soul Extraction"
+  ]
+ },
+ {
+  "stats": [
+   "base_decay_to_consume_per_minute"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "每秒移除目標身上{0}層的腐蝕",
+    "h": [
+     "per_minute_to_per_second",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Soul Extraction"
+  ]
+ },
+ {
+  "stats": [
+   "blight_cone_angle_+%"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "增加{0}%錐形角度",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Soul Extraction"
   ]
  },
  {
@@ -123757,6 +126672,23 @@
   ],
   "skill": [
    "Bloodhound's Mark"
+  ]
+ },
+ {
+  "stats": [
+   "blood_rage_surpassing_chance_%_to_gain_frenzy_charge_per_rage_consumed"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "消耗所有[Rage|盛怒]以使用\\n每消耗1點[Rage|盛怒]，即擁有{0}%[Surpassing|滿溢機率]獲得一顆[Charges|狂怒球]",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Blood Rage"
   ]
  },
  {
@@ -124753,6 +127685,134 @@
  },
  {
   "stats": [
+   "bunkerbuster_minion_permillage_max_life_as_fire_damage"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#",
+     "table_only"
+    ],
+    "t": "來自[Minion|召喚物]生命的[Fire|火焰]傷害@{0}%",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "造成等同於{0}%[Minion|召喚物]最大生命的[Fire|火焰]傷害",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Bunkerbuster"
+  ]
+ },
+ {
+  "stats": [
+   "active_skill_base_area_of_effect_radius"
+  ],
+  "rows": [
+   {
+    "c": [
+     "10"
+    ],
+    "t": "爆炸範圍為{0}公尺",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "爆炸範圍為{0}公尺",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Bunkerbuster"
+  ]
+ },
+ {
+  "stats": [
+   "bunkerbuster_maximum_explosion_delay_ms"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1000"
+    ],
+    "t": "在被選中的[Minion|召喚物]抵達目標或{0}秒後爆炸",
+    "h": [
+     "milliseconds_to_seconds_1dp",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "在被選中的[Minion|召喚物]抵達目標或{0}秒後爆炸",
+    "h": [
+     "milliseconds_to_seconds_1dp",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Bunkerbuster"
+  ]
+ },
+ {
+  "stats": [
+   "bunkerbuster_minion_damage_taken_+%"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "減少{0}%被選中[Minion|召喚物]所承受的傷害",
+    "h": [
+     "negate",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Bunkerbuster"
+  ]
+ },
+ {
+  "stats": [
+   "bunkerbuster_minion_movement_speed_+%"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "增加{0}%被選中[Minion|召喚物]的移動速度",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Bunkerbuster"
+  ]
+ },
+ {
+  "stats": [
    "active_skill_base_area_of_effect_radius"
   ],
   "rows": [
@@ -125413,6 +128473,192 @@
   "rows": [
    {
     "c": [
+     "10",
+     "gem_quality"
+    ],
+    "t": "{0:+d}公尺突進寬度",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#",
+     "gem_quality"
+    ],
+    "t": "{0:+d}公尺突進寬度",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "10"
+    ],
+    "t": "突進寬度為{0}公尺",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "突進寬度為{0}公尺",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Siege of Sands"
+  ]
+ },
+ {
+  "stats": [
+   "cloud_of_vipers_apply_vipers_every_X_ms"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#",
+     "table_only"
+    ],
+    "t": "毒蛇附著間隔@{0}秒",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "1000"
+    ],
+    "t": "每秒附著一條毒蛇",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "每{0}秒附著一條毒蛇",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Cloud Of Vipers"
+  ]
+ },
+ {
+  "stats": [
+   "cloud_of_vipers_base_movement_speed_+%_final_per_applied_stack"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#|-1"
+    ],
+    "t": "每條附著的毒蛇使敵人[Slow|緩速]{0}%",
+    "h": [
+     "negate",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Cloud Of Vipers"
+  ]
+ },
+ {
+  "stats": [
+   "cloud_of_vipers_maximum_number_of_vipers_allowed"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#",
+     "table_only"
+    ],
+    "t": "最大附著毒蛇數量@{0}",
+    "h": []
+   },
+   {
+    "c": [
+     "1"
+    ],
+    "t": "每一名敵人可以附著{0}條毒蛇",
+    "h": []
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "每一名敵人可以附著{0}條毒蛇",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Cloud Of Vipers"
+  ]
+ },
+ {
+  "stats": [
+   "cloud_of_vipers_vine_duration_ms"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#",
+     "table_only"
+    ],
+    "t": "最大毒蛇附著時間為@{0}秒",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "1000"
+    ],
+    "t": "毒蛇最多會附著{0}秒",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "毒蛇最多會附著{0}秒",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Cloud Of Vipers"
+  ]
+ },
+ {
+  "stats": [
+   "active_skill_base_area_of_effect_radius"
+  ],
+  "rows": [
+   {
+    "c": [
      "10"
     ],
     "t": "爆炸範圍為{0}公尺",
@@ -125434,6 +128680,36 @@
   ],
   "skill": [
    "Cluster Grenade"
+  ]
+ },
+ {
+  "stats": [
+   "active_skill_base_area_of_effect_radius"
+  ],
+  "rows": [
+   {
+    "c": [
+     "10"
+    ],
+    "t": "爆炸範圍為{0}公尺",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "爆炸範圍為{0}公尺",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Cluster Trap"
   ]
  },
  {
@@ -126121,6 +129397,128 @@
   ],
   "skill": [
    "Contagion"
+  ]
+ },
+ {
+  "stats": [
+   "base_skill_effect_duration"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1000"
+    ],
+    "t": "[Buff|增益效果]持續時間為{0}秒",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "[Buff|增益效果]持續時間為{0}秒",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Contingency Plan"
+  ]
+ },
+ {
+  "stats": [
+   "contingency_plan_additional_traps_to_attempt_to_throw"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#",
+     "table_only"
+    ],
+    "t": "賦予額外投擲[Trap|陷阱]@{0}",
+    "h": []
+   },
+   {
+    "c": [
+     "1"
+    ],
+    "t": "[Buff|增益]效果期間[Trap|陷阱]技能會投擲額外一個[Trap|陷阱]",
+    "h": []
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "[Buff|增益]效果期間[Trap|陷阱]技能會投擲額外{0}個[Trap|陷阱]",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Contingency Plan"
+  ]
+ },
+ {
+  "stats": [
+   "contingency_plan_additional_max_number_of_active_traps"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#",
+     "table_only"
+    ],
+    "t": "額外賦予的[Trap|陷阱][Limit|上限]@{0}",
+    "h": []
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "[Buff|增益]效果期間{0:+d}[Trap|陷阱][Limit|上限]",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Contingency Plan"
+  ]
+ },
+ {
+  "stats": [
+   "contingency_plan_trap_cooldown_speed_granted_+%"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#",
+     "table_only"
+    ],
+    "t": "增加賦予的[Trap|陷阱][CooldownRecovery|冷卻時間恢復率]@{0}%",
+    "h": []
+   },
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "[Buff|增益]效果期間增加{0}%[Trap|陷阱]的\\n[CooldownRecovery|冷卻時間恢復率]",
+    "h": []
+   },
+   {
+    "c": [
+     "#|-1"
+    ],
+    "t": "[Buff|增益]效果期間減少{0}%[Trap|陷阱]的\\n[CooldownRecovery|冷卻時間恢復率]",
+    "h": [
+     "negate",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Contingency Plan"
   ]
  },
  {
@@ -129198,6 +132596,26 @@
   "rows": [
    {
     "c": [
+     "#"
+    ],
+    "t": "對{0}公尺範圍內的敵人[Trigger|觸發]黑暗抓握",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Duplicity"
+  ]
+ },
+ {
+  "stats": [
+   "active_skill_base_area_of_effect_radius"
+  ],
+  "rows": [
+   {
+    "c": [
      "10"
     ],
     "t": "衝擊範圍為{0}公尺",
@@ -129488,6 +132906,92 @@
  },
  {
   "stats": [
+   "skill_echoing_strikes_duplicant_damage_+%_final"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#|-1"
+    ],
+    "t": "殘影造成{0}%更少傷害",
+    "h": [
+     "negate",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "殘影造成{0}%更多傷害",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Echoing Strikes"
+  ]
+ },
+ {
+  "stats": [
+   "skill_echoing_strikes_spawn_x_duplicants_per_frenzy_charge_consumed",
+   "skill_echoing_strikes_spawn_x_duplicants"
+  ],
+  "rows": [
+   {
+    "c": [
+     "0",
+     "1"
+    ],
+    "t": "創造{1}個殘影",
+    "h": []
+   },
+   {
+    "c": [
+     "1",
+     "1"
+    ],
+    "t": "創造{1}個殘影，每消耗一顆[Charges|狂怒球]會額外創造{0}個殘影",
+    "h": []
+   },
+   {
+    "c": [
+     "#",
+     "1"
+    ],
+    "t": "創造{1}個殘影，每消耗一顆[Charges|狂怒球]會額外創造{0}個殘影",
+    "h": []
+   },
+   {
+    "c": [
+     "0",
+     "#"
+    ],
+    "t": "創造{1}個殘影",
+    "h": []
+   },
+   {
+    "c": [
+     "1",
+     "#"
+    ],
+    "t": "創造{1}個殘影，每消耗一顆[Charges|狂怒球]會額外創造{0}個殘影",
+    "h": []
+   },
+   {
+    "c": [
+     "1|#",
+     "#"
+    ],
+    "t": "創造{1}個殘影，每消耗一顆[Charges|狂怒球]會額外創造{0}個殘影",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Echoing Strikes"
+  ]
+ },
+ {
+  "stats": [
    "electrocuting_arrow_%_damage_gained_as_extra_lightning_on_debuffed_target"
   ],
   "rows": [
@@ -129599,6 +133103,36 @@
   ],
   "skill": [
    "Electrocuting Arrow"
+  ]
+ },
+ {
+  "stats": [
+   "active_skill_base_area_of_effect_radius"
+  ],
+  "rows": [
+   {
+    "c": [
+     "10"
+    ],
+    "t": "爆炸範圍為{0}公尺",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "爆炸範圍為{0}公尺",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Electrocution Trap"
   ]
  },
  {
@@ -130702,6 +134236,8 @@
    }
   ],
   "skill": [
+   "Duplicity",
+   "Null Trap",
    "Blade of Night"
   ]
  },
@@ -130743,6 +134279,8 @@
    }
   ],
   "skill": [
+   "Duplicity",
+   "Null Trap",
    "Blade of Night"
   ]
  },
@@ -131231,6 +134769,261 @@
   ],
   "skill": [
    "Ethereal Knives"
+  ]
+ },
+ {
+  "stats": [
+   "active_skill_requires_X_frenzy_charges"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#",
+     "table_only"
+    ],
+    "t": "需求[Charges|狂怒球]@{0}",
+    "h": []
+   },
+   {
+    "c": [
+     "1"
+    ],
+    "t": "需求{0}顆[Charges|狂怒球]以使用此技能",
+    "h": []
+   },
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "需求{0}顆[Charges|狂怒球]以使用此技能",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Eviscerate"
+  ]
+ },
+ {
+  "stats": [
+   "eviscerate_additional_flickers_from_normal_kills",
+   "eviscerate_additional_flickers_from_magic_kills",
+   "eviscerate_additional_flickers_from_rare_and_unique_kills"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1",
+     "1",
+     "1"
+    ],
+    "t": "[Rarity|普通]怪物會賦予{0}次額外[Strike|打擊]\\n[Rarity|魔法]怪物會賦予{1}次額外[Strike|打擊]\\n[Rarity|稀有和傳奇]怪物會賦予{2}次額外[Strike|打擊]",
+    "h": []
+   },
+   {
+    "c": [
+     "1",
+     "1",
+     "#"
+    ],
+    "t": "[Rarity|普通]怪物會賦予{0}次額外[Strike|打擊]\\n[Rarity|魔法]怪物會賦予{1}次額外[Strike|打擊]\\n[Rarity|稀有和傳奇]怪物會賦予{2}次額外[Strike|打擊]",
+    "h": []
+   },
+   {
+    "c": [
+     "1",
+     "#",
+     "#"
+    ],
+    "t": "[Rarity|普通]怪物會賦予{0}次額外[Strike|打擊]\\n[Rarity|魔法]怪物會賦予{1}次額外[Strike|打擊]\\n[Rarity|稀有和傳奇]怪物會賦予{2}次額外[Strike|打擊]",
+    "h": []
+   },
+   {
+    "c": [
+     "#",
+     "1",
+     "1"
+    ],
+    "t": "[Rarity|普通]怪物會賦予{0}次額外[Strike|打擊]\\n[Rarity|魔法]怪物會賦予{1}次額外[Strike|打擊]\\n[Rarity|稀有和傳奇]怪物會賦予{2}次額外[Strike|打擊]",
+    "h": []
+   },
+   {
+    "c": [
+     "#",
+     "1",
+     "#"
+    ],
+    "t": "[Rarity|普通]怪物會賦予{0}次額外[Strike|打擊]\\n[Rarity|魔法]怪物會賦予{1}次額外[Strike|打擊]\\n[Rarity|稀有和傳奇]怪物會賦予{2}次額外[Strike|打擊]",
+    "h": []
+   },
+   {
+    "c": [
+     "#",
+     "#",
+     "1"
+    ],
+    "t": "[Rarity|普通]怪物會賦予{0}次額外[Strike|打擊]\\n[Rarity|魔法]怪物會賦予{1}次額外[Strike|打擊]\\n[Rarity|稀有和傳奇]怪物會賦予{2}次額外[Strike|打擊]",
+    "h": []
+   },
+   {
+    "c": [
+     "1",
+     "#",
+     "1"
+    ],
+    "t": "[Rarity|普通]怪物會賦予{0}次額外[Strike|打擊]\\n[Rarity|魔法]怪物會賦予{1}次額外[Strike|打擊]\\n[Rarity|稀有和傳奇]怪物會賦予{2}次額外[Strike|打擊]",
+    "h": []
+   },
+   {
+    "c": [
+     "#",
+     "#",
+     "#"
+    ],
+    "t": "[Rarity|普通]怪物會賦予{0}次額外[Strike|打擊]\\n[Rarity|魔法]怪物會賦予{1}次額外[Strike|打擊]\\n[Rarity|稀有和傳奇]怪物會賦予{2}次額外[Strike|打擊]",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Eviscerate"
+  ]
+ },
+ {
+  "stats": [
+   "eviscerate_base_zone_radius"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#",
+     "table_only"
+    ],
+    "t": "基礎領域半徑@{0}公尺",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "10"
+    ],
+    "t": "基礎領域半徑為{0}公尺",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "基礎領域半徑為{0}公尺",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Eviscerate"
+  ]
+ },
+ {
+  "stats": [
+   "eviscerate_number_of_flickers_per_frenzy_charges_consumed",
+   "eviscerate_attack_speed_+%_final_while_flickering"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1",
+     "#",
+     "gem_quality"
+    ],
+    "t": "每一消耗的[Charges|狂怒球]都會[Strike|打擊]{0:+d}次",
+    "h": []
+   },
+   {
+    "c": [
+     "1",
+     "#",
+     "table_only"
+    ],
+    "t": "每一[Charges|狂怒球][Strike|打擊]@{0}",
+    "h": []
+   },
+   {
+    "c": [
+     "#",
+     "#",
+     "table_only"
+    ],
+    "t": "每一[Charges|狂怒球][Strike|打擊]@{0}",
+    "h": []
+   },
+   {
+    "c": [
+     "1",
+     "#"
+    ],
+    "t": "每一消耗的[Charges|狂怒球]都會打擊[Strike|打擊]{0}次，且擁有{1}%更多攻擊速度",
+    "h": []
+   },
+   {
+    "c": [
+     "1|#",
+     "#"
+    ],
+    "t": "每一消耗的[Charges|狂怒球]都會打擊[Strike|打擊]{0}次，且擁有{1}%更多攻擊速度",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Eviscerate"
+  ]
+ },
+ {
+  "stats": [
+   "eviscerate_radius_+%_per_kill",
+   "eviscerate_radius_+%_per_kill_maximum"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#",
+     "#"
+    ],
+    "t": "領域範圍會根據此技能使用期間內造成的每一[KillingBlow|致命一擊]而增加{0}%，至多{1}%",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Eviscerate"
+  ]
+ },
+ {
+  "stats": [
+   "skill_kill_zone_damage_+%_final_per_flicker"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#",
+     "table_only"
+    ],
+    "t": "先前每有一次[Strike|打擊]，便造成 {0}% 更多傷害",
+    "h": []
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "先前每有一次[Strike|打擊]，便造成 {0}% 更少傷害",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Eviscerate"
   ]
  },
  {
@@ -132276,6 +136069,203 @@
     "c": [
      "10"
     ],
+    "t": "衝擊範圍為{0}公尺",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "衝擊範圍為{0}公尺",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Fangs of Agnar"
+  ]
+ },
+ {
+  "stats": [
+   "active_skill_base_area_of_effect_radius"
+  ],
+  "rows": [
+   {
+    "c": [
+     "10"
+    ],
+    "t": "爆炸範圍為{0}公尺",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "爆炸範圍為{0}公尺",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Fangs of Agnar"
+  ]
+ },
+ {
+  "stats": [
+   "base_skill_effect_duration"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1000"
+    ],
+    "t": "[IceCrystals|冰晶]持續時間為{0}秒",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "[IceCrystals|冰晶]持續時間為{0}秒",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Fangs of Agnar"
+  ]
+ },
+ {
+  "stats": [
+   "frost_wall_maximum_life",
+   "frozen_locus_crystal_display_stat"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#",
+     "#",
+     "table_only"
+    ],
+    "t": "[IceCrystals|冰晶]具有{0}最大生命",
+    "h": []
+   },
+   {
+    "c": [
+     "1|#",
+     "0"
+    ],
+    "t": "[IceCrystals|冰晶]具有{0}最大生命",
+    "h": []
+   },
+   {
+    "c": [
+     "1|#",
+     "#"
+    ],
+    "t": "[IceCrystals|冰晶]具有{0}最大生命",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Fangs of Agnar"
+  ]
+ },
+ {
+  "stats": [
+   "wall_maximum_length"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#",
+     "table_only"
+    ],
+    "t": "牆壁長度@{0}公尺",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "10"
+    ],
+    "t": "牆壁長度為{0}公尺",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "牆壁長度為{0}公尺",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Fangs of Agnar"
+  ]
+ },
+ {
+  "stats": [
+   "active_skill_base_area_of_effect_radius"
+  ],
+  "rows": [
+   {
+    "c": [
+     "10"
+    ],
+    "t": "半徑範圍為{0}公尺",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "半徑範圍為{0}公尺",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Fangs of Agnar"
+  ]
+ },
+ {
+  "stats": [
+   "active_skill_base_area_of_effect_radius"
+  ],
+  "rows": [
+   {
+    "c": [
+     "10"
+    ],
     "t": "爆炸和[ChilledGround|冰緩地面]範圍為{0}公尺",
     "h": [
      "divide_by_ten_1dp_if_required",
@@ -133076,6 +137066,58 @@
   ],
   "skill": [
    "Firestorm"
+  ]
+ },
+ {
+  "stats": [
+   "active_skill_base_secondary_area_of_effect_radius"
+  ],
+  "rows": [
+   {
+    "c": [
+     "10",
+     "gem_quality"
+    ],
+    "t": "衝擊範圍{0:+d}公尺",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#",
+     "gem_quality"
+    ],
+    "t": "衝擊範圍{0:+d}公尺",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "10"
+    ],
+    "t": "衝擊範圍為{0}公尺",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "衝擊範圍為{0}公尺",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Burning Effigy"
   ]
  },
  {
@@ -136130,6 +140172,120 @@
  },
  {
   "stats": [
+   "active_skill_base_area_of_effect_radius"
+  ],
+  "rows": [
+   {
+    "c": [
+     "10"
+    ],
+    "t": "爆炸範圍為{0}公尺",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "爆炸範圍為{0}公尺",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Gladiator's Prowess"
+  ]
+ },
+ {
+  "stats": [
+   "active_skill_base_area_of_effect_radius"
+  ],
+  "rows": [
+   {
+    "c": [
+     "10"
+    ],
+    "t": "沙盤半徑為{0}公尺",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "沙盤半徑為{0}公尺",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Gladiator's Prowess"
+  ]
+ },
+ {
+  "stats": [
+   "base_skill_effect_duration"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1000"
+    ],
+    "t": "沙盤持續時間為{0}秒",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "沙盤持續時間為{0}秒",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Gladiator's Prowess"
+  ]
+ },
+ {
+  "stats": [
+   "sand_disk_final_area_of_effect_+%_final"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "沙盤會在其基礎持續時間內\\n獲得至多{0}%更多範圍效果",
+    "h": []
+   },
+   {
+    "c": [
+     "#|-1"
+    ],
+    "t": "沙盤會在其基礎持續時間內\\n失去至多{0}%更多範圍效果",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Gladiator's Prowess"
+  ]
+ },
+ {
+  "stats": [
    "base_skill_effect_duration",
    "quality_display_base_skill_effect_duration_is_gem"
   ],
@@ -136181,6 +140337,88 @@
   ],
   "skill": [
    "His Grave Command"
+  ]
+ },
+ {
+  "stats": [
+   "skill_buff_grants_base_darkness_regeneration_per_minute_if_have_crit_recently"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "若你[Recently|近期]造成[Critical|暴擊]，\\n每秒回復{0}[Darkness|黑暗]",
+    "h": [
+     "per_minute_to_per_second",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Grim Bargain"
+  ]
+ },
+ {
+  "stats": [
+   "skill_buff_grants_critical_strike_chance_+%_while_not_at_maximum_darkness"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "當[Darkness|黑暗]不為全滿時，增加{0}%[Critical|暴擊]率",
+    "h": []
+   },
+   {
+    "c": [
+     "#|-1"
+    ],
+    "t": "當[Darkness|黑暗]不為全滿時，減少{0}%[Critical|暴擊]率",
+    "h": [
+     "negate",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Grim Bargain"
+  ]
+ },
+ {
+  "stats": [
+   "skill_buff_grants_skills_count_as_consuming_darkness_amount_+%"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#",
+     "table_only"
+    ],
+    "t": "[Darkness|黑暗]消耗詞綴@{0}%",
+    "h": []
+   },
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "會消耗[Darkness|黑暗]的技能視為增加{0}%消耗的黑暗量",
+    "h": []
+   },
+   {
+    "c": [
+     "#|-1"
+    ],
+    "t": "會消耗[Darkness|黑暗]的技能視為減少{0}%消耗的黑暗量",
+    "h": [
+     "negate",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Grim Bargain"
   ]
  },
  {
@@ -138233,6 +142471,7 @@
   "skill": [
    "Fragments Of The Past",
    "Fragments Of The Past",
+   "Shard of Winter",
    "Freezing Trap",
    "Ice-Tipped Arrows",
    "Escape Shot"
@@ -142453,6 +146692,66 @@
  },
  {
   "stats": [
+   "base_skill_effect_duration"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1000"
+    ],
+    "t": "[Shade|幽影]惡魔的持續時間為{0}秒",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "[Shade|幽影]惡魔的持續時間為{0}秒",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Nightmare"
+  ]
+ },
+ {
+  "stats": [
+   "active_skill_base_area_of_effect_radius"
+  ],
+  "rows": [
+   {
+    "c": [
+     "10"
+    ],
+    "t": "爆炸範圍為{0}公尺",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "爆炸範圍為{0}公尺",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Null Trap"
+  ]
+ },
+ {
+  "stats": [
    "active_skill_base_area_of_effect_radius"
   ],
   "rows": [
@@ -144314,7 +148613,8 @@
    }
   ],
   "skill": [
-   "Release Toxins"
+   "Release Toxins",
+   "Poison Trap"
   ]
  },
  {
@@ -144344,7 +148644,8 @@
    }
   ],
   "skill": [
-   "Release Toxins"
+   "Release Toxins",
+   "Poison Trap"
   ]
  },
  {
@@ -145035,6 +149336,137 @@
   ],
   "skill": [
    "Rain of Blades"
+  ]
+ },
+ {
+  "stats": [
+   "base_number_of_projectiles"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1"
+    ],
+    "t": "發射{0}個會於碰撞時[Trigger|觸發]埋藏之刃的[Projectile|投射物]",
+    "h": []
+   },
+   {
+    "c": [
+     "2|#"
+    ],
+    "t": "發射{0}個會於碰撞時[Trigger|觸發]埋藏之刃的[Projectile|投射物]",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Rain of Steel"
+  ]
+ },
+ {
+  "stats": [
+   "dummy_+_maximum_number_of_blade_pillars_allowed"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "{0:+d}以此方式[Trigger|觸發]的埋藏之刃[Limit|上限]",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Rain of Steel"
+  ]
+ },
+ {
+  "stats": [
+   "active_skill_base_area_of_effect_radius"
+  ],
+  "rows": [
+   {
+    "c": [
+     "10"
+    ],
+    "t": "風暴長度為{0}公尺",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "風暴長度為{0}公尺",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Rain of Steel"
+  ]
+ },
+ {
+  "stats": [
+   "active_skill_base_secondary_area_of_effect_radius"
+  ],
+  "rows": [
+   {
+    "c": [
+     "10"
+    ],
+    "t": "風暴寬度為{0}公尺",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "風暴寬度為{0}公尺",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Rain of Steel"
+  ]
+ },
+ {
+  "stats": [
+   "active_skill_base_tertiary_area_of_effect_radius"
+  ],
+  "rows": [
+   {
+    "c": [
+     "10"
+    ],
+    "t": "衝擊範圍為{0}公尺",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "衝擊範圍為{0}公尺",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Rain of Steel"
   ]
  },
  {
@@ -146721,6 +151153,327 @@
  },
  {
   "stats": [
+   "active_skill_base_area_of_effect_radius"
+  ],
+  "rows": [
+   {
+    "c": [
+     "10"
+    ],
+    "t": "沙盤半徑為{0}公尺",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "沙盤半徑為{0}公尺",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Sandblast"
+  ]
+ },
+ {
+  "stats": [
+   "base_skill_effect_duration"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1000",
+     "gem_quality"
+    ],
+    "t": "{0:+d}秒沙盤持續時間",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#",
+     "gem_quality"
+    ],
+    "t": "{0:+d}秒沙盤持續時間",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "1000"
+    ],
+    "t": "沙盤持續時間為{0}秒",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "沙盤持續時間為{0}秒",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Sandblast"
+  ]
+ },
+ {
+  "stats": [
+   "sand_disk_final_area_of_effect_+%_final"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "沙盤會在其基礎持續時間內獲得至多{0}%更多範圍效果",
+    "h": []
+   },
+   {
+    "c": [
+     "#|-1"
+    ],
+    "t": "沙盤會在其基礎持續時間內失去至多{0}%更多範圍效果",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Sandblast"
+  ]
+ },
+ {
+  "stats": [
+   "sand_disk_hit_frequency_ms"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#",
+     "table_only"
+    ],
+    "t": "圓盤[Hit|擊中]間隔@{0}秒",
+    "h": [
+     "milliseconds_to_seconds_2dp",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "1000"
+    ],
+    "t": "圓盤每秒[Hit|擊中]一次",
+    "h": [
+     "milliseconds_to_seconds_2dp",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "圓盤每{0}秒[Hit|擊中]一次",
+    "h": [
+     "milliseconds_to_seconds_2dp",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Sandblast"
+  ]
+ },
+ {
+  "stats": [
+   "active_skill_base_area_of_effect_radius"
+  ],
+  "rows": [
+   {
+    "c": [
+     "10"
+    ],
+    "t": "沙盤半徑為{0}公尺",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "沙盤半徑為{0}公尺",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Sandblast"
+  ]
+ },
+ {
+  "stats": [
+   "base_skill_effect_duration"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1000",
+     "gem_quality"
+    ],
+    "t": "{0:+d}秒沙盤持續時間",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#",
+     "gem_quality"
+    ],
+    "t": "{0:+d}秒沙盤持續時間",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "1000"
+    ],
+    "t": "沙盤持續時間為{0}秒",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "沙盤持續時間為{0}秒",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Sandblast"
+  ]
+ },
+ {
+  "stats": [
+   "sand_disk_final_area_of_effect_+%_final"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "沙盤會在其基礎持續時間內獲得至多{0}%更多範圍效果",
+    "h": []
+   },
+   {
+    "c": [
+     "#|-1"
+    ],
+    "t": "沙盤會在其基礎持續時間內失去至多{0}%更多範圍效果",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Sandblast"
+  ]
+ },
+ {
+  "stats": [
+   "sand_disk_hit_frequency_ms"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#",
+     "table_only"
+    ],
+    "t": "沙盤[Hit|擊中]間隔@{0}秒",
+    "h": [
+     "milliseconds_to_seconds_2dp",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "1000"
+    ],
+    "t": "沙盤會每秒[Hit|擊中]一次",
+    "h": [
+     "milliseconds_to_seconds_2dp",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "沙盤會每{0}秒[Hit|擊中]一次",
+    "h": [
+     "milliseconds_to_seconds_2dp",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Sandblast"
+  ]
+ },
+ {
+  "stats": [
+   "sand_vortex_duration_+%_final_per_newly_created_disk_radius",
+   "sand_vortex_maximum_duration_+%_final_per_newly_created_disk_radius"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#",
+     "#"
+    ],
+    "t": "效果期間每創造 1.0 公尺半徑的沙盤，該沙盤便獲得 {0}% 更多持續時間，至多{1}%",
+    "h": []
+   },
+   {
+    "c": [
+     "#|1",
+     "#"
+    ],
+    "t": "效果期間每創造 1.0 公尺半徑的沙盤，該沙盤便獲得 {0}% 更少持續時間，至多{1}%",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Sandblast"
+  ]
+ },
+ {
+  "stats": [
    "create_furious_remnant_when_hitting_bleeding_enemies_once_every_x_ms"
   ],
   "rows": [
@@ -147605,6 +152358,111 @@
  },
  {
   "stats": [
+   "active_skill_base_area_of_effect_radius"
+  ],
+  "rows": [
+   {
+    "c": [
+     "10"
+    ],
+    "t": "爆炸範圍為{0}公尺",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "爆炸範圍為{0}公尺",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Shard of Winter"
+  ]
+ },
+ {
+  "stats": [
+   "base_skill_effect_duration"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1000"
+    ],
+    "t": "懸浮持續時間為{0}秒",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "懸浮持續時間為{0}秒",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Shard of Winter"
+  ]
+ },
+ {
+  "stats": [
+   "winter_fusillade_maximum_number_of_stages"
+  ],
+  "rows": [
+   {
+    "c": [
+     "2|#",
+     "table_only"
+    ],
+    "t": "最大累積[GainsStages|階段]@{0}",
+    "h": []
+   },
+   {
+    "c": [
+     "2|#"
+    ],
+    "t": "寒冰裂片可以累積至多{0}個[GainsStages|階段]\\n影響[Projectile|投射物]數量的詞綴會改為\\n套用至累積的[GainsStages|階段]數量",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Shard of Winter"
+  ]
+ },
+ {
+  "stats": [
+   "winter_fusillade_radius_+_per_stage"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "每一[GainsStages|階段]{0:+d}爆炸範圍",
+    "h": [
+     "divide_by_ten_1dp",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Shard of Winter"
+  ]
+ },
+ {
+  "stats": [
    "base_secondary_skill_effect_duration"
   ],
   "rows": [
@@ -148010,6 +152868,86 @@
   ],
   "skill": [
    "Shield Wall"
+  ]
+ },
+ {
+  "stats": [
+   "skill_buff_minimum_added_attack_lightning_damage_to_grant",
+   "skill_buff_maximum_added_attack_lightning_damage_to_grant"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#",
+     "#",
+     "table_only"
+    ],
+    "t": "[Attack|攻擊]附加[Lightning|閃電]傷害",
+    "h": []
+   },
+   {
+    "c": [
+     "#",
+     "#"
+    ],
+    "t": "增益賦予[Attack|攻擊]附加{0}至{1}[Lightning|閃電]傷害",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Shock and Awe"
+  ]
+ },
+ {
+  "stats": [
+   "base_skill_effect_duration"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1",
+     "gem_quality"
+    ],
+    "t": "增益持續時間為{0:+d}秒",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#",
+     "gem_quality"
+    ],
+    "t": "增益持續時間為{0:+d}秒",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "1000"
+    ],
+    "t": "[Buff|增益]持續時間為{0}秒",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "[Buff|增益]持續時間為{0}秒",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Shock and Awe"
   ]
  },
  {
@@ -148462,6 +153400,194 @@
  },
  {
   "stats": [
+   "sandstorm_waltz_stage_gain_delay_ms"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1000"
+    ],
+    "t": "每{0}秒獲得一層",
+    "h": [
+     "milliseconds_to_seconds",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "每{0}秒獲得一層",
+    "h": [
+     "milliseconds_to_seconds",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Siege of Sands"
+  ]
+ },
+ {
+  "stats": [
+   "sandstorm_waltz_attack_speed_+%_final_per_stage"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#",
+     "table_only"
+    ],
+    "t": "每層獲得層數速度@{0:+d}%",
+    "h": []
+   },
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "每擁有一層，獲得層數的速度即會加快{0}%\\n影響攻擊速度的詞綴同時會套用至層數獲得頻率",
+    "h": []
+   },
+   {
+    "c": [
+     "#|-1"
+    ],
+    "t": "每擁有一層，獲得層數的速度即會減緩{0}%\\n影響攻擊速度的詞綴同時會套用至層數獲得頻率",
+    "h": [
+     "negate",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Siege of Sands"
+  ]
+ },
+ {
+  "stats": [
+   "sandstorm_waltz_max_stages"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#",
+     "table_only"
+    ],
+    "t": "最大層數@{0}",
+    "h": []
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "最大{0}層",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Siege of Sands"
+  ]
+ },
+ {
+  "stats": [
+   "active_skill_base_area_of_effect_radius"
+  ],
+  "rows": [
+   {
+    "c": [
+     "10",
+     "gem_quality"
+    ],
+    "t": "{0:+d}公尺突進寬度",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#",
+     "gem_quality"
+    ],
+    "t": "{0:+d}公尺突進寬度",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "10"
+    ],
+    "t": "突進寬度為{0}公尺",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "突進寬度為{0}公尺",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Siege of Sands"
+  ]
+ },
+ {
+  "stats": [
+   "active_skill_consume_wind_blade_with_magnitude_+%_final_on_hit"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#",
+     "table_only"
+    ],
+    "t": "[WindBlades|疾風刀刃]會啟動視同更多傷害@{0}%",
+    "h": []
+   },
+   {
+    "c": [
+     "#|1",
+     "table_only"
+    ],
+    "t": "[WindBlades|疾風刀刃]會啟動視同更多傷害@{0}%",
+    "h": [
+     "negate",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "[Hit|擊中]會立即啟動目標身上的[WindBlades|疾風刀刃]，且其視同儲存了{0}%更多傷害",
+    "h": []
+   },
+   {
+    "c": [
+     "#|-1"
+    ],
+    "t": "[Hit|擊中]會立即啟動目標身上的[WindBlades|疾風刀刃]，且其視同儲存了{0}%更多傷害",
+    "h": [
+     "negate",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Siege of Sands"
+  ]
+ },
+ {
+  "stats": [
    "active_skill_base_area_of_effect_radius"
   ],
   "rows": [
@@ -148871,6 +153997,40 @@
  },
  {
   "stats": [
+   "apply_weakness_for_%_of_max_health_on_hit"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "[InflictWeakness|施加]等同於{0}%目標最大生命的[Weakness|弱點]",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Skewer"
+  ]
+ },
+ {
+  "stats": [
+   "skill_specific_stat_description_mode"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "[Hit|擊中]時施加弱點免疫\\n當目標被[HeavyStun|沉重暈眩]時移除弱點免疫",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Skewer"
+  ]
+ },
+ {
+  "stats": [
    "verisium_comet_number_of_minions_to_create"
   ],
   "rows": [
@@ -148945,6 +154105,94 @@
   ],
   "skill": [
    "Skyfall"
+  ]
+ },
+ {
+  "stats": [
+   "charged_sword_buff_duration_per_stack_ms"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1000"
+    ],
+    "t": "每消耗一顆[Charges|狂怒球]，即擁有{0}秒[Buff|增益]持續時間",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "每消耗一顆[Charges|狂怒球]，即擁有{0}秒[Buff|增益]持續時間",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Slicing Winds"
+  ]
+ },
+ {
+  "stats": [
+   "skill_charged_sword_buff_minimum_physical_damage",
+   "skill_charged_sword_buff_maximum_physical_damage"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#",
+     "#",
+     "table_only"
+    ],
+    "t": "附加[Physical|物理]傷害@{0}至{1}",
+    "h": []
+   },
+   {
+    "c": [
+     "#",
+     "#"
+    ],
+    "t": "每顆消耗的[Charges|狂怒球]，會使[Buff|增益]賦予{0}至{1}附加[Sword|劍][Attack|攻擊][Physical|物理]傷害，上限為你的最大[Charges|狂怒球]",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Slicing Winds"
+  ]
+ },
+ {
+  "stats": [
+   "active_skill_base_area_of_effect_radius"
+  ],
+  "rows": [
+   {
+    "c": [
+     "10"
+    ],
+    "t": "波動長度為{0}公尺",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "波動長度為{0}公尺",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Slicing Winds"
   ]
  },
  {
@@ -150083,6 +155331,115 @@
   ],
   "skill": [
    "Spiral Volley"
+  ]
+ },
+ {
+  "stats": [
+   "base_number_of_spirits_of_solerai_allowed"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#",
+     "gem_quality"
+    ],
+    "t": "{0:+d}靈魂[Limit|上限]",
+    "h": []
+   },
+   {
+    "c": [
+     "1"
+    ],
+    "t": "靈魂[Limit|上限]為{0}",
+    "h": []
+   },
+   {
+    "c": [
+     "2|#"
+    ],
+    "t": "靈魂[Limit|上限]為{0}",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Spirits of Solerai"
+  ]
+ },
+ {
+  "stats": [
+   "base_skill_effect_duration"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1000"
+    ],
+    "t": "靈魂持續時間為{0}秒",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "靈魂持續時間為{0}秒",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Spirits of Solerai"
+  ]
+ },
+ {
+  "stats": [
+   "skill_raging_spirits_max_per_action"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1"
+    ],
+    "t": "[Fire|火焰]範圍[Spell|法術]會於使用時召喚一個靈魂\\n[Fire|火焰][Projectile|投射物][Spell|法術]會於[Hit|擊中]首名目標時召喚一個靈魂",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Spirits of Solerai"
+  ]
+ },
+ {
+  "stats": [
+   "active_skill_base_area_of_effect_radius"
+  ],
+  "rows": [
+   {
+    "c": [
+     "10"
+    ],
+    "t": "扇形長度為{0}公尺",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "扇形長度為{0}公尺",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Spirits of Solerai"
   ]
  },
  {
@@ -154358,6 +159715,40 @@
  },
  {
   "stats": [
+   "base_skill_aura_buff_cooldown_recovery_speed_+%_to_apply"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "[Aura|光環]會增加{0}%[CooldownRecovery|冷卻時間恢復率]",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Transience"
+  ]
+ },
+ {
+  "stats": [
+   "base_skill_aura_buff_skill_speed_+%_to_apply"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "[Aura|光環]會增加{0}%[SkillSpeed|技能速度]",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Transience"
+  ]
+ },
+ {
+  "stats": [
    "skill_specific_stat_description_mode"
   ],
   "rows": [
@@ -154452,6 +159843,8 @@
    }
   ],
   "skill": [
+   "Rain of Steel",
+   "Blade Plunge",
    "Earthrend"
   ]
  },
@@ -154482,6 +159875,8 @@
    }
   ],
   "skill": [
+   "Rain of Steel",
+   "Blade Plunge",
    "Earthrend"
   ]
  },
@@ -154506,6 +159901,8 @@
    }
   ],
   "skill": [
+   "Rain of Steel",
+   "Blade Plunge",
    "Earthrend"
   ]
  },
@@ -154536,6 +159933,8 @@
    }
   ],
   "skill": [
+   "Rain of Steel",
+   "Blade Plunge",
    "Earthrend"
   ]
  },
@@ -154577,6 +159976,8 @@
    }
   ],
   "skill": [
+   "Rain of Steel",
+   "Blade Plunge",
    "Earthrend"
   ]
  },
@@ -154608,6 +160009,8 @@
    }
   ],
   "skill": [
+   "Rain of Steel",
+   "Blade Plunge",
    "Earthrend"
   ]
  },
@@ -154640,6 +160043,8 @@
    }
   ],
   "skill": [
+   "Rain of Steel",
+   "Blade Plunge",
    "Earthrend"
   ]
  },
@@ -155907,6 +161312,126 @@
   ],
   "skill": [
    "Vine Arrow"
+  ]
+ },
+ {
+  "stats": [
+   "active_skill_base_area_of_effect_radius"
+  ],
+  "rows": [
+   {
+    "c": [
+     "10"
+    ],
+    "t": "噬咬範圍為{0}公尺",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "噬咬範圍為{0}公尺",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Viper's Bite"
+  ]
+ },
+ {
+  "stats": [
+   "viper_bite_%_chance_to_summon_additional_snake"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|99",
+     "table_only"
+    ],
+    "t": "Additional serpent chance@{0}%",
+    "h": []
+   },
+   {
+    "c": [
+     "100|#",
+     "table_only"
+    ],
+    "t": "Additional serpent chance@{100%",
+    "h": []
+   },
+   {
+    "c": [
+     "1|99"
+    ],
+    "t": "{0}% chance to create an additional serpent to attack a different target at least 2 metres away",
+    "h": []
+   },
+   {
+    "c": [
+     "100|#"
+    ],
+    "t": "Creates an additional serpent to attack a different target at least 2 metres away",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Viper's Bite"
+  ]
+ },
+ {
+  "stats": [
+   "viper_bite_expected_ailment_threshold_%_poison_damage_to_create_serpent"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#",
+     "table_only"
+    ],
+    "t": "預期[Poison|中毒]傷害以引誘巨蛇@{0}%[AilmentThreshold|異常狀態門檻]",
+    "h": []
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "施加預期總傷害至少為目標[AilmentThreshold|異常狀態門檻] {0}% 的[NecroticPoison|壞死劇毒]時，會引來一條毒蛇",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Viper's Bite"
+  ]
+ },
+ {
+  "stats": [
+   "viper_bite_serpent_area_on_kill_+%_final_magnitude"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#",
+     "table_only"
+    ],
+    "t": "每次擊殺更多範圍效果（最大）@{0}%（50%）",
+    "h": []
+   },
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "蝮蛇每次於此範圍內擊殺敵人時，會獲得{0}%更多\\n範圍效果，至多50%",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Viper's Bite"
   ]
  },
  {
@@ -158210,6 +163735,199 @@
     "c": [
      "10"
     ],
+    "t": "戰吼範圍為{0}公尺",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "戰吼範圍為{0}公尺",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Whispers of the Damned"
+  ]
+ },
+ {
+  "stats": [
+   "base_skill_effect_duration"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#",
+     "gem_quality"
+    ],
+    "t": "{0:+d}秒連結持續時間",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "連結敵人們的命運，持續{0}秒",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Whispers of the Damned"
+  ]
+ },
+ {
+  "stats": [
+   "dark_whispers_cry_share_%_damage"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#",
+     "table_only"
+    ],
+    "t": "Life loss from linked [Chaos] damage@{0}%",
+    "h": []
+   },
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "[Chaos] damage taken by a linked target causes other linked targets to lose Life equal to {0}% of damage taken",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Whispers of the Damned"
+  ]
+ },
+ {
+  "stats": [
+   "dark_whispers_cry_damage_shared_per_affected_target_+%_final",
+   "dark_whispers_cry_damage_shared_per_affected_target_+%_final_min"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#|-1",
+     "#|-1",
+     "table_only"
+    ],
+    "t": "Less life loss per target (max)@{0}% ({1}%)",
+    "h": [
+     "negate",
+     "1",
+     "negate",
+     "2"
+    ]
+   },
+   {
+    "c": [
+     "#|-1",
+     "#|-1"
+    ],
+    "t": "{0}% less life loss per linked target, up to {1}%",
+    "h": [
+     "negate",
+     "1",
+     "negate",
+     "2"
+    ]
+   }
+  ],
+  "skill": [
+   "Whispers of the Damned"
+  ]
+ },
+ {
+  "stats": [
+   "warcry_empowers_per_X_monster_power",
+   "warcry_empowers_per_X_monster_power_mp_cap"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#",
+     "#",
+     "table_only"
+    ],
+    "t": "每次[Empowered|賦能][Attack|攻擊]所需敵人[Power|強度]（最高）@{0}({1})",
+    "h": []
+   },
+   {
+    "c": [
+     "1",
+     "#"
+    ],
+    "t": "每個範圍內的敵人[Power|強度]會[Empowered|賦能]一次\\n[Attack|攻擊]，計算上限為{1}[Power|強度]",
+    "h": []
+   },
+   {
+    "c": [
+     "#",
+     "#"
+    ],
+    "t": "每{0}個範圍內的敵人[Power|強度]會[Empowered|賦能]一次\\n[Attack|攻擊]，計算上限為{1}[Power|強度]",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Whispers of the Damned"
+  ]
+ },
+ {
+  "stats": [
+   "dark_whispers_cry_gain_all_damage_%_as_chaos"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#",
+     "gem_quality"
+    ],
+    "t": "[Empowered|強化的][Attack|攻擊]會[Gain|獲得]等同於{0:+d}%傷害的額外[Chaos|混沌]傷害",
+    "h": []
+   },
+   {
+    "c": [
+     "#",
+     "table_only"
+    ],
+    "t": "[Empowered|賦能][Attack|攻擊]額外[Chaos|混沌]傷害[Gain|獲得]@{0}%",
+    "h": []
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "[Empowered|賦能][Attack|攻擊]會[Gain|獲得]等同於{0}%傷害的額外[Chaos|混沌]傷害",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Whispers of the Damned"
+  ]
+ },
+ {
+  "stats": [
+   "active_skill_base_area_of_effect_radius"
+  ],
+  "rows": [
+   {
+    "c": [
+     "10"
+    ],
     "t": "扇形長度為{0}公尺",
     "h": [
      "divide_by_ten_1dp_if_required",
@@ -159081,6 +164799,176 @@
   ],
   "skill": [
    "Pounce"
+  ]
+ },
+ {
+  "stats": [
+   "active_skill_base_area_of_effect_radius"
+  ],
+  "rows": [
+   {
+    "c": [
+     "10"
+    ],
+    "t": "碰撞長度為{0}公尺",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "碰撞長度為{0}公尺",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Worldcutter"
+  ]
+ },
+ {
+  "stats": [
+   "sword_slam_maximum_number_of_stages"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1",
+     "gem_quality"
+    ],
+    "t": "最大層數為{0}",
+    "h": []
+   },
+   {
+    "c": [
+     "#",
+     "gem_quality"
+    ],
+    "t": "最大層數為{0}",
+    "h": []
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "最大層數為{0}\\n引導會於達到最大層數時1秒後結束",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Worldcutter"
+  ]
+ },
+ {
+  "stats": [
+   "world_cutter_damage_+%_final_per_additional_stage"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "每一層擁有{0}%更多傷害",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Worldcutter"
+  ]
+ },
+ {
+  "stats": [
+   "base_skill_effect_duration"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1000"
+    ],
+    "t": "[BloodGround|鮮血地面]持續時間為{0}秒",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "[BloodGround|鮮血地面]持續時間為{0}秒",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Worldcutter"
+  ]
+ },
+ {
+  "stats": [
+   "base_skill_effect_duration"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1000"
+    ],
+    "t": "沙塵暴的持續時間為{0}秒",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "沙塵暴的持續時間為{0}秒",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Worldcutter"
+  ]
+ },
+ {
+  "stats": [
+   "world_cutter_sand_hit_frequency_ms"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1000"
+    ],
+    "t": "沙塵暴每{0}秒擊中一次",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "沙塵暴每{0}秒擊中一次",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Worldcutter"
   ]
  },
  {

@@ -1425,6 +1425,30 @@
  },
  {
   "stats": [
+   "support_trap_damage_+%_final"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "トラップダメージが{0}%上昇する",
+    "h": []
+   },
+   {
+    "c": [
+     "#|-1"
+    ],
+    "t": "トラップダメージが{0}%低下する",
+    "h": [
+     "negate",
+     "1"
+    ]
+   }
+  ]
+ },
+ {
+  "stats": [
    "cast_on_damage_taken_%",
    "virtual_cast_when_damage_taken_threshold",
    "cast_on_damage_taken_threshold"
@@ -2440,6 +2464,99 @@
  },
  {
   "stats": [
+   "sharpened_blades_duration_ms"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1000"
+    ],
+    "t": "サポートされたスキルが対象を[Dismember|切断]した時に{0}秒間研がれた刃を獲得する",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "サポートされたスキルが対象を[Dismember|切断]した時に{0}秒間研がれた刃を獲得する",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   }
+  ]
+ },
+ {
+  "stats": [
+   "sharpened_blades_gain_%_of_damage_as_physical_on_slicing"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "研がれた刃はダメージの{0}%を[Physical|物理]ダメージとして[Gain|獲得]を付与する",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
+   "sharpened_blades_max_stacks"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "研がれた刃の最大数 {0}",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
+   "support_consume_X_frenzy_charge_to_create_chilled_ground_around_buried_blades"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "サポートされたスキルは可能ならば[Charges|フレンジーチャージ]を1個[Consume|消費]し、それで[Trigger|トリガー]した[BuriedBlade|埋もれた刃]に[ChilledGround|冷却領域]を生成させる",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   }
+  ]
+ },
+ {
+  "stats": [
+   "apply_x_wind_blade_stacks_on_hit"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1"
+    ],
+    "t": "[Hit|ヒット]は[WindBlades|ウィンドブレード]を{0}スタック付与する",
+    "h": []
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "[Hit|ヒット]は[WindBlades|ウィンドブレード]を{0}スタック付与する",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
    "accuracy_rating"
   ],
   "rows": [
@@ -2770,6 +2887,25 @@
  },
  {
   "stats": [
+   "allies_in_font_of_anger_radius_non_skill_base_all_damage_%_to_gain_as_fire_with_attacks",
+   "font_of_anger_radius"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#",
+     "#"
+    ],
+    "t": "サポートされたスキルにより生成された[Totem|トーテム]は半径{1}m以内に怒りの泉を生成する\\n怒りの泉の中の[Allies|味方]は[Attack|アタック]によるダメージの{0}%を追加[Fire|火]ダメージとして[Gain|獲得]する",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "2"
+    ]
+   }
+  ]
+ },
+ {
+  "stats": [
    "allies_in_font_of_blood_radius_leech_%_of_my_physical_damage_as_life",
    "font_of_blood_radius"
   ],
@@ -2801,6 +2937,52 @@
     "t": "サポートされたスキルによって生成された[Totem|トーテム]は半径{1}mのマナの泉を生成する\\nマナの泉の中にいる[Allies|味方]はサポートされた[Totem|トーテム]によって与えられた[Physical|物理]ダメージの{0}%と同量を[ManaLeech|マナとしてリーチ]する",
     "h": [
      "divide_by_ten_1dp_if_required",
+     "2"
+    ]
+   }
+  ]
+ },
+ {
+  "stats": [
+   "ancestral_advantage_ancestrally_boost_next_X_attacks_on_consuming_parried",
+   "ancestral_advantage_cooldown_ms"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1",
+     "1000"
+    ],
+    "t": "サポートされたスキルによる[ParriedDebuff|パリィのデバフ]を[Consume|消費]し次にプレイヤーが行う[Strike|ストライク]または[Slam|スラム]1回分を[AncestralBoost|先祖の加護]状態にする、1秒に一度だけ起きる",
+    "h": []
+   },
+   {
+    "c": [
+     "2|#",
+     "1000"
+    ],
+    "t": "サポートされたスキルによる[ParriedDebuff|パリィのデバフ]を[Consume|消費]し次にプレイヤーが行う[Strike|ストライク]または[Slam|スラム]{0}回分を[AncestralBoost|先祖の加護]状態にする、1秒に一度だけ起きる",
+    "h": []
+   },
+   {
+    "c": [
+     "1",
+     "#"
+    ],
+    "t": "サポートされたスキルによる[ParriedDebuff|パリィのデバフ]を[Consume|消費]し次にプレイヤーが行う[Strike|ストライク]または[Slam|スラム]1回分を[AncestralBoost|先祖の加護]状態にする、{1}秒に一度だけ起きる",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "2"
+    ]
+   },
+   {
+    "c": [
+     "2|#",
+     "#"
+    ],
+    "t": "サポートされたスキルによる[ParriedDebuff|パリィのデバフ]を[Consume|消費]し次にプレイヤーが行う[Strike|ストライク]または[Slam|スラム]{0}回分を[AncestralBoost|先祖の加護]状態にする、{1}秒に一度だけ起きる",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
      "2"
     ]
    }
@@ -3509,6 +3691,20 @@
  },
  {
   "stats": [
+   "base_grenade_limit"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "サポートされたスキルの[Grenade|グレネード]の[Limit|上限]は{0}",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
    "base_inflict_cold_exposure_on_hit_%_chance"
   ],
   "rows": [
@@ -3687,6 +3883,27 @@
      "2|#"
     ],
     "t": "サポートされたスキルは亀裂を追加で{0}個生成する",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
+   "base_number_of_additional_traps_to_attempt_to_throw"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1"
+    ],
+    "t": "サポートされたスキルは[Trap|トラップ]を追加で1個投げる",
+    "h": []
+   },
+   {
+    "c": [
+     "2|#"
+    ],
+    "t": "サポートされたスキルは[Trap|トラップ]を追加で{0}個投げる",
     "h": []
    }
   ]
@@ -6033,6 +6250,33 @@
  },
  {
   "stats": [
+   "entering_readied_stance_guard_duration_X_ms"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1000"
+    ],
+    "t": "[Guard|ガード]の持続時間は{0}秒",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "[Guard|ガード]の持続時間は{0}秒",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   }
+  ]
+ },
+ {
+  "stats": [
    "evasion_+%_while_performing_action_per_250_ms_attack_time"
   ],
   "rows": [
@@ -6370,6 +6614,22 @@
  },
  {
   "stats": [
+   "gain_X_guard_on_entering_readied_stance",
+   "gain_%_of_maximum_life_as_guard_on_entering_readied_stance"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#",
+     "1|#"
+    ],
+    "t": "サポートされたスキルで[ReadyStance|レディスタンス]状態になった時に最大ライフの{1}%足す{0}と同量の[Guard|ガード]を獲得する",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
    "gain_X_guard_on_heavy_stun",
    "gain_X_guard_on_stun"
   ],
@@ -6603,6 +6863,20 @@
      "milliseconds_to_seconds_2dp_if_required",
      "1"
     ]
+   }
+  ]
+ },
+ {
+  "stats": [
+   "gain_x_rage_on_hit_bleeding_enemy"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "サポートされたスキルは[Bleeding|出血]状態の敵への[Hit|ヒット]時に[Rage|憤怒]を{0}付与する",
+    "h": []
    }
   ]
  },
@@ -8411,6 +8685,34 @@
  },
  {
   "stats": [
+   "pinned_enemies_have_physical_damage_taken_+%"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "サポートされたスキルで[Pinned|足止め]を付与された敵は[Pinned|足止め]状態の間、受ける[Physical|物理]ダメージが{0}%増加する",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
+   "pinned_enemies_take_X_armour_break_when_hit"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "サポートされたスキルにより付与された[Pinned|足止め]は敵に対する[Hit|ヒット]が{0}の[Armour|アーマー]を[ArmourBreak|破壊]するようにする",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
    "placing_traps_cooldown_recovery_+%"
   ],
   "rows": [
@@ -8891,6 +9193,44 @@
     ],
     "t": "使用時のライフ[Sacrifice|犠牲]@{0}%",
     "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
+   "sand_disk_non_skill_physical_damage_%_to_gain_as_lightning"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "サポートされたスキルによって生成されたサンドディスクはダメージの{0}%を追加[Lightning|雷]ダメージとして[Gain|獲得]する",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
+   "support_shade_maximum_life_+%_final"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "サポートされたスキルによる[Shade|シェード]の最大ライフが{0}%上昇する",
+    "h": []
+   },
+   {
+    "c": [
+     "#|-1"
+    ],
+    "t": "サポートされたスキルによる[Shade|シェード]の最大ライフが{0}%低下する",
+    "h": [
+     "negate",
+     "1"
+    ]
    }
   ]
  },
@@ -9529,6 +9869,48 @@
  },
  {
   "stats": [
+   "support_%_chance_trigger_flesh_chunks_on_applying_bleed"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|99"
+    ],
+    "t": "サポートされたスキルは[Bleeding|出血]を付与した時に{0}%の確率で肉塊を[Trigger|トリガー]する",
+    "h": []
+   },
+   {
+    "c": [
+     "100|#"
+    ],
+    "t": "サポートされたスキルは[Bleeding|出血]を付与した時に肉塊を[Trigger|トリガー]する",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
+   "support_%_chance_trigger_flesh_chunks_on_slice"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|99"
+    ],
+    "t": "サポートされたスキルは[Dismember|切断]を付与した時に{0}%の確率で肉塊を[Trigger|トリガー]する",
+    "h": []
+   },
+   {
+    "c": [
+     "100|#"
+    ],
+    "t": "サポートされたスキルは[Dismember|切断]を付与した時に肉塊を[Trigger|トリガー]する",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
    "support_ablation_offering_skill_damage_+%_final"
   ],
   "rows": [
@@ -10015,6 +10397,50 @@
  },
  {
   "stats": [
+   "support_buried_blade_%_damage_to_gain_as_cold_when_consuming_frenzy_charges_for_chilled_ground"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "[Charges|フレンジーチャージ]を[Consume|消費]した場合サポートされたスキルはダメージの{0}%を追加[Cold|冷気]ダメージとして[Gain|獲得]する",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
+   "support_buried_blade_fountain_melee_weapon_damage_+%_final",
+   "buried_blade_damage_font_radius"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#",
+     "10"
+    ],
+    "t": "プレイヤーと[Allies|味方]は{1}m以内のサポートされた[BuriedBlade|埋もれた刃]ごとに[Melee|近接][MartialWeapon|武器]の[Melee|近接]ダメージが{0}%上昇する、それぞれの対象に影響を与えられる刃の最大数は5",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "2"
+    ]
+   },
+   {
+    "c": [
+     "1|#",
+     "#"
+    ],
+    "t": "プレイヤーと[Allies|味方]は{1}m以内のサポートされた[BuriedBlade|埋もれた刃]ごとに[Melee|近接][MartialWeapon|武器]の[Melee|近接]ダメージが{0}%上昇する、それぞれの対象に影響を与えられる刃の最大数は5",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "2"
+    ]
+   }
+  ]
+ },
+ {
+  "stats": [
    "support_burning_runes_base_fire_damage_equal_to_%_maximum_mana"
   ],
   "rows": [
@@ -10114,6 +10540,54 @@
      "#|-1"
     ],
     "t": "サポートされたスキルは過去8秒間にプレイヤーがキャストした異なる種類の[Spell|スペル]ごとにキャストスピードが{0}%減少する",
+    "h": [
+     "negate",
+     "1"
+    ]
+   }
+  ]
+ },
+ {
+  "stats": [
+   "support_chain_reaction_damage_+%_final"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "サポートされたスキルのトラップダメージが{0}%上昇する",
+    "h": []
+   },
+   {
+    "c": [
+     "#|-1"
+    ],
+    "t": "サポートされたスキルのトラップダメージが{0}%低下する",
+    "h": [
+     "negate",
+     "1"
+    ]
+   }
+  ]
+ },
+ {
+  "stats": [
+   "support_chain_reaction_damage_+%_final_per_trap_in_stealth_trigger_sequence"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "Supported Skills deal {0}% more Damage for each previous [Trap] [Trigger|Triggered] when leaving [Stealth]",
+    "h": []
+   },
+   {
+    "c": [
+     "#|-1"
+    ],
+    "t": "Supported Skills deal {0}% less Damage for each previous [Trap] [Trigger|Triggered] when leaving [Stealth]",
     "h": [
      "negate",
      "1"
@@ -10336,6 +10810,49 @@
  },
  {
   "stats": [
+   "support_chilly_blade_ground_effect_radius_+%_per_second",
+   "support_chilly_blade_ground_effect_radius_+%_max"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#",
+     "1|#"
+    ],
+    "t": "[ChilledGround|冷却領域]は毎秒半径が{0}%上昇する、最大{1}%",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
+   "support_chilly_blades_chilled_ground_radius"
+  ],
+  "rows": [
+   {
+    "c": [
+     "10"
+    ],
+    "t": "[ChilledGround|冷却領域]の半径は{0}m",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "[ChilledGround|冷却領域]の半径は{0}m",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ]
+ },
+ {
+  "stats": [
    "support_clarity_mana_regeneration_rate_+%"
   ],
   "rows": [
@@ -10361,6 +10878,30 @@
     ],
     "t": "1m以内にいる敵に対する[Attack|アタック]ダメージ上昇@{0}%",
     "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
+   "support_clustertrap_damage_+%_final"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "サポートされたスキルのダメージが{0}%上昇する",
+    "h": []
+   },
+   {
+    "c": [
+     "#|-1"
+    ],
+    "t": "サポートされたスキルのダメージが{0}%低下する",
+    "h": [
+     "negate",
+     "1"
+    ]
    }
   ]
  },
@@ -10970,6 +11511,54 @@
      "#|-1"
     ],
     "t": "サポートされたスキルによって付与された[Poison|毒]の[BuffMagnitude|強度]が{0}%低下する",
+    "h": [
+     "negate",
+     "1"
+    ]
+   }
+  ]
+ },
+ {
+  "stats": [
+   "support_decay_damage_+%_final"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "サポートされたスキルのダメージが{0}%上昇する",
+    "h": []
+   },
+   {
+    "c": [
+     "#|-1"
+    ],
+    "t": "サポートされたスキルのダメージが{0}%低下する",
+    "h": [
+     "negate",
+     "1"
+    ]
+   }
+  ]
+ },
+ {
+  "stats": [
+   "support_decay_decay_inflicted_+%_final"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "サポートされたスキルが付与する[Decay|腐敗]が{0}%上昇する",
+    "h": []
+   },
+   {
+    "c": [
+     "#|-1"
+    ],
+    "t": "サポートされたスキルが付与する[Decay|腐敗]が{0}%低下する",
     "h": [
      "negate",
      "1"
@@ -11628,6 +12217,27 @@
  },
  {
   "stats": [
+   "support_fiery_demise_buff_grant_minimum_added_fire_damage",
+   "support_fiery_demise_buff_grant_maximum_added_fire_damage",
+   "support_fiery_demise_base_buff_duration"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#",
+     "1|#",
+     "#"
+    ],
+    "t": "サポートされたスキルで[Ignite|発火]を付与された敵を倒した時に{0}から{1}の[Fire|火]ダメージを{2}秒間[Attack|アタック]に追加する",
+    "h": [
+     "milliseconds_to_seconds",
+     "3"
+    ]
+   }
+  ]
+ },
+ {
+  "stats": [
    "support_fire_and_lightning_damage_+%_final"
   ],
   "rows": [
@@ -11691,6 +12301,70 @@
      "#|-1"
     ],
     "t": "消費した[Freeze|凍結]の数ごとにサポートされたスキルで敵に付与した[Ignite|発火]の[BuffMagnitude|強度]が{0}%低下する",
+    "h": [
+     "negate",
+     "1"
+    ]
+   }
+  ]
+ },
+ {
+  "stats": [
+   "support_frozen_fragments_create_ice_fragment_every_X_life_lost"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "サポートされたスキルで生成された[IceCrystals|氷の結晶]はライフを{0}失うごとにアイスフラグメントを[Trigger|トリガー]する",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
+   "support_fury_buff_grant_%_added_physical_damage",
+   "support_fury_base_buff_duration"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#",
+     "#"
+    ],
+    "t": "サポートされたスキルで敵を[HeavyStun|ヘビースタン]させた時に{1}秒間ダメージの{0}%を[Physical|物理]ダメージとして[Gain|獲得]する",
+    "h": [
+     "milliseconds_to_seconds",
+     "2"
+    ]
+   }
+  ]
+ },
+ {
+  "stats": [
+   "support_fury_hit_damage_stun_multiplier_+%_final"
+  ],
+  "rows": [
+   {
+    "c": [
+     "-100"
+    ],
+    "t": "サポートされたスキルは[Stun|スタン]蓄積を引き起こさない",
+    "h": []
+   },
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "サポートされたスキルの[Stun|スタン]蓄積が{0}%上昇する",
+    "h": []
+   },
+   {
+    "c": [
+     "#|-1"
+    ],
+    "t": "サポートされたスキルの[Stun|スタン]蓄積が{0}%低下する",
     "h": [
      "negate",
      "1"
@@ -12309,6 +12983,30 @@
      "#|-1"
     ],
     "t": "[Critical|クリティカルヒット]していない秒数ごとの[CriticalDamageBonus|クリティカルダメージボーナス]低下獲得@{0}% (最大 {1}%)",
+    "h": [
+     "negate",
+     "1"
+    ]
+   }
+  ]
+ },
+ {
+  "stats": [
+   "support_infusion_inhibitor_damage_+%_final_if_you_have_infusion"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "[ElementalInfusion|インフュージョン]を持っている場合サポートされたスキルのダメージが{0}%上昇する",
+    "h": []
+   },
+   {
+    "c": [
+     "#|-1"
+    ],
+    "t": "[ElementalInfusion|インフュージョン]を持っている場合サポートされたスキルのダメージが{0}%低下する",
     "h": [
      "negate",
      "1"
@@ -13055,6 +13753,30 @@
  },
  {
   "stats": [
+   "support_next_skill_used_from_readied_gains_area_of_effect_+%"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "サポートされた[ReadyStance|レディスタンス]状態で使用したスキルは効果範囲が{0}%増加する",
+    "h": []
+   },
+   {
+    "c": [
+     "#|-1"
+    ],
+    "t": "サポートされた[ReadyStance|レディスタンス]状態で使用したスキルは効果範囲が{0}%減少する",
+    "h": [
+     "negate",
+     "1"
+    ]
+   }
+  ]
+ },
+ {
+  "stats": [
    "support_no_energy_shield_recharge_delay_for_duration_ms_on_stunned"
   ],
   "rows": [
@@ -13132,6 +13854,20 @@
  },
  {
   "stats": [
+   "support_on_frenzy_charge_gain_next_X_attacks_trigger_empowered_moonbeam_on_use"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "サポートされたスキルで[Charges|フレンジーチャージ]を生成した時にプレイヤーが次の{0}回に行う[Attack|アタック]がムーンビームをトリガーするようにする[Buff|バフ]を付与する",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
    "support_on_power_charge_gain_next_X_spells_trigger_charged_spark_on_use"
   ],
   "rows": [
@@ -13165,6 +13901,65 @@
      "negate",
      "1"
     ]
+   }
+  ]
+ },
+ {
+  "stats": [
+   "support_overflowing_channel_become_prepared_after_X_ms_of_channel_time"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1000"
+    ],
+    "t": "サポートされたスキルを{0}秒間[Channelling|チャネリング]した後に\\nオーバーチャネリングを獲得する",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "サポートされたスキルを{0}秒間[Channelling|チャネリング]した後に\\nオーバーチャネリングを獲得する",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   }
+  ]
+ },
+ {
+  "stats": [
+   "support_overflowing_channel_damage_+%_final",
+   "overflowing_channel_support_area_of_effect_+%"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#",
+     "0"
+    ],
+    "t": "オーバーチャネリングはスキルにダメージ{0}%上昇を付与する",
+    "h": []
+   },
+   {
+    "c": [
+     "0",
+     "1|#"
+    ],
+    "t": "オーバーチャネリングはスキルに効果範囲{0}%増加を付与する",
+    "h": []
+   },
+   {
+    "c": [
+     "1|#",
+     "1|#"
+    ],
+    "t": "オーバーチャネリングはスキルにダメージ{0}%上昇と\\n効果範囲{1}%増加を付与する",
+    "h": []
    }
   ]
  },
@@ -13329,6 +14124,30 @@
  },
  {
   "stats": [
+   "support_pinned_pin_duration_+%_final"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "サポートされたスキルによる[Pinned|足止め]の持続時間が{0}%上昇する",
+    "h": []
+   },
+   {
+    "c": [
+     "#|-1"
+    ],
+    "t": "サポートされたスキルによる[Pinned|足止め]の持続時間が{0}%低下する",
+    "h": [
+     "negate",
+     "1"
+    ]
+   }
+  ]
+ },
+ {
+  "stats": [
    "support_pinpoint_critical_strike_chance_+%_final"
   ],
   "rows": [
@@ -13385,6 +14204,20 @@
      "1|#"
     ],
     "t": "プレイヤーに付与される[Accuracy|命中]力増加@{0}%",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
+   "support_puppet_master_surpassing_chance_%_to_gain_1_puppeteer_stack_when_one_of_your_minions_is_revived"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "サポートされたスキルがアクティブな間に[Minion|ミニオン]の1体が[Reviving|復活]した時に{0}%の[Surpassing|超過可能確率]で[PuppetMaster|パペットマスター]のスタックを1獲得する",
     "h": []
    }
   ]
@@ -13696,6 +14529,47 @@
      "divide_by_ten_1dp_if_required",
      "1"
     ]
+   }
+  ]
+ },
+ {
+  "stats": [
+   "support_sacrificial_shades_detection_immunity_ms"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1000"
+    ],
+    "t": "[Shade|シェード]を捧げることで検知を{0}秒間無効化する",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "[Shade|シェード]を捧げることで検知を{0}秒間無効化する",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   }
+  ]
+ },
+ {
+  "stats": [
+   "support_sand_disk_break_X_armour_on_hit"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "サポートされたスキルにより生成されたサンドディスクの\\n[Hit|ヒット]は{0}の[Armour|アーマー]を[ArmourBreak|破壊]する",
+    "h": []
    }
   ]
  },
@@ -14361,6 +15235,65 @@
      "negate",
      "1"
     ]
+   }
+  ]
+ },
+ {
+  "stats": [
+   "support_stunforged_forged_in_flame_base_gain_cooldown_ms"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "対象はサポートされたスキルで[HeavyStun|ヘビースタン]を付与された時またはサポートされたスキルによる[HeavyStun|ヘビースタン]中に[Strike|ストライク]による[Hit|ヒット]を受けた時に[ForgedInFlame|炎の鍛造]を付与する\\nこの方法ではそれぞれの対象は{0}秒ごとの異なる[Strike|ストライク]ごとに1回[ForgedInFlame|炎の鍛造]を付与できる",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   }
+  ]
+ },
+ {
+  "stats": [
+   "support_stunforged_gain_X_forged_in_flame_on_striking_anvil_enemy"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "[Rarity|ノーマル]および[Rarity|マジック]の対象は[ForgedInFlame|炎の鍛造]を{0}付与する",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
+   "support_stunforged_gain_X_forged_in_flame_on_striking_rare_anvil_enemy"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "[Rarity|レア]の対象は[ForgedInFlame|炎の鍛造]を{0}付与する",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
+   "support_stunforged_gain_X_forged_in_flame_on_striking_unique_anvil_enemy"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "[Rarity|ユニーク]の対象は[ForgedInFlame|炎の鍛造]を{0}付与する",
+    "h": []
    }
   ]
  },
@@ -15107,6 +16040,30 @@
      "#|-1"
     ],
     "t": "[Trap|トラップ]ダメージが{0}%減少する",
+    "h": [
+     "negate",
+     "1"
+    ]
+   }
+  ]
+ },
+ {
+  "stats": [
+   "trap_detonation_radius_+%"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "サポートされたスキルで投げられる[Trap|トラップ]は[Trigger|トリガー]半径が{0}%上昇する",
+    "h": []
+   },
+   {
+    "c": [
+     "#|-1"
+    ],
+    "t": "サポートされたスキルで投げられる[Trap|トラップ]は[Trigger|トリガー]半径が{0}%低下する",
     "h": [
      "negate",
      "1"
@@ -15994,6 +16951,35 @@
      "#"
     ],
     "t": "{0}本の矢を放つ",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
+   "num_additional_projectiles_per_darkness_consumed"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#",
+     "table_only"
+    ],
+    "t": "[Darkness|闇]ごとの追加の基礎[Projectile|投射物]@{0}",
+    "h": []
+   },
+   {
+    "c": [
+     "1"
+    ],
+    "t": "[Ambushing|奇襲]時に使用した[Darkness|闇]ごとに\\n[Projectile|投射物]を追加で1個放つ",
+    "h": []
+   },
+   {
+    "c": [
+     "2|#"
+    ],
+    "t": "[Ambushing|奇襲]時に使用した[Darkness|闇]ごとに\\n[Projectile|投射物]を追加で{0}個放つ",
     "h": []
    }
   ]
@@ -16932,6 +17918,35 @@
  },
  {
   "stats": [
+   "blade_vortex_number_of_extractions_per_use_time"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#",
+     "gem_quality"
+    ],
+    "t": "[Attack|アタック]タイムごとに最大{0:+d}体の対象に[Hit|ヒット]する",
+    "h": []
+   },
+   {
+    "c": [
+     "1"
+    ],
+    "t": "刃を生成した[Attack|アタック]タイムごとに[Impale|串刺し]を付与された敵1体に[Hit|ヒット]する\\n[Hit|ヒット]を受けた対象がいなければ代わりに[Corpse|死体]から[Impale|串刺し]を取り除く",
+    "h": []
+   },
+   {
+    "c": [
+     "2|#"
+    ],
+    "t": "[Attack|アタック]タイムごとに最大{0}体に[Hit|ヒット]する\\n[Hit|ヒット]を受けた対象がいなければ代わりに[Corpse|死体]から[Impale|串刺し]を取り除く",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
    "active_skill_impale_magnitude_+%_final"
   ],
   "rows": [
@@ -16965,6 +17980,102 @@
     ],
     "t": "•付与する[Impale|串刺し]は[SpectralImpale|霊体串刺し]になる",
     "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
+   "eclipse_base_darkness_drain_per_minute",
+   "eclipse_darkness_drain_+%",
+   "eclipse_duration_until_darkness_drain_starts_ms",
+   "eclipse_darkness_drain_update_delay_ms"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#",
+     "#",
+     "#",
+     "#",
+     "gem_quality"
+    ],
+    "t": "[Darkness|ダークネス]喪失の無効期間 {2:+d}秒\\n毎秒の[Darkness|ダークネス]喪失 {0:+d}",
+    "h": [
+     "per_minute_to_per_second_2dp_if_required",
+     "1",
+     "milliseconds_to_seconds_2dp_if_required",
+     "3"
+    ]
+   },
+   {
+    "c": [
+     "#",
+     "#",
+     "#",
+     "1000",
+     "table_only"
+    ],
+    "t": "[Darkness|ダークネス]喪失の無効期間\\n毎秒の[Darkness|ダークネス]喪失\\n毎秒の[Darkness|ダークネス]喪失増加@{2}秒\\n{0}\\n{1}%",
+    "h": [
+     "per_minute_to_per_second_2dp_if_required",
+     "1",
+     "milliseconds_to_seconds_2dp_if_required",
+     "3",
+     "milliseconds_to_seconds_2dp_if_required",
+     "4"
+    ]
+   },
+   {
+    "c": [
+     "#",
+     "#",
+     "#",
+     "#",
+     "table_only"
+    ],
+    "t": "[Darkness|ダークネス]喪失の無効期間\\n{3}秒ごとの[Darkness|ダークネス]喪失\\n{3}秒ごと秒の[Darkness|ダークネス]喪失増加@{2}秒\\n{0}\\n{1}%",
+    "h": [
+     "per_minute_to_per_second_2dp_if_required",
+     "1",
+     "milliseconds_to_seconds_2dp_if_required",
+     "3",
+     "milliseconds_to_seconds_2dp_if_required",
+     "4"
+    ]
+   },
+   {
+    "c": [
+     "#",
+     "#",
+     "#",
+     "1000"
+    ],
+    "t": "[Attack|アタック]は[Stealth|ステルス]状態で使用されたと見なされ\\n最大数の[Darkness|ダークネス]を使用する\\n[Shade|シェード]の持続時間が一時停止する\\n最初の{2}秒後に、毎秒{0}の[Darkness|ダークネス]を吸い取り\\n1秒ごとに{1}%増加する",
+    "h": [
+     "per_minute_to_per_second_2dp_if_required",
+     "1",
+     "milliseconds_to_seconds_2dp_if_required",
+     "3",
+     "milliseconds_to_seconds_2dp_if_required",
+     "4"
+    ]
+   },
+   {
+    "c": [
+     "#",
+     "#",
+     "#",
+     "#"
+    ],
+    "t": "[Attack|アタック]は[Stealth|ステルス]状態で使用されたと見なされ\\n最大数の[Darkness|ダークネス]を使用する\\n[Shade|シェード]の持続時間が一時停止する\\n最初の{2}秒後に、{3}秒ごとに{0}の[Darkness|ダークネス]を吸い取り\\n1秒ごとに{1}%増加する",
+    "h": [
+     "per_minute_to_per_second_2dp_if_required",
+     "1",
+     "milliseconds_to_seconds_2dp_if_required",
+     "3",
+     "milliseconds_to_seconds_2dp_if_required",
+     "4"
+    ]
    }
   ]
  },
@@ -17249,6 +18360,30 @@
      "#|-1"
     ],
     "t": "[Hit|ヒット]は対象の[WindBlades|ウィンドブレード]を即座に起動する、貯めたダメージが{0}%低下したと仮定する",
+    "h": [
+     "negate",
+     "1"
+    ]
+   }
+  ]
+ },
+ {
+  "stats": [
+   "active_skill_cooldown_speed_+%_while_in_stealth"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "[Stealth|ステルス]状態の間クールダウン解消スピードが{0}%増加する",
+    "h": []
+   },
+   {
+    "c": [
+     "#|-1"
+    ],
+    "t": "[Stealth|ステルス]状態の間クールダウン解消スピードが{0}%減少する",
     "h": [
      "negate",
      "1"
@@ -18360,6 +19495,20 @@
  },
  {
   "stats": [
+   "apply_weakness_for_%_of_max_health_on_hit"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "対象の最大ライフの{0}%、または対象が[HeavyStun|ヘビースタン]状態の場合は最大ライフの16%と同量の[Weakness|ウィークネス]を[InflictWeakness|付与]する",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
    "arc_chains_gained_from_infusion_consumption"
   ],
   "rows": [
@@ -18836,6 +19985,33 @@
     "t": "{0}m以内の敵からの[Projectile|投射物][Hit|ダメージ]を[Block|ブロック]できる",
     "h": [
      "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ]
+ },
+ {
+  "stats": [
+   "base_maximum_channel_time_ms"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1000"
+    ],
+    "t": "最大[Channelling|チャネリング]タイムは{0}秒",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "最大[Channelling|チャネリング]タイムは{0}秒",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
      "1"
     ]
    }
@@ -19900,6 +21076,41 @@
  },
  {
   "stats": [
+   "darkness_gained_+%_final_from_eclipse_to_grant"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#|-1",
+     "table_only"
+    ],
+    "t": "獲得[Darkness|ダークネス]低下@{0}%",
+    "h": [
+     "negate",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "アクティブな間の獲得[Darkness|ダークネス]が{0}%上昇する",
+    "h": []
+   },
+   {
+    "c": [
+     "#|-1"
+    ],
+    "t": "アクティブな間の獲得[Darkness|ダークネス]が{0}%低下する",
+    "h": [
+     "negate",
+     "1"
+    ]
+   }
+  ]
+ },
+ {
+  "stats": [
    "debuff_time_passed_+%"
   ],
   "rows": [
@@ -20503,6 +21714,20 @@
      "negate",
      "3"
     ]
+   }
+  ]
+ },
+ {
+  "stats": [
+   "dummy_+_maximum_number_of_blade_pillars_allowed"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "この方法で[Trigger|トリガー]される埋もれし刃の[Limit|上限] {0:+d}",
+    "h": []
    }
   ]
  },
@@ -21819,6 +23044,70 @@
     ],
     "t": "最初の衝突時に{0}%の確率で追加のバーストを起こす",
     "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
+   "machinations_area_of_effect_+%_final"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#",
+     "table_only"
+    ],
+    "t": "付与される効果範囲上昇@{0}%",
+    "h": []
+   },
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "[Trigger|トリガー]された[Trap|トラップ]の効果範囲が{0}%上昇する",
+    "h": []
+   },
+   {
+    "c": [
+     "#|-1"
+    ],
+    "t": "[Trigger|トリガー]された[Trap|トラップ]の効果範囲が{0}%低下する",
+    "h": [
+     "negate",
+     "1"
+    ]
+   }
+  ]
+ },
+ {
+  "stats": [
+   "machinations_damage_+%_final"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#",
+     "table_only"
+    ],
+    "t": "付与されるダメージ上昇@{0}%",
+    "h": []
+   },
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "[Trigger|トリガー]された[Trap|トラップ]のダメージが{0}%上昇する",
+    "h": []
+   },
+   {
+    "c": [
+     "#|-1"
+    ],
+    "t": "[Trigger|トリガー]された[Trap|トラップ]のダメージが{0}%上昇する",
+    "h": [
+     "negate",
+     "1"
+    ]
    }
   ]
  },
@@ -24493,6 +25782,38 @@
     "t": "{0}秒に一度だけそれぞれの敵にヒットする",
     "h": [
      "milliseconds_to_seconds_2dp",
+     "1"
+    ]
+   }
+  ]
+ },
+ {
+  "stats": [
+   "world_cutter_damage_+%_final_per_additional_stage"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#",
+     "table_only"
+    ],
+    "t": "ステージごとのダメージ上昇@{0}%",
+    "h": []
+   },
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "ステージごとにダメージが{0}%上昇する",
+    "h": []
+   },
+   {
+    "c": [
+     "#|-1"
+    ],
+    "t": "ステージごとにダメージが{0}%低下する",
+    "h": [
+     "negate",
      "1"
     ]
    }
@@ -48203,6 +49524,20 @@
  },
  {
   "stats": [
+   "apply_X_armour_break_to_targets_when_applying_parry_with_supported_skills"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "サポートされたスキルで[ParriedDebuff|パリィのデバフ]を付与した時に{0}の[Armour|アーマー]を[ArmourBreak|破壊]する",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
    "armour_break_%_of_armour_on_heavy_stunning"
   ],
   "rows": [
@@ -65827,6 +67162,20 @@
  },
  {
   "stats": [
+   "base_frenzy_charge_skip_consume_chance_%"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "スキルは{0}%の確率でフレンジー[Charges|チャージ]を取り除かないがそれを消費したと見なされる",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
    "base_gain_x_rage_on_hit"
   ],
   "rows": [
@@ -71976,6 +73325,30 @@
      "#|-1"
     ],
     "t": "過去8秒間に[Charges|フレンジャーチャージ]を消費していればダメージが{0}%減少する",
+    "h": [
+     "negate",
+     "1"
+    ]
+   }
+  ]
+ },
+ {
+  "stats": [
+   "damage_+%_if_consumed_frenzy_charge_recently"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "[Recently|直近][Charges|フレンジ―チャージ]を消費していればダメージが{0}%増加する",
+    "h": []
+   },
+   {
+    "c": [
+     "#|-1"
+    ],
+    "t": "[Recently|直近][Charges|フレンジ―チャージ]を消費していればダメージが{0}%減少する",
     "h": [
      "negate",
      "1"
@@ -78699,6 +80072,20 @@
      "#"
     ],
     "t": "プレイヤーの[Presence|存在下]にいる[Rarity|レアまたはユニーク]のモンスターの数ごとにスキルは2秒ごとに{0}の[Glory|グローリー]を獲得する",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
+   "gain_X_glory_when_a_shade_is_created"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "生成した[Shade|シェード]ごとに[Glory|グローリー]を{0}生成する",
     "h": []
    }
   ]
@@ -112142,6 +113529,20 @@
  },
  {
   "stats": [
+   "support_deaths_fury_gain_x%_of_darkness_consumed_as_rage"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "サポートされたスキルは[Consume|消費]された[Darkness|ダークネス]の{0}%と同量の[Rage|憤怒]を付与する",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
    "support_fast_forward_detonation_time_+%_final"
   ],
   "rows": [
@@ -120759,6 +122160,61 @@
  },
  {
   "stats": [
+   "skeletal_chains_aoe_%_health_dealt_as_physical_damage"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#",
+     "table_only"
+    ],
+    "t": "[Physical|物理]ダメージのために捧げられる[Minion|ミニオン]ライフの割合@{0}%",
+    "h": []
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "ダメージを受けることができる[Minion|ミニオン]の最大ライフの{0}%を捧げ同量の[Physical|物理]ダメージを与える",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Abyssal Pact"
+  ]
+ },
+ {
+  "stats": [
+   "active_skill_base_area_of_effect_radius"
+  ],
+  "rows": [
+   {
+    "c": [
+     "10"
+    ],
+    "t": "ダメ―ジ半径は{0}m",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "ダメ―ジ半径は{0}m",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Abyssal Pact"
+  ]
+ },
+ {
+  "stats": [
    "active_skill_base_area_of_effect_radius"
   ],
   "rows": [
@@ -121898,6 +123354,161 @@
   ],
   "skill": [
    "Apocalypse"
+  ]
+ },
+ {
+  "stats": [
+   "base_cooldown_modifiable_repeat_interval_ms"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1000"
+    ],
+    "t": "{0}秒間かけて[Parry|パリィ]に完全に力を宿すS",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "{0}秒間かけて[Parry|パリィ]に完全に力を宿す",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Arcane Parry"
+  ]
+ },
+ {
+  "stats": [
+   "skill_grants_maximum_active_block_distance_+"
+  ],
+  "rows": [
+   {
+    "c": [
+     "10"
+    ],
+    "t": "完全に注入された時に[Parry|パリィ]の範囲 {0:+d}",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "完全に注入された時に[Parry|パリィ]の範囲 {0:+d}",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Arcane Parry"
+  ]
+ },
+ {
+  "stats": [
+   "active_skill_base_area_of_effect_radius"
+  ],
+  "rows": [
+   {
+    "c": [
+     "10"
+    ],
+    "t": "ウェーブの半径は{0}m",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "ウェーブの半径は{0}m",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Arcane Parry"
+  ]
+ },
+ {
+  "stats": [
+   "skill_grants_mana_leech_from_physical_main_hand_attack_damage_permyriad"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "アーケイン強化の[Buff|バフ]を獲得し、プレイヤーが[Physical|物理][Attack|アタック]ダメージの{0}%をマナとして[ManaLeech|リーチ]するようにする",
+    "h": [
+     "divide_by_one_hundred",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Arcane Parry"
+  ]
+ },
+ {
+  "stats": [
+   "base_skill_effect_duration",
+   "skill_effect_duration"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#",
+     "#",
+     "table_only"
+    ],
+    "t": "アーケイン強化の持続時間@{1}秒",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "2"
+    ]
+   },
+   {
+    "c": [
+     "1000",
+     "#"
+    ],
+    "t": "アーケイン強化の持続時間は{0}秒",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#",
+     "#"
+    ],
+    "t": "アーケイン強化の持続時間は{0}秒",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Arcane Parry"
   ]
  },
  {
@@ -123320,6 +124931,1205 @@
     "c": [
      "10"
     ],
+    "t": "爆発と[ShockedGround|感電領域]の半径は{0}m",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "爆発と[ShockedGround|感電領域]の半径は{0}m",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Blade Conduit"
+  ]
+ },
+ {
+  "stats": [
+   "base_skill_effect_duration"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1000"
+    ],
+    "t": "[ShockedGround|感電領域]の持続時間は{0}秒",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "[ShockedGround|感電領域]の持続時間は{0}秒",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Blade Conduit"
+  ]
+ },
+ {
+  "stats": [
+   "active_skill_base_secondary_area_of_effect_radius"
+  ],
+  "rows": [
+   {
+    "c": [
+     "10"
+    ],
+    "t": "プランジのダメージ半径は{0}m",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "プランジのダメージ半径は{0}m",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Blade Plunge"
+  ]
+ },
+ {
+  "stats": [
+   "base_skill_effect_duration"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1"
+    ],
+    "t": "ブレードの持続時間は{0}秒",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "ブレードの持続時間は{0}秒",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Blade Plunge"
+  ]
+ },
+ {
+  "stats": [
+   "skill_specific_stat_description_mode"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "亀裂の終端の位置で埋もれし刃を[Trigger|トリガー]する",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Blade Plunge"
+  ]
+ },
+ {
+  "stats": [
+   "active_skill_base_area_of_effect_radius"
+  ],
+  "rows": [
+   {
+    "c": [
+     "10",
+     "gem_quality"
+    ],
+    "t": "爆発の半径 {0:+d}m",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#",
+     "gem_quality"
+    ],
+    "t": "爆発の半径 {0:+d}m",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "10"
+    ],
+    "t": "爆発の半径は{0}m",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "爆発の半径は{0}m",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Blade Plunge"
+  ]
+ },
+ {
+  "stats": [
+   "plunging_blade_damage_+%_final_at_max_charge"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#|-1"
+    ],
+    "t": "起動したブレード爆発のダメージが{0}%低下する",
+    "h": []
+   },
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "起動したブレード爆発のダメージが{0}%上昇する",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Blade Plunge"
+  ]
+ },
+ {
+  "stats": [
+   "plunging_blade_explosion_base_radius_+_at_max_charge"
+  ],
+  "rows": [
+   {
+    "c": [
+     "10"
+    ],
+    "t": "起動したブレード爆発の半径 {0:+d}m",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "起動したブレード爆発の半径 {0:+d}m",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Blade Plunge"
+  ]
+ },
+ {
+  "stats": [
+   "plunging_blade_physical_damage_%_to_convert_to_lightning_when_blade_is_charged"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "チャージしたブレード爆発は[Physical|物理]ダメージの{0}%を[Lightning|雷]ダメージに[Conversion|変換]し近くの敵にライトニングボルトを放つ",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Blade Plunge"
+  ]
+ },
+ {
+  "stats": [
+   "display_skill_hits_with_both_weapons_when_dual_wielding",
+   "active_skill_damage_+%_final_while_dual_wielding",
+   "active_skill_attack_speed_+%_final_while_dual_wielding",
+   "attack_speed_modifiers_apply_to_over_time_cost"
+  ],
+  "rows": [
+   {
+    "c": [
+     "0",
+     "0",
+     "0",
+     "#"
+    ],
+    "t": "[Attack|アタック]スピードのモッドはこのスキルのコストにも影響する",
+    "h": []
+   },
+   {
+    "c": [
+     "#",
+     "0",
+     "0",
+     "0"
+    ],
+    "t": "[DualWield|二刀流中]は両方の武器が別々に[Hit|ヒット]する",
+    "h": []
+   },
+   {
+    "c": [
+     "0",
+     "1|#",
+     "0",
+     "0"
+    ],
+    "t": "[DualWield|二刀流中]はダメージが{1}%上昇する",
+    "h": []
+   },
+   {
+    "c": [
+     "0",
+     "#|-1",
+     "0",
+     "0"
+    ],
+    "t": "[DualWield|二刀流中]はダメージが{1}%低下する",
+    "h": [
+     "negate",
+     "2"
+    ]
+   },
+   {
+    "c": [
+     "#",
+     "1|#",
+     "0",
+     "0"
+    ],
+    "t": "[DualWield|二刀流中]は両方の武器が別々に[Hit|ヒット]し\\nダメージが{1}%上昇する",
+    "h": []
+   },
+   {
+    "c": [
+     "#",
+     "#|-1",
+     "0",
+     "0"
+    ],
+    "t": "[DualWield|二刀流中]は両方の武器が別々に[Hit|ヒット]し\\nダメージが{1}%低下する",
+    "h": [
+     "negate",
+     "2"
+    ]
+   },
+   {
+    "c": [
+     "0",
+     "0",
+     "1|#",
+     "0"
+    ],
+    "t": "[DualWield|二刀流中]はアタックスピードが{2}%上昇する",
+    "h": []
+   },
+   {
+    "c": [
+     "0",
+     "0",
+     "#|-1",
+     "0"
+    ],
+    "t": "[DualWield|二刀流中]はアタックスピードが{2}%低下する",
+    "h": [
+     "negate",
+     "3"
+    ]
+   },
+   {
+    "c": [
+     "#",
+     "0",
+     "1|#",
+     "0"
+    ],
+    "t": "[DualWield|二刀流中]はアタックスピードが{2}%上昇し、両方の武器が別々に[Hit|ヒット]する",
+    "h": []
+   },
+   {
+    "c": [
+     "#",
+     "0",
+     "#|-1",
+     "0"
+    ],
+    "t": "[DualWield|二刀流中]はアタックスピードが{2}%低下し、両方の武器が別々に[Hit|ヒット]する",
+    "h": [
+     "negate",
+     "3"
+    ]
+   },
+   {
+    "c": [
+     "0",
+     "1|#",
+     "1|#",
+     "0"
+    ],
+    "t": "[DualWield|二刀流中]はダメージが{1}%上昇し\\nアタックスピードが{2}%上昇する",
+    "h": []
+   },
+   {
+    "c": [
+     "0",
+     "1|#",
+     "#|-1",
+     "0"
+    ],
+    "t": "[DualWield|二刀流中]はダメージが{1}%上昇し\\nアタックスピードが{2}%低下する",
+    "h": [
+     "negate",
+     "3"
+    ]
+   },
+   {
+    "c": [
+     "0",
+     "#|-1",
+     "1|#",
+     "0"
+    ],
+    "t": "[DualWield|二刀流中]はダメージが{1}%低下し\\nアタックスピードが{2}%上昇する",
+    "h": [
+     "negate",
+     "2"
+    ]
+   },
+   {
+    "c": [
+     "0",
+     "#|-1",
+     "#|-1",
+     "0"
+    ],
+    "t": "[DualWield|二刀流中]はダメージが{1}%低下し\\nアタックスピードが{2}%低下する",
+    "h": [
+     "negate",
+     "2",
+     "negate",
+     "3"
+    ]
+   },
+   {
+    "c": [
+     "#",
+     "1|#",
+     "1|#",
+     "0"
+    ],
+    "t": "[DualWield|二刀流中]はアタックスピードが{2}%上昇し、両方の武器が別々に[Hit|ヒット]し、ダメージが{1}%上昇する",
+    "h": []
+   },
+   {
+    "c": [
+     "#",
+     "1|#",
+     "#|-1",
+     "0"
+    ],
+    "t": "[DualWield|二刀流中]はアタックスピードが{2}%低下し、両方の武器が別々に[Hit|ヒット]し、ダメージが{1}%上昇する",
+    "h": [
+     "negate",
+     "3"
+    ]
+   },
+   {
+    "c": [
+     "#",
+     "#|-1",
+     "1|#",
+     "0"
+    ],
+    "t": "[DualWield|二刀流中]はアタックスピードが{2}%上昇し、両方の武器が別々に[Hit|ヒット]し、ダメージが{1}%低下する",
+    "h": [
+     "negate",
+     "2"
+    ]
+   },
+   {
+    "c": [
+     "#",
+     "#|-1",
+     "#|-1",
+     "0"
+    ],
+    "t": "[DualWield|二刀流中]はアタックスピードが{2}%低下し、両方の武器が別々に[Hit|ヒット]し、ダメージが{1}%低下する",
+    "h": [
+     "negate",
+     "2",
+     "negate",
+     "3"
+    ]
+   },
+   {
+    "c": [
+     "#",
+     "0",
+     "0",
+     "#"
+    ],
+    "t": "[DualWield|二刀流中]は両方の武器が別々に[Hit|ヒット]し\\n[Attack|アタック]スピードのモッドはこのスキルのコストにも影響する",
+    "h": []
+   },
+   {
+    "c": [
+     "0",
+     "1|#",
+     "0",
+     "#"
+    ],
+    "t": "[DualWield|二刀流中]はダメージが{1}%上昇し\\n[Attack|アタック]スピードのモッドはこのスキルのコストにも影響する",
+    "h": []
+   },
+   {
+    "c": [
+     "0",
+     "#|-1",
+     "0",
+     "#"
+    ],
+    "t": "[DualWield|二刀流中]はダメージが{1}%低下し\\n[Attack|アタック]スピードのモッドはこのスキルのコストにも影響する",
+    "h": [
+     "negate",
+     "2"
+    ]
+   },
+   {
+    "c": [
+     "#",
+     "1|#",
+     "0",
+     "#"
+    ],
+    "t": "[DualWield|二刀流中]は両方の武器が別々に[Hit|ヒット]しダメージが{1}%上昇し\\n[Attack|アタック]スピードのモッドはこのスキルのコストにも影響する",
+    "h": []
+   },
+   {
+    "c": [
+     "#",
+     "#|-1",
+     "0",
+     "#"
+    ],
+    "t": "[DualWield|二刀流中]は両方の武器が別々に[Hit|ヒット]しダメージが{1}%低下し\\n[Attack|アタック]スピードのモッドはこのスキルのコストにも影響する",
+    "h": [
+     "negate",
+     "2"
+    ]
+   },
+   {
+    "c": [
+     "0",
+     "0",
+     "1|#",
+     "#"
+    ],
+    "t": "[DualWield|二刀流中]はアタックスピードが{2}%上昇し\\n他の[Attack|アタック]スピードのモッドはこのスキルのコストにも影響する",
+    "h": []
+   },
+   {
+    "c": [
+     "0",
+     "0",
+     "#|-1",
+     "#"
+    ],
+    "t": "[DualWield|二刀流中]はアタックスピードが{2}%低下し\\n他の[Attack|アタック]スピードのモッドはこのスキルのコストにも影響する",
+    "h": [
+     "negate",
+     "3"
+    ]
+   },
+   {
+    "c": [
+     "#",
+     "0",
+     "1|#",
+     "#"
+    ],
+    "t": "[DualWield|二刀流中]はアタックスピードが{2}%上昇し、両方の武器が別々に[Hit|ヒット]し\\n他の[Attack|アタック]スピードのモッドはこのスキルのコストにも影響する",
+    "h": []
+   },
+   {
+    "c": [
+     "#",
+     "0",
+     "#|-1",
+     "#"
+    ],
+    "t": "[DualWield|二刀流中]はアタックスピードが{2}%低下し、両方の武器が別々に[Hit|ヒット]し\\n他の[Attack|アタック]スピードのモッドはこのスキルのコストにも影響する",
+    "h": [
+     "negate",
+     "3"
+    ]
+   },
+   {
+    "c": [
+     "0",
+     "1|#",
+     "1|#",
+     "#"
+    ],
+    "t": "[DualWield|二刀流中]はダメージが{1}%上昇し\\nアタックスピードが{2}%上昇し\\n他の[Attack|アタック]スピードのモッドはこのスキルのコストにも影響する",
+    "h": []
+   },
+   {
+    "c": [
+     "0",
+     "1|#",
+     "#|-1",
+     "#"
+    ],
+    "t": "[DualWield|二刀流中]はダメージが{1}%上昇し\\nアタックスピードが{2}%低下し\\n他の[Attack|アタック]スピードのモッドはこのスキルのコストにも影響する",
+    "h": [
+     "negate",
+     "3"
+    ]
+   },
+   {
+    "c": [
+     "0",
+     "#|-1",
+     "1|#",
+     "#"
+    ],
+    "t": "[DualWield|二刀流中]はダメージが{1}%低下し\\nアタックスピードが{2}%上昇し\\n他の[Attack|アタック]スピードのモッドはこのスキルのコストにも影響する",
+    "h": [
+     "negate",
+     "2"
+    ]
+   },
+   {
+    "c": [
+     "0",
+     "#|-1",
+     "#|-1",
+     "#"
+    ],
+    "t": "[DualWield|二刀流中]はダメージが{1}%低下し\\nアタックスピードが{2}%低下し\\n他の[Attack|アタック]スピードのモッドはこのスキルのコストにも影響する",
+    "h": [
+     "negate",
+     "2",
+     "negate",
+     "3"
+    ]
+   },
+   {
+    "c": [
+     "#",
+     "1|#",
+     "1|#",
+     "#"
+    ],
+    "t": "[DualWield|二刀流中]はアタックスピードが{2}%上昇し、両方の武器が別々に[Hit|ヒット]し、ダメージが{1}%上昇し\\n他の[Attack|アタック]スピードのモッドはこのスキルのコストにも影響する",
+    "h": []
+   },
+   {
+    "c": [
+     "#",
+     "1|#",
+     "#|-1",
+     "#"
+    ],
+    "t": "[DualWield|二刀流中]はアタックスピードが{2}%低下し、両方の武器が別々に[Hit|ヒット]し、ダメージが{1}%上昇し\\n他の[Attack|アタック]スピードのモッドはこのスキルのコストにも影響する",
+    "h": [
+     "negate",
+     "3"
+    ]
+   },
+   {
+    "c": [
+     "#",
+     "#|-1",
+     "1|#",
+     "#"
+    ],
+    "t": "[DualWield|二刀流中]はアタックスピードが{2}%上昇し、両方の武器が別々に[Hit|ヒット]し、ダメージが{1}%低下し\\n他の[Attack|アタック]スピードのモッドはこのスキルのコストにも影響する",
+    "h": [
+     "negate",
+     "2"
+    ]
+   },
+   {
+    "c": [
+     "#",
+     "#|-1",
+     "#|-1",
+     "#"
+    ],
+    "t": "[DualWield|二刀流中]はアタックスピードが{2}%低下し、両方の武器が別々に[Hit|ヒット]し、ダメージが{1}%低下し\\n他の[Attack|アタック]スピードのモッドはこのスキルのコストにも影響する",
+    "h": [
+     "negate",
+     "2",
+     "negate",
+     "3"
+    ]
+   }
+  ],
+  "skill": [
+   "Blade Plunge"
+  ]
+ },
+ {
+  "stats": [
+   "active_skill_base_area_of_effect_radius"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#",
+     "gem_quality"
+    ],
+    "t": "落雷の半径 {0:+d}m",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "半径{0}m以内の対象に落雷する",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Blade Plunge"
+  ]
+ },
+ {
+  "stats": [
+   "blade_pillar_number_of_beams_to_create"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#",
+     "table_only"
+    ],
+    "t": "落雷する対象の数@{0}",
+    "h": []
+   },
+   {
+    "c": [
+     "1"
+    ],
+    "t": "{0}体の対象に落雷する",
+    "h": []
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "{0}体の対象に落雷する",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Blade Plunge"
+  ]
+ },
+ {
+  "stats": [
+   "plunging_blade_damage_+%_final_at_max_charge"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#|-1"
+    ],
+    "t": "起動したブレード爆発のダメージが{0}%低下する",
+    "h": []
+   },
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "起動したブレード爆発のダメージが{0}%上昇する",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Blade Plunge"
+  ]
+ },
+ {
+  "stats": [
+   "plunging_blade_explosion_base_radius_+_at_max_charge"
+  ],
+  "rows": [
+   {
+    "c": [
+     "10"
+    ],
+    "t": "起動したブレード爆発の半径 {0:+d}m",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "起動したブレード爆発の半径 {0:+d}m",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Blade Plunge"
+  ]
+ },
+ {
+  "stats": [
+   "active_skill_base_area_of_effect_radius"
+  ],
+  "rows": [
+   {
+    "c": [
+     "10"
+    ],
+    "t": "[BloodGround|流血領域]の半径は{0}m",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "[BloodGround|流血領域]の半径は{0}m",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Blade Plunge"
+  ]
+ },
+ {
+  "stats": [
+   "base_skill_effect_duration"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1"
+    ],
+    "t": "[Channelling|チャネリング]終了後の[BloodGround|血溜まり]の持続時間は{0}秒",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "[Channelling|チャネリング]終了後の[BloodGround|血溜まり]の持続時間は{0}秒",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Blade Plunge"
+  ]
+ },
+ {
+  "stats": [
+   "active_skill_base_area_of_effect_radius"
+  ],
+  "rows": [
+   {
+    "c": [
+     "10"
+    ],
+    "t": "ディスクの半径は{0}m",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "ディスクの半径は{0}m",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Blade Plunge"
+  ]
+ },
+ {
+  "stats": [
+   "base_skill_effect_duration"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1000"
+    ],
+    "t": "ディスクの持続時間は{0}秒",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "ディスクの持続時間は{0}秒",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Blade Plunge"
+  ]
+ },
+ {
+  "stats": [
+   "sand_disk_final_area_of_effect_+%_final"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "ディスクはその基礎持続時間をかけて効果範囲が最大{0}%上昇する",
+    "h": []
+   },
+   {
+    "c": [
+     "#|-1"
+    ],
+    "t": "ディスクはその基礎持続時間をかけて効果範囲が最大{0}%を失う",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Blade Plunge"
+  ]
+ },
+ {
+  "stats": [
+   "active_skill_base_area_of_effect_radius"
+  ],
+  "rows": [
+   {
+    "c": [
+     "10"
+    ],
+    "t": "取り出しの半径は{0}m",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "取り出しの半径は{0}m",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Blade Vortex"
+  ]
+ },
+ {
+  "stats": [
+   "blade_vortex_remove_up_to_X_impale_stacks_from_corpses"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "取り除かれる[Impale|串刺し]の個数のモッドは[Corpse|死体]から取り除かれる[Impale|串刺し]の個数にも適用される",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Blade Vortex"
+  ]
+ },
+ {
+  "stats": [
+   "active_skill_base_area_of_effect_radius"
+  ],
+  "rows": [
+   {
+    "c": [
+     "10"
+    ],
+    "t": "ブレードの半径は{0}m",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "ブレードの半径は{0}m",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Blade Vortex"
+  ]
+ },
+ {
+  "stats": [
+   "active_skill_base_secondary_area_of_effect_radius"
+  ],
+  "rows": [
+   {
+    "c": [
+     "10"
+    ],
+    "t": "刃の軌道周回の半径は{0}m",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "刃の軌道周回の半径は{0}m",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Blade Vortex"
+  ]
+ },
+ {
+  "stats": [
+   "blade_vortex_maximum_number_of_hits_per_blade"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#",
+     "gem_quality"
+    ],
+    "t": "消滅する前の[Hit|ヒット]回数 {0:+d}",
+    "h": []
+   },
+   {
+    "c": [
+     "1"
+    ],
+    "t": "武器以外の刃は{0}回[Hit|ヒット]した後に消滅する",
+    "h": []
+   },
+   {
+    "c": [
+     "2|#"
+    ],
+    "t": "武器以外の刃は{0}回[Hit|ヒット]した後に消滅する",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Blade Vortex"
+  ]
+ },
+ {
+  "stats": [
+   "blade_vortex_blade_hits_vs_normal_and_magic_monsters_use_+%_durability"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#|-1",
+     "table_only"
+    ],
+    "t": "[Rarity|ノーマル]/[Rarity|マジック]に対して分解が遅くなる@{0}%",
+    "h": [
+     "negate",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "[Rarity|ノーマル]および[Rarity|マジック]のモンスターに対して\\n刃の分解が{0}%速くなる",
+    "h": []
+   },
+   {
+    "c": [
+     "#|-1"
+    ],
+    "t": "[Rarity|ノーマル]および[Rarity|マジック]のモンスターに対して\\n刃の分解が{0}%遅くなる",
+    "h": [
+     "negate",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Blade Vortex"
+  ]
+ },
+ {
+  "stats": [
+   "blade_vortex_poisoned_blades_have_poison_effect_+%_final"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#",
+     "table_only"
+    ],
+    "t": "毒状態の刃の[Poison|毒][BuffMagnitude|強度]上昇@{0}%",
+    "h": []
+   },
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "[Poison|毒]状態の対象から取り出した刃は[Hit|ヒット]時に[Poison|毒]を付与する\\n[BuffMagnitude|強度]が{0}%上昇する",
+    "h": []
+   },
+   {
+    "c": [
+     "#|-1"
+    ],
+    "t": "[Poison|毒]状態の対象から取り出した刃は[Hit|ヒット]時に[Poison|毒]を付与する\\n[BuffMagnitude|強度]が{0}%低下する",
+    "h": [
+     "negate",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Blade Vortex"
+  ]
+ },
+ {
+  "stats": [
+   "blade_vortex_damage_+%_final_per_additional_impale_extracted"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#",
+     "table_only"
+    ],
+    "t": "取り除く[Impale|串刺し]が追加されるごとのダメージ上昇@{0}%",
+    "h": []
+   },
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "刃はそれを生成するために取り除いた[Impale|串刺し]が\\n追加されるごとにダメージが{0}%上昇する",
+    "h": []
+   },
+   {
+    "c": [
+     "#|-1"
+    ],
+    "t": "刃はそれを生成するために取り除いた[Impale|串刺し]が\\n追加されるごとにダメージが{0}%低下する",
+    "h": [
+     "negate",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Blade Vortex"
+  ]
+ },
+ {
+  "stats": [
+   "active_skill_base_area_of_effect_radius"
+  ],
+  "rows": [
+   {
+    "c": [
+     "10"
+    ],
     "t": "爆発の半径は{0}m",
     "h": [
      "divide_by_ten_1dp_if_required",
@@ -123363,6 +126173,113 @@
   ],
   "skill": [
    "Bleeding Concoction"
+  ]
+ },
+ {
+  "stats": [
+   "active_skill_base_area_of_effect_radius"
+  ],
+  "rows": [
+   {
+    "c": [
+     "10"
+    ],
+    "t": "コーンの長さは{0}m",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "コーンの長さは{0}m",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Soul Extraction"
+  ]
+ },
+ {
+  "stats": [
+   "base_chaos_damage_to_deal_per_minute"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "毎秒{0}の[Chaos|混沌]ダメージを与える",
+    "h": [
+     "per_minute_to_per_second",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Soul Extraction"
+  ]
+ },
+ {
+  "stats": [
+   "base_chaos_damage_to_deal_per_minute_if_target_has_decay"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "対象が腐敗を持っている間{0:+}の[Chaos|混沌]継続ダメージを与える",
+    "h": [
+     "per_minute_to_per_second",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Soul Extraction"
+  ]
+ },
+ {
+  "stats": [
+   "base_decay_to_consume_per_minute"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "1秒ごとに対象から{0}の[Decay|腐敗]を取り除く",
+    "h": [
+     "per_minute_to_per_second",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Soul Extraction"
+  ]
+ },
+ {
+  "stats": [
+   "blight_cone_angle_+%"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "コーン状範囲の角度が{0}%増加する",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Soul Extraction"
   ]
  },
  {
@@ -123741,6 +126658,23 @@
   ],
   "skill": [
    "Bloodhound's Mark"
+  ]
+ },
+ {
+  "stats": [
+   "blood_rage_surpassing_chance_%_to_gain_frenzy_charge_per_rage_consumed"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "使用時にすべての[Rage|憤怒]を消費する\\n消費した[Rage|憤怒]のスタック数ごとに{0}%の[Surpassing|超過可能確率]で[Charges|フレンジーチャージ]を1個獲得する",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Blood Rage"
   ]
  },
  {
@@ -124737,6 +127671,134 @@
  },
  {
   "stats": [
+   "bunkerbuster_minion_permillage_max_life_as_fire_damage"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#",
+     "table_only"
+    ],
+    "t": "[Minion|ミニオン]ライフによる[Fire|火]ダメージ@{0}%",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "[Minion|ミニオン]最大ライフの{0}%と同量の[Fire|火]ダメージを与える",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Bunkerbuster"
+  ]
+ },
+ {
+  "stats": [
+   "active_skill_base_area_of_effect_radius"
+  ],
+  "rows": [
+   {
+    "c": [
+     "10"
+    ],
+    "t": "爆発の半径は{0}m",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "爆発の半径は{0}m",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Bunkerbuster"
+  ]
+ },
+ {
+  "stats": [
+   "bunkerbuster_maximum_explosion_delay_ms"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1000"
+    ],
+    "t": "{0}秒後または選択した[Minion|ミニオン]が対象の位置に到達した時に爆発する",
+    "h": [
+     "milliseconds_to_seconds_1dp",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "{0}秒後または選択した[Minion|ミニオン]が対象の位置に到達した時に爆発する",
+    "h": [
+     "milliseconds_to_seconds_1dp",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Bunkerbuster"
+  ]
+ },
+ {
+  "stats": [
+   "bunkerbuster_minion_damage_taken_+%"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "選択された[Minion|ミニオン]は受けるダメージが{0}%低下する",
+    "h": [
+     "negate",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Bunkerbuster"
+  ]
+ },
+ {
+  "stats": [
+   "bunkerbuster_minion_movement_speed_+%"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "選択された[Minion|ミニオン]の移動スピードが{0}%増加する",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Bunkerbuster"
+  ]
+ },
+ {
+  "stats": [
    "active_skill_base_area_of_effect_radius"
   ],
   "rows": [
@@ -125397,6 +128459,192 @@
   "rows": [
    {
     "c": [
+     "10",
+     "gem_quality"
+    ],
+    "t": "ダッシュの幅 {0:+d}m",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#",
+     "gem_quality"
+    ],
+    "t": "ダッシュの幅 {0:+d}m",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "10"
+    ],
+    "t": "ダッシュの幅は{0}m",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "ダッシュの幅は{0}m",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Siege of Sands"
+  ]
+ },
+ {
+  "stats": [
+   "cloud_of_vipers_apply_vipers_every_X_ms"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#",
+     "table_only"
+    ],
+    "t": "毒蛇の付着の感覚@{0}秒",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "1000"
+    ],
+    "t": "毒蛇は1秒ごとに付着する",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "毒蛇は{0}秒ごとに付着する",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Cloud Of Vipers"
+  ]
+ },
+ {
+  "stats": [
+   "cloud_of_vipers_base_movement_speed_+%_final_per_applied_stack"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#|-1"
+    ],
+    "t": "付着している毒蛇のそれぞれは敵を{0}%[Slow|減速]させる",
+    "h": [
+     "negate",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Cloud Of Vipers"
+  ]
+ },
+ {
+  "stats": [
+   "cloud_of_vipers_maximum_number_of_vipers_allowed"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#",
+     "table_only"
+    ],
+    "t": "付着できる毒蛇の最大数@{0}",
+    "h": []
+   },
+   {
+    "c": [
+     "1"
+    ],
+    "t": "それぞれの対象に{0}の毒蛇を付着できる",
+    "h": []
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "それぞれの対象に{0}の毒蛇を付着できる",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Cloud Of Vipers"
+  ]
+ },
+ {
+  "stats": [
+   "cloud_of_vipers_vine_duration_ms"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#",
+     "table_only"
+    ],
+    "t": "毒蛇の付着時間の最大値@{0}秒",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "1000"
+    ],
+    "t": "毒蛇は最大{0}秒間付着したままになる",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "毒蛇は最大{0}秒間付着したままになる",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Cloud Of Vipers"
+  ]
+ },
+ {
+  "stats": [
+   "active_skill_base_area_of_effect_radius"
+  ],
+  "rows": [
+   {
+    "c": [
      "10"
     ],
     "t": "爆発の半径は{0}m",
@@ -125418,6 +128666,36 @@
   ],
   "skill": [
    "Cluster Grenade"
+  ]
+ },
+ {
+  "stats": [
+   "active_skill_base_area_of_effect_radius"
+  ],
+  "rows": [
+   {
+    "c": [
+     "10"
+    ],
+    "t": "爆発の半径は{0}m",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "爆発の半径は{0}m",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Cluster Trap"
   ]
  },
  {
@@ -126105,6 +129383,128 @@
   ],
   "skill": [
    "Contagion"
+  ]
+ },
+ {
+  "stats": [
+   "base_skill_effect_duration"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1000"
+    ],
+    "t": "[Buff|バフ]の持続時間は{0}秒",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "[Buff|バフ]の持続時間は{0}秒",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Contingency Plan"
+  ]
+ },
+ {
+  "stats": [
+   "contingency_plan_additional_traps_to_attempt_to_throw"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#",
+     "table_only"
+    ],
+    "t": "付与される追加[Trap|トラップ]投擲数@{0}",
+    "h": []
+   },
+   {
+    "c": [
+     "1"
+    ],
+    "t": "[Buff|バフ]効果中は[Trap|トラップ]スキルは[Trap|トラップ]を追加で1個投げる",
+    "h": []
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "[Buff|バフ]効果中は[Trap|トラップ]スキルは[Trap|トラップ]を追加で{0}個投げる",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Contingency Plan"
+  ]
+ },
+ {
+  "stats": [
+   "contingency_plan_additional_max_number_of_active_traps"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#",
+     "table_only"
+    ],
+    "t": "付与される[Trap|トラップ]の追加[Limit|上限]@{0}",
+    "h": []
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "[Buff|バフ]効果中に[Trap|トラップ]の[Limit|上限] {0:+d}",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Contingency Plan"
+  ]
+ },
+ {
+  "stats": [
+   "contingency_plan_trap_cooldown_speed_granted_+%"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#",
+     "table_only"
+    ],
+    "t": "付与される[Trap|トラップ][CooldownRecovery|クールダウン解消レート]増加@{0}%",
+    "h": []
+   },
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "[Buff|バフ]の効果中\\n[Trap|トラップ][CooldownRecovery|クールダウン解消レート]が{0}%増加する",
+    "h": []
+   },
+   {
+    "c": [
+     "#|-1"
+    ],
+    "t": "[Buff|バフ]の効果中\\n[Trap|トラップ][CooldownRecovery|クールダウン解消レート]が{0}%減少する",
+    "h": [
+     "negate",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Contingency Plan"
   ]
  },
  {
@@ -129184,6 +132584,26 @@
   "rows": [
    {
     "c": [
+     "#"
+    ],
+    "t": "半径{0}m以内の敵にグラスプオブダークネスを[Trigger|トリガー]する",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Duplicity"
+  ]
+ },
+ {
+  "stats": [
+   "active_skill_base_area_of_effect_radius"
+  ],
+  "rows": [
+   {
+    "c": [
      "10"
     ],
     "t": "衝撃の半径は{0}m",
@@ -129474,6 +132894,92 @@
  },
  {
   "stats": [
+   "skill_echoing_strikes_duplicant_damage_+%_final"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#|-1"
+    ],
+    "t": "残像のダメージが{0}%低下する",
+    "h": [
+     "negate",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "残像のダメージが{0}%上昇する",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Echoing Strikes"
+  ]
+ },
+ {
+  "stats": [
+   "skill_echoing_strikes_spawn_x_duplicants_per_frenzy_charge_consumed",
+   "skill_echoing_strikes_spawn_x_duplicants"
+  ],
+  "rows": [
+   {
+    "c": [
+     "0",
+     "1"
+    ],
+    "t": "{1}個の残像を生成する",
+    "h": []
+   },
+   {
+    "c": [
+     "1",
+     "1"
+    ],
+    "t": "{1}個の残像を生成し、消費した[Charges|フレンジーチャージ]ごとに追加で{0}個の残像を生成する",
+    "h": []
+   },
+   {
+    "c": [
+     "#",
+     "1"
+    ],
+    "t": "{1}個の残像を生成し、消費した[Charges|フレンジーチャージ]ごとに追加で{0}個の残像を生成する",
+    "h": []
+   },
+   {
+    "c": [
+     "0",
+     "#"
+    ],
+    "t": "{1}個の残像を生成する",
+    "h": []
+   },
+   {
+    "c": [
+     "1",
+     "#"
+    ],
+    "t": "{1}個の残像を生成し、消費した[Charges|フレンジーチャージ]ごとに追加で{0}個の残像を生成する",
+    "h": []
+   },
+   {
+    "c": [
+     "1|#",
+     "#"
+    ],
+    "t": "{1}個の残像を生成し、消費した[Charges|フレンジーチャージ]ごとに追加で{0}個の残像を生成する",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Echoing Strikes"
+  ]
+ },
+ {
+  "stats": [
    "electrocuting_arrow_%_damage_gained_as_extra_lightning_on_debuffed_target"
   ],
   "rows": [
@@ -129585,6 +133091,36 @@
   ],
   "skill": [
    "Electrocuting Arrow"
+  ]
+ },
+ {
+  "stats": [
+   "active_skill_base_area_of_effect_radius"
+  ],
+  "rows": [
+   {
+    "c": [
+     "10"
+    ],
+    "t": "ブラストの半径は{0}m",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "ブラストの半径は{0}m",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Electrocution Trap"
   ]
  },
  {
@@ -130692,6 +134228,8 @@
    }
   ],
   "skill": [
+   "Duplicity",
+   "Null Trap",
    "Blade of Night"
   ]
  },
@@ -130733,6 +134271,8 @@
    }
   ],
   "skill": [
+   "Duplicity",
+   "Null Trap",
    "Blade of Night"
   ]
  },
@@ -131221,6 +134761,261 @@
   ],
   "skill": [
    "Ethereal Knives"
+  ]
+ },
+ {
+  "stats": [
+   "active_skill_requires_X_frenzy_charges"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#",
+     "table_only"
+    ],
+    "t": "必要な[Charges|フレンジーチャージ]@{0}",
+    "h": []
+   },
+   {
+    "c": [
+     "1"
+    ],
+    "t": "このスキルを使用するには[Charges|フレンジーチャージ]が{0}個必要になる",
+    "h": []
+   },
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "このスキルを使用するには[Charges|フレンジーチャージ]が{0}個必要になる",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Eviscerate"
+  ]
+ },
+ {
+  "stats": [
+   "eviscerate_additional_flickers_from_normal_kills",
+   "eviscerate_additional_flickers_from_magic_kills",
+   "eviscerate_additional_flickers_from_rare_and_unique_kills"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1",
+     "1",
+     "1"
+    ],
+    "t": "[Rarity|ノーマル]モンスターは[Strike|ストライク]を追加で{0}回付与する\\n[Rarity|マジック]モンスターは[Strike|ストライク]を追加で{1}回付与する\\n[Rarity|レアおよびユニーク]モンスターは[Strike|ストライク]を追加で{2}回付与する",
+    "h": []
+   },
+   {
+    "c": [
+     "1",
+     "1",
+     "#"
+    ],
+    "t": "[Rarity|ノーマル]モンスターは[Strike|ストライク]を追加で{0}回付与する\\n[Rarity|マジック]モンスターは[Strike|ストライク]を追加で{1}回付与する\\n[Rarity|レアおよびユニーク]モンスターは[Strike|ストライク]を追加で{2}回付与する",
+    "h": []
+   },
+   {
+    "c": [
+     "1",
+     "#",
+     "#"
+    ],
+    "t": "[Rarity|ノーマル]モンスターは[Strike|ストライク]を追加で{0}回付与する\\n[Rarity|マジック]モンスターは[Strike|ストライク]を追加で{1}回付与する\\n[Rarity|レアおよびユニーク]モンスターは[Strike|ストライク]を追加で{2}回付与する",
+    "h": []
+   },
+   {
+    "c": [
+     "#",
+     "1",
+     "1"
+    ],
+    "t": "[Rarity|ノーマル]モンスターは[Strike|ストライク]を追加で{0}回付与する\\n[Rarity|マジック]モンスターは[Strike|ストライク]を追加で{1}回付与する\\n[Rarity|レアおよびユニーク]モンスターは[Strike|ストライク]を追加で{2}回付与する",
+    "h": []
+   },
+   {
+    "c": [
+     "#",
+     "1",
+     "#"
+    ],
+    "t": "[Rarity|ノーマル]モンスターは[Strike|ストライク]を追加で{0}回付与する\\n[Rarity|マジック]モンスターは[Strike|ストライク]を追加で{1}回付与する\\n[Rarity|レアおよびユニーク]モンスターは[Strike|ストライク]を追加で{2}回付与する",
+    "h": []
+   },
+   {
+    "c": [
+     "#",
+     "#",
+     "1"
+    ],
+    "t": "[Rarity|ノーマル]モンスターは[Strike|ストライク]を追加で{0}回付与する\\n[Rarity|マジック]モンスターは[Strike|ストライク]を追加で{1}回付与する\\n[Rarity|レアおよびユニーク]モンスターは[Strike|ストライク]を追加で{2}回付与する",
+    "h": []
+   },
+   {
+    "c": [
+     "1",
+     "#",
+     "1"
+    ],
+    "t": "[Rarity|ノーマル]モンスターは[Strike|ストライク]を追加で{0}回付与する\\n[Rarity|マジック]モンスターは[Strike|ストライク]を追加で{1}回付与する\\n[Rarity|レアおよびユニーク]モンスターは[Strike|ストライク]を追加で{2}回付与する",
+    "h": []
+   },
+   {
+    "c": [
+     "#",
+     "#",
+     "#"
+    ],
+    "t": "[Rarity|ノーマル]モンスターは[Strike|ストライク]を追加で{0}回付与する\\n[Rarity|マジック]モンスターは[Strike|ストライク]を追加で{1}回付与する\\n[Rarity|レアおよびユニーク]モンスターは[Strike|ストライク]を追加で{2}回付与する",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Eviscerate"
+  ]
+ },
+ {
+  "stats": [
+   "eviscerate_base_zone_radius"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#",
+     "table_only"
+    ],
+    "t": "基礎ゾーン半径@{0}m",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "10"
+    ],
+    "t": "基礎ゾーン半径は{0}m",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "基礎ゾーン半径は{0}m",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Eviscerate"
+  ]
+ },
+ {
+  "stats": [
+   "eviscerate_number_of_flickers_per_frenzy_charges_consumed",
+   "eviscerate_attack_speed_+%_final_while_flickering"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1",
+     "#",
+     "gem_quality"
+    ],
+    "t": "消費した[Charges|フレンジーチャージ]ごとに{0:+d}回[Strike|ストライク]する",
+    "h": []
+   },
+   {
+    "c": [
+     "1",
+     "#",
+     "table_only"
+    ],
+    "t": "[Charges|フレンジーチャージ]ごとの[Strike|ストライク]数@{0}",
+    "h": []
+   },
+   {
+    "c": [
+     "#",
+     "#",
+     "table_only"
+    ],
+    "t": "[Charges|フレンジーチャージ]ごとの[Strike|ストライク]数@{0}",
+    "h": []
+   },
+   {
+    "c": [
+     "1",
+     "#"
+    ],
+    "t": "消費した[Charges|フレンジーチャージ]ごとに{0}回[Strike|ストライク]する、アタックスピードが{1}%上昇する",
+    "h": []
+   },
+   {
+    "c": [
+     "1|#",
+     "#"
+    ],
+    "t": "消費した[Charges|フレンジーチャージ]ごとに{0}回[Strike|ストライク]する、アタックスピードが{1}%上昇する",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Eviscerate"
+  ]
+ },
+ {
+  "stats": [
+   "eviscerate_radius_+%_per_kill",
+   "eviscerate_radius_+%_per_kill_maximum"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#",
+     "#"
+    ],
+    "t": "ゾーンの半径はこのスキルの使用中にこのスキルによる[KillingBlow|キリングブロー]ごとに{0}%増加する、最大{1}%",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Eviscerate"
+  ]
+ },
+ {
+  "stats": [
+   "skill_kill_zone_damage_+%_final_per_flicker"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#",
+     "table_only"
+    ],
+    "t": "それまでの[Strike|ストライク]ごとにダメージが{0}%上昇する",
+    "h": []
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "スキルの使用中にそれまでの[Strike|ストライク]ごとにダメージが{0}%上昇する",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Eviscerate"
   ]
  },
  {
@@ -132266,6 +136061,203 @@
     "c": [
      "10"
     ],
+    "t": "衝撃の半径は{0}m",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "衝撃の半径は{0}m",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Fangs of Agnar"
+  ]
+ },
+ {
+  "stats": [
+   "active_skill_base_area_of_effect_radius"
+  ],
+  "rows": [
+   {
+    "c": [
+     "10"
+    ],
+    "t": "爆発の半径は{0}m",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "爆発の半径は{0}m",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Fangs of Agnar"
+  ]
+ },
+ {
+  "stats": [
+   "base_skill_effect_duration"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1000"
+    ],
+    "t": "[IceCrystals|氷の結晶]の持続時間は{0}秒",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "[IceCrystals|氷の結晶]の持続時間は{0}秒",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Fangs of Agnar"
+  ]
+ },
+ {
+  "stats": [
+   "frost_wall_maximum_life",
+   "frozen_locus_crystal_display_stat"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#",
+     "#",
+     "table_only"
+    ],
+    "t": "[IceCrystals|氷の結晶]の最大ライフ@{0}",
+    "h": []
+   },
+   {
+    "c": [
+     "1|#",
+     "#"
+    ],
+    "t": "[IceCrystals|氷の結晶]は{0}の最大ライフを持つ",
+    "h": []
+   },
+   {
+    "c": [
+     "1|#",
+     "#"
+    ],
+    "t": "[IceCrystals|氷の結晶]は{0}の最大ライフを持つ",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Fangs of Agnar"
+  ]
+ },
+ {
+  "stats": [
+   "wall_maximum_length"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#",
+     "table_only"
+    ],
+    "t": "壁の長さ@{0}m",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "10"
+    ],
+    "t": "壁の長さは{0}m",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "壁の長さは{0}m",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Fangs of Agnar"
+  ]
+ },
+ {
+  "stats": [
+   "active_skill_base_area_of_effect_radius"
+  ],
+  "rows": [
+   {
+    "c": [
+     "10"
+    ],
+    "t": "半径は{0}m",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "半径は{0}m",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Fangs of Agnar"
+  ]
+ },
+ {
+  "stats": [
+   "active_skill_base_area_of_effect_radius"
+  ],
+  "rows": [
+   {
+    "c": [
+     "10"
+    ],
     "t": "爆発と[ChilledGround|冷却領域]の半径は{0}m",
     "h": [
      "divide_by_ten_1dp_if_required",
@@ -133066,6 +137058,58 @@
   ],
   "skill": [
    "Firestorm"
+  ]
+ },
+ {
+  "stats": [
+   "active_skill_base_secondary_area_of_effect_radius"
+  ],
+  "rows": [
+   {
+    "c": [
+     "10",
+     "gem_quality"
+    ],
+    "t": "衝撃の半径 {0:+d}m",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#",
+     "gem_quality"
+    ],
+    "t": "衝撃の半径 {0:+d}m",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "10"
+    ],
+    "t": "衝撃の半径は{0}m",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "衝撃の半径は{0}m",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Burning Effigy"
   ]
  },
  {
@@ -136120,6 +140164,120 @@
  },
  {
   "stats": [
+   "active_skill_base_area_of_effect_radius"
+  ],
+  "rows": [
+   {
+    "c": [
+     "10"
+    ],
+    "t": "爆発の半径は{0}m",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "爆発の半径は{0}m",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Gladiator's Prowess"
+  ]
+ },
+ {
+  "stats": [
+   "active_skill_base_area_of_effect_radius"
+  ],
+  "rows": [
+   {
+    "c": [
+     "10"
+    ],
+    "t": "ディスクの半径は{0}m",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "ディスクの半径は{0}m",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Gladiator's Prowess"
+  ]
+ },
+ {
+  "stats": [
+   "base_skill_effect_duration"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1000"
+    ],
+    "t": "ディスクの持続時間は{0}秒",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "ディスクの持続時間は{0}秒",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Gladiator's Prowess"
+  ]
+ },
+ {
+  "stats": [
+   "sand_disk_final_area_of_effect_+%_final"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "ディスクはその基礎持続時間にかけて\\n効果範囲を獲得し{0}%まで上昇する",
+    "h": []
+   },
+   {
+    "c": [
+     "#|-1"
+    ],
+    "t": "ディスクはその基礎持続時間にかけて\\n効果範囲を失い{0}%まで低下する",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Gladiator's Prowess"
+  ]
+ },
+ {
+  "stats": [
    "base_skill_effect_duration",
    "quality_display_base_skill_effect_duration_is_gem"
   ],
@@ -136171,6 +140329,88 @@
   ],
   "skill": [
    "His Grave Command"
+  ]
+ },
+ {
+  "stats": [
+   "skill_buff_grants_base_darkness_regeneration_per_minute_if_have_crit_recently"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "[Recently|直近][Critical|クリティカルヒット]を与えていれば\\n{0}の[Darkness|ダークネス]を自動回復する",
+    "h": [
+     "per_minute_to_per_second",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Grim Bargain"
+  ]
+ },
+ {
+  "stats": [
+   "skill_buff_grants_critical_strike_chance_+%_while_not_at_maximum_darkness"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "[Darkness|ダークネス]が最大値でない間、[Critical|クリティカルヒット]率が{0}%増加する",
+    "h": []
+   },
+   {
+    "c": [
+     "#|-1"
+    ],
+    "t": "[Darkness|ダークネス]が最大値でない間、[Critical|クリティカルヒット]率が{0}%減少する",
+    "h": [
+     "negate",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Grim Bargain"
+  ]
+ },
+ {
+  "stats": [
+   "skill_buff_grants_skills_count_as_consuming_darkness_amount_+%"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#",
+     "table_only"
+    ],
+    "t": "[Darkness|ダークネス]消費モッド@{0}%",
+    "h": []
+   },
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "[Darkness|ダークネス]を消費するスキルは消費した[Darkness|ダークネス]の量が{0}%増加したと見なされる",
+    "h": []
+   },
+   {
+    "c": [
+     "#|-1"
+    ],
+    "t": "[Darkness|ダークネス]を消費するスキルは消費した[Darkness|ダークネス]の量が{0}%減少したと見なされる",
+    "h": [
+     "negate",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Grim Bargain"
   ]
  },
  {
@@ -138223,6 +142463,7 @@
   "skill": [
    "Fragments Of The Past",
    "Fragments Of The Past",
+   "Shard of Winter",
    "Freezing Trap",
    "Ice-Tipped Arrows",
    "Escape Shot"
@@ -142441,6 +146682,66 @@
  },
  {
   "stats": [
+   "base_skill_effect_duration"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1000"
+    ],
+    "t": "デーモン[Shade|シェード]の持続時間は{0}秒",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "デーモン[Shade|シェード]の持続時間は{0}秒",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Nightmare"
+  ]
+ },
+ {
+  "stats": [
+   "active_skill_base_area_of_effect_radius"
+  ],
+  "rows": [
+   {
+    "c": [
+     "10"
+    ],
+    "t": "爆発の半径は{0}m",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "爆発の半径は{0}m",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Null Trap"
+  ]
+ },
+ {
+  "stats": [
    "active_skill_base_area_of_effect_radius"
   ],
   "rows": [
@@ -144302,7 +148603,8 @@
    }
   ],
   "skill": [
-   "Release Toxins"
+   "Release Toxins",
+   "Poison Trap"
   ]
  },
  {
@@ -144332,7 +148634,8 @@
    }
   ],
   "skill": [
-   "Release Toxins"
+   "Release Toxins",
+   "Poison Trap"
   ]
  },
  {
@@ -145023,6 +149326,137 @@
   ],
   "skill": [
    "Rain of Blades"
+  ]
+ },
+ {
+  "stats": [
+   "base_number_of_projectiles"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1"
+    ],
+    "t": "着弾時に埋もれた刃を[Trigger|トリガー]する[Projectile|投射物]を{0}個放つ",
+    "h": []
+   },
+   {
+    "c": [
+     "2|#"
+    ],
+    "t": "着弾時に埋もれた刃を[Trigger|トリガー]する[Projectile|投射物]を{0}個放つ",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Rain of Steel"
+  ]
+ },
+ {
+  "stats": [
+   "dummy_+_maximum_number_of_blade_pillars_allowed"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "この方法で[Trigger|トリガー]される埋もれし刃の[Limit|上限] {0:+d}",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Rain of Steel"
+  ]
+ },
+ {
+  "stats": [
+   "active_skill_base_area_of_effect_radius"
+  ],
+  "rows": [
+   {
+    "c": [
+     "10"
+    ],
+    "t": "ストームの長さは{0}m",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "ストームの長さは{0}m",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Rain of Steel"
+  ]
+ },
+ {
+  "stats": [
+   "active_skill_base_secondary_area_of_effect_radius"
+  ],
+  "rows": [
+   {
+    "c": [
+     "10"
+    ],
+    "t": "ストームの幅は{0}m",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "ストームの幅は{0}m",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Rain of Steel"
+  ]
+ },
+ {
+  "stats": [
+   "active_skill_base_tertiary_area_of_effect_radius"
+  ],
+  "rows": [
+   {
+    "c": [
+     "10"
+    ],
+    "t": "衝撃の半径は{0}m",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "衝撃の半径は{0}m",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Rain of Steel"
   ]
  },
  {
@@ -146709,6 +151143,327 @@
  },
  {
   "stats": [
+   "active_skill_base_area_of_effect_radius"
+  ],
+  "rows": [
+   {
+    "c": [
+     "10"
+    ],
+    "t": "ディスクの半径は{0}m",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "ディスクの半径は{0}m",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Sandblast"
+  ]
+ },
+ {
+  "stats": [
+   "base_skill_effect_duration"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1000",
+     "gem_quality"
+    ],
+    "t": "ディスクの持続時間 {0:+d}秒",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#",
+     "gem_quality"
+    ],
+    "t": "ディスクの持続時間 {0:+d}秒",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "1000"
+    ],
+    "t": "ディスクの持続時間は{0}秒",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "ディスクの持続時間は{0}秒",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Sandblast"
+  ]
+ },
+ {
+  "stats": [
+   "sand_disk_final_area_of_effect_+%_final"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "ディスクはその基礎持続時間をかけて効果範囲が最大{0}%上昇する",
+    "h": []
+   },
+   {
+    "c": [
+     "#|-1"
+    ],
+    "t": "ディスクはその基礎持続時間をかけて効果範囲が最大{0}%を失う",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Sandblast"
+  ]
+ },
+ {
+  "stats": [
+   "sand_disk_hit_frequency_ms"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#",
+     "table_only"
+    ],
+    "t": "ディスクの[Hit|ヒット]間隔@{0}秒",
+    "h": [
+     "milliseconds_to_seconds_2dp",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "1000"
+    ],
+    "t": "ディスクは1秒に1回[Hit|ヒット]を与える",
+    "h": [
+     "milliseconds_to_seconds_2dp",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "ディスクは{0}秒ごとに[Hit|ヒット]を与える",
+    "h": [
+     "milliseconds_to_seconds_2dp",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Sandblast"
+  ]
+ },
+ {
+  "stats": [
+   "active_skill_base_area_of_effect_radius"
+  ],
+  "rows": [
+   {
+    "c": [
+     "10"
+    ],
+    "t": "ディスクの半径は{0}m",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "ディスクの半径は{0}m",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Sandblast"
+  ]
+ },
+ {
+  "stats": [
+   "base_skill_effect_duration"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1000",
+     "gem_quality"
+    ],
+    "t": "ディスクの持続時間 {0:+d}秒",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#",
+     "gem_quality"
+    ],
+    "t": "ディスクの持続時間 {0:+d}秒",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "1000"
+    ],
+    "t": "ディスクの持続時間は{0}秒",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "ディスクの持続時間は{0}秒",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Sandblast"
+  ]
+ },
+ {
+  "stats": [
+   "sand_disk_final_area_of_effect_+%_final"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "ディスクはその基礎持続時間をかけて効果範囲が最大{0}%上昇する",
+    "h": []
+   },
+   {
+    "c": [
+     "#|-1"
+    ],
+    "t": "ディスクはその基礎持続時間をかけて効果範囲が最大{0}%を失う",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Sandblast"
+  ]
+ },
+ {
+  "stats": [
+   "sand_disk_hit_frequency_ms"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#",
+     "table_only"
+    ],
+    "t": "ディスクの[Hit|ヒット]間隔@{0}秒",
+    "h": [
+     "milliseconds_to_seconds_2dp",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "1000"
+    ],
+    "t": "ディスクは1秒に一回[Hit|ヒット]する",
+    "h": [
+     "milliseconds_to_seconds_2dp",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "ディスクは{0}秒に一回[Hit|ヒット]する",
+    "h": [
+     "milliseconds_to_seconds_2dp",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Sandblast"
+  ]
+ },
+ {
+  "stats": [
+   "sand_vortex_duration_+%_final_per_newly_created_disk_radius",
+   "sand_vortex_maximum_duration_+%_final_per_newly_created_disk_radius"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#",
+     "#"
+    ],
+    "t": "効果中に生成されたサンドディスクの半径1.0mごとにディスクの持続時間が{0}%上昇する、最大{1}%上昇まで",
+    "h": []
+   },
+   {
+    "c": [
+     "#|1",
+     "#"
+    ],
+    "t": "効果中に生成されたサンドディスクの半径1.0mごとにディスクの持続時間が{0}%低下する、最大{1}%低下まで",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Sandblast"
+  ]
+ },
+ {
+  "stats": [
    "create_furious_remnant_when_hitting_bleeding_enemies_once_every_x_ms"
   ],
   "rows": [
@@ -147593,6 +152348,111 @@
  },
  {
   "stats": [
+   "active_skill_base_area_of_effect_radius"
+  ],
+  "rows": [
+   {
+    "c": [
+     "10"
+    ],
+    "t": "爆発の半径は{0}m",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "爆発の半径は{0}m",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Shard of Winter"
+  ]
+ },
+ {
+  "stats": [
+   "base_skill_effect_duration"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1000"
+    ],
+    "t": "ホバーの持続時間は{0}秒",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "ホバーの持続時間は{0}秒",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Shard of Winter"
+  ]
+ },
+ {
+  "stats": [
+   "winter_fusillade_maximum_number_of_stages"
+  ],
+  "rows": [
+   {
+    "c": [
+     "2|#",
+     "table_only"
+    ],
+    "t": "蓄積される[GainsStages|ステージ]の最大数@{0}",
+    "h": []
+   },
+   {
+    "c": [
+     "2|#"
+    ],
+    "t": "アイスシャードは最大{0}[GainsStages|ステージ]蓄積できる\\n[Projectile|投射物]の数のモッドは代わりに\\n蓄積できる[GainsStages|ステージ]の数に適用される",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Shard of Winter"
+  ]
+ },
+ {
+  "stats": [
+   "winter_fusillade_radius_+_per_stage"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "[GainsStages|ステージ]ごとの爆発の半径 {0:+d}",
+    "h": [
+     "divide_by_ten_1dp",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Shard of Winter"
+  ]
+ },
+ {
+  "stats": [
    "base_secondary_skill_effect_duration"
   ],
   "rows": [
@@ -147998,6 +152858,86 @@
   ],
   "skill": [
    "Shield Wall"
+  ]
+ },
+ {
+  "stats": [
+   "skill_buff_minimum_added_attack_lightning_damage_to_grant",
+   "skill_buff_maximum_added_attack_lightning_damage_to_grant"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#",
+     "#",
+     "table_only"
+    ],
+    "t": "[Attack|アタック]の追加[Lightning|雷]ダメージ",
+    "h": []
+   },
+   {
+    "c": [
+     "#",
+     "#"
+    ],
+    "t": "バフは{0}から{1}の追加[Attack|アタック][Lightning|雷]ダメージを付与する",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Shock and Awe"
+  ]
+ },
+ {
+  "stats": [
+   "base_skill_effect_duration"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1",
+     "gem_quality"
+    ],
+    "t": "バフの持続時間 {0:+d}秒",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#",
+     "gem_quality"
+    ],
+    "t": "バフの持続時間 {0:+d}秒",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "1000"
+    ],
+    "t": "[Buff|バフ]の持続時間は{0}秒",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "[Buff|バフ]の持続時間は{0}秒",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Shock and Awe"
   ]
  },
  {
@@ -148450,6 +153390,194 @@
  },
  {
   "stats": [
+   "sandstorm_waltz_stage_gain_delay_ms"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1000"
+    ],
+    "t": "{0}秒ごとにステージを1獲得する",
+    "h": [
+     "milliseconds_to_seconds",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "{0}秒ごとにステージを1獲得する",
+    "h": [
+     "milliseconds_to_seconds",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Siege of Sands"
+  ]
+ },
+ {
+  "stats": [
+   "sandstorm_waltz_attack_speed_+%_final_per_stage"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#",
+     "table_only"
+    ],
+    "t": "ステージごとのステージ獲得スピード@{0:+d}%",
+    "h": []
+   },
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "ステージごとにステージ獲得が{0}%速くなる\\nアタックスピードのモッドはステージ獲得頻度にも適用される",
+    "h": []
+   },
+   {
+    "c": [
+     "#|-1"
+    ],
+    "t": "ステージごとにステージ獲得が{0}%遅くなる\\nアタックスピードのモッドはステージ獲得頻度にも適用される",
+    "h": [
+     "negate",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Siege of Sands"
+  ]
+ },
+ {
+  "stats": [
+   "sandstorm_waltz_max_stages"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#",
+     "table_only"
+    ],
+    "t": "ステージの最大数@{0}",
+    "h": []
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "ステージの最大数は{0}",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Siege of Sands"
+  ]
+ },
+ {
+  "stats": [
+   "active_skill_base_area_of_effect_radius"
+  ],
+  "rows": [
+   {
+    "c": [
+     "10",
+     "gem_quality"
+    ],
+    "t": "ダッシュの幅 {0:+d}m",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#",
+     "gem_quality"
+    ],
+    "t": "ダッシュの幅 {0:+d}m",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "10"
+    ],
+    "t": "ダッシュの幅は{0}m",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "ダッシュの幅は{0}m",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Siege of Sands"
+  ]
+ },
+ {
+  "stats": [
+   "active_skill_consume_wind_blade_with_magnitude_+%_final_on_hit"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#",
+     "table_only"
+    ],
+    "t": "[WindBlades|ウィンドブレード]は何%上昇したダメージを貯めたとして起動するか@{0}%",
+    "h": []
+   },
+   {
+    "c": [
+     "#|1",
+     "table_only"
+    ],
+    "t": "[WindBlades|ウィンドブレード]は何%低下したダメージを貯めたとして起動するか@{0}%",
+    "h": [
+     "negate",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "[Hit|ヒット]は対象の[WindBlades|ウィンドブレード]を即座に起動する、貯めたダメージが{0}%上昇したと仮定する",
+    "h": []
+   },
+   {
+    "c": [
+     "#|-1"
+    ],
+    "t": "[Hit|ヒット]は対象の[WindBlades|ウィンドブレード]を即座に起動する、貯めたダメージが{0}%低下したと仮定する",
+    "h": [
+     "negate",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Siege of Sands"
+  ]
+ },
+ {
+  "stats": [
    "active_skill_base_area_of_effect_radius"
   ],
   "rows": [
@@ -148859,6 +153987,40 @@
  },
  {
   "stats": [
+   "apply_weakness_for_%_of_max_health_on_hit"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "対象の最大ライフの{0}%、または対象が[HeavyStun|ヘビースタン]状態の場合は最大ライフの16%と同量の[Weakness|ウィークネス]を[InflictWeakness|付与]する",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Skewer"
+  ]
+ },
+ {
+  "stats": [
+   "skill_specific_stat_description_mode"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "[Hit|ヒット]時にウィークネス完全無効化を付与する\\n対象が[HeavyStun|ヘビースタン]した時にウィークネス完全無効化は取り除かれる",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Skewer"
+  ]
+ },
+ {
+  "stats": [
    "verisium_comet_number_of_minions_to_create"
   ],
   "rows": [
@@ -148933,6 +154095,94 @@
   ],
   "skill": [
    "Skyfall"
+  ]
+ },
+ {
+  "stats": [
+   "charged_sword_buff_duration_per_stack_ms"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1000"
+    ],
+    "t": "消費した[Charges|フレンジーチャージ]ごとの[Buff|バフ]持続時間は{0}秒",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "消費した[Charges|フレンジーチャージ]ごとの[Buff|バフ]持続時間は{0}秒",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Slicing Winds"
+  ]
+ },
+ {
+  "stats": [
+   "skill_charged_sword_buff_minimum_physical_damage",
+   "skill_charged_sword_buff_maximum_physical_damage"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#",
+     "#",
+     "table_only"
+    ],
+    "t": "追加[Physical|物理]ダメージ@{0}-{1}",
+    "h": []
+   },
+   {
+    "c": [
+     "#",
+     "#"
+    ],
+    "t": "[Buff|バフ]は消費した[Charges|フレンジーチャージ]ごとに{0}から{1}の追加[Sword|剣][Attack|アタック][Physical|物理]ダメージを付与する、[Charges|フレンジーチャージ]の最大数まで",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Slicing Winds"
+  ]
+ },
+ {
+  "stats": [
+   "active_skill_base_area_of_effect_radius"
+  ],
+  "rows": [
+   {
+    "c": [
+     "10"
+    ],
+    "t": "ウェーブの長さは{0}m",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "ウェーブの長さは{0}m",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Slicing Winds"
   ]
  },
  {
@@ -150071,6 +155321,115 @@
   ],
   "skill": [
    "Spiral Volley"
+  ]
+ },
+ {
+  "stats": [
+   "base_number_of_spirits_of_solerai_allowed"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#",
+     "gem_quality"
+    ],
+    "t": "霊魂の[Limit|上限] {0:+d}",
+    "h": []
+   },
+   {
+    "c": [
+     "1"
+    ],
+    "t": "霊魂の[Limit|上限]は{0}",
+    "h": []
+   },
+   {
+    "c": [
+     "2|#"
+    ],
+    "t": "霊魂の[Limit|上限]は{0}",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Spirits of Solerai"
+  ]
+ },
+ {
+  "stats": [
+   "base_skill_effect_duration"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1000"
+    ],
+    "t": "霊魂の持続時間は{0}秒",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "霊魂の持続時間は{0}秒",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Spirits of Solerai"
+  ]
+ },
+ {
+  "stats": [
+   "skill_raging_spirits_max_per_action"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1"
+    ],
+    "t": "[Fire|火]範囲[Spell|スペル]は使用時に霊魂を1体召喚する\\n[Fire|火][Projectile|投射物][Spell|スペル]は対象に最初に[Hit|ヒット]した時に霊魂を1体召喚する",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Spirits of Solerai"
+  ]
+ },
+ {
+  "stats": [
+   "active_skill_base_area_of_effect_radius"
+  ],
+  "rows": [
+   {
+    "c": [
+     "10"
+    ],
+    "t": "コーンの長さは{0}m",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "コーンの長さは{0}m",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Spirits of Solerai"
   ]
  },
  {
@@ -154358,6 +159717,40 @@
  },
  {
   "stats": [
+   "base_skill_aura_buff_cooldown_recovery_speed_+%_to_apply"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "[Aura|オーラ]は[CooldownRecovery|クールダウン解消レート]{0}%増加を付与する",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Transience"
+  ]
+ },
+ {
+  "stats": [
+   "base_skill_aura_buff_skill_speed_+%_to_apply"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "[Aura|オーラ]は[SkillSpeed|スキルスピード]{0}%増加を付与する",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Transience"
+  ]
+ },
+ {
+  "stats": [
    "skill_specific_stat_description_mode"
   ],
   "rows": [
@@ -154452,6 +159845,8 @@
    }
   ],
   "skill": [
+   "Rain of Steel",
+   "Blade Plunge",
    "Earthrend"
   ]
  },
@@ -154482,6 +159877,8 @@
    }
   ],
   "skill": [
+   "Rain of Steel",
+   "Blade Plunge",
    "Earthrend"
   ]
  },
@@ -154506,6 +159903,8 @@
    }
   ],
   "skill": [
+   "Rain of Steel",
+   "Blade Plunge",
    "Earthrend"
   ]
  },
@@ -154536,6 +159935,8 @@
    }
   ],
   "skill": [
+   "Rain of Steel",
+   "Blade Plunge",
    "Earthrend"
   ]
  },
@@ -154577,6 +159978,8 @@
    }
   ],
   "skill": [
+   "Rain of Steel",
+   "Blade Plunge",
    "Earthrend"
   ]
  },
@@ -154608,6 +160011,8 @@
    }
   ],
   "skill": [
+   "Rain of Steel",
+   "Blade Plunge",
    "Earthrend"
   ]
  },
@@ -154640,6 +160045,8 @@
    }
   ],
   "skill": [
+   "Rain of Steel",
+   "Blade Plunge",
    "Earthrend"
   ]
  },
@@ -155907,6 +161314,126 @@
   ],
   "skill": [
    "Vine Arrow"
+  ]
+ },
+ {
+  "stats": [
+   "active_skill_base_area_of_effect_radius"
+  ],
+  "rows": [
+   {
+    "c": [
+     "10"
+    ],
+    "t": "噛みつきの半径は{0}m",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "噛みつきの半径は{0}m",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Viper's Bite"
+  ]
+ },
+ {
+  "stats": [
+   "viper_bite_%_chance_to_summon_additional_snake"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|99",
+     "table_only"
+    ],
+    "t": "追加のサーペント確率@{0}%",
+    "h": []
+   },
+   {
+    "c": [
+     "100|#",
+     "table_only"
+    ],
+    "t": "追加のサーペント確率@100%",
+    "h": []
+   },
+   {
+    "c": [
+     "1|99"
+    ],
+    "t": "{0}%の確率で追加のサーペントを生成し最低2m離れた異なる対象を攻撃させる",
+    "h": []
+   },
+   {
+    "c": [
+     "100|#"
+    ],
+    "t": "追加のサーペントを生成し最低2m離れた異なる対象を攻撃させる",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Viper's Bite"
+  ]
+ },
+ {
+  "stats": [
+   "viper_bite_expected_ailment_threshold_%_poison_damage_to_create_serpent"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#",
+     "table_only"
+    ],
+    "t": "サーペントをおびき出すために必要な期待[Poison|毒]ダメージ@[AilmentThreshold|状態異常閾値]の{0}%",
+    "h": []
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "合計期待ダメージが対象の[AilmentThreshold|状態異常閾値]の{0}%以上の[NecroticPoison|壊死毒]を付与するとサーペントをおびき出す",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Viper's Bite"
+  ]
+ },
+ {
+  "stats": [
+   "viper_bite_serpent_area_on_kill_+%_final_magnitude"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#",
+     "table_only"
+    ],
+    "t": "キルごとの効果範囲上昇 (最大)@{0}% (50%)",
+    "h": []
+   },
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "サーペントはこのエリアで倒した敵の数ごとに\\n効果範囲が{0}%上昇する、最大50%",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Viper's Bite"
   ]
  },
  {
@@ -158210,6 +163737,199 @@
     "c": [
      "10"
     ],
+    "t": "ウォークライの半径は{0}m",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "ウォークライの半径は{0}m",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Whispers of the Damned"
+  ]
+ },
+ {
+  "stats": [
+   "base_skill_effect_duration"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#",
+     "gem_quality"
+    ],
+    "t": "敵との運命の共有の持続時間 {0:+d}秒",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "敵との運命の共有の持続時間は{0}秒",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Whispers of the Damned"
+  ]
+ },
+ {
+  "stats": [
+   "dark_whispers_cry_share_%_damage"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#",
+     "table_only"
+    ],
+    "t": "Life loss from linked [Chaos] damage@{0}%",
+    "h": []
+   },
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "[Chaos] damage taken by a linked target causes other linked targets to lose Life equal to {0}% of damage taken",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Whispers of the Damned"
+  ]
+ },
+ {
+  "stats": [
+   "dark_whispers_cry_damage_shared_per_affected_target_+%_final",
+   "dark_whispers_cry_damage_shared_per_affected_target_+%_final_min"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#|-1",
+     "#|-1",
+     "table_only"
+    ],
+    "t": "Less life loss per target (max)@{0}% ({1}%)",
+    "h": [
+     "negate",
+     "1",
+     "negate",
+     "2"
+    ]
+   },
+   {
+    "c": [
+     "#|-1",
+     "#|-1"
+    ],
+    "t": "{0}% less life loss per linked target, up to {1}%",
+    "h": [
+     "negate",
+     "1",
+     "negate",
+     "2"
+    ]
+   }
+  ],
+  "skill": [
+   "Whispers of the Damned"
+  ]
+ },
+ {
+  "stats": [
+   "warcry_empowers_per_X_monster_power",
+   "warcry_empowers_per_X_monster_power_mp_cap"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#",
+     "#",
+     "table_only"
+    ],
+    "t": "[Empowered|強化][Attack|アタック]1回ごとに必要な敵[Power|パワー] (最大)@{0} ({1})",
+    "h": []
+   },
+   {
+    "c": [
+     "1",
+     "#"
+    ],
+    "t": "範囲内の敵[Power|パワー]1ごとに1回の[Attack|アタック]を[Empowered|強化]する\\n最大{1}の[Power|パワー]まで数える",
+    "h": []
+   },
+   {
+    "c": [
+     "#",
+     "#"
+    ],
+    "t": "範囲内の敵[Power|パワー]{0}ごとに1回の[Attack|アタック]を[Empowered|強化]する\\n最大{1}の[Power|パワー]まで数える",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Whispers of the Damned"
+  ]
+ },
+ {
+  "stats": [
+   "dark_whispers_cry_gain_all_damage_%_as_chaos"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#",
+     "gem_quality"
+    ],
+    "t": "[Empowered|強化]された[Attack|アタック]ダメージの{0:+d}%%を追加[Chaos|混沌]ダメージとして[Gain|獲得]する",
+    "h": []
+   },
+   {
+    "c": [
+     "#",
+     "table_only"
+    ],
+    "t": "[Empowered|強化]された[Attack|アタック]は何%を追加[Chaos|混沌]ダメージとして[Gain|獲得]するか@{0}%",
+    "h": []
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "[Empowered|強化]された[Attack|アタック]ダメージの{0}%を追加[Chaos|混沌]ダメージとして[Gain|獲得]する",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Whispers of the Damned"
+  ]
+ },
+ {
+  "stats": [
+   "active_skill_base_area_of_effect_radius"
+  ],
+  "rows": [
+   {
+    "c": [
+     "10"
+    ],
     "t": "コーンの長さは{0}m",
     "h": [
      "divide_by_ten_1dp_if_required",
@@ -159081,6 +164801,176 @@
   ],
   "skill": [
    "Pounce"
+  ]
+ },
+ {
+  "stats": [
+   "active_skill_base_area_of_effect_radius"
+  ],
+  "rows": [
+   {
+    "c": [
+     "10"
+    ],
+    "t": "衝撃の長さは{0}m",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "衝撃の長さは{0}m",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Worldcutter"
+  ]
+ },
+ {
+  "stats": [
+   "sword_slam_maximum_number_of_stages"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1",
+     "gem_quality"
+    ],
+    "t": "ステージの最大数 {0}",
+    "h": []
+   },
+   {
+    "c": [
+     "#",
+     "gem_quality"
+    ],
+    "t": "ステージの最大数 {0}",
+    "h": []
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "ステージの最大数 {0}\\nチャネリングは最大ステージに到達した1秒後に終わる",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Worldcutter"
+  ]
+ },
+ {
+  "stats": [
+   "world_cutter_damage_+%_final_per_additional_stage"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "追加のステージごとにダメージが{0}%上昇する",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Worldcutter"
+  ]
+ },
+ {
+  "stats": [
+   "base_skill_effect_duration"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1000"
+    ],
+    "t": "[BloodGround|血溜まり]の持続時間は{0}秒",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "[BloodGround|血溜まり]の持続時間は{0}秒",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Worldcutter"
+  ]
+ },
+ {
+  "stats": [
+   "base_skill_effect_duration"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1000"
+    ],
+    "t": "サンドストームの持続時間は{0}秒",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "サンドストームの持続時間は{0}秒",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Worldcutter"
+  ]
+ },
+ {
+  "stats": [
+   "world_cutter_sand_hit_frequency_ms"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1000"
+    ],
+    "t": "サンドストームは{0}秒ごとにヒットする",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "サンドストームは{0}秒ごとにヒットする",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Worldcutter"
   ]
  },
  {

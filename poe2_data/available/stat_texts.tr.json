@@ -1425,6 +1425,30 @@
  },
  {
   "stats": [
+   "support_trap_damage_+%_final"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "%{0} daha fazla tuzak hasarı",
+    "h": []
+   },
+   {
+    "c": [
+     "#|-1"
+    ],
+    "t": "%{0} daha az tuzak hasarı",
+    "h": [
+     "negate",
+     "1"
+    ]
+   }
+  ]
+ },
+ {
+  "stats": [
    "cast_on_damage_taken_%",
    "virtual_cast_when_damage_taken_threshold",
    "cast_on_damage_taken_threshold"
@@ -2440,6 +2464,99 @@
  },
  {
   "stats": [
+   "sharpened_blades_duration_ms"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1000"
+    ],
+    "t": "Gain Honed Edge for {0} second when a Supported Skill [Dismember|Dismembers] a target",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Gain Honed Edge for {0} seconds when a Supported Skill [Dismember|Dismembers] a target",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   }
+  ]
+ },
+ {
+  "stats": [
+   "sharpened_blades_gain_%_of_damage_as_physical_on_slicing"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "Honed Edge grants {0}% of damage [Gain|Gained] as [Physical] damage",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
+   "sharpened_blades_max_stacks"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Maximum {0} Honed Edge",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
+   "support_consume_X_frenzy_charge_to_create_chilled_ground_around_buried_blades"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Supported Skills [Consume] a [Charges|Frenzy Charge] if able to cause [BuriedBlade|Buried Blades] they [Trigger] to create [ChilledGround|Chilled Ground]",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   }
+  ]
+ },
+ {
+  "stats": [
+   "apply_x_wind_blade_stacks_on_hit"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1"
+    ],
+    "t": "[Hit|Hits] inflict {0} [WindBlades|Wind Blade]",
+    "h": []
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "[Hit|Hits] inflict {0} [WindBlades|Wind Blades]",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
    "accuracy_rating"
   ],
   "rows": [
@@ -2770,6 +2887,25 @@
  },
  {
   "stats": [
+   "allies_in_font_of_anger_radius_non_skill_base_all_damage_%_to_gain_as_fire_with_attacks",
+   "font_of_anger_radius"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#",
+     "#"
+    ],
+    "t": "[Totem|Totems] created by Supported Skills create an Anger Font with a radius of {1} metres\\n[Allies] in Anger Fonts [Gain] {0}% of Damage as extra [Fire|Fire] Damage with [Attack|Attacks]",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "2"
+    ]
+   }
+  ]
+ },
+ {
+  "stats": [
    "allies_in_font_of_blood_radius_leech_%_of_my_physical_damage_as_life",
    "font_of_blood_radius"
   ],
@@ -2801,6 +2937,52 @@
     "t": "[Totem|Totems] created by Supported Skills create a Mana Font with a radius of {1} metres\\n[Allies] in Mana Fonts [ManaLeech|Leech Mana] equal to {0}% of [Physical] Damage dealt by Supported [Totem]",
     "h": [
      "divide_by_ten_1dp_if_required",
+     "2"
+    ]
+   }
+  ]
+ },
+ {
+  "stats": [
+   "ancestral_advantage_ancestrally_boost_next_X_attacks_on_consuming_parried",
+   "ancestral_advantage_cooldown_ms"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1",
+     "1000"
+    ],
+    "t": "[Consume|Consuming] [ParriedDebuff|Parried] with a Supported Skill causes your next [Strike] or [Slam] to be [AncestralBoost|Ancestrally Boosted], no more than once per second",
+    "h": []
+   },
+   {
+    "c": [
+     "2|#",
+     "1000"
+    ],
+    "t": "[Consume|Consuming] [ParriedDebuff|Parried] with a Supported Skill causes your next {0} [Strike|Strikes] or [Slam|Slams] to be [AncestralBoost|Ancestrally Boosted], no more than once per second",
+    "h": []
+   },
+   {
+    "c": [
+     "1",
+     "#"
+    ],
+    "t": "[Consume|Consuming] [ParriedDebuff|Parried] with a Supported Skill causes your next [Strike] or [Slam] to be [AncestralBoost|Ancestrally Boosted], no more than once every {1} seconds",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "2"
+    ]
+   },
+   {
+    "c": [
+     "2|#",
+     "#"
+    ],
+    "t": "[Consume|Consuming] [ParriedDebuff|Parried] with a Supported Skill causes your next {0} [Strike|Strikes] or [Slam|Slams] to be [AncestralBoost|Ancestrally Boosted], no more than once every {1} seconds",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
      "2"
     ]
    }
@@ -3502,6 +3684,20 @@
  },
  {
   "stats": [
+   "base_grenade_limit"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Supported Skills have a [Grenade] [Limit] of {0}",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
    "base_inflict_cold_exposure_on_hit_%_chance"
   ],
   "rows": [
@@ -3680,6 +3876,27 @@
      "2|#"
     ],
     "t": "Supported Skills create {0} additional fissures",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
+   "base_number_of_additional_traps_to_attempt_to_throw"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1"
+    ],
+    "t": "Supported Skills throw an additional [Trap]",
+    "h": []
+   },
+   {
+    "c": [
+     "2|#"
+    ],
+    "t": "Supported Skills throw {0} additional [Trap|Traps]",
     "h": []
    }
   ]
@@ -6026,6 +6243,33 @@
  },
  {
   "stats": [
+   "entering_readied_stance_guard_duration_X_ms"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1000"
+    ],
+    "t": "[Guard] duration is {0} second",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "[Guard] duration is {0} seconds",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   }
+  ]
+ },
+ {
+  "stats": [
    "evasion_+%_while_performing_action_per_250_ms_attack_time"
   ],
   "rows": [
@@ -6363,6 +6607,22 @@
  },
  {
   "stats": [
+   "gain_X_guard_on_entering_readied_stance",
+   "gain_%_of_maximum_life_as_guard_on_entering_readied_stance"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#",
+     "1|#"
+    ],
+    "t": "When you enter [ReadyStance|Ready Stance] with Supported Skills, gain [Guard] equal to {1}% of maximum Life plus {0}",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
    "gain_X_guard_on_heavy_stun",
    "gain_X_guard_on_stun"
   ],
@@ -6596,6 +6856,20 @@
      "milliseconds_to_seconds_2dp_if_required",
      "1"
     ]
+   }
+  ]
+ },
+ {
+  "stats": [
+   "gain_x_rage_on_hit_bleeding_enemy"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Supported Skills grant {0} [Rage] on [Hit|Hitting] a [Bleeding] enemy",
+    "h": []
    }
   ]
  },
@@ -8404,6 +8678,34 @@
  },
  {
   "stats": [
+   "pinned_enemies_have_physical_damage_taken_+%"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Enemies [Pinned] by Supported Skills take {0}% increased [Physical] damage while [Pinned]",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
+   "pinned_enemies_take_X_armour_break_when_hit"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "[Pinned] inflicted by Supported Skills also causes [Hit|Hits] against enemies to [ArmourBreak|Break] {0} [Armour]",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
    "placing_traps_cooldown_recovery_+%"
   ],
   "rows": [
@@ -8884,6 +9186,44 @@
     ],
     "t": "Kullanımda [Sacrifice|feda edilen] can@%{0}",
     "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
+   "sand_disk_non_skill_physical_damage_%_to_gain_as_lightning"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Sand Disks created by Supported Skills [Gain] {0}% of damage as extra [Lightning] damage",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
+   "support_shade_maximum_life_+%_final"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "[Shade|Shades] from Supported Skills have {0}% more maximum Life",
+    "h": []
+   },
+   {
+    "c": [
+     "#|-1"
+    ],
+    "t": "[Shade|Shades] from Supported Skills have {0}% less maximum Life",
+    "h": [
+     "negate",
+     "1"
+    ]
    }
   ]
  },
@@ -9522,6 +9862,48 @@
  },
  {
   "stats": [
+   "support_%_chance_trigger_flesh_chunks_on_applying_bleed"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|99"
+    ],
+    "t": "Supported Skills have {0}% chance to [Trigger]\\nFlesh Chunks when they inflict [Bleeding]",
+    "h": []
+   },
+   {
+    "c": [
+     "100|#"
+    ],
+    "t": "Supported Skills [Trigger] Flesh Chunks when\\nthey inflict [Bleeding]",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
+   "support_%_chance_trigger_flesh_chunks_on_slice"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|99"
+    ],
+    "t": "Supported Skills have {0}% chance to [Trigger]\\nFlesh Chunks when they [Dismember] a target",
+    "h": []
+   },
+   {
+    "c": [
+     "100|#"
+    ],
+    "t": "Supported Skills [Trigger] Flesh Chunks when\\nthey [Dismember] a target",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
    "support_ablation_offering_skill_damage_+%_final"
   ],
   "rows": [
@@ -10008,6 +10390,50 @@
  },
  {
   "stats": [
+   "support_buried_blade_%_damage_to_gain_as_cold_when_consuming_frenzy_charges_for_chilled_ground"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "Supported Skills [Gain] {0}% of Damage as Extra [Cold] Damage if a [Charges|Frenzy Charge] was [Consume|Consumed]",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
+   "support_buried_blade_fountain_melee_weapon_damage_+%_final",
+   "buried_blade_damage_font_radius"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#",
+     "10"
+    ],
+    "t": "You and [Allies] deal {0}% more [Melee] damage with [Melee] [MartialWeapon|Weapons] per Supported [BuriedBlade|Buried Blade] within {1} metre, up to a maximum of 5 Blades",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "2"
+    ]
+   },
+   {
+    "c": [
+     "1|#",
+     "#"
+    ],
+    "t": "You and [Allies] deal {0}% more [Melee] damage with [Melee] [MartialWeapon|Weapons] per Supported [BuriedBlade|Buried Blade] within {1} metres, up to a maximum of 5 Blades",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "2"
+    ]
+   }
+  ]
+ },
+ {
+  "stats": [
    "support_burning_runes_base_fire_damage_equal_to_%_maximum_mana"
   ],
   "rows": [
@@ -10107,6 +10533,54 @@
      "#|-1"
     ],
     "t": "Supported Skills have {0}% reduced Cast Speed for each different [Spell] you've Cast in the last eight seconds",
+    "h": [
+     "negate",
+     "1"
+    ]
+   }
+  ]
+ },
+ {
+  "stats": [
+   "support_chain_reaction_damage_+%_final"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "Supported Skills deal {0}% more Trap Damage",
+    "h": []
+   },
+   {
+    "c": [
+     "#|-1"
+    ],
+    "t": "Supported Skills deal {0}% less Trap Damage",
+    "h": [
+     "negate",
+     "1"
+    ]
+   }
+  ]
+ },
+ {
+  "stats": [
+   "support_chain_reaction_damage_+%_final_per_trap_in_stealth_trigger_sequence"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "Supported Skills deal {0}% more Damage for each previous [Trap] [Trigger|Triggered] when leaving [Stealth]",
+    "h": []
+   },
+   {
+    "c": [
+     "#|-1"
+    ],
+    "t": "Supported Skills deal {0}% less Damage for each previous [Trap] [Trigger|Triggered] when leaving [Stealth]",
     "h": [
      "negate",
      "1"
@@ -10329,6 +10803,49 @@
  },
  {
   "stats": [
+   "support_chilly_blade_ground_effect_radius_+%_per_second",
+   "support_chilly_blade_ground_effect_radius_+%_max"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#",
+     "1|#"
+    ],
+    "t": "[ChilledGround|Chilled Ground] gains {0}% More Radius per second, up to a maximum of {1}%",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
+   "support_chilly_blades_chilled_ground_radius"
+  ],
+  "rows": [
+   {
+    "c": [
+     "10"
+    ],
+    "t": "[ChilledGround|Chilled Ground] radius is {0} metre",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "[ChilledGround|Chilled Ground] radius is {0} metres",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ]
+ },
+ {
+  "stats": [
    "support_clarity_mana_regeneration_rate_+%"
   ],
   "rows": [
@@ -10354,6 +10871,30 @@
     ],
     "t": "1 metre içindeki düşmanlara karşı daha fazla [Attack|saldırı] hasarı@%{0}",
     "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
+   "support_clustertrap_damage_+%_final"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "Supported Skills deal {0}% more Damage",
+    "h": []
+   },
+   {
+    "c": [
+     "#|-1"
+    ],
+    "t": "Supported Skills deal {0}% less Damage",
+    "h": [
+     "negate",
+     "1"
+    ]
    }
   ]
  },
@@ -10963,6 +11504,54 @@
      "#|-1"
     ],
     "t": "{0}% less [BuffMagnitude|Magnitude] of [Poison] inflicted with Supported Skills",
+    "h": [
+     "negate",
+     "1"
+    ]
+   }
+  ]
+ },
+ {
+  "stats": [
+   "support_decay_damage_+%_final"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "Supported Skills deal {0}% more Damage",
+    "h": []
+   },
+   {
+    "c": [
+     "#|-1"
+    ],
+    "t": "Supported Skills deal {0}% less Damage",
+    "h": [
+     "negate",
+     "1"
+    ]
+   }
+  ]
+ },
+ {
+  "stats": [
+   "support_decay_decay_inflicted_+%_final"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "Supported Skills inflict {0}% more [Decay]",
+    "h": []
+   },
+   {
+    "c": [
+     "#|-1"
+    ],
+    "t": "Supported Skills inflict {0}% less [Decay]",
     "h": [
      "negate",
      "1"
@@ -11621,6 +12210,27 @@
  },
  {
   "stats": [
+   "support_fiery_demise_buff_grant_minimum_added_fire_damage",
+   "support_fiery_demise_buff_grant_maximum_added_fire_damage",
+   "support_fiery_demise_base_buff_duration"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#",
+     "1|#",
+     "#"
+    ],
+    "t": "Adds {0} to {1} [Fire] damage to [Attack|Attacks] for {2} seconds on Killing Enemies [Ignite|Ignited] by Supported Skills",
+    "h": [
+     "milliseconds_to_seconds",
+     "3"
+    ]
+   }
+  ]
+ },
+ {
+  "stats": [
    "support_fire_and_lightning_damage_+%_final"
   ],
   "rows": [
@@ -11684,6 +12294,70 @@
      "#|-1"
     ],
     "t": "{0}% less [BuffMagnitude|Magnitude] of [Ignite|Ignite] inflicted on enemies with Supported Skills per [Freeze|Freeze] consumption",
+    "h": [
+     "negate",
+     "1"
+    ]
+   }
+  ]
+ },
+ {
+  "stats": [
+   "support_frozen_fragments_create_ice_fragment_every_X_life_lost"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "[IceCrystals|Ice Crystals] created by Supported Skills [Trigger] Ice Fragment for every {0} Life they lose",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
+   "support_fury_buff_grant_%_added_physical_damage",
+   "support_fury_base_buff_duration"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#",
+     "#"
+    ],
+    "t": "[Gain] {0}% of Damage as [Physical] Damage for {1} seconds on [HeavyStun|Heavy Stunning] an enemy with Supported Skills",
+    "h": [
+     "milliseconds_to_seconds",
+     "2"
+    ]
+   }
+  ]
+ },
+ {
+  "stats": [
+   "support_fury_hit_damage_stun_multiplier_+%_final"
+  ],
+  "rows": [
+   {
+    "c": [
+     "-100"
+    ],
+    "t": "Supported Skills do not cause [Stun] buildup",
+    "h": []
+   },
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "Supported Skills have {0}% more [Stun] buildup",
+    "h": []
+   },
+   {
+    "c": [
+     "#|-1"
+    ],
+    "t": "Supported Skills have {0}% less [Stun] buildup",
     "h": [
      "negate",
      "1"
@@ -12302,6 +12976,30 @@
      "#|-1"
     ],
     "t": "[Critical|Kritik vuruş] yapmadan geçen saniye başına kazanılan daha az [CriticalDamageBonus|kritik hasar bonusu]@%{0} (maks %{1})",
+    "h": [
+     "negate",
+     "1"
+    ]
+   }
+  ]
+ },
+ {
+  "stats": [
+   "support_infusion_inhibitor_damage_+%_final_if_you_have_infusion"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "Supported Skills deal {0}% more damage if you have an [ElementalInfusion|Infusion]",
+    "h": []
+   },
+   {
+    "c": [
+     "#|-1"
+    ],
+    "t": "Supported Skills deal {0}% less damage if you have an [ElementalInfusion|Infusion]",
     "h": [
      "negate",
      "1"
@@ -13048,6 +13746,30 @@
  },
  {
   "stats": [
+   "support_next_skill_used_from_readied_gains_area_of_effect_+%"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "Skills used from Supported [ReadyStance|Ready Stance] have {0}% increased Area of Effect",
+    "h": []
+   },
+   {
+    "c": [
+     "#|-1"
+    ],
+    "t": "Skills used from Supported [ReadyStance|Ready Stance] have {0}% reduced Area of Effect",
+    "h": [
+     "negate",
+     "1"
+    ]
+   }
+  ]
+ },
+ {
+  "stats": [
    "support_no_energy_shield_recharge_delay_for_duration_ms_on_stunned"
   ],
   "rows": [
@@ -13125,6 +13847,20 @@
  },
  {
   "stats": [
+   "support_on_frenzy_charge_gain_next_X_attacks_trigger_empowered_moonbeam_on_use"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Provides a [Buff] that causes your next {0} [Attack|Attacks] to trigger Moonbeams when you generate a [Charges|Frenzy Charge] with Supported Skills",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
    "support_on_power_charge_gain_next_X_spells_trigger_charged_spark_on_use"
   ],
   "rows": [
@@ -13158,6 +13894,65 @@
      "negate",
      "1"
     ]
+   }
+  ]
+ },
+ {
+  "stats": [
+   "support_overflowing_channel_become_prepared_after_X_ms_of_channel_time"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1000"
+    ],
+    "t": "Gain Overchannel after [Channelling] Supported\\nSkills for {0} second",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Gain Overchannel after [Channelling] Supported\\nSkills for {0} seconds",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   }
+  ]
+ },
+ {
+  "stats": [
+   "support_overflowing_channel_damage_+%_final",
+   "overflowing_channel_support_area_of_effect_+%"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#",
+     "0"
+    ],
+    "t": "Overchannel grants Skills {0}% more damage",
+    "h": []
+   },
+   {
+    "c": [
+     "0",
+     "1|#"
+    ],
+    "t": "Overchannel grants Skills {0}% increased area of effect",
+    "h": []
+   },
+   {
+    "c": [
+     "1|#",
+     "1|#"
+    ],
+    "t": "Overchannel grants Skills {0}% more\\ndamage and {1}% increased area of effect",
+    "h": []
    }
   ]
  },
@@ -13322,6 +14117,30 @@
  },
  {
   "stats": [
+   "support_pinned_pin_duration_+%_final"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "[Pinned|Pin] caused by Supported Skills has {0}% more duration",
+    "h": []
+   },
+   {
+    "c": [
+     "#|-1"
+    ],
+    "t": "[Pinned|Pin] caused by Supported Skills has {0}% less duration",
+    "h": [
+     "negate",
+     "1"
+    ]
+   }
+  ]
+ },
+ {
+  "stats": [
    "support_pinpoint_critical_strike_chance_+%_final"
   ],
   "rows": [
@@ -13378,6 +14197,20 @@
      "1|#"
     ],
     "t": "Sana kazandırılan artırılmış [Accuracy|isabet] oranı@%{0}",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
+   "support_puppet_master_surpassing_chance_%_to_gain_1_puppeteer_stack_when_one_of_your_minions_is_revived"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "{0}% [Surpassing|Surpassing Chance] to gain a [PuppetMaster|Puppet Master] stack when one of your [Minion|Minions] is [Reviving|Revived] while a Supported Skill is active",
     "h": []
    }
   ]
@@ -13689,6 +14522,47 @@
      "divide_by_ten_1dp_if_required",
      "1"
     ]
+   }
+  ]
+ },
+ {
+  "stats": [
+   "support_sacrificial_shades_detection_immunity_ms"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1000"
+    ],
+    "t": "Sacrificing a [Shade] avoids detection for {0} second",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Sacrificing a [Shade] avoids detection for {0} seconds",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   }
+  ]
+ },
+ {
+  "stats": [
+   "support_sand_disk_break_X_armour_on_hit"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "[Hit|Hits] from Sand Disks created by Supported\\nSkills [ArmourBreak|Break] {0} [Armour|Armour]",
+    "h": []
    }
   ]
  },
@@ -14354,6 +15228,65 @@
      "negate",
      "1"
     ]
+   }
+  ]
+ },
+ {
+  "stats": [
+   "support_stunforged_forged_in_flame_base_gain_cooldown_ms"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Targets grant [ForgedInFlame|Forged in Flame] when [HeavyStun|Heavily Stunned] by Supported Skills, or when [Hit] by [Strike|Strikes] while [HeavyStun|Heavily Stunned] by Supported Skills\\nEach Targets can grant [ForgedInFlame|Forged in Flame] this way no more than once per different [Strike] every {0} seconds",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   }
+  ]
+ },
+ {
+  "stats": [
+   "support_stunforged_gain_X_forged_in_flame_on_striking_anvil_enemy"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "[Rarity|Normal] and [Rarity|Magic] targets grant {0} [ForgedInFlame|Forged in Flame]",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
+   "support_stunforged_gain_X_forged_in_flame_on_striking_rare_anvil_enemy"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "[Rarity|Rare] targets grant {0} [ForgedInFlame|Forged in Flame]",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
+   "support_stunforged_gain_X_forged_in_flame_on_striking_unique_anvil_enemy"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "[Rarity|Unique] targets grant {0} [ForgedInFlame|Forged in Flame]",
+    "h": []
    }
   ]
  },
@@ -15100,6 +16033,30 @@
      "#|-1"
     ],
     "t": "{0}% reduced [Trap] Damage.",
+    "h": [
+     "negate",
+     "1"
+    ]
+   }
+  ]
+ },
+ {
+  "stats": [
+   "trap_detonation_radius_+%"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "[Trap|Traps] thrown by Supported Skills have {0}% more [Trigger] range",
+    "h": []
+   },
+   {
+    "c": [
+     "#|-1"
+    ],
+    "t": "[Trap|Traps] thrown by Supported Skills have {0}% less [Trigger] range",
     "h": [
      "negate",
      "1"
@@ -15988,6 +16945,35 @@
      "#"
     ],
     "t": "{0} ok fırlatır",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
+   "num_additional_projectiles_per_darkness_consumed"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#",
+     "table_only"
+    ],
+    "t": "[Darkness|Karanlık] başına fazladan temel [Projectile|atış]@{0}",
+    "h": []
+   },
+   {
+    "c": [
+     "1"
+    ],
+    "t": "[Ambushing|Pusuya düşürürken] harcanan [Darkness|karanlık]\\nbaşına fazladan bir [Projectile|atış] fırlatır",
+    "h": []
+   },
+   {
+    "c": [
+     "2|#"
+    ],
+    "t": "[Ambushing|Pusuya düşürürken] harcanan [Darkness|karanlık]\\nbaşına fazladan {0} [Projectile|atış] fırlatır",
     "h": []
    }
   ]
@@ -16926,6 +17912,35 @@
  },
  {
   "stats": [
+   "blade_vortex_number_of_extractions_per_use_time"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#",
+     "gem_quality"
+    ],
+    "t": "[Hit|Hits] up to {0:+d} targets per [Attack] time",
+    "h": []
+   },
+   {
+    "c": [
+     "1"
+    ],
+    "t": "[Hit|Hits] one [Impale|Impaled] target per [Attack] time to create a blade\\nRemoves an [Impale] from a [Corpse] instead if no target was [Hit]",
+    "h": []
+   },
+   {
+    "c": [
+     "2|#"
+    ],
+    "t": "[Hit|Hits] up to {0} targets per [Attack] time\\nRemoves [Impale|Impales] from [Corpse|Corpses] instead if no target was [Hit]",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
    "active_skill_impale_magnitude_+%_final"
   ],
   "rows": [
@@ -16959,6 +17974,102 @@
     ],
     "t": "• Uygulanan [Impale|saplanmalar] [SpectralImpale|spektraldir]",
     "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
+   "eclipse_base_darkness_drain_per_minute",
+   "eclipse_darkness_drain_+%",
+   "eclipse_duration_until_darkness_drain_starts_ms",
+   "eclipse_darkness_drain_update_delay_ms"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#",
+     "#",
+     "#",
+     "#",
+     "gem_quality"
+    ],
+    "t": "[Attack|Saldırılar] [Stealth|gizlilikteyken] kullanılmış sayılır ve \\nmaksimum [Darkness|karanlık] harcar\\n[Shade|Karaltıların] süresi durdurulur\\nİlk {2} saniyeden sonra saniye başına {0} [Darkness|karanlık] emer\\nher saniye %{1} artar",
+    "h": [
+     "per_minute_to_per_second_2dp_if_required",
+     "1",
+     "milliseconds_to_seconds_2dp_if_required",
+     "3"
+    ]
+   },
+   {
+    "c": [
+     "#",
+     "#",
+     "#",
+     "1000",
+     "table_only"
+    ],
+    "t": "[Attack|Saldırılar] [Stealth|gizlilikteyken] kullanılmış sayılır ve \\nmaksimum [Darkness|karanlık] harcar\\n[Shade|Karaltıların] süresi durdurulur\\nİlk {2} saniyeden sonra {3} saniye başına {0} [Darkness|karanlık] emer\\nher saniye %{1} artar",
+    "h": [
+     "per_minute_to_per_second_2dp_if_required",
+     "1",
+     "milliseconds_to_seconds_2dp_if_required",
+     "3",
+     "milliseconds_to_seconds_2dp_if_required",
+     "4"
+    ]
+   },
+   {
+    "c": [
+     "#",
+     "#",
+     "#",
+     "#",
+     "table_only"
+    ],
+    "t": "[Darkness|karanlık] kaybı için zarafet süreci\\nHer {3} saniyede kaybedilen [Darkness|karanlık] miktarı\\nHer {3} saniyede artırılmış [Darkness|karanlık] kaybı@{2}s\\n{0}\\n{1}%",
+    "h": [
+     "per_minute_to_per_second_2dp_if_required",
+     "1",
+     "milliseconds_to_seconds_2dp_if_required",
+     "3",
+     "milliseconds_to_seconds_2dp_if_required",
+     "4"
+    ]
+   },
+   {
+    "c": [
+     "#",
+     "#",
+     "#",
+     "1000"
+    ],
+    "t": "[Attack|Saldırılar], [Stealth|gizlilikten] kullanılmış ve\\nmaksimum [Darkness|karanlık] harcanmış sayılır\\n[Shade|Karaltıların] süreleri duraklatılır\\nİlk {2} saniyeden sonra, saniyede {0} [Darkness|karanlık] tüketir ve bu miktar her saniye %{1} artar",
+    "h": [
+     "per_minute_to_per_second_2dp_if_required",
+     "1",
+     "milliseconds_to_seconds_2dp_if_required",
+     "3",
+     "milliseconds_to_seconds_2dp_if_required",
+     "4"
+    ]
+   },
+   {
+    "c": [
+     "#",
+     "#",
+     "#",
+     "#"
+    ],
+    "t": "[Attack|Saldırılar], [Stealth|gizlilikten] kullanılmış ve\\nmaksimum [Darkness|karanlık] harcanmış sayılır\\n[Shade|Karaltıların] süreleri duraklatılır\\nİlk {2} saniyeden sonra, her\\n{3} saniyede {0} [Darkness|karanlık] tüketir ve bu miktar her seferinde %{1} artar",
+    "h": [
+     "per_minute_to_per_second_2dp_if_required",
+     "1",
+     "milliseconds_to_seconds_2dp_if_required",
+     "3",
+     "milliseconds_to_seconds_2dp_if_required",
+     "4"
+    ]
    }
   ]
  },
@@ -17243,6 +18354,30 @@
      "#|-1"
     ],
     "t": "[Hit|Vuruşlar], hedeflerdeki [WindBlades|rüzgâr kılıçlarını] %{0} daha az hasar depolamış gibi anında aktifleştirir",
+    "h": [
+     "negate",
+     "1"
+    ]
+   }
+  ]
+ },
+ {
+  "stats": [
+   "active_skill_cooldown_speed_+%_while_in_stealth"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "[Stealth|Gizliliğe] sahipken kullanılırsa %{0} artırılmış bekleme süresi yenilenmesi",
+    "h": []
+   },
+   {
+    "c": [
+     "#|-1"
+    ],
+    "t": "[Stealth|Gizliliğe] sahipken kullanılırsa %{0} azaltılmış bekleme süresi yenilenmesi",
     "h": [
      "negate",
      "1"
@@ -18351,6 +19486,20 @@
  },
  {
   "stats": [
+   "apply_weakness_for_%_of_max_health_on_hit"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Hedefin maksimum canının %{0} kadarına eşit [Weakness|zayıflık] [InflictWeakness|uygular]",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
    "arc_chains_gained_from_infusion_consumption"
   ],
   "rows": [
@@ -18827,6 +19976,33 @@
     "t": "{0} metredeki düşmanların [Projectile|atış] [Hit|hasarını] [Block|engelleyebilir]",
     "h": [
      "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ]
+ },
+ {
+  "stats": [
+   "base_maximum_channel_time_ms"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1000"
+    ],
+    "t": "Maksimum [Channelling|odaklanma] süresi {0} saniyedir",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Maksimum [Channelling|odaklanma] süresi {0} saniyedir",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
      "1"
     ]
    }
@@ -19892,6 +21068,41 @@
  },
  {
   "stats": [
+   "darkness_gained_+%_final_from_eclipse_to_grant"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#|-1",
+     "table_only"
+    ],
+    "t": "Daha az [Darkness|karanlık] kazanılır@%{0}",
+    "h": [
+     "negate",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "Aktifken %{0} daha fazla [Darkness|karanlık] kazanımı",
+    "h": []
+   },
+   {
+    "c": [
+     "#|-1"
+    ],
+    "t": "Aktifken %{0} daha az [Darkness|karanlık] kazanımı",
+    "h": [
+     "negate",
+     "1"
+    ]
+   }
+  ]
+ },
+ {
+  "stats": [
    "debuff_time_passed_+%"
   ],
   "rows": [
@@ -20495,6 +21706,20 @@
      "negate",
      "3"
     ]
+   }
+  ]
+ },
+ {
+  "stats": [
+   "dummy_+_maximum_number_of_blade_pillars_allowed"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Bu şekilde [Trigger|tetiklenen] gömülü kılıç [Limit|limitine] {0:+d}",
+    "h": []
    }
   ]
  },
@@ -21811,6 +23036,70 @@
     ],
     "t": "İlk darbede fazladan bir patlama için %{0} şans",
     "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
+   "machinations_area_of_effect_+%_final"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#",
+     "table_only"
+    ],
+    "t": "Kazandırılan daha fazla etki alanı@%{0}",
+    "h": []
+   },
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "[Trigger|Tetiklenen] [Trap|tuzaklar] %{0} daha fazla etki alanına sahiptir",
+    "h": []
+   },
+   {
+    "c": [
+     "#|-1"
+    ],
+    "t": "[Trigger|Tetiklenen] [Trap|tuzaklar] %{0} daha az etki alanına sahiptir",
+    "h": [
+     "negate",
+     "1"
+    ]
+   }
+  ]
+ },
+ {
+  "stats": [
+   "machinations_damage_+%_final"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#",
+     "table_only"
+    ],
+    "t": "Kazandırılan daha fazla hasar@%{0}",
+    "h": []
+   },
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "[Trigger|Tetiklenen] [Trap|tuzaklar] %{0} daha fazla hasar verir",
+    "h": []
+   },
+   {
+    "c": [
+     "#|-1"
+    ],
+    "t": "[Trigger|Tetiklenen] [Trap|tuzaklar] %{0} daha az hasar verir",
+    "h": [
+     "negate",
+     "1"
+    ]
    }
   ]
  },
@@ -24485,6 +25774,38 @@
     "t": "Her düşmana yalnızca {0} saniyede bir vurabilir",
     "h": [
      "milliseconds_to_seconds_2dp",
+     "1"
+    ]
+   }
+  ]
+ },
+ {
+  "stats": [
+   "world_cutter_damage_+%_final_per_additional_stage"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#",
+     "table_only"
+    ],
+    "t": "Aşama başına daha fazla hasar@%{0}",
+    "h": []
+   },
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "Her fazladan aşama başına %{0} daha fazla hasar",
+    "h": []
+   },
+   {
+    "c": [
+     "#|-1"
+    ],
+    "t": "Her fazladan aşama başına %{0} daha az hasar",
+    "h": [
+     "negate",
      "1"
     ]
    }
@@ -48195,6 +49516,20 @@
  },
  {
   "stats": [
+   "apply_X_armour_break_to_targets_when_applying_parry_with_supported_skills"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Supported skills [ArmourBreak|Break] {0} [Armour] when inflicting [ParriedDebuff|Parried]",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
    "armour_break_%_of_armour_on_heavy_stunning"
   ],
   "rows": [
@@ -65819,6 +67154,20 @@
  },
  {
   "stats": [
+   "base_frenzy_charge_skip_consume_chance_%"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "Skills have {0}% chance to not remove Frenzy [Charges|Charges] but still count as consuming them",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
    "base_gain_x_rage_on_hit"
   ],
   "rows": [
@@ -71968,6 +73317,30 @@
      "#|-1"
     ],
     "t": "{0}% reduced Damage if you've consumed a [Charges|Frenzy Charge] in the past 8 seconds",
+    "h": [
+     "negate",
+     "1"
+    ]
+   }
+  ]
+ },
+ {
+  "stats": [
+   "damage_+%_if_consumed_frenzy_charge_recently"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "{0}% increased Damage if you've consumed a [Charges|Frenzy Charge] [Recently]",
+    "h": []
+   },
+   {
+    "c": [
+     "#|-1"
+    ],
+    "t": "{0}% reduced Damage if you've consumed a [Charges|Frenzy Charge] [Recently]",
     "h": [
      "negate",
      "1"
@@ -78691,6 +80064,20 @@
      "#"
     ],
     "t": "Skills gain {0} [Glory] every 2 seconds for each [Rarity|Rare or Unique] monster in your [Presence]",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
+   "gain_X_glory_when_a_shade_is_created"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "Generate {0} [Glory] for each [Shade] you create",
     "h": []
    }
   ]
@@ -112134,6 +113521,20 @@
  },
  {
   "stats": [
+   "support_deaths_fury_gain_x%_of_darkness_consumed_as_rage"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Supported Skills grant [Rage] equal to {0}% of [Darkness] [Consume|Consumed]",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
    "support_fast_forward_detonation_time_+%_final"
   ],
   "rows": [
@@ -120751,6 +122152,61 @@
  },
  {
   "stats": [
+   "skeletal_chains_aoe_%_health_dealt_as_physical_damage"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#",
+     "table_only"
+    ],
+    "t": "[Physical|Fiziksel] hasar için feda edilen [Minion|minyon] canı@%{0}",
+    "h": []
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Hasar alabilen bir [Minion|minyonun] maksimum canının %{0} kadarını feda ederek aynı miktarda [Physical|fiziksel] hasar verir",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Abyssal Pact"
+  ]
+ },
+ {
+  "stats": [
+   "active_skill_base_area_of_effect_radius"
+  ],
+  "rows": [
+   {
+    "c": [
+     "10"
+    ],
+    "t": "Hasar yarıçapı {0} metredir",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Hasar yarıçapı {0} metredir",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Abyssal Pact"
+  ]
+ },
+ {
+  "stats": [
    "active_skill_base_area_of_effect_radius"
   ],
   "rows": [
@@ -121890,6 +123346,161 @@
   ],
   "skill": [
    "Apocalypse"
+  ]
+ },
+ {
+  "stats": [
+   "base_cooldown_modifiable_repeat_interval_ms"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1000"
+    ],
+    "t": "[Parry|Savuşturmanı] {0} saniyede tamamen büyüler",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "[Parry|Savuşturmanı] {0} saniyede tamamen büyüler",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Arcane Parry"
+  ]
+ },
+ {
+  "stats": [
+   "skill_grants_maximum_active_block_distance_+"
+  ],
+  "rows": [
+   {
+    "c": [
+     "10"
+    ],
+    "t": "Tamamen büyülendiğinde [Parry|savuşturma] menziline {0:+d} metre",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Tamamen büyülendiğinde [Parry|savuşturma] menziline {0:+d} metre",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Arcane Parry"
+  ]
+ },
+ {
+  "stats": [
+   "active_skill_base_area_of_effect_radius"
+  ],
+  "rows": [
+   {
+    "c": [
+     "10"
+    ],
+    "t": "Dalga yarıçapı {0} metredir",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Dalga yarıçapı {0} metredir",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Arcane Parry"
+  ]
+ },
+ {
+  "stats": [
+   "skill_grants_mana_leech_from_physical_main_hand_attack_damage_permyriad"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "[Attack|Saldırılarınla] verdiğin [Physical|fiziksel] hasarın %{0} kadarını mana olarak [ManaLeech|sömürmeni] sağlayan gizemli efsun [Buff|güçlendirmesini] kazandırır",
+    "h": [
+     "divide_by_one_hundred",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Arcane Parry"
+  ]
+ },
+ {
+  "stats": [
+   "base_skill_effect_duration",
+   "skill_effect_duration"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#",
+     "#",
+     "table_only"
+    ],
+    "t": "Gizemli efsun süresi@{1} sn",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "2"
+    ]
+   },
+   {
+    "c": [
+     "1000",
+     "#"
+    ],
+    "t": "Gizemli efsun süresi {0} saniyedir",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#",
+     "#"
+    ],
+    "t": "Gizemli efsun süresi {0} saniyedir",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Arcane Parry"
   ]
  },
  {
@@ -123312,6 +124923,1205 @@
     "c": [
      "10"
     ],
+    "t": "Patlama ve [ShockedGround|şoklanmış zemin] yarıçapı {0} metredir",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Patlama ve [ShockedGround|şoklanmış zemin] yarıçapı {0} metredir",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Blade Conduit"
+  ]
+ },
+ {
+  "stats": [
+   "base_skill_effect_duration"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1000"
+    ],
+    "t": "[ShockedGround|Şoklanmış zemin] süresi {0} saniyedir",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "[ShockedGround|Şoklanmış zemin] süresi {0} saniyedir",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Blade Conduit"
+  ]
+ },
+ {
+  "stats": [
+   "active_skill_base_secondary_area_of_effect_radius"
+  ],
+  "rows": [
+   {
+    "c": [
+     "10"
+    ],
+    "t": "Dalış hasarı yarıçapı {0} metredir",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Saplama hasarı yarıçapı {0} metredir",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Blade Plunge"
+  ]
+ },
+ {
+  "stats": [
+   "base_skill_effect_duration"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1"
+    ],
+    "t": "Kılıç süresi {0} saniyedir",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Kılıç süresi {0} saniyedir",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Blade Plunge"
+  ]
+ },
+ {
+  "stats": [
+   "skill_specific_stat_description_mode"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Yarık sonunda Gömülü Kılıç [Trigger|tetikler]",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Blade Plunge"
+  ]
+ },
+ {
+  "stats": [
+   "active_skill_base_area_of_effect_radius"
+  ],
+  "rows": [
+   {
+    "c": [
+     "10",
+     "gem_quality"
+    ],
+    "t": "Patlama yarıçapına {0:+d} metre",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#",
+     "gem_quality"
+    ],
+    "t": "Patlama yarıçapına {0:+d} metre",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "10"
+    ],
+    "t": "Patlama yarıçapı {0} metredir",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Patlama yarıçapı {0} metredir",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Blade Plunge"
+  ]
+ },
+ {
+  "stats": [
+   "plunging_blade_damage_+%_final_at_max_charge"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#|-1"
+    ],
+    "t": "Hazırlanmış kılıç patlamaları %{0} daha az hasar verir",
+    "h": []
+   },
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "Hazırlanmış kılıç patlamaları %{0} daha fazla hasar verir",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Blade Plunge"
+  ]
+ },
+ {
+  "stats": [
+   "plunging_blade_explosion_base_radius_+_at_max_charge"
+  ],
+  "rows": [
+   {
+    "c": [
+     "10"
+    ],
+    "t": "Hazırlanmış bıçak patlamaları yarıçapına {0:+d} metre",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Hazırlanmış kılıç patlamaları yarıçapına {0:+d} metre",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Blade Plunge"
+  ]
+ },
+ {
+  "stats": [
+   "plunging_blade_physical_damage_%_to_convert_to_lightning_when_blade_is_charged"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Yüklü Bıçak patlamaları, [Physical|fiziksel] hasarın %{0} kadarını [Lightning|yıldırım] hasarına [Conversion|dönüştürür] ve yakındaki düşmanlara yıldırım okları fırlatır",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Blade Plunge"
+  ]
+ },
+ {
+  "stats": [
+   "display_skill_hits_with_both_weapons_when_dual_wielding",
+   "active_skill_damage_+%_final_while_dual_wielding",
+   "active_skill_attack_speed_+%_final_while_dual_wielding",
+   "attack_speed_modifiers_apply_to_over_time_cost"
+  ],
+  "rows": [
+   {
+    "c": [
+     "0",
+     "0",
+     "0",
+     "#"
+    ],
+    "t": "[Attack|Saldırı] hızına yönelik değiştiriciler bu yeteneğin bedelini de etkiler",
+    "h": []
+   },
+   {
+    "c": [
+     "#",
+     "0",
+     "0",
+     "0"
+    ],
+    "t": "[DualWield|Çift kuşanırken] her iki silah da ayrı ayrı [Hit|vuruş] yapar",
+    "h": []
+   },
+   {
+    "c": [
+     "0",
+     "1|#",
+     "0",
+     "0"
+    ],
+    "t": "[DualWield|Çift kuşanırken] %{1} daha fazla hasar",
+    "h": []
+   },
+   {
+    "c": [
+     "0",
+     "#|-1",
+     "0",
+     "0"
+    ],
+    "t": "[DualWield|Çift kuşanırken] %{1} daha az hasar",
+    "h": [
+     "negate",
+     "2"
+    ]
+   },
+   {
+    "c": [
+     "#",
+     "1|#",
+     "0",
+     "0"
+    ],
+    "t": "[DualWield|Çift kuşanırken] her iki silah da ayrı ayrı %{1} daha fazla hasarla [Hit|vuruş] yapar",
+    "h": []
+   },
+   {
+    "c": [
+     "#",
+     "#|-1",
+     "0",
+     "0"
+    ],
+    "t": "[DualWield|Çift kuşanırken] her iki silahla da ayrı ayrı %{1} daha az hasarla [Hit|vuruş] yapar",
+    "h": [
+     "negate",
+     "2"
+    ]
+   },
+   {
+    "c": [
+     "0",
+     "0",
+     "1|#",
+     "0"
+    ],
+    "t": "[DualWield|Çift kuşanırken] %{2} daha fazla saldırı hızı",
+    "h": []
+   },
+   {
+    "c": [
+     "0",
+     "0",
+     "#|-1",
+     "0"
+    ],
+    "t": "[DualWield|Çift kuşanırken] %{2} daha az saldırı hızı",
+    "h": [
+     "negate",
+     "3"
+    ]
+   },
+   {
+    "c": [
+     "#",
+     "0",
+     "1|#",
+     "0"
+    ],
+    "t": "[DualWield|Çift kuşanırken] %{2} daha fazla saldırı hızı ve her iki silah da ayrı ayrı [Hit|vuruş] yapar",
+    "h": []
+   },
+   {
+    "c": [
+     "#",
+     "0",
+     "#|-1",
+     "0"
+    ],
+    "t": "[DualWield|Çift kuşanırken] %{2} daha az saldırı hızı ve her iki silah da ayrı ayrı [Hit|vuruş] yapar",
+    "h": [
+     "negate",
+     "3"
+    ]
+   },
+   {
+    "c": [
+     "0",
+     "1|#",
+     "1|#",
+     "0"
+    ],
+    "t": "[DualWield|Çift kuşanırken] %{1} daha fazla hasar\\nve %{2} daha fazla saldırı hızı",
+    "h": []
+   },
+   {
+    "c": [
+     "0",
+     "1|#",
+     "#|-1",
+     "0"
+    ],
+    "t": "[DualWield|Çift kuşanırken] %{1} daha fazla hasar\\nve %{2} daha az saldırı hızı",
+    "h": [
+     "negate",
+     "3"
+    ]
+   },
+   {
+    "c": [
+     "0",
+     "#|-1",
+     "1|#",
+     "0"
+    ],
+    "t": "[DualWield|Çift kuşanırken] %{1} daha az hasar\\nve %{2} daha fazla saldırı hızı",
+    "h": [
+     "negate",
+     "2"
+    ]
+   },
+   {
+    "c": [
+     "0",
+     "#|-1",
+     "#|-1",
+     "0"
+    ],
+    "t": "[DualWield|Çift kuşanırken] %{1} daha az hasar\\nve %{2} daha az saldırı hızı",
+    "h": [
+     "negate",
+     "2",
+     "negate",
+     "3"
+    ]
+   },
+   {
+    "c": [
+     "#",
+     "1|#",
+     "1|#",
+     "0"
+    ],
+    "t": "[DualWield|Çift kuşanırken] %{2} daha fazla saldırı hızı ve her iki silah da ayrı ayrı %{1} daha fazla hasarla [Hit|vuruş] yapar",
+    "h": []
+   },
+   {
+    "c": [
+     "#",
+     "1|#",
+     "#|-1",
+     "0"
+    ],
+    "t": "[DualWield|Çift kuşanırken] %{2} daha az saldırı hızı ve her iki silah da ayrı ayrı %{1} daha fazla hasarla [Hit|vuruş] yapar",
+    "h": [
+     "negate",
+     "3"
+    ]
+   },
+   {
+    "c": [
+     "#",
+     "#|-1",
+     "1|#",
+     "0"
+    ],
+    "t": "[DualWield|Çift kuşanırken] %{2} daha fazla saldırı hızı ve her iki silah da ayrı ayrı %{1} daha az hasarla [Hit|vuruş] yapar",
+    "h": [
+     "negate",
+     "2"
+    ]
+   },
+   {
+    "c": [
+     "#",
+     "#|-1",
+     "#|-1",
+     "0"
+    ],
+    "t": "[DualWield|Çift kuşanırken] %{2} daha az saldırı hızı ve her iki silah da ayrı ayrı %{1} daha az hasarla [Hit|vuruş] yapar",
+    "h": [
+     "negate",
+     "2",
+     "negate",
+     "3"
+    ]
+   },
+   {
+    "c": [
+     "#",
+     "0",
+     "0",
+     "#"
+    ],
+    "t": "[DualWield|Çift kuşanırken] her iki silahla da ayrı ayrı [Hit|vuruş] yapar\\n[Attack|Saldırı] hızına yönelik değiştiriciler bu yeteneğin bedelini de etkiler",
+    "h": []
+   },
+   {
+    "c": [
+     "0",
+     "1|#",
+     "0",
+     "#"
+    ],
+    "t": "[DualWield|Çift kuşanırken] %{1} daha fazla hasar\\n[Attack|Saldırı] hızına yönelik değiştiriciler bu yeteneğin bedelini de etkiler",
+    "h": []
+   },
+   {
+    "c": [
+     "0",
+     "#|-1",
+     "0",
+     "#"
+    ],
+    "t": "[DualWield|Çift kuşanırken] %{1} daha az hasar\\n[Attack|Saldırı] hızına yönelik değiştiriciler bu yeteneğin bedelini de etkiler",
+    "h": [
+     "negate",
+     "2"
+    ]
+   },
+   {
+    "c": [
+     "#",
+     "1|#",
+     "0",
+     "#"
+    ],
+    "t": "[DualWield|Çift kuşanırken] her iki silah da ayrı ayrı %{1} daha fazla hasarla [Hit|vuruş] yapar\\n[Attack|Saldırı] hızına yönelik değiştiriciler bu yeteneğin bedelini de etkiler",
+    "h": []
+   },
+   {
+    "c": [
+     "#",
+     "#|-1",
+     "0",
+     "#"
+    ],
+    "t": "[DualWield|Çift kuşanırken] her iki silahla da ayrı ayrı %{1} daha az hasarla [Hit|vuruş] yapar\\n[Attack|Saldırı] hızına yönelik değiştiriciler bu yeteneğin bedelini de etkiler",
+    "h": [
+     "negate",
+     "2"
+    ]
+   },
+   {
+    "c": [
+     "0",
+     "0",
+     "1|#",
+     "#"
+    ],
+    "t": "[DualWield|Çift kuşanırken] %{2} daha fazla saldırı hızı\\n[Attack|Saldırı] hızına yönelik diğer değiştiriciler bu yeteneğin bedelini de etkiler",
+    "h": []
+   },
+   {
+    "c": [
+     "0",
+     "0",
+     "#|-1",
+     "#"
+    ],
+    "t": "[DualWield|Çift kuşanırken] %{2} daha az saldırı hızı\\n[Attack|Saldırı] hızına yönelik diğer değiştiriciler bu yeteneğin bedelini de etkiler",
+    "h": [
+     "negate",
+     "3"
+    ]
+   },
+   {
+    "c": [
+     "#",
+     "0",
+     "1|#",
+     "#"
+    ],
+    "t": "[DualWield|Çift kuşanırken] %{2} daha fazla saldırı hızı ve her iki silah da ayrı ayrı [Hit|vuruş] yapar\\n[Attack|Saldırı] hızına yönelik diğer değiştiriciler bu yeteneğin bedelini de etkiler",
+    "h": []
+   },
+   {
+    "c": [
+     "#",
+     "0",
+     "#|-1",
+     "#"
+    ],
+    "t": "[DualWield|Çift kuşanırken] %{2} daha az saldırı hızı ve her iki silah da ayrı ayrı [Hit|vuruş] yapar\\n[Attack|Saldırı] hızına yönelik diğer değiştiriciler bu yeteneğin bedelini de etkiler",
+    "h": [
+     "negate",
+     "3"
+    ]
+   },
+   {
+    "c": [
+     "0",
+     "1|#",
+     "1|#",
+     "#"
+    ],
+    "t": "[DualWield|Çift kuşanırken] %{1} daha fazla hasar ve\\n%{2} daha fazla saldırı hızı\\n[Attack|Saldırı] hızına yönelik diğer değiştiriciler bu yeteneğin bedelini de etkiler",
+    "h": []
+   },
+   {
+    "c": [
+     "0",
+     "1|#",
+     "#|-1",
+     "#"
+    ],
+    "t": "[DualWield|Çift kuşanırken] %{1} daha fazla hasar ve\\n%{2} daha az saldırı hızı\\n[Attack|Saldırı] hızına yönelik diğer değiştiriciler bu yeteneğin bedelini de etkiler",
+    "h": [
+     "negate",
+     "3"
+    ]
+   },
+   {
+    "c": [
+     "0",
+     "#|-1",
+     "1|#",
+     "#"
+    ],
+    "t": "[DualWield|Çift kuşanırken] %{1} daha az hasar ve\\n%{2} daha fazla saldırı hızı\\n[Attack|Saldırı] hızına yönelik diğer değiştiriciler bu yeteneğin bedelini de etkiler",
+    "h": [
+     "negate",
+     "2"
+    ]
+   },
+   {
+    "c": [
+     "0",
+     "#|-1",
+     "#|-1",
+     "#"
+    ],
+    "t": "[DualWield|Çift kuşanırken] %{1} daha az hasar ve\\n%{2} daha az saldırı hızı\\n[Attack|Saldırı] hızına yönelik diğer değiştiriciler bu yeteneğin bedelini de etkiler",
+    "h": [
+     "negate",
+     "2",
+     "negate",
+     "3"
+    ]
+   },
+   {
+    "c": [
+     "#",
+     "1|#",
+     "1|#",
+     "#"
+    ],
+    "t": "[DualWield|Çift kuşanırken] %{2} daha fazla saldırı hızı ve her iki silah da ayrı ayrı %{1} daha fazla hasarla [Hit|vuruş] yapar\\n[Attack|Saldırı] hızına yönelik diğer değiştiriciler bu yeteneğin bedelini de etkiler",
+    "h": []
+   },
+   {
+    "c": [
+     "#",
+     "1|#",
+     "#|-1",
+     "#"
+    ],
+    "t": "[DualWield|Çift kuşanırken] %{2} daha az saldırı hızı ve her iki silah da ayrı ayrı %{1} daha fazla hasarla [Hit|vuruş] yapar\\n[Attack|Saldırı] hızına yönelik diğer değiştiriciler bu yeteneğin bedelini de etkiler",
+    "h": [
+     "negate",
+     "3"
+    ]
+   },
+   {
+    "c": [
+     "#",
+     "#|-1",
+     "1|#",
+     "#"
+    ],
+    "t": "[DualWield|Çift kuşanırken] %{2} daha fazla saldırı hızı ve her iki silah da ayrı ayrı %{1} daha az hasarla [Hit|vuruş] yapar\\n[Attack|Saldırı] hızına yönelik diğer değiştiriciler bu yeteneğin bedelini de etkiler",
+    "h": [
+     "negate",
+     "2"
+    ]
+   },
+   {
+    "c": [
+     "#",
+     "#|-1",
+     "#|-1",
+     "#"
+    ],
+    "t": "[DualWield|Çift kuşanırken] %{2} daha az saldırı hızı ve her iki silah da ayrı ayrı %{1} daha az hasarla [Hit|vuruş] yapar\\n[Attack|Saldırı] hızına yönelik diğer değiştiriciler bu yeteneğin bedelini de etkiler",
+    "h": [
+     "negate",
+     "2",
+     "negate",
+     "3"
+    ]
+   }
+  ],
+  "skill": [
+   "Blade Plunge"
+  ]
+ },
+ {
+  "stats": [
+   "active_skill_base_area_of_effect_radius"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#",
+     "gem_quality"
+    ],
+    "t": "Çarpma yarıçapına {0:+d} metre",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "{0} metre yarıçap içindeki hedeflere çarpar",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Blade Plunge"
+  ]
+ },
+ {
+  "stats": [
+   "blade_pillar_number_of_beams_to_create"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#",
+     "table_only"
+    ],
+    "t": "Çarpılan hedef@{0}",
+    "h": []
+   },
+   {
+    "c": [
+     "1"
+    ],
+    "t": "{0} hedefi çarpar",
+    "h": []
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "{0} hedefe çarpar",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Blade Plunge"
+  ]
+ },
+ {
+  "stats": [
+   "plunging_blade_damage_+%_final_at_max_charge"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#|-1"
+    ],
+    "t": "Hazırlanmış kılıç patlamaları %{0} daha az hasar verir",
+    "h": []
+   },
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "Hazırlanmış kılıç patlamaları %{0} daha fazla hasar verir",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Blade Plunge"
+  ]
+ },
+ {
+  "stats": [
+   "plunging_blade_explosion_base_radius_+_at_max_charge"
+  ],
+  "rows": [
+   {
+    "c": [
+     "10"
+    ],
+    "t": "Hazırlanmış bıçak patlamaları yarıçapına {0:+d} metre",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Hazırlanmış kılıç patlamaları yarıçapına {0:+d} metre",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Blade Plunge"
+  ]
+ },
+ {
+  "stats": [
+   "active_skill_base_area_of_effect_radius"
+  ],
+  "rows": [
+   {
+    "c": [
+     "10"
+    ],
+    "t": "[BloodGround|Kan zemini] yarıçapı {0} metredir",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "[BloodGround|Kan zemini] yarıçapı {0} metredir",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Blade Plunge"
+  ]
+ },
+ {
+  "stats": [
+   "base_skill_effect_duration"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1"
+    ],
+    "t": "[Channelling|Odaklanma] bittikten sonra [BloodGround|kan zemini] süresi {0} saniyedir",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "[Channelling|Odaklanma] bittikten sonra [BloodGround|kan zemini] süresi {0} saniyedir",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Blade Plunge"
+  ]
+ },
+ {
+  "stats": [
+   "active_skill_base_area_of_effect_radius"
+  ],
+  "rows": [
+   {
+    "c": [
+     "10"
+    ],
+    "t": "Disk yarıçapı {0} metredir",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Disk yarıçapı {0} metredir",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Blade Plunge"
+  ]
+ },
+ {
+  "stats": [
+   "base_skill_effect_duration"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1000"
+    ],
+    "t": "Disk süresi {0} saniyedir",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Disk süresi {0} saniyedir",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Blade Plunge"
+  ]
+ },
+ {
+  "stats": [
+   "sand_disk_final_area_of_effect_+%_final"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "Diskler temel süreleri boyunca en fazla %{0} daha fazla etki alanı kazanır",
+    "h": []
+   },
+   {
+    "c": [
+     "#|-1"
+    ],
+    "t": "Diskler temel süreleri boyunca en fazla %{0} etki alanı kaybeder",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Blade Plunge"
+  ]
+ },
+ {
+  "stats": [
+   "active_skill_base_area_of_effect_radius"
+  ],
+  "rows": [
+   {
+    "c": [
+     "10"
+    ],
+    "t": "Öz Çıkarma yarıçapı {0} metredir",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Öz Çıkarma yarıçapı {0} metredir",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Blade Vortex"
+  ]
+ },
+ {
+  "stats": [
+   "blade_vortex_remove_up_to_X_impale_stacks_from_corpses"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Çıkarılan [Impale|saplanma] sayısına yönelik değiştiriciler, [Corpse|cesetlerden] kaldırılan [Impale|saplanma] sayısına da uygulanır",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Blade Vortex"
+  ]
+ },
+ {
+  "stats": [
+   "active_skill_base_area_of_effect_radius"
+  ],
+  "rows": [
+   {
+    "c": [
+     "10"
+    ],
+    "t": "Bıçak yarıçapı {0} metredir",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Kılıç yarıçapı {0} metredir",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Blade Vortex"
+  ]
+ },
+ {
+  "stats": [
+   "active_skill_base_secondary_area_of_effect_radius"
+  ],
+  "rows": [
+   {
+    "c": [
+     "10"
+    ],
+    "t": "Bıçak yörünge yarıçapı {0} metredir",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Kılıç yörünge yarıçapı {0} metredir",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Blade Vortex"
+  ]
+ },
+ {
+  "stats": [
+   "blade_vortex_maximum_number_of_hits_per_blade"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#",
+     "gem_quality"
+    ],
+    "t": "Dağılmadan önce {0:+d} [Hit|vuruş]",
+    "h": []
+   },
+   {
+    "c": [
+     "1"
+    ],
+    "t": "Silah dışı kılıçlar {0} [Hit|vuruştan] sonra dağılır",
+    "h": []
+   },
+   {
+    "c": [
+     "2|#"
+    ],
+    "t": "Silah dışı bıçaklar {0} [Hit|vuruştan] sonra dağılır",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Blade Vortex"
+  ]
+ },
+ {
+  "stats": [
+   "blade_vortex_blade_hits_vs_normal_and_magic_monsters_use_+%_durability"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#|-1",
+     "table_only"
+    ],
+    "t": "[Rarity|Normal]/[Rarity|Büyülü] canavarlara karşı daha yavaş dağılma@%{0}",
+    "h": [
+     "negate",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "Kılıçlar, [Rarity|normal] ve [Rarity|büyülü] canavarlara karşı\\n%{0} daha hızlı dağılır",
+    "h": []
+   },
+   {
+    "c": [
+     "#|-1"
+    ],
+    "t": "Kılıçlar, [Rarity|normal] ve [Rarity|büyülü] canavarlara karşı\\n%{0} daha yavaş dağılır",
+    "h": [
+     "negate",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Blade Vortex"
+  ]
+ },
+ {
+  "stats": [
+   "blade_vortex_poisoned_blades_have_poison_effect_+%_final"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#",
+     "table_only"
+    ],
+    "t": "Zehirli bıçaklar için daha fazla [Poison|zehir] [BuffMagnitude|etki gücü]@%{0}",
+    "h": []
+   },
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "[Poison|Zehirli] hedeflerden çıkarılan bıçaklar, [Hit|vuruşta]\\n%{0} daha fazla [BuffMagnitude|etki gücü] ile [Poison|zehirler]",
+    "h": []
+   },
+   {
+    "c": [
+     "#|-1"
+    ],
+    "t": "[Poison|Zehirli] hedeflerden çıkarılan bıçaklar, [Hit|vuruşta]\\n%{0} daha az [BuffMagnitude|etki gücü] ile [Poison|zehirler]",
+    "h": [
+     "negate",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Blade Vortex"
+  ]
+ },
+ {
+  "stats": [
+   "blade_vortex_damage_+%_final_per_additional_impale_extracted"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#",
+     "table_only"
+    ],
+    "t": "Çıkarılan ilave [Impale|saplanma] başına daha fazla hasar@%{0}",
+    "h": []
+   },
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "Kılıçlar, onları oluşturmak için çıkarılan her ilave\\n[Impale|saplanma] başına %{0} daha fazla hasar verir",
+    "h": []
+   },
+   {
+    "c": [
+     "#|-1"
+    ],
+    "t": "Kılıçlar, onları oluşturmak için çıkarılan her ilave\\n[Impale|saplanma] başına %{0} daha az hasar verir",
+    "h": [
+     "negate",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Blade Vortex"
+  ]
+ },
+ {
+  "stats": [
+   "active_skill_base_area_of_effect_radius"
+  ],
+  "rows": [
+   {
+    "c": [
+     "10"
+    ],
     "t": "Patlama yarıçapı {0} metredir",
     "h": [
      "divide_by_ten_1dp_if_required",
@@ -123355,6 +126165,113 @@
   ],
   "skill": [
    "Bleeding Concoction"
+  ]
+ },
+ {
+  "stats": [
+   "active_skill_base_area_of_effect_radius"
+  ],
+  "rows": [
+   {
+    "c": [
+     "10"
+    ],
+    "t": "Koni uzunluğu {0} metredir",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Koni uzunluğu {0} metredir",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Soul Extraction"
+  ]
+ },
+ {
+  "stats": [
+   "base_chaos_damage_to_deal_per_minute"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "Saniye başına {0} [Chaos|kaos] hasarı verir",
+    "h": [
+     "per_minute_to_per_second",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Soul Extraction"
+  ]
+ },
+ {
+  "stats": [
+   "base_chaos_damage_to_deal_per_minute_if_target_has_decay"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "Hedefte çürüme varsa saniye başına {0:+} [Chaos|kaos] hasarı verir",
+    "h": [
+     "per_minute_to_per_second",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Soul Extraction"
+  ]
+ },
+ {
+  "stats": [
+   "base_decay_to_consume_per_minute"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "Hedeflerden saniye başına {0} [Decay|çürümeyi] kaldırır",
+    "h": [
+     "per_minute_to_per_second",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Soul Extraction"
+  ]
+ },
+ {
+  "stats": [
+   "blight_cone_angle_+%"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "%{0} artırılmış koni açısı",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Soul Extraction"
   ]
  },
  {
@@ -123733,6 +126650,23 @@
   ],
   "skill": [
    "Bloodhound's Mark"
+  ]
+ },
+ {
+  "stats": [
+   "blood_rage_surpassing_chance_%_to_gain_frenzy_charge_per_rage_consumed"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Kullanıldığında tüm [Rage|hiddeti] tüketir\\nTüketilen [Rage|hiddet] başına bir [Charges|coşku yükü] kazanmak için [Surpassing|aşan şansı] %{0}",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Blood Rage"
   ]
  },
  {
@@ -124729,6 +127663,134 @@
  },
  {
   "stats": [
+   "bunkerbuster_minion_permillage_max_life_as_fire_damage"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#",
+     "table_only"
+    ],
+    "t": "[Minion|Minyon] canından gelen [Fire|Ateş] Hasarı@%{0}",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "[Minion|Minyonun] maksimum canının %{0} kadarına eşit [Fire|ateş] hasarı verir",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Bunkerbuster"
+  ]
+ },
+ {
+  "stats": [
+   "active_skill_base_area_of_effect_radius"
+  ],
+  "rows": [
+   {
+    "c": [
+     "10"
+    ],
+    "t": "Patlama yarıçapı {0} metredir",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Patlama yarıçapı {0} metredir",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Bunkerbuster"
+  ]
+ },
+ {
+  "stats": [
+   "bunkerbuster_maximum_explosion_delay_ms"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1000"
+    ],
+    "t": "Seçilen [Minion|Minyon] hedefe ulaştığında veya {0} saniye sonra patlar",
+    "h": [
+     "milliseconds_to_seconds_1dp",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Seçilen [Minion|minyon], hedefe ulaştığında veya {0} saniye sonra patlar",
+    "h": [
+     "milliseconds_to_seconds_1dp",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Bunkerbuster"
+  ]
+ },
+ {
+  "stats": [
+   "bunkerbuster_minion_damage_taken_+%"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Chosen [Minion|Minion] takes {0}% less Damage",
+    "h": [
+     "negate",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Bunkerbuster"
+  ]
+ },
+ {
+  "stats": [
+   "bunkerbuster_minion_movement_speed_+%"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Seçilen [Minion|minyon] %{0} artırılmış hareket hızına sahiptir",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Bunkerbuster"
+  ]
+ },
+ {
+  "stats": [
    "active_skill_base_area_of_effect_radius"
   ],
   "rows": [
@@ -125389,6 +128451,192 @@
   "rows": [
    {
     "c": [
+     "10",
+     "gem_quality"
+    ],
+    "t": "Atılma genişliğine {0:+d} metre",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#",
+     "gem_quality"
+    ],
+    "t": "Atılma genişliğine {0:+d} metre",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "10"
+    ],
+    "t": "Atılma genişliği {0} metredir",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Atılma genişliği {0} metredir",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Siege of Sands"
+  ]
+ },
+ {
+  "stats": [
+   "cloud_of_vipers_apply_vipers_every_X_ms"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#",
+     "table_only"
+    ],
+    "t": "Viper attach interval@{0}s",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "1000"
+    ],
+    "t": "Vipers attach every second",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Vipers attach every {0} seconds",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Cloud Of Vipers"
+  ]
+ },
+ {
+  "stats": [
+   "cloud_of_vipers_base_movement_speed_+%_final_per_applied_stack"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#|-1"
+    ],
+    "t": "Each attached Viper [Slow|Slows] enemy by {0}%",
+    "h": [
+     "negate",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Cloud Of Vipers"
+  ]
+ },
+ {
+  "stats": [
+   "cloud_of_vipers_maximum_number_of_vipers_allowed"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#",
+     "table_only"
+    ],
+    "t": "Maximum Vipers attached@{0}",
+    "h": []
+   },
+   {
+    "c": [
+     "1"
+    ],
+    "t": "Can attach {0} Viper to each enemy",
+    "h": []
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Can attach up to {0} Vipers to each enemy",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Cloud Of Vipers"
+  ]
+ },
+ {
+  "stats": [
+   "cloud_of_vipers_vine_duration_ms"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#",
+     "table_only"
+    ],
+    "t": "Maximum viper attachment time@{0}s",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "1000"
+    ],
+    "t": "Vipers remain attached for up to {0} second",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Vipers remain attached for up to {0} seconds",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Cloud Of Vipers"
+  ]
+ },
+ {
+  "stats": [
+   "active_skill_base_area_of_effect_radius"
+  ],
+  "rows": [
+   {
+    "c": [
      "10"
     ],
     "t": "Patlama yarıçapı {0} metredir",
@@ -125410,6 +128658,36 @@
   ],
   "skill": [
    "Cluster Grenade"
+  ]
+ },
+ {
+  "stats": [
+   "active_skill_base_area_of_effect_radius"
+  ],
+  "rows": [
+   {
+    "c": [
+     "10"
+    ],
+    "t": "Patlama yarıçapı {0} metredir",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Patlama yarıçapı {0} metredir",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Cluster Trap"
   ]
  },
  {
@@ -126097,6 +129375,128 @@
   ],
   "skill": [
    "Contagion"
+  ]
+ },
+ {
+  "stats": [
+   "base_skill_effect_duration"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1000"
+    ],
+    "t": "[Buff|Güçlendirme] süresi {0} saniyedir",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "[Buff|Güçlendirme] süresi {0} saniyedir",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Contingency Plan"
+  ]
+ },
+ {
+  "stats": [
+   "contingency_plan_additional_traps_to_attempt_to_throw"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#",
+     "table_only"
+    ],
+    "t": "Kazanılan fırlatılan fazladan [Trap|tuzak]@{0}",
+    "h": []
+   },
+   {
+    "c": [
+     "1"
+    ],
+    "t": "[Buff|Güçlendirme] etkisi süresince [Trap|tuzak] yetenekleri fazladan bir [Trap|tuzak] fırlatır",
+    "h": []
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "[Buff|Güçlendirme] etkisi süresince [Trap|tuzak] yetenekleri {0} fazladan [Trap|tuzak] fırlatır",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Contingency Plan"
+  ]
+ },
+ {
+  "stats": [
+   "contingency_plan_additional_max_number_of_active_traps"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#",
+     "table_only"
+    ],
+    "t": "Kazanılan fazladan [Trap|tuzak] [Limit|sınırı]@{0}",
+    "h": []
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "[Buff|Güçlendirme] etkisi süresince [Trap|tuzak] [Limit|limitine] {0:+d}",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Contingency Plan"
+  ]
+ },
+ {
+  "stats": [
+   "contingency_plan_trap_cooldown_speed_granted_+%"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#",
+     "table_only"
+    ],
+    "t": "Kazanılan artırılmış [Trap|tuzak] [CooldownRecovery|bekleme süresi yenilenme hızı]@%{0}",
+    "h": []
+   },
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "[Buff|Güçlendirme] etkisi süresince\\n%{0} artırılmış [Trap|tuzak] [CooldownRecovery|bekleme süresi yenilenme hızı]",
+    "h": []
+   },
+   {
+    "c": [
+     "#|-1"
+    ],
+    "t": "[Buff|Güçlendirme] etkisi süresince\\n%{0} azaltılmış [Trap|tuzak] [CooldownRecovery|bekleme süresi yenilenme hızı]",
+    "h": [
+     "negate",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Contingency Plan"
   ]
  },
  {
@@ -129176,6 +132576,26 @@
   "rows": [
    {
     "c": [
+     "#"
+    ],
+    "t": "[Trigger|Triggers] Grasp of Darkness on enemies within {0} metre radius",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Duplicity"
+  ]
+ },
+ {
+  "stats": [
+   "active_skill_base_area_of_effect_radius"
+  ],
+  "rows": [
+   {
+    "c": [
      "10"
     ],
     "t": "Çarpma yarıçapı {0} metredir",
@@ -129466,6 +132886,92 @@
  },
  {
   "stats": [
+   "skill_echoing_strikes_duplicant_damage_+%_final"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#|-1"
+    ],
+    "t": "Ardıl görüntülerle %{0} daha az hasar",
+    "h": [
+     "negate",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "Ardıl görüntülerle %{0} daha fazla hasar",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Echoing Strikes"
+  ]
+ },
+ {
+  "stats": [
+   "skill_echoing_strikes_spawn_x_duplicants_per_frenzy_charge_consumed",
+   "skill_echoing_strikes_spawn_x_duplicants"
+  ],
+  "rows": [
+   {
+    "c": [
+     "0",
+     "1"
+    ],
+    "t": "{1} ardıl görüntü oluşturur",
+    "h": []
+   },
+   {
+    "c": [
+     "1",
+     "1"
+    ],
+    "t": "{1} ardıl görüntü ve tüketilen [Charges|coşku yükü] başına fazladan {0} ardıl görüntü oluşturur",
+    "h": []
+   },
+   {
+    "c": [
+     "#",
+     "1"
+    ],
+    "t": "{1} ardıl görüntü ve tüketilen [Charges|Coşku yükü] başına {0} fazladan ardıl görüntü oluşturur",
+    "h": []
+   },
+   {
+    "c": [
+     "0",
+     "#"
+    ],
+    "t": "{1} ardıl görüntü oluşturur",
+    "h": []
+   },
+   {
+    "c": [
+     "1",
+     "#"
+    ],
+    "t": "{1} ardıl görüntü ve tüketilen [Charges|coşku yükü] başına fazladan {0} ardıl görüntü oluşturur",
+    "h": []
+   },
+   {
+    "c": [
+     "1|#",
+     "#"
+    ],
+    "t": "{1} ardıl görüntü ve tüketilen [Charges|coşku yükü] başına fazladan {0} ardıl görüntü oluşturur",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Echoing Strikes"
+  ]
+ },
+ {
+  "stats": [
    "electrocuting_arrow_%_damage_gained_as_extra_lightning_on_debuffed_target"
   ],
   "rows": [
@@ -129577,6 +133083,36 @@
   ],
   "skill": [
    "Electrocuting Arrow"
+  ]
+ },
+ {
+  "stats": [
+   "active_skill_base_area_of_effect_radius"
+  ],
+  "rows": [
+   {
+    "c": [
+     "10"
+    ],
+    "t": "Patlama yarıçapı {0} metredir",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Patlama yarıçapı {0} metredir",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Electrocution Trap"
   ]
  },
  {
@@ -130684,6 +134220,8 @@
    }
   ],
   "skill": [
+   "Duplicity",
+   "Null Trap",
    "Blade of Night"
   ]
  },
@@ -130725,6 +134263,8 @@
    }
   ],
   "skill": [
+   "Duplicity",
+   "Null Trap",
    "Blade of Night"
   ]
  },
@@ -131213,6 +134753,261 @@
   ],
   "skill": [
    "Ethereal Knives"
+  ]
+ },
+ {
+  "stats": [
+   "active_skill_requires_X_frenzy_charges"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#",
+     "table_only"
+    ],
+    "t": "Gereken [Charges|coşku yükü]@{0}",
+    "h": []
+   },
+   {
+    "c": [
+     "1"
+    ],
+    "t": "Bu yeteneği kullanmak için {0} [Charges|coşku yükü] gerektirir",
+    "h": []
+   },
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "Bu yeteneği kullanmak için {0} [Charges|coşku yükü] gerektirir",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Eviscerate"
+  ]
+ },
+ {
+  "stats": [
+   "eviscerate_additional_flickers_from_normal_kills",
+   "eviscerate_additional_flickers_from_magic_kills",
+   "eviscerate_additional_flickers_from_rare_and_unique_kills"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1",
+     "1",
+     "1"
+    ],
+    "t": "[Rarity|Normal] canavarlar fazladan {0} [Strike|darbe] kazandırır\\n[Rarity|Büyülü] canavarlar fazladan {1} [Strike|darbe] kazandırır\\n[Rarity|Nadir ve eşsiz] canavarlar fazladan {2} [Strike|darbe] kazandırır",
+    "h": []
+   },
+   {
+    "c": [
+     "1",
+     "1",
+     "#"
+    ],
+    "t": "[Rarity|Normal] canavarlar fazladan {0} [Strike|darbe] kazandırır\\n[Rarity|Büyülü] canavarlar fazladan {1} [Strike|darbe] kazandırır\\n[Rarity|Nadir ve eşsiz] canavarlar fazladan {2} [Strike|darbe] kazandırır",
+    "h": []
+   },
+   {
+    "c": [
+     "1",
+     "#",
+     "#"
+    ],
+    "t": "[Rarity|Normal] canavarlar fazladan {0} [Strike|darbe] kazandırır\\n[Rarity|Büyülü] canavarlar fazladan {1} [Strike|darbe] kazandırır\\n[Rarity|Nadir ve eşsiz] canavarlar fazladan {2} [Strike|darbe] kazandırır",
+    "h": []
+   },
+   {
+    "c": [
+     "#",
+     "1",
+     "1"
+    ],
+    "t": "[Rarity|Normal] canavarlar fazladan {0} [Strike|darbe] kazandırır\\n[Rarity|Büyülü] canavarlar fazladan {1} [Strike|darbe] kazandırır\\n[Rarity|Nadir ve eşsiz] canavarlar fazladan {2} [Strike|darbe] kazandırır",
+    "h": []
+   },
+   {
+    "c": [
+     "#",
+     "1",
+     "#"
+    ],
+    "t": "[Rarity|Normal] canavarlar fazladan {0} [Strike|darbe] kazandırır\\n[Rarity|Büyülü] canavarlar fazladan {1} [Strike|darbe] kazandırır\\n[Rarity|Nadir ve eşsiz] canavarlar fazladan {2} [Strike|darbe] kazandırır",
+    "h": []
+   },
+   {
+    "c": [
+     "#",
+     "#",
+     "1"
+    ],
+    "t": "[Rarity|Normal] canavarlar fazladan {0} [Strike|darbe] kazandırır\\n[Rarity|Büyülü] canavarlar fazladan {1} [Strike|darbe] kazandırır\\n[Rarity|Nadir ve eşsiz] canavarlar fazladan {2} [Strike|darbe] kazandırır",
+    "h": []
+   },
+   {
+    "c": [
+     "1",
+     "#",
+     "1"
+    ],
+    "t": "[Rarity|Normal] canavarlar fazladan {0} [Strike|darbe] kazandırır\\n[Rarity|Büyülü] canavarlar fazladan {1} [Strike|darbe] kazandırır\\n[Rarity|Nadir ve eşsiz] canavarlar fazladan {2} [Strike|darbe] kazandırır",
+    "h": []
+   },
+   {
+    "c": [
+     "#",
+     "#",
+     "#"
+    ],
+    "t": "[Rarity|Normal] canavarlar fazladan {0} [Strike|darbe] kazandırır\\n[Rarity|Büyülü] canavarlar fazladan {1} [Strike|darbe] kazandırır\\n[Rarity|Nadir ve eşsiz] canavarlar fazladan {2} [Strike|darbe] kazandırır",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Eviscerate"
+  ]
+ },
+ {
+  "stats": [
+   "eviscerate_base_zone_radius"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#",
+     "table_only"
+    ],
+    "t": "Temel bölge yarıçapı@{0} m",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "10"
+    ],
+    "t": "Temel bölge yarıçapı {0} metredir",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Temel bölge yarıçapı {0} metredir",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Eviscerate"
+  ]
+ },
+ {
+  "stats": [
+   "eviscerate_number_of_flickers_per_frenzy_charges_consumed",
+   "eviscerate_attack_speed_+%_final_while_flickering"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1",
+     "#",
+     "gem_quality"
+    ],
+    "t": "Tüketilen [Charges|coşku yükü] başına {0:+d} kez [Strike|darbe] uygular",
+    "h": []
+   },
+   {
+    "c": [
+     "1",
+     "#",
+     "table_only"
+    ],
+    "t": "[Charges|Coşku yükü] başına [Strike|darbe] sayısı@{0}",
+    "h": []
+   },
+   {
+    "c": [
+     "#",
+     "#",
+     "table_only"
+    ],
+    "t": "[Charges|Coşku yükü] başına [Strike|darbe] sayısı@{0}",
+    "h": []
+   },
+   {
+    "c": [
+     "1",
+     "#"
+    ],
+    "t": "Tüketilen [Charges|coşku yükü] başına %{1} daha fazla saldırı hızıyla {0} kez [Strike|darbe] uygular",
+    "h": []
+   },
+   {
+    "c": [
+     "1|#",
+     "#"
+    ],
+    "t": "Tüketilen [Charges|coşku yükü] başına %{1} daha fazla saldırı hızıyla {0} kez [Strike|darbe] uygular",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Eviscerate"
+  ]
+ },
+ {
+  "stats": [
+   "eviscerate_radius_+%_per_kill",
+   "eviscerate_radius_+%_per_kill_maximum"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#",
+     "#"
+    ],
+    "t": "Bölge yarıçapı, bu yeteneğin kullanımı sırasında yapılan [KillingBlow|Öldürücü Vuruş] başına %{0} artar (en fazla %{1})",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Eviscerate"
+  ]
+ },
+ {
+  "stats": [
+   "skill_kill_zone_damage_+%_final_per_flicker"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#",
+     "table_only"
+    ],
+    "t": "Önceki [Strike|darbe] başına %{0} daha fazla hasar",
+    "h": []
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Yetenek kullanımı sırasında önceki [Strike|darbe] başına %{0} daha fazla hasar verir",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Eviscerate"
   ]
  },
  {
@@ -132258,6 +136053,203 @@
     "c": [
      "10"
     ],
+    "t": "Çarpma yarıçapı {0} metredir",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Çarpma yarıçapı {0} metredir",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Fangs of Agnar"
+  ]
+ },
+ {
+  "stats": [
+   "active_skill_base_area_of_effect_radius"
+  ],
+  "rows": [
+   {
+    "c": [
+     "10"
+    ],
+    "t": "Patlama yarıçapı {0} metredir",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Patlama yarıçapı {0} metredir",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Fangs of Agnar"
+  ]
+ },
+ {
+  "stats": [
+   "base_skill_effect_duration"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1000"
+    ],
+    "t": "[IceCrystals|Buz kristali] süresi {0} saniyedir",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "[IceCrystals|Buz kristali] süresi {0} saniyedir",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Fangs of Agnar"
+  ]
+ },
+ {
+  "stats": [
+   "frost_wall_maximum_life",
+   "frozen_locus_crystal_display_stat"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#",
+     "#",
+     "table_only"
+    ],
+    "t": "[IceCrystals|Buz Kristali] maksimum canı@{0}",
+    "h": []
+   },
+   {
+    "c": [
+     "1|#",
+     "0"
+    ],
+    "t": "[IceCrystals|Buz kristalleri] {0} maksimum cana sahiptir",
+    "h": []
+   },
+   {
+    "c": [
+     "1|#",
+     "#"
+    ],
+    "t": "[IceCrystals|Buz kristali] {0} maksimum cana sahiptir",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Fangs of Agnar"
+  ]
+ },
+ {
+  "stats": [
+   "wall_maximum_length"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#",
+     "table_only"
+    ],
+    "t": "Duvar uzunluğu@{0} m",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "10"
+    ],
+    "t": "Duvar {0} metre uzunluğundadır",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "Duvar {0} metre uzunluğundadır",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Fangs of Agnar"
+  ]
+ },
+ {
+  "stats": [
+   "active_skill_base_area_of_effect_radius"
+  ],
+  "rows": [
+   {
+    "c": [
+     "10"
+    ],
+    "t": "Yarıçap {0} metredir",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Yarıçap {0} metredir",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Fangs of Agnar"
+  ]
+ },
+ {
+  "stats": [
+   "active_skill_base_area_of_effect_radius"
+  ],
+  "rows": [
+   {
+    "c": [
+     "10"
+    ],
     "t": "Patlama ve [ChilledGround|soğumuş zemin] yarıçapı {0} metredir",
     "h": [
      "divide_by_ten_1dp_if_required",
@@ -133058,6 +137050,58 @@
   ],
   "skill": [
    "Firestorm"
+  ]
+ },
+ {
+  "stats": [
+   "active_skill_base_secondary_area_of_effect_radius"
+  ],
+  "rows": [
+   {
+    "c": [
+     "10",
+     "gem_quality"
+    ],
+    "t": "Darbe yarıçapına {0:+d} metre",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#",
+     "gem_quality"
+    ],
+    "t": "Darbe yarıçapına {0:+d} metre",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "10"
+    ],
+    "t": "Çarpma yarıçapı {0} metredir",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Çarpma yarıçapı {0} metredir",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Burning Effigy"
   ]
  },
  {
@@ -136112,6 +140156,120 @@
  },
  {
   "stats": [
+   "active_skill_base_area_of_effect_radius"
+  ],
+  "rows": [
+   {
+    "c": [
+     "10"
+    ],
+    "t": "Patlama yarıçapı {0} metredir",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Patlama yarıçapı {0} metredir",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Gladiator's Prowess"
+  ]
+ },
+ {
+  "stats": [
+   "active_skill_base_area_of_effect_radius"
+  ],
+  "rows": [
+   {
+    "c": [
+     "10"
+    ],
+    "t": "Disk yarıçapı {0} metredir",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Disk yarıçapı {0} metredir",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Gladiator's Prowess"
+  ]
+ },
+ {
+  "stats": [
+   "base_skill_effect_duration"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1000"
+    ],
+    "t": "Disk süresi {0} saniyedir",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Disk süresi {0} saniyedir",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Gladiator's Prowess"
+  ]
+ },
+ {
+  "stats": [
+   "sand_disk_final_area_of_effect_+%_final"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "Diskler temel süreleri boyunca en fazla %{0} daha fazla etki\\nalanı kazanır",
+    "h": []
+   },
+   {
+    "c": [
+     "#|-1"
+    ],
+    "t": "Diskler temel süreleri boyunca en fazla\\n%{0} etki alanı kaybeder",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Gladiator's Prowess"
+  ]
+ },
+ {
+  "stats": [
    "base_skill_effect_duration",
    "quality_display_base_skill_effect_duration_is_gem"
   ],
@@ -136163,6 +140321,88 @@
   ],
   "skill": [
    "His Grave Command"
+  ]
+ },
+ {
+  "stats": [
+   "skill_buff_grants_base_darkness_regeneration_per_minute_if_have_crit_recently"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "[Recently|Yakın zamanda] bir [Critical|kritik vuruş] yaptıysan\\nsaniye başına {0} [Darkness|karanlık] yenilersin",
+    "h": [
+     "per_minute_to_per_second",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Grim Bargain"
+  ]
+ },
+ {
+  "stats": [
+   "skill_buff_grants_critical_strike_chance_+%_while_not_at_maximum_darkness"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "Maksimum [Darkness|karanlıkta] değilken %{0} artırılmış [Critical|kritik vuruş] şansı",
+    "h": []
+   },
+   {
+    "c": [
+     "#|-1"
+    ],
+    "t": "Maksimum [Darkness|karanlıkta] değilken %{0} azaltılmış [Critical|kritik vuruş] şansı",
+    "h": [
+     "negate",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Grim Bargain"
+  ]
+ },
+ {
+  "stats": [
+   "skill_buff_grants_skills_count_as_consuming_darkness_amount_+%"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#",
+     "table_only"
+    ],
+    "t": "[Darkness|Karanlık] tüketim değiştiricisi@%{0}",
+    "h": []
+   },
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "[Darkness|Karanlık] tüketen yetenekler, %{0} artırılmış miktarda [Darkness|karanlık] tüketiyor sayılır",
+    "h": []
+   },
+   {
+    "c": [
+     "#|-1"
+    ],
+    "t": "[Darkness|Karanlık] tüketen yetenekler, %{0} azaltılmış miktarda [Darkness|karanlık] tüketiyor sayılır",
+    "h": [
+     "negate",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Grim Bargain"
   ]
  },
  {
@@ -138215,6 +142455,7 @@
   "skill": [
    "Fragments Of The Past",
    "Fragments Of The Past",
+   "Shard of Winter",
    "Freezing Trap",
    "Ice-Tipped Arrows",
    "Escape Shot"
@@ -142435,6 +146676,66 @@
  },
  {
   "stats": [
+   "base_skill_effect_duration"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1000"
+    ],
+    "t": "İblis [Shade|karaltısı] süresi {0} saniyedir",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "İblis [Shade|karaltısı] süresi {0} saniyedir",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Nightmare"
+  ]
+ },
+ {
+  "stats": [
+   "active_skill_base_area_of_effect_radius"
+  ],
+  "rows": [
+   {
+    "c": [
+     "10"
+    ],
+    "t": "Patlama yarıçapı {0} metredir",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Patlama yarıçapı {0} metredir",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Null Trap"
+  ]
+ },
+ {
+  "stats": [
    "active_skill_base_area_of_effect_radius"
   ],
   "rows": [
@@ -144296,7 +148597,8 @@
    }
   ],
   "skill": [
-   "Release Toxins"
+   "Release Toxins",
+   "Poison Trap"
   ]
  },
  {
@@ -144326,7 +148628,8 @@
    }
   ],
   "skill": [
-   "Release Toxins"
+   "Release Toxins",
+   "Poison Trap"
   ]
  },
  {
@@ -145017,6 +149320,137 @@
   ],
   "skill": [
    "Rain of Blades"
+  ]
+ },
+ {
+  "stats": [
+   "base_number_of_projectiles"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1"
+    ],
+    "t": "Çarpma anında Gömülü Kılıcı [Trigger|tetikleyen] {0} [Projectile|atış] fırlatır",
+    "h": []
+   },
+   {
+    "c": [
+     "2|#"
+    ],
+    "t": "Çarpma anında Gömülü Kılıcı [Trigger|tetikleyen] {0} [Projectile|atış] fırlatır",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Rain of Steel"
+  ]
+ },
+ {
+  "stats": [
+   "dummy_+_maximum_number_of_blade_pillars_allowed"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Bu şekilde [Trigger|tetiklenen] Gömülü Kılıç [Limit|limitine] {0:+d}",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Rain of Steel"
+  ]
+ },
+ {
+  "stats": [
+   "active_skill_base_area_of_effect_radius"
+  ],
+  "rows": [
+   {
+    "c": [
+     "10"
+    ],
+    "t": "Fırtına uzunluğu {0} metredir",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Fırtına uzunluğu {0} metredir",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Rain of Steel"
+  ]
+ },
+ {
+  "stats": [
+   "active_skill_base_secondary_area_of_effect_radius"
+  ],
+  "rows": [
+   {
+    "c": [
+     "10"
+    ],
+    "t": "Fırtına genişliği {0} metredir",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Fırtına genişliği {0} metredir",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Rain of Steel"
+  ]
+ },
+ {
+  "stats": [
+   "active_skill_base_tertiary_area_of_effect_radius"
+  ],
+  "rows": [
+   {
+    "c": [
+     "10"
+    ],
+    "t": "Çarpma yarıçapı {0} metredir",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Çarpma yarıçapı {0} metredir",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Rain of Steel"
   ]
  },
  {
@@ -146703,6 +151137,327 @@
  },
  {
   "stats": [
+   "active_skill_base_area_of_effect_radius"
+  ],
+  "rows": [
+   {
+    "c": [
+     "10"
+    ],
+    "t": "Disk yarıçapı {0} metredir",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Disk yarıçapı {0} metredir",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Sandblast"
+  ]
+ },
+ {
+  "stats": [
+   "base_skill_effect_duration"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1000",
+     "gem_quality"
+    ],
+    "t": "{0:+d} second to Disk Duration",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#",
+     "gem_quality"
+    ],
+    "t": "{0:+d} seconds to Disk Duration",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "1000"
+    ],
+    "t": "Disk duration is {0} second",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Disk duration is {0} seconds",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Sandblast"
+  ]
+ },
+ {
+  "stats": [
+   "sand_disk_final_area_of_effect_+%_final"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "Diskler temel süreleri boyunca en fazla %{0} daha fazla etki alanı kazanır",
+    "h": []
+   },
+   {
+    "c": [
+     "#|-1"
+    ],
+    "t": "Diskler temel süreleri boyunca en fazla %{0} etki alanı kaybeder",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Sandblast"
+  ]
+ },
+ {
+  "stats": [
+   "sand_disk_hit_frequency_ms"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#",
+     "table_only"
+    ],
+    "t": "Disk [Hit|vuruş] aralığı@{0}sn",
+    "h": [
+     "milliseconds_to_seconds_2dp",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "1000"
+    ],
+    "t": "Diskler saniyede bir kez [Hit|vuruş] yapar",
+    "h": [
+     "milliseconds_to_seconds_2dp",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "Diskler her {0} saniyede bir [Hit|vuruş] yapar",
+    "h": [
+     "milliseconds_to_seconds_2dp",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Sandblast"
+  ]
+ },
+ {
+  "stats": [
+   "active_skill_base_area_of_effect_radius"
+  ],
+  "rows": [
+   {
+    "c": [
+     "10"
+    ],
+    "t": "Disk yarıçapı {0} metredir",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Disk yarıçapı {0} metredir",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Sandblast"
+  ]
+ },
+ {
+  "stats": [
+   "base_skill_effect_duration"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1000",
+     "gem_quality"
+    ],
+    "t": "{0:+d} second to Disk Duration",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#",
+     "gem_quality"
+    ],
+    "t": "{0:+d} seconds to Disk Duration",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "1000"
+    ],
+    "t": "Disk duration is {0} second",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Disk duration is {0} seconds",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Sandblast"
+  ]
+ },
+ {
+  "stats": [
+   "sand_disk_final_area_of_effect_+%_final"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "Diskler temel süreleri boyunca en fazla %{0} daha fazla etki alanı kazanır",
+    "h": []
+   },
+   {
+    "c": [
+     "#|-1"
+    ],
+    "t": "Diskler temel süreleri boyunca en fazla %{0} etki alanı kaybeder",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Sandblast"
+  ]
+ },
+ {
+  "stats": [
+   "sand_disk_hit_frequency_ms"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#",
+     "table_only"
+    ],
+    "t": "Disk [Hit] interval@{0}s",
+    "h": [
+     "milliseconds_to_seconds_2dp",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "1000"
+    ],
+    "t": "Disk [Hit|Hits] once per second",
+    "h": [
+     "milliseconds_to_seconds_2dp",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "Disk [Hit|Hits] every {0} seconds",
+    "h": [
+     "milliseconds_to_seconds_2dp",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Sandblast"
+  ]
+ },
+ {
+  "stats": [
+   "sand_vortex_duration_+%_final_per_newly_created_disk_radius",
+   "sand_vortex_maximum_duration_+%_final_per_newly_created_disk_radius"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#",
+     "#"
+    ],
+    "t": "Disk gains {0}% more duration per 1.0 metre radius of Sand Disks created during effect, up to {1}% more",
+    "h": []
+   },
+   {
+    "c": [
+     "#|1",
+     "#"
+    ],
+    "t": "Disk gains {0}% less duration per 1.0 metre radius of Sand Disks created during effect, up to {1}% less",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Sandblast"
+  ]
+ },
+ {
+  "stats": [
    "create_furious_remnant_when_hitting_bleeding_enemies_once_every_x_ms"
   ],
   "rows": [
@@ -147587,6 +152342,111 @@
  },
  {
   "stats": [
+   "active_skill_base_area_of_effect_radius"
+  ],
+  "rows": [
+   {
+    "c": [
+     "10"
+    ],
+    "t": "Patlama yarıçapı {0} metredir",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Patlama yarıçapı {0} metredir",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Shard of Winter"
+  ]
+ },
+ {
+  "stats": [
+   "base_skill_effect_duration"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1000"
+    ],
+    "t": "Süzülme süresi {0} saniyedir",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Süzülme süresi {0} saniyedir",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Shard of Winter"
+  ]
+ },
+ {
+  "stats": [
+   "winter_fusillade_maximum_number_of_stages"
+  ],
+  "rows": [
+   {
+    "c": [
+     "2|#",
+     "table_only"
+    ],
+    "t": "Birikmiş maksimum [GainsStages|aşama]@{0}",
+    "h": []
+   },
+   {
+    "c": [
+     "2|#"
+    ],
+    "t": "Buz parçacığı en fazla {0} [GainsStages|aşama] biriktirebilir\\n[Projectile|Atış] sayısı değiştiricileri bunun yerine\\nbiriktirilen [GainsStages|aşama] sayısına uygulanır",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Shard of Winter"
+  ]
+ },
+ {
+  "stats": [
+   "winter_fusillade_radius_+_per_stage"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "[GainsStages|Aşama] başına patlama yarıçapına {0:+d}",
+    "h": [
+     "divide_by_ten_1dp",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Shard of Winter"
+  ]
+ },
+ {
+  "stats": [
    "base_secondary_skill_effect_duration"
   ],
   "rows": [
@@ -147992,6 +152852,86 @@
   ],
   "skill": [
    "Shield Wall"
+  ]
+ },
+ {
+  "stats": [
+   "skill_buff_minimum_added_attack_lightning_damage_to_grant",
+   "skill_buff_maximum_added_attack_lightning_damage_to_grant"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#",
+     "#",
+     "table_only"
+    ],
+    "t": "[Attack|Saldırılarla] ek [Lightning|Yıldırım] Hasarı",
+    "h": []
+   },
+   {
+    "c": [
+     "#",
+     "#"
+    ],
+    "t": "Güçlendirme, {0} ila {1} ek [Attack|saldırı] [Lightning|Yıldırım] Hasarı kazandırır",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Shock and Awe"
+  ]
+ },
+ {
+  "stats": [
+   "base_skill_effect_duration"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1",
+     "gem_quality"
+    ],
+    "t": "Güçlendirme süresi {0:+d} saniye",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#",
+     "gem_quality"
+    ],
+    "t": "Güçlendirme süresi {0:+d} saniye",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "1000"
+    ],
+    "t": "[Buff|Güçlendirme] süresi {0} saniyedir",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "[Buff|Güçlendirme] süresi {0} saniyedir",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Shock and Awe"
   ]
  },
  {
@@ -148444,6 +153384,194 @@
  },
  {
   "stats": [
+   "sandstorm_waltz_stage_gain_delay_ms"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1000"
+    ],
+    "t": "Her {0} saniyede bir aşama kazanır",
+    "h": [
+     "milliseconds_to_seconds",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Her {0} saniyede bir aşama kazanır",
+    "h": [
+     "milliseconds_to_seconds",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Siege of Sands"
+  ]
+ },
+ {
+  "stats": [
+   "sandstorm_waltz_attack_speed_+%_final_per_stage"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#",
+     "table_only"
+    ],
+    "t": "Aşama başına aşama kazanma hızı@%{0:+d}",
+    "h": []
+   },
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "Her aşama için %{0} daha hızlı aşama kazan\\nSaldırı hızı değiştiricileri aşama kazanma sıklığına da uygulanır",
+    "h": []
+   },
+   {
+    "c": [
+     "#|-1"
+    ],
+    "t": "Her aşama için %{0} daha yavaş aşama kazan\\nSaldırı hızı değiştiricileri aşama kazanma sıklığına da uygulanır",
+    "h": [
+     "negate",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Siege of Sands"
+  ]
+ },
+ {
+  "stats": [
+   "sandstorm_waltz_max_stages"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#",
+     "table_only"
+    ],
+    "t": "Maksimum aşama@{0}",
+    "h": []
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Maksimum {0} aşama",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Siege of Sands"
+  ]
+ },
+ {
+  "stats": [
+   "active_skill_base_area_of_effect_radius"
+  ],
+  "rows": [
+   {
+    "c": [
+     "10",
+     "gem_quality"
+    ],
+    "t": "Atılma genişliğine {0:+d} metre",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#",
+     "gem_quality"
+    ],
+    "t": "Atılma genişliğine {0:+d} metre",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "10"
+    ],
+    "t": "Atılma genişliği {0} metredir",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Atılma genişliği {0} metredir",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Siege of Sands"
+  ]
+ },
+ {
+  "stats": [
+   "active_skill_consume_wind_blade_with_magnitude_+%_final_on_hit"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#",
+     "table_only"
+    ],
+    "t": "[WindBlades|Rüzgar kılıçları] daha fazla hasar depolanmış gibi aktifleşir@%{0}",
+    "h": []
+   },
+   {
+    "c": [
+     "#|1",
+     "table_only"
+    ],
+    "t": "[WindBlades|Rüzgar kılıçları] daha az hasar depolanmış gibi aktifleşir@%{0}",
+    "h": [
+     "negate",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "[Hit|Vuruşlar], hedeflerdeki [WindBlades|rüzgâr kılıçlarını] %{0} daha fazla hasar depolamış gibi anında aktifleştirir",
+    "h": []
+   },
+   {
+    "c": [
+     "#|-1"
+    ],
+    "t": "[Hit|Vuruşlar], hedeflerdeki [WindBlades|rüzgâr kılıçlarını] %{0} daha az hasar depolamış gibi anında aktifleştirir",
+    "h": [
+     "negate",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Siege of Sands"
+  ]
+ },
+ {
+  "stats": [
    "active_skill_base_area_of_effect_radius"
   ],
   "rows": [
@@ -148853,6 +153981,40 @@
  },
  {
   "stats": [
+   "apply_weakness_for_%_of_max_health_on_hit"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Hedefin maksimum canının %{0} kadarına, veya [HeavyStun|ağır sersemletilmişlerse] %16'sına eşit bir [Weakness|zayıflık] [InflictWeakness|uygular]",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Skewer"
+  ]
+ },
+ {
+  "stats": [
+   "skill_specific_stat_description_mode"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "[Hit|Vuruşta] Zayıflığa Bağışıklık uygular\\nHedef [HeavyStun|ağır sersemletildiğinde] Zayıflığa Bağışıklığı kaldırılır",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Skewer"
+  ]
+ },
+ {
+  "stats": [
    "verisium_comet_number_of_minions_to_create"
   ],
   "rows": [
@@ -148927,6 +154089,94 @@
   ],
   "skill": [
    "Skyfall"
+  ]
+ },
+ {
+  "stats": [
+   "charged_sword_buff_duration_per_stack_ms"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1000"
+    ],
+    "t": "[Buff] duration is {0} second per [Charges|Frenzy Charge] consumed",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "[Buff] duration is {0} seconds per [Charges|Frenzy Charge] consumed",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Slicing Winds"
+  ]
+ },
+ {
+  "stats": [
+   "skill_charged_sword_buff_minimum_physical_damage",
+   "skill_charged_sword_buff_maximum_physical_damage"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#",
+     "#",
+     "table_only"
+    ],
+    "t": "[Physical] damage added @{0}–{1}",
+    "h": []
+   },
+   {
+    "c": [
+     "#",
+     "#"
+    ],
+    "t": "[Buff] grants {0} to {1} Added [Sword] [Attack|Attack] [Physical] damage per [Charges|Frenzy Charge] Consumed, up to your maximum [Charges|Frenzy Charges]",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Slicing Winds"
+  ]
+ },
+ {
+  "stats": [
+   "active_skill_base_area_of_effect_radius"
+  ],
+  "rows": [
+   {
+    "c": [
+     "10"
+    ],
+    "t": "Dalga uzunluğu {0} metredir",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Dalga uzunluğu {0} metredir",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Slicing Winds"
   ]
  },
  {
@@ -150065,6 +155315,115 @@
   ],
   "skill": [
    "Spiral Volley"
+  ]
+ },
+ {
+  "stats": [
+   "base_number_of_spirits_of_solerai_allowed"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#",
+     "gem_quality"
+    ],
+    "t": "{0:+d} to Spirit [Limit]",
+    "h": []
+   },
+   {
+    "c": [
+     "1"
+    ],
+    "t": "[Limit] {0} Spirit",
+    "h": []
+   },
+   {
+    "c": [
+     "2|#"
+    ],
+    "t": "[Limit] {0} Spirits",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Spirits of Solerai"
+  ]
+ },
+ {
+  "stats": [
+   "base_skill_effect_duration"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1000"
+    ],
+    "t": "Spirit duration is {0} second",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Spirit duration is {0} seconds",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Spirits of Solerai"
+  ]
+ },
+ {
+  "stats": [
+   "skill_raging_spirits_max_per_action"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1"
+    ],
+    "t": "[Fire] Area [Spell|Spells] summon a Spirit on use\\n[Fire] [Projectile] [Spell|Spells] summon a Spirit on first target [Hit]",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Spirits of Solerai"
+  ]
+ },
+ {
+  "stats": [
+   "active_skill_base_area_of_effect_radius"
+  ],
+  "rows": [
+   {
+    "c": [
+     "10"
+    ],
+    "t": "Koni uzunluğu {0} metredir",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Koni uzunluğu {0} metredir",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Spirits of Solerai"
   ]
  },
  {
@@ -154335,6 +159694,40 @@
  },
  {
   "stats": [
+   "base_skill_aura_buff_cooldown_recovery_speed_+%_to_apply"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "[Aura] grants {0}% increased [CooldownRecovery|Cooldown Recovery Rate]",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Transience"
+  ]
+ },
+ {
+  "stats": [
+   "base_skill_aura_buff_skill_speed_+%_to_apply"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "[Aura] grants {0}% increased [SkillSpeed|Skill Speed]",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Transience"
+  ]
+ },
+ {
+  "stats": [
    "skill_specific_stat_description_mode"
   ],
   "rows": [
@@ -154429,6 +159822,8 @@
    }
   ],
   "skill": [
+   "Rain of Steel",
+   "Blade Plunge",
    "Earthrend"
   ]
  },
@@ -154459,6 +159854,8 @@
    }
   ],
   "skill": [
+   "Rain of Steel",
+   "Blade Plunge",
    "Earthrend"
   ]
  },
@@ -154483,6 +159880,8 @@
    }
   ],
   "skill": [
+   "Rain of Steel",
+   "Blade Plunge",
    "Earthrend"
   ]
  },
@@ -154513,6 +159912,8 @@
    }
   ],
   "skill": [
+   "Rain of Steel",
+   "Blade Plunge",
    "Earthrend"
   ]
  },
@@ -154554,6 +159955,8 @@
    }
   ],
   "skill": [
+   "Rain of Steel",
+   "Blade Plunge",
    "Earthrend"
   ]
  },
@@ -154585,6 +159988,8 @@
    }
   ],
   "skill": [
+   "Rain of Steel",
+   "Blade Plunge",
    "Earthrend"
   ]
  },
@@ -154617,6 +160022,8 @@
    }
   ],
   "skill": [
+   "Rain of Steel",
+   "Blade Plunge",
    "Earthrend"
   ]
  },
@@ -155884,6 +161291,126 @@
   ],
   "skill": [
    "Vine Arrow"
+  ]
+ },
+ {
+  "stats": [
+   "active_skill_base_area_of_effect_radius"
+  ],
+  "rows": [
+   {
+    "c": [
+     "10"
+    ],
+    "t": "Bite radius is {0} metre",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Bite radius is {0} metres",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Viper's Bite"
+  ]
+ },
+ {
+  "stats": [
+   "viper_bite_%_chance_to_summon_additional_snake"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|99",
+     "table_only"
+    ],
+    "t": "Additional serpent chance@{0}%",
+    "h": []
+   },
+   {
+    "c": [
+     "100|#",
+     "table_only"
+    ],
+    "t": "Additional serpent chance@{100%",
+    "h": []
+   },
+   {
+    "c": [
+     "1|99"
+    ],
+    "t": "{0}% chance to create an additional serpent to attack a different target at least 2 metres away",
+    "h": []
+   },
+   {
+    "c": [
+     "100|#"
+    ],
+    "t": "Creates an additional serpent to attack a different target at least 2 metres away",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Viper's Bite"
+  ]
+ },
+ {
+  "stats": [
+   "viper_bite_expected_ailment_threshold_%_poison_damage_to_create_serpent"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#",
+     "table_only"
+    ],
+    "t": "Predicted [Poison] damage to lure serpent@{0}% [AilmentThreshold|Ailment Threshold]",
+    "h": []
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Inflicting [NecroticPoison|Necrotic Poison] with total predicted damage of at least {0}% of target's [AilmentThreshold|Ailment Threshold] lures a serpent",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Viper's Bite"
+  ]
+ },
+ {
+  "stats": [
+   "viper_bite_serpent_area_on_kill_+%_final_magnitude"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#",
+     "table_only"
+    ],
+    "t": "More area of effect per kill (max)@{0}% (50%)",
+    "h": []
+   },
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "Serpent gains {0}% more area of effect for each\\nenemy it has killed in this area, up to 50%",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Viper's Bite"
   ]
  },
  {
@@ -158187,6 +163714,199 @@
     "c": [
      "10"
     ],
+    "t": "Savaş narası yarıçapı {0} metredir",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Savaş narası yarıçapı {0} metredir",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Whispers of the Damned"
+  ]
+ },
+ {
+  "stats": [
+   "base_skill_effect_duration"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#",
+     "gem_quality"
+    ],
+    "t": "{0:+d} seconds to link duration",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Links enemies' fates for {0} second duration",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Whispers of the Damned"
+  ]
+ },
+ {
+  "stats": [
+   "dark_whispers_cry_share_%_damage"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#",
+     "table_only"
+    ],
+    "t": "Life loss from linked [Chaos] damage@{0}%",
+    "h": []
+   },
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "[Chaos] damage taken by a linked target causes other linked targets to lose Life equal to {0}% of damage taken",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Whispers of the Damned"
+  ]
+ },
+ {
+  "stats": [
+   "dark_whispers_cry_damage_shared_per_affected_target_+%_final",
+   "dark_whispers_cry_damage_shared_per_affected_target_+%_final_min"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#|-1",
+     "#|-1",
+     "table_only"
+    ],
+    "t": "Less life loss per target (max)@{0}% ({1}%)",
+    "h": [
+     "negate",
+     "1",
+     "negate",
+     "2"
+    ]
+   },
+   {
+    "c": [
+     "#|-1",
+     "#|-1"
+    ],
+    "t": "{0}% less life loss per linked target, up to {1}%",
+    "h": [
+     "negate",
+     "1",
+     "negate",
+     "2"
+    ]
+   }
+  ],
+  "skill": [
+   "Whispers of the Damned"
+  ]
+ },
+ {
+  "stats": [
+   "warcry_empowers_per_X_monster_power",
+   "warcry_empowers_per_X_monster_power_mp_cap"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#",
+     "#",
+     "table_only"
+    ],
+    "t": "[Empowered|Kuvvetlendirilmiş] [Attack|saldırı] başına gereken düşman [Power|gücü] (maks)@{0} ({1})",
+    "h": []
+   },
+   {
+    "c": [
+     "1",
+     "#"
+    ],
+    "t": "Menzildeki düşman [Power|gücü] başına bir [Attack|saldırıyı],\\nen fazla {1} [Power|güç] sayarak [Empowered|kuvvetlendirir]",
+    "h": []
+   },
+   {
+    "c": [
+     "#",
+     "#"
+    ],
+    "t": "Menzildeki her {0} düşman [Power|gücü] başına bir [Attack|saldırıyı],\\nen fazla {1} [Power|güç] sayarak [Empowered|kuvvetlendirir]",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Whispers of the Damned"
+  ]
+ },
+ {
+  "stats": [
+   "dark_whispers_cry_gain_all_damage_%_as_chaos"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#",
+     "gem_quality"
+    ],
+    "t": "[Empowered] [Attack|Attacks] [Gain] {0:+d}% of damage as extra [Chaos] damage",
+    "h": []
+   },
+   {
+    "c": [
+     "#",
+     "table_only"
+    ],
+    "t": "[Empowered] [Attack] extra damage [Gain|Gained] as [Chaos]@{0}%",
+    "h": []
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "[Empowered] [Attack|Attacks] [Gain] {0}% of damage as extra [Chaos] damage",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Whispers of the Damned"
+  ]
+ },
+ {
+  "stats": [
+   "active_skill_base_area_of_effect_radius"
+  ],
+  "rows": [
+   {
+    "c": [
+     "10"
+    ],
     "t": "Koni uzunluğu {0} metredir",
     "h": [
      "divide_by_ten_1dp_if_required",
@@ -159058,6 +164778,176 @@
   ],
   "skill": [
    "Pounce"
+  ]
+ },
+ {
+  "stats": [
+   "active_skill_base_area_of_effect_radius"
+  ],
+  "rows": [
+   {
+    "c": [
+     "10"
+    ],
+    "t": "Impact length is {0} metre",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Impact length is {0} metres",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Worldcutter"
+  ]
+ },
+ {
+  "stats": [
+   "sword_slam_maximum_number_of_stages"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1",
+     "gem_quality"
+    ],
+    "t": "{0} maximum Stage",
+    "h": []
+   },
+   {
+    "c": [
+     "#",
+     "gem_quality"
+    ],
+    "t": "{0} maximum Stages",
+    "h": []
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Maximum {0} Stages\\nChannelling ends 1 second after reaching maximum Stages",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Worldcutter"
+  ]
+ },
+ {
+  "stats": [
+   "world_cutter_damage_+%_final_per_additional_stage"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "{0}% more Damage per additional Stage",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Worldcutter"
+  ]
+ },
+ {
+  "stats": [
+   "base_skill_effect_duration"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1000"
+    ],
+    "t": "[BloodGround|Blood Ground] duration is {0} second",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "[BloodGround|Blood Ground] duration is {0} seconds",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Worldcutter"
+  ]
+ },
+ {
+  "stats": [
+   "base_skill_effect_duration"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1000"
+    ],
+    "t": "Sandstorm duration is {0} second",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Sandstorm duration is {0} seconds",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Worldcutter"
+  ]
+ },
+ {
+  "stats": [
+   "world_cutter_sand_hit_frequency_ms"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1000"
+    ],
+    "t": "Sandstorm hits every {0} second",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Sandstorm hits every {0} seconds",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Worldcutter"
   ]
  },
  {

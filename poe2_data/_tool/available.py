@@ -401,6 +401,7 @@ for g in gems:
 assert next(g for g in gems if g['name'] == 'Summon Squire').get('nodes'), 'Summon Squire lost its granting passive'
 save('gems.json', gems)
 save('passive_tree.json', {'class_roots': roots, 'socketed': socketed, 'socket_art': socket_art, 'attribute_options': attr_opts, 'attribute_icons': attr_icons, 'groups': centres, 'orbit_radii': radii, 'nodes': {str(k): v for k, v in nodes.items()},
+                           'jewel_slots': [passives[r['Slot']]['PassiveSkillGraphId'] for r in load('PassiveJewelSlots')],   # the game's order of the tree's jewel sockets: a character's jewel x sits in the x-th
                            'timeless': {'versions': alt_versions, 'keystones': conquerors, 'overrides': alt_over, 'notables': alt_notables},
                            # Flesh Crucible's keystone (local_vivisection_random_keystone_index, from 1): PassiveKeystoneList's rows
                            'keystone_list': [str(passives[k['Passive']]['PassiveSkillGraphId']) for k in load('PassiveKeystoneList')]})

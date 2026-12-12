@@ -24565,6 +24565,208 @@
    }
   },
   {
+   "name": "Molten Shortsword",
+   "name_es": "Espada corta fundida",
+   "name_pt": "Espada Curta de Magma",
+   "name_fr": "Molten Shortsword",
+   "name_de": "Geschmolzenes Kurzschwert",
+   "name_ru": "Оплавленный короткий меч",
+   "name_ja": "モルテンショートソード",
+   "name_ko": "녹아내린 절단도",
+   "name_th": "Molten Shortsword",
+   "name_zh": "熔火短劍",
+   "name_tr": "<if:possessive>{Erimiş Kısa Kılıcı}<else>{Erimiş Kısa Kılıç}",
+   "class": "One Hand Swords",
+   "slots": [
+    "weapon",
+    "offhand"
+   ],
+   "level": 79,
+   "domain": 1,
+   "tags": [
+    "default",
+    "one_hand_weapon",
+    "onehand",
+    "sword",
+    "weapon"
+   ],
+   "implicits": [
+    "SwordImplicitDisplayOffHandParry1",
+    "SwordImplicitFireDamageAndIgniteSpeed2"
+   ],
+   "armour": null,
+   "img": "Art/2DItems/Weapons/OneHandWeapons/OneHandSwords/Basetypes/1HSword05.dds",
+   "size": [
+    2,
+    3
+   ],
+   "flask": null,
+   "weapon": {
+    "crit": 5.0,
+    "attack_time_ms": 690,
+    "min": 62,
+    "max": 114,
+    "range": 13
+   },
+   "spirit": null,
+   "req": {
+    "str": 82,
+    "dex": 102
+   },
+   "attacks": [
+    "Sword Slash"
+   ]
+  },
+  {
+   "name": "Balanced Longsword",
+   "name_es": "Espada larga equilibrada",
+   "name_pt": "Espada Longa Equilibrada",
+   "name_fr": "Balanced Longsword",
+   "name_de": "Ausgewogenes Langschwert",
+   "name_ru": "Сбалансированный длинный меч",
+   "name_ja": "バランスロングソード",
+   "name_ko": "균형 잡힌 장검",
+   "name_th": "Balanced Longsword",
+   "name_zh": "平衡長劍",
+   "name_tr": "<if:possessive>{Dengeli Uzun Kılıcı}<else>{Dengeli Uzun Kılıç}",
+   "class": "Two Hand Swords",
+   "slots": [
+    "weapon"
+   ],
+   "level": 79,
+   "domain": 1,
+   "tags": [
+    "default",
+    "sword",
+    "two_hand_weapon",
+    "twohand",
+    "weapon"
+   ],
+   "implicits": [
+    "SwordImplicitGrantsTwoHandParry1"
+   ],
+   "armour": null,
+   "img": "Art/2DItems/Weapons/TwoHandWeapons/TwoHandSwords/Basetypes/2HSword07.dds",
+   "size": [
+    2,
+    4
+   ],
+   "flask": null,
+   "weapon": {
+    "crit": 5.0,
+    "attack_time_ms": 833,
+    "min": 92,
+    "max": 124,
+    "range": 16
+   },
+   "spirit": null,
+   "req": {
+    "str": 104,
+    "dex": 74
+   }
+  },
+  {
+   "name": "Crescent Dagger",
+   "name_es": "Daga curva",
+   "name_pt": "Adaga Crescente",
+   "name_fr": "Crescent Dagger",
+   "name_de": "Halbmonddolch",
+   "name_ru": "Серповидный кинжал",
+   "name_ja": "三日月の短剣",
+   "name_ko": "초승달 단검",
+   "name_th": "Crescent Dagger",
+   "name_zh": "新月匕首",
+   "name_tr": "Hilal Hançer",
+   "class": "Daggers",
+   "slots": [
+    "weapon",
+    "offhand"
+   ],
+   "level": 79,
+   "domain": 1,
+   "tags": [
+    "dagger",
+    "default",
+    "maraketh_basetype",
+    "one_hand_weapon",
+    "onehand",
+    "weapon"
+   ],
+   "implicits": [
+    "DaggerImplicitLunarisBoosted1"
+   ],
+   "armour": null,
+   "img": "Art/2DItems/Weapons/OneHandWeapons/Daggers/Basetypes/Dagger05.dds",
+   "size": [
+    1,
+    3
+   ],
+   "flask": null,
+   "weapon": {
+    "crit": 15.0,
+    "attack_time_ms": 556,
+    "min": 22,
+    "max": 50,
+    "range": 14
+   },
+   "spirit": null,
+   "req": {
+    "dex": 102,
+    "int": 82
+   }
+  },
+  {
+   "name": "Mechanised Trap",
+   "name_es": "Trampa mecanizada",
+   "name_pt": "Armadilha Mecanizada",
+   "name_fr": "Mechanised Trap",
+   "name_de": "Mechanische Falle",
+   "name_ru": "Механизированная ловушка",
+   "name_ja": "メカナイズドトラップ",
+   "name_ko": "기계식 덫",
+   "name_th": "Mechanised Trap",
+   "name_zh": "機械陷阱",
+   "name_tr": "Mekanize Tuzak",
+   "class": "Traps",
+   "slots": [
+    "weapon"
+   ],
+   "level": 79,
+   "domain": 1,
+   "tags": [
+    "default",
+    "oriath_basetype",
+    "ranged",
+    "trap",
+    "two_hand_weapon",
+    "twohand",
+    "weapon"
+   ],
+   "implicits": [
+    "TrapImplicitDisplayShrapnelTrap1",
+    "TrapImplicitAdditionalCooldown1"
+   ],
+   "armour": null,
+   "img": "Art/2DItems/Weapons/TwoHandWeapons/Traps/Trap12.dds",
+   "size": [
+    2,
+    2
+   ],
+   "flask": null,
+   "weapon": {
+    "crit": 10.0,
+    "attack_time_ms": 571,
+    "min": 41,
+    "max": 75,
+    "range": 120
+   },
+   "spirit": null,
+   "req": {
+    "dex": 93,
+    "int": 93
+   }
+  },
+  {
    "name": "Fortified Hammer",
    "name_es": "Martillo fortificado",
    "name_pt": "Martelo Fortificado",
@@ -24806,6 +25008,58 @@
    }
   },
   {
+   "name": "Extravagant Crossbow",
+   "name_es": "Ballesta extravagante",
+   "name_pt": "Besta Extravagante",
+   "name_fr": "Extravagant Crossbow",
+   "name_de": "Extravagante Armbrust",
+   "name_ru": "Экстравагантный самострел",
+   "name_ja": "豪華なクロスボウ",
+   "name_ko": "사치스러운 석궁",
+   "name_th": "Extravagant Crossbow",
+   "name_zh": "奢華十字弓",
+   "name_tr": "Extravagant Crossbow",
+   "class": "Crossbows",
+   "slots": [
+    "weapon"
+   ],
+   "level": 79,
+   "domain": 1,
+   "tags": [
+    "crossbow",
+    "default",
+    "ranged",
+    "thebeast_basetype",
+    "two_hand_weapon",
+    "twohand",
+    "weapon"
+   ],
+   "implicits": [
+    "CrossbowImplicitMergingDoubleProjectiles1"
+   ],
+   "armour": null,
+   "img": "Art/2DItems/Weapons/TwoHandWeapons/Crossbows/2HCrossbow13.dds",
+   "size": [
+    2,
+    4
+   ],
+   "flask": null,
+   "weapon": {
+    "crit": 5.0,
+    "attack_time_ms": 714,
+    "min": 37,
+    "max": 111,
+    "range": 120,
+    "reload_ms": 950
+   },
+   "spirit": null,
+   "req": {
+    "str": 79,
+    "dex": 89,
+    "int": 41
+   }
+  },
+  {
    "name": "Grand Spear",
    "name_es": "Lanza grandiosa",
    "name_pt": "Lança Imponente",
@@ -24910,6 +25164,108 @@
    }
   },
   {
+   "name": "Imperial Sword",
+   "name_es": "Espada imperial",
+   "name_pt": "Espada Imperial",
+   "name_fr": "Imperial Sword",
+   "name_de": "Kaiserliches Schwert",
+   "name_ru": "Имперский меч",
+   "name_ja": "インペリアルソード",
+   "name_ko": "제국 검",
+   "name_th": "Imperial Sword",
+   "name_zh": "帝國之劍",
+   "name_tr": "İmparator Kılıcı",
+   "class": "One Hand Swords",
+   "slots": [
+    "weapon",
+    "offhand"
+   ],
+   "level": 78,
+   "domain": 1,
+   "tags": [
+    "default",
+    "one_hand_weapon",
+    "onehand",
+    "sword",
+    "weapon"
+   ],
+   "implicits": [
+    "SwordImplicitDisplayOffHandParry1",
+    "SwordImplictRallyAura2"
+   ],
+   "armour": null,
+   "img": "Art/2DItems/Weapons/OneHandWeapons/OneHandSwords/Basetypes/1HSword12.dds",
+   "size": [
+    2,
+    3
+   ],
+   "flask": null,
+   "weapon": {
+    "crit": 5.0,
+    "attack_time_ms": 690,
+    "min": 55,
+    "max": 74,
+    "range": 13
+   },
+   "spirit": null,
+   "req": {
+    "str": 80,
+    "dex": 100
+   },
+   "attacks": [
+    "Sword Slash"
+   ]
+  },
+  {
+   "name": "Tyrant Blade",
+   "name_es": "Hoja de tirano",
+   "name_pt": "Lâmina Tirana",
+   "name_fr": "Tyrant Blade",
+   "name_de": "Tyrannenklinge",
+   "name_ru": "Клинок тирана",
+   "name_ja": "暴君の刃",
+   "name_ko": "폭군 칼날",
+   "name_th": "Tyrant Blade",
+   "name_zh": "暴君重劍",
+   "name_tr": "Tyrant Blade",
+   "class": "Two Hand Swords",
+   "slots": [
+    "weapon"
+   ],
+   "level": 78,
+   "domain": 1,
+   "tags": [
+    "default",
+    "sword",
+    "thebeast_basetype",
+    "two_hand_weapon",
+    "twohand",
+    "weapon"
+   ],
+   "implicits": [
+    "SwordImplicitIntimidateOnKill1"
+   ],
+   "armour": null,
+   "img": "Art/2DItems/Weapons/TwoHandWeapons/TwoHandSwords/Basetypes/2HSword15.dds",
+   "size": [
+    2,
+    4
+   ],
+   "flask": null,
+   "weapon": {
+    "crit": 5.0,
+    "attack_time_ms": 833,
+    "min": 66,
+    "max": 138,
+    "range": 16
+   },
+   "spirit": null,
+   "req": {
+    "str": 102,
+    "dex": 73
+   }
+  },
+  {
    "name": "Ritual Dagger",
    "name_es": "Daga de ritual",
    "name_pt": "Adaga Ritualística",
@@ -24958,6 +25314,60 @@
     "dex": 100,
     "int": 80
    }
+  },
+  {
+   "name": "Voltaic Trap",
+   "name_es": "Trampa voltaica",
+   "name_pt": "Armadilha Voltaica",
+   "name_fr": "Voltaic Trap",
+   "name_de": "Voltaische Falle",
+   "name_ru": "Электрическая ловушка",
+   "name_ja": "ヴォルタイックトラップ",
+   "name_ko": "전도성 덫",
+   "name_th": "Voltaic Trap",
+   "name_zh": "電流陷阱",
+   "name_tr": "Voltik Tuzak",
+   "class": "Traps",
+   "slots": [
+    "weapon"
+   ],
+   "level": 78,
+   "domain": 1,
+   "tags": [
+    "default",
+    "ranged",
+    "trap",
+    "two_hand_weapon",
+    "twohand",
+    "vaal_basetype",
+    "weapon"
+   ],
+   "implicits": [
+    "TrapImplicitDisplayShrapnelTrap1",
+    "TrapImplicitLightningDamage1"
+   ],
+   "armour": null,
+   "img": "Art/2DItems/Weapons/TwoHandWeapons/Traps/Trap08.dds",
+   "size": [
+    2,
+    2
+   ],
+   "flask": null,
+   "weapon": {
+    "crit": 10.0,
+    "attack_time_ms": 571,
+    "min": 34,
+    "max": 102,
+    "range": 120
+   },
+   "spirit": null,
+   "req": {
+    "dex": 91,
+    "int": 91
+   },
+   "grants": [
+    "Conduit"
+   ]
   },
   {
    "name": "Masterwork Trap",
@@ -25703,6 +26113,107 @@
    }
   },
   {
+   "name": "Messer",
+   "name_es": "Messer",
+   "name_pt": "Messer",
+   "name_fr": "Messer",
+   "name_de": "Messer",
+   "name_ru": "Мессер",
+   "name_ja": "メッサー",
+   "name_ko": "메서",
+   "name_th": "Messer",
+   "name_zh": "梅瑟劍",
+   "name_tr": "<if:possessive>{Messer'ı}<else>{Messer}",
+   "class": "One Hand Swords",
+   "slots": [
+    "weapon",
+    "offhand"
+   ],
+   "level": 77,
+   "domain": 1,
+   "tags": [
+    "default",
+    "one_hand_weapon",
+    "onehand",
+    "sword",
+    "weapon"
+   ],
+   "implicits": [
+    "SwordImplicitDisplayOffHandParry1",
+    "SwordImplicitReadiedMovementSpeedPenalty1"
+   ],
+   "armour": null,
+   "img": "Art/2DItems/Weapons/OneHandWeapons/OneHandSwords/Basetypes/1HSword09.dds",
+   "size": [
+    2,
+    3
+   ],
+   "flask": null,
+   "weapon": {
+    "crit": 5.0,
+    "attack_time_ms": 667,
+    "min": 52,
+    "max": 78,
+    "range": 13
+   },
+   "spirit": null,
+   "req": {
+    "str": 78,
+    "dex": 98
+   },
+   "attacks": [
+    "Sword Slash"
+   ]
+  },
+  {
+   "name": "Khanda",
+   "name_es": "Khanda",
+   "name_pt": "Khanda",
+   "name_fr": "Khanda",
+   "name_de": "Khanda",
+   "name_ru": "Кханда",
+   "name_ja": "カンダ",
+   "name_ko": "칸다",
+   "name_th": "Khanda",
+   "name_zh": "坎達劍",
+   "name_tr": "<if:possessive>{Khanda'sı}<else>{Khanda}",
+   "class": "Two Hand Swords",
+   "slots": [
+    "weapon"
+   ],
+   "level": 77,
+   "domain": 1,
+   "tags": [
+    "default",
+    "sword",
+    "two_hand_weapon",
+    "twohand",
+    "weapon"
+   ],
+   "implicits": [
+    "SwordImplicitLocalArmourBreakOnHit2"
+   ],
+   "armour": null,
+   "img": "Art/2DItems/Weapons/TwoHandWeapons/TwoHandSwords/Basetypes/2HSword05.dds",
+   "size": [
+    2,
+    4
+   ],
+   "flask": null,
+   "weapon": {
+    "crit": 5.0,
+    "attack_time_ms": 833,
+    "min": 72,
+    "max": 133,
+    "range": 16
+   },
+   "spirit": null,
+   "req": {
+    "str": 100,
+    "dex": 71
+   }
+  },
+  {
    "name": "Ornate Knife",
    "name_es": "Cuchillo ornamentado",
    "name_pt": "Faca Ornada",
@@ -25750,6 +26261,107 @@
    "req": {
     "dex": 98,
     "int": 78
+   }
+  },
+  {
+   "name": "Storm Dagger",
+   "name_es": "Daga de tormenta",
+   "name_pt": "Adaga da Tempestade",
+   "name_fr": "Storm Dagger",
+   "name_de": "Sturmdolch",
+   "name_ru": "Кинжал бури",
+   "name_ja": "ストームダガー",
+   "name_ko": "폭풍 단검",
+   "name_th": "Storm Dagger",
+   "name_zh": "風暴匕首",
+   "name_tr": "Fırtına Hançeri",
+   "class": "Daggers",
+   "slots": [
+    "weapon",
+    "offhand"
+   ],
+   "level": 77,
+   "domain": 1,
+   "tags": [
+    "dagger",
+    "default",
+    "one_hand_weapon",
+    "onehand",
+    "oriath_basetype",
+    "weapon"
+   ],
+   "implicits": [
+    "DaggerImplicitLightningDamageAndElectricImpales1"
+   ],
+   "armour": null,
+   "img": "Art/2DItems/Weapons/OneHandWeapons/Daggers/Basetypes/Dagger12.dds",
+   "size": [
+    1,
+    3
+   ],
+   "flask": null,
+   "weapon": {
+    "crit": 15.0,
+    "attack_time_ms": 588,
+    "min": 15,
+    "max": 86,
+    "range": 14
+   },
+   "spirit": null,
+   "req": {
+    "dex": 98,
+    "int": 78
+   }
+  },
+  {
+   "name": "Heavy Trap",
+   "name_es": "Trampa pesada",
+   "name_pt": "Armadilha Pesada",
+   "name_fr": "Heavy Trap",
+   "name_de": "Schwere Falle",
+   "name_ru": "Тяжёлая ловушка",
+   "name_ja": "ヘビートラップ",
+   "name_ko": "묵직한 덫",
+   "name_th": "Heavy Trap",
+   "name_zh": "重型陷阱",
+   "name_tr": "Ağır Tuzak",
+   "class": "Traps",
+   "slots": [
+    "weapon"
+   ],
+   "level": 77,
+   "domain": 1,
+   "tags": [
+    "default",
+    "karui_basetype",
+    "ranged",
+    "trap",
+    "two_hand_weapon",
+    "twohand",
+    "weapon"
+   ],
+   "implicits": [
+    "TrapImplicitDisplayShrapnelTrap1",
+    "TrapImplicitRearmAfterTime1"
+   ],
+   "armour": null,
+   "img": "Art/2DItems/Weapons/TwoHandWeapons/Traps/Trap10.dds",
+   "size": [
+    2,
+    2
+   ],
+   "flask": null,
+   "weapon": {
+    "crit": 10.0,
+    "attack_time_ms": 667,
+    "min": 59,
+    "max": 88,
+    "range": 120
+   },
+   "spirit": null,
+   "req": {
+    "dex": 89,
+    "int": 89
    }
   },
   {
@@ -26131,6 +26743,57 @@
    }
   },
   {
+   "name": "Infernal Crossbow",
+   "name_es": "Ballesta infernal",
+   "name_pt": "Besta Infernal",
+   "name_fr": "Infernal Crossbow",
+   "name_de": "Höllische Armbrust",
+   "name_ru": "Адский самострел",
+   "name_ja": "業火のクロスボウ",
+   "name_ko": "지옥불 석궁",
+   "name_th": "Infernal Crossbow",
+   "name_zh": "煉獄十字弓",
+   "name_tr": "Cehennem Arbaleti",
+   "class": "Crossbows",
+   "slots": [
+    "weapon"
+   ],
+   "level": 77,
+   "domain": 1,
+   "tags": [
+    "crossbow",
+    "default",
+    "karui_basetype",
+    "ranged",
+    "two_hand_weapon",
+    "twohand",
+    "weapon"
+   ],
+   "implicits": [
+    "CrossbowImplicitFireDamageAndIgniteDuration1"
+   ],
+   "armour": null,
+   "img": "Art/2DItems/Weapons/TwoHandWeapons/Crossbows/2HCrossbow09.dds",
+   "size": [
+    2,
+    4
+   ],
+   "flask": null,
+   "weapon": {
+    "crit": 5.0,
+    "attack_time_ms": 667,
+    "min": 29,
+    "max": 164,
+    "range": 120,
+    "reload_ms": 850
+   },
+   "spirit": null,
+   "req": {
+    "str": 89,
+    "dex": 89
+   }
+  },
+  {
    "name": "Stalking Spear",
    "name_es": "Lanza de acecho",
    "name_pt": "Lança de Perseguição",
@@ -26339,6 +27002,59 @@
    }
   },
   {
+   "name": "Vampiric Sword",
+   "name_es": "Espada vampírica",
+   "name_pt": "Espada Vampírica",
+   "name_fr": "Vampiric Sword",
+   "name_de": "Vampirschwert",
+   "name_ru": "Меч-кровопийца",
+   "name_ja": "吸血の剣",
+   "name_ko": "흡혈 검",
+   "name_th": "Vampiric Sword",
+   "name_zh": "血族長劍",
+   "name_tr": "Vampiric Sword",
+   "class": "One Hand Swords",
+   "slots": [
+    "weapon",
+    "offhand"
+   ],
+   "level": 76,
+   "domain": 1,
+   "tags": [
+    "default",
+    "one_hand_weapon",
+    "onehand",
+    "sword",
+    "weapon"
+   ],
+   "implicits": [
+    "SwordImplicitDisplayOffHandParry1",
+    "SwordImplicitVampiricBoost1"
+   ],
+   "armour": null,
+   "img": "Art/2DItems/Weapons/OneHandWeapons/OneHandSwords/Basetypes/1HSword14.dds",
+   "size": [
+    2,
+    3
+   ],
+   "flask": null,
+   "weapon": {
+    "crit": 5.0,
+    "attack_time_ms": 690,
+    "min": 43,
+    "max": 64,
+    "range": 13
+   },
+   "spirit": null,
+   "req": {
+    "str": 84,
+    "dex": 96
+   },
+   "attacks": [
+    "Sword Slash"
+   ]
+  },
+  {
    "name": "Ancestral Sword",
    "name_es": "Espada ancestral",
    "name_pt": "Espada Ancestral",
@@ -26385,6 +27101,56 @@
    "req": {
     "str": 98,
     "dex": 70
+   }
+  },
+  {
+   "name": "Spectral Kris",
+   "name_es": "Kris espectral",
+   "name_pt": "Kris Espectral",
+   "name_fr": "Spectral Kris",
+   "name_de": "Geister-Kris",
+   "name_ru": "Призрачный крис",
+   "name_ja": "幽霊のクリス",
+   "name_ko": "영체 크리스",
+   "name_th": "Spectral Kris",
+   "name_zh": "靈體曲刃",
+   "name_tr": "Spektral Kris",
+   "class": "Daggers",
+   "slots": [
+    "weapon",
+    "offhand"
+   ],
+   "level": 76,
+   "domain": 1,
+   "tags": [
+    "dagger",
+    "default",
+    "karui_basetype",
+    "one_hand_weapon",
+    "onehand",
+    "weapon"
+   ],
+   "implicits": [
+    "DaggerImplicitMaximumDarkness1"
+   ],
+   "armour": null,
+   "img": "Art/2DItems/Weapons/OneHandWeapons/Daggers/Basetypes/Dagger10.dds",
+   "size": [
+    1,
+    3
+   ],
+   "flask": null,
+   "weapon": {
+    "crit": 15.0,
+    "attack_time_ms": 571,
+    "min": 18,
+    "max": 55,
+    "range": 14
+   },
+   "spirit": null,
+   "req": {
+    "dex": 96,
+    "int": 76
    }
   },
   {
@@ -26439,6 +27205,312 @@
    }
   },
   {
+   "name": "Pious Quarterstaff",
+   "name_es": "Bastón piadoso",
+   "name_pt": "Bastão Piedoso",
+   "name_fr": "Pious Quarterstaff",
+   "name_de": "Frommer Kampfstab",
+   "name_ru": "Боевой посох праведника",
+   "name_ja": "敬虔なクォータースタッフ",
+   "name_ko": "경건한 육척봉",
+   "name_th": "Pious Quarterstaff",
+   "name_zh": "虔誠細杖",
+   "name_tr": "Pious Quarterstaff",
+   "class": "Quarterstaves",
+   "slots": [
+    "weapon"
+   ],
+   "level": 76,
+   "domain": 1,
+   "tags": [
+    "default",
+    "oriath_basetype",
+    "two_hand_weapon",
+    "twohand",
+    "warstaff",
+    "weapon"
+   ],
+   "implicits": [
+    "QuarterstaffImplicitIncreasedGlobalSpirit1"
+   ],
+   "armour": null,
+   "img": "Art/2DItems/Weapons/TwoHandWeapons/WarStaves/Warstaff11.dds",
+   "size": [
+    2,
+    4
+   ],
+   "flask": null,
+   "weapon": {
+    "crit": 10.0,
+    "attack_time_ms": 769,
+    "min": 59,
+    "max": 98,
+    "range": 14
+   },
+   "spirit": null,
+   "req": {
+    "dex": 112,
+    "int": 68
+   }
+  },
+  {
+   "name": "Chieftain Bow",
+   "name_es": "Arco de jefe de guerra",
+   "name_pt": "Arco do Caudilho",
+   "name_fr": "Chieftain Bow",
+   "name_de": "Stammesführerbogen",
+   "name_ru": "Лук вождя",
+   "name_ja": "族長の弓",
+   "name_ko": "부족장 활",
+   "name_th": "Chieftain Bow",
+   "name_zh": "酋長長弓",
+   "name_tr": "Chieftain Bow",
+   "class": "Bows",
+   "slots": [
+    "weapon"
+   ],
+   "level": 76,
+   "domain": 1,
+   "tags": [
+    "bow",
+    "default",
+    "karui_basetype",
+    "ranged",
+    "two_hand_weapon",
+    "twohand",
+    "weapon"
+   ],
+   "implicits": [
+    "BowImplicitMaximumPoisonStacks1"
+   ],
+   "armour": null,
+   "img": "Art/2DItems/Weapons/TwoHandWeapons/Bows/Basetypes/Bow10.dds",
+   "size": [
+    2,
+    4
+   ],
+   "flask": null,
+   "weapon": {
+    "crit": 5.0,
+    "attack_time_ms": 870,
+    "min": 38,
+    "max": 79,
+    "range": 120
+   },
+   "spirit": null,
+   "req": {
+    "dex": 163
+   }
+  },
+  {
+   "name": "Temple Spear",
+   "name_es": "Lanza de templo",
+   "name_pt": "Lança do Templo",
+   "name_fr": "Temple Spear",
+   "name_de": "Tempelspeer",
+   "name_ru": "Храмовое копьё",
+   "name_ja": "神殿のスピア",
+   "name_ko": "사원 창",
+   "name_th": "Temple Spear",
+   "name_zh": "神廟長矛",
+   "name_tr": "Temple Spear",
+   "class": "Spears",
+   "slots": [
+    "weapon",
+    "offhand"
+   ],
+   "level": 76,
+   "domain": 1,
+   "tags": [
+    "default",
+    "one_hand_weapon",
+    "onehand",
+    "oriath_basetype",
+    "spear",
+    "weapon"
+   ],
+   "implicits": [
+    "SpearImplicitDisplaySpearThrow1",
+    "SpearImplicitLightningDamage1",
+    "SpearImplicitBaseSpirit1"
+   ],
+   "armour": null,
+   "img": "Art/2DItems/Weapons/OneHandWeapons/OneHandSpears/1HSpear12.dds",
+   "size": [
+    1,
+    4
+   ],
+   "flask": null,
+   "weapon": {
+    "crit": 5.0,
+    "attack_time_ms": 645,
+    "min": 34,
+    "max": 135,
+    "range": 15
+   },
+   "spirit": null,
+   "req": {
+    "str": 44,
+    "dex": 124,
+    "int": 50
+   },
+   "attacks": [
+    "Spear Stab",
+    "Spear Throw"
+   ]
+  },
+  {
+   "name": "Machete",
+   "name_es": "Machete",
+   "name_pt": "Machete",
+   "name_fr": "Machete",
+   "name_de": "Machete",
+   "name_ru": "Мачете",
+   "name_ja": "マチェーテ",
+   "name_ko": "마체테",
+   "name_th": "Machete",
+   "name_zh": "彎刀",
+   "name_tr": "<if:possessive>{Palası}<else>{Pala}",
+   "class": "One Hand Swords",
+   "slots": [
+    "weapon",
+    "offhand"
+   ],
+   "level": 75,
+   "domain": 1,
+   "tags": [
+    "default",
+    "one_hand_weapon",
+    "onehand",
+    "sword",
+    "weapon"
+   ],
+   "implicits": [
+    "SwordImplicitDisplayOffHandParry1"
+   ],
+   "armour": null,
+   "img": "Art/2DItems/Weapons/OneHandWeapons/OneHandSwords/Basetypes/1HSword07.dds",
+   "size": [
+    2,
+    3
+   ],
+   "flask": null,
+   "weapon": {
+    "crit": 5.0,
+    "attack_time_ms": 741,
+    "min": 58,
+    "max": 87,
+    "range": 13
+   },
+   "spirit": null,
+   "req": {
+    "str": 74,
+    "dex": 94
+   },
+   "attacks": [
+    "Sword Slash"
+   ]
+  },
+  {
+   "name": "Holy Longsword",
+   "name_es": "Espada larga sagrada",
+   "name_pt": "Espada Longa Sagrada",
+   "name_fr": "Holy Longsword",
+   "name_de": "Heiliges Lanfschwert",
+   "name_ru": "Святой длинный меч",
+   "name_ja": "聖なるロングソード",
+   "name_ko": "상서로운 장검",
+   "name_th": "Holy Longsword",
+   "name_zh": "神聖長劍",
+   "name_tr": "Holy Longsword",
+   "class": "Two Hand Swords",
+   "slots": [
+    "weapon"
+   ],
+   "level": 75,
+   "domain": 1,
+   "tags": [
+    "default",
+    "oriath_basetype",
+    "sword",
+    "two_hand_weapon",
+    "twohand",
+    "weapon"
+   ],
+   "implicits": [
+    "SwordImplicitPurifyEnemyCorpses1"
+   ],
+   "armour": null,
+   "img": "Art/2DItems/Weapons/TwoHandWeapons/TwoHandSwords/Basetypes/2HSword14.dds",
+   "size": [
+    2,
+    4
+   ],
+   "flask": null,
+   "weapon": {
+    "crit": 5.0,
+    "attack_time_ms": 800,
+    "min": 79,
+    "max": 131,
+    "range": 16
+   },
+   "spirit": null,
+   "req": {
+    "str": 95,
+    "dex": 67
+   }
+  },
+  {
+   "name": "Plate Piercer",
+   "name_es": "Faca laminada",
+   "name_pt": "Perfuradora de Placas",
+   "name_fr": "Plate Piercer",
+   "name_de": "Plattendurchbohrer",
+   "name_ru": "Пронзатель доспеха",
+   "name_ja": "鎧貫き",
+   "name_ko": "판금 관통검",
+   "name_th": "Plate Piercer",
+   "name_zh": "穿甲匕首",
+   "name_tr": "Zırh Delen",
+   "class": "Daggers",
+   "slots": [
+    "weapon",
+    "offhand"
+   ],
+   "level": 75,
+   "domain": 1,
+   "tags": [
+    "dagger",
+    "default",
+    "karui_basetype",
+    "one_hand_weapon",
+    "onehand",
+    "weapon"
+   ],
+   "implicits": [
+    "DaggerImplicitBreakArmour2"
+   ],
+   "armour": null,
+   "img": "Art/2DItems/Weapons/OneHandWeapons/Daggers/Basetypes/Dagger09.dds",
+   "size": [
+    1,
+    3
+   ],
+   "flask": null,
+   "weapon": {
+    "crit": 15.0,
+    "attack_time_ms": 556,
+    "min": 24,
+    "max": 50,
+    "range": 14
+   },
+   "spirit": null,
+   "req": {
+    "dex": 94,
+    "int": 74
+   }
+  },
+  {
    "name": "Permafrost Staff",
    "name_es": "Báculo de gelisuelo",
    "name_pt": "Cajado de Gelo Perpétuo",
@@ -26477,6 +27549,57 @@
    "grants": [
     "Heart of Ice"
    ]
+  },
+  {
+   "name": "Arsonist's Trap",
+   "name_es": "Trampa del pirómano",
+   "name_pt": "Armadilha do Incendiário",
+   "name_fr": "Arsonist's Trap",
+   "name_de": "Brandstifterfalle",
+   "name_ru": "Ловушка поджигателя",
+   "name_ja": "アーソニストトラップ",
+   "name_ko": "방화범의 덫",
+   "name_th": "Arsonist's Trap",
+   "name_zh": "縱火陷阱",
+   "name_tr": "Kundakçı Tuzağı",
+   "class": "Traps",
+   "slots": [
+    "weapon"
+   ],
+   "level": 75,
+   "domain": 1,
+   "tags": [
+    "default",
+    "maraketh_basetype",
+    "ranged",
+    "trap",
+    "two_hand_weapon",
+    "twohand",
+    "weapon"
+   ],
+   "implicits": [
+    "TrapImplicitDisplayShrapnelTrap1",
+    "TrapImplicitFireDamageAndSpread1"
+   ],
+   "armour": null,
+   "img": "Art/2DItems/Weapons/TwoHandWeapons/Traps/Trap05.dds",
+   "size": [
+    2,
+    2
+   ],
+   "flask": null,
+   "weapon": {
+    "crit": 10.0,
+    "attack_time_ms": 606,
+    "min": 59,
+    "max": 98,
+    "range": 120
+   },
+   "spirit": null,
+   "req": {
+    "dex": 85,
+    "int": 85
+   }
   },
   {
    "name": "Utzaal Cuirass",
@@ -29167,6 +30290,56 @@
    }
   },
   {
+   "name": "Warbow",
+   "name_es": "Arco de guerra",
+   "name_pt": "Arco de Guerra",
+   "name_fr": "Warbow",
+   "name_de": "Kriegsbogen",
+   "name_ru": "Военный лук",
+   "name_ja": "ウォーボウ",
+   "name_ko": "전쟁궁",
+   "name_th": "Warbow",
+   "name_zh": "戰弓",
+   "name_tr": "Warbow",
+   "class": "Bows",
+   "slots": [
+    "weapon"
+   ],
+   "level": 75,
+   "domain": 1,
+   "tags": [
+    "bow",
+    "default",
+    "oriath_basetype",
+    "ranged",
+    "two_hand_weapon",
+    "twohand",
+    "weapon"
+   ],
+   "implicits": [
+    "BowImplicitMaximumQualityReducedRange1"
+   ],
+   "armour": null,
+   "img": "Art/2DItems/Weapons/TwoHandWeapons/Bows/Basetypes/Bow12.dds",
+   "size": [
+    2,
+    4
+   ],
+   "flask": null,
+   "weapon": {
+    "crit": 5.0,
+    "attack_time_ms": 909,
+    "min": 46,
+    "max": 77,
+    "range": 120
+   },
+   "spirit": null,
+   "req": {
+    "str": 41,
+    "dex": 153
+   }
+  },
+  {
    "name": "Desolate Crossbow",
    "name_es": "Ballesta desolada",
    "name_pt": "Besta Desolada",
@@ -29512,6 +30685,106 @@
    }
   },
   {
+   "name": "Midnight Dirk",
+   "name_es": "Puñal de medianoche",
+   "name_pt": "Dirk da Meia-noite",
+   "name_fr": "Midnight Dirk",
+   "name_de": "Mitternachtslangdolch",
+   "name_ru": "Полуночный кортик",
+   "name_ja": "ミッドナイトダーク",
+   "name_ko": "심야의 날붙이",
+   "name_th": "Midnight Dirk",
+   "name_zh": "午夜短劍",
+   "name_tr": "Gece Yarısı Kaması",
+   "class": "Daggers",
+   "slots": [
+    "weapon",
+    "offhand"
+   ],
+   "level": 74,
+   "domain": 1,
+   "tags": [
+    "dagger",
+    "default",
+    "one_hand_weapon",
+    "onehand",
+    "vaal_basetype",
+    "weapon"
+   ],
+   "implicits": [
+    "DaggerImplicitBleedFromStealth1"
+   ],
+   "armour": null,
+   "img": "Art/2DItems/Weapons/OneHandWeapons/Daggers/Basetypes/Dagger07.dds",
+   "size": [
+    1,
+    3
+   ],
+   "flask": null,
+   "weapon": {
+    "crit": 17.0,
+    "attack_time_ms": 556,
+    "min": 16,
+    "max": 49,
+    "range": 14
+   },
+   "spirit": null,
+   "req": {
+    "dex": 92,
+    "int": 72
+   }
+  },
+  {
+   "name": "Lethal Trap",
+   "name_es": "Trampa letal",
+   "name_pt": "Armadilha Letal",
+   "name_fr": "Lethal Trap",
+   "name_de": "Tödliche Falle",
+   "name_ru": "Смертельная ловушка",
+   "name_ja": "リーサルトラップ",
+   "name_ko": "치명적인 덫",
+   "name_th": "Lethal Trap",
+   "name_zh": "致命陷阱",
+   "name_tr": "Ölümcül Tuzak",
+   "class": "Traps",
+   "slots": [
+    "weapon"
+   ],
+   "level": 74,
+   "domain": 1,
+   "tags": [
+    "default",
+    "maraketh_basetype",
+    "ranged",
+    "trap",
+    "two_hand_weapon",
+    "twohand",
+    "weapon"
+   ],
+   "implicits": [
+    "TrapImplicitDisplayShrapnelTrap1"
+   ],
+   "armour": null,
+   "img": "Art/2DItems/Weapons/TwoHandWeapons/Traps/Trap06.dds",
+   "size": [
+    2,
+    2
+   ],
+   "flask": null,
+   "weapon": {
+    "crit": 14.0,
+    "attack_time_ms": 571,
+    "min": 36,
+    "max": 67,
+    "range": 120
+   },
+   "spirit": null,
+   "req": {
+    "dex": 83,
+    "int": 83
+   }
+  },
+  {
    "name": "Kalguuran Shortsword",
    "name_es": "Espada corta kalgurana",
    "name_pt": "Espada Curta Kalguurana",
@@ -29615,6 +30888,49 @@
    }
   },
   {
+   "name": "Abyssal Cuirass",
+   "name_es": "Coraza abisal",
+   "name_pt": "Couraça Abissal",
+   "name_fr": "Cuirasse abyssale",
+   "name_de": "Abgrund-Kürass",
+   "name_ru": "Доспех кромешной тьмы",
+   "name_ja": "深淵の胴鎧",
+   "name_ko": "심연의 흉갑",
+   "name_th": "Abyssal Cuirass",
+   "name_zh": "深淵胸甲",
+   "name_tr": "Uçurum Göğüslüğü",
+   "class": "Body Armours",
+   "slots": [
+    "body"
+   ],
+   "level": 73,
+   "domain": 1,
+   "tags": [
+    "armour",
+    "body_armour",
+    "default",
+    "str_armour"
+   ],
+   "implicits": [],
+   "armour": {
+    "armour": 570,
+    "evasion": 0,
+    "energy_shield": 0,
+    "movement_speed_%": -500
+   },
+   "img": "Art/2DItems/Armours/BodyArmours/Basetypes/BodyStr15.dds",
+   "size": [
+    2,
+    3
+   ],
+   "flask": null,
+   "weapon": null,
+   "spirit": null,
+   "req": {
+    "str": 121
+   }
+  },
+  {
    "name": "Adorned Coat",
    "name_es": "Coselete adornado",
    "name_pt": "Casaco Adornado",
@@ -29660,6 +30976,141 @@
    }
   },
   {
+   "name": "Enlightened Robe",
+   "name_es": "Túnica iluminada",
+   "name_pt": "Traje Iluminado",
+   "name_fr": "Robe éclairée",
+   "name_de": "Erleuchtete Robe",
+   "name_ru": "Наряд просвещённого",
+   "name_ja": "悟りのローブ",
+   "name_ko": "계몽의 로브",
+   "name_th": "Enlightened Robe",
+   "name_zh": "啟蒙長袍",
+   "name_tr": "<if:possessive>{Aydınlatılmış Cübbesi}<else>{Aydınlatılmış Cübbe}",
+   "class": "Body Armours",
+   "slots": [
+    "body"
+   ],
+   "level": 73,
+   "domain": 1,
+   "tags": [
+    "armour",
+    "body_armour",
+    "default",
+    "int_armour"
+   ],
+   "implicits": [
+    "BodyArmourImplicitArcaneSurgeEffect1"
+   ],
+   "armour": {
+    "armour": 0,
+    "evasion": 0,
+    "energy_shield": 138,
+    "movement_speed_%": -300
+   },
+   "img": "Art/2DItems/Armours/BodyArmours/Basetypes/BodyInt15.dds",
+   "size": [
+    2,
+    3
+   ],
+   "flask": null,
+   "weapon": null,
+   "spirit": null,
+   "req": {
+    "int": 121
+   }
+  },
+  {
+   "name": "Overclad Armour",
+   "name_es": "Armadura voluminosa",
+   "name_pt": "Armadura de Revestimento",
+   "name_fr": "Armure surblindée",
+   "name_de": "Mehrschichtige Rüstung",
+   "name_ru": "Доспех рубаки",
+   "name_ja": "オーバークラッドアーマー",
+   "name_ko": "과중한 방어구",
+   "name_th": "Overclad Armour",
+   "name_zh": "超載護甲",
+   "name_tr": "Ağır Kaplamalı Zırhlı Ceket",
+   "class": "Body Armours",
+   "slots": [
+    "body"
+   ],
+   "level": 73,
+   "domain": 1,
+   "tags": [
+    "armour",
+    "body_armour",
+    "default",
+    "str_dex_armour"
+   ],
+   "implicits": [
+    "BodyArmourImplicitArmourBasedOnEvasion1"
+   ],
+   "armour": {
+    "armour": 273,
+    "evasion": 248,
+    "energy_shield": 0,
+    "movement_speed_%": -400
+   },
+   "img": "Art/2DItems/Armours/BodyArmours/Basetypes/BodyStrDex13.dds",
+   "size": [
+    2,
+    3
+   ],
+   "flask": null,
+   "weapon": null,
+   "spirit": null,
+   "req": {
+    "str": 67,
+    "dex": 67
+   }
+  },
+  {
+   "name": "Zenith Vestments",
+   "name_es": "Vestimenta de cénit",
+   "name_pt": "Vestimentas Zênite",
+   "name_fr": "Habits du zénith",
+   "name_de": "Zenitgewand",
+   "name_ru": "Одеяние зенита",
+   "name_ja": "天頂の祭服",
+   "name_ko": "북극성 법의",
+   "name_th": "Zenith Vestments",
+   "name_zh": "極盛法衣",
+   "name_tr": "Zirve Resmi Elbisesi",
+   "class": "Body Armours",
+   "slots": [
+    "body"
+   ],
+   "level": 73,
+   "domain": 1,
+   "tags": [
+    "armour",
+    "body_armour",
+    "default",
+    "str_int_armour"
+   ],
+   "implicits": [],
+   "armour": {
+    "armour": 313,
+    "evasion": 0,
+    "energy_shield": 87,
+    "movement_speed_%": -400
+   },
+   "img": "Art/2DItems/Armours/BodyArmours/Basetypes/BodyIntStr13.dds",
+   "size": [
+    2,
+    3
+   ],
+   "flask": null,
+   "weapon": null,
+   "spirit": null,
+   "req": {
+    "str": 67,
+    "int": 67
+   }
+  },
+  {
    "name": "Assassin Garb",
    "name_es": "Traje de asesino",
    "name_pt": "Veste de Assassino",
@@ -29701,6 +31152,103 @@
    "req": {
     "dex": 67,
     "int": 67
+   }
+  },
+  {
+   "name": "Runeforged Zenith Vestments",
+   "name_es": "Vestimenta de cénit forjada con runas",
+   "name_pt": "Vestimentas Zênite Runiforjadas",
+   "name_fr": "Habits du zénith runeforgés",
+   "name_de": "Runengeschmiedetes Zenitgewand",
+   "name_ru": "Руннокованое одеяние зенита",
+   "name_ja": "ルーンフォージの天頂の祭服",
+   "name_ko": "룬벼림 북극성 법의",
+   "name_th": "Runeforged Zenith Vestments",
+   "name_zh": "符鍛極盛法衣",
+   "name_tr": "Ründövümlü Zirve Resmi Elbisesi",
+   "class": "Body Armours",
+   "slots": [
+    "body"
+   ],
+   "level": 73,
+   "domain": 1,
+   "tags": [
+    "armour",
+    "body_armour",
+    "default",
+    "runeforged",
+    "str_int_armour"
+   ],
+   "implicits": [],
+   "armour": {
+    "armour": 82,
+    "evasion": 0,
+    "energy_shield": 23,
+    "movement_speed_%": -400,
+    "ward": 408
+   },
+   "img": "Art/2DItems/Armours/BodyArmours/Basetypes/BodyIntStr13.dds",
+   "size": [
+    2,
+    3
+   ],
+   "flask": null,
+   "weapon": null,
+   "spirit": null,
+   "req": {
+    "str": 67,
+    "int": 67
+   }
+  },
+  {
+   "name": "Intricate Crossbow",
+   "name_es": "Ballesta intrincada",
+   "name_pt": "Besta Elaborada",
+   "name_fr": "Intricate Crossbow",
+   "name_de": "Ausgeklügelte Armbrust",
+   "name_ru": "Замысловатый самострел",
+   "name_ja": "精巧なクロスボウ",
+   "name_ko": "정교한 석궁",
+   "name_th": "Intricate Crossbow",
+   "name_zh": "錯綜十字弓",
+   "name_tr": "İşlemeli Arbalet",
+   "class": "Crossbows",
+   "slots": [
+    "weapon"
+   ],
+   "level": 73,
+   "domain": 1,
+   "tags": [
+    "crossbow",
+    "default",
+    "maraketh_basetype",
+    "ranged",
+    "two_hand_weapon",
+    "twohand",
+    "weapon"
+   ],
+   "implicits": [
+    "CrossbowImplicitMovementSpeedPenalty1"
+   ],
+   "armour": null,
+   "img": "Art/2DItems/Weapons/TwoHandWeapons/Crossbows/2HCrossbow06.dds",
+   "size": [
+    2,
+    4
+   ],
+   "flask": null,
+   "weapon": {
+    "crit": 5.0,
+    "attack_time_ms": 606,
+    "min": 29,
+    "max": 101,
+    "range": 120,
+    "reload_ms": 700
+   },
+   "spirit": null,
+   "req": {
+    "str": 84,
+    "dex": 84
    }
   },
   {
@@ -29750,6 +31298,153 @@
     "dex": 67,
     "int": 67
    }
+  },
+  {
+   "name": "Lithe Blade",
+   "name_es": "Hoja flexible",
+   "name_pt": "Lâmina Flexível",
+   "name_fr": "Lithe Blade",
+   "name_de": "Geschmeidige Klinge",
+   "name_ru": "Гибкий клинок",
+   "name_ja": "しなやかなブレード",
+   "name_ko": "유연한 검",
+   "name_th": "Lithe Blade",
+   "name_zh": "輕盈之刃",
+   "name_tr": "<if:possessive>{Kıvrak Kılıcı}<else>{Kıvrak Kılıç}",
+   "class": "Two Hand Swords",
+   "slots": [
+    "weapon"
+   ],
+   "level": 72,
+   "domain": 1,
+   "tags": [
+    "default",
+    "sword",
+    "two_hand_weapon",
+    "twohand",
+    "weapon"
+   ],
+   "implicits": [],
+   "armour": null,
+   "img": "Art/2DItems/Weapons/TwoHandWeapons/TwoHandSwords/Basetypes/2HSword06.dds",
+   "size": [
+    2,
+    4
+   ],
+   "flask": null,
+   "weapon": {
+    "crit": 5.0,
+    "attack_time_ms": 769,
+    "min": 64,
+    "max": 118,
+    "range": 16
+   },
+   "spirit": null,
+   "req": {
+    "str": 89,
+    "dex": 63
+   }
+  },
+  {
+   "name": "Honed Dagger",
+   "name_es": "Daga afilada",
+   "name_pt": "Adaga Ajustada",
+   "name_fr": "Honed Dagger",
+   "name_de": "Geschliffener Dolch",
+   "name_ru": "Заточенный кинжал",
+   "name_ja": "研ぎ澄まされた短剣",
+   "name_ko": "연마한 단검",
+   "name_th": "Honed Dagger",
+   "name_zh": "砥鋒匕首",
+   "name_tr": "İnce Bilenmiş Hançer",
+   "class": "Daggers",
+   "slots": [
+    "weapon",
+    "offhand"
+   ],
+   "level": 72,
+   "domain": 1,
+   "tags": [
+    "dagger",
+    "default",
+    "ezomyte_basetype",
+    "one_hand_weapon",
+    "onehand",
+    "weapon"
+   ],
+   "implicits": [],
+   "armour": null,
+   "img": "Art/2DItems/Weapons/OneHandWeapons/Daggers/Basetypes/Dagger03.dds",
+   "size": [
+    1,
+    3
+   ],
+   "flask": null,
+   "weapon": {
+    "crit": 15.0,
+    "attack_time_ms": 526,
+    "min": 22,
+    "max": 51,
+    "range": 14
+   },
+   "spirit": null,
+   "req": {
+    "dex": 88,
+    "int": 67
+   }
+  },
+  {
+   "name": "Amphora Trap",
+   "name_es": "Trampa de ánfora",
+   "name_pt": "Armadilha de Ânfora",
+   "name_fr": "Amphora Trap",
+   "name_de": "Amphorenfalle",
+   "name_ru": "Ловушка в амфоре",
+   "name_ja": "アンフォラトラップ",
+   "name_ko": "항아리 덫",
+   "name_th": "Amphora Trap",
+   "name_zh": "陶罐陷阱",
+   "name_tr": "Testi Tuzağı",
+   "class": "Traps",
+   "slots": [
+    "weapon"
+   ],
+   "level": 72,
+   "domain": 1,
+   "tags": [
+    "default",
+    "maraketh_basetype",
+    "ranged",
+    "trap",
+    "two_hand_weapon",
+    "twohand",
+    "weapon"
+   ],
+   "implicits": [
+    "TrapImplicitDisplayShrapnelTrap1"
+   ],
+   "armour": null,
+   "img": "Art/2DItems/Weapons/TwoHandWeapons/Traps/Trap04.dds",
+   "size": [
+    2,
+    2
+   ],
+   "flask": null,
+   "weapon": {
+    "crit": 10.0,
+    "attack_time_ms": 571,
+    "min": 46,
+    "max": 69,
+    "range": 120
+   },
+   "spirit": null,
+   "req": {
+    "dex": 79,
+    "int": 79
+   },
+   "grants": [
+    "Release Toxins"
+   ]
   },
   {
    "name": "Crown Mace",
@@ -33618,6 +35313,208 @@
    }
   },
   {
+   "name": "Mortuary Sword",
+   "name_es": "Espada de mortuario",
+   "name_pt": "Espada Mortuária",
+   "name_fr": "Mortuary Sword",
+   "name_de": "Todesschwert",
+   "name_ru": "Погребальный меч",
+   "name_ja": "モーチュアリーソード",
+   "name_ko": "시체 안치소 검",
+   "name_th": "Mortuary Sword",
+   "name_zh": "哀悼長劍",
+   "name_tr": "Ölüm Kılıcı",
+   "class": "One Hand Swords",
+   "slots": [
+    "weapon",
+    "offhand"
+   ],
+   "level": 67,
+   "domain": 1,
+   "tags": [
+    "default",
+    "one_hand_weapon",
+    "onehand",
+    "sword",
+    "weapon"
+   ],
+   "implicits": [
+    "SwordImplicitDisplayOffHandParry1",
+    "SwordImplicitBaseParryDuration2"
+   ],
+   "armour": null,
+   "img": "Art/2DItems/Weapons/OneHandWeapons/OneHandSwords/Basetypes/1HSword03.dds",
+   "size": [
+    2,
+    3
+   ],
+   "flask": null,
+   "weapon": {
+    "crit": 5.0,
+    "attack_time_ms": 690,
+    "min": 40,
+    "max": 67,
+    "range": 13
+   },
+   "spirit": null,
+   "req": {
+    "str": 57,
+    "dex": 78
+   },
+   "attacks": [
+    "Sword Slash"
+   ]
+  },
+  {
+   "name": "Hungering Longsword",
+   "name_es": "Espada larga hambrienta",
+   "name_pt": "Espada Longa Voraz",
+   "name_fr": "Hungering Longsword",
+   "name_de": "Hungerndes Langschwert",
+   "name_ru": "Алчущий длинный меч",
+   "name_ja": "飢えたロングソード",
+   "name_ko": "허기진 장검",
+   "name_th": "Hungering Longsword",
+   "name_zh": "饑渴長劍",
+   "name_tr": "<if:possessive>{Açgözlü Uzun Kılıcı}<else>{Açgözlü Uzun Kılıç}",
+   "class": "Two Hand Swords",
+   "slots": [
+    "weapon"
+   ],
+   "level": 67,
+   "domain": 1,
+   "tags": [
+    "default",
+    "sword",
+    "two_hand_weapon",
+    "twohand",
+    "weapon"
+   ],
+   "implicits": [
+    "SwordImplicitLocalLifeLeech2"
+   ],
+   "armour": null,
+   "img": "Art/2DItems/Weapons/TwoHandWeapons/TwoHandSwords/Basetypes/2HSword03.dds",
+   "size": [
+    2,
+    4
+   ],
+   "flask": null,
+   "weapon": {
+    "crit": 5.0,
+    "attack_time_ms": 800,
+    "min": 64,
+    "max": 107,
+    "range": 16
+   },
+   "spirit": null,
+   "req": {
+    "str": 78,
+    "dex": 56
+   }
+  },
+  {
+   "name": "Hexed Blade",
+   "name_es": "Hoja hechizada",
+   "name_pt": "Lâmina Enfeitiçada",
+   "name_fr": "Hexed Blade",
+   "name_de": "Verfluchte Klinge",
+   "name_ru": "Заговорённый клинок",
+   "name_ja": "呪詛の刃",
+   "name_ko": "사술 칼날",
+   "name_th": "Hexed Blade",
+   "name_zh": "詛咒之刃",
+   "name_tr": "Büyülenmiş Kılıç",
+   "class": "Daggers",
+   "slots": [
+    "weapon",
+    "offhand"
+   ],
+   "level": 67,
+   "domain": 1,
+   "tags": [
+    "dagger",
+    "default",
+    "ezomyte_basetype",
+    "one_hand_weapon",
+    "onehand",
+    "weapon"
+   ],
+   "implicits": [
+    "DaggerImplicitColdDamage1"
+   ],
+   "armour": null,
+   "img": "Art/2DItems/Weapons/OneHandWeapons/Daggers/Basetypes/Dagger02.dds",
+   "size": [
+    1,
+    3
+   ],
+   "flask": null,
+   "weapon": {
+    "crit": 17.5,
+    "attack_time_ms": 556,
+    "min": 27,
+    "max": 56,
+    "range": 14
+   },
+   "spirit": null,
+   "req": {
+    "dex": 78,
+    "int": 57
+   }
+  },
+  {
+   "name": "Jaw Trap",
+   "name_es": "Trampa mandibular",
+   "name_pt": "Armadilha de Boca",
+   "name_fr": "Jaw Trap",
+   "name_de": "Schnappfalle",
+   "name_ru": "Ловушка-капкан",
+   "name_ja": "ジョートラップ",
+   "name_ko": "아가리 덫",
+   "name_th": "Jaw Trap",
+   "name_zh": "捕獸陷阱",
+   "name_tr": "Çene Tuzağı",
+   "class": "Traps",
+   "slots": [
+    "weapon"
+   ],
+   "level": 67,
+   "domain": 1,
+   "tags": [
+    "default",
+    "ezomyte_basetype",
+    "ranged",
+    "trap",
+    "two_hand_weapon",
+    "twohand",
+    "weapon"
+   ],
+   "implicits": [
+    "TrapImplicitDisplayShrapnelTrap1",
+    "TrapImplicitPhysicalDamagePins1"
+   ],
+   "armour": null,
+   "img": "Art/2DItems/Weapons/TwoHandWeapons/Traps/Trap03.dds",
+   "size": [
+    2,
+    2
+   ],
+   "flask": null,
+   "weapon": {
+    "crit": 10.0,
+    "attack_time_ms": 588,
+    "min": 39,
+    "max": 73,
+    "range": 120
+   },
+   "spirit": null,
+   "req": {
+    "dex": 67,
+    "int": 67
+   }
+  },
+  {
    "name": "Conqueror Plate",
    "name_es": "Peto de conquistador",
    "name_pt": "Placas do Conquistador",
@@ -33663,6 +35560,51 @@
    }
   },
   {
+   "name": "Belted Coat",
+   "name_es": "Coselete ceñido",
+   "name_pt": "Casaco com Cinto",
+   "name_fr": "Pardessus ceinturé",
+   "name_de": "Gürtelwams",
+   "name_ru": "Куртка с ремнями",
+   "name_ja": "ベルト付きコート",
+   "name_ko": "띠 장식 외투",
+   "name_th": "Belted Coat",
+   "name_zh": "束帶外套",
+   "name_tr": "<if:possessive>{Kemerli Paltosu}<else>{Kemerli Palto}",
+   "class": "Body Armours",
+   "slots": [
+    "body"
+   ],
+   "level": 67,
+   "domain": 1,
+   "tags": [
+    "armour",
+    "body_armour",
+    "default",
+    "dex_armour"
+   ],
+   "implicits": [
+    "BodyArmourImplicitCharmEffect1"
+   ],
+   "armour": {
+    "armour": 0,
+    "evasion": 451,
+    "energy_shield": 0,
+    "movement_speed_%": -300
+   },
+   "img": "Art/2DItems/Armours/BodyArmours/Basetypes/BodyDex14.dds",
+   "size": [
+    2,
+    3
+   ],
+   "flask": null,
+   "weapon": null,
+   "spirit": null,
+   "req": {
+    "dex": 121
+   }
+  },
+  {
    "name": "Arcane Raiment",
    "name_es": "Atuendo arcano",
    "name_pt": "Indumentária Arcana",
@@ -33705,6 +35647,66 @@
    "spirit": null,
    "req": {
     "int": 121
+   }
+  },
+  {
+   "name": "Tournament Mail",
+   "name_es": "Cota de malla de torneo",
+   "name_pt": "Malha de Torneio",
+   "name_fr": "Cotte de mailles de tournoi",
+   "name_de": "Turnierpanzer",
+   "name_ru": "Турнирный доспех",
+   "name_ja": "トーナメントメイル",
+   "name_ko": "토너먼트 사슬옷",
+   "name_th": "Tournament Mail",
+   "name_zh": "競技鎖甲",
+   "name_tr": "Turnuva Örme Zırhı",
+   "class": "Body Armours",
+   "slots": [
+    "body"
+   ],
+   "level": 67,
+   "domain": 1,
+   "tags": [
+    "armour",
+    "body_armour",
+    "default",
+    "str_dex_armour"
+   ],
+   "implicits": [
+    "BodyArmourImplicitLightningResistance1"
+   ],
+   "armour": {
+    "armour": 273,
+    "evasion": 248,
+    "energy_shield": 0,
+    "movement_speed_%": -400
+   },
+   "img": "Art/2DItems/Armours/BodyArmours/Basetypes/BodyStrDex12c.dds",
+   "size": [
+    2,
+    3
+   ],
+   "flask": null,
+   "weapon": null,
+   "spirit": null,
+   "req": {
+    "str": 67,
+    "dex": 67
+   },
+   "variants": {
+    "FourBodyStrDex12a": {
+     "img": "Art/2DItems/Armours/BodyArmours/Basetypes/BodyStrDex12a.dds",
+     "implicits": [
+      "BodyArmourImplicitFireResistance1"
+     ]
+    },
+    "FourBodyStrDex12b": {
+     "img": "Art/2DItems/Armours/BodyArmours/Basetypes/BodyStrDex12b.dds",
+     "implicits": [
+      "BodyArmourImplicitColdResistance1"
+     ]
+    }
    }
   },
   {
@@ -33754,6 +35756,52 @@
    }
   },
   {
+   "name": "Umbral Garb",
+   "name_es": "Traje umbral",
+   "name_pt": "Veste Umbral",
+   "name_fr": "Tenue de l'Umbra",
+   "name_de": "Schattengewandung",
+   "name_ru": "Облачение теней",
+   "name_ja": "影の服",
+   "name_ko": "그늘진 의복",
+   "name_th": "Umbral Garb",
+   "name_zh": "虔誠裝束",
+   "name_tr": "Gölgesel Kıyafeti",
+   "class": "Body Armours",
+   "slots": [
+    "body"
+   ],
+   "level": 67,
+   "domain": 1,
+   "tags": [
+    "armour",
+    "body_armour",
+    "default",
+    "dex_int_armour"
+   ],
+   "implicits": [
+    "BodyArmourImplicitAccuracyEqualToIntelligence"
+   ],
+   "armour": {
+    "armour": 0,
+    "evasion": 248,
+    "energy_shield": 76,
+    "movement_speed_%": -300
+   },
+   "img": "Art/2DItems/Armours/BodyArmours/Basetypes/BodyDexInt12.dds",
+   "size": [
+    2,
+    3
+   ],
+   "flask": null,
+   "weapon": null,
+   "spirit": null,
+   "req": {
+    "dex": 67,
+    "int": 67
+   }
+  },
+  {
    "name": "Runeforged Conqueror Plate",
    "name_es": "Peto de conquistador forjado con runas",
    "name_pt": "Placas do Conquistador Runiforjadas",
@@ -33798,6 +35846,115 @@
    "spirit": null,
    "req": {
     "str": 121
+   }
+  },
+  {
+   "name": "Runeforged Belted Coat",
+   "name_es": "Coselete ceñido forjado con runas",
+   "name_pt": "Casaco com Cinto Runiforjado",
+   "name_fr": "Pardessus ceinturé runeforgé",
+   "name_de": "Runengeschmiedetes Gürtelwams",
+   "name_ru": "Руннокованая куртка с ремнями",
+   "name_ja": "ルーンフォージのベルト付きコート",
+   "name_ko": "룬벼림 띠 장식 외투",
+   "name_th": "Runeforged Belted Coat",
+   "name_zh": "符鍛束帶外套",
+   "name_tr": "<if:possessive>{Ründövümlü Kemerli Paltosu}<else>{Ründövümlü Kemerli Palto}",
+   "class": "Body Armours",
+   "slots": [
+    "body"
+   ],
+   "level": 67,
+   "domain": 1,
+   "tags": [
+    "armour",
+    "body_armour",
+    "default",
+    "dex_armour",
+    "runeforged"
+   ],
+   "implicits": [
+    "BodyArmourImplicitCharmEffect1"
+   ],
+   "armour": {
+    "armour": 0,
+    "evasion": 316,
+    "energy_shield": 0,
+    "movement_speed_%": -300,
+    "ward": 215
+   },
+   "img": "Art/2DItems/Armours/BodyArmours/Basetypes/BodyDex14.dds",
+   "size": [
+    2,
+    3
+   ],
+   "flask": null,
+   "weapon": null,
+   "spirit": null,
+   "req": {
+    "dex": 121
+   }
+  },
+  {
+   "name": "Runeforged Tournament Mail",
+   "name_es": "Cota de malla de torneo forjada con runas",
+   "name_pt": "Malha de Torneio Runiforjada",
+   "name_fr": "Cotte de mailles de tournoi runeforgée",
+   "name_de": "Runengeschmiedeter Turnierpanzer",
+   "name_ru": "Руннокованый турнирный доспех",
+   "name_ja": "ルーンフォージのトーナメントメイル",
+   "name_ko": "룬벼림 토너먼트 사슬옷",
+   "name_th": "Runeforged Tournament Mail",
+   "name_zh": "符鍛競技鎖甲",
+   "name_tr": "Ründövümlü Turnuva Örme Zırhı",
+   "class": "Body Armours",
+   "slots": [
+    "body"
+   ],
+   "level": 67,
+   "domain": 1,
+   "tags": [
+    "armour",
+    "body_armour",
+    "default",
+    "runeforged",
+    "str_dex_armour"
+   ],
+   "implicits": [
+    "BodyArmourImplicitLightningResistance1"
+   ],
+   "armour": {
+    "armour": 232,
+    "evasion": 211,
+    "energy_shield": 0,
+    "movement_speed_%": -400,
+    "ward": 129
+   },
+   "img": "Art/2DItems/Armours/BodyArmours/Basetypes/BodyStrDex12c.dds",
+   "size": [
+    2,
+    3
+   ],
+   "flask": null,
+   "weapon": null,
+   "spirit": null,
+   "req": {
+    "str": 67,
+    "dex": 67
+   },
+   "variants": {
+    "FourBodyStrDex12aVerisium": {
+     "img": "Art/2DItems/Armours/BodyArmours/Basetypes/BodyStrDex12a.dds",
+     "implicits": [
+      "BodyArmourImplicitFireResistance1"
+     ]
+    },
+    "FourBodyStrDex12bVerisium": {
+     "img": "Art/2DItems/Armours/BodyArmours/Basetypes/BodyStrDex12b.dds",
+     "implicits": [
+      "BodyArmourImplicitColdResistance1"
+     ]
+    }
    }
   },
   {
@@ -34566,6 +36723,46 @@
    },
    "grants": [
     "Spiralling Conspiracy"
+   ]
+  },
+  {
+   "name": "Rotwood Oar",
+   "name_es": "Remo de madera podrida",
+   "name_pt": "Remo de Madeira Podre",
+   "name_fr": "Rame de bois-pourri",
+   "name_de": "Rotholz-Ruder",
+   "name_ru": "Весло из трухлявого дерева",
+   "name_ja": "腐れ木のオール",
+   "name_ko": "썩은 나무 노",
+   "name_th": "Rotwood Oar",
+   "name_zh": "腐木槳",
+   "name_tr": "<if:possessive>{Çürükağaç Küreği}<else>{Çürükağaç Kürek}",
+   "class": "Staves",
+   "slots": [
+    "weapon"
+   ],
+   "level": 65,
+   "domain": 1,
+   "tags": [
+    "default",
+    "staff",
+    "twohand"
+   ],
+   "implicits": [],
+   "armour": null,
+   "img": "Art/2DItems/Weapons/TwoHandWeapons/Staves/Basetypes/Staff07.dds",
+   "size": [
+    1,
+    4
+   ],
+   "flask": null,
+   "weapon": null,
+   "spirit": null,
+   "req": {
+    "int": 114
+   },
+   "grants": [
+    "Abyssal Pact"
    ]
   },
   {
@@ -35518,6 +37715,50 @@
    "implicits": [
     "BodyArmourImplicitIncreasedLife1"
    ],
+   "armour": {
+    "armour": 303,
+    "evasion": 276,
+    "energy_shield": 0,
+    "movement_speed_%": -400
+   },
+   "img": "Art/2DItems/Armours/BodyArmours/Basetypes/BodyStrDex02.dds",
+   "size": [
+    2,
+    3
+   ],
+   "flask": null,
+   "weapon": null,
+   "spirit": null,
+   "req": {
+    "str": 67,
+    "dex": 67
+   }
+  },
+  {
+   "name": "Maji Platemail",
+   "name_es": "Peto de placas maji",
+   "name_pt": "Armadura de Placas Maji",
+   "name_fr": "Harnois maji",
+   "name_de": "Maji-Plattenpanzer",
+   "name_ru": "Латный доспех Маджи",
+   "name_ja": "マジのプレートメイル",
+   "name_ko": "마지 판금 갑옷",
+   "name_th": "Maji Platemail",
+   "name_zh": "聖賢重鎧",
+   "name_tr": "Maji Örme Zırhı",
+   "class": "Body Armours",
+   "slots": [
+    "body"
+   ],
+   "level": 65,
+   "domain": 1,
+   "tags": [
+    "armour",
+    "body_armour",
+    "default",
+    "str_dex_armour"
+   ],
+   "implicits": [],
    "armour": {
     "armour": 303,
     "evasion": 276,
@@ -38173,6 +40414,98 @@
    "spirit": null,
    "req": {
     "int": 91
+   }
+  },
+  {
+   "name": "Runemastered Vampiric Longsword",
+   "name_es": "Espada larga vampírica perfeccionada con runas",
+   "name_pt": "Espada Longa Vampírica Runimor",
+   "name_fr": "Runemastered Vampiric Longsword",
+   "name_de": "Runenveredeltes Vampirisches Langschwert",
+   "name_ru": "Рунномастерский длинный меч-кровопийца",
+   "name_ja": "ルーンマスターの吸血のロングソード",
+   "name_ko": "룬숙련 흡혈 장검",
+   "name_th": "Runemastered Vampiric Longsword",
+   "name_zh": "符煉吸血長劍",
+   "name_tr": "Ründövümlü Vampirik Uzun Kılıç",
+   "class": "Two Hand Swords",
+   "slots": [
+    "weapon"
+   ],
+   "level": 65,
+   "domain": 1,
+   "tags": [
+    "default",
+    "ezomyte_basetype",
+    "runeforged",
+    "sword",
+    "two_hand_weapon",
+    "twohand",
+    "weapon"
+   ],
+   "implicits": [
+    "SwordImplicitLocalLifeLeech1"
+   ],
+   "armour": null,
+   "img": "Art/2DItems/Weapons/TwoHandWeapons/TwoHandSwords/Basetypes/2HSword03.dds",
+   "size": [
+    2,
+    4
+   ],
+   "flask": null,
+   "weapon": {
+    "crit": 5.0,
+    "attack_time_ms": 690,
+    "min": 28,
+    "max": 47,
+    "range": 16
+   },
+   "spirit": null,
+   "req": {
+    "str": 94,
+    "dex": 52
+   },
+   "variants": {
+    "FourTwoHandSwordVerisium3a": {
+     "implicits": [
+      "SwordImplicitLocalLifeLeech1",
+      "AgnarVerisiumImplicitLocalColdConvert1"
+     ],
+     "name_zh": "符鍛吸血長劍",
+     "weapon": {
+      "crit": 7.5,
+      "attack_time_ms": 800,
+      "min": 91,
+      "max": 152,
+      "range": 16
+     }
+    },
+    "FourTwoHandSwordVerisium3b": {
+     "implicits": [
+      "SwordImplicitLocalLifeLeech1",
+      "AgnarVerisiumImplicitColdBleed1"
+     ],
+     "weapon": {
+      "crit": 5.0,
+      "attack_time_ms": 800,
+      "min": 45,
+      "max": 75,
+      "range": 16
+     }
+    },
+    "FourTwoHandSwordVerisium3c": {
+     "implicits": [
+      "SwordImplicitLocalLifeLeech1",
+      "AgnarVerisiumImplicitSandDiskAgainstFrozen1"
+     ],
+     "weapon": {
+      "crit": 5.0,
+      "attack_time_ms": 800,
+      "min": 55,
+      "max": 92,
+      "range": 16
+     }
+    }
    }
   },
   {
@@ -41368,6 +43701,55 @@
    ]
   },
   {
+   "name": "Dread Longsword",
+   "name_es": "Espada larga de temor",
+   "name_pt": "Espada Longa Pavorosa",
+   "name_fr": "Dread Longsword",
+   "name_de": "Schreckenslangschwert",
+   "name_ru": "Жуткий длинный меч",
+   "name_ja": "ドレッドロングソード",
+   "name_ko": "공포 장검",
+   "name_th": "Dread Longsword",
+   "name_zh": "恐懼長劍",
+   "name_tr": "Dehşet Uzun Kılıcı",
+   "class": "Two Hand Swords",
+   "slots": [
+    "weapon"
+   ],
+   "level": 61,
+   "domain": 1,
+   "tags": [
+    "default",
+    "sword",
+    "thebeast_basetype",
+    "two_hand_weapon",
+    "twohand",
+    "weapon"
+   ],
+   "implicits": [
+    "SwordImplicitIntimidateOnKill1"
+   ],
+   "armour": null,
+   "img": "Art/2DItems/Weapons/TwoHandWeapons/TwoHandSwords/Basetypes/2HSword15.dds",
+   "size": [
+    2,
+    4
+   ],
+   "flask": null,
+   "weapon": {
+    "crit": 5.0,
+    "attack_time_ms": 833,
+    "min": 54,
+    "max": 112,
+    "range": 16
+   },
+   "spirit": null,
+   "req": {
+    "str": 75,
+    "dex": 53
+   }
+  },
+  {
    "name": "Torment Club",
    "name_es": "Porra de tormento",
    "name_pt": "Clava do Tormento",
@@ -41704,6 +44086,157 @@
    }
   },
   {
+   "name": "Esoteric Crossbow",
+   "name_es": "Ballesta esotérica",
+   "name_pt": "Besta Esotérica",
+   "name_fr": "Arbalète ésotérique",
+   "name_de": "Esoterische Armbrust",
+   "name_ru": "Тайный самострел",
+   "name_ja": "秘伝のクロスボウ",
+   "name_ko": "신비로운 석궁",
+   "name_th": "Esoteric Crossbow",
+   "name_zh": "秘傳十字弓",
+   "name_tr": "<if:possessive>{Ezoterik Arbaleti}<else>{Ezoterik Arbalet}",
+   "class": "Crossbows",
+   "slots": [
+    "weapon"
+   ],
+   "level": 61,
+   "domain": 1,
+   "tags": [
+    "crossbow",
+    "default",
+    "ranged",
+    "thebeast_basetype",
+    "two_hand_weapon",
+    "twohand",
+    "weapon"
+   ],
+   "implicits": [
+    "CrossbowImplicitMergingDoubleProjectiles1"
+   ],
+   "armour": null,
+   "img": "Art/2DItems/Weapons/TwoHandWeapons/Crossbows/2HCrossbow13.dds",
+   "size": [
+    2,
+    4
+   ],
+   "flask": null,
+   "weapon": {
+    "crit": 5.0,
+    "attack_time_ms": 690,
+    "min": 29,
+    "max": 87,
+    "range": 120,
+    "reload_ms": 950
+   },
+   "spirit": null,
+   "req": {
+    "str": 60,
+    "dex": 60
+   }
+  },
+  {
+   "name": "Refined Trap",
+   "name_es": "Trampa refinada",
+   "name_pt": "Armadilha Refinada",
+   "name_fr": "Piège raffiné",
+   "name_de": "Raffinierte Falle",
+   "name_ru": "Утончённая ловушка",
+   "name_ja": "洗練されたトラップ",
+   "name_ko": "제련된 덫",
+   "name_th": "Refined Trap",
+   "name_zh": "精製陷阱",
+   "name_tr": "<if:possessive>{Geliştirilmiş Tuzağı}<else>{Geliştirilmiş Tuzak}",
+   "class": "Traps",
+   "slots": [
+    "weapon"
+   ],
+   "level": 61,
+   "domain": 1,
+   "tags": [
+    "default",
+    "ranged",
+    "thebeast_basetype",
+    "trap",
+    "two_hand_weapon",
+    "twohand",
+    "weapon"
+   ],
+   "implicits": [
+    "TrapImplicitDisplayShrapnelTrap1",
+    "TrapImplicitGlobalLimit1"
+   ],
+   "armour": null,
+   "img": "Art/2DItems/Weapons/TwoHandWeapons/Traps/Trap13.dds",
+   "size": [
+    2,
+    2
+   ],
+   "flask": null,
+   "weapon": {
+    "crit": 10.0,
+    "attack_time_ms": 588,
+    "min": 36,
+    "max": 59,
+    "range": 120
+   },
+   "spirit": null,
+   "req": {
+    "dex": 54,
+    "int": 64
+   }
+  },
+  {
+   "name": "Condemned Talisman",
+   "name_es": "Talismán condenado",
+   "name_pt": "Talismã Condenado",
+   "name_fr": "Talisman condamné",
+   "name_de": "Verurteilter Talisman",
+   "name_ru": "Талисман осуждённого",
+   "name_ja": "断罪のタリスマン",
+   "name_ko": "사형수의 부적",
+   "name_th": "Condemned Talisman",
+   "name_zh": "譴責魔符",
+   "name_tr": "<if:possessive>{Lanetli Talismanı}<else>{Lanetli Talisman}",
+   "class": "Talismans",
+   "slots": [
+    "weapon"
+   ],
+   "level": 61,
+   "domain": 1,
+   "tags": [
+    "default",
+    "talisman",
+    "thebeast_basetype",
+    "two_hand_weapon",
+    "twohand",
+    "weapon"
+   ],
+   "implicits": [
+    "TalismanImplicitMarkEffect1"
+   ],
+   "armour": null,
+   "img": "Art/2DItems/Offhand/Talismans/CondemnedTalisman.dds",
+   "size": [
+    2,
+    2
+   ],
+   "flask": null,
+   "weapon": {
+    "crit": 9.0,
+    "attack_time_ms": 870,
+    "min": 63,
+    "max": 106,
+    "range": 12
+   },
+   "spirit": null,
+   "req": {
+    "str": 69,
+    "int": 49
+   }
+  },
+  {
    "name": "Glorious Plate",
    "name_es": "Peto glorioso",
    "name_pt": "Placas Gloriosas",
@@ -41936,6 +44469,97 @@
    }
   },
   {
+   "name": "Reckoner Jacket",
+   "name_es": "Chaqueta de calculador",
+   "name_pt": "Jaqueta do Justiceiro",
+   "name_fr": "Veste de justicier",
+   "name_de": "Kalkulatorrock",
+   "name_ru": "Плащ сводящего счёты",
+   "name_ja": "清算者のジャケット",
+   "name_ko": "청산인 재킷",
+   "name_th": "Reckoner Jacket",
+   "name_zh": "制裁者外衣",
+   "name_tr": "Hesapkesen Ceketi",
+   "class": "Body Armours",
+   "slots": [
+    "body"
+   ],
+   "level": 61,
+   "domain": 1,
+   "tags": [
+    "armour",
+    "body_armour",
+    "default",
+    "dex_int_armour",
+    "thebeast_basetype"
+   ],
+   "implicits": [
+    "BodyArmourImplictTailwindOnStealth1"
+   ],
+   "armour": {
+    "armour": 0,
+    "evasion": 234,
+    "energy_shield": 72,
+    "movement_speed_%": -300
+   },
+   "img": "Art/2DItems/Armours/BodyArmours/Basetypes/BodyDexInt11.dds",
+   "size": [
+    2,
+    3
+   ],
+   "flask": null,
+   "weapon": null,
+   "spirit": null,
+   "req": {
+    "dex": 62,
+    "int": 62
+   }
+  },
+  {
+   "name": "Guardian Greathelm",
+   "name_es": "Gran yelmo de guardián",
+   "name_pt": "Elmo Grande do Guardião",
+   "name_fr": "Heaume de gardien",
+   "name_de": "Wächter-Großhelm",
+   "name_ru": "Большой шлем стража",
+   "name_ja": "守護者のグレートヘルム",
+   "name_ko": "수호병 대헬름",
+   "name_th": "Guardian Greathelm",
+   "name_zh": "守護者巨盔",
+   "name_tr": "Muhafız Büyük Miğferi",
+   "class": "Helmets",
+   "slots": [
+    "helmet"
+   ],
+   "level": 61,
+   "domain": 1,
+   "tags": [
+    "armour",
+    "default",
+    "helmet",
+    "str_armour",
+    "thebeast_basetype"
+   ],
+   "implicits": [],
+   "armour": {
+    "armour": 306,
+    "evasion": 0,
+    "energy_shield": 0,
+    "movement_speed_%": 0
+   },
+   "img": "Art/2DItems/Armours/Helmets/Basetypes/HelmetStr11.dds",
+   "size": [
+    2,
+    2
+   ],
+   "flask": null,
+   "weapon": null,
+   "spirit": null,
+   "req": {
+    "str": 86
+   }
+  },
+  {
    "name": "Plumed Cap",
    "name_es": "Capucha emplumada",
    "name_pt": "Gorro Emplumado",
@@ -42024,6 +44648,96 @@
    }
   },
   {
+   "name": "Gallant Helm",
+   "name_es": "Yelmo elegante",
+   "name_pt": "Elmo Galante",
+   "name_fr": "Casque galant",
+   "name_de": "Kavaliershelm",
+   "name_ru": "Шлем героя",
+   "name_ja": "勇士のヘルム",
+   "name_ko": "용맹한 헬름",
+   "name_th": "Gallant Helm",
+   "name_zh": "無畏之盔",
+   "name_tr": "Yiğit Miğferi",
+   "class": "Helmets",
+   "slots": [
+    "helmet"
+   ],
+   "level": 61,
+   "domain": 1,
+   "tags": [
+    "armour",
+    "default",
+    "helmet",
+    "str_dex_armour",
+    "thebeast_basetype"
+   ],
+   "implicits": [],
+   "armour": {
+    "armour": 169,
+    "evasion": 153,
+    "energy_shield": 0,
+    "movement_speed_%": 0
+   },
+   "img": "Art/2DItems/Armours/Helmets/Basetypes/HelmetStrDex08.dds",
+   "size": [
+    2,
+    2
+   ],
+   "flask": null,
+   "weapon": null,
+   "spirit": null,
+   "req": {
+    "str": 48,
+    "dex": 48
+   }
+  },
+  {
+   "name": "Archon Crown",
+   "name_es": "Corona de arconte",
+   "name_pt": "Coroa de Arconte",
+   "name_fr": "Couronne d'archonte",
+   "name_de": "Archon-Krone",
+   "name_ru": "Корона архонта",
+   "name_ja": "アルコンの冠",
+   "name_ko": "집정관 왕관",
+   "name_th": "Archon Crown",
+   "name_zh": "統治者之冠",
+   "name_tr": "Arkon Savaş Tacı",
+   "class": "Helmets",
+   "slots": [
+    "helmet"
+   ],
+   "level": 61,
+   "domain": 1,
+   "tags": [
+    "armour",
+    "default",
+    "helmet",
+    "str_int_armour",
+    "thebeast_basetype"
+   ],
+   "implicits": [],
+   "armour": {
+    "armour": 169,
+    "evasion": 0,
+    "energy_shield": 47,
+    "movement_speed_%": 0
+   },
+   "img": "Art/2DItems/Armours/Helmets/Basetypes/HelmetIntStr08.dds",
+   "size": [
+    2,
+    2
+   ],
+   "flask": null,
+   "weapon": null,
+   "spirit": null,
+   "req": {
+    "str": 48,
+    "int": 48
+   }
+  },
+  {
    "name": "Death Mask",
    "name_es": "Máscara de muerte",
    "name_pt": "Máscara da Morte",
@@ -42069,6 +44783,50 @@
    }
   },
   {
+   "name": "Destroyer Mitts",
+   "name_es": "Manoplas de destructor",
+   "name_pt": "Luvas do Destruidor",
+   "name_fr": "Paumelles de destructeur",
+   "name_de": "Zerstörer-Stulpenhandschuhe",
+   "name_ru": "Рукавицы разрушителя",
+   "name_ja": "破壊者のミット",
+   "name_ko": "파괴자 미트",
+   "name_th": "Destroyer Mitts",
+   "name_zh": "殘毀手套",
+   "name_tr": "Yıkıcı Tekparmak Eldiveni",
+   "class": "Gloves",
+   "slots": [
+    "gloves"
+   ],
+   "level": 61,
+   "domain": 1,
+   "tags": [
+    "armour",
+    "default",
+    "gloves",
+    "str_armour",
+    "thebeast_basetype"
+   ],
+   "implicits": [],
+   "armour": {
+    "armour": 153,
+    "evasion": 0,
+    "energy_shield": 0,
+    "movement_speed_%": 0
+   },
+   "img": "Art/2DItems/Armours/Gloves/Basetypes/GlovesStr08.dds",
+   "size": [
+    2,
+    2
+   ],
+   "flask": null,
+   "weapon": null,
+   "spirit": null,
+   "req": {
+    "str": 76
+   }
+  },
+  {
    "name": "Engraved Bracers",
    "name_es": "Brazales grabados",
    "name_pt": "Braçais Gravados",
@@ -42110,6 +44868,50 @@
    "spirit": null,
    "req": {
     "dex": 76
+   }
+  },
+  {
+   "name": "Adorned Gloves",
+   "name_es": "Guantes adornados",
+   "name_pt": "Luvas Adornadas",
+   "name_fr": "Gants adornés",
+   "name_de": "Geschmückte Handschuhe",
+   "name_ru": "Украшенные перчатки",
+   "name_ja": "装飾の手袋",
+   "name_ko": "치장된 장갑",
+   "name_th": "Adorned Gloves",
+   "name_zh": "奢華手套",
+   "name_tr": "<if:possessive>{Süslemeli Eldiveni}<else>{Süslemeli Eldiven}",
+   "class": "Gloves",
+   "slots": [
+    "gloves"
+   ],
+   "level": 61,
+   "domain": 1,
+   "tags": [
+    "armour",
+    "default",
+    "gloves",
+    "int_armour",
+    "thebeast_basetype"
+   ],
+   "implicits": [],
+   "armour": {
+    "armour": 0,
+    "evasion": 0,
+    "energy_shield": 43,
+    "movement_speed_%": 0
+   },
+   "img": "Art/2DItems/Armours/Gloves/Basetypes/GlovesInt08.dds",
+   "size": [
+    2,
+    2
+   ],
+   "flask": null,
+   "weapon": null,
+   "spirit": null,
+   "req": {
+    "int": 76
    }
   },
   {
@@ -42248,6 +45050,50 @@
    }
   },
   {
+   "name": "Totemic Greaves",
+   "name_es": "Grebas totémicas",
+   "name_pt": "Grevas Totêmicas",
+   "name_fr": "Grèves totémiques",
+   "name_de": "Totem-Beinschienen",
+   "name_ru": "Тотемные поножи",
+   "name_ja": "トーテムのグリーヴ",
+   "name_ko": "토템의 각반",
+   "name_th": "Totemic Greaves",
+   "name_zh": "圖騰脛甲",
+   "name_tr": "<if:possessive>{Totemik Zırhlı Tozluğu}<else>{Totemik Zırhlı Tozluk}",
+   "class": "Boots",
+   "slots": [
+    "boots"
+   ],
+   "level": 61,
+   "domain": 1,
+   "tags": [
+    "armour",
+    "boots",
+    "default",
+    "str_armour",
+    "thebeast_basetype"
+   ],
+   "implicits": [],
+   "armour": {
+    "armour": 230,
+    "evasion": 0,
+    "energy_shield": 0,
+    "movement_speed_%": 0
+   },
+   "img": "Art/2DItems/Armours/Boots/Basetypes/BootsStr08.dds",
+   "size": [
+    2,
+    2
+   ],
+   "flask": null,
+   "weapon": null,
+   "spirit": null,
+   "req": {
+    "str": 81
+   }
+  },
+  {
    "name": "Embroidered Boots",
    "name_es": "Botas bordadas",
    "name_pt": "Botas Bordadas",
@@ -42289,6 +45135,185 @@
    "spirit": null,
    "req": {
     "dex": 81
+   }
+  },
+  {
+   "name": "Elaborate Sandals",
+   "name_es": "Sandalias elaboradas",
+   "name_pt": "Sandálias Elaboradas",
+   "name_fr": "Sandales élaborées",
+   "name_de": "Kunstvolle Sandalen",
+   "name_ru": "Искусные сандалии",
+   "name_ja": "精巧なサンダル",
+   "name_ko": "정교한 샌들",
+   "name_th": "Elaborate Sandals",
+   "name_zh": "精美便鞋",
+   "name_tr": "<if:possessive>{Gösterişli Sandaleti}<else>{Gösterişli Sandalet}",
+   "class": "Boots",
+   "slots": [
+    "boots"
+   ],
+   "level": 61,
+   "domain": 1,
+   "tags": [
+    "armour",
+    "boots",
+    "default",
+    "int_armour",
+    "thebeast_basetype"
+   ],
+   "implicits": [],
+   "armour": {
+    "armour": 0,
+    "evasion": 0,
+    "energy_shield": 64,
+    "movement_speed_%": 0
+   },
+   "img": "Art/2DItems/Armours/Boots/Basetypes/BootsInt08.dds",
+   "size": [
+    2,
+    2
+   ],
+   "flask": null,
+   "weapon": null,
+   "spirit": null,
+   "req": {
+    "int": 81
+   }
+  },
+  {
+   "name": "Bold Sabatons",
+   "name_es": "Escarpes gruesos",
+   "name_pt": "Sabatões Ousados",
+   "name_fr": "Solerets massifs",
+   "name_de": "Robuste Eisenschuhe",
+   "name_ru": "Тяжёлые сабатоны",
+   "name_ja": "剛胆なサバトン",
+   "name_ko": "대담한 발 덮개",
+   "name_th": "Bold Sabatons",
+   "name_zh": "醒目鎧靴",
+   "name_tr": "<if:possessive>{Heybetli Zırhlı Çizmesi}<else>{Heybetli Zırhlı Çizme}",
+   "class": "Boots",
+   "slots": [
+    "boots"
+   ],
+   "level": 61,
+   "domain": 1,
+   "tags": [
+    "armour",
+    "boots",
+    "default",
+    "str_dex_armour",
+    "thebeast_basetype"
+   ],
+   "implicits": [],
+   "armour": {
+    "armour": 126,
+    "evasion": 115,
+    "energy_shield": 0,
+    "movement_speed_%": 0
+   },
+   "img": "Art/2DItems/Armours/Boots/Basetypes/BootsStrDex06.dds",
+   "size": [
+    2,
+    2
+   ],
+   "flask": null,
+   "weapon": null,
+   "spirit": null,
+   "req": {
+    "str": 45,
+    "dex": 45
+   }
+  },
+  {
+   "name": "Pious Leggings",
+   "name_es": "Botines piadosos",
+   "name_pt": "Perneiras Devotas",
+   "name_fr": "Jambières pieuses",
+   "name_de": "Fromme Beinlinge",
+   "name_ru": "Сапоги праведника",
+   "name_ja": "敬虔なレギンス",
+   "name_ko": "경건한 레깅스",
+   "name_th": "Pious Leggings",
+   "name_zh": "虔誠護腿",
+   "name_tr": "Dindar Bacaklığı",
+   "class": "Boots",
+   "slots": [
+    "boots"
+   ],
+   "level": 61,
+   "domain": 1,
+   "tags": [
+    "armour",
+    "boots",
+    "default",
+    "str_int_armour",
+    "thebeast_basetype"
+   ],
+   "implicits": [],
+   "armour": {
+    "armour": 126,
+    "evasion": 0,
+    "energy_shield": 35,
+    "movement_speed_%": 0
+   },
+   "img": "Art/2DItems/Armours/Boots/Basetypes/BootsIntStr06.dds",
+   "size": [
+    2,
+    2
+   ],
+   "flask": null,
+   "weapon": null,
+   "spirit": null,
+   "req": {
+    "str": 45,
+    "int": 45
+   }
+  },
+  {
+   "name": "Bladed Shoes",
+   "name_es": "Zapatos afilados",
+   "name_pt": "Sapatos Laminados",
+   "name_fr": "Chaussures à lames",
+   "name_de": "Klingenschuhe",
+   "name_ru": "Клинковые ботинки",
+   "name_ja": "刃付きシューズ",
+   "name_ko": "톱날 신발",
+   "name_th": "Bladed Shoes",
+   "name_zh": "片狀輕鞋",
+   "name_tr": "<if:possessive>{Bıçaklı Ayakkabısı}<else>{Bıçaklı Ayakkabı}",
+   "class": "Boots",
+   "slots": [
+    "boots"
+   ],
+   "level": 61,
+   "domain": 1,
+   "tags": [
+    "armour",
+    "boots",
+    "default",
+    "dex_int_armour",
+    "thebeast_basetype"
+   ],
+   "implicits": [],
+   "armour": {
+    "armour": 0,
+    "evasion": 115,
+    "energy_shield": 35,
+    "movement_speed_%": 0
+   },
+   "img": "Art/2DItems/Armours/Boots/Basetypes/BootsDexInt06.dds",
+   "size": [
+    2,
+    2
+   ],
+   "flask": null,
+   "weapon": null,
+   "spirit": null,
+   "req": {
+    "dex": 45,
+    "int": 45
    }
   },
   {
@@ -42337,6 +45362,199 @@
    "spirit": null,
    "req": {
     "str": 86
+   }
+  },
+  {
+   "name": "Grand Targe",
+   "name_es": "Targe grandioso",
+   "name_pt": "Tarja Imponente",
+   "name_fr": "Targe majestueuse",
+   "name_de": "Große Tartsche",
+   "name_ru": "Великолепный тарджет",
+   "name_ja": "大いなるタージ",
+   "name_ko": "우수한 타지",
+   "name_th": "Grand Targe",
+   "name_zh": "宏偉圓盾",
+   "name_tr": "<if:possessive>{Büyük Targesi}<else>{Büyük Targe}",
+   "class": "Targes",
+   "slots": [
+    "offhand"
+   ],
+   "level": 61,
+   "domain": 1,
+   "tags": [
+    "armour",
+    "default",
+    "shield",
+    "str_dex_armour",
+    "str_dex_shield",
+    "targe",
+    "thebeast_basetype"
+   ],
+   "implicits": [
+    "BucklerImplicitDisplayParry1"
+   ],
+   "armour": {
+    "armour": 105,
+    "evasion": 96,
+    "energy_shield": 0,
+    "movement_speed_%": -150
+   },
+   "block": 25,
+   "img": "Art/2DItems/Offhand/Shields/Shield11.dds",
+   "size": [
+    2,
+    3
+   ],
+   "flask": null,
+   "weapon": null,
+   "spirit": null,
+   "req": {
+    "str": 48,
+    "dex": 48
+   }
+  },
+  {
+   "name": "Deified Crest Shield",
+   "name_es": "Escudo heráldico endiosado",
+   "name_pt": "Escudo-brasão Deificado",
+   "name_fr": "Écu déifié",
+   "name_de": "Vergötterter Wappenschild",
+   "name_ru": "Гербовый щит божества",
+   "name_ja": "神聖なクレストシールド",
+   "name_ko": "신격화된 문양 방패",
+   "name_th": "Deified Crest Shield",
+   "name_zh": "神化紋章盾",
+   "name_tr": "Tanrılaşmış Armalı Kalkanı",
+   "class": "Crest Shields",
+   "slots": [
+    "offhand"
+   ],
+   "level": 61,
+   "domain": 1,
+   "tags": [
+    "armour",
+    "crest",
+    "default",
+    "shield",
+    "str_int_armour",
+    "str_int_shield",
+    "thebeast_basetype"
+   ],
+   "implicits": [
+    "ShieldImplicitDisplayRaiseShield1"
+   ],
+   "armour": {
+    "armour": 105,
+    "evasion": 0,
+    "energy_shield": 29,
+    "movement_speed_%": -150
+   },
+   "block": 25,
+   "img": "Art/2DItems/Offhand/Shields/Crest11.dds",
+   "size": [
+    2,
+    3
+   ],
+   "flask": null,
+   "weapon": null,
+   "spirit": null,
+   "req": {
+    "str": 48,
+    "int": 48
+   }
+  },
+  {
+   "name": "Aegis Buckler",
+   "name_es": "Broquel de égida",
+   "name_pt": "Broquel-égide",
+   "name_fr": "Bocle égide",
+   "name_de": "Ägis-Faustschild",
+   "name_ru": "Баклер эгиды",
+   "name_ja": "イージスバックラー",
+   "name_ko": "비호 버클러",
+   "name_th": "Aegis Buckler",
+   "name_zh": "神禦輕盾",
+   "name_tr": "<if:possessive>{Koruyucu Küçük Kalkanı}<else>{Koruyucu Küçük Kalkan}",
+   "class": "Bucklers",
+   "slots": [
+    "offhand"
+   ],
+   "level": 61,
+   "domain": 1,
+   "tags": [
+    "armour",
+    "buckler",
+    "default",
+    "dex_armour",
+    "dex_shield",
+    "shield",
+    "thebeast_basetype"
+   ],
+   "implicits": [
+    "BucklerImplicitDisplayParry1"
+   ],
+   "armour": {
+    "armour": 0,
+    "evasion": 139,
+    "energy_shield": 0,
+    "movement_speed_%": 0
+   },
+   "block": 20,
+   "img": "Art/2DItems/Offhand/Shields/Buckler13.dds",
+   "size": [
+    2,
+    2
+   ],
+   "flask": null,
+   "weapon": null,
+   "spirit": null,
+   "req": {
+    "dex": 86
+   }
+  },
+  {
+   "name": "Oracular Focus",
+   "name_es": "Foco oracular",
+   "name_pt": "Foco Oracular",
+   "name_fr": "Focus oraculaire",
+   "name_de": "Orakelhafter Fokus",
+   "name_ru": "Фокус оракула",
+   "name_ja": "神託のフォーカス",
+   "name_ko": "신탁의 집중구",
+   "name_th": "Oracular Focus",
+   "name_zh": "神諭法器",
+   "name_tr": "<if:possessive>{Kehanetsel Odağı}<else>{Kehanetsel Odak}",
+   "class": "Foci",
+   "slots": [
+    "offhand"
+   ],
+   "level": 61,
+   "domain": 1,
+   "tags": [
+    "armour",
+    "default",
+    "focus",
+    "int_armour",
+    "thebeast_basetype"
+   ],
+   "implicits": [],
+   "armour": {
+    "armour": 0,
+    "evasion": 0,
+    "energy_shield": 54,
+    "movement_speed_%": 0
+   },
+   "img": "Art/2DItems/Offhand/Foci/Basetypes/Focus13.dds",
+   "size": [
+    2,
+    3
+   ],
+   "flask": null,
+   "weapon": null,
+   "spirit": null,
+   "req": {
+    "int": 86
    }
   },
   {
@@ -42545,6 +45763,601 @@
    "spirit": null,
    "req": {
     "int": 86
+   }
+  },
+  {
+   "name": "Runeforged Glorious Plate",
+   "name_es": "Peto glorioso forjado con runas",
+   "name_pt": "Placas Gloriosas Runiforjadas",
+   "name_fr": "Cuirasse glorieuse runeforgée",
+   "name_de": "Runengeschmiedeter Prachtpanzer",
+   "name_ru": "Руннокованые великолепные латы",
+   "name_ja": "ルーンフォージの栄光のプレート",
+   "name_ko": "룬벼림 영광의 판금 갑옷",
+   "name_th": "Runeforged Glorious Plate",
+   "name_zh": "符鍛榮耀戰鎧",
+   "name_tr": "<if:possessive>{Ründövümlü Görkemli Zırhı}<else>{Ründövümlü Görkemli Zırh}",
+   "class": "Body Armours",
+   "slots": [
+    "body"
+   ],
+   "level": 61,
+   "domain": 1,
+   "tags": [
+    "armour",
+    "body_armour",
+    "default",
+    "runeforged",
+    "str_armour"
+   ],
+   "implicits": [
+    "BodyArmourImplicitGloryOnWarcry1"
+   ],
+   "armour": {
+    "armour": 351,
+    "evasion": 0,
+    "energy_shield": 0,
+    "movement_speed_%": -500,
+    "ward": 203
+   },
+   "img": "Art/2DItems/Armours/BodyArmours/Basetypes/BodyStr13.dds",
+   "size": [
+    2,
+    3
+   ],
+   "flask": null,
+   "weapon": null,
+   "spirit": null,
+   "req": {
+    "str": 113
+   }
+  },
+  {
+   "name": "Runeforged Reckoner Jacket",
+   "name_es": "Chaqueta de tormento forjada con runas",
+   "name_pt": "Jaqueta do Tormento Runiforjada",
+   "name_fr": "Veste du tourment runeforgée",
+   "name_de": "Runengeschmiedeter Folterrock",
+   "name_ru": "Руннокованый плащ мучителя",
+   "name_ja": "ルーンフォージの苦痛のジャケット",
+   "name_ko": "룬벼림 고통 재킷",
+   "name_th": "Runeforged Torment Jacket",
+   "name_zh": "符鍛苦難外衣",
+   "name_tr": "Ründövümlü İşkence Ceketi",
+   "class": "Body Armours",
+   "slots": [
+    "body"
+   ],
+   "level": 61,
+   "domain": 1,
+   "tags": [
+    "armour",
+    "body_armour",
+    "default",
+    "dex_int_armour",
+    "runeforged"
+   ],
+   "implicits": [
+    "BodyArmourImplictTailwindOnStealth1"
+   ],
+   "armour": {
+    "armour": 0,
+    "evasion": 199,
+    "energy_shield": 61,
+    "movement_speed_%": -300,
+    "ward": 163
+   },
+   "img": "Art/2DItems/Armours/BodyArmours/Basetypes/BodyDexInt11.dds",
+   "size": [
+    2,
+    3
+   ],
+   "flask": null,
+   "weapon": null,
+   "spirit": null,
+   "req": {
+    "dex": 62,
+    "int": 62
+   }
+  },
+  {
+   "name": "Runeforged Plumed Cap",
+   "name_es": "Capucha emplumada forjada con runas",
+   "name_pt": "Gorro Emplumado Runiforjado",
+   "name_fr": "Capuchon à plumes runeforgé",
+   "name_de": "Runengeschmiedete Federkappe",
+   "name_ru": "Руннокованый павлиний капюшон",
+   "name_ja": "ルーンフォージの羽根飾りの帽子",
+   "name_ko": "룬벼림 깃털 달린 모자",
+   "name_th": "Runeforged Plumed Cap",
+   "name_zh": "符鍛羽毛便帽",
+   "name_tr": "<if:possessive>{Ründövümlü Tüylü Şapkası}<else>{Ründövümlü Tüylü Şapka}",
+   "class": "Helmets",
+   "slots": [
+    "helmet"
+   ],
+   "level": 61,
+   "domain": 1,
+   "tags": [
+    "armour",
+    "default",
+    "dex_armour",
+    "helmet",
+    "runeforged"
+   ],
+   "implicits": [],
+   "armour": {
+    "armour": 0,
+    "evasion": 223,
+    "energy_shield": 0,
+    "movement_speed_%": 0,
+    "ward": 133
+   },
+   "img": "Art/2DItems/Armours/Helmets/Basetypes/HelmetDex11.dds",
+   "size": [
+    2,
+    2
+   ],
+   "flask": null,
+   "weapon": null,
+   "spirit": null,
+   "req": {
+    "dex": 86
+   }
+  },
+  {
+   "name": "Runeforged Magus Tiara",
+   "name_es": "Tiara de magus forjada con runas",
+   "name_pt": "Tiara do Mago Runiforjada",
+   "name_fr": "Tiare de mage runeforgée",
+   "name_de": "Runengeschmiedete Magustiara",
+   "name_ru": "Руннокованая тиара волшебника",
+   "name_ja": "ルーンフォージの魔導士のティアラ",
+   "name_ko": "룬벼림 신관 티아라",
+   "name_th": "Runeforged Magus Tiara",
+   "name_zh": "符鍛瑪格思頭冠",
+   "name_tr": "Ründövümlü Büyücü Tacı",
+   "class": "Helmets",
+   "slots": [
+    "helmet"
+   ],
+   "level": 61,
+   "domain": 1,
+   "tags": [
+    "armour",
+    "default",
+    "helmet",
+    "int_armour",
+    "runeforged"
+   ],
+   "implicits": [],
+   "armour": {
+    "armour": 0,
+    "evasion": 0,
+    "energy_shield": 69,
+    "movement_speed_%": 0,
+    "ward": 133
+   },
+   "img": "Art/2DItems/Armours/Helmets/Basetypes/HelmetInt11.dds",
+   "size": [
+    2,
+    2
+   ],
+   "flask": null,
+   "weapon": null,
+   "spirit": null,
+   "req": {
+    "int": 86
+   }
+  },
+  {
+   "name": "Runeforged Gallant Helm",
+   "name_es": "Yelmo elegante forjado con runas",
+   "name_pt": "Elmo Galante Runiforjado",
+   "name_fr": "Casque galant runeforgé",
+   "name_de": "Runengeschmiedeter Kavaliershelm",
+   "name_ru": "Руннокованый шлем героя",
+   "name_ja": "ルーンフォージの勇士のヘルム",
+   "name_ko": "룬벼림 용맹한 헬름",
+   "name_th": "Runeforged Gallant Helm",
+   "name_zh": "符鍛無畏之盔",
+   "name_tr": "Ründövümlü Yiğit Miğferi",
+   "class": "Helmets",
+   "slots": [
+    "helmet"
+   ],
+   "level": 61,
+   "domain": 1,
+   "tags": [
+    "armour",
+    "default",
+    "helmet",
+    "runeforged",
+    "str_dex_armour"
+   ],
+   "implicits": [],
+   "armour": {
+    "armour": 152,
+    "evasion": 138,
+    "energy_shield": 0,
+    "movement_speed_%": 0,
+    "ward": 85
+   },
+   "img": "Art/2DItems/Armours/Helmets/Basetypes/HelmetStrDex08.dds",
+   "size": [
+    2,
+    2
+   ],
+   "flask": null,
+   "weapon": null,
+   "spirit": null,
+   "req": {
+    "str": 48,
+    "dex": 48
+   }
+  },
+  {
+   "name": "Runeforged Death Mask",
+   "name_es": "Máscara de muerte forjada con runas",
+   "name_pt": "Máscara da Morte Runiforjada",
+   "name_fr": "Masque mortuaire runeforgé",
+   "name_de": "Runengeschmiedete Todesmaske",
+   "name_ru": "Руннокованая маска смерти",
+   "name_ja": "ルーンフォージのデスマスク",
+   "name_ko": "룬벼림 죽음 가면",
+   "name_th": "Runeforged Death Mask",
+   "name_zh": "符鍛死亡之面",
+   "name_tr": "Ründövümlü Ölüm Maskesi",
+   "class": "Helmets",
+   "slots": [
+    "helmet"
+   ],
+   "level": 61,
+   "domain": 1,
+   "tags": [
+    "armour",
+    "default",
+    "dex_int_armour",
+    "helmet",
+    "runeforged"
+   ],
+   "implicits": [],
+   "armour": {
+    "armour": 0,
+    "evasion": 138,
+    "energy_shield": 42,
+    "movement_speed_%": 0,
+    "ward": 85
+   },
+   "img": "Art/2DItems/Armours/Helmets/Basetypes/HelmetDexInt08.dds",
+   "size": [
+    2,
+    2
+   ],
+   "flask": null,
+   "weapon": null,
+   "spirit": null,
+   "req": {
+    "dex": 48,
+    "int": 48
+   }
+  },
+  {
+   "name": "Runeforged Engraved Bracers",
+   "name_es": "Brazales grabados forjados con runas",
+   "name_pt": "Braçais Gravados Runiforjados",
+   "name_fr": "Brassards gravés runeforgés",
+   "name_de": "Runengeschmiedete Gravierte Armschienen",
+   "name_ru": "Руннокованые резные наручи",
+   "name_ja": "ルーンフォージの彫刻の弓籠手",
+   "name_ko": "룬벼림 아로새긴 팔보호구",
+   "name_th": "Runeforged Engraved Bracers",
+   "name_zh": "符鍛紋刻護腕",
+   "name_tr": "<if:possessive>{Ründövümlü İşlemeli Kolçağı}<else>{Ründövümlü İşlemeli Kolçak}",
+   "class": "Gloves",
+   "slots": [
+    "gloves"
+   ],
+   "level": 61,
+   "domain": 1,
+   "tags": [
+    "armour",
+    "default",
+    "dex_armour",
+    "gloves",
+    "runeforged"
+   ],
+   "implicits": [],
+   "armour": {
+    "armour": 0,
+    "evasion": 128,
+    "energy_shield": 0,
+    "movement_speed_%": 0,
+    "ward": 48
+   },
+   "img": "Art/2DItems/Armours/Gloves/Basetypes/GlovesDex08.dds",
+   "size": [
+    2,
+    2
+   ],
+   "flask": null,
+   "weapon": null,
+   "spirit": null,
+   "req": {
+    "dex": 76
+   }
+  },
+  {
+   "name": "Runeforged Adorned Gloves",
+   "name_es": "Guantes adornados forjados con runas",
+   "name_pt": "Luvas Adornadas Runiforjadas",
+   "name_fr": "Gants adornés runeforgés",
+   "name_de": "Runengeschmiedete Geschmückte Handschuhe",
+   "name_ru": "Руннокованые украшенные перчатки",
+   "name_ja": "ルーンフォージの装飾の手袋",
+   "name_ko": "룬벼림 치장된 장갑",
+   "name_th": "Runeforged Adorned Gloves",
+   "name_zh": "符鍛奢華手套",
+   "name_tr": "<if:possessive>{Ründövümlü Süslemeli Eldiveni}<else>{Ründövümlü Süslemeli Eldiven}",
+   "class": "Gloves",
+   "slots": [
+    "gloves"
+   ],
+   "level": 61,
+   "domain": 1,
+   "tags": [
+    "armour",
+    "default",
+    "gloves",
+    "int_armour",
+    "runeforged"
+   ],
+   "implicits": [],
+   "armour": {
+    "armour": 0,
+    "evasion": 0,
+    "energy_shield": 39,
+    "movement_speed_%": 0,
+    "ward": 48
+   },
+   "img": "Art/2DItems/Armours/Gloves/Basetypes/GlovesInt08.dds",
+   "size": [
+    2,
+    2
+   ],
+   "flask": null,
+   "weapon": null,
+   "spirit": null,
+   "req": {
+    "int": 76
+   }
+  },
+  {
+   "name": "Runeforged Ornate Gauntlets",
+   "name_es": "Guanteletes ornamentados forjados con runas",
+   "name_pt": "Manoplas Ornadas Runiforjadas",
+   "name_fr": "Gantelets ornés runeforgés",
+   "name_de": "Runengeschmiedete Verzierte Panzerhandschuhe",
+   "name_ru": "Руннокованые изысканные перчатки",
+   "name_ja": "ルーンフォージの装飾のガントレット",
+   "name_ko": "룬벼림 화려한 건틀릿",
+   "name_th": "Runeforged Ornate Gauntlets",
+   "name_zh": "符鍛華麗護手",
+   "name_tr": "<if:possessive>{Ründövümlü İşlemeli Zırhlı Eldiveni}<else>{Ründövümlü İşlemeli Zırhlı Eldiven}",
+   "class": "Gloves",
+   "slots": [
+    "gloves"
+   ],
+   "level": 61,
+   "domain": 1,
+   "tags": [
+    "armour",
+    "default",
+    "gloves",
+    "runeforged",
+    "str_dex_armour"
+   ],
+   "implicits": [],
+   "armour": {
+    "armour": 78,
+    "evasion": 70,
+    "energy_shield": 0,
+    "movement_speed_%": 0,
+    "ward": 48
+   },
+   "img": "Art/2DItems/Armours/Gloves/Basetypes/GlovesStrDex06.dds",
+   "size": [
+    2,
+    2
+   ],
+   "flask": null,
+   "weapon": null,
+   "spirit": null,
+   "req": {
+    "str": 42,
+    "dex": 42
+   }
+  },
+  {
+   "name": "Runeforged Embroidered Boots",
+   "name_es": "Botas bordadas forjadas con runas",
+   "name_pt": "Botas Bordadas Runiforjadas",
+   "name_fr": "Bottes brodées runeforgées",
+   "name_de": "Runengeschmiedete Bestickte Stiefel",
+   "name_ru": "Руннокованые расшитые сапоги",
+   "name_ja": "ルーンフォージの刺繍入りブーツ",
+   "name_ko": "룬벼림 수놓은 장화",
+   "name_th": "Runeforged Embroidered Boots",
+   "name_zh": "符鍛刺繡長靴",
+   "name_tr": "<if:possessive>{Ründövümlü Nakışlı Çizmesi}<else>{Ründövümlü Nakışlı Çizme}",
+   "class": "Boots",
+   "slots": [
+    "boots"
+   ],
+   "level": 61,
+   "domain": 1,
+   "tags": [
+    "armour",
+    "boots",
+    "default",
+    "dex_armour",
+    "runeforged"
+   ],
+   "implicits": [],
+   "armour": {
+    "armour": 0,
+    "evasion": 188,
+    "energy_shield": 0,
+    "movement_speed_%": 0,
+    "ward": 70
+   },
+   "img": "Art/2DItems/Armours/Boots/Basetypes/BootsDex08.dds",
+   "size": [
+    2,
+    2
+   ],
+   "flask": null,
+   "weapon": null,
+   "spirit": null,
+   "req": {
+    "dex": 81
+   }
+  },
+  {
+   "name": "Runeforged Elaborate Sandals",
+   "name_es": "Sandalias elaboradas forjadas con runas",
+   "name_pt": "Sandálias Elaboradas Runiforjadas",
+   "name_fr": "Sandales élaborées runeforgées",
+   "name_de": "Runengeschmiedete Kunstvolle Sandalen",
+   "name_ru": "Руннокованые искусные сандалии",
+   "name_ja": "ルーンフォージの精巧なサンダル",
+   "name_ko": "룬벼림 정교한 샌들",
+   "name_th": "Runeforged Elaborate Sandals",
+   "name_zh": "符鍛精美便鞋",
+   "name_tr": "<if:possessive>{Ründövümlü Gösterişli Sandaleti}<else>{Ründövümlü Gösterişli Sandalet}",
+   "class": "Boots",
+   "slots": [
+    "boots"
+   ],
+   "level": 61,
+   "domain": 1,
+   "tags": [
+    "armour",
+    "boots",
+    "default",
+    "int_armour",
+    "runeforged"
+   ],
+   "implicits": [],
+   "armour": {
+    "armour": 0,
+    "evasion": 0,
+    "energy_shield": 58,
+    "movement_speed_%": 0,
+    "ward": 70
+   },
+   "img": "Art/2DItems/Armours/Boots/Basetypes/BootsInt08.dds",
+   "size": [
+    2,
+    2
+   ],
+   "flask": null,
+   "weapon": null,
+   "spirit": null,
+   "req": {
+    "int": 81
+   }
+  },
+  {
+   "name": "Runeforged Bold Sabatons",
+   "name_es": "Escarpes gruesos forjados con runas",
+   "name_pt": "Sabatões Ousados Runiforjados",
+   "name_fr": "Solerets massifs runeforgés",
+   "name_de": "Runengeschmiedete Robuste Eisenschuhe",
+   "name_ru": "Руннокованые тяжёлые сабатоны",
+   "name_ja": "ルーンフォージの剛胆なサバトン",
+   "name_ko": "룬벼림 대담한 발 덮개",
+   "name_th": "Runeforged Bold Sabatons",
+   "name_zh": "符鍛醒目鎧靴",
+   "name_tr": "<if:possessive>{Ründövümlü Heybetli Zırhlı Çizmesi}<else>{Ründövümlü Heybetli Zırhlı Çizme}",
+   "class": "Boots",
+   "slots": [
+    "boots"
+   ],
+   "level": 61,
+   "domain": 1,
+   "tags": [
+    "armour",
+    "boots",
+    "default",
+    "runeforged",
+    "str_dex_armour"
+   ],
+   "implicits": [],
+   "armour": {
+    "armour": 114,
+    "evasion": 103,
+    "energy_shield": 0,
+    "movement_speed_%": 0,
+    "ward": 70
+   },
+   "img": "Art/2DItems/Armours/Boots/Basetypes/BootsStrDex06.dds",
+   "size": [
+    2,
+    2
+   ],
+   "flask": null,
+   "weapon": null,
+   "spirit": null,
+   "req": {
+    "str": 45,
+    "dex": 45
+   }
+  },
+  {
+   "name": "Runeforged Pious Leggings",
+   "name_es": "Botines piadosos forjados con runas",
+   "name_pt": "Perneiras Devotas Runiforjadas",
+   "name_fr": "Jambières pieuses runeforgées",
+   "name_de": "Runengeschmiedete Fromme Beinlinge",
+   "name_ru": "Руннокованые сапоги праведника",
+   "name_ja": "ルーンフォージの敬虔なレギンス",
+   "name_ko": "룬벼림 경건한 레깅스",
+   "name_th": "Runeforged Pious Leggings",
+   "name_zh": "符鍛虔誠護腿",
+   "name_tr": "Ründövümlü Dindar Bacaklığı",
+   "class": "Boots",
+   "slots": [
+    "boots"
+   ],
+   "level": 61,
+   "domain": 1,
+   "tags": [
+    "armour",
+    "boots",
+    "default",
+    "runeforged",
+    "str_int_armour"
+   ],
+   "implicits": [],
+   "armour": {
+    "armour": 114,
+    "evasion": 0,
+    "energy_shield": 32,
+    "movement_speed_%": 0,
+    "ward": 70
+   },
+   "img": "Art/2DItems/Armours/Boots/Basetypes/BootsIntStr06.dds",
+   "size": [
+    2,
+    2
+   ],
+   "flask": null,
+   "weapon": null,
+   "spirit": null,
+   "req": {
+    "str": 45,
+    "int": 45
    }
   },
   {
@@ -42819,6 +46632,50 @@
    "spirit": null,
    "req": {
     "dex": 85
+   }
+  },
+  {
+   "name": "Twilight Tiara",
+   "name_es": "Tiara crepuscular",
+   "name_pt": "Tiara do Crepúsculo",
+   "name_fr": "Tiare du crépuscule",
+   "name_de": "Zwielichttiara",
+   "name_ru": "Сумеречная тиара",
+   "name_ja": "黄昏のティアラ",
+   "name_ko": "황혼 티아라",
+   "name_th": "Twilight Tiara",
+   "name_zh": "暮光頭冠",
+   "name_tr": "Alacakaranlık Tacı",
+   "class": "Helmets",
+   "slots": [
+    "helmet"
+   ],
+   "level": 59,
+   "domain": 1,
+   "tags": [
+    "armour",
+    "default",
+    "helmet",
+    "int_armour",
+    "oriath_basetype"
+   ],
+   "implicits": [],
+   "armour": {
+    "armour": 0,
+    "evasion": 0,
+    "energy_shield": 84,
+    "movement_speed_%": 0
+   },
+   "img": "Art/2DItems/Armours/Helmets/Basetypes/HelmetInt10.dds",
+   "size": [
+    2,
+    2
+   ],
+   "flask": null,
+   "weapon": null,
+   "spirit": null,
+   "req": {
+    "int": 83
    }
   },
   {
@@ -45830,6 +49687,52 @@
    }
   },
   {
+   "name": "Precise Greathammer",
+   "name_es": "Gran martillo preciso",
+   "name_pt": "Martelo Grande Preciso",
+   "name_fr": "Grand marteau précis",
+   "name_de": "Präziser Großhammer",
+   "name_ru": "Тяжёлый чекан",
+   "name_ja": "精密なグレートハンマー",
+   "name_ko": "정확한 대망치",
+   "name_th": "Precise Greathammer",
+   "name_zh": "精準巨錘",
+   "name_tr": "<if:possessive>{İsabetli Büyük Çekici}<else>{İsabetli Büyük Çekiç}",
+   "class": "Two Hand Maces",
+   "slots": [
+    "weapon"
+   ],
+   "level": 58,
+   "domain": 1,
+   "tags": [
+    "default",
+    "mace",
+    "oriath_basetype",
+    "two_hand_weapon",
+    "twohand",
+    "weapon"
+   ],
+   "implicits": [],
+   "armour": null,
+   "img": "Art/2DItems/Weapons/TwoHandWeapons/TwoHandMaces/Basetypes/2HMace12.dds",
+   "size": [
+    2,
+    4
+   ],
+   "flask": null,
+   "weapon": {
+    "crit": 8.0,
+    "attack_time_ms": 870,
+    "min": 74,
+    "max": 101,
+    "range": 15
+   },
+   "spirit": null,
+   "req": {
+    "str": 102
+   }
+  },
+  {
    "name": "Striking Spear",
    "name_es": "Lanza impactante",
    "name_pt": "Lança de Impacto",
@@ -45936,6 +49839,55 @@
    }
   },
   {
+   "name": "Graceful Quarterstaff",
+   "name_es": "Bastón grácil",
+   "name_pt": "Bastão Gracioso",
+   "name_fr": "Bâton de combat gracieux",
+   "name_de": "Anmutiger Kampfstab",
+   "name_ru": "Изящный боевой посох",
+   "name_ja": "優雅なクォータースタッフ",
+   "name_ko": "우아한 육척봉",
+   "name_th": "Graceful Quarterstaff",
+   "name_zh": "優雅細杖",
+   "name_tr": "Zarif Dövüş Sopası",
+   "class": "Quarterstaves",
+   "slots": [
+    "weapon"
+   ],
+   "level": 58,
+   "domain": 1,
+   "tags": [
+    "default",
+    "oriath_basetype",
+    "two_hand_weapon",
+    "twohand",
+    "warstaff",
+    "weapon"
+   ],
+   "implicits": [
+    "QuarterstaffImplicitTailwindPerCombo1"
+   ],
+   "armour": null,
+   "img": "Art/2DItems/Weapons/TwoHandWeapons/WarStaves/Warstaff12.dds",
+   "size": [
+    2,
+    4
+   ],
+   "flask": null,
+   "weapon": {
+    "crit": 12.0,
+    "attack_time_ms": 741,
+    "min": 42,
+    "max": 78,
+    "range": 14
+   },
+   "spirit": null,
+   "req": {
+    "dex": 80,
+    "int": 32
+   }
+  },
+  {
    "name": "Sanctified Staff",
    "name_es": "Báculo santificado",
    "name_pt": "Cajado Santificado",
@@ -45974,6 +49926,144 @@
    "grants": [
     "Consecrate"
    ]
+  },
+  {
+   "name": "Greatbow",
+   "name_es": "Arco largo",
+   "name_pt": "Arco Grande",
+   "name_fr": "Grand arc",
+   "name_de": "Großbogen",
+   "name_ru": "Большой лук",
+   "name_ja": "グレートボウ",
+   "name_ko": "대궁",
+   "name_th": "Greatbow",
+   "name_zh": "雙肢弓",
+   "name_tr": "<if:possessive>{Büyük Yayı}<else>{Büyük Yay}",
+   "class": "Bows",
+   "slots": [
+    "weapon"
+   ],
+   "level": 58,
+   "domain": 1,
+   "tags": [
+    "bow",
+    "default",
+    "oriath_basetype",
+    "ranged",
+    "two_hand_weapon",
+    "twohand",
+    "weapon"
+   ],
+   "implicits": [
+    "BowImplicitMaximumQualityReducedRange1"
+   ],
+   "armour": null,
+   "img": "Art/2DItems/Weapons/TwoHandWeapons/Bows/Basetypes/Bow12.dds",
+   "size": [
+    2,
+    4
+   ],
+   "flask": null,
+   "weapon": {
+    "crit": 6.5,
+    "attack_time_ms": 909,
+    "min": 33,
+    "max": 68,
+    "range": 120
+   },
+   "spirit": null,
+   "req": {
+    "str": 66,
+    "dex": 66
+   }
+  },
+  {
+   "name": "Chronal Sceptre",
+   "name_es": "Cetro temporal",
+   "name_pt": "Cetro Cronal",
+   "name_fr": "Sceptre chronal",
+   "name_de": "Chronales Zepter",
+   "name_ru": "Скипетр времени",
+   "name_ja": "時のセプター",
+   "name_ko": "시간 셉터",
+   "name_th": "Chronal Sceptre",
+   "name_zh": "時序權杖",
+   "name_tr": "<if:possessive>{Zaman Bükümlü Septeri}<else>{Zaman Bükümlü Septer}",
+   "class": "Sceptres",
+   "slots": [
+    "weapon",
+    "offhand"
+   ],
+   "level": 58,
+   "domain": 1,
+   "tags": [
+    "default",
+    "onehand",
+    "sceptre"
+   ],
+   "implicits": [],
+   "armour": null,
+   "img": "Art/2DItems/Weapons/OneHandWeapons/Scepters/Basetypes/Sceptre12.dds",
+   "size": [
+    2,
+    3
+   ],
+   "flask": null,
+   "weapon": null,
+   "spirit": 100,
+   "req": {
+    "int": 102
+   },
+   "grants": [
+    "Transience"
+   ]
+  },
+  {
+   "name": "Wingbeat Talisman",
+   "name_es": "Talismán golpealado",
+   "name_pt": "Talismã Bateasas",
+   "name_fr": "Talisman ailebattue",
+   "name_de": "Flügelschlag-Talisman",
+   "name_ru": "Крылатый талисман",
+   "name_ja": "翼撃のタリスマン",
+   "name_ko": "날갯짓 부적",
+   "name_th": "Wingbeat Talisman",
+   "name_zh": "振翼魔符",
+   "name_tr": "<if:possessive>{Kanat Çırpışı Talismanı}<else>{Kanat Çırpışı Talisman}",
+   "class": "Talismans",
+   "slots": [
+    "weapon"
+   ],
+   "level": 58,
+   "domain": 1,
+   "tags": [
+    "default",
+    "oriath_basetype",
+    "talisman",
+    "two_hand_weapon",
+    "twohand",
+    "weapon"
+   ],
+   "implicits": [],
+   "armour": null,
+   "img": "Art/2DItems/Offhand/Talismans/WingbeatTalisman.dds",
+   "size": [
+    2,
+    2
+   ],
+   "flask": null,
+   "weapon": {
+    "crit": 7.0,
+    "attack_time_ms": 800,
+    "min": 50,
+    "max": 93,
+    "range": 12
+   },
+   "spirit": null,
+   "req": {
+    "str": 66,
+    "int": 47
+   }
   },
   {
    "name": "Champion Cuirass",
@@ -46022,6 +50112,52 @@
    }
   },
   {
+   "name": "Hardleather Coat",
+   "name_es": "Coselete de cuero duro",
+   "name_pt": "Casaco de Couro Duro",
+   "name_fr": "Pardessus en cuir durci",
+   "name_de": "Hartleder-Wams",
+   "name_ru": "Куртка из грубой кожи",
+   "name_ja": "ハードレザーコート",
+   "name_ko": "경화가죽 외투",
+   "name_th": "Hardleather Coat",
+   "name_zh": "硬皮外套",
+   "name_tr": "<if:possessive>{Sert Deri Paltosu}<else>{Sert Deri Palto}",
+   "class": "Body Armours",
+   "slots": [
+    "body"
+   ],
+   "level": 58,
+   "domain": 1,
+   "tags": [
+    "armour",
+    "body_armour",
+    "default",
+    "dex_armour",
+    "oriath_basetype"
+   ],
+   "implicits": [
+    "BodyArmourImplicitDeflection1"
+   ],
+   "armour": {
+    "armour": 0,
+    "evasion": 405,
+    "energy_shield": 0,
+    "movement_speed_%": -300
+   },
+   "img": "Art/2DItems/Armours/BodyArmours/Basetypes/BodyDex12.dds",
+   "size": [
+    2,
+    3
+   ],
+   "flask": null,
+   "weapon": null,
+   "spirit": null,
+   "req": {
+    "dex": 92
+   }
+  },
+  {
    "name": "Scholar's Raiment",
    "name_es": "Atuendo del erudito",
    "name_pt": "Indumentária do Erudito",
@@ -46063,6 +50199,190 @@
    "spirit": null,
    "req": {
     "int": 92
+   }
+  },
+  {
+   "name": "Gladiator Armour",
+   "name_es": "Armadura de gladiador",
+   "name_pt": "Armadura do Gladiador",
+   "name_fr": "Armure de gladiateur",
+   "name_de": "Gladiatorrüstung",
+   "name_ru": "Броня гладиатора",
+   "name_ja": "剣闘士の鎧",
+   "name_ko": "검투사 방어구",
+   "name_th": "Gladiator Armour",
+   "name_zh": "衛士護甲",
+   "name_tr": "Gladyatör Zırhlı Ceketi",
+   "class": "Body Armours",
+   "slots": [
+    "body"
+   ],
+   "level": 58,
+   "domain": 1,
+   "tags": [
+    "armour",
+    "body_armour",
+    "default",
+    "oriath_basetype",
+    "str_dex_armour"
+   ],
+   "implicits": [
+    "BodyArmourImplicitGloryWhenHit1"
+   ],
+   "armour": {
+    "armour": 245,
+    "evasion": 223,
+    "energy_shield": 0,
+    "movement_speed_%": -400
+   },
+   "img": "Art/2DItems/Armours/BodyArmours/Basetypes/BodyStrDex10.dds",
+   "size": [
+    2,
+    3
+   ],
+   "flask": null,
+   "weapon": null,
+   "spirit": null,
+   "req": {
+    "str": 51,
+    "dex": 51
+   }
+  },
+  {
+   "name": "Monastic Garb",
+   "name_es": "Traje monasterial",
+   "name_pt": "Veste Monástica",
+   "name_fr": "Tenue monastique",
+   "name_de": "Klösterliche Gewandung",
+   "name_ru": "Монастырское одеяние",
+   "name_ja": "修道士の服",
+   "name_ko": "수도원 의복",
+   "name_th": "Monastic Garb",
+   "name_zh": "僧侶裝束",
+   "name_tr": "Manastır Kıyafeti",
+   "class": "Body Armours",
+   "slots": [
+    "body"
+   ],
+   "level": 58,
+   "domain": 1,
+   "tags": [
+    "armour",
+    "body_armour",
+    "default",
+    "dex_int_armour",
+    "oriath_basetype"
+   ],
+   "implicits": [],
+   "armour": {
+    "armour": 0,
+    "evasion": 223,
+    "energy_shield": 69,
+    "movement_speed_%": -300
+   },
+   "img": "Art/2DItems/Armours/BodyArmours/Basetypes/BodyDexInt10.dds",
+   "size": [
+    2,
+    3
+   ],
+   "flask": null,
+   "weapon": null,
+   "spirit": null,
+   "req": {
+    "dex": 51,
+    "int": 51
+   }
+  },
+  {
+   "name": "Goliath Greathelm",
+   "name_es": "Gran yelmo de goliat",
+   "name_pt": "Elmo Grande do Gigante",
+   "name_fr": "Heaume de goliath",
+   "name_de": "Goliath-Großhelm",
+   "name_ru": "Большой шлем голиафа",
+   "name_ja": "ゴライアスのグレートヘルム",
+   "name_ko": "골리앗 대헬름",
+   "name_th": "Goliath Greathelm",
+   "name_zh": "巨靈巨盔",
+   "name_tr": "Golyat Büyük Miğferi",
+   "class": "Helmets",
+   "slots": [
+    "helmet"
+   ],
+   "level": 58,
+   "domain": 1,
+   "tags": [
+    "armour",
+    "default",
+    "helmet",
+    "oriath_basetype",
+    "str_armour"
+   ],
+   "implicits": [],
+   "armour": {
+    "armour": 293,
+    "evasion": 0,
+    "energy_shield": 0,
+    "movement_speed_%": 0
+   },
+   "img": "Art/2DItems/Armours/Helmets/Basetypes/HelmetStr10.dds",
+   "size": [
+    2,
+    2
+   ],
+   "flask": null,
+   "weapon": null,
+   "spirit": null,
+   "req": {
+    "str": 82
+   }
+  },
+  {
+   "name": "Defiant Tower Shield",
+   "name_es": "Escudo torre desafiante",
+   "name_pt": "Escudo Torreão do Desafiante",
+   "name_fr": "Pavois de défiance",
+   "name_de": "Kühner Turmschild",
+   "name_ru": "Непокорный ростовой щит",
+   "name_ja": "反抗のタワーシールド",
+   "name_ko": "저항 거대 방패",
+   "name_th": "Defiant Tower Shield",
+   "name_zh": "忤逆塔盾",
+   "name_tr": "Boyun Eğmez Kule Kalkanı",
+   "class": "Tower Shields",
+   "slots": [
+    "offhand"
+   ],
+   "level": 58,
+   "domain": 1,
+   "tags": [
+    "armour",
+    "default",
+    "oriath_basetype",
+    "shield",
+    "str_armour",
+    "str_shield"
+   ],
+   "implicits": [
+    "ShieldImplicitDisplayRaiseShield1"
+   ],
+   "armour": {
+    "armour": 183,
+    "evasion": 0,
+    "energy_shield": 0,
+    "movement_speed_%": -300
+   },
+   "block": 26,
+   "img": "Art/2DItems/Offhand/Shields/Tower12.dds",
+   "size": [
+    2,
+    4
+   ],
+   "flask": null,
+   "weapon": null,
+   "spirit": null,
+   "req": {
+    "str": 82
    }
   },
   {
@@ -46145,6 +50465,189 @@
    "spirit": null,
    "req": {
     "str": 92
+   }
+  },
+  {
+   "name": "Runeforged Hardleather Coat",
+   "name_es": "Coselete de cuero duro forjado con runas",
+   "name_pt": "Casaco de Couro Duro Runiforjado",
+   "name_fr": "Pardessus en cuir durci runeforgé",
+   "name_de": "Runengeschmiedetes Hartleder-Wams",
+   "name_ru": "Руннокованая куртка из грубой кожи",
+   "name_ja": "ルーンフォージのハードレザーコート",
+   "name_ko": "룬벼림 경화가죽 외투",
+   "name_th": "Runeforged Hardleather Coat",
+   "name_zh": "符鍛硬皮外套",
+   "name_tr": "<if:possessive>{Ründövümlü Sert Deri Paltosu}<else>{Ründövümlü Sert Deri Palto}",
+   "class": "Body Armours",
+   "slots": [
+    "body"
+   ],
+   "level": 58,
+   "domain": 1,
+   "tags": [
+    "armour",
+    "body_armour",
+    "default",
+    "dex_armour",
+    "runeforged"
+   ],
+   "implicits": [
+    "BodyArmourImplicitDeflection1"
+   ],
+   "armour": {
+    "armour": 0,
+    "evasion": 365,
+    "energy_shield": 0,
+    "movement_speed_%": -300,
+    "ward": 117
+   },
+   "img": "Art/2DItems/Armours/BodyArmours/Basetypes/BodyDex12.dds",
+   "size": [
+    2,
+    3
+   ],
+   "flask": null,
+   "weapon": null,
+   "spirit": null,
+   "req": {
+    "dex": 92
+   }
+  },
+  {
+   "name": "Runeforged Scholar's Raiment",
+   "name_es": "Atuendo del erudito forjado con runas",
+   "name_pt": "Indumentária do Erudito Runiforjada",
+   "name_fr": "Vêtement d'érudit runeforgé",
+   "name_de": "Runengeschmiedetes Gelehrtengewand",
+   "name_ru": "Руннокованое одеяние учёного",
+   "name_ja": "ルーンフォージの学者の装束",
+   "name_ko": "룬벼림 학자의 의복",
+   "name_th": "Runeforged Scholar's Raiment",
+   "name_zh": "符鍛學士法衣",
+   "name_tr": "Ründövümlü Âlim Elbisesi",
+   "class": "Body Armours",
+   "slots": [
+    "body"
+   ],
+   "level": 58,
+   "domain": 1,
+   "tags": [
+    "armour",
+    "body_armour",
+    "default",
+    "int_armour",
+    "runeforged"
+   ],
+   "implicits": [],
+   "armour": {
+    "armour": 0,
+    "evasion": 0,
+    "energy_shield": 113,
+    "movement_speed_%": -300,
+    "ward": 117
+   },
+   "img": "Art/2DItems/Armours/BodyArmours/Basetypes/BodyInt12.dds",
+   "size": [
+    2,
+    3
+   ],
+   "flask": null,
+   "weapon": null,
+   "spirit": null,
+   "req": {
+    "int": 92
+   }
+  },
+  {
+   "name": "Runeforged Monastic Garb",
+   "name_es": "Traje monasterial forjado con runas",
+   "name_pt": "Veste Monástica Runiforjada",
+   "name_fr": "Tenue monastique runeforgée",
+   "name_de": "Runengeschmiedete Klösterliche Gewandung",
+   "name_ru": "Руннокованое монастырское одеяние",
+   "name_ja": "ルーンフォージの修道士の服",
+   "name_ko": "룬벼림 수도원 의복",
+   "name_th": "Runeforged Monastic Garb",
+   "name_zh": "符鍛僧侶裝束",
+   "name_tr": "Ründövümlü Manastır Kıyafeti",
+   "class": "Body Armours",
+   "slots": [
+    "body"
+   ],
+   "level": 58,
+   "domain": 1,
+   "tags": [
+    "armour",
+    "body_armour",
+    "default",
+    "dex_int_armour",
+    "runeforged"
+   ],
+   "implicits": [],
+   "armour": {
+    "armour": 0,
+    "evasion": 201,
+    "energy_shield": 62,
+    "movement_speed_%": -300,
+    "ward": 156
+   },
+   "img": "Art/2DItems/Armours/BodyArmours/Basetypes/BodyDexInt10.dds",
+   "size": [
+    2,
+    3
+   ],
+   "flask": null,
+   "weapon": null,
+   "spirit": null,
+   "req": {
+    "dex": 51,
+    "int": 51
+   }
+  },
+  {
+   "name": "Runeforged Goliath Greathelm",
+   "name_es": "Gran yelmo de goliat forjado con runas",
+   "name_pt": "Elmo Grande do Gigante Runiforjado",
+   "name_fr": "Heaume de goliath runeforgé",
+   "name_de": "Runengeschmiedeter Goliath-Großhelm",
+   "name_ru": "Руннокованый большой шлем голиафа",
+   "name_ja": "ルーンフォージのゴライアスのグレートヘルム",
+   "name_ko": "룬벼림 골리앗 대헬름",
+   "name_th": "Runeforged Goliath Greathelm",
+   "name_zh": "符鍛巨靈巨盔",
+   "name_tr": "Ründövümlü Golyat Büyük Miğferi",
+   "class": "Helmets",
+   "slots": [
+    "helmet"
+   ],
+   "level": 58,
+   "domain": 1,
+   "tags": [
+    "armour",
+    "default",
+    "helmet",
+    "runeforged",
+    "str_armour"
+   ],
+   "implicits": [],
+   "armour": {
+    "armour": 263,
+    "evasion": 0,
+    "energy_shield": 0,
+    "movement_speed_%": 0,
+    "ward": 82
+   },
+   "img": "Art/2DItems/Armours/Helmets/Basetypes/HelmetStr10.dds",
+   "size": [
+    2,
+    2
+   ],
+   "flask": null,
+   "weapon": null,
+   "spirit": null,
+   "req": {
+    "str": 82
    }
   },
   {
@@ -46250,6 +50753,57 @@
    }
   },
   {
+   "name": "Dedalian Crossbow",
+   "name_es": "Ballesta intrincada",
+   "name_pt": "Besta Dedaliana",
+   "name_fr": "Arbalète dédaléenne",
+   "name_de": "Kunstvolle Armbrust",
+   "name_ru": "Хитроумный самострел",
+   "name_ja": "デダリアンクロスボウ",
+   "name_ko": "복잡한 석궁",
+   "name_th": "Dedalian Crossbow",
+   "name_zh": "精巧十字弓",
+   "name_tr": "Daidalos Arbaleti",
+   "class": "Crossbows",
+   "slots": [
+    "weapon"
+   ],
+   "level": 57,
+   "domain": 1,
+   "tags": [
+    "crossbow",
+    "default",
+    "oriath_basetype",
+    "ranged",
+    "two_hand_weapon",
+    "twohand",
+    "weapon"
+   ],
+   "implicits": [
+    "CrossbowImplicitAimedShot1"
+   ],
+   "armour": null,
+   "img": "Art/2DItems/Weapons/TwoHandWeapons/Crossbows/2HCrossbow12.dds",
+   "size": [
+    2,
+    4
+   ],
+   "flask": null,
+   "weapon": {
+    "crit": 7.0,
+    "attack_time_ms": 769,
+    "min": 23,
+    "max": 93,
+    "range": 120,
+    "reload_ms": 850
+   },
+   "spirit": null,
+   "req": {
+    "str": 56,
+    "dex": 56
+   }
+  },
+  {
    "name": "Clockwork Trap",
    "name_es": "Trampa de relojería",
    "name_pt": "Armadilha Mecânica",
@@ -46301,6 +50855,51 @@
    }
   },
   {
+   "name": "Venerated Mantle",
+   "name_es": "Manto venerado",
+   "name_pt": "Manto Venerado",
+   "name_fr": "Manteau vénéré",
+   "name_de": "Ehrenmantel",
+   "name_ru": "Мантия почёта",
+   "name_ja": "尊者の外套",
+   "name_ko": "공경받는 외투",
+   "name_th": "Venerated Mantle",
+   "name_zh": "崇敬披肩",
+   "name_tr": "Hürmet Mantosu",
+   "class": "Body Armours",
+   "slots": [
+    "body"
+   ],
+   "level": 57,
+   "domain": 1,
+   "tags": [
+    "armour",
+    "body_armour",
+    "default",
+    "oriath_basetype",
+    "str_int_armour"
+   ],
+   "implicits": [],
+   "armour": {
+    "armour": 242,
+    "evasion": 0,
+    "energy_shield": 68,
+    "movement_speed_%": -400
+   },
+   "img": "Art/2DItems/Armours/BodyArmours/Basetypes/BodyIntStr10.dds",
+   "size": [
+    2,
+    3
+   ],
+   "flask": null,
+   "weapon": null,
+   "spirit": null,
+   "req": {
+    "str": 50,
+    "int": 50
+   }
+  },
+  {
    "name": "Covert Hood",
    "name_es": "Capucha de cobertura",
    "name_pt": "Capuz da Dissimulação",
@@ -46342,6 +50941,195 @@
    "spirit": null,
    "req": {
     "dex": 81
+   }
+  },
+  {
+   "name": "Aureate Targe",
+   "name_es": "Targe dorado",
+   "name_pt": "Tarja Áureo",
+   "name_fr": "Targe aurifère",
+   "name_de": "Goldene Tartsche",
+   "name_ru": "Золочёный тарджет",
+   "name_ja": "金色のタージ",
+   "name_ko": "금빛 타지",
+   "name_th": "Aureate Targe",
+   "name_zh": "鍍金圓盾",
+   "name_tr": "<if:possessive>{Yaldızlı Targesi}<else>{Yaldızlı Targe}",
+   "class": "Targes",
+   "slots": [
+    "offhand"
+   ],
+   "level": 57,
+   "domain": 1,
+   "tags": [
+    "armour",
+    "default",
+    "oriath_basetype",
+    "shield",
+    "str_dex_armour",
+    "str_dex_shield",
+    "targe"
+   ],
+   "implicits": [
+    "BucklerImplicitDisplayParry1"
+   ],
+   "armour": {
+    "armour": 99,
+    "evasion": 90,
+    "energy_shield": 0,
+    "movement_speed_%": -150
+   },
+   "block": 25,
+   "img": "Art/2DItems/Offhand/Shields/Shield10.dds",
+   "size": [
+    2,
+    3
+   ],
+   "flask": null,
+   "weapon": null,
+   "spirit": null,
+   "req": {
+    "str": 45,
+    "dex": 45
+   }
+  },
+  {
+   "name": "Empyreal Crest Shield",
+   "name_es": "Escudo heráldico empíreo",
+   "name_pt": "Escudo-brasão Empíreo",
+   "name_fr": "Écu empyréen",
+   "name_de": "Himmlischer Wappenschild",
+   "name_ru": "Небесный гербовый щит",
+   "name_ja": "天上のクレストシールド",
+   "name_ko": "최고천 문양 방패",
+   "name_th": "Empyreal Crest Shield",
+   "name_zh": "蒼天紋章盾",
+   "name_tr": "Göksel Armalı Kalkanı",
+   "class": "Crest Shields",
+   "slots": [
+    "offhand"
+   ],
+   "level": 57,
+   "domain": 1,
+   "tags": [
+    "armour",
+    "crest",
+    "default",
+    "oriath_basetype",
+    "shield",
+    "str_int_armour",
+    "str_int_shield"
+   ],
+   "implicits": [
+    "ShieldImplicitDisplayRaiseShield1"
+   ],
+   "armour": {
+    "armour": 99,
+    "evasion": 0,
+    "energy_shield": 28,
+    "movement_speed_%": -150
+   },
+   "block": 25,
+   "img": "Art/2DItems/Offhand/Shields/Crest10.dds",
+   "size": [
+    2,
+    3
+   ],
+   "flask": null,
+   "weapon": null,
+   "spirit": null,
+   "req": {
+    "str": 45,
+    "int": 45
+   }
+  },
+  {
+   "name": "Radiant Focus",
+   "name_es": "Foco radiante",
+   "name_pt": "Foco Radiante",
+   "name_fr": "Focus radieux",
+   "name_de": "Strahlender Fokus",
+   "name_ru": "Сияющий фокус",
+   "name_ja": "光輝のフォーカス",
+   "name_ko": "찬란한 집중구",
+   "name_th": "Radiant Focus",
+   "name_zh": "輝耀法器",
+   "name_tr": "<if:possessive>{Işıldayan Odağı}<else>{Işıldayan Odak}",
+   "class": "Foci",
+   "slots": [
+    "offhand"
+   ],
+   "level": 57,
+   "domain": 1,
+   "tags": [
+    "armour",
+    "default",
+    "focus",
+    "int_armour",
+    "oriath_basetype"
+   ],
+   "implicits": [],
+   "armour": {
+    "armour": 0,
+    "evasion": 0,
+    "energy_shield": 51,
+    "movement_speed_%": 0
+   },
+   "img": "Art/2DItems/Offhand/Foci/Basetypes/Focus12.dds",
+   "size": [
+    2,
+    3
+   ],
+   "flask": null,
+   "weapon": null,
+   "spirit": null,
+   "req": {
+    "int": 81
+   }
+  },
+  {
+   "name": "Runeforged Attuned Focus",
+   "name_es": "Foco armonizado forjado con runas",
+   "name_pt": "Foco Ajustado Runiforjado",
+   "name_fr": "Focus harmonique runeforgé",
+   "name_de": "Runengeschmiedeter Robuster Fokus",
+   "name_ru": "Руннокованый гармоничный фокус",
+   "name_ja": "ルーンフォージの調和のフォーカス",
+   "name_ko": "룬벼림 조율된 집중구",
+   "name_th": "Runeforged Attuned Focus",
+   "name_zh": "符鍛調和法器",
+   "name_tr": "<if:possessive>{Ründövümlü Uyumlu Odağı}<else>{Ründövümlü Uyumlu Odak}",
+   "class": "Foci",
+   "slots": [
+    "offhand"
+   ],
+   "level": 57,
+   "domain": 1,
+   "tags": [
+    "armour",
+    "default",
+    "focus",
+    "int_armour",
+    "runeforged"
+   ],
+   "implicits": [],
+   "armour": {
+    "armour": 0,
+    "evasion": 0,
+    "energy_shield": 46,
+    "movement_speed_%": 0,
+    "ward": 63
+   },
+   "img": "Art/2DItems/Offhand/Foci/Basetypes/Focus12.dds",
+   "size": [
+    2,
+    3
+   ],
+   "flask": null,
+   "weapon": null,
+   "spirit": null,
+   "req": {
+    "int": 81
    }
   },
   {
@@ -49638,6 +54426,55 @@
    }
   },
   {
+   "name": "Anima Quarterstaff",
+   "name_es": "Bastón de ánima",
+   "name_pt": "Bastão Anima",
+   "name_fr": "Bâton de combat animique",
+   "name_de": "Animakampfstab",
+   "name_ru": "Боевой посох духа",
+   "name_ja": "アニマクォータースタッフ",
+   "name_ko": "생명 육척봉",
+   "name_th": "Anima Quarterstaff",
+   "name_zh": "靈魂細杖",
+   "name_tr": "Anima Dövüş Sopası",
+   "class": "Quarterstaves",
+   "slots": [
+    "weapon"
+   ],
+   "level": 54,
+   "domain": 1,
+   "tags": [
+    "default",
+    "oriath_basetype",
+    "two_hand_weapon",
+    "twohand",
+    "warstaff",
+    "weapon"
+   ],
+   "implicits": [
+    "QuarterstaffImplicitIncreasedGlobalSpirit1"
+   ],
+   "armour": null,
+   "img": "Art/2DItems/Weapons/TwoHandWeapons/WarStaves/Warstaff11.dds",
+   "size": [
+    2,
+    4
+   ],
+   "flask": null,
+   "weapon": {
+    "crit": 10.0,
+    "attack_time_ms": 769,
+    "min": 47,
+    "max": 79,
+    "range": 14
+   },
+   "spirit": null,
+   "req": {
+    "dex": 75,
+    "int": 30
+   }
+  },
+  {
    "name": "Paralysing Staff",
    "name_es": "Báculo paralizante",
    "name_pt": "Cajado Paralisante",
@@ -49681,6 +54518,55 @@
    "grants": [
     "Enervating Nova"
    ]
+  },
+  {
+   "name": "Double Limb Bow",
+   "name_es": "Arco de doble cuerpo",
+   "name_pt": "Arco de Membro Duplo",
+   "name_fr": "Arc double-branche",
+   "name_de": "Doppelwurfarm-Bogen",
+   "name_ru": "Лук с двойными плечами",
+   "name_ja": "ダブルリムボウ",
+   "name_ko": "이중날개 활",
+   "name_th": "Double Limb Bow",
+   "name_zh": "巨弓",
+   "name_tr": "Çifte Uzuv Yay",
+   "class": "Bows",
+   "slots": [
+    "weapon"
+   ],
+   "level": 54,
+   "domain": 1,
+   "tags": [
+    "bow",
+    "default",
+    "oriath_basetype",
+    "ranged",
+    "two_hand_weapon",
+    "twohand",
+    "weapon"
+   ],
+   "implicits": [
+    "BowImplicitRepeatChance1"
+   ],
+   "armour": null,
+   "img": "Art/2DItems/Weapons/TwoHandWeapons/Bows/Basetypes/Bow11.dds",
+   "size": [
+    2,
+    4
+   ],
+   "flask": null,
+   "weapon": {
+    "crit": 5.0,
+    "attack_time_ms": 870,
+    "min": 37,
+    "max": 55,
+    "range": 120
+   },
+   "spirit": null,
+   "req": {
+    "dex": 96
+   }
   },
   {
    "name": "Cumbrous Crossbow",
@@ -49731,6 +54617,106 @@
    "req": {
     "str": 53,
     "dex": 53
+   }
+  },
+  {
+   "name": "Medallion Trap",
+   "name_es": "Trampa de medallón",
+   "name_pt": "Armadilha de Medalhão",
+   "name_fr": "Piège médaillon",
+   "name_de": "Medaillon-Falle",
+   "name_ru": "Розеточная ловушка",
+   "name_ja": "メダリオントラップ",
+   "name_ko": "메달리온 덫",
+   "name_th": "Medallion Trap",
+   "name_zh": "獎章陷阱",
+   "name_tr": "<if:possessive>{Madalyon Tuzağı}<else>{Madalyon Tuzak}",
+   "class": "Traps",
+   "slots": [
+    "weapon"
+   ],
+   "level": 54,
+   "domain": 1,
+   "tags": [
+    "default",
+    "oriath_basetype",
+    "ranged",
+    "trap",
+    "two_hand_weapon",
+    "twohand",
+    "weapon"
+   ],
+   "implicits": [
+    "TrapImplicitDisplayShrapnelTrap1",
+    "TrapImplicitAlliesGainLife1"
+   ],
+   "armour": null,
+   "img": "Art/2DItems/Weapons/TwoHandWeapons/Traps/Trap11.dds",
+   "size": [
+    2,
+    2
+   ],
+   "flask": null,
+   "weapon": {
+    "crit": 12.0,
+    "attack_time_ms": 588,
+    "min": 34,
+    "max": 56,
+    "range": 120
+   },
+   "spirit": null,
+   "req": {
+    "dex": 53,
+    "int": 53
+   }
+  },
+  {
+   "name": "Roaring Talisman",
+   "name_es": "Talismán aullador",
+   "name_pt": "Talismã Estrondoso",
+   "name_fr": "Talisman rugissant",
+   "name_de": "Brüllender Talisman",
+   "name_ru": "Ревущий талисман",
+   "name_ja": "咆哮のタリスマン",
+   "name_ko": "포효하는 부적",
+   "name_th": "Roaring Talisman",
+   "name_zh": "咆哮魔符",
+   "name_tr": "<if:possessive>{Kükreyen Talismanı}<else>{Kükreyen Talisman}",
+   "class": "Talismans",
+   "slots": [
+    "weapon"
+   ],
+   "level": 54,
+   "domain": 1,
+   "tags": [
+    "default",
+    "oriath_basetype",
+    "talisman",
+    "two_hand_weapon",
+    "twohand",
+    "weapon"
+   ],
+   "implicits": [
+    "TalismanImplicitRageOnWarcry1"
+   ],
+   "armour": null,
+   "img": "Art/2DItems/Offhand/Talismans/RoaringTalisman.dds",
+   "size": [
+    2,
+    2
+   ],
+   "flask": null,
+   "weapon": {
+    "crit": 8.0,
+    "attack_time_ms": 833,
+    "min": 55,
+    "max": 92,
+    "range": 12
+   },
+   "spirit": null,
+   "req": {
+    "str": 62,
+    "int": 44
    }
   },
   {
@@ -49962,6 +54948,95 @@
    }
   },
   {
+   "name": "Clandestine Jacket",
+   "name_es": "Chaqueta clandestina",
+   "name_pt": "Jaqueta Clandestina",
+   "name_fr": "Veste de clandestinité",
+   "name_de": "Tarnrock",
+   "name_ru": "Плащ подпольщика",
+   "name_ja": "隠密のジャケット",
+   "name_ko": "은밀한 재킷",
+   "name_th": "Clandestine Jacket",
+   "name_zh": "隱蔽外衣",
+   "name_tr": "<if:possessive>{Gizli Ceketi}<else>{Gizli Ceket}",
+   "class": "Body Armours",
+   "slots": [
+    "body"
+   ],
+   "level": 54,
+   "domain": 1,
+   "tags": [
+    "armour",
+    "body_armour",
+    "default",
+    "dex_int_armour",
+    "oriath_basetype"
+   ],
+   "implicits": [],
+   "armour": {
+    "armour": 0,
+    "evasion": 208,
+    "energy_shield": 65,
+    "movement_speed_%": -300
+   },
+   "img": "Art/2DItems/Armours/BodyArmours/Basetypes/BodyDexInt09.dds",
+   "size": [
+    2,
+    3
+   ],
+   "flask": null,
+   "weapon": null,
+   "spirit": null,
+   "req": {
+    "dex": 48,
+    "int": 48
+   }
+  },
+  {
+   "name": "Sentinel Greathelm",
+   "name_es": "Gran yelmo de centinela",
+   "name_pt": "Elmo Grande da Sentinela",
+   "name_fr": "Heaume de sentinelle",
+   "name_de": "Wache-Großhelm",
+   "name_ru": "Большой шлем часового",
+   "name_ja": "歩哨のグレートヘルム",
+   "name_ko": "파수꾼 대헬름",
+   "name_th": "Sentinel Greathelm",
+   "name_zh": "守望巨盔",
+   "name_tr": "Gözcü Büyük Miğferi",
+   "class": "Helmets",
+   "slots": [
+    "helmet"
+   ],
+   "level": 54,
+   "domain": 1,
+   "tags": [
+    "armour",
+    "default",
+    "helmet",
+    "oriath_basetype",
+    "str_armour"
+   ],
+   "implicits": [],
+   "armour": {
+    "armour": 274,
+    "evasion": 0,
+    "energy_shield": 0,
+    "movement_speed_%": 0
+   },
+   "img": "Art/2DItems/Armours/Helmets/Basetypes/HelmetStr09.dds",
+   "size": [
+    2,
+    2
+   ],
+   "flask": null,
+   "weapon": null,
+   "spirit": null,
+   "req": {
+    "str": 77
+   }
+  },
+  {
    "name": "Velvet Cap",
    "name_es": "Gorro de terciopelo",
    "name_pt": "Gorro de Veludo",
@@ -50095,6 +55170,96 @@
    }
   },
   {
+   "name": "Lavish Crown",
+   "name_es": "Corona lujosa",
+   "name_pt": "Coroa Luxuosa",
+   "name_fr": "Couronne somptueuse",
+   "name_de": "Üppige Krone",
+   "name_ru": "Богатая корона",
+   "name_ja": "豪華な冠",
+   "name_ko": "아낌없는 왕관",
+   "name_th": "Lavish Crown",
+   "name_zh": "奢華之冠",
+   "name_tr": "Görkemli Savaş Tacı",
+   "class": "Helmets",
+   "slots": [
+    "helmet"
+   ],
+   "level": 54,
+   "domain": 1,
+   "tags": [
+    "armour",
+    "default",
+    "helmet",
+    "oriath_basetype",
+    "str_int_armour"
+   ],
+   "implicits": [],
+   "armour": {
+    "armour": 151,
+    "evasion": 0,
+    "energy_shield": 43,
+    "movement_speed_%": 0
+   },
+   "img": "Art/2DItems/Armours/Helmets/Basetypes/HelmetIntStr07.dds",
+   "size": [
+    2,
+    2
+   ],
+   "flask": null,
+   "weapon": null,
+   "spirit": null,
+   "req": {
+    "str": 42,
+    "int": 42
+   }
+  },
+  {
+   "name": "Shaded Mask",
+   "name_es": "Máscara sombreada",
+   "name_pt": "Máscara Sombreada",
+   "name_fr": "Masque nuancé",
+   "name_de": "Schattenmaske",
+   "name_ru": "Маска тени",
+   "name_ja": "遮光の仮面",
+   "name_ko": "그늘 가면",
+   "name_th": "Shaded Mask",
+   "name_zh": "陰影之面",
+   "name_tr": "<if:possessive>{Gölgeli Maskesi}<else>{Gölgeli Maske}",
+   "class": "Helmets",
+   "slots": [
+    "helmet"
+   ],
+   "level": 54,
+   "domain": 1,
+   "tags": [
+    "armour",
+    "default",
+    "dex_int_armour",
+    "helmet",
+    "oriath_basetype"
+   ],
+   "implicits": [],
+   "armour": {
+    "armour": 0,
+    "evasion": 137,
+    "energy_shield": 43,
+    "movement_speed_%": 0
+   },
+   "img": "Art/2DItems/Armours/Helmets/Basetypes/HelmetDexInt07.dds",
+   "size": [
+    2,
+    2
+   ],
+   "flask": null,
+   "weapon": null,
+   "spirit": null,
+   "req": {
+    "dex": 42,
+    "int": 42
+   }
+  },
+  {
    "name": "Titan Mitts",
    "name_es": "Manoplas titánicas",
    "name_pt": "Luvas de Titã",
@@ -50136,6 +55301,50 @@
    "spirit": null,
    "req": {
     "str": 67
+   }
+  },
+  {
+   "name": "Hardened Bracers",
+   "name_es": "Brazales endurecidos",
+   "name_pt": "Braçais Enrijecidos",
+   "name_fr": "Brassards durcis",
+   "name_de": "Gehärtete Armschienen",
+   "name_ru": "Жёсткие наручи",
+   "name_ja": "焼き入れの弓籠手",
+   "name_ko": "굳어진 팔보호구",
+   "name_th": "Hardened Bracers",
+   "name_zh": "硬化護腕",
+   "name_tr": "<if:possessive>{Sertleştirilmiş Kolçağı}<else>{Sertleştirilmiş Kolçak}",
+   "class": "Gloves",
+   "slots": [
+    "gloves"
+   ],
+   "level": 54,
+   "domain": 1,
+   "tags": [
+    "armour",
+    "default",
+    "dex_armour",
+    "gloves",
+    "oriath_basetype"
+   ],
+   "implicits": [],
+   "armour": {
+    "armour": 0,
+    "evasion": 124,
+    "energy_shield": 0,
+    "movement_speed_%": 0
+   },
+   "img": "Art/2DItems/Armours/Gloves/Basetypes/GlovesDex07.dds",
+   "size": [
+    2,
+    2
+   ],
+   "flask": null,
+   "weapon": null,
+   "spirit": null,
+   "req": {
+    "dex": 67
    }
   },
   {
@@ -50228,6 +55437,51 @@
    }
   },
   {
+   "name": "Righteous Cuffs",
+   "name_es": "Brazaletes justos",
+   "name_pt": "Manilhas do Justo",
+   "name_fr": "Manchettes vertueuses",
+   "name_de": "Rechtschaffene Stulpen",
+   "name_ru": "Манжеты праведника",
+   "name_ja": "正義のカフス",
+   "name_ko": "정의로운 수갑",
+   "name_th": "Righteous Cuffs",
+   "name_zh": "正義腕帶",
+   "name_tr": "<if:possessive>{Erdemli Bilekliği}<else>{Erdemli Bileklik}",
+   "class": "Gloves",
+   "slots": [
+    "gloves"
+   ],
+   "level": 54,
+   "domain": 1,
+   "tags": [
+    "armour",
+    "default",
+    "gloves",
+    "oriath_basetype",
+    "str_int_armour"
+   ],
+   "implicits": [],
+   "armour": {
+    "armour": 75,
+    "evasion": 0,
+    "energy_shield": 21,
+    "movement_speed_%": 0
+   },
+   "img": "Art/2DItems/Armours/Gloves/Basetypes/GlovesIntStr05.dds",
+   "size": [
+    2,
+    2
+   ],
+   "flask": null,
+   "weapon": null,
+   "spirit": null,
+   "req": {
+    "str": 37,
+    "int": 37
+   }
+  },
+  {
    "name": "Furtive Wraps",
    "name_es": "Vendajes furtivos",
    "name_pt": "Ataduras Furtivas",
@@ -50273,6 +55527,228 @@
    }
   },
   {
+   "name": "Monument Greaves",
+   "name_es": "Grebas monumentales",
+   "name_pt": "Grevas do Monumento",
+   "name_fr": "Grèves monumentales",
+   "name_de": "Monumentbeinschienen",
+   "name_ru": "Монументальные поножи",
+   "name_ja": "モニュメントグリーヴ",
+   "name_ko": "기념비 각반",
+   "name_th": "Monument Greaves",
+   "name_zh": "豐碑脛甲",
+   "name_tr": "<if:possessive>{Anıtsal Zırhlı Tozluğu}<else>{Anıtsal Zırhlı Tozluk}",
+   "class": "Boots",
+   "slots": [
+    "boots"
+   ],
+   "level": 54,
+   "domain": 1,
+   "tags": [
+    "armour",
+    "boots",
+    "default",
+    "oriath_basetype",
+    "str_armour"
+   ],
+   "implicits": [],
+   "armour": {
+    "armour": 206,
+    "evasion": 0,
+    "energy_shield": 0,
+    "movement_speed_%": 0
+   },
+   "img": "Art/2DItems/Armours/Boots/Basetypes/BootsStr07.dds",
+   "size": [
+    2,
+    2
+   ],
+   "flask": null,
+   "weapon": null,
+   "spirit": null,
+   "req": {
+    "str": 72
+   }
+  },
+  {
+   "name": "Leatherplate Boots",
+   "name_es": "Botas de placas de cuero",
+   "name_pt": "Botas de Placas de Couro",
+   "name_fr": "Bottes en plaques de cuir",
+   "name_de": "Lederplattenstiefel",
+   "name_ru": "Сапоги с кожаными пластинами",
+   "name_ja": "レザープレートブーツ",
+   "name_ko": "가죽판금 장화",
+   "name_th": "Leatherplate Boots",
+   "name_zh": "皮甲長靴",
+   "name_tr": "<if:possessive>{Zırhlı Deri Çizmesi}<else>{Zırhlı Deri Çizme}",
+   "class": "Boots",
+   "slots": [
+    "boots"
+   ],
+   "level": 54,
+   "domain": 1,
+   "tags": [
+    "armour",
+    "boots",
+    "default",
+    "dex_armour",
+    "oriath_basetype"
+   ],
+   "implicits": [],
+   "armour": {
+    "armour": 0,
+    "evasion": 186,
+    "energy_shield": 0,
+    "movement_speed_%": 0
+   },
+   "img": "Art/2DItems/Armours/Boots/Basetypes/BootsDex07.dds",
+   "size": [
+    2,
+    2
+   ],
+   "flask": null,
+   "weapon": null,
+   "spirit": null,
+   "req": {
+    "dex": 72
+   }
+  },
+  {
+   "name": "Studded Sandals",
+   "name_es": "Sandalias remachadas",
+   "name_pt": "Sandálias Cravejadas",
+   "name_fr": "Sandales cloutées",
+   "name_de": "Beschlagene Sandalen",
+   "name_ru": "Клёпаные сандалии",
+   "name_ja": "鋲付きのサンダル",
+   "name_ko": "징 박힌 샌들",
+   "name_th": "Studded Sandals",
+   "name_zh": "鑲釘便鞋",
+   "name_tr": "<if:possessive>{Çivili Sandaleti}<else>{Çivili Sandalet}",
+   "class": "Boots",
+   "slots": [
+    "boots"
+   ],
+   "level": 54,
+   "domain": 1,
+   "tags": [
+    "armour",
+    "boots",
+    "default",
+    "int_armour",
+    "oriath_basetype"
+   ],
+   "implicits": [],
+   "armour": {
+    "armour": 0,
+    "evasion": 0,
+    "energy_shield": 58,
+    "movement_speed_%": 0
+   },
+   "img": "Art/2DItems/Armours/Boots/Basetypes/BootsInt07.dds",
+   "size": [
+    2,
+    2
+   ],
+   "flask": null,
+   "weapon": null,
+   "spirit": null,
+   "req": {
+    "int": 72
+   }
+  },
+  {
+   "name": "Flexile Sabatons",
+   "name_es": "Escarpes flexibles",
+   "name_pt": "Sabatões Flexíveis",
+   "name_fr": "Solerets flexibles",
+   "name_de": "Flexible Eisenschuhe",
+   "name_ru": "Гибкие сабатоны",
+   "name_ja": "柔軟なサバトン",
+   "name_ko": "유연한 발 덮개",
+   "name_th": "Flexile Sabatons",
+   "name_zh": "易曲鎧靴",
+   "name_tr": "<if:possessive>{Esnek Zırhlı Çizmesi}<else>{Esnek Zırhlı Çizme}",
+   "class": "Boots",
+   "slots": [
+    "boots"
+   ],
+   "level": 54,
+   "domain": 1,
+   "tags": [
+    "armour",
+    "boots",
+    "default",
+    "oriath_basetype",
+    "str_dex_armour"
+   ],
+   "implicits": [],
+   "armour": {
+    "armour": 113,
+    "evasion": 102,
+    "energy_shield": 0,
+    "movement_speed_%": 0
+   },
+   "img": "Art/2DItems/Armours/Boots/Basetypes/BootsStrDex05.dds",
+   "size": [
+    2,
+    2
+   ],
+   "flask": null,
+   "weapon": null,
+   "spirit": null,
+   "req": {
+    "str": 40,
+    "dex": 40
+   }
+  },
+  {
+   "name": "Gilt Leggings",
+   "name_es": "Botines de oro",
+   "name_pt": "Perneiras Douradas",
+   "name_fr": "Jambières dorées",
+   "name_de": "Vergoldete Beinlinge",
+   "name_ru": "Позолоченные сапоги",
+   "name_ja": "金装のレギンス",
+   "name_ko": "금빛 레깅스",
+   "name_th": "Gilt Leggings",
+   "name_zh": "鍍金護腿",
+   "name_tr": "<if:possessive>{Yaldızlı Bacaklığı}<else>{Yaldızlı Bacaklık}",
+   "class": "Boots",
+   "slots": [
+    "boots"
+   ],
+   "level": 54,
+   "domain": 1,
+   "tags": [
+    "armour",
+    "boots",
+    "default",
+    "oriath_basetype",
+    "str_int_armour"
+   ],
+   "implicits": [],
+   "armour": {
+    "armour": 113,
+    "evasion": 0,
+    "energy_shield": 32,
+    "movement_speed_%": 0
+   },
+   "img": "Art/2DItems/Armours/Boots/Basetypes/BootsIntStr05.dds",
+   "size": [
+    2,
+    2
+   ],
+   "flask": null,
+   "weapon": null,
+   "spirit": null,
+   "req": {
+    "str": 40,
+    "int": 40
+   }
+  },
+  {
    "name": "Velour Shoes",
    "name_es": "Zapatos de velvetón",
    "name_pt": "Sapatos de Veludo",
@@ -50315,6 +55791,198 @@
    "req": {
     "dex": 40,
     "int": 40
+   }
+  },
+  {
+   "name": "Phalanx Tower Shield",
+   "name_es": "Escudo torre de falange",
+   "name_pt": "Escudo Torreão de Falange",
+   "name_fr": "Pavois de phalange",
+   "name_de": "Phalanx-Turmschild",
+   "name_ru": "Ростовой щит фаланги",
+   "name_ja": "ファランクスのタワーシールド",
+   "name_ko": "밀집 거대 방패",
+   "name_th": "Phalanx Tower Shield",
+   "name_zh": "方陣塔盾",
+   "name_tr": "Falanks Kule Kalkanı",
+   "class": "Tower Shields",
+   "slots": [
+    "offhand"
+   ],
+   "level": 54,
+   "domain": 1,
+   "tags": [
+    "armour",
+    "default",
+    "oriath_basetype",
+    "shield",
+    "str_armour",
+    "str_shield"
+   ],
+   "implicits": [
+    "ShieldImplicitDisplayRaiseShield1"
+   ],
+   "armour": {
+    "armour": 171,
+    "evasion": 0,
+    "energy_shield": 0,
+    "movement_speed_%": -300
+   },
+   "block": 26,
+   "img": "Art/2DItems/Offhand/Shields/Tower11.dds",
+   "size": [
+    2,
+    4
+   ],
+   "flask": null,
+   "weapon": null,
+   "spirit": null,
+   "req": {
+    "str": 77
+   }
+  },
+  {
+   "name": "Mosaic Targe",
+   "name_es": "Targe de mosaico",
+   "name_pt": "Tarja Mosaico",
+   "name_fr": "Targe mosaïque",
+   "name_de": "Mosaik-Tartsche",
+   "name_ru": "Мозаичный тарджет",
+   "name_ja": "モザイクタージ",
+   "name_ko": "모자이크 타지",
+   "name_th": "Mosaic Targe",
+   "name_zh": "鑲嵌圓盾",
+   "name_tr": "<if:possessive>{Mozaik Targesi}<else>{Mozaik Targe}",
+   "class": "Targes",
+   "slots": [
+    "offhand"
+   ],
+   "level": 54,
+   "domain": 1,
+   "tags": [
+    "armour",
+    "default",
+    "oriath_basetype",
+    "shield",
+    "str_dex_armour",
+    "str_dex_shield",
+    "targe"
+   ],
+   "implicits": [
+    "BucklerImplicitDisplayParry1"
+   ],
+   "armour": {
+    "armour": 94,
+    "evasion": 85,
+    "energy_shield": 0,
+    "movement_speed_%": -150
+   },
+   "block": 25,
+   "img": "Art/2DItems/Offhand/Shields/Shield09.dds",
+   "size": [
+    2,
+    3
+   ],
+   "flask": null,
+   "weapon": null,
+   "spirit": null,
+   "req": {
+    "str": 42,
+    "dex": 42
+   }
+  },
+  {
+   "name": "Stoic Crest Shield",
+   "name_es": "Escudo heráldico estoico",
+   "name_pt": "Escudo-brasão Estoico",
+   "name_fr": "Écu stoïque",
+   "name_de": "Stoiker-Wappenschild",
+   "name_ru": "Гербовый щит стоика",
+   "name_ja": "不動のクレストシールド",
+   "name_ko": "엄숙한 문양 방패",
+   "name_th": "Stoic Crest Shield",
+   "name_zh": "堅忍紋章盾",
+   "name_tr": "Metin Armalı Kalkanı",
+   "class": "Crest Shields",
+   "slots": [
+    "offhand"
+   ],
+   "level": 54,
+   "domain": 1,
+   "tags": [
+    "armour",
+    "crest",
+    "default",
+    "oriath_basetype",
+    "shield",
+    "str_int_armour",
+    "str_int_shield"
+   ],
+   "implicits": [
+    "ShieldImplicitDisplayRaiseShield1"
+   ],
+   "armour": {
+    "armour": 94,
+    "evasion": 0,
+    "energy_shield": 27,
+    "movement_speed_%": -150
+   },
+   "block": 25,
+   "img": "Art/2DItems/Offhand/Shields/Crest09.dds",
+   "size": [
+    2,
+    3
+   ],
+   "flask": null,
+   "weapon": null,
+   "spirit": null,
+   "req": {
+    "str": 42,
+    "int": 42
+   }
+  },
+  {
+   "name": "Attuned Focus",
+   "name_es": "Foco armonizado",
+   "name_pt": "Foco Ajustado",
+   "name_fr": "Focus harmonique",
+   "name_de": "Abgestimmter Fokus",
+   "name_ru": "Гармоничный фокус",
+   "name_ja": "調律のフォーカス",
+   "name_ko": "조율된 집중구",
+   "name_th": "Attuned Focus",
+   "name_zh": "調和法器",
+   "name_tr": "<if:possessive>{Uyumlu Odağı}<else>{Uyumlu Odak}",
+   "class": "Foci",
+   "slots": [
+    "offhand"
+   ],
+   "level": 54,
+   "domain": 1,
+   "tags": [
+    "armour",
+    "default",
+    "focus",
+    "int_armour",
+    "oriath_basetype"
+   ],
+   "implicits": [],
+   "armour": {
+    "armour": 0,
+    "evasion": 0,
+    "energy_shield": 49,
+    "movement_speed_%": 0
+   },
+   "img": "Art/2DItems/Offhand/Foci/Basetypes/Focus11.dds",
+   "size": [
+    2,
+    3
+   ],
+   "flask": null,
+   "weapon": null,
+   "spirit": null,
+   "req": {
+    "int": 77
    }
   },
   {
@@ -51718,6 +57386,237 @@
    }
   },
   {
+   "name": "Runeforged Colosseum Plate",
+   "name_es": "Peto de coliseo forjado con runas",
+   "name_pt": "Placas do Coliseu Runiforjadas",
+   "name_fr": "Plastron du colisée runeforgé",
+   "name_de": "Runengeschmiedeter Kolosseumspanzer",
+   "name_ru": "Руннокованый доспех поединщика",
+   "name_ja": "ルーンフォージのコロシアムプレート",
+   "name_ko": "룬벼림 원형 경기장 판금 갑옷",
+   "name_th": "Runeforged Colosseum Plate",
+   "name_zh": "符鍛決鬥之鎧",
+   "name_tr": "Ründövümlü Kolezyum Zırhı",
+   "class": "Body Armours",
+   "slots": [
+    "body"
+   ],
+   "level": 54,
+   "domain": 1,
+   "tags": [
+    "armour",
+    "body_armour",
+    "default",
+    "runeforged",
+    "str_armour"
+   ],
+   "implicits": [
+    "BodyArmourImplicitCannotBeLightStunned1"
+   ],
+   "armour": {
+    "armour": 418,
+    "evasion": 0,
+    "energy_shield": 0,
+    "movement_speed_%": -500,
+    "ward": 66
+   },
+   "img": "Art/2DItems/Armours/BodyArmours/Basetypes/BodyStr11.dds",
+   "size": [
+    2,
+    3
+   ],
+   "flask": null,
+   "weapon": null,
+   "spirit": null,
+   "req": {
+    "str": 86
+   }
+  },
+  {
+   "name": "Runeforged Strider Vest",
+   "name_es": "Jubón de caminante forjado con runas",
+   "name_pt": "Colete do Andarilho Runiforjado",
+   "name_fr": "Tunique d'arpenteur runeforgée",
+   "name_de": "Runengeschmiedete Streicher-Weste",
+   "name_ru": "Руннокованый жилет наездника",
+   "name_ja": "ルーンフォージのストライダーベスト",
+   "name_ko": "룬벼림 질주자 조끼",
+   "name_th": "Runeforged Strider Vest",
+   "name_zh": "符鍛疾行者背心",
+   "name_tr": "Ründövümlü Gezgin Yeleği",
+   "class": "Body Armours",
+   "slots": [
+    "body"
+   ],
+   "level": 54,
+   "domain": 1,
+   "tags": [
+    "armour",
+    "body_armour",
+    "default",
+    "dex_armour",
+    "runeforged"
+   ],
+   "implicits": [
+    "BodyArmourImplicitMarkEffect1"
+   ],
+   "armour": {
+    "armour": 0,
+    "evasion": 379,
+    "energy_shield": 0,
+    "movement_speed_%": -300,
+    "ward": 81
+   },
+   "img": "Art/2DItems/Armours/BodyArmours/Basetypes/BodyDex11.dds",
+   "size": [
+    2,
+    3
+   ],
+   "flask": null,
+   "weapon": null,
+   "spirit": null,
+   "req": {
+    "dex": 86
+   }
+  },
+  {
+   "name": "Runeforged Imperial Robe",
+   "name_es": "Túnica imperial forjada con runas",
+   "name_pt": "Traje Imperial Runiforjado",
+   "name_fr": "Robe impériale runeforgée",
+   "name_de": "Runengeschmiedetes Kaiserliches Gewand",
+   "name_ru": "Руннокованое имперское одеяние",
+   "name_ja": "ルーンフォージの帝国のローブ",
+   "name_ko": "룬벼림 제국 로브",
+   "name_th": "Runeforged Imperial Robe",
+   "name_zh": "符鍛帝國長袍",
+   "name_tr": "Ründövümlü Mistik Elbisesi",
+   "class": "Body Armours",
+   "slots": [
+    "body"
+   ],
+   "level": 54,
+   "domain": 1,
+   "tags": [
+    "armour",
+    "body_armour",
+    "default",
+    "int_armour",
+    "runeforged"
+   ],
+   "implicits": [],
+   "armour": {
+    "armour": 0,
+    "evasion": 0,
+    "energy_shield": 119,
+    "movement_speed_%": -300,
+    "ward": 73
+   },
+   "img": "Art/2DItems/Armours/BodyArmours/Basetypes/BodyInt11.dds",
+   "size": [
+    2,
+    3
+   ],
+   "flask": null,
+   "weapon": null,
+   "spirit": null,
+   "req": {
+    "int": 86
+   }
+  },
+  {
+   "name": "Runeforged Gilded Vestments",
+   "name_es": "Vestimenta dorada forjada con runas",
+   "name_pt": "Vestimentas Áureas Runiforjadas",
+   "name_fr": "Habits dorés runeforgés",
+   "name_de": "Runengeschmiedetes Vergoldetes Gewand",
+   "name_ru": "Руннокованое золочёное облачение",
+   "name_ja": "ルーンフォージの金装の祭服",
+   "name_ko": "룬벼림 도금된 법의",
+   "name_th": "Runeforged Gilded Vestments",
+   "name_zh": "符鍛鍍金法衣",
+   "name_tr": "<if:possessive>{Ründövümlü Yaldızlı Resmi Elbisesi}<else>{Ründövümlü Yaldızlı Resmi Elbise}",
+   "class": "Body Armours",
+   "slots": [
+    "body"
+   ],
+   "level": 54,
+   "domain": 1,
+   "tags": [
+    "armour",
+    "body_armour",
+    "default",
+    "runeforged",
+    "str_int_armour"
+   ],
+   "implicits": [],
+   "armour": {
+    "armour": 230,
+    "evasion": 0,
+    "energy_shield": 65,
+    "movement_speed_%": -400,
+    "ward": 95
+   },
+   "img": "Art/2DItems/Armours/BodyArmours/Basetypes/BodyIntStr09.dds",
+   "size": [
+    2,
+    3
+   ],
+   "flask": null,
+   "weapon": null,
+   "spirit": null,
+   "req": {
+    "str": 48,
+    "int": 48
+   }
+  },
+  {
+   "name": "Runeforged Clandestine Jacket",
+   "name_es": "Chaqueta clandestina forjada con runas",
+   "name_pt": "Jaqueta Clandestina Runiforjada",
+   "name_fr": "Veste de clandestinité runeforgée",
+   "name_de": "Runengeschmiedeter Tarnrock",
+   "name_ru": "Руннокованый плащ подпольщика",
+   "name_ja": "ルーンフォージの隠密のジャケット",
+   "name_ko": "룬벼림 은밀한 재킷",
+   "name_th": "Runeforged Clandestine Jacket",
+   "name_zh": "符鍛隱蔽外衣",
+   "name_tr": "<if:possessive>{Ründövümlü Gizli Ceketi}<else>{Ründövümlü Gizli Ceket}",
+   "class": "Body Armours",
+   "slots": [
+    "body"
+   ],
+   "level": 54,
+   "domain": 1,
+   "tags": [
+    "armour",
+    "body_armour",
+    "default",
+    "dex_int_armour",
+    "runeforged"
+   ],
+   "implicits": [],
+   "armour": {
+    "armour": 0,
+    "evasion": 208,
+    "energy_shield": 65,
+    "movement_speed_%": -300,
+    "ward": 92
+   },
+   "img": "Art/2DItems/Armours/BodyArmours/Basetypes/BodyDexInt09.dds",
+   "size": [
+    2,
+    3
+   ],
+   "flask": null,
+   "weapon": null,
+   "spirit": null,
+   "req": {
+    "dex": 48,
+    "int": 48
+   }
+  },
+  {
    "name": "Runeforged Elegant Plate",
    "name_es": "Peto elegante forjado con runas",
    "name_pt": "Placas Elegantes Runiforjadas",
@@ -51988,6 +57887,233 @@
    "req": {
     "dex": 48,
     "int": 48
+   }
+  },
+  {
+   "name": "Runeforged Sentinel Greathelm",
+   "name_es": "Gran yelmo de centinela forjado con runas",
+   "name_pt": "Elmo Grande da Sentinela Runiforjado",
+   "name_fr": "Heaume de sentinelle runeforgé",
+   "name_de": "Runengeschmiedeter Wache-Großhelm",
+   "name_ru": "Руннокованый большой шлем часового",
+   "name_ja": "ルーンフォージの歩哨のグレートヘルム",
+   "name_ko": "룬벼림 파수꾼 대헬름",
+   "name_th": "Runeforged Sentinel Greathelm",
+   "name_zh": "符鍛守望巨盔",
+   "name_tr": "Ründövümlü Gözcü Büyük Miğferi",
+   "class": "Helmets",
+   "slots": [
+    "helmet"
+   ],
+   "level": 54,
+   "domain": 1,
+   "tags": [
+    "armour",
+    "default",
+    "helmet",
+    "runeforged",
+    "str_armour"
+   ],
+   "implicits": [],
+   "armour": {
+    "armour": 274,
+    "evasion": 0,
+    "energy_shield": 0,
+    "movement_speed_%": 0,
+    "ward": 63
+   },
+   "img": "Art/2DItems/Armours/Helmets/Basetypes/HelmetStr09.dds",
+   "size": [
+    2,
+    2
+   ],
+   "flask": null,
+   "weapon": null,
+   "spirit": null,
+   "req": {
+    "str": 77
+   }
+  },
+  {
+   "name": "Runeforged Velvet Cap",
+   "name_es": "Gorro de terciopelo forjado con runas",
+   "name_pt": "Gorro de Veludo Runiforjado",
+   "name_fr": "Capuchon en velours runeforgé",
+   "name_de": "Runengeschmiedete Samtkappe",
+   "name_ru": "Руннокованая бархатная шляпа",
+   "name_ja": "ルーンフォージのベルベットの帽子",
+   "name_ko": "룬벼림 벨벳 모자",
+   "name_th": "Runeforged Velvet Cap",
+   "name_zh": "符鍛天鵝絨便帽",
+   "name_tr": "<if:possessive>{Ründövümlü Kadife Şapkası}<else>{Ründövümlü Kadife Şapka}",
+   "class": "Helmets",
+   "slots": [
+    "helmet"
+   ],
+   "level": 54,
+   "domain": 1,
+   "tags": [
+    "armour",
+    "default",
+    "dex_armour",
+    "helmet",
+    "runeforged"
+   ],
+   "implicits": [],
+   "armour": {
+    "armour": 0,
+    "evasion": 248,
+    "energy_shield": 0,
+    "movement_speed_%": 0,
+    "ward": 63
+   },
+   "img": "Art/2DItems/Armours/Helmets/Basetypes/HelmetDex09.dds",
+   "size": [
+    2,
+    2
+   ],
+   "flask": null,
+   "weapon": null,
+   "spirit": null,
+   "req": {
+    "dex": 77
+   }
+  },
+  {
+   "name": "Runeforged Noble Circlet",
+   "name_es": "Diadema noble forjada con runas",
+   "name_pt": "Coroa Nobre Runiforjada",
+   "name_fr": "Diadème noble runeforgé",
+   "name_de": "Runengeschmiedetes Edles Diadem",
+   "name_ru": "Руннокованый венец аристократа",
+   "name_ja": "ルーンフォージの貴族のサークレット",
+   "name_ko": "룬벼림 귀족 관",
+   "name_th": "Runeforged Noble Circlet",
+   "name_zh": "符鍛貴族頭環",
+   "name_tr": "Ründövümlü Soylu Tacı",
+   "class": "Helmets",
+   "slots": [
+    "helmet"
+   ],
+   "level": 54,
+   "domain": 1,
+   "tags": [
+    "armour",
+    "default",
+    "helmet",
+    "int_armour",
+    "runeforged"
+   ],
+   "implicits": [],
+   "armour": {
+    "armour": 0,
+    "evasion": 0,
+    "energy_shield": 78,
+    "movement_speed_%": 0,
+    "ward": 63
+   },
+   "img": "Art/2DItems/Armours/Helmets/Basetypes/HelmetInt09.dds",
+   "size": [
+    2,
+    2
+   ],
+   "flask": null,
+   "weapon": null,
+   "spirit": null,
+   "req": {
+    "int": 77
+   }
+  },
+  {
+   "name": "Runeforged Lavish Crown",
+   "name_es": "Corona lujosa forjada con runas",
+   "name_pt": "Coroa Luxuosa Runiforjada",
+   "name_fr": "Couronne somptueuse runeforgée",
+   "name_de": "Runengeschmiedete Üppige Krone",
+   "name_ru": "Руннокованая богатая корона",
+   "name_ja": "ルーンフォージの豪華な冠",
+   "name_ko": "룬벼림 아낌없는 왕관",
+   "name_th": "Runeforged Lavish Crown",
+   "name_zh": "符鍛奢華之冠",
+   "name_tr": "Ründövümlü Görkemli Savaş Tacı",
+   "class": "Helmets",
+   "slots": [
+    "helmet"
+   ],
+   "level": 54,
+   "domain": 1,
+   "tags": [
+    "armour",
+    "default",
+    "helmet",
+    "runeforged",
+    "str_int_armour"
+   ],
+   "implicits": [],
+   "armour": {
+    "armour": 151,
+    "evasion": 0,
+    "energy_shield": 43,
+    "movement_speed_%": 0,
+    "ward": 63
+   },
+   "img": "Art/2DItems/Armours/Helmets/Basetypes/HelmetIntStr07.dds",
+   "size": [
+    2,
+    2
+   ],
+   "flask": null,
+   "weapon": null,
+   "spirit": null,
+   "req": {
+    "str": 42,
+    "int": 42
+   }
+  },
+  {
+   "name": "Runeforged Shaded Mask",
+   "name_es": "Máscara sombreada forjada con runas",
+   "name_pt": "Máscara Sombreada Runiforjada",
+   "name_fr": "Masque nuancé runeforgé",
+   "name_de": "Runengeschmiedete Schattenmaske",
+   "name_ru": "Руннокованая маска тени",
+   "name_ja": "ルーンフォージの遮光の仮面",
+   "name_ko": "룬벼림 그늘 가면",
+   "name_th": "Runeforged Shaded Mask",
+   "name_zh": "符鍛陰影之面",
+   "name_tr": "<if:possessive>{Ründövümlü Gölgeli Maskesi}<else>{Ründövümlü Gölgeli Maske}",
+   "class": "Helmets",
+   "slots": [
+    "helmet"
+   ],
+   "level": 54,
+   "domain": 1,
+   "tags": [
+    "armour",
+    "default",
+    "dex_int_armour",
+    "helmet",
+    "runeforged"
+   ],
+   "implicits": [],
+   "armour": {
+    "armour": 0,
+    "evasion": 137,
+    "energy_shield": 43,
+    "movement_speed_%": 0,
+    "ward": 63
+   },
+   "img": "Art/2DItems/Armours/Helmets/Basetypes/HelmetDexInt07.dds",
+   "size": [
+    2,
+    2
+   ],
+   "flask": null,
+   "weapon": null,
+   "spirit": null,
+   "req": {
+    "dex": 42,
+    "int": 42
    }
   },
   {
@@ -52264,6 +58390,279 @@
    }
   },
   {
+   "name": "Runeforged Titan Mitts",
+   "name_es": "Manoplas titánicas forjadas con runas",
+   "name_pt": "Luvas de Titã Runiforjadas",
+   "name_fr": "Paumelles de titan runeforgées",
+   "name_de": "Runengeschmiedete Titanen-Stulpenhandschuhe",
+   "name_ru": "Руннокованые рукавицы титана",
+   "name_ja": "ルーンフォージのタイタンのミット",
+   "name_ko": "룬벼림 거신 미트",
+   "name_th": "Runeforged Titan Mitts",
+   "name_zh": "符鍛泰坦長手套",
+   "name_tr": "Ründövümlü Titan Tekparmak Eldiveni",
+   "class": "Gloves",
+   "slots": [
+    "gloves"
+   ],
+   "level": 54,
+   "domain": 1,
+   "tags": [
+    "armour",
+    "default",
+    "gloves",
+    "runeforged",
+    "str_armour"
+   ],
+   "implicits": [],
+   "armour": {
+    "armour": 137,
+    "evasion": 0,
+    "energy_shield": 0,
+    "movement_speed_%": 0,
+    "ward": 31
+   },
+   "img": "Art/2DItems/Armours/Gloves/Basetypes/GlovesStr07.dds",
+   "size": [
+    2,
+    2
+   ],
+   "flask": null,
+   "weapon": null,
+   "spirit": null,
+   "req": {
+    "str": 67
+   }
+  },
+  {
+   "name": "Runeforged Hardened Bracers",
+   "name_es": "Brazales endurecidos forjados con runas",
+   "name_pt": "Braçais Enrijecidos Runiforjados",
+   "name_fr": "Brassards durcis runeforgés",
+   "name_de": "Runengeschmiedete Gehärtete Armschienen",
+   "name_ru": "Руннокованые жёсткие наручи",
+   "name_ja": "ルーンフォージの焼き入れの弓籠手",
+   "name_ko": "룬벼림 굳어진 팔보호구",
+   "name_th": "Runeforged Hardened Bracers",
+   "name_zh": "符鍛硬化護腕",
+   "name_tr": "<if:possessive>{Ründövümlü Sertleştirilmiş Kolçağı}<else>{Ründövümlü Sertleştirilmiş Kolçak}",
+   "class": "Gloves",
+   "slots": [
+    "gloves"
+   ],
+   "level": 54,
+   "domain": 1,
+   "tags": [
+    "armour",
+    "default",
+    "dex_armour",
+    "gloves",
+    "runeforged"
+   ],
+   "implicits": [],
+   "armour": {
+    "armour": 0,
+    "evasion": 124,
+    "energy_shield": 0,
+    "movement_speed_%": 0,
+    "ward": 31
+   },
+   "img": "Art/2DItems/Armours/Gloves/Basetypes/GlovesDex07.dds",
+   "size": [
+    2,
+    2
+   ],
+   "flask": null,
+   "weapon": null,
+   "spirit": null,
+   "req": {
+    "dex": 67
+   }
+  },
+  {
+   "name": "Runeforged Embroidered Gloves",
+   "name_es": "Guantes bordados forjados con runas",
+   "name_pt": "Luvas Bordadas Runiforjadas",
+   "name_fr": "Gants brodés runeforgés",
+   "name_de": "Runengeschmiedete Bestickte Handschuhe",
+   "name_ru": "Руннокованые расшитые перчатки",
+   "name_ja": "ルーンフォージの刺繍入りの手袋",
+   "name_ko": "룬벼림 수놓은 장갑",
+   "name_th": "Runeforged Embroidered Gloves",
+   "name_zh": "符鍛刺繡手套",
+   "name_tr": "<if:possessive>{Ründövümlü Nakışlı Eldiveni}<else>{Ründövümlü Nakışlı Eldiven}",
+   "class": "Gloves",
+   "slots": [
+    "gloves"
+   ],
+   "level": 54,
+   "domain": 1,
+   "tags": [
+    "armour",
+    "default",
+    "gloves",
+    "int_armour",
+    "runeforged"
+   ],
+   "implicits": [],
+   "armour": {
+    "armour": 0,
+    "evasion": 0,
+    "energy_shield": 39,
+    "movement_speed_%": 0,
+    "ward": 31
+   },
+   "img": "Art/2DItems/Armours/Gloves/Basetypes/GlovesInt07.dds",
+   "size": [
+    2,
+    2
+   ],
+   "flask": null,
+   "weapon": null,
+   "spirit": null,
+   "req": {
+    "int": 67
+   }
+  },
+  {
+   "name": "Runeforged Burnished Gauntlets",
+   "name_es": "Guanteletes bruñidos forjados con runas",
+   "name_pt": "Manoplas Polidas Runiforjadas",
+   "name_fr": "Gantelets brunis runeforgés",
+   "name_de": "Runengeschmiedete Gebürstete Panzerhandschuhe",
+   "name_ru": "Руннокованые полированные перчатки",
+   "name_ja": "ルーンフォージの研磨されたガントレット",
+   "name_ko": "룬벼림 윤이 나는 건틀릿",
+   "name_th": "Runeforged Burnished Gauntlets",
+   "name_zh": "符鍛拋光護手",
+   "name_tr": "<if:possessive>{Ründövümlü Parlatılmış Zırhlı Eldiveni}<else>{Ründövümlü Parlatılmış Zırhlı Eldiven}",
+   "class": "Gloves",
+   "slots": [
+    "gloves"
+   ],
+   "level": 54,
+   "domain": 1,
+   "tags": [
+    "armour",
+    "default",
+    "gloves",
+    "runeforged",
+    "str_dex_armour"
+   ],
+   "implicits": [],
+   "armour": {
+    "armour": 75,
+    "evasion": 68,
+    "energy_shield": 0,
+    "movement_speed_%": 0,
+    "ward": 31
+   },
+   "img": "Art/2DItems/Armours/Gloves/Basetypes/GlovesStrDex05.dds",
+   "size": [
+    2,
+    2
+   ],
+   "flask": null,
+   "weapon": null,
+   "spirit": null,
+   "req": {
+    "str": 37,
+    "dex": 37
+   }
+  },
+  {
+   "name": "Runeforged Righteous Cuffs",
+   "name_es": "Brazaletes justos forjados con runas",
+   "name_pt": "Manilhas do Justo Runiforjadas",
+   "name_fr": "Manchettes vertueuses runeforgées",
+   "name_de": "Runengeschmiedete Rechtschaffene Stulpen",
+   "name_ru": "Руннокованые манжеты праведника",
+   "name_ja": "ルーンフォージの正義のカフス",
+   "name_ko": "룬벼림 정의로운 수갑",
+   "name_th": "Runeforged Righteous Cuffs",
+   "name_zh": "符鍛正義腕帶",
+   "name_tr": "<if:possessive>{Ründövümlü Erdemli Bilekliği}<else>{Ründövümlü Erdemli Bileklik}",
+   "class": "Gloves",
+   "slots": [
+    "gloves"
+   ],
+   "level": 54,
+   "domain": 1,
+   "tags": [
+    "armour",
+    "default",
+    "gloves",
+    "runeforged",
+    "str_int_armour"
+   ],
+   "implicits": [],
+   "armour": {
+    "armour": 75,
+    "evasion": 0,
+    "energy_shield": 21,
+    "movement_speed_%": 0,
+    "ward": 31
+   },
+   "img": "Art/2DItems/Armours/Gloves/Basetypes/GlovesIntStr05.dds",
+   "size": [
+    2,
+    2
+   ],
+   "flask": null,
+   "weapon": null,
+   "spirit": null,
+   "req": {
+    "str": 37,
+    "int": 37
+   }
+  },
+  {
+   "name": "Runeforged Furtive Wraps",
+   "name_es": "Vendajes furtivos forjados con runas",
+   "name_pt": "Ataduras Furtivas Runiforjadas",
+   "name_fr": "Mitaines furtives runeforgées",
+   "name_de": "Runengeschmiedete Verstohlene Wickel",
+   "name_ru": "Руннокованые скрытые обмотки",
+   "name_ja": "ルーンフォージの隠密のラップ",
+   "name_ko": "룬벼림 은밀한 싸개",
+   "name_th": "Runeforged Furtive Wraps",
+   "name_zh": "符鍛隱秘裹手",
+   "name_tr": "<if:possessive>{Ründövümlü Gizli Sargısı}<else>{Ründövümlü Gizli Sargı}",
+   "class": "Gloves",
+   "slots": [
+    "gloves"
+   ],
+   "level": 54,
+   "domain": 1,
+   "tags": [
+    "armour",
+    "default",
+    "dex_int_armour",
+    "gloves",
+    "runeforged"
+   ],
+   "implicits": [],
+   "armour": {
+    "armour": 0,
+    "evasion": 68,
+    "energy_shield": 21,
+    "movement_speed_%": 0,
+    "ward": 31
+   },
+   "img": "Art/2DItems/Armours/Gloves/Basetypes/GlovesDexInt05.dds",
+   "size": [
+    2,
+    2
+   ],
+   "flask": null,
+   "weapon": null,
+   "spirit": null,
+   "req": {
+    "dex": 37,
+    "int": 37
+   }
+  },
+  {
    "name": "Runeforged Ancient Mitts",
    "name_es": "Manoplas antiguas forjadas con runas",
    "name_pt": "Luvas Antigas Runiforjadas",
@@ -52396,6 +58795,279 @@
    "spirit": null,
    "req": {
     "int": 67
+   }
+  },
+  {
+   "name": "Runeforged Monument Greaves",
+   "name_es": "Grebas monumentales forjadas con runas",
+   "name_pt": "Grevas do Monumento Runiforjadas",
+   "name_fr": "Grèves monumentales runeforgées",
+   "name_de": "Runengeschmiedete Monumentbeinschienen",
+   "name_ru": "Руннокованые монументальные поножи",
+   "name_ja": "ルーンフォージのモニュメントグリーヴ",
+   "name_ko": "룬벼림 기념비 각반",
+   "name_th": "Runeforged Monument Greaves",
+   "name_zh": "符鍛豐碑脛甲",
+   "name_tr": "<if:possessive>{Ründövümlü Anıtsal  Zırhlı Tozluğu}<else>{Ründövümlü Anıtsal Zırhlı Tozluk}",
+   "class": "Boots",
+   "slots": [
+    "boots"
+   ],
+   "level": 54,
+   "domain": 1,
+   "tags": [
+    "armour",
+    "boots",
+    "default",
+    "runeforged",
+    "str_armour"
+   ],
+   "implicits": [],
+   "armour": {
+    "armour": 206,
+    "evasion": 0,
+    "energy_shield": 0,
+    "movement_speed_%": 0,
+    "ward": 45
+   },
+   "img": "Art/2DItems/Armours/Boots/Basetypes/BootsStr07.dds",
+   "size": [
+    2,
+    2
+   ],
+   "flask": null,
+   "weapon": null,
+   "spirit": null,
+   "req": {
+    "str": 72
+   }
+  },
+  {
+   "name": "Runeforged Leatherplate Boots",
+   "name_es": "Botas de placas de cuero forjadas con runas",
+   "name_pt": "Botas de Placas de Couro Runiforjadas",
+   "name_fr": "Bottes en plaques de cuir runeforgées",
+   "name_de": "Runengeschmiedete Lederplattenstiefel",
+   "name_ru": "Руннокованые сапоги с кожаными пластинами",
+   "name_ja": "ルーンフォージのレザープレートブーツ",
+   "name_ko": "룬벼림 가죽판금 장화",
+   "name_th": "Runeforged Leatherplate Boots",
+   "name_zh": "符鍛皮甲長靴",
+   "name_tr": "<if:possessive>{Ründövümlü Zırhlı Deri Çizmesi}<else>{Ründövümlü Zırhlı Deri Çizme}",
+   "class": "Boots",
+   "slots": [
+    "boots"
+   ],
+   "level": 54,
+   "domain": 1,
+   "tags": [
+    "armour",
+    "boots",
+    "default",
+    "dex_armour",
+    "runeforged"
+   ],
+   "implicits": [],
+   "armour": {
+    "armour": 0,
+    "evasion": 186,
+    "energy_shield": 0,
+    "movement_speed_%": 0,
+    "ward": 45
+   },
+   "img": "Art/2DItems/Armours/Boots/Basetypes/BootsDex07.dds",
+   "size": [
+    2,
+    2
+   ],
+   "flask": null,
+   "weapon": null,
+   "spirit": null,
+   "req": {
+    "dex": 72
+   }
+  },
+  {
+   "name": "Runeforged Studded Sandals",
+   "name_es": "Sandalias remachadas forjadas con runas",
+   "name_pt": "Sandálias Cravejadas Runiforjadas",
+   "name_fr": "Sandales cloutées runeforgées",
+   "name_de": "Runengeschmiedete Beschlagene Sandalen",
+   "name_ru": "Руннокованые клёпаные сандалии",
+   "name_ja": "ルーンフォージの鋲付きのサンダル",
+   "name_ko": "룬벼림 징 박힌 샌들",
+   "name_th": "Runeforged Studded Sandals",
+   "name_zh": "符鍛鑲釘便鞋",
+   "name_tr": "<if:possessive>{Ründövümlü Çivili Sandaleti}<else>{Ründövümlü Çivili Sandalet}",
+   "class": "Boots",
+   "slots": [
+    "boots"
+   ],
+   "level": 54,
+   "domain": 1,
+   "tags": [
+    "armour",
+    "boots",
+    "default",
+    "int_armour",
+    "runeforged"
+   ],
+   "implicits": [],
+   "armour": {
+    "armour": 0,
+    "evasion": 0,
+    "energy_shield": 58,
+    "movement_speed_%": 0,
+    "ward": 45
+   },
+   "img": "Art/2DItems/Armours/Boots/Basetypes/BootsInt07.dds",
+   "size": [
+    2,
+    2
+   ],
+   "flask": null,
+   "weapon": null,
+   "spirit": null,
+   "req": {
+    "int": 72
+   }
+  },
+  {
+   "name": "Runeforged Flexile Sabatons",
+   "name_es": "Escarpes flexibles forjados con runas",
+   "name_pt": "Sabatões Flexíveis Runiforjados",
+   "name_fr": "Solerets flexibles runeforgés",
+   "name_de": "Runengeschmiedete Flexible Eisenschuhe",
+   "name_ru": "Руннокованые гибкие сабатоны",
+   "name_ja": "ルーンフォージの柔軟なサバトン",
+   "name_ko": "룬벼림 유연한 발 덮개",
+   "name_th": "Runeforged Flexile Sabatons",
+   "name_zh": "符鍛易曲鎧靴",
+   "name_tr": "<if:possessive>{Ründövümlü Esnek Zırhlı Çizmesi}<else>{Ründövümlü Esnek Zırhlı Çizme}",
+   "class": "Boots",
+   "slots": [
+    "boots"
+   ],
+   "level": 54,
+   "domain": 1,
+   "tags": [
+    "armour",
+    "boots",
+    "default",
+    "runeforged",
+    "str_dex_armour"
+   ],
+   "implicits": [],
+   "armour": {
+    "armour": 113,
+    "evasion": 102,
+    "energy_shield": 0,
+    "movement_speed_%": 0,
+    "ward": 45
+   },
+   "img": "Art/2DItems/Armours/Boots/Basetypes/BootsStrDex05.dds",
+   "size": [
+    2,
+    2
+   ],
+   "flask": null,
+   "weapon": null,
+   "spirit": null,
+   "req": {
+    "str": 40,
+    "dex": 40
+   }
+  },
+  {
+   "name": "Runeforged Gilt Leggings",
+   "name_es": "Botines de oro forjados con runas",
+   "name_pt": "Perneiras Douradas Runiforjadas",
+   "name_fr": "Jambières dorées runeforgées",
+   "name_de": "Runengeschmiedete Vergoldete Beinlinge",
+   "name_ru": "Руннокованые позолоченные сапоги",
+   "name_ja": "ルーンフォージの金装のレギンス",
+   "name_ko": "룬벼림 금빛 레깅스",
+   "name_th": "Runeforged Gilt Leggings",
+   "name_zh": "符鍛鍍金護腿",
+   "name_tr": "<if:possessive>{Ründövümlü Yaldızlı Bacaklığı}<else>{Ründövümlü Yaldızlı Bacaklık}",
+   "class": "Boots",
+   "slots": [
+    "boots"
+   ],
+   "level": 54,
+   "domain": 1,
+   "tags": [
+    "armour",
+    "boots",
+    "default",
+    "runeforged",
+    "str_int_armour"
+   ],
+   "implicits": [],
+   "armour": {
+    "armour": 113,
+    "evasion": 0,
+    "energy_shield": 32,
+    "movement_speed_%": 0,
+    "ward": 45
+   },
+   "img": "Art/2DItems/Armours/Boots/Basetypes/BootsIntStr05.dds",
+   "size": [
+    2,
+    2
+   ],
+   "flask": null,
+   "weapon": null,
+   "spirit": null,
+   "req": {
+    "str": 40,
+    "int": 40
+   }
+  },
+  {
+   "name": "Runeforged Velour Shoes",
+   "name_es": "Zapatos de velvetón forjados con runas",
+   "name_pt": "Sapatos de Veludo Runiforjados",
+   "name_fr": "Chaussures en velours runeforgées",
+   "name_de": "Runengeschmiedete Veloursschuhe",
+   "name_ru": "Руннокованые бархатные ботинки",
+   "name_ja": "ルーンフォージのベロアシューズ",
+   "name_ko": "룬벼림 벨루어 신발",
+   "name_th": "Runeforged Velour Shoes",
+   "name_zh": "符鍛絲絨輕鞋",
+   "name_tr": "<if:possessive>{Ründövümlü Kadife Ayakkabısı}<else>{Ründövümlü Kadife Ayakkabı}",
+   "class": "Boots",
+   "slots": [
+    "boots"
+   ],
+   "level": 54,
+   "domain": 1,
+   "tags": [
+    "armour",
+    "boots",
+    "default",
+    "dex_int_armour",
+    "runeforged"
+   ],
+   "implicits": [],
+   "armour": {
+    "armour": 0,
+    "evasion": 102,
+    "energy_shield": 32,
+    "movement_speed_%": 0,
+    "ward": 45
+   },
+   "img": "Art/2DItems/Armours/Boots/Basetypes/BootsDexInt05.dds",
+   "size": [
+    2,
+    2
+   ],
+   "flask": null,
+   "weapon": null,
+   "spirit": null,
+   "req": {
+    "dex": 40,
+    "int": 40
    }
   },
   {
@@ -52557,6 +59229,55 @@
    "spirit": null,
    "req": {
     "int": 72
+   }
+  },
+  {
+   "name": "Runeforged Phalanx Tower Shield",
+   "name_es": "Escudo torre de falange forjado con runas",
+   "name_pt": "Escudo Torreão de Falange Runiforjado",
+   "name_fr": "Pavois de phalange runeforgé",
+   "name_de": "Runengeschmiedeter Phalanx-Turmschild",
+   "name_ru": "Руннокованый ростовой щит фаланги",
+   "name_ja": "ルーンフォージのファランクスのタワーシールド",
+   "name_ko": "룬벼림 밀집 거대 방패",
+   "name_th": "Runeforged Phalanx Tower Shield",
+   "name_zh": "符鍛方陣塔盾",
+   "name_tr": "Ründövümlü Falanks Kule Kalkanı",
+   "class": "Tower Shields",
+   "slots": [
+    "offhand"
+   ],
+   "level": 54,
+   "domain": 1,
+   "tags": [
+    "armour",
+    "default",
+    "runeforged",
+    "shield",
+    "str_armour",
+    "str_shield"
+   ],
+   "implicits": [
+    "ShieldImplicitDisplayRaiseShield1"
+   ],
+   "armour": {
+    "armour": 171,
+    "evasion": 0,
+    "energy_shield": 0,
+    "movement_speed_%": -300,
+    "ward": 42
+   },
+   "block": 26,
+   "img": "Art/2DItems/Offhand/Shields/Tower11.dds",
+   "size": [
+    2,
+    4
+   ],
+   "flask": null,
+   "weapon": null,
+   "spirit": null,
+   "req": {
+    "str": 77
    }
   },
   {
@@ -52758,6 +59479,51 @@
    "spirit": null,
    "req": {
     "dex": 77
+   }
+  },
+  {
+   "name": "Runeforged Elegant Focus",
+   "name_es": "Foco elegante forjado con runas",
+   "name_pt": "Foco Elegante Runiforjado",
+   "name_fr": "Focus élégant runeforgé",
+   "name_de": "Runengeschmiedeter Eleganter Fokus",
+   "name_ru": "Руннокованый изящный фокус",
+   "name_ja": "ルーンフォージのエレガントフォーカス",
+   "name_ko": "룬벼림 우아한 집중구",
+   "name_th": "Runeforged Elegant Focus",
+   "name_zh": "符鍛高雅法器",
+   "name_tr": "<if:possessive>{Ründövümlü Zarif Odağı}<else>{Ründövümlü Zarif Odak}",
+   "class": "Foci",
+   "slots": [
+    "offhand"
+   ],
+   "level": 54,
+   "domain": 1,
+   "tags": [
+    "armour",
+    "default",
+    "focus",
+    "int_armour",
+    "runeforged"
+   ],
+   "implicits": [],
+   "armour": {
+    "armour": 0,
+    "evasion": 0,
+    "energy_shield": 49,
+    "movement_speed_%": 0,
+    "ward": 42
+   },
+   "img": "Art/2DItems/Offhand/Foci/Basetypes/Focus11.dds",
+   "size": [
+    2,
+    3
+   ],
+   "flask": null,
+   "weapon": null,
+   "spirit": null,
+   "req": {
+    "int": 77
    }
   },
   {
@@ -56892,6 +63658,57 @@
    ]
   },
   {
+   "name": "Lead Trap",
+   "name_es": "Trampa de plomo",
+   "name_pt": "Armadilha de Chumbo",
+   "name_fr": "Piège en plomb",
+   "name_de": "Bleifalle",
+   "name_ru": "Свинцовая ловушка",
+   "name_ja": "鉛のトラップ",
+   "name_ko": "납 덫",
+   "name_th": "Lead Trap",
+   "name_zh": "誘導陷阱",
+   "name_tr": "<if:possessive>{Kurşun Tuzağı}<else>{Kurşun Tuzak}",
+   "class": "Traps",
+   "slots": [
+    "weapon"
+   ],
+   "level": 48,
+   "domain": 1,
+   "tags": [
+    "default",
+    "karui_basetype",
+    "ranged",
+    "trap",
+    "two_hand_weapon",
+    "twohand",
+    "weapon"
+   ],
+   "implicits": [
+    "TrapImplicitDisplayShrapnelTrap1",
+    "TrapImplicitRearmAfterTime1"
+   ],
+   "armour": null,
+   "img": "Art/2DItems/Weapons/TwoHandWeapons/Traps/Trap10.dds",
+   "size": [
+    2,
+    2
+   ],
+   "flask": null,
+   "weapon": {
+    "crit": 10.0,
+    "attack_time_ms": 667,
+    "min": 40,
+    "max": 61,
+    "range": 120
+   },
+   "spirit": null,
+   "req": {
+    "dex": 48,
+    "int": 48
+   }
+  },
+  {
    "name": "Flared Mace",
    "name_es": "Maza ensanchada",
    "name_pt": "Maça Alargada",
@@ -57939,6 +64756,54 @@
    }
   },
   {
+   "name": "Runeforged Arced Blade",
+   "name_es": "Hoja arqueada forjada con runas",
+   "name_pt": "Lâmina Arqueada Runiforjada",
+   "name_fr": "Runeforged Arced Blade",
+   "name_de": "Runengeschmiedete Gebogene Klinge",
+   "name_ru": "Руннокованый изогнутый клинок",
+   "name_ja": "ルーンフォージのアークドブレード",
+   "name_ko": "룬벼림 원호 칼날",
+   "name_th": "Runeforged Arced Blade",
+   "name_zh": "符鍛弧形彎刀",
+   "name_tr": "Ründövümlü Kavisli Kılıç",
+   "class": "Two Hand Swords",
+   "slots": [
+    "weapon"
+   ],
+   "level": 48,
+   "domain": 1,
+   "tags": [
+    "default",
+    "maraketh_basetype",
+    "runeforged",
+    "sword",
+    "two_hand_weapon",
+    "twohand",
+    "weapon"
+   ],
+   "implicits": [],
+   "armour": null,
+   "img": "Art/2DItems/Weapons/TwoHandWeapons/TwoHandSwords/Basetypes/2HSword06.dds",
+   "size": [
+    2,
+    4
+   ],
+   "flask": null,
+   "weapon": {
+    "crit": 5.0,
+    "attack_time_ms": 714,
+    "min": 46,
+    "max": 86,
+    "range": 16
+   },
+   "spirit": null,
+   "req": {
+    "str": 55,
+    "dex": 40
+   }
+  },
+  {
    "name": "Runemastered Omen Crest Shield",
    "name_es": "Escudo heráldico de augurio perfeccionado con runas",
    "name_pt": "Escudo-brasão do Agouro Runimor",
@@ -58170,6 +65035,54 @@
    "req": {
     "str": 37,
     "dex": 37
+   }
+  },
+  {
+   "name": "Runeforged Bastard Sword",
+   "name_es": "Espada bastarda forjada con runas",
+   "name_pt": "Espada Bastarda Runiforjada",
+   "name_fr": "Runeforged Bastard Sword",
+   "name_de": "Runengeschmiedeter Anderthalbhänder",
+   "name_ru": "Руннокованый меч-бастард",
+   "name_ja": "ルーンフォージのバスタードソード",
+   "name_ko": "룬벼림 바스타드",
+   "name_th": "Runeforged Bastard Sword",
+   "name_zh": "符鍛半手劍",
+   "name_tr": "Ründövümlü Melez Kılıç",
+   "class": "Two Hand Swords",
+   "slots": [
+    "weapon"
+   ],
+   "level": 46,
+   "domain": 1,
+   "tags": [
+    "default",
+    "ezomyte_basetype",
+    "runeforged",
+    "sword",
+    "two_hand_weapon",
+    "twohand",
+    "weapon"
+   ],
+   "implicits": [],
+   "armour": null,
+   "img": "Art/2DItems/Weapons/TwoHandWeapons/TwoHandSwords/Basetypes/2HSword02.dds",
+   "size": [
+    2,
+    4
+   ],
+   "flask": null,
+   "weapon": {
+    "crit": 5.0,
+    "attack_time_ms": 741,
+    "min": 52,
+    "max": 96,
+    "range": 16
+   },
+   "spirit": null,
+   "req": {
+    "str": 53,
+    "dex": 38
    }
   },
   {
@@ -58523,6 +65436,98 @@
    }
   },
   {
+   "name": "Frigid Wand",
+   "name_es": "Varita frígida",
+   "name_pt": "Varinha Frígida",
+   "name_fr": "Baguette frigide",
+   "name_de": "Frostzauberstab",
+   "name_ru": "Хладный жезл",
+   "name_ja": "極寒のワンド",
+   "name_ko": "차디찬 마법봉",
+   "name_th": "Frigid Wand",
+   "name_zh": "冰冷法杖",
+   "name_tr": "Zemheri Değnek",
+   "class": "Wands",
+   "slots": [
+    "weapon",
+    "offhand"
+   ],
+   "level": 45,
+   "domain": 1,
+   "tags": [
+    "cold_implicit_skill",
+    "default",
+    "no_chaos_spell_mods",
+    "no_fire_spell_mods",
+    "no_lightning_spell_mods",
+    "no_physical_spell_mods",
+    "onehand",
+    "wand"
+   ],
+   "implicits": [],
+   "armour": null,
+   "img": "Art/2DItems/Weapons/OneHandWeapons/Wands/Basetypes/Wand10.dds",
+   "size": [
+    1,
+    3
+   ],
+   "flask": null,
+   "weapon": null,
+   "spirit": null,
+   "req": {
+    "int": 80
+   },
+   "grants": [
+    "Shard of Winter"
+   ]
+  },
+  {
+   "name": "Searing Wand",
+   "name_es": "Varita abrasadora",
+   "name_pt": "Varinha Calcinante",
+   "name_fr": "Searing Wand",
+   "name_de": "Sengender Zauberstab",
+   "name_ru": "Обжигающий жезл",
+   "name_ja": "灼熱のワンド",
+   "name_ko": "이글거리는 마법봉",
+   "name_th": "Searing Wand",
+   "name_zh": "熾炎法杖",
+   "name_tr": "Kavurucu Değnek",
+   "class": "Wands",
+   "slots": [
+    "weapon",
+    "offhand"
+   ],
+   "level": 45,
+   "domain": 1,
+   "tags": [
+    "default",
+    "fire_implicit_skill",
+    "no_chaos_spell_mods",
+    "no_cold_spell_mods",
+    "no_lightning_spell_mods",
+    "no_physical_spell_mods",
+    "onehand",
+    "wand"
+   ],
+   "implicits": [],
+   "armour": null,
+   "img": "Art/2DItems/Weapons/OneHandWeapons/Wands/Basetypes/Wand10b.dds",
+   "size": [
+    1,
+    3
+   ],
+   "flask": null,
+   "weapon": null,
+   "spirit": null,
+   "req": {
+    "int": 80
+   },
+   "grants": [
+    "Burning Effigy"
+   ]
+  },
+  {
    "name": "Artillery Bow",
    "name_es": "Arco de artillería",
    "name_pt": "Arco de Artilharia",
@@ -58620,6 +65625,57 @@
    "req": {
     "str": 45,
     "dex": 45
+   }
+  },
+  {
+   "name": "Snare Trap",
+   "name_es": "Trampa apresante",
+   "name_pt": "Armadilha de Amarras",
+   "name_fr": "Piège entravant",
+   "name_de": "Schlingenfalle",
+   "name_ru": "Ловушка-силок",
+   "name_ja": "罠のトラップ",
+   "name_ko": "올가미 덫",
+   "name_th": "Snare Trap",
+   "name_zh": "絆索陷阱",
+   "name_tr": "Kapan Tuzağı",
+   "class": "Traps",
+   "slots": [
+    "weapon"
+   ],
+   "level": 45,
+   "domain": 1,
+   "tags": [
+    "default",
+    "karui_basetype",
+    "ranged",
+    "trap",
+    "two_hand_weapon",
+    "twohand",
+    "weapon"
+   ],
+   "implicits": [
+    "TrapImplicitDisplayShrapnelTrap1",
+    "TrapImplicitSnare1"
+   ],
+   "armour": null,
+   "img": "Art/2DItems/Weapons/TwoHandWeapons/Traps/Trap09.dds",
+   "size": [
+    2,
+    2
+   ],
+   "flask": null,
+   "weapon": {
+    "crit": 10.0,
+    "attack_time_ms": 588,
+    "min": 28,
+    "max": 47,
+    "range": 120
+   },
+   "spirit": null,
+   "req": {
+    "dex": 45,
+    "int": 45
    }
   },
   {
@@ -91208,6 +98264,46 @@
    "spirit": null
   },
   {
+   "name": "Featherweight Boots",
+   "name_es": "Botas livianas",
+   "name_pt": "Botas Superleves",
+   "name_fr": "Featherweight Boots",
+   "name_de": "Federleichte Stiefel",
+   "name_ru": "Окрылённые сапоги",
+   "name_ja": "フェザーウェイトブーツ",
+   "name_ko": "초경량 장화",
+   "name_th": "Featherweight Boots",
+   "name_zh": "羽翼輕鞋",
+   "name_tr": "Kuş Tüyü Ayakkabı",
+   "class": "Boots",
+   "slots": [
+    "boots"
+   ],
+   "level": 1,
+   "domain": 1,
+   "tags": [
+    "armour",
+    "boots",
+    "default",
+    "dex_armour"
+   ],
+   "implicits": [],
+   "armour": {
+    "armour": 0,
+    "evasion": 0,
+    "energy_shield": 0,
+    "movement_speed_%": 0
+   },
+   "img": "Art/2DItems/Armours/Boots/Basetypes/BootsDex08.dds",
+   "size": [
+    2,
+    2
+   ],
+   "flask": null,
+   "weapon": null,
+   "spirit": null
+  },
+  {
    "name": "Straw Sandals",
    "name_es": "Sandalias de paja",
    "name_pt": "Sandálias de Palha",
@@ -93157,20 +100253,6 @@
   }
  ],
  "implicits": {
-  "BrynhandsMarkVerisiumImplicitAreaOfEffect": [
-   [
-    "attack_area_of_effect_+%",
-    20,
-    30
-   ]
-  ],
-  "FrostBreathVerisiumImplicitLocalColdConvert1": [
-   [
-    "local_weapon_implicit_hidden_%_base_damage_is_cold",
-    50,
-    50
-   ]
-  ],
   "ItemCanAlsoRollRingMods": [
    [
     "display_item_can_also_roll_ring_mods",
@@ -93185,16 +100267,30 @@
     1
    ]
   ],
-  "VerisiumSacrificialGarbImplicitLifePerCorruptedItem1": [
+  "JewelRadiusImplicit": [
    [
-    "maximum_life_+%_per_equipped_corrupted_item",
-    1,
-    1
+    "local_jewel_effect_base_radius",
+    1000,
+    1000
    ]
   ],
   "AbyssalWastingOnHit": [
    [
     "abyssal_wasting_on_hit",
+    1,
+    1
+   ]
+  ],
+  "MaceImplicitHasXSockets": [
+   [
+    "local_has_X_sockets",
+    3,
+    3
+   ]
+  ],
+  "VerisiumSacrificialGarbImplicitLifePerCorruptedItem1": [
+   [
+    "maximum_life_+%_per_equipped_corrupted_item",
     1,
     1
    ]
@@ -93213,6 +100309,319 @@
     4
    ]
   ],
+  "BrynhandsMarkVerisiumImplicitAreaOfEffect": [
+   [
+    "attack_area_of_effect_+%",
+    20,
+    30
+   ]
+  ],
+  "FrostBreathVerisiumImplicitLocalColdConvert1": [
+   [
+    "local_weapon_implicit_hidden_%_base_damage_is_cold",
+    50,
+    50
+   ]
+  ],
+  "SculptedSufferingVerisiumImplicitArmourBreakEffect1": [
+   [
+    "broken_armour_and_sundered_armour_debuff_effect_+%",
+    30,
+    40
+   ]
+  ],
+  "BrainRattlerVerisiumImplicitLightningConvert1": [
+   [
+    "local_weapon_implicit_hidden_%_base_damage_is_lightning",
+    75,
+    75
+   ]
+  ],
+  "EmptyRoarVerisiumBleedDuration1": [
+   [
+    "base_bleed_duration_+%",
+    20,
+    30
+   ]
+  ],
+  "SaithaVerisiumImplicitLocalFireConvert1": [
+   [
+    "local_weapon_implicit_hidden_%_base_damage_is_fire",
+    66,
+    66
+   ]
+  ],
+  "BloodThornVerisiumImplicitBleedMagnitude1": [
+   [
+    "base_bleeding_effect_+%",
+    50,
+    50
+   ]
+  ],
+  "PillarOfCagedGodVerisiumImplicitLocalColdConvert1": [
+   [
+    "local_weapon_implicit_hidden_%_base_damage_is_cold",
+    100,
+    100
+   ]
+  ],
+  "SentryFasterVerisiumImplicitFasterIgnite1": [
+   [
+    "faster_burn_%",
+    30,
+    40
+   ]
+  ],
+  "QuillRainVerisiumImplicitForkExtraProjectile": [
+   [
+    "chance_to_fork_extra_projectile_%",
+    50,
+    50
+   ]
+  ],
+  "HyssegsClawVerisiumImplicitMinionDamageUpgraded1": [
+   [
+    "minion_damage_+%",
+    51,
+    100
+   ]
+  ],
+  "BrutusLeadSprinklerVerisiumImplicitLocalFireConvert1": [
+   [
+    "local_weapon_implicit_hidden_%_base_damage_is_fire",
+    100,
+    100
+   ]
+  ],
+  "AgnarVerisiumImplicitColdBleed1": [
+   [
+    "fangs_of_agnar_attacks_inflict_bleeding_on_hit",
+    1,
+    1
+   ],
+   [
+    "cold_damage_can_inflict_bleeding",
+    1,
+    1
+   ]
+  ],
+  "AgnarVerisiumImplicitSandDiskAgainstFrozen1": [
+   [
+    "sand_disk_damage_+%_final_against_frozen_enemies",
+    25,
+    35
+   ]
+  ],
+  "AgnarVerisiumImplicitLocalColdConvert1": [
+   [
+    "local_weapon_implicit_hidden_%_base_damage_is_cold",
+    100,
+    100
+   ]
+  ],
+  "KeeperOfTheArcVerisiumImplicit3Sockets1": [
+   [
+    "local_has_X_sockets",
+    3,
+    3
+   ]
+  ],
+  "KeeperOfTheArcVerisiumImplicitWardRegen1": [
+   [
+    "ward_regeneration_rate_+%",
+    25,
+    50
+   ]
+  ],
+  "KeeperOfTheArcVerisiumImplicitIntelligenceRequirement1": [
+   [
+    "local_intelligence_requirement_+",
+    250,
+    250
+   ]
+  ],
+  "KeeperOfTheArcVerisiumImplicitUnaffectedbyCurses1": [
+   [
+    "self_curse_duration_+%",
+    -100,
+    -100
+   ]
+  ],
+  "KeeperOfTheArcVerisiumImplicitVerisiumCharges1": [
+   [
+    "gain_1_verisium_infusion_every_X_seconds",
+    5,
+    5
+   ]
+  ],
+  "SvalinnVerisiumImplicitRunicWardOnBlock1": [
+   [
+    "recover_X_ward_on_block",
+    15,
+    25
+   ]
+  ],
+  "SvalinnVerisiumImplicitManaBeforeLife1": [
+   [
+    "base_damage_removed_from_mana_before_life_%",
+    15,
+    25
+   ]
+  ],
+  "OlrovasaraVerisiumImplicitLightningToCold1": [
+   [
+    "non_skill_base_lightning_damage_%_to_convert_to_cold",
+    100,
+    100
+   ]
+  ],
+  "OlrovasaraVerisiumWeaponImplicitDamageIsCold1": [
+   [
+    "local_weapon_implicit_hidden_%_base_damage_is_cold",
+    100,
+    100
+   ]
+  ],
+  "OlrovasaraVerisiumImplicitDamageAsExtraLightningPerRunicWard1": [
+   [
+    "non_skill_base_all_damage_%_to_gain_as_lightning_per_50_ward_cost",
+    4,
+    6
+   ]
+  ],
+  "OlrovasaraVerisiumImplicitWeaponRange1": [
+   [
+    "melee_range_+",
+    15,
+    20
+   ]
+  ],
+  "WaistgateVerisiumImplicitLifeFlaskToRunicWard1": [
+   [
+    "life_recovery_from_flasks_also_recovers_ward_%",
+    15,
+    25
+   ]
+  ],
+  "WaistgateVerisiumImplicitRunicWardRegeneration1": [
+   [
+    "ward_regeneration_rate_+%",
+    20,
+    40
+   ]
+  ],
+  "WaistgateVerisiumImplicitRunicWardCanOverflow1": [
+   [
+    "ward_can_overcap",
+    1,
+    1
+   ]
+  ],
+  "WaistgateVerisiumImplicitFlaskChargeGeneration1": [
+   [
+    "generate_x_charges_for_any_flask_per_minute",
+    30,
+    60
+   ]
+  ],
+  "MjolnerVerisiumImplicitLightningDamage1": [
+   [
+    "lightning_damage_+%",
+    40,
+    60
+   ]
+  ],
+  "MjolnerVerisiumImplicitLocalLightningConvert1": [
+   [
+    "local_weapon_implicit_hidden_%_base_damage_is_lightning",
+    100,
+    100
+   ]
+  ],
+  "MjolnerVerisiumImplicitLightningChain1": [
+   [
+    "lightning_skill_additional_chain_chance_%",
+    50,
+    100
+   ]
+  ],
+  "TwistedEmpyreanVerisiumImplicitAdditionalFissures1": [
+   [
+    "skill_additional_fissure_chance_%",
+    50,
+    50
+   ]
+  ],
+  "TwistedEmpyreanVerisiumImplicitFreezeBuildup1": [
+   [
+    "hit_damage_freeze_multiplier_+%",
+    200,
+    300
+   ]
+  ],
+  "TwistedEmpyreanVerisiumImplicitLocalColdConvert1": [
+   [
+    "local_weapon_implicit_hidden_%_base_damage_is_cold",
+    80,
+    80
+   ]
+  ],
+  "TheUnleashedVerisiumImplicitArcaneSurgeEffect1": [
+   [
+    "arcane_surge_effect_on_self_+%",
+    30,
+    50
+   ]
+  ],
+  "TheUnleashedVerisiumImplicitBypassEnergyShield1": [
+   [
+    "energy_shield_recharge_rate_+%",
+    10,
+    15
+   ]
+  ],
+  "EventidePetalsVerisiumImplicitMaxColdRes1": [
+   [
+    "base_maximum_cold_damage_resistance_%",
+    2,
+    3
+   ]
+  ],
+  "EventidePetalsVerisiumImplicitColdSkills1": [
+   [
+    "cold_skill_gem_level_+",
+    1,
+    2
+   ]
+  ],
+  "EventidePetalsVerisiumImplicitRunicWardPercent1": [
+   [
+    "maximum_ward_+%",
+    15,
+    20
+   ]
+  ],
+  "RuneseekersCallVerisiumImplicitChanceForTwoProjectiles1": [
+   [
+    "spell_skills_fire_2_additional_projectiles_final_chance_%",
+    30,
+    50
+   ]
+  ],
+  "RuneseekersCallVerisiumImplicitManaRegen1": [
+   [
+    "mana_regeneration_rate_+%",
+    30,
+    50
+   ]
+  ],
+  "RuneseekersCallVerisiumImplicitMaximumRunicWard": [
+   [
+    "base_maximum_ward",
+    300,
+    300
+   ]
+  ],
   "QuiverImplicitPhysicalDamage1": [
    [
     "attack_minimum_added_physical_damage",
@@ -93223,13 +100632,6 @@
     "attack_maximum_added_physical_damage",
     3,
     3
-   ]
-  ],
-  "JewelRadiusImplicit": [
-   [
-    "local_jewel_effect_base_radius",
-    1000,
-    1000
    ]
   ],
   "QuiverImplicitFireDamage1": [
@@ -93279,13 +100681,6 @@
     10
    ]
   ],
-  "MaceImplicitHasXSockets": [
-   [
-    "local_has_X_sockets",
-    3,
-    3
-   ]
-  ],
   "QuiverImplicitArrowAdditionalPierce1": [
    [
     "base_chance_to_pierce_%",
@@ -93300,18 +100695,18 @@
     30
    ]
   ],
-  "QuiverImplicitChanceToMaim1": [
-   [
-    "maim_on_hit_%",
-    15,
-    20
-   ]
-  ],
   "QuiverImplicitCriticalStrikeChance1": [
    [
     "attack_critical_strike_chance_+%",
     20,
     30
+   ]
+  ],
+  "QuiverImplicitChanceToMaim1": [
+   [
+    "maim_on_hit_%",
+    15,
+    20
    ]
   ],
   "AmuletImplicitLifeRegeneration1": [
@@ -93368,13 +100763,6 @@
     "base_maximum_ward",
     30,
     40
-   ]
-  ],
-  "SpearImplicitLightningDamageUnique1": [
-   [
-    "local_weapon_implicit_hidden_%_base_damage_is_lightning",
-    100,
-    100
    ]
   ],
   "AmuletImplicitAllAttributes1": [
@@ -93849,27 +101237,6 @@
     1
    ]
   ],
-  "SculptedSufferingVerisiumImplicitArmourBreakEffect1": [
-   [
-    "broken_armour_and_sundered_armour_debuff_effect_+%",
-    30,
-    40
-   ]
-  ],
-  "BrainRattlerVerisiumImplicitLightningConvert1": [
-   [
-    "local_weapon_implicit_hidden_%_base_damage_is_lightning",
-    75,
-    75
-   ]
-  ],
-  "EmptyRoarVerisiumBleedDuration1": [
-   [
-    "base_bleed_duration_+%",
-    20,
-    30
-   ]
-  ],
   "CharmImplicitUseOnFreeze1": [
    [
     "local_flask_use_on_affected_by_freeze",
@@ -93954,13 +101321,6 @@
     1
    ]
   ],
-  "SaithaVerisiumImplicitLocalFireConvert1": [
-   [
-    "local_weapon_implicit_hidden_%_base_damage_is_fire",
-    66,
-    66
-   ]
-  ],
   "BodyArmourImplicitIncreasedStunThreshold1": [
    [
     "stun_threshold_+%",
@@ -93989,18 +101349,11 @@
     -20
    ]
   ],
-  "BloodThornVerisiumImplicitBleedMagnitude1": [
+  "BodyArmourImplicitGloryWhenHit1": [
    [
-    "base_bleeding_effect_+%",
-    50,
-    50
-   ]
-  ],
-  "PillarOfCagedGodVerisiumImplicitLocalColdConvert1": [
-   [
-    "local_weapon_implicit_hidden_%_base_damage_is_cold",
-    100,
-    100
+    "gain_X_glory_when_hit_by_an_enemy",
+    1,
+    1
    ]
   ],
   "BodyArmourImplicitEnergyShieldRate1": [
@@ -94066,11 +101419,11 @@
     30
    ]
   ],
-  "QuillRainVerisiumImplicitForkExtraProjectile": [
+  "BodyArmourImplictTailwindOnStealth1": [
    [
-    "chance_to_fork_extra_projectile_%",
-    50,
-    50
+    "gain_X_tailwind_stacks_when_entering_stealth",
+    1,
+    1
    ]
   ],
   "BodyArmourImplicitChaosResistance1": [
@@ -94136,13 +101489,6 @@
     40
    ]
   ],
-  "HyssegsClawVerisiumImplicitMinionDamageUpgraded1": [
-   [
-    "minion_damage_+%",
-    51,
-    100
-   ]
-  ],
   "BodyArmourImplicitCannotBeLightStunned1": [
    [
     "cannot_be_light_stunned",
@@ -94178,11 +101524,25 @@
     20
    ]
   ],
+  "BodyArmourImplicitDeflection1": [
+   [
+    "base_deflection_rating_%_of_evasion_rating",
+    15,
+    20
+   ]
+  ],
   "BodyArmourImplicitIgnorePenalty1": [
    [
     "ignore_armour_movement_penalties",
     1,
     1
+   ]
+  ],
+  "BodyArmourImplicitCharmEffect1": [
+   [
+    "charm_effect_+%",
+    15,
+    25
    ]
   ],
   "BodyArmourImplicitImmuneToBleed1": [
@@ -94206,6 +101566,13 @@
     1
    ]
   ],
+  "BodyArmourImplicitArcaneSurgeEffect1": [
+   [
+    "arcane_surge_effect_on_self_+%",
+    25,
+    35
+   ]
+  ],
   "BodyArmourImplicitCooldownRecovery1": [
    [
     "base_cooldown_speed_+%",
@@ -94220,6 +101587,13 @@
     20
    ]
   ],
+  "BodyArmourImplicitArmourBasedOnEvasion1": [
+   [
+    "evasion_rating_%_to_gain_as_armour",
+    5,
+    8
+   ]
+  ],
   "BodyArmourImplicitTemporaryMinionLimit1": [
    [
     "temporary_minion_limit_+",
@@ -94227,11 +101601,11 @@
     2
    ]
   ],
-  "KeeperOfTheArcVerisiumImplicit3Sockets1": [
+  "BodyArmourImplicitAccuracyEqualToIntelligence": [
    [
-    "local_has_X_sockets",
-    3,
-    3
+    "gain_accuracy_rating_equal_to_intelligence",
+    1,
+    1
    ]
   ],
   "SwordImplicitBaseParryDuration1": [
@@ -94241,7 +101615,26 @@
     1000
    ]
   ],
+  "SwordImplicitBaseParryDuration2": [
+   [
+    "parry_duration_ms_+",
+    1000,
+    1000
+   ]
+  ],
   "SwordImplicitFireDamageAndIgniteSpeed1": [
+   [
+    "local_weapon_implicit_hidden_%_base_damage_is_fire",
+    30,
+    30
+   ],
+   [
+    "faster_burn_%",
+    15,
+    25
+   ]
+  ],
+  "SwordImplicitFireDamageAndIgniteSpeed2": [
    [
     "local_weapon_implicit_hidden_%_base_damage_is_fire",
     30,
@@ -94295,18 +101688,11 @@
     12
    ]
   ],
-  "KeeperOfTheArcVerisiumImplicitWardRegen1": [
+  "SwordImplictRallyAura2": [
    [
-    "ward_regeneration_rate_+%",
-    25,
-    50
-   ]
-  ],
-  "KeeperOfTheArcVerisiumImplicitIntelligenceRequirement1": [
-   [
-    "local_intelligence_requirement_+",
-    250,
-    250
+    "local_aura_grant_%_base_attack_damage_to_nearby_allies",
+    10,
+    12
    ]
   ],
   "SwordImplicitVampiricBoost1": [
@@ -94342,11 +101728,11 @@
     1200
    ]
   ],
-  "KeeperOfTheArcVerisiumImplicitUnaffectedbyCurses1": [
+  "SwordImplicitLocalLifeLeech2": [
    [
-    "self_curse_duration_+%",
-    -100,
-    -100
+    "local_life_leech_from_physical_damage_permyriad",
+    1000,
+    1500
    ]
   ],
   "SwordImplcitRefreshBleedOnHitChance1": [
@@ -94356,13 +101742,6 @@
     15
    ]
   ],
-  "KeeperOfTheArcVerisiumImplicitVerisiumCharges1": [
-   [
-    "gain_1_verisium_infusion_every_X_seconds",
-    5,
-    5
-   ]
-  ],
   "SwordImplicitLocalArmourBreakOnHit1": [
    [
     "local_apply_X_armour_break_on_hit",
@@ -94370,17 +101749,17 @@
     15
    ]
   ],
+  "SwordImplicitLocalArmourBreakOnHit2": [
+   [
+    "local_apply_X_armour_break_on_hit",
+    100,
+    150
+   ]
+  ],
   "SwordImplicitReadiedAreaOfEffect1": [
    [
     "skill_area_of_effect_+%_if_used_from_readied",
     20,
-    25
-   ]
-  ],
-  "SvalinnVerisiumImplicitRunicWardOnBlock1": [
-   [
-    "recover_X_ward_on_block",
-    15,
     25
    ]
   ],
@@ -94419,18 +101798,11 @@
     100
    ]
   ],
-  "SvalinnVerisiumImplicitManaBeforeLife1": [
+  "SwordImplicitIntimidateOnKill1": [
    [
-    "base_damage_removed_from_mana_before_life_%",
-    15,
-    25
-   ]
-  ],
-  "TwistedEmpyreanVerisiumImplicitFreezeBuildup1": [
-   [
-    "hit_damage_freeze_multiplier_+%",
-    200,
-    300
+    "chance_to_intimidate_enemies_in_presence_on_killing_blow_%",
+    100,
+    100
    ]
   ],
   "MaceImplicitFireDamage1": [
@@ -94517,13 +101889,6 @@
     1
    ]
   ],
-  "WaistgateVerisiumImplicitLifeFlaskToRunicWard1": [
-   [
-    "life_recovery_from_flasks_also_recovers_ward_%",
-    15,
-    25
-   ]
-  ],
   "MaceImplicitHolyflameBoost1": [
    [
     "local_weapon_implicit_strikes_are_holyflame_boosted_once_every_x_ms",
@@ -94566,11 +101931,11 @@
     1
    ]
   ],
-  "WaistgateVerisiumImplicitRunicWardRegeneration1": [
+  "MaceImplicitWardUnique1": [
    [
-    "ward_regeneration_rate_+%",
-    20,
-    40
+    "base_maximum_ward",
+    100,
+    150
    ]
   ],
   "TalismanImplicitFireDamageAndFlammability1": [
@@ -94592,13 +101957,6 @@
     50
    ]
   ],
-  "WaistgateVerisiumImplicitRunicWardCanOverflow1": [
-   [
-    "ward_can_overcap",
-    1,
-    1
-   ]
-  ],
   "TalismanImplicitLightningDamageAndShockMagnitude1": [
    [
     "local_weapon_implicit_hidden_%_base_damage_is_lightning",
@@ -94618,11 +101976,11 @@
     10
    ]
   ],
-  "MaceImplicitWardUnique1": [
+  "TalismanImplicitMarkEffect1": [
    [
-    "base_maximum_ward",
-    100,
-    150
+    "mark_effect_+%",
+    10,
+    20
    ]
   ],
   "TalismanImplicitAdditionalBlock1": [
@@ -94632,11 +101990,11 @@
     18
    ]
   ],
-  "WaistgateVerisiumImplicitFlaskChargeGeneration1": [
+  "TalismanImplicitRageOnWarcry1": [
    [
-    "generate_x_charges_for_any_flask_per_minute",
-    30,
-    60
+    "warcry_grant_X_rage_per_5_power",
+    1,
+    2
    ]
   ],
   "SpearImplicitLocalChanceToMaim1": [
@@ -94651,13 +102009,6 @@
     "local_projectile_speed_+%",
     25,
     35
-   ]
-  ],
-  "BrutusLeadSprinklerVerisiumImplicitLocalFireConvert1": [
-   [
-    "local_weapon_implicit_hidden_%_base_damage_is_fire",
-    100,
-    100
    ]
   ],
   "SpearImplicitLightningDamage1": [
@@ -94695,34 +102046,6 @@
     1
    ]
   ],
-  "OlrovasaraVerisiumImplicitLightningToCold1": [
-   [
-    "non_skill_base_lightning_damage_%_to_convert_to_cold",
-    100,
-    100
-   ]
-  ],
-  "OlrovasaraVerisiumWeaponImplicitDamageIsCold1": [
-   [
-    "local_weapon_implicit_hidden_%_base_damage_is_cold",
-    100,
-    100
-   ]
-  ],
-  "OlrovasaraVerisiumImplicitDamageAsExtraLightningPerRunicWard1": [
-   [
-    "non_skill_base_all_damage_%_to_gain_as_lightning_per_50_ward_cost",
-    4,
-    6
-   ]
-  ],
-  "OlrovasaraVerisiumImplicitWeaponRange1": [
-   [
-    "melee_range_+",
-    15,
-    20
-   ]
-  ],
   "SpearImplicitAncestralBoost1": [
    [
     "local_weapon_implicit_strikes_are_ancestral_boosted_once_every_x_ms",
@@ -94730,11 +102053,11 @@
     6000
    ]
   ],
-  "SpearImplicitLeechBloodLoss1": [
+  "SpearImplicitLightningDamageUnique1": [
    [
-    "leech_%_blood_loss_of_target_on_kill",
-    15,
-    20
+    "local_weapon_implicit_hidden_%_base_damage_is_lightning",
+    100,
+    100
    ]
   ],
   "SpearImplicitBaseSpirit1": [
@@ -94744,32 +102067,18 @@
     20
    ]
   ],
+  "SpearImplicitLeechBloodLoss1": [
+   [
+    "leech_%_blood_loss_of_target_on_kill",
+    15,
+    20
+   ]
+  ],
   "SpearImplicitPhysicalDamageLucky1": [
    [
     "physical_damage_is_lucky",
     1,
     1
-   ]
-  ],
-  "MjolnerVerisiumImplicitLightningDamage1": [
-   [
-    "lightning_damage_+%",
-    40,
-    60
-   ]
-  ],
-  "MjolnerVerisiumImplicitLocalLightningConvert1": [
-   [
-    "local_weapon_implicit_hidden_%_base_damage_is_lightning",
-    100,
-    100
-   ]
-  ],
-  "MjolnerVerisiumImplicitLightningChain1": [
-   [
-    "lightning_skill_additional_chain_chance_%",
-    50,
-    100
    ]
   ],
   "DaggerImplicitColdDamage1": [
@@ -94786,16 +102095,16 @@
     12
    ]
   ],
-  "DaggerImplicitLuckyDamageFromStealth1": [
+  "DaggerImplicitLunarisBoosted1": [
    [
-    "local_damage_lucky_with_ambushing_skills",
+    "ambushing_strikes_are_lunaris_boosted",
     1,
     1
    ]
   ],
-  "DaggerImplicitLunarisBoosted1": [
+  "DaggerImplicitLuckyDamageFromStealth1": [
    [
-    "ambushing_strikes_are_lunaris_boosted",
+    "local_damage_lucky_with_ambushing_skills",
     1,
     1
    ]
@@ -94805,6 +102114,13 @@
     "local_break_X_armour_with_ambushing_skills",
     400,
     500
+   ]
+  ],
+  "DaggerImplicitBreakArmour2": [
+   [
+    "local_break_X_armour_with_ambushing_skills",
+    1500,
+    2000
    ]
   ],
   "DaggerImplicitBleedFromStealth1": [
@@ -94819,13 +102135,6 @@
     "local_ambushing_strikes_inflict_corrupted_blood_%_damage_dealt",
     21,
     37
-   ]
-  ],
-  "EventidePetalsVerisiumImplicitMaxColdRes1": [
-   [
-    "base_maximum_cold_damage_resistance_%",
-    2,
-    3
    ]
   ],
   "DaggerImplicitMaximumDarkness1": [
@@ -94852,27 +102161,6 @@
     "local_extract_up_to_X_additional_impale_stacks_on_hit",
     1,
     1
-   ]
-  ],
-  "RuneseekersCallVerisiumImplicitChanceForTwoProjectiles1": [
-   [
-    "spell_skills_fire_2_additional_projectiles_final_chance_%",
-    30,
-    50
-   ]
-  ],
-  "RuneseekersCallVerisiumImplicitManaRegen1": [
-   [
-    "mana_regeneration_rate_+%",
-    30,
-    50
-   ]
-  ],
-  "RuneseekersCallVerisiumImplicitMaximumRunicWard": [
-   [
-    "base_maximum_ward",
-    300,
-    300
    ]
   ],
   "TrapImplicitPhysicalDamagePins1": [
@@ -94915,6 +102203,25 @@
     1
    ]
   ],
+  "TrapImplicitRearmAfterTime1": [
+   [
+    "trap_rearm_surpassing_%_chance",
+    100,
+    100
+   ],
+   [
+    "trap_implicit_trap_rearm_time_override_ms",
+    4000,
+    4000
+   ]
+  ],
+  "TrapImplicitAlliesGainLife1": [
+   [
+    "recover_%_maximum_life_on_kill",
+    0,
+    0
+   ]
+  ],
   "TrapImplicitAdditionalCooldown1": [
    [
     "trap_skill_added_cooldown_count",
@@ -94929,32 +102236,11 @@
     1
    ]
   ],
-  "TheUnleashedVerisiumImplicitArcaneSurgeEffect1": [
-   [
-    "arcane_surge_effect_on_self_+%",
-    30,
-    50
-   ]
-  ],
-  "TheUnleashedVerisiumImplicitBypassEnergyShield1": [
-   [
-    "energy_shield_recharge_rate_+%",
-    10,
-    15
-   ]
-  ],
   "QuarterstaffWeaponRange1": [
    [
     "local_+%_weapon_range",
     16,
     16
-   ]
-  ],
-  "TwistedEmpyreanVerisiumImplicitLocalColdConvert1": [
-   [
-    "local_weapon_implicit_hidden_%_base_damage_is_cold",
-    80,
-    80
    ]
   ],
   "QuarterstaffImplicitBaseLightningDamage1": [
@@ -95007,13 +102293,6 @@
     50
    ]
   ],
-  "EventidePetalsVerisiumImplicitColdSkills1": [
-   [
-    "cold_skill_gem_level_+",
-    1,
-    2
-   ]
-  ],
   "QuarterstaffImplicitFireDamageUnique1": [
    [
     "local_weapon_implicit_hidden_%_base_damage_is_fire",
@@ -95035,6 +102314,13 @@
     50
    ]
   ],
+  "QuarterstaffImplicitRunicWard1": [
+   [
+    "base_maximum_ward",
+    30,
+    50
+   ]
+  ],
   "QuarterstaffImplicitBrokenStanceEffect1": [
    [
     "broken_stance_magnitude_+%",
@@ -95049,18 +102335,18 @@
     1
    ]
   ],
-  "EventidePetalsVerisiumImplicitRunicWardPercent1": [
+  "QuarterstaffImplicitIncreasedGlobalSpirit1": [
    [
-    "maximum_ward_+%",
-    15,
-    20
+    "spirit_+%",
+    10,
+    12
    ]
   ],
-  "QuarterstaffImplicitRunicWard1": [
+  "QuarterstaffImplicitTailwindPerCombo1": [
    [
-    "base_maximum_ward",
-    30,
-    50
+    "gain_tailwind_per_x_combo_lost_using_skills_with_global_persistent_remainder",
+    10,
+    10
    ]
   ],
   "QuarterstaffImplicitCurseLimit1": [
@@ -95141,6 +102427,13 @@
     1
    ]
   ],
+  "BowImplicitRepeatChance1": [
+   [
+    "repeatable_attacks_repeat_chance_%",
+    20,
+    25
+   ]
+  ],
   "BowImplicitMarkLimit1": [
    [
     "number_of_marks_allowed_per_type",
@@ -95153,6 +102446,18 @@
     "bow_rain_skills_number_of_arrows_+%",
     50,
     50
+   ]
+  ],
+  "BowImplicitMaximumQualityReducedRange1": [
+   [
+    "projectile_attack_range_+%",
+    -50,
+    -50
+   ],
+   [
+    "local_maximum_quality_+",
+    20,
+    20
    ]
   ],
   "AllResistancesImplictHelmetDemigods1": [
@@ -95237,6 +102542,20 @@
     25
    ]
   ],
+  "CrossbowImplicitAimedShot1": [
+   [
+    "critical_strike_chance_+%_from_far_combat_distance",
+    100,
+    100
+   ]
+  ],
+  "CrossbowImplicitMergingDoubleProjectiles1": [
+   [
+    "merging_skills_%_chance_to_fire_doubled_amount_of_projectiles",
+    15,
+    20
+   ]
+  ],
   "CannonBowImplicitCannotUseAmmoSkills1": [
    [
     "local_crossbow_no_ammo_skills_and_give_alternate_grenade_default_attack",
@@ -95295,26 +102614,9 @@
     1
    ]
   ],
-  "TrapImplicitDisplayShrapnelTrap1": [],
-  "TwistedEmpyreanVerisiumImplicitAdditionalFissures1": [
-   [
-    "skill_additional_fissure_chance_%",
-    50,
-    50
-   ]
-  ],
-  "SentryFasterVerisiumImplicitFasterIgnite1": [
-   [
-    "faster_burn_%",
-    30,
-    40
-   ]
-  ]
+  "TrapImplicitDisplayShrapnelTrap1": []
  },
  "implicit_tags": {
-  "BrynhandsMarkVerisiumImplicitAreaOfEffect": [
-   "attack"
-  ],
   "VerisiumSacrificialGarbImplicitLifePerCorruptedItem1": [
    "resource",
    "life"
@@ -95326,6 +102628,111 @@
    "chaos_damage",
    "damage",
    "chaos"
+  ],
+  "BrynhandsMarkVerisiumImplicitAreaOfEffect": [
+   "attack"
+  ],
+  "SculptedSufferingVerisiumImplicitArmourBreakEffect1": [
+   "physical"
+  ],
+  "EmptyRoarVerisiumBleedDuration1": [
+   "bleed",
+   "physical",
+   "attack",
+   "ailment"
+  ],
+  "BloodThornVerisiumImplicitBleedMagnitude1": [
+   "bleed",
+   "physical_damage",
+   "damage",
+   "physical",
+   "attack",
+   "ailment"
+  ],
+  "SentryFasterVerisiumImplicitFasterIgnite1": [
+   "elemental_damage",
+   "damage",
+   "elemental",
+   "fire",
+   "ailment"
+  ],
+  "HyssegsClawVerisiumImplicitMinionDamageUpgraded1": [
+   "minion_damage",
+   "damage",
+   "minion"
+  ],
+  "KeeperOfTheArcVerisiumImplicitWardRegen1": [
+   "runic_ward"
+  ],
+  "KeeperOfTheArcVerisiumImplicitUnaffectedbyCurses1": [
+   "caster",
+   "curse"
+  ],
+  "SvalinnVerisiumImplicitManaBeforeLife1": [
+   "resource",
+   "life",
+   "mana"
+  ],
+  "OlrovasaraVerisiumImplicitLightningToCold1": [
+   "elemental_damage",
+   "damage",
+   "elemental",
+   "cold",
+   "lightning"
+  ],
+  "OlrovasaraVerisiumImplicitWeaponRange1": [
+   "attack"
+  ],
+  "WaistgateVerisiumImplicitRunicWardRegeneration1": [
+   "runic_ward"
+  ],
+  "MjolnerVerisiumImplicitLightningDamage1": [
+   "elemental_damage",
+   "damage",
+   "elemental",
+   "lightning"
+  ],
+  "TwistedEmpyreanVerisiumImplicitAdditionalFissures1": [
+   "attack"
+  ],
+  "TwistedEmpyreanVerisiumImplicitFreezeBuildup1": [
+   "elemental",
+   "cold",
+   "ailment"
+  ],
+  "TheUnleashedVerisiumImplicitArcaneSurgeEffect1": [
+   "resource",
+   "mana",
+   "caster"
+  ],
+  "TheUnleashedVerisiumImplicitBypassEnergyShield1": [
+   "defences",
+   "energy_shield"
+  ],
+  "EventidePetalsVerisiumImplicitMaxColdRes1": [
+   "cold_resistance",
+   "elemental_resistance",
+   "elemental",
+   "cold",
+   "resistance"
+  ],
+  "EventidePetalsVerisiumImplicitColdSkills1": [
+   "elemental",
+   "cold",
+   "gem"
+  ],
+  "EventidePetalsVerisiumImplicitRunicWardPercent1": [
+   "runic_ward"
+  ],
+  "RuneseekersCallVerisiumImplicitChanceForTwoProjectiles1": [
+   "caster"
+  ],
+  "RuneseekersCallVerisiumImplicitManaRegen1": [
+   "resource",
+   "mana"
+  ],
+  "RuneseekersCallVerisiumImplicitMaximumRunicWard": [
+   "runic_ward"
   ],
   "QuiverImplicitPhysicalDamage1": [
    "physical_damage",
@@ -95360,12 +102767,12 @@
    "attack",
    "speed"
   ],
-  "QuiverImplicitChanceToMaim1": [
-   "attack"
-  ],
   "QuiverImplicitCriticalStrikeChance1": [
    "attack",
    "critical"
+  ],
+  "QuiverImplicitChanceToMaim1": [
+   "attack"
   ],
   "AmuletImplicitLifeRegeneration1": [
    "flat_life_regen",
@@ -95567,28 +102974,11 @@
   "BeltImplicitCharmSlots1": [
    "charm"
   ],
-  "SculptedSufferingVerisiumImplicitArmourBreakEffect1": [
-   "physical"
-  ],
-  "EmptyRoarVerisiumBleedDuration1": [
-   "bleed",
-   "physical",
-   "attack",
-   "ailment"
-  ],
   "BodyArmourImplicitLifeRegenerationPercent1": [
    "resource",
    "life"
   ],
   "BodyArmourImplicitIncreasedAilmentThreshold1": [
-   "ailment"
-  ],
-  "BloodThornVerisiumImplicitBleedMagnitude1": [
-   "bleed",
-   "physical_damage",
-   "damage",
-   "physical",
-   "attack",
    "ailment"
   ],
   "BodyArmourImplicitEnergyShieldRate1": [
@@ -95671,16 +103061,28 @@
   "BodyArmourImplicitWardRegen1": [
    "runic_ward"
   ],
-  "HyssegsClawVerisiumImplicitMinionDamageUpgraded1": [
-   "minion_damage",
-   "damage",
-   "minion"
+  "BodyArmourImplicitDeflection1": [
+   "defences",
+   "evasion"
   ],
   "BodyArmourImplicitIgnorePenalty1": [
    "speed"
   ],
+  "BodyArmourImplicitCharmEffect1": [
+   "charm"
+  ],
   "BodyArmourImplicitMaximumInfusions1": [
    "elemental"
+  ],
+  "BodyArmourImplicitArcaneSurgeEffect1": [
+   "resource",
+   "mana",
+   "caster"
+  ],
+  "BodyArmourImplicitArmourBasedOnEvasion1": [
+   "defences",
+   "armour",
+   "evasion"
   ],
   "BodyArmourImplicitTemporaryMinionLimit1": [
    "minion"
@@ -95694,31 +103096,20 @@
   "SwordImplicitItemFoundRarity1": [
    "drop"
   ],
-  "KeeperOfTheArcVerisiumImplicitWardRegen1": [
-   "runic_ward"
-  ],
   "SwordImplicitLocalLifeLeech1": [
    "resource",
    "life",
    "physical",
    "attack"
   ],
-  "KeeperOfTheArcVerisiumImplicitUnaffectedbyCurses1": [
-   "caster",
-   "curse"
+  "SwordImplicitLocalLifeLeech2": [
+   "resource",
+   "life",
+   "physical",
+   "attack"
   ],
   "SwordImplicitAttackAreaOfEffect1": [
    "attack"
-  ],
-  "SvalinnVerisiumImplicitManaBeforeLife1": [
-   "resource",
-   "life",
-   "mana"
-  ],
-  "TwistedEmpyreanVerisiumImplicitFreezeBuildup1": [
-   "elemental",
-   "cold",
-   "ailment"
   ],
   "MaceImplicitWeaponRange1": [
    "attack"
@@ -95737,7 +103128,7 @@
   "MaceImplicitWarcryExert1": [
    "attack"
   ],
-  "WaistgateVerisiumImplicitRunicWardRegeneration1": [
+  "MaceImplicitWardUnique1": [
    "runic_ward"
   ],
   "TalismanImplicitFireDamageAndFlammability1": [
@@ -95755,8 +103146,9 @@
    "lightning",
    "ailment"
   ],
-  "MaceImplicitWardUnique1": [
-   "runic_ward"
+  "TalismanImplicitMarkEffect1": [
+   "caster",
+   "curse"
   ],
   "TalismanImplicitAdditionalBlock1": [
    "block"
@@ -95775,68 +103167,22 @@
    "attack",
    "ailment"
   ],
-  "OlrovasaraVerisiumImplicitLightningToCold1": [
-   "elemental_damage",
-   "damage",
-   "elemental",
-   "cold",
-   "lightning"
-  ],
-  "OlrovasaraVerisiumImplicitWeaponRange1": [
-   "attack"
-  ],
-  "MjolnerVerisiumImplicitLightningDamage1": [
-   "elemental_damage",
-   "damage",
-   "elemental",
-   "lightning"
-  ],
   "DaggerImplicitLifeOnKill1": [
    "resource",
    "life"
   ],
-  "EventidePetalsVerisiumImplicitMaxColdRes1": [
-   "cold_resistance",
-   "elemental_resistance",
-   "elemental",
-   "cold",
-   "resistance"
-  ],
-  "RuneseekersCallVerisiumImplicitChanceForTwoProjectiles1": [
-   "caster"
-  ],
-  "RuneseekersCallVerisiumImplicitManaRegen1": [
-   "resource",
-   "mana"
-  ],
-  "RuneseekersCallVerisiumImplicitMaximumRunicWard": [
-   "runic_ward"
-  ],
   "TrapImplicitPhysicalDamagePins1": [
    "physical"
   ],
-  "TheUnleashedVerisiumImplicitArcaneSurgeEffect1": [
+  "TrapImplicitAlliesGainLife1": [
    "resource",
-   "mana",
-   "caster"
-  ],
-  "TheUnleashedVerisiumImplicitBypassEnergyShield1": [
-   "defences",
-   "energy_shield"
+   "life"
   ],
   "QuarterstaffWeaponRange1": [
    "attack"
   ],
   "QuarterstaffImplicitAdditionalBlock1": [
    "block"
-  ],
-  "EventidePetalsVerisiumImplicitColdSkills1": [
-   "elemental",
-   "cold",
-   "gem"
-  ],
-  "EventidePetalsVerisiumImplicitRunicWardPercent1": [
-   "runic_ward"
   ],
   "QuarterstaffImplicitRunicWard1": [
    "runic_ward"
@@ -95877,16 +103223,6 @@
   "DaggerImplicitGrantsOffHandParry1": [
    "poison",
    "chaos",
-   "ailment"
-  ],
-  "TwistedEmpyreanVerisiumImplicitAdditionalFissures1": [
-   "attack"
-  ],
-  "SentryFasterVerisiumImplicitFasterIgnite1": [
-   "elemental_damage",
-   "damage",
-   "elemental",
-   "fire",
    "ailment"
   ]
  },

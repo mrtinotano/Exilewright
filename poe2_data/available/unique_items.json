@@ -8029,7 +8029,7 @@
   "name_th": "Killjoy",
   "name_zh": "掃興之人",
   "name_tr": "Neşekıran",
-  "base": "Linen Wraps",
+  "base": "Buckled Wraps",
   "mods": [
    {
     "id": "UniqueLocalIncreasedEvasionAndEnergyShield2",
@@ -13014,6 +13014,83 @@
   "unmatched": []
  },
  {
+  "name": "Kaom's Roots",
+  "name_es": "Raíces de Kaom",
+  "name_pt": "Raízes de Kaom",
+  "name_fr": "Racines de Kaom",
+  "name_de": "Kaoms Wurzeln",
+  "name_ru": "Корни Каома",
+  "name_ja": "カオムの根",
+  "name_ko": "카옴의 근본",
+  "name_th": "Kaom's Roots",
+  "name_zh": "岡姆的穩重之靴",
+  "name_tr": "Kaom'un Kökleri",
+  "base": "Monument Greaves",
+  "mods": [
+   {
+    "id": "UniqueMountainsWake1",
+    "text": "Gain 1 Crushing Pressure every 0.25 seconds while stationary, up to a maximum of 15Consume 1 Crushing Pressure to Trigger Mountain's Wake every 0.2 seconds while moving",
+    "stats": [
+     [
+      "unique_kaoms_roots_trigger_mountains_wake_every_X_ms_while_moving",
+      200,
+      200
+     ],
+     [
+      "unique_kaoms_roots_gain_unyielding_stance_every_X_ms_while_not_moving",
+      250,
+      250
+     ]
+    ]
+   },
+   {
+    "id": "UniqueIncreasedLife60",
+    "text": "+(200—350) to maximum Life",
+    "stats": [
+     [
+      "base_maximum_life",
+      200,
+      350
+     ]
+    ]
+   },
+   {
+    "id": "MonsterCannotBeKnockedBack",
+    "text": "Cannot be Knocked Back",
+    "stats": [
+     [
+      "cannot_be_knocked_back",
+      1,
+      1
+     ]
+    ]
+   },
+   {
+    "id": "BodyArmourImplicitCannotBeLightStunned1",
+    "text": "Cannot be Light Stunned",
+    "stats": [
+     [
+      "cannot_be_light_stunned",
+      1,
+      1
+     ]
+    ]
+   },
+   {
+    "id": "UniqueNoSlowPotency1",
+    "text": "Your speed is unaffected by Slows",
+    "stats": [
+     [
+      "slows_have_no_potency_on_you",
+      1,
+      1
+     ]
+    ]
+   }
+  ],
+  "unmatched": []
+ },
+ {
   "name": "Ab Aeterno",
   "name_es": "Ab Aeterno",
   "name_pt": "Ab Aeterno",
@@ -14497,7 +14574,7 @@
   "name_th": "Irongrasp",
   "name_zh": "鐵握",
   "name_tr": "Demir Kavrayış",
-  "base": "Vagabond Armour",
+  "base": "Knight Armour",
   "mods": [
    {
     "id": "UniqueLocalIncreasedArmourAndEvasion7",
@@ -15963,7 +16040,7 @@
   "name_th": "Zerphi's Serape",
   "name_zh": "澤佛伊披肩",
   "name_tr": "Zerphi'nin Serapesi",
-  "base": "Scalper's Jacket",
+  "base": "Reckoner Jacket",
   "mods": [
    {
     "id": "UniqueLocalIncreasedEvasionAndEnergyShield9",
@@ -31946,6 +32023,166 @@
   "unmatched": []
  },
  {
+  "name": "Abyssus",
+  "name_es": "Abyssus",
+  "name_pt": "Abyssus",
+  "name_fr": "Abyssus",
+  "name_de": "Abyssus",
+  "name_ru": "Бездна",
+  "name_ja": "アビサス",
+  "name_ko": "깊은 심연",
+  "name_th": "Abyssus",
+  "name_zh": "深淵之喚",
+  "name_tr": "Dipsiz Uçurum",
+  "base": "Goliath Greathelm",
+  "mods": [
+   {
+    "id": "UniqueLocalIncreasedPhysicalDamageReductionRatingPercent24",
+    "text": "(200—300)% increased Armour",
+    "stats": [
+     [
+      "local_physical_damage_reduction_rating_+%",
+      200,
+      300
+     ]
+    ]
+   },
+   {
+    "id": "UniqueCriticalStrikeChance3",
+    "text": "(30—40)% increased Critical Hit Chance",
+    "stats": [
+     [
+      "critical_strike_chance_+%",
+      30,
+      40
+     ]
+    ]
+   },
+   {
+    "id": "UniqueAllAttributes1",
+    "text": "+(10—20) to all Attributes",
+    "stats": [
+     [
+      "additional_all_attributes",
+      10,
+      20
+     ]
+    ]
+   },
+   {
+    "id": "UniqueRageAlsoGrantsAddedPhysicalDamage1",
+    "text": "Every Rage also grants 1 to 3 Added Physical Damage to Melee Attacks",
+    "stats": [
+     [
+      "minimum_physical_melee_attack_damage_+_per_rage",
+      1,
+      1
+     ],
+     [
+      "maximum_physical_melee_attack_damage_+_per_rage",
+      3,
+      3
+     ]
+    ]
+   },
+   {
+    "id": "UniqueRageAlsoGrantsIncreasedDamageTaken1",
+    "text": "Every Rage also grants 1% increased physical Damage Taken",
+    "stats": [
+     [
+      "physical_damage_taken_+%_per_rage",
+      1,
+      1
+     ]
+    ]
+   },
+   {
+    "id": "UniqueRageAlsoGrantsLifeOnKill1",
+    "text": "Every Rage also grants 1 Life gained per enemy killed",
+    "stats": [
+     [
+      "life_recovered_on_kill_per_rage",
+      1,
+      1
+     ]
+    ]
+   },
+   {
+    "id": "UniqueDestroyEnemiesOnKillingBlow1",
+    "text": "Extra gore",
+    "stats": [
+     [
+      "extra_gore",
+      1,
+      1
+     ]
+    ]
+   }
+  ],
+  "unmatched": []
+ },
+ {
+  "name": "Aegis Aurora",
+  "name_es": "Égida de la aurora",
+  "name_pt": "Égide Aurora",
+  "name_fr": "Égide de l'aurore",
+  "name_de": "Aegis Aurora",
+  "name_ru": "Эгида Авроры",
+  "name_ja": "イージス・オーロラ",
+  "name_ko": "비호의 오로라",
+  "name_th": "Aegis Aurora",
+  "name_zh": "幻芒聖盾",
+  "name_tr": "Kuzey Işıkları Kalkanı",
+  "base": "Deified Crest Shield",
+  "mods": [
+   {
+    "id": "UniqueLocalIncreasedArmourAndEnergyShield21",
+    "text": "(200—300)% increased Armour and Energy Shield",
+    "stats": [
+     [
+      "local_armour_and_energy_shield_+%",
+      200,
+      300
+     ]
+    ]
+   },
+   {
+    "id": "UniqueMaximumColdResist2",
+    "text": "+5% to Maximum Cold Resistance",
+    "stats": [
+     [
+      "base_maximum_cold_damage_resistance_%",
+      5,
+      5
+     ]
+    ]
+   },
+   {
+    "id": "UniqueAllResistances33",
+    "text": "+(15—25)% to all Elemental Resistances",
+    "stats": [
+     [
+      "base_resist_all_elements_%",
+      15,
+      25
+     ]
+    ]
+   },
+   {
+    "id": "UniqueRecoverEnergyShieldPercentOfArmourOnBlock1",
+    "text": "Recover Energy Shield equal to 2% of Armour over 4 seconds when you Block",
+    "stats": [
+     [
+      "recover_energy_shield_equal_to_%_of_armour_rating_over_4_seconds_on_block",
+      2,
+      2
+     ]
+    ]
+   }
+  ],
+  "unmatched": []
+ },
+ {
   "name": "Agnar",
   "name_es": "Agnar",
   "name_pt": "Agnar",
@@ -32036,6 +32273,363 @@
     "stats": [
      [
       "life_leech_also_recovers_based_on_cold_damage",
+      1,
+      1
+     ]
+    ]
+   }
+  ],
+  "unmatched": []
+ },
+ {
+  "name": "Ako's Answer",
+  "name_es": "Respuesta de Ako",
+  "name_pt": "Resposta de Ako",
+  "name_fr": "Ako's Answer",
+  "name_de": "Akos Antwort",
+  "name_ru": "Ответ Ако",
+  "name_ja": "アコの答え",
+  "name_ko": "아코의 대답",
+  "name_th": "Ako's Answer",
+  "name_zh": "艾寇的答案",
+  "name_tr": "Ako'nun Yanıtı",
+  "base": "Barrier Quarterstaff",
+  "mods": [
+   {
+    "id": "UniqueLocalIncreasedPhysicalDamagePercent31",
+    "text": "(130—180)% increased Physical Damage",
+    "stats": [
+     [
+      "local_physical_damage_+%",
+      130,
+      180
+     ]
+    ]
+   },
+   {
+    "id": "UniqueGlobalMeleeGemLevel2",
+    "text": "+(1—3) to Level of all Melee Skills",
+    "stats": [
+     [
+      "melee_skill_gem_level_+",
+      1,
+      3
+     ]
+    ]
+   },
+   {
+    "id": "UniqueStunDamageIncrease3",
+    "text": "50% increased Stun Buildup",
+    "stats": [
+     [
+      "hit_damage_stun_multiplier_+%",
+      50,
+      50
+     ]
+    ]
+   },
+   {
+    "id": "UniqueBellSkillsAreAncestrallyBoosted1",
+    "text": "Strike skills which create Bells are Ancestrally Boosted",
+    "stats": [
+     [
+      "your_bell_skills_are_ancestrally_boosted",
+      1,
+      1
+     ]
+    ]
+   },
+   {
+    "id": "UniqueBellSkillLimit1",
+    "text": "Skills which create Bells have +2 to Limit",
+    "stats": [
+     [
+      "bell_limit_+",
+      2,
+      2
+     ]
+    ]
+   },
+   {
+    "id": "UniqueBellsAreImmuneToElementalAilments1",
+    "text": "Bells you create are Immune to Elemental Ailments",
+    "stats": [
+     [
+      "your_bells_are_immune_to_elemental_ailments",
+      1,
+      1
+     ]
+    ]
+   },
+   {
+    "id": "UniqueHitsWithThisWeaponDoNotDecreaseBellCount1",
+    "text": "Hits with this weapon do not count towards the number of Hits Bells take to destroy",
+    "stats": [
+     [
+      "local_weapon_hits_do_not_decrement_bell_hit_count_and_cannot_kill_bells",
+      1,
+      1
+     ]
+    ]
+   }
+  ],
+  "unmatched": []
+ },
+ {
+  "name": "Ancestral Arbalest",
+  "name_es": "Arbalesta ancestral",
+  "name_pt": "Arbalesta Ancestral",
+  "name_fr": "Arbalète ancestrale",
+  "name_de": "Armbrustschütze der Ahnen",
+  "name_ru": "Арбалет предков",
+  "name_ja": "アンセストラルアルバレスト",
+  "name_ko": "선대의 쇠뇌",
+  "name_th": "Ancestral Arbalest",
+  "name_zh": "先祖鋼弩",
+  "name_tr": "Atasal Arbalet",
+  "base": "Piercing Crossbow",
+  "mods": [
+   {
+    "id": "UniqueLocalIncreasedPhysicalDamagePercent30",
+    "text": "(75—110)% increased Physical Damage",
+    "stats": [
+     [
+      "local_physical_damage_+%",
+      75,
+      110
+     ]
+    ]
+   },
+   {
+    "id": "UniqueIncreasedSpirit11",
+    "text": "+(30—50) to Spirit",
+    "stats": [
+     [
+      "base_spirit_from_equipment",
+      30,
+      50
+     ]
+    ]
+   },
+   {
+    "id": "UniqueTotemLife1",
+    "text": "(25—50)% increased Totem Life",
+    "stats": [
+     [
+      "totem_life_+%",
+      25,
+      50
+     ]
+    ]
+   },
+   {
+    "id": "UniqueLocalAddedPhysicalPerSpirit1",
+    "text": "Hits with this weapon have (1—2) to (3—4) Added Physical Damage per 10 Spirittotem art variation from ancestral commander unique [10]",
+    "stats": [
+     [
+      "local_hits_minimum_added_physical_damage_per_10_spirit",
+      1,
+      2
+     ],
+     [
+      "local_hits_maximum_added_physical_damage_per_10_spirit",
+      3,
+      4
+     ],
+     [
+      "totem_art_variation_from_ancestral_commander_unique",
+      10,
+      10
+     ]
+    ]
+   },
+   {
+    "id": "UniqueTotemReservationEfficiency1",
+    "text": "100% increased Reservation Efficiency of Totem Skills",
+    "stats": [
+     [
+      "totem_reservation_efficiency_+%",
+      100,
+      100
+     ]
+    ]
+   },
+   {
+    "id": "UniquePlaceAllTotems1",
+    "text": "Place up to your Totem Limit when placing a Ballista Totem",
+    "stats": [
+     [
+      "when_placing_a_ballista_totem_place_totems_equal_to_your_max_totem_count",
+      1,
+      1
+     ]
+    ]
+   },
+   {
+    "id": "MonsterAncestralBond",
+    "text": "Ancestral Bond",
+    "stats": [
+     [
+      "keystone_ancestral_bond",
+      1,
+      1
+     ]
+    ]
+   }
+  ],
+  "unmatched": []
+ },
+ {
+  "name": "Ashcaller",
+  "name_es": "Visitante de ceniza",
+  "name_pt": "Despertar das Cinzas",
+  "name_fr": "Mande-cendres",
+  "name_de": "Aschenbringer",
+  "name_ru": "Призывающий пепел",
+  "name_ja": "アッシュコーラー",
+  "name_ko": "재 소환사",
+  "name_th": "Ashcaller",
+  "name_zh": "灰燼行者",
+  "name_tr": "Kül Çağıran",
+  "base": "Searing Wand",
+  "mods": [
+   {
+    "id": "UniqueSummonSpiritOfNgamahu1",
+    "text": "",
+    "stats": []
+   },
+   {
+    "id": "UniqueDamageGainedAsFire5",
+    "text": "Gain 50% of Damage as Extra Fire Damage",
+    "stats": [
+     [
+      "non_skill_base_all_damage_%_to_gain_as_fire",
+      50,
+      50
+     ]
+    ]
+   },
+   {
+    "id": "UniqueMoreFireSpellDamageOnWeapon2",
+    "text": "(49—59)% more Spell Fire Damage",
+    "stats": [
+     [
+      "wand_mod_fire_spell_damage_+%_final",
+      49,
+      59
+     ]
+    ]
+   },
+   {
+    "id": "UniqueBoostXFireSpellsOnCollectingFireInfusion1",
+    "text": "The next (2—3) Fire Spells you cast after gaining a Fire Infusion are Ancestrally Boosted",
+    "stats": [
+     [
+      "next_X_fire_spells_are_ancestrally_boosted_after_gaining_a_fire_infusion",
+      2,
+      3
+     ]
+    ]
+   },
+   {
+    "id": "UniqueAncestralBoostEffectPerAncestralSpirit1",
+    "text": "Ancestral Boost has (15—25)% increased effect on your skills per summoned Spirit of Ngamahu",
+    "stats": [
+     [
+      "ancestral_boost_effect_+%_per_summoned_raging_ancestral_spirit",
+      15,
+      25
+     ]
+    ]
+   },
+   {
+    "id": "UniqueMaximumFireInfusions1",
+    "text": "+1 to maximum Fire Infusions",
+    "stats": [
+     [
+      "maximum_fire_infusion_stacks",
+      1,
+      1
+     ]
+    ]
+   }
+  ],
+  "unmatched": []
+ },
+ {
+  "name": "Benevolence",
+  "name_es": "Benevolencia",
+  "name_pt": "Benevolência",
+  "name_fr": "Bienveillance",
+  "name_de": "Güte",
+  "name_ru": "Благослонность",
+  "name_ja": "慈愛",
+  "name_ko": "자애",
+  "name_th": "Benevolence",
+  "name_zh": "仁",
+  "name_tr": "Cömertlik",
+  "base": "Commander Sword",
+  "mods": [
+   {
+    "id": "UniqueGrantsTearThroughReality1",
+    "text": "",
+    "stats": [
+     [
+      "dummy_stat_display_nothing",
+      1,
+      1
+     ]
+    ]
+   },
+   {
+    "id": "UniqueLocalCriticalStrikeChance19",
+    "text": "+(10—15)% to Critical Hit Chance",
+    "stats": [
+     [
+      "local_critical_strike_chance",
+      1000,
+      1500
+     ]
+    ]
+   },
+   {
+    "id": "UniqueLocalChaosDamage3",
+    "text": "Adds (73—157) to (271—367) Chaos damage",
+    "stats": [
+     [
+      "local_minimum_added_chaos_damage",
+      73,
+      157
+     ],
+     [
+      "local_maximum_added_chaos_damage",
+      271,
+      367
+     ]
+    ]
+   },
+   {
+    "id": "UniqueHitsWithWeaponIgniteMagnitude1",
+    "text": "(200—300)% increased Magnitude of Ignite inflicted with this weapon",
+    "stats": [
+     [
+      "local_ignite_effect_+%",
+      200,
+      300
+     ]
+    ]
+   },
+   {
+    "id": "UniqueKeeperOfTheFlame1",
+    "text": "Chaos Incarnateplay makoto chaos slash effects on strikes [1]",
+    "stats": [
+     [
+      "keystone_chaos_incarnate",
+      1,
+      1
+     ],
+     [
+      "play_makoto_chaos_slash_effects_on_strikes",
       1,
       1
      ]
@@ -32204,6 +32798,166 @@
   "unmatched": []
  },
  {
+  "name": "Caged Mammoth",
+  "name_es": "Caged Mammoth",
+  "name_pt": "Caged Mammoth",
+  "name_fr": "Caged Mammoth",
+  "name_de": "Caged Mammoth",
+  "name_ru": "Caged Mammoth",
+  "name_ja": "Caged Mammoth",
+  "name_ko": "Caged Mammoth",
+  "name_th": "Caged Mammoth",
+  "name_zh": "Caged Mammoth",
+  "name_tr": "Caged Mammoth",
+  "base": "Titan Mitts",
+  "mods": [
+   {
+    "id": "UniqueLocalIncreasedPhysicalDamageReductionRatingPercent36",
+    "text": "(80—110)% increased Armour",
+    "stats": [
+     [
+      "local_physical_damage_reduction_rating_+%",
+      80,
+      110
+     ]
+    ]
+   },
+   {
+    "id": "UniqueAddedPhysicalDamage12",
+    "text": "Adds 10 to 15 Physical Damage to Attacks",
+    "stats": [
+     [
+      "attack_minimum_added_physical_damage",
+      10,
+      10
+     ],
+     [
+      "attack_maximum_added_physical_damage",
+      15,
+      15
+     ]
+    ]
+   },
+   {
+    "id": "UniqueJaggedGroundOnAftershockChance1",
+    "text": "Aftershocks of Slam skills have (10—20)% chance to create Jagged Ground",
+    "stats": [
+     [
+      "aftershocks_create_jagged_ground_chance_%",
+      10,
+      20
+     ]
+    ]
+   },
+   {
+    "id": "UniqueGloryGeneration1",
+    "text": "(20—30)% increased Glory generation",
+    "stats": [
+     [
+      "glory_generation_+%",
+      20,
+      30
+     ]
+    ]
+   },
+   {
+    "id": "UniqueSkillDetonationTime1",
+    "text": "Melee Skills have (25—75)% reduced Detonation Time",
+    "stats": [
+     [
+      "melee_skill_detonation_time_+%",
+      -75,
+      -25
+     ]
+    ]
+   },
+   {
+    "id": "UniqueAftershockChance2",
+    "text": "10% Surpassing chance for Slam Skills you use yourself to cause an Aftershock",
+    "stats": [
+     [
+      "your_slam_aftershock_chance_%",
+      10,
+      10
+     ]
+    ]
+   }
+  ],
+  "unmatched": []
+ },
+ {
+  "name": "Daresso's Defiance",
+  "name_es": "Desafío de Daresso",
+  "name_pt": "Desafio de Daresso",
+  "name_fr": "Défi de Daresso",
+  "name_de": "Daressos Ungehorsam",
+  "name_ru": "Непокорность Дарессо",
+  "name_ja": "ダレッソの反抗",
+  "name_ko": "다레소의 저항",
+  "name_th": "Daresso's Defiance",
+  "name_zh": "德瑞索的衛衣",
+  "name_tr": "Daresso'nun Direnişi",
+  "base": "Gladiator Armour",
+  "mods": [
+   {
+    "id": "UniqueLocalIncreasedArmourAndEvasion36",
+    "text": "(120—160)% increased Armour and Evasion",
+    "stats": [
+     [
+      "local_armour_and_evasion_+%",
+      120,
+      160
+     ]
+    ]
+   },
+   {
+    "id": "UniqueStrengthAndDexterity1",
+    "text": "+(10—20) to Strength and Dexterity",
+    "stats": [
+     [
+      "additional_strength_and_dexterity",
+      10,
+      20
+     ]
+    ]
+   },
+   {
+    "id": "UniqueGainDaressosDance1",
+    "text": "Gain 1 Daresso's Dance whenever you Consume a Frenzy Charge",
+    "stats": [
+     [
+      "gain_x_daressos_dance_when_you_consume_a_frenzy_charge",
+      1,
+      1
+     ]
+    ]
+   },
+   {
+    "id": "UniqueLoseDaressosDance1",
+    "text": "Lose 1 Daresso's Dance when you take damage from a Hit",
+    "stats": [
+     [
+      "lose_x_daressos_dance_stacks_when_you_take_damage_from_a_hit",
+      1,
+      1
+     ]
+    ]
+   },
+   {
+    "id": "UniqueArmourAppliesToElementalDamagePerXChanceToDeflect1",
+    "text": "+5% of Armour also applies to Elemental Damage per 5% Chance to Deflect that Hit",
+    "stats": [
+     [
+      "x%_of_armour_applies_to_elemental_damage_per_5%_chance_to_deflect_each_hit",
+      5,
+      5
+     ]
+    ]
+   }
+  ],
+  "unmatched": []
+ },
+ {
   "name": "Death's Hand",
   "name_es": "Mano de la muerte",
   "name_pt": "Mão da Morte",
@@ -32252,6 +33006,371 @@
       "demigods_virtue",
       1,
       1
+     ]
+    ]
+   }
+  ],
+  "unmatched": []
+ },
+ {
+  "name": "Dreadroar",
+  "name_es": "Rugido de pavor",
+  "name_pt": "Rugido Aterrorizante",
+  "name_fr": "Hurleffroi",
+  "name_de": "Schreckensbrüllen",
+  "name_ru": "Ужасный рёв",
+  "name_ja": "ドレッドロア",
+  "name_ko": "불안의 포효",
+  "name_th": "Dreadroar",
+  "name_zh": "懼吼",
+  "name_tr": "Dehşet Kükremesi",
+  "base": "Bloodstone Amulet",
+  "mods": [
+   {
+    "id": "UniqueBearMaul1",
+    "text": "",
+    "stats": [
+     [
+      "dummy_stat_display_nothing",
+      1,
+      1
+     ]
+    ]
+   },
+   {
+    "id": "UniqueAddedPhysicalDamage13",
+    "text": "Adds (8—13) to (17—22) Physical Damage to Attacks",
+    "stats": [
+     [
+      "attack_minimum_added_physical_damage",
+      8,
+      13
+     ],
+     [
+      "attack_maximum_added_physical_damage",
+      17,
+      22
+     ]
+    ]
+   },
+   {
+    "id": "UniqueIncreasedPhysicalDamageReductionRatingPercent4",
+    "text": "(30—40)% increased Armour",
+    "stats": [
+     [
+      "physical_damage_reduction_rating_+%",
+      30,
+      40
+     ]
+    ]
+   },
+   {
+    "id": "BodyArmourImplicitIncreasedLife1",
+    "text": "+(60—80) to maximum Life",
+    "stats": [
+     [
+      "base_maximum_life",
+      60,
+      80
+     ]
+    ]
+   },
+   {
+    "id": "UniqueStunDamageIncrease5",
+    "text": "(30—40)% increased Stun Buildup",
+    "stats": [
+     [
+      "hit_damage_stun_multiplier_+%",
+      30,
+      40
+     ]
+    ]
+   },
+   {
+    "id": "UniqueLoseAllRageToEmpowerAdditionalAttacksPerXRageLost1",
+    "text": "Lose all Rage when you use a Warcry to empower 1 additional Attack per 15 Rage Lost",
+    "stats": [
+     [
+      "lose_all_rage_on_warcry_use_to_empower_1_additional_attack_per_x_rage_lost",
+      15,
+      15
+     ]
+    ]
+   },
+   {
+    "id": "UniqueRecoverXPercentMaxLifePerRageWarcryMaxRage1",
+    "text": "Recover 1% of maximum Life per maximum Rage over 4 seconds when you Warcry while at maximum Rage",
+    "stats": [
+     [
+      "recover_x%_of_max_life_per_max_rage_over_4_seconds_when_you_warcry_at_max_rage",
+      1,
+      1
+     ]
+    ]
+   },
+   {
+    "id": "UniqueFeral1",
+    "text": "Feral",
+    "stats": [
+     [
+      "keystone_feral",
+      1,
+      1
+     ]
+    ]
+   }
+  ],
+  "unmatched": []
+ },
+ {
+  "name": "Dreamer's Benediction",
+  "name_es": "Bendición del Soñador",
+  "name_pt": "Bênção do Sonhador",
+  "name_fr": "Bénédiction du Rêveur",
+  "name_de": "Segen des Träumers",
+  "name_ru": "Благоволение Спящего",
+  "name_ja": "夢見人の祝福",
+  "name_ko": "몽상가의 축도",
+  "name_th": "Dreamer's Benediction",
+  "name_zh": "幻夢者之賜福",
+  "name_tr": "Hayalperest'in Kutsaması",
+  "base": "Spiral Wraps",
+  "mods": [
+   {
+    "id": "UniqueChayulasGraspSkill1",
+    "text": "",
+    "stats": [
+     [
+      "dummy_stat_display_nothing",
+      1,
+      1
+     ]
+    ]
+   },
+   {
+    "id": "UniqueLocalBaseEvasionRatingAndEnergyShield3",
+    "text": "+(40—70) to Evasion Rating+(30—50) to maximum Energy Shield",
+    "stats": [
+     [
+      "local_base_evasion_rating",
+      40,
+      70
+     ],
+     [
+      "local_energy_shield",
+      30,
+      50
+     ]
+    ]
+   },
+   {
+    "id": "UniqueLocalIncreasedEnergyShield13",
+    "text": "+(30—50) to maximum Energy Shield",
+    "stats": [
+     [
+      "local_energy_shield",
+      30,
+      50
+     ]
+    ]
+   },
+   {
+    "id": "UniqueReducedLocalAttributeRequirements5",
+    "text": "100% increased Attribute Requirements",
+    "stats": [
+     [
+      "local_attribute_requirements_+%",
+      100,
+      100
+     ]
+    ]
+   },
+   {
+    "id": "UniqueIncreasedCastSpeed9",
+    "text": "(10—15)% increased Cast Speed",
+    "stats": [
+     [
+      "base_cast_speed_+%",
+      10,
+      15
+     ]
+    ]
+   },
+   {
+    "id": "UniqueManaCostEfficiencyOfCurses1",
+    "text": "(40—60)% increased Mana Cost Efficiency of Curses",
+    "stats": [
+     [
+      "base_mana_cost_efficiency_+%_of_curse_skills",
+      40,
+      60
+     ]
+    ]
+   },
+   {
+    "id": "UniqueCurseDuration1",
+    "text": "Curse Skills have (30—50)% increased Skill Effect Duration",
+    "stats": [
+     [
+      "curse_skill_effect_duration_+%",
+      30,
+      50
+     ]
+    ]
+   }
+  ],
+  "unmatched": [],
+  "stonefist": [
+   {
+    "id": "HandWrapsUniqueChayulasGraspSkill1",
+    "text": "Hand of Chayula Echoes 1 additional times for each Curse on you",
+    "stats": [
+     [
+      "hand_of_chayula_additional_echoing_strikes_per_curse_on_self",
+      1,
+      1
+     ]
+    ]
+   },
+   {
+    "id": "HandWrapsUniqueLocalBaseEvasionRatingAndEnergyShield3",
+    "text": "(11—17)% more Global Evasion Rating and Energy Shield",
+    "stats": [
+     [
+      "hand_wraps_evasion_rating_and_energy_shield_+%_final",
+      11,
+      17
+     ]
+    ]
+   },
+   {
+    "id": "HandWrapsUniqueLocalIncreasedEnergyShield19",
+    "text": "Has +3 to maximum Energy Shield per 2 player levels",
+    "stats": [
+     [
+      "local_hand_wraps_evasion_rating_per_2_levels",
+      0,
+      0
+     ],
+     [
+      "local_hand_wraps_energy_shield_per_2_levels",
+      3,
+      3
+     ]
+    ]
+   },
+   {
+    "id": "HandWrapsUniqueReducedLocalAttributeRequirements7",
+    "text": "A random Curse is inflicted on you when you use a Skill, ignoring Curse Limit",
+    "stats": [
+     [
+      "randomly_curse_self_on_skill_use",
+      1,
+      1
+     ]
+    ]
+   },
+   {
+    "id": "HandWrapsUniqueIncreasedCastSpeed23",
+    "text": "(13—23)% increased Attack Speed",
+    "stats": [
+     [
+      "attack_speed_+%",
+      13,
+      23
+     ]
+    ]
+   },
+   {
+    "id": "HandWrapsUniqueManaCostEfficiencyOfCurses1",
+    "text": "(13—23)% increased Damage per Curse on you",
+    "stats": [
+     [
+      "damage_+%_per_active_curse_on_self",
+      13,
+      23
+     ]
+    ]
+   },
+   {
+    "id": "HandWrapsUniqueCurseDuration1",
+    "text": "(61—97)% increased effect of Curses on you",
+    "stats": [
+     [
+      "curse_effect_on_self_+%",
+      61,
+      97
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "name": "Duskblight",
+  "name_es": "Plaga del atardecer",
+  "name_pt": "Ruína Crepuscular",
+  "name_fr": "Peste-nuit",
+  "name_de": "Dämmerschritt",
+  "name_ru": "Сумрачная пагуба",
+  "name_ja": "ダスクブライト",
+  "name_ko": "황혼의 황폐",
+  "name_th": "Duskblight",
+  "name_zh": "日落破滅",
+  "name_tr": "Alacakaranlık İlleti",
+  "base": "Bold Sabatons",
+  "mods": [
+   {
+    "id": "UniqueMovementVelocity31",
+    "text": "(20—25)% increased Movement Speed",
+    "stats": [
+     [
+      "base_movement_velocity_+%",
+      20,
+      25
+     ]
+    ]
+   },
+   {
+    "id": "UniqueLocalIncreasedArmourAndEvasion35",
+    "text": "(120—150)% increased Armour and Evasion",
+    "stats": [
+     [
+      "local_armour_and_evasion_+%",
+      120,
+      150
+     ]
+    ]
+   },
+   {
+    "id": "UniqueLightRadius16",
+    "text": "(20—30)% increased Light Radius",
+    "stats": [
+     [
+      "light_radius_+%",
+      20,
+      30
+     ]
+    ]
+   },
+   {
+    "id": "UniqueArmourAppliesToChaosDamage2",
+    "text": "+(40—50)% of Armour also applies to Chaos Damage",
+    "stats": [
+     [
+      "base_armour_%_applies_to_chaos_damage",
+      40,
+      50
+     ]
+    ]
+   },
+   {
+    "id": "UniquePercentEvasionRatingAppliesToChaosDamage1",
+    "text": "(40—50)% of Evasion Rating also grants Chaos Damage reduction",
+    "stats": [
+     [
+      "chaos_damage_reduction_%_from_evasion_rating",
+      40,
+      50
      ]
     ]
    }
@@ -32330,6 +33449,184 @@
   "unmatched": []
  },
  {
+  "name": "Fellflight",
+  "name_es": "Vuelo letal",
+  "name_pt": "Voo Funesto",
+  "name_fr": "Funestevol",
+  "name_de": "Fallflug",
+  "name_ru": "Павший полёт",
+  "name_ja": "フェルフライト",
+  "name_ko": "지옥비행",
+  "name_th": "Fellflight",
+  "name_zh": "邪掠",
+  "name_tr": "Karauçuş",
+  "base": "Stellar Amulet",
+  "mods": [
+   {
+    "id": "UniqueWyvernRend1",
+    "text": "",
+    "stats": [
+     [
+      "dummy_stat_display_nothing",
+      1,
+      1
+     ]
+    ]
+   },
+   {
+    "id": "UniqueAddedFireDamage2",
+    "text": "Adds (5—8) to (11—15) Fire damage to Attacks",
+    "stats": [
+     [
+      "attack_minimum_added_fire_damage",
+      5,
+      8
+     ],
+     [
+      "attack_maximum_added_fire_damage",
+      11,
+      15
+     ]
+    ]
+   },
+   {
+    "id": "UniqueAddedLightningDamage4",
+    "text": "Adds 1 to (17—21) Lightning damage to Attacks",
+    "stats": [
+     [
+      "attack_minimum_added_lightning_damage",
+      1,
+      1
+     ],
+     [
+      "attack_maximum_added_lightning_damage",
+      17,
+      21
+     ]
+    ]
+   },
+   {
+    "id": "UniqueIgniteChanceIncrease5",
+    "text": "(30—40)% increased Flammability Magnitude",
+    "stats": [
+     [
+      "ignite_chance_+%",
+      30,
+      40
+     ]
+    ]
+   },
+   {
+    "id": "UniqueShockChanceIncrease3",
+    "text": "(20—30)% increased chance to Shock",
+    "stats": [
+     [
+      "shock_chance_+%",
+      20,
+      30
+     ]
+    ]
+   },
+   {
+    "id": "UniqueGainAPowerChargeEveryXSecondsWhileSprinting1",
+    "text": "Gain a Power Charge every 3 seconds while Sprinting",
+    "stats": [
+     [
+      "gain_a_power_charge_every_x_ms_while_sprinting",
+      3000,
+      3000
+     ]
+    ]
+   },
+   {
+    "id": "UniqueGainXRagePerSecondWhileSprinting1",
+    "text": "Gain 2 Rage per second while Sprinting",
+    "stats": [
+     [
+      "gain_x_rage_per_minute_while_sprinting",
+      120,
+      120
+     ]
+    ]
+   },
+   {
+    "id": "UniqueFeral1",
+    "text": "Feral",
+    "stats": [
+     [
+      "keystone_feral",
+      1,
+      1
+     ]
+    ]
+   }
+  ],
+  "unmatched": []
+ },
+ {
+  "name": "Fidelio",
+  "name_es": "Fidelio",
+  "name_pt": "Fidelio",
+  "name_fr": "Fidelio",
+  "name_de": "Fidelio",
+  "name_ru": "Фиделио",
+  "name_ja": "フィデリオ",
+  "name_ko": "피델리오",
+  "name_th": "Fidelio",
+  "name_zh": "費德里歐",
+  "name_tr": "Fidelio",
+  "base": "Shaded Mask",
+  "mods": [
+   {
+    "id": "UniqueLocalIncreasedEvasionAndEnergyShield22",
+    "text": "(100—120)% increased Evasion and Energy Shield",
+    "stats": [
+     [
+      "local_evasion_and_energy_shield_+%",
+      100,
+      120
+     ]
+    ]
+   },
+   {
+    "id": "UniqueDexterityAndIntelligence1",
+    "text": "+(10—20) to Dexterity and Intelligence",
+    "stats": [
+     [
+      "additional_dexterity_and_intelligence",
+      10,
+      20
+     ]
+    ]
+   },
+   {
+    "id": "UniqueLuckyDeflectionIfBrokenStealthRecently1",
+    "text": "Chance to Deflect Hits is Lucky if Stealth has broken Recently",
+    "stats": [
+     [
+      "deflect_chance_is_lucky_if_stealth_has_broken_recently",
+      1,
+      1
+     ]
+    ]
+   },
+   {
+    "id": "UniqueSurpriseEnemiesOnStealthLost1",
+    "text": "Surprise enemies in your Presence when you break Stealth",
+    "stats": [
+     [
+      "surprise_enemies_in_presence_when_you_lose_stealth",
+      1,
+      1
+     ]
+    ]
+   }
+  ],
+  "unmatched": [
+   "Trigger Curtain Call when your Marks Activatespotlight marked targets and self while not in stealth [1]"
+  ]
+ },
+ {
   "name": "Forgotten By Time",
   "name_es": "Olvidada en el tiempo",
   "name_pt": "Esquecido pelo Tempo",
@@ -32402,6 +33699,94 @@
   "unmatched": []
  },
  {
+  "name": "Grasp of Undeath",
+  "name_es": "Agarre de la no muerte",
+  "name_pt": "Aperto da Morte-viva",
+  "name_fr": "Étreinte de la Non-mort",
+  "name_de": "Griff der Untoten",
+  "name_ru": "Хватка несмертия",
+  "name_ja": "不死の掌握",
+  "name_ko": "불사의 손아귀",
+  "name_th": "Grasp of Undeath",
+  "name_zh": "不死之握",
+  "name_tr": "Güçsüzleştirme Değneği",
+  "base": "Galvanic Wand",
+  "mods": [
+   {
+    "id": "UniqueGrantsRaiseHuskSkill1",
+    "text": "",
+    "stats": [
+     [
+      "dummy_stat_display_nothing",
+      1,
+      1
+     ]
+    ]
+   },
+   {
+    "id": "UniqueGlobalSpellGemsLevel4",
+    "text": "+2 to Level of all Spell Skills",
+    "stats": [
+     [
+      "spell_skill_gem_level_+",
+      2,
+      2
+     ]
+    ]
+   },
+   {
+    "id": "UniqueIncreasedCastSpeed24",
+    "text": "15% increased Cast Speed",
+    "stats": [
+     [
+      "base_cast_speed_+%",
+      15,
+      15
+     ]
+    ]
+   },
+   {
+    "id": "UniqueMinionLife5",
+    "text": "Minions have 50% reduced maximum Life",
+    "stats": [
+     [
+      "minion_maximum_life_+%",
+      -50,
+      -50
+     ]
+    ]
+   },
+   {
+    "id": "UniqueSpellsRemoveLifeFromNearbyMinion1",
+    "text": "Spells you cast remove 100% of your maximum Life from a nearby Minion to deal (40—60)% more Damage",
+    "stats": [
+     [
+      "spells_remove_%_of_maximum_life_from_a_nearby_minion",
+      100,
+      100
+     ],
+     [
+      "spells_deal_%_more_damage_when_life_removed_from_a_nearby_minion",
+      40,
+      60
+     ]
+    ]
+   },
+   {
+    "id": "UniqueSpellsTriggerRaiseHuskOnKillingNearbyMinion1",
+    "text": "Trigger Raise Husk if a Minion is killed this way",
+    "stats": [
+     [
+      "spells_trigger_raise_husk_when_they_kill_a_nearby_minion",
+      1,
+      1
+     ]
+    ]
+   }
+  ],
+  "unmatched": []
+ },
+ {
   "name": "Greentusk",
   "name_es": "Colmillo verde",
   "name_pt": "Presa Verde",
@@ -32415,6 +33800,94 @@
   "name_tr": "Yeşildiş",
   "base": "Sanctuary Sword",
   "mods": [],
+  "unmatched": []
+ },
+ {
+  "name": "Hand of Weeping Black",
+  "name_es": "Mano de lágrimas negras",
+  "name_pt": "Mão das Lágrimas Negras",
+  "name_fr": "Main de la Noirceur purulente",
+  "name_de": "Hand der Triefenden Schwärze",
+  "name_ru": "Рука Чёрного Плача",
+  "name_ja": "嘆きの黒の手",
+  "name_ko": "검은 눈물의 손",
+  "name_th": "Hand of Weeping Black",
+  "name_zh": "潸黯之手",
+  "name_tr": "Hand of Weeping Black",
+  "base": "Rattling Sceptre",
+  "mods": [
+   {
+    "id": "UniqueNoLocalSpirit1",
+    "text": "Has No Spirit",
+    "stats": [
+     [
+      "local_cannot_give_spirit",
+      1,
+      1
+     ]
+    ]
+   },
+   {
+    "id": "UniqueNearbyAlliesAddedPhysicalDamage1",
+    "text": "Allies in your Presence deal (6—10) to (12—17) added Attack Physical Damage",
+    "stats": [
+     [
+      "allies_in_presence_attack_minimum_added_physical_damage",
+      6,
+      10
+     ],
+     [
+      "allies_in_presence_attack_maximum_added_physical_damage",
+      12,
+      17
+     ]
+    ]
+   },
+   {
+    "id": "UniqueRaisedZombiesUseNoCorpsesOrCharges1",
+    "text": "Raise Zombie does not Consume a Corpse or Power Charge",
+    "stats": [
+     [
+      "raise_zombie_does_not_consume_corpse_or_power_charge",
+      1,
+      1
+     ]
+    ]
+   },
+   {
+    "id": "UniqueTakePhysicalDamageOnRaisingZombies1",
+    "text": "Take Physical Damage equal to 20% of your maximum Life plus maximum Energy Shield when you Raise a Zombie",
+    "stats": [
+     [
+      "raise_zombie_self_physical_damage_%_of_maximum_life_and_energy_shield",
+      20,
+      20
+     ]
+    ]
+   },
+   {
+    "id": "UniqueRaisedZombiesAlwaysEmpowered1",
+    "text": "Raised Zombies are always empowered",
+    "stats": [
+     [
+      "raised_zombies_are_always_empowered",
+      1,
+      1
+     ]
+    ]
+   },
+   {
+    "id": "UniqueRaisedZombiesInfiniteDuration1",
+    "text": "Raised Zombies have infinite Duration",
+    "stats": [
+     [
+      "raised_zombies_have_infinite_duration",
+      1,
+      1
+     ]
+    ]
+   }
+  ],
   "unmatched": []
  },
  {
@@ -32505,6 +33978,116 @@
   "unmatched": []
  },
  {
+  "name": "Nighthowl",
+  "name_es": "Aullido nocturno",
+  "name_pt": "Uivo Noturno",
+  "name_fr": "Hurlenuit",
+  "name_de": "Nächtliches Heulen",
+  "name_ru": "Вой в ночи",
+  "name_ja": "ナイトハウル",
+  "name_ko": "밤의 울부짖음",
+  "name_th": "Nighthowl",
+  "name_zh": "夜嚎",
+  "name_tr": "Gece Uluması",
+  "base": "Lunar Amulet",
+  "mods": [
+   {
+    "id": "UniqueAddedColdDamage4",
+    "text": "Adds (8—13) to (19—25) Cold damage to Attacks",
+    "stats": [
+     [
+      "attack_minimum_added_cold_damage",
+      8,
+      13
+     ],
+     [
+      "attack_maximum_added_cold_damage",
+      19,
+      25
+     ]
+    ]
+   },
+   {
+    "id": "UniqueIncreasedLife3",
+    "text": "+(40—60) to maximum Life",
+    "stats": [
+     [
+      "base_maximum_life",
+      40,
+      60
+     ]
+    ]
+   },
+   {
+    "id": "UniqueColdResist38",
+    "text": "+(30—42)% to Cold Resistance",
+    "stats": [
+     [
+      "base_cold_damage_resistance_%",
+      30,
+      42
+     ]
+    ]
+   },
+   {
+    "id": "UniqueHitsThatFreezeAlwaysBleed1",
+    "text": "Hits that Freeze targets always inflict Bleeding",
+    "stats": [
+     [
+      "hits_that_freeze_enemies_always_inflict_bleeding",
+      1,
+      1
+     ]
+    ]
+   },
+   {
+    "id": "UniqueRageAlsoGrantsFreezeBuildup1",
+    "text": "Every Rage also Grants 2% increased Freeze Buildup",
+    "stats": [
+     [
+      "freeze_buildup_+%_per_rage",
+      2,
+      2
+     ]
+    ]
+   },
+   {
+    "id": "UniqueSprintSpeed2",
+    "text": "10% increased Movement Speed while Sprinting",
+    "stats": [
+     [
+      "sprint_movement_speed_+%",
+      10,
+      10
+     ]
+    ]
+   },
+   {
+    "id": "UniqueFeral1",
+    "text": "Feral",
+    "stats": [
+     [
+      "keystone_feral",
+      1,
+      1
+     ]
+    ]
+   },
+   {
+    "id": "UniqueWerewolfShred1",
+    "text": "",
+    "stats": [
+     [
+      "dummy_stat_display_nothing",
+      1,
+      1
+     ]
+    ]
+   }
+  ],
+  "unmatched": []
+ },
+ {
   "name": "Nightwalker",
   "name_es": "Caminante nocturno",
   "name_pt": "Andarilho da Noite",
@@ -32548,6 +34131,110 @@
       "movement_speed_+%_while_in_stealth",
       10,
       10
+     ]
+    ]
+   }
+  ],
+  "unmatched": []
+ },
+ {
+  "name": "Oro's Sacrifice",
+  "name_es": "Sacrificio de oro",
+  "name_pt": "Sacrifício de Oro",
+  "name_fr": "Sacrifice d'Oro",
+  "name_de": "Oros Opfer",
+  "name_ru": "Жертва Оро",
+  "name_ja": "オロの生贄",
+  "name_ko": "오로의 희생",
+  "name_th": "Oro's Sacrifice",
+  "name_zh": "歐羅的貢品",
+  "name_tr": "Oro'nun Fedakârlığı",
+  "base": "Twilight Longsword",
+  "mods": [
+   {
+    "id": "UniqueGrantsInfernalStep1",
+    "text": "",
+    "stats": [
+     [
+      "dummy_stat_display_nothing",
+      1,
+      1
+     ]
+    ]
+   },
+   {
+    "id": "UniqueLocalNoWeaponPhysicalDamage1",
+    "text": "No Physical Damage",
+    "stats": [
+     [
+      "local_weapon_no_physical_damage",
+      1,
+      1
+     ]
+    ]
+   },
+   {
+    "id": "UniqueLocalAddedFireDamage10",
+    "text": "Adds (234—268) to (332—410) Fire Damage",
+    "stats": [
+     [
+      "local_minimum_added_fire_damage",
+      234,
+      268
+     ],
+     [
+      "local_maximum_added_fire_damage",
+      332,
+      410
+     ]
+    ]
+   },
+   {
+    "id": "UniqueLocalIncreasedAttackSpeed28",
+    "text": "(14—22)% increased Attack Speed",
+    "stats": [
+     [
+      "local_attack_speed_+%",
+      14,
+      22
+     ]
+    ]
+   },
+   {
+    "id": "UniqueLocalIgniteOnFullLife1",
+    "text": "Hits with this Weapon always Ignite targets that are on Full Life",
+    "stats": [
+     [
+      "local_always_ignite_on_full_life",
+      1,
+      1
+     ]
+    ]
+   },
+   {
+    "id": "UniqueDamageAsExtraFirePerSacrificialFlame1",
+    "text": "Gain 12% of Damage as Extra Fire Damage per Sacrificial Flame",
+    "stats": [
+     [
+      "non_skill_base_all_damage_%_to_gain_as_fire_per_sacrificial_flame",
+      12,
+      12
+     ]
+    ]
+   },
+   {
+    "id": "UniqueFrenzyChargePerSecondAtMaximumSacrificialFlame1",
+    "text": "Gain 1 Frenzy Charge every 1 second while at maximum Sacrificial Flameunique oros sacrifice frenzy art variation [1]",
+    "stats": [
+     [
+      "gain_frenzy_charge_every_x_ms_at_maximum_sacrificial_flame",
+      1000,
+      1000
+     ],
+     [
+      "unique_oros_sacrifice_frenzy_art_variation",
+      1,
+      1
      ]
     ]
    }
@@ -32696,6 +34383,94 @@
   "unmatched": []
  },
  {
+  "name": "Riptide",
+  "name_es": "Corriente traicionera",
+  "name_pt": "Maré Violenta",
+  "name_fr": "Déferlance",
+  "name_de": "Reißende Flut",
+  "name_ru": "Быстрина",
+  "name_ja": "リップタイド",
+  "name_ko": "역류",
+  "name_th": "Riptide",
+  "name_zh": "碎浪",
+  "name_tr": "Girdap Dalgası",
+  "base": "Seaglass Spear",
+  "mods": [
+   {
+    "id": "UniqueTasaliosChargeSkill1",
+    "text": "",
+    "stats": [
+     [
+      "dummy_stat_display_nothing",
+      0,
+      0
+     ]
+    ]
+   },
+   {
+    "id": "UniqueLocalAddedColdDamage10",
+    "text": "Adds (118—138) to (212—242) Cold Damage",
+    "stats": [
+     [
+      "local_minimum_added_cold_damage",
+      118,
+      138
+     ],
+     [
+      "local_maximum_added_cold_damage",
+      212,
+      242
+     ]
+    ]
+   },
+   {
+    "id": "UniqueDamageAsExtraColdAgainstFrozenEnemies1",
+    "text": "Gain (15—25)% of Damage as Extra Cold Damage against Frozen targets",
+    "stats": [
+     [
+      "non_skill_all_damage_%_to_gain_as_cold_vs_frozen_enemies",
+      15,
+      25
+     ]
+    ]
+   },
+   {
+    "id": "UniqueLocalCriticalStrikeChance14",
+    "text": "+(5—7)% to Critical Hit Chance",
+    "stats": [
+     [
+      "local_critical_strike_chance",
+      500,
+      700
+     ]
+    ]
+   },
+   {
+    "id": "UniqueDexterity3",
+    "text": "+(20—30) to Dexterity",
+    "stats": [
+     [
+      "additional_dexterity",
+      20,
+      30
+     ]
+    ]
+   },
+   {
+    "id": "UniqueFreezeBuildupAgainstParriedEnemies1",
+    "text": "(200—300)% increased Freeze Buildup inflicted on Parried targets",
+    "stats": [
+     [
+      "freeze_buildup_+%_against_parried_enemy",
+      200,
+      300
+     ]
+    ]
+   }
+  ],
+  "unmatched": []
+ },
+ {
   "name": "Screamcatcher",
   "name_es": "Atrapagritos",
   "name_pt": "Apanha-gritos",
@@ -32728,6 +34503,78 @@
   "unmatched": []
  },
  {
+  "name": "Shattered Moon",
+  "name_es": "Luna destrozada",
+  "name_pt": "Lua Estilhaçada",
+  "name_fr": "Lune brisée",
+  "name_de": "Zerschmetterter Mond",
+  "name_ru": "Расколотая луна",
+  "name_ja": "砕けた月",
+  "name_ko": "조각난 달",
+  "name_th": "Shattered Moon",
+  "name_zh": "破碎之月",
+  "name_tr": "Parçalanmış Ay",
+  "base": "Frigid Wand",
+  "mods": [
+   {
+    "id": "UniqueSkillBloodMoonCrystals1",
+    "text": "Trigger Blood Moon Crystals on Hitting a Bleeding and Frozen target",
+    "stats": [
+     [
+      "trigger_blood_moon_crystals_on_hitting_bleeding_frozen_enemy",
+      1,
+      1
+     ]
+    ]
+   },
+   {
+    "id": "UniqueMoreColdSpellDamageOnWeapon1",
+    "text": "(51—63)% more Spell Cold Damage",
+    "stats": [
+     [
+      "wand_mod_cold_spell_damage_+%_final",
+      51,
+      63
+     ]
+    ]
+   },
+   {
+    "id": "UniqueChanceToBleedOnCritWithSpells1",
+    "text": "(25—50)% chance to inflict Bleeding on Critical Hit with Spells",
+    "stats": [
+     [
+      "bleed_on_crit_%_with_spells",
+      25,
+      50
+     ]
+    ]
+   },
+   {
+    "id": "UniqueColdDamageContributesToBleeding1",
+    "text": "Cold Damage also Contributes to Bleeding Magnitude",
+    "stats": [
+     [
+      "cold_damage_can_inflict_bleeding",
+      1,
+      1
+     ]
+    ]
+   },
+   {
+    "id": "UniqueAggravateBleedOnFreezing1",
+    "text": "Aggravate Bleeding on targets you Freeze",
+    "stats": [
+     [
+      "aggravate_bleeding_when_freezing_targets",
+      100,
+      100
+     ]
+    ]
+   }
+  ],
+  "unmatched": []
+ },
+ {
   "name": "Shiversting",
   "name_es": "Aguja escalofriante",
   "name_pt": "Ferroada Arrepiante",
@@ -32741,6 +34588,294 @@
   "name_tr": "Ayazdiş",
   "base": "Bastard Sword",
   "mods": [],
+  "unmatched": []
+ },
+ {
+  "name": "Solerai's Radiance",
+  "name_es": "Resplandor de Solerai",
+  "name_pt": "Esplendor de Solerai",
+  "name_fr": "Éclat de Soléraï",
+  "name_de": "Solerais Glanz",
+  "name_ru": "Сияние Солераи",
+  "name_ja": "ソレライの輝き",
+  "name_ko": "솔레라이의 광휘",
+  "name_th": "Solerai's Radiance",
+  "name_zh": "索拉萊的輝耀",
+  "name_tr": "Solerai'nin Işıltısı",
+  "base": "Plate Belt",
+  "mods": [
+   {
+    "id": "UniqueGrantsBlazingGlareSkill1",
+    "text": "",
+    "stats": [
+     [
+      "dummy_stat_display_nothing",
+      1,
+      1
+     ]
+    ]
+   },
+   {
+    "id": "UniqueFireResist1",
+    "text": "+(30—50)% to Fire Resistance",
+    "stats": [
+     [
+      "base_fire_damage_resistance_%",
+      30,
+      50
+     ]
+    ]
+   },
+   {
+    "id": "UniqueLightRadius24",
+    "text": "(10—20)% increased Light Radius",
+    "stats": [
+     [
+      "light_radius_+%",
+      10,
+      20
+     ]
+    ]
+   },
+   {
+    "id": "IgnitesOnBlindedTargetsDealDamageFasterUnique_1",
+    "text": "Ignites you inflict on Blinded targets deal Damage (80—100)% faster",
+    "stats": [
+     [
+      "ignites_you_inflict_on_blinded_targets_deal_damage_+%_faster",
+      80,
+      100
+     ]
+    ]
+   },
+   {
+    "id": "UniqueBlindedEnemiesCannotInflictDamagingAilments1",
+    "text": "Targets Blinded by you cannot inflict Damaging Ailments",
+    "stats": [
+     [
+      "enemies_blinded_by_you_cannot_inflict_damaging_ailments",
+      1,
+      1
+     ]
+    ]
+   }
+  ],
+  "unmatched": []
+ },
+ {
+  "name": "Sorrowshroud",
+  "name_es": "Sudario de amargura",
+  "name_pt": "Pesarvéu",
+  "name_fr": "Linceul du chagrin",
+  "name_de": "Trauerschleier",
+  "name_ru": "Покров печали",
+  "name_ja": "ソローシュラウド",
+  "name_ko": "슬픔의 연막",
+  "name_th": "Sorrowshroud",
+  "name_zh": "哀傷幽影",
+  "name_tr": "Keder Kefeni",
+  "base": "Ascetic Garb",
+  "mods": [
+   {
+    "id": "UniqueLocalIncreasedEvasionAndEnergyShield23",
+    "text": "(180—240)% increased Evasion and Energy Shield",
+    "stats": [
+     [
+      "local_evasion_and_energy_shield_+%",
+      180,
+      240
+     ]
+    ]
+   },
+   {
+    "id": "UniqueDexterity3",
+    "text": "+(20—30) to Dexterity",
+    "stats": [
+     [
+      "additional_dexterity",
+      20,
+      30
+     ]
+    ]
+   },
+   {
+    "id": "UniqueIncreasedCriticalStrikeChanceForAmbushingHits1",
+    "text": "(30—50)% increased Critical Hit chance with Ambushing Skills",
+    "stats": [
+     [
+      "ambushing_skill_critical_strike_chance_+%",
+      30,
+      50
+     ]
+    ]
+   },
+   {
+    "id": "UniqueShadesCannotBeDamagedWhileNoHelmet1",
+    "text": "Shades cannot be damaged by enemies while you have no Equipped Helmet",
+    "stats": [
+     [
+      "shades_cannot_be_damaged_by_enemies_while_no_helmet",
+      1,
+      1
+     ]
+    ]
+   },
+   {
+    "id": "UniqueShadesDoNotExpire1",
+    "text": "Shade duration is infinite",
+    "stats": [
+     [
+      "shades_do_not_expire",
+      1,
+      1
+     ]
+    ]
+   }
+  ],
+  "unmatched": []
+ },
+ {
+  "name": "Spinehail",
+  "name_es": "Lluvia de espinas",
+  "name_pt": "Salva Espinhal",
+  "name_fr": "Grêlépines",
+  "name_de": "Wirbelsäulenhagel",
+  "name_ru": "Хребтоград",
+  "name_ja": "スパインヘイル",
+  "name_ko": "가시우박",
+  "name_th": "Spinehail",
+  "name_zh": "脊雹",
+  "name_tr": "Diken Dolusu",
+  "base": "Penetrating Quiver",
+  "mods": [
+   {
+    "id": "UniqueMinionReviveSpeed6",
+    "text": "Minions Revive (60—80)% faster",
+    "stats": [
+     [
+      "minion_resummon_speed_+%",
+      60,
+      80
+     ]
+    ]
+   },
+   {
+    "id": "UniqueMinionReservationEfficiency1",
+    "text": "(40—60)% increased Reservation Efficiency of Minion Skills",
+    "stats": [
+     [
+      "reservation_efficiency_+%_of_minion_skills",
+      40,
+      60
+     ]
+    ]
+   },
+   {
+    "id": "UniqueSacrificeMinionToFireAdditionalArrows1",
+    "text": "Bow Attacks Sacrifice a random Reviving Minion to fire (2—3) additional Arrows",
+    "stats": [
+     [
+      "sacrifice_minion_to_fire_X_additional_arrows",
+      2,
+      3
+     ]
+    ]
+   },
+   {
+    "id": "UniqueSacrificedMinionBowAttacksArePinning1",
+    "text": "Bow Attacks that Sacrifice a Minion are Pinning",
+    "stats": [
+     [
+      "sacrificed_minion_bow_attacks_are_pinning",
+      1,
+      1
+     ]
+    ]
+   },
+   {
+    "id": "UniqueSacrificedMinionBowAttacksGainPhysical1",
+    "text": "Bow Attacks that Sacrifice a Minion Gain (30—40)% of Damage as Extra Physical Damage",
+    "stats": [
+     [
+      "sacrificed_minion_bow_attacks_gain_%_of_damage_as_extra_physical",
+      30,
+      40
+     ]
+    ]
+   }
+  ],
+  "unmatched": []
+ },
+ {
+  "name": "Stalwart Ode",
+  "name_es": "Oda a la lealtad",
+  "name_pt": "Ode Inabalável",
+  "name_fr": "Ode au fidèle",
+  "name_de": "Standhafte Ode",
+  "name_ru": "Ода верности",
+  "name_ja": "不屈の賛歌",
+  "name_ko": "견고한 찬가",
+  "name_th": "Stalwart Ode",
+  "name_zh": "堅毅頌歌",
+  "name_tr": "Cesur Kaside",
+  "base": "Laminate Buckler",
+  "mods": [
+   {
+    "id": "UniqueLocalIncreasedEnergyShield8",
+    "text": "+(80—120) to maximum Energy Shield",
+    "stats": [
+     [
+      "local_energy_shield",
+      80,
+      120
+     ]
+    ]
+   },
+   {
+    "id": "UniqueLocalIncreasedEvasionRatingPercent15",
+    "text": "(80—120)% increased Evasion Rating",
+    "stats": [
+     [
+      "local_evasion_rating_+%",
+      80,
+      120
+     ]
+    ]
+   },
+   {
+    "id": "UniqueAllResistances8",
+    "text": "+(10—15)% to all Elemental Resistances",
+    "stats": [
+     [
+      "base_resist_all_elements_%",
+      10,
+      15
+     ]
+    ]
+   },
+   {
+    "id": "UniqueDeflectDamagePreventionWhileYouHaveMagicBarriers1",
+    "text": "Prevent +(5—10)% of Damage from Deflected Hits while you have a Magic Barrier",
+    "stats": [
+     [
+      "base_damage_%_deflected_if_you_have_magic_barrier",
+      5,
+      10
+     ]
+    ]
+   },
+   {
+    "id": "UniqueMagicBarrierWhenInflictingParried1",
+    "text": "Gain 1 Magic Barrier when you inflict Parried",
+    "stats": [
+     [
+      "gain_magic_barrier_when_you_inflict_parried",
+      1,
+      1
+     ]
+    ]
+   }
+  ],
   "unmatched": []
  },
  {
@@ -32816,6 +34951,83 @@
   "unmatched": []
  },
  {
+  "name": "The Celestial Brace",
+  "name_es": "Protector celestial",
+  "name_pt": "A Braçadeira Celestial",
+  "name_fr": "L'Attache céleste",
+  "name_de": "Himmlischer Griff",
+  "name_ru": "Небесный хват",
+  "name_ja": "セレスティアルブレース",
+  "name_ko": "천공의 죔쇠",
+  "name_th": "The Celestial Brace",
+  "name_zh": "眾星援護",
+  "name_tr": "Göksel Destek",
+  "base": "Destroyer Mitts",
+  "mods": [
+   {
+    "id": "UniqueLocalIncreasedPhysicalDamageReductionRatingPercent29",
+    "text": "(140—200)% increased Armour",
+    "stats": [
+     [
+      "local_physical_damage_reduction_rating_+%",
+      140,
+      200
+     ]
+    ]
+   },
+   {
+    "id": "UniqueAddedPhysicalDamage11",
+    "text": "Adds (12—16) to (24—30) Physical Damage to Attacks",
+    "stats": [
+     [
+      "attack_minimum_added_physical_damage",
+      12,
+      16
+     ],
+     [
+      "attack_maximum_added_physical_damage",
+      24,
+      30
+     ]
+    ]
+   },
+   {
+    "id": "UniqueBlockChanceIncrease2",
+    "text": "(10—15)% increased Block chance",
+    "stats": [
+     [
+      "block_chance_+%",
+      10,
+      15
+     ]
+    ]
+   },
+   {
+    "id": "UniqueGainFortifiedOnBlockWhileShieldRaised1",
+    "text": "Gain Fortified when you Block a Hit while your Shield is Raised",
+    "stats": [
+     [
+      "gain_fortified_on_block_while_shield_raised",
+      1,
+      1
+     ]
+    ]
+   },
+   {
+    "id": "UniqueCannotBeArmourBroken1",
+    "text": "Your Armour cannot be Broken",
+    "stats": [
+     [
+      "cannot_be_armour_broken",
+      1,
+      1
+     ]
+    ]
+   }
+  ],
+  "unmatched": []
+ },
+ {
   "name": "The Dancing Dervish",
   "name_es": "El derviche bailarín",
   "name_pt": "O Dervixe Dançarino",
@@ -32856,6 +35068,358 @@
     "stats": [
      [
       "melee_hits_grant_rampage_stacks",
+      1,
+      1
+     ]
+    ]
+   }
+  ],
+  "unmatched": []
+ },
+ {
+  "name": "The Flame of Hope",
+  "name_es": "La llama de la esperanza",
+  "name_pt": "A Chama da Esperança",
+  "name_fr": "La Flamme de l'Espoir",
+  "name_de": "Die Flamme der Hoffnung",
+  "name_ru": "Пламя надежды",
+  "name_ja": "希望の炎",
+  "name_ko": "희망의 불길",
+  "name_th": "The Flame of Hope",
+  "name_zh": "希望之火",
+  "name_tr": "The Flame of Hope",
+  "base": "Tribal Bow",
+  "mods": [
+   {
+    "id": "UniqueBlazingVortexSkill1",
+    "text": "",
+    "stats": []
+   },
+   {
+    "id": "UniqueLocalAddedFireDamage12",
+    "text": "Adds (152—195) to (449—517) Fire Damage",
+    "stats": [
+     [
+      "local_minimum_added_fire_damage",
+      152,
+      195
+     ],
+     [
+      "local_maximum_added_fire_damage",
+      449,
+      517
+     ]
+    ]
+   },
+   {
+    "id": "UniqueLocalIncreasedAttackSpeed37",
+    "text": "(13—18)% increased Attack Speed",
+    "stats": [
+     [
+      "local_attack_speed_+%",
+      13,
+      18
+     ]
+    ]
+   },
+   {
+    "id": "UniqueBowAttackIgniteProliferation1",
+    "text": "Ignites inflicted with this Weapon Spread to otherEnemies that stay within 2 metres for 0.5 secondsvisual flaming arrows [1]",
+    "stats": [
+     [
+      "local_ignite_proliferation_radius",
+      20,
+      20
+     ],
+     [
+      "visual_flaming_arrows",
+      1,
+      1
+     ]
+    ]
+   },
+   {
+    "id": "IgniteSpeedAppliesToProliferationDelay1",
+    "text": "Modifiers which make Ignite deal damage faster also affect how quickly it Spreads",
+    "stats": [
+     [
+      "ignite_faster_burn_%_applies_to_ignite_proliferation_delay_ms",
+      1,
+      1
+     ]
+    ]
+   },
+   {
+    "id": "UniqueFasterIgnite1",
+    "text": "Ignites you inflict deal Damage (50—100)% faster",
+    "stats": [
+     [
+      "faster_burn_%",
+      50,
+      100
+     ]
+    ]
+   },
+   {
+    "id": "UniqueAvatarOfFire1",
+    "text": "Avatar of Fire",
+    "stats": [
+     [
+      "keystone_avatar_of_fire",
+      1,
+      1
+     ]
+    ]
+   }
+  ],
+  "unmatched": []
+ },
+ {
+  "name": "The Hallowed Monarch",
+  "name_es": "El monarca sagrado",
+  "name_pt": "O Monarca Santificado",
+  "name_fr": "Le Monarque sacré",
+  "name_de": "Der geheiligte Monarch",
+  "name_ru": "Святейший монарх",
+  "name_ja": "神聖なる王",
+  "name_ko": "거룩한 국왕",
+  "name_th": "The Hallowed Monarch",
+  "name_zh": "受祈聖君",
+  "name_tr": "Mukaddes Hükümdar",
+  "base": "Lavish Crown",
+  "mods": [
+   {
+    "id": "UniqueLocalIncreasedArmourAndEnergyShield9",
+    "text": "(150—200)% increased Armour and Energy Shield",
+    "stats": [
+     [
+      "local_armour_and_energy_shield_+%",
+      150,
+      200
+     ]
+    ]
+   },
+   {
+    "id": "UniqueAllAttributes7",
+    "text": "+(10—15) to all Attributes",
+    "stats": [
+     [
+      "additional_all_attributes",
+      10,
+      15
+     ]
+    ]
+   },
+   {
+    "id": "UniqueAllResistances8",
+    "text": "+(10—15)% to all Elemental Resistances",
+    "stats": [
+     [
+      "base_resist_all_elements_%",
+      10,
+      15
+     ]
+    ]
+   },
+   {
+    "id": "UniqueLightRadius23",
+    "text": "50% increased Light Radius",
+    "stats": [
+     [
+      "light_radius_+%",
+      50,
+      50
+     ]
+    ]
+   },
+   {
+    "id": "UniqueLinkedMinionsGainRareMonsterModsOnKill1",
+    "text": "On Killing a Rare monster, a random Linked Minion gains its Modifiers for 60 seconds",
+    "stats": [
+     [
+      "link_skills_grant_random_linked_minion_rare_monster_mods_on_kill_centiseconds",
+      6000,
+      6000
+     ]
+    ]
+   },
+   {
+    "id": "UniqueHolyflameLink1",
+    "text": "",
+    "stats": [
+     [
+      "dummy_stat_display_nothing",
+      1,
+      1
+     ]
+    ]
+   }
+  ],
+  "unmatched": []
+ },
+ {
+  "name": "The Honoured Dead",
+  "name_es": "Los muertos honorables",
+  "name_pt": "Os Mortos Honrados",
+  "name_fr": "Les Défunts honorés",
+  "name_de": "Die ehrwürdigen Toten",
+  "name_ru": "Почтенные умершие",
+  "name_ja": "誉れある死者",
+  "name_ko": "칭송받는 망자",
+  "name_th": "The Honoured Dead",
+  "name_zh": "光榮死者",
+  "name_tr": "Devoto'nun Bağlılığı",
+  "base": "Closed Helm",
+  "mods": [
+   {
+    "id": "BootsImplicitMovementSpeedVerisium2",
+    "text": "10% increased Movement Speed",
+    "stats": [
+     [
+      "base_movement_velocity_+%",
+      10,
+      10
+     ]
+    ]
+   },
+   {
+    "id": "UniqueLocalIncreasedArmourAndEvasion7",
+    "text": "(100—150)% increased Armour and Evasion",
+    "stats": [
+     [
+      "local_armour_and_evasion_+%",
+      100,
+      150
+     ]
+    ]
+   },
+   {
+    "id": "UniqueIncreasedLife64",
+    "text": "+(115—155) to maximum Life",
+    "stats": [
+     [
+      "base_maximum_life",
+      115,
+      155
+     ]
+    ]
+   },
+   {
+    "id": "UniqueChaosResist12",
+    "text": "+(11—17)% to Chaos Resistance",
+    "stats": [
+     [
+      "base_chaos_damage_resistance_%",
+      11,
+      17
+     ]
+    ]
+   },
+   {
+    "id": "UniqueFullyArmourBrokenNonUniqueEnemiesCountAsFullLife1",
+    "text": "Targets you Fully Armour Break count as on Full Life",
+    "stats": [
+     [
+      "enemies_you_fully_armour_break_count_as_on_full_life",
+      1,
+      1
+     ]
+    ]
+   },
+   {
+    "id": "UniqueCriticalHitsBreakArmour1",
+    "text": "Critical Hits Break (500—750) Armourbanished knight armour break art variation [1]",
+    "stats": [
+     [
+      "global_apply_X_armour_break_on_crit",
+      500,
+      750
+     ],
+     [
+      "banished_knight_armour_break_art_variation",
+      1,
+      1
+     ]
+    ]
+   }
+  ],
+  "unmatched": []
+ },
+ {
+  "name": "The Leviathan",
+  "name_es": "El leviatán",
+  "name_pt": "O Leviatã",
+  "name_fr": "Le Léviathan",
+  "name_de": "Der Leviathan",
+  "name_ru": "Левиафан",
+  "name_ja": "リヴァイアサン",
+  "name_ko": "레비아탄",
+  "name_th": "The Leviathan",
+  "name_zh": "利維坦",
+  "name_tr": "Leviathan",
+  "base": "Chieftain Cuirass",
+  "mods": [
+   {
+    "id": "UniqueLocalIncreasedPhysicalDamageReductionRatingPercent33",
+    "text": "(150—300)% increased Armour",
+    "stats": [
+     [
+      "local_physical_damage_reduction_rating_+%",
+      150,
+      300
+     ]
+    ]
+   },
+   {
+    "id": "UniqueIncreasedSpirit5",
+    "text": "+30 to Spirit",
+    "stats": [
+     [
+      "base_spirit_from_equipment",
+      30,
+      30
+     ]
+    ]
+   },
+   {
+    "id": "UniqueFireAndColdResistance1",
+    "text": "+(35—50)% to Fire and Cold Resistances",
+    "stats": [
+     [
+      "fire_and_cold_damage_resistance_%",
+      35,
+      50
+     ]
+    ]
+   },
+   {
+    "id": "UniqueGainLeviathanPlates1",
+    "text": "Gain 1 Leviathan Scale every 4 seconds",
+    "stats": [
+     [
+      "unique_body_armour_gain_1_leviathan_plate_every_Xms",
+      4000,
+      4000
+     ]
+    ]
+   },
+   {
+    "id": "UniqueLeviathanPlateStacks1",
+    "text": "Gain 3 Leviathan Scales for each Endurance Charge you consume",
+    "stats": [
+     [
+      "gain_X_leviathan_plate_stacks_per_endurance_charge_consumed",
+      3,
+      3
+     ]
+    ]
+   },
+   {
+    "id": "UniqueLightningResistanceDoesNotExist1",
+    "text": "You have no Lightning Resistance",
+    "stats": [
+     [
+      "your_lightning_resistance_does_not_exist",
       1,
       1
      ]
@@ -32980,6 +35544,785 @@
       "no_extra_bleeding_damage_while_moving",
       1,
       1
+     ]
+    ]
+   }
+  ],
+  "unmatched": []
+ },
+ {
+  "name": "The Sands of Time",
+  "name_es": "Las arenas del tiempo",
+  "name_pt": "As Areias do Tempo",
+  "name_fr": "Les Sables du Temps",
+  "name_de": "Die Sande der Zeit",
+  "name_ru": "Пески времени",
+  "name_ja": "時の砂",
+  "name_ko": "시간의 모래",
+  "name_th": "The Sands of Time",
+  "name_zh": "時間之砂",
+  "name_tr": "Zamanın Kumları",
+  "base": "Chronal Sceptre",
+  "mods": [
+   {
+    "id": "UniqueLocalIncreasedSpiritPercent11",
+    "text": "70% reduced Spirit",
+    "stats": [
+     [
+      "local_spirit_+%",
+      -70,
+      -70
+     ]
+    ]
+   },
+   {
+    "id": "UniqueSandsOfTimeCastSpeedPerUniqueSpell1",
+    "text": "(4—6)% increased Cast Speed for each different Non-Instant Spell you've Cast Recently",
+    "stats": [
+     [
+      "cast_speed_+%_per_num_unique_spells_cast_recently",
+      4,
+      6
+     ]
+    ]
+   },
+   {
+    "id": "UniqueSandsOfTimeManaRegenPerReservedSpirit1",
+    "text": "(3—4)% increased Mana Regeneration Rate per 10 Reserved Spirit",
+    "stats": [
+     [
+      "mana_regeneration_rate_+%_per_10_reserved_spirit",
+      3,
+      4
+     ]
+    ]
+   },
+   {
+    "id": "UniqueSandsOfTimeSpellDamagePerUnreservedSpirit1",
+    "text": "10% increased Spell Damage per 10 Unreserved Spirit",
+    "stats": [
+     [
+      "spell_damage_+%_per_10_unreserved_spirit",
+      10,
+      10
+     ]
+    ]
+   },
+   {
+    "id": "UniqueTriggerSuspendInTimeOnSpellCast1",
+    "text": "Trigger Suspend in Time on casting a Spell",
+    "stats": [
+     [
+      "trigger_suspend_in_time_on_spell_cast",
+      1,
+      1
+     ]
+    ]
+   }
+  ],
+  "unmatched": []
+ },
+ {
+  "name": "The Thaumic Draw",
+  "name_es": "El desenvaine mágico",
+  "name_pt": "O Ataque Taúmico",
+  "name_fr": "La Traction thaumique",
+  "name_de": "Der thaumische Sog",
+  "name_ru": "Чародейский натяг",
+  "name_ja": "魔術の引き絞り",
+  "name_ko": "마력 깃든 활시위",
+  "name_th": "The Thaumic Draw",
+  "name_zh": "奇術凝矢",
+  "name_tr": "The Thaumic Draw",
+  "base": "Volant Quiver",
+  "mods": [
+   {
+    "id": "UniqueIncreasedMana56",
+    "text": "+(150—250) to maximum Mana",
+    "stats": [
+     [
+      "base_maximum_mana",
+      150,
+      250
+     ]
+    ]
+   },
+   {
+    "id": "UniqueIncreasedAttackSpeed18",
+    "text": "(10—16)% increased Attack Speed",
+    "stats": [
+     [
+      "attack_speed_+%",
+      10,
+      16
+     ]
+    ]
+   },
+   {
+    "id": "UniqueManaLeechLocal2",
+    "text": "Leeches (8—10)% of Physical Damage as Mana",
+    "stats": [
+     [
+      "local_mana_leech_from_physical_damage_permyriad",
+      800,
+      1000
+     ]
+    ]
+   },
+   {
+    "id": "UniqueManaFlaskRecovery1",
+    "text": "(80—100)% increased Mana Recovery from Flasks",
+    "stats": [
+     [
+      "flask_mana_to_recover_+%",
+      80,
+      100
+     ]
+    ]
+   },
+   {
+    "id": "UniqueArchmageAffectsAttacks1",
+    "text": "Benefits granted by Archmage also apply to Attacks",
+    "stats": [
+     [
+      "archmage_affects_attacks",
+      1,
+      1
+     ]
+    ]
+   },
+   {
+    "id": "UniqueManaLeechAlsoBasedOnLightningDamage1",
+    "text": "Mana Leech recovers based on Lightning Damage as well as Physical Damage",
+    "stats": [
+     [
+      "mana_leech_also_recovers_based_on_lightning_damage",
+      1,
+      1
+     ]
+    ]
+   },
+   {
+    "id": "UniqueManaTempestAffectsAttacks1",
+    "text": "Benefits granted by Mana Tempest also apply to Attacks",
+    "stats": [
+     [
+      "mana_tempest_affects_attacks",
+      1,
+      1
+     ]
+    ]
+   },
+   {
+    "id": "UniqueGrantsArchmageSkill1",
+    "text": "",
+    "stats": [
+     [
+      "dummy_stat_display_nothing",
+      1,
+      1
+     ]
+    ]
+   },
+   {
+    "id": "UniqueGrantsManaTempestSkill1",
+    "text": "",
+    "stats": [
+     [
+      "dummy_stat_display_nothing",
+      1,
+      1
+     ]
+    ]
+   }
+  ],
+  "unmatched": []
+ },
+ {
+  "name": "The Wanderer",
+  "name_es": "El errante",
+  "name_pt": "O Andarilho",
+  "name_fr": "Le Vagabond",
+  "name_de": "Die Wanderin",
+  "name_ru": "Странник",
+  "name_ja": "放浪者",
+  "name_ko": "방랑자",
+  "name_th": "The Wanderer",
+  "name_zh": "漂泊旅者",
+  "name_tr": "Gezgin",
+  "base": "Leather Vest",
+  "mods": [
+   {
+    "id": "UniqueAilmentThreshold3",
+    "text": "+(100—150) to Ailment Threshold",
+    "stats": [
+     [
+      "ailment_threshold_+",
+      100,
+      150
+     ]
+    ]
+   },
+   {
+    "id": "UniqueExperienceIncrease2",
+    "text": "20% increased Experience gain",
+    "stats": [
+     [
+      "experience_gain_+%",
+      20,
+      20
+     ]
+    ]
+   },
+   {
+    "id": "UniqueExperiencePerLevel1",
+    "text": "1% reduced Experience gained per 5 Player levels",
+    "stats": [
+     [
+      "experience_gain_+%_per_5_levels",
+      -1,
+      -1
+     ]
+    ]
+   },
+   {
+    "id": "BodyArmourImplicitIgnorePenalty1",
+    "text": "Ignore all Movement Penalties from Armour",
+    "stats": [
+     [
+      "ignore_armour_movement_penalties",
+      1,
+      1
+     ]
+    ]
+   },
+   {
+    "id": "NoItemRarity",
+    "text": "You cannot increase the Rarity of Items found",
+    "stats": [
+     [
+      "cannot_increase_rarity_of_dropped_items",
+      1,
+      1
+     ]
+    ]
+   },
+   {
+    "id": "UniqueWayfarer1",
+    "text": "Wayfarer",
+    "stats": [
+     [
+      "keystone_wayfarer",
+      1,
+      1
+     ]
+    ]
+   }
+  ],
+  "unmatched": []
+ },
+ {
+  "name": "The Watcher in the Dark",
+  "name_es": "El vigilante de la oscuridad",
+  "name_pt": "O Vigilante nas Trevas",
+  "name_fr": "Le Guetteur dans l'Obscurité",
+  "name_de": "Der Wächter in der Dunkelheit",
+  "name_ru": "Смотрящий в темноте",
+  "name_ja": "闇に潜む監視者",
+  "name_ko": "어둠 속의 감시자",
+  "name_th": "The Watcher in the Dark",
+  "name_zh": "黑暗中的看守者",
+  "name_tr": "Karanlıkta Bekleyen",
+  "base": "Rotwood Oar",
+  "mods": [
+   {
+    "id": "UniqueLightlessStalker1",
+    "text": "",
+    "stats": []
+   },
+   {
+    "id": "UniqueIncreasedSpirit13",
+    "text": "+(100—150) to Spirit",
+    "stats": [
+     [
+      "base_spirit_from_equipment",
+      100,
+      150
+     ]
+    ]
+   },
+   {
+    "id": "UniqueGlobalMinionSpellSkillGemLevel2",
+    "text": "+1 to Level of all Minion Skills",
+    "stats": [
+     [
+      "minion_skill_gem_level_+",
+      1,
+      1
+     ]
+    ]
+   },
+   {
+    "id": "UniqueIncreasedCastSpeed16",
+    "text": "(10—20)% reduced Cast Speed",
+    "stats": [
+     [
+      "base_cast_speed_+%",
+      -20,
+      -10
+     ]
+    ]
+   },
+   {
+    "id": "UniqueMinionDamage2",
+    "text": "Minions deal (80—120)% increased Damage",
+    "stats": [
+     [
+      "minion_damage_+%",
+      80,
+      120
+     ]
+    ]
+   },
+   {
+    "id": "UniqueMinionsExplodeAsPercentPhysicalOnDeath1",
+    "text": "Minions explode on death, dealing (8—12)% of their maximumlife as Physical Damage to enemies within 2 metres",
+    "stats": [
+     [
+      "unique_minions_explode_on_death_for_%_max_life_as_physical_damage_in_2m_radius",
+      8,
+      12
+     ]
+    ]
+   }
+  ],
+  "unmatched": []
+ },
+ {
+  "name": "Torchoak Step",
+  "name_es": "Pisada de roble incendiado",
+  "name_pt": "Passo Carvalhígneo",
+  "name_fr": "Foulées de Boisbrasier",
+  "name_de": "Eichenschritt",
+  "name_ru": "Поступь древесного факела",
+  "name_ja": "トーチオークの歩み",
+  "name_ko": "횃불 참나무 층계",
+  "name_th": "Torchoak Step",
+  "name_zh": "火柳之步",
+  "name_tr": "Kormeşe Adımı",
+  "base": "Reefsteel Greaves",
+  "mods": [
+   {
+    "id": "UniqueMovementVelocity14",
+    "text": "(15—20)% increased Movement Speed",
+    "stats": [
+     [
+      "base_movement_velocity_+%",
+      15,
+      20
+     ]
+    ]
+   },
+   {
+    "id": "UniqueLocalIncreasedPhysicalDamageReductionRatingPercent17",
+    "text": "(60—80)% increased Armour",
+    "stats": [
+     [
+      "local_physical_damage_reduction_rating_+%",
+      60,
+      80
+     ]
+    ]
+   },
+   {
+    "id": "UniqueFireResist6",
+    "text": "+(15—25)% to Fire Resistance",
+    "stats": [
+     [
+      "base_fire_damage_resistance_%",
+      15,
+      25
+     ]
+    ]
+   },
+   {
+    "id": "UniqueSummonTotemCastSpeed1",
+    "text": "(20—30)% increased Totem Placement speed",
+    "stats": [
+     [
+      "summon_totem_cast_speed_+%",
+      20,
+      30
+     ]
+    ]
+   },
+   {
+    "id": "UniqueTotemReflectFireDamage1",
+    "text": "Totems gain Fire Thorns damage equal to (80—100)% of their maximum Life",
+    "stats": [
+     [
+      "totems_gain_fire_thorns_damage_equal_to_x%_of_maximum_life",
+      80,
+      100
+     ]
+    ]
+   },
+   {
+    "id": "UniqueTotemsInfernoAura1",
+    "text": "Your Totems Ignite Enemies within a radius of 2 metres as though dealing Base Fire Damage equal to (160—200)% of their maximum Life",
+    "stats": [
+     [
+      "unique_torchoak_step_totems_ignite_for_%_max_life",
+      160,
+      200
+     ]
+    ]
+   }
+  ],
+  "unmatched": []
+ },
+ {
+  "name": "Vile Communion",
+  "name_es": "Comunión vil",
+  "name_pt": "Comunhão Vil",
+  "name_fr": "Vile Communion",
+  "name_de": "Schändliche Gemeinschaft",
+  "name_ru": "Мерзкое причастие",
+  "name_ja": "邪悪な交感",
+  "name_ko": "끔찍한 성찬식",
+  "name_th": "Vile Communion",
+  "name_zh": "穢惡聖餐",
+  "name_tr": "Vile Communion",
+  "base": "Lapis Amulet",
+  "mods": [
+   {
+    "id": "UniqueGlobalChaosSpellGemsLevel1",
+    "text": "+1 to Level of all Chaos Spell Skills",
+    "stats": [
+     [
+      "chaos_spell_skill_gem_level_+",
+      1,
+      1
+     ]
+    ]
+   },
+   {
+    "id": "UniqueManaFlaskChargeGeneration4",
+    "text": "Mana Flasks gain 0.5 charges per Second",
+    "stats": [
+     [
+      "generate_x_charges_for_mana_flasks_per_minute",
+      30,
+      30
+     ]
+    ]
+   },
+   {
+    "id": "UniqueConsumeManaFlaskChargesForChaosDamageOverTimeFinalOnSpellCast1",
+    "text": "When you cast a Spell, set a Mana Flask with greater than 50% of maximum Charges remaining to 50%That Spell deals 2% more Chaos Damage over Time per Flask Charge removed this wayfeast of entropy surge [1]",
+    "stats": [
+     [
+      "consume_up_to_50%_mana_flask_charges_on_spell_cast_for_chaos_damage_over_time_+%_final_per_charge",
+      2,
+      2
+     ],
+     [
+      "feast_of_entropy_surge",
+      1,
+      1
+     ]
+    ]
+   },
+   {
+    "id": "UniqueManaFlaskChargeGainFromPowerCharges1",
+    "text": "Consume all Power Charges every 8 seconds to cause Mana Flasks to gain 20 Flask Charges per Power Charge Consumed",
+    "stats": [
+     [
+      "mana_flasks_gain_X_charges_per_power_charge_consumed_every_8_seconds",
+      20,
+      20
+     ]
+    ]
+   }
+  ],
+  "unmatched": []
+ },
+ {
+  "name": "Viper's Pledge",
+  "name_es": "Promesa de la víbora",
+  "name_pt": "Juramento da Víbora",
+  "name_fr": "Viper's Pledge",
+  "name_de": "Gelübde der Viper",
+  "name_ru": "Верность Гадюки",
+  "name_ja": "毒蛇の誓約",
+  "name_ko": "독사의 서약",
+  "name_th": "Viper's Pledge",
+  "name_zh": "毒蛇之誓",
+  "name_tr": "Engereğin Yemini",
+  "base": "Bloodletting Dagger",
+  "mods": [
+   {
+    "id": "UniqueGrantsBloodSacrifice1",
+    "text": "",
+    "stats": [
+     [
+      "dummy_stat_display_nothing",
+      1,
+      1
+     ]
+    ]
+   },
+   {
+    "id": "UniqueLocalIncreasedPhysicalDamagePercent37",
+    "text": "(120—140)% increased Physical Damage",
+    "stats": [
+     [
+      "local_physical_damage_+%",
+      120,
+      140
+     ]
+    ]
+   },
+   {
+    "id": "UniqueLocalCriticalStrikeChance4",
+    "text": "+(3—6)% to Critical Hit Chance",
+    "stats": [
+     [
+      "local_critical_strike_chance",
+      300,
+      600
+     ]
+    ]
+   },
+   {
+    "id": "UniqueLifeRegenerationPerCorruptedBloodRemovedRecently1",
+    "text": "Regenerate 0.33 Life per second per 10 Corrupted Blood removed by your Hits Recently",
+    "stats": [
+     [
+      "life_regeneration_per_minute_per_10_corrupted_blood_removed_by_hits_recently",
+      20,
+      20
+     ]
+    ]
+   },
+   {
+    "id": "UniquePresenceRadius3",
+    "text": "(30—60)% increased Presence Area of Effect",
+    "stats": [
+     [
+      "presence_area_+%",
+      30,
+      60
+     ]
+    ]
+   },
+   {
+    "id": "UniqueLocalChanceToBleed3",
+    "text": "50% chance to inflict Bleeding on Hit",
+    "stats": [
+     [
+      "local_chance_to_bleed_on_hit_%",
+      50,
+      50
+     ]
+    ]
+   },
+   {
+    "id": "UniqueDaggerProjectilesChainFromBleedingEnemies1",
+    "text": "Projectiles from Dagger Skills can Chain from any number of Bleeding targets",
+    "stats": [
+     [
+      "dagger_skill_projectiles_always_chain_from_bleeding_enemies",
+      1,
+      1
+     ]
+    ]
+   }
+  ],
+  "unmatched": []
+ },
+ {
+  "name": "Vow of Naoma",
+  "name_es": "Promesa de Naoma",
+  "name_pt": "Voto de Naoma",
+  "name_fr": "Vœu de Naoma",
+  "name_de": "Naomas Gelübde",
+  "name_ru": "Клятва Наомы",
+  "name_ja": "ナオマの誓い",
+  "name_ko": "나오마의 맹세",
+  "name_th": "Vow of Naoma",
+  "name_zh": "納歐瑪之誓",
+  "name_tr": "Naoma'nın Yemini",
+  "base": "Wayfarer Jacket",
+  "mods": [
+   {
+    "id": "UniqueGrantsSkillDancingMirages1",
+    "text": "",
+    "stats": [
+     [
+      "dummy_stat_display_nothing",
+      1,
+      1
+     ]
+    ]
+   },
+   {
+    "id": "UniqueLocalIncreasedEvasionAndEnergyShield3",
+    "text": "(150—200)% increased Evasion and Energy Shield",
+    "stats": [
+     [
+      "local_evasion_and_energy_shield_+%",
+      150,
+      200
+     ]
+    ]
+   },
+   {
+    "id": "RingImplicitLightningResistance1",
+    "text": "+(20—30)% to Lightning Resistance",
+    "stats": [
+     [
+      "base_lightning_damage_resistance_%",
+      20,
+      30
+     ]
+    ]
+   },
+   {
+    "id": "UniqueReducedDamageIfNotHitRecently1",
+    "text": "20% less Damage taken if you have not been Hit Recently",
+    "stats": [
+     [
+      "damage_taken_+%_if_not_hit_recently_final",
+      -20,
+      -20
+     ]
+    ]
+   },
+   {
+    "id": "UniqueIncreasedEvasionIfHitRecently1",
+    "text": "100% increased Evasion Rating if you have been Hit Recently",
+    "stats": [
+     [
+      "evasion_+%_if_hit_recently",
+      100,
+      100
+     ]
+    ]
+   }
+  ],
+  "unmatched": []
+ },
+ {
+  "name": "Windripper",
+  "name_es": "Cortavientos",
+  "name_pt": "Estripavento",
+  "name_fr": "Tranchevent",
+  "name_de": "Windschlitzer",
+  "name_ru": "Рассекатель ветра",
+  "name_ja": "ウィンドリッパー",
+  "name_ko": "윈드리퍼",
+  "name_th": "Windripper",
+  "name_zh": "裂風",
+  "name_tr": "Rüzgârbiçen",
+  "base": "Greatbow",
+  "mods": [
+   {
+    "id": "BowImplicitRepeatChance1",
+    "text": "Repeatable Attacks have (20—25)% chance to Repeat an additional time",
+    "stats": [
+     [
+      "repeatable_attacks_repeat_chance_%",
+      20,
+      25
+     ]
+    ]
+   },
+   {
+    "id": "UniquePerfectSquallSkill1",
+    "text": "",
+    "stats": [
+     [
+      "dummy_stat_display_nothing",
+      1,
+      1
+     ]
+    ]
+   },
+   {
+    "id": "UniqueLocalIncreasedPhysicalDamagePercent4",
+    "text": "(80—120)% increased Physical Damage",
+    "stats": [
+     [
+      "local_physical_damage_+%",
+      80,
+      120
+     ]
+    ]
+   },
+   {
+    "id": "UniqueDamageGainedAsLightning2",
+    "text": "Gain (20—30)% of Damage as Extra Lightning Damage",
+    "stats": [
+     [
+      "non_skill_base_all_damage_%_to_gain_as_lightning",
+      20,
+      30
+     ]
+    ]
+   },
+   {
+    "id": "UniqueDamageGainedAsCold3",
+    "text": "Gain (20—30)% of Damage as Extra Cold Damage",
+    "stats": [
+     [
+      "non_skill_base_all_damage_%_to_gain_as_cold",
+      20,
+      30
+     ]
+    ]
+   },
+   {
+    "id": "UniqueLocalIncreasedAttackSpeed34",
+    "text": "(12—18)% increased Attack Speed",
+    "stats": [
+     [
+      "local_attack_speed_+%",
+      12,
+      18
+     ]
+    ]
+   },
+   {
+    "id": "UniqueLocalHitsInfinitePenLightningRes1",
+    "text": "Hits with this weapon Penetrate infinite Lightning Resistance of Shocked monsters",
+    "stats": [
+     [
+      "local_hits_with_this_weapon_penetrate_infinite_lightning_resistance_on_shocked_monsters",
+      1,
+      1
+     ]
+    ]
+   },
+   {
+    "id": "UniqueLocalHitsInfinitePenColdRes1",
+    "text": "Hits with this weapon Penetrate infinite Cold Resistance of Chilled monsters",
+    "stats": [
+     [
+      "local_hits_with_weapon_penetrate_infinite_cold_resistance_on_chilled_monsters",
+      1,
+      1
+     ]
+    ]
+   },
+   {
+    "id": "UniqueAilmentMagnitude1",
+    "text": "(30—50)% increased Magnitude of Non-Damaging Ailments you inflict",
+    "stats": [
+     [
+      "non_damaging_ailment_effect_+%",
+      30,
+      50
      ]
     ]
    }
