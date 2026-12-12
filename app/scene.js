@@ -44,6 +44,8 @@ const WARD_REGEN = 5;                     // note: keywords.json Ward: Runic War
 const EXPO = { time: 4, res: 30 };        // note: keywords.json Exposure: -30% elemental resistances for 4 s by default
 const DMG_AIL = ['bleed', 'ignite', 'poison'];   // keywords.json DamagingAilments
 const CHILL_MIN = 30;                     // note: keywords.json Chill: a chill under 30% is ignored
+const GRASP = { dark: 3 };   // ActiveSkills engulfed_in_darkness: its Remnant grants 3 Darkness
+const FESTER = { blow: 20, r: 1.5, more: 2, max: 20, time: 4 };   // KeywordPopups Impale and FesteringWounds: the Poison's eruption 20% of the stored damage within 1.5 m; 2% more Poison effect per wound, up to 20, 4 s each
 const SPIMP = { blow: 60, r: 1.5 };   // keywords.json SpectralImpale: its explosion 60% of the stored damage, within 1.5 m
 const ORDNANCE = { max: 3 };   // keywords.json Ordnance: "Maximum of 3 Ordnance"
 const VAMPIRIC = { more: 30, leech: 30 };   // note: keywords.json Vampiric Boost: 30% more physical damage, 30% of physical damage leeched as life
@@ -392,7 +394,7 @@ export function initScene(el, api) {
     hudT = 0; keepDungeon(); return d;
   }
   // what an enemy carries from the fight: states, ailment bars, curse and mark, damage over time
-  const clean = d => { d.decay = 0; d.impales = []; d.spImp = []; d.engulf = 0; d.burnX = null; d.slows = []; d.gm = d.riven = d.erod = d.spears = d.rfc = d.spectral = null; d.blood = 0; d.dazed = d.smelt = d.attr = d.vile = d.wasting = d.inc = d.halt = d.crushed = d.intim = 0; d.agony = d.destab = null; d.weak = []; d.shards = null; d.pustule = null; d.st = {}; d.burn = {}; d.dots = []; d.curse = d.mark = d.hexes = d.focusMax = d.mag2 = d.burn2 = d.gaps = null; d.frz = d.brk = 0; d.flam = []; d.oil = 0; d.oilSlow = null; d.bar = {}; d.lock = {}; d.imm = {}; d.mag = {}; d.cut = 0; };
+  const clean = d => { d.decay = 0; d.impales = []; d.spImp = []; d.engulf = 0; d.gdX = null; d.fester = []; d.burnX = null; d.slows = []; d.gm = d.riven = d.erod = d.spears = d.rfc = d.spectral = null; d.blood = 0; d.dazed = d.smelt = d.attr = d.vile = d.wasting = d.inc = d.halt = d.crushed = d.intim = 0; d.agony = d.destab = null; d.weak = []; d.shards = null; d.pustule = null; d.st = {}; d.burn = {}; d.dots = []; d.curse = d.mark = d.hexes = d.focusMax = d.mag2 = d.burn2 = d.gaps = null; d.frz = d.brk = 0; d.flam = []; d.oil = 0; d.oilSlow = null; d.bar = {}; d.lock = {}; d.imm = {}; d.mag = {}; d.cut = 0; };
   const restore = d => {
     const f = d.fig; d.pos.set(d.home.x, 0, d.home.z); d.aggro = false; d.dead = false; d.life = d.max; d.es = d.maxEs; d.fall = d.corpse = d.back = d.lances = d.ignSec = 0; d.by = null; d.sig = ''; d.wind = null; d.wait = rnd(.6, 1.2);
     clean(d);
@@ -798,7 +800,8 @@ export function initScene(el, api) {
       // (Freezing Trap: its additional ones, and its Ice Fragments from the enemy as it does)
       if (D.attack && (d.impales.length || d.spImp?.length) && !IP?.keep && !(crit && IP?.critKeep)) {
         for (let k = 0, n = 1 + (D.stats?.extract_up_to_X_additional_impale_stacks_on_hit || 0); k < n && (d.impales.length || d.spImp?.length); k++) { const a = Math.max(-1, ...d.impales), b = Math.max(-1, ...(d.spImp || []));
-          if (b > a) { d.spImp.splice(d.spImp.indexOf(b), 1); raw.chaos = (raw.chaos || 0) + b; spBlow(d, b, S); } else raw.physical = (raw.physical || 0) + d.impales.splice(d.impales.indexOf(a), 1)[0];   // a Spectral one: its stored damage as chaos, and its explosion
+          if (b > a) { d.spImp.splice(d.spImp.indexOf(b), 1); raw.chaos = (raw.chaos || 0) + b; spBlow(d, b, S); } else raw.physical = (raw.physical || 0) + d.impales.splice(d.impales.indexOf(a), 1)[0];
+          if (has(d, 'poison') || d.dots.some(v => /^Necrotic Poison/.test(v.name))) poisonErupt(d, Math.max(a, b), S);   // its Poison erupts (poisonErupt)   // a Spectral one: its stored damage as chaos, and its explosion
           if (JE) { me.shards.push(time + (JE.skill_buff_grants_jagged_edge_base_buff_duration_ms || 0) / 1000); me.shards.splice(0, me.shards.length - JE['skill_buff_grants_maximum_jagged_edges_+']); } }
         const IF = D.parts?.IceFragmentsFreezingTrapPlayer && partOf(S, 'IceFragmentsFreezingTrapPlayer'), q = { x: d.pos.x, z: d.pos.z };
         if (IF) later(0, () => iceFrags({ ...IF, mult: S.mult, dmg: { ...IF.dmg, stats: { ...IF.dmg.stats, ballistic_ice_chunk_cone_angle: IF.dmg.stats.skill_fragment_firing_cone_angle } } }, q, Math.atan2(q.x - pp.x, q.z - pp.z)));
@@ -834,11 +837,10 @@ export function initScene(el, api) {
         d.dots.push({ s: DUR.poison, name: 'Necrotic Poison', label: termOf('NecroticPoison'), S, el: 'chaos', dps: v.dps }); fx.glow(chest(d), .6, 'poison', .4, 2); }
       // Viper Strike's Empowered melee attacks (ambush) and its stab on a far target: its Virulent Burst on the first enemy hit
       if (S.viper) { const X = S.viper, c = { x: d.pos.x, z: d.pos.z }; S.viper = null; later(0, () => boom(c, X.A, { ...X, mult: S.mult }, { soft: true })); }
-      // Blade of Night: its Grasp of Darkness on the enemies it hits, an explosion round each (its part) that leaves the
-      // enemies it hits Engulfed in Darkness for its duration (Blinded while Engulfed: KeywordPopups). note: its Remnants
-      // (base_remnant_duration_ms) are not described in the data: not here
-      const GD = !S.src && !S.gd && D.parts?.EngulfedInDarknessPlayer && partOf(S, 'EngulfedInDarknessPlayer');
-      if (GD) { const c = { x: d.pos.x, z: d.pos.z }; later(0, () => { fx.glow(V(c.x, 1, c.z), GD.A, SHD.glow, .35, 2); for (const e of inside(c, GD.A)) { hit(e, { ...GD, mult: S.mult, gd: true }); e.engulf = time + durOf(GD); e.st.blind = Math.max(e.st.blind || 0, durOf(GD)); } }); }
+      // Blade of Night: its Grasp of Darkness on the enemies it hits (ActiveSkills engulfed_in_darkness): Engulfed in
+      // Darkness for its duration, Blinded while Engulfed (KeywordPopups EngulfedInDarkness); it explodes later (gdBlow)
+      const GD = !S.src && D.parts?.EngulfedInDarknessPlayer && partOf(S, 'EngulfedInDarknessPlayer');
+      if (GD) { d.engulf = time + durOf(GD); d.gdX = { ...GD, mult: S.mult }; d.st.blind = Math.max(d.st.blind || 0, durOf(GD)); fx.glow(chest(d), .6, SHD.glow, .35, 2); }
       // Soulrend: its Damage over Time debuff (its part) on the enemy (soulDot: more while it removes Decay)
       const SR = !S.src && D.parts?.SoulrendDotPlayer && partOf(S, 'SoulrendDotPlayer'); if (SR) { const v = dot(d, { ...SR, mult: S.mult }); if (v) v.soul = SR.dmg.stats; }
       // Bloodied Blade, Engage: a hit on a Parried enemy Consumes the debuff for its explosion there (Bloodied Blade's always
@@ -1296,6 +1298,7 @@ export function initScene(el, api) {
     const BV = a === 'freeze' && !S.src && S.dmg?.sum?.supported_skill_grants_shatter_fang_to_you_and_allies_in_presence_for_base_X_ms_on_freeze; if (BV) me.fang = { pct: Math.floor(me.rage / 2), until: time + BV / 1000 };   // Bhatair's Vengeance: 1% of damage as cold per 2 Rage you have then, for its time
     const PM = a === 'stun' && S.dmg?.sum?.['support_stunning_magic_grant_spell_damage_+%_final_buff_on_heavy_stunning']; if (PM) me.pmag = { inc: PM, until: time + S.dmg.sum.support_stunning_magic_buff_duration_ms / 1000 };   // Practical Magic
     const US = a === 'armour' && S.dmg?.sum?.['support_demolisher_physical_damage_taken_+%_on_fully_armour_breaking_up_to_20%']; if (US) d.smelt = Math.min(20, (d.smelt || 0) + US);   // Uruk's Smelting: increased physical damage taken, for good, up to 20%
+    if (['pin', 'stun', 'freeze', 'electrocute'].includes(a)) gdBlow(d);   // Immobilised while Engulfed in Darkness
     if (!S.src && sheet().immIntim && ['pin', 'stun', 'freeze', 'electrocute'].includes(a)) d.intim = Math.max(d.intim || 0, time + sheet().immIntim);   // the tree's: Intimidated when you Immobilise them
     if (a === 'stun' && !S.src && (me.form || me.demon) && sheet().shiftMore?.intim) d.intim = Math.max(d.intim || 0, time + sheet().shiftMore.intim);   // the tree's: Intimidated when you Heavy Stun it Shapeshifted
     if (a === 'ignite' && !S.src && sheet().igniteHurt) hurt(playerTakes(sheet(), 'fire', sheet().igniteHurt, true));   // Fireflower: fire damage taken when you ignite
@@ -2770,6 +2773,7 @@ export function initScene(el, api) {
   const onsl = () => time < me.wildUntil || time < me.onsUntil || !!sheet().onsAlways || me.cu.some(u => u?.c.ons);   // Onslaught (Savage Fury's frenzy, the tree's on kill)
   function kill(d, S, dot) {   // dot: damage over time did it, not a hit
     if (d.spectral) spectralBlow(d);
+    gdBlow(d);   // killed while Engulfed in Darkness
     // Shroud: a kill resets its cooldown when it has no use left and you are not in Stealth (its text)
     for (const g of api.build().gems) if (g.name === 'Shroud' && !me.stealth && (cdReady[g.name] || []).filter(at => at > time).length >= (SK.skills[g.name]?.constant?._stored_uses || 1)) cdReady[g.name] = [];
     // Rending Dash: an enemy it kills grants its Frenzy Charges by the enemy's rarity
@@ -4222,6 +4226,7 @@ export function initScene(el, api) {
     fx.emit(24, { p: q, r: .1, v: 1.4, up: .3, life: rnd(.3, .825), size: .03, c: KREM.light, c2: 'white', k: 2.6, drag: 2 });
   }
   const REMNANT = {
+    'Blade of Night': { c: 'chaos', get: (s, k, S) => { me.dkn = Math.min(sheet().darkMax || 0, (me.dkn || 0) + GRASP.dark * k); me.dknAt = time; say(`${S.label}: +${GRASP.dark * k} ${termOf('Darkness')}`, 'chaos'); } },   // Grasp of Darkness's (gdBlow)
     'Scrap Collector': { c: 'dust', get: (s, k, S) => { me.scrap = (me.scrap || 0) + 1; if (me.scrap < s.x_scrap_parts_become_1_ordnance) return; me.scrap = 0;   // Scrap Collector's Scrap (scrap): its number of them an Ordnance
       me.ord = Math.min(ORDNANCE.max + (s['skill_buff_grants_maximum_ordnance_+'] || 0), (me.ord || 0) + 1); say(`${S.label}: +1 ${termOf('Ordnance')}`, 'dust'); } },
     'Lingering Illusion': { c: 'arcane', orb: 0x214aff, pow: true, get: (s, k, S) => gainCharge('power', S.label) },   // its copy's Remnant (liLoop, liPick)
@@ -4933,6 +4938,20 @@ export function initScene(el, api) {
   function spBlow(d, n, S) {
     const c = { x: d.pos.x, z: d.pos.z }; fx.explode(c, SPIMP.r, 'chaos', { soft: true });
     later(0, () => { for (const e of inside(c, SPIMP.r)) damage(e, takes(e, 'chaos', n * SPIMP.blow / 100), S); });
+  }
+  // an enemy Engulfed in Darkness explodes when it is killed or Immobilised (ActiveSkills engulfed_in_darkness): Grasp of
+  // Darkness's attack hit over its area, leaving its Remnant, which grants its Darkness when collected (REMNANT).
+  // note: nothing in the live game Consumes it, so its additional Consumes from Rare and Unique enemies are not here
+  function gdBlow(d) {
+    if (!(d.engulf > time) || !d.gdX) return; const X = d.gdX, c = { x: d.pos.x, z: d.pos.z }; d.engulf = 0; d.gdX = null;
+    later(0, () => { fx.glow(V(c.x, 1, c.z), X.A, SHD.glow, .35, 2); boom(c, X.A, X, { soft: true }); remnant(X, c); });
+  }
+  // an Impale extracted from a Poisoned enemy (KeywordPopups Impale): its Poison erupts, its share of the stored damage as
+  // unscalable physical damage to it and the others within its radius, each of them gaining a Festering Wound (festK)
+  const festK = d => 1 + FESTER.more * (d.fester = (d.fester || []).filter(u => u > time)).length / 100;
+  function poisonErupt(d, n, S) {
+    const c = { x: d.pos.x, z: d.pos.z }; fx.explode(c, FESTER.r, 'poison', { soft: true });
+    later(0, () => { for (const e of inside(c, FESTER.r)) { damage(e, takes(e, 'physical', n * FESTER.blow / 100), S); festK(e); e.fester.push(time + FESTER.time); e.fester.splice(0, e.fester.length - FESTER.max); } });
   }
   // Pestilent Volley's Gas Cloud on a Poisoned enemy: the enemies in it get a Necrotic Poison of that enemy's strongest
   // Poison (only one from gas clouds at a time: keywords.json NecroticPoison); a Detonator explodes it (gasBoom).
@@ -17672,12 +17691,12 @@ export function initScene(el, api) {
       const mov = d.lastAt && dist(d.pos, d.lastAt) > .05; d.lastAt = { x: d.pos.x, z: d.pos.z };
       for (const a in AIL_DOT) if (st[a] > 0 && d.burn[a]) {
         if (a === 'ignite' && d.spectral) d.spectral.n += (d.burn[a].raw ?? d.burn[a].dps) * (d.burn[a].agg ? AGGRAVATED : 1) * .5;   // Spectral Fire: fed instead (before the enemy's resistance: the explosion's targets')
-        else add(a === 'bleed' && mov ? { ...d.burn[a], agg: true } : d.burn[a], a !== 'ignite'); }
-      if (d.burn2?.until > time) add(d.burn2.v, true); for (const p of d.burnX || []) if (p.until > time) add(p.v, true);   // a second poison (Overwhelming Toxicity)
+        else add(a === 'bleed' && mov ? { ...d.burn[a], agg: true } : a === 'poison' ? { ...d.burn[a], dps: d.burn[a].dps * festK(d) } : d.burn[a], a !== 'ignite'); }   // (Festering Wounds: festK)
+      if (d.burn2?.until > time) add({ ...d.burn2.v, dps: d.burn2.v.dps * festK(d) }, true); for (const p of d.burnX || []) if (p.until > time) add({ ...p.v, dps: p.v.dps * festK(d) }, true);   // a second poison (Overwhelming Toxicity)
       if (st.shock > 0 && st.ignite > 0 && d.stormfire && d.burn.ignite?.raw) add({ dps: defence(d, 'lightning', d.burn.ignite.raw * d.stormfire / 100, false), el: 'lightning' });   // Stormfire: its share of the ignite as lightning too
       if (st.poison > 0 && d.burn.poison) plagueStore(d.burn.poison.dps * shocked(d) * .5);
       const HM = d.mark?.hound; if (HM && st.bleed > 0 && d.burn.bleed) build(d, 'stun', d.burn.bleed.dps * .5 * HM.dmg.stats['hunters_mark_%_of_phys_damage_over_time_as_build_up'] / 100, HM, {});
-      d.dots.forEach(v => add(v.soul && d.decay > 0 ? { ...v, dps: v.dps * v.soul.base_chaos_damage_to_deal_per_minute_if_target_has_decay / v.soul.base_chaos_damage_to_deal_per_minute } : v));   // Soulrend's, removing Decay
+      d.dots.forEach(v => add(/^Necrotic Poison/.test(v.name) ? { ...v, dps: v.dps * festK(d) } : v.soul && d.decay > 0 ? { ...v, dps: v.dps * v.soul.base_chaos_damage_to_deal_per_minute_if_target_has_decay / v.soul.base_chaos_damage_to_deal_per_minute } : v));   // Soulrend's, removing Decay
       d.blood = (d.blood || 0) + ((st.bleed > 0 && d.burn.bleed?.dps || 0) + d.dots.reduce((t, v) => t + (v.el === 'physical' ? v.dps : 0), 0)) * shocked(d) * .5;   // Blood Loss
       if (n > 0) {
         const fl = d.flash; floatN(d, n * .5, el, { sim, low: true });
