@@ -65,6 +65,8 @@ Grinding Gear Games; support stat readings come from Path of Building Community 
 - [The planner](#the-planner)
 - [Import and export](#import-and-export)
 - [Optimizer](#optimizer)
+- [Build creator](#build-creator)
+- [AI chat](#ai-chat)
 - [Over the game: equipment comparison and price check](#over-the-game-equipment-comparison-and-price-check)
 - [Loot filter](#loot-filter)
 - [Simulator](#simulator)
@@ -164,6 +166,34 @@ energy shield, armour, evasion, resistances...
   - Or **Chosen modifiers:** the item must have every modifier you pick, each with at least the value you type. The
     Equipment tab has the same under an item.
   - The app keeps to the site's rate limits, so a search takes a few seconds.
+
+## Build creator
+Its own tab. It makes a whole new character around the skills you list:
+
+- **Skills:** one or more, typed in any of the eleven languages. Each skill that deals damage gets its own supports;
+  the passive tree and the gear raise the damage of all of them, weighted the same, and the character's toughness.
+- **Class and ascendancy:** pick one, only a class (it tries each of its ascendancies and keeps the best), or leave it
+  to the skills.
+- **The rest is calculated:** the weapon all the skills can be used with that deals them the most damage, the passive
+  tree and ascendancy points, gear, jewels, Spirit buffs and a movement skill. If a skill's mana does not last, the
+  build says so.
+- **Surprise me!** does the same around one random skill, with the class that suits it.
+- It takes a few minutes, longer with several skills (about ten for two). The result is a new build, saved and open:
+  the one you had is not changed.
+
+## AI chat
+Its own tab, to talk about the build open with an AI of your choice. With each message it gets the build as the
+planner describes it: class and ascendancy, passives, skills and supports, gear with its modifiers, and the planner's
+numbers.
+
+- **On this computer:** a model server of yours, Ollama or LM Studio. Nothing leaves the computer.
+- **With an API key:** Claude (Anthropic), ChatGPT (OpenAI) or Gemini (Google). The provider bills your key; the key is
+  kept on this computer only and sent to that provider only.
+- **With your subscription:** Claude Code (Claude Pro / Max) or Codex (ChatGPT Plus / Pro), the provider's own program,
+  which you install and sign in to in a terminal. The app only gives it your messages: Claude Code runs with all its
+  tools off, Codex in its read-only sandbox in an empty folder.
+- What the AI knows about the game comes from its own training and may be out of date; the build's numbers come from
+  the planner.
 
 ## Over the game: equipment comparison and price check
 Both are turned on in Settings and work with the game in windowed full screen (nothing draws over exclusive full

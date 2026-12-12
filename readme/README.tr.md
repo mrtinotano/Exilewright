@@ -65,6 +65,8 @@ Grinding Gear Games'e aittir; destek özelliklerinin yorumlanması Path of Build
 - [Planlayıcı](#planlayıcı)
 - [Yapılandırmaları içeri ve dışarı aktarma](#yapılandırmaları-içeri-ve-dışarı-aktarma)
 - [Optimize Edici](#optimize-edici)
+- [Yapılandırma oluşturucu](#yapılandırma-oluşturucu)
+- [Yapay zekâ sohbeti](#yapay-zekâ-sohbeti)
 - [Oyunun üzerinde: ekipman karşılaştırması ve fiyat kontrolü](#oyunun-üzerinde-ekipman-karşılaştırması-ve-fiyat-kontrolü)
 - [Eşya filtresi](#eşya-filtresi)
 - [Simülatör](#simülatör)
@@ -164,6 +166,34 @@ enerji kalkanı, zırh, kaçınma, dirençler...
   - Ya da **Seçilen değiştiriciler:** eşyada seçtiğin her değiştirici, en az yazdığın değerle bulunmalıdır. Ekipman
     sekmesinde her eşyanın altında aynısı vardır.
   - Uygulama sitenin istek sınırlarına uyar, bu yüzden bir arama birkaç saniye sürer.
+
+## Yapılandırma oluşturucu
+Kendi sekmesi var. Listelediğin yeteneklerin etrafında baştan yeni bir karakter kurar:
+
+- **Yetenekler:** bir ya da birkaç tane, on bir dilden herhangi biriyle yazılır. Hasar veren her yetenek kendi destek
+  taşlarını alır; pasif ağaç ve ekipman hepsinin hasarını eşit ağırlıkla ve karakterin dayanıklılığını artırır.
+- **Sınıf ve yükseliş:** birini seç, yalnızca bir sınıf seç (her yükselişini dener ve en iyisini tutar) ya da seçimi
+  yeteneklere bırak.
+- **Gerisi hesaplanır:** tüm yeteneklerin kullanılabildiği ve onlara en çok hasarı veren silah, pasif ağaç ve yükseliş
+  puanları, ekipman, mücevherler, Ruh güçlendirmeleri ve bir hareket yeteneği. Bir yeteneğin manası yetmiyorsa
+  yapılandırma bunu söyler.
+- **Beni şaşırt!** aynısını rastgele bir yetenek etrafında, ona uyan sınıfla yapar.
+- Birkaç dakika sürer, birden çok yetenekle daha uzun (iki yetenek için yaklaşık on dakika). Sonuç kaydedilmiş ve
+  açılmış yeni bir yapılandırmadır: elindeki değişmez.
+
+## Yapay zekâ sohbeti
+Açık yapılandırma hakkında seçtiğin bir yapay zekâyla konuşmak için kendi sekmesi var. Her mesajla yapılandırmayı
+planlayıcının tarif ettiği şekilde alır: sınıf ve yükseliş, pasifler, yetenekler ve destekler, değiştiricileriyle
+ekipman ve planlayıcının sayıları.
+
+- **Bu bilgisayarda:** kendi model sunucun, Ollama ya da LM Studio. Hiçbir şey bilgisayardan çıkmaz.
+- **API anahtarıyla:** Claude (Anthropic), ChatGPT (OpenAI) ya da Gemini (Google). Sağlayıcı ücreti anahtarına
+  yansıtır; anahtar yalnızca bu bilgisayarda saklanır ve yalnızca o sağlayıcıya gönderilir.
+- **Aboneliğinle:** Claude Code (Claude Pro / Max) ya da Codex (ChatGPT Plus / Pro), sağlayıcının kendi programı; onu
+  sen kurarsın ve bir terminalde oturumu sen açarsın. Uygulama ona yalnızca mesajlarını iletir: Claude Code tüm araçları
+  kapalı, Codex boş bir klasörde salt okunur korumalı alanında çalışır.
+- Yapay zekânın oyun hakkında bildikleri kendi eğitiminden gelir ve eskimiş olabilir; yapılandırmanın sayıları
+  planlayıcıdan gelir.
 
 ## Oyunun üzerinde: ekipman karşılaştırması ve fiyat kontrolü
 İkisi de Ayarlar'dan açılır ve oyun Tam Ekran Pencereli modundayken çalışır (özel tam ekranın üzerine hiçbir şey

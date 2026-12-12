@@ -64,5 +64,9 @@
  "alt.compare": "Karşılaştırma penceresi: bir başlık, karakterin taktığı başlığa karşı",
  "alt.opt": "Pasif ağacını dolduran optimize edici",
  "alt.sim2": "Simülatörde canavarlara isabet eden yetenekler",
- "alt.filter": "Bir eşya filtresi kuralı oluşturma"
+ "alt.filter": "Bir eşya filtresi kuralı oluşturma",
+ "maker.title": "Bir yapılandırma oluşturucu",
+ "maker.text": "Oynamak istediğin yetenekleri yaz ve bir sınıf seç: silahtan ve pasif ağaçtan ekipmana, desteklere ve bir hareket yeteneğine kadar tüm karakteri onların etrafında kurar. Ya da Beni şaşırt! düğmesine bas.",
+ "chat.title": "Yapılandırmanı bir yapay zekâya sor",
+ "chat.text": "Yapılandırman hakkında seçtiğin bir yapay zekâyla konuş: bilgisayarındaki bir model, kendi anahtarınla bir sağlayıcının API'si ya da Claude veya ChatGPT aboneliğin. Yapılandırmayı planlayıcının gördüğü gibi alır."
 }

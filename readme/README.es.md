@@ -65,6 +65,8 @@ Grinding Gear Games; la lectura de los atributos de los soportes procede de Path
 - [El planificador](#el-planificador)
 - [Importar y exportar](#importar-y-exportar)
 - [Optimizador](#optimizador)
+- [Creador de builds](#creador-de-builds)
+- [Chat de IA](#chat-de-ia)
 - [Sobre el juego: comparador de equipo y comprobación de precios](#sobre-el-juego-comparador-de-equipo-y-comprobación-de-precios)
 - [Filtro de objetos](#filtro-de-objetos)
 - [Simulador](#simulador)
@@ -164,6 +166,34 @@ escudo de energía, armadura, evasión, resistencias...
   - O **Modificadores elegidos:** el objeto debe tener todos los modificadores que elijas, cada uno con al menos el valor que escribas. La
     pestaña Equipo tiene lo mismo bajo cada objeto.
   - La aplicación respeta los límites de peticiones de la web, así que una búsqueda tarda unos segundos.
+
+## Creador de builds
+Tiene su propia pestaña. Crea un personaje entero nuevo en torno a las habilidades que pongas:
+
+- **Habilidades:** una o varias, escritas en cualquiera de los once idiomas. Cada habilidad que hace daño lleva sus
+  propios soportes; el árbol de pasivas y el equipo suben el daño de todas, con el mismo peso, y el aguante del personaje.
+- **Clase y ascendencia:** elige una, solo una clase (prueba cada una de sus ascendencias y se queda con la mejor) o deja
+  que la escojan las habilidades.
+- **El resto se calcula:** el arma con la que se pueden usar todas las habilidades y que más daño les da, el árbol de
+  pasivas y los puntos de ascendencia, el equipo, las joyas, los beneficios de espíritu y una habilidad de movimiento.
+  Si el maná de una habilidad no aguanta, la build lo dice.
+- **¡Sorpréndeme!** hace lo mismo en torno a una habilidad al azar, con la clase que mejor le va.
+- Tarda unos minutos, más con varias habilidades (unos diez para dos). El resultado es una build nueva, guardada y
+  abierta: la que tenías no cambia.
+
+## Chat de IA
+Tiene su propia pestaña, para hablar de la build abierta con la IA que elijas. Con cada mensaje recibe la build tal
+como la describe el planificador: clase y ascendencia, pasivas, habilidades y soportes, el equipo con sus modificadores
+y los números del planificador.
+
+- **En este ordenador:** un servidor de modelos tuyo, Ollama o LM Studio. Nada sale del ordenador.
+- **Con una clave de API:** Claude (Anthropic), ChatGPT (OpenAI) o Gemini (Google). El proveedor cobra a tu clave; la
+  clave se guarda solo en este ordenador y solo se envía a ese proveedor.
+- **Con tu suscripción:** Claude Code (Claude Pro / Max) o Codex (ChatGPT Plus / Pro), el programa propio del proveedor,
+  que instalas tú y en el que inicias sesión en una terminal. La app solo le pasa tus mensajes: Claude Code funciona con
+  todas sus herramientas desactivadas y Codex en su entorno aislado de solo lectura, en una carpeta vacía.
+- Lo que la IA sabe del juego viene de su propio entrenamiento y puede estar desfasado; los números de la build vienen
+  del planificador.
 
 ## Sobre el juego: comparador de equipo y comprobación de precios
 Ambos se activan en Ajustes y funcionan con el juego en pantalla completa en ventana (nada se dibuja sobre la pantalla completa

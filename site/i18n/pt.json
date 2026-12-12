@@ -64,5 +64,9 @@
  "alt.compare": "A janela de comparação: um elmo contra o que o personagem usa",
  "alt.opt": "O otimizador preenchendo a árvore passiva",
  "alt.sim2": "Habilidades atingindo monstros no simulador",
- "alt.filter": "Criando uma regra de filtro de itens"
+ "alt.filter": "Criando uma regra de filtro de itens",
+ "maker.title": "Um criador de builds",
+ "maker.text": "Liste as habilidades que você quer jogar e escolha uma classe: ele cria o personagem inteiro em torno delas, da arma e da árvore de passivas ao equipamento, aos suportes e a uma habilidade de movimento. Ou aperte Surpreenda-me!",
+ "chat.title": "Pergunte a uma IA sobre sua build",
+ "chat.text": "Converse sobre sua build com a IA que você escolher: uma no seu computador, a API de um provedor com a sua própria chave ou a sua assinatura do Claude ou do ChatGPT. Ela recebe a build como o planejador a vê."
 }

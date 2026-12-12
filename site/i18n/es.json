@@ -64,5 +64,9 @@
  "alt.compare": "La ventana de comparación: un casco frente al que lleva el personaje",
  "alt.opt": "El optimizador rellenando el árbol de pasivas",
  "alt.sim2": "Habilidades golpeando a monstruos en el simulador",
- "alt.filter": "Creando una regla de filtro de objetos"
+ "alt.filter": "Creando una regla de filtro de objetos",
+ "maker.title": "Un creador de builds",
+ "maker.text": "Pon las habilidades que quieres jugar y elige una clase: crea el personaje entero en torno a ellas, desde el arma y el árbol de pasivas hasta el equipo, los soportes y una habilidad de movimiento. O pulsa ¡Sorpréndeme!",
+ "chat.title": "Pregúntale a una IA por tu build",
+ "chat.text": "Habla de tu build con la IA que elijas: una en tu ordenador, la API de un proveedor con tu propia clave o tu suscripción de Claude o ChatGPT. Recibe la build tal como la ve el planificador."
 }

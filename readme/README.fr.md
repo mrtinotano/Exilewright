@@ -64,6 +64,8 @@ Projet de fan, sans lien avec Grinding Gear Games et non approuvé par celle-ci.
 - [Le planificateur](#le-planificateur)
 - [Importation et exportation](#importation-et-exportation)
 - [Optimiseur](#optimiseur)
+- [Créateur de builds](#créateur-de-builds)
+- [Chat IA](#chat-ia)
 - [Par-dessus le jeu : comparateur d'équipement et vérification des prix](#par-dessus-le-jeu--comparateur-déquipement-et-vérification-des-prix)
 - [Filtre d'objets](#filtre-dobjets)
 - [Simulateur](#simulateur)
@@ -163,6 +165,36 @@ bouclier d'énergie, armure, évasion, résistances...
   - Ou **Modificateurs choisis :** l'objet doit avoir chacun des modificateurs que vous choisissez, avec au moins la valeur que vous saisissez. L'onglet
     Équipement propose la même chose sous un objet.
   - L'application respecte les limites de débit du site, une recherche prend donc quelques secondes.
+
+## Créateur de builds
+Un onglet à part. Il crée un personnage entièrement nouveau autour des aptitudes que vous listez :
+
+- **Aptitudes :** une ou plusieurs, écrites dans n'importe laquelle des onze langues. Chaque aptitude qui inflige des
+  dégâts reçoit ses propres soutiens ; l'arbre passif et l'équipement augmentent les dégâts de toutes, avec le même
+  poids, et la résistance du personnage.
+- **Classe et ascension :** choisissez-en une, seulement une classe (il essaie chacune de ses ascensions et garde la
+  meilleure), ou laissez les aptitudes décider.
+- **Le reste est calculé :** l'arme avec laquelle toutes les aptitudes peuvent être utilisées et qui leur inflige le plus
+  de dégâts, l'arbre passif et les points d'ascension, l'équipement, les joyaux, les bonus d'Esprit et une aptitude de
+  déplacement. Si le mana d'une aptitude ne tient pas, le build le dit.
+- **Surprenez-moi !** fait de même autour d'une aptitude au hasard, avec la classe qui lui convient.
+- Cela prend quelques minutes, davantage avec plusieurs aptitudes (une dizaine pour deux). Le résultat est un nouveau
+  build, enregistré et ouvert : celui que vous aviez ne change pas.
+
+## Chat IA
+Un onglet à part, pour parler du build ouvert avec l'IA de votre choix. À chaque message, elle reçoit le build tel que
+le planificateur le décrit : classe et ascension, passifs, aptitudes et soutiens, l'équipement avec ses modificateurs et
+les chiffres du planificateur.
+
+- **Sur cet ordinateur :** un serveur de modèles à vous, Ollama ou LM Studio. Rien ne quitte l'ordinateur.
+- **Avec une clé d'API :** Claude (Anthropic), ChatGPT (OpenAI) ou Gemini (Google). Le fournisseur facture votre clé ;
+  la clé est gardée sur cet ordinateur seulement et envoyée à ce fournisseur seulement.
+- **Avec votre abonnement :** Claude Code (Claude Pro / Max) ou Codex (ChatGPT Plus / Pro), le programme du fournisseur
+  lui-même, que vous installez et auquel vous vous connectez dans un terminal. L'app lui transmet seulement vos
+  messages : Claude Code fonctionne avec tous ses outils désactivés, Codex dans son bac à sable en lecture seule, dans
+  un dossier vide.
+- Ce que l'IA sait du jeu vient de son propre entraînement et peut être dépassé ; les chiffres du build viennent du
+  planificateur.
 
 ## Par-dessus le jeu : comparateur d'équipement et vérification des prix
 Les deux s'activent dans les Paramètres et fonctionnent avec le jeu en plein écran fenêtré (rien ne s'affiche par-dessus le plein écran
