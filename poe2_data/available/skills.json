@@ -91196,6 +91196,11 @@
    "part": {
     "apply_ruptured_bleeding_as_%_of_physical_damage_dealt": 400
    },
+   "final": {
+    "apply_ruptured_bleeding_as_%_of_physical_damage_dealt": 400,
+    "supplementary_stat_container_attack_speed_+%_final": -25,
+    "melee_range_+": 48
+   },
    "parts": {
     "HaemorrhageExplodePlayer": {
      "constant": {
@@ -92215,6 +92220,9 @@
     "One Hand Swords",
     "Two Hand Swords"
    ],
+   "final": {
+    "supplementary_stat_container_attack_speed_+%_final": -15
+   },
    "parts": {
     "PerforateFinalStrikeDrillPlayer": {
      "constant": {

@@ -619,6 +619,9 @@ for g in sorted(reversed(gems), key=lambda g: g['source'] == 'gem_cutting'):
     for i in more_sets:
         r = not radius and ss_tab[i]['Id'] not in parts and 'is_area_damage' in {sid(a) for a in ss_tab[i]['ImplicitStats']} and dict(zip(map(sid, ss_tab[i]['ConstantStats']), ss_tab[i]['ConstantStatsValues'])).get('active_skill_base_area_of_effect_radius')
         if r: const['active_skill_base_area_of_effect_radius'] = r; radius = rad('active_skill_base_area_of_effect_radius')
+    # a Final Strike without damage of its own: its own rules over the skill's (Haemorrhage's reach, speed and Rupture)
+    final = next((dict(zip(map(sid, ss_tab[i]['ConstantStats']), ss_tab[i]['ConstantStatsValues'])) for i in more_sets
+                  if ss_tab[i]['Id'] not in parts and 'is_final_strike' in {sid(a) for a in ss_tab[i]['ImplicitStats']}), None)
     # Poisonburst Arrow's burst (a part without damage of its own: it poisons the enemies in its area as the arrow's hit
     # would): its radius per gem level and its poison's duration (poison_duration_is_skill_duration)
     for i in more_sets:
@@ -673,7 +676,7 @@ for g in sorted(reversed(gems), key=lambda g: g['source'] == 'gem_cutting'):
         'weapons': next((weapon_req[a['WeaponRequirements']] for a in acts if a['WeaponRequirements'] is not None), None),
         # what a meta gem does to the skill it uses: its own support part (GemEffects.AdditionalGrantedEffects named
         # Support...: Mortar Cannon's -50% more attack speed for the grenades it fires)
-        **({'flags': flags} if flags else {}), **({'part': part} if part else {}), **({'part_levels': part_levels} if part_levels else {}), **({'parts': parts} if parts else {}), **({'hit': hit} if hit else {}), **({'tab': t} if (t := tab(e['StatSet'])).get('label') and hit else {}),
+        **({'flags': flags} if flags else {}), **({'part': part} if part else {}), **({'final': final} if final else {}), **({'part_levels': part_levels} if part_levels else {}), **({'parts': parts} if parts else {}), **({'hit': hit} if hit else {}), **({'tab': t} if (t := tab(e['StatSet'])).get('label') and hit else {}),
         # the skill a support sets off (Fiery Death's explosion: TriggeredFieryDeathPlayer), its own constant stats
         **({'triggers': t} if g['kind'] == 'support' and (t := {ge_tab[x]['Id']: {sid(a): v for a, v in zip(ss_tab[ge_tab[x]['StatSet']]['ConstantStats'], ss_tab[ge_tab[x]['StatSet']]['ConstantStatsValues'])}
                                                                   for x in fx['AdditionalGrantedEffects'] if ge_tab[x]['Id'].startswith('Triggered')}) else {}),

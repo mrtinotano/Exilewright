@@ -353,7 +353,7 @@ export function initScene(el, api) {
   const ceTop = b => { const st = b?.dmg?.stats; return st?.crushing_earth_max_stages && st.crushing_earth_max_stages + Math.max(0, (sh(b).projectiles || 1) - 1) * st.crushing_earth_max_stages_per_additional_projectile; };
   const stageR = S => S.stage == null || ceTop(S) ? S.A : S.dmg?.stats?.flameblast_maximum_stages ? S.A + blast(S) * S.dmg.stats['vaal_flameblast_radius_+_per_stage'] / 10
     : S.R ? S.A * (.4 + .8 * S.stage) : S.A * (1 + 2 * S.stage);
-  const meleeR = S => (sh(S).reach ?? SIM.meleeRange) + (time - (me.projHit ?? -99) <= 8 ? sheet().meleeProj || 0 : 0);   // the weapon's reach (calc.js shape), else the scene's; the tree's more after a projectile attack hit in the past 8 s
+  const meleeR = S => (sh(S).reach ?? SIM.meleeRange) + (S.reachAdd || 0) + (time - (me.projHit ?? -99) <= 8 ? sheet().meleeProj || 0 : 0);   // the weapon's reach (calc.js shape), else the scene's; the tree's more after a projectile attack hit in the past 8 s
   // to the dummy's edge; a strike with a dash range of its own (Killing Palm, Ice Strike...) dashes to an enemy farther than melee
   // a melee skill steps to a target just past its weapon's reach (its melee_conditional_step_distance)
   const stepR = S => (S.dmg?.stats?.melee_conditional_step_distance || 0) / 10;
@@ -886,7 +886,7 @@ export function initScene(el, api) {
       // Haemorrhage: a hit on a Bleeding enemy Ruptures its Bleeding (KeywordPopups Rupture) up to its share of the hit's
       // physical damage: that much of what the Bleeding has left is dealt within 0.1 s and taken off it; and its blood
       // erupts in an explosion of gore (its part)
-      const RU = !S.src && D.stats?.['apply_ruptured_bleeding_as_%_of_physical_damage_dealt'], BL = RU && d.st.bleed > 0 && d.burn.bleed;
+      const RU = !S.src && (S.rupture ?? D.stats?.['apply_ruptured_bleeding_as_%_of_physical_damage_dealt']), BL = RU && d.st.bleed > 0 && d.burn.bleed;
       if (BL) { const left = BL.dps * d.st.bleed, n = Math.min(left, (dealt.physical || 0) * RU / 100), c = { x: d.pos.x, z: d.pos.z }, X = partOf({ ...S, dmg: S.chain0 || D }, 'HaemorrhageExplodePlayer');
         if (n > 0) { d.st.bleed *= 1 - n / left; later(.1, () => damage(d, n, S)); }
         if (X) later(0, () => { bloodBurst(c, X.A); area(c, X.A, { ...X, mult: S.mult }); }); }
@@ -4885,6 +4885,26 @@ export function initScene(el, api) {
         if (Math.random() < dt * 60) fx.emit(1, { p: { x: c.x + Math.cos(a) * R * .9, y: 1, z: c.z + Math.sin(a) * R * .9 }, r: .05, v: 2, life: .25, size: .05, c: L.glow, c2: 'white', k: 2, drag: 2 });
       }, off: () => m.dispose() });
     }));
+  }
+  // Haemorrhage's look (its tutorial video): each slash a red crescent swept across it, back on its second; its Final
+  // Strike a broad red crescent flung out to its reach. Each enemy it hits (SwordDashHemorrhageHit: slashHit_Gush_01.ao)
+  // flashes (slashHit_02: black to red to 1 / 0.7 / 0.33, for 0.85-1 s) and gushes blood from 0.11 s, 16 streams and
+  // 18-24 drops for 0.25-0.35 s (bloodGush, its colour 0.36 / 0 / 0). note: the crescents' widths and times, the gush's
+  // sizes and speeds the scene's
+  const HMS = { edge: 0xff2418, glow: 0xff3a22, flash: 0xffb354, blood: 0x5b0000 };
+  function hmSlash(c, dx, dz, R, half, S) {
+    if (!S.final) return bbSlash(c, dx, dz, R, me.seq?.[S.name]?.n === 2 ? -half : half, useTime(S), HMS, 1);
+    const m = new THREE.MeshBasicMaterial({ color: HMS.edge, transparent: true, opacity: 0, depthWrite: false, blending: THREE.AdditiveBlending, side: THREE.DoubleSide }), g = new THREE.Group(), dur = .3, w = Math.min(R * .5, 2);
+    g.add(new THREE.Mesh(new THREE.RingGeometry(w * .7, w, 24, 1, -.7, 1.4).rotateX(-Math.PI / 2), m)); g.position.set(c.x, 1, c.z); g.rotation.y = -Math.atan2(dz, dx);
+    thing(g, dur, { tick: (dt, e) => {
+      const f = Math.min(1, e.s / dur), l = (R - w) * f; g.position.set(c.x + dx * l, 1, c.z + dz * l); m.opacity = .85 * Math.min(1, e.s / .03) * (1 - f * f);
+      if (Math.random() < dt * 60) fx.emit(1, { p: { x: g.position.x + dx * w + rnd(-.4, .4) * dz * w, y: 1, z: g.position.z + dz * w - rnd(-.4, .4) * dx * w }, r: .05, v: 1.5, life: .3, size: .06, c: HMS.glow, c2: HMS.blood, k: 2, drag: 2 });
+    }, off: () => m.dispose() });
+  }
+  function hmGush(d, a0) {
+    const c = chest(d), q = { x: c.x, y: c.y, z: c.z };
+    fx.glow(q, .9, HMS.flash, .2, 3); fx.glow(q, .6, HMS.edge, rnd(.85, 1) * .4, 2);
+    later(.11, () => fx.emit(18 + Math.floor(rnd(7)), { p: q, r: .1, dir: V(Math.cos(a0) * 3, 1, Math.sin(a0) * 3), v: 2.5, up: 1.5, life: rnd(.25, .35), size: .08, c: HMS.blood, smoke: true, a: .95, g: 9, drag: .5 }));
   }
   // Charged Slash's look (its tutorial video): a blue-violet crescent, swept across its slash or, from Ready Stance, a full
   // turn round you; electricity crackling over each enemy it hits; its Projectiles of electricity jagged bolts running out
@@ -11666,17 +11686,19 @@ export function initScene(el, api) {
       if (S.name === 'Resonating Shield') return rshDrum(S);
       const half = coneHalf(S), R = S.R || meleeR(S), c = S.from, a0 = Math.atan2(S.dz, S.dx), ch = S.P.channel;
       if (S.name === 'Engage') return engage(S, R, half);
+      if (S.name === 'Haemorrhage' && !S.stepped) return meleeStep(S, (dx, dz) => K.sweep({ ...S, stepped: true, from: { x: pp.x, z: pp.z }, dx, dz }));   // its step (meleeStep)
       if (S.dmg?.stats?.incinerate_maximum_fuel) incLook(S, R, half);
       else if (S.name === 'Wind Blast') wbGust(c, S.dx, S.dz, R);
       else if (S.name === 'Wing Blast') wgbGust(c, S.dx, S.dz, R, half);
       else if (S.name === 'Bloodied Blade') bbSlash(c, S.dx, S.dz, R, half, useTime(S));
       else if (S.name === 'Charged Slash') bbSlash(c, S.dx, S.dz, R, half, useTime(S), CSL, 1);
+      else if (S.name === 'Haemorrhage') hmSlash(c, S.dx, S.dz, R, half, S);
       else {
         if (!S.own) fx.sector(c, S.dx, S.dz, R, half, S.el, ch ? .22 : .35, { grow: !ch, a: ch ? .2 : .7 });   // own: the skill draws its own look
         if (!S.own) fx.emit(ch ? 7 : 24, { p: { x: c.x + S.dx * .8, y: 1, z: c.z + S.dz * .8 }, dir: V(S.dx * R * 2.2, .2, S.dz * R * 2.2), v: R * half * 1.1, life: .42, size: .32, c: S.el, c2: 'white', drag: .9 });
         if (ch) fx.emit(36, { p: { x: c.x + S.dx * .6, y: 1, z: c.z + S.dz * .6 }, r: .1, dir: V(S.dx * R * 1.7, .3, S.dz * R * 1.7), v: R * half * 1.3, life: .5, size: .2, grow: 4, k: 1.6, c: S.el, c2: S.el === 'fire' ? 'ember' : 'white', drag: .8 });   // a jet widening from the hand
       }
-      for (const d of inside(c, R)) if (inCone(c, a0, half, d.pos) && hit(d, S)) { if (S.name === 'Charged Slash') csCrackle(d); if (S.parries) d.parried = S.parries; if (S.name === 'Wind Blast' || S.name === 'Wing Blast') wbPush(c, d, S.dmg.stats); }
+      for (const d of inside(c, R)) if (inCone(c, a0, half, d.pos) && hit(d, S)) { if (S.name === 'Charged Slash') csCrackle(d); if (S.name === 'Haemorrhage') hmGush(d, a0); if (S.parries) d.parried = S.parries; if (S.name === 'Wind Blast' || S.name === 'Wing Blast') wbPush(c, d, S.dmg.stats); }
       if (S.name === 'Wing Blast' && !S.src) for (let i = 1; i <= 6; i++) later(i * WGB.time / 6, () => { pp.x -= S.dx * WGB.leap / 6; pp.z -= S.dz * WGB.leap / 6; });   // your leap back
       touch({ x: c.x + S.dx * R * .55, z: c.z + S.dz * R * .55 }, R * .5, S);
       // Incinerate's Fire Infusion: Ignited Ground in front of you as its channelling starts (its ground part)
@@ -13876,23 +13898,27 @@ export function initScene(el, api) {
     fx.emit(32 + Math.floor(rnd(33)), { p: { x: (a.x + b.x) / 2, y: .15, z: (a.z + b.z) / 2 }, r: 1.2, v: 1, up: .3, life: rnd(.6, 1.25), size: .5, grow: 1.8, c: ENG.dust, smoke: true, a: .25, drag: 1.5 });
     shake = Math.max(shake, .1);
   }
-  // Engage aimed at an enemy past its weapon's reach steps you to it first, up to its melee_conditional_step_distance
-  // (2 m), then stabs; its hit Knocks Back the enemies away from you (KNOCK), its more distance, less while dual wielding
-  // (its stats). note: its step takes 0.15 s here
-  const ENG_STEP = .15;
-  function engage(S, R, half) {
-    const st = S.dmg.stats, d0 = near(S.at, SIM.snap, e => dist(e.pos, pp) <= strikeR(S) && inSight(pp, e.pos)), l = d0 ? dist(d0.pos, pp) || 1 : 1, past = d0 ? Math.min(l - meleeR(S) - SIM.body, stepR(S)) : 0;
+  // a melee skill aimed at an enemy past its weapon's reach steps you to it first, up to its
+  // melee_conditional_step_distance (Engage, Haemorrhage), then does its thing towards it. note: the step takes 0.15 s here
+  const MELEE_STEP = .15;
+  function meleeStep(S, then) {
+    const d0 = near(S.at, SIM.snap, e => dist(e.pos, pp) <= strikeR(S) && inSight(pp, e.pos)), l = d0 ? dist(d0.pos, pp) || 1 : 1, past = d0 ? Math.min(l - meleeR(S) - SIM.body, stepR(S)) : 0;
     const dx = d0 ? (d0.pos.x - pp.x) / l : S.dx, dz = d0 ? (d0.pos.z - pp.z) / l : S.dz;
-    const stab = () => {
+    facing = Math.atan2(dx, dz);
+    if (past > 0) { move = { from: { x: pp.x, z: pp.z }, to: { x: pp.x + dx * past, z: pp.z + dz * past }, k: 0, dur: MELEE_STEP, h: 0, seen: new Set() }; later(MELEE_STEP, () => then(dx, dz)); }
+    else then(dx, dz);
+  }
+  // Engage steps (meleeStep), then stabs; its hit Knocks Back the enemies away from you (KNOCK), its more distance, less
+  // while dual wielding (its stats)
+  function engage(S, R, half) {
+    const st = S.dmg.stats;
+    meleeStep(S, (dx, dz) => {
       const c = { x: pp.x, z: pp.z }, a0 = Math.atan2(dz, dx), I = api.build().items, dual = weaponStats(I) && weaponStats({ weapon: I?.offhand }), hits = inside(c, R).filter(d => inCone(c, a0, half, d.pos));
       const L = KNOCK.base * (1 + (st['active_skill_knockback_distance_+%_final'] || 0) / 100) * (1 + (dual ? st['active_skill_knockback_distance_+%_final_while_dual_wielding'] || 0 : 0) / 100);
       engThrust(c, dx, dz, hits[0]?.pos || { x: c.x + dx * R, z: c.z + dz * R });
       for (const d of hits) if (hit(d, S) && !d.dead) knock(c, d, L);
       touch({ x: c.x + dx * R * .55, z: c.z + dz * R * .55 }, R * .5, S);
-    };
-    facing = Math.atan2(dx, dz);
-    if (past > 0) { move = { from: { x: pp.x, z: pp.z }, to: { x: pp.x + dx * past, z: pp.z + dz * past }, k: 0, dur: ENG_STEP, h: 0, seen: new Set() }; later(ENG_STEP, stab); }
-    else stab();
+    });
   }
   const DISG = { spike: 0x4a4542, glow: 0xff5733, spark: 0xff4d26, smoke: 0x5c5c5c, ring: 0xff9433 };
   function disCone(c, dx, dz) {
@@ -16850,6 +16876,9 @@ export function initScene(el, api) {
       // its step's part (the Final Strike's: Final in its id, else its first; Tempest Flurry's third: Third), with its less attack speed
       const ks = Object.keys(S.dmg.parts), pk = n === len ? ks.find(k => /Final/.test(k)) || ks.find(k => !/Explode/.test(k)) : len === 4 && n === 3 && ks.find(k => /Third/.test(k));
       S.final = n === len; const X = pk && partOf(S, pk); if (X) { Object.assign(S, { dmg: X.dmg, el: X.el, els: X.els, ail: X.ail, final: n === len }); nextCdX *= 1 + (X.dmg.stats['supplementary_stat_container_attack_speed_+%_final'] || 0) / 100; }
+      // a Final Strike without damage of its own: its own rules (skills.json final), its reach and Rupture over the skill's
+      const F = S.final && !X && SK.skills[S.name]?.final;
+      if (F) { if (F['melee_range_+'] != null) S.reachAdd = (F['melee_range_+'] - (S.dmg.stats?.['melee_range_+'] || 0)) / 10; S.rupture = F['apply_ruptured_bleeding_as_%_of_physical_damage_dealt']; nextCdX *= 1 + (F['supplementary_stat_container_attack_speed_+%_final'] || 0) / 100; }
       if (n === len) { say(t('{0}: Final Strike', S.label), S.el);
         if (time < me.finality) S.critX = (S.critX || 1) * (1 + FINALITY * (X.dmg.critW ?? 1) / 100); }   // Finality's increased Critical Hit Chance, with the skill's own increased
       else if (X) S.times = 3;
