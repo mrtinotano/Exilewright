@@ -10,7 +10,7 @@ import { OBJECTIVES, score } from './optimize.js';
 import { stored, put } from './settings.js';
 
 const KEY = 'poe2chat';
-// provider: [how it is reached, name]. local and key list their models; a plan's program uses its own unless one is typed
+// provider: [how it is reached, name]. Each lists its models (serve.py ai_models): the player picks one, typing nothing
 const WAYS = {
   ollama: ['local', 'Ollama'], lmstudio: ['local', 'LM Studio'],
   anthropic: ['key', 'Claude'], openai: ['key', 'ChatGPT (OpenAI)'], gemini: ['key', 'Gemini (Google)'],
@@ -46,20 +46,22 @@ export function initChat(el, ctx) {
   const S = { way: 'anthropic', model: {}, ...stored(KEY) };
   if (!WAYS[S.way]) S.way = 'anthropic';
   const keep = () => put(KEY, { way: S.way, model: S.model });
-  let state = null, models = {}, log = [], busy = false, note = '', draft = '';   // draft: the message being written
+  let state = null, models = {}, first = {}, log = [], busy = false, note = '', draft = '';   // draft: the message being written
   const ask = (path, body) => fetch(path, body && { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) })
     .then(async r => { const x = r.headers.get('Content-Type')?.includes('json') ? await r.json() : await r.text(); if (!r.ok) throw new Error(typeof x === 'string' ? x : r.status); return x; });
   async function load() {
     try { state = await ask('/ai'); } catch (e) { note = e.message; }
     const w = S.way, kind = WAYS[w][0];
-    if (kind !== 'plan' && !(w in models) && (kind === 'local' || state?.keys.includes(w))) {
+    if (!(w in models) && (kind === 'local' || kind === 'key' && state?.keys.includes(w) || kind === 'plan' && state?.plans[w])) {
       models[w] = null;   // being asked
-      try { models[w] = (await ask('/ai?models=' + w)).models; } catch (e) { models[w] = []; if (kind !== 'local') note = e.message; }   // a local server not running: said under the list
+      try { const r = await ask('/ai?models=' + w); models[w] = r.models; first[w] = r.default; }
+      catch (e) { models[w] = []; if (kind !== 'local') note = e.message; }   // a local server not running: said under the list
     }
     render();
   }
-  const modelOf = w => { const L = models[w] || [], m = S.model[w];
-    return WAYS[w][0] === 'plan' ? m || '' : L.includes(m) ? m : w === 'anthropic' && L.includes('claude-opus-5-5') ? 'claude-opus-5-5' : L[0] || ''; };
+  // the model picked, if the provider still has it; else the one it uses unless told, Claude Opus 5.5 by API, the first
+  const modelOf = w => { const ids = (models[w] || []).map(x => x[0]), m = S.model[w];
+    return [m, first[w], w === 'anthropic' && 'claude-opus-5-5'].find(x => x && ids.includes(x)) || ids[0] || ''; };
 
   function render() {
     const w = S.way, kind = WAYS[w][0], has = state?.keys.includes(w), L = models[w], m = modelOf(w);
@@ -70,8 +72,8 @@ export function initChat(el, ctx) {
     el.innerHTML = `<div class="opt"><section><h3>${t('AI chat')}</h3>
       <p class="note">${t('Talk about the build open with an AI. It gets the build as the planner describes it with each message: class, passives, skills, equipment and the planner\'s numbers. On this computer: a model server of yours (Ollama, LM Studio); nothing leaves the computer. With an API key: the provider bills your key; it is kept on this computer only and sent to that provider only. With your subscription: the provider\'s own program, which you install and sign in to yourself; the app only gives it your messages, and Claude Code runs with all its tools off.')}</p>
       <div class="optrow"><label>${t('Connection')} <select data-way>${Object.entries(GROUPS).map(([g, label]) => `<optgroup label="${esc(t(label))}">${Object.entries(WAYS).filter(([, x]) => x[0] === g).map(([k, x]) => `<option value="${k}"${k === w ? ' selected' : ''}>${esc(x[1])}</option>`).join('')}</optgroup>`).join('')}</select></label>
-        ${kind === 'plan' ? `<label>${t('Model')} <input data-model value="${esc(m)}" placeholder="${esc(t('its own default'))}" size="18"></label>`
-          : L?.length ? `<label>${t('Model')} <select data-model>${L.map(x => `<option${x === m ? ' selected' : ''}>${esc(x)}</option>`).join('')}</select></label>` : L === null ? `<span class="note">${t('Loading…')}</span>` : ''}</div>
+        ${L?.length ? `<label>${t('Model')} <select data-model>${L.map(([id, name]) => `<option value="${esc(id)}"${id === m ? ' selected' : ''}>${esc(name)}</option>`).join('')}</select></label>`
+          : L === null ? `<span class="note">${t('Loading…')}</span>` : kind === 'plan' && state?.plans[w] ? `<label>${t('Model')} <select data-model><option value="">${t('its own default')}</option></select></label>` : ''}</div>
       ${kind === 'key' ? `<div class="optrow"><input type="password" data-key placeholder="${esc(t('API key'))}" autocomplete="off" size="34"> <button data-do="key">${t('Save key')}</button>${has ? ` <span class="optmsg">${t('Key saved')}</span> <button data-do="forget">${t('Forget key')}</button>` : ''}</div>` : ''}
       ${why ? `<p class="note">${esc(why)}</p>` : ''}${note ? `<p class="opterr">${esc(note)}</p>` : ''}</section>
       <section><div class="chatlog">${log.map(x => `<div class="chatmsg ${x.role}"><b>${x.role === 'user' ? t('You') : esc(WAYS[x.way]?.[1] || '')}</b><div>${bold(esc(x.content))}</div></div>`).join('')}${busy ? `<div class="chatmsg assistant"><span class="dots"><i>.</i><i>.</i><i>.</i></span></div>` : ''}</div>
@@ -92,7 +94,7 @@ export function initChat(el, ctx) {
   el.onchange = e => {
     const x = e.target;
     if ('way' in x.dataset) { S.way = x.value; note = ''; keep(); load(); }
-    else if ('model' in x.dataset) { const v = x.value.trim(); S.model[S.way] = v; keep(); }
+    else if ('model' in x.dataset) { S.model[S.way] = x.value; keep(); }
   };
   el.oninput = e => { if ('msg' in e.target.dataset) draft = e.target.value; };
   el.onkeydown = e => { if (e.key === 'Enter' && !e.shiftKey && 'msg' in e.target.dataset) { e.preventDefault(); send(); } };   // Shift+Enter: a new line

@@ -218,14 +218,61 @@ def ai_auth(name):
 
 
 def ai_models(name):
-    """the models a local server or a provider has, by its own list (the chat models only, for OpenAI)"""
-    data = ai_call(AI[name][1] + 'models', headers=ai_auth(name), timeout=3 if AI[name][0] == 'local' else 20).get('data', [])
+    """the models a provider offers, by its own list: [[id, name]...] and the one it uses unless told (None: the app picks).
+    A local server or an API: its models endpoint (the chat models only, for OpenAI and Google). The provider's own program:
+    Claude Code answers its initialize request with its models, Codex's app server its model/list: no model runs."""
+    if AI[name][0] == 'plan':
+        return ai_plan_models(name)
+    data = ai_call(AI[name][1] + ('models?limit=1000' if name == 'anthropic' else 'models'), headers=ai_auth(name),
+                   timeout=3 if AI[name][0] == 'local' else 20).get('data', [])
     ids = [m['id'].removeprefix('models/') for m in data if isinstance(m, dict) and isinstance(m.get('id'), str)]
     if name == 'openai':
         ids = [i for i in ids if re.match(r'(gpt|o\d|chatgpt)', i) and not re.search(r'audio|realtime|transcribe|tts|image|search', i)]
     if name == 'gemini':
         ids = [i for i in ids if i.startswith('gemini')]
-    return sorted(i for i in ids if AI_MODEL.fullmatch(i))
+    return [[i, i] for i in sorted(i for i in ids if AI_MODEL.fullmatch(i))], None
+
+
+def ai_plan_models(name):
+    exe = shutil.which(name)
+    if not exe:
+        raise RuntimeError(f'{name} is not installed')
+    gone = {'claude': ('ANTHROPIC_API_KEY', 'ANTHROPIC_AUTH_TOKEN'), 'codex': ('OPENAI_API_KEY',)}[name]
+    env = {k: v for k, v in os.environ.items() if k not in gone}
+    if name == 'claude':
+        args = [exe, '-p', '--input-format', 'stream-json', '--output-format', 'stream-json', '--verbose', '--tools', '',
+                '--safe-mode', '--no-session-persistence']
+        asks = [{'type': 'control_request', 'request_id': 'models', 'request': {'subtype': 'initialize'}}]
+    else:
+        args = [exe, 'app-server']
+        asks = [{'id': 1, 'method': 'initialize', 'params': {'clientInfo': {'name': 'exilewright', 'version': VERSION}}},
+                {'method': 'initialized'}, {'id': 2, 'method': 'model/list', 'params': {}}]
+    with tempfile.TemporaryDirectory(prefix='exilewright-ai-', ignore_cleanup_errors=True) as room:
+        p = subprocess.Popen(args, stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.DEVNULL, cwd=room, env=env,
+                             creationflags=getattr(subprocess, 'CREATE_NO_WINDOW', 0))
+        late = threading.Timer(60, p.kill)   # a program that never answers
+        late.start()
+        try:
+            p.stdin.write(''.join(json.dumps(x) + '\n' for x in asks).encode())
+            p.stdin.flush()
+            for line in p.stdout:   # other events come first
+                try:
+                    j = json.loads(line)
+                except ValueError:
+                    continue
+                if name == 'claude' and isinstance(j, dict) and j.get('type') == 'control_response':
+                    L = ((j.get('response') or {}).get('response') or {}).get('models') or []
+                    L = [[m['value'], m.get('displayName') or m['value']] for m in L if isinstance(m, dict) and isinstance(m.get('value'), str)]
+                    return [[i, str(n)[:60]] for i, n in L if AI_MODEL.fullmatch(i)], 'default'
+                if name == 'codex' and isinstance(j, dict) and j.get('id') == 2:
+                    L = [m for m in (j.get('result') or {}).get('data') or [] if isinstance(m, dict) and isinstance(m.get('model'), str) and not m.get('hidden')]
+                    L = [m for m in L if AI_MODEL.fullmatch(m['model'])]
+                    return [[m['model'], str(m.get('displayName') or m['model'])[:60]] for m in L], next((m['model'] for m in L if m.get('isDefault')), None)
+            raise RuntimeError(f'{name} did not list its models: sign in to it in a terminal first')
+        finally:
+            late.cancel()
+            p.kill()
+            p.wait()
 
 
 def ai_cli(name, model, system, messages):
@@ -244,7 +291,7 @@ def ai_cli(name, model, system, messages):
         else:
             args = [exe, 'exec', '--skip-git-repo-check', '--ephemeral', '--ignore-user-config', '--sandbox', 'read-only',
                     '--disable', 'browser_use', '--disable', 'computer_use', '--disable', 'apps', '-C', room, '-o', out]
-        args += ['--model', model] if model else []
+        args += ['--model', model] if model and model != 'default' else []   # Claude Code's 'default': its own choice
         if name == 'codex':
             args.append('-')   # the prompt on its input
         try:
@@ -999,9 +1046,10 @@ class Handler(SimpleHTTPRequestHandler):
         try:
             if body is None and 'models' in q:
                 name = q['models'][0]
-                if AI.get(name, ('',))[0] not in ('local', 'key'):
+                if name not in AI:
                     return self.reply(400, 'not a provider')
-                return self.reply_json(200, json.dumps({'models': ai_models(name)}).encode())
+                L, first = ai_models(name)
+                return self.reply_json(200, json.dumps({'models': L, 'default': first}).encode())
             if body is None:
                 return self.reply_json(200, json.dumps({'keys': sorted(ai_keys()), 'plans': {k: bool(shutil.which(k)) for k, v in AI.items() if v[0] == 'plan'}}).encode())
             v = json.loads(body)
