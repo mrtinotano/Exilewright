@@ -167,6 +167,22 @@ shared = dict(re.findall(STAT_MAP % ('', ''), get('SkillStatMap.lua'), re.M | re
 support_names = {g['name'] for g in json.load(open(os.path.join(ROOT, 'available', 'gems.json'), encoding='utf8')) if g['kind'] == 'support'}
 # PoB2 can still name a support as before a patch renamed it ("Pin I", 1.0's "Pin"): available.py's renamed_gems
 renamed = json.load(open(os.path.join(ROOT, 'available', 'skills.json'), encoding='utf8')).get('renamed_gems', {})
+# the stats each support has in the game's tables (constant, implicit, per level): what PoB2 reads from a stat the
+# gem no longer has is from before a patch and is left out (1.0's Brutality II gains 30% as extra physical; PoB2 still
+# gave it the 30% more physical damage of before, counted on top of the gain)
+def tab(t):
+    return json.load(open(os.path.join(ROOT, 'tables', 'English', t + '.json'), encoding='utf8'))
+_st, _ss, _ge, _gr, _bt = tab('Stats'), tab('GrantedEffectStatSets'), tab('GemEffects'), tab('GrantedEffects'), tab('BaseItemTypes')
+_lv = {}
+for r in tab('GrantedEffectStatSetsPerLevel'):
+    _lv.setdefault(r['StatSet'], set()).update(r['AdditionalStats'] + r['FloatStats'] + (r.get('AdditionalFlags') or []))
+game_stats = {}
+for g in tab('SkillGems'):
+    ids = game_stats.setdefault(_bt[g['BaseItemType']]['Name'], set())
+    for e in g['GemEffects']:
+        x = _gr[_ge[e]['GrantedEffect']]
+        for i in [x['StatSet'], *(x['AdditionalStatSets'] or [])]:
+            ids.update(_st[k]['Id'] for k in _ss[i]['ConstantStats'] + _ss[i]['ImplicitStats'] + sorted(_lv.get(i, ())))
 supports = {}
 for path in ('Skills/sup_str.lua', 'Skills/sup_dex.lua', 'Skills/sup_int.lua'):
     src = get(path)
@@ -182,6 +198,7 @@ for path in ('Skills/sup_str.lua', 'Skills/sup_dex.lua', 'Skills/sup_int.lua'):
         lv = lv if isinstance(lv, dict) else {i + 1: v for i, v in enumerate(lv)}
         stats = {a: b for a, b in (st.get('constantStats') or [])}
         stats.update({stat: lv.get(i + 1, 1) for i, stat in enumerate(st.get('stats') or [])})  # no number: a flag
+        stats = {k: x for k, x in stats.items() if k in game_stats.get(name, stats)}   # only what the gem has today
         text = src[pos:found[n + 1][2] if n + 1 < len(found) else len(src)]
         text = text[text.find('statMap = {'):text.find('baseFlags = {')] if 'statMap = {' in text else ''
         own = dict(re.findall(STAT_MAP % ('\t' * 4, '\t' * 4), text, re.M | re.S))
