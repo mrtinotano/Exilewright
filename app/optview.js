@@ -684,66 +684,53 @@ export function initOpt(el, ctx) {
     for (const s of ['amulet', 'ring1', 'ring2', 'belt', 'helmet', 'gloves', 'boots', 'body']) { if (!short()) break; await dress(z, s, ['amulet', 'ring1', 'ring2', 'belt'].includes(s) ? wearable(s) : tops(wearable(s, A)), fk); if (me.stop) return null; }
     // the mana has to last: one whose regeneration and leech still do not cover a skill's cost is not kept by Surprise me!
     // (another skill is tried); the build creator keeps it and says so
-    const sum = ctx.sumOf(z), mana = manaOf(z, sum, g), dry = D.filter(h => { const m = manaOf(z, sum, h); return above(m.spend, m.regen + m.leech); });
+    const sum = ctx.sumOf(z), dry = D.filter(h => { const m = manaOf(z, sum, h); return above(m.spend, m.regen + m.leech); });
     if (dry.length && !want) return null;
     const asc = ctx.ascs.find(a => a.name === z.asc), names = gs.map(h => tn(GEM[h.name]));
     z.name = `${names.join(' + ')} · ${tn(asc)}`;
-    z.notes = explain(z, { ...why, gs, D, g, F, pick, mana, dry });
+    z.notes = explain(z, { ...why, gs, D, g, F, pick, dry });
     return z;
   }
   // what the build creator made and why, in the build's notes: how it plays, and each choice with the numbers it was made
   // by (the planner's: damage × toughness, Balanced, as the searches weigh it)
-  function explain(z, { weapons, ascs, buffs, move, gs, D, g, F, pick, mana, dry }) {
+  function explain(z, { weapons, ascs, buffs, move, gs, D, g, F, pick, dry }) {
     const sum = ctx.sumOf(z), asc = ctx.ascs.find(a => a.name === z.asc), cls = tn(asc.class_names) || asc.class, name = n => tn(GEM[n]);
     const now = F(z), lost = y => now > 0 ? (now - F({ ...z, ...y })) / now : 0;   // what the build loses without something
     const pc = x => fmt(x * 100, Math.abs(x) < .01 ? 1 : 0) + '%', N = id => tn(ctx.N[id]), list = L => L.join(', ');
     const P = [t('How it plays')], W = [t('Why it was made this way')], dot = s => '• ' + s;
-    // how it plays: the skills, the buffs, moving; each skill's damage and its kinds; the character
-    const held = buffs.map(([n]) => name(n)), c = character(z, sum);
-    P.push(t('Use {0} to deal damage.', list(D.map(h => name(h.name)))) + (held.length ? ' ' + t('Kept on by your Spirit: {0}.', list(held)) : '')
-      + (move ? ' ' + t('Move with {0}.', name(move.name)) : ''));
+    // how it plays: each skill's damage and its kinds, the buffs, moving, the character; the mana only when it runs out
+    const c = character(z, sum);
     for (const h of D) {
       const r = skill(h, z, sum), mid = Object.entries(r.hits || {}).map(([k, x]) => [k, (x[0] + x[1]) / 2]).filter(x => x[1] > 0), all = mid.reduce((a, x) => a + x[1], 0);
-      P.push(t('{0}: {1} damage per second', name(h.name), fmt(dps(z, h), 0)) + (all ? ' (' + mid.sort((p, q) => q[1] - p[1]).map(([k, v]) => `${fmt(v / all * 100, 0)}% ${t(k[0].toUpperCase() + k.slice(1))}`).join(', ') + ')' : '') + '.');
+      P.push(t('{0}: {1} damage per second', name(h.name), fmt(dps(z, h), 0)) + (all ? ' (' + mid.sort((p, q) => q[1] - p[1]).slice(0, 3).map(([k, v]) => `${fmt(v / all * 100, 0)}% ${t(k[0].toUpperCase() + k.slice(1))}`).join(', ') + ')' : ''));
     }
+    const bv = new Map(buffs.filter(x => x[1] === 'value').map(([n]) => [n, lost({ gems: z.gems.filter(x => x.name !== n) })]));
+    if (buffs.length) P.push(t('Kept on by your Spirit: {0}.', list(buffs.map(([n]) => name(n) + (bv.get(n) > 0 ? ` +${pc(bv.get(n))}` : '')))));
+    if (move) P.push(t('Move with {0}.', name(move.name)) + (move.set2 ? ' ' + t('Second weapon set: {0}.', move.set2) : ''));
     P.push(t('Character: {0}.', list(['life', 'es', 'armour', 'evasion', 'res', 'move'].map(k => [k, score(k, z, sum)]).filter(([, v]) => v > 0).map(([k, v]) => `${t(OBJECTIVES[k].label)} ${fmt(v, 0)}${OBJECTIVES[k].unit || ''}`))));
-    P.push(mana.leech > 0 ? t('Mana: {0} spent a second, {1} regenerated, {2} leeched.', fmt(mana.spend, 1), fmt(mana.regen, 1), fmt(mana.leech, 1))
-      : t('Mana: {0} spent a second, {1} regenerated.', fmt(mana.spend, 1), fmt(mana.regen, 1)));
     if (dry.length) P.push(t('The mana does not last for {0}: its regeneration and leech do not cover the cost.', list(dry.map(h => name(h.name)))));
-    // why: the weapon, the class and ascendancy, the tree, the gear, the supports, the Spirit
+    // why: the weapon, the ascendancy, the passives that give the most, the supports (each by what it adds)
     const same = weapons.length > 1 && !above(weapons[0][1].v, weapons[1][1].v) && weapons[0][1].n === weapons[1][1].n;   // the weapon does not change the skills' damage (spells)
-    if (z.items.weapon && weapons.length) W.push(t(same ? 'Weapon: {0}. The skills deal the same damage with every kind of weapon they can be used with (on a class start, before the tree and the gear): {1}; the gear search picks its base and modifiers.'
-      : 'Weapon: {0}. Of the kinds of weapon all the skills can be used with, it deals them the most damage (on a class start, before the tree and the gear): {1}.',
-      t(classOf(z.items.weapon)), weapons.slice(0, 4).map(([k, x]) => `${t(k)} ${fmt(x.v, 0)}`).join(' · ')));
-    const none = gs.filter(h => !D.includes(h)); if (none.length) W.push(t('{0}: no damage the planner can work out, so the choices do not weigh it.', list(none.map(h => name(h.name)))));
-    W.push(!pick ? t('{0} starts on the tree among the attributes {1} and its weapon use; of its ascendancies, {2} is the one whose notables raise its damage and toughness the most.', cls, name(g.name), tn(asc))
-      : pick.startsWith('class:') ? t('Of the ascendancies of {0}, {1} is the one whose notables raise the damage and toughness the most.', cls, tn(asc)) : t('{0}, {1}: as you picked.', cls, tn(asc)));
+    if (z.items.weapon && weapons.length) W.push(t(same ? 'Weapon: {0} (the skills deal the same with any).' : 'Weapon: {0}, the kind that deals the skills the most damage.', t(classOf(z.items.weapon))));
     const best = Math.max(...ascs.map(x => x[1]));
-    if (ascs.length > 1 && best > 0) W.push(t('Each ascendancy tried, by damage and toughness (the best = 100): {0}.', ascs.sort((p, q) => q[1] - p[1]).map(([a, v]) => `${tn(a)} ${fmt(Math.max(0, v) / best * 100, 0)}`).join(' · ')));
-    const an = z.ascNodes.filter(id => ctx.N[id]?.type === 'notable' && !ctx.N[id].option), keys = z.nodes.filter(id => ctx.N[id]?.type === 'keystone');
-    if (an.length) W.push(t('Ascendancy passives: {0}.', list(an.map(N))));
-    W.push(t('Passive tree: {0} points, each step to the passives that raise damage and toughness the most per point.', Math.max(0, z.nodes.length - 1)) + (keys.length ? ' ' + t('Keystones: {0}.', list(keys.map(N))) : ''));
+    W.push(pick && !pick.startsWith('class:') ? t('{0}, {1}: as you picked.', cls, tn(asc))
+      : t('Ascendancy: {0}, the best for damage and toughness', tn(asc)) + (ascs.length > 1 && best > 0 ? ` (${ascs.sort((p, q) => q[1] - p[1]).slice(0, 3).map(([a, v]) => `${tn(a)} ${fmt(Math.max(0, v) / best * 100, 0)}`).join(' · ')})` : '') + '.');
+    const an = z.ascNodes.filter(id => ctx.N[id]?.type === 'notable' && !ctx.N[id].option);
     const big = [...z.nodes.filter(id => ['notable', 'keystone'].includes(ctx.N[id]?.type)).map(id => [id, lost({ nodes: z.nodes.filter(n => n !== id) })]),
-      ...an.map(id => [id, lost({ ascNodes: z.ascNodes.filter(n => n !== id) })])].filter(x => x[1] > 0).sort((p, q) => q[1] - p[1]).slice(0, 8);
-    if (big.length) W.push(t('The passives that give it the most (what damage and toughness lose without each): {0}.', list(big.map(([id, x]) => `${N(id)} −${pc(x)}`))));
-    const nj = Object.keys(z.items).filter(k => k.startsWith('jewel:')).length;
-    W.push(t('Gear: in every slot, the base and the modifiers that raise damage and toughness the most, among what the tree\'s attributes let it wear.') + (nj ? ' ' + t('{0} rare jewels in the tree\'s jewel sockets, chosen the same way.', nj) : ''));
+      ...an.map(id => [id, lost({ ascNodes: z.ascNodes.filter(n => n !== id) })])].filter(x => x[1] > 0).sort((p, q) => q[1] - p[1]).slice(0, 5);
+    if (big.length) W.push(t('Key passives (what the build loses without each): {0}.', list(big.map(([id, x]) => `${N(id)} −${pc(x)}`))));
+    const none = gs.filter(h => !D.includes(h)); if (none.length) W.push(t('{0}: no damage the planner can work out, so the choices do not weigh it.', list(none.map(h => name(h.name)))));
     for (const h of D) if (h.supports.length) {   // each support by what it added to those picked before it
       let was = balOf(z, sum, { ...h, supports: [] });
-      W.push(t('Supports of {0}, each by what it adds to those before it: {1}.', name(h.name), list(h.supports.map((n, i) => { const v = balOf(z, sum, { ...h, supports: h.supports.slice(0, i + 1) }), x = was > 0 ? v / was - 1 : 0; was = v; return `${name(n)} +${pc(Math.max(0, x))}`; }))));
+      W.push(t('Supports of {0}: {1}.', name(h.name), list(h.supports.map((n, i) => { const v = balOf(z, sum, { ...h, supports: h.supports.slice(0, i + 1) }), x = was > 0 ? v / was - 1 : 0; was = v; return `${name(n)} +${pc(Math.max(0, x))}`; }))));
     }
-    for (const h of z.gems) if (!D.includes(h) && h.supports.length) {   // those of a buff or the movement skill: what each adds to the build, or which other numbers it raises
-      const at = k => { const y = { ...h, supports: h.supports.slice(0, k) }, w = { ...z, gems: z.gems.map(x => x === h ? y : x) }; return [F(w), others(w, y)]; };
-      let [was, wn] = at(0);
-      W.push(t('Supports of {0}, each by what it adds to those before it: {1}.', name(h.name), list(h.supports.map((n, i) => {
-        const [v, vn] = at(i + 1), x = was > 0 ? v / was - 1 : 0, up = OTHER.filter((_, k) => vn[k] > wn[k] + 1e-9 * Math.abs(wn[k])).map(([l]) => t(l)); was = v; wn = vn;
-        return x > 5e-4 ? `${name(n)} +${pc(x)}` : name(n) + (up.length ? ` (${list(up)})` : ''); }))));
+    for (const h of z.gems) if (!D.includes(h) && h.supports.length) {   // those of a buff or the movement skill: what each adds to the build, or else just its name
+      const at = k => F({ ...z, gems: z.gems.map(x => x === h ? { ...h, supports: h.supports.slice(0, k) } : x) });
+      let was = at(0);
+      W.push(t('Supports of {0}: {1}.', name(h.name), list(h.supports.map((n, i) => { const v = at(i + 1), x = was > 0 ? v / was - 1 : 0; was = v; return x > 5e-4 ? `${name(n)} +${pc(x)}` : name(n); }))));
     }
-    for (const h of z.gems) if (!D.includes(h) && !h.supports.length && !GEM[h.name]?.cannot_be_supported) W.push(t('{0} gets no supports: of those it can take, none raises a number the planner works out; pick them yourself.', name(h.name)));   // what it does, the calculation cannot weigh
-    const bv = buffs.filter(x => x[1] === 'value').map(([n]) => `${name(n)} +${pc(Math.max(0, lost({ gems: z.gems.filter(x => x.name !== n) })))}`), bs = buffs.filter(x => x[1] !== 'value').map(([n]) => name(n));
-    if (buffs.length) W.push(t('Spirit: {0} of {1}.', fmt(c.spirit - roomOf(z), 0), fmt(c.spirit, 0)) + (bv.length ? ' ' + t('The buffs that raise damage and toughness the most: {0}.', list(bv)) : '')
-      + (bs.length ? ' ' + t('{0}: they share their kind of damage with {1}; what they add, the calculation cannot weigh.', list(bs), name(g.name)) : ''));
-    if (move?.set2) W.push(t('Movement: {0}, with the second weapon set ({1}): the weapon in hand cannot use one.', name(move.name), move.set2));
+    const bare = z.gems.filter(h => !D.includes(h) && !h.supports.length && !GEM[h.name]?.cannot_be_supported);   // what they do, the calculation cannot weigh
+    if (bare.length) W.push(t('No supports for {0}: none raises a number the planner works out; pick them yourself.', list(bare.map(h => name(h.name)))));
     return [...P, ...W].map((s, i) => i && i !== P.length ? dot(s) : s).join('\n');
   }
   let mkMsg = '', mkWhy = '';   // what the last build made was, or why none came out; and how it was made

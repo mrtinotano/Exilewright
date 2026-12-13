@@ -9,6 +9,7 @@
 import { t, esc, fmt, tn, lang, locale, cap } from './i18n.js';
 import { OBJECTIVES, score, whyNot } from './optimize.js';
 import { GEM } from './skills.js';
+import { gemName } from './calc.js';
 import { SLOTS, slotOpen, parseItem, itemView, gearStats, offhandFits, classOf, propText, modDiff } from './items.js';
 import { shownLines } from './stats.js';
 import { diff, impactText } from './impact.js';
@@ -56,11 +57,11 @@ export function initLoot(el, ctx) {
     if (slot === 'weapon' && next.offhand && !offhandFits(item, next.offhand, sa.keystone_giants_blood)) delete next.offhand;   // it takes both hands
     const z = { ...b, items: next }, sz = ctx.sumOf(z);
     const two = key => [[a, sa], [z, sz]].map(([x, s]) => whyNot(key, x, s, g) ? null : score(key, x, s, g));
-    const nums = [];
+    const nums = [], named = (key, label) => OBJECTIVES[key]?.skill && g ? `${t(label)} (${gemName(g)})` : label;   // a skill's number says which skill
     let marks, why = null;
-    if (S.key && S.key !== 'mix') { const [x, y] = two(S.key); nums.push([OBJECTIVES[S.key].label, x, y, S.key]); marks = [sgn(x, y)]; }
+    if (S.key && S.key !== 'mix') { const [x, y] = two(S.key); nums.push([named(S.key, OBJECTIVES[S.key].label), x, y, S.key]); marks = [sgn(x, y)]; }
     else {
-      let [x, y] = two('dps'), label = 'Skill damage per second', own = false;
+      let [x, y] = two('dps'), label = named('dps', 'Damage per second'), own = false;
       // no damage to go by (no skill, or one the planner cannot work out): one weapon against the other by their own
       // damage, and that settles it (the toughness of a build with no skill says little next to it)
       if (x == null && y == null && slot === 'weapon') { x = itemView(old)?.dps || 0; y = itemView(item).dps; label = "Weapon's damage per second"; own = sgn(x, y) !== 0; }
@@ -101,7 +102,8 @@ export function initLoot(el, ctx) {
   function told(e, v) {
     const [icon, word] = BADGE[v?.kind || 'none'];
     const lines = !v ? [noSlot(e)] : v.kind === 'on' ? e.took === v.slot ? [t('Taken as what the character wears: what you copy next is compared with it')] : [] : [
-      ...v.nums.map(([label, x, y, key]) => [`${t(label)}: ${numOf(x, key)} → `, [`${numOf(y, key)}  ${share(x, y)}`, tone(sgn(x, y))]]),
+      ...v.nums.filter(([, x, y]) => sgn(x, y) || (x == null) !== (y == null)).map(([label, x, y, key]) =>   // a number the item does not change: not said (armour for a skill's damage)
+        [`${t(label)}: ${numOf(x, key)} → `, [`${numOf(y, key)}  ${share(x, y)}`, tone(sgn(x, y))]]),
       ...(v.lean == null ? [] : [`${t('Damage × toughness')}: ${share(1, 1 + v.lean)}`]),
       ...(v.why ? [t(v.why)] : []),
       ...v.own.map(([k, x, y, d]) => [`${t(k)}: ${x ? propText(x) : '—'} → `, [y ? propText(y) : '—', tone(d)]]),
