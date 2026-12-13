@@ -17,8 +17,11 @@ def get(url):
 
 
 # MediaWiki keeps a file at images/<md5[0]>/<md5[:2]>/<name> (the API sits behind a bot check, the images do not)
+WIKI = {'Master at Arms': 'Master-at-Arms'}   # the wiki's file names that differ from the game's
+
+
 def file_url(n):
-    f = f'{n} portrait.png'.replace(' ', '_')
+    f = f'{WIKI.get(n, n)} portrait.png'.replace(' ', '_')
     h = hashlib.md5(f.encode()).hexdigest()
     return f'https://www.poe2wiki.net/images/{h[0]}/{h[:2]}/{urllib.parse.quote(f)}'
 
