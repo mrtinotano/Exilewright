@@ -1182,5 +1182,7 @@
  "Unticked: against an enemy with no resistances and no armour, as the game's skill window.": "未勾選：對沒有抗性也沒有護甲的敵人，與遊戲的技能視窗相同。",
  "Count this enemy in the planner's damage (Optimizer, Build creator, AI chat)": "在規劃器的傷害中計入此敵人（最佳化工具、配置產生器、AI 聊天）",
  "Damage against {0}, the Simulator's enemy: untick it there for the number of the game's skill window.": "對模擬器的敵人 {0} 的傷害：在那裡取消勾選即可得到遊戲技能視窗的數值。",
- "Against {0}": "對 {0}"
+ "Against {0}": "對 {0}",
+ "Not enough Spirit": "精魂不足",
+ "Your Spirit runs out before this skill: in the game it cannot be on, and the planner counts nothing of it. Free Spirit, or untick Enabled on a skill you need less.": "精魂在此技能之前就用盡：在遊戲中它無法啟動，規劃器也不計算它的任何效果。請騰出精魂，或取消勾選較不需要的技能的「啟用」。"
 }

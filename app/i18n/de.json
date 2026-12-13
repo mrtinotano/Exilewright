@@ -1182,5 +1182,7 @@
  "Unticked: against an enemy with no resistances and no armour, as the game's skill window.": "Nicht angehakt: gegen einen Gegner ohne Widerstände und ohne Rüstung, wie das Fertigkeitsfenster des Spiels.",
  "Count this enemy in the planner's damage (Optimizer, Build creator, AI chat)": "Diesen Gegner beim Schaden des Planers zählen (Optimierer, Build-Ersteller, KI-Chat)",
  "Damage against {0}, the Simulator's enemy: untick it there for the number of the game's skill window.": "Schaden gegen {0}, den Gegner des Simulators: Entferne dort den Haken für die Zahl des Fertigkeitsfensters des Spiels.",
- "Against {0}": "Gegen {0}"
+ "Against {0}": "Gegen {0}",
+ "Not enough Spirit": "Nicht genug Wille",
+ "Your Spirit runs out before this skill: in the game it cannot be on, and the planner counts nothing of it. Free Spirit, or untick Enabled on a skill you need less.": "Dein Wille reicht nicht bis zu dieser Fertigkeit: Im Spiel kann sie nicht aktiv sein, und der Planer rechnet nichts von ihr. Gib Wille frei oder entferne „Aktiviert“ bei einer Fertigkeit, die du weniger brauchst."
 }

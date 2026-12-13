@@ -1182,5 +1182,7 @@
  "Unticked: against an enemy with no resistances and no armour, as the game's skill window.": "Sin marcar: contra un enemigo sin resistencias ni armadura, como la ventana de habilidad del juego.",
  "Count this enemy in the planner's damage (Optimizer, Build creator, AI chat)": "Contar este enemigo en el daño del planificador (Optimizador, Creador de builds, Chat de IA)",
  "Damage against {0}, the Simulator's enemy: untick it there for the number of the game's skill window.": "Daño contra {0}, el enemigo del Simulador: desmárcalo allí para el número de la ventana de habilidad del juego.",
- "Against {0}": "Contra {0}"
+ "Against {0}": "Contra {0}",
+ "Not enough Spirit": "Falta Espíritu",
+ "Your Spirit runs out before this skill: in the game it cannot be on, and the planner counts nothing of it. Free Spirit, or untick Enabled on a skill you need less.": "Tu Espíritu se acaba antes de esta habilidad: en el juego no puede estar activa y el planificador no cuenta nada de ella. Libera Espíritu, o desmarca «Activado» en una habilidad que necesites menos."
 }

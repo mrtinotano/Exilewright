@@ -1182,5 +1182,7 @@
  "Unticked: against an enemy with no resistances and no armour, as the game's skill window.": "ไม่ติ๊ก: ต่อศัตรูที่ไม่มีค่าต้านทานและไม่มีเกราะ เหมือนหน้าต่างสกิลในเกม",
  "Count this enemy in the planner's damage (Optimizer, Build creator, AI chat)": "นับศัตรูนี้ในความเสียหายของตัววางแผน (ตัวปรับแต่ง, ตัวสร้างบิลด์, แชต AI)",
  "Damage against {0}, the Simulator's enemy: untick it there for the number of the game's skill window.": "ความเสียหายต่อ {0} ศัตรูของเครื่องจำลอง: ยกเลิกติ๊กที่นั่นเพื่อใช้ตัวเลขของหน้าต่างสกิลในเกม",
- "Against {0}": "ต่อ {0}"
+ "Against {0}": "ต่อ {0}",
+ "Not enough Spirit": "พลังวิญญาณไม่พอ",
+ "Your Spirit runs out before this skill: in the game it cannot be on, and the planner counts nothing of it. Free Spirit, or untick Enabled on a skill you need less.": "พลังวิญญาณหมดก่อนถึงสกิลนี้: ในเกมจะเปิดใช้ไม่ได้ และตัววางแผนจะไม่นับผลใด ๆ ของมัน ให้เพิ่มพลังวิญญาณว่าง หรือยกเลิกติ๊ก \"เปิด\" ของสกิลที่จำเป็นน้อยกว่า"
 }

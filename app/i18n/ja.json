@@ -1182,5 +1182,7 @@
  "Unticked: against an enemy with no resistances and no armour, as the game's skill window.": "オフ：ゲームのスキルウィンドウと同じく、耐性もアーマーもない敵に対して。",
  "Count this enemy in the planner's damage (Optimizer, Build creator, AI chat)": "この敵をプランナーのダメージに含める（オプティマイザー、ビルドクリエイター、AIチャット）",
  "Damage against {0}, the Simulator's enemy: untick it there for the number of the game's skill window.": "シミュレーターの敵、{0}に対するダメージ：ゲームのスキルウィンドウの数値にするには、そちらでオフにしてください。",
- "Against {0}": "{0}に対して"
+ "Against {0}": "{0}に対して",
+ "Not enough Spirit": "スピリット不足",
+ "Your Spirit runs out before this skill: in the game it cannot be on, and the planner counts nothing of it. Free Spirit, or untick Enabled on a skill you need less.": "このスキルの前にスピリットが尽きます：ゲームでは有効にできず、プランナーも一切計算しません。スピリットを空けるか、必要性の低いスキルの「有効」をオフにしてください。"
 }

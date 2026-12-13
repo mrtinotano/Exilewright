@@ -1182,5 +1182,7 @@
  "Unticked: against an enemy with no resistances and no armour, as the game's skill window.": "Без отметки: против врага без сопротивлений и брони, как в окне умения в игре.",
  "Count this enemy in the planner's damage (Optimizer, Build creator, AI chat)": "Учитывать этого врага в уроне планировщика (Оптимизатор, Создатель билдов, ИИ-чат)",
  "Damage against {0}, the Simulator's enemy: untick it there for the number of the game's skill window.": "Урон против {0}, врага из Симулятора: снимите там отметку, чтобы видеть число из окна умения в игре.",
- "Against {0}": "Против {0}"
+ "Against {0}": "Против {0}",
+ "Not enough Spirit": "Недостаточно духа",
+ "Your Spirit runs out before this skill: in the game it cannot be on, and the planner counts nothing of it. Free Spirit, or untick Enabled on a skill you need less.": "Дух заканчивается раньше этого умения: в игре оно не может быть активно, и планировщик ничего из него не учитывает. Освободите дух или снимите «Включено» с умения, которое вам менее нужно."
 }

@@ -1182,5 +1182,7 @@
  "Unticked: against an enemy with no resistances and no armour, as the game's skill window.": "해제: 게임의 스킬 창처럼 저항도 방어도도 없는 적에 대해.",
  "Count this enemy in the planner's damage (Optimizer, Build creator, AI chat)": "플래너의 피해에 이 적을 반영 (최적화, 빌드 생성기, AI 채팅)",
  "Damage against {0}, the Simulator's enemy: untick it there for the number of the game's skill window.": "시뮬레이터의 적 {0}에 대한 피해: 게임 스킬 창의 수치를 보려면 거기서 해제하세요.",
- "Against {0}": "{0}에 대해"
+ "Against {0}": "{0}에 대해",
+ "Not enough Spirit": "정신력 부족",
+ "Your Spirit runs out before this skill: in the game it cannot be on, and the planner counts nothing of it. Free Spirit, or untick Enabled on a skill you need less.": "이 스킬 전에 정신력이 바닥납니다: 게임에서는 켤 수 없으며, 플래너도 그 효과를 계산하지 않습니다. 정신력을 확보하거나, 덜 필요한 스킬의 \"사용함\"을 해제하세요."
 }

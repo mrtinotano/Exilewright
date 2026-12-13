@@ -1182,5 +1182,7 @@
  "Unticked: against an enemy with no resistances and no armour, as the game's skill window.": "Décoché : contre un ennemi sans résistances ni armure, comme la fenêtre d'aptitude du jeu.",
  "Count this enemy in the planner's damage (Optimizer, Build creator, AI chat)": "Compter cet ennemi dans les dégâts du planificateur (Optimiseur, Créateur de builds, Chat IA)",
  "Damage against {0}, the Simulator's enemy: untick it there for the number of the game's skill window.": "Dégâts contre {0}, l'ennemi du Simulateur : décochez-le là-bas pour le nombre de la fenêtre d'aptitude du jeu.",
- "Against {0}": "Contre {0}"
+ "Against {0}": "Contre {0}",
+ "Not enough Spirit": "Pas assez d'Esprit",
+ "Your Spirit runs out before this skill: in the game it cannot be on, and the planner counts nothing of it. Free Spirit, or untick Enabled on a skill you need less.": "Votre Esprit s'épuise avant cette aptitude : en jeu elle ne peut pas être active, et le planificateur n'en compte rien. Libérez de l'Esprit, ou décochez « Activé » sur une aptitude dont vous avez moins besoin."
 }
