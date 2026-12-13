@@ -168,8 +168,7 @@ export function initOpt(el, ctx) {
 
   // ---------- passive tree
   const freshOf = b => ({ ...b, nodes: [], set1: [], set2: [], attrs: {} });
-  const usedOf = spentOf;
-  const pointsFor = b => Math.max(1, Math.min(ctx.total, typed.points ?? (S.mode === 'new' ? ctx.total : ctx.total - usedOf(b))));
+  const pointsFor = b => Math.max(1, Math.min(ctx.total, typed.points ?? (S.mode === 'new' ? ctx.total : ctx.total - spentOf(b))));
   // the build with a path of the search taken (a passive that was a weapon set point becomes a normal one, as in the tree)
   function withPath(b, r, fresh) {
     const z = structuredClone(fresh ? freshOf(b) : b);
@@ -190,7 +189,7 @@ export function initOpt(el, ctx) {
   }
   async function runTree() {
     const b = ctx.build(), g = pickOf(b), fresh = S.mode === 'new', rev = ctx.rev(), gs = goalsNow(b, ctx.sumOf(b)), b0 = withJewels(fresh ? freshOf(b) : b), pts = pointsFor(b);
-    const bL = { ...b0, level: Math.min(100, 1 + usedOf(b0) + pts) }, s0 = ctx.sumOf(b0), zero = zeroOf(gs, bL, s0, g);
+    const bL = { ...b0, level: Math.min(100, 1 + spentOf(b0) + pts) }, s0 = ctx.sumOf(b0), zero = zeroOf(gs, bL, s0, g);
     if (!gs.length) return;
     if (zero) { msg.tree = zeroText(zero); return render(); }   // a new tree: what the class start has
     const F = together(gs, gs.map(x => val(x, bL, s0, g)));
@@ -215,7 +214,7 @@ export function initOpt(el, ctx) {
     return by.size ? `<p class="note">${t('Skills without a damage per second the planner can work out, so not among the changes:')}<br>${[...by].map(([w, L]) => `${esc(L.join(', '))}: ${esc(t(w))}`).join('<br>')}</p>` : '';
   }
   function treeCard(b, g, why) {
-    const auto = g && colour(GEM[g.name]) || 'str', none = S.mode !== 'new' && typed.points == null && usedOf(b) >= ctx.total;
+    const auto = g && colour(GEM[g.name]) || 'str', none = S.mode !== 'new' && typed.points == null && spentOf(b) >= ctx.total;
     let res = '';
     if (run) res = `<div class="optrun"><span id="optRun">${runText()}</span> <button data-do="stop">${t('Cancel')}</button></div>`;
     else if (T && !T.r.nodes.length) res = `<p class="note">${t('No passive within reach raises this objective.')}</p>`;
@@ -874,11 +873,11 @@ export function initOpt(el, ctx) {
       return ctx.change(b => { (b.items ||= {})['jewel:' + x.id] = structuredClone(x.it); });
     }
     if (what === 'applyTree' && T) {
-      const { r, fresh } = T, had = usedOf(b) + (b.set1?.length || 0) + (b.set2?.length || 0);
+      const { r, fresh } = T, had = spentOf(b) + (b.set1?.length || 0) + (b.set2?.length || 0);
       if (fresh && had && await ask(t('Replace the current tree? {0} allocated points will be removed.', had), t('Replace')) !== 0) return;
       if (T?.r !== r) return;   // the build changed while the question was open
       // a level typed or imported (Manual) too low for the points spent goes up to the level they need, with a warning
-      const z = withPath(b, r, fresh), need = requiredLevel(usedOf(z)), up = b.lvl && b.lvl < need ? need : 0;
+      const z = withPath(b, r, fresh), need = requiredLevel(spentOf(z)), up = b.lvl && b.lvl < need ? need : 0;
       msg.tree = t('{0} passives added to the tree.', r.nodes.length);
       if (up) msg.lvl = t('The character level was changed to {0} to fit these points.', up);
       ctx.change(b => { Object.assign(b, { nodes: z.nodes, set1: z.set1, set2: z.set2, attrs: z.attrs }); if (up) b.lvl = up; });

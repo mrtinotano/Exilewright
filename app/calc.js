@@ -181,8 +181,7 @@ export function moteStats(b, motes = moteMax(b)) {
 }
 
 import { load } from './data.js';
-const [ASCS, GEMS, TREE] = await Promise.all([load('ascendancies.json'), load('gems.json'), load('passive_tree.json')]);
-const TREE_NODES = TREE.nodes;
+const [ASCS, GEMS, { nodes: TREE_NODES }] = await Promise.all([load('ascendancies.json'), load('gems.json'), load('passive_tree.json')]);
 // a gem by its name. Of several with one name the one you can cut stays (Spark and a unique's own triggered Spark), as
 // in skills.json; of the others the first (a staff's Lightning Bolt and a unique's)
 // a gem's name as the game shows it: Bind Spectre's, once its monster is chosen, "Spectre: <monster>"
