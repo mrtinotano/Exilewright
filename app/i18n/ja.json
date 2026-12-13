@@ -565,7 +565,6 @@
  "{0} listed items were left out: the planner does not have their base or they go in another slot.": "出品アイテム{0}個を除外しました: プランナーにベースがないか、別のスロットのアイテムです。",
  "Nothing listed matches. Try another league, a higher price or \"Any\" seller.": "該当する出品がありません。別のリーグ、高い価格、または出品者「すべて」を試してください。",
  "Open the weighted search on the trade site": "トレードサイトで重み付け検索を開く",
- "every modifier weighted by what it is worth to this build, the search Path of Building makes. The site only runs it when you are logged in there.": "各モディファイアをこのビルドでの価値で重み付けする、Path of Building と同じ検索です。サイトにログインしている場合のみ実行されます。",
  "One Hand Maces": "片手メイス",
  "Two Hand Maces": "両手メイス",
  "Quarterstaves": "クォータースタッフ",
@@ -1171,5 +1170,6 @@
  "No supports for {0}: none raises a number the planner works out; pick them yourself.": "{0}にサポートなし：プランナーが計算する数値を上げるものがありません。自分で選んでください。",
  "Second weapon set: {0}.": "第2武器セット：{0}。",
  "A new character for the skills you list: the weapon, tree, gear, buffs and supports that give them the most damage and toughness.": "指定したスキルのための新しいキャラクター：ダメージと耐久力が最も高くなる武器、ツリー、装備、バフ、サポート。",
- "The same, around one skill picked at random, at level {0}. It is saved as a new build; your other builds do not change.": "同じことを、ランダムに選んだスキル1つでレベル{0}で行います。新しいビルドとして保存され、他のビルドは変わりません。"
+ "The same, around one skill picked at random, at level {0}. It is saved as a new build; your other builds do not change.": "同じことを、ランダムに選んだスキル1つでレベル{0}で行います。新しいビルドとして保存され、他のビルドは変わりません。",
+ "every modifier weighted by what it adds to {0}, the search Path of Building makes. The site only runs it when you are logged in there.": "各モディファイアを「{0}」をどれだけ上げるかで重み付けする、Path of Building と同じ検索です。サイトにログインしている場合のみ実行されます。"
 }

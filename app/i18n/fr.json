@@ -565,7 +565,6 @@
  "{0} listed items were left out: the planner does not have their base or they go in another slot.": "{0} objets en vente ont été écartés : le planificateur ne connaît pas leur base ou ils vont dans un autre emplacement.",
  "Nothing listed matches. Try another league, a higher price or \"Any\" seller.": "Rien en vente ne correspond. Essayez une autre ligue, un prix plus élevé ou le vendeur « Tous ».",
  "Open the weighted search on the trade site": "Ouvrir la recherche pondérée sur le site d'échange",
- "every modifier weighted by what it is worth to this build, the search Path of Building makes. The site only runs it when you are logged in there.": "chaque modificateur pondéré selon ce qu'il vaut pour ce build, la recherche que fait Path of Building. Le site ne la lance que si vous y êtes connecté.",
  "One Hand Maces": "Masses à une main",
  "Two Hand Maces": "Masses à deux mains",
  "Quarterstaves": "Bâtons de combat",
@@ -1171,5 +1170,6 @@
  "No supports for {0}: none raises a number the planner works out; pick them yourself.": "Pas de soutiens pour {0} : aucun n'augmente un nombre que calcule le planificateur ; choisissez-les vous-même.",
  "Second weapon set: {0}.": "Second jeu d'armes : {0}.",
  "A new character for the skills you list: the weapon, tree, gear, buffs and supports that give them the most damage and toughness.": "Un nouveau personnage pour les aptitudes que vous listez : l'arme, l'arbre, l'équipement, les effets bénéfiques et les soutiens qui leur donnent le plus de dégâts et de robustesse.",
- "The same, around one skill picked at random, at level {0}. It is saved as a new build; your other builds do not change.": "La même chose, autour d'une aptitude tirée au hasard, au niveau {0}. Il est enregistré comme nouveau build ; vos autres builds ne changent pas."
+ "The same, around one skill picked at random, at level {0}. It is saved as a new build; your other builds do not change.": "La même chose, autour d'une aptitude tirée au hasard, au niveau {0}. Il est enregistré comme nouveau build ; vos autres builds ne changent pas.",
+ "every modifier weighted by what it adds to {0}, the search Path of Building makes. The site only runs it when you are logged in there.": "chaque modificateur pondéré selon ce qu'il ajoute à {0}, la recherche que fait Path of Building. Le site ne la lance que si vous y êtes connecté."
 }

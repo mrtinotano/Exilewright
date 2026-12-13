@@ -565,7 +565,6 @@
  "{0} listed items were left out: the planner does not have their base or they go in another slot.": "已略過 {0} 件上架物品：規劃器沒有其基底，或它們屬於其他欄位。",
  "Nothing listed matches. Try another league, a higher price or \"Any\" seller.": "沒有符合的上架物品。請嘗試其他聯盟、更高的價格或「任何」賣家。",
  "Open the weighted search on the trade site": "在交易網站上開啟加權搜尋",
- "every modifier weighted by what it is worth to this build, the search Path of Building makes. The site only runs it when you are logged in there.": "每個詞綴都依其對此配置的價值加權，即 Path of Building 所做的搜尋。網站只在你登入時才會執行。",
  "One Hand Maces": "單手錘",
  "Two Hand Maces": "雙手錘",
  "Quarterstaves": "細杖",
@@ -1171,5 +1170,6 @@
  "No supports for {0}: none raises a number the planner works out; pick them yourself.": "{0}沒有輔助：沒有一個能提高規劃器計算的數值；請自行挑選。",
  "Second weapon set: {0}.": "第二武器組：{0}。",
  "A new character for the skills you list: the weapon, tree, gear, buffs and supports that give them the most damage and toughness.": "為你列出的技能打造新角色：給予最多傷害與坦度的武器、天賦樹、裝備、增益與輔助。",
- "The same, around one skill picked at random, at level {0}. It is saved as a new build; your other builds do not change.": "同樣的方式，圍繞隨機選出的一個技能，等級 {0}。另存為新配置；你的其他配置不會改變。"
+ "The same, around one skill picked at random, at level {0}. It is saved as a new build; your other builds do not change.": "同樣的方式，圍繞隨機選出的一個技能，等級 {0}。另存為新配置；你的其他配置不會改變。",
+ "every modifier weighted by what it adds to {0}, the search Path of Building makes. The site only runs it when you are logged in there.": "每個詞綴都依其對「{0}」的提升加權，即 Path of Building 所做的搜尋。網站只在你登入時才會執行。"
 }

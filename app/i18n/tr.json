@@ -565,7 +565,6 @@
  "{0} listed items were left out: the planner does not have their base or they go in another slot.": "İlandaki {0} eşya dışarıda bırakıldı: planlayıcı temel türlerini bilmiyor ya da başka bir yere takılıyorlar.",
  "Nothing listed matches. Try another league, a higher price or \"Any\" seller.": "Uyan ilan yok. Başka bir lig, daha yüksek bir fiyat ya da \"Herhangi biri\" satıcı dene.",
  "Open the weighted search on the trade site": "Ağırlıklı aramayı takas sitesinde aç",
- "every modifier weighted by what it is worth to this build, the search Path of Building makes. The site only runs it when you are logged in there.": "her değiştirici bu yapılandırma için değerine göre ağırlıklandırılır; Path of Building'in yaptığı arama budur. Site bunu yalnızca orada oturum açmışsan çalıştırır.",
  "One Hand Maces": "Tek Elli Topuz",
  "Two Hand Maces": "Çift Elli Topuz",
  "Quarterstaves": "Dövüş Sopası",
@@ -1171,5 +1170,6 @@
  "No supports for {0}: none raises a number the planner works out; pick them yourself.": "{0} için destek yok: hiçbiri planlayıcının hesapladığı bir sayıyı artırmıyor; kendin seç.",
  "Second weapon set: {0}.": "İkinci silah seti: {0}.",
  "A new character for the skills you list: the weapon, tree, gear, buffs and supports that give them the most damage and toughness.": "Listelediğin yetenekler için yeni bir karakter: onlara en çok hasarı ve sağlamlığı veren silah, ağaç, ekipman, güçlendirmeler ve destekler.",
- "The same, around one skill picked at random, at level {0}. It is saved as a new build; your other builds do not change.": "Aynısı, rastgele seçilen bir yetenek etrafında, {0}. seviyede. Yeni bir yapılandırma olarak kaydedilir; diğer yapılandırmaların değişmez."
+ "The same, around one skill picked at random, at level {0}. It is saved as a new build; your other builds do not change.": "Aynısı, rastgele seçilen bir yetenek etrafında, {0}. seviyede. Yeni bir yapılandırma olarak kaydedilir; diğer yapılandırmaların değişmez.",
+ "every modifier weighted by what it adds to {0}, the search Path of Building makes. The site only runs it when you are logged in there.": "her değiştirici \"{0}\" değerine kattığına göre ağırlıklandırılır; Path of Building'in yaptığı arama budur. Site bunu yalnızca orada oturum açmışsan çalıştırır."
 }

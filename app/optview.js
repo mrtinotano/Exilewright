@@ -391,7 +391,7 @@ export function initOpt(el, ctx) {
       ${hit.like ? `<a class="golink" href="${esc(siteQuery(league, res.body))}" target="_blank" rel="noopener">${t('Open this search on the trade site')}</a>` : ''}
       <div class="gitems">${list.map(card).join('')}</div>
       ${res.found.length && !own ? `<p class="note">${t('Rated with each item on the build. Not counted: quality, runes, enchantments and the lines in grey.')}</p>` : ''}
-      ${w ? `<p class="note"><a href="${esc(siteQuery(league, w))}" target="_blank" rel="noopener">${t('Open the weighted search on the trade site')}</a> — ${t('every modifier weighted by what it is worth to this build, the search Path of Building makes. The site only runs it when you are logged in there.')}</p>` : ''}</div>`;
+      ${w ? `<p class="note"><a href="${esc(siteQuery(league, w))}" target="_blank" rel="noopener">${t('Open the weighted search on the trade site')}</a> — ${t('every modifier weighted by what it adds to {0}, the search Path of Building makes. The site only runs it when you are logged in there.', esc(OBJECTIVES[gk()]?.skill && g ? `${t(OBJECTIVES[gk()].label)} (${tn(GEM[g.name]) || g.name})` : t(OBJECTIVES[gk()]?.label || '')))}</p>` : ''}</div>`;
   }
   // the modifiers picked for the slot: each with the least it must have, a list to add more, and the worn item's to start from
   const lk = o => o.hash ?? 'd:' + o.en;   // a line's key: its stat, or a desecrated one's wording

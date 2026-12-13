@@ -565,7 +565,6 @@
  "{0} listed items were left out: the planner does not have their base or they go in another slot.": "{0} objetos a la venta se han dejado fuera: el planificador no tiene su base o van en otra pieza.",
  "Nothing listed matches. Try another league, a higher price or \"Any\" seller.": "No hay nada a la venta que encaje. Prueba otra liga, un precio más alto o vendedor «Cualquiera».",
  "Open the weighted search on the trade site": "Abrir la búsqueda ponderada en la tienda",
- "every modifier weighted by what it is worth to this build, the search Path of Building makes. The site only runs it when you are logged in there.": "cada modificador ponderado por lo que vale para esta build, la búsqueda que hace Path of Building. El sitio solo la ejecuta si has iniciado sesión allí.",
  "One Hand Maces": "Mazas a una mano",
  "Two Hand Maces": "Mazas a dos manos",
  "Quarterstaves": "Bastones de combate",
@@ -1171,5 +1170,6 @@
  "No supports for {0}: none raises a number the planner works out; pick them yourself.": "Sin soportes para {0}: ninguno sube un número que calcule el planificador; elígelos tú.",
  "Second weapon set: {0}.": "Segundo set de armas: {0}.",
  "A new character for the skills you list: the weapon, tree, gear, buffs and supports that give them the most damage and toughness.": "Un personaje nuevo para las habilidades que pongas: el arma, el árbol, el equipo, los beneficios y los soportes que más daño y aguante les dan.",
- "The same, around one skill picked at random, at level {0}. It is saved as a new build; your other builds do not change.": "Lo mismo, en torno a una habilidad al azar, a nivel {0}. Se guarda como build nueva; tus otras builds no cambian."
+ "The same, around one skill picked at random, at level {0}. It is saved as a new build; your other builds do not change.": "Lo mismo, en torno a una habilidad al azar, a nivel {0}. Se guarda como build nueva; tus otras builds no cambian.",
+ "every modifier weighted by what it adds to {0}, the search Path of Building makes. The site only runs it when you are logged in there.": "cada modificador ponderado por lo que suma a {0}, la búsqueda que hace Path of Building. El sitio solo la ejecuta si has iniciado sesión allí."
 }

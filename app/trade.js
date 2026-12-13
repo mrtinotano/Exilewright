@@ -323,6 +323,13 @@ function worth(refs, item, id, now = Date.now()) {
   const item = { PriceLogs: [null, { Price: 70, Time: '2026-11-24T12:00:00.0000000Z' }] };
   console.assert(JSON.stringify(worth(refs, null, 'divine')) === '{"exalted":560,"chaos":16}' && JSON.stringify(worth(refs, item, 'ward-rune', at)) === '{"exalted":70,"chaos":2,"divine":0.125}'
     && worth(refs, item, 'ward-rune', at + 864e5) === null && worth(refs, null, 'ward-rune') === null && worth(null, item, 'divine') === null, 'worth'); }
+// The site's "Exalted Orb Equivalent" goes by its own rates, which let through what is dearer (3 Chaos Orbs under 5
+// exalted): each listing's price checked again at poe2scout's. A currency it has no rate for, or no answer: as the site said
+async function capOf(league, price) {
+  if (!(price?.max > 0) || price.currency) return () => true;
+  const rate = Object.fromEntries(((await scout(league)) || []).map(r => [r.ApiId, r.RelativePrice]));
+  return l => !(rate.exalted > 0 && rate[l.price?.currency] > 0) || l.price.amount * rate[l.price.currency] / rate.exalted <= price.max + 1e-9;
+}
 export const exchangeOf = async (league, id) => worth(...await Promise.all([scout(league), PAID.includes(id) ? null : scout(league, id)]), id);
 // ---------- a skill gem and a waystone: the trade site's own filters of them (its level and quality; a waystone's tier
 // and what it gives: item rarity, pack size, waystone drop chance...), from the "label: number" lines of the copied
@@ -418,10 +425,10 @@ export async function priceOf({ league, r, text = '', state = 'available', near 
 // tick(text key, args): progress. -> { found: [{ ...listing, value, plan }] best first, searches: [{ plan, id, total }],
 // unread (listed items the app has no base for), errors: [TradeError] }
 export async function findGear({ league, cls, slot, items, value, wants, price, req, state, per = 10, tick }) {
-  const todo = plans({ cls, wants, price, state }), out = { found: [], searches: [], unread: 0, errors: [] }, seen = new Set();
+  const todo = plans({ cls, wants, price, state }), out = { found: [], searches: [], unread: 0, errors: [] }, seen = new Set(), cap = await capOf(league, price);
   for (const plan of todo) {
     tick?.('Searching the trade site ({0} of {1})…', out.searches.length + out.errors.length + 1, todo.length);
-    if (!await search(out, seen, { league, slot, items, value, per, req, tick }, plan) && out.errors.at(-1)?.kind !== 'site') break;   // the site turned this search down: the others may still run
+    if (!await search(out, seen, { league, slot, items, value, per, req, cap, tick }, plan) && out.errors.at(-1)?.kind !== 'site') break;   // the site turned this search down: the others may still run
   }
   out.found.sort((a, b) => (b.value ?? -Infinity) - (a.value ?? -Infinity));
   return out;
@@ -477,14 +484,14 @@ export async function findBetter({ league, item, base, skip = [], price, req, st
     body.query.stats = stats; cap = seen.size + READ; s = await call(url, body); const had = seen.size; take(); full += seen.size - had;
     for (const k of fewer(n)) { if (seen.size >= cap) break; body.query.stats = atLeast(stats, k); need = k; s = await call(url, body); take(); }
   }
-  const found = [];
+  const found = [], ok = await capOf(league, price);
   tick?.('Reading {0} items…', seen.size);
   for (const { ids, q } of groups) for (let i = 0; i < ids.length; i += 10)
-    found.push(...((await call(`fetch?ids=${ids.slice(i, i + 10).join()}&query=${q}`)).result || []).map(r => r && readListing(r)).filter(l => l?.item && fits(req, l)));
+    found.push(...((await call(`fetch?ids=${ids.slice(i, i + 10).join()}&query=${q}`)).result || []).map(r => r && readListing(r)).filter(l => l?.item && fits(req, l) && ok(l)));
   return { found, body, left, more, ...need && seen.size > full && { need, of: n, full } };
 }
 // one search: its first `per` listings not read yet, each rated with the item on the build; false when it failed
-async function search(out, seen, { league, slot, items, value, per, req, tick }, plan) {
+async function search(out, seen, { league, slot, items, value, per, req, cap, tick }, plan) {
   try {
     const s = await call('search?league=' + encodeURIComponent(league), plan.body);
     out.searches.push({ plan, id: s.id, total: s.total });
@@ -494,7 +501,7 @@ async function search(out, seen, { league, slot, items, value, per, req, tick },
     tick?.('Reading {0} items…', ids.length);
     for (const r of (await call(`fetch?ids=${ids.join()}&query=${encodeURIComponent(s.id)}`)).result || []) {
       const l = r && readListing(r);
-      if (!l || !fits(req, l)) continue;
+      if (!l || !fits(req, l) || !cap(l)) continue;
       if (!l.item || !l.slots.includes(slotType(slot))) { out.unread++; continue; }
       out.found.push({ ...l, value: value({ ...items, [slot]: l.item }), plan });
     }
@@ -510,10 +517,10 @@ async function search(out, seen, { league, slot, items, value, per, req, tick },
 export async function findLike({ league, cls, unique, base, slot, items, value, lines, price, req, state, tick }) {
   const { stats, n, left } = await asLines(lines);
   const body = { query: { status: { option: state }, ...unique && { name: unique, type: base }, stats, filters: filters(cls, price) }, sort: DEAREST };
-  const out = { found: [], searches: [], unread: 0, errors: [], body, left };
-  await search(out, new Set(), { league, slot, items, value, per: 10, req, tick }, { body });
+  const out = { found: [], searches: [], unread: 0, errors: [], body, left }, cap = await capOf(league, price);
+  await search(out, new Set(), { league, slot, items, value, per: 10, req, cap, tick }, { body });
   for (const k of fewer(n)) { if (out.found.length || out.errors.length || out.searches.at(-1)?.total) break; body.query.stats = atLeast(stats, k); out.need = k; out.of = n;
-    await search(out, new Set(), { league, slot, items, value, per: 10, req, tick }, { body }); }
+    await search(out, new Set(), { league, slot, items, value, per: 10, req, cap, tick }, { body }); }
   out.found.reverse();
   return out;
 }

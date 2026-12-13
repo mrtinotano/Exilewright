@@ -565,7 +565,6 @@
  "{0} listed items were left out: the planner does not have their base or they go in another slot.": "Пропущено выставленных предметов: {0} — у планировщика нет их базы или они идут в другую ячейку.",
  "Nothing listed matches. Try another league, a higher price or \"Any\" seller.": "Ничего подходящего не выставлено. Попробуйте другую лигу, более высокую цену или продавца «Любой».",
  "Open the weighted search on the trade site": "Открыть взвешенный поиск на торговом сайте",
- "every modifier weighted by what it is worth to this build, the search Path of Building makes. The site only runs it when you are logged in there.": "каждый модификатор взвешен по его ценности для этого билда — такой поиск делает Path of Building. Сайт выполняет его, только если вы там вошли в учётную запись.",
  "One Hand Maces": "Одноручные булавы",
  "Two Hand Maces": "Двуручные булавы",
  "Quarterstaves": "Боевые посохи",
@@ -1171,5 +1170,6 @@
  "No supports for {0}: none raises a number the planner works out; pick them yourself.": "Без поддержек для {0}: ни одна не повышает число, которое считает планировщик; выберите их сами.",
  "Second weapon set: {0}.": "Второй комплект оружия: {0}.",
  "A new character for the skills you list: the weapon, tree, gear, buffs and supports that give them the most damage and toughness.": "Новый персонаж для указанных умений: оружие, дерево, снаряжение, положительные эффекты и поддержки, дающие им больше всего урона и живучести.",
- "The same, around one skill picked at random, at level {0}. It is saved as a new build; your other builds do not change.": "То же самое вокруг случайного умения, на уровне {0}. Сохраняется как новый билд; другие билды не меняются."
+ "The same, around one skill picked at random, at level {0}. It is saved as a new build; your other builds do not change.": "То же самое вокруг случайного умения, на уровне {0}. Сохраняется как новый билд; другие билды не меняются.",
+ "every modifier weighted by what it adds to {0}, the search Path of Building makes. The site only runs it when you are logged in there.": "каждый модификатор взвешен по тому, что он добавляет к показателю «{0}», — такой поиск делает Path of Building. Сайт выполняет его, только если вы там вошли в учётную запись."
 }

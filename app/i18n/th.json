@@ -565,7 +565,6 @@
  "{0} listed items were left out: the planner does not have their base or they go in another slot.": "ไอเทมที่ลงขาย {0} ชิ้นถูกตัดออก: ตัววางแผนไม่มีเบสของมันหรือมันใส่ในช่องอื่น",
  "Nothing listed matches. Try another league, a higher price or \"Any\" seller.": "ไม่มีของที่ลงขายตรงกัน ลองลีกอื่น ราคาสูงขึ้น หรือผู้ขาย «ทั้งหมด»",
  "Open the weighted search on the trade site": "เปิดการค้นหาแบบถ่วงน้ำหนักบนเว็บเทรด",
- "every modifier weighted by what it is worth to this build, the search Path of Building makes. The site only runs it when you are logged in there.": "ม็อดทุกตัวถ่วงน้ำหนักตามค่าที่มีต่อบิลด์นี้ เป็นการค้นหาแบบเดียวกับที่ Path of Building ทำ เว็บจะรันให้เมื่อคุณล็อกอินที่นั่นเท่านั้น",
  "One Hand Maces": "กระบองมือเดียว",
  "Two Hand Maces": "กระบองสองมือ",
  "Quarterstaves": "ไม้พลองวรยุทธ์",
@@ -1171,5 +1170,6 @@
  "No supports for {0}: none raises a number the planner works out; pick them yourself.": "ไม่มีหินเสริมสำหรับ {0}: ไม่มีอันใดเพิ่มตัวเลขที่ตัววางแผนคำนวณ เลือกเองได้เลย",
  "Second weapon set: {0}.": "ชุดอาวุธที่สอง: {0}",
  "A new character for the skills you list: the weapon, tree, gear, buffs and supports that give them the most damage and toughness.": "ตัวละครใหม่สำหรับสกิลที่คุณใส่: อาวุธ ต้นไม้ อุปกรณ์ บัฟ และหินเสริมที่ให้ความเสียหายและความทนทานสูงสุด",
- "The same, around one skill picked at random, at level {0}. It is saved as a new build; your other builds do not change.": "แบบเดียวกัน โดยใช้สกิลหนึ่งที่สุ่มเลือก ที่เลเวล {0} บันทึกเป็นบิลด์ใหม่ บิลด์อื่นของคุณไม่เปลี่ยน"
+ "The same, around one skill picked at random, at level {0}. It is saved as a new build; your other builds do not change.": "แบบเดียวกัน โดยใช้สกิลหนึ่งที่สุ่มเลือก ที่เลเวล {0} บันทึกเป็นบิลด์ใหม่ บิลด์อื่นของคุณไม่เปลี่ยน",
+ "every modifier weighted by what it adds to {0}, the search Path of Building makes. The site only runs it when you are logged in there.": "ม็อดทุกตัวถ่วงน้ำหนักตามที่เพิ่มให้ {0} เป็นการค้นหาแบบเดียวกับที่ Path of Building ทำ เว็บจะรันให้เมื่อคุณล็อกอินที่นั่นเท่านั้น"
 }

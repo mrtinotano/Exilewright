@@ -565,7 +565,6 @@
  "{0} listed items were left out: the planner does not have their base or they go in another slot.": "{0} itens anunciados ficaram de fora: o planejador não tem a base deles ou eles vão em outro espaço.",
  "Nothing listed matches. Try another league, a higher price or \"Any\" seller.": "Nada anunciado corresponde. Tente outra liga, um preço maior ou o vendedor \"Qualquer\".",
  "Open the weighted search on the trade site": "Abrir a busca ponderada no site de troca",
- "every modifier weighted by what it is worth to this build, the search Path of Building makes. The site only runs it when you are logged in there.": "cada modificador ponderado pelo que vale para esta build, a busca que o Path of Building faz. O site só a executa quando você está conectado nele.",
  "One Hand Maces": "Maças de Uma Mão",
  "Two Hand Maces": "Maças de Duas Mãos",
  "Quarterstaves": "Bastões",
@@ -1171,5 +1170,6 @@
  "No supports for {0}: none raises a number the planner works out; pick them yourself.": "Sem reforços para {0}: nenhum aumenta um número que o planejador calcula; escolha-os você.",
  "Second weapon set: {0}.": "Segundo conjunto de armas: {0}.",
  "A new character for the skills you list: the weapon, tree, gear, buffs and supports that give them the most damage and toughness.": "Um personagem novo para as habilidades que você listar: a arma, a árvore, o equipamento, os bônus e os reforços que mais dano e robustez lhes dão.",
- "The same, around one skill picked at random, at level {0}. It is saved as a new build; your other builds do not change.": "O mesmo, em torno de uma habilidade sorteada, no nível {0}. É salvo como build nova; suas outras builds não mudam."
+ "The same, around one skill picked at random, at level {0}. It is saved as a new build; your other builds do not change.": "O mesmo, em torno de uma habilidade sorteada, no nível {0}. É salvo como build nova; suas outras builds não mudam.",
+ "every modifier weighted by what it adds to {0}, the search Path of Building makes. The site only runs it when you are logged in there.": "cada modificador ponderado pelo que soma a {0}, a busca que o Path of Building faz. O site só a executa quando você está conectado nele."
 }
