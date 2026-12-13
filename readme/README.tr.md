@@ -202,6 +202,8 @@ ekipman ve planlayıcının sayıları.
 - **İstediğinde yapılandırmayı değiştirir:** sahip olduklarından yollarıyla birlikte pasifler, sınıf ve yükseliş,
   yetenekler ve destekler, adıyla ya da oyundaki metniyle ekipman. Her değişiklik senin tıklamaların gibi denetlenir
   ve her değişiklik turu bir Geri Al (Ctrl+Z) adımıdır.
+- **Eşya yapar ve karşılaştırır:** tabanının alabileceği değiştiricilerle, en iyi değerlerinde nadir ya da büyülü bir
+  eşya; seçmek için bir değişikliği dener ve ardından planlayıcının sayılarını okur.
 - **Harcadıkları:** her yanıt kendi token sayısını gösterir; API anahtarıyla, sağlayıcının liste fiyatıyla aşağı
   yukarı ne tuttuğunu; aboneliğinle, planın sınırlarının ne kadarının kullanıldığını ve ne zaman yenileneceğini.
   **Durdur** bir yanıtı yarıda keser.

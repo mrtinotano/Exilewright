@@ -202,6 +202,8 @@ y los números del planificador.
 - **Cambia la build si se lo pides:** pasivas con su camino desde lo que tienes, clase y ascendencia, habilidades y
   soportes, equipo por su nombre o por su texto del juego. Cada cambio se comprueba como tus propios clics, y cada
   ronda de cambios es un paso de Deshacer (Ctrl+Z).
+- **Fabrica objetos y compara:** un objeto raro o mágico con los modificadores que puede tener su base, en su mejor
+  valor; para elegir, prueba un cambio y lee los números del planificador después.
 - **Lo que gasta:** cada respuesta muestra sus tokens; con clave de API, lo que costó aproximadamente al precio de
   lista del proveedor; con tu suscripción, cuánto llevas usado de los límites del plan y cuándo se renuevan.
   **Detener** corta una respuesta a medias.

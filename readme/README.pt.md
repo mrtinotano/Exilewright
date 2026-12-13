@@ -203,6 +203,8 @@ modificadores e os números do planejador.
 - **Muda a build quando você pede:** passivas com o caminho a partir do que você tem, classe e ascendência,
   habilidades e suportes, equipamento pelo nome ou pelo texto do jogo. Cada mudança é verificada como os seus próprios
   cliques, e cada rodada de mudanças é um passo de Desfazer (Ctrl+Z).
+- **Cria itens e compara:** um item raro ou mágico com os modificadores que a base pode ter, no melhor valor; para
+  escolher, testa uma mudança e lê os números do planejador depois.
 - **O que gasta:** cada resposta mostra seus tokens; com chave de API, quanto custou aproximadamente pelo preço de
   tabela do provedor; com a sua assinatura, quanto dos limites do plano já foi usado e quando eles renovam. **Parar**
   interrompe uma resposta no meio.

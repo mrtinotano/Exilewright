@@ -5,7 +5,7 @@ import { statLines, shownLines, NAMES } from './stats.js';
 import { renderChar, skillTip } from './charpanel.js';
 import { useSumOf, gemName, withConds, skill, withSupports, character, attributes, recovery, snapshot, QUESTS, questPick, questStats, requiredLevel, skillStats, auraStats, linkMetas, usedBy, byHand, reservation, rageOf, ailmentDefence, inc, GEM, actGem, actData, tributeOf, subsOf, dealt, gemStats, typeSets, fitsGem } from './calc.js';
 import { PLACED, enemy, search as findEnemies, enemyStats, attacksOf, attackOf, versusPlayer, versusEnemy, RARITIES, rarityOf, MON_MODS, MAP, setMap, mapPlayer } from './enemies.js';
-import { SLOTS, SQ_SLOTS, initItems, slotOpen, gearStats, wornItems, statsOf, radiusOf, itemView, setNames, flaskOf, charmOf, swapSet, pieceDef, isQuiver, isFocus, baseOf, known, parseItem, newItem, wear, keep as stashItem, slotType, itemNames, parseWaystone, formsOf, radiusNamed, socketStats, SOCKETABLES, CHAKRA } from './items.js';
+import { SLOTS, SQ_SLOTS, initItems, slotOpen, gearStats, wornItems, statsOf, radiusOf, itemView, setNames, flaskOf, charmOf, swapSet, pieceDef, isQuiver, isFocus, baseOf, known, parseItem, newItem, wear, keep as stashItem, slotType, itemNames, parseWaystone, formsOf, radiusNamed, socketStats, SOCKETABLES, CHAKRA, rollable, itemParts } from './items.js';
 import { initSkills } from './skills.js';
 import { initOpt } from './optview.js';
 import { initChat } from './chat.js';
@@ -1032,16 +1032,21 @@ function aiOp(b, o) {
   if (what === 'find') {   // names to use: passives by their name or what they do, skill and support gems, uniques and bases
     const q = fold(s(o.text)), kind = s(o.kind); if (!q) return 'find: give a text';
     const has = new Set([...b.nodes, ...b.ascNodes]), away = id => has.has(id) ? 0 : preview(id, b).filter(n => !N[n].option && !isRoot(n)).length || Infinity;   // points to it from what is allocated
-    const L = kind === 'passive' ? visible().filter(id => !isRoot(id) && (N[id].type !== 'small' || N[id].ascendancy) && (!N[id].ascendancy || N[id].ascendancy === b.asc) && searchText(id).includes(q))
+    const ownAsc = id => N[id].ascendancy && (q === 'ascendancy' || nameIs(ascs.find(a => a.name === N[id].ascendancy), s(o.text)));   // "ascendancy" or its name: every passive of it
+    const bn = kind === 'mod' && itemNames().find(n => fold(n) === q), base = bn && newItem(bn)?.base;
+    const L = kind === 'passive' ? visible().filter(id => !isRoot(id) && (N[id].type !== 'small' || N[id].ascendancy) && (!N[id].ascendancy || N[id].ascendancy === b.asc) && (searchText(id).includes(q) || ownAsc(id)))
         .map(id => [id, away(id)]).sort((x, y) => x[1] - y[1])
         .map(([id, d]) => `${N[id].name} (${N[id].ascendancy ? 'ascendancy ' : ''}${N[id].type}, ${!d ? 'allocated' : d === Infinity ? 'not reachable' : d + ' points away'}): ${statLines(nodeStats(id)).join('; ')}`)
       : kind === 'skill' || kind === 'support' ? gems.filter(g => (kind === 'support') === (GEM[g.name]?.kind === 'support') && !g.nodes && (fold(g.name).includes(q) || fold(tn(g)).includes(q))).map(g => g.name)
-      : kind === 'item' ? itemNames().filter(n => fold(n).includes(q)) : null;
-    if (!L) return 'find: kind is passive, skill, support or item';
-    return `find ${kind} "${o.text}": ${L.slice(0, 25).join(' | ') || 'nothing'}${L.length > 25 ? ` (+${L.length - 25} more)` : ''}`;
+      : kind === 'item' ? itemNames().filter(n => fold(n).includes(q))
+      : kind === 'mod' ? base ? rollable(base).map(m => `${itemParts({ base, mods: [m] }).expl.join(' / ')} (${m.affix})`) : [] : null;
+    if (!L) return 'find: kind is passive, skill, support, item or mod';
+    const max = kind === 'mod' ? 80 : 25;
+    return `find ${kind} "${o.text}": ${L.slice(0, max).join(' | ') || (kind === 'mod' ? 'no such base (give its exact name)' : 'nothing')}${L.length > max ? ` (+${L.length - max} more)` : ''}`;
   }
   if (what === 'allocate' || what === 'deallocate') {
-    const name = s(o.passive), ids = visible().filter(id => nameIs(N[id], name) && !isRoot(id) && (!N[id].ascendancy || N[id].ascendancy === b.asc));
+    const name = s(o.passive), side = typeof o.ascendancy === 'boolean' ? o.ascendancy : null;   // names repeat between the tree and an ascendancy (a small "Energy Shield"): true or false says which
+    const ids = visible().filter(id => nameIs(N[id], name) && !isRoot(id) && (!N[id].ascendancy || N[id].ascendancy === b.asc) && (side == null || !!N[id].ascendancy === side));
     if (!ids.length) return `${what} "${name}": no such passive for this class (use find)`;
     const has = new Set([...b.nodes, ...b.ascNodes]);
     if (what === 'deallocate') {
@@ -1054,7 +1059,7 @@ function aiOp(b, o) {
     const [id, p] = best, asc = !!N[id].ascendancy, cost = p.filter(n => !N[n].option && !isRoot(n)).length;
     const left = asc ? TOTAL.asc - ascPaid(b) : TOTAL.tree - Math.max(0, b.nodes.length - 1);
     if (cost > left) return `allocate "${name}": needs ${cost} points, ${left} left`;
-    toggle(b, id); return `allocated "${name}" with ${cost} points (its path: ${p.map(n => N[n].name).join(', ')}); ${left - cost} ${asc ? 'ascendancy ' : ''}points left`;
+    toggle(b, id); return `allocated "${name}" (${asc ? 'ascendancy' : 'tree'} passive) with ${cost} points (its path: ${p.map(n => N[n].name).join(', ')}); ${left - cost} ${asc ? 'ascendancy ' : ''}points left`;
   }
   if (what === 'class') {   // a class, and an ascendancy of it ('' or none: the class alone)
     const A = ascs.find(a => nameIs(a, s(o.ascendancy))), cls = CLASSES.find(c => fold(c) === fold(s(o.class)) || nameIs({ name: c, ...ascs.find(a => a.class === c)?.class_names }, s(o.class))) || A?.class;
@@ -1096,7 +1101,7 @@ function aiOp(b, o) {
     const r = s(o.item) ? parseItem(s(o.item)) : null, it = r ? (r.name ? { ...r.item, name: r.name } : r.item) : s(o.name) && itemNames().find(n => fold(n) === fold(s(o.name))) && newItem(itemNames().find(n => fold(n) === fold(s(o.name))));
     if (!it) return `equip ${slot}: not an item the app knows (text as the game copies it, or a unique or base name from find)`;
     if (!baseOf(it)?.slots?.includes(slotType(slot))) return `equip ${slot}: ${it.unique || it.base} does not go there`;
-    wear(b, slot, it); return `equipped ${it.unique || it.name || it.base} in ${slot}${r?.missed.length ? `; lines not understood: ${r.missed.join(' | ')}` : ''}`;
+    wear(b, slot, it); return `equipped ${it.unique || it.name || it.base} in ${slot}${r && !it.unique ? ` with ${it.mods.length} modifiers` : ''}${r?.missed.length ? `; lines not understood: ${r.missed.join(' | ')}` : ''}`;
   }
   if (what === 'unequip') { const slot = s(o.slot); if (!b.items?.[slot]) return `unequip ${slot}: nothing there`; stashItem(b, b.items[slot]); delete b.items[slot]; return `unequipped ${slot}`; }
   return `unknown action "${what}"`;

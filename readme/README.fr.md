@@ -203,6 +203,8 @@ les chiffres du planificateur.
 - **L'IA modifie le build quand vous le demandez :** passifs avec leur chemin depuis ce que vous avez, classe et
   ascension, aptitudes et soutiens, équipement par son nom ou par son texte du jeu. Chaque changement est vérifié
   comme vos propres clics, et chaque série de changements est une étape d'Annuler (Ctrl+Z).
+- **L'IA fabrique des objets et compare :** un objet rare ou magique avec les modificateurs que sa base peut avoir, à leur
+  meilleure valeur ; pour choisir, elle essaie un changement et lit ensuite les chiffres du planificateur.
 - **Ce qu'elle consomme :** chaque réponse affiche ses tokens ; avec une clé d'API, son coût approximatif au prix
   catalogue du fournisseur ; avec votre abonnement, la part des limites du forfait déjà utilisée et quand elles se
   renouvellent. **Arrêter** interrompt une réponse en cours.

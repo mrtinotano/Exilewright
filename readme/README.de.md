@@ -205,6 +205,9 @@ Ausrüstung mit ihren Modifikatoren und die Zahlen des Planers.
 - **Sie ändert den Build, wenn du sie darum bittest:** Passive mit ihrem Weg von dem, was du hast, Klasse und
   Aszendenz, Fertigkeiten und Unterstützungen, Ausrüstung per Name oder per Text aus dem Spiel. Jede Änderung wird wie
   deine eigenen Klicks geprüft, und jede Runde davon ist ein Schritt von Rückgängig (Strg+Z).
+- **Sie stellt Gegenstände her und vergleicht:** einen seltenen oder magischen Gegenstand mit den Modifikatoren, die
+  seine Basis haben kann, mit dem besten Wert; zum Auswählen probiert sie eine Änderung aus und liest danach die Zahlen
+  des Planers.
 - **Was sie verbraucht:** Jede Antwort zeigt ihre Tokens; mit API-Schlüssel ungefähr, was sie zum Listenpreis des
   Anbieters gekostet hat; mit deinem Abo, wie viel der Limits verbraucht ist und wann sie sich erneuern. **Stoppen**
   beendet eine Antwort mittendrin.

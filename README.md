@@ -202,6 +202,8 @@ numbers.
 - **It changes the build when you ask:** passives with their path from what you have, class and ascendancy, skills and
   supports, gear by its name or by its text from the game. Each change is checked like your own clicks, and each round
   of them is one Undo step (Ctrl+Z).
+- **It makes items and compares:** a rare or magic item with the modifiers its base can roll, at their best roll; to
+  choose, it tries a change and reads the planner's numbers after it.
 - **What it spends:** each answer shows its tokens; with an API key, about what it cost at the provider's list price;
   with your subscription, how much of the plan's limits is used and when they renew. **Stop** ends an answer halfway.
 - **History:** each chat is kept on this computer, to open it again and go on with it, or to delete it once you no
