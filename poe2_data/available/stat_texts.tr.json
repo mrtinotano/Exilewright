@@ -1324,6 +1324,30 @@
  },
  {
   "stats": [
+   "support_meginord_damage_+%_final"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "Supported Skills deal {0}% more Damage",
+    "h": []
+   },
+   {
+    "c": [
+     "#|-1"
+    ],
+    "t": "Supported Skills deal {0}% less Damage",
+    "h": [
+     "negate",
+     "1"
+    ]
+   }
+  ]
+ },
+ {
+  "stats": [
    "base_life_gain_per_target"
   ],
   "rows": [

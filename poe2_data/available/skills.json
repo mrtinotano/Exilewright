@@ -5671,9 +5671,6 @@
     "Spears",
     "Flails"
    ],
-   "flags": [
-    "cannot_damage_bell_or_anvil"
-   ],
    "parts": {
     "BrinerotConduitImpactExplosionPlayer": {
      "constant": {
@@ -6136,7 +6133,10 @@
       "Cooldown"
      ],
      "cast_time_ms": 1000,
-     "csd": "data/statdescriptions/specific_skill_stat_descriptions/brinerot_conduit_arcing_lightning.csd"
+     "csd": "data/statdescriptions/specific_skill_stat_descriptions/brinerot_conduit_arcing_lightning.csd",
+     "flags": [
+      "cannot_damage_bell_or_anvil"
+     ]
     }
    },
    "hit": {
@@ -11348,9 +11348,6 @@
    "duration_ms": null,
    "projectile_collision": null,
    "weapons": null,
-   "flags": [
-    "base_lightning_damage_can_electrocute"
-   ],
    "parts": {
     "CulturalBannerKalguurRuneExplosionPlayer": {
      "constant": {
@@ -11628,7 +11625,10 @@
       "Lightning"
      ],
      "cast_time_ms": 1000,
-     "csd": "data/statdescriptions/specific_skill_stat_descriptions/cultural_banner_kalguur_rune/statset_1.csd"
+     "csd": "data/statdescriptions/specific_skill_stat_descriptions/cultural_banner_kalguur_rune/statset_1.csd",
+     "flags": [
+      "base_lightning_damage_can_electrocute"
+     ]
     }
    },
    "meta_support": null,
@@ -15763,9 +15763,6 @@
    "weapons": [
     "Bows"
    ],
-   "flags": [
-    "always_pierce"
-   ],
    "parts": {
     "PerfectSquallLargePlayer": {
      "constant": {
@@ -15970,7 +15967,10 @@
       "Sustained"
      ],
      "cast_time_ms": 1000,
-     "csd": "data/statdescriptions/specific_skill_stat_descriptions/perfect_squall/statset_1.csd"
+     "csd": "data/statdescriptions/specific_skill_stat_descriptions/perfect_squall/statset_1.csd",
+     "flags": [
+      "always_pierce"
+     ]
     },
     "PerfectSquallSmallPlayer": {
      "constant": {
@@ -16176,7 +16176,10 @@
       "Sustained"
      ],
      "cast_time_ms": 1000,
-     "csd": "data/statdescriptions/specific_skill_stat_descriptions/perfect_squall/statset_2.csd"
+     "csd": "data/statdescriptions/specific_skill_stat_descriptions/perfect_squall/statset_2.csd",
+     "flags": [
+      "always_pierce"
+     ]
     }
    },
    "meta_support": null,
@@ -46623,9 +46626,6 @@
    "duration_ms": null,
    "projectile_collision": null,
    "weapons": null,
-   "flags": [
-    "always_pierce"
-   ],
    "parts": {
     "ElementalExpressionColdPlayer": {
      "constant": {
@@ -46782,7 +46782,10 @@
       "Attack"
      ],
      "cast_time_ms": 0,
-     "csd": "data/statdescriptions/specific_skill_stat_descriptions/elemental_expression/statset_2.csd"
+     "csd": "data/statdescriptions/specific_skill_stat_descriptions/elemental_expression/statset_2.csd",
+     "flags": [
+      "always_pierce"
+     ]
     },
     "ElementalExpressionLightningPlayer": {
      "constant": {
@@ -47013,6 +47016,25 @@
     "support_hide_of_helbrym_gain_guard_from_%_of_damage_taken": 50,
     "support_hide_of_helbrym_gain_rage_from_%_of_damage_taken": 3,
     "_cost_multiplier": 130
+   },
+   "levels": {
+    "1": {}
+   },
+   "radius": null,
+   "projectile": false,
+   "projectile_speed": null,
+   "projectile_range": null,
+   "duration_ms": null,
+   "projectile_collision": null,
+   "weapons": null,
+   "meta_support": null
+  },
+  "Meginord's Pride": {
+   "cast_time_ms": 1000,
+   "constant": {
+    "active_skill_requires_X_glory": 30,
+    "active_skill_generates_mp_%_glory_per_attack_hit": 50,
+    "support_meginord_damage_+%_final": 20
    },
    "levels": {
     "1": {}
@@ -58569,9 +58591,6 @@
    "weapons": [
     ""
    ],
-   "flags": [
-    "never_ignite"
-   ],
    "parts": {
     "ExplosiveConcoctionSecondPlayer": {
      "constant": {
@@ -58724,7 +58743,10 @@
       "GroundTargetedProjectile"
      ],
      "cast_time_ms": 1000,
-     "csd": "data/statdescriptions/specific_skill_stat_descriptions/explosive_concoction.csd"
+     "csd": "data/statdescriptions/specific_skill_stat_descriptions/explosive_concoction.csd",
+     "flags": [
+      "never_ignite"
+     ]
     }
    },
    "meta_support": null,
@@ -71898,10 +71920,6 @@
    "duration_ms": null,
    "projectile_collision": null,
    "weapons": null,
-   "flags": [
-    "base_lightning_damage_can_electrocute",
-    "never_shock"
-   ],
    "parts": {
     "ValakosChargeArcPlayer": {
      "constant": {
@@ -72136,7 +72154,11 @@
       "NoAttackOrCastTime"
      ],
      "cast_time_ms": 0,
-     "csd": "data/statdescriptions/specific_skill_stat_descriptions/valakos_charge.csd"
+     "csd": "data/statdescriptions/specific_skill_stat_descriptions/valakos_charge.csd",
+     "flags": [
+      "base_lightning_damage_can_electrocute",
+      "never_shock"
+     ]
     }
    },
    "meta_support": null,
@@ -93486,9 +93508,6 @@
     "One Hand Swords",
     "Two Hand Swords"
    ],
-   "flags": [
-    "never_shock"
-   ],
    "parts": {
     "ChargedSlashReadyStancePlayer": {
      "constant": {
@@ -93647,7 +93666,10 @@
       "ProjectilesNotFromUser"
      ],
      "cast_time_ms": 1000,
-     "csd": "data/statdescriptions/specific_skill_stat_descriptions/charged_slash/statset_1.csd"
+     "csd": "data/statdescriptions/specific_skill_stat_descriptions/charged_slash/statset_1.csd",
+     "flags": [
+      "never_shock"
+     ]
     },
     "ChargedSlashReadyStanceBeamPlayer": {
      "constant": {
@@ -93803,7 +93825,10 @@
       "ProjectilesNotFromUser"
      ],
      "cast_time_ms": 1000,
-     "csd": "data/statdescriptions/specific_skill_stat_descriptions/charged_slash/statset_2.csd"
+     "csd": "data/statdescriptions/specific_skill_stat_descriptions/charged_slash/statset_2.csd",
+     "flags": [
+      "never_shock"
+     ]
     }
    },
    "meta_support": null,
@@ -108127,9 +108152,6 @@
    "weapons": [
     "Talismans"
    ],
-   "flags": [
-    "cannot_gain_power_charges_during_skill"
-   ],
    "part": {
     "skill_main_hand_total_attack_fire_damage_permyriad_to_add_as_unscalable_damage_to_oil_ground_ignite": 10000
    },
@@ -108288,7 +108310,10 @@
       "Duration"
      ],
      "cast_time_ms": 1000,
-     "csd": "data/statdescriptions/specific_skill_stat_descriptions/oil_barrage/statset_2.csd"
+     "csd": "data/statdescriptions/specific_skill_stat_descriptions/oil_barrage/statset_2.csd",
+     "flags": [
+      "cannot_gain_power_charges_during_skill"
+     ]
     }
    },
    "meta_support": null,
@@ -114258,7 +114283,6 @@
     "Spears"
    ],
    "flags": [
-    "base_consume_enemy_shock_on_hit",
     "never_shock"
    ],
    "parts": {
@@ -114454,7 +114478,11 @@
       "AttackInPlace"
      ],
      "cast_time_ms": 1000,
-     "csd": "data/statdescriptions/specific_skill_stat_descriptions/primal_strikes.csd"
+     "csd": "data/statdescriptions/specific_skill_stat_descriptions/primal_strikes.csd",
+     "flags": [
+      "base_consume_enemy_shock_on_hit",
+      "never_shock"
+     ]
     },
     "PrimalStrikesStagWavePlayer": {
      "constant": {
@@ -154285,7 +154313,6 @@
     "Quarterstaves"
    ],
    "flags": [
-    "always_pierce",
     "global_always_hit"
    ],
    "parts": {
@@ -154436,7 +154463,11 @@
       "AttackInPlace",
       "Wind"
      ],
-     "cast_time_ms": 1000
+     "cast_time_ms": 1000,
+     "flags": [
+      "always_pierce",
+      "global_always_hit"
+     ]
     }
    },
    "meta_support": null,
@@ -168084,7 +168115,6 @@
     "Quarterstaves"
    ],
    "flags": [
-    "cannot_knockback",
     "never_freeze"
    ],
    "parts": {
@@ -168279,7 +168309,11 @@
       "CreatesFissure"
      ],
      "cast_time_ms": 1000,
-     "csd": "data/statdescriptions/specific_skill_stat_descriptions/glacial_cascade_attack.csd"
+     "csd": "data/statdescriptions/specific_skill_stat_descriptions/glacial_cascade_attack.csd",
+     "flags": [
+      "cannot_knockback",
+      "never_freeze"
+     ]
     }
    },
    "meta_support": null,

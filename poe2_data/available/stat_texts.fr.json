@@ -1324,6 +1324,30 @@
  },
  {
   "stats": [
+   "support_meginord_damage_+%_final"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "Les Aptitudes modifiées ont {0}% Davantage de Dégâts",
+    "h": []
+   },
+   {
+    "c": [
+     "#|-1"
+    ],
+    "t": "Les Aptitudes modifiées ont {0}% de Perte de Dégâts",
+    "h": [
+     "negate",
+     "1"
+    ]
+   }
+  ]
+ },
+ {
+  "stats": [
    "base_life_gain_per_target"
   ],
   "rows": [

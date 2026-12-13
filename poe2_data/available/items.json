@@ -31294,6 +31294,54 @@
    }
   },
   {
+   "name": "Runeforged Overclad Armour",
+   "name_es": "Armadura voluminosa forjada con runas",
+   "name_pt": "Armadura de Revestimento Runiforjada",
+   "name_fr": "Armure surblindée runeforgée",
+   "name_de": "Runengeschmiedete mehrschichtige Rüstung",
+   "name_ru": "Руннокованый доспех рубаки",
+   "name_ja": "ルーンフォージの重装のアーマー",
+   "name_ko": "룬벼림 처형자 방어구",
+   "name_th": "Runeforged Overclad Armour",
+   "name_zh": "符鍛超載護甲",
+   "name_tr": "Ründövümlü Katil Zırhlı Ceketi",
+   "class": "Body Armours",
+   "slots": [
+    "body"
+   ],
+   "level": 73,
+   "domain": 1,
+   "tags": [
+    "armour",
+    "body_armour",
+    "default",
+    "runeforged",
+    "str_dex_armour"
+   ],
+   "implicits": [
+    "BodyArmourImplicitArmourBasedOnEvasion1"
+   ],
+   "armour": {
+    "armour": 136,
+    "evasion": 124,
+    "energy_shield": 0,
+    "movement_speed_%": -400,
+    "ward": 344
+   },
+   "img": "Art/2DItems/Armours/BodyArmours/Basetypes/BodyStrDex13.dds",
+   "size": [
+    2,
+    3
+   ],
+   "flask": null,
+   "weapon": null,
+   "spirit": null,
+   "req": {
+    "str": 67,
+    "dex": 67
+   }
+  },
+  {
    "name": "Runeforged Zenith Vestments",
    "name_es": "Vestimenta de cénit forjada con runas",
    "name_pt": "Vestimentas Zênite Runiforjadas",

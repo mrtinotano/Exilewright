@@ -21676,6 +21676,20 @@
    "class": "Body Armours"
   },
   {
+   "name": "Runeforged Overclad Armour",
+   "name_es": "Armadura voluminosa forjada con runas",
+   "name_pt": "Armadura de Revestimento Runiforjada",
+   "name_fr": "Armure surblindée runeforgée",
+   "name_de": "Runengeschmiedete mehrschichtige Rüstung",
+   "name_ru": "Руннокованый доспех рубаки",
+   "name_ja": "ルーンフォージの重装のアーマー",
+   "name_ko": "룬벼림 처형자 방어구",
+   "name_th": "Runeforged Overclad Armour",
+   "name_zh": "符鍛超載護甲",
+   "name_tr": "Ründövümlü Katil Zırhlı Ceketi",
+   "class": "Body Armours"
+  },
+  {
    "name": "Runeforged Pilgrim Vestments",
    "name_es": "Vestimenta de peregrino forjada con runas",
    "name_pt": "Vestimentas do Peregrino Runiforjadas",
@@ -33545,6 +33559,20 @@
    "name_th": "Zerphi's Infamy",
    "name_zh": "澤佛伊的惡名",
    "name_tr": "Zerphi'nin Kötü Şöhreti",
+   "class": "Support Gems"
+  },
+  {
+   "name": "Meginord's Pride",
+   "name_es": "Orgullo de Meginord",
+   "name_pt": "Orgulho de Meginord",
+   "name_fr": "Fierté de Méginord",
+   "name_de": "Meginords Stolz",
+   "name_ru": "Гордость Мегинорда",
+   "name_ja": "メギノルドの誇り",
+   "name_ko": "메기노드의 자부심",
+   "name_th": "Meginord's Pride",
+   "name_zh": "梅吉諾德的驕傲",
+   "name_tr": "Meginord'un Gururu",
    "class": "Support Gems"
   },
   {

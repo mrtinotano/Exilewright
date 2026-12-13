@@ -1324,6 +1324,30 @@
  },
  {
   "stats": [
+   "support_meginord_damage_+%_final"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "Las habilidades asistidas infligen un {0}% más de daño",
+    "h": []
+   },
+   {
+    "c": [
+     "#|-1"
+    ],
+    "t": "Las habilidades asistidas infligen un {0}% menos de daño",
+    "h": [
+     "negate",
+     "1"
+    ]
+   }
+  ]
+ },
+ {
+  "stats": [
    "base_life_gain_per_target"
   ],
   "rows": [

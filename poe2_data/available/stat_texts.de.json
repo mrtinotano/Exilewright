@@ -1324,6 +1324,30 @@
  },
  {
   "stats": [
+   "support_meginord_damage_+%_final"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "Unterstützte Fertigkeiten verursachen {0}% mehr Schaden",
+    "h": []
+   },
+   {
+    "c": [
+     "#|-1"
+    ],
+    "t": "Unterstützte Fertigkeiten verursachen {0}% weniger Schaden",
+    "h": [
+     "negate",
+     "1"
+    ]
+   }
+  ]
+ },
+ {
+  "stats": [
    "base_life_gain_per_target"
   ],
   "rows": [

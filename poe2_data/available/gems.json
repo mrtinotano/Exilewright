@@ -31721,6 +31721,71 @@
   "gems_only": false
  },
  {
+  "name": "Meginord's Pride",
+  "name_es": "Orgullo de Meginord",
+  "name_pt": "Orgulho de Meginord",
+  "name_fr": "Fierté de Méginord",
+  "name_de": "Meginords Stolz",
+  "name_ru": "Гордость Мегинорда",
+  "name_ja": "メギノルドの誇り",
+  "name_ko": "메기노드의 자부심",
+  "name_th": "Meginord's Pride",
+  "name_zh": "梅吉諾德的驕傲",
+  "name_tr": "Meginord'un Gururu",
+  "id": "Metadata/Items/Gem/SupportGemMeginordsPride",
+  "kind": "support",
+  "tier": 0,
+  "source": "lineage_drop",
+  "tags": [
+   "attack",
+   "lineage",
+   "melee",
+   "support"
+  ],
+  "attr": {
+   "str": 100,
+   "dex": 0,
+   "int": 0
+  },
+  "skill_gems_index": 699,
+  "socket_icon": "Art/2DItems/Gems/New/NewSupport/Lineage/MeginordsPride.dds",
+  "description": "Supports [Melee] [Attack|Attacks] you use yourself, causing them to gain a [Glory] requirement and build [Glory] when [Hit|Hitting] enemies. Supported Skills deal more Damage and inflict [SunderedArmour|Sundered Armour] on targets with [ArmourBreak|Fully Broken Armour]. Cannot support skills which already require [Glory].",
+  "description_es": "Asiste [Attack|ataques] [Melee|cuerpo a cuerpo] que usas tú mismo para que obtengan un requisito de [Glory|gloria] y generen [Glory|gloria] al [Hit|impactar] a los enemigos. Las habilidades asistidas infligen más daño y aplican [SunderedArmour|armadura fisurada] a los objetivos que tienen la [ArmourBreak|armadura completamente rota]. No puede asistir habilidades que ya requieran [Glory|gloria].",
+  "description_pt": "Reforça [Attack|ataques] [Melee|corpo a corpo] usados por você, fazendo com que eles passem a requerer [Glory|glória] e a acumulá-la ao [Hit|atingir] inimigos. As habilidades reforçadas causam mais dano e infligem [SunderedArmour|Armadura Partida] em alvos com [ArmourBreak|armadura destruída]. Não funciona com habilidades que já requeiram [Glory|glória].",
+  "description_fr": "Supports [Melee] [Attack|Attacks] you use yourself, causing them to gain a [Glory] requirement and build [Glory] when [Hit|Hitting] enemies. Supported Skills deal more Damage and inflict [SunderedArmour|Sundered Armour] on targets with [ArmourBreak|Fully Broken Armour]. Cannot support skills which already require [Glory].",
+  "description_de": "Unterstützt [Melee|Nahkampf]-[Attack|Angriffs]fertigkeiten, die Ihr selbst benutzt, wodurch diese eine [Glory|Ruhm]-Anforderung erhalten und [Glory|Ruhm] generieren, wenn Ihr Gegner [Hit|trefft]. Unterstützte Fertigkeiten verursachen mehr Schaden und verursachen bei Zielen mit [ArmourBreak|vollständig zerbrochener Rüstung] [SunderedArmour|verwüstete Rüstung]. Kann keine Fertigkeiten unterstützen, die bereits [Glory|Ruhm] erfordern.",
+  "description_ru": "Усиливает [Attack|атаки] [Melee|ближнего боя], которые вы используете самостоятельно, добавляет им требование к [Glory|славе] и заставляет накапливать [Glory|славу] при [Hit|нанесении удара] по врагу. Усиленные умения наносят больше урона и накладывают [SunderedArmour|Расколотую броню] на цели с [ArmourBreak|полностью разрушенной бронёй]. Не может усиливать умения, уже требующие [Glory|славу].",
+  "description_ja": "プレイヤー自身が使用する[Melee|近接][Attack|アタック]をサポートし、そのスキルが[Glory|グローリー]要求を持つようにし、敵に[Attack|アタック]した時に[Glory|グローリー]を蓄積するようにする。サポートされたスキルのダメージが上昇し、[ArmourBreak|完全アーマー破壊]を付与した対象に[SunderedArmour|アーマー寸断]を付与するようにする。すでに[Glory|グローリー]を必要とするスキルをサポートできない。",
+  "description_ko": "직접 사용하는 [Melee|근접] [Attack|공격]에 적용됩니다. 보조 대상 스킬이[Glory|영광]을 필요로 하고 적 [Hit|명중] 시 [Glory|영광]을 축적합니다. 보조 대상 스킬이 주는 피해가 증폭되고 [ArmourBreak|방어구가 완전히 파괴된] 대상에게 [SunderedArmour|산산조각 난 방어구]를 유발합니다. 이미 [Glory|영광]을 필요로 하는 스킬에는 적용되지 않습니다.",
+  "description_th": "ใช้เสริมการ[Attack|โจมตี][Melee|ประชิด]ที่คุณใช้ด้วยตัวเอง เพื่อให้สกิลนี้ต้องการ[Glory|บารมี]ในการใช้งานและสะสม[Glory|บารมี]เมื่อคุณ[Hit|ปะทะ]ศัตรู สกิลนี้จะสร้างความเสียหายเพิ่มขึ้น อีก และสร้างสถานะ [SunderedArmour|เกราะสะบั้น] ต่อเป้าหมายที่[ArmourBreak|เกราะหักโดยสมบูรณ์]\r\nไม่สามารถเสริม สกิลที่ต้องการ[Glory|บารมี]ตั้งแต่แรก ได้",
+  "description_zh": "輔助由你自身使用的[Melee|近戰][Attack|攻擊]技能，使其獲得[Glory|榮耀]需求，並在[Attack|攻擊]敵人時累積[Glory|榮耀]。被輔助的技能會造成更多傷害，並對處於[ArmourBreak|完全破甲]狀態的目標施加[SunderedArmour|破碎護甲]。無法輔助已有[Glory|榮耀]需求的技能。",
+  "description_tr": "Doğrudan kullandığın [Melee|yakın dövüş] [Attack|saldırılarını] destekler, bir [Glory|görkem] gereksinimi kazandırır ve düşmanlara [Hit|vuruş] yaptığında [Glory|görkem] biriktirmelerini sağlar. Desteklenen yetenekler daha fazla hasar verir ve [ArmourBreak|zırhı tamamen kırılmış] hedeflere [SunderedArmour|yarılmış zırh] uygular. Hâlihazırda [Glory|görkem] gerektiren yetenekleri destekleyemez.",
+  "icon": "Art/2DItems/Gems/New/NewSupport/Lineage/MeginordsPride.dds",
+  "family": [
+   "MeginordsPride"
+  ],
+  "lineage": true,
+  "require": [
+   "Melee",
+   "Attack",
+   "AND"
+  ],
+  "exclude": [
+   "UsedByProxy",
+   "Triggered",
+   "Persistent",
+   "CanGainGlory",
+   "SupportedByMeginordLineage",
+   "NOT",
+   "AND"
+  ],
+  "adds": [
+   "CanGainGlory",
+   "SupportedByMeginordLineage"
+  ],
+  "gems_only": false
+ },
+ {
   "name": "Helbrym's Hide",
   "name_es": "Piel de Helbrym",
   "name_pt": "Couro de Helbrym",

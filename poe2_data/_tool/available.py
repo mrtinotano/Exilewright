@@ -584,7 +584,6 @@ for g in sorted(reversed(gems), key=lambda g: g['source'] == 'gem_cutting'):
     hit = tab(hit_set) if hit_set is not None and (ge_of[hit_set] is not e or idle(e['StatSet'])) else None
     if hit and (r := dict(zip(map(sid, ss_tab[hit_set]['ConstantStats']), ss_tab[hit_set]['ConstantStatsValues'])).get('active_skill_base_area_of_effect_radius')):
         hit['radius'] = r   # its own (Volcanic Steps' 12), for the skill window's radius
-    flags = sorted({k for x in allfx for i in [x['StatSet']] + x['AdditionalStatSets'] for k in map(sid, ss_tab[i]['ImplicitStats']) if PART_FLAG.search(k)})
     # the gem's other parts with damage of their own (Earthshatter's spike, Forge Hammer's fissures): every stat of the
     # part and its multiplier per level, as the skill's (stat_levels)
     # an additional stat set of a granted effect is laid over its main one but for its IgnoredStats: a stat both have adds
@@ -600,6 +599,12 @@ for g in sorted(reversed(gems), key=lambda g: g['source'] == 'gem_cutting'):
     hits_alone = lambda i: thrown and not idle(i) and i in ge_of[i]['AdditionalStatSets'] and idle(ge_of[i]['StatSet'])
     parts = {ss_tab[i]['Id']: {'constant': over(i, c), 'levels': {l: {'_base_multiplier': 10000, **x} for l, x in lv.items()} if hits_alone(i) else lv, **tab(i)} for i in more_sets for c, lv in [stat_levels([] if ge_of[i] in effects else [ge_of[i]], [i])]
              if hits_alone(i) or any('_base_multiplier' in x or 'wild_beast_damage_+%_final' in x or any(k.startswith(('spell_minimum_base_', 'flame_wall_minimum_added_')) or k.startswith('secondary_minimum_base_') and ge_of[i] not in effects or k.endswith('_damage_to_deal_per_minute') for k in x) for x in [c, *lv.values()])}   # an attack's multiplier or a spell's own damage (Volcano's projectiles); Savage Fury's frenzy; a skill it sets off (Infernal Cry's Combust); what Flame Wall adds to the projectiles through it
+    # its on / off rules (never_shock...): the gem's, of every stat set but a part with damage of its own, whose rules are
+    # its own over the gem's (Charged Slash's Readied Spin and its projectiles never Shock; its slash does)
+    flags = sorted({k for x in allfx for i in [x['StatSet']] + x['AdditionalStatSets'] if ss_tab[i]['Id'] not in parts for k in map(sid, ss_tab[i]['ImplicitStats']) if PART_FLAG.search(k)})
+    for i in more_sets:
+        if ss_tab[i]['Id'] in parts and (own := {k for k in map(sid, ss_tab[i]['ImplicitStats']) if PART_FLAG.search(k)}) - set(flags):
+            parts[ss_tab[i]['Id']]['flags'] = sorted(own | set(flags))
     # the rules of its other stat sets without damage of their own, for its hit (Supercharged Slam's Aftershocks); a set
     # with its own damage keeps its own (Toxic Growth's burst poisons, its Pustules' impact does not)
     part, part_levels = {}, {}
