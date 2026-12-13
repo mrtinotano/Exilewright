@@ -183,7 +183,7 @@ Grinding Gear Games 所有；輔助寶石數值的解讀來自 Path of Building 
 - 需要幾分鐘，技能多時更久（兩個約十分鐘）。結果是一個新配置，已儲存並開啟；你原本的配置不會改變。
 
 ## AI 聊天
-<p align="center"><img src="../site/media/chat.webp" width="820" alt="Claude Code 為開啟的配置配點最近的提高最大生命的核心天賦"></p>
+<p align="center"><img src="../site/media/chat.webp" width="820" alt="Claude Code 以增加最多傷害的輔助填滿無情刺穿的兩個空插槽"></p>
 
 有自己的分頁，可與你選擇的 AI 討論目前開啟的配置。每則訊息都會附上規劃器所描述的配置：職業與昇華、天賦、技能與輔助、
 裝備及其詞綴，以及規劃器的數值。

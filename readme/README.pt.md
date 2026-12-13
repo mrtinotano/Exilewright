@@ -188,7 +188,7 @@ Tem sua própria aba. Cria um personagem inteiro novo em torno das habilidades q
   que você tinha não muda.
 
 ## Chat de IA
-<p align="center"><img src="../site/media/chat.webp" width="820" alt="O Claude Code alocando na build aberta a notável de vida máxima mais próxima"></p>
+<p align="center"><img src="../site/media/chat.webp" width="820" alt="O Claude Code preenchendo os dois encaixes livres de Espeto com os reforços que mais dano lhe somam"></p>
 
 Tem sua própria aba, para conversar sobre a build aberta com a IA que você escolher. A cada mensagem ela recebe a
 build como o planejador a descreve: classe e ascendência, passivas, habilidades e suportes, o equipamento com seus

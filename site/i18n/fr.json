@@ -70,5 +70,5 @@
  "chat.title": "Une IA qui travaille sur votre build",
  "chat.text": "Parlez de votre build avec l'IA de votre choix (une sur votre ordinateur, l'API d'un fournisseur avec votre propre clé, ou votre abonnement Claude ou ChatGPT) et demandez-lui de le modifier : passifs, aptitudes et soutiens, équipement. Elle affiche ce que consomme chaque réponse, et vous pouvez l'arrêter à tout moment.",
  "alt.maker": "Le créateur de builds faisant un Duelliste autour d'Hémorragie et de Taillade chargée",
- "alt.chat": "Claude Code allouant au build ouvert le passif notable de vie maximale le plus proche"
+ "alt.chat": "Claude Code remplissant les deux châsses libres de Skewer avec les soutiens qui lui ajoutent le plus de dégâts"
 }

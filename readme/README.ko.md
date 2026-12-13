@@ -181,7 +181,7 @@ macOS에서는 빌드가 `~/Library/Application Support/Exilewright`에 저장�
 - 몇 분이 걸리며, 스킬이 많으면 더 걸립니다(두 개에 약 10분). 결과는 새 빌드로 저장되고 열립니다. 기존 빌드는 바뀌지 않습니다.
 
 ## AI 채팅
-<p align="center"><img src="../site/media/chat.webp" width="820" alt="Claude Code가 열린 빌드에 최대 생명력을 늘리는 가장 가까운 주요 패시브를 찍는 모습"></p>
+<p align="center"><img src="../site/media/chat.webp" width="820" alt="Claude Code가 꿰기의 빈 홈 두 개를 피해를 가장 많이 늘리는 보조로 채우는 모습"></p>
 
 전용 탭에서 열린 빌드에 대해 원하는 AI와 대화합니다. 메시지마다 플래너가 설명하는 빌드(직업과 전직, 패시브, 스킬과 보조 젬,
 장비와 그 속성 부여, 플래너의 수치)를 받습니다.
