@@ -1,4 +1,4 @@
-import { t, esc, tn, fmt, lang, fold } from './i18n.js';
+import { t, esc, tn, fmt, lang, fold, kwPlain } from './i18n.js';
 import { initScene } from './scene.js';
 import { profile, chips } from './skillfx.js';
 import { statLines, shownLines, NAMES } from './stats.js';
@@ -1045,7 +1045,7 @@ function aiOp(b, o) {
   if (what === 'find') {   // names to use: passives by their name or what they do, skill and support gems, uniques and bases
     const q = fold(s(o.text)), kind = s(o.kind), forSkill = kind === 'support' && s(o.skill) && gems.find(g => nameIs(g, s(o.skill)) && GEM[g.name]?.kind !== 'support');
     if (kind === 'support' && s(o.skill) && !forSkill) return `find support: no skill gem "${o.skill}"`;
-    const fits = forSkill && typeSets(forSkill.name), plain = G => (G?.description || '').replace(/\[(?:[^\]|]*\|)?([^\]]*)\]/g, '$1');   // the support's text without the game's markup
+    const fits = forSkill && typeSets(forSkill.name), plain = G => kwPlain(G?.description);   // the support's text without the game's markup
     if (!q && !fits) return 'find: give a text';
     const has = new Set([...b.nodes, ...b.ascNodes]), away = id => has.has(id) ? 0 : preview(id, b).filter(n => !N[n].option && !isRoot(n)).length || Infinity;   // points to it from what is allocated
     const ownAsc = id => N[id].ascendancy && (q === 'ascendancy' || nameIs(ascs.find(a => a.name === N[id].ascendancy), s(o.text)));   // "ascendancy" or its name: every passive of it

@@ -121,13 +121,11 @@ const live = (b, g) => isOn(g) && onSet(b, g) && !OVER.get(b)?.has(g);   // on, 
 // on, so nothing they grant counts (sum: the build's stats before their buffs). The reservation still counts them all,
 // for the character panel to say it
 export function overSpirit(b, sum) {
-  OVER.delete(b);
-  const out = new Set();
+  const out = new Set(); OVER.set(b, out);
   if (!(b.gems || []).some(g => isOn(g) && reservation(g, sum, b, false, 0) > 0)) return out;
   const c = character(b, sum);
   let used = 0;
   for (const g of b.gems) { const r = isOn(g) ? reservation(g, sum, b, false, c.life || 0) : 0; if (r > 0 && used + r > c.spirit) out.add(g); else used += r; }
-  if (out.size) OVER.set(b, out);
   return out;
 }
 export const overOf = b => OVER.get(b) || new Set();
