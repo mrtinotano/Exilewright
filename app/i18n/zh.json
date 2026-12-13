@@ -1172,5 +1172,6 @@
  "The buffs that raise damage and toughness the most: {0}.": "最能提高傷害與坦度的持續效果：{0}。",
  "{0}: they share their kind of damage with {1}; what they add, the calculation cannot weigh.": "{0}：與 {1} 的傷害類型相同；它們增加的部分，計算無法衡量。",
  "Movement: {0}, with the second weapon set ({1}): the weapon in hand cannot use one.": "移動：{0}，用第二武器套裝（{1}）：手上的武器無法使用任何移動技能。",
- "How it was made is also in its notes.": "製作方式也寫在它的筆記裡。"
+ "How it was made is also in its notes.": "製作方式也寫在它的筆記裡。",
+ "{0} gets no supports: of those it can take, none raises a number the planner works out; pick them yourself.": "{0} 沒有輔助：可用的輔助中，沒有任何一個能提高規劃器計算的數值；請自行選擇。"
 }

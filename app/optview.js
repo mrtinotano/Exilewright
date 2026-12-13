@@ -739,6 +739,7 @@ export function initOpt(el, ctx) {
         const [v, vn] = at(i + 1), x = was > 0 ? v / was - 1 : 0, up = OTHER.filter((_, k) => vn[k] > wn[k] + 1e-9 * Math.abs(wn[k])).map(([l]) => t(l)); was = v; wn = vn;
         return x > 5e-4 ? `${name(n)} +${pc(x)}` : name(n) + (up.length ? ` (${list(up)})` : ''); }))));
     }
+    for (const h of z.gems) if (!D.includes(h) && !h.supports.length && !GEM[h.name]?.cannot_be_supported) W.push(t('{0} gets no supports: of those it can take, none raises a number the planner works out; pick them yourself.', name(h.name)));   // what it does, the calculation cannot weigh
     const bv = buffs.filter(x => x[1] === 'value').map(([n]) => `${name(n)} +${pc(Math.max(0, lost({ gems: z.gems.filter(x => x.name !== n) })))}`), bs = buffs.filter(x => x[1] !== 'value').map(([n]) => name(n));
     if (buffs.length) W.push(t('Spirit: {0} of {1}.', fmt(c.spirit - roomOf(z), 0), fmt(c.spirit, 0)) + (bv.length ? ' ' + t('The buffs that raise damage and toughness the most: {0}.', list(bv)) : '')
       + (bs.length ? ' ' + t('{0}: they share their kind of damage with {1}; what they add, the calculation cannot weigh.', list(bs), name(g.name)) : ''));

@@ -1172,5 +1172,6 @@
  "The buffs that raise damage and toughness the most: {0}.": "Os efeitos persistentes que mais aumentam o dano e a robustez: {0}.",
  "{0}: they share their kind of damage with {1}; what they add, the calculation cannot weigh.": "{0}: compartilham o tipo de dano com {1}; o que acrescentam, o cálculo não consegue medir.",
  "Movement: {0}, with the second weapon set ({1}): the weapon in hand cannot use one.": "Movimento: {0}, com o segundo conjunto de armas ({1}): a arma em mãos não pode usar nenhum.",
- "How it was made is also in its notes.": "Como foi feita também está nas notas dela."
+ "How it was made is also in its notes.": "Como foi feita também está nas notas dela.",
+ "{0} gets no supports: of those it can take, none raises a number the planner works out; pick them yourself.": "{0} fica sem reforços: dos que ela aceita, nenhum aumenta um número que o planejador calcula; escolha-os você."
 }
