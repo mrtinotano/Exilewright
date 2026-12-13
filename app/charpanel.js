@@ -1,6 +1,7 @@
 // Character sheet laid out like the in-game character panel, and the skill info window (in-game gem tooltip).
 import { t, esc, tn, fmt, lang as LANG, kwHtml } from './i18n.js';
 import { statLines, shownLines } from './stats.js';
+import { foe, versus } from './optimize.js';
 import { character, sheet, skill, reservation, DMG_NAME, QUESTS, questPick, tributeOf, charConds } from './calc.js';
 
 // the character's bonuses while in a state (calc.js charConds), one tick per state with the lines that need it
@@ -97,7 +98,8 @@ export function skillTip(G, g, b, sum, geo) {
     <div class="gc"><div class="gch">${t('With your tree and gear')}</div>
       ${hits ? `<div>${t('Damage per hit')}:<br><span>${hits}</span></div>` : ''}
       ${s.speed ? `<div>${t(s.attack ? 'Attacks per second' : 'Uses per second')}: <span>${f(s.speed)}</span></div>` : ''}
-      ${s.crit != null ? `<div>${t('Critical')}: <span>${f(s.crit)}% · ${t('+{0}% damage', s.critBonus)}</span></div>` : ''}
+      ${s.crit != null ? `<div>${t('Critical')}: <span>${f(s.crit)}% · ${t('+{0}% damage', f(s.critBonus))}</span></div>` : ''}
       <div class="dps">DPS: <span>${s.dps != null ? f(s.dps, 1) : '—'}</span></div>
+      ${(F => F && (s.dps != null || Object.keys(s.dot || {}).length) ? `<div>${t('Against {0}', esc(F.name))}: <span>${f(versus(s, F.st), 1)}</span></div>` : '')(foe())}
       ${s.reason ? `<div class="tf">${esc(t(s.reason))}</div>` : ''}</div>`;
 }

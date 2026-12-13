@@ -1178,5 +1178,9 @@
  "Click: pick its option, or remove it": "คลิก: เลือกตัวเลือก หรือเอาออก",
  "{0} prefixes: the game lets this item have {1} at most.": "Prefix {0} อัน: ไอเทมนี้มีได้มากสุด {1} อัน",
  "{0} suffixes: the game lets this item have {1} at most.": "Suffix {0} อัน: ไอเทมนี้มีได้มากสุด {1} อัน",
- "Your skills reserve {0} more Spirit than you have: in the game the last ones of the Skills tab cannot be on, and the planner counts nothing of them.": "สกิลของคุณจองพลังวิญญาณมากกว่าที่มีอยู่ {0}: ในเกม สกิลท้าย ๆ ในแท็บสกิลจะเปิดใช้ไม่ได้ และตัววางแผนจะไม่นับผลใด ๆ ของมัน"
+ "Your skills reserve {0} more Spirit than you have: in the game the last ones of the Skills tab cannot be on, and the planner counts nothing of them.": "สกิลของคุณจองพลังวิญญาณมากกว่าที่มีอยู่ {0}: ในเกม สกิลท้าย ๆ ในแท็บสกิลจะเปิดใช้ไม่ได้ และตัววางแผนจะไม่นับผลใด ๆ ของมัน",
+ "Unticked: against an enemy with no resistances and no armour, as the game's skill window.": "ไม่ติ๊ก: ต่อศัตรูที่ไม่มีค่าต้านทานและไม่มีเกราะ เหมือนหน้าต่างสกิลในเกม",
+ "Count this enemy in the planner's damage (Optimizer, Build creator, AI chat)": "นับศัตรูนี้ในความเสียหายของตัววางแผน (ตัวปรับแต่ง, ตัวสร้างบิลด์, แชต AI)",
+ "Damage against {0}, the Simulator's enemy: untick it there for the number of the game's skill window.": "ความเสียหายต่อ {0} ศัตรูของเครื่องจำลอง: ยกเลิกติ๊กที่นั่นเพื่อใช้ตัวเลขของหน้าต่างสกิลในเกม",
+ "Against {0}": "ต่อ {0}"
 }

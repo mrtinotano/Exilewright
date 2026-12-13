@@ -1347,6 +1347,15 @@ function darkMax(sum) { return ((MON_K.game?.BaseMaximumDarkness ?? 0) + v(sum, 
 export const withConds = (sum, conds) => { if (conds) for (const [k, key, to, x = 1] of charConds(sum)) if (conds[key]) sum[to] = (sum[to] || 0) + sum[k] * x; return sum; };
 // a condition of out.when as the planner's panel keeps it: "enemy:Frozen", "Surrounded", "#PowerCharge" (a count)
 export const condKey = c => (/^Multiplier/.test(c.type) ? '#' : c.actor === 'enemy' ? 'enemy:' : '') + c.var;
+// every condition the planner can count for build b (the Skills tab's and the character panel's): key -> the skills whose
+// damage it raises ('' for the character's own numbers)
+export function condsIn(b, sum) {
+  const M = new Map(), add = (k, n) => { if (!M.has(k)) M.set(k, new Set()); M.get(k).add(n); };
+  for (const g of b.gems || []) if (GEM[g.name] && GEM[g.name].kind !== 'support')
+    for (const w of skill(g, b, sum).when || []) if (w.cond.every(c => /^(?:Actor)?Condition$|^Multiplier/.test(c.type))) for (const c of w.cond) add(condKey(c), g.name);
+  for (const [, k] of charConds(sum)) add(k, '');
+  return M;
+}
 // a skill() result with damage of its own (hits or damage over time); its damage over time per second
 export const dealt = x => !!x && (x.avg != null || Object.keys(x.dot).length > 0), dotSum = x => Object.values(x.dot).reduce((a, y) => a + y, 0);
 // The Knight's Squire (Summon Squire, a meta gem): the skills socketed in it are the Squire's own (its object,

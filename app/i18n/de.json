@@ -1178,5 +1178,9 @@
  "Click: pick its option, or remove it": "Klick: Option wählen oder entfernen",
  "{0} prefixes: the game lets this item have {1} at most.": "{0} Präfixe: Das Spiel erlaubt auf diesem Gegenstand höchstens {1}.",
  "{0} suffixes: the game lets this item have {1} at most.": "{0} Suffixe: Das Spiel erlaubt auf diesem Gegenstand höchstens {1}.",
- "Your skills reserve {0} more Spirit than you have: in the game the last ones of the Skills tab cannot be on, and the planner counts nothing of them.": "Deine Fertigkeiten reservieren {0} Wille mehr, als du hast: Im Spiel können die letzten im Fertigkeiten-Tab nicht aktiv sein, und der Planer rechnet nichts von ihnen."
+ "Your skills reserve {0} more Spirit than you have: in the game the last ones of the Skills tab cannot be on, and the planner counts nothing of them.": "Deine Fertigkeiten reservieren {0} Wille mehr, als du hast: Im Spiel können die letzten im Fertigkeiten-Tab nicht aktiv sein, und der Planer rechnet nichts von ihnen.",
+ "Unticked: against an enemy with no resistances and no armour, as the game's skill window.": "Nicht angehakt: gegen einen Gegner ohne Widerstände und ohne Rüstung, wie das Fertigkeitsfenster des Spiels.",
+ "Count this enemy in the planner's damage (Optimizer, Build creator, AI chat)": "Diesen Gegner beim Schaden des Planers zählen (Optimierer, Build-Ersteller, KI-Chat)",
+ "Damage against {0}, the Simulator's enemy: untick it there for the number of the game's skill window.": "Schaden gegen {0}, den Gegner des Simulators: Entferne dort den Haken für die Zahl des Fertigkeitsfensters des Spiels.",
+ "Against {0}": "Gegen {0}"
 }

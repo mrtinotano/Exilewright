@@ -1178,5 +1178,9 @@
  "Click: pick its option, or remove it": "Щелчок: выбрать вариант или снять",
  "{0} prefixes: the game lets this item have {1} at most.": "Префиксов: {0}. Игра допускает на этом предмете не больше {1}.",
  "{0} suffixes: the game lets this item have {1} at most.": "Суффиксов: {0}. Игра допускает на этом предмете не больше {1}.",
- "Your skills reserve {0} more Spirit than you have: in the game the last ones of the Skills tab cannot be on, and the planner counts nothing of them.": "Ваши умения резервируют на {0} духа больше, чем у вас есть: в игре последние на вкладке умений не могут быть активны, и планировщик ничего из них не учитывает."
+ "Your skills reserve {0} more Spirit than you have: in the game the last ones of the Skills tab cannot be on, and the planner counts nothing of them.": "Ваши умения резервируют на {0} духа больше, чем у вас есть: в игре последние на вкладке умений не могут быть активны, и планировщик ничего из них не учитывает.",
+ "Unticked: against an enemy with no resistances and no armour, as the game's skill window.": "Без отметки: против врага без сопротивлений и брони, как в окне умения в игре.",
+ "Count this enemy in the planner's damage (Optimizer, Build creator, AI chat)": "Учитывать этого врага в уроне планировщика (Оптимизатор, Создатель билдов, ИИ-чат)",
+ "Damage against {0}, the Simulator's enemy: untick it there for the number of the game's skill window.": "Урон против {0}, врага из Симулятора: снимите там отметку, чтобы видеть число из окна умения в игре.",
+ "Against {0}": "Против {0}"
 }

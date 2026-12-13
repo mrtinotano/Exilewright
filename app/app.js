@@ -3,13 +3,13 @@ import { initScene } from './scene.js';
 import { profile, chips } from './skillfx.js';
 import { statLines, shownLines, NAMES } from './stats.js';
 import { renderChar, skillTip } from './charpanel.js';
-import { useSumOf, overSpirit, gemName, withConds, skill, withSupports, character, attributes, recovery, snapshot, QUESTS, questPick, questStats, requiredLevel, skillStats, auraStats, linkMetas, usedBy, byHand, reservation, rageOf, ailmentDefence, inc, GEM, actGem, actData, tributeOf, subsOf, dealt, gemStats, typeSets, fitsGem } from './calc.js';
+import { useSumOf, overSpirit, condsIn, gemName, withConds, skill, withSupports, character, attributes, recovery, snapshot, QUESTS, questPick, questStats, requiredLevel, skillStats, auraStats, linkMetas, usedBy, byHand, reservation, rageOf, ailmentDefence, inc, GEM, actGem, actData, tributeOf, subsOf, dealt, gemStats, typeSets, fitsGem } from './calc.js';
 import { PLACED, enemy, search as findEnemies, enemyStats, attacksOf, attackOf, versusPlayer, versusEnemy, RARITIES, rarityOf, MON_MODS, MAP, setMap, mapPlayer } from './enemies.js';
 import { SLOTS, SQ_SLOTS, initItems, overAffixes, slotOpen, gearStats, wornItems, statsOf, radiusOf, itemView, setNames, flaskOf, charmOf, swapSet, pieceDef, isQuiver, isFocus, baseOf, known, parseItem, newItem, wear, keep as stashItem, slotType, itemNames, parseWaystone, formsOf, radiusNamed, socketStats, SOCKETABLES, CHAKRA, rollable, itemParts } from './items.js';
 import { initSkills, supportText } from './skills.js';
 import { initOpt } from './optview.js';
 import { initChat } from './chat.js';
-import { toughness, useGeo } from './optimize.js';
+import { toughness, useGeo, useFoe } from './optimize.js';
 import { initLoot } from './loot.js';
 import { initSettings, watchUpdates, stored, put, ask } from './settings.js';
 import { initFilter } from './filter.js';
@@ -352,7 +352,7 @@ const gemInfo = g => { const d = actData(g.name), gem = actGem(g.name) || d?.tri
 // enemy of the 3D scene (not part of a build): the monster the clicks place, its level (0 = the level of the build) and its attack
 const SCENE_KEY = 'poe2scene';
 // and its map: { tier, mods: { id: [values] } } of a waystone's modifiers (enemies.js MAP), null when there is none
-const sceneCfg = (({ enemy = null, level = 0, attack = null, rarity = null, still = false, fight = false, areas = false, map = null }) => ({ enemy, level, attack, rarity, still, fight, areas,
+const sceneCfg = (({ enemy = null, level = 0, attack = null, rarity = null, still = false, fight = false, areas = false, map = null, planner = false }) => ({ enemy, level, attack, rarity, still, fight, areas, planner: !!planner,
   map: MAP.tiers[map?.tier - 1] && map.mods && typeof map.mods === 'object' ? { tier: map.tier, mods: Object.fromEntries(Object.entries(map.mods).filter(([id, v]) => Array.isArray(v) && MAP.mods.some(m => m.id === id))) } : null }))(stored(SCENE_KEY));
 // the map's modifiers on players, added to the build's stats in the simulator alone (the monsters' are enemies.js's)
 setMap(sceneCfg.map);
@@ -507,6 +507,7 @@ $('notesBtn').onclick = () => { $('notesBox').hidden = !$('notesBox').hidden; if
 $('sceneSkills').onchange = e => {
   const d = e.target.dataset;
   if (['still', 'fight', 'areas'].includes(d.en)) { sceneCfg[d.en] = e.target.checked; saveScene(); }
+  else if (d.en === 'planner') { sceneCfg.planner = e.target.checked; saveScene(); renderSide(); }   // the planner's numbers change
   else if (d.enmod) { const L = (sceneCfg.mods || []).filter(x => x !== d.enmod); sceneCfg.mods = e.target.checked ? [...L, d.enmod] : L; saveScene(); syncEnemy(); renderEnemy(); }   // a magic or rare enemy's modifiers
   else if (d.map === 'tier') pickTier(+e.target.value);
   else if (d.mapmod) { const m = MAP.mods.find(x => x.id === d.mapmod), mods = { ...sceneCfg.map.mods }; if (e.target.checked) mods[m.id] = topRoll(m, sceneCfg.map.tier); else delete mods[m.id]; setSceneMap({ ...sceneCfg.map, mods }); }
@@ -1109,6 +1110,13 @@ function aiOp(b, o) {
     }
     return `skill ${G.name}: ${out.join('; ') || 'unchanged'}`;
   }
+  if (what === 'condition') {   // a state the player says holds while fighting (the Skills tab's Conditions)
+    const key = s(o.key), C = condsIn(b, sumOf(b));
+    if (!C.has(key)) return `condition "${key}": not one this build can count; they are: ${[...C.keys()].join(', ') || 'none'}`;
+    const x = key[0] === '#' ? (Number.isInteger(o.value) && o.value > 0 ? o.value : null) : o.value === true || null;
+    b.conds = { ...b.conds }; if (x == null) delete b.conds[key]; else b.conds[key] = x;
+    return `condition ${key}: ${x == null ? 'off' : x}`;
+  }
   if (what === 'remove_skill') {
     const i = b.gems.findIndex(g => nameIs(gems.find(x => x.name === g.name), s(o.name)));
     if (i < 0) return `remove_skill "${o.name}": not in the build`;
@@ -1562,6 +1570,13 @@ const saveScene = () => put(SCENE_KEY, sceneCfg);
 // the simulator's skill bar of each build: { slots: [gem name or null x8], seen: [gem names it has placed] }
 const BAR_KEY = SCENE_KEY + ':bar', sceneBars = stored(BAR_KEY);
 const enemyLevel = () => Math.max(1, Math.min(100, sceneCfg.level || B().level || 1));
+// the planner's damage against the Simulator's enemy, when the player ticks it (optimize.js useFoe): as the enemy panel
+// shows it, kept while nothing of it changes
+let foeKey = '', foeNow = null;
+useFoe(() => { const m = sceneCfg.planner && enemy(sceneCfg.enemy); if (!m) return null;
+  const L = enemyLevel(), rar = rarityOf(m, sceneCfg.rarity), k = [m.id, L, rar, sceneCfg.mods, JSON.stringify(sceneCfg.map)].join('|');
+  if (k !== foeKey) { foeKey = k; foeNow = { name: m.name, level: L, rarity: rar, st: enemyStats(m, L, rar, false, sceneCfg.mods) }; }
+  return foeNow; });
 const syncEnemy = () => scene3d?.enemy(enemy(sceneCfg.enemy), enemyLevel(), sceneCfg.attack, sceneCfg.rarity, sceneCfg.mods);
 // the simulator's panels, one open at a time (their name): its enemies, its map (a waystone) and its own options
 const enWrap = Object.assign(document.createElement('div'), { className: 's-enwrap' });
@@ -1720,6 +1735,7 @@ function renderEnemy() {
     ${yours}
     <div class="en-btns"><button data-en="place" class="${placing ? 'on' : ''}">${placing ? t('Placing: click in the scene') : t('Place with a click')}</button>
       <button data-en="clear">${t('Remove enemies')}</button></div>
+    <label class="en-still" title="${esc(t('Unticked: against an enemy with no resistances and no armour, as the game\'s skill window.'))}"><input type="checkbox" data-en="planner"${sceneCfg.planner ? ' checked' : ''}> ${t('Count this enemy in the planner\'s damage (Optimizer, Build creator, AI chat)')}</label>
     <label class="en-still"><input type="checkbox" data-en="still"${sceneCfg.still ? ' checked' : ''}> ${t('Enemies stand still')}</label>
     <label class="en-still"><input type="checkbox" data-en="fight"${sceneCfg.fight ? ' checked' : ''}> ${t('Enemies attack')}</label>
     <p class="note">${t('Enemies come at you at their speed once you are within their aggro range or hit them, and attack within their reach. A number with ~ includes a value the game data does not give.')}</p>`;

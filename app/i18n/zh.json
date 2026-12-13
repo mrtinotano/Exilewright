@@ -1178,5 +1178,9 @@
  "Click: pick its option, or remove it": "點擊：選擇其選項，或移除",
  "{0} prefixes: the game lets this item have {1} at most.": "{0} 個前綴：此物品最多只能有 {1} 個。",
  "{0} suffixes: the game lets this item have {1} at most.": "{0} 個後綴：此物品最多只能有 {1} 個。",
- "Your skills reserve {0} more Spirit than you have: in the game the last ones of the Skills tab cannot be on, and the planner counts nothing of them.": "你的技能保留的精魂比你擁有的多 {0}：在遊戲中，技能分頁最後的技能無法啟動，規劃器也不計算它們的任何效果。"
+ "Your skills reserve {0} more Spirit than you have: in the game the last ones of the Skills tab cannot be on, and the planner counts nothing of them.": "你的技能保留的精魂比你擁有的多 {0}：在遊戲中，技能分頁最後的技能無法啟動，規劃器也不計算它們的任何效果。",
+ "Unticked: against an enemy with no resistances and no armour, as the game's skill window.": "未勾選：對沒有抗性也沒有護甲的敵人，與遊戲的技能視窗相同。",
+ "Count this enemy in the planner's damage (Optimizer, Build creator, AI chat)": "在規劃器的傷害中計入此敵人（最佳化工具、配置產生器、AI 聊天）",
+ "Damage against {0}, the Simulator's enemy: untick it there for the number of the game's skill window.": "對模擬器的敵人 {0} 的傷害：在那裡取消勾選即可得到遊戲技能視窗的數值。",
+ "Against {0}": "對 {0}"
 }

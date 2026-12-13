@@ -1178,5 +1178,9 @@
  "Click: pick its option, or remove it": "Tıkla: seçeneğini seç veya kaldır",
  "{0} prefixes: the game lets this item have {1} at most.": "{0} ön ek: oyun bu eşyada en fazla {1} tanesine izin verir.",
  "{0} suffixes: the game lets this item have {1} at most.": "{0} son ek: oyun bu eşyada en fazla {1} tanesine izin verir.",
- "Your skills reserve {0} more Spirit than you have: in the game the last ones of the Skills tab cannot be on, and the planner counts nothing of them.": "Yeteneklerin sahip olduğundan {0} fazla Ruh ayırıyor: oyunda Yetenekler sekmesindeki son yetenekler etkin olamaz ve planlayıcı onlardan hiçbir şey saymaz."
+ "Your skills reserve {0} more Spirit than you have: in the game the last ones of the Skills tab cannot be on, and the planner counts nothing of them.": "Yeteneklerin sahip olduğundan {0} fazla Ruh ayırıyor: oyunda Yetenekler sekmesindeki son yetenekler etkin olamaz ve planlayıcı onlardan hiçbir şey saymaz.",
+ "Unticked: against an enemy with no resistances and no armour, as the game's skill window.": "İşaretsiz: oyunun yetenek penceresindeki gibi, dirençleri ve zırhı olmayan bir düşmana karşı.",
+ "Count this enemy in the planner's damage (Optimizer, Build creator, AI chat)": "Bu düşmanı planlayıcının hasarında say (Optimize Edici, Yapılandırma oluşturucu, Yapay zekâ sohbeti)",
+ "Damage against {0}, the Simulator's enemy: untick it there for the number of the game's skill window.": "Hasar, Simülatörün düşmanına ({0}) karşı: oyunun yetenek penceresindeki sayı için oradaki işareti kaldır.",
+ "Against {0}": "Düşman: {0}"
 }

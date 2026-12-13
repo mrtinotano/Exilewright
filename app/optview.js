@@ -4,7 +4,7 @@
 //   ctx: { build(), id(), rev(), sumOf(b), snap(b), tree, N, rootOf(b), total (tree points), setNodes(b, nodes), sockets(b) (its allocated jewel sockets),
 //          change(fn(b)) (edits the build, saves, redraws), showOnTree(ids) }
 import { t, esc, tn, fmt } from './i18n.js';
-import { OBJECTIVES, score, whyNot, optimizeTree, bestSupports, windowGoals } from './optimize.js';
+import { OBJECTIVES, score, whyNot, optimizeTree, bestSupports, windowGoals, foe } from './optimize.js';
 import { GEM, colour, supportText, tabName } from './skills.js';
 import { SK } from './skilldata.js';
 import { usedBy, skill, subsOf, dealt, character, requiredLevel, attributes, typeSets, metaAdds, fitsGem, reservation, recovery } from './calc.js';
@@ -782,6 +782,7 @@ export function initOpt(el, ctx) {
       ${mkMsg ? `<p class="optmsg">${esc(mkMsg)}</p>` : ''}${mkWhy ? `<div class="mkwhy">${mkWhy.split('\n').map(l => l.startsWith('•') ? esc(l) : `<b>${esc(l)}</b>`).join('\n')}</div>` : ''}</section>
       <section><h3>${t('Surprise me!')}</h3>
       <p class="note">${t('Builds a whole new character around one skill with the planner\'s own calculations. Only the skill is picked at random: a skill gem you can cut that deals damage. Everything else is chosen because it works with it: the kind of weapon it deals the most damage with; the class whose start on the tree is among the attributes of the skill and its weapon, and of its ascendancies the one whose notables raise the skill\'s damage and the character\'s toughness the most; the passive tree that raises both the most with every point of level {0} (the search of Find the best path, each step walking to the 80 passives that give the most per point); in every slot the base and the modifiers (highest tiers, best rolls) that raise them the most, weighing every kind of hit, so resistances count up to their maximum, as maps and bosses need; rare jewels in the tree\'s jewel sockets, their modifiers chosen the same way (the tree search counts each socket with its jewel); the persistent buffs your Spirit holds that help it most, a movement skill its weapon can use (or, if none, one used with the second weapon set, which holds a weapon for it), and the supports that raise its damage the most within the support capacity. The skill\'s damage only counts as far as its mana lasts, so the tree, the gear and the supports make up for its cost; a build whose mana regeneration and leech still do not cover the cost is not kept. It is saved as a new build and opened: your other builds do not change.', LEVEL)}</p>
+      ${foe() ? `<p class="note">${t('Damage against {0}, the Simulator\'s enemy: untick it there for the number of the game\'s skill window.', esc(foe().name))}</p>` : ''}
       <div class="optrow"><button class="optgo" data-do="surprise">${t('Surprise me!')}</button></div></section></div>`;
   }
   MK.oninput = e => {   // a skill of the list typed or picked whole: added
@@ -834,6 +835,7 @@ export function initOpt(el, ctx) {
         <div class="optgoals-skill">${groups.slice(0, -1).map(box).join('')}</div><div class="optgoalc">${box(groups.at(-1))}</div></details>
       <div class="optnow">${why ? (list.length || gs.length ? `<span class="note">${esc(why)}</span>` : '') : `${t('Now')}: ${gs.map(x => `${gs.length > 1 ? esc(x.text) + ': ' : ''}<b>${show(x.key, b, withSub(g, x.sub), sum)}</b>`).join(' · ')}`}</div>
       ${kindsOf(b, sum, g).length ? `<div class="optrow">${chk('charges', S.charges, t('Count the charges the skill consumes as the most you can hold'), t('Unticked: as many as the Conditions of the Skills tab say.'))}</div>${chargesNote(b, g, sum)}` : ''}
+      ${foe() ? `<p class="note">${t('Damage against {0}, the Simulator\'s enemy: untick it there for the number of the game\'s skill window.', esc(foe().name))}</p>` : ''}
       ${Object.keys(NOTES).filter(k => keys.has(k)).map(k => `<p class="note">${t(NOTES[k])}</p>`).join('')}
       ${gs.length > 1 ? `<p class="note">${t('Several objectives: each counts as its change against the build it starts from, all weighted the same (the geometric mean of the changes), so +10% of one is worth as much as +10% of another.')}</p>` : ''}</section>
       ${treeCard(b, g, why)}${supCard(b, g, sum)}${gearCard(b, gearGem(b))}</div>`;

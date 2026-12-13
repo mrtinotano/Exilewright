@@ -4,7 +4,7 @@
 // whose effect is conditional or not modelled counts as nothing.
 // No DOM here: optview.js is the screen, app.js owns the build.
 import { skill, character, attributes, supportKnown, metaAdds, subDamage, subsOf, dotSum, typeSets, fitsGem, skillWindow, windowStats, offHand, reservation } from './calc.js';
-import { typical, hitChanceExact, playerTakes, K, TYPES } from './enemies.js';
+import { typical, hitChanceExact, playerTakes, K, TYPES, enemyTakes, playerHitChance } from './enemies.js';
 import { SK } from './skilldata.js';
 import { newItem } from './items.js';
 import { GEM, SUPPORTS, colour } from './skills.js';
@@ -41,8 +41,22 @@ export function toughness(c) {
 // hits and damage over time of a skill, per second (null: the skill deals no damage the app can work out); a gem with no
 // damage of its own, what the skills it sets off deal (calc.js subDamage: Ancestral Cry's Volcanic Steps and Eruption).
 // g.sub: only that one of them (the Optimizer's choice: a build for Volcanic Steps), per hit if it has no rate of its own
-export const damage = (s, g) => { const x = g?.sub && subsOf(g, s).find(y => y.key === g.sub)?.s, z = x || s, dot = dotSum(z);
-  return z.noUse ? null : z.dps == null && !dot ? (x ? x.perHit ?? null : subDamage(s)?.v ?? null) : (z.dps || 0) + dot; };
+// The enemy the planner's damage is against: null, as the game's skill window (no resistances, no armour), or the
+// Simulator's enemy when the player ticks it (app.js useFoe: { name, st: enemies.js enemyStats })
+let FOE = () => null;
+export const useFoe = f => { FOE = f; };
+export const foe = () => FOE();
+// what s deals per second to that enemy: its hits by the enemy's resistances (less the skill's penetration) and armour,
+// an attack's chance to hit by the enemy's evasion in place of the window's estimate; its damage over time by its resistances
+export function versus(z, st) {
+  const H = Object.entries(z.hits || {}), raw = H.reduce((t, [, [lo, hi]]) => t + lo + hi, 0);
+  const k = raw ? H.reduce((t, [el, [lo, hi]]) => t + enemyTakes(st, el, lo, true, z.pen?.[el]) + enemyTakes(st, el, hi, true, z.pen?.[el]), 0) / raw : 1;
+  const hit = z.hitAt?.[0][1] > 0 ? playerHitChance(z.accuracy, st.evasion) / z.hitAt[0][1] : 1;
+  return (z.dps || 0) * k * hit + Object.entries(z.dot || {}).reduce((t, [el, x]) => t + enemyTakes(st, el, x, false), 0);
+}
+console.assert(versus({ dps: 1000, hits: { lightning: [10, 30] }, pen: { lightning: 20 }, dot: { fire: 100 } }, { res: { lightning: 75, fire: 0 }, armour: 0 }) === 550, 'versus: resistances, penetration and damage over time');
+export const damage = (s, g) => { const x = g?.sub && subsOf(g, s).find(y => y.key === g.sub)?.s, z = x || s, dot = dotSum(z), F = FOE();
+  return z.noUse ? null : z.dps == null && !dot ? (x ? x.perHit ?? null : subDamage(s)?.v ?? null) : F ? versus(z, F.st) : (z.dps || 0) + dot; };
 // the number an objective looks at, for build b with summed stats `sum` (g: the gem of b the skill objectives rate)
 // The radius is app.js geo(g, sum, b) (the scene's): it sets it here
 let geoOf = null;

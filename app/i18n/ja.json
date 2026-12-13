@@ -1178,5 +1178,9 @@
  "Click: pick its option, or remove it": "クリック：オプションを選ぶか、取り外す",
  "{0} prefixes: the game lets this item have {1} at most.": "プレフィックスが{0}個：このアイテムに付けられるのは最大{1}個です。",
  "{0} suffixes: the game lets this item have {1} at most.": "サフィックスが{0}個：このアイテムに付けられるのは最大{1}個です。",
- "Your skills reserve {0} more Spirit than you have: in the game the last ones of the Skills tab cannot be on, and the planner counts nothing of them.": "スキルが所持しているより{0}多くスピリットをリザーブしています：ゲームではスキルタブの最後のものは有効にできず、プランナーもそれらを一切計算しません。"
+ "Your skills reserve {0} more Spirit than you have: in the game the last ones of the Skills tab cannot be on, and the planner counts nothing of them.": "スキルが所持しているより{0}多くスピリットをリザーブしています：ゲームではスキルタブの最後のものは有効にできず、プランナーもそれらを一切計算しません。",
+ "Unticked: against an enemy with no resistances and no armour, as the game's skill window.": "オフ：ゲームのスキルウィンドウと同じく、耐性もアーマーもない敵に対して。",
+ "Count this enemy in the planner's damage (Optimizer, Build creator, AI chat)": "この敵をプランナーのダメージに含める（オプティマイザー、ビルドクリエイター、AIチャット）",
+ "Damage against {0}, the Simulator's enemy: untick it there for the number of the game's skill window.": "シミュレーターの敵、{0}に対するダメージ：ゲームのスキルウィンドウの数値にするには、そちらでオフにしてください。",
+ "Against {0}": "{0}に対して"
 }

@@ -1178,5 +1178,9 @@
  "Click: pick its option, or remove it": "Clic : choisir son option ou la retirer",
  "{0} prefixes: the game lets this item have {1} at most.": "{0} préfixes : le jeu en permet au plus {1} sur cet objet.",
  "{0} suffixes: the game lets this item have {1} at most.": "{0} suffixes : le jeu en permet au plus {1} sur cet objet.",
- "Your skills reserve {0} more Spirit than you have: in the game the last ones of the Skills tab cannot be on, and the planner counts nothing of them.": "Vos aptitudes réservent {0} d'Esprit de plus que vous n'en avez : en jeu, les dernières de l'onglet Aptitudes ne peuvent pas être actives, et le planificateur n'en compte rien."
+ "Your skills reserve {0} more Spirit than you have: in the game the last ones of the Skills tab cannot be on, and the planner counts nothing of them.": "Vos aptitudes réservent {0} d'Esprit de plus que vous n'en avez : en jeu, les dernières de l'onglet Aptitudes ne peuvent pas être actives, et le planificateur n'en compte rien.",
+ "Unticked: against an enemy with no resistances and no armour, as the game's skill window.": "Décoché : contre un ennemi sans résistances ni armure, comme la fenêtre d'aptitude du jeu.",
+ "Count this enemy in the planner's damage (Optimizer, Build creator, AI chat)": "Compter cet ennemi dans les dégâts du planificateur (Optimiseur, Créateur de builds, Chat IA)",
+ "Damage against {0}, the Simulator's enemy: untick it there for the number of the game's skill window.": "Dégâts contre {0}, l'ennemi du Simulateur : décochez-le là-bas pour le nombre de la fenêtre d'aptitude du jeu.",
+ "Against {0}": "Contre {0}"
 }
