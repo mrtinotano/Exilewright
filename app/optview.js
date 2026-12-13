@@ -699,7 +699,6 @@ export function initOpt(el, ctx) {
     const pc = x => fmt(x * 100, Math.abs(x) < .01 ? 1 : 0) + '%', N = id => tn(ctx.N[id]), list = L => L.join(', ');
     const P = [t('How it plays')], W = [t('Why it was made this way')], dot = s => '• ' + s;
     // how it plays: each skill's damage and its kinds, the buffs, moving, the character; the mana only when it runs out
-    const c = character(z, sum);
     for (const h of D) {
       const r = skill(h, z, sum), mid = Object.entries(r.hits || {}).map(([k, x]) => [k, (x[0] + x[1]) / 2]).filter(x => x[1] > 0), all = mid.reduce((a, x) => a + x[1], 0);
       P.push(t('{0}: {1} damage per second', name(h.name), fmt(dps(z, h), 0)) + (all ? ' (' + mid.sort((p, q) => q[1] - p[1]).slice(0, 3).map(([k, v]) => `${fmt(v / all * 100, 0)}% ${t(k[0].toUpperCase() + k.slice(1))}`).join(', ') + ')' : ''));
