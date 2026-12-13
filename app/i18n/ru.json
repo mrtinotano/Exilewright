@@ -1173,5 +1173,7 @@
  "{0}: they share their kind of damage with {1}; what they add, the calculation cannot weigh.": "{0}: у них тот же вид урона, что у {1}; то, что они добавляют, расчёт оценить не может.",
  "Movement: {0}, with the second weapon set ({1}): the weapon in hand cannot use one.": "Передвижение: {0}, со вторым набором оружия ({1}): оружие в руках не может использовать ни одно.",
  "How it was made is also in its notes.": "Как он собран, есть и в его заметках.",
- "{0} gets no supports: of those it can take, none raises a number the planner works out; pick them yourself.": "{0} остаётся без поддержек: ни одна из подходящих не повышает число, которое рассчитывает планировщик; выберите их сами."
+ "{0} gets no supports: of those it can take, none raises a number the planner works out; pick them yourself.": "{0} остаётся без поддержек: ни одна из подходящих не повышает число, которое рассчитывает планировщик; выберите их сами.",
+ "Pick one: it costs no point": "Выберите одно: это не стоит очков",
+ "Click: pick its option, or remove it": "Щелчок: выбрать вариант или снять"
 }

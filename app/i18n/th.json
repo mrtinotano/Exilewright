@@ -1173,5 +1173,7 @@
  "{0}: they share their kind of damage with {1}; what they add, the calculation cannot weigh.": "{0}: มีประเภทความเสียหายเดียวกับ {1} สิ่งที่มันเพิ่มให้ การคำนวณวัดไม่ได้",
  "Movement: {0}, with the second weapon set ({1}): the weapon in hand cannot use one.": "การเคลื่อนที่: {0} ด้วยชุดอาวุธที่สอง ({1}) เพราะอาวุธในมือใช้สกิลเคลื่อนที่ไม่ได้",
  "How it was made is also in its notes.": "วิธีที่สร้างอยู่ในโน้ตของมันด้วย",
- "{0} gets no supports: of those it can take, none raises a number the planner works out; pick them yourself.": "{0} ไม่มีหินเสริม: ในบรรดาที่ใส่ได้ ไม่มีอันใดเพิ่มตัวเลขที่ตัววางแผนคำนวณ เลือกเองได้เลย"
+ "{0} gets no supports: of those it can take, none raises a number the planner works out; pick them yourself.": "{0} ไม่มีหินเสริม: ในบรรดาที่ใส่ได้ ไม่มีอันใดเพิ่มตัวเลขที่ตัววางแผนคำนวณ เลือกเองได้เลย",
+ "Pick one: it costs no point": "เลือกหนึ่งอย่าง: ไม่ใช้แต้ม",
+ "Click: pick its option, or remove it": "คลิก: เลือกตัวเลือก หรือเอาออก"
 }

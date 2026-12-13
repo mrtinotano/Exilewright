@@ -1173,5 +1173,7 @@
  "{0}: they share their kind of damage with {1}; what they add, the calculation cannot weigh.": "{0}：{1}とダメージの種類が同じです。追加される効果は計算では測れません。",
  "Movement: {0}, with the second weapon set ({1}): the weapon in hand cannot use one.": "移動：{0}、第2武器セット（{1}）で使用。手にしている武器では使えないため。",
  "How it was made is also in its notes.": "作り方はノートにも書かれています。",
- "{0} gets no supports: of those it can take, none raises a number the planner works out; pick them yourself.": "{0}にはサポートを付けません：付けられるもののうち、プランナーが計算する数値を上げるものがありません。ご自身で選んでください。"
+ "{0} gets no supports: of those it can take, none raises a number the planner works out; pick them yourself.": "{0}にはサポートを付けません：付けられるもののうち、プランナーが計算する数値を上げるものがありません。ご自身で選んでください。",
+ "Pick one: it costs no point": "1つ選択：ポイントは消費しません",
+ "Click: pick its option, or remove it": "クリック：オプションを選ぶか、取り外す"
 }

@@ -1173,5 +1173,7 @@
  "{0}: they share their kind of damage with {1}; what they add, the calculation cannot weigh.": "{0}: hasar türleri {1} ile aynı; kattıklarını hesap ölçemez.",
  "Movement: {0}, with the second weapon set ({1}): the weapon in hand cannot use one.": "Hareket: {0}, ikinci silah setiyle ({1}): eldeki silah hiçbirini kullanamaz.",
  "How it was made is also in its notes.": "Nasıl yapıldığı notlarında da var.",
- "{0} gets no supports: of those it can take, none raises a number the planner works out; pick them yourself.": "{0} destek almıyor: alabildiklerinden hiçbiri planlayıcının hesapladığı bir sayıyı artırmıyor; onları kendin seç."
+ "{0} gets no supports: of those it can take, none raises a number the planner works out; pick them yourself.": "{0} destek almıyor: alabildiklerinden hiçbiri planlayıcının hesapladığı bir sayıyı artırmıyor; onları kendin seç.",
+ "Pick one: it costs no point": "Birini seç: puan harcamaz",
+ "Click: pick its option, or remove it": "Tıkla: seçeneğini seç veya kaldır"
 }

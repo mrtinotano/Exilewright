@@ -306,6 +306,14 @@
   #tip, .gtip { position:absolute; pointer-events:none; max-width:380px; background:#0b0a08f2; border:1px solid #5a4a30; font-family:Georgia, serif; text-align:center; box-shadow:0 4px 18px #000; }
   #tip .th, .gtip .th { padding:6px 12px 4px; font-size:16px; color:#c8b890; background:linear-gradient(#2a241b, #16130e); border-bottom:1px solid #5a4a30; }
   #tip .th small, .gtip .th small { display:block; font-size:11px; color:#8a7a5c; }
+  #optPick { position:absolute; z-index:5; width:340px; max-height:calc(100% - 8px); overflow:auto; background:#0b0a08f2; border:1px solid #5a4a30; font-family:Georgia, serif; box-shadow:0 4px 18px #000; }
+  #optPick .th { padding:6px 12px 4px; font-size:16px; color:#e8c872; text-align:center; background:linear-gradient(#2a241b, #16130e); border-bottom:1px solid #5a4a30; }
+  #optPick .th small { display:block; font-size:11px; color:#8a7a5c; }
+  #optPick button { display:block; width:100%; margin:0; padding:6px 10px; text-align:left; background:none; border:0; border-bottom:1px solid #2a241b; border-radius:0; color:#8888ff; font:13px/1.4 Georgia, serif; cursor:pointer; overflow:hidden; }
+  #optPick button:hover { background:#2a241b; } #optPick button.on { background:#3a3022; outline:1px solid #f2cf74; outline-offset:-1px; }
+  #optPick button b { display:block; color:#e8c872; font-weight:normal; font-size:14px; }
+  #optPick button.rm { color:#a8987a; text-align:center; }
+  #optPick img { float:left; width:40px; height:40px; margin:0 8px 2px 0; border-radius:50%; }
   #tip.tip-notable .th { color:#e8c872; } #tip.tip-keystone .th { color:#f0a860; } #tip.tip-jewel .th { color:#7fc0e0; } #tip.tip-root .th { color:#f0e0b0; }
   #tip .tb, .gtip .tb { padding:6px 12px; color:#8888ff; font-size:13px; line-height:1.45; }
   #tip .tf, .gtip .tf { padding:4px 12px 6px; color:#7a6e58; font-size:11px; border-top:1px solid #2a2418; }
@@ -531,7 +539,7 @@
 </aside>
 <main>
   <nav role="tablist"><button data-v="tree" class="on" data-t>Tree</button><button data-v="items" data-t>Equipment</button><button data-v="skills" data-t>Skills</button><button data-v="opt" data-t>Optimizer</button><button data-v="maker" data-t>Build creator</button><button data-v="chat" data-t>AI chat</button><button data-v="filter" data-t>Loot filter</button><button data-v="scene" data-t>Simulator</button><button data-v="settings" data-t>Settings</button></nav>
-  <div class="view" id="tree"><canvas id="treeCanvas" role="img" aria-label="Passive tree: drag to move, wheel or two fingers to zoom, click or tap to allocate. The search box reaches a passive with the keyboard." data-t></canvas><canvas id="treeRings"></canvas><div id="treePts"></div><div id="treeSearch"><input id="treeFind" type="search" placeholder="Search nodes…" title="Enter: next match · Shift+Enter: previous · Ctrl+Enter: allocate or remove it" autocomplete="off" data-t><span id="treeFindN"></span></div><div id="tip" hidden></div></div>
+  <div class="view" id="tree"><canvas id="treeCanvas" role="img" aria-label="Passive tree: drag to move, wheel or two fingers to zoom, click or tap to allocate. The search box reaches a passive with the keyboard." data-t></canvas><canvas id="treeRings"></canvas><div id="treePts"></div><div id="treeSearch"><input id="treeFind" type="search" placeholder="Search nodes…" title="Enter: next match · Shift+Enter: previous · Ctrl+Enter: allocate or remove it" autocomplete="off" data-t><span id="treeFindN"></span></div><div id="tip" hidden></div><div id="optPick" hidden></div></div>
   <div class="view" id="items" hidden></div>
   <div class="view" id="skills" hidden></div>
   <div class="view" id="opt" hidden></div>

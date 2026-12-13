@@ -1173,5 +1173,7 @@
  "{0}: they share their kind of damage with {1}; what they add, the calculation cannot weigh.": "{0}: {1}과(와) 피해 종류가 같습니다. 더해 주는 것은 계산으로 잴 수 없습니다.",
  "Movement: {0}, with the second weapon set ({1}): the weapon in hand cannot use one.": "이동: {0}, 두 번째 무기 세트({1})로 사용. 들고 있는 무기로는 쓸 수 없기 때문입니다.",
  "How it was made is also in its notes.": "만든 방법은 노트에도 있습니다.",
- "{0} gets no supports: of those it can take, none raises a number the planner works out; pick them yourself.": "{0}에는 보조를 넣지 않습니다: 넣을 수 있는 것 중 플래너가 계산하는 수치를 올리는 것이 없습니다. 직접 고르세요."
+ "{0} gets no supports: of those it can take, none raises a number the planner works out; pick them yourself.": "{0}에는 보조를 넣지 않습니다: 넣을 수 있는 것 중 플래너가 계산하는 수치를 올리는 것이 없습니다. 직접 고르세요.",
+ "Pick one: it costs no point": "하나 선택: 포인트를 쓰지 않습니다",
+ "Click: pick its option, or remove it": "클릭: 옵션 선택 또는 해제"
 }

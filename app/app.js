@@ -721,6 +721,11 @@ const HUE = Object.fromEntries(Object.entries(N).map(([id, n]) => [id, hueOf(n)]
 // ascendancy nodes live far outside the tree in the data: fit each ascendancy into the central circle
 const ASC = {};
 for (const [id, n] of Object.entries(N)) if (n.ascendancy) (ASC[n.ascendancy] ||= []).push(id);
+// 1.0's notables with a choice (Bannerlord, Formative Years...): their options are picked in a window, as the game does
+// (optPick), not drawn on the tree; the notable shows the one picked
+const OPTS = {};
+for (const [id, n] of Object.entries(N)) if (n.of) (OPTS[n.of] ||= []).push(id);
+const picked = (b, id) => OPTS[id]?.find(o => b.ascNodes.includes(o));
 const FIT = {};
 for (const [a, ids] of Object.entries(ASC)) {
   const xs = ids.map(i => N[i].x), ys = ids.map(i => N[i].y);
@@ -744,7 +749,7 @@ function visible() {
   const b = B(), key = cur + ' ' + rev;
   if (shownFor.key !== key) {
     const got = new Set([...sockOn(b), ...setOf(b, 1), ...setOf(b, 2), ...granted(b)]);
-    shownFor = { key, ids: [...main.filter(id => got.has(id) || !N[id].granted && (!N[id].only_for || N[id].only_for === b.asc)), ...(ASC[b.asc] || [])] };
+    shownFor = { key, ids: [...main.filter(id => got.has(id) || !N[id].granted && (!N[id].only_for || N[id].only_for === b.asc)), ...(ASC[b.asc] || []).filter(id => !N[id].of)] };
   }
   return shownFor.ids;
 }
@@ -1114,6 +1119,7 @@ function aiOp(b, o) {
   return `unknown action "${what}"`;
 }
 function clickNode(id) {
+  if (OPTS[id]) { const b = B(); if (!b.ascNodes.includes(id)) { if (toggle(b, id) === false) return; save(); renderSide(); drawTree(); } optPick(id); return; }   // a choice: allocated, then its window
   if (lvlAt != null && B().nodes.includes(id)) { takeSooner(B(), id); save(); renderSide(); drawTree(); return; }   // the levelling view
   if (toggle(B(), id) !== false) { save(); renderSide(); drawTree(); }
 }
@@ -1141,10 +1147,11 @@ function linkPath(p, a, b) {
 const isRoot = id => ROOTS.has(id);
 // game art, present only once the data was regenerated with the game installed (icon / tree_image fields + images.py)
 const IMG = {};
+const artUrl = p => { const k = p.toLowerCase(); return k.startsWith('poe2_data/') ? k : 'poe2_data/available/img/' + k.replace(/\.dds$/, '') + '.webp'; };
 function art(p) {
   if (!p) return null;
   const k = p.toLowerCase();
-  if (!(k in IMG)) { IMG[k] = null; const im = new Image(); im.onload = () => { IMG[k] = im; redraw(); }; im.src = k.startsWith('poe2_data/') ? k : 'poe2_data/available/img/' + k.replace(/\.dds$/, '') + '.webp'; }
+  if (!(k in IMG)) { IMG[k] = null; const im = new Image(); im.onload = () => { IMG[k] = im; redraw(); }; im.src = artUrl(k); }
   return IMG[k];
 }
 // the game's node frames (images.py: img/tree/<frame>_<normal|can|active>.webp) and how much of each is the hole the
@@ -1238,7 +1245,7 @@ const searchText = id => SEARCH_TEXT[id] ??= fold([N[id].name, tn(N[id]), N[id].
 let found = new Set(), foundAt = -1;
 function search() {
   const q = fold($('treeFind').value.trim());
-  found = new Set(q ? visible().filter(id => !isRoot(id) && searchText(id).includes(q)) : []);
+  found = new Set(q ? visible().filter(id => !isRoot(id) && [id, ...OPTS[id] || []].some(x => searchText(x).includes(q))) : []);
   foundAt = -1;
   $('treeFindN').textContent = q ? t(found.size === 1 ? '1 result' : '{0} results', found.size) : '';
   redraw();
@@ -1256,7 +1263,7 @@ $('treeFind').onkeydown = e => {   // Enter / Shift+Enter: centre the view on th
 };
 // the passives the optimizer would take, lit like search matches, with the tree moved and zoomed to show them all
 function showOnTree(ids) {
-  $('treeFind').value = ''; found = new Set(ids); foundAt = -1;
+  $('treeFind').value = ''; ids = [...new Set(ids.map(id => N[id]?.of ? String(N[id].of) : id))]; found = new Set(ids); foundAt = -1;
   $('treeFindN').textContent = t(found.size === 1 ? '1 result' : '{0} results', found.size);
   document.querySelector('nav button[data-v="tree"]').click();
   const at = ids.map(id => WP[id]).filter(Boolean); if (!at.length) return;
@@ -1376,7 +1383,7 @@ function drawTree() {
     const r = R[isRoot(id) ? 'root' : n.type] * s * (n.ascendancy ? FIT[n.ascendancy].k : 1);
     if (x < -r * 2 || y < -r * 2 || x > W + r * 2 || y > H + r * 2) continue;
     if (found.has(id)) drawFound(x, y, r);
-    drawNode(id, x, y, r, on.has(id) ? 'on' : pre.has(id) || (id === myRoot && !b.nodes.length) ? 'path' : 'off', on.has(id) && setTint(id), (cq.get(id)?.ks || cq.get(id)?.named || cq.get(id)?.over)?.icon || tree.attribute_icons[ATTR[(b.attrs || {})[id]]?.[0]], alt.get(id));
+    drawNode(id, x, y, r, on.has(id) ? 'on' : pre.has(id) || (id === myRoot && !b.nodes.length) ? 'path' : 'off', on.has(id) && setTint(id), (cq.get(id)?.ks || cq.get(id)?.named || cq.get(id)?.over)?.icon || tree.attribute_icons[ATTR[(b.attrs || {})[id]]?.[0]] || N[picked(b, id)]?.icon, alt.get(id));
   }
   // labels
   ctx.textAlign = 'center'; ctx.textBaseline = 'top';
@@ -1390,7 +1397,7 @@ function drawTree() {
     ctx.font = `${n.type === 'keystone' ? 13 : 11}px Georgia, serif`;
     ctx.fillStyle = on.has(id) ? '#f2d58a' : '#a8987a';
     ctx.strokeStyle = '#000'; ctx.lineWidth = 3;
-    const name = label(cq.get(id)?.ks || cq.get(id)?.over || cq.get(id)?.named || n);
+    const name = label(cq.get(id)?.ks || cq.get(id)?.over || cq.get(id)?.named || N[picked(b, id)] || n);
     ctx.strokeText(name, x, y + r * 1.25 + 2); ctx.fillText(name, x, y + r * 1.25 + 2);
   }
   // the levelling view: each passive's place in the order
@@ -1440,6 +1447,7 @@ const KIND = { keystone: 'Keystone', notable: 'Notable', jewel: 'Jewel socket', 
 let tipKey;
 function showTip(id, mx, my) {
   const tip = $('tip'), n = N[id];
+  if (!pick.hidden) id = null;
   tip.hidden = !id;
   if (!id) return;
   if (tipKey !== (tipKey = `${id} ${mode} ${rev}`)) tipHtml(tip, id, n);
@@ -1449,29 +1457,49 @@ function showTip(id, mx, my) {
 }
 function tipHtml(tip, id, n) {
   const b = B(), jv = n.type === 'jewel' && itemView(b.items?.['jewel:' + id]), cq = conquest(b).get(id);   // a socket: the jewel in it; a timeless jewel's conquest
-  const by = cq && itemView(cq.by)?.name;
-  const lines = statLines(nodeStats(id)).concat(n.grants_skill ? [t('Grants: {0}', n.grants_skill)] : [], lacks(id, b).length ? [t('Requires {0}', lacks(id, b).map(x => label(N[x])).join(', '))] : [], jv ? [jv.name || jv.base, ...jv.mods] : [],
+  const by = cq && itemView(cq.by)?.name, op = N[picked(b, id)];   // op: the option picked of a choice
+  const lines = statLines(nodeStats(id)).concat(n.grants_skill ? [t('Grants: {0}', n.grants_skill)] : [], op ? statLines(op.stats) : [], op?.grants_skill ? [t('Grants: {0}', op.grants_skill)] : [], lacks(id, b).length ? [t('Requires {0}', lacks(id, b).map(x => label(N[x])).join(', '))] : [], jv ? [jv.name || jv.base, ...jv.mods] : [],
     cq && !cq.seed ? [t('Conquered by {0}', by)] : []);
   const cost = preview(id).filter(x => !isRoot(x)).length, start = n.ascendancy_start;
   const sets = [1, 2].filter(k => setOf(b, k).includes(id)), forSet = mode && !n.ascendancy;
   const mine = b.nodes.includes(id) || b.ascNodes.includes(id) || forSet && sets.includes(mode), lv = lvlAt != null && b.nodes.includes(id);   // lv: the levelling view's, a click moves it
   tip.className = 'tip-' + (isRoot(id) ? 'root' : n.type);
-  tip.innerHTML = `<div class="th">${esc(label(cq?.ks || cq?.over || cq?.named || n))}<small>${isRoot(id) ? t('Class start') : t(KIND[n.type])}${n.ascendancy ? ' · ' + esc(n.ascendancy) : ''}${sets.map(k => ' · ' + t('Set {0}', k)).join('')}</small></div>`
+  tip.innerHTML = `<div class="th">${esc(label(cq?.ks || cq?.over || cq?.named || op || n))}<small>${isRoot(id) ? t('Class start') : t(KIND[n.type])}${n.ascendancy ? ' · ' + esc(n.ascendancy) : ''}${sets.map(k => ' · ' + t('Set {0}', k)).join('')}</small></div>`
     + (lines.length ? `<div class="tb">${lines.map(esc).join('<br>')}</div>` : '')
     + (cq?.seed ? `<div class="disc">${esc(t('{0} changes this passive by its seed, which the game data does not show: it counts as it is.', by))}</div>` : '')
     + (!lv && (cost || mine) ? impactHtml(t(mine ? 'If you remove it' : 'If you allocate it'), nodeImpact(id)) : '')
     + `<div class="tf">${n.type === 'attribute' ? t('Right click: Str / Dex / Int') + '<br>' : ''}${cq?.tell ? t('Right click: what it is in the game') + '<br>' : ''}${lv ? t(lvlNodes(b).includes(id) ? 'Taken by this level' : 'Click: take it at this level') : start ? t('Ascendancy start') : cost ? (forSet ? t(cost > 1 ? 'Click: allocate ({0} points of set {1})' : 'Click: allocate (1 point of set {1})', cost, mode) : t(cost > 1 ? 'Click: allocate ({0} points)' : 'Click: allocate (1 point)', cost)) : preview(id).length ? t('Click: start here')
-      : mine ? t('Click: remove') : forSet && !setOK(id) ? t('Cannot be allocated to a weapon set') : t('Cannot be allocated from here')}</div>`;
+      : mine ? t(OPTS[id] ? 'Click: pick its option, or remove it' : 'Click: remove') : forSet && !setOK(id) ? t('Cannot be allocated to a weapon set') : t('Cannot be allocated from here')}</div>`;
 }
 // mouse, pen and touch alike (pointer events): one pointer pans, two pinch to zoom; a touch or pen held half a second
 // does what the right button does (Str / Dex / Int)
 let drag = null;
+// a choice notable's window, as the game's: each option with its icon and what it gives; picking one costs no point and
+// drops the other (toggle), and the notable can be removed from it
+const pick = $('optPick');
+function optPick(id) {
+  const b = B(), mine = picked(b, id), [wx, wy] = WP[id], W = cv.clientWidth, H = cv.clientHeight;
+  const row = o => `<button data-o="${o}"${o === mine ? ' class="on"' : ''}><img src="${esc(artUrl(N[o].icon || ''))}" alt="" data-may-miss><b>${esc(label(N[o]))}</b>${statLines(N[o].stats).concat(N[o].grants_skill ? [t('Grants: {0}', N[o].grants_skill)] : []).map(esc).join('<br>')}</button>`;
+  pick.innerHTML = `<div class="th">${esc(label(N[id]))}<small>${esc(t('Pick one: it costs no point'))}</small></div>${OPTS[id].map(row).join('')}<button data-o="" class="rm">${esc(t('Click: remove'))}</button>`;
+  pick.dataset.id = id; pick.dataset.b = cur; pick.hidden = false; $('tip').hidden = true;
+  const x = (wx - view.x) * view.s + W / 2, y = (wy - view.y) * view.s + H / 2;
+  pick.style.left = Math.max(4, Math.min(x + 24, W - pick.offsetWidth - 4)) + 'px';
+  pick.style.top = Math.max(4, Math.min(y - 40, H - pick.offsetHeight - 4)) + 'px';
+}
+pick.onclick = e => {
+  const o = e.target.closest('[data-o]')?.dataset.o, id = pick.dataset.id, b = B();
+  if (o == null) return;
+  pick.hidden = true;
+  if (pick.dataset.b !== String(cur) || !b.ascNodes.includes(id) || o === picked(b, id)) return;
+  if (toggle(b, o || id) !== false) { save(); renderSide(); drawTree(); }
+};
+addEventListener('keydown', e => { if (e.key === 'Escape') pick.hidden = true; });
 const pts = new Map(), gap = () => { const [a, b] = [...pts.values()]; return Math.hypot(a[0] - b[0], a[1] - b[1]); };
 function zoomAt(x, y, k) {
   const mx = x - cv.clientWidth / 2, my = y - cv.clientHeight / 2, ns = Math.min(1.5, Math.max(.01, view.s * k)), kk = ns / view.s;
-  view.x += mx / view.s * (1 - 1 / kk); view.y += my / view.s * (1 - 1 / kk); view.s = ns; $('tip').hidden = true; redraw();
+  view.x += mx / view.s * (1 - 1 / kk); view.y += my / view.s * (1 - 1 / kk); view.s = ns; $('tip').hidden = true; pick.hidden = true; redraw();
 }
-cv.onpointerdown = e => { cv.setPointerCapture(e.pointerId); pts.set(e.pointerId, [e.offsetX, e.offsetY]);
+cv.onpointerdown = e => { pick.hidden = true; cv.setPointerCapture(e.pointerId); pts.set(e.pointerId, [e.offsetX, e.offsetY]);
   drag = pts.size === 1 ? { x: e.offsetX, y: e.offsetY, moved: false, at: Date.now() } : { moved: true, d: gap() }; };
 cv.onpointermove = e => {
   if (pts.size === 2 && pts.has(e.pointerId)) { pts.set(e.pointerId, [e.offsetX, e.offsetY]); const d = gap(), [a, b] = [...pts.values()];
