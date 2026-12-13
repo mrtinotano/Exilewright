@@ -1175,5 +1175,8 @@
  "How it was made is also in its notes.": "Nasıl yapıldığı notlarında da var.",
  "{0} gets no supports: of those it can take, none raises a number the planner works out; pick them yourself.": "{0} destek almıyor: alabildiklerinden hiçbiri planlayıcının hesapladığı bir sayıyı artırmıyor; onları kendin seç.",
  "Pick one: it costs no point": "Birini seç: puan harcamaz",
- "Click: pick its option, or remove it": "Tıkla: seçeneğini seç veya kaldır"
+ "Click: pick its option, or remove it": "Tıkla: seçeneğini seç veya kaldır",
+ "{0} prefixes: the game lets this item have {1} at most.": "{0} ön ek: oyun bu eşyada en fazla {1} tanesine izin verir.",
+ "{0} suffixes: the game lets this item have {1} at most.": "{0} son ek: oyun bu eşyada en fazla {1} tanesine izin verir.",
+ "Your skills reserve {0} more Spirit than you have: in the game the last ones of the Skills tab cannot be on, and the planner counts nothing of them.": "Yeteneklerin sahip olduğundan {0} fazla Ruh ayırıyor: oyunda Yetenekler sekmesindeki son yetenekler etkin olamaz ve planlayıcı onlardan hiçbir şey saymaz."
 }

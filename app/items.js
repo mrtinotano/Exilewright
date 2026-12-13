@@ -27,6 +27,11 @@ const AFFIX = Object.fromEntries([...D.affixes.map(a => [a.id, a]),
   ...UNIQUES.flatMap(u => [...u.mods, ...u.mutated || []].map(m => [m.id, { ...m, affix: 'unique', level: '' }]))]);   // and the Vaal modifiers an Architect's Orb can give it
 export const SLOTS = { weapon: 'Weapon', offhand: 'Off Hand', helmet: 'Helmet', body: 'Body Armour', gloves: 'Gloves', boots: 'Boots', amulet: 'Amulet',
   ring1: 'Ring 1', ring2: 'Ring 2', ring3: 'Ring 3', belt: 'Belt', flask1: 'Life Flask', flask2: 'Mana Flask', charm1: 'Charm 1', charm2: 'Charm 2', charm3: 'Charm 3', charm4: 'Charm 4', charm5: 'Charm 5', charm6: 'Charm 6' };   // 1.0: up to 6 charm slots
+// the prefixes or suffixes past what the game lets a rare (3 and 3) or a magic item (1 and 1) have (Rarity.dat):
+// [[kind, how many, most]] (rarity: as its text says it; else as rarityOf counts it)
+export const overAffixes = (it, rarity) => { if (!it || it.unique) return [];
+  const most = /magic/i.test(rarity || rarityOf(it)) ? 1 : MAX_AFFIX;
+  return ['prefix', 'suffix'].map(k => [k, (it.mods || []).filter(m => AFFIX[m.id]?.affix === k).length, most]).filter(([, n]) => n > most); };
 export const slotType = slot => slot.startsWith('jewel:') ? 'jewel' : slot;  // jewels go in allocated tree sockets: "jewel:<node id>"
 // the third ring slot is the Ritualist's Unfurled Finger's: there with it allocated (sum: the build's stats), and what is in it only counts then
 export const slotOpen = (slot, sum) => slot !== 'ring3' || !!sum.enable_ring_slot_3;
@@ -1238,6 +1243,7 @@ export function initItems(el, getReal, changed, jewelSockets, snapOf0, tree, tra
     if (!slot) { msg = t('Select an allocated jewel socket first.'); render(); msg = ''; return; }
     put(slot, r.name ? { ...r.item, name: r.name } : r.item); sel = slot;
     msg = r.missed.length ? t('Not understood ({0}): {1}', r.missed.length, esc(r.missed.join(' · '))) : t('Item added.');
+    for (const [k, n, most] of overAffixes(r.item, r.rarity)) msg += ' ' + t(k === 'prefix' ? '{0} prefixes: the game lets this item have {1} at most.' : '{0} suffixes: the game lets this item have {1} at most.', n, most);
     changed(); render(); msg = '';
   }
   // choosing a base or unique: unique names never collide with base names, so one lookup covers both

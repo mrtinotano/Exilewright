@@ -1175,5 +1175,8 @@
  "How it was made is also in its notes.": "作り方はノートにも書かれています。",
  "{0} gets no supports: of those it can take, none raises a number the planner works out; pick them yourself.": "{0}にはサポートを付けません：付けられるもののうち、プランナーが計算する数値を上げるものがありません。ご自身で選んでください。",
  "Pick one: it costs no point": "1つ選択：ポイントは消費しません",
- "Click: pick its option, or remove it": "クリック：オプションを選ぶか、取り外す"
+ "Click: pick its option, or remove it": "クリック：オプションを選ぶか、取り外す",
+ "{0} prefixes: the game lets this item have {1} at most.": "プレフィックスが{0}個：このアイテムに付けられるのは最大{1}個です。",
+ "{0} suffixes: the game lets this item have {1} at most.": "サフィックスが{0}個：このアイテムに付けられるのは最大{1}個です。",
+ "Your skills reserve {0} more Spirit than you have: in the game the last ones of the Skills tab cannot be on, and the planner counts nothing of them.": "スキルが所持しているより{0}多くスピリットをリザーブしています：ゲームではスキルタブの最後のものは有効にできず、プランナーもそれらを一切計算しません。"
 }

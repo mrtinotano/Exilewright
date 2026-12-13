@@ -1175,5 +1175,8 @@
  "How it was made is also in its notes.": "วิธีที่สร้างอยู่ในโน้ตของมันด้วย",
  "{0} gets no supports: of those it can take, none raises a number the planner works out; pick them yourself.": "{0} ไม่มีหินเสริม: ในบรรดาที่ใส่ได้ ไม่มีอันใดเพิ่มตัวเลขที่ตัววางแผนคำนวณ เลือกเองได้เลย",
  "Pick one: it costs no point": "เลือกหนึ่งอย่าง: ไม่ใช้แต้ม",
- "Click: pick its option, or remove it": "คลิก: เลือกตัวเลือก หรือเอาออก"
+ "Click: pick its option, or remove it": "คลิก: เลือกตัวเลือก หรือเอาออก",
+ "{0} prefixes: the game lets this item have {1} at most.": "Prefix {0} อัน: ไอเทมนี้มีได้มากสุด {1} อัน",
+ "{0} suffixes: the game lets this item have {1} at most.": "Suffix {0} อัน: ไอเทมนี้มีได้มากสุด {1} อัน",
+ "Your skills reserve {0} more Spirit than you have: in the game the last ones of the Skills tab cannot be on, and the planner counts nothing of them.": "สกิลของคุณจองพลังวิญญาณมากกว่าที่มีอยู่ {0}: ในเกม สกิลท้าย ๆ ในแท็บสกิลจะเปิดใช้ไม่ได้ และตัววางแผนจะไม่นับผลใด ๆ ของมัน"
 }

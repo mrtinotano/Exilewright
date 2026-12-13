@@ -1175,5 +1175,8 @@
  "How it was made is also in its notes.": "만든 방법은 노트에도 있습니다.",
  "{0} gets no supports: of those it can take, none raises a number the planner works out; pick them yourself.": "{0}에는 보조를 넣지 않습니다: 넣을 수 있는 것 중 플래너가 계산하는 수치를 올리는 것이 없습니다. 직접 고르세요.",
  "Pick one: it costs no point": "하나 선택: 포인트를 쓰지 않습니다",
- "Click: pick its option, or remove it": "클릭: 옵션 선택 또는 해제"
+ "Click: pick its option, or remove it": "클릭: 옵션 선택 또는 해제",
+ "{0} prefixes: the game lets this item have {1} at most.": "접두어 {0}개: 이 아이템에는 최대 {1}개까지만 붙을 수 있습니다.",
+ "{0} suffixes: the game lets this item have {1} at most.": "접미어 {0}개: 이 아이템에는 최대 {1}개까지만 붙을 수 있습니다.",
+ "Your skills reserve {0} more Spirit than you have: in the game the last ones of the Skills tab cannot be on, and the planner counts nothing of them.": "스킬이 보유한 것보다 정신력을 {0} 더 예약합니다: 게임에서는 스킬 탭의 마지막 스킬을 켤 수 없으며, 플래너도 그 효과를 계산하지 않습니다."
 }

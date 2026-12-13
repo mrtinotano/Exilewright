@@ -3,10 +3,10 @@ import { initScene } from './scene.js';
 import { profile, chips } from './skillfx.js';
 import { statLines, shownLines, NAMES } from './stats.js';
 import { renderChar, skillTip } from './charpanel.js';
-import { useSumOf, gemName, withConds, skill, withSupports, character, attributes, recovery, snapshot, QUESTS, questPick, questStats, requiredLevel, skillStats, auraStats, linkMetas, usedBy, byHand, reservation, rageOf, ailmentDefence, inc, GEM, actGem, actData, tributeOf, subsOf, dealt, gemStats, typeSets, fitsGem } from './calc.js';
+import { useSumOf, overSpirit, gemName, withConds, skill, withSupports, character, attributes, recovery, snapshot, QUESTS, questPick, questStats, requiredLevel, skillStats, auraStats, linkMetas, usedBy, byHand, reservation, rageOf, ailmentDefence, inc, GEM, actGem, actData, tributeOf, subsOf, dealt, gemStats, typeSets, fitsGem } from './calc.js';
 import { PLACED, enemy, search as findEnemies, enemyStats, attacksOf, attackOf, versusPlayer, versusEnemy, RARITIES, rarityOf, MON_MODS, MAP, setMap, mapPlayer } from './enemies.js';
-import { SLOTS, SQ_SLOTS, initItems, slotOpen, gearStats, wornItems, statsOf, radiusOf, itemView, setNames, flaskOf, charmOf, swapSet, pieceDef, isQuiver, isFocus, baseOf, known, parseItem, newItem, wear, keep as stashItem, slotType, itemNames, parseWaystone, formsOf, radiusNamed, socketStats, SOCKETABLES, CHAKRA, rollable, itemParts } from './items.js';
-import { initSkills } from './skills.js';
+import { SLOTS, SQ_SLOTS, initItems, overAffixes, slotOpen, gearStats, wornItems, statsOf, radiusOf, itemView, setNames, flaskOf, charmOf, swapSet, pieceDef, isQuiver, isFocus, baseOf, known, parseItem, newItem, wear, keep as stashItem, slotType, itemNames, parseWaystone, formsOf, radiusNamed, socketStats, SOCKETABLES, CHAKRA, rollable, itemParts } from './items.js';
+import { initSkills, supportText } from './skills.js';
 import { initOpt } from './optview.js';
 import { initChat } from './chat.js';
 import { toughness, useGeo } from './optimize.js';
@@ -197,8 +197,8 @@ const PER_ATTR = [['keystone_iron_grip', 'str', 2, 'projectile_attack_damage_+%'
   ['minimum_added_fire_damage_to_attacks_per_25_strength', 'str', 25, 'attack_minimum_added_fire_damage'], ['maximum_added_fire_damage_to_attacks_per_25_strength', 'str', 25, 'attack_maximum_added_fire_damage'],
   ['energy_shield_recharge_rate_+%_per_4_strength', 'str', 4, 'energy_shield_recharge_rate_+%'], ['base_life_regeneration_rate_per_minute_per_10_intelligence', 'int', 10, 'base_life_regeneration_rate_per_minute']];
 function sumOf(b) {   // every stat of a build's passives (with the weapon set in use), gear, campaign rewards and buffs of its own
-  const sum = questStats(b);
-  for (const [k, v] of Object.entries(skillStats(b))) sum[k] = (sum[k] || 0) + v;
+  const sum = questStats(b), own = skillStats(b);
+  for (const [k, v] of Object.entries(own)) sum[k] = (sum[k] || 0) + v;
   // Titan's Hulking Form: increased effect of the small passives (attribute ones included)
   // with an anointed amulet's passive ("Allocates Cooked", items.js parseItem), unless the tree has it already
   const all = [...new Set([...b.nodes, ...b.ascNodes, ...setOf(b, b.wset || 1), ...anointed(b), ...granted(b)])], small = 1 + all.reduce((t, id) => t + (N[id]?.stats?.['small_passives_effect_+%'] || 0), 0) / 100;
@@ -254,6 +254,7 @@ function sumOf(b) {   // every stat of a build's passives (with the weapon set i
   // you have. note: Pillar's "increased Weapon Damage" counted as attack damage
   const PA = PER_ATTR.filter(([k]) => sum[k]), at = PA.length && attributes(sum, b.asc);
   for (const [k, a, n, to] of PA) sum[to] = (sum[to] || 0) + sum[k] * Math.floor((at[a] || 0) / n);
+  if (overSpirit(b, sum).size) { const fit = skillStats(b); for (const k in own) sum[k] -= own[k] - (fit[k] || 0); }   // what the skills past the Spirit grant: not counted
   for (const [k, v] of Object.entries(auraStats(b, sum))) sum[k] = (sum[k] || 0) + v;   // after the rest: their level and magnitude come from it
   // Tribute (Undying Hate's conquered passives, base_tribute and its increase): the stats given per so much of it, or
   // with at least so much ("2% increased Mana Recovery rate per 10 Tribute", "+1% to all Maximum Resistances if you have
@@ -1042,18 +1043,23 @@ function aiAct(ops) {
 function aiOp(b, o) {
   const s = v => typeof v === 'string' ? v.trim().slice(0, 4000) : '', what = s(o?.do);
   if (what === 'find') {   // names to use: passives by their name or what they do, skill and support gems, uniques and bases
-    const q = fold(s(o.text)), kind = s(o.kind); if (!q) return 'find: give a text';
+    const q = fold(s(o.text)), kind = s(o.kind), forSkill = kind === 'support' && s(o.skill) && gems.find(g => nameIs(g, s(o.skill)) && GEM[g.name]?.kind !== 'support');
+    if (kind === 'support' && s(o.skill) && !forSkill) return `find support: no skill gem "${o.skill}"`;
+    const fits = forSkill && typeSets(forSkill.name), plain = G => (G?.description || '').replace(/\[(?:[^\]|]*\|)?([^\]]*)\]/g, '$1');   // the support's text without the game's markup
+    if (!q && !fits) return 'find: give a text';
     const has = new Set([...b.nodes, ...b.ascNodes]), away = id => has.has(id) ? 0 : preview(id, b).filter(n => !N[n].option && !isRoot(n)).length || Infinity;   // points to it from what is allocated
     const ownAsc = id => N[id].ascendancy && (q === 'ascendancy' || nameIs(ascs.find(a => a.name === N[id].ascendancy), s(o.text)));   // "ascendancy" or its name: every passive of it
     const bn = kind === 'mod' && itemNames().find(n => fold(n) === q), base = bn && newItem(bn)?.base;
     const L = kind === 'passive' ? visible().filter(id => !isRoot(id) && (N[id].type !== 'small' || N[id].ascendancy) && (!N[id].ascendancy || N[id].ascendancy === b.asc) && (searchText(id).includes(q) || ownAsc(id)))
         .map(id => [id, away(id)]).sort((x, y) => x[1] - y[1])
         .map(([id, d]) => `${N[id].name} (${N[id].ascendancy ? 'ascendancy ' : ''}${N[id].type}, ${!d ? 'allocated' : d === Infinity ? 'not reachable' : d + ' points away'}): ${statLines(nodeStats(id)).join('; ')}`)
-      : kind === 'skill' || kind === 'support' ? gems.filter(g => (kind === 'support') === (GEM[g.name]?.kind === 'support') && !g.nodes && (fold(g.name).includes(q) || fold(tn(g)).includes(q))).map(g => g.name)
-      : kind === 'item' ? itemNames().filter(n => fold(n).includes(q))
+      : kind === 'skill' ? gems.filter(g => GEM[g.name]?.kind !== 'support' && !g.nodes && (fold(g.name).includes(q) || fold(tn(g)).includes(q))).map(g => g.name)
+      : kind === 'support' ? gems.filter(g => GEM[g.name]?.kind === 'support' && (!fits || fitsGem(GEM[g.name], fits)) && (!q || [g.name, tn(g), plain(GEM[g.name]), supportText(GEM[g.name])].some(x => fold(x || '').includes(q))))
+        .map(g => `${g.name}: ${plain(GEM[g.name]).slice(0, 110)}`)
+      : kind === 'item' ? (L => L.length > 5 ? L : L.map(n => { const p = itemParts(newItem(n), false); return p.r === 'unique' ? `${n} (${p.base.name}): ${[...p.impl, ...p.expl].join('; ')}` : n; }))(itemNames().filter(n => fold(n).includes(q)))
       : kind === 'mod' ? base ? rollable(base).map(m => `${itemParts({ base, mods: [m] }).expl.join(' / ')} (${m.affix})`) : [] : null;
     if (!L) return 'find: kind is passive, skill, support, item or mod';
-    const max = kind === 'mod' ? 80 : 25;
+    const max = kind === 'mod' ? 80 : kind === 'support' ? 60 : 25;
     return `find ${kind} "${o.text}": ${L.slice(0, max).join(' | ') || (kind === 'mod' ? 'no such base (give its exact name)' : 'nothing')}${L.length > max ? ` (+${L.length - max} more)` : ''}`;
   }
   if (what === 'allocate' || what === 'deallocate') {
@@ -1088,6 +1094,7 @@ function aiOp(b, o) {
     let g = b.gems.find(x => x.name === G.name), out = [];
     if (!g) { g = { name: G.name, level: 20, meta: '' }; b.gems.push(g); out.push(`added ${G.name}`); }
     if (Number.isInteger(o.level) && o.level >= 1 && o.level <= 40) { g.level = o.level; out.push('level ' + o.level); }
+    if (Number.isInteger(o.quality) && o.quality >= 0 && o.quality <= 23) { g.quality = o.quality; out.push(`quality ${o.quality}%`); }
     if (Array.isArray(o.supports)) {
       const T = typeSets(G.name), fams = new Set(), sup = [];
       for (const n of o.supports.slice(0, 10).map(s)) {
@@ -1114,7 +1121,8 @@ function aiOp(b, o) {
     const r = s(o.item) ? parseItem(s(o.item)) : null, it = r ? (r.name ? { ...r.item, name: r.name } : r.item) : s(o.name) && itemNames().find(n => fold(n) === fold(s(o.name))) && newItem(itemNames().find(n => fold(n) === fold(s(o.name))));
     if (!it) return `equip ${slot}: not an item the app knows (text as the game copies it, or a unique or base name from find)`;
     if (!baseOf(it)?.slots?.includes(slotType(slot))) return `equip ${slot}: ${it.unique || it.base} does not go there`;
-    wear(b, slot, it); return `equipped ${it.unique || it.name || it.base} in ${slot}${r && !it.unique ? ` with ${it.mods.length} modifiers` : ''}${r?.missed.length ? `; lines not understood: ${r.missed.join(' | ')}` : ''}`;
+    const over = r ? overAffixes(r.item, r.rarity).map(([k, n, most]) => `${n} ${k}es, more than the ${most} the game lets it have: it cannot exist`) : [];
+    wear(b, slot, it); return `equipped ${it.unique || it.name || it.base} in ${slot}${r && !it.unique ? ` with ${it.mods.length} modifiers` : ''}${r?.missed.length ? `; lines not understood: ${r.missed.join(' | ')}` : ''}${over.length ? `; warning: ${over.join('; ')}` : ''}`;
   }
   if (what === 'unequip') { const slot = s(o.slot); if (!b.items?.[slot]) return `unequip ${slot}: nothing there`; stashItem(b, b.items[slot]); delete b.items[slot]; return `unequipped ${slot}`; }
   return `unknown action "${what}"`;

@@ -1175,5 +1175,8 @@
  "How it was made is also in its notes.": "Wie er gebaut wurde, steht auch in seinen Notizen.",
  "{0} gets no supports: of those it can take, none raises a number the planner works out; pick them yourself.": "{0} erhält keine Unterstützungen: Von denen, die sie aufnehmen kann, erhöht keine einen Wert, den der Planer berechnet; wähle sie selbst.",
  "Pick one: it costs no point": "Wähle eine: Sie kostet keinen Punkt",
- "Click: pick its option, or remove it": "Klick: Option wählen oder entfernen"
+ "Click: pick its option, or remove it": "Klick: Option wählen oder entfernen",
+ "{0} prefixes: the game lets this item have {1} at most.": "{0} Präfixe: Das Spiel erlaubt auf diesem Gegenstand höchstens {1}.",
+ "{0} suffixes: the game lets this item have {1} at most.": "{0} Suffixe: Das Spiel erlaubt auf diesem Gegenstand höchstens {1}.",
+ "Your skills reserve {0} more Spirit than you have: in the game the last ones of the Skills tab cannot be on, and the planner counts nothing of them.": "Deine Fertigkeiten reservieren {0} Wille mehr, als du hast: Im Spiel können die letzten im Fertigkeiten-Tab nicht aktiv sein, und der Planer rechnet nichts von ihnen."
 }

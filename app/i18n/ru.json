@@ -1175,5 +1175,8 @@
  "How it was made is also in its notes.": "Как он собран, есть и в его заметках.",
  "{0} gets no supports: of those it can take, none raises a number the planner works out; pick them yourself.": "{0} остаётся без поддержек: ни одна из подходящих не повышает число, которое рассчитывает планировщик; выберите их сами.",
  "Pick one: it costs no point": "Выберите одно: это не стоит очков",
- "Click: pick its option, or remove it": "Щелчок: выбрать вариант или снять"
+ "Click: pick its option, or remove it": "Щелчок: выбрать вариант или снять",
+ "{0} prefixes: the game lets this item have {1} at most.": "Префиксов: {0}. Игра допускает на этом предмете не больше {1}.",
+ "{0} suffixes: the game lets this item have {1} at most.": "Суффиксов: {0}. Игра допускает на этом предмете не больше {1}.",
+ "Your skills reserve {0} more Spirit than you have: in the game the last ones of the Skills tab cannot be on, and the planner counts nothing of them.": "Ваши умения резервируют на {0} духа больше, чем у вас есть: в игре последние на вкладке умений не могут быть активны, и планировщик ничего из них не учитывает."
 }

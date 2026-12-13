@@ -8,6 +8,7 @@
 import { t, esc, tn, fmt, lang, LANGS } from './i18n.js';
 import { GEM } from './skills.js';
 import { SLOTS, itemParts } from './items.js';
+import { character, skill, overOf } from './calc.js';
 import { OBJECTIVES, score } from './optimize.js';
 import { stored, put } from './settings.js';
 
@@ -26,7 +27,7 @@ const WAYS = {
 const EFFORT = { none: 'No reasoning', minimal: 'Minimal effort', low: 'Low effort', medium: 'Medium effort', high: 'High effort', xhigh: 'Extra-high effort', max: 'Maximum effort' };
 const GROUPS = { local: 'On this computer', key: 'With an API key', plan: 'With your subscription' };
 const bold = s => s.replace(/\*\*([^*\n]+)\*\*/g, '<b>$1</b>');   // the model's **bold**, on text escaped already
-const STATS = ['life', 'es', 'mana', 'spirit', 'armour', 'evasion', 'res', 'move'];
+const STATS = ['life', 'es', 'mana', 'armour', 'evasion', 'move'];
 const ROUNDS = 12;   // the most answers with actions in a row before the player has to ask again
 // what a provider's API charges for a model, US$ per million tokens: [input, cached input, output], as its own pricing
 // page listed it on 2026-12-13 (prompts this short: the short-context price); then, the date it changes and the new ones.
@@ -64,8 +65,9 @@ function describe(b, ctx) {
   L.push(`Passive tree: ${Math.max(0, b.nodes.length - 1)} of ${ctx.total.tree} points, ascendancy ${(b.ascNodes || []).filter(id => !ctx.N[id]?.option).length} of ${ctx.total.asc}. Keystones and notables: ${nodes.map(n => tn(n)).join(', ') || 'none'}`);
   L.push('Skills:');
   for (const g of b.gems) if (GEM[g.name] && GEM[g.name].kind !== 'support') {
-    const dps = score('dps', b, sum, g);
-    L.push(`- ${tn(GEM[g.name])} (level ${g.level})${g.supports?.filter(n => GEM[n]).length ? `, supports: ${g.supports.filter(n => GEM[n]).map(n => tn(GEM[n])).join(', ')}` : ''}${dps > 0 ? `; ${t('Damage per Second')}: ${fmt(dps, 0)}` : ''}`);
+    const dps = score('dps', b, sum, g), r = dps > 0 && skill(g, b, sum), hit = Object.entries(r?.hits || {}).map(([k, x]) => [k, (x[0] + x[1]) / 2]).filter(x => x[1] > 0), all = hit.reduce((a, x) => a + x[1], 0);
+    const kinds = all ? ` (hits: ${hit.sort((p, q) => q[1] - p[1]).map(([k, v]) => `${fmt(v / all * 100, 0)}% ${k}`).join(', ')}${r.dps != null && dps - r.dps > 1 ? `; damage over time ${fmt(dps - r.dps, 0)} of it` : ''})` : '';   // its hits by kind, and its ailments' and other damage over time
+    L.push(`- ${tn(GEM[g.name])} (level ${g.level})${g.supports?.filter(n => GEM[n]).length ? `, supports: ${g.supports.filter(n => GEM[n]).map(n => tn(GEM[n])).join(', ')}` : ''}${dps > 0 ? `; ${t('Damage per Second')}: ${fmt(dps, 0)}${kinds}` : ''}`);
   }
   L.push('Equipment:');
   for (const [slot, it] of Object.entries(b.items || {})) {
@@ -78,17 +80,26 @@ function describe(b, ctx) {
   L.push(numbers(b, sum));
   return L.join('\n');
 }
-const numbers = (b, sum) => `Planner's numbers: ${STATS.map(k => [k, score(k, b, sum)]).filter(([, v]) => v != null).map(([k, v]) => `${t(OBJECTIVES[k].label)} ${fmt(v, 0)}${OBJECTIVES[k].unit || ''}`).join(', ')}`;
+// the planner's numbers: each skill's damage per second, the character's, each resistance and the Spirit free
+// (was: the same before a round of changes, to say what each became)
+function stats(b, sum) {
+  const c = character(b, sum), free = c.spirit - (c.reserved || 0);
+  return [...b.gems.filter(g => GEM[g.name] && GEM[g.name].kind !== 'support').map(g => [`${tn(GEM[g.name])} ${t('Damage per Second')}`, score('dps', b, sum, g)]).filter(([, v]) => v > 0).map(([k, v]) => [k, fmt(v, 0)]),
+    ...STATS.map(k => [k, score(k, b, sum)]).filter(([, v]) => v != null).map(([k, v]) => [t(OBJECTIVES[k].label), fmt(v, 0) + (OBJECTIVES[k].unit || '')]),
+    ...['fire', 'cold', 'lightning', 'chaos'].map(e => [`${e} resistance`, `${fmt(c.res[e].capped, 0)}% (max ${fmt(c.res[e].max, 0)}%${c.res[e].value > c.res[e].max ? `, ${fmt(c.res[e].value, 0)}% uncapped` : ''})`]),
+    ['Spirit free', `${fmt(free, 0)} of ${fmt(c.spirit, 0)}${free < 0 ? `: the skills reserve more than there is; in the game ${[...overOf(b)].map(g => tn(GEM[g.name]) || g.name).join(', ')} cannot be on, and the planner counts nothing of them` : ''}`]];
+}
+const numbers = (b, sum, was) => { const W = new Map(was || []); return `Planner's numbers: ${stats(b, sum).map(([k, v]) => `${k} ${W.has(k) && W.get(k) !== v ? W.get(k) + ' → ' : ''}${v}`).join(', ')}`; };
 const ACTIONS = `You can change the build open in the planner. To do it, end your message with one block <actions>[...]</actions> holding a JSON list of actions, done in order:
-{"do":"find","kind":"passive|skill|support|item|mod","text":"..."}: the names to use. A passive by its English name or a word or two of what it does in the player's language (as the game says it: "Life", "Attack Speed"); the nearest come first, with the points to each. "ascendancy" (or its name) lists every passive of the build's ascendancy. An item: a unique's or a base's name. A mod: a base's exact name lists every modifier it can roll, at its best roll, prefix or suffix
+{"do":"find","kind":"passive|skill|support|item|mod","text":"..."}: the names to use. A passive by its English name or a word or two of what it does in the player's language (as the game says it: "Life", "Attack Speed"); the nearest come first, with the points to each. "ascendancy" (or its name) lists every passive of the build's ascendancy. A support: by its name or a word or two of what it does; add "skill":"skill gem" for only those that can support that skill (then text may be empty). An item: a unique's or a base's name; a few matches show a unique's modifiers. A mod: a base's exact name lists every modifier it can roll, at its best roll, prefix or suffix
 {"do":"allocate","passive":"name","ascendancy":true|false}: takes it and the shortest way to it from what is allocated. Names repeat between the tree and the ascendancy (a small "Energy Shield"): "ascendancy" true takes the ascendancy's, false the tree's
 {"do":"deallocate","passive":"name"}: drops it and what only it held
 {"do":"class","class":"name","ascendancy":"name, or empty for none"}
-{"do":"skill","name":"skill gem","supports":["support gem",...],"level":20}: adds the skill or changes it; supports, when given, are all its supports
+{"do":"skill","name":"skill gem","supports":["support gem",...],"level":20,"quality":20}: adds the skill or changes it; supports, when given, are all its supports; level and quality only when given
 {"do":"remove_skill","name":"skill gem"}
 {"do":"equip","slot":"slot","item":"the item's text as the game copies it (Ctrl+C)"} or {"do":"equip","slot":"slot","name":"unique or base name"}
 {"do":"unequip","slot":"slot"}
-A rare or magic item of your own: equip it with its text as the game copies it, these lines: "Rarity: Rare", a name, the base's name, "--------", "Item Level: 82", "--------", then one modifier per line, worded as find mod gives them (a rare: up to 3 prefixes and 3 suffixes; magic: 1 and 1). The planner says which lines it did not understand.
+A rare or magic item of your own: equip it with its text as the game copies it, these lines: "Rarity: Rare", a name, the base's name, "--------", "Item Level: 82", "--------", then one modifier per line, worded as find mod gives them (a rare: up to 3 prefixes and 3 suffixes; magic: 1 and 1). The planner says which lines it did not understand, and warns of an item the game cannot have. Quality goes in the block with the item level ("Quality: +20%"); a rune's or soul core's modifier is a line ending in "(rune)" before the others; a corrupted item ends with the line "Corrupted".
 To compare choices, make the change, read the numbers the planner sends back, and change it back if it was worse.
 Slots: weapon, offhand, helmet, body, gloves, boots, amulet, ring1, ring2, belt, flask1, flask2, charm1 to charm6, and jewel:<id> for each jewel socket allocated on the tree (the build lists them; allocate a socket to add one). find item gives jewels by name (a unique, or a base such as "Ruby"); a rare jewel is made as a rare item, with the modifiers find mod gives for its base.
 The planner's damage per second is against an enemy with no resistances: penetration and lowering the enemy's resistances do not change it, though they do in the game against an enemy that has them (the planner's simulator counts them against the monster picked there). Say so rather than judging them by the planner's number.
@@ -193,8 +204,8 @@ export function initChat(el, ctx) {
         log.push({ role: 'assistant', content: r.text || '—', shown: said || (ops ? '' : '—'), way: w, usage, cost: WAYS[w][0] === 'key' && usage ? costOf(String(r.model || modelOf(w)), usage) : null,
           quota: Array.isArray(r.quota) ? r.quota.filter(q => Array.isArray(q) && q.length === 3) : [] });
         if (!ops) break;
-        const done = ops === 'bad' ? { results: ['the <actions> block is not a JSON list: nothing was done'], said: '' } : ctx.act(ops);
-        log.push({ role: 'user', auto: true, ...done, content: `[Exilewright] What your actions did:\n${done.results.map(x => '- ' + x).join('\n')}\n${numbers(ctx.build(), ctx.sumOf(ctx.build()))}. The whole build as it is now is at the top, in <build>.` });
+        const was = stats(ctx.build(), ctx.sumOf(ctx.build())), done = ops === 'bad' ? { results: ['the <actions> block is not a JSON list: nothing was done'], said: '' } : ctx.act(ops);
+        log.push({ role: 'user', auto: true, ...done, content: `[Exilewright] What your actions did:\n${done.results.map(x => '- ' + x).join('\n')}\n${numbers(ctx.build(), ctx.sumOf(ctx.build()), was)} (before → after these actions). The whole build as it is now is at the top, in <build>.` });
         render(); remember();
         if (round + 1 >= ROUNDS) { note = t('The AI stopped after {0} rounds of changes: ask it to go on if it was not done.', ROUNDS); break; }
       }

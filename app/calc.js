@@ -115,7 +115,22 @@ const GRANTS = { 'support_precision_accuracy_rating_+%': 'accuracy_rating_+%', '
 export const onSet = (b, g) => g?.wset !== 1 && g?.wset !== 2 || g.wset === (b?.wset === 2 ? 2 : 1);
 console.assert(onSet({}, { wset: 'x' }) && onSet({ wset: 2 }, {}) && onSet({}, { wset: 1 }) && !onSet({}, { wset: 2 }) && onSet({ wset: 2 }, { wset: 2 }), 'onSet');
 const isOn = g => g.enabled !== false;   // not turned off (g.enabled false, the game's or PoB's)
-const live = (b, g) => isOn(g) && onSet(b, g);   // on and of the weapon set in hand
+const OVER = new WeakMap();   // build -> its skills past its Spirit (overSpirit)
+const live = (b, g) => isOn(g) && onSet(b, g) && !OVER.get(b)?.has(g);   // on, of the weapon set in hand, and in the Spirit there is
+// the skills that reserve Spirit past what the build has, the last ones of the Skills tab first: the game cannot have them
+// on, so nothing they grant counts (sum: the build's stats before their buffs). The reservation still counts them all,
+// for the character panel to say it
+export function overSpirit(b, sum) {
+  OVER.delete(b);
+  const out = new Set();
+  if (!(b.gems || []).some(g => isOn(g) && reservation(g, sum, b, false, 0) > 0)) return out;
+  const c = character(b, sum);
+  let used = 0;
+  for (const g of b.gems) { const r = isOn(g) ? reservation(g, sum, b, false, c.life || 0) : 0; if (r > 0 && used + r > c.spirit) out.add(g); else used += r; }
+  if (out.size) OVER.set(b, out);
+  return out;
+}
+export const overOf = b => OVER.get(b) || new Set();
 let SUM_OF = null;
 const OTHER_SUM = new WeakMap();
 export const useSumOf = f => { SUM_OF = f; };   // app.js sumOf: the stats of a build, for its other weapon set
