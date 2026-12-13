@@ -117,7 +117,7 @@ function actionsOf(text) {
   if (!m) return { text, ops: null };
   let ops = null; try { ops = JSON.parse(m[1].trim().replace(/^```(?:json)?|```$/g, '')); } catch { /* not JSON: told so */ }
   let rest = text.slice(0, m.index) + text.slice(m.index + m[0].length);
-  for (let i = 0; i < 3; i++) rest = rest.replace(/```[\w-]*\s*```/g, '').replace(/<([\w-]+)>\s*<\/\1>/g, '');   // a code fence or tag the model wrapped the block in, left empty
+  for (let i = 0; i < 3; i++) rest = rest.replace(/```[\w-]*\s*```/g, '').replace(/<([\w-]+)(?:\s[^>]*)?>\s*<\/\1>/g, '');   // a code fence or tag the model wrapped the block in, left empty (Sonnet once: <invoke name="x">)
   if ((rest.match(/```/g) || []).length % 2) rest = rest.replace(/```(?![\s\S]*```)/, '');   // and an unpaired fence
   return { text: rest.trim(), ops: Array.isArray(ops) ? ops.filter(o => o && typeof o === 'object') : 'bad' };
 }
