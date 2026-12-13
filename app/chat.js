@@ -12,6 +12,10 @@ import { OBJECTIVES, score } from './optimize.js';
 import { stored, put } from './settings.js';
 
 const KEY = 'poe2chat';
+// the chats had, to open one again and go on: the page's own storage. ponytail: the 50 latest; when the storage is full,
+// the oldest go too
+const HIST = 'poe2chats', HMAX = 50;
+const entry = x => x && typeof x === 'object' && (x.role === 'user' || x.role === 'assistant') && typeof x.content === 'string';
 // provider: [how it is reached, name]. Each lists its models (serve.py ai_models): the player picks one, typing nothing
 const WAYS = {
   ollama: ['local', 'Ollama'], lmstudio: ['local', 'LM Studio'],
@@ -101,6 +105,15 @@ export function initChat(el, ctx) {
   const keep = () => put(KEY, { way: S.way, model: S.model, effort: S.effort });
   let state = null, models = {}, first = {}, log = [], busy = false, note = '', draft = '';   // draft: the message being written
   let run = null, stop = null;   // the answer being made: its name (serve.py stops it by it) and what drops its request
+  let chats = (L => Array.isArray(L) ? L.filter(c => c && typeof c.id === 'string' && typeof c.at === 'number' && Array.isArray(c.log))
+    .map(c => ({ id: c.id, at: c.at, title: String(c.title || ''), log: c.log.filter(entry) })) : [])(stored(HIST).list);
+  let cur = null, histOpen = false;   // the chat open in the history (null: a new one, kept once asked)
+  function remember() {
+    const q = log.find(x => x.role === 'user' && !x.auto); if (!q) return;
+    cur ||= String(Date.now());
+    chats = [{ id: cur, at: Date.now(), title: q.content.slice(0, 120), log: [...log] }, ...chats.filter(c => c.id !== cur)].slice(0, HMAX);
+    while (!put(HIST, { list: chats }) && chats.length > 1) chats.pop();
+  }
   const ask = (path, body) => fetch(path, body && { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) })
     .then(async r => { const x = r.headers.get('Content-Type')?.includes('json') ? await r.json() : await r.text(); if (!r.ok) throw new Error(typeof x === 'string' ? x : r.status); return x; });
   async function load() {
@@ -138,7 +151,10 @@ export function initChat(el, ctx) {
         ${(([, , E = [], own]) => E.length ? `<label>${t('Effort')} <select data-effort><option value="">${own ? t('its own default ({0})', effortName(own)) : t('its own default')}</option>${E.map(e => `<option value="${esc(e)}"${e === effortOf(w) ? ' selected' : ''}>${esc(effortName(e))}</option>`).join('')}</select></label>` : '')(effortsOf(w))}</div>
       ${kind === 'key' ? `<div class="optrow"><input type="password" data-key placeholder="${esc(t('API key'))}" autocomplete="off" size="34"> <button data-do="key">${t('Save key')}</button>${has ? ` <span class="optmsg">${t('Key saved')}</span> <button data-do="forget">${t('Forget key')}</button>` : ''}</div>` : ''}
       ${why ? `<p class="note">${esc(why)}</p>` : ''}${note ? `<p class="opterr">${esc(note)}</p>` : ''}</section>
-      <section>${spent.length ? `<p class="note">${t('This chat: {0} tokens', tok(all))}${spent.some(x => x.cost != null) ? ' · ' + t('≈ {0} US$ at the list prices of {1}', fmt(paid, 4), PRICED) : ''}${quota ? ' · ' + quota.map(([w, p, at]) => t('{0}: {1}% of the plan used, renews {2}', span(w), fmt(p, 0), when(at))).join(' · ') : ''}</p>` : ''}
+      <section>${chats.length ? `<details class="chathist"${histOpen ? ' open' : ''}><summary>${t('History ({0})', chats.length)}</summary><div class="chathl">
+        ${chats.map(c => `<div class="optrow"><button data-do="open" data-id="${esc(c.id)}"${busy || c.id === cur ? ' disabled' : ''}>${esc(c.title)}</button> <small class="note">${when(c.at / 1000)}</small>
+          <button data-do="del" data-id="${esc(c.id)}" title="${esc(t('Delete from the history'))}"${busy && c.id === cur ? ' disabled' : ''}>✕</button></div>`).join('')}</div></details>` : ''}
+      ${spent.length ? `<p class="note">${t('This chat: {0} tokens', tok(all))}${spent.some(x => x.cost != null) ? ' · ' + t('≈ {0} US$ at the list prices of {1}', fmt(paid, 4), PRICED) : ''}${quota ? ' · ' + quota.map(([w, p, at]) => t('{0}: {1}% of the plan used, renews {2}', span(w), fmt(p, 0), when(at))).join(' · ') : ''}</p>` : ''}
       <div class="chatlog">${log.map(x => x.auto ? (x.said ? `<div class="chatmsg act"><small class="note"><b>${esc(x.said)}</b></small></div>` : '')   // the results in detail are for the model: it tells the player
         : x.role === 'assistant' && !(x.shown ?? x.content) ? ''   // a round that only acted: its tokens are in the chat's total
         : `<div class="chatmsg ${x.role}"><b>${x.role === 'user' ? t('You') : esc(WAYS[x.way]?.[1] || '')}</b><div>${bold(esc(x.shown ?? x.content))}</div>${used(x)}</div>`).join('')}${busy ? `<div class="chatmsg assistant"><span class="dots"><i>.</i><i>.</i><i>.</i></span></div>` : ''}</div>
@@ -170,11 +186,11 @@ export function initChat(el, ctx) {
         if (!ops) break;
         const done = ops === 'bad' ? { results: ['the <actions> block is not a JSON list: nothing was done'], said: '' } : ctx.act(ops);
         log.push({ role: 'user', auto: true, ...done, content: `[Exilewright] What your actions did:\n${done.results.map(x => '- ' + x).join('\n')}\nThe build now is in the system prompt.` });
-        render();
+        render(); remember();
         if (round + 1 >= ROUNDS) { note = t('The AI stopped after {0} rounds of changes: ask it to go on if it was not done.', ROUNDS); break; }
       }
     } catch (e) { note = e.message; if (log.length === n + 1) { log.pop(); draft = text; } }   // not answered: the message stays in the box
-    busy = false; render(); el.querySelector('[data-msg]')?.focus();
+    busy = false; remember(); render(); el.querySelector('[data-msg]')?.focus();
   }
   el.onchange = e => {
     const x = e.target;
@@ -182,6 +198,7 @@ export function initChat(el, ctx) {
     else if ('model' in x.dataset) { S.model[S.way] = x.value; keep(); render(); }   // its efforts
     else if ('effort' in x.dataset) { S.effort[S.way + '|' + modelOf(S.way)] = x.value; keep(); }
   };
+  el.addEventListener('toggle', e => { if (e.target.matches?.('.chathist')) histOpen = e.target.open; }, true);   // it stays as left
   el.oninput = e => { if ('msg' in e.target.dataset) draft = e.target.value; };
   el.onkeydown = e => { if (e.key === 'Enter' && !e.shiftKey && 'msg' in e.target.dataset) { e.preventDefault(); send(); } };   // Shift+Enter: a new line
   el.onclick = async e => {
@@ -189,7 +206,13 @@ export function initChat(el, ctx) {
     const d = btn.dataset.do;
     if (d === 'send') return send();
     if (d === 'stop') { const r = run; stop?.(); if (r) ask('/ai/stop', { run: r }).catch(() => {}); return; }   // the program or request ends there too
-    if (d === 'clear') { log = []; note = ''; return render(); }
+    if (d === 'clear') { log = []; cur = null; note = ''; return render(); }
+    if (d === 'open') { const c = chats.find(c => c.id === btn.dataset.id); if (c) { log = [...c.log]; cur = c.id; note = ''; } return render(); }   // it goes on with the build open now
+    if (d === 'del') {
+      chats = chats.filter(c => c.id !== btn.dataset.id); put(HIST, { list: chats });
+      if (btn.dataset.id === cur) { log = []; cur = null; }
+      return render();
+    }
     if (d === 'key' || d === 'forget') {
       const key = d === 'key' ? el.querySelector('[data-key]')?.value.trim() : '';
       if (d === 'key' && !key) return;

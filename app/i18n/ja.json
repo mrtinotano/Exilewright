@@ -1146,5 +1146,7 @@
  "{0}: {1}% of the plan used, renews {2}": "{0}: プランの{1}%を使用、{2}にリセット",
  "Ask about this build, or ask the AI to change it…": "このビルドについて質問するか、AIに変更を頼んでください…",
  "The AI stopped after {0} rounds of changes: ask it to go on if it was not done.": "AIは{0}回の変更で止まりました。終わっていなければ続けるよう頼んでください。",
- "Ask it to change the build and it does: passives, ascendancy, skills and supports, equipment. Each round of its changes is one step of Undo (Ctrl+Z).": "ビルドの変更を頼むとAIが行います: パッシブ、アセンダンシー、スキルとサポート、装備。変更1回ごとに元に戻す (Ctrl+Z) の1ステップです。"
+ "Ask it to change the build and it does: passives, ascendancy, skills and supports, equipment. Each round of its changes is one step of Undo (Ctrl+Z).": "ビルドの変更を頼むとAIが行います: パッシブ、アセンダンシー、スキルとサポート、装備。変更1回ごとに元に戻す (Ctrl+Z) の1ステップです。",
+ "History ({0})": "履歴（{0}）",
+ "Delete from the history": "履歴から削除"
 }

@@ -1146,5 +1146,7 @@
  "{0}: {1}% of the plan used, renews {2}": "{0}：方案已用 {1}%，{2} 重置",
  "Ask about this build, or ask the AI to change it…": "詢問這個 Build，或請 AI 修改它…",
  "The AI stopped after {0} rounds of changes: ask it to go on if it was not done.": "AI 在 {0} 輪修改後停下：若還沒做完，請它繼續。",
- "Ask it to change the build and it does: passives, ascendancy, skills and supports, equipment. Each round of its changes is one step of Undo (Ctrl+Z).": "請 AI 修改 Build 它就會改：天賦、昇華、技能與輔助、裝備。它的每一輪修改都是一步復原（Ctrl+Z）。"
+ "Ask it to change the build and it does: passives, ascendancy, skills and supports, equipment. Each round of its changes is one step of Undo (Ctrl+Z).": "請 AI 修改 Build 它就會改：天賦、昇華、技能與輔助、裝備。它的每一輪修改都是一步復原（Ctrl+Z）。",
+ "History ({0})": "歷史記錄（{0}）",
+ "Delete from the history": "從歷史記錄中刪除"
 }

@@ -76,7 +76,8 @@ task seems to need it, stop and ask the maintainer first.
   text, escaped. What the model changes in the build is data: a JSON list of actions in `<actions>` that `aiAct` in
   `app.js` takes one by one as a player's click would be (names matched against the game's data, item text through
   `parseItem`), never code. `/ai/stop` (behind `mine()`, a checked run name) ends an answer: it kills the program's
-  process tree or drops the provider's connection. Never a sign-in to a provider's website, its cookies or session, or a URL from the page.
+  process tree or drops the provider's connection.
+  The chats are kept in the page's own storage (`poe2chats`, the 50 latest), read back as data and shown escaped. Never a sign-in to a provider's website, its cookies or session, or a URL from the page.
 - **The updater** takes only `Exilewright-setup.exe` (Windows) or `Exilewright.dmg` (macOS) from this repository's
   releases, over HTTPS, when the user asks.
 - **The app's window** exposes nothing of Python to the page (no `js_api`).

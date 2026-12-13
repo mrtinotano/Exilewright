@@ -202,6 +202,8 @@ y los números del planificador.
 - **Lo que gasta:** cada respuesta muestra sus tokens; con clave de API, lo que costó aproximadamente al precio de
   lista del proveedor; con tu suscripción, cuánto llevas usado de los límites del plan y cuándo se renuevan.
   **Detener** corta una respuesta a medias.
+- **Historial:** cada conversación se guarda en este ordenador, para abrirla otra vez y seguirla, o borrarla cuando ya
+  no te interese.
 - Lo que la IA sabe del juego viene de su propio entrenamiento y puede estar desfasado; los números de la build vienen
   del planificador.
 

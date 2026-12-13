@@ -1146,5 +1146,7 @@
  "{0}: {1}% of the plan used, renews {2}": "{0}: {1}% del plan usado, se renueva {2}",
  "Ask about this build, or ask the AI to change it…": "Pregunta sobre esta build, o pide a la IA que la cambie…",
  "The AI stopped after {0} rounds of changes: ask it to go on if it was not done.": "La IA se paró tras {0} rondas de cambios: pídele que siga si no había acabado.",
- "Ask it to change the build and it does: passives, ascendancy, skills and supports, equipment. Each round of its changes is one step of Undo (Ctrl+Z).": "Pídele que cambie la build y lo hace: pasivas, ascendencia, habilidades y soportes, equipo. Cada ronda de sus cambios es un paso de Deshacer (Ctrl+Z)."
+ "Ask it to change the build and it does: passives, ascendancy, skills and supports, equipment. Each round of its changes is one step of Undo (Ctrl+Z).": "Pídele que cambie la build y lo hace: pasivas, ascendencia, habilidades y soportes, equipo. Cada ronda de sus cambios es un paso de Deshacer (Ctrl+Z).",
+ "History ({0})": "Historial ({0})",
+ "Delete from the history": "Borrar del historial"
 }

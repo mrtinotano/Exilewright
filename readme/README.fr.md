@@ -203,6 +203,8 @@ les chiffres du planificateur.
 - **Ce qu'elle consomme :** chaque réponse affiche ses tokens ; avec une clé d'API, son coût approximatif au prix
   catalogue du fournisseur ; avec votre abonnement, la part des limites du forfait déjà utilisée et quand elles se
   renouvellent. **Arrêter** interrompt une réponse en cours.
+- **Historique :** chaque conversation est gardée sur cet ordinateur, pour la rouvrir et la poursuivre, ou la
+  supprimer quand elle ne vous intéresse plus.
 - Ce que l'IA sait du jeu vient de son propre entraînement et peut être dépassé ; les chiffres du build viennent du
   planificateur.
 

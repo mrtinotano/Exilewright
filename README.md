@@ -201,6 +201,8 @@ numbers.
   of them is one Undo step (Ctrl+Z).
 - **What it spends:** each answer shows its tokens; with an API key, about what it cost at the provider's list price;
   with your subscription, how much of the plan's limits is used and when they renew. **Stop** ends an answer halfway.
+- **History:** each chat is kept on this computer, to open it again and go on with it, or to delete it once you no
+  longer want it.
 - What the AI knows about the game comes from its own training and may be out of date; the build's numbers come from
   the planner.
 

@@ -204,6 +204,8 @@ Ausrüstung mit ihren Modifikatoren und die Zahlen des Planers.
 - **Was sie verbraucht:** Jede Antwort zeigt ihre Tokens; mit API-Schlüssel ungefähr, was sie zum Listenpreis des
   Anbieters gekostet hat; mit deinem Abo, wie viel der Limits verbraucht ist und wann sie sich erneuern. **Stoppen**
   beendet eine Antwort mittendrin.
+- **Verlauf:** Jedes Gespräch wird auf diesem Computer gespeichert, um es wieder zu öffnen und fortzusetzen oder es zu
+  löschen, wenn du es nicht mehr brauchst.
 - Was die KI über das Spiel weiß, stammt aus ihrem eigenen Training und kann veraltet sein; die Zahlen des Builds
   kommen vom Planer.
 

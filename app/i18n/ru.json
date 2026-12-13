@@ -1146,5 +1146,7 @@
  "{0}: {1}% of the plan used, renews {2}": "{0}: использовано {1}% лимита подписки, обновится {2}",
  "Ask about this build, or ask the AI to change it…": "Спросите об этом билде или попросите ИИ изменить его…",
  "The AI stopped after {0} rounds of changes: ask it to go on if it was not done.": "ИИ остановился после {0} раундов изменений: попросите продолжить, если он не закончил.",
- "Ask it to change the build and it does: passives, ascendancy, skills and supports, equipment. Each round of its changes is one step of Undo (Ctrl+Z).": "Попросите его изменить билд, и он это сделает: пассивные умения, восхождение, умения и поддержки, снаряжение. Каждый раунд его изменений — один шаг отмены (Ctrl+Z)."
+ "Ask it to change the build and it does: passives, ascendancy, skills and supports, equipment. Each round of its changes is one step of Undo (Ctrl+Z).": "Попросите его изменить билд, и он это сделает: пассивные умения, восхождение, умения и поддержки, снаряжение. Каждый раунд его изменений — один шаг отмены (Ctrl+Z).",
+ "History ({0})": "История ({0})",
+ "Delete from the history": "Удалить из истории"
 }

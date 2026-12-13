@@ -202,6 +202,7 @@ ekipman ve planlayıcının sayıları.
 - **Harcadıkları:** her yanıt kendi token sayısını gösterir; API anahtarıyla, sağlayıcının liste fiyatıyla aşağı
   yukarı ne tuttuğunu; aboneliğinle, planın sınırlarının ne kadarının kullanıldığını ve ne zaman yenileneceğini.
   **Durdur** bir yanıtı yarıda keser.
+- **Geçmiş:** her sohbet bu bilgisayarda saklanır; yeniden açıp sürdürebilir ya da artık istemediğinde silebilirsin.
 - Yapay zekânın oyun hakkında bildikleri kendi eğitiminden gelir ve eskimiş olabilir; yapılandırmanın sayıları
   planlayıcıdan gelir.
 
