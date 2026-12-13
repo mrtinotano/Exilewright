@@ -88,7 +88,10 @@ const system = (b, ctx) => `You are a Path of Exile 2 build advisor inside Exile
 function actionsOf(text) {
   const m = /<actions>([\s\S]*?)<\/actions>/i.exec(text); if (!m) return { text, ops: null };
   let ops = null; try { ops = JSON.parse(m[1].trim().replace(/^```(?:json)?|```$/g, '')); } catch { /* not JSON: told so */ }
-  return { text: (text.slice(0, m.index) + text.slice(m.index + m[0].length)).trim(), ops: Array.isArray(ops) ? ops.filter(o => o && typeof o === 'object') : 'bad' };
+  let rest = text.slice(0, m.index) + text.slice(m.index + m[0].length);
+  for (let i = 0; i < 3; i++) rest = rest.replace(/```[\w-]*\s*```/g, '').replace(/<([\w-]+)>\s*<\/\1>/g, '');   // a code fence or tag the model wrapped the block in, left empty
+  if ((rest.match(/```/g) || []).length % 2) rest = rest.replace(/```(?![\s\S]*```)/, '');   // and an unpaired fence
+  return { text: rest.trim(), ops: Array.isArray(ops) ? ops.filter(o => o && typeof o === 'object') : 'bad' };
 }
 
 export function initChat(el, ctx) {
@@ -137,6 +140,7 @@ export function initChat(el, ctx) {
       ${why ? `<p class="note">${esc(why)}</p>` : ''}${note ? `<p class="opterr">${esc(note)}</p>` : ''}</section>
       <section>${spent.length ? `<p class="note">${t('This chat: {0} tokens', tok(all))}${spent.some(x => x.cost != null) ? ' · ' + t('≈ {0} US$ at the list prices of {1}', fmt(paid, 4), PRICED) : ''}${quota ? ' · ' + quota.map(([w, p, at]) => t('{0}: {1}% of the plan used, renews {2}', span(w), fmt(p, 0), when(at))).join(' · ') : ''}</p>` : ''}
       <div class="chatlog">${log.map(x => x.auto ? (x.said ? `<div class="chatmsg act"><small class="note"><b>${esc(x.said)}</b></small></div>` : '')   // the results in detail are for the model: it tells the player
+        : x.role === 'assistant' && !(x.shown ?? x.content) ? ''   // a round that only acted: its tokens are in the chat's total
         : `<div class="chatmsg ${x.role}"><b>${x.role === 'user' ? t('You') : esc(WAYS[x.way]?.[1] || '')}</b><div>${bold(esc(x.shown ?? x.content))}</div>${used(x)}</div>`).join('')}${busy ? `<div class="chatmsg assistant"><span class="dots"><i>.</i><i>.</i><i>.</i></span></div>` : ''}</div>
       <div class="optrow chatin"><textarea data-msg rows="3" placeholder="${esc(t('Ask about this build, or ask the AI to change it…'))}"${busy ? ' disabled' : ''}>${esc(draft)}</textarea>
         ${busy ? `<button class="optgo" data-do="stop">${t('Stop')}</button>` : `<button class="optgo" data-do="send"${why ? ' disabled' : ''}>${t('Send')}</button>`}${log.length ? ` <button data-do="clear"${busy ? ' disabled' : ''}>${t('New chat')}</button>` : ''}</div></section></div>`;

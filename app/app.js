@@ -1054,7 +1054,7 @@ function aiOp(b, o) {
     const [id, p] = best, asc = !!N[id].ascendancy, cost = p.filter(n => !N[n].option && !isRoot(n)).length;
     const left = asc ? TOTAL.asc - ascPaid(b) : TOTAL.tree - Math.max(0, b.nodes.length - 1);
     if (cost > left) return `allocate "${name}": needs ${cost} points, ${left} left`;
-    toggle(b, id); return `allocated "${name}" with ${cost} points (its path: ${p.map(n => N[n].name).join(', ')})`;
+    toggle(b, id); return `allocated "${name}" with ${cost} points (its path: ${p.map(n => N[n].name).join(', ')}); ${left - cost} ${asc ? 'ascendancy ' : ''}points left`;
   }
   if (what === 'class') {   // a class, and an ascendancy of it ('' or none: the class alone)
     const A = ascs.find(a => nameIs(a, s(o.ascendancy))), cls = CLASSES.find(c => fold(c) === fold(s(o.class)) || nameIs({ name: c, ...ascs.find(a => a.class === c)?.class_names }, s(o.class))) || A?.class;
