@@ -198,6 +198,12 @@ Ausrüstung mit ihren Modifikatoren und die Zahlen des Planers.
   Anbieters, das du installierst und bei dem du dich in einem Terminal anmeldest. Die App gibt ihm nur deine
   Nachrichten: Claude Code läuft mit allen Werkzeugen ausgeschaltet, Codex in seiner schreibgeschützten Sandbox in
   einem leeren Ordner.
+- **Sie ändert den Build, wenn du sie darum bittest:** Passive mit ihrem Weg von dem, was du hast, Klasse und
+  Aszendenz, Fertigkeiten und Unterstützungen, Ausrüstung per Name oder per Text aus dem Spiel. Jede Änderung wird wie
+  deine eigenen Klicks geprüft, und jede Runde davon ist ein Schritt von Rückgängig (Strg+Z).
+- **Was sie verbraucht:** Jede Antwort zeigt ihre Tokens; mit API-Schlüssel ungefähr, was sie zum Listenpreis des
+  Anbieters gekostet hat; mit deinem Abo, wie viel der Limits verbraucht ist und wann sie sich erneuern. **Stoppen**
+  beendet eine Antwort mittendrin.
 - Was die KI über das Spiel weiß, stammt aus ihrem eigenen Training und kann veraltet sein; die Zahlen des Builds
   kommen vom Planer.
 

@@ -197,6 +197,12 @@ les chiffres du planificateur.
   lui-même, que vous installez et auquel vous vous connectez dans un terminal. L'app lui transmet seulement vos
   messages : Claude Code fonctionne avec tous ses outils désactivés, Codex dans son bac à sable en lecture seule, dans
   un dossier vide.
+- **L'IA modifie le build quand vous le demandez :** passifs avec leur chemin depuis ce que vous avez, classe et
+  ascension, aptitudes et soutiens, équipement par son nom ou par son texte du jeu. Chaque changement est vérifié
+  comme vos propres clics, et chaque série de changements est une étape d'Annuler (Ctrl+Z).
+- **Ce qu'elle consomme :** chaque réponse affiche ses tokens ; avec une clé d'API, son coût approximatif au prix
+  catalogue du fournisseur ; avec votre abonnement, la part des limites du forfait déjà utilisée et quand elles se
+  renouvellent. **Arrêter** interrompt une réponse en cours.
 - Ce que l'IA sait du jeu vient de son propre entraînement et peut être dépassé ; les chiffres du build viennent du
   planificateur.
 

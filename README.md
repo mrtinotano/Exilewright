@@ -196,6 +196,11 @@ numbers.
 - **With your subscription:** Claude Code (Claude Pro / Max) or Codex (ChatGPT Plus / Pro), the provider's own program,
   which you install and sign in to in a terminal. The app only gives it your messages: Claude Code runs with all its
   tools off, Codex in its read-only sandbox in an empty folder.
+- **It changes the build when you ask:** passives with their path from what you have, class and ascendancy, skills and
+  supports, gear by its name or by its text from the game. Each change is checked like your own clicks, and each round
+  of them is one Undo step (Ctrl+Z).
+- **What it spends:** each answer shows its tokens; with an API key, about what it cost at the provider's list price;
+  with your subscription, how much of the plan's limits is used and when they renew. **Stop** ends an answer halfway.
 - What the AI knows about the game comes from its own training and may be out of date; the build's numbers come from
   the planner.
 

@@ -67,8 +67,8 @@
  "alt.filter": "Eine Regel für den Gegenstandsfilter erstellen",
  "maker.title": "Ein Build-Ersteller",
  "maker.text": "Gib die Fertigkeiten an, die du spielen willst, und wähle eine Klasse: Er baut den ganzen Charakter um sie herum, von der Waffe und dem Passivbaum bis zur Ausrüstung, den Unterstützungen und einer Bewegungsfertigkeit. Oder drück auf Überrasch mich!",
- "chat.title": "Frag eine KI zu deinem Build",
- "chat.text": "Sprich mit einer KI deiner Wahl über deinen Build: einer auf deinem Computer, der API eines Anbieters mit deinem eigenen Schlüssel oder deinem Claude- oder ChatGPT-Abo. Sie bekommt den Build so, wie ihn der Planer sieht.",
+ "chat.title": "Eine KI, die an deinem Build arbeitet",
+ "chat.text": "Sprich mit einer KI deiner Wahl über deinen Build (eine auf deinem Computer, die API eines Anbieters mit deinem eigenen Schlüssel oder dein Claude- oder ChatGPT-Abo) und lass sie ihn ändern: Passive, Fertigkeiten und Unterstützungen, Ausrüstung. Sie zeigt, was jede Antwort verbraucht, und du kannst sie jederzeit stoppen.",
  "alt.maker": "Der Build-Ersteller baut einen Duellanten um Verbluten und Geladener Schlag",
  "alt.chat": "Claude Code fragen, wie der geöffnete Build widerstandsfähiger wird"
 }

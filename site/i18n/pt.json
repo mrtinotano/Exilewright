@@ -67,8 +67,8 @@
  "alt.filter": "Criando uma regra de filtro de itens",
  "maker.title": "Um criador de builds",
  "maker.text": "Liste as habilidades que você quer jogar e escolha uma classe: ele cria o personagem inteiro em torno delas, da arma e da árvore de passivas ao equipamento, aos suportes e a uma habilidade de movimento. Ou aperte Surpreenda-me!",
- "chat.title": "Pergunte a uma IA sobre sua build",
- "chat.text": "Converse sobre sua build com a IA que você escolher: uma no seu computador, a API de um provedor com a sua própria chave ou a sua assinatura do Claude ou do ChatGPT. Ela recebe a build como o planejador a vê.",
+ "chat.title": "Uma IA que trabalha na sua build",
+ "chat.text": "Converse sobre a sua build com a IA que você escolher (uma no seu computador, a API de um provedor com a sua própria chave ou a sua assinatura do Claude ou do ChatGPT) e peça para ela mudá-la: passivas, habilidades e suportes, equipamento. Mostra o que cada resposta gasta, e você pode pará-la a qualquer momento.",
  "alt.maker": "O criador de builds fazendo um Duelista em torno de Hemorragia e Corte Energizado",
  "alt.chat": "Perguntando ao Claude Code como deixar a build aberta mais resistente"
 }

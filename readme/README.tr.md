@@ -196,6 +196,12 @@ ekipman ve planlayıcının sayıları.
 - **Aboneliğinle:** Claude Code (Claude Pro / Max) ya da Codex (ChatGPT Plus / Pro), sağlayıcının kendi programı; onu
   sen kurarsın ve bir terminalde oturumu sen açarsın. Uygulama ona yalnızca mesajlarını iletir: Claude Code tüm araçları
   kapalı, Codex boş bir klasörde salt okunur korumalı alanında çalışır.
+- **İstediğinde yapılandırmayı değiştirir:** sahip olduklarından yollarıyla birlikte pasifler, sınıf ve yükseliş,
+  yetenekler ve destekler, adıyla ya da oyundaki metniyle ekipman. Her değişiklik senin tıklamaların gibi denetlenir
+  ve her değişiklik turu bir Geri Al (Ctrl+Z) adımıdır.
+- **Harcadıkları:** her yanıt kendi token sayısını gösterir; API anahtarıyla, sağlayıcının liste fiyatıyla aşağı
+  yukarı ne tuttuğunu; aboneliğinle, planın sınırlarının ne kadarının kullanıldığını ve ne zaman yenileneceğini.
+  **Durdur** bir yanıtı yarıda keser.
 - Yapay zekânın oyun hakkında bildikleri kendi eğitiminden gelir ve eskimiş olabilir; yapılandırmanın sayıları
   planlayıcıdan gelir.
 

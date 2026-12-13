@@ -67,8 +67,8 @@
  "alt.filter": "Bir eşya filtresi kuralı oluşturma",
  "maker.title": "Bir yapılandırma oluşturucu",
  "maker.text": "Oynamak istediğin yetenekleri yaz ve bir sınıf seç: silahtan ve pasif ağaçtan ekipmana, desteklere ve bir hareket yeteneğine kadar tüm karakteri onların etrafında kurar. Ya da Beni şaşırt! düğmesine bas.",
- "chat.title": "Yapılandırmanı bir yapay zekâya sor",
- "chat.text": "Yapılandırman hakkında seçtiğin bir yapay zekâyla konuş: bilgisayarındaki bir model, kendi anahtarınla bir sağlayıcının API'si ya da Claude veya ChatGPT aboneliğin. Yapılandırmayı planlayıcının gördüğü gibi alır.",
+ "chat.title": "Yapılandırman üzerinde çalışan bir yapay zekâ",
+ "chat.text": "Yapılandırmanı seçtiğin bir yapay zekâyla konuş (bilgisayarındaki bir model, kendi anahtarınla bir sağlayıcının API'si ya da Claude veya ChatGPT aboneliğin) ve onu değiştirmesini iste: pasifler, yetenekler ve destekler, ekipman. Her yanıtın ne harcadığını gösterir ve istediğin an durdurabilirsin.",
  "alt.maker": "Yapılandırma oluşturucu, İç Kanama ve Yüklü Savuruş etrafında bir Düellocu kuruyor",
  "alt.chat": "Claude Code'a açık yapılandırmanın nasıl daha dayanıklı olacağını sormak"
 }

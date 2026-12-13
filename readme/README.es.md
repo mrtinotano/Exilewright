@@ -196,6 +196,12 @@ y los números del planificador.
 - **Con tu suscripción:** Claude Code (Claude Pro / Max) o Codex (ChatGPT Plus / Pro), el programa propio del proveedor,
   que instalas tú y en el que inicias sesión en una terminal. La app solo le pasa tus mensajes: Claude Code funciona con
   todas sus herramientas desactivadas y Codex en su entorno aislado de solo lectura, en una carpeta vacía.
+- **Cambia la build si se lo pides:** pasivas con su camino desde lo que tienes, clase y ascendencia, habilidades y
+  soportes, equipo por su nombre o por su texto del juego. Cada cambio se comprueba como tus propios clics, y cada
+  ronda de cambios es un paso de Deshacer (Ctrl+Z).
+- **Lo que gasta:** cada respuesta muestra sus tokens; con clave de API, lo que costó aproximadamente al precio de
+  lista del proveedor; con tu suscripción, cuánto llevas usado de los límites del plan y cuándo se renuevan.
+  **Detener** corta una respuesta a medias.
 - Lo que la IA sabe del juego viene de su propio entrenamiento y puede estar desfasado; los números de la build vienen
   del planificador.
 

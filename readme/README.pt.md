@@ -197,6 +197,12 @@ modificadores e os números do planejador.
 - **Com a sua assinatura:** Claude Code (Claude Pro / Max) ou Codex (ChatGPT Plus / Pro), o programa do próprio
   provedor, que você instala e no qual entra em um terminal. O app só repassa suas mensagens: o Claude Code roda com
   todas as ferramentas desativadas e o Codex no seu ambiente isolado somente leitura, em uma pasta vazia.
+- **Muda a build quando você pede:** passivas com o caminho a partir do que você tem, classe e ascendência,
+  habilidades e suportes, equipamento pelo nome ou pelo texto do jogo. Cada mudança é verificada como os seus próprios
+  cliques, e cada rodada de mudanças é um passo de Desfazer (Ctrl+Z).
+- **O que gasta:** cada resposta mostra seus tokens; com chave de API, quanto custou aproximadamente pelo preço de
+  tabela do provedor; com a sua assinatura, quanto dos limites do plano já foi usado e quando eles renovam. **Parar**
+  interrompe uma resposta no meio.
 - O que a IA sabe do jogo vem do próprio treinamento e pode estar desatualizado; os números da build vêm do planejador.
 
 ## Sobre o jogo: comparação de equipamento e verificação de preço
