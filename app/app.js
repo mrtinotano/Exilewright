@@ -1109,7 +1109,8 @@ function aiOp(b, o) {
     return `removed ${b.gems.splice(i, 1)[0].name}`;
   }
   if (what === 'equip') {   // the item's text as the game copies it, or a unique's or base's name
-    const slot = s(o.slot); if (!SLOTS[slot]) return `equip: slot is one of ${Object.keys(SLOTS).join(', ')}`;
+    const slot = s(o.slot), sock = slot.startsWith('jewel:') && [...sockOn(b)].filter(isSock).includes(slot.slice(6));   // a jewel: in a socket of the tree that is allocated
+    if (!SLOTS[slot] && !sock) return `equip: slot is one of ${Object.keys(SLOTS).join(', ')}${slot.startsWith('jewel:') ? '; a jewel goes in an allocated jewel socket of the tree, jewel:<its id> as the build lists them' : ''}`;
     const r = s(o.item) ? parseItem(s(o.item)) : null, it = r ? (r.name ? { ...r.item, name: r.name } : r.item) : s(o.name) && itemNames().find(n => fold(n) === fold(s(o.name))) && newItem(itemNames().find(n => fold(n) === fold(s(o.name))));
     if (!it) return `equip ${slot}: not an item the app knows (text as the game copies it, or a unique or base name from find)`;
     if (!baseOf(it)?.slots?.includes(slotType(slot))) return `equip ${slot}: ${it.unique || it.base} does not go there`;
@@ -1816,7 +1817,7 @@ const renderLoot = initLoot(lootEl, { build: B, id: () => cur, sumOf, snap,
 const renderSettings = initSettings($('settings'), lootEl);
 watchUpdates($('updNote'));
 const renderFilter = initFilter($('filter'));
-const renderChat = initChat($('chat'), { build: B, sumOf, N, ascs, act: aiAct, total: TOTAL });
+const renderChat = initChat($('chat'), { build: B, sumOf, N, ascs, act: aiAct, total: TOTAL, sockets: b => [...sockOn(b)].filter(isSock) });
 select(builds[localStorage.getItem(KEY + ':last')] ? localStorage.getItem(KEY + ':last') : Object.keys(builds)[0]);
 $('boot')?.remove();   // the page is ready
 
