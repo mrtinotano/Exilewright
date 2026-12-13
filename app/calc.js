@@ -1315,19 +1315,26 @@ function more(fin, suffix, tags, type, dot = false) {
 // Multishot II says 25% less damage (GrantedEffectStatSets support_multiple_damage_+%_final -25, PoB2 too), but in the
 // game it takes 26% off: Cluster Grenade of Mortar Cannon, one totem, no Berserk (18/11) gives 4306-9367 without it and
 // 3186-6932 with it, x0.740 for every damage type. Multishot I (35% less) the same way: 2756-5995, x0.640
-// a support's conditional "more" damage (or increased speed) of 1.0 PoB2 does not read: stat -> [all damage / elemental /
-// physical / speed, the skill tag it needs, condition]
+// a support's conditional "more" damage (or increased speed) of 1.0 PoB2 does not read: stat -> [all damage, its types or
+// speed, the skill tag it needs, condition, and when the stat's own value is not the %: the key in skills.json of the
+// game's number (a keyword's text)]
 const GAME_WHEN = {
   'support_advancing_assault_melee_damage_+%_final_if_projectile_attack_damage_hit_in_past_4_seconds': ['all', 'melee', [{ type: 'Condition', var: 'HitProjectileRecently' }]],   // Pursuit III
   'support_retreating_assault_projectile_damage_+%_final_if_melee_hit_in_past_4_seconds': ['all', 'projectile', [{ type: 'Condition', var: 'HitMeleeRecently' }]],   // Retreat III
-  'support_elemental_damage_+%_final_per_different_elemental_skill_used_in_the_past_8_seconds': ['elemental', null, [{ type: 'Multiplier', var: 'DifferentElementalSkillUsedRecently' }]],   // Rising Tempest
+  'support_elemental_damage_+%_final_per_different_elemental_skill_used_in_the_past_8_seconds': [['fire', 'cold', 'lightning'], null, [{ type: 'Multiplier', var: 'DifferentElementalSkillUsedRecently' }]],   // Rising Tempest
   'support_damage_+%_final_per_crossbow_bolt_reloaded_in_past_8_seconds': ['all', null, [{ type: 'Multiplier', var: 'BoltsReloadedPastEightSeconds' }]],   // Fresh Clip
   'support_damage_+%_final_per_crossbow_bolt_reloaded_in_past_4_seconds': ['all', null, [{ type: 'Multiplier', var: 'BoltsReloadedPastFourSeconds' }]],   // Rapid Clip
   'support_charge_inhibitor_damage_+%_final_if_you_have_charge': ['all', null, [{ type: 'Condition', var: 'HaveCharge' }]],   // Charge Inhibitor
   'support_infusion_inhibitor_damage_+%_final_if_you_have_infusion': ['all', null, [{ type: 'Condition', var: 'HaveInfusion' }]],   // Infusion Inhibitor
   'support_crescendo_non_final_strike_attack_speed_+%': ['speed', 'attack', [{ type: 'Condition', var: 'NonFinalStrike' }]],   // Crescendo II: its strikes before the Final Strike (a negated condition never counts in the panel)
   'support_cast_speed_+%_per_num_unique_spells_cast_in_last_8_seconds': ['speed', 'spell', [{ type: 'Multiplier', var: 'DifferentSpellsCastPast8' }]],   // Shifting Rapid Casting
-  'pinned_enemies_have_physical_damage_taken_+%': ['physical', null, [{ type: 'ActorCondition', actor: 'enemy', var: 'Pinned' }]],   // Sitting Duck: damage taken, apart from your increased
+  'pinned_enemies_have_physical_damage_taken_+%': [['physical'], null, [{ type: 'ActorCondition', actor: 'enemy', var: 'Pinned' }]],   // Sitting Duck: damage taken, apart from your increased
+  'support_cold_inhibitor_fire_and_lightning_damage_+%_final_if_you_have_a_cold_infusion': [['fire', 'lightning'], null, [{ type: 'Condition', var: 'HaveColdInfusion' }]],   // Cold Inhibitor
+  'support_max_attack_damage_+%_final_if_current_poise_is_nonzero': ['all', 'attack', [{ type: 'Condition', var: 'HaveStunBuildup' }]],   // Retaliate I, II
+  'jolt_lightning_damage_taken_+%_per_stack': [['lightning'], null, [{ type: 'Multiplier', var: 'JoltStacks' }]],   // Prolonged Electrocution: per Jolt on the target (up to 6, its text), damage taken
+  // Ngamahu's Fire, Ancestral Inferno: an Ancestral Boost, "30% more damage" to what is not a Strike (the keyword's text)
+  'spells_consume_x_endurance_charges_to_become_ancestrally_boosted': ['all', 'spell', [{ type: 'Condition', var: 'AncestrallyBoosted' }], 'ancestral_boost_damage_more'],
+  'support_infernal_ancestors_spells_have_ancestral_boost_when_cast_interval_ms': ['all', 'spell', [{ type: 'Condition', var: 'AncestrallyBoosted' }], 'ancestral_boost_damage_more'],
   'support_called_shots_projectile_damage_+%_final_when_matching_direction': ['all', 'projectile', [{ type: 'Condition', var: 'CalledShotDirection' }]],   // Alignment I, II
 };
 const MEASURED_MORE = { 'Multishot I': 0.64 / 0.65, 'Multishot II': 0.74 / 0.75 };
@@ -1795,10 +1802,10 @@ export function skill(g, b, treeGear) {
     });
   // supports' "more" under a condition that PoB2 no longer reads (1.0 renamed their stats): the game's number, a condition
   // the planner's panel can tick (the support's description says which), as PoB2 worded the same ones before
-  for (const [k, [ty, tag, cond]] of Object.entries(GAME_WHEN)) {
+  for (const [k, [ty, tag, cond, fixed]] of Object.entries(GAME_WHEN)) {
     const x = finals[k] ?? sum[k]; if (!x || tag && !tags.includes(tag)) continue;
-    const secs = +k.match(/past_(\d+)_seconds/)?.[1] || undefined, gem = sp.find(n => k in (SK.skills[n]?.constant || {}));
-    out.when.push({ stat: k, gem, cond: cond.map(c => ({ ...c, secs })), val: x, ...ty === 'speed' ? { what: 'speed', w: 1 / (1 + spInc / 100) } : { what: 'damage', w: Object.fromEntries((ty === 'elemental' ? ['fire', 'cold', 'lightning'] : ty === 'physical' ? ['physical'] : DMG).map(t => [t, 1])) } });
+    const secs = +k.match(/past_(\d+)_seconds/)?.[1] || undefined, gem = sp.find(n => k in { ...SK.skills[n]?.constant, ...Object.values(SK.skills[n]?.levels || {})[0] });
+    out.when.push({ stat: k, gem, cond: cond.map(c => ({ ...c, secs })), val: fixed ? SK[fixed] || 0 : x, ...ty === 'speed' ? { what: 'speed', w: 1 / (1 + spInc / 100) } : { what: 'damage', w: Object.fromEntries((ty === 'all' ? DMG : ty).map(t => [t, 1])) } });
   }
   // Mysticism: "15% more Spell Damage" (the buff's text, skills.json) while you are on full energy shield; one buff however
   // many skills grant it, Mysticism II's more effect of it

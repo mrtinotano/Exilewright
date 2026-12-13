@@ -64,6 +64,7 @@
   "Upheaval II": "Seismic Upheaval"
  },
  "mysticism_spell_damage_more": 15,
+ "ancestral_boost_damage_more": 30,
  "quality_generic": [
   "active_skill_attack_speed_+%_final",
   "active_skill_base_area_of_effect_radius",

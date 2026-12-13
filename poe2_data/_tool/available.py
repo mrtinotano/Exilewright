@@ -806,7 +806,9 @@ _rv = next(i for i, r in enumerate(buff_defs) if r['Id'] == 'minion_resummon_tim
 # the Mysticism buff a Mysticism support grants you on full energy shield (1.0: BuffDefinitions mysticism, its "more Spell
 # Damage" only in its text: the number is the game's code's)
 mysticism = next(int(m.group(1)) for r in buff_defs if r['Id'] == 'mysticism' for m in [re.search(r'(\d+)% more', r['Description'])] if m)
-save('skills.json', {'renamed_gems': renamed_gems, 'mysticism_spell_damage_more': mysticism, 'quality_generic': quality_generic, 'move_icon': 'Art/2DArt/SkillIcons/iconmoveonly.dds',   # the bar's Move, on left click by default (the game's icon; no table names it)
+# an Ancestral Boost's more damage to what is not a Strike (only in its keyword's text, KeywordPopups AncestralBoost)
+ancestral = next(int(m.group(1)) for r in load('KeywordPopups') if r['Id'] == 'AncestralBoost' for m in [re.search(r'(\d+)% more damage', r['Definition'])] if m)
+save('skills.json', {'renamed_gems': renamed_gems, 'mysticism_spell_damage_more': mysticism, 'ancestral_boost_damage_more': ancestral, 'quality_generic': quality_generic, 'move_icon': 'Art/2DArt/SkillIcons/iconmoveonly.dds',   # the bar's Move, on left click by default (the game's icon; no table names it)
                      'charge_icons': {c: _buff_icon[c + '_charge'] for c in ('frenzy', 'power', 'endurance')},
                      # the Elemental Infusions you have: their buff's icon and name (BuffDefinitions), in every language
                      'infusions': {e: {'icon': _buff_icon[e + '_infusion'], 'name': buff_defs[k]['Name'], **tr(load_langs('BuffDefinitions'), k)}
