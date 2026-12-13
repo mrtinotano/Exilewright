@@ -1171,5 +1171,8 @@
  "Second weapon set: {0}.": "第二武器組：{0}。",
  "A new character for the skills you list: the weapon, tree, gear, buffs and supports that give them the most damage and toughness.": "為你列出的技能打造新角色：給予最多傷害與坦度的武器、天賦樹、裝備、增益與輔助。",
  "The same, around one skill picked at random, at level {0}. It is saved as a new build; your other builds do not change.": "同樣的方式，圍繞隨機選出的一個技能，等級 {0}。另存為新配置；你的其他配置不會改變。",
- "every modifier weighted by what it adds to {0}, the search Path of Building makes. The site only runs it when you are logged in there.": "每個詞綴都依其對「{0}」的提升加權，即 Path of Building 所做的搜尋。網站只在你登入時才會執行。"
+ "every modifier weighted by what it adds to {0}, the search Path of Building makes. The site only runs it when you are logged in there.": "每個詞綴都依其對「{0}」的提升加權，即 Path of Building 所做的搜尋。網站只在你登入時才會執行。",
+ "Count the states the skill keeps up itself as held": "將技能自行維持的狀態計為生效",
+ "Unticked: only what the Conditions of the Skills tab say.": "未勾選：只依技能分頁「條件」中填的。",
+ "Counted as while you fight: the skills just used, and enemies with the ailments their hits inflict{0}. They are ticked in the Conditions of the Skills tab: untick what does not hold.": "以戰鬥中計算：技能剛使用過，敵人帶有其擊中造成的異常狀態{0}。已在技能分頁「條件」中勾選：取消不成立的項目。"
 }

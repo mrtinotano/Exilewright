@@ -1171,5 +1171,8 @@
  "Second weapon set: {0}.": "Segundo set de armas: {0}.",
  "A new character for the skills you list: the weapon, tree, gear, buffs and supports that give them the most damage and toughness.": "Un personaje nuevo para las habilidades que pongas: el arma, el árbol, el equipo, los beneficios y los soportes que más daño y aguante les dan.",
  "The same, around one skill picked at random, at level {0}. It is saved as a new build; your other builds do not change.": "Lo mismo, en torno a una habilidad al azar, a nivel {0}. Se guarda como build nueva; tus otras builds no cambian.",
- "every modifier weighted by what it adds to {0}, the search Path of Building makes. The site only runs it when you are logged in there.": "cada modificador ponderado por lo que suma a {0}, la búsqueda que hace Path of Building. El sitio solo la ejecuta si has iniciado sesión allí."
+ "every modifier weighted by what it adds to {0}, the search Path of Building makes. The site only runs it when you are logged in there.": "cada modificador ponderado por lo que suma a {0}, la búsqueda que hace Path of Building. El sitio solo la ejecuta si has iniciado sesión allí.",
+ "Count the states the skill keeps up itself as held": "Contar como activos los estados que la habilidad mantiene por sí misma",
+ "Unticked: only what the Conditions of the Skills tab say.": "Sin marcar: solo lo que digan las Condiciones de la pestaña Habilidades.",
+ "Counted as while you fight: the skills just used, and enemies with the ailments their hits inflict{0}. They are ticked in the Conditions of the Skills tab: untick what does not hold.": "Se cuenta como mientras luchas: las habilidades recién usadas y los enemigos con los estados alterados que infligen sus impactos{0}. Están marcados en las Condiciones de la pestaña Habilidades: desmarca lo que no se cumpla."
 }

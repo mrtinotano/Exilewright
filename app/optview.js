@@ -3,7 +3,7 @@
 // planner's own calculation says, so it is a guide, not a promise. app.js owns the build: it only changes through ctx.
 //   ctx: { build(), id(), rev(), sumOf(b), snap(b), tree, N, rootOf(b), total (tree points), setNodes(b, nodes), sockets(b) (its allocated jewel sockets),
 //          change(fn(b)) (edits the build, saves, redraws), showOnTree(ids) }
-import { t, esc, tn, fmt } from './i18n.js';
+import { t, esc, tn, fmt, termOf } from './i18n.js';
 import { OBJECTIVES, score, whyNot, optimizeTree, bestSupports, windowGoals, foe } from './optimize.js';
 import { GEM, colour, supportText, tabName } from './skills.js';
 import { SK } from './skilldata.js';
@@ -27,7 +27,7 @@ const opt = (v, text, on) => `<option value="${esc(v)}"${on ? ' selected' : ''}>
 const chk = (k, on, text, tip = '') => `<label class="chk" title="${esc(tip)}"><input type="checkbox" data-c="${k}"${on ? ' checked' : ''}> ${esc(text)}</label>`;
 
 export function initOpt(el, ctx) {
-  const S = { goals: null, charges: true, gem: {}, mode: 'add', pref: '', cap: true, lineage: false, limited: false, slot: 'weapon', cls: {}, league: '', state: 'securable', max: '', currency: '', how: 'best', like: {}, reqLvl: true, reqAttr: true,
+  const S = { goals: null, charges: true, states: true, gem: {}, mode: 'add', pref: '', cap: true, lineage: false, limited: false, slot: 'weapon', cls: {}, league: '', state: 'securable', max: '', currency: '', how: 'best', like: {}, reqLvl: true, reqAttr: true,
     ...stored(KEY) };
   if (!Array.isArray(S.goals)) S.goals = [OBJECTIVES[S.key] ? S.key : 'dps'];   // one objective before: the list's first
   delete S.key; delete S.sub;
@@ -68,8 +68,30 @@ export function initOpt(el, ctx) {
     if (!kindMemo.has(k)) kindMemo.set(k, [...new Set((skill(g.of || g, b, sum).when || []).flatMap(w => w.cond.map(c => /^(\w+)ChargesConsumed$/.exec(c.var || '')?.[1]).filter(x => CH[x])))]);
     return kindMemo.get(k); };
   const most = (z, sum, box = {}) => (box.ch ||= character(z, sum)).charges;
-  const charged = (z, sum, g, box) => { const K = S.charges ? kindsOf(z, sum, g) : []; if (!K.length) return z;
-    const m = most(z, sum, box); return { ...z, conds: { ...z.conds, ...Object.fromEntries(K.map(k => ['#' + k + 'ChargesConsumed', m[CH[k]]])) } }; };
+  // the states the skill keeps up itself while it hits (S.states): enemies with the ailments its hits can inflict, and
+  // having just used it (hit, attacked or cast, a Critical Hit when it can deal one). Counted as met, as the Conditions of
+  // the Skills tab once ticked (the build creator ticks them); one the player set there (even unticked) stays theirs
+  const AIL_STATE = { shock: ['lightning', 'Shocked', 'ShockedEnemyRecently'], ignite: ['fire', 'Ignited', 'Burning', 'IgnitedEnemyRecently'], chill: ['cold', 'Chilled', 'ChilledEnemyRecently'] };
+  // kept by what they come from: the gem and its supports, the weapons, and the passives' and gear's ailment chances and
+  // damage gained or converted (ponytail: another stat that changes them, a tree keystone that stops Critical Hits, is missed)
+  const stateMemo = new Map();
+  const statesOf = (z, sum, g, all = false) => { if (!S.states && !all || !g) return [];
+    const key = JSON.stringify([g.of || g, z.items?.weapon, z.items?.offhand, Object.entries(sum).filter(([k, x]) => x && /poison|bleed|convert|_as_|cannot_crit|never_/.test(k))]);
+    if (stateMemo.size > 5000) stateMemo.clear();
+    if (!stateMemo.has(key)) stateMemo.set(key, heldBy(z, sum, g));
+    return stateMemo.get(key); };
+  const heldBy = (z, sum, g) => { const s = skill(g.of || g, z, sum), K = []; if (s.avg == null) return K;
+    const H = s.hits || {}, A = s.ail || {}, T = GEM[(g.of || g).name]?.tags || [];
+    for (const [a, [el, ...ks]] of Object.entries(AIL_STATE)) if (H[el]?.[1] > 0 && !A.never?.[a]) K.push(...ks.map(k => /Recently$/.test(k) ? k : 'enemy:' + k));
+    if (A.bleed > 0) K.push('enemy:Bleeding');
+    if (A.poison > 0 && !A.never?.poison) K.push('enemy:Poisoned');
+    if (K.length) K.push('enemy:Ailing');
+    K.push('HitRecently', ...s.attack ? ['AttackedRecently'] : [], ...s.spell ? ['CastRecently'] : [], ...s.crit > 0 ? ['CritRecently', 'CritPast8'] : [],
+      ...T.includes('melee') ? ['HitMeleeRecently'] : [], ...T.includes('projectile') ? ['HitProjectileRecently'] : []);
+    return K; };
+  const charged = (z, sum, g, box) => { const K = S.charges ? kindsOf(z, sum, g) : [], St = statesOf(z, sum, g); if (!K.length && !St.length) return z;
+    const m = K.length ? most(z, sum, box) : {};
+    return { ...z, conds: { ...Object.fromEntries(St.map(k => [k, true])), ...z.conds, ...Object.fromEntries(K.map(k => ['#' + k + 'ChargesConsumed', m[CH[k]]])) } }; };
   const rate = (key, b, g, sum = ctx.sumOf(b)) => { const z = charged(b, sum, g); return whyNot(key, z, sum, g) ? null : score(key, z, sum, g); };
   // "Endurance Charges": the game's words, as its "+1 to Maximum Endurance Charges"
   const chargeName = k => t(k + ' Charges');
@@ -687,12 +709,14 @@ export function initOpt(el, ctx) {
     if (dry.length && !want) return null;
     const asc = ctx.ascs.find(a => a.name === z.asc), names = gs.map(h => tn(GEM[h.name]));
     z.name = `${names.join(' + ')} · ${tn(asc)}`;
-    z.notes = explain(z, { ...why, gs, D, g, F, pick, dry });
+    const held = [...new Set(D.flatMap(h => statesOf(z, sum, h)))];
+    z.conds = { ...Object.fromEntries(held.map(k => [k, true])), ...z.conds };
+    z.notes = explain(z, { ...why, gs, D, g, F, pick, dry, held });
     return z;
   }
   // what the build creator made and why, in the build's notes: how it plays, and each choice with the numbers it was made
   // by (the planner's: damage × toughness, Balanced, as the searches weigh it)
-  function explain(z, { weapons, ascs, buffs, move, gs, D, g, F, pick, dry }) {
+  function explain(z, { weapons, ascs, buffs, move, gs, D, g, F, pick, dry, held = [] }) {
     const sum = ctx.sumOf(z), asc = ctx.ascs.find(a => a.name === z.asc), cls = tn(asc.class_names) || asc.class, name = n => tn(GEM[n]);
     const now = F(z), lost = y => now > 0 ? (now - F({ ...z, ...y })) / now : 0;   // what the build loses without something
     const pc = x => fmt(x * 100, Math.abs(x) < .01 ? 1 : 0) + '%', N = id => tn(ctx.N[id]), list = L => L.join(', ');
@@ -706,6 +730,8 @@ export function initOpt(el, ctx) {
     if (buffs.length) P.push(t('Kept on by your Spirit: {0}.', list(buffs.map(([n]) => name(n) + (bv.get(n) > 0 ? ` +${pc(bv.get(n))}` : '')))));
     if (move) P.push(t('Move with {0}.', name(move.name)) + (move.set2 ? ' ' + t('Second weapon set: {0}.', move.set2) : ''));
     P.push(t('Character: {0}.', list(['life', 'es', 'armour', 'evasion', 'res', 'move'].map(k => [k, score(k, z, sum)]).filter(([, v]) => v > 0).map(([k, v]) => `${t(OBJECTIVES[k].label)} ${fmt(v, 0)}${OBJECTIVES[k].unit || ''}`))));
+    const ails = { Shocked: 'Shock', Ignited: 'Ignite', Chilled: 'Chill', Bleeding: 'Bleeding', Poisoned: 'Poison' }, il = held.map(k => ails[k.slice(6)]).filter(Boolean);
+    if (held.length) P.push(t('Counted as while you fight: the skills just used, and enemies with the ailments their hits inflict{0}. They are ticked in the Conditions of the Skills tab: untick what does not hold.', il.length ? ` (${list(il.map(termOf))})` : ''));
     if (dry.length) P.push(t('The mana does not last for {0}: its regeneration and leech do not cover the cost.', list(dry.map(h => name(h.name)))));
     // why: the weapon, the ascendancy, the passives that give the most, the supports (each by what it adds)
     const same = weapons.length > 1 && !above(weapons[0][1].v, weapons[1][1].v) && weapons[0][1].n === weapons[1][1].n;   // the weapon does not change the skills' damage (spells)
@@ -820,6 +846,7 @@ export function initOpt(el, ctx) {
         <div class="optgoals-skill">${groups.slice(0, -1).map(box).join('')}</div><div class="optgoalc">${box(groups.at(-1))}</div></details>
       <div class="optnow">${why ? (list.length || gs.length ? `<span class="note">${esc(why)}</span>` : '') : `${t('Now')}: ${gs.map(x => `${gs.length > 1 ? esc(x.text) + ': ' : ''}<b>${show(x.key, b, withSub(g, x.sub), sum)}</b>`).join(' · ')}`}</div>
       ${kindsOf(b, sum, g).length ? `<div class="optrow">${chk('charges', S.charges, t('Count the charges the skill consumes as the most you can hold'), t('Unticked: as many as the Conditions of the Skills tab say.'))}</div>${chargesNote(b, g, sum)}` : ''}
+      ${statesOf(b, sum, g, true).length ? `<div class="optrow">${chk('states', S.states, t('Count the states the skill keeps up itself as held'), t('Unticked: only what the Conditions of the Skills tab say.'))}</div>` : ''}
       ${foe() ? `<p class="note">${t('Damage against {0}, the Simulator\'s enemy: untick it there for the number of the game\'s skill window.', esc(foe().name))}</p>` : ''}
       ${Object.keys(NOTES).filter(k => keys.has(k)).map(k => `<p class="note">${t(NOTES[k])}</p>`).join('')}
       ${gs.length > 1 ? `<p class="note">${t('Several objectives: each counts as its change against the build it starts from, all weighted the same (the geometric mean of the changes), so +10% of one is worth as much as +10% of another.')}</p>` : ''}</section>
@@ -839,7 +866,7 @@ export function initOpt(el, ctx) {
     if (d.s) { S[d.s] = x.value; if (d.s === 'mode') delete typed.points; if (d.s === 'mode' || d.s === 'pref') { T = null; other = true; } }
     else if (d.goal) { const b = ctx.build(), now = goalsNow(b, ctx.sumOf(b)).map(x => x.id).filter(id => id !== d.goal); S.goals = x.checked ? [...now, d.goal] : now; S.goalsOpen = true; T = U = null; other = true; delete S.gear; }
     else if (d.n) { if (x.value === '') delete typed[d.n]; else typed[d.n] = +x.value; if (d.n === 'lvl' && x.value === '') typed.lvl = 0; if (d.n === 'sockets') U = null; if (d.n === 'points') { T = null; other = true; } }
-    else if (d.c) { S[d.c] = x.checked; U = null; if (d.c === 'charges') { T = null; other = true; } }
+    else if (d.c) { S[d.c] = x.checked; U = null; if (d.c === 'charges' || d.c === 'states') { T = null; other = true; } }
     else if (d.jx) { S.jx = { ...S.jx, [d.jx]: !x.checked }; S.jxOpen = true; T = null; other = true; }
     else if ('gem' in d) { S.gem[ctx.id()] = +x.value; delete typed.sockets; T = U = null; other = true; }
     else if ('cls' in d) S.cls[gearSel(ctx.build()).slot] = x.value;

@@ -1171,5 +1171,8 @@
  "Second weapon set: {0}.": "Второй комплект оружия: {0}.",
  "A new character for the skills you list: the weapon, tree, gear, buffs and supports that give them the most damage and toughness.": "Новый персонаж для указанных умений: оружие, дерево, снаряжение, положительные эффекты и поддержки, дающие им больше всего урона и живучести.",
  "The same, around one skill picked at random, at level {0}. It is saved as a new build; your other builds do not change.": "То же самое вокруг случайного умения, на уровне {0}. Сохраняется как новый билд; другие билды не меняются.",
- "every modifier weighted by what it adds to {0}, the search Path of Building makes. The site only runs it when you are logged in there.": "каждый модификатор взвешен по тому, что он добавляет к показателю «{0}», — такой поиск делает Path of Building. Сайт выполняет его, только если вы там вошли в учётную запись."
+ "every modifier weighted by what it adds to {0}, the search Path of Building makes. The site only runs it when you are logged in there.": "каждый модификатор взвешен по тому, что он добавляет к показателю «{0}», — такой поиск делает Path of Building. Сайт выполняет его, только если вы там вошли в учётную запись.",
+ "Count the states the skill keeps up itself as held": "Считать активными состояния, которые умение поддерживает само",
+ "Unticked: only what the Conditions of the Skills tab say.": "Без отметки: только то, что указано в Условиях на вкладке Умения.",
+ "Counted as while you fight: the skills just used, and enemies with the ailments their hits inflict{0}. They are ticked in the Conditions of the Skills tab: untick what does not hold.": "Считается как в бою: умения только что использованы, а враги под состояниями, которые накладывают их попадания{0}. Они отмечены в Условиях на вкладке Умения: снимите отметку с того, что не выполняется."
 }

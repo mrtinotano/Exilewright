@@ -1171,5 +1171,8 @@
  "Second weapon set: {0}.": "두 번째 무기 세트: {0}.",
  "A new character for the skills you list: the weapon, tree, gear, buffs and supports that give them the most damage and toughness.": "지정한 스킬을 위한 새 캐릭터: 피해와 생존력을 가장 높이는 무기, 트리, 장비, 버프, 보조.",
  "The same, around one skill picked at random, at level {0}. It is saved as a new build; your other builds do not change.": "같은 방식으로, 무작위로 고른 스킬 하나로 레벨 {0}에서 만듭니다. 새 빌드로 저장되며 다른 빌드는 바뀌지 않습니다.",
- "every modifier weighted by what it adds to {0}, the search Path of Building makes. The site only runs it when you are logged in there.": "모든 옵션에 {0}을(를) 얼마나 올리는지만큼 가중치를 둔 검색으로, Path of Building이 만드는 검색입니다. 사이트에 로그인한 경우에만 실행됩니다."
+ "every modifier weighted by what it adds to {0}, the search Path of Building makes. The site only runs it when you are logged in there.": "모든 옵션에 {0}을(를) 얼마나 올리는지만큼 가중치를 둔 검색으로, Path of Building이 만드는 검색입니다. 사이트에 로그인한 경우에만 실행됩니다.",
+ "Count the states the skill keeps up itself as held": "스킬이 스스로 유지하는 상태를 적용 중으로 계산",
+ "Unticked: only what the Conditions of the Skills tab say.": "선택 해제: 스킬 탭의 조건에 적힌 것만.",
+ "Counted as while you fight: the skills just used, and enemies with the ailments their hits inflict{0}. They are ticked in the Conditions of the Skills tab: untick what does not hold.": "전투 중처럼 계산합니다: 스킬을 방금 사용했고, 적은 그 적중이 거는 상태 이상에 걸려 있습니다{0}. 스킬 탭의 조건에 체크되어 있습니다: 해당하지 않는 것은 체크를 해제하세요."
 }

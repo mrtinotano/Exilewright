@@ -1171,5 +1171,8 @@
  "Second weapon set: {0}.": "Second jeu d'armes : {0}.",
  "A new character for the skills you list: the weapon, tree, gear, buffs and supports that give them the most damage and toughness.": "Un nouveau personnage pour les aptitudes que vous listez : l'arme, l'arbre, l'équipement, les effets bénéfiques et les soutiens qui leur donnent le plus de dégâts et de robustesse.",
  "The same, around one skill picked at random, at level {0}. It is saved as a new build; your other builds do not change.": "La même chose, autour d'une aptitude tirée au hasard, au niveau {0}. Il est enregistré comme nouveau build ; vos autres builds ne changent pas.",
- "every modifier weighted by what it adds to {0}, the search Path of Building makes. The site only runs it when you are logged in there.": "chaque modificateur pondéré selon ce qu'il ajoute à {0}, la recherche que fait Path of Building. Le site ne la lance que si vous y êtes connecté."
+ "every modifier weighted by what it adds to {0}, the search Path of Building makes. The site only runs it when you are logged in there.": "chaque modificateur pondéré selon ce qu'il ajoute à {0}, la recherche que fait Path of Building. Le site ne la lance que si vous y êtes connecté.",
+ "Count the states the skill keeps up itself as held": "Compter comme actifs les états que l'aptitude entretient elle-même",
+ "Unticked: only what the Conditions of the Skills tab say.": "Décoché : seulement ce qu'indiquent les Conditions de l'onglet Aptitudes.",
+ "Counted as while you fight: the skills just used, and enemies with the ailments their hits inflict{0}. They are ticked in the Conditions of the Skills tab: untick what does not hold.": "Compté comme en combat : les aptitudes venant d'être utilisées, et des ennemis avec les altérations qu'infligent leurs coups{0}. Elles sont cochées dans les Conditions de l'onglet Aptitudes : décochez ce qui ne tient pas."
 }

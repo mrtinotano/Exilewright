@@ -1171,5 +1171,8 @@
  "Second weapon set: {0}.": "第2武器セット：{0}。",
  "A new character for the skills you list: the weapon, tree, gear, buffs and supports that give them the most damage and toughness.": "指定したスキルのための新しいキャラクター：ダメージと耐久力が最も高くなる武器、ツリー、装備、バフ、サポート。",
  "The same, around one skill picked at random, at level {0}. It is saved as a new build; your other builds do not change.": "同じことを、ランダムに選んだスキル1つでレベル{0}で行います。新しいビルドとして保存され、他のビルドは変わりません。",
- "every modifier weighted by what it adds to {0}, the search Path of Building makes. The site only runs it when you are logged in there.": "各モディファイアを「{0}」をどれだけ上げるかで重み付けする、Path of Building と同じ検索です。サイトにログインしている場合のみ実行されます。"
+ "every modifier weighted by what it adds to {0}, the search Path of Building makes. The site only runs it when you are logged in there.": "各モディファイアを「{0}」をどれだけ上げるかで重み付けする、Path of Building と同じ検索です。サイトにログインしている場合のみ実行されます。",
+ "Count the states the skill keeps up itself as held": "スキルが自ら維持する状態を有効として数える",
+ "Unticked: only what the Conditions of the Skills tab say.": "チェックなし: スキルタブの条件で指定したものだけ。",
+ "Counted as while you fight: the skills just used, and enemies with the ailments their hits inflict{0}. They are ticked in the Conditions of the Skills tab: untick what does not hold.": "戦闘中と同じように計算します: スキルを使用した直後で、敵はそのヒットが付与する状態異常を受けています{0}。スキルタブの条件でチェックされています: 当てはまらないものはチェックを外してください。"
 }
