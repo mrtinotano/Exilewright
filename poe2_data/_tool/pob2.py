@@ -220,7 +220,11 @@ quests = [{'key': 'quest' + q['Description'] + q['Area'] + q['Info'], 'act': q['
           for q in Lua(src, src.index('{')).value() if q['useConfig']]
 # ...and the ones that are passive points: what Path of Building 2 estimates the level from (Build.lua EstimatePlayerProgress;
 # act: its act, the Cruel ones after the three of Normal)
-quest_points = [{'act': q['Act'] + (3 if q.get('Type') == 'Cruel' else 0), 'level': q['AreaLevel'], 'points': q['questPoints']}
+# (the area's level the game's: WorldAreas of 1.0 by its name and act; PoB2's are older, Keth 25 for 21. An area 1.0
+# no longer has in that act keeps PoB2's)
+_areas = {}
+for r in tab('WorldAreas'): _areas.setdefault((r['Name'].lower(), r['Act']), r['AreaLevel'])
+quest_points = [{'act': q['Act'] + (3 if q.get('Type') == 'Cruel' else 0), 'level': _areas.get((q['Area'].lower(), q['Act']), q['AreaLevel']), 'points': q['questPoints']}
                 for q in Lua(src, src.index('{')).value() if q.get('questPoints')]
 assert any(q['options'] == ['+30 to Spirit'] for q in quests) and any(q.get('pick') for q in quests), 'QuestRewards.lua'
 

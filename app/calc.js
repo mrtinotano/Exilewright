@@ -16,6 +16,9 @@ export const QUESTS = (SK.quests || []).map(q => ({ ...q, options: q.options.map
 // the level the allocated passive points need, as Path of Building 2 estimates it (Build.lua EstimatePlayerProgress):
 // a point per level after the first, less the passive points the quests of each act give, the act taken as reached
 const ACTS = (SK.quest_points || []).reduce((A, q) => { const a = A[q.act] ||= { level: q.level, qp: A[q.act - 1].qp }; a.qp += q.points; a.level = Math.max(a.level, q.level); return A; }, [{ level: 1, qp: 0 }]);
+// the passive points a build's tree spends: not the class start node, nor the campaign's reward passives an imported
+// character has (Gembloom Skull, the Venom Draught...: QuestFlagRewardPassive*, given, not bought)
+export const spentOf = b => Math.max(0, (b.nodes || []).filter(id => !TREE_NODES[id]?.id?.startsWith('QuestFlagRewardPassive')).length - 1);
 export function requiredLevel(points) {
   let level = 1;
   for (let i = 0; i < ACTS.length; i++) {
@@ -178,7 +181,8 @@ export function moteStats(b, motes = moteMax(b)) {
 }
 
 import { load } from './data.js';
-const [ASCS, GEMS] = await Promise.all([load('ascendancies.json'), load('gems.json')]);
+const [ASCS, GEMS, TREE] = await Promise.all([load('ascendancies.json'), load('gems.json'), load('passive_tree.json')]);
+const TREE_NODES = TREE.nodes;
 // a gem by its name. Of several with one name the one you can cut stays (Spark and a unique's own triggered Spark), as
 // in skills.json; of the others the first (a staff's Lightning Bolt and a unique's)
 // a gem's name as the game shows it: Bind Spectre's, once its monster is chosen, "Spectre: <monster>"

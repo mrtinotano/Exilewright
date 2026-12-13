@@ -7,7 +7,7 @@ import { t, esc, tn, fmt } from './i18n.js';
 import { OBJECTIVES, score, whyNot, optimizeTree, bestSupports, windowGoals, foe } from './optimize.js';
 import { GEM, colour, supportText, tabName } from './skills.js';
 import { SK } from './skilldata.js';
-import { usedBy, skill, subsOf, dealt, character, requiredLevel, attributes, typeSets, metaAdds, fitsGem, reservation, recovery } from './calc.js';
+import { usedBy, skill, subsOf, dealt, character, requiredLevel, spentOf, attributes, typeSets, metaAdds, fitsGem, reservation, recovery } from './calc.js';
 import { SLOTS, baseOf, classOf, slotClasses, slotOpen, flaskOf, flaskLabel, wear, priceLines, affixLines, uniqueLines, modsOf, unmet, radiusOf, newItem, uniqueName, pickSkill, itemImg, JEWEL_UNIQUES, basesFor, rollable, statsOf, isShield, offhandFits, swapSet } from './items.js';
 import { diff, impactHtml, impactList } from './impact.js';
 import { K as MON_K } from './enemies.js';
@@ -168,7 +168,7 @@ export function initOpt(el, ctx) {
 
   // ---------- passive tree
   const freshOf = b => ({ ...b, nodes: [], set1: [], set2: [], attrs: {} });
-  const usedOf = b => Math.max(0, b.nodes.length - 1);
+  const usedOf = spentOf;
   const pointsFor = b => Math.max(1, Math.min(ctx.total, typed.points ?? (S.mode === 'new' ? ctx.total : ctx.total - usedOf(b))));
   // the build with a path of the search taken (a passive that was a weapon set point becomes a normal one, as in the tree)
   function withPath(b, r, fresh) {
