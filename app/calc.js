@@ -104,8 +104,9 @@ const GRANTS = { 'support_precision_accuracy_rating_+%': 'accuracy_rating_+%', '
   // Thornskin, Warm Blooded, Cool Headed, Strong Hearted
   'support_thorns_spirit_cost_thorns_damage_+%': 'thorns_damage_+%', 'support_freeze_protection_spirit_cost_freeze_duration_on_self_+%_final': 'self_freeze_duration_+%_final',
   'support_ignite_protection_spirit_cost_ignite_duration_on_self_+%_final': 'self_ignite_duration_+%_final', 'support_shock_protection_spirit_cost_shock_duration_on_self_+%_final': 'self_shock_duration_+%_final',
-  // Mysticism, Direstrike
-  'support_spell_damage_spirit_cost_spell_damage_+%_on_full_energy_shield': 'spell_damage_+%_while_es_full', 'support_attack_damage_spirit_cost_attack_damage_+%_on_low_life': 'attack_damage_+%_when_on_low_life',
+  // Mysticism (1.0: its buff on full energy shield, skill(), known by how long it lingers, a stat every Mysticism
+  // support has; Mysticism II's more effect of it), Direstrike
+  'skill_mysticism_lingers_x_ms': 'mysticism_lingers_ms', 'skill_mysticism_effect_+%': 'mysticism_effect_+%', 'support_attack_damage_spirit_cost_attack_damage_+%_on_low_life': 'attack_damage_+%_when_on_low_life',
   // Upwelling (the scene's, while you are not on full mana), Arbiter's Reach (its Guard's duration)
   'support_minion_damage_spirit_cost_minion_damage_+%_while_missing_mana': 'minion_damage_+%_while_missing_mana', 'support_mothers_ward_base_duration_ms': 'mothers_ward_ms' };
 // a gem used with the weapon set in hand (g.wset: 1 or 2, none both; the game's "Used with weapon set:"): a persistent
@@ -1250,10 +1251,11 @@ const PLAIN = new Set(['support', 'damage', 'attack', 'cast', 'speed', 'spell', 
 const USED = /^(?:(?:Physical|Fire|Cold|Lightning|Chaos|Elemental)?Damage|Speed|CooldownRecovery|CritChance|CritMultiplier|DamageGainAs\w+|Max\w+Damage|DealNo\w+|NeverCrit)$/;
 // or one the game's own text says is that and nothing else: "Supported Skills deal 35% less Damage" (Tremors'
 // support_unstable_earth_damage_+%_final), "Supported Grenade Skills deal...", "Hazards created by Supported Skills deal..."
-// (or of a damage type: Brutality II's "Supported Skills deal 50% less Elemental Damage")
+// (or of a damage type: Brutality II's "Supported Skills deal 50% less Elemental Damage"; or the skill's own damage over
+// time: Acrimony's "Supported Skills deal 20% more non-Ailment Damage over Time")
 // (or speed: Tectonic Slams' "Supported Skills have 15% less Attack Speed")
-const PLAIN_TEXT = /^(?:Supported (?:\w+ )?Skills|Hazards created by Supported Skills) (?:deal|have) \d+% (?:more|less) (?:(?:physical |fire |cold |lightning |chaos |elemental )?damage|attack speed|cast speed)$/i;
-const plainText = k => /(?:damage|attack_speed|cast_speed)_\+%_final$/.test(k) &&   // only the endings more() reads
+const PLAIN_TEXT = /^(?:Supported (?:\w+ )?Skills|Hazards created by Supported Skills) (?:deal|have) \d+% (?:more|less) (?:(?:physical |fire |cold |lightning |chaos |elemental )?damage|non-ailment damage over time|attack speed|cast speed)$/i;
+const plainText = k => /(?:damage|damage_over_time|attack_speed|cast_speed)_\+%_final$/.test(k) &&   // only the endings more() reads
   PLAIN_TEXT.test(statLinesEn({ [k]: 10 })[0] || '');
 const plainMore = (k, name) => { const own = name.toLowerCase().replace(/[^a-z ]/g, '').split(' '); return k.split('_').every(w => PLAIN.has(w) || own.some(o => o === w || o === w + 's' || o + 's' === w)); };
 // wset: the weapon set in hand, for the mods only there (Rigwald's Ferocity)
@@ -1313,6 +1315,21 @@ function more(fin, suffix, tags, type, dot = false) {
 // Multishot II says 25% less damage (GrantedEffectStatSets support_multiple_damage_+%_final -25, PoB2 too), but in the
 // game it takes 26% off: Cluster Grenade of Mortar Cannon, one totem, no Berserk (18/11) gives 4306-9367 without it and
 // 3186-6932 with it, x0.740 for every damage type. Multishot I (35% less) the same way: 2756-5995, x0.640
+// a support's conditional "more" damage (or increased speed) of 1.0 PoB2 does not read: stat -> [all damage / elemental /
+// physical / speed, the skill tag it needs, condition]
+const GAME_WHEN = {
+  'support_advancing_assault_melee_damage_+%_final_if_projectile_attack_damage_hit_in_past_4_seconds': ['all', 'melee', [{ type: 'Condition', var: 'HitProjectileRecently' }]],   // Pursuit III
+  'support_retreating_assault_projectile_damage_+%_final_if_melee_hit_in_past_4_seconds': ['all', 'projectile', [{ type: 'Condition', var: 'HitMeleeRecently' }]],   // Retreat III
+  'support_elemental_damage_+%_final_per_different_elemental_skill_used_in_the_past_8_seconds': ['elemental', null, [{ type: 'Multiplier', var: 'DifferentElementalSkillUsedRecently' }]],   // Rising Tempest
+  'support_damage_+%_final_per_crossbow_bolt_reloaded_in_past_8_seconds': ['all', null, [{ type: 'Multiplier', var: 'BoltsReloadedPastEightSeconds' }]],   // Fresh Clip
+  'support_damage_+%_final_per_crossbow_bolt_reloaded_in_past_4_seconds': ['all', null, [{ type: 'Multiplier', var: 'BoltsReloadedPastFourSeconds' }]],   // Rapid Clip
+  'support_charge_inhibitor_damage_+%_final_if_you_have_charge': ['all', null, [{ type: 'Condition', var: 'HaveCharge' }]],   // Charge Inhibitor
+  'support_infusion_inhibitor_damage_+%_final_if_you_have_infusion': ['all', null, [{ type: 'Condition', var: 'HaveInfusion' }]],   // Infusion Inhibitor
+  'support_crescendo_non_final_strike_attack_speed_+%': ['speed', 'attack', [{ type: 'Condition', var: 'NonFinalStrike' }]],   // Crescendo II: its strikes before the Final Strike (a negated condition never counts in the panel)
+  'support_cast_speed_+%_per_num_unique_spells_cast_in_last_8_seconds': ['speed', 'spell', [{ type: 'Multiplier', var: 'DifferentSpellsCastPast8' }]],   // Shifting Rapid Casting
+  'pinned_enemies_have_physical_damage_taken_+%': ['physical', null, [{ type: 'ActorCondition', actor: 'enemy', var: 'Pinned' }]],   // Sitting Duck: damage taken, apart from your increased
+  'support_called_shots_projectile_damage_+%_final_when_matching_direction': ['all', 'projectile', [{ type: 'Condition', var: 'CalledShotDirection' }]],   // Alignment I, II
+};
 const MEASURED_MORE = { 'Multishot I': 0.64 / 0.65, 'Multishot II': 0.74 / 0.75 };
 // support gems by colour (their main attribute), of one skill or every skill of the build
 const supportsOf = list => {
@@ -1669,7 +1686,7 @@ export function skill(g, b, treeGear) {
   const incOf = (t, dot = false) => inc(sum, 'damage_+%', dmgTags) + rath * v(sum, 'spell_damage_+%_per_100_max_life_with_non_channelling_skills') + (tags.includes('bow') && sum.arrow_speed_additive_modifiers_also_apply_to_bow_damage ? v(sum, 'base_projectile_speed_+%') : 0) + (tags.includes('projectile') && sum.projectile_speed_additive_modifiers_also_apply_to_projectile_damage ? projInc : 0) + compInc + borrowed + perTotem + perAttr + trigSpell + (spell && out.lifeCost > 0 ? v(sum, 'spell_damage_+%_with_spells_that_cost_life') : 0) + (attack && isShield(classOf(b.items?.offhand)) ? v(sum, 'attack_skills_damage_+%_while_holding_shield') : 0) + (dual ? v(sum, 'damage_while_dual_wielding_+%') : 0) + (spell && (weaponStats(b.items)?.tags || []).includes('weapon') && !weaponStats(b.items).tags.includes('ranged') ? v(sum, 'spell_damage_+%_while_wielding_melee_weapon') : 0) + v(sum, `${t}_damage_+%`) + inc(typed[t], 'damage_+%', dmgTags) + (t !== 'physical' && t !== 'chaos' ? v(sum, 'elemental_damage_+%') + (attack ? v(sum, 'elemental_damage_with_attack_skills_+%') : 0) : 0) + mod(mods, 'INC', dmgMods(t), has(dot));
   const dual = w && weaponStats({ weapon: b.items?.offhand });   // a weapon in each hand
   const scale = (t, dot = false) => (1 + v(st, 'active_skill_damage_+%_final') / 100) * (1 + v(st, `active_skill_${t}_damage_+%_final`) / 100) * (1 + (dual ? v(st, 'active_skill_damage_+%_final_while_dual_wielding') : 0) / 100) * more(fin, 'damage_+%', tags, t, dot) * mod(mods, 'MORE', dmgMods(t), has(dot)) * metaDmg * measured * (1 + perX('str', 'unique_facebreaker_unarmed_attack_damage_+1%_final_per_X_strength') / 100) * (wild ? 1.5 : 1) * (1 + rage * (100 + rageEffect) / 1e4)
-    * (1 + incOf(t, dot) / 100);
+    * (1 + incOf(t, dot) / 100) * (dot ? more(fin, 'damage_over_time_+%', tags, t) : 1);
   const noEl = !!sum.deal_no_elemental_damage;   // Splinter of Lorrata
   for (const t of DMG) {
     const [lo, hi] = noEl && ['fire', 'cold', 'lightning'].includes(t) ? [0, 0] : base[t];
@@ -1703,8 +1720,9 @@ export function skill(g, b, treeGear) {
   const per = attack && (v(sum, 'attack_speed_+%_per_25_dex') || v(sum, 'attack_speed_+%_per_200_accuracy_rating')) && character(b, sum);
   const atkSp = tagSp + (isShield(classOf(b.items?.offhand)) ? v(sum, 'attack_speed_+%_while_holding_shield') : 0) + (dual ? v(sum, 'attack_speed_while_dual_wielding_+%') : 0)
     + (per ? Math.floor((per.attrs?.dex || 0) / 25) * v(sum, 'attack_speed_+%_per_25_dex') + Math.floor((per.accuracy || 0) / 200) * v(sum, 'attack_speed_+%_per_200_accuracy_rating') : 0);
-  if (attack && (w || shield || flaskThrow)) out.speed = (shield ? 1000 / (d.cast_time_ms || 1000) : flaskThrow ? 1000 / st.main_hand_base_weapon_attack_duration_ms : w.attacks_per_second) * (1 + (inc(sum, 'attack_speed_+%', spTags) + v(sum, 'attack_and_cast_speed_+%', 'skill_speed_+%') + (sum.additive_modifiers_to_minion_attack_speed_also_affect_you ? v(sum, 'minion_attack_speed_+%', 'minion_attack_and_cast_speed_+%') : 0) + speedInc + perTotemSpeed + atkSp) / 100) * (1 + v(st, 'active_skill_attack_speed_+%_final') / 100) * (1 + (dual ? v(st, 'active_skill_attack_speed_+%_final_while_dual_wielding') : 0) / 100) * more(fin, 'attack_speed_+%', tags) * speedMods * metaSpeed * dwd;
-  else if (CT) out.speed = 1000 / CT * (1 + (inc(sum, 'cast_speed_+%', tags) + v(sum, 'attack_and_cast_speed_+%', 'skill_speed_+%') + speedInc + tagSp + (tags.includes('cold') ? v(sum, 'cast_speed_for_cold_skills_+%') : 0)) / 100) * (1 + v(st, 'active_skill_cast_speed_+%_final') / 100) * more(fin, 'cast_speed_+%', tags) * speedMods * dwd * metaCast;
+  let spInc = 0;   // the speed's increased %, what a point more of it is worth (GAME_WHEN)
+  if (attack && (w || shield || flaskThrow)) out.speed = (shield ? 1000 / (d.cast_time_ms || 1000) : flaskThrow ? 1000 / st.main_hand_base_weapon_attack_duration_ms : w.attacks_per_second) * (1 + (spInc = inc(sum, 'attack_speed_+%', spTags) + v(sum, 'attack_and_cast_speed_+%', 'skill_speed_+%') + (sum.additive_modifiers_to_minion_attack_speed_also_affect_you ? v(sum, 'minion_attack_speed_+%', 'minion_attack_and_cast_speed_+%') : 0) + speedInc + perTotemSpeed + atkSp) / 100) * (1 + v(st, 'active_skill_attack_speed_+%_final') / 100) * (1 + (dual ? v(st, 'active_skill_attack_speed_+%_final_while_dual_wielding') : 0) / 100) * more(fin, 'attack_speed_+%', tags) * speedMods * metaSpeed * dwd;
+  else if (CT) out.speed = 1000 / CT * (1 + (spInc = inc(sum, 'cast_speed_+%', tags) + v(sum, 'attack_and_cast_speed_+%', 'skill_speed_+%') + speedInc + tagSp + (tags.includes('cold') ? v(sum, 'cast_speed_for_cold_skills_+%') : 0)) / 100) * (1 + v(st, 'active_skill_cast_speed_+%_final') / 100) * more(fin, 'cast_speed_+%', tags) * speedMods * dwd * metaCast;
   // attacks a second to two decimals, as the game counts them: its Mace Strike window, 27/11: 1.449 x 90% = 1.304 shows
   // 1.3, attack time 0.77 s, DPS 2028.66 = 1560.51 x 1.3
   if (attack && out.speed) out.speed = Math.round(out.speed * 100) / 100;
@@ -1775,6 +1793,20 @@ export function skill(g, b, treeGear) {
       return { stat, gem, cond, val, cap: total ? lim : undefined, stacks: total ? undefined : lim, what: /Damage$/.test(name) ? 'damage' : name === 'CritChance' ? 'crit' : 'critBonus',
         w: /Damage$/.test(name) ? Object.fromEntries(types.map(t => [t, kind === 'MORE' ? 1 : out.incW[t]])) : kind === 'MORE' ? 1 : name === 'CritChance' ? critW : cbW };
     });
+  // supports' "more" under a condition that PoB2 no longer reads (1.0 renamed their stats): the game's number, a condition
+  // the planner's panel can tick (the support's description says which), as PoB2 worded the same ones before
+  for (const [k, [ty, tag, cond]] of Object.entries(GAME_WHEN)) {
+    const x = finals[k] ?? sum[k]; if (!x || tag && !tags.includes(tag)) continue;
+    const secs = +k.match(/past_(\d+)_seconds/)?.[1] || undefined, gem = sp.find(n => k in (SK.skills[n]?.constant || {}));
+    out.when.push({ stat: k, gem, cond: cond.map(c => ({ ...c, secs })), val: x, ...ty === 'speed' ? { what: 'speed', w: 1 / (1 + spInc / 100) } : { what: 'damage', w: Object.fromEntries((ty === 'elemental' ? ['fire', 'cold', 'lightning'] : ty === 'physical' ? ['physical'] : DMG).map(t => [t, 1])) } });
+  }
+  // Mysticism: "15% more Spell Damage" (the buff's text, skills.json) while you are on full energy shield; one buff however
+  // many skills grant it, Mysticism II's more effect of it
+  if (spell && sum.mysticism_lingers_ms) {
+    const eff = v(sum, 'mysticism_effect_+%');
+    out.when.push({ stat: 'spell_damage_+%_final_from_mysticism', gem: eff ? 'Mysticism II' : 'Mysticism I', cond: [{ type: 'Condition', var: 'FullEnergyShield' }],
+      val: (SK.mysticism_spell_damage_more || 0) * (1 + eff / 100), what: 'damage', w: Object.fromEntries(DMG.map(t => [t, 1])) });
+  }
   // the tree's damage of one type gained as extra damage of another against an enemy in a state (the scene's, on each hit)
   for (const [k, from, to, cv] of [['physical_damage_%_to_gain_as_lightning_vs_electrocuted', 'physical', 'lightning', 'Electrocuted'],
     ['physical_damage_%_to_gain_as_fire_vs_heavy_stunned', 'physical', 'fire', 'HeavyStunned'], ['non_skill_cold_damage_%_to_gain_as_fire_vs_frozen_enemies', 'cold', 'fire', 'Frozen']])
