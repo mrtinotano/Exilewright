@@ -184,7 +184,7 @@ Its own tab. It makes a whole new character around the skills you list:
   the one you had is not changed.
 
 ## AI chat
-<p align="center"><img src="site/media/chat.webp" width="820" alt="Asking Claude Code how to make the build open tankier"></p>
+<p align="center"><img src="site/media/chat.webp" width="820" alt="Claude Code allocating the nearest notable with more maximum Life on the build open"></p>
 
 Its own tab, to talk about the build open with an AI of your choice. With each message it gets the build as the
 planner describes it: class and ascendancy, passives, skills and supports, gear with its modifiers, and the planner's

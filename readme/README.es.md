@@ -184,7 +184,7 @@ Tiene su propia pestaña. Crea un personaje entero nuevo en torno a las habilida
   abierta: la que tenías no cambia.
 
 ## Chat de IA
-<p align="center"><img src="../site/media/chat.webp" width="820" alt="Preguntándole a Claude Code cómo hacer más resistente la build abierta"></p>
+<p align="center"><img src="../site/media/chat.webp" width="820" alt="Claude Code asignando a la build abierta la notable de vida máxima más cercana"></p>
 
 Tiene su propia pestaña, para hablar de la build abierta con la IA que elijas. Con cada mensaje recibe la build tal
 como la describe el planificador: clase y ascendencia, pasivas, habilidades y soportes, el equipo con sus modificadores

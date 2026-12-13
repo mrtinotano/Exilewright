@@ -185,7 +185,7 @@ Ein eigener Reiter. Er erstellt einen ganz neuen Charakter um die Fertigkeiten, 
   gespeichert und geöffnet: dein bisheriger bleibt unverändert.
 
 ## KI-Chat
-<p align="center"><img src="../site/media/chat.webp" width="820" alt="Claude Code fragen, wie der geöffnete Build widerstandsfähiger wird"></p>
+<p align="center"><img src="../site/media/chat.webp" width="820" alt="Claude Code verteilt im geöffneten Build die nächste bedeutende Passive mit mehr maximalem Leben"></p>
 
 Ein eigener Reiter, um mit einer KI deiner Wahl über den geöffneten Build zu sprechen. Mit jeder Nachricht bekommt sie
 den Build so, wie ihn der Planer beschreibt: Klasse und Aszendenz, Passive, Fertigkeiten und Unterstützungen, die

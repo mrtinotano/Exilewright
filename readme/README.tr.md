@@ -184,7 +184,7 @@ Kendi sekmesi var. Listelediğin yeteneklerin etrafında baştan yeni bir karakt
   açılmış yeni bir yapılandırmadır: elindeki değişmez.
 
 ## Yapay zekâ sohbeti
-<p align="center"><img src="../site/media/chat.webp" width="820" alt="Claude Code'a açık yapılandırmanın nasıl daha dayanıklı olacağını sormak"></p>
+<p align="center"><img src="../site/media/chat.webp" width="820" alt="Claude Code açık yapılandırmaya en yakın azami Can veren önemli pasifi atıyor"></p>
 
 Açık yapılandırma hakkında seçtiğin bir yapay zekâyla konuşmak için kendi sekmesi var. Her mesajla yapılandırmayı
 planlayıcının tarif ettiği şekilde alır: sınıf ve yükseliş, pasifler, yetenekler ve destekler, değiştiricileriyle

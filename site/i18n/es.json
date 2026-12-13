@@ -70,5 +70,5 @@
  "chat.title": "Una IA que trabaja en tu build",
  "chat.text": "Habla de tu build con la IA que elijas (una en tu ordenador, la API de un proveedor con tu propia clave o tu suscripción de Claude o ChatGPT) y pídele que la cambie: pasivas, habilidades y soportes, equipo. Muestra lo que gasta cada respuesta y puedes detenerla cuando quieras.",
  "alt.maker": "El creador de builds haciendo un Duelista en torno a Hemorragia y Corte cargado",
- "alt.chat": "Preguntándole a Claude Code cómo hacer más resistente la build abierta"
+ "alt.chat": "Claude Code asignando a la build abierta la notable de vida máxima más cercana"
 }

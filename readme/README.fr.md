@@ -184,7 +184,7 @@ Un onglet à part. Il crée un personnage entièrement nouveau autour des aptitu
   build, enregistré et ouvert : celui que vous aviez ne change pas.
 
 ## Chat IA
-<p align="center"><img src="../site/media/chat.webp" width="820" alt="Demander à Claude Code comment rendre le build ouvert plus résistant"></p>
+<p align="center"><img src="../site/media/chat.webp" width="820" alt="Claude Code allouant au build ouvert le passif notable de vie maximale le plus proche"></p>
 
 Un onglet à part, pour parler du build ouvert avec l'IA de votre choix. À chaque message, elle reçoit le build tel que
 le planificateur le décrit : classe et ascension, passifs, aptitudes et soutiens, l'équipement avec ses modificateurs et

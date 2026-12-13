@@ -179,7 +179,7 @@ macOS ではビルドは `~/Library/Application Support/Exilewright` に保存�
 - 数分かかり、スキルが多いともっとかかります（2つで約10分）。結果は新しいビルドとして保存されて開きます。元のビルドは変わりません。
 
 ## AIチャット
-<p align="center"><img src="../site/media/chat.webp" width="820" alt="Claude Code に、開いているビルドをもっと硬くする方法を聞く"></p>
+<p align="center"><img src="../site/media/chat.webp" width="820" alt="Claude Code が開いているビルドに、最大ライフが増える一番近いノータブルを割り振る"></p>
 
 専用のタブで、開いているビルドについて好きなAIと話せます。メッセージごとに、プランナーが記述したビルド（クラスとアセンダンシー、
 パッシブ、スキルとサポート、装備とそのモディファイア、プランナーの数値）が渡されます。
