@@ -1449,6 +1449,33 @@
  },
  {
   "stats": [
+   "vicious_hex_explosion_delay_ms_maximum"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1000"
+    ],
+    "t": "ドゥームブラストのトリガーは最大1秒の遅延を持つ",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "ドゥームブラストのトリガーは最大{0}秒の遅延を持つ",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   }
+  ]
+ },
+ {
+  "stats": [
    "cast_on_damage_taken_%",
    "virtual_cast_when_damage_taken_threshold",
    "cast_on_damage_taken_threshold"
@@ -2076,6 +2103,50 @@
  },
  {
   "stats": [
+   "spells_consume_x_endurance_charges_to_become_ancestrally_boosted"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#|1"
+    ],
+    "t": "サポートされた[Fire|火][Spell|スペル]は[Charges|エンデュランスチャージ]を1個消費し[AncestralBoost|先祖の加護]を受ける",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "サポートされた[Fire|火][Spell|スペル]は[Charges|エンデュランスチャージ]を{0}個消費し[AncestralBoost|先祖の加護]を受ける",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   }
+  ]
+ },
+ {
+  "stats": [
+   "support_infernal_ancestors_spells_have_ancestral_boost_when_cast_interval_ms"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "サポートされた[Fire|火][Spell|スペル]は[AncestralBoost|先祖の加護]を受ける、{0}秒に一度だけ起きる",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   }
+  ]
+ },
+ {
+  "stats": [
    "support_vampiric_strikes_empower_after_x_ms"
   ],
   "rows": [
@@ -2604,6 +2675,30 @@
     ],
     "t": "[Physical|物理]ダメージの{0}%を[Fire|火]ダメージとして[Gain|獲得]する",
     "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
+   "active_skill_electrocute_duration_+%_final"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "サポートされたスキルの[Electrocute|麻痺]持続時間が{0}%上昇する",
+    "h": []
+   },
+   {
+    "c": [
+     "#|-1"
+    ],
+    "t": "サポートされたスキルの[Electrocute|麻痺]持続時間が{0}%低下する",
+    "h": [
+     "negate",
+     "1"
+    ]
    }
   ]
  },
@@ -3494,14 +3589,14 @@
     "c": [
      "1|99"
     ],
-    "t": "[Hit|ヒット]時に{0}%の確率で[Bleeding|出血]を付与する",
+    "t": "{0}%の確率で[Bleeding|出血]を付与する",
     "h": []
    },
    {
     "c": [
      "100|#"
     ],
-    "t": "[Hit|ヒット]時に常に[Bleeding|出血]を付与する",
+    "t": "常に[Bleeding|出血]を付与する",
     "h": []
    }
   ]
@@ -3515,7 +3610,7 @@
     "c": [
      "1|#"
     ],
-    "t": "{0:+d}% [Surpassing] chance to [Pierce|Pierce] a target",
+    "t": "{0:+d}%の[Surpassing|超過可能]確率で対象を[Pierce|貫通]する",
     "h": []
    }
   ]
@@ -7876,6 +7971,60 @@
  },
  {
   "stats": [
+   "minion_critical_strike_chance_+%_per_recent_attack_crit_up_to_cap",
+   "minion_critical_strike_chance_+%_per_recent_attack_crit_cap"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#",
+     "1|#"
+    ],
+    "t": "サポートされたスキルによるコンパニオンは[Recently|直近]プレイヤーがアタックでクリティカルヒットを与えた回数ごとに\\n[Critical|クリティカルヒット]率が{0}%増加する、最大{1}%",
+    "h": []
+   },
+   {
+    "c": [
+     "#|-1",
+     "#|-1"
+    ],
+    "t": "サポートされたスキルによるコンパニオンは\\n[Recently|直近]プレイヤーがアタックでクリティカルヒットを与えた回数ごとに\\n[Critical|クリティカルヒット]率が{0}%減少する、最大{1}%",
+    "h": [
+     "negate",
+     "1"
+    ]
+   }
+  ]
+ },
+ {
+  "stats": [
+   "minion_critical_strike_multiplier_+_per_recent_attack_crit_up_to_cap",
+   "minion_critical_strike_multiplier_+_per_recent_attack_crit_cap"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#",
+     "1|#"
+    ],
+    "t": "サポートされたスキルによるコンパニオンは\\n[Recently|直近]プレイヤーがアタックでクリティカルヒットを与えた回数ごとに\\n[CriticalDamageBonus|クリティカルダメージボーナス]が{0}%増加する、最大{1}%",
+    "h": []
+   },
+   {
+    "c": [
+     "#|-1",
+     "#|-1"
+    ],
+    "t": "サポートされたスキルによるコンパニオンは\\n[Recently|直近]プレイヤーがアタックでクリティカルヒットを与えた回数ごとに\\n[CriticalDamageBonus|クリティカルダメージボーナス]が{0}%減少する、最大{1}%",
+    "h": [
+     "negate",
+     "1"
+    ]
+   }
+  ]
+ },
+ {
+  "stats": [
    "minion_damage_+%"
   ],
   "rows": [
@@ -9346,6 +9495,22 @@
  },
  {
   "stats": [
+   "skill_area_of_effect_+%_per_second_of_storm_current_lifetime_up_to_cap",
+   "skill_area_of_effect_+%_from_storm_current_lifetime_cap"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#",
+     "#"
+    ],
+    "t": "サポートされた[Storm|ストーム]スキルは1秒ごとに効果範囲が{0}%増加する、最大{1}%",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
    "skill_cannot_be_used_unless_stationary_for_X_ms"
   ],
   "rows": [
@@ -9442,6 +9607,33 @@
     ],
     "t": "[Charges|パワーチャージ]消費時[Critical|クリティカルヒット率]上昇@{0}%",
     "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
+   "skill_count_as_consuming_darkness_amount_+%_final"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#|1"
+    ],
+    "t": "サポートされたスキルは[Darkness|ダークネス]の効果が{0}%低下する",
+    "h": [
+     "negate",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "サポートされたスキルは[Darkness|ダークネス]の効果が{0}%上昇する",
+    "h": [
+     "negate",
+     "1"
+    ]
    }
   ]
  },
@@ -9911,6 +10103,27 @@
  },
  {
   "stats": [
+   "support_%_chance_trigger_flesh_chunks_on_windblade_stack_hit"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|99"
+    ],
+    "t": "サポートされたスキルは{0}%の確率で生成した[WindBlades|ウィンドブレード]が起動した時に\\nフレッシュチャンクを[Trigger|トリガー]する",
+    "h": []
+   },
+   {
+    "c": [
+     "100|#"
+    ],
+    "t": "サポートされたスキルは生成した[WindBlades|ウィンドブレード]が起動した時に\\nフレッシュチャンクを[Trigger|トリガー]する",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
    "support_ablation_offering_skill_damage_+%_final"
   ],
   "rows": [
@@ -10202,6 +10415,40 @@
     "t": "サポートされたスキルの[Knockback|ノックバック距離]が{0}%低下する",
     "h": [
      "negate",
+     "1"
+    ]
+   }
+  ]
+ },
+ {
+  "stats": [
+   "support_atmospheric_mana_spells_usable_without_mana_cost_for_X_ms_on_reaching_low_mana"
+  ],
+  "rows": [
+   {
+    "c": [
+     "4000"
+    ],
+    "t": "サポートされたスキルがアクティブな間[Recently|直近][LowMana|低マナ]状態になっていればマナが不十分でも[Spell|スペル]のキャストまたは[Trigger|トリガー]ができる",
+    "h": []
+   },
+   {
+    "c": [
+     "1000"
+    ],
+    "t": "サポートされたスキルがアクティブな間過去{0}秒間に[LowMana|低マナ]状態になっていればマナが不十分でも[Spell|スペル]のキャストまたは[Trigger|トリガー]ができる",
+    "h": [
+     "milliseconds_to_seconds",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "サポートされたスキルがアクティブな間過去{0}秒間に[LowMana|低マナ]状態になっていればマナが不十分でも[Spell|スペル]のキャストまたは[Trigger|トリガー]ができる",
+    "h": [
+     "milliseconds_to_seconds",
      "1"
     ]
    }
@@ -10580,14 +10827,14 @@
     "c": [
      "1|#"
     ],
-    "t": "Supported Skills deal {0}% more Damage for each previous [Trap] [Trigger|Triggered] when leaving [Stealth]",
+    "t": "[Stealth|ステルス]状態でなくなった時にサポートされたスキルはこれまでに[Trigger|トリガー]された[Trap|トラップ]ごとにダメージが{0}%上昇する",
     "h": []
    },
    {
     "c": [
      "#|-1"
     ],
-    "t": "Supported Skills deal {0}% less Damage for each previous [Trap] [Trigger|Triggered] when leaving [Stealth]",
+    "t": "[Stealth|ステルス]状態でなくなった時にサポートされたスキルはこれまでに[Trigger|トリガー]された[Trap|トラップ]ごとにダメージが{0}%低下する",
     "h": [
      "negate",
      "1"
@@ -10955,6 +11202,30 @@
  },
  {
   "stats": [
+   "support_cold_inhibitor_fire_and_lightning_damage_+%_final_if_you_have_a_cold_infusion"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "[ElementalInfusion|コールドインフュージョン]を持っている場合サポートされたスキルは[Fire|ファイヤー]および[Lightning|雷]ダメージが{0}%上昇する",
+    "h": []
+   },
+   {
+    "c": [
+     "#|-1"
+    ],
+    "t": "[ElementalInfusion|コールドインフュージョン]を持っている場合サポートされたスキルは[Fire|ファイヤー]および[Lightning|雷]ダメージが{0}%低下する",
+    "h": [
+     "negate",
+     "1"
+    ]
+   }
+  ]
+ },
+ {
+  "stats": [
    "support_combo_finisher_damage_+%_final"
   ],
   "rows": [
@@ -11201,6 +11472,48 @@
  },
  {
   "stats": [
+   "support_crazed_minions_minion_hit_damage_freeze_multiplier_+%_final_if_revived_recently"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "サポートされた[Minion|ミニオン]は[Recently|直近][Reviving|復活]していれば[Freeze|凍結]蓄積が{0}%上昇する",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
+   "support_crazed_minions_minion_non_skill_base_physical_damage_%_to_convert_to_cold_if_revived_recently"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "サポートされた[Minion|ミニオン]は[Recently|直近][Reviving|復活]していれば[Physical|物理]ダメージの{0}%を[Cold|冷気]ダメージに[Conversion|変換]する",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
+   "support_crazed_minions_non_skill_base_all_damage_%_to_gain_as_cold_if_revived_recently"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "サポートされた[Minion|ミニオン]は[Recently|直近][Reviving|復活]していればダメージの{0}%を[Cold|冷気]ダメージとして[Gain|獲得]する",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
    "support_create_jagged_ground_if_consumed_endurance_charge",
    "support_jagged_ground_base_duration_ms"
   ],
@@ -11436,6 +11749,20 @@
  },
  {
   "stats": [
+   "support_dark_torture_darkness_cost"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "サポートされたスキルは可能ならば[Darkness|ダークネス]を{0}使用し\\n[Stealth|ステルス]状態から[Attack|アタック]したとみなされる",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
    "support_daze_break_duration_ms"
   ],
   "rows": [
@@ -11515,6 +11842,41 @@
      "negate",
      "1"
     ]
+   }
+  ]
+ },
+ {
+  "stats": [
+   "support_deatheater_consume_up_to_X_corpses_on_entering_stealth",
+   "support_deatheater_corpse_search_radius"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#",
+     "#"
+    ],
+    "t": "[Stealth|ステルス]状態になった時にサポートされたスキルは{1}m以内の[Corpse|死体]を{0}体消費する",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "2"
+    ]
+   }
+  ]
+ },
+ {
+  "stats": [
+   "support_deatheater_recover_%_maximum_life_per_corpse",
+   "support_deatheater_recover_%_maximum_mana_per_corpse"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#",
+     "1|#"
+    ],
+    "t": "サポートされたスキルは消費した[Corpse|死体]ごとに最大ライフが{0}%回復する\\nサポートされたスキルは消費した[Corpse|死体]ごとに最大マナが{1}%回復する",
+    "h": []
    }
   ]
  },
@@ -12904,6 +13266,30 @@
     "t": "サポートされたスキルは敵を[HeavyStun|ヘビースタン]させた時に[Aftershock|余震]を発生させ、{0}m以内の他の敵にダメージを与える\\nこの方法で引き起こされた[Aftershock|余震]は[Stun|スタン]を付与できない",
     "h": [
      "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ]
+ },
+ {
+  "stats": [
+   "support_impending_doom_curse_duration_+%_final"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "サポートされたスキルの[Curse|呪い]持続時間が{0}%上昇する",
+    "h": []
+   },
+   {
+    "c": [
+     "#|-1"
+    ],
+    "t": "サポートされたスキルの[Curse|呪い]持続時間が{0}%低下する",
+    "h": [
+     "negate",
      "1"
     ]
    }
@@ -14623,6 +15009,27 @@
  },
  {
   "stats": [
+   "support_shade_all_elemental_resistance_%"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "サポートされたスキルによる[Shade|シェード]のすべての元素[Resistances|耐性] +{0}%",
+    "h": []
+   },
+   {
+    "c": [
+     "#|-1"
+    ],
+    "t": "サポートされたスキルによる[Shade|シェード]のすべての元素[Resistances|耐性] -{0}%",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
    "support_shock_protection_spirit_cost_shock_duration_on_self_+%_final"
   ],
   "rows": [
@@ -15997,6 +16404,22 @@
  },
  {
   "stats": [
+   "targets_electrocuted_by_you_gain_1_jolt_per_second",
+   "jolt_lightning_damage_taken_+%_per_stack"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1",
+     "1|#"
+    ],
+    "t": "サポートされたスキルによる[Electrocute|麻痺]を付与された敵は毎秒1の[Jolt|ジョルト]を獲得する\\n対象の[Electrocute|麻痺]が消失した後に[Electrocute|麻痺]持続時間と同量の持続時間の間[Jolt|ジョルト]は維持される",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
    "totem_elemental_resistance_%"
   ],
   "rows": [
@@ -16006,6 +16429,33 @@
     ],
     "t": "[Totem|トーテム]は全ての元素[Resistances|耐性]が{0:+d}%される",
     "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
+   "totem_skill_skill_speed_+%_per_second_of_totem_current_lifetime_up_to_cap",
+   "totem_skill_skill_speed_+%_from_totem_current_lifetime_cap"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#",
+     "#"
+    ],
+    "t": "サポートされたスキルにより生成された[Totem|トーテム]は存在した秒数ごとに[SkillSpeed|スキルスピード]が{0}%増加する、最大{1}%",
+    "h": []
+   },
+   {
+    "c": [
+     "#|-1",
+     "#"
+    ],
+    "t": "サポートされたスキルにより生成された[Totem|トーテム]は存在した秒数ごとに[SkillSpeed|スキルスピード]が{0}%減少する、最大{1}%",
+    "h": [
+     "negate",
+     "1"
+    ]
    }
   ]
  },
@@ -20301,7 +20751,7 @@
     "c": [
      "1|#"
     ],
-    "t": "Conduit can be [Hit] up to {0} times",
+    "t": "コンジットは最大{0}回[Hit|ヒット]を受けることができる",
     "h": []
    }
   ]
@@ -24926,7 +25376,7 @@
     "c": [
      "2|#"
     ],
-    "t": "Tempest can be [Hit] up to {0} times",
+    "t": "テンペストは最大{0}回[Hit|ヒット]を受けることができる",
     "h": []
    }
   ]
@@ -24940,7 +25390,7 @@
     "c": [
      "2|#"
     ],
-    "t": "[Slam|Slamming] the Tempest counts as {0} [Hit|Hits]",
+    "t": "テンペストに[Slam|スラム]すると{0}回[Hit|ヒット]したと見なされる",
     "h": []
    }
   ]
@@ -61706,14 +62156,14 @@
     "c": [
      "1|#"
     ],
-    "t": "[Invoke|Invocated] [Spell|Spells] deal {0}% more Damage",
+    "t": "[Invoke|インボーク]された[Spell|スペル]のダメージが{0}%上昇する",
     "h": []
    },
    {
     "c": [
      "#|-1"
     ],
-    "t": "[Invoke|Invocated] [Spell|Spells] deal {0}% less Damage",
+    "t": "[Invoke|インボーク]された[Spell|スペル]のダメージが{0}%低下する",
     "h": [
      "negate",
      "1"
@@ -61730,14 +62180,14 @@
     "c": [
      "1|#"
     ],
-    "t": "{0}% more [Spell] Damage while wielding a [Melee] Weapon",
+    "t": "[Melee|近接]武器装備中に[Spell|スペル]ダメージが{0}%上昇する",
     "h": []
    },
    {
     "c": [
      "#|-1"
     ],
-    "t": "{0}% less [Spell] Damage while wielding a [Melee] Weapon",
+    "t": "[Melee|近接]武器装備中に[Spell|スペル]ダメージが{0}%低下する",
     "h": [
      "negate",
      "1"
@@ -61754,14 +62204,14 @@
     "c": [
      "1|#"
     ],
-    "t": "{0}% more [Spell] Damage with [Spell|Spells] that cost Life",
+    "t": "ライフをコストとする[Spell|スペル]の[Spell|スペル]ダメージが{0}%上昇する",
     "h": []
    },
    {
     "c": [
      "#|-1"
     ],
-    "t": "{0}% less [Spell] Damage with [Spell|Spells] that cost Life",
+    "t": "ライフをコストとする[Spell|スペル]の[Spell|スペル]ダメージが{0}%低下する",
     "h": [
      "negate",
      "1"
@@ -63402,7 +63852,7 @@
     "c": [
      "#"
     ],
-    "t": "[Deflect] [Hit|Hits] you take if you haven't [Deflect|Deflected] [Recently]",
+    "t": "[Recently|直近][Deflect|受け流し]していなければ受けた[Hit|ヒット]を[Deflect|受け流す]",
     "h": []
    }
   ]
@@ -63706,7 +64156,7 @@
     "c": [
      "1000"
     ],
-    "t": "Inflict [Haunted] for {0} second on [Blind|Blinding] an enemy",
+    "t": "敵に[Blind|盲目]を付与した時に[Haunted|心霊憑き]を{0}秒間付与する",
     "h": [
      "milliseconds_to_seconds_2dp_if_required",
      "1"
@@ -63716,7 +64166,7 @@
     "c": [
      "#"
     ],
-    "t": "Inflict [Haunted] for {0} seconds on [Blind|Blinding] an enemy",
+    "t": "敵に[Blind|盲目]を付与した時に[Haunted|心霊憑き]を{0}秒間付与する",
     "h": [
      "milliseconds_to_seconds_2dp_if_required",
      "1"
@@ -68246,14 +68696,14 @@
     "c": [
      "1|#"
     ],
-    "t": "1% Increased [Blind|Blind] Effect per [Darkness|Darkness] spent in the last 8 seconds up to 30%",
+    "t": "過去8秒間に使用した[Darkness|ダークネス]ごとに[Blind|盲目]の効果が1%増加する、最大30%",
     "h": []
    },
    {
     "c": [
      "#|-1"
     ],
-    "t": "1% Increased [Blind|Blind] Effect per [Darkness|Darkness] spent in the last 8 seconds up to 30%",
+    "t": "過去8秒間に使用した[Darkness|ダークネス]ごとに[Blind|盲目]の効果が1%増加する、最大30%",
     "h": [
      "negate",
      "1"
@@ -70371,14 +70821,14 @@
     "c": [
      "1|#"
     ],
-    "t": "1% Increased [Chaos|Chaos] Damage per [Darkness|Darkness] spent in the last 8 seconds up to 30%",
+    "t": "過去8秒間に使用した[Darkness|ダークネス]ごとに[Chaos|混沌]ダメージが1%増加する、最大30%",
     "h": []
    },
    {
     "c": [
      "#|-1"
     ],
-    "t": "1% Increased [Chaos|Chaos] Damage per [Darkness|Darkness] spent in the last 8 seconds up to 30%",
+    "t": "過去8秒間に使用した[Darkness|ダークネス]ごとに[Chaos|混沌]ダメージが1%増加する、最大30%",
     "h": [
      "negate",
      "1"
@@ -72648,14 +73098,14 @@
     "c": [
      "1|#"
     ],
-    "t": "{0}% increased [CriticalDamageBonus|Critical Damage Bonus] for each Enemy you've [Pinned] in the past 8 seconds, up to 50%",
+    "t": "過去8秒間に[Pinned|足止め]を付与した敵の数ごとに[CriticalDamageBonus|クリティカルダメージボーナス]が{0}%増加する、最大50%",
     "h": []
    },
    {
     "c": [
      "#|-1"
     ],
-    "t": "{0}% reduced [CriticalDamageBonus|Critical Damage Bonus] for each Enemy you've [Pinned] in the past 8 seconds",
+    "t": "過去8秒間に[Pinned|足止め]を付与した敵の数ごとに[CriticalDamageBonus|クリティカルダメージボーナス]が{0}%減少する",
     "h": [
      "negate",
      "1"
@@ -72912,7 +73362,7 @@
     "c": [
      "1"
     ],
-    "t": "The final bolt of [Crossbow] [Attack|Attacks] inflicts [Bleeding] on [Hit]",
+    "t": "[Crossbow|クロスボウ][Attack|アタック]の最終ボルトは[Hit|ヒット]時に[Bleeding|出血]を付与する",
     "h": []
    }
   ]
@@ -76220,7 +76670,7 @@
     "c": [
      "1"
     ],
-    "t": "Grants Skill: Decompose",
+    "t": "スキルを付与: デコンポーズ",
     "h": []
    }
   ]
@@ -76234,7 +76684,7 @@
     "c": [
      "1"
     ],
-    "t": "Grants Skill: Heart of Ice",
+    "t": "スキルを付与: ハートオブアイス",
     "h": []
    }
   ]
@@ -76248,7 +76698,7 @@
     "c": [
      "1"
     ],
-    "t": "Grants Skill: Impurity",
+    "t": "スキルを付与: インピュリティ",
     "h": []
    }
   ]
@@ -76262,7 +76712,7 @@
     "c": [
      "1"
     ],
-    "t": "Grants Skill: Purity of Fire",
+    "t": "スキルを付与: ピュリティオブファイヤー",
     "h": []
    }
   ]
@@ -76276,7 +76726,7 @@
     "c": [
      "1"
     ],
-    "t": "Grants Skill: Purity of Ice",
+    "t": "スキルを付与: ピュリティオブアイス",
     "h": []
    }
   ]
@@ -76290,7 +76740,7 @@
     "c": [
      "1"
     ],
-    "t": "Grants Skill: Purity of Lightning",
+    "t": "スキルを付与: ピュリティオブライトニング",
     "h": []
    }
   ]
@@ -76304,7 +76754,7 @@
     "c": [
      "1"
     ],
-    "t": "Grants Skill: Sigil of Power",
+    "t": "スキルを付与: シギルオブパワー",
     "h": []
    }
   ]
@@ -76318,7 +76768,7 @@
     "c": [
      "1"
     ],
-    "t": "Grants Skill: Spellslinger",
+    "t": "スキルを付与: スペルスリンガー",
     "h": []
    }
   ]
@@ -76332,7 +76782,7 @@
     "c": [
      "1"
     ],
-    "t": "Grants Skill: Unleash",
+    "t": "スキルを付与: アンリーシュ",
     "h": []
    }
   ]
@@ -76346,7 +76796,7 @@
     "c": [
      "1"
     ],
-    "t": "Grants Skill: Withering Presence",
+    "t": "スキルを付与: ウィザリングプレゼンス",
     "h": []
    }
   ]
@@ -77315,7 +77765,7 @@
     "c": [
      "#"
     ],
-    "t": "[Shade|シェード]の2m以内の敵は[Haunted|憑依]される",
+    "t": "[Shade|シェード]の2m以内の敵は[Haunted|心霊憑き]になる",
     "h": []
    }
   ]
@@ -90862,7 +91312,7 @@
     "c": [
      "#"
     ],
-    "t": "Inflicts [CorruptedBlood|Corrupted Blood] equal to {0}% of [Physical] [Hit] Damage",
+    "t": "[Physical|物理][Hit|ヒット]ダメージの{0}%と同量の[CorruptedBlood|穢れた血]を付与する",
     "h": []
    }
   ]
@@ -91786,14 +92236,14 @@
     "c": [
      "1"
     ],
-    "t": "[Impales] {0} time on [Hit] with [Slam|Slam] Skills",
+    "t": "[Slam|スラム]スキルは[Hit|ヒット]時に[Impales|串刺し]を{0}回付与する",
     "h": []
    },
    {
     "c": [
      "2|#"
     ],
-    "t": "[Impales] {0} times on [Hit] with [Slam|Slam] Skills",
+    "t": "[Slam|スラム]スキルは[Hit|ヒット]時に[Impales|串刺し]を{0}回付与する",
     "h": []
    }
   ]
@@ -92664,7 +93114,7 @@
     "c": [
      "1"
     ],
-    "t": "Lunar Blessing remains active in [Bear] and [Wyvern] Forms",
+    "t": "[Bear|クマ]および[Wyvern|ワイバーン]形態の間、ルナーブレッシングはアクティブなままになる",
     "h": []
    }
   ]
@@ -104289,7 +104739,7 @@
     "c": [
      "#"
     ],
-    "t": "{0}% chance to double [Projectile|Projectiles] of [Merging] Skills",
+    "t": "[Merging|マージ]スキルは{0}%の確率で[Projectile|投射物]の数が二倍になる",
     "h": []
    }
   ]
@@ -108036,7 +108486,7 @@
     "c": [
      "1"
     ],
-    "t": "[Physical] [Spell] [Hit|Hits] inflict [Bleeding]",
+    "t": "[Physical|物理][Spell|スペル][Hit|ヒット]は[Bleeding|出血]を付与する",
     "h": []
    }
   ]
@@ -116500,7 +116950,7 @@
     "c": [
      "1"
     ],
-    "t": "Walking Calamity remains active in [Werewolf] and [Wyvern] Forms",
+    "t": "[Werewolf|ウェアウルフ]および[Wyvern|ワイバーン]形態中にウォーキングカラミティはアクティブなままになる",
     "h": []
    }
   ]
@@ -118768,7 +119218,7 @@
     "c": [
      "#"
     ],
-    "t": "You have no [Spirit]\\nBase Maximum Nightguard is 100\\n+10 to Maximum Nightguard per Level\\nIf you would lose [EnergyShield|Energy Shield] or Life from taking Damage, [Reservation|Reserve] that much Nightguard instead if able\\nNightguard [Reservation] lasts for 5 seconds",
+    "t": "[Spirit|スピリット]が0になる\\nナイトガードの最大値は100\\nレベルごとにナイトガードの最大値+10\\nダメージを受けるとライフまたは[EnergyShield|エナジーシールド]で受ける前にナイトガードを[Reservation|リザーブ]する\\nナイトガードの[Reservation|リザーブ]は5秒持続する",
     "h": []
    }
   ]
@@ -120687,14 +121137,14 @@
     "c": [
      "1|#"
     ],
-    "t": "{0}% increased Movement Speed Penalty while [ActiveBlocking|Blocking]",
+    "t": "[ActiveBlocking|ブロック]中移動スピードペナルティが{0}%増加する",
     "h": []
    },
    {
     "c": [
      "#|-1"
     ],
-    "t": "{0}% reduced Movement Speed Penalty while [ActiveBlocking|Blocking]",
+    "t": "[ActiveBlocking|ブロック]中移動スピードペナルティが{0}%減少する",
     "h": [
      "negate",
      "1"
@@ -120795,7 +121245,7 @@
     "c": [
      "1|#"
     ],
-    "t": "Non-[NecroticPoison|Necrotic] [Poison] you inflict has {0}% chance to be re-inflicted as [NecroticPoison|Necrotic Poison] after expiring, with an unscalable duration of 16 seconds",
+    "t": "[NecroticPoison|壊死毒]以外の[Poison|毒]を付与するとその効果が切れた時に{0}%の確率で[NecroticPoison|壊死毒]として再付与する。持続時間はスケールできず16秒である",
     "h": []
    }
   ]
@@ -124558,6 +125008,193 @@
   ],
   "skill": [
    "Barkskin"
+  ]
+ },
+ {
+  "stats": [
+   "batwing_brume_batstorm_hit_interval_ms"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#",
+     "table_only"
+    ],
+    "t": "[Storm|ストーム]の[Hit|ヒット]間隔@{0}秒",
+    "h": [
+     "milliseconds_to_seconds_2dp",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "1000"
+    ],
+    "t": "[Storm|ストーム]は{0}秒ごとに敵に[Hit|ヒット]する",
+    "h": [
+     "milliseconds_to_seconds_2dp",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "[Storm|ストーム]は{0}秒ごとに敵に[Hit|ヒット]する",
+    "h": [
+     "milliseconds_to_seconds_2dp",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Batwing Brume"
+  ]
+ },
+ {
+  "stats": [
+   "evasion_+%_final_granted_while_within_batwing_brume_bat_swarm"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "[Storm|ストーム]の中にいる間プレイヤーと味方は[Evasion|回避力]が{0}%上昇する",
+    "h": []
+   },
+   {
+    "c": [
+     "#|-1"
+    ],
+    "t": "[Storm|ストーム]の中にいる間プレイヤーと味方は[Evasion|回避力]が{0}%低下する",
+    "h": [
+     "negate",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Batwing Brume"
+  ]
+ },
+ {
+  "stats": [
+   "active_skill_base_area_of_effect_radius"
+  ],
+  "rows": [
+   {
+    "c": [
+     "10"
+    ],
+    "t": "ストームの半径は{0}秒",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "ストームの半径は{0}秒",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Batwing Brume"
+  ]
+ },
+ {
+  "stats": [
+   "base_skill_effect_duration"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1000"
+    ],
+    "t": "ストームの持続時間は{0}秒",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "ストームの持続時間は{0}秒",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Batwing Brume"
+  ]
+ },
+ {
+  "stats": [
+   "from_stealth_batswarm_duration_+%_final"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "[Stealth|ステルス]状態で使用した場合ダメージが{0}%上昇する",
+    "h": []
+   },
+   {
+    "c": [
+     "#|-1"
+    ],
+    "t": "[Stealth|ステルス]状態で使用した場合ダメージが{0}%低下する",
+    "h": [
+     "negate",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Batwing Brume"
+  ]
+ },
+ {
+  "stats": [
+   "batstorm_maximum_number_of_storms_allowed"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#",
+     "table_only"
+    ],
+    "t": "[Storm|ストーム]の上限@{0}",
+    "h": []
+   },
+   {
+    "c": [
+     "1"
+    ],
+    "t": "[Storm|ストーム]の[Limit|上限]は{0}",
+    "h": []
+   },
+   {
+    "c": [
+     "2|#"
+    ],
+    "t": "[Storm|ストーム]の[Limit|上限]は{0}",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Batwing Brume"
   ]
  },
  {
@@ -128923,6 +129560,53 @@
  },
  {
   "stats": [
+   "skill_buff_grants_gain_X_guard_per_darkness_consumed"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "消費した[Darkness|ダークネス]ごとに[Guard|ガード]を{0}獲得する",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Cloak of Darkness"
+  ]
+ },
+ {
+  "stats": [
+   "skill_buff_grants_guard_on_darkness_consumed_duration_ms"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1000"
+    ],
+    "t": "[Guard|ガード]の持続時間は{0}秒",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "[Guard|ガード]の持続時間は{0}秒",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Cloak of Darkness"
+  ]
+ },
+ {
+  "stats": [
    "active_skill_base_area_of_effect_radius"
   ],
   "rows": [
@@ -130239,7 +130923,7 @@
     "c": [
      "#"
     ],
-    "t": "Sacrifices your [Undead] [Minion|Minions] when Cast to grant [BeidatBuff|Tribute of Beidat] for {0} seconds",
+    "t": "キャスト時に[Undead|アンデッド][Minion|ミニオン]を捧げ、{0}秒間[BeidatBuff|ベイダットへの供物]を付与する",
     "h": [
      "milliseconds_to_seconds_2dp_if_required",
      "1"
@@ -133020,6 +133704,7 @@
    }
   ],
   "skill": [
+   "Imminent Doom",
    "Impending Doom"
   ]
  },
@@ -137992,14 +138677,14 @@
      "#",
      "gem_quality"
     ],
-    "t": "Molten Sphere can be [Slam|Slammed] {0:+d} times",
+    "t": "モルテンスフィアは{0:+d}回[Slam|スラム]を受けることができる",
     "h": []
    },
    {
     "c": [
      "2|#"
     ],
-    "t": "Molten Sphere can be [Slam|Slammed] up to {0} times",
+    "t": "モルテンスフィアは最大{0}回[Slam|スラム]を受けることができる",
     "h": []
    }
   ],
@@ -140899,6 +141584,95 @@
   ],
   "skill": [
    "His Grave Command"
+  ]
+ },
+ {
+  "stats": [
+   "base_skill_detonation_time"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1000"
+    ],
+    "t": "杭は{0}秒後に[DetonationTime|爆発]する",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "杭は{0}秒後に[DetonationTime|爆発]する",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Graven Stakes"
+  ]
+ },
+ {
+  "stats": [
+   "graven_stakes_explosion_hit_damage_+%_final_per_impale_on_attached_target"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#",
+     "table_only"
+    ],
+    "t": "[Impale|串刺し]ごとに[DetonationTime|デトネーター]によって与えられるダメージ上昇@{0:d}%",
+    "h": []
+   },
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "杭を埋め込まれている対象の[Impale|串刺し]ごとに爆発のダメージが{0}%上昇する",
+    "h": []
+   },
+   {
+    "c": [
+     "#|-1"
+    ],
+    "t": "杭を埋め込まれている対象の[Impale|串刺し]ごとに爆発のダメージが{0}%低下する",
+    "h": [
+     "negate",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Graven Stakes"
+  ]
+ },
+ {
+  "stats": [
+   "inflict_X_impales_on_hit_per_monster_power"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1"
+    ],
+    "t": "[Hit|ヒット]時に対象のパワーごとに[Impale|串刺し]を1付与する",
+    "h": []
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "[Hit|ヒット]時に対象のパワーごとに[Impale|串刺し]を{0}付与する",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Graven Stakes"
   ]
  },
  {
@@ -148248,6 +149022,110 @@
   ],
   "skill": [
    "Scrap Collector"
+  ]
+ },
+ {
+  "stats": [
+   "active_skill_base_area_of_effect_radius"
+  ],
+  "rows": [
+   {
+    "c": [
+     "10",
+     "gem_quality"
+    ],
+    "t": "ダッシュの幅 {0:+d}m",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#",
+     "gem_quality"
+    ],
+    "t": "ダッシュの幅 {0:+d}m",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "10"
+    ],
+    "t": "ダッシュの幅は{0}m",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "ダッシュの幅は{0}m",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Perfect Draw"
+  ]
+ },
+ {
+  "stats": [
+   "active_skill_base_area_of_effect_radius"
+  ],
+  "rows": [
+   {
+    "c": [
+     "10",
+     "gem_quality"
+    ],
+    "t": "ダッシュの幅 {0:+d}m",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#",
+     "gem_quality"
+    ],
+    "t": "ダッシュの幅 {0:+d}m",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "10"
+    ],
+    "t": "ダッシュの幅は{0}m",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "ダッシュの幅は{0}m",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Perfect Draw"
   ]
  },
  {
@@ -159629,7 +160507,7 @@
     "c": [
      "#"
     ],
-    "t": "Modifiers to Cast Speed also apply to per-target vine facing interval",
+    "t": "キャストスピードのモッドは対象ごとのツタ方向転換間隔にも適用される",
     "h": []
    }
   ],
@@ -162209,14 +163087,14 @@
     "c": [
      "100"
     ],
-    "t": "Grisly Pyres deal unscalable [Fire] damage equal to the highest expected remaining damage of the [Consume|Consumed] [Ignite|Ignites]",
+    "t": "グリスリーパイアは[Consume|消費]した[Ignite|発火]の最大期待残存ダメージと同量のスケールできない[Fire|火]ダメージを与える",
     "h": []
    },
    {
     "c": [
      "#"
     ],
-    "t": "Grisly Pyres deal unscalable [Fire] damage equal to {0}% of the highest expected remaining damage of the [Consume|Consumed] [Ignite|Ignites]",
+    "t": "グリスリーパイアは[Consume|消費]した[Ignite|発火]の最大期待残存ダメージの{0}%と同量のスケールできない[Fire|火]ダメージを与える",
     "h": []
    }
   ],
@@ -165540,14 +166418,14 @@
      "1|#",
      "table_only"
     ],
-    "t": "Life loss from linked [Chaos] damage@{0}%",
+    "t": "リンクされた[Chaos|混沌]ダメージによるライフ喪失@{0}%",
     "h": []
    },
    {
     "c": [
      "1|#"
     ],
-    "t": "[Chaos] damage taken by a linked target causes other linked targets to lose Life equal to {0}% of damage taken",
+    "t": "リンクの対象が受けた[Chaos|混沌]ダメージは他のリンクの対象にそのダメージの{0}%と同量のライフ喪失を引き起こす",
     "h": []
    }
   ],
@@ -165567,7 +166445,7 @@
      "#|-1",
      "table_only"
     ],
-    "t": "Less life loss per target (max)@{0}% ({1}%)",
+    "t": "対象ごとに共有されるダメージ低下 (最大)@{0}% ({1}%)",
     "h": [
      "negate",
      "1",
@@ -165580,7 +166458,7 @@
      "#|-1",
      "#|-1"
     ],
-    "t": "{0}% less life loss per linked target, up to {1}%",
+    "t": "リンク状態の対象ごとにライフ喪失が{0}%低下する、最大{1}%",
     "h": [
      "negate",
      "1",

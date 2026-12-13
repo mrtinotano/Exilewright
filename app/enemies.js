@@ -26,7 +26,7 @@ for (const m of MON.monsters) {
 export const ENEMIES = [...MON.monsters].sort((a, b) => a.name.localeCompare(b.name) || a.id.localeCompare(b.id));
 const BY_ID = new Map(ENEMIES.map(m => [m.id, m]));
 export const PLACED = ENEMIES.filter(m => m.areas?.length);   // those the game places in a zone (search)
-export const enemy = id => BY_ID.get(id) || null;
+export const enemy = id => BY_ID.get(id) || BY_ID.get(MON.alias?.[id]) || null;   // (or the one it was merged into: monsters.json alias)
 // Bind Spectre: the monsters whose corpse it can bind (not Unique, with a corpse to bind, not disabled: monsters.json
 // no_spectre) and the monster its Spectre is (SpectreOverrides: its own Spectre variety, else itself)
 export const BINDABLE = PLACED.filter(m => !m.boss && !m.no_spectre);

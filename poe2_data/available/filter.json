@@ -8516,6 +8516,34 @@
    "class": "Two Hand Swords"
   },
   {
+   "name": "Covetous Blade",
+   "name_es": "Hoja codiciosa",
+   "name_pt": "Lâmina da Cobiça",
+   "name_fr": "Covetous Blade",
+   "name_de": "Gierige Klinge",
+   "name_ru": "Алчный клинок",
+   "name_ja": "強欲の刃",
+   "name_ko": "갈망의 칼날",
+   "name_th": "Covetous Blade",
+   "name_zh": "貪婪之劍",
+   "name_tr": "Gözü Doymaz Kılıç",
+   "class": "Two Hand Swords"
+  },
+  {
+   "name": "Cursed Blade",
+   "name_es": "Hoja maldita",
+   "name_pt": "Lâmina Amaldiçoada",
+   "name_fr": "Cursed Blade",
+   "name_de": "Verwünschte Klinge",
+   "name_ru": "Проклятый клинок",
+   "name_ja": "呪いの刃",
+   "name_ko": "저주받은 칼날",
+   "name_th": "Cursed Blade",
+   "name_zh": "詛咒之刃",
+   "name_tr": "Lanetli Kılıç",
+   "class": "Two Hand Swords"
+  },
+  {
    "name": "Wooden Club",
    "name_es": "Porra de madera",
    "name_pt": "Clava de Madeira",
@@ -9395,6 +9423,20 @@
    "name_th": "Storm Dagger",
    "name_zh": "風暴匕首",
    "name_tr": "Fırtına Hançeri",
+   "class": "Daggers"
+  },
+  {
+   "name": "Winged Dagger",
+   "name_es": "Daga alada",
+   "name_pt": "Adaga Alada",
+   "name_fr": "Winged Dagger",
+   "name_de": "Geflügelter Dolch",
+   "name_ru": "Крылатый кинжал",
+   "name_ja": "翼の短剣",
+   "name_ko": "날개 달린 단검",
+   "name_th": "Winged Dagger",
+   "name_zh": "羽翼匕首",
+   "name_tr": "Kanatlı Hançer",
    "class": "Daggers"
   },
   {
@@ -11742,7 +11784,7 @@
    "name_fr": "Armure surblindée",
    "name_de": "Mehrschichtige Rüstung",
    "name_ru": "Доспех рубаки",
-   "name_ja": "オーバークラッドアーマー",
+   "name_ja": "重装のアーマー",
    "name_ko": "과중한 방어구",
    "name_th": "Overclad Armour",
    "name_zh": "超載護甲",
@@ -12106,7 +12148,7 @@
    "name_fr": "Veste de justicier",
    "name_de": "Kalkulatorrock",
    "name_ru": "Плащ сводящего счёты",
-   "name_ja": "清算者のジャケット",
+   "name_ja": "審判者のジャケット",
    "name_ko": "청산인 재킷",
    "name_th": "Reckoner Jacket",
    "name_zh": "制裁者外衣",
@@ -15348,6 +15390,20 @@
    "class": "Amulets"
   },
   {
+   "name": "Scarlet Pendant",
+   "name_es": "Pendiente escarlata",
+   "name_pt": "Pingente Escarlate",
+   "name_fr": "Scarlet Pendant",
+   "name_de": "Scharlachroter Anhänger",
+   "name_ru": "Алый кулон",
+   "name_ja": "緋色のペンダント",
+   "name_ko": "다홍색 펜던트",
+   "name_th": "Scarlet Pendant",
+   "name_zh": "緋紅吊墜",
+   "name_tr": "Al Kolye",
+   "class": "Amulets"
+  },
+  {
    "name": "Runemastered Veridical Chain",
    "name_es": "Cadena verídica perfeccionada con runas",
    "name_pt": "Corrente Verídica Runimor",
@@ -15852,6 +15908,20 @@
    "class": "Belts"
   },
   {
+   "name": "Loaded Belt",
+   "name_es": "Cinturón cargado",
+   "name_pt": "Cinto Carregado",
+   "name_fr": "Loaded Belt",
+   "name_de": "Beladener Gürtel",
+   "name_ru": "Разгрузочный ремень",
+   "name_ja": "ロードベルト",
+   "name_ko": "추 허리띠",
+   "name_th": "Loaded Belt",
+   "name_zh": "負載重腰",
+   "name_tr": "Dolu Kemer",
+   "class": "Belts"
+  },
+  {
    "name": "Stalking Belt",
    "name_es": "Cinturón acechador",
    "name_pt": "Cinto de Perseguição",
@@ -16157,6 +16227,20 @@
    "name_th": "Ultimate Mana Flask",
    "name_zh": "終極魔力藥劑",
    "name_tr": "Nihai Mana Şişesi",
+   "class": "Mana Flasks"
+  },
+  {
+   "name": "Anemic Flask",
+   "name_es": "Frasco anémico",
+   "name_pt": "Frasco Anêmico",
+   "name_fr": "Anemic Flask",
+   "name_de": "Farbloses Fläschchen",
+   "name_ru": "Бледный флакон",
+   "name_ja": "貧血のフラスコ",
+   "name_ko": "빈혈 플라스크",
+   "name_th": "Anemic Flask",
+   "name_zh": "貧血藥劑",
+   "name_tr": "Kansız Şişe",
    "class": "Mana Flasks"
   },
   {
@@ -18894,7 +18978,7 @@
    "name_es": "Escudo heráldico divisor",
    "name_pt": "Escudo-brasão da Revelação",
    "name_fr": "Écu révélateur",
-   "name_de": "Entdecker Wappenschild",
+   "name_de": "Entdecker-Wappenschild",
    "name_ru": "Гербовый щит со знаком различия",
    "name_ja": "デスクライ・クレストシールド",
    "name_ko": "성표 문양 방패",
@@ -20990,6 +21074,20 @@
    "class": "Body Armours"
   },
   {
+   "name": "Runeforged Abyssal Cuirass",
+   "name_es": "Coraza abisal forjada con runas",
+   "name_pt": "Couraça Abissal Runiforjada",
+   "name_fr": "Cuirasse abyssale runeforgée",
+   "name_de": "RunengeschmiedeterAbgrund-Kürass",
+   "name_ru": "Руннокованый доспех кромешной тьмы",
+   "name_ja": "ルーンフォージの深淵の胴鎧",
+   "name_ko": "룬벼림 심연의 흉갑",
+   "name_th": "Runeforged Abyssal Cuirass",
+   "name_zh": "符鍛深淵胸甲",
+   "name_tr": "Ründövümlü Uçurum Göğüslüğü",
+   "class": "Body Armours"
+  },
+  {
    "name": "Runeforged Leather Vest",
    "name_es": "Jubón de cuero forjado con runas",
    "name_pt": "Colete de Couro Runiforjado",
@@ -21158,6 +21256,20 @@
    "class": "Body Armours"
   },
   {
+   "name": "Runeforged Exquisite Vest",
+   "name_es": "Jubón exquisito forjado con runas",
+   "name_pt": "Colete Requintado Runiforjado",
+   "name_fr": "Tunique exquise runeforgée",
+   "name_de": "Runengeschmiedete Exquisite Weste",
+   "name_ru": "Руннокованый изысканный нагрудник",
+   "name_ja": "ルーンフォージの精巧なベスト",
+   "name_ko": "룬벼림 정교한 조끼",
+   "name_th": "Runeforged Exquisite Vest",
+   "name_zh": "符鍛精美背心",
+   "name_tr": "<if:possessive>{Ründövümlü Kibar Yeleği}<else>{Ründövümlü Kibar Yelek}",
+   "class": "Body Armours"
+  },
+  {
    "name": "Runeforged Belted Coat",
    "name_es": "Coselete ceñido forjado con runas",
    "name_pt": "Casaco com Cinto Runiforjado",
@@ -21169,6 +21281,20 @@
    "name_th": "Runeforged Belted Coat",
    "name_zh": "符鍛束帶外套",
    "name_tr": "<if:possessive>{Ründövümlü Kemerli Paltosu}<else>{Ründövümlü Kemerli Palto}",
+   "class": "Body Armours"
+  },
+  {
+   "name": "Runeforged Adorned Coat",
+   "name_es": "Coselete adornado forjado con runas",
+   "name_pt": "Casaco Adornado Runiforjado",
+   "name_fr": "Pardessus adorné runeforgé",
+   "name_de": "Runengeschmiedetes Verziertes Wams",
+   "name_ru": "Руннокованая украшенная куртка",
+   "name_ja": "ルーンフォージの装飾コート",
+   "name_ko": "룬벼림 치장된 외투",
+   "name_th": "Runeforged Adorned Coat",
+   "name_zh": "符鍛飾裝大衣",
+   "name_tr": "<if:possessive>{Ründövümlü Süslemeli Paltosu}<else>{Ründövümlü Süslemeli Palto}",
    "class": "Body Armours"
   },
   {
@@ -21354,6 +21480,34 @@
    "class": "Body Armours"
   },
   {
+   "name": "Runeforged Arcane Raiment",
+   "name_es": "Atuendo arcano forjado con runas",
+   "name_pt": "Indumentária Arcana Runiforjada",
+   "name_fr": "Vêtement arcanique runeforgé",
+   "name_de": "Runengeschmiedetes Arkanes Gewand",
+   "name_ru": "Руннокованые колдовские одежды",
+   "name_ja": "ルーンフォージのアーケインの装束",
+   "name_ko": "룬벼림 비전 의복",
+   "name_th": "Runeforged Arcane Raiment",
+   "name_zh": "符鍛奧術之衣",
+   "name_tr": "Ründövümlü Gizem Elbisesi",
+   "class": "Body Armours"
+  },
+  {
+   "name": "Runeforged Enlightened Robe",
+   "name_es": "Túnica iluminada forjada con runas",
+   "name_pt": "Traje Iluminado Runiforjado",
+   "name_fr": "Robe éclairée runeforgée",
+   "name_de": "Runengeschmiedete Erleuchtete Robe",
+   "name_ru": "Руннокованый наряд просвещённого",
+   "name_ja": "ルーンフォージの悟りのローブ",
+   "name_ko": "룬벼림 계몽의 로브",
+   "name_th": "Runeforged Enlightened Robe",
+   "name_zh": "符鍛啟蒙長袍",
+   "name_tr": "<if:possessive>{Ründövümlü Aydınlatılmış Cübbesi}<else>{Ründövümlü Aydınlatılmış Cübbe}",
+   "class": "Body Armours"
+  },
+  {
    "name": "Runeforged Chain Mail",
    "name_es": "Cota de malla forjada con runas",
    "name_pt": "Cota de Malha Runiforjada",
@@ -21463,6 +21617,48 @@
    "name_th": "Runeforged Ancestral Mail",
    "name_zh": "符鍛先祖鎖甲",
    "name_tr": "<if:possessive>{Ründövümlü Yadigâr Örme Zırhı}<else>{Ründövümlü Yadigâr Örme Zırh}",
+   "class": "Body Armours"
+  },
+  {
+   "name": "Runeforged Lamellar Mail",
+   "name_es": "Cota de malla lamelar forjada con runas",
+   "name_pt": "Malha Lamelar Runiforjada",
+   "name_fr": "Cotte de mailles lamellaire runeforgée",
+   "name_de": "Runengeschmiedeter Lamellenpanzer",
+   "name_ru": "Руннокованый ламеллярный доспех",
+   "name_ja": "ルーンフォージのラメラーメイル",
+   "name_ko": "룬벼림 라멜라 사슬옷",
+   "name_th": "Runeforged Lamellar Mail",
+   "name_zh": "符鍛分層鎖甲",
+   "name_tr": "<if:possessive>{Ründövümlü Lame Örme Zırhı}<else>{Ründövümlü Lame Örme Zırh}",
+   "class": "Body Armours"
+  },
+  {
+   "name": "Runeforged Gladiator Armour",
+   "name_es": "Armadura de gladiador forjada con runas",
+   "name_pt": "Armadura do Gladiador Runiforjada",
+   "name_fr": "Armure de gladiateur runeforgée",
+   "name_de": "Runengeschmiedete Gladiatorrüstung",
+   "name_ru": "Руннокованая броня гладиатора",
+   "name_ja": "ルーンフォージの剣闘士の鎧",
+   "name_ko": "룬벼림 검투사 방어구",
+   "name_th": "Runeforged Gladiator Armour",
+   "name_zh": "符鍛衛士護甲",
+   "name_tr": "Ründövümlü Gladyatör Zırhlı Ceketi",
+   "class": "Body Armours"
+  },
+  {
+   "name": "Runeforged Heroic Armour",
+   "name_es": "Armadura heroica forjada con runas",
+   "name_pt": "Armadura Heroica Runiforjada",
+   "name_fr": "Armure héroïque runeforgée",
+   "name_de": "Runengeschmiedete Heroische Rüstung",
+   "name_ru": "Руннокованый доспех героя",
+   "name_ja": "ルーンフォージの英雄の鎧",
+   "name_ko": "룬벼림 영웅의 방어구",
+   "name_th": "Runeforged Heroic Armour",
+   "name_zh": "符鍛英雄護甲",
+   "name_tr": "Ründövümlü Kahraman Zırhlı Ceketi",
    "class": "Body Armours"
   },
   {
@@ -21603,6 +21799,48 @@
    "name_th": "Runeforged Gilded Vestments",
    "name_zh": "符鍛鍍金法衣",
    "name_tr": "<if:possessive>{Ründövümlü Yaldızlı Resmi Elbisesi}<else>{Ründövümlü Yaldızlı Resmi Elbise}",
+   "class": "Body Armours"
+  },
+  {
+   "name": "Runeforged Venerated Mantle",
+   "name_es": "Manto venerado forjado con runas",
+   "name_pt": "Manto Venerado Runiforjado",
+   "name_fr": "Manteau vénéré runeforgé",
+   "name_de": "Runengeschmiedeter Ehrenmantel",
+   "name_ru": "Руннокованая мантия почёта",
+   "name_ja": "ルーンフォージの尊者の外套",
+   "name_ko": "룬벼림 공경받는 외투",
+   "name_th": "Runeforged Venerated Mantle",
+   "name_zh": "符鍛崇敬披肩",
+   "name_tr": "Ründövümlü Hürmet Mantosu",
+   "class": "Body Armours"
+  },
+  {
+   "name": "Runeforged Revered Vestments",
+   "name_es": "Vestimenta reverenciada forjada con runas",
+   "name_pt": "Vestimentas Reverenciadas Runiforjadas",
+   "name_fr": "Habits révérés runeforgés",
+   "name_de": "Runengeschmiedetes Ehrengewand",
+   "name_ru": "Руннокованое одеяние досточтимого",
+   "name_ja": "ルーンフォージの畏敬の祭服",
+   "name_ko": "룬벼림 존경받는 법의",
+   "name_th": "Runeforged Revered Vestments",
+   "name_zh": "符鍛尊敬法衣",
+   "name_tr": "<if:possessive>{Ründövümlü Saygıdeğer Resmi Elbisesi}<else>{Ründövümlü Saygıdeğer Resmi Elbise}",
+   "class": "Body Armours"
+  },
+  {
+   "name": "Runeforged Corvus Mantle",
+   "name_es": "Manto de corvus forjado con runas",
+   "name_pt": "Manto de Corvus Runiforjado",
+   "name_fr": "Manteau de corbeau runeforgé",
+   "name_de": "Runengeschmiedeter Rabenmantel",
+   "name_ru": "Руннокованое вороново облачение",
+   "name_ja": "ルーンフォージの鴉の外套",
+   "name_ko": "룬벼림 까마귀 외투",
+   "name_th": "Runeforged Corvus Mantle",
+   "name_zh": "符鍛烏鴉披肩",
+   "name_tr": "Ründövümlü Kuzgun Mantosu",
    "class": "Body Armours"
   },
   {
@@ -21761,16 +21999,44 @@
   },
   {
    "name": "Runeforged Reckoner Jacket",
-   "name_es": "Chaqueta de tormento forjada con runas",
-   "name_pt": "Jaqueta do Tormento Runiforjada",
-   "name_fr": "Veste du tourment runeforgée",
-   "name_de": "Runengeschmiedeter Folterrock",
+   "name_es": "Chaqueta de calculador forjada con runas",
+   "name_pt": "Jaqueta do Justiceiro Runiforjada",
+   "name_fr": "Veste de justicier runeforgée",
+   "name_de": "Runengeschmiedeter Kalkulatorrock",
    "name_ru": "Руннокованый плащ мучителя",
-   "name_ja": "ルーンフォージの苦痛のジャケット",
+   "name_ja": "ルーンフォージの審判者のジャケット",
    "name_ko": "룬벼림 고통 재킷",
-   "name_th": "Runeforged Torment Jacket",
-   "name_zh": "符鍛苦難外衣",
+   "name_th": "Runeforged Reckoner Jacket",
+   "name_zh": "符鍛制裁者外衣",
    "name_tr": "Ründövümlü İşkence Ceketi",
+   "class": "Body Armours"
+  },
+  {
+   "name": "Runeforged Umbral Garb",
+   "name_es": "Traje umbral forjado con runas",
+   "name_pt": "Veste Umbral Runiforjada",
+   "name_fr": "Tenue de l'Umbra runeforgée",
+   "name_de": "Runengeschmiedete Schattengewandung",
+   "name_ru": "Руннокованое одеяние праведника",
+   "name_ja": "ルーンフォージの影の服",
+   "name_ko": "룬벼림 헌신자 의복",
+   "name_th": "Runeforged Umbral Garb",
+   "name_zh": "符鍛虔誠裝束",
+   "name_tr": "Ründövümlü Dindar Kıyafeti",
+   "class": "Body Armours"
+  },
+  {
+   "name": "Runeforged Assassin Garb",
+   "name_es": "Traje de asesino forjado con runas",
+   "name_pt": "Veste de Assassino Runiforjada",
+   "name_fr": "Tenue d'assassin runeforgée",
+   "name_de": "Runengeschmiedete Assassinen-Gewandung",
+   "name_ru": "Руннокованое облачение убийцы",
+   "name_ja": "ルーンフォージの暗殺者の服",
+   "name_ko": "룬벼림 암살자 의복",
+   "name_th": "Runeforged Assassin Garb",
+   "name_zh": "符鍛刺客裝束",
+   "name_tr": "Ründövümlü Suikastçı Kıyafeti",
    "class": "Body Armours"
   },
   {
@@ -22194,6 +22460,20 @@
    "class": "Helmets"
   },
   {
+   "name": "Runeforged Guardian Greathelm",
+   "name_es": "Gran yelmo de guardián forjado con runas",
+   "name_pt": "Elmo Grande do Guardião Runiforjado",
+   "name_fr": "Heaume de gardien runeforgé",
+   "name_de": "Runengeschmiedeter Wächter-Großhelm",
+   "name_ru": "Руннокованый большой шлем стража",
+   "name_ja": "ルーンフォージの守護者のグレートヘルム",
+   "name_ko": "룬벼림 수호병 대헬름",
+   "name_th": "Runeforged Guardian Greathelm",
+   "name_zh": "符鍛守護者巨盔",
+   "name_tr": "Ründövümlü Muhafız Büyük Miğferi",
+   "class": "Helmets"
+  },
+  {
    "name": "Runeforged Shabby Hood",
    "name_es": "Capucha gastada forjada con runas",
    "name_pt": "Capuz Surrado Runiforjado",
@@ -22317,6 +22597,20 @@
    "name_th": "Runeforged Velvet Cap",
    "name_zh": "符鍛天鵝絨便帽",
    "name_tr": "<if:possessive>{Ründövümlü Kadife Şapkası}<else>{Ründövümlü Kadife Şapka}",
+   "class": "Helmets"
+  },
+  {
+   "name": "Runeforged Covert Hood",
+   "name_es": "Capucha de cobertura forjada con runas",
+   "name_pt": "Capuz da Dissimulação Runiforjado",
+   "name_fr": "Capuche secrète runeforgée",
+   "name_de": "Runengeschmiedete Verdeckende Haube",
+   "name_ru": "Руннокованый капюшон агента",
+   "name_ja": "ルーンフォージの隠密のフード",
+   "name_ko": "룬벼림 은밀한 두건",
+   "name_th": "Runeforged Covert Hood",
+   "name_zh": "符鍛隱蔽兜帽",
+   "name_tr": "<if:possessive>{Ründövümlü Gizli Başlığı}<else>{Ründövümlü Gizli Başlık}",
    "class": "Helmets"
   },
   {
@@ -22460,6 +22754,20 @@
    "class": "Helmets"
   },
   {
+   "name": "Runeforged Twilight Tiara",
+   "name_es": "Tiara crepuscular forjada con runas",
+   "name_pt": "Tiara do Crepúsculo Runiforjada",
+   "name_fr": "Tiare du crépuscule runeforgée",
+   "name_de": "Runengeschmiedete Zwielichttiara",
+   "name_ru": "Руннокованая сумеречная тиара",
+   "name_ja": "ルーンフォージの黄昏のティアラ",
+   "name_ko": "룬벼림 황혼 티아라",
+   "name_th": "Runeforged Twilight Tiara",
+   "name_zh": "符鍛暮光頭冠",
+   "name_tr": "Ründövümlü Alacakaranlık Tacı",
+   "class": "Helmets"
+  },
+  {
    "name": "Runeforged Magus Tiara",
    "name_es": "Tiara de magus forjada con runas",
    "name_pt": "Tiara do Mago Runiforjada",
@@ -22555,6 +22863,20 @@
    "name_th": "Runeforged Closed Helm",
    "name_zh": "符鍛緊閉之盔",
    "name_tr": "<if:possessive>{Ründövümlü Kapalı Miğferi}<else>{Ründövümlü Kapalı Miğfer}",
+   "class": "Helmets"
+  },
+  {
+   "name": "Runeforged Decorated Helm",
+   "name_es": "Yelmo decorado forjado con runas",
+   "name_pt": "Elmo Decorado Runiforjado",
+   "name_fr": "Casque décoré runeforgé",
+   "name_de": "Runengeschmiedeter Dekorierter Helm",
+   "name_ru": "Руннокованый украшенный шлем",
+   "name_ja": "ルーンフォージの装飾兜",
+   "name_ko": "룬벼림 장식된 헬름",
+   "name_th": "Runeforged Decorated Helm",
+   "name_zh": "符鍛裝飾之盔",
+   "name_tr": "<if:possessive>{Ründövümlü İşlemeli Miğferi}<else>{Ründövümlü İşlemeli Miğfer}",
    "class": "Helmets"
   },
   {
@@ -22667,6 +22989,20 @@
    "name_th": "Runeforged Lavish Crown",
    "name_zh": "符鍛奢華之冠",
    "name_tr": "Ründövümlü Görkemli Savaş Tacı",
+   "class": "Helmets"
+  },
+  {
+   "name": "Runeforged Archon Crown",
+   "name_es": "Corona de arconte forjada con runas",
+   "name_pt": "Coroa de Arconte Runiforjada",
+   "name_fr": "Couronne d'archonte runeforgée",
+   "name_de": "Runengeschmiedete Archon-Krone",
+   "name_ru": "Руннокованая корона архонта",
+   "name_ja": "ルーンフォージのアルコンの冠",
+   "name_ko": "룬벼림 집정관 왕관",
+   "name_th": "Runeforged Archon Crown",
+   "name_zh": "符鍛統治者之冠",
+   "name_tr": "Ründövümlü Arkon Savaş Tacı",
    "class": "Helmets"
   },
   {
@@ -23048,6 +23384,20 @@
    "class": "Gloves"
   },
   {
+   "name": "Runeforged Destroyer Mitts",
+   "name_es": "Manoplas de destructor forjadas con runas",
+   "name_pt": "Luvas do Destruidor Runiforjadas",
+   "name_fr": "Paumelles de destructeur runeforgées",
+   "name_de": "Runengeschmiedete Große Stulpenhandschuhe",
+   "name_ru": "Руннокованые рукавицы разрушителя",
+   "name_ja": "ルーンフォージの破壊者のミット",
+   "name_ko": "룬벼림 파괴자 미트",
+   "name_th": "Runeforged Destroyer Mitts",
+   "name_zh": "符鍛殘毀手套",
+   "name_tr": "Ründövümlü Yıkıcı Tekparmak Eldiveni",
+   "class": "Gloves"
+  },
+  {
    "name": "Runeforged Suede Bracers",
    "name_es": "Brazales de gamuza forjados con runas",
    "name_pt": "Braçais de Camurça Runiforjados",
@@ -23426,6 +23776,20 @@
    "class": "Gloves"
   },
   {
+   "name": "Runeforged Signet Cuffs",
+   "name_es": "Brazaletes sellados forjados con runas",
+   "name_pt": "Manilhas de Sinete Runiforjadas",
+   "name_fr": "Manchettes à signet runeforgées",
+   "name_de": "Runengeschmiedete Siegelstulpen",
+   "name_ru": "Руннокованые манжеты с печаткой",
+   "name_ja": "ルーンフォージの印章のカフス",
+   "name_ko": "룬벼림 인장 수갑",
+   "name_th": "Runeforged Signet Cuffs",
+   "name_zh": "符鍛徽印腕帶",
+   "name_tr": "<if:possessive>{Ründövümlü Mühürlü Bilekliği}<else>{Ründövümlü Mühürlü Bileklik}",
+   "class": "Gloves"
+  },
+  {
    "name": "Runeforged Gauze Wraps",
    "name_es": "Vendajes de gasa forjados con runas",
    "name_pt": "Ataduras de Gaze Runiforjadas",
@@ -23493,6 +23857,20 @@
    "name_th": "Runeforged Furtive Wraps",
    "name_zh": "符鍛隱秘裹手",
    "name_tr": "<if:possessive>{Ründövümlü Gizli Sargısı}<else>{Ründövümlü Gizli Sargı}",
+   "class": "Gloves"
+  },
+  {
+   "name": "Runeforged Utility Wraps",
+   "name_es": "Vendajes utilitarios forjados con runas",
+   "name_pt": "Ataduras de Utilidade Runiforjadas",
+   "name_fr": "Mitaines utilitaires runeforgées",
+   "name_de": "Runengeschmiedete Nützliche Wickel",
+   "name_ru": "Руннокованые практичные обмотки",
+   "name_ja": "ルーンフォージの実用的なラップ",
+   "name_ko": "룬벼림 특수 싸개",
+   "name_th": "Runeforged Utility Wraps",
+   "name_zh": "符鍛實用裹手",
+   "name_tr": "<if:possessive>{Ründövümlü Çok Amaçlı Sargısı}<else>{Ründövümlü Çok Amaçlı Sargı}",
    "class": "Gloves"
   },
   {
@@ -24196,6 +24574,20 @@
    "class": "Boots"
   },
   {
+   "name": "Runeforged Bladed Shoes",
+   "name_es": "Zapatos afilados forjados con runas",
+   "name_pt": "Sapatos Laminados Runiforjados",
+   "name_fr": "Chaussures à lames runeforgées",
+   "name_de": "Runengeschmiedete Klingenschuhe",
+   "name_ru": "Руннокованые клинковые ботинки",
+   "name_ja": "ルーンフォージの刃付きシューズ",
+   "name_ko": "룬벼림 톱날 신발",
+   "name_th": "Runeforged Bladed Shoes",
+   "name_zh": "符鍛片狀輕鞋",
+   "name_tr": "<if:possessive>{Ründövümlü Bıçaklı Ayakkabısı}<else>{Ründövümlü Bıçaklı Ayakkabı}",
+   "class": "Boots"
+  },
+  {
    "name": "Runeforged Elegant Greaves",
    "name_es": "Grebas elegantes forjadas con runas",
    "name_pt": "Grevas Elegantes Runiforjadas",
@@ -24462,6 +24854,34 @@
    "class": "Tower Shields"
   },
   {
+   "name": "Runeforged Defiant Tower Shield",
+   "name_es": "Escudo torre desafiante forjado con runas",
+   "name_pt": "Escudo Torreão do Desafiante Runiforjado",
+   "name_fr": "Pavois de défiance runeforgé",
+   "name_de": "Runengeschmiedeter Kühner Turmschild",
+   "name_ru": "Руннокованый непокорный ростовой щит",
+   "name_ja": "ルーンフォージの反抗のタワーシールド",
+   "name_ko": "룬벼림 저항 거대 방패",
+   "name_th": "Runeforged Defiant Tower Shield",
+   "name_zh": "符鍛忤逆塔盾",
+   "name_tr": "Ründövümlü Boyun Eğmez Kule Kalkanı",
+   "class": "Tower Shields"
+  },
+  {
+   "name": "Runeforged Blacksteel Tower Shield",
+   "name_es": "Escudo torre de acero negro forjado con runas",
+   "name_pt": "Escudo Torreão de Aço Negro Runiforjado",
+   "name_fr": "Pavois en acier noir runeforgé",
+   "name_de": "Runengeschmiedeter Schwarzstahl-Turmschild",
+   "name_ru": "Руннокованый ростовой щит из чёрной стали",
+   "name_ja": "ルーンフォージの黒鉄のタワーシールド",
+   "name_ko": "룬벼림 검은강철 거대 방패",
+   "name_th": "Runeforged Blacksteel Tower Shield",
+   "name_zh": "符鍛黑鋼塔盾",
+   "name_tr": "Ründövümlü Karaçelik Kule Kalkanı",
+   "class": "Tower Shields"
+  },
+  {
    "name": "Runeforged Hardwood Targe",
    "name_es": "Targe de madera dura forjado con runas",
    "name_pt": "Tarja de Madeira Nobre Runiforjado",
@@ -24574,6 +24994,20 @@
    "class": "Targes"
   },
   {
+   "name": "Runeforged Mosaic Targe",
+   "name_es": "Targe de mosaico forjado con runas",
+   "name_pt": "Tarja Mosaico Runiforjado",
+   "name_fr": "Targe mosaïque runeforgée",
+   "name_de": "Runengeschmiedete Mosaik-Tartsche",
+   "name_ru": "Руннокованый мозаичный тарджет",
+   "name_ja": "ルーンフォージのモザイクタージ",
+   "name_ko": "룬벼림 모자이크 타지",
+   "name_th": "Runeforged Mosaic Targe",
+   "name_zh": "符鍛鑲嵌圓盾",
+   "name_tr": "<if:possessive>{Ründövümlü Mozaik Targesi}<else>{Ründövümlü Mozaik Targe}",
+   "class": "Targes"
+  },
+  {
    "name": "Runeforged Blazon Crest Shield",
    "name_es": "Escudo heráldico con blasón forjado con runas",
    "name_pt": "Escudo-brasão Heráldico Runiforjado",
@@ -24683,6 +25117,48 @@
    "name_th": "Runeforged Seer Crest Shield",
    "name_zh": "符鍛先知紋章盾",
    "name_tr": "Ründövümlü Kâhin Armalı Kalkanı",
+   "class": "Crest Shields"
+  },
+  {
+   "name": "Runeforged Stoic Crest Shield",
+   "name_es": "Escudo heráldico estoico forjado con runas",
+   "name_pt": "Escudo-brasão Estoico Runiforjado",
+   "name_fr": "Écu stoïque runeforgé",
+   "name_de": "Runengeschmiedeter Stoiker-Wappenschild",
+   "name_ru": "Руннокованый гербовый щит стоика",
+   "name_ja": "ルーンフォージの不動のクレストシールド",
+   "name_ko": "룬벼림 엄숙한 문양 방패",
+   "name_th": "Runeforged Stoic Crest Shield",
+   "name_zh": "符鍛堅忍紋章盾",
+   "name_tr": "Ründövümlü Metin Armalı Kalkanı",
+   "class": "Crest Shields"
+  },
+  {
+   "name": "Runeforged Empyreal Crest Shield",
+   "name_es": "Escudo heráldico empíreo forjado con runas",
+   "name_pt": "Escudo-brasão Empíreo Runiforjado",
+   "name_fr": "Écu empyréen runeforgé",
+   "name_de": "Runengeschmiedeter Himmlischer Wappenschild",
+   "name_ru": "Руннокованый небесный гербовый щит",
+   "name_ja": "ルーンフォージの天上のクレストシールド",
+   "name_ko": "룬벼림 최고천 문양 방패",
+   "name_th": "Runeforged Empyreal Crest Shield",
+   "name_zh": "符鍛蒼天紋章盾",
+   "name_tr": "Ründövümlü Göksel Armalı Kalkanı",
+   "class": "Crest Shields"
+  },
+  {
+   "name": "Runeforged Deified Crest Shield",
+   "name_es": "Escudo heráldico endiosado forjado con runas",
+   "name_pt": "Escudo-brasão Deificado Runiforjado",
+   "name_fr": "Écu déifié runeforgé",
+   "name_de": "Runengeschmiedeter Vergötterter Wappenschild",
+   "name_ru": "Руннокованый гербовый щит божества",
+   "name_ja": "ルーンフォージの神聖なクレストシールド",
+   "name_ko": "룬벼림 신격화된 문양 방패",
+   "name_th": "Runeforged Deified Crest Shield",
+   "name_zh": "符鍛神化紋章盾",
+   "name_tr": "Ründövümlü Tanrılaşmış Armalı Kalkanı",
    "class": "Crest Shields"
   },
   {
@@ -25173,6 +25649,20 @@
    "name_th": "Runeforged Attuned Focus",
    "name_zh": "符鍛調和法器",
    "name_tr": "<if:possessive>{Ründövümlü Uyumlu Odağı}<else>{Ründövümlü Uyumlu Odak}",
+   "class": "Foci"
+  },
+  {
+   "name": "Runeforged Magus Focus",
+   "name_es": "Foco de mago forjado con runas",
+   "name_pt": "Foco do Mago Runiforjado",
+   "name_fr": "Focus de mage runeforgé",
+   "name_de": "Runengeschmiedeter Magierfokus",
+   "name_ru": "Руннокованый фокус волшебника",
+   "name_ja": "ルーンフォージの魔導士のフォーカス",
+   "name_ko": "룬벼림 신관 집중구",
+   "name_th": "Runeforged Magus Focus",
+   "name_zh": "符鍛瑪格思法器",
+   "name_tr": "Ründövümlü Büyücü Odağı",
    "class": "Foci"
   },
   {
@@ -28270,6 +28760,20 @@
    "class": "Crossbows"
   },
   {
+   "name": "Conscripted Instrument",
+   "name_es": "Instrumento conscripto",
+   "name_pt": "Instrumento Compulsório",
+   "name_fr": "Conscripted Instrument",
+   "name_de": "Eingezogenes Instrument",
+   "name_ru": "Conscripted Instrument",
+   "name_ja": "徴用された道具",
+   "name_ko": "징발된 도구",
+   "name_th": "Conscripted Instrument",
+   "name_zh": "徵召樂器",
+   "name_tr": "Conscripted Instrument",
+   "class": "Crossbows"
+  },
+  {
    "name": "Orichalcum Spear",
    "name_es": "Lanza de oricalco",
    "name_pt": "Lança de Oricalco",
@@ -29936,6 +30440,34 @@
    "class": "Support Gems"
   },
   {
+   "name": "Ngamahu's Fire",
+   "name_es": "Fuego de Ngamahu",
+   "name_pt": "Fogo de Ngamahu",
+   "name_fr": "Feu de Ngamahu",
+   "name_de": "Ngamahus Feuer",
+   "name_ru": "Огонь Нгамаху",
+   "name_ja": "ナマフの炎",
+   "name_ko": "나마후의 불",
+   "name_th": "Ngamahu's Fire",
+   "name_zh": "拿瑪乎之火",
+   "name_tr": "Ngamahu'nun Ateşi",
+   "class": "Support Gems"
+  },
+  {
+   "name": "Ancestral Inferno",
+   "name_es": "Infierno ancestral",
+   "name_pt": "Inferno Ancestral",
+   "name_fr": "Brasier ancestral",
+   "name_de": "Ahnenverstärktes Inferno",
+   "name_ru": "Пожарище предков",
+   "name_ja": "先祖の業火",
+   "name_ko": "선대의 지옥불",
+   "name_th": "Ancestral Inferno",
+   "name_zh": "先祖煉獄",
+   "name_tr": "Atasal Cehennem",
+   "class": "Support Gems"
+  },
+  {
    "name": "Devastate",
    "name_es": "Devastar",
    "name_pt": "Devastação",
@@ -30567,14 +31099,14 @@
   },
   {
    "name": "Elemental Confluence",
-   "name_es": "Confluencia elemental",
+   "name_es": "Confluencia elemental ",
    "name_pt": "Confluência Elemental",
-   "name_fr": "Confluence élémentaire",
+   "name_fr": "Confluence élémentaire ",
    "name_de": "Zusammenfluss der Elemente",
    "name_ru": "Слияние стихий",
-   "name_ja": "元素コンフラックス",
+   "name_ja": "元素コンフルエンス",
    "name_ko": "원소 융합",
-   "name_th": "Elemental Conflux",
+   "name_th": "Elemental Confluence",
    "name_zh": "元素匯流",
    "name_tr": "Elemental Kavuşum",
    "class": "Support Gems"
@@ -32355,6 +32887,20 @@
    "name_th": "Mana Flare",
    "name_zh": "魔力閃焰",
    "name_tr": "Mana Parlaması",
+   "class": "Support Gems"
+  },
+  {
+   "name": "Sevira's Devotion",
+   "name_es": "Devoción de Sevira",
+   "name_pt": "Devoção de Sevira",
+   "name_fr": "Dévotion de Sévira",
+   "name_de": "Seviras Hingabe",
+   "name_ru": "Преданность Севиры",
+   "name_ja": "セヴィラの献身",
+   "name_ko": "세비라의 헌신",
+   "name_th": "Sevira's Devotion",
+   "name_zh": "瑟薇拉的虔誠",
+   "name_tr": "Kan Novası",
    "class": "Support Gems"
   },
   {
@@ -36446,6 +36992,20 @@
    "class": "Support Gems"
   },
   {
+   "name": "From the Icy Brink",
+   "name_es": "Desde el umbral helado",
+   "name_pt": "Do Limiar Gélido",
+   "name_fr": "Depuis les confins glacés",
+   "name_de": "Vom eisigen Abgrund",
+   "name_ru": "Край вечного хлада",
+   "name_ja": "氷の淵より",
+   "name_ko": "얼음의 끝에서",
+   "name_th": "From the Icy Brink",
+   "name_zh": "死凍邊緣",
+   "name_tr": "Buzul Eşiğinden",
+   "class": "Support Gems"
+  },
+  {
    "name": "Spectral Volley",
    "name_es": "Salva espectral",
    "name_pt": "Saraivada Espectral",
@@ -38067,6 +38627,20 @@
    "name_th": "Infusion Inhibitor",
    "name_zh": "灌注抑制",
    "name_tr": "Aşılama Engelleyici",
+   "class": "Support Gems"
+  },
+  {
+   "name": "Cold Inhibitor",
+   "name_es": "Inhibidor de hielo",
+   "name_pt": "Inibidora de Frio",
+   "name_fr": "Inhibiteur de froid",
+   "name_de": "Kälteinhibitor",
+   "name_ru": "Ингибитор холода",
+   "name_ja": "コールド消費抑制",
+   "name_ko": "냉기 억제자",
+   "name_th": "Cold Inhibitor",
+   "name_zh": "冰冷抑制",
+   "name_tr": "Soğuk Engelleyici",
    "class": "Support Gems"
   },
   {
@@ -43404,6 +43978,20 @@
    "class": "Augment"
   },
   {
+   "name": "Legacy of Winter's Bite",
+   "name_es": "Legado de Filo del invierno",
+   "name_pt": "Legado de Mordida do Inverno",
+   "name_fr": "Legacy of Winter's Bite",
+   "name_de": "Vermächtnis: Winterbiss",
+   "name_ru": "Наследие Укуса зимы",
+   "name_ja": "冬の牙の遺産",
+   "name_ko": "겨울의 추위의 유산",
+   "name_th": "มรดกแห่ง Winter's Bite",
+   "name_zh": "傳承．寒冬嚙蝕",
+   "name_tr": "Kış Isırığı Mirası",
+   "class": "Augment"
+  },
+  {
    "name": "Legacy of Shiversting",
    "name_es": "Legado de Aguja escalofriante",
    "name_pt": "Legado de Ferroada Arrepiante",
@@ -43415,6 +44003,76 @@
    "name_th": "มรดกแห่ง Shiversting",
    "name_zh": "傳承．寒光劍",
    "name_tr": "Ayazdiş Mirası",
+   "class": "Augment"
+  },
+  {
+   "name": "Legacy of Redbeak",
+   "name_es": "Legado de Pico rojo",
+   "name_pt": "Legado de Ponta Vermelha",
+   "name_fr": "Legacy of Redbeak",
+   "name_de": "Vermächtnis: Rotspitze",
+   "name_ru": "Наследие Красного клюва",
+   "name_ja": "レッドビークの遺産",
+   "name_ko": "붉은 부리의 유산",
+   "name_th": "มรดกแห่ง Redbeak",
+   "name_zh": "傳承．赤紅短刃",
+   "name_tr": "Kızılgaga Mirası",
+   "class": "Augment"
+  },
+  {
+   "name": "Legacy of Aegis Aurora",
+   "name_es": "Legado de Égida de la aurora",
+   "name_pt": "Legado de Égide Aurora",
+   "name_fr": "Legacy of Aegis Aurora",
+   "name_de": "Vermächtnis: Aegis Aurora",
+   "name_ru": "Наследие Эгиды Авроры",
+   "name_ja": "イージス・オーロラの遺産",
+   "name_ko": "비호의 오로라의 유산",
+   "name_th": "มรดกแห่ง Aegis Aurora",
+   "name_zh": "傳承．幻芒聖盾",
+   "name_tr": "Kuzey Işıkları Mirası",
+   "class": "Augment"
+  },
+  {
+   "name": "Legacy of The Fallen Formation",
+   "name_es": "Legado de La formación caída",
+   "name_pt": "Legado de A Formação Caída",
+   "name_fr": "Legacy of The Fallen Formation",
+   "name_de": "Vermächtnis: Die gefallene Formation",
+   "name_ru": "Наследие Разбитого построения",
+   "name_ja": "堕ちたる陣形の遺産",
+   "name_ko": "몰락자 진형의 유산",
+   "name_th": "มรดกแห่ง The Fallen Formation",
+   "name_zh": "傳承．殞落之形",
+   "name_tr": "Düşen Saflar Mirası",
+   "class": "Augment"
+  },
+  {
+   "name": "Legacy of Seske's Spoon",
+   "name_es": "Legado de Cuchara de Seske",
+   "name_pt": "Legado de Colher de Seske",
+   "name_fr": "Legacy of Seske's Spoon",
+   "name_de": "Vermächtnis: Seskes Löffel",
+   "name_ru": "Наследие Ложки Сеске",
+   "name_ja": "セスケのスプーンの遺産",
+   "name_ko": "세스케의 숟가락의 유산",
+   "name_th": "มรดกแห่ง Seske's Spoon",
+   "name_zh": "傳承．瑟絲可的湯匙",
+   "name_tr": "Legacy of Seske's Spoon",
+   "class": "Augment"
+  },
+  {
+   "name": "Legacy of Ervig's Cane",
+   "name_es": "Legado de Vara de Ervig",
+   "name_pt": "Legado de Cajado de Ervig",
+   "name_fr": "Legacy of Ervig's Cane",
+   "name_de": "Vermächtnis: Ervigs Stock",
+   "name_ru": "Наследие Трости Эрвига",
+   "name_ja": "エルヴィグの杖の遺産",
+   "name_ko": "에르빅의 지팡이의 유산",
+   "name_th": "มรดกแห่ง Ervig's Cane",
+   "name_zh": "傳承．厄維格之杖",
+   "name_tr": "Legacy of Ervig's Cane",
    "class": "Augment"
   },
   {
@@ -46932,6 +47590,20 @@
    "class": "Support Gems"
   },
   {
+   "name": "Blood Reave",
+   "name_es": "Saqueo sangriento",
+   "name_pt": "Devastação de Sangue",
+   "name_fr": "Ravage sanglant",
+   "name_de": "Bluträuber",
+   "name_ru": "Кровавое опустошение",
+   "name_ja": "血の略奪",
+   "name_ko": "피 약탈",
+   "name_th": "Blood Reave",
+   "name_zh": "鮮血掠奪",
+   "name_tr": "Kan Biçme",
+   "class": "Support Gems"
+  },
+  {
    "name": "Shattering Parry",
    "name_es": "Parada fragmentadora",
    "name_pt": "Aparo Estilhaçante",
@@ -46957,6 +47629,20 @@
    "name_th": "Open Wound",
    "name_zh": "開放性傷口",
    "name_tr": "Açık Yara",
+   "class": "Support Gems"
+  },
+  {
+   "name": "Open Wound II",
+   "name_es": "Herida abierta II",
+   "name_pt": "Ferida Aberta II",
+   "name_fr": "Plaie béante II",
+   "name_de": "Wunde aufreißen II",
+   "name_ru": "Открытая рана II",
+   "name_ja": "生傷 I",
+   "name_ko": "상처 벌리기 II",
+   "name_th": "Open Wound II",
+   "name_zh": "開放性傷口 II",
+   "name_tr": "Açık Yara II",
    "class": "Support Gems"
   },
   {
@@ -46999,6 +47685,20 @@
    "name_th": "Sandstorm",
    "name_zh": "沙塵暴",
    "name_tr": "Kum Fırtınası",
+   "class": "Support Gems"
+  },
+  {
+   "name": "Wind Blades",
+   "name_es": "Filos de viento",
+   "name_pt": "Lâminas de Vento",
+   "name_fr": "Lames de vent",
+   "name_de": "Windklingen",
+   "name_ru": "Клинки ветра",
+   "name_ja": "ウィンドブレード",
+   "name_ko": "바람 칼날",
+   "name_th": "Wind Blades",
+   "name_zh": "疾風刀刃",
+   "name_tr": "Rüzgâr Kılıçları",
    "class": "Support Gems"
   },
   {
@@ -47086,6 +47786,20 @@
    "class": "Support Gems"
   },
   {
+   "name": "Imminent Doom",
+   "name_es": "Perdición inminente",
+   "name_pt": "Destruição Iminente",
+   "name_fr": "Fatalité inexorable",
+   "name_de": "Nahendes Unheil",
+   "name_ru": "Надвигающийся рок",
+   "name_ja": "イミネントドゥーム",
+   "name_ko": "닥쳐오는 멸망",
+   "name_th": "Imminent Doom",
+   "name_zh": "緊迫厄運",
+   "name_tr": "Yakın Ölüm",
+   "class": "Support Gems"
+  },
+  {
    "name": "Impaling Blade I",
    "name_es": "Filo empalador I",
    "name_pt": "Lâmina Empaladora I",
@@ -47097,6 +47811,48 @@
    "name_th": "Impaling Blade I",
    "name_zh": "穿刺利刃 I",
    "name_tr": "Saplayan Kılıç I",
+   "class": "Support Gems"
+  },
+  {
+   "name": "Atmospheric Mana",
+   "name_es": "Maná atmosférico",
+   "name_pt": "Mana Atmosférico",
+   "name_fr": "Mana atmosphérique",
+   "name_de": "Atmosphärisches Mana",
+   "name_ru": "Воздушная мана",
+   "name_ja": "大気のマナ",
+   "name_ko": "대기의 마나",
+   "name_th": "Atmospheric Mana",
+   "name_zh": "魔能氣場",
+   "name_tr": "Atmosferik Mana",
+   "class": "Support Gems"
+  },
+  {
+   "name": "Spectral Twinshot",
+   "name_es": "Disparo gemelo espectral",
+   "name_pt": "Disparo Gêmeo Espectral",
+   "name_fr": "Tir spectral jumelé",
+   "name_de": "Spektraler Doppelschuss",
+   "name_ru": "Призрачный обстрел",
+   "name_ja": "スペクトラルツインショット",
+   "name_ko": "영체 쌍사격",
+   "name_th": "Spectral Twinshot",
+   "name_zh": "靈體雙射",
+   "name_tr": "Spektral Çifte Atış",
+   "class": "Support Gems"
+  },
+  {
+   "name": "Spectral Staggershot",
+   "name_es": "Disparo desestabilizador espectral",
+   "name_pt": "Disparo Vertiginoso Espectral",
+   "name_fr": "Tir spectral cadencé",
+   "name_de": "Spektraler Verzugsschuss",
+   "name_ru": "Призрачная пальба",
+   "name_ja": "スペクトラルスタッガーショット",
+   "name_ko": "영체 순차사격",
+   "name_th": "Spectral Staggershot",
+   "name_zh": "靈體錯射",
+   "name_tr": "Spektral Sarsıcı Atış",
    "class": "Support Gems"
   },
   {
@@ -47115,15 +47871,15 @@
   },
   {
    "name": "Decay",
-   "name_es": "Asistencia de decaimiento",
-   "name_pt": "Podridão (Reforço)",
-   "name_fr": "Décomposition",
-   "name_de": "Unterstützung: Verfall",
+   "name_es": "Decaimiento",
+   "name_pt": "Podridão",
+   "name_fr": "Décomposition ",
+   "name_de": "Verfall",
    "name_ru": "Тлен",
-   "name_ja": "腐敗サポート",
+   "name_ja": "腐敗",
    "name_ko": "부패",
-   "name_th": "Decay Support",
-   "name_zh": "腐化輔助",
+   "name_th": "Decay",
+   "name_zh": "衰敗",
    "name_tr": "Çürüme Desteği",
    "class": "Support Gems"
   },
@@ -47226,6 +47982,34 @@
    "class": "Support Gems"
   },
   {
+   "name": "Dismember II",
+   "name_es": "Desmembrar II",
+   "name_pt": "Desmembrar II",
+   "name_fr": "Démembrement II",
+   "name_de": "Zerstückeln II",
+   "name_ru": "Расчленение II",
+   "name_ja": "死体切断 II",
+   "name_ko": "해체 II",
+   "name_th": "Dismember II",
+   "name_zh": "肢解 II",
+   "name_tr": "Parçalara Ayırma II",
+   "class": "Support Gems"
+  },
+  {
+   "name": "Growing Storm",
+   "name_es": "Tormenta expansiva",
+   "name_pt": "Tempestade Crescente",
+   "name_fr": "Tempête grandissante",
+   "name_de": "Aufziehender Sturm",
+   "name_ru": "Растущая буря",
+   "name_ja": "成長する嵐",
+   "name_ko": "커지는 폭풍",
+   "name_th": "Growing Storm",
+   "name_zh": "成長風暴",
+   "name_tr": "Büyüyen Fırtına",
+   "class": "Support Gems"
+  },
+  {
    "name": "Puppet Master I",
    "name_es": "Titiritero I",
    "name_pt": "Mestre das Marionetes I",
@@ -47251,6 +48035,34 @@
    "name_th": "Puppet Master II",
    "name_zh": "魁儡大師 II",
    "name_tr": "Kukla Ustası II",
+   "class": "Support Gems"
+  },
+  {
+   "name": "Unstable Ground",
+   "name_es": "Suelo inestable",
+   "name_pt": "Chão Instável",
+   "name_fr": "Sol instable",
+   "name_de": "Instabiler Boden",
+   "name_ru": "Неустойчивая земля",
+   "name_ja": "不安定な領域",
+   "name_ko": "불안정한 지대",
+   "name_th": "Unstable Ground",
+   "name_zh": "不穩定地面",
+   "name_tr": "Dengesiz Zemin",
+   "class": "Support Gems"
+  },
+  {
+   "name": "Escalating Totems",
+   "name_es": "Tótems intensificadores",
+   "name_pt": "Totens Ascendentes",
+   "name_fr": "Intensification totémique",
+   "name_de": "Eskalierende Totems",
+   "name_ru": "Растущие тотемы",
+   "name_ja": "増幅するトーテム",
+   "name_ko": "격화되는 토템",
+   "name_th": "Escalating Totems",
+   "name_zh": "劇化圖騰",
+   "name_tr": "Güçlenen Totemler",
    "class": "Support Gems"
   },
   {
@@ -47293,6 +48105,20 @@
    "name_th": "Font of Anger",
    "name_zh": "憤怒之泉",
    "name_tr": "Asabiyet Pınarı",
+   "class": "Support Gems"
+  },
+  {
+   "name": "Viridi's Lead",
+   "name_es": "Guía de Viridi",
+   "name_pt": "Liderança de Viridi",
+   "name_fr": "Gouverne de Viridi",
+   "name_de": "Viridis Führung",
+   "name_ru": "Лидерство Вириди",
+   "name_ja": "ヴィリディの導き",
+   "name_ko": "비리디의 솔선",
+   "name_th": "Viridi's Lead",
+   "name_zh": "維里迪的指引",
+   "name_tr": "Viridi'nin Öncülüğü",
    "class": "Support Gems"
   },
   {
@@ -47492,6 +48318,20 @@
    "class": "Support Gems"
   },
   {
+   "name": "Impaling Blade III",
+   "name_es": "Filo empalador III",
+   "name_pt": "Lâmina Empaladora III",
+   "name_fr": "Lame empalante III",
+   "name_de": "Aufspießende Klinge III",
+   "name_ru": "Прокалывающий клинок III",
+   "name_ja": "串刺しの刃 III",
+   "name_ko": "꿰뚫는 칼날 III",
+   "name_th": "Impaling Blade III",
+   "name_zh": "穿刺利刃 III",
+   "name_tr": "Saplayan Kılıç III",
+   "class": "Support Gems"
+  },
+  {
    "name": "Splintering Ice",
    "name_es": "Hielo quebradizo",
    "name_pt": "Gelo Fragmentador",
@@ -47503,6 +48343,20 @@
    "name_th": "Splintering Ice",
    "name_zh": "散碎冰晶",
    "name_tr": "Parçalanan Buz",
+   "class": "Support Gems"
+  },
+  {
+   "name": "Prolonged Electrocution",
+   "name_es": "Parálisis prolongada",
+   "name_pt": "Eletrocussão Prolongada",
+   "name_fr": "Foudroiement prolongé",
+   "name_de": "Verlängerte Elektrisierung",
+   "name_ru": "Длительная электризация",
+   "name_ja": "麻痺延長",
+   "name_ko": "지속되는 전기 처형",
+   "name_th": "Prolonged Electrocution",
+   "name_zh": "觸電延長",
+   "name_tr": "Uzatılmış Çarpılma",
    "class": "Support Gems"
   },
   {
@@ -47730,6 +48584,20 @@
    "class": "Skill Gems"
   },
   {
+   "name": "Cloak of Darkness",
+   "name_es": "Manto de oscuridad",
+   "name_pt": "Manto de Trevas",
+   "name_fr": "Cloak of Darkness",
+   "name_de": "Mantel der Dunkelheit",
+   "name_ru": "Вуаль тьмы",
+   "name_ja": "クロークオブダークネス",
+   "name_ko": "어둠의 망토",
+   "name_th": "<size:37>{ม่านความมืด}",
+   "name_zh": "Cloak of Darkness",
+   "name_tr": "Karanlık Pelerini",
+   "class": "Skill Gems"
+  },
+  {
    "name": "Eclipse",
    "name_es": "Eclipse",
    "name_pt": "Eclipse",
@@ -47797,6 +48665,20 @@
    "name_th": "Resilient Shades I",
    "name_zh": "頑強幽影 I",
    "name_tr": "Dayanıklı Karaltılar I",
+   "class": "Support Gems"
+  },
+  {
+   "name": "Resilient Shades II",
+   "name_es": "Sombras resilientes II",
+   "name_pt": "Penumbras Resilientes II",
+   "name_fr": "Ombres résistantes II",
+   "name_de": "Widerstandsfähige Schatten II",
+   "name_ru": "Стойкие тени II",
+   "name_ja": "強靭なシェード II",
+   "name_ko": "내성 있는 음영 II",
+   "name_th": "Resilient Shades II",
+   "name_zh": "頑強幽影 II",
+   "name_tr": "Dayanıklı Karaltılar II",
    "class": "Support Gems"
   },
   {
@@ -47898,6 +48780,20 @@
    "class": "Stackable Currency"
   },
   {
+   "name": "Undying Hide",
+   "name_es": "Piel imperecedera",
+   "name_pt": "Couro Eterno",
+   "name_fr": "Peau immortelle",
+   "name_de": "Unverwüstliches Leder",
+   "name_ru": "Бессмертная шкура",
+   "name_ja": "不死の皮",
+   "name_ko": "죽지 않는 가죽",
+   "name_th": "หนังไร้มรณา",
+   "name_zh": "不死皮革",
+   "name_tr": "Çürümez Post",
+   "class": "Stackable Currency"
+  },
+  {
    "name": "Crimson Leather",
    "name_es": "Cuero carmesí",
    "name_pt": "Couro Carmesim",
@@ -47937,6 +48833,20 @@
    "name_th": "ทองออริค",
    "name_zh": "燦燿金錠",
    "name_tr": "Som Altın",
+   "class": "Stackable Currency"
+  },
+  {
+   "name": "Eternal Gold",
+   "name_es": "Oro eterno",
+   "name_pt": "Ouro Eterno",
+   "name_fr": "Or éternel",
+   "name_de": "Ewiges Gold",
+   "name_ru": "Вечное золото",
+   "name_ja": "永遠の金",
+   "name_ko": "영원의 골드",
+   "name_th": "ทองนิรันดร์",
+   "name_zh": "永恆金錠",
+   "name_tr": "Ebedî Altın",
    "class": "Stackable Currency"
   },
   {
@@ -48010,6 +48920,48 @@
    "class": "Stackable Currency"
   },
   {
+   "name": "Bloodvial of Sevira",
+   "name_es": "Vial de sangre de Sevira",
+   "name_pt": "Frasco de Sangue de Sevira",
+   "name_fr": "Fiole de sang de Sévira",
+   "name_de": "Blutviole von Sevira",
+   "name_ru": "Сосуд крови Севиры",
+   "name_ja": "セヴィラの血の小瓶",
+   "name_ko": "세비라의 피 약병",
+   "name_th": "ขวดเลือดเซวิร่า",
+   "name_zh": "瑟薇拉的血瓶",
+   "name_tr": "Sevira'nın Kan Özütü",
+   "class": "Stackable Currency"
+  },
+  {
+   "name": "Sevira's Third Signet",
+   "name_es": "Tercer sello de Sevira",
+   "name_pt": "Terceiro Sinete de Sevira",
+   "name_fr": "Troisième chevalière de Sévira",
+   "name_de": "Seviras drittes Siegel",
+   "name_ru": "Третья печатка Севиры",
+   "name_ja": "セヴィラの第三の印章",
+   "name_ko": "세비라의 세 번째 인장",
+   "name_th": "แหวนตราเซวิร่าวงที่สาม",
+   "name_zh": "瑟薇拉的第三圖印",
+   "name_tr": "Sevira'nın Üçüncü Mührü",
+   "class": "Quest Items"
+  },
+  {
+   "name": "Sevira's Third Signet",
+   "name_es": "Tercer sello de Sevira",
+   "name_pt": "Terceiro Sinete de Sevira",
+   "name_fr": "Troisième chevalière de Sévira",
+   "name_de": "Seviras drittes Siegel",
+   "name_ru": "Третья печатка Севиры",
+   "name_ja": "セヴィラの第三の印章",
+   "name_ko": "세비라의 세 번째 인장",
+   "name_th": "แหวนตราเซวิร่าวงที่สาม",
+   "name_zh": "瑟薇拉的第三圖印",
+   "name_tr": "Sevira'nın Üçüncü Mührü",
+   "class": "Pinnacle Keys"
+  },
+  {
    "name": "Crimson Copper",
    "name_es": "Cobre carmesí",
    "name_pt": "Cobre Carmesim",
@@ -48066,6 +49018,20 @@
    "class": "Skill Gems"
   },
   {
+   "name": "Darktongue's Reproach",
+   "name_es": "Reproche de la Lengua negra",
+   "name_pt": "Reprovação da Língua-negra",
+   "name_fr": "Reproche de Sombrelangue",
+   "name_de": "Düsterzunges Schande",
+   "name_ru": "Упрёк Темноустов",
+   "name_ja": "ダークタングの叱責",
+   "name_ko": "검은혀의 책망",
+   "name_th": "Darktongue's Reproach",
+   "name_zh": "禁忌祭者的再現",
+   "name_tr": "Karadil'in Sitemi",
+   "class": "Support Gems"
+  },
+  {
    "name": "Explosive Retreat",
    "name_es": "Retirada explosiva",
    "name_pt": "Recuo Explosivo",
@@ -48077,6 +49043,20 @@
    "name_th": "Explosive Retreat",
    "name_zh": "炸裂撤離",
    "name_tr": "Patlayıcı Geri Çekilme",
+   "class": "Support Gems"
+  },
+  {
+   "name": "Solerai's Spite",
+   "name_es": "Rencor de Soleral",
+   "name_pt": "Rancor de Solerai",
+   "name_fr": "Malveillance de Soléraï",
+   "name_de": "Solerais Rache",
+   "name_ru": "Гневность Солераи",
+   "name_ja": "ソレライの怨み",
+   "name_ko": "솔레라이의 앙심",
+   "name_th": "Solerai's Spite",
+   "name_zh": "索拉萊的憎恨",
+   "name_tr": "Solerai'ın Hıncı",
    "class": "Support Gems"
   },
   {
@@ -48206,6 +49186,20 @@
    "class": "Support Gems"
   },
   {
+   "name": "Dark Torture",
+   "name_es": "Tortura oscura",
+   "name_pt": "Tortura Sombria",
+   "name_fr": "Dark Torture",
+   "name_de": "Dunkle Folter",
+   "name_ru": "Тёмная пытка",
+   "name_ja": "闇の責め苦",
+   "name_ko": "어두운 고문",
+   "name_th": "Dark Torture",
+   "name_zh": "咒言",
+   "name_tr": "Dark Torture",
+   "class": "Support Gems"
+  },
+  {
    "name": "Chain Reaction",
    "name_es": "Reacción en cadena",
    "name_pt": "Reação em Cadeia",
@@ -48235,29 +49229,29 @@
   },
   {
    "name": "Elemental Discharge",
-   "name_es": "Elemental Discharge",
-   "name_pt": "Elemental Discharge",
+   "name_es": "Descarga elemental",
+   "name_pt": "Descarga Elemental",
    "name_fr": "Elemental Discharge",
-   "name_de": "Elemental Discharge",
+   "name_de": "Elementarentladung",
    "name_ru": "Elemental Discharge",
-   "name_ja": "Elemental Discharge",
+   "name_ja": "エレメンタルディスチャージ",
    "name_ko": "Elemental Discharge",
-   "name_th": "Elemental Discharge",
-   "name_zh": "Elemental Discharge",
+   "name_th": "<size:37>{ระเบิดพลังธาตุ}",
+   "name_zh": "元素解放",
    "name_tr": "Elemental Discharge",
    "class": "Skill Gems"
   },
   {
    "name": "Bone Shrapnel",
-   "name_es": "Bone Shrapnel",
-   "name_pt": "Bone Shrapnel",
+   "name_es": "Metralla de hueso",
+   "name_pt": "Estilhaços Ósseos",
    "name_fr": "Bone Shrapnel",
-   "name_de": "Bone Shrapnel",
+   "name_de": "Knochensplitter",
    "name_ru": "Bone Shrapnel",
-   "name_ja": "Bone Shrapnel",
+   "name_ja": "ボーンシュラプネル",
    "name_ko": "Bone Shrapnel",
-   "name_th": "Bone Shrapnel",
-   "name_zh": "Bone Shrapnel",
+   "name_th": "<size:37>{ระเบิดสะเก็ดกระดูก}",
+   "name_zh": "骨片爆炸",
    "name_tr": "Bone Shrapnel",
    "class": "Skill Gems"
   },
@@ -48277,15 +49271,15 @@
   },
   {
    "name": "Crater",
-   "name_es": "Crater",
-   "name_pt": "Crater",
+   "name_es": "Cráter",
+   "name_pt": "Cratera",
    "name_fr": "Crater",
-   "name_de": "Crater",
+   "name_de": "Krater",
    "name_ru": "Crater",
-   "name_ja": "Crater",
+   "name_ja": "クレーター",
    "name_ko": "Crater",
-   "name_th": "Crater",
-   "name_zh": "Crater",
+   "name_th": "<size:37>{หลุมอุกกาบาต}",
+   "name_zh": "隕坑衝擊",
    "name_tr": "Crater",
    "class": "Skill Gems"
   },
@@ -48316,6 +49310,34 @@
    "name_zh": "索拉萊之魂",
    "name_tr": "Solerai'ın Ruhları",
    "class": "Skill Gems"
+  },
+  {
+   "name": "Sand and Death",
+   "name_es": "Arena y muerte",
+   "name_pt": "Areia e Morte",
+   "name_fr": "Sand and Death",
+   "name_de": "Sand und Tod",
+   "name_ru": "Песок и смерть",
+   "name_ja": "砂と死",
+   "name_ko": "모래와 죽음",
+   "name_th": "Sand and Death",
+   "name_zh": "沙與死",
+   "name_tr": "Sand and Death",
+   "class": "Support Gems"
+  },
+  {
+   "name": "Deatheater",
+   "name_es": "Necrofagia",
+   "name_pt": "Comensal da Morte",
+   "name_fr": "Deatheater",
+   "name_de": "Todesesser",
+   "name_ru": "Поедатель смерти",
+   "name_ja": "デスイーター",
+   "name_ko": "죽음포식자",
+   "name_th": "Deatheater",
+   "name_zh": "噬亡者",
+   "name_tr": "Deatheater",
+   "class": "Support Gems"
   }
  ]
 }

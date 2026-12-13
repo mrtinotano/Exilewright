@@ -1449,6 +1449,33 @@
  },
  {
   "stats": [
+   "vicious_hex_explosion_delay_ms_maximum"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1000"
+    ],
+    "t": "การทริกเกอร์ระเบิดหายนะ (Doom Blast) มีระยะเวลารอ สูงสุด 1 วินาที",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "การทริกเกอร์ระเบิดหายนะ (Doom Blast) มีระยะเวลารอ สูงสุด {0} วินาที",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   }
+  ]
+ },
+ {
+  "stats": [
    "cast_on_damage_taken_%",
    "virtual_cast_when_damage_taken_threshold",
    "cast_on_damage_taken_threshold"
@@ -2076,6 +2103,50 @@
  },
  {
   "stats": [
+   "spells_consume_x_endurance_charges_to_become_ancestrally_boosted"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#|1"
+    ],
+    "t": "[Spell|เวท][Fire|ไฟ]ที่เสริม กลืนกิน [Charges|Endurance Charge] 1 ลูก เพื่อได้[AncestralBoost|รับพลังจากบรรพชน]",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "[Spell|เวท][Fire|ไฟ]ที่เสริม กลืนกิน [Charges|Endurance Charge] {0} ลูก เพื่อได้[AncestralBoost|รับพลังจากบรรพชน]",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   }
+  ]
+ },
+ {
+  "stats": [
+   "support_infernal_ancestors_spells_have_ancestral_boost_when_cast_interval_ms"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "[Spell|เวท][Fire|ไฟ]ที่เสริม จะได้[AncestralBoost|รับพลังจากบรรพชน] แต่ไม่เกิน 1 ครั้งทุก {0} วินาที",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   }
+  ]
+ },
+ {
+  "stats": [
    "support_vampiric_strikes_empower_after_x_ms"
   ],
   "rows": [
@@ -2604,6 +2675,30 @@
     ],
     "t": "นำความเสียหาย [Physical|กายภาพ] {0}% ไป[Gain|เสริม]เป็น [Fire|ไฟ]",
     "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
+   "active_skill_electrocute_duration_+%_final"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "สกิลที่เสริม มีระยะเวลาของสถานะ [Electrocute|ช็อตประสาท] เพิ่มขึ้น อีก {0}%",
+    "h": []
+   },
+   {
+    "c": [
+     "#|-1"
+    ],
+    "t": "สกิลที่เสริม มีระยะเวลาของสถานะ [Electrocute|ช็อตประสาท] ลดลง อีก {0}%",
+    "h": [
+     "negate",
+     "1"
+    ]
    }
   ]
  },
@@ -3515,7 +3610,7 @@
     "c": [
      "1|#"
     ],
-    "t": "{0:+d}% [Surpassing] chance to [Pierce|Pierce] a target",
+    "t": "มีโอกาส [Pierce|เจาะทะลุ] เป้าหมาย {0:+d}% โดย[Surpassing|ไม่จำกัดโอกาสสูงสุด]",
     "h": []
    }
   ]
@@ -7876,6 +7971,60 @@
  },
  {
   "stats": [
+   "minion_critical_strike_chance_+%_per_recent_attack_crit_up_to_cap",
+   "minion_critical_strike_chance_+%_per_recent_attack_crit_cap"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#",
+     "1|#"
+    ],
+    "t": "สหายจากสกิลที่เสริม มีโอกาส[Critical|ปะทะคริติคอล] เพิ่มขึ้น {0}%\\nต่อจำนวนครั้งที่คุณคริติคอลด้วยการโจมตีมา[Recently|เร็วๆ นี้] สูงสุด {1}%",
+    "h": []
+   },
+   {
+    "c": [
+     "#|-1",
+     "#|-1"
+    ],
+    "t": "สหายจากสกิลที่เสริม มีโอกาส[Critical|ปะทะคริติคอล] ลดลง {0}%\\nต่อจำนวนครั้งที่คุณคริติคอลด้วยการโจมตีมา[Recently|เร็วๆ นี้] สูงสุด {1}%",
+    "h": [
+     "negate",
+     "1"
+    ]
+   }
+  ]
+ },
+ {
+  "stats": [
+   "minion_critical_strike_multiplier_+_per_recent_attack_crit_up_to_cap",
+   "minion_critical_strike_multiplier_+_per_recent_attack_crit_cap"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#",
+     "1|#"
+    ],
+    "t": "สหายจากสกิลที่เสริม มี[CriticalDamageBonus|โบนัสความเสียหายคริติคอล] เพิ่มขึ้น {0}%\\nต่อจำนวนครั้งที่คุณคริติคอลด้วยการโจมตีมา[Recently|เร็วๆ นี้] สูงสุด {1}%",
+    "h": []
+   },
+   {
+    "c": [
+     "#|-1",
+     "#|-1"
+    ],
+    "t": "สหายจากสกิลที่เสริม มี[CriticalDamageBonus|โบนัสความเสียหายคริติคอล] ลดลง {0}%\\nต่อจำนวนครั้งที่คุณคริติคอลด้วยการโจมตีมา[Recently|เร็วๆ นี้] สูงสุด {1}%",
+    "h": [
+     "negate",
+     "1"
+    ]
+   }
+  ]
+ },
+ {
+  "stats": [
    "minion_damage_+%"
   ],
   "rows": [
@@ -9346,6 +9495,22 @@
  },
  {
   "stats": [
+   "skill_area_of_effect_+%_per_second_of_storm_current_lifetime_up_to_cap",
+   "skill_area_of_effect_+%_from_storm_current_lifetime_cap"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#",
+     "#"
+    ],
+    "t": "สกิล[Storm|พายุ]ที่เสริม มีพื้นที่ส่งผล เพิ่มขึ้น {0}% ต่อวินาที สูงสุด {1}%",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
    "skill_cannot_be_used_unless_stationary_for_X_ms"
   ],
   "rows": [
@@ -9442,6 +9607,33 @@
     ],
     "t": "โอกาส[Critical|ปะทะคริติคอล] ที่เพิ่มขึ้น อีก เมื่อกลืนกิน [Charges|Power Charge]@{0}%",
     "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
+   "skill_count_as_consuming_darkness_amount_+%_final"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#|1"
+    ],
+    "t": "สกิลที่เริม มีผลของ[Darkness|ความมืด] ลดลง อีก {0}%",
+    "h": [
+     "negate",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "สกิลที่เริม มีผลของ[Darkness|ความมืด] เพิ่มขึ้น อีก {0}%",
+    "h": [
+     "negate",
+     "1"
+    ]
    }
   ]
  },
@@ -9911,6 +10103,27 @@
  },
  {
   "stats": [
+   "support_%_chance_trigger_flesh_chunks_on_windblade_stack_hit"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|99"
+    ],
+    "t": "สกิลที่เสริม มีโอกาส[Trigger|ทริกเกอร์] ชิ้นเนื้อ (Flesh Chunks) {0}%\\nเมื่อสถานะ [WindBlades|ใบมีดลม] ที่มันสร้าง ออกฤทธิ์",
+    "h": []
+   },
+   {
+    "c": [
+     "100|#"
+    ],
+    "t": "สกิลที่เสริม [Trigger|ทริกเกอร์] ชิ้นเนื้อ (Flesh Chunks)\\nเมื่อสถานะ [WindBlades|ใบมีดลม] ที่มันสร้าง ออกฤทธิ์",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
    "support_ablation_offering_skill_damage_+%_final"
   ],
   "rows": [
@@ -10202,6 +10415,40 @@
     "t": "สกิลที่เสริม มี[Knockback|ระยะทางของการ ผลักออกไป] ลดลง อีก {0}%",
     "h": [
      "negate",
+     "1"
+    ]
+   }
+  ]
+ },
+ {
+  "stats": [
+   "support_atmospheric_mana_spells_usable_without_mana_cost_for_X_ms_on_reaching_low_mana"
+  ],
+  "rows": [
+   {
+    "c": [
+     "4000"
+    ],
+    "t": "ร่ายหรือ[Trigger|ทริกเกอร์][Spell|เวท]ได้แม้มานาไม่เพียงพอ หากคุณ [LowMana|มานาเหลือน้อย] มา[Recently|เร็วๆ นี้] ขณะที่สกิลที่เสริมทำงานอยู่",
+    "h": []
+   },
+   {
+    "c": [
+     "1000"
+    ],
+    "t": "ร่ายหรือ[Trigger|ทริกเกอร์][Spell|เวท]ได้แม้มานาไม่เพียงพอ หากคุณ [LowMana|มานาเหลือน้อย] ใน {0} วินาทีที่ผ่านมา ขณะที่สกิลที่เสริมทำงานอยู่",
+    "h": [
+     "milliseconds_to_seconds",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "ร่ายหรือ[Trigger|ทริกเกอร์][Spell|เวท]ได้แม้มานาไม่เพียงพอ หากคุณ [LowMana|มานาเหลือน้อย] ใน {0} วินาทีที่ผ่านมา ขณะที่สกิลที่เสริมทำงานอยู่",
+    "h": [
+     "milliseconds_to_seconds",
      "1"
     ]
    }
@@ -10580,14 +10827,14 @@
     "c": [
      "1|#"
     ],
-    "t": "Supported Skills deal {0}% more Damage for each previous [Trap] [Trigger|Triggered] when leaving [Stealth]",
+    "t": "สกิลที่เสริม สร้างความเสียหาย เพิ่มขึ้น อีก {0}% ต่อจำนวน[Trap|กับดัก]ที่ถูก[Trigger|ทริกเกอร์]มาก่อนหน้านี้ เมื่อเสียการ[Stealth|พรางตัว]",
     "h": []
    },
    {
     "c": [
      "#|-1"
     ],
-    "t": "Supported Skills deal {0}% less Damage for each previous [Trap] [Trigger|Triggered] when leaving [Stealth]",
+    "t": "สกิลที่เสริม สร้างความเสียหาย ลดลง อีก {0}% ต่อจำนวน[Trap|กับดัก]ที่ถูก[Trigger|ทริกเกอร์]มาก่อนหน้านี้ เมื่อเสียการ[Stealth|พรางตัว]",
     "h": [
      "negate",
      "1"
@@ -10955,6 +11202,30 @@
  },
  {
   "stats": [
+   "support_cold_inhibitor_fire_and_lightning_damage_+%_final_if_you_have_a_cold_infusion"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "สกิลที่เสริม สร้างความเสียหาย [Fire|ไฟ]และ[Lightning|สายฟ้า] เพิ่มขึ้น อีก {0}% หากคุณมี [ElementalInfusion|ชุบพลังน้ำแข็ง]",
+    "h": []
+   },
+   {
+    "c": [
+     "#|-1"
+    ],
+    "t": "สกิลที่เสริม สร้างความเสียหาย [Fire|ไฟ]และ[Lightning|สายฟ้า] ลดลง อีก {0}% หากคุณมี [ElementalInfusion|ชุบพลังน้ำแข็ง]",
+    "h": [
+     "negate",
+     "1"
+    ]
+   }
+  ]
+ },
+ {
+  "stats": [
    "support_combo_finisher_damage_+%_final"
   ],
   "rows": [
@@ -11201,6 +11472,48 @@
  },
  {
   "stats": [
+   "support_crazed_minions_minion_hit_damage_freeze_multiplier_+%_final_if_revived_recently"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "[Minion|มิเนียน]ที่เสริม สะสมค่า[Freeze|แช่แข็ง] เพิ่มขึ้น อีก {0}% หากมัน[Reviving|Reviving]มา[Recently|เร็วๆ นี้]",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
+   "support_crazed_minions_minion_non_skill_base_physical_damage_%_to_convert_to_cold_if_revived_recently"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "[Minion|มิเนียน]ที่เสริม [Conversion|แปลง]ความเสียหาย [Physical|กายภาพ] {0}% เป็น [Cold|น้ำแข็ง] หากมัน[Reviving|Reviving]มา[Recently|เร็วๆ นี้]",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
+   "support_crazed_minions_non_skill_base_all_damage_%_to_gain_as_cold_if_revived_recently"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "[Minion|มิเนียน]ที่เสริม นำความเสียหาย {0}% ไป[Gain|เสริม]เป็น [Cold|น้ำแข็ง] หากมัน[Reviving|Reviving]มา[Recently|เร็วๆ นี้]",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
    "support_create_jagged_ground_if_consumed_endurance_charge",
    "support_jagged_ground_base_duration_ms"
   ],
@@ -11436,6 +11749,20 @@
  },
  {
   "stats": [
+   "support_dark_torture_darkness_cost"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "สกิลที่เสริม จ่าย[Darkness|ความมืด] {0} หากเป็นไปได้\\nเพื่อนับว่า[Attack|โจมตี]ขณะที่[Stealth|พรางตัว]",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
    "support_daze_break_duration_ms"
   ],
   "rows": [
@@ -11515,6 +11842,41 @@
      "negate",
      "1"
     ]
+   }
+  ]
+ },
+ {
+  "stats": [
+   "support_deatheater_consume_up_to_X_corpses_on_entering_stealth",
+   "support_deatheater_corpse_search_radius"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#",
+     "#"
+    ],
+    "t": "สกิลที่เสริม กลืนกิน[Corpse|ศพ] {0} ศพในระยะ {1} เมตร เมื่อ[Stealth|พรางตัว]",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "2"
+    ]
+   }
+  ]
+ },
+ {
+  "stats": [
+   "support_deatheater_recover_%_maximum_life_per_corpse",
+   "support_deatheater_recover_%_maximum_mana_per_corpse"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#",
+     "1|#"
+    ],
+    "t": "สกิลที่เสริม เติมพลังชีวิต {0}% ต่อจำนวน[Corpse|ศพ]ที่กลืนกิน\\nสกิลที่เสริม เติมมานา {1}% ต่อจำนวน[Corpse|ศพ]ที่กลืนกิน",
+    "h": []
    }
   ]
  },
@@ -12904,6 +13266,30 @@
     "t": "สกิลที่เสริม สร้าง [Aftershock|คลื่นสะท้อน] เมื่อมันสร้างสถานะ [HeavyStun|สตันหนัก] ต่อศัตรู ซึ่งจะสร้างความเสียหายต่อศัตรูตัวอื่นในระยะ {0} เมตร\\n[Aftershock|คลื่นสะท้อน] ที่เกิดขึ้นด้วยวิธีนี้ไม่สามารถสร้างสถานะ [Stun|สตัน] ได้",
     "h": [
      "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ]
+ },
+ {
+  "stats": [
+   "support_impending_doom_curse_duration_+%_final"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "สกิลที่เสริม มีระยะเวลาของ[Curse|คำสาป] เพิ่มขึ้น อีก {0}%",
+    "h": []
+   },
+   {
+    "c": [
+     "#|-1"
+    ],
+    "t": "สกิลที่เสริม มีระยะเวลาของ[Curse|คำสาป] ลดลง อีก {0}%",
+    "h": [
+     "negate",
      "1"
     ]
    }
@@ -14623,6 +15009,27 @@
  },
  {
   "stats": [
+   "support_shade_all_elemental_resistance_%"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "[Shade|ร่างแฝง]จากสกิลที่เสริม มี[Resistances|ค่าต้านทาน] ทุกธาตุ +{0}%",
+    "h": []
+   },
+   {
+    "c": [
+     "#|-1"
+    ],
+    "t": "[Shade|ร่างแฝง]จากสกิลที่เสริม มี[Resistances|ค่าต้านทาน] ทุกธาตุ -{0}%",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
    "support_shock_protection_spirit_cost_shock_duration_on_self_+%_final"
   ],
   "rows": [
@@ -15997,6 +16404,22 @@
  },
  {
   "stats": [
+   "targets_electrocuted_by_you_gain_1_jolt_per_second",
+   "jolt_lightning_damage_taken_+%_per_stack"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1",
+     "1|#"
+    ],
+    "t": "เป้าหมายที่ติดสถานะ [Electrocute|ช็อตประสาท] ติดสถานะ [Jolt|ประจุเข้าแทรก] 1 ระดับต่อวินาที สูงสุด 6 ระดับ\\nเมื่อสถานะ [Electrocute|ช็อตประสาท] บนเป้าหมายสิ้นสุดลง สถานะ [Jolt|ประจุเข้าแทรก] จะดำรงอยู่ต่อไปเป็นเวลาเท่ากับระยะเวลาของสถานะ [Electrocute|ช็อตประสาท]",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
    "totem_elemental_resistance_%"
   ],
   "rows": [
@@ -16006,6 +16429,33 @@
     ],
     "t": "[Totem|โทเทม] มี[Resistances|ค่าต้านทาน] ทุกธาตุ {0:+d}%",
     "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
+   "totem_skill_skill_speed_+%_per_second_of_totem_current_lifetime_up_to_cap",
+   "totem_skill_skill_speed_+%_from_totem_current_lifetime_cap"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#",
+     "#"
+    ],
+    "t": "[Totem|โทเทม]ที่สร้างจากสกิลที่เสริม มี[SkillSpeed|ความเร็วในการใช้สกิล] เพิ่มขึ้น {0}% ต่อจำนวนวินาทีที่มันดำรงอยู่ สูงสุด {1}%",
+    "h": []
+   },
+   {
+    "c": [
+     "#|-1",
+     "#"
+    ],
+    "t": "[Totem|โทเทม]ที่สร้างจากสกิลที่เสริม มี[SkillSpeed|ความเร็วในการใช้สกิล] ลดลง {0}% ต่อจำนวนวินาทีที่มันดำรงอยู่ สูงสุด {1}%",
+    "h": [
+     "negate",
+     "1"
+    ]
    }
   ]
  },
@@ -20299,7 +20749,7 @@
     "c": [
      "1|#"
     ],
-    "t": "Conduit can be [Hit] up to {0} times",
+    "t": "สายนำพลัง รับการ[Hit|ปะทะ]ได้สูงสุด {0} ครั้ง",
     "h": []
    }
   ]
@@ -24924,7 +25374,7 @@
     "c": [
      "2|#"
     ],
-    "t": "Tempest can be [Hit] up to {0} times",
+    "t": "พายุ รับการ[Hit|ปะทะ]ได้สูงสุด {0} ครั้ง",
     "h": []
    }
   ]
@@ -24938,7 +25388,7 @@
     "c": [
      "2|#"
     ],
-    "t": "[Slam|Slamming] the Tempest counts as {0} [Hit|Hits]",
+    "t": "การ[Slam|ทุบ]พายุ นับว่าเป็นการ[Hit|ปะทะ] {0} ครั้ง",
     "h": []
    }
   ]
@@ -61704,14 +62154,14 @@
     "c": [
      "1|#"
     ],
-    "t": "[Invoke|Invocated] [Spell|Spells] deal {0}% more Damage",
+    "t": "[Spell|เวท]ที่ถูก[Invoke|เรียกมนต์] สร้างความเสียหาย เพิ่มขึ้น อีก {0}%",
     "h": []
    },
    {
     "c": [
      "#|-1"
     ],
-    "t": "[Invoke|Invocated] [Spell|Spells] deal {0}% less Damage",
+    "t": "[Spell|เวท]ที่ถูก[Invoke|เรียกมนต์] สร้างความเสียหาย ลดลง อีก {0}%",
     "h": [
      "negate",
      "1"
@@ -61728,14 +62178,14 @@
     "c": [
      "1|#"
     ],
-    "t": "{0}% more [Spell] Damage while wielding a [Melee] Weapon",
+    "t": "เพิ่มความเสียหาย [Spell|เวท] อีก {0}% ขณะที่ถืออาวุธ[Melee|ประชิด]",
     "h": []
    },
    {
     "c": [
      "#|-1"
     ],
-    "t": "{0}% less [Spell] Damage while wielding a [Melee] Weapon",
+    "t": "ลดความเสียหาย [Spell|เวท] อีก {0}% ขณะที่ถืออาวุธ[Melee|ประชิด]",
     "h": [
      "negate",
      "1"
@@ -61752,14 +62202,14 @@
     "c": [
      "1|#"
     ],
-    "t": "{0}% more [Spell] Damage with [Spell|Spells] that cost Life",
+    "t": "เพิ่มความเสียหาย [Spell|เวท] ด้วย[Spell|เวท]ที่ใช้งานพลังชีวิต อีก {0}%",
     "h": []
    },
    {
     "c": [
      "#|-1"
     ],
-    "t": "{0}% less [Spell] Damage with [Spell|Spells] that cost Life",
+    "t": "ลดความเสียหาย [Spell|เวท] ด้วย[Spell|เวท]ที่ใช้งานพลังชีวิต อีก {0}%",
     "h": [
      "negate",
      "1"
@@ -63400,7 +63850,7 @@
     "c": [
      "#"
     ],
-    "t": "[Deflect] [Hit|Hits] you take if you haven't [Deflect|Deflected] [Recently]",
+    "t": "[Deflect|ปัดป้อง]การ[Hit|ปะทะ]ที่คุณได้รับ หากคุณไม่ได้[Deflect|ปัดป้อง]มา[Recently|เร็วๆ นี้]",
     "h": []
    }
   ]
@@ -63704,7 +64154,7 @@
     "c": [
      "1000"
     ],
-    "t": "Inflict [Haunted] for {0} second on [Blind|Blinding] an enemy",
+    "t": "สร้างสถานะ [Haunted|หลอกหลอน] {0} วินาที เมื่อสร้างสถานะ [Blind|ตาบอด] ต่อศัตรู",
     "h": [
      "milliseconds_to_seconds_2dp_if_required",
      "1"
@@ -63714,7 +64164,7 @@
     "c": [
      "#"
     ],
-    "t": "Inflict [Haunted] for {0} seconds on [Blind|Blinding] an enemy",
+    "t": "สร้างสถานะ [Haunted|หลอกหลอน] {0} วินาที เมื่อสร้างสถานะ [Blind|ตาบอด] ต่อศัตรู",
     "h": [
      "milliseconds_to_seconds_2dp_if_required",
      "1"
@@ -68244,14 +68694,14 @@
     "c": [
      "1|#"
     ],
-    "t": "1% Increased [Blind|Blind] Effect per [Darkness|Darkness] spent in the last 8 seconds up to 30%",
+    "t": "เพิ่มผลของสถานะ [Blind|ตาบอด] 1% ต่อจำนวน[Darkness|ความมืด]ที่จ่ายใน 8 วินาทีที่ผ่านมา สูงสุด 30%",
     "h": []
    },
    {
     "c": [
      "#|-1"
     ],
-    "t": "1% Increased [Blind|Blind] Effect per [Darkness|Darkness] spent in the last 8 seconds up to 30%",
+    "t": "เพิ่มผลของสถานะ [Blind|ตาบอด] 1% ต่อจำนวน[Darkness|ความมืด]ที่จ่ายใน 8 วินาทีที่ผ่านมา สูงสุด 30%",
     "h": [
      "negate",
      "1"
@@ -70369,14 +70819,14 @@
     "c": [
      "1|#"
     ],
-    "t": "1% Increased [Chaos|Chaos] Damage per [Darkness|Darkness] spent in the last 8 seconds up to 30%",
+    "t": "เพิ่มความเสียหาย [Chaos|เคออส]1% ต่อจำนวน[Darkness|ความมืด]ที่จ่ายใน 8 วินาทีที่ผ่านมา สูงสุด 30%",
     "h": []
    },
    {
     "c": [
      "#|-1"
     ],
-    "t": "1% Increased [Chaos|Chaos] Damage per [Darkness|Darkness] spent in the last 8 seconds up to 30%",
+    "t": "เพิ่มความเสียหาย [Chaos|เคออส]1% ต่อจำนวน[Darkness|ความมืด]ที่จ่ายใน 8 วินาทีที่ผ่านมา สูงสุด 30%",
     "h": [
      "negate",
      "1"
@@ -72646,14 +73096,14 @@
     "c": [
      "1|#"
     ],
-    "t": "{0}% increased [CriticalDamageBonus|Critical Damage Bonus] for each Enemy you've [Pinned] in the past 8 seconds, up to 50%",
+    "t": "เพิ่ม[CriticalDamageBonus|โบนัสความเสียหายคริติคอล] {0}% ต่อจำนวนศัตรูที่คุณสร้างสถานะ [Pinned|ตรึง] ใน 8 วินาทีที่ผ่านมา สูงสุด 50%",
     "h": []
    },
    {
     "c": [
      "#|-1"
     ],
-    "t": "{0}% reduced [CriticalDamageBonus|Critical Damage Bonus] for each Enemy you've [Pinned] in the past 8 seconds",
+    "t": "ลด[CriticalDamageBonus|โบนัสความเสียหายคริติคอล] {0}% ต่อจำนวนศัตรูที่คุณสร้างสถานะ [Pinned|ตรึง] ใน 8 วินาทีที่ผ่านมา",
     "h": [
      "negate",
      "1"
@@ -72910,7 +73360,7 @@
     "c": [
      "1"
     ],
-    "t": "The final bolt of [Crossbow] [Attack|Attacks] inflicts [Bleeding] on [Hit]",
+    "t": "ลูกศรสุดท้ายจากการ[Attack|โจมตี]ด้วย[Crossbow|หน้าไม้] สร้างสถานะ [Bleeding|เลือดไหล] เมื่อ[Hit|ปะทะ]",
     "h": []
    }
   ]
@@ -76218,7 +76668,7 @@
     "c": [
      "1"
     ],
-    "t": "Grants Skill: Decompose",
+    "t": "ให้สกิล: เน่าเปื่อย (Decompose)",
     "h": []
    }
   ]
@@ -76232,7 +76682,7 @@
     "c": [
      "1"
     ],
-    "t": "Grants Skill: Heart of Ice",
+    "t": "ให้สกิล: จิตเยือกเย็น (Heart of Ice)",
     "h": []
    }
   ]
@@ -76246,7 +76696,7 @@
     "c": [
      "1"
     ],
-    "t": "Grants Skill: Impurity",
+    "t": "ให้สกิล: สิ้นพิสุทธิ์ (Impurity)",
     "h": []
    }
   ]
@@ -76260,7 +76710,7 @@
     "c": [
      "1"
     ],
-    "t": "Grants Skill: Purity of Fire",
+    "t": "ให้สกิล: ไฟพิสุทธิ์ (Purity of Fire)",
     "h": []
    }
   ]
@@ -76274,7 +76724,7 @@
     "c": [
      "1"
     ],
-    "t": "Grants Skill: Purity of Ice",
+    "t": "ให้สกิล: น้ำแข็งพิสุทธิ์ (Purity of Ice)",
     "h": []
    }
   ]
@@ -76288,7 +76738,7 @@
     "c": [
      "1"
     ],
-    "t": "Grants Skill: Purity of Lightning",
+    "t": "ให้สกิล: สายฟ้าพิสุทธิ์ (Purity of Lightning)",
     "h": []
    }
   ]
@@ -76302,7 +76752,7 @@
     "c": [
      "1"
     ],
-    "t": "Grants Skill: Sigil of Power",
+    "t": "ให้สกิล: ตราสัญลักษณ์แห่งพลัง (Sigil of Power)",
     "h": []
    }
   ]
@@ -76316,7 +76766,7 @@
     "c": [
      "1"
     ],
-    "t": "Grants Skill: Spellslinger",
+    "t": "ให้สกิล: มือเวทจอมขมัง (Spellslinger)",
     "h": []
    }
   ]
@@ -76330,7 +76780,7 @@
     "c": [
      "1"
     ],
-    "t": "Grants Skill: Unleash",
+    "t": "ให้สกิล: ปลดปล่อย (Unleash)",
     "h": []
    }
   ]
@@ -76344,7 +76794,7 @@
     "c": [
      "1"
     ],
-    "t": "Grants Skill: Withering Presence",
+    "t": "ให้สกิล: ปรากฏกายเหี่ยวเฉา (Withering Presence)",
     "h": []
    }
   ]
@@ -90860,7 +91310,7 @@
     "c": [
      "#"
     ],
-    "t": "Inflicts [CorruptedBlood|Corrupted Blood] equal to {0}% of [Physical] [Hit] Damage",
+    "t": "สร้างสถานะ [CorruptedBlood|โลหิตมลทิน] เท่ากับ {0}% ของ ความเสียหาย [Hit|ปะทะ] [Physical|กายภาพ] ที่สร้าง",
     "h": []
    }
   ]
@@ -91784,14 +92234,14 @@
     "c": [
      "1"
     ],
-    "t": "[Impales] {0} time on [Hit] with [Slam|Slam] Skills",
+    "t": "สร้างสถานะ [Impales|ทิ่มแทง] {0} ครั้ง เมื่อ[Hit|ปะทะ]ด้วยสกิล[Slam|ทุบ]",
     "h": []
    },
    {
     "c": [
      "2|#"
     ],
-    "t": "[Impales] {0} times on [Hit] with [Slam|Slam] Skills",
+    "t": "สร้างสถานะ [Impales|ทิ่มแทง] {0} ครั้ง เมื่อ[Hit|ปะทะ]ด้วยสกิล[Slam|ทุบ]",
     "h": []
    }
   ]
@@ -92662,7 +93112,7 @@
     "c": [
      "1"
     ],
-    "t": "Lunar Blessing remains active in [Bear] and [Wyvern] Forms",
+    "t": "พรจันทรา (Lunar Blessing) ยังมีผลต่อไป ในร่าง[Bear|หมี]และ[Wyvern|ไวเวิร์น]",
     "h": []
    }
   ]
@@ -104287,7 +104737,7 @@
     "c": [
      "#"
     ],
-    "t": "{0}% chance to double [Projectile|Projectiles] of [Merging] Skills",
+    "t": "มีโอกาสเพิ่มจำนวนของ[Projectile|โพรเจกไทล์]เป็นสองเท่าสำหรับ สกิล[Merging|ผสานความเสียหาย] {0}%",
     "h": []
    }
   ]
@@ -108034,7 +108484,7 @@
     "c": [
      "1"
     ],
-    "t": "[Physical] [Spell] [Hit|Hits] inflict [Bleeding]",
+    "t": "การ[Hit|ปะทะ]ด้วย[Spell|เวท][Physical|กายภาพ] สร้างสถานะ [Bleeding|เลือดไหล]",
     "h": []
    }
   ]
@@ -116498,7 +116948,7 @@
     "c": [
      "1"
     ],
-    "t": "Walking Calamity remains active in [Werewolf] and [Wyvern] Forms",
+    "t": "มหันตภัยเดินดิน (Walking Calamity) ยังมีผลต่อไป ในร่าง[Werewolf|มนุษย์หมาป่า]และ[Wyvern|ไวเวิร์น]",
     "h": []
    }
   ]
@@ -118766,7 +119216,7 @@
     "c": [
      "#"
     ],
-    "t": "You have no [Spirit]\\nBase Maximum Nightguard is 100\\n+10 to Maximum Nightguard per Level\\nIf you would lose [EnergyShield|Energy Shield] or Life from taking Damage, [Reservation|Reserve] that much Nightguard instead if able\\nNightguard [Reservation] lasts for 5 seconds",
+    "t": "คุณไม่มี[Spirit|พลังวิญญาณ]\\nวิกาลคุ้มกันสูงสุดพื้นฐาน กลายเป็น 100\\nวิกาลคุ้มกันสูงสุด +10 ต่อจำนวนเลเวล\\nหากคุณจะสูญเสีย [EnergyShield|โล่พลังงาน]หรือพลังชีวิต จากการได้รับความเสียหาย คุณจะ[Reservation|สำรอง]วิกาลคุ้มกันจำนวนเท่ากันแทน\\nการ[Reservation|สำรอง]วิกาลคุ้มกัน มีระยะเวลา 5 วินาที",
     "h": []
    }
   ]
@@ -120685,14 +121135,14 @@
     "c": [
      "1|#"
     ],
-    "t": "{0}% increased Movement Speed Penalty while [ActiveBlocking|Blocking]",
+    "t": "เพิ่มการสูญเสียความเร็วในการเคลื่อนที่ {0}% ขณะที่[ActiveBlocking|บล็อค]",
     "h": []
    },
    {
     "c": [
      "#|-1"
     ],
-    "t": "{0}% reduced Movement Speed Penalty while [ActiveBlocking|Blocking]",
+    "t": "ลดการสูญเสียความเร็วในการเคลื่อนที่ {0}% ขณะที่[ActiveBlocking|บล็อค]",
     "h": [
      "negate",
      "1"
@@ -120793,7 +121243,7 @@
     "c": [
      "1|#"
     ],
-    "t": "Non-[NecroticPoison|Necrotic] [Poison] you inflict has {0}% chance to be re-inflicted as [NecroticPoison|Necrotic Poison] after expiring, with an unscalable duration of 16 seconds",
+    "t": "สถานะ [Poison|พิษ] ที่ไม่ใช่ [NecroticPoison|พิษมรณะ] ที่คุณสร้าง มีโอกาสถูกสร้างซ้ำเป็น [NecroticPoison|พิษมรณะ] {0}% เมื่อหมดเวลา โดยมีระยะเวลา 16 วินาทีที่ไม่สามารถเพิ่มผลได้",
     "h": []
    }
   ]
@@ -124556,6 +125006,193 @@
   ],
   "skill": [
    "Barkskin"
+  ]
+ },
+ {
+  "stats": [
+   "batwing_brume_batstorm_hit_interval_ms"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#",
+     "table_only"
+    ],
+    "t": "ช่วงเวลาระหว่างการ[Hit|ปะทะ]ของ[Storm|พายุ]@{0} วิ",
+    "h": [
+     "milliseconds_to_seconds_2dp",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "1000"
+    ],
+    "t": "[Storm|พายุ] [Hit|ปะทะ]ศัตรูทุก {0} วินาที",
+    "h": [
+     "milliseconds_to_seconds_2dp",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "[Storm|พายุ] [Hit|ปะทะ]ศัตรูทุก {0} วินาที",
+    "h": [
+     "milliseconds_to_seconds_2dp",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Batwing Brume"
+  ]
+ },
+ {
+  "stats": [
+   "evasion_+%_final_granted_while_within_batwing_brume_bat_swarm"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "คุณและเพื่อน มี[Evasion|อัตราการหลบหลีก] เพิ่มขึ้น อีก {0}% ขณะที่อยู่ใน[Storm|พายุ]",
+    "h": []
+   },
+   {
+    "c": [
+     "#|-1"
+    ],
+    "t": "คุณและเพื่อน มี[Evasion|อัตราการหลบหลีก] ลดลง อีก {0}% ขณะที่อยู่ใน[Storm|พายุ]",
+    "h": [
+     "negate",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Batwing Brume"
+  ]
+ },
+ {
+  "stats": [
+   "active_skill_base_area_of_effect_radius"
+  ],
+  "rows": [
+   {
+    "c": [
+     "10"
+    ],
+    "t": "พายุ มีรัศมี {0} เมตร",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "พายุ มีรัศมี {0} เมตร",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Batwing Brume"
+  ]
+ },
+ {
+  "stats": [
+   "base_skill_effect_duration"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1000"
+    ],
+    "t": "พายุ มีระยะเวลา {0} วินาที",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "พายุ มีระยะเวลา {0} วินาที",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Batwing Brume"
+  ]
+ },
+ {
+  "stats": [
+   "from_stealth_batswarm_duration_+%_final"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "เพิ่มระยะเวลา อีก {0}% หากใช้ขณะ[Stealth|พรางตัว]",
+    "h": []
+   },
+   {
+    "c": [
+     "#|-1"
+    ],
+    "t": "ลดระยะเวลา อีก {0}% หากใช้ขณะ[Stealth|พรางตัว]",
+    "h": [
+     "negate",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Batwing Brume"
+  ]
+ },
+ {
+  "stats": [
+   "batstorm_maximum_number_of_storms_allowed"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#",
+     "table_only"
+    ],
+    "t": "จำนวนจำกัดของ [Storm|พายุ]@{0}",
+    "h": []
+   },
+   {
+    "c": [
+     "1"
+    ],
+    "t": "[Storm|พายุ] มี[Limit|จำนวนจำกัด] {0} ลูก",
+    "h": []
+   },
+   {
+    "c": [
+     "2|#"
+    ],
+    "t": "[Storm|พายุ] มี[Limit|จำนวนจำกัด] {0} ลูก",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Batwing Brume"
   ]
  },
  {
@@ -128921,6 +129558,53 @@
  },
  {
   "stats": [
+   "skill_buff_grants_gain_X_guard_per_darkness_consumed"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "ได้รับ[Guard|พลังคุ้มกัน] {0} ต่อจำนวนของ[Darkness|ความมืด]ที่กลืนกิน",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Cloak of Darkness"
+  ]
+ },
+ {
+  "stats": [
+   "skill_buff_grants_guard_on_darkness_consumed_duration_ms"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1000"
+    ],
+    "t": "[Guard|พลังคุ้มกัน] มีระยะเวลา {0} วินาที",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "[Guard|พลังคุ้มกัน] มีระยะเวลา {0} วินาที",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Cloak of Darkness"
+  ]
+ },
+ {
+  "stats": [
    "active_skill_base_area_of_effect_radius"
   ],
   "rows": [
@@ -130237,7 +130921,7 @@
     "c": [
      "#"
     ],
-    "t": "Sacrifices your [Undead] [Minion|Minions] when Cast to grant [BeidatBuff|Tribute of Beidat] for {0} seconds",
+    "t": "สังเวย[Minion|มิเนียน][Undead|อันเดด]ของคุณเมื่อร่าย เพื่อรับสถานะ [BeidatBuff|บรรณาการแด่เบย์แดท] {0} วินาที",
     "h": [
      "milliseconds_to_seconds_2dp_if_required",
      "1"
@@ -133018,6 +133702,7 @@
    }
   ],
   "skill": [
+   "Imminent Doom",
    "Impending Doom"
   ]
  },
@@ -137990,14 +138675,14 @@
      "#",
      "gem_quality"
     ],
-    "t": "Molten Sphere can be [Slam|Slammed] {0:+d} times",
+    "t": "ทรงกลมหลอมเหลว รับการ[Slam|ทุบ]ได้ {0:+d} ครั้ง",
     "h": []
    },
    {
     "c": [
      "2|#"
     ],
-    "t": "Molten Sphere can be [Slam|Slammed] up to {0} times",
+    "t": "ทรงกลมหลอมเหลว รับการ[Slam|ทุบ]ได้สูงสุด {0} ครั้ง",
     "h": []
    }
   ],
@@ -140897,6 +141582,95 @@
   ],
   "skill": [
    "His Grave Command"
+  ]
+ },
+ {
+  "stats": [
+   "base_skill_detonation_time"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1000"
+    ],
+    "t": "หลัก [DetonationTime|จุดระเบิด]ใน {0} วินาทีให้หลัง",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "หลัก [DetonationTime|จุดระเบิด]ใน {0} วินาทีให้หลัง",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Graven Stakes"
+  ]
+ },
+ {
+  "stats": [
+   "graven_stakes_explosion_hit_damage_+%_final_per_impale_on_attached_target"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#",
+     "table_only"
+    ],
+    "t": "ความเสียหายที่สร้าง ที่เพิ่มขึ้น อีก จากการ[DetonationTime|จุดระเบิด] ต่อจำนวนสถานะ [Impale|ทิ่มแทง]@{0:d}%",
+    "h": []
+   },
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "ระเบิด สร้างความเสียหาย เพิ่มขึ้น อีก {0}% ต่อจำนวนสถานะ [Impale|ทิ่มแทง] บนตัวเป้าหมายที่ถูกปักหลัก",
+    "h": []
+   },
+   {
+    "c": [
+     "#|-1"
+    ],
+    "t": "ระเบิด สร้างความเสียหาย ลดลง อีก {0}% ต่อจำนวนสถานะ [Impale|ทิ่มแทง] บนตัวเป้าหมายที่ถูกปักหลัก",
+    "h": [
+     "negate",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Graven Stakes"
+  ]
+ },
+ {
+  "stats": [
+   "inflict_X_impales_on_hit_per_monster_power"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1"
+    ],
+    "t": "สร้างสถานะ [Impale|ทิ่มแทง] 1 ระดับ ต่อจำนวนพลังของเป้าหมาย เมื่อ[Hit|ปะทะ]",
+    "h": []
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "สร้างสถานะ [Impale|ทิ่มแทง] {0} ระดับ ต่อจำนวนพลังของเป้าหมาย เมื่อ[Hit|ปะทะ]",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Graven Stakes"
   ]
  },
  {
@@ -148248,6 +149022,110 @@
   ],
   "skill": [
    "Scrap Collector"
+  ]
+ },
+ {
+  "stats": [
+   "active_skill_base_area_of_effect_radius"
+  ],
+  "rows": [
+   {
+    "c": [
+     "10",
+     "gem_quality"
+    ],
+    "t": "ความกว้างของการพุ่งตัว {0:+d} เมตร",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#",
+     "gem_quality"
+    ],
+    "t": "ความกว้างของการพุ่งตัว {0:+d} เมตร",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "10"
+    ],
+    "t": "การพุ่งตัว มีความกว้าง {0} เมตร",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "การพุ่งตัว มีความกว้าง {0} เมตร",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Perfect Draw"
+  ]
+ },
+ {
+  "stats": [
+   "active_skill_base_area_of_effect_radius"
+  ],
+  "rows": [
+   {
+    "c": [
+     "10",
+     "gem_quality"
+    ],
+    "t": "ความกว้างของการพุ่งตัว {0:+d} เมตร",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#",
+     "gem_quality"
+    ],
+    "t": "ความกว้างของการพุ่งตัว {0:+d} เมตร",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "10"
+    ],
+    "t": "การพุ่งตัว มีความกว้าง {0} เมตร",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "การพุ่งตัว มีความกว้าง {0} เมตร",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Perfect Draw"
   ]
  },
  {
@@ -159629,7 +160507,7 @@
     "c": [
      "#"
     ],
-    "t": "Modifiers to Cast Speed also apply to per-target vine facing interval",
+    "t": "ม็อดที่ส่งผลต่อ ความเร็วในการร่าย จะส่งผลต่อ ช่วงเวลาการหันหน้าไปยังแต่ละเป้าหมายของเถาวัลย์ เช่นกัน",
     "h": []
    }
   ],
@@ -162191,14 +163069,14 @@
     "c": [
      "100"
     ],
-    "t": "Grisly Pyres deal unscalable [Fire] damage equal to the highest expected remaining damage of the [Consume|Consumed] [Ignite|Ignites]",
+    "t": "เชิงตะกอนสยอง สร้างความเสียหาย [Fire|ไฟ] ที่ไม่สามารถเพิ่มผลได้ เท่ากับ ความเสียหายเต็มระยะเวลาที่เหลือของสถานะ [Ignite|ลุกไหม้] ที่สูงที่สุดที่[Consume|กลืนกิน]",
     "h": []
    },
    {
     "c": [
      "#"
     ],
-    "t": "Grisly Pyres deal unscalable [Fire] damage equal to {0}% of the highest expected remaining damage of the [Consume|Consumed] [Ignite|Ignites]",
+    "t": "เชิงตะกอนสยอง สร้างความเสียหาย [Fire|ไฟ] ที่ไม่สามารถเพิ่มผลได้ เท่ากับ {0}% ของ ความเสียหายเต็มระยะเวลาที่เหลือของสถานะ [Ignite|ลุกไหม้] ที่สูงที่สุดที่[Consume|กลืนกิน]",
     "h": []
    }
   ],
@@ -165522,14 +166400,14 @@
      "1|#",
      "table_only"
     ],
-    "t": "Life loss from linked [Chaos] damage@{0}%",
+    "t": "การสูญเสียพลังชีวิตจากความเสียหาย [Chaos|เคออส]@{0}%",
     "h": []
    },
    {
     "c": [
      "1|#"
     ],
-    "t": "[Chaos] damage taken by a linked target causes other linked targets to lose Life equal to {0}% of damage taken",
+    "t": "ความเสียหาย [Chaos|เคออส] ที่เป้าหมายที่ถูกเชื่อมโยงได้รับ ทำให้เป้าหมายที่ถูกเชื่อมโยงตัวอื่น สูญเสียพลังชีวิต เท่ากับ {0}% ของ ความเสียหายที่ได้รับ",
     "h": []
    }
   ],
@@ -165549,7 +166427,7 @@
      "#|-1",
      "table_only"
     ],
-    "t": "Less life loss per target (max)@{0}% ({1}%)",
+    "t": "การสูญเสียพลังชีวิต ที่ลดลง อีก ต่อจำนวนเป้าหมาย (สูงสุด)@{0}% ({1}%)",
     "h": [
      "negate",
      "1",
@@ -165562,7 +166440,7 @@
      "#|-1",
      "#|-1"
     ],
-    "t": "{0}% less life loss per linked target, up to {1}%",
+    "t": "ลดการสูญเสียพลังชีวิต อีก {0}% ต่อจำนวนเป้าหมายที่ถูกเชื่อมโยง สูงสุด {1}%",
     "h": [
      "negate",
      "1",

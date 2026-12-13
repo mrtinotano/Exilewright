@@ -1449,6 +1449,33 @@
  },
  {
   "stats": [
+   "vicious_hex_explosion_delay_ms_maximum"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1000"
+    ],
+    "t": "Doom Blast Trigger has up to 1 second delay",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Doom Blast Trigger has up to {0} seconds delay",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   }
+  ]
+ },
+ {
+  "stats": [
    "cast_on_damage_taken_%",
    "virtual_cast_when_damage_taken_threshold",
    "cast_on_damage_taken_threshold"
@@ -2076,6 +2103,50 @@
  },
  {
   "stats": [
+   "spells_consume_x_endurance_charges_to_become_ancestrally_boosted"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#|1"
+    ],
+    "t": "Supported [Fire] [Spell|Spells] consume an [Charges|Endurance Charge] to become [AncestralBoost|Ancestrally Boosted]",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "Supported [Fire] [Spell|Spells] consume {0} [Charges|Endurance Charges] to become [AncestralBoost|Ancestrally Boosted]",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   }
+  ]
+ },
+ {
+  "stats": [
+   "support_infernal_ancestors_spells_have_ancestral_boost_when_cast_interval_ms"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Supported [Fire] [Spell|Spells] are [AncestralBoost|Ancestrally Boosted], no more than once every {0} seconds",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   }
+  ]
+ },
+ {
+  "stats": [
    "support_vampiric_strikes_empower_after_x_ms"
   ],
   "rows": [
@@ -2604,6 +2675,30 @@
     ],
     "t": "[Gain|Gains] {0}% of [Physical] damage as [Fire] damage",
     "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
+   "active_skill_electrocute_duration_+%_final"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "Supported Skills have {0}% more [Electrocute|Electrocution] Duration",
+    "h": []
+   },
+   {
+    "c": [
+     "#|-1"
+    ],
+    "t": "Supported Skills have {0}% less [Electrocute|Electrocution] Duration",
+    "h": [
+     "negate",
+     "1"
+    ]
    }
   ]
  },
@@ -7869,6 +7964,60 @@
  },
  {
   "stats": [
+   "minion_critical_strike_chance_+%_per_recent_attack_crit_up_to_cap",
+   "minion_critical_strike_chance_+%_per_recent_attack_crit_cap"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#",
+     "1|#"
+    ],
+    "t": "Companions from Supported Skills have {0}% increased \\n[Critical|Critical Hit] Chance for each time you've Critically Struck [Recently] with an Attack, up to {1}%",
+    "h": []
+   },
+   {
+    "c": [
+     "#|-1",
+     "#|-1"
+    ],
+    "t": "Companions from Supported Skills have {0}% reduced \\n[Critical|Critical Hit] Chance for each time you've Critically Struck \\n[Recently] with an Attack, up to {1}%",
+    "h": [
+     "negate",
+     "1"
+    ]
+   }
+  ]
+ },
+ {
+  "stats": [
+   "minion_critical_strike_multiplier_+_per_recent_attack_crit_up_to_cap",
+   "minion_critical_strike_multiplier_+_per_recent_attack_crit_cap"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#",
+     "1|#"
+    ],
+    "t": "Companions from Supported Skills have {0}% increased \\n[CriticalDamageBonus|Critical Bonus] for each time you've Critically Struck \\n[Recently] with an Attack, up to {1}%",
+    "h": []
+   },
+   {
+    "c": [
+     "#|-1",
+     "#|-1"
+    ],
+    "t": "Companions from Supported Skills have {0}% reduced \\n[CriticalDamageBonus|Critical Bonus] for each time you've Critically Struck \\n[Recently] with an Attack, up to {1}%",
+    "h": [
+     "negate",
+     "1"
+    ]
+   }
+  ]
+ },
+ {
+  "stats": [
    "minion_damage_+%"
   ],
   "rows": [
@@ -9339,6 +9488,22 @@
  },
  {
   "stats": [
+   "skill_area_of_effect_+%_per_second_of_storm_current_lifetime_up_to_cap",
+   "skill_area_of_effect_+%_from_storm_current_lifetime_cap"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#",
+     "#"
+    ],
+    "t": "Supported [Storm] Skills gain {0}% increased area of effect per second, up to {1}%",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
    "skill_cannot_be_used_unless_stationary_for_X_ms"
   ],
   "rows": [
@@ -9435,6 +9600,33 @@
     ],
     "t": "[Charges|Güç yükü] tüketiminde daha fazla [Critical|kritik vuruş] şansı@%{0}",
     "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
+   "skill_count_as_consuming_darkness_amount_+%_final"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#|1"
+    ],
+    "t": "Supported Skills have {0}% less effect of [Darkness]",
+    "h": [
+     "negate",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "Supported Skills have {0}% more effect of [Darkness]",
+    "h": [
+     "negate",
+     "1"
+    ]
    }
   ]
  },
@@ -9904,6 +10096,27 @@
  },
  {
   "stats": [
+   "support_%_chance_trigger_flesh_chunks_on_windblade_stack_hit"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|99"
+    ],
+    "t": "Supported Skills have {0}% chance to [Trigger]\\nFlesh Chunks when a [WindBlades|Wind Blade] it creates is activated",
+    "h": []
+   },
+   {
+    "c": [
+     "100|#"
+    ],
+    "t": "Supported Skills [Trigger] Flesh Chunks when\\nwhen a [WindBlades|Wind Blade] it creates is activated",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
    "support_ablation_offering_skill_damage_+%_final"
   ],
   "rows": [
@@ -10195,6 +10408,40 @@
     "t": "Supported Skills have {0}% less [Knockback|Knockback Distance]",
     "h": [
      "negate",
+     "1"
+    ]
+   }
+  ]
+ },
+ {
+  "stats": [
+   "support_atmospheric_mana_spells_usable_without_mana_cost_for_X_ms_on_reaching_low_mana"
+  ],
+  "rows": [
+   {
+    "c": [
+     "4000"
+    ],
+    "t": "Insufficient Mana doesn't prevent casting or [Trigger|Triggering] [Spell|Spells] if you reached [LowMana|Low Mana] [Recently] while a Supported Skill is active",
+    "h": []
+   },
+   {
+    "c": [
+     "1000"
+    ],
+    "t": "Insufficient Mana doesn't prevent casting or [Trigger|Triggering] [Spell|Spells] if you reached [LowMana|Low Mana] in the past {0} second while a Supported Skill is active",
+    "h": [
+     "milliseconds_to_seconds",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Insufficient Mana doesn't prevent casting or [Trigger|Triggering] [Spell|Spells] if you reached [LowMana|Low Mana] in the past {0} seconds while a Supported Skill is active",
+    "h": [
+     "milliseconds_to_seconds",
      "1"
     ]
    }
@@ -10948,6 +11195,30 @@
  },
  {
   "stats": [
+   "support_cold_inhibitor_fire_and_lightning_damage_+%_final_if_you_have_a_cold_infusion"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "Supported Skills deal {0}% more [Fire] and [Lightning] Damage if you have a [ElementalInfusion|Cold Infusion]",
+    "h": []
+   },
+   {
+    "c": [
+     "#|-1"
+    ],
+    "t": "Supported Skills deal {0}% less [Fire] and [Lightning] Damage if you have a [ElementalInfusion|Cold Infusion]",
+    "h": [
+     "negate",
+     "1"
+    ]
+   }
+  ]
+ },
+ {
+  "stats": [
    "support_combo_finisher_damage_+%_final"
   ],
   "rows": [
@@ -11194,6 +11465,48 @@
  },
  {
   "stats": [
+   "support_crazed_minions_minion_hit_damage_freeze_multiplier_+%_final_if_revived_recently"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Supported [Minion|Minions] cause {0}% more [Freeze|Freeze] Buildup if they have [Reviving|Revived] [Recently]",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
+   "support_crazed_minions_minion_non_skill_base_physical_damage_%_to_convert_to_cold_if_revived_recently"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Supported [Minion|Minions] [Conversion|Convert] {0}% of [Physical] Damage to [Cold] Damage if they have [Reviving|Revived] [Recently]",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
+   "support_crazed_minions_non_skill_base_all_damage_%_to_gain_as_cold_if_revived_recently"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Supported [Minion|Minions] [Gain] {0}% of Damage as Extra [Cold] Damage if they have [Reviving|Revived] [Recently]",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
    "support_create_jagged_ground_if_consumed_endurance_charge",
    "support_jagged_ground_base_duration_ms"
   ],
@@ -11429,6 +11742,20 @@
  },
  {
   "stats": [
+   "support_dark_torture_darkness_cost"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Supported Skills spend {0} [Darkness] if possible to\\n count as [Attack|Attacking] from [Stealth]",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
    "support_daze_break_duration_ms"
   ],
   "rows": [
@@ -11508,6 +11835,41 @@
      "negate",
      "1"
     ]
+   }
+  ]
+ },
+ {
+  "stats": [
+   "support_deatheater_consume_up_to_X_corpses_on_entering_stealth",
+   "support_deatheater_corpse_search_radius"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#",
+     "#"
+    ],
+    "t": "Supported Skills consume {0} [Corpse|Corpses] within {1} metres when entering [Stealth]",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "2"
+    ]
+   }
+  ]
+ },
+ {
+  "stats": [
+   "support_deatheater_recover_%_maximum_life_per_corpse",
+   "support_deatheater_recover_%_maximum_mana_per_corpse"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#",
+     "1|#"
+    ],
+    "t": "Supported Skills recover {0}% of maximum Life per [Corpse] consumed\\nSupported Skills recover {1}% of maximum Mana per [Corpse] consumed",
+    "h": []
    }
   ]
  },
@@ -12897,6 +13259,30 @@
     "t": "Supported Skills cause an [Aftershock] when they [HeavyStun|Heavy Stun] an enemy, Damaging other enemies within {0} metres\\n[Aftershock|Aftershocks] caused this way cannot [Stun]",
     "h": [
      "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ]
+ },
+ {
+  "stats": [
+   "support_impending_doom_curse_duration_+%_final"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "Supported Skills have {0}% more [Curse] Duration",
+    "h": []
+   },
+   {
+    "c": [
+     "#|-1"
+    ],
+    "t": "Supported Skills have {0}% less [Curse] Duration",
+    "h": [
+     "negate",
      "1"
     ]
    }
@@ -14616,6 +15002,27 @@
  },
  {
   "stats": [
+   "support_shade_all_elemental_resistance_%"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "[Shade|Shades] from Supported Skills have +{0}% to all Elemental [Resistances]",
+    "h": []
+   },
+   {
+    "c": [
+     "#|-1"
+    ],
+    "t": "[Shade|Shades] from Supported Skills have -{0}% to all Elemental [Resistances]",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
    "support_shock_protection_spirit_cost_shock_duration_on_self_+%_final"
   ],
   "rows": [
@@ -15990,6 +16397,22 @@
  },
  {
   "stats": [
+   "targets_electrocuted_by_you_gain_1_jolt_per_second",
+   "jolt_lightning_damage_taken_+%_per_stack"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1",
+     "1|#"
+    ],
+    "t": "Targets [Electrocute|Electrocuted] by Supported Skills gain 1 [Jolt] each second, up to a maximum of 6\\nAfter [Electrocute|Electrocution] ends on the target, [Jolt|Jolts] persist for a duration equal to the [Electrocute|Electrocution]'s duration",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
    "totem_elemental_resistance_%"
   ],
   "rows": [
@@ -15999,6 +16422,33 @@
     ],
     "t": "[Totem|Totemler] tüm Elemental [Resistances|Dirençlerine] %{0:+d} kazanır",
     "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
+   "totem_skill_skill_speed_+%_per_second_of_totem_current_lifetime_up_to_cap",
+   "totem_skill_skill_speed_+%_from_totem_current_lifetime_cap"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#",
+     "#"
+    ],
+    "t": "[Totem|Totems] created by Supported Skills have {0}% increased [SkillSpeed|Skill Speed] per second they've existed, up to a maximum of {1}%",
+    "h": []
+   },
+   {
+    "c": [
+     "#|-1",
+     "#"
+    ],
+    "t": "[Totem|Totems] created by Supported Skills have {0}% reduced [SkillSpeed|Skill Speed] per second they've existed, up to a maximum of {1}%",
+    "h": [
+     "negate",
+     "1"
+    ]
    }
   ]
  },
@@ -124554,6 +125004,193 @@
  },
  {
   "stats": [
+   "batwing_brume_batstorm_hit_interval_ms"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#",
+     "table_only"
+    ],
+    "t": "[Storm|Fırtına] [Hit|vuruş] sıklığı@{0} sn.",
+    "h": [
+     "milliseconds_to_seconds_2dp",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "1000"
+    ],
+    "t": "[Storm|Fırtına] her {0} saniyede bir düşmanlara [Hit|vuruş] yapar",
+    "h": [
+     "milliseconds_to_seconds_2dp",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "[Storm|Fırtına] her {0} saniyede bir düşmanlara [Hit|vuruş] yapar",
+    "h": [
+     "milliseconds_to_seconds_2dp",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Batwing Brume"
+  ]
+ },
+ {
+  "stats": [
+   "evasion_+%_final_granted_while_within_batwing_brume_bat_swarm"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "[Storm|Fırtına] içindeyken sen ve müttefiklerin %{0} daha fazla [Evasion|kaçınma oranı] kazanırsınız",
+    "h": []
+   },
+   {
+    "c": [
+     "#|-1"
+    ],
+    "t": "[Storm|Fırtına] içindeyken sen ve müttefiklerin %{0} daha az [Evasion|kaçınma oranı] kazanırsınız",
+    "h": [
+     "negate",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Batwing Brume"
+  ]
+ },
+ {
+  "stats": [
+   "active_skill_base_area_of_effect_radius"
+  ],
+  "rows": [
+   {
+    "c": [
+     "10"
+    ],
+    "t": "Fırtına yarıçapı {0} metredir",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Fırtına yarıçapı {0} metredir",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Batwing Brume"
+  ]
+ },
+ {
+  "stats": [
+   "base_skill_effect_duration"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1000"
+    ],
+    "t": "Fırtına süresi {0} saniyedir",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Fırtına süresi {0} saniyedir",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Batwing Brume"
+  ]
+ },
+ {
+  "stats": [
+   "from_stealth_batswarm_duration_+%_final"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "[Stealth|Gizlilikteyken] kullanılırsa %{0} daha fazla süre",
+    "h": []
+   },
+   {
+    "c": [
+     "#|-1"
+    ],
+    "t": "[Stealth|Gizlilikteyken] kullanılırsa %{0} daha az süre",
+    "h": [
+     "negate",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Batwing Brume"
+  ]
+ },
+ {
+  "stats": [
+   "batstorm_maximum_number_of_storms_allowed"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#",
+     "table_only"
+    ],
+    "t": "[Storm|Fırtına] sınırı@{0}",
+    "h": []
+   },
+   {
+    "c": [
+     "1"
+    ],
+    "t": "[Storm|Fırtına] [Limit|limiti] {0}",
+    "h": []
+   },
+   {
+    "c": [
+     "2|#"
+    ],
+    "t": "[Storm|Fırtına] [Limit|limiti] {0}",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Batwing Brume"
+  ]
+ },
+ {
+  "stats": [
    "base_skill_effect_duration"
   ],
   "rows": [
@@ -128915,6 +129552,53 @@
  },
  {
   "stats": [
+   "skill_buff_grants_gain_X_guard_per_darkness_consumed"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Tüketilen [Darkness|karanlık] başına {0} [Guard|muhafaza] kazanırsın",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Cloak of Darkness"
+  ]
+ },
+ {
+  "stats": [
+   "skill_buff_grants_guard_on_darkness_consumed_duration_ms"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1000"
+    ],
+    "t": "[Guard|Muhafaza] süresi {0} saniyedir",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "[Guard|Muhafaza] süresi {0} saniyedir",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Cloak of Darkness"
+  ]
+ },
+ {
+  "stats": [
    "active_skill_base_area_of_effect_radius"
   ],
   "rows": [
@@ -133012,6 +133696,7 @@
    }
   ],
   "skill": [
+   "Imminent Doom",
    "Impending Doom"
   ]
  },
@@ -140895,6 +141580,95 @@
  },
  {
   "stats": [
+   "base_skill_detonation_time"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1000"
+    ],
+    "t": "Kazık {0} saniye sonra [DetonationTime|patlar]",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Kazık {0} saniye sonra [DetonationTime|patlar]",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Graven Stakes"
+  ]
+ },
+ {
+  "stats": [
+   "graven_stakes_explosion_hit_damage_+%_final_per_impale_on_attached_target"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#",
+     "table_only"
+    ],
+    "t": "[Impale|Saplanma] başına [DetonationTime|patlamanın] verdiği daha fazla hasar@%{0:d}",
+    "h": []
+   },
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "Patlama, kazığın saplandığı hedefteki [Impale|saplanma] başına %{0} daha fazla hasar verir",
+    "h": []
+   },
+   {
+    "c": [
+     "#|-1"
+    ],
+    "t": "Patlama, kazığın saplandığı hedefteki [Impale|saplanma] başına %{0} daha az hasar verir",
+    "h": [
+     "negate",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Graven Stakes"
+  ]
+ },
+ {
+  "stats": [
+   "inflict_X_impales_on_hit_per_monster_power"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1"
+    ],
+    "t": "Hedefin gücü başına [Hit|vuruşta] 1 [Impale|saplanma] uygular",
+    "h": []
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Hedefin gücü başına [Hit|vuruşta] {0} [Impale|saplanma] uygular",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Graven Stakes"
+  ]
+ },
+ {
+  "stats": [
    "skill_buff_grants_base_darkness_regeneration_per_minute_if_have_crit_recently"
   ],
   "rows": [
@@ -148242,6 +149016,110 @@
   ],
   "skill": [
    "Scrap Collector"
+  ]
+ },
+ {
+  "stats": [
+   "active_skill_base_area_of_effect_radius"
+  ],
+  "rows": [
+   {
+    "c": [
+     "10",
+     "gem_quality"
+    ],
+    "t": "Atılma genişliğine {0:+d} metre",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#",
+     "gem_quality"
+    ],
+    "t": "Atılma genişliğine {0:+d} metre",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "10"
+    ],
+    "t": "Atılma genişliği {0} metredir",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Atılma genişliği {0} metredir",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Perfect Draw"
+  ]
+ },
+ {
+  "stats": [
+   "active_skill_base_area_of_effect_radius"
+  ],
+  "rows": [
+   {
+    "c": [
+     "10",
+     "gem_quality"
+    ],
+    "t": "Atılma genişliğine {0:+d} metre",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#",
+     "gem_quality"
+    ],
+    "t": "Atılma genişliğine {0:+d} metre",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "10"
+    ],
+    "t": "Atılma genişliği {0} metredir",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Atılma genişliği {0} metredir",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Perfect Draw"
   ]
  },
  {

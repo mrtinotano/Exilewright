@@ -1449,6 +1449,33 @@
  },
  {
   "stats": [
+   "vicious_hex_explosion_delay_ms_maximum"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1000"
+    ],
+    "t": "Активация Рокового взрыва имеет максимум 1 секунду задержки",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Активация Рокового взрыва имеет максимум {0} секунд(-ы) задержки",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   }
+  ]
+ },
+ {
+  "stats": [
    "cast_on_damage_taken_%",
    "virtual_cast_when_damage_taken_threshold",
    "cast_on_damage_taken_threshold"
@@ -2076,6 +2103,50 @@
  },
  {
   "stats": [
+   "spells_consume_x_endurance_charges_to_become_ancestrally_boosted"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#|1"
+    ],
+    "t": "Усиленные [Spell|чары] [Fire|огня] поглощают [Charges|заряд выносливости] и [AncestralBoost|подпитываются предками]",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "Усиленные [Spell|чары] [Fire|огня] поглощают {0} [Charges|заряда выносливости] и [AncestralBoost|подпитываются предками]",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   }
+  ]
+ },
+ {
+  "stats": [
+   "support_infernal_ancestors_spells_have_ancestral_boost_when_cast_interval_ms"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Усиленные [Spell|чары] [Fire|огня] [AncestralBoost|подпитываются предками], но не чаще одного раза каждые {0} секунд(-ы)",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   }
+  ]
+ },
+ {
+  "stats": [
    "support_vampiric_strikes_empower_after_x_ms"
   ],
   "rows": [
@@ -2604,6 +2675,30 @@
     ],
     "t": "[Gain|Наносит] {0}% от [Physical|физического] урона в виде урона от [Fire|огня]",
     "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
+   "active_skill_electrocute_duration_+%_final"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "Усиленные умения имеют на {0}% больше длительности [Electrocute|элекризации]",
+    "h": []
+   },
+   {
+    "c": [
+     "#|-1"
+    ],
+    "t": "Усиленные умения имеют на {0}% меньше длительности [Electrocute|элекризации]",
+    "h": [
+     "negate",
+     "1"
+    ]
    }
   ]
  },
@@ -7879,6 +7974,60 @@
  },
  {
   "stats": [
+   "minion_critical_strike_chance_+%_per_recent_attack_crit_up_to_cap",
+   "minion_critical_strike_chance_+%_per_recent_attack_crit_cap"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#",
+     "1|#"
+    ],
+    "t": "Компаньоны от усиленных умений имеют {0}% увеличение шанса\\n[Critical|критического удара] за каждый совершенный вами [Recently|недавно] критический удар, вплоть до {1}%",
+    "h": []
+   },
+   {
+    "c": [
+     "#|-1",
+     "#|-1"
+    ],
+    "t": "Компаньоны от усиленных умений имеют {0}% увеличение шанса\\n[Critical|критического удара] за каждый совершенный вами\\n[Recently|недавно] критический удар, вплоть до {1}%",
+    "h": [
+     "negate",
+     "1"
+    ]
+   }
+  ]
+ },
+ {
+  "stats": [
+   "minion_critical_strike_multiplier_+_per_recent_attack_crit_up_to_cap",
+   "minion_critical_strike_multiplier_+_per_recent_attack_crit_cap"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#",
+     "1|#"
+    ],
+    "t": "Компаньоны от усиленных умений имеют {0}% увеличение\\n[CriticalDamageBonus|бонуса критического урона] за каждый совершенный вами\\n[Recently|недавно] критический удар, вплоть до {1}%",
+    "h": []
+   },
+   {
+    "c": [
+     "#|-1",
+     "#|-1"
+    ],
+    "t": "Компаньоны от усиленных умений имеют {0}% уменьшение\\n[CriticalDamageBonus|бонуса критического урона] за каждый совершенный вами\\n[Recently|недавно] критический удар, вплоть до {1}%",
+    "h": [
+     "negate",
+     "1"
+    ]
+   }
+  ]
+ },
+ {
+  "stats": [
    "minion_damage_+%"
   ],
   "rows": [
@@ -9349,6 +9498,22 @@
  },
  {
   "stats": [
+   "skill_area_of_effect_+%_per_second_of_storm_current_lifetime_up_to_cap",
+   "skill_area_of_effect_+%_from_storm_current_lifetime_cap"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#",
+     "#"
+    ],
+    "t": "Усиленные умения [Storm|бури] имеют {0}% увеличение области действия в секунду, вплоть до {1}%",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
    "skill_cannot_be_used_unless_stationary_for_X_ms"
   ],
   "rows": [
@@ -9445,6 +9610,33 @@
     ],
     "t": "Множитель шанса [Critical|критического удара] при поглощении [Charges|заряда энергии]@{0}%",
     "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
+   "skill_count_as_consuming_darkness_amount_+%_final"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#|1"
+    ],
+    "t": "Усиленные умения имеют на {0}% меньше эффекта [Darkness|тьмы]",
+    "h": [
+     "negate",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "Усиленные умения имеют на {0}% больше эффекта [Darkness|тьмы]",
+    "h": [
+     "negate",
+     "1"
+    ]
    }
   ]
  },
@@ -9914,6 +10106,27 @@
  },
  {
   "stats": [
+   "support_%_chance_trigger_flesh_chunks_on_windblade_stack_hit"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|99"
+    ],
+    "t": "Усиленные умения с {0}% шансом могут [Trigger|вызвать срабатывание]\\nКусков плоти при активации созданного ими [WindBlades|клинка ветра]",
+    "h": []
+   },
+   {
+    "c": [
+     "100|#"
+    ],
+    "t": "Усиленные умения [Trigger|вызывают срабатывание]\\nКусков плоти при активации созданного ими [WindBlades|клинка ветра]",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
    "support_ablation_offering_skill_damage_+%_final"
   ],
   "rows": [
@@ -10205,6 +10418,40 @@
     "t": "На {0}% меньше [Knockback|дистанции отбрасывания] у усиленных умений",
     "h": [
      "negate",
+     "1"
+    ]
+   }
+  ]
+ },
+ {
+  "stats": [
+   "support_atmospheric_mana_spells_usable_without_mana_cost_for_X_ms_on_reaching_low_mana"
+  ],
+  "rows": [
+   {
+    "c": [
+     "4000"
+    ],
+    "t": "Нехватка маны не мешает сотворению или [Trigger|активации] [Spell|чар], если [Recently|недавно] вы достигали [LowMana|малого количества маны], пока активно усиленное умение",
+    "h": []
+   },
+   {
+    "c": [
+     "1000"
+    ],
+    "t": "Нехватка маны не мешает сотворению или [Trigger|активации] [Spell|чар], если за последнюю {0} секунду вы достигали [LowMana|малого количества маны], пока активно усиленное умение",
+    "h": [
+     "milliseconds_to_seconds",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Нехватка маны не мешает сотворению или [Trigger|активации] [Spell|чар], если за последние {0} секунд(-ы) вы достигали [LowMana|малого количества маны], пока активно усиленное умение",
+    "h": [
+     "milliseconds_to_seconds",
      "1"
     ]
    }
@@ -10958,6 +11205,30 @@
  },
  {
   "stats": [
+   "support_cold_inhibitor_fire_and_lightning_damage_+%_final_if_you_have_a_cold_infusion"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "Усиленные умения наносят на {0}% больше урона от [Lightning|молнии] и [Fire|огня], если у вас есть [ElementalInfusion|насыщение холодом]",
+    "h": []
+   },
+   {
+    "c": [
+     "#|-1"
+    ],
+    "t": "Усиленные умения наносят на {0}% меньше урона от [Lightning|молнии] и [Fire|огня], если у вас есть [ElementalInfusion|насыщение холодом]",
+    "h": [
+     "negate",
+     "1"
+    ]
+   }
+  ]
+ },
+ {
+  "stats": [
    "support_combo_finisher_damage_+%_final"
   ],
   "rows": [
@@ -11204,6 +11475,48 @@
  },
  {
   "stats": [
+   "support_crazed_minions_minion_hit_damage_freeze_multiplier_+%_final_if_revived_recently"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Усиленные [Minion|приспешники] накапливают на {0}% больше шкалы [Freeze|заморозки], если они [Recently|недавно] [Reviving|возрождались]",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
+   "support_crazed_minions_minion_non_skill_base_physical_damage_%_to_convert_to_cold_if_revived_recently"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "{0}% [Physical|физического] урона усиленных [Minion|приспешников] [Conversion|становится] уроном от [Cold|холода], если они [Recently|недавно] [Reviving|возрождались]",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
+   "support_crazed_minions_non_skill_base_all_damage_%_to_gain_as_cold_if_revived_recently"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Усиленные [Minion|приспешники] [Gain|наносят] {0}% от урона в виде дополнительного урона от [Cold|холода], если они [Recently|недавно] [Reviving|возрождались]",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
    "support_create_jagged_ground_if_consumed_endurance_charge",
    "support_jagged_ground_base_duration_ms"
   ],
@@ -11439,6 +11752,20 @@
  },
  {
   "stats": [
+   "support_dark_torture_darkness_cost"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Усиленные умения тратят {0} [Darkness|тьмы], если это возможно,\\nи считают [Attack|атаку] совершенной из [Stealth|скрытности]",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
    "support_daze_break_duration_ms"
   ],
   "rows": [
@@ -11518,6 +11845,41 @@
      "negate",
      "1"
     ]
+   }
+  ]
+ },
+ {
+  "stats": [
+   "support_deatheater_consume_up_to_X_corpses_on_entering_stealth",
+   "support_deatheater_corpse_search_radius"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#",
+     "#"
+    ],
+    "t": "Supported Skills consume {0} [Corpse|Corpses] within {1} metres when entering [Stealth]",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "2"
+    ]
+   }
+  ]
+ },
+ {
+  "stats": [
+   "support_deatheater_recover_%_maximum_life_per_corpse",
+   "support_deatheater_recover_%_maximum_mana_per_corpse"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#",
+     "1|#"
+    ],
+    "t": "Supported Skills recover {0}% of maximum Life per [Corpse] consumed\\nSupported Skills recover {1}% of maximum Mana per [Corpse] consumed",
+    "h": []
    }
   ]
  },
@@ -12907,6 +13269,30 @@
     "t": "Усиленные умения вызывают [Aftershock|остаточную волну] при [HeavyStun|сильном оглушении] врага, наносящие другим врагам в радиусе {0} м вызванные таким образом [Aftershock|остаточные волны] не могут [Stun|оглушать]",
     "h": [
      "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ]
+ },
+ {
+  "stats": [
+   "support_impending_doom_curse_duration_+%_final"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "Усиленные умения имеют на {0}% больше длительности [Curse|проклятия]",
+    "h": []
+   },
+   {
+    "c": [
+     "#|-1"
+    ],
+    "t": "Усиленные умения имеют на {0}% меньше длительности [Curse|проклятия]",
+    "h": [
+     "negate",
      "1"
     ]
    }
@@ -14626,6 +15012,27 @@
  },
  {
   "stats": [
+   "support_shade_all_elemental_resistance_%"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "[Shade|Тени] от усиленных умений имеют +{0}% к [Resistances|сопротивлению] всем стихиям",
+    "h": []
+   },
+   {
+    "c": [
+     "#|-1"
+    ],
+    "t": "[Shade|Тени] от усиленных умений имеют -{0}% к [Resistances|сопротивлению] всем стихиям",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
    "support_shock_protection_spirit_cost_shock_duration_on_self_+%_final"
   ],
   "rows": [
@@ -16000,6 +16407,22 @@
  },
  {
   "stats": [
+   "targets_electrocuted_by_you_gain_1_jolt_per_second",
+   "jolt_lightning_damage_taken_+%_per_stack"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1",
+     "1|#"
+    ],
+    "t": "[Electrocute|Наэлектризованные] усиленными умениями цели получают 1 заряд [Jolt|встряски] каждую секунду, вплоть до максимума в 6\\nПосле окончания [Electrocute|электризации] на цели, заряды [Jolt|встряски] остаются в течение времени, равному длительности [Electrocute|электризации]",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
    "totem_elemental_resistance_%"
   ],
   "rows": [
@@ -16009,6 +16432,33 @@
     ],
     "t": "[Totem|Тотемы] получают {0:+d}% к [Resistances|сопротивлению] всем стихиям",
     "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
+   "totem_skill_skill_speed_+%_per_second_of_totem_current_lifetime_up_to_cap",
+   "totem_skill_skill_speed_+%_from_totem_current_lifetime_cap"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#",
+     "#"
+    ],
+    "t": "Созданные усиленными умениями [Totem|тотемы] имеют {0}% повышение [SkillSpeed|скорости умений] за каждую секунду их существования, вплоть до максимума в {1}%",
+    "h": []
+   },
+   {
+    "c": [
+     "#|-1",
+     "#"
+    ],
+    "t": "Созданные усиленными умениями [Totem|тотемы] имеют {0}% снижение [SkillSpeed|скорости умений] за каждую секунду их существования, вплоть до максимума в {1}%",
+    "h": [
+     "negate",
+     "1"
+    ]
    }
   ]
  },
@@ -124557,6 +125007,193 @@
  },
  {
   "stats": [
+   "batwing_brume_batstorm_hit_interval_ms"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#",
+     "table_only"
+    ],
+    "t": "Интервал нанесения [Hit|удара] [Storm|бурей]@{0} с",
+    "h": [
+     "milliseconds_to_seconds_2dp",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "1000"
+    ],
+    "t": "[Storm|Буря] наносит [Hit|удар] по врагам каждую {0} секунду",
+    "h": [
+     "milliseconds_to_seconds_2dp",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "[Storm|Буря] наносит [Hit|удар] по врагам каждые {0} секунд(-ы)",
+    "h": [
+     "milliseconds_to_seconds_2dp",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Batwing Brume"
+  ]
+ },
+ {
+  "stats": [
+   "evasion_+%_final_granted_while_within_batwing_brume_bat_swarm"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "Находясь в [Storm|буре], вы и союзники получаете на {0}% больше [Evasion|уклонения]",
+    "h": []
+   },
+   {
+    "c": [
+     "#|-1"
+    ],
+    "t": "Находясь в [Storm|буре], вы и союзники получаете на {0}% меньше [Evasion|уклонения]",
+    "h": [
+     "negate",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Batwing Brume"
+  ]
+ },
+ {
+  "stats": [
+   "active_skill_base_area_of_effect_radius"
+  ],
+  "rows": [
+   {
+    "c": [
+     "10"
+    ],
+    "t": "Радиус шторма - {0} м",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Радиус шторма - {0} м",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Batwing Brume"
+  ]
+ },
+ {
+  "stats": [
+   "base_skill_effect_duration"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1000"
+    ],
+    "t": "Длительность шторма - {0} секунда",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Длительность шторма - {0} секунд(-ы)",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Batwing Brume"
+  ]
+ },
+ {
+  "stats": [
+   "from_stealth_batswarm_duration_+%_final"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "На {0}% больше длительности, если используется из состояния [Stealth|скрытности]",
+    "h": []
+   },
+   {
+    "c": [
+     "#|-1"
+    ],
+    "t": "На {0}% меньше длительности, если используется из состояния [Stealth|скрытности]",
+    "h": [
+     "negate",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Batwing Brume"
+  ]
+ },
+ {
+  "stats": [
+   "batstorm_maximum_number_of_storms_allowed"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#",
+     "table_only"
+    ],
+    "t": "Лимит [Storm|бурь]@{0}",
+    "h": []
+   },
+   {
+    "c": [
+     "1"
+    ],
+    "t": "[Limit|Лимит] [Storm|бурь]: {0}",
+    "h": []
+   },
+   {
+    "c": [
+     "2|#"
+    ],
+    "t": "[Limit|Лимит] [Storm|бурь]: {0}",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Batwing Brume"
+  ]
+ },
+ {
+  "stats": [
    "base_skill_effect_duration"
   ],
   "rows": [
@@ -128918,6 +129555,53 @@
  },
  {
   "stats": [
+   "skill_buff_grants_gain_X_guard_per_darkness_consumed"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Дарует {0} [Guard|обороны] за каждую поглощенную единицу [Darkness|тьмы]",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Cloak of Darkness"
+  ]
+ },
+ {
+  "stats": [
+   "skill_buff_grants_guard_on_darkness_consumed_duration_ms"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1000"
+    ],
+    "t": "Длительность [Guard|обороны] - {0} секунда",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Длительность [Guard|обороны] - {0} секунд(-ы)",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Cloak of Darkness"
+  ]
+ },
+ {
+  "stats": [
    "active_skill_base_area_of_effect_radius"
   ],
   "rows": [
@@ -133015,6 +133699,7 @@
    }
   ],
   "skill": [
+   "Imminent Doom",
    "Impending Doom"
   ]
  },
@@ -140894,6 +141579,95 @@
  },
  {
   "stats": [
+   "base_skill_detonation_time"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1000"
+    ],
+    "t": "Кол [DetonationTime|детонирует] через {0} секунду",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Кол [DetonationTime|детонирует] через {0} секунд(-ы)",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Graven Stakes"
+  ]
+ },
+ {
+  "stats": [
+   "graven_stakes_explosion_hit_damage_+%_final_per_impale_on_attached_target"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#",
+     "table_only"
+    ],
+    "t": "Множитель наносимого [DetonationTime|детонацией] урона за [Impale|Прокол]@{0:d}%",
+    "h": []
+   },
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "Взрыв наносит на {0}% больше урона за каждый [Impale|Прокол] на цели",
+    "h": []
+   },
+   {
+    "c": [
+     "#|-1"
+    ],
+    "t": "Взрыв наносит на {0}% меньше урона за каждый [Impale|Прокол] на цели",
+    "h": [
+     "negate",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Graven Stakes"
+  ]
+ },
+ {
+  "stats": [
+   "inflict_X_impales_on_hit_per_monster_power"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1"
+    ],
+    "t": "Накладывает 1 [Impale|Прокол] при нанесении [Hit|удара] за каждый уровень угрозы цели",
+    "h": []
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Накладывает [Impale|Проколов] при нанесении [Hit|удара] за каждый уровень угрозы цели: {0}",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Graven Stakes"
+  ]
+ },
+ {
+  "stats": [
    "skill_buff_grants_base_darkness_regeneration_per_minute_if_have_crit_recently"
   ],
   "rows": [
@@ -148240,6 +149014,110 @@
   ],
   "skill": [
    "Scrap Collector"
+  ]
+ },
+ {
+  "stats": [
+   "active_skill_base_area_of_effect_radius"
+  ],
+  "rows": [
+   {
+    "c": [
+     "10",
+     "gem_quality"
+    ],
+    "t": "{0:+d} м к ширине рывка",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#",
+     "gem_quality"
+    ],
+    "t": "{0:+d} м к ширине рывка",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "10"
+    ],
+    "t": "Ширина рывка - {0} м",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Ширина рывка - {0} м",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Perfect Draw"
+  ]
+ },
+ {
+  "stats": [
+   "active_skill_base_area_of_effect_radius"
+  ],
+  "rows": [
+   {
+    "c": [
+     "10",
+     "gem_quality"
+    ],
+    "t": "{0:+d} м к ширине рывка",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#",
+     "gem_quality"
+    ],
+    "t": "{0:+d} м к ширине рывка",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "10"
+    ],
+    "t": "Ширина рывка - {0} м",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Ширина рывка - {0} м",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Perfect Draw"
   ]
  },
  {

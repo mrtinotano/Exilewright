@@ -4524,146 +4524,150 @@
    "barkskin_armour_to_gain_as_%_of_energy_shield_lost_to_enemy_hits": 35,
    "skill_effect_duration": 25
   },
-  "data/statdescriptions/specific_skill_stat_descriptions/bear_fury_of_the_mountain.csd": {
-   "fury_of_the_mountain_spend_X_rage_for_extra_fissures": 36,
+  "data/statdescriptions/specific_skill_stat_descriptions/batwing_brume.csd": {
+   "active_skill_area_of_effect_radius": 36,
    "skill_effect_duration": 37
   },
+  "data/statdescriptions/specific_skill_stat_descriptions/bear_fury_of_the_mountain.csd": {
+   "fury_of_the_mountain_spend_X_rage_for_extra_fissures": 38,
+   "skill_effect_duration": 39
+  },
   "data/statdescriptions/specific_skill_stat_descriptions/bear_rampage.csd": {
-   "active_skill_area_of_effect_radius": 38
+   "active_skill_area_of_effect_radius": 40
   },
   "data/statdescriptions/specific_skill_stat_descriptions/berserk.csd": {
-   "skill_base_life_leech_from_physical_attack_damage_permyriad_per_rage_to_apply": 39,
-   "skill_base_life_loss_%_per_minute_per_rage_while_not_losing_rage_to_apply": 40,
-   "skill_base_rage_effect_+%_to_apply": 41
+   "skill_base_life_leech_from_physical_attack_damage_permyriad_per_rage_to_apply": 41,
+   "skill_base_life_loss_%_per_minute_per_rage_while_not_losing_rage_to_apply": 42,
+   "skill_base_rage_effect_+%_to_apply": 43
   },
   "data/statdescriptions/specific_skill_stat_descriptions/bitter_dead/statset_0.csd": {
-   "active_skill_area_of_effect_radius": 42,
-   "skill_effect_duration": 43
+   "active_skill_area_of_effect_radius": 44,
+   "skill_effect_duration": 45
   },
   "data/statdescriptions/specific_skill_stat_descriptions/bitter_dead/statset_1.csd": {
    "active_skill_area_of_effect_radius": 0
   },
   "data/statdescriptions/specific_skill_stat_descriptions/bitter_dead/statset_2.csd": {
-   "active_skill_area_of_effect_radius": 44
+   "active_skill_area_of_effect_radius": 46
   },
   "data/statdescriptions/specific_skill_stat_descriptions/bitter_dead/statset_3.csd": {
-   "active_skill_area_of_effect_radius": 45,
-   "skill_effect_duration": 46
+   "active_skill_area_of_effect_radius": 47,
+   "skill_effect_duration": 48
   },
   "data/statdescriptions/specific_skill_stat_descriptions/blade_conduit.csd": {
-   "active_skill_area_of_effect_radius": 47,
-   "secondary_skill_shocked_ground_effect_duration_ms": 48
+   "active_skill_area_of_effect_radius": 49,
+   "secondary_skill_shocked_ground_effect_duration_ms": 50
   },
   "data/statdescriptions/specific_skill_stat_descriptions/blade_plunge/statset_0.csd": {
-   "active_skill_secondary_area_of_effect_radius": 49
+   "active_skill_secondary_area_of_effect_radius": 51
   },
   "data/statdescriptions/specific_skill_stat_descriptions/blade_plunge/statset_1.csd": {
    "active_skill_area_of_effect_radius": 0
   },
   "data/statdescriptions/specific_skill_stat_descriptions/blade_plunge/statset_2.csd": {
-   "active_skill_area_of_effect_radius": 50,
-   "blade_pillar_number_of_beams_to_create": 51
+   "active_skill_area_of_effect_radius": 52,
+   "blade_pillar_number_of_beams_to_create": 53
   },
   "data/statdescriptions/specific_skill_stat_descriptions/blade_plunge/statset_3.csd": {
-   "active_skill_area_of_effect_radius": 52,
-   "skill_ground_effect_duration": 53
+   "active_skill_area_of_effect_radius": 54,
+   "skill_ground_effect_duration": 55
   },
   "data/statdescriptions/specific_skill_stat_descriptions/blade_plunge/statset_4.csd": {
-   "active_skill_area_of_effect_radius": 54,
-   "skill_effect_duration": 55
+   "active_skill_area_of_effect_radius": 56,
+   "skill_effect_duration": 57
   },
   "data/statdescriptions/specific_skill_stat_descriptions/blade_vortex/statset_0.csd": {
-   "active_skill_area_of_effect_radius": 56
+   "active_skill_area_of_effect_radius": 58
   },
   "data/statdescriptions/specific_skill_stat_descriptions/blade_vortex/statset_1.csd": {
-   "active_skill_area_of_effect_radius": 57,
-   "active_skill_secondary_area_of_effect_radius": 58,
-   "blade_vortex_blade_rotation_degrees_per_second": 59,
-   "blade_vortex_number_of_segments": 60,
-   "blade_vortex_blade_hits_vs_normal_and_magic_monsters_use_+%_durability": 61,
-   "virtual_blade_vortex_maximum_number_of_hits_per_blade": 62
+   "active_skill_area_of_effect_radius": 59,
+   "active_skill_secondary_area_of_effect_radius": 60,
+   "blade_vortex_blade_rotation_degrees_per_second": 61,
+   "blade_vortex_number_of_segments": 62,
+   "blade_vortex_blade_hits_vs_normal_and_magic_monsters_use_+%_durability": 63,
+   "virtual_blade_vortex_maximum_number_of_hits_per_blade": 64
   },
   "data/statdescriptions/specific_skill_stat_descriptions/blade_vortex/statset_2.csd": {
-   "blade_vortex_poisoned_blades_have_poison_effect_+%_final": 63,
-   "blade_vortex_spectral_blades_gain_damage_%_as_chaos": 64,
-   "blade_vortex_electified_blades_gain_damage_%_as_lightning": 65,
-   "blade_vortex_damage_+%_final_per_additional_impale_extracted": 66
+   "blade_vortex_poisoned_blades_have_poison_effect_+%_final": 65,
+   "blade_vortex_spectral_blades_gain_damage_%_as_chaos": 66,
+   "blade_vortex_electified_blades_gain_damage_%_as_lightning": 67,
+   "blade_vortex_damage_+%_final_per_additional_impale_extracted": 68
   },
   "data/statdescriptions/specific_skill_stat_descriptions/blazing_vortex/statset_0.csd": {
-   "active_skill_area_of_effect_radius": 38
+   "active_skill_area_of_effect_radius": 40
   },
   "data/statdescriptions/specific_skill_stat_descriptions/blazing_vortex/statset_1.csd": {
-   "number_of_tornado_shots_allowed": 67,
-   "skill_effect_duration": 68,
-   "tornado_shot_projectile_damage_+%_final": 69,
-   "tornado_shot_projectile_range": 70,
-   "total_number_of_projectiles_to_fire_from_stats": 71,
-   "virtual_tornado_shot_number_of_hits_allowed": 72
+   "number_of_tornado_shots_allowed": 69,
+   "skill_effect_duration": 70,
+   "tornado_shot_projectile_damage_+%_final": 71,
+   "tornado_shot_projectile_range": 72,
+   "total_number_of_projectiles_to_fire_from_stats": 73,
+   "virtual_tornado_shot_number_of_hits_allowed": 74
   },
   "data/statdescriptions/specific_skill_stat_descriptions/bleeding_concoction.csd": {
    "active_skill_area_of_effect_radius": 0
   },
   "data/statdescriptions/specific_skill_stat_descriptions/blight.csd": {
-   "active_skill_area_of_effect_radius": 73
+   "active_skill_area_of_effect_radius": 75
   },
   "data/statdescriptions/specific_skill_stat_descriptions/blood_hunt.csd": {
    "active_skill_area_of_effect_radius": 0,
-   "blood_hunt_explosion_%_blood_loss_to_deal_as_life_loss": 74,
-   "blood_hunt_skill_area_of_effect_+%_final_per_X_blood_loss_consumed_up_to_500%": 75
+   "blood_hunt_explosion_%_blood_loss_to_deal_as_life_loss": 76,
+   "blood_hunt_skill_area_of_effect_+%_final_per_X_blood_loss_consumed_up_to_500%": 77
   },
   "data/statdescriptions/specific_skill_stat_descriptions/bloodhounds_mark.csd": {
-   "hunters_mark_%_of_phys_damage_over_time_as_build_up": 76,
-   "hunters_mark_%_of_max_threshold_to_trigger_explosion_on_death": 77,
+   "hunters_mark_%_of_phys_damage_over_time_as_build_up": 78,
+   "hunters_mark_%_of_max_threshold_to_trigger_explosion_on_death": 79,
    "skill_effect_duration": 30
   },
   "data/statdescriptions/specific_skill_stat_descriptions/bloodhounds_mark_explosion.csd": {
    "active_skill_area_of_effect_radius": 0,
-   "hunters_mark_explosion_area_of_effect_+%_final_from_buildup": 78,
-   "hunters_mark_buildup_%_as_explosion_damage_+%_final": 78
+   "hunters_mark_buildup_%_as_explosion_damage_+%_final": 80,
+   "hunters_mark_explosion_area_of_effect_+%_final_from_buildup": 80
   },
   "data/statdescriptions/specific_skill_stat_descriptions/bloodstalker.csd": {
-   "active_skill_area_of_effect_radius": 79,
-   "base_skill_buff_movement_speed_+%_to_apply": 80,
-   "bloodstalker_%_maximum_life_recovered_on_marked_kill": 81,
-   "skill_effect_duration": 82
+   "active_skill_area_of_effect_radius": 81,
+   "base_skill_buff_movement_speed_+%_to_apply": 82,
+   "bloodstalker_%_maximum_life_recovered_on_marked_kill": 83,
+   "skill_effect_duration": 84
   },
   "data/statdescriptions/specific_skill_stat_descriptions/bone_blast.csd": {
-   "skill_effect_duration": 83
+   "skill_effect_duration": 85
   },
   "data/statdescriptions/specific_skill_stat_descriptions/bone_cage.csd": {
-   "active_skill_area_of_effect_radius": 84,
-   "active_skill_secondary_area_of_effect_radius": 85,
-   "skill_effect_duration": 86
+   "active_skill_area_of_effect_radius": 86,
+   "active_skill_secondary_area_of_effect_radius": 87,
+   "skill_effect_duration": 88
   },
   "data/statdescriptions/specific_skill_stat_descriptions/bone_offering.csd": {
    "active_skill_area_of_effect_radius": 0,
-   "bone_offering_damage_taken_+%_final": 87,
-   "bone_offering_hit_threshold_%_of_maximum_life": 88,
-   "minion_duration": 89
+   "bone_offering_damage_taken_+%_final": 89,
+   "bone_offering_hit_threshold_%_of_maximum_life": 90,
+   "minion_duration": 91
   },
   "data/statdescriptions/specific_skill_stat_descriptions/bonestorm/statset_0.csd": {
-   "base_number_of_allowed_bone_storm_projectiles": 90,
-   "skill_effect_duration": 91,
-   "total_number_of_projectiles_to_fire_from_stats": 92
+   "base_number_of_allowed_bone_storm_projectiles": 92,
+   "skill_effect_duration": 93,
+   "total_number_of_projectiles_to_fire_from_stats": 94
   },
   "data/statdescriptions/specific_skill_stat_descriptions/bonestorm/statset_1.csd": {
    "active_skill_area_of_effect_radius": 0,
-   "bone_spear_power_charged_aoe_+%_final_per_additional_power_charge": 93,
-   "bone_spear_power_charged_aoe_+": 94
+   "bone_spear_power_charged_aoe_+%_final_per_additional_power_charge": 95,
+   "bone_spear_power_charged_aoe_+": 96
   },
   "data/statdescriptions/specific_skill_stat_descriptions/briarpatch.csd": {
-   "briarpatch_stores_permyriad_of_physical_damage_dealt": 95,
-   "active_skill_area_of_effect_radius": 96,
-   "briarpatch_ground_creation_delay_ms": 97,
-   "skill_ground_effect_duration": 98,
-   "virtual_briarpatch_ground_limit": 99
+   "briarpatch_stores_permyriad_of_physical_damage_dealt": 97,
+   "active_skill_area_of_effect_radius": 98,
+   "briarpatch_ground_creation_delay_ms": 99,
+   "skill_ground_effect_duration": 100,
+   "virtual_briarpatch_ground_limit": 101
   },
   "data/statdescriptions/specific_skill_stat_descriptions/bunkerbuster.csd": {
-   "bunkerbuster_minion_permillage_max_life_as_fire_damage": 100,
+   "bunkerbuster_minion_permillage_max_life_as_fire_damage": 102,
    "active_skill_area_of_effect_radius": 0
   },
   "data/statdescriptions/specific_skill_stat_descriptions/channel_shield_charge.csd": {
-   "active_skill_area_of_effect_radius": 38
+   "active_skill_area_of_effect_radius": 40
   },
   "data/statdescriptions/specific_skill_stat_descriptions/channelled_bloodied_blade/statset_1.csd": {
    "active_skill_area_of_effect_radius": 0
@@ -4672,189 +4676,189 @@
    "active_skill_area_of_effect_radius": 0
   },
   "data/statdescriptions/specific_skill_stat_descriptions/channelled_sand_scour/statset_1.csd": {
-   "active_skill_area_of_effect_radius": 54,
-   "skill_effect_duration": 55
+   "active_skill_area_of_effect_radius": 56,
+   "skill_effect_duration": 57
   },
   "data/statdescriptions/specific_skill_stat_descriptions/channelled_sand_scour/statset_2.csd": {
-   "active_skill_area_of_effect_radius": 101
+   "active_skill_area_of_effect_radius": 103
   },
   "data/statdescriptions/specific_skill_stat_descriptions/channelled_sand_scour/statset_3.csd": {
-   "active_skill_area_of_effect_radius": 54,
-   "skill_effect_duration": 55
+   "active_skill_area_of_effect_radius": 56,
+   "skill_effect_duration": 57
   },
   "data/statdescriptions/specific_skill_stat_descriptions/chaos_surge.csd": {
    "active_skill_area_of_effect_radius": 0
   },
   "data/statdescriptions/specific_skill_stat_descriptions/charge_detonator_pulse.csd": {
-   "active_skill_area_of_effect_radius": 102,
-   "virtual_cooldown_modifiable_repeat_interval_ms": 103
+   "active_skill_area_of_effect_radius": 104,
+   "virtual_cooldown_modifiable_repeat_interval_ms": 105
   },
   "data/statdescriptions/specific_skill_stat_descriptions/charge_regulation.csd": {
-   "charge_mastery_crit_chance_+%_final_with_power_charges": 104,
-   "charge_mastery_armour_evasion_energy_shield_+%_final_with_endurance_charges": 105,
-   "charge_mastery_skill_speed_+%_with_frenzy_charges": 106,
-   "consume_frenzy_power_and_endurance_charge_every_x_ms": 107
+   "charge_mastery_crit_chance_+%_final_with_power_charges": 106,
+   "charge_mastery_armour_evasion_energy_shield_+%_final_with_endurance_charges": 107,
+   "charge_mastery_skill_speed_+%_with_frenzy_charges": 108,
+   "consume_frenzy_power_and_endurance_charge_every_x_ms": 109
   },
   "data/statdescriptions/specific_skill_stat_descriptions/charged_staff.csd": {
-   "charged_staff_attack_minimum_added_lightning_damage_per_stack": 108,
-   "virtual_charged_staff_buff_duration_per_stack_ms": 109
+   "charged_staff_attack_minimum_added_lightning_damage_per_stack": 110,
+   "virtual_charged_staff_buff_duration_per_stack_ms": 111
   },
   "data/statdescriptions/specific_skill_stat_descriptions/charged_staff_shockwave.csd": {
-   "active_skill_area_of_effect_radius": 110
+   "active_skill_area_of_effect_radius": 112
   },
   "data/statdescriptions/specific_skill_stat_descriptions/chayulas_grasp/statset_0.csd": {
-   "virtual_breach_hand_mine_limit": 111
+   "virtual_breach_hand_mine_limit": 113
   },
   "data/statdescriptions/specific_skill_stat_descriptions/chayulas_grasp/statset_1.csd": {
    "active_skill_area_of_effect_radius": 0
   },
   "data/statdescriptions/specific_skill_stat_descriptions/clone_siege_of_sands_dash.csd": {
-   "active_skill_area_of_effect_radius": 112
+   "active_skill_area_of_effect_radius": 114
   },
   "data/statdescriptions/specific_skill_stat_descriptions/cloud_of_vipers.csd": {
-   "cloud_of_vipers_apply_vipers_every_X_ms": 113,
-   "cloud_of_vipers_maximum_number_of_vipers_allowed": 114,
-   "cloud_of_vipers_movement_speed_+%_final_per_applied_stack": 115,
-   "cloud_of_vipers_vine_duration_ms": 116
+   "cloud_of_vipers_apply_vipers_every_X_ms": 115,
+   "cloud_of_vipers_maximum_number_of_vipers_allowed": 116,
+   "cloud_of_vipers_movement_speed_+%_final_per_applied_stack": 117,
+   "cloud_of_vipers_vine_duration_ms": 118
   },
   "data/statdescriptions/specific_skill_stat_descriptions/cluster_grenade.csd": {
    "active_skill_area_of_effect_radius": 0,
-   "grenade_fuse_duration": 117
+   "grenade_fuse_duration": 119
   },
   "data/statdescriptions/specific_skill_stat_descriptions/cluster_trap.csd": {
    "active_skill_area_of_effect_radius": 0
   },
   "data/statdescriptions/specific_skill_stat_descriptions/combat_frenzy.csd": {
-   "skill_combat_frenzy_x_ms_cooldown": 118
+   "skill_combat_frenzy_x_ms_cooldown": 120
   },
   "data/statdescriptions/specific_skill_stat_descriptions/comet.csd": {
-   "active_skill_area_of_effect_radius": 38
+   "active_skill_area_of_effect_radius": 40
   },
   "data/statdescriptions/specific_skill_stat_descriptions/concussive_trap/statset_0.csd": {
-   "active_skill_area_of_effect_radius": 119,
-   "concussive_trap_gas_cloud_total_%_expansion": 120
+   "active_skill_area_of_effect_radius": 121,
+   "concussive_trap_gas_cloud_total_%_expansion": 122
   },
   "data/statdescriptions/specific_skill_stat_descriptions/concussive_trap/statset_1.csd": {
-   "active_skill_area_of_effect_radius": 121
+   "active_skill_area_of_effect_radius": 123
   },
   "data/statdescriptions/specific_skill_stat_descriptions/concussive_trap/statset_2.csd": {
-   "active_skill_area_of_effect_radius": 122,
+   "active_skill_area_of_effect_radius": 124,
    "skill_ignited_ground_effect_duration_ms": 34
   },
   "data/statdescriptions/specific_skill_stat_descriptions/conductive_runes/statset_0.csd": {
-   "active_skill_area_of_effect_radius": 123,
-   "skill_effect_duration": 46
+   "active_skill_area_of_effect_radius": 125,
+   "skill_effect_duration": 48
   },
   "data/statdescriptions/specific_skill_stat_descriptions/conductive_runes/statset_1.csd": {
    "active_skill_area_of_effect_radius": 0
   },
   "data/statdescriptions/specific_skill_stat_descriptions/consecrate.csd": {
-   "active_skill_area_of_effect_radius": 124,
-   "skill_ground_effect_duration": 125
+   "active_skill_area_of_effect_radius": 126,
+   "skill_ground_effect_duration": 127
   },
   "data/statdescriptions/specific_skill_stat_descriptions/contagion.csd": {
-   "active_skill_area_of_effect_radius": 126,
-   "skill_effect_duration": 91
+   "active_skill_area_of_effect_radius": 128,
+   "skill_effect_duration": 93
   },
   "data/statdescriptions/specific_skill_stat_descriptions/contingency_plan.csd": {
-   "contingency_plan_additional_traps_to_attempt_to_throw": 127,
-   "contingency_plan_additional_max_number_of_active_traps": 128,
-   "contingency_plan_trap_cooldown_speed_granted_+%": 129,
+   "contingency_plan_additional_traps_to_attempt_to_throw": 129,
+   "contingency_plan_additional_max_number_of_active_traps": 130,
+   "contingency_plan_trap_cooldown_speed_granted_+%": 131,
    "skill_effect_duration": 25
   },
   "data/statdescriptions/specific_skill_stat_descriptions/convalescence_active.csd": {
    "skill_effect_duration": 25
   },
   "data/statdescriptions/specific_skill_stat_descriptions/corpse_beetles.csd": {
-   "virtual_cooldown_modifiable_repeat_interval_ms": 130
+   "virtual_cooldown_modifiable_repeat_interval_ms": 132
   },
   "data/statdescriptions/specific_skill_stat_descriptions/corpse_cloud/statset_0.csd": {
    "active_skill_area_of_effect_radius": 0,
-   "skill_ground_effect_duration": 131
+   "skill_ground_effect_duration": 133
   },
   "data/statdescriptions/specific_skill_stat_descriptions/covenant_of_beidat.csd": {
-   "active_skill_area_of_effect_radius": 132,
-   "skill_effect_duration": 133
+   "active_skill_area_of_effect_radius": 134,
+   "skill_effect_duration": 135
   },
   "data/statdescriptions/specific_skill_stat_descriptions/covenant_of_ghorr.csd": {
-   "active_skill_area_of_effect_radius": 132,
-   "skill_effect_duration": 133
+   "active_skill_area_of_effect_radius": 134,
+   "skill_effect_duration": 135
   },
   "data/statdescriptions/specific_skill_stat_descriptions/covenant_of_ktash.csd": {
-   "active_skill_area_of_effect_radius": 132,
-   "skill_effect_duration": 133
+   "active_skill_area_of_effect_radius": 134,
+   "skill_effect_duration": 135
   },
   "data/statdescriptions/specific_skill_stat_descriptions/crackling_palm/statset_1.csd": {
-   "active_skill_area_of_effect_radius": 134
+   "active_skill_area_of_effect_radius": 136
   },
   "data/statdescriptions/specific_skill_stat_descriptions/create_illusion.csd": {
-   "chance_to_gain_1_more_charge_%": 135,
-   "skill_effect_duration": 136
+   "chance_to_gain_1_more_charge_%": 137,
+   "skill_effect_duration": 138
   },
   "data/statdescriptions/specific_skill_stat_descriptions/create_mirage.csd": {
-   "skill_effect_duration": 137
+   "skill_effect_duration": 139
   },
   "data/statdescriptions/specific_skill_stat_descriptions/create_mirage_deadeye.csd": {
-   "skill_effect_duration": 137
+   "skill_effect_duration": 139
   },
   "data/statdescriptions/specific_skill_stat_descriptions/create_void_illusion.csd": {
    "active_skill_area_of_effect_radius": 0,
-   "skill_effect_duration": 138
+   "skill_effect_duration": 140
   },
   "data/statdescriptions/specific_skill_stat_descriptions/crushing_earth.csd": {
-   "active_skill_area_of_effect_radius": 38
+   "active_skill_area_of_effect_radius": 40
   },
   "data/statdescriptions/specific_skill_stat_descriptions/crushing_fear/statset_1.csd": {
-   "active_skill_area_of_effect_radius": 38
+   "active_skill_area_of_effect_radius": 40
   },
   "data/statdescriptions/specific_skill_stat_descriptions/cultural_banner_kalguur_rune/statset_0.csd": {
-   "active_skill_area_of_effect_radius": 139
+   "active_skill_area_of_effect_radius": 141
   },
   "data/statdescriptions/specific_skill_stat_descriptions/cultural_banner_karui.csd": {
    "active_skill_area_of_effect_radius": 0
   },
   "data/statdescriptions/specific_skill_stat_descriptions/cultural_banner_maraketh.csd": {
-   "active_skill_area_of_effect_radius": 140,
-   "sandstorm_swipe_storm_radius_+_per_stage": 141
+   "active_skill_area_of_effect_radius": 142,
+   "sandstorm_swipe_storm_radius_+_per_stage": 143
   },
   "data/statdescriptions/specific_skill_stat_descriptions/cultural_banner_vaal.csd": {
-   "active_skill_area_of_effect_radius": 142
+   "active_skill_area_of_effect_radius": 144
   },
   "data/statdescriptions/specific_skill_stat_descriptions/cyclone/statset_0.csd": {
-   "twister_gain_%_elemental_damage_of_corresponding_type": 143
+   "twister_gain_%_elemental_damage_of_corresponding_type": 145
   },
   "data/statdescriptions/specific_skill_stat_descriptions/cyclone/statset_1.csd": {
-   "sand_disk_hit_frequency_ms": 144,
-   "active_skill_area_of_effect_radius": 54,
-   "skill_effect_duration": 145
+   "sand_disk_hit_frequency_ms": 146,
+   "active_skill_area_of_effect_radius": 56,
+   "skill_effect_duration": 147
   },
   "data/statdescriptions/specific_skill_stat_descriptions/cyclone/statset_2.csd": {
-   "active_skill_area_of_effect_radius": 146
+   "active_skill_area_of_effect_radius": 148
   },
   "data/statdescriptions/specific_skill_stat_descriptions/dancing_mirages.csd": {
-   "temporal_rift_maximum_snapshots": 147,
-   "temporal_rift_snapshot_interval": 148,
-   "gain_x_tailwind_stacks_on_skill_use": 149
+   "temporal_rift_maximum_snapshots": 149,
+   "temporal_rift_snapshot_interval": 150,
+   "gain_x_tailwind_stacks_on_skill_use": 151
   },
   "data/statdescriptions/specific_skill_stat_descriptions/dark_effigy_projectile.csd": {
-   "active_skill_secondary_area_of_effect_radius": 150
+   "active_skill_secondary_area_of_effect_radius": 152
   },
   "data/statdescriptions/specific_skill_stat_descriptions/defiance_banner.csd": {
-   "active_skill_area_of_effect_radius": 151,
-   "skill_aura_buff_armour_evasion_+%_final_magnitude_to_apply": 152,
-   "skill_aura_buff_movement_speed_+%_magnitude_to_apply": 153,
-   "skill_effect_duration": 154
+   "active_skill_area_of_effect_radius": 153,
+   "skill_aura_buff_armour_evasion_+%_final_magnitude_to_apply": 154,
+   "skill_aura_buff_movement_speed_+%_magnitude_to_apply": 155,
+   "skill_effect_duration": 156
   },
   "data/statdescriptions/specific_skill_stat_descriptions/demon_form.csd": {
-   "demon_form_grants_cast_speed_+%": 155,
-   "demon_form_grants_spell_gem_level_+": 156,
-   "demon_form_life_loss_per_minute_per_stack": 157,
-   "demon_form_spell_damage_+%_final_per_stack": 158,
-   "max_demon_form_stacks": 159
+   "demon_form_grants_cast_speed_+%": 157,
+   "demon_form_grants_spell_gem_level_+": 158,
+   "demon_form_life_loss_per_minute_per_stack": 159,
+   "demon_form_spell_damage_+%_final_per_stack": 160,
+   "max_demon_form_stacks": 161
   },
   "data/statdescriptions/specific_skill_stat_descriptions/despair.csd": {
-   "skill_curse_chaos_damage_resistance_%_magnitude_to_apply": 160,
-   "active_skill_area_of_effect_radius": 161
+   "skill_curse_chaos_damage_resistance_%_magnitude_to_apply": 162,
+   "active_skill_area_of_effect_radius": 163
   },
   "data/statdescriptions/specific_skill_stat_descriptions/detonate_dead.csd": {
    "active_skill_area_of_effect_radius": 0
@@ -4863,77 +4867,77 @@
    "active_skill_area_of_effect_radius": 0
   },
   "data/statdescriptions/specific_skill_stat_descriptions/detonating_arrow.csd": {
-   "active_skill_secondary_area_of_effect_radius": 85,
-   "virtual_detonating_arrow_max_number_of_stages": 162
+   "active_skill_secondary_area_of_effect_radius": 87,
+   "virtual_detonating_arrow_max_number_of_stages": 164
   },
   "data/statdescriptions/specific_skill_stat_descriptions/discipline.csd": {
-   "skill_aura_buff_energy_shield_recharge_rate_+%_magnitude_to_apply": 163,
-   "skill_aura_buff_total_maximum_energy_shield_+_magnitude_to_apply": 164
+   "skill_aura_buff_energy_shield_recharge_rate_+%_magnitude_to_apply": 165,
+   "skill_aura_buff_total_maximum_energy_shield_+_magnitude_to_apply": 166
   },
   "data/statdescriptions/specific_skill_stat_descriptions/disengage.csd": {
-   "active_skill_area_of_effect_radius": 119
-  },
-  "data/statdescriptions/specific_skill_stat_descriptions/dominate.csd": {
-   "active_skill_area_of_effect_radius": 161,
-   "display_dominate_minion_damage_%_to_apply": 165,
-   "secondary_skill_effect_duration": 166
-  },
-  "data/statdescriptions/specific_skill_stat_descriptions/doom_blast.csd": {
    "active_skill_area_of_effect_radius": 121
   },
+  "data/statdescriptions/specific_skill_stat_descriptions/dominate.csd": {
+   "active_skill_area_of_effect_radius": 163,
+   "display_dominate_minion_damage_%_to_apply": 167,
+   "secondary_skill_effect_duration": 168
+  },
+  "data/statdescriptions/specific_skill_stat_descriptions/doom_blast.csd": {
+   "active_skill_area_of_effect_radius": 123
+  },
   "data/statdescriptions/specific_skill_stat_descriptions/dread_banner.csd": {
-   "active_skill_area_of_effect_radius": 151,
-   "skill_aura_buff_additional_maximum_all_elemental_resistances_%_magnitude_to_apply": 167,
-   "skill_aura_buff_ailment_threshold_+%_final_magnitude_to_apply": 168,
-   "skill_aura_buff_flask_charge_per_min_magnitude_to_apply": 169,
-   "skill_effect_duration": 154
+   "active_skill_area_of_effect_radius": 153,
+   "skill_aura_buff_additional_maximum_all_elemental_resistances_%_magnitude_to_apply": 169,
+   "skill_aura_buff_ailment_threshold_+%_final_magnitude_to_apply": 170,
+   "skill_aura_buff_flask_charge_per_min_magnitude_to_apply": 171,
+   "skill_effect_duration": 156
   },
   "data/statdescriptions/specific_skill_stat_descriptions/duplicity.csd": {
-   "active_skill_area_of_effect_radius": 170
+   "active_skill_area_of_effect_radius": 172
   },
   "data/statdescriptions/specific_skill_stat_descriptions/earthquake/statset_0.csd": {
-   "active_skill_area_of_effect_radius": 38,
-   "active_skill_tertiary_area_of_effect_radius": 171,
-   "skill_effect_duration": 172
+   "active_skill_area_of_effect_radius": 40,
+   "active_skill_tertiary_area_of_effect_radius": 173,
+   "skill_effect_duration": 174
   },
   "data/statdescriptions/specific_skill_stat_descriptions/earthquake/statset_1.csd": {
-   "active_skill_area_of_effect_radius": 173
+   "active_skill_area_of_effect_radius": 175
   },
   "data/statdescriptions/specific_skill_stat_descriptions/earthshatter/statset_0.csd": {
-   "active_skill_area_of_effect_radius": 174,
-   "skill_effect_duration": 175,
-   "virtual_spike_slam_max_spikes": 176
+   "active_skill_area_of_effect_radius": 176,
+   "skill_effect_duration": 177,
+   "virtual_spike_slam_max_spikes": 178
   },
   "data/statdescriptions/specific_skill_stat_descriptions/earthshatter/statset_1.csd": {
    "active_skill_area_of_effect_radius": 0
   },
   "data/statdescriptions/specific_skill_stat_descriptions/echoing_strikes.csd": {
-   "skill_effect_duration": 177
-  },
-  "data/statdescriptions/specific_skill_stat_descriptions/electrocuting_arrow.csd": {
-   "electrocuting_arrow_%_damage_gained_as_extra_lightning_on_debuffed_target": 178,
    "skill_effect_duration": 179
   },
+  "data/statdescriptions/specific_skill_stat_descriptions/electrocuting_arrow.csd": {
+   "electrocuting_arrow_%_damage_gained_as_extra_lightning_on_debuffed_target": 180,
+   "skill_effect_duration": 181
+  },
   "data/statdescriptions/specific_skill_stat_descriptions/electrocution_trap.csd": {
-   "active_skill_area_of_effect_radius": 121
+   "active_skill_area_of_effect_radius": 123
   },
   "data/statdescriptions/specific_skill_stat_descriptions/elemental_conflux.csd": {
-   "skill_effect_duration": 180,
-   "skill_elemental_conflux_active_element_damage_+%_final": 181
+   "skill_effect_duration": 182,
+   "skill_elemental_conflux_active_element_damage_+%_final": 183
   },
   "data/statdescriptions/specific_skill_stat_descriptions/elemental_expression/statset_0.csd": {
-   "chance_to_be_trigger_elemental_expression_%": 182
+   "chance_to_be_trigger_elemental_expression_%": 184
   },
   "data/statdescriptions/specific_skill_stat_descriptions/elemental_expression/statset_1.csd": {
-   "active_skill_area_of_effect_radius": 183
+   "active_skill_area_of_effect_radius": 185
   },
   "data/statdescriptions/specific_skill_stat_descriptions/elemental_storm.csd": {
-   "active_skill_area_of_effect_radius": 184,
-   "skill_effect_duration": 185
+   "active_skill_area_of_effect_radius": 186,
+   "skill_effect_duration": 187
   },
   "data/statdescriptions/specific_skill_stat_descriptions/elemental_sundering/statset_0.csd": {
-   "active_skill_area_of_effect_radius": 102,
-   "elemental_sundering_number_of_explosion_allowed": 186
+   "active_skill_area_of_effect_radius": 104,
+   "elemental_sundering_number_of_explosion_allowed": 188
   },
   "data/statdescriptions/specific_skill_stat_descriptions/elemental_sundering/statset_1.csd": {
    "active_skill_area_of_effect_radius": 0
@@ -4948,62 +4952,62 @@
    "active_skill_area_of_effect_radius": 0
   },
   "data/statdescriptions/specific_skill_stat_descriptions/elemental_weakness.csd": {
-   "active_skill_area_of_effect_radius": 161,
-   "skill_curse_all_elements_resistance_%_magnitude_to_apply": 187
+   "active_skill_area_of_effect_radius": 163,
+   "skill_curse_all_elements_resistance_%_magnitude_to_apply": 189
   },
   "data/statdescriptions/specific_skill_stat_descriptions/ember_fusillade/statset_0.csd": {
-   "blazing_cluster_maximum_number_of_projectiles_allowed": 188,
-   "skill_effect_duration": 189,
-   "total_number_of_projectiles_to_fire_from_stats": 190
+   "blazing_cluster_maximum_number_of_projectiles_allowed": 190,
+   "skill_effect_duration": 191,
+   "total_number_of_projectiles_to_fire_from_stats": 192
   },
   "data/statdescriptions/specific_skill_stat_descriptions/emergency_reload.csd": {
-   "emergency_reload_damage_+%_final": 191,
-   "skill_effect_duration": 192
+   "emergency_reload_damage_+%_final": 193,
+   "skill_effect_duration": 194
   },
   "data/statdescriptions/specific_skill_stat_descriptions/empower_barrage.csd": {
-   "skill_effect_duration": 192
+   "skill_effect_duration": 194
   },
   "data/statdescriptions/specific_skill_stat_descriptions/encase_in_jade.csd": {
-   "skill_effect_duration": 193
-  },
-  "data/statdescriptions/specific_skill_stat_descriptions/enervating_nova.csd": {
-   "new_shock_nova_distance_based_damage_+%_final": 194,
    "skill_effect_duration": 195
   },
+  "data/statdescriptions/specific_skill_stat_descriptions/enervating_nova.csd": {
+   "new_shock_nova_distance_based_damage_+%_final": 196,
+   "skill_effect_duration": 197
+  },
   "data/statdescriptions/specific_skill_stat_descriptions/enfeeble.csd": {
-   "active_skill_area_of_effect_radius": 161,
-   "skill_curse_damage_+%_final_magnitude_to_apply": 196,
-   "skill_curse_damage_+%_final_vs_unique_magnitude_to_apply": 197
+   "active_skill_area_of_effect_radius": 163,
+   "skill_curse_damage_+%_final_magnitude_to_apply": 198,
+   "skill_curse_damage_+%_final_vs_unique_magnitude_to_apply": 199
   },
   "data/statdescriptions/specific_skill_stat_descriptions/engulfed_in_darkness.csd": {
-   "skill_effect_duration": 198
+   "skill_effect_duration": 200
   },
   "data/statdescriptions/specific_skill_stat_descriptions/entangle/statset_0.csd": {
-   "active_skill_area_of_effect_radius": 199,
-   "active_skill_secondary_area_of_effect_radius": 200,
-   "entangle_apply_vines_every_X_ms": 201,
-   "entangle_duration_speed_+%_when_wet": 202,
-   "skill_effect_duration": 37
+   "active_skill_area_of_effect_radius": 201,
+   "active_skill_secondary_area_of_effect_radius": 202,
+   "entangle_apply_vines_every_X_ms": 203,
+   "entangle_duration_speed_+%_when_wet": 204,
+   "skill_effect_duration": 39
   },
   "data/statdescriptions/specific_skill_stat_descriptions/entangle/statset_1.csd": {
-   "active_skill_area_of_effect_radius": 203,
-   "entangle_base_movement_speed_+%_final_per_applied_stack": 204,
-   "entangle_vine_duration_ms": 205,
-   "entangle_vines_maximum_number_of_vines_allowed": 206,
-   "entangle_vines_additional_number_of_vines_allowed_when_wet": 207
+   "active_skill_area_of_effect_radius": 205,
+   "entangle_base_movement_speed_+%_final_per_applied_stack": 206,
+   "entangle_vine_duration_ms": 207,
+   "entangle_vines_maximum_number_of_vines_allowed": 208,
+   "entangle_vines_additional_number_of_vines_allowed_when_wet": 209
   },
   "data/statdescriptions/specific_skill_stat_descriptions/escape_shot.csd": {
-   "active_skill_area_of_effect_radius": 38
+   "active_skill_area_of_effect_radius": 40
   },
   "data/statdescriptions/specific_skill_stat_descriptions/essence_drain.csd": {
-   "skill_effect_duration": 91
+   "skill_effect_duration": 93
   },
   "data/statdescriptions/specific_skill_stat_descriptions/eternal_rage.csd": {
-   "ceaseless_rage_base_rage_regeneration_per_minute": 208
+   "ceaseless_rage_base_rage_regeneration_per_minute": 210
   },
   "data/statdescriptions/specific_skill_stat_descriptions/ethereal_knives/statset_1.csd": {
-   "display_main_hand_number_of_impales_to_inflict": 209,
-   "display_off_hand_number_of_impales_to_inflict": 210
+   "display_main_hand_number_of_impales_to_inflict": 211,
+   "display_off_hand_number_of_impales_to_inflict": 212
   },
   "data/statdescriptions/specific_skill_stat_descriptions/exploding_poison_toad.csd": {
    "active_skill_area_of_effect_radius": 0
@@ -5013,23 +5017,23 @@
   },
   "data/statdescriptions/specific_skill_stat_descriptions/explosive_grenade.csd": {
    "active_skill_area_of_effect_radius": 0,
-   "grenade_fuse_duration": 117
+   "grenade_fuse_duration": 119
   },
   "data/statdescriptions/specific_skill_stat_descriptions/explosive_shot.csd": {
    "active_skill_area_of_effect_radius": 0
   },
   "data/statdescriptions/specific_skill_stat_descriptions/explosive_spear/statset_0.csd": {
-   "number_of_remote_spear_mines_allowed": 211,
-   "number_of_thrown_remote_spears_allowed": 212,
-   "skill_effect_duration": 213
+   "number_of_remote_spear_mines_allowed": 213,
+   "number_of_thrown_remote_spears_allowed": 214,
+   "skill_effect_duration": 215
   },
   "data/statdescriptions/specific_skill_stat_descriptions/explosive_spear/statset_1.csd": {
    "active_skill_area_of_effect_radius": 0
   },
   "data/statdescriptions/specific_skill_stat_descriptions/explosive_spear/statset_2.csd": {
-   "active_skill_area_of_effect_radius": 214,
-   "active_skill_secondary_area_of_effect_radius": 215,
-   "active_skill_tertiary_area_of_effect_radius": 216,
+   "active_skill_area_of_effect_radius": 216,
+   "active_skill_secondary_area_of_effect_radius": 217,
+   "active_skill_tertiary_area_of_effect_radius": 218,
    "skill_ignited_ground_effect_duration_ms": 34
   },
   "data/statdescriptions/specific_skill_stat_descriptions/explosive_transmutation/statset_0.csd": {
@@ -5048,40 +5052,40 @@
    "active_skill_area_of_effect_radius": 0
   },
   "data/statdescriptions/specific_skill_stat_descriptions/exsanguinate.csd": {
-   "blood_tendrils_beam_count": 217,
-   "skill_effect_duration": 91
+   "blood_tendrils_beam_count": 219,
+   "skill_effect_duration": 93
   },
   "data/statdescriptions/specific_skill_stat_descriptions/eye_of_winter_new.csd": {
-   "display_scaled_number_of_projectiles": 218
+   "display_scaled_number_of_projectiles": 220
   },
   "data/statdescriptions/specific_skill_stat_descriptions/falling_thunder.csd": {
-   "active_skill_area_of_effect_radius": 73,
-   "lightning_strike_base_number_of_projectiles_when_charged": 219,
-   "lightning_strike_damage_+%_final_per_power_charge": 220,
-   "lightning_strike_damage_+%_final_when_charged": 221,
-   "lightning_strike_base_number_of_projectiles_per_power_charge": 222
+   "active_skill_area_of_effect_radius": 75,
+   "lightning_strike_base_number_of_projectiles_when_charged": 221,
+   "lightning_strike_damage_+%_final_per_power_charge": 222,
+   "lightning_strike_damage_+%_final_when_charged": 223,
+   "lightning_strike_base_number_of_projectiles_per_power_charge": 224
   },
   "data/statdescriptions/specific_skill_stat_descriptions/fangs_of_agnar/statset_0.csd": {
-   "active_skill_area_of_effect_radius": 223
+   "active_skill_area_of_effect_radius": 225
   },
   "data/statdescriptions/specific_skill_stat_descriptions/fangs_of_agnar/statset_1.csd": {
    "active_skill_area_of_effect_radius": 0,
-   "skill_effect_duration": 224,
-   "wall_maximum_length": 225
+   "skill_effect_duration": 226,
+   "wall_maximum_length": 227
   },
   "data/statdescriptions/specific_skill_stat_descriptions/fangs_of_agnar/statset_2.csd": {
-   "active_skill_area_of_effect_radius": 226
+   "active_skill_area_of_effect_radius": 228
   },
   "data/statdescriptions/specific_skill_stat_descriptions/fangs_of_frost.csd": {
-   "active_skill_area_of_effect_radius": 227
+   "active_skill_area_of_effect_radius": 229
   },
   "data/statdescriptions/specific_skill_stat_descriptions/feast_of_flesh.csd": {
-   "active_skill_area_of_effect_radius": 228
+   "active_skill_area_of_effect_radius": 230
   },
   "data/statdescriptions/specific_skill_stat_descriptions/ferocious_roar.csd": {
    "active_skill_area_of_effect_radius": 9,
-   "bear_warcry_gain_X_centirage_per_enemy_power": 229,
-   "display_warcry_grant_break_X_armour_on_hit": 230
+   "bear_warcry_gain_X_centirage_per_enemy_power": 231,
+   "display_warcry_grant_break_X_armour_on_hit": 232
   },
   "data/statdescriptions/specific_skill_stat_descriptions/fire_trap.csd": {
    "active_skill_area_of_effect_radius": 0
@@ -5093,116 +5097,116 @@
    "active_skill_area_of_effect_radius": 0
   },
   "data/statdescriptions/specific_skill_stat_descriptions/firestorm/statset_0.csd": {
-   "active_skill_area_of_effect_radius": 38,
-   "active_skill_secondary_area_of_effect_radius": 231,
-   "fire_storm_fireball_delay_ms": 232,
-   "firestorm_bolt_frequency_+%_if_consumed_fire_infusion": 233,
-   "firestorm_damage_+%_final_if_consumed_fire_infusion": 234,
-   "firestorm_secondary_radius_+_if_consumed_fire_infusion": 235,
-   "skill_effect_duration": 185
+   "active_skill_area_of_effect_radius": 40,
+   "active_skill_secondary_area_of_effect_radius": 233,
+   "fire_storm_fireball_delay_ms": 234,
+   "firestorm_bolt_frequency_+%_if_consumed_fire_infusion": 235,
+   "firestorm_damage_+%_final_if_consumed_fire_infusion": 236,
+   "firestorm_secondary_radius_+_if_consumed_fire_infusion": 237,
+   "skill_effect_duration": 187
   },
   "data/statdescriptions/specific_skill_stat_descriptions/firestorm/statset_1.csd": {
-   "active_skill_area_of_effect_radius": 38,
-   "fire_storm_fireball_delay_ms": 232
+   "active_skill_area_of_effect_radius": 40,
+   "fire_storm_fireball_delay_ms": 234
   },
   "data/statdescriptions/specific_skill_stat_descriptions/firestorm/statset_2.csd": {
-   "active_skill_area_of_effect_radius": 38,
-   "fire_storm_fireball_delay_ms": 232
+   "active_skill_area_of_effect_radius": 40,
+   "fire_storm_fireball_delay_ms": 234
   },
   "data/statdescriptions/specific_skill_stat_descriptions/flame_effigy_projectile.csd": {
-   "active_skill_secondary_area_of_effect_radius": 150
+   "active_skill_secondary_area_of_effect_radius": 152
   },
   "data/statdescriptions/specific_skill_stat_descriptions/flame_wall.csd": {
-   "flame_wall_minimum_added_fire_damage": 236,
-   "flame_wall_projectiles_gain_all_damage_%_as_fire": 237,
-   "secondary_skill_effect_duration": 238,
-   "skill_effect_duration": 239
+   "flame_wall_minimum_added_fire_damage": 238,
+   "flame_wall_projectiles_gain_all_damage_%_as_fire": 239,
+   "secondary_skill_effect_duration": 240,
+   "skill_effect_duration": 241
   },
   "data/statdescriptions/specific_skill_stat_descriptions/flash_grenade.csd": {
    "active_skill_area_of_effect_radius": 0,
-   "grenade_fuse_duration": 117
+   "grenade_fuse_duration": 119
   },
   "data/statdescriptions/specific_skill_stat_descriptions/forge_hammer/statset_0.csd": {
-   "active_skill_area_of_effect_radius": 38,
-   "skill_effect_duration": 240
+   "active_skill_area_of_effect_radius": 40,
+   "skill_effect_duration": 242
   },
   "data/statdescriptions/specific_skill_stat_descriptions/forge_hammer/statset_1.csd": {
-   "forge_hammer_maximum_number_of_fissures": 241,
-   "skill_effect_duration": 37
+   "forge_hammer_maximum_number_of_fissures": 243,
+   "skill_effect_duration": 39
   },
   "data/statdescriptions/specific_skill_stat_descriptions/forge_of_the_redblade.csd": {
-   "active_skill_area_of_effect_radius": 242,
-   "skill_effect_duration": 243
+   "active_skill_area_of_effect_radius": 244,
+   "skill_effect_duration": 245
   },
   "data/statdescriptions/specific_skill_stat_descriptions/forge_of_the_redblade_eruption.csd": {
-   "active_skill_area_of_effect_radius": 244
+   "active_skill_area_of_effect_radius": 246
   },
   "data/statdescriptions/specific_skill_stat_descriptions/forge_of_the_redblade_flare.csd": {
-   "active_skill_area_of_effect_radius": 245
+   "active_skill_area_of_effect_radius": 247
   },
   "data/statdescriptions/specific_skill_stat_descriptions/fortifying_cry.csd": {
    "active_skill_area_of_effect_radius": 9,
-   "secondary_skill_effect_duration": 246,
-   "shielding_cry_an_additional_empowered_attack_per_X_mp": 247,
-   "shielding_cry_grant_X_guard_per_5_mp": 248
+   "secondary_skill_effect_duration": 248,
+   "shielding_cry_an_additional_empowered_attack_per_X_mp": 249,
+   "shielding_cry_grant_X_guard_per_5_mp": 250
   },
   "data/statdescriptions/specific_skill_stat_descriptions/fortifying_cry_shockwave.csd": {
-   "active_skill_area_of_effect_radius": 119
+   "active_skill_area_of_effect_radius": 121
   },
   "data/statdescriptions/specific_skill_stat_descriptions/fragmentation_rounds/statset_1.csd": {
    "active_skill_area_of_effect_radius": 0
   },
   "data/statdescriptions/specific_skill_stat_descriptions/fragments_of_the_past/statset_0.csd": {
-   "active_skill_area_of_effect_radius": 249,
-   "skill_effect_duration": 250
+   "active_skill_area_of_effect_radius": 251,
+   "skill_effect_duration": 252
   },
   "data/statdescriptions/specific_skill_stat_descriptions/fragments_of_the_past/statset_1.csd": {
-   "active_skill_area_of_effect_radius": 38
+   "active_skill_area_of_effect_radius": 40
   },
   "data/statdescriptions/specific_skill_stat_descriptions/freezing_mark.csd": {
-   "freezing_mark_hit_damage_freeze_multiplier_+%_final": 251,
-   "secondary_skill_effect_duration": 252,
+   "freezing_mark_hit_damage_freeze_multiplier_+%_final": 253,
+   "secondary_skill_effect_duration": 254,
    "skill_effect_duration": 30
   },
   "data/statdescriptions/specific_skill_stat_descriptions/freezing_salvo.csd": {
-   "active_skill_area_of_effect_radius": 38
+   "active_skill_area_of_effect_radius": 40
   },
   "data/statdescriptions/specific_skill_stat_descriptions/freezing_trap.csd": {
    "active_skill_area_of_effect_radius": 0,
-   "freezing_trap_number_of_secondary_explosions": 253
+   "freezing_trap_number_of_secondary_explosions": 255
   },
   "data/statdescriptions/specific_skill_stat_descriptions/frost_bolt.csd": {
    "active_skill_area_of_effect_radius": 0,
-   "active_skill_secondary_area_of_effect_radius": 254
+   "active_skill_secondary_area_of_effect_radius": 256
   },
   "data/statdescriptions/specific_skill_stat_descriptions/frost_bomb.csd": {
-   "active_skill_all_elemental_exposure_magnitude": 255,
-   "active_skill_area_of_effect_radius": 256,
-   "frost_bomb_exposure_does_not_apply_to_enemies_of_level_higher_than_X": 257,
-   "secondary_skill_effect_duration": 258,
-   "skill_effect_duration": 259
+   "active_skill_all_elemental_exposure_magnitude": 257,
+   "active_skill_area_of_effect_radius": 258,
+   "frost_bomb_exposure_does_not_apply_to_enemies_of_level_higher_than_X": 259,
+   "secondary_skill_effect_duration": 260,
+   "skill_effect_duration": 261
   },
   "data/statdescriptions/specific_skill_stat_descriptions/frost_darts/statset_1.csd": {
    "active_skill_area_of_effect_radius": 0,
-   "frost_darts_explode_creates_X_mortars": 260
+   "frost_darts_explode_creates_X_mortars": 262
   },
   "data/statdescriptions/specific_skill_stat_descriptions/frost_darts/statset_2.csd": {
-   "active_skill_area_of_effect_radius": 38
+   "active_skill_area_of_effect_radius": 40
   },
   "data/statdescriptions/specific_skill_stat_descriptions/frost_wall_new/statset_0.csd": {
    "active_skill_area_of_effect_radius": 0,
-   "skill_effect_duration": 224,
-   "wall_maximum_length": 225
+   "skill_effect_duration": 226,
+   "wall_maximum_length": 227
   },
   "data/statdescriptions/specific_skill_stat_descriptions/frost_wall_new/statset_1.csd": {
-   "active_skill_secondary_area_of_effect_radius": 85
+   "active_skill_secondary_area_of_effect_radius": 87
   },
   "data/statdescriptions/specific_skill_stat_descriptions/frostflame_nova.csd": {
-   "active_skill_area_of_effect_radius": 261
+   "active_skill_area_of_effect_radius": 263
   },
   "data/statdescriptions/specific_skill_stat_descriptions/frozen_locus/statset_0.csd": {
-   "number_of_frozen_locus_allowed": 262,
-   "skill_ground_effect_duration": 263
+   "number_of_frozen_locus_allowed": 264,
+   "skill_ground_effect_duration": 265
   },
   "data/statdescriptions/specific_skill_stat_descriptions/frozen_locus/statset_1.csd": {
    "active_skill_area_of_effect_radius": 0
@@ -5211,113 +5215,116 @@
    "active_skill_area_of_effect_radius": 0
   },
   "data/statdescriptions/specific_skill_stat_descriptions/fulmination.csd": {
-   "skill_wrath_aura_shared_damage_+%_to_other_shocked_enemies_in_presence": 264
+   "skill_wrath_aura_shared_damage_+%_to_other_shocked_enemies_in_presence": 266
   },
   "data/statdescriptions/specific_skill_stat_descriptions/furious_slam.csd": {
-   "bear_slam_spend_X_rage_for_stronger_slam": 265,
-   "skill_ground_effect_duration": 266
+   "bear_slam_spend_X_rage_for_stronger_slam": 267,
+   "skill_ground_effect_duration": 268
   },
   "data/statdescriptions/specific_skill_stat_descriptions/future_past.csd": {
-   "secondary_skill_effect_duration": 267,
-   "skill_effect_duration": 268
+   "secondary_skill_effect_duration": 269,
+   "skill_effect_duration": 270
   },
   "data/statdescriptions/specific_skill_stat_descriptions/galvanic_field.csd": {
-   "active_skill_area_of_effect_radius": 269,
-   "galvanic_field_beam_delay_ms": 270,
-   "galvanic_field_shock_chance_+%_final": 271,
-   "skill_effect_duration": 272,
-   "virtual_galvanic_field_maximum_number_of_spheres": 273
+   "active_skill_area_of_effect_radius": 271,
+   "galvanic_field_beam_delay_ms": 272,
+   "galvanic_field_shock_chance_+%_final": 273,
+   "skill_effect_duration": 274,
+   "virtual_galvanic_field_maximum_number_of_spheres": 275
   },
   "data/statdescriptions/specific_skill_stat_descriptions/gas_arrow/statset_0.csd": {
-   "active_skill_area_of_effect_radius": 38
+   "active_skill_area_of_effect_radius": 40
   },
   "data/statdescriptions/specific_skill_stat_descriptions/gas_arrow/statset_1.csd": {
    "active_skill_area_of_effect_radius": 0,
-   "skill_ground_effect_duration": 131
+   "skill_ground_effect_duration": 133
   },
   "data/statdescriptions/specific_skill_stat_descriptions/gathering_storm/statset_2.csd": {
-   "active_skill_area_of_effect_radius": 119
+   "active_skill_area_of_effect_radius": 121
   },
   "data/statdescriptions/specific_skill_stat_descriptions/gathering_storm/statset_3.csd": {
-   "active_skill_area_of_effect_radius": 119
+   "active_skill_area_of_effect_radius": 121
   },
   "data/statdescriptions/specific_skill_stat_descriptions/gelid_palm/statset_1.csd": {
-   "active_skill_area_of_effect_radius": 274
+   "active_skill_area_of_effect_radius": 276
   },
   "data/statdescriptions/specific_skill_stat_descriptions/ghost_dance.csd": {
-   "virtual_cooldown_modifiable_repeat_interval_ms": 275,
-   "virtual_ghost_dance_max_stacks": 276
+   "virtual_cooldown_modifiable_repeat_interval_ms": 277,
+   "virtual_ghost_dance_max_stacks": 278
   },
   "data/statdescriptions/specific_skill_stat_descriptions/glacial_bolt.csd": {
    "active_skill_area_of_effect_radius": 0
   },
   "data/statdescriptions/specific_skill_stat_descriptions/glacial_cascade_attack.csd": {
-   "active_skill_area_of_effect_radius": 277,
-   "cascade_attack_total_distance": 278,
-   "upheaval_number_of_spikes": 279
+   "active_skill_area_of_effect_radius": 279,
+   "cascade_attack_total_distance": 280,
+   "upheaval_number_of_spikes": 281
   },
   "data/statdescriptions/specific_skill_stat_descriptions/glacial_lance/statset_0.csd": {
-   "active_skill_area_of_effect_radius": 44,
-   "secondary_skill_effect_duration": 280,
-   "skill_effect_duration": 281
+   "active_skill_area_of_effect_radius": 46,
+   "secondary_skill_effect_duration": 282,
+   "skill_effect_duration": 283
   },
   "data/statdescriptions/specific_skill_stat_descriptions/glacial_lance/statset_1.csd": {
-   "active_skill_area_of_effect_radius": 214
+   "active_skill_area_of_effect_radius": 216
   },
   "data/statdescriptions/specific_skill_stat_descriptions/gladiators_prowess/statset_1.csd": {
    "active_skill_area_of_effect_radius": 0
   },
   "data/statdescriptions/specific_skill_stat_descriptions/gladiators_prowess/statset_2.csd": {
-   "active_skill_area_of_effect_radius": 54,
-   "skill_effect_duration": 55
+   "active_skill_area_of_effect_radius": 56,
+   "skill_effect_duration": 57
   },
   "data/statdescriptions/specific_skill_stat_descriptions/grave_command.csd": {
-   "skill_effect_duration": 282
+   "skill_effect_duration": 284
+  },
+  "data/statdescriptions/specific_skill_stat_descriptions/graven_stakes.csd": {
+   "graven_stakes_explosion_hit_damage_+%_final_per_impale_on_attached_target": 285
   },
   "data/statdescriptions/specific_skill_stat_descriptions/grim_bargain.csd": {
-   "skill_buff_grants_gain_X_darkness_on_crit": 283
+   "skill_buff_grants_gain_X_darkness_on_crit": 286
   },
   "data/statdescriptions/specific_skill_stat_descriptions/grim_feast.csd": {
-   "grim_remnant_max_health_stored": 284,
-   "virtual_grim_remnant_health_stored_in_globe_%": 285
+   "grim_remnant_max_health_stored": 287,
+   "virtual_grim_remnant_health_stored_in_globe_%": 288
   },
   "data/statdescriptions/specific_skill_stat_descriptions/grim_pillars/statset_0.csd": {
-   "active_skill_area_of_effect_radius": 286,
-   "active_skill_secondary_area_of_effect_radius": 287,
-   "number_of_grim_pillars_allowed": 288,
-   "skill_ground_effect_duration": 289
+   "active_skill_area_of_effect_radius": 289,
+   "active_skill_secondary_area_of_effect_radius": 290,
+   "number_of_grim_pillars_allowed": 291,
+   "skill_ground_effect_duration": 292
   },
   "data/statdescriptions/specific_skill_stat_descriptions/grim_pillars/statset_1.csd": {
    "active_skill_area_of_effect_radius": 0
   },
   "data/statdescriptions/specific_skill_stat_descriptions/haemorrhage/statset_0.csd": {
-   "active_skill_area_of_effect_radius": 290
+   "active_skill_area_of_effect_radius": 293
   },
   "data/statdescriptions/specific_skill_stat_descriptions/haemorrhage/statset_1.csd": {
-   "active_skill_area_of_effect_radius": 290
+   "active_skill_area_of_effect_radius": 293
   },
   "data/statdescriptions/specific_skill_stat_descriptions/haemorrhage/statset_2.csd": {
    "active_skill_area_of_effect_radius": 0
   },
   "data/statdescriptions/specific_skill_stat_descriptions/hailstorm_rounds.csd": {
-   "active_skill_area_of_effect_radius": 38,
-   "active_skill_secondary_area_of_effect_radius": 291
+   "active_skill_area_of_effect_radius": 40,
+   "active_skill_secondary_area_of_effect_radius": 294
   },
   "data/statdescriptions/specific_skill_stat_descriptions/hailstorm_rounds_ammo.csd": {
-   "number_of_crossbow_bolts": 292
+   "number_of_crossbow_bolts": 295
   },
   "data/statdescriptions/specific_skill_stat_descriptions/hammer_of_the_gods.csd": {
-   "active_skill_area_of_effect_radius": 38,
-   "skill_unscalable_fall_time_ms": 293
+   "active_skill_area_of_effect_radius": 40,
+   "skill_unscalable_fall_time_ms": 296
   },
   "data/statdescriptions/specific_skill_stat_descriptions/harbinger_of_madness.csd": {
    "active_skill_area_of_effect_radius": 0
   },
   "data/statdescriptions/specific_skill_stat_descriptions/herald_of_ash.csd": {
    "active_skill_area_of_effect_radius": 0,
-   "herald_of_ash_%_overkill_damage_as_fire_attack_damage": 294,
-   "herald_of_ash_overkill_threshold_%": 295,
-   "skill_effect_duration": 296
+   "herald_of_ash_%_overkill_damage_as_fire_attack_damage": 297,
+   "herald_of_ash_overkill_threshold_%": 298,
+   "skill_effect_duration": 299
   },
   "data/statdescriptions/specific_skill_stat_descriptions/herald_of_blood.csd": {
    "active_skill_area_of_effect_radius": 0
@@ -5329,95 +5336,95 @@
    "active_skill_area_of_effect_radius": 0
   },
   "data/statdescriptions/specific_skill_stat_descriptions/herald_of_plague.csd": {
-   "herald_of_agony_poison_spread_on_kill_radius_base_magnitude_to_grant": 297,
-   "hinder_chance_%_on_spreading_poioson": 298
+   "herald_of_agony_poison_spread_on_kill_radius_base_magnitude_to_grant": 300,
+   "hinder_chance_%_on_spreading_poioson": 301
   },
   "data/statdescriptions/specific_skill_stat_descriptions/herald_of_thunder/statset_0.csd": {
-   "herald_of_thunder_storm_max_hits": 299
+   "herald_of_thunder_storm_max_hits": 302
   },
   "data/statdescriptions/specific_skill_stat_descriptions/herald_of_thunder/statset_1.csd": {
-   "active_skill_area_of_effect_radius": 134
+   "active_skill_area_of_effect_radius": 136
   },
   "data/statdescriptions/specific_skill_stat_descriptions/hexblast.csd": {
    "active_skill_area_of_effect_radius": 0,
-   "active_skill_secondary_area_of_effect_radius": 300,
-   "hexblast_area_of_effect_+%_final_while_curse_is_50%_expired": 301,
-   "hexblast_damage_+%_final_while_curse_is_50%_expired": 302,
-   "hexblast_maximum_number_of_explosions": 303
+   "active_skill_secondary_area_of_effect_radius": 303,
+   "hexblast_area_of_effect_+%_final_while_curse_is_50%_expired": 304,
+   "hexblast_damage_+%_final_while_curse_is_50%_expired": 305,
+   "hexblast_maximum_number_of_explosions": 306
   },
   "data/statdescriptions/specific_skill_stat_descriptions/high_velocity_rounds.csd": {
-   "active_skill_damage_+%_final_vs_unique_enemies": 304
+   "active_skill_damage_+%_final_vs_unique_enemies": 307
   },
   "data/statdescriptions/specific_skill_stat_descriptions/his_foul_emergence.csd": {
-   "active_skill_area_of_effect_radius": 305,
-   "skill_effect_duration": 306
+   "active_skill_area_of_effect_radius": 308,
+   "skill_effect_duration": 309
   },
   "data/statdescriptions/specific_skill_stat_descriptions/hollow_focus.csd": {
-   "active_skill_area_of_effect_radius": 119,
-   "active_skill_secondary_area_of_effect_radius": 307,
-   "secondary_skill_effect_duration": 308,
-   "virtual_cooldown_modifiable_repeat_interval_ms": 309,
-   "virtual_spectral_bells_maximum_active_bells": 310
+   "active_skill_area_of_effect_radius": 121,
+   "active_skill_secondary_area_of_effect_radius": 310,
+   "secondary_skill_effect_duration": 311,
+   "virtual_cooldown_modifiable_repeat_interval_ms": 312,
+   "virtual_spectral_bells_maximum_active_bells": 313
   },
   "data/statdescriptions/specific_skill_stat_descriptions/hollow_form.csd": {
-   "active_skill_area_of_effect_radius": 311,
-   "mantra_of_illusions_cloned_skill_mana_cost_%": 312,
-   "mantra_of_illusions_bonus_illusions_when_consuming_power_charge": 313
+   "active_skill_area_of_effect_radius": 314,
+   "mantra_of_illusions_cloned_skill_mana_cost_%": 315,
+   "mantra_of_illusions_bonus_illusions_when_consuming_power_charge": 316
   },
   "data/statdescriptions/specific_skill_stat_descriptions/hollow_resonance.csd": {
-   "active_skill_area_of_effect_radius": 119
+   "active_skill_area_of_effect_radius": 121
   },
   "data/statdescriptions/specific_skill_stat_descriptions/hollow_shell.csd": {
-   "skill_hollow_shell_spent_ward_%_to_grant_as_guard": 314,
-   "active_skill_area_of_effect_radius": 102,
-   "hollow_shell_per_target_cooldown_ms": 315,
-   "skill_effect_duration": 193
+   "skill_hollow_shell_spent_ward_%_to_grant_as_guard": 317,
+   "active_skill_area_of_effect_radius": 104,
+   "hollow_shell_per_target_cooldown_ms": 318,
+   "skill_effect_duration": 195
   },
   "data/statdescriptions/specific_skill_stat_descriptions/ice_fragments.csd": {
    "active_skill_area_of_effect_radius": 0
   },
   "data/statdescriptions/specific_skill_stat_descriptions/ice_nova/statset_0.csd": {
-   "active_skill_area_of_effect_radius": 316
+   "active_skill_area_of_effect_radius": 319
   },
   "data/statdescriptions/specific_skill_stat_descriptions/ice_nova/statset_2.csd": {
-   "active_skill_area_of_effect_radius": 227,
+   "active_skill_area_of_effect_radius": 229,
    "skill_chilled_ground_effect_duration_ms": 24
   },
   "data/statdescriptions/specific_skill_stat_descriptions/ice_shards.csd": {
    "active_skill_area_of_effect_radius": 0,
-   "permafrost_shard_damage_+%_final_after_1_second": 317,
-   "permafrost_shard_limit": 318,
-   "skill_effect_duration": 319
+   "permafrost_shard_damage_+%_final_after_1_second": 320,
+   "permafrost_shard_limit": 321,
+   "skill_effect_duration": 322
   },
   "data/statdescriptions/specific_skill_stat_descriptions/ice_tipped_arrows.csd": {
-   "skill_effect_duration": 192
+   "skill_effect_duration": 194
   },
   "data/statdescriptions/specific_skill_stat_descriptions/icestorm.csd": {
-   "active_skill_area_of_effect_radius": 38,
-   "active_skill_secondary_area_of_effect_radius": 231,
-   "fire_storm_fireball_delay_ms": 232,
-   "skill_effect_duration": 185
+   "active_skill_area_of_effect_radius": 40,
+   "active_skill_secondary_area_of_effect_radius": 233,
+   "fire_storm_fireball_delay_ms": 234,
+   "skill_effect_duration": 187
   },
   "data/statdescriptions/specific_skill_stat_descriptions/impurity.csd": {
-   "skill_aura_buff_chaos_damage_resistance_%_magnitude_to_apply": 320
+   "skill_aura_buff_chaos_damage_resistance_%_magnitude_to_apply": 323
   },
   "data/statdescriptions/specific_skill_stat_descriptions/incendiary_shot.csd": {
-   "active_skill_area_of_effect_radius": 321,
-   "ignite_duration_+%_per_shotgun_pellet_hit": 322
+   "active_skill_area_of_effect_radius": 324,
+   "ignite_duration_+%_per_shotgun_pellet_hit": 325
   },
   "data/statdescriptions/specific_skill_stat_descriptions/incinerate_player/statset_0.csd": {
-   "active_skill_area_of_effect_radius": 73,
-   "incinerate_fuel_gain_per_mana_spent": 323,
-   "incinerate_maximum_fuel": 324,
-   "incinerate_maximum_exposure_magnitude": 325,
-   "skill_effect_duration": 326
+   "active_skill_area_of_effect_radius": 75,
+   "incinerate_fuel_gain_per_mana_spent": 326,
+   "incinerate_maximum_fuel": 327,
+   "incinerate_maximum_exposure_magnitude": 328,
+   "skill_effect_duration": 329
   },
   "data/statdescriptions/specific_skill_stat_descriptions/incinerate_player/statset_1.csd": {
    "skill_ignited_ground_effect_duration_ms": 34
   },
   "data/statdescriptions/specific_skill_stat_descriptions/inevitable_agony.csd": {
-   "active_skill_area_of_effect_radius": 327,
-   "curse_pain_synchronisation_recorded_damage_%_to_apply": 328
+   "active_skill_area_of_effect_radius": 330,
+   "curse_pain_synchronisation_recorded_damage_%_to_apply": 331
   },
   "data/statdescriptions/specific_skill_stat_descriptions/infernal_cry.csd": {
    "active_skill_area_of_effect_radius": 9
@@ -5429,71 +5436,71 @@
    "active_skill_area_of_effect_radius": 9
   },
   "data/statdescriptions/specific_skill_stat_descriptions/into_the_breach.csd": {
-   "virtual_remnant_duration_ms": 329
+   "virtual_remnant_duration_ms": 332
   },
   "data/statdescriptions/specific_skill_stat_descriptions/into_the_shadows.csd": {
-   "active_skill_area_of_effect_radius": 330,
-   "secondary_skill_effect_duration": 331
+   "active_skill_area_of_effect_radius": 333,
+   "secondary_skill_effect_duration": 334
   },
   "data/statdescriptions/specific_skill_stat_descriptions/jagged_edge.csd": {
-   "skill_buff_grants_jagged_edge_melee_attack_minimum_added_physical_damage": 332,
-   "skill_buff_grants_jagged_edge_base_buff_duration_ms": 333,
-   "skill_buff_grants_maximum_jagged_edges_+": 334
+   "skill_buff_grants_jagged_edge_melee_attack_minimum_added_physical_damage": 335,
+   "skill_buff_grants_jagged_edge_base_buff_duration_ms": 336,
+   "skill_buff_grants_maximum_jagged_edges_+": 337
   },
   "data/statdescriptions/specific_skill_stat_descriptions/knockback_wave.csd": {
-   "active_skill_area_of_effect_radius": 335
+   "active_skill_area_of_effect_radius": 338
   },
   "data/statdescriptions/specific_skill_stat_descriptions/leap_slam.csd": {
-   "active_skill_area_of_effect_radius": 38,
-   "active_skill_consume_enemy_fully_broken_armour_to_gain_hit_damage_stun_multiplier_+%": 336
+   "active_skill_area_of_effect_radius": 40,
+   "active_skill_consume_enemy_fully_broken_armour_to_gain_hit_damage_stun_multiplier_+%": 339
   },
   "data/statdescriptions/specific_skill_stat_descriptions/leech_bearer_active.csd": {
-   "active_skill_area_of_effect_radius": 337,
-   "skill_effect_duration": 338
+   "active_skill_area_of_effect_radius": 340,
+   "skill_effect_duration": 341
   },
   "data/statdescriptions/specific_skill_stat_descriptions/leylines.csd": {
-   "skill_leylines_damage_+%_final": 339,
-   "skill_leylines_ward_degeneration_per_minute": 340,
-   "active_skill_area_of_effect_radius": 341,
-   "skill_leylines_respawn_time_ms": 342
+   "skill_leylines_damage_+%_final": 342,
+   "skill_leylines_ward_degeneration_per_minute": 343,
+   "active_skill_area_of_effect_radius": 344,
+   "skill_leylines_respawn_time_ms": 345
   },
   "data/statdescriptions/specific_skill_stat_descriptions/life_remnants.csd": {
-   "life_remnants_chance_to_spawn_orb_on_killing_enemy_%": 343,
-   "life_remnants_spawn_remnant_on_crit_vs_enemy_every_X_ms": 344,
-   "life_remnants_spawn_remnant_on_hit_vs_enemy_every_X_ms": 345,
-   "virtual_life_remnants_gain_per_globe": 346
+   "life_remnants_chance_to_spawn_orb_on_killing_enemy_%": 346,
+   "life_remnants_spawn_remnant_on_crit_vs_enemy_every_X_ms": 347,
+   "life_remnants_spawn_remnant_on_hit_vs_enemy_every_X_ms": 348,
+   "virtual_life_remnants_gain_per_globe": 349
   },
   "data/statdescriptions/specific_skill_stat_descriptions/lightless_stalker_eye_summon.csd": {
-   "minion_duration": 347
+   "minion_duration": 350
   },
   "data/statdescriptions/specific_skill_stat_descriptions/lightning_arrow/statset_0.csd": {
-   "active_skill_area_of_effect_radius": 348,
-   "lightning_arrow_maximum_number_of_extra_targets": 349
+   "active_skill_area_of_effect_radius": 351,
+   "lightning_arrow_maximum_number_of_extra_targets": 352
   },
   "data/statdescriptions/specific_skill_stat_descriptions/lightning_bolt.csd": {
-   "active_skill_area_of_effect_radius": 38
+   "active_skill_area_of_effect_radius": 40
   },
   "data/statdescriptions/specific_skill_stat_descriptions/lightning_conduit.csd": {
-   "active_skill_area_of_effect_radius": 73,
-   "lightning_conduit_x_additional_strikes_if_consumed_a_shock": 350
+   "active_skill_area_of_effect_radius": 75,
+   "lightning_conduit_x_additional_strikes_if_consumed_a_shock": 353
   },
   "data/statdescriptions/specific_skill_stat_descriptions/lightning_rod.csd": {
-   "active_skill_area_of_effect_radius": 277,
-   "lightning_rod_%_chance_for_additional_burst_on_landing": 351,
-   "number_of_lightning_rods_allowed": 352,
-   "skill_effect_duration": 353,
-   "virtual_lightning_rod_number_of_chains_allowed": 354
+   "active_skill_area_of_effect_radius": 279,
+   "lightning_rod_%_chance_for_additional_burst_on_landing": 354,
+   "number_of_lightning_rods_allowed": 355,
+   "skill_effect_duration": 356,
+   "virtual_lightning_rod_number_of_chains_allowed": 357
   },
   "data/statdescriptions/specific_skill_stat_descriptions/lightning_spear/statset_0.csd": {
-   "lightning_spear_additional_number_to_split_when_charged": 355,
-   "lightning_spear_damage_+%_final_when_charged": 356
+   "lightning_spear_additional_number_to_split_when_charged": 358,
+   "lightning_spear_damage_+%_final_when_charged": 359
   },
   "data/statdescriptions/specific_skill_stat_descriptions/lightning_spear/statset_1.csd": {
-   "active_skill_area_of_effect_radius": 357
+   "active_skill_area_of_effect_radius": 360
   },
   "data/statdescriptions/specific_skill_stat_descriptions/lightning_warp.csd": {
-   "active_skill_area_of_effect_radius": 47,
-   "secondary_skill_shocked_ground_effect_duration_ms": 48
+   "active_skill_area_of_effect_radius": 49,
+   "secondary_skill_shocked_ground_effect_duration_ms": 50
   },
   "data/statdescriptions/specific_skill_stat_descriptions/living_bomb_player.csd": {
    "active_skill_area_of_effect_radius": 0,
@@ -5501,1092 +5508,1102 @@
    "skill_effect_duration": 2
   },
   "data/statdescriptions/specific_skill_stat_descriptions/magma_barrier.csd": {
-   "skill_igneous_shield_grants_block_chance_+%": 358,
+   "skill_igneous_shield_grants_block_chance_+%": 361,
    "virtual_cooldown_modifiable_repeat_interval_ms": 17
   },
   "data/statdescriptions/specific_skill_stat_descriptions/magma_barrier_explosion.csd": {
-   "active_skill_area_of_effect_radius": 359
+   "active_skill_area_of_effect_radius": 362
   },
   "data/statdescriptions/specific_skill_stat_descriptions/magnetic_salvo/statset_0.csd": {
-   "active_skill_area_of_effect_radius": 38,
-   "total_number_of_projectiles_to_fire_from_stats": 360
+   "active_skill_area_of_effect_radius": 40,
+   "total_number_of_projectiles_to_fire_from_stats": 363
   },
   "data/statdescriptions/specific_skill_stat_descriptions/magnetic_salvo/statset_1.csd": {
    "active_skill_area_of_effect_radius": 0
   },
   "data/statdescriptions/specific_skill_stat_descriptions/malice.csd": {
-   "critical_chance_against_aura_apply_brittle_every_x_ms": 361,
-   "skill_effect_duration": 362
+   "critical_chance_against_aura_apply_brittle_every_x_ms": 364,
+   "skill_effect_duration": 365
   },
   "data/statdescriptions/specific_skill_stat_descriptions/mana_remnants.csd": {
-   "mana_remnants_chance_to_spawn_orb_on_killing_enemy_with_elemental_ailment_%": 363,
-   "mana_remnants_spawn_remnant_on_crit_vs_elemental_ailment_enemy_every_X_ms": 364,
-   "virtual_mana_remnants_mana_gain_per_globe": 365
+   "mana_remnants_chance_to_spawn_orb_on_killing_enemy_with_elemental_ailment_%": 366,
+   "mana_remnants_spawn_remnant_on_crit_vs_elemental_ailment_enemy_every_X_ms": 367,
+   "virtual_mana_remnants_mana_gain_per_globe": 368
   },
   "data/statdescriptions/specific_skill_stat_descriptions/mana_tempest.csd": {
-   "mana_costing_lightning_spells_number_of_additional_beam_chains": 366,
-   "mana_costing_lightning_spells_number_of_additional_beam_splits": 367,
-   "mana_costing_lightning_spells_projectiles_fork": 368,
-   "mana_tempest_mana_cost_%_to_add_to_cost_per_second": 369
+   "mana_costing_lightning_spells_number_of_additional_beam_chains": 369,
+   "mana_costing_lightning_spells_number_of_additional_beam_splits": 370,
+   "mana_costing_lightning_spells_projectiles_fork": 371,
+   "mana_tempest_mana_cost_%_to_add_to_cost_per_second": 372
   },
   "data/statdescriptions/specific_skill_stat_descriptions/manifest_rune.csd": {
-   "minion_duration": 370
+   "minion_duration": 373
   },
   "data/statdescriptions/specific_skill_stat_descriptions/mantra_of_destruction.csd": {
-   "secondary_skill_effect_duration": 371,
-   "skill_effect_duration": 192
+   "secondary_skill_effect_duration": 374,
+   "skill_effect_duration": 194
   },
   "data/statdescriptions/specific_skill_stat_descriptions/meta_deadeye_marks.csd": {
-   "active_skill_area_of_effect_radius": 372
+   "active_skill_area_of_effect_radius": 375
   },
   "data/statdescriptions/specific_skill_stat_descriptions/midnight_star/statset_0.csd": {
-   "midnight_star_gain_ice_seeds_equal_to_enemy_power_on_kill_with_critical_hit": 373,
-   "midnight_star_gain_x_ice_seeds_when_you_critically_hit_a_rare_or_unique_enemy": 374,
-   "midnight_star_attempt_to_consume_x_ice_seeds_to_create_an_ice_crystal_each_time_you_gain_ice_seeds": 375
+   "midnight_star_gain_ice_seeds_equal_to_enemy_power_on_kill_with_critical_hit": 376,
+   "midnight_star_gain_x_ice_seeds_when_you_critically_hit_a_rare_or_unique_enemy": 377,
+   "midnight_star_attempt_to_consume_x_ice_seeds_to_create_an_ice_crystal_each_time_you_gain_ice_seeds": 378
   },
   "data/statdescriptions/specific_skill_stat_descriptions/midnight_star/statset_1.csd": {
    "active_skill_area_of_effect_radius": 0,
-   "skill_effect_duration": 224,
-   "virtual_midnight_star_max_ice_crystals": 376
+   "skill_effect_duration": 226,
+   "virtual_midnight_star_max_ice_crystals": 379
   },
   "data/statdescriptions/specific_skill_stat_descriptions/mirror_of_refraction.csd": {
-   "mirror_of_refraction_limit": 377,
-   "skill_effect_duration": 378,
-   "total_number_of_projectiles_to_fire_from_stats": 379,
-   "virtual_cooldown_modifiable_repeat_interval_ms": 380
+   "mirror_of_refraction_limit": 380,
+   "skill_effect_duration": 381,
+   "total_number_of_projectiles_to_fire_from_stats": 382,
+   "virtual_cooldown_modifiable_repeat_interval_ms": 383
   },
   "data/statdescriptions/specific_skill_stat_descriptions/molten_blast/statset_0.csd": {
    "active_skill_area_of_effect_radius": 0
   },
   "data/statdescriptions/specific_skill_stat_descriptions/molten_blast/statset_1.csd": {
-   "total_number_of_projectiles_to_fire_from_stats": 381
+   "total_number_of_projectiles_to_fire_from_stats": 384
   },
   "data/statdescriptions/specific_skill_stat_descriptions/molten_crash/statset_0.csd": {
-   "active_skill_area_of_effect_radius": 38,
-   "skill_effect_duration": 37
+   "active_skill_area_of_effect_radius": 40,
+   "skill_effect_duration": 39
   },
   "data/statdescriptions/specific_skill_stat_descriptions/molten_forge/statset_0.csd": {
-   "number_of_anvils_allowed": 382,
-   "skill_effect_duration": 383,
-   "virtual_anvil_hit_limit": 384
+   "number_of_anvils_allowed": 385,
+   "skill_effect_duration": 386,
+   "virtual_anvil_hit_limit": 387
   },
   "data/statdescriptions/specific_skill_stat_descriptions/molten_forge/statset_1.csd": {
-   "active_skill_area_of_effect_radius": 119
+   "active_skill_area_of_effect_radius": 121
   },
   "data/statdescriptions/specific_skill_stat_descriptions/molten_forge_fall.csd": {
-   "active_skill_area_of_effect_radius": 38,
-   "skill_unscalable_fall_time_ms": 385
+   "active_skill_area_of_effect_radius": 40,
+   "skill_unscalable_fall_time_ms": 388
   },
   "data/statdescriptions/specific_skill_stat_descriptions/moment_of_vulnerability.csd": {
-   "active_skill_area_of_effect_radius": 386,
-   "skill_effect_duration": 387
+   "active_skill_area_of_effect_radius": 389,
+   "skill_effect_duration": 390
   },
   "data/statdescriptions/specific_skill_stat_descriptions/mounted_charge/statset_1.csd": {
    "active_skill_area_of_effect_radius": 0
   },
   "data/statdescriptions/specific_skill_stat_descriptions/mounted_charge/statset_2.csd": {
-   "active_skill_area_of_effect_radius": 151,
-   "skill_effect_duration": 154
+   "active_skill_area_of_effect_radius": 153,
+   "skill_effect_duration": 156
   },
   "data/statdescriptions/specific_skill_stat_descriptions/new_new_arctic_armour.csd": {
-   "active_skill_buff_stack_gain_frequency_ms": 388,
-   "virtual_maximum_number_of_arctic_armour_stationary_stacks": 389
+   "active_skill_buff_stack_gain_frequency_ms": 391,
+   "virtual_maximum_number_of_arctic_armour_stationary_stacks": 392
   },
   "data/statdescriptions/specific_skill_stat_descriptions/new_sunder/statset_0.csd": {
-   "active_skill_area_of_effect_radius": 110,
-   "skill_effect_duration": 390,
-   "sunder_armor_break_extra_magnitude": 391
+   "active_skill_area_of_effect_radius": 112,
+   "skill_effect_duration": 393,
+   "sunder_armor_break_extra_magnitude": 394
   },
   "data/statdescriptions/specific_skill_stat_descriptions/new_sunder/statset_1.csd": {
-   "active_skill_secondary_area_of_effect_radius": 392
+   "active_skill_secondary_area_of_effect_radius": 395
   },
   "data/statdescriptions/specific_skill_stat_descriptions/nightfall_embrace_the_fall.csd": {
-   "active_skill_area_of_effect_radius": 38
+   "active_skill_area_of_effect_radius": 40
   },
   "data/statdescriptions/specific_skill_stat_descriptions/nightfall_soaring_midnight.csd": {
-   "skill_effect_duration": 172
+   "skill_effect_duration": 174
   },
   "data/statdescriptions/specific_skill_stat_descriptions/nightmare.csd": {
-   "skill_effect_duration": 393
+   "skill_effect_duration": 396
   },
   "data/statdescriptions/specific_skill_stat_descriptions/null_trap.csd": {
    "active_skill_area_of_effect_radius": 0
   },
   "data/statdescriptions/specific_skill_stat_descriptions/oil_barrage/statset_0.csd": {
-   "active_skill_area_of_effect_radius": 394,
-   "skill_effect_duration": 395
+   "active_skill_area_of_effect_radius": 397,
+   "skill_effect_duration": 398
   },
   "data/statdescriptions/specific_skill_stat_descriptions/oil_barrage/statset_1.csd": {
-   "active_skill_area_of_effect_radius": 396,
-   "skill_ground_effect_duration": 397
+   "active_skill_area_of_effect_radius": 399,
+   "skill_ground_effect_duration": 400
   },
   "data/statdescriptions/specific_skill_stat_descriptions/oil_barrage/statset_2.csd": {
-   "active_skill_area_of_effect_radius": 38,
-   "skill_effect_duration": 395
+   "active_skill_area_of_effect_radius": 40,
+   "skill_effect_duration": 398
   },
   "data/statdescriptions/specific_skill_stat_descriptions/oil_grenade/statset_0.csd": {
-   "active_skill_area_of_effect_radius": 398,
-   "grenade_fuse_duration": 117,
-   "secondary_skill_effect_duration": 399
+   "active_skill_area_of_effect_radius": 401,
+   "grenade_fuse_duration": 119,
+   "secondary_skill_effect_duration": 402
   },
   "data/statdescriptions/specific_skill_stat_descriptions/oil_grenade/statset_1.csd": {
-   "active_skill_area_of_effect_radius": 396,
-   "secondary_skill_effect_duration": 400
+   "active_skill_area_of_effect_radius": 399,
+   "secondary_skill_effect_duration": 403
   },
   "data/statdescriptions/specific_skill_stat_descriptions/orb_of_storms.csd": {
-   "active_skill_secondary_area_of_effect_radius": 401,
-   "skill_effect_duration": 259
+   "active_skill_secondary_area_of_effect_radius": 404,
+   "skill_effect_duration": 261
   },
   "data/statdescriptions/specific_skill_stat_descriptions/overwhelming_presence.csd": {
-   "skill_overwhelming_pressure_aura_enemy_ailment_threshold_+%_final_to_apply": 402,
-   "skill_overwhelming_pressure_aura_enemy_stun_threshold_+%_final_to_apply": 403
+   "skill_overwhelming_pressure_aura_enemy_ailment_threshold_+%_final_to_apply": 405,
+   "skill_overwhelming_pressure_aura_enemy_stun_threshold_+%_final_to_apply": 406
   },
   "data/statdescriptions/specific_skill_stat_descriptions/pain_offering.csd": {
-   "active_skill_area_of_effect_radius": 404,
-   "minion_duration": 89,
-   "pain_offering_attack_and_cast_speed_+%": 405,
-   "pain_offering_damage_+%": 406
+   "active_skill_area_of_effect_radius": 407,
+   "minion_duration": 91,
+   "pain_offering_attack_and_cast_speed_+%": 408,
+   "pain_offering_damage_+%": 409
   },
   "data/statdescriptions/specific_skill_stat_descriptions/parry.csd": {
-   "parry_buff_attack_damage_taken_+%_final_magnitude_to_apply": 407,
-   "parry_buff_spell_damage_taken_+%_final_magnitude_to_apply": 408,
-   "virtual_parry_duration_ms": 409
+   "parry_buff_attack_damage_taken_+%_final_magnitude_to_apply": 410,
+   "parry_buff_spell_damage_taken_+%_final_magnitude_to_apply": 411,
+   "virtual_parry_duration_ms": 412
   },
   "data/statdescriptions/specific_skill_stat_descriptions/parts_scavenger.csd": {
-   "surpassing_chance_%_to_gain_x_scrap_part_remnants_on_grenade_or_trap_detonation": 410,
-   "virtual_maximum_ordnance": 411
+   "surpassing_chance_%_to_gain_x_scrap_part_remnants_on_grenade_or_trap_detonation": 413,
+   "virtual_maximum_ordnance": 414
+  },
+  "data/statdescriptions/specific_skill_stat_descriptions/perfect_draw/statset_0.csd": {
+   "active_skill_area_of_effect_radius": 114
+  },
+  "data/statdescriptions/specific_skill_stat_descriptions/perfect_draw/statset_1.csd": {
+   "active_skill_area_of_effect_radius": 415
   },
   "data/statdescriptions/specific_skill_stat_descriptions/perfect_squall/statset_1.csd": {
-   "active_skill_area_of_effect_radius": 412,
-   "skill_effect_duration": 413,
-   "twister_gain_%_elemental_damage_of_corresponding_type": 414,
-   "twister_hit_interval_ms": 415
-  },
-  "data/statdescriptions/specific_skill_stat_descriptions/perfect_squall/statset_2.csd": {
-   "active_skill_area_of_effect_radius": 412,
-   "skill_effect_duration": 416,
-   "twister_damage_+%_final_per_whirling_slash_stage": 417,
+   "active_skill_area_of_effect_radius": 416,
+   "skill_effect_duration": 417,
    "twister_gain_%_elemental_damage_of_corresponding_type": 418,
    "twister_hit_interval_ms": 419
   },
+  "data/statdescriptions/specific_skill_stat_descriptions/perfect_squall/statset_2.csd": {
+   "active_skill_area_of_effect_radius": 416,
+   "skill_effect_duration": 420,
+   "twister_damage_+%_final_per_whirling_slash_stage": 421,
+   "twister_gain_%_elemental_damage_of_corresponding_type": 422,
+   "twister_hit_interval_ms": 423
+  },
   "data/statdescriptions/specific_skill_stat_descriptions/perforate/statset_3.csd": {
-   "active_skill_area_of_effect_radius": 420,
-   "perforate_drill_hit_frequency_ms": 421
+   "active_skill_area_of_effect_radius": 424,
+   "perforate_drill_hit_frequency_ms": 425
   },
   "data/statdescriptions/specific_skill_stat_descriptions/perforate/statset_4.csd": {
-   "active_skill_area_of_effect_radius": 422
-  },
-  "data/statdescriptions/specific_skill_stat_descriptions/perforate/statset_5.csd": {
-   "active_skill_area_of_effect_radius": 423,
-   "sand_disk_number_of_disks_to_create": 424,
-   "skill_effect_duration": 425
-  },
-  "data/statdescriptions/specific_skill_stat_descriptions/permafrost_bolts.csd": {
    "active_skill_area_of_effect_radius": 426
   },
-  "data/statdescriptions/specific_skill_stat_descriptions/pestilent_volley/statset_0.csd": {
+  "data/statdescriptions/specific_skill_stat_descriptions/perforate/statset_5.csd": {
    "active_skill_area_of_effect_radius": 427,
-   "pestilent_volley_explosion_radius_+_if_target_poisoned": 428
+   "sand_disk_number_of_disks_to_create": 428,
+   "skill_effect_duration": 429
+  },
+  "data/statdescriptions/specific_skill_stat_descriptions/permafrost_bolts.csd": {
+   "active_skill_area_of_effect_radius": 430
+  },
+  "data/statdescriptions/specific_skill_stat_descriptions/pestilent_volley/statset_0.csd": {
+   "active_skill_area_of_effect_radius": 431,
+   "pestilent_volley_explosion_radius_+_if_target_poisoned": 432
   },
   "data/statdescriptions/specific_skill_stat_descriptions/pestilent_volley/statset_2.csd": {
-   "skill_ground_effect_duration": 429
+   "skill_ground_effect_duration": 433
   },
   "data/statdescriptions/specific_skill_stat_descriptions/phantasmal_arrow.csd": {
-   "active_skill_area_of_effect_radius": 427,
-   "skill_effect_duration": 430
+   "active_skill_area_of_effect_radius": 431,
+   "skill_effect_duration": 434
   },
   "data/statdescriptions/specific_skill_stat_descriptions/pinnacle_of_power.csd": {
-   "elemental_power_buff_duration_ms": 431,
-   "elemental_power_elemental_damage_+%_final_per_power_charge": 432
+   "elemental_power_buff_duration_ms": 435,
+   "elemental_power_elemental_damage_+%_final_per_power_charge": 436
   },
   "data/statdescriptions/specific_skill_stat_descriptions/plague_bearer_nova.csd": {
-   "active_skill_area_of_effect_radius": 433,
-   "plague_bearer_nova_area_+%_final_per_incubation_%": 434
+   "active_skill_area_of_effect_radius": 437,
+   "plague_bearer_nova_area_+%_final_per_incubation_%": 438
   },
   "data/statdescriptions/specific_skill_stat_descriptions/plague_burst.csd": {
-   "active_skill_area_of_effect_radius": 435
+   "active_skill_area_of_effect_radius": 439
   },
   "data/statdescriptions/specific_skill_stat_descriptions/plasma_blast.csd": {
-   "active_skill_area_of_effect_radius": 427
+   "active_skill_area_of_effect_radius": 431
   },
   "data/statdescriptions/specific_skill_stat_descriptions/player_melee_1hsword/statset_2.csd": {
-   "active_skill_area_of_effect_radius": 146
+   "active_skill_area_of_effect_radius": 148
   },
   "data/statdescriptions/specific_skill_stat_descriptions/player_melee_1hsword/statset_3.csd": {
-   "active_skill_area_of_effect_radius": 423,
-   "skill_effect_duration": 425
+   "active_skill_area_of_effect_radius": 427,
+   "skill_effect_duration": 429
   },
   "data/statdescriptions/specific_skill_stat_descriptions/player_melee_2hsword/statset_2.csd": {
-   "active_skill_area_of_effect_radius": 146
+   "active_skill_area_of_effect_radius": 148
   },
   "data/statdescriptions/specific_skill_stat_descriptions/player_melee_2hsword/statset_3.csd": {
-   "active_skill_area_of_effect_radius": 423,
-   "skill_effect_duration": 425
+   "active_skill_area_of_effect_radius": 427,
+   "skill_effect_duration": 429
   },
   "data/statdescriptions/specific_skill_stat_descriptions/player_melee_grenade_launcher.csd": {
-   "active_skill_area_of_effect_radius": 427,
-   "grenade_fuse_duration": 436
+   "active_skill_area_of_effect_radius": 431,
+   "grenade_fuse_duration": 440
   },
   "data/statdescriptions/specific_skill_stat_descriptions/player_melee_sword_shield/statset_2.csd": {
-   "active_skill_area_of_effect_radius": 146
+   "active_skill_area_of_effect_radius": 148
   },
   "data/statdescriptions/specific_skill_stat_descriptions/player_melee_sword_shield/statset_3.csd": {
-   "active_skill_area_of_effect_radius": 423,
-   "skill_effect_duration": 425
+   "active_skill_area_of_effect_radius": 427,
+   "skill_effect_duration": 429
   },
   "data/statdescriptions/specific_skill_stat_descriptions/player_melee_sword_sword/statset_2.csd": {
-   "active_skill_area_of_effect_radius": 146
+   "active_skill_area_of_effect_radius": 148
   },
   "data/statdescriptions/specific_skill_stat_descriptions/player_melee_sword_sword/statset_3.csd": {
-   "active_skill_area_of_effect_radius": 437,
-   "skill_effect_duration": 425
+   "active_skill_area_of_effect_radius": 441,
+   "skill_effect_duration": 429
   },
   "data/statdescriptions/specific_skill_stat_descriptions/player_ranged_spear.csd": {
-   "active_skill_area_of_effect_radius": 427
+   "active_skill_area_of_effect_radius": 431
   },
   "data/statdescriptions/specific_skill_stat_descriptions/poison_burst_arrow.csd": {
-   "active_skill_area_of_effect_radius": 277
+   "active_skill_area_of_effect_radius": 279
   },
   "data/statdescriptions/specific_skill_stat_descriptions/poison_trap.csd": {
-   "active_skill_area_of_effect_radius": 438,
-   "skill_ground_effect_duration": 429
+   "active_skill_area_of_effect_radius": 442,
+   "skill_ground_effect_duration": 433
   },
   "data/statdescriptions/specific_skill_stat_descriptions/power_siphon.csd": {
-   "chance_to_gain_1_more_charge_%": 439
+   "chance_to_gain_1_more_charge_%": 443
   },
   "data/statdescriptions/specific_skill_stat_descriptions/primal_strikes.csd": {
-   "active_skill_area_of_effect_radius": 440,
-   "active_skill_secondary_area_of_effect_radius": 441
+   "active_skill_area_of_effect_radius": 444,
+   "active_skill_secondary_area_of_effect_radius": 445
   },
   "data/statdescriptions/specific_skill_stat_descriptions/profane_ritual.csd": {
-   "active_skill_area_of_effect_radius": 442,
-   "skill_effect_duration": 443
+   "active_skill_area_of_effect_radius": 446,
+   "skill_effect_duration": 447
   },
   "data/statdescriptions/specific_skill_stat_descriptions/purity_of_fire.csd": {
-   "skill_aura_buff_fire_damage_resistance_%_magnitude_to_apply": 444
+   "skill_aura_buff_fire_damage_resistance_%_magnitude_to_apply": 448
   },
   "data/statdescriptions/specific_skill_stat_descriptions/purity_of_ice.csd": {
-   "skill_aura_buff_cold_damage_resistance_%_magnitude_to_apply": 445
+   "skill_aura_buff_cold_damage_resistance_%_magnitude_to_apply": 449
   },
   "data/statdescriptions/specific_skill_stat_descriptions/purity_of_lightning.csd": {
-   "skill_aura_buff_lightning_damage_resistance_%_magnitude_to_apply": 446
+   "skill_aura_buff_lightning_damage_resistance_%_magnitude_to_apply": 450
   },
   "data/statdescriptions/specific_skill_stat_descriptions/queens_procession_reservation.csd": {
-   "active_skill_minimum_physical_self_damage_to_take": 447,
-   "locust_dash_self_hit_stun_multiplier_+%_final": 448,
-   "locust_dash_damage_+%_final_per_stack": 449,
-   "active_skill_area_of_effect_radius": 450,
-   "virtual_cooldown_modifiable_repeat_interval_ms": 451
+   "active_skill_minimum_physical_self_damage_to_take": 451,
+   "locust_dash_self_hit_stun_multiplier_+%_final": 452,
+   "locust_dash_damage_+%_final_per_stack": 453,
+   "active_skill_area_of_effect_radius": 454,
+   "virtual_cooldown_modifiable_repeat_interval_ms": 455
   },
   "data/statdescriptions/specific_skill_stat_descriptions/raging_spirits.csd": {
-   "minion_duration": 452
+   "minion_duration": 456
   },
   "data/statdescriptions/specific_skill_stat_descriptions/rain_of_arrows_new.csd": {
-   "active_skill_area_of_effect_radius": 453,
-   "active_skill_secondary_area_of_effect_radius": 454,
-   "number_of_arrow_rains_allowed": 455,
-   "rain_of_arrows_arrow_speed_+%": 456,
-   "rain_of_arrows_projectile_count_multiplier_if_any_frenzy_charge_spent": 457,
-   "rain_of_arrows_projectile_count_multiplier_per_frenzy_charge": 458,
-   "virtual_rain_of_arrows_delay_per_arrow_display_ms": 459
+   "active_skill_area_of_effect_radius": 457,
+   "active_skill_secondary_area_of_effect_radius": 458,
+   "number_of_arrow_rains_allowed": 459,
+   "rain_of_arrows_arrow_speed_+%": 460,
+   "rain_of_arrows_projectile_count_multiplier_if_any_frenzy_charge_spent": 461,
+   "rain_of_arrows_projectile_count_multiplier_per_frenzy_charge": 462,
+   "virtual_rain_of_arrows_delay_per_arrow_display_ms": 463
   },
   "data/statdescriptions/specific_skill_stat_descriptions/rain_of_blades.csd": {
-   "skill_effect_duration": 460
+   "skill_effect_duration": 464
   },
   "data/statdescriptions/specific_skill_stat_descriptions/rain_of_blades_triggered_blade.csd": {
-   "active_skill_area_of_effect_radius": 461
+   "active_skill_area_of_effect_radius": 465
   },
   "data/statdescriptions/specific_skill_stat_descriptions/rain_of_steel.csd": {
-   "active_skill_area_of_effect_radius": 462,
-   "active_skill_secondary_area_of_effect_radius": 463,
-   "active_skill_tertiary_area_of_effect_radius": 464
+   "active_skill_area_of_effect_radius": 466,
+   "active_skill_secondary_area_of_effect_radius": 467,
+   "active_skill_tertiary_area_of_effect_radius": 468
   },
   "data/statdescriptions/specific_skill_stat_descriptions/raise_husk.csd": {
-   "minion_duration": 465
+   "minion_duration": 469
   },
   "data/statdescriptions/specific_skill_stat_descriptions/raise_zombie.csd": {
-   "minion_duration": 466,
-   "raise_zombie_empowerment_effect_+%": 467
+   "minion_duration": 470,
+   "raise_zombie_empowerment_effect_+%": 471
   },
   "data/statdescriptions/specific_skill_stat_descriptions/rapid_assault.csd": {
-   "active_skill_area_of_effect_radius": 427,
-   "rapid_assault_%_chance_to_attach_additional_spear": 468,
-   "skill_effect_duration": 469,
-   "virtual_rapid_assault_attached_spear_limit": 470
+   "active_skill_area_of_effect_radius": 431,
+   "rapid_assault_%_chance_to_attach_additional_spear": 472,
+   "skill_effect_duration": 473,
+   "virtual_rapid_assault_attached_spear_limit": 474
   },
   "data/statdescriptions/specific_skill_stat_descriptions/ravenous_swarm.csd": {
-   "active_skill_area_of_effect_radius": 471,
-   "virtual_cooldown_modifiable_repeat_interval_ms": 472,
-   "virtual_ravenous_swarm_maximum_swarm_count": 473
+   "active_skill_area_of_effect_radius": 475,
+   "virtual_cooldown_modifiable_repeat_interval_ms": 476,
+   "virtual_ravenous_swarm_maximum_swarm_count": 477
   },
   "data/statdescriptions/specific_skill_stat_descriptions/reap.csd": {
-   "skill_effect_duration": 474
+   "skill_effect_duration": 478
   },
   "data/statdescriptions/specific_skill_stat_descriptions/refutation.csd": {
-   "runic_fortress_stun_threshold_+%_final": 475,
-   "secondary_skill_effect_duration": 476,
-   "parry_buff_attack_damage_taken_+%_final_magnitude_to_apply": 477,
-   "parry_buff_spell_damage_taken_+%_final_magnitude_to_apply": 478,
-   "virtual_parry_duration_ms": 479
+   "runic_fortress_stun_threshold_+%_final": 479,
+   "secondary_skill_effect_duration": 480,
+   "parry_buff_attack_damage_taken_+%_final_magnitude_to_apply": 481,
+   "parry_buff_spell_damage_taken_+%_final_magnitude_to_apply": 482,
+   "virtual_parry_duration_ms": 483
   },
   "data/statdescriptions/specific_skill_stat_descriptions/rend.csd": {
-   "skill_effect_duration": 480,
-   "wyvern_devour_base_all_damage_%_to_gain_as_lightning": 481
+   "skill_effect_duration": 484,
+   "wyvern_devour_base_all_damage_%_to_gain_as_lightning": 485
   },
   "data/statdescriptions/specific_skill_stat_descriptions/rending_dash.csd": {
-   "active_skill_area_of_effect_radius": 482
+   "active_skill_area_of_effect_radius": 415
   },
   "data/statdescriptions/specific_skill_stat_descriptions/repulsion.csd": {
-   "skill_effect_duration": 483
+   "skill_effect_duration": 486
   },
   "data/statdescriptions/specific_skill_stat_descriptions/repulsion_shockwave.csd": {
-   "active_skill_area_of_effect_radius": 427
+   "active_skill_area_of_effect_radius": 431
   },
   "data/statdescriptions/specific_skill_stat_descriptions/requiem.csd": {
-   "active_skill_area_of_effect_radius": 461,
-   "active_skill_secondary_area_of_effect_radius": 484
+   "active_skill_area_of_effect_radius": 465,
+   "active_skill_secondary_area_of_effect_radius": 487
   },
   "data/statdescriptions/specific_skill_stat_descriptions/requiem_ammo.csd": {
-   "rapidshot_requiem_active_duration_ms": 485,
-   "rapidshot_requiem_base_buff_count_requirement": 486,
-   "rapidshot_requiem_number_of_stacks_per_minute": 487
+   "rapidshot_requiem_active_duration_ms": 488,
+   "rapidshot_requiem_base_buff_count_requirement": 489,
+   "rapidshot_requiem_number_of_stacks_per_minute": 490
   },
   "data/statdescriptions/specific_skill_stat_descriptions/resonating_shield.csd": {
-   "active_skill_area_of_effect_radius": 488
+   "active_skill_area_of_effect_radius": 491
   },
   "data/statdescriptions/specific_skill_stat_descriptions/righteous_descent/statset_0.csd": {
-   "active_skill_area_of_effect_radius": 461
+   "active_skill_area_of_effect_radius": 465
   },
   "data/statdescriptions/specific_skill_stat_descriptions/righteous_descent/statset_1.csd": {
-   "active_skill_area_of_effect_radius": 461
+   "active_skill_area_of_effect_radius": 465
   },
   "data/statdescriptions/specific_skill_stat_descriptions/ripwire_arrow.csd": {
-   "active_skill_area_of_effect_radius": 134
+   "active_skill_area_of_effect_radius": 136
   },
   "data/statdescriptions/specific_skill_stat_descriptions/ritual_sacrifice.csd": {
-   "skill_effect_duration": 489
+   "skill_effect_duration": 492
   },
   "data/statdescriptions/specific_skill_stat_descriptions/rolling_magma.csd": {
-   "active_skill_area_of_effect_radius": 461
+   "active_skill_area_of_effect_radius": 465
   },
   "data/statdescriptions/specific_skill_stat_descriptions/rolling_slam.csd": {
-   "active_skill_area_of_effect_radius": 461,
-   "active_skill_secondary_area_of_effect_radius": 454
+   "active_skill_area_of_effect_radius": 465,
+   "active_skill_secondary_area_of_effect_radius": 458
   },
   "data/statdescriptions/specific_skill_stat_descriptions/runic_tempering.csd": {
-   "active_skill_area_of_effect_radius": 490,
-   "runic_tempering_backlash_cooldown_ms": 491,
-   "runic_tempering_damage_taken_+%_final": 492,
-   "runic_tempering_hit_per_rune": 493,
-   "runic_tempering_max_runes": 494
+   "active_skill_area_of_effect_radius": 493,
+   "runic_tempering_backlash_cooldown_ms": 494,
+   "runic_tempering_damage_taken_+%_final": 495,
+   "runic_tempering_hit_per_rune": 496,
+   "runic_tempering_max_runes": 497
   },
   "data/statdescriptions/specific_skill_stat_descriptions/sacrifice.csd": {
-   "harvester_minion_resummon_speed_+%_final": 495
+   "harvester_minion_resummon_speed_+%_final": 498
   },
   "data/statdescriptions/specific_skill_stat_descriptions/sandblast/statset_0.csd": {
-   "active_skill_area_of_effect_radius": 54,
-   "sand_disk_hit_frequency_ms": 144,
-   "sand_disk_number_of_disks_to_create": 496,
-   "skill_effect_duration": 145
+   "active_skill_area_of_effect_radius": 56,
+   "sand_disk_hit_frequency_ms": 146,
+   "sand_disk_number_of_disks_to_create": 499,
+   "skill_effect_duration": 147
   },
   "data/statdescriptions/specific_skill_stat_descriptions/sandblast/statset_1.csd": {
-   "active_skill_area_of_effect_radius": 54,
-   "sand_disk_hit_frequency_ms": 497,
-   "sand_disk_number_of_disks_to_create": 496,
-   "skill_effect_duration": 145
+   "active_skill_area_of_effect_radius": 56,
+   "sand_disk_hit_frequency_ms": 500,
+   "sand_disk_number_of_disks_to_create": 499,
+   "skill_effect_duration": 147
   },
   "data/statdescriptions/specific_skill_stat_descriptions/sanguine_revelry.csd": {
-   "virtual_mana_remnants_mana_gain_per_globe": 498
+   "virtual_mana_remnants_mana_gain_per_globe": 501
   },
   "data/statdescriptions/specific_skill_stat_descriptions/savage_fury.csd": {
-   "wild_beast_maximum_energy": 499,
-   "wild_beast_damage_+%_final": 500,
-   "wild_beast_attack_speed_+%": 501,
-   "wild_beast_movement_speed_+%": 502,
-   "wild_beast_life_lost_%_per_minute_nonlethal": 503,
-   "skill_effect_duration": 504
+   "wild_beast_maximum_energy": 502,
+   "wild_beast_damage_+%_final": 503,
+   "wild_beast_attack_speed_+%": 504,
+   "wild_beast_movement_speed_+%": 505,
+   "wild_beast_life_lost_%_per_minute_nonlethal": 506,
+   "skill_effect_duration": 507
   },
   "data/statdescriptions/specific_skill_stat_descriptions/scattering_calamity/statset_0.csd": {
-   "blazing_cluster_maximum_number_of_projectiles_allowed": 505,
-   "ember_fusillade_damage_+%_final_per_ember_fired": 506,
-   "secondary_skill_effect_duration": 507,
-   "skill_effect_duration": 508,
-   "total_number_of_projectiles_to_fire_from_stats": 509
+   "blazing_cluster_maximum_number_of_projectiles_allowed": 508,
+   "ember_fusillade_damage_+%_final_per_ember_fired": 509,
+   "secondary_skill_effect_duration": 510,
+   "skill_effect_duration": 511,
+   "total_number_of_projectiles_to_fire_from_stats": 512
   },
   "data/statdescriptions/specific_skill_stat_descriptions/scavenged_plating.csd": {
-   "scavenged_plating_armour_+%_final_per_stack": 510,
-   "scavenged_plating_maximum_stacks_display": 511,
-   "scavenged_plating_thorns_minimum_physical_damage": 512,
-   "skill_effect_duration": 513
+   "scavenged_plating_armour_+%_final_per_stack": 513,
+   "scavenged_plating_maximum_stacks_display": 514,
+   "scavenged_plating_thorns_minimum_physical_damage": 515,
+   "skill_effect_duration": 516
   },
   "data/statdescriptions/specific_skill_stat_descriptions/seething_metal.csd": {
-   "active_skill_area_of_effect_radius": 461
+   "active_skill_area_of_effect_radius": 465
   },
   "data/statdescriptions/specific_skill_stat_descriptions/seething_metal_projectile.csd": {
-   "active_skill_area_of_effect_radius": 461
+   "active_skill_area_of_effect_radius": 465
   },
   "data/statdescriptions/specific_skill_stat_descriptions/seismic_cry.csd": {
-   "active_skill_area_of_effect_radius": 514,
-   "seismic_cry_slam_skill_aftershock_damage_+%_final": 515,
-   "warcry_empowers_per_X_monster_power": 516
+   "active_skill_area_of_effect_radius": 517,
+   "seismic_cry_slam_skill_aftershock_damage_+%_final": 518,
+   "warcry_empowers_per_X_monster_power": 519
   },
   "data/statdescriptions/specific_skill_stat_descriptions/shard_of_winter.csd": {
-   "skill_effect_duration": 508
+   "skill_effect_duration": 511
   },
   "data/statdescriptions/specific_skill_stat_descriptions/shard_scavenger.csd": {
-   "secondary_skill_effect_duration": 517,
-   "skill_effect_duration": 460
+   "secondary_skill_effect_duration": 520,
+   "skill_effect_duration": 464
   },
   "data/statdescriptions/specific_skill_stat_descriptions/shattering_concoction.csd": {
-   "active_skill_area_of_effect_radius": 427
+   "active_skill_area_of_effect_radius": 431
   },
   "data/statdescriptions/specific_skill_stat_descriptions/shattering_palm.csd": {
-   "active_skill_area_of_effect_radius": 518
+   "active_skill_area_of_effect_radius": 521
   },
   "data/statdescriptions/specific_skill_stat_descriptions/shield_block.csd": {
-   "parry_buff_attack_damage_taken_+%_final_magnitude_to_apply": 477,
-   "parry_buff_spell_damage_taken_+%_final_magnitude_to_apply": 478,
-   "virtual_parry_duration_ms": 519
+   "parry_buff_attack_damage_taken_+%_final_magnitude_to_apply": 481,
+   "parry_buff_spell_damage_taken_+%_final_magnitude_to_apply": 482,
+   "virtual_parry_duration_ms": 522
   },
   "data/statdescriptions/specific_skill_stat_descriptions/shield_wall.csd": {
-   "active_skill_area_of_effect_radius": 520,
-   "number_of_shield_walls_allowed": 521,
-   "shield_wall_maximum_life": 522,
-   "skill_effect_duration": 523
+   "active_skill_area_of_effect_radius": 523,
+   "number_of_shield_walls_allowed": 524,
+   "shield_wall_maximum_life": 525,
+   "skill_effect_duration": 526
   },
   "data/statdescriptions/specific_skill_stat_descriptions/shock_and_awe.csd": {
-   "skill_effect_duration": 524
+   "skill_effect_duration": 527
   },
   "data/statdescriptions/specific_skill_stat_descriptions/shock_grenade.csd": {
-   "base_lightning_damage_can_electrocute": 525,
-   "active_skill_area_of_effect_radius": 427,
-   "grenade_fuse_duration": 436
+   "base_lightning_damage_can_electrocute": 528,
+   "active_skill_area_of_effect_radius": 431,
+   "grenade_fuse_duration": 440
   },
   "data/statdescriptions/specific_skill_stat_descriptions/shockburst_shards.csd": {
-   "active_skill_area_of_effect_radius": 102
+   "active_skill_area_of_effect_radius": 104
   },
   "data/statdescriptions/specific_skill_stat_descriptions/shockchain_arrow/statset_0.csd": {
-   "number_of_lightning_rods_allowed": 526,
-   "skill_effect_duration": 430,
-   "virtual_lightning_rod_number_of_chains_allowed": 354
+   "number_of_lightning_rods_allowed": 529,
+   "skill_effect_duration": 434,
+   "virtual_lightning_rod_number_of_chains_allowed": 357
   },
   "data/statdescriptions/specific_skill_stat_descriptions/shockchain_arrow/statset_1.csd": {
-   "active_skill_area_of_effect_radius": 488
+   "active_skill_area_of_effect_radius": 491
   },
   "data/statdescriptions/specific_skill_stat_descriptions/shrapnel_trap.csd": {
-   "active_skill_area_of_effect_radius": 427
+   "active_skill_area_of_effect_radius": 431
   },
   "data/statdescriptions/specific_skill_stat_descriptions/shroud.csd": {
-   "active_skill_area_of_effect_radius": 527,
-   "active_skill_secondary_area_of_effect_radius": 528,
-   "skill_effect_duration": 529
+   "active_skill_area_of_effect_radius": 530,
+   "active_skill_secondary_area_of_effect_radius": 531,
+   "skill_effect_duration": 532
   },
   "data/statdescriptions/specific_skill_stat_descriptions/siege_cascade.csd": {
-   "active_skill_area_of_effect_radius": 530,
-   "active_skill_secondary_area_of_effect_radius": 531
+   "active_skill_area_of_effect_radius": 533,
+   "active_skill_secondary_area_of_effect_radius": 534
   },
   "data/statdescriptions/specific_skill_stat_descriptions/siege_of_sands.csd": {
-   "sandstorm_waltz_attack_speed_+%_final_per_stage": 532,
-   "sandstorm_waltz_max_stages": 533,
-   "active_skill_area_of_effect_radius": 482,
-   "active_skill_consume_wind_blade_with_magnitude_+%_final_on_hit": 534,
-   "display_total_sandstorm_waltz_stage_gain_delay_ms": 535,
-   "killing_blows_will_slice_enemies": 536
+   "sandstorm_waltz_attack_speed_+%_final_per_stage": 535,
+   "sandstorm_waltz_max_stages": 536,
+   "active_skill_area_of_effect_radius": 415,
+   "active_skill_consume_wind_blade_with_magnitude_+%_final_on_hit": 537,
+   "display_total_sandstorm_waltz_stage_gain_delay_ms": 538,
+   "killing_blows_will_slice_enemies": 539
   },
   "data/statdescriptions/specific_skill_stat_descriptions/sigil_of_life.csd": {
-   "active_skill_area_of_effect_radius": 537,
-   "base_circle_of_power_mana_%_spend_per_upgrade": 538,
-   "skill_effect_duration": 539,
-   "virtual_circle_of_power_max_stages": 540
+   "active_skill_area_of_effect_radius": 540,
+   "base_circle_of_power_mana_%_spend_per_upgrade": 541,
+   "skill_effect_duration": 542,
+   "virtual_circle_of_power_max_stages": 543
   },
   "data/statdescriptions/specific_skill_stat_descriptions/sigil_of_power.csd": {
-   "active_skill_area_of_effect_radius": 537,
-   "base_circle_of_power_mana_%_spend_per_upgrade": 538,
-   "circle_of_power_spell_damage_+%_final_per_stage": 541,
-   "skill_effect_duration": 539,
-   "virtual_circle_of_power_max_stages": 540
+   "active_skill_area_of_effect_radius": 540,
+   "base_circle_of_power_mana_%_spend_per_upgrade": 541,
+   "circle_of_power_spell_damage_+%_final_per_stage": 544,
+   "skill_effect_duration": 542,
+   "virtual_circle_of_power_max_stages": 543
   },
   "data/statdescriptions/specific_skill_stat_descriptions/siphoning_strike.csd": {
-   "active_skill_area_of_effect_radius": 488
+   "active_skill_area_of_effect_radius": 491
   },
   "data/statdescriptions/specific_skill_stat_descriptions/skyfall.csd": {
-   "active_skill_area_of_effect_radius": 461
+   "active_skill_area_of_effect_radius": 465
   },
   "data/statdescriptions/specific_skill_stat_descriptions/slicing_winds.csd": {
-   "virtual_charged_sword_buff_duration_per_stack_ms": 542
+   "virtual_charged_sword_buff_duration_per_stack_ms": 545
   },
   "data/statdescriptions/specific_skill_stat_descriptions/slicing_winds_shockwave.csd": {
-   "active_skill_area_of_effect_radius": 110
+   "active_skill_area_of_effect_radius": 112
   },
   "data/statdescriptions/specific_skill_stat_descriptions/smash_to_smithereens.csd": {
-   "active_skill_area_of_effect_radius": 461
+   "active_skill_area_of_effect_radius": 465
   },
   "data/statdescriptions/specific_skill_stat_descriptions/snap.csd": {
-   "active_skill_area_of_effect_radius": 543,
-   "active_skill_secondary_area_of_effect_radius": 544,
-   "shatter_damage_+%_final_when_exploding_orbs": 545
+   "active_skill_area_of_effect_radius": 546,
+   "active_skill_secondary_area_of_effect_radius": 547,
+   "shatter_damage_+%_final_when_exploding_orbs": 548
   },
   "data/statdescriptions/specific_skill_stat_descriptions/snipe/statset_0.csd": {
-   "active_skill_area_of_effect_radius": 427
+   "active_skill_area_of_effect_radius": 431
   },
   "data/statdescriptions/specific_skill_stat_descriptions/snipe/statset_1.csd": {
-   "active_skill_area_of_effect_radius": 427
+   "active_skill_area_of_effect_radius": 431
   },
   "data/statdescriptions/specific_skill_stat_descriptions/snipe/statset_2.csd": {
-   "active_skill_area_of_effect_radius": 427
+   "active_skill_area_of_effect_radius": 431
   },
   "data/statdescriptions/specific_skill_stat_descriptions/snipe/statset_3.csd": {
-   "active_skill_area_of_effect_radius": 427
+   "active_skill_area_of_effect_radius": 431
   },
   "data/statdescriptions/specific_skill_stat_descriptions/snipers_mark.csd": {
-   "enemy_additional_critical_strike_multiplier_against_self": 546,
-   "skill_effect_duration": 547
+   "enemy_additional_critical_strike_multiplier_against_self": 549,
+   "skill_effect_duration": 550
   },
   "data/statdescriptions/specific_skill_stat_descriptions/solar_orb/statset_0.csd": {
-   "active_skill_area_of_effect_radius": 427,
-   "skill_effect_duration": 548
+   "active_skill_area_of_effect_radius": 431,
+   "skill_effect_duration": 551
   },
   "data/statdescriptions/specific_skill_stat_descriptions/solar_orb/statset_1.csd": {
-   "active_skill_area_of_effect_radius": 549
+   "active_skill_area_of_effect_radius": 552
+  },
+  "data/statdescriptions/specific_skill_stat_descriptions/solerais_spite_orb.csd": {
+   "active_skill_area_of_effect_radius": 552,
+   "skill_effect_duration": 551
   },
   "data/statdescriptions/specific_skill_stat_descriptions/sorcery_ward.csd": {
-   "aegis_recharge_delay_ms": 550
+   "aegis_recharge_delay_ms": 553
   },
   "data/statdescriptions/specific_skill_stat_descriptions/soul_offering.csd": {
-   "minion_duration": 89
+   "minion_duration": 91
   },
   "data/statdescriptions/specific_skill_stat_descriptions/soulrend.csd": {
-   "skill_effect_duration": 91
+   "skill_effect_duration": 93
   },
   "data/statdescriptions/specific_skill_stat_descriptions/spark/statset_0.csd": {
-   "skill_effect_duration": 551,
-   "spark_min_time_between_target_clearing_ms": 552
+   "skill_effect_duration": 554,
+   "spark_min_time_between_target_clearing_ms": 555
   },
   "data/statdescriptions/specific_skill_stat_descriptions/spark/statset_1.csd": {
-   "skill_effect_duration": 551,
-   "spark_min_time_between_target_clearing_ms": 552
+   "skill_effect_duration": 554,
+   "spark_min_time_between_target_clearing_ms": 555
   },
   "data/statdescriptions/specific_skill_stat_descriptions/spear_of_solaris/statset_0.csd": {
-   "active_skill_area_of_effect_radius": 461
+   "active_skill_area_of_effect_radius": 465
   },
   "data/statdescriptions/specific_skill_stat_descriptions/spear_of_solaris/statset_1.csd": {
-   "active_skill_area_of_effect_radius": 102
+   "active_skill_area_of_effect_radius": 104
   },
   "data/statdescriptions/specific_skill_stat_descriptions/spear_of_solaris/statset_2.csd": {
-   "active_skill_area_of_effect_radius": 122
+   "active_skill_area_of_effect_radius": 124
   },
   "data/statdescriptions/specific_skill_stat_descriptions/spearfield/statset_0.csd": {
-   "active_skill_area_of_effect_radius": 553,
-   "skill_effect_duration": 554,
-   "spear_wall_maximum_active_spears": 555
+   "active_skill_area_of_effect_radius": 556,
+   "skill_effect_duration": 557,
+   "spear_wall_maximum_active_spears": 558
   },
   "data/statdescriptions/specific_skill_stat_descriptions/spearfield/statset_1.csd": {
-   "active_skill_secondary_area_of_effect_radius": 556,
-   "spearfield_spear_damage_+%_final_after_half_seconds": 557
+   "active_skill_secondary_area_of_effect_radius": 559,
+   "spearfield_spear_damage_+%_final_after_half_seconds": 560
   },
   "data/statdescriptions/specific_skill_stat_descriptions/spiral_volley.csd": {
-   "spiral_volley_X_chains_per_frenzy_charge_consumed": 558,
-   "spiral_volley_damage_+%_final_per_frenzy_charge_consumed": 559,
-   "spiral_volley_damage_+%_final_when_frenzy_charges_consumed": 560
+   "spiral_volley_X_chains_per_frenzy_charge_consumed": 561,
+   "spiral_volley_damage_+%_final_per_frenzy_charge_consumed": 562,
+   "spiral_volley_damage_+%_final_when_frenzy_charges_consumed": 563
   },
   "data/statdescriptions/specific_skill_stat_descriptions/spirits_of_solerai.csd": {
-   "number_of_spirits_of_solerai_allowed": 561,
-   "skill_effect_duration": 562
+   "number_of_spirits_of_solerai_allowed": 564,
+   "skill_effect_duration": 565
   },
   "data/statdescriptions/specific_skill_stat_descriptions/spirits_of_solerai_spell.csd": {
-   "active_skill_area_of_effect_radius": 73
+   "active_skill_area_of_effect_radius": 75
   },
   "data/statdescriptions/specific_skill_stat_descriptions/staggering_palm.csd": {
-   "skill_effect_duration": 460,
-   "staggering_palm_buff_max_duration_ms": 563
+   "skill_effect_duration": 464,
+   "staggering_palm_buff_max_duration_ms": 566
   },
   "data/statdescriptions/specific_skill_stat_descriptions/stampede/statset_0.csd": {
-   "active_skill_area_of_effect_radius": 564
+   "active_skill_area_of_effect_radius": 567
   },
   "data/statdescriptions/specific_skill_stat_descriptions/stampede/statset_1.csd": {
-   "active_skill_area_of_effect_radius": 461
+   "active_skill_area_of_effect_radius": 465
   },
   "data/statdescriptions/specific_skill_stat_descriptions/stampede/statset_2.csd": {
-   "active_skill_secondary_area_of_effect_radius": 565
+   "active_skill_secondary_area_of_effect_radius": 568
   },
   "data/statdescriptions/specific_skill_stat_descriptions/starborn_onslaught/statset_0.csd": {
-   "active_skill_area_of_effect_radius": 461,
-   "skill_effect_duration": 37
+   "active_skill_area_of_effect_radius": 465,
+   "skill_effect_duration": 39
   },
   "data/statdescriptions/specific_skill_stat_descriptions/starborn_onslaught/statset_1.csd": {
-   "active_skill_area_of_effect_radius": 461
+   "active_skill_area_of_effect_radius": 465
   },
   "data/statdescriptions/specific_skill_stat_descriptions/stomping_ground_shockwave.csd": {
-   "active_skill_area_of_effect_radius": 488
+   "active_skill_area_of_effect_radius": 491
   },
   "data/statdescriptions/specific_skill_stat_descriptions/storm_lance/statset_0.csd": {
-   "number_of_thrown_remote_spears_allowed": 212
+   "number_of_thrown_remote_spears_allowed": 214
   },
   "data/statdescriptions/specific_skill_stat_descriptions/storm_lance/statset_1.csd": {
-   "active_skill_secondary_area_of_effect_radius": 566,
-   "overcharged_spear_base_frequency_ms": 567,
-   "secondary_skill_shocked_ground_effect_duration_ms": 48,
-   "skill_effect_duration": 213
+   "active_skill_secondary_area_of_effect_radius": 569,
+   "overcharged_spear_base_frequency_ms": 570,
+   "secondary_skill_shocked_ground_effect_duration_ms": 50,
+   "skill_effect_duration": 215
   },
   "data/statdescriptions/specific_skill_stat_descriptions/storm_lance/statset_2.csd": {
-   "active_skill_area_of_effect_radius": 568,
-   "overcharged_spear_base_frequency_ms": 567,
-   "skill_effect_duration": 213
+   "active_skill_area_of_effect_radius": 571,
+   "overcharged_spear_base_frequency_ms": 570,
+   "skill_effect_duration": 215
   },
   "data/statdescriptions/specific_skill_stat_descriptions/storm_lance/statset_3.csd": {
-   "active_skill_secondary_area_of_effect_radius": 566,
-   "overcharged_spear_detonate_number_of_beams": 569
+   "active_skill_secondary_area_of_effect_radius": 569,
+   "overcharged_spear_detonate_number_of_beams": 572
   },
   "data/statdescriptions/specific_skill_stat_descriptions/storm_wave.csd": {
-   "active_skill_area_of_effect_radius": 110,
-   "active_skill_secondary_area_of_effect_radius": 570
+   "active_skill_area_of_effect_radius": 112,
+   "active_skill_secondary_area_of_effect_radius": 573
   },
   "data/statdescriptions/specific_skill_stat_descriptions/stormblast_bolts/statset_0.csd": {
-   "active_skill_area_of_effect_radius": 461,
-   "skill_effect_duration": 571
+   "active_skill_area_of_effect_radius": 465,
+   "skill_effect_duration": 574
   },
   "data/statdescriptions/specific_skill_stat_descriptions/stormblast_bolts/statset_1.csd": {
-   "active_skill_area_of_effect_radius": 427
+   "active_skill_area_of_effect_radius": 431
   },
   "data/statdescriptions/specific_skill_stat_descriptions/stormcaller_arrow.csd": {
-   "active_skill_area_of_effect_radius": 461,
-   "skill_effect_duration": 430
+   "active_skill_area_of_effect_radius": 465,
+   "skill_effect_duration": 434
   },
   "data/statdescriptions/specific_skill_stat_descriptions/summon_fire_djinn.csd": {
-   "djinn_damage_+%_final_per_number_of_damaging_skills_my_parent_has_used_recently": 572
+   "djinn_damage_+%_final_per_number_of_damaging_skills_my_parent_has_used_recently": 575
   },
   "data/statdescriptions/specific_skill_stat_descriptions/summon_meta_totem_spell.csd": {
-   "spell_totem_damage_+%_final_per_power_charge_consumed": 573,
-   "spell_totem_maximum_life_+%_final_per_endurance_charge_consumed": 574,
-   "spell_totem_totem_duration_+%_final_per_endurance_charge_consumed": 575
+   "spell_totem_damage_+%_final_per_power_charge_consumed": 576,
+   "spell_totem_maximum_life_+%_final_per_endurance_charge_consumed": 577,
+   "spell_totem_totem_duration_+%_final_per_endurance_charge_consumed": 578
   },
   "data/statdescriptions/specific_skill_stat_descriptions/summon_spiraling_conspiracy.csd": {
-   "tangmazu_raven_added_to_your_flock_every_x_msec_a_rare_or_unique_enemy_is_in_your_presence": 576,
-   "tangmazu_raven_added_to_your_flock_every_x_power_of_enemies_killed": 577,
-   "tangmazu_raven_flock_count": 578
+   "tangmazu_raven_added_to_your_flock_every_x_msec_a_rare_or_unique_enemy_is_in_your_presence": 579,
+   "tangmazu_raven_added_to_your_flock_every_x_power_of_enemies_killed": 580,
+   "tangmazu_raven_flock_count": 581
   },
   "data/statdescriptions/specific_skill_stat_descriptions/summon_spirit_of_ngamahu.csd": {
-   "number_of_ancestral_raging_spirits_allowed": 579,
-   "skill_effect_duration": 580
+   "number_of_ancestral_raging_spirits_allowed": 582,
+   "skill_effect_duration": 583
   },
   "data/statdescriptions/specific_skill_stat_descriptions/summon_spirit_of_ngamahu_spell.csd": {
-   "active_skill_area_of_effect_radius": 73
+   "active_skill_area_of_effect_radius": 75
   },
   "data/statdescriptions/specific_skill_stat_descriptions/supercharged_slam/statset_0.csd": {
-   "active_skill_area_of_effect_radius": 461,
-   "channelled_slam_damage_+%_final_per_stage": 581,
-   "virtual_channelled_slam_max_stages": 582
+   "active_skill_area_of_effect_radius": 465,
+   "channelled_slam_damage_+%_final_per_stage": 584,
+   "virtual_channelled_slam_max_stages": 585
   },
   "data/statdescriptions/specific_skill_stat_descriptions/supercharged_slam/statset_1.csd": {
-   "active_skill_area_of_effect_radius": 427,
-   "aftershock_radius_+_per_previous_aftershock": 583,
-   "channelled_slam_damage_+%_final_per_stage": 581
+   "active_skill_area_of_effect_radius": 431,
+   "aftershock_radius_+_per_previous_aftershock": 586,
+   "channelled_slam_damage_+%_final_per_stage": 584
   },
   "data/statdescriptions/specific_skill_stat_descriptions/tame_beast.csd": {
-   "skill_effect_duration": 584
+   "skill_effect_duration": 587
   },
   "data/statdescriptions/specific_skill_stat_descriptions/tasalios_charge/statset_1.csd": {
-   "active_skill_area_of_effect_radius": 585
+   "active_skill_area_of_effect_radius": 588
   },
   "data/statdescriptions/specific_skill_stat_descriptions/tasalios_charge/statset_2.csd": {
-   "active_skill_area_of_effect_radius": 427,
-   "drench_on_hit_duration_ms": 586,
-   "skill_effect_duration": 91
+   "active_skill_area_of_effect_radius": 431,
+   "drench_on_hit_duration_ms": 589,
+   "skill_effect_duration": 93
   },
   "data/statdescriptions/specific_skill_stat_descriptions/tear_through_reality/statset_0.csd": {
-   "active_skill_area_of_effect_radius": 482
+   "active_skill_area_of_effect_radius": 415
   },
   "data/statdescriptions/specific_skill_stat_descriptions/tear_through_reality/statset_1.csd": {
-   "active_skill_area_of_effect_radius": 587,
-   "skill_effect_duration": 588
+   "active_skill_area_of_effect_radius": 590,
+   "skill_effect_duration": 591
   },
   "data/statdescriptions/specific_skill_stat_descriptions/temper_weapon_combustion.csd": {
-   "active_skill_area_of_effect_radius": 427
+   "active_skill_area_of_effect_radius": 431
   },
   "data/statdescriptions/specific_skill_stat_descriptions/tempest_bell/statset_0.csd": {
-   "skill_effect_duration": 589,
-   "virtual_bell_hit_limit": 590
+   "skill_effect_duration": 592,
+   "virtual_bell_hit_limit": 593
   },
   "data/statdescriptions/specific_skill_stat_descriptions/tempest_bell/statset_1.csd": {
-   "active_skill_area_of_effect_radius": 461
+   "active_skill_area_of_effect_radius": 465
   },
   "data/statdescriptions/specific_skill_stat_descriptions/tempest_bell/statset_2.csd": {
-   "active_skill_area_of_effect_radius": 488
+   "active_skill_area_of_effect_radius": 491
   },
   "data/statdescriptions/specific_skill_stat_descriptions/tempest_of_the_mutewind.csd": {
-   "active_skill_area_of_effect_radius": 591,
-   "skill_effect_duration": 592
+   "active_skill_area_of_effect_radius": 594,
+   "skill_effect_duration": 595
   },
   "data/statdescriptions/specific_skill_stat_descriptions/tempest_of_the_mutewind_snowball.csd": {
-   "active_skill_area_of_effect_radius": 593
+   "active_skill_area_of_effect_radius": 596
   },
   "data/statdescriptions/specific_skill_stat_descriptions/temporal_chains.csd": {
-   "active_skill_area_of_effect_radius": 161,
-   "skill_curse_action_speed_+%_final_magnitude_to_inflict": 594,
-   "temporal_chains_other_buff_time_passed_+%_magnitude_to_apply": 595
+   "active_skill_area_of_effect_radius": 163,
+   "skill_curse_action_speed_+%_final_magnitude_to_inflict": 597,
+   "temporal_chains_other_buff_time_passed_+%_magnitude_to_apply": 598
   },
   "data/statdescriptions/specific_skill_stat_descriptions/temporal_rift.csd": {
-   "temporal_rift_maximum_snapshots": 147,
-   "temporal_rift_snapshot_interval": 148
+   "temporal_rift_maximum_snapshots": 149,
+   "temporal_rift_snapshot_interval": 150
   },
   "data/statdescriptions/specific_skill_stat_descriptions/the_stars_answer.csd": {
-   "walking_calamity_spawn_meteor_every_ms": 596,
-   "walking_calamity_meteor_frequency_+%_per_enemy_in_walking_calamity_radius": 597,
-   "walking_calamity_large_meteor_every": 598,
-   "active_skill_area_of_effect_radius": 599,
-   "walking_calamity_large_meteor_same_target_prevention_duration_ms": 600
+   "walking_calamity_spawn_meteor_every_ms": 599,
+   "walking_calamity_meteor_frequency_+%_per_enemy_in_walking_calamity_radius": 600,
+   "walking_calamity_large_meteor_every": 601,
+   "active_skill_area_of_effect_radius": 602,
+   "walking_calamity_large_meteor_same_target_prevention_duration_ms": 603
   },
   "data/statdescriptions/specific_skill_stat_descriptions/the_stars_answer_comet.csd": {
-   "active_skill_area_of_effect_radius": 461,
+   "active_skill_area_of_effect_radius": 465,
    "skill_ignited_ground_effect_duration_ms": 34
   },
   "data/statdescriptions/specific_skill_stat_descriptions/thrashing_vines.csd": {
-   "plant_skill_damage_+%_final_when_wet": 601,
-   "active_skill_area_of_effect_radius": 602,
-   "active_skill_tertiary_area_of_effect_radius": 603,
-   "awakened_forest_area_of_effect_+%_final_when_wet": 604,
-   "number_of_awakened_forests_allowed": 605,
-   "skill_effect_duration": 606,
-   "virtual_thrashing_vines_retarget_cooldown_ms": 607,
-   "awakened_forest_spawn_vines_per_X%_cast_time": 608
+   "plant_skill_damage_+%_final_when_wet": 604,
+   "active_skill_area_of_effect_radius": 605,
+   "active_skill_tertiary_area_of_effect_radius": 606,
+   "awakened_forest_area_of_effect_+%_final_when_wet": 607,
+   "number_of_awakened_forests_allowed": 608,
+   "skill_effect_duration": 609,
+   "virtual_thrashing_vines_retarget_cooldown_ms": 610,
+   "awakened_forest_spawn_vines_per_X%_cast_time": 611
   },
   "data/statdescriptions/specific_skill_stat_descriptions/thunderstorm.csd": {
-   "active_skill_area_of_effect_radius": 184,
-   "active_skill_secondary_area_of_effect_radius": 454,
-   "lightning_storm_hit_frequency_ms": 609,
-   "skill_effect_duration": 185,
-   "secondary_skill_effect_duration": 610
+   "active_skill_area_of_effect_radius": 186,
+   "active_skill_secondary_area_of_effect_radius": 458,
+   "lightning_storm_hit_frequency_ms": 612,
+   "skill_effect_duration": 187,
+   "secondary_skill_effect_duration": 613
   },
   "data/statdescriptions/specific_skill_stat_descriptions/time_freeze.csd": {
-   "active_skill_area_of_effect_radius": 146,
-   "skill_effect_duration": 611
+   "active_skill_area_of_effect_radius": 148,
+   "skill_effect_duration": 614
   },
   "data/statdescriptions/specific_skill_stat_descriptions/time_of_need.csd": {
-   "skill_time_of_need_gain_x_life": 612,
-   "virtual_cooldown_modifiable_repeat_interval_ms": 613
+   "skill_time_of_need_gain_x_life": 615,
+   "virtual_cooldown_modifiable_repeat_interval_ms": 616
   },
   "data/statdescriptions/specific_skill_stat_descriptions/tornado.csd": {
    "active_skill_area_of_effect_radius": 22,
    "skill_effect_duration": 23
   },
   "data/statdescriptions/specific_skill_stat_descriptions/tornado_shot/statset_0.csd": {
-   "active_skill_area_of_effect_radius": 461
+   "active_skill_area_of_effect_radius": 465
   },
   "data/statdescriptions/specific_skill_stat_descriptions/tornado_shot/statset_1.csd": {
-   "number_of_tornado_shots_allowed": 614,
-   "skill_effect_duration": 615,
-   "tornado_shot_projectile_damage_+%_final": 69,
-   "tornado_shot_projectile_range": 70,
-   "total_number_of_projectiles_to_fire_from_stats": 71,
-   "virtual_tornado_shot_number_of_hits_allowed": 616
+   "number_of_tornado_shots_allowed": 617,
+   "skill_effect_duration": 618,
+   "tornado_shot_projectile_damage_+%_final": 71,
+   "tornado_shot_projectile_range": 72,
+   "total_number_of_projectiles_to_fire_from_stats": 73,
+   "virtual_tornado_shot_number_of_hits_allowed": 619
   },
   "data/statdescriptions/specific_skill_stat_descriptions/totem_shockwave_quake.csd": {
-   "active_skill_area_of_effect_radius": 488
+   "active_skill_area_of_effect_radius": 491
   },
   "data/statdescriptions/specific_skill_stat_descriptions/toxic_domain.csd": {
-   "active_skill_area_of_effect_radius": 617,
-   "skill_effect_duration": 618
+   "active_skill_area_of_effect_radius": 620,
+   "skill_effect_duration": 621
   },
   "data/statdescriptions/specific_skill_stat_descriptions/toxic_domain_pustule.csd": {
-   "active_skill_area_of_effect_radius": 619,
-   "toxic_pustule_max_additional_burst_base_radius_+": 620,
-   "toxic_pustule_max_burst_damage_+%_final_from_stored_poison": 621
+   "active_skill_area_of_effect_radius": 622,
+   "toxic_pustule_max_additional_burst_base_radius_+": 623,
+   "toxic_pustule_max_burst_damage_+%_final_from_stored_poison": 624
   },
   "data/statdescriptions/specific_skill_stat_descriptions/toxic_grenade/statset_0.csd": {
-   "active_skill_area_of_effect_radius": 461,
-   "grenade_fuse_duration": 436
+   "active_skill_area_of_effect_radius": 465,
+   "grenade_fuse_duration": 440
   },
   "data/statdescriptions/specific_skill_stat_descriptions/toxic_grenade/statset_1.csd": {
-   "active_skill_area_of_effect_radius": 427,
-   "skill_ground_effect_duration": 429
+   "active_skill_area_of_effect_radius": 431,
+   "skill_ground_effect_duration": 433
   },
   "data/statdescriptions/specific_skill_stat_descriptions/toxic_growth/statset_0.csd": {
-   "virtual_poisonbloom_arrow_bloom_limit": 622
+   "virtual_poisonbloom_arrow_bloom_limit": 625
   },
   "data/statdescriptions/specific_skill_stat_descriptions/toxic_growth/statset_1.csd": {
-   "active_skill_area_of_effect_radius": 427,
-   "toxic_pustule_max_additional_burst_base_radius_+": 620,
-   "toxic_pustule_max_burst_damage_+%_final_from_stored_poison": 621
+   "active_skill_area_of_effect_radius": 431,
+   "toxic_pustule_max_additional_burst_base_radius_+": 623,
+   "toxic_pustule_max_burst_damage_+%_final_from_stored_poison": 624
   },
   "data/statdescriptions/specific_skill_stat_descriptions/transience.csd": {
-   "skill_aura_buff_cooldown_recovery_speed_+%_to_apply": 623,
-   "skill_aura_buff_skill_speed_+%_to_apply": 624
+   "skill_aura_buff_cooldown_recovery_speed_+%_to_apply": 626,
+   "skill_aura_buff_skill_speed_+%_to_apply": 627
   },
   "data/statdescriptions/specific_skill_stat_descriptions/trap_lightning_beam.csd": {
-   "active_skill_area_of_effect_radius": 348
+   "active_skill_area_of_effect_radius": 351
   },
   "data/statdescriptions/specific_skill_stat_descriptions/trap_throw.csd": {
-   "skill_effect_duration": 625
-  },
-  "data/statdescriptions/specific_skill_stat_descriptions/triggered_blade_pillar/statset_0.csd": {
-   "active_skill_area_of_effect_radius": 249,
-   "maximum_number_of_blade_pillars_allowed": 626,
-   "secondary_skill_effect_duration": 627,
    "skill_effect_duration": 628
   },
+  "data/statdescriptions/specific_skill_stat_descriptions/triggered_blade_pillar/statset_0.csd": {
+   "active_skill_area_of_effect_radius": 251,
+   "maximum_number_of_blade_pillars_allowed": 629,
+   "secondary_skill_effect_duration": 630,
+   "skill_effect_duration": 631
+  },
   "data/statdescriptions/specific_skill_stat_descriptions/triggered_blade_pillar/statset_1.csd": {
-   "blade_pillar_beam_frequency_ms": 629,
-   "blade_pillar_number_of_beams_to_create": 51,
-   "active_skill_area_of_effect_radius": 630
+   "blade_pillar_beam_frequency_ms": 632,
+   "blade_pillar_number_of_beams_to_create": 53,
+   "active_skill_area_of_effect_radius": 633
   },
   "data/statdescriptions/specific_skill_stat_descriptions/triggered_blood_moon_crystal.csd": {
-   "active_skill_area_of_effect_radius": 427
+   "active_skill_area_of_effect_radius": 431
   },
   "data/statdescriptions/specific_skill_stat_descriptions/triggered_caltrops_on_dodge.csd": {
-   "total_number_of_projectiles_to_fire_from_stats": 631
+   "total_number_of_projectiles_to_fire_from_stats": 634
   },
   "data/statdescriptions/specific_skill_stat_descriptions/triggered_chaos_frog_explosion.csd": {
-   "active_skill_area_of_effect_radius": 427
+   "active_skill_area_of_effect_radius": 431
   },
   "data/statdescriptions/specific_skill_stat_descriptions/triggered_freezing_word_explosion.csd": {
-   "active_skill_area_of_effect_radius": 427
+   "active_skill_area_of_effect_radius": 431
   },
   "data/statdescriptions/specific_skill_stat_descriptions/triggered_intimidate_shockwave.csd": {
-   "active_skill_area_of_effect_radius": 427
+   "active_skill_area_of_effect_radius": 431
   },
   "data/statdescriptions/specific_skill_stat_descriptions/triggered_molten_shower.csd": {
-   "active_skill_area_of_effect_radius": 427
+   "active_skill_area_of_effect_radius": 431
   },
   "data/statdescriptions/specific_skill_stat_descriptions/triggered_mountains_wake.csd": {
-   "active_skill_area_of_effect_radius": 461
+   "active_skill_area_of_effect_radius": 465
   },
   "data/statdescriptions/specific_skill_stat_descriptions/triggered_sand_disk.csd": {
-   "skill_effect_duration": 145
+   "skill_effect_duration": 147
   },
   "data/statdescriptions/specific_skill_stat_descriptions/triggered_viper_strike_nova.csd": {
-   "active_skill_area_of_effect_radius": 427
+   "active_skill_area_of_effect_radius": 431
   },
   "data/statdescriptions/specific_skill_stat_descriptions/triggered_wind_dancer.csd": {
-   "wind_dancer_area_of_effect_+%_final_per_stage": 632,
-   "wind_dancer_damage_+%_final_per_stage": 633,
-   "wind_dancer_knockback_+%_final_per_stage": 634
+   "wind_dancer_area_of_effect_+%_final_per_stage": 635,
+   "wind_dancer_damage_+%_final_per_stage": 636,
+   "wind_dancer_knockback_+%_final_per_stage": 637
   },
   "data/statdescriptions/specific_skill_stat_descriptions/triggered_winnowing_flame_pillars.csd": {
-   "active_skill_area_of_effect_radius": 635
+   "active_skill_area_of_effect_radius": 638
   },
   "data/statdescriptions/specific_skill_stat_descriptions/triskelion_cascade.csd": {
-   "skill_effect_duration": 192,
-   "triskelion_cascade_next_skill_area_of_effect_+%_final": 636,
-   "triskelion_cascade_next_skill_damage_+%_final": 637
+   "skill_effect_duration": 194,
+   "triskelion_cascade_next_skill_area_of_effect_+%_final": 639,
+   "triskelion_cascade_next_skill_damage_+%_final": 640
   },
   "data/statdescriptions/specific_skill_stat_descriptions/twister.csd": {
-   "active_skill_area_of_effect_radius": 638,
-   "skill_effect_duration": 639,
-   "twister_damage_+%_final_per_whirling_slash_stage": 640,
-   "twister_gain_%_elemental_damage_of_corresponding_type": 641,
-   "twister_hit_interval_ms": 642
+   "active_skill_area_of_effect_radius": 641,
+   "skill_effect_duration": 642,
+   "twister_damage_+%_final_per_whirling_slash_stage": 643,
+   "twister_gain_%_elemental_damage_of_corresponding_type": 644,
+   "twister_hit_interval_ms": 645
   },
   "data/statdescriptions/specific_skill_stat_descriptions/unbound_avatar.csd": {
-   "skill_effect_duration": 643
-  },
-  "data/statdescriptions/specific_skill_stat_descriptions/unearth.csd": {
-   "minion_duration": 644
-  },
-  "data/statdescriptions/specific_skill_stat_descriptions/unleash.csd": {
-   "skill_effect_duration": 192
-  },
-  "data/statdescriptions/specific_skill_stat_descriptions/valakos_charge.csd": {
-   "active_skill_area_of_effect_radius": 599
-  },
-  "data/statdescriptions/specific_skill_stat_descriptions/vaulting_impact/statset_0.csd": {
-   "active_skill_area_of_effect_radius": 461,
-   "consume_enemy_dazed_to_gain_damage_+%_final": 645
-  },
-  "data/statdescriptions/specific_skill_stat_descriptions/vaulting_impact/statset_1.csd": {
    "skill_effect_duration": 646
   },
+  "data/statdescriptions/specific_skill_stat_descriptions/unearth.csd": {
+   "minion_duration": 647
+  },
+  "data/statdescriptions/specific_skill_stat_descriptions/unleash.csd": {
+   "skill_effect_duration": 194
+  },
+  "data/statdescriptions/specific_skill_stat_descriptions/valakos_charge.csd": {
+   "active_skill_area_of_effect_radius": 602
+  },
+  "data/statdescriptions/specific_skill_stat_descriptions/vaulting_impact/statset_0.csd": {
+   "active_skill_area_of_effect_radius": 465,
+   "consume_enemy_dazed_to_gain_damage_+%_final": 648
+  },
+  "data/statdescriptions/specific_skill_stat_descriptions/vaulting_impact/statset_1.csd": {
+   "skill_effect_duration": 649
+  },
   "data/statdescriptions/specific_skill_stat_descriptions/vile_disruption.csd": {
-   "active_skill_area_of_effect_radius": 427
+   "active_skill_area_of_effect_radius": 431
   },
   "data/statdescriptions/specific_skill_stat_descriptions/vine_arrow/statset_0.csd": {
-   "active_skill_area_of_effect_radius": 461
+   "active_skill_area_of_effect_radius": 465
   },
   "data/statdescriptions/specific_skill_stat_descriptions/vine_arrow/statset_1.csd": {
-   "active_skill_area_of_effect_radius": 647,
-   "active_skill_slow_debuff_movement_speed_+%_final": 648,
-   "poison_vine_arrow_vine_stored_poison_damage_+%_final": 649,
-   "skill_effect_duration": 650
+   "active_skill_area_of_effect_radius": 650,
+   "active_skill_slow_debuff_movement_speed_+%_final": 651,
+   "poison_vine_arrow_vine_stored_poison_damage_+%_final": 652,
+   "skill_effect_duration": 653
   },
   "data/statdescriptions/specific_skill_stat_descriptions/vipers_bite.csd": {
-   "active_skill_area_of_effect_radius": 651,
-   "viper_bite_%_chance_to_summon_additional_snake": 652,
-   "viper_bite_expected_ailment_threshold_%_poison_damage_to_create_serpent": 653
+   "active_skill_area_of_effect_radius": 654,
+   "viper_bite_%_chance_to_summon_additional_snake": 655,
+   "viper_bite_expected_ailment_threshold_%_poison_damage_to_create_serpent": 656
   },
   "data/statdescriptions/specific_skill_stat_descriptions/virtuous_barrier.csd": {
-   "gem_barrier_red_grants_maximum_life_+%": 654,
-   "gem_barrier_green_grants_evasion_rating_+%": 655,
-   "gem_barrier_blue_grants_life_regeneration_rate_+%": 656,
-   "active_skill_buff_stack_gain_frequency_ms": 657,
-   "gem_barrier_blue_grants_mana_regeneration_rate_+%": 658
+   "gem_barrier_red_grants_maximum_life_+%": 657,
+   "gem_barrier_green_grants_evasion_rating_+%": 658,
+   "gem_barrier_blue_grants_life_regeneration_rate_+%": 659,
+   "active_skill_buff_stack_gain_frequency_ms": 660,
+   "gem_barrier_blue_grants_mana_regeneration_rate_+%": 661
   },
   "data/statdescriptions/specific_skill_stat_descriptions/vivid_stampede.csd": {
-   "vivid_stag_cascade_number_of_damaging_areas": 659,
-   "skill_shocked_ground_effect_duration_ms": 660
+   "vivid_stag_cascade_number_of_damaging_areas": 662,
+   "skill_shocked_ground_effect_duration_ms": 663
   },
   "data/statdescriptions/specific_skill_stat_descriptions/volatile_dead/statset_0.csd": {
-   "skill_effect_duration": 43
+   "skill_effect_duration": 45
   },
   "data/statdescriptions/specific_skill_stat_descriptions/volatile_dead/statset_1.csd": {
-   "active_skill_area_of_effect_radius": 427
+   "active_skill_area_of_effect_radius": 431
   },
   "data/statdescriptions/specific_skill_stat_descriptions/volatile_dead/statset_2.csd": {
-   "active_skill_area_of_effect_radius": 549
+   "active_skill_area_of_effect_radius": 552
   },
   "data/statdescriptions/specific_skill_stat_descriptions/volcanic_fissure.csd": {
-   "skill_effect_duration": 37
+   "skill_effect_duration": 39
   },
   "data/statdescriptions/specific_skill_stat_descriptions/volcano/statset_0.csd": {
-   "active_skill_area_of_effect_radius": 249,
-   "skill_effect_duration": 250,
-   "volcano_initial_explosion_damage_+%_final_per_additional_stage": 661
+   "active_skill_area_of_effect_radius": 251,
+   "skill_effect_duration": 252,
+   "volcano_initial_explosion_damage_+%_final_per_additional_stage": 664
   },
   "data/statdescriptions/specific_skill_stat_descriptions/volcano/statset_1.csd": {
-   "active_skill_area_of_effect_radius": 461,
-   "volcano_fires_projectiles_every_x_ms": 662,
-   "volcano_initial_explosion_number_of_additional_projectiles_per_additional_stage": 663,
-   "volcano_slam_unscalable_limit": 664
+   "active_skill_area_of_effect_radius": 465,
+   "volcano_fires_projectiles_every_x_ms": 665,
+   "volcano_initial_explosion_number_of_additional_projectiles_per_additional_stage": 666,
+   "volcano_slam_unscalable_limit": 667
   },
   "data/statdescriptions/specific_skill_stat_descriptions/voltaic_barrier.csd": {
-   "active_skill_area_of_effect_radius": 665,
-   "skill_effect_duration": 523,
-   "voltaic_barrier_damage_interval_ms": 666
+   "active_skill_area_of_effect_radius": 668,
+   "skill_effect_duration": 526,
+   "voltaic_barrier_damage_interval_ms": 669
   },
   "data/statdescriptions/specific_skill_stat_descriptions/voltaic_barrier_triggered_chain_lightning.csd": {
-   "active_skill_area_of_effect_radius": 348
+   "active_skill_area_of_effect_radius": 351
   },
   "data/statdescriptions/specific_skill_stat_descriptions/voltaic_mark.csd": {
-   "secondary_skill_effect_duration": 667,
+   "secondary_skill_effect_duration": 670,
    "skill_effect_duration": 30,
-   "thaumaturgist_mark_enemies_shocked_chance_+%_final": 668,
-   "thaumaturgist_mark_enemy_shock_effect_+%_taken": 669
+   "thaumaturgist_mark_enemies_shocked_chance_+%_final": 671,
+   "thaumaturgist_mark_enemy_shock_effect_+%_taken": 672
   },
   "data/statdescriptions/specific_skill_stat_descriptions/vulnerability.csd": {
-   "active_skill_area_of_effect_radius": 161,
-   "skill_curse_total_armour_-_magnitude_to_grant": 670
+   "active_skill_area_of_effect_radius": 163,
+   "skill_curse_total_armour_-_magnitude_to_grant": 673
   },
   "data/statdescriptions/specific_skill_stat_descriptions/walking_calamity.csd": {
-   "walking_calamity_spawn_meteor_every_ms": 671,
-   "walking_calamity_large_meteor_every": 672,
-   "active_skill_area_of_effect_radius": 673,
-   "walking_calamity_meteor_frequency_+%_per_enemy_in_walking_calamity_radius": 674,
-   "walking_calamity_large_meteor_same_target_prevention_duration_ms": 675,
-   "skill_effect_duration": 480,
-   "walking_calamity_base_rage_regeneration_per_minute": 676,
-   "walking_calamity_non_skill_base_all_damage_%_to_gain_as_fire": 677
+   "walking_calamity_spawn_meteor_every_ms": 674,
+   "walking_calamity_large_meteor_every": 675,
+   "active_skill_area_of_effect_radius": 676,
+   "walking_calamity_meteor_frequency_+%_per_enemy_in_walking_calamity_radius": 677,
+   "walking_calamity_large_meteor_same_target_prevention_duration_ms": 678,
+   "skill_effect_duration": 484,
+   "walking_calamity_base_rage_regeneration_per_minute": 679,
+   "walking_calamity_non_skill_base_all_damage_%_to_gain_as_fire": 680
   },
   "data/statdescriptions/specific_skill_stat_descriptions/walking_calamity_meteor.csd": {
-   "active_skill_area_of_effect_radius": 461,
+   "active_skill_area_of_effect_radius": 465,
    "skill_ignited_ground_effect_duration_ms": 34
   },
   "data/statdescriptions/specific_skill_stat_descriptions/war_banner.csd": {
-   "active_skill_area_of_effect_radius": 151,
-   "skill_aura_buff_attack_damage_+%_final_magnitude_to_apply": 678,
-   "skill_aura_buff_banner_accuracy_+%_magnitude_to_apply": 679,
-   "skill_aura_buff_banner_attack_speed_+%_magnitude_to_apply": 680,
-   "skill_effect_duration": 154
+   "active_skill_area_of_effect_radius": 153,
+   "skill_aura_buff_attack_damage_+%_final_magnitude_to_apply": 681,
+   "skill_aura_buff_banner_accuracy_+%_magnitude_to_apply": 682,
+   "skill_aura_buff_banner_attack_speed_+%_magnitude_to_apply": 683,
+   "skill_effect_duration": 156
   },
   "data/statdescriptions/specific_skill_stat_descriptions/wardbound_minions.csd": {
-   "minion_duration": 681
+   "minion_duration": 684
   },
   "data/statdescriptions/specific_skill_stat_descriptions/warding_steel_nova.csd": {
-   "active_skill_area_of_effect_radius": 433,
-   "warding_steel_area_of_effect_+%_final_per_charge_%": 682
+   "active_skill_area_of_effect_radius": 437,
+   "warding_steel_area_of_effect_+%_final_per_charge_%": 685
   },
   "data/statdescriptions/specific_skill_stat_descriptions/wave_of_frost.csd": {
-   "active_skill_area_of_effect_radius": 110
+   "active_skill_area_of_effect_radius": 112
   },
   "data/statdescriptions/specific_skill_stat_descriptions/weaponmaster_triggered_blade_pillar/statset_0.csd": {
-   "active_skill_area_of_effect_radius": 249,
-   "maximum_number_of_blade_pillars_allowed": 626,
-   "secondary_skill_effect_duration": 627,
-   "skill_effect_duration": 628
+   "active_skill_area_of_effect_radius": 251,
+   "maximum_number_of_blade_pillars_allowed": 629,
+   "secondary_skill_effect_duration": 630,
+   "skill_effect_duration": 631
   },
   "data/statdescriptions/specific_skill_stat_descriptions/weaponmaster_triggered_blade_pillar/statset_1.csd": {
-   "blade_pillar_beam_frequency_ms": 629,
-   "blade_pillar_number_of_beams_to_create": 51,
-   "active_skill_area_of_effect_radius": 630
+   "blade_pillar_beam_frequency_ms": 632,
+   "blade_pillar_number_of_beams_to_create": 53,
+   "active_skill_area_of_effect_radius": 633
   },
   "data/statdescriptions/specific_skill_stat_descriptions/whirling_slash.csd": {
-   "active_skill_area_of_effect_radius": 140,
-   "sandstorm_swipe_storm_radius_+_per_stage": 141
+   "active_skill_area_of_effect_radius": 142,
+   "sandstorm_swipe_storm_radius_+_per_stage": 143
   },
   "data/statdescriptions/specific_skill_stat_descriptions/whirlwind_lance.csd": {
-   "active_skill_area_of_effect_radius": 140,
-   "sandstorm_swipe_storm_radius_+_per_stage": 141,
-   "skill_effect_duration": 683,
-   "windstorm_maximum_number_of_storms": 684
+   "active_skill_area_of_effect_radius": 142,
+   "sandstorm_swipe_storm_radius_+_per_stage": 143,
+   "skill_effect_duration": 686,
+   "windstorm_maximum_number_of_storms": 687
   },
   "data/statdescriptions/specific_skill_stat_descriptions/whispers_of_the_damned.csd": {
-   "dark_whispers_cry_share_%_damage": 685,
-   "dark_whispers_cry_damage_shared_per_affected_target_+%_final": 686,
-   "warcry_empowers_per_X_monster_power": 687,
-   "dark_whispers_cry_gain_all_damage_%_as_chaos": 688,
-   "active_skill_area_of_effect_radius": 514,
-   "skill_effect_duration": 689
+   "dark_whispers_cry_share_%_damage": 688,
+   "dark_whispers_cry_damage_shared_per_affected_target_+%_final": 689,
+   "warcry_empowers_per_X_monster_power": 690,
+   "dark_whispers_cry_gain_all_damage_%_as_chaos": 691,
+   "active_skill_area_of_effect_radius": 517,
+   "skill_effect_duration": 692
   },
   "data/statdescriptions/specific_skill_stat_descriptions/wind_blast.csd": {
-   "active_skill_area_of_effect_radius": 73
+   "active_skill_area_of_effect_radius": 75
   },
   "data/statdescriptions/specific_skill_stat_descriptions/wind_dancer.csd": {
-   "virtual_wind_dancer_maximum_number_of_stages": 690,
-   "wind_dancer_stages_gained_every_x_ms": 691,
-   "wind_dancer_evasion_rating_+%_final_per_stage": 692
+   "virtual_wind_dancer_maximum_number_of_stages": 693,
+   "wind_dancer_stages_gained_every_x_ms": 694,
+   "wind_dancer_evasion_rating_+%_final_per_stage": 695
   },
   "data/statdescriptions/specific_skill_stat_descriptions/wind_serpents_fury/statset_0.csd": {
-   "active_skill_area_of_effect_radius": 693,
-   "active_skill_secondary_area_of_effect_radius": 694
+   "active_skill_area_of_effect_radius": 696,
+   "active_skill_secondary_area_of_effect_radius": 697
   },
   "data/statdescriptions/specific_skill_stat_descriptions/wind_serpents_fury/statset_1.csd": {
-   "active_skill_area_of_effect_radius": 695,
-   "active_skill_secondary_area_of_effect_radius": 696
+   "active_skill_area_of_effect_radius": 698,
+   "active_skill_secondary_area_of_effect_radius": 699
   },
   "data/statdescriptions/specific_skill_stat_descriptions/wing_blast/statset_0.csd": {
-   "active_skill_area_of_effect_radius": 697
+   "active_skill_area_of_effect_radius": 700
   },
   "data/statdescriptions/specific_skill_stat_descriptions/withering_presence.csd": {
-   "skill_effect_duration": 698,
-   "skill_withering_presence_frequency_ms": 699
+   "skill_effect_duration": 701,
+   "skill_withering_presence_frequency_ms": 702
   },
   "data/statdescriptions/specific_skill_stat_descriptions/wolf_cross_slash.csd": {
-   "active_skill_area_of_effect_radius": 700,
-   "active_skill_secondary_area_of_effect_radius": 701
+   "active_skill_area_of_effect_radius": 703,
+   "active_skill_secondary_area_of_effect_radius": 704
   },
   "data/statdescriptions/specific_skill_stat_descriptions/wolf_cross_slash_mark.csd": {
    "skill_effect_duration": 30,
-   "skill_wolf_mark_damage_taken_+%_per_nearby_enemy": 702
+   "skill_wolf_mark_damage_taken_+%_per_nearby_enemy": 705
   },
   "data/statdescriptions/specific_skill_stat_descriptions/wolf_lunar_blessing.csd": {
-   "active_skill_area_of_effect_radius": 703,
-   "skill_effect_duration": 704,
-   "virtual_wolf_lunar_blessing_all_damage_%_to_gain_as_cold_damage": 705,
-   "wolf_lunar_blessing_attack_speed_+%": 706,
-   "wolf_lunar_blessing_movement_velocity_+%": 707
+   "active_skill_area_of_effect_radius": 706,
+   "skill_effect_duration": 707,
+   "virtual_wolf_lunar_blessing_all_damage_%_to_gain_as_cold_damage": 708,
+   "wolf_lunar_blessing_attack_speed_+%": 709,
+   "wolf_lunar_blessing_movement_velocity_+%": 710
   },
   "data/statdescriptions/specific_skill_stat_descriptions/wolf_lunar_blessing_beam_attack.csd": {
-   "active_skill_area_of_effect_radius": 461,
-   "wolf_lunar_blessing_beam_attack_extra_beams_to_trigger": 708
+   "active_skill_area_of_effect_radius": 465,
+   "wolf_lunar_blessing_beam_attack_extra_beams_to_trigger": 711
   },
   "data/statdescriptions/specific_skill_stat_descriptions/wolf_pounce/statset_0.csd": {
-   "active_skill_area_of_effect_radius": 461
+   "active_skill_area_of_effect_radius": 465
   },
   "data/statdescriptions/specific_skill_stat_descriptions/worldcutter/statset_0.csd": {
-   "active_skill_area_of_effect_radius": 709,
-   "active_skill_secondary_area_of_effect_radius": 454
+   "active_skill_area_of_effect_radius": 712,
+   "active_skill_secondary_area_of_effect_radius": 458
   },
   "data/statdescriptions/specific_skill_stat_descriptions/worldcutter/statset_1.csd": {
-   "skill_effect_duration": 710
+   "skill_effect_duration": 713
   },
   "data/statdescriptions/specific_skill_stat_descriptions/worldcutter/statset_2.csd": {
-   "skill_effect_duration": 711
+   "skill_effect_duration": 714
   },
   "data/statdescriptions/specific_skill_stat_descriptions/wyvern_devour.csd": {
-   "active_skill_area_of_effect_radius": 461,
-   "wyvern_devour_flask_charm_charge_gain_chance_%": 712
+   "active_skill_area_of_effect_radius": 465,
+   "wyvern_devour_flask_charm_charge_gain_chance_%": 715
   },
   "data/statdescriptions/specific_skill_stat_descriptions/wyvern_flame_breath.csd": {
-   "active_skill_secondary_area_of_effect_radius": 713,
-   "wyvern_devour_empowered_flame_breath_base_all_damage_%_to_gain_as_lightning": 714,
-   "wyvern_devour_empowered_flame_breath_rage_consumption_+%": 715
+   "active_skill_secondary_area_of_effect_radius": 716,
+   "wyvern_devour_empowered_flame_breath_base_all_damage_%_to_gain_as_lightning": 717,
+   "wyvern_devour_empowered_flame_breath_rage_consumption_+%": 718
   }
  },
  "skill_own_texts": [
@@ -11235,6 +11252,280 @@
      ],
      "t": "Kaybedilen [EnergyShield|enerji kalkanı] [Armour|zırh] olarak kazanılır@%{0}",
      "h": []
+    }
+   ]
+  },
+  {
+   "stats": [
+    "active_skill_area_of_effect_radius"
+   ],
+   "en": [
+    {
+     "c": [
+      "#"
+     ],
+     "t": "Storm radius@{0}m",
+     "h": [
+      "divide_by_ten_1dp_if_required",
+      "1"
+     ]
+    }
+   ],
+   "es": [
+    {
+     "c": [
+      "#"
+     ],
+     "t": "Radio de la tormenta@{0} m",
+     "h": [
+      "divide_by_ten_1dp_if_required",
+      "1"
+     ]
+    }
+   ],
+   "pt": [
+    {
+     "c": [
+      "#"
+     ],
+     "t": "Raio de alcance da tempestade@{0} m",
+     "h": [
+      "divide_by_ten_1dp_if_required",
+      "1"
+     ]
+    }
+   ],
+   "fr": [
+    {
+     "c": [
+      "#"
+     ],
+     "t": "Rayon de la tempête@{0} m",
+     "h": [
+      "divide_by_ten_1dp_if_required",
+      "1"
+     ]
+    }
+   ],
+   "th": [
+    {
+     "c": [
+      "#"
+     ],
+     "t": "รัศมี ของพายุ@{0} ม.",
+     "h": [
+      "divide_by_ten_1dp_if_required",
+      "1"
+     ]
+    }
+   ],
+   "ru": [
+    {
+     "c": [
+      "#"
+     ],
+     "t": "Радиус шторма@{0} м",
+     "h": [
+      "divide_by_ten_1dp_if_required",
+      "1"
+     ]
+    }
+   ],
+   "ja": [
+    {
+     "c": [
+      "#"
+     ],
+     "t": "ストームの半径@{0}秒",
+     "h": [
+      "divide_by_ten_1dp_if_required",
+      "1"
+     ]
+    }
+   ],
+   "de": [
+    {
+     "c": [
+      "#"
+     ],
+     "t": "Sturmradius@{0}m",
+     "h": [
+      "divide_by_ten_1dp_if_required",
+      "1"
+     ]
+    }
+   ],
+   "ko": [
+    {
+     "c": [
+      "#"
+     ],
+     "t": "폭풍 반경@{0}미터",
+     "h": [
+      "divide_by_ten_1dp_if_required",
+      "1"
+     ]
+    }
+   ],
+   "zh": [
+    {
+     "c": [
+      "#"
+     ],
+     "t": "風暴範圍@{0}公尺",
+     "h": [
+      "divide_by_ten_1dp_if_required",
+      "1"
+     ]
+    }
+   ],
+   "tr": [
+    {
+     "c": [
+      "#"
+     ],
+     "t": "Fırtına yarıçapı@{0} m",
+     "h": [
+      "divide_by_ten_1dp_if_required",
+      "1"
+     ]
+    }
+   ]
+  },
+  {
+   "stats": [
+    "skill_effect_duration"
+   ],
+   "en": [
+    {
+     "c": [
+      "#"
+     ],
+     "t": "[Storm] duration@{0}s",
+     "h": [
+      "milliseconds_to_seconds_2dp_if_required",
+      "1"
+     ]
+    }
+   ],
+   "th": [
+    {
+     "c": [
+      "#"
+     ],
+     "t": "ระยะเวลาของ [Storm|พายุ]@{0} วิ",
+     "h": [
+      "milliseconds_to_seconds_2dp_if_required",
+      "1"
+     ]
+    }
+   ],
+   "ja": [
+    {
+     "c": [
+      "#"
+     ],
+     "t": "[Storm|ストーム]の持続時間@{0}秒",
+     "h": [
+      "milliseconds_to_seconds_2dp_if_required",
+      "1"
+     ]
+    }
+   ],
+   "de": [
+    {
+     "c": [
+      "#"
+     ],
+     "t": "[Storm|Sturm]dauer@{0}s",
+     "h": [
+      "milliseconds_to_seconds_2dp_if_required",
+      "1"
+     ]
+    }
+   ],
+   "ko": [
+    {
+     "c": [
+      "#"
+     ],
+     "t": "[Storm|폭풍] 지속시간@{0}초",
+     "h": [
+      "milliseconds_to_seconds_2dp_if_required",
+      "1"
+     ]
+    }
+   ],
+   "es": [
+    {
+     "c": [
+      "#"
+     ],
+     "t": "Duración de la [Storm|tormenta]@{0} s",
+     "h": [
+      "milliseconds_to_seconds_2dp_if_required",
+      "1"
+     ]
+    }
+   ],
+   "pt": [
+    {
+     "c": [
+      "#"
+     ],
+     "t": "Duração da [Storm|tempestade]@{0} s",
+     "h": [
+      "milliseconds_to_seconds_2dp_if_required",
+      "1"
+     ]
+    }
+   ],
+   "fr": [
+    {
+     "c": [
+      "#"
+     ],
+     "t": "Durée de la [Storm|Tempête]@{0}m",
+     "h": [
+      "milliseconds_to_seconds_2dp_if_required",
+      "1"
+     ]
+    }
+   ],
+   "zh": [
+    {
+     "c": [
+      "#"
+     ],
+     "t": "[Storm|風暴]持續時間@{0}秒",
+     "h": [
+      "milliseconds_to_seconds_2dp_if_required",
+      "1"
+     ]
+    }
+   ],
+   "ru": [
+    {
+     "c": [
+      "#"
+     ],
+     "t": "Длительность [Storm|бури]@{0} с",
+     "h": [
+      "milliseconds_to_seconds_2dp_if_required",
+      "1"
+     ]
+    }
+   ],
+   "tr": [
+    {
+     "c": [
+      "#"
+     ],
+     "t": "[Storm|Fırtına] süresi@{0} sn.",
+     "h": [
+      "milliseconds_to_seconds_2dp_if_required",
+      "1"
+     ]
     }
    ]
   },
@@ -41821,6 +42112,101 @@
   },
   {
    "stats": [
+    "graven_stakes_explosion_hit_damage_+%_final_per_impale_on_attached_target"
+   ],
+   "en": [
+    {
+     "c": [
+      "#"
+     ],
+     "t": "More damage dealt by [DetonationTime|Detonation] per [Impale]@{0:d}%",
+     "h": []
+    }
+   ],
+   "th": [
+    {
+     "c": [
+      "#"
+     ],
+     "t": "ความเสียหายที่สร้าง ที่เพิ่มขึ้น อีก จากการ[DetonationTime|จุดระเบิด] ต่อจำนวนสถานะ [Impale|ทิ่มแทง]@{0:d}%",
+     "h": []
+    }
+   ],
+   "ru": [
+    {
+     "c": [
+      "#"
+     ],
+     "t": "Множитель наносимого [DetonationTime|детонацией] урона за [Impale|Прокол]@{0:d}%",
+     "h": []
+    }
+   ],
+   "pt": [
+    {
+     "c": [
+      "#"
+     ],
+     "t": "Mais dano causado pela [DetonationTime|detonação] por [Impale|empalamento]@{0:d}%",
+     "h": []
+    }
+   ],
+   "de": [
+    {
+     "c": [
+      "#"
+     ],
+     "t": "Mehr verursachter Schaden durch die [DetonationTime|Detonation] pro [Impale|Aufspießung]@{0:d}%",
+     "h": []
+    }
+   ],
+   "zh": [
+    {
+     "c": [
+      "#"
+     ],
+     "t": "每一[Impale|穿刺]更多[DetonationTime|引爆]傷害@{0:d}%",
+     "h": []
+    }
+   ],
+   "es": [
+    {
+     "c": [
+      "#"
+     ],
+     "t": "Más daño infligido por la [DetonationTime|detonación] por cada [Impale|empalamiento]@{0:d}%",
+     "h": []
+    }
+   ],
+   "ko": [
+    {
+     "c": [
+      "#"
+     ],
+     "t": "[Impale|꿰뚫기] 하나당 [DetonationTime|기폭]으로 주는 피해 증폭@{0:d}%",
+     "h": []
+    }
+   ],
+   "ja": [
+    {
+     "c": [
+      "#"
+     ],
+     "t": "[Impale|串刺し]ごとに[DetonationTime|デトネーター]によって与えられるダメージ上昇@{0:d}%",
+     "h": []
+    }
+   ],
+   "tr": [
+    {
+     "c": [
+      "#"
+     ],
+     "t": "[Impale|Saplanma] başına [DetonationTime|patlamanın] verdiği daha fazla hasar@%{0:d}",
+     "h": []
+    }
+   ]
+  },
+  {
+   "stats": [
     "skill_buff_grants_gain_X_darkness_on_crit"
    ],
    "en": [
@@ -57550,6 +57936,143 @@
      "c": [
       "#"
      ],
+     "t": "Dash width@{0}m",
+     "h": [
+      "divide_by_ten_1dp_if_required",
+      "1"
+     ]
+    }
+   ],
+   "th": [
+    {
+     "c": [
+      "#"
+     ],
+     "t": "ความกว้าง ของการพุ่งตัว@{0} ม.",
+     "h": [
+      "divide_by_ten_1dp_if_required",
+      "1"
+     ]
+    }
+   ],
+   "es": [
+    {
+     "c": [
+      "#"
+     ],
+     "t": "Anchura de las arremetidas@{0} m",
+     "h": [
+      "divide_by_ten_1dp_if_required",
+      "1"
+     ]
+    }
+   ],
+   "ru": [
+    {
+     "c": [
+      "#"
+     ],
+     "t": "Ширина рывка@{0} м",
+     "h": [
+      "divide_by_ten_1dp_if_required",
+      "1"
+     ]
+    }
+   ],
+   "pt": [
+    {
+     "c": [
+      "#"
+     ],
+     "t": "Circunferência de Impulso@{0} m",
+     "h": [
+      "divide_by_ten_1dp_if_required",
+      "1"
+     ]
+    }
+   ],
+   "ko": [
+    {
+     "c": [
+      "#"
+     ],
+     "t": "질주 폭@{0}미터",
+     "h": [
+      "divide_by_ten_1dp_if_required",
+      "1"
+     ]
+    }
+   ],
+   "de": [
+    {
+     "c": [
+      "#"
+     ],
+     "t": "Spurtbreite@{0}m",
+     "h": [
+      "divide_by_ten_1dp_if_required",
+      "1"
+     ]
+    }
+   ],
+   "zh": [
+    {
+     "c": [
+      "#"
+     ],
+     "t": "突進距離@{0}公尺",
+     "h": [
+      "divide_by_ten_1dp_if_required",
+      "1"
+     ]
+    }
+   ],
+   "ja": [
+    {
+     "c": [
+      "#"
+     ],
+     "t": "ダッシュの幅@{0}m",
+     "h": [
+      "divide_by_ten_1dp_if_required",
+      "1"
+     ]
+    }
+   ],
+   "fr": [
+    {
+     "c": [
+      "#"
+     ],
+     "t": "Largeur de la ruée@{0}m",
+     "h": [
+      "divide_by_ten_1dp_if_required",
+      "1"
+     ]
+    }
+   ],
+   "tr": [
+    {
+     "c": [
+      "#"
+     ],
+     "t": "Atılma genişliği@{0}m",
+     "h": [
+      "divide_by_ten_1dp_if_required",
+      "1"
+     ]
+    }
+   ]
+  },
+  {
+   "stats": [
+    "active_skill_area_of_effect_radius"
+   ],
+   "en": [
+    {
+     "c": [
+      "#"
+     ],
      "t": "Squall radius@{0}m",
      "h": [
       "divide_by_ten_1dp_if_required",
@@ -59965,6 +60488,54 @@
       "#"
      ],
      "t": "[Buff|버프] 지속시간@{0}초",
+     "h": [
+      "milliseconds_to_seconds_2dp_if_required",
+      "1"
+     ]
+    }
+   ],
+   "de": [
+    {
+     "c": [
+      "#"
+     ],
+     "t": "[Buff|Stärkungs]dauer@{0}s",
+     "h": [
+      "milliseconds_to_seconds_2dp_if_required",
+      "1"
+     ]
+    }
+   ],
+   "th": [
+    {
+     "c": [
+      "#"
+     ],
+     "t": "ระยะเวลา ของ[Buff|บัฟ]@{0} วิ",
+     "h": [
+      "milliseconds_to_seconds_2dp_if_required",
+      "1"
+     ]
+    }
+   ],
+   "zh": [
+    {
+     "c": [
+      "#"
+     ],
+     "t": "[Buff|增益]持續時間@{0}秒",
+     "h": [
+      "milliseconds_to_seconds_2dp_if_required",
+      "1"
+     ]
+    }
+   ],
+   "ja": [
+    {
+     "c": [
+      "#"
+     ],
+     "t": "[Buff|バフ]の持続時間@{0}秒",
      "h": [
       "milliseconds_to_seconds_2dp_if_required",
       "1"
@@ -66524,143 +67095,6 @@
      ],
      "t": "[Lightning|Yıldırım] olarak [Gain|kazanılan] hasar@%{0}",
      "h": []
-    }
-   ]
-  },
-  {
-   "stats": [
-    "active_skill_area_of_effect_radius"
-   ],
-   "en": [
-    {
-     "c": [
-      "#"
-     ],
-     "t": "Dash width@{0}m",
-     "h": [
-      "divide_by_ten_1dp_if_required",
-      "1"
-     ]
-    }
-   ],
-   "th": [
-    {
-     "c": [
-      "#"
-     ],
-     "t": "ความกว้าง ของการพุ่งตัว@{0} ม.",
-     "h": [
-      "divide_by_ten_1dp_if_required",
-      "1"
-     ]
-    }
-   ],
-   "es": [
-    {
-     "c": [
-      "#"
-     ],
-     "t": "Anchura de las arremetidas@{0} m",
-     "h": [
-      "divide_by_ten_1dp_if_required",
-      "1"
-     ]
-    }
-   ],
-   "ru": [
-    {
-     "c": [
-      "#"
-     ],
-     "t": "Ширина рывка@{0} м",
-     "h": [
-      "divide_by_ten_1dp_if_required",
-      "1"
-     ]
-    }
-   ],
-   "pt": [
-    {
-     "c": [
-      "#"
-     ],
-     "t": "Circunferência de Impulso@{0} m",
-     "h": [
-      "divide_by_ten_1dp_if_required",
-      "1"
-     ]
-    }
-   ],
-   "ko": [
-    {
-     "c": [
-      "#"
-     ],
-     "t": "질주 폭@{0}미터",
-     "h": [
-      "divide_by_ten_1dp_if_required",
-      "1"
-     ]
-    }
-   ],
-   "de": [
-    {
-     "c": [
-      "#"
-     ],
-     "t": "Spurtbreite@{0}m",
-     "h": [
-      "divide_by_ten_1dp_if_required",
-      "1"
-     ]
-    }
-   ],
-   "zh": [
-    {
-     "c": [
-      "#"
-     ],
-     "t": "突進距離@{0}公尺",
-     "h": [
-      "divide_by_ten_1dp_if_required",
-      "1"
-     ]
-    }
-   ],
-   "ja": [
-    {
-     "c": [
-      "#"
-     ],
-     "t": "ダッシュの幅@{0}m",
-     "h": [
-      "divide_by_ten_1dp_if_required",
-      "1"
-     ]
-    }
-   ],
-   "fr": [
-    {
-     "c": [
-      "#"
-     ],
-     "t": "Largeur de la ruée@{0}m",
-     "h": [
-      "divide_by_ten_1dp_if_required",
-      "1"
-     ]
-    }
-   ],
-   "tr": [
-    {
-     "c": [
-      "#"
-     ],
-     "t": "Atılma genişliği@{0}m",
-     "h": [
-      "divide_by_ten_1dp_if_required",
-      "1"
-     ]
     }
    ]
   },
@@ -90419,6 +90853,42 @@
      "t": "Life loss from linked [Chaos] damage@{0}%",
      "h": []
     }
+   ],
+   "de": [
+    {
+     "c": [
+      "1|#"
+     ],
+     "t": "Lebensverlust von verbundenem [Chaos|Chaos]schaden@{0}%",
+     "h": []
+    }
+   ],
+   "th": [
+    {
+     "c": [
+      "1|#"
+     ],
+     "t": "การสูญเสียพลังชีวิตจากความเสียหาย [Chaos|เคออส]@{0}%",
+     "h": []
+    }
+   ],
+   "zh": [
+    {
+     "c": [
+      "1|#"
+     ],
+     "t": "來自備連結的[Chaos|混沌]傷害生命失去@{0}%",
+     "h": []
+    }
+   ],
+   "ja": [
+    {
+     "c": [
+      "1|#"
+     ],
+     "t": "リンクされた[Chaos|混沌]ダメージによるライフ喪失@{0}%",
+     "h": []
+    }
    ]
   },
   {
@@ -90433,6 +90903,66 @@
       "#|-1"
      ],
      "t": "Less life loss per target (max)@{0}% ({1}%)",
+     "h": [
+      "negate",
+      "1",
+      "negate",
+      "2"
+     ]
+    }
+   ],
+   "de": [
+    {
+     "c": [
+      "#|-1",
+      "#|-1"
+     ],
+     "t": "Weniger Lebensverlust pro Ziel (max.)@{0}% ({1}%)",
+     "h": [
+      "negate",
+      "1",
+      "negate",
+      "2"
+     ]
+    }
+   ],
+   "th": [
+    {
+     "c": [
+      "#|-1",
+      "#|-1"
+     ],
+     "t": "การสูญเสียพลังชีวิต ที่ลดลง อีก ต่อจำนวนเป้าหมาย (สูงสุด)@{0}% ({1}%)",
+     "h": [
+      "negate",
+      "1",
+      "negate",
+      "2"
+     ]
+    }
+   ],
+   "zh": [
+    {
+     "c": [
+      "#|-1",
+      "#|-1"
+     ],
+     "t": "每個目標更少失去生命(最大)@{0}%({1}%)",
+     "h": [
+      "negate",
+      "1",
+      "negate",
+      "2"
+     ]
+    }
+   ],
+   "ja": [
+    {
+     "c": [
+      "#|-1",
+      "#|-1"
+     ],
+     "t": "対象ごとに共有されるダメージ低下 (最大)@{0}% ({1}%)",
      "h": [
       "negate",
       "1",
@@ -102942,6 +103472,17 @@
      }
     ]
    }
+  },
+  {
+   "section": "SkillOffence",
+   "id": "GravenStakeMoreDamagePerImpaleOnTarget",
+   "stats": [
+    "graven_stakes_explosion_hit_damage_+%_final_per_impale_on_attached_target"
+   ],
+   "need": [],
+   "not": [],
+   "mode": "FindActualDescription",
+   "fn": []
   },
   {
    "section": "SkillUsage",

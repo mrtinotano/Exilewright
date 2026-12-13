@@ -1449,6 +1449,33 @@
  },
  {
   "stats": [
+   "vicious_hex_explosion_delay_ms_maximum"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1000"
+    ],
+    "t": "La activación de Explosión de perdición tiene una demora de hasta 1 segundo",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "La activación de Explosión de perdición tiene una demora de hasta {0} segundos",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   }
+  ]
+ },
+ {
+  "stats": [
    "cast_on_damage_taken_%",
    "virtual_cast_when_damage_taken_threshold",
    "cast_on_damage_taken_threshold"
@@ -2076,6 +2103,50 @@
  },
  {
   "stats": [
+   "spells_consume_x_endurance_charges_to_become_ancestrally_boosted"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#|1"
+    ],
+    "t": "Los [Spell|hechizos] de [Fire|fuego] asistidos consumen una [Charges|carga de aguante] para [AncestralBoost|fortalecerse ancestralmente]",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "Los [Spell|hechizos] de [Fire|fuego] asistidos consumen {0} [Charges|cargas de aguante] para [AncestralBoost|fortalecerse ancestralmente]",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   }
+  ]
+ },
+ {
+  "stats": [
+   "support_infernal_ancestors_spells_have_ancestral_boost_when_cast_interval_ms"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Los [Spell|hechizos] de [Fire|fuego] asistidos están [AncestralBoost|fortalecidos ancestralmente], con un máximo de una vez cada {0} segundos",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   }
+  ]
+ },
+ {
+  "stats": [
    "support_vampiric_strikes_empower_after_x_ms"
   ],
   "rows": [
@@ -2604,6 +2675,30 @@
     ],
     "t": "[Gain|Gana] el {0}% del daño [Physical|físico] como daño de [Fire|fuego]",
     "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
+   "active_skill_electrocute_duration_+%_final"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "Las habilidades asistidas tienen un {0}% más de duración de la [Electrocute|parálisis]",
+    "h": []
+   },
+   {
+    "c": [
+     "#|-1"
+    ],
+    "t": "Las habilidades asistidas tienen un {0}% menos de duración de la [Electrocute|parálisis]",
+    "h": [
+     "negate",
+     "1"
+    ]
    }
   ]
  },
@@ -7879,6 +7974,60 @@
  },
  {
   "stats": [
+   "minion_critical_strike_chance_+%_per_recent_attack_crit_up_to_cap",
+   "minion_critical_strike_chance_+%_per_recent_attack_crit_cap"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#",
+     "1|#"
+    ],
+    "t": "Los compañeros de las habilidades asistidas tienen la probabilidad de [Critical|impacto crítico] aumentada un {0}% por cada vez que hayas golpeado críticamente con un ataque [Recently|recientemente], hasta un {1}%",
+    "h": []
+   },
+   {
+    "c": [
+     "#|-1",
+     "#|-1"
+    ],
+    "t": "Los compañeros de las habilidades asistidas tienen la probabilidad de [Critical|impacto crítico] reducida un {0}% por cada vez que hayas golpeado críticamente con un ataque [Recently|recientemente], hasta un {1}%",
+    "h": [
+     "negate",
+     "1"
+    ]
+   }
+  ]
+ },
+ {
+  "stats": [
+   "minion_critical_strike_multiplier_+_per_recent_attack_crit_up_to_cap",
+   "minion_critical_strike_multiplier_+_per_recent_attack_crit_cap"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#",
+     "1|#"
+    ],
+    "t": "Los compañeros de las habilidades asistidas tienen la [CriticalDamageBonus|bonificación de daño crítico] aumentada un {0}% por cada vez que hayas golpeado críticamente con un ataque [Recently|recientemente], hasta un {1}%",
+    "h": []
+   },
+   {
+    "c": [
+     "#|-1",
+     "#|-1"
+    ],
+    "t": "Los compañeros de las habilidades asistidas tienen la [CriticalDamageBonus|bonificación de daño crítico] reducida un {0}% por cada vez que hayas golpeado críticamente con un ataque [Recently|recientemente], hasta un {1}%",
+    "h": [
+     "negate",
+     "1"
+    ]
+   }
+  ]
+ },
+ {
+  "stats": [
    "minion_damage_+%"
   ],
   "rows": [
@@ -9349,6 +9498,22 @@
  },
  {
   "stats": [
+   "skill_area_of_effect_+%_per_second_of_storm_current_lifetime_up_to_cap",
+   "skill_area_of_effect_+%_from_storm_current_lifetime_cap"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#",
+     "#"
+    ],
+    "t": "Las habilidades de [Storm|tormenta] asistidas ganan área de efecto aumentada un {0}% por segundo, hasta {1}%",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
    "skill_cannot_be_used_unless_stationary_for_X_ms"
   ],
   "rows": [
@@ -9445,6 +9610,33 @@
     ],
     "t": "Más probabilidad de [Critical|impacto crítico] al consumir [Charges|cargas de poder]@{0}%",
     "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
+   "skill_count_as_consuming_darkness_amount_+%_final"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#|1"
+    ],
+    "t": "Las habilidades asistidas tienen un {0}% menos de efecto de [Darkness|oscuridad]",
+    "h": [
+     "negate",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "Las habilidades asistidas tienen un {0}% más de efecto de [Darkness|oscuridad]",
+    "h": [
+     "negate",
+     "1"
+    ]
    }
   ]
  },
@@ -9914,6 +10106,27 @@
  },
  {
   "stats": [
+   "support_%_chance_trigger_flesh_chunks_on_windblade_stack_hit"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|99"
+    ],
+    "t": "Las habilidades asistidas tienen un {0}% de probabilidad de [Trigger|activar]\\nTrozos de carne cuando se activa un [WindBlades|filo de viento] que crean",
+    "h": []
+   },
+   {
+    "c": [
+     "100|#"
+    ],
+    "t": "Las habilidades asistidas [Trigger|activan] Trozos de carne\\ncuando se activa un [WindBlades|filo de viento] que crean",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
    "support_ablation_offering_skill_damage_+%_final"
   ],
   "rows": [
@@ -10205,6 +10418,40 @@
     "t": "Las habilidades asistidas tienen un {0}% menos de [Knockback|distancia de empuje]",
     "h": [
      "negate",
+     "1"
+    ]
+   }
+  ]
+ },
+ {
+  "stats": [
+   "support_atmospheric_mana_spells_usable_without_mana_cost_for_X_ms_on_reaching_low_mana"
+  ],
+  "rows": [
+   {
+    "c": [
+     "4000"
+    ],
+    "t": "El maná insuficiente no impide lanzar ni [Trigger|activar] [Spell|hechizos] si has alcanzado el umbral de [LowMana|maná bajo] [Recently|recientemente] mientras una habilidad asistida está activa",
+    "h": []
+   },
+   {
+    "c": [
+     "1000"
+    ],
+    "t": "El maná insuficiente no impide lanzar ni [Trigger|activar] [Spell|hechizos] si has alcanzado el umbral de [LowMana|maná bajo] en el último {0} segundo mientras una habilidad asistida está activa",
+    "h": [
+     "milliseconds_to_seconds",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "El maná insuficiente no impide lanzar ni [Trigger|activar] [Spell|hechizos] si has alcanzado el umbral de [LowMana|maná bajo] en los últimos {0} segundos mientras una habilidad asistida está activa",
+    "h": [
+     "milliseconds_to_seconds",
      "1"
     ]
    }
@@ -10583,14 +10830,14 @@
     "c": [
      "1|#"
     ],
-    "t": "Supported Skills deal {0}% more Damage for each previous [Trap] [Trigger|Triggered] when leaving [Stealth]",
+    "t": "Las habilidades asistidas infligen un {0}% más de daño por cada [Trap|trampa] que se haya [Trigger|activado] previamente al salir del [Stealth|sigilo]",
     "h": []
    },
    {
     "c": [
      "#|-1"
     ],
-    "t": "Supported Skills deal {0}% less Damage for each previous [Trap] [Trigger|Triggered] when leaving [Stealth]",
+    "t": "Las habilidades asistidas infligen un {0}% menos de daño por cada [Trap|trampa] que se haya [Trigger|activado] previamente al salir del [Stealth|sigilo]",
     "h": [
      "negate",
      "1"
@@ -10958,6 +11205,30 @@
  },
  {
   "stats": [
+   "support_cold_inhibitor_fire_and_lightning_damage_+%_final_if_you_have_a_cold_infusion"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "Las habilidades asistidas infligen un {0}% más de daño de [Fire|fuego] y de [Lightning|rayo] si tienes una [ElementalInfusion|infusión de hielo]",
+    "h": []
+   },
+   {
+    "c": [
+     "#|-1"
+    ],
+    "t": "Las habilidades asistidas infligen un {0}% menos de daño de [Fire|fuego] y de [Lightning|rayo] si tienes una [ElementalInfusion|infusión de hielo]",
+    "h": [
+     "negate",
+     "1"
+    ]
+   }
+  ]
+ },
+ {
+  "stats": [
    "support_combo_finisher_damage_+%_final"
   ],
   "rows": [
@@ -11204,6 +11475,48 @@
  },
  {
   "stats": [
+   "support_crazed_minions_minion_hit_damage_freeze_multiplier_+%_final_if_revived_recently"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Los [Minion|esbirros] asistidos provocan un {0}% más de acumulación de [Freeze|congelamiento] si han [Reviving|revivido] [Recently|recientemente]",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
+   "support_crazed_minions_minion_non_skill_base_physical_damage_%_to_convert_to_cold_if_revived_recently"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Los [Minion|esbirros] asistidos [Conversion|convierten] el {0}% del daño [Physical|físico] en daño de [Cold|hielo] si han [Reviving|revivido] [Recently|recientemente]",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
+   "support_crazed_minions_non_skill_base_all_damage_%_to_gain_as_cold_if_revived_recently"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Los [Minion|esbirros] asistidos [Gain|ganan] el {0}% del daño como daño de [Cold|hielo] extra si han [Reviving|revivido] [Recently|recientemente]",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
    "support_create_jagged_ground_if_consumed_endurance_charge",
    "support_jagged_ground_base_duration_ms"
   ],
@@ -11439,6 +11752,20 @@
  },
  {
   "stats": [
+   "support_dark_torture_darkness_cost"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Las habilidades asistidas gastan {0} de [Darkness|oscuridad] si es posible\\npara que se considere que estás [Attack|atacando] desde el [Stealth|sigilo]",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
    "support_daze_break_duration_ms"
   ],
   "rows": [
@@ -11518,6 +11845,41 @@
      "negate",
      "1"
     ]
+   }
+  ]
+ },
+ {
+  "stats": [
+   "support_deatheater_consume_up_to_X_corpses_on_entering_stealth",
+   "support_deatheater_corpse_search_radius"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#",
+     "#"
+    ],
+    "t": "Las habilidades asistidas consumen {0} [Corpse|cadáveres] que estén a menos de {1} metros\\nal entrar en [Stealth|sigilo]",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "2"
+    ]
+   }
+  ]
+ },
+ {
+  "stats": [
+   "support_deatheater_recover_%_maximum_life_per_corpse",
+   "support_deatheater_recover_%_maximum_mana_per_corpse"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#",
+     "1|#"
+    ],
+    "t": "Las habilidades asistidas recuperan el {0}% de tu vida máxima por cada [Corpse|cadáver] consumido\\nLas habilidades asistidas recuperan el {1}% de tu maná máximo por cada [Corpse|cadáver] consumido",
+    "h": []
    }
   ]
  },
@@ -12907,6 +13269,30 @@
     "t": "Las habilidades asistidas crean una [Aftershock|réplica] cuando [HeavyStun|aturden totalmente] a un enemigo que inflige daño a otros enemigos en un radio de {0} metros\\nLas [Aftershock|réplicas] creadas de esta forma no pueden [Stun|aturdir]",
     "h": [
      "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ]
+ },
+ {
+  "stats": [
+   "support_impending_doom_curse_duration_+%_final"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "Las habilidades asistidas tienen un {0}% más de duración de las [Curse|maldiciones]",
+    "h": []
+   },
+   {
+    "c": [
+     "#|-1"
+    ],
+    "t": "Las habilidades asistidas tienen un {0}% menos de duración de las [Curse|maldiciones]",
+    "h": [
+     "negate",
      "1"
     ]
    }
@@ -14626,6 +15012,27 @@
  },
  {
   "stats": [
+   "support_shade_all_elemental_resistance_%"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "Las [Shade|sombras] de las habilidades asistidas tienen +{0}% a todas las [Resistances|resistencias] elementales",
+    "h": []
+   },
+   {
+    "c": [
+     "#|-1"
+    ],
+    "t": "Las [Shade|sombras] de las habilidades asistidas tienen -{0}% a todas las [Resistances|resistencias] elementales",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
    "support_shock_protection_spirit_cost_shock_duration_on_self_+%_final"
   ],
   "rows": [
@@ -16000,6 +16407,22 @@
  },
  {
   "stats": [
+   "targets_electrocuted_by_you_gain_1_jolt_per_second",
+   "jolt_lightning_damage_taken_+%_per_stack"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1",
+     "1|#"
+    ],
+    "t": "Los objetivos [Electrocute|paralizados] por las habilidades asistidas ganan 1 [Jolt|sacudida] cada segundo, hasta un máximo de 6\\nDespués de que la [Electrocute|parálisis] finalice en el objetivo, las [Jolt|sacudidas] persisten durante un tiempo equivalente a la duración de la [Electrocute|parálisis]",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
    "totem_elemental_resistance_%"
   ],
   "rows": [
@@ -16009,6 +16432,33 @@
     ],
     "t": "Los [Totem|tótems] ganan {0:+d}% a todas las [Resistances|resistencias] elementales",
     "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
+   "totem_skill_skill_speed_+%_per_second_of_totem_current_lifetime_up_to_cap",
+   "totem_skill_skill_speed_+%_from_totem_current_lifetime_cap"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#",
+     "#"
+    ],
+    "t": "Los [Totem|tótems] creados por las habilidades asistidas tienen la [SkillSpeed|velocidad de las habilidades] aumentada un {0}% por cada segundo que hayan existido, hasta un máximo de {1}%",
+    "h": []
+   },
+   {
+    "c": [
+     "#|-1",
+     "#"
+    ],
+    "t": "Los [Totem|tótems] creados por las habilidades asistidas tienen la [SkillSpeed|velocidad de las habilidades] reducida un {0}% por cada segundo que hayan existido, hasta un máximo de {1}%",
+    "h": [
+     "negate",
+     "1"
+    ]
    }
   ]
  },
@@ -118765,7 +119215,7 @@
     "c": [
      "#"
     ],
-    "t": "You have no [Spirit]\\nBase Maximum Nightguard is 100\\n+10 to Maximum Nightguard per Level\\nIf you would lose [EnergyShield|Energy Shield] or Life from taking Damage, [Reservation|Reserve] that much Nightguard instead if able\\nNightguard [Reservation] lasts for 5 seconds",
+    "t": "No tienes [Spirit|espíritu]\\nLa guardia nocturna máxima base es 100\\n+10 a la guardia nocturna máxima por cada nivel\\nSi vas a recibir daño que te va a quitar [EnergyShield|escudo de energía] o vida, se [Reservation|reservará] esa misma cantidad de guardia nocturna en su lugar si es posible\\nLa [Reservation|reserva] de guardia nocturna dura 5 segundos",
     "h": []
    }
   ]
@@ -120684,14 +121134,14 @@
     "c": [
      "1|#"
     ],
-    "t": "{0}% increased Movement Speed Penalty while [ActiveBlocking|Blocking]",
+    "t": "Penalización de la velocidad de movimiento aumentada un {0}% mientras [ActiveBlocking|bloqueas]",
     "h": []
    },
    {
     "c": [
      "#|-1"
     ],
-    "t": "{0}% reduced Movement Speed Penalty while [ActiveBlocking|Blocking]",
+    "t": "Penalización de la velocidad de movimiento reducida un {0}% mientras [ActiveBlocking|bloqueas]",
     "h": [
      "negate",
      "1"
@@ -120792,7 +121242,7 @@
     "c": [
      "1|#"
     ],
-    "t": "Non-[NecroticPoison|Necrotic] [Poison] you inflict has {0}% chance to be re-inflicted as [NecroticPoison|Necrotic Poison] after expiring, with an unscalable duration of 16 seconds",
+    "t": "El [Poison|veneno] que no es [NecroticPoison|necrótico] que aplicas tiene un {0}% de probabilidad de volver a aplicarse como [NecroticPoison|veneno necrótico] al expirar, con una duración inescalable de 16 segundos",
     "h": []
    }
   ]
@@ -124555,6 +125005,193 @@
   ],
   "skill": [
    "Barkskin"
+  ]
+ },
+ {
+  "stats": [
+   "batwing_brume_batstorm_hit_interval_ms"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#",
+     "table_only"
+    ],
+    "t": "Intervalo entre [Hit|impactos] de la [Storm|tormenta]@{0} s",
+    "h": [
+     "milliseconds_to_seconds_2dp",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "1000"
+    ],
+    "t": "La [Storm|tormenta] [Hit|impacta] a los enemigos cada {0} segundo",
+    "h": [
+     "milliseconds_to_seconds_2dp",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "La [Storm|tormenta] [Hit|impacta] a los enemigos cada {0} segundos",
+    "h": [
+     "milliseconds_to_seconds_2dp",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Batwing Brume"
+  ]
+ },
+ {
+  "stats": [
+   "evasion_+%_final_granted_while_within_batwing_brume_bat_swarm"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "Tú y tus aliados obtienen un {0}% más de [Evasion|evasión] mientras estén en la [Storm|tormenta]",
+    "h": []
+   },
+   {
+    "c": [
+     "#|-1"
+    ],
+    "t": "Tú y tus aliados obtienen un {0}% menos de [Evasion|evasión] mientras estén en la [Storm|tormenta]",
+    "h": [
+     "negate",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Batwing Brume"
+  ]
+ },
+ {
+  "stats": [
+   "active_skill_base_area_of_effect_radius"
+  ],
+  "rows": [
+   {
+    "c": [
+     "10"
+    ],
+    "t": "El radio de la tormenta es de {0} metro",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "El radio de la tormenta es de {0} metros",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Batwing Brume"
+  ]
+ },
+ {
+  "stats": [
+   "base_skill_effect_duration"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1000"
+    ],
+    "t": "La duración de la tormenta es de {0} segundo",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "La duración de la tormenta es de {0} segundos",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Batwing Brume"
+  ]
+ },
+ {
+  "stats": [
+   "from_stealth_batswarm_duration_+%_final"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "{0}% más de duración si se usa desde el [Stealth|sigilo]",
+    "h": []
+   },
+   {
+    "c": [
+     "#|-1"
+    ],
+    "t": "{0}% menos de duración si se usa desde el [Stealth|sigilo]",
+    "h": [
+     "negate",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Batwing Brume"
+  ]
+ },
+ {
+  "stats": [
+   "batstorm_maximum_number_of_storms_allowed"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#",
+     "table_only"
+    ],
+    "t": "Límite de [Storm|tormentas]@{0}",
+    "h": []
+   },
+   {
+    "c": [
+     "1"
+    ],
+    "t": "Límite de [Storm|tormentas]: {0}",
+    "h": []
+   },
+   {
+    "c": [
+     "2|#"
+    ],
+    "t": "Límite de [Storm|tormentas]: {0}",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Batwing Brume"
   ]
  },
  {
@@ -128920,6 +129557,53 @@
  },
  {
   "stats": [
+   "skill_buff_grants_gain_X_guard_per_darkness_consumed"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Ganas {0} de [Guard|protección] por cada acumulación de [Darkness|oscuridad] consumida",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Cloak of Darkness"
+  ]
+ },
+ {
+  "stats": [
+   "skill_buff_grants_guard_on_darkness_consumed_duration_ms"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1000"
+    ],
+    "t": "La duración de la [Guard|Protección] es de {0} segundo",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "La duración de la [Guard|Protección] es de {0} segundos",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Cloak of Darkness"
+  ]
+ },
+ {
+  "stats": [
    "active_skill_base_area_of_effect_radius"
   ],
   "rows": [
@@ -133017,6 +133701,7 @@
    }
   ],
   "skill": [
+   "Imminent Doom",
    "Impending Doom"
   ]
  },
@@ -140900,6 +141585,95 @@
  },
  {
   "stats": [
+   "base_skill_detonation_time"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1000"
+    ],
+    "t": "La estaca [DetonationTime|detona] después de {0} segundo",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "La estaca [DetonationTime|detona] después de {0} segundos",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Graven Stakes"
+  ]
+ },
+ {
+  "stats": [
+   "graven_stakes_explosion_hit_damage_+%_final_per_impale_on_attached_target"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#",
+     "table_only"
+    ],
+    "t": "Más daño infligido por la [DetonationTime|detonación] por cada [Impale|empalamiento]@{0:d}%",
+    "h": []
+   },
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "La explosión inflige un {0}% más de daño por cada [Impale|empalamiento] que tenga el objetivo en el que está clavada la estaca",
+    "h": []
+   },
+   {
+    "c": [
+     "#|-1"
+    ],
+    "t": "La explosión inflige un {0}% menos de daño por cada [Impale|empalamiento] que tenga el objetivo en el que está clavada la estaca",
+    "h": [
+     "negate",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Graven Stakes"
+  ]
+ },
+ {
+  "stats": [
+   "inflict_X_impales_on_hit_per_monster_power"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1"
+    ],
+    "t": "Aplica 1 [Impale|empalamiento] al [Hit|impactar] por cada punto de poder del objetivo",
+    "h": []
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Aplica {0} [Impale|empalamientos] al [Hit|impactar] por cada punto de poder del objetivo",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Graven Stakes"
+  ]
+ },
+ {
+  "stats": [
    "skill_buff_grants_base_darkness_regeneration_per_minute_if_have_crit_recently"
   ],
   "rows": [
@@ -148247,6 +149021,110 @@
   ],
   "skill": [
    "Scrap Collector"
+  ]
+ },
+ {
+  "stats": [
+   "active_skill_base_area_of_effect_radius"
+  ],
+  "rows": [
+   {
+    "c": [
+     "10",
+     "gem_quality"
+    ],
+    "t": "{0:+d} metro a la anchura de las arremetidas",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#",
+     "gem_quality"
+    ],
+    "t": "{0:+d} metros a la anchura de las arremetidas",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "10"
+    ],
+    "t": "La anchura de las arremetidas es de {0} metro",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "La anchura de las arremetidas es de {0} metros",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Perfect Draw"
+  ]
+ },
+ {
+  "stats": [
+   "active_skill_base_area_of_effect_radius"
+  ],
+  "rows": [
+   {
+    "c": [
+     "10",
+     "gem_quality"
+    ],
+    "t": "{0:+d} metro a la anchura de las arremetidas",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#",
+     "gem_quality"
+    ],
+    "t": "{0:+d} metros a la anchura de las arremetidas",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "10"
+    ],
+    "t": "La anchura de las arremetidas es de {0} metro",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "La anchura de las arremetidas es de {0} metros",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Perfect Draw"
   ]
  },
  {

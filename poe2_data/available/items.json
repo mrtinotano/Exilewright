@@ -31027,7 +31027,7 @@
    "name_fr": "Armure surblindée",
    "name_de": "Mehrschichtige Rüstung",
    "name_ru": "Доспех рубаки",
-   "name_ja": "オーバークラッドアーマー",
+   "name_ja": "重装のアーマー",
    "name_ko": "과중한 방어구",
    "name_th": "Overclad Armour",
    "name_zh": "超載護甲",
@@ -31155,6 +31155,145 @@
    }
   },
   {
+   "name": "Runeforged Abyssal Cuirass",
+   "name_es": "Coraza abisal forjada con runas",
+   "name_pt": "Couraça Abissal Runiforjada",
+   "name_fr": "Cuirasse abyssale runeforgée",
+   "name_de": "RunengeschmiedeterAbgrund-Kürass",
+   "name_ru": "Руннокованый доспех кромешной тьмы",
+   "name_ja": "ルーンフォージの深淵の胴鎧",
+   "name_ko": "룬벼림 심연의 흉갑",
+   "name_th": "Runeforged Abyssal Cuirass",
+   "name_zh": "符鍛深淵胸甲",
+   "name_tr": "Ründövümlü Uçurum Göğüslüğü",
+   "class": "Body Armours",
+   "slots": [
+    "body"
+   ],
+   "level": 73,
+   "domain": 1,
+   "tags": [
+    "armour",
+    "body_armour",
+    "default",
+    "runeforged",
+    "str_armour"
+   ],
+   "implicits": [],
+   "armour": {
+    "armour": 248,
+    "evasion": 0,
+    "energy_shield": 0,
+    "movement_speed_%": -500,
+    "ward": 301
+   },
+   "img": "Art/2DItems/Armours/BodyArmours/Basetypes/BodyStr15.dds",
+   "size": [
+    2,
+    3
+   ],
+   "flask": null,
+   "weapon": null,
+   "spirit": null,
+   "req": {
+    "str": 121
+   }
+  },
+  {
+   "name": "Runeforged Adorned Coat",
+   "name_es": "Coselete adornado forjado con runas",
+   "name_pt": "Casaco Adornado Runiforjado",
+   "name_fr": "Pardessus adorné runeforgé",
+   "name_de": "Runengeschmiedetes Verziertes Wams",
+   "name_ru": "Руннокованая украшенная куртка",
+   "name_ja": "ルーンフォージの装飾コート",
+   "name_ko": "룬벼림 치장된 외투",
+   "name_th": "Runeforged Adorned Coat",
+   "name_zh": "符鍛飾裝大衣",
+   "name_tr": "<if:possessive>{Ründövümlü Süslemeli Paltosu}<else>{Ründövümlü Süslemeli Palto}",
+   "class": "Body Armours",
+   "slots": [
+    "body"
+   ],
+   "level": 73,
+   "domain": 1,
+   "tags": [
+    "armour",
+    "body_armour",
+    "default",
+    "dex_armour",
+    "runeforged"
+   ],
+   "implicits": [
+    "BodyArmourImplicitImmuneToBleed1"
+   ],
+   "armour": {
+    "armour": 0,
+    "evasion": 203,
+    "energy_shield": 0,
+    "movement_speed_%": -300,
+    "ward": 344
+   },
+   "img": "Art/2DItems/Armours/BodyArmours/Basetypes/BodyDex15.dds",
+   "size": [
+    2,
+    3
+   ],
+   "flask": null,
+   "weapon": null,
+   "spirit": null,
+   "req": {
+    "dex": 121
+   }
+  },
+  {
+   "name": "Runeforged Enlightened Robe",
+   "name_es": "Túnica iluminada forjada con runas",
+   "name_pt": "Traje Iluminado Runiforjado",
+   "name_fr": "Robe éclairée runeforgée",
+   "name_de": "Runengeschmiedete Erleuchtete Robe",
+   "name_ru": "Руннокованый наряд просвещённого",
+   "name_ja": "ルーンフォージの悟りのローブ",
+   "name_ko": "룬벼림 계몽의 로브",
+   "name_th": "Runeforged Enlightened Robe",
+   "name_zh": "符鍛啟蒙長袍",
+   "name_tr": "<if:possessive>{Ründövümlü Aydınlatılmış Cübbesi}<else>{Ründövümlü Aydınlatılmış Cübbe}",
+   "class": "Body Armours",
+   "slots": [
+    "body"
+   ],
+   "level": 73,
+   "domain": 1,
+   "tags": [
+    "armour",
+    "body_armour",
+    "default",
+    "int_armour",
+    "runeforged"
+   ],
+   "implicits": [
+    "BodyArmourImplicitArcaneSurgeEffect1"
+   ],
+   "armour": {
+    "armour": 0,
+    "evasion": 0,
+    "energy_shield": 62,
+    "movement_speed_%": -300,
+    "ward": 387
+   },
+   "img": "Art/2DItems/Armours/BodyArmours/Basetypes/BodyInt15.dds",
+   "size": [
+    2,
+    3
+   ],
+   "flask": null,
+   "weapon": null,
+   "spirit": null,
+   "req": {
+    "int": 121
+   }
+  },
+  {
    "name": "Runeforged Zenith Vestments",
    "name_es": "Vestimenta de cénit forjada con runas",
    "name_pt": "Vestimentas Zênite Runiforjadas",
@@ -31197,6 +31336,52 @@
    "spirit": null,
    "req": {
     "str": 67,
+    "int": 67
+   }
+  },
+  {
+   "name": "Runeforged Assassin Garb",
+   "name_es": "Traje de asesino forjado con runas",
+   "name_pt": "Veste de Assassino Runiforjada",
+   "name_fr": "Tenue d'assassin runeforgée",
+   "name_de": "Runengeschmiedete Assassinen-Gewandung",
+   "name_ru": "Руннокованое облачение убийцы",
+   "name_ja": "ルーンフォージの暗殺者の服",
+   "name_ko": "룬벼림 암살자 의복",
+   "name_th": "Runeforged Assassin Garb",
+   "name_zh": "符鍛刺客裝束",
+   "name_tr": "Ründövümlü Suikastçı Kıyafeti",
+   "class": "Body Armours",
+   "slots": [
+    "body"
+   ],
+   "level": 73,
+   "domain": 1,
+   "tags": [
+    "armour",
+    "body_armour",
+    "default",
+    "dex_int_armour",
+    "runeforged"
+   ],
+   "implicits": [],
+   "armour": {
+    "armour": 0,
+    "evasion": 124,
+    "energy_shield": 38,
+    "movement_speed_%": -300,
+    "ward": 301
+   },
+   "img": "Art/2DItems/Armours/BodyArmours/Basetypes/BodyDexInt13.dds",
+   "size": [
+    2,
+    3
+   ],
+   "flask": null,
+   "weapon": null,
+   "spirit": null,
+   "req": {
+    "dex": 67,
     "int": 67
    }
   },
@@ -35896,6 +36081,53 @@
    }
   },
   {
+   "name": "Runeforged Arcane Raiment",
+   "name_es": "Atuendo arcano forjado con runas",
+   "name_pt": "Indumentária Arcana Runiforjada",
+   "name_fr": "Vêtement arcanique runeforgé",
+   "name_de": "Runengeschmiedetes Arkanes Gewand",
+   "name_ru": "Руннокованые колдовские одежды",
+   "name_ja": "ルーンフォージのアーケインの装束",
+   "name_ko": "룬벼림 비전 의복",
+   "name_th": "Runeforged Arcane Raiment",
+   "name_zh": "符鍛奧術之衣",
+   "name_tr": "Ründövümlü Gizem Elbisesi",
+   "class": "Body Armours",
+   "slots": [
+    "body"
+   ],
+   "level": 67,
+   "domain": 1,
+   "tags": [
+    "armour",
+    "body_armour",
+    "default",
+    "int_armour",
+    "runeforged"
+   ],
+   "implicits": [
+    "BodyArmourImplicitMaximumInfusions1"
+   ],
+   "armour": {
+    "armour": 0,
+    "evasion": 0,
+    "energy_shield": 113,
+    "movement_speed_%": -300,
+    "ward": 181
+   },
+   "img": "Art/2DItems/Armours/BodyArmours/Basetypes/BodyInt14.dds",
+   "size": [
+    2,
+    3
+   ],
+   "flask": null,
+   "weapon": null,
+   "spirit": null,
+   "req": {
+    "int": 121
+   }
+  },
+  {
    "name": "Runeforged Tournament Mail",
    "name_es": "Cota de malla de torneo forjada con runas",
    "name_pt": "Malha de Torneio Runiforjada",
@@ -35955,6 +36187,102 @@
       "BodyArmourImplicitColdResistance1"
      ]
     }
+   }
+  },
+  {
+   "name": "Runeforged Corvus Mantle",
+   "name_es": "Manto de corvus forjado con runas",
+   "name_pt": "Manto de Corvus Runiforjado",
+   "name_fr": "Manteau de corbeau runeforgé",
+   "name_de": "Runengeschmiedeter Rabenmantel",
+   "name_ru": "Руннокованое вороново облачение",
+   "name_ja": "ルーンフォージの鴉の外套",
+   "name_ko": "룬벼림 까마귀 외투",
+   "name_th": "Runeforged Corvus Mantle",
+   "name_zh": "符鍛烏鴉披肩",
+   "name_tr": "Ründövümlü Kuzgun Mantosu",
+   "class": "Body Armours",
+   "slots": [
+    "body"
+   ],
+   "level": 67,
+   "domain": 1,
+   "tags": [
+    "armour",
+    "body_armour",
+    "default",
+    "runeforged",
+    "str_int_armour"
+   ],
+   "implicits": [
+    "BodyArmourImplicitTemporaryMinionLimit1"
+   ],
+   "armour": {
+    "armour": 223,
+    "evasion": 0,
+    "energy_shield": 62,
+    "movement_speed_%": -400,
+    "ward": 172
+   },
+   "img": "Art/2DItems/Armours/BodyArmours/Basetypes/BodyIntStr12.dds",
+   "size": [
+    2,
+    3
+   ],
+   "flask": null,
+   "weapon": null,
+   "spirit": null,
+   "req": {
+    "str": 67,
+    "int": 67
+   }
+  },
+  {
+   "name": "Runeforged Umbral Garb",
+   "name_es": "Traje umbral forjado con runas",
+   "name_pt": "Veste Umbral Runiforjada",
+   "name_fr": "Tenue de l'Umbra runeforgée",
+   "name_de": "Runengeschmiedete Schattengewandung",
+   "name_ru": "Руннокованое одеяние праведника",
+   "name_ja": "ルーンフォージの影の服",
+   "name_ko": "룬벼림 헌신자 의복",
+   "name_th": "Runeforged Umbral Garb",
+   "name_zh": "符鍛虔誠裝束",
+   "name_tr": "Ründövümlü Dindar Kıyafeti",
+   "class": "Body Armours",
+   "slots": [
+    "body"
+   ],
+   "level": 67,
+   "domain": 1,
+   "tags": [
+    "armour",
+    "body_armour",
+    "default",
+    "dex_int_armour",
+    "runeforged"
+   ],
+   "implicits": [
+    "BodyArmourImplicitAccuracyEqualToIntelligence"
+   ],
+   "armour": {
+    "armour": 0,
+    "evasion": 236,
+    "energy_shield": 72,
+    "movement_speed_%": -300,
+    "ward": 64
+   },
+   "img": "Art/2DItems/Armours/BodyArmours/Basetypes/BodyDexInt12.dds",
+   "size": [
+    2,
+    3
+   ],
+   "flask": null,
+   "weapon": null,
+   "spirit": null,
+   "req": {
+    "dex": 67,
+    "int": 67
    }
   },
   {
@@ -36385,6 +36713,102 @@
    "req": {
     "str": 86,
     "int": 65
+   }
+  },
+  {
+   "name": "Covetous Blade",
+   "name_es": "Hoja codiciosa",
+   "name_pt": "Lâmina da Cobiça",
+   "name_fr": "Covetous Blade",
+   "name_de": "Gierige Klinge",
+   "name_ru": "Алчный клинок",
+   "name_ja": "強欲の刃",
+   "name_ko": "갈망의 칼날",
+   "name_th": "Covetous Blade",
+   "name_zh": "貪婪之劍",
+   "name_tr": "Gözü Doymaz Kılıç",
+   "class": "Two Hand Swords",
+   "slots": [
+    "weapon"
+   ],
+   "level": 65,
+   "domain": 1,
+   "tags": [
+    "default",
+    "sword",
+    "two_hand_weapon",
+    "twohand",
+    "weapon"
+   ],
+   "implicits": [
+    "UniqueSwordImplicitLocalLifeLeech1"
+   ],
+   "armour": null,
+   "img": "Art/2DItems/Weapons/TwoHandWeapons/TwoHandSwords/Basetypes/2HSword15.dds",
+   "size": [
+    2,
+    4
+   ],
+   "flask": null,
+   "weapon": {
+    "crit": 5.0,
+    "attack_time_ms": 800,
+    "min": 62,
+    "max": 104,
+    "range": 16
+   },
+   "spirit": null,
+   "req": {
+    "str": 84,
+    "dex": 59
+   }
+  },
+  {
+   "name": "Cursed Blade",
+   "name_es": "Hoja maldita",
+   "name_pt": "Lâmina Amaldiçoada",
+   "name_fr": "Cursed Blade",
+   "name_de": "Verwünschte Klinge",
+   "name_ru": "Проклятый клинок",
+   "name_ja": "呪いの刃",
+   "name_ko": "저주받은 칼날",
+   "name_th": "Cursed Blade",
+   "name_zh": "詛咒之刃",
+   "name_tr": "Lanetli Kılıç",
+   "class": "Two Hand Swords",
+   "slots": [
+    "weapon"
+   ],
+   "level": 65,
+   "domain": 1,
+   "tags": [
+    "default",
+    "sword",
+    "two_hand_weapon",
+    "twohand",
+    "weapon"
+   ],
+   "implicits": [
+    "UniqueSwordImplicitParryDebuffMagnitude1"
+   ],
+   "armour": null,
+   "img": "Art/2DItems/Weapons/TwoHandWeapons/TwoHandSwords/Basetypes/2HSword15.dds",
+   "size": [
+    2,
+    4
+   ],
+   "flask": null,
+   "weapon": {
+    "crit": 5.0,
+    "attack_time_ms": 800,
+    "min": 62,
+    "max": 104,
+    "range": 16
+   },
+   "spirit": null,
+   "req": {
+    "str": 79,
+    "dex": 57
    }
   },
   {
@@ -40963,6 +41387,55 @@
    ]
   },
   {
+   "name": "Conscripted Instrument",
+   "name_es": "Instrumento conscripto",
+   "name_pt": "Instrumento Compulsório",
+   "name_fr": "Conscripted Instrument",
+   "name_de": "Eingezogenes Instrument",
+   "name_ru": "Conscripted Instrument",
+   "name_ja": "徴用された道具",
+   "name_ko": "징발된 도구",
+   "name_th": "Conscripted Instrument",
+   "name_zh": "徵召樂器",
+   "name_tr": "Conscripted Instrument",
+   "class": "Crossbows",
+   "slots": [
+    "weapon"
+   ],
+   "level": 65,
+   "domain": 1,
+   "tags": [
+    "crossbow",
+    "default",
+    "maraketh_basetype",
+    "ranged",
+    "two_hand_weapon",
+    "twohand",
+    "weapon"
+   ],
+   "implicits": [],
+   "armour": null,
+   "img": "Art/2DItems/Weapons/TwoHandWeapons/Crossbows/2HCrossbow06.dds",
+   "size": [
+    2,
+    4
+   ],
+   "flask": null,
+   "weapon": {
+    "crit": 5.0,
+    "attack_time_ms": 606,
+    "min": 28,
+    "max": 96,
+    "range": 120,
+    "reload_ms": 700
+   },
+   "spirit": null,
+   "req": {
+    "str": 89,
+    "dex": 89
+   }
+  },
+  {
    "name": "Runemastered Smuggler Coat",
    "name_es": "Coselete de contrabandista perfeccionado con runas",
    "name_pt": "Casaco do Contrabandista Runimor",
@@ -43948,6 +44421,55 @@
    }
   },
   {
+   "name": "Winged Dagger",
+   "name_es": "Daga alada",
+   "name_pt": "Adaga Alada",
+   "name_fr": "Winged Dagger",
+   "name_de": "Geflügelter Dolch",
+   "name_ru": "Крылатый кинжал",
+   "name_ja": "翼の短剣",
+   "name_ko": "날개 달린 단검",
+   "name_th": "Winged Dagger",
+   "name_zh": "羽翼匕首",
+   "name_tr": "Kanatlı Hançer",
+   "class": "Daggers",
+   "slots": [
+    "weapon",
+    "offhand"
+   ],
+   "level": 61,
+   "domain": 1,
+   "tags": [
+    "dagger",
+    "default",
+    "one_hand_weapon",
+    "onehand",
+    "weapon"
+   ],
+   "implicits": [
+    "DaggerImplicitExtraChain1"
+   ],
+   "armour": null,
+   "img": "Art/2DItems/Weapons/OneHandWeapons/Daggers/Basetypes/Dagger13.dds",
+   "size": [
+    1,
+    3
+   ],
+   "flask": null,
+   "weapon": {
+    "crit": 15.0,
+    "attack_time_ms": 714,
+    "min": 23,
+    "max": 69,
+    "range": 14
+   },
+   "spirit": null,
+   "req": {
+    "dex": 69,
+    "int": 49
+   }
+  },
+  {
    "name": "Aeonic Quarterstaff",
    "name_es": "Bastón de eones",
    "name_pt": "Bastão Eônico",
@@ -44475,7 +44997,7 @@
    "name_fr": "Veste de justicier",
    "name_de": "Kalkulatorrock",
    "name_ru": "Плащ сводящего счёты",
-   "name_ja": "清算者のジャケット",
+   "name_ja": "審判者のジャケット",
    "name_ko": "청산인 재킷",
    "name_th": "Reckoner Jacket",
    "name_zh": "制裁者外衣",
@@ -45813,6 +46335,54 @@
    }
   },
   {
+   "name": "Runeforged Exquisite Vest",
+   "name_es": "Jubón exquisito forjado con runas",
+   "name_pt": "Colete Requintado Runiforjado",
+   "name_fr": "Tunique exquise runeforgée",
+   "name_de": "Runengeschmiedete Exquisite Weste",
+   "name_ru": "Руннокованый изысканный нагрудник",
+   "name_ja": "ルーンフォージの精巧なベスト",
+   "name_ko": "룬벼림 정교한 조끼",
+   "name_th": "Runeforged Exquisite Vest",
+   "name_zh": "符鍛精美背心",
+   "name_tr": "<if:possessive>{Ründövümlü Kibar Yeleği}<else>{Ründövümlü Kibar Yelek}",
+   "class": "Body Armours",
+   "slots": [
+    "body"
+   ],
+   "level": 61,
+   "domain": 1,
+   "tags": [
+    "armour",
+    "body_armour",
+    "default",
+    "dex_armour",
+    "runeforged"
+   ],
+   "implicits": [
+    "BodyArmourImplicitIgnorePenalty1"
+   ],
+   "armour": {
+    "armour": 0,
+    "evasion": 187,
+    "energy_shield": 58,
+    "movement_speed_%": -300,
+    "ward": 142
+   },
+   "img": "Art/2DItems/Armours/BodyArmours/Basetypes/BodyDex13.dds",
+   "size": [
+    2,
+    3
+   ],
+   "flask": null,
+   "weapon": null,
+   "spirit": null,
+   "req": {
+    "dex": 80,
+    "int": 80
+   }
+  },
+  {
    "name": "Runeforged Havoc Raiment",
    "name_es": "Atuendo caótico forjado con runas",
    "name_pt": "Indumentária do Caos Runiforjada",
@@ -45860,16 +46430,112 @@
    }
   },
   {
+   "name": "Runeforged Heroic Armour",
+   "name_es": "Armadura heroica forjada con runas",
+   "name_pt": "Armadura Heroica Runiforjada",
+   "name_fr": "Armure héroïque runeforgée",
+   "name_de": "Runengeschmiedete Heroische Rüstung",
+   "name_ru": "Руннокованый доспех героя",
+   "name_ja": "ルーンフォージの英雄の鎧",
+   "name_ko": "룬벼림 영웅의 방어구",
+   "name_th": "Runeforged Heroic Armour",
+   "name_zh": "符鍛英雄護甲",
+   "name_tr": "Ründövümlü Kahraman Zırhlı Ceketi",
+   "class": "Body Armours",
+   "slots": [
+    "body"
+   ],
+   "level": 61,
+   "domain": 1,
+   "tags": [
+    "armour",
+    "body_armour",
+    "default",
+    "runeforged",
+    "str_dex_armour"
+   ],
+   "implicits": [
+    "BodyArmourImplicitBannerEffect1"
+   ],
+   "armour": {
+    "armour": 193,
+    "evasion": 175,
+    "energy_shield": 0,
+    "movement_speed_%": -400,
+    "ward": 203
+   },
+   "img": "Art/2DItems/Armours/BodyArmours/Basetypes/BodyStrDex11.dds",
+   "size": [
+    2,
+    3
+   ],
+   "flask": null,
+   "weapon": null,
+   "spirit": null,
+   "req": {
+    "str": 62,
+    "dex": 62
+   }
+  },
+  {
+   "name": "Runeforged Revered Vestments",
+   "name_es": "Vestimenta reverenciada forjada con runas",
+   "name_pt": "Vestimentas Reverenciadas Runiforjadas",
+   "name_fr": "Habits révérés runeforgés",
+   "name_de": "Runengeschmiedetes Ehrengewand",
+   "name_ru": "Руннокованое одеяние досточтимого",
+   "name_ja": "ルーンフォージの畏敬の祭服",
+   "name_ko": "룬벼림 존경받는 법의",
+   "name_th": "Runeforged Revered Vestments",
+   "name_zh": "符鍛尊敬法衣",
+   "name_tr": "<if:possessive>{Ründövümlü Saygıdeğer Resmi Elbisesi}<else>{Ründövümlü Saygıdeğer Resmi Elbise}",
+   "class": "Body Armours",
+   "slots": [
+    "body"
+   ],
+   "level": 61,
+   "domain": 1,
+   "tags": [
+    "armour",
+    "body_armour",
+    "default",
+    "runeforged",
+    "str_int_armour"
+   ],
+   "implicits": [
+    "BodyArmourImplicitUnaffectedByCurses1"
+   ],
+   "armour": {
+    "armour": 193,
+    "evasion": 0,
+    "energy_shield": 54,
+    "movement_speed_%": -400,
+    "ward": 203
+   },
+   "img": "Art/2DItems/Armours/BodyArmours/Basetypes/BodyIntStr11.dds",
+   "size": [
+    2,
+    3
+   ],
+   "flask": null,
+   "weapon": null,
+   "spirit": null,
+   "req": {
+    "str": 62,
+    "int": 62
+   }
+  },
+  {
    "name": "Runeforged Reckoner Jacket",
-   "name_es": "Chaqueta de tormento forjada con runas",
-   "name_pt": "Jaqueta do Tormento Runiforjada",
-   "name_fr": "Veste du tourment runeforgée",
-   "name_de": "Runengeschmiedeter Folterrock",
+   "name_es": "Chaqueta de calculador forjada con runas",
+   "name_pt": "Jaqueta do Justiceiro Runiforjada",
+   "name_fr": "Veste de justicier runeforgée",
+   "name_de": "Runengeschmiedeter Kalkulatorrock",
    "name_ru": "Руннокованый плащ мучителя",
-   "name_ja": "ルーンフォージの苦痛のジャケット",
+   "name_ja": "ルーンフォージの審判者のジャケット",
    "name_ko": "룬벼림 고통 재킷",
-   "name_th": "Runeforged Torment Jacket",
-   "name_zh": "符鍛苦難外衣",
+   "name_th": "Runeforged Reckoner Jacket",
+   "name_zh": "符鍛制裁者外衣",
    "name_tr": "Ründövümlü İşkence Ceketi",
    "class": "Body Armours",
    "slots": [
@@ -45905,6 +46571,51 @@
    "req": {
     "dex": 62,
     "int": 62
+   }
+  },
+  {
+   "name": "Runeforged Guardian Greathelm",
+   "name_es": "Gran yelmo de guardián forjado con runas",
+   "name_pt": "Elmo Grande do Guardião Runiforjado",
+   "name_fr": "Heaume de gardien runeforgé",
+   "name_de": "Runengeschmiedeter Wächter-Großhelm",
+   "name_ru": "Руннокованый большой шлем стража",
+   "name_ja": "ルーンフォージの守護者のグレートヘルム",
+   "name_ko": "룬벼림 수호병 대헬름",
+   "name_th": "Runeforged Guardian Greathelm",
+   "name_zh": "符鍛守護者巨盔",
+   "name_tr": "Ründövümlü Muhafız Büyük Miğferi",
+   "class": "Helmets",
+   "slots": [
+    "helmet"
+   ],
+   "level": 61,
+   "domain": 1,
+   "tags": [
+    "armour",
+    "default",
+    "helmet",
+    "runeforged",
+    "str_armour"
+   ],
+   "implicits": [],
+   "armour": {
+    "armour": 245,
+    "evasion": 0,
+    "energy_shield": 0,
+    "movement_speed_%": 0,
+    "ward": 133
+   },
+   "img": "Art/2DItems/Armours/Helmets/Basetypes/HelmetStr11.dds",
+   "size": [
+    2,
+    2
+   ],
+   "flask": null,
+   "weapon": null,
+   "spirit": null,
+   "req": {
+    "str": 86
    }
   },
   {
@@ -46044,6 +46755,52 @@
    }
   },
   {
+   "name": "Runeforged Archon Crown",
+   "name_es": "Corona de arconte forjada con runas",
+   "name_pt": "Coroa de Arconte Runiforjada",
+   "name_fr": "Couronne d'archonte runeforgée",
+   "name_de": "Runengeschmiedete Archon-Krone",
+   "name_ru": "Руннокованая корона архонта",
+   "name_ja": "ルーンフォージのアルコンの冠",
+   "name_ko": "룬벼림 집정관 왕관",
+   "name_th": "Runeforged Archon Crown",
+   "name_zh": "符鍛統治者之冠",
+   "name_tr": "Ründövümlü Arkon Savaş Tacı",
+   "class": "Helmets",
+   "slots": [
+    "helmet"
+   ],
+   "level": 61,
+   "domain": 1,
+   "tags": [
+    "armour",
+    "default",
+    "helmet",
+    "runeforged",
+    "str_int_armour"
+   ],
+   "implicits": [],
+   "armour": {
+    "armour": 152,
+    "evasion": 0,
+    "energy_shield": 42,
+    "movement_speed_%": 0,
+    "ward": 85
+   },
+   "img": "Art/2DItems/Armours/Helmets/Basetypes/HelmetIntStr08.dds",
+   "size": [
+    2,
+    2
+   ],
+   "flask": null,
+   "weapon": null,
+   "spirit": null,
+   "req": {
+    "str": 48,
+    "int": 48
+   }
+  },
+  {
    "name": "Runeforged Death Mask",
    "name_es": "Máscara de muerte forjada con runas",
    "name_pt": "Máscara da Morte Runiforjada",
@@ -46087,6 +46844,51 @@
    "req": {
     "dex": 48,
     "int": 48
+   }
+  },
+  {
+   "name": "Runeforged Destroyer Mitts",
+   "name_es": "Manoplas de destructor forjadas con runas",
+   "name_pt": "Luvas do Destruidor Runiforjadas",
+   "name_fr": "Paumelles de destructeur runeforgées",
+   "name_de": "Runengeschmiedete Große Stulpenhandschuhe",
+   "name_ru": "Руннокованые рукавицы разрушителя",
+   "name_ja": "ルーンフォージの破壊者のミット",
+   "name_ko": "룬벼림 파괴자 미트",
+   "name_th": "Runeforged Destroyer Mitts",
+   "name_zh": "符鍛殘毀手套",
+   "name_tr": "Ründövümlü Yıkıcı Tekparmak Eldiveni",
+   "class": "Gloves",
+   "slots": [
+    "gloves"
+   ],
+   "level": 61,
+   "domain": 1,
+   "tags": [
+    "armour",
+    "default",
+    "gloves",
+    "runeforged",
+    "str_armour"
+   ],
+   "implicits": [],
+   "armour": {
+    "armour": 141,
+    "evasion": 0,
+    "energy_shield": 0,
+    "movement_speed_%": 0,
+    "ward": 48
+   },
+   "img": "Art/2DItems/Armours/Gloves/Basetypes/GlovesStr08.dds",
+   "size": [
+    2,
+    2
+   ],
+   "flask": null,
+   "weapon": null,
+   "spirit": null,
+   "req": {
+    "str": 76
    }
   },
   {
@@ -46223,6 +47025,98 @@
    "req": {
     "str": 42,
     "dex": 42
+   }
+  },
+  {
+   "name": "Runeforged Signet Cuffs",
+   "name_es": "Brazaletes sellados forjados con runas",
+   "name_pt": "Manilhas de Sinete Runiforjadas",
+   "name_fr": "Manchettes à signet runeforgées",
+   "name_de": "Runengeschmiedete Siegelstulpen",
+   "name_ru": "Руннокованые манжеты с печаткой",
+   "name_ja": "ルーンフォージの印章のカフス",
+   "name_ko": "룬벼림 인장 수갑",
+   "name_th": "Runeforged Signet Cuffs",
+   "name_zh": "符鍛徽印腕帶",
+   "name_tr": "<if:possessive>{Ründövümlü Mühürlü Bilekliği}<else>{Ründövümlü Mühürlü Bileklik}",
+   "class": "Gloves",
+   "slots": [
+    "gloves"
+   ],
+   "level": 61,
+   "domain": 1,
+   "tags": [
+    "armour",
+    "default",
+    "gloves",
+    "runeforged",
+    "str_int_armour"
+   ],
+   "implicits": [],
+   "armour": {
+    "armour": 78,
+    "evasion": 0,
+    "energy_shield": 22,
+    "movement_speed_%": 0,
+    "ward": 48
+   },
+   "img": "Art/2DItems/Armours/Gloves/Basetypes/GlovesIntStr06.dds",
+   "size": [
+    2,
+    2
+   ],
+   "flask": null,
+   "weapon": null,
+   "spirit": null,
+   "req": {
+    "str": 42,
+    "int": 42
+   }
+  },
+  {
+   "name": "Runeforged Utility Wraps",
+   "name_es": "Vendajes utilitarios forjados con runas",
+   "name_pt": "Ataduras de Utilidade Runiforjadas",
+   "name_fr": "Mitaines utilitaires runeforgées",
+   "name_de": "Runengeschmiedete Nützliche Wickel",
+   "name_ru": "Руннокованые практичные обмотки",
+   "name_ja": "ルーンフォージの実用的なラップ",
+   "name_ko": "룬벼림 특수 싸개",
+   "name_th": "Runeforged Utility Wraps",
+   "name_zh": "符鍛實用裹手",
+   "name_tr": "<if:possessive>{Ründövümlü Çok Amaçlı Sargısı}<else>{Ründövümlü Çok Amaçlı Sargı}",
+   "class": "Gloves",
+   "slots": [
+    "gloves"
+   ],
+   "level": 61,
+   "domain": 1,
+   "tags": [
+    "armour",
+    "default",
+    "dex_int_armour",
+    "gloves",
+    "runeforged"
+   ],
+   "implicits": [],
+   "armour": {
+    "armour": 0,
+    "evasion": 70,
+    "energy_shield": 22,
+    "movement_speed_%": 0,
+    "ward": 48
+   },
+   "img": "Art/2DItems/Armours/Gloves/Basetypes/GlovesDexInt06.dds",
+   "size": [
+    2,
+    2
+   ],
+   "flask": null,
+   "weapon": null,
+   "spirit": null,
+   "req": {
+    "dex": 42,
+    "int": 42
    }
   },
   {
@@ -46453,6 +47347,152 @@
    }
   },
   {
+   "name": "Runeforged Bladed Shoes",
+   "name_es": "Zapatos afilados forjados con runas",
+   "name_pt": "Sapatos Laminados Runiforjados",
+   "name_fr": "Chaussures à lames runeforgées",
+   "name_de": "Runengeschmiedete Klingenschuhe",
+   "name_ru": "Руннокованые клинковые ботинки",
+   "name_ja": "ルーンフォージの刃付きシューズ",
+   "name_ko": "룬벼림 톱날 신발",
+   "name_th": "Runeforged Bladed Shoes",
+   "name_zh": "符鍛片狀輕鞋",
+   "name_tr": "<if:possessive>{Ründövümlü Bıçaklı Ayakkabısı}<else>{Ründövümlü Bıçaklı Ayakkabı}",
+   "class": "Boots",
+   "slots": [
+    "boots"
+   ],
+   "level": 61,
+   "domain": 1,
+   "tags": [
+    "armour",
+    "boots",
+    "default",
+    "dex_int_armour",
+    "runeforged"
+   ],
+   "implicits": [],
+   "armour": {
+    "armour": 0,
+    "evasion": 103,
+    "energy_shield": 32,
+    "movement_speed_%": 0,
+    "ward": 70
+   },
+   "img": "Art/2DItems/Armours/Boots/Basetypes/BootsDexInt06.dds",
+   "size": [
+    2,
+    2
+   ],
+   "flask": null,
+   "weapon": null,
+   "spirit": null,
+   "req": {
+    "dex": 45,
+    "int": 45
+   }
+  },
+  {
+   "name": "Runeforged Blacksteel Tower Shield",
+   "name_es": "Escudo torre de acero negro forjado con runas",
+   "name_pt": "Escudo Torreão de Aço Negro Runiforjado",
+   "name_fr": "Pavois en acier noir runeforgé",
+   "name_de": "Runengeschmiedeter Schwarzstahl-Turmschild",
+   "name_ru": "Руннокованый ростовой щит из чёрной стали",
+   "name_ja": "ルーンフォージの黒鉄のタワーシールド",
+   "name_ko": "룬벼림 검은강철 거대 방패",
+   "name_th": "Runeforged Blacksteel Tower Shield",
+   "name_zh": "符鍛黑鋼塔盾",
+   "name_tr": "Ründövümlü Karaçelik Kule Kalkanı",
+   "class": "Tower Shields",
+   "slots": [
+    "offhand"
+   ],
+   "level": 61,
+   "domain": 1,
+   "tags": [
+    "armour",
+    "default",
+    "runeforged",
+    "shield",
+    "str_armour",
+    "str_shield"
+   ],
+   "implicits": [
+    "ShieldImplicitDisplayRaiseShield1"
+   ],
+   "armour": {
+    "armour": 153,
+    "evasion": 0,
+    "energy_shield": 0,
+    "movement_speed_%": -300,
+    "ward": 83
+   },
+   "block": 26,
+   "img": "Art/2DItems/Offhand/Shields/Tower13.dds",
+   "size": [
+    2,
+    4
+   ],
+   "flask": null,
+   "weapon": null,
+   "spirit": null,
+   "req": {
+    "str": 86
+   }
+  },
+  {
+   "name": "Runeforged Deified Crest Shield",
+   "name_es": "Escudo heráldico endiosado forjado con runas",
+   "name_pt": "Escudo-brasão Deificado Runiforjado",
+   "name_fr": "Écu déifié runeforgé",
+   "name_de": "Runengeschmiedeter Vergötterter Wappenschild",
+   "name_ru": "Руннокованый гербовый щит божества",
+   "name_ja": "ルーンフォージの神聖なクレストシールド",
+   "name_ko": "룬벼림 신격화된 문양 방패",
+   "name_th": "Runeforged Deified Crest Shield",
+   "name_zh": "符鍛神化紋章盾",
+   "name_tr": "Ründövümlü Tanrılaşmış Armalı Kalkanı",
+   "class": "Crest Shields",
+   "slots": [
+    "offhand"
+   ],
+   "level": 61,
+   "domain": 1,
+   "tags": [
+    "armour",
+    "crest",
+    "default",
+    "runeforged",
+    "shield",
+    "str_int_armour",
+    "str_int_shield"
+   ],
+   "implicits": [
+    "ShieldImplicitDisplayRaiseShield1"
+   ],
+   "armour": {
+    "armour": 84,
+    "evasion": 0,
+    "energy_shield": 24,
+    "movement_speed_%": -150,
+    "ward": 83
+   },
+   "block": 25,
+   "img": "Art/2DItems/Offhand/Shields/Crest11.dds",
+   "size": [
+    2,
+    3
+   ],
+   "flask": null,
+   "weapon": null,
+   "spirit": null,
+   "req": {
+    "str": 48,
+    "int": 48
+   }
+  },
+  {
    "name": "Runeforged Goldworked Tower Shield",
    "name_es": "Escudo torre de orfebrería forjado con runas",
    "name_pt": "Escudo Torreão Folheado a Ouro Runiforjado",
@@ -46552,6 +47592,51 @@
    }
   },
   {
+   "name": "Runeforged Magus Focus",
+   "name_es": "Foco de mago forjado con runas",
+   "name_pt": "Foco do Mago Runiforjado",
+   "name_fr": "Focus de mage runeforgé",
+   "name_de": "Runengeschmiedeter Magierfokus",
+   "name_ru": "Руннокованый фокус волшебника",
+   "name_ja": "ルーンフォージの魔導士のフォーカス",
+   "name_ko": "룬벼림 신관 집중구",
+   "name_th": "Runeforged Magus Focus",
+   "name_zh": "符鍛瑪格思法器",
+   "name_tr": "Ründövümlü Büyücü Odağı",
+   "class": "Foci",
+   "slots": [
+    "offhand"
+   ],
+   "level": 61,
+   "domain": 1,
+   "tags": [
+    "armour",
+    "default",
+    "focus",
+    "int_armour",
+    "runeforged"
+   ],
+   "implicits": [],
+   "armour": {
+    "armour": 0,
+    "evasion": 0,
+    "energy_shield": 43,
+    "movement_speed_%": 0,
+    "ward": 83
+   },
+   "img": "Art/2DItems/Offhand/Foci/Basetypes/Focus13.dds",
+   "size": [
+    2,
+    3
+   ],
+   "flask": null,
+   "weapon": null,
+   "spirit": null,
+   "req": {
+    "int": 86
+   }
+  },
+  {
    "name": "Runeforged Hallowed Focus",
    "name_es": "Foco consagrado forjado con runas",
    "name_pt": "Foco Santificado Runiforjado",
@@ -46595,6 +47680,77 @@
    "req": {
     "int": 86
    }
+  },
+  {
+   "name": "Scarlet Pendant",
+   "name_es": "Pendiente escarlata",
+   "name_pt": "Pingente Escarlate",
+   "name_fr": "Scarlet Pendant",
+   "name_de": "Scharlachroter Anhänger",
+   "name_ru": "Алый кулон",
+   "name_ja": "緋色のペンダント",
+   "name_ko": "다홍색 펜던트",
+   "name_th": "Scarlet Pendant",
+   "name_zh": "緋紅吊墜",
+   "name_tr": "Al Kolye",
+   "class": "Amulets",
+   "slots": [
+    "amulet"
+   ],
+   "level": 60,
+   "domain": 1,
+   "tags": [
+    "amulet",
+    "default"
+   ],
+   "implicits": [
+    "AmuletImplicitLifeCost1"
+   ],
+   "armour": null,
+   "img": "Art/2DItems/Amulets/Basetypes/BloodstoneAmulet.dds",
+   "size": [
+    1,
+    1
+   ],
+   "flask": null,
+   "weapon": null,
+   "spirit": null
+  },
+  {
+   "name": "Loaded Belt",
+   "name_es": "Cinturón cargado",
+   "name_pt": "Cinto Carregado",
+   "name_fr": "Loaded Belt",
+   "name_de": "Beladener Gürtel",
+   "name_ru": "Разгрузочный ремень",
+   "name_ja": "ロードベルト",
+   "name_ko": "추 허리띠",
+   "name_th": "Loaded Belt",
+   "name_zh": "負載重腰",
+   "name_tr": "Dolu Kemer",
+   "class": "Belts",
+   "slots": [
+    "belt"
+   ],
+   "level": 60,
+   "domain": 1,
+   "tags": [
+    "belt",
+    "default"
+   ],
+   "implicits": [
+    "UniqueBeltImplicitIncreasedNumberOfGrenades1",
+    "UniqueBeltImplicitIncreasedNumberOfCrossbowBolts1"
+   ],
+   "armour": null,
+   "img": "Art/2DItems/Belts/Basetypes/Belt11.dds",
+   "size": [
+    2,
+    1
+   ],
+   "flask": null,
+   "weapon": null,
+   "spirit": null
   },
   {
    "name": "Ultimate Life Flask",
@@ -46671,6 +47827,46 @@
     "mana": 310,
     "recovery_s": 3.0,
     "charges": 75,
+    "per_use": 10
+   },
+   "weapon": null,
+   "spirit": null
+  },
+  {
+   "name": "Anemic Flask",
+   "name_es": "Frasco anémico",
+   "name_pt": "Frasco Anêmico",
+   "name_fr": "Anemic Flask",
+   "name_de": "Farbloses Fläschchen",
+   "name_ru": "Бледный флакон",
+   "name_ja": "貧血のフラスコ",
+   "name_ko": "빈혈 플라스크",
+   "name_th": "Anemic Flask",
+   "name_zh": "貧血藥劑",
+   "name_tr": "Kansız Şişe",
+   "class": "Mana Flasks",
+   "slots": [
+    "flask2"
+   ],
+   "level": 60,
+   "domain": 2,
+   "tags": [
+    "default",
+    "flask",
+    "mana_flask"
+   ],
+   "implicits": [],
+   "armour": null,
+   "img": "Art/2DItems/Flasks/Basetypes/FlaskMana09.dds",
+   "size": [
+    1,
+    2
+   ],
+   "flask": {
+    "life": 0,
+    "mana": 333,
+    "recovery_s": 3.0,
+    "charges": 50,
     "per_use": 10
    },
    "weapon": null,
@@ -48711,6 +49907,51 @@
    }
   },
   {
+   "name": "Runeforged Twilight Tiara",
+   "name_es": "Tiara crepuscular forjada con runas",
+   "name_pt": "Tiara do Crepúsculo Runiforjada",
+   "name_fr": "Tiare du crépuscule runeforgée",
+   "name_de": "Runengeschmiedete Zwielichttiara",
+   "name_ru": "Руннокованая сумеречная тиара",
+   "name_ja": "ルーンフォージの黄昏のティアラ",
+   "name_ko": "룬벼림 황혼 티아라",
+   "name_th": "Runeforged Twilight Tiara",
+   "name_zh": "符鍛暮光頭冠",
+   "name_tr": "Ründövümlü Alacakaranlık Tacı",
+   "class": "Helmets",
+   "slots": [
+    "helmet"
+   ],
+   "level": 59,
+   "domain": 1,
+   "tags": [
+    "armour",
+    "default",
+    "helmet",
+    "int_armour",
+    "runeforged"
+   ],
+   "implicits": [],
+   "armour": {
+    "armour": 0,
+    "evasion": 0,
+    "energy_shield": 75,
+    "movement_speed_%": 0,
+    "ward": 83
+   },
+   "img": "Art/2DItems/Armours/Helmets/Basetypes/HelmetInt10.dds",
+   "size": [
+    2,
+    2
+   ],
+   "flask": null,
+   "weapon": null,
+   "spirit": null,
+   "req": {
+    "int": 83
+   }
+  },
+  {
    "name": "Runeforged Noble Greathelm",
    "name_es": "Gran yelmo noble forjado con runas",
    "name_pt": "Elmo Grande Nobre Runiforjado",
@@ -50652,6 +51893,100 @@
    }
   },
   {
+   "name": "Runeforged Gladiator Armour",
+   "name_es": "Armadura de gladiador forjada con runas",
+   "name_pt": "Armadura do Gladiador Runiforjada",
+   "name_fr": "Armure de gladiateur runeforgée",
+   "name_de": "Runengeschmiedete Gladiatorrüstung",
+   "name_ru": "Руннокованая броня гладиатора",
+   "name_ja": "ルーンフォージの剣闘士の鎧",
+   "name_ko": "룬벼림 검투사 방어구",
+   "name_th": "Runeforged Gladiator Armour",
+   "name_zh": "符鍛衛士護甲",
+   "name_tr": "Ründövümlü Gladyatör Zırhlı Ceketi",
+   "class": "Body Armours",
+   "slots": [
+    "body"
+   ],
+   "level": 58,
+   "domain": 1,
+   "tags": [
+    "armour",
+    "body_armour",
+    "default",
+    "runeforged",
+    "str_dex_armour"
+   ],
+   "implicits": [
+    "BodyArmourImplicitGloryWhenHit1"
+   ],
+   "armour": {
+    "armour": 221,
+    "evasion": 201,
+    "energy_shield": 0,
+    "movement_speed_%": -400,
+    "ward": 129
+   },
+   "img": "Art/2DItems/Armours/BodyArmours/Basetypes/BodyStrDex10.dds",
+   "size": [
+    2,
+    3
+   ],
+   "flask": null,
+   "weapon": null,
+   "spirit": null,
+   "req": {
+    "str": 51,
+    "dex": 51
+   }
+  },
+  {
+   "name": "Runeforged Venerated Mantle",
+   "name_es": "Manto venerado forjado con runas",
+   "name_pt": "Manto Venerado Runiforjado",
+   "name_fr": "Manteau vénéré runeforgé",
+   "name_de": "Runengeschmiedeter Ehrenmantel",
+   "name_ru": "Руннокованая мантия почёта",
+   "name_ja": "ルーンフォージの尊者の外套",
+   "name_ko": "룬벼림 공경받는 외투",
+   "name_th": "Runeforged Venerated Mantle",
+   "name_zh": "符鍛崇敬披肩",
+   "name_tr": "Ründövümlü Hürmet Mantosu",
+   "class": "Body Armours",
+   "slots": [
+    "body"
+   ],
+   "level": 58,
+   "domain": 1,
+   "tags": [
+    "armour",
+    "body_armour",
+    "default",
+    "runeforged",
+    "str_int_armour"
+   ],
+   "implicits": [],
+   "armour": {
+    "armour": 221,
+    "evasion": 0,
+    "energy_shield": 62,
+    "movement_speed_%": -400,
+    "ward": 125
+   },
+   "img": "Art/2DItems/Armours/BodyArmours/Basetypes/BodyIntStr10.dds",
+   "size": [
+    2,
+    3
+   ],
+   "flask": null,
+   "weapon": null,
+   "spirit": null,
+   "req": {
+    "str": 51,
+    "int": 51
+   }
+  },
+  {
    "name": "Runeforged Monastic Garb",
    "name_es": "Traje monasterial forjado con runas",
    "name_pt": "Veste Monástica Runiforjada",
@@ -50734,6 +52069,55 @@
    "size": [
     2,
     2
+   ],
+   "flask": null,
+   "weapon": null,
+   "spirit": null,
+   "req": {
+    "str": 82
+   }
+  },
+  {
+   "name": "Runeforged Defiant Tower Shield",
+   "name_es": "Escudo torre desafiante forjado con runas",
+   "name_pt": "Escudo Torreão do Desafiante Runiforjado",
+   "name_fr": "Pavois de défiance runeforgé",
+   "name_de": "Runengeschmiedeter Kühner Turmschild",
+   "name_ru": "Руннокованый непокорный ростовой щит",
+   "name_ja": "ルーンフォージの反抗のタワーシールド",
+   "name_ko": "룬벼림 저항 거대 방패",
+   "name_th": "Runeforged Defiant Tower Shield",
+   "name_zh": "符鍛忤逆塔盾",
+   "name_tr": "Ründövümlü Boyun Eğmez Kule Kalkanı",
+   "class": "Tower Shields",
+   "slots": [
+    "offhand"
+   ],
+   "level": 58,
+   "domain": 1,
+   "tags": [
+    "armour",
+    "default",
+    "runeforged",
+    "shield",
+    "str_armour",
+    "str_shield"
+   ],
+   "implicits": [
+    "ShieldImplicitDisplayRaiseShield1"
+   ],
+   "armour": {
+    "armour": 165,
+    "evasion": 0,
+    "energy_shield": 0,
+    "movement_speed_%": -300,
+    "ward": 64
+   },
+   "block": 26,
+   "img": "Art/2DItems/Offhand/Shields/Tower12.dds",
+   "size": [
+    2,
+    4
    ],
    "flask": null,
    "weapon": null,
@@ -51177,6 +52561,102 @@
    "spirit": null,
    "req": {
     "int": 81
+   }
+  },
+  {
+   "name": "Runeforged Covert Hood",
+   "name_es": "Capucha de cobertura forjada con runas",
+   "name_pt": "Capuz da Dissimulação Runiforjado",
+   "name_fr": "Capuche secrète runeforgée",
+   "name_de": "Runengeschmiedete Verdeckende Haube",
+   "name_ru": "Руннокованый капюшон агента",
+   "name_ja": "ルーンフォージの隠密のフード",
+   "name_ko": "룬벼림 은밀한 두건",
+   "name_th": "Runeforged Covert Hood",
+   "name_zh": "符鍛隱蔽兜帽",
+   "name_tr": "<if:possessive>{Ründövümlü Gizli Başlığı}<else>{Ründövümlü Gizli Başlık}",
+   "class": "Helmets",
+   "slots": [
+    "helmet"
+   ],
+   "level": 57,
+   "domain": 1,
+   "tags": [
+    "armour",
+    "default",
+    "dex_armour",
+    "helmet",
+    "runeforged"
+   ],
+   "implicits": [],
+   "armour": {
+    "armour": 0,
+    "evasion": 235,
+    "energy_shield": 0,
+    "movement_speed_%": 0,
+    "ward": 81
+   },
+   "img": "Art/2DItems/Armours/Helmets/Basetypes/HelmetDex10.dds",
+   "size": [
+    2,
+    2
+   ],
+   "flask": null,
+   "weapon": null,
+   "spirit": null,
+   "req": {
+    "dex": 81
+   }
+  },
+  {
+   "name": "Runeforged Empyreal Crest Shield",
+   "name_es": "Escudo heráldico empíreo forjado con runas",
+   "name_pt": "Escudo-brasão Empíreo Runiforjado",
+   "name_fr": "Écu empyréen runeforgé",
+   "name_de": "Runengeschmiedeter Himmlischer Wappenschild",
+   "name_ru": "Руннокованый небесный гербовый щит",
+   "name_ja": "ルーンフォージの天上のクレストシールド",
+   "name_ko": "룬벼림 최고천 문양 방패",
+   "name_th": "Runeforged Empyreal Crest Shield",
+   "name_zh": "符鍛蒼天紋章盾",
+   "name_tr": "Ründövümlü Göksel Armalı Kalkanı",
+   "class": "Crest Shields",
+   "slots": [
+    "offhand"
+   ],
+   "level": 57,
+   "domain": 1,
+   "tags": [
+    "armour",
+    "crest",
+    "default",
+    "runeforged",
+    "shield",
+    "str_int_armour",
+    "str_int_shield"
+   ],
+   "implicits": [
+    "ShieldImplicitDisplayRaiseShield1"
+   ],
+   "armour": {
+    "armour": 89,
+    "evasion": 0,
+    "energy_shield": 25,
+    "movement_speed_%": -150,
+    "ward": 63
+   },
+   "block": 25,
+   "img": "Art/2DItems/Offhand/Shields/Crest10.dds",
+   "size": [
+    2,
+    3
+   ],
+   "flask": null,
+   "weapon": null,
+   "spirit": null,
+   "req": {
+    "str": 45,
+    "int": 45
    }
   },
   {
@@ -57617,6 +59097,54 @@
    }
   },
   {
+   "name": "Runeforged Lamellar Mail",
+   "name_es": "Cota de malla lamelar forjada con runas",
+   "name_pt": "Malha Lamelar Runiforjada",
+   "name_fr": "Cotte de mailles lamellaire runeforgée",
+   "name_de": "Runengeschmiedeter Lamellenpanzer",
+   "name_ru": "Руннокованый ламеллярный доспех",
+   "name_ja": "ルーンフォージのラメラーメイル",
+   "name_ko": "룬벼림 라멜라 사슬옷",
+   "name_th": "Runeforged Lamellar Mail",
+   "name_zh": "符鍛分層鎖甲",
+   "name_tr": "<if:possessive>{Ründövümlü Lame Örme Zırhı}<else>{Ründövümlü Lame Örme Zırh}",
+   "class": "Body Armours",
+   "slots": [
+    "body"
+   ],
+   "level": 54,
+   "domain": 1,
+   "tags": [
+    "armour",
+    "body_armour",
+    "default",
+    "runeforged",
+    "str_dex_armour"
+   ],
+   "implicits": [
+    "BodyArmourImplicitCooldownRecovery1"
+   ],
+   "armour": {
+    "armour": 230,
+    "evasion": 208,
+    "energy_shield": 0,
+    "movement_speed_%": -400,
+    "ward": 95
+   },
+   "img": "Art/2DItems/Armours/BodyArmours/Basetypes/BodyStrDex09.dds",
+   "size": [
+    2,
+    3
+   ],
+   "flask": null,
+   "weapon": null,
+   "spirit": null,
+   "req": {
+    "str": 48,
+    "dex": 48
+   }
+  },
+  {
    "name": "Runeforged Gilded Vestments",
    "name_es": "Vestimenta dorada forjada con runas",
    "name_pt": "Vestimentas Áureas Runiforjadas",
@@ -58114,6 +59642,52 @@
    "spirit": null,
    "req": {
     "int": 77
+   }
+  },
+  {
+   "name": "Runeforged Decorated Helm",
+   "name_es": "Yelmo decorado forjado con runas",
+   "name_pt": "Elmo Decorado Runiforjado",
+   "name_fr": "Casque décoré runeforgé",
+   "name_de": "Runengeschmiedeter Dekorierter Helm",
+   "name_ru": "Руннокованый украшенный шлем",
+   "name_ja": "ルーンフォージの装飾兜",
+   "name_ko": "룬벼림 장식된 헬름",
+   "name_th": "Runeforged Decorated Helm",
+   "name_zh": "符鍛裝飾之盔",
+   "name_tr": "<if:possessive>{Ründövümlü İşlemeli Miğferi}<else>{Ründövümlü İşlemeli Miğfer}",
+   "class": "Helmets",
+   "slots": [
+    "helmet"
+   ],
+   "level": 54,
+   "domain": 1,
+   "tags": [
+    "armour",
+    "default",
+    "helmet",
+    "runeforged",
+    "str_dex_armour"
+   ],
+   "implicits": [],
+   "armour": {
+    "armour": 151,
+    "evasion": 137,
+    "energy_shield": 0,
+    "movement_speed_%": 0,
+    "ward": 63
+   },
+   "img": "Art/2DItems/Armours/Helmets/Basetypes/HelmetStrDex07.dds",
+   "size": [
+    2,
+    2
+   ],
+   "flask": null,
+   "weapon": null,
+   "spirit": null,
+   "req": {
+    "str": 42,
+    "dex": 42
    }
   },
   {
@@ -59370,6 +60944,109 @@
    "spirit": null,
    "req": {
     "str": 77
+   }
+  },
+  {
+   "name": "Runeforged Mosaic Targe",
+   "name_es": "Targe de mosaico forjado con runas",
+   "name_pt": "Tarja Mosaico Runiforjado",
+   "name_fr": "Targe mosaïque runeforgée",
+   "name_de": "Runengeschmiedete Mosaik-Tartsche",
+   "name_ru": "Руннокованый мозаичный тарджет",
+   "name_ja": "ルーンフォージのモザイクタージ",
+   "name_ko": "룬벼림 모자이크 타지",
+   "name_th": "Runeforged Mosaic Targe",
+   "name_zh": "符鍛鑲嵌圓盾",
+   "name_tr": "<if:possessive>{Ründövümlü Mozaik Targesi}<else>{Ründövümlü Mozaik Targe}",
+   "class": "Targes",
+   "slots": [
+    "offhand"
+   ],
+   "level": 54,
+   "domain": 1,
+   "tags": [
+    "armour",
+    "default",
+    "karui_basetype",
+    "runeforged",
+    "shield",
+    "str_dex_armour",
+    "str_dex_shield",
+    "targe"
+   ],
+   "implicits": [
+    "BucklerImplicitDisplayParry1"
+   ],
+   "armour": {
+    "armour": 94,
+    "evasion": 85,
+    "energy_shield": 0,
+    "movement_speed_%": -150,
+    "ward": 42
+   },
+   "block": 25,
+   "img": "Art/2DItems/Offhand/Shields/Shield09.dds",
+   "size": [
+    2,
+    3
+   ],
+   "flask": null,
+   "weapon": null,
+   "spirit": null,
+   "req": {
+    "str": 42,
+    "dex": 42
+   }
+  },
+  {
+   "name": "Runeforged Stoic Crest Shield",
+   "name_es": "Escudo heráldico estoico forjado con runas",
+   "name_pt": "Escudo-brasão Estoico Runiforjado",
+   "name_fr": "Écu stoïque runeforgé",
+   "name_de": "Runengeschmiedeter Stoiker-Wappenschild",
+   "name_ru": "Руннокованый гербовый щит стоика",
+   "name_ja": "ルーンフォージの不動のクレストシールド",
+   "name_ko": "룬벼림 엄숙한 문양 방패",
+   "name_th": "Runeforged Stoic Crest Shield",
+   "name_zh": "符鍛堅忍紋章盾",
+   "name_tr": "Ründövümlü Metin Armalı Kalkanı",
+   "class": "Crest Shields",
+   "slots": [
+    "offhand"
+   ],
+   "level": 54,
+   "domain": 1,
+   "tags": [
+    "armour",
+    "crest",
+    "default",
+    "runeforged",
+    "shield",
+    "str_int_armour",
+    "str_int_shield"
+   ],
+   "implicits": [
+    "ShieldImplicitDisplayRaiseShield1"
+   ],
+   "armour": {
+    "armour": 94,
+    "evasion": 0,
+    "energy_shield": 27,
+    "movement_speed_%": -150,
+    "ward": 42
+   },
+   "block": 25,
+   "img": "Art/2DItems/Offhand/Shields/Crest09.dds",
+   "size": [
+    2,
+    3
+   ],
+   "flask": null,
+   "weapon": null,
+   "spirit": null,
+   "req": {
+    "str": 42,
+    "int": 42
    }
   },
   {
@@ -61848,7 +63525,7 @@
    "name_es": "Escudo heráldico divisor",
    "name_pt": "Escudo-brasão da Revelação",
    "name_fr": "Écu révélateur",
-   "name_de": "Entdecker Wappenschild",
+   "name_de": "Entdecker-Wappenschild",
    "name_ru": "Гербовый щит со знаком различия",
    "name_ja": "デスクライ・クレストシールド",
    "name_ko": "성표 문양 방패",
@@ -100857,6 +102534,13 @@
     40
    ]
   ],
+  "AmuletImplicitLifeCost1": [
+   [
+    "base_skill_cost_life_instead_of_mana_%",
+    15,
+    25
+   ]
+  ],
   "AmuletImplicitAllAttributes1": [
    [
     "additional_all_attributes",
@@ -101325,6 +103009,20 @@
   "BeltImplicitCharmSlots1": [
    [
     "local_charm_slots",
+    1,
+    1
+   ]
+  ],
+  "UniqueBeltImplicitIncreasedNumberOfCrossbowBolts1": [
+   [
+    "number_of_crossbow_bolts_+%",
+    100,
+    150
+   ]
+  ],
+  "UniqueBeltImplicitIncreasedNumberOfGrenades1": [
+   [
+    "grenade_skill_cooldown_count_+",
     1,
     1
    ]
@@ -101827,6 +103525,20 @@
     1500
    ]
   ],
+  "UniqueSwordImplicitLocalLifeLeech1": [
+   [
+    "local_life_leech_from_physical_damage_permyriad",
+    1500,
+    2000
+   ]
+  ],
+  "UniqueSwordImplicitParryDebuffMagnitude1": [
+   [
+    "parried_magnitude_+%",
+    10,
+    20
+   ]
+  ],
   "SwordImplcitRefreshBleedOnHitChance1": [
    [
     "local_refresh_bleeding_duration_on_hit_%_chance",
@@ -102253,6 +103965,13 @@
     "local_extract_up_to_X_additional_impale_stacks_on_hit",
     1,
     1
+   ]
+  ],
+  "DaggerImplicitExtraChain1": [
+   [
+    "local_additional_attack_chain_chance_%",
+    100,
+    100
    ]
   ],
   "TrapImplicitPhysicalDamagePins1": [
@@ -102895,6 +104614,10 @@
   "AmuletImplicitRunicWard1": [
    "runic_ward"
   ],
+  "AmuletImplicitLifeCost1": [
+   "resource",
+   "life"
+  ],
   "AmuletImplicitAllAttributes1": [
    "attribute"
   ],
@@ -103066,6 +104789,9 @@
   "BeltImplicitCharmSlots1": [
    "charm"
   ],
+  "UniqueBeltImplicitIncreasedNumberOfCrossbowBolts1": [
+   "attack"
+  ],
   "BodyArmourImplicitLifeRegenerationPercent1": [
    "resource",
    "life"
@@ -103199,6 +104925,15 @@
    "life",
    "physical",
    "attack"
+  ],
+  "UniqueSwordImplicitLocalLifeLeech1": [
+   "resource",
+   "life",
+   "physical",
+   "attack"
+  ],
+  "UniqueSwordImplicitParryDebuffMagnitude1": [
+   "block"
   ],
   "SwordImplicitAttackAreaOfEffect1": [
    "attack"
@@ -110913,7 +112648,7 @@
    "name_es": "de Tzteosh",
    "name_pt": "de Tzteosh",
    "name_fr": "de Tzteosh",
-   "name_de": "des Tzteosh",
+   "name_de": "von Tzteosh",
    "name_ru": "Тзтиоша",
    "name_ja": "ツティオシュの",
    "name_ko": "- 체오쉬",
@@ -112687,7 +114422,7 @@
    "name_es": "de Bameth",
    "name_pt": "de Bameth",
    "name_fr": "de Bameth",
-   "name_de": "des Bameth",
+   "name_de": "von Bameth",
    "name_ru": "Бэмита",
    "name_ja": "バメスの",
    "name_ko": "- 바메스",
@@ -169729,15 +171464,15 @@
   {
    "id": "CurseMagnitude1",
    "name": "of Affliction",
-   "name_es": "of Affliction",
-   "name_pt": "of Affliction",
+   "name_es": "de aflicción",
+   "name_pt": "da Aflição",
    "name_fr": "of Affliction",
-   "name_de": "of Affliction",
+   "name_de": "des Gebrechens",
    "name_ru": "of Affliction",
-   "name_ja": "of Affliction",
+   "name_ja": "苦しみの",
    "name_ko": "of Affliction",
    "name_th": "of Affliction",
-   "name_zh": "of Affliction",
+   "name_zh": "苦難之",
    "name_tr": "of Affliction",
    "affix": "suffix",
    "level": 45,
@@ -169772,15 +171507,15 @@
   {
    "id": "CurseMagnitude2",
    "name": "of Torment",
-   "name_es": "of Torment",
-   "name_pt": "of Torment",
+   "name_es": "de tormento",
+   "name_pt": "do Tormento",
    "name_fr": "of Torment",
-   "name_de": "of Torment",
+   "name_de": "der Qual",
    "name_ru": "of Torment",
-   "name_ja": "of Torment",
+   "name_ja": "苦悩の",
    "name_ko": "of Torment",
    "name_th": "of Torment",
-   "name_zh": "of Torment",
+   "name_zh": "折磨之",
    "name_tr": "of Torment",
    "affix": "suffix",
    "level": 75,
@@ -169815,15 +171550,15 @@
   {
    "id": "WitherEffect1",
    "name": "of Turmoil",
-   "name_es": "of Turmoil",
-   "name_pt": "of Turmoil",
+   "name_es": "de confusión",
+   "name_pt": "da Desordem",
    "name_fr": "of Turmoil",
-   "name_de": "of Turmoil",
+   "name_de": "des Aufruhrs",
    "name_ru": "of Turmoil",
-   "name_ja": "of Turmoil",
+   "name_ja": "動乱の",
    "name_ko": "of Turmoil",
    "name_th": "of Turmoil",
-   "name_zh": "of Turmoil",
+   "name_zh": "動亂之",
    "name_tr": "of Turmoil",
    "affix": "suffix",
    "level": 50,
@@ -169861,15 +171596,15 @@
   {
    "id": "WitherEffect2",
    "name": "of Entropy",
-   "name_es": "of Entropy",
-   "name_pt": "of Entropy",
+   "name_es": "de entropía",
+   "name_pt": "da Entropia",
    "name_fr": "of Entropy",
-   "name_de": "of Entropy",
+   "name_de": "der Entropie",
    "name_ru": "of Entropy",
-   "name_ja": "of Entropy",
+   "name_ja": "エントロピーの",
    "name_ko": "of Entropy",
    "name_th": "of Entropy",
-   "name_zh": "of Entropy",
+   "name_zh": "亂世之",
    "name_tr": "of Entropy",
    "affix": "suffix",
    "level": 78,
@@ -169907,15 +171642,15 @@
   {
    "id": "DecayGain1",
    "name": "of Rot",
-   "name_es": "of Rot",
-   "name_pt": "of Rot",
+   "name_es": "de Podredumbre",
+   "name_pt": "da Podridão",
    "name_fr": "of Rot",
-   "name_de": "of Rot",
+   "name_de": "der Fäulnis",
    "name_ru": "of Rot",
-   "name_ja": "of Rot",
+   "name_ja": "腐朽の\r\n",
    "name_ko": "of Rot",
    "name_th": "of Rot",
-   "name_zh": "of Rot",
+   "name_zh": "腐爛之",
    "name_tr": "of Rot",
    "affix": "suffix",
    "level": 45,
@@ -169950,15 +171685,15 @@
   {
    "id": "DecayGain2",
    "name": "of Putrefaction",
-   "name_es": "of Putrefaction",
-   "name_pt": "of Putrefaction",
+   "name_es": "de Putrefacción",
+   "name_pt": "da Putrefação",
    "name_fr": "of Putrefaction",
-   "name_de": "of Putrefaction",
+   "name_de": "der Verwesung",
    "name_ru": "of Putrefaction",
-   "name_ja": "of Putrefaction",
+   "name_ja": "腐敗の",
    "name_ko": "of Putrefaction",
    "name_th": "of Putrefaction",
-   "name_zh": "of Putrefaction",
+   "name_zh": "腐敗之",
    "name_tr": "of Putrefaction",
    "affix": "suffix",
    "level": 75,
@@ -169993,15 +171728,15 @@
   {
    "id": "ExposureEffect1",
    "name": "of Decline",
-   "name_es": "of Decline",
-   "name_pt": "of Decline",
+   "name_es": "de declive",
+   "name_pt": "do Declínio",
    "name_fr": "of Decline",
-   "name_de": "of Decline",
+   "name_de": "des Niedergangs",
    "name_ru": "of Decline",
-   "name_ja": "of Decline",
+   "name_ja": "衰退の",
    "name_ko": "of Decline",
    "name_th": "of Decline",
-   "name_zh": "of Decline",
+   "name_zh": "衰退之",
    "name_tr": "of Decline",
    "affix": "suffix",
    "level": 40,
@@ -170046,15 +171781,15 @@
   {
    "id": "ExposureEffect2",
    "name": "of the Storms",
-   "name_es": "of the Storms",
-   "name_pt": "of the Storms",
+   "name_es": "de las tormentas",
+   "name_pt": "das Tempestades",
    "name_fr": "of the Storms",
-   "name_de": "of the Storms",
+   "name_de": "der Stürme",
    "name_ru": "of the Storms",
-   "name_ja": "of the Storms",
+   "name_ja": "嵐の",
    "name_ko": "of the Storms",
    "name_th": "of the Storms",
-   "name_zh": "of the Storms",
+   "name_zh": "風暴之",
    "name_tr": "of the Storms",
    "affix": "suffix",
    "level": 70,
@@ -170099,15 +171834,15 @@
   {
    "id": "MaximumInfusions1",
    "name": "of Collection",
-   "name_es": "of Collection",
-   "name_pt": "of Collection",
+   "name_es": "de Colecciones",
+   "name_pt": "da Coleção",
    "name_fr": "of Collection",
-   "name_de": "of Collection",
+   "name_de": "der Ansammlung",
    "name_ru": "of Collection",
-   "name_ja": "of Collection",
+   "name_ja": "コレクションの",
    "name_ko": "of Collection",
    "name_th": "of Collection",
-   "name_zh": "of Collection",
+   "name_zh": "收集之",
    "name_tr": "of Collection",
    "affix": "suffix",
    "level": 65,
@@ -170149,15 +171884,15 @@
   {
    "id": "MaximumInfusions2",
    "name": "of Hording",
-   "name_es": "of Hording",
-   "name_pt": "of Hording",
+   "name_es": "de horda",
+   "name_pt": "da Amontoação",
    "name_fr": "of Hording",
-   "name_de": "of Hording",
+   "name_de": "des Hortens",
    "name_ru": "of Hording",
-   "name_ja": "of Hording",
+   "name_ja": "溜め込みの",
    "name_ko": "of Hording",
    "name_th": "of Hording",
-   "name_zh": "of Hording",
+   "name_zh": "囤積之",
    "name_tr": "of Hording",
    "affix": "suffix",
    "level": 79,
@@ -170199,15 +171934,15 @@
   {
    "id": "SpellChanceForTwoAdditionalProjectiles1",
    "name": "of Splintering",
-   "name_es": "of Splintering",
-   "name_pt": "of Splintering",
+   "name_es": "de astillamiento",
+   "name_pt": "da Fragmentação",
    "name_fr": "of Splintering",
-   "name_de": "of Splintering",
+   "name_de": "der Zersplitterung",
    "name_ru": "of Splintering",
-   "name_ja": "of Splintering",
+   "name_ja": "枝分かれの",
    "name_ko": "of Splintering",
    "name_th": "of Splintering",
-   "name_zh": "of Splintering",
+   "name_zh": "分裂之",
    "name_tr": "of Splintering",
    "affix": "suffix",
    "level": 45,
@@ -170241,15 +171976,15 @@
   {
    "id": "SpellChanceForTwoAdditionalProjectiles2",
    "name": "of Abundance",
-   "name_es": "of Abundance",
-   "name_pt": "of Abundance",
+   "name_es": "de abundancia",
+   "name_pt": "da Abundância",
    "name_fr": "of Abundance",
-   "name_de": "of Abundance",
+   "name_de": "des Überflusses",
    "name_ru": "of Abundance",
-   "name_ja": "of Abundance",
+   "name_ja": "豊富さの",
    "name_ko": "of Abundance",
    "name_th": "of Abundance",
-   "name_zh": "of Abundance",
+   "name_zh": "豐收之",
    "name_tr": "of Abundance",
    "affix": "suffix",
    "level": 78,
@@ -170283,15 +172018,15 @@
   {
    "id": "PuppetMasterChance1",
    "name": "of Manipulation",
-   "name_es": "of Manipulation",
-   "name_pt": "of Manipulation",
+   "name_es": "de manipulación",
+   "name_pt": "da Manipulação",
    "name_fr": "of Manipulation",
-   "name_de": "of Manipulation",
+   "name_de": "der Manipulation",
    "name_ru": "of Manipulation",
-   "name_ja": "of Manipulation",
+   "name_ja": "操りの",
    "name_ko": "of Manipulation",
    "name_th": "of Manipulation",
-   "name_zh": "of Manipulation",
+   "name_zh": "操控之",
    "name_tr": "of Manipulation",
    "affix": "suffix",
    "level": 55,
@@ -170321,15 +172056,15 @@
   {
    "id": "PuppetMasterChance2",
    "name": "of the Master",
-   "name_es": "of the Master",
-   "name_pt": "of the Master",
+   "name_es": "del maestro",
+   "name_pt": "do Mestre",
    "name_fr": "of the Master",
-   "name_de": "of the Master",
+   "name_de": "des Meisters",
    "name_ru": "of the Master",
-   "name_ja": "of the Master",
+   "name_ja": "主の",
    "name_ko": "of the Master",
    "name_th": "of the Master",
-   "name_zh": "of the Master",
+   "name_zh": "大師之",
    "name_tr": "of the Master",
    "affix": "suffix",
    "level": 75,
@@ -201028,15 +202763,15 @@
   {
    "id": "AbyssModFocusUlamanPrefixMoreSpellDamageWhileWieldingMeleeWeapon",
    "name": "Ulaman's",
-   "name_es": "Ulaman's",
-   "name_pt": "Ulaman's",
+   "name_es": "de Ulaman",
+   "name_pt": "(Ulaman)",
    "name_fr": "Ulaman's",
-   "name_de": "Ulaman's",
+   "name_de": "Ulamans",
    "name_ru": "Ulaman's",
-   "name_ja": "Ulaman's",
+   "name_ja": "ウラマンによる",
    "name_ko": "Ulaman's",
    "name_th": "Ulaman's",
-   "name_zh": "Ulaman's",
+   "name_zh": "烏拉曼的",
    "name_tr": "Ulaman's",
    "affix": "prefix",
    "level": 65,
@@ -201346,15 +203081,15 @@
   {
    "id": "AbyssModFocusKurgalPrefixInvocationMoreSpellDamage",
    "name": "Kurgal's",
-   "name_es": "Kurgal's",
-   "name_pt": "Kurgal's",
+   "name_es": "de Kurgal",
+   "name_pt": "(Kurgal)",
    "name_fr": "Kurgal's",
-   "name_de": "Kurgal's",
+   "name_de": "Kurgals",
    "name_ru": "Kurgal's",
-   "name_ja": "Kurgal's",
+   "name_ja": "クルガルによる",
    "name_ko": "Kurgal's",
    "name_th": "Kurgal's",
-   "name_zh": "Kurgal's",
+   "name_zh": "柯戈的",
    "name_tr": "Kurgal's",
    "affix": "prefix",
    "level": 65,
@@ -203383,15 +205118,15 @@
   {
    "id": "AbyssModStaffAmanamuPrefixMoreSpellDamageWithSpellsThatCostLife",
    "name": "Amanamu's",
-   "name_es": "Amanamu's",
-   "name_pt": "Amanamu's",
+   "name_es": "de Amanamu",
+   "name_pt": "(Amanamu)",
    "name_fr": "Amanamu's",
-   "name_de": "Amanamu's",
+   "name_de": "Amanamus",
    "name_ru": "Amanamu's",
-   "name_ja": "Amanamu's",
+   "name_ja": "アマナムによる",
    "name_ko": "Amanamu's",
    "name_th": "Amanamu's",
-   "name_zh": "Amanamu's",
+   "name_zh": "阿姆那姆的",
    "name_tr": "Amanamu's",
    "affix": "prefix",
    "level": 65,
@@ -204163,15 +205898,15 @@
   {
    "id": "AbyssModWandAmanamuPrefixHybridMoreSpellAndIncreasedMinionDamage",
    "name": "Amanamu's",
-   "name_es": "Amanamu's",
-   "name_pt": "Amanamu's",
+   "name_es": "de Amanamu",
+   "name_pt": "(Amanamu)",
    "name_fr": "Amanamu's",
-   "name_de": "Amanamu's",
+   "name_de": "Amanamus",
    "name_ru": "Amanamu's",
-   "name_ja": "Amanamu's",
+   "name_ja": "アマナムによる",
    "name_ko": "Amanamu's",
    "name_th": "Amanamu's",
-   "name_zh": "Amanamu's",
+   "name_zh": "阿姆那姆的",
    "name_tr": "Amanamu's",
    "affix": "prefix",
    "level": 65,
@@ -204212,15 +205947,15 @@
   {
    "id": "AbyssModWandAmanamuPrefixMoreSpellDamageWithSpellsThatCostLife",
    "name": "Amanamu's",
-   "name_es": "Amanamu's",
-   "name_pt": "Amanamu's",
+   "name_es": "de Amanamu",
+   "name_pt": "(Amanamu)",
    "name_fr": "Amanamu's",
-   "name_de": "Amanamu's",
+   "name_de": "Amanamus",
    "name_ru": "Amanamu's",
-   "name_ja": "Amanamu's",
+   "name_ja": "アマナムによる",
    "name_ko": "Amanamu's",
    "name_th": "Amanamu's",
-   "name_zh": "Amanamu's",
+   "name_zh": "阿姆那姆的",
    "name_tr": "Amanamu's",
    "affix": "prefix",
    "level": 65,
@@ -204397,15 +206132,15 @@
   {
    "id": "AbyssModWandKurgalPrefixInvocatedMoreSpellDamage",
    "name": "Kurgal's",
-   "name_es": "Kurgal's",
-   "name_pt": "Kurgal's",
+   "name_es": "de Kurgal",
+   "name_pt": "(Kurgal)",
    "name_fr": "Kurgal's",
-   "name_de": "Kurgal's",
+   "name_de": "Kurgals",
    "name_ru": "Kurgal's",
-   "name_ja": "Kurgal's",
+   "name_ja": "クルガルによる",
    "name_ko": "Kurgal's",
    "name_th": "Kurgal's",
-   "name_zh": "Kurgal's",
+   "name_zh": "柯戈的",
    "name_tr": "Kurgal's",
    "affix": "prefix",
    "level": 65,

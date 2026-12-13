@@ -15669,7 +15669,7 @@
   "name_th": "Pragmatism",
   "name_zh": "務實主義",
   "name_tr": "Gerçekçilik",
-  "base": "Runemastered Explorer Armour",
+  "base": "Maji Platemail",
   "mods": [
    {
     "id": "UniqueLocalIncreasedArmourAndEvasion22",
@@ -32557,6 +32557,150 @@
   "unmatched": []
  },
  {
+  "name": "Belmund's Bandolier",
+  "name_es": "Bandolera de Belmund",
+  "name_pt": "Bandoleira de Belmund",
+  "name_fr": "Cartouchière de Belmund",
+  "name_de": "Belmunds Patronengurt",
+  "name_ru": "Бандольер Бельмунда",
+  "name_ja": "ベルムンドの弾帯",
+  "name_ko": "벨문드의 탄띠",
+  "name_th": "Belmund's Bandolier",
+  "name_zh": "貝爾蒙德的彈袋",
+  "name_tr": "Belmund's Bandolier",
+  "base": "Loaded Belt",
+  "mods": [
+   {
+    "id": "UniqueHybridStrDex2",
+    "text": "+(15—25) to Strength and Dexterity",
+    "stats": [
+     [
+      "additional_strength_and_dexterity",
+      15,
+      25
+     ]
+    ]
+   },
+   {
+    "id": "UniqueBaseArmourAndEvasionRating1",
+    "text": "+(200—300) to Armour and Evasion Rating",
+    "stats": [
+     [
+      "armour_and_evasion_rating_+",
+      200,
+      300
+     ]
+    ]
+   },
+   {
+    "id": "UniqueChanceForNoBoltCostAfterEmptyReload1",
+    "text": "25% chance when you Reload an empty clip for that Crossbow skill to not expend Ammunition for 4 seconds",
+    "stats": [
+     [
+      "crossbow_attack_%_chance_to_not_consume_ammo_for_4_seconds_after_reloading_an_empty_clip",
+      25,
+      25
+     ]
+    ]
+   },
+   {
+    "id": "UniqueCrossbowReloadSpeed1",
+    "text": "(50—75)% increased Crossbow Reload speed",
+    "stats": [
+     [
+      "reload_speed_+%",
+      50,
+      75
+     ]
+    ]
+   }
+  ],
+  "unmatched": []
+ },
+ {
+  "name": "Belmund's Bane",
+  "name_es": "Perdición de Belmund",
+  "name_pt": "Perdição de Belmund",
+  "name_fr": "Fléau de Belmund",
+  "name_de": "Belmunds Fluch",
+  "name_ru": "Погибель Бельмунда",
+  "name_ja": "ベルムンドの災厄",
+  "name_ko": "벨문드의 파멸",
+  "name_th": "Belmund's Bane",
+  "name_zh": "貝爾蒙德之災",
+  "name_tr": "Belmund'un Felaketi",
+  "base": "Winged Dagger",
+  "mods": [
+   {
+    "id": "UniqueBatwingBrumeSkill1",
+    "text": "",
+    "stats": [
+     [
+      "dummy_stat_display_nothing",
+      1,
+      1
+     ]
+    ]
+   },
+   {
+    "id": "UniqueLocalIncreasedPhysicalDamagePercent1",
+    "text": "(200—300)% increased Physical Damage",
+    "stats": [
+     [
+      "local_physical_damage_+%",
+      200,
+      300
+     ]
+    ]
+   },
+   {
+    "id": "UniqueLocalCriticalStrikeChance18",
+    "text": "+(5—7.5)% to Critical Hit Chance",
+    "stats": [
+     [
+      "local_critical_strike_chance",
+      500,
+      750
+     ]
+    ]
+   },
+   {
+    "id": "UniqueLocalHitsInflictXImpales1",
+    "text": "Hits with this Weapon Impale 5 times",
+    "stats": [
+     [
+      "local_hits_with_this_weapon_inflict_X_impales",
+      5,
+      5
+     ]
+    ]
+   },
+   {
+    "id": "UniqueRecoverPercentOfExtractedDamageAsLife1",
+    "text": "Extracting Impales causes you to recover 1% of Extracted damage as life over 4 seconds",
+    "stats": [
+     [
+      "recover_x%_of_damage_you_extract_from_impales_as_life_over_4_seconds",
+      1,
+      1
+     ]
+    ]
+   },
+   {
+    "id": "UniqueExtractingImpalePreventsTargetLifeRecovery1",
+    "text": "Targets you have Extracted Impale from cannot ever recover life",
+    "stats": [
+     [
+      "enemies_from_which_you_have_extracted_an_impale_cannot_recover_life",
+      1,
+      1
+     ]
+    ]
+   }
+  ],
+  "unmatched": []
+ },
+ {
   "name": "Benevolence",
   "name_es": "Benevolencia",
   "name_pt": "Benevolência",
@@ -32879,6 +33023,78 @@
       "your_slam_aftershock_chance_%",
       10,
       10
+     ]
+    ]
+   }
+  ],
+  "unmatched": []
+ },
+ {
+  "name": "Cradle of Blood",
+  "name_es": "Cuna de sangre",
+  "name_pt": "Berço de Sangue",
+  "name_fr": "Berceau de Sang",
+  "name_de": "Wiege des Blutes",
+  "name_ru": "Колыбель крови",
+  "name_ja": "血の揺りかご",
+  "name_ko": "피의 요람",
+  "name_th": "Cradle of Blood",
+  "name_zh": "鮮血搖籃",
+  "name_tr": "Kan Beşiği",
+  "base": "Anemic Flask",
+  "mods": [
+   {
+    "id": "UniqueNoManaRecovery1",
+    "text": "No Mana Recovery",
+    "stats": [
+     [
+      "unique_local_flask_recovers_no_mana",
+      1,
+      1
+     ]
+    ]
+   },
+   {
+    "id": "UniqueFlaskChargeGainFromLifeCosts1",
+    "text": "Gains (2—5) Charges when you use a skill per 1% of maximum Life in that Skill's Upfront Cost",
+    "stats": [
+     [
+      "unique_local_flask_gain_x_charges_for_each_%_of_maximum_life_spent_on_upfront_skill_costs",
+      2,
+      5
+     ]
+    ]
+   },
+   {
+    "id": "UniqueFlaskExtraCharges3",
+    "text": "(200—400)% increased maximum Charges",
+    "stats": [
+     [
+      "local_max_charges_+%",
+      200,
+      400
+     ]
+    ]
+   },
+   {
+    "id": "UniqueFlaskUsesNoCharges1",
+    "text": "Requires no charge to use",
+    "stats": [
+     [
+      "unique_local_flask_uses_no_charges",
+      1,
+      1
+     ]
+    ]
+   },
+   {
+    "id": "UniqueFlaskConsumesChargesToGrantBloodwell1",
+    "text": "Consumes all charges when used to grant Bloodwell for (8—12) seconds",
+    "stats": [
+     [
+      "unique_local_flask_consumes_all_charges_on_use_to_grant_bloodwell_for_x_seconds",
+      8,
+      12
      ]
     ]
    }
@@ -33946,6 +34162,88 @@
   "unmatched": []
  },
  {
+  "name": "Hinekora's Will",
+  "name_es": "Voluntad de Hinekora",
+  "name_pt": "Vontade de Hinekora",
+  "name_fr": "Volonté d'Hinekora",
+  "name_de": "Hinekoras Wille",
+  "name_ru": "Воля Хинекоры",
+  "name_ja": "ヒネコラの意志",
+  "name_ko": "히네코라의 의지",
+  "name_th": "Hinekora's Will",
+  "name_zh": "悉妮蔻拉之志",
+  "name_tr": "Hinekora'nın İradesi",
+  "base": "Stellar Amulet",
+  "mods": [
+   {
+    "id": "UniqueGlobalSpellGemsLevel3",
+    "text": "+1 to Level of all Spell Skills",
+    "stats": [
+     [
+      "spell_skill_gem_level_+",
+      1,
+      1
+     ]
+    ]
+   },
+   {
+    "id": "UniqueDamageTakenGainedAsLife3",
+    "text": "(20—30)% of Damage taken Recouped as Life",
+    "stats": [
+     [
+      "damage_taken_goes_to_life_over_4_seconds_%",
+      20,
+      30
+     ]
+    ]
+   },
+   {
+    "id": "UniqueDamageTakenGoesToMana3",
+    "text": "(20—30)% of Damage taken Recouped as Mana",
+    "stats": [
+     [
+      "damage_taken_goes_to_mana_%",
+      20,
+      30
+     ]
+    ]
+   },
+   {
+    "id": "UniqueChanceToAvoidCooldown1",
+    "text": "Skills have 33% chance to not expend their Cooldowns when used",
+    "stats": [
+     [
+      "base_chance_to_avoid_cooldown_%",
+      33,
+      33
+     ]
+    ]
+   },
+   {
+    "id": "UniqueLifeManaRecoupSpeedChance1",
+    "text": "33% chance for Recouped Life or Mana to have 1000% increased Recoup Speed",
+    "stats": [
+     [
+      "chance_%_for_life_mana_recoup_speed_+%_from_stat",
+      33,
+      33
+     ],
+     [
+      "life_mana_recoup_speed_+%_from_chance",
+      1000,
+      1000
+     ]
+    ]
+   },
+   {
+    "id": "ForesightUnique__1",
+    "text": "",
+    "stats": []
+   }
+  ],
+  "unmatched": []
+ },
+ {
   "name": "Horns of Brynden",
   "name_es": "Cuernos de Brynden",
   "name_pt": "Chifres de Brynden",
@@ -33959,6 +34257,110 @@
   "name_tr": "Brynden'in Boynuzları",
   "base": "Rusted Greathelm",
   "mods": [],
+  "unmatched": []
+ },
+ {
+  "name": "Makoto",
+  "name_es": "Makoto",
+  "name_pt": "Makoto",
+  "name_fr": "Makoto",
+  "name_de": "Makoto",
+  "name_ru": "Макото",
+  "name_ja": "マコト",
+  "name_ko": "마코토",
+  "name_th": "Makoto",
+  "name_zh": "誠",
+  "name_tr": "Makoto",
+  "base": "Cursed Blade",
+  "mods": [
+   {
+    "id": "UniqueLocalIncreasedPhysicalDamagePercent9",
+    "text": "(300—350)% increased Physical Damage",
+    "stats": [
+     [
+      "local_physical_damage_+%",
+      300,
+      350
+     ]
+    ]
+   },
+   {
+    "id": "UniqueLocalIncreasedAttackSpeed39",
+    "text": "(13—23)% increased Attack Speed",
+    "stats": [
+     [
+      "local_attack_speed_+%",
+      13,
+      23
+     ]
+    ]
+   },
+   {
+    "id": "UniqueEntropicWastingDamageTakenPerSecond1",
+    "text": "Take 100 Chaos Damage per second per Entropic Wasting while not on Low Life",
+    "stats": [
+     [
+      "base_chaos_damage_taken_per_minute_per_entropic_wasting_stack_while_not_on_low_life",
+      6000,
+      6000
+     ]
+    ]
+   },
+   {
+    "id": "UniqueGainEntropicWasting1",
+    "text": "Gain 1 Entropic Wasting every 1 seconds if you haven't Perfectly Timed a Skill Recentlylocal sheath displays as if one handed [1]",
+    "stats": [
+     [
+      "gain_a_stack_of_entropic_wasting_every_x_ms_unless_you_have_perfectly_timed_a_skill_recently",
+      1000,
+      1000
+     ],
+     [
+      "local_sheath_displays_as_if_one_handed",
+      1,
+      1
+     ]
+    ]
+   },
+   {
+    "id": "UniqueLoseEntropicWastingOnPerfectTiming1",
+    "text": "Lose all Entropic Wasting when you Perfectly Time a Skill",
+    "stats": [
+     [
+      "remove_all_entropic_wasting_on_perfectly_timing_a_skill",
+      1,
+      1
+     ]
+    ]
+   },
+   {
+    "id": "UniqueSwordSkillsConvertPhysicalToChaos1",
+    "text": "Sword Skills Convert 73% of Physical Damage to Chaos Damageplay makoto chaos slash effects on strikes [1]",
+    "stats": [
+     [
+      "unique_sword_physical_damage_with_sword_skills_%_to_convert_to_chaos",
+      73,
+      73
+     ],
+     [
+      "play_makoto_chaos_slash_effects_on_strikes",
+      1,
+      1
+     ]
+    ]
+   },
+   {
+    "id": "UniquePerfectDrawSkill1",
+    "text": "",
+    "stats": [
+     [
+      "dummy_stat_display_nothing",
+      1,
+      1
+     ]
+    ]
+   }
+  ],
   "unmatched": []
  },
  {
@@ -34258,6 +34660,70 @@
   "unmatched": []
  },
  {
+  "name": "Penance",
+  "name_es": "Penitencia",
+  "name_pt": "Penitência",
+  "name_fr": "Penance",
+  "name_de": "Buße",
+  "name_ru": "Наказание",
+  "name_ja": "苦行",
+  "name_ko": "속죄",
+  "name_th": "Penance",
+  "name_zh": "贖罪",
+  "name_tr": "Penance",
+  "base": "Conscripted Instrument",
+  "mods": [
+   {
+    "id": "UniqueLocalIncreasedPhysicalDamagePercent19",
+    "text": "(250—300)% increased Physical Damage",
+    "stats": [
+     [
+      "local_physical_damage_+%",
+      250,
+      300
+     ]
+    ]
+   },
+   {
+    "id": "UniqueProjectileSpeed4",
+    "text": "(30—50)% increased Projectile Speed",
+    "stats": [
+     [
+      "base_projectile_speed_+%",
+      30,
+      50
+     ]
+    ]
+   },
+   {
+    "id": "UniqueLocalIncreasedAttackSpeed43",
+    "text": "(20—30)% reduced Attack Speed",
+    "stats": [
+     [
+      "local_attack_speed_+%",
+      -30,
+      -20
+     ]
+    ]
+   },
+   {
+    "id": "UniqueLocalExplodeOnKillPerImpale1",
+    "text": "Enemies killed with this Weapon explode, dealing 1% of their maximum Life as Physical Damage per Impale on them to targets within 2 metres",
+    "stats": [
+     [
+      "local_explode_on_kill_%_maximum_life_as_physical_damage_per_impale",
+      1,
+      1
+     ]
+    ]
+   }
+  ],
+  "unmatched": [
+   "You can apply +(10—15) Maximum Impales on targets",
+   "Inactive Ammunition Skills Overload a bolt every second"
+  ]
+ },
+ {
   "name": "Pledge of Absolution",
   "name_es": "Promesa de absolución",
   "name_pt": "Promessa de Absolvição",
@@ -34399,6 +34865,89 @@
   "unmatched": []
  },
  {
+  "name": "Reins of the Lord",
+  "name_es": "Riendas del Señor",
+  "name_pt": "Rédeas do Lorde",
+  "name_fr": "Rênes du Seigneur",
+  "name_de": "Zügel des Fürsten",
+  "name_ru": "Бразды правителя",
+  "name_ja": "君主の手綱",
+  "name_ko": "군주의 고삐",
+  "name_th": "Reins of the Lord",
+  "name_zh": "君主之韁",
+  "name_tr": "Reins of the Lord",
+  "base": "Scarlet Pendant",
+  "mods": [
+   {
+    "id": "UniqueIncreasedPhysicalDamageReductionRatingPercent1",
+    "text": "(25—50)% increased Armour",
+    "stats": [
+     [
+      "physical_damage_reduction_rating_+%",
+      25,
+      50
+     ]
+    ]
+   },
+   {
+    "id": "UniqueIncreasedLife68",
+    "text": "+(175—225) to maximum Life",
+    "stats": [
+     [
+      "base_maximum_life",
+      175,
+      225
+     ]
+    ]
+   },
+   {
+    "id": "UniqueBleedEffect2",
+    "text": "(20—30)% increased Magnitude of Bleeding you inflict",
+    "stats": [
+     [
+      "base_bleeding_effect_+%",
+      20,
+      30
+     ]
+    ]
+   },
+   {
+    "id": "UniqueGainCorruptedBloodEqualToLifeLost1",
+    "text": "Losing Life causes you to gain that much Corrupted Blood",
+    "stats": [
+     [
+      "gain_corrupted_blood_equal_to_life_you_lose",
+      1,
+      1
+     ]
+    ]
+   },
+   {
+    "id": "UniquePreventPercentAdditionalLifeLostFromCorruptedBlood1",
+    "text": "(25—100)% reduced additional Life Loss from Corrupted Blood",
+    "stats": [
+     [
+      "extra_life_loss_+%_from_corrupted_blood",
+      -100,
+      -25
+     ]
+    ]
+   },
+   {
+    "id": "UniqueGainPetrifiedBloodOnMaxCorruptedBlood1",
+    "text": "When Corrupted Blood reaches half your maximum Life, remove it to gain Petrified Blood",
+    "stats": [
+     [
+      "remove_corrupted_blood_when_corrupted_blood_reaches_maximum_to_gain_petrified_blood",
+      1,
+      1
+     ]
+    ]
+   }
+  ],
+  "unmatched": []
+ },
+ {
   "name": "Riptide",
   "name_es": "Corriente traicionera",
   "name_pt": "Maré Violenta",
@@ -34484,6 +35033,22 @@
     ]
    }
   ],
+  "unmatched": []
+ },
+ {
+  "name": "Sable Edge",
+  "name_es": "Hoja de sable",
+  "name_pt": "Gume de Zibelina",
+  "name_fr": "Lame de sable",
+  "name_de": "Schwarzkante",
+  "name_ru": "Чёрная грань",
+  "name_ja": "漆黒の刃",
+  "name_ko": "흑담비 칼날",
+  "name_th": "Sable Edge",
+  "name_zh": "漆黑之刃",
+  "name_tr": "Sable Edge",
+  "base": "Covetous Blade",
+  "mods": [],
   "unmatched": []
  },
  {

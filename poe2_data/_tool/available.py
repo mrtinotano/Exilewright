@@ -1388,6 +1388,9 @@ for m in mods:
             assert e.setdefault('radius', m[f'Stat{j}Value'][0]) == m[f'Stat{j}Value'][0], ('a patch of ground whose radius changes with the tier', m['Id'])
 with open(os.path.join(OUT, 'monsters.json'), 'w', encoding='utf8') as f:
     json.dump({
+        # a monster merged into one of the same numbers: its id -> that one's, for a build that saved it before (a patch that
+        # filled in a translation merged 17 that only a missing French name kept apart)
+        'alias': alias,
         # index = monster level - 1
         'tables': {k: [round(r[c], 2) for r in dms] for k, c in (('life', 'MonsterLife'), ('damage', 'Damage'), ('armour', 'Armour'), ('evasion', 'Evasion'), ('accuracy', 'Accuracy'), ('ally_damage', 'MinionDamage'),
             # % more elemental / chaos damage of a monster at the level (stats non_player_minion_{elemental,chaos}_damage_+%_final_from_monster_level)

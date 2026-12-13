@@ -1449,6 +1449,33 @@
  },
  {
   "stats": [
+   "vicious_hex_explosion_delay_ms_maximum"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1000"
+    ],
+    "t": "멸망 폭발이 최대 1초 지연 후 발동",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "멸망 폭발이 최대 {0}초 지연 후 발동",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   }
+  ]
+ },
+ {
+  "stats": [
    "cast_on_damage_taken_%",
    "virtual_cast_when_damage_taken_threshold",
    "cast_on_damage_taken_threshold"
@@ -2076,6 +2103,50 @@
  },
  {
   "stats": [
+   "spells_consume_x_endurance_charges_to_become_ancestrally_boosted"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#|1"
+    ],
+    "t": "보조 대상 [Fire|화염] [Spell|주문]이 [Charges|인내 충전]을 1 소모하여 [AncestralBoost|선대의 힘으로 증폭]",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "보조 대상 [Fire|화염] [Spell|주문]이 [Charges|인내 충전]을 {0} 소모하여 [AncestralBoost|선대의 힘으로 증폭]",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   }
+  ]
+ },
+ {
+  "stats": [
+   "support_infernal_ancestors_spells_have_ancestral_boost_when_cast_interval_ms"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "보조 대상 [Fire|화염] [Spell|주문]이 [AncestralBoost|선대의 힘으로 증폭], {0}초마다 최대 1번 적용",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   }
+  ]
+ },
+ {
+  "stats": [
    "support_vampiric_strikes_empower_after_x_ms"
   ],
   "rows": [
@@ -2604,6 +2675,30 @@
     ],
     "t": "[Physical|물리] 피해의 {0}%를 [Fire|화염] 피해로 [Gain|획득]",
     "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
+   "active_skill_electrocute_duration_+%_final"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "보조 대상 스킬의 [Electrocute|전기 처형] 지속시간 {0}% 증폭",
+    "h": []
+   },
+   {
+    "c": [
+     "#|-1"
+    ],
+    "t": "보조 대상 스킬의 [Electrocute|전기 처형] 지속시간 {0}% 감폭",
+    "h": [
+     "negate",
+     "1"
+    ]
    }
   ]
  },
@@ -7879,6 +7974,60 @@
  },
  {
   "stats": [
+   "minion_critical_strike_chance_+%_per_recent_attack_crit_up_to_cap",
+   "minion_critical_strike_chance_+%_per_recent_attack_crit_cap"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#",
+     "1|#"
+    ],
+    "t": "[Recently|최근 4초 이내] 플레이어가 공격에 치명타로 명중당한 횟수 1회당\\n보조 대상 스킬로 소환된 반려수의 [Critical|치명타 명중] 확률 {0}%씩, 최대 {1}% 증가",
+    "h": []
+   },
+   {
+    "c": [
+     "#|-1",
+     "#|-1"
+    ],
+    "t": "[Recently|최근 4초 이내] 플레이어가 공격에 치명타로 명중당한 횟수 1회당\\n보조 대상 스킬로 소환된 반려수의 [Critical|치명타 명중] 확률 {0}%씩, \\n최대 {1}% 감소",
+    "h": [
+     "negate",
+     "1"
+    ]
+   }
+  ]
+ },
+ {
+  "stats": [
+   "minion_critical_strike_multiplier_+_per_recent_attack_crit_up_to_cap",
+   "minion_critical_strike_multiplier_+_per_recent_attack_crit_cap"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#",
+     "1|#"
+    ],
+    "t": "[Recently|최근 4초 이내] 플레이어가 공격에 치명타로 명중당한 횟수 1회당\\n보조 대상 스킬로 소환된 반려수의 [CriticalDamageBonus|치명타 피해 보너스]\\n{0}%씩, 최대 {1}% 증가",
+    "h": []
+   },
+   {
+    "c": [
+     "#|-1",
+     "#|-1"
+    ],
+    "t": "[Recently|최근 4초 이내] 플레이어가 공격에 치명타로 명중당한 횟수 1회당\\n보조 대상 스킬로 소환된 반려수의 [CriticalDamageBonus|치명타 피해 보너스]\\n{0}%씩, 최대 {1}% 감소",
+    "h": [
+     "negate",
+     "1"
+    ]
+   }
+  ]
+ },
+ {
+  "stats": [
    "minion_damage_+%"
   ],
   "rows": [
@@ -9347,6 +9496,22 @@
  },
  {
   "stats": [
+   "skill_area_of_effect_+%_per_second_of_storm_current_lifetime_up_to_cap",
+   "skill_area_of_effect_+%_from_storm_current_lifetime_cap"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#",
+     "#"
+    ],
+    "t": "보조 대상 [Storm|폭풍] 스킬의 효과 범위가 1초마다 {0}% 증폭, 최대 {1}% 증폭",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
    "skill_cannot_be_used_unless_stationary_for_X_ms"
   ],
   "rows": [
@@ -9443,6 +9608,33 @@
     ],
     "t": "[Charges|권능 충전] 소모 시 [Critical|치명타 명중] 확률 증폭@{0}%",
     "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
+   "skill_count_as_consuming_darkness_amount_+%_final"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#|1"
+    ],
+    "t": "보조 대상 스킬의 [Darkness|어둠] 효과 {0}% 감폭",
+    "h": [
+     "negate",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "보조 대상 스킬의 [Darkness|어둠] 효과 {0}% 증폭",
+    "h": [
+     "negate",
+     "1"
+    ]
    }
   ]
  },
@@ -9912,6 +10104,27 @@
  },
  {
   "stats": [
+   "support_%_chance_trigger_flesh_chunks_on_windblade_stack_hit"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|99"
+    ],
+    "t": "보조 대상 스킬로 생성된 [WindBlades|바람 칼날] 활성화 시\\n{0}% 확률로 살점 덩어리 [Trigger|발동]",
+    "h": []
+   },
+   {
+    "c": [
+     "100|#"
+    ],
+    "t": "보조 대상 스킬로 생성된 [WindBlades|바람 칼날] 활성화 시\\n살점 덩어리 [Trigger|발동]",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
    "support_ablation_offering_skill_damage_+%_final"
   ],
   "rows": [
@@ -10203,6 +10416,40 @@
     "t": "보조 대상 스킬의 [Knockback|밀어내기 거리] {0}% 감폭",
     "h": [
      "negate",
+     "1"
+    ]
+   }
+  ]
+ },
+ {
+  "stats": [
+   "support_atmospheric_mana_spells_usable_without_mana_cost_for_X_ms_on_reaching_low_mana"
+  ],
+  "rows": [
+   {
+    "c": [
+     "4000"
+    ],
+    "t": "보조 대상 스킬이 활성화된 동안 [Recently|최근 4초 이내]에 [LowMana|낮은 마나] 상태가 된 경우 마나가 부족해도 [Spell|주문] 시전 또는 [Trigger|발동] 가능",
+    "h": []
+   },
+   {
+    "c": [
+     "1000"
+    ],
+    "t": "보조 대상 스킬이 활성화된 동안 최근 {0}초 이내에 [LowMana|낮은 마나] 상태가 된 경우 마나가 부족해도 [Spell|주문] 시전 또는 [Trigger|발동] 가능",
+    "h": [
+     "milliseconds_to_seconds",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "보조 대상 스킬이 활성화된 동안 최근 {0}초 이내에 [LowMana|낮은 마나] 상태가 된 경우 마나가 부족해도 [Spell|주문] 시전 또는 [Trigger|발동] 가능",
+    "h": [
+     "milliseconds_to_seconds",
      "1"
     ]
    }
@@ -10956,6 +11203,30 @@
  },
  {
   "stats": [
+   "support_cold_inhibitor_fire_and_lightning_damage_+%_final_if_you_have_a_cold_infusion"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "[ElementalInfusion|냉기 주입] 보유 시 보조 대상 스킬로 주는 [Fire|화염] 및 [Lightning|번개] 피해 {0}% 증폭",
+    "h": []
+   },
+   {
+    "c": [
+     "#|-1"
+    ],
+    "t": "[ElementalInfusion|냉기 주입] 보유 시 보조 대상 스킬로 주는 [Fire|화염] 및 [Lightning|번개] 피해 {0}% 감폭",
+    "h": [
+     "negate",
+     "1"
+    ]
+   }
+  ]
+ },
+ {
+  "stats": [
    "support_combo_finisher_damage_+%_final"
   ],
   "rows": [
@@ -11202,6 +11473,48 @@
  },
  {
   "stats": [
+   "support_crazed_minions_minion_hit_damage_freeze_multiplier_+%_final_if_revived_recently"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "보조 대상 [Minion|소환수]가 [Recently|최근 4초 이내] [Reviving|부활]한 경우 유발하는 [Freeze|동결] 축적 {0}% 증폭",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
+   "support_crazed_minions_minion_non_skill_base_physical_damage_%_to_convert_to_cold_if_revived_recently"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "보조 대상 [Minion|소환수]가 [Recently|최근 4초 이내] [Reviving|부활]한 경우 [Physical|물리] 피해의 {0}%를 [Cold|냉기] 피해로 [Conversion|전환]",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
+   "support_crazed_minions_non_skill_base_all_damage_%_to_gain_as_cold_if_revived_recently"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "보조 대상 [Minion|소환수]가 [Recently|최근 4초 이내] [Reviving|부활]한 경우 피해의 {0}%를 추가 [Cold|냉기] 피해로 획득",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
    "support_create_jagged_ground_if_consumed_endurance_charge",
    "support_jagged_ground_base_duration_ms"
   ],
@@ -11437,6 +11750,20 @@
  },
  {
   "stats": [
+   "support_dark_torture_darkness_cost"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "보조 대상 스킬이 가능하면 [Darkness|어둠]을 {0} 소모하여\\n[Stealth|은신] 상태에서 [Attack|공격]하는 것으로 간주됨",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
    "support_daze_break_duration_ms"
   ],
   "rows": [
@@ -11516,6 +11843,41 @@
      "negate",
      "1"
     ]
+   }
+  ]
+ },
+ {
+  "stats": [
+   "support_deatheater_consume_up_to_X_corpses_on_entering_stealth",
+   "support_deatheater_corpse_search_radius"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#",
+     "#"
+    ],
+    "t": "[Stealth|은신] 상태에 진입할 때 보조 대상 스킬이 {1}미터 내의 [Corpse|시신] {0}구 소모",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "2"
+    ]
+   }
+  ]
+ },
+ {
+  "stats": [
+   "support_deatheater_recover_%_maximum_life_per_corpse",
+   "support_deatheater_recover_%_maximum_mana_per_corpse"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#",
+     "1|#"
+    ],
+    "t": "보조 대상 스킬이 소모한 [Corpse|시신] 하나당 생명력 최대치의 {0}% 회복\\n보조 대상 스킬이 소모한 [Corpse|시신] 하나당 마나 최대치의 {1}% 회복",
+    "h": []
    }
   ]
  },
@@ -12905,6 +13267,30 @@
     "t": "보조 대상 스킬이 적을 [HeavyStun|강력 기절]시킬 때 [Aftershock|여진]이 발생하여 {0}미터 내의 다른 적들에게 피해를 줌\\n이 방식으로 발생한 [Aftershock|여진]이 적을 [Stun|기절]시킬 수 없음",
     "h": [
      "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ]
+ },
+ {
+  "stats": [
+   "support_impending_doom_curse_duration_+%_final"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "보조 대상 스킬의 [Curse|저주] 지속시간 {0}% 증폭",
+    "h": []
+   },
+   {
+    "c": [
+     "#|-1"
+    ],
+    "t": "보조 대상 스킬의 [Curse|저주] 지속시간 {0}% 감폭",
+    "h": [
+     "negate",
      "1"
     ]
    }
@@ -14627,6 +15013,27 @@
  },
  {
   "stats": [
+   "support_shade_all_elemental_resistance_%"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "보조 대상 스킬로 소환된 [Shade|음영]의 모든 원소 [Resistances|저항] +{0}%",
+    "h": []
+   },
+   {
+    "c": [
+     "#|-1"
+    ],
+    "t": "보조 대상 스킬로 소환된 [Shade|음영]의 모든 원소 [Resistances|저항] -{0}%",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
    "support_shock_protection_spirit_cost_shock_duration_on_self_+%_final"
   ],
   "rows": [
@@ -16001,6 +16408,22 @@
  },
  {
   "stats": [
+   "targets_electrocuted_by_you_gain_1_jolt_per_second",
+   "jolt_lightning_damage_taken_+%_per_stack"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1",
+     "1|#"
+    ],
+    "t": "보조 대상 스킬로 [Electrocute|전기 처형]당한 대상이 1초마다 [Jolt|전격]을 1개씩, 최대 6개까지 획득\\n대상에게 걸린 [Electrocute|전기 처형]이 끝난 후, [Jolt|전격]이 [Electrocute|전기 처형]의 지속시간과 동일한 지속시간 동안 유지",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
    "totem_elemental_resistance_%"
   ],
   "rows": [
@@ -16010,6 +16433,33 @@
     ],
     "t": "[Totem|토템]의 모든 원소 [Resistances|저항] {0:+d}%",
     "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
+   "totem_skill_skill_speed_+%_per_second_of_totem_current_lifetime_up_to_cap",
+   "totem_skill_skill_speed_+%_from_totem_current_lifetime_cap"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#",
+     "#"
+    ],
+    "t": "보조 대상 스킬로 생성된 [Totem|토템]이 존재한 시간 1초당 해당 토템의 [SkillSpeed|스킬 속도] {0}% 증가, 최대 {1}% 증가",
+    "h": []
+   },
+   {
+    "c": [
+     "#|-1",
+     "#"
+    ],
+    "t": "보조 대상 스킬로 생성된 [Totem|토템]이 존재한 시간 1초당 해당 토템의 [SkillSpeed|스킬 속도] {0}% 감소, 최대 {1}% 감소",
+    "h": [
+     "negate",
+     "1"
+    ]
    }
   ]
  },
@@ -124550,6 +125000,193 @@
  },
  {
   "stats": [
+   "batwing_brume_batstorm_hit_interval_ms"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#",
+     "table_only"
+    ],
+    "t": "[Storm|폭풍] [Hit|명중] 간격@{0}초",
+    "h": [
+     "milliseconds_to_seconds_2dp",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "1000"
+    ],
+    "t": "[Storm|폭풍]이 {0}초마다 적 [Hit|명중]",
+    "h": [
+     "milliseconds_to_seconds_2dp",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "[Storm|폭풍]이 {0}초마다 적 [Hit|명중]",
+    "h": [
+     "milliseconds_to_seconds_2dp",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Batwing Brume"
+  ]
+ },
+ {
+  "stats": [
+   "evasion_+%_final_granted_while_within_batwing_brume_bat_swarm"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "[Storm|폭풍] 안에 있는 플레이어와 동료의 [Evasion|회피] {0}% 증폭",
+    "h": []
+   },
+   {
+    "c": [
+     "#|-1"
+    ],
+    "t": "[Storm|폭풍] 안에 있는 플레이어와 동료의 [Evasion|회피] {0}% 감폭",
+    "h": [
+     "negate",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Batwing Brume"
+  ]
+ },
+ {
+  "stats": [
+   "active_skill_base_area_of_effect_radius"
+  ],
+  "rows": [
+   {
+    "c": [
+     "10"
+    ],
+    "t": "폭풍 반경 {0}미터",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "폭풍 반경 {0}미터",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Batwing Brume"
+  ]
+ },
+ {
+  "stats": [
+   "base_skill_effect_duration"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1000"
+    ],
+    "t": "폭풍 지속시간 {0}초",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "폭풍 지속시간 {0}초",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Batwing Brume"
+  ]
+ },
+ {
+  "stats": [
+   "from_stealth_batswarm_duration_+%_final"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "[Stealth|은신] 상태에서 사용 시 지속시간 {0}% 증폭",
+    "h": []
+   },
+   {
+    "c": [
+     "#|-1"
+    ],
+    "t": "[Stealth|은신] 상태에서 사용 시 지속시간 {0}% 감폭",
+    "h": [
+     "negate",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Batwing Brume"
+  ]
+ },
+ {
+  "stats": [
+   "batstorm_maximum_number_of_storms_allowed"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#",
+     "table_only"
+    ],
+    "t": "[Storm|폭풍] 제한@{0}",
+    "h": []
+   },
+   {
+    "c": [
+     "1"
+    ],
+    "t": "[Storm|폭풍] {0}개로 [Limit|제한]",
+    "h": []
+   },
+   {
+    "c": [
+     "2|#"
+    ],
+    "t": "[Storm|폭풍] {0}개로 [Limit|제한]",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Batwing Brume"
+  ]
+ },
+ {
+  "stats": [
    "base_skill_effect_duration"
   ],
   "rows": [
@@ -128922,6 +129559,53 @@
  },
  {
   "stats": [
+   "skill_buff_grants_gain_X_guard_per_darkness_consumed"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "소모한 [Darkness|어둠] 하나당 [Guard|가호] {0} 획득",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Cloak of Darkness"
+  ]
+ },
+ {
+  "stats": [
+   "skill_buff_grants_guard_on_darkness_consumed_duration_ms"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1000"
+    ],
+    "t": "[Guard|가호] 지속시간 {0}초",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "[Guard|가호] 지속시간 {0}초",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Cloak of Darkness"
+  ]
+ },
+ {
+  "stats": [
    "active_skill_base_area_of_effect_radius"
   ],
   "rows": [
@@ -133020,6 +133704,7 @@
    }
   ],
   "skill": [
+   "Imminent Doom",
    "Impending Doom"
   ]
  },
@@ -140883,6 +141568,95 @@
  },
  {
   "stats": [
+   "base_skill_detonation_time"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1000"
+    ],
+    "t": "말뚝이 {0}초 후 [DetonationTime|기폭]",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "말뚝이 {0}초 후 [DetonationTime|기폭]",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Graven Stakes"
+  ]
+ },
+ {
+  "stats": [
+   "graven_stakes_explosion_hit_damage_+%_final_per_impale_on_attached_target"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#",
+     "table_only"
+    ],
+    "t": "[Impale|꿰뚫기] 하나당 [DetonationTime|기폭]으로 주는 피해 증폭@{0:d}%",
+    "h": []
+   },
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "말뚝이 박힌 대상에게 걸린 [Impale|꿰뚫기] 하나당 폭발이 주는 피해 {0}% 증폭",
+    "h": []
+   },
+   {
+    "c": [
+     "#|-1"
+    ],
+    "t": "말뚝이 박힌 대상에게 걸린 [Impale|꿰뚫기] 하나당 폭발이 주는 피해 {0}% 감폭",
+    "h": [
+     "negate",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Graven Stakes"
+  ]
+ },
+ {
+  "stats": [
+   "inflict_X_impales_on_hit_per_monster_power"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1"
+    ],
+    "t": "대상의 위세 하나당 [Hit|명중] 시 [Impale|꿰뚫기] 1 유발",
+    "h": []
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "대상의 위세 하나당 [Hit|명중] 시 [Impale|꿰뚫기] {0} 유발",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Graven Stakes"
+  ]
+ },
+ {
+  "stats": [
    "skill_buff_grants_base_darkness_regeneration_per_minute_if_have_crit_recently"
   ],
   "rows": [
@@ -148223,6 +148997,110 @@
   ],
   "skill": [
    "Scrap Collector"
+  ]
+ },
+ {
+  "stats": [
+   "active_skill_base_area_of_effect_radius"
+  ],
+  "rows": [
+   {
+    "c": [
+     "10",
+     "gem_quality"
+    ],
+    "t": "질주 폭 {0:+d}미터",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#",
+     "gem_quality"
+    ],
+    "t": "질주 폭 {0:+d}미터",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "10"
+    ],
+    "t": "질주 폭 {0}미터",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "질주 폭 {0}미터",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Perfect Draw"
+  ]
+ },
+ {
+  "stats": [
+   "active_skill_base_area_of_effect_radius"
+  ],
+  "rows": [
+   {
+    "c": [
+     "10",
+     "gem_quality"
+    ],
+    "t": "질주 폭 {0:+d}미터",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#",
+     "gem_quality"
+    ],
+    "t": "질주 폭 {0:+d}미터",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "10"
+    ],
+    "t": "질주 폭 {0}미터",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "질주 폭 {0}미터",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Perfect Draw"
   ]
  },
  {

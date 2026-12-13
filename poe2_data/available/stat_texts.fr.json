@@ -1449,6 +1449,33 @@
  },
  {
   "stats": [
+   "vicious_hex_explosion_delay_ms_maximum"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1000"
+    ],
+    "t": "Le Déclenchement d'Explosion de fatalité a jusqu'à 1 seconde de délai",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Le Déclenchement d'Explosion de fatalité a jusqu'à {0} secondes de délai",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   }
+  ]
+ },
+ {
+  "stats": [
    "cast_on_damage_taken_%",
    "virtual_cast_when_damage_taken_threshold",
    "cast_on_damage_taken_threshold"
@@ -2076,6 +2103,50 @@
  },
  {
   "stats": [
+   "spells_consume_x_endurance_charges_to_become_ancestrally_boosted"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#|1"
+    ],
+    "t": "Les [Spell|Sorts] de [Fire|Feu] modifiés consomment une [Charges|Charge d'endurance] pour devenir [AncestralBoost|Renforcés par les ancêtres]",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "Les [Spell|Sorts] de [Fire|Feu] modifiés consomment {0} [Charges|Charges d'endurance] pour devenir [AncestralBoost|Renforcés par les ancêtres]",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   }
+  ]
+ },
+ {
+  "stats": [
+   "support_infernal_ancestors_spells_have_ancestral_boost_when_cast_interval_ms"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Les [Spell|Sorts] de [Fire|Feu] sont [AncestralBoost|Renforcés par les ancêtres], pas plus d'une fois toutes les {0} secondes",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   }
+  ]
+ },
+ {
+  "stats": [
    "support_vampiric_strikes_empower_after_x_ms"
   ],
   "rows": [
@@ -2604,6 +2675,30 @@
     ],
     "t": "[Gain|Rajoute] {0}% des Dégâts [Physical|Physiques] sous forme de Dégâts de [Fire|Feu]",
     "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
+   "active_skill_electrocute_duration_+%_final"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "Le [Electrocute|Foudroiement] infligé par les Aptitudes modifiées a {0}% Davantage de Durée",
+    "h": []
+   },
+   {
+    "c": [
+     "#|-1"
+    ],
+    "t": "Le [Electrocute|Foudroiement] infligé par les Aptitudes modifiées a {0}% de Perte de Durée",
+    "h": [
+     "negate",
+     "1"
+    ]
    }
   ]
  },
@@ -7876,6 +7971,60 @@
  },
  {
   "stats": [
+   "minion_critical_strike_chance_+%_per_recent_attack_crit_up_to_cap",
+   "minion_critical_strike_chance_+%_per_recent_attack_crit_cap"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#",
+     "1|#"
+    ],
+    "t": "Companions from Supported Skills have {0}% increased \\n[Critical|Critical Hit] Chance for each time you've Critically Struck [Recently] with an Attack, up to {1}%",
+    "h": []
+   },
+   {
+    "c": [
+     "#|-1",
+     "#|-1"
+    ],
+    "t": "Companions from Supported Skills have {0}% reduced \\n[Critical|Critical Hit] Chance for each time you've Critically Struck \\n[Recently] with an Attack, up to {1}%",
+    "h": [
+     "negate",
+     "1"
+    ]
+   }
+  ]
+ },
+ {
+  "stats": [
+   "minion_critical_strike_multiplier_+_per_recent_attack_crit_up_to_cap",
+   "minion_critical_strike_multiplier_+_per_recent_attack_crit_cap"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#",
+     "1|#"
+    ],
+    "t": "Companions from Supported Skills have {0}% increased \\n[CriticalDamageBonus|Critical Bonus] for each time you've Critically Struck \\n[Recently] with an Attack, up to {1}%",
+    "h": []
+   },
+   {
+    "c": [
+     "#|-1",
+     "#|-1"
+    ],
+    "t": "Companions from Supported Skills have {0}% reduced \\n[CriticalDamageBonus|Critical Bonus] for each time you've Critically Struck \\n[Recently] with an Attack, up to {1}%",
+    "h": [
+     "negate",
+     "1"
+    ]
+   }
+  ]
+ },
+ {
+  "stats": [
    "minion_damage_+%"
   ],
   "rows": [
@@ -9346,6 +9495,22 @@
  },
  {
   "stats": [
+   "skill_area_of_effect_+%_per_second_of_storm_current_lifetime_up_to_cap",
+   "skill_area_of_effect_+%_from_storm_current_lifetime_cap"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#",
+     "#"
+    ],
+    "t": "Les Aptitudes de [Storm|Tempête] gagnent {0}% d'Augmentation de Zone d'effet par seconde, jusqu'à un maximum de {1}%",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
    "skill_cannot_be_used_unless_stationary_for_X_ms"
   ],
   "rows": [
@@ -9442,6 +9607,33 @@
     ],
     "t": "Davantage de chances de [Critical|Touche critique] en consommant des [Charges|Charges de pouvoir]@{0}%",
     "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
+   "skill_count_as_consuming_darkness_amount_+%_final"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#|1"
+    ],
+    "t": "Supported Skills have {0}% less effect of [Darkness]",
+    "h": [
+     "negate",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "Supported Skills have {0}% more effect of [Darkness]",
+    "h": [
+     "negate",
+     "1"
+    ]
    }
   ]
  },
@@ -9911,6 +10103,27 @@
  },
  {
   "stats": [
+   "support_%_chance_trigger_flesh_chunks_on_windblade_stack_hit"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|99"
+    ],
+    "t": "Les Aptitudes modifiées ont {0}% de chances de [Trigger|Déclencher]\\nl'Aptitude Morceaux de chair lorsqu'une [WindBlades|Lame de vent] qu'elles créent est activée",
+    "h": []
+   },
+   {
+    "c": [
+     "100|#"
+    ],
+    "t": "Les Aptitudes modifiées [Trigger|Déclenchent] l'Aptitude Morceaux de chair\\nlorsqu'une [WindBlades|Lame de vent] qu'elles créent est activée",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
    "support_ablation_offering_skill_damage_+%_final"
   ],
   "rows": [
@@ -10202,6 +10415,40 @@
     "t": "Les Aptitudes modifiées ont {0}% de Perte de Distance de [Knockback|Repoussement]",
     "h": [
      "negate",
+     "1"
+    ]
+   }
+  ]
+ },
+ {
+  "stats": [
+   "support_atmospheric_mana_spells_usable_without_mana_cost_for_X_ms_on_reaching_low_mana"
+  ],
+  "rows": [
+   {
+    "c": [
+     "4000"
+    ],
+    "t": "L'insuffisance de Mana n'empêche pas de lancer ou de [Trigger|Déclencher] des [Spell|Sorts] si vous avez atteint le seuil de [LowMana|Mana Bas] [Recently|Récemment] alors qu'une Aptitude modifiée est active",
+    "h": []
+   },
+   {
+    "c": [
+     "1000"
+    ],
+    "t": "L'insuffisance de Mana n'empêche pas de lancer ou de [Trigger|Déclencher] des [Spell|Sorts] si vous avez atteint le seuil de [LowMana|Mana Bas] au cours des {0} dernières secondes alors qu'une Aptitude modifiée est active",
+    "h": [
+     "milliseconds_to_seconds",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "L'insuffisance de Mana n'empêche pas de lancer ou de [Trigger|Déclencher] des [Spell|Sorts] si vous avez atteint le seuil de [LowMana|Mana Bas] au cours des {0} dernières secondes alors qu'une Aptitude modifiée est active",
+    "h": [
+     "milliseconds_to_seconds",
      "1"
     ]
    }
@@ -10955,6 +11202,30 @@
  },
  {
   "stats": [
+   "support_cold_inhibitor_fire_and_lightning_damage_+%_final_if_you_have_a_cold_infusion"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "Les Aptitudes modifiées infligent {0}% Davantage de Dégâts de [Fire|Feu] et de [Lightning|Foudre] si vous avez une [ElementalInfusion|Infusion de Froid]",
+    "h": []
+   },
+   {
+    "c": [
+     "#|-1"
+    ],
+    "t": "Les Aptitudes modifiées ont {0}% de Perte de Dégâts de [Fire|Feu] et de [Lightning|Foudre] si vous avez une [ElementalInfusion|Infusion de Froid]",
+    "h": [
+     "negate",
+     "1"
+    ]
+   }
+  ]
+ },
+ {
+  "stats": [
    "support_combo_finisher_damage_+%_final"
   ],
   "rows": [
@@ -11201,6 +11472,48 @@
  },
  {
   "stats": [
+   "support_crazed_minions_minion_hit_damage_freeze_multiplier_+%_final_if_revived_recently"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Les [Minion|Créatures] modifiées entraînent {0}% Davantage d'Accumulation de [Freeze|Gel] si elles sont [Reviving|Revenues à la vie] [Recently|Récemment]",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
+   "support_crazed_minions_minion_non_skill_base_physical_damage_%_to_convert_to_cold_if_revived_recently"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Les [Minion|Créatures] modifiées [Conversion|Convertissent] {0}% de leurs Dégâts [Physical|Physiques] en Dégâts de [Cold|Froid] si elles sont [Reviving|Revenues à la vie] [Recently|Récemment]",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
+   "support_crazed_minions_non_skill_base_all_damage_%_to_gain_as_cold_if_revived_recently"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Les [Minion|Créatures] modifiées [Gain|Rajoutent] {0}% de leurs Dégâts sous forme de Dégâts de [Cold|Froid] si elles sont [Reviving|Revenues à la vie] [Recently|Récemment]",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
    "support_create_jagged_ground_if_consumed_endurance_charge",
    "support_jagged_ground_base_duration_ms"
   ],
@@ -11436,6 +11749,20 @@
  },
  {
   "stats": [
+   "support_dark_torture_darkness_cost"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Supported Skills spend {0} [Darkness] if possible to\\n count as [Attack|Attacking] from [Stealth]",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
    "support_daze_break_duration_ms"
   ],
   "rows": [
@@ -11515,6 +11842,41 @@
      "negate",
      "1"
     ]
+   }
+  ]
+ },
+ {
+  "stats": [
+   "support_deatheater_consume_up_to_X_corpses_on_entering_stealth",
+   "support_deatheater_corpse_search_radius"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#",
+     "#"
+    ],
+    "t": "Supported Skills consume {0} [Corpse|Corpses] within {1} metres when entering [Stealth]",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "2"
+    ]
+   }
+  ]
+ },
+ {
+  "stats": [
+   "support_deatheater_recover_%_maximum_life_per_corpse",
+   "support_deatheater_recover_%_maximum_mana_per_corpse"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#",
+     "1|#"
+    ],
+    "t": "Supported Skills recover {0}% of maximum Life per [Corpse] consumed\\nSupported Skills recover {1}% of maximum Mana per [Corpse] consumed",
+    "h": []
    }
   ]
  },
@@ -12904,6 +13266,30 @@
     "t": "Les Aptitudes modifiées provoquent une [Aftershock|Réplique] lorsqu'elles infligent un [HeavyStun|Étourdissement massif] à un ennemi, infligeant des Dégâts aux autres ennemis dans un rayon de {0} mètres\\nLes [Aftershock|Répliques] ainsi provoquées ne peuvent pas [Stun|Étourdir]",
     "h": [
      "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ]
+ },
+ {
+  "stats": [
+   "support_impending_doom_curse_duration_+%_final"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "Les Aptitudes modifiées ont {0}% Davantage de Durée des [Curse|Malédictions]",
+    "h": []
+   },
+   {
+    "c": [
+     "#|-1"
+    ],
+    "t": "Les Aptitudes modifiées ont {0}% de Perte de Durée des [Curse|Malédictions]",
+    "h": [
+     "negate",
      "1"
     ]
    }
@@ -14623,6 +15009,27 @@
  },
  {
   "stats": [
+   "support_shade_all_elemental_resistance_%"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "Les [Shade|Ombres] créées par les Aptitudes modifiées ont +{0}% à toutes les [Resistances|Résistances] Élémentaires",
+    "h": []
+   },
+   {
+    "c": [
+     "#|-1"
+    ],
+    "t": "Les [Shade|Ombres] créées par les Aptitudes modifiées ont -{0}% à toutes les [Resistances|Résistances] Élémentaires",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
    "support_shock_protection_spirit_cost_shock_duration_on_self_+%_final"
   ],
   "rows": [
@@ -15539,46 +15946,18 @@
    {
     "c": [
      "1|99",
-     "1000"
-    ],
-    "t": "Supported Skills have {0}% chance to [Trigger] Buried Blade on [Hit], no more than once every second",
-    "h": [
-     "milliseconds_to_seconds_2dp_if_required",
-     "2"
-    ]
-   },
-   {
-    "c": [
-     "1|99",
      "#"
     ],
-    "t": "Supported Skills have {0}% chance to [Trigger] Buried Blade on [Hit], no more than once every {1} seconds",
-    "h": [
-     "milliseconds_to_seconds_2dp_if_required",
-     "2"
-    ]
-   },
-   {
-    "c": [
-     "100|#",
-     "1000"
-    ],
-    "t": "Supported Skills [Trigger] Buried Blade on [Hit], no more than once every second",
-    "h": [
-     "milliseconds_to_seconds_2dp_if_required",
-     "2"
-    ]
+    "t": "Les Aptitudes modifiées ont {0}% de chances de [Trigger|Déclencher] Lame enfouie au [Hit|Toucher]",
+    "h": []
    },
    {
     "c": [
      "100|#",
      "#"
     ],
-    "t": "Supported Skills [Trigger] Buried Blade on [Hit], no more than once every {1} seconds",
-    "h": [
-     "milliseconds_to_seconds_2dp_if_required",
-     "2"
-    ]
+    "t": "Les Aptitudes modifiées [Trigger|Déclenchent] Lame enfouie au [Hit|Toucher]",
+    "h": []
    }
   ]
  },
@@ -15997,6 +16376,22 @@
  },
  {
   "stats": [
+   "targets_electrocuted_by_you_gain_1_jolt_per_second",
+   "jolt_lightning_damage_taken_+%_per_stack"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1",
+     "1|#"
+    ],
+    "t": "Les cibles [Electrocute|Foudroyées] par les Aptitudes modifiées gagnent 1 cumul d'[Jolt|Électrochoc] chaque seconde, jusqu'à un maximum de 6\\nUne fois que le [Electrocute|Foudroiement] prend fin sur la cible, les cumuls d'[Jolt|Électrochoc] persistent pendant une durée égale à celle du [Electrocute|Foudroiement]",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
    "totem_elemental_resistance_%"
   ],
   "rows": [
@@ -16006,6 +16401,33 @@
     ],
     "t": "Les [Totem|Totems] gagnent {0:+d}% à toutes les [Resistances|Résistances] élémentaires",
     "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
+   "totem_skill_skill_speed_+%_per_second_of_totem_current_lifetime_up_to_cap",
+   "totem_skill_skill_speed_+%_from_totem_current_lifetime_cap"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#",
+     "#"
+    ],
+    "t": "Les [Totem|Totems] créés par les Aptitudes modifiées ont {0}% d'Augmentation de [SkillSpeed|Vitesse des Aptitudes] par seconde d'existence, jusqu'à un maximum de {1}%",
+    "h": []
+   },
+   {
+    "c": [
+     "#|-1",
+     "#"
+    ],
+    "t": "Les [Totem|Totems] créés par les Aptitudes modifiées ont {0}% de Réduction de [SkillSpeed|Vitesse des Aptitudes] par seconde d'existence, jusqu'à un maximum de {1}%",
+    "h": [
+     "negate",
+     "1"
+    ]
    }
   ]
  },
@@ -124554,6 +124976,193 @@
  },
  {
   "stats": [
+   "batwing_brume_batstorm_hit_interval_ms"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#",
+     "table_only"
+    ],
+    "t": "Intervalle entre les [Hit|Touches] de la [Storm|Tempête]@{0}s",
+    "h": [
+     "milliseconds_to_seconds_2dp",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "1000"
+    ],
+    "t": "La [Storm|Tempête] [Hit|Touche] les ennemis toutes les {0} seconde",
+    "h": [
+     "milliseconds_to_seconds_2dp",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "La [Storm|Tempête] [Hit|Touche] les ennemis toutes les {0} secondes",
+    "h": [
+     "milliseconds_to_seconds_2dp",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Batwing Brume"
+  ]
+ },
+ {
+  "stats": [
+   "evasion_+%_final_granted_while_within_batwing_brume_bat_swarm"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "Vous et vos Alliés avez {0}% Davantage de [Evasion|Score d'Évasion] tant que vous êtes à l'intérieur de la [Storm|Tempête]",
+    "h": []
+   },
+   {
+    "c": [
+     "#|-1"
+    ],
+    "t": "Vous et vos Alliés avez {0}% de Perte de [Evasion|Score d'Évasion] tant que vous êtes à l'intérieur de la [Storm|Tempête]",
+    "h": [
+     "negate",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Batwing Brume"
+  ]
+ },
+ {
+  "stats": [
+   "active_skill_base_area_of_effect_radius"
+  ],
+  "rows": [
+   {
+    "c": [
+     "10"
+    ],
+    "t": "Rayon de la tempête : {0} mètre",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Rayon de la tempête : {0} mètres",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Batwing Brume"
+  ]
+ },
+ {
+  "stats": [
+   "base_skill_effect_duration"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1000"
+    ],
+    "t": "Durée de la tempête : {0} seconde",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Durée de la tempête : {0} secondes",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Batwing Brume"
+  ]
+ },
+ {
+  "stats": [
+   "from_stealth_batswarm_duration_+%_final"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "{0}% Davantage de Durée si utilisée depuis la [Stealth|Furtivité]",
+    "h": []
+   },
+   {
+    "c": [
+     "#|-1"
+    ],
+    "t": "{0}% de Perte de Durée si utilisée depuis la [Stealth|Furtivité]",
+    "h": [
+     "negate",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Batwing Brume"
+  ]
+ },
+ {
+  "stats": [
+   "batstorm_maximum_number_of_storms_allowed"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#",
+     "table_only"
+    ],
+    "t": "Limite de [Storm|Tempêtes]@{0}",
+    "h": []
+   },
+   {
+    "c": [
+     "1"
+    ],
+    "t": "[Limit|Limite] {0} [Storm|Tempête]",
+    "h": []
+   },
+   {
+    "c": [
+     "2|#"
+    ],
+    "t": "[Limit|Limite] {0} [Storm|Tempêtes]",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Batwing Brume"
+  ]
+ },
+ {
+  "stats": [
    "base_skill_effect_duration"
   ],
   "rows": [
@@ -128914,6 +129523,53 @@
  },
  {
   "stats": [
+   "skill_buff_grants_gain_X_guard_per_darkness_consumed"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Gain {0} [Guard] per [Darkness] consumed",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Cloak of Darkness"
+  ]
+ },
+ {
+  "stats": [
+   "skill_buff_grants_guard_on_darkness_consumed_duration_ms"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1000"
+    ],
+    "t": "La durée de la [Guard|Garde] est de {0} seconde",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "La durée de la [Guard|Garde] est de {0} secondes",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Cloak of Darkness"
+  ]
+ },
+ {
+  "stats": [
    "active_skill_base_area_of_effect_radius"
   ],
   "rows": [
@@ -133009,6 +133665,7 @@
    }
   ],
   "skill": [
+   "Imminent Doom",
    "Impending Doom"
   ]
  },
@@ -140885,6 +141542,95 @@
  },
  {
   "stats": [
+   "base_skill_detonation_time"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1000"
+    ],
+    "t": "Stake [DetonationTime|Detonates] after {0} second",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Stake [DetonationTime|Detonates] after {0} seconds",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Graven Stakes"
+  ]
+ },
+ {
+  "stats": [
+   "graven_stakes_explosion_hit_damage_+%_final_per_impale_on_attached_target"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#",
+     "table_only"
+    ],
+    "t": "More damage dealt by [DetonationTime|Detonation] per [Impale]@{0:d}%",
+    "h": []
+   },
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "Explosion deals {0}% more damage per [Impale] on the target the stake is embedded in",
+    "h": []
+   },
+   {
+    "c": [
+     "#|-1"
+    ],
+    "t": "Explosion deals {0}% less damage per [Impale] on the target the stake is embedded in",
+    "h": [
+     "negate",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Graven Stakes"
+  ]
+ },
+ {
+  "stats": [
+   "inflict_X_impales_on_hit_per_monster_power"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1"
+    ],
+    "t": "Inflicts 1 [Impale] on [Hit] per Power of target",
+    "h": []
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Inflicts {0} [Impale|Impales] on [Hit] per Power of target",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Graven Stakes"
+  ]
+ },
+ {
+  "stats": [
    "skill_buff_grants_base_darkness_regeneration_per_minute_if_have_crit_recently"
   ],
   "rows": [
@@ -148230,6 +148976,110 @@
   ],
   "skill": [
    "Scrap Collector"
+  ]
+ },
+ {
+  "stats": [
+   "active_skill_base_area_of_effect_radius"
+  ],
+  "rows": [
+   {
+    "c": [
+     "10",
+     "gem_quality"
+    ],
+    "t": "{0:+d} mètre à la largeur de la ruée",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#",
+     "gem_quality"
+    ],
+    "t": "{0:+d} mètres à la largeur de la ruée",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "10"
+    ],
+    "t": "La largeur de la ruée est de {0} mètre",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "La largeur de la ruée est de {0} mètres",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Perfect Draw"
+  ]
+ },
+ {
+  "stats": [
+   "active_skill_base_area_of_effect_radius"
+  ],
+  "rows": [
+   {
+    "c": [
+     "10",
+     "gem_quality"
+    ],
+    "t": "{0:+d} mètre à la largeur de la ruée",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#",
+     "gem_quality"
+    ],
+    "t": "{0:+d} mètres à la largeur de la ruée",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "10"
+    ],
+    "t": "La largeur de la ruée est de {0} mètre",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "La largeur de la ruée est de {0} mètres",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Perfect Draw"
   ]
  },
  {

@@ -31878,14 +31878,14 @@
  },
  {
   "name": "Elemental Confluence",
-  "name_es": "Confluencia elemental",
+  "name_es": "Confluencia elemental ",
   "name_pt": "Confluência Elemental",
-  "name_fr": "Confluence élémentaire",
+  "name_fr": "Confluence élémentaire ",
   "name_de": "Zusammenfluss der Elemente",
   "name_ru": "Слияние стихий",
-  "name_ja": "元素コンフラックス",
+  "name_ja": "元素コンフルエンス",
   "name_ko": "원소 융합",
-  "name_th": "Elemental Conflux",
+  "name_th": "Elemental Confluence",
   "name_zh": "元素匯流",
   "name_tr": "Elemental Kavuşum",
   "id": "Metadata/Items/Gems/SupportGemPrimalArmamentThree",
@@ -40041,6 +40041,61 @@
   "gems_only": false
  },
  {
+  "name": "From the Icy Brink",
+  "name_es": "Desde el umbral helado",
+  "name_pt": "Do Limiar Gélido",
+  "name_fr": "Depuis les confins glacés",
+  "name_de": "Vom eisigen Abgrund",
+  "name_ru": "Край вечного хлада",
+  "name_ja": "氷の淵より",
+  "name_ko": "얼음의 끝에서",
+  "name_th": "From the Icy Brink",
+  "name_zh": "死凍邊緣",
+  "name_tr": "Buzul Eşiğinden",
+  "id": "Metadata/Items/Gem/SupportGemCrazedMinionsTwo",
+  "kind": "support",
+  "tier": 4,
+  "source": "gem_cutting",
+  "tags": [
+   "minion",
+   "persistent",
+   "support"
+  ],
+  "attr": {
+   "str": 0,
+   "dex": 0,
+   "int": 100
+  },
+  "skill_gems_index": 858,
+  "socket_icon": "Art/2DItems/Gems/New/NewSupport/CrazedMinionsSupportGem.dds",
+  "description": "Supports [Minion] Skills which summon [Reviving] [Minion|Minions]. Supported [Minion|Minions] which have [Reviving|Revived] [Recently] are empowered by the icy cold of death.",
+  "description_es": "Asiste habilidades de [Minion|esbirros] que invocan [Minion|esbirros] que [Reviving|reviven]. Los [Minion|esbirros] asistidos que han [Reviving|revivido] [Recently|recientemente] están potenciados por el gélido frío de la muerte.",
+  "description_pt": "Reforça habilidades de [Minion|lacaios] que invocam [Minion|lacaios] [Reviving|reviventes]. Os [Minion|lacaios] reforçados que [Reviving|reviveram] [Recently|recentemente] são fortalecidos pelo frio glacial da morte.",
+  "description_fr": "Modifie les Aptitudes de [Minion|Créatures] qui invoquent des [Minion|Créatures] [Reviving|Récurrentes]. Les [Minion|Créatures] qui sont [Reviving|Revenues à la vie] [Recently|Récemment] sont améliorées par le froid glacial de la mort.",
+  "description_de": "Unterstützt [Minion|Kreaturen]fertigkeiten, die [Reviving|wiederbelebende] [Minion|Kreaturen] beschwören. Unterstützte [Minion|Kreaturen], die [Recently|kürzlich] [Reviving|wiederbelebt] wurden, werden durch die eisige Kälte des Todes verstärkt.",
+  "description_ru": "Усиливает умения [Minion|приспешников], призывающие [Reviving|возрождающихся] [Minion|приспешников]. [Recently|Недавно] [Reviving|возродившиеся] усиленные [Minion|приспешники] улучшаются ледяным холодом смерти.",
+  "description_ja": "[Reviving|復活]する[Minion|ミニオン]を召喚する[Minion|ミニオン]スキルをサポートする。[Recently|直近][Reviving|復活]したサポートされた[Minion|ミニオン]は凍える死の冷気で強化される。",
+  "description_ko": "[Minion|소환수]를 [Reviving|부활]시키는 [Minion|소환수] 스킬에 적용됩니다. [Recently|최근 4초 이내]에 [Reviving|부활]한 보조 대상 [Minion|소환수]가 죽음의 차디찬 냉기로 강화됩니다.",
+  "description_th": "ใช้เสริมสกิล[Minion|มิเนียน]ที่อัญเชิญ[Minion|มิเนียน]ที่[Reviving|คืนชีพ]ได้ เพื่อให้[Minion|มิเนียน]ที่เสริมที่[Reviving|คืนชีพ]มา[Recently|เร็วๆ นี้]ได้รับการเสริมฤทธิ์จากความตายอันเยือกเย็น",
+  "description_zh": "輔助召喚[Reviving|復甦][Minion|召喚物]的[Minion|召喚物]技能。被輔助且最近曾[Reviving|復甦]的[Minion|召喚物]會受到死亡冰寒之力的強化。",
+  "description_tr": "[Reviving|Canlanan] [Minion|minyon] çağıran [Minion|minyon] yeteneklerini destekler. [Recently|Yakın zamanda] [Reviving|canlanmış] desteklenen [Minion|minyonlar] ölümün buzlu soğuğu ile kuvvetlendirilir.",
+  "icon": "Art/2DArt/SkillIcons/Support/CrazedMinionsSupport.dds",
+  "family": [
+   "CrazedMinions"
+  ],
+  "lineage": false,
+  "require": [
+   "Minion",
+   "Persistent",
+   "AND"
+  ],
+  "exclude": [
+   "MinionsAreUndamagable"
+  ],
+  "adds": [],
+  "gems_only": false
+ },
+ {
   "name": "Spectral Volley",
   "name_es": "Salva espectral",
   "name_pt": "Saraivada Espectral",
@@ -46251,6 +46306,59 @@
   "gems_only": false
  },
  {
+  "name": "Cold Inhibitor",
+  "name_es": "Inhibidor de hielo",
+  "name_pt": "Inibidora de Frio",
+  "name_fr": "Inhibiteur de froid",
+  "name_de": "Kälteinhibitor",
+  "name_ru": "Ингибитор холода",
+  "name_ja": "コールド消費抑制",
+  "name_ko": "냉기 억제자",
+  "name_th": "Cold Inhibitor",
+  "name_zh": "冰冷抑制",
+  "name_tr": "Soğuk Engelleyici",
+  "id": "Metadata/Items/Gem/SupportGemColdInhibitor",
+  "kind": "support",
+  "tier": 4,
+  "source": "gem_cutting",
+  "tags": [
+   "cold",
+   "support"
+  ],
+  "attr": {
+   "str": 0,
+   "dex": 0,
+   "int": 100
+  },
+  "skill_gems_index": 984,
+  "socket_icon": "Art/2DItems/Gems/New/NewSupport/ColdInfusionInhibitorSupportGem.dds",
+  "description": "Supports [ElementalInfusion|Infusible] [Spell|Spells] you use or [Trigger] yourself, causing them to deal more [Fire] and [Lightning] Damage if you have a [ElementalInfusion|Cold Infusion] but prevents them from consuming [ElementalInfusion|Cold Infusions].",
+  "description_es": "Asiste [Spell|hechizos] [ElementalInfusion|infusionables] que usas o [Trigger|activas] tú mismo para que inflijan más daño de [Fire|fuego] y [Lightning|rayo] si tienes una [ElementalInfusion|infusión de hielo], pero impide que consuman las [ElementalInfusion|infusiones de hielo].",
+  "description_pt": "Reforça [Spell|magias] [ElementalInfusion|infusíveis] usadas ou [Trigger|ativadas] por você, fazendo com que causem mais dano de [Fire|fogo] e [Lightning|elétrico] se você possuir uma [ElementalInfusion|Infusão Fria], mas impedindo que consumam [ElementalInfusion|Infusões Frias].",
+  "description_fr": "Supports [ElementalInfusion|Infusible] [Spell|Spells] you use or [Trigger] yourself, causing them to deal more [Fire] and [Lightning] Damage if you have a [ElementalInfusion|Cold Infusion] but prevents them from consuming [ElementalInfusion|Cold Infusions].",
+  "description_de": "Unterstützt [ElementalInfusion|infusionierbare] [Spell|Zauber], die Ihr selbst benutzt oder selbst [Trigger|auslöst], wodurch diese mehr [Fire|Feuer]- und [Lightning|Blitz]schaden verursachen, wenn Ihr eine [ElementalInfusion|Kälteinfusion] habt, aber verhindert, dass sie [ElementalInfusion|Kälteinfusionen] verbrauchen.",
+  "description_ru": "Усиливает [Spell|чары], которые вы используете самостоятельно или сами вызываете их [Trigger|срабатывание]. Усиленные чары наносят больше урона от [Fire|огня] и [Lightning|молнии], если у вас есть [ElementalInfusion|насыщение холодом], но не могут поглощать [ElementalInfusion|насыщения холодом].",
+  "description_ja": "プレイヤー自身が使用する、または自身で[Trigger|トリガー]する[ElementalInfusion|インフュージョン]を消費できる[Spell|スペル]をサポートする。[ElementalInfusion|コールドインフュージョン]を持っている場合に[Fire|火]および[Lihgtning|雷]ダメージを上昇させるが、そのスキルでは[ElementalInfusion|コールドインフュージョン]を消費できなくなる。",
+  "description_ko": "직접 사용하거나 [Trigger|발동]하는 [ElementalInfusion|주입 가능한] [Spell|주문]에 적용됩니다. [ElementalInfusion|냉기 주입]이 있을 경우 보조 대상 주문이 주는 [Fire|화염] 및 [Lightning|번개] 피해가 증폭되지만, 보조 대상 스킬이 [ElementalInfusion|냉기 주입]을 소모하지 않습니다.",
+  "description_th": "ใช้เสริม[Spell|เวท]ที่[ElementalInfusion|ชุบพลังได้]ที่คุณใช้หรือ[Trigger|ทริกเกอร์]ด้วยตัวเอง เพื่อให้สกิลนี้สร้างความเสียหาย [Fire|ไฟ]และ[Lightning|สายฟ้า] เพิ่มขึ้น อีก หากคุณมี[ElementalInfusion|ชุบพลังน้ำแข็ง] แต่ทำให้ไม่สามารถกลืนกิน [ElementalInfusion|ชุบพลังน้ำแข็ง] ได้",
+  "description_zh": "輔助由你自身使用或[Trigger|觸發]的[ElementalInfusion|可灌注][Spell|法術]，若你擁有[ElementalInfusion|冰冷灌注]，則使其造成更多[Fire|火焰]與[Lightning|閃電]傷害，但會阻止其消耗[ElementalInfusion|冰冷灌注]。",
+  "description_tr": "Doğrudan kullandığın veya [Trigger|tetiklediğin] [Spell|büyüleri] destekler, [ElementalInfusion|soğuk aşılamasına] sahipsen daha fazla [Fire|ateş] ve [Lightning|yıldırım] hasarı vermelerini sağlar ancak kendilerinin [ElementalInfusion|soğuk aşılamalarını] tüketmesini önler.",
+  "icon": "Art/2DArt/SkillIcons/Support/ColdInfusionInhibitorSupport.dds",
+  "family": [
+   "InfusionInhibitor"
+  ],
+  "lineage": false,
+  "require": [
+   "ConsumesInfusion"
+  ],
+  "exclude": [
+   "UsedByProxy",
+   "Persistent"
+  ],
+  "adds": [],
+  "gems_only": false
+ },
+ {
   "name": "Static Shocks",
   "name_es": "Descargas electrostáticas",
   "name_pt": "Choques Estáticos",
@@ -52357,15 +52465,15 @@
  },
  {
   "name": "Lightless Stalker",
-  "name_es": "Lightless Stalker",
-  "name_pt": "Lightless Stalker",
+  "name_es": "Acechador oscuro",
+  "name_pt": "Espreitador Obscurecido",
   "name_fr": "Lightless Stalker",
-  "name_de": "Lightless Stalker",
+  "name_de": "Lichtloser Pirscher",
   "name_ru": "Lightless Stalker",
-  "name_ja": "Lightless Stalker",
+  "name_ja": "ライトレスストーカー",
   "name_ko": "Lightless Stalker",
-  "name_th": "Lightless Stalker",
-  "name_zh": "Lightless Stalker",
+  "name_th": "ตัวย่องตามสิ้นแสง",
+  "name_zh": "黯光懼靈",
   "name_tr": "Lightless Stalker",
   "id": "Metadata/Items/Gem/SkillGemLightlessStalker",
   "kind": "active",
@@ -52525,7 +52633,7 @@
   "name_ja": "スペルスリンガー",
   "name_ko": "주문투척",
   "name_th": "<size:37>{มือเวทจอมขมัง}",
-  "name_zh": "拋法者",
+  "name_zh": "法術回音",
   "name_tr": "Büyü Savuran",
   "id": "Metadata/Items/Gem/SkillGemSpellslinger",
   "kind": "spirit",
@@ -56157,7 +56265,7 @@
   "description_es": "Arremetes hacia un enemigo o una ubicación objetivo para infligir daño a medida que avanzas e infliges [CullingStrike|golpes de gracia] a los enemigos que tienen la vida lo suficientemente baja. Los [WindBlade|filos de viento] de los enemigos a los que [Hit|impactas] se activan inmediatamente e infligen daño extra, y los enemigos que sufren [BloodLoss|pérdida de sangre] pierden vida adicional. Se puede usar en la [ReadyStance|postura preparada] sin romper la postura. Cada enemigo que muera por esta arremetida otorga una [Charges|carga de frenesí], y los monstruos de mayor [Rarity|rareza] otorgan [Charges|cargas] adicionales. Los enemigos que están a tu alrededor y que puedan ser eliminados con un [CullingStrike|golpe de gracia] se resaltarán.",
   "description_pt": "Você avança rapidamente por um inimigo ou o local selecionado, causando dano durante o trajeto e [CullingStrike|aniquilando] inimigos com vida baixa o suficiente. As [WindBlades|Lâminas de Vento] são ativadas imediatamente em inimigos [Hit|atingidos] por você e causam dano adicional, enquanto inimigos afetados por [BloodLoss|perda de sangue] perdem vida adicional. A habilidade pode ser usada em [ReadyStance|postura preparada] sem perder a postura. Cada inimigo morto por esse avanço concede uma [Charges|carga de frenesi], sendo que monstros de maior [Rarity|raridade] concedem [Charges|cargas] adicionais. Inimigos ao seu redor que podem ser [CullingStrike|aniquilados] serão destacados.",
   "description_fr": "Vous vous ruez à travers un ennemi ou jusqu'à l'emplacement ciblé, infligeant des dégâts sur votre passage, ainsi qu'un [CullingStrike|Coup de grâce] aux ennemis dont la Vie est suffisamment basse. Les [WindBlades|Lames de vent] présentes sur les ennemis que vous [Hit|Touchez] sont activées immédiatement et infligent des dégâts supplémentaires, et les ennemis qui souffrent d'une [BloodLoss|Perte de sang] perdent davantage de vie. Peut être utilisée en [ReadyStance|Posture de préparation] sans rompre la posture. Chaque ennemi tué par cette ruée octroie une [Charges|Charge de frénésie]. Les monstres de [Rarity|Rareté] plus élevée octroient des [Charges|Charges] supplémentaires. Les ennemis autour de vous qui peuvent subir un [CullingStrike|Coup de grâce] sont mis en évidence.",
-  "description_de": "Spurtet durch einen Gegner oder einen Zielort, verursacht auf Eurem Weg Schaden und versetzt Gegnern mit niedrigem Leben den [CullingStrike|Todesstoß]. [WindBlade|Windklingen] auf von Euch [Hit|getroffenen] Gegnern werden sofort aktiviert und verursachen extra Schaden, und Gegner, die unter [BloodLoss|Blutverlust] leiden, verlieren extra Leben. Kann in der [ReadyStance|Bereitschaftshaltung] benutzt werden, ohne die Haltung zu unterbrechen. Jeder Gegner, der durch diesen Spurt getötet wird, gewährt eine [Charges|Raserei-Ladung], wobei Monster mit höherer [Rarity|Seltenheit] zusätzliche [Charges|Ladungen] gewähren. Gegner um Euch herum, die mit [CullingStrike|Todesstoß] getötet werden können, werden hervorgehoben.",
+  "description_de": "Spurtet durch einen Gegner oder einen Zielort, verursacht auf Eurem Weg Schaden und versetzt Gegnern mit niedrigem Leben den [CullingStrike|Todesstoß]. [WindBlades|Windklingen] auf von Euch [Hit|getroffenen] Gegnern werden sofort aktiviert und verursachen extra Schaden, und Gegner, die unter [BloodLoss|Blutverlust] leiden, verlieren extra Leben. Kann in der [ReadyStance|Bereitschaftshaltung] benutzt werden, ohne die Haltung zu unterbrechen. Jeder Gegner, der durch diesen Spurt getötet wird, gewährt eine [Charges|Raserei-Ladung], wobei Monster mit höherer [Rarity|Seltenheit] zusätzliche [Charges|Ladungen] gewähren. Gegner um Euch herum, die mit [CullingStrike|Todesstoß] getötet werden können, werden hervorgehoben.",
   "description_ru": "Герой совершает рывок сквозь цель или указанное место, нанося урон по ходу движения и [CullingStrike|добивая] врагов с достаточно малым количеством здоровья. Немедленно активирует [WindBlades|Клинки ветра] на [Hit|поражённых] врагах и наносит ими дополнительный урон, а враги, страдающие от [BloodLoss|кровопотери], теряют дополнительное здоровье. Можно использовать с [ReadyStance|оружием наизготовку], не прерывая этого состояния. Каждый убитый рывком противник дарует [Charges|заряд ярости], при этом монстры более высокой [Rarity|редкости] даруют дополнительные [Charges|заряды]. Враги поблизости, которых можно [CullingStrike|добить], будут подсвечены.",
   "description_ja": "敵または対象地点を通り抜けるようにダッシュし、移動中にダメージを与え、ライフが十分に低い敵を[CullingStrike|カリング]する。[Hit|ヒット]した敵に付与されている[WindBlades|ウィンドブレード]は即座に発動して追加ダメージを与え、[BloodLoss|失血]状態の敵は追加でライフを失う。[ReadyStance|レディスタンス]中にスタンスを解除することなく使用できる。このダッシュで敵を倒すごとに[Charges|フレンジーチャージ]を1個獲得し、[Rarity|レアリティ]の高いモンスターからは追加の[Charges|チャージ]を獲得する。周囲の[CullingStrike|カリング]可能な敵は強調表示される。",
   "description_ko": "적 또는 목표 지점을 통과하여 질주하며, 이동하는 동안 피해를 주고 적의 생명력이 낮을 경우 [CullingStrike|마무리 타격]을 가합니다. [Hit|명중]당한 적들에게 걸린 [WindBlades|바람 칼날]이 즉시 활성화되어 추가 피해를 주고, [BloodLoss|혈액상실]에 걸린 적들은 추가 생명력을 잃습니다. [ReadyStance|준비 태세]에서 사용해도 태세가 해제되지 않습니다. 이 질주로 죽은 적 하나당 [Charges|격분 충전]을 하나 얻고, [Rarity|희귀도]가 높은 몬스터일 경우 추가 [Charges|충전]을 얻습니다. 주변에서 [CullingStrike|마무리 타격]을 가할 수 있는 적들은 강조 표시됩니다.",
@@ -60776,6 +60884,66 @@
   "description_tr": "Aktifken [Presence|varlığındaki] Gömülü Kılıçlar sıvılaşarak seninle hareket eden uçan kılıçlara dönüşür. [ReadyStance|Hazır duruştayken] bir yetenek kullanıldığında biriken kılıçlar önündeki hedeflere fırlatılır."
  },
  {
+  "name": "Perfect Draw",
+  "name_es": "Tensado perfecto",
+  "name_pt": "Movimento Perfeito",
+  "name_fr": "Perfect Draw",
+  "name_de": "Perfektes Ziehen",
+  "name_ru": "Идеальный натяг",
+  "name_ja": "パーフェクトドロー",
+  "name_ko": "완벽한 뽑기",
+  "name_th": "<size:37>{ง้างไร้พลาด}",
+  "name_zh": "完美拔刀",
+  "name_tr": "Kusursuz Çekiş",
+  "id": "Metadata/Items/Gems/SkillGemPerfectDraw",
+  "kind": "active",
+  "tier": 0,
+  "source": "item_mod",
+  "tags": [
+   "area",
+   "attack",
+   "channelling",
+   "chaos",
+   "grants_active_skill",
+   "melee",
+   "sword",
+   "travel"
+  ],
+  "attr": {
+   "str": 0,
+   "dex": 0,
+   "int": 0
+  },
+  "skill_gems_index": 1280,
+  "socket_icon": "Art/Textures/Interface/2D/2DArt/UIImages/InGame/SkillPanel/SkillPanelItemIcon.dds",
+  "icon": "Art/2DArt/SkillIcons/PerfectDraw.dds",
+  "types": [
+   "Attack",
+   "Hit",
+   "Channel",
+   "PerfectTiming",
+   "Cooldown",
+   "Chaos",
+   "Melee",
+   "Movement",
+   "Area",
+   "Travel"
+  ],
+  "cannot_be_supported": false,
+  "buff_icon": null,
+  "description": "[Channelling|Channel] to sheath your [Sword] before releasing to dash forward through enemies. Releasing with [PerfectTiming|Perfect Timing] causes you to draw and slash at a target enemy at the end of your dash. [Hit|Hits] against you while [Channelling] are [Block|Blocked] and inflict enemies with the [ParriedDebuff|Parried Debuff]. Failing to [PerfectTiming|Perfectly Time] this skill causes it to go on cooldown.",
+  "description_es": "[Channelling|Canaliza] para enfundar tu [Sword|espada] y suelta para arremeter hacia adelante a través de los enemigos. Si la sueltas en el [PerfectTiming|momento perfecto], desenvainarás y cortarás a un enemigo objetivo al final de tu arremetida. Los [Hit|impactos] que recibas mientras [Channelling|canalizas] se [Block|bloquearán] y aplicarán el [ParriedDebuff|efecto nocivo Parado] a los enemigos. Si no la sueltas en el [PerfectTiming|momento perfecto], la habilidad entrará en enfriamiento.",
+  "description_pt": "Você [Channelling|canaliza] para embainhar a [Sword|espada] e, ao liberá-la, avança rapidamente através dos inimigos. Se você a liberar no [PerfectTiming|no momento certo], sacará a espada e cortará o inimigo selecionado no final da investida. Os [Hit|ataques] sofridos durante a [Channelling|canalização] serão [Block|bloqueados] e infligirão a [ParriedDebuff|penalidade de Aparo] aos inimigos. Se você não liberar a habilidade no [PerfectTiming|no momento certo], ela entrará em tempo de recarga.",
+  "description_fr": "[Channelling|Channel] to sheath your [Sword] before releasing to dash forward through enemies. Releasing with [PerfectTiming|Perfect Timing] causes you to draw and slash at a target enemy at the end of your dash. [Hit|Hits] against you while [Channelling] are [Block|Blocked] and inflict enemies with the [ParriedDebuff|Parried Debuff]. Failing to [PerfectTiming|Perfectly Time] this skill causes it to go on cooldown.",
+  "description_de": "[Channelling|Kanalisiert], um Euer [Sword|Schwert] zu ziehen, wonach Ihr loslasst und durch Gegner hindurch spurtet. Wenn Ihr die Fertigkeit zum [PerfectTiming|idealen Zeitpunkt] loslasst, zieht Ihr Euer Schwert und stecht am Ende Eures Spurts auf einen Zielgegner ein. [Hit|Treffer], die Ihr während des [Channelling|Kanalisierens] erleidet, werden [Block|geblockt] und verursachen bei Gegnern die [ParriedDebuff|Pariert-Schwächung]. Wird die Fertigkeit nicht zum [PerfectTiming|idealen Zeitpunkt] ausgeführt, geht sie in die Abklingzeit über.",
+  "description_ru": "[Channelling|Channel] to sheath your [Sword] before releasing to dash forward through enemies. Releasing with [PerfectTiming|Perfect Timing] causes you to draw and slash at a target enemy at the end of your dash. [Hit|Hits] against you while [Channelling] are [Block|Blocked] and inflict enemies with the [ParriedDebuff|Parried Debuff]. Failing to [PerfectTiming|Perfectly Time] this skill causes it to go on cooldown.",
+  "description_ja": "[Channelling|チャネリング]して[Sword|剣]を鞘に納め、解放すると敵を通り抜けるように前方にダッシュする。[PerfectTiming|完璧なタイミング]で解放すると、ダッシュの終わりに剣を抜き、対象の敵に斬りつける。[Channelling|チャネリング]中に受ける[Hit|ヒット]は[Block|ブロック]され、攻撃してきた敵に[ParriedDebuff|パリィのデバフ]を付与する。このスキルを[PerfectTiming|完璧なタイミング]で解放できなかった場合、クールダウンが発生する。",
+  "description_ko": "[Channelling|집중 유지]하면 [Sword|검]을 검집에 넣고, 방출하면 적들을 통과해 돌진합니다. [PerfectTiming|완벽한 타이밍]으로 방출하면 질주 끝에 검을 뽑아 대상 적을 벱니다. [Channelling|집중 유지]하는 동안에는 가해지는 [Hit|명중]을 [Block|막고], 적에게 [ParriedDebuff|흘려보내기 디버프]를 유발합니다. [PerfectTiming|완벽한 타이밍]을 잡는 데 실패하면 스킬의 재사용 대기시간이 시작됩니다.",
+  "description_th": "[Channelling|แชนเนล]เพื่อเก็บ[Sword|ดาบ]เข้าฝัก แล้วปล่อยเพื่อพุ่งทะลุศัตรูไปข้างหน้า หากปล่อยได้[PerfectTiming|ตรงจังหวะ] คุณจะชักดาบฟันศัตรูเป้าหมายเมื่อสิ้นสุดการพุ่ง การ[Hit|ปะทะ]ที่คุณได้รับขณะ[Channelling|แชนเนล]จะถูก[Block|บล็อค]และทำให้ศัตรูติด[ParriedDebuff|ดีบัฟถูกแพรี่] หากใช้สกิลนี้พลาด[PerfectTiming|จังหวะ] สกิลจะติดคูลดาวน์",
+  "description_zh": "[Channelling|引導]以將你的[Sword|劍]收鞘，隨後釋放並向前衝刺穿過敵人。在[PerfectTiming|完美時機]釋放會使你在衝刺結束時拔刀斬擊一名目標敵人。[Channelling|引導]期間對你造成的[Hit|擊中]都會被[Block|格擋]，並對敵人施加[ParriedDebuff|受招架減益]。若未能在[PerfectTiming|完美時機]施放此技能，則會使其進入冷卻。",
+  "description_tr": "Düşmanların içinden atılarak ilerlemeden önce [Sword|kılıcını] kınına sokmak için [Channelling|odaklanır]. [PerfectTiming|Kusursuz zamanlamayla] serbest bırakmak, kılıcını çekerek atılmanı ve atılmanın sonunda bir düşmanı kesmene neden olur. [Channelling|Odaklanırken] sana yapılan [Hit|vuruşlar] [Block|engellenir] ve düşmanlara [ParriedDebuff|savuşturulmuş zayıflatması] uygulanır. [PerfectTiming|Kusursuz zamanlamada] başarısız olmak yeteneğin bekleme süresine girmesine neden olur."
+ },
+ {
   "name": "Infernal Step",
   "name_es": "Paso infernal",
   "name_pt": "Passo Infernal",
@@ -61241,6 +61409,60 @@
   "gems_only": false
  },
  {
+  "name": "Blood Reave",
+  "name_es": "Saqueo sangriento",
+  "name_pt": "Devastação de Sangue",
+  "name_fr": "Ravage sanglant",
+  "name_de": "Bluträuber",
+  "name_ru": "Кровавое опустошение",
+  "name_ja": "血の略奪",
+  "name_ko": "피 약탈",
+  "name_th": "Blood Reave",
+  "name_zh": "鮮血掠奪",
+  "name_tr": "Kan Biçme",
+  "id": "Metadata/Items/Gems/SupportGemBloodReave",
+  "kind": "support",
+  "tier": 4,
+  "source": "gem_cutting",
+  "tags": [
+   "attack",
+   "melee",
+   "physical",
+   "support"
+  ],
+  "attr": {
+   "str": 0,
+   "dex": 100,
+   "int": 0
+  },
+  "skill_gems_index": 1301,
+  "socket_icon": "Art/2DItems/Gems/New/NewSupport/BloodCoatingSupportGem.dds",
+  "description": "Supports [Melee] [Attack|Attacks] that [Hit], causing you to gain [BloodSoaked|Blood-Soaked] when they kill a [Bleeding] target but preventing them from inflicting [Bleeding].",
+  "description_es": "Asiste [Attack|ataques] [Melee|cuerpo a cuerpo] que [Hit|impactan] para que ganes [BloodSoaked|empapamiento de sangre] cuando matan a un objetivo con [Bleeding|sangrado], pero impide que puedan aplicar [Bleeding|sangrado].",
+  "description_pt": "Reforça [Attack|ataques] [Melee|corpo a corpo] capazes de [Hit|atingir], fazendo você ganhar [BloodSoaked|Ensanguentado] quando esses ataques matam um alvo [Bleeding|sangrando], mas impedindo-os de infligir [Bleeding|sangramento].",
+  "description_fr": "Supports [Melee] [Attack|Attacks] that [Hit], causing you to gain [BloodSoaked|Blood-Soaked] when they kill a [Bleeding] target but preventing them from inflicting [Bleeding].",
+  "description_de": "Unterstützt [Melee|Nahkampf][Attack|angriffe], die [Hit|treffen]. Unterstützte Fertigkeiten gewähren Euch [BloodSoaked|blutgetränkt], wenn sie ein [Bleeding|blutendes] Ziel töten, aber können selbst kein [Bleeding|Bluten] verursachen.",
+  "description_ru": "Усиливает [Attack|атаки] [Melee|ближнего боя], [Hit|наносящие удары]. Вы [BloodSoaked|обагряетесь кровью], когда усиленные умения убивают [Bleeding|истекающую кровью] цель, но при этом усиленные умения не могут накладывать [Bleeding|кровотечение].",
+  "description_ja": "[Melee|近接][Attack|アタック]をサポートする。サポートされたスキルで[Bleeding|出血]状態の対象を倒した時に[BloodSoaked|血まみれ]を獲得するようにするが、そのスキルでは[Bleeding|出血]を付与できなくなる。",
+  "description_ko": "[Hit|명중]하는 [Melee|근접] [Attack|공격]에 적용됩니다. 공격이 [Bleeding|출혈] 중인 대상을 처치하면 플레이어가 [BloodSoaked|피투성이]를 얻지만, 공격이 [Bleeding|출혈]을 유발하지 않습니다.",
+  "description_th": "ใช้เสริมการ[Attack|โจมตี][Melee|ประชิด]ที่[Hit|ปะทะ]ได้ เพื่อให้คุณได้รับสถานะ [BloodSoaked|โชกโลหิต] เมื่อสกิลนี้สังหารเป้าหมายที่ติดสถานะ [Bleeding|เลือดไหล] แต่ทำให้สกิลนี้ไม่สามารถสร้างสถานะ [Bleeding|เลือดไหล] ต่อเป้าหมาย",
+  "description_zh": "輔助會[Hit|擊中]的[Melee|近戰][Attack|攻擊]，使你在擊殺一名[Bleeding|流血]目標時獲得[BloodSoaked|血浸]，但會使其無法施加[Bleeding|流血]。",
+  "description_tr": "[Hit|Vuruş] yapan [Melee|yakın dövüş] [Attack|saldırılarını] destekler, [Bleeding|kanayan] bir hedefi öldürdüklerinde [BloodSoaked|kanla kaplı] hâle gelmeni sağlar ancak [Bleeding|kanama] uygulamalarını önler.",
+  "icon": "Art/2DArt/SkillIcons/Support/BloodCoatingSupport.dds",
+  "family": [
+   "BloodReave"
+  ],
+  "lineage": false,
+  "require": [
+   "Melee",
+   "Hit",
+   "AND"
+  ],
+  "exclude": [],
+  "adds": [],
+  "gems_only": false
+ },
+ {
   "name": "Shattering Parry",
   "name_es": "Parada fragmentadora",
   "name_pt": "Aparo Estilhaçante",
@@ -61328,6 +61550,58 @@
   "description_th": "ใช้เสริมการ[Attack|โจมตี][Melee|ประชิด]ที่[Hit|ปะทะ]ได้ เพื่อให้เป้าหมายได้รับความเสียหาย [Physical|กายภาพ] เพิ่มขึ้นจากทุกแหล่งขณะที่ติดสถานะ [Bleeding|เลือดไหล] จากสกิลนี้",
   "description_zh": "輔助會造成[Hit|擊中]的[Attack|攻擊]技能。使被該技能施加[Bleeding|流血]的目標，在受該[Bleeding|流血]影響期間增加來自所有來源的承受[Physical|物理]傷害。",
   "description_tr": "[Hit|Vuruş] yapan [Attack|saldırıları] destekler, hedeflerin o yeteneklerden gelen [Bleeding|kanama] etkisindeyken tüm kaynaklardan artırılmış [Physical|fiziksel] hasar almasını sağlar.",
+  "icon": "Art/2DArt/SkillIcons/Support/VulnerablewhileBleedingSupport.dds",
+  "family": [
+   "OpenWound"
+  ],
+  "lineage": false,
+  "require": [
+   "Attack",
+   "Hit",
+   "AND"
+  ],
+  "exclude": [],
+  "adds": [],
+  "gems_only": false
+ },
+ {
+  "name": "Open Wound II",
+  "name_es": "Herida abierta II",
+  "name_pt": "Ferida Aberta II",
+  "name_fr": "Plaie béante II",
+  "name_de": "Wunde aufreißen II",
+  "name_ru": "Открытая рана II",
+  "name_ja": "生傷 I",
+  "name_ko": "상처 벌리기 II",
+  "name_th": "Open Wound II",
+  "name_zh": "開放性傷口 II",
+  "name_tr": "Açık Yara II",
+  "id": "Metadata/Items/Gems/SupportGemOpenWoundTwo",
+  "kind": "support",
+  "tier": 5,
+  "source": "gem_cutting",
+  "tags": [
+   "physical",
+   "support"
+  ],
+  "attr": {
+   "str": 100,
+   "dex": 0,
+   "int": 0
+  },
+  "skill_gems_index": 1304,
+  "socket_icon": "Art/2DItems/Gems/New/NewSupport/VulnerablewhileBleedingSupportGem.dds",
+  "description": "Supports [Attack|Attacks] that [Hit], increasing the duration of [Bleeding] they inflict and making targets take increased [Physical] damage from all sources for as long as that [Bleeding] lasts.",
+  "description_es": "Asiste [Attack|ataques] que [Hit|impactan] para aumentar la duración del [Bleeding|sangrado] que aplican y hacer que los objetivos reciban el daño [Physical|físico] aumentado de todas las fuentes mientras dure ese [Bleeding|sangrado]. ",
+  "description_pt": "Reforça [Attack|ataques] capazes de [Hit|atingir], aumentando a duração do [Bleeding|sangramento] infligido por eles e fazendo com que os alvos sofram dano [Physical|físico] aumentado de todas as fontes enquanto esse [Bleeding|sangramento] durar.",
+  "description_fr": "Supports [Attack|Attacks] that [Hit], increasing the duration of [Bleeding] they inflict and making targets take increased [Physical] damage from all sources for as long as that [Bleeding] lasts.",
+  "description_de": "Unterstützt [Attack|Angriffe], die [Hit|treffen] und verlängert die Dauer des [Bleeding|Blutens], das sie verursachen, wodurch Ziele erhöhten [Physical|physischen] Schaden von allen Quellen erleiden, solange das [Bleeding|Bluten] anhält.",
+  "description_ru": "Усиливает [Attack|атаки], [Hit|наносящие удары]. Увеличивает длительность накладываемого ими [Bleeding|кровотечения] и заставляет цели получать увеличенный [Physical|физический] урон из всех источников, пока это [Bleeding|кровотечение] действует.",
+  "description_ja": "[Hit|ヒット]を与える[Attack|アタック]をサポートする。付与した[Bleeding|出血]の持続時間を増加させ、その[Bleeding|出血]が持続する限り、全てのソースから受ける[Physical|物理]ダメージも増加するようにする。",
+  "description_ko": "[Hit|명중]하는 [Attack|공격]에 적용됩니다. 보조 대상 공격이 유발하는 [Bleeding|출혈]의 지속시간이 증가하고, 해당 [Bleeding|출혈]이 지속되는 동안 대상이 받는 모든 [Physical|물리] 피해가 증가합니다.",
+  "description_th": "ใช้เสริมการ[Attack|โจมตี]ที่[Hit|ปะทะ]ได้ เพื่อเพิ่มระยะเวลาของสถานะ [Bleeding|เลือดไหล] ที่สร้างจากสกิลนี้และทำให้เป้าหมายได้รับความเสียหาย [Physical|กายภาพ] เพิ่มขึ้นจากทุกแหล่งตราบใดที่สถานะ [Bleeding|เลือดไหล] นั้นยังอยู่",
+  "description_zh": "輔助會造成[Hit|擊中]的[Attack|攻擊]技能。延長該技能所施加的[Bleeding|流血]持續時間，且使被該技能施加[Bleeding|流血]的目標，在受該[Bleeding|流血]影響期間增加來自所有來源的承受[Physical|物理]傷害。",
+  "description_tr": "[Hit|Vuruş] yapan [Attack|saldırıları] destekler, uyguladığı [Bleeding|kanamanın] süresini artırır ve o [Bleeding|kanama] sürdüğü sürece hedeflerin tüm kaynaklardan artırılmış [Physical|fiziksel] hasar almasını sağlar.",
   "icon": "Art/2DArt/SkillIcons/Support/VulnerablewhileBleedingSupport.dds",
   "family": [
    "OpenWound"
@@ -61493,6 +61767,60 @@
   "lineage": false,
   "require": [
    "CreatesSandDisk"
+  ],
+  "exclude": [],
+  "adds": [],
+  "gems_only": false
+ },
+ {
+  "name": "Wind Blades",
+  "name_es": "Filos de viento",
+  "name_pt": "Lâminas de Vento",
+  "name_fr": "Lames de vent",
+  "name_de": "Windklingen",
+  "name_ru": "Клинки ветра",
+  "name_ja": "ウィンドブレード",
+  "name_ko": "바람 칼날",
+  "name_th": "Wind Blades",
+  "name_zh": "疾風刀刃",
+  "name_tr": "Rüzgâr Kılıçları",
+  "id": "Metadata/Items/Gems/SupportGemWindBlades",
+  "kind": "support",
+  "tier": 5,
+  "source": "gem_cutting",
+  "tags": [
+   "attack",
+   "melee",
+   "physical",
+   "support"
+  ],
+  "attr": {
+   "str": 0,
+   "dex": 100,
+   "int": 0
+  },
+  "skill_gems_index": 1308,
+  "socket_icon": "Art/2DItems/Gems/New/NewSupport/WindBladesOnHitSupportGem.dds",
+  "description": "Supports [Melee] [Attack|Attacks] that [Hit] and are made with [Bladed] weapons, causing them to inflict [WindBlades|Wind Blades] on [Hit].",
+  "description_es": "Asiste [Attack|ataques] [Melee|cuerpo a cuerpo] que [Hit|impacten] y se realicen con armas [Bladed|con filo] para que apliquen [WindBlades|filos de viento] al [Hit|impactar].",
+  "description_pt": "Reforça habilidades de [Attack|ataque] [Melee|corpo a corpo] capazes de [Hit|atingir] e realizados com armas [Bladed|laminadas], infligindo [WindBlades|Lâminas de Vento] ao [Hit|atingir].",
+  "description_fr": "Supports [Melee] [Attack|Attacks] that [Hit] and are made with [Bladed] weapons, causing them to inflict [WindBlades|Wind Blades] on [Hit].",
+  "description_de": "Unterstützt [Melee|Nahkampf][Attack|angriffe], die [Hit|treffen] und die mit [Bladed|Klingen]waffen ausgeführt werden und bewirkt, dass diese bei [Hit|Treffer] [WindBlades|Windklingen] verursachen.",
+  "description_ru": "Усиливает [Attack|атаки] [Melee|ближнего боя], [Hit|наносящие удары] [Bladed|клинковым] оружием. Усиленные умения накладывают [WindBlades|Клинки ветра] при [Hit|нанесении удара].",
+  "description_ja": "[Bladed|刃]を持つ武器による[Hit|ヒット]を与える[Melee|近接][Attack|アタック]をサポートし、[Hit|ヒット]時に[WindBlade|ウィンドブレード]を付与するようにする。",
+  "description_ko": "[Bladed|날붙이] 무기로 가해지고 [Hit|명중]하는 [Melee|근접] [Attack|공격]에 적용되어, [Hit|명중] 시 [WindBlades|바람 칼날]을 유발하게 합니다.",
+  "description_th": "ใช้เสริมการ[Attack|โจมตี][Melee|ประชิด]ที่[Hit|ปะทะ]ได้ด้วยอาวุธ[Bladed|มีคม] เพื่อให้สกิลนี้สร้างสถานะ [WindBlades|ใบมีดลม] เมื่อ[Hit|ปะทะ]",
+  "description_zh": "輔助透過[Bladed|刀刃]武器造成、且會[Hit|擊中]的[Melee|近戰][Attack|攻擊]，使他們[Hit|擊中]時施加[WindBlades|疾風刀刃]。",
+  "description_tr": "[Hit|Vuruş] yapan ve [Bladed|bıçaklı] silahlarla yapılan [Melee|yakın dövüş] [Attack|saldırılarını] destekler, [Hit|vuruşta] [WindBlades|rüzgâr bıçakları] uygulamalarını sağlar.",
+  "icon": "Art/2DArt/SkillIcons/Support/WindBladesOnHitSupport.dds",
+  "family": [
+   "WindBlades"
+  ],
+  "lineage": false,
+  "require": [
+   "Melee",
+   "Hit",
+   "AND"
   ],
   "exclude": [],
   "adds": [],
@@ -61818,6 +62146,65 @@
   "gems_only": false
  },
  {
+  "name": "Imminent Doom",
+  "name_es": "Perdición inminente",
+  "name_pt": "Destruição Iminente",
+  "name_fr": "Fatalité inexorable",
+  "name_de": "Nahendes Unheil",
+  "name_ru": "Надвигающийся рок",
+  "name_ja": "イミネントドゥーム",
+  "name_ko": "닥쳐오는 멸망",
+  "name_th": "Imminent Doom",
+  "name_zh": "緊迫厄運",
+  "name_tr": "Yakın Ölüm",
+  "id": "Metadata/Items/Gems/SupportGemImpendingDoomTwo",
+  "kind": "support",
+  "tier": 1,
+  "source": "gem_cutting",
+  "tags": [
+   "area",
+   "chaos",
+   "grants_active_skill",
+   "spell",
+   "support",
+   "trigger"
+  ],
+  "attr": {
+   "str": 0,
+   "dex": 0,
+   "int": 100
+  },
+  "skill_gems_index": 1315,
+  "socket_icon": "Art/2DItems/Gems/New/NewSupport/ImminentDoomSupportGem.dds",
+  "description": "Supports [Curse] Skills you cast yourself, causing them to trigger Doom Blast shortly after their [Curse|Curses] are removed from targets.",
+  "description_es": "Asiste habilidades de [Curse|maldición] que lanzas tú mismo para que activen Explosión de perdición poco después de que se eliminen sus [Curse|maldiciones] de los objetivos. ",
+  "description_pt": "Reforça habilidades de [Curse|maldição] conjuradas por você, ativando Explosão Destruidora logo após as [Curse|maldições] delas serem removidas dos alvos.",
+  "description_fr": "Supports [Curse] Skills you cast yourself, causing them to trigger Doom Blast shortly after their [Curse|Curses] are removed from targets.",
+  "description_de": "Unterstützt [Curse|Fluch]-Fertigkeiten, die Ihr selbst zaubert, und lässt diese Unheilvolle Explosion auslösen, kurz nachdem ihre [Curse|Flüche] von Zielen entfernt werden.",
+  "description_ru": "Усиливает умения [Curse|проклятий], которые вы сотворяете самостоятельно, вызывая срабатывание Рокового взрыва вскоре после удаления их [Curse|проклятий] с целей.",
+  "description_ja": "自身でキャストする[Curse|呪い]スキルをサポートし、その[Curse|呪い]が標的から取り除かれた直後にドゥームブラストをトリガーするようにする。",
+  "description_ko": "직접 시전하는 [Curse|저주] 스킬에 적용됩니다. 대상에게서 [Curse|저주]가 제거되면 잠시 후 멸망 폭발을 발동합니다.",
+  "description_th": "ใช้เสริมสกิล[Curse|คำสาป]ที่คุณร่ายด้วยตัวเอง เพื่อให้สกิลนี้ทริกเกอร์ระเบิดหายนะ (Doom Blast) ในระยะเวลาสั้นๆ หลังจากที่[Curse|คำสาป]ของสกิลนี้ถูกกำจัดจากเป้าหมาย",
+  "description_zh": "輔助由你自身施放的[Curse|詛咒]技能，使其在目標身上的[Curse|詛咒]被移除後不久觸發厄運枯萎。",
+  "description_tr": "Doğrudan kullandığın [Curse|lanet] yeteneklerini destekler, [Curse|lanetleri] hedeflerden kaldırıldıktan kısa bir süre sonra Ölüm Patlaması'nı tetiklemelerini sağlar.",
+  "icon": "Art/2DArt/SkillIcons/Support/ImminentDoomSupport.dds",
+  "family": [
+   "ImpendingDoom"
+  ],
+  "lineage": false,
+  "require": [
+   "AppliesCurse"
+  ],
+  "exclude": [
+   "UsedByProxy",
+   "Triggered",
+   "Persistent",
+   "Aura"
+  ],
+  "adds": [],
+  "gems_only": false
+ },
+ {
   "name": "Impaling Blade I",
   "name_es": "Filo empalador I",
   "name_pt": "Lâmina Empaladora I",
@@ -61877,6 +62264,191 @@
   "gems_only": false
  },
  {
+  "name": "Atmospheric Mana",
+  "name_es": "Maná atmosférico",
+  "name_pt": "Mana Atmosférico",
+  "name_fr": "Mana atmosphérique",
+  "name_de": "Atmosphärisches Mana",
+  "name_ru": "Воздушная мана",
+  "name_ja": "大気のマナ",
+  "name_ko": "대기의 마나",
+  "name_th": "Atmospheric Mana",
+  "name_zh": "魔能氣場",
+  "name_tr": "Atmosferik Mana",
+  "id": "Metadata/Items/Gems/SupportGemAtmosphericMana",
+  "kind": "support",
+  "tier": 5,
+  "source": "gem_cutting",
+  "tags": [
+   "buff",
+   "persistent",
+   "support"
+  ],
+  "attr": {
+   "str": 0,
+   "dex": 0,
+   "int": 100
+  },
+  "skill_gems_index": 1318,
+  "socket_icon": "Art/2DItems/Gems/New/NewSupport/AtmosphericManaSupportGem.dds",
+  "description": "Supports [Persistent|Persistent] [Buff|Buff] Skills, causing reaching [LowMana|Low Mana] to cause insufficient Mana to not prevent your [Spell] casts or [Trigger|Triggers] for a short duration.",
+  "description_es": "Asiste habilidades de [Buff|efectos beneficiosos] [Persistent|persistentes] para que, al alcanzar el [LowMana|maná bajo], el maná insuficiente no impida los lanzamientos o [Trigger|activaciones] de tus [Spell|hechizos] durante una breve duración.",
+  "description_pt": "Reforça habilidades de [Buff|bônus] [Persistent|recorrente], fazendo com que, ao atingir o nível de [LowMana|mana baixo], a insuficiência de mana não impeça a conjuração de [Spell|magias] ou [Trigger|ativações] por um curto período.",
+  "description_fr": "Supports [Persistent|Persistent] [Buff|Buff] Skills, causing reaching [LowMana|Low Mana] to cause insufficient Mana to not prevent your [Spell] casts or [Trigger|Triggers] for a short duration.",
+  "description_de": "Unterstützt [Persistent|dauerhafte] [Buff|Stärkungs]fertigkeiten und bewirkt, wenn Ihr [LowMana|niedriges Mana] erreicht, dass unzureichendes Mana für eine kurze Dauer nicht Eure [Spell|Zauber] oder [Trigger|Auslöser] verhindert.",
+  "description_ru": "Усиливает умения с [Persistent|постоянными] [Buff|положительными эффектами]. При достижении [LowMana|малого количества маны] недостаток маны на короткое время не препятствует сотворению ваших [Spell|чар] или [Trigger|срабатыванию умений].",
+  "description_ja": "[Persistent|永続][Buff|バフ]スキルをサポートする。[LowMana|低マナ]状態になると、短時間、マナ不足によって[Spell|スペル]のキャストや[Trigger|トリガー]が妨げられなくなる。",
+  "description_ko": "[Persistent|유지형] [Buff|버프] 스킬에 적용됩니다. [LowMana|낮은 마나] 상태가 되면 짧은 시간 동안 마나가 부족해도 [Spell|주문]을 시전하거나 [Trigger|발동]할 수 있습니다.",
+  "description_th": "ใช้เสริมสกิล[Buff|บัฟ][Persistent|ยั่งยืน] เพื่อให้การมี[LowMana|มานาเหลือน้อย]ทำให้คุณร่ายหรือ[Trigger|ทริกเกอร์]เวทได้แม้มานาไม่เพียงพอ เป็นระยะเวลาสั้นๆ",
+  "description_zh": "輔助[Persistent|持續][Buff|增益效果]技能，使進入[LowMana|貧魔]狀態時，在短時間內即使魔力不足，也不會阻止你施放[Spell|法術]或[Trigger|觸發]。",
+  "description_tr": "[Persistent|Sürekli] [Buff|güçlendirme] yeteneklerini destekler, [LowMana|düşük manaya] ulaşmanın yetersiz mananın kısa bir süreliğine [Spell|büyü] kullanımlarını veya [Trigger|tetiklemeleri] önlememesini sağlar.",
+  "icon": "Art/2DArt/SkillIcons/Support/AtmosphericManaSupport.dds",
+  "family": [
+   "AtmosphericMana"
+  ],
+  "lineage": false,
+  "require": [
+   "Persistent",
+   "Buff",
+   "AND"
+  ],
+  "exclude": [],
+  "adds": [],
+  "gems_only": false
+ },
+ {
+  "name": "Spectral Twinshot",
+  "name_es": "Disparo gemelo espectral",
+  "name_pt": "Disparo Gêmeo Espectral",
+  "name_fr": "Tir spectral jumelé",
+  "name_de": "Spektraler Doppelschuss",
+  "name_ru": "Призрачный обстрел",
+  "name_ja": "スペクトラルツインショット",
+  "name_ko": "영체 쌍사격",
+  "name_th": "Spectral Twinshot",
+  "name_zh": "靈體雙射",
+  "name_tr": "Spektral Çifte Atış",
+  "id": "Metadata/Items/Gems/SupportGemSpectralTwinshot",
+  "kind": "support",
+  "tier": 5,
+  "source": "gem_cutting",
+  "tags": [
+   "attack",
+   "projectile",
+   "support"
+  ],
+  "attr": {
+   "str": 0,
+   "dex": 100,
+   "int": 0
+  },
+  "skill_gems_index": 1319,
+  "socket_icon": "Art/2DItems/Gems/New/NewSupport/SpectralArrowsSupportGem.dds",
+  "description": "Supports [Bow] or [Spear] [Projectile] [Attack|Attacks] you use yourself. Supported Skills deal lower damage initially, but generate a Spectral Projectile which will linger and fire a short duration after no new Spectral Projectiles have been created. Cannot Support [Channelling] Skills, Leaping Skills, or Skills which rain [Projectile|Projectiles] from above.",
+  "description_es": "Asiste [Attack|ataques] de [Projectile|proyectiles] de [Bow|arcos] o [Spear|lanzas] que usas tú mismo. Las habilidades asistidas infligen menos daño inicialmente, pero generan un proyectil espectral que persiste y se dispara un corto tiempo después de que no se hayan creado nuevos proyectiles espectrales. No puede asistir habilidades de [Channelling|canalización], habilidades de salto ni habilidades que hagan llover [Projectile|proyectiles] desde arriba. ",
+  "description_pt": "Reforça [Attack|ataques] de [Projectile|projétil] de [Bow|arco] ou [Spear|lança] usados por você. Essas habilidades causam menos dano inicialmente, mas geram um Projétil Espectral, que permanece e é disparado após um curto período, caso novos Projéteis Espectrais não sejam criados. Não funciona com habilidades de [Channelling|canalização], salto ou que disparam [Projectile|projéteis] do alto.",
+  "description_fr": "Supports [Bow] or [Spear] [Projectile] [Attack|Attacks] you use yourself. Supported Skills deal lower damage initially, but generate a Spectral Projectile which will linger and fire a short duration after no new Spectral Projectiles have been created. Cannot Support [Channelling] Skills, Leaping Skills, or Skills which rain [Projectile|Projectiles] from above.",
+  "description_de": "Unterstützt [Projectile|Projektil][Attack|angriffe] mit [Bow|Bögen] oder [Spear|Speeren], die Ihr selbst benutzt. Unterstützte Fertigkeiten verursachen anfänglich weniger Schaden, aber erzeugen ein Spektralprojektil, das für eine kurze Dauer verbleibt und feuert, nachdem keine neuen Spektralprojektile erzeugt wurden. Kann keine [Channelling|Kanalisierungs]fertigkeiten, Sprungfertigkeiten oder Fertigkeiten unterstützen, die [Projectile|Projektile] von oben herabregnen lassen.",
+  "description_ru": "Усиливает [Attack|атаки] [Projectile|снарядами] [Bow|луком] или [Spear|копьём], которые вы используете самостоятельно. Усиленные умения наносят изначально сниженный урон, но создают призрачный снаряд, который существует некоторое время и будет выпущен вскоре после того, как перестанут создаваться новые призрачные снаряды. Не может усиливать [Channelling|поддерживаемые] умения, умения прыжка и умения, создающие дождь из [Projectile|снарядов].",
+  "description_ja": "プレイヤー自身が使用する[Bow|弓]または[Spear|スピア]の[Projectile|投射物][Attack|アタック]をサポートする。サポートされたスキルは最初のダメージが低下するが、スペクトラル投射物を生成する。スペクトラル投射物はその場に残り、新たなスペクトラル投射物が生成されなくなってから短時間後に発射される。[Channelling|チャネリング]スキル、リープスキル、または上空から[Projectile|投射物]を降らせるスキルはサポートできない。",
+  "description_ko": "직접 사용하는 [Bow|활] 또는 [Spear|창] [Attack|공격]에 적용됩니다. 보조 대상 스킬이 처음에는 더 낮은 피해를 주지만, 영체 투사체를 생성합니다. 영체 투사체는 그 자리에 있다가 영체 투사체가 새로 생성되지 않으면 잠시 후에 발사됩니다. [Channelling|집중 유지] 스킬, 도약 스킬, 또는 [Projectile|투사체]가 위에서 쏟아지게 하는 스킬에는 적용되지 않습니다.",
+  "description_th": "ใช้เสริมการ[Attack|โจมตี][Projectile|โพรเจกไทล์]ด้วย[Bow|ธนู]หรือ[Spear|หอก]ที่คุณใช้ด้วยตัวเอง เพื่อให้สกิลนี้สร้างความเสียหายต่ำลงในตอนแรก แต่สร้างโพรเจกไทล์เงาที่จะดำรงอยู่และยิงออกมาในระยะเวลาสั้นๆ หลังจากที่ไม่มีการสร้างโพรเจกไทล์เงาขึ้นมาใหม่\r\nไม่สามารถเสริม สกิล[Channelling|แชนเนล], สกิลกระโจน หรือสกิลที่โปรย[Projectile|โพรเจกไทล์]ลงมาจากเบื้องบน ได้",
+  "description_zh": "輔助由你自身使用的[Bow|弓]或[Spear|長矛][Projectile|投射物][Attack|攻擊]。被輔助的技能初始會造成較低傷害，但會產生會短暫滯延的靈體投射物，並在一段時間內不再產生新的靈體投射物時發射。無法輔助[Channelling|引導]技能、跳躍技能，或從上方降下[Projectile|投射物]的技能。",
+  "description_tr": "Doğrudan kullandığın [Bow|yay] veya [Spear|mızrak] [Projectile|atış] [Attack|saldırılarını] destekler. Desteklenen yetenekler ilk başta daha az hasar verir ancak bir spektral atış üretir; bu atışlar havada asılı kalır ve yeni bir spektral atış oluşturulmadıktan kısa bir süre sonra fırlatılır. [Channelling|Odaklanma] yeteneklerini, sıçrama yeteneklerini veya yukarıdan [Projectile|atış] yağdıran yetenekleri destekleyemez.",
+  "icon": "Art/2DArt/SkillIcons/Support/SpectralArrowsSupport.dds",
+  "family": [
+   "SpectralVolley"
+  ],
+  "lineage": false,
+  "require": [
+   "Bow",
+   "Attack",
+   "AND",
+   "Spear",
+   "Projectile",
+   "AND",
+   "Attack",
+   "AND",
+   "OR"
+  ],
+  "exclude": [
+   "UsedByProxy",
+   "Triggered",
+   "Persistent",
+   "Rain",
+   "Channel",
+   "Jumping"
+  ],
+  "adds": [],
+  "gems_only": false
+ },
+ {
+  "name": "Spectral Staggershot",
+  "name_es": "Disparo desestabilizador espectral",
+  "name_pt": "Disparo Vertiginoso Espectral",
+  "name_fr": "Tir spectral cadencé",
+  "name_de": "Spektraler Verzugsschuss",
+  "name_ru": "Призрачная пальба",
+  "name_ja": "スペクトラルスタッガーショット",
+  "name_ko": "영체 순차사격",
+  "name_th": "Spectral Staggershot",
+  "name_zh": "靈體錯射",
+  "name_tr": "Spektral Sarsıcı Atış",
+  "id": "Metadata/Items/Gems/SupportGemSpectralStaggershot",
+  "kind": "support",
+  "tier": 5,
+  "source": "gem_cutting",
+  "tags": [
+   "attack",
+   "projectile",
+   "support"
+  ],
+  "attr": {
+   "str": 0,
+   "dex": 100,
+   "int": 0
+  },
+  "skill_gems_index": 1320,
+  "socket_icon": "Art/2DItems/Gems/New/NewSupport/SpectralArrowsSupportGem.dds",
+  "description": "Supports [Bow] or [Spear] [Projectile] [Attack|Attacks] you use yourself. Supported Skills generate Spectral Projectiles, which will linger and fire a short duration after no new Spectral Projectiles have been created. Spectral Projectiles have a delay between each shot fired. Cannot Support [Channelling] Skills, Leaping Skills, or Skills which rain [Projectile|Projectiles] from above.",
+  "description_es": "Asiste [Attack|ataques] de [Projectile|proyectiles] de [Bow|arcos] o [Spear|lanzas] que usas tú mismo. Las habilidades asistidas generan proyectiles espectrales que persisten y se disparan un corto tiempo después de que no se hayan creado nuevos proyectiles espectrales. Los proyectiles espectrales tienen una demora entre cada disparo. No puede asistir habilidades de [Channelling|canalización], habilidades de salto ni habilidades que hagan llover [Projectile|proyectiles] desde arriba. ",
+  "description_pt": "Reforça [Attack|ataques] de [Projectile|projétil] de [Bow|arco] ou [Spear|lança] usados por você. Essas habilidades geram Projéteis Espectrais, que permanecem e são disparados após um curto período, caso novos Projéteis Espectrais não sejam criados. Os Projéteis Espectrais têm um intervalo entre cada disparo. Não funciona com habilidades de [Channelling|canalização], salto ou que disparam [Projectile|projéteis] do alto.",
+  "description_fr": "Supports [Bow] or [Spear] [Projectile] [Attack|Attacks] you use yourself. Supported Skills generate Spectral Projectiles, which will linger and fire a short duration after no new Spectral Projectiles have been created. Spectral Projectiles have a delay between each shot fired. Cannot Support [Channelling] Skills, Leaping Skills, or Skills which rain [Projectile|Projectiles] from above.",
+  "description_de": "Unterstützt [Projectile|Projektil][Attack|angriffe] mit [Bow|Bögen] oder [Spear|Speeren], die Ihr selbst benutzt. Unterstützte Fertigkeiten erzeugen Spektralprojektile, die für eine kurze Dauer verbleiben und feuern, nachdem keine neuen Spektralprojektile erzeugt wurden. Spektralprojektile haben eine Verzögerung zwischen jedem abgefeuerten Schuss. Kann keine [Channelling|Kanalisierungs]fertigkeiten, Sprungfertigkeiten oder Fertigkeiten unterstützen, die [Projectile|Projektile] von oben herabregnen lassen.",
+  "description_ru": "Усиливает [Attack|атаки] [Projectile|снарядами] [Bow|луком] или [Spear|копьём], которые вы используете самостоятельно. Усиленные умения создают призрачные снаряды, которые существуют некоторое время и будут выпущены вскоре после того, как перестанут создаваться новые призрачные снаряды. У призрачных снарядов есть задержка между выстрелами. Не может усиливать [Channelling|поддерживаемые] умения, умения прыжка и умения, создающие дождь из [Projectile|снарядов].",
+  "description_ja": "プレイヤー自身が使用する[Bow|弓]または[Spear|スピア]の[Projectile|投射物][Attack|アタック]をサポートする。サポートされたスキルはスペクトラル投射物を生成する。スペクトラル投射物はその場に残り、新たなスペクトラル投射物が生成されなくなってから短時間後に発射される。スペクトラル投射物は1発ごとに一定の発射間隔がある。[Channelling|チャネリング]スキル、リープスキル、または上空から[Projectile|投射物]を降らせるスキルはサポートできない。",
+  "description_ko": "직접 사용하는 [Bow|활] 또는 [Spear|창] [Attack|공격]에 적용됩니다. 보조 대상 스킬이 영체 투사체를 생성합니다. 영체 투사체는 그 자리에 있다가 영체 투사체가 새로 생성되지 않으면 잠시 후에 발사됩니다. 영체 투사체 발사 사이에 일정 지연시간이 적용됩니다. [Channelling|집중 유지] 스킬, 도약 스킬, 또는 [Projectile|투사체]가 위에서 쏟아지게 하는 스킬에는 적용되지 않습니다.",
+  "description_th": "ใช้เสริมการ[Attack|โจมตี][Projectile|โพรเจกไทล์]ด้วย[Bow|ธนู]หรือ[Spear|หอก]ที่คุณใช้ด้วยตัวเอง เพื่อให้สกิลนี้สร้างโพรเจกไทล์เงาที่จะดำรงอยู่และยิงออกมาในระยะเวลาสั้นๆ หลังจากที่ไม่มีการสร้างโพรเจกไทล์เงาขึ้นมาใหม่ โพรเจกไทล์เงาจะมีระยะเวลาสั้นๆ ระหว่างการยิงแต่ละลูก\r\nไม่สามารถเสริม สกิล[Channelling|แชนเนล], สกิลกระโจน หรือสกิลที่โปรย[Projectile|โพรเจกไทล์]ลงมาจากเบื้องบน ได้",
+  "description_zh": "輔助由你自身使用的[Bow|弓]或[Spear|長矛][Projectile|投射物][Attack|攻擊]。被輔助的技能會產生會短暫滯延的靈體投射物，並在一段時間內不再產生新的靈體投射物時發射。每個發射的靈體投射物之間都會有短暫延遲。無法輔助[Channelling|引導]技能、跳躍技能，或從上方降下[Projectile|投射物]的技能。",
+  "description_tr": "Doğrudan kullandığın [Bow|yay] veya [Spear|mızrak] [Projectile|atış] [Attack|saldırılarını] destekler. Desteklenen yetenekler bir spektral atış üretir; bu atışlar havada asılı kalır ve yeni bir spektral atış oluşturulmadıktan kısa bir süre sonra fırlatılır. Spektral atışlar, her fırlatılan atış arasında bir gecikmeye sahiptir. [Channelling|Odaklanma] yeteneklerini, sıçrama yeteneklerini veya yukarıdan [Projectile|atış] yağdıran yetenekleri destekleyemez.",
+  "icon": "Art/2DArt/SkillIcons/Support/SpectralArrowsSupport.dds",
+  "family": [
+   "SpectralVolley"
+  ],
+  "lineage": false,
+  "require": [
+   "Bow",
+   "Attack",
+   "AND",
+   "Spear",
+   "Projectile",
+   "AND",
+   "Attack",
+   "AND",
+   "OR"
+  ],
+  "exclude": [
+   "UsedByProxy",
+   "Triggered",
+   "Persistent",
+   "Rain",
+   "Channel",
+   "Jumping"
+  ],
+  "adds": [],
+  "gems_only": false
+ },
+ {
   "name": "Durability II",
   "name_es": "Durabilidad II",
   "name_pt": "Durabilidade II",
@@ -61927,15 +62499,15 @@
  },
  {
   "name": "Decay",
-  "name_es": "Asistencia de decaimiento",
-  "name_pt": "Podridão (Reforço)",
-  "name_fr": "Décomposition",
-  "name_de": "Unterstützung: Verfall",
+  "name_es": "Decaimiento",
+  "name_pt": "Podridão",
+  "name_fr": "Décomposition ",
+  "name_de": "Verfall",
   "name_ru": "Тлен",
-  "name_ja": "腐敗サポート",
+  "name_ja": "腐敗",
   "name_ko": "부패",
-  "name_th": "Decay Support",
-  "name_zh": "腐化輔助",
+  "name_th": "Decay",
+  "name_zh": "衰敗",
   "name_tr": "Çürüme Desteği",
   "id": "Metadata/Items/Gems/SupportGemDecay",
   "kind": "support",
@@ -62471,6 +63043,121 @@
   "gems_only": false
  },
  {
+  "name": "Dismember II",
+  "name_es": "Desmembrar II",
+  "name_pt": "Desmembrar II",
+  "name_fr": "Démembrement II",
+  "name_de": "Zerstückeln II",
+  "name_ru": "Расчленение II",
+  "name_ja": "死体切断 II",
+  "name_ko": "해체 II",
+  "name_th": "Dismember II",
+  "name_zh": "肢解 II",
+  "name_tr": "Parçalara Ayırma II",
+  "id": "Metadata/Items/Gems/SupportGemDismemberTwo",
+  "kind": "support",
+  "tier": 3,
+  "source": "gem_cutting",
+  "tags": [
+   "area",
+   "attack",
+   "fragment",
+   "grants_active_skill",
+   "physical",
+   "projectile",
+   "support",
+   "trigger"
+  ],
+  "attr": {
+   "str": 0,
+   "dex": 100,
+   "int": 0
+  },
+  "skill_gems_index": 1335,
+  "socket_icon": "Art/2DItems/Gems/New/NewSupport/FleshFragmentsSupportGem.dds",
+  "description": "Supports [Attack|Attacks] you use yourself that [Hit], causing them to carve Flesh Chunks from targets they [Dismember].",
+  "description_es": "Asiste [Attack|ataques] que usas tú mismo y que [Hit|impactan] para que corten trozos de carne de los objetivos a los que [Dismember|desmiembran].",
+  "description_pt": "Reforça [Attack|ataques] capazes de [Hit|atingir] usados por você, fazendo com que eles arranquem Pedaços de Carne dos alvos [Dismember|desmembrados].",
+  "description_fr": "Supports [Attack|Attacks] you use yourself that [Hit], causing them to carve Flesh Chunks from targets they [Dismember].",
+  "description_de": "Unterstützt [Attack|Angriffe], die Ihr selbst benutzt und die [Hit|treffen] und bewirkt, dass diese Fleischfetzen von Zielen schneiden, die sie [Dismember|zerstückeln].",
+  "description_ru": "Усиливает самостоятельно используемые вами [Attack|атаки], [Hit|наносящие удары], и заставляет их отсекать куски плоти от целей, которых они [Dismember|расчленяют].",
+  "description_ja": "プレイヤー自身が使用し、[Hit|ヒット]を与える[Attack|アタック]をサポートし、そのスキルで[Bleeding|出血]を付与した時に対象から肉塊を削り出すようにする。",
+  "description_ko": "직접 사용하고 [Hit|명중]하는 [Attack|공격]에 적용되어, [Dismember|해체]하는 대상에게서 살점 덩어리를 잘라 내게 합니다.",
+  "description_th": "ใช้เสริมสกิล[Attack|โจมตี]ที่[Hit|ปะทะ]ได้ที่คุณใช้ด้วยตัวเอง ทำให้การ[Dismember|ชำแหละ]ของสกิลนี้ทำการผ่าชิ้นเนื้อออกมาจากเป้าหมาย",
+  "description_zh": "輔助會[Hit|擊中]的[Attack|攻擊]，使其在[Dismember|肢解]目標時從其身上割下血肉塊。",
+  "description_tr": "Doğrudan kullandığın [Hit|vuruş] yapan [Attack|saldırıları] destekler, [Dismember|parçalara ayırdığı] hedeflerden iri et parçaları koparmalarını sağlar.",
+  "icon": "Art/2DArt/SkillIcons/Support/FleshFragmentsSupport.dds",
+  "family": [
+   "Dismember"
+  ],
+  "lineage": false,
+  "require": [
+   "Attack",
+   "Hit",
+   "AND"
+  ],
+  "exclude": [
+   "Persistent",
+   "Triggered",
+   "UsedByProxy"
+  ],
+  "adds": [],
+  "gems_only": false
+ },
+ {
+  "name": "Growing Storm",
+  "name_es": "Tormenta expansiva",
+  "name_pt": "Tempestade Crescente",
+  "name_fr": "Tempête grandissante",
+  "name_de": "Aufziehender Sturm",
+  "name_ru": "Растущая буря",
+  "name_ja": "成長する嵐",
+  "name_ko": "커지는 폭풍",
+  "name_th": "Growing Storm",
+  "name_zh": "成長風暴",
+  "name_tr": "Büyüyen Fırtına",
+  "id": "Metadata/Items/Gems/SupportGemGrowingStorms",
+  "kind": "support",
+  "tier": 4,
+  "source": "gem_cutting",
+  "tags": [
+   "area",
+   "storm",
+   "support"
+  ],
+  "attr": {
+   "str": 0,
+   "dex": 0,
+   "int": 100
+  },
+  "skill_gems_index": 1336,
+  "socket_icon": "Art/2DItems/Gems/New/NewSupport/GrowingStormsSupportGem.dds",
+  "description": "Supports [Storm] Skills, causing them to increase in area every second.",
+  "description_es": "Asiste habilidades de [Storm|tormenta] para que su área aumente cada segundo.",
+  "description_pt": "Reforça habilidades de [Storm|tempestade], fazendo com que sua área aumente a cada segundo.",
+  "description_fr": "Supports [Storm] Skills, causing them to increase in area every second.",
+  "description_de": "Unterstützt [Storm|Sturm]-Fertigkeiten, wodurch diese jede Sekunde an Wirkungsbereich zunehmen.",
+  "description_ru": "Усиливает умения [Storm|бурь], увеличивая их область действия каждую секунду.",
+  "description_ja": "[Storm|ストーム]スキルをサポートし、毎秒範囲が増加するようにする。",
+  "description_ko": "[Storm|폭풍] 스킬에 적용되어, 보조 대상 스킬의 범위가 1초마다 증가하게 합니다.",
+  "description_th": "ใช้เสริมสกิล[Storm|พายุ] เพื่อให้สกิลนี้มีพื้นที่เพิ่มขึ้นทุกวินาที",
+  "description_zh": "輔助[Storm|風暴]技能，使其範圍每秒擴大。",
+  "description_tr": "[Storm|Fırtına] yeteneklerini destekler, her saniye alanda büyümelerini sağlar.",
+  "icon": "Art/2DArt/SkillIcons/Support/GrowingStormsSupport.dds",
+  "family": [
+   "IncreasedAreaOfEffect"
+  ],
+  "lineage": false,
+  "require": [
+   "Area",
+   "Storm",
+   "AND"
+  ],
+  "exclude": [],
+  "adds": [],
+  "gems_only": false
+ },
+ {
   "name": "Puppet Master I",
   "name_es": "Titiritero I",
   "name_pt": "Mestre das Marionetes I",
@@ -62577,6 +63264,60 @@
   "gems_only": false
  },
  {
+  "name": "Unstable Ground",
+  "name_es": "Suelo inestable",
+  "name_pt": "Chão Instável",
+  "name_fr": "Sol instable",
+  "name_de": "Instabiler Boden",
+  "name_ru": "Неустойчивая земля",
+  "name_ja": "不安定な領域",
+  "name_ko": "불안정한 지대",
+  "name_th": "Unstable Ground",
+  "name_zh": "不穩定地面",
+  "name_tr": "Dengesiz Zemin",
+  "id": "Metadata/Items/Gems/SupportGemUnstableGround",
+  "kind": "support",
+  "tier": 1,
+  "source": "gem_cutting",
+  "tags": [
+   "attack",
+   "melee",
+   "slam",
+   "support"
+  ],
+  "attr": {
+   "str": 100,
+   "dex": 0,
+   "int": 0
+  },
+  "skill_gems_index": 1339,
+  "socket_icon": "Art/2DItems/Gems/New/NewSupport/UnstableGroundSupportGem.dds",
+  "description": "Supports [Slam|Slams], causing [JaggedGround|Jagged Ground] they create to increase the damage taken by enemies standing on it.",
+  "description_es": "Asiste [Slam|embates] para que el [JaggedGround|suelo irregular] que crean aumente el daño que reciben los enemigos que estén sobre él.",
+  "description_pt": "Reforça [Slam|pancadas]. O [JaggedGround|chão de estacas] criado por elas aumenta o dano sofrido pelos inimigos.",
+  "description_fr": "Supports [Slam|Slams], causing [JaggedGround|Jagged Ground] they create to increase the damage taken by enemies standing on it.",
+  "description_de": "Unterstützt [Slam|Hiebe] und bewirkt, dass [JaggedGround|zerklüfteter Boden], den sie erzeugen, den erlittenen Schaden von Gegnern erhöht, die darauf stehen.",
+  "description_ru": "Усиливает [Slam|мощные удары]. Созданная усиленными умениями [JaggedGround|вздыбленная земля] увеличивает урон, получаемый стоящими на ней врагами. ",
+  "description_ja": "[Slam|スラム]スキルをサポートする。サポートされた[Slam|スラム]スキルによって生成された[JaggedGround|ギザギザ領域]は、その中に立つ敵が受けるダメージを増加させる。",
+  "description_ko": "[Slam|강타]에 적용됩니다. 보조 대상 강타가 생성하는 [JaggedGround|요철 지대]가 위에 있는 적들이 받는 피해를 증가시킵니다.",
+  "description_th": "ใช้เสริมสกิล[Slam|ทุบ] เพื่อให้[JaggedGround|พื้นหยัก]ที่สร้างจากสกิลนี้เพิ่มความเสียหายที่ศัตรูบนพื้นนี้ได้รับ",
+  "description_zh": "輔助[Slam|重擊]技能。由被輔助的[Slam|重擊]技能所產生的[JaggedGround|碎裂地面]會增加目標承受的傷害。",
+  "description_tr": "[Slam|Çarpmaları] destekler, oluşturdukları [JaggedGround|kırılmış zemin] üzerinde duran düşmanların aldığı hasarı artırmasını sağlar.",
+  "icon": "Art/2DArt/SkillIcons/Support/JaggedGroundSupport.dds",
+  "family": [
+   "JaggedGround"
+  ],
+  "lineage": false,
+  "require": [
+   "Slam"
+  ],
+  "exclude": [
+   "CannotCreateJaggedGround"
+  ],
+  "adds": [],
+  "gems_only": false
+ },
+ {
   "name": "Keeper of the Flame",
   "name_es": "Protector de la Llama",
   "name_pt": "Protetor da Chama",
@@ -62640,6 +63381,233 @@
   "nodes": [
    "18826"
   ]
+ },
+ {
+  "name": "Escalating Totems",
+  "name_es": "Tótems intensificadores",
+  "name_pt": "Totens Ascendentes",
+  "name_fr": "Intensification totémique",
+  "name_de": "Eskalierende Totems",
+  "name_ru": "Растущие тотемы",
+  "name_ja": "増幅するトーテム",
+  "name_ko": "격화되는 토템",
+  "name_th": "Escalating Totems",
+  "name_zh": "劇化圖騰",
+  "name_tr": "Güçlenen Totemler",
+  "id": "Metadata/Items/Gems/SupportGemEscalatingTotems",
+  "kind": "support",
+  "tier": 3,
+  "source": "gem_cutting",
+  "tags": [
+   "support",
+   "totem"
+  ],
+  "attr": {
+   "str": 100,
+   "dex": 0,
+   "int": 0
+  },
+  "skill_gems_index": 1341,
+  "socket_icon": "Art/2DItems/Gems/New/NewSupport/TotemPlacementSpeedSupportGem.dds",
+  "description": "Supports Skills which create [Totem|Totems], causing [Totem|Totems] they create to have increased duration and have their [SkillSpeed|Skill Speed] increase over time. ",
+  "description_es": "Asiste habilidades que crean [Totem|tótems] para que los [Totem|tótems] que crean tengan la duración aumentada y que la [SkillSpeed|velocidad de sus habilidades] aumente con el tiempo.",
+  "description_pt": "Reforça habilidades que criam [Totem|totens], fazendo com que os [Totem|totens] tenham duração aumentada e [SkillSpeed|velocidade de habilidade] crescente ao longo do tempo.",
+  "description_fr": "Supports Skills which create [Totem|Totems], causing [Totem|Totems] they create to have increased duration and have their [SkillSpeed|Skill Speed] increase over time. ",
+  "description_de": "Unterstützt Fertigkeiten, die [Totem|Totems] erzeugen, wodurch [Totem|Totems], die durch diese Fertigkeit erzeugt wurden, über eine erhöhte Dauer verfügen und ihre [SkillSpeed|Fertigkeitengeschwindigkeit] über Zeit zunimmt.",
+  "description_ru": "Усиливает умения, создающие [Totem|тотемы]. Созданные усиленными умениями [Totem|тотемы] действуют дольше, а их [SkillSpeed|скорость умений] постепенно повышается.",
+  "description_ja": "[Totem|トーテム]を生成するスキルをサポートし、生成された[Totem|トーテム]の持続時間を増加させ、時間経過とともにその[SkillSpeed|スキルスピード]を増加させる。",
+  "description_ko": "[Totem|토템]을 생성하는 스킬에 적용됩니다. 보조 대상 스킬로 생성된 [Totem|토템]의 지속시간이 증가하고, 그러한 토템의 [SkillSpeed|스킬 속도]도 점차 증가합니다.",
+  "description_th": "ใช้เสริมสกิลที่สร้าง[Totem|โทเทม] เพื่อให้[Totem|โทเทม]ที่สร้างด้วยสกิลนี้มีระยะเวลาเพิ่มขึ้น และมี[SkillSpeed|ความเร็วในการใช้สกิล]เพิ่มขึ้นอย่างต่อเนื่อง",
+  "description_zh": "輔助會生成[Totem|圖騰]的技能，使其生成的[Totem|圖騰]增加持續時間，並使其[SkillSpeed|技能速度]隨時間增加。",
+  "description_tr": "[Totem|Totem] oluşturan yetenekleri destekler, oluşturdukları [Totem|totemlerin] artırılmış süreye sahip olmasını ve [SkillSpeed|yetenek hızlarının] zamanla artmasını sağlar. ",
+  "icon": "Art/2DArt/SkillIcons/Support/TotemPlacementSpeedSupport.dds",
+  "family": [],
+  "lineage": false,
+  "require": [
+   "SummonsTotem"
+  ],
+  "exclude": [],
+  "adds": [],
+  "gems_only": false
+ },
+ {
+  "name": "Ngamahu's Fire",
+  "name_es": "Fuego de Ngamahu",
+  "name_pt": "Fogo de Ngamahu",
+  "name_fr": "Feu de Ngamahu",
+  "name_de": "Ngamahus Feuer",
+  "name_ru": "Огонь Нгамаху",
+  "name_ja": "ナマフの炎",
+  "name_ko": "나마후의 불",
+  "name_th": "Ngamahu's Fire",
+  "name_zh": "拿瑪乎之火",
+  "name_tr": "Ngamahu'nun Ateşi",
+  "id": "Metadata/Items/Gems/SupportGemNgamahusFire",
+  "kind": "support",
+  "tier": 0,
+  "source": "lineage_drop",
+  "tags": [
+   "fire",
+   "lineage",
+   "spell",
+   "support"
+  ],
+  "attr": {
+   "str": 100,
+   "dex": 0,
+   "int": 0
+  },
+  "skill_gems_index": 1342,
+  "socket_icon": "Art/2DItems/Gems/New/NewSupport/Lineage/NgamahusFire.dds",
+  "description": "Supports [Fire] [Spell|Spells] you cast yourself, causing them to consume an [Charges|Endurance Charge] if possible to provide a powerful [AncestralBoost|Ancestral Boost].",
+  "description_es": "Asiste [Spell|hechizos] de [Fire|fuego] que usas tú mismo para que consuma una [Charges|carga de aguante], si es posible, para proporcionar una [AncestralBoost|potenciación ancestral] poderosa.",
+  "description_pt": "Reforça [Spell|magias] de [Fire|fogo] conjuradas por você, fazendo com que consumam uma [Charges|carga de tolerância], se possível, para conceder um poderoso [AncestralBoost|Impulso Ancestral].",
+  "description_fr": "Supports [Fire] [Spell|Spells] you cast yourself, causing them to consume an [Charges|Endurance Charge] if possible to provide a powerful [AncestralBoost|Ancestral Boost].",
+  "description_de": "Unterstützt [Fire|Feuer]-[Spell|Zauber], die Ihr selbst wirkt, und lässt diese eine [Charges|Widerstands-Ladung] verbrauchen, um eine mächtige [AncestralBoost|Ahnenverstärkung] zu gewähren.",
+  "description_ru": "Усиливает [Spell|чары] [Fire|огня], которые вы сотворяете самостоятельно, заставляя их по возможности поглощать [Charges|заряд выносливости] и предоставлять мощную [AncestralBoost|подпитку предками].",
+  "description_ja": "自身で使用する[Fire|火]の[Spell|スペル]スキルをサポートし、可能ならば[Charges|エンデュランスチャージ]を1個消費して強力な[AncestralBoost|先祖の加護]を付与する。",
+  "description_ko": "직접 시전하는 [Fire|화염] [Spell|주문]에 적용됩니다. 보조 대상 주문이 가능할 경우 [Charges|인내 충전]을 소모하여 강력한 [AncestralBoost|선대의 힘 증폭]을 제공합니다.",
+  "description_th": "ใช้เสริม[Spell|สกิลเวท][Fire|ไฟ]ที่คุณร่ายด้วยตัวเอง เพื่อให้สกิลนี้กลืนกิน [Charges|Endurance Charge] เพื่อได้[AncestralBoost|พลังจากบรรพชน]อันทรงพลัง",
+  "description_zh": "輔助由你自身使用的[Fire|火焰][Spell|法術]，使其若允許，則會消耗一顆[Charges|耐力球]以受到[AncestralBoost|先祖強化]。",
+  "description_tr": "Doğrudan kullandığın [Fire|ateş] [Spell|büyülerini] destekler, güçlü bir [AncestralBoost|atasal geliştirme] sağlamak için mümkün olduğunda bir [Charges|dayanıklılık yükü] tüketmelerini sağlar.",
+  "icon": "Art/2DItems/Gems/New/NewSupport/Lineage/NgamahusFire.dds",
+  "family": [
+   "FistOfWar"
+  ],
+  "lineage": true,
+  "require": [
+   "Hit",
+   "Spell",
+   "Fire",
+   "AND",
+   "AND"
+  ],
+  "exclude": [
+   "UsedByProxy",
+   "Triggered",
+   "Persistent"
+  ],
+  "adds": [],
+  "gems_only": false
+ },
+ {
+  "name": "Ancestral Inferno",
+  "name_es": "Infierno ancestral",
+  "name_pt": "Inferno Ancestral",
+  "name_fr": "Brasier ancestral",
+  "name_de": "Ahnenverstärktes Inferno",
+  "name_ru": "Пожарище предков",
+  "name_ja": "先祖の業火",
+  "name_ko": "선대의 지옥불",
+  "name_th": "Ancestral Inferno",
+  "name_zh": "先祖煉獄",
+  "name_tr": "Atasal Cehennem",
+  "id": "Metadata/Items/Gems/SupportGemFireAncestralBoost",
+  "kind": "support",
+  "tier": 4,
+  "source": "gem_cutting",
+  "tags": [
+   "fire",
+   "spell",
+   "support"
+  ],
+  "attr": {
+   "str": 100,
+   "dex": 0,
+   "int": 0
+  },
+  "skill_gems_index": 1343,
+  "socket_icon": "Art/2DItems/Gems/New/NewSupport/InfernalAncestorsSupportGem.dds",
+  "description": "Supports [Fire] [Spell|Spells] you cast yourself, providing a powerful [AncestralBoost|Ancestral Boost] every few seconds.",
+  "description_es": "Asiste [Spell|hechizos] de [Fire|fuego] que usas tú mismo para que reciban una [AncestralBoost|potenciación ancestral] poderosa cada pocos segundos. ",
+  "description_pt": "Reforça [Spell|magias] de [Fire|fogo] conjuradas por você, concedendo um poderoso [AncestralBoost|Impulso Ancestral] a cada alguns segundos.",
+  "description_fr": "Supports [Fire] [Spell|Spells] you cast yourself, providing a powerful [AncestralBoost|Ancestral Boost] every few seconds.",
+  "description_de": "Unterstützt [Fire|Feuer]-[Spell|Zauber], die Ihr selbst wirkt, und gewährt alle paar Sekunden eine mächtige [AncestralBoost|Ahnenverstärkung].",
+  "description_ru": "Усиливает [Spell|чары] [Fire|огня], которые вы сотворяете самостоятельно, даруя мощную [AncestralBoost|подпитку предками] каждые несколько секунд.",
+  "description_ja": "自身で使用する[Fire|火]の[Spell|スペル]スキルをサポートし、数秒ごとに強力な[AncestralBoost|先祖の加護]を付与する。",
+  "description_ko": "직접 시전하는 [Fire|화염] [Spell|주문]에 적용되어, 몇 초마다 강력한 [AncestralBoost|선대의 힘 증폭]을 부여합니다.",
+  "description_th": "ใช้เสริม[Spell|สกิลเวท][Fire|ไฟ]ที่คุณร่ายด้วยตัวเอง เพื่อให้สกิลนี้ได้[AncestralBoost|พลังจากบรรพชน]อันทรงพลังเป็นพักๆ",
+  "description_zh": "輔助你親自使用的[Fire|火焰][Spell|法術技能]，每隔幾秒會受到[AncestralBoost|先祖強化]。",
+  "description_tr": "Doğrudan kullandığın [Fire|ateş] [Spell|büyülerini] destekler, birkaç saniyede bir güçlü bir [AncestralBoost|atasal geliştirme] sağlar.",
+  "icon": "Art/2DArt/SkillIcons/Support/InfernalAncestorsSupport.dds",
+  "family": [
+   "FistOfWar"
+  ],
+  "lineage": false,
+  "require": [
+   "Hit",
+   "Spell",
+   "Fire",
+   "AND",
+   "AND"
+  ],
+  "exclude": [
+   "UsedByProxy",
+   "Triggered",
+   "Persistent"
+  ],
+  "adds": [],
+  "gems_only": false
+ },
+ {
+  "name": "Sevira's Devotion",
+  "name_es": "Devoción de Sevira",
+  "name_pt": "Devoção de Sevira",
+  "name_fr": "Dévotion de Sévira",
+  "name_de": "Seviras Hingabe",
+  "name_ru": "Преданность Севиры",
+  "name_ja": "セヴィラの献身",
+  "name_ko": "세비라의 헌신",
+  "name_th": "Sevira's Devotion",
+  "name_zh": "瑟薇拉的虔誠",
+  "name_tr": "Kan Novası",
+  "id": "Metadata/Items/Gems/SupportGemSevirasDevotion",
+  "kind": "support",
+  "tier": 0,
+  "source": "lineage_drop",
+  "tags": [
+   "area",
+   "attack",
+   "duration",
+   "grants_active_skill",
+   "lineage",
+   "physical",
+   "support",
+   "trigger"
+  ],
+  "attr": {
+   "str": 100,
+   "dex": 0,
+   "int": 0
+  },
+  "skill_gems_index": 1344,
+  "socket_icon": "Art/2DItems/Gems/New/NewSupport/Lineage/SevirasDevotion.dds",
+  "description": "Supports [Attack|Attacks] that [Hit], triggering Blood Nova from the struck enemy.",
+  "description_es": "Asiste [Attack|ataques] que [Hit|impactan] para que activen Nova de sangre desde el enemigo golpeado.",
+  "description_pt": "Reforça [Attack|ataques] capazes de [Hit|atingir], ativando Nova de Sangue a partir do inimigo atingido.",
+  "description_fr": "Supports [Attack|Attacks] that [Hit], triggering Blood Nova from the struck enemy.",
+  "description_de": "Unterstützt [Attack|Angriffe], die [Hit|treffen] und löst vom getroffenen Gegner eine Blutnova aus.",
+  "description_ru": "Усиливает [Attack|атаки], [Hit|наносящие удары], вызывая срабатывание Кровавого кольца вокруг поражённого врага. Кровавое кольцо поглощает 25% от вашего текущего здоровья и наносит равное количество базового [Physical|физического] урона от [Attack|атак], не используя урон от вашего [MartialWeapon|оружия], и оставляет лужу [BloodGround|кровавой земли].",
+  "description_ja": "[Hit|ヒット]を与える[Attack|アタック]をサポートし、攻撃を受けた敵の周囲にブラッドノヴァをトリガーする。",
+  "description_ko": "[Hit|명중]하는 [Attack|공격]에 적용되어, 명중당한 적에게서 피 폭발을 발동시킵니다.",
+  "description_th": "ใช้เสริมการ[Attack|โจมตี]ที่[Hit|ปะทะ]ได้ เพื่อทริกเกอร์ โลหิตกระจาย (Blood Nova) จากศัตรูที่ถูกปะทะ",
+  "description_zh": "輔助會造成[Hit|擊中]的[Attack|攻擊]，從被擊中的敵人身上觸發鮮血新星。",
+  "description_tr": "[Hit|Vuruş] yapan [Attack|saldırıları] destekler, vurulan düşmanın etrafında kan novası tetikler. Kan novası, [MartialWeapon|silah] hasarını kullanmadan, temel [Physical|fiziksel] [Attack|saldırı] hasarına eşit miktarda hasar vermek için mevcut canının %25'ini tüketir ve [BloodGround|kan zemini] birikintisi bırakır.",
+  "icon": "Art/2DItems/Gems/New/NewSupport/Lineage/SevirasDevotion.dds",
+  "family": [
+   "SevirasDevotion"
+  ],
+  "lineage": true,
+  "require": [
+   "Attack",
+   "Hit",
+   "AND"
+  ],
+  "exclude": [
+   "SkillGrantedBySupport"
+  ],
+  "adds": [],
+  "gems_only": false
  },
  {
   "name": "Dreamer's Path",
@@ -62849,6 +63817,56 @@
    "Persistent",
    "AND"
   ],
+  "adds": [],
+  "gems_only": false
+ },
+ {
+  "name": "Viridi's Lead",
+  "name_es": "Guía de Viridi",
+  "name_pt": "Liderança de Viridi",
+  "name_fr": "Gouverne de Viridi",
+  "name_de": "Viridis Führung",
+  "name_ru": "Лидерство Вириди",
+  "name_ja": "ヴィリディの導き",
+  "name_ko": "비리디의 솔선",
+  "name_th": "Viridi's Lead",
+  "name_zh": "維里迪的指引",
+  "name_tr": "Viridi'nin Öncülüğü",
+  "id": "Metadata/Items/Gems/SupportGemLineageViridisLead",
+  "kind": "support",
+  "tier": 0,
+  "source": "lineage_drop",
+  "tags": [
+   "lineage",
+   "support"
+  ],
+  "attr": {
+   "str": 0,
+   "dex": 100,
+   "int": 0
+  },
+  "skill_gems_index": 1349,
+  "socket_icon": "Art/2DItems/Gems/New/NewSupport/Lineage/ViridisLead.dds",
+  "description": "Supports [Companion] Skills, causing the Companion to gain [Critical|Critical Hit Chance] and [CriticalDamageBonus|Critical damage Bonus] when you Critically Hit with an attack.",
+  "description_es": "Asiste habilidades de [Companion|compañeros] para que el compañero gane [Critical|probabilidad de impacto crítico] y [CriticalDamageBonus|bonificación de daño crítico] cuando [Critical|impactas críticamente] con un ataque.",
+  "description_pt": "Reforça habilidades de [Companion|companheiro], fazendo com que o companheiro ganhe uma chance de [Critical|golpe crítico] e [CriticalDamageBonus|bônus de dano crítico] ao causar um golpe crítico com um ataque.",
+  "description_fr": "Supports [Companion] Skills, causing the Companion to gain [Critical|Critical Hit Chance] and [CriticalDamageBonus|Critical damage Bonus] when you Critically Hit with an attack.",
+  "description_de": "Unterstützt [Companion|Gefährten]-Fertigkeiten, wodurch Gefährten [Critical|kritische Trefferchance] und [CriticalDamageBonus|Bonus für kritische Treffer] erhalten, wenn Ihr mit einem Angriff kritisch trefft.",
+  "description_ru": "Supports [Companion] Skills, causing the Companion to gain [Critical|Critical Hit Chance] and [CriticalDamageBonus|Critical damage Bonus] when you Critically Hit with an attack.",
+  "description_ja": "[Companion|コンパニオン]スキルをサポートし、プレイヤーがアタックでクリティカルヒットを与えた時にそのコンパニオンが[Critical|クリティカルヒット]率および[CriticalDamageBonus|クリティカルダメージボーナス]を獲得するようにする。",
+  "description_ko": "[Companion|반려수] 스킬에 적용되어, 플레이어가 공격으로 치명타 명중 시 반려수가 [Critical|치명타 명중 확률]과 [CriticalDamageBonus|치명타 피해 보너스]를 획득하게 합니다.",
+  "description_th": "ใช้เสริมสกิล[Companion|สหาย] เพื่อให้สหายมี[Critical|โอกาสปะทะคริติคอล]และ[CriticalDamageBonus|โบนัสความเสียหายคริติคอล]เมื่อคุณปะทะคริติคอลด้วยการโจมตี",
+  "description_zh": "輔助[Companion|盟友]技能。當你使用攻擊造成暴擊時，使該夥伴獲得[Critical|暴擊率]與[CriticalDamageBonus|暴擊傷害加成]。",
+  "description_tr": "Supports [Companion] Skills, causing the Companion to gain [Critical|Critical Hit Chance] and [CriticalDamageBonus|Critical damage Bonus] when you Critically Hit with an attack.",
+  "icon": "Art/2DItems/Gems/New/NewSupport/Lineage/ViridisLead.dds",
+  "family": [
+   "ViridisLead"
+  ],
+  "lineage": true,
+  "require": [
+   "Companion"
+  ],
+  "exclude": [],
   "adds": [],
   "gems_only": false
  },
@@ -64432,6 +65450,65 @@
   "gems_only": false
  },
  {
+  "name": "Impaling Blade III",
+  "name_es": "Filo empalador III",
+  "name_pt": "Lâmina Empaladora III",
+  "name_fr": "Lame empalante III",
+  "name_de": "Aufspießende Klinge III",
+  "name_ru": "Прокалывающий клинок III",
+  "name_ja": "串刺しの刃 III",
+  "name_ko": "꿰뚫는 칼날 III",
+  "name_th": "Impaling Blade III",
+  "name_zh": "穿刺利刃 III",
+  "name_tr": "Saplayan Kılıç III",
+  "id": "Metadata/Items/Gems/SupportGemImpalingBladeThree",
+  "kind": "support",
+  "tier": 5,
+  "source": "gem_cutting",
+  "tags": [
+   "area",
+   "attack",
+   "grants_active_skill",
+   "melee",
+   "strike",
+   "support",
+   "trigger"
+  ],
+  "attr": {
+   "str": 0,
+   "dex": 100,
+   "int": 0
+  },
+  "skill_gems_index": 1386,
+  "socket_icon": "Art/2DItems/Gems/New/NewSupport/FowardSwordSupportGem.dds",
+  "description": "Supports [Strike|Strikes] you use yourself, causing a gigantic sword to periodically erupt from the earth on [Hit|Hitting] a target in front of you, [Impale|Impaling] them.",
+  "description_es": "Asiste [Strike|golpes] que usas tú mismo para hacer que una espada gigante emerja periódicamente de la tierra al [Hit|impactar] a un objetivo frente a ti y lo [Impale|empale].",
+  "description_pt": "Reforça [Strike|golpes] usados por você, fazendo com que uma espada gigantesca surja do solo periodicamente ao [Hit|atingir] um alvo à sua frente, [Impale|empalando-o].",
+  "description_fr": "Supports [Strike|Strikes] you use yourself, causing a gigantic sword to periodically erupt from the earth on [Hit|Hitting] a target in front of you, [Impale|Impaling] them.",
+  "description_de": "Unterstützt [Strike|Schläge], die Ihr selbst benutzt, und lässt in regelmäßigen Abständen ein gigantisches Schwert aus dem Boden hervorbrechen, wenn Ihr ein Ziel vor Euch [Hit|trefft], und [Impale|spießt] dieses auf.",
+  "description_ru": "Усиливает [Strike|удары], которые вы используете самостоятельно. При [Hit|нанесении удара] по цели перед вами из земли периодически вырывается гигантский меч и [Impale|прокалывает] цель.",
+  "description_ja": "プレイヤー自身が使用する[Strike|ストライク]をサポートし、プレイヤーの前方の対象への[Hit|ヒット]時に巨大な剣が地面から定期的に噴出するようにし、その敵に[Impale|串刺し]を付与する。",
+  "description_ko": "직접 사용하는 [Strike|타격]에 적용됩니다. 보조 대상 타격이 전방의 대상을 [Hit|명중]시킬 때 대지에서 주기적으로 거대한 검이 솟아 나와 대상을 [Impale|꿰뚫습니다].",
+  "description_th": "ใช้เสริมการ[Strike|ฟาด]ที่คุณใช้ด้วยตัวเอง เพื่อให้ดาบมหึมาปะทุขึ้นมาจากปฐพีเป็นระยะเมื่อคุณ[Hit|ปะทะ]เป้าหมายตรงหน้าคุณพร้อมกับสร้างสถานะ [Impale|ทิ่มแทง] ต่อพวกมัน",
+  "description_zh": "輔助會由你自己使用的[Strike|打擊]技能，在[Hit|擊中]你面前的目標時，會定期從地下突刺出一把巨劍並[Impale|穿刺]他們。",
+  "description_tr": "Doğrudan kullandığın [Strike|darbeleri] destekler, önündeki bir hedefe [Hit|vuruş yaptığında] yerden belirli aralıklarla devasa bir kılıcın fırlamasını ve onları [Impale|saplamasını] sağlar.",
+  "icon": "Art/2DArt/SkillIcons/Support/FowardSwordSupport.dds",
+  "family": [
+   "ImpalingBlade"
+  ],
+  "lineage": false,
+  "require": [
+   "Strike"
+  ],
+  "exclude": [
+   "Triggered",
+   "Persistent",
+   "UsedByProxy"
+  ],
+  "adds": [],
+  "gems_only": false
+ },
+ {
   "name": "Splintering Ice",
   "name_es": "Hielo quebradizo",
   "name_pt": "Gelo Fragmentador",
@@ -64483,6 +65560,56 @@
   "lineage": false,
   "require": [
    "IceCrystal"
+  ],
+  "exclude": [],
+  "adds": [],
+  "gems_only": false
+ },
+ {
+  "name": "Prolonged Electrocution",
+  "name_es": "Parálisis prolongada",
+  "name_pt": "Eletrocussão Prolongada",
+  "name_fr": "Foudroiement prolongé",
+  "name_de": "Verlängerte Elektrisierung",
+  "name_ru": "Длительная электризация",
+  "name_ja": "麻痺延長",
+  "name_ko": "지속되는 전기 처형",
+  "name_th": "Prolonged Electrocution",
+  "name_zh": "觸電延長",
+  "name_tr": "Uzatılmış Çarpılma",
+  "id": "Metadata/Items/Gems/SupportGemProlongedElectrocution",
+  "kind": "support",
+  "tier": 3,
+  "source": "gem_cutting",
+  "tags": [
+   "lightning",
+   "support"
+  ],
+  "attr": {
+   "str": 0,
+   "dex": 0,
+   "int": 100
+  },
+  "skill_gems_index": 1389,
+  "socket_icon": "Art/2DItems/Gems/New/NewSupport/ProlongedElectrocutionSupportGem.dds",
+  "description": "Supports any Skill that [Hit|Hits], causing [Electrocute|Electrocution] it inflicts to last longer and apply [Jolt] stacks on targets, increasing the [Lightning|Lightning Damage] they take.",
+  "description_es": "Asiste cualquier habilidad que [Hit|impacte] para que la [Electrocute|parálisis] que aplica dure más y aplique acumulaciones de [Jolt|Sacudida] a los objetivos, lo que aumenta el [Lightning|daño de rayo] que reciben.",
+  "description_pt": "Reforça qualquer habilidade capaz de [Hit|atingir], fazendo com que a [Electrocute|eletrocussão] aplicada por ela dure mais tempo e aplique instâncias de [Jolt|Sobretensão] nos alvos, aumentando o [Lightning|dano elétrico] sofrido por eles.",
+  "description_fr": "Supports any Skill that [Hit|Hits], causing [Electrocute|Electrocution] it inflicts to last longer and apply [Jolt] stacks on targets, increasing the [Lightning|Lightning Damage] they take.",
+  "description_de": "Unterstützt Fertigkeiten, die [Hit|treffen], und bewirkt, dass [Electrocute|Elektrisieren], das sie verursachen, länger anhält und bei Zielen Stapel von [Jolt|Spannung] anwenden, die ihren erlittenen [Lightning|Blitzschaden] erhöht.",
+  "description_ru": "Усиливает любое умение, [Hit|наносящее удары]. [Electrocute|Электризация] от усиленных умений длится дольше и накладывает на цели стадии [Jolt|Встряски], увеличивающие получаемый ими урон от [Lightning|молнии].",
+  "description_ja": "[Hit|ヒット]を与えるスキルをサポートし、付与する[Electrocute|麻痺]がより長い時間持続するようにし、対象に[Jolt|ジョルト]のスタックを付与するようにする。ジョルトのスタックは、対象が受ける[Lightning|雷]ダメージを増加させる。",
+  "description_ko": "[Hit|명중]하는 스킬에 적용됩니다. 스킬이 유발하는 [Electrocute|전기 처형]의 지속시간이 연장되고 대상에게 [Jolt|전격] 중첩을 적용하여, 대상이 받는 [Lightning|번개 피해]를 증가시킵니다.",
+  "description_th": "ใช้เสริมสกิลที่[Hit|ปะทะ]ได้ เพื่อให้สถานะ [Electrocute|ช็อตประสาท] ที่สร้างจากสกิลนี้มีระยะเวลานานขึ้นและสร้างสถานะ [Jolt|ประจุเข้าแทรก] ต่อเป้าหมาย ซึ่งจะเพิ่ม[Lightning|ความเสียหาย สายฟ้า] ที่มันได้รับ",
+  "description_zh": "輔助會造成[Hit|擊中]的任何技能，使其施加的[Electrocute|觸電]持續時間更長，並對目標施加[Jolt|電斥]疊層，以提高其受到的[Lightning|閃電傷害]。",
+  "description_tr": "[Hit|Vuruş] yapan tüm yetenekleri destekler, uyguladığı [Electrocute|çarpılmanın] daha uzun sürmesini sağlar ve hedeflere, aldıkları [Lightning|yıldırım hasarını] artıran [Jolt|akım] birikimi uygular.",
+  "icon": "Art/2DArt/SkillIcons/Support/ProlongedElectrocutionSupport.dds",
+  "family": [
+   "ProlongedElectrocution"
+  ],
+  "lineage": false,
+  "require": [
+   "Hit"
   ],
   "exclude": [],
   "adds": [],
@@ -64612,6 +65739,67 @@
   "description_th": "พลิกตัวไปข้างหลังเพื่อปามีดออกมาเป็นทรงพัด ซึ่งสามารถ[Hit|ปะทะ]เป้าหมายเดียวกันได้หลายเล่มเพื่อสร้างความเสียหายและสถานะ [Impale|ทิ่มแทง] ต่อพวกมัน การใช้สกิลนี้ขณะที่[Stealth|พรางตัว]จะไม่ทำให้เสียการ[Stealth|พรางตัว]หรือพลิกตัวไปข้างหลัง และจะปามีดเงาออกมาในองศาที่แคบลง มีดเงาเหล่านี้จะไม่[Hit|ปะทะ]เป้าหมายหรือสร้างความเสียหายใดๆ แต่สร้างสถานะ [SpectralImpale|เงาทิ่มแทง] ที่ทรงพลัง",
   "description_zh": "向後空翻並扇形投擲一排匕首，可多次[Hit|擊中]同一目標並對其造成[Impale|穿刺]。在[Stealth|潛行]狀態下使用此技能不會打破[Stealth|潛行]或進行後空翻，且會以更緊密的散射範圍投擲幽影飛刀。幽影飛刀不會[Hit|擊中]或造成傷害，但會施加強力的[SpectralImpale|靈體穿刺]。",
   "description_tr": "Geriye doğru takla atar ve bir hançer dizisi fırlatır. Birden çok hançer aynı hedefe [Hit|vuruş] yapabilir ve hasar vererek hedefi [Impale|saplar]. Bu yetenek [Stealth|gizlilikteyken] kullanıldığında [Stealth|gizlilik] bozulmaz ve takla atılmaz, bunun yerine daha dar bir dağılımla spektral bıçaklar fırlatılır. Spektral bıçaklar hedeflere [Hit|vuruş] yapmaz ve hasar vermez ancak güçlü [SpectralImpale|spektral saplamalar] uygular."
+ },
+ {
+  "name": "Batwing Brume",
+  "name_es": "Bruma de murciélagos",
+  "name_pt": "Bruma de Asas de Morcego",
+  "name_fr": "Batwing Brume",
+  "name_de": "Fledermausnebel",
+  "name_ru": "Летучий морок",
+  "name_ja": "バットウィングブルーム",
+  "name_ko": "박쥐날개 안개",
+  "name_th": "<size:37>{หมอกปีกค้างคาว}",
+  "name_zh": "蝠翼薄霧",
+  "name_tr": "Yarasa Kanadı Dumanı",
+  "id": "Metadata/Items/Gems/SkillGemBatwingBrume",
+  "kind": "active",
+  "tier": 0,
+  "source": "item_mod",
+  "tags": [
+   "area",
+   "attack",
+   "duration",
+   "grants_active_skill",
+   "melee",
+   "physical",
+   "storm",
+   "sustained"
+  ],
+  "attr": {
+   "str": 0,
+   "dex": 0,
+   "int": 0
+  },
+  "skill_gems_index": 1394,
+  "socket_icon": "Art/Textures/Interface/2D/2DArt/UIImages/InGame/SkillPanel/SkillPanelItemIcon.dds",
+  "icon": "Art/2DArt/BuffIcons/BelmundsBane.dds",
+  "types": [
+   "Attack",
+   "Duration",
+   "Area",
+   "Cooldown",
+   "Movement",
+   "Storm",
+   "Hit",
+   "Limit",
+   "Sustained",
+   "Physical",
+   "Melee"
+  ],
+  "cannot_be_supported": false,
+  "buff_icon": null,
+  "description": "Dissolve into a swarm of bats, reappearing at target location and setting loose a [Storm] of bats. The [Storm] rapidly deals [Attack] damage to Enemies in it, and grants more [Evasion] to Allies.",
+  "description_es": "Te disuelves en un enjambre de murciélagos y reapareces en la ubicación objetivo para liberar una [Storm|tormenta] de murciélagos. La [Storm|tormenta] inflige rápidamente daño de [Attack|ataques] a los enemigos que están dentro de ella y otorga más [Evasion|evasión] a los aliados.",
+  "description_pt": "Você se dissolve em um enxame de morcegos, reaparece no local selecionado e libera uma [Storm|tempestade] de morcegos. A [Storm|tempestade] causa rapidamente dano de [Attack|ataque] aos inimigos que estiverem nela e concede mais [Evasion|evasão] aos aliados.",
+  "description_fr": "Transformez-vous en une nuée de chauves-souris, puis réapparaissez à l'emplacement ciblé en libérant une [Storm|Tempête] de chauves-souris. La [Storm|Tempête] inflige rapidement des dégâts d'[Attack|Attaque] aux Ennemis piégés à l'intérieur et confère davantage d'[Evasion|Évasion] aux Alliés.",
+  "description_de": "Verwandelt Euch in eine Gruppe Fledermäuse, die am Zielort wiedererscheint und einen [Storm|Sturm] aus Fledermäusen entfesselt. Der [Storm|Sturm] verursacht bei Gegnern darin rapiden [Attack|Angriffs]schaden und gewährt Verbündeten mehr [Evasion|Ausweichen].",
+  "description_ru": "Герой рассеивается на стаю летучих мышей, появляясь в указанном месте и высвобождая [Storm|бурю] летучих мышей. [Storm|Буря] быстро и многократно наносит урон от [Attack|атак] врагам в ней и дарует больше [Evasion|уклонения] союзникам.",
+  "description_ja": "コウモリの群れに姿を変え、対象地点に再び姿を現し、コウモリの[Storm|嵐]を解き放つ。[Storm|嵐]はその中にいる敵に短い間隔で[Attack|アタック]ダメージを与え、味方の[Evasion|回避力]を上昇させる。",
+  "description_ko": "박쥐 무리로 변해 사라졌다가 목표 지점에 다시 나타나며 박쥐의 [Storm|폭풍]을 일으킵니다. 이 [Storm|폭풍]은 안에 있는 적에게 빠르게 [Attack|공격] 피해를 주고, 동료들의 [Evasion|회피]를 증폭시킵니다.",
+  "description_th": "สลายร่างเป็นฝูงค้างคาวแล้วปรากฏตัวอีกครั้งที่ตำแหน่งเป้าหมายพร้อมปล่อย[Storm|พายุ]ค้างคาวออกมา [Storm|พายุ]นี้สร้างความเสียหาย [Attack|โจมตี] อย่างรวดเร็วต่อศัตรูในพายุ และทำให้เพื่อนมี[Evasion|อัตราการหลบหลีก]เพิ่มขึ้น อีก",
+  "description_zh": "消散成一陣蝙蝠群，再次出現在目標位置並釋放一陣蝙蝠[Storm|風暴]。該[Storm|風暴]會迅速的對其中的敵人造成[Attack|攻擊]傷害，且為友方賦予更多[Evasion|閃避]。",
+  "description_tr": "Bir yarasa sürüsüne dönüşüp kaybolur ve hedef konumda yeniden ortaya çıkarak bir yarasa [Storm|fırtınasını] serbest bırakır. [Storm|Fırtına], içindeki düşmanlara [Attack|saldırı] hasarı verirken müttefiklere ise daha fazla [Evasion|kaçınma] kazandırır."
  },
  {
   "name": "Pestilent Volley",
@@ -65125,15 +66313,15 @@
   "cannot_be_supported": false,
   "buff_icon": null,
   "description": "Throws a [Trap] that rips a hole in space when [Trigger|Triggered], dealing chaos damage and [Trigger|Triggering] Grasp of Darkness on each target [Hit].",
-  "description_es": "Lanzas una [Trap|trampa] que abre un agujero en el espacio cuando se [Trigger|activa] para infligir daño de caos y [Trigger|activar] [EngulfInDarkness|Envuelto en la oscuridad] en cada objetivo impactado.",
-  "description_pt": "Você arremessa uma [Trap|armadilha] que, ao ser [Trigger|acionada], abre uma fenda no espaço que causa dano de caos e [Trigger|ativa] [EngulfInDarkness|Envolver em Trevas] nos alvos [Hit|atingidos].",
-  "description_fr": "Jette un [Trap|Piège] qui ouvre une déchirure dans l'espace lorsqu'il est [Trigger|Déclenché], infligeant des dégâts de chaos et [Trigger|Déclenchant] [EngulfInDarkness|Submergé par les Ténèbres] sur chaque cible touchée.",
-  "description_de": "Werft eine [Trap|Falle], die bei ihrer [Trigger|Auslösung] ein schwarzes Loch erzeugt, dabei Chaosschaden verursacht und bei jedem getroffenen Ziel [EngulfInDarkness|Von Dunkelheit umhüllen] [Trigger|auslöst].",
+  "description_es": "Lanzas una [Trap|trampa] que abre un agujero en el espacio cuando se [Trigger|activa] para infligir daño de caos y [Trigger|activar] Agarre de la oscuridad en cada objetivo [Hit|impactado].",
+  "description_pt": "Você arremessa uma [Trap|armadilha] que, ao ser [Trigger|acionada], abre uma fenda no espaço que causa dano de caos e [Trigger|ativa] Aperto da Escuridão nos alvos [Hit|atingidos].",
+  "description_fr": "Jette un [Trap|Piège] qui ouvre une déchirure dans l'espace lorsqu'il est [Trigger|Déclenché], infligeant des dégâts de chaos et [Trigger|Déclenchant] Étreinte des Ténèbres sur chaque cible touchée.",
+  "description_de": "Werft eine [Trap|Falle], die bei ihrer [Trigger|Auslösung] ein schwarzes Loch erzeugt, dabei Chaosschaden verursacht und bei jedem getroffenen Ziel Griff der Dunkelheit [Trigger|auslöst].",
   "description_ru": "Герой бросает [Trap|ловушку], которая при [Trigger|срабатывании] прорывает дыру в пространстве, нанося урон хаосом и [Trigger|вызывая срабатывание] [EngulfInDarkness|Погружения во тьму] на каждой поражённой цели.",
-  "description_ja": "[Trigger|トリガー]すると空間に穴をあける[Trap|トラップ]を投げる。混沌ダメージを与え、[Hit|ヒット]を受けた対象は[EngulfedInDarkness|闇の覆い]を付与される。",
+  "description_ja": "[Trigger|トリガー]された時に空間を引き裂く[Trap|トラップ]を投げる。混沌ダメージを与え、[Hit|ヒット]した対象それぞれにグラスプオブダークネスを[Trigger|トリガー]する。",
   "description_ko": "[Trigger|발동] 시 공간에 구멍을 뚫는 [Trap|덫]을 투척합니다. [Hit|명중]하는 각 대상에게 카오스 피해를 주고 어둠의 장악을 [Trigger|발동]시킵니다.",
   "description_th": "โยน[Trap|กับดัก]ที่แหวกหลุมในอวกาศเมื่อถูก[Trigger|ทริกเกอร์]เพื่อสร้างความเสียหาย เคออส และ[Trigger|ทริกเกอร์]สกิล [EngulfInDarkness|อาบความมืด] ต่อเป้าหมายแต่ละตัวที่ถูกปะทะ",
-  "description_zh": "投擲一個在[Trigger|觸發]時會撕裂空間裂隙的[Trap|陷阱]，對擊中的目標造成混沌傷害並[Trigger|觸發][EngulfedInDarkness|沒於影中]。",
+  "description_zh": "投擲一個在[Trigger|觸發]時會撕裂空間裂隙的[Trap|陷阱]，造成混沌傷害並對每個[Hit|擊中]的目標[Trigger|觸發]黑暗之握。",
   "description_tr": "[Trigger|Tetiklendiğinde] uzayda delik açan bir [Trap|tuzak] fırlatır. [Trap|Tuzak] kaos hasarı verir ve vuruş yapılan hedeflerin üzerinde [EngulfInDarkness|karanlıkla kapla] etkisini [Trigger|tetikler]."
  },
  {
@@ -65637,6 +66825,57 @@
   "description_tr": "Prospero ile karanlık bir anlaşma yaptın. Aktifken [Critical|kritik vuruş] yaptığında [Darkness|karanlık] yenilenmesi kazanırsın, ayrıca [Darkness|karanlığın] daha güçlü olur."
  },
  {
+  "name": "Cloak of Darkness",
+  "name_es": "Manto de oscuridad",
+  "name_pt": "Manto de Trevas",
+  "name_fr": "Cloak of Darkness",
+  "name_de": "Mantel der Dunkelheit",
+  "name_ru": "Вуаль тьмы",
+  "name_ja": "クロークオブダークネス",
+  "name_ko": "어둠의 망토",
+  "name_th": "<size:37>{ม่านความมืด}",
+  "name_zh": "Cloak of Darkness",
+  "name_tr": "Karanlık Pelerini",
+  "id": "Metadata/Items/Gems/SkillGemCloakOfDarkness",
+  "kind": "active",
+  "tier": 14,
+  "source": "gem_cutting",
+  "tags": [
+   "buff",
+   "dexterity",
+   "grants_active_skill",
+   "intelligence",
+   "persistent"
+  ],
+  "attr": {
+   "str": 0,
+   "dex": 50,
+   "int": 50
+  },
+  "skill_gems_index": 1419,
+  "socket_icon": "Art/2DItems/Gems/New/ShadowCloakOfDarknessGem.dds",
+  "icon": "Art/2DArt/SkillIcons/ShadowCloakOfDarkness.dds",
+  "types": [
+   "OngoingSkill",
+   "HasReservation",
+   "Buff",
+   "Persistent"
+  ],
+  "cannot_be_supported": false,
+  "buff_icon": null,
+  "description": "Coalesce the shadows around you to protect you from harm. While active, any [Darkness] that you consume will be converted into [Guard].",
+  "description_es": "Fusiona las sombras a tu alrededor para que te protejan. Mientras esté activo, cualquier cantidad de [Darkness|oscuridad] que consumas se convertirá en [Guard|protección].",
+  "description_pt": "Você junta as sombras ao seu redor para se proteger do perigo. Durante o uso da habilidade, qualquer [Darkness|Trevas] consumida será convertida em [Guard|guarda].",
+  "description_fr": "Rassemblez les ombres autour de vous pour vous protéger des dangers. Tant que cette Aptitude est active, toutes les [Darkness|Ténèbres] que vous consommez sont converties en [Guard|Garde].",
+  "description_de": "Lasst die Schatten um Euch herum zu einem Mantel verschmelzen, der Euch schützt. Während die Fertigkeit aktiv ist, wird jede [NewDarkness|Dunkelheit], die Ihr verbraucht, in [Guard|Wache] umgewandelt.",
+  "description_ru": "Герой сгущает тени вокруг, защищая себя от вреда. Пока умение активно, любая поглощаемая героем [Darkness|тьма] будет преобразовываться в [Guard|оборону].",
+  "description_ja": "周囲の影を集め、身を守る。アクティブ中は、消費した[Darkness|ダークネス]がすべて[Guard|ガード]に変換される。",
+  "description_ko": "주위에 그림자가 응결되어 위해를 막아 줍니다. 활성화된 동안 소모하는 [Darkness|어둠]이 [Guard|가호]로 전환됩니다.",
+  "description_th": "รวบรวมเงารอบตัวคุณเพื่อปกป้องคุณจากอันตราย ขณะที่สกิลนี้ทำงาน [Darkness|ความมืด]ที่คุณกลืนกินจะถูกเปลี่ยนเป็น[Guard|พลังคุ้มกัน]",
+  "description_zh": "凝聚你周圍的陰影以保護你免受傷害。此技能開啟期間，你所消耗的任何[Darkness|黑暗]都將轉化為[Guard|守護]。",
+  "description_tr": "Tehlikelerden korunmak için etrafındaki gölgeleri toplar. Aktifken tükettiğin [Darkness|karanlık] [Guard|muhafazaya] dönüştürülür."
+ },
+ {
   "name": "Izaro's Prototype",
   "name_es": "Prototipo de Izaro",
   "name_pt": "Protótipo de Izaro",
@@ -65677,14 +66916,14 @@
   "buff_icon": null,
   "description": "Raise Izaro's Prototype [Totem], which holds your [Hazard|Hazards] in stasis, preventing them from being triggered by enemies. It periodically releases a Pulse, triggering and [Rearm|Rearming] the [Hazard|Hazards].",
   "description_es": "Levanta el [Totem|tótem] Prototipo de Izaro, que mantiene tus [Hazard|peligros] en estasis para impedir que los enemigos los [Trigger|activen]. Libera un pulso periódicamente que detona y [Rearm|rearma] los [Hazard|peligros].",
-  "description_pt": "Você cria o [Totem] Protótipo de Izaro, que mantém suas [Hazard|ameaças] em estase, impedindo que sejam [Trigger|ativadas] por inimigos. Ele libera periodicamente um pulso, detonando e [Rearm|rearmando] as [Hazard|ameaças].",
-  "description_fr": "Invoquez le [Totem|Totem] Prototype d'Izaro, qui maintient vos [Hazard|Périls] en stase, empêchant les ennemis de les [Trigger|Déclencher]. Il libère périodiquement une impulsion qui fait détoner les [Hazard|Périls] et les [Rearm|Réarme].",
+  "description_pt": "Você cria o [Totem] Protótipo de Izaro, que mantém suas [Hazard|ameaças] em estase, impedindo que sejam ativadas por inimigos. Ele libera periodicamente um pulso, ativando e [Rearm|rearmando] as [Hazard|ameaças].",
+  "description_fr": "Invoquez le [Totem|Totem] Prototype d'Izaro, qui maintient vos [Hazard|Périls] en stase, les empêchant d'être déclenchés par les ennemis. Il libère périodiquement une Impulsion qui déclenche et [Rearm|Réarme] les [Hazard|Périls].",
   "description_de": "Beschwört Izaros Prototypen, ein [Totem|Totem], das Eure [Hazard|Gefahren] in einer Stase hält und verhindert, dass diese durch Gegner [Trigger|ausgelöst] werden. Es entfesselt in regelmäßigen Abständen einen Impuls, der die [Hazard|Gefahren] detoniert und sie [Rearm|wieder scharfstellt].",
   "description_ru": "Герой устанавливает [Totem|тотем]-прототип Изаро, который удерживает [Hazard|помехи] героя в инертном состоянии, не позволяя им [Trigger|срабатывать] от врагов. Периодически испускает импульс, детонирующий и [Rearm|повторно взводящий] [Hazard|помехи].",
-  "description_ja": "イザロのプロトタイプ[Totem|トーテム]を設置する。このトーテムはプレイヤーの[Hazard|ハザード]を休止状態に保ち、敵によって[Trigger|トリガー]されないようにする。プロトタイプは定期的にパルスを放ち、ハザードを爆発させて[Rearm|再武装]する。",
+  "description_ja": "イザロのプロトタイプ[Totem|トーテム]を設置する。このトーテムはプレイヤーの[Hazard|ハザード]を休止状態に保ち、敵によって[Trigger|トリガー]されないようにする。プロトタイプは定期的にパルスを放ち、ハザードをトリガーさせて[Rearm|再武装]する。",
   "description_ko": "이자로의 프로토타입 [Totem|토템]을 세웁니다. 토템은 플레이어의 [Hazard|위해 요소들]을 정지시켜, 적으로 인해 발동되지 않게 합니다. 프로토타입은 주기적으로 파동을 방출해, [Hazard|위해 요소들]을 발동시키고 [Rearm|재무장]시킵니다.",
   "description_th": "สร้าง[Totem|โทเทม] ต้นแบบของอีซาโร ซึ่งตรึง[Hazard|พื้นที่อันตราย]ของคุณไว้ในสภาวะหยุดนิ่งเพื่อป้องกันไม่ให้ศัตรู[Trigger|ทริกเกอร์]พวกมัน ต้นแบบนี้จะปล่อยคลื่นพลังเป็นระยะเพื่อจุดระเบิดและทำให้[Hazard|พื้นที่อันตราย]เหล่านั้น[Rearm|ติดตั้งอีกครั้ง]",
-  "description_zh": "召喚伊澤洛的原型[Totem|圖騰]，將你的[Hazard|危險]維持在停滯狀態，防止它們被敵人[Trigger|觸發]。該原型會定期發出脈衝，引爆並[Rearm|再次武裝]這些[Hazard|危險]。",
+  "description_zh": "召喚伊澤洛的原型[Totem|圖騰]，將你的[Hazard|危險]維持在停滯狀態，防止它們被敵人觸發。該圖騰會定期釋放脈衝，觸發並[Rearm|再次武裝]這些[Hazard|危險]。",
   "description_tr": "Izaro'nun Prototipi [Totem|totemini] yerleştirir. [Totem|Totem] [Hazard|tehlikelerini] durağan hâlde tutarak düşmanlar tarafından [Trigger|tetiklenmelerini] önler ve belirli aralıklarla bir dalga yayarak [Hazard|tehlikeleri] patlatır, ardından onları [Rearm|yeniden kurar].",
   "nodes": [
    "42117"
@@ -66061,6 +67300,55 @@
   "gems_only": false
  },
  {
+  "name": "Resilient Shades II",
+  "name_es": "Sombras resilientes II",
+  "name_pt": "Penumbras Resilientes II",
+  "name_fr": "Ombres résistantes II",
+  "name_de": "Widerstandsfähige Schatten II",
+  "name_ru": "Стойкие тени II",
+  "name_ja": "強靭なシェード II",
+  "name_ko": "내성 있는 음영 II",
+  "name_th": "Resilient Shades II",
+  "name_zh": "頑強幽影 II",
+  "name_tr": "Dayanıklı Karaltılar II",
+  "id": "Metadata/Items/Gems/SupportGemResilientShadesTwo",
+  "kind": "support",
+  "tier": 5,
+  "source": "gem_cutting",
+  "tags": [
+   "support"
+  ],
+  "attr": {
+   "str": 0,
+   "dex": 0,
+   "int": 100
+  },
+  "skill_gems_index": 1428,
+  "socket_icon": "Art/2DItems/Gems/New/NewSupport/ResilientShadesSupportGem.dds",
+  "description": "Supports Skills which create [Shade|Shades], bolstering the Elemental [Resistances] and maximum life of the [Shade|Shades] created.",
+  "description_es": "Asiste habilidades que crean [Shade|sombras] para aumentar las [Resistances|resistencias] elementales y la vida máxima de las [Shade|sombras] que crean.",
+  "description_pt": "Reforça habilidades que criam [Shade|Penumbras], aumentando as [Resistances|resistências] elementais e a vida máxima das [Shade|Penumbras] criadas.",
+  "description_fr": "Supports Skills which create [Shade|Shades], bolstering the Elemental [Resistances] and maximum life of the [Shade|Shades] created.",
+  "description_de": "Unterstützt Fertigkeiten, die [Shade|Schatten] erzeugen, und erhöht die Elementar[Resistances|widerstände] und das maximale Leben dieser erzeugten [Shade|Schatten].",
+  "description_ru": "Усиливает умения, создающие [Shade|тени], и увеличивает [Resistances|сопротивления] стихиям и максимальное здоровье созданных [Shade|теней].",
+  "description_ja": "[Shade|シェード]を生成するスキルをサポートし、その[Shade|シェード]の元素[Resistances|耐性]および最大ライフを増やす。",
+  "description_ko": "[Shade|음영]을 생성하는 스킬에 적용되어, 생성되는 [Shade|음영]의 원소 [Resistances|저항]과 최대 생명력을 높여 줍니다.",
+  "description_th": "ใช้เสริมสกิลที่สร้าง[Shade|ร่างแฝง] เพื่อเพิ่ม[Resistances|ค่าต้านทาน] ธาตุ และพลังชีวิตสูงสุดของ[Shade|ร่างแฝง]ที่สร้าง",
+  "description_zh": "被輔助技能會創造的[IceCrystals|冰晶]在失去生命時會產生[IceFragment|寒冰碎片]。",
+  "description_tr": "[Shade|Karaltı] oluşturan yetenekleri destekler, oluşturulan [Shade|karaltıların] [Resistances|dirençlerini] ve maksimum canını güçlendirir.",
+  "icon": "Art/2DArt/SkillIcons/Support/ResilientShadesSupport.dds",
+  "family": [
+   "ResilientShades"
+  ],
+  "lineage": false,
+  "require": [
+   "CreatesShades"
+  ],
+  "exclude": [],
+  "adds": [],
+  "gems_only": false
+ },
+ {
   "name": "Excision",
   "name_es": "Escisión",
   "name_pt": "Excisão",
@@ -66223,6 +67511,60 @@
   "gems_only": false
  },
  {
+  "name": "Graven Stakes",
+  "name_es": "Estacas grabadas",
+  "name_pt": "Estacas Esculpidas",
+  "name_fr": "Graven Stakes",
+  "name_de": "Geschnitzte Pflöcke",
+  "name_ru": "Graven Stakes",
+  "name_ja": "グレイヴンステイク",
+  "name_ko": "조각한 말뚝",
+  "name_th": "<size:37>{หลักสลัก}",
+  "name_zh": "銘文樁矢",
+  "name_tr": "Oyulmuş Kazıklar",
+  "id": "Metadata/Items/Gem/SkillGemGravenStakes",
+  "kind": "active",
+  "tier": 0,
+  "source": "item_mod",
+  "tags": [
+   "ammunition",
+   "area",
+   "attack",
+   "grants_active_skill",
+   "physical",
+   "projectile"
+  ],
+  "attr": {
+   "str": 0,
+   "dex": 0,
+   "int": 0
+  },
+  "skill_gems_index": 1434,
+  "socket_icon": "Art/Textures/Interface/2D/2DArt/UIImages/InGame/SkillPanel/SkillPanelItemIcon.dds",
+  "icon": "Art/2DArt/SkillIcons/Penance.dds",
+  "types": [
+   "CrossbowAmmoSkill",
+   "ReservesManually",
+   "Attack",
+   "Hit",
+   "UsableWhileMoving",
+   "DoesNotBreakStealth"
+  ],
+  "cannot_be_supported": false,
+  "buff_icon": null,
+  "description": "[Ammunition|Load your Crossbow] with stakes that [Pierce|Pierce] [MonsterRarity|Normal] and [MonsterRarity|Magic] enemies, inflicting [Impale] on [Hit] based on the [Power] of the target. The stake embeds in the final target or the ground and [DetonationTime|Detonates] after a short delay, dealing more damage for each [Impale] on the target it is embedded in. [Ammunition] for this Skill cannot be [Reload|Reloaded] manually.",
+  "description_es": "[Ammunition|Carga tu ballesta] con estacas que [Pierce|perforan] a los enemigos [MonsterRarity|normales] y [MonsterRarity|mágicos] para aplicarles [Impale|empalamiento] al [Hit|impactar] en función del [Power|poder] del objetivo. La estaca se clava en el objetivo final o en el suelo y [DetonationTime|detona] después de una breve demora para infligir más daño por cada [Impale|empalamiento] que tenga el objetivo en el que está clavada. La [Ammunition|munición] de esta habilidad no se puede [Reload|recargar] manualmente.",
+  "description_pt": "Você [Ammunition|carrega sua besta] com estacas que [Pierce|perfuram] inimigos [MonsterRarity|normais] e [MonsterRarity|mágicos], infligindo [Impale|empalamento] ao [Hit|atingir] o alvo com base no [Power|poder] dele. A estaca fica cravada no alvo final ou no chão e [DetonationTime|detona] após um breve intervalo, causando dano adicional para cada [Impale|empalamento] presente no alvo em que está cravada. A [Ammunition|munição] desta habilidade não pode ser [Reload|recarregada] manualmente.",
+  "description_fr": "[Ammunition|Load your Crossbow] with stakes that [Pierce|Pierce] [MonsterRarity|Normal] and [MonsterRarity|Magic] enemies, inflicting [Impale] on [Hit] based on the [Power] of the target. The stake embeds in the final target or the ground and [DetonationTime|Detonates] after a short delay, dealing more damage for each [Impale] on the target it is embedded in. [Ammunition] for this Skill cannot be [Reload|Reloaded] manually.",
+  "description_de": "[Ammunition|Ladet Eure Armbrust] mit Pflöcken, die [MonsterRarity|normale] und [MonsterRarity|magische] Gegner [Pierce|durchbohren] und, basierend auf dem [Power|Stärkegrad] des Ziels, bei [Hit|Treffer] [Impale|aufspießen]. Der Pflock bleibt im finalen Ziel oder im Boden stecken und [DetonationTime|detoniert] nach einer kurzen Verzögerung, was mehr Schaden für jede [Impale|Aufspießung] auf dem Ziel verursacht, in dem er steckt. Die [Ammunition|Munition] für diese Fertigkeit kann nicht manuell [Reload|nachgeladen] werden.",
+  "description_ru": "[Ammunition|Load your Crossbow] with stakes that [Pierce|Pierce] [MonsterRarity|Normal] and [MonsterRarity|Magic] enemies, inflicting [Impale] on [Hit] based on the [Power] of the target. The stake embeds in the final target or the ground and [DetonationTime|Detonates] after a short delay, dealing more damage for each [Impale] on the target it is embedded in. [Ammunition] for this Skill cannot be [Reload|Reloaded] manually.",
+  "description_ja": "[Ammunition|クロスボウに装填]する杭は、[MonsterRarity|ノーマル]および[MonsterRarity|マジック]の敵を[Pierce|貫通]し、[Hit|ヒット]時に対象の[Power|パワー]に基づいて[Impale|串刺し]を付与する。杭は最後の対象または地面に突き刺さり、短い遅延の後に[DetonationTime|起爆]し、杭が突き刺さっている対象に付与されている[Impale|串刺し]ごとに与えるダメージが上昇する。このスキルの[Ammunition|弾薬]を手動で[Reload|リロード]することはできない。",
+  "description_ko": "[MonsterRarity|일반] 적과 [MonsterRarity|마법] 적을 [Pierce|관통]하는 말뚝을 [Ammunition|석궁에 장전]합니다. 말뚝은 [Hit|명중] 시 대상의 [Power|위세]에 따라 [Impale|꿰뚫기]를 유발합니다. 말뚝은 마지막 대상이나 바닥에 박힌 뒤 잠시 후 [DetonationTime|기폭]되며, 박힌 대상에게 걸린 [Impale|꿰뚫기]의 수에 따라 증폭된 피해를 줍니다. 이 스킬의 [Ammunition|탄약]은 수동으로 [Reload|재장전]할 수 없습니다.",
+  "description_th": "[Ammunition|บรรจุกระสุนหน้าไม้ของคุณ]ด้วยหลักที่[Pierce|เจาะทะลุ]ศัตรู[MonsterRarity|ระดับธรรมดา]และ[MonsterRarity|ระดับเมจิก] สร้างสถานะ[Impale|ทิ่มแทง]เมื่อ[Hit|ปะทะ]ตาม[Power|พลัง]ของเป้าหมาย หลักจะปักคาอยู่ในเป้าหมายสุดท้ายหรือบนพื้น แล้ว[DetonationTime|จุดระเบิด]หลังผ่านไประยะสั้นๆ โดยสร้างความเสียหายเพิ่มขึ้น อีก ต่อสถานะ[Impale|ทิ่มแทง]แต่ละชั้นบนเป้าหมายที่หลักปักอยู่ คุณไม่สามารถ[Reload|รีโหลด][Ammunition|กระสุน]ของสกิลนี้ด้วยตนเองได้",
+  "description_zh": "[Ammunition|為你的十字弓[Reload|裝填]]樁矢，可[Pierce|穿透][MonsterRarity|一般]與[MonsterRarity|魔法]敵人，並根據目標的[Power|強度]在[Hit|擊中]時造成[Impale|穿刺]。樁矢會嵌入最終目標或地面，並在短暫延遲後[DetonationTime|引爆]，其嵌入的目標身上每有一層[Impale|穿刺]，便造成更多傷害。此技能的[Ammunition|彈藥]無法手動[Reload|[Reload|裝填]]。",
+  "description_tr": "Arbaletini, [MonsterRarity|normal] ve [MonsterRarity|büyülü] düşmanları [Pierce|delip geçen] ve hedefin [Power|gücüne] bağlı olarak [Hit|vuruşta] [Impale|saplanma] uygulayan kazıklarla [Ammunition|doldurur]. Kazık, son hedefte veya yerde saplanarak kısa bir sürenin ardından [DetonationTime|patlar] ve saplandığı düşman üzerindeki her [Impale|saplanma] için daha fazla hasar verir. Bu yeteneğin [Ammunition|mühimmatı] elle [Reload|yeniden doldurulamaz]."
+ },
+ {
   "name": "Blood Sacrifice",
   "name_es": "Sacrificio de sangre",
   "name_pt": "Sacrifício de Sangue",
@@ -66332,6 +67674,63 @@
   "description_th": "เตรียมตัวล่อให้ศัตรูโจมตีเพื่อฉวยความได้เปรียบ ครั้งถัดไปที่ศัตรูที่อยู่ใกล้กำลังจะ[Hit|ปะทะ]คุณ จะ[Trigger|ทริกเกอร์]สกิล [EngulfInDarkness|อาบความมืด] ต่อศัตรูตัวนั้นและศัตรูอื่นที่อยู่โดยรอบ แล้วเทเลพอร์ตไปด้านหลังศัตรูตัวนั้นขณะ[Stealth|พรางตัว] โดยทิ้ง[Shade|ร่างแฝง]ไว้ในตำแหน่งเดิมของคุณเพื่อรับการ[Hit|ปะทะ]แทนและโต้กลับ การหลีกเลี่ยงความเสียหายด้วยวิธีนี้ทำให้คุณสะสมค่า[HeavyStunPlayer|สตันหนัก] และหากการ[Hit|ปะทะ]นั้นทำให้คุณ[HeavyStunPlayer|สตันหนัก] ผลอื่นๆ ของสกิลนี้จะไม่เกิดขึ้นเลย",
   "description_zh": "準備誘使敵人發動攻擊並藉此佔據優勢。下一次當附近的敵人即將[Hit|擊中]你時，將該敵人及周圍的其他敵人[EngulfInDarkness|吞沒於黑暗]，並在[Stealth|潛行]狀態下傳送至其身後，同時在原位留下一具[Shade|幽影]代為承受該次[Hit|擊中]並發動反擊。以此方式迴避傷害會使你累積[HeavyStunPlayer|沉重暈眩]值；若該次[Hit|擊中]使你遭受[HeavyStunPlayer|沉重暈眩]，則此技能的其他效果皆不會發生。",
   "description_tr": "Bir saldırıyı kışkırtıp avantaj kazanmak için hazırlanır. Yakındaki bir düşman sana bir sonraki kez [Hit|vuruş] yapacağında düşman ve yakınındaki diğer hedefler üzerinde [EngulfInDarkness|karanlıkla kapla] etkisi [Trigger|tetiklenir] ve [Stealth|gizlilikle] arkalarına ışınlanırsın. Önceki konumunda senin yerine [Hit|vuruşu] alarak misilleme yapacak bir [Shade|karaltı] bırakılır. Bu şekilde hasardan kaçınmak [HeavyStunPlayer|ağır sersemletme] birikimi almana yol açar ve [Hit|vuruş] seni [HeavyStunPlayer|ağır sersemletirse] bu yeteneğin diğer hiçbir etkisi gerçekleşmez."
+ },
+ {
+  "name": "Darktongue's Reproach",
+  "name_es": "Reproche de la Lengua negra",
+  "name_pt": "Reprovação da Língua-negra",
+  "name_fr": "Reproche de Sombrelangue",
+  "name_de": "Düsterzunges Schande",
+  "name_ru": "Упрёк Темноустов",
+  "name_ja": "ダークタングの叱責",
+  "name_ko": "검은혀의 책망",
+  "name_th": "Darktongue's Reproach",
+  "name_zh": "禁忌祭者的再現",
+  "name_tr": "Karadil'in Sitemi",
+  "id": "Metadata/Items/Gem/SupportGemDarktonguesReproach",
+  "kind": "support",
+  "tier": 0,
+  "source": "lineage_drop",
+  "tags": [
+   "area",
+   "grants_active_skill",
+   "lineage",
+   "physical",
+   "spell",
+   "support",
+   "trigger"
+  ],
+  "attr": {
+   "str": 0,
+   "dex": 0,
+   "int": 100
+  },
+  "skill_gems_index": 1439,
+  "socket_icon": "Art/2DItems/Gems/New/NewSupport/Lineage/DarkTonguesReproach.dds",
+  "description": "Supports Skills which [Hit] enemies. Supported Skills cannot cause [Pinned|Pin] buildup, but trigger Bone Spire when hitting [Pinned] enemies, [Consume|Consuming] their [Pinned|Pin] and dealing heavy [Physical] [Spell] Damage.",
+  "description_es": "Asiste habilidades que [Hit|impactan] a los enemigos. Las habilidades asistidas no pueden acumular [Pinned|retención], pero activan Aguja de hueso al [Hit|impactar] a los enemigos [Pinned|retenidos], [Consume|consumen] su [Pinned|retención] e infligen mucho daño [Physical|físico] de [Spell|hechizos].",
+  "description_pt": "Reforça habilidades que [Hit|atingem] inimigos. As habilidades reforçadas não causam acúmulo de [Pinned|aprisionamento], mas ativam Torre de Osso ao atingir inimigos [Pinned|aprisionados], [Consume|consumindo] o [Pinned|aprisionamento] e causando alto dano [Spell|mágico] [Physical|físico].",
+  "description_fr": "Supports Skills which [Hit] enemies. Supported Skills cannot cause [Pinned|Pin] buildup, but trigger Bone Spire when hitting [Pinned] enemies, [Consume|Consuming] their [Pinned|Pin] and dealing heavy [Physical] [Spell] Damage.",
+  "description_de": "Unterstützt Fertigkeiten, die Gegner [Hit|treffen]. Unterstützte Fertigkeiten können kein [Pinned|Festsetzen] aufbauen, lösen jedoch Knochenspitzen aus, wenn sie [Pinned|festgesetzte] Gegner treffen, wodurch sie das [Pinned|Festsetzen] [Consuming|verbrauchen] und dabei schweren [Physical|physischen] [Spell|Zauber]schaden verursachen.",
+  "description_ru": "Усиливает умения, [Hit|наносящие удары] по врагам. Усиленные умения не могут накапливать [Pinned|пригвождение], но вызывают срабатывание Костяного шпиля при нанесении удара по [Pinned|пригвождённым] врагам, [Consume|поглощая] их [Pinned|пригвождение] и нанося высокий [Physical|физический] урон от [Spell|чар].",
+  "description_ja": "敵に[Hit|ヒット]を与えるスキルをサポートする。サポートされたスキルは[Pinned|足止め]を蓄積することができなくなるが、[Pinned|足止め]状態の敵にヒットを与えた時にボーンスパイアをトリガーし、[Pinned|足止め]を[Consume|消費]し、強力な[Physical|物理][Spell|スペル]ダメージを与える。",
+  "description_ko": "적을 [Hit|명중]하는 스킬에 적용됩니다. 보조 대상 스킬이 [Pinned|고정] 축적을 유발할 수 없지만, [Pinned|고정]된 적에게 명중하면 뼈 첨탑이 발동되어 [Pinned|고정]을 [Consume|소모]하고 큰 [Physical|물리] [Spell|주문] 피해를 줍니다.",
+  "description_th": "ใช้เสริมสกิลที่[Hit|ปะทะ]ศัตรู สกิลที่เสริมไม่สามารถสะสมค่า[Pinned|ตรึง] แต่ทริกเกอร์ ยอดกระดูก เมื่อปะทะศัตรูที่ติดสถานะ [Pinned|ตรึง] แล้ว[Consume|กลืนกิน]สถานะ [Pinned|ตรึง] เพื่อสร้างความเสียหาย [Spell|เวท] [Physical|กายภาพ] อย่างหนัก",
+  "description_zh": "輔助會[Hit|擊中]敵人的技能。被輔助技能無法累積[Pinned|釘身]值，但在擊中處於[Pinned|被釘身]狀態的敵人時會觸發骸骨尖刺，[Consume|消耗]其身上的[Pinned|釘身]狀態並造成巨額[Physical|物理][Spell|法術]傷害。",
+  "description_tr": "Düşmanlara [Hit|vuruş] yapan yetenekleri destekler. Desteklenen yetenekler [Pinned|sabitlenme] birikimine neden olmaz ancak [Pinned|sabitlenmiş] düşmanlara vuruş yaptığında Kemik Kulesi'ni tetikler. Üzerindeki [Pinned|sabitlenmeyi] [Consume|tüketir] ve ağır [Physical|fiziksel] [Spell|büyü] hasarı verir.",
+  "icon": "Art/2DItems/Gems/New/NewSupport/Lineage/DarkTonguesReproach.dds",
+  "family": [
+   "DarktonguesReproach"
+  ],
+  "lineage": true,
+  "require": [
+   "Hit"
+  ],
+  "exclude": [
+   "SkillGrantedBySupport"
+  ],
+  "adds": [],
+  "gems_only": false
  },
  {
   "name": "Explosive Retreat",
@@ -66498,18 +67897,87 @@
   "buff_icon": null,
   "description": "Charge your weapon and hurl it at the target location, creating an electrified Conduit. [Strike|Striking] the Conduit [Trigger|Triggers] Living Conduits to emerge and fire lightning bolts at enemies. [Projectile|Projectiles] that pass through the Conduit cause it to [Trigger] deadly Brinerot Arcs. Reusing this Skill recalls your weapon.",
   "description_es": "Cargas tu arma y la lanzas a la ubicación objetivo para crear un conducto electrificado. Si [Strike|golpeas] el conducto, se [Trigger|activarán] conductos vivientes que emergerán y dispararán descargas de rayo a los enemigos. Los [Projectile|proyectiles] que pasen a través del conducto harán que se [Trigger|activen] arcos eléctricos letales de los Salmuera. ",
-  "description_pt": "Você carrega sua arma e a arremessa no local selecionado, criando um condutor eletrificado. Ao [Strike|golpeá-lo], você faz com que Condutores Vivos sejam [Trigger|ativados] e disparem raios contra os inimigos. [Projectile|Projéteis] que passam pelo condutor fazem com que ele [Trigger|ative] Arcos Voltaicos da Salmoura Podre.",
+  "description_pt": "Você carrega sua arma e a arremessa no local selecionado, criando um condutor eletrificado. Ao [Strike|golpeá-lo], você faz com que Condutores Vivos sejam [Trigger|ativados] e disparem raios contra os inimigos. [Projectile|Projéteis] que passam pelo condutor fazem com que ele [Trigger|ative] Arcos Voltaicos da Salmoura Podre. Usar a habilidade novamente traz sua arma de volta.",
   "description_fr": "Charge your weapon and hurl it at the target location, creating an electrified Conduit. [Strike|Striking] the Conduit [Trigger|Triggers] Living Conduits to emerge and fire lightning bolts at enemies. [Projectile|Projectiles] that pass through the Conduit cause it to [Trigger] deadly Brinerot Arcs. Reusing this Skill recalls your weapon.",
-  "description_de": "Ladet Eure Waffe auf und schleudert sie auf den Zielort, um eine elektrisierte Leitung zu erzeugen. Wird die Leitung durch [Strike|Schläge] getroffen, [Trigger|löst] sie Lebendige Leitungen aus, die Blitze auf Gegner entfesseln. [Projectile|Projektile], die durch sie hindurchfliegen, [Trigger|lösen] tödliche Lichtbögen der Gischtfäulnis aus.",
+  "description_de": "Ladet Eure Waffe auf und schleudert sie auf den Zielort, um eine elektrisierte Leitung zu erzeugen. Wird die Leitung durch [Strike|Schläge] getroffen, [Trigger|löst] sie Lebendige Leitungen aus, die Blitze auf Gegner entfesseln. [Projectile|Projektile], die durch sie hindurchfliegen, [Trigger|lösen] tödliche Lichtbögen der Gischtfäulnis aus. Durch erneutes Benutzen der Fertigkeit erhaltet Ihr Eure Waffe zurück.",
   "description_ru": "Charge your weapon and hurl it at the target location, creating an electrified Conduit. [Strike|Striking] the Conduit [Trigger|Triggers] Living Conduits to emerge and fire lightning bolts at enemies. [Projectile|Projectiles] that pass through the Conduit cause it to [Trigger] deadly Brinerot Arcs. Reusing this Skill recalls your weapon.",
-  "description_ja": "武器に電気を蓄えて対象地点に投げつけ、帯電したコンジットを生成する。コンジットに[Strike|ストライク]を行うと、生きたコンジットが出現して敵に雷のボルトを放つ効果を[Trigger|トリガー]する。コンジットを通過する[Projectile|投射物]は、コンジットに致命的なブラインロットアークを[Trigger|トリガー]させる。",
+  "description_ja": "武器に電気を帯びさせ、対象地点に投げつけ、帯電したコンジットを生成する。コンジットに[Strike|ストライク]を行うと、生けるコンジットの出現を[Trigger|トリガー]し、敵に向けて稲妻を放たせる。コンジットを通過した[Projectile|投射物]は、コンジットに致命的なブラインロットのアークを[Trigger|トリガー]させる。このスキルを再使用すると武器を呼び戻す。",
   "description_ko": "무기를 충전한 후 목표 지점으로 던져, 전기를 띤 도관을 생성합니다. 도관을 [Strike|타격]하면 살아 있는 도관이 [Trigger|발동]되어 나타나고, 적들에게 번갯불을 발사합니다. [Projectile|투사체]가 도관을 통과하면 도관이 치명적인 부패한 염수단 연쇄 번개를 [Trigger|발동]시킵니다. 이 스킬을 재사용하면 무기가 돌아옵니다.",
   "description_th": "อัดประจุอาวุธของคุณแล้วขว้างไปยังตำแหน่งเป้าหมายเพื่อสร้างสื่อนำพลังที่อัดประจุไฟฟ้า การ[Strike|ฟาด]สื่อนำพลังจะ[Trigger|ทริกเกอร์]ให้สื่อนำพลังมีชีวิตผุดขึ้นมายิงลูกศรสายฟ้าใส่ศัตรู [Projectile|โพรเจกไทล์]ที่เคลื่อนผ่านสื่อนำพลังจะทำให้มัน[Trigger|ทริกเกอร์]สายฟ้าโค้งไบรน์ร็อทอันร้ายกาจ",
-  "description_zh": "為你的武器充能並擲向目標地點，創造一個通電導引。[Strike|打擊]該導引會[Trigger|觸發]活體導引現身並朝敵人發射閃電箭。穿過該導引的[Projectile|投射物]會使其[Trigger|觸發]致命的鹽腐電弧。",
+  "description_zh": "為你的武器充能並擲向目標地點，創造一個通電導引。[Strike|打擊]該導引會[Trigger|觸發]活體導引現身並朝敵人發射閃電箭。穿過該導引的[Projectile|投射物]會使其[Trigger|觸發]致命的布琳洛特電弧。再次使用此技能可召回你的武器。",
   "description_tr": "Silahını yükle doldurur ve hedef konuma fırlatarak elektrikli bir aktarıcı oluşturur. Aktarıcıya [Strike|darbe] uygulamak düşmanlara yıldırımlar fırlatan yaşayan aktarıcıların ortaya çıkmasını [Trigger|tetikler]. Aktarıcının içinden geçen [Projectile|atışlar], ölümcül Tuzçürüğü Arkları [Trigger|tetiklemesine] neden olur. ",
   "nodes": [
    "20051"
   ]
+ },
+ {
+  "name": "Solerai's Spite",
+  "name_es": "Rencor de Soleral",
+  "name_pt": "Rancor de Solerai",
+  "name_fr": "Malveillance de Soléraï",
+  "name_de": "Solerais Rache",
+  "name_ru": "Гневность Солераи",
+  "name_ja": "ソレライの怨み",
+  "name_ko": "솔레라이의 앙심",
+  "name_th": "Solerai's Spite",
+  "name_zh": "索拉萊的憎恨",
+  "name_tr": "Solerai'ın Hıncı",
+  "id": "Metadata/Items/Gems/SupportGemSoleraisSpite",
+  "kind": "support",
+  "tier": 0,
+  "source": "lineage_drop",
+  "tags": [
+   "area",
+   "duration",
+   "fire",
+   "grants_active_skill",
+   "lineage",
+   "spell",
+   "support",
+   "trigger"
+  ],
+  "attr": {
+   "str": 0,
+   "dex": 0,
+   "int": 0
+  },
+  "skill_gems_index": 1447,
+  "socket_icon": "Art/2DItems/Gems/New/NewSupport/Lineage/SoleraisSpite.dds",
+  "description": "Supports [Spell|Spells] you cast yourself which [Hit]. Supported Skills cannot [Ignite] and [Consume|Consumes] [Ignite] on [Hit] to create Solerai's Sun, which spreads the [Consume|Consumed] [Ignite] and follows enemies. Cannot Support Skills which already [Consume] [Ignite], or Skills used by [Minion|Minions].",
+  "description_es": "Asiste [Spell|hechizos] que uses tú mismo y que [Hit|impacten]. Las habilidades asistidas no pueden [Ignite|quemar] y [Consume|consumen] la [Ignite|quemadura] al [Hit|impactar] para crear un Sol de Solerai, que propaga la [Ignite|quemadura] [Consume|consumida] y sigue a los enemigos. No puede asistir habilidades que ya [Consume|consuman] la [Ignite|quemadura] ni habilidades que usen los [Minion|esbirros].",
+  "description_pt": "Reforça [Spell|magias] conjuradas por você capazes de [Hit|atingir]. Essas habilidades não podem [Ignite|incendiar] e, ao [Hit|atingir], [Consume|consomem] [Ignite|incêndio] para criar o Sol de Solerai, que alastra o [Ignite|incêndio] [Consume|consumido] e persegue os inimigos. Não funciona com habilidades que já [Consume|consumam] [Ignite|incêndio] e não afeta habilidades usadas por [Minion|lacaios].",
+  "description_fr": "Supports [Spell|Spells] you cast yourself which [Hit]. Supported Skills cannot [Ignite] and [Consume|Consumes] [Ignite] on [Hit] to create Solerai's Sun, which spreads the [Consume|Consumed] [Ignite] and follows enemies. Cannot Support Skills which already [Consume] [Ignite], or Skills used by [Minion|Minions].",
+  "description_de": "Unterstützt [Spell|Zauber], die Ihr selbst wirkt und die [Hit|treffen]. Unterstützte Fertigkeiten können nicht [Ignite|entzünden] und [Consume|verbrauchen] bei [Hit|Treffer] [Ignite|Entzünden], um Solerais Sonne zu erzeugen, die das [Consume|verbrauchte] [Ignite|Entzünden] überträgt und Gegnern folgt. Kann keine Fertigkeiten unterstützen, die bereits [Ignite|Entzünden] [Consume|verbrauchen] oder Fertigkeiten, die von [Minion|Kreaturen] benutzt werden.",
+  "description_ru": "Усиливает самостоятельно сотворяемые вами [Spell|чары], [Hit|наносящие удары]. Усиленные умения не могут [Ignite|поджигать] и [Consume|поглощают] [Ignite|поджог] при [Hit|нанесении удара], создавая Солнце Солераи, которое распространяет [Consume|поглощённый] [Ignite|поджог] и преследует врагов. Не может усиливать умения, уже [Consume|поглощающие] [Ignite|поджог], и умения, используемые [Minion|приспешниками].",
+  "description_ja": "プレイヤー自身が使用し[Hit|ヒット]を与える[Spell|スペル]をサポートする。サポートされたスキルは[Ignite|発火]を付与できなくなり、[Hit|ヒット]時に[Ignite|発火]を[Consume|消費]しソレライの太陽を生成する。ソレライの太陽は[Consume|消費]した[Ignite|発火]を伝染させ、敵を追跡する。すでに[Ignite|発火]を[Consume|消費]するスキルをサポートできず、[Minion|ミニオン]によって使用されるスキルもサポートできない。",
+  "description_ko": "직접 사용하고 [Hit|명중]하는 [Spell|주문]에 적용됩니다. 보조 대상 스킬이 [Ignite|점화]를 유발할 수 없으며, [Hit|명중] 시 [Ignite|점화]를 [Consume|소모]하여 솔레라이의 태양을 생성합니다. 솔레라이의 태양은 [Consume|소모한] [Ignite|점화]를 퍼뜨리며 적을 따라다닙니다. 이미 [Ignite|점화]를 [Consume|소모]하는 스킬이나 [Minion|소환수]가 사용하는 스킬에는 적용되지 않습니다.",
+  "description_th": "ใช้เสริม[Spell|เวท]ที่คุณร่ายด้วยตัวเองที่[Hit|ปะทะ]ได้ สกิลที่เสริมจะไม่สามารถสร้างสถานะ [Ignite|ลุกไหม้] แต่จะ[Consume|กลืนกิน]สถานะ [Ignite|ลุกไหม้] เมื่อ[Hit|ปะทะ] เพื่อสร้างตะวันของโซเลอร์ไรที่ทำให้สถานะ [Ignite|ลุกไหม้] ที่[Consume|กลืนกิน]ลามและติดตามศัตรู\r\nไม่สามารถเสริม สกิลที่[Consume|กลืนกิน]สถานะ [Ignite|ลุกไหม้] ตั้งแต่แรก หรือสกิลที่[Minion|มิเนียน]ใช้ ได้",
+  "description_zh": "輔助任何由你自身施放且可造成[Hit|擊中]的法術。被輔助技能無法造成[Ignite|點燃]，且會在[Hit|擊中]時[Consume|消耗][Ignite|點燃]以創造索拉萊烈陽，擴散被[Consume|消耗]的[Ignite|點燃]並追隨敵人。無法輔助已經會[Consume|消耗][Ignite|點燃]的技能，或由[Minion|召喚物]使用的技能。",
+  "description_tr": "Doğrudan kullandığın [Hit|vuruş] yapan [Spell|büyüleri] destekler. Desteklenen yetenekler [Ignite|tutuşturamaz] ve düşmanları takip edip, [Consume|tüketilen] [Ignite|tutuşmayı] yayan Solerai'nin Güneşi'ni oluşturmak için [Hit|vuruşta] [Ignite|tutuşmayı] [Consume|tüketir]. Hâlihazırda[Ignite|tutuşmayı] [Consume|tüketen] yetenekleri veya [Minion|minyonlar] tarafından kullanılan yetenekleri destekleyemez.",
+  "icon": "Art/2DItems/Gems/New/NewSupport/Lineage/SoleraisSpite.dds",
+  "family": [
+   "SoleraisSpite"
+  ],
+  "lineage": true,
+  "require": [
+   "Spell",
+   "Hit",
+   "AND"
+  ],
+  "exclude": [
+   "SkillConsumesIgnite",
+   "SupportedBySoleraisSpite",
+   "NOT",
+   "AND",
+   "UsedByProxy",
+   "Triggered",
+   "Persistent"
+  ],
+  "adds": [
+   "SkillConsumesIgnite",
+   "SupportedBySoleraisSpite"
+  ],
+  "gems_only": false
  },
  {
   "name": "Stunforged",
@@ -66822,12 +68290,12 @@
   "cannot_be_supported": false,
   "buff_icon": "Art/2DArt/SkillIcons/passives/MasterAtArms/MasterAtArmsMutewind4.dds",
   "description": "Coat your weapon in frost and hurl it at the target location, enveloping it in an icy Tempest. [Projectile|Projectiles] that touch the Tempest are copied and [Trigger] a burst of ice at the end of their flight. [Slam|Slamming] the Tempest [Trigger|Triggers] bursts of ice under nearby enemies. Reusing this Skill recalls your weapon.",
-  "description_es": "Cubres tu arma con escarcha y la lanzas a la ubicación objetivo para que se envuelva en una tempestad helada. Los [Projectile|proyectiles] que toquen la tempestad se copian y [Trigger|activan] un estallido de hielo al final de su recorrido. Si ejecutas un [Slam|embate] contra la tempestad, se [Trigger|activarán] estallidos de hielo debajo de los enemigos cercanos. Si vuelves a usar la habilidad, recuperas tu arma.",
+  "description_es": "Recubres tu arma con escarcha y la lanzas a la ubicación objetivo para que se envuelva en una tempestad helada. Los [Projectile|proyectiles] que toquen la tempestad se copian y [Trigger|activan] un estallido de hielo al final de su recorrido. Si ejecutas un [Slam|embate] contra la tempestad, se [Trigger|activarán] estallidos de hielo debajo de los enemigos cercanos. Si vuelves a usar la habilidad, recuperas tu arma.",
   "description_pt": "Você reveste sua arma com gelo e a arremessa no local selecionado, envolvendo-o em uma tempestade gélida. Os [Projectile|projéteis] que tocam a tempestade são copiados e [Trigger|ativam] um Estouro de Gelo ao final do trajeto. Ao desferir uma [Slam|pancada] na tempestade, você [Trigger|ativa] rajadas de gelo nos inimigos próximos. Usar a habilidade novamente traz sua arma de volta.",
   "description_fr": "Coat your weapon in frost and hurl it at the target location, enveloping it in an icy Tempest. [Projectile|Projectiles] that touch the Tempest are copied and [Trigger] a burst of ice at the end of their flight. [Slam|Slamming] the Tempest [Trigger|Triggers] bursts of ice under nearby enemies. Reusing this Skill recalls your weapon.",
-  "description_de": "Überzieht Eure Waffe mit Frost und schleudert sie auf den Zielort, um diesen in einen eisigen Sturm zu hüllen. [Projectile|Projektile], die den Sturm berühren, werden kopiert und verursachen zusätzlichen [Cold|Kälte]schaden. [Slam|Hiebe] auf den Sturm [Trigger|lösen] unter Gegnern im Umkreis Eisexplosionen aus. Durch erneutes Benutzen der Fertigkeit erhaltet Ihr Eure Waffe zurück.",
+  "description_de": "Überzieht Eure Waffe mit Frost und schleudert sie auf den Zielort, um diesen in einen eisigen Sturm zu hüllen. [Projectile|Projektile], die den Sturm berühren, werden kopiert und [Trigger|lösen] am Ende ihres Flugs eine Eisexplosion aus. [Slam|Hiebe] auf den Sturm [Trigger|lösen] unter Gegnern im Umkreis Eisexplosionen aus. Durch erneutes Benutzen der Fertigkeit erhaltet Ihr Eure Waffe zurück.",
   "description_ru": "Coat your weapon in frost and hurl it at the target location, enveloping it in an icy Tempest. [Projectile|Projectiles] that touch the Tempest are copied and [Trigger] a burst of ice at the end of their flight. [Slam|Slamming] the Tempest [Trigger|Triggers] bursts of ice under nearby enemies. Reusing this Skill recalls your weapon.",
-  "description_ja": "武器を霜で覆い、対象地点に投げつけ、氷の嵐で包み込む。嵐に触れた[Projectile|投射物]は複製され、飛翔の終了時に氷の炸裂を[Trigger|トリガー]する。嵐に[Slam|スラム]を行うと、近くの敵の足元に氷の炸裂を[Trigger|トリガー]する。このスキルを再使用すると武器を呼び戻す。",
+  "description_ja": "武器を霜で覆い、対象地点に投げつけ、氷の嵐で包み込む。嵐に触れた[Projectile|投射物]は複製され、飛翔の終点で氷の爆発を[Trigger|トリガー]する。嵐に対して[Slam|スラム]を行うと、近くの敵の足元に氷の爆発を[Trigger|トリガー]する。このスキルを再使用すると武器を呼び戻す。",
   "description_ko": "무기에 서리를 도포하고 목표 지점으로 던져, 얼음장 같은 폭풍으로 휩쌉니다. 폭풍에 접촉하는 [Projectile|투사체]는 복제되고 비행 종료 시 얼음 격발을 [Trigger|발동]시킵니다. 폭풍을 [Slam|강타]하면 주변 적들의 아래에 얼음 격발이 [Trigger|발동]합니다. 이 스킬을 재사용하면 무기가 돌아옵니다.",
   "description_th": "เคลือบอาวุธของคุณด้วยน้ำค้างแข็งแล้วขว้างไปยังตำแหน่งเป้าหมาย ให้พายุเยือกแข็งโอบล้อมอาวุธไว้ [Projectile|โพรเจกไทล์]ที่สัมผัสพายุจะถูกจำลองและได้รับความเสียหาย[Cold|น้ำแข็ง]เสริม การ[Slam|ทุบ]พายุจะ[Trigger|ทริกเกอร์]ให้เกิดการ[Slam|ทุบ]เยือกแข็งใต้ศัตรูที่อยู่ใกล้",
   "description_zh": "將你的武器覆上寒霜並擲向目標地點，使其被籠罩在一場寒冰風暴之中。觸及此風暴的[Projectile|投射物]會被複製並在飛行結束時[Trigger|觸發]一次冰霜爆發。對此風暴使用[Slam|重擊]會於周遭敵人腳下[Trigger|觸發]冰霜爆發。再次使用此技能可召回你的武器。",
@@ -66895,14 +68363,14 @@
   "buff_icon": "Art/2DArt/SkillIcons/passives/ReadyStanceNotable.dds",
   "description": "Whirl around you, [Strike|Striking] with both of your [Sword|Swords]. [Hit|Hitting] a [ParriedDebuff|Parried] target [Consume|Consumes] the [Debuff] to cause an explosion of gore that inflicts [Bleeding], and [Hit|Hitting] an enemy that is [PrimedStun|Primed for Stun] will [HeavyStun|Heavy Stun] them. Holding down the Skill places you in a [ReadyStance|Ready Stance]. This Skill can place you in both [ReadyStance|Blood and Sand Stances]. Gain [ReadyStance|Blood Stance] if you caused a blood explosion and [ReadyStance|Sand Stance] if you [HeavyStun|Heavy Stunned] an enemy with this Skill. Consumes a [Charges|Frenzy Charge] if possible to cause Blood explosions on [Hit], send out Sand Disks on use, and automatically enter [ReadyStance|Blood and Sand Stance].",
   "description_es": "Giras a tu alrededor para [Strike|golpear] con tus dos [Sword|espadas]. Si [Hit|impactas] a un objetivo [ParriedDebuff|parado], [Consume|consume] el [Debuff|efecto nocivo] para crear una explosión sangrienta que aplica [Bleeding|sangrado] y, si [Hit|impactas] a un enemigo que está [PrimedStun|listo para ser aturdido], lo [HeavyStun|aturde totalmente]. Mantener presionada la habilidad te coloca en una [ReadyStance|postura preparada]. Esta habilidad puede colocarte en las [ReadyStance|posturas de sangre y de arena]. Ganas [ReadyStance|postura de sangre] si has provocado una explosión sangrienta, y [ReadyStance|postura de arena], si has [HeavyStun|aturdido totalmente] a un enemigo con esta habilidad. Consume una [Charges|carga de frenesí] si es posible para crear explosiones sangrientas al [Hit|impactar], lanzar discos de arena al usarse y entrar automáticamente en la [ReadyStance|postura de sangre o de arena].",
-  "description_pt": "Você gira e [Strike|golpeia] com ambas as [Sword|espadas]. Ao [Hit|atingir] um alvo [ParriedDebuff|aparado], você [Consume|consome] a [Debuff|penalidade] para causar uma explosão visceral que inflige [Bleeding|sangramento]. Ao [Hit|atingir] um inimigo [PrimedStun|vulnerável a atordoamento], ele será [HeavyStun|totalmente atordoado]. Ao manter a habilidade pressionada, você entra em [ReadyStance|postura preparada]. Esta habilidade pode te colocar tanto na [ReadyStance|postura de sangue quanto na postura de areia]. Você entra na [ReadyStance|postura de sangue] ao causar uma explosão de sangue e entra na [ReadyStance|postura de areia] ao [HeavyStun|atordoar totalmente] um inimigo com a habilidade. Consome uma [Charges|carga de frenesi], se possível, para disparar Discos de Areia e entrar automaticamente em [ReadyStance|postura de sangue] ou [ReadyStance|postura de areia].",
+  "description_pt": "Você gira e [Strike|golpeia] com ambas as [Sword|espadas]. Ao [Hit|atingir] um alvo [ParriedDebuff|aparado], você [Consume|consome] a [Debuff|penalidade] para causar uma explosão visceral que inflige [Bleeding|sangramento]. Ao [Hit|atingir] um inimigo [PrimedStun|vulnerável a atordoamento], ele será [HeavyStun|totalmente atordoado]. Ao manter a habilidade pressionada, você entra em [ReadyStance|postura preparada]. Esta habilidade pode te colocar tanto na [ReadyStance|postura de sangue quanto na postura de areia]. Você entra na [ReadyStance|postura de sangue] ao causar uma explosão de sangue e entra na [ReadyStance|postura de areia] ao [HeavyStun|atordoar totalmente] um inimigo com a habilidade. Consome uma [Charges|carga de frenesi], se possível, para causar explosões de sangue ao [Hit|atingir], disparar Discos de Areia e entrar automaticamente em [ReadyStance|postura de sangue] ou [ReadyStance|postura de areia].",
   "description_fr": "Whirl around you, [Strike|Striking] with both of your [Sword|Swords]. [Hit|Hitting] a [ParriedDebuff|Parried] target [Consume|Consumes] the [Debuff] to cause an explosion of gore that inflicts [Bleeding], and [Hit|Hitting] an enemy that is [PrimedStun|Primed for Stun] will [HeavyStun|Heavy Stun] them. Holding down the Skill places you in a [ReadyStance|Ready Stance]. This Skill can place you in both [ReadyStance|Blood and Sand Stances]. Gain [ReadyStance|Blood Stance] if you caused a blood explosion and [ReadyStance|Sand Stance] if you [HeavyStun|Heavy Stunned] an enemy with this Skill. Consumes a [Charges|Frenzy Charge] if possible to cause Blood explosions on [Hit], send out Sand Disks on use, and automatically enter [ReadyStance|Blood and Sand Stance].",
-  "description_de": "Wirbelt um Euch herum und [Strike|schlagt] mit beiden Eurer [Sword|Schwerter] zu. [Hit|Trefft] Ihr ein [ParriedDebuff|pariertes] Ziel, wird die [Debuff|Schwächung] [Consume|verbraucht] und eine Explosion aus Blut erzeugt, die [Bleeding|Bluten] erzeugt, und [Hit|trefft] Ihr einen Gegner, der für [PrimedStun|Betäubung vorbereitet] ist, wird dieser [HeavyStun|schwer betäubt]. Wenn Ihr die Fertigkeit weiter benutzt, werdet Ihr in die [ReadyStance|Bereitschaftshaltung] versetzt. Diese Fertigkeit kann Euch sowohl in die [ReadyStance|Blut- als auch die Sandhaltung] versetzen. Die [ReadyStance|Bluthaltung] nehmt Ihr ein, wenn Ihr eine Blutexplosion erzeugt, und die [ReadyStance|Sandhaltung], wenn Ihr mit dieser Fertigkeit einen Gegner [HeavyStun|schwer betäubt] habt. Verbraucht wenn möglich eine [Charges|Raserei-Ladung], um bei Benutzung Sandscheiben zu entfesseln und automatisch die [ReadyStance|Blut- und Sandhaltung] einzunehmen.",
+  "description_de": "Wirbelt um Euch herum und [Strike|schlagt] mit beiden Eurer [Sword|Schwerter] zu. [Hit|Trefft] Ihr ein [ParriedDebuff|pariertes] Ziel, wird die [Debuff|Schwächung] [Consume|verbraucht] und eine Explosion aus Blut erzeugt, die [Bleeding|Bluten] erzeugt, und [Hit|trefft] Ihr einen Gegner, der für [PrimedStun|Betäubung vorbereitet] ist, wird dieser [HeavyStun|schwer betäubt]. Wenn Ihr die Fertigkeit weiter benutzt, werdet Ihr in die [ReadyStance|Bereitschaftshaltung] versetzt. Diese Fertigkeit kann Euch sowohl in die [ReadyStance|Blut- als auch die Sandhaltung] versetzen. Die [ReadyStance|Bluthaltung] nehmt Ihr ein, wenn Ihr eine Blutexplosion erzeugt, und die [ReadyStance|Sandhaltung], wenn Ihr mit dieser Fertigkeit einen Gegner [HeavyStun|schwer betäubt] habt. Verbraucht wenn möglich eine [Charges|Raserei-Ladung], um bei [Hit|Treffer] Sandscheiben zu entfesseln und automatisch die [ReadyStance|Blut- und Sandhaltung] einzunehmen.",
   "description_ru": "Whirl around you, [Strike|Striking] with both of your [Sword|Swords]. [Hit|Hitting] a [ParriedDebuff|Parried] target [Consume|Consumes] the [Debuff] to cause an explosion of gore that inflicts [Bleeding], and [Hit|Hitting] an enemy that is [PrimedStun|Primed for Stun] will [HeavyStun|Heavy Stun] them. Holding down the Skill places you in a [ReadyStance|Ready Stance]. This Skill can place you in both [ReadyStance|Blood and Sand Stances]. Gain [ReadyStance|Blood Stance] if you caused a blood explosion and [ReadyStance|Sand Stance] if you [HeavyStun|Heavy Stunned] an enemy with this Skill. Consumes a [Charges|Frenzy Charge] if possible to cause Blood explosions on [Hit], send out Sand Disks on use, and automatically enter [ReadyStance|Blood and Sand Stance].",
-  "description_ja": "その場で回転し、両方の[Sword|剣]で[Strike|ストライク]を行う。[ParriedDebuff|パリィのデバフ]状態の対象に[Hit|ヒット]すると、その[Debuff|デバフ]を[Consume|消費]して血肉の爆発を引き起こし、[Bleeding|出血]を付与する。また、[PrimedStun|スタン寸前]状態の敵に[Hit|ヒット]すると、その敵を[HeavyStun|ヘビースタン]させる。スキルを長押しすると[ReadyStance|レディスタンス]に入る。このスキルは[ReadyStance|ブラッドアンドサンドスタンス]の両方に入ることができる。このスキルで血の爆発を引き起こした場合は[ReadyStance|ブラッドスタンス]を獲得し、敵を[HeavyStun|ヘビースタン]させた場合は[ReadyStance|サンドスタンス]を獲得する。可能であれば使用時に[Charges|フレンジーチャージ]を消費してサンドディスクを放ち、自動的に[ReadyStance|ブラッドおよびサンドスタンス]に入る。",
+  "description_ja": "回転しながら両方の[Sword|剣]で周囲を[Strike|ストライク]する。[ParriedDebuff|パリィされた]対象に[Hit|ヒット]すると、その[Debuff|デバフ]を[Consume|消費]して血肉の爆発を引き起こし、[Bleeding|出血]を付与する。また、[PrimedStun|スタン準備状態]の敵に[Hit|ヒット]すると、その敵を[HeavyStun|ヘビースタン]させる。スキルを長押しすると[ReadyStance|レディスタンス]に入る。このスキルでは[ReadyStance|ブラッドアンドサンドスタンス]の両方に入ることができる。このスキルで血の爆発を引き起こした場合は[ReadyStance|ブラッドスタンス]を獲得し、敵を[HeavyStun|ヘビースタン]させた場合は[ReadyStance|サンドスタンス]を獲得する。可能であれば[Charges|フレンジーチャージ]を1個消費し、[Hit|ヒット]時に血の爆発を引き起こし、使用時にサンドディスクを放ち、自動的に[ReadyStance|ブラッドアンドサンドスタンス]に入る。",
   "description_ko": "빙빙 돌며 양손의 [Sword|검]으로 [Strike|타격]합니다. [ParriedDebuff|흘려보낸] 대상을 [Hit|명중]하면 [Debuff|디버프]를 [Consume|소모]하여 선혈의 폭발을 일으켜 [Bleeding|출혈]을 유발하고, [PrimedStun|기절 준비 완료] 상태의 적을 [Hit|명중]하면 적이 [HeavyStun|강력 기절]합니다. 스킬을 누르고 있으면 [ReadyStance|준비 태세]를 취합니다. 이 스킬로 [ReadyStance|핏빛 태세와 모래 태세]를 모두 취할 수 있습니다. 피 폭발을 일으킨 경우 [ReadyStance|핏빛 태세]에, 이 스킬로 적을 [HeavyStun|강력 기절]시킨 경우 [ReadyStance|모래 태세]를 취합니다. [Hit|명중] 시 가능하면 [Charges|격분 충전]을 소모하여 피 폭발을 일으키고, 사용 시 모래 원반을 내보내고, 자동으로 [ReadyStance|피와 모래 태세]를 취합니다.",
   "description_th": "หมุนตัวกวาดรอบตัวแล้ว[Strike|ฟาด]ด้วย[Sword|ดาบ]ทั้งสองเล่ม การ[Hit|ปะทะ]เป้าหมายที่[ParriedDebuff|ถูกแพรี่]จะ[Consume|กลืนกิน][Debuff|ดีบัฟ]จนเกิดระเบิดโลหิตที่สร้างสถานะ [Bleeding|เลือดไหล] และการ[Hit|ปะทะ]ศัตรูที่[PrimedStun|พร้อมสตัน]จะทำให้ศัตรูติด[HeavyStun|สตันหนัก] การกดสกิลค้างจะทำให้คุณเข้าสู่[ReadyStance|กระบวนท่าพร้อมรบ] สกิลนี้ทำให้คุณเข้าสู่[ReadyStance|กระบวนท่าโลหิตและกระบวนท่าวาลุกา]ได้ทั้งสองท่า คุณเข้าสู่[ReadyStance|กระบวนท่าโลหิต]หากทำให้เกิดระเบิดโลหิต และเข้าสู่[ReadyStance|กระบวนท่าวาลุกา]หากทำให้ศัตรูติด[HeavyStun|สตันหนัก]ด้วยสกิลนี้ หากเป็นไปได้ สกิลจะกลืนกิน [Charges|Frenzy Charge] 1 ลูกเพื่อปล่อยแผ่นทรายเมื่อใช้และเข้าสู่[ReadyStance|กระบวนท่าโลหิตและกระบวนท่าวาลุกา]โดยอัตโนมัติ",
-  "description_zh": "在周身旋轉，同時以你的兩把[Sword|劍]進行[Strike|打擊]。[Hit|擊中]一名[ParriedDebuff|受招架]的目標會[Consume|消耗][Debuff|減益]以造成一陣會施加[Bleeding|流血]的血肉爆炸，而[Hit|擊中]一名處於[PrimedStun|可暈眩]狀態的敵人會對其造成[HeavyStun|沉重暈眩]。按住技能會使你進入[ReadyStance|準備姿態]。此技能可使你同時進入[ReadyStance|血腥與沙戮姿態]。若你以此技能引發了血肉爆炸則獲得[ReadyStance|血腥姿態]，若以此技能使敵人陷入[HeavyStun|沉重暈眩]則獲得[ReadyStance|沙戮姿態]。若允許，使用時會消耗一顆[Charges|狂怒球]以射出沙盤，並自動進入[ReadyStance|血腥與沙戮姿態]。",
+  "description_zh": "在周身旋轉，同時以你的兩把[Sword|劍]進行[Strike|打擊]。[Hit|擊中]一名[ParriedDebuff|受招架]的目標會[Consume|消耗]該[Debuff|減益]以引發一陣會施加[Bleeding|流血]的血肉爆炸，而[Hit|擊中]一名處於[PrimedStun|可暈眩]狀態的敵人會對其造成[HeavyStun|沉重暈眩]。按住技能會使你進入[ReadyStance|準備姿態]。此技能可使你同時進入[ReadyStance|血腥與沙戮姿態]。若你以此技能引發了血肉爆炸則獲得[ReadyStance|血腥姿態]，若以此技能使敵人陷入[HeavyStun|沉重暈眩]則獲得[ReadyStance|沙戮姿態]。若可行，使用時會消耗一顆[Charges|狂怒球]，使[Hit|擊中]時引發血肉爆炸、在使用時射出沙盤，並自動進入[ReadyStance|血腥與沙戮姿態]。",
   "description_tr": "Etrafında dönerek iki [Sword|kılıcınla] beraber [Strike|darbe] uygular. [ParriedDebuff|Savuşturulmuş] bir hedefe [Hit|vuruş] yapmak [ParriedDebuff|zayıflatmayı] [Consume|tüketerek] [Bleeding|kanama] uygulayan bir vahşet patlaması oluşturur; [PrimedStun|sersemletmeye hazır] bir düşmana [Hit|vuruş] yapmak ise onu [HeavyStun|ağır sersemletir]. Yeteneği basılı tutmak seni [ReadyStance|hazır duruşa] geçirir. Bu yetenek seni [ReadyStance|kan ve kum duruşlarına] geçirebilir. Bu yetenekle kan patlaması oluşturduysan [ReadyStance|kan duruşu], bir düşmanı [HeavyStun|ağır sersemlettiysen] [ReadyStance|kum duruşu] kazanırsın. Mümkün olduğunda bir [Charges|coşku yükü] tüketerek kullanıldığında kum diskleri çıkarır ve otomatik olarak [ReadyStance|kan ve kum duruşuna] geçirir."
  },
  {
@@ -67250,7 +68718,7 @@
   "buff_icon": null,
   "description": "Barely scraping a living surrounded by the sands of a harsh desert has taught you many tricks. [Trigger] a Sand Disk when you [HeavyStun|Heavy Stun] a target.",
   "description_es": "Tratar de salir adelante en las barriadas de Oriath te ha enseñado muchos trucos. [Trigger|activa] un disco de arena cuando [HeavyStun|aturdes totalmente] a un objetivo.",
-  "description_pt": "Sobreviver a duras penas nas areias de um deserto implacável lhe ensinou muitos truques. Você [Trigger|ativa] um Disco de Areia ao [HeavyStun|atordoar totalmente] um alvo.",
+  "description_pt": "Sobreviver a duras penas em meio às areias de um deserto implacável lhe ensinou muitos truques. Você [Trigger|ativa] um Disco de Areia ao [HeavyStun|atordoar totalmente] um alvo.",
   "description_fr": "Barely scraping a living surrounded by the sands of a harsh desert has taught you many tricks. [Trigger] a Sand Disk when you [HeavyStun|Heavy Stun] a target.",
   "description_de": "Das mühsame Überleben in den Sanden einer rauen Wüste hat Euch viele Tricks beigebracht. [Trigger|Löst] eine Sandscheibe aus, wenn Ihr ein Ziel [HeavyStun|schwer betäubt].",
   "description_ru": "Barely scraping a living surrounded by the sands of a harsh desert has taught you many tricks. [Trigger] a Sand Disk when you [HeavyStun|Heavy Stun] a target.",
@@ -67368,6 +68836,59 @@
   "nodes": [
    "20159"
   ]
+ },
+ {
+  "name": "Dark Torture",
+  "name_es": "Tortura oscura",
+  "name_pt": "Tortura Sombria",
+  "name_fr": "Dark Torture",
+  "name_de": "Dunkle Folter",
+  "name_ru": "Тёмная пытка",
+  "name_ja": "闇の責め苦",
+  "name_ko": "어두운 고문",
+  "name_th": "Dark Torture",
+  "name_zh": "咒言",
+  "name_tr": "Dark Torture",
+  "id": "Metadata/Items/Gems/SupportGemDarkTorture",
+  "kind": "support",
+  "tier": 5,
+  "source": "gem_cutting",
+  "tags": [
+   "attack",
+   "melee",
+   "support"
+  ],
+  "attr": {
+   "str": 0,
+   "dex": 100,
+   "int": 0
+  },
+  "skill_gems_index": 1469,
+  "socket_icon": "Art/2DItems/Gems/New/NewSupport/DarkTortureSupportGem.dds",
+  "description": "Supports [Melee] [Attack|Attacks], causing them to spend [Darkness] to count as [Attack|Attacking] from [Stealth].",
+  "description_es": "Asiste [Attack|ataques] [Melee|cuerpo a cuerpo] para que gasten [Darkness|oscuridad] y cuenten como que [Attack|atacas] desde el [Stealth|sigilo].",
+  "description_pt": "Reforça [Attack|ataque] [Melee|corpo a corpo], fazendo com que gastem [Darkness|Trevas] para serem considerados como realizados a partir de [Stealth|Furtividade].",
+  "description_fr": "Supports [Melee] [Attack|Attacks], causing them to spend [Darkness] to count as [Attack|Attacking] from [Stealth].",
+  "description_de": "Unterstützt [Melee|Nahkampf][Attack|angriffe], wodurch diese [Darkness|Dunkelheit] verbrauchen, um so zu zählen, als würden sie aus der [Stealth|Verstohlenheit] heraus [Attack|angreifen].",
+  "description_ru": "Supports [Melee] [Attack|Attacks], causing them to spend [Darkness] to count as [Attack|Attacking] from [Stealth].",
+  "description_ja": "[Melee|近接][Attack|アタック]をサポートする。[Darkness|ダークネス]を使用することで[Stealth|ステルス]状態から[Attack|アタック]を行ったと見なされるようにする。",
+  "description_ko": "[Melee|근접] [Attack|공격]에 적용되어, [Darkness|어둠]을 소모하여 [Stealth|은신] 상태에서 [Attack|공격]하는 것으로 간주되게 합니다.",
+  "description_th": "ใช้เสริมการ[Attack|โจมตี][Melee|ประชิด] เพื่อให้มันจ่าย[Darkness|ความมืด]เพื่อให้นับว่า[Attack|โจมตี]ขณะที่[Stealth|พรางตัว]",
+  "description_zh": "輔助[Melee|近戰][Attack|攻擊]，使其消耗[Darkness|黑暗]以視為在[Stealth|潛行]狀態下進行[Attack|攻擊]。",
+  "description_tr": "Supports [Melee] [Attack|Attacks], causing them to spend [Darkness] to count as [Attack|Attacking] from [Stealth].",
+  "icon": "Art/2DArt/SkillIcons/Support/DarkTortureSupport.dds",
+  "family": [
+   "DarkTorture"
+  ],
+  "lineage": false,
+  "require": [
+   "Melee",
+   "Attack",
+   "AND"
+  ],
+  "exclude": [],
+  "adds": [],
+  "gems_only": false
  },
  {
   "name": "Blades of the Blackguard",
@@ -67713,5 +69234,108 @@
   "description_th": "ขณะที่สกิลนี้ทำงาน [Spell|เวท][Fire|ไฟ]ที่คุณใช้เองจะเรียกวิญญาณแห่งโซเลอร์ไรหนึ่งดวงออกมาเป็นเวลาสั้นๆ วิญญาณเหล่านี้ไม่ได้รับความเสียหาย และจะออกตามหาศัตรูแล้วร่ายเวทไฟวิญญาณของคุณ",
   "description_zh": "啟動期間，由你自身使用的[Fire|火焰][Spell|法術]同時會在短時間內顯現一個索拉萊之魂。這些無敵的靈魂會搜尋敵人並施放你的靈魂之火法術。",
   "description_tr": "Aktifken, doğrudan kullandığın [Fire|ateş] [Spell|büyüleri] ayrıca kısa süreliğine bir Solerai'ın ruhu ortaya çıkarır. Bu dokunulmaz ruhlar düşmanları arar ve senin Ruh Ateşi büyünü kullanır."
+ },
+ {
+  "name": "Sand and Death",
+  "name_es": "Arena y muerte",
+  "name_pt": "Areia e Morte",
+  "name_fr": "Sand and Death",
+  "name_de": "Sand und Tod",
+  "name_ru": "Песок и смерть",
+  "name_ja": "砂と死",
+  "name_ko": "모래와 죽음",
+  "name_th": "Sand and Death",
+  "name_zh": "沙與死",
+  "name_tr": "Sand and Death",
+  "id": "Metadata/Items/Gems/SupportGemSandCoated",
+  "kind": "support",
+  "tier": 4,
+  "source": "gem_cutting",
+  "tags": [
+   "attack",
+   "melee",
+   "physical",
+   "support"
+  ],
+  "attr": {
+   "str": 0,
+   "dex": 100,
+   "int": 0
+  },
+  "skill_gems_index": 1490,
+  "socket_icon": "Art/2DItems/Gems/New/NewSupport/SandReaveSupportGem.dds",
+  "description": "Supports [Melee] Skills which [Hit] enemies. Grants [SandIngrained|Sand-Ingrained] on [KillingBlow|Killing] a [Blind|Blinded] enemy with a [Hit] from supported Skills.",
+  "description_es": "Asiste habilidades [Melee|cuerpo a cuerpo] que [Hit|impactan] a los enemigos. Otorga [SandIngrained|incrustación de arena] al [KillingBlow|matar] a un enemigo [Blind|cegado] con un [Hit|impacto] de las habilidades asistidas.",
+  "description_pt": "Reforça habilidades [Melee|corpo a corpo] capazes de [Hit|atingir] inimigos. Concede [SandIngrained|Impregnado de Areia] ao [KillingBlow|matar] um inimigo [Blind|cegado] por um [Hit|acerto] das habilidades reforçadas.",
+  "description_fr": "Supports [Melee] Skills which [Hit] enemies. Grants [SandIngrained|Sand-Ingrained] on [KillingBlow|Killing] a [Blind|Blinded] enemy with a [Hit] from supported Skills.",
+  "description_de": "Unterstützt [Melee|Nahkampf]-Fertigkeiten, die Gegner [Hit|treffen]. Gewährt [SandIngrained|sandbenetzt], wenn ein [Blind|geblendeter] Gegner mit einem [Hit|Treffer] von unterstützten Fertigkeiten [KillingBlow|getötet] wird.",
+  "description_ru": "Supports [Melee] Skills which [Hit] enemies. Grants [SandIngrained|Sand-Ingrained] on [KillingBlow|Killing] a [Blind|Blinded] enemy with a [Hit] from supported Skills.",
+  "description_ja": "敵に[Hit|ヒット]を与える[Melee|近接]スキルをサポートする。サポートされたスキルの[Hit|ヒット]で[Blind|盲目]状態の敵を[KillingBlow|倒した]時に[SandIngrained|砂まみれ]を付与する。",
+  "description_ko": "적을 [Hit|명중]하는 [Melee|근접] 스킬에 적용됩니다. 보조 대상 스킬의 [Hit|명중]으로 [Blind|실명된] 적을 [KillingBlow|처치]하면 [SandIngrained|모래투성이]를 획득합니다.",
+  "description_th": "ใช้เสริมสกิล[Melee|ประชิด]ที่[Hit|ปะทะ]ศัตรู เพื่อให้การ[Hit|ปะทะ]ที่่[KillingBlow|สังหาร]ศัตรูที่ติดสถานะ [Blind|ตาบอด] ให้สถานะ [SandIngrained|ฝังทราย]",
+  "description_zh": "輔助會[Hit|擊中]敵人的[Melee|近戰]技能。使用被輔助技能的[Hit|擊中][KillingBlow|擊殺]處於[Blind|致盲]狀態的敵人時，賦予[SandIngrained|沙埋]。",
+  "description_tr": "Supports [Melee] Skills which [Hit] enemies. Grants [SandIngrained|Sand-Ingrained] on [KillingBlow|Killing] a [Blind|Blinded] enemy with a [Hit] from supported Skills.",
+  "icon": "Art/2DArt/SkillIcons/Support/SandReaveSupport.dds",
+  "family": [
+   "SandCoated"
+  ],
+  "lineage": false,
+  "require": [
+   "Melee",
+   "Hit",
+   "AND"
+  ],
+  "exclude": [],
+  "adds": [],
+  "gems_only": false
+ },
+ {
+  "name": "Deatheater",
+  "name_es": "Necrofagia",
+  "name_pt": "Comensal da Morte",
+  "name_fr": "Deatheater",
+  "name_de": "Todesesser",
+  "name_ru": "Поедатель смерти",
+  "name_ja": "デスイーター",
+  "name_ko": "죽음포식자",
+  "name_th": "Deatheater",
+  "name_zh": "噬亡者",
+  "name_tr": "Deatheater",
+  "id": "Metadata/Items/Gem/SupportGemDeatheater",
+  "kind": "support",
+  "tier": 4,
+  "source": "gem_cutting",
+  "tags": [
+   "support"
+  ],
+  "attr": {
+   "str": 0,
+   "dex": 100,
+   "int": 0
+  },
+  "skill_gems_index": 1491,
+  "socket_icon": "Art/2DItems/Gems/New/NewSupport/DeatheaterSupportGem.dds",
+  "description": "Supports Skills that grant [Stealth], causing them to consume nearby corpses when you enter [Stealth] to recover Life and Mana.",
+  "description_es": "Asiste habilidades que otorgan [Stealth|sigilo] para que consuman a los cadáveres cercanos cuando entras en [Stealth|sigilo] y recuperes vida y maná.",
+  "description_pt": "Reforça habilidades que concedem [Stealth|Furtividade], fazendo com que consumam cadáveres próximos ao entrar em [Stealth|Furtividade] para recuperar vida e mana.",
+  "description_fr": "Supports Skills that grant [Stealth], causing them to consume nearby corpses when you enter [Stealth] to recover Life and Mana.",
+  "description_de": "Unterstützt Fertigkeiten, die [Stealth|Verstohlenheit] gewähren. Wenn Ihr [Stealth|Verstohlenheit] annehmt, werden Leichen im Umkreis verbraucht, um Leben und Mana wiederherzustellen.",
+  "description_ru": "Supports Skills that grant [Stealth], causing them to consume nearby corpses when you enter [Stealth] to recover Life and Mana.",
+  "description_ja": "[Stealth|ステルス]を付与するスキルをサポートする。サポートされたスキルで[Stealth|ステルス]状態になると、周囲の死体を消費してライフおよびマナを回復する。",
+  "description_ko": "[Stealth|은신]을 부여하는 스킬에 적용되어, [Stealth|은신] 상태에 진입할 때 주변의 시신을 소모하여 생명력과 마나를 회복하게 합니다.",
+  "description_th": "ใช้เสริมสกิลที่ทำให้[Stealth|พรางตัว] เพื่อให้สกิลนี้กลืนกินศพที่อยู่ใกล้เมื่อคุณ[Stealth|พรางตัว] เพื่อเติมพลังชีวิตและมานา",
+  "description_zh": "輔助會賦予[Stealth|潛行]的技能，使你在進入[Stealth|潛行]時消耗附近的屍體以回復生命與魔力。",
+  "description_tr": "Supports Skills that grant [Stealth], causing them to consume nearby corpses when you enter [Stealth] to recover Life and Mana.",
+  "icon": "Art/2DArt/SkillIcons/Support/DeatheaterSupport.dds",
+  "family": [
+   "Deatheater"
+  ],
+  "lineage": false,
+  "require": [
+   "GrantsStealth"
+  ],
+  "exclude": [],
+  "adds": [],
+  "gems_only": false
  }
 ]

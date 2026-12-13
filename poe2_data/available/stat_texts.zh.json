@@ -1045,7 +1045,7 @@
     "c": [
      "1|#"
     ],
-    "t": "被輔助的技能的[Chain|連鎖]次數增加{0}%",
+    "t": "被輔助技能的[Chain|連鎖]次數增加{0}%",
     "h": []
    }
   ]
@@ -1442,6 +1442,33 @@
     "t": "{0}%更少陷阱傷害",
     "h": [
      "negate",
+     "1"
+    ]
+   }
+  ]
+ },
+ {
+  "stats": [
+   "vicious_hex_explosion_delay_ms_maximum"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1000"
+    ],
+    "t": "觸發的厄運枯萎擁有至多1秒的延遲",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "觸發的厄運枯萎擁有至多{0}秒的延遲",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
      "1"
     ]
    }
@@ -2076,6 +2103,50 @@
  },
  {
   "stats": [
+   "spells_consume_x_endurance_charges_to_become_ancestrally_boosted"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#|1"
+    ],
+    "t": "被輔助的[Fire|火焰][Spell|法術]會消耗一顆[Charges|耐力球]並受到[AncestralBoost|先祖強化]",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "被輔助的[Fire|火焰][Spell|法術]會消耗{0}顆[Charges|耐力球]並受到[AncestralBoost|先祖強化]",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   }
+  ]
+ },
+ {
+  "stats": [
+   "support_infernal_ancestors_spells_have_ancestral_boost_when_cast_interval_ms"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "被輔助的[Fire|火焰][Spell|法術]會受到[AncestralBoost|先祖強化]，每{0}秒最多一次",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   }
+  ]
+ },
+ {
+  "stats": [
    "support_vampiric_strikes_empower_after_x_ms"
   ],
   "rows": [
@@ -2604,6 +2675,30 @@
     ],
     "t": "[Gain|獲得]等同於{0}%[Physical|物理]傷害的[Fire|火焰]傷害",
     "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
+   "active_skill_electrocute_duration_+%_final"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "被輔助的技能擁有{0}%更多[Electrocute|觸電]持續時間",
+    "h": []
+   },
+   {
+    "c": [
+     "#|-1"
+    ],
+    "t": "被輔助的技能擁有{0}%更少[Electrocute|觸電]持續時間",
+    "h": [
+     "negate",
+     "1"
+    ]
    }
   ]
  },
@@ -3516,7 +3611,7 @@
     "c": [
      "1|#"
     ],
-    "t": "{0:+d}% [Surpassing] chance to [Pierce|Pierce] a target",
+    "t": "有{0:+d}%[Surpassing|滿溢]機率[Pierce|穿透]一名敵人",
     "h": []
    }
   ]
@@ -7877,6 +7972,60 @@
  },
  {
   "stats": [
+   "minion_critical_strike_chance_+%_per_recent_attack_crit_up_to_cap",
+   "minion_critical_strike_chance_+%_per_recent_attack_crit_cap"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#",
+     "1|#"
+    ],
+    "t": "你[Recently|近期]每造成一次暴擊攻擊，\\n來自被輔助技能的盟友便會增加{0}%[Critical|暴擊]率，至多{1}%",
+    "h": []
+   },
+   {
+    "c": [
+     "#|-1",
+     "#|-1"
+    ],
+    "t": "你[Recently|近期]每造成一次暴擊攻擊，\\n來自被輔助技能的盟友便會\\n減少{0}%[Critical|暴擊]率，至多{1}%",
+    "h": [
+     "negate",
+     "1"
+    ]
+   }
+  ]
+ },
+ {
+  "stats": [
+   "minion_critical_strike_multiplier_+_per_recent_attack_crit_up_to_cap",
+   "minion_critical_strike_multiplier_+_per_recent_attack_crit_cap"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#",
+     "1|#"
+    ],
+    "t": "你[Recently|近期]每造成一次暴擊攻擊，\\n來自被輔助技能的盟友便會增加{0}%\\n[CriticalDamageBonus|暴擊加成]，至多{1}%",
+    "h": []
+   },
+   {
+    "c": [
+     "#|-1",
+     "#|-1"
+    ],
+    "t": "你[Recently|近期]每造成一次暴擊攻擊，\\n來自被輔助技能的盟友便會減少{0}%\\n[CriticalDamageBonus|暴擊加成]，至多{1}%",
+    "h": [
+     "negate",
+     "1"
+    ]
+   }
+  ]
+ },
+ {
+  "stats": [
    "minion_damage_+%"
   ],
   "rows": [
@@ -9346,6 +9495,22 @@
  },
  {
   "stats": [
+   "skill_area_of_effect_+%_per_second_of_storm_current_lifetime_up_to_cap",
+   "skill_area_of_effect_+%_from_storm_current_lifetime_cap"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#",
+     "#"
+    ],
+    "t": "被輔助的[Storm|風暴]技能每秒增加{0}%範圍效果，至多{1}%",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
    "skill_cannot_be_used_unless_stationary_for_X_ms"
   ],
   "rows": [
@@ -9442,6 +9607,33 @@
     ],
     "t": "消耗[Charges|暴擊球]時的更多[Critical|暴擊]率@{0}%",
     "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
+   "skill_count_as_consuming_darkness_amount_+%_final"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#|1"
+    ],
+    "t": "被輔助的技能擁有{0}%更少[Darkness|黑暗]效果",
+    "h": [
+     "negate",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "被輔助的技能擁有{0}%更多[Darkness|黑暗]效果",
+    "h": [
+     "negate",
+     "1"
+    ]
    }
   ]
  },
@@ -9911,6 +10103,27 @@
  },
  {
   "stats": [
+   "support_%_chance_trigger_flesh_chunks_on_windblade_stack_hit"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|99"
+    ],
+    "t": "被輔助的技能有{0}%機率在其創造的[WindBlades|疾風刀刃]\\n被啟動時[Trigger|觸發]血肉塊",
+    "h": []
+   },
+   {
+    "c": [
+     "100|#"
+    ],
+    "t": "被輔助的技能會於其創造的[WindBlades|疾風刀刃]\\n被啟動時[Trigger|觸發]血肉塊",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
    "support_ablation_offering_skill_damage_+%_final"
   ],
   "rows": [
@@ -10202,6 +10415,40 @@
     "t": "被輔助技能具有{0}%更少[Knockback|擊退距離]",
     "h": [
      "negate",
+     "1"
+    ]
+   }
+  ]
+ },
+ {
+  "stats": [
+   "support_atmospheric_mana_spells_usable_without_mana_cost_for_X_ms_on_reaching_low_mana"
+  ],
+  "rows": [
+   {
+    "c": [
+     "4000"
+    ],
+    "t": "當被輔助的技能啟用時，若你[Recently|近期]處於[LowMana|貧魔]狀態，魔力不足仍然可以施法和[Trigger|觸發][Spell|法術]",
+    "h": []
+   },
+   {
+    "c": [
+     "1000"
+    ],
+    "t": "當被輔助的技能啟用時，若你在過去{0}秒內處於[LowMana|貧魔]狀態，魔力不足仍然可以施法和[Trigger|觸發][Spell|法術]",
+    "h": [
+     "milliseconds_to_seconds",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "當被輔助的技能啟用時，若你在過去{0}秒內處於[LowMana|貧魔]狀態，魔力不足仍然可以施法和[Trigger|觸發][Spell|法術]",
+    "h": [
+     "milliseconds_to_seconds",
      "1"
     ]
    }
@@ -10580,14 +10827,14 @@
     "c": [
      "1|#"
     ],
-    "t": "Supported Skills deal {0}% more Damage for each previous [Trap] [Trigger|Triggered] when leaving [Stealth]",
+    "t": "被輔助的技能會在破除[Stealth|潛行]時根據每一先前[Trigger|觸發的][Trap|陷阱]造成{0}%更多傷害",
     "h": []
    },
    {
     "c": [
      "#|-1"
     ],
-    "t": "Supported Skills deal {0}% less Damage for each previous [Trap] [Trigger|Triggered] when leaving [Stealth]",
+    "t": "被輔助的技能會在破除[Stealth|潛行]時根據每一先前[Trigger|觸發的][Trap|陷阱]造成{0}%更少傷害",
     "h": [
      "negate",
      "1"
@@ -10955,6 +11202,30 @@
  },
  {
   "stats": [
+   "support_cold_inhibitor_fire_and_lightning_damage_+%_final_if_you_have_a_cold_infusion"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "若你有[ElementalInfusion|冰冷灌注]，被輔助的技能會造成{0}%更多[Fire|火焰]和[Lightning|閃電]傷害",
+    "h": []
+   },
+   {
+    "c": [
+     "#|-1"
+    ],
+    "t": "若你有[ElementalInfusion|冰冷灌注]，被輔助的技能會造成{0}%更少[Fire|火焰]和[Lightning|閃電]傷害",
+    "h": [
+     "negate",
+     "1"
+    ]
+   }
+  ]
+ },
+ {
+  "stats": [
    "support_combo_finisher_damage_+%_final"
   ],
   "rows": [
@@ -11201,6 +11472,48 @@
  },
  {
   "stats": [
+   "support_crazed_minions_minion_hit_damage_freeze_multiplier_+%_final_if_revived_recently"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "被輔助的[Minion|召喚物]若[Recently|近期]受到[Reviving|復甦]，會造成{0}%更多[Freeze|冰凍]累積",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
+   "support_crazed_minions_minion_non_skill_base_physical_damage_%_to_convert_to_cold_if_revived_recently"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "被輔助的[Minion|召喚物]若[Recently|近期]受到[Reviving|復甦]，會將{0}%的[Physical|物理]傷害[Conversion|轉換]為[Cold|冰冷]傷害",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
+   "support_crazed_minions_non_skill_base_all_damage_%_to_gain_as_cold_if_revived_recently"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "被輔助的[Minion|召喚物]若[Recently|近期]受到[Reviving|復甦]，會[Gain|獲得]等同於{0}%傷害的額外[Cold|冰冷]傷害",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
    "support_create_jagged_ground_if_consumed_endurance_charge",
    "support_jagged_ground_base_duration_ms"
   ],
@@ -11283,14 +11596,14 @@
     "c": [
      "1|#"
     ],
-    "t": "被輔助的技能的[Critical|暴擊]率增加{0}%",
+    "t": "增加{0}%被輔助技能的[Critical|暴擊]率",
     "h": []
    },
    {
     "c": [
      "#|-1"
     ],
-    "t": "被輔助的技能的[Critical|暴擊]率減少{0}%",
+    "t": "減少{0}%被輔助技能的[Critical|暴擊]率",
     "h": [
      "negate",
      "1"
@@ -11365,14 +11678,14 @@
     "c": [
      "1|#"
     ],
-    "t": "被輔助的技能的[Curse|詛咒]區域\\n會在{0}%更多延遲後爆發",
+    "t": "被輔助技能的[Curse|詛咒]區域\\n會在{0}%更多延遲後爆發",
     "h": []
    },
    {
     "c": [
      "#|-1"
     ],
-    "t": "被輔助的技能的[Curse|詛咒]區域\\n會在{0}%更少延遲後爆發",
+    "t": "被輔助技能的[Curse|詛咒]區域\\n會在{0}%更少延遲後爆發",
     "h": [
      "negate",
      "1"
@@ -11431,6 +11744,20 @@
      "negate",
      "1"
     ]
+   }
+  ]
+ },
+ {
+  "stats": [
+   "support_dark_torture_darkness_cost"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "被輔助的技能若允許，則會消耗{0}[Darkness|黑暗]\\n以視為從[Stealth|潛行]中發動[Attack|攻擊]",
+    "h": []
    }
   ]
  },
@@ -11515,6 +11842,41 @@
      "negate",
      "1"
     ]
+   }
+  ]
+ },
+ {
+  "stats": [
+   "support_deatheater_consume_up_to_X_corpses_on_entering_stealth",
+   "support_deatheater_corpse_search_radius"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#",
+     "#"
+    ],
+    "t": "被輔助的技能會於進入[Stealth|潛行]時消耗{1}公尺內的{0}具[Corpse|屍體]",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "2"
+    ]
+   }
+  ]
+ },
+ {
+  "stats": [
+   "support_deatheater_recover_%_maximum_life_per_corpse",
+   "support_deatheater_recover_%_maximum_mana_per_corpse"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#",
+     "1|#"
+    ],
+    "t": "被輔助的技能每消耗一具[Corpse|屍體]，即恢復{0}%最大生命\\n被輔助的技能每消耗一具[Corpse|屍體]，即恢復{1}%最大魔力",
+    "h": []
    }
   ]
  },
@@ -12911,6 +13273,30 @@
  },
  {
   "stats": [
+   "support_impending_doom_curse_duration_+%_final"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "被輔助的技能擁有{0}%更多[Curse|詛咒]持續時間",
+    "h": []
+   },
+   {
+    "c": [
+     "#|-1"
+    ],
+    "t": "被輔助的技能擁有{0}%更少[Curse|詛咒]持續時間",
+    "h": [
+     "negate",
+     "1"
+    ]
+   }
+  ]
+ },
+ {
+  "stats": [
    "support_incision_bleeding_effect_+%_final_per_incision_consumed_recently_up_to_30%"
   ],
   "rows": [
@@ -13996,14 +14382,14 @@
     "c": [
      "1|#"
     ],
-    "t": "被輔助的技能的擊中造成{0}%更多[Stun|暈眩]累積",
+    "t": "被輔助技能的擊中造成{0}%更多[Stun|暈眩]累積",
     "h": []
    },
    {
     "c": [
      "#|-1"
     ],
-    "t": "被輔助的技能的擊中造成{0}%更少[Stun|暈眩]累積",
+    "t": "被輔助技能的擊中造成{0}%更少[Stun|暈眩]累積",
     "h": []
    }
   ]
@@ -14490,14 +14876,14 @@
     "c": [
      "1|#"
     ],
-    "t": "被輔助的技能的[Curse|詛咒]區域\\n會在{0}%更多延遲後爆發",
+    "t": "被輔助技能的[Curse|詛咒]區域\\n會在{0}%更多延遲後爆發",
     "h": []
    },
    {
     "c": [
      "#|-1"
     ],
-    "t": "被輔助的技能的[Curse|詛咒]區域\\n會在{0}%更少延遲後爆發",
+    "t": "被輔助技能的[Curse|詛咒]區域\\n會在{0}%更少延遲後爆發",
     "h": [
      "negate",
      "1"
@@ -14618,6 +15004,27 @@
      "negate",
      "1"
     ]
+   }
+  ]
+ },
+ {
+  "stats": [
+   "support_shade_all_elemental_resistance_%"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "被輔助技能的[Shade|幽影]擁有+{0}%全元素[Resistances|抗性]",
+    "h": []
+   },
+   {
+    "c": [
+     "#|-1"
+    ],
+    "t": "被輔助技能的[Shade|幽影]擁有-{0}%全元素[Resistances|抗性]",
+    "h": []
    }
   ]
  },
@@ -15997,6 +16404,22 @@
  },
  {
   "stats": [
+   "targets_electrocuted_by_you_gain_1_jolt_per_second",
+   "jolt_lightning_damage_taken_+%_per_stack"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1",
+     "1|#"
+    ],
+    "t": "受到被輔助技能[Electrocute|觸電]的目標每秒會獲得1層[Jolt|電斥]，至多6層\\n在目標的[Electrocute|觸電]狀態結束後，[Jolt|電斥]會繼續存在等同該次[Electrocute|觸電]的持續時間",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
    "totem_elemental_resistance_%"
   ],
   "rows": [
@@ -16006,6 +16429,33 @@
     ],
     "t": "[Totem|圖騰]獲得{0:+d}%全部元素[Resistances|抗性]",
     "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
+   "totem_skill_skill_speed_+%_per_second_of_totem_current_lifetime_up_to_cap",
+   "totem_skill_skill_speed_+%_from_totem_current_lifetime_cap"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#",
+     "#"
+    ],
+    "t": "以被輔助的技能創造的[Totem|圖騰]會根據其存在的時間每秒增加{0}%[SkillSpeed|技能速度]，至多{1}%",
+    "h": []
+   },
+   {
+    "c": [
+     "#|-1",
+     "#"
+    ],
+    "t": "以被輔助的技能創造的[Totem|圖騰]會根據其存在的時間每秒減少{0}%[SkillSpeed|技能速度]，至多{1}%",
+    "h": [
+     "negate",
+     "1"
+    ]
    }
   ]
  },
@@ -20300,7 +20750,7 @@
     "c": [
      "1|#"
     ],
-    "t": "Conduit can be [Hit] up to {0} times",
+    "t": "導引可以被[Hit|擊中]至多{0}次",
     "h": []
    }
   ]
@@ -24925,7 +25375,7 @@
     "c": [
      "2|#"
     ],
-    "t": "Tempest can be [Hit] up to {0} times",
+    "t": "風暴可以至多被[Hit|擊中]{0}次",
     "h": []
    }
   ]
@@ -24939,7 +25389,7 @@
     "c": [
      "2|#"
     ],
-    "t": "[Slam|Slamming] the Tempest counts as {0} [Hit|Hits]",
+    "t": "[Slam|重擊]風暴視為{0}次[Hit|擊中]",
     "h": []
    }
   ]
@@ -52398,7 +52848,7 @@
     "c": [
      "#"
     ],
-    "t": "{0:+d}%被輔助的技能的[Quality|品質]",
+    "t": "{0:+d}%被輔助技能的[Quality|品質]",
     "h": []
    }
   ]
@@ -61705,14 +62155,14 @@
     "c": [
      "1|#"
     ],
-    "t": "[Invoke|Invocated] [Spell|Spells] deal {0}% more Damage",
+    "t": "[Invoke|已祈求]的[Spell|法術]會造成{0}%更多傷害",
     "h": []
    },
    {
     "c": [
      "#|-1"
     ],
-    "t": "[Invoke|Invocated] [Spell|Spells] deal {0}% less Damage",
+    "t": "[Invoke|已祈求]的[Spell|法術]會造成{0}%更少傷害",
     "h": [
      "negate",
      "1"
@@ -61729,14 +62179,14 @@
     "c": [
      "1|#"
     ],
-    "t": "{0}% more [Spell] Damage while wielding a [Melee] Weapon",
+    "t": "裝備[Melee|近戰]武器時擁有{0}%更多[Spell|法術]傷害",
     "h": []
    },
    {
     "c": [
      "#|-1"
     ],
-    "t": "{0}% less [Spell] Damage while wielding a [Melee] Weapon",
+    "t": "裝備[Melee|近戰]武器時擁有{0}%更少[Spell|法術]傷害",
     "h": [
      "negate",
      "1"
@@ -61753,14 +62203,14 @@
     "c": [
      "1|#"
     ],
-    "t": "{0}% more [Spell] Damage with [Spell|Spells] that cost Life",
+    "t": "消耗生命的[Spell|法術]會造成{0}%更多[Spell|法術]傷害",
     "h": []
    },
    {
     "c": [
      "#|-1"
     ],
-    "t": "{0}% less [Spell] Damage with [Spell|Spells] that cost Life",
+    "t": "消耗生命的[Spell|法術]會造成{0}%更少[Spell|法術]傷害",
     "h": [
      "negate",
      "1"
@@ -63401,7 +63851,7 @@
     "c": [
      "#"
     ],
-    "t": "[Deflect] [Hit|Hits] you take if you haven't [Deflect|Deflected] [Recently]",
+    "t": "若你[Recently|近期]沒有[Deflect|偏斜]，[Deflect|偏斜]你承受的[Hit|擊中]",
     "h": []
    }
   ]
@@ -63705,7 +64155,7 @@
     "c": [
      "1000"
     ],
-    "t": "Inflict [Haunted] for {0} second on [Blind|Blinding] an enemy",
+    "t": "[Blind|致盲]一名敵人時施加[Haunted|驚恐]，持續{0}秒",
     "h": [
      "milliseconds_to_seconds_2dp_if_required",
      "1"
@@ -63715,7 +64165,7 @@
     "c": [
      "#"
     ],
-    "t": "Inflict [Haunted] for {0} seconds on [Blind|Blinding] an enemy",
+    "t": "[Blind|致盲]一名敵人時施加[Haunted|驚恐]，持續{0}秒",
     "h": [
      "milliseconds_to_seconds_2dp_if_required",
      "1"
@@ -68255,14 +68705,14 @@
     "c": [
      "1|#"
     ],
-    "t": "1% Increased [Blind|Blind] Effect per [Darkness|Darkness] spent in the last 8 seconds up to 30%",
+    "t": "在過去 8 秒內每消耗1點[Darkness|黑暗]，即增加1%[Blind|致盲]效果，至多30%",
     "h": []
    },
    {
     "c": [
      "#|-1"
     ],
-    "t": "1% Increased [Blind|Blind] Effect per [Darkness|Darkness] spent in the last 8 seconds up to 30%",
+    "t": "在過去 8 秒內每消耗1點[Darkness|黑暗]，即增加1%[Blind|致盲]效果，至多30%",
     "h": [
      "negate",
      "1"
@@ -70380,14 +70830,14 @@
     "c": [
      "1|#"
     ],
-    "t": "1% Increased [Chaos|Chaos] Damage per [Darkness|Darkness] spent in the last 8 seconds up to 30%",
+    "t": "在過去 8 秒內每消耗1點[Darkness|黑暗]，即增加1%[Chaos|混沌]傷害，至多30%",
     "h": []
    },
    {
     "c": [
      "#|-1"
     ],
-    "t": "1% Increased [Chaos|Chaos] Damage per [Darkness|Darkness] spent in the last 8 seconds up to 30%",
+    "t": "在過去 8 秒內每消耗1點[Darkness|黑暗]，即增加1%[Chaos|混沌]傷害，至多30%",
     "h": [
      "negate",
      "1"
@@ -72657,14 +73107,14 @@
     "c": [
      "1|#"
     ],
-    "t": "{0}% increased [CriticalDamageBonus|Critical Damage Bonus] for each Enemy you've [Pinned] in the past 8 seconds, up to 50%",
+    "t": "你在過去8秒內每[Pinned|釘身]一名敵人，即增加{0}%[CriticalDamageBonus|暴擊傷害加成]，至多50%",
     "h": []
    },
    {
     "c": [
      "#|-1"
     ],
-    "t": "{0}% reduced [CriticalDamageBonus|Critical Damage Bonus] for each Enemy you've [Pinned] in the past 8 seconds",
+    "t": "你在過去8秒內每[Pinned|釘身]一名敵人，即減少{0}%[CriticalDamageBonus|暴擊傷害加成]",
     "h": [
      "negate",
      "1"
@@ -72921,7 +73371,7 @@
     "c": [
      "1"
     ],
-    "t": "The final bolt of [Crossbow] [Attack|Attacks] inflicts [Bleeding] on [Hit]",
+    "t": "[Crossbow|十字弓]的最後一發弩箭[Attack|攻擊]會於[Hit|擊中]時施加[Bleeding|流血]",
     "h": []
    }
   ]
@@ -76229,7 +76679,7 @@
     "c": [
      "1"
     ],
-    "t": "Grants Skill: Decompose",
+    "t": "賦予技能：分解",
     "h": []
    }
   ]
@@ -76243,7 +76693,7 @@
     "c": [
      "1"
     ],
-    "t": "Grants Skill: Heart of Ice",
+    "t": "賦予技能：冰雪之心",
     "h": []
    }
   ]
@@ -76257,7 +76707,7 @@
     "c": [
      "1"
     ],
-    "t": "Grants Skill: Impurity",
+    "t": "賦予技能：不淨",
     "h": []
    }
   ]
@@ -76271,7 +76721,7 @@
     "c": [
      "1"
     ],
-    "t": "Grants Skill: Purity of Fire",
+    "t": "賦予技能：火焰淨化",
     "h": []
    }
   ]
@@ -76285,7 +76735,7 @@
     "c": [
      "1"
     ],
-    "t": "Grants Skill: Purity of Ice",
+    "t": "賦予技能：冰霜淨化",
     "h": []
    }
   ]
@@ -76299,7 +76749,7 @@
     "c": [
      "1"
     ],
-    "t": "Grants Skill: Purity of Lightning",
+    "t": "賦予技能：閃電淨化",
     "h": []
    }
   ]
@@ -76313,7 +76763,7 @@
     "c": [
      "1"
     ],
-    "t": "Grants Skill: Sigil of Power",
+    "t": "賦予技能：咒符之力",
     "h": []
    }
   ]
@@ -76327,7 +76777,7 @@
     "c": [
      "1"
     ],
-    "t": "Grants Skill: Spellslinger",
+    "t": "賦予技能：法術回音",
     "h": []
    }
   ]
@@ -76341,7 +76791,7 @@
     "c": [
      "1"
     ],
-    "t": "Grants Skill: Unleash",
+    "t": "賦予技能：釋放",
     "h": []
    }
   ]
@@ -76355,7 +76805,7 @@
     "c": [
      "1"
     ],
-    "t": "Grants Skill: Withering Presence",
+    "t": "賦予技能：凋零光環",
     "h": []
    }
   ]
@@ -90868,7 +91318,7 @@
     "c": [
      "#"
     ],
-    "t": "Inflicts [CorruptedBlood|Corrupted Blood] equal to {0}% of [Physical] [Hit] Damage",
+    "t": "[Hit|擊中]時施加等同於{0}%造成[Physical|物理]傷害的[CorruptedBlood|腐化之血]",
     "h": []
    }
   ]
@@ -91792,14 +92242,14 @@
     "c": [
      "1"
     ],
-    "t": "[Impales] {0} time on [Hit] with [Slam|Slam] Skills",
+    "t": "[Slam|重擊]技能會於[Hit|擊中]時[Impales|穿刺]{0}次",
     "h": []
    },
    {
     "c": [
      "2|#"
     ],
-    "t": "[Impales] {0} times on [Hit] with [Slam|Slam] Skills",
+    "t": "[Slam|重擊]技能會於[Hit|擊中]時[Impales|穿刺]{0}次",
     "h": []
    }
   ]
@@ -92670,7 +93120,7 @@
     "c": [
      "1"
     ],
-    "t": "Lunar Blessing remains active in [Bear] and [Wyvern] Forms",
+    "t": "月光賜福會於[Bear|巨熊]和[Wyvern|飛龍]型態期間保持啟用",
     "h": []
    }
   ]
@@ -104295,7 +104745,7 @@
     "c": [
      "#"
     ],
-    "t": "{0}% chance to double [Projectile|Projectiles] of [Merging] Skills",
+    "t": "有{0}%機率會使[Merging|融合]技能的[Projectile|投射物]數量變為兩倍",
     "h": []
    }
   ]
@@ -108042,7 +108492,7 @@
     "c": [
      "1"
     ],
-    "t": "[Physical] [Spell] [Hit|Hits] inflict [Bleeding]",
+    "t": "[Physical|物理][Spell|法術][Hit|擊中]時會施加[Bleeding|流血]",
     "h": []
    }
   ]
@@ -116516,7 +116966,7 @@
     "c": [
      "1"
     ],
-    "t": "Walking Calamity remains active in [Werewolf] and [Wyvern] Forms",
+    "t": "行走災厄會於[Werewolf|狼人]和[Wyvern|飛龍]型態期間保持啟用",
     "h": []
    }
   ]
@@ -118784,7 +119234,7 @@
     "c": [
      "#"
     ],
-    "t": "You have no [Spirit]\\nBase Maximum Nightguard is 100\\n+10 to Maximum Nightguard per Level\\nIf you would lose [EnergyShield|Energy Shield] or Life from taking Damage, [Reservation|Reserve] that much Nightguard instead if able\\nNightguard [Reservation] lasts for 5 seconds",
+    "t": "你沒有[Spirit|精魂]\\n基礎最大夜禦為100\\n每等級+10最大夜禦\\n若你因承受傷害而即將失去[EnergyShield|能量護盾]或生命，則改為在允許時[Reservation|保留]等量的夜衛\\n夜衛[Reservation|保留]持續 5 秒",
     "h": []
    }
   ]
@@ -120703,14 +121153,14 @@
     "c": [
      "1|#"
     ],
-    "t": "{0}% increased Movement Speed Penalty while [ActiveBlocking|Blocking]",
+    "t": "[ActiveBlocking|主動格擋]時，增加{0}%移動速度懲罰",
     "h": []
    },
    {
     "c": [
      "#|-1"
     ],
-    "t": "{0}% reduced Movement Speed Penalty while [ActiveBlocking|Blocking]",
+    "t": "[ActiveBlocking|主動格擋]時，減少{0}%移動速度懲罰",
     "h": [
      "negate",
      "1"
@@ -120811,7 +121261,7 @@
     "c": [
      "1|#"
     ],
-    "t": "Non-[NecroticPoison|Necrotic] [Poison] you inflict has {0}% chance to be re-inflicted as [NecroticPoison|Necrotic Poison] after expiring, with an unscalable duration of 16 seconds",
+    "t": "你所施加的非[NecroticPoison|壞死][Poison|中毒]有{0}%機率於消逝後被再次以[NecroticPoison|壞死劇毒]的方式重新施加，其擁有無法被加成的 16 秒持續時間",
     "h": []
    }
   ]
@@ -124574,6 +125024,193 @@
   ],
   "skill": [
    "Barkskin"
+  ]
+ },
+ {
+  "stats": [
+   "batwing_brume_batstorm_hit_interval_ms"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#",
+     "table_only"
+    ],
+    "t": "[Storm|風暴][Hit|擊中]間隔@{0}秒",
+    "h": [
+     "milliseconds_to_seconds_2dp",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "1000"
+    ],
+    "t": "[Storm|風暴]會每{0}秒[Hit|擊中]敵人一次",
+    "h": [
+     "milliseconds_to_seconds_2dp",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "[Storm|風暴]會每{0}秒[Hit|擊中]敵人一次",
+    "h": [
+     "milliseconds_to_seconds_2dp",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Batwing Brume"
+  ]
+ },
+ {
+  "stats": [
+   "evasion_+%_final_granted_while_within_batwing_brume_bat_swarm"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "位於[Storm|風暴]之中時，你和友方會獲得{0}%更多[Evasion|閃避值]",
+    "h": []
+   },
+   {
+    "c": [
+     "#|-1"
+    ],
+    "t": "位於[Storm|風暴]之中時，你和友方會獲得{0}%更少[Evasion|閃避值]",
+    "h": [
+     "negate",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Batwing Brume"
+  ]
+ },
+ {
+  "stats": [
+   "active_skill_base_area_of_effect_radius"
+  ],
+  "rows": [
+   {
+    "c": [
+     "10"
+    ],
+    "t": "風暴範圍為{0}公尺",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "風暴範圍為{0}公尺",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Batwing Brume"
+  ]
+ },
+ {
+  "stats": [
+   "base_skill_effect_duration"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1000"
+    ],
+    "t": "風暴持續時間為{0}秒",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "風暴持續時間為{0}秒",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Batwing Brume"
+  ]
+ },
+ {
+  "stats": [
+   "from_stealth_batswarm_duration_+%_final"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "若在[Stealth|潛行]狀態下使用，則有{0}%更多持續時間",
+    "h": []
+   },
+   {
+    "c": [
+     "#|-1"
+    ],
+    "t": "若在[Stealth|潛行]狀態下使用，則有{0}%更少持續時間",
+    "h": [
+     "negate",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Batwing Brume"
+  ]
+ },
+ {
+  "stats": [
+   "batstorm_maximum_number_of_storms_allowed"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#",
+     "table_only"
+    ],
+    "t": "[Storm|風暴]上限@{0}",
+    "h": []
+   },
+   {
+    "c": [
+     "1"
+    ],
+    "t": "[Storm|風暴][Limit|上限]為{0}個",
+    "h": []
+   },
+   {
+    "c": [
+     "2|#"
+    ],
+    "t": "[Storm|風暴][Limit|上限]為{0}個",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Batwing Brume"
   ]
  },
  {
@@ -128937,6 +129574,53 @@
  },
  {
   "stats": [
+   "skill_buff_grants_gain_X_guard_per_darkness_consumed"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "每消耗1[Darkness|黑暗]即獲得{0}[Guard|守護]",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Cloak of Darkness"
+  ]
+ },
+ {
+  "stats": [
+   "skill_buff_grants_guard_on_darkness_consumed_duration_ms"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1000"
+    ],
+    "t": "[Guard|守護]持續時間為{0}秒",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "[Guard|守護]持續時間為{0}秒",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Cloak of Darkness"
+  ]
+ },
+ {
+  "stats": [
    "active_skill_base_area_of_effect_radius"
   ],
   "rows": [
@@ -130253,7 +130937,7 @@
     "c": [
      "#"
     ],
-    "t": "Sacrifices your [Undead] [Minion|Minions] when Cast to grant [BeidatBuff|Tribute of Beidat] for {0} seconds",
+    "t": "施放時犧牲你的[Undead|不死][Minion|召喚物]以獲得[BeidatBuff|貝達特獻禮]，持續{0}秒",
     "h": [
      "milliseconds_to_seconds_2dp_if_required",
      "1"
@@ -133032,6 +133716,7 @@
    }
   ],
   "skill": [
+   "Imminent Doom",
    "Impending Doom"
   ]
  },
@@ -138000,14 +138685,14 @@
      "#",
      "gem_quality"
     ],
-    "t": "Molten Sphere can be [Slam|Slammed] {0:+d} times",
+    "t": "熔岩球體可以被[Slam|重擊]{0:+d}次",
     "h": []
    },
    {
     "c": [
      "2|#"
     ],
-    "t": "Molten Sphere can be [Slam|Slammed] up to {0} times",
+    "t": "熔岩球體至多可以被[Slam|重擊]{0}次",
     "h": []
    }
   ],
@@ -140907,6 +141592,95 @@
   ],
   "skill": [
    "His Grave Command"
+  ]
+ },
+ {
+  "stats": [
+   "base_skill_detonation_time"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1000"
+    ],
+    "t": "樁矢會於{0}秒後[DetonationTime|引爆]",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "樁矢會於{0}秒後[DetonationTime|引爆]",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Graven Stakes"
+  ]
+ },
+ {
+  "stats": [
+   "graven_stakes_explosion_hit_damage_+%_final_per_impale_on_attached_target"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#",
+     "table_only"
+    ],
+    "t": "每一[Impale|穿刺]更多[DetonationTime|引爆]傷害@{0:d}%",
+    "h": []
+   },
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "目標每有一層[Impale|穿刺]，嵌入該目標的樁矢引爆時便造成{0}%更多傷害",
+    "h": []
+   },
+   {
+    "c": [
+     "#|-1"
+    ],
+    "t": "目標每有一層[Impale|穿刺]，嵌入該目標的樁矢引爆時便造成{0}%更少傷害",
+    "h": [
+     "negate",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Graven Stakes"
+  ]
+ },
+ {
+  "stats": [
+   "inflict_X_impales_on_hit_per_monster_power"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1"
+    ],
+    "t": "目標每有1強度，即於[Hit|擊中]時施加1[Impale|穿刺]",
+    "h": []
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "目標每有1強度，即於[Hit|擊中]時施加{0}[Impale|穿刺]",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Graven Stakes"
   ]
  },
  {
@@ -148258,6 +149032,110 @@
   ],
   "skill": [
    "Scrap Collector"
+  ]
+ },
+ {
+  "stats": [
+   "active_skill_base_area_of_effect_radius"
+  ],
+  "rows": [
+   {
+    "c": [
+     "10",
+     "gem_quality"
+    ],
+    "t": "{0:+d}公尺突進寬度",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#",
+     "gem_quality"
+    ],
+    "t": "{0:+d}公尺突進寬度",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "10"
+    ],
+    "t": "突進寬度為{0}公尺",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "突進寬度為{0}公尺",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Perfect Draw"
+  ]
+ },
+ {
+  "stats": [
+   "active_skill_base_area_of_effect_radius"
+  ],
+  "rows": [
+   {
+    "c": [
+     "10",
+     "gem_quality"
+    ],
+    "t": "{0:+d}公尺突進寬度",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#",
+     "gem_quality"
+    ],
+    "t": "{0:+d}公尺突進寬度",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "10"
+    ],
+    "t": "突進寬度為{0}公尺",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "突進寬度為{0}公尺",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Perfect Draw"
   ]
  },
  {
@@ -159645,7 +160523,7 @@
     "c": [
      "#"
     ],
-    "t": "Modifiers to Cast Speed also apply to per-target vine facing interval",
+    "t": "影響施放速度的詞綴同時會套用至每個藤蔓重新面對目標的間隔",
     "h": []
    }
   ],
@@ -162207,14 +163085,14 @@
     "c": [
      "100"
     ],
-    "t": "Grisly Pyres deal unscalable [Fire] damage equal to the highest expected remaining damage of the [Consume|Consumed] [Ignite|Ignites]",
+    "t": "深淵烈炎會造成等同於其所[Consume|消耗]之[Ignite|點燃]最高預期剩餘傷害且無法被加成的等量[Fire|火焰]傷害",
     "h": []
    },
    {
     "c": [
      "#"
     ],
-    "t": "Grisly Pyres deal unscalable [Fire] damage equal to {0}% of the highest expected remaining damage of the [Consume|Consumed] [Ignite|Ignites]",
+    "t": "深淵烈炎會造成等同於其所[Consume|消耗]之[Ignite|點燃]最高預期剩餘傷害{0}%、且無法被加成的[Fire|火焰]傷害",
     "h": []
    }
   ],
@@ -165538,14 +166416,14 @@
      "1|#",
      "table_only"
     ],
-    "t": "Life loss from linked [Chaos] damage@{0}%",
+    "t": "來自備連結的[Chaos|混沌]傷害生命失去@{0}%",
     "h": []
    },
    {
     "c": [
      "1|#"
     ],
-    "t": "[Chaos] damage taken by a linked target causes other linked targets to lose Life equal to {0}% of damage taken",
+    "t": "連結目標承受的[Chaos|混沌]傷害會使其他連結目標失去等同於{0}%所承受傷害的生命",
     "h": []
    }
   ],
@@ -165565,7 +166443,7 @@
      "#|-1",
      "table_only"
     ],
-    "t": "Less life loss per target (max)@{0}% ({1}%)",
+    "t": "每個目標更少失去生命(最大)@{0}%({1}%)",
     "h": [
      "negate",
      "1",
@@ -165578,7 +166456,7 @@
      "#|-1",
      "#|-1"
     ],
-    "t": "{0}% less life loss per linked target, up to {1}%",
+    "t": "每有一個連結目標，即擁有{0}%更少失去生命，最少為{1}%",
     "h": [
      "negate",
      "1",

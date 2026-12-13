@@ -1449,6 +1449,33 @@
  },
  {
   "stats": [
+   "vicious_hex_explosion_delay_ms_maximum"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1000"
+    ],
+    "t": "Auslösung von 'Unheilvolle Explosion' hat bis zu 1 Sekunde Verzögerung",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Auslösung von 'Unheilvolle Explosion' hat bis zu {0} Sekunden Verzögerung",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   }
+  ]
+ },
+ {
+  "stats": [
    "cast_on_damage_taken_%",
    "virtual_cast_when_damage_taken_threshold",
    "cast_on_damage_taken_threshold"
@@ -2076,6 +2103,50 @@
  },
  {
   "stats": [
+   "spells_consume_x_endurance_charges_to_become_ancestrally_boosted"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#|1"
+    ],
+    "t": "Unterstützte [Fire|Feuer][Spell|zauber] verbrauchen eine [Charges|Widerstands-Ladung], um [AncestralBoost|durch Ahnen verstärkt] zu werden",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "Unterstützte [Fire|Feuer][Spell|zauber] verbrauchen {0} [Charges|Widerstands-Ladungen], um [AncestralBoost|durch Ahnen verstärkt] zu werden",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   }
+  ]
+ },
+ {
+  "stats": [
+   "support_infernal_ancestors_spells_have_ancestral_boost_when_cast_interval_ms"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Unterstützte [Fire|Feuer][Spell|zauber] werden [AncestralBoost|durch Ahnen verstärkt], nicht mehr als einmal alle {0} Sekunden",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   }
+  ]
+ },
+ {
+  "stats": [
    "support_vampiric_strikes_empower_after_x_ms"
   ],
   "rows": [
@@ -2604,6 +2675,30 @@
     ],
     "t": "[Gain|Verursacht] {0}% des [Physical|physischen] Schadens als [Fire|Feuer]schaden",
     "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
+   "active_skill_electrocute_duration_+%_final"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "Unterstützte Fertigkeiten haben {0}% mehr [Electrocute|Elektrisierungs]dauer",
+    "h": []
+   },
+   {
+    "c": [
+     "#|-1"
+    ],
+    "t": "Unterstützte Fertigkeiten haben {0}% weniger [Electrocute|Elektrisierungs]dauer",
+    "h": [
+     "negate",
+     "1"
+    ]
    }
   ]
  },
@@ -3494,14 +3589,14 @@
     "c": [
      "1|99"
     ],
-    "t": "{0}% Chance, bei [Hit|Treffer] [Bleeding|Bluten] zu verursachen",
+    "t": "{0}% Chance, [Bleeding|Bluten] zu verursachen",
     "h": []
    },
    {
     "c": [
      "100|#"
     ],
-    "t": "Verursacht bei [Hit|Treffer] immer [Bleeding|Bluten]",
+    "t": "Verursacht immer [Bleeding|Bluten]",
     "h": []
    }
   ]
@@ -3515,7 +3610,7 @@
     "c": [
      "1|#"
     ],
-    "t": "{0:+d}% [Surpassing] chance to [Pierce|Pierce] a target",
+    "t": "{0:+d}% [Surpassing|übertreffende] Chance, ein Ziel zu [Pierce|durchbohren]",
     "h": []
    }
   ]
@@ -7876,6 +7971,60 @@
  },
  {
   "stats": [
+   "minion_critical_strike_chance_+%_per_recent_attack_crit_up_to_cap",
+   "minion_critical_strike_chance_+%_per_recent_attack_crit_cap"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#",
+     "1|#"
+    ],
+    "t": "Gefährten von unterstützten Fertigkeiten haben {0}% erhöhte [Critical|kritische Treffer]chance\\nfür jedes Mal, das Ihr mit einem Angriff [Recently|kürzlich] einen kritischen Treffer gelandet habt, bis zu {1}%",
+    "h": []
+   },
+   {
+    "c": [
+     "#|-1",
+     "#|-1"
+    ],
+    "t": "Gefährten von unterstützten Fertigkeiten haben {0}% verringerte [Critical|kritische Treffer]chance\\nfür jedes Mal, das Ihr mit einem Angriff [Recently|kürzlich]\\neinen kritischen Treffer gelandet habt, bis zu {1}%",
+    "h": [
+     "negate",
+     "1"
+    ]
+   }
+  ]
+ },
+ {
+  "stats": [
+   "minion_critical_strike_multiplier_+_per_recent_attack_crit_up_to_cap",
+   "minion_critical_strike_multiplier_+_per_recent_attack_crit_cap"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#",
+     "1|#"
+    ],
+    "t": "Gefährten von unterstützten Fertigkeiten haben {0}% erhöhten\\n[CriticalDamageBonus|Bonus für kritische Treffer] für jedes Mal, das Ihr mit einem Angriff\\n[Recently|kürzlich] einen kritischen Treffer gelandet habt, bis zu {1}%",
+    "h": []
+   },
+   {
+    "c": [
+     "#|-1",
+     "#|-1"
+    ],
+    "t": "Gefährten von unterstützten Fertigkeiten haben {0}% verringerten\\n[CriticalDamageBonus|Bonus für kritische Treffer] für jedes Mal, das Ihr mit einem Angriff\\n[Recently|kürzlich] einen kritischen Treffer gelandet habt, bis zu {1}%",
+    "h": [
+     "negate",
+     "1"
+    ]
+   }
+  ]
+ },
+ {
+  "stats": [
    "minion_damage_+%"
   ],
   "rows": [
@@ -9346,6 +9495,22 @@
  },
  {
   "stats": [
+   "skill_area_of_effect_+%_per_second_of_storm_current_lifetime_up_to_cap",
+   "skill_area_of_effect_+%_from_storm_current_lifetime_cap"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#",
+     "#"
+    ],
+    "t": "Unterstützte [Storm|Sturm]-Fertigkeiten erhalten {0}% vergrößerten Wirkungsbereich pro Sekunde, bis zu {1}%",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
    "skill_cannot_be_used_unless_stationary_for_X_ms"
   ],
   "rows": [
@@ -9442,6 +9607,33 @@
     ],
     "t": "Mehr [Critical|kritische Treffer]chance bei Verbrauch von [Charges|Energie-Ladung]@{0}%",
     "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
+   "skill_count_as_consuming_darkness_amount_+%_final"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#|1"
+    ],
+    "t": "Unterstützte Fertigkeiten haben {0}% weniger Wirkung von [Darkness|Dunkelheit]",
+    "h": [
+     "negate",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "Unterstützte Fertigkeiten haben {0}% mehr Wirkung von [Darkness|Dunkelheit]",
+    "h": [
+     "negate",
+     "1"
+    ]
    }
   ]
  },
@@ -9911,6 +10103,27 @@
  },
  {
   "stats": [
+   "support_%_chance_trigger_flesh_chunks_on_windblade_stack_hit"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|99"
+    ],
+    "t": "Unterstützte Fertigkeiten haben {0}% Chance, 'Fleischfetzen' [Trigger|auszulösen],\\nwenn eine [WindBlades|Windklinge], die durch sie erzeugt wird, aktiviert wird",
+    "h": []
+   },
+   {
+    "c": [
+     "100|#"
+    ],
+    "t": "Unterstützte Fertigkeiten [Trigger|lösen] 'Fleischfetzen' aus,\\nwenn eine [WindBlades|Windklinge], die durch sie erzeugt wird, aktiviert wird",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
    "support_ablation_offering_skill_damage_+%_final"
   ],
   "rows": [
@@ -10202,6 +10415,40 @@
     "t": "Unterstützte Fertigkeiten haben {0}% weniger [Knockback|Rückstoßdistanz]",
     "h": [
      "negate",
+     "1"
+    ]
+   }
+  ]
+ },
+ {
+  "stats": [
+   "support_atmospheric_mana_spells_usable_without_mana_cost_for_X_ms_on_reaching_low_mana"
+  ],
+  "rows": [
+   {
+    "c": [
+     "4000"
+    ],
+    "t": "Unzureichendes Mana verhindert nicht das Wirken oder [Trigger|Auslösen] von [Spell|Zaubern], wenn Ihr [Recently|kürzlich] [LowMana|niedriges Mana] erreicht habt, während eine unterstützte Fertigkeit aktiv ist",
+    "h": []
+   },
+   {
+    "c": [
+     "1000"
+    ],
+    "t": "Unzureichendes Mana verhindert nicht das Wirken oder [Trigger|Auslösen] von [Spell|Zaubern], wenn Ihr in der letzten {0} Sekunde [LowMana|niedriges Mana] erreicht habt, während eine unterstützte Fertigkeit aktiv ist",
+    "h": [
+     "milliseconds_to_seconds",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Unzureichendes Mana verhindert nicht das Wirken oder [Trigger|Auslösen] von [Spell|Zaubern], wenn Ihr in den letzten {0} Sekunden [LowMana|niedriges Mana] erreicht habt, während eine unterstützte Fertigkeit aktiv ist",
+    "h": [
+     "milliseconds_to_seconds",
      "1"
     ]
    }
@@ -10580,14 +10827,14 @@
     "c": [
      "1|#"
     ],
-    "t": "Supported Skills deal {0}% more Damage for each previous [Trap] [Trigger|Triggered] when leaving [Stealth]",
+    "t": "Unterstützte Fertigkeiten verursachen {0}% mehr Schaden für jede zuvor [Trigger|ausgelöste] [Trap|Falle], wenn Ihr die [Stealth|Verstohlenheit] verlasst",
     "h": []
    },
    {
     "c": [
      "#|-1"
     ],
-    "t": "Supported Skills deal {0}% less Damage for each previous [Trap] [Trigger|Triggered] when leaving [Stealth]",
+    "t": "Unterstützte Fertigkeiten verursachen {0}% weniger Schaden für jede zuvor [Trigger|ausgelöste] [Trap|Falle], wenn Ihr die [Stealth|Verstohlenheit] verlasst",
     "h": [
      "negate",
      "1"
@@ -10955,6 +11202,30 @@
  },
  {
   "stats": [
+   "support_cold_inhibitor_fire_and_lightning_damage_+%_final_if_you_have_a_cold_infusion"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "Unterstützte Fertigkeiten verursachen {0}% mehr [Fire|Feuer]- und [Lightning|Blitz]schaden, wenn Ihr eine [ElementalInfusion|Kälteinfusion] habt",
+    "h": []
+   },
+   {
+    "c": [
+     "#|-1"
+    ],
+    "t": "Unterstützte Fertigkeiten verursachen {0}% weniger [Fire|Feuer]- und [Lightning|Blitz]schaden, wenn Ihr eine [ElementalInfusion|Kälteinfusion] habt",
+    "h": [
+     "negate",
+     "1"
+    ]
+   }
+  ]
+ },
+ {
+  "stats": [
    "support_combo_finisher_damage_+%_final"
   ],
   "rows": [
@@ -11201,6 +11472,48 @@
  },
  {
   "stats": [
+   "support_crazed_minions_minion_hit_damage_freeze_multiplier_+%_final_if_revived_recently"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Unterstützte [Minion|Kreaturen] verursachen {0}% mehr [Freeze|Einfrierungs]aufbau, wenn sie [Recently|kürzlich] [Reviving|wiederbelebt] wurden",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
+   "support_crazed_minions_minion_non_skill_base_physical_damage_%_to_convert_to_cold_if_revived_recently"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Unterstützte [Minion|Kreaturen] [Conversion|wandeln] {0}% des [Physical|physischen] Schadens in [Cold|Kälteschaden] um, wenn sie [Recently|kürzlich] [Reviving|wiederbelebt] wurden",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
+   "support_crazed_minions_non_skill_base_all_damage_%_to_gain_as_cold_if_revived_recently"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Unterstützte [Minion|Kreaturen] [Gain|verursachen] {0}% des Schadens als extra [Cold|Kälteschaden], wenn sie [Recently|kürzlich] [Reviving|wiederbelebt] wurden",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
    "support_create_jagged_ground_if_consumed_endurance_charge",
    "support_jagged_ground_base_duration_ms"
   ],
@@ -11436,6 +11749,20 @@
  },
  {
   "stats": [
+   "support_dark_torture_darkness_cost"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Unterstützte Fertigkeiten verbrauchen wenn möglich {0} [Darkness|Dunkelheit],\\num so zu zählen, als würden sie aus der [Stealth|Verstohlenheit] heraus [Attack|angreifen]",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
    "support_daze_break_duration_ms"
   ],
   "rows": [
@@ -11515,6 +11842,41 @@
      "negate",
      "1"
     ]
+   }
+  ]
+ },
+ {
+  "stats": [
+   "support_deatheater_consume_up_to_X_corpses_on_entering_stealth",
+   "support_deatheater_corpse_search_radius"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#",
+     "#"
+    ],
+    "t": "Unterstützte Fertigkeiten verbrauchen {0} [Corpse|Leichen] innerhalb von {1} Metern, wenn Ihr [Stealth|Verstohlenheit] annehmt",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "2"
+    ]
+   }
+  ]
+ },
+ {
+  "stats": [
+   "support_deatheater_recover_%_maximum_life_per_corpse",
+   "support_deatheater_recover_%_maximum_mana_per_corpse"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#",
+     "1|#"
+    ],
+    "t": "Unterstützte Fertigkeiten stellen pro verbrauchter [Corpse|Leiche] {0}% des maximalen Lebens wieder her\\nUnterstützte Fertigkeiten stellen pro verbrauchter [Corpse|Leiche] {1}% des maximalen Manas wieder her",
+    "h": []
    }
   ]
  },
@@ -12904,6 +13266,30 @@
     "t": "Unterstützte Fertigkeiten verursachen ein [Aftershock|Nachbeben], wenn sie einen Gegner [HeavyStun|schwer betäuben], was Schaden bei weiteren Gegnern innerhalb von {0} Metern verursacht\\nAuf diese Weise verursachte [Aftershock|Nachbeben] können nicht [Stun|betäuben]",
     "h": [
      "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ]
+ },
+ {
+  "stats": [
+   "support_impending_doom_curse_duration_+%_final"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "Unterstützte Fertigkeiten {0}% haben mehr [Curse|Fluch]dauer",
+    "h": []
+   },
+   {
+    "c": [
+     "#|-1"
+    ],
+    "t": "Unterstützte Fertigkeiten {0}% haben weniger [Curse|Fluch]dauer",
+    "h": [
+     "negate",
      "1"
     ]
    }
@@ -14623,6 +15009,27 @@
  },
  {
   "stats": [
+   "support_shade_all_elemental_resistance_%"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "[Shade|Schatten] von unterstützten Fertigkeiten haben +{0}% zu allen Elementar[Resistances|widerständen]",
+    "h": []
+   },
+   {
+    "c": [
+     "#|-1"
+    ],
+    "t": "[Shade|Schatten] von unterstützten Fertigkeiten haben -{0}% zu allen Elementar[Resistances|widerständen]",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
    "support_shock_protection_spirit_cost_shock_duration_on_self_+%_final"
   ],
   "rows": [
@@ -15997,6 +16404,22 @@
  },
  {
   "stats": [
+   "targets_electrocuted_by_you_gain_1_jolt_per_second",
+   "jolt_lightning_damage_taken_+%_per_stack"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1",
+     "1|#"
+    ],
+    "t": "Ziele, die von unterstützten Fertigkeiten [Electrocute|elektrisiert] wurden, erhalten jede Sekunde 1 [Jolt|Spannung], bis zu einem Maximum von 6\\nNachdem die [Electrocute|Elektrisierung] bei einem Ziel endet, hält die [Jolt|Spannung] für die Dauer der [Electrocute|Elektrisierung] an",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
    "totem_elemental_resistance_%"
   ],
   "rows": [
@@ -16006,6 +16429,33 @@
     ],
     "t": "[Totem|Totems] erhalten {0:+d}% zu allen Elementar[Resistances|widerständen]",
     "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
+   "totem_skill_skill_speed_+%_per_second_of_totem_current_lifetime_up_to_cap",
+   "totem_skill_skill_speed_+%_from_totem_current_lifetime_cap"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#",
+     "#"
+    ],
+    "t": "Von unterstützten Fertigkeiten erzeugte [Totem|Totems] haben {0}% erhöhte [SkillSpeed|Fertigkeitengeschwindigkeit] pro Sekunde, die sie bestanden haben, bis zu einem Maximum von {1}%",
+    "h": []
+   },
+   {
+    "c": [
+     "#|-1",
+     "#"
+    ],
+    "t": "Von unterstützten Fertigkeiten erzeugte [Totem|Totems] haben {0}% verringerte [SkillSpeed|Fertigkeitengeschwindigkeit] pro Sekunde, die sie bestanden haben, bis zu einem Maximum von {1}%",
+    "h": [
+     "negate",
+     "1"
+    ]
    }
   ]
  },
@@ -20300,7 +20750,7 @@
     "c": [
      "1|#"
     ],
-    "t": "Conduit can be [Hit] up to {0} times",
+    "t": "Leitung kann bis zu {0} Mal [Hit|getroffen] werden",
     "h": []
    }
   ]
@@ -24925,7 +25375,7 @@
     "c": [
      "2|#"
     ],
-    "t": "Tempest can be [Hit] up to {0} times",
+    "t": "Sturm kann bis zu {0} Mal [Hit|getroffen] werden",
     "h": []
    }
   ]
@@ -24939,7 +25389,7 @@
     "c": [
      "2|#"
     ],
-    "t": "[Slam|Slamming] the Tempest counts as {0} [Hit|Hits]",
+    "t": "[Slam|Hiebe] auf den Sturm zählen als {0} [Hit|Treffer]",
     "h": []
    }
   ]
@@ -61705,14 +62155,14 @@
     "c": [
      "1|#"
     ],
-    "t": "[Invoke|Invocated] [Spell|Spells] deal {0}% more Damage",
+    "t": "[Invoke|Heraufbeschwörte] [Spell|Zauber] verursachen {0}% mehr Schaden",
     "h": []
    },
    {
     "c": [
      "#|-1"
     ],
-    "t": "[Invoke|Invocated] [Spell|Spells] deal {0}% less Damage",
+    "t": "[Invoke|Heraufbeschwörte] [Spell|Zauber] verursachen {0}% weniger Schaden",
     "h": [
      "negate",
      "1"
@@ -61729,14 +62179,14 @@
     "c": [
      "1|#"
     ],
-    "t": "{0}% more [Spell] Damage while wielding a [Melee] Weapon",
+    "t": "{0}% mehr [Spell|Zauber]schaden während des Tragens einer [Melee|Nahkampf]waffe",
     "h": []
    },
    {
     "c": [
      "#|-1"
     ],
-    "t": "{0}% less [Spell] Damage while wielding a [Melee] Weapon",
+    "t": "{0}% weniger [Spell|Zauber]schaden während des Tragens einer [Melee|Nahkampf]waffe",
     "h": [
      "negate",
      "1"
@@ -61753,14 +62203,14 @@
     "c": [
      "1|#"
     ],
-    "t": "{0}% more [Spell] Damage with [Spell|Spells] that cost Life",
+    "t": "{0}% mehr [Spell|Zauber]schaden mit [Spell|Zaubern], die Leben kosten",
     "h": []
    },
    {
     "c": [
      "#|-1"
     ],
-    "t": "{0}% less [Spell] Damage with [Spell|Spells] that cost Life",
+    "t": "{0}% weniger [Spell|Zauber]schaden mit [Spell|Zaubern], die Leben kosten",
     "h": [
      "negate",
      "1"
@@ -63401,7 +63851,7 @@
     "c": [
      "#"
     ],
-    "t": "[Deflect] [Hit|Hits] you take if you haven't [Deflect|Deflected] [Recently]",
+    "t": "[Deflect|Wendet] [Hit|Treffer] ab, die Ihr erleidet, wenn Ihr [Recently|kürzlich] nicht [Deflect|abgewendet] habt",
     "h": []
    }
   ]
@@ -63705,7 +64155,7 @@
     "c": [
      "1000"
     ],
-    "t": "Inflict [Haunted] for {0} second on [Blind|Blinding] an enemy",
+    "t": "Verursacht für {0} Sekunde [Haunted|geplagt], wenn Ihr einen Gegner [Blind|blendet]",
     "h": [
      "milliseconds_to_seconds_2dp_if_required",
      "1"
@@ -63715,7 +64165,7 @@
     "c": [
      "#"
     ],
-    "t": "Inflict [Haunted] for {0} seconds on [Blind|Blinding] an enemy",
+    "t": "Verursacht für {0} Sekunden [Haunted|geplagt], wenn Ihr einen Gegner [Blind|blendet]",
     "h": [
      "milliseconds_to_seconds_2dp_if_required",
      "1"
@@ -68245,14 +68695,14 @@
     "c": [
      "1|#"
     ],
-    "t": "1% Increased [Blind|Blind] Effect per [Darkness|Darkness] spent in the last 8 seconds up to 30%",
+    "t": "1% erhöhte [Blind|Blend]wirkung pro [Darkness|Dunkelheit], die in den letzten 8 Sekunden verbraucht wurde, bis zu 30%",
     "h": []
    },
    {
     "c": [
      "#|-1"
     ],
-    "t": "1% Increased [Blind|Blind] Effect per [Darkness|Darkness] spent in the last 8 seconds up to 30%",
+    "t": "1% erhöhte [Blind|Blend]wirkung pro [Darkness|Dunkelheit], die in den letzten 8 Sekunden verbraucht wurde, bis zu 30%",
     "h": [
      "negate",
      "1"
@@ -70370,14 +70820,14 @@
     "c": [
      "1|#"
     ],
-    "t": "1% Increased [Chaos|Chaos] Damage per [Darkness|Darkness] spent in the last 8 seconds up to 30%",
+    "t": "1% erhöhter [Chaos|Chaos]schaden pro [Darkness|Dunkelheit], die in den letzten 8 Sekunden verbraucht wurde, bis zu 30%",
     "h": []
    },
    {
     "c": [
      "#|-1"
     ],
-    "t": "1% Increased [Chaos|Chaos] Damage per [Darkness|Darkness] spent in the last 8 seconds up to 30%",
+    "t": "1% erhöhter [Chaos|Chaos]schaden pro [Darkness|Dunkelheit], die in den letzten 8 Sekunden verbraucht wurde, bis zu 30%",
     "h": [
      "negate",
      "1"
@@ -72647,14 +73097,14 @@
     "c": [
      "1|#"
     ],
-    "t": "{0}% increased [CriticalDamageBonus|Critical Damage Bonus] for each Enemy you've [Pinned] in the past 8 seconds, up to 50%",
+    "t": "{0}% erhöhter [CriticalDamageBonus|Bonus für kritische Treffer] für jeden Gegner, den Ihr in den letzten 8 Sekunden [Pinned|festgesetzt] habt, bis zu 50%",
     "h": []
    },
    {
     "c": [
      "#|-1"
     ],
-    "t": "{0}% reduced [CriticalDamageBonus|Critical Damage Bonus] for each Enemy you've [Pinned] in the past 8 seconds",
+    "t": "{0}% verringerter [CriticalDamageBonus|Bonus für kritische Treffer] für jeden Gegner, den Ihr in den letzten 8 Sekunden [Pinned|festgesetzt] habt",
     "h": [
      "negate",
      "1"
@@ -72911,7 +73361,7 @@
     "c": [
      "1"
     ],
-    "t": "The final bolt of [Crossbow] [Attack|Attacks] inflicts [Bleeding] on [Hit]",
+    "t": "Der finale Bolzen von [Crossbow|Armbrust]-[Attack|Angriffen] verursacht bei [Hit|Treffer] [Bleeding|Bluten]",
     "h": []
    }
   ]
@@ -76219,7 +76669,7 @@
     "c": [
      "1"
     ],
-    "t": "Grants Skill: Decompose",
+    "t": "Gewährt die Fertigkeit: Zersetzen",
     "h": []
    }
   ]
@@ -76233,7 +76683,7 @@
     "c": [
      "1"
     ],
-    "t": "Grants Skill: Heart of Ice",
+    "t": "Gewährt die Fertigkeit: Herz aus Eis",
     "h": []
    }
   ]
@@ -76247,7 +76697,7 @@
     "c": [
      "1"
     ],
-    "t": "Grants Skill: Impurity",
+    "t": "Gewährt die Fertigkeit: Unreinheit",
     "h": []
    }
   ]
@@ -76261,7 +76711,7 @@
     "c": [
      "1"
     ],
-    "t": "Grants Skill: Purity of Fire",
+    "t": "Gewährt die Fertigkeit: Reinheit des Feuers",
     "h": []
    }
   ]
@@ -76275,7 +76725,7 @@
     "c": [
      "1"
     ],
-    "t": "Grants Skill: Purity of Ice",
+    "t": "Gewährt die Fertigkeit: Reinheit des Eises",
     "h": []
    }
   ]
@@ -76289,7 +76739,7 @@
     "c": [
      "1"
     ],
-    "t": "Grants Skill: Purity of Lightning",
+    "t": "Gewährt die Fertigkeit: Reinheit des Blitzes",
     "h": []
    }
   ]
@@ -76303,7 +76753,7 @@
     "c": [
      "1"
     ],
-    "t": "Grants Skill: Sigil of Power",
+    "t": "Gewährt die Fertigkeit: Rune der Macht",
     "h": []
    }
   ]
@@ -76317,7 +76767,7 @@
     "c": [
      "1"
     ],
-    "t": "Grants Skill: Spellslinger",
+    "t": "Gewährt die Fertigkeit: Zauberkünstler",
     "h": []
    }
   ]
@@ -76331,7 +76781,7 @@
     "c": [
      "1"
     ],
-    "t": "Grants Skill: Unleash",
+    "t": "Gewährt die Fertigkeit: Entfesseln",
     "h": []
    }
   ]
@@ -76345,7 +76795,7 @@
     "c": [
      "1"
     ],
-    "t": "Grants Skill: Withering Presence",
+    "t": "Gewährt die Fertigkeit: Verkümmernde Präsenz",
     "h": []
    }
   ]
@@ -81990,14 +82440,14 @@
     "c": [
      "1|#"
     ],
-    "t": "Waffen haben {0}% erhöhte [Attributes|Attribut]anforderungen",
+    "t": "[MartialWeapon|Kampfwaffen] haben {0}% erhöhte [Attributes|Attribut]anforderungen",
     "h": []
    },
    {
     "c": [
      "#|-1"
     ],
-    "t": "Waffen haben {0}% verringerte [Attributes|Attribut]anforderungen",
+    "t": "[MartialWeapon|Kampfwaffen] haben {0}% verringerte [Attributes|Attribut]anforderungen",
     "h": [
      "negate",
      "1"
@@ -90861,7 +91311,7 @@
     "c": [
      "#"
     ],
-    "t": "Inflicts [CorruptedBlood|Corrupted Blood] equal to {0}% of [Physical] [Hit] Damage",
+    "t": "Verursacht [CorruptedBlood|verderbtes Blut] in Höhe von {0}% des verursachten [Physical|physischen] [Hit|Treffer]schadens",
     "h": []
    }
   ]
@@ -92663,7 +93113,7 @@
     "c": [
      "1"
     ],
-    "t": "Lunar Blessing remains active in [Bear] and [Wyvern] Forms",
+    "t": "Mondsegen bleibt aktiv, während in der [Bear|Bären]- oder [Wyvern|Lindwurm]gestalt",
     "h": []
    }
   ]
@@ -104288,7 +104738,7 @@
     "c": [
      "#"
     ],
-    "t": "{0}% chance to double [Projectile|Projectiles] of [Merging] Skills",
+    "t": "{0}% Chance, die [Projectile|Projektile] von [Merging|zusammenfügenden] Fertigkeiten zu verdoppeln",
     "h": []
    }
   ]
@@ -108035,7 +108485,7 @@
     "c": [
      "1"
     ],
-    "t": "[Physical] [Spell] [Hit|Hits] inflict [Bleeding]",
+    "t": "[Physical|Physische] [Spell|Zauber][Hit|treffer] verursachen [Bleeding|Bluten]",
     "h": []
    }
   ]
@@ -116499,7 +116949,7 @@
     "c": [
      "1"
     ],
-    "t": "Walking Calamity remains active in [Werewolf] and [Wyvern] Forms",
+    "t": "Wandelnde Katastrophe bleibt aktiv, während in der [Werewolf|Werwolf]- oder [Wyvern|Lindwurm]gestalt",
     "h": []
    }
   ]
@@ -118767,7 +119217,7 @@
     "c": [
      "#"
     ],
-    "t": "You have no [Spirit]\\nBase Maximum Nightguard is 100\\n+10 to Maximum Nightguard per Level\\nIf you would lose [EnergyShield|Energy Shield] or Life from taking Damage, [Reservation|Reserve] that much Nightguard instead if able\\nNightguard [Reservation] lasts for 5 seconds",
+    "t": "Ihr habt keinen [Spirit|Willen]\\nMaximale Basis-Nachtwache beträgt 100\\n+10 zu maximaler Nachtwache pro Stufe\\nFalls Ihr durch Schaden [EnergyShield|Energieschild] oder Leben verlieren würdet, wird stattdessen so viel Nachtwache [Reservation|reserviert], falls möglich\\nNachtwache-[Reservation|Reservierung] hält 5 Sekunden an",
     "h": []
    }
   ]
@@ -120686,14 +121136,14 @@
     "c": [
      "1|#"
     ],
-    "t": "{0}% increased Movement Speed Penalty while [ActiveBlocking|Blocking]",
+    "t": "{0}% erhöhter Malus auf die Bewegungsgeschwindigkeit während des [ActiveBlocking|Blockens]",
     "h": []
    },
    {
     "c": [
      "#|-1"
     ],
-    "t": "{0}% reduced Movement Speed Penalty while [ActiveBlocking|Blocking]",
+    "t": "{0}% verringerter Malus auf die Bewegungsgeschwindigkeit während des [ActiveBlocking|Blockens]",
     "h": [
      "negate",
      "1"
@@ -120794,7 +121244,7 @@
     "c": [
      "1|#"
     ],
-    "t": "Non-[NecroticPoison|Necrotic] [Poison] you inflict has {0}% chance to be re-inflicted as [NecroticPoison|Necrotic Poison] after expiring, with an unscalable duration of 16 seconds",
+    "t": "{0}% Chance, dass nicht [NecroticPoison|nekrotisches] [Poison|Gift], das Ihr anwendet, beim Ablaufen erneut als [NecroticPoison|nekrotisches Gift] angewendet wird, mit einer nicht skalierbaren Dauer von 16 Sekunden",
     "h": []
    }
   ]
@@ -124557,6 +125007,193 @@
   ],
   "skill": [
    "Barkskin"
+  ]
+ },
+ {
+  "stats": [
+   "batwing_brume_batstorm_hit_interval_ms"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#",
+     "table_only"
+    ],
+    "t": "[Hit|Treffer]intervall von [Storm|Stürmen]@{0}s",
+    "h": [
+     "milliseconds_to_seconds_2dp",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "1000"
+    ],
+    "t": "[Storm|Sturm] [Hit|trifft] Gegner jede {0} Sekunde",
+    "h": [
+     "milliseconds_to_seconds_2dp",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "[Storm|Sturm] [Hit|trifft] Gegner alle {0} Sekunden",
+    "h": [
+     "milliseconds_to_seconds_2dp",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Batwing Brume"
+  ]
+ },
+ {
+  "stats": [
+   "evasion_+%_final_granted_while_within_batwing_brume_bat_swarm"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "Ihr und Verbündete erhaltet {0}% mehr [Evasion|Ausweichwert], während Ihr Euch im [Storm|Sturm] aufhaltet",
+    "h": []
+   },
+   {
+    "c": [
+     "#|-1"
+    ],
+    "t": "Ihr und Verbündete erhaltet {0}% weniger [Evasion|Ausweichwert], während Ihr Euch im [Storm|Sturm] aufhaltet",
+    "h": [
+     "negate",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Batwing Brume"
+  ]
+ },
+ {
+  "stats": [
+   "active_skill_base_area_of_effect_radius"
+  ],
+  "rows": [
+   {
+    "c": [
+     "10"
+    ],
+    "t": "Sturmradius beträgt {0} Meter",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Sturmradius beträgt {0} Meter",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Batwing Brume"
+  ]
+ },
+ {
+  "stats": [
+   "base_skill_effect_duration"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1000"
+    ],
+    "t": "Sturmdauer beträgt {0} Sekunde",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Sturmdauer beträgt {0} Sekunden",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Batwing Brume"
+  ]
+ },
+ {
+  "stats": [
+   "from_stealth_batswarm_duration_+%_final"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "{0}% mehr Dauer, wenn die Fertigkeit aus der [Stealth|Verstohlenheit] heraus benutzt wird",
+    "h": []
+   },
+   {
+    "c": [
+     "#|-1"
+    ],
+    "t": "{0}% weniger Dauer, wenn die Fertigkeit aus der [Stealth|Verstohlenheit] heraus benutzt wird",
+    "h": [
+     "negate",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Batwing Brume"
+  ]
+ },
+ {
+  "stats": [
+   "batstorm_maximum_number_of_storms_allowed"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#",
+     "table_only"
+    ],
+    "t": "Maximale [Storm|Stürme]@{0}",
+    "h": []
+   },
+   {
+    "c": [
+     "1"
+    ],
+    "t": "[Limit|Maximal] {0} [Storm|Sturm]",
+    "h": []
+   },
+   {
+    "c": [
+     "2|#"
+    ],
+    "t": "[Limit|Maximal] {0} [Storm|Stürme]",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Batwing Brume"
   ]
  },
  {
@@ -128922,6 +129559,53 @@
  },
  {
   "stats": [
+   "skill_buff_grants_gain_X_guard_per_darkness_consumed"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Erhaltet {0} [Guard|Wache] pro verbrauchter [Darkness|Dunkelheit]",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Cloak of Darkness"
+  ]
+ },
+ {
+  "stats": [
+   "skill_buff_grants_guard_on_darkness_consumed_duration_ms"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1000"
+    ],
+    "t": "[Guard|Wache]dauer beträgt {0} Sekunde",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "[Guard|Wache]dauer beträgt {0} Sekunden",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Cloak of Darkness"
+  ]
+ },
+ {
+  "stats": [
    "active_skill_base_area_of_effect_radius"
   ],
   "rows": [
@@ -130238,7 +130922,7 @@
     "c": [
      "#"
     ],
-    "t": "Sacrifices your [Undead] [Minion|Minions] when Cast to grant [BeidatBuff|Tribute of Beidat] for {0} seconds",
+    "t": "Opfert beim Wirken Eure [Undead|untoten] [Minion|Kreaturen] und gewährt Euch für {0} Sekunden [BeidatBuff|Beidats Tribut]",
     "h": [
      "milliseconds_to_seconds_2dp_if_required",
      "1"
@@ -133019,6 +133703,7 @@
    }
   ],
   "skill": [
+   "Imminent Doom",
    "Impending Doom"
   ]
  },
@@ -137991,14 +138676,14 @@
      "#",
      "gem_quality"
     ],
-    "t": "Molten Sphere can be [Slam|Slammed] {0:+d} times",
+    "t": "Geschmolzene Sphäre kann {0:+d} Mal mit [Slam|Hieben] getroffen werden",
     "h": []
    },
    {
     "c": [
      "2|#"
     ],
-    "t": "Molten Sphere can be [Slam|Slammed] up to {0} times",
+    "t": "Geschmolzene Sphäre kann {0} Mal mit [Slam|Hieben] getroffen werden",
     "h": []
    }
   ],
@@ -140898,6 +141583,95 @@
   ],
   "skill": [
    "His Grave Command"
+  ]
+ },
+ {
+  "stats": [
+   "base_skill_detonation_time"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1000"
+    ],
+    "t": "Pflock [DetonationTime|detoniert] nach {0} Sekunde",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Pflock [DetonationTime|detoniert] nach {0} Sekunden",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Graven Stakes"
+  ]
+ },
+ {
+  "stats": [
+   "graven_stakes_explosion_hit_damage_+%_final_per_impale_on_attached_target"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#",
+     "table_only"
+    ],
+    "t": "Mehr verursachter Schaden durch die [DetonationTime|Detonation] pro [Impale|Aufspießung]@{0:d}%",
+    "h": []
+   },
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "Explosion verursacht {0}% mehr Schaden pro [Impale|Aufspießung] auf dem Ziel, in dem der Pflock steckt",
+    "h": []
+   },
+   {
+    "c": [
+     "#|-1"
+    ],
+    "t": "Explosion verursacht {0}% weniger Schaden pro [Impale|Aufspießung] auf dem Ziel, in dem der Pflock steckt",
+    "h": [
+     "negate",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Graven Stakes"
+  ]
+ },
+ {
+  "stats": [
+   "inflict_X_impales_on_hit_per_monster_power"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1"
+    ],
+    "t": "Verursacht bei [Hit|Treffer] 1 [Impale|Aufspießung] pro Stärkegrad des Ziels",
+    "h": []
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Verursacht bei [Hit|Treffer] {0} [Impale|Aufspießungen] pro Stärkegrad des Ziels",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Graven Stakes"
   ]
  },
  {
@@ -148249,6 +149023,110 @@
   ],
   "skill": [
    "Scrap Collector"
+  ]
+ },
+ {
+  "stats": [
+   "active_skill_base_area_of_effect_radius"
+  ],
+  "rows": [
+   {
+    "c": [
+     "10",
+     "gem_quality"
+    ],
+    "t": "{0:+d} Meter zur Spurtbreite",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#",
+     "gem_quality"
+    ],
+    "t": "{0:+d} Meter zur Spurtbreite",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "10"
+    ],
+    "t": "Spurtbreite beträgt {0} Meter",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Spurtbreite beträgt {0} Meter",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Perfect Draw"
+  ]
+ },
+ {
+  "stats": [
+   "active_skill_base_area_of_effect_radius"
+  ],
+  "rows": [
+   {
+    "c": [
+     "10",
+     "gem_quality"
+    ],
+    "t": "{0:+d} Meter zur Spurtbreite",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#",
+     "gem_quality"
+    ],
+    "t": "{0:+d} Meter zur Spurtbreite",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "10"
+    ],
+    "t": "Spurtbreite beträgt {0} Meter",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Spurtbreite beträgt {0} Meter",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Perfect Draw"
   ]
  },
  {
@@ -159630,7 +160508,7 @@
     "c": [
      "#"
     ],
-    "t": "Modifiers to Cast Speed also apply to per-target vine facing interval",
+    "t": "Modifikatoren der Zaubergeschwindigkeit gelten auch für den Rankenintervall pro Ziel",
     "h": []
    }
   ],
@@ -162192,14 +163070,14 @@
     "c": [
      "100"
     ],
-    "t": "Grisly Pyres deal unscalable [Fire] damage equal to the highest expected remaining damage of the [Consume|Consumed] [Ignite|Ignites]",
+    "t": "Grausige Scheiterhaufen verursachen nicht skalierbaren [Fire|Feuer]schaden in Höhe des höchsten erwarteten verbleibenden Schadens der [Consume|verbrauchten] [Ignite|Entzündungen]",
     "h": []
    },
    {
     "c": [
      "#"
     ],
-    "t": "Grisly Pyres deal unscalable [Fire] damage equal to {0}% of the highest expected remaining damage of the [Consume|Consumed] [Ignite|Ignites]",
+    "t": "Grausige Scheiterhaufen verursachen nicht skalierbaren [Fire|Feuer]schaden in Höhe von {0}% des höchsten erwarteten verbleibenden Schadens der [Consume|verbrauchten] [Ignite|Entzündungen]",
     "h": []
    }
   ],
@@ -165523,14 +166401,14 @@
      "1|#",
      "table_only"
     ],
-    "t": "Life loss from linked [Chaos] damage@{0}%",
+    "t": "Lebensverlust von verbundenem [Chaos|Chaos]schaden@{0}%",
     "h": []
    },
    {
     "c": [
      "1|#"
     ],
-    "t": "[Chaos] damage taken by a linked target causes other linked targets to lose Life equal to {0}% of damage taken",
+    "t": "Erleidet ein verbundenes Ziel [Chaos|Chaos]schaden, verlieren andere verbundene Ziele Leben in Höhe von {0}% des erlittenen Schadens",
     "h": []
    }
   ],
@@ -165550,7 +166428,7 @@
      "#|-1",
      "table_only"
     ],
-    "t": "Less life loss per target (max)@{0}% ({1}%)",
+    "t": "Weniger Lebensverlust pro Ziel (max.)@{0}% ({1}%)",
     "h": [
      "negate",
      "1",
@@ -165563,7 +166441,7 @@
      "#|-1",
      "#|-1"
     ],
-    "t": "{0}% less life loss per linked target, up to {1}%",
+    "t": "{0}% weniger Lebensverlust pro verbundenem Ziel, bis zu {1}%",
     "h": [
      "negate",
      "1",
