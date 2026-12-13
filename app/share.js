@@ -228,8 +228,8 @@ export function fromCharacter(j, ctx, blank) {
       if (qs.reduce((t, q, i) => t + (m >> i & 1) * val(q.options[0].text), 0) === tot[k]) { qs.forEach((q, i) => m >> i & 1 && took.add(q.key)); tot[k] = 0; break; }
   }
   const fits = text => { const ls = text.split('\n').map(l => l.trim()).filter(Boolean); if (!ls.every(l => (tot[key(l)] || 0) >= val(l))) return false; ls.forEach(l => tot[key(l)] -= val(l)); return true; };
-  b.quests = {};
-  for (const q of quests) b.quests[q.key] = q.pick ? q.options.findIndex(o => fits(o.text)) + 1 : +(took.has(q.key) || fits(q.options[0].text));
+  const got = Object.fromEntries(quests.map(q => [q.key, q.pick ? q.options.findIndex(o => fits(o.text)) + 1 : +(took.has(q.key) || fits(q.options[0].text))]));
+  if (Object.values(got).some(Boolean)) b.quests = got;   // none of them in the answer (1.0's lists other things): counted from the level
   return { build: b, warn, specs: [], active: 0, granted: [] };
 }
 
