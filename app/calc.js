@@ -1250,8 +1250,9 @@ const PLAIN = new Set(['support', 'damage', 'attack', 'cast', 'speed', 'spell', 
 const USED = /^(?:(?:Physical|Fire|Cold|Lightning|Chaos|Elemental)?Damage|Speed|CooldownRecovery|CritChance|CritMultiplier|DamageGainAs\w+|Max\w+Damage|DealNo\w+|NeverCrit)$/;
 // or one the game's own text says is that and nothing else: "Supported Skills deal 35% less Damage" (Tremors'
 // support_unstable_earth_damage_+%_final), "Supported Grenade Skills deal...", "Hazards created by Supported Skills deal..."
+// (or of a damage type: Brutality II's "Supported Skills deal 50% less Elemental Damage")
 // (or speed: Tectonic Slams' "Supported Skills have 15% less Attack Speed")
-const PLAIN_TEXT = /^(?:Supported (?:\w+ )?Skills|Hazards created by Supported Skills) (?:deal|have) \d+% (?:more|less) (?:damage|attack speed|cast speed)$/i;
+const PLAIN_TEXT = /^(?:Supported (?:\w+ )?Skills|Hazards created by Supported Skills) (?:deal|have) \d+% (?:more|less) (?:(?:physical |fire |cold |lightning |chaos |elemental )?damage|attack speed|cast speed)$/i;
 const plainText = k => /(?:damage|attack_speed|cast_speed)_\+%_final$/.test(k) &&   // only the endings more() reads
   PLAIN_TEXT.test(statLinesEn({ [k]: 10 })[0] || '');
 const plainMore = (k, name) => { const own = name.toLowerCase().replace(/[^a-z ]/g, '').split(' '); return k.split('_').every(w => PLAIN.has(w) || own.some(o => o === w || o === w + 's' || o + 's' === w)); };
@@ -1301,7 +1302,7 @@ function more(fin, suffix, tags, type, dot = false) {
     if (!k.endsWith(suffix + '_final')) continue;
     const words = k.slice(0, -(suffix + '_final').length).split('_');
     if (words.includes('empowered') || dot && words.includes('hit')) continue;   // only on an Empowered use (Premeditation): the scene applies it then; a "less Hit damage" (Fortress) leaves its damage over time as it is
-    if (DMG.some(d => words.includes(d) && d !== type) || words.includes('minion') && !tags.includes('minion')) continue;
+    if (DMG.some(d => words.includes(d) && d !== type) || words.includes('elemental') && !['fire', 'cold', 'lightning'].includes(type) || words.includes('minion') && !tags.includes('minion')) continue;
     if (['spell', 'attack', 'projectile', 'melee', 'area'].some(x => words.includes(x) && !tags.includes(x))) continue;
     m *= 1 + val / 100;
   }
