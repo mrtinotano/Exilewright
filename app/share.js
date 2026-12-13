@@ -178,6 +178,7 @@ export function fromCharacter(j, ctx, blank) {
   const c = j?.character || j, P = c?.passives, warn = [], b = blank();
   if (!c || !Array.isArray(c.equipment) || !P) throw new Error('not a character');
   b.name = plain(c.name) || b.name; b.level = b.lvl = Math.min(100, Math.max(1, +c.level || 1));
+  b.gameLvl = b.lvl;   // the game's own: the panel does not call it too low for the passives (the quests' points of 1.0 are not in the data)
   const cls = ASC_OF[c.class] || c.class;   // the ascendancy by its id ('Duelist2') or name, else the class's name
   b.asc = ctx.ascs.find(a => a.name === cls)?.name || ctx.ascs.find(a => a.class === cls)?.class || b.asc;
   // the tree as fromXML takes it: the weapon sets' passives apart (specialisations set1, set2), and the attributes chosen
@@ -229,7 +230,7 @@ export function fromCharacter(j, ctx, blank) {
   }
   const fits = text => { const ls = text.split('\n').map(l => l.trim()).filter(Boolean); if (!ls.every(l => (tot[key(l)] || 0) >= val(l))) return false; ls.forEach(l => tot[key(l)] -= val(l)); return true; };
   const got = Object.fromEntries(quests.map(q => [q.key, q.pick ? q.options.findIndex(o => fits(o.text)) + 1 : +(took.has(q.key) || fits(q.options[0].text))]));
-  if (Object.values(got).some(Boolean)) b.quests = got;   // none of them in the answer (1.0's lists other things): counted from the level
+  if (P.quest_stats) b.quests = got;   // no list in the answer: counted from the level (an empty one is none taken: Spirit only from a passive)
   return { build: b, warn, specs: [], active: 0, granted: [] };
 }
 

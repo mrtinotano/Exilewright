@@ -538,7 +538,7 @@ const shareCtx = () => ({ stats: b => character(b, treeSum()), N, gems, ascs, cl
 // what makes two builds the same one, whatever their name: an import of a build that is already here opens that one
 // instead of adding a copy (clicking Import again, or the same Path of Building file twice, used to pile them up)
 const canon = x => Array.isArray(x) ? '[' + x.map(canon).join() + ']' : x && typeof x === 'object' ? '{' + Object.keys(x).sort().map(k => k + ':' + canon(x[k])).join() + '}' : JSON.stringify(x ?? null);
-const sig = b => canon([b.asc, [...b.nodes].sort(), [...(b.ascNodes || [])].sort(), (b.gems || []).map(g => [g.name, +g.level || 0, (g.supports || []).filter(Boolean)]), b.items || {}, b.attrs || {}]);
+const sig = b => canon([b.asc, [...b.nodes].sort(), [...(b.ascNodes || [])].sort(), (b.gems || []).map(g => [g.name, +g.level || 0, (g.supports || []).filter(Boolean)]), b.items || {}, b.attrs || {}, b.lvl || 0, b.gameLvl || 0, b.quests || {}]);   // the level and the campaign's rewards too: a character imported again with only those changed is updated
 // what an update brought, said in a line: level, passives taken and dropped, skills and supports, items
 function changes(a, b) {
   const out = [], gl = n => tn(gems.find(g => g.name === n)) || n, minus = (x, y) => x.filter(v => !y.includes(v));
