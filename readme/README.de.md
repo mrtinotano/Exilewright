@@ -181,6 +181,10 @@ Ein eigener Reiter. Er erstellt einen ganz neuen Charakter um die Fertigkeiten, 
   bringt, der Passivbaum und die Aszendenzpunkte, Ausrüstung, Juwelen, Geist-Buffs und eine Bewegungsfertigkeit. Reicht
   das Mana einer Fertigkeit nicht, sagt der Build es.
 - **Überrasch mich!** macht dasselbe um eine zufällige Fertigkeit, mit der Klasse, die zu ihr passt.
+- **Er erklärt den Build:** wie man ihn spielt (die Fertigkeiten, die Dauereffekte, die Bewegung, sein Schaden und
+  seine Zahlen) und warum jede Entscheidung: die verglichenen Waffen, jede ausprobierte Aszendenz, die Passiven, die
+  am meisten bringen, jede Unterstützung nach dem, was sie hinzufügt. Wird beim Erstellen gezeigt und in den Notizen
+  des Builds gespeichert.
 - Es dauert ein paar Minuten, mit mehreren Fertigkeiten länger (etwa zehn für zwei). Das Ergebnis ist ein neuer Build,
   gespeichert und geöffnet: dein bisheriger bleibt unverändert.
 

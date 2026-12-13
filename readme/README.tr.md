@@ -180,6 +180,9 @@ Kendi sekmesi var. Listelediğin yeteneklerin etrafında baştan yeni bir karakt
   puanları, ekipman, mücevherler, Ruh güçlendirmeleri ve bir hareket yeteneği. Bir yeteneğin manası yetmiyorsa
   yapılandırma bunu söyler.
 - **Beni şaşırt!** aynısını rastgele bir yetenek etrafında, ona uyan sınıfla yapar.
+- **Yapılandırmayı açıklar:** nasıl oynandığını (yetenekler, kalıcı etkiler, hareket, hasarı ve sayıları) ve her
+  seçimin nedenini: karşılaştırılan silahlar, denenen her yükseliş, en çok katkı veren pasifler, her desteğin kattığı.
+  Oluşturulunca gösterilir ve yapılandırmanın notlarında kalır.
 - Birkaç dakika sürer, birden çok yetenekle daha uzun (iki yetenek için yaklaşık on dakika). Sonuç kaydedilmiş ve
   açılmış yeni bir yapılandırmadır: elindeki değişmez.
 

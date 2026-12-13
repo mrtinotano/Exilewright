@@ -180,6 +180,9 @@ Un onglet à part. Il crée un personnage entièrement nouveau autour des aptitu
   de dégâts, l'arbre passif et les points d'ascension, l'équipement, les joyaux, les bonus d'Esprit et une aptitude de
   déplacement. Si le mana d'une aptitude ne tient pas, le build le dit.
 - **Surprenez-moi !** fait de même autour d'une aptitude au hasard, avec la classe qui lui convient.
+- **Il explique le build :** comment le jouer (les aptitudes, les effets persistants, le déplacement, ses dégâts et
+  ses chiffres) et le pourquoi de chaque choix : les armes comparées, chaque ascendance essayée, les talents qui
+  apportent le plus, chaque soutien par ce qu'il ajoute. Affiché à la création et gardé dans les notes du build.
 - Cela prend quelques minutes, davantage avec plusieurs aptitudes (une dizaine pour deux). Le résultat est un nouveau
   build, enregistré et ouvert : celui que vous aviez ne change pas.
 

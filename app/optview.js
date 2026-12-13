@@ -8,7 +8,7 @@ import { OBJECTIVES, score, whyNot, optimizeTree, bestSupports, windowGoals } fr
 import { GEM, colour, supportText, tabName } from './skills.js';
 import { SK } from './skilldata.js';
 import { usedBy, skill, subsOf, dealt, character, requiredLevel, attributes, typeSets, metaAdds, fitsGem, reservation, recovery } from './calc.js';
-import { SLOTS, classOf, slotClasses, slotOpen, flaskOf, flaskLabel, wear, priceLines, affixLines, uniqueLines, modsOf, unmet, radiusOf, newItem, uniqueName, pickSkill, itemImg, JEWEL_UNIQUES, basesFor, rollable, statsOf, isShield, offhandFits, swapSet } from './items.js';
+import { SLOTS, baseOf, classOf, slotClasses, slotOpen, flaskOf, flaskLabel, wear, priceLines, affixLines, uniqueLines, modsOf, unmet, radiusOf, newItem, uniqueName, pickSkill, itemImg, JEWEL_UNIQUES, basesFor, rollable, statsOf, isShield, offhandFits, swapSet } from './items.js';
 import { diff, impactHtml, impactList } from './impact.js';
 import { K as MON_K } from './enemies.js';
 import { stored, put, ask } from './settings.js';
@@ -561,19 +561,21 @@ export function initOpt(el, ctx) {
     veil.say(want ? t('Picking a weapon and a class…') : t('Picking a class, a skill and a weapon…'));
     // the skills, and the weapon of their kinds that deals damage to the most of them, the most (on a class start: no tree yet)
     let gs = null, shields = null, weapon = null, D = [];
+    const why = { weapons: [], ascs: [], buffs: [], move: null };   // what each choice was made from, for explain()
     const tries = want ? [want.names] : SKILLS.map(x => [Math.random(), x]).sort((p, q) => p[0] - q[0]).map(x => [x[1].name]);
     for (const names of tries) {
       const A = names.map(armsFor).filter(Boolean); if (!A.length) continue;
       const sh = [...new Set(A.flatMap(a => a.shields || []))], W = [...new Map(A.flatMap(a => a.weapons).map(w => [w.name, w])).values()];
       const hs = names.map(gemOf), b = { ...ctx.blank(), level: LEVEL, gems: hs };
-      let top = null;
+      let top = null; const kinds = new Map();   // each kind of weapon at its best
       for (const w of W.length ? W : [null]) {
         b.items = armed(w, sh.length ? sh : null);
         if (!hs.every(h => usable(b, h.name))) continue;
         const d = hs.map(h => dps(b, h)), n = d.filter(v => v > 0).length, v = geo(d.filter(v => v > 0));
+        if (w && n && (!kinds.has(w.class) || n > kinds.get(w.class).n || n === kinds.get(w.class).n && v > kinds.get(w.class).v)) kinds.set(w.class, { n, v });
         if (n && (!top || n > top.n || n === top.n && v > top.v)) top = { n, v, w, d };
       }
-      if (top) { gs = hs; shields = sh.length ? sh : null; weapon = top.w; D = hs.filter((_, i) => top.d[i] > 0); break; }
+      if (top) { gs = hs; shields = sh.length ? sh : null; weapon = top.w; D = hs.filter((_, i) => top.d[i] > 0); why.weapons = [...kinds].sort((p, q) => q[1].n - p[1].n || q[1].v - p[1].v); break; }
       await breath();
     }
     if (!gs) return null;
@@ -592,7 +594,7 @@ export function initOpt(el, ctx) {
     for (const a of cands) {
       const y = { ...ctx.blank(), asc: a.name, level: LEVEL, gems: gs, items: armed(weapon, shields) };
       await ctx.ascBest(y, [F, z => dps(z, g), z => score('tough', z, ctx.sumOf(z)) || 0, z => score('pool', z, ctx.sumOf(z)) || 0, z => score('spirit', z, ctx.sumOf(z)) || 0], breath);
-      const v = F(y); if (v > bv) { bv = v; b = y; }
+      const v = F(y); why.ascs.push([a, v]); if (v > bv) { bv = v; b = y; }
       if (me.stop) return null;
     }
     if (!b || !(bv > 0)) return null;
@@ -627,7 +629,7 @@ export function initOpt(el, ctx) {
     const moves = !gs.some(h => MOVES.some(x => x.name === h.name));   // one of the skills a movement skill itself: none more
     const move = moves && MOVES.filter(x => usable(z, x.name) && reservation(gemOf(x.name), ctx.sumOf(z), z) <= roomOf(z))
       .map(x => [reservation(gemOf(x.name), ctx.sumOf(z), z) > 0, -dps(z, gemOf(x.name)), x.name]).sort((p, q) => p[0] - q[0] || p[1] - q[1])[0];
-    if (move) z.gems.push(gemOf(move[2]));
+    if (move) { z.gems.push(gemOf(move[2])); why.move = { name: move[2] }; }
     // none with them: one used with the second weapon set (the game swaps to it for the skill), that set holding the highest
     // weapon of the skill's kind the character can wear (and its shield); the same order, worked out with that set in hand
     else if (moves) {
@@ -641,7 +643,7 @@ export function initOpt(el, ctx) {
         const res = reservation(hm, ctx.sumOf(ym), ym); if (res <= roomOf(z)) two.push([res > 0, -dps(ym, hm), hm, arm]);
       }
       const best = two.sort((p, q) => p[0] - q[0] || p[1] - q[1])[0];
-      if (best) { z.swap = best[3]; z.gems.push(best[2]); }
+      if (best) { z.swap = best[3]; z.gems.push(best[2]); why.move = { name: best[2].name, set2: tn(baseOf(best[3].weapon)) || best[3].weapon.base }; }
     }
     // the persistent buffs the Spirit holds: one at a time, the one that raises Balanced the most; then, for what the
     // calculation cannot weigh, the one that shares the most with the skill (synergy), if it does not lower Balanced
@@ -656,7 +658,7 @@ export function initOpt(el, ctx) {
         if (by === 'value' ? above(v, tv) : v > tv) { tv = v; top = h; }
       }
       if (!top) break;
-      z.gems.push(top); await breath();
+      z.gems.push(top); why.buffs.push([top.name, by]); await breath();
     }
     for (const h of D) { await supportsFor(z, h, me); if (me.stop) return null; }   // each skill its own, in the order listed
     for (const x of z.gems) if (!D.includes(x)) x.sockets = 2;
@@ -670,14 +672,57 @@ export function initOpt(el, ctx) {
     if (dry.length && !want) return null;
     const asc = ctx.ascs.find(a => a.name === z.asc), names = gs.map(h => tn(GEM[h.name]));
     z.name = `${names.join(' + ')} · ${tn(asc)}`;
-    z.notes = [!pick ? t('{0} starts on the tree among the attributes {1} and its weapon use; of its ascendancies, {2} is the one whose notables raise its damage and toughness the most.', tn(asc.class_names) || asc.class, tn(GEM[g.name]), tn(asc))
-      : pick.startsWith('class:') ? t('Of the ascendancies of {0}, {1} is the one whose notables raise the damage and toughness the most.', tn(asc.class_names) || asc.class, tn(asc)) : '',
-      mana.leech > 0 ? t('Mana: {0} spent a second, {1} regenerated, {2} leeched.', fmt(mana.spend, 1), fmt(mana.regen, 1), fmt(mana.leech, 1))
-      : t('Mana: {0} spent a second, {1} regenerated.', fmt(mana.spend, 1), fmt(mana.regen, 1)),
-      dry.length ? t('The mana does not last for {0}: its regeneration and leech do not cover the cost.', dry.map(h => tn(GEM[h.name])).join(', ')) : ''].filter(Boolean).join(' ');
+    z.notes = explain(z, { ...why, gs, D, g, F, pick, mana, dry });
     return z;
   }
-  let mkMsg = '';   // what the last build made was, or why none came out
+  // what the build creator made and why, in the build's notes: how it plays, and each choice with the numbers it was made
+  // by (the planner's: damage × toughness, Balanced, as the searches weigh it)
+  function explain(z, { weapons, ascs, buffs, move, gs, D, g, F, pick, mana, dry }) {
+    const sum = ctx.sumOf(z), asc = ctx.ascs.find(a => a.name === z.asc), cls = tn(asc.class_names) || asc.class, name = n => tn(GEM[n]);
+    const now = F(z), lost = y => now > 0 ? (now - F({ ...z, ...y })) / now : 0;   // what the build loses without something
+    const pc = x => fmt(x * 100, Math.abs(x) < .01 ? 1 : 0) + '%', N = id => tn(ctx.N[id]), list = L => L.join(', ');
+    const P = [t('How it plays')], W = [t('Why it was made this way')], dot = s => '• ' + s;
+    // how it plays: the skills, the buffs, moving; each skill's damage and its kinds; the character
+    const held = buffs.map(([n]) => name(n)), c = character(z, sum);
+    P.push(t('Use {0} to deal damage.', list(D.map(h => name(h.name)))) + (held.length ? ' ' + t('Kept on by your Spirit: {0}.', list(held)) : '')
+      + (move ? ' ' + t('Move with {0}.', name(move.name)) : ''));
+    for (const h of D) {
+      const r = skill(h, z, sum), mid = Object.entries(r.hits || {}).map(([k, x]) => [k, (x[0] + x[1]) / 2]).filter(x => x[1] > 0), all = mid.reduce((a, x) => a + x[1], 0);
+      P.push(t('{0}: {1} damage per second', name(h.name), fmt(dps(z, h), 0)) + (all ? ' (' + mid.sort((p, q) => q[1] - p[1]).map(([k, v]) => `${fmt(v / all * 100, 0)}% ${t(k[0].toUpperCase() + k.slice(1))}`).join(', ') + ')' : '') + '.');
+    }
+    P.push(t('Character: {0}.', list(['life', 'es', 'armour', 'evasion', 'res', 'move'].map(k => [k, score(k, z, sum)]).filter(([, v]) => v > 0).map(([k, v]) => `${t(OBJECTIVES[k].label)} ${fmt(v, 0)}${OBJECTIVES[k].unit || ''}`))));
+    P.push(mana.leech > 0 ? t('Mana: {0} spent a second, {1} regenerated, {2} leeched.', fmt(mana.spend, 1), fmt(mana.regen, 1), fmt(mana.leech, 1))
+      : t('Mana: {0} spent a second, {1} regenerated.', fmt(mana.spend, 1), fmt(mana.regen, 1)));
+    if (dry.length) P.push(t('The mana does not last for {0}: its regeneration and leech do not cover the cost.', list(dry.map(h => name(h.name)))));
+    // why: the weapon, the class and ascendancy, the tree, the gear, the supports, the Spirit
+    const same = weapons.length > 1 && !above(weapons[0][1].v, weapons[1][1].v) && weapons[0][1].n === weapons[1][1].n;   // the weapon does not change the skills' damage (spells)
+    if (z.items.weapon && weapons.length) W.push(t(same ? 'Weapon: {0}. The skills deal the same damage with every kind of weapon they can be used with (on a class start, before the tree and the gear): {1}; the gear search picks its base and modifiers.'
+      : 'Weapon: {0}. Of the kinds of weapon all the skills can be used with, it deals them the most damage (on a class start, before the tree and the gear): {1}.',
+      t(classOf(z.items.weapon)), weapons.slice(0, 4).map(([k, x]) => `${t(k)} ${fmt(x.v, 0)}`).join(' · ')));
+    const none = gs.filter(h => !D.includes(h)); if (none.length) W.push(t('{0}: no damage the planner can work out, so the choices do not weigh it.', list(none.map(h => name(h.name)))));
+    W.push(!pick ? t('{0} starts on the tree among the attributes {1} and its weapon use; of its ascendancies, {2} is the one whose notables raise its damage and toughness the most.', cls, name(g.name), tn(asc))
+      : pick.startsWith('class:') ? t('Of the ascendancies of {0}, {1} is the one whose notables raise the damage and toughness the most.', cls, tn(asc)) : t('{0}, {1}: as you picked.', cls, tn(asc)));
+    const best = Math.max(...ascs.map(x => x[1]));
+    if (ascs.length > 1 && best > 0) W.push(t('Each ascendancy tried, by damage and toughness (the best = 100): {0}.', ascs.sort((p, q) => q[1] - p[1]).map(([a, v]) => `${tn(a)} ${fmt(Math.max(0, v) / best * 100, 0)}`).join(' · ')));
+    const an = z.ascNodes.filter(id => ctx.N[id]?.type === 'notable' && !ctx.N[id].option), keys = z.nodes.filter(id => ctx.N[id]?.type === 'keystone');
+    if (an.length) W.push(t('Ascendancy passives: {0}.', list(an.map(N))));
+    W.push(t('Passive tree: {0} points, each step to the passives that raise damage and toughness the most per point.', Math.max(0, z.nodes.length - 1)) + (keys.length ? ' ' + t('Keystones: {0}.', list(keys.map(N))) : ''));
+    const big = [...z.nodes.filter(id => ['notable', 'keystone'].includes(ctx.N[id]?.type)).map(id => [id, lost({ nodes: z.nodes.filter(n => n !== id) })]),
+      ...an.map(id => [id, lost({ ascNodes: z.ascNodes.filter(n => n !== id) })])].filter(x => x[1] > 0).sort((p, q) => q[1] - p[1]).slice(0, 8);
+    if (big.length) W.push(t('The passives that give it the most (what damage and toughness lose without each): {0}.', list(big.map(([id, x]) => `${N(id)} −${pc(x)}`))));
+    const nj = Object.keys(z.items).filter(k => k.startsWith('jewel:')).length;
+    W.push(t('Gear: in every slot, the base and the modifiers that raise damage and toughness the most, among what the tree\'s attributes let it wear.') + (nj ? ' ' + t('{0} rare jewels in the tree\'s jewel sockets, chosen the same way.', nj) : ''));
+    for (const h of D) if (h.supports.length) {   // each support by what it added to those picked before it
+      let was = balOf(z, sum, { ...h, supports: [] });
+      W.push(t('Supports of {0}, each by what it adds to those before it: {1}.', name(h.name), list(h.supports.map((n, i) => { const v = balOf(z, sum, { ...h, supports: h.supports.slice(0, i + 1) }), x = was > 0 ? v / was - 1 : 0; was = v; return `${name(n)} +${pc(Math.max(0, x))}`; }))));
+    }
+    const bv = buffs.filter(x => x[1] === 'value').map(([n]) => `${name(n)} +${pc(Math.max(0, lost({ gems: z.gems.filter(x => x.name !== n) })))}`), bs = buffs.filter(x => x[1] !== 'value').map(([n]) => name(n));
+    if (buffs.length) W.push(t('Spirit: {0} of {1}.', fmt(c.spirit - roomOf(z), 0), fmt(c.spirit, 0)) + (bv.length ? ' ' + t('The buffs that raise damage and toughness the most: {0}.', list(bv)) : '')
+      + (bs.length ? ' ' + t('{0}: they share their kind of damage with {1}; what they add, the calculation cannot weigh.', list(bs), name(g.name)) : ''));
+    if (move?.set2) W.push(t('Movement: {0}, with the second weapon set ({1}): the weapon in hand cannot use one.', name(move.name), move.set2));
+    return [...P, ...W].map((s, i) => i && i !== P.length ? dot(s) : s).join('\n');
+  }
+  let mkMsg = '', mkWhy = '';   // what the last build made was, or why none came out; and how it was made
   async function runSurprise(want = null) {
     const me = { stop: false }, veil = veilOf(me, t('This can take several minutes.'));
     let z = null;
@@ -687,7 +732,8 @@ export function initOpt(el, ctx) {
     } finally { veil.remove(); }
     if (me.stop) return;
     if (z) ctx.add(z);   // the new build saved and open
-    mkMsg = z ? `${t('«{0}» is saved and open: try it in the planner and the simulator.', z.name)} ${z.notes}`
+    mkWhy = z ? z.notes : '';
+    mkMsg = z ? `${t('«{0}» is saved and open: try it in the planner and the simulator.', z.name)} ${t('How it was made is also in its notes.')}`
       : want ? t('No build came out for these skills: none of them deals damage the planner can work out with a weapon they can all be used with.') : t('No build that works came out: try again.');
     renderMaker();
   }
@@ -709,7 +755,7 @@ export function initOpt(el, ctx) {
         const L = ctx.ascs.filter(a => a.class === c), name = tn(L[0].class_names) || c;
         return `<optgroup label="${esc(name)}">${opt('class:' + c, t('{0}: its best ascendancy', name), M.pick === 'class:' + c)}${L.map(a => opt(a.name, tn(a), M.pick === a.name)).join('')}</optgroup>`; }).join('')}</select></label></div>
       <div class="optrow"><button class="optgo" data-do="make"${M.names.length ? '' : ' disabled'}>${t('Create build')}</button></div>
-      ${mkMsg ? `<p class="optmsg">${esc(mkMsg)}</p>` : ''}</section>
+      ${mkMsg ? `<p class="optmsg">${esc(mkMsg)}</p>` : ''}${mkWhy ? `<div class="mkwhy">${mkWhy.split('\n').map(l => l.startsWith('•') ? esc(l) : `<b>${esc(l)}</b>`).join('\n')}</div>` : ''}</section>
       <section><h3>${t('Surprise me!')}</h3>
       <p class="note">${t('Builds a whole new character around one skill with the planner\'s own calculations. Only the skill is picked at random: a skill gem you can cut that deals damage. Everything else is chosen because it works with it: the kind of weapon it deals the most damage with; the class whose start on the tree is among the attributes of the skill and its weapon, and of its ascendancies the one whose notables raise the skill\'s damage and the character\'s toughness the most; the passive tree that raises both the most with every point of level {0} (the search of Find the best path, each step walking to the 80 passives that give the most per point); in every slot the base and the modifiers (highest tiers, best rolls) that raise them the most, weighing every kind of hit, so resistances count up to their maximum, as maps and bosses need; rare jewels in the tree\'s jewel sockets, their modifiers chosen the same way (the tree search counts each socket with its jewel); the persistent buffs your Spirit holds that help it most, a movement skill its weapon can use (or, if none, one used with the second weapon set, which holds a weapon for it), and the supports that raise its damage the most within the support capacity. The skill\'s damage only counts as far as its mana lasts, so the tree, the gear and the supports make up for its cost; a build whose mana regeneration and leech still do not cover the cost is not kept. It is saved as a new build and opened: your other builds do not change.', LEVEL)}</p>
       <div class="optrow"><button class="optgo" data-do="surprise">${t('Surprise me!')}</button></div></section></div>`;

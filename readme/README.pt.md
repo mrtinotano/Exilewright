@@ -181,6 +181,9 @@ Tem sua própria aba. Cria um personagem inteiro novo em torno das habilidades q
   passivas e os pontos de ascendência, o equipamento, as joias, os bônus de Espírito e uma habilidade de movimento. Se a
   mana de uma habilidade não dura, a build avisa.
 - **Surpreenda-me!** faz o mesmo em torno de uma habilidade aleatória, com a classe que combina com ela.
+- **Explica a build:** como se joga (as habilidades, os efeitos persistentes, como se mover, o dano e os números) e o
+  porquê de cada escolha: as armas comparadas, cada ascensão testada, as passivas que mais contribuem, cada reforço
+  pelo que acrescenta. Aparece ao criá-la e fica nas notas da build.
 - Leva alguns minutos, mais com várias habilidades (uns dez para duas). O resultado é uma build nova, salva e aberta: a
   que você tinha não muda.
 

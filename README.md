@@ -180,6 +180,9 @@ Its own tab. It makes a whole new character around the skills you list:
   tree and ascendancy points, gear, jewels, Spirit buffs and a movement skill. If a skill's mana does not last, the
   build says so.
 - **Surprise me!** does the same around one random skill, with the class that suits it.
+- **It explains the build:** how it plays (the skills, the buffs, moving, its damage and its numbers) and why each
+  choice: the weapons compared, each ascendancy tried, the passives that give the most, each support by what it adds.
+  Shown when it is made and kept in the build's notes.
 - It takes a few minutes, longer with several skills (about ten for two). The result is a new build, saved and open:
   the one you had is not changed.
 

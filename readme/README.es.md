@@ -180,6 +180,9 @@ Tiene su propia pestaña. Crea un personaje entero nuevo en torno a las habilida
   pasivas y los puntos de ascendencia, el equipo, las joyas, los beneficios de espíritu y una habilidad de movimiento.
   Si el maná de una habilidad no aguanta, la build lo dice.
 - **¡Sorpréndeme!** hace lo mismo en torno a una habilidad al azar, con la clase que mejor le va.
+- **Explica la build:** cómo se juega (las habilidades, los efectos persistentes, cómo moverse, su daño y sus números)
+  y el porqué de cada decisión: las armas comparadas, cada ascendencia probada, las pasivas que más aportan, cada
+  soporte por lo que añade. Se muestra al crearla y queda en las notas de la build.
 - Tarda unos minutos, más con varias habilidades (unos diez para dos). El resultado es una build nueva, guardada y
   abierta: la que tenías no cambia.
 
