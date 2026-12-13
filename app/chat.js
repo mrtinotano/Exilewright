@@ -114,7 +114,7 @@ export function initChat(el, ctx) {
   let run = null, stop = null;   // the answer being made: its name (serve.py stops it by it) and what drops its request
   let chats = (L => Array.isArray(L) ? L.filter(c => c && typeof c.id === 'string' && typeof c.at === 'number' && Array.isArray(c.log))
     .map(c => ({ id: c.id, at: c.at, title: String(c.title || ''), log: c.log.filter(entry) })) : [])(stored(HIST).list);
-  let cur = null, histOpen = false;   // the chat open in the history (null: a new one, kept once asked)
+  let cur = null;   // the chat open in the history (null: a new one, kept once asked)
   function remember() {
     const q = log.find(x => x.role === 'user' && !x.auto); if (!q) return;
     cur ||= String(Date.now());
@@ -159,15 +159,15 @@ export function initChat(el, ctx) {
         ${(([, , E = [], own]) => E.length ? `<label>${t('Effort')} <select data-effort><option value="">${own ? t('its own default ({0})', effortName(own)) : t('its own default')}</option>${E.map(e => `<option value="${esc(e)}"${e === effortOf(w) ? ' selected' : ''}>${esc(effortName(e))}</option>`).join('')}</select></label>` : '')(effortsOf(w))}</div>
       ${kind === 'key' ? `<div class="optrow"><input type="password" data-key placeholder="${esc(t('API key'))}" autocomplete="off" size="34"> <button data-do="key">${t('Save key')}</button>${has ? ` <span class="optmsg">${t('Key saved')}</span> <button data-do="forget">${t('Forget key')}</button>` : ''}</div>` : ''}
       ${why ? `<p class="note">${esc(why)}</p>` : ''}${note ? `<p class="opterr">${esc(note)}</p>` : ''}</section>
-      <section>${chats.length ? `<details class="chathist"${histOpen ? ' open' : ''}><summary>${t('History ({0})', chats.length)}</summary><div class="chathl">
-        ${chats.map(c => `<div class="optrow"><button data-do="open" data-id="${esc(c.id)}"${busy || c.id === cur ? ' disabled' : ''}>${esc(c.title)}</button> <small class="note">${when(c.at / 1000)}</small>
-          <button data-do="del" data-id="${esc(c.id)}" title="${esc(t('Delete from the history'))}"${busy && c.id === cur ? ' disabled' : ''}>✕</button></div>`).join('')}</div></details>` : ''}
+      <section><div class="optrow"><button class="optgo" data-do="clear"${busy || !log.length ? ' disabled' : ''}>+ ${t('New chat')}</button>${chats.length ? ` <small class="note">${t('History ({0})', chats.length)}</small>` : ''}</div>
+      ${chats.length ? `<div class="chathl">${chats.map(c => `<div class="optrow${c.id === cur ? ' on' : ''}"><button data-do="open" data-id="${esc(c.id)}"${busy || c.id === cur ? ' disabled' : ''}>${esc(c.title)}</button> <small class="note">${when(c.at / 1000)}</small>
+          <button data-do="del" data-id="${esc(c.id)}" title="${esc(t('Delete from the history'))}"${busy && c.id === cur ? ' disabled' : ''}>✕</button></div>`).join('')}</div>` : ''}
       ${spent.length ? `<p class="note">${t('This chat: {0} tokens', tok(all))}${spent.some(x => x.cost != null) ? ' · ' + t('≈ {0} US$ at the list prices of {1}', fmt(paid, 4), PRICED) : ''}${quota ? ' · ' + quota.map(([w, p, at]) => t('{0}: {1}% of the plan used, renews {2}', span(w), fmt(p, 0), when(at))).join(' · ') : ''}</p>` : ''}
       <div class="chatlog">${log.map(x => x.auto ? (x.said ? `<div class="chatmsg act"><small class="note"><b>${esc(x.said)}</b></small></div>` : '')   // the results in detail are for the model: it tells the player
         : x.role === 'assistant' && !(x.shown ?? x.content) ? ''   // a round that only acted: its tokens are in the chat's total
         : `<div class="chatmsg ${x.role}"><b>${x.role === 'user' ? t('You') : esc(WAYS[x.way]?.[1] || '')}</b><div>${bold(esc(x.shown ?? x.content))}</div>${used(x)}</div>`).join('')}${busy ? `<div class="chatmsg assistant"><span class="dots"><i>.</i><i>.</i><i>.</i></span></div>` : ''}</div>
       <div class="optrow chatin"><textarea data-msg rows="3" placeholder="${esc(t('Ask about this build, or ask the AI to change it…'))}"${busy ? ' disabled' : ''}>${esc(draft)}</textarea>
-        ${busy ? `<button class="optgo" data-do="stop">${t('Stop')}</button>` : `<button class="optgo" data-do="send"${why ? ' disabled' : ''}>${t('Send')}</button>`}${log.length ? ` <button data-do="clear"${busy ? ' disabled' : ''}>${t('New chat')}</button>` : ''}</div></section></div>`;
+        ${busy ? `<button class="optgo" data-do="stop">${t('Stop')}</button>` : `<button class="optgo" data-do="send"${why ? ' disabled' : ''}>${t('Send')}</button>`}</div></section></div>`;
     const lg = el.querySelector('.chatlog'), grew = log.length !== shown; shown = log.length;   // a new message: the log goes to its end
     if (lg) lg.scrollTop = top == null || busy || grew ? lg.scrollHeight : top;
   }
@@ -207,7 +207,6 @@ export function initChat(el, ctx) {
     else if ('model' in x.dataset) { S.model[S.way] = x.value; keep(); render(); }   // its efforts
     else if ('effort' in x.dataset) { S.effort[S.way + '|' + modelOf(S.way)] = x.value; keep(); }
   };
-  el.addEventListener('toggle', e => { if (e.target.matches?.('.chathist')) histOpen = e.target.open; }, true);   // it stays as left
   el.oninput = e => { if ('msg' in e.target.dataset) draft = e.target.value; };
   el.onkeydown = e => { if (e.key === 'Enter' && !e.shiftKey && 'msg' in e.target.dataset) { e.preventDefault(); send(); } };   // Shift+Enter: a new line
   el.onclick = async e => {
@@ -215,7 +214,7 @@ export function initChat(el, ctx) {
     const d = btn.dataset.do;
     if (d === 'send') return send();
     if (d === 'stop') { const r = run; stop?.(); if (r) ask('/ai/stop', { run: r }).catch(() => {}); return; }   // the program or request ends there too
-    if (d === 'clear') { log = []; cur = null; note = ''; return render(); }
+    if (d === 'clear') { log = []; cur = null; note = ''; draft = ''; render(); return el.querySelector('[data-msg]')?.focus(); }
     if (d === 'open') { const c = chats.find(c => c.id === btn.dataset.id); if (c) { log = [...c.log]; cur = c.id; note = ''; } return render(); }   // it goes on with the build open now
     if (d === 'del') {
       chats = chats.filter(c => c.id !== btn.dataset.id); put(HIST, { list: chats });
