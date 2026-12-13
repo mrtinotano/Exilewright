@@ -446,7 +446,7 @@ export function initOpt(el, ctx) {
   //   used with the second weapon set, holding a weapon for it);
   //   the supports: one at a time, the one that raises the skill's damage the most, within the support capacity.
   // Saved as a new build and opened (ctx.add); the others are not touched
-  const LEVEL = 95;   // a character that has done the campaign and maps, not the last levels
+  const LEVEL = 100;   // every passive point the game gives
   const POINTS = (() => { let k = 0; while (k < ctx.total && requiredLevel(k + 1) <= LEVEL) k++; return k; })();
   const CASTER = ['Wands', 'Staves', 'Sceptres'];   // a skill with no weapon of its own (a spell, a minion): what a caster holds
   const canWear = (x, A) => !A || Object.entries(x.req || {}).every(([k, n]) => n <= (A[k] || 0));
@@ -472,6 +472,11 @@ export function initOpt(el, ctx) {
   const MOVES = Object.values(GEM).filter(x => x.source === 'gem_cutting' && !x.nodes && (x.types || []).includes('Travel'));
   // a skill the weapons in hand can use (ActiveSkills.WeaponRequirements: '' unarmed)
   const usable = (z, name) => { const W = SK.skills[name]?.weapons; return !W?.length || W.some(c => c ? ['weapon', 'offhand'].some(s => classOf(z.items[s]) === c) : !z.items.weapon); };
+  // the planner's numbers besides damage and toughness that a support of a buff or of the movement skill can raise (x: that skill)
+  const OTHER = [['Uses per second', (y, sum, c, r, x) => score('speed', y, sum, x)], ['Radius', (y, sum, c, r, x) => score('area', y, sum, x)], ['Life', (y, sum, c) => c.life],
+    ['Energy Shield', (y, sum, c) => c.es], ['Mana', (y, sum, c) => c.mana], ['Armour', (y, sum, c) => c.armour], ['Evasion', (y, sum, c) => c.evasion], ['Movement speed', (y, sum, c) => c.move],
+    ['Life Recovery per second from Regeneration', (y, sum, c, r) => r.lifeRegen], ['Mana Recovery per second from Regeneration', (y, sum, c, r) => r.manaRegen]];
+  const others = (y, x) => { const sum = ctx.sumOf(y), c = character(y, sum), r = recovery(c, sum); return OTHER.map(([, fn]) => +fn(y, sum, c, r, x) || 0); };
   const roomOf = z => { const sum = ctx.sumOf(z); return character(z, sum).spirit - z.gems.reduce((s, x) => s + reservation(x, sum, z), 0); };
   // what a persistent buff shares with skill G: none without one of its kinds of damage, nor when it is for attacks (or
   // spells) and the skill is not; else the tags they share (Herald of Ice for a cold attack, Briarpatch for a physical spell)
@@ -535,17 +540,19 @@ export function initOpt(el, ctx) {
   // the supports of g, one at a time: the one that raises its damage the most with those taken, of those that fit it
   // (with the types the others add), one of each family, each support in one skill only, within the support capacity
   // (optimize.js bestSupports: the supports one by one, and the capacity the other skills leave)
-  async function supportsFor(z, g, me) {
-    const sum = ctx.sumOf(z), r = await bestSupports({ b: z, g, sum, rate: x => balOf(z, sum, x), sockets: 1, stop: () => me.stop, tick: breath });
+  // by: what a support is worth to a skill that deals no damage of its own (a Spirit buff, the movement skill)
+  async function supportsFor(z, g, me, by) {
+    const sum = ctx.sumOf(z), r = await bestSupports({ b: z, g, sum, rate: by || (x => balOf(z, sum, x)), sockets: 1, stop: () => me.stop, tick: breath });
     if (r.error) return;
     const types = typeSets(g.name, metaAdds(z, g)), names = [], fam = new Set(z.gems.flatMap(o => o === g ? [] : o.supports.flatMap(n => [n, ...GEM[n]?.family || []])));
     const fits = now => now.every(n => fitsGem(GEM[n], types.map(ts => new Set([...ts, ...now.flatMap(m => m === n ? [] : GEM[m].adds || [])]))));
     while (names.length < g.sockets) {
-      let now = kept(z, sum, { ...g, supports: names }), top = null;
+      const val = by || (x => kept(z, sum, x));
+      let now = val({ ...g, supports: names }), top = null;
       for (const { name } of r.singles) {
         const s = GEM[name], c = colour(s);
         if (fam.has(name) || s.family.some(f => fam.has(f)) || r.cap && c && r.cap[c] < 1 || !fits([...names, name])) continue;
-        const y = kept(z, sum, { ...g, supports: [...names, name] }); if (above(y, now)) { now = y; top = name; }
+        const y = val({ ...g, supports: [...names, name] }); if (above(y, now)) { now = y; top = name; }
       }
       if (!top) break;
       const c = colour(GEM[top]); names.push(top); fam.add(top); GEM[top].family.forEach(f => fam.add(f)); if (r.cap && c) r.cap[c]--;
@@ -661,7 +668,16 @@ export function initOpt(el, ctx) {
       z.gems.push(top); why.buffs.push([top.name, by]); await breath();
     }
     for (const h of D) { await supportsFor(z, h, me); if (me.stop) return null; }   // each skill its own, in the order listed
-    for (const x of z.gems) if (!D.includes(x)) x.sockets = 2;
+    // the skills added for the build (the buffs, the movement skill): their supports by Balanced first; of those that leave
+    // it as it is, the ones that raise the planner's other numbers the most (OTHER), none of them lowered. Within the Spirit
+    // (a support can raise what a buff reserves)
+    const inPlace = h => {
+      const at = x => { const i = z.gems.indexOf(h); z.gems[i] = x; try { return roomOf(z) >= 0 ? [f(), others(z, x)] : null; } finally { z.gems[i] = h; } }, n0 = at(h)?.[1] || [];
+      return x => { const r = at(x); if (!r) return -Infinity;
+        const [v, n] = r, gain = n.reduce((s, a, i) => s + (n0[i] ? (a - n0[i]) / Math.abs(n0[i]) : a > 0 ? 1 : 0), 0), low = n.some((a, i) => a < n0[i] - 1e-9 * Math.abs(n0[i]));
+        return v * (1 + (low ? -1e-6 : 1e-6 * Math.min(gain, 100))); };
+    };
+    for (const h of z.gems.filter(x => !D.includes(x))) { await supportsFor(z, h, me, inPlace(h)); if (me.stop) return null; }
     // the mana still short with no support adding to the cost: the armour and the jewellery made up again for it, piece by
     // piece (several skills: what all of them lack, until none does)
     const fk = () => { const sum = ctx.sumOf(z), ks = D.map(h => kept(z, sum, h)), neg = ks.filter(v => v < 0); return neg.length ? neg.reduce((s, v) => s + v, 0) : geo(ks); }, short = () => fk() < 0;
@@ -715,6 +731,13 @@ export function initOpt(el, ctx) {
     for (const h of D) if (h.supports.length) {   // each support by what it added to those picked before it
       let was = balOf(z, sum, { ...h, supports: [] });
       W.push(t('Supports of {0}, each by what it adds to those before it: {1}.', name(h.name), list(h.supports.map((n, i) => { const v = balOf(z, sum, { ...h, supports: h.supports.slice(0, i + 1) }), x = was > 0 ? v / was - 1 : 0; was = v; return `${name(n)} +${pc(Math.max(0, x))}`; }))));
+    }
+    for (const h of z.gems) if (!D.includes(h) && h.supports.length) {   // those of a buff or the movement skill: what each adds to the build, or which other numbers it raises
+      const at = k => { const y = { ...h, supports: h.supports.slice(0, k) }, w = { ...z, gems: z.gems.map(x => x === h ? y : x) }; return [F(w), others(w, y)]; };
+      let [was, wn] = at(0);
+      W.push(t('Supports of {0}, each by what it adds to those before it: {1}.', name(h.name), list(h.supports.map((n, i) => {
+        const [v, vn] = at(i + 1), x = was > 0 ? v / was - 1 : 0, up = OTHER.filter((_, k) => vn[k] > wn[k] + 1e-9 * Math.abs(wn[k])).map(([l]) => t(l)); was = v; wn = vn;
+        return x > 5e-4 ? `${name(n)} +${pc(x)}` : name(n) + (up.length ? ` (${list(up)})` : ''); }))));
     }
     const bv = buffs.filter(x => x[1] === 'value').map(([n]) => `${name(n)} +${pc(Math.max(0, lost({ gems: z.gems.filter(x => x.name !== n) })))}`), bs = buffs.filter(x => x[1] !== 'value').map(([n]) => name(n));
     if (buffs.length) W.push(t('Spirit: {0} of {1}.', fmt(c.spirit - roomOf(z), 0), fmt(c.spirit, 0)) + (bv.length ? ' ' + t('The buffs that raise damage and toughness the most: {0}.', list(bv)) : '')

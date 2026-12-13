@@ -979,6 +979,13 @@ async function ascBest(b, fs, tick) {
       for (const [id, { p, c }] of ways) { const r = (f({ ...b, ascNodes: [...b.ascNodes, ...p] }) - now) / c; if (r > 1e-9 * Math.max(1, Math.abs(now)) && (!pick || r > pick.r)) pick = { id, r }; }
       if (pick) break;
     }
+    if (!pick && left > 0) {   // points no notable raises anything with: on what lowers nothing (a small "Energy Shield"), so none is left
+      const now = fs[0](b);
+      for (const id of ASC[b.asc] || []) if (!N[id].option && !b.ascNodes.includes(id)) {
+        const p = preview(id, b), c = p.filter(n => !N[n].option).length; if (!(c > 0 && c <= left)) continue;
+        const r = (fs[0]({ ...b, ascNodes: [...b.ascNodes, ...p] }) - now) / c; if (r >= -1e-9 * Math.max(1, Math.abs(now)) && (!pick || r > pick.r)) pick = { id, r };
+      }
+    }
     if (!pick) return b;
     toggle(b, pick.id);
     await tick?.();
