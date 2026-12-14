@@ -222,7 +222,7 @@ function local(item) {
     // its own chances on hit: Maim (always on a critical hit), Bleeding ("Causes Bleeding on Hit": always), Daze (Nazir's
     // Judgement), to Aggravate Bleeding, which with it also Aggravates the Ignites on the target (Saitha's Spear)
     r.onHit = { maim: s['local_maim_on_hit_%'] || 0, maimCrit: !!s.local_always_maim_on_crit, bleed: s.local_bleed_on_hit ? 100 : s['local_chance_to_bleed_on_hit_%'] || 0,
-      daze: s['local_weapon_daze_chance_%'] || 0, aggr: s['local_aggravate_bleeding_on_hit_chance_%'] || 0, aggIgn: !!s.local_aggravating_bleeds_also_causes_you_to_aggravate_ignites };
+      daze: s['local_weapon_daze_chance_%'] || 0, brk: s.local_apply_X_armour_break_on_hit || 0, aggr: s['local_aggravate_bleeding_on_hit_chance_%'] || 0, aggIgn: !!s.local_aggravating_bleeds_also_causes_you_to_aggravate_ignites };
     r.tags = base.tags;   // mace, bow, onehand...: what kind of weapon it is
     r.pen = Object.fromEntries(['fire', 'cold', 'lightning'].map(e => [e, (s[`local_${e}_penetration_%`] || 0) + (s['local_elemental_penetration_%'] || 0)]));   // its hits penetrate
   }

@@ -1105,8 +1105,8 @@ function rowText(r, both) {
   x = rowNum(r, x);
   const [pos, neg] = PANEL.formats[r.mode][lang] || PANEL.formats[r.mode].en;
   const less = r.mode === 'PercentModifierFinal' && x < 0;
-  return (less ? neg : pos).replace('{1}', fmt(y)).replace(/\{0(:\+d)?\}/, (m, sign) => (sign && x > 0 ? '+' : '') + fmt(less ? -x : x, r.fn.some(f => f.endsWith('1dp')) || !Number.isInteger(x) ? 1 : 0));
-}
+  return (less ? neg : pos).replace('{1}', fmt(y)).replace(/\{0(:\+d)?\}/, (m, sign) => (sign && x > 0 ? '+' : '') + fmt(less ? -x : x, r.fn.some(f => f.endsWith('1dp')) || !Number.isInteger(x) ? r.fn.includes('DivideByOneHundred') && Math.round(x * 100) % 10 ? 2 : 1 : 0));
+}   // a hundredth when it has one, as the game (Mana Leech 532: 5.32%; Life Leech 610: 6.1%)
 // The game's skill window (char_panel.json skill_rows, from CharacterPanelStats' skill sections), in its order and words:
 // a row shows when P (the skill's numbers under the game's stat ids) has one of its stats, all it needs and none that hide
 // it; its words are its own text in its mode, else its table_only description, the skill's own .csd's first (csd: the
@@ -1917,7 +1917,7 @@ export function skill(g, b, treeGear) {
   if (attack && w?.noPoisonLimit) out.ail.noPoisonLimit = true;   // any number of its Poisons at once (Splinter of Lorrata)
   if (attack && w?.alwaysHit) out.ail.alwaysHit = true;   // a weapon that Always Hits (Shyaba)
   if (attack && w?.stunX > 1) out.ail.stun *= w.stunX;   // a weapon that Causes Double Stun Buildup (Brynhand's Mark)
-  if (attack && w?.onHit) { const H = w.onHit; out.ail.bleed += H.bleed; out.ail.maim += H.maim; out.ail.maimCrit = H.maimCrit; out.wHit = H; }   // the weapon's own chances (wHit: the scene's Daze and Aggravate)
+  if (attack && w?.onHit) { const H = w.onHit; out.ail.bleed += H.bleed; out.ail.maim += H.maim; out.ail.breakFlat += H.brk; out.ail.maimCrit = H.maimCrit; out.wHit = H; }   // the weapon's own chances (wHit: the scene's Daze and Aggravate)
   // "Attacks ... Maim on Hit": none for other skills; a skill whose own description says its hits Maim (Spearfield,
   // Artillery Ballista: "[Maim|Maiming]"; not one that Maims with its final hit only, Rapid Assault, nor a minion's).
   // g.asHit: the description of the skill it sets off (Trail of Caltrops' Caltrops)
@@ -2166,11 +2166,12 @@ export function skill(g, b, treeGear) {
     if (out.avg != null) out.avg = Object.values(H).reduce((t, [lo, hi]) => t + (lo + hi) / 2, 0);
   }
   if (flags.has('global_cannot_crit')) out.crit = 0;
-  // main hand accuracy and the estimated chance to hit at 2, 5 and 9 m (the game's window): against an enemy of level
-  // min(character, 82)'s evasion, as the character panel's estimates, with accuracy's loss at that distance (accLoss)
+  // main hand accuracy and the estimated chance to hit at 2, 5 and 9 m, a melee attack's at 0 m and its weapon's range
+  // (the game's window: Charged Slash with a Ritual Sword, 0 and 1.6 m): against an enemy of level min(character, 82)'s
+  // evasion, as the character panel's estimates, with accuracy's loss at that distance (accLoss)
   if (attack && w && !out.ail?.alwaysHit && !sum.global_always_hit) {
     const ch = character(b, sum), acc = out.accuracy = ch.accuracy, ev = estMonster(b.level || 1, 'Evasion');
-    out.hitAt = [2, 5, 9].map(m => [m, playerHitChance(Math.floor(acc * (1 - accLoss(m) * ch.accuracyFalloff / 100)), ev)]);   // [metres, %]
+    out.hitAt = (tags.includes('melee') && w.range ? [0, w.range / 10] : [2, 5, 9]).map(m => [m, playerHitChance(Math.floor(acc * (1 - accLoss(m) * ch.accuracyFalloff / 100)), ev)]);   // [metres, %]
   }
   if (out.avg != null) {
     const c = (out.crit || 0) / 100, cb = (out.critBonus || 0) / 100, IC = c > 0 && c < 1 && sum['oracle_hits_eventually_crit_with_critical_strike_multiplier_+%_final_per_failed_roll'];
@@ -2292,9 +2293,10 @@ function hand(P, s, b, h) {
   const bleed = Math.min(100, (A.bleed || 0) * (A.ailChance || 1)), poison = Math.min(100, (A.poison || 0) * (A.ailChance || 1));
   if (bleed && !A.never?.bleed) { P[`virtual_display_total_${h}_chance_to_inflict_bleeding_on_hit_%`] = Math.round(bleed); P.display_total_bleeding_duration = (MON_K.bleed_duration || 0) * (A.bleedTime || 1) * 1000; }
   if (poison && !A.never?.poison) { P[`virtual_display_total_${h}_chance_to_inflict_poison_on_hit_%`] = Math.round(poison); P.display_total_poison_duration = (MON_K.poison_duration || 0) * (A.poisonTime || 1) * 1000; }
-  // Stun buildup of each type it deals (its modifiers alone: the game's window shows 50% for Volcanic Steps with 50%
-  // increased, not the player's more from melee or physical hits)
-  for (const t of ['physical', 'fire', 'lightning', 'chaos']) if (H[t]) P[`combined_${t}_${other}_hit_damage_stun_multiplier_+%_including_final`] = A.never?.stun ? -100 : Math.round(((A.stun || 1) - 1) * 100);
+  // Stun buildup of each type it deals, with the player's more from melee and from physical hits (the game's window:
+  // Charged Slash with 45% increased, 226% physical and 118% lightning; Volcanic Steps, neither melee nor physical, 50%)
+  for (const t of ['physical', 'fire', 'lightning', 'chaos']) if (H[t]) P[`combined_${t}_${other}_hit_damage_stun_multiplier_+%_including_final`] = A.never?.stun ? -100 : Math.round(((A.stun || 1) * (A.stunMelee || 1) * (t === 'physical' ? A.stunPhys || 1 : 1) - 1) * 100 + 1e-9);
+  if (h.endsWith('_hand') && A.breakFlat && !A.never?.armour) P[`virtual_${h}_apply_X_armour_break_on_hit`] = Math.round(A.breakFlat * (A.breakMore || 1));   // Armour Break on Hit: its flat amount, not the 3 and 2 times against normal and magic monsters (Ritual Sword 15, 50% increased: 23)
   if (h.endsWith('_hand')) for (const r of ['life', 'mana']) if (s.leech?.[r]?.phys) P[`${h}_${r}_leech_from_physical_attack_damage_permyriad`] = Math.round(s.leech[r].phys * 100);
 }
 // the off hand's hits of an attack while dual wielding: the skill worked out with the off hand weapon in the main hand's place
