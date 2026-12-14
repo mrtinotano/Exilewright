@@ -696,6 +696,8 @@ export function character(b, sum) {
 
 // Life regeneration and energy shield recharge per second of a character() result: shared by the sheet below and by
 // the 3D scene, where the enemies hit the character.
+// how many curses an enemy can have from you at once (Whispers of Doom: one more)
+export const curseLimit = sum => 1 + v(sum, 'number_of_additional_curses_allowed') + (sum.keystone_hex_master ? 1 : 0);
 export function recovery(c, sum) {
   const pct = (...ids) => 1 + v(sum, ...ids) / 100;
   // mana: inherent 4%/s unless a keystone removes it, plus "mana equal to X% of life"
@@ -833,7 +835,7 @@ export function recovery(c, sum) {
     takenWhile: [['hand_wraps_damage_taken_+%_final_on_low_life', 'LowLife'], ['damage_taken_+%_if_not_hit_recently_final', 'NotHitRecently'], ['hand_wraps_damage_taken_+%_final_while_cursed', 'Cursed']].filter(([k]) => sum[k]).map(([k, cv]) => ({ cv, val: sum[k] })),
     unluckyCrit: !!sum.critical_chance_vs_self_is_unlucky,   // Oracle
     manaFirst: !!sum.hit_damage_remove_from_mana_before_life_while_mana_higher_than_life,
-    curseLimit: 1 + v(sum, 'number_of_additional_curses_allowed') + (sum.keystone_hex_master ? 1 : 0), curseForever: !!sum.curses_never_expire,   // Lich
+    curseLimit: curseLimit(sum), curseForever: !!sum.curses_never_expire,   // Lich
     parryMag: v(sum, 'parried_magnitude_+%'), parryAdd: v(sum, 'parry_duration_ms_+'), parryTime: 1 + v(sum, 'parry_skill_effect_duration_+%') / 100, debuffTime: v(sum, 'debuff_time_passed_+%'),   // the Parried debuff you inflict; how fast debuffs on you expire
     pain: !!sum.keystone_pain_attunement, unwavering: !!sum.keystone_unwavering_stance, bulwark: !!sum.keystone_bulwark, glancing: !!sum.keystone_glancing_blows, heart: !!sum.keystone_heartstopper, equilibrium: !!sum.keystone_elemental_equilibrium, actMove: { none: !!sum.no_movement_penalty_while_shield_is_raised, inc: v(sum, 'movement_speed_penalty_+%_while_performing_action'), shield: v(sum, 'movement_speed_penalty_+%_while_raising_shield'), fire: v(sum, 'movement_speed_penalty_+%_while_performing_fire_skills'), cold: v(sum, 'movement_speed_penalty_+%_while_performing_cold_skills'), more: v(sum, 'deadeye_movement_speed_penalty_+%_final_while_performing_action') }, ancestral: !!sum.keystone_ancestral_bond, ritual: !!sum.keystone_auto_invocation, resonance: !!sum.keystone_charge_cycle, conduit: sum.keystone_conduit ? 'all' : sum.endurance_only_conduit ? 'endurance' : null,   // keystones the scene plays
     regenWhile: REGEN_WHILE.filter(([k]) => sum[k]).map(([k, to, cv, x = 1]) => ({ to, cv, val: sum[k] * x })),

@@ -1174,5 +1174,6 @@
  "every modifier weighted by what it adds to {0}, the search Path of Building makes. The site only runs it when you are logged in there.": "каждый модификатор взвешен по тому, что он добавляет к показателю «{0}», — такой поиск делает Path of Building. Сайт выполняет его, только если вы там вошли в учётную запись.",
  "Count the states the skill keeps up itself as held": "Считать активными состояния, которые умение поддерживает само",
  "Unticked: only what the Conditions of the Skills tab say.": "Без отметки: только то, что указано в Условиях на вкладке Умения.",
- "Counted as while you fight: the skills just used, and enemies with the ailments their hits inflict{0}. They are ticked in the Conditions of the Skills tab: untick what does not hold.": "Считается как в бою: умения только что использованы, а враги под состояниями, которые накладывают их попадания{0}. Они отмечены в Условиях на вкладке Умения: снимите отметку с того, что не выполняется."
+ "Counted as while you fight: the skills just used, and enemies with the ailments their hits inflict{0}. They are ticked in the Conditions of the Skills tab: untick what does not hold.": "Считается как в бою: умения только что использованы, а враги под состояниями, которые накладывают их попадания{0}. Они отмечены в Условиях на вкладке Умения: снимите отметку с того, что не выполняется.",
+ "Curse {0}, the Simulator's enemy, with {1}: it lowers its resistances.": "Проклинайте {0}, врага из Симулятора, умением {1}: это снижает его сопротивления."
 }

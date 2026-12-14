@@ -1174,5 +1174,6 @@
  "every modifier weighted by what it adds to {0}, the search Path of Building makes. The site only runs it when you are logged in there.": "ม็อดทุกตัวถ่วงน้ำหนักตามที่เพิ่มให้ {0} เป็นการค้นหาแบบเดียวกับที่ Path of Building ทำ เว็บจะรันให้เมื่อคุณล็อกอินที่นั่นเท่านั้น",
  "Count the states the skill keeps up itself as held": "นับสถานะที่สกิลรักษาไว้เองว่ามีผลอยู่",
  "Unticked: only what the Conditions of the Skills tab say.": "ไม่เลือก: เฉพาะที่เงื่อนไขของแท็บสกิลระบุ",
- "Counted as while you fight: the skills just used, and enemies with the ailments their hits inflict{0}. They are ticked in the Conditions of the Skills tab: untick what does not hold.": "คำนวณเหมือนระหว่างต่อสู้: เพิ่งใช้สกิล และศัตรูติดสถานะผิดปกติที่การโจมตีของสกิลทำให้เกิด{0} ถูกเลือกไว้ในเงื่อนไขของแท็บสกิล: ยกเลิกสิ่งที่ไม่เป็นจริง"
+ "Counted as while you fight: the skills just used, and enemies with the ailments their hits inflict{0}. They are ticked in the Conditions of the Skills tab: untick what does not hold.": "คำนวณเหมือนระหว่างต่อสู้: เพิ่งใช้สกิล และศัตรูติดสถานะผิดปกติที่การโจมตีของสกิลทำให้เกิด{0} ถูกเลือกไว้ในเงื่อนไขของแท็บสกิล: ยกเลิกสิ่งที่ไม่เป็นจริง",
+ "Curse {0}, the Simulator's enemy, with {1}: it lowers its resistances.": "สาป {0} ศัตรูของเครื่องจำลอง ด้วย {1}: ลดค่าต้านทานของมัน"
 }

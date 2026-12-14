@@ -3,7 +3,7 @@
 // what the calculation (calc.js) says is best, so they only see what the planner calculates: a passive or support
 // whose effect is conditional or not modelled counts as nothing.
 // No DOM here: optview.js is the screen, app.js owns the build.
-import { skill, character, attributes, supportKnown, metaAdds, subDamage, subsOf, dotSum, typeSets, fitsGem, skillWindow, windowStats, offHand, reservation } from './calc.js';
+import { skill, curseLimit, character, attributes, supportKnown, metaAdds, subDamage, subsOf, dotSum, typeSets, fitsGem, skillWindow, windowStats, offHand, reservation } from './calc.js';
 import { typical, hitChanceExact, playerTakes, K, TYPES, enemyTakes, playerHitChance } from './enemies.js';
 import { SK } from './skilldata.js';
 import { newItem } from './items.js';
@@ -55,8 +55,17 @@ export function versus(z, st) {
   return (z.dps || 0) * k * hit + Object.entries(z.dot || {}).reduce((t, [el, x]) => t + enemyTakes(st, el, x, false), 0);
 }
 console.assert(versus({ dps: 1000, hits: { lightning: [10, 30] }, pen: { lightning: 20 }, dot: { fire: 100 } }, { res: { lightning: 75, fire: 0 }, armour: 0 }) === 550, 'versus: resistances, penetration and damage over time');
-export const damage = (s, g) => { const x = g?.sub && subsOf(g, s).find(y => y.key === g.sub)?.s, z = x || s, dot = dotSum(z), F = FOE();
-  return z.noUse ? null : z.dps == null && !dot ? (x ? x.perHit ?? null : subDamage(s)?.v ?? null) : F ? versus(z, F.st) : (z.dps || 0) + dot; };
+// the Simulator's enemy as build b leaves it: its resistances and armour lowered by the build's curses, as the scene's
+// defence() (each by its effect and the enemy's, enemies.js curseEffect; up to the curse limit, in the build's order; not
+// one that cannot apply to a monster of its level). ponytail: marks and exposure are the scene's alone
+function cursedFoe(st, b, sum) {
+  const C = b ? b.gems.filter(h => GEM[h.name]?.types?.includes('AppliesCurse')).map(h => skill(h, b, sum).curse).filter(c => c && !(c.maxLevel && st.level > c.maxLevel)).slice(0, curseLimit(sum)) : [];
+  if (!C.length) return st;
+  const all = f => C.reduce((t, c) => t + (f(c) || 0) * (c.effect ?? 1) * (st.curseEffect ?? 1), 0);
+  return { ...st, armour: Math.max(0, st.armour - all(c => c.armour)), res: Object.fromEntries(Object.entries(st.res).map(([e, r]) => [e, r + all(c => c.res[e])])) };
+}
+export const damage = (s, g, b, sum) => { const x = g?.sub && subsOf(g, s).find(y => y.key === g.sub)?.s, z = x || s, dot = dotSum(z), F = FOE();
+  return z.noUse ? null : z.dps == null && !dot ? (x ? x.perHit ?? null : subDamage(s)?.v ?? null) : F ? versus(z, cursedFoe(F.st, b, sum)) : (z.dps || 0) + dot; };
 // the number an objective looks at, for build b with summed stats `sum` (g: the gem of b the skill objectives rate)
 // The radius is app.js geo(g, sum, b) (the scene's): it sets it here
 let geoOf = null;
@@ -67,7 +76,7 @@ const partOf = (g, s) => g?.sub && subsOf(g.of || g, s).find(y => y.key === g.su
 // the character are worked out once (skill() does not look at g.sub)
 export function score(key, b, sum, g, box = {}) {
   const sk = () => box.s ||= skill(g, b, sum);
-  if (key === 'dps') return damage(sk(), g);
+  if (key === 'dps') return damage(sk(), g, b, sum);
   if (key.startsWith('w:')) { const n = winRows(g, b, sum, sk()).find(r => r[2] === key.slice(2))?.[3]; return !n ? null : OBJECTIVES[key]?.inv ? 1 / n : n; }
   // as the Skills tab's window: a skill the gem sets off has no uses per second when it is triggered, nor the gem's
   // duration (only one of its own in the data)
@@ -80,7 +89,7 @@ export function score(key, b, sum, g, box = {}) {
     const G = geoOf?.({ ...raw, supports: g.supports ?? raw.supports, ...P && { part: g.sub } }, sum, b); return G?.radiusFromData && G.radius > 0 ? G.radius : null; }
   const c = box.c ||= character(b, sum);
   switch (key) {
-    case 'mix': { const d = damage(sk(), g); return d == null ? null : d * toughness(c); }
+    case 'mix': { const d = damage(sk(), g, b, sum); return d == null ? null : d * toughness(c); }
     case 'tough': return toughness(c);
     case 'pool': return (c.life || 0) + c.es;
     case 'res': return Object.values(c.res).reduce((s, r) => s + r.capped, 0);

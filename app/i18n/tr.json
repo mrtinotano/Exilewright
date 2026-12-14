@@ -1174,5 +1174,6 @@
  "every modifier weighted by what it adds to {0}, the search Path of Building makes. The site only runs it when you are logged in there.": "her değiştirici \"{0}\" değerine kattığına göre ağırlıklandırılır; Path of Building'in yaptığı arama budur. Site bunu yalnızca orada oturum açmışsan çalıştırır.",
  "Count the states the skill keeps up itself as held": "Yeteneğin kendi sürdürdüğü durumları etkin say",
  "Unticked: only what the Conditions of the Skills tab say.": "İşaretsizse: yalnızca Yetenekler sekmesindeki Koşulların dediği.",
- "Counted as while you fight: the skills just used, and enemies with the ailments their hits inflict{0}. They are ticked in the Conditions of the Skills tab: untick what does not hold.": "Savaşırken olduğu gibi sayılır: yetenekler az önce kullanılmış ve düşmanlar isabetlerinin verdiği rahatsızlıklarla{0}. Yetenekler sekmesindeki Koşullarda işaretlidirler: geçerli olmayanın işaretini kaldır."
+ "Counted as while you fight: the skills just used, and enemies with the ailments their hits inflict{0}. They are ticked in the Conditions of the Skills tab: untick what does not hold.": "Savaşırken olduğu gibi sayılır: yetenekler az önce kullanılmış ve düşmanlar isabetlerinin verdiği rahatsızlıklarla{0}. Yetenekler sekmesindeki Koşullarda işaretlidirler: geçerli olmayanın işaretini kaldır.",
+ "Curse {0}, the Simulator's enemy, with {1}: it lowers its resistances.": "Simülatörün düşmanını ({0}) {1} ile lanetle: dirençlerini düşürür."
 }

@@ -7,7 +7,7 @@ import { t, esc, tn, fmt, termOf } from './i18n.js';
 import { OBJECTIVES, score, whyNot, optimizeTree, bestSupports, windowGoals, foe } from './optimize.js';
 import { GEM, colour, supportText, tabName } from './skills.js';
 import { SK } from './skilldata.js';
-import { usedBy, skill, subsOf, dealt, character, requiredLevel, spentOf, attributes, typeSets, metaAdds, fitsGem, reservation, recovery } from './calc.js';
+import { usedBy, skill, curseLimit, subsOf, dealt, character, requiredLevel, spentOf, attributes, typeSets, metaAdds, fitsGem, reservation, recovery } from './calc.js';
 import { SLOTS, baseOf, classOf, slotClasses, slotOpen, flaskOf, flaskLabel, wear, priceLines, affixLines, uniqueLines, modsOf, unmet, radiusOf, newItem, uniqueName, pickSkill, itemImg, JEWEL_UNIQUES, basesFor, rollable, statsOf, isShield, offhandFits, swapSet } from './items.js';
 import { diff, impactHtml, impactList } from './impact.js';
 import { K as MON_K } from './enemies.js';
@@ -490,6 +490,7 @@ export function initOpt(el, ctx) {
   const armed = (w, shields) => { const it = w && newItem(w.name), off = it && shields && offsFor(it, shields)[0]; return { ...it && { weapon: it }, ...off && { offhand: newItem(off.name) } }; };
   const SKILLS = Object.values(GEM).filter(x => x.kind === 'active' && x.source === 'gem_cutting' && !x.nodes && !x.tags?.includes('meta') && !(x.types || []).some(y => y === 'Persistent' || y === 'InbuiltTrigger'));
   const BUFFS = Object.values(GEM).filter(x => x.source === 'gem_cutting' && !x.nodes && (x.types || []).includes('Persistent') && !(x.types || []).some(y => /Minion|Companion|Meta/.test(y)));
+  const CURSES = Object.values(GEM).filter(x => x.kind === 'active' && x.source === 'gem_cutting' && !x.nodes && (x.types || []).includes('AppliesCurse'));   // the five cut from Uncut Skill Gems
   const MOVES = Object.values(GEM).filter(x => x.source === 'gem_cutting' && !x.nodes && (x.types || []).includes('Travel'));
   // a skill the weapons in hand can use (ActiveSkills.WeaponRequirements: '' unarmed)
   const usable = (z, name) => { const W = SK.skills[name]?.weapons; return !W?.length || W.some(c => c ? ['weapon', 'offhand'].some(s => classOf(z.items[s]) === c) : !z.items.weapon); };
@@ -589,7 +590,7 @@ export function initOpt(el, ctx) {
     veil.say(want ? t('Picking a weapon and a class…') : t('Picking a class, a skill and a weapon…'));
     // the skills, and the weapon of their kinds that deals damage to the most of them, the most (on a class start: no tree yet)
     let gs = null, shields = null, weapon = null, D = [];
-    const why = { weapons: [], ascs: [], buffs: [], move: null };   // what each choice was made from, for explain()
+    const why = { weapons: [], ascs: [], buffs: [], curses: [], move: null };   // what each choice was made from, for explain()
     const tries = want ? [want.names] : SKILLS.map(x => [Math.random(), x]).sort((p, q) => p[0] - q[0]).map(x => [x[1].name]);
     for (const names of tries) {
       const A = names.map(armsFor).filter(Boolean); if (!A.length) continue;
@@ -688,6 +689,19 @@ export function initOpt(el, ctx) {
       if (!top) break;
       z.gems.push(top); why.buffs.push([top.name, by]); await breath();
     }
+    // against the Simulator's enemy (foe()): curses, one at a time while the curse limit has room, the one that raises
+    // Balanced the most (optimize.js cursedFoe: they lower its resistances and armour); with no enemy they lower nothing
+    if (foe()) for (;;) {
+      const now = f(); if (z.gems.filter(h => CURSES.some(x => x.name === h.name)).length >= curseLimit(ctx.sumOf(z))) break;
+      let top = null, tv = now;
+      for (const x of CURSES) {
+        if (z.gems.some(y => y.name === x.name) || !usable(z, x.name)) continue;
+        const h = gemOf(x.name); z.gems.push(h); const y = f(); z.gems.pop();
+        if (above(y, tv)) { tv = y; top = h; }
+      }
+      if (!top) break;
+      z.gems.push(top); why.curses.push(top.name); await breath();
+    }
     for (const h of D) { await supportsFor(z, h, me); if (me.stop) return null; }   // each skill its own, in the order listed
     // the skills added for the build (the buffs, the movement skill): their supports by Balanced first; of those that leave
     // it as it is, the ones that raise the planner's other numbers the most (OTHER), none of them lowered. Within the Spirit
@@ -716,7 +730,7 @@ export function initOpt(el, ctx) {
   }
   // what the build creator made and why, in the build's notes: how it plays, and each choice with the numbers it was made
   // by (the planner's: damage × toughness, Balanced, as the searches weigh it)
-  function explain(z, { weapons, ascs, buffs, move, gs, D, g, F, pick, dry, held = [] }) {
+  function explain(z, { weapons, ascs, buffs, curses = [], move, gs, D, g, F, pick, dry, held = [] }) {
     const sum = ctx.sumOf(z), asc = ctx.ascs.find(a => a.name === z.asc), cls = tn(asc.class_names) || asc.class, name = n => tn(GEM[n]);
     const now = F(z), lost = y => now > 0 ? (now - F({ ...z, ...y })) / now : 0;   // what the build loses without something
     const pc = x => fmt(x * 100, Math.abs(x) < .01 ? 1 : 0) + '%', N = id => tn(ctx.N[id]), list = L => L.join(', ');
@@ -728,6 +742,7 @@ export function initOpt(el, ctx) {
     }
     const bv = new Map(buffs.filter(x => x[1] === 'value').map(([n]) => [n, lost({ gems: z.gems.filter(x => x.name !== n) })]));
     if (buffs.length) P.push(t('Kept on by your Spirit: {0}.', list(buffs.map(([n]) => name(n) + (bv.get(n) > 0 ? ` +${pc(bv.get(n))}` : '')))));
+    if (curses.length) P.push(t('Curse {0}, the Simulator\'s enemy, with {1}: it lowers its resistances.', foe()?.name || '', list(curses.map(n => { const x = lost({ gems: z.gems.filter(h => h.name !== n) }); return name(n) + (x > 0 ? ` +${pc(x)}` : ''); }))));
     if (move) P.push(t('Move with {0}.', name(move.name)) + (move.set2 ? ' ' + t('Second weapon set: {0}.', move.set2) : ''));
     P.push(t('Character: {0}.', list(['life', 'es', 'armour', 'evasion', 'res', 'move'].map(k => [k, score(k, z, sum)]).filter(([, v]) => v > 0).map(([k, v]) => `${t(OBJECTIVES[k].label)} ${fmt(v, 0)}${OBJECTIVES[k].unit || ''}`))));
     const ails = { Shocked: 'Shock', Ignited: 'Ignite', Chilled: 'Chill', Bleeding: 'Bleeding', Poisoned: 'Poison' }, il = held.map(k => ails[k.slice(6)]).filter(Boolean);

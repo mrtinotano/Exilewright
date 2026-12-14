@@ -1174,5 +1174,6 @@
  "every modifier weighted by what it adds to {0}, the search Path of Building makes. The site only runs it when you are logged in there.": "cada modificador ponderado por lo que suma a {0}, la búsqueda que hace Path of Building. El sitio solo la ejecuta si has iniciado sesión allí.",
  "Count the states the skill keeps up itself as held": "Contar como activos los estados que la habilidad mantiene por sí misma",
  "Unticked: only what the Conditions of the Skills tab say.": "Sin marcar: solo lo que digan las Condiciones de la pestaña Habilidades.",
- "Counted as while you fight: the skills just used, and enemies with the ailments their hits inflict{0}. They are ticked in the Conditions of the Skills tab: untick what does not hold.": "Se cuenta como mientras luchas: las habilidades recién usadas y los enemigos con los estados alterados que infligen sus impactos{0}. Están marcados en las Condiciones de la pestaña Habilidades: desmarca lo que no se cumpla."
+ "Counted as while you fight: the skills just used, and enemies with the ailments their hits inflict{0}. They are ticked in the Conditions of the Skills tab: untick what does not hold.": "Se cuenta como mientras luchas: las habilidades recién usadas y los enemigos con los estados alterados que infligen sus impactos{0}. Están marcados en las Condiciones de la pestaña Habilidades: desmarca lo que no se cumpla.",
+ "Curse {0}, the Simulator's enemy, with {1}: it lowers its resistances.": "Maldice a {0}, el enemigo del Simulador, con {1}: le baja las resistencias."
 }

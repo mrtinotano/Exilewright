@@ -1174,5 +1174,6 @@
  "every modifier weighted by what it adds to {0}, the search Path of Building makes. The site only runs it when you are logged in there.": "jeder Modifikator gewichtet nach dem, was er zu {0} beiträgt, die Suche, die Path of Building macht. Die Seite führt sie nur aus, wenn du dort angemeldet bist.",
  "Count the states the skill keeps up itself as held": "Die Zustände, die die Fertigkeit selbst aufrechterhält, als bestehend zählen",
  "Unticked: only what the Conditions of the Skills tab say.": "Nicht angehakt: nur, was die Bedingungen im Fertigkeiten-Tab angeben.",
- "Counted as while you fight: the skills just used, and enemies with the ailments their hits inflict{0}. They are ticked in the Conditions of the Skills tab: untick what does not hold.": "Gerechnet wie im Kampf: die Fertigkeiten gerade eingesetzt und Gegner mit den Beeinträchtigungen, die ihre Treffer verursachen{0}. Sie sind in den Bedingungen im Fertigkeiten-Tab angehakt: Hakt ab, was nicht zutrifft."
+ "Counted as while you fight: the skills just used, and enemies with the ailments their hits inflict{0}. They are ticked in the Conditions of the Skills tab: untick what does not hold.": "Gerechnet wie im Kampf: die Fertigkeiten gerade eingesetzt und Gegner mit den Beeinträchtigungen, die ihre Treffer verursachen{0}. Sie sind in den Bedingungen im Fertigkeiten-Tab angehakt: Hakt ab, was nicht zutrifft.",
+ "Curse {0}, the Simulator's enemy, with {1}: it lowers its resistances.": "Verfluche {0}, den Gegner des Simulators, mit {1}: Das senkt seine Widerstände."
 }

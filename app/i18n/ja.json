@@ -1174,5 +1174,6 @@
  "every modifier weighted by what it adds to {0}, the search Path of Building makes. The site only runs it when you are logged in there.": "各モディファイアを「{0}」をどれだけ上げるかで重み付けする、Path of Building と同じ検索です。サイトにログインしている場合のみ実行されます。",
  "Count the states the skill keeps up itself as held": "スキルが自ら維持する状態を有効として数える",
  "Unticked: only what the Conditions of the Skills tab say.": "チェックなし: スキルタブの条件で指定したものだけ。",
- "Counted as while you fight: the skills just used, and enemies with the ailments their hits inflict{0}. They are ticked in the Conditions of the Skills tab: untick what does not hold.": "戦闘中と同じように計算します: スキルを使用した直後で、敵はそのヒットが付与する状態異常を受けています{0}。スキルタブの条件でチェックされています: 当てはまらないものはチェックを外してください。"
+ "Counted as while you fight: the skills just used, and enemies with the ailments their hits inflict{0}. They are ticked in the Conditions of the Skills tab: untick what does not hold.": "戦闘中と同じように計算します: スキルを使用した直後で、敵はそのヒットが付与する状態異常を受けています{0}。スキルタブの条件でチェックされています: 当てはまらないものはチェックを外してください。",
+ "Curse {0}, the Simulator's enemy, with {1}: it lowers its resistances.": "シミュレーターの敵、{0}に{1}で呪いをかける：その耐性を下げます。"
 }

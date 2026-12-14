@@ -1174,5 +1174,6 @@
  "every modifier weighted by what it adds to {0}, the search Path of Building makes. The site only runs it when you are logged in there.": "모든 옵션에 {0}을(를) 얼마나 올리는지만큼 가중치를 둔 검색으로, Path of Building이 만드는 검색입니다. 사이트에 로그인한 경우에만 실행됩니다.",
  "Count the states the skill keeps up itself as held": "스킬이 스스로 유지하는 상태를 적용 중으로 계산",
  "Unticked: only what the Conditions of the Skills tab say.": "선택 해제: 스킬 탭의 조건에 적힌 것만.",
- "Counted as while you fight: the skills just used, and enemies with the ailments their hits inflict{0}. They are ticked in the Conditions of the Skills tab: untick what does not hold.": "전투 중처럼 계산합니다: 스킬을 방금 사용했고, 적은 그 적중이 거는 상태 이상에 걸려 있습니다{0}. 스킬 탭의 조건에 체크되어 있습니다: 해당하지 않는 것은 체크를 해제하세요."
+ "Counted as while you fight: the skills just used, and enemies with the ailments their hits inflict{0}. They are ticked in the Conditions of the Skills tab: untick what does not hold.": "전투 중처럼 계산합니다: 스킬을 방금 사용했고, 적은 그 적중이 거는 상태 이상에 걸려 있습니다{0}. 스킬 탭의 조건에 체크되어 있습니다: 해당하지 않는 것은 체크를 해제하세요.",
+ "Curse {0}, the Simulator's enemy, with {1}: it lowers its resistances.": "시뮬레이터의 적 {0}에게 {1}(으)로 저주를 겁니다: 저항을 낮춥니다."
 }
