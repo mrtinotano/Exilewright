@@ -58,13 +58,26 @@ export function versus(z, st) {
 console.assert(versus({ dps: 1000, hits: { lightning: [10, 30] }, pen: { lightning: 20 }, dot: { fire: 100 } }, { res: { lightning: 75, fire: 0 }, armour: 0 }) === 550, 'versus: resistances, penetration and damage over time');
 // the Simulator's enemy as build b leaves it: its resistances and armour lowered by the build's curses, as the scene's
 // defence() (each by its effect and the enemy's, enemies.js curseEffect; up to the curse limit, in the build's order; not
-// one that cannot apply to a monster of its level). ponytail: marks and exposure are the scene's alone
+// one that cannot apply to a monster of its level); while the Conditions hold it Exposed, by the build's Exposure (each
+// element the highest of its skills' and supports', else the game's 30%, plus the tree's extra, by the enemy's
+// expoEffect), and Frozen or Ignited, by the tree's resistance those states apply (Deep Freeze). ponytail: marks, consumed
+// by the hit they help, are the scene's alone
+const ELEM = ['fire', 'cold', 'lightning'], EXPO_RES = 30;   // keywords.json Exposure: -30% by default, as scene.js EXPO
 function cursedFoe(st, b, sum) {
   const C = b ? b.gems.filter(h => GEM[h.name]?.types?.includes('AppliesCurse')).map(h => skill(h, b, sum).curse).filter(c => c && !(c.maxLevel && st.level > c.maxLevel)).slice(0, curseLimit(sum)) : [];
-  if (!C.length) return st;
-  const all = f => C.reduce((t, c) => t + (f(c) || 0) * (c.effect ?? 1) * (st.curseEffect ?? 1), 0);
-  return { ...st, armour: Math.max(0, st.armour - all(c => c.armour)), res: Object.fromEntries(Object.entries(st.res).map(([e, r]) => [e, r + all(c => c.res[e])])) };
+  const on = k => !!b?.conds?.['enemy:' + k], X = {};
+  if (on('Exposed')) for (const h of b.gems) { const E = skill(h, b, sum).ail?.expo; if (!E) continue;
+    const put = (els, m) => { for (const e of els) X[e] = Math.max(X[e] || 0, Math.abs(m) * E.effect); };
+    if (E.hit) put(ELEM, E.hit); if (E.skill) put(ELEM, E.skill); if (E.onIgnite) put(['fire'], EXPO_RES); if (E.onShock) put(['lightning'], EXPO_RES); if (E.onColdCrit) put(['cold'], EXPO_RES); }
+  const S = { fire: on('Ignited') ? sum?.['ignites_apply_fire_resistance_+'] || 0 : 0, cold: on('Frozen') ? sum?.['freeze_applies_cold_resistance_+'] || 0 : 0 };
+  if (!C.length && !Object.keys(X).length && !S.fire && !S.cold) return st;
+  const all = f => C.reduce((t, c) => t + (f(c) || 0) * (c.effect ?? 1) * (st.curseEffect ?? 1), 0), ex = sum?.['exposure_you_inflict_lowers_affected_resistance_by_extra_%'] || 0;
+  return { ...st, armour: Math.max(0, st.armour - all(c => c.armour)), res: Object.fromEntries(Object.entries(st.res).map(([e, r]) => [e, r + all(c => c.res[e]) - (X[e] ? (X[e] + ex) * (st.expoEffect ?? 1) : 0) + (S[e] || 0)])) };
 }
+// self-check: Frost Bomb's Exposure lowers the Simulator's enemy's elemental resistances only while it is Exposed, by its effect on it
+{ const b = { gems: [{ name: 'Spark', level: 20, supports: [] }, { name: 'Frost Bomb', level: 20, supports: [] }], items: {} }, st = { level: 82, res: { fire: 50, cold: 50, lightning: 50, chaos: 20 }, armour: 0, expoEffect: .5 };
+  const x = cursedFoe(st, { ...b, conds: { 'enemy:Exposed': true } }, {}).res;
+  console.assert(cursedFoe(st, b, {}) === st && x.lightning === 35 && x.cold === 35 && x.chaos === 20, 'optimize.js: Exposure', x); }
 // Energy (keywords.json; the scene's gainEnergy): a meta gem that gains it per the enemy's Power when the skill you use
 // Hits, Critically Hits, Shocks or Ignites (Cast on Critical, Cast on Shock, Cast on Ignite, Elemental Invocation, Fire
 // Spell on Hit, Thundergod's Wrath: its stats' centienergy, more by its increased Energy) triggers each spell put in it
