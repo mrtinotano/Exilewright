@@ -5,6 +5,7 @@
 // No DOM here: optview.js is the screen, app.js owns the build.
 import { skill, ailChanceOf, usedBy, curseLimit, character, attributes, supportKnown, metaAdds, subDamage, subsOf, dotSum, typeSets, fitsGem, skillWindow, windowStats, offHand, reservation } from './calc.js';
 import { typical, hitChanceExact, playerTakes, K, TYPES, enemyTakes, playerHitChance } from './enemies.js';
+import { profile } from './skillfx.js';
 import { SK } from './skilldata.js';
 import { newItem } from './items.js';
 import { GEM, SUPPORTS, colour } from './skills.js';
@@ -93,8 +94,40 @@ export function triggeredBy(s, g, b, sum, F) {
   }
   return out;
 }
+// Elemental Infusions (keywords.json; the scene's siphon, infTake and infPart): with Siphon Elements on, a skill that
+// consumes an Infusion gets that element's from its own Shocks and Ignites (Siphon's chance each) and, against the
+// Simulator's enemy, its Freezes (its chance per the enemy's Power; Freezes as its buildup builds them: none while Frozen,
+// its threshold higher after one). Of its uses, the share that consume one (up to all; the chance of one more and the
+// chance not to consume one counted) use the part the Infusion brings: in place of the skill's (Spark's circle, Comet's
+// blast, Ice Nova's, as the scene's) or besides it. ponytail: other skills' Remnants (Orb of Storms, Living Bomb, Snap),
+// Runic Extraction and Verisium are the scene's; a Remnant counts as picked up
+const SIPHON = { lightning: ['shock', 'shocking'], fire: ['ignite', 'igniting'], cold: ['freeze', 'freezing'] }, INSTEAD = new Set(['Spark', 'Comet', 'Ice Nova']);
+export function infused(s, g, b, sum, F) {
+  const sg = b?.gems?.find(h => h.name === 'Siphon Elements'), E = sg && s.avg != null && !s.triggered && s.speed > 0 ? profile(GEM[g.name]).infuses : [];
+  if (!E?.length) return [];
+  const st = skill(sg, b, sum).stats || {}, hits = s.speed * (s.hitAt ? s.hitAt[0][1] / 100 : 1), A = s.ail || {}, G = K.game || {};
+  const freezes = () => {   // per second, a Freeze locking its bar (FreezeThresholdModifier) for FreezeModifierDuration from when it starts
+    const c = s.hits?.cold, r = c && !A.never?.freeze ? hits * (c[0] + c[1]) / 2 * (G.FreezeDamageScale || 0) * (A.freeze || 1) / Math.max(1, F.st.ailPoise || 1) : 0;
+    if (!(r > 0)) return 0;
+    const T = (G.FreezeDuration || 0) * (A.freezeTime || 1), L = Math.max(0, (G.FreezeModifierDuration || 0) - T), k = 1 + (G.FreezeThresholdModifier || 0) / 100;
+    return 1 / (T + (r / k * L >= 1 ? k / r : L + (1 - r / k * L) / r)); };
+  const parts = subsOf(g, s), out = [];
+  for (const el of E) {
+    const [a, v] = SIPHON[el] || [], c = (st[`infusion_remnants_%_chance_to_spawn_${el}_infusion_on_${v}_an_enemy`] || 0) / 100;
+    const ev = a === 'freeze' ? F ? freezes() * (POWER[F.rarity] || 1) : 0 : hits * ailChanceOf(s, b, a, F?.st.ail);
+    const C = el[0].toUpperCase() + el.slice(1), X = (parts.find(y => y.key.includes(C + 'Infus')) || parts.find(y => /Infus/.test(y.key) && !/(Cold|Fire|Lightning)Infus/.test(y.key)) || parts.find(y => /Secondary|Ground|Beam/.test(y.key)))?.s;
+    const p = Math.min(1, c * ev * (1 + (sum['additional_infusion_gain_chance_%'] || 0) / 100) / (s.speed * (1 - (sum['chance_to_not_consume_infusion_%'] || 0) / 100)));
+    if (X && p > 0) out.push({ el, p, s: X, instead: INSTEAD.has(g.name) });
+  }
+  return out;
+}
 export const damage = (s, g, b, sum) => { const x = g?.sub && subsOf(g, s).find(y => y.key === g.sub)?.s, z = x || s, dot = dotSum(z), F = FOE();
-  return z.noUse ? null : z.dps == null && !dot ? (x ? x.perHit ?? null : subDamage(s)?.v ?? null) : F ? versus(z, cursedFoe(F.st, b, sum)) + (x ? 0 : triggeredBy(s, g, b, sum, F).reduce((t, y) => t + y.dps, 0)) : (z.dps || 0) + dot; };
+  if (z.noUse) return null;
+  if (z.dps == null && !dot) return x ? x.perHit ?? null : subDamage(s)?.v ?? null;
+  const vs = y => F ? versus(y, cursedFoe(F.st, b, sum)) : (y.dps || 0) + dotSum(y), own = vs(z);
+  if (x) return own;
+  // per use: the skill's damage, the share infused using its part (in place of it or besides it); the spells it triggers
+  return own + infused(s, g, b, sum, F).reduce((t, y) => t + y.p * (vs({ ...y.s, dps: (y.s.perHit || 0) * s.speed }) - (y.instead ? own : 0)), 0) + (F ? triggeredBy(s, g, b, sum, F).reduce((t, y) => t + y.dps, 0) : 0); };
 // the number an objective looks at, for build b with summed stats `sum` (g: the gem of b the skill objectives rate)
 // The radius is app.js geo(g, sum, b) (the scene's): it sets it here
 let geoOf = null;
@@ -149,6 +182,10 @@ export function windowGoals(g, b, sum) {
 { const g = { name: 'Spark', level: 20, supports: [] }, b = { gems: [g, { name: 'Cast on Critical', level: 20, supports: [] }, { name: 'Comet', level: 20, supports: [], meta: 'Cast on Critical' }], items: { weapon: newItem('Chiming Staff') } };
   const s = skill(g, b, {}), st = { level: 82, res: {}, armour: 0, evasion: 0, ail: 1e9 }, T = r => triggeredBy(s, g, b, {}, { rarity: r, st })[0];
   console.assert(T('unique')?.name === 'Comet' && Math.abs(T('unique').rate / T('rare').rate - 4) < 1e-9 && !triggeredBy(s, g, b, {}, null).length, 'optimize.js: triggered by Energy', T('unique')); }
+// self-check: Siphon Elements' Remnants of Ice Nova's Freezes infuse it against a Unique (none without Siphon or the enemy)
+{ const g = { name: 'Ice Nova', level: 20, supports: [] }, b = { gems: [g, { name: 'Siphon Elements', level: 20, supports: [] }], items: { weapon: newItem('Chiming Staff') } }, s = skill(g, b, {});
+  const F = { rarity: 'unique', st: { level: 82, res: {}, armour: 0, evasion: 0, ail: 50, ailPoise: 50 } }, I = infused(s, g, b, {}, F);
+  console.assert(I.length === 1 && I[0].el === 'cold' && I[0].p > 0 && I[0].p <= 1 && I[0].instead && !infused(s, g, b, {}, null).length && !infused(s, g, { ...b, gems: [g] }, {}, F).length, 'optimize.js: infused by Siphon Elements', I); }
 // why a skill objective has no number (calc.js gives the reason), or null
 const NOPE = { dur: 'This skill has no duration', area: 'This skill has no radius in the game data', cd: 'This skill has no cooldown' };
 export const whyNot = (key, b, sum, g) => !OBJECTIVES[key].skill ? null : !g ? 'Add a skill to the build first'

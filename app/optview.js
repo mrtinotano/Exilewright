@@ -4,7 +4,7 @@
 //   ctx: { build(), id(), rev(), sumOf(b), snap(b), tree, N, rootOf(b), total (tree points), setNodes(b, nodes), sockets(b) (its allocated jewel sockets),
 //          change(fn(b)) (edits the build, saves, redraws), showOnTree(ids) }
 import { t, esc, tn, fmt, termOf } from './i18n.js';
-import { OBJECTIVES, score, whyNot, optimizeTree, bestSupports, windowGoals, foe } from './optimize.js';
+import { OBJECTIVES, score, whyNot, optimizeTree, bestSupports, windowGoals, foe, infused } from './optimize.js';
 import { GEM, colour, supportText, tabName } from './skills.js';
 import { SK } from './skilldata.js';
 import { usedBy, skill, curseLimit, condsIn, subsOf, dealt, character, requiredLevel, spentOf, attributes, typeSets, metaAdds, fitsGem, reservation, recovery } from './calc.js';
@@ -815,6 +815,7 @@ export function initOpt(el, ctx) {
     for (const h of D) {
       const r = skill(h, z, sum), mid = Object.entries(r.hits || {}).map(([k, x]) => [k, (x[0] + x[1]) / 2]).filter(x => x[1] > 0), all = mid.reduce((a, x) => a + x[1], 0);
       P.push(t('{0}: {1} damage per second', name(h.name), fmt(dps(z, h), 0)) + (all ? ' (' + mid.sort((p, q) => q[1] - p[1]).slice(0, 3).map(([k, v]) => `${fmt(v / all * 100, 0)}% ${t(k[0].toUpperCase() + k.slice(1))}`).join(', ') + ')' : ''));
+      for (const y of infused(r, h, z, sum, foe())) P.push(t('{0} consumes a {1} Infusion in {2} of its uses: the {3} {5} leaves of its {4}.', name(h.name), t(y.el[0].toUpperCase() + y.el.slice(1)), pc(y.p), termOf('Remnant'), termOf({ cold: 'Freeze', fire: 'Ignite', lightning: 'Shock' }[y.el]), name('Siphon Elements')));
     }
     const bv = new Map(buffs.filter(x => x[1] === 'value').map(([n]) => [n, lost({ gems: z.gems.filter(x => x.name !== n) })]));
     if (buffs.length) P.push(t('Kept on by your Spirit: {0}.', list(buffs.map(([n]) => name(n) + (bv.get(n) > 0 ? ` +${pc(bv.get(n))}` : '')))));

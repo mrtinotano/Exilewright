@@ -1177,5 +1177,6 @@
  "Counted as while you fight: the skills just used, and enemies with the ailments their hits inflict{0}. They are ticked in the Conditions of the Skills tab: untick what does not hold.": "Считается как в бою: умения только что использованы, а враги под состояниями, которые накладывают их попадания{0}. Они отмечены в Условиях на вкладке Умения: снимите отметку с того, что не выполняется.",
  "Curse {0}, the Simulator's enemy, with {1}: it lowers its resistances.": "Проклинайте {0}, врага из Симулятора, умением {1}: это снижает его сопротивления.",
  "Use {0} too: it causes what the build counts on ({1}){2}. It is ticked in the Conditions of the Skills tab.": "Используйте также {0}: оно вызывает то, на что рассчитан билд ({1}){2}. Это отмечено в Условиях на вкладке Умения.",
- "Put {0} in {1}: what your skills do against {2} fills its Energy and it triggers it{3}.": "Вставьте {0} в {1}: то, что ваши умения делают с {2}, наполняет его Энергию, и он её активирует{3}."
+ "Put {0} in {1}: what your skills do against {2} fills its Energy and it triggers it{3}.": "Вставьте {0} в {1}: то, что ваши умения делают с {2}, наполняет его Энергию, и он её активирует{3}.",
+ "{0} consumes a {1} Infusion in {2} of its uses: the {3} {5} leaves of its {4}.": "{0} расходует Насыщение стихией ({1}) в {2} применений: {3}, которые оставляет {5} от его эффекта «{4}»."
 }

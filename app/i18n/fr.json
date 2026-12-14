@@ -1177,5 +1177,6 @@
  "Counted as while you fight: the skills just used, and enemies with the ailments their hits inflict{0}. They are ticked in the Conditions of the Skills tab: untick what does not hold.": "Compté comme en combat : les aptitudes venant d'être utilisées, et des ennemis avec les altérations qu'infligent leurs coups{0}. Elles sont cochées dans les Conditions de l'onglet Aptitudes : décochez ce qui ne tient pas.",
  "Curse {0}, the Simulator's enemy, with {1}: it lowers its resistances.": "Maudissez {0}, l'ennemi du Simulateur, avec {1} : cela réduit ses résistances.",
  "Use {0} too: it causes what the build counts on ({1}){2}. It is ticked in the Conditions of the Skills tab.": "Utilisez aussi {0} : elle provoque ce dont le build profite ({1}){2}. C'est coché dans les Conditions de l'onglet Aptitudes.",
- "Put {0} in {1}: what your skills do against {2} fills its Energy and it triggers it{3}.": "Placez {0} dans {1} : ce que font vos aptitudes contre {2} remplit son Énergie et il la déclenche{3}."
+ "Put {0} in {1}: what your skills do against {2} fills its Energy and it triggers it{3}.": "Placez {0} dans {1} : ce que font vos aptitudes contre {2} remplit son Énergie et il la déclenche{3}.",
+ "{0} consumes a {1} Infusion in {2} of its uses: the {3} {5} leaves of its {4}.": "{0} consomme une Infusion de {1} lors de {2} de ses utilisations : les {3} que laisse {5} avec son {4}."
 }
