@@ -143,10 +143,13 @@ export function extras(s, g, b, sum) {
   if (!I.length && k === 1 && !T.length && !P.length && !F) return null;
   return { v: damage(s, g, b, sum), I, k, T, P, F };
 }
-// the parts every use of the skill deals besides its own hit, as the scene fires them: Glacial Cascade's final spike,
-// Rolling Slam's second slam, Siege Cascade's bolts' explosion; each with its own more damage against a state.
-// ponytail: only those checked in the scene; the others (Earthquake's aftershock...) count by their own tab
-const PER_USE = new Set(['GlacialCascadeLastSpikePlayer', 'RollingSlamSecondSlamPlayer', 'SiegeCascadeExplodePlayer']);
+// the parts every use of the skill deals to its target besides its own hit, as the scene fires them: Glacial Cascade's
+// final spike, Rolling Slam's second slam, Siege Cascade's bolts' explosion, Shield Charge's hit on the enemy it crashes
+// into, Explosive Spear's lodged spear exploding; each with its own more damage against a state. The scene's others are
+// not: under a condition (a Shock consumed, Perfect Timing, a Frenzy Charge spent...), over time (grounds, orbs), on
+// other enemies (Lightning Spear's bolts), past the target (Stampede's slam) or in place of a hit (Rapid Assault's
+// last stab). ponytail: Explosive Spear's Frenzy-charged cross (in place of its explosion) is not counted
+const PER_USE = new Set(['GlacialCascadeLastSpikePlayer', 'RollingSlamSecondSlamPlayer', 'SiegeCascadeExplodePlayer', 'ShieldChargeFinalConePlayer', 'ExplosiveSpearExplodePlayer']);
 export const perUse = (g, s) => subsOf(g, s).filter(y => PER_USE.has(y.key) && y.s.dps != null && !y.s.noUse);
 export const damage = (s, g, b, sum) => { const x = g?.sub && subsOf(g, s).find(y => y.key === g.sub)?.s, z = x || s, dot = dotSum(z), F = FOE();
   if (z.noUse) return null;
