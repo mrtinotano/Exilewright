@@ -16880,7 +16880,7 @@ export function initScene(el, api) {
     // other skill but a Warcry, a Mark or one whose text keeps it (Rending Dash) breaks it; channelled on, the stance it reached stays
     if (!auto) {
       const gi = api.info(S.g)?.gem, gt = gi?.types || [], was = me.stance;
-      if (was && gt.includes('ReadiedSkill')) S.readied = was.type;
+      if (was && gt.includes('ReadiedSkill')) { S.readied = was.type; me.readiedAt = time; }
       if (was && S.kind !== 'warcry' && S.kind !== 'mark' && !/without breaking the stance/.test(gi?.description || '')) me.stance = null;
       if (gt.includes('EntersReadiedStance')) { me.stance = { type: was?.S.name === S.name ? was.type : 'ready', up: /Sand Stance/.test(gi.description) ? 'sand' : 'blood', S, at: time }; if (S.spent > 0) stanceUp(S); }
     }
@@ -18805,6 +18805,7 @@ export function initScene(el, api) {
     Surrounded: () => inside(pp, SURROUNDED.r * Math.sqrt(1 + (sheet().surrArea || 0) / 100)).length >= SURROUNDED.n + (sheet().surrN || 0), Leeching: () => me.leech.life.left > 0 || me.leech.mana.left > 0, BeenHitRecently: () => time - me.hurt <= RECENT,
     NotHitRecently: () => time - me.hurt > RECENT, Moving: () => walk || !!move, Sprinting: () => !!me.sprint, Channelling: () => !!(held && base(held.i)?.P.channel || charge),
     HitRecently: () => time - (me.hitAt ?? -99) <= RECENT, HitMeleeRecently: () => time - (me.meleeHit ?? -99) <= RECENT, HaveEnergyShield: () => me.es > 0,
+    ReadiedRecently: () => time - (me.readiedAt ?? -99) <= RECENT,   // a skill used from Ready Stance (the tree's Readied Stance Damage)
     DodgeRolledRecently: () => time - (me.rollAt ?? -99) <= RECENT, FullLife: () => me.life >= me.maxL, LowLife: lowLife,
     FullMana: () => me.mana >= me.maxM * (TH().fullMana || 100) / 100, NotLowMana: () => !lowMana(), LowMana: lowMana, Chilled: () => me.st.chill > 0, FlaskEffect: () => me.drink.some(Boolean),
     ManaFlaskEffect: () => !!me.drink[1], ManaFlaskRecently: () => time - (me.drankAt?.[1] ?? -99) <= RECENT,

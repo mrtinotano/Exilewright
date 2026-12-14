@@ -1185,5 +1185,7 @@
  "{0} in each use: {1} DPS.": "使用ごとの{0}：{1} DPS。",
  "{0} in each use: {1} DPS, with {2} more damage against the enemy states ticked in the Conditions.": "使用ごとの{0}：{1} DPS（条件でチェックされた敵の状態に対してダメージ{2}増加）。",
  "{0} on an enemy with {1} (ticked in the Conditions), which it consumes: {2} DPS, at most one use a second.": "{1}状態の敵への{0}（条件でチェック済み、それを消費）：{2} DPS、最大で毎秒1回の使用。",
- "How to connect an AI, step by step": "AIの接続方法（手順）"
+ "How to connect an AI, step by step": "AIの接続方法（手順）",
+ "Use {0} and hold it to enter {1}, then {2} from it, in turn: {3} damage per second against one enemy.": "{0}を使い押し続けて{1}に入り、そこから{2}を交互に使います：敵1体に毎秒{3}ダメージ。",
+ "Also counted against the {0} enemies placed in the Simulator: {1} damage per second against all of them.": "シミュレーターに配置した{0}体の敵に対しても計算：全員に毎秒{1}ダメージ。"
 }

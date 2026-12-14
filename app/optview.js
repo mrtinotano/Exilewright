@@ -12,6 +12,7 @@ import { SLOTS, baseOf, classOf, slotClasses, slotOpen, flaskOf, flaskLabel, wea
 import { diff, impactHtml, impactList } from './impact.js';
 import { K as MON_K } from './enemies.js';
 import { stored, put, ask } from './settings.js';
+import { SIM } from './skillfx.js';
 import { CATEGORY, SEARCH_SLOTS, STATUS, CURRENCY, MONEY, wanted, withIds, findGear, findLike, findBetter, leagues, weighted, siteQuery, listingQuery } from './trade.js';
 
 const KEY = 'poe2opt';
@@ -546,13 +547,62 @@ export function initOpt(el, ctx) {
   };
   // Balanced (damage x toughness), the damage only as far as the mana lasts: so the tree, the gear and the supports picked
   // by it make up for a cost the mana does not cover, as the player would have to
-  const balOf = (z, sum, g) => { const box = {}, v = val(BAL, z, sum, g, box) || 0; if (!(v > 0)) return 0;
+  const balOf = (z, sum, g, box = {}) => { const v = val(BAL, z, sum, g, box) || 0; if (!(v > 0)) return 0;
     const m = manaOf(z, sum, g, box.s, box.c); return m.spend > 0 ? v * Math.min(1, (m.regen + m.leech) / m.spend) : v; };
   // Balanced if the mana lasts; else below every build it lasts for, higher the less mana a second it lacks: the supports
   // and a gear made up again pick by it, so the build ends with a skill it can keep using
   const kept = (z, sum, g) => { const box = {}, v = val(BAL, z, sum, g, box) || 0, m = manaOf(z, sum, g, box.s, box.c), gap = m.spend - m.regen - m.leech;
     return gap > 1e-9 * Math.max(1, m.spend) ? -gap : v; };
   const dps = (z, g) => rate('dps', z, g) || 0;
+  // ---------- the Simulator's enemies (its room, poe2scene:dungeon), two or more placed: the build creator counts each
+  // skill's damage against them besides against one enemy (the geometric mean of the two). You at the room's start
+  // (0, 0), your target the nearest of them, a melee skill used at its reach from it; how many each use hits by the
+  // scene's rules (skillfx.js SIM): an area every one it reaches (with a body's radius, SIM.body), round where it lands,
+  // a melee skill's with no radius of its own its reach ahead of you; a projectile's chains the nearest next one within
+  // its chain range. ponytail: pierce, forks, walls, a projectile's range and where the enemies move are not counted
+  let PK = null;
+  const room = () => { const F = (stored('poe2scene:dungeon')?.foes || []).filter(f => Number.isFinite(f?.x) && Number.isFinite(f?.z)).map(f => ({ x: f.x, z: f.z })); return F.length > 1 ? F : null; };
+  const far = (a, b) => Math.hypot(a.x - b.x, a.z - b.z), O = { x: 0, z: 0 };
+  const aim = (P, reach) => { const T = P.reduce((m, p) => far(p, O) < far(m, O) ? p : m), d = far(T, O), k = reach && d > reach ? (d - reach) / d : 0, me = { x: T.x * k, z: T.z * k }, l = far(T, me) || 1;
+    return { T, me, dir: l > 1e-6 ? { x: (T.x - me.x) / l, z: (T.z - me.z) / l } : { x: T.x / (d || 1), z: T.z / (d || 1) } }; };
+  const within = (P, c, R, dir) => P.filter(p => far(p, c) <= R + SIM.body && (!dir || (p.x - c.x) * dir.x + (p.z - c.z) * dir.z >= -SIM.body)).length;
+  const chain = (P, from, n, R) => { const seen = new Set([from]); for (let at = from; n > 0; n--) { const e = P.filter(p => !seen.has(p) && far(p, at) <= R).sort((p, q) => far(p, at) - far(q, at))[0]; if (!e) break; seen.add(at = e); } return seen.size; };
+  // how many of them a use of gem h (skill() result x) hits
+  const hitsIn = (P, z, sum, h, x) => { const sh = x.shape || {}, { T, me, dir } = aim(P, sh.reach), r = score('area', z, sum, h) || 0;
+    if (r > 0) return Math.max(1, within(P, T, r));
+    if (sh.reach && (GEM[h.name]?.types || []).includes('Area')) return Math.max(1, within(P, me, sh.reach, dir));
+    return sh.chains > 0 ? chain(P, T, sh.chains, sh.chainRange) : 1; };
+  // Ready Stance (the sword skills'): a skill that enters it (EntersReadiedStance: Sand Scour, Bloodied Blade, Gladiator's
+  // Prowess, held after its use), then a skill used from it, its Ready Stance parts in place of its own hit: Charged
+  // Slash's Readied Spin round you and its Projectiles spread evenly round you from where you face, each the first enemy
+  // in its way, then Chaining. One use of each in turn, each its own use time; the tree's Readied Stance Damage (calc.js
+  // ReadiedRecently), Critical Damage Bonus and area "if used from Readied" the readied skill's. ponytail: its gain as
+  // Physical, leech, Bleeding and Echoing Strike from Readied are not counted; Charged Slash's parts alone (Earthrend's
+  // fissure and a Final Strike at once are the scene's); holding the stance past the use is not timed (no time in the data)
+  const ENTERS = Object.values(GEM).filter(x => x.kind === 'active' && x.source === 'gem_cutting' && !x.nodes && (x.types || []).includes('EntersReadiedStance'));
+  const FROM = { 'critical_strike_multiplier_+_if_used_from_readied': 'critical_strike_multiplier_+', 'skill_area_of_effect_+%_if_used_from_readied': 'base_skill_area_of_effect_+%' };
+  const readiedOf = (h, s) => subsOf(h, s).filter(y => /ReadyStance/.test(y.key));
+  // [against one enemy, against the Simulator's enemies (null: none placed)] per second, of h used from Ready Stance
+  // after the build's skill that enters it (z.stance); null when the build does not
+  function fromStance(z, sum, h, s0) {
+    const E = z.stance && z.gems.find(x => x.name === z.stance); if (!E) return null;
+    const sR = { ...sum }; let own = !!s0; for (const [k, to] of Object.entries(FROM)) if (sum[k]) { sR[to] = (sR[to] || 0) + sum[k]; own = false; }
+    const L = readiedOf(h, own ? s0 : skill(h, z, sR)), spin = L.find(y => !y.s.shape?.projectiles)?.s, beam = L.find(y => y.s.shape?.projectiles)?.s, e = skill(E, z, sum);
+    if (!(spin?.speed > 0) || !(e.speed > 0)) return null;
+    const t = 1 / e.speed + 1 / spin.speed, pe = (e.dps || 0) / e.speed, one = (pe + (spin.perHit || 0) + (beam?.perHit || 0)) / t;
+    if (!PK) return [one, null];
+    const { me, dir } = aim(PK, spin.shape?.reach), n = beam?.shape?.projectiles || 0, a0 = Math.atan2(dir.x, dir.z);
+    let rays = 0;
+    for (let k = 0; k < n; k++) { const a = a0 + k * 2 * Math.PI / n, sx = Math.sin(a), cz = Math.cos(a);
+      const q = PK.filter(p => { const dx = p.x - me.x, dz = p.z - me.z; return dx * sx + dz * cz > 0 && Math.abs(dx * cz - dz * sx) <= SIM.body; }).sort((p, o) => far(p, me) - far(o, me))[0];
+      if (q) rays += chain(PK, q, beam.shape.chains || 0, beam.shape.chainRange); }
+    return [one, (pe * hitsIn(PK, z, sum, E, e) + (spin.perHit || 0) * within(PK, me, spin.shape?.reach || 0) + (beam?.perHit || 0) * rays) / t];
+  }
+  // what the build creator weighs a skill by: Balanced, its damage per second the geometric mean of against one enemy
+  // and against the Simulator's enemies when placed, used from Ready Stance when the build enters it
+  const worth = (z, sum, h) => { const box = {}, b0 = balOf(z, sum, h, box), s = b0 > 0 && (box.s || skill(h, z, sum)), d = s?.dps; if (!(d > 0)) return b0;
+    const R = fromStance(z, sum, h, s), eff = R ? (R[1] == null ? R[0] : Math.sqrt(R[0] * R[1])) : PK ? d * Math.sqrt(hitsIn(PK, z, sum, h, s)) : d;
+    return b0 * eff / d; };
   const above = (y, x) => y > x + 1e-9 * Math.max(1, Math.abs(x));
   // the class's own attributes (Characters) against those of the skill gem and its weapon: how close its start is (cosine)
   const closeness = (a, want) => { const K = ['str', 'dex', 'int'], x = K.map(k => a.attrs?.[k] || 0), y = K.map(k => want[k] || 0);
@@ -632,7 +682,8 @@ export function initOpt(el, ctx) {
       await breath();
     }
     if (!gs) return null;
-    const g = D[0], all = (z, sum = ctx.sumOf(z)) => geo(D.map(h => balOf(z, sum, h))), F = z => all(z);
+    PK = room();
+    const g = D[0], all = (z, sum = ctx.sumOf(z)) => geo(D.map(h => worth(z, sum, h))), F = z => all(z);
     // a partner is used as the skills are, between their uses: an attack for attacks, a spell for spells (no Comet cast
     // between the sword's slashes)
     const kindOf = n => ['Attack', 'Spell'].find(k => (GEM[n]?.types || []).includes(k)), alike = n => D.some(h => kindOf(h.name) === kindOf(n));
@@ -679,12 +730,24 @@ export function initOpt(el, ctx) {
         .map(([h, K]) => [h, K.filter(k => pot.has(k))]).sort((p, q) => q[1].length - p[1].length)[0];
       if (P) { b.gems = [...b.gems, P[0]]; b.conds = { ...b.conds, ...Object.fromEntries(P[1].map(k => [k, true])) }; why.partners.push([P[0].name, P[1]]); }
     }
+    // Ready Stance: with a skill of theirs used from it (its parts), the skill that enters it that raises the build the
+    // most, if one does, counted as having used a skill from it recently (the tree's Readied Stance Damage)
+    if (D.some(h => readiedOf(h, skill(h, b, s0)).length)) {
+      let top = null, tv = all(b, s0);
+      for (const x of ENTERS) {
+        if (!usable(b, x.name) || !alike(x.name) || gs.some(h => h.name === x.name)) continue;
+        const y = { ...b, gems: [...b.gems, gemOf(x.name)], stance: x.name, conds: { ...b.conds, ReadiedRecently: true } }, v = all(y, s0);
+        if (above(v, tv)) { tv = v; top = y; }
+        await breath(); if (me.stop) return null;
+      }
+      if (top) Object.assign(b, { gems: top.gems, stance: top.stance, conds: top.conds });
+    }
     // the passive tree: each step walks to the 80 useful passives that give the most per point (all of them took about
     // three times as long for the same tree or a worse one, on Hexblast and Toxic Growth)
     const r = await optimizeTree({ tree: ctx.tree, b, base: s0, root: ctx.rootOf(b), jewels: ctx.jewels(b), f: s => all(b, s), points: POINTS, pref: colour(GEM[g.name]) || 'str', stop: () => me.stop, top: 80,
       tick: p => { veil.say(t('{0} of {1} points placed…', p.spent, POINTS)); return breath(); } });
     if (me.stop) return null;
-    const z = withPath(b, r, false); z.level = LEVEL; z.gems = [...gs, ...b.gems.filter(h => why.partners.some(([n]) => n === h.name))];
+    const z = withPath(b, r, false); z.level = LEVEL; z.gems = [...gs, ...b.gems.filter(h => h.name === b.stance || why.partners.some(([n]) => n === h.name))];
     const taken = new Set(ctx.sockets(z));   // the jewels of the sockets the tree did not take go
     z.items = Object.fromEntries(Object.entries(z.items).filter(([k]) => !k.startsWith('jewel:') || taken.has(k.slice(6))));
     // the gear, for what the tree's attributes can wear
@@ -803,6 +866,10 @@ export function initOpt(el, ctx) {
       P.push(t('{0}: {1} damage per second', name(h.name), fmt(dps(z, h), 0)) + (all ? ' (' + mid.sort((p, q) => q[1] - p[1]).slice(0, 3).map(([k, v]) => `${fmt(v / all * 100, 0)}% ${t(k[0].toUpperCase() + k.slice(1))}`).join(', ') + ')' : ''));
       for (const y of infused(r, h, z, sum, foe())) P.push(t('{0} consumes a {1} Infusion in {2} of its uses: the {3} {5} leaves of its {4}.', name(h.name), t(y.el[0].toUpperCase() + y.el.slice(1)), pc(y.p), termOf('Remnant'), termOf({ cold: 'Freeze', fire: 'Ignite', lightning: 'Shock' }[y.el]), name('Siphon Elements')));
     }
+    const RS = z.stance && fromStance(z, sum, g);
+    if (RS) P.push(t('Use {0} and hold it to enter {1}, then {2} from it, in turn: {3} damage per second against one enemy.', name(z.stance), termOf('ReadyStance'), name(g.name), fmt(RS[0], 0)));
+    if (PK) { const s = skill(g, z, sum), v = RS ? RS[1] : (s.dps || 0) * hitsIn(PK, z, sum, g, s);
+      P.push(t('Also counted against the {0} enemies placed in the Simulator: {1} damage per second against all of them.', PK.length, fmt(v, 0))); }
     const bv = new Map(buffs.filter(x => x[1] === 'value').map(([n]) => [n, lost({ gems: z.gems.filter(x => x.name !== n) })]));
     if (buffs.length) P.push(t('Kept on by your Spirit: {0}.', list(buffs.map(([n]) => name(n) + (bv.get(n) > 0 ? ` +${pc(bv.get(n))}` : '')))));
     if (curses.length) P.push(t('Curse {0}, the Simulator\'s enemy, with {1}: it lowers its resistances.', foe()?.name || '', list(curses.map(n => { const x = lost({ gems: z.gems.filter(h => h.name !== n) }); return name(n) + (x > 0 ? ` +${pc(x)}` : ''); }))));
