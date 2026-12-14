@@ -92,7 +92,7 @@ export function triggeredBy(s, g, b, sum, F) {
   const out = [];
   for (const [i, m] of b.gems.entries()) {
     if (m === g || usedBy(b, i)) continue;
-    const st = skill(m, b, sum).stats || {}, R = Object.entries(st).flatMap(([k, x]) => { const r = k.match(/_gain_X_centienergy_per_monster_power_on_(\w+)$/); return r ? [[k.startsWith('cast_lightning_spell_on_hit') ? 'melee_hit' : r[1], x]] : []; });
+    const M = skill(m, b, sum), st = M.stats || {}, R = Object.entries(st).flatMap(([k, x]) => { const r = k.match(/_gain_X_centienergy_per_monster_power_on_(\w+)$/); return r ? [[k.startsWith('cast_lightning_spell_on_hit') ? 'melee_hit' : r[1], x]] : []; });
     const gain = R.reduce((t, [e, x]) => t + x / 100 * (ev[e] || 0), 0) * (POWER[F.rarity] || 1) * (1 + ((st['energy_generated_+%'] || 0) + (sum['energy_generated_+%'] || 0)) / 100)
       * (1 + (st['ascendancy_energy_generated_+%_final'] || 0) / 100) * (sum.energy_generation_is_doubled ? 2 : 1) * (1 + (s.stats?.['active_skill_energy_generated_+%_final'] || 0) / 100);
     if (!(gain > 0)) continue;
@@ -101,7 +101,7 @@ export function triggeredBy(s, g, b, sum, F) {
       const t = skill(h, b, sum), b0 = t.castTime > 0 && 1000 / t.castTime;
       if (t.avg == null || !(t.speed > 0) || !t.spell) continue;
       const ms = 1000 * (b0 ? 1 / (b0 * Math.max(.1, 2 * t.speed / b0 - 1)) : 1 / t.speed), need = ms / (st.generic_ongoing_trigger_1_maximum_energy_per_Xms_total_cast_time || 10) * (1 - (sum['trigger_skills_refund_half_energy_spent_chance_%'] || 0) / 200);
-      const rate = gain / need, z = { ...t, dps: t.perHit * rate, dot: {} };
+      const rnd = M.finals || {}, rate = gain / need, z = { ...t, dps: t.perHit * rate * (1 + ((rnd['support_randomise_higher_damage_+%_final'] || 0) + (rnd['support_randomise_lower_damage_+%_final'] || 0)) / 200), dot: {} };   // Fluke, Ixchel's Torment: its damage at random between its two, as the scene's (on average their middle)
       out.push({ name: h.name, meta: m.name, rate, dps: versus(z, cursedFoe(F.st, b, sum)) });
     }
   }
@@ -231,7 +231,8 @@ export function windowGoals(g, b, sum) {
 // self-check: Spark's Critical Hits fill Cast on Critical, which triggers Comet: by the enemy's Power (a Unique's 20, a Rare's 5)
 { const g = { name: 'Spark', level: 20, supports: [] }, b = { gems: [g, { name: 'Cast on Critical', level: 20, supports: [] }, { name: 'Comet', level: 20, supports: [], meta: 'Cast on Critical' }], items: { weapon: newItem('Chiming Staff') } };
   const s = skill(g, b, {}), st = { level: 82, res: {}, armour: 0, evasion: 0, ail: 1e9 }, T = r => triggeredBy(s, g, b, {}, { rarity: r, st })[0];
-  console.assert(T('unique')?.name === 'Comet' && Math.abs(T('unique').rate / T('rare').rate - 4) < 1e-9 && !triggeredBy(s, g, b, {}, null).length, 'optimize.js: triggered by Energy', T('unique')); }
+  const f = triggeredBy(s, g, { ...b, gems: [g, { ...b.gems[1], supports: ['Fluke'] }, b.gems[2]] }, {}, { rarity: 'unique', st })[0];   // Fluke: -40% to +60%, on average +10%
+  console.assert(T('unique')?.name === 'Comet' && Math.abs(T('unique').rate / T('rare').rate - 4) < 1e-9 && !triggeredBy(s, g, b, {}, null).length && Math.abs(f?.dps / T('unique').dps - 1.1) < 1e-9, 'optimize.js: triggered by Energy', T('unique'), f); }
 // self-check: Siphon Elements' Remnants of Ice Nova's Freezes infuse it against a Unique (none without Siphon or the enemy)
 { const g = { name: 'Ice Nova', level: 20, supports: [] }, b = { gems: [g, { name: 'Siphon Elements', level: 20, supports: [] }], items: { weapon: newItem('Chiming Staff') } }, s = skill(g, b, {});
   const F = { rarity: 'unique', st: { level: 82, res: {}, armour: 0, evasion: 0, ail: 50, ailPoise: 50 } }, I = infused(s, g, b, {}, F);
