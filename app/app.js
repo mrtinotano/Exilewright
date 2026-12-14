@@ -1,4 +1,4 @@
-import { t, esc, tn, fmt, lang, fold, kwPlain } from './i18n.js';
+import { t, esc, tn, fmt, lang, fold, kwPlain, termOf } from './i18n.js';
 import { initScene } from './scene.js';
 import { profile, chips } from './skillfx.js';
 import { statLines, shownLines, NAMES } from './stats.js';
@@ -1835,7 +1835,7 @@ useExtra((s, g, b, sum) => { const x = extras(s, g, b, sum); if (!x) return null
   const L = [x.F ? t('Against {0}, the Simulator\'s enemy: its resistances and armour.', x.F.name) : t('What the Optimizer and the Build creator count:')];
   for (const y of x.I) L.push(t('A {0} Infusion in {1} of its uses (the Remnants of {2}).', t(y.el[0].toUpperCase() + y.el.slice(1)), fmt(y.p * 100, 1) + '%', tn(GEM['Siphon Elements']) || 'Siphon Elements'));
   if (x.k !== 1) L.push(t('{0} more damage against the enemy states ticked in the Conditions.', fmt((x.k - 1) * 100, 0) + '%'));
-  for (const y of x.P) L.push(y.k === 1 ? t('{0} in each use: {1} DPS.', tabName(y.tab, GEM[g.name]), fmt(Math.floor(y.s.dps))) : t('{0} in each use: {1} DPS, with {2} more damage against the enemy states ticked in the Conditions.', tabName(y.tab, GEM[g.name]), fmt(Math.floor(y.s.dps * y.k)), fmt((y.k - 1) * 100, 0) + '%'));
+  for (const y of x.P) L.push(y.on ? t('{0} on an enemy with {1} (ticked in the Conditions), which it consumes: {2} DPS, at most one use a second.', tabName(y.tab, GEM[g.name]), y.on.map(k => termOf({ shock: 'Shock', freeze: 'Freeze', ignite: 'Ignite', electrocute: 'Electrocute' }[k])).join(' / '), fmt(Math.floor(y.s.dps * y.k * y.w))) : y.k === 1 ? t('{0} in each use: {1} DPS.', tabName(y.tab, GEM[g.name]), fmt(Math.floor(y.s.dps))) : t('{0} in each use: {1} DPS, with {2} more damage against the enemy states ticked in the Conditions.', tabName(y.tab, GEM[g.name]), fmt(Math.floor(y.s.dps * y.k)), fmt((y.k - 1) * 100, 0) + '%'));
   for (const y of x.T) L.push(t('{0} triggers {1}: {2} DPS.', tn(GEM[y.meta]) || y.meta, tn(GEM[y.name]) || y.name, fmt(Math.floor(y.dps))));
   return { v: x.v, why: L.join('\n') }; });
 const renderOpt = initOpt($('opt'), { build: B, id: () => cur, rev: () => rev, sumOf, snap, tree, N, rootOf: b => classRoot(b.asc), splitRoots, jewels: optJewels, total: TOTAL.tree, sockets: b => [...sockOn(b)].filter(isSock), setNodes, showOnTree,

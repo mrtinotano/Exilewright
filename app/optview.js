@@ -4,7 +4,7 @@
 //   ctx: { build(), id(), rev(), sumOf(b), snap(b), tree, N, rootOf(b), total (tree points), setNodes(b, nodes), sockets(b) (its allocated jewel sockets),
 //          change(fn(b)) (edits the build, saves, redraws), showOnTree(ids) }
 import { t, esc, tn, fmt, termOf } from './i18n.js';
-import { OBJECTIVES, score, whyNot, optimizeTree, bestSupports, windowGoals, foe, infused, perUse, STATE_COND } from './optimize.js';
+import { OBJECTIVES, score, whyNot, optimizeTree, bestSupports, windowGoals, foe, infused, perUse, PART_STATE, STATE_COND } from './optimize.js';
 import { GEM, colour, supportText, tabName } from './skills.js';
 import { SK } from './skilldata.js';
 import { usedBy, skill, curseLimit, condsIn, subsOf, dealt, character, requiredLevel, spentOf, attributes, typeSets, metaAdds, fitsGem, reservation, recovery } from './calc.js';
@@ -766,7 +766,7 @@ export function initOpt(el, ctx) {
     // themselves, counted as held with it; the one that raises Balanced the most, one at a time (a second for another
     // state). ponytail: before the supports, so a support's consumed state (Biting Frost) waits for one the build has
     for (let n = 0; n < 2 && !me.stop; n++) {
-      const sum = ctx.sumOf(z), have = new Set(z.gems.flatMap(h => causedBy(z, sum, h))), want = new Set([...condsIn(z, sum).keys(), ...D.flatMap(h => { const s = skill(h, z, sum); return [s, ...perUse(h, s).map(y => y.s)].flatMap(({ ail: A = {} }) => [...Object.keys(A.consume || {}), ...(A.vs || []).map(x => x[0])]).map(k => 'enemy:' + STATE_COND[k]); })].filter(k => !have.has(k)));
+      const sum = ctx.sumOf(z), have = new Set(z.gems.flatMap(h => causedBy(z, sum, h))), want = new Set([...condsIn(z, sum).keys(), ...D.flatMap(h => { const s = skill(h, z, sum); return [s, ...perUse(h, s).map(y => y.s)].flatMap(({ ail: A = {} }) => [...Object.keys(A.consume || {}), ...(A.vs || []).map(x => x[0])]).concat(subsOf(h, s).flatMap(y => PART_STATE[y.key] || [])).map(k => 'enemy:' + STATE_COND[k]); })].filter(k => !have.has(k)));
       if (!want.size) break;
       let top = null, tv = f(), tk = [];
       for (const x of SKILLS) {

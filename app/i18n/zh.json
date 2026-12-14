@@ -1185,5 +1185,6 @@
  "{0} more damage against the enemy states ticked in the Conditions.": "對「條件」中勾選的敵人狀態傷害增加 {0}。",
  "{0} triggers {1}: {2} DPS.": "{0} 觸發 {1}：{2} DPS。",
  "{0} in each use: {1} DPS.": "每次使用的{0}：{1} DPS。",
- "{0} in each use: {1} DPS, with {2} more damage against the enemy states ticked in the Conditions.": "每次使用的{0}：{1} DPS，對「條件」中勾選的敵人狀態傷害增加 {2}。"
+ "{0} in each use: {1} DPS, with {2} more damage against the enemy states ticked in the Conditions.": "每次使用的{0}：{1} DPS，對「條件」中勾選的敵人狀態傷害增加 {2}。",
+ "{0} on an enemy with {1} (ticked in the Conditions), which it consumes: {2} DPS, at most one use a second.": "對處於{1}的敵人的{0}（已在「條件」中勾選，並會消耗）：{2} DPS，每秒最多一次使用。"
 }
