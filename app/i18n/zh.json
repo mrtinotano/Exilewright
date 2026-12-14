@@ -1178,5 +1178,10 @@
  "Curse {0}, the Simulator's enemy, with {1}: it lowers its resistances.": "以 {1} 詛咒模擬器的敵人 {0}：降低其抗性。",
  "Use {0} too: it causes what the build counts on ({1}){2}. It is ticked in the Conditions of the Skills tab.": "也使用 {0}：它會造成此配置所利用的狀態（{1}）{2}。已在技能分頁「條件」中勾選。",
  "Put {0} in {1}: what your skills do against {2} fills its Energy and it triggers it{3}.": "將 {0} 放入 {1}：你的技能對 {2} 造成的效果會充滿其能量並觸發它{3}。",
- "{0} consumes a {1} Infusion in {2} of its uses: the {3} {5} leaves of its {4}.": "{0} 在 {2} 的使用中消耗一個{1}灌注：{5}因其{4}留下的{3}。"
+ "{0} consumes a {1} Infusion in {2} of its uses: the {3} {5} leaves of its {4}.": "{0} 在 {2} 的使用中消耗一個{1}灌注：{5}因其{4}留下的{3}。",
+ "Against {0}, the Simulator's enemy: its resistances and armour.": "對抗模擬器的敵人 {0}：計入其抗性與護甲。",
+ "What the Optimizer and the Build creator count:": "最佳化工具與配置產生器計入的項目：",
+ "A {0} Infusion in {1} of its uses (the Remnants of {2}).": "在 {1} 的使用中有{0}灌注（{2}的痕跡）。",
+ "{0} more damage against the enemy states ticked in the Conditions.": "對「條件」中勾選的敵人狀態傷害增加 {0}。",
+ "{0} triggers {1}: {2} DPS.": "{0} 觸發 {1}：{2} DPS。"
 }

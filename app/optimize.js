@@ -136,6 +136,13 @@ export function stateMore(s, b, F) {
   for (const [st, pct, u, ph] of A.vs || []) if (has(st) && fits(u)) k *= 1 + pct / 100 * (ph ? phys : 1);
   return k;
 }
+// the Skills tab's: what damage() counts besides the skill window's DPS, and why (null: nothing)
+export function extras(s, g, b, sum) {
+  if (s.dps == null || s.triggered) return null;
+  const F = FOE(), I = infused(s, g, b, sum, F), k = stateMore(s, b, F), T = F ? triggeredBy(s, g, b, sum, F) : [];
+  if (!I.length && k === 1 && !T.length && !F) return null;
+  return { v: damage(s, g, b, sum), I, k, T, F };
+}
 export const damage = (s, g, b, sum) => { const x = g?.sub && subsOf(g, s).find(y => y.key === g.sub)?.s, z = x || s, dot = dotSum(z), F = FOE();
   if (z.noUse) return null;
   if (z.dps == null && !dot) return x ? x.perHit ?? null : subDamage(s)?.v ?? null;

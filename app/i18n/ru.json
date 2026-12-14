@@ -1178,5 +1178,10 @@
  "Curse {0}, the Simulator's enemy, with {1}: it lowers its resistances.": "Проклинайте {0}, врага из Симулятора, умением {1}: это снижает его сопротивления.",
  "Use {0} too: it causes what the build counts on ({1}){2}. It is ticked in the Conditions of the Skills tab.": "Используйте также {0}: оно вызывает то, на что рассчитан билд ({1}){2}. Это отмечено в Условиях на вкладке Умения.",
  "Put {0} in {1}: what your skills do against {2} fills its Energy and it triggers it{3}.": "Вставьте {0} в {1}: то, что ваши умения делают с {2}, наполняет его Энергию, и он её активирует{3}.",
- "{0} consumes a {1} Infusion in {2} of its uses: the {3} {5} leaves of its {4}.": "{0} расходует Насыщение стихией ({1}) в {2} применений: {3}, которые оставляет {5} от его эффекта «{4}»."
+ "{0} consumes a {1} Infusion in {2} of its uses: the {3} {5} leaves of its {4}.": "{0} расходует Насыщение стихией ({1}) в {2} применений: {3}, которые оставляет {5} от его эффекта «{4}».",
+ "Against {0}, the Simulator's enemy: its resistances and armour.": "Против {0}, врага Симулятора: его сопротивления и броня.",
+ "What the Optimizer and the Build creator count:": "Что учитывают Оптимизатор и Конструктор билдов:",
+ "A {0} Infusion in {1} of its uses (the Remnants of {2}).": "Насыщение стихией ({0}) в {1} применений (Сгустки от {2}).",
+ "{0} more damage against the enemy states ticked in the Conditions.": "На {0} больше урона по состояниям врага, отмеченным в Условиях.",
+ "{0} triggers {1}: {2} DPS.": "{0} активирует {1}: {2} DPS."
 }

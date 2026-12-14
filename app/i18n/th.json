@@ -1178,5 +1178,10 @@
  "Curse {0}, the Simulator's enemy, with {1}: it lowers its resistances.": "สาป {0} ศัตรูของเครื่องจำลอง ด้วย {1}: ลดค่าต้านทานของมัน",
  "Use {0} too: it causes what the build counts on ({1}){2}. It is ticked in the Conditions of the Skills tab.": "ใช้ {0} ด้วย: ทำให้เกิดสิ่งที่บิลด์ใช้ประโยชน์ ({1}){2} ถูกเลือกไว้ในเงื่อนไขของแท็บสกิล",
  "Put {0} in {1}: what your skills do against {2} fills its Energy and it triggers it{3}.": "ใส่ {0} ใน {1}: สิ่งที่สกิลของคุณทำกับ {2} จะเติมพลังงานของมันและมันจะทริกเกอร์{3}",
- "{0} consumes a {1} Infusion in {2} of its uses: the {3} {5} leaves of its {4}.": "{0} ใช้ชุบพลังธาตุ{1}ใน {2} ของการใช้: {3} ที่{5}ทิ้งไว้จาก{4}ของมัน"
+ "{0} consumes a {1} Infusion in {2} of its uses: the {3} {5} leaves of its {4}.": "{0} ใช้ชุบพลังธาตุ{1}ใน {2} ของการใช้: {3} ที่{5}ทิ้งไว้จาก{4}ของมัน",
+ "Against {0}, the Simulator's enemy: its resistances and armour.": "กับ {0} ศัตรูของซิมูเลเตอร์: ค่าต้านทานและเกราะของมัน",
+ "What the Optimizer and the Build creator count:": "สิ่งที่ตัวปรับแต่งและตัวสร้างบิลด์นับรวม:",
+ "A {0} Infusion in {1} of its uses (the Remnants of {2}).": "ชุบพลังธาตุ{0}ใน {1} ของการใช้ (หยาดจาก {2})",
+ "{0} more damage against the enemy states ticked in the Conditions.": "ความเสียหายเพิ่มขึ้น {0} ต่อสถานะศัตรูที่เลือกไว้ในเงื่อนไข",
+ "{0} triggers {1}: {2} DPS.": "{0} ทริกเกอร์ {1}: {2} DPS"
 }

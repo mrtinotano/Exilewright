@@ -1178,5 +1178,10 @@
  "Curse {0}, the Simulator's enemy, with {1}: it lowers its resistances.": "시뮬레이터의 적 {0}에게 {1}(으)로 저주를 겁니다: 저항을 낮춥니다.",
  "Use {0} too: it causes what the build counts on ({1}){2}. It is ticked in the Conditions of the Skills tab.": "{0}도 사용하세요: 빌드가 활용하는 상태를 일으킵니다({1}){2}. 스킬 탭의 조건에 체크되어 있습니다.",
  "Put {0} in {1}: what your skills do against {2} fills its Energy and it triggers it{3}.": "{0}을(를) {1}에 장착하세요: {2}에게 스킬이 하는 일이 에너지를 채우고 그것을 발동합니다{3}.",
- "{0} consumes a {1} Infusion in {2} of its uses: the {3} {5} leaves of its {4}.": "{0}은(는) 사용의 {2}에서 {1} 주입을 소모합니다: {4}(으)로 {5}가 남기는 {3}입니다."
+ "{0} consumes a {1} Infusion in {2} of its uses: the {3} {5} leaves of its {4}.": "{0}은(는) 사용의 {2}에서 {1} 주입을 소모합니다: {4}(으)로 {5}가 남기는 {3}입니다.",
+ "Against {0}, the Simulator's enemy: its resistances and armour.": "시뮬레이터의 적 {0} 상대: 그 저항과 방어도.",
+ "What the Optimizer and the Build creator count:": "최적화 도구와 빌드 생성기가 계산하는 것:",
+ "A {0} Infusion in {1} of its uses (the Remnants of {2}).": "사용의 {1}에서 {0} 주입 ({2}의 잔류물).",
+ "{0} more damage against the enemy states ticked in the Conditions.": "조건에 체크된 적 상태에 대해 피해 {0} 증폭.",
+ "{0} triggers {1}: {2} DPS.": "{0}이(가) {1}을(를) 발동: {2} DPS."
 }

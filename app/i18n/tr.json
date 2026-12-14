@@ -1178,5 +1178,10 @@
  "Curse {0}, the Simulator's enemy, with {1}: it lowers its resistances.": "Simülatörün düşmanını ({0}) {1} ile lanetle: dirençlerini düşürür.",
  "Use {0} too: it causes what the build counts on ({1}){2}. It is ticked in the Conditions of the Skills tab.": "{0} da kullan: yapının yararlandığı durumu yaratır ({1}){2}. Yetenekler sekmesindeki Koşullarda işaretlidir.",
  "Put {0} in {1}: what your skills do against {2} fills its Energy and it triggers it{3}.": "{0} yeteneğini {1} içine koy: yeteneklerinin {2} üzerinde yaptıkları Enerjisini doldurur ve onu tetikler{3}.",
- "{0} consumes a {1} Infusion in {2} of its uses: the {3} {5} leaves of its {4}.": "{0}, kullanımlarının {2} kadarında bir {1} Aşılaması tüketir: {5} {4} ile bıraktığı {3}."
+ "{0} consumes a {1} Infusion in {2} of its uses: the {3} {5} leaves of its {4}.": "{0}, kullanımlarının {2} kadarında bir {1} Aşılaması tüketir: {5} {4} ile bıraktığı {3}.",
+ "Against {0}, the Simulator's enemy: its resistances and armour.": "Simülatörün düşmanı {0} karşısında: dirençleri ve zırhı.",
+ "What the Optimizer and the Build creator count:": "Optimize edici ve Yapı oluşturucunun saydıkları:",
+ "A {0} Infusion in {1} of its uses (the Remnants of {2}).": "Kullanımlarının {1} kadarında bir {0} Aşılaması ({2} Kalıntıları).",
+ "{0} more damage against the enemy states ticked in the Conditions.": "Koşullarda işaretli düşman durumlarına karşı {0} daha fazla hasar.",
+ "{0} triggers {1}: {2} DPS.": "{0}, {1} tetikler: {2} DPS."
 }

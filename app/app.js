@@ -6,10 +6,10 @@ import { renderChar, skillTip } from './charpanel.js';
 import { useSumOf, overSpirit, condsIn, gemName, withConds, skill, withSupports, character, attributes, recovery, snapshot, QUESTS, questPick, questStats, requiredLevel, spentOf, skillStats, auraStats, linkMetas, usedBy, byHand, reservation, rageOf, ailmentDefence, inc, GEM, actGem, actData, tributeOf, subsOf, dealt, gemStats, typeSets, fitsGem } from './calc.js';
 import { PLACED, enemy, search as findEnemies, enemyStats, attacksOf, attackOf, versusPlayer, versusEnemy, RARITIES, rarityOf, MON_MODS, MAP, setMap, mapPlayer } from './enemies.js';
 import { SLOTS, SQ_SLOTS, initItems, overAffixes, slotOpen, gearStats, wornItems, statsOf, radiusOf, itemView, setNames, flaskOf, charmOf, swapSet, pieceDef, isQuiver, isFocus, baseOf, known, parseItem, newItem, wear, keep as stashItem, slotType, itemNames, parseWaystone, formsOf, radiusNamed, socketStats, SOCKETABLES, CHAKRA, rollable, itemParts } from './items.js';
-import { initSkills, supportText } from './skills.js';
+import { initSkills, supportText, useExtra } from './skills.js';
 import { initOpt } from './optview.js';
 import { initChat } from './chat.js';
-import { toughness, useGeo, useFoe } from './optimize.js';
+import { toughness, useGeo, useFoe, extras } from './optimize.js';
 import { initLoot } from './loot.js';
 import { initSettings, watchUpdates, stored, put, ask } from './settings.js';
 import { initFilter } from './filter.js';
@@ -1831,6 +1831,12 @@ const renderItems = initItems($('items'), B, () => { keepSplit(); save(); render
   { can: slot => SEARCH_SLOTS.includes(slot) || slot.startsWith('jewel:'), map: drawSocket, show: id => showOnTree([id]), money: () => renderOpt.money(), tough: items => { const b = { ...B(), items }; return toughness(character(b, sumOf(b))); }, find: (...a) => renderOpt.better(...a), price: p => renderOpt.price(p), site: siteQuery, item: (league, l, state) => siteQuery(league, listingQuery(l, state)) });
 const renderSkills = initSkills($('skills'), $('skillPanel'), B, () => { save(); renderSide(); }, treeSum, addGem, geo, () => builds[vsId] && vsId !== cur && { b: builds[vsId], sum: sumOf(builds[vsId]) });
 useGeo(geo);
+useExtra((s, g, b, sum) => { const x = extras(s, g, b, sum); if (!x) return null;
+  const L = [x.F ? t('Against {0}, the Simulator\'s enemy: its resistances and armour.', x.F.name) : t('What the Optimizer and the Build creator count:')];
+  for (const y of x.I) L.push(t('A {0} Infusion in {1} of its uses (the Remnants of {2}).', t(y.el[0].toUpperCase() + y.el.slice(1)), fmt(y.p * 100, 1) + '%', tn(GEM['Siphon Elements']) || 'Siphon Elements'));
+  if (x.k !== 1) L.push(t('{0} more damage against the enemy states ticked in the Conditions.', fmt((x.k - 1) * 100, 0) + '%'));
+  for (const y of x.T) L.push(t('{0} triggers {1}: {2} DPS.', tn(GEM[y.meta]) || y.meta, tn(GEM[y.name]) || y.name, fmt(Math.floor(y.dps))));
+  return { v: x.v, why: L.join('\n') }; });
 const renderOpt = initOpt($('opt'), { build: B, id: () => cur, rev: () => rev, sumOf, snap, tree, N, rootOf: b => classRoot(b.asc), splitRoots, jewels: optJewels, total: TOTAL.tree, sockets: b => [...sockOn(b)].filter(isSock), setNodes, showOnTree,
   change: fn => { fn(B()); save(); renderSide(); drawTree(); },
   // the Build creator's tab and Surprise me!: a new build (the ascendancies with a tree of their own), saved and opened as an imported one is

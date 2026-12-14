@@ -114,6 +114,9 @@ function details(g, b, sum, geo, view) {
     }).join('') : `<p class="note">${t('No supports socketed')}</p>`}`;
 }
 
+// what the Optimizer and the Build creator count besides the skill window's DPS (app.js: optimize.js extras), or null
+let EXTRA = () => null;
+export const useExtra = f => { EXTRA = f; };
 export function initSkills(el, side, getBuild, changed, getSum, addGem, geo, getVs = () => null) {   // getVs: the build the character panel compares with, { b, sum }
   let open = null;  // [gem index, socket index] being edited
   let sel = 0;      // skill shown in the details panel
@@ -165,7 +168,7 @@ export function initSkills(el, side, getBuild, changed, getSum, addGem, geo, get
           ${GEM[g.name]?.types?.includes('Persistent') ? `<label class="scor"><input type="checkbox"${g.enabled !== false ? ' checked' : ''} data-gi="${gi}" data-k="enabled">${t('Enabled')}</label>` : ''}
           ${overOf(b).has(g) ? `<b class="sover" title="${esc(t('Your Spirit runs out before this skill: in the game it cannot be on, and the planner counts nothing of it. Free Spirit, or untick Enabled on a skill you need less.'))}">${t('Not enough Spirit')}</b>` : ''}
           <label class="smeta"${holder ? ' hidden' : ''}>${t('Used with weapon set:')} <select data-gi="${gi}" data-k="wset">${[['', 'I + II'], [1, 'I'], [2, 'II']].map(([v, l]) => `<option value="${v}"${(g.wset || '') == v ? ' selected' : ''}>${l}</option>`).join('')}</select></label>
-          <b class="sdps" title="${esc(t(sd ? 'Damage of the skills it sets off' : d.reason || 'DPS with your tree and gear'))}">${d.dps != null ? fmt(Math.floor(d.dps)) + ' <small>DPS</small>' + (dd ? `<i class="vs ${dd > 0 ? 'up' : 'dn'}" title="${esc(t('Compared with {0}', vs.b.name))}">${dd > 0 ? '+' : ''}${fmt(dd)}</i>` : '') : sd ? `${fmt(Math.round(sd.v))} <small>${sd.perHit ? t('per hit') : 'DPS'}</small>` : /weapon/.test(d.reason) ? `<small class="swhy">${esc(t(d.reason))}</small>` : '— <small>DPS</small>'}</b><button class="sdel" data-del="${gi}" title="${t('Remove skill')}">✕</button></div>
+          <b class="sdps" title="${esc(t(sd ? 'Damage of the skills it sets off' : d.reason || 'DPS with your tree and gear'))}">${d.dps != null ? fmt(Math.floor(d.dps)) + ' <small>DPS</small>' + (dd ? `<i class="vs ${dd > 0 ? 'up' : 'dn'}" title="${esc(t('Compared with {0}', vs.b.name))}">${dd > 0 ? '+' : ''}${fmt(dd)}</i>` : '') + (x => x ? ` <small title="${esc(x.why)}">≈ ${fmt(Math.floor(x.v))}</small>` : '')(EXTRA(d, g, b, sum)) : sd ? `${fmt(Math.round(sd.v))} <small>${sd.perHit ? t('per hit') : 'DPS'}</small>` : /weapon/.test(d.reason) ? `<small class="swhy">${esc(t(d.reason))}</small>` : '— <small>DPS</small>'}</b><button class="sdel" data-del="${gi}" title="${t('Remove skill')}">✕</button></div>
         <div class="socks">${sockets}</div>${picker}</div></div>`;
     });
     // a skill in a meta gem (Mortar Cannon's Cluster Grenade) right under it, the two in one frame and joined by a line

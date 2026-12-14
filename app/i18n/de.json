@@ -1178,5 +1178,10 @@
  "Curse {0}, the Simulator's enemy, with {1}: it lowers its resistances.": "Verfluche {0}, den Gegner des Simulators, mit {1}: Das senkt seine Widerstände.",
  "Use {0} too: it causes what the build counts on ({1}){2}. It is ticked in the Conditions of the Skills tab.": "Setzt auch {0} ein: Es verursacht, worauf der Build setzt ({1}){2}. Es ist in den Bedingungen im Fertigkeiten-Tab angehakt.",
  "Put {0} in {1}: what your skills do against {2} fills its Energy and it triggers it{3}.": "Setzt {0} in {1} ein: Was eure Fertigkeiten gegen {2} bewirken, füllt seine Energie, und es löst es aus{3}.",
- "{0} consumes a {1} Infusion in {2} of its uses: the {3} {5} leaves of its {4}.": "{0} verbraucht bei {2} seiner Einsätze eine {1}-Infusion: die {3}, die {5} bei seinem {4} hinterlässt."
+ "{0} consumes a {1} Infusion in {2} of its uses: the {3} {5} leaves of its {4}.": "{0} verbraucht bei {2} seiner Einsätze eine {1}-Infusion: die {3}, die {5} bei seinem {4} hinterlässt.",
+ "Against {0}, the Simulator's enemy: its resistances and armour.": "Gegen {0}, den Gegner des Simulators: seine Widerstände und Rüstung.",
+ "What the Optimizer and the Build creator count:": "Was der Optimierer und der Build-Ersteller zählen:",
+ "A {0} Infusion in {1} of its uses (the Remnants of {2}).": "Eine {0}-Infusion bei {1} der Einsätze (die Überreste von {2}).",
+ "{0} more damage against the enemy states ticked in the Conditions.": "{0} mehr Schaden gegen die in den Bedingungen angehakten Gegnerzustände.",
+ "{0} triggers {1}: {2} DPS.": "{0} löst {1} aus: {2} DPS."
 }

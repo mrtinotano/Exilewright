@@ -1178,5 +1178,10 @@
  "Curse {0}, the Simulator's enemy, with {1}: it lowers its resistances.": "シミュレーターの敵、{0}に{1}で呪いをかける：その耐性を下げます。",
  "Use {0} too: it causes what the build counts on ({1}){2}. It is ticked in the Conditions of the Skills tab.": "{0}も使用してください：ビルドが活用する状態を引き起こします（{1}）{2}。スキルタブの条件でチェックされています。",
  "Put {0} in {1}: what your skills do against {2} fills its Energy and it triggers it{3}.": "{0}を{1}にセットしてください：{2}に対するスキルの行動がエネルギーを溜め、それを発動します{3}。",
- "{0} consumes a {1} Infusion in {2} of its uses: the {3} {5} leaves of its {4}.": "{0}は使用の{2}で{1}のインフュージョンを消費します：{4}によって{5}が残す{3}です。"
+ "{0} consumes a {1} Infusion in {2} of its uses: the {3} {5} leaves of its {4}.": "{0}は使用の{2}で{1}のインフュージョンを消費します：{4}によって{5}が残す{3}です。",
+ "Against {0}, the Simulator's enemy: its resistances and armour.": "シミュレーターの敵{0}に対して：その耐性とアーマー。",
+ "What the Optimizer and the Build creator count:": "オプティマイザーとビルド作成ツールが計算するもの：",
+ "A {0} Infusion in {1} of its uses (the Remnants of {2}).": "使用の{1}で{0}のインフュージョン（{2}のレムナント）。",
+ "{0} more damage against the enemy states ticked in the Conditions.": "条件でチェックされた敵の状態に対してダメージ{0}増加。",
+ "{0} triggers {1}: {2} DPS.": "{0}が{1}を発動：{2} DPS。"
 }
