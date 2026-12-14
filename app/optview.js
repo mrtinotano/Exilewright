@@ -781,14 +781,15 @@ export function initOpt(el, ctx) {
       z.gems.push(top); z.conds = { ...z.conds, ...Object.fromEntries(tk.map(k => [k, true])) }; why.partners.push([top.name, tk]);
     }
     for (const h of D) { await supportsFor(z, h, me); if (me.stop) return null; }   // each skill its own, in the order listed
-    // the skills added for the build (the buffs, the movement skill): their supports by Balanced first; of those that leave
-    // it as it is, the ones that raise the planner's other numbers the most (OTHER), none of them lowered. Within the Spirit
-    // (a support can raise what a buff reserves)
+    // the skills added for the build (the buffs, the partners, the movement skill): their supports by Balanced first; of
+    // those that leave it as it is, the ones that raise the skill's own damage the most (a partner that hits harder causes
+    // its state sooner), then the planner's other numbers (OTHER), none of them lowered. Within the Spirit (a support can
+    // raise what a buff reserves). ponytail: the mana an added skill's supports cost is not weighed (only the listed skills')
     const inPlace = h => {
-      const at = x => { const i = z.gems.indexOf(h); z.gems[i] = x; try { return roomOf(z) >= 0 ? [f(), others(z, x)] : null; } finally { z.gems[i] = h; } }, n0 = at(h)?.[1] || [];
+      const at = x => { const i = z.gems.indexOf(h); z.gems[i] = x; try { return roomOf(z) >= 0 ? [f(), others(z, x), dps(z, x)] : null; } finally { z.gems[i] = h; } }, [, n0 = [], d0 = 0] = at(h) || [];
       return x => { const r = at(x); if (!r) return -Infinity;
-        const [v, n] = r, gain = n.reduce((s, a, i) => s + (n0[i] ? (a - n0[i]) / Math.abs(n0[i]) : a > 0 ? 1 : 0), 0), low = n.some((a, i) => a < n0[i] - 1e-9 * Math.abs(n0[i]));
-        return v * (1 + (low ? -1e-6 : 1e-6 * Math.min(gain, 100))); };
+        const [v, n, d] = r, gain = n.reduce((s, a, i) => s + (n0[i] ? (a - n0[i]) / Math.abs(n0[i]) : a > 0 ? 1 : 0), 0), low = n.some((a, i) => a < n0[i] - 1e-9 * Math.abs(n0[i]));
+        return v * (1 + 1e-4 * Math.min(d0 > 0 ? d / d0 - 1 : 0, 10) + (low ? -1e-7 : 1e-7 * Math.min(gain, 100))); };
     };
     for (const h of z.gems.filter(x => !D.includes(x))) { await supportsFor(z, h, me, inPlace(h)); if (me.stop) return null; }
     // the mana still short with no support adding to the cost: the armour and the jewellery made up again for it, piece by
