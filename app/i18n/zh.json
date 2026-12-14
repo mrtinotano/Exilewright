@@ -1175,5 +1175,6 @@
  "Count the states the skill keeps up itself as held": "將技能自行維持的狀態計為生效",
  "Unticked: only what the Conditions of the Skills tab say.": "未勾選：只依技能分頁「條件」中填的。",
  "Counted as while you fight: the skills just used, and enemies with the ailments their hits inflict{0}. They are ticked in the Conditions of the Skills tab: untick what does not hold.": "以戰鬥中計算：技能剛使用過，敵人帶有其擊中造成的異常狀態{0}。已在技能分頁「條件」中勾選：取消不成立的項目。",
- "Curse {0}, the Simulator's enemy, with {1}: it lowers its resistances.": "以 {1} 詛咒模擬器的敵人 {0}：降低其抗性。"
+ "Curse {0}, the Simulator's enemy, with {1}: it lowers its resistances.": "以 {1} 詛咒模擬器的敵人 {0}：降低其抗性。",
+ "Use {0} too: it causes what the build counts on ({1}){2}. It is ticked in the Conditions of the Skills tab.": "也使用 {0}：它會造成此配置所利用的狀態（{1}）{2}。已在技能分頁「條件」中勾選。"
 }

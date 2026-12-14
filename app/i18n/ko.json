@@ -1175,5 +1175,6 @@
  "Count the states the skill keeps up itself as held": "스킬이 스스로 유지하는 상태를 적용 중으로 계산",
  "Unticked: only what the Conditions of the Skills tab say.": "선택 해제: 스킬 탭의 조건에 적힌 것만.",
  "Counted as while you fight: the skills just used, and enemies with the ailments their hits inflict{0}. They are ticked in the Conditions of the Skills tab: untick what does not hold.": "전투 중처럼 계산합니다: 스킬을 방금 사용했고, 적은 그 적중이 거는 상태 이상에 걸려 있습니다{0}. 스킬 탭의 조건에 체크되어 있습니다: 해당하지 않는 것은 체크를 해제하세요.",
- "Curse {0}, the Simulator's enemy, with {1}: it lowers its resistances.": "시뮬레이터의 적 {0}에게 {1}(으)로 저주를 겁니다: 저항을 낮춥니다."
+ "Curse {0}, the Simulator's enemy, with {1}: it lowers its resistances.": "시뮬레이터의 적 {0}에게 {1}(으)로 저주를 겁니다: 저항을 낮춥니다.",
+ "Use {0} too: it causes what the build counts on ({1}){2}. It is ticked in the Conditions of the Skills tab.": "{0}도 사용하세요: 빌드가 활용하는 상태를 일으킵니다({1}){2}. 스킬 탭의 조건에 체크되어 있습니다."
 }

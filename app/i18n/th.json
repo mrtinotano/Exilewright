@@ -1175,5 +1175,6 @@
  "Count the states the skill keeps up itself as held": "นับสถานะที่สกิลรักษาไว้เองว่ามีผลอยู่",
  "Unticked: only what the Conditions of the Skills tab say.": "ไม่เลือก: เฉพาะที่เงื่อนไขของแท็บสกิลระบุ",
  "Counted as while you fight: the skills just used, and enemies with the ailments their hits inflict{0}. They are ticked in the Conditions of the Skills tab: untick what does not hold.": "คำนวณเหมือนระหว่างต่อสู้: เพิ่งใช้สกิล และศัตรูติดสถานะผิดปกติที่การโจมตีของสกิลทำให้เกิด{0} ถูกเลือกไว้ในเงื่อนไขของแท็บสกิล: ยกเลิกสิ่งที่ไม่เป็นจริง",
- "Curse {0}, the Simulator's enemy, with {1}: it lowers its resistances.": "สาป {0} ศัตรูของเครื่องจำลอง ด้วย {1}: ลดค่าต้านทานของมัน"
+ "Curse {0}, the Simulator's enemy, with {1}: it lowers its resistances.": "สาป {0} ศัตรูของเครื่องจำลอง ด้วย {1}: ลดค่าต้านทานของมัน",
+ "Use {0} too: it causes what the build counts on ({1}){2}. It is ticked in the Conditions of the Skills tab.": "ใช้ {0} ด้วย: ทำให้เกิดสิ่งที่บิลด์ใช้ประโยชน์ ({1}){2} ถูกเลือกไว้ในเงื่อนไขของแท็บสกิล"
 }

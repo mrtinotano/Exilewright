@@ -1175,5 +1175,6 @@
  "Count the states the skill keeps up itself as held": "Compter comme actifs les états que l'aptitude entretient elle-même",
  "Unticked: only what the Conditions of the Skills tab say.": "Décoché : seulement ce qu'indiquent les Conditions de l'onglet Aptitudes.",
  "Counted as while you fight: the skills just used, and enemies with the ailments their hits inflict{0}. They are ticked in the Conditions of the Skills tab: untick what does not hold.": "Compté comme en combat : les aptitudes venant d'être utilisées, et des ennemis avec les altérations qu'infligent leurs coups{0}. Elles sont cochées dans les Conditions de l'onglet Aptitudes : décochez ce qui ne tient pas.",
- "Curse {0}, the Simulator's enemy, with {1}: it lowers its resistances.": "Maudissez {0}, l'ennemi du Simulateur, avec {1} : cela réduit ses résistances."
+ "Curse {0}, the Simulator's enemy, with {1}: it lowers its resistances.": "Maudissez {0}, l'ennemi du Simulateur, avec {1} : cela réduit ses résistances.",
+ "Use {0} too: it causes what the build counts on ({1}){2}. It is ticked in the Conditions of the Skills tab.": "Utilisez aussi {0} : elle provoque ce dont le build profite ({1}){2}. C'est coché dans les Conditions de l'onglet Aptitudes."
 }

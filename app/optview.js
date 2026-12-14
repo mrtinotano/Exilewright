@@ -7,7 +7,7 @@ import { t, esc, tn, fmt, termOf } from './i18n.js';
 import { OBJECTIVES, score, whyNot, optimizeTree, bestSupports, windowGoals, foe } from './optimize.js';
 import { GEM, colour, supportText, tabName } from './skills.js';
 import { SK } from './skilldata.js';
-import { usedBy, skill, curseLimit, subsOf, dealt, character, requiredLevel, spentOf, attributes, typeSets, metaAdds, fitsGem, reservation, recovery } from './calc.js';
+import { usedBy, skill, curseLimit, condsIn, subsOf, dealt, character, requiredLevel, spentOf, attributes, typeSets, metaAdds, fitsGem, reservation, recovery } from './calc.js';
 import { SLOTS, baseOf, classOf, slotClasses, slotOpen, flaskOf, flaskLabel, wear, priceLines, affixLines, uniqueLines, modsOf, unmet, radiusOf, newItem, uniqueName, pickSkill, itemImg, JEWEL_UNIQUES, basesFor, rollable, statsOf, isShield, offhandFits, swapSet } from './items.js';
 import { diff, impactHtml, impactList } from './impact.js';
 import { K as MON_K } from './enemies.js';
@@ -89,6 +89,27 @@ export function initOpt(el, ctx) {
     K.push('HitRecently', ...s.attack ? ['AttackedRecently'] : [], ...s.spell ? ['CastRecently'] : [], ...s.crit > 0 ? ['CritRecently', 'CritPast8'] : [],
       ...T.includes('melee') ? ['HitMeleeRecently'] : [], ...T.includes('projectile') ? ['HitProjectileRecently'] : []);
     return K; };
+  // ...and those a skill causes besides: the buildups that end in Freeze, Electrocution and Pin (all Immobilisation), its
+  // curse, its mark, its exposure. What the build creator adds a skill for (partners): a state the build counts on
+  const causedBy = (z, sum, h) => { const s = skill(h, z, sum), A = s.ail || {}, N = A.never || {}, K = heldBy(z, sum, h);
+    if (s.avg != null) {
+      if (s.hits?.cold?.[1] > 0 && !N.freeze) K.push('enemy:Frozen', 'enemy:Immobilised');
+      if (A.electrocute > 0 && !N.electrocute) K.push('enemy:Electrocuted', 'enemy:Immobilised');
+      if (A.pin > 0) K.push('enemy:Pinned', 'enemy:Immobilised');
+    }
+    if (s.curse) K.push('enemy:Cursed');
+    if (s.mark) K.push('enemy:Marked');
+    if (A.expo?.skill || A.expo?.hit) K.push('enemy:Exposed');
+    return K; };
+  // the game's word for an enemy state (keywords.json), for the notes
+  const STATE_TERM = { Shocked: 'Shock', Ignited: 'Ignite', Burning: 'Ignite', Chilled: 'Chill', Bleeding: 'Bleeding', Poisoned: 'Poison', Frozen: 'Freeze', Electrocuted: 'Electrocute',
+    Pinned: 'Pinned', Immobilised: 'Immobilised', Cursed: 'Curse', Marked: 'Mark', Exposed: 'Exposure' };
+  // the tree's passives whose stats name each state (STATE_RE, a first sieve: what one adds is worked out)
+  const STATE_RE = { Frozen: /frozen|freez/, Electrocuted: /electrocut/, Pinned: /pinned/, Immobilised: /immobilis/, Shocked: /shock/, Ignited: /ignit/, Burning: /burning/, Chilled: /chill/,
+    Bleeding: /bleed/, Poisoned: /poison/, Ailing: /ailment/, Cursed: /curse/, Marked: /mark/, Exposed: /expos/ };
+  let TB = null;
+  const treeBy = k => (TB ||= Object.fromEntries(Object.entries(STATE_RE).map(([s, re]) => [s, Object.values(ctx.tree.nodes).filter(n => !n.ascendancy && n.stats && Object.keys(n.stats).some(x => re.test(x)))])))[k];
+  const stateTerms = K => [...new Set(K.map(k => STATE_TERM[k.slice(6)]).filter(Boolean))].map(termOf);
   const charged = (z, sum, g, box) => { const K = S.charges ? kindsOf(z, sum, g) : [], St = statesOf(z, sum, g); if (!K.length && !St.length) return z;
     const m = K.length ? most(z, sum, box) : {};
     return { ...z, conds: { ...Object.fromEntries(St.map(k => [k, true])), ...z.conds, ...Object.fromEntries(K.map(k => ['#' + k + 'ChargesConsumed', m[CH[k]]])) } }; };
@@ -590,7 +611,7 @@ export function initOpt(el, ctx) {
     veil.say(want ? t('Picking a weapon and a class…') : t('Picking a class, a skill and a weapon…'));
     // the skills, and the weapon of their kinds that deals damage to the most of them, the most (on a class start: no tree yet)
     let gs = null, shields = null, weapon = null, D = [];
-    const why = { weapons: [], ascs: [], buffs: [], curses: [], move: null };   // what each choice was made from, for explain()
+    const why = { weapons: [], ascs: [], buffs: [], curses: [], partners: [], move: null };   // what each choice was made from, for explain()
     const tries = want ? [want.names] : SKILLS.map(x => [Math.random(), x]).sort((p, q) => p[0] - q[0]).map(x => [x[1].name]);
     for (const names of tries) {
       const A = names.map(armsFor).filter(Boolean); if (!A.length) continue;
@@ -635,12 +656,29 @@ export function initOpt(el, ctx) {
       await mods(y, 'j', fj, 2); const v = fj(); if (v > J.v) Object.assign(J, { v, it: y.items.j });
     }
     if (J.it) b.items = { ...b.items, ...Object.fromEntries(SOCKETS.map(id => ['jewel:' + id, J.it])) };
+    // a partner first: of the states a skill can cause (causedBy) that the skills do not, the one whose passives would give
+    // them the most (each passive by what it adds with the state held over what it adds without; its 10 best), and a skill
+    // that causes it, so the tree search counts the state (ponytail: the passives alone, not their paths or each other)
+    const held0 = new Set(D.flatMap(h => causedBy(b, s0, h))), base0 = all(b, s0), pot = new Map();
+    for (const [k, re] of Object.entries(STATE_RE)) {
+      if (held0.has('enemy:' + k)) continue;
+      const bx = { ...b, conds: { ...b.conds, ['enemy:' + k]: true } }, bx0 = all(bx, s0);
+      const d = treeBy(k).map(n => { const s = plusOf(s0, n.stats); return all(bx, s) - bx0 - (all(b, s) - base0); }).filter(x => x > 1e-9 * base0).sort((p, q) => q - p);
+      if (d.length) pot.set('enemy:' + k, d.slice(0, 10).reduce((t, x) => t + x, 0));
+      await breath(); if (me.stop) return null;
+    }
+    const best = [...pot].sort((p, q) => q[1] - p[1])[0];
+    if (best) {
+      const P = SKILLS.filter(x => !gs.some(h => h.name === x.name) && usable(b, x.name)).map(x => [gemOf(x.name), causedBy(b, s0, gemOf(x.name))]).filter(([, K]) => K.includes(best[0]))
+        .map(([h, K]) => [h, K.filter(k => pot.has(k))]).sort((p, q) => q[1].length - p[1].length)[0];
+      if (P) { b.gems = [...b.gems, P[0]]; b.conds = { ...b.conds, ...Object.fromEntries(P[1].map(k => [k, true])) }; why.partners.push([P[0].name, P[1]]); }
+    }
     // the passive tree: each step walks to the 80 useful passives that give the most per point (all of them took about
     // three times as long for the same tree or a worse one, on Hexblast and Toxic Growth)
     const r = await optimizeTree({ tree: ctx.tree, b, base: s0, root: ctx.rootOf(b), jewels: ctx.jewels(b), f: s => all(b, s), points: POINTS, pref: colour(GEM[g.name]) || 'str', stop: () => me.stop, top: 80,
       tick: p => { veil.say(t('{0} of {1} points placed…', p.spent, POINTS)); return breath(); } });
     if (me.stop) return null;
-    const z = withPath(b, r, false); z.level = LEVEL; z.gems = [...gs];
+    const z = withPath(b, r, false); z.level = LEVEL; z.gems = [...gs, ...b.gems.filter(h => why.partners.some(([n]) => n === h.name))];
     const taken = new Set(ctx.sockets(z));   // the jewels of the sockets the tree did not take go
     z.items = Object.fromEntries(Object.entries(z.items).filter(([k]) => !k.startsWith('jewel:') || taken.has(k.slice(6))));
     // the gear, for what the tree's attributes can wear
@@ -702,6 +740,24 @@ export function initOpt(el, ctx) {
       if (!top) break;
       z.gems.push(top); why.curses.push(top.name); await breath();
     }
+    // partners: a skill that causes a state the build counts on (the Conditions of its skills, supports and passives:
+    // calc.js condsIn) and its skills do not cause themselves, counted as held with it; the one that raises Balanced the
+    // most, one at a time (a second for another state)
+    for (let n = 0; n < 2 && !me.stop; n++) {
+      const sum = ctx.sumOf(z), have = new Set(z.gems.flatMap(h => causedBy(z, sum, h))), want = new Set([...condsIn(z, sum).keys()].filter(k => !have.has(k)));
+      if (!want.size) break;
+      let top = null, tv = f(), tk = [];
+      for (const x of SKILLS) {
+        if (z.gems.some(y => y.name === x.name) || !usable(z, x.name)) continue;
+        const h = gemOf(x.name), gives = causedBy(z, sum, h).filter(k => want.has(k)); if (!gives.length) continue;
+        const was = z.conds; z.gems.push(h); z.conds = { ...was, ...Object.fromEntries(gives.map(k => [k, true])) };
+        const y = f(); z.gems.pop(); z.conds = was;
+        if (above(y, tv)) { tv = y; top = h; tk = gives; }
+        await breath();
+      }
+      if (!top) break;
+      z.gems.push(top); z.conds = { ...z.conds, ...Object.fromEntries(tk.map(k => [k, true])) }; why.partners.push([top.name, tk]);
+    }
     for (const h of D) { await supportsFor(z, h, me); if (me.stop) return null; }   // each skill its own, in the order listed
     // the skills added for the build (the buffs, the movement skill): their supports by Balanced first; of those that leave
     // it as it is, the ones that raise the planner's other numbers the most (OTHER), none of them lowered. Within the Spirit
@@ -730,7 +786,7 @@ export function initOpt(el, ctx) {
   }
   // what the build creator made and why, in the build's notes: how it plays, and each choice with the numbers it was made
   // by (the planner's: damage × toughness, Balanced, as the searches weigh it)
-  function explain(z, { weapons, ascs, buffs, curses = [], move, gs, D, g, F, pick, dry, held = [] }) {
+  function explain(z, { weapons, ascs, buffs, curses = [], partners = [], move, gs, D, g, F, pick, dry, held = [] }) {
     const sum = ctx.sumOf(z), asc = ctx.ascs.find(a => a.name === z.asc), cls = tn(asc.class_names) || asc.class, name = n => tn(GEM[n]);
     const now = F(z), lost = y => now > 0 ? (now - F({ ...z, ...y })) / now : 0;   // what the build loses without something
     const pc = x => fmt(x * 100, Math.abs(x) < .01 ? 1 : 0) + '%', N = id => tn(ctx.N[id]), list = L => L.join(', ');
@@ -743,10 +799,12 @@ export function initOpt(el, ctx) {
     const bv = new Map(buffs.filter(x => x[1] === 'value').map(([n]) => [n, lost({ gems: z.gems.filter(x => x.name !== n) })]));
     if (buffs.length) P.push(t('Kept on by your Spirit: {0}.', list(buffs.map(([n]) => name(n) + (bv.get(n) > 0 ? ` +${pc(bv.get(n))}` : '')))));
     if (curses.length) P.push(t('Curse {0}, the Simulator\'s enemy, with {1}: it lowers its resistances.', foe()?.name || '', list(curses.map(n => { const x = lost({ gems: z.gems.filter(h => h.name !== n) }); return name(n) + (x > 0 ? ` +${pc(x)}` : ''); }))));
+    for (const [n, K] of partners) { const x = lost({ gems: z.gems.filter(h => h.name !== n), conds: Object.fromEntries(Object.entries(z.conds || {}).filter(([k]) => !K.includes(k))) });
+      P.push(t('Use {0} too: it causes what the build counts on ({1}){2}. It is ticked in the Conditions of the Skills tab.', name(n), list(stateTerms(K).length ? stateTerms(K) : K.map(k => termOf(k.replace(/^enemy:|^#/, '')))), x > 0 ? ` +${pc(x)}` : '')); }
     if (move) P.push(t('Move with {0}.', name(move.name)) + (move.set2 ? ' ' + t('Second weapon set: {0}.', move.set2) : ''));
     P.push(t('Character: {0}.', list(['life', 'es', 'armour', 'evasion', 'res', 'move'].map(k => [k, score(k, z, sum)]).filter(([, v]) => v > 0).map(([k, v]) => `${t(OBJECTIVES[k].label)} ${fmt(v, 0)}${OBJECTIVES[k].unit || ''}`))));
-    const ails = { Shocked: 'Shock', Ignited: 'Ignite', Chilled: 'Chill', Bleeding: 'Bleeding', Poisoned: 'Poison' }, il = held.map(k => ails[k.slice(6)]).filter(Boolean);
-    if (held.length) P.push(t('Counted as while you fight: the skills just used, and enemies with the ailments their hits inflict{0}. They are ticked in the Conditions of the Skills tab: untick what does not hold.', il.length ? ` (${list(il.map(termOf))})` : ''));
+    const il = stateTerms(held);
+    if (held.length) P.push(t('Counted as while you fight: the skills just used, and enemies with the ailments their hits inflict{0}. They are ticked in the Conditions of the Skills tab: untick what does not hold.', il.length ? ` (${list(il)})` : ''));
     if (dry.length) P.push(t('The mana does not last for {0}: its regeneration and leech do not cover the cost.', list(dry.map(h => name(h.name)))));
     // why: the weapon, the ascendancy, the passives that give the most, the supports (each by what it adds)
     const same = weapons.length > 1 && !above(weapons[0][1].v, weapons[1][1].v) && weapons[0][1].n === weapons[1][1].n;   // the weapon does not change the skills' damage (spells)
