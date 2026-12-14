@@ -213,6 +213,14 @@ les chiffres du planificateur.
 - Ce que l'IA sait du jeu vient de son propre entraînement et peut être dépassé ; les chiffres du build viennent du
   planificateur.
 
+**Le connecter** ([étape par étape sur le site](https://mrtinotano.github.io/Exilewright/fr/#ai-chat)) :
+1. **Sur cet ordinateur :** installez Ollama ou LM Studio, téléchargez un modèle et laissez-le ouvert (dans LM Studio,
+   démarrez aussi son serveur local). Choisissez-le dans **Connexion**, puis le modèle.
+2. **Avec une clé d'API :** créez une clé chez Anthropic, OpenAI ou Google AI Studio. Choisissez ce fournisseur dans
+   **Connexion**, collez la clé et cliquez sur **Enregistrer la clé**.
+3. **Avec votre abonnement :** installez Claude Code ou Codex, lancez `claude` ou `codex` une fois dans un terminal et
+   connectez-vous. Redémarrez Exilewright et choisissez-le dans **Connexion**.
+
 ## Par-dessus le jeu : comparateur d'équipement et vérification des prix
 Les deux s'activent dans les Paramètres et fonctionnent avec le jeu en plein écran fenêtré (rien ne s'affiche par-dessus le plein écran
 exclusif). Le résultat apparaît dans une petite fenêtre à côté du pointeur.

@@ -211,6 +211,14 @@ ekipman ve planlayıcının sayıları.
 - Yapay zekânın oyun hakkında bildikleri kendi eğitiminden gelir ve eskimiş olabilir; yapılandırmanın sayıları
   planlayıcıdan gelir.
 
+**Nasıl bağlanır** ([sitede adım adım](https://mrtinotano.github.io/Exilewright/tr/#ai-chat)):
+1. **Bu bilgisayarda:** Ollama veya LM Studio kur, bir model indir ve açık bırak (LM Studio'da yerel sunucusunu da
+   başlat). **Bağlantı**'da onu, ardından modeli seç.
+2. **API anahtarıyla:** Anthropic, OpenAI veya Google AI Studio'da bir anahtar oluştur. **Bağlantı**'da o sağlayıcıyı
+   seç, anahtarı yapıştır ve **Anahtarı kaydet**'e bas.
+3. **Aboneliğinle:** Claude Code veya Codex kur, bir terminalde `claude` veya `codex`'i bir kez çalıştır ve giriş yap.
+   Exilewright'ı yeniden başlat ve **Bağlantı**'da onu seç.
+
 ## Oyunun üzerinde: ekipman karşılaştırması ve fiyat kontrolü
 İkisi de Ayarlar'dan açılır ve oyun Tam Ekran Pencereli modundayken çalışır (özel tam ekranın üzerine hiçbir şey
 çizilmez). Sonuç imlecin yanında küçük bir pencerede görünür.

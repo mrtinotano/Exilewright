@@ -1186,5 +1186,6 @@
  "{0} triggers {1}: {2} DPS.": "{0} ทริกเกอร์ {1}: {2} DPS",
  "{0} in each use: {1} DPS.": "{0} ทุกครั้งที่ใช้: {1} DPS",
  "{0} in each use: {1} DPS, with {2} more damage against the enemy states ticked in the Conditions.": "{0} ทุกครั้งที่ใช้: {1} DPS ความเสียหายเพิ่มขึ้น {2} ต่อสถานะศัตรูที่เลือกไว้ในเงื่อนไข",
- "{0} on an enemy with {1} (ticked in the Conditions), which it consumes: {2} DPS, at most one use a second.": "{0} ต่อศัตรูที่ติด {1} (เลือกไว้ในเงื่อนไข) ซึ่งจะถูกใช้: {2} DPS สูงสุดหนึ่งครั้งต่อวินาที"
+ "{0} on an enemy with {1} (ticked in the Conditions), which it consumes: {2} DPS, at most one use a second.": "{0} ต่อศัตรูที่ติด {1} (เลือกไว้ในเงื่อนไข) ซึ่งจะถูกใช้: {2} DPS สูงสุดหนึ่งครั้งต่อวินาที",
+ "How to connect an AI, step by step": "วิธีเชื่อมต่อ AI ทีละขั้นตอน"
 }

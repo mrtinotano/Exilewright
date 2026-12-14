@@ -57,6 +57,7 @@
   <a class="brand" href="#"><img src="../img/logo.png" alt="" width="32" height="32"><span>Exilewright</span></a>
   <nav>
     <a href="#features" data-i="nav.features">機能</a>
+    <a href="#ai-chat" data-i="nav.ai">AIチャット</a>
     <a href="#download" data-i="nav.download">ダウンロード</a>
     <a href="#support" data-i="nav.support">サポート</a>
     <a href="https://github.com/mrtinotano/Exilewright">GitHub</a>
@@ -162,7 +163,7 @@
       <h3 data-i="chat.title">ビルドを編集するAI</h3>
       <p data-i="chat.text">好きなAI（あなたのコンピューター上のもの、自分のキーでのプロバイダーのAPI、または Claude や ChatGPT のサブスクリプション）とビルドについて話し、変更を頼めます：パッシブ、スキルとサポート、装備。回答ごとの消費量を表示し、いつでも停止できます。</p>
     </div>
-    <figure class="shot"><img loading="lazy" src="../media/chat.webp" data-alt="alt.chat" alt="Claude Code が開いているビルドに、最大ライフが増える一番近いノータブルを割り振る" width="1200" height="676"></figure>
+    <figure class="shot"><img loading="lazy" src="../media/chat.webp" data-alt="alt.chat" alt="Claude Code が「スキュワー」の空いた2つのソケットを、ダメージを最も増やすサポートで埋める" width="1200" height="676"></figure>
   </article>
 
   <div class="cards">
@@ -191,6 +192,42 @@
       <p data-i="langs.text">English、Español、Português、Français、Deutsch、Русский、日本語、한국어、ไทย、繁體中文、Türkçe。用語もゲームのものを使っています。</p>
     </div>
   </div>
+</section>
+
+<section id="ai-chat" class="download">
+  <h2 data-i="ai.title">AIチャットの接続方法</h2>
+  <p class="center intro" data-i="ai.intro">アプリの<b>AIチャット</b>タブで、<b>接続</b>からAIへのつなぎ方を選び、次にそのAIが提示するモデルを選びます。メッセージごとに開いているビルドが一緒に送られるので、入力するのは質問だけです。</p>
+  <div class="dl-grid three">
+    <div class="dl-card">
+      <h3 data-i="ai.localTitle">このコンピューター</h3>
+      <ol>
+        <li data-i="ai.local1"><a href="https://ollama.com">Ollama</a>または<a href="https://lmstudio.ai">LM Studio</a>をインストールします。</li>
+        <li data-i="ai.local2">モデルをダウンロードします。Ollamaではターミナルで<code>ollama pull</code>とモデル名、LM Studioでは検索からダウンロードします。大きいモデルほど回答が良くなり、メモリも多く必要です。</li>
+        <li data-i="ai.local3">起動したままにしておきます。LM Studioはローカルサーバー（ポート1234）の開始も必要です。Ollamaは自分で開始します。</li>
+        <li data-i="ai.local4">接続でOllamaまたはLM Studioを選び、次にモデルを選びます。</li>
+      </ol>
+      <p class="small" data-i="ai.localNote">無料で、何もコンピューターの外に出ません。起動していない、またはモデルがないとタブに表示されたら、起動するかモデルをダウンロードしてください。</p>
+    </div>
+    <div class="dl-card">
+      <h3 data-i="ai.keyTitle">APIキー</h3>
+      <ol>
+        <li data-i="ai.key1">プロバイダーでキーを作成します：<a href="https://console.anthropic.com">Anthropic</a>（Claude）、<a href="https://platform.openai.com/api-keys">OpenAI</a>（ChatGPT）、<a href="https://aistudio.google.com/apikey">Google AI Studio</a>（Gemini）。</li>
+        <li data-i="ai.key2">接続でそのプロバイダーを選び、キーを貼り付けて<b>キーを保存</b>を押します。</li>
+        <li data-i="ai.key3">モデルと、ある場合はその努力度を選びます。</li>
+      </ol>
+      <p class="small" data-i="ai.keyNote">キーの料金はプロバイダーが請求し、ClaudeやChatGPTのサブスクリプションとは別です。キーはこのコンピューターにだけ保存され、そのプロバイダーにだけ送られます。<b>キーを削除</b>で消せます。各回答にトークン数とおおよその費用が表示されます。</p>
+    </div>
+    <div class="dl-card">
+      <h3 data-i="ai.planTitle">サブスクリプション</h3>
+      <ol>
+        <li data-i="ai.plan1">プロバイダー公式のプログラムをインストールします：Claude Pro / Maxなら<a href="https://github.com/anthropics/claude-code">Claude Code</a>、ChatGPT Plus / Proなら<a href="https://github.com/openai/codex">Codex</a>。</li>
+        <li data-i="ai.plan2">ターミナルで<code>claude</code>または<code>codex</code>を一度実行し、サブスクリプションでサインインします。</li>
+        <li data-i="ai.plan3">Exilewrightを開き（開いていた場合は再起動）、接続でClaude CodeまたはCodexを選びます。</li>
+      </ol>
+      <p class="small" data-i="ai.planNote">プランの使用上限を使い、タブに使用量とリセット時期が表示されます。アプリが渡すのはメッセージだけです。Claude Codeはすべてのツールをオフにして、Codexは空のフォルダーで読み取り専用のサンドボックス内で動きます。GeminiはAPIキーでのみ使えます。</p>
+    </div>
+  </div>
+  <p class="notice" data-i="ai.know">AIのゲーム知識は自身の学習によるもので、古いことがあります。ビルドの数値はプランナーが出します。ビルドの変更を頼むと実行し、変更の1回分が元に戻す（Ctrl+Z）1ステップになります。</p>
 </section>
 
 <section id="download" class="download">

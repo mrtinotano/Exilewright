@@ -212,6 +212,14 @@ modificadores e os números do planejador.
   não quiser mais.
 - O que a IA sabe do jogo vem do próprio treinamento e pode estar desatualizado; os números da build vêm do planejador.
 
+**Como conectar** ([passo a passo no site](https://mrtinotano.github.io/Exilewright/pt/#ai-chat)):
+1. **Neste computador:** instale o Ollama ou o LM Studio, baixe um modelo e deixe-o aberto (no LM Studio, inicie também
+   o servidor local). Escolha-o em **Conexão** e depois o modelo.
+2. **Com uma chave de API:** crie uma chave na Anthropic, na OpenAI ou no Google AI Studio. Escolha esse provedor em
+   **Conexão**, cole a chave e clique em **Salvar chave**.
+3. **Com a sua assinatura:** instale o Claude Code ou o Codex, execute `claude` ou `codex` uma vez em um terminal e
+   entre. Reinicie o Exilewright e escolha-o em **Conexão**.
+
 ## Sobre o jogo: comparação de equipamento e verificação de preço
 Ambos são ativados em Configurações e funcionam com o jogo em tela cheia em janela (nada é desenhado sobre a tela cheia
 exclusiva). O resultado aparece em uma janela pequena ao lado do ponteiro.

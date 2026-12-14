@@ -211,6 +211,14 @@ numbers.
 - What the AI knows about the game comes from its own training and may be out of date; the build's numbers come from
   the planner.
 
+**How to connect it** ([step by step on the website](https://mrtinotano.github.io/Exilewright/#ai-chat)):
+1. **On this computer:** install Ollama or LM Studio, download a model and keep it running (LM Studio: start its local
+   server too). Pick it in **Connection**, then the model.
+2. **With an API key:** make a key at Anthropic, OpenAI or Google AI Studio. Pick that provider in **Connection**, paste
+   the key and press **Save key**.
+3. **With your subscription:** install Claude Code or Codex, run `claude` or `codex` once in a terminal and sign in.
+   Restart Exilewright and pick it in **Connection**.
+
 ## Over the game: equipment comparison and price check
 Both are turned on in Settings and work with the game in windowed full screen (nothing draws over exclusive full
 screen). The result shows in a small window next to the pointer.

@@ -201,6 +201,14 @@ Grinding Gear Games 所有；輔助寶石數值的解讀來自 Path of Building 
 - **歷史記錄：** 每段對話都存在這台電腦上，可以再次開啟繼續，或在不需要時刪除。
 - AI 對遊戲的了解來自它自己的訓練，可能已經過時；配置的數值來自規劃器。
 
+**如何連線**（[網站上的逐步說明](https://mrtinotano.github.io/Exilewright/zh/#ai-chat)）：
+1. **在這台電腦上：** 安裝 Ollama 或 LM Studio，下載模型並讓它保持執行（LM Studio 還要啟動本機伺服器）。在**連線**
+   選擇它，再選擇模型。
+2. **使用 API 金鑰：** 在 Anthropic、OpenAI 或 Google AI Studio 建立金鑰。在**連線**選擇該供應商，貼上金鑰並按下
+   **儲存金鑰**。
+3. **使用你的訂閱：** 安裝 Claude Code 或 Codex，在終端機執行一次 `claude` 或 `codex` 並登入。重新啟動 Exilewright，
+   在**連線**選擇它。
+
 ## 疊加在遊戲上：裝備比較與查價
 兩者都在「設定」中開啟，並且需在遊戲處於視窗全螢幕時使用（獨佔全螢幕下不會繪製任何內容）。
 結果會顯示在游標旁的小視窗中。

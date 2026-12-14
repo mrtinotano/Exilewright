@@ -57,6 +57,7 @@
   <a class="brand" href="#"><img src="../img/logo.png" alt="" width="32" height="32"><span>Exilewright</span></a>
   <nav>
     <a href="#features" data-i="nav.features">Возможности</a>
+    <a href="#ai-chat" data-i="nav.ai">ИИ-чат</a>
     <a href="#download" data-i="nav.download">Скачать</a>
     <a href="#support" data-i="nav.support">Поддержка</a>
     <a href="https://github.com/mrtinotano/Exilewright">GitHub</a>
@@ -162,7 +163,7 @@
       <h3 data-i="chat.title">ИИ, который работает над вашим билдом</h3>
       <p data-i="chat.text">Обсуждайте билд с ИИ на ваш выбор (на вашем компьютере, через API поставщика с вашим ключом или по подписке Claude или ChatGPT) и просите его менять билд: пассивные умения, умения и поддержки, снаряжение. Он показывает, сколько тратит каждый ответ, и его можно остановить в любой момент.</p>
     </div>
-    <figure class="shot"><img loading="lazy" src="../media/chat.webp" data-alt="alt.chat" alt="Claude Code берёт в открытом билде ближайшее значимое пассивное умение с максимумом здоровья" width="1200" height="676"></figure>
+    <figure class="shot"><img loading="lazy" src="../media/chat.webp" data-alt="alt.chat" alt="Claude Code заполняет два свободных гнезда Пронзания поддержками, которые добавляют ему больше всего урона" width="1200" height="676"></figure>
   </article>
 
   <div class="cards">
@@ -191,6 +192,42 @@
       <p data-i="langs.text">English, Español, Português, Français, Deutsch, Русский, 日本語, 한국어, ไทย, 繁體中文 и Türkçe, с терминами самой игры.</p>
     </div>
   </div>
+</section>
+
+<section id="ai-chat" class="download">
+  <h2 data-i="ai.title">Как подключить ИИ-чат</h2>
+  <p class="center intro" data-i="ai.intro">На вкладке <b>ИИ-чат</b> в приложении выберите в разделе <b>Подключение</b>, как связаться с ИИ, а затем модель, которую он предлагает. Каждое сообщение отправляется вместе с открытым билдом; вы пишете только свои вопросы.</p>
+  <div class="dl-grid three">
+    <div class="dl-card">
+      <h3 data-i="ai.localTitle">На этом компьютере</h3>
+      <ol>
+        <li data-i="ai.local1">Установите <a href="https://ollama.com">Ollama</a> или <a href="https://lmstudio.ai">LM Studio</a>.</li>
+        <li data-i="ai.local2">Скачайте модель: в Ollama командой <code>ollama pull</code> с названием модели в терминале, в LM Studio через его поиск. Модель побольше отвечает лучше и требует больше памяти.</li>
+        <li data-i="ai.local3">Оставьте программу запущенной. В LM Studio нужно ещё запустить локальный сервер (порт 1234); Ollama запускает свой сама.</li>
+        <li data-i="ai.local4">В разделе «Подключение» выберите Ollama или LM Studio, затем модель.</li>
+      </ol>
+      <p class="small" data-i="ai.localNote">Бесплатно, и ничего не покидает ваш компьютер. Если вкладка пишет, что программа не запущена или в ней нет моделей, запустите её или скачайте модель.</p>
+    </div>
+    <div class="dl-card">
+      <h3 data-i="ai.keyTitle">С API-ключом</h3>
+      <ol>
+        <li data-i="ai.key1">Создайте ключ у провайдера: <a href="https://console.anthropic.com">Anthropic</a> (Claude), <a href="https://platform.openai.com/api-keys">OpenAI</a> (ChatGPT) или <a href="https://aistudio.google.com/apikey">Google AI Studio</a> (Gemini).</li>
+        <li data-i="ai.key2">В разделе «Подключение» выберите этого провайдера, вставьте ключ и нажмите <b>Сохранить ключ</b>.</li>
+        <li data-i="ai.key3">Выберите модель и, если есть, её уровень усилий.</li>
+      </ol>
+      <p class="small" data-i="ai.keyNote">Провайдер выставляет счёт за ключ отдельно от любой подписки Claude или ChatGPT. Ключ остаётся на вашем компьютере и отправляется только этому провайдеру; <b>Забыть ключ</b> удаляет его. Каждый ответ показывает свои токены и примерную стоимость.</p>
+    </div>
+    <div class="dl-card">
+      <h3 data-i="ai.planTitle">С вашей подпиской</h3>
+      <ol>
+        <li data-i="ai.plan1">Установите программу самого провайдера: <a href="https://github.com/anthropics/claude-code">Claude Code</a> для Claude Pro / Max, <a href="https://github.com/openai/codex">Codex</a> для ChatGPT Plus / Pro.</li>
+        <li data-i="ai.plan2">В терминале один раз запустите <code>claude</code> или <code>codex</code> и войдите со своей подпиской.</li>
+        <li data-i="ai.plan3">Откройте Exilewright (перезапустите, если он был открыт) и в разделе «Подключение» выберите Claude Code или Codex.</li>
+      </ol>
+      <p class="small" data-i="ai.planNote">Расходуются лимиты вашего тарифа, а вкладка показывает, сколько использовано и когда они обновятся. Приложение передаёт программе только ваши сообщения: Claude Code работает со всеми инструментами отключёнными, Codex — в своей песочнице только для чтения в пустой папке. Gemini работает только по API-ключу.</p>
+    </div>
+  </div>
+  <p class="notice" data-i="ai.know">Знания ИИ об игре взяты из его собственного обучения и могут быть устаревшими; числа билда даёт планировщик. Попросите его изменить билд, и он это сделает: каждый раунд его изменений — один шаг отмены (Ctrl+Z).</p>
 </section>
 
 <section id="download" class="download">

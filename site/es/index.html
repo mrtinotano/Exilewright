@@ -57,6 +57,7 @@
   <a class="brand" href="#"><img src="../img/logo.png" alt="" width="32" height="32"><span>Exilewright</span></a>
   <nav>
     <a href="#features" data-i="nav.features">Características</a>
+    <a href="#ai-chat" data-i="nav.ai">Chat de IA</a>
     <a href="#download" data-i="nav.download">Descargar</a>
     <a href="#support" data-i="nav.support">Apoyo</a>
     <a href="https://github.com/mrtinotano/Exilewright">GitHub</a>
@@ -162,7 +163,7 @@
       <h3 data-i="chat.title">Una IA que trabaja en tu build</h3>
       <p data-i="chat.text">Habla de tu build con la IA que elijas (una en tu ordenador, la API de un proveedor con tu propia clave o tu suscripción de Claude o ChatGPT) y pídele que la cambie: pasivas, habilidades y soportes, equipo. Muestra lo que gasta cada respuesta y puedes detenerla cuando quieras.</p>
     </div>
-    <figure class="shot"><img loading="lazy" src="../media/chat.webp" data-alt="alt.chat" alt="Claude Code asignando a la build abierta la notable de vida máxima más cercana" width="1200" height="676"></figure>
+    <figure class="shot"><img loading="lazy" src="../media/chat.webp" data-alt="alt.chat" alt="Claude Code llenando los dos huecos libres de Ensartar con los soportes que más daño le suman" width="1200" height="676"></figure>
   </article>
 
   <div class="cards">
@@ -191,6 +192,42 @@
       <p data-i="langs.text">English, Español, Português, Français, Deutsch, Русский, 日本語, 한국어, ไทย, 繁體中文 y Türkçe, con los términos del propio juego.</p>
     </div>
   </div>
+</section>
+
+<section id="ai-chat" class="download">
+  <h2 data-i="ai.title">Cómo conectar el chat de IA</h2>
+  <p class="center intro" data-i="ai.intro">En la pestaña <b>Chat de IA</b> de la app, elige en <b>Conexión</b> cómo llegar a la IA y luego el modelo que ofrece. Cada mensaje lleva consigo la build abierta; tú solo escribes tus preguntas.</p>
+  <div class="dl-grid three">
+    <div class="dl-card">
+      <h3 data-i="ai.localTitle">En este ordenador</h3>
+      <ol>
+        <li data-i="ai.local1">Instala <a href="https://ollama.com">Ollama</a> o <a href="https://lmstudio.ai">LM Studio</a>.</li>
+        <li data-i="ai.local2">Descarga un modelo: en Ollama con <code>ollama pull</code> y el nombre del modelo en una terminal; en LM Studio, desde su buscador. Un modelo más grande responde mejor y necesita más memoria.</li>
+        <li data-i="ai.local3">Déjalo abierto. LM Studio necesita además iniciar su servidor local (puerto 1234); Ollama arranca el suyo solo.</li>
+        <li data-i="ai.local4">En Conexión, elige Ollama o LM Studio y después el modelo.</li>
+      </ol>
+      <p class="small" data-i="ai.localNote">Gratis, y nada sale de tu ordenador. Si la pestaña dice que no está en marcha o que no tiene modelos, ábrelo o descarga uno.</p>
+    </div>
+    <div class="dl-card">
+      <h3 data-i="ai.keyTitle">Con una clave de API</h3>
+      <ol>
+        <li data-i="ai.key1">Crea una clave en el proveedor: <a href="https://console.anthropic.com">Anthropic</a> (Claude), <a href="https://platform.openai.com/api-keys">OpenAI</a> (ChatGPT) o <a href="https://aistudio.google.com/apikey">Google AI Studio</a> (Gemini).</li>
+        <li data-i="ai.key2">En Conexión, elige ese proveedor, pega la clave y pulsa <b>Guardar clave</b>.</li>
+        <li data-i="ai.key3">Elige el modelo y, si lo tiene, su esfuerzo.</li>
+      </ol>
+      <p class="small" data-i="ai.keyNote">El proveedor cobra la clave, aparte de cualquier suscripción de Claude o ChatGPT. La clave se queda en tu ordenador y solo va a ese proveedor; <b>Olvidar la clave</b> la borra. Cada respuesta muestra sus tokens y lo que costó, aproximadamente.</p>
+    </div>
+    <div class="dl-card">
+      <h3 data-i="ai.planTitle">Con tu suscripción</h3>
+      <ol>
+        <li data-i="ai.plan1">Instala el programa del propio proveedor: <a href="https://github.com/anthropics/claude-code">Claude Code</a> para Claude Pro / Max, <a href="https://github.com/openai/codex">Codex</a> para ChatGPT Plus / Pro.</li>
+        <li data-i="ai.plan2">En una terminal, ejecuta <code>claude</code> o <code>codex</code> una vez e inicia sesión con tu suscripción.</li>
+        <li data-i="ai.plan3">Abre Exilewright (reinícialo si estaba abierto) y en Conexión elige Claude Code o Codex.</li>
+      </ol>
+      <p class="small" data-i="ai.planNote">Usa los límites de tu plan, y la pestaña muestra cuánto llevas y cuándo se renuevan. La app solo le pasa tus mensajes: Claude Code va con todas sus herramientas apagadas y Codex en su entorno aislado de solo lectura, en una carpeta vacía. Gemini funciona solo con clave de API.</p>
+    </div>
+  </div>
+  <p class="notice" data-i="ai.know">Lo que la IA sabe del juego viene de su propio entrenamiento y puede estar desfasado; los números de la build los da el planificador. Pídele que cambie la build y lo hace: cada tanda de cambios es un paso de Deshacer (Ctrl+Z).</p>
 </section>
 
 <section id="download" class="download">

@@ -216,6 +216,14 @@ Ausrüstung mit ihren Modifikatoren und die Zahlen des Planers.
 - Was die KI über das Spiel weiß, stammt aus ihrem eigenen Training und kann veraltet sein; die Zahlen des Builds
   kommen vom Planer.
 
+**So verbindest du ihn** ([Schritt für Schritt auf der Website](https://mrtinotano.github.io/Exilewright/de/#ai-chat)):
+1. **Auf diesem Computer:** installiere Ollama oder LM Studio, lade ein Modell herunter und lass es laufen (in LM Studio
+   auch den lokalen Server starten). Wähle es unter **Verbindung**, dann das Modell.
+2. **Mit einem API-Schlüssel:** erstelle einen Schlüssel bei Anthropic, OpenAI oder Google AI Studio. Wähle den Anbieter
+   unter **Verbindung**, füge den Schlüssel ein und klicke auf **Schlüssel speichern**.
+3. **Mit deinem Abo:** installiere Claude Code oder Codex, führe `claude` oder `codex` einmal in einem Terminal aus und
+   melde dich an. Starte Exilewright neu und wähle es unter **Verbindung**.
+
 ## Über dem Spiel: Ausrüstungsvergleich und Preisprüfung
 Beides wird in den Einstellungen eingeschaltet und funktioniert mit dem Spiel im Vollbild-Fenstermodus (über dem exklusiven Vollbild wird
 nichts gezeichnet). Das Ergebnis erscheint in einem kleinen Fenster neben dem Mauszeiger.

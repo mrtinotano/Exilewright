@@ -1186,5 +1186,6 @@
  "{0} triggers {1}: {2} DPS.": "{0}, {1} tetikler: {2} DPS.",
  "{0} in each use: {1} DPS.": "Her kullanımda {0}: {1} DPS.",
  "{0} in each use: {1} DPS, with {2} more damage against the enemy states ticked in the Conditions.": "Her kullanımda {0}: {1} DPS, koşullarda işaretli düşman durumlarına karşı {2} daha fazla hasarla.",
- "{0} on an enemy with {1} (ticked in the Conditions), which it consumes: {2} DPS, at most one use a second.": "{1} etkisindeki bir düşmana {0} (koşullarda işaretli), bunu tüketir: {2} DPS, saniyede en fazla bir kullanım."
+ "{0} on an enemy with {1} (ticked in the Conditions), which it consumes: {2} DPS, at most one use a second.": "{1} etkisindeki bir düşmana {0} (koşullarda işaretli), bunu tüketir: {2} DPS, saniyede en fazla bir kullanım.",
+ "How to connect an AI, step by step": "Bir yapay zekâ nasıl bağlanır, adım adım"
 }

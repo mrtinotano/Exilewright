@@ -1186,5 +1186,6 @@
  "{0} triggers {1}: {2} DPS.": "{0} ativa {1}: {2} DPS.",
  "{0} in each use: {1} DPS.": "{0} a cada uso: {1} DPS.",
  "{0} in each use: {1} DPS, with {2} more damage against the enemy states ticked in the Conditions.": "{0} a cada uso: {1} DPS, com {2} mais dano contra os estados do inimigo marcados nas Condições.",
- "{0} on an enemy with {1} (ticked in the Conditions), which it consumes: {2} DPS, at most one use a second.": "{0} contra um inimigo com {1} (marcado nas Condições), que é consumido: {2} DPS, no máximo um uso por segundo."
+ "{0} on an enemy with {1} (ticked in the Conditions), which it consumes: {2} DPS, at most one use a second.": "{0} contra um inimigo com {1} (marcado nas Condições), que é consumido: {2} DPS, no máximo um uso por segundo.",
+ "How to connect an AI, step by step": "Como conectar uma IA, passo a passo"
 }
