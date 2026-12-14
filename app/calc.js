@@ -2166,12 +2166,14 @@ export function skill(g, b, treeGear) {
     if (out.avg != null) out.avg = Object.values(H).reduce((t, [lo, hi]) => t + (lo + hi) / 2, 0);
   }
   if (flags.has('global_cannot_crit')) out.crit = 0;
-  // main hand accuracy and the estimated chance to hit at 2, 5 and 9 m, a melee attack's at 0 m and its weapon's range
-  // (the game's window: Charged Slash with a Ritual Sword, 0 and 1.6 m): against an enemy of level min(character, 82)'s
-  // evasion, as the character panel's estimates, with accuracy's loss at that distance (accLoss)
+  // main hand accuracy and the estimated chance to hit at 2, 5 and 9 m, a melee strike's at 0 m and its strike distance:
+  // reach and the character's melee_strike_bonus_attack_distance, scaled as a radius by the area (the game's window:
+  // Charged Slash with a Ritual Sword, 16 + 5 + 2: 2.3 m, with Concentrated Area 1.6 m): against an enemy of level
+  // min(character, 82)'s evasion, as the character panel's estimates, with accuracy's loss at that distance (accLoss)
   if (attack && w && !out.ail?.alwaysHit && !sum.global_always_hit) {
     const ch = character(b, sum), acc = out.accuracy = ch.accuracy, ev = estMonster(b.level || 1, 'Evasion');
-    out.hitAt = (tags.includes('melee') && w.range ? [0, w.range / 10] : [2, 5, 9]).map(m => [m, playerHitChance(Math.floor(acc * (1 - accLoss(m) * ch.accuracyFalloff / 100)), ev)]);   // [metres, %]
+    const aoe = (1 + (inc(sum, 'area_of_effect_+%', tags) + inc(st, 'area_of_effect_+%', tags)) / 100) * Object.entries(finals).reduce((m, [k, x]) => k.endsWith('area_of_effect_+%_final') ? m * (1 + x / 100) : m, 1);
+    out.hitAt = (out.shape?.reach ? [0, Math.floor((out.shape.reach * 10 + (CHAR.melee_strike_bonus_attack_distance || 0)) * Math.sqrt(Math.max(0, aoe)) + 1e-9) / 10] : [2, 5, 9]).map(m => [m, playerHitChance(Math.floor(acc * (1 - accLoss(m) * ch.accuracyFalloff / 100)), ev)]);   // [metres, %]
   }
   if (out.avg != null) {
     const c = (out.crit || 0) / 100, cb = (out.critBonus || 0) / 100, IC = c > 0 && c < 1 && sum['oracle_hits_eventually_crit_with_critical_strike_multiplier_+%_final_per_failed_roll'];
