@@ -21,7 +21,7 @@ const entry = x => x && typeof x === 'object' && (x.role === 'user' || x.role ==
 const WAYS = {
   ollama: ['local', 'Ollama'], lmstudio: ['local', 'LM Studio'],
   anthropic: ['key', 'Claude'], openai: ['key', 'ChatGPT (OpenAI)'], gemini: ['key', 'Gemini (Google)'],
-  claude: ['plan', 'Claude Code (Claude Pro / Max)'], codex: ['plan', 'Codex (ChatGPT Plus / Pro)'],
+  claude: ['plan', 'Claude Code (Claude Pro / Max / Ultra)'], codex: ['plan', 'Codex (ChatGPT Plus / Pro)'],
 };
 // an effort as the provider names it, in words (one it names otherwise shows as it comes)
 const EFFORT = { none: 'No reasoning', minimal: 'Minimal effort', low: 'Low effort', medium: 'Medium effort', high: 'High effort', xhigh: 'Extra-high effort', max: 'Maximum effort' };

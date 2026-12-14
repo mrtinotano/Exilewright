@@ -189,7 +189,7 @@ macOS ではビルドは `~/Library/Application Support/Exilewright` に保存�
 - **このコンピューター：** あなたのモデルサーバー（Ollama または LM Studio）。コンピューターの外には何も出ません。
 - **APIキー：** Claude（Anthropic）、ChatGPT（OpenAI）、Gemini（Google）。料金はあなたのキーに請求されます。キーはこの
   コンピューターにのみ保存され、そのプロバイダーにのみ送信されます。
-- **サブスクリプション：** Claude Code（Claude Pro / Max）または Codex（ChatGPT Plus / Pro）。プロバイダー自身のプログラムで、
+- **サブスクリプション：** Claude Code（Claude Pro / Max / Ultra）または Codex（ChatGPT Plus / Pro）。プロバイダー自身のプログラムで、
   インストールとターミナルでのサインインはあなたが行います。アプリはメッセージを渡すだけです。Claude Code はすべてのツールを
   無効にして、Codex は空のフォルダーで読み取り専用のサンドボックス内で動作します。
 - **頼めばビルドを変更します：** 取得済みのものからの経路付きでパッシブを取得、クラスとアセンダンシー、スキルとサポート、

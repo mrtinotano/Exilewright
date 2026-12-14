@@ -196,7 +196,7 @@ ekipman ve planlayıcının sayıları.
 - **Bu bilgisayarda:** kendi model sunucun, Ollama ya da LM Studio. Hiçbir şey bilgisayardan çıkmaz.
 - **API anahtarıyla:** Claude (Anthropic), ChatGPT (OpenAI) ya da Gemini (Google). Sağlayıcı ücreti anahtarına
   yansıtır; anahtar yalnızca bu bilgisayarda saklanır ve yalnızca o sağlayıcıya gönderilir.
-- **Aboneliğinle:** Claude Code (Claude Pro / Max) ya da Codex (ChatGPT Plus / Pro), sağlayıcının kendi programı; onu
+- **Aboneliğinle:** Claude Code (Claude Pro / Max / Ultra) ya da Codex (ChatGPT Plus / Pro), sağlayıcının kendi programı; onu
   sen kurarsın ve bir terminalde oturumu sen açarsın. Uygulama ona yalnızca mesajlarını iletir: Claude Code tüm araçları
   kapalı, Codex boş bir klasörde salt okunur korumalı alanında çalışır.
 - **İstediğinde yapılandırmayı değiştirir:** sahip olduklarından yollarıyla birlikte pasifler, sınıf ve yükseliş,

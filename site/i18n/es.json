@@ -86,7 +86,7 @@
  "ai.key3": "Elige el modelo y, si lo tiene, su esfuerzo.",
  "ai.keyNote": "El proveedor cobra la clave, aparte de cualquier suscripción de Claude o ChatGPT. La clave se queda en tu ordenador y solo va a ese proveedor; <b>Olvidar la clave</b> la borra. Cada respuesta muestra sus tokens y lo que costó, aproximadamente.",
  "ai.planTitle": "Con tu suscripción",
- "ai.plan1": "Instala el programa del propio proveedor: <a href=\"https://github.com/anthropics/claude-code\">Claude Code</a> para Claude Pro / Max, <a href=\"https://github.com/openai/codex\">Codex</a> para ChatGPT Plus / Pro.",
+ "ai.plan1": "Instala el programa del propio proveedor: <a href=\"https://github.com/anthropics/claude-code\">Claude Code</a> para Claude Pro / Max / Ultra, <a href=\"https://github.com/openai/codex\">Codex</a> para ChatGPT Plus / Pro.",
  "ai.plan2": "En una terminal, ejecuta <code>claude</code> o <code>codex</code> una vez e inicia sesión con tu suscripción.",
  "ai.plan3": "Abre Exilewright (reinícialo si estaba abierto) y en Conexión elige Claude Code o Codex.",
  "ai.planNote": "Usa los límites de tu plan, y la pestaña muestra cuánto llevas y cuándo se renuevan. La app solo le pasa tus mensajes: Claude Code va con todas sus herramientas apagadas y Codex en su entorno aislado de solo lectura, en una carpeta vacía. Gemini funciona solo con clave de API.",

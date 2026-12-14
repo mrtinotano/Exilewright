@@ -86,7 +86,7 @@
  "ai.key3": "モデルと、ある場合はその努力度を選びます。",
  "ai.keyNote": "キーの料金はプロバイダーが請求し、ClaudeやChatGPTのサブスクリプションとは別です。キーはこのコンピューターにだけ保存され、そのプロバイダーにだけ送られます。<b>キーを削除</b>で消せます。各回答にトークン数とおおよその費用が表示されます。",
  "ai.planTitle": "サブスクリプション",
- "ai.plan1": "プロバイダー公式のプログラムをインストールします：Claude Pro / Maxなら<a href=\"https://github.com/anthropics/claude-code\">Claude Code</a>、ChatGPT Plus / Proなら<a href=\"https://github.com/openai/codex\">Codex</a>。",
+ "ai.plan1": "プロバイダー公式のプログラムをインストールします：Claude Pro / Max / Ultraなら<a href=\"https://github.com/anthropics/claude-code\">Claude Code</a>、ChatGPT Plus / Proなら<a href=\"https://github.com/openai/codex\">Codex</a>。",
  "ai.plan2": "ターミナルで<code>claude</code>または<code>codex</code>を一度実行し、サブスクリプションでサインインします。",
  "ai.plan3": "Exilewrightを開き（開いていた場合は再起動）、接続でClaude CodeまたはCodexを選びます。",
  "ai.planNote": "プランの使用上限を使い、タブに使用量とリセット時期が表示されます。アプリが渡すのはメッセージだけです。Claude Codeはすべてのツールをオフにして、Codexは空のフォルダーで読み取り専用のサンドボックス内で動きます。GeminiはAPIキーでのみ使えます。",

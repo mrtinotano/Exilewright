@@ -189,7 +189,7 @@ macOS에서는 빌드가 `~/Library/Application Support/Exilewright`에 저장�
 - **이 컴퓨터:** 직접 운영하는 모델 서버, Ollama 또는 LM Studio. 아무것도 컴퓨터 밖으로 나가지 않습니다.
 - **API 키:** Claude(Anthropic), ChatGPT(OpenAI) 또는 Gemini(Google). 제공업체가 키로 요금을 청구하며, 키는 이 컴퓨터에만
   저장되고 해당 제공업체에만 전송됩니다.
-- **구독:** Claude Code(Claude Pro / Max) 또는 Codex(ChatGPT Plus / Pro), 제공업체의 자체 프로그램으로 설치와 터미널에서의
+- **구독:** Claude Code(Claude Pro / Max / Ultra) 또는 Codex(ChatGPT Plus / Pro), 제공업체의 자체 프로그램으로 설치와 터미널에서의
   로그인은 직접 합니다. 앱은 메시지만 전달합니다. Claude Code는 모든 도구가 꺼진 채로, Codex는 빈 폴더의 읽기 전용 샌드박스에서
   실행됩니다.
 - **요청하면 빌드를 바꿉니다:** 이미 찍은 곳에서 이어지는 경로와 함께 패시브, 직업과 전직, 스킬과 보조 젬, 이름이나 게임의 텍스트로 장비. 모든 변경은 직접 클릭할 때처럼 검사되며, 변경 한 번이 실행

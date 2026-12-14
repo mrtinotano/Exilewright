@@ -191,7 +191,7 @@ Grinding Gear Games 所有；輔助寶石數值的解讀來自 Path of Building 
 - **在這台電腦上：** 你自己的模型伺服器，Ollama 或 LM Studio。沒有任何資料離開電腦。
 - **使用 API 金鑰：** Claude（Anthropic）、ChatGPT（OpenAI）或 Gemini（Google）。由提供者向你的金鑰收費；金鑰只存在這台
   電腦，也只會傳給該提供者。
-- **使用你的訂閱：** Claude Code（Claude Pro / Max）或 Codex（ChatGPT Plus / Pro），提供者自己的程式，由你自行安裝並在終端機
+- **使用你的訂閱：** Claude Code（Claude Pro / Max / Ultra）或 Codex（ChatGPT Plus / Pro），提供者自己的程式，由你自行安裝並在終端機
   中登入。應用程式只傳送你的訊息：Claude Code 在關閉所有工具的情況下執行，Codex 則在空資料夾中的唯讀沙箱裡執行。
 - **你要求時它就修改配置：** 天賦（連同從已點處出發的路徑）、職業與昇華、技能與輔助、裝備（依名稱或遊戲中的文字）。每項修
   改都像你自己點擊一樣經過檢查，每一輪修改都是一步復原（Ctrl+Z）。

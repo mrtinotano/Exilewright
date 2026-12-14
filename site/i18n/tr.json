@@ -86,7 +86,7 @@
  "ai.key3": "Modeli ve varsa çaba düzeyini seç.",
  "ai.keyNote": "Anahtarın ücretini sağlayıcı alır, Claude veya ChatGPT aboneliğinden ayrı olarak. Anahtar bilgisayarında kalır ve yalnızca o sağlayıcıya gider; <b>Anahtarı unut</b> onu siler. Her yanıt token'larını ve yaklaşık maliyetini gösterir.",
  "ai.planTitle": "Aboneliğinle",
- "ai.plan1": "Sağlayıcının kendi programını kur: Claude Pro / Max için <a href=\"https://github.com/anthropics/claude-code\">Claude Code</a>, ChatGPT Plus / Pro için <a href=\"https://github.com/openai/codex\">Codex</a>.",
+ "ai.plan1": "Sağlayıcının kendi programını kur: Claude Pro / Max / Ultra için <a href=\"https://github.com/anthropics/claude-code\">Claude Code</a>, ChatGPT Plus / Pro için <a href=\"https://github.com/openai/codex\">Codex</a>.",
  "ai.plan2": "Bir terminalde <code>claude</code> veya <code>codex</code>'i bir kez çalıştır ve aboneliğinle giriş yap.",
  "ai.plan3": "Exilewright'ı aç (açıksa yeniden başlat) ve Bağlantı'da Claude Code veya Codex'i seç.",
  "ai.planNote": "Planının limitlerini kullanır; sekme ne kadarının kullanıldığını ve ne zaman yenileneceğini gösterir. Uygulama ona yalnızca mesajlarını verir: Claude Code tüm araçları kapalı çalışır, Codex boş bir klasörde salt okunur sanal alanında. Gemini yalnızca API anahtarıyla çalışır.",

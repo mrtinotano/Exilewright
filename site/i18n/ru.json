@@ -86,7 +86,7 @@
  "ai.key3": "Выберите модель и, если есть, её уровень усилий.",
  "ai.keyNote": "Провайдер выставляет счёт за ключ отдельно от любой подписки Claude или ChatGPT. Ключ остаётся на вашем компьютере и отправляется только этому провайдеру; <b>Забыть ключ</b> удаляет его. Каждый ответ показывает свои токены и примерную стоимость.",
  "ai.planTitle": "С вашей подпиской",
- "ai.plan1": "Установите программу самого провайдера: <a href=\"https://github.com/anthropics/claude-code\">Claude Code</a> для Claude Pro / Max, <a href=\"https://github.com/openai/codex\">Codex</a> для ChatGPT Plus / Pro.",
+ "ai.plan1": "Установите программу самого провайдера: <a href=\"https://github.com/anthropics/claude-code\">Claude Code</a> для Claude Pro / Max / Ultra, <a href=\"https://github.com/openai/codex\">Codex</a> для ChatGPT Plus / Pro.",
  "ai.plan2": "В терминале один раз запустите <code>claude</code> или <code>codex</code> и войдите со своей подпиской.",
  "ai.plan3": "Откройте Exilewright (перезапустите, если он был открыт) и в разделе «Подключение» выберите Claude Code или Codex.",
  "ai.planNote": "Расходуются лимиты вашего тарифа, а вкладка показывает, сколько использовано и когда они обновятся. Приложение передаёт программе только ваши сообщения: Claude Code работает со всеми инструментами отключёнными, Codex — в своей песочнице только для чтения в пустой папке. Gemini работает только по API-ключу.",

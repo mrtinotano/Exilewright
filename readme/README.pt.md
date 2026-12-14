@@ -197,7 +197,7 @@ modificadores e os números do planejador.
 - **Neste computador:** um servidor de modelos seu, Ollama ou LM Studio. Nada sai do computador.
 - **Com uma chave de API:** Claude (Anthropic), ChatGPT (OpenAI) ou Gemini (Google). O provedor cobra da sua chave; a
   chave fica guardada só neste computador e só é enviada a esse provedor.
-- **Com a sua assinatura:** Claude Code (Claude Pro / Max) ou Codex (ChatGPT Plus / Pro), o programa do próprio
+- **Com a sua assinatura:** Claude Code (Claude Pro / Max / Ultra) ou Codex (ChatGPT Plus / Pro), o programa do próprio
   provedor, que você instala e no qual entra em um terminal. O app só repassa suas mensagens: o Claude Code roda com
   todas as ferramentas desativadas e o Codex no seu ambiente isolado somente leitura, em uma pasta vazia.
 - **Muda a build quando você pede:** passivas com o caminho a partir do que você tem, classe e ascendência,

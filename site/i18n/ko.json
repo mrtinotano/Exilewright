@@ -86,7 +86,7 @@
  "ai.key3": "모델과, 있다면 그 노력 수준을 고르세요.",
  "ai.keyNote": "키 요금은 Claude나 ChatGPT 구독과 별도로 제공자가 청구합니다. 키는 이 컴퓨터에만 저장되고 그 제공자에게만 전송되며, <b>키 삭제</b>로 지울 수 있습니다. 답변마다 토큰과 대략적인 비용이 표시됩니다.",
  "ai.planTitle": "구독",
- "ai.plan1": "제공자의 공식 프로그램을 설치하세요: Claude Pro / Max는 <a href=\"https://github.com/anthropics/claude-code\">Claude Code</a>, ChatGPT Plus / Pro는 <a href=\"https://github.com/openai/codex\">Codex</a>.",
+ "ai.plan1": "제공자의 공식 프로그램을 설치하세요: Claude Pro / Max / Ultra는 <a href=\"https://github.com/anthropics/claude-code\">Claude Code</a>, ChatGPT Plus / Pro는 <a href=\"https://github.com/openai/codex\">Codex</a>.",
  "ai.plan2": "터미널에서 <code>claude</code> 또는 <code>codex</code>를 한 번 실행하고 구독 계정으로 로그인하세요.",
  "ai.plan3": "Exilewright를 여세요(열려 있었다면 다시 시작). 그리고 연결에서 Claude Code 또는 Codex를 고르세요.",
  "ai.planNote": "요금제의 사용 한도를 쓰며, 탭에 사용량과 갱신 시점이 표시됩니다. 앱은 메시지만 전달합니다. Claude Code는 모든 도구를 끈 채로, Codex는 빈 폴더의 읽기 전용 샌드박스에서 실행됩니다. Gemini는 API 키로만 쓸 수 있습니다.",

@@ -198,7 +198,7 @@ Ausrüstung mit ihren Modifikatoren und die Zahlen des Planers.
 - **Auf diesem Computer:** ein eigener Modellserver, Ollama oder LM Studio. Nichts verlässt den Computer.
 - **Mit einem API-Schlüssel:** Claude (Anthropic), ChatGPT (OpenAI) oder Gemini (Google). Der Anbieter rechnet über
   deinen Schlüssel ab; der Schlüssel wird nur auf diesem Computer gespeichert und nur an diesen Anbieter gesendet.
-- **Mit deinem Abo:** Claude Code (Claude Pro / Max) oder Codex (ChatGPT Plus / Pro), das eigene Programm des
+- **Mit deinem Abo:** Claude Code (Claude Pro / Max / Ultra) oder Codex (ChatGPT Plus / Pro), das eigene Programm des
   Anbieters, das du installierst und bei dem du dich in einem Terminal anmeldest. Die App gibt ihm nur deine
   Nachrichten: Claude Code läuft mit allen Werkzeugen ausgeschaltet, Codex in seiner schreibgeschützten Sandbox in
   einem leeren Ordner.

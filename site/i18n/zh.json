@@ -86,7 +86,7 @@
  "ai.key3": "選擇模型，若有的話再選擇其推理程度。",
  "ai.keyNote": "金鑰由供應商計費，與任何 Claude 或 ChatGPT 訂閱分開。金鑰只保存在你的電腦上，只會傳給該供應商；<b>忘記金鑰</b> 會將它刪除。每則回答都會顯示其 token 數與大約的費用。",
  "ai.planTitle": "使用你的訂閱",
- "ai.plan1": "安裝供應商自己的程式：Claude Pro / Max 用 <a href=\"https://github.com/anthropics/claude-code\">Claude Code</a>，ChatGPT Plus / Pro 用 <a href=\"https://github.com/openai/codex\">Codex</a>。",
+ "ai.plan1": "安裝供應商自己的程式：Claude Pro / Max / Ultra 用 <a href=\"https://github.com/anthropics/claude-code\">Claude Code</a>，ChatGPT Plus / Pro 用 <a href=\"https://github.com/openai/codex\">Codex</a>。",
  "ai.plan2": "在終端機執行一次 <code>claude</code> 或 <code>codex</code>，並用你的訂閱登入。",
  "ai.plan3": "開啟 Exilewright（若已開啟請重新啟動），在連線中選擇 Claude Code 或 Codex。",
  "ai.planNote": "它使用你方案的額度，分頁會顯示已用多少與何時重置。應用程式只把你的訊息交給它：Claude Code 關閉所有工具執行，Codex 在空資料夾中的唯讀沙盒內執行。Gemini 只能用 API 金鑰。",

@@ -196,7 +196,7 @@ numbers.
 - **On this computer:** a model server of yours, Ollama or LM Studio. Nothing leaves the computer.
 - **With an API key:** Claude (Anthropic), ChatGPT (OpenAI) or Gemini (Google). The provider bills your key; the key is
   kept on this computer only and sent to that provider only.
-- **With your subscription:** Claude Code (Claude Pro / Max) or Codex (ChatGPT Plus / Pro), the provider's own program,
+- **With your subscription:** Claude Code (Claude Pro / Max / Ultra) or Codex (ChatGPT Plus / Pro), the provider's own program,
   which you install and sign in to in a terminal. The app only gives it your messages: Claude Code runs with all its
   tools off, Codex in its read-only sandbox in an empty folder.
 - **It changes the build when you ask:** passives with their path from what you have, class and ascendancy, skills and
