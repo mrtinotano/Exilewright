@@ -122,7 +122,9 @@ const plus = (to, stats) => { for (const id in stats) to[id] = (to[id] || 0) + s
 // passive it can still pay the way to, alone and with the useful passives around it, works out the objective with
 // them added, and takes the group that gives the most per point. So it is a heuristic (greedy): good paths, not a
 // proven best one. Attribute passives on the way become the attribute that helps the objective (else `pref`).
-// Keystones change rules the app does not calculate: never a reason to walk. A jewel socket is, for the jewel the build
+// Keystones change rules: only those whose every line the app calculates (KEYSTONES) are a reason to walk; the rest
+// would count by their gain alone (Wildsurge Incantation's less duration, Embrace the Night's Spirit, Scarred Faith's
+// recovery are not in the objectives). A jewel socket is, for the jewel the build
 // has for it; and the passives in a jewel's radius get what it adds to them (Time-Lost jewels), or can be taken without
 // a link to the tree (Controlled Metamorphosis, From Nothing) once its socket is allocated.
 //   tree: passive_tree.json; root: the class start; base: the summed stats of b (app.js sumOf); f(sum) -> number.
@@ -134,11 +136,14 @@ const plus = (to, stats) => { for (const id in stats) to[id] = (to[id] || 0) + s
 //   top: how many of the useful passives each step walks to (with the ones around them), the most per point by themselves
 //   first; all of them if not given (the Optimizer's search). Fewer is faster, and may miss a group worth more together
 // Returns { nodes (new ids, in order), attrs ({id: str|dex|int}), from, to (objective before / after), steps }.
+// the keystones the objectives weigh whole, by their stat: Resolute Technique, Iron Reflexes, Chaos Inoculation, Avatar
+// of Fire, Blackflame Covenant, Crimson Assault
+const KEYSTONES = new Set(['resolute_technique', 'keystone_iron_reflexes', 'keystone_chaos_inoculation', 'keystone_avatar_of_fire', 'keystone_fire_spells_become_chaos_spells', 'keystone_crimson_assault']);
 export async function optimizeTree({ tree, b, base, root, extra = [], jewels = [], f, points, pref = 'str', tick, stop, top = Infinity }) {
   const N = tree.nodes, roots = new Set(tree.class_roots.map(String));
   // nor a passive that is only ever granted, or that others unlock (the Oracle's own) until the build has those
   const got = new Set([...b.nodes, ...b.ascNodes || []]);
-  const ok = id => { const n = N[id]; return n && !n.ascendancy && n.type !== 'keystone' && (!roots.has(id) || id === root) && !n.granted && (n.needs || []).every(x => got.has(x)); };
+  const ok = id => { const n = N[id]; return n && !n.ascendancy && (n.type !== 'keystone' || Object.keys(n.stats || {}).some(k => KEYSTONES.has(k))) && (!roots.has(id) || id === root) && !n.granted && (n.needs || []).every(x => got.has(x)); };
   const counted = new Set(b['set' + (b.wset || 1)] || []);   // passives of the weapon set in use are in `base` already
   const have = new Set(b.nodes.length ? [...b.nodes, ...extra] : [root]);   // extra: the starts Split Personality opens
   const bySocket = new Map(jewels.map(j => [j.id, j]));
