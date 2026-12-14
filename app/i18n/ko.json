@@ -1183,5 +1183,7 @@
  "What the Optimizer and the Build creator count:": "최적화 도구와 빌드 생성기가 계산하는 것:",
  "A {0} Infusion in {1} of its uses (the Remnants of {2}).": "사용의 {1}에서 {0} 주입 ({2}의 잔류물).",
  "{0} more damage against the enemy states ticked in the Conditions.": "조건에 체크된 적 상태에 대해 피해 {0} 증폭.",
- "{0} triggers {1}: {2} DPS.": "{0}이(가) {1}을(를) 발동: {2} DPS."
+ "{0} triggers {1}: {2} DPS.": "{0}이(가) {1}을(를) 발동: {2} DPS.",
+ "{0} in each use: {1} DPS.": "사용할 때마다 {0}: {1} DPS.",
+ "{0} in each use: {1} DPS, with {2} more damage against the enemy states ticked in the Conditions.": "사용할 때마다 {0}: {1} DPS (조건에 체크된 적 상태에 대해 피해 {2} 증폭)."
 }

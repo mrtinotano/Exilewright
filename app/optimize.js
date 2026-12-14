@@ -139,17 +139,22 @@ export function stateMore(s, b, F) {
 // the Skills tab's: what damage() counts besides the skill window's DPS, and why (null: nothing)
 export function extras(s, g, b, sum) {
   if (s.dps == null || s.triggered) return null;
-  const F = FOE(), I = infused(s, g, b, sum, F), k = stateMore(s, b, F), T = F ? triggeredBy(s, g, b, sum, F) : [];
-  if (!I.length && k === 1 && !T.length && !F) return null;
-  return { v: damage(s, g, b, sum), I, k, T, F };
+  const F = FOE(), I = infused(s, g, b, sum, F), k = stateMore(s, b, F), T = F ? triggeredBy(s, g, b, sum, F) : [], P = perUse(g, s).map(y => ({ ...y, k: stateMore(y.s, b, F) }));
+  if (!I.length && k === 1 && !T.length && !P.length && !F) return null;
+  return { v: damage(s, g, b, sum), I, k, T, P, F };
 }
+// the parts every use of the skill deals besides its own hit, as the scene fires them: Glacial Cascade's final spike,
+// Rolling Slam's second slam, Siege Cascade's bolts' explosion; each with its own more damage against a state.
+// ponytail: only those checked in the scene; the others (Earthquake's aftershock...) count by their own tab
+const PER_USE = new Set(['GlacialCascadeLastSpikePlayer', 'RollingSlamSecondSlamPlayer', 'SiegeCascadeExplodePlayer']);
+export const perUse = (g, s) => subsOf(g, s).filter(y => PER_USE.has(y.key) && y.s.dps != null && !y.s.noUse);
 export const damage = (s, g, b, sum) => { const x = g?.sub && subsOf(g, s).find(y => y.key === g.sub)?.s, z = x || s, dot = dotSum(z), F = FOE();
   if (z.noUse) return null;
   if (z.dps == null && !dot) return x ? x.perHit ?? null : subDamage(s)?.v ?? null;
   const vs = y => F ? versus(y, cursedFoe(F.st, b, sum)) : (y.dps || 0) + dotSum(y), own = vs({ ...z, dps: (z.dps || 0) * stateMore(z, b, F) });
   if (x) return own;
-  // per use: the skill's damage, the share infused using its part (in place of it or besides it); the spells it triggers
-  return own + infused(s, g, b, sum, F).reduce((t, y) => t + y.p * (vs({ ...y.s, dps: (y.s.perHit || 0) * s.speed }) - (y.instead ? own : 0)), 0) + (F ? triggeredBy(s, g, b, sum, F).reduce((t, y) => t + y.dps, 0) : 0); };
+  // per use: the skill's damage and its parts', the share infused using its part (in place of it or besides it); the spells it triggers
+  return own + perUse(g, s).reduce((t, y) => t + vs({ ...y.s, dps: y.s.dps * stateMore(y.s, b, F) }), 0) + infused(s, g, b, sum, F).reduce((t, y) => t + y.p * (vs({ ...y.s, dps: (y.s.perHit || 0) * s.speed }) - (y.instead ? own : 0)), 0) + (F ? triggeredBy(s, g, b, sum, F).reduce((t, y) => t + y.dps, 0) : 0); };
 // the number an objective looks at, for build b with summed stats `sum` (g: the gem of b the skill objectives rate)
 // The radius is app.js geo(g, sum, b) (the scene's): it sets it here
 let geoOf = null;
@@ -211,6 +216,10 @@ export function windowGoals(g, b, sum) {
 // self-check: Biting Frost's more damage consuming Freeze counts only while the enemy is Frozen, one use a second
 { const g = { name: 'Frostbolt', level: 20, supports: ['Biting Frost I'] }, b = { gems: [g], items: { weapon: newItem('Chiming Staff') } }, s = skill(g, b, {}), c = s.ail?.consume?.freeze?.any;
   console.assert(c > 0 && stateMore(s, b, null) === 1 && Math.abs(stateMore(s, { ...b, conds: { 'enemy:Frozen': true } }, null) - (1 + c / 100 * Math.min(1, 1 / s.speed))) < 1e-9, 'optimize.js: consumed Freeze', s.ail?.consume); }
+// self-check: each use of Glacial Cascade deals its final spike too, which consumes Freeze while the enemy is Frozen
+{ const g = { name: 'Glacial Cascade', level: 20, supports: [] }, b = { gems: [g], items: { weapon: newItem('Wrapped Quarterstaff') } }, s = skill(g, b, {}), X = s.parts?.GlacialCascadeLastSpikePlayer, c = X?.ail?.consume?.freeze?.any;
+  const d = damage(s, g, b, {}), f = damage(s, g, { ...b, conds: { 'enemy:Frozen': true } }, {});
+  console.assert(X?.dps > 0 && c > 0 && Math.abs(d - s.dps - X.dps) < 1e-6 && Math.abs(f - d - X.dps * c / 100 * Math.min(1, 1 / s.speed)) < 1e-6, 'optimize.js: Glacial Cascade final spike', d, f, X); }
 // why a skill objective has no number (calc.js gives the reason), or null
 const NOPE = { dur: 'This skill has no duration', area: 'This skill has no radius in the game data', cd: 'This skill has no cooldown' };
 export const whyNot = (key, b, sum, g) => !OBJECTIVES[key].skill ? null : !g ? 'Add a skill to the build first'

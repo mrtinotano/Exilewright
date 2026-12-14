@@ -1183,5 +1183,7 @@
  "What the Optimizer and the Build creator count:": "Что учитывают Оптимизатор и Конструктор билдов:",
  "A {0} Infusion in {1} of its uses (the Remnants of {2}).": "Насыщение стихией ({0}) в {1} применений (Сгустки от {2}).",
  "{0} more damage against the enemy states ticked in the Conditions.": "На {0} больше урона по состояниям врага, отмеченным в Условиях.",
- "{0} triggers {1}: {2} DPS.": "{0} активирует {1}: {2} DPS."
+ "{0} triggers {1}: {2} DPS.": "{0} активирует {1}: {2} DPS.",
+ "{0} in each use: {1} DPS.": "{0} при каждом применении: {1} DPS.",
+ "{0} in each use: {1} DPS, with {2} more damage against the enemy states ticked in the Conditions.": "{0} при каждом применении: {1} DPS, на {2} больше урона по состояниям врага, отмеченным в Условиях."
 }

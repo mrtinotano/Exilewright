@@ -1183,5 +1183,7 @@
  "What the Optimizer and the Build creator count:": "Optimize edici ve Yapı oluşturucunun saydıkları:",
  "A {0} Infusion in {1} of its uses (the Remnants of {2}).": "Kullanımlarının {1} kadarında bir {0} Aşılaması ({2} Kalıntıları).",
  "{0} more damage against the enemy states ticked in the Conditions.": "Koşullarda işaretli düşman durumlarına karşı {0} daha fazla hasar.",
- "{0} triggers {1}: {2} DPS.": "{0}, {1} tetikler: {2} DPS."
+ "{0} triggers {1}: {2} DPS.": "{0}, {1} tetikler: {2} DPS.",
+ "{0} in each use: {1} DPS.": "Her kullanımda {0}: {1} DPS.",
+ "{0} in each use: {1} DPS, with {2} more damage against the enemy states ticked in the Conditions.": "Her kullanımda {0}: {1} DPS, koşullarda işaretli düşman durumlarına karşı {2} daha fazla hasarla."
 }

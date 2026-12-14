@@ -1183,5 +1183,7 @@
  "What the Optimizer and the Build creator count:": "オプティマイザーとビルド作成ツールが計算するもの：",
  "A {0} Infusion in {1} of its uses (the Remnants of {2}).": "使用の{1}で{0}のインフュージョン（{2}のレムナント）。",
  "{0} more damage against the enemy states ticked in the Conditions.": "条件でチェックされた敵の状態に対してダメージ{0}増加。",
- "{0} triggers {1}: {2} DPS.": "{0}が{1}を発動：{2} DPS。"
+ "{0} triggers {1}: {2} DPS.": "{0}が{1}を発動：{2} DPS。",
+ "{0} in each use: {1} DPS.": "使用ごとの{0}：{1} DPS。",
+ "{0} in each use: {1} DPS, with {2} more damage against the enemy states ticked in the Conditions.": "使用ごとの{0}：{1} DPS（条件でチェックされた敵の状態に対してダメージ{2}増加）。"
 }

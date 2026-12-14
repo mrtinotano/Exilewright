@@ -1183,5 +1183,7 @@
  "What the Optimizer and the Build creator count:": "Ce que comptent l'Optimiseur et le Créateur de builds :",
  "A {0} Infusion in {1} of its uses (the Remnants of {2}).": "Une Infusion de {0} lors de {1} de ses utilisations (les Reliquats de {2}).",
  "{0} more damage against the enemy states ticked in the Conditions.": "{0} de dégâts en plus contre les états de l'ennemi cochés dans les Conditions.",
- "{0} triggers {1}: {2} DPS.": "{0} déclenche {1} : {2} DPS."
+ "{0} triggers {1}: {2} DPS.": "{0} déclenche {1} : {2} DPS.",
+ "{0} in each use: {1} DPS.": "{0} à chaque utilisation : {1} DPS.",
+ "{0} in each use: {1} DPS, with {2} more damage against the enemy states ticked in the Conditions.": "{0} à chaque utilisation : {1} DPS, avec {2} de dégâts en plus contre les états de l'ennemi cochés dans les Conditions."
 }

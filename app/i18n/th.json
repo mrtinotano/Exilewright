@@ -1183,5 +1183,7 @@
  "What the Optimizer and the Build creator count:": "สิ่งที่ตัวปรับแต่งและตัวสร้างบิลด์นับรวม:",
  "A {0} Infusion in {1} of its uses (the Remnants of {2}).": "ชุบพลังธาตุ{0}ใน {1} ของการใช้ (หยาดจาก {2})",
  "{0} more damage against the enemy states ticked in the Conditions.": "ความเสียหายเพิ่มขึ้น {0} ต่อสถานะศัตรูที่เลือกไว้ในเงื่อนไข",
- "{0} triggers {1}: {2} DPS.": "{0} ทริกเกอร์ {1}: {2} DPS"
+ "{0} triggers {1}: {2} DPS.": "{0} ทริกเกอร์ {1}: {2} DPS",
+ "{0} in each use: {1} DPS.": "{0} ทุกครั้งที่ใช้: {1} DPS",
+ "{0} in each use: {1} DPS, with {2} more damage against the enemy states ticked in the Conditions.": "{0} ทุกครั้งที่ใช้: {1} DPS ความเสียหายเพิ่มขึ้น {2} ต่อสถานะศัตรูที่เลือกไว้ในเงื่อนไข"
 }
