@@ -4,7 +4,7 @@
 //   ctx: { build(), id(), rev(), sumOf(b), snap(b), tree, N, rootOf(b), total (tree points), setNodes(b, nodes), sockets(b) (its allocated jewel sockets),
 //          change(fn(b)) (edits the build, saves, redraws), showOnTree(ids) }
 import { t, esc, tn, fmt, termOf } from './i18n.js';
-import { OBJECTIVES, score, whyNot, optimizeTree, bestSupports, windowGoals, foe, infused } from './optimize.js';
+import { OBJECTIVES, score, whyNot, optimizeTree, bestSupports, windowGoals, foe, infused, STATE_COND } from './optimize.js';
 import { GEM, colour, supportText, tabName } from './skills.js';
 import { SK } from './skilldata.js';
 import { usedBy, skill, curseLimit, condsIn, subsOf, dealt, character, requiredLevel, spentOf, attributes, typeSets, metaAdds, fitsGem, reservation, recovery } from './calc.js';
@@ -96,6 +96,7 @@ export function initOpt(el, ctx) {
       if (s.hits?.cold?.[1] > 0 && !N.freeze) K.push('enemy:Frozen', 'enemy:Immobilised');
       if (A.electrocute > 0 && !N.electrocute) K.push('enemy:Electrocuted', 'enemy:Immobilised');
       if (A.pin > 0) K.push('enemy:Pinned', 'enemy:Immobilised');
+      if ((A.breakFlat > 0 || A.breakPct > 0 && s.hits?.physical?.[1] > 0) && !N.armour) K.push('enemy:ArmourFullyBroken');   // Armour Break (the scene's brk)
     }
     if (s.curse) K.push('enemy:Cursed');
     if (s.mark) K.push('enemy:Marked');
@@ -103,7 +104,7 @@ export function initOpt(el, ctx) {
     return K; };
   // the game's word for an enemy state (keywords.json), for the notes
   const STATE_TERM = { Shocked: 'Shock', Ignited: 'Ignite', Burning: 'Ignite', Chilled: 'Chill', Bleeding: 'Bleeding', Poisoned: 'Poison', Frozen: 'Freeze', Electrocuted: 'Electrocute',
-    Pinned: 'Pinned', Immobilised: 'Immobilised', Cursed: 'Curse', Marked: 'Mark', Exposed: 'Exposure' };
+    Pinned: 'Pinned', Immobilised: 'Immobilised', ArmourFullyBroken: 'ArmourBreak', Cursed: 'Curse', Marked: 'Mark', Exposed: 'Exposure' };
   // the tree's passives whose stats name each state (STATE_RE, a first sieve: what one adds is worked out)
   const STATE_RE = { Frozen: /frozen|freez/, Electrocuted: /electrocut/, Pinned: /pinned/, Immobilised: /immobilis/, Shocked: /shock/, Ignited: /ignit/, Burning: /burning/, Chilled: /chill/,
     Bleeding: /bleed/, Poisoned: /poison/, Ailing: /ailment/, Cursed: /curse/, Marked: /mark/, Exposed: /expos/ };
@@ -761,10 +762,11 @@ export function initOpt(el, ctx) {
       if (top) { z.gems.push(...top); why.metas.push([top[0].name, top[1].name]); }
     }
     // partners: a skill that causes a state the build counts on (the Conditions of its skills, supports and passives:
-    // calc.js condsIn) and its skills do not cause themselves, counted as held with it; the one that raises Balanced the
-    // most, one at a time (a second for another state)
+    // calc.js condsIn; what its skills consume or deal more against: optimize.js stateMore) and its skills do not cause
+    // themselves, counted as held with it; the one that raises Balanced the most, one at a time (a second for another
+    // state). ponytail: before the supports, so a support's consumed state (Biting Frost) waits for one the build has
     for (let n = 0; n < 2 && !me.stop; n++) {
-      const sum = ctx.sumOf(z), have = new Set(z.gems.flatMap(h => causedBy(z, sum, h))), want = new Set([...condsIn(z, sum).keys()].filter(k => !have.has(k)));
+      const sum = ctx.sumOf(z), have = new Set(z.gems.flatMap(h => causedBy(z, sum, h))), want = new Set([...condsIn(z, sum).keys(), ...D.flatMap(h => { const A = skill(h, z, sum).ail || {}; return [...Object.keys(A.consume || {}), ...(A.vs || []).map(x => x[0])].map(k => 'enemy:' + STATE_COND[k]); })].filter(k => !have.has(k)));
       if (!want.size) break;
       let top = null, tv = f(), tk = [];
       for (const x of SKILLS) {

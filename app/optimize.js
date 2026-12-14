@@ -121,10 +121,25 @@ export function infused(s, g, b, sum, F) {
   }
   return out;
 }
+// a skill's more damage when it consumes an enemy's state (Glacial Cascade's Freeze, Biting Frost) or against one (Leap
+// Slam's fully broken armour), as calc.js ailments() reads them and the scene's hits pay them: while the build's
+// Conditions hold that state of the enemy (enemy:Frozen...). A consumed one cannot be inflicted again for 1 s
+// (keywords.json Consume; the scene's IMMUNE): at most one use a second gets it. Its unique / non-unique-only ones
+// against the Simulator's enemy alone. ponytail: the stun a consumed state adds is the scene's
+export const STATE_COND = { freeze: 'Frozen', shock: 'Shocked', ignite: 'Ignited', armour: 'ArmourFullyBroken', stun: 'HeavyStunned', bleed: 'Bleeding', poison: 'Poisoned', chill: 'Chilled',
+  electrocute: 'Electrocuted', pin: 'Pinned', immobilised: 'Immobilised', curse: 'Cursed', mark: 'Marked' };
+export function stateMore(s, b, F) {
+  const A = s.ail || {}, has = k => !!b?.conds?.['enemy:' + STATE_COND[k]], fits = u => u == null || F && (F.rarity === 'unique') === u;
+  const H = Object.entries(s.hits || {}), raw = H.reduce((t, [, [lo, hi]]) => t + lo + hi, 0), phys = raw ? (s.hits.physical?.[0] + s.hits.physical?.[1] || 0) / raw : 0;
+  let k = 1;
+  for (const [st, c] of Object.entries(A.consume || {})) if (has(st)) k *= 1 + ((c.any || 0) + (F ? c[F.rarity === 'unique' ? 'unique' : 'non_unique'] || 0 : 0)) / 100 * Math.min(1, 1 / (s.speed || 1));
+  for (const [st, pct, u, ph] of A.vs || []) if (has(st) && fits(u)) k *= 1 + pct / 100 * (ph ? phys : 1);
+  return k;
+}
 export const damage = (s, g, b, sum) => { const x = g?.sub && subsOf(g, s).find(y => y.key === g.sub)?.s, z = x || s, dot = dotSum(z), F = FOE();
   if (z.noUse) return null;
   if (z.dps == null && !dot) return x ? x.perHit ?? null : subDamage(s)?.v ?? null;
-  const vs = y => F ? versus(y, cursedFoe(F.st, b, sum)) : (y.dps || 0) + dotSum(y), own = vs(z);
+  const vs = y => F ? versus(y, cursedFoe(F.st, b, sum)) : (y.dps || 0) + dotSum(y), own = vs({ ...z, dps: (z.dps || 0) * stateMore(z, b, F) });
   if (x) return own;
   // per use: the skill's damage, the share infused using its part (in place of it or besides it); the spells it triggers
   return own + infused(s, g, b, sum, F).reduce((t, y) => t + y.p * (vs({ ...y.s, dps: (y.s.perHit || 0) * s.speed }) - (y.instead ? own : 0)), 0) + (F ? triggeredBy(s, g, b, sum, F).reduce((t, y) => t + y.dps, 0) : 0); };
@@ -186,6 +201,9 @@ export function windowGoals(g, b, sum) {
 { const g = { name: 'Ice Nova', level: 20, supports: [] }, b = { gems: [g, { name: 'Siphon Elements', level: 20, supports: [] }], items: { weapon: newItem('Chiming Staff') } }, s = skill(g, b, {});
   const F = { rarity: 'unique', st: { level: 82, res: {}, armour: 0, evasion: 0, ail: 50, ailPoise: 50 } }, I = infused(s, g, b, {}, F);
   console.assert(I.length === 1 && I[0].el === 'cold' && I[0].p > 0 && I[0].p <= 1 && I[0].instead && !infused(s, g, b, {}, null).length && !infused(s, g, { ...b, gems: [g] }, {}, F).length, 'optimize.js: infused by Siphon Elements', I); }
+// self-check: Biting Frost's more damage consuming Freeze counts only while the enemy is Frozen, one use a second
+{ const g = { name: 'Frostbolt', level: 20, supports: ['Biting Frost I'] }, b = { gems: [g], items: { weapon: newItem('Chiming Staff') } }, s = skill(g, b, {}), c = s.ail?.consume?.freeze?.any;
+  console.assert(c > 0 && stateMore(s, b, null) === 1 && Math.abs(stateMore(s, { ...b, conds: { 'enemy:Frozen': true } }, null) - (1 + c / 100 * Math.min(1, 1 / s.speed))) < 1e-9, 'optimize.js: consumed Freeze', s.ail?.consume); }
 // why a skill objective has no number (calc.js gives the reason), or null
 const NOPE = { dur: 'This skill has no duration', area: 'This skill has no radius in the game data', cd: 'This skill has no cooldown' };
 export const whyNot = (key, b, sum, g) => !OBJECTIVES[key].skill ? null : !g ? 'Add a skill to the build first'
