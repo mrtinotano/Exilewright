@@ -2268,7 +2268,7 @@ function hand(P, s, b, h) {
     P[`${h}_accuracy_rating`] = Math.round(s.accuracy);
     for (const [i, r] of ['min', 'mid', 'max'].entries()) if (s.hitAt?.[i]) [P[`display_${h}_chance_to_hit_%_at_${r}_range`], P[`display_${h}_hit_chance_estimate_range_${r}`]] = [s.hitAt[i][1], s.hitAt[i][0] * 10];
   }
-  const est = (el, k) => (H[el] || [0, 0]).map(x => Math.round(x / thr * k));
+  const est = (el, k) => (H[el] || [0, 0]).map(x => Math.floor(x / thr * k + 1e-9));   // truncated, as the game's (Charged Slash, cold 47-60 at level 38: 3.54-4.53, Chill 3% - 4%)
   if (H.fire) {   // Ignite: its Flammability, damage per second (in the game's per minute) and duration
     [P[`display_estimate_minimum_total_${h}_ignite_chance_%`], P[`display_estimate_maximum_total_${h}_ignite_chance_%`]] = est('fire', (G.IgniteChanceMultiplier || 0) * (A.igniteChance || 1));
     P[`display_estimate_mitigated_total_maximum_igniting_${h}_damage`] = H.fire[1];
