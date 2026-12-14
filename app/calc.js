@@ -2242,6 +2242,14 @@ export function windowStats(s, b, geom = {}, x = {}) {
   P['display_skill_increased_item_rarity_+%'] = sum.cannot_increase_rarity_of_dropped_items ? 0 : v(sum, 'base_item_found_rarity_+%', 'unique_body_armour_item_rarity_only_+%', 'unique_gloves_item_rarity_only_+%');
   return P;
 }
+// the chance a hit of s Shocks or Ignites (a: 'shock' | 'ignite') an enemy of Ailment Threshold thr (else a monster of
+// the build's level), 0 to 1: the skill window's estimate (hand() below) at its mean roll
+export function ailChanceOf(s, b, a, thr) {
+  const el = a === 'shock' ? 'lightning' : 'fire', H = s.hits?.[el], A = s.ail || {}, G = MON_K.game || {};
+  if (!H || A.never?.[a]) return 0;
+  const k = a === 'shock' ? (G.ShockChanceMultiplier || 0) * (A.shockChance || 1) : (G.IgniteChanceMultiplier || 0) * (A.igniteChance || 1);
+  return Math.min(1, (H[0] + H[1]) / 2 / (thr || estMonster(b?.level || 1, 'AilmentThreshold') || 1) * k / 100);
+}
 // one hand's numbers (h: main_hand, off_hand, spell, secondary: the game's prefixes)
 function hand(P, s, b, h) {
   const A = s.ail || {}, G = MON_K.game || {}, H = s.hits || {}, thr = estMonster(b?.level || 1, 'AilmentThreshold') || 1, other = h === 'secondary' ? 'other' : h;

@@ -511,6 +511,9 @@ export function initOpt(el, ctx) {
   const armed = (w, shields) => { const it = w && newItem(w.name), off = it && shields && offsFor(it, shields)[0]; return { ...it && { weapon: it }, ...off && { offhand: newItem(off.name) } }; };
   const SKILLS = Object.values(GEM).filter(x => x.kind === 'active' && x.source === 'gem_cutting' && !x.nodes && !x.tags?.includes('meta') && !(x.types || []).some(y => y === 'Persistent' || y === 'InbuiltTrigger'));
   const BUFFS = Object.values(GEM).filter(x => x.source === 'gem_cutting' && !x.nodes && (x.types || []).includes('Persistent') && !(x.types || []).some(y => /Minion|Companion|Meta/.test(y)));
+  // the meta gems your skills fill with Energy per the enemy's Power (optimize.js triggeredBy) and the spells they can trigger
+  const METAS = Object.values(GEM).filter(x => x.source === 'gem_cutting' && Object.keys(SK.skills[x.name]?.constant || {}).some(k => /_gain_X_centienergy_per_monster_power_on_/.test(k)));
+  const TRIGGERABLE = Object.values(GEM).filter(x => x.kind === 'active' && x.source === 'gem_cutting' && !x.nodes && ['Spell', 'Triggerable'].every(y => (x.types || []).includes(y)) && !(x.types || []).includes('Persistent'));
   const CURSES = Object.values(GEM).filter(x => x.kind === 'active' && x.source === 'gem_cutting' && !x.nodes && (x.types || []).includes('AppliesCurse'));   // the five cut from Uncut Skill Gems
   const MOVES = Object.values(GEM).filter(x => x.source === 'gem_cutting' && !x.nodes && (x.types || []).includes('Travel'));
   // a skill the weapons in hand can use (ActiveSkills.WeaponRequirements: '' unarmed)
@@ -611,7 +614,7 @@ export function initOpt(el, ctx) {
     veil.say(want ? t('Picking a weapon and a class…') : t('Picking a class, a skill and a weapon…'));
     // the skills, and the weapon of their kinds that deals damage to the most of them, the most (on a class start: no tree yet)
     let gs = null, shields = null, weapon = null, D = [];
-    const why = { weapons: [], ascs: [], buffs: [], curses: [], partners: [], move: null };   // what each choice was made from, for explain()
+    const why = { weapons: [], ascs: [], buffs: [], curses: [], partners: [], metas: [], move: null };   // what each choice was made from, for explain()
     const tries = want ? [want.names] : SKILLS.map(x => [Math.random(), x]).sort((p, q) => p[0] - q[0]).map(x => [x[1].name]);
     for (const names of tries) {
       const A = names.map(armsFor).filter(Boolean); if (!A.length) continue;
@@ -740,6 +743,23 @@ export function initOpt(el, ctx) {
       if (!top) break;
       z.gems.push(top); why.curses.push(top.name); await breath();
     }
+    // against it too: a meta gem the Spirit holds and a spell in it, triggered by what the skills do (Cast on Critical and
+    // their Critical Hits, Elemental Invocation and their Shocks and Ignites): the pair that raises Balanced the most
+    if (foe() && !me.stop) {
+      const sum = ctx.sumOf(z), room = roomOf(z); let top = null, tv = f();
+      for (const m of METAS) {
+        if (z.gems.some(y => y.name === m.name) || !usable(z, m.name)) continue;
+        const hm = gemOf(m.name); if (reservation(hm, sum, z) > room) continue;
+        for (const x of TRIGGERABLE) {
+          if (z.gems.some(y => y.name === x.name) || !usable(z, x.name)) continue;
+          const hx = { ...gemOf(x.name), meta: m.name }; z.gems.push(hm, hx);
+          const y = usedBy(z, z.gems.length - 1) === hm ? f() : 0; z.gems.splice(-2);
+          if (above(y, tv)) { tv = y; top = [hm, hx]; }
+        }
+        await breath(); if (me.stop) return null;
+      }
+      if (top) { z.gems.push(...top); why.metas.push([top[0].name, top[1].name]); }
+    }
     // partners: a skill that causes a state the build counts on (the Conditions of its skills, supports and passives:
     // calc.js condsIn) and its skills do not cause themselves, counted as held with it; the one that raises Balanced the
     // most, one at a time (a second for another state)
@@ -786,7 +806,7 @@ export function initOpt(el, ctx) {
   }
   // what the build creator made and why, in the build's notes: how it plays, and each choice with the numbers it was made
   // by (the planner's: damage × toughness, Balanced, as the searches weigh it)
-  function explain(z, { weapons, ascs, buffs, curses = [], partners = [], move, gs, D, g, F, pick, dry, held = [] }) {
+  function explain(z, { weapons, ascs, buffs, curses = [], partners = [], metas = [], move, gs, D, g, F, pick, dry, held = [] }) {
     const sum = ctx.sumOf(z), asc = ctx.ascs.find(a => a.name === z.asc), cls = tn(asc.class_names) || asc.class, name = n => tn(GEM[n]);
     const now = F(z), lost = y => now > 0 ? (now - F({ ...z, ...y })) / now : 0;   // what the build loses without something
     const pc = x => fmt(x * 100, Math.abs(x) < .01 ? 1 : 0) + '%', N = id => tn(ctx.N[id]), list = L => L.join(', ');
@@ -799,6 +819,8 @@ export function initOpt(el, ctx) {
     const bv = new Map(buffs.filter(x => x[1] === 'value').map(([n]) => [n, lost({ gems: z.gems.filter(x => x.name !== n) })]));
     if (buffs.length) P.push(t('Kept on by your Spirit: {0}.', list(buffs.map(([n]) => name(n) + (bv.get(n) > 0 ? ` +${pc(bv.get(n))}` : '')))));
     if (curses.length) P.push(t('Curse {0}, the Simulator\'s enemy, with {1}: it lowers its resistances.', foe()?.name || '', list(curses.map(n => { const x = lost({ gems: z.gems.filter(h => h.name !== n) }); return name(n) + (x > 0 ? ` +${pc(x)}` : ''); }))));
+    for (const [m, n] of metas) { const x = lost({ gems: z.gems.filter(h => h.name !== m && h.name !== n) });
+      P.push(t('Put {0} in {1}: what your skills do against {2} fills its Energy and it triggers it{3}.', name(n), name(m), foe()?.name || '', x > 0 ? ` +${pc(x)}` : '')); }
     for (const [n, K] of partners) { const x = lost({ gems: z.gems.filter(h => h.name !== n), conds: Object.fromEntries(Object.entries(z.conds || {}).filter(([k]) => !K.includes(k))) });
       P.push(t('Use {0} too: it causes what the build counts on ({1}){2}. It is ticked in the Conditions of the Skills tab.', name(n), list(stateTerms(K).length ? stateTerms(K) : K.map(k => termOf(k.replace(/^enemy:|^#/, '')))), x > 0 ? ` +${pc(x)}` : '')); }
     if (move) P.push(t('Move with {0}.', name(move.name)) + (move.set2 ? ' ' + t('Second weapon set: {0}.', move.set2) : ''));

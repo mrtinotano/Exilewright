@@ -1176,5 +1176,6 @@
  "Unticked: only what the Conditions of the Skills tab say.": "チェックなし: スキルタブの条件で指定したものだけ。",
  "Counted as while you fight: the skills just used, and enemies with the ailments their hits inflict{0}. They are ticked in the Conditions of the Skills tab: untick what does not hold.": "戦闘中と同じように計算します: スキルを使用した直後で、敵はそのヒットが付与する状態異常を受けています{0}。スキルタブの条件でチェックされています: 当てはまらないものはチェックを外してください。",
  "Curse {0}, the Simulator's enemy, with {1}: it lowers its resistances.": "シミュレーターの敵、{0}に{1}で呪いをかける：その耐性を下げます。",
- "Use {0} too: it causes what the build counts on ({1}){2}. It is ticked in the Conditions of the Skills tab.": "{0}も使用してください：ビルドが活用する状態を引き起こします（{1}）{2}。スキルタブの条件でチェックされています。"
+ "Use {0} too: it causes what the build counts on ({1}){2}. It is ticked in the Conditions of the Skills tab.": "{0}も使用してください：ビルドが活用する状態を引き起こします（{1}）{2}。スキルタブの条件でチェックされています。",
+ "Put {0} in {1}: what your skills do against {2} fills its Energy and it triggers it{3}.": "{0}を{1}にセットしてください：{2}に対するスキルの行動がエネルギーを溜め、それを発動します{3}。"
 }

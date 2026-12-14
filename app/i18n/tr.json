@@ -1176,5 +1176,6 @@
  "Unticked: only what the Conditions of the Skills tab say.": "İşaretsizse: yalnızca Yetenekler sekmesindeki Koşulların dediği.",
  "Counted as while you fight: the skills just used, and enemies with the ailments their hits inflict{0}. They are ticked in the Conditions of the Skills tab: untick what does not hold.": "Savaşırken olduğu gibi sayılır: yetenekler az önce kullanılmış ve düşmanlar isabetlerinin verdiği rahatsızlıklarla{0}. Yetenekler sekmesindeki Koşullarda işaretlidirler: geçerli olmayanın işaretini kaldır.",
  "Curse {0}, the Simulator's enemy, with {1}: it lowers its resistances.": "Simülatörün düşmanını ({0}) {1} ile lanetle: dirençlerini düşürür.",
- "Use {0} too: it causes what the build counts on ({1}){2}. It is ticked in the Conditions of the Skills tab.": "{0} da kullan: yapının yararlandığı durumu yaratır ({1}){2}. Yetenekler sekmesindeki Koşullarda işaretlidir."
+ "Use {0} too: it causes what the build counts on ({1}){2}. It is ticked in the Conditions of the Skills tab.": "{0} da kullan: yapının yararlandığı durumu yaratır ({1}){2}. Yetenekler sekmesindeki Koşullarda işaretlidir.",
+ "Put {0} in {1}: what your skills do against {2} fills its Energy and it triggers it{3}.": "{0} yeteneğini {1} içine koy: yeteneklerinin {2} üzerinde yaptıkları Enerjisini doldurur ve onu tetikler{3}."
 }

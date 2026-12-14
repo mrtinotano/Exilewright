@@ -3,7 +3,7 @@
 // what the calculation (calc.js) says is best, so they only see what the planner calculates: a passive or support
 // whose effect is conditional or not modelled counts as nothing.
 // No DOM here: optview.js is the screen, app.js owns the build.
-import { skill, curseLimit, character, attributes, supportKnown, metaAdds, subDamage, subsOf, dotSum, typeSets, fitsGem, skillWindow, windowStats, offHand, reservation } from './calc.js';
+import { skill, ailChanceOf, usedBy, curseLimit, character, attributes, supportKnown, metaAdds, subDamage, subsOf, dotSum, typeSets, fitsGem, skillWindow, windowStats, offHand, reservation } from './calc.js';
 import { typical, hitChanceExact, playerTakes, K, TYPES, enemyTakes, playerHitChance } from './enemies.js';
 import { SK } from './skilldata.js';
 import { newItem } from './items.js';
@@ -64,8 +64,37 @@ function cursedFoe(st, b, sum) {
   const all = f => C.reduce((t, c) => t + (f(c) || 0) * (c.effect ?? 1) * (st.curseEffect ?? 1), 0);
   return { ...st, armour: Math.max(0, st.armour - all(c => c.armour)), res: Object.fromEntries(Object.entries(st.res).map(([e, r]) => [e, r + all(c => c.res[e])])) };
 }
+// Energy (keywords.json; the scene's gainEnergy): a meta gem that gains it per the enemy's Power when the skill you use
+// Hits, Critically Hits, Shocks or Ignites (Cast on Critical, Cast on Shock, Cast on Ignite, Elemental Invocation, Fire
+// Spell on Hit, Thundergod's Wrath: its stats' centienergy, more by its increased Energy) triggers each spell put in it
+// each time that spell's own Energy reaches 1 per its perMs ms of the spell's use time (modifiers to it count double).
+// What those spells deal per second while you use s, against the Simulator's enemy F (its Power by its rarity, as the
+// scene's). ponytail: Freeze (a buildup), kills and the gains not per Power (dodge, block, casts, charms) are the scene's alone
+const POWER = { normal: 1, magic: 2, rare: 5, unique: 20 };
+export function triggeredBy(s, g, b, sum, F) {
+  if (!F || !b?.gems || s.triggered || !(s.speed > 0) || s.avg == null) return [];
+  const hits = s.speed * (s.hitAt ? s.hitAt[0][1] / 100 : 1), melee = GEM[g.name]?.tags?.includes('melee') && s.attack;
+  const ev = { hit: hits, melee_hit: melee ? hits : 0, crit: hits * (s.crit || 0) / 100, shock: hits * ailChanceOf(s, b, 'shock', F.st.ail), ignite: hits * ailChanceOf(s, b, 'ignite', F.st.ail) };
+  const out = [];
+  for (const [i, m] of b.gems.entries()) {
+    if (m === g || usedBy(b, i)) continue;
+    const st = skill(m, b, sum).stats || {}, R = Object.entries(st).flatMap(([k, x]) => { const r = k.match(/_gain_X_centienergy_per_monster_power_on_(\w+)$/); return r ? [[k.startsWith('cast_lightning_spell_on_hit') ? 'melee_hit' : r[1], x]] : []; });
+    const gain = R.reduce((t, [e, x]) => t + x / 100 * (ev[e] || 0), 0) * (POWER[F.rarity] || 1) * (1 + ((st['energy_generated_+%'] || 0) + (sum['energy_generated_+%'] || 0)) / 100)
+      * (1 + (st['ascendancy_energy_generated_+%_final'] || 0) / 100) * (sum.energy_generation_is_doubled ? 2 : 1) * (1 + (s.stats?.['active_skill_energy_generated_+%_final'] || 0) / 100);
+    if (!(gain > 0)) continue;
+    for (const [j, h] of b.gems.entries()) {
+      if (usedBy(b, j) !== m) continue;
+      const t = skill(h, b, sum), b0 = t.castTime > 0 && 1000 / t.castTime;
+      if (t.avg == null || !(t.speed > 0) || !t.spell) continue;
+      const ms = 1000 * (b0 ? 1 / (b0 * Math.max(.1, 2 * t.speed / b0 - 1)) : 1 / t.speed), need = ms / (st.generic_ongoing_trigger_1_maximum_energy_per_Xms_total_cast_time || 10) * (1 - (sum['trigger_skills_refund_half_energy_spent_chance_%'] || 0) / 200);
+      const rate = gain / need, z = { ...t, dps: t.perHit * rate, dot: {} };
+      out.push({ name: h.name, meta: m.name, rate, dps: versus(z, cursedFoe(F.st, b, sum)) });
+    }
+  }
+  return out;
+}
 export const damage = (s, g, b, sum) => { const x = g?.sub && subsOf(g, s).find(y => y.key === g.sub)?.s, z = x || s, dot = dotSum(z), F = FOE();
-  return z.noUse ? null : z.dps == null && !dot ? (x ? x.perHit ?? null : subDamage(s)?.v ?? null) : F ? versus(z, cursedFoe(F.st, b, sum)) : (z.dps || 0) + dot; };
+  return z.noUse ? null : z.dps == null && !dot ? (x ? x.perHit ?? null : subDamage(s)?.v ?? null) : F ? versus(z, cursedFoe(F.st, b, sum)) + (x ? 0 : triggeredBy(s, g, b, sum, F).reduce((t, y) => t + y.dps, 0)) : (z.dps || 0) + dot; };
 // the number an objective looks at, for build b with summed stats `sum` (g: the gem of b the skill objectives rate)
 // The radius is app.js geo(g, sum, b) (the scene's): it sets it here
 let geoOf = null;
@@ -116,6 +145,10 @@ export function windowGoals(g, b, sum) {
 // self-check: Ancestral Cry's damage is its Volcanic Steps' and Eruption's per hit, or one of them (g.sub)
 { const b = { gems: [], items: { weapon: newItem('Felled Greatclub') } }, A = sub => score('dps', b, {}, { name: 'Ancestral Cry', level: 10, supports: [], sub }), s = skill({ name: 'Ancestral Cry', level: 10, supports: [] }, b, {});
   console.assert(A('hit') === s.hitAs.perHit && A('AncestralCryProjectilePlayer') === Object.values(s.parts)[0].perHit && Math.abs(A() - A('hit') - A('AncestralCryProjectilePlayer')) < 1e-9, 'optimizer: a skill the gem sets off', A(), A('hit')); }
+// self-check: Spark's Critical Hits fill Cast on Critical, which triggers Comet: by the enemy's Power (a Unique's 20, a Rare's 5)
+{ const g = { name: 'Spark', level: 20, supports: [] }, b = { gems: [g, { name: 'Cast on Critical', level: 20, supports: [] }, { name: 'Comet', level: 20, supports: [], meta: 'Cast on Critical' }], items: { weapon: newItem('Chiming Staff') } };
+  const s = skill(g, b, {}), st = { level: 82, res: {}, armour: 0, evasion: 0, ail: 1e9 }, T = r => triggeredBy(s, g, b, {}, { rarity: r, st })[0];
+  console.assert(T('unique')?.name === 'Comet' && Math.abs(T('unique').rate / T('rare').rate - 4) < 1e-9 && !triggeredBy(s, g, b, {}, null).length, 'optimize.js: triggered by Energy', T('unique')); }
 // why a skill objective has no number (calc.js gives the reason), or null
 const NOPE = { dur: 'This skill has no duration', area: 'This skill has no radius in the game data', cd: 'This skill has no cooldown' };
 export const whyNot = (key, b, sum, g) => !OBJECTIVES[key].skill ? null : !g ? 'Add a skill to the build first'

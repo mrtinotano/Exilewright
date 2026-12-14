@@ -1176,5 +1176,6 @@
  "Unticked: only what the Conditions of the Skills tab say.": "Nicht angehakt: nur, was die Bedingungen im Fertigkeiten-Tab angeben.",
  "Counted as while you fight: the skills just used, and enemies with the ailments their hits inflict{0}. They are ticked in the Conditions of the Skills tab: untick what does not hold.": "Gerechnet wie im Kampf: die Fertigkeiten gerade eingesetzt und Gegner mit den Beeinträchtigungen, die ihre Treffer verursachen{0}. Sie sind in den Bedingungen im Fertigkeiten-Tab angehakt: Hakt ab, was nicht zutrifft.",
  "Curse {0}, the Simulator's enemy, with {1}: it lowers its resistances.": "Verfluche {0}, den Gegner des Simulators, mit {1}: Das senkt seine Widerstände.",
- "Use {0} too: it causes what the build counts on ({1}){2}. It is ticked in the Conditions of the Skills tab.": "Setzt auch {0} ein: Es verursacht, worauf der Build setzt ({1}){2}. Es ist in den Bedingungen im Fertigkeiten-Tab angehakt."
+ "Use {0} too: it causes what the build counts on ({1}){2}. It is ticked in the Conditions of the Skills tab.": "Setzt auch {0} ein: Es verursacht, worauf der Build setzt ({1}){2}. Es ist in den Bedingungen im Fertigkeiten-Tab angehakt.",
+ "Put {0} in {1}: what your skills do against {2} fills its Energy and it triggers it{3}.": "Setzt {0} in {1} ein: Was eure Fertigkeiten gegen {2} bewirken, füllt seine Energie, und es löst es aus{3}."
 }
