@@ -248,7 +248,8 @@ export function reservation(g, sum = {}, b, life = false, maxLife) {
   const eff = perLife + v(st, id, 'base_reservation_efficiency_+%') + v(sum, id, 'base_reservation_efficiency_+%', ...(GEM[g.name]?.tags || []).map(t => `reservation_efficiency_+%_of_${t}_skills`));
   // Skeletal Warrior: its first minions reserve no Spirit. note: the planner has no number of minions per gem; those first ones
   const own = (st.first_X_minions_have_0_base_spirit_reservation ? 0 : spectreSpirit(g.spectre, st._spirit || 0)) + (st.blasphemy_base_spirit_reservation_per_socketed_curse || 0) * (b?.gems || []).filter(x => x.meta === g.name).length
-    + (sum.keystone_ancestral_bond ? 75 * (totem(g, sum)?.limit || 0) : 0);   // Ancestral Bond: 75 Spirit per totem, every one it can have placed
+    + (sum.keystone_ancestral_bond ? 75 * (totem(g, sum)?.limit || 0) : 0)   // Ancestral Bond: 75 Spirit per totem, every one it can have placed
+    + (g.supports || []).reduce((t, n) => t + (SK.skills[n]?.constant?._spirit || 0), 0);   // the Spirit its supports cost on top (Vitality II: 40, Clarity II: 20)
   const AC = (g.supports || []).includes("Atziri's Communion") && SK.skills["Atziri's Communion"].constant.skill_reserves_X_life_permyriad_per_spirit_instead_of_spirit;
   if (life || AC) return life && AC ? own * AC / 100 : 0;
   // Lord of the Wilds: non-minion skills 50% less efficiency; Trusted Kinship: companions 30% more, the rest 20% less
@@ -260,7 +261,8 @@ export function reservation(g, sum = {}, b, life = false, maxLife) {
 { const g = { name: 'Eternal Rage', level: 15 }, sum = { 'all_skill_gem_quality_+': 6, ascendancy_gemling_enable_thaumaturgy_quality_stats: 1, 'strength_skill_gem_level_+': 2, 'spell_skill_gem_level_+': 3 };
   console.assert(reservation(g) === 100 && reservation(g, sum) === 96 && gemStats(g, sum)._level === 17 && reservation({ ...g, quality: 20 }) === 100, 'gem level and quality');
   const P = { 'tactician_spirit_reservation_+%_final_for_permanent_buffs': -50 }, h = { name: 'Herald of Ash', level: 15 }, z = { name: 'Skeletal Sniper', level: 15 };   // A Solid Plan: a Persistent Buff's half, not a minion's
-  console.assert(reservation(h, P) === Math.round(reservation(h) / 2) && reservation(z, P) === reservation(z), 'A Solid Plan'); }
+  console.assert(reservation(h, P) === Math.round(reservation(h) / 2) && reservation(z, P) === reservation(z), 'A Solid Plan');
+  console.assert(reservation({ ...g, supports: ['Vitality II', 'Clarity II'] }) === 160, 'supports\' Spirit'); }
 
 // monster of a given level (DefaultMonsterStats): the character panel rates armour / evasion against it
 const MON = SK.monster_stats || [];
@@ -2252,6 +2254,20 @@ export function ailChanceOf(s, b, a, thr) {
   if (!H || A.never?.[a]) return 0;
   const k = a === 'shock' ? (G.ShockChanceMultiplier || 0) * (A.shockChance || 1) : (G.IgniteChanceMultiplier || 0) * (A.igniteChance || 1);
   return Math.min(1, (H[0] + H[1]) / 2 / (thr || estMonster(b?.level || 1, 'AilmentThreshold') || 1) * k / 100);
+}
+// how much of the time an enemy has ailment a ('shock', 'ignite', 'chill') from the hits of s, 0 to 1: 1 - (1 - p)^n, p
+// the chance a hit inflicts it (Shock, Ignite: ailChanceOf; Chill: the share of its cold rolls whose Chill is 1% or
+// more, the game's estimate truncated, as a 0% one chills nothing) and n its hits in the ailment's duration.
+// note: the planner's, at its uses a second, one hit a use, against a monster of b's level
+export function ailUptime(s, b, a) {
+  const G = MON_K.game || {}, A = s.ail || {};
+  let p, dur;
+  if (a === 'chill') {
+    const H = s.hits?.cold, k = (G.ChillEffectMultiplier || 0) * (A.chillEffect || 1) * (A.chillDamage || 1); if (!H || !k || A.never?.chill) return 0;
+    const need = (estMonster(b?.level || 1, 'AilmentThreshold') || 1) / k;   // the cold damage of a hit that Chills 1%
+    p = H[1] > H[0] ? Math.min(1, Math.max(0, (H[1] - need) / (H[1] - H[0]))) : +(H[0] >= need); dur = (G.BaseChillDuration || 0) * (A.chillTime || 1);
+  } else { p = ailChanceOf(s, b, a); dur = a === 'shock' ? (G.BaseShockDuration || 0) * (A.shockTime || 1) : (s.ignite?.duration || 0) * (A.igniteTime || 1); }
+  return p > 0 ? 1 - Math.pow(1 - p, (s.speed || 0) * dur) : 0;
 }
 // one hand's numbers (h: main_hand, off_hand, spell, secondary: the game's prefixes)
 function hand(P, s, b, h) {

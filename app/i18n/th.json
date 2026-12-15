@@ -1187,5 +1187,6 @@
  "{0} on an enemy with {1} (ticked in the Conditions), which it consumes: {2} DPS, at most one use a second.": "{0} ต่อศัตรูที่ติด {1} (เลือกไว้ในเงื่อนไข) ซึ่งจะถูกใช้: {2} DPS สูงสุดหนึ่งครั้งต่อวินาที",
  "How to connect an AI, step by step": "วิธีเชื่อมต่อ AI ทีละขั้นตอน",
  "Use {0} and hold it to enter {1}, then {2} from it, in turn: {3} damage per second against one enemy.": "ใช้ {0} แล้วกดค้างเพื่อเข้าสู่ {1} จากนั้นใช้ {2} จากท่านั้น สลับกัน: ความเสียหาย {3} ต่อวินาทีต่อศัตรูหนึ่งตัว",
- "Also counted against the {0} enemies placed in the Simulator: {1} damage per second against all of them.": "นับกับศัตรู {0} ตัวที่วางไว้ในเครื่องจำลองด้วย: ความเสียหาย {1} ต่อวินาทีต่อพวกมันทั้งหมด"
+ "Also counted against the {0} enemies placed in the Simulator: {1} damage per second against all of them.": "นับกับศัตรู {0} ตัวที่วางไว้ในเครื่องจำลองด้วย: ความเสียหาย {1} ต่อวินาทีต่อพวกมันทั้งหมด",
+ "{0} fits with the Spirit of the gear (amulet, body armour): {1} Spirit in all.": "{0} ใช้ได้ด้วยพลังวิญญาณจากอุปกรณ์ (สร้อย, เสื้อเกราะ): พลังวิญญาณรวม {1}"
 }

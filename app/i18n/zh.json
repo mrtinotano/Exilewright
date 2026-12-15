@@ -1187,5 +1187,6 @@
  "{0} on an enemy with {1} (ticked in the Conditions), which it consumes: {2} DPS, at most one use a second.": "對處於{1}的敵人的{0}（已在「條件」中勾選，並會消耗）：{2} DPS，每秒最多一次使用。",
  "How to connect an AI, step by step": "如何連線 AI（逐步說明）",
  "Use {0} and hold it to enter {1}, then {2} from it, in turn: {3} damage per second against one enemy.": "使用{0}並按住以進入{1}，然後從中使用{2}，輪流進行：對單一敵人每秒 {3} 傷害。",
- "Also counted against the {0} enemies placed in the Simulator: {1} damage per second against all of them.": "也對模擬器中放置的 {0} 個敵人計算：對他們全部每秒 {1} 傷害。"
+ "Also counted against the {0} enemies placed in the Simulator: {1} damage per second against all of them.": "也對模擬器中放置的 {0} 個敵人計算：對他們全部每秒 {1} 傷害。",
+ "{0} fits with the Spirit of the gear (amulet, body armour): {1} Spirit in all.": "{0} 靠裝備（項鍊、胸甲）的精魂放得下：總共 {1} 精魂。"
 }

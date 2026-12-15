@@ -1187,5 +1187,6 @@
  "{0} on an enemy with {1} (ticked in the Conditions), which it consumes: {2} DPS, at most one use a second.": "{1} 상태인 적에게 {0} (조건에 체크됨, 그것을 소모): {2} DPS, 초당 최대 1회 사용.",
  "How to connect an AI, step by step": "AI 연결 방법 단계별 안내",
  "Use {0} and hold it to enter {1}, then {2} from it, in turn: {3} damage per second against one enemy.": "{0}을(를) 사용하고 누르고 있어 {1}에 들어간 뒤, 거기서 {2}을(를) 번갈아 사용: 적 하나에 초당 {3} 피해.",
- "Also counted against the {0} enemies placed in the Simulator: {1} damage per second against all of them.": "시뮬레이터에 배치한 적 {0}명에게도 계산: 그들 모두에게 초당 {1} 피해."
+ "Also counted against the {0} enemies placed in the Simulator: {1} damage per second against all of them.": "시뮬레이터에 배치한 적 {0}명에게도 계산: 그들 모두에게 초당 {1} 피해.",
+ "{0} fits with the Spirit of the gear (amulet, body armour): {1} Spirit in all.": "{0}은(는) 장비(목걸이, 갑옷)의 정신력으로 들어갑니다: 정신력 총 {1}."
 }

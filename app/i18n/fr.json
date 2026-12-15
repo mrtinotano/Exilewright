@@ -1187,5 +1187,6 @@
  "{0} on an enemy with {1} (ticked in the Conditions), which it consumes: {2} DPS, at most one use a second.": "{0} sur un ennemi affecté par {1} (coché dans les Conditions), qu'elle consume : {2} DPS, au plus une utilisation par seconde.",
  "How to connect an AI, step by step": "Connecter une IA, étape par étape",
  "Use {0} and hold it to enter {1}, then {2} from it, in turn: {3} damage per second against one enemy.": "Utilisez {0} et maintenez-le pour entrer en {1}, puis {2} depuis celle-ci, tour à tour : {3} dégâts par seconde contre un ennemi.",
- "Also counted against the {0} enemies placed in the Simulator: {1} damage per second against all of them.": "Également compté contre les {0} ennemis placés dans le Simulateur : {1} dégâts par seconde contre eux tous."
+ "Also counted against the {0} enemies placed in the Simulator: {1} damage per second against all of them.": "Également compté contre les {0} ennemis placés dans le Simulateur : {1} dégâts par seconde contre eux tous.",
+ "{0} fits with the Spirit of the gear (amulet, body armour): {1} Spirit in all.": "{0} tient grâce à l'Esprit de l'équipement (amulette, armure de torse) : {1} d'Esprit au total."
 }

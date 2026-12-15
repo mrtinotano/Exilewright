@@ -7,7 +7,7 @@ import { t, esc, tn, fmt, termOf } from './i18n.js';
 import { OBJECTIVES, score, whyNot, optimizeTree, bestSupports, windowGoals, foe, infused, perUse, PART_STATE, STATE_COND } from './optimize.js';
 import { GEM, colour, supportText, tabName } from './skills.js';
 import { SK } from './skilldata.js';
-import { usedBy, skill, curseLimit, condsIn, subsOf, dealt, character, requiredLevel, spentOf, attributes, typeSets, metaAdds, fitsGem, reservation, recovery } from './calc.js';
+import { usedBy, skill, curseLimit, condsIn, subsOf, dealt, character, requiredLevel, spentOf, attributes, typeSets, metaAdds, fitsGem, reservation, recovery, ailUptime } from './calc.js';
 import { SLOTS, baseOf, classOf, slotClasses, slotOpen, flaskOf, flaskLabel, wear, priceLines, affixLines, uniqueLines, modsOf, unmet, radiusOf, newItem, uniqueName, pickSkill, itemImg, JEWEL_UNIQUES, basesFor, rollable, statsOf, isShield, offhandFits } from './items.js';
 import { diff, impactHtml, impactList } from './impact.js';
 import { K as MON_K } from './enemies.js';
@@ -72,6 +72,9 @@ export function initOpt(el, ctx) {
   // the states the skill keeps up itself while it hits (S.states): enemies with the ailments its hits can inflict, and
   // having just used it (hit, attacked or cast, a Critical Hit when it can deal one). Counted as met, as the Conditions of
   // the Skills tab once ticked (the build creator ticks them); one the player set there (even unticked) stays theirs
+  // an elemental ailment when its hits deal that element's damage; the build creator's finished build keeps only those
+  // its hits keep on the enemy at least half the time (ailKeep, set by surprise(); null: all)
+  let ailKeep = null;
   const AIL_STATE = { shock: ['lightning', 'Shocked', 'ShockedEnemyRecently'], ignite: ['fire', 'Ignited', 'Burning', 'IgnitedEnemyRecently'], chill: ['cold', 'Chilled', 'ChilledEnemyRecently'] };
   // kept by what they come from: the gem and its supports, the weapons, and the passives' and gear's ailment chances and
   // damage gained or converted (ponytail: another stat that changes them, a tree keystone that stops Critical Hits, is missed)
@@ -83,7 +86,7 @@ export function initOpt(el, ctx) {
     return stateMemo.get(key); };
   const heldBy = (z, sum, g) => { const s = skill(g.of || g, z, sum), K = []; if (s.avg == null) return K;
     const H = s.hits || {}, A = s.ail || {}, T = GEM[(g.of || g).name]?.tags || [];
-    for (const [a, [el, ...ks]] of Object.entries(AIL_STATE)) if (H[el]?.[1] > 0 && !A.never?.[a]) K.push(...ks.map(k => /Recently$/.test(k) ? k : 'enemy:' + k));
+    for (const [a, [el, ...ks]] of Object.entries(AIL_STATE)) if (H[el]?.[1] > 0 && !A.never?.[a] && (!ailKeep || ailKeep.has(a))) K.push(...ks.map(k => /Recently$/.test(k) ? k : 'enemy:' + k));
     if (A.bleed > 0) K.push('enemy:Bleeding');
     if (A.poison > 0 && !A.never?.poison) K.push('enemy:Poisoned');
     if (K.length) K.push('enemy:Ailing');
@@ -533,7 +536,8 @@ export function initOpt(el, ctx) {
   const SOCKETS = Object.keys(ctx.N).filter(id => ctx.N[id].type === 'jewel' && !ctx.N[id].ascendancy && !ctx.N[id].granted);
   const JEWELS = basesFor('jewel').filter(x => x.level <= LEVEL && !x.tags.includes('not_for_sale') && !radiusOf(newItem(x.name)));
   const plusOf = (a, o) => { const s = { ...a }; for (const k in o) s[k] = (s[k] || 0) + o[k]; return s; };
-  const gemOf = name => ({ name, level: 20, meta: '', supports: [], sockets: SK.max_support_sockets || 5 });
+  // at level 20 with 20% quality when its quality does something (note: Gemcutter's Prisms' most, the game's 20%; 23 only by corrupting it)
+  const gemOf = name => ({ name, level: 20, ...SK.skills[name]?.quality ? { quality: 20 } : {}, meta: '', supports: [], sockets: SK.max_support_sockets || 5 });
   const BAL = { key: 'mix', sub: '' };
   // the skill's mana: what it spends a second (its cost after supports and gear, by its uses a second; a sustained skill's
   // is a second already), what regeneration gives back (calc.js recovery) and what its hits leech, as the simulator's
@@ -623,6 +627,24 @@ export function initOpt(el, ctx) {
       await breath();
     }
   }
+  // the "+# to Spirit" of the base in `slot`: of its modifiers, the one that gives the character the most Spirit (null: none)
+  const spiritMods = new Map();
+  const spiritOf = (z, slot) => { const it = z.items[slot]; if (!it) return null;
+    if (!spiritMods.has(it.base)) { const keep = z.items, at = list => { z.items = { ...keep, [slot]: { ...it, mods: list } }; return character(z, ctx.sumOf(z)).spirit || 0; };
+      try { const s0 = at([]); let top = null, tv = 0; for (const m of rollable(it.base)) { const v = at([{ id: m.id, values: [...m.values] }]) - s0; if (v > tv) { tv = v; top = m; } } spiritMods.set(it.base, top); } finally { z.items = keep; } }
+    return spiritMods.get(it.base); };
+  // the gear of z with Spirit added to the amulet, the body armour or both, each way it can take it, that leaves room for
+  // the buffs z has (ponytail: a modifier of its kind replaced only when the item has three; one already giving Spirit: left as it is)
+  function* spiritRoom(z) {
+    const ways = slot => { const it = z.items[slot], m = spiritOf(z, slot); if (!m) return [];
+      const kind = new Map(rollable(it.base).map(r => [r.id, r])), mine = it.mods || [], add = { id: m.id, values: [...m.values] };
+      if (mine.some(x => kind.get(x.id)?.family === m.family)) return [];
+      const same = mine.filter(x => kind.get(x.id)?.affix === m.affix);
+      return (same.length < 3 ? [[...mine, add]] : same.map(x => mine.map(y => y === x ? add : y))).map(mods => ({ ...it, mods })); };
+    const keep = z.items, A = ways('amulet'), B = ways('body');
+    for (const items of [...A.map(a => ({ ...keep, amulet: a })), ...B.map(c => ({ ...keep, body: c })), ...A.flatMap(a => B.map(c => ({ ...keep, amulet: a, body: c })))]) {
+      z.items = items; const ok = roomOf(z) >= 0; z.items = keep; if (ok) yield items; }
+  }
   // the base of `slot` among `bases` that raises f the most, then its modifiers
   async function dress(z, slot, bases, f) {
     const had = slot === 'weapon' && z.items.weapon;
@@ -664,6 +686,7 @@ export function initOpt(el, ctx) {
     veil.say(want ? t('Picking a weapon and a class…') : t('Picking a class, a skill and a weapon…'));
     // the skills, and the weapon of their kinds that deals damage to the most of them, the most (on a class start: no tree yet)
     let gs = null, shields = null, weapon = null, D = [];
+    ailKeep = null; stateMemo.clear();
     const why = { weapons: [], ascs: [], buffs: [], curses: [], partners: [], metas: [] };   // what each choice was made from, for explain()
     const tries = want ? [want.names] : SKILLS.map(x => [Math.random(), x]).sort((p, q) => p[0] - q[0]).map(x => [x[1].name]);
     for (const names of tries) {
@@ -744,15 +767,20 @@ export function initOpt(el, ctx) {
     }
     // the passive tree: each step walks to the 80 useful passives that give the most per point (all of them took about
     // three times as long for the same tree or a worse one, on Hexblast and Toxic Growth)
+    // then the gear; with the build made, the elemental ailments counted that its hits do not keep on the enemy at least
+    // half the time (calc.js ailUptime; note: the planner's half, at the finished build's damage: Ignite from a 3% chance a
+    // hit) are no longer counted, and the tree and the gear are made again without them, once
+    let z; const f = () => F(z);
+    for (let pass = 0; ; pass++) {
     const r = await optimizeTree({ tree: ctx.tree, b, base: s0, root: ctx.rootOf(b), jewels: ctx.jewels(b), f: s => all(b, s), points: POINTS, pref: colour(GEM[g.name]) || 'str', stop: () => me.stop, top: 80,
       tick: p => { veil.say(t('{0} of {1} points placed…', p.spent, POINTS)); return breath(); } });
     if (me.stop) return null;
-    const z = withPath(b, r, false); z.level = LEVEL; z.gems = [...gs, ...b.gems.filter(h => h.name === b.stance || why.partners.some(([n]) => n === h.name))];
+    z = withPath(b, r, false); z.level = LEVEL; z.gems = [...gs, ...b.gems.filter(h => h.name === b.stance || why.partners.some(([n]) => n === h.name))];
     const taken = new Set(ctx.sockets(z));   // the jewels of the sockets the tree did not take go
     z.items = Object.fromEntries(Object.entries(z.items).filter(([k]) => !k.startsWith('jewel:') || taken.has(k.slice(6))));
     // the gear, for what the tree's attributes can wear
     veil.say(t('Picking the supports and the gear…'));
-    const A = attributes(ctx.sumOf(z), z.asc), f = () => F(z), cls = classOf(z.items.weapon);
+    const A = attributes(ctx.sumOf(z), z.asc), cls = classOf(z.items.weapon);
     if (cls) await dress(z, 'weapon', tops(wearable('weapon', A).filter(x => x.class === cls)), f);
     if (z.items.weapon) await dress(z, 'offhand', offsFor(z.items.weapon, shields, A), f);
     for (const s of ['body', 'helmet', 'gloves', 'boots']) { await dress(z, s, tops(wearable(s, A)), f); if (me.stop) return null; }
@@ -761,6 +789,11 @@ export function initOpt(el, ctx) {
     // each jewel's modifiers again in its own socket, for the build as it is now (what the gear gives already counts less)
     for (const k of Object.keys(z.items).filter(k => k.startsWith('jewel:'))) { z.items = { ...z.items, [k]: newItem(z.items[k].base) }; await mods(z, k, f, 2); if (me.stop) return null; }
     if (!(dps(z, g) > 0)) return null;
+    const sz = ctx.sumOf(z), was = new Set(), now = new Set();
+    for (const h of D) { const x = skill(h, z, sz); for (const [a, [el]] of Object.entries(AIL_STATE)) if (x.hits?.[el]?.[1] > 0 && !x.ail?.never?.[a] && (!ailKeep || ailKeep.has(a))) { was.add(a); if (ailUptime(x, z, a) >= .5) now.add(a); } }
+    if (pass || now.size === was.size) break;
+    ailKeep = now; stateMemo.clear();
+    }
     // no movement skill: the character walks and dodge rolls, and its skills move it as they do
     // the persistent buffs the Spirit holds: one at a time, the one that raises Balanced the most; then, for what the
     // calculation cannot weigh, the one that shares the most with the skill (synergy), if it does not lower Balanced
@@ -776,6 +809,20 @@ export function initOpt(el, ctx) {
       }
       if (!top) break;
       z.gems.push(top); why.buffs.push([top.name, by]); await breath();
+    }
+    // Spirit from the gear for a buff the Spirit left out: the amulet's or the body armour's "+# to Spirit" (the one of its
+    // base that gives the most), in place of a modifier of its kind when it has no room for one; the buff and the Spirit
+    // that raise Balanced the most, while one does
+    for (;;) {
+      let top = null, tv = f();
+      for (const x of BUFFS) {
+        if (z.gems.some(y => y.name === x.name) || !usable(z, x.name)) continue;
+        const keep = z.items; z.gems.push(gemOf(x.name));
+        try { for (const items of spiritRoom(z)) { z.items = items; const v = f(); if (above(v, tv)) { tv = v; top = [z.gems.at(-1), items]; } } } finally { z.gems.pop(); z.items = keep; }
+        await breath(); if (me.stop) return null;
+      }
+      if (!top) break;
+      z.gems.push(top[0]); z.items = top[1]; why.buffs.push([top[0].name, 'spirit']);
     }
     // against the Simulator's enemy (foe()): curses, one at a time while the curse limit has room, the one that raises
     // Balanced the most (optimize.js cursedFoe: they lower its resistances and armour); with no enemy they lower nothing
@@ -842,6 +889,8 @@ export function initOpt(el, ctx) {
     // piece (several skills: what all of them lack, until none does)
     const fk = () => { const sum = ctx.sumOf(z), ks = D.map(h => kept(z, sum, h)), neg = ks.filter(v => v < 0); return neg.length ? neg.reduce((s, v) => s + v, 0) : geo(ks); }, short = () => fk() < 0;
     for (const s of ['amulet', 'ring1', 'ring2', 'belt', 'helmet', 'gloves', 'boots', 'body']) { if (!short()) break; await dress(z, s, ['amulet', 'ring1', 'ring2', 'belt'].includes(s) ? wearable(s) : tops(wearable(s, A)), fk); if (me.stop) return null; }
+    // a buff the gear made up again for the mana left without its Spirit counts nothing: out, the last added first
+    for (const [n] of [...why.buffs].reverse()) { if (roomOf(z) >= 0) break; z.gems = z.gems.filter(h => h.name !== n); why.buffs = why.buffs.filter(x => x[0] !== n); }
     // the mana has to last: one whose regeneration and leech still do not cover a skill's cost is not kept by Surprise me!
     // (another skill is tried); the build creator keeps it and says so
     const sum = ctx.sumOf(z), dry = D.filter(h => { const m = manaOf(z, sum, h); return above(m.spend, m.regen + m.leech); });
@@ -862,16 +911,18 @@ export function initOpt(el, ctx) {
     const P = [t('How it plays')], W = [t('Why it was made this way')], dot = s => '• ' + s;
     // how it plays: each skill's damage and its kinds, the buffs, moving, the character; the mana only when it runs out
     for (const h of D) {
-      const r = skill(h, z, sum), mid = Object.entries(r.hits || {}).map(([k, x]) => [k, (x[0] + x[1]) / 2]).filter(x => x[1] > 0), all = mid.reduce((a, x) => a + x[1], 0);
-      P.push(t('{0}: {1} damage per second', name(h.name), fmt(dps(z, h), 0)) + (all ? ' (' + mid.sort((p, q) => q[1] - p[1]).slice(0, 3).map(([k, v]) => `${fmt(v / all * 100, 0)}% ${t(k[0].toUpperCase() + k.slice(1))}`).join(', ') + ')' : ''));
+      const r = skill(h, z, sum), mid = Object.entries(r.hits || {}).map(([k, x]) => [k, (x[0] + x[1]) / 2]).filter(x => x[1] > 0), all = mid.reduce((a, x) => a + x[1], 0), shown = mid.filter(x => x[1] >= all / 100);
+      P.push(t('{0}: {1} damage per second', name(h.name), fmt(dps(z, h), 0)) + (all ? ' (' + shown.sort((p, q) => q[1] - p[1]).map(([k, v]) => `${fmt(v / all * 100, 0)}% ${t(k[0].toUpperCase() + k.slice(1))}`).join(', ') + ')' : ''));
       for (const y of infused(r, h, z, sum, foe())) P.push(t('{0} consumes a {1} Infusion in {2} of its uses: the {3} {5} leaves of its {4}.', name(h.name), t(y.el[0].toUpperCase() + y.el.slice(1)), pc(y.p), termOf('Remnant'), termOf({ cold: 'Freeze', fire: 'Ignite', lightning: 'Shock' }[y.el]), name('Siphon Elements')));
     }
     const RS = z.stance && fromStance(z, sum, g);
     if (RS) P.push(t('Use {0} and hold it to enter {1}, then {2} from it, in turn: {3} damage per second against one enemy.', name(z.stance), termOf('ReadyStance'), name(g.name), fmt(RS[0], 0)));
     if (PK) { const s = skill(g, z, sum), v = RS ? RS[1] : (s.dps || 0) * hitsIn(PK, z, sum, g, s);
       P.push(t('Also counted against the {0} enemies placed in the Simulator: {1} damage per second against all of them.', PK.length, fmt(v, 0))); }
-    const bv = new Map(buffs.filter(x => x[1] === 'value').map(([n]) => [n, lost({ gems: z.gems.filter(x => x.name !== n) })]));
+    const bv = new Map(buffs.filter(x => x[1] !== 'synergy').map(([n]) => [n, lost({ gems: z.gems.filter(x => x.name !== n) })]));
     if (buffs.length) P.push(t('Kept on by your Spirit: {0}.', list(buffs.map(([n]) => name(n) + (bv.get(n) > 0 ? ` +${pc(bv.get(n))}` : '')))));
+    const more = buffs.filter(x => x[1] === 'spirit').map(([n]) => name(n)), sp = character(z, sum).spirit || 0;
+    if (more.length) P.push(t('{0} fits with the Spirit of the gear (amulet, body armour): {1} Spirit in all.', list(more), fmt(sp, 0)));
     if (curses.length) P.push(t('Curse {0}, the Simulator\'s enemy, with {1}: it lowers its resistances.', foe()?.name || '', list(curses.map(n => { const x = lost({ gems: z.gems.filter(h => h.name !== n) }); return name(n) + (x > 0 ? ` +${pc(x)}` : ''); }))));
     for (const [m, n] of metas) { const x = lost({ gems: z.gems.filter(h => h.name !== m && h.name !== n) });
       P.push(t('Put {0} in {1}: what your skills do against {2} fills its Energy and it triggers it{3}.', name(n), name(m), foe()?.name || '', x > 0 ? ` +${pc(x)}` : '')); }

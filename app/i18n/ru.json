@@ -1187,5 +1187,6 @@
  "{0} on an enemy with {1} (ticked in the Conditions), which it consumes: {2} DPS, at most one use a second.": "{0} по врагу с эффектом {1} (отмечено в Условиях), который поглощается: {2} DPS, не чаще одного применения в секунду.",
  "How to connect an AI, step by step": "Как подключить ИИ: пошагово",
  "Use {0} and hold it to enter {1}, then {2} from it, in turn: {3} damage per second against one enemy.": "Используйте {0} и удерживайте, чтобы войти в {1}, затем {2} из неё, по очереди: {3} урона в секунду по одному врагу.",
- "Also counted against the {0} enemies placed in the Simulator: {1} damage per second against all of them.": "Также учтено против {0} врагов, расставленных в симуляторе: {1} урона в секунду по всем им."
+ "Also counted against the {0} enemies placed in the Simulator: {1} damage per second against all of them.": "Также учтено против {0} врагов, расставленных в симуляторе: {1} урона в секунду по всем им.",
+ "{0} fits with the Spirit of the gear (amulet, body armour): {1} Spirit in all.": "{0} помещается благодаря духу снаряжения (амулет, нательный доспех): всего {1} духа."
 }

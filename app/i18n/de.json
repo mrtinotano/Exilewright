@@ -1187,5 +1187,6 @@
  "{0} on an enemy with {1} (ticked in the Conditions), which it consumes: {2} DPS, at most one use a second.": "{0} gegen einen Gegner mit {1} (in den Bedingungen angehakt), das verbraucht wird: {2} DPS, höchstens eine Verwendung pro Sekunde.",
  "How to connect an AI, step by step": "Eine KI verbinden, Schritt für Schritt",
  "Use {0} and hold it to enter {1}, then {2} from it, in turn: {3} damage per second against one enemy.": "Nutze {0} und halte es, um in {1} zu gehen, dann {2} daraus, im Wechsel: {3} Schaden pro Sekunde gegen einen Gegner.",
- "Also counted against the {0} enemies placed in the Simulator: {1} damage per second against all of them.": "Auch gegen die {0} im Simulator platzierten Gegner gezählt: {1} Schaden pro Sekunde gegen alle zusammen."
+ "Also counted against the {0} enemies placed in the Simulator: {1} damage per second against all of them.": "Auch gegen die {0} im Simulator platzierten Gegner gezählt: {1} Schaden pro Sekunde gegen alle zusammen.",
+ "{0} fits with the Spirit of the gear (amulet, body armour): {1} Spirit in all.": "{0} passt mit dem Willen der Ausrüstung (Amulett, Körperrüstung): {1} Wille insgesamt."
 }
