@@ -7,8 +7,8 @@ import { t, esc, tn, fmt, termOf } from './i18n.js';
 import { OBJECTIVES, score, whyNot, optimizeTree, bestSupports, windowGoals, foe, infused, perUse, PART_STATE, STATE_COND } from './optimize.js';
 import { GEM, colour, supportText, tabName } from './skills.js';
 import { SK } from './skilldata.js';
-import { usedBy, skill, curseLimit, condsIn, subsOf, dealt, character, requiredLevel, spentOf, attributes, typeSets, metaAdds, fitsGem, reservation, recovery, ailUptime } from './calc.js';
-import { SLOTS, baseOf, classOf, slotClasses, slotOpen, flaskOf, flaskLabel, wear, priceLines, affixLines, uniqueLines, modsOf, unmet, radiusOf, newItem, uniqueName, pickSkill, itemImg, JEWEL_UNIQUES, basesFor, rollable, statsOf, isShield, offhandFits } from './items.js';
+import { usedBy, skill, curseLimit, condsIn, subsOf, dealt, character, requiredLevel, spentOf, attributes, typeSets, metaAdds, fitsGem, reservation, recovery, ailUptime, reqRules } from './calc.js';
+import { SLOTS, baseOf, classOf, slotClasses, slotOpen, flaskOf, flaskLabel, wear, priceLines, affixLines, uniqueLines, modsOf, unmet, radiusOf, newItem, uniqueName, pickSkill, itemImg, JEWEL_UNIQUES, basesFor, rollable, statsOf, isShield, offhandFits, needOf, haveFor } from './items.js';
 import { diff, impactHtml, impactList } from './impact.js';
 import { K as MON_K } from './enemies.js';
 import { stored, put, ask } from './settings.js';
@@ -496,7 +496,8 @@ export function initOpt(el, ctx) {
   const LEVEL = 100;   // every passive point the game gives
   const POINTS = (() => { let k = 0; while (k < ctx.total && requiredLevel(k + 1) <= LEVEL) k++; return k; })();
   const CASTER = ['Wands', 'Staves', 'Sceptres'];   // a skill with no weapon of its own (a spell, a minion): what a caster holds
-  const canWear = (x, A) => !A || Object.entries(x.req || {}).every(([k, n]) => n <= (A[k] || 0));
+  const attrsOf = (sum, asc) => ({ ...attributes(sum, asc), ...reqRules(sum) });   // the attributes and the rules requirements go by (Giant's Blood)
+  const canWear = (x, A) => !A || Object.entries(x.req || {}).every(([k, n]) => needOf(A, k, n, { base: x.name }) <= haveFor(A, k, { base: x.name }));   // the game's rule (items.js needOf: Giant's Blood triples a martial weapon's)
   const wearable = (slot, A) => basesFor(slot).filter(x => x.level <= LEVEL && canWear(x, A));
   // the highest base of each kind of a list (a class; armour, evasion, energy shield and their mixes), as items.js affixLines
   const tops = L => { const m = new Map(), k = x => x.class + '|' + x.tags.filter(y => !/_basetype$|^runeforged$|^default$/.test(y)).sort();
@@ -691,7 +692,7 @@ export function initOpt(el, ctx) {
     for (const names of tries) {
       const A = names.map(armsFor).filter(Boolean); if (!A.length) continue;
       const sh = [...new Set(A.flatMap(a => a.shields || []))], W = [...new Map(A.flatMap(a => a.weapons).map(w => [w.name, w])).values()];
-      const hs = names.map(gemOf), b = { ...ctx.blank(), level: LEVEL, gems: hs };
+      const hs = names.map(n => ({ ...gemOf(n), ...want?.subs?.[n] && { sub: want.subs[n] } })), b = { ...ctx.blank(), level: LEVEL, gems: hs };   // sub: the one of its skills the build is made for (optimize.js damage)
       let top = null; const kinds = new Map();   // each kind of weapon at its best
       for (const w of W.length ? W : [null]) {
         b.items = armed(w, sh.length ? sh : null);
@@ -769,9 +770,22 @@ export function initOpt(el, ctx) {
     // then the gear; with the build made, the elemental ailments counted that its hits do not keep on the enemy at least
     // half the time (calc.js ailUptime; note: the planner's half, at the finished build's damage: Ignite from a 3% chance a
     // hit) are no longer counted, and the tree and the gear are made again without them, once
+    // dual wielding (the game's: the hands alternate, each use with one weapon): the weapon twice, the same in both hands, when
+    // no shield is needed and its kind can be held in each (maces, swords, axes, daggers; the two-handed ones with Giant's
+    // Blood). With one that raises the build, the tree is made again weighing each sum by the better of one weapon and two
+    // (the second weapon's stats added; two-handed: only with Giant's Blood), once
+    const bare = ({ weapon, offhand, ...rest }) => rest;
+    // a weapon whose requirements the character does not meet with what it has without the weapons (items.js needOf, haveFor)
+    const heavy = (z, slot) => { const it = z.items[slot], x = baseOf(it); if (!x?.req) return false; const A = attrsOf(ctx.sumOf({ ...z, items: bare(z.items) }), z.asc);
+      return Object.entries(x.req).some(([k, n]) => needOf(A, k, n, it) > haveFor(A, k, it)); };
+    const twinOf = z => { const c = classOf(z.items.weapon) || ''; return shields || !/^(One Hand (Maces|Swords|Axes)|Daggers|Two Hand (Maces|Swords|Axes))$/.test(c) ? null
+      : { z: { ...z, items: { ...z.items, offhand: structuredClone(z.items.weapon) } }, giant: c.startsWith('Two Hand') }; };
+    const minusOf = (a, o) => Object.fromEntries(Object.keys(a).filter(k => typeof a[k] === 'number' && a[k] !== (o[k] || 0)).map(k => [k, a[k] - (o[k] || 0)]));
+    let T = null, twinTried = false;
+    const tw = s => { const v = all(b, s); return !T || T.giant && (!s.keystone_giants_blood || !canWear(baseOf(T.z.items.weapon), attrsOf(s, b.asc))) ? v : Math.max(v, all(T.z, plusOf(s, T.add))); };
     let z; const f = () => F(z);
     for (let pass = 0; ; pass++) {
-    const r = await optimizeTree({ tree: ctx.tree, b, base: s0, root: ctx.rootOf(b), jewels: ctx.jewels(b), f: s => all(b, s), points: POINTS, pref: colour(GEM[g.name]) || 'str', stop: () => me.stop, top: 80,
+    const r = await optimizeTree({ tree: ctx.tree, b, base: T?.base || s0, root: ctx.rootOf(b), jewels: ctx.jewels(b), f: tw, points: POINTS, pref: colour(GEM[g.name]) || 'str', stop: () => me.stop, top: 80,
       tick: p => { veil.say(t('{0} of {1} points placed…', p.spent, POINTS)); return breath(); } });
     if (me.stop) return null;
     z = withPath(b, r, false); z.level = LEVEL; z.gems = [...gs, ...b.gems.filter(h => h.name === b.stance || why.partners.some(([n]) => n === h.name))];
@@ -779,9 +793,10 @@ export function initOpt(el, ctx) {
     z.items = Object.fromEntries(Object.entries(z.items).filter(([k]) => !k.startsWith('jewel:') || taken.has(k.slice(6))));
     // the gear, for what the tree's attributes can wear
     veil.say(t('Picking the supports and the gear…'));
-    const A = attributes(ctx.sumOf(z), z.asc), cls = classOf(z.items.weapon);
+    const A = attrsOf(ctx.sumOf({ ...z, items: bare(z.items) }), z.asc), cls = classOf(z.items.weapon);   // without the weapons' own attributes: the game does not count an item's for itself
     if (cls) await dress(z, 'weapon', tops(wearable('weapon', A).filter(x => x.class === cls)), f);
     if (z.items.weapon) await dress(z, 'offhand', offsFor(z.items.weapon, shields, A), f);
+    { const W = twinOf(z); if (W && (!W.giant || ctx.sumOf(z).keystone_giants_blood) && canWear(baseOf(z.items.weapon), A) && above(F(W.z), F(z))) z.items = W.z.items; }   // the weapon in both hands when it raises the build
     for (const s of ['body', 'helmet', 'gloves', 'boots']) { await dress(z, s, tops(wearable(s, A)), f); if (me.stop) return null; }
     for (const s of ['amulet', 'ring1', 'ring2', 'belt']) { await dress(z, s, wearable(s), f); if (me.stop) return null; }
     for (const s of ['flask1', 'flask2']) { const L = wearable(s), m = Math.max(...L.map(x => x.level)); z.items = { ...z.items, [s]: newItem(L.find(x => x.level === m).name) }; }
@@ -790,8 +805,13 @@ export function initOpt(el, ctx) {
     if (!(dps(z, g) > 0)) return null;
     const sz = ctx.sumOf(z), was = new Set(), now = new Set();
     for (const h of D) { const x = skill(h, z, sz); for (const [a, [el]] of Object.entries(AIL_STATE)) if (x.hits?.[el]?.[1] > 0 && !x.ail?.never?.[a] && (!ailKeep || ailKeep.has(a))) { was.add(a); if (ailUptime(x, z, a) >= .5) now.add(a); } }
-    if (pass || now.size === was.size) break;
-    ailKeep = now; stateMemo.clear();
+    // two weapons not held yet that would raise the build (Giant's Blood taken for the test): the tree again, weighing them
+    const W = !twinTried && classOf(z.items.offhand) !== classOf(z.items.weapon) && twinOf(z);
+    const twin = W && above(all(W.z, W.giant ? plusOf(ctx.sumOf(W.z), { keystone_giants_blood: 1 }) : ctx.sumOf(W.z)), F(z));
+    if (twin) { twinTried = true; b = { ...b, items: { ...b.items, weapon: z.items.weapon } }; const bw = { ...b, items: { ...b.items, offhand: structuredClone(z.items.weapon) } };
+      T = { z: bw, giant: W.giant, base: ctx.sumOf(b) }; T.add = minusOf(ctx.sumOf(bw), T.base); }
+    if (pass > 1 || !twin && (pass || now.size === was.size)) break;
+    if (now.size !== was.size) { ailKeep = now; stateMemo.clear(); }
     }
     // no movement skill: the character walks and dodge rolls, and its skills move it as they do
     // the persistent buffs the Spirit holds: one at a time, the one that raises Balanced the most; then, for what the
@@ -888,11 +908,14 @@ export function initOpt(el, ctx) {
     // piece (several skills: what all of them lack, until none does)
     const fk = () => { const r = roomOf(z); if (r < 0) return -1e12 + r;   // never at the cost of the Spirit the buffs taken hold
       const sum = ctx.sumOf(z), ks = D.map(h => kept(z, sum, h)), neg = ks.filter(v => v < 0); return neg.length ? neg.reduce((s, v) => s + v, 0) : geo(ks); }, short = () => fk() < 0;
-    for (const s of ['amulet', 'ring1', 'ring2', 'belt', 'helmet', 'gloves', 'boots', 'body']) { if (!short()) break; await dress(z, s, ['amulet', 'ring1', 'ring2', 'belt'].includes(s) ? wearable(s) : tops(wearable(s, A)), fk); if (me.stop) return null; }
+    for (const s of ['amulet', 'ring1', 'ring2', 'belt', 'helmet', 'gloves', 'boots', 'body']) { if (!short()) break; await dress(z, s, ['amulet', 'ring1', 'ring2', 'belt'].includes(s) ? wearable(s) : tops(wearable(s, attrsOf(ctx.sumOf(z), z.asc))), fk); if (me.stop) return null; }
     // still short: the supports of the skills that lack it picked again for the mana (Efficiency, a cheaper one)
     for (const h of D) { if (!short()) break; if (kept(z, ctx.sumOf(z), h) < 0) { await supportsFor(z, h, me, x => kept(z, ctx.sumOf(z), x)); if (me.stop) return null; } }
     // a buff the gear made up again for the mana left without its Spirit counts nothing: out, the last added first
     for (const [n] of [...why.buffs].reverse()) { if (roomOf(z) >= 0) break; z.gems = z.gems.filter(h => h.name !== n); why.buffs = why.buffs.filter(x => x[0] !== n); }
+    // two two-handed weapons whose tripled requirements the gear made up again no longer meets: one weapon, and Giant's Blood off
+    if (classOf(z.items.offhand) === classOf(z.items.weapon) && ctx.sumOf(z).keystone_giants_blood && (heavy(z, 'weapon') || heavy(z, 'offhand'))) {
+      z.items = { ...z.items }; delete z.items.offhand; ctx.setNodes(z, z.nodes.filter(id => !ctx.N[id]?.stats?.keystone_giants_blood)); }
     // the mana has to last: one whose regeneration and leech still do not cover a skill's cost is not kept by Surprise me!
     // (another skill is tried); the build creator keeps it and says so
     const sum = ctx.sumOf(z), dry = D.filter(h => { const m = manaOf(z, sum, h); return above(m.spend, m.regen + m.leech); });
@@ -902,6 +925,7 @@ export function initOpt(el, ctx) {
     const held = [...new Set(D.flatMap(h => statesOf(z, sum, h)))];
     z.conds = { ...Object.fromEntries(held.map(k => [k, true])), ...z.conds };
     z.notes = explain(z, { ...why, gs, D, g, F, pick, dry, held });
+    for (const h of z.gems) delete h.sub;
     return z;
   }
   // what the build creator made and why, in the build's notes: how it plays, and each choice with the numbers it was made
@@ -913,9 +937,10 @@ export function initOpt(el, ctx) {
     const P = [t('How it plays')], W = [t('Why it was made this way')], dot = s => '• ' + s;
     // how it plays: each skill's damage and its kinds, the buffs, moving, the character; the mana only when it runs out
     for (const h of D) {
-      const r = skill(h, z, sum), mid = Object.entries(r.hits || {}).map(([k, x]) => [k, (x[0] + x[1]) / 2]).filter(x => x[1] > 0), all = mid.reduce((a, x) => a + x[1], 0), shown = mid.filter(x => x[1] >= all / 100);
-      P.push(t('{0}: {1} damage per second', name(h.name), fmt(dps(z, h), 0)) + (all ? ' (' + shown.sort((p, q) => q[1] - p[1]).map(([k, v]) => `${fmt(v / all * 100, 0)}% ${t(k[0].toUpperCase() + k.slice(1))}`).join(', ') + ')' : ''));
-      for (const y of infused(r, h, z, sum, foe())) P.push(t('{0} consumes a {1} Infusion in {2} of its uses: the {3} {5} leaves of its {4}.', name(h.name), t(y.el[0].toUpperCase() + y.el.slice(1)), pc(y.p), termOf('Remnant'), termOf({ cold: 'Freeze', fire: 'Ignite', lightning: 'Shock' }[y.el]), name('Siphon Elements')));
+      const r0 = skill(h, z, sum), X = h.sub && subsOf(h, r0).find(y => y.key === h.sub), r = X?.s || r0, mid = Object.entries(r.hits || {}).map(([k, x]) => [k, (x[0] + x[1]) / 2]).filter(x => x[1] > 0), all = mid.reduce((a, x) => a + x[1], 0), shown = mid.filter(x => x[1] >= all / 100);
+      const nm = X ? `${name(h.name)} · ${tabName(X.tab, GEM[h.name])}` : name(h.name);
+      P.push(t(X && r.dps == null ? '{0}: {1} damage per hit' : '{0}: {1} damage per second', nm, fmt(dps(z, h), 0)) + (all ? ' (' + shown.sort((p, q) => q[1] - p[1]).map(([k, v]) => `${fmt(v / all * 100, 0)}% ${t(k[0].toUpperCase() + k.slice(1))}`).join(', ') + ')' : ''));
+      for (const y of infused(r0, h, z, sum, foe())) P.push(t('{0} consumes a {1} Infusion in {2} of its uses: the {3} {5} leaves of its {4}.', name(h.name), t(y.el[0].toUpperCase() + y.el.slice(1)), pc(y.p), termOf('Remnant'), termOf({ cold: 'Freeze', fire: 'Ignite', lightning: 'Shock' }[y.el]), name('Siphon Elements')));
     }
     const RS = z.stance && fromStance(z, sum, g);
     if (RS) P.push(t('Use {0} and hold it to enter {1}, then {2} from it, in turn: {3} damage per second against one enemy.', name(z.stance), termOf('ReadyStance'), name(g.name), fmt(RS[0], 0)));
@@ -937,6 +962,7 @@ export function initOpt(el, ctx) {
     // why: the weapon, the ascendancy, the passives that give the most, the supports (each by what it adds)
     const same = weapons.length > 1 && !above(weapons[0][1].v, weapons[1][1].v) && weapons[0][1].n === weapons[1][1].n;   // the weapon does not change the skills' damage (spells)
     if (z.items.weapon && weapons.length) W.push(t(same ? 'Weapon: {0} (the skills deal the same with any).' : 'Weapon: {0}, the kind that deals the skills the most damage.', t(classOf(z.items.weapon))));
+    if (z.items.weapon && classOf(z.items.offhand) === classOf(z.items.weapon)) W.push(t('One in each hand: the skills use them in turn, and {0}.', sum.keystone_giants_blood ? t('Giant\'s Blood holds a two-handed one in one hand') : t('their modifiers that do not affect the weapon alone count twice')));
     const best = Math.max(...ascs.map(x => x[1]));
     W.push(pick && !pick.startsWith('class:') ? t('{0}, {1}: as you picked.', cls, tn(asc))
       : t('Ascendancy: {0}, the best for damage and toughness', tn(asc)) + (ascs.length > 1 && best > 0 ? ` (${ascs.sort((p, q) => q[1] - p[1]).slice(0, 3).map(([a, v]) => `${tn(a)} ${fmt(Math.max(0, v) / best * 100, 0)}`).join(' · ')})` : '') + '.');
@@ -977,16 +1003,23 @@ export function initOpt(el, ctx) {
   // ---------- the Build creator tab (ctx.maker): the skills listed, the class or ascendancy, Create build; and Surprise me!
   const MK = ctx.maker;
   const PICK = Object.values(GEM).filter(x => x.kind !== 'support' && x.source === 'gem_cutting' && !x.nodes && !x.tags?.includes('meta')).sort((p, q) => tn(p).localeCompare(tn(q)));
-  S.mk = { names: [], pick: '', ...S.mk };   // as saved: only skills and choices this data still has
+  S.mk = { names: [], pick: '', subs: {}, ...S.mk };   // as saved: only skills and choices this data still has
   S.mk.names = (Array.isArray(S.mk.names) ? S.mk.names : []).filter(n => PICK.some(x => x.name === n));
   if (S.mk.pick && !ctx.ascs.some(a => S.mk.pick === a.name || S.mk.pick === 'class:' + a.class)) S.mk.pick = '';
+  // the skills of a gem that deal damage besides its own (calc.js subsOf: Ancestral Cry's Volcanic Steps and Eruption), with
+  // one of its weapons in hand: the build can be made for one of them
+  const subMemo = new Map();
+  const subsFor = n => { if (!subMemo.has(n)) { const g = gemOf(n), A = armsFor(n), b = { ...ctx.blank(), level: LEVEL, gems: [g], items: armed(A?.weapons?.[0], A?.shields) };
+    subMemo.set(n, subsOf(g, skill(g, b, ctx.sumOf(b)), true).map(y => [y.key, tabName(y.tab, GEM[n])])); } return subMemo.get(n); };
+  S.mk.subs = Object.fromEntries(Object.entries(S.mk.subs && typeof S.mk.subs === 'object' ? S.mk.subs : {}).filter(([n, k]) => S.mk.names.includes(n) && subsFor(n).some(([x]) => x === k)));
   function renderMaker() {
     const M = S.mk, classes = [...new Set(ctx.ascs.map(a => a.class))];
     MK.innerHTML = `<div class="opt"><section><h3>${t('Build creator')}</h3>
       <p class="note">${t('A new character for the skills you list: the weapon, tree, gear, buffs and supports that give them the most damage and toughness.')}</p>
       <div class="optrow"><label>${t('Skills')} <input data-mkfind list="mkGems" placeholder="${esc(t('Add a skill…'))}" autocomplete="off"></label>
         <datalist id="mkGems">${PICK.filter(x => !M.names.includes(x.name)).map(x => `<option value="${esc(tn(x))}"></option>`).join('')}</datalist></div>
-      <div class="optrow">${M.names.map((n, i) => `<span class="fchip">${esc(tn(GEM[n]))}<button data-do="mkdel" data-i="${i}" title="${esc(t('Remove'))}">✕</button></span>`).join(' ')}</div>
+      <div class="optrow">${M.names.map((n, i) => { const L = subsFor(n);
+        return `<span class="fchip">${esc(tn(GEM[n]))}${L.length ? ` <select data-mksub="${esc(n)}" title="${esc(t('The damage the build is made for'))}">${opt('', t('All its damage'), !M.subs[n])}${L.map(([k, label]) => opt(k, label, M.subs[n] === k)).join('')}</select>` : ''}<button data-do="mkdel" data-i="${i}" title="${esc(t('Remove'))}">✕</button></span>`; }).join(' ')}</div>
       <div class="optrow"><label>${t('Class and ascendancy')} <select data-mkpick>${opt('', t('The one that suits the skills best'), !M.pick)}${classes.map(c => {
         const L = ctx.ascs.filter(a => a.class === c), name = tn(L[0].class_names) || c;
         return `<optgroup label="${esc(name)}">${opt('class:' + c, t('{0}: its best ascendancy', name), M.pick === 'class:' + c)}${L.map(a => opt(a.name, tn(a), M.pick === a.name)).join('')}</optgroup>`; }).join('')}</select></label></div>
@@ -1003,11 +1036,12 @@ export function initOpt(el, ctx) {
     if (!g || S.mk.names.includes(g.name)) return;
     S.mk.names.push(g.name); keep(); mkMsg = ''; renderMaker(); MK.querySelector('[data-mkfind]')?.focus();
   };
-  MK.onchange = e => { if ('mkpick' in e.target.dataset) { S.mk.pick = e.target.value; keep(); } };
+  MK.onchange = e => { const d = e.target.dataset; if ('mkpick' in d) { S.mk.pick = e.target.value; keep(); }
+    if ('mksub' in d) { if (e.target.value) S.mk.subs[d.mksub] = e.target.value; else delete S.mk.subs[d.mksub]; keep(); } };
   MK.onclick = e => {
     const btn = e.target.closest('[data-do]'); if (!btn || btn.disabled) return;
-    if (btn.dataset.do === 'mkdel') { S.mk.names.splice(+btn.dataset.i, 1); keep(); renderMaker(); }
-    if (btn.dataset.do === 'make' && S.mk.names.length) runSurprise({ names: [...S.mk.names], pick: S.mk.pick });
+    if (btn.dataset.do === 'mkdel') { delete S.mk.subs[S.mk.names.splice(+btn.dataset.i, 1)[0]]; keep(); renderMaker(); }
+    if (btn.dataset.do === 'make' && S.mk.names.length) runSurprise({ names: [...S.mk.names], pick: S.mk.pick, subs: { ...S.mk.subs } });
     if (btn.dataset.do === 'surprise') runSurprise();
   };
 

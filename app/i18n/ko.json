@@ -1188,5 +1188,11 @@
  "How to connect an AI, step by step": "AI 연결 방법 단계별 안내",
  "Use {0} and hold it to enter {1}, then {2} from it, in turn: {3} damage per second against one enemy.": "{0}을(를) 사용하고 누르고 있어 {1}에 들어간 뒤, 거기서 {2}을(를) 번갈아 사용: 적 하나에 초당 {3} 피해.",
  "Also counted against the {0} enemies placed in the Simulator: {1} damage per second against all of them.": "시뮬레이터에 배치한 적 {0}명에게도 계산: 그들 모두에게 초당 {1} 피해.",
- "{0} fits with the Spirit of the gear (amulet, body armour): {1} Spirit in all.": "{0}은(는) 장비(목걸이, 갑옷)의 정신력으로 들어갑니다: 정신력 총 {1}."
+ "{0} fits with the Spirit of the gear (amulet, body armour): {1} Spirit in all.": "{0}은(는) 장비(목걸이, 갑옷)의 정신력으로 들어갑니다: 정신력 총 {1}.",
+ "One in each hand: the skills use them in turn, and {0}.": "양손에 하나씩: 스킬이 번갈아 사용하며, {0}.",
+ "Giant's Blood holds a two-handed one in one hand": "거인의 피로 양손 무기를 한 손에 든다",
+ "their modifiers that do not affect the weapon alone count twice": "무기에만 적용되지 않는 속성은 두 번 계산된다",
+ "The damage the build is made for": "빌드가 목표로 하는 피해",
+ "All its damage": "모든 피해",
+ "{0}: {1} damage per hit": "{0}: 타격당 피해 {1}"
 }

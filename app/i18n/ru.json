@@ -1188,5 +1188,11 @@
  "How to connect an AI, step by step": "Как подключить ИИ: пошагово",
  "Use {0} and hold it to enter {1}, then {2} from it, in turn: {3} damage per second against one enemy.": "Используйте {0} и удерживайте, чтобы войти в {1}, затем {2} из неё, по очереди: {3} урона в секунду по одному врагу.",
  "Also counted against the {0} enemies placed in the Simulator: {1} damage per second against all of them.": "Также учтено против {0} врагов, расставленных в симуляторе: {1} урона в секунду по всем им.",
- "{0} fits with the Spirit of the gear (amulet, body armour): {1} Spirit in all.": "{0} помещается благодаря духу снаряжения (амулет, нательный доспех): всего {1} духа."
+ "{0} fits with the Spirit of the gear (amulet, body armour): {1} Spirit in all.": "{0} помещается благодаря духу снаряжения (амулет, нательный доспех): всего {1} духа.",
+ "One in each hand: the skills use them in turn, and {0}.": "По одному в каждой руке: умения используют их по очереди, и {0}.",
+ "Giant's Blood holds a two-handed one in one hand": "Кровь гиганта позволяет держать двуручное в одной руке",
+ "their modifiers that do not affect the weapon alone count twice": "их модификаторы, действующие не только на оружие, считаются дважды",
+ "The damage the build is made for": "Урон, под который делается билд",
+ "All its damage": "Весь её урон",
+ "{0}: {1} damage per hit": "{0}: {1} урона за попадание"
 }

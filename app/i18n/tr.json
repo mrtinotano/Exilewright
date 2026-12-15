@@ -1188,5 +1188,11 @@
  "How to connect an AI, step by step": "Bir yapay zekâ nasıl bağlanır, adım adım",
  "Use {0} and hold it to enter {1}, then {2} from it, in turn: {3} damage per second against one enemy.": "{0} kullan ve {1} durumuna girmek için basılı tut, ardından oradan {2}, sırayla: tek düşmana saniyede {3} hasar.",
  "Also counted against the {0} enemies placed in the Simulator: {1} damage per second against all of them.": "Simülatöre yerleştirilen {0} düşmana karşı da sayılır: hepsine birden saniyede {1} hasar.",
- "{0} fits with the Spirit of the gear (amulet, body armour): {1} Spirit in all.": "{0}, ekipmanın Ruhu ile sığar (kolye, gövde zırhı): toplam {1} Ruh."
+ "{0} fits with the Spirit of the gear (amulet, body armour): {1} Spirit in all.": "{0}, ekipmanın Ruhu ile sığar (kolye, gövde zırhı): toplam {1} Ruh.",
+ "One in each hand: the skills use them in turn, and {0}.": "Her elde bir tane: beceriler sırayla kullanır ve {0}.",
+ "Giant's Blood holds a two-handed one in one hand": "Dev Kanı iki elli bir silahı tek elde tutturur",
+ "their modifiers that do not affect the weapon alone count twice": "yalnızca silahı etkilemeyen düzenleyicileri iki kez sayılır",
+ "The damage the build is made for": "Yapının hedeflediği hasar",
+ "All its damage": "Tüm hasarı",
+ "{0}: {1} damage per hit": "{0}: isabet başına {1} hasar"
 }

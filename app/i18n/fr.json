@@ -1188,5 +1188,11 @@
  "How to connect an AI, step by step": "Connecter une IA, étape par étape",
  "Use {0} and hold it to enter {1}, then {2} from it, in turn: {3} damage per second against one enemy.": "Utilisez {0} et maintenez-le pour entrer en {1}, puis {2} depuis celle-ci, tour à tour : {3} dégâts par seconde contre un ennemi.",
  "Also counted against the {0} enemies placed in the Simulator: {1} damage per second against all of them.": "Également compté contre les {0} ennemis placés dans le Simulateur : {1} dégâts par seconde contre eux tous.",
- "{0} fits with the Spirit of the gear (amulet, body armour): {1} Spirit in all.": "{0} tient grâce à l'Esprit de l'équipement (amulette, armure de torse) : {1} d'Esprit au total."
+ "{0} fits with the Spirit of the gear (amulet, body armour): {1} Spirit in all.": "{0} tient grâce à l'Esprit de l'équipement (amulette, armure de torse) : {1} d'Esprit au total.",
+ "One in each hand: the skills use them in turn, and {0}.": "Une dans chaque main : les compétences les utilisent tour à tour, et {0}.",
+ "Giant's Blood holds a two-handed one in one hand": "Sang de géant permet de tenir une arme à deux mains dans une seule main",
+ "their modifiers that do not affect the weapon alone count twice": "leurs modificateurs qui ne concernent pas que l'arme comptent deux fois",
+ "The damage the build is made for": "Les dégâts pour lesquels le build est fait",
+ "All its damage": "Tous ses dégâts",
+ "{0}: {1} damage per hit": "{0} : {1} dégâts par coup"
 }

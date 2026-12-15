@@ -2618,15 +2618,19 @@ console.assert(withConds({ 'evasion_rating_+%_while_moving': 30 }, { Moving: 1 }
 
 // Tribute (Undying Hate's conquered passives: base_tribute), with its increase
 export const tributeOf = sum => Math.floor(v(sum, 'base_tribute') * (1 + v(sum, 'tribute_+%') / 100));
+// the rules an item's attribute requirements go by (items.js needOf, haveFor): the Equipment card's and the build creator's
+export const reqRules = sum => ({
+  reqPct: v(sum, 'global_item_attribute_requirements_+%'), glovesFree: !!sum.ignore_attribute_requirements_for_gloves, fists: !!sum.ascendancy_hand_wraps,   // the Equipment card's requirements
+  reqFree: !!sum.global_equipment_no_attribute_requirements, noStrMelee: !!sum.ignore_strength_requirements_of_melee_weapons_and_skills, giant: !!sum.keystone_giants_blood,   // Giant's Blood: triple on martial weapons
+  normalBody: !!sum.cannot_use_non_normal_body_armour,   // Smith's Masterwork: only a Normal body armour
+  satisfy: [sum.dexterity_can_satisfy_strength_and_intelligence_requirements_of_melee_weapons_and_skills && 'dex', sum.strength_can_satisfy_dexterity_and_intelligence_requirements_of_melee_weapons_and_skills && 'str'].filter(Boolean),   // Jarngreipr: of melee weapons
+});
 export function snapshot(b, sum) {
   const c = character(b, sum), r = recovery(c, sum), R = c.res;
   return { life: c.life, es: c.es, mana: c.mana, spirit: c.spirit, armour: c.armour, evasion: c.evasion, block: c.block,
     fire: R.fire.capped, cold: R.cold.capped, lightning: R.lightning.capped, chaos: R.chaos.capped, ...c.attrs, tribute: tributeOf(sum),
     lifeRegen: r.lifeRegen, esRecharge: r.esRecharge, move: c.move, accuracy: c.accuracy,
-    reqPct: v(sum, 'global_item_attribute_requirements_+%'), glovesFree: !!sum.ignore_attribute_requirements_for_gloves, fists: !!sum.ascendancy_hand_wraps,   // the Equipment card's requirements
-    reqFree: !!sum.global_equipment_no_attribute_requirements, noStrMelee: !!sum.ignore_strength_requirements_of_melee_weapons_and_skills, giant: !!sum.keystone_giants_blood,   // Giant's Blood: triple on martial weapons
-    normalBody: !!sum.cannot_use_non_normal_body_armour,   // Smith's Masterwork: only a Normal body armour
-    satisfy: [sum.dexterity_can_satisfy_strength_and_intelligence_requirements_of_melee_weapons_and_skills && 'dex', sum.strength_can_satisfy_dexterity_and_intelligence_requirements_of_melee_weapons_and_skills && 'str'].filter(Boolean),   // Jarngreipr: of melee weapons
+    ...reqRules(sum),
     dps: (b.gems || []).map(g => [tn(GEM[g.name]) || g.name, skill(g, b, sum).dps]) };
 }
 // "You cannot evade": the evasion stays, its chance does not (after another change to the evasion too)

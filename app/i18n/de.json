@@ -1188,5 +1188,11 @@
  "How to connect an AI, step by step": "Eine KI verbinden, Schritt für Schritt",
  "Use {0} and hold it to enter {1}, then {2} from it, in turn: {3} damage per second against one enemy.": "Nutze {0} und halte es, um in {1} zu gehen, dann {2} daraus, im Wechsel: {3} Schaden pro Sekunde gegen einen Gegner.",
  "Also counted against the {0} enemies placed in the Simulator: {1} damage per second against all of them.": "Auch gegen die {0} im Simulator platzierten Gegner gezählt: {1} Schaden pro Sekunde gegen alle zusammen.",
- "{0} fits with the Spirit of the gear (amulet, body armour): {1} Spirit in all.": "{0} passt mit dem Willen der Ausrüstung (Amulett, Körperrüstung): {1} Wille insgesamt."
+ "{0} fits with the Spirit of the gear (amulet, body armour): {1} Spirit in all.": "{0} passt mit dem Willen der Ausrüstung (Amulett, Körperrüstung): {1} Wille insgesamt.",
+ "One in each hand: the skills use them in turn, and {0}.": "Eine in jeder Hand: Die Fertigkeiten benutzen sie abwechselnd, und {0}.",
+ "Giant's Blood holds a two-handed one in one hand": "Blut des Riesen lässt eine Zweihandwaffe in einer Hand führen",
+ "their modifiers that do not affect the weapon alone count twice": "ihre Modifikatoren, die nicht nur die Waffe betreffen, zählen doppelt",
+ "The damage the build is made for": "Der Schaden, für den der Build gemacht wird",
+ "All its damage": "Ihr gesamter Schaden",
+ "{0}: {1} damage per hit": "{0}: {1} Schaden pro Treffer"
 }

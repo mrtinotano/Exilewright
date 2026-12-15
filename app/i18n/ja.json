@@ -1188,5 +1188,11 @@
  "How to connect an AI, step by step": "AIの接続方法（手順）",
  "Use {0} and hold it to enter {1}, then {2} from it, in turn: {3} damage per second against one enemy.": "{0}を使い押し続けて{1}に入り、そこから{2}を交互に使います：敵1体に毎秒{3}ダメージ。",
  "Also counted against the {0} enemies placed in the Simulator: {1} damage per second against all of them.": "シミュレーターに配置した{0}体の敵に対しても計算：全員に毎秒{1}ダメージ。",
- "{0} fits with the Spirit of the gear (amulet, body armour): {1} Spirit in all.": "{0}は装備（アミュレット、ボディアーマー）のスピリットで収まります：スピリット合計{1}。"
+ "{0} fits with the Spirit of the gear (amulet, body armour): {1} Spirit in all.": "{0}は装備（アミュレット、ボディアーマー）のスピリットで収まります：スピリット合計{1}。",
+ "One in each hand: the skills use them in turn, and {0}.": "両手に1本ずつ：スキルは交互に使い、{0}。",
+ "Giant's Blood holds a two-handed one in one hand": "ジャイアントブラッドで両手武器を片手で持てる",
+ "their modifiers that do not affect the weapon alone count twice": "武器自体以外に効く修正値は2回分数える",
+ "The damage the build is made for": "ビルドが狙うダメージ",
+ "All its damage": "すべてのダメージ",
+ "{0}: {1} damage per hit": "{0}：ヒットごとのダメージ {1}"
 }

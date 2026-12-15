@@ -1188,5 +1188,11 @@
  "How to connect an AI, step by step": "如何連線 AI（逐步說明）",
  "Use {0} and hold it to enter {1}, then {2} from it, in turn: {3} damage per second against one enemy.": "使用{0}並按住以進入{1}，然後從中使用{2}，輪流進行：對單一敵人每秒 {3} 傷害。",
  "Also counted against the {0} enemies placed in the Simulator: {1} damage per second against all of them.": "也對模擬器中放置的 {0} 個敵人計算：對他們全部每秒 {1} 傷害。",
- "{0} fits with the Spirit of the gear (amulet, body armour): {1} Spirit in all.": "{0} 靠裝備（項鍊、胸甲）的精魂放得下：總共 {1} 精魂。"
+ "{0} fits with the Spirit of the gear (amulet, body armour): {1} Spirit in all.": "{0} 靠裝備（項鍊、胸甲）的精魂放得下：總共 {1} 精魂。",
+ "One in each hand: the skills use them in turn, and {0}.": "雙手各一把：技能輪流使用，且{0}。",
+ "Giant's Blood holds a two-handed one in one hand": "巨人之血讓雙手武器能單手持用",
+ "their modifiers that do not affect the weapon alone count twice": "不只影響武器本身的詞綴算兩次",
+ "The damage the build is made for": "構築所針對的傷害",
+ "All its damage": "其全部傷害",
+ "{0}: {1} damage per hit": "{0}：每次擊中傷害 {1}"
 }

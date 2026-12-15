@@ -1188,5 +1188,11 @@
  "How to connect an AI, step by step": "วิธีเชื่อมต่อ AI ทีละขั้นตอน",
  "Use {0} and hold it to enter {1}, then {2} from it, in turn: {3} damage per second against one enemy.": "ใช้ {0} แล้วกดค้างเพื่อเข้าสู่ {1} จากนั้นใช้ {2} จากท่านั้น สลับกัน: ความเสียหาย {3} ต่อวินาทีต่อศัตรูหนึ่งตัว",
  "Also counted against the {0} enemies placed in the Simulator: {1} damage per second against all of them.": "นับกับศัตรู {0} ตัวที่วางไว้ในเครื่องจำลองด้วย: ความเสียหาย {1} ต่อวินาทีต่อพวกมันทั้งหมด",
- "{0} fits with the Spirit of the gear (amulet, body armour): {1} Spirit in all.": "{0} ใช้ได้ด้วยพลังวิญญาณจากอุปกรณ์ (สร้อย, เสื้อเกราะ): พลังวิญญาณรวม {1}"
+ "{0} fits with the Spirit of the gear (amulet, body armour): {1} Spirit in all.": "{0} ใช้ได้ด้วยพลังวิญญาณจากอุปกรณ์ (สร้อย, เสื้อเกราะ): พลังวิญญาณรวม {1}",
+ "One in each hand: the skills use them in turn, and {0}.": "มือละหนึ่งชิ้น: สกิลใช้สลับกัน และ{0}",
+ "Giant's Blood holds a two-handed one in one hand": "Giant's Blood ทำให้ถืออาวุธสองมือได้ในมือเดียว",
+ "their modifiers that do not affect the weapon alone count twice": "ม็อดที่ไม่ได้มีผลแค่กับตัวอาวุธนับสองครั้ง",
+ "The damage the build is made for": "ความเสียหายที่บิลด์สร้างขึ้นมาเพื่อ",
+ "All its damage": "ความเสียหายทั้งหมดของมัน",
+ "{0}: {1} damage per hit": "{0}: ความเสียหายต่อการโจมตีโดน {1}"
 }

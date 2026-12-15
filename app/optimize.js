@@ -278,8 +278,8 @@ const plus = (to, stats) => { for (const id in stats) to[id] = (to[id] || 0) + s
 //   first; all of them if not given (the Optimizer's search). Fewer is faster, and may miss a group worth more together
 // Returns { nodes (new ids, in order), attrs ({id: str|dex|int}), from, to (objective before / after), steps }.
 // the keystones the objectives weigh whole, by their stat: Resolute Technique, Iron Reflexes, Chaos Inoculation, Avatar
-// of Fire, Blackflame Covenant, Crimson Assault
-const KEYSTONES = new Set(['resolute_technique', 'keystone_iron_reflexes', 'keystone_chaos_inoculation', 'keystone_avatar_of_fire', 'keystone_fire_spells_become_chaos_spells', 'keystone_crimson_assault']);
+// of Fire, Blackflame Covenant, Crimson Assault, Giant's Blood (its two-handed weapon in each hand: the build creator's)
+const KEYSTONES = new Set(['resolute_technique', 'keystone_iron_reflexes', 'keystone_chaos_inoculation', 'keystone_avatar_of_fire', 'keystone_fire_spells_become_chaos_spells', 'keystone_crimson_assault', 'keystone_giants_blood']);
 export async function optimizeTree({ tree, b, base, root, extra = [], jewels = [], f, points, pref = 'str', tick, stop, top = Infinity }) {
   const N = tree.nodes, roots = new Set(tree.class_roots.map(String));
   // nor a passive that is only ever granted, or that others unlock (the Oracle's own) until the build has those
