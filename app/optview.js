@@ -8,7 +8,7 @@ import { OBJECTIVES, score, whyNot, optimizeTree, bestSupports, windowGoals, foe
 import { GEM, colour, supportText, tabName } from './skills.js';
 import { SK } from './skilldata.js';
 import { usedBy, skill, curseLimit, condsIn, subsOf, dealt, character, requiredLevel, spentOf, attributes, typeSets, metaAdds, fitsGem, reservation, recovery, ailUptime, reqRules } from './calc.js';
-import { SLOTS, baseOf, classOf, slotClasses, slotOpen, flaskOf, flaskLabel, wear, priceLines, affixLines, uniqueLines, modsOf, unmet, radiusOf, newItem, uniqueName, pickSkill, itemImg, JEWEL_UNIQUES, basesFor, rollable, statsOf, isShield, offhandFits, needOf, haveFor } from './items.js';
+import { SLOTS, baseOf, classOf, slotClasses, slotOpen, flaskOf, flaskLabel, wear, priceLines, affixLines, uniqueLines, modsOf, unmet, radiusOf, newItem, uniqueName, pickSkill, itemImg, JEWEL_UNIQUES, basesFor, rollable, statsOf, isShield, offhandFits, needOf, haveFor, uniquesFor } from './items.js';
 import { diff, impactHtml, impactList } from './impact.js';
 import { K as MON_K } from './enemies.js';
 import { stored, put, ask } from './settings.js';
@@ -612,7 +612,8 @@ export function initOpt(el, ctx) {
   const closeness = (a, want) => { const K = ['str', 'dex', 'int'], x = K.map(k => a.attrs?.[k] || 0), y = K.map(k => want[k] || 0);
     return K.reduce((s, _, i) => s + x[i] * y[i], 0) / (Math.hypot(...x) || 1) / (Math.hypot(...y) || 1); };
   // the modifiers of the item in `slot`, one at a time: of the 16 best by themselves, the one that raises f the most with
-  // those taken, up to `most` prefixes and as many suffixes (a rare: 3, a jewel: 2), one of each family
+  // those taken, up to `most` prefixes and as many suffixes (a rare: 3, a jewel: 2), one of each family; when none raises
+  // it, the rest filled all the same with the best of what it can roll (a rare has all it can carry)
   async function mods(z, slot, f, most = 3) {
     const it = z.items[slot], use = list => { z.items = { ...z.items, [slot]: { ...it, mods: list.map(m => ({ id: m.id, values: [...m.values] })) } }; };
     const v0 = f(), alone = [];
@@ -622,31 +623,38 @@ export function initOpt(el, ctx) {
       use(got); let now = f(), top = null;
       for (const m of L) { if (fam.has(m.family) || n[m.affix] >= most) continue; use([...got, m]); const y = f(); if (above(y, now)) { now = y; top = m; } }
       use(got);
-      if (!top) return;
+      if (!top) { let bv = -Infinity;
+        for (const m of rollable(it.base)) { if (fam.has(m.family) || n[m.affix] >= most) continue; use([...got, m]); const y = f(); if (y > bv) { bv = y; top = m; } }
+        use(got); if (!top) return; }
       got.push(top); fam.add(top.family); n[top.affix]++;
       await breath();
     }
   }
-  // the "+# to Spirit" of the base in `slot`: of its modifiers, the one that gives the character the most Spirit (null: none)
-  const spiritMods = new Map();
-  const spiritOf = (z, slot) => { const it = z.items[slot]; if (!it) return null;
-    if (!spiritMods.has(it.base)) { const keep = z.items, at = list => { z.items = { ...keep, [slot]: { ...it, mods: list } }; return character(z, ctx.sumOf(z)).spirit || 0; };
-      try { const s0 = at([]); let top = null, tv = 0; for (const m of rollable(it.base)) { const v = at([{ id: m.id, values: [...m.values] }]) - s0; if (v > tv) { tv = v; top = m; } } spiritMods.set(it.base, top); } finally { z.items = keep; } }
-    return spiritMods.get(it.base); };
+  // of the modifiers the base in `slot` can roll, the one that raises what `of` measures the most (null: none), per base and key
+  const modMemo = new Map();
+  const bestMod = (z, slot, of, key) => { const it = z.items[slot]; if (!it) return null; const k = it.base + '|' + key;
+    if (!modMemo.has(k)) { const keep = z.items, at = list => { z.items = { ...keep, [slot]: { ...it, mods: list } }; return of(); };
+      try { const s0 = at([]); let top = null, tv = 0; for (const m of rollable(it.base)) { const v = at([{ id: m.id, values: [...m.values] }]) - s0; if (v > tv) { tv = v; top = m; } } modMemo.set(k, top); } finally { z.items = keep; } }
+    return modMemo.get(k); };
+  const spiritOf = (z, slot) => bestMod(z, slot, () => character(z, ctx.sumOf(z)).spirit || 0, 'spirit');   // its "+# to Spirit"
+  // item `it` with modifier m, each way it can take it: added when it has room for one of its kind, else in place of one
+  // ([]: none, one of its family there already, or a unique, whose modifiers are its own)
+  const withMod = (it, m) => { if (!it || !m || it.unique) return [];
+    const kind = new Map(rollable(it.base).map(r => [r.id, r])), mine = it.mods || [], add = { id: m.id, values: [...m.values] };
+    if (mine.some(x => kind.get(x.id)?.family === m.family)) return [];
+    const same = mine.filter(x => kind.get(x.id)?.affix === m.affix);
+    return (same.length < 3 ? [[...mine, add]] : same.map(x => mine.map(y => y === x ? add : y))).map(mods => ({ ...it, mods })); };
   // the gear of z with Spirit added to the amulet, the body armour or both, each way it can take it, that leaves room for
   // the buffs z has (ponytail: a modifier of its kind replaced only when the item has three; one already giving Spirit: left as it is)
   function* spiritRoom(z) {
-    const ways = slot => { const it = z.items[slot], m = spiritOf(z, slot); if (!m) return [];
-      const kind = new Map(rollable(it.base).map(r => [r.id, r])), mine = it.mods || [], add = { id: m.id, values: [...m.values] };
-      if (mine.some(x => kind.get(x.id)?.family === m.family)) return [];
-      const same = mine.filter(x => kind.get(x.id)?.affix === m.affix);
-      return (same.length < 3 ? [[...mine, add]] : same.map(x => mine.map(y => y === x ? add : y))).map(mods => ({ ...it, mods })); };
+    const ways = slot => withMod(z.items[slot], spiritOf(z, slot));
     const keep = z.items, A = ways('amulet'), B = ways('body');
     for (const items of [...A.map(a => ({ ...keep, amulet: a })), ...B.map(c => ({ ...keep, body: c })), ...A.flatMap(a => B.map(c => ({ ...keep, amulet: a, body: c })))]) {
       z.items = items; const ok = roomOf(z) >= 0; z.items = keep; if (ok) yield items; }
   }
-  // the base of `slot` among `bases` that raises f the most, then its modifiers
-  async function dress(z, slot, bases, f) {
+  // the base of `slot` among `bases` that raises f the most, then its modifiers; then a unique of those kinds (every roll at
+  // its best) that the attributes A allow, in its place when it raises f more
+  async function dress(z, slot, bases, f, A) {
     const had = slot === 'weapon' && z.items.weapon;
     let top = null, v = -Infinity;
     for (const x of bases) { z.items = { ...z.items, [slot]: newItem(x.name) }; const y = f(); if (y > v) { v = y; top = x; } }
@@ -654,6 +662,11 @@ export function initOpt(el, ctx) {
     else if (!had) { const { [slot]: _, ...rest } = z.items; z.items = rest; return; }
     else z.items = { ...z.items, [slot]: had };   // a weapon of its kind too heavy for the attributes: the one it had
     await mods(z, slot, f);
+    const kinds = new Set(bases.map(x => x.class)), rare = z.items[slot], sp = character(z, ctx.sumOf(z)).spirit || 0; let bv = f(), best = rare;
+    for (const n of uniquesFor(slot)) { const it = newItem(n), x = baseOf(it); if (!x || !kinds.has(x.class) || x.level > LEVEL || !canWear(x, A)) continue;
+      z.items = { ...z.items, [slot]: it }; if ((character(z, ctx.sumOf(z)).spirit || 0) < sp) continue;   // the Spirit the buffs added later need (Kaom's Heart: none)
+      const y = f(); if (above(y, bv)) { bv = y; best = it; } }
+    z.items = { ...z.items, [slot]: best };
   }
   // the supports of g, one at a time: the one that raises its damage the most with those taken, of those that fit it
   // (with the types the others add), one of each family, each support in one skill only, within the support capacity
@@ -776,13 +789,37 @@ export function initOpt(el, ctx) {
     // (the second weapon's stats added; two-handed: only with Giant's Blood), once
     const bare = ({ weapon, offhand, ...rest }) => rest;
     // a weapon whose requirements the character does not meet with what it has without the weapons (items.js needOf, haveFor)
-    const heavy = (z, slot) => { const it = z.items[slot], x = baseOf(it); if (!x?.req) return false; const A = attrsOf(ctx.sumOf({ ...z, items: bare(z.items) }), z.asc);
-      return Object.entries(x.req).some(([k, n]) => needOf(A, k, n, it) > haveFor(A, k, it)); };
+    // the attributes a weapon lacks for its requirements, the other gear's counted (not its own: the game's rule), by attribute
+    const lackOf = (z, slot) => { const it = z.items[slot], x = baseOf(it), out = {}; if (!x?.req) return out; const { [slot]: _, ...rest } = z.items, A = attrsOf(ctx.sumOf({ ...z, items: rest }), z.asc);
+      for (const [k, n] of Object.entries(x.req)) { const d = needOf(A, k, n, it) - haveFor(A, k, it); if (d > 0) out[k] = d; } return out; };
+    const lack = z => ['weapon', 'offhand'].reduce((t, k) => t + Object.values(lackOf(z, k)).reduce((a, d) => a + d, 0), 0);
+    const heavy = (z, slot) => Object.keys(lackOf(z, slot)).length > 0;
+    // the weapons' requirements made up for by the gear, as a player would: one attribute modifier at a time where it takes
+    // the most of what is lacking, and of those where it lowers the build the least (withMod: never on a unique)
+    async function meetReqs(z) {
+      for (let i = 0; i < 16 && lack(z) > 0; i++) {
+        const need = Object.keys({ ...lackOf(z, 'weapon'), ...lackOf(z, 'offhand') }), keep = z.items; let top = null, tv = [-lack(z), Infinity];
+        for (const slot of ['amulet', 'ring1', 'ring2', 'belt', 'helmet', 'gloves', 'boots', 'body']) for (const k of need)
+          for (const it of withMod(keep[slot], bestMod(z, slot, () => attributes(ctx.sumOf(z), z.asc)[k] || 0, k))) {
+            z.items = { ...keep, [slot]: it }; const v = [-lack(z), roomOf(z) >= 0 ? F(z) : -Infinity];
+            if (v[0] > tv[0] || v[0] === tv[0] && v[1] > tv[1]) { tv = v; top = z.items; } }
+        z.items = top || keep; if (!top) return; await breath();
+      }
+    }
+    // the attributes z's gear gives besides the weapons (the tree's guess at what it will give again)
+    const gearOf = z => { const a = attributes(ctx.sumOf(z), z.asc), o = attributes(ctx.sumOf({ ...z, items: { weapon: z.items.weapon } }), z.asc);
+      return Object.fromEntries(Object.keys(a).map(k => [k, (a[k] || 0) - (o[k] || 0)])); };
     const twinOf = z => { const c = classOf(z.items.weapon) || ''; return shields || !/^(One Hand (Maces|Swords|Axes)|Daggers|Two Hand (Maces|Swords|Axes))$/.test(c) ? null
       : { z: { ...z, items: { ...z.items, offhand: structuredClone(z.items.weapon) } }, giant: c.startsWith('Two Hand') }; };
     const minusOf = (a, o) => Object.fromEntries(Object.keys(a).filter(k => typeof a[k] === 'number' && a[k] !== (o[k] || 0)).map(k => [k, a[k] - (o[k] || 0)]));
     let T = null, twinTried = false;
-    const tw = s => { const v = all(b, s); return !T || T.giant && (!s.keystone_giants_blood || !canWear(baseOf(T.z.items.weapon), attrsOf(s, b.asc))) ? v : Math.max(v, all(T.z, plusOf(s, T.add))); };
+    // the tree weighs two weapons by the share of their requirements it meets with the gear's attributes of the pass before
+    // (ponytail: a guide for the search so the attribute passives go where they are needed; the real requirement is met or the
+    // second weapon undone after, meetReqs)
+    const tw = s => { const v = all(b, s); if (!T || T.giant && !s.keystone_giants_blood) return v;
+      const vt = all(T.z, plusOf(s, T.add)), it = T.z.items.weapon, x = baseOf(it), A = attrsOf(s, b.asc); if (!(vt > v)) return v;
+      let need = 0, miss = 0; for (const [k, n] of Object.entries(x?.req || {})) { const d = needOf(A, k, n, it); need += d; miss += Math.max(0, d - haveFor(A, k, it) - (T.G[k] || 0)); }
+      return v + (vt - v) * Math.max(0, 1 - miss / (need || 1)); };
     let z; const f = () => F(z);
     for (let pass = 0; ; pass++) {
     const r = await optimizeTree({ tree: ctx.tree, b, base: T?.base || s0, root: ctx.rootOf(b), jewels: ctx.jewels(b), f: tw, points: POINTS, pref: colour(GEM[g.name]) || 'str', stop: () => me.stop, top: 80,
@@ -794,10 +831,11 @@ export function initOpt(el, ctx) {
     // the gear, for what the tree's attributes can wear
     veil.say(t('Picking the supports and the gear…'));
     const A = attrsOf(ctx.sumOf({ ...z, items: bare(z.items) }), z.asc), cls = classOf(z.items.weapon);   // without the weapons' own attributes: the game does not count an item's for itself
-    if (cls) await dress(z, 'weapon', tops(wearable('weapon', A).filter(x => x.class === cls)), f);
-    if (z.items.weapon) await dress(z, 'offhand', offsFor(z.items.weapon, shields, A), f);
-    { const W = twinOf(z); if (W && (!W.giant || ctx.sumOf(z).keystone_giants_blood) && canWear(baseOf(z.items.weapon), A) && above(F(W.z), F(z))) z.items = W.z.items; }   // the weapon in both hands when it raises the build
-    for (const s of ['body', 'helmet', 'gloves', 'boots']) { await dress(z, s, tops(wearable(s, A)), f); if (me.stop) return null; }
+    const planned = T?.giant && ctx.sumOf(z).keystone_giants_blood;   // two two-handed weapons the tree took Giant's Blood for: their requirements met later
+    const Aw = planned ? null : A; if (cls) await dress(z, 'weapon', tops(wearable('weapon', Aw).filter(x => x.class === cls)), f, Aw);
+    if (z.items.weapon) await dress(z, 'offhand', offsFor(z.items.weapon, shields, A), f, A);
+    { const W = twinOf(z); if (W && (!W.giant || ctx.sumOf(z).keystone_giants_blood) && (planned || canWear(baseOf(z.items.weapon), A)) && above(F(W.z), F(z))) z.items = W.z.items; }   // the weapon in both hands when it raises the build
+    for (const s of ['body', 'helmet', 'gloves', 'boots']) { await dress(z, s, tops(wearable(s, A)), f, A); if (me.stop) return null; }
     for (const s of ['amulet', 'ring1', 'ring2', 'belt']) { await dress(z, s, wearable(s), f); if (me.stop) return null; }
     for (const s of ['flask1', 'flask2']) { const L = wearable(s), m = Math.max(...L.map(x => x.level)); z.items = { ...z.items, [s]: newItem(L.find(x => x.level === m).name) }; }
     // each jewel's modifiers again in its own socket, for the build as it is now (what the gear gives already counts less)
@@ -809,7 +847,7 @@ export function initOpt(el, ctx) {
     const W = !twinTried && classOf(z.items.offhand) !== classOf(z.items.weapon) && twinOf(z);
     const twin = W && above(all(W.z, W.giant ? plusOf(ctx.sumOf(W.z), { keystone_giants_blood: 1 }) : ctx.sumOf(W.z)), F(z));
     if (twin) { twinTried = true; b = { ...b, items: { ...b.items, weapon: z.items.weapon } }; const bw = { ...b, items: { ...b.items, offhand: structuredClone(z.items.weapon) } };
-      T = { z: bw, giant: W.giant, base: ctx.sumOf(b) }; T.add = minusOf(ctx.sumOf(bw), T.base); }
+      T = { z: bw, giant: W.giant, base: ctx.sumOf(b), G: gearOf(z) }; T.add = minusOf(ctx.sumOf(bw), T.base); }
     if (pass > 1 || !twin && (pass || now.size === was.size)) break;
     if (now.size !== was.size) { ailKeep = now; stateMemo.clear(); }
     }
@@ -904,18 +942,19 @@ export function initOpt(el, ctx) {
         return v * (1 + 1e-4 * Math.min(d0 > 0 ? d / d0 - 1 : 0, 10) + (low ? -1e-7 : 1e-7 * Math.min(gain, 100))); };
     };
     for (const h of z.gems.filter(x => !D.includes(x))) { await supportsFor(z, h, me, inPlace(h)); if (me.stop) return null; }
+    // two weapons: the attributes their requirements lack, from the gear; still lacking: one weapon, and Giant's Blood off
+    await meetReqs(z); if (me.stop) return null;
+    if (classOf(z.items.offhand) === classOf(z.items.weapon) && (heavy(z, 'weapon') || heavy(z, 'offhand'))) {
+      z.items = { ...z.items }; delete z.items.offhand; if (ctx.sumOf(z).keystone_giants_blood) ctx.setNodes(z, z.nodes.filter(id => !ctx.N[id]?.stats?.keystone_giants_blood)); }
     // the mana still short with no support adding to the cost: the armour and the jewellery made up again for it, piece by
     // piece (several skills: what all of them lack, until none does)
-    const fk = () => { const r = roomOf(z); if (r < 0) return -1e12 + r;   // never at the cost of the Spirit the buffs taken hold
+    const fk = () => { const r = roomOf(z), l = lack(z); if (r < 0 || l > 0) return -1e12 + r - l;   // never at the cost of the Spirit the buffs taken hold or of the weapons' requirements
       const sum = ctx.sumOf(z), ks = D.map(h => kept(z, sum, h)), neg = ks.filter(v => v < 0); return neg.length ? neg.reduce((s, v) => s + v, 0) : geo(ks); }, short = () => fk() < 0;
-    for (const s of ['amulet', 'ring1', 'ring2', 'belt', 'helmet', 'gloves', 'boots', 'body']) { if (!short()) break; await dress(z, s, ['amulet', 'ring1', 'ring2', 'belt'].includes(s) ? wearable(s) : tops(wearable(s, attrsOf(ctx.sumOf(z), z.asc))), fk); if (me.stop) return null; }
+    for (const s of ['amulet', 'ring1', 'ring2', 'belt', 'helmet', 'gloves', 'boots', 'body']) { if (!short()) break; const Az = attrsOf(ctx.sumOf(z), z.asc); await dress(z, s, ['amulet', 'ring1', 'ring2', 'belt'].includes(s) ? wearable(s) : tops(wearable(s, Az)), fk, Az); if (me.stop) return null; }
     // still short: the supports of the skills that lack it picked again for the mana (Efficiency, a cheaper one)
     for (const h of D) { if (!short()) break; if (kept(z, ctx.sumOf(z), h) < 0) { await supportsFor(z, h, me, x => kept(z, ctx.sumOf(z), x)); if (me.stop) return null; } }
     // a buff the gear made up again for the mana left without its Spirit counts nothing: out, the last added first
     for (const [n] of [...why.buffs].reverse()) { if (roomOf(z) >= 0) break; z.gems = z.gems.filter(h => h.name !== n); why.buffs = why.buffs.filter(x => x[0] !== n); }
-    // two two-handed weapons whose tripled requirements the gear made up again no longer meets: one weapon, and Giant's Blood off
-    if (classOf(z.items.offhand) === classOf(z.items.weapon) && ctx.sumOf(z).keystone_giants_blood && (heavy(z, 'weapon') || heavy(z, 'offhand'))) {
-      z.items = { ...z.items }; delete z.items.offhand; ctx.setNodes(z, z.nodes.filter(id => !ctx.N[id]?.stats?.keystone_giants_blood)); }
     // the mana has to last: one whose regeneration and leech still do not cover a skill's cost is not kept by Surprise me!
     // (another skill is tried); the build creator keeps it and says so
     const sum = ctx.sumOf(z), dry = D.filter(h => { const m = manaOf(z, sum, h); return above(m.spend, m.regen + m.leech); });

@@ -756,6 +756,7 @@ export function rollable(name) {
   return [...top.values()].map(a => ({ id: a.id, affix: a.affix, family: a.family, values: fixVals(a.stats) }));
 }
 export const basesFor = slot => D.bases.filter(b => b.slots.includes(slotType(slot)));   // every base a slot can hold (the Optimizer's Surprise me!)
+export const uniquesFor = slot => UNIQUES.filter(u => baseOf(u)?.slots.includes(slotType(slot))).map(u => u.name);   // every unique a slot can hold (the build creator's)
 export const slotClasses = slot => [...new Set(D.bases.filter(b => b.slots.includes(slotType(slot))).map(b => b.class))];
 // Which stat each number of a modifier's lines is: the one with that range, as shown (reduced: negated; per second:
 // stored per minute...). -> [{ hash, at: [{ k (index in stats), scale (shown / stored) } | null per number shown] }]
