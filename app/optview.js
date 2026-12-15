@@ -711,7 +711,7 @@ export function initOpt(el, ctx) {
     for (const names of tries) {
       const A = names.map(armsFor).filter(Boolean); if (!A.length) continue;
       const sh = [...new Set(A.flatMap(a => a.shields || []))], W = [...new Map(A.flatMap(a => a.weapons).map(w => [w.name, w])).values()];
-      const hs = names.map(n => ({ ...gemOf(n), ...want?.subs?.[n] && { sub: want.subs[n] } })), b = { ...ctx.blank(), level: LEVEL, gems: hs };   // sub: the one of its skills the build is made for (optimize.js damage)
+      const hs = names.map(n => ({ ...gemOf(n), ...want?.subs?.[n] && (want.subs[n] === '*' ? { all: true } : { sub: want.subs[n] }) })), b = { ...ctx.blank(), level: LEVEL, gems: hs };   // sub: the one of its skills the build is made for (optimize.js damage)
       let top = null; const kinds = new Map();   // each kind of weapon at its best
       for (const w of W.length ? W : [null]) {
         b.items = armed(w, sh.length ? sh : null);
@@ -976,7 +976,7 @@ export function initOpt(el, ctx) {
     const held = [...new Set(D.flatMap(h => statesOf(z, sum, h)))];
     z.conds = { ...Object.fromEntries(held.map(k => [k, true])), ...z.conds };
     z.notes = explain(z, { ...why, gs, D, g, F, pick, dry, held });
-    for (const h of z.gems) delete h.sub;
+    for (const h of z.gems) { delete h.sub; delete h.all; }
     return z;
   }
   // what the build creator made and why, in the build's notes: how it plays, and each choice with the numbers it was made
@@ -988,9 +988,12 @@ export function initOpt(el, ctx) {
     const P = [t('How it plays')], W = [t('Why it was made this way')], dot = s => '• ' + s;
     // how it plays: each skill's damage and its kinds, the buffs, moving, the character; the mana only when it runs out
     for (const h of D) {
-      const r0 = skill(h, z, sum), X = h.sub && subsOf(h, r0).find(y => y.key === h.sub), r = X?.s || r0, mid = Object.entries(r.hits || {}).map(([k, x]) => [k, (x[0] + x[1]) / 2]).filter(x => x[1] > 0), all = mid.reduce((a, x) => a + x[1], 0), shown = mid.filter(x => x[1] >= all / 100);
-      const nm = X ? `${name(h.name)} · ${tabName(X.tab, GEM[h.name])}` : name(h.name);
-      P.push(t(X && r.dps == null ? '{0}: {1} damage per hit' : '{0}: {1} damage per second', nm, fmt(dps(z, h), 0)) + (all ? ' (' + shown.sort((p, q) => q[1] - p[1]).map(([k, v]) => `${fmt(v / all * 100, 0)}% ${t(k[0].toUpperCase() + k.slice(1))}`).join(', ') + ')' : ''));
+      const r0 = skill(h, z, sum);
+      for (const key of h.all ? [null, ...subsOf(h, r0).map(y => y.key)] : [h.sub || null]) {   // made for all of them: each one's line
+        const X = key && subsOf(h, r0).find(y => y.key === key), r = X?.s || r0, mid = Object.entries(r.hits || {}).map(([k, x]) => [k, (x[0] + x[1]) / 2]).filter(x => x[1] > 0), all = mid.reduce((a, x) => a + x[1], 0), shown = mid.filter(x => x[1] >= all / 100);
+        const nm = X ? `${name(h.name)} · ${tabName(X.tab, GEM[h.name])}` : name(h.name);
+        P.push(t(X && r.dps == null ? '{0}: {1} damage per hit' : '{0}: {1} damage per second', nm, fmt(dps(z, { ...h, all: false, sub: key || undefined }), 0)) + (all ? ' (' + shown.sort((p, q) => q[1] - p[1]).map(([k, v]) => `${fmt(v / all * 100, 0)}% ${t(k[0].toUpperCase() + k.slice(1))}`).join(', ') + ')' : ''));
+      }
       for (const y of infused(r0, h, z, sum, foe())) P.push(t('{0} consumes a {1} Infusion in {2} of its uses: the {3} {5} leaves of its {4}.', name(h.name), t(y.el[0].toUpperCase() + y.el.slice(1)), pc(y.p), termOf('Remnant'), termOf({ cold: 'Freeze', fire: 'Ignite', lightning: 'Shock' }[y.el]), name('Siphon Elements')));
     }
     const RS = z.stance && fromStance(z, sum, g);
@@ -1062,7 +1065,7 @@ export function initOpt(el, ctx) {
   const subMemo = new Map();
   const subsFor = n => { if (!subMemo.has(n)) { const g = gemOf(n), A = armsFor(n), b = { ...ctx.blank(), level: LEVEL, gems: [g], items: armed(A?.weapons?.[0], A?.shields) };
     subMemo.set(n, subsOf(g, skill(g, b, ctx.sumOf(b)), true).map(y => [y.key, tabName(y.tab, GEM[n])])); } return subMemo.get(n); };
-  S.mk.subs = Object.fromEntries(Object.entries(S.mk.subs && typeof S.mk.subs === 'object' ? S.mk.subs : {}).filter(([n, k]) => S.mk.names.includes(n) && subsFor(n).some(([x]) => x === k)));
+  S.mk.subs = Object.fromEntries(Object.entries(S.mk.subs && typeof S.mk.subs === 'object' ? S.mk.subs : {}).filter(([n, k]) => S.mk.names.includes(n) && (k === '*' || subsFor(n).some(([x]) => x === k))));
   function renderMaker() {
     const M = S.mk, classes = [...new Set(ctx.ascs.map(a => a.class))];
     MK.innerHTML = `<div class="opt"><section><h3>${t('Build creator')}</h3>
@@ -1070,7 +1073,7 @@ export function initOpt(el, ctx) {
       <div class="optrow"><label>${t('Skills')} <input data-mkfind list="mkGems" placeholder="${esc(t('Add a skill…'))}" autocomplete="off"></label>
         <datalist id="mkGems">${PICK.filter(x => !M.names.includes(x.name)).map(x => `<option value="${esc(tn(x))}"></option>`).join('')}</datalist></div>
       <div class="optrow">${M.names.map((n, i) => { const L = subsFor(n);
-        return `<span class="fchip">${esc(tn(GEM[n]))}${L.length ? ` <select data-mksub="${esc(n)}" title="${esc(t('The damage the build is made for'))}">${opt('', t('All its damage'), !M.subs[n])}${L.map(([k, label]) => opt(k, label, M.subs[n] === k)).join('')}</select>` : ''}<button data-do="mkdel" data-i="${i}" title="${esc(t('Remove'))}">✕</button></span>`; }).join(' ')}</div>
+        return `<span class="fchip">${esc(tn(GEM[n]))}${L.length ? ` <select data-mksub="${esc(n)}" title="${esc(t('The damage the build is made for'))}">${opt('', tn(GEM[n]), !M.subs[n])}${L.map(([k, label]) => opt(k, label, M.subs[n] === k)).join('')}${opt('*', t('All of them'), M.subs[n] === '*')}</select>` : ''}<button data-do="mkdel" data-i="${i}" title="${esc(t('Remove'))}">✕</button></span>`; }).join(' ')}</div>
       <div class="optrow"><label>${t('Class and ascendancy')} <select data-mkpick>${opt('', t('The one that suits the skills best'), !M.pick)}${classes.map(c => {
         const L = ctx.ascs.filter(a => a.class === c), name = tn(L[0].class_names) || c;
         return `<optgroup label="${esc(name)}">${opt('class:' + c, t('{0}: its best ascendancy', name), M.pick === 'class:' + c)}${L.map(a => opt(a.name, tn(a), M.pick === a.name)).join('')}</optgroup>`; }).join('')}</select></label></div>

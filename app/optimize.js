@@ -41,7 +41,8 @@ export function toughness(c) {
 }
 // hits and damage over time of a skill, per second (null: the skill deals no damage the app can work out); a gem with no
 // damage of its own, what the skills it sets off deal (calc.js subDamage: Ancestral Cry's Volcanic Steps and Eruption).
-// g.sub: only that one of them (the Optimizer's choice: a build for Volcanic Steps), per hit if it has no rate of its own
+// g.sub: only that one of them (the Optimizer's choice: a build for Volcanic Steps), per hit if it has no rate of its own;
+// g.all: the gem's own and each of them at once, by their geometric mean (the build creator's "All of them": none left at nothing)
 // The enemy the planner's damage is against: null, as the game's skill window (no resistances, no armour), or the
 // Simulator's enemy when the player ticks it (app.js useFoe: { name, st: enemies.js enemyStats })
 let FOE = () => null;
@@ -171,7 +172,9 @@ export const PART_STATE = { SiphoningStrikePulsePlayer: ['shock'], Fragmentation
 // [{ key, tab, s, w (its share of the uses), on (the states it needs, if any) }]
 export const perUse = (g, s, b) => subsOf(g, s).filter(y => y.s.dps != null && !y.s.noUse).flatMap(y => PER_USE.has(y.key) ? [{ ...y, w: 1 }]
   : PART_STATE[y.key]?.some(k => b?.conds?.['enemy:' + STATE_COND[k]]) ? [{ ...y, w: Math.min(1, 1 / (s.speed || 1)), on: PART_STATE[y.key] }] : []);
-export const damage = (s, g, b, sum) => { const x = g?.sub && subsOf(g, s).find(y => y.key === g.sub)?.s, z = x || s, dot = dotSum(z), F = FOE();
+export const damage = (s, g, b, sum) => { if (g?.all) { const v = [null, ...subsOf(g, s).map(y => y.key)].map(k => damage(s, { ...g, all: false, sub: k || undefined }, b, sum)).filter(d => d > 0);
+    return v.length ? Math.exp(v.reduce((t, d) => t + Math.log(d), 0) / v.length) : null; }
+  const x = g?.sub && subsOf(g, s).find(y => y.key === g.sub)?.s, z = x || s, dot = dotSum(z), F = FOE();
   if (z.noUse) return null;
   if (z.dps == null && !dot) return x ? x.perHit ?? null : subDamage(s)?.v ?? null;
   const vs = y => F ? versus(y, cursedFoe(F.st, b, sum)) : (y.dps || 0) + dotSum(y), own = vs({ ...z, dps: (z.dps || 0) * stateMore(z, b, F) });

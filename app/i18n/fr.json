@@ -1193,7 +1193,7 @@
  "Giant's Blood holds a two-handed one in one hand": "Sang de géant permet de tenir une arme à deux mains dans une seule main",
  "their modifiers that do not affect the weapon alone count twice": "leurs modificateurs qui ne concernent pas que l'arme comptent deux fois",
  "The damage the build is made for": "Les dégâts pour lesquels le build est fait",
- "All its damage": "Tous ses dégâts",
  "{0}: {1} damage per hit": "{0} : {1} dégâts par coup",
- "With a letter, a shop open in the game takes the key for its chat and the item is not copied: an F key (Ctrl+F2) avoids it.": "Avec une lettre, une boutique ouverte dans le jeu prend la touche pour son chat et l'objet n'est pas copié : une touche F (Ctrl+F2) l'évite."
+ "With a letter, a shop open in the game takes the key for its chat and the item is not copied: an F key (Ctrl+F2) avoids it.": "Avec une lettre, une boutique ouverte dans le jeu prend la touche pour son chat et l'objet n'est pas copié : une touche F (Ctrl+F2) l'évite.",
+ "All of them": "Toutes"
 }
