@@ -16892,6 +16892,7 @@ export function initScene(el, api) {
       // Crescendo: the Final Strike can be used twice in succession; Crescendo III: it is Ancestrally Boosted
       const again = !!(live && q.n === len && !q.again && S.dmg.sum?.repeat_last_step_of_combo_attack), n = again || time < me.finality || S.readied ? len : live ? q.n % len + 1 : 1;   // (Finality, Ready Stance: straight to the Final Strike)
       me.seq[S.name] = { n, at: time, again }; S.chain0 = S.dmg;
+      const BW = S.dmg.both; if (BW?.steps.includes(n) && S.dmg.perHit > 0) S.mult *= 1 + BW.perHit / S.dmg.perHit;   // an attack of it that hits with both weapons (calc.js both): the off hand's hit added. ponytail: as one hit, its crit and ailments rolled once
       if (n === len && S.dmg.sum?.final_strike_is_ancestrally_boosted) S.addTargets = ANCESTRAL.strike;
       if (n === len && S.dmg.stats?.final_strike_number_of_spirit_strikes) S.addTargets = (S.addTargets || 0) + S.dmg.stats.final_strike_number_of_spirit_strikes;   // Tempest Flurry's quality: its Final Strike's more targets
       // its step's part (the Final Strike's: Final in its id, else its first; Tempest Flurry's third: Third), with its less attack speed

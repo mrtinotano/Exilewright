@@ -2186,6 +2186,13 @@ export function skill(g, b, treeGear) {
     // An attack's counts its chance to hit at 2 m (the game's window, 17/11: unarmed, 97%, 570.74 = 553 x 1.064 x .97)
     out.perHit = out.avg * k * (out.hitAt ? out.hitAt[0][1] / 100 : 1); out.triggered = !!PT && gt.includes('Triggered');
     if (!out.triggered && out.speed) out.dps = out.perHit * out.speed;
+    // the attacks of its combo that hit separately with both weapons while dual wielding (display_attack_X_hits_with_both_weapons_while_dual_wielding:
+    // its digits are the attacks, 1 Haemorrhage's first, 23 Perforate's second and third, 13 Shadow Assault's first and third) also deal the
+    // off hand's hit (the skill with that weapon in the main hand's place), over the attacks of its combo (statset_index_for_*_animation_combo_index, as the scene's chain)
+    const BW = attack && dual && !g.oh && v(st, 'display_attack_X_hits_with_both_weapons_while_dual_wielding');
+    if (BW && out.dps != null) { const ix = x => st[`statset_index_for_${x}_animation_combo_index`] != null, len = ix('final') ? (ix('third') ? 4 : 3) : ix('third') ? 3 : ix('second') ? 2 : 1;
+      const O = skill({ ...g, oh: true }, { ...b, items: { ...b.items, weapon: b.items.offhand } }, treeGear), steps = [...String(BW)].map(Number);
+      out.both = { steps, len, perHit: O.perHit || 0 }; out.dps += steps.length / len * out.both.perHit * out.speed; }
   } else if (!out.reason && out.avg == null && !Object.keys(out.dot).length) out.reason = 'This skill does not deal direct damage';
   // a gem whose own skill deals no damage (a warcry, a buff) with a skill that does laid over its numbers (Ancestral Cry's
   // Volcanic Steps, Temper Weapon's Combust): that skill's hits as the gem's other tab
