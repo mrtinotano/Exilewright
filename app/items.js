@@ -1,7 +1,7 @@
 // Equipment: bases, implicits and affixes from poe2_data/available/items.json (game tables + .it tag inheritance).
 // Local stats (local_*) only change the item they are on; everything else is summed into the character.
 import { t, esc, tn, lang, fmt, KW } from './i18n.js';
-import { statLines, statLinesEn, shownLines, nameLines, NAMES, ITEM } from './stats.js';
+import { statLines, statLinesEn, nameLines, NAMES, ITEM } from './stats.js';
 import { diff, byGain, impactHtml, impactLine, impactList, impactText } from './impact.js';
 
 const D = await fetch('poe2_data/available/items.json').then(r => r.json());
@@ -960,18 +960,13 @@ export function itemView(it) {
       ...(it.mods || []).filter(m => AFFIX[m.id]).flatMap(m => radLines(AFFIX[m.id], say(AFFIX[m.id].stats, modVals(it, m, filled(AFFIX[m.id].stats, m.values)))))] };
 }
 export const propText = ([, v, dec = 0, unit = '']) => Array.isArray(v) ? `${fmt(v[0])}–${fmt(v[1])}` : fmt(v, dec) + unit;
-// what changes hands when `item` takes the place of `old` (null: nothing was there): [lines gained, lines lost] in the
-// game's words, every modifier of both counted (the ones that only change the item's own numbers too). A stat both
-// have counts by its difference, worded on the side that has more of it
+// what changes hands when `item` takes the place of `old` (null: nothing was there): [lines gained, lines lost], each a
+// whole line in the game's words as the item shows it (itemView): the new item's lines the old one does not have, and
+// the old one's the new one does not (a line both have, the same number in it: in neither)
 export function modDiff(old, item) {
-  const a = old ? rolled(old) : {}, b = rolled(item), gain = {}, lose = {};
-  for (const k of new Set([...Object.keys(a), ...Object.keys(b)])) {
-    const x = a[k] || 0, y = b[k] || 0;
-    if (x * y < 0) { lose[k] = x; gain[k] = y; }
-    else if (Math.abs(y) > Math.abs(x)) gain[k] = y - x;
-    else if (x !== y) lose[k] = x - y;
-  }
-  return [gain, lose].map(s => shownLines(s));
+  const left = old ? [...itemView(old).mods] : [];
+  const gain = itemView(item).mods.filter(l => { const i = left.indexOf(l); if (i < 0) return true; left.splice(i, 1); return false; });
+  return [gain, left];
 }
 // paper doll like the in-game inventory (8x8 grid); letters are grid areas
 const DOLL = ['v v . . . . u u', 'w w . h h . o o', 'w w . h h a o o', 'w w r b b s o o', 'w w q b b . o o', '. g g b b t t .', '. g g l l t t .', 'f . x y z . m .', 'f . i j k . m .'];
