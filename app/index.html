@@ -12,6 +12,7 @@
   ::-webkit-scrollbar-thumb:hover { background:#7a6440; } ::-webkit-scrollbar-thumb:active { background:var(--acc); }
   ::-webkit-scrollbar-button { display:none; }
   * { box-sizing: border-box; }
+  html, body { overflow:hidden; }   /* the page never scrolls as a whole: the side panel and each tab scroll on their own */
   body { margin:0; display:flex; flex-direction:column; height:100vh; background:var(--bg); color:var(--txt); font:13px system-ui, sans-serif; }
   #top { display:flex; align-items:center; gap:8px; padding:6px 10px; background:linear-gradient(#24201a, #17140f); border-bottom:1px solid #4a3f2c; position:relative; flex-wrap:wrap; }
   #top label { display:flex; align-items:center; gap:5px; margin:0; color:#a89878; font-family:Georgia, serif; }
@@ -452,7 +453,7 @@
   .mod input { width:56px; padding:1px; } .mod button { padding:0 4px; margin-left:4px; }
   .note { color:#888; font-size:12px; }
   /* Optimizer tab: one card per search (passive tree, support gems, gear on the trade site) */
-  #opt, #settings, #filter { overflow:auto; padding:10px; }
+  #opt, #maker, #chat, #settings, #filter { overflow:auto; padding:10px; }
   .frule { border:1px solid #333; border-radius:4px; padding:4px 10px; } .frule.off { opacity:.5; } .frule .optrow { margin:3px 0; }
   .fk { color:#e8d8a8; font-size:12px; min-width:90px; } .fgrow { flex:1; }
   .fown { cursor:pointer; background:#222; border:1px solid var(--line); padding:3px 10px; }
