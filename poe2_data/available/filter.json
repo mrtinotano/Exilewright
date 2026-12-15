@@ -46624,6 +46624,20 @@
    "class": "Gloves"
   },
   {
+   "name": "Runemastered Buckled Wraps",
+   "name_es": "Vendajes con hebillas perfeccionados con runas",
+   "name_pt": "Ataduras com Fivelas Runimor",
+   "name_fr": "Runemastered Buckled Wraps",
+   "name_de": "Runenveredelte Schnallenwickel",
+   "name_ru": "Рунномастерские обмотки с пряжками",
+   "name_ja": "ルーンマスターのバックル付きのラップ",
+   "name_ko": "룬숙련 버클 싸개",
+   "name_th": "Runemastered Buckled Wraps",
+   "name_zh": "符煉帶扣裹手",
+   "name_tr": "<if:possessive>{Rün Ustalığı Tokalı Sargısı}<else>{Rün Ustalığı Tokalı Sargı}",
+   "class": "Gloves"
+  },
+  {
    "name": "Runemastered Furtive Wraps",
    "name_es": "Vendajes furtivos perfeccionados con runas",
    "name_pt": "Ataduras Furtivas Runimor",

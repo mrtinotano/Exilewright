@@ -42473,6 +42473,53 @@
    }
   },
   {
+   "name": "Runemastered Buckled Wraps",
+   "name_es": "Vendajes con hebillas perfeccionados con runas",
+   "name_pt": "Ataduras com Fivelas Runimor",
+   "name_fr": "Runemastered Buckled Wraps",
+   "name_de": "Runenveredelte Schnallenwickel",
+   "name_ru": "Рунномастерские обмотки с пряжками",
+   "name_ja": "ルーンマスターのバックル付きのラップ",
+   "name_ko": "룬숙련 버클 싸개",
+   "name_th": "Runemastered Buckled Wraps",
+   "name_zh": "符煉帶扣裹手",
+   "name_tr": "<if:possessive>{Rün Ustalığı Tokalı Sargısı}<else>{Rün Ustalığı Tokalı Sargı}",
+   "class": "Gloves",
+   "slots": [
+    "gloves"
+   ],
+   "level": 65,
+   "domain": 1,
+   "tags": [
+    "armour",
+    "default",
+    "dex_int_armour",
+    "gloves",
+    "karui_basetype",
+    "runeforged"
+   ],
+   "implicits": [],
+   "armour": {
+    "armour": 0,
+    "evasion": 61,
+    "energy_shield": 19,
+    "movement_speed_%": 0,
+    "ward": 70
+   },
+   "img": "Art/2DItems/Armours/Gloves/Basetypes/GlovesDexInt04.dds",
+   "size": [
+    2,
+    2
+   ],
+   "flask": null,
+   "weapon": null,
+   "spirit": null,
+   "req": {
+    "dex": 44,
+    "int": 44
+   }
+  },
+  {
    "name": "Runemastered Utility Wraps",
    "name_es": "Vendajes utilitarios perfeccionados con runas",
    "name_pt": "Ataduras de Utilidade Runimor",
