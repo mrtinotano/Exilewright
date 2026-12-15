@@ -42,7 +42,7 @@ Games/Path of Exile 2): 409 when that file is there and overwrite is not set, el
 /settings (GET) -> {"app": the window can go to the notification area, "tray", "startup": it can open with Windows (the
 installed or portable executable), "on": it does}. POST, local only, any of: {"tray": true} only the icon in the
 notification area (no taskbar button; a click on the icon opens the window, minimizing hides it there), {"on": true}
-opens it with Windows (HKCU Run), {"price_key": "Ctrl+F2", "worn_key": "Alt+F2"} the shortcuts of the Settings tab
+opens it with Windows (HKCU Run), {"price_key": "Ctrl+D", "worn_key": "Alt+D"} the shortcuts of the Settings tab
 (settings.js). On Windows, a shortcut pressed while the game is the window in use copies the item under the pointer: one
 Ctrl+C, as if pressed (GGG's rule for tools: one action per key press, nothing automatic), and that copy goes to the
 pages as {"price": text} (look up what it costs on the trade site) or {"worn": text} (the character now wears it)
@@ -897,7 +897,7 @@ TINT = {'up': '#8fe89a', 'mix': '#f0cc66', 'down': '#ee8888', 'on': '#8fc7ff'}
 TONE = {'up': '#8fe89a', 'down': '#ee8888', 'dim': '#9a8f78'}   # pieces of a line: better, worse, said in passing
 LISTEN = []    # a queue for every page listening to /clipboard
 ASKED = 0      # when item text went to the pages, while no verdict for the window has come back
-KEYS = {'price': combo('Ctrl+F2'), 'worn': combo('Alt+F2')}   # the shortcuts (Settings) as ([modifier keys], key), as the page last said
+KEYS = {'price': combo('Ctrl+D'), 'worn': combo('Alt+D')}   # the shortcuts (Settings) as ([modifier keys], key), as the page last said
 PRESSED = ('', 0)   # which shortcut sent Ctrl+C to the game, and when
 TONGUE = tongue() if re.fullmatch('[a-z]{2}', tongue()) else 'en'   # then the language of the page that listened last
 CLIP = clipboard()

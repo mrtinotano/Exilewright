@@ -234,7 +234,7 @@ exclusiva). El resultado se muestra en una ventana pequeña junto al puntero.
 
 <p align="center"><img src="../site/media/compare.png" width="440" alt="La ventana del comparador: un casco frente al que lleva el personaje"></p>
 
-**Comprobación de precios**: mantén el puntero sobre un objeto y pulsa el atajo (Ctrl+F2 salvo que lo cambies).
+**Comprobación de precios**: mantén el puntero sobre un objeto y pulsa el atajo (Ctrl+D salvo que lo cambies).
 - La aplicación envía al juego un Ctrl+C y busca en la web de comercio oficial objetos como el tuyo, igual que Exiled Exchange 2:
   el mismo único, el mismo tipo de arma o armadura, o la misma base, con sus modificadores y su daño o
   defensas, cada uno como mucho un 10% por debajo del tuyo (Ajustes: "Números hasta un % por debajo").

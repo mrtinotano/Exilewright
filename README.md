@@ -233,7 +233,7 @@ screen). The result shows in a small window next to the pointer.
 
 <p align="center"><img src="site/media/compare.png" width="440" alt="The comparison window: a helmet against the one the character wears"></p>
 
-**Price check**: hold the pointer over an item and press the shortcut (Ctrl+F2 unless you change it).
+**Price check**: hold the pointer over an item and press the shortcut (Ctrl+D unless you change it).
 - The app sends the game one Ctrl+C and searches the official trade site for items like yours, as Exiled Exchange 2
   does: the same unique, the same kind of weapon or armour, or the same base, with its modifiers and its damage or
   defences, each at most 10% under yours (Settings: "Numbers down to").

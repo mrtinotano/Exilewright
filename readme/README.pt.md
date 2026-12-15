@@ -234,7 +234,7 @@ exclusiva). O resultado aparece em uma janela pequena ao lado do ponteiro.
 
 <p align="center"><img src="../site/media/compare.png" width="440" alt="A janela de comparação: um elmo contra o que o personagem usa"></p>
 
-**Verificação de preço**: segure o ponteiro sobre um item e pressione o atalho (Ctrl+F2, a menos que você o mude).
+**Verificação de preço**: segure o ponteiro sobre um item e pressione o atalho (Ctrl+D, a menos que você o mude).
 - O aplicativo envia ao jogo um Ctrl+C e busca no site oficial de comércio itens parecidos com o seu, como o Exiled Exchange 2
   faz: o mesmo único, o mesmo tipo de arma ou armadura, ou a mesma base, com seus modificadores e seu dano ou
   defesas, cada um no máximo 10% abaixo do seu (Configurações: "Números até % abaixo").

@@ -1194,6 +1194,5 @@
  "their modifiers that do not affect the weapon alone count twice": "武器自体以外に効く修正値は2回分数える",
  "The damage the build is made for": "ビルドが狙うダメージ",
  "{0}: {1} damage per hit": "{0}：ヒットごとのダメージ {1}",
- "With a letter, a shop open in the game takes the key for its chat and the item is not copied: an F key (Ctrl+F2) avoids it.": "文字キーだと、ゲームで開いているショップがそのキーをチャットに使い、アイテムがコピーされません。Fキー（Ctrl+F2）なら避けられます。",
  "All of them": "すべて"
 }

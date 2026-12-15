@@ -15,14 +15,14 @@ const SLOTS = { click: ['m0', 'm1', 'm2', 'KeyQ', 'KeyW', 'KeyE', 'KeyR', 'KeyT'
 const MOVE_KEYS = ['KeyW', 'KeyA', 'KeyS', 'KeyD'];   // up, left, down, right (move_up, move_left, move_down, move_right)
 const SCENE_LABEL = { roll: 'Roll', lifeFlask: 'Life Flask', manaFlask: 'Mana Flask', corpse: 'Corpse at the cursor', charges: 'Fill charges', refill: 'Refill life and energy shield', reset: 'Reset the simulator', swap: 'Swap weapon set' };
 const NEEDS = 'The shortcut needs Ctrl or Alt, so it never takes a key the game uses alone. It works with the game in windowed full screen and the planner open.';
-const DEFAULTS = { input: 'click', priceKey: 'Ctrl+F2', wornKey: 'Alt+F2', league: '', state: 'available', near: 10, deep: false };   // near, deep: the price check's ±% and thorough search (trade.js priceOf)
+const DEFAULTS = { input: 'click', priceKey: 'Ctrl+D', wornKey: 'Alt+D', league: '', state: 'available', near: 10, deep: false };   // near, deep: the price check's ±% and thorough search (trade.js priceOf)
 // what the app keeps in the browser under a key: an object, also when what is there cannot be read
 export const stored = key => { try { const v = JSON.parse(localStorage.getItem(key)); return v && typeof v === 'object' && !Array.isArray(v) ? v : {}; } catch { return {}; } };
 // ...and what it puts there, text as it is: false when it did not get in (the storage is full, or closed to the page)
 export const put = (key, v) => { try { localStorage.setItem(key, typeof v === 'string' ? v : JSON.stringify(v)); return true; } catch { return false; } };
 const S = (s => ({ ...DEFAULTS, ...s, keys: { ...SCENE_KEYS, ...s.keys } }))(stored(KEY));
-// the shortcuts saved before 0.120 at their old defaults, with a letter: F2 instead, once (a shop open in the game takes a letter for its chat)
-if (!S.fkeys) { if (S.priceKey === 'Ctrl+D') S.priceKey = DEFAULTS.priceKey; if (S.wornKey === 'Alt+D') S.wornKey = DEFAULTS.wornKey; S.fkeys = 1; put(KEY, S); }
+// the shortcuts 0.120 moved to F2 by themselves (fkeys): back to the letter, once (a shop takes the copy only with a controller)
+if (S.fkeys) { if (S.priceKey === 'Ctrl+F2') S.priceKey = DEFAULTS.priceKey; if (S.wornKey === 'Alt+F2') S.wornKey = DEFAULTS.wornKey; delete S.fkeys; put(KEY, S); }
 export const slotKeys = () => SLOTS[S.input] || SLOTS.click;
 const taken = c => c === 'Escape' || slotKeys().includes(c) || S.input === 'wasd' && MOVE_KEYS.includes(c);
 const fix = () => { for (const k in S.keys) if (taken(S.keys[k])) S.keys[k] = SCENE_KEYS[k]; };   // a key the bar or movement takes goes back to its default
@@ -110,7 +110,7 @@ export function initSettings(el, loot) {
           <label>${t('Numbers down to (% under)')} <input type="number" data-s="near" min="0" max="100" step="1" value="${+S.near}"></label>
           <label><input type="checkbox" data-s="deep"${S.deep ? ' checked' : ''}> ${t('Thorough search')}</label></div>
         <p class="note">${t('When nothing is within the %: each modifier alone is searched up to 30%, then with one of them left out. It takes more searches (and seconds).')}</p>
-        <p class="note">${t(NEEDS)} ${t('With a letter, a shop open in the game takes the key for its chat and the item is not copied: an F key (Ctrl+F2) avoids it.')}</p>
+        <p class="note">${t(NEEDS)}</p>
       </section>
       <section><h3>${t('Simulator keys')}</h3>
         <div class="optrow"><label>${t('Movement')} <select data-s="input">${opt('click', t('Click to move'), S.input !== 'wasd')}${opt('wasd', t('WASD'), S.input === 'wasd')}</select></label></div>

@@ -233,7 +233,7 @@ ekipman ve planlayıcının sayıları.
 
 <p align="center"><img src="../site/media/compare.png" width="440" alt="Karşılaştırma penceresi: bir başlık, karakterin kuşandığı başlığa karşı"></p>
 
-**Fiyat kontrolü**: imleci bir eşyanın üzerinde tut ve kısayola bas (değiştirmezsen Ctrl+F2).
+**Fiyat kontrolü**: imleci bir eşyanın üzerinde tut ve kısayola bas (değiştirmezsen Ctrl+D).
 - Uygulama oyuna bir Ctrl+C gönderir ve resmî takas sitesinde seninkine benzer eşyaları arar, tıpkı Exiled Exchange 2 gibi:
   aynı eşsiz, aynı tür silah ya da zırh veya aynı temel; değiştiricileri ve hasarı ya da
   savunmalarıyla, her biri seninkinin en fazla %10 altında (Ayarlar: "Değerler en fazla (% düşük)").

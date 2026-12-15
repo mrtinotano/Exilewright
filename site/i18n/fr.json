@@ -15,7 +15,7 @@
  "items.title": "Un équipement comme l'inventaire du jeu",
  "items.text": "Copiez un objet dans le jeu avec Ctrl+C et collez-le. Chaque objet indique ce qu'il apporte à votre build, et trouve mieux sur le site d'échange officiel.",
  "price.title": "Vérifier le prix par-dessus le jeu",
- "price.text": "Placez le pointeur sur un objet en jeu et appuyez sur Ctrl+F2 : une petite fenêtre à côté indique à quel prix le même objet est proposé sur le site d'échange officiel, et ce que vaut la monnaie au Marché d'échange du jeu. Sous Windows, pendant que vous jouez en plein écran fenêtré.",
+ "price.text": "Placez le pointeur sur un objet en jeu et appuyez sur Ctrl+D : une petite fenêtre à côté indique à quel prix le même objet est proposé sur le site d'échange officiel, et ce que vaut la monnaie au Marché d'échange du jeu. Sous Windows, pendant que vous jouez en plein écran fenêtré.",
  "comp.title": "Est-ce une amélioration ?",
  "comp.text": "Appuyez sur Ctrl+C sur un objet trouvé, un objet de l'inventaire ou un objet vendu par un marchand : Exilewright l'essaie dans chaque emplacement où il va, calcule votre build avec et sans lui, et montre ce que vous gagnez et ce que vous perdez.",
  "opt.title": "Un optimiseur qui dépense vos points",

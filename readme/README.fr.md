@@ -235,7 +235,7 @@ exclusif). Le résultat apparaît dans une petite fenêtre à côté du pointeur
 
 <p align="center"><img src="../site/media/compare.png" width="440" alt="La fenêtre du comparateur : un casque face à celui que porte le personnage"></p>
 
-**Vérification des prix** : placez le pointeur sur un objet et appuyez sur le raccourci (Ctrl+F2 sauf si vous le changez).
+**Vérification des prix** : placez le pointeur sur un objet et appuyez sur le raccourci (Ctrl+D sauf si vous le changez).
 - L'application envoie un Ctrl+C au jeu et cherche sur le site d'échange officiel des objets comme le vôtre, à la manière d'Exiled Exchange 2 :
   le même unique, le même type d'arme ou d'armure, ou la même base, avec ses modificateurs et ses dégâts ou ses
   défenses, chacun au plus 10 % en dessous des vôtres (Paramètres : « Valeurs jusqu'à »).
