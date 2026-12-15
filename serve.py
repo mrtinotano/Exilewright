@@ -28,7 +28,7 @@ the league's reference currencies (Exalted, Chaos and Divine Orbs) are worth.
 /clipboard?lang=<code> (GET, a stream of server-sent events) tells the equipment comparison (loot.js, in Settings) about the items copied in
 the game: Ctrl+C over an item puts its text in the clipboard, and a page cannot read the clipboard while the game is
 the window in use. Only text shaped like an item (it has a "--------" line) is passed on: anything else copied stays
-here.
+here. The window over the game passes on the skill picked in it for a comparison by damage ({"skill": its number}).
 
 /filtersound?name=<file> (POST, body = the sound) copies a sound of the user's own (.mp3, .wav, .ogg) into the game's
 folder for the Filter tab; GET plays it from there. Local only.
@@ -555,7 +555,8 @@ def pad_state():
 
 def overlay():
     """-> (show, loop) of a small window that stays over everything on the screen, or None without tkinter or a screen.
-    show(verdict) puts {kind, title, name, lines: [[(text, tone)]]} in it, next to the pointer (from any thread). A
+    show(verdict) puts {kind, title, name, lines: [[(text, tone)]]} in it, next to the pointer (from any thread; stay:
+    where it is), with skills (their names) a list to pick the one the damage is compared for (skill: the one now). A
     comparison stays until its ✕ is clicked, a click lands anywhere else, a key is pressed or another window comes to
     the front (all Windows only) or the next one comes; anything else (the item was taken as worn, a notice of the server's) goes by itself in a few seconds.
     loop() runs the window and has to be called in the thread that called this, the main one"""
@@ -650,6 +651,20 @@ def overlay():
             for text, tone in pieces:
                 tk.Label(row, text=text, bg=back, fg=TONE.get(tone, '#d8ccb0'), font=(face, 11), justify='left', anchor='w',
                          wraplength=460, padx=0, pady=0, bd=0).pack(side='left')
+        names = v.get('skills') or []
+        if len(names) > 1:   # a comparison by a skill's damage: which skill, a list that opens under it; the page redoes it
+            pick = tk.Frame(body, bg=back)
+            pick.pack(fill='x', pady=(6, 0))
+            now = v.get('skill', 0)
+            which = tk.Label(pick, text=f"{v.get('skill_word') or 'Skill'}: {names[now] if 0 <= now < len(names) else ''} ▾", bg='#2a2418',
+                             fg='#e8d8b0', font=(face, 10), cursor='hand2', padx=8, pady=3)
+            which.pack(anchor='w')
+            menu = tk.Frame(pick, bg='#2a2418')
+            for i, n in enumerate(names):
+                o = tk.Label(menu, text=n, bg='#2a2418', fg='#8fe89a' if i == now else '#d8ccb0', font=(face, 10), cursor='hand2', anchor='w', padx=8, pady=2)
+                o.pack(fill='x')
+                o.bind('<Button-1>', lambda _, i=i: [ls.put({'skill': i}) for ls in list(LISTEN)])
+            which.bind('<Button-1>', lambda _, m=menu: m.pack_forget() if m.winfo_ismapped() else m.pack(anchor='w', fill='x'))
         if v.get('link'):                             # a button that opens the search on the trade site in the browser
             go = tk.Label(body, text=v.get('open') or 'Open', bg='#2a2418', fg='#e8d8b0', font=(face, 10), cursor='hand2', padx=8, pady=3)
             go.pack(anchor='w', pady=(6, 0))
@@ -659,13 +674,14 @@ def overlay():
         else:
             body.pack_forget()
         root.update_idletasks()
-        w, h, (px, py) = root.winfo_reqwidth(), root.winfo_reqheight(), root.winfo_pointerxy()
-        sw, sh = root.winfo_screenwidth(), root.winfo_screenheight()
-        if pad[0]:   # playing with the controller: the game copied the item it picked, the pointer is not by
-            px, py = sw // 2, sh // 4   # it; the window goes to the middle at the top, clear of the game's description
-        x, y = spot(w, h, px, py, sw, sh)
-        root.geometry(f'+{x}+{y}')
-        root.update_idletasks()                      # now: on Windows the first move is lost if it waits for the calls below
+        if not v.get('stay'):                        # the same comparison again (another skill picked in it): where it is
+            w, h, (px, py) = root.winfo_reqwidth(), root.winfo_reqheight(), root.winfo_pointerxy()
+            sw, sh = root.winfo_screenwidth(), root.winfo_screenheight()
+            if pad[0]:   # playing with the controller: the game copied the item it picked, the pointer is not by
+                px, py = sw // 2, sh // 4   # it; the window goes to the middle at the top, clear of the game's description
+            x, y = spot(w, h, px, py, sw, sh)
+            root.geometry(f'+{x}+{y}')
+            root.update_idletasks()                  # now: on Windows the first move is lost if it waits for the calls below
         if win:
             root.attributes('-alpha', .95)
             clicks(True)
@@ -1076,6 +1092,8 @@ class Handler(SimpleHTTPRequestHandler):
             OVER[0]({'kind': str(v.get('kind')), 'title': str(v.get('title', ''))[:120], 'name': str(v.get('name', ''))[:120],
                      'link': link if re.fullmatch(r'https://www\.pathofexile\.com/trade2/(search|exchange)/poe2/[\w%.-]+/[\w-]+', link) else '',
                      'open': str(v.get('open', ''))[:60],
+                     'skills': [str(n)[:60] for n in v.get('skills')][:20] if isinstance(v.get('skills'), list) else [],
+                     'skill': v['skill'] if isinstance(v.get('skill'), int) else 0, 'skill_word': str(v.get('skill_word', ''))[:30], 'stay': v.get('stay') is True,
                      'lines': [[piece(p) for p in (x if isinstance(x, list) else [x])[:6]] for x in (lines if isinstance(lines, list) else [])[:30]]})
         self.reply(200, 'ok')
 

@@ -36,6 +36,7 @@ export function initLoot(el, ctx) {
   const keep = () => put(KEY, S);
   let live = 'wait';             // the clipboard watch: 'wait' (connecting), 'on', 'none' (this server has no /clipboard)
   let over = false;              // serve.py has a window to show verdicts over the game
+  let last = null;               // the item compared last: compared again when another skill is picked over the game
 
   // ---------- the build and what the item is compared with
   const skills = b => b.gems.filter(g => GEM[g.name] && GEM[g.name].kind !== 'support');
@@ -112,7 +113,10 @@ export function initLoot(el, ctx) {
       ...(e.r.missed.length ? [`${t('Not understood: it is not counted')} (${e.r.missed.length})`] : []),
       ...(v.old ? [] : [[[t('the slot is empty'), 'dim']]])];
     const name = e.r.name || nameOf(e.r.item), pair = v?.old && v.kind !== 'on';   // the two compared, as every number under them: worn → copied
-    return { kind: v?.kind || 'none', title: `${icon} ${t(word)}` + (v ? ' · ' + slotName(v.slot) : ''), name: pair ? `${t('Equipped')}: ${nameOf(v.old)} → ${name}` : name, lines };
+    // by a skill's number, with more than one skill: the window lists them to pick another (serve.py overlay)
+    const b = ctx.build(), own = skills(b), by = own.length > 1 && v?.nums?.some(n => OBJECTIVES[n[3]]?.skill && n[0] !== "Weapon's damage per second");
+    return { kind: v?.kind || 'none', title: `${icon} ${t(word)}` + (v ? ' · ' + slotName(v.slot) : ''), name: pair ? `${t('Equipped')}: ${nameOf(v.old)} → ${name}` : name, lines,
+      ...by && { skills: own.map(x => tn(GEM[x.name]) || x.name), skill: own.indexOf(skillOf(b)), skill_word: t('Skill') } };
   }
   // serve.py's window over the game. It waits for an answer to every item it passes on: nothing to show is one too
   // always sent: the app's window over the game may come up after the page asked (serve.py answers 403 when there is none)
@@ -127,7 +131,7 @@ export function initLoot(el, ctx) {
       // modifiers are read in English and in the page's language only
       : lang === 'en' && !/^Rarity:/m.test(text) ? t('The game is in another language: set the planner to the same one (Settings) to read its modifiers.') : '';
     if (msg) return say({ kind: 'none', title: 'Exilewright', lines: [msg] });
-    const e = { r };
+    const e = { r }; last = e;
     // nothing marked as worn yet: start from the build's equipment (an imported character's), not from this item
     if (S.vs !== 'build' && !Object.keys(S.on).length) fromBuild();
     // nothing is known to be worn where it goes: this is it (what the character has on is copied first)
@@ -213,11 +217,14 @@ export function initLoot(el, ctx) {
           : [[[p.fail ? tradeSays(p.fail) : t('Nothing like it is listed in {0}.', league), 'dim']]]] });
     } catch (e) { tradeFail(e, show, name); }
   }
+  // another skill picked in the window over the game: the item compared last, again by that one (a number of the list only)
+  const pickSkill = i => { if (!Number.isInteger(i) || i < 0 || i >= skills(ctx.build()).length) return;
+    S.gem[ctx.id()] = i; keep(); render(); if (last) say({ ...told(last, verdict(last)[0]), stay: true }); };
   // serve.py passes on what the game copies (a page cannot read the clipboard while another window is in use)
   function watch() {
     const src = new EventSource('clipboard?lang=' + lang);
     src.onopen = () => { live = 'on'; showLive(); hasOver(); };
-    src.onmessage = m => { let x; try { x = JSON.parse(m.data); } catch { return; } if (x?.price) priceCheck(x.price); else if (x?.worn) wear(x.worn); else add(x); };
+    src.onmessage = m => { let x; try { x = JSON.parse(m.data); } catch { return; } if (x?.price) priceCheck(x.price); else if (x?.worn) wear(x.worn); else if (x && 'skill' in x) pickSkill(x.skill); else add(x); };
     src.onerror = () => { live = src.readyState === 2 ? 'none' : 'wait'; showLive(); };
     // a lock held for good is one of the things that keep a browser from putting a tab nobody looks at to sleep
     navigator.locks?.request('poe2loot', () => new Promise(() => {}));
