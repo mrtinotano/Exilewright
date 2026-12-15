@@ -662,9 +662,14 @@ export function initOpt(el, ctx) {
     else if (!had) { const { [slot]: _, ...rest } = z.items; z.items = rest; return; }
     else z.items = { ...z.items, [slot]: had };   // a weapon of its kind too heavy for the attributes: the one it had
     await mods(z, slot, f);
-    const kinds = new Set(bases.map(x => x.class)), rare = z.items[slot], sp = character(z, ctx.sumOf(z)).spirit || 0; let bv = f(), best = rare;
+    uniqueIn(z, slot, bases, f, A);
+  }
+  // a unique of the kinds of `bases` (every roll at its best) that the level and attributes A allow, in `slot` in place of
+  // what is there when it raises f more, never one that takes the Spirit the buffs added later need (Kaom's Heart: none)
+  function uniqueIn(z, slot, bases, f, A) {
+    const kinds = new Set(bases.map(x => x.class)), sp = character(z, ctx.sumOf(z)).spirit || 0; let bv = f(), best = z.items[slot];
     for (const n of uniquesFor(slot)) { const it = newItem(n), x = baseOf(it); if (!x || !kinds.has(x.class) || x.level > LEVEL || !canWear(x, A)) continue;
-      z.items = { ...z.items, [slot]: it }; if ((character(z, ctx.sumOf(z)).spirit || 0) < sp) continue;   // the Spirit the buffs added later need (Kaom's Heart: none)
+      z.items = { ...z.items, [slot]: it }; if ((character(z, ctx.sumOf(z)).spirit || 0) < sp) continue;
       const y = f(); if (above(y, bv)) { bv = y; best = it; } }
     z.items = { ...z.items, [slot]: best };
   }
@@ -837,7 +842,12 @@ export function initOpt(el, ctx) {
     { const W = twinOf(z); if (W && (!W.giant || ctx.sumOf(z).keystone_giants_blood) && (planned || canWear(baseOf(z.items.weapon), A)) && above(F(W.z), F(z))) z.items = W.z.items; }   // the weapon in both hands when it raises the build
     for (const s of ['body', 'helmet', 'gloves', 'boots']) { await dress(z, s, tops(wearable(s, A)), f, A); if (me.stop) return null; }
     for (const s of ['amulet', 'ring1', 'ring2', 'belt']) { await dress(z, s, wearable(s), f); if (me.stop) return null; }
-    for (const s of ['flask1', 'flask2']) { const L = wearable(s), m = Math.max(...L.map(x => x.level)); z.items = { ...z.items, [s]: newItem(L.find(x => x.level === m).name) }; }
+    // flasks: the base of the highest level, magic with the prefix and the suffix that let it recover the most over a full
+    // flask's charges (flaskOf: amount × uses, less what it takes from the other resource, one point for one: Sapping's),
+    // then a unique of its kind in its place when it raises the build
+    for (const s of ['flask1', 'flask2']) { const L = wearable(s), m = Math.max(...L.map(x => x.level)); z.items = { ...z.items, [s]: newItem(L.find(x => x.level === m).name) };
+      await mods(z, s, () => { const x = flaskOf(z.items[s], ctx.sumOf(z)); return x ? x.amount * Math.floor(x.max / x.per) * (1 - x.cost / 100) : 0; }, 1);
+      uniqueIn(z, s, L, f); if (me.stop) return null; }
     // each jewel's modifiers again in its own socket, for the build as it is now (what the gear gives already counts less)
     for (const k of Object.keys(z.items).filter(k => k.startsWith('jewel:'))) { z.items = { ...z.items, [k]: newItem(z.items[k].base) }; await mods(z, k, f, 2); if (me.stop) return null; }
     if (!(dps(z, g) > 0)) return null;
