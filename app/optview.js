@@ -678,19 +678,27 @@ export function initOpt(el, ctx) {
   // (with the types the others add), one of each family, each support in one skill only, within the support capacity
   // (optimize.js bestSupports: the supports one by one, and the capacity the other skills leave)
   // by: what a support is worth to a skill that deals no damage of its own (a Spirit buff, the movement skill)
+  // Never one that stops an elemental ailment of g's hits the build counts on (ailKeep: the tree and the gear were made
+  // for it; Elemental Focus and Shock); one that would have been taken leaves the ailment in blockedAil, and the build
+  // creator makes the build again without counting it, keeping the one that deals more (runSurprise)
+  let blockedAil = new Set(), lastRun = null;
   async function supportsFor(z, g, me, by) {
+    const s0 = skill({ ...g, supports: [] }, z, ctx.sumOf(z)), keepAil = Object.entries(AIL_STATE).filter(([a, [el]]) => s0.hits?.[el]?.[1] > 0 && !s0.ail?.never?.[a] && (!ailKeep || ailKeep.has(a))).map(([a]) => a);
+    const stopsAil = L => { const N = keepAil.length ? skill({ ...g, supports: L }, z, ctx.sumOf(z)).ail?.never || {} : {}; return keepAil.filter(a => N[a]); };
     const sum = ctx.sumOf(z), r = await bestSupports({ b: z, g, sum, rate: by || (x => balOf(z, sum, x)), sockets: 1, stop: () => me.stop, tick: breath });
     if (r.error) return;
     const types = typeSets(g.name, metaAdds(z, g)), names = [], fam = new Set(z.gems.flatMap(o => o === g ? [] : o.supports.flatMap(n => [n, ...GEM[n]?.family || []])));
     const fits = now => now.every(n => fitsGem(GEM[n], types.map(ts => new Set([...ts, ...now.flatMap(m => m === n ? [] : GEM[m].adds || [])]))));
     while (names.length < g.sockets) {
       const val = by || (x => balOf(z, sum, x));
-      let now = val({ ...g, supports: names }), top = null;
+      let now = val({ ...g, supports: names }), top = null, off = null;
       for (const { name } of r.singles) {
         const s = GEM[name], c = colour(s);
         if (fam.has(name) || s.family.some(f => fam.has(f)) || r.cap && c && r.cap[c] < 1 || !fits([...names, name])) continue;
-        const y = val({ ...g, supports: [...names, name] }); if (above(y, now)) { now = y; top = name; }
+        const y = val({ ...g, supports: [...names, name] }); if (!above(y, now)) continue;
+        const x = stopsAil([...names, name]); if (x.length) { if (!off || above(y, off.y)) off = { y, x }; } else { now = y; top = name; }
       }
+      if (off && above(off.y, now)) off.x.forEach(a => blockedAil.add(a));   // it would have been taken
       if (!top) break;
       const c = colour(GEM[top]); names.push(top); fam.add(top); GEM[top].family.forEach(f => fam.add(f)); if (r.cap && c) r.cap[c]--;
     }
@@ -705,7 +713,7 @@ export function initOpt(el, ctx) {
     veil.say(want ? t('Picking a weapon and a class…') : t('Picking a class, a skill and a weapon…'));
     // the skills, and the weapon of their kinds that deals damage to the most of them, the most (on a class start: no tree yet)
     let gs = null, shields = null, weapon = null, D = [];
-    ailKeep = null; stateMemo.clear();
+    ailKeep = want?.drop ? new Set(Object.keys(AIL_STATE).filter(a => !want.drop.includes(a))) : null; stateMemo.clear(); blockedAil = new Set(); lastRun = null;   // drop: the ailments not counted (runSurprise)
     const why = { weapons: [], ascs: [], buffs: [], curses: [], partners: [], metas: [] };   // what each choice was made from, for explain()
     const tries = want ? [want.names] : SKILLS.map(x => [Math.random(), x]).sort((p, q) => p[0] - q[0]).map(x => [x[1].name]);
     for (const names of tries) {
@@ -976,6 +984,7 @@ export function initOpt(el, ctx) {
     const held = [...new Set(D.flatMap(h => statesOf(z, sum, h)))];
     z.conds = { ...Object.fromEntries(held.map(k => [k, true])), ...z.conds };
     z.notes = explain(z, { ...why, gs, D, g, F, pick, dry, held });
+    lastRun = { blocked: [...blockedAil], score: F(z), names: gs.map(h => h.name) };
     for (const h of z.gems) { delete h.sub; delete h.all; }
     return z;
   }
@@ -1045,6 +1054,9 @@ export function initOpt(el, ctx) {
     try {
       await new Promise(r => setTimeout(r, 30));   // the veil gets on screen first
       for (let i = 0; i < (want ? 1 : 5) && !z && !me.stop; i++) z = await surprise(me, veil, want);
+      // a support it left out because it stops an ailment the tree and the gear count on: the build made again without
+      // counting that ailment (the support free to take), the one that deals more kept
+      const R = lastRun; if (z && R.blocked.length && !me.stop) { const y = await surprise(me, veil, { names: R.names, pick: want ? want.pick : z.asc, subs: want?.subs, drop: R.blocked }); if (y && lastRun.score > R.score) z = y; }
     } finally { veil.remove(); }
     if (me.stop) return;
     if (z) ctx.add(z);   // the new build saved and open
