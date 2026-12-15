@@ -348,13 +348,13 @@
   .skadd { max-width:620px; display:flex; gap:6px; margin-bottom:8px; position:relative; }
   .gemsug { position:absolute; top:100%; left:0; right:0; z-index:20; max-height:320px; overflow-y:auto; background:#1a1815; border:1px solid #4a4134; }   /* the skills matching what is typed */
   .gemsug[hidden] { display:none; } .gemsug button { display:block; width:100%; text-align:left; border:0; border-radius:0; background:none; padding:4px 8px; } .gemsug button:hover { background:#2a251d; }
-  .shead .sdel { padding:0 5px; margin-left:4px; }
+  .shead .sdel { position:absolute; top:3px; right:3px; padding:0 5px; margin:0; }   /* remove skill: always the header's top right corner */
   #hud { left:8px; top:8px; }
   #items, #skills { overflow:auto; padding:10px; }
   .skills { max-width:620px; background:#141210; border:1px solid #4a4134; padding:8px; }
   .skill { display:flex; gap:8px; margin-bottom:8px; }
   .sicon { width:72px; height:72px; border:1px solid #4a4134; background:#000; flex:none; }
-  .sbody { flex:1; } .shead { background:#24211d; border:1px solid #3a342c; padding:3px 6px; font-family:Georgia, serif; color:#ddd; }
+  .sbody { flex:1; } .shead { position:relative; background:#24211d; border:1px solid #3a342c; padding:3px 30px 3px 6px; font-family:Georgia, serif; color:#ddd; }
   .shead input { width:46px; padding:1px; } .shead b { font-weight:normal; font-size:15px; margin-left:6px; }
   .shead .slv { color:#8888ff; font-size:13px; margin-left:3px; }   /* the game's blue for a level raised by other sources */
   .shead .sover { color:#e05050; font-size:11px; font-weight:normal; white-space:nowrap; cursor:help; }
