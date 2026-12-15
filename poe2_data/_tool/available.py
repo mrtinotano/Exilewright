@@ -194,6 +194,8 @@ for i, g in enumerate(skill_gems):
         'name': b['Name'], **tr(bases_tr, g['BaseItemType']), 'id': b['Id'],
         'kind': 'support' if i in support_ids else ('spirit' if g['GemType'] == 2 else 'active'),
         'tier': g['CraftingLevel'], 'source': source, 'tags': tags,
+        # the tags the gem shows (its first GemEffect's, in its order, those with a name: gem_tags.json)
+        'shown_tags': [gem_tags[t]['Id'] for t in gem_effects[g['GemEffects'][0]]['GemTags'] if gem_tags[t]['Name']] if g['GemEffects'] else [],
         'attr': {'str': g['StrengthRequirementPercent'], 'dex': g['DexterityRequirementPercent'], 'int': g['IntelligenceRequirementPercent']},
         'skill_gems_index': i,
     })
@@ -400,6 +402,9 @@ for g in gems:
         g['nodes'] = by
 assert next(g for g in gems if g['name'] == 'Summon Squire').get('nodes'), 'Summon Squire lost its granting passive'
 save('gems.json', gems)
+# the gem tags' names, as the gem shows them, in each language (keyword markup kept: "[AoESkill|AoE]")
+gem_tags_tr = load_langs('GemTags')
+save('gem_tags.json', {t['Id']: {'name': t['Name'], **tr(gem_tags_tr, i, keep=True)} for i, t in enumerate(gem_tags) if t['Name']})
 save('passive_tree.json', {'class_roots': roots, 'socketed': socketed, 'socket_art': socket_art, 'attribute_options': attr_opts, 'attribute_icons': attr_icons, 'groups': centres, 'orbit_radii': radii, 'nodes': {str(k): v for k, v in nodes.items()},
                            'jewel_slots': [passives[r['Slot']]['PassiveSkillGraphId'] for r in load('PassiveJewelSlots')],   # the game's order of the tree's jewel sockets: a character's jewel x sits in the x-th
                            'timeless': {'versions': alt_versions, 'keystones': conquerors, 'overrides': alt_over, 'notables': alt_notables},

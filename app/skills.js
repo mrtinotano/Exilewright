@@ -15,6 +15,7 @@ import { SK } from './skilldata.js';
 import { grantedSkills, wornItems, SLOTS } from './items.js';
 import { load } from './data.js';
 const GEMS = await load('gems.json');
+const GTAGS = await load('gem_tags.json');   // the gem tags' names, as the gem shows them (gems.json shown_tags)
 export const SUPPORTS = GEMS.filter(g => g.kind === 'support');
 const img = p => p ? 'poe2_data/available/img/' + p.toLowerCase().replace(/\.dds$/, '.webp') : '';
 const ATTRS = { str: [t('Str'), 'strength', '#c44'], dex: [t('Dex'), 'dexterity', '#4a4'], int: [t('Int'), 'intelligence', '#48c'] };
@@ -101,7 +102,9 @@ function details(g, b, sum, geo, view) {
       ['Elemental Resistances', T.res.fire + '%'], ['Chaos Resistance', T.res.chaos + '%'],
     ] : [],
   };
+  const tags = (G.shown_tags || []).map(k => GTAGS[k]).filter(Boolean).map(x => kwHtml(x['name_' + lang] || x.name)).join(', ');   // its tags, in the gem's order
   return `<div class="dhead"><img src="${img(G.icon)}" alt=""><div><b>${esc(gemName(g))}</b><small>${t('Level')} ${st._level}${st._quality ? ` · ${t('Quality')} ${st._quality}%` : ''}</small></div></div>
+    ${tags ? `<p class="dtags">${tags}</p>` : ''}
     ${tabs}${desc ? `<p class="ddesc">${kwHtml(desc)}</p>` : ''}
     ${W.map(([id]) => gsec(id, MORE[id])).join('')}
     ${(c => c ? `<h4>${t('Conditions')}</h4><p class="note">${t('Tick what holds while you fight: its bonuses count in the damage of every skill. The simulator checks them on its own.')}</p><div class="conds">${c}</div>` : '')(condRows(s, b, sum))}
