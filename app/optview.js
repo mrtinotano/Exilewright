@@ -549,10 +549,9 @@ export function initOpt(el, ctx) {
       : s.dps * (x.of.reduce((n, e) => n + mid(e), 0) * x.phys + s.avg * x.all) / 100 / s.avg * x.more * Math.min(1, MON_K.leech_max_damage / s.perHit);
     return { spend: (s.cost || 0) * (s.costPerSecond ? 1 : s.speed || 0), regen: r.manaRegen || 0, leech };
   };
-  // Balanced (damage x toughness), the damage only as far as the mana lasts: so the tree, the gear and the supports picked
-  // by it make up for a cost the mana does not cover, as the player would have to
-  const balOf = (z, sum, g, box = {}) => { const v = val(BAL, z, sum, g, box) || 0; if (!(v > 0)) return 0;
-    const m = manaOf(z, sum, g, box.s, box.c); return m.spend > 0 ? v * Math.min(1, (m.regen + m.leech) / m.spend) : v; };
+  // Balanced (damage x toughness), the mana left out: the tree, the gear and the supports go for the most damage, as a
+  // player would, and what the mana then lacks is made up for at the end (kept)
+  const balOf = (z, sum, g, box = {}) => val(BAL, z, sum, g, box) || 0;
   // Balanced if the mana lasts; else below every build it lasts for, higher the less mana a second it lacks: the supports
   // and a gear made up again pick by it, so the build ends with a skill it can keep using
   const kept = (z, sum, g) => { const box = {}, v = val(BAL, z, sum, g, box) || 0, m = manaOf(z, sum, g, box.s, box.c), gap = m.spend - m.regen - m.leech;
@@ -665,7 +664,7 @@ export function initOpt(el, ctx) {
     const types = typeSets(g.name, metaAdds(z, g)), names = [], fam = new Set(z.gems.flatMap(o => o === g ? [] : o.supports.flatMap(n => [n, ...GEM[n]?.family || []])));
     const fits = now => now.every(n => fitsGem(GEM[n], types.map(ts => new Set([...ts, ...now.flatMap(m => m === n ? [] : GEM[m].adds || [])]))));
     while (names.length < g.sockets) {
-      const val = by || (x => kept(z, sum, x));
+      const val = by || (x => balOf(z, sum, x));
       let now = val({ ...g, supports: names }), top = null;
       for (const { name } of r.singles) {
         const s = GEM[name], c = colour(s);
@@ -887,8 +886,11 @@ export function initOpt(el, ctx) {
     for (const h of z.gems.filter(x => !D.includes(x))) { await supportsFor(z, h, me, inPlace(h)); if (me.stop) return null; }
     // the mana still short with no support adding to the cost: the armour and the jewellery made up again for it, piece by
     // piece (several skills: what all of them lack, until none does)
-    const fk = () => { const sum = ctx.sumOf(z), ks = D.map(h => kept(z, sum, h)), neg = ks.filter(v => v < 0); return neg.length ? neg.reduce((s, v) => s + v, 0) : geo(ks); }, short = () => fk() < 0;
+    const fk = () => { const r = roomOf(z); if (r < 0) return -1e12 + r;   // never at the cost of the Spirit the buffs taken hold
+      const sum = ctx.sumOf(z), ks = D.map(h => kept(z, sum, h)), neg = ks.filter(v => v < 0); return neg.length ? neg.reduce((s, v) => s + v, 0) : geo(ks); }, short = () => fk() < 0;
     for (const s of ['amulet', 'ring1', 'ring2', 'belt', 'helmet', 'gloves', 'boots', 'body']) { if (!short()) break; await dress(z, s, ['amulet', 'ring1', 'ring2', 'belt'].includes(s) ? wearable(s) : tops(wearable(s, A)), fk); if (me.stop) return null; }
+    // still short: the supports of the skills that lack it picked again for the mana (Efficiency, a cheaper one)
+    for (const h of D) { if (!short()) break; if (kept(z, ctx.sumOf(z), h) < 0) { await supportsFor(z, h, me, x => kept(z, ctx.sumOf(z), x)); if (me.stop) return null; } }
     // a buff the gear made up again for the mana left without its Spirit counts nothing: out, the last added first
     for (const [n] of [...why.buffs].reverse()) { if (roomOf(z) >= 0) break; z.gems = z.gems.filter(h => h.name !== n); why.buffs = why.buffs.filter(x => x[0] !== n); }
     // the mana has to last: one whose regeneration and leech still do not cover a skill's cost is not kept by Surprise me!
