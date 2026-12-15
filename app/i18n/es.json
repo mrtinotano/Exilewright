@@ -1194,5 +1194,6 @@
  "their modifiers that do not affect the weapon alone count twice": "sus modificadores que no son solo del arma cuentan dos veces",
  "The damage the build is made for": "El daño para el que se hace la build",
  "All its damage": "Todo su daño",
- "{0}: {1} damage per hit": "{0}: {1} de daño por impacto"
+ "{0}: {1} damage per hit": "{0}: {1} de daño por impacto",
+ "With a letter, a shop open in the game takes the key for its chat and the item is not copied: an F key (Ctrl+F2) avoids it.": "Con una letra, una tienda abierta en el juego se queda la tecla para su chat y el objeto no se copia: una tecla F (Ctrl+F2) lo evita."
 }

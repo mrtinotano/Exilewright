@@ -15,7 +15,7 @@
  "items.title": "Ausrüstung wie im Inventar des Spiels",
  "items.text": "Kopiere einen Gegenstand im Spiel mit Strg+C und füge ihn ein. Jeder Gegenstand zeigt, was er deinem Build bringt, und findet auf der offiziellen Handelsseite einen besseren.",
  "price.title": "Preisprüfung über dem Spiel",
- "price.text": "Halte den Mauszeiger im Spiel über einen Gegenstand und drücke Strg+D: Ein kleines Fenster daneben zeigt, zu welchem Preis derselbe Gegenstand auf der offiziellen Handelsseite angeboten wird und was Währung auf dem Währungsmarkt des Spiels wert ist. Unter Windows, während du im Vollbild-Fenstermodus spielst.",
+ "price.text": "Halte den Mauszeiger im Spiel über einen Gegenstand und drücke Strg+F2: Ein kleines Fenster daneben zeigt, zu welchem Preis derselbe Gegenstand auf der offiziellen Handelsseite angeboten wird und was Währung auf dem Währungsmarkt des Spiels wert ist. Unter Windows, während du im Vollbild-Fenstermodus spielst.",
  "comp.title": "Ist es eine Verbesserung?",
  "comp.text": "Drücke Strg+C über einem gefundenen Gegenstand, einem aus dem Inventar oder einem, den ein Händler verkauft: Exilewright probiert ihn in jedem Platz, in den er passt, berechnet deinen Build mit und ohne ihn und zeigt, was du gewinnst und was du verlierst.",
  "opt.title": "Ein Optimierer, der deine Punkte verteilt",

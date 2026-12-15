@@ -15,7 +15,7 @@
  "items.title": "Oyunun envanteri gibi ekipman",
  "items.text": "Oyunda bir eşyayı Ctrl+C ile kopyala ve buraya yapıştır. Her eşya yapılandırmana ne kattığını gösterir ve resmi takas sitesinde daha iyisini arar.",
  "price.title": "Oyun üzerinde fiyat kontrolü",
- "price.text": "Oyunda imleci bir eşyanın üzerinde tut ve Ctrl+D'ye bas: yanında açılan küçük bir pencere, aynı eşyanın resmi takas sitesinde kaça listelendiğini ve oyunun Para Birimi Takası'nda para birimlerinin kaça gittiğini gösterir. Windows'ta, Tam Ekran Pencereli modda oynarken.",
+ "price.text": "Oyunda imleci bir eşyanın üzerinde tut ve Ctrl+F2'ye bas: yanında açılan küçük bir pencere, aynı eşyanın resmi takas sitesinde kaça listelendiğini ve oyunun Para Birimi Takası'nda para birimlerinin kaça gittiğini gösterir. Windows'ta, Tam Ekran Pencereli modda oynarken.",
  "comp.title": "Bu bir yükseltme mi?",
  "comp.text": "Bulduğun bir eşyanın, envanterindeki bir eşyanın ya da bir tüccarın sattığı bir eşyanın üzerinde Ctrl+C'ye bas: Exilewright onu sığdığı her yuvada dener, yapılandırmanı onunla ve onsuz hesaplar, ne kazandığını ve ne kaybettiğini gösterir.",
  "opt.title": "Puanlarını senin için harcayan bir optimize edici",

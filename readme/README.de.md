@@ -238,7 +238,7 @@ nichts gezeichnet). Das Ergebnis erscheint in einem kleinen Fenster neben dem Ma
 
 <p align="center"><img src="../site/media/compare.png" width="440" alt="Das Vergleichsfenster: ein Helm gegen den, den der Charakter trägt"></p>
 
-**Preisprüfung**: Halte den Mauszeiger über einen Gegenstand und drücke die Tastenkombination (Strg+D, sofern du sie nicht änderst).
+**Preisprüfung**: Halte den Mauszeiger über einen Gegenstand und drücke die Tastenkombination (Strg+F2, sofern du sie nicht änderst).
 - Die App sendet dem Spiel ein Strg+C und durchsucht die offizielle Handelsseite nach Gegenständen wie deinem, so wie Exiled Exchange 2
   es tut: dasselbe Unikat, dieselbe Art Waffe oder Rüstung oder dieselbe Basis, mit ihren Modifikatoren und ihrem Schaden oder ihren
   Verteidigungswerten, jeweils höchstens 10 % unter deinen (Einstellungen: „Werte bis % darunter“).
