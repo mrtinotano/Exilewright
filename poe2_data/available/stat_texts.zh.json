@@ -3635,7 +3635,7 @@
     "c": [
      "1|#"
     ],
-    "t": "有{0:+d}%[Surpassing|滿溢]機率[Pierce|穿透]一名敵人",
+    "t": "有{0:+d}%[Surpassing|滿溢]機率[Pierce|穿透]一個目標",
     "h": []
    }
   ]
@@ -5274,6 +5274,20 @@
      "#"
     ],
     "t": "被輔助技能會在使用時[Consume|消耗]所有[Charges|耐力球]\\n以此方式每[Consume|消耗]一顆[Charges|耐力球]，使用被輔助技能時會回復你最大生命的{0}%",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
+   "consume_freeze_on_hit_to_inflict_corrupted_blood_%_damage_dealt"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "被輔助的技能會[Consume|消耗]敵人身上的[Freeze|冰凍]，以施加等同於{0}%造成傷害的[CorruptedBlood|腐化之血]",
     "h": []
    }
   ]
@@ -10851,14 +10865,14 @@
     "c": [
      "1|#"
     ],
-    "t": "被輔助的技能會在破除[Stealth|潛行]時根據每一先前[Trigger|觸發的][Trap|陷阱]造成{0}%更多傷害",
+    "t": "被輔助的技能在破除[Stealth|潛行]時，會根據每一先前[Trigger|觸發的][Trap|陷阱]造成{0}%更多傷害",
     "h": []
    },
    {
     "c": [
      "#|-1"
     ],
-    "t": "被輔助的技能會在破除[Stealth|潛行]時根據每一先前[Trigger|觸發的][Trap|陷阱]造成{0}%更少傷害",
+    "t": "被輔助的技能在破除[Stealth|潛行]時，會根據每一先前[Trigger|觸發的][Trap|陷阱]造成{0}%更少傷害",
     "h": [
      "negate",
      "1"
@@ -11880,7 +11894,7 @@
      "1|#",
      "#"
     ],
-    "t": "被輔助的技能會於進入[Stealth|潛行]時消耗{1}公尺內的{0}具[Corpse|屍體]",
+    "t": "被輔助的技能會於進入[Stealth|潛行]時消耗{0}具{1}公尺範圍內的[Corpse|屍體]",
     "h": [
      "divide_by_ten_1dp_if_required",
      "2"
@@ -12639,6 +12653,30 @@
      "#|-1"
     ],
     "t": "輔助的技能造成{0}%更少[Fire|火焰]和[Lightning|閃電]傷害",
+    "h": [
+     "negate",
+     "1"
+    ]
+   }
+  ]
+ },
+ {
+  "stats": [
+   "support_fire_inhibitor_cold_and_lightning_damage_+%_final_if_you_have_a_fire_infusion"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "若你有[ElementalInfusion|火焰灌注]，被輔助的技能會造成{0}%更多[Cold|冰冷]和[Lightning|閃電]傷害",
+    "h": []
+   },
+   {
+    "c": [
+     "#|-1"
+    ],
+    "t": "若你有[ElementalInfusion|火焰灌注]，被輔助的技能會造成{0}%更少[Cold|冰冷]和[Lightning|閃電]傷害",
     "h": [
      "negate",
      "1"
@@ -13564,6 +13602,30 @@
  },
  {
   "stats": [
+   "support_lightning_inhibitor_fire_and_cold_damage_+%_final_if_you_have_a_lightning_infusion"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "若你有[ElementalInfusion|閃電灌注]，被輔助的技能會造成{0}%更多[Fire|火焰]和[Cold|冰冷]傷害",
+    "h": []
+   },
+   {
+    "c": [
+     "#|-1"
+    ],
+    "t": "若你有[ElementalInfusion|閃電灌注]，被輔助的技能會造成{0}%更少[Fire|火焰]和[Cold|冰冷]傷害",
+    "h": [
+     "negate",
+     "1"
+    ]
+   }
+  ]
+ },
+ {
+  "stats": [
    "support_limit_skill_effect_duration_+%_final"
   ],
   "rows": [
@@ -13649,6 +13711,33 @@
     ],
     "t": "你[Recoup|補償]{0}%由被輔助的[Minion|召喚物]生命以此方式所承受的傷害為生命",
     "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
+   "support_lundaras_gale_base_repeat_interval_ms"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1000"
+    ],
+    "t": "被輔助的[Storm|風暴]技能會每{0}秒[Trigger|觸發]烈風",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "被輔助的[Storm|風暴]技能會每{0}秒[Trigger|觸發]烈風",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
    }
   ]
  },
@@ -14128,7 +14217,7 @@
     "c": [
      "#"
     ],
-    "t": "Allies in your [Presence] gain [Guard] equal to 10% of your maximum Life for {0} seconds, every 6 seconds while\\na Supported Skill is active",
+    "t": "當被輔助的技能啟用時，你每6秒會使[Presence|存在範圍]內的友方\\n獲得等同於你10%最大生命的[Guard|守護]，持續{0}秒",
     "h": [
      "milliseconds_to_seconds_0dp",
      "1"
@@ -14157,6 +14246,30 @@
      "negate",
      "1",
      "canonical_line"
+    ]
+   }
+  ]
+ },
+ {
+  "stats": [
+   "support_multiple_arrows_projectile_speed_+%_final"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "被輔助的技能有{0}%更多[Projectile|投射物]速度",
+    "h": []
+   },
+   {
+    "c": [
+     "#|-1"
+    ],
+    "t": "被輔助的技能有{0}%更少[Projectile|投射物]速度",
+    "h": [
+     "negate",
+     "1"
     ]
    }
   ]
@@ -14264,6 +14377,20 @@
  },
  {
   "stats": [
+   "support_on_endurance_charge_gain_next_X_attacks_trigger_seviras_wrath_beam_on_use"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "當你以被輔助的技能生成一顆[Charges|耐力球]時會賦予一個[Buff|增益]，使你接下來的{0}次[Attack|攻擊]觸發血月光束",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
    "support_on_frenzy_charge_gain_next_X_attacks_trigger_empowered_moonbeam_on_use"
   ],
   "rows": [
@@ -14285,7 +14412,7 @@
     "c": [
      "#"
     ],
-    "t": "Generate a [Charges|Power Charge] with Supported Skills provides a [Buff] that causes your next {0} [Spell] casts to [Trigger] Spark",
+    "t": "當你以被輔助的技能生成一顆[Charges|暴擊球]時會賦予一個[Buff|增益]，使你接下來的{0}次[Spell|法術][Trigger|觸發]電球",
     "h": []
    }
   ]
@@ -25399,7 +25526,7 @@
     "c": [
      "2|#"
     ],
-    "t": "風暴可以至多被[Hit|擊中]{0}次",
+    "t": "風暴可以被[Hit|擊中]至多{0}次",
     "h": []
    }
   ]
@@ -25413,7 +25540,7 @@
     "c": [
      "2|#"
     ],
-    "t": "[Slam|重擊]風暴視為{0}次[Hit|擊中]",
+    "t": "[Slam|重擊]風暴時視為[Hit|擊中]{0}次",
     "h": []
    }
   ]
@@ -31279,7 +31406,7 @@
     "c": [
      "#"
     ],
-    "t": "Hits with this Weapon have {0}% chance to Trigger Molten Shower per 25 Strength",
+    "t": "每25力量，此武器造成的擊中有{0}%機率觸發熔火噴濺",
     "h": []
    }
   ]
@@ -33114,14 +33241,14 @@
     "c": [
      "1|#"
     ],
-    "t": "在效果期間所受傷害的{0}%[Recoup|補償]為生命",
+    "t": "效果期間內{0}%的承受傷害會[Recoup|補償]為生命",
     "h": []
    },
    {
     "c": [
      "#|-1"
     ],
-    "t": "在效果期間所受傷害的{0}%[Recoup|補償]為生命",
+    "t": "效果期間內{0}%的承受傷害會[Recoup|補償]為生命",
     "h": []
    }
   ]
@@ -43017,7 +43144,7 @@
     "c": [
      "1|#"
     ],
-    "t": "所受傷害的{0}%會穿透[EnergyShield|能量護盾]",
+    "t": "{0}%的承受傷害會穿透[EnergyShield|能量護盾]",
     "h": []
    }
   ]
@@ -43045,7 +43172,7 @@
     "c": [
      "#"
     ],
-    "t": "若[EnergyShield|能量護盾]低於一半，承受[Hit|擊中]傷害的{0}%會穿透[EnergyShield|能量護盾]",
+    "t": "若[EnergyShield|能量護盾]低於一半，承受的{0}%[Hit|擊中]傷害會穿透[EnergyShield|能量護盾]",
     "h": []
    }
   ]
@@ -62203,14 +62330,14 @@
     "c": [
      "1|#"
     ],
-    "t": "裝備[Melee|近戰]武器時擁有{0}%更多[Spell|法術]傷害",
+    "t": "裝備[Melee|近戰]武器時有{0}%更多[Spell|法術]傷害",
     "h": []
    },
    {
     "c": [
      "#|-1"
     ],
-    "t": "裝備[Melee|近戰]武器時擁有{0}%更少[Spell|法術]傷害",
+    "t": "裝備[Melee|近戰]武器時有{0}%更少[Spell|法術]傷害",
     "h": [
      "negate",
      "1"
@@ -62227,14 +62354,14 @@
     "c": [
      "1|#"
     ],
-    "t": "消耗生命的[Spell|法術]會造成{0}%更多[Spell|法術]傷害",
+    "t": "消耗生命的[Spell|法術]有{0}%更多[Spell|法術]傷害",
     "h": []
    },
    {
     "c": [
      "#|-1"
     ],
-    "t": "消耗生命的[Spell|法術]會造成{0}%更少[Spell|法術]傷害",
+    "t": "消耗生命的[Spell|法術]有{0}%更少[Spell|法術]傷害",
     "h": [
      "negate",
      "1"
@@ -67836,7 +67963,7 @@
     "c": [
      "#"
     ],
-    "t": "[Spell|法術]傷害的{0}%轉化為[LifeLeech|生命偷取]",
+    "t": "{0}%的[Spell|法術]傷害[LifeLeech|偷取為生命]",
     "h": [
      "divide_by_one_hundred",
      "1"
@@ -67853,7 +67980,7 @@
     "c": [
      "#"
     ],
-    "t": "[Thorns|荊棘]傷害的{0}%轉化為[LifeLeech|生命偷取]",
+    "t": "{0}%的[Thorns|荊棘]傷害[LifeLeech|偷取為生命]",
     "h": [
      "divide_by_one_hundred",
      "1"
@@ -68729,14 +68856,14 @@
     "c": [
      "1|#"
     ],
-    "t": "在過去 8 秒內每消耗1點[Darkness|黑暗]，即增加1%[Blind|致盲]效果，至多30%",
+    "t": "過去8秒內每消耗1點[Darkness|黑暗]，即增加1%[Blind|致盲]效果，至多30%",
     "h": []
    },
    {
     "c": [
      "#|-1"
     ],
-    "t": "在過去 8 秒內每消耗1點[Darkness|黑暗]，即增加1%[Blind|致盲]效果，至多30%",
+    "t": "過去8秒內每消耗1點[Darkness|黑暗]，即增加1%[Blind|致盲]效果，至多30%",
     "h": [
      "negate",
      "1"
@@ -69225,7 +69352,7 @@
     "c": [
      "1|#"
     ],
-    "t": "身體護甲賦予將所承受[Hit|擊中][Physical|物理]傷害的{0}%視為[Fire|火焰]傷害",
+    "t": "胸甲賦予將所承受{0}%的[Hit|擊中][Physical|物理]傷害視為[Fire|火焰]傷害",
     "h": []
    }
   ]
@@ -70854,14 +70981,14 @@
     "c": [
      "1|#"
     ],
-    "t": "在過去 8 秒內每消耗1點[Darkness|黑暗]，即增加1%[Chaos|混沌]傷害，至多30%",
+    "t": "過去8秒內每消耗1點[Darkness|黑暗]，即增加1%[Chaos|混沌]傷害，至多30%",
     "h": []
    },
    {
     "c": [
      "#|-1"
     ],
-    "t": "在過去 8 秒內每消耗1點[Darkness|黑暗]，即增加1%[Chaos|混沌]傷害，至多30%",
+    "t": "過去8秒內每消耗1點[Darkness|黑暗]，即增加1%[Chaos|混沌]傷害，至多30%",
     "h": [
      "negate",
      "1"
@@ -73138,7 +73265,7 @@
     "c": [
      "#|-1"
     ],
-    "t": "你在過去8秒內每[Pinned|釘身]一名敵人，即減少{0}%[CriticalDamageBonus|暴擊傷害加成]",
+    "t": "你在過去8秒內每[Pinned|釘身]一名敵人，即減少{0}%[CriticalDamageBonus|暴擊傷害加成]，至多50%",
     "h": [
      "negate",
      "1"
@@ -74296,7 +74423,7 @@
     "c": [
      "#|99"
     ],
-    "t": "[Block|格擋]傷害的{0}%[Recoup|補償]為魔力",
+    "t": "{0}%的[Block|已格擋]傷害[Recoup|補償]為魔力",
     "h": []
    }
   ]
@@ -75410,7 +75537,7 @@
     "c": [
      "1|#"
     ],
-    "t": "承受來自[Deflect|偏斜][Hit|擊中]的傷害時，受到傷害的{0}%[Recoup|補償]為生命",
+    "t": "承受來自[Deflect|偏斜][Hit|擊中]的傷害時，會將承受的{0}%傷害[Recoup|補償]為生命",
     "h": []
    }
   ]
@@ -76787,7 +76914,7 @@
     "c": [
      "1"
     ],
-    "t": "賦予技能：咒符之力",
+    "t": "賦予技能：",
     "h": []
    }
   ]
@@ -88568,7 +88695,7 @@
     "c": [
      "#"
     ],
-    "t": "若你有至少100貢禮，[Thorns|荊棘]傷害的{0}%轉化為[LifeLeech|生命偷取]",
+    "t": "若你有至少擁有100貢禮，{0}%的[Thorns|荊棘]傷害[LifeLeech|偷取為生命]",
     "h": [
      "divide_by_one_hundred",
      "1"
@@ -89555,7 +89682,7 @@
     "c": [
      "#"
     ],
-    "t": "所承受[Lightning|閃電]傷害的{0}%[Recoup|補償]為生命",
+    "t": "承受的{0}%[Lightning|閃電]傷害[Recoup|補償]為生命",
     "h": []
    }
   ]
@@ -92969,7 +93096,7 @@
     "c": [
      "#"
     ],
-    "t": "避免承受[Hit|擊中]傷害的{0}%生命損失，改為在4秒內逐漸被扣除",
+    "t": "避免{0}%承受[Hit|擊中]傷害的生命損失，改為在4秒內逐漸被扣除",
     "h": []
    }
   ]
@@ -104769,7 +104896,7 @@
     "c": [
      "#"
     ],
-    "t": "有{0}%機率會使[Merging|融合]技能的[Projectile|投射物]數量變為兩倍",
+    "t": "[Merging|融合]技能有{0}%機率會使[Projectile|投射物]數量變為兩倍",
     "h": []
    }
   ]
@@ -105023,7 +105150,7 @@
     "c": [
      "#"
     ],
-    "t": "[Minion|召喚物][ArmourBreak|破壞的護甲值]等同於所造成[Physical|物理]傷害的{0}%",
+    "t": "[Minion|召喚物]會[ArmourBreak|破壞]等同於{0}%造成[Physical|物理]傷害的護甲",
     "h": []
    }
   ]
@@ -105571,7 +105698,7 @@
     "c": [
      "#"
     ],
-    "t": "[Minion|召喚物]將承受傷害的{0}%[Recoup|補償]為生命",
+    "t": "[Minion|召喚物]會將{0}%的承受傷害[Recoup|補償]為生命",
     "h": []
    }
   ]
@@ -108516,7 +108643,7 @@
     "c": [
      "1"
     ],
-    "t": "[Physical|物理][Spell|法術][Hit|擊中]時會施加[Bleeding|流血]",
+    "t": "[Physical|物理][Spell|法術]會於[Hit|擊中]時施加[Bleeding|流血]",
     "h": []
    }
   ]
@@ -118024,7 +118151,7 @@
     "c": [
      "#"
     ],
-    "t": "[Channelling|引導時]所受傷害的{0}%補償為生命",
+    "t": "[Channelling|引導時]{0}%的承受傷害補償為生命",
     "h": []
    }
   ]
@@ -119258,7 +119385,7 @@
     "c": [
      "#"
     ],
-    "t": "你沒有[Spirit|精魂]\\n基礎最大夜禦為100\\n每等級+10最大夜禦\\n若你因承受傷害而即將失去[EnergyShield|能量護盾]或生命，則改為在允許時[Reservation|保留]等量的夜衛\\n夜衛[Reservation|保留]持續 5 秒",
+    "t": "你沒有[Spirit|精魂]\\n基礎最大夜禦為100\\n每等級+10最大夜禦\\n若你因承受傷害而即將失去[EnergyShield|能量護盾]或生命，則改為在允許時[Reservation|保留]等量的夜衛\\n夜禦[Reservation|保留]持續5秒",
     "h": []
    }
   ]
@@ -120731,7 +120858,7 @@
     "c": [
      "1"
     ],
-    "t": "Conduit of the Stormy Seas creates two Conduits",
+    "t": "怒海導引會創造兩個導引",
     "h": []
    }
   ]
@@ -129916,7 +130043,7 @@
      "#",
      "table_only"
     ],
-    "t": "Minimum [Charges|Frenzy Charge] gain interval@{0}s",
+    "t": "最小[Charges|狂怒球]獲得間隔@{0}秒",
     "h": [
      "milliseconds_to_seconds_2dp_if_required",
      "1"
@@ -129927,7 +130054,7 @@
      "#",
      "gem_quality"
     ],
-    "t": "{0} seconds to delay on gaining a [Charges|Frenzy Charge]",
+    "t": "獲得[Charges|狂怒球]時延遲{0}秒",
     "h": [
      "milliseconds_to_seconds_2dp_if_required",
      "1"
@@ -129937,14 +130064,14 @@
     "c": [
      "1000"
     ],
-    "t": "Gain a [Charges|Frenzy Charge] when you [Freeze], [Electrocute] or [Pinned|Pin] an enemy, no more than once per second",
+    "t": "當你[Freeze|冰凍]、[Electrocute|觸電]或[Pinned|釘身]一個敵人，獲得一顆[Charges|狂怒球]，每秒不超過一次",
     "h": []
    },
    {
     "c": [
      "#"
     ],
-    "t": "Gain a [Charges|Frenzy Charge] when you [Freeze], [Electrocute] or [Pinned|Pin] an enemy, no more than once every {0} seconds",
+    "t": "當你[Freeze|冰凍]、[Electrocute|觸電]或[Pinned|釘身]一個敵人，獲得一顆[Charges|狂怒球]，每{0}秒不超過一次",
     "h": [
      "milliseconds_to_seconds_2dp_if_required",
      "1"
@@ -138716,7 +138843,7 @@
     "c": [
      "2|#"
     ],
-    "t": "熔岩球體至多可以被[Slam|重擊]{0}次",
+    "t": "熔岩球體可以被[Slam|重擊]至多{0}次",
     "h": []
    }
   ],
@@ -140245,7 +140372,7 @@
      "#",
      "gem_quality"
     ],
-    "t": "{0}% more [Cold] Damage",
+    "t": "{0}%更多[Cold|冰冷]傷害",
     "h": []
    }
   ],
@@ -160547,7 +160674,7 @@
     "c": [
      "#"
     ],
-    "t": "影響施放速度的詞綴同時會套用至每個藤蔓重新面對目標的間隔",
+    "t": "影響施法速度的詞綴同時會套用至藤蔓重新面對目標的間隔",
     "h": []
    }
   ],
@@ -162650,7 +162777,7 @@
     "c": [
      "#"
     ],
-    "t": "造成等同於目標身上[Bleeding|流血]最高預期剩餘傷害的{0}%、且無法被加成的[Physical|物理]傷害",
+    "t": "造成等同於{0}%目標身上[Bleeding|流血]最高預期剩餘傷害、且無法被加成的[Physical|物理]傷害",
     "h": [
      "divide_by_ten_1dp_if_required",
      "1"
@@ -163109,14 +163236,14 @@
     "c": [
      "100"
     ],
-    "t": "深淵烈炎會造成等同於其所[Consume|消耗]之[Ignite|點燃]最高預期剩餘傷害且無法被加成的等量[Fire|火焰]傷害",
+    "t": "深淵烈炎會造成其所[Consume|消耗]之[Ignite|點燃]最高預期剩餘傷害的等量、且不可被加成的[Fire|火焰]傷害",
     "h": []
    },
    {
     "c": [
      "#"
     ],
-    "t": "深淵烈炎會造成等同於其所[Consume|消耗]之[Ignite|點燃]最高預期剩餘傷害{0}%、且無法被加成的[Fire|火焰]傷害",
+    "t": "深淵烈炎會造成{0}%其所[Consume|消耗]之[Ignite|點燃]最高預期剩餘傷害、且不可被加成的[Fire|火焰]傷害",
     "h": []
    }
   ],
@@ -163913,7 +164040,7 @@
      "#",
      "0"
     ],
-    "t": "植物每秒造成額外[Chaos|混沌]傷害，傷害量等同於每秒[Poison|中毒]傷害的{0}%",
+    "t": "植物每秒造成額外[Chaos|混沌]傷害，傷害量等同於{0}%的每秒[Poison|中毒]傷害",
     "h": []
    },
    {
@@ -163921,7 +164048,7 @@
      "#",
      "1|#"
     ],
-    "t": "對植物[Poison|施毒]會使其每秒造成額外[Chaos|混沌]傷害，傷害量等同於每秒[Poison|中毒]傷害的{0}%",
+    "t": "對植物[Poison|施毒]會使其每秒造成額外[Chaos|混沌]傷害，傷害量等同於{0}%的每秒[Poison|中毒]傷害",
     "h": [
      "multiplicative_damage_modifier",
      "1"
@@ -163997,7 +164124,7 @@
      "1|99",
      "table_only"
     ],
-    "t": "Additional serpent chance@{0}%",
+    "t": "額外毒蛇機率@{0}%",
     "h": []
    },
    {
@@ -164005,21 +164132,21 @@
      "100|#",
      "table_only"
     ],
-    "t": "Additional serpent chance@{100%",
+    "t": "額外毒蛇機率@0%",
     "h": []
    },
    {
     "c": [
      "1|99"
     ],
-    "t": "{0}% chance to create an additional serpent to attack a different target at least 2 metres away",
+    "t": "有{0}%機率會創造一條額外的毒蛇並攻擊另一名至少2公尺外的目標",
     "h": []
    },
    {
     "c": [
      "100|#"
     ],
-    "t": "Creates an additional serpent to attack a different target at least 2 metres away",
+    "t": "創造一條額外的毒蛇並攻擊另一名至少2公尺外的目標",
     "h": []
    }
   ],
@@ -166440,14 +166567,14 @@
      "1|#",
      "table_only"
     ],
-    "t": "來自備連結的[Chaos|混沌]傷害生命失去@{0}%",
+    "t": "每個目標[Chaos|混沌]傷害失去生命@{0}%",
     "h": []
    },
    {
     "c": [
      "1|#"
     ],
-    "t": "連結目標承受的[Chaos|混沌]傷害會使其他連結目標失去等同於{0}%所承受傷害的生命",
+    "t": "連結目標承受的[Chaos|混沌]傷害，會使其他連結目標失去等同於所承受傷害{0}%的生命",
     "h": []
    }
   ],
@@ -166467,7 +166594,7 @@
      "#|-1",
      "table_only"
     ],
-    "t": "每個目標更少失去生命(最大)@{0}%({1}%)",
+    "t": "每個目標失去生命(最大)@{0}%({1}%)",
     "h": [
      "negate",
      "1",
@@ -166480,7 +166607,7 @@
      "#|-1",
      "#|-1"
     ],
-    "t": "每有一個連結目標，即擁有{0}%更少失去生命，最少為{1}%",
+    "t": "每有一個連結目標，即失去{0}%更少生命，最少為{1}%",
     "h": [
      "negate",
      "1",

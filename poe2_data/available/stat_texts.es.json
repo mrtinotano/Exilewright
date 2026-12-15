@@ -5282,6 +5282,20 @@
  },
  {
   "stats": [
+   "consume_freeze_on_hit_to_inflict_corrupted_blood_%_damage_dealt"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Las habilidades asistidas [Consume|consumen] el [Freeze|congelamiento] de los enemigos para aplicar [CorruptedBlood|sangre corrupta] equivalente al {0}% del daño infligido",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
    "consume_parry_debuff_on_hit_to_gain_X_frenzy_charges"
   ],
   "rows": [
@@ -10854,14 +10868,14 @@
     "c": [
      "1|#"
     ],
-    "t": "Las habilidades asistidas infligen un {0}% más de daño por cada [Trap|trampa] que se haya [Trigger|activado] previamente al salir del [Stealth|sigilo]",
+    "t": "Las habilidades asistidas infligen un {0}% más de daño por cada [Trap|trampa] previa que se haya [Trigger|activado] al salir del [Stealth|sigilo]",
     "h": []
    },
    {
     "c": [
      "#|-1"
     ],
-    "t": "Las habilidades asistidas infligen un {0}% menos de daño por cada [Trap|trampa] que se haya [Trigger|activado] previamente al salir del [Stealth|sigilo]",
+    "t": "Las habilidades asistidas infligen un {0}% menos de daño por cada [Trap|trampa] previa que se haya [Trigger|activado] al salir del [Stealth|sigilo]",
     "h": [
      "negate",
      "1"
@@ -11883,7 +11897,7 @@
      "1|#",
      "#"
     ],
-    "t": "Las habilidades asistidas consumen {0} [Corpse|cadáveres] que estén a menos de {1} metros\\nal entrar en [Stealth|sigilo]",
+    "t": "Las habilidades asistidas consumen {0} [Corpse|cadáveres] que estén a menos de {1} metros al entrar en [Stealth|sigilo]",
     "h": [
      "divide_by_ten_1dp_if_required",
      "2"
@@ -12642,6 +12656,30 @@
      "#|-1"
     ],
     "t": "Las habilidades asistidas infligen un {0}% menos de daño de [Fire|fuego] y de [Lightning|rayo]",
+    "h": [
+     "negate",
+     "1"
+    ]
+   }
+  ]
+ },
+ {
+  "stats": [
+   "support_fire_inhibitor_cold_and_lightning_damage_+%_final_if_you_have_a_fire_infusion"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "Las habilidades asistidas infligen un {0}% más de daño de [Cold|hielo] y de [Lightning|rayo] si tienes una [ElementalInfusion|infusión de fuego]",
+    "h": []
+   },
+   {
+    "c": [
+     "#|-1"
+    ],
+    "t": "Las habilidades asistidas infligen un {0}% menos de daño de [Cold|hielo] y de [Lightning|rayo] si tienes una [ElementalInfusion|infusión de fuego]",
     "h": [
      "negate",
      "1"
@@ -13567,6 +13605,30 @@
  },
  {
   "stats": [
+   "support_lightning_inhibitor_fire_and_cold_damage_+%_final_if_you_have_a_lightning_infusion"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "Las habilidades asistidas infligen un {0}% más de daño de [Fire|fuego] y de [Cold|hielo] si tienes una [ElementalInfusion|infusión de rayo]",
+    "h": []
+   },
+   {
+    "c": [
+     "#|-1"
+    ],
+    "t": "Las habilidades asistidas infligen un {0}% menos de daño de [Fire|fuego] y de [Cold|hielo] si tienes una [ElementalInfusion|infusión de rayo]",
+    "h": [
+     "negate",
+     "1"
+    ]
+   }
+  ]
+ },
+ {
+  "stats": [
    "support_limit_skill_effect_duration_+%_final"
   ],
   "rows": [
@@ -13652,6 +13714,33 @@
     ],
     "t": "[Recoup|Recobras] el {0}% del daño que recibe la vida de los [Minion|esbirros] asistidos de este modo como vida",
     "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
+   "support_lundaras_gale_base_repeat_interval_ms"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1000"
+    ],
+    "t": "Las habilidades de [Storm|tormenta] asistidas [Trigger|activan] Ventisca cada {0} segundo",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Las habilidades de [Storm|tormenta] asistidas [Trigger|activan] Ventisca cada {0} segundos",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
    }
   ]
  },
@@ -14166,6 +14255,30 @@
  },
  {
   "stats": [
+   "support_multiple_arrows_projectile_speed_+%_final"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "Las habilidades asistidas tienen un {0}% más de velocidad de [Projectile|proyectiles]",
+    "h": []
+   },
+   {
+    "c": [
+     "#|-1"
+    ],
+    "t": "Las habilidades asistidas tienen un {0}% menos de velocidad de [Projectile|proyectiles]",
+    "h": [
+     "negate",
+     "1"
+    ]
+   }
+  ]
+ },
+ {
+  "stats": [
    "support_next_skill_used_from_readied_gains_area_of_effect_+%"
   ],
   "rows": [
@@ -14267,6 +14380,20 @@
  },
  {
   "stats": [
+   "support_on_endurance_charge_gain_next_X_attacks_trigger_seviras_wrath_beam_on_use"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Otorga un [Buff|efecto] que hace que tus {0} [Attack|ataques] siguientes activen Haces de luna de sangre cuando generas una [Charges|carga de aguante] con las habilidades asistidas",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
    "support_on_frenzy_charge_gain_next_X_attacks_trigger_empowered_moonbeam_on_use"
   ],
   "rows": [
@@ -14288,7 +14415,7 @@
     "c": [
      "#"
     ],
-    "t": "Generate a [Charges|Power Charge] with Supported Skills provides a [Buff] that causes your next {0} [Spell] casts to [Trigger] Spark",
+    "t": "Generar una [Charges|carga de poder] con las habilidades asistidas otorga un [Buff|efecto beneficioso] que hace que tus {0} lanzamientos de [Spell|hechizos] siguientes [Trigger|activen] Chispa",
     "h": []
    }
   ]
@@ -120712,7 +120839,7 @@
     "c": [
      "1"
     ],
-    "t": "Conduit of the Stormy Seas creates two Conduits",
+    "t": "Conducto de mares tormentosos crea dos conductos",
     "h": []
    }
   ]

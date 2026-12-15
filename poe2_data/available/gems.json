@@ -1272,7 +1272,7 @@
   "description_fr": "Consomme un [Corpse|Cadavre] ou une [Charges|Charge de pouvoir] pour créer un Zombie éphémère. Les Zombies créés à partir de [Charges|Charges de pouvoir] sont [Empowered|Améliorés] et créent également deux Zombies non améliorés supplémentaires.",
   "description_de": "Verbraucht eine [Corpse|Leiche] oder [Charges|Energie-Ladung], um einen kurzlebigen Zombie zu erzeugen. Zombies, die durch [Charges|Energie-Ladungen] erzeugt wurden, sind [Empowered|ermächtigt] und können auch zwei zusätzliche Zombies (ermächtigte ausgenommen) erzeugen.",
   "description_ru": "Герой поглощает [Corpse|труп] или [Charges|заряд энергии], ненадолго создавая зомби. Зомби, созданные из [Charges|зарядов энергии], [Empowered|улучшаются] и также создают двух дополнительных не улучшенных зомби.",
-  "description_ja": "[Corpse|死体]または[Charges|パワーチャージ]を消費し、短命のゾンビを生成する。[Charges|パワーチャージ]によって生成されたゾンビは[Empowered|強化]され、[Empowered|強化]されてないバージョンのゾンビを追加で2体生成する。",
+  "description_ja": "[Corpse|死体]または[Charges|パワーチャージ]を消費し、短命のゾンビを生成する。[Charges|パワーチャージ]によって生成されたゾンビは[Empowered|強化]され、強化されてないバージョンのゾンビを追加で2体生成する。",
   "description_ko": "[Corpse|시신] 또는 [Charges|권능 충전]을 소모하여 단명하는 좀비 하나를 소환합니다. [Charges|권능 충전]으로 소환한 좀비는 [Empowered|강화]되고, 강화되지 않은 좀비 둘을 추가로 생성합니다.",
   "description_th": "กลืนกิน[Corpse|ศพ]หรือ [Charges|Power Charge] เพื่อสร้างซอมบี้อายุสั้น\r\nซอมบี้ที่สร้างจาก [Charges|Power Charge] จะถูก[Empowered|เสริมฤทธิ์] และสร้างซอมบี้ที่ไม่ถูกเสริมฤทธิ์เพิ่มขึ้นอีกสองตัว",
   "description_zh": "消耗一具[Corpse|屍體]或一顆[Charges|暴擊球]來創造一個短暫存在的殭屍。透過[Charges|暴擊球]創造的殭屍會被[Empowered|賦能]，同時創造兩名未強化的殭屍。",
@@ -1960,7 +1960,7 @@
   "description_fr": "Lance une série de [Projectile|Projectiles] étincelants qui se déplacent de manière erratique au ras du sol jusqu'à ce qu'ils touchent un ennemi ou expirent. Si possible, [Consume|Consomme] une [ElementalInfusion|Infusion] de [Cold|Froid] pour lancer plusieurs étincelles dans un cercle.",
   "description_de": "Entfesselt unberechenbare Funken-[Projectile|Projektile], die sich auf dem Boden zufällig bewegen, bis sie entweder einen Gegner treffen oder erlöschen. [Consume|Verbraucht] wenn möglich eine [Cold|Kälte][ElementalInfusion|infusion], um viele Funken in einem Kreis zu entfesseln.",
   "description_ru": "Герой выпускает сноп искрящихся [Projectile|снарядов], которые хаотично движутся по земле, пока не попадут во врага или не истечёт время их существования. [Consume|Поглощает] [ElementalInfusion|насыщение] [Cold|холодом], если возможно, для запуска множества искр в виде круга.",
-  "description_ja": "火花を散らす[Projectile|投射物]を複数放つ。投射物は敵にヒットするか効果が切れるまで不規則に移動する。もし可能なら、[Cold|コールド][ElementalInfusion|インフュージョン]を消費し、多くのスパークの弾を放射状に放つことができる。",
+  "description_ja": "火花を散らす[Projectile|投射物]を複数放つ。投射物は敵にヒットするか効果が切れるまで不規則に移動する。もし可能なら、[Cold|コールド][ElementalInfusion|インフュージョン]を[Consume|消費]し、多くのスパークの弾を放射状に放つことができる。",
   "description_ko": "적에게 명중하거나 만료될 때까지 천방지축으로 움직이는 전기불꽃 분사 [Projectile|투사체]를 날립니다. [ElementalInfusion|냉기 주입]을 [Consume|소모]하여 전기불꽃 여러 개를 나선형으로 발사할 수 있습니다. 가능하면 [Cold|냉기] [ElementalInfusion|주입]을 [Consume|소모]해서 원형으로 여러 개의 전기불꽃을 발사합니다.",
   "description_th": "ปล่อย[Projectile|โพรเจกไทล์]ประกายสายฟ้าออกมาเป็นฝอย มันจะเคลื่อนไปตามพื้นอย่างไร้กฎเกณฑ์จนกว่าจะปะทะศัตรูหรือหมดเวลา สกิลนี้สามารถ[Consume|กลืนกิน] [ElementalInfusion|ชุบพลัง][Cold|น้ำแข็ง] 1 ลูกหากเป็นไปได้เพื่อปล่อยสายฟ้าออกมาจำนวนมากกระจายรอบวงได้",
   "description_zh": "發射飛散的閃爍[Projectile|投射物]，它們會在地面上不規則移動，直到擊中敵人或消失為止。情況許可時，會[Consume|消耗]一道[Cold|冰冷][ElementalInfusion|灌注]，發射呈環狀分布的許多電球。",
@@ -3186,7 +3186,7 @@
   "description_fr": "Fait s'abattre une tempête de traits de feu sur la zone ciblée. Peut [Consume|Consommer] les trois types d'[ElementalInfusion|Infusion élémentaire], créant une tempête beaucoup plus grande sous [ElementalInfusion|Infusion de feu], provoquant des éclairs sous [ElementalInfusion|Infusion de foudre], et faisant pleuvoir des traits de glace sous [ElementalInfusion|Infusion de froid].",
   "description_de": "Lässt einen Sturm aus Flammenkugeln über dem Zielbereich niederschlagen. Kann alle drei Arten von [ElementalInfusion|Elementarinfusionen] [Consume|verbrauchen] und wird dabei viel größer, wenn [ElementalInfusion|feuerinfusioniert], verursacht Blitze, wenn [ElementalInfusion|blitzinfusioniert] und lässt Eissplitter regnen, wenn [ElementalInfusion|kälteinfusioniert].",
   "description_ru": "В указанную область падают огненные шары. Может [Consume|поглотить] все три вида [ElementalInfusion|насыщения стихиями], создавая гораздо более крупный шторм при [ElementalInfusion|насыщении огнём], вызывая разряды молнии при [ElementalInfusion|насыщении молнией] и осыпая ледяным градом при [ElementalInfusion|насыщении холодом].",
-  "description_ja": "燃え盛る隕石を対象の範囲に降り注がせる。3属性の[ElementalInfusion|エレメンタルインフュージョン]を消費できる。[ElementalInfusion|ファイヤーインフューズ]された場合、隕石がより巨大になる。[ElementalInfusion|ライトニングインフューズ]された場合、雷を降り注がせる。[ElementalInfusion|コールドインフューズ]された場合、氷の隕石を降り注がせる。",
+  "description_ja": "燃え盛る隕石を対象の範囲に降り注がせる。3属性の[ElementalInfusion|エレメンタルインフュージョン]を[Consume|消費]できる。[ElementalInfusion|ファイヤーインフューズ]された場合、隕石がより巨大になる。[ElementalInfusion|ライトニングインフューズ]された場合、雷を降り注がせる。[ElementalInfusion|コールドインフューズ]された場合、氷の隕石を降り注がせる。",
   "description_ko": "목표 지역에 화염 볼트를 폭풍우처럼 퍼붓습니다. 세 가지 유형의 [ElementalInfusion|원소 주입]을 모두 [Consume|소모]할 수 있습니다. [ElementalInfusion|화염이 주입]되었을 때는 훨씬 큰 폭풍이 일고, [ElementalInfusion|번개가 주입]되었을 때는 번갯불이 떨어지고, [ElementalInfusion|냉기가 주입]되었을 때는 얼음 볼트가 비처럼 떨어집니다.",
   "description_th": "ปล่อยพายุไฟลงมาเป็นฝนทั่วพื้นที่เป้าหมาย สกิลนี้สามารถ[Consume|กลืนกิน] [ElementalInfusion|ชุบพลังธาตุ]ได้ทั้งสามชนิด ซึ่งจะปล่อยพายุขนาดใหญ่ขึ้นมากหากใช้[ElementalInfusion|ชุบพลังไฟ] ทำให้สายฟ้าฟาดลงมาหากใช้[ElementalInfusion|ชุบพลังสายฟ้า] และปล่อยลูกน้ำแข็งหากใช้[ElementalInfusion|ชุบพลังน้ำแข็ง]",
   "description_zh": "在目標區域降下火焰之雨。可[Consume|消耗]所有三種的[ElementalInfusion|元素灌注]，受[ElementalInfusion|火焰灌注]時明顯增大、受[ElementalInfusion|閃電灌注]時會產生雷彈，而受[ElementalInfusion|冰冷灌注]時會降下寒冰彈。",
@@ -4383,7 +4383,8 @@
   "description_ko": "앞으로 몸을 뻗고 [Channelling|집중 유지]하며 전방에 있는 적들의 영혼을 찢어 [Chaos|카오스] 피해를 줍니다. 적에게 걸린 [Decay|부패]를 제거하여 크게 증가한 피해를 줍니다.",
   "description_th": "เอื้อมไปข้างหน้าแล้ว[Channelling|แชนเนล]เพื่อฉีกวิญญาณของศัตรูที่อยู่ตรงหน้าคุณ สร้างความเสียหาย [Chaos|เคออส] กำจัดสถานะ [Decay|เสื่อมสลาย] บนศัตรูเพื่อสร้างความเสียหายเพิ่มขึ้นอย่างมหาศาล",
   "description_zh": "向前伸出手臂[Channelling|引導]並撕裂敵人的靈魂，造成[Chaos|混沌]傷害。移除敵人身上的[Decay|衰敗]可巨幅增加造成的傷害。",
-  "description_tr": "İleri doğru uzanır ve önündeki düşmanların ruhlarını parçalayarak [Chaos|kaos] hasarı vermek için [Channelling|odaklanır]. Düşman üzerindeki [Decay|çürümeyi] kaldırarak devasa oranda artırılmış hasar verir."
+  "description_tr": "İleri doğru uzanır ve önündeki düşmanların ruhlarını parçalayarak [Chaos|kaos] hasarı vermek için [Channelling|odaklanır]. Düşman üzerindeki [Decay|çürümeyi] kaldırarak devasa oranda artırılmış hasar verir.",
+  "specific": 245
  },
  {
   "name": "Spell Echo",
@@ -4705,7 +4706,7 @@
   "description_fr": "Émet une [Aura|Aura] qui accroît votre [Resistances|Résistance au feu] ainsi que celle des [Allies|Alliés] dans votre [Presence|Présence].",
   "description_de": "Erzeugt eine [Aura|Aura], die den [Resistances|Feuerwiderstand] von [Allies|Verbündeten] in Eurer [Presence|Präsenz] erhöht.",
   "description_ru": "Герой излучает [Aura|ауру], которая повышает [Resistances|сопротивление огню] у героя и [Allies|союзников] в его [Presence|присутствии].",
-  "description_ja": "プレイヤーおよびプレイヤーの[Presence|存在下]にいる[Allies|味方]の[Resistances|火耐性]をブーストするオーラを発する。",
+  "description_ja": "プレイヤーおよびプレイヤーの[Presence|存在下]にいる[Allies|味方]の[Resistances|火耐性]をブーストする[Aura|オーラ]を発する。",
   "description_ko": "플레이어에게 [Presence|접근]해 있는 [Allies|동료들]과 플레이어의 [Resistances|화염 저항]을 증가시키는 [Aura|오라]를 방출합니다.",
   "description_th": "แผ่[Aura|ออร่า]ที่เพิ่ม[Resistances|ค่าต้านทาน ไฟ] ให้กับคุณและ[Allies|เพื่อน]ที่อยู่ใน[Presence|ระยะปรากฏกาย]ของคุณ",
   "description_zh": "施放一個[Aura|光環]，使你和你[Presence|存在範圍]內的[Allies|友方]獲得[Resistances|火焰抗性]。",
@@ -4762,7 +4763,7 @@
   "description_fr": "Émet une [Aura|Aura] qui accroît votre [Resistances|Résistance au froid] ainsi que celle des [Allies|Alliés] dans votre [Presence|Présence].",
   "description_de": "Erzeugt eine [Aura|Aura], die den [Resistances|Kältewiderstand] von [Allies|Verbündeten] in Eurer [Presence|Präsenz] erhöht.",
   "description_ru": "Герой излучает [Aura|ауру], которая повышает [Resistances|сопротивление холоду] у героя и [Allies|союзников] в его [Presence|присутствии].",
-  "description_ja": "プレイヤーおよびプレイヤーの[Presence|存在下]にいる[Allies|味方]の[Resistances|冷気耐性]をブーストするオーラを発する。",
+  "description_ja": "プレイヤーおよびプレイヤーの[Presence|存在下]にいる[Allies|味方]の[Resistances|冷気耐性]をブーストする[Aura|オーラ]を発する。",
   "description_ko": "플레이어에게 [Presence|접근]해 있는 [Allies|동료들]과 플레이어의 [Resistances|냉기 저항]을 증가시키는 [Aura|오라]를 방출합니다.",
   "description_th": "แผ่[Aura|ออร่า]ที่เพิ่ม[Resistances|ค่าต้านทาน น้ำแข็ง] ให้กับคุณและ[Allies|เพื่อน]ที่อยู่ใน[Presence|ระยะปรากฏกาย]ของคุณ",
   "description_zh": "施放一個[Aura|光環]，使你和你[Presence|存在範圍]內的[Allies|友方]獲得[Resistances|冰冷抗性]。",
@@ -4819,7 +4820,7 @@
   "description_fr": "Émet une [Aura|Aura] qui accroît votre [Resistances|Résistance à la foudre] ainsi que celle des [Allies|Alliés] dans votre [Presence|Présence].",
   "description_de": "Erzeugt eine [Aura|Aura], die den [Resistances|Blitzwiderstand] von [Allies|Verbündeten] in Eurer [Presence|Präsenz] erhöht.",
   "description_ru": "Герой излучает [Aura|ауру], которая повышает [Resistances|сопротивление молнии] у героя и [Allies|союзников] в его [Presence|присутствии].",
-  "description_ja": "プレイヤーおよびプレイヤーの[Presence|存在下]にいる[Allies|味方]の[Resistances|雷耐性]をブーストするオーラを発する。",
+  "description_ja": "プレイヤーおよびプレイヤーの[Presence|存在下]にいる[Allies|味方]の[Resistances|雷耐性]をブーストする[Aura|オーラ]を発する。",
   "description_ko": "플레이어에게 [Presence|접근]해 있는 [Allies|동료들]과 플레이어의 [Resistances|번개 저항]을 증가시키는 [Aura|오라]를 방출합니다.",
   "description_th": "แผ่[Aura|ออร่า]ที่เพิ่ม[Resistances|ค่าต้านทาน สายฟ้า] ให้กับคุณและ[Allies|เพื่อน]ที่อยู่ใน[Presence|ระยะปรากฏกาย]ของคุณ",
   "description_zh": "施放一個[Aura|光環]，使你和你[Presence|存在範圍]內的[Allies|友方]獲得[Resistances|閃電抗性]。",
@@ -4876,7 +4877,7 @@
   "description_fr": "Émet une [Aura|Aura] qui accroît votre [Resistances|Résistance au chaos] ainsi que celle des [Allies|Alliés] dans votre [Presence|Présence].",
   "description_de": "Erzeugt eine [Aura|Aura], die den [Resistances|Chaoswiderstand] von [Allies|Verbündeten] in Eurer [Presence|Präsenz] erhöht.",
   "description_ru": "Герой излучает [Aura|ауру], которая повышает [Resistances|сопротивление хаосу] у героя и [Allies|союзников] в его [Presence|присутствии].",
-  "description_ja": "プレイヤーおよびプレイヤーの[Presence|存在下]にいる[Allies|味方]の[Resistances|混沌耐性]をブーストするオーラを発する。",
+  "description_ja": "プレイヤーおよびプレイヤーの[Presence|存在下]にいる[Allies|味方]の[Resistances|混沌耐性]をブーストする[Aura|オーラ]を発する。",
   "description_ko": "플레이어에게 [Presence|접근]해 있는 [Allies|동료들]과 플레이어의 [Resistances|카오스 저항]을 증가시키는 [Aura|오라]를 방출합니다.",
   "description_th": "แผ่[Aura|ออร่า]ที่เพิ่ม[Resistances|ค่าต้านทาน เคออส] ให้กับคุณและ[Allies|เพื่อน]ที่อยู่ใน[Presence|ระยะปรากฏกาย]ของคุณ",
   "description_zh": "施放一個[Aura|光環]，使你和你[Presence|存在範圍]內的[Allies|友方]獲得[Resistances|混沌抗性]。",
@@ -5117,7 +5118,7 @@
   "description_fr": "Lance un [Projectile|Projectile] lent qui se déplace à travers les ennemis. Le [Projectile|Projectile] ne [Hit|Touche] pas lui-même les ennemis, mais envoie des éclairs de [Lightning|Foudre] à plusieurs reprises sur les ennemis à proximité. Si possible, Consomme une [ElementalInfusion|Infusion] de [Fire|Feu] pour ralentir progressivement, créer du [IgnitedGround|Sol embrasé] à mesure qu'il se déplace, et exploser une fois qu'il se dissipe, infligeant des dégâts de [Fire|Feu] dans une zone.",
   "description_de": "Feuert ein sich langsam bewegendes [Projectile|Projektil], das sich durch Gegner hindurch bewegt. Das [Projectile|Projektil] selbst [Hit|trifft] Gegner nicht, aber entlädt wiederholt [Lightning|Blitze] auf Gegner im Umkreis. Verbraucht wenn möglich eine [Fire|Feuer][ElementalInfusion|infusion], um eine Verlangsamung über Zeit auszulösen, [IgnitedGround|entzündeten Boden] zu erzeugen, während es sich bewegt, und zu explodieren, wenn es verschwindet, was [Fire|Feuer]schaden in einem Bereich verursacht.",
   "description_ru": "Герой выпускает медленно движущийся [Projectile|снаряд], который проходит сквозь врагов. Сам по себе [Projectile|снаряд] не [Hit|наносит удары] по врагам, но непрерывно бьёт ближайших врагов [Lightning|молниями]. Поглощает [ElementalInfusion|насыщение] [Fire|огнём], если возможно, чтобы постепенно замедляться, создавать [IgnitedGround|подожжённую землю] по ходу движения и взорваться уроном от [Fire|огня] по области, когда снаряд рассеивается.",
-  "description_ja": "動きが遅く、敵の間をすり抜ける[Projectile|投射物]を放つ。[Projectile|投射物]自体は敵に[Hit|ヒット]を与えないが、近くの敵に繰り返し[Lightning|雷の稲妻]を放つ。もし可能ならば、[Fire|ファイヤー][ElementalInfusion|インフュージョン]を消費し、時間経過とともに減速するようになり、移動した跡に[IgnitedGround|発火領域]を生成し、投射物が消えた後に、[Fire|火]ダメージの爆発を起こす。",
+  "description_ja": "動きが遅く、敵の間をすり抜ける[Projectile|投射物]を放つ。[Projectile|投射物]自体は敵に[Hit|ヒット]を与えないが、近くの敵に繰り返し[Lightning|雷の稲妻]を放つ。もし可能ならば、[Fire|ファイヤー][ElementalInfusion|インフュージョン]を[Consume|消費]し、時間経過とともに減速するようになり、移動した跡に[IgnitedGround|発火領域]を生成し、投射物が消えた後に、[Fire|火]ダメージの爆発を起こす。",
   "description_ko": "천천히 적 사이를 움직이는 [Projectile|투사체]를 1개 발사합니다. [Projectile|투사체] 그 자체는 적을 [Hit|명중]하지 않지만, 주변의 적들에게 반복적으로 [Lightning|번개]를 방출합니다. 가능하면 [Fire|화염] [ElementalInfusion|주입]을 소모하여 점점 느려지고, 이동하면서 [IgnitedGround|점화 지대]를 생성하고, 사라진 후에 폭발하며 범위 내에 [Fire|화염] 피해를 줍니다.",
   "description_th": "ยิง[Projectile|โพรเจกไทล์]เคลื่อนไหวช้าที่เคลื่อนที่ผ่านศัตรู [Projectile|โพรเจกไทล์]นี้จะไม่[Hit|ปะทะ]ศัตรูด้วยตัวเอง แต่จะปล่อยพลัง[Lightning|สายฟ้า]ฟาดไปยังศัตรูที่อยู่ใกล้ซ้ำๆ สกิลนี้สามารถ[Consume|กลืนกิน] [ElementalInfusion|ชุบพลัง][Fire|ไฟ] 1 ลูกหากเป็นไปได้เพื่อให้โพรเจกไทล์ที่ยิงออกมาช้าลงอย่างต่อเนื่อง และสร้าง[IgnitedGround|พื้นลุกไหม้]ไปตามทางที่ผ่าน จากนั้นจะระเบิดสร้างความเสียหาย [Fire|ไฟ] ในพื้นที่หลังจากสลายหายไป",
   "description_zh": "發射一個緩慢移動、可穿越敵人的[Projectile|投射物]。該[Projectile|投射物]本身無法[Hit|擊中]敵人，但會不斷對附近敵人釋放[Lightning|閃電]。情況許可時，會消耗[Fire|火焰][ElementalInfusion|灌注]來造成持續緩速，在行進過程中產生[IgnitedGround|點燃地面]，並在消散後爆炸，對一個區域造成[Fire|火焰]傷害。",
@@ -5244,7 +5245,7 @@
   "description_fr": "Tant que cette aptitude est active, les ennemis que vous tuez avec des dégâts d'[Attack|Attaques] (hors [Herald|Héraut]) [Overkill|Excédentaires] suffisants provoquent une explosion qui [Ignite|Embrase] les ennemis à proximité en fonction des dégâts [Overkill|Excédentaires ] infligés.",
   "description_de": "Während die Fertigkeit aktiv ist, verursachen Gegner, die Ihr mit Angriffen und [Overkill|überzähligem] Schaden tötet, eine Explosion, die Gegner im Umkreis basierend auf dem verursachten [Overkill|überzähligen] Schaden [Ignite|entzündet].",
   "description_ru": "Пока умение активно, враги, получившие достаточно [Overkill|избыточного] урона от атак героя не [Herald|Вестниками], будут вызывать взрыв, который [Ignite|поджигает] ближайших противников в зависимости от [Overkill|избыточного] урона.",
-  "description_ja": "アクティブ中、[Herald|ヘラルド]以外のアタックで[Overkill|オーバーキル]ダメージを与えた敵は爆発し、与えた[Overkill|オーバーキル]ダメージに応じて近くの敵を[Ignite|発火]させる。",
+  "description_ja": "アクティブ中、[Herald|ヘラルド]以外の[Attack|アタック]で[Overkill|オーバーキル]ダメージを与えた敵は爆発し、与えた[Overkill|オーバーキル]ダメージに応じて近くの敵を[Ignite|発火]させる。",
   "description_ko": "활성화된 동안, 비-[Herald|전령] [Attack|공격]으로 충분한 [Overkill|과잉살상] 피해를 줘서 적을 처치하면 폭발을 일으켜 준 [Overkill|과잉살상] 피해에 기반하여 주변의 적들을 [Ignite|점화]시킵니다.",
   "description_th": "ขณะที่สกิลนี้ทำงาน ศัตรูที่คุณสังหารด้วยการ[Attack|โจมตี]ที่ไม่ใช่[Herald|สาสน์]ที่มี[Overkill|ความเสียหายล้นเกิน]เพียงพอ จะก่อให้เกิดระเบิดที่สร้างสถานะ [Ignite|ลุกไหม้] ต่อศัตรูที่อยู่ใกล้ตาม[Overkill|ความเสียหายล้นเกิน]นั้น",
   "description_zh": "啟動時，以非[Herald|捷光環][Attack|攻擊]對敵人造成足夠的[Overkill|溢出]傷害時會引發爆炸，並根據[Overkill|溢出]的傷害對附近的敵人施加[Ignite|點燃]。",
@@ -6112,7 +6113,7 @@
   "description_fr": "Crée un [Orb|Orbe] électrique qui envoie des éclairs de [Lightning|Foudre] [Chain|Ricochant] sur les ennemis à proximité. L'[Orb|Orbe] laisse un [Remnant|Reliquat] d'[ElementalInfusion|Infusion de Foudre] derrière lui lorsqu'il expire.",
   "description_de": "Erzeugt eine stationäre elektrische [Orb|Sphäre], die auf Gegner im Umkreis [Chain|verkettende] [Lightning|Blitze] entfesselt. Die [Orb|Sphäre] hinterlässt einen [ElementalInfusion|Blitzinfusion]-[Remnant|Überrest], wenn sie abläuft. ",
   "description_ru": "Герой создаёт электрическую [Orb|сферу], которая выпускает поражающие ближайших врагов [Chain|по цепи] разряды [Lightning|молнии]. [Orb|Сфера] оставляет после себя [ElementalInfusion|насыщающий молнией] [Remnant|сгусток] по окончании действия.",
-  "description_ja": "近くの敵に[Chain|連鎖]する[Lightning|稲妻]を放つ電気の[Orb|オーブ]を生成する。効果が切れると、[ElementalInfusion|ライトニングインフュージョン]の[Remnant|レムナント]を生成する。",
+  "description_ja": "近くの敵に[Chain|連鎖]する[Lightning|稲妻]を放つ電気の[Orb|オーブ]を生成する。[Orb|オーブ]は効果が切れると、[ElementalInfusion|ライトニングインフュージョン]の[Remnant|レムナント]を生成する。",
   "description_ko": "전기 [Orb|보주]를 생성하여 주변 적들에게 [Chain|연쇄] [Lightning|번개]를 방출합니다. [Orb|보주]는 만료될 때 [ElementalInfusion|번개 주입] [Remnant|잔류물]을 남깁니다.",
   "description_th": "สร้าง[Orb|ลูกแก้ว]ประจุที่ยิง[Lightning|สายฟ้า]ฟาดที่[Chain|ชิ่ง]ได้ไปยังศัตรูที่อยู่ใกล้ เมื่อ[Orb|ลูกแก้ว]หายไปมันจะสร้าง [Remnant|หยาด][ElementalInfusion|ชุบพลังสายฟ้า] 1 ลูก",
   "description_zh": "創造一個會對周圍敵人發射[Chain|連鎖][Lightning|雷]彈的電能[Orb|球體]。[Orb|球體]在持續時間結束時會留下一道[ElementalInfusion|閃電灌注][Remnant|痕跡]。",
@@ -6172,7 +6173,7 @@
   "description_fr": "Fracasse le sol, infligeant des dégâts de zone et créant un [JaggedGround|Sol irrégulier] qui ralentit les ennemis. Une fois son [DetonationTime|Temps de détonation] écoulé, le [JaggedGround|Sol irrégulier] éclate en une puissante [Aftershock|Réplique]. Il est impossible de créer une plaque de [JaggedGround|Sol irrégulier] si vous avez déjà atteint le nombre maximal de parcelles actives.",
   "description_de": "Zertrümmert den Boden und verursacht Schaden in einem Bereich, der [JaggedGround|zerklüfteten Boden] hinterlässt, der Gegner verlangsamt. Der [JaggedGround|zerklüftete Boden] bricht nach seiner [DetonationTime|Detonationszeit] in einem mächtigen [Aftershock|Nachbeben] aus. Ihr könnt keinen [JaggedGround|zerklüfteten Boden] erzeugen, wenn Ihr bereits über die maximale Anzahl von aktiven Flächen verfügt.",
   "description_ru": "Герой сотрясает землю, нанося урон по области и оставляя [JaggedGround|вздыбленную землю], которая замедляет врагов. По истечении [DetonationTime|времени детонации] [JaggedGround|вздыбленная земля] взрывается, выпуская мощную [Aftershock|остаточную волну]. Умение не может создать новый участок [JaggedGround|вздыбленной земли], если у вас уже максимум участков.",
-  "description_ja": "地面を叩きつけ、範囲ダメージを与えるとともに地面に敵を減速する[JaggedGround|ギザギザ領域]を生成する。この[JaggedGround|ギザギザ領域]は[DetonationTime|起爆時間]の後に強力な[Aftershock|余震]を起こして噴出する。ギザギザ領域の斑点の数が最大数を越えている場合は生成することができない。",
+  "description_ja": "地面を叩きつけ、範囲ダメージを与えるとともに地面に敵を減速する[JaggedGround|ギザギザ領域]を生成する。この[JaggedGround|ギザギザ領域]は[DetonationTime|起爆時間]の後に強力な[Aftershock|余震]を起こして噴出する。[JaggedGround|ギザギザ領域]の斑点の数が最大数を越えている場合は生成することができない。",
   "description_ko": "지면을 강타해 범위 내에 피해를 주고, 적을 감속시키는 [JaggedGround|요철 지대]를 남깁니다. [JaggedGround|요철 지대]는 [DetonationTime|기폭 시간] 후에 강력한 [Aftershock|여진]을 일으키며 폭발합니다. 이미 활성화되어 있는 지대의 수가 한도에 도달했을 경우에는 [JaggedGround|요철 지대]를 생성할 수 없습니다.",
   "description_th": "ทุบพื้นเพื่อสร้างความเสียหายในพื้นที่และทิ้ง [JaggedGround|พื้นหยัก] ที่ทำให้ศัตรูเชื่องช้า [JaggedGround|พื้นหยัก]นี้จะปะทุเป็น[Aftershock|คลื่นสะท้อน]ทรงพลังเมื่อครบ[DetonationTime|เวลาจุดระเบิด] คุณไม่สามารถสร้าง[JaggedGround|พื้นหยัก]เพิ่มได้หากมีพื้นที่ทำงานครบจำนวนสูงสุดแล้ว",
   "description_zh": "猛擊地面，對一片區域造成傷害並留下會緩速敵人的[JaggedGround|碎裂地面]。在其[DetonationTime|引爆時間]結束後，[JaggedGround|碎裂地面]將爆發強力的[Aftershock|餘震]。若生效中的地面已達到數量上限，則無法創造[JaggedGround|碎裂地面]。",
@@ -6298,7 +6299,7 @@
   "description_fr": "Envoie un [Projectile|Projectile] qui applique un puissant effet néfaste de dégâts de [Chaos|Chaos] sur la durée aux ennemis qu'il touche.",
   "description_de": "Feuert ein [Projectile|Projektil], das bei getroffenen Gegnern eine mächtige Schwächung mit [Chaos|Chaos]schaden über Zeit anwendet.",
   "description_ru": "Герой выпускает [Projectile|снаряд], который накладывает на врагов, в которых попадёт, мощный отрицательный эффект постепенного урона [Chaos|хаосом].",
-  "description_ja": "ヒットすると強力な[Chaos|混沌]継続ダメージを与えるデバフを付与する投射物を放つ。",
+  "description_ja": "ヒットすると強力な[Chaos|混沌]継続ダメージを与えるデバフを付与する[Projectile|投射物]を放つ。",
   "description_ko": "명중한 적에게 강력한 지속 [Chaos|카오스] 피해 디버프를 유발하는 [Projectile|투사체]를 발사합니다.",
   "description_th": "ยิง[Projectile|โพรเจกไทล์]ที่สร้างดีบัฟที่สร้างความเสียหาย [Chaos|เคออส] ต่อเนื่องทรงพลังต่อศัตรูที่ปะทะ",
   "description_zh": "發射一個[Projectile|投射物]，對擊中的敵人施加強力的[Chaos|混沌]持續傷害減益效果。",
@@ -6471,7 +6472,7 @@
   "description_fr": "Lance un [Projectile|Projectile] [Pierce|Transperçant] qui se déplace lentement, est efficace pour [Chill|Frigorifier] les ennemis et explose lorsqu'il heurte l'environnement.",
   "description_de": "Entfesselt ein sich langsam bewegendes und [Pierce|durchbohrendes] [Projectile|Projektil], das effektiv darin ist, Gegner zu [Chill|unterkühlen] und bei Kollision mit Gelände explodiert.",
   "description_ru": "Герой выпускает медленно движущийся [Pierce|пронзающий] [Projectile|снаряд], который эффективно [Chill|охлажадет] врагов и взрывается при столкновении с препятствием.",
-  "description_ja": "敵を[Pierce|貫通]するゆっくりと動く投射物を放つ。効果的に敵を[Chill|冷却]し、地形と衝突した時に爆発する。",
+  "description_ja": "敵を[Pierce|貫通]するゆっくりと動く[Projectile|投射物]を放つ。効果的に敵を[Chill|冷却]し、地形と衝突した時に爆発する。",
   "description_ko": "천천히 움직이는 [Pierce|관통] [Projectile|투사체]를 발사합니다. 투사체는 적을 [Chill|냉각]시키는 데 효과적이고 지형과 충돌하면 폭발합니다.",
   "description_th": "ยิง[Projectile|โพรเจกไทล์][Pierce|เจาะทะลุ]ที่เคลื่อนที่เชื่องช้าที่มีประสิทธิภาพในการสร้างสถานะ [Chill|หนาวเย็น] ให้ศัตรูสูง และจะระเบิดเมื่อกระทบกับพื้นผิว",
   "description_zh": "發射一個緩慢移動、會[Pierce|穿透]敵人的[Projectile|投射物]，有效對敵人造成[Chill|冰緩]，並在碰撞到地形時爆炸。",
@@ -7838,7 +7839,7 @@
   "description_ru": "Усиливает любое умение, наносящее урон, и повышает его [Physical|физический] урон за счёт всех остальных [DamageTypes|типов урона].",
   "description_ja": "ダメージを与えるスキルをサポートし、[Physical|物理]ダメージ以外の[DamageTypes|ダメージ属性]を犠牲にして、[Physical|物理]ダメージをブーストする。",
   "description_ko": "피해를 주는 스킬에 적용됩니다. [Physical|물리] 피해가 커지고, 대신 그 외 모든 [DamageTypes|피해 유형]의 피해가 줄어듭니다.",
-  "description_th": "ใช้เสริมสกิลที่สร้างความเสียหาย เพื่อให้สกิลนี้สร้างความเสียหาย [Physical|กายภาพ] เพิ่มขึ้น อีก แต่ไม่สร้างความเสียหาย[DamageTypes|ชนิด]อื่นๆ แม้แต่น้อย",
+  "description_th": "ใช้เสริมสกิลที่สร้างความเสียหาย เพื่อให้สกิลนี้สร้างความเสียหาย [Physical|กายภาพ] เพิ่มขึ้น อีก แต่สูญเสียความเสียหาย[DamageTypes|ชนิด]อื่นพอสมควร",
   "description_zh": "輔助任何造成傷害的技能，犧牲所有其他[DamageTypes|傷害類型]提高其[Physical|物理]傷害。",
   "description_tr": "Hasar veren tüm yetenekleri destekler, diğer tüm [DamageTypes|hasar türleri] karşılığında [Physical|fiziksel] hasarlarını artırır.",
   "icon": "Art/2DArt/SkillIcons/Support/BrutalitySupport.dds",
@@ -7889,7 +7890,7 @@
   "description_ru": "Усиливает любое умение, наносящее урон, и повышает его [Physical|физический] урон за счёт всех остальных [DamageTypes|типов урона].",
   "description_ja": "ダメージを与えるスキルをサポートし、[Physical|物理]ダメージ以外の[DamageTypes|ダメージ属性]を犠牲にして、[Physical|物理]ダメージをブーストする。",
   "description_ko": "피해를 주는 스킬에 적용됩니다. [Physical|물리] 피해가 커지고, 대신 그 외 모든 [DamageTypes|피해 유형]의 피해가 줄어듭니다.",
-  "description_th": "ใช้เสริมสกิลที่สร้างความเสียหาย เพื่อให้สกิลนี้สร้างความเสียหาย [Physical|กายภาพ] เพิ่มขึ้น อีก แต่ไม่สร้างความเสียหาย[DamageTypes|ชนิด]อื่นๆ แม้แต่น้อย",
+  "description_th": "ใช้เสริมสกิลที่สร้างความเสียหาย เพื่อให้สกิลนี้สร้างความเสียหาย [Physical|กายภาพ] เพิ่มขึ้น อีก แต่สูญเสียความเสียหาย[DamageTypes|ชนิด]อื่นพอสมควร",
   "description_zh": "輔助任何造成傷害的技能，犧牲所有其他[DamageTypes|傷害類型]提高其[Physical|物理]傷害。",
   "description_tr": "Hasar veren tüm yetenekleri destekler, diğer tüm [DamageTypes|hasar türleri] karşılığında [Physical|fiziksel] hasarlarını artırır.",
   "icon": "Art/2DArt/SkillIcons/Support/BrutalitySupport.dds",
@@ -7940,7 +7941,7 @@
   "description_ru": "Усиливает любое умение, наносящее урон, и повышает его [Physical|физический] урон за счёт всех остальных [DamageTypes|типов урона].",
   "description_ja": "ダメージを与えるスキルをサポートし、[Physical|物理]ダメージ以外の[DamageTypes|ダメージ属性]を犠牲にして、[Physical|物理]ダメージをブーストする。",
   "description_ko": "피해를 주는 스킬에 적용됩니다. [Physical|물리] 피해가 커지고, 대신 그 외 모든 [DamageTypes|피해 유형]의 피해가 줄어듭니다.",
-  "description_th": "ใช้เสริมสกิลที่สร้างความเสียหาย เพื่อให้สกิลนี้สร้างความเสียหาย [Physical|กายภาพ] เพิ่มขึ้น อีก แต่ไม่สร้างความเสียหาย[DamageTypes|ชนิด]อื่นๆ แม้แต่น้อย",
+  "description_th": "ใช้เสริมสกิลที่สร้างความเสียหาย เพื่อให้สกิลนี้สร้างความเสียหาย [Physical|กายภาพ] เพิ่มขึ้น อีก แต่สูญเสียความเสียหาย[DamageTypes|ชนิด]อื่นพอสมควร",
   "description_zh": "輔助任何造成傷害的技能，犧牲所有其他[DamageTypes|傷害類型]來提升其[Physical|物理]傷害。",
   "description_tr": "Hasar veren tüm yetenekleri destekler, diğer tüm [DamageTypes|hasar türleri] karşılığında [Physical|fiziksel] hasarlarını artırır.",
   "icon": "Art/2DArt/SkillIcons/Support/BrutalitySupport.dds",
@@ -9949,7 +9950,7 @@
   "description_fr": "Expulse votre propre sang sous forme de vrilles de sang qui [Chain|Ricochent] dans un cône devant vous. Les ennemis [Hit|Touchés] par ces vrilles subissent des dégâts [Physical|Physiques] et du [CorruptedBlood|Sang corrompu] leur est infligé.",
   "description_de": "Entfesselt Euer eigenes Blut als [Chain|verkettende] Blutranken in einem Kegel vor Euch. Bei Gegnern, die von den Ranken [Hit|getroffen] werden, wird [Physical|physischer] Schaden und [CorruptedBlood|verderbtes Blut] verursacht.",
   "description_ru": "Герой выпускает собственную кровь в виде наносящих удар [Chain|по цепи] кровавых побегов в конусе перед собой. [Hit|Поражённые] побегами враги получают [Physical|физический] урон и на них накладывается [CorruptedBlood|Осквернённая кровь].",
-  "description_ja": "自らの血を[Chain|連鎖]する血のツタとして前方の円錐状エリアに飛ばす。蔓によりヒットを受けた敵は[Physical|物理]ダメージを受け、[CorruptedBlood|穢れた血]を付与される。",
+  "description_ja": "自らの血を[Chain|連鎖]する血のツタとして前方の円錐状エリアに飛ばす。蔓により[Hit|ヒット]を受けた敵は[Physical|物理]ダメージを受け、[CorruptedBlood|穢れた血]を付与される。",
   "description_ko": "자신의 피를 전방 부채꼴 범위에 [Chain|연쇄] 피 촉수로 방출합니다. 촉수가 [Hit|명중]한 적은 [Physical|물리] 피해를 받고 [CorruptedBlood|타락한 피]에 걸립니다.",
   "description_th": "ขับเลือดของคุณออกมาเป็นสายโลหิตชอนไช[Chain|ชิ่ง]ออกมาเป็นทรงกรวยตรงหน้าคุณ สายโลหิตจะสร้างความเสียหาย [Physical|กายภาพ] และสร้างสถานะ[CorruptedBlood|โลหิตมลทิน]เมื่อ[Hit|ปะทะ]ศัตรู",
   "description_zh": "以[Chain|連鎖]血液觸手的形式噴射你的血液，攻擊前方錐形範圍內的敵人。被觸手[Hit|擊中]的敵人會受到[Physical|物理]傷害，並被施加[CorruptedBlood|腐化之血]。",
@@ -10528,7 +10529,7 @@
   "description_fr": "Envoie un unique [Projectile|Projectile] d'Œil de l'hiver qui ne [Hit|Touche] pas les ennemis. L'Œil libère constamment des [Projectile|Projectiles] d'éclats de glace en spirale au cours de son vol. Si l'Œil traverse une [ElementalGround|Surface de Sol élémentaire] ou un [Orb|Orbe], il adopte l'effet de cette surface, permettant aux éclats d'infliger davantage de dégâts du [DamageTypes|Type] correspondant. ",
   "description_de": "Feuert ein einziges Augen-[Projectile|Projektil], das Gegner nicht [Hit|trifft]. Das Auge entfesselt während des Flugs konstant schädigende Splitter-[Projectile|Projektile] in Form einer Spirale. Wenn sich das Auge über eine [ElementalGround|elementare Bodenfläche] oder [Orb|Sphäre] bewegt, übernimmt es den Effekt der Oberfläche und wendet diesen bei Gegnern im Umkreis an, wodurch die Splitter mehr Schaden des zugehörigen [DamageTypes|Typs] verursachen.",
   "description_ru": "Герой выпускает один [Projectile|снаряд] в виде ока, который не наносит [Hit|удары] по врагам. Око во время полёта непрерывно выстреливает наносящими урон осколками-[Projectile|снарядами] по спирали. Если око пройдёт над [ElementalGround|стихийным наземным эффектом] или [Orb|сферой], оно примет этот эффект и будет наносить осколками больше урона соответствующего [DamageTypes|типа].",
-  "description_ja": "敵にヒットを与えない目となる[Projectile|投射物]を1個放つ。目は飛びながらダメージを与える破片の[Projectile|投射物]を螺旋状に放つ。目が[ElementalGround|元素領域効果]上または[Orb|オーブ]の上を通過すると、その領域効果を目が取り込み、破片が与える対応する[DamageTypes|元素属性]のダメージが上昇する。",
+  "description_ja": "敵に[Hit|ヒット]を与えない目となる[Projectile|投射物]を1個放つ。目は飛びながらダメージを与える破片の[Projectile|投射物]を螺旋状に放つ。目が[ElementalGround|元素領域効果]上または[Orb|オーブ]の上を通過すると、その領域効果を目が取り込み、破片が与える対応する[DamageTypes|元素属性]のダメージが上昇する。",
   "description_ko": "적들에게 [Hit|명중]하지 않는 눈 [Projectile|투사체]를 1개 발사합니다. 눈은 나선을 그리며 비행하여 피해를 주는 파편 [Projectile|투사체]를 지속적으로 방출합니다. 눈이 [ElementalGround|원소 지대 효과] 또는 [Orb|보주] 위를 통과하면 해당 지대의 효과를 흡수하여 파편이 해당 [DamageTypes|유형]의 피해를 추가로 주게 합니다.",
   "description_th": "ยิง[Projectile|โพรเจกไทล์]ดวงตาลูกเดียวที่ไม่[Hit|ปะทะ]ศัตรู ดวงตานี้จะปล่อย[Projectile|โพรเจกไทล์]สะเก็ดที่สร้างความเสียหายออกมาเป็นเกลียวอย่างต่อเนื่องไปตามทาง\r\nหากดวงตาเคลื่อนผ่าน[ElementalGround|พื้นปกคลุมธาตุ]หรือ[Orb|ลูกแก้ว] มันจะเก็บผลของพื้นนั้นขึ้นมาและทำให้สะเก็ดสร้างความเสียหาย[DamageTypes|ชนิด]นั้นๆ เพิ่มขึ้น",
   "description_zh": "發射一個本身不會[Hit|擊中]敵人的眼球[Projectile|投射物]。眼球在飛行過程中會持續釋放出呈螺旋形分布、造成傷害的碎片[Projectile|投射物]。如果眼球通過[ElementalGround|元素地面]或[Orb|球體]，則會獲得該地表的效果，使碎片造成對應[DamageTypes|類型]且更高的傷害。",
@@ -10707,7 +10708,7 @@
   "description_fr": "Fait tomber la [Lightning|Foudre] sur tous les ennemis dans un cône devant vous, infligeant davantage de dégâts aux ennemis [Shock|Électrocutés]. Si un ennemi [Shock|Électrocuté] se trouve dans la zone ciblée, des éclairs supplémentaires sont répartis entre les cibles touchées. Cibler une zone proche de vous vous fera bondir en arrière au moment de l'incantation.",
   "description_de": "Ruft [Lightning|Blitze] herbei, die alle Gegner in einem Kegel vor Euch treffen und bei [Shock|geschockten] Gegnern deutlich mehr Schaden verursachen. Wenn sich in diesem Zielbereich ein [Shock|geschockter] Gegner befindet, werden zusätzliche Blitze auf die getroffenen Ziele verteilt. Wenn ihr in der Nähe von Euch selbst zielt, springt Ihr beim Zaubern zurück.",
   "description_ru": "Герой призывает [Lightning|молнию], которая ударяет во всех врагов в конусе перед ним, нанося существенно больше урона врагам под действием [Shock|шока]. Если в области попадания есть такой противник, то между поражёнными целями перескакивают дополнительные разряды молнии. Выбор места вблизи героя заставит его отпрыгнуть назад во время сотворения.",
-  "description_ja": "プレイヤーの前方の円錐状範囲の敵に対して雷を呼び出す。[Shock|感電]状態の敵に対して大幅に上昇したダメージを与える。対象の範囲に[Shock|感電]状態の敵がいる場合、ヒットを与えた対象に追加の雷が分配される。プレイヤーの近くを対象にすると、プレイヤーはキャスト時に後ろに飛び退く。",
+  "description_ja": "プレイヤーの前方の円錐状範囲の敵に対して[Lightning|雷]を呼び出す。[Shock|感電]状態の敵に対して大幅に上昇したダメージを与える。対象の範囲に[Shock|感電]状態の敵がいる場合、ヒットを与えた対象に追加の雷が分配される。プレイヤーの近くを対象にすると、プレイヤーはキャスト時に後ろに飛び退く。",
   "description_ko": "전방 부채꼴 범위에 [Lightning|번개]를 불러내 모든 적을 명중합니다. [Shock|감전]된 적에게 주는 피해가 크게 증폭됩니다. 대상 지역에 [Shock|감전]된 적이 있으면, 명중당한 대상들 사이에 추가적인 번갯불이 나뉘어 떨어집니다. 가까운 지점을 대상으로 지정하면 시전하면서 뒤로 도약합니다.",
   "description_th": "เรียก[Lightning|สายฟ้า]ผ่าศัตรูทุกตัวในพื้นที่ทรงกรวยตรงหน้าคุณ สร้างความเสียหายเพิ่มขึ้น อีก เป็นอย่างยิ่งต่อศัตรูที่ติดสถานะ [Shock|ช็อค]\r\nหากมีศัตรูที่ติดสถานะ [Shock|ช็อค] อยู่ในพื้นที่ จะทำการกระจายสายฟ้าเพิ่มเติมไปยังเป้าหมายทุกตัวที่ถูกปะทะ\r\nคุณจะกระโดดร่ายไปข้างหลังเมื่อเล็งเป้าหมายใกล้ตัวคุณ",
   "description_zh": "召喚[Lightning|閃電]擊中你面前扇形範圍內的所有敵人，對[Shock|感電]敵人造成顯著更多傷害。如果目標區域內有[Shock|感電]敵人，額外的雷彈會在擊中的目標間分配。目標位置離你較近時，施展此技能會使你朝後方跳躍。",
@@ -12829,7 +12830,8 @@
   "description_ko": "독성을 띤 찌르기 공격을 가해 적들을 [Poison|중독]시킵니다. 대상이 멀리 있으면 적에게 질주하여 찌르기 공격에 더해 병독성 격발을 [Trigger|발동]시킵니다. 대상에게 [Ambushing|매복]을 하면 다음 몇 회의 [Melee|근접] [Attack|공격]이 [Empowered|강화]되어, 해당 공격이 대상에게 처음 [Hit|명중]할 때 병독성 격발이 [Trigger|발동]됩니다.",
   "description_th": "แทงด้วยพิษร้ายเพื่อสร้างสถานะ [Poison|พิษ] ต่อศัตรู หากเป้าหมายอยู่ไกลออกไป จะพุ่งตัวไปหามันและ[Trigger|ทริกเกอร์] ระเบิดพิษร้าย พร้อมกับแทง การ[Ambushing|ซุ่มโจมตี]เป้าหมายจะ[Empowered|เสริมฤทธิ์]การ[Attack|โจมตี][Melee|ประชิด]ไม่กี่ครั้งถัดไปของคุณให้[Trigger|ทริกเกอร์] ระเบิดพิษร้าย เมื่อการโจมตีแต่ละครั้ง[Hit|ปะทะ]เป้าหมายเป็นครั้งแรกด้วย",
   "description_zh": "向前衝刺並施展一次充滿毒性的刺擊，使敵人[Poison|中毒]。如果目標距離你較遠，你則會衝刺至目標位置並在刺擊之外額外[Trigger|觸發]劇毒炸裂。[Ambushing|伏擊]目標時會[Empowered|賦能]後續數次的[Melee|近戰][Attack|攻擊]，使其在第一次[Hit|擊中]目標時也會[Trigger|觸發]劇毒炸裂。",
-  "description_tr": "Düşmanları [Poison|zehirleyen] zehirli bir saplama gerçekleştirir. Hedef uzaktaysa hedefe doğru atılır ve saplamaya ek olarak Zehirli Patlama'yı [Trigger|tetikler]. Bir hedefi [Ambushing|pusuya düşürmek], sonraki birkaç [Melee|yakın dövüş] [Attack|saldırını] bir hedefe ilk kez [Hit|vuruş] yaptığında aynı zamanda Zehirli Patlama'yı [Trigger|tetikleyecek] şekilde [Empowered|kuvvetlendirir]."
+  "description_tr": "Düşmanları [Poison|zehirleyen] zehirli bir saplama gerçekleştirir. Hedef uzaktaysa hedefe doğru atılır ve saplamaya ek olarak Zehirli Patlama'yı [Trigger|tetikler]. Bir hedefi [Ambushing|pusuya düşürmek], sonraki birkaç [Melee|yakın dövüş] [Attack|saldırını] bir hedefe ilk kez [Hit|vuruş] yaptığında aynı zamanda Zehirli Patlama'yı [Trigger|tetikleyecek] şekilde [Empowered|kuvvetlendirir].",
+  "specific": 246
  },
  {
   "name": "Consecrate",
@@ -13654,7 +13656,8 @@
   "description_ko": "검으로 땅을 파헤쳐, 피해를 주는 균열을 생성하고 그 끝 지점에서 칼날이 솟구치게 합니다. [ReadyStance|준비 태세]일 때 사용하면 그 대신 균열을 따라 일련의 칼날이 생성됩니다.",
   "description_th": "กรีดพื้นด้วยดาบของคุณเพื่อสร้างรอยแยกที่สร้างความเสียหายและทำให้ดาบปะทุขึ้นที่ปลายทาง หากใช้จาก[ReadyStance|กระบวนท่าพร้อมรบ] จะสร้างดาบหลายเล่มตลอดแนวรอยแยกแทน",
   "description_zh": "以你的劍猛擊地面，創造一道傷害性的裂隙，並於其尾端使一把利刃穿刺而出。若在[ReadyStance|準備姿態]下使用，則會隨著裂隙的長度創造數把刀刃。",
-  "description_tr": "Kılıcınla yeri delerek ucundan bir kılıcın çıkmasına neden olan hasar veren bir çatlak oluşturur. [ReadyStance|Hazır duruştayken] kullanıldığında bunun yerine çatlağın uzunluğu boyunca bir dizi kılıç oluşturur."
+  "description_tr": "Kılıcınla yeri delerek ucundan bir kılıcın çıkmasına neden olan hasar veren bir çatlak oluşturur. [ReadyStance|Hazır duruştayken] kullanıldığında bunun yerine çatlağın uzunluğu boyunca bir dizi kılıç oluşturur.",
+  "specific": 247
  },
  {
   "name": "Blade Plunge",
@@ -13724,7 +13727,8 @@
   "description_ko": "칼을 바닥에 내리꽂아 주변의 대상들에게 피해를 주고 여러 갈래의 균열을 내보냅니다. 균열은 끝날 때 매장된 칼날을 [Trigger|발동]시킵니다. [Channelling|집중 유지]를 마친 후 매장된 칼날이 모두 폭발합니다. 추가 공격을 위해 [Channelling|집중 유지]를 하면 매장된 칼날이 준비되어, 폭발이 더 넓은 피해에 더 많은 피해를 주게 됩니다. [ReadyStance|핏빛 태세] 또는 [ReadyStance|모래 태세]에서 이 스킬을 사용하면 매장된 칼날 주위에 [BloodGround|피 웅덩이]나 모래 원반이 생성되어, 스킬을 누르고 있는 동안 주위 적들에게 피해를 줍니다.",
   "description_th": "ปักคมดาบลงพื้นเพื่อสร้างความเสียหายต่อเป้าหมายใกล้เคียงและปล่อยรอยแยกหลายรอยที่[Trigger|ทริกเกอร์]สกิล ดาบฝังดิน (Buried Blade) เมื่อสิ้นสุด ดาบฝังดินทั้งหมดจะระเบิดหลังจากคุณสิ้นสุดการ[Channelling|แชนเนล] การ[Channelling|แชนเนล]ต่ออีกหนึ่งเวลาโจมตีจะเตรียมดาบฝังดิน ทำให้การระเบิดสร้างความเสียหายเพิ่มขึ้นในพื้นที่กว้างขึ้น การใช้สกิลนี้จาก[ReadyStance|กระบวนท่าโลหิต]หรือ[ReadyStance|กระบวนท่าวาลุกา]จะสร้าง[BloodGround|แอ่งโลหิต]หรือจานทรายรอบดาบฝังดิน ซึ่งสร้างความเสียหายต่อศัตรูใกล้เคียงตราบเท่าที่คุณกดใช้สกิลค้างไว้",
   "description_zh": "將你的刀刃插入地面，對周遭敵人造成傷害並釋放出多道裂隙，裂隙的尾端會[Trigger|觸發]埋藏之刃。[Channelling|引導]結束後，所有埋藏之刃會爆炸。額外[Channelling|引導]一次攻擊時間會使埋藏之刃進入蓄能狀態，使其爆炸造成更高傷害並擁有更大範圍。從[ReadyStance|血腥姿態]或[ReadyStance|沙戮姿態]下使用此技能時，會在埋藏之刃周遭創造多個[BloodGround|血池]或是沙盤，在直到你結束[Channelling|引導]前持續對周遭敵人造成傷害。",
-  "description_tr": "Kılıcını yere saplayarak yakındaki düşmanlara hasar verir ve sona erdiklerinde Gömülü Kılıç [Trigger|tetikleyen] birçok çatlak gönderir. [Channelling|Odaklanmayı] bitirdikten sonra bütün Gömülü Kılıçlar patlar. Fazladan bir saldırı süresi boyunca [Channelling|odaklanmak], Gömülü Kılıçları hazır hâle getirir ve daha büyük bir alanda daha fazla hasar vermelerine neden olur. Bu yetenek [ReadyStance|kan duruşunda] kullanıldığında [BloodGround|kan birikintileri], [ReadyStance|kum duruşunda] kullanıldığında ise Gömülü Kılıçların etrafında kum diskleri oluşturur ve yeteneğe basılı tuttuğun sürece yakındaki düşmanlara hasar verir."
+  "description_tr": "Kılıcını yere saplayarak yakındaki düşmanlara hasar verir ve sona erdiklerinde Gömülü Kılıç [Trigger|tetikleyen] birçok çatlak gönderir. [Channelling|Odaklanmayı] bitirdikten sonra bütün Gömülü Kılıçlar patlar. Fazladan bir saldırı süresi boyunca [Channelling|odaklanmak], Gömülü Kılıçları hazır hâle getirir ve daha büyük bir alanda daha fazla hasar vermelerine neden olur. Bu yetenek [ReadyStance|kan duruşunda] kullanıldığında [BloodGround|kan birikintileri], [ReadyStance|kum duruşunda] kullanıldığında ise Gömülü Kılıçların etrafında kum diskleri oluşturur ve yeteneğe basılı tuttuğun sürece yakındaki düşmanlara hasar verir.",
+  "specific": 248
  },
  {
   "name": "Pounce",
@@ -15981,7 +15985,7 @@
   "description_ko": "튕기는 [Grenade|유탄]을 발사하고 퓨즈 지속시간이 만료되면 [Poison|중독] 가스를 방출하여 적들에게 피해를 주고 점차 커지는 가스 구름을 남깁니다. 가스 구름은 안에 있는 적들에게 [NecroticPoison|괴사성 중독]을 유발합니다. [IgnitedGround|점화 지대] 효과 또는 [Detonator|기폭] 스킬이 구름을 폭발시켜 화염 폭발을 일으킵니다.",
   "description_th": "ยิง[Grenade|ลูกระเบิด]กระดอนที่ทำให้แก๊ส[Poison|พิษ]ปะทุออกมาเมื่อชนวนหมดเวลา เพื่อสร้างความเสียหายต่อศัตรูและทิ้งควัน[Poison|พิษ]ที่ขยายใหญ่ ผล[IgnitedGround|พื้นลุกไหม้]หรือสกิล[Detonator|จุดระเบิด]จะทำให้ควันระเบิดเป็นไฟ",
   "description_zh": "發射一顆會在引信燃燒完畢時爆發[Poison|毒性]氣體的彈跳[Grenade|擲彈]，對敵人造成傷害並留下不斷擴大的毒霧，對其中的敵人施加[NecroticPoison|壞死劇毒]。[Detonator|引爆]技能會使毒霧引發猛烈的火焰爆炸。",
-  "description_tr": "Fünyesi bittiğinde [Poison|zehirli] bir gaz patlaması yaratıp düşmanlara hasar veren ve ardında büyüyen bir [Poison|zehir bulutu] bırakan, sekerek ilerleyen bir [Grenade|bomba] fırlatır. [IgnitedGround|Tutuşmuş zemin] etkileri veya [Detonator|patlatıcı] yetenekler bulutun ateşli bir patlamayla infilak etmesine neden olur.",
+  "description_tr": "Fünyesi bittiğinde [Poison|zehirli] bir gaz patlaması yaratarak düşmanlara hasar veren ve ardında büyüyen, içindeki düşmanlara [NecroticPoison|nekrotik zehir] uygulayan bir gaz bulutu bırakan, sekerek ilerleyen bir [Grenade|bomba] fırlatır. [Detonator|Patlatıcı] yetenekler bulutun ateşli bir patlamayla infilak etmesine neden olur.",
   "specific": 104
  },
  {
@@ -16482,7 +16486,8 @@
   "description_ko": "하늘에서 모루를 떨어뜨립니다. 모루는 잠시 후 바닥을 [Slam|강타]합니다. 모루를 [Strike|타격]하면 피해를 주는 충격파가 생성되고 무기에 [ForgedInFlame|불길 벼림]이 축적되어, [Slam|강타] 스킬이 보너스 [Fire|화염] 피해를 주게 됩니다. [Ignite|점화]된 상태에서는 충격파가 추가 [Fire|화염] 피해를 줍니다.",
   "description_th": "เรียกทั่งลงมาจากฟากฟ้าเพื่อ[Slam|ทุบ]พื้นหลังจากช่วงเวลาหนึ่ง การ[Strike|ฟาด]ทั่งจะสร้างคลื่นกระแทกที่สร้างความเสียหาย และสะสม [ForgedInFlame|หลอมด้วยเพลิง] บนอาวุธของคุณ ทำให้สกิล[Slam|ทุบ]ของคุณสร้างโบนัสความเสียหาย [Fire|ไฟ] เมื่อทั่งติดสถานะ [Ignite|ลุกไหม้] คลื่นกระแทกของทั่งจะสร้างความเสียหาย [Fire|ไฟ] เพิ่มเติม",
   "description_zh": "從天際召喚一座鐵砧降下，延遲後[Slam|重擊]地面。[Strike|打擊]鐵砧會創造一股造成傷害的衝擊波，並在你的武器上累積[ForgedInFlame|鑄於烈火]，使你的[Slam|重擊]技能造成額外[Fire|火焰]傷害。被[Ignite|點燃]時，會使衝擊波擁有額外[Fire|火焰]傷害。",
-  "description_tr": "Gökten, bir gecikmenin ardından yere [Slam|çarpacak] bir örs indirir. Örse [Strike|darbe] uygulamak hasar veren bir şok dalgası oluşturur ve [Slam|çarpma] yeteneklerinin bonus [Fire|ateş] hasarı vermesini sağlayan [ForgedInFlame|alevde dövülmüş] etkisi biriktirir. [Ignite|Tutuştuğunda] şok dalgaları ilave [Fire|ateş] hasarı verir."
+  "description_tr": "Gökten, bir gecikmenin ardından yere [Slam|çarpacak] bir örs indirir. Örse [Strike|darbe] uygulamak hasar veren bir şok dalgası oluşturur ve [Slam|çarpma] yeteneklerinin bonus [Fire|ateş] hasarı vermesini sağlayan [ForgedInFlame|alevde dövülmüş] etkisi biriktirir. [Ignite|Tutuştuğunda] şok dalgaları ilave [Fire|ateş] hasarı verir.",
+  "specific": 300
  },
  {
   "name": "Chaos Bolt",
@@ -17646,7 +17651,7 @@
   "description_ko": "지면에 유독성 화살을 발사하여, 안에 있는 적들에게 [NecroticPoison|괴사성 중독]을 유발하는 가연성 가스 구름을 생성합니다. 구름에 [Detonator|기폭] 스킬이 명중하면 구름이 기폭되며 화염 폭발이 일어납니다.",
   "description_th": "ยิงศรไอพิษลงมายังพื้นเพื่อสร้างกลุ่มแก๊ส[Poison|พิษ]ไวไฟเมื่อถึงปลายทาง ซึ่งจะระเบิดออกมาเป็นไฟหากถูกปะทะด้วยสกิล[Detonator|จุดระเบิด]หรือ[IgnitedGround|พื้นลุกไหม้]",
   "description_zh": "向地面發射一支毒性箭矢，創造出一片可燃毒霧，對其中的敵人施加[NecroticPoison|壞死劇毒]。被任何[Detonator|引爆]技能擊中時都會引爆毒霧，造成猛烈的火焰爆炸。",
-  "description_tr": "Yere uçuşunun sonunda yanıcı, zehirli bir gaz bulutu oluşturan zehirli bir ok fırlatır. Bulut, [Detonator|patlatıcı] bir yetenekle veya [IgnitedGround|tutuşmuş zeminle] temas ettiğinde infilak ederek alevli bir patlama oluşturur.",
+  "description_tr": "Yere zehirli bir ok fırlatarak içindeki düşmanlara [NecroticPoison|nekrotik zehir] uygulayan, yanıcı bir gaz bulutu oluşturur. Bulut, [Detonator|patlatıcı] bir yetenekle temas ettiğinde infilak ederek alevli bir patlama oluşturur.",
   "specific": 89
  },
  {
@@ -18328,7 +18333,8 @@
   "description_ko": "활성화된 동안 지속적으로 비전의 힘으로 [Parry|흘려보내기]를 고취합니다. 완전히 고취되었을 때, 다음으로 [Parry|흘려보내기]에 성공하면 비전 파도가 [Trigger|발동]되어 [Hit|명중]하는 모든 적에게 [ParriedDebuff|흘려보내기 디버프]를 적용하고 짧은 시간 동안 플레이어의 무기들을 마나 [Leech|흡수]로 향상시킵니다.",
   "description_th": "ขณะที่สกิลนี้ทำงาน จะชุบ[Parry|แพรี่]ของคุณด้วยพลังอาคมตามเวลา เมื่อชุบพลังเต็มแล้ว การ[Parry|แพรี่]สำเร็จครั้งถัดไปของคุณจะ[Trigger|ทริกเกอร์]คลื่นอาคม เพื่อสร้าง[ParriedDebuff|ดีบัฟถูกแพรี่]ต่อศัตรูทั้งหมดที่ถูก[Hit|ปะทะ] และเสริมอาวุธของคุณด้วยการ[Leech|ดูด]มานาเป็นเวลาสั้นๆ",
   "description_zh": "啟動期間，隨時間為你的[Parry|招架]灌注祕法之力。當完全灌注時，你下一次成功的[Parry|招架]會[Trigger|觸發]祕法波動，對所有[Hit|擊中]的敵人施加[ParriedDebuff|招架減益]，並在短時間內強化你的武器以賦予魔力[Leech|偷取]。",
-  "description_tr": "Aktifken [Parry|savuşturmanı] zamanla Gizem Gücü ile büyüler. Tamamen büyülendiğinde bir sonraki başarılı [Parry|savuşturman] Gizem Dalgası'nı [Trigger|tetikleyerek] [Hit|vurulan] tüm düşmanlara [ParriedDebuff|savuşturulmuş zayıflatması] uygular ve silahlarını kısa süreliğine mana [Leech|sömürüsü] ile güçlendirir."
+  "description_tr": "Aktifken [Parry|savuşturmanı] zamanla Gizem Gücü ile büyüler. Tamamen büyülendiğinde bir sonraki başarılı [Parry|savuşturman] Gizem Dalgası'nı [Trigger|tetikleyerek] [Hit|vurulan] tüm düşmanlara [ParriedDebuff|savuşturulmuş zayıflatması] uygular ve silahlarını kısa süreliğine mana [Leech|sömürüsü] ile güçlendirir.",
+  "specific": 249
  },
  {
   "name": "Freezing Shards",
@@ -18580,7 +18586,8 @@
   "description_ko": "[Bow|활] 또는 [Spear|창]을 장착하고 있는 동안 탈 수 있는 [Companion|반려수] 로아에게 고삐를 씌웁니다. 타고 있는 동안에는 [Bow|활]과 [Spear|창] 투척, [Mark|징표] 스킬을 사용할 수 있고, 스킬을 사용하는 동안에 훨씬 덜 느려지지만, [Hit|명중]당하면 [HeavyStunPlayer|강력 기절] 축적이 유발됩니다. 타고 있지 않을 때 로아는 플레이어의 적을 부리로 함께 공격하지만, 피해를 받을 수 있습니다.",
   "description_th": "เรียก[Companion|สหาย]โรอ์ที่คุณขี่ได้ขณะที่คุณถือ[Bow|ธนู]หรือ[Spear|หอก] ขณะที่คุณขี่โรอ์อยู่ คุณสามารถใช้สกิล[Bow|ธนู] สกิลขว้าง[Spear|หอก] และสกิล[Mark|คำแช่ง]ได้ และจะถูกลดความเร็วขณะใช้สกิลน้อยลงอย่างมาก แต่การโดน[Hit|ปะทะ]จะสะสมค่า[HeavyStunPlayer|สตันหนัก]ต่อตัวคุณ ขณะที่คุณไม่ได้ขี่โรอ์ มันจะใช้จงอยปากโจมตีศัตรูอยู่เคียงข้างคุณ แต่สามารถได้รับความเสียหายได้",
   "description_zh": "使用[Bow|弓]或[Spear|長矛]時，駕馭一隻可騎乘的恐喙鳥[Companion|盟友]。騎乘時，你可以使用[Bow|弓]、投擲[Spear|長矛]和[Mark|印記]技能，且使用技能時的減速程度降低，但你遭[Hit|擊中]時會累積[HeavyStunPlayer|沉重暈眩]。未騎乘時，恐喙鳥會用其嘴喙來攻擊敵人，但能夠受到傷害。",
-  "description_tr": "[Bow|Yay] veya [Spear|mızrak] kuşanırken binebileceğin bir [Companion|yoldaş] roa kullanır. Binerken [Bow|yay], fırlatılan [Spear|mızrak] ve [Mark|işaret] yeteneklerini kullanabilirsin ve yetenek kullanırken çok daha az yavaşlarsın ancak [Hit|vuruş] almak [HeavyStunPlayer|ağır sersemletme] birikimine neden olur. Roa, binilmiyorken gagasıyla düşmanlarına seninle birlikte saldırır ancak hasar alabilir."
+  "description_tr": "[Bow|Yay] veya [Spear|mızrak] kuşanırken binebileceğin bir [Companion|yoldaş] roa kullanır. Binerken [Bow|yay], fırlatılan [Spear|mızrak] ve [Mark|işaret] yeteneklerini kullanabilirsin ve yetenek kullanırken çok daha az yavaşlarsın ancak [Hit|vuruş] almak [HeavyStunPlayer|ağır sersemletme] birikimine neden olur. Roa, binilmiyorken gagasıyla düşmanlarına seninle birlikte saldırır ancak hasar alabilir.",
+  "specific": 299
  },
  {
   "name": "Bursting Plague",
@@ -18698,7 +18705,7 @@
   "description_ko": "[Corpse|시신]을 소모하여 안에 있는 적들에게 [NecroticPoison|괴사성 중독]을 유발하는 가연성 가스 구름을 생성합니다. [Detonator|기폭] 스킬은 가스 구름을 폭발시켜 화염 폭발을 일으킵니다.",
   "description_th": "กลืนกิน[Corpse|ศพ]เพื่อสร้างกลุ่มแก๊ส[Poison|พิษ]ไวไฟ ผล[IgnitedGround|พื้นลุกไหม้] หรือสกิลจุดระเบิดจะทำให้กลุ่มแก๊สระเบิดออกมาเป็นระเบิดไฟ",
   "description_zh": "消耗一具[Corpse|屍體]以創造出一片可燃毒霧，對其中的敵人施加[NecroticPoison|壞死劇毒]。[Detonator|引爆]技能會引爆毒霧，造成猛烈的火焰爆炸。",
-  "description_tr": "Yanıcı, [Poison|zehirli] bir gaz bulutu oluşturmak için bir [Corpse|ceset] tüketir. [IgnitedGround|Tutuşmuş zemin] etkileri veya patlatıcı yetenekler gaz bulutunu patlatarak ateşli bir patlama oluşturur."
+  "description_tr": "İçindeki düşmanlara [NecroticPoison|nekrotik zehir] uygulayan yanıcı bir gaz bulutu oluşturmak için bir [Corpse|ceset] tüketir. [Detonator|Patlatıcı] yetenekler gaz bulutunu patlatarak alevli bir patlama oluşturur."
  },
  {
   "name": "Fortress I",
@@ -25500,7 +25507,7 @@
   "description_ko": "마나 [Flask|플라스크] 충전을 소모하고 폭발하는 플라스크를 던져 범위 내에 [Physical|물리] [Attack|공격] 피해를 줍니다. 플라스크가 [Poison|중독]된 대상에게 명중하면 가연성 [NecroticPoison|독성] 가스 구름이 생겨납니다. 구름에 [Detonator|기폭] 스킬이 명중하면 구름이 터지면서 화염 폭발이 일어납니다. 명중당한 대상이 [Poison|중독]된 경우, 대상에게 걸린 모든 일반 [Poison|중독]이 [NecroticPoison|괴사성 중독]으로 변하고 지속시간이 초기화됩니다. 이 피해는 비무장 피해에 기반하지 않으므로, [UnarmedAttack|비무장 공격]으로 간주되지 않습니다.",
   "description_th": "กลืนกินชาร์จจาก[Flask|ขวดยา]มานาของคุณเพื่อโยนขวดยาที่ระเบิดและสร้างความเสียหาย [Attack|โจมตี] [Physical|กายภาพ] ในพื้นที่ หากขวดยานี้ปะทะเป้าหมายที่ติดสถานะ [Poison|พิษ] จะสร้างกลุ่มแก๊ส[Poison|พิษ]ไวไฟขึ้นมา เมื่อกลุ่มแก๊สสัมผัสสกิล[Detonator|จุดระเบิด]หรือ[IgnitedGround|พื้นลุกไหม้] กลุ่มแก๊สจะระเบิดเป็นเพลิง\r\nหากเป้าหมายที่ถูกปะทะติดสถานะ [Poison|พิษ] สกิลนี้จะเปลี่ยน[Poison|พิษ]ปกติทั้งหมดบนเป้าหมายให้เป็น[NecroticPoison|พิษมรณะ]และรีเฟรชระยะเวลาของสถานะที่เปลี่ยน ความเสียหายนี้ไม่อิงตามความเสียหายที่คุณสร้างด้วยมือเปล่า จึงไม่ถือเป็น[UnarmedAttack|การโจมตีด้วยมือเปล่า]",
   "description_zh": "消耗魔力[Flask|藥劑]的充能，投出一個爆炸瓶，對一片區域造成[Physical|物理][Attack|攻擊]傷害，若擊中處於[Poison|中毒]狀態的目標則會創造一團易燃的[NecroticPoison|毒性]氣體雲霧。若該毒霧被[Detonator|引爆]技能擊中則將會引爆，產生火焰爆炸。若擊中的目標處於[Poison|中毒]狀態，目標身上所有的普通[Poison|中毒]皆會轉化為[NecroticPoison|壞死劇毒]並刷新其持續時間。此傷害並不基於你的空手傷害，所以不視為[UnarmedAttack|空手攻擊]。",
-  "description_tr": "Bir alanda patlayarak [Physical|fiziksel] [Attack|saldırı] hasarı veren bir şişe fırlatmak için mana [Flask|şişenden] yük [Consume|tüketir] ve [Poison|zehirlenmiş] bir hedefe vuruş yapıldığında yanıcı, [Poison|zehirli] bir gaz bulutu oluşturur. Bulut, [Detonator|patlatıcı] bir yetenekle veya [IgnitedGround|tutuşmuş zeminle] temas ettiğinde infilak ederek alevli bir patlama oluşturur. Vuruş yapılan bir hedef [Poison|zehirlenmişse], üzerindeki tüm normal [Poison|zehirler] [NecroticPoison|nekrotik zehre] dönüşür ve süreleri tazelenir. Bu hasar silahsız hasarına bağlı olmadığından bir [UnarmedAttack|silahsız saldırı] olarak sayılmaz.",
+  "description_tr": "Bir alanda patlayarak [Physical|fiziksel] [Attack|saldırı] hasarı veren bir şişe fırlatmak için mana [Flask|şişenden] yük [Consume|tüketir] ve [Poison|zehirlenmiş] bir hedefe vuruş yapıldığında yanıcı, [NecroticPoison|zehirli] bir gaz bulutu oluşturur. Bulut, [Detonator|patlatıcı] bir yetenekle temas ettiğinde infilak ederek alevli bir patlama oluşturur. Vuruş yapılan bir hedef [Poison|zehirlenmişse], üzerindeki tüm normal [Poison|zehirler] [NecroticPoison|nekrotik zehre] dönüşür ve süreleri tazelenir. Bu hasar silahsız hasarına bağlı olmadığından bir [UnarmedAttack|silahsız saldırı] olarak sayılmaz.",
   "nodes": [
    "58379"
   ]
@@ -30856,19 +30863,19 @@
   "description_ko": "[Corpse|시신]을 소모하여 안에 있는 적들에게 [NecroticPoison|괴사성 중독]을 유발하는 가연성 가스 구름을 생성합니다. [Detonator|기폭] 스킬은 가스 구름을 폭발시켜 화염 폭발을 일으킵니다.",
   "description_th": "กลืนกิน[Corpse|ศพ]เพื่อสร้างกลุ่มแก๊ส[Poison|พิษ]ไวไฟ ผล[IgnitedGround|พื้นลุกไหม้] หรือสกิลจุดระเบิดจะทำให้กลุ่มแก๊สระเบิดออกมาเป็นระเบิดไฟ",
   "description_zh": "消耗一具[Corpse|屍體]以創造出一片可燃毒霧，對其中的敵人施加[NecroticPoison|壞死劇毒]。[Detonator|引爆]技能會引爆毒霧，造成猛烈的火焰爆炸。",
-  "description_tr": "Yanıcı, [Poison|zehirli] bir gaz bulutu oluşturmak için bir [Corpse|ceset] tüketir. [IgnitedGround|Tutuşmuş zemin] etkileri veya patlatıcı yetenekler gaz bulutunu patlatarak ateşli bir patlama oluşturur."
+  "description_tr": "İçindeki düşmanlara [NecroticPoison|nekrotik zehir] uygulayan yanıcı bir gaz bulutu oluşturmak için bir [Corpse|ceset] tüketir. [Detonator|Patlatıcı] yetenekler gaz bulutunu patlatarak alevli bir patlama oluşturur."
  },
  {
   "name": "Compound Fracture",
-  "name_es": "Ruptura",
-  "name_pt": "Ruptura",
-  "name_fr": "Rupture",
-  "name_de": "Aufreißen",
+  "name_es": "Fractura compuesta",
+  "name_pt": "Fratura Exposta",
+  "name_fr": "Fracture ouverte",
+  "name_de": "Offene Fraktur",
   "name_ru": "Разрывание",
-  "name_ja": "裂傷",
-  "name_ko": "파열",
-  "name_th": "Rupture",
-  "name_zh": "殘破",
+  "name_ja": "複雑骨折",
+  "name_ko": "복합 분열",
+  "name_th": "Compound Fracture",
+  "name_zh": "破裂累積",
   "name_tr": "Yırtılma",
   "id": "Metadata/Items/Gem/SupportGemRupture",
   "kind": "support",
@@ -31949,7 +31956,7 @@
   "name_de": "Zusammenfluss der Elemente",
   "name_ru": "Слияние стихий",
   "name_ja": "元素コンフルエンス",
-  "name_ko": "원소 융합",
+  "name_ko": "원소 합일",
   "name_th": "Elemental Confluence",
   "name_zh": "元素匯流",
   "name_tr": "Elemental Kavuşum",
@@ -35264,15 +35271,15 @@
   "cannot_be_supported": false,
   "buff_icon": null,
   "description": "While active and enemies are present, swarms of insects emerge from your body to pursue nearby enemies. The swarms are untargetable [Minion|Minions] that [Attack] enemies [Poison|poisoning] them and [ArmourBreak|Breaking] their [Armour].",
-  "description_es": "Mientras está activa y haya enemigos presentes, creas enjambres de insectos voraces desde tu cuerpo que persiguen a los enemigos cercanos. Los enjambres son [Minion|esbirros] que [Attack|atacan] y [Poison|envenenan] a los enemigos",
-  "description_pt": "Durante o uso da habilidade e se houver inimigos por perto, enxames de insetos vorazes são criados a partir do seu corpo e perseguem os inimigos próximos. Os enxames são [Minion|lacaios] inatingíveis que [Attack|atacam] e [Poison|envenenam] os alvos.",
-  "description_fr": "Tant que cette aptitude est active et que des ennemis sont présents, des essaims d'insectes émergent de votre corps et se lancent à la poursuite des ennemis proches. Les essaims sont des [Minion|Créatures] inciblables qui [Attack|Attaquent] et [Poison|Empoisonnent] les ennemis.",
-  "description_de": "Während die Fertigkeit aktiv ist und Gegner präsent sind, erzeugt Ihr aus Eurem Körper Schwärme von Insekten, die Gegner im Umkreis verfolgen. Diese Schwärme sind nicht anvisierbare [Minion|Kreaturen], die Gegner [Attack|angreifen] und [Poison|vergiften].",
+  "description_es": "Mientras está activa y hay enemigos presentes, unos enjambres de insectos emergen desde tu cuerpo para perseguir a los enemigos cercanos. Los enjambres son [Minion|esbirros] que no se pueden seleccionar como objetivos, que [Attack|atacan] a los enemigos, los [Poison|envenenan] y [ArmourBreak|rompen] su [Armour|armadura].",
+  "description_pt": "Durante o uso da habilidade e se houver inimigos por perto, enxames de insetos vorazes são criados a partir do seu corpo e perseguem os inimigos próximos. Os enxames são [Minion|lacaios] inatingíveis que [Attack|atacam], [Poison|envenenam] e [ArmourBreak|quebram] a [Armour|armadura] dos inimigos.",
+  "description_fr": "Tant que cette aptitude est active et que des ennemis sont présents, des essaims d'insectes émergent de votre corps et se lancent à la poursuite des ennemis proches. Les essaims sont des [Minion|Créatures] inciblables qui [Attack|Attaquent] les ennemis, les [Poison|Empoisonnent] et [ArmourBreak|Brisent] leur [Armour|Armure].",
+  "description_de": "Während die Fertigkeit aktiv ist und Gegner präsent sind, erzeugt Ihr aus Eurem Körper Schwärme von Insekten, die Gegner im Umkreis verfolgen. Diese Schwärme sind nicht anvisierbare [Minion|Kreaturen], die Gegner [Attack|angreifen], diese [Poison|vergiften] und deren [Armour|Rüstung] [ArmourBreak|zerbrechen].",
   "description_ru": "Пока умение активно и рядом есть враги, из тела героя появляются рои насекомых и преследуют врагов. Рои являются [Minion|приспешниками], которых нельзя выбрать в качестве цели и которые периодически [Attack|атакуют] и [Poison|отравляют] врагов.",
-  "description_ja": "アクティブ中でかつ敵が存在する時に、プレイヤーの体から敵を追いかける貪る虫の群れを出現させる、スウォームは敵によって対象とされない[Minion|ミニオン]であり、敵を[Attack|アタック]すると共に[Poison|毒]を付与する。",
-  "description_ko": "활성화된 동안 적이 접근해 있으면 곤충 무리가 플레이어의 몸에서 나와 주변의 적들을 쫓아갑니다. 곤충 무리는 대상 지정이 불가능한 [Minion|소환수]로, 적들을 [Attack|공격]하고 [Poison|중독]시킵니다.",
+  "description_ja": "アクティブ中でかつ敵が存在する時に、プレイヤーの体から敵を追いかける貪る虫の群れを出現させる、スウォームは敵によって対象とされない[Minion|ミニオン]であり、敵を[Attack|アタック]すると共に[Poison|毒]を付与し、[Armour|アーマー]を[Break|破壊]する。",
+  "description_ko": "활성화된 동안 적이 접근해 있으면 곤충 무리가 플레이어의 몸에서 나와 주변의 적들을 쫓아갑니다. 곤충 무리는 대상 지정이 불가능한 [Minion|소환수]로, 적들을 [Attack|공격]해 [Poison|중독]시키고 [Armour|방어구]를 [ArmourBreak|파괴]합니다.",
   "description_th": "ขณะที่สกิลนี้ทำงานและมีศัตรูปรากฏอยู่ คุณจะสร้างฝูงแมลงหิวโหยที่ไล่ล่าศัตรูที่อยู่ใกล้ ฝูงแมลงเหล่านี้เป็น[Minion|มิเนียน]ที่ไม่สามารถตกเป็นเป้าหมายได้ ซึ่งจะ[Attack|โจมตี]และสร้างสถานะ [Poison|พิษ] ให้กับศัตรู",
-  "description_zh": "當啟動時存在敵人，會從你的體內出現蟲族追擊附近敵人。蟲群為無法做為目標的[Minion|召喚物]，會[Attack|攻擊]敵人並使其[Poison|中毒]。",
+  "description_zh": "啟動期間且存在敵人時，會從你的體內湧出蟲群追擊附近敵人。蟲群為無法做為目標的[Minion|召喚物]，會[Attack|攻擊]敵人，使其[Poison|中毒]並[ArmourBreak|破壞]其[Armour|護甲]。",
   "description_tr": "Aktifken ve düşmanlar varken, yakındaki düşmanları kovalamak için vücudundan böcek sürüleri çıkar. Sürüler, düşmanlara [Attack|saldıran] ve onları [Poison|zehirleyen] hedeflenemez [Minion|minyonlardır].",
   "specific": 204
  },
@@ -46371,6 +46378,59 @@
   "gems_only": false
  },
  {
+  "name": "Fire Inhibitor",
+  "name_es": "Inhibidor de fuego",
+  "name_pt": "Inibidora de Fogo",
+  "name_fr": "Inhibiteur de feu",
+  "name_de": "Feuerinhibitor",
+  "name_ru": "Ингибитор огня",
+  "name_ja": "ファイヤー消費抑制",
+  "name_ko": "화염 억제자",
+  "name_th": "Fire Inhibitor",
+  "name_zh": "火焰抑制",
+  "name_tr": "Ateş Engelleyici",
+  "id": "Metadata/Items/Gem/SupportGemFireInhibitor",
+  "kind": "support",
+  "tier": 4,
+  "source": "gem_cutting",
+  "tags": [
+   "fire",
+   "support"
+  ],
+  "attr": {
+   "str": 100,
+   "dex": 0,
+   "int": 0
+  },
+  "skill_gems_index": 983,
+  "socket_icon": "Art/2DItems/Gems/New/NewSupport/FireInfusionInhibitorSupportGem.dds",
+  "description": "Supports [ElementalInfusion|Infusible] [Spell|Spells] you use or [Trigger] yourself, causing them to deal more [Cold] and [Lightning] Damage if you have a [ElementalInfusion|Fire Infusion] but prevents them from consuming [ElementalInfusion|Fire Infusions].",
+  "description_es": "Asiste [Spell|hechizos] [ElementalInfusion|infusionables] que usas o [Trigger|activas] tú mismo para que inflijan más daño de [Cold|hielo] y [Lightning|rayo] si tienes una [ElementalInfusion|infusión de fuego], pero impide que consuman las [ElementalInfusion|infusiones de fuego].",
+  "description_pt": "Reforça [Spell|magias] [ElementalInfusion|infusíveis] usadas ou [Trigger|ativadas] por você, fazendo com que causem mais dano de [Cold|frio] e [Lightning|elétrico] se você possuir uma [ElementalInfusion|Infusão Quente], mas impedindo que consumam [ElementalInfusion|Infusões Quentes].",
+  "description_fr": "Supports [ElementalInfusion|Infusible] [Spell|Spells] you use or [Trigger] yourself, causing them to deal more [Cold] and [Lightning] Damage if you have a [ElementalInfusion|Fire Infusion] but prevents them from consuming [ElementalInfusion|Fire Infusions].",
+  "description_de": "Unterstützt [ElementalInfusion|infusionierbare] [Spell|Zauber], die Ihr selbst benutzt oder selbst [Trigger|auslöst], wodurch diese mehr [Cold|Kälte]- und [Lightning|Blitz]schaden verursachen, wenn Ihr eine [ElementalInfusion|Feuerinfusion] habt, aber verhindert, dass sie [ElementalInfusion|Feuerinfusionen] verbrauchen.",
+  "description_ru": "Усиливает [Spell|чары], которые вы используете самостоятельно или сами вызываете их [Trigger|срабатывание]. Усиленные чары наносят больше урона от [Cold|холода] и [Lightning|молнии], если у вас есть [ElementalInfusion|насыщение огнём], но не могут поглощать [ElementalInfusion|насыщения огнём].",
+  "description_ja": "プレイヤー自身が使用する、または自身で[Trigger|トリガー]する[ElementalInfusion|インフュージョン]を消費できる[Spell|スペル]をサポートする。[ElementalInfusion|ファイヤーインフュージョン]を持っている場合に[Cold|冷気]および[Lihgtning|雷]ダメージを上昇させるが、そのスキルでは[ElementalInfusion|ファイヤーインフュージョン]を消費できなくなる。",
+  "description_ko": "직접 사용하거나 [Trigger|발동]하는 [ElementalInfusion|주입 가능한] [Spell|주문]에 적용됩니다. [ElementalInfusion|화염 주입]이 있을 경우 보조 대상 주문이 주는 [Cold|냉기] 및 [Lightning|번개] 피해가 증폭되지만, 보조 대상 스킬이 [ElementalInfusion|화염 주입]을 소모하지 않습니다.",
+  "description_th": "ใช้เสริม[Spell|เวท]ที่[ElementalInfusion|ชุบพลังได้]ที่คุณใช้หรือ[Trigger|ทริกเกอร์]ด้วยตัวเอง เพื่อให้สกิลนี้สร้างความเสียหาย [Cold|น้ำแข็ง]และ[Lightning|สายฟ้า] เพิ่มขึ้น อีก หากคุณมี[ElementalInfusion|ชุบพลังไฟ] แต่ทำให้ไม่สามารถกลืนกิน [ElementalInfusion|ชุบพลังไฟ] ได้",
+  "description_zh": "輔助由你自身使用或[Trigger|觸發]的[ElementalInfusion|可灌注][Spell|法術]，若你擁有[ElementalInfusion|火焰灌注]，則使其造成更多[Cold|冰冷]與[Lightning|閃電]傷害，但會阻止其消耗[ElementalInfusion|火焰灌注]。",
+  "description_tr": "Doğrudan kullandığın veya [Trigger|tetiklediğin] [Spell|büyüleri] destekler, [ElementalInfusion|ateş aşılamasına] sahipsen daha fazla [Cold|soğuk] ve [Lightning|yıldırım] hasarı vermelerini sağlar ancak kendilerinin [ElementalInfusion|ateş aşılamalarını] tüketmesini önler.",
+  "icon": "Art/2DArt/SkillIcons/Support/FireInfusionInhibitorSupport.dds",
+  "family": [
+   "InfusionInhibitor"
+  ],
+  "lineage": false,
+  "require": [
+   "ConsumesInfusion"
+  ],
+  "exclude": [
+   "UsedByProxy",
+   "Persistent"
+  ],
+  "adds": [],
+  "gems_only": false
+ },
+ {
   "name": "Cold Inhibitor",
   "name_es": "Inhibidor de hielo",
   "name_pt": "Inibidora de Frio",
@@ -46409,6 +46469,59 @@
   "description_zh": "輔助由你自身使用或[Trigger|觸發]的[ElementalInfusion|可灌注][Spell|法術]，若你擁有[ElementalInfusion|冰冷灌注]，則使其造成更多[Fire|火焰]與[Lightning|閃電]傷害，但會阻止其消耗[ElementalInfusion|冰冷灌注]。",
   "description_tr": "Doğrudan kullandığın veya [Trigger|tetiklediğin] [Spell|büyüleri] destekler, [ElementalInfusion|soğuk aşılamasına] sahipsen daha fazla [Fire|ateş] ve [Lightning|yıldırım] hasarı vermelerini sağlar ancak kendilerinin [ElementalInfusion|soğuk aşılamalarını] tüketmesini önler.",
   "icon": "Art/2DArt/SkillIcons/Support/ColdInfusionInhibitorSupport.dds",
+  "family": [
+   "InfusionInhibitor"
+  ],
+  "lineage": false,
+  "require": [
+   "ConsumesInfusion"
+  ],
+  "exclude": [
+   "UsedByProxy",
+   "Persistent"
+  ],
+  "adds": [],
+  "gems_only": false
+ },
+ {
+  "name": "Lightning Inhibitor",
+  "name_es": "Inhibidor de rayo",
+  "name_pt": "Inibidora Elétrica",
+  "name_fr": "Inhibiteur de foudre",
+  "name_de": "Blitzinhibitor",
+  "name_ru": "Ингибитор молнии",
+  "name_ja": "ライトニング消費抑制",
+  "name_ko": "번개 억제자",
+  "name_th": "Lightning Inhibitor",
+  "name_zh": "閃電抑制",
+  "name_tr": "Yıldırım Engelleyici",
+  "id": "Metadata/Items/Gem/SupportGemLightningInhibitor",
+  "kind": "support",
+  "tier": 4,
+  "source": "gem_cutting",
+  "tags": [
+   "lightning",
+   "support"
+  ],
+  "attr": {
+   "str": 0,
+   "dex": 100,
+   "int": 0
+  },
+  "skill_gems_index": 985,
+  "socket_icon": "Art/2DItems/Gems/New/NewSupport/LightningInfusionInhibitorSupportGem.dds",
+  "description": "Supports [ElementalInfusion|Infusible] [Spell|Spells] you use or [Trigger] yourself, causing them to deal more [Fire] and [Cold] Damage if you have a [ElementalInfusion|Lightning Infusion] but prevents them from consuming [ElementalInfusion|Lightning Infusions].",
+  "description_es": "Asiste [Spell|hechizos] [ElementalInfusion|infusionables] que usas o [Trigger|activas] tú mismo para que inflijan más daño de [Fire|fuego] y [Cold|hielo] si tienes una [ElementalInfusion|infusión de rayo], pero impide que consuman las [ElementalInfusion|infusiones de rayo].",
+  "description_pt": "Reforça [Spell|magias] [ElementalInfusion|infusíveis] usadas ou [Trigger|ativadas] por você, fazendo com que causem mais dano de [Fire|fogo] e [Cold|frio] se você possuir uma [ElementalInfusion|Infusão Elétrica], mas impedindo que consumam [ElementalInfusion|Infusões Elétricas].",
+  "description_fr": "Supports [ElementalInfusion|Infusible] [Spell|Spells] you use or [Trigger] yourself, causing them to deal more [Fire] and [Cold] Damage if you have a [ElementalInfusion|Lightning Infusion] but prevents them from consuming [ElementalInfusion|Lightning Infusions].",
+  "description_de": "Unterstützt [ElementalInfusion|infusionierbare] [Spell|Zauber], die Ihr selbst benutzt oder selbst [Trigger|auslöst], wodurch diese mehr [Fire|Feuer]- und [Cold|Kälte]schaden verursachen, wenn Ihr eine [ElementalInfusion|Blitzinfusion] habt, aber verhindert, dass sie [ElementalInfusion|Blitzinfusionen] verbrauchen.",
+  "description_ru": "Усиливает [Spell|чары], которые вы используете самостоятельно или сами вызываете их [Trigger|срабатывание]. Усиленные чары наносят больше урона от [Fire|огня] и [Cold|холода], если у вас есть [ElementalInfusion|насыщение молнией], но не могут поглощать [ElementalInfusion|насыщения молнией].",
+  "description_ja": "プレイヤー自身が使用する、または自身で[Trigger|トリガー]する[ElementalInfusion|インフュージョン]を消費できる[Spell|スペル]をサポートする。[ElementalInfusion|ライトニングインフュージョン]を持っている場合に[Fire|火]および[Cold|冷気]ダメージを上昇させるが、そのスキルでは[ElementalInfusion|ライトニングインフュージョン]を消費できなくなる。",
+  "description_ko": "직접 사용하거나 [Trigger|발동]하는 [ElementalInfusion|주입 가능한] [Spell|주문]에 적용됩니다. [ElementalInfusion|번개 주입]이 있을 경우 보조 대상 주문이 주는 [Fire|화염] 및 [Cold|냉기] 피해가 증폭되지만, 보조 대상 스킬이 [ElementalInfusion|번개 주입]을 소모하지 않습니다.",
+  "description_th": "ใช้เสริม[Spell|เวท]ที่[ElementalInfusion|ชุบพลังได้]ที่คุณใช้หรือ[Trigger|ทริกเกอร์]ด้วยตัวเอง เพื่อให้สกิลนี้สร้างความเสียหาย [Fire|ไฟ]และ[Cold|น้ำแข็ง] เพิ่มขึ้น อีก หากคุณมี[ElementalInfusion|ชุบพลังสายฟ้า] แต่ทำให้ไม่สามารถกลืนกิน [ElementalInfusion|ชุบพลังสายฟ้า] ได้",
+  "description_zh": "輔助由你自身使用或[Trigger|觸發]的[ElementalInfusion|可灌注][Spell|法術]，若你擁有[ElementalInfusion|閃電灌注]，則使其造成更多[Fire|火焰]與[Cold|冰冷]傷害，但會阻止其消耗[ElementalInfusion|閃電灌注]。",
+  "description_tr": "Doğrudan kullandığın veya [Trigger|tetiklediğin] [Spell|büyüleri] destekler, [ElementalInfusion|yıldırım aşılamasına] sahipsen daha fazla [Fire|ateş] ve [Cold|soğuk] hasarı vermelerini sağlar ancak kendilerinin [ElementalInfusion|yıldırım aşılamalarını] tüketmesini önler.",
+  "icon": "Art/2DArt/SkillIcons/Support/LightningInfusionInhibitorSupport.dds",
   "family": [
    "InfusionInhibitor"
   ],
@@ -46995,7 +47108,7 @@
   "description_fr": "Tant que cette aptitude est active, les ennemis que vous tuez avec des dégâts d'[Attack|Attaques] (hors [Herald|Héraut]) [Overkill|Excédentaires] suffisants provoquent une explosion qui [Ignite|Embrase] les ennemis à proximité en fonction des dégâts [Overkill|Excédentaires ] infligés.",
   "description_de": "Während die Fertigkeit aktiv ist, verursachen Gegner, die Ihr mit Angriffen und [Overkill|überzähligem] Schaden tötet, eine Explosion, die Gegner im Umkreis basierend auf dem verursachten [Overkill|überzähligen] Schaden [Ignite|entzündet].",
   "description_ru": "Пока умение активно, враги, получившие достаточно [Overkill|избыточного] урона от атак героя не [Herald|Вестниками], будут вызывать взрыв, который [Ignite|поджигает] ближайших противников в зависимости от [Overkill|избыточного] урона.",
-  "description_ja": "アクティブ中、[Herald|ヘラルド]以外のアタックで[Overkill|オーバーキル]ダメージを与えた敵は爆発し、与えた[Overkill|オーバーキル]ダメージに応じて近くの敵を[Ignite|発火]させる。",
+  "description_ja": "アクティブ中、[Herald|ヘラルド]以外の[Attack|アタック]で[Overkill|オーバーキル]ダメージを与えた敵は爆発し、与えた[Overkill|オーバーキル]ダメージに応じて近くの敵を[Ignite|発火]させる。",
   "description_ko": "활성화된 동안, 비-[Herald|전령] [Attack|공격]으로 충분한 [Overkill|과잉살상] 피해를 줘서 적을 처치하면 폭발을 일으켜 준 [Overkill|과잉살상] 피해에 기반하여 주변의 적들을 [Ignite|점화]시킵니다.",
   "description_th": "ขณะที่สกิลนี้ทำงาน ศัตรูที่คุณสังหารด้วยการ[Attack|โจมตี]ที่ไม่ใช่[Herald|สาสน์]ที่มี[Overkill|ความเสียหายล้นเกิน]เพียงพอ จะก่อให้เกิดระเบิดที่สร้างสถานะ [Ignite|ลุกไหม้] ต่อศัตรูที่อยู่ใกล้ตาม[Overkill|ความเสียหายล้นเกิน]นั้น",
   "description_zh": "啟動時，以非[Herald|捷光環][Attack|攻擊]對敵人造成足夠的[Overkill|溢出]傷害時會引發爆炸，並根據[Overkill|溢出]的傷害對附近的敵人施加[Ignite|點燃]。",
@@ -52536,7 +52649,7 @@
   "name_de": "Lichtloser Pirscher",
   "name_ru": "Lightless Stalker",
   "name_ja": "ライトレスストーカー",
-  "name_ko": "Lightless Stalker",
+  "name_ko": "무광의 추적자",
   "name_th": "ตัวย่องตามสิ้นแสง",
   "name_zh": "黯光懼靈",
   "name_tr": "Lightless Stalker",
@@ -55785,7 +55898,8 @@
   "description_ko": "전방으로 휘몰아치며 두 번의 베는 [Strike|타격]을 가합니다. 타격이 [ParriedDebuff|흘려보내진] 대상에게 [Hit|명중]하면 [ParriedDebuff|디버프]가 [Consume|소모]되고 선혈의 폭발이 일어나며 [Bleeding|출혈]을 유발합니다. [Charges|격분 충전]을 소모해 이 스킬을 사용하면 [Hit|명중]당한 모든 적에게서 폭발이 일어납니다. 스킬을 누르고 있으면 [ReadyStance|준비 태세]에 돌입하고, [ParriedDebuff|흘려보내기]를 [Consume|소모]하거나 [Charges|격분 충전]을 소모했다면 [ReadyStance|핏빛 태세]에 돌입합니다.",
   "description_th": "หมุนตัวไปข้างหน้าแล้ว[Strike|ฟาด]สองครั้ง การ[Hit|ปะทะ]เป้าหมายที่[ParriedDebuff|ถูกแพรี่]จะ[Consume|กลืนกิน][Debuff|ดีบัฟ]นั้นจนเกิดระเบิดโลหิตที่สร้างสถานะ [Bleeding|เลือดไหล] และหากใช้ [Charges|Frenzy Charge] เพื่อใช้สกิลนี้ เป้าหมายทุกตัวที่ถูก[Hit|ปะทะ]จะระเบิด การกดสกิลค้างจะทำให้คุณเข้าสู่[ReadyStance|กระบวนท่าพร้อมรบ] หรือ[ReadyStance|กระบวนท่าโลหิต]หากสกิล[Consume|กลืนกิน]สถานะ [ParriedDebuff|ถูกแพรี่] หรือใช้ [Charges|Frenzy Charge] ไป",
   "description_zh": "向前旋身並進行兩次劈斬[Strike|打擊]。[Hit|擊中]一名[ParriedDebuff|受招架]的目標會[Consume|消耗]該[ParriedDebuff|減益]以造成一陣會施加[Bleeding|流血]的血肉爆炸；若使用此技能時消耗一顆[Charges|狂怒球]，則每個被[Hit|擊中]的目標都會觸發爆炸。按住技能會使你進入[ReadyStance|準備姿態]；若技能[Consume|消耗]了[ParriedDebuff|受招架]或消耗了一顆[Charges|狂怒球]，則會改為進入[ReadyStance|血腥姿態]。",
-  "description_tr": "Dönerek ileriye doğru iki kesici [Strike|darbe] uygular. [ParriedDebuff|Savuşturulmuş] bir hedefe [Hit|vuruş] yapmak, [Bleeding|kanama] uygulayan kanlı bir patlamaya neden olmak için [ParriedDebuff|zayıflatmayı] [Consume|tüketir]. Bu yeteneği kullanmak için bir [Charges|coşku yükü] harcamak, patlamanın [Hit|vuruş] yapılan her hedeften meydana gelmesine neden olur. Yetenek tuşuna basılı tutmak seni [ReadyStance|hazır duruşa], eğer [ParriedDebuff|savuşturulmuş] zayıflatmasını [Consume|tükettiyse] veya bir [Charges|coşku yükü] harcadıysa [ReadyStance|kan duruşuna] geçirir."
+  "description_tr": "Dönerek ileriye doğru iki kesici [Strike|darbe] uygular. [ParriedDebuff|Savuşturulmuş] bir hedefe [Hit|vuruş] yapmak, [Bleeding|kanama] uygulayan kanlı bir patlamaya neden olmak için [ParriedDebuff|zayıflatmayı] [Consume|tüketir]. Bu yeteneği kullanmak için bir [Charges|coşku yükü] harcamak, patlamanın [Hit|vuruş] yapılan her hedeften meydana gelmesine neden olur. Yetenek tuşuna basılı tutmak seni [ReadyStance|hazır duruşa], eğer [ParriedDebuff|savuşturulmuş] zayıflatmasını [Consume|tükettiyse] veya bir [Charges|coşku yükü] harcadıysa [ReadyStance|kan duruşuna] geçirir.",
+  "specific": 250
  },
  {
   "name": "Sand Scour",
@@ -55851,7 +55965,8 @@
   "description_ko": "뒤로 물러서면서 전방을 베며 모래를 던져, 적을 [Blind|실명]시키고 [PrimedStun|기절 준비 완료] 상태의 적은 [HeavyStun|강력 기절]시킵니다. 가능한 경우 [Charges|격분 충전] 1개를 [Consume|소모]해 모래 원반을 추가로 발사합니다. 다른 스킬을 사용하는 동안 이 스킬을 사용하면 기존 스킬 시전이 중단되고, 이 스킬을 누르고 있으면 사용 후에 [ReadyStance|준비 태세]에 돌입합니다. 적이 [HeavyStun|강력 기절]했거나 [Charges|격분 충전]이 소모된 경우에는 [ReadyStance|모래 태세]에 돌입합니다.",
   "description_th": "ก้าวถอยหลังแล้วฟันไปข้างหน้าพร้อมสาดทราย สร้างสถานะ [Blind|ตาบอด] ต่อศัตรูและสร้างสถานะ [HeavyStun|สตันหนัก] ต่อศัตรูที่[PrimedStun|พร้อมสตัน] หากเป็นไปได้จะกลืนกิน [Charges|Frenzy Charge] 1 ลูกเพื่อปล่อยแผ่นทรายเพิ่มเติม คุณสามารถใช้สกิลนี้ขณะที่ใช้สกิลอื่นอยู่เพื่อขัดการใช้สกิลนั้นได้ และสามารถกดค้างเพื่อเข้าสู่[ReadyStance|กระบวนท่าพร้อมรบ]หลังใช้ หรือเข้าสู่[ReadyStance|กระบวนท่าวาลุกา]แทนหากสร้างสถานะ [HeavyStun|สตันหนัก] ต่อศัตรูหรือกลืนกิน [Charges|Frenzy Charge]",
   "description_zh": "後撤並向前斬擊和射出沙塵，使敵人[Blind|致盲]、並[HeavyStun|沉重暈眩][PrimedStun|可暈眩]的敵人。若允許，會[Consume|消耗]一顆[Charges|狂怒球]，以額外發射沙盤。此技能可以在使用其他技能時施放以中斷該技能；且可在使用後按住以進入[ReadyStance|準備姿態]，若敵人受到[HeavyStun|沉重暈眩]或消耗了[Charges|狂怒球]，則改為進入 [ReadyStance|沙戮姿態]。",
-  "description_tr": "Geriye doğru adım atar ve kum savururken ileriye doğru kesiş yaparak [Blind|körlük] uygular ve [PrimedStun|sersemletilmeye hazır] olan düşmanları [HeavyStun|ağır sersemletir]. Eğer mümkünse fazladan kum diskleri fırlatmak için bir [Charges|coşku yükü] tüketir. Bu yetenek, diğer yetenekleri bölmek için onlar kullanılırken kullanılabilir ve kullanıldıktan sonra basılı tutulduğunda seni [ReadyStance|hazır duruşa] veya bir düşman [HeavyStun|ağır sersemletildiyse] ya da [Charges|coşku yükü] tüketildiyse [ReadyStance|kum duruşuna] geçirir."
+  "description_tr": "Geriye doğru adım atar ve kum savururken ileriye doğru kesiş yaparak [Blind|körlük] uygular ve [PrimedStun|sersemletilmeye hazır] olan düşmanları [HeavyStun|ağır sersemletir]. Eğer mümkünse fazladan kum diskleri fırlatmak için bir [Charges|coşku yükü] tüketir. Bu yetenek, diğer yetenekleri bölmek için onlar kullanılırken kullanılabilir ve kullanıldıktan sonra basılı tutulduğunda seni [ReadyStance|hazır duruşa] veya bir düşman [HeavyStun|ağır sersemletildiyse] ya da [Charges|coşku yükü] tüketildiyse [ReadyStance|kum duruşuna] geçirir.",
+  "specific": 251
  },
  {
   "name": "Archon of Chayula",
@@ -56034,7 +56149,8 @@
   "description_ko": "[Channelling|집중을 유지]하면 빠르게 회전하며 주위 대상들에게 피해를 주고 전방으로 이동합니다. [ElementalGround|원소 지대 효과]와 겹치면 그 [ElementalDamage|원소]를 띠어, [Hit|명중]하는 적들에게 해당 [ElementalGround|원소 지대 효과]의 [Debuff|디버프]를 부여합니다. 이 스킬을 [ReadyStance|핏빛 태세 또는 모래 태세]에서 사용하면 [Channelling|집중 유지]의 처음 몇 초 동안 피의 파장 또는 모래 원반을 날려 보내고, [BloodGround|피의 지대] 위에서 회전하면 스킬에 [BloodGroundBoost|피의 향상]이 적용됩니다.",
   "description_th": "ทำการ[Channelling|แชนเนล]เพื่อหมุนตัวอย่างรวดเร็ว สร้างความเสียหายต่อเป้าหมายรอบตัวขณะเคลื่อนที่ไปข้างหน้า การทับซ้อนกับ[ElementalGround|พื้นปกคลุมธาตุ]จะทำให้สกิลรับ[ElementalDamage|ธาตุ]นั้นมาและสร้าง[Debuff|ดีบัฟ]ของ[ElementalGround|พื้นปกคลุมธาตุ]ต่อศัตรูที่ถูก[Hit|ปะทะ] การใช้สกิลนี้จาก[ReadyStance|กระบวนท่าโลหิตหรือกระบวนท่าวาลุกา]จะปล่อยคลื่นโลหิตหรือแผ่นทรายออกมาในช่วงสองสามวินาทีแรกของการ[Channelling|แชนเนล] และการหมุนผ่าน[BloodGround|พื้นโลหิต]จะทำให้สกิลนี้[BloodGroundBoost|เสริมพลังด้วยโลหิต]",
   "description_zh": "[Channelling|引導]以高速旋轉，對周圍目標造成傷害並向前移動。經過[ElementalGround|元素地表]時會吸收該[ElementalDamage|元素]屬性，對[Hit|擊中]的敵人施加該[ElementalGround|元素地面]的[Debuff|減益效果]。在[ReadyStance|血腥或沙戮姿態]下使用此技能時，[Channelling|引導]的最初幾秒會向外飛出鮮血波浪或沙盤；而在[BloodGround|鮮血地面]上旋轉，則會使其轉化為[BloodGroundBoost|鮮血強化]狀態。",
-  "description_tr": "Hızla dönüp etrafındaki hedeflere hasar vererek ileri doğru ilerlemek için [Channelling|odaklanır]. Bir [ElementalGround|elemental zemin sahasının] üzerinden geçtiğinde o [ElementalDamage|elementi] bünyesine katar ve [Hit|vuruş] yaptığı düşmanlara o [ElementalGround|elemental zemin sahasının] [Debuff|zayıflatmasını] uygular. Bu yetenek [ReadyStance|kan veya kum duruşundayken] kullanıldığında [Channelling|odaklanılan] ilk birkaç saniyeliğine kan dalgaları veya kum diskleri çıkarılır; [BloodGround|kan zemini] üzerinde dönmek ise [BloodGroundBoost|kanla geliştirilmiş] hâle gelmesine neden olur."
+  "description_tr": "Hızla dönüp etrafındaki hedeflere hasar vererek ileri doğru ilerlemek için [Channelling|odaklanır]. Bir [ElementalGround|elemental zemin sahasının] üzerinden geçtiğinde o [ElementalDamage|elementi] bünyesine katar ve [Hit|vuruş] yaptığı düşmanlara o [ElementalGround|elemental zemin sahasının] [Debuff|zayıflatmasını] uygular. Bu yetenek [ReadyStance|kan veya kum duruşundayken] kullanıldığında [Channelling|odaklanılan] ilk birkaç saniyeliğine kan dalgaları veya kum diskleri çıkarılır; [BloodGround|kan zemini] üzerinde dönmek ise [BloodGroundBoost|kanla geliştirilmiş] hâle gelmesine neden olur.",
+  "specific": 252
  },
  {
   "name": "Starborn Onslaught",
@@ -56155,7 +56271,8 @@
   "description_ko": "무기로 전방을 찔러 [Knockback|밀어내기] 및 [Stun|기절] 축적을 유발합니다. [ParriedDebuff|흘려보낸] 적을 [Hit|명중]시키면 그 [Debuff|디버프]가 [Consume|소모]되며 적 주위에 폭발을 일으키고, 플레이어가 [Charges|격분 충전] 1개를 획득합니다. 다른 스킬을 사용하는 동안 이 스킬을 사용하면 기존 스킬 시전이 중단됩니다. 이 스킬은 [AncestralBoost|선대의 힘으로 증폭]되지 않습니다.",
   "description_th": "พุ่งเข้าแทงด้วยอาวุธของคุณ ทำให้เกิด[Knockback|การผลัก]และสะสมค่า[Stun|สตัน] การ[Hit|ปะทะ]ศัตรูที่มีสถานะ [ParriedDebuff|ถูกแพรี่] จะ[Consume|กลืนกิน][Debuff|ดีบัฟ]นั้นเพื่อสร้างระเบิดรอบตัวศัตรูและมอบ [Charges|Frenzy Charge] 1 ลูกให้กับคุณ คุณสามารถใช้สกิลนี้ได้ขณะที่ใช้สกิลอื่นอยู่เพื่อขัดการใช้งานสกิลดังกล่าวได้",
   "description_zh": "以你的武器向前突刺。[Hit|擊中][ParriedDebuff|受招架]的敵人時會[Consume|消耗][Debuff|減益效果]以在其周遭造成一陣爆炸，且賦予你一顆[Charges|狂怒球]。可於使用其他技能時使用此技能以中斷它們。此技能無法被[AncestralBoost|先祖強化]。",
-  "description_tr": "Silahınla ileriye doğru saplayarak [Knockback|geri savurmaya] ve [Stun|sersemletme] birikimine neden olur. [ParriedDebuff|Savuşturulmuş] bir düşmana [Hit|vurmak], düşmanın etrafında bir patlamaya neden olmak için [Debuff|zayıflatmayı] [Consume|tüketir] ve sana bir [Charges|coşku yükü] kazandırır. Bu yetenek, diğer yetenekleri bölmek için onlar kullanılırken kullanılabilir."
+  "description_tr": "Silahınla ileriye doğru saplayarak [Knockback|geri savurmaya] ve [Stun|sersemletme] birikimine neden olur. [ParriedDebuff|Savuşturulmuş] bir düşmana [Hit|vurmak], düşmanın etrafında bir patlamaya neden olmak için [Debuff|zayıflatmayı] [Consume|tüketir] ve sana bir [Charges|coşku yükü] kazandırır. Bu yetenek, diğer yetenekleri bölmek için onlar kullanılırken kullanılabilir.",
+  "specific": 253
  },
  {
   "name": "Azmerian Swarms",
@@ -56336,7 +56453,8 @@
   "description_ko": "적 또는 목표 지점을 통과하여 질주하며, 이동하는 동안 피해를 주고 적의 생명력이 낮을 경우 [CullingStrike|마무리 타격]을 가합니다. [Hit|명중]당한 적들에게 걸린 [WindBlades|바람 칼날]이 즉시 활성화되어 추가 피해를 주고, [BloodLoss|혈액상실]에 걸린 적들은 추가 생명력을 잃습니다. [ReadyStance|준비 태세]에서 사용해도 태세가 해제되지 않습니다. 이 질주로 죽은 적 하나당 [Charges|격분 충전]을 하나 얻고, [Rarity|희귀도]가 높은 몬스터일 경우 추가 [Charges|충전]을 얻습니다. 주변에서 [CullingStrike|마무리 타격]을 가할 수 있는 적들은 강조 표시됩니다.",
   "description_th": "พุ่งผ่านศัตรูหรือตำแหน่งเป้าหมาย สร้างความเสียหายขณะเคลื่อนที่และ[CullingStrike|ปลิดชีพ]ศัตรูที่มีพลังชีวิตต่ำพอ [WindBlades|ใบมีดลม]บนศัตรูที่คุณ[Hit|ปะทะ]จะทำงานทันทีและสร้างความเสียหายเพิ่มเติม ส่วนศัตรูที่ได้รับผลจาก[BloodLoss|การขาดเลือด]จะสูญเสียพลังชีวิตเพิ่มเติม สามารถใช้จาก[ReadyStance|กระบวนท่าพร้อมรบ]ได้โดยไม่ยุติกระบวนท่า ศัตรูแต่ละตัวที่ถูกสังหารด้วยการพุ่งนี้จะให้ [Charges|Frenzy Charge] 1 ลูก โดยมอนสเตอร์ที่มี[Rarity|ระดับความหายาก]สูงจะให้ [Charges|Charge] เพิ่มเติม ศัตรูรอบตัวคุณที่[CullingStrike|ปลิดชีพ]ได้จะถูกไฮไลท์",
   "description_zh": "穿過一名敵人或朝目標地點突刺，在移動路徑上造成傷害，並[CullingStrike|撲殺]生命值夠低的敵人。[Hit|擊中]敵人時，其身上的[WindBlades|疾風刀刃]會立即啟動並造成額外傷害，而處於[BloodLoss|失血]狀態的敵人則會失去額外生命。可在[ReadyStance|準備姿態]中使用且不會解除該姿態。此突刺每擊殺一名敵人便會賦予一個[Charges|狂怒球]，更高[Rarity|稀有度]的怪物會賦予額外[Charges|能量球]。你周圍可被[CullingStrike|撲殺]的敵人將會被高亮標示。",
-  "description_tr": "Bir düşmanın içinden geçerek veya hedef konuma atılarak ilerlerken hasar verir ve canı yeterince düşük olan düşmanları [CullingStrike|infaz eder]. [Hit|Vuruş] yaptığın düşmanların üzerindeki [WindBlades|rüzgâr kılıçları] anında aktifleştirilerek ilave hasar verir; [BloodLoss|kan kaybından] etkilenen düşmanlar ise ilave can kaybeder. [ReadyStance|Hazır duruştayken] duruşu bozmadan kullanılabilir. Bu atılmayla öldürülen her düşman bir [Charges|coşku yükü] kazandırır. Daha yüksek [Rarity|nadirlik] seviyesindeki canavarlar fazladan [Charges|yük] kazandırır. Çevrendeki [CullingStrike|infaz edilebilecek] düşmanlar vurgulanır."
+  "description_tr": "Bir düşmanın içinden geçerek veya hedef konuma atılarak ilerlerken hasar verir ve canı yeterince düşük olan düşmanları [CullingStrike|infaz eder]. [Hit|Vuruş] yaptığın düşmanların üzerindeki [WindBlades|rüzgâr kılıçları] anında aktifleştirilerek ilave hasar verir; [BloodLoss|kan kaybından] etkilenen düşmanlar ise ilave can kaybeder. [ReadyStance|Hazır duruştayken] duruşu bozmadan kullanılabilir. Bu atılmayla öldürülen her düşman bir [Charges|coşku yükü] kazandırır. Daha yüksek [Rarity|nadirlik] seviyesindeki canavarlar fazladan [Charges|yük] kazandırır. Çevrendeki [CullingStrike|infaz edilebilecek] düşmanlar vurgulanır.",
+  "specific": 254
  },
  {
   "name": "Soaring Midnight",
@@ -56920,7 +57038,8 @@
   "description_ko": "전방을 빠르게 세 번 연속하여 찌릅니다. 그중 [FinalStrike|최후 타격]이 드릴처럼 전방을 파고들며 빠른 추가 [Hit|명중]을 일으켜 [Bleeding|출혈]을 유발합니다. 이 스킬을 [ReadyStance|준비 태세]에서 사용하면 즉시 [FinalStrike|최후 타격]을 가하고, 추가로 드릴이 각각의 적을 처음 [Hit|명중]시킬 때 [ReadyStance|핏빛 태세]라면 피 폭발을, [ReadyStance|모래 태세]라면 모래 원반을 날립니다.",
   "description_th": "แทงไปข้างหน้าอย่างรวดเร็วสามครั้ง [FinalStrike|ฟาดสุดท้าย]ในลำดับจะเจาะทะลวงไปข้างหน้า ทำให้เกิดการ[Hit|ปะทะ]เพิ่มเติมอย่างรวดเร็วที่สร้างสถานะ [Bleeding|เลือดไหล] การใช้สกิลนี้จาก[ReadyStance|กระบวนท่าพร้อมรบ]จะทำ[FinalStrike|ฟาดสุดท้าย]ทันที และยังทำให้การ[Hit|ปะทะ]ครั้งแรกของการเจาะต่อศัตรูแต่ละตัวปล่อย โลหิตกระจาย หากคุณอยู่ใน[ReadyStance|กระบวนท่าโลหิต] หรือปล่อยแผ่นทรายหากอยู่ใน[ReadyStance|กระบวนท่าวาลุกา]",
   "description_zh": "快速連續向前刺擊三次。連擊的[FinalStrike|最終打擊]會向前鑽刺，快速造成額外[Hit|擊中]並施加[Bleeding|流血]。在[ReadyStance|準備姿態]下使用此技能時，會立即施放[FinalStrike|最終打擊]；此外，若你處於[ReadyStance|血腥姿態]，鑽刺第一次[Hit|擊中]每個敵人時會釋放鮮血新星；若你處於[ReadyStance|沙戮姿態]，則會釋放沙盤。",
-  "description_tr": "İleri doğru üç hızlı saplama gerçekleştirir. Dizideki [FinalStrike|son darbe] ileri doğru delici bir hareket yaparak [Bleeding|kanama] uygulayan hızlı [Hit|vuruşlar] gerçekleştirir. Bu yeteneği [ReadyStance|hazır duruştan] kullanmak anında [FinalStrike|son darbenin] gerçekleştirilmesini sağlar ve delici hareketin her bir düşmana karşı yaptığı ilk [Hit|vuruşunun] [ReadyStance|kan duruşundaysan] bir kan novası, [ReadyStance|kum duruşunda] ise kum diskleri çıkarmasına neden olur."
+  "description_tr": "İleri doğru üç hızlı saplama gerçekleştirir. Dizideki [FinalStrike|son darbe] ileri doğru delici bir hareket yaparak [Bleeding|kanama] uygulayan hızlı [Hit|vuruşlar] gerçekleştirir. Bu yeteneği [ReadyStance|hazır duruştan] kullanmak anında [FinalStrike|son darbenin] gerçekleştirilmesini sağlar ve delici hareketin her bir düşmana karşı yaptığı ilk [Hit|vuruşunun] [ReadyStance|kan duruşundaysan] bir kan novası, [ReadyStance|kum duruşunda] ise kum diskleri çıkarmasına neden olur.",
+  "specific": 255
  },
  {
   "name": "Charged Slash",
@@ -56984,7 +57103,8 @@
   "description_ko": "전방을 베어, [Shock|감전]을 유발하는 [Hit|명중]을 가합니다. [ReadyStance|준비 태세]에서 사용하면 회전 베기를 수행하여 [Chain|연쇄]되는 전기 [Projectile|투사체]를 생성합니다. [Hit|명중] 시 매장된 칼날이 충전됩니다.",
   "description_th": "ฟันพื้นที่ด้านหน้าของคุณเพื่อสร้างการ[Hit|ปะทะ]ที่[Shock|ช็อคได้] หากใช้จาก[ReadyStance|กระบวนท่าพร้อมรบ] จะทำการหมุนตัวฟันแทนและสร้าง[Projectile|โพรเจกไทล์]กระแสไฟฟ้าที่[Chain|ชิ่ง]ได้ การ[Hit|ปะทะ]จะชาร์จดาบฝังดิน",
   "description_zh": "向你的前方劈斬，造成[Shock|感電][Hit|擊中]。若在[ReadiedWeapon|準備姿態]下使用，則向前旋轉並生成會[Chain|連鎖]的電能[Projectile|投射物]。會於[Hit|擊中]時充能埋藏之刃。",
-  "description_tr": "Önüne doğru savurarak [Shock|şoklayan] [Hit|vuruşlar] yapar. [ReadyStance|Hazır vuruştayken] kullanıldığında bunun yerine [Chain|zincirlenen] elektrik [Projectile|atışları] oluşturan, dönen bir savuruş gerçekleştirir. [Hit|Vuruşta] Gömülü Kılıçları yüklü hâle getirir."
+  "description_tr": "Önüne doğru savurarak [Shock|şoklayan] [Hit|vuruşlar] yapar. [ReadyStance|Hazır vuruştayken] kullanıldığında bunun yerine [Chain|zincirlenen] elektrik [Projectile|atışları] oluşturan, dönen bir savuruş gerçekleştirir. [Hit|Vuruşta] Gömülü Kılıçları yüklü hâle getirir.",
+  "specific": 256
  },
  {
   "name": "Haemorrhage",
@@ -57046,7 +57166,8 @@
   "description_ko": "세 번 길게 베기 공격을 가해 대상의 상처를 벌립니다. [Bleeding|출혈] 중인 대상이 [Hit|명중]당할 경우 그 [Bleeding|출혈]이 [Rupture|파열]되어, 해당 [Bleeding|출혈] 피해를 더 빨리 받습니다. [FinalStrike|최후 타격]의 범위가 길어지고 더 많은 [Bleeding|출혈]을 [Rupture|파열]시키며, [ReadyStance|준비 태세]에서 이 스킬을 사용하면 즉시 수행됩니다. [Bleeding|출혈] 중인 대상을 [Hit|명중]시키면 대상의 피가 분출하며 선혈의 폭발을 일으킵니다.",
   "description_th": "ฟันกวาดยาวสามครั้งเป็นชุดเพื่อเปิดบาดแผลบนเป้าหมาย การ[Hit|ปะทะ]เป้าหมายที่ติดสถานะ [Bleeding|เลือดไหล] จะ[Rupture|ฉีกแผล]สถานะ [Bleeding|เลือดไหล] ทำให้ความเสียหาย [Bleeding|เลือดไหล] นี้สร้างเร็วขึ้น [FinalStrike|ฟาดสุดท้าย]มีระยะไกลกว่าเดิม [Rupture|ฉีกแผล]สถานะ [Bleeding|เลือดไหล] ได้มากขึ้น และจะทำทันทีหากคุณใช้สกิลนี้จาก[ReadyStance|กระบวนท่าพร้อมรบ] การ[Hit|ปะทะ]เป้าหมายที่ติดสถานะ [Bleeding|เลือดไหล] จะทำให้โลหิตของมันปะทุระเบิดออกมา",
   "description_zh": "施展一連串的三次連續斬擊，撕裂目標身上的傷口。被[Hit|擊中]的[Bleeding|流血]目標會使其[Bleeding|流血][Rupture|撕裂]，使該[Bleeding|流血]傷害被更快地造成。[FinalStrike|最終打擊]的攻擊距離更長，會[Rupture|撕裂]更多[Bleeding|流血]，且若你在[ReadyStance|準備姿態]下使用此技能，將會立即施放。[Hit|擊中]一名[Bleeding|流血]的目標時會使其鮮血爆裂，形成一場血肉飛濺的爆炸。",
-  "description_tr": "Hedefte yaralar açan bir dizi üç geniş savuruş gerçekleştirir. [Hit|Vuruş] yapılan [Bleeding|kanayan] düşmanların [Bleeding|kanaması] [Rupture|yarılmış] hâle gelir; bu durum [Bleeding|kanama] hasarının daha hızlı alınmasına neden olur. [FinalStrike|Son darbe] daha uzun bir menzile sahiptir, daha fazla [Bleeding|kanamayı] [Rupture|yarılmış] hâle getirir ve bu yeteneği [ReadyStance|hazır duruştayken] kullanırsan anında gerçekleştirilir. [Bleeding|Kanayan] bir hedefe [Hit|vuruş] yapmak hedefin kanının vahşet dolu bir şekilde patlamasına neden olur."
+  "description_tr": "Hedefte yaralar açan bir dizi üç geniş savuruş gerçekleştirir. [Hit|Vuruş] yapılan [Bleeding|kanayan] düşmanların [Bleeding|kanaması] [Rupture|yarılmış] hâle gelir; bu durum [Bleeding|kanama] hasarının daha hızlı alınmasına neden olur. [FinalStrike|Son darbe] daha uzun bir menzile sahiptir, daha fazla [Bleeding|kanamayı] [Rupture|yarılmış] hâle getirir ve bu yeteneği [ReadyStance|hazır duruştayken] kullanırsan anında gerçekleştirilir. [Bleeding|Kanayan] bir hedefe [Hit|vuruş] yapmak hedefin kanının vahşet dolu bir şekilde patlamasına neden olur.",
+  "specific": 257
  },
  {
   "name": "Midnight Zenith",
@@ -57163,7 +57284,8 @@
   "description_ko": "[Charges|격분 충전]을 모두 소모하여, 다음 [Strike|타격]을 초자연적인 신속함으로 [Empowered|강화]합니다. [Empowered|강화]된 [Strike|타격]은 추가적인 위치에 해당 [Strike|타격]을 [Echo|메아리]치는 찰나의 잔상들을 생성합니다. 사용하려면 [Charges|격분 충전]이 최소 1개 필요합니다.",
   "description_th": "กลืนกิน [Charges|Frenzy Charge] ทั้งหมดของคุณเพื่อ[Empowered|เสริมฤทธิ์]ให้การ[Strike|ฟาด]ครั้งถัดไปว่องไวเหนือธรรมชาติ การ[Strike|ฟาด]ที่[Empowered|เสริมฤทธิ์]แล้วจะสร้างภาพติดตาของคุณที่คงอยู่ชั่วครู่เพื่อ[Echo|สะท้อน]การ[Strike|ฟาด]นั้นในตำแหน่งเพิ่มเติม ต้องมี [Charges|Frenzy Charge] อย่างน้อย 1 ลูกจึงจะใช้สกิลนี้ได้",
   "description_zh": "消耗所有[Charges|狂怒球]以超常的迅猛之態[Empowered|賦能]你的下一次[Strike|打擊]。被[Empowered|賦能]的[Strike|打擊]會創造你自身短暫的殘影，在額外地點[Echo|迴響]該[Strike|打擊]。需要至少一個[Charges|狂怒球]才可使用。",
-  "description_tr": "Bir sonraki [Strike|darbeni] doğaüstü bir hızla [Empowered|kuvvetlendirmek] için tüm [Charges|coşku yüklerini] tüketir. [Empowered|Kuvvetlendirilen] [Strike|darbe], [Strike|darbeyi] fazladan konumlarda [Echo|yankılayan] geçici ardıl görüntülerini oluşturur. Kullanmak için en az bir [Charges|coşku yükü] gerektirir."
+  "description_tr": "Bir sonraki [Strike|darbeni] doğaüstü bir hızla [Empowered|kuvvetlendirmek] için tüm [Charges|coşku yüklerini] tüketir. [Empowered|Kuvvetlendirilen] [Strike|darbe], [Strike|darbeyi] fazladan konumlarda [Echo|yankılayan] geçici ardıl görüntülerini oluşturur. Kullanmak için en az bir [Charges|coşku yükü] gerektirir.",
+  "specific": 258
  },
  {
   "name": "Worldcutter",
@@ -57225,7 +57347,8 @@
   "description_ko": "[Channelling|집중 유지]하여 검을 힘으로 휩싸고, 집중 유지를 중단하면 세상을 둘로 가릅니다. 이 스킬을 [ReadyStance|핏빛 태세 또는 모래 태세]에서 사용하면 [BloodGround|피의 지대]나 피해를 주는 바람의 벽이 생겨납니다. [GainsStages|단계]마다 [Strike|타격]의 범위와 피해가 증가합니다. 이 스킬에는 별도의 [Attack|공격] 시간이 적용됩니다.",
   "description_th": "ทำการ[Channelling|แชนเนล]เพื่อห่อหุ้มดาบของคุณด้วยพลัง แล้วปล่อยเพื่อผ่าโลกออกเป็นสองส่วน การใช้สกิลนี้จาก[ReadyStance|กระบวนท่าโลหิตหรือกระบวนท่าวาลุกา]จะสร้าง[BloodGround|พื้นโลหิต]หรือกำแพงลมที่สร้างความเสียหาย แต่ละ[GainsStages|สเตจ]จะเพิ่มพื้นที่และความเสียหายของการ[Strike|ฟาด] สกิลนี้มีเวลา[Attack|โจมตี]เป็นของตัวเอง",
   "description_zh": "[Channelling|引導]以力量包覆你的劍刃，釋放時將天地一分為二。在[ReadyStance|血腥或沙戮姿態]下使用此技能，會製造[BloodGround|鮮血地面]或一道具傷害性的風牆。每層[GainsStages|階段]都會增加[Strike|打擊]的範圍與傷害。此技能擁有獨立的[Attack|攻擊]時間。",
-  "description_tr": "Kılıcını güçle kaplamak için [Channelling|odaklanır] ve serbest bırakarak dünyayı ikiye ayırır. Bu yeteneği [ReadyStance|kan veya kum duruşundan] kullanmak, [BloodGround|kan zemini] veya hasar veren bir rüzgâr duvarı oluşturur. Her [GainsStages|aşama] [Strike|darbenin] hasarını ve etki alanını artırır. Bu yetenek kendi [Attack|saldırı] süresine sahiptir."
+  "description_tr": "Kılıcını güçle kaplamak için [Channelling|odaklanır] ve serbest bırakarak dünyayı ikiye ayırır. Bu yeteneği [ReadyStance|kan veya kum duruşundan] kullanmak, [BloodGround|kan zemini] veya hasar veren bir rüzgâr duvarı oluşturur. Her [GainsStages|aşama] [Strike|darbenin] hasarını ve etki alanını artırır. Bu yetenek kendi [Attack|saldırı] süresine sahiptir.",
+  "specific": 259
  },
  {
   "name": "Fangs of Agnar",
@@ -57349,7 +57472,8 @@
   "description_ko": "모든 [Charges|격분 충전]을 소모하여 [Sword|검]을 바람으로 에워쌉니다. [Sword|검] [Attack|공격]이 [WindBlades|바람 칼날]을 적용하고, [Sword|검] [Attack|공격]에 [Physical|물리] 바람 파장을 추가합니다. [Buff|버프]가 활성화되어 있는 동안 스킬을 다시 사용하면 [Buff|버프]의 지속시간과 피해가 추가됩니다.",
   "description_th": "ฟันไปข้างหน้าเป็นชุดเพื่อปล่อยลมที่จับตัวเป็นรูปคมดาบ สร้างความเสียหายและสร้าง[WindBlades|ใบมีดลม]ต่อศัตรูที่ถูก[Hit|ปะทะ]",
   "description_zh": "消耗所有[Charges|狂怒球]以疾風包覆你的[Sword|劍]，附加[Physical|物理]傷害，使你的[Sword|劍][Attack|攻擊]施加[WindBlades|疾風刀刃]，並為你的[Sword|劍][Attack|攻擊]附加一道[Physical|物理]風浪。在該[Buff|增益效果]作用期間再次使用此技能會增加該[Buff|增益效果]的持續時間與傷害。",
-  "description_tr": "Tüm [Charges|coşku yüklerini] tüketir ve [Sword|kılıcını] rüzgârla kaplayarak [Physical|fiziksel] hasar ekler; [Sword|kılıç] [Attack|saldırıların] [WindBlades|rüzgâr kılıçları] uygular ve [Physical|fiziksel] bir rüzgâr dalgası çıkarır. [Buff|Güçlendirme] aktifken bu yeteneği tekrar kullanmak [Buff|güçlendirmenin] süresini ve hasarını artırır."
+  "description_tr": "Tüm [Charges|coşku yüklerini] tüketir ve [Sword|kılıcını] rüzgârla kaplayarak [Physical|fiziksel] hasar ekler; [Sword|kılıç] [Attack|saldırıların] [WindBlades|rüzgâr kılıçları] uygular ve [Physical|fiziksel] bir rüzgâr dalgası çıkarır. [Buff|Güçlendirme] aktifken bu yeteneği tekrar kullanmak [Buff|güçlendirmenin] süresini ve hasarını artırır.",
+  "specific": 260
  },
  {
   "name": "Esh's Prowess",
@@ -60510,7 +60634,8 @@
   "description_ko": "[Charges|격분 충전]을 소모하여 주위 적들에게 순간이동하여 [Strike|타격]합니다. 최후의 일격 시 적이 [Dismember|해체]되고, 스킬 사용의 남은 효과가 증가합니다.",
   "description_th": "กลืนกิน [Charges|Frenzy Charge] ของคุณเพื่อเทเลพอร์ตไปหาศัตรูรอบตัวแล้ว[Strike|ฟาด]พวกมัน การปะทะสังหารจะ[Dismember|สับร่าง]ศัตรูและเพิ่มประสิทธิผลของการใช้สกิลครั้งนี้ในส่วนที่เหลือ",
   "description_zh": "消耗你的[Charges|狂怒球]，傳送至你周圍的敵人身邊並對其發動[Strike|打擊]。擊殺敵人會將其[Dismember|肢解]，並提升該次技能剩餘攻擊的效益。",
-  "description_tr": "[Charges|Coşku yüklerini] harcayarak etrafındaki düşmanlara ışınlanır ve onlara [Strike|darbe] uygular. Öldürücü vuruşlar düşmanları [Dismember|parçalarına ayırır] ve yeteneğin kalan kullanımının etkililiğini artırır."
+  "description_tr": "[Charges|Coşku yüklerini] harcayarak etrafındaki düşmanlara ışınlanır ve onlara [Strike|darbe] uygular. Öldürücü vuruşlar düşmanları [Dismember|parçalarına ayırır] ve yeteneğin kalan kullanımının etkililiğini artırır.",
+  "specific": 261
  },
  {
   "name": "Queen's Procession",
@@ -60752,7 +60877,8 @@
   "description_ko": "적을 [HeavyStun|강력 기절]시켜 [Glory|영광]을 축적합니다. [Glory|영광]이 최대치일 때, 목표 지점에 검을 비처럼 떨어뜨릴 수 있습니다. 각각의 검은 바닥에 떨어질 때 적들에게 피해를 주고 매장된 칼날을 남깁니다.",
   "description_th": "สะสม[Glory|บารมี]ด้วยการสร้างสถานะ [HeavyStun|สตันหนัก] ต่อศัตรู เมื่อมี[Glory|บารมี]สูงสุด คุณจะเรียกห่าฝนดาบลงมายังตำแหน่งเป้าหมายได้ ดาบแต่ละเล่มสร้างความเสียหายต่อศัตรูเมื่อตกลงมาและทิ้งดาบฝังดินไว้",
   "description_zh": "透過對敵人造成[HeavyStun|沉重昏眩]來累積[Glory|榮耀]。當[Glory|榮耀]達到最大值時，你可以在目標位置召喚劍雨。每把劍在落地時都會對敵人造成傷害，並留下一把[BuriedBlade|埋藏之刃]。",
-  "description_tr": "Düşmanları [HeavyStun|ağır sersemleterek] [Glory|görkem] biriktirir. Maksimum [Glory|görkeme] ulaştığında hedef konuma bir kılıç yağmuru indirebilirsin. Kılıçlar indiğinde düşmanlara hasar verir ve ardında bir Gömülü Kılıç bırakır."
+  "description_tr": "Düşmanları [HeavyStun|ağır sersemleterek] [Glory|görkem] biriktirir. Maksimum [Glory|görkeme] ulaştığında hedef konuma bir kılıç yağmuru indirebilirsin. Kılıçlar indiğinde düşmanlara hasar verir ve ardında bir Gömülü Kılıç bırakır.",
+  "specific": 262
  },
  {
   "name": "Intimidate",
@@ -60811,7 +60937,8 @@
   "description_ko": "[Warcry|함성]을 질러 주변의 적들을 [Intimidate|위협]하고, 이어지는 [Melee|근접] [Attack|공격]을 [Empowered|강화]하여 [Hit|명중] 시 피해를 주는 충격파가 [Trigger|발동]하게 합니다. 이 스킬의 재사용 대기시간은 [Charges|인내 충전]을 소모하여 무시할 수 있습니다.",
   "description_th": "ส่งเสียง[Warcry|คำราม]เพื่อ[Intimidate|ข่มขู่]ศัตรูใกล้เคียงและ[Empowered|เสริมฤทธิ์]การ[Attack|โจมตี][Melee|ประชิด]หลังจากนั้นให้[Trigger|ทริกเกอร์]คลื่นกระแทกที่สร้างความเสียหายเมื่อ[Hit|ปะทะ] สามารถข้ามคูลดาวน์ของสกิลนี้ได้ด้วยการใช้ [Charges|Endurance Charge] 1 ลูก",
   "description_zh": "發出一聲[Warcry|戰吼]，使附近敵人受到[Intimidate|威嚇]，並使接下來的[Melee|近戰][Attack|攻擊]獲得[Empowered|賦能]，在[Hit|擊中]時[Trigger|觸發]一道造成傷害的衝擊波。消耗一顆[Charges|耐力球]可無視此技能的冷卻時間。",
-  "description_tr": "Bir [Warcry|savaş narası] atarak yakındaki düşmanları [Intimidate|yıldırır] ve sonraki [Melee|yakın dövüş] [Attack|saldırılarını] [Empowered|kuvvetlendirir], böylece bu saldırılar [Hit|vuruşta] hasar veren bir şok dalgası [Trigger|tetikler]. Bu yeteneğin bekleme süresi bir [Charges|dayanıklılık yükü] harcanarak yok sayılabilir."
+  "description_tr": "Bir [Warcry|savaş narası] atarak yakındaki düşmanları [Intimidate|yıldırır] ve sonraki [Melee|yakın dövüş] [Attack|saldırılarını] [Empowered|kuvvetlendirir], böylece bu saldırılar [Hit|vuruşta] hasar veren bir şok dalgası [Trigger|tetikler]. Bu yeteneğin bekleme süresi bir [Charges|dayanıklılık yükü] harcanarak yok sayılabilir.",
+  "specific": 263
  },
  {
   "name": "Perfect Squall",
@@ -60946,7 +61073,8 @@
   "description_ko": "활성화된 동안, [Presence|접근]해 있는 매장된 칼날들이 액체로 변한 후 떠 있는 검으로 다시 형체를 갖추어 플레이어를 따라다닙니다. [ReadyStance|준비 태세]에서 아무 스킬이나 사용하면 모인 검들이 전방에 있는 대상에게 발사됩니다.",
   "description_th": "ขณะที่สกิลนี้ทำงาน ดาบฝังดินภายใน[Presence|ระยะปรากฏกาย]ของคุณจะหลอมเหลวแล้วก่อตัวใหม่เป็นดาบลอยที่เคลื่อนที่ไปกับคุณ การใช้สกิลจาก[ReadyStance|กระบวนท่าพร้อมรบ]จะยิงดาบที่สะสมไว้ไปหาเป้าหมายด้านหน้าคุณ",
   "description_zh": "技能持續期間，位於你[Presence|存在範圍]內的[Buried Blade|埋藏之刃]會液化並重構成跟隨你移動的漂浮劍刃。從[ReadyStance|預備姿態]使用技能時，會向你面前的目標發射所有累積的劍。",
-  "description_tr": "Aktifken [Presence|varlığındaki] Gömülü Kılıçlar sıvılaşarak seninle hareket eden uçan kılıçlara dönüşür. [ReadyStance|Hazır duruştayken] bir yetenek kullanıldığında biriken kılıçlar önündeki hedeflere fırlatılır."
+  "description_tr": "Aktifken [Presence|varlığındaki] Gömülü Kılıçlar sıvılaşarak seninle hareket eden uçan kılıçlara dönüşür. [ReadyStance|Hazır duruştayken] bir yetenek kullanıldığında biriken kılıçlar önündeki hedeflere fırlatılır.",
+  "specific": 264
  },
  {
   "name": "Perfect Draw",
@@ -61173,7 +61301,7 @@
   "description_ru": "Призывает [Reviving|возрождающегося] компаньона, который помогает вам в битве. Оруженосец будет использовать размещённые умения и его можно снабдить снаряжением в окне умений.",
   "description_ja": "[Reviving|復活]するコンパニオンを召喚し、戦闘でプレイヤーを助けさせる。従者はスキルパネルで装備品を装備させることができ、ソケットされたスキルを使用する。",
   "description_ko": "[Reviving|부활] 능력이 있는 반려수를 소환하여 전투를 돕게 합니다. 종자는 스킬 창에서 장비를 장착할 수 있으며, 장착된 스킬을 사용합니다.",
-  "description_th": "อัญเชิญสหายที่[Reviving|คืนชีพ]ได้มาช่วยคุณต่อสู้ คุณสามารถสวมอุปกรณ์ให้บริวารของคุณได้ในหน้าต่างสกิล และมันจะใช้สกิลที่ใส่ไว้",
+  "description_th": "อัญเชิญสหายที่[Reviving|คืนชีพ]ได้มาช่วยคุณต่อสู้ คุณสามารถสวมอุปกรณ์ให้บริวารของคุณได้ในหน้าต่างสกิล และเขาจะใช้สกิลที่ใส่ไว้",
   "description_zh": "召喚一名[Reviving|復甦]盟友來協助你戰鬥。你可以在技能面板中為你的侍從穿戴裝備，且其會使用插槽中的技能。",
   "description_tr": "Sana savaşta yardım edecek bir [Reviving|canlanan] yoldaş çağırır. Yaverin yetenek paneli üzerinden ekipman kuşanabilir ve yuvalanmış yetenekleri kullanır.",
   "holds": {
@@ -61365,7 +61493,8 @@
   "description_ko": "[Sword|검]을 [Lightning|번개]의 도관으로 사용하여, 주위에 쇄도하는 [Nova|폭발]을 떨어뜨려 [ShockedGround|감전 지대]를 남깁니다.",
   "description_th": "ใช้[Sword|ดาบ]ของคุณเป็นตัวนำ[Lightning|สายฟ้า] เรียกพลัง[Nova|กระจาย]โหมกระหน่ำลงมารอบตัวและทิ้ง[ShockedGround|พื้นช็อค]เอาไว้",
   "description_zh": "以你的[Sword|劍]傳導[Lightning|閃電]，在你周遭呼喚一道奔騰的[Nova|新星]，並留下[ShockedGround|感電地面]。",
-  "description_tr": "[Sword|Kılıcını] bir [Lightning|yıldırım] aktarıcısı olarak kullanarak etrafına şiddetli bir [Nova|nova] indirir. Nova ardında [ShockedGround|şoklanmış zemin] bırakır."
+  "description_tr": "[Sword|Kılıcını] bir [Lightning|yıldırım] aktarıcısı olarak kullanarak etrafına şiddetli bir [Nova|nova] indirir. Nova ardında [ShockedGround|şoklanmış zemin] bırakır.",
+  "specific": 265
  },
  {
   "name": "Elemental Penetration",
@@ -62606,6 +62735,63 @@
    "AppliesDecay"
   ],
   "exclude": [],
+  "adds": [],
+  "gems_only": false
+ },
+ {
+  "name": "Hyrri's Draw",
+  "name_es": "Tensión de Hyrri",
+  "name_pt": "Disparo de Hyrri",
+  "name_fr": "Volée d'Hyrri",
+  "name_de": "Hyrris Schuss",
+  "name_ru": "Натяг Хайрри",
+  "name_ja": "ハイリの引き",
+  "name_ko": "하이리의 당기기",
+  "name_th": "Hyrri's Draw",
+  "name_zh": "西里的牽引",
+  "name_tr": "Hyrri'nin Çekişi",
+  "id": "Metadata/Items/Gems/SupportGemHyrrisDraw",
+  "kind": "support",
+  "tier": 0,
+  "source": "lineage_drop",
+  "tags": [
+   "lineage",
+   "projectile",
+   "support"
+  ],
+  "attr": {
+   "str": 0,
+   "dex": 100,
+   "int": 0
+  },
+  "skill_gems_index": 1323,
+  "socket_icon": "Art/2DItems/Gems/New/NewSupport/Lineage/HyrrisDraw.dds",
+  "description": "Supports [Bow] [Attack|Attacks], making them fire extra [Projectile|Projectiles] but lowering their [Attack] speed and [Projectile] speed.",
+  "description_es": "Asiste [Attack|ataques] de [Bow|arco] para que disparen [Projectile|proyectiles] adicionales, pero disminuye la velocidad de [Attack|ataque] y la velocidad de los [Projectile|proyectiles].",
+  "description_pt": "Reforça [Attack|ataques] de [Bow|arco] para fazê-los disparar [Projectile|projéteis] adicionais, mas reduzindo a velocidade do [Attack|ataque] e dos [Projectile|projéteis].",
+  "description_fr": "Supports [Bow] [Attack|Attacks], making them fire extra [Projectile|Projectiles] but lowering their [Attack] speed and [Projectile] speed.",
+  "description_de": "Unterstützt [Bow|Bogen][Attack|angriffe] und bewirkt, dass diese extra [Projectile|Projektile] feuern, aber im Gegenzug ihre [Attack|Angriffs]geschwindigkeit und [Projectile|Projektil]geschwindigkeit verringert wird.",
+  "description_ru": "Усиливает [Attack|атаки] [Bow|луком], заставляя их выпускать дополнительные [Projectile|снаряды], но снижая их скорость [Attack|атаки] и скорость [Projectile|снарядов].",
+  "description_ja": "[Bow|弓]スキルをサポートし、追加の[Projectile|投射物]を放つようにする。また、サポートされたスキルの[Attack|アタック]スピードおよび[Projectile|投射物]スピードを低下させる。",
+  "description_ko": "[Bow|활] [Attack|공격]에 적용됩니다. 보조 대상 공격이 추가 [Projectile|투사체]를 발사하지만, [Attack|공격] 속도와 [Projectile|투사체] 속도가 느려집니다.",
+  "description_th": "ใช้เสริมสกิล[Bow|ธนู] เพื่อให้สกิลนี้ยิง[Projectile|โพรเจกไทล์]เพิ่มเติม แต่มีความเร็วในการ[Attack|โจมตี]และ[Projectile|โพรเจกไทล์]ลดลง อีก",
+  "description_zh": "輔助[Bow|弓][Attack|攻擊]技能，使其發射額外的[Projectile|投射物]，但減少其[Attack|攻擊]與[Projectile|投射物]速度。",
+  "description_tr": "[Bow|Yay] [Attack|saldırılarını] destekler, fazladan [Projectile|atış] fırlatmalarını sağlar ancak [Attack|saldırı] hızlarını ve [Projectile|atış] hızlarını düşürür.",
+  "icon": "Art/2DItems/Gems/New/NewSupport/Lineage/HyrrisDraw.dds",
+  "family": [
+   "AdditionalProjectiles"
+  ],
+  "lineage": true,
+  "require": [
+   "Projectile",
+   "ProjectileNumber",
+   "OR",
+   "Attack",
+   "AND"
+  ],
+  "exclude": [
+   "ProjectilesNumberModifiersNotApplied"
+  ],
   "adds": [],
   "gems_only": false
  },
@@ -64266,7 +64452,8 @@
   "description_ko": "자신을 그림자로 에워싸고, 대상 방향으로 질주하여 [Stealth|은신] 상태에 진입하고 전에 있던 위치에 [Shade|음영]을 생성합니다. [Shade|음영] 주변에 있는 대상들은 소량의 피해를 받고 [Blind|실명]하며, [Rarity|고유] 몬스터는 훨씬 넓은 반경 내에서 [Blind|실명]합니다. 다른 스킬을 사용하는 동안 이 스킬을 사용하면 기존 스킬 시전이 중단됩니다.",
   "description_th": "ห่มเงาแล้วพุ่งตัวไปในทิศทางเป้าหมายเพื่อเริ่ม[Stealth|พรางตัว] พร้อมกับสร้าง[Shade|ร่างแฝง]ในตำแหน่งเดิมของคุณ เป้าหมายที่อยู่ใกล้กับ[Shade|ร่างแฝง]ของคุณจะได้รับความเสียหายเล็กน้อยและติดสถานะ [Blind|ตาบอด] ส่วนมอนสเตอร์[Rarity|ยูนิค]จะติดสถานะ [Blind|ตาบอด] ในรัศมีที่กว้างกว่าเดิมมากๆ คุณสามารถใช้สกิลนี้ได้ขณะที่ใช้สกิลอื่นอยู่เพื่อขัดการใช้งานสกิลดังกล่าวได้",
   "description_zh": "將自己籠罩在陰影中，朝目標方向衝刺並進入[Stealth|潛行]，同時在你原先的位置創造一道[Shade|幽影]。[Shade|幽影]附近的目標會受到微量傷害並被[Blind|致盲]，且[Rarity|傳奇]怪物會受到更大範圍的[Blind|致盲]。此技能可在使用其他技能時使用以中斷它們。",
-  "description_tr": "Kendini gölgelere bürüyerek hedef yöne doğru atılır ve [Stealth|gizliliğe] girerek önceki konumunda bir [Shade|karaltı] oluşturur . [Shade|Karaltının] yakınındaki hedefler hafif hasar alır ve [Blind|kör] edilir. [Rarity|Eşsiz] düşmanlar çok daha büyük bir yarıçapta [Blind|kör] edilir. Bu yetenek, diğer yetenekleri bölmek için onlar kullanılırken kullanılabilir."
+  "description_tr": "Kendini gölgelere bürüyerek hedef yöne doğru atılır ve [Stealth|gizliliğe] girerek önceki konumunda bir [Shade|karaltı] oluşturur . [Shade|Karaltının] yakınındaki hedefler hafif hasar alır ve [Blind|kör] edilir. [Rarity|Eşsiz] düşmanlar çok daha büyük bir yarıçapta [Blind|kör] edilir. Bu yetenek, diğer yetenekleri bölmek için onlar kullanılırken kullanılabilir.",
+  "specific": 266
  },
  {
   "name": "Bloodstalker",
@@ -64825,7 +65012,8 @@
   "description_ko": "[Trigger|발동] 시 [NecroticPoison|독성] 가스를 내뿜는 [Trap|덫]을 투척합니다. 구름에 [Detonator|기폭] 스킬이 명중하면 구름이 터지면서 화염 폭발이 일어납니다.",
   "description_th": "โยน[Trap|กับดัก]ที่พ่นแก๊ส[Poison|พิษ]เมื่อถูก[Trigger|ทริกเกอร์] กลุ่มแก๊สนี้จะระเบิดออกมาเป็นไฟหากถูกปะทะด้วยสกิล[Detonator|จุดระเบิด]หรือ[IgnitedGround|พื้นลุกไหม้]",
   "description_zh": "投擲一個[Trigger|觸發]時會噴出[NecroticPoison|毒性]氣體的[Trap|陷阱]。毒霧會於被[Detonator|引爆]技能擊中時引爆，造成猛烈的火焰爆炸。",
-  "description_tr": "[Trigger|Tetiklendiğinde] [Poison|zehirli] gaz saçan bir [Trap|tuzak] fırlatır. Bulut, [Detonator|patlatıcı] bir yetenekle veya [IgnitedGround|tutuşmuş zeminle] temas ettiğinde infilak ederek alevli bir patlama oluşturur."
+  "description_tr": "[Trigger|Tetiklendiğinde] [Poison|zehirli] gaz saçan bir [Trap|tuzak] fırlatır. Bulut, [Detonator|patlatıcı] bir yetenekle veya [IgnitedGround|tutuşmuş zeminle] temas ettiğinde infilak ederek alevli bir patlama oluşturur.",
+  "specific": 267
  },
  {
   "name": "Release Toxins",
@@ -64887,7 +65075,7 @@
   "description_ko": "[Trap|덫]이 [Trigger|발동]되면 [NecroticPoison|독성] 가스를 내뿜습니다. 구름에 [Detonator|기폭] 스킬이 명중하면 구름이 터지면서 화염 폭발이 일어납니다.",
   "description_th": "ปล่อยกลุ่มแก๊ส[Poison|พิษ]เมื่อ[Trap|กับดัก]ถูก[Trigger|ทริกเกอร์] กลุ่มแก๊สนี้จะระเบิดออกมาเป็นไฟหากถูกปะทะด้วยสกิล[Detonator|จุดระเบิด]หรือ[IgnitedGround|พื้นลุกไหม้]",
   "description_zh": "當[Trap|陷阱]被[Trigger|觸發]時釋放一朵[NecroticPoison|毒性]氣體雲霧。該毒霧若被[Detonator|引爆]技能擊中時會發生引爆，造成劇烈的火焰爆炸。",
-  "description_tr": "Bir [Trap|tuzak] [Trigger|tetiklendiğinde] [Poison|zehirli] bir gaz bulutu yayar. Bulut, [Detonator|patlatıcı] bir yetenekle veya [IgnitedGround|tutuşmuş zeminle] temas ettiğinde infilak ederek alevli bir patlama oluşturur."
+  "description_tr": "Bir [Trap|tuzak] [Trigger|tetiklendiğinde] [NecroticPoison|zehirli] bir gaz bulutu yayar. Bulut, [Detonator|patlatıcı] bir yetenekle temas ettiğinde infilak ederek alevli bir patlama oluşturur."
  },
  {
   "name": "Conduit",
@@ -65003,7 +65191,8 @@
   "description_ko": "[Trap|덫]을 투척합니다. 덫은 [Trigger|발동] 시 [Fire|화염] 피해를 주고 특히 대상을 [Ignite|점화]하는 데 효과적입니다.",
   "description_th": "โยน[Trap|กับดัก]ที่สร้างความเสียหาย [Fire|ไฟ] เมื่อถูก[Trigger|ทริกเกอร์] และมีประสิทธิภาพสูงเป็นพิเศษในการสร้างสถานะ [Ignite|ลุกไหม้] ต่อเป้าหมาย",
   "description_zh": "投擲一個[Trap|陷阱]，當[Trigger|觸發]時會造成[Fire|火焰]傷害，且特別擅長對目標施加[Ignite|點燃]。",
-  "description_tr": "[Trigger|Tetiklendiğinde] [Fire|ateş] hasarı veren ve hedefleri [Ignite|tutuşturmada] oldukça etkili olan bir [Trap|tuzak] fırlatır."
+  "description_tr": "[Trigger|Tetiklendiğinde] [Fire|ateş] hasarı veren ve hedefleri [Ignite|tutuşturmada] oldukça etkili olan bir [Trap|tuzak] fırlatır.",
+  "specific": 268
  },
  {
   "name": "Concussive Trap",
@@ -65063,7 +65252,8 @@
   "description_ko": "[Trigger|발동] 시 강렬한 돌풍을 방출하여 [HeavyStun|강력 기절] 축적을 유발하는 [Trap|덫]을 투척합니다. [Frozen|동결]된 대상이 [Hit|명중]당하면 얼음장이 산산조각 나며 폭발하고, [Ignite|점화] 상태인 대상은 부채꼴 범위에 그 [Ignite|점화]를 [IgnitedGround|점화 지대]로 [AilmentSpread|확산]하는 불씨를 날리고, 범위 내에 있는 가스 구름이 확장됩니다.",
   "description_th": "โยน[Trap|กับดัก]ที่ปล่อยคลื่นแรงสูงเมื่อถูก[Trigger|ทริกเกอร์]เพื่อสะสมค่า[HeavyStun|สตันหนัก]อย่างมาก การ[Hit|ปะทะ]เป้าหมายที่ติดสถานะ [Frozen|แช่แข็ง] จะทำให้เกล็ดน้ำแข็งบนตัวระเบิดแตกกระจาย ส่วนเป้าหมายที่ติดสถานะ [Ignite|ลุกไหม้] จะปล่อยสะเก็ดเพลิงเป็นทรงกรวยที่[AilmentSpread|ลาม]สถานะ [Ignite|ลุกไหม้] เป็น[IgnitedGround|พื้นลุกไหม้] และกลุ่มแก๊สทั้งหมดในพื้นที่จะขยายตัว",
   "description_zh": "投擲一個[Trigger|觸發]時會釋放一道強力的衝擊波的[Trap|陷阱]，造成顯著的[HeavyStun|重擊眩暈]累積。被[Hit|擊中]的[Frozen|冰凍]目標其冰霜外殼會碎裂並引爆；被[Ignite|點燃]的目標會釋放一道將[Ignite|點燃][AilmentSpread|擴散]為[IgnitedGround|點燃地面]的扇形餘燼；並使範圍內的毒霧擴張。",
-  "description_tr": "[Trigger|Tetiklendiğinde] güçlü bir patlama dalgası yayarak büyük ölçüde [HeavyStun|ağır sersemletme] birikimine neden olan bir [Trap|tuzak] fırlatır. [Hit|Vuruş] alan [Frozen|donmuş] hedeflerin buzdan kaplamaları parçalanarak patlar; [Ignite|tutuşmuş] hedefler ise [Ignite|tutuşmayı] [IgnitedGround|tutuşmuş zemin] olarak [AilmentSpread|yayan] bir kor konisi çıkarır; ayrıca alandaki tüm gaz bulutları genişler."
+  "description_tr": "[Trigger|Tetiklendiğinde] güçlü bir patlama dalgası yayarak büyük ölçüde [HeavyStun|ağır sersemletme] birikimine neden olan bir [Trap|tuzak] fırlatır. [Hit|Vuruş] alan [Frozen|donmuş] hedeflerin buzdan kaplamaları parçalanarak patlar; [Ignite|tutuşmuş] hedefler ise [Ignite|tutuşmayı] [IgnitedGround|tutuşmuş zemin] olarak [AilmentSpread|yayan] bir kor konisi çıkarır; ayrıca alandaki tüm gaz bulutları genişler.",
+  "specific": 269
  },
  {
   "name": "Freezing Trap",
@@ -65123,7 +65313,8 @@
   "description_ko": "[Trap|덫]을 투척합니다. 덫은 [Trigger|발동] 시 얼음 격발을 방출한 후 연속으로 작은 폭발을 일으킵니다. 이 폭발은 대상을 [Freeze|동결]시킬 가능성이 매우 높습니다. 대상에게 걸린 [Impale|꿰뚫기를 추출]하면 [Fragment|얼음 파편]이 [Trigger|발동]됩니다.",
   "description_th": "โยน[Trap|กับดัก]ที่มีศักยภาพสูงมากในการสร้างสถานะ [Freeze|แช่แข็ง] ต่อเป้าหมาย เมื่อถูก[Trigger|ทริกเกอร์] กับดักจะปล่อยระเบิดน้ำแข็งแล้วตามด้วยระเบิดที่เล็กกว่าหลายครั้ง การถอนสถานะ [Impale|ทิ่มแทง] จากเป้าหมายจะ[Trigger|ทริกเกอร์] [Fragment|เศษน้ำแข็ง]",
   "description_zh": "投擲一個[Trap|陷阱]，在[Trigger|觸發]時釋放一道冰寒衝擊波，緊接著引發一連串小型爆炸，具有極高機率[Freeze|冰凍]目標。從目標身上[Impale|抽取穿刺]會[Trigger|觸發][Fragment|寒冰碎片]。",
-  "description_tr": "[Trigger|Tetiklendiğinde] buzlu bir patlama yayan ve ardından daha küçük patlamalara yol açan, hedefleri [Freeze|dondurma] olasılığı çok yüksek bir [Trap|tuzak] fırlatır. Bir hedeften [Impale|saplama söküldüğünde] [Fragment|buz parçaları] [Trigger|tetiklenir]."
+  "description_tr": "[Trigger|Tetiklendiğinde] buzlu bir patlama yayan ve ardından daha küçük patlamalara yol açan, hedefleri [Freeze|dondurma] olasılığı çok yüksek bir [Trap|tuzak] fırlatır. Bir hedeften [Impale|saplama söküldüğünde] [Fragment|buz parçaları] [Trigger|tetiklenir].",
+  "specific": 270
  },
  {
   "name": "Electrocution Trap",
@@ -65181,7 +65372,8 @@
   "description_ko": "[Trigger|발동] 시 전기 돌풍을 방출하는 [Trap|덫]을 투척합니다. 덫은 돌풍에 휘말린 대상에게 [Electrocute|전기 처형]을 유발합니다. [Hit|명중]당한 대상에게 걸린 [Impale|꿰뚫기]는 [ElectrifiedImpale|전기를 띠어], 추가 [Lightning|번개] 피해를 주고 [Impale|추출]되면 [Electrocute|전기 처형]을 유발합니다.",
   "description_th": "โยน[Trap|กับดัก]ที่ปล่อยระเบิดไฟฟ้าเมื่อถูก[Trigger|ทริกเกอร์] ทำให้เป้าหมายที่อยู่ในระเบิดติดสถานะ [Electrocute|ช็อตประสาท] สถานะ [Impale|ทิ่มแทง] ทั้งหมดบนเป้าหมายที่ถูก[Hit|ปะทะ]จะกลายเป็น [ElectrifiedImpale|ไฟฟ้าทิ่มแทง] ทำให้สร้างความเสียหาย [Lightning|สายฟ้า] เพิ่มเติมและสร้างสถานะ [Electrocute|ช็อตประสาท] เมื่อ[Impale|ถอน]ด้วย",
   "description_zh": "投擲一個[Trap|陷阱]，當[Trigger|觸發]時會釋放一道電擊爆發，[Electrocute|觸電]被爆發波及的目標。被[Hit|擊中]之目標身上的任何[Impale|穿刺]皆會變為[ElectrifiedImpale|觸電穿刺]，使其在被[Impale|抽出]時造成額外[Lightning|閃電]傷害並造成[Electrocute|觸電]。",
-  "description_tr": "[Trigger|Tetiklendiğinde] bir elektrik patlaması çıkararak yakalanan hedefleri [Electrocute|çarpan] bir [Trap|tuzak] fırlatır. [Hit|Vuruş] yapılan hedefler üzerindeki [Impale|saplamalar] [ElectrifiedImpale|elektrikli] hâle gelerek ilave [Lightning|yıldırım] hasarı verir ve [Impale|söküldüğünde] hedefi [Electrocute|çarpar]."
+  "description_tr": "[Trigger|Tetiklendiğinde] bir elektrik patlaması çıkararak yakalanan hedefleri [Electrocute|çarpan] bir [Trap|tuzak] fırlatır. [Hit|Vuruş] yapılan hedefler üzerindeki [Impale|saplamalar] [ElectrifiedImpale|elektrikli] hâle gelerek ilave [Lightning|yıldırım] hasarı verir ve [Impale|söküldüğünde] hedefi [Electrocute|çarpar].",
+  "specific": 271
  },
  {
   "name": "Honourbound Blade",
@@ -65288,7 +65480,8 @@
   "description_ko": "전투의 맹위를 극복하고 현재 [Rage|격노]를 모두 소모하여 [Charges|격분 충전]을 얻습니다.",
   "description_th": "ปลดปล่อยความเดือดดาลแห่งการต่อสู้เพื่อกลืนกิน[Rage|คลั่ง]ที่คุณมีอยู่ทั้งหมด แล้วได้รับ [Charges|Frenzy Charge]",
   "description_zh": "克服戰鬥的狂怒，消耗你當前所有的[Rage|盛怒]以獲得[Charges|狂怒球]。",
-  "description_tr": "Savaşın öfkesini yenerek mevcut tüm [Rage|hiddetini] tüketir ve [Charges|coşku yükleri] kazanır."
+  "description_tr": "Savaşın öfkesini yenerek mevcut tüm [Rage|hiddetini] tüketir ve [Charges|coşku yükleri] kazanır.",
+  "specific": 272
  },
  {
   "name": "Blazing Glare",
@@ -65394,7 +65587,66 @@
   "description_ko": "설치한 [Trap|덫]을 모두 [Trigger|발동]시켜, 설치한 순서대로 폭발시킵니다. [Stealth|은신] 상태에서 이 스킬을 사용하면, 모든 폭발이 [Ambushing|매복]으로 간주되고 플레이어의 [Darkness|어둠]으로부터 피해를 획득합니다.",
   "description_th": "[Trigger|ทริกเกอร์][Trap|กับดัก]ทั้งหมดที่คุณวางไว้ ให้จุดระเบิดตามลำดับที่คุณวางกับดัก หากคุณใช้สกิลนี้ขณะ[Stealth|พรางตัว] การระเบิดทั้งหมดจะนับเป็นการ[Ambushing|ซุ่มโจมตี]และได้รับความเสียหายเพิ่มจาก[Darkness|ความมืด]ของคุณ",
   "description_zh": "[Trigger|觸發]你所有已放置的[Trap|陷阱]，使其依照你放置的順序依序引爆。若你在[Stealth|潛行]狀態下使用此技能，所有引爆皆視同[Ambushing|伏擊]，並從你的[Darkness|黑暗]獲得額外傷害。",
-  "description_tr": "Yerleştirdiğin tüm [Trap|tuzakları] [Trigger|tetikleyerek] yerleştirme sırana göre patlamalarına neden olur. Bu yeteneği [Stealth|gizlilikteyken] kullandığında tüm patlamalar [Ambushing|pusuya düşürmüş] olarak sayılır ve [Darkness|karanlığından] hasar kazanır. "
+  "description_tr": "Yerleştirdiğin tüm [Trap|tuzakları] [Trigger|tetikleyerek] yerleştirme sırana göre patlamalarına neden olur. Bu yeteneği [Stealth|gizlilikteyken] kullandığında tüm patlamalar [Ambushing|pusuya düşürmüş] olarak sayılır ve [Darkness|karanlığından] hasar kazanır. ",
+  "specific": 273
+ },
+ {
+  "name": "Lundara's Gale",
+  "name_es": "Vendaval de Lundara",
+  "name_pt": "Ventania de Lundara",
+  "name_fr": "Vent violent de Lundara",
+  "name_de": "Lundaras Starkwind",
+  "name_ru": "Порыв Лундары",
+  "name_ja": "ルンダラの失踪",
+  "name_ko": "룬다라의 강풍",
+  "name_th": "Lundara's Gale",
+  "name_zh": "倫達之風",
+  "name_tr": "Lundara'nın Rüzgârı",
+  "id": "Metadata/Items/Gem/SupportGemLundarasGale",
+  "kind": "support",
+  "tier": 0,
+  "source": "lineage_drop",
+  "tags": [
+   "area",
+   "duration",
+   "grants_active_skill",
+   "physical",
+   "projectile",
+   "spell",
+   "storm",
+   "support",
+   "trigger",
+   "wind"
+  ],
+  "attr": {
+   "str": 0,
+   "dex": 0,
+   "int": 100
+  },
+  "skill_gems_index": 1382,
+  "socket_icon": "Art/2DItems/Gems/New/NewSupport/Lineage/LundarasGale.dds",
+  "description": "Supports [Storm] Skills, causing them to [Trigger] Gale repeatedly for their duration, firing twisters that deal spell damage and gain extra damage from [ElementalGround|Elemental Ground Surfaces].",
+  "description_es": "Asiste habilidades de [Storm|tormenta] para que [Trigger|activen] Ventisca repetidamente a lo largo de su duración, la cual disparará torbellinos que infligen daño de hechizos y ganan daño extra de las [ElementalGround|superficies de suelo elemental].",
+  "description_pt": "Reforça habilidades de [Storm|tempestade], fazendo com que elas [Trigger|ativem] Ventania repetidamente durante seu efeito. Ventanias disparam tufões, que causam dano mágico e ganham dano adicional de [ElementalGround|superfícies elementais].",
+  "description_fr": "Supports [Storm] Skills, causing them to [Trigger] Gale repeatedly for their duration, firing twisters that deal spell damage and gain extra damage from [ElementalGround|Elemental Ground Surfaces].",
+  "description_de": "Unterstützt [Storm|Sturm]-Fertigkeiten, sodass diese während ihrer gesamten Dauer wiederholt einen Starkwind [Trigger|auslösen], wodurch Windhosen abgefeuert werden, die Zauberschaden verursachen und beim überqueren [ElementalGround|elementarer Bodenflächen] extra Schaden des jeweiligen Elements.",
+  "description_ru": "Усиливает умения [Storm|бурь], заставляя их выпускать смерчи в случайных направлениях на время действия. Наследует любые стихийные эффекты [Storm|бури], и прохождение над [ElementalGround|стихийным наземным эффектом] дарует смерчам дополнительный урон от соответствующей стихии. ",
+  "description_ja": "[Storm|ストーム]スキルをサポートし、その持続時間中にゲイルを繰り返し[Trigger|トリガー]し、ツイスターを放つようにする。ツイスターはスペルダメージを与え[ElementalGround|元素領域効果]から追加ダメージを獲得する。",
+  "description_ko": "[Storm|폭풍] 스킬에 적용됩니다. 보조 대상 스킬이 지속시간 동안 강풍을 반복적으로 [Trigger|발동]하여 돌개바람을 발사합니다. 돌개바람은 주문 피해를 주며 [ElementalGround|원소 지대 효과]에서 추가 피해를 얻습니다.",
+  "description_th": "ใช้เสริมสกิล[Storm|พายุ] เพื่อให้มัน[Trigger|ทริกเกอร์] พายุ (Gale) ซ้ำๆ ที่จะยิงเกลียวพายุสุ่มทิศทางที่สร้างความเสียหาย เวท และเสริมความเสียหายจาก[ElementalGround|พื้นปกคลุมธาตุ]",
+  "description_zh": "輔助[Storm|風暴]技能，使其在持續期間內反覆[Trigger|觸發]烈風，發射造成法術傷害的龍捲風，並從[ElementalGround|元素地面表面]獲得額外傷害。",
+  "description_tr": "[Storm|Fırtına] yeteneklerini destekler, süreleri boyunca tekrar tekrar Yel'i [Trigger|tetiklemelerini] sağlar, büyü hasarı veren burgaçlar fırlatır ve [ElementalGround|elemental zemin sahalarından] ilave hasar kazanır.",
+  "icon": "Art/2DItems/Gems/New/NewSupport/Lineage/LundarasGale.dds",
+  "family": [
+   "LundarasGale"
+  ],
+  "lineage": true,
+  "require": [
+   "Storm"
+  ],
+  "exclude": [],
+  "adds": [],
+  "gems_only": false
  },
  {
   "name": "Spirit of Ngamahu",
@@ -65803,7 +66055,8 @@
   "description_ko": "뒤쪽으로 공중제비를 넘으며 단검을 부채꼴 모양으로 던집니다. 단검 여러 개가 같은 대상에게 [Hit|명중]할 수 있으며, 대상에게 피해를 주고 [Impale|꿰뚫습니다]. [Stealth|은신] 상태에서 이 스킬을 사용해도 [Stealth|은신]이나 공중제비가 중단되지 않고, 더 좁은 폭으로 영체 단검을 던집니다. 영체 단검은 대상에게 [Hit|명중]하거나 피해를 주지 않지만, 강력한 [SpectralImpale|영체 꿰뚫기]를 부여합니다.",
   "description_th": "พลิกตัวไปข้างหลังเพื่อปามีดออกมาเป็นทรงพัด ซึ่งสามารถ[Hit|ปะทะ]เป้าหมายเดียวกันได้หลายเล่มเพื่อสร้างความเสียหายและสถานะ [Impale|ทิ่มแทง] ต่อพวกมัน การใช้สกิลนี้ขณะที่[Stealth|พรางตัว]จะไม่ทำให้เสียการ[Stealth|พรางตัว]หรือพลิกตัวไปข้างหลัง และจะปามีดเงาออกมาในองศาที่แคบลง มีดเงาเหล่านี้จะไม่[Hit|ปะทะ]เป้าหมายหรือสร้างความเสียหายใดๆ แต่สร้างสถานะ [SpectralImpale|เงาทิ่มแทง] ที่ทรงพลัง",
   "description_zh": "向後空翻並扇形投擲一排匕首，可多次[Hit|擊中]同一目標並對其造成[Impale|穿刺]。在[Stealth|潛行]狀態下使用此技能不會打破[Stealth|潛行]或進行後空翻，且會以更緊密的散射範圍投擲幽影飛刀。幽影飛刀不會[Hit|擊中]或造成傷害，但會施加強力的[SpectralImpale|靈體穿刺]。",
-  "description_tr": "Geriye doğru takla atar ve bir hançer dizisi fırlatır. Birden çok hançer aynı hedefe [Hit|vuruş] yapabilir ve hasar vererek hedefi [Impale|saplar]. Bu yetenek [Stealth|gizlilikteyken] kullanıldığında [Stealth|gizlilik] bozulmaz ve takla atılmaz, bunun yerine daha dar bir dağılımla spektral bıçaklar fırlatılır. Spektral bıçaklar hedeflere [Hit|vuruş] yapmaz ve hasar vermez ancak güçlü [SpectralImpale|spektral saplamalar] uygular."
+  "description_tr": "Geriye doğru takla atar ve bir hançer dizisi fırlatır. Birden çok hançer aynı hedefe [Hit|vuruş] yapabilir ve hasar vererek hedefi [Impale|saplar]. Bu yetenek [Stealth|gizlilikteyken] kullanıldığında [Stealth|gizlilik] bozulmaz ve takla atılmaz, bunun yerine daha dar bir dağılımla spektral bıçaklar fırlatılır. Spektral bıçaklar hedeflere [Hit|vuruş] yapmaz ve hasar vermez ancak güçlü [SpectralImpale|spektral saplamalar] uygular.",
+  "specific": 274
  },
  {
   "name": "Batwing Brume",
@@ -65929,7 +66182,8 @@
   "description_ko": "도약하여 물러나며 여러 개의 단검을 던집니다. 단검은 대상 또는 지형에 꽂혀 잠시 후 폭발합니다. [Poison|중독]된 적에게 꽂힌 단검은 같은 범위 내에 가스 구름을 생성하여, 단검이 꽂힌 적에게 걸린 [Poison|중독] 중 가장 강한 중독을 [NecroticPoison|괴사성 중독]으로 [AilmentSpread|확산]시킵니다. 구름에 [Detonator|기폭] 스킬이 명중하면 구름이 터지면서 화염 폭발이 일어납니다.",
   "description_th": "กระโดดถอยหลังแล้วโยนมีดหลายเล่ม ซึ่งจะปักติดเป้าหมายหรือภูมิประเทศแล้วระเบิดหลังจากช่วงเวลาสั้นๆ มีดที่ปักติดศัตรูที่ติดสถานะ [Poison|พิษ] จะสร้างกลุ่มแก๊สในพื้นที่เดียวกัน โดย[AilmentSpread|แพร่กระจาย]สถานะ [Poison|พิษ] ที่รุนแรงที่สุดซึ่งกำลังส่งผลต่อศัตรูที่มีดปักอยู่ กลุ่มแก๊สนี้จะระเบิดออกมาเป็นไฟหากถูกปะทะด้วยสกิล[Detonator|จุดระเบิด]หรือ[IgnitedGround|พื้นลุกไหม้]",
   "description_zh": "向後跳躍並投擲多把飛刀，飛刀會刺入目標或地形並在短暫延遲後引爆。嵌入[Poison|中毒]敵人的飛刀會在同一區域創造毒霧，將該敵人身上效果最強的[Poison|中毒]以[NecroticPoison|壞死劇毒]的形式[AilmentSpread|擴散]。若毒霧被[Detonator|引爆]技能擊中則將會引爆，產生火焰爆炸。",
-  "description_tr": "Geriye doğru atlar ve birden çok bıçak fırlatır. Bıçaklar hedefe veya araziye saplanarak kısa bir sürenin ardından patlar. [Poison|Zehirlenmiş] bir düşmana saplanan bıçaklar aynı alanda bir gaz bulutu oluşturarak saplanan düşmanı etkileyen en güçlü [Poison|zehri] [AilmentSpread|yayar]. Bulut, [Detonator|patlatıcı] bir yetenekle veya [IgnitedGround|tutuşmuş zeminle] temas ettiğinde infilak ederek alevli bir patlama oluşturur."
+  "description_tr": "Geriye doğru atlar ve birden çok bıçak fırlatır. Bıçaklar hedefe veya araziye saplanarak kısa bir sürenin ardından patlar. [Poison|Zehirlenmiş] bir düşmana saplanan bıçaklar aynı alanda bir gaz bulutu oluşturarak saplanan düşmanı etkileyen en güçlü [Poison|zehri] [AilmentSpread|yayar]. Bulut, [Detonator|patlatıcı] bir yetenekle veya [IgnitedGround|tutuşmuş zeminle] temas ettiğinde infilak ederek alevli bir patlama oluşturur.",
+  "specific": 275
  },
  {
   "name": "Blade of Night",
@@ -65987,7 +66241,8 @@
   "description_ko": "단검으로 회전베기를 가해 [Hit|명중]당한 대상에게 어둠의 장악을 [Trigger|발동]시킵니다. [Ambushing|매복] 시에는 대상에게 질주하고 더 넓은 범위 내의 모든 적을 [Hit|명중]시킵니다.",
   "description_th": "ฟันกวาดด้วยมีดของคุณ [Trigger|ทริกเกอร์][EngulfInDarkness|อาบความมืด]ต่อศัตรูที่ถูก[Hit|ปะทะ] ขณะ[Ambushing|ซุ่มโจมตี] จะพุ่งไปหาเป้าหมายและ[Hit|ปะทะ]ศัตรูทั้งหมดในแนวกว้าง",
   "description_zh": "用你的匕首揮砍，對[Hit|擊中]的敵人[Trigger|觸發]黑暗之握。處於[Ambushing|伏擊]狀態時，會衝刺至你的目標並[Hit|擊中]大範圍內的所有敵人。",
-  "description_tr": "Hançerini savurarak [Hit|vuruş] yapılan düşmanlar üzerinde [EngulfInDarkness|karanlıkla kapla] etkisini [Trigger|tetikler]. [Ambushing|Pusuya düşürürken] hedefe doğru atılır ve geniş bir alanda tüm düşmanlara [Hit|vuruş] yapar."
+  "description_tr": "Hançerini savurarak [Hit|vuruş] yapılan düşmanlar üzerinde [EngulfInDarkness|karanlıkla kapla] etkisini [Trigger|tetikler]. [Ambushing|Pusuya düşürürken] hedefe doğru atılır ve geniş bir alanda tüm düşmanlara [Hit|vuruş] yapar.",
+  "specific": 276
  },
  {
   "name": "Shadowstep",
@@ -66106,7 +66361,8 @@
   "description_ko": "세 번 빠르게 [Strike|타격]하여, [FinalStrike|최후 타격]으로 [Shade|음영]을 생성합니다. 이 음영은 적들을 통과해 질주하고, 플레이어의 다른 [Shade|음영들]도 대상에게 순간이동하여 질주를 반복합니다. [Ambushing|매복] 시에는 대상에게 질주하여 즉시 [FinalStrike|최후 타격]을 가합니다.",
   "description_th": "[Strike|ฟาด]อย่างรวดเร็วสามครั้ง โดย[FinalStrike|ฟาดสุดท้าย]จะสร้าง[Shade|ร่างแฝง]ที่พุ่งผ่านศัตรู และทำให้[Shade|ร่างแฝง]อื่นทั้งหมดที่คุณมีเทเลพอร์ตไปหาเป้าหมายแล้วพุ่งซ้ำ ขณะ[Ambushing|ซุ่มโจมตี] จะพุ่งไปหาเป้าหมายแล้วทำ[FinalStrike|ฟาดสุดท้าย]ทันที",
   "description_zh": "快速進行三次[Strike|打擊]，其[FinalStrike|最終打擊]會創造一個衝刺過敵人的[Shade|幽影]，並使任意其他你的[Shade|幽影]傳送至目標處並重複該衝刺。處於[Ambushing|伏擊]狀態時，會衝刺至目標並立即施展[FinalStrike|最終打擊]。",
-  "description_tr": "Üç kez hızlıca [Strike|darbe] uygulayarak yapılan [FinalStrike|son darbeyle] düşmanların içinden geçerek atılan bir [Shade|karaltı] oluşturup sahip olduğun diğer [Shade|karaltıların] hedefe ışınlanarak atılmayı tekrarlamasını sağlar. [Ambushing|Pusuya düşürürken] hedefe atılır ve doğrudan [FinalStrike|son darbeyi] gerçekleştirir."
+  "description_tr": "Üç kez hızlıca [Strike|darbe] uygulayarak yapılan [FinalStrike|son darbeyle] düşmanların içinden geçerek atılan bir [Shade|karaltı] oluşturup sahip olduğun diğer [Shade|karaltıların] hedefe ışınlanarak atılmayı tekrarlamasını sağlar. [Ambushing|Pusuya düşürürken] hedefe atılır ve doğrudan [FinalStrike|son darbeyi] gerçekleştirir.",
+  "specific": 277
  },
  {
   "name": "Bunkerbuster",
@@ -66220,7 +66476,8 @@
   "description_ko": "회전해서 앞으로 나아가며 주위 대상들을 두 번 [Hit|명중]시킵니다. [EngulfedInDarkness|어둠에 휩싸인] 적을 [Hit|명중]시키면 이 [Debuff|디버프]를 [Consume|소모]하여, 적에게 배후 공격을 가하는 [Shade|음영]을 소환합니다.",
   "description_th": "หมุนตัวไปข้างหน้าเพื่อ[Hit|ปะทะ]เป้าหมายรอบตัวคุณสองครั้ง การ[Hit|ปะทะ]ศัตรูที่[EngulfedInDarkness|อาบความมืด]จะ[Consume|กลืนกิน][Debuff|ดีบัฟ]นั้น เพื่อสำแดง[Shade|ร่างแฝง]ที่แทงข้างหลังศัตรูตัวนั้น",
   "description_zh": "向前旋轉，對周圍的目標造成兩次[Hit|擊中]。[Hit|擊中]處於[EngulfedInDarkness|沒於影中]狀態的敵人時會[Consume|消耗]該[Debuff|減益]，顯化一道[Shade|幽影]背刺該敵人。",
-  "description_tr": "Dönerek ileriye gider ve etrafındaki hedeflere iki kez [Hit|vuruş] yapar. [EngulfedInDarkness|Karanlıkla kaplanmış] bir düşmana [Hit|vuruş] yapıldığında [Debuff|zayıflatma] [Consume|tüketilir] ve düşmanı arkasından bıçaklayacak bir [Shade|karaltı] ortaya çıkar."
+  "description_tr": "Dönerek ileriye gider ve etrafındaki hedeflere iki kez [Hit|vuruş] yapar. [EngulfedInDarkness|Karanlıkla kaplanmış] bir düşmana [Hit|vuruş] yapıldığında [Debuff|zayıflatma] [Consume|tüketilir] ve düşmanı arkasından bıçaklayacak bir [Shade|karaltı] ortaya çıkar.",
+  "specific": 278
  },
  {
   "name": "Suspend in Time",
@@ -66327,7 +66584,8 @@
   "description_ko": "회전해서 앞으로 나아가며 주위에 나선형으로 단검 세례를 날려, [Hit|명중]하는 대상을 [Impale|꿰뚫습니다]. 단검 여러 개가 같은 대상에게 명중할 수 있습니다. [Ambushing|매복] 시에는 소모한 [Darkness|어둠]의 양에 따라 추가 단검을 던집니다.",
   "description_th": "หมุนตัวไปข้างหน้าแล้วโยนมีดเป็นชุดวนเป็นเกลียวรอบตัวคุณ สร้างสถานะ [Impale|ทิ่มแทง] ต่อเป้าหมายที่ถูก[Hit|ปะทะ] มีดหลายเล่มสามารถปะทะเป้าหมายเดียวกันได้ ขณะ[Ambushing|ซุ่มโจมตี] จะโยนมีดเพิ่มเติมตามปริมาณ[Darkness|ความมืด]ที่ใช้ไป",
   "description_zh": "向前旋轉並朝周圍以螺旋軌跡投擲出一排飛刀，對[Hit|擊中]的目標造成[Impale|穿刺]。多把飛刀可擊中同一名目標。處於[Ambushing|伏擊]狀態時，會根據消耗的[Darkness|黑暗]量投擲額外飛刀。",
-  "description_tr": "Dönerek ileriye gider ve etrafında spiral halinde bir bıçak yaylımı fırlatarak [Hit|vuruş] yapılan hedefleri [Impale|saplar]. Birden çok bıçak aynı hedefe vuruş yapabilir. [Ambushing|Pusuya düşürürken] harcanan [Darkness|karanlık] miktarına bağlı olarak ilave bıçaklar fırlatır."
+  "description_tr": "Dönerek ileriye gider ve etrafında spiral halinde bir bıçak yaylımı fırlatarak [Hit|vuruş] yapılan hedefleri [Impale|saplar]. Birden çok bıçak aynı hedefe vuruş yapabilir. [Ambushing|Pusuya düşürürken] harcanan [Darkness|karanlık] miktarına bağlı olarak ilave bıçaklar fırlatır.",
+  "specific": 279
  },
  {
   "name": "Null Trap",
@@ -66385,9 +66643,10 @@
   "description_ru": "Герой бросает [Trap|ловушку], которая при [Trigger|срабатывании] прорывает дыру в пространстве, нанося урон хаосом и [Trigger|вызывая срабатывание] [EngulfInDarkness|Погружения во тьму] на каждой поражённой цели.",
   "description_ja": "[Trigger|トリガー]された時に空間を引き裂く[Trap|トラップ]を投げる。混沌ダメージを与え、[Hit|ヒット]した対象それぞれにグラスプオブダークネスを[Trigger|トリガー]する。",
   "description_ko": "[Trigger|발동] 시 공간에 구멍을 뚫는 [Trap|덫]을 투척합니다. [Hit|명중]하는 각 대상에게 카오스 피해를 주고 어둠의 장악을 [Trigger|발동]시킵니다.",
-  "description_th": "โยน[Trap|กับดัก]ที่แหวกหลุมในอวกาศเมื่อถูก[Trigger|ทริกเกอร์]เพื่อสร้างความเสียหาย เคออส และ[Trigger|ทริกเกอร์]สกิล [EngulfInDarkness|อาบความมืด] ต่อเป้าหมายแต่ละตัวที่ถูกปะทะ",
+  "description_th": "โยน[Trap|กับดัก]ที่แหวกหลุมในอวกาศเมื่อถูก[Trigger|ทริกเกอร์]เพื่อสร้างความเสียหาย เคออส และ[Trigger|ทริกเกอร์] เงื้อมมือมืดมน (Grasp of Darkness( ต่อเป้าหมายแต่ละตัวที่ถูก[Hit|ปะทะ]",
   "description_zh": "投擲一個在[Trigger|觸發]時會撕裂空間裂隙的[Trap|陷阱]，造成混沌傷害並對每個[Hit|擊中]的目標[Trigger|觸發]黑暗之握。",
-  "description_tr": "[Trigger|Tetiklendiğinde] uzayda delik açan bir [Trap|tuzak] fırlatır. [Trap|Tuzak] kaos hasarı verir ve vuruş yapılan hedeflerin üzerinde [EngulfInDarkness|karanlıkla kapla] etkisini [Trigger|tetikler]."
+  "description_tr": "[Trigger|Tetiklendiğinde] uzayda delik açan bir [Trap|tuzak] fırlatır. [Trap|Tuzak] kaos hasarı verir ve vuruş yapılan hedeflerin üzerinde [EngulfInDarkness|karanlıkla kapla] etkisini [Trigger|tetikler].",
+  "specific": 280
  },
  {
   "name": "Cluster Trap",
@@ -66445,7 +66704,8 @@
   "description_ko": "[Trigger|발동] 시 작은 폭탄 [Projectile|투사체]를 무더기로 발사하는 [Trap|덫]을 투척합니다. 폭탄은 잠시 후, 또는 [Detonator|기폭]되면 폭발합니다. 덫과 폭탄은 모두 폭발할 때 파편으로 적들을 [Impale|꿰뚫습니다].",
   "description_th": "โยน[Trap|กับดัก]ที่ยิง[Projectile|โพรเจกไทล์]ลูกระเบิดขนาดเล็กจำนวนมากเมื่อถูก[Trigger|ทริกเกอร์] ลูกระเบิดเหล่านี้จะระเบิดหลังจากช่วงเวลาหนึ่งหรือเมื่อถูก[Detonator|จุดระเบิด] ทั้งกับดักและลูกระเบิดจะสร้างสถานะ [Impale|ทิ่มแทง] ต่อศัตรูด้วยสะเก็ดระเบิดเมื่อระเบิดออก",
   "description_zh": "投擲一個在[Trigger|觸發]時會發射大量小型炸彈[Projectile|投射物]的[Trap|陷阱]。炸彈會在延遲後或被[Detonator|引爆]時爆炸。陷阱與炸彈在爆炸時皆會以破片[Impale|穿刺]敵人。",
-  "description_tr": "[Trigger|Tetiklendiğinde] çok sayıda küçük bomba [Projectile|atışı] saçan bir [Trap|tuzak] fırlatır. Bombalar bir gecikmenin ardından veya [Detonator|patlatıldığında] infilak eder. Tuzaklar ve bombalar patladığında düşmanları şarapnel parçalarıyla [Impale|saplar]."
+  "description_tr": "[Trigger|Tetiklendiğinde] çok sayıda küçük bomba [Projectile|atışı] saçan bir [Trap|tuzak] fırlatır. Bombalar bir gecikmenin ardından veya [Detonator|patlatıldığında] infilak eder. Tuzaklar ve bombalar patladığında düşmanları şarapnel parçalarıyla [Impale|saplar].",
+  "specific": 281
  },
  {
   "name": "Whispers of the Damned",
@@ -66456,7 +66716,7 @@
   "name_ru": "Шёпот проклятых",
   "name_ja": "ウィスパーオブダムド",
   "name_ko": "저주받은 자의 속삭임",
-  "name_th": "<size:37>{เสียงกระซิบของผู้ต้องสาป}",
+  "name_th": "<size:37>{เสียงกระซิบผู้ต้องสาป}",
   "name_zh": "詛亡低語",
   "name_tr": "Lanetlilerin Fısıltıları",
   "id": "Metadata/Items/Gems/SkillGemWhispersOfTheDamned",
@@ -66504,7 +66764,8 @@
   "description_ko": "듣는 자들에게 공통의 운명을 지우는 악담을 속삭입니다. 연결된 대상 하나가 [Chaos|카오스] 피해를 받으면, 다른 모든 연결된 대상들이 그 [Chaos|카오스] 피해의 일부와 동일한 [LifeLoss|생명력을 상실]합니다. 또한 이후 [Attack|공격]을 [Empowered|강화]하여 추가 [Chaos|카오스] 피해를 주게 합니다. [Stealth|은신] 상태를 풀지 않습니다.",
   "description_th": "กระซิบคำสาปแช่งให้ทุกผู้ที่ได้ยินต้องเผชิญชะตากรรมร่วมกัน ความเสียหาย [Chaos|เคออส] ที่สร้างต่อเป้าหมายที่เชื่อมโยงกันตัวหนึ่งจะทำให้เป้าหมายที่เชื่อมโยงกันตัวอื่นทุกตัว[LifeLoss|สูญเสียพลังชีวิต]เท่ากับส่วนหนึ่งของความเสียหาย [Chaos|เคออส] ที่สร้าง นอกจากนี้ยัง[Empowered|เสริมฤทธิ์]การ[Attack|โจมตี]หลังจากนั้นของคุณให้สร้างความเสียหาย [Chaos|เคออส] เพิ่มเติม ไม่ทำให้การ[Stealth|พรางตัว]สิ้นสุด",
   "description_zh": "低語一段詛咒，使所有聆聽者承受共同的命運。對其中一個連結目標造成的[Chaos|混沌]傷害，會使其他所有連結目標[LifeLoss|失去]等同於部分該[Chaos|混沌]傷害的生命。此外，亦會[Empowered|賦能]你後續的[Attack|攻擊]，以造成額外[Chaos|混沌]傷害。此效果不會打破[Stealth|潛行]。",
-  "description_tr": "Duyanları ortak bir kadere mahkûm eden bir lanet fısıldar. Bağlı bir hedefe [Chaos|kaos] hasarı verildiğinde diğer tüm bağlı hedefler verilen [Chaos|kaos] hasarının bir kısmına eşit miktarda [LifeLoss|can kaybeder]. Ayrıca sonraki [Attack|saldırılarını] ilave [Chaos|kaos] hasarı verecek şekilde [Empowered|kuvvetlendirir]. [Stealth|Gizliliği] bozmaz."
+  "description_tr": "Duyanları ortak bir kadere mahkûm eden bir lanet fısıldar. Bağlı bir hedefe [Chaos|kaos] hasarı verildiğinde diğer tüm bağlı hedefler verilen [Chaos|kaos] hasarının bir kısmına eşit miktarda [LifeLoss|can kaybeder]. Ayrıca sonraki [Attack|saldırılarını] ilave [Chaos|kaos] hasarı verecek şekilde [Empowered|kuvvetlendirir]. [Stealth|Gizliliği] bozmaz.",
+  "specific": 282
  },
  {
   "name": "Contingency Plan",
@@ -66556,7 +66817,8 @@
   "description_ko": "비상 준비물을 사용해, [Trap|덫]을 더 투척하게 해 주는 일시적인 [Buff|버프]를 획득합니다. [Trap|덫]을 투척할 때마다 재사용 횟수를 1회 사용합니다.",
   "description_th": "ใช้ทรัพยากรสำรองฉุกเฉินเพื่อรับ[Buff|บัฟ]ชั่วคราวที่ช่วยให้คุณโยน[Trap|กับดัก]ได้เพิ่มขึ้น [Trap|กับดัก]แต่ละอันที่โยนจะใช้จำนวนการใช้คูลดาวน์ 1 ครั้ง",
   "description_zh": "動用你的緊急儲備，獲得一個暫時性[Buff|增益]，使你能投擲更多[Trap|陷阱]。每投擲一個[Trap|陷阱]都會消耗一次冷卻使用次數。",
-  "description_tr": "Acil durum rezervlerini kullanarak geçici bir [Buff|güçlendirme] kazanır ve daha fazla [Trap|tuzak] fırlatmana olanak tanır. Fırlatılan her [Trap|tuzak] bir bekleme süresi kullanımı harcar."
+  "description_tr": "Acil durum rezervlerini kullanarak geçici bir [Buff|güçlendirme] kazanır ve daha fazla [Trap|tuzak] fırlatmana olanak tanır. Fırlatılan her [Trap|tuzak] bir bekleme süresi kullanımı harcar.",
+  "specific": 283
  },
  {
   "name": "Planned Fuse",
@@ -66669,7 +66931,8 @@
   "description_ko": "[Channelling|집중 유지]하며 주위의 넓은 반경 내 대상에게 걸린 [Impale|꿰뚫기]를 주기적으로 추출하여, 칼날들을 끌어당겨 주위를 돌게 만듭니다. 이 칼날들은 적에게 정해진 횟수만큼 [Hit|명중]한 후 사라지지만, [Channelling|집중 유지]를 멈추면 계속 주위를 돕니다. [Channelling|집중 유지]하는 동안에는 장착 중인 무기 역시 칼날이 되어 주위를 돌지만, 멈추면 손으로 돌아옵니다.",
   "description_th": "[Channelling|แชนเนล]เพื่อถอนสถานะ [Impale|ทิ่มแทง] จากเป้าหมายในรัศมีกว้างรอบตัวคุณเป็นระยะ แล้วสร้างคมมีดที่ถูกดึงมาโคจรรอบตัวคุณ คมมีดเหล่านี้จะสลายไปหลังจาก[Hit|ปะทะ]ศัตรูครบจำนวนครั้งที่กำหนด แต่จะยังคงโคจรหากคุณหยุด[Channelling|แชนเนล] อาวุธของคุณจะโคจรรอบตัวคุณเป็นคมมีดด้วยขณะที่[Channelling|แชนเนล] แต่จะกลับสู่มือเมื่อคุณหยุด",
   "description_zh": "[Channelling|引導]以週期性地從你周圍大範圍內的目標身上抽取[Impale|穿刺]，並創造出被拉向你身邊繞行旋轉的刀刃。這些刀刃在[Hit|擊中]敵人達固定次數後會碎裂消散，但若你停止[Channelling|引導]則會繼續繞行。你的武器在[Channelling|引導]期間也會化為一把刀刃繞行旋轉，但在你停止時會返回手中。",
-  "description_tr": "Etrafında bir yörüngeye çekilen bıçaklar oluşturarak etrafındaki büyük bir yarıçaptaki hedeflerden [Impale|saplanmaları] belirli aralıklarla sökmek için [Channelling|odaklanır]. Bu bıçaklar, düşmanlara belirli sayıda [Hit|vuruş] yaptıktan sonra parçalanıp dağılır ancak [Channelling|odaklanma] durduğunda yörüngede dönmeye devam eder. Silahın, [Channelling|odaklanırken] yörüngende bir bıçak olarak döner ancak odaklanma durduğunda sana geri döner."
+  "description_tr": "Etrafında bir yörüngeye çekilen bıçaklar oluşturarak etrafındaki büyük bir yarıçaptaki hedeflerden [Impale|saplanmaları] belirli aralıklarla sökmek için [Channelling|odaklanır]. Bu bıçaklar, düşmanlara belirli sayıda [Hit|vuruş] yaptıktan sonra parçalanıp dağılır ancak [Channelling|odaklanma] durduğunda yörüngede dönmeye devam eder. Silahın, [Channelling|odaklanırken] yörüngende bir bıçak olarak döner ancak odaklanma durduğunda sana geri döner.",
+  "specific": 284
  },
  {
   "name": "Viper's Bite",
@@ -66726,7 +66989,8 @@
   "description_ko": "앞으로 달려들어 독을 바른 칼날로 대상을 찌릅니다. 대상이 [Poison|중독]되면, 대상에게 걸린 모든 일반 [Poison|중독]이 [NecroticPoison|괴사성 중독]으로 바뀌고 지속시간이 초기화됩니다. 심한 [Poison|중독]에 걸린 적은 강조 표시되고, 이런 대상을 찌르면 거대 독사가 그 대상을 공격하여 [NecroticPoison|괴사성 중독]을 추가로 유발합니다. 독사는 나타날 때 피해를 주고, 턱을 다물 때 한 번 더 피해를 줍니다.",
   "description_th": "พุ่งไปข้างหน้าแล้วแทงเป้าหมายด้วยคมอาวุธเคลือบพิษ หากเป้าหมายติดสถานะ [Poison|พิษ] จะเปลี่ยน[Poison|พิษ]ปกติทั้งหมดบนตัวเป้าหมายให้เป็น [NecroticPoison|พิษมรณะ] และเริ่มนับระยะเวลาของมันใหม่ เป้าหมายที่ติดสถานะ [Poison|พิษ]อย่างหนักจะถูกไฮไลท์ และการแทงเป้าหมายเหล่านี้จะล่ออสรพิษยักษ์มาโจมตีมันเพื่อสร้างสถานะ [NecroticPoison|พิษมรณะ] เพิ่มเติม อสรพิษจะสร้างความเสียหายเมื่อโผล่ขึ้นมาและสร้างอีกครั้งเมื่อขบกรามปิด",
   "description_zh": "向前猛衝並使用塗毒利刃刺擊目標。若目標處於[Poison|中毒]狀態，該目標身上所有的普通[Poison|中毒]都會轉化為[NecroticPoison|壞死劇毒]，並刷新其持續時間。處於重度[Poison|中毒]狀態的目標將被標記，刺擊這些目標時會引誘巨蛇攻擊牠們，施加更多[NecroticPoison|壞死劇毒]。巨蛇在現身時會造成傷害，並在巨顎猛然閉合時再次造成傷害。",
-  "description_tr": "İleri doğru atılarak zehirle kaplı bir bıçakla hedefi bıçaklar. Hedef [Poison|zehirlenmiş] ise üzerindeki tüm normal [Poison|zehirler] [NecroticPoison|nekrotik zehre] dönüşür ve süreleri yenilenir. Ağır şekilde [Poison|zehirlenmiş] hedefler vurgulanır ve bu hedefler bıçaklandığında devasa bir yılan onlara saldırarak daha da fazla [NecroticPoison|nekrotik zehir] uygular. Yılan ortaya çıktığında ve çenesini kapattığında hasar verir."
+  "description_tr": "İleri doğru atılarak zehirle kaplı bir bıçakla hedefi bıçaklar. Hedef [Poison|zehirlenmiş] ise üzerindeki tüm normal [Poison|zehirler] [NecroticPoison|nekrotik zehre] dönüşür ve süreleri yenilenir. Ağır şekilde [Poison|zehirlenmiş] hedefler vurgulanır ve bu hedefler bıçaklandığında devasa bir yılan onlara saldırarak daha da fazla [NecroticPoison|nekrotik zehir] uygular. Yılan ortaya çıktığında ve çenesini kapattığında hasar verir.",
+  "specific": 285
  },
  {
   "name": "Cobra Lash",
@@ -66781,7 +67045,8 @@
   "description_ko": "뱀 같은 [Projectile|투사체]를 투척합니다. 투사체는 [Stealth|은신] 상태에서 사용하면 [Chain|연쇄]되고 [Poison|중독]을 먹습니다. [Projectile|투사체]가 [Poison|중독]된 대상에게 [Hit|명중]하면, 대상에게 걸린 일반 [Poison|중독]을 코브라 채찍의 피해에 기반한 [NecroticPoison|괴사성 중독]으로 교체합니다.",
   "description_th": "ขว้าง[Projectile|โพรเจกไทล์]รูปอสรพิษที่ดูดกิน[Poison|พิษ] และจะ[Chain|ชิ่ง]เมื่อใช้ขณะ[Stealth|พรางตัว] หาก[Projectile|โพรเจกไทล์]นี้[Hit|ปะทะ]เป้าหมายที่ติดสถานะ [Poison|พิษ] มันจะแทนที่[Poison|พิษ]ปกติบนเป้าหมายด้วย[NecroticPoison|พิษมรณะ]ที่อิงตามความเสียหายของสกิล จงอางฟาดหาง",
   "description_zh": "投擲一枚在[Stealth|潛行]狀態下使用時會[Chain|連鎖]並吞噬[Poison|中毒]的蛇形[Projectile|投射物]。若該[Projectile|投射物][Hit|擊中]處於[Poison|中毒]狀態的目標，便會根據毒蛇鞭笞的傷害，將其身上的普通[Poison|中毒]替換為[NecroticPoison|壞死劇毒]。",
-  "description_tr": "[Poison|Zehirle] beslenen ve [Stealth|gizlilikten] kullanıldığında [Chain|zincirlenen], yılanımsı bir [Projectile|atış] fırlatır. [Projectile|Atış] [Poison|zehirlenmiş] bir hedefe [Hit|vuruş] yaptığında hedefin üzerindeki normal [Poison|zehri] Kobra Kırbacı'nın hasarına bağlı olan [NecroticPoison|nekrotik zehre] dönüştürür."
+  "description_tr": "[Poison|Zehirle] beslenen ve [Stealth|gizlilikten] kullanıldığında [Chain|zincirlenen], yılanımsı bir [Projectile|atış] fırlatır. [Projectile|Atış] [Poison|zehirlenmiş] bir hedefe [Hit|vuruş] yaptığında hedefin üzerindeki normal [Poison|zehri] Kobra Kırbacı'nın hasarına bağlı olan [NecroticPoison|nekrotik zehre] dönüştürür.",
+  "specific": 286
  },
  {
   "name": "Scrap Collector",
@@ -66836,7 +67101,8 @@
   "description_ko": "전장에서 폭발물로 사용할 만한 고철을 줍습니다. 활성화된 동안, [Trap|덫]과 [Grenade|유탄]이 터질 때 고철 [Remnant|잔류물]을 남깁니다. 고철을 주우면 [Trap|덫]과 [Grenade|유탄]에 추가 재사용 횟수를 부여해 주는 [Ordnance|군수품]을 획득할 수 있습니다.",
   "description_th": "เก็บกู้เศษชิ้นส่วนในสมรภูมิเพื่อใช้เป็นวัตถุระเบิด ขณะที่สกิลนี้ทำงาน [Trap|กับดัก]และ[Grenade|ลูกระเบิด]ของคุณจะทิ้ง[Remnant|หยาด] เศษชิ้นส่วน ไว้เมื่อระเบิด การเก็บ เศษชิ้นส่วน จะทำให้คุณได้รับ[Ordnance|สรรพาวุธ]เพื่อให้ใช้[Trap|กับดัก]และ[Grenade|ลูกระเบิด]ที่มีคูลดาวน์ได้เพิ่มเติม",
   "description_zh": "在戰場上搜刮廢鐵組件以用作炸藥。技能啟用期間，你的[Trap|陷阱]與[Grenade|擲彈]在引爆時會留下碎屑[Remnants|痕跡]。收集碎屑可讓你獲得[Ordnance|軍械補充]，使你獲得[Trap|陷阱]與[Grenade|擲彈]的冷卻時間額外使用次數。",
-  "description_tr": "Patlayıcı olarak kullanmak için savaş meydanında hurda parçaları toplar. Bu yetenek aktifken [Trap|tuzakların] ve [Grenade|bombaların] patladığında geride hurda [Remnant|kalıntıları] bırakır. Hurdaları toplayarak [Trap|tuzak] ve [Grenade|bomba] yeteneklerinin bekleme sürelerine ilave kullanım hakkı sağlayan [Ordnance|teçhizat] etkisini kazanırsın."
+  "description_tr": "Patlayıcı olarak kullanmak için savaş meydanında hurda parçaları toplar. Bu yetenek aktifken [Trap|tuzakların] ve [Grenade|bombaların] patladığında geride hurda [Remnant|kalıntıları] bırakır. Hurdaları toplayarak [Trap|tuzak] ve [Grenade|bomba] yeteneklerinin bekleme sürelerine ilave kullanım hakkı sağlayan [Ordnance|teçhizat] etkisini kazanırsın.",
+  "specific": 287
  },
  {
   "name": "Grim Bargain",
@@ -66887,7 +67153,8 @@
   "description_ko": "프로스페로와 어둠의 계약을 맺었습니다. 활성화된 동안 [Critical|치명타 명중] 시 [Darkness|어둠] 재생을 획득하고, [Darkness|어둠]이 더 강력해집니다.",
   "description_th": "คุณได้ทำข้อตกลงมืดกับพรอสเพโร ขณะที่สกิลนี้ทำงาน คุณจะได้รับการฟื้นฟู[Darkness|ความมืด]เมื่อ[Critical|ปะทะคริติคอล] และ[Darkness|ความมืด]ของคุณจะทรงพลังยิ่งขึ้น",
   "description_zh": "你與普洛斯彼羅訂下了黑暗契約。啟動期間，當你造成[Critical|暴擊]時會獲得[Darkness|黑暗]回復，且你的[Darkness|黑暗]效果變得更加強大。",
-  "description_tr": "Prospero ile karanlık bir anlaşma yaptın. Aktifken [Critical|kritik vuruş] yaptığında [Darkness|karanlık] yenilenmesi kazanırsın, ayrıca [Darkness|karanlığın] daha güçlü olur."
+  "description_tr": "Prospero ile karanlık bir anlaşma yaptın. Aktifken [Critical|kritik vuruş] yaptığında [Darkness|karanlık] yenilenmesi kazanırsın, ayrıca [Darkness|karanlığın] daha güçlü olur.",
+  "specific": 288
  },
  {
   "name": "Cloak of Darkness",
@@ -66938,7 +67205,8 @@
   "description_ko": "주위에 그림자가 응결되어 위해를 막아 줍니다. 활성화된 동안 소모하는 [Darkness|어둠]이 [Guard|가호]로 전환됩니다.",
   "description_th": "รวบรวมเงารอบตัวคุณเพื่อปกป้องคุณจากอันตราย ขณะที่สกิลนี้ทำงาน [Darkness|ความมืด]ที่คุณกลืนกินจะถูกเปลี่ยนเป็น[Guard|พลังคุ้มกัน]",
   "description_zh": "凝聚你周圍的陰影以保護你免受傷害。此技能開啟期間，你所消耗的任何[Darkness|黑暗]都將轉化為[Guard|守護]。",
-  "description_tr": "Tehlikelerden korunmak için etrafındaki gölgeleri toplar. Aktifken tükettiğin [Darkness|karanlık] [Guard|muhafazaya] dönüştürülür."
+  "description_tr": "Tehlikelerden korunmak için etrafındaki gölgeleri toplar. Aktifken tükettiğin [Darkness|karanlık] [Guard|muhafazaya] dönüştürülür.",
+  "specific": 289
  },
  {
   "name": "Izaro's Prototype",
@@ -67045,7 +67313,8 @@
   "description_ko": "[Darkness|어둠]을 획득하여 [Glory|영광]을 축적합니다. [Glory|영광]이 최대가 되면 프로스페로에게 도움을 청하여 [Shade|음영들]을 자신의 뜻에 속박할 수 있습니다. 스킬이 지속되는 동안, 플레이어가 가하는 모든 [Attack|공격]이 [Stealth|은신] 상태에서 가하는 것으로 간주되고 플레이어의 [Shade|음영]이 만료되지 않습니다. 그러나 [Darkness|어둠]이 점점 빠른 속도로 고갈되고, 완전히 고갈되면 스킬이 종료됩니다.",
   "description_th": "สั่งสม[Glory|บารมี]ด้วยการได้รับ[Darkness|ความมืด] เมื่อมี[Glory|บารมี]เต็ม คุณสามารถวิงวอนขอความช่วยเหลือจากพรอสเพโรเพื่อผูกมัด[Shade|ร่างแฝง]ของคุณไว้ใต้อำนาจ ขณะที่สกิลนี้ทำงาน การ[Attack|โจมตี]ทุกครั้งของคุณจะนับว่าใช้ขณะ[Stealth|พรางตัว] และ[Shade|ร่างแฝง]ของคุณจะไม่หมดเวลา อย่างไรก็ตาม [Darkness|ความมืด]ของคุณจะลดลงในอัตราที่เร็วขึ้นเรื่อยๆ และสกิลจะสิ้นสุดเมื่อความมืดหมด",
   "description_zh": "透過獲得[Darkness|黑暗]來累積[Glory|榮耀]。當你的[Glory|榮耀]達到上限時，便可向普洛斯彼羅祈求援助，將你的[Shade|幽影]束縛於你的意志之下。在技能持續期間，你發動的每一次[Attack|攻擊]皆視同從[Stealth|潛行]狀態下使用，且你的[Shade|幽影]不會因時間到期而消失。然而，你的[Darkness|黑暗]會以越來越快的速度流失，耗盡時技能便會結束。",
-  "description_tr": "[Darkness|Karanlık] kazanarak [Glory|görkem] biriktirir. Maksimum [Glory|görkeme] ulaştığında Prospero'dan yardım isteyerek [Shade|karaltılarını] kendi iradene bağlayabilirsin. Yetenek devam ettikçe yaptığın her [Attack|saldırı] [Stealth|gizlilikten] yapılmış sayılır ve [Shade|karaltılarının] süresi bitmez; ancak [Darkness|karanlığın] giderek daha hızlı emilir ve tamamen tükendiğinde yetenek sona erer."
+  "description_tr": "[Darkness|Karanlık] kazanarak [Glory|görkem] biriktirir. Maksimum [Glory|görkeme] ulaştığında Prospero'dan yardım isteyerek [Shade|karaltılarını] kendi iradene bağlayabilirsin. Yetenek devam ettikçe yaptığın her [Attack|saldırı] [Stealth|gizlilikten] yapılmış sayılır ve [Shade|karaltılarının] süresi bitmez; ancak [Darkness|karanlığın] giderek daha hızlı emilir ve tamamen tükendiğinde yetenek sona erer.",
+  "specific": 290
  },
  {
   "name": "Jagged Edge",
@@ -67098,7 +67367,8 @@
   "description_ko": "활성화된 동안, [Impale|꿰뚫기]를 추출하면 [Melee|근접] 무기에 파편을 도포합니다. 각각의 파편은 [Melee|근접] [Hit|명중]에 기본 [Physical|물리] 피해를 부여합니다.",
   "description_th": "ขณะที่สกิลนี้ทำงาน การถอนสถานะ [Impale|ทิ่มแทง] จะเคลือบอาวุธ[Melee|ประชิด]ของคุณด้วยสะเก็ด แต่ละสะเก็ดจะให้ความเสียหาย [Physical|กายภาพ] พื้นฐานแก่การ[Hit|ปะทะ][Melee|ประชิด]ของคุณ",
   "description_zh": "啟動期間，抽取[Impale|穿刺]會使你的[Melee|近戰]武器覆滿碎片。每枚碎片都會為你的[Melee|近戰][Hit|擊中]賦予基礎[Physical|物理]傷害。",
-  "description_tr": "Aktifken [Impale|saplanma] söktüğünde [Melee|yakın dövüş] silahlarını parçacıklarla kaplar. Her parçacık [Melee|yakın dövüş] [Hit|vuruşlarına] temel [Physical|fiziksel] hasar kazandırır."
+  "description_tr": "Aktifken [Impale|saplanma] söktüğünde [Melee|yakın dövüş] silahlarını parçacıklarla kaplar. Her parçacık [Melee|yakın dövüş] [Hit|vuruşlarına] temel [Physical|fiziksel] hasar kazandırır.",
+  "specific": 291
  },
  {
   "name": "Scapegoat",
@@ -67524,7 +67794,8 @@
   "description_ko": "[Shade|음영]을 생성하여 [Glory|영광]을 축적합니다. [Glory|영광]이 최대치일 때, 입에 담지 못할 힘을 끌어내 새로운 [Shade|음영]을 생성한 후 모든 [Shade|음영]을 무적의 악몽 괴물로 변신시킵니다. 이 사악한 음영들은 제멋대로 움직이며 플레이어의 스킬을 따라하지도 않고 플레이어의 피해를 주지도 않지만, 그들을 움직이는 에너지가 만료될 때까지 자유롭게 움직이며 [Attack|공격]할 수 있습니다.",
   "description_th": "สั่งสม[Glory|บารมี]ด้วยการสร้าง[Shade|ร่างแฝง] เมื่อมี[Glory|บารมี]เต็ม ให้เรียกพลังอันมิอาจเอื้อนเอ่ยเพื่อสร้าง[Shade|ร่างแฝง]ใหม่ 1 ร่าง แล้วเปลี่ยน[Shade|ร่างแฝง]ทั้งหมดของคุณให้เป็นสิ่งมีชีวิตจากฝันร้ายที่คงกระพัน ร่างแฝงอสูรเหล่านี้จะลงมือด้วยตัวเองและไม่เลียนแบบสกิลของคุณอีกต่อไป แต่สามารถเคลื่อนที่และ[Attack|โจมตี]ได้อย่างอิสระจนกว่าพลังงานที่ทำให้พวกมันเคลื่อนไหวจะหมดลง",
   "description_zh": "透過創造[Shade|幽影]來累積[Glory|榮耀]。當你的[Glory|榮耀]達到上限時，喚起不可言說的力量來創造一個新的[Shade|幽影]，隨後將你所有的[Shade|幽影]轉化為無敵的夢魘生物。這些魔化幽影會自行採取行動且不再複製你的技能或造成你的傷害，但能自由移動並發動[Attack|攻擊]，直到賦予它們活力的能量耗盡為止。",
-  "description_tr": "[Shade|Karaltı] oluşturarak [Glory|görkem] biriktirir. Maksimum [Glory|görkeme] ulaştığında tarif edilemez güçleri kullanarak yeni bir [Shade|karaltı] oluşturur, ardından tüm [Shade|karaltılarını] adeta bir kâbustan çıkmış dokunulmaz yaratıklara dönüştürür. Bu şeytani karaltılar artık kendi başlarına hareket eder ve yeteneklerini kopyalamazlar; ancak onlara can veren enerji tükenene kadar özgürce hareket ederek [Attack|saldırırlar]."
+  "description_tr": "[Shade|Karaltı] oluşturarak [Glory|görkem] biriktirir. Maksimum [Glory|görkeme] ulaştığında tarif edilemez güçleri kullanarak yeni bir [Shade|karaltı] oluşturur, ardından tüm [Shade|karaltılarını] adeta bir kâbustan çıkmış dokunulmaz yaratıklara dönüştürür. Bu şeytani karaltılar artık kendi başlarına hareket eder ve yeteneklerini kopyalamazlar; ancak onlara can veren enerji tükenene kadar özgürce hareket ederek [Attack|saldırırlar].",
+  "specific": 292
  },
  {
   "name": "Conceal",
@@ -67573,6 +67844,65 @@
   ],
   "exclude": [],
   "adds": [],
+  "gems_only": false
+ },
+ {
+  "name": "Sevira's Malice",
+  "name_es": "Malicia de Sevira",
+  "name_pt": "Maldade de Sevira",
+  "name_fr": "Malfaisance de Sévira",
+  "name_de": "Seviras Bosheit",
+  "name_ru": "Злоба Севиры",
+  "name_ja": "セヴィラの悪意",
+  "name_ko": "세비라의 적의",
+  "name_th": "Sevira's Malice",
+  "name_zh": "瑟薇拉的怨恨",
+  "name_tr": "Sevira'nın Garazı",
+  "id": "Metadata/Items/Gems/SupportGemSevirasMalice",
+  "kind": "support",
+  "tier": 0,
+  "source": "lineage_drop",
+  "tags": [
+   "lineage",
+   "payoff",
+   "support"
+  ],
+  "attr": {
+   "str": 0,
+   "dex": 0,
+   "int": 100
+  },
+  "skill_gems_index": 1433,
+  "socket_icon": "Art/2DItems/Gems/New/NewSupport/Lineage/SevirasMalice.dds",
+  "description": "Supports any Skill that [Hit|Hits], causing it to [Consume|Consume] [Freeze] on the target to inflict [CorruptedBlood|Corrupted Blood]. Cannot Support Skills that already [Consume|Consume] [Freeze|Freeze].",
+  "description_es": "Asiste cualquier habilidad que [Hit|impacte] para que [Consume|consuma] el [Freeze|congelamiento] del objetivo y le aplique [CorruptedBlood|sangre corrupta]. No puede asistir habilidades que ya [Consume|consuman] el [Freeze|congelamiento].",
+  "description_pt": "Reforça qualquer habilidade capaz de [Hit|atingir], fazendo com que ela [Consume|consuma] o [Freeze|congelamento] no alvo para infligir [CorruptedBlood|Sangue Corrompido]. Não funciona com habilidades que já [Consume|consomem] [Freeze|congelamentos].",
+  "description_fr": "Supports any Skill that [Hit|Hits], causing it to [Consume|Consume] [Freeze] on the target to inflict [CorruptedBlood|Corrupted Blood]. Cannot Support Skills that already [Consume|Consume] [Freeze|Freeze].",
+  "description_de": "Unterstützt Fertigkeiten, die [Hit|treffen] und bewirkt, dass [Freeze|Einfrieren] beim Ziel [Consume|verbraucht] wird, um [CorruptedBlood|verderbtes Blut] zu verursachen. Kann keine Fertigkeiten unterstützen, die bereits [Freeze|Einfrieren] [Consume|verbrauchen].",
+  "description_ru": "Усиливает любое умение, [Hit|наносящее удары]. Усиленное умение [Consume|поглощает] [Freeze|заморозку] на цели и накладывает [CorruptedBlood|Осквернённую кровь]. Не может усиливать умения, уже [Consume|поглощающие] [Freeze|заморозку].",
+  "description_ja": "[Hit|ヒット]を与えるスキルをサポートし、対象の[Freeze|凍結]を[Consume|消費]し、[CorruptedBlood|穢れた血]を付与するようにする。すでに[Freeze|凍結]を[Consume|消費]するスキルをサポートできない。",
+  "description_ko": "[Hit|명중]하는 스킬에 적용됩니다. 보조 대상 스킬이 대상에게 걸린 [Freeze|동결]을 [Consume|소모]하여 [CorruptedBlood|타락한 피]를 유발합니다. 이미 [Freeze|동결]을 [Consume|소모]하는 스킬에는 적용되지 않습니다.",
+  "description_th": "ใช้เสริมสกิลที่[Hit|ปะทะ]ได้ เพื่อให้สกิลนี้[Consume|กลืนกิน]สถานะ [Freeze|แช่แข็ง] บนตัวเป้าหมายเพื่อสร้างสถานะ [CorruptedBlood|โลหิตมลทิน]\r\nไม่สามารถเสริม สกิลที่[Consume|กลืนกิน]สถานะ [Freeze|แช่แข็ง] ตั้งแต่แรกได้",
+  "description_zh": "輔助任何會[Hit|擊中]的技能，使其[Consume|消耗]目標身上的[Freeze|冰凍]狀態以施加[CorruptedBlood|腐化之血]。無法輔助本身已會[Consume|消耗][Frozen|冰凍]的技能。",
+  "description_tr": "[Hit|Vuruş] yapan tüm yetenekleri destekler, [CorruptedBlood|bozulmuş kan] uygulamak için hedefteki [Freeze|donmayı] [Consume|tüketmesini] sağlar. Hâlihazırda [Freeze|donma] [Consume|tüketen] yetenekleri destekleyemez.",
+  "icon": "Art/2DItems/Gems/New/NewSupport/Lineage/SevirasMalice.dds",
+  "family": [
+   "BitingFrost"
+  ],
+  "lineage": true,
+  "require": [
+   "Hit"
+  ],
+  "exclude": [
+   "SkillConsumesFreeze",
+   "SupportedByBitingFrost",
+   "NOT",
+   "AND"
+  ],
+  "adds": [
+   "SkillConsumesFreeze",
+   "SupportedByBitingFrost"
+  ],
   "gems_only": false
  },
  {
@@ -67640,7 +67970,7 @@
   "name_ko": "피의 희생",
   "name_th": "<size:37>{สังเวยโลหิต}",
   "name_zh": "鮮血獻祭",
-  "name_tr": "Blood Sacrifice",
+  "name_tr": "Kan Kurbanı",
   "id": "Metadata/Items/Gem/SkillGemBloodSacrifice",
   "kind": "active",
   "tier": 0,
@@ -67738,7 +68068,8 @@
   "description_ko": "공격을 이용해 적을 유인할 준비를 합니다. 다음으로 주변의 적에게 [Hit|명중]당할 상황에, 해당 적과 주변의 모든 적을 어둠으로 [EngulfedInDarkness|휩싸고], [Stealth|은신] 상태로 적의 뒤로 순간이동합니다. 원래 있던 위치에는 [Shade|음영]이 남아 [Hit|명중]을 대신 받고 보복합니다. 이렇게 피해를 긴급회피하면 [HeavyStunPlayer|강력 기절]이 축적되고, 이 [Hit|명중]으로 인해 [HeavyStunPlayer|강력 기절]하면 이 스킬의 다른 효과들은 발생하지 않습니다.",
   "description_th": "เตรียมตัวล่อให้ศัตรูโจมตีเพื่อฉวยความได้เปรียบ ครั้งถัดไปที่ศัตรูที่อยู่ใกล้กำลังจะ[Hit|ปะทะ]คุณ จะ[Trigger|ทริกเกอร์]สกิล [EngulfInDarkness|อาบความมืด] ต่อศัตรูตัวนั้นและศัตรูอื่นที่อยู่โดยรอบ แล้วเทเลพอร์ตไปด้านหลังศัตรูตัวนั้นขณะ[Stealth|พรางตัว] โดยทิ้ง[Shade|ร่างแฝง]ไว้ในตำแหน่งเดิมของคุณเพื่อรับการ[Hit|ปะทะ]แทนและโต้กลับ การหลีกเลี่ยงความเสียหายด้วยวิธีนี้ทำให้คุณสะสมค่า[HeavyStunPlayer|สตันหนัก] และหากการ[Hit|ปะทะ]นั้นทำให้คุณ[HeavyStunPlayer|สตันหนัก] ผลอื่นๆ ของสกิลนี้จะไม่เกิดขึ้นเลย",
   "description_zh": "準備誘使敵人發動攻擊並藉此佔據優勢。下一次當附近的敵人即將[Hit|擊中]你時，將該敵人及周圍的其他敵人[EngulfInDarkness|吞沒於黑暗]，並在[Stealth|潛行]狀態下傳送至其身後，同時在原位留下一具[Shade|幽影]代為承受該次[Hit|擊中]並發動反擊。以此方式迴避傷害會使你累積[HeavyStunPlayer|沉重暈眩]值；若該次[Hit|擊中]使你遭受[HeavyStunPlayer|沉重暈眩]，則此技能的其他效果皆不會發生。",
-  "description_tr": "Bir saldırıyı kışkırtıp avantaj kazanmak için hazırlanır. Yakındaki bir düşman sana bir sonraki kez [Hit|vuruş] yapacağında düşman ve yakınındaki diğer hedefler üzerinde [EngulfInDarkness|karanlıkla kapla] etkisi [Trigger|tetiklenir] ve [Stealth|gizlilikle] arkalarına ışınlanırsın. Önceki konumunda senin yerine [Hit|vuruşu] alarak misilleme yapacak bir [Shade|karaltı] bırakılır. Bu şekilde hasardan kaçınmak [HeavyStunPlayer|ağır sersemletme] birikimi almana yol açar ve [Hit|vuruş] seni [HeavyStunPlayer|ağır sersemletirse] bu yeteneğin diğer hiçbir etkisi gerçekleşmez."
+  "description_tr": "Bir saldırıyı kışkırtıp avantaj kazanmak için hazırlanır. Yakındaki bir düşman sana bir sonraki kez [Hit|vuruş] yapacağında düşman ve yakınındaki diğer hedefler üzerinde [EngulfInDarkness|karanlıkla kapla] etkisi [Trigger|tetiklenir] ve [Stealth|gizlilikle] arkalarına ışınlanırsın. Önceki konumunda senin yerine [Hit|vuruşu] alarak misilleme yapacak bir [Shade|karaltı] bırakılır. Bu şekilde hasardan kaçınmak [HeavyStunPlayer|ağır sersemletme] birikimi almana yol açar ve [Hit|vuruş] seni [HeavyStunPlayer|ağır sersemletirse] bu yeteneğin diğer hiçbir etkisi gerçekleşmez.",
+  "specific": 293
  },
  {
   "name": "Darktongue's Reproach",
@@ -67780,7 +68111,7 @@
   "description_ru": "Усиливает умения, [Hit|наносящие удары] по врагам. Усиленные умения не могут накапливать [Pinned|пригвождение], но вызывают срабатывание Костяного шпиля при нанесении удара по [Pinned|пригвождённым] врагам, [Consume|поглощая] их [Pinned|пригвождение] и нанося высокий [Physical|физический] урон от [Spell|чар].",
   "description_ja": "敵に[Hit|ヒット]を与えるスキルをサポートする。サポートされたスキルは[Pinned|足止め]を蓄積することができなくなるが、[Pinned|足止め]状態の敵にヒットを与えた時にボーンスパイアをトリガーし、[Pinned|足止め]を[Consume|消費]し、強力な[Physical|物理][Spell|スペル]ダメージを与える。",
   "description_ko": "적을 [Hit|명중]하는 스킬에 적용됩니다. 보조 대상 스킬이 [Pinned|고정] 축적을 유발할 수 없지만, [Pinned|고정]된 적에게 명중하면 뼈 첨탑이 발동되어 [Pinned|고정]을 [Consume|소모]하고 큰 [Physical|물리] [Spell|주문] 피해를 줍니다.",
-  "description_th": "ใช้เสริมสกิลที่[Hit|ปะทะ]ศัตรู สกิลที่เสริมไม่สามารถสะสมค่า[Pinned|ตรึง] แต่ทริกเกอร์ ยอดกระดูก เมื่อปะทะศัตรูที่ติดสถานะ [Pinned|ตรึง] แล้ว[Consume|กลืนกิน]สถานะ [Pinned|ตรึง] เพื่อสร้างความเสียหาย [Spell|เวท] [Physical|กายภาพ] อย่างหนัก",
+  "description_th": "ใช้เสริมสกิลที่[Hit|ปะทะ]ศัตรู สกิลที่เสริมไม่สามารถสะสมค่า[Pinned|ตรึง] แต่ทริกเกอร์ ยอดแหลมกระดูก (Bone Spire) เมื่อปะทะศัตรูที่ติดสถานะ [Pinned|ตรึง] แล้ว[Consume|กลืนกิน]สถานะ [Pinned|ตรึง] เพื่อสร้างความเสียหาย [Spell|เวท] [Physical|กายภาพ] อย่างหนัก",
   "description_zh": "輔助會[Hit|擊中]敵人的技能。被輔助技能無法累積[Pinned|釘身]值，但在擊中處於[Pinned|被釘身]狀態的敵人時會觸發骸骨尖刺，[Consume|消耗]其身上的[Pinned|釘身]狀態並造成巨額[Physical|物理][Spell|法術]傷害。",
   "description_tr": "Düşmanlara [Hit|vuruş] yapan yetenekleri destekler. Desteklenen yetenekler [Pinned|sabitlenme] birikimine neden olmaz ancak [Pinned|sabitlenmiş] düşmanlara vuruş yaptığında Kemik Kulesi'ni tetikler. Üzerindeki [Pinned|sabitlenmeyi] [Consume|tüketir] ve ağır [Physical|fiziksel] [Spell|büyü] hasarı verir.",
   "icon": "Art/2DItems/Gems/New/NewSupport/Lineage/DarkTonguesReproach.dds",
@@ -67849,6 +68180,61 @@
   "lineage": false,
   "require": [
    "GrantsStealth"
+  ],
+  "exclude": [],
+  "adds": [],
+  "gems_only": false
+ },
+ {
+  "name": "Greatwolf's Bane",
+  "name_es": "Perdición del Gran Lobo",
+  "name_pt": "Perdição do Grande Lobo",
+  "name_fr": "Fléau du Grand loup",
+  "name_de": "Fluch des Großwolfs",
+  "name_ru": "Greatwolf's Bane",
+  "name_ja": "大狼の災厄",
+  "name_ko": "위대한 늑대의 파멸",
+  "name_th": "Greatwolf's Bane",
+  "name_zh": "巨狼之災",
+  "name_tr": "Greatwolf's Bane",
+  "id": "Metadata/Items/Gems/SupportGemGreatwolfsBane",
+  "kind": "support",
+  "tier": 0,
+  "source": "lineage_drop",
+  "tags": [
+   "area",
+   "attack",
+   "grants_active_skill",
+   "lineage",
+   "physical",
+   "support",
+   "trigger"
+  ],
+  "attr": {
+   "str": 50,
+   "dex": 0,
+   "int": 0
+  },
+  "skill_gems_index": 1444,
+  "socket_icon": "Art/2DItems/Gems/New/NewSupport/Lineage/SevirasWrath.dds",
+  "description": "Supports Skills which generate [Charges]. Generating an [Charges|Endurance Charge] with Supported Skills provides a [Buff] that causes your next [Attack|Attacks] to [Trigger] Bloodmoon Beams.",
+  "description_es": "Asiste habilidades que generan [Charges|cargas]. Al generar una [Charges|carga de aguante] con las habilidades asistidas, recibes un [Buff|efecto] que hace que tus siguientes [Attack|ataques] [Trigger|activen] haces de luna sangrienta.",
+  "description_pt": "Reforça habilidades que geram [Charges|cargas]. Ao gerar uma [Charges|carga de tolerância] com habilidades reforçadas, você obtém um [Buff|bônus] que faz com que seus próximos [Attack|ataques] [Trigger|ativem] Raios da Lua de Sangue.",
+  "description_fr": "Supports Skills which generate [Charges]. Generating an [Charges|Endurance Charge] with Supported Skills provides a [Buff] that causes your next [Attack|Attacks] to [Trigger] Bloodmoon Beams.",
+  "description_de": "Unterstützt Fertigkeiten, die [Charges|Ladungen] erzeugen. Wird mit unterstützten Fertigkeiten eine [Charges|Widerstands-Ladung] erzeugt, wird Euch eine [Buff|Stärkung] gewährt, durch die Eure nächsten [Attack|Angriffe] Blutmondstrahlen [Trigger|auslösen].",
+  "description_ru": "Усиливает умения, вырабатывающие [Charges|заряды]. При получении [Charges|заряда выносливости] от усиленных умений дарует [Buff|положительный эффект], заставляющий ваши следующие [Attack|атаки] [Trigger|вызывать срабатывание] Лучей кровавой луны.",
+  "description_ja": "[Charges|チャージ]を生成するスキルをサポートする。サポートされたスキルで[Charges|フレンジーチャージ]を生成した時に次に使用する[Attack|アタック]がブラッドムーンビームを[Trigger|トリガー]するようにする[Buff|バフ]を付与する。",
+  "description_ko": "[Charges|충전]을 생성하는 스킬에 적용됩니다. 보조 대상 스킬로 [Charges|인내 충전]을 생성하면 다음 [Attack|공격들]이 혈월 광선을 [Trigger|발동]하게 하는 [Buff|버프]를 얻습니다.",
+  "description_th": "ใช้เสริมสกิลที่สร้าง [Charges|Charge] เพื่อให้การสร้าง [Charges|Endurance Charge] ด้วยสกิลนี้ให้[Buff|บัฟ]ที่ทำให้การ[Attack|โจมตี]ถัดไปของคุณ[Trigger|ทริกเกอร์]ลำแสงจันทร์สีเลือด (Bloodmoon Beam)",
+  "description_zh": "輔助可產生[Charges|能量球]的技能。使用被輔助技能產生[Charges|耐力球]時，會提供一個[Buff|增益效果]，使你接下來的[Attack|攻擊][Trigger|觸發]血月光束。",
+  "description_tr": "[Charges|Yük] üreten yetenekleri destekler. Desteklenen yeteneklerle bir [Charges|dayanıklılık yükü] ürettiğinde sonraki [Attack|saldırılarının] kanlı ayışınları [Trigger|tetiklemesine] sebep olan bir [Buff|güçlendirme] sağlar.",
+  "icon": "Art/2DItems/Gems/New/NewSupport/Lineage/SevirasWrath.dds",
+  "family": [
+   "LunarBombardment"
+  ],
+  "lineage": true,
+  "require": [
+   "GeneratesCharges"
   ],
   "exclude": [],
   "adds": [],
@@ -68258,6 +68644,63 @@
   "description_tr": "[Mark|İşaretlerin] etkinleştiğinde [Trigger|tetiklenerek] yakındaki seyircileri [Blind|kör eden] bir duman patlaması oluşturur; sana [Stealth|gizlilik] kazandırır ve durduğun yerde bir [Shade|karaltı] bırakır."
  },
  {
+  "name": "Silas' Hunger",
+  "name_es": "Hambre de Silas",
+  "name_pt": "Fome de Silas",
+  "name_fr": "Voracité de Silas",
+  "name_de": "Silas Hunger",
+  "name_ru": "Голод Сайласа",
+  "name_ja": "サイラスの飢え",
+  "name_ko": "실라스의 굶주림",
+  "name_th": "Silas' Hunger",
+  "name_zh": "賽拉斯的饑渴",
+  "name_tr": "Silas' Hunger",
+  "id": "Metadata/Items/Gems/SupportGemSilasHunger",
+  "kind": "support",
+  "tier": 0,
+  "source": "lineage_drop",
+  "tags": [
+   "attack",
+   "lineage",
+   "melee",
+   "strike",
+   "support"
+  ],
+  "attr": {
+   "str": 0,
+   "dex": 100,
+   "int": 0
+  },
+  "skill_gems_index": 1454,
+  "socket_icon": "Art/2DItems/Gems/New/NewSupport/Lineage/SevirasHunger.dds",
+  "description": "Supports [Strike|Strikes] you use yourself, providing them a powerful [VampiricBoost|Vampiric Boost] at the cost of inflicting [CorruptedBlood|Corrupted Blood] on you.\r\nCannot Support Skills used by [Minion|Minions].",
+  "description_es": "Asiste [Strike|golpes] que usas tú mismo para otorgarles un [VampiricBoost|fortalecimiento vampírico] poderoso a cambio de que tú recibas [CorruptedBlood|sangre corrupta].\r\nNo puede asistir las habilidades que usan los [Minion|esbirros].",
+  "description_pt": "Reforça [Strike|golpes] usados por você, concedendo a elas um poderoso [VampiricBoost|Impulso Vampírico] ao custo de infligir [CorruptedBlood|Sangue Corrompido] em você.\r\n Não funciona com habilidades usadas por [Minion|lacaios].",
+  "description_fr": "Supports [Strike|Strikes] you use yourself, providing them a powerful [VampiricBoost|Vampiric Boost] at the cost of inflicting [CorruptedBlood|Corrupted Blood] on you.\r\nCannot Support Skills used by [Minion|Minions].",
+  "description_de": "Unterstützt [Strike|Schläge], die Ihr selbst benutzt und gewährt ihnen eine mächtige [VampiricBoost|vampirische Verstärkung], wodurch im Gegenzug [CorruptedBlood|verderbtes Blut] auf Euch angewendet wird. Kann keine Fertigkeiten unterstützen, die von [Minion|Kreaturen] benutzt werden.",
+  "description_ru": "Усиливает [Strike|удары], которые вы используете самостоятельно, и дарует мощную [VampiricBoost|подпитку вампирамии] ценой получения [CorruptedBlood|Осквернённой крови]. Не может усиливать умения, используемые [Minion|приспешниками].",
+  "description_ja": "プレイヤー自身が使用する[Strike|ストライク]をサポートし、[CorruptedBlood|穢れた血]を獲得する犠牲を払うが、強力な[VampiricBoost|吸血の加護]を与えるようになる。\r\n[Minion|ミニオン]によって使用されるスキルをサポートできない。",
+  "description_ko": "직접 사용하는 [Strike|타격]에 적용되어 강력한 [VampiricBoost|흡혈귀의 힘 증폭]을 부여하고 플레이어에게 [CorruptedBlood|타락한 피]를 유발합니다.\r\n[Minion|소환수]가 사용하는 스킬에는 적용되지 않습니다.",
+  "description_th": "ใช้เสริมการ[Strike|ฟาด]ที่คุณใช้ด้วยตัวเอง เพื่อให้สกิลนี้ได้[VampiricBoost|พลังจากแวมไพร์]อันทรงพลังแลกกับการติด[CorruptedBlood|โลหิตมลทิน]\r\nไม่สามารถเสริม สกิลที่[Minion|มิเนียน]ใช้ ได้",
+  "description_zh": "輔助由你自身使用的[Strike|打擊]技能，以對你施加[CorruptedBlood|腐化之血]為代價，提供強大的[VampiricBoost|吸血強化]。\r\n無法輔助由[Minion|召喚物]使用的技能。",
+  "description_tr": "Doğrudan kullandığın [Strike|darbeleri] destekler, [CorruptedBlood|bozulmuş kan] kazanma pahasına güçlü bir [VampiricBoost|vampirik geliştirme] sağlar. [Minion|Minyonlar] tarafından kullanılan yetenekleri destekleyemez.",
+  "icon": "Art/2DItems/Gems/New/NewSupport/Lineage/SevirasHunger.dds",
+  "family": [
+   "BoostedStrike"
+  ],
+  "lineage": true,
+  "require": [
+   "Strike"
+  ],
+  "exclude": [
+   "UsedByProxy",
+   "Triggered",
+   "Persistent"
+  ],
+  "adds": [],
+  "gems_only": false
+ },
+ {
   "name": "Cadigan's Masterwork",
   "name_es": "Obra maestra de Cadigan",
   "name_pt": "Obra-prima de Cadigan",
@@ -68436,7 +68879,8 @@
   "description_ko": "빙빙 돌며 양손의 [Sword|검]으로 [Strike|타격]합니다. [ParriedDebuff|흘려보낸] 대상을 [Hit|명중]하면 [Debuff|디버프]를 [Consume|소모]하여 선혈의 폭발을 일으켜 [Bleeding|출혈]을 유발하고, [PrimedStun|기절 준비 완료] 상태의 적을 [Hit|명중]하면 적이 [HeavyStun|강력 기절]합니다. 스킬을 누르고 있으면 [ReadyStance|준비 태세]를 취합니다. 이 스킬로 [ReadyStance|핏빛 태세와 모래 태세]를 모두 취할 수 있습니다. 피 폭발을 일으킨 경우 [ReadyStance|핏빛 태세]에, 이 스킬로 적을 [HeavyStun|강력 기절]시킨 경우 [ReadyStance|모래 태세]를 취합니다. [Hit|명중] 시 가능하면 [Charges|격분 충전]을 소모하여 피 폭발을 일으키고, 사용 시 모래 원반을 내보내고, 자동으로 [ReadyStance|피와 모래 태세]를 취합니다.",
   "description_th": "หมุนตัวกวาดรอบตัวแล้ว[Strike|ฟาด]ด้วย[Sword|ดาบ]ทั้งสองเล่ม การ[Hit|ปะทะ]เป้าหมายที่[ParriedDebuff|ถูกแพรี่]จะ[Consume|กลืนกิน][Debuff|ดีบัฟ]จนเกิดระเบิดโลหิตที่สร้างสถานะ [Bleeding|เลือดไหล] และการ[Hit|ปะทะ]ศัตรูที่[PrimedStun|พร้อมสตัน]จะทำให้ศัตรูติด[HeavyStun|สตันหนัก] การกดสกิลค้างจะทำให้คุณเข้าสู่[ReadyStance|กระบวนท่าพร้อมรบ] สกิลนี้ทำให้คุณเข้าสู่[ReadyStance|กระบวนท่าโลหิตและกระบวนท่าวาลุกา]ได้ทั้งสองท่า คุณเข้าสู่[ReadyStance|กระบวนท่าโลหิต]หากทำให้เกิดระเบิดโลหิต และเข้าสู่[ReadyStance|กระบวนท่าวาลุกา]หากทำให้ศัตรูติด[HeavyStun|สตันหนัก]ด้วยสกิลนี้ หากเป็นไปได้ สกิลจะกลืนกิน [Charges|Frenzy Charge] 1 ลูกเพื่อปล่อยแผ่นทรายเมื่อใช้และเข้าสู่[ReadyStance|กระบวนท่าโลหิตและกระบวนท่าวาลุกา]โดยอัตโนมัติ",
   "description_zh": "在周身旋轉，同時以你的兩把[Sword|劍]進行[Strike|打擊]。[Hit|擊中]一名[ParriedDebuff|受招架]的目標會[Consume|消耗]該[Debuff|減益]以引發一陣會施加[Bleeding|流血]的血肉爆炸，而[Hit|擊中]一名處於[PrimedStun|可暈眩]狀態的敵人會對其造成[HeavyStun|沉重暈眩]。按住技能會使你進入[ReadyStance|準備姿態]。此技能可使你同時進入[ReadyStance|血腥與沙戮姿態]。若你以此技能引發了血肉爆炸則獲得[ReadyStance|血腥姿態]，若以此技能使敵人陷入[HeavyStun|沉重暈眩]則獲得[ReadyStance|沙戮姿態]。若可行，使用時會消耗一顆[Charges|狂怒球]，使[Hit|擊中]時引發血肉爆炸、在使用時射出沙盤，並自動進入[ReadyStance|血腥與沙戮姿態]。",
-  "description_tr": "Etrafında dönerek iki [Sword|kılıcınla] beraber [Strike|darbe] uygular. [ParriedDebuff|Savuşturulmuş] bir hedefe [Hit|vuruş] yapmak [ParriedDebuff|zayıflatmayı] [Consume|tüketerek] [Bleeding|kanama] uygulayan bir vahşet patlaması oluşturur; [PrimedStun|sersemletmeye hazır] bir düşmana [Hit|vuruş] yapmak ise onu [HeavyStun|ağır sersemletir]. Yeteneği basılı tutmak seni [ReadyStance|hazır duruşa] geçirir. Bu yetenek seni [ReadyStance|kan ve kum duruşlarına] geçirebilir. Bu yetenekle kan patlaması oluşturduysan [ReadyStance|kan duruşu], bir düşmanı [HeavyStun|ağır sersemlettiysen] [ReadyStance|kum duruşu] kazanırsın. Mümkün olduğunda bir [Charges|coşku yükü] tüketerek kullanıldığında kum diskleri çıkarır ve otomatik olarak [ReadyStance|kan ve kum duruşuna] geçirir."
+  "description_tr": "Etrafında dönerek iki [Sword|kılıcınla] beraber [Strike|darbe] uygular. [ParriedDebuff|Savuşturulmuş] bir hedefe [Hit|vuruş] yapmak [ParriedDebuff|zayıflatmayı] [Consume|tüketerek] [Bleeding|kanama] uygulayan bir vahşet patlaması oluşturur; [PrimedStun|sersemletmeye hazır] bir düşmana [Hit|vuruş] yapmak ise onu [HeavyStun|ağır sersemletir]. Yeteneği basılı tutmak seni [ReadyStance|hazır duruşa] geçirir. Bu yetenek seni [ReadyStance|kan ve kum duruşlarına] geçirebilir. Bu yetenekle kan patlaması oluşturduysan [ReadyStance|kan duruşu], bir düşmanı [HeavyStun|ağır sersemlettiysen] [ReadyStance|kum duruşu] kazanırsın. Mümkün olduğunda bir [Charges|coşku yükü] tüketerek [Hit|vuruşta] kan patlamalarına neden olur, kullanıldığında kum diskleri çıkarır ve otomatik olarak [ReadyStance|kan ve kum duruşuna] geçirir.",
+  "specific": 294
  },
  {
   "name": "Skewer",
@@ -68494,7 +68938,8 @@
   "description_ko": "대상에게 질주하고 내장을 적출하여 [InflictWeakness|약점을 유발]합니다. 대상이 [HeavyStun|강력 기절] 상태면 더 많은 생명력이 영향을 받습니다. 이렇게 [RevealWeakness|약점]이 적용된 적은 [HeavyStun|강력 기절]할 때까지 추가 [InflictWeakness|약점 유발]에 면역이 됩니다. [DualWield|쌍수 장착] 시 사용하면 추가 [RevealWeakness|약점]을 적용합니다.",
   "description_th": "พุ่งเข้าไปคว้านท้องเป้าหมายเพื่อ[InflictWeakness|สร้างจุดอ่อน] โดยจะส่งผลต่อพลังชีวิตในสัดส่วนที่มากขึ้นหากเป้าหมายติด[HeavyStun|สตันหนัก] ศัตรูที่ถูกสร้าง[RevealWeakness|จุดอ่อน]ด้วยวิธีนี้จะมีภูมิคุ้มกันต่อ[InflictWeakness|การสร้างจุดอ่อน]เพิ่มเติมจนกว่าจะติด[HeavyStun|สตันหนัก] หากใช้ขณะ[DualWield|ถืออาวุธคู่] จะสร้าง[RevealWeakness|จุดอ่อน]เพิ่มอีกหนึ่งจุด",
   "description_zh": "衝刺至目標身邊並將其開膛破肚以[InflictWeakness|施加弱點]，處於[HeavyStun|重度暈眩]狀態的目標會有更多生命受到影響。以此方式被施加[RevealWeakness|弱點]的敵人，在受到[HeavyStun|重度暈眩]前對額外[InflictWeakness|施加的弱點]免疫。若在[DualWield|雙持武器]時使用，則額外施加一層[RevealWeakness|弱點]。",
-  "description_tr": "Hedefine atılır ve onu deşerek bir [InflictWeakness|zayıflık uygular]; [HeavyStun|ağır sersemletilmiş] hedeflerin canının daha büyük bir kısmı bundan etkilenir. Bu şekilde [RevealWeakness|zayıflık] uygulanan düşmanlar, [HeavyStun|ağır sersemletilene] kadar ilave [InflictWeakness|uygulanan zayıflıklara] karşı bağışıklıdır. [DualWield|Çift kuşanıyorken] kullanıldığında fazladan bir [RevealWeakness|zayıflık] uygular. "
+  "description_tr": "Hedefine atılır ve onu deşerek bir [InflictWeakness|zayıflık uygular]; [HeavyStun|ağır sersemletilmiş] hedeflerin canının daha büyük bir kısmı bundan etkilenir. Bu şekilde [RevealWeakness|zayıflık] uygulanan düşmanlar, [HeavyStun|ağır sersemletilene] kadar ilave [InflictWeakness|uygulanan zayıflıklara] karşı bağışıklıdır. [DualWield|Çift kuşanıyorken] kullanıldığında fazladan bir [RevealWeakness|zayıflık] uygular. ",
+  "specific": 295
  },
  {
   "name": "Shock and Awe",
@@ -68553,7 +68998,8 @@
   "description_ko": "[Shock|감전]을 적용하여 [Glory|영광]을 축적합니다. [Glory|영광]이 최대치가 되면 일정 시간 동안 무기에 [Lightning|번개] [Buff|버프]가 적용되어, [Melee|근접] [Hit|명중] 시 충전된 볼트가 [Trigger|발동]되고 [Attack|공격] 시 추가 [Lightning|번개] 피해를 획득합니다.",
   "description_th": "Build [Glory] by applying [Shock]. When at maximum [Glory], [Buff] your weapons with [Lightning] for a duration, [Trigger|Triggering] Charged Bolts on [Melee] [Hit] and gaining added [Lightning] damage with [Attack|Attacks].",
   "description_zh": "透過施加[Shock|感電]來累積[Glory|榮耀]。當[Glory|榮耀]達到上限時，為你的武器賦予[Lightning|閃電][Buff|增益]，持續一段時間，在[Melee|近戰][Hit|擊中]時[Trigger|觸發]蓄能雷彈，並使[Attack|攻擊]附加額外[Lightning|閃電]傷害。",
-  "description_tr": "[Shock|Şok] uygulayarak [Glory|görkem] biriktirir. Maksimum [Glory|görkemdeyken] silahlarını bir süreliğine [Lightning|yıldırım] ile [Buff|güçlendirir]; [Melee|yakın dövüş] [Hit|vuruşunda] yüklü oklar [Trigger|tetikler] ve [Attack|saldırılarla] ek [Lightning|yıldırım] hasarı kazandırır."
+  "description_tr": "[Shock|Şok] uygulayarak [Glory|görkem] biriktirir. Maksimum [Glory|görkemdeyken] silahlarını bir süreliğine [Lightning|yıldırım] ile [Buff|güçlendirir]; [Melee|yakın dövüş] [Hit|vuruşunda] yüklü oklar [Trigger|tetikler] ve [Attack|saldırılarla] ek [Lightning|yıldırım] hasarı kazandırır.",
+  "specific": 296
  },
  {
   "name": "Sandblast",
@@ -68618,7 +69064,8 @@
   "description_ko": "[Attack|공격]으로 적을 [Hit|명중]하여 [Glory|영광]을 축적합니다. [Glory|영광]이 최대치일 때, 치명적인 모래 원반을 만듭니다. 모래 원반은 일정 시간 동안 플레이어를 중심으로 움직이며, 일정 간격으로 주변 적들에게 피해를 줍니다. 원반이 주변에 있는 동안 추가 모래 원반을 생성하면 지속시간이 일정 상한까지 연장됩니다.",
   "description_th": "Build [Glory] by [Hit|Hitting] enemies with [Attack|Attacks]. When you have maximum [Glory], whip up a deadly Sand Disk that remains centred on you for a duration, dealing damage to nearby enemies at an interval. Creating additional Sand Disks while the disk is attached to you extends its duration, up to a maximum extension.",
   "description_zh": "透過使用[Attack|攻擊][Hit|擊中]敵人來累積[Glory|榮耀]。當你的[Glory|榮耀]達到上限時，捲起一道致命沙盤，該沙盤會持續環繞你一段時間，每隔一段時間對附近敵人造成傷害。在沙盤附著於你身上期間創造額外沙盤，會延長其持續時間，最高可達延長上限。",
-  "description_tr": "[Attack|Saldırılarla] düşmanlara [Hit|vuruş] yaparak [Glory|görkem] biriktirir. Maksimum [Glory|görkemdeyken] bir süreliğine seni merkez alan ölümcül bir kum diski çıkararak belirli aralıklarla yakındaki düşmanlara hasar verir. Disk sana bağlıyken ek kum diskleri oluşturmak belirli bir sınıra kadar diskin süresini uzatır."
+  "description_tr": "[Attack|Saldırılarla] düşmanlara [Hit|vuruş] yaparak [Glory|görkem] biriktirir. Maksimum [Glory|görkemdeyken] bir süreliğine seni merkez alan ölümcül bir kum diski çıkararak belirli aralıklarla yakındaki düşmanlara hasar verir. Disk sana bağlıyken ek kum diskleri oluşturmak belirli bir sınıra kadar diskin süresini uzatır.",
+  "specific": 297
  },
  {
   "name": "Blood of the Arena",
@@ -68631,7 +69078,7 @@
   "name_ko": "투기장의 피",
   "name_th": "<size:37>{โลหิตแห่งสังเวียน}",
   "name_zh": "競技場之血",
-  "name_tr": "Blood of the Arena",
+  "name_tr": "Arenanın Kanı",
   "id": "Metadata/Items/Gems/SkillGemAscendancyBloodOfTheArena",
   "kind": "active",
   "tier": 0,
@@ -68748,7 +69195,7 @@
   "name_ko": "사구의 모래",
   "name_th": "<size:37>{วาลุกาแห่งเนินทราย}",
   "name_zh": "沙丘之沙",
-  "name_tr": "Sand of the Dunes",
+  "name_tr": "Kum Tepelerinin Kumu",
   "id": "Metadata/Items/Gems/SkillGemAscendancySandOfTheSlums",
   "kind": "active",
   "tier": 0,
@@ -69188,7 +69635,8 @@
    ],
    "exclude": [],
    "adds": []
-  }
+  },
+  "specific": 301
  },
  {
   "name": "Skitterbots",
@@ -69298,7 +69746,8 @@
   "description_ko": "활성화된 동안 직접 사용하는 [Fire|화염] [Spell|주문]이 짧은 시간 동안 솔레라이의 혼백도 출현시킵니다. 이 무적의 혼백은 적을 찾아다니며 플레이어의 혼백화염 스킬을 시전합니다.",
   "description_th": "ขณะที่สกิลนี้ทำงาน [Spell|เวท][Fire|ไฟ]ที่คุณใช้เองจะเรียกวิญญาณแห่งโซเลอร์ไรหนึ่งดวงออกมาเป็นเวลาสั้นๆ วิญญาณเหล่านี้ไม่ได้รับความเสียหาย และจะออกตามหาศัตรูแล้วร่ายเวทไฟวิญญาณของคุณ",
   "description_zh": "啟動期間，由你自身使用的[Fire|火焰][Spell|法術]同時會在短時間內顯現一個索拉萊之魂。這些無敵的靈魂會搜尋敵人並施放你的靈魂之火法術。",
-  "description_tr": "Aktifken, doğrudan kullandığın [Fire|ateş] [Spell|büyüleri] ayrıca kısa süreliğine bir Solerai'ın ruhu ortaya çıkarır. Bu dokunulmaz ruhlar düşmanları arar ve senin Ruh Ateşi büyünü kullanır."
+  "description_tr": "Aktifken, doğrudan kullandığın [Fire|ateş] [Spell|büyüleri] ayrıca kısa süreliğine bir Solerai'ın ruhu ortaya çıkarır. Bu dokunulmaz ruhlar düşmanları arar ve senin Ruh Ateşi büyünü kullanır.",
+  "specific": 298
  },
  {
   "name": "Sand and Death",

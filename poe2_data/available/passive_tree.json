@@ -59988,7 +59988,7 @@
   },
   "15617": {
    "name": "Heavy Drinker",
-   "name_es": " Bebedor empedernido",
+   "name_es": "Bebedor empedernido",
    "name_pt": "Bebedor Voraz",
    "name_fr": "Gros buveur",
    "name_de": "Vieltrinker",
@@ -78532,7 +78532,7 @@
   },
   "7855": {
    "name": "Tattoo of Ngamahu",
-   "name_es": "Tattoo of Ngamahu",
+   "name_es": "Tatuaje de Ngamahu",
    "name_pt": "Tatuagem de Ngamahu",
    "name_fr": "Tattoo of Ngamahu",
    "name_de": "Tätowierung von Ngamahu",
@@ -79510,7 +79510,7 @@
   },
   "61559": {
    "name": "Tattoo of Tasalio",
-   "name_es": "Tattoo of Tasalio",
+   "name_es": "Tatuaje de Tasalio",
    "name_pt": "Tatuagem de Tasalio",
    "name_fr": "Tattoo of Tasalio",
    "name_de": "Tätowierung von Tasalio",
@@ -80285,7 +80285,7 @@
   },
   "30762": {
    "name": "Tattoo of Tawhoa",
-   "name_es": "Tattoo of Tawhoa",
+   "name_es": "Tatuaje de Tawhoa",
    "name_pt": "Tatuagem de Tawhoa",
    "name_fr": "Tattoo of Tawhoa",
    "name_de": "Tätowierung von Tawhoa",
@@ -81251,7 +81251,7 @@
   },
   "61963": {
    "name": "Karui Lesson",
-   "name_es": "Karui Lesson",
+   "name_es": "Lección karui",
    "name_pt": "Lição Karui",
    "name_fr": "Karui Lesson",
    "name_de": "Lektion der Karui",
@@ -83146,7 +83146,7 @@
   },
   "64768": {
    "name": "Goddess of Justice",
-   "name_es": "Goddess of Justice",
+   "name_es": "Diosa de la justicia",
    "name_pt": "Deusa da Justiça",
    "name_fr": "Goddess of Justice",
    "name_de": "Göttin der Gerechtigkeit",
@@ -93293,7 +93293,7 @@
   },
   "52660": {
    "name": "Venom Draught",
-   "name_es": "Venom Draught",
+   "name_es": "Elixir de veneno",
    "name_pt": "Tônico Venenoso",
    "name_fr": "Venom Draught",
    "name_de": "Giftgemisch",
@@ -97022,7 +97022,7 @@
   },
   "22820": {
    "name": "Clan Relics",
-   "name_es": "Clan Relics",
+   "name_es": "Reliquias del clan",
    "name_pt": "Relíquias do Clã",
    "name_fr": "Clan Relics",
    "name_de": "Relikte der Clans",
@@ -97056,7 +97056,7 @@
    "name_ko": "가루칸의 자매들",
    "name_th": "พี่น้องการูคาน",
    "name_zh": "卡洛翰的姐妹",
-   "name_tr": "Sisters of Garukhan",
+   "name_tr": "Garukhan'ın Kardeşleri",
    "id": "QuestFlagRewardPassiveKinarhaShrineActivated",
    "type": "small",
    "ascendancy": null,
@@ -101307,7 +101307,7 @@
    "name_es": "Maestría con armas: Ruina",
    "name_pt": "Domínio com Armas: Ruína",
    "name_fr": "Weapon Mastery: Ruin",
-   "name_de": "Meisterschaft: Waffen – Verderben\r\n",
+   "name_de": "Meisterschaft: Waffen – Verderben",
    "name_ru": "Weapon Mastery: Ruin",
    "name_ja": "武器マスタリー：破滅",
    "name_ko": "무기 숙련: 파탄",
@@ -118485,7 +118485,7 @@
   },
   "45193": {
    "name": "Faster Poison",
-   "name_es": "Daño de veneno",
+   "name_es": "Veneno más rápido",
    "name_pt": "Veneno Mais Rápido",
    "name_fr": "Poison plus rapide",
    "name_de": "Schnelleres Gift",
@@ -134820,7 +134820,7 @@
   },
   "40462": {
    "name": "Faster Poison",
-   "name_es": "Duración del veneno",
+   "name_es": "Veneno más rápido",
    "name_pt": "Veneno Mais Rápido",
    "name_fr": "Poison plus rapide",
    "name_de": "Schnelleres Gift",
@@ -134881,7 +134881,7 @@
   },
   "58915": {
    "name": "Faster Poison",
-   "name_es": "Duración del veneno",
+   "name_es": "Veneno más rápido",
    "name_pt": "Veneno Mais Rápido",
    "name_fr": "Poison plus rapide",
    "name_de": "Schnelleres Gift",
@@ -135621,7 +135621,7 @@
   },
   "32896": {
    "name": "Faster Poison",
-   "name_es": "Duración del veneno",
+   "name_es": "Veneno más rápido",
    "name_pt": "Veneno Mais Rápido",
    "name_fr": "Poison plus rapide",
    "name_de": "Schnelleres Gift",
@@ -144931,7 +144931,7 @@
   },
   "6078": {
    "name": "Faster Poison",
-   "name_es": "Duración del veneno",
+   "name_es": "Veneno más rápido",
    "name_pt": "Veneno Mais Rápido",
    "name_fr": "Poison plus rapide",
    "name_de": "Schnelleres Gift",
@@ -155479,7 +155479,7 @@
   },
   "6030": {
    "name": "Faster Poison",
-   "name_es": "Duración del veneno",
+   "name_es": "Veneno más rápido",
    "name_pt": "Veneno Mais Rápido",
    "name_fr": "Poison plus rapide",
    "name_de": "Schnelleres Gift",
@@ -155510,7 +155510,7 @@
   },
   "2500": {
    "name": "Faster Poison",
-   "name_es": "Duración del veneno",
+   "name_es": "Veneno más rápido",
    "name_pt": "Veneno Mais Rápido",
    "name_fr": "Poison plus rapide",
    "name_de": "Schnelleres Gift",
@@ -156027,7 +156027,7 @@
   },
   "23374": {
    "name": "Faster Poison",
-   "name_es": "Duración del veneno",
+   "name_es": "Veneno más rápido",
    "name_pt": "Veneno Mais Rápido",
    "name_fr": "Poison plus rapide",
    "name_de": "Schnelleres Gift",

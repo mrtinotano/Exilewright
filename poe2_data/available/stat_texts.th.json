@@ -5279,6 +5279,20 @@
  },
  {
   "stats": [
+   "consume_freeze_on_hit_to_inflict_corrupted_blood_%_damage_dealt"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "สกิลที่เสริม [Consume|กลืนกิน]สถานะ [Freeze|แช่แข็ง] บนตัวศัตรูเพื่อสร้าง[CorruptedBlood|โลหิตมลทิน] เท่ากับ {0}% ของ ความเสียหายที่สร้าง",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
    "consume_parry_debuff_on_hit_to_gain_X_frenzy_charges"
   ],
   "rows": [
@@ -12648,6 +12662,30 @@
  },
  {
   "stats": [
+   "support_fire_inhibitor_cold_and_lightning_damage_+%_final_if_you_have_a_fire_infusion"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "สกิลที่เสริม สร้างความเสียหาย [Cold|น้ำแข็ง]และ[Lightning|สายฟ้า] เพิ่มขึ้น อีก {0}% หากคุณมี [ElementalInfusion|ชุบพลังไฟ]",
+    "h": []
+   },
+   {
+    "c": [
+     "#|-1"
+    ],
+    "t": "สกิลที่เสริม สร้างความเสียหาย [Cold|น้ำแข็ง]และ[Lightning|สายฟ้า] ลดลง อีก {0}% หากคุณมี [ElementalInfusion|ชุบพลังไฟ]",
+    "h": [
+     "negate",
+     "1"
+    ]
+   }
+  ]
+ },
+ {
+  "stats": [
    "support_freeze_protection_spirit_cost_freeze_duration_on_self_+%_final"
   ],
   "rows": [
@@ -13564,6 +13602,30 @@
  },
  {
   "stats": [
+   "support_lightning_inhibitor_fire_and_cold_damage_+%_final_if_you_have_a_lightning_infusion"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "สกิลที่เสริม สร้างความเสียหาย [Fire|ไฟ]และ[Cold|น้ำแข็ง] เพิ่มขึ้น อีก {0}% หากคุณมี [ElementalInfusion|ชุบพลังสายฟ้า]",
+    "h": []
+   },
+   {
+    "c": [
+     "#|-1"
+    ],
+    "t": "สกิลที่เสริม สร้างความเสียหาย [Fire|ไฟ]และ[Cold|น้ำแข็ง] ลดลง อีก {0}% หากคุณมี [ElementalInfusion|ชุบพลังสายฟ้า]",
+    "h": [
+     "negate",
+     "1"
+    ]
+   }
+  ]
+ },
+ {
+  "stats": [
    "support_limit_skill_effect_duration_+%_final"
   ],
   "rows": [
@@ -13649,6 +13711,33 @@
     ],
     "t": "คุณ[Recoup|เยียวยา]พลังชีวิต เท่ากับ {0}% ของความเสียหายที่ [Minion|มิเนียน]ที่ถูกเสริม ได้รับด้วยวิธีนี้",
     "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
+   "support_lundaras_gale_base_repeat_interval_ms"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1000"
+    ],
+    "t": "สกิล[Storm|พายุ]ที่เสริม [Trigger|ทริกเกอร์] พายุ (Gale) ทุก {0} วินาที",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "สกิล[Storm|พายุ]ที่เสริม [Trigger|ทริกเกอร์] พายุ (Gale) ทุก {0} วินาที",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
    }
   ]
  },
@@ -14163,6 +14252,30 @@
  },
  {
   "stats": [
+   "support_multiple_arrows_projectile_speed_+%_final"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "สกิลที่เสริม มีความเร็ว[Projectile|โพรเจกไทล์] เพิ่มขึ้น อีก {0}%",
+    "h": []
+   },
+   {
+    "c": [
+     "#|-1"
+    ],
+    "t": "สกิลที่เสริม มีความเร็ว[Projectile|โพรเจกไทล์] ลดลง อีก {0}%",
+    "h": [
+     "negate",
+     "1"
+    ]
+   }
+  ]
+ },
+ {
+  "stats": [
    "support_next_skill_used_from_readied_gains_area_of_effect_+%"
   ],
   "rows": [
@@ -14264,6 +14377,20 @@
  },
  {
   "stats": [
+   "support_on_endurance_charge_gain_next_X_attacks_trigger_seviras_wrath_beam_on_use"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "มอบ[Buff|บัฟ]ที่ทำให้การ[Attack|โจมตี] {0} ครั้งถัดไปของคุณ ทริกเกอร์ ลำแสงจันทร์สีเลือด (Bloodmoon Beams) เมื่อคุณสร้าง [Charges|Power Charge] ด้วยสกิลที่เสริม",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
    "support_on_frenzy_charge_gain_next_X_attacks_trigger_empowered_moonbeam_on_use"
   ],
   "rows": [
@@ -14285,7 +14412,7 @@
     "c": [
      "#"
     ],
-    "t": "Generate a [Charges|Power Charge] with Supported Skills provides a [Buff] that causes your next {0} [Spell] casts to [Trigger] Spark",
+    "t": "การสร้าง [Charges|Power Charge] ด้วยสกิลที่เสริม มอบ[Buff|บัฟ]มอบที่ทำให้การร่าย[Spell|เวท] {0} ครั้งถัดไปของคุณ [Trigger|ทริกเกอร์] ประกายสายฟ้า (Spark)",
     "h": []
    }
   ]
@@ -15616,7 +15743,7 @@
     "c": [
      "#"
     ],
-    "t": "สถานะ [Ignite|Ignite] บนตัวศัตรูที่ติดสถานะ [Shock|ช็อค] จากสกิลที่เสริม จะนำความเสียหาย [Fire|ไฟ] {0}% ไปเสริมเป็น [Lightning|สายฟ้า]",
+    "t": "สถานะ [Ignite|Ignite] บนตัวเป้าหมายที่ติดสถานะ [Shock|ช็อค] จากสกิลที่เสริม สร้างความเสียหาย [Lightning|สายฟ้า] เพิ่มเติม เท่ากับ {0}% ของความเสียหาย [Fire|ไฟ]",
     "h": []
    }
   ]
@@ -120713,7 +120840,7 @@
     "c": [
      "1"
     ],
-    "t": "Conduit of the Stormy Seas creates two Conduits",
+    "t": "สื่อนำพลังแห่งทะเลพายุ (Conduit of the Stormy Seas) สร้างสื่อนำพลัง 2 ชิ้น",
     "h": []
    }
   ]
@@ -133863,7 +133990,7 @@
     "c": [
      "#"
     ],
-    "t": "[Trigger|Triggers] Grasp of Darkness on enemies within {0} metre radius",
+    "t": "[Trigger|ทริกเกอร์] เงื้อมมือมืดมน (Grasp of Darkness) ต่อเป้าหมายในรัศมี {0} เมตร",
     "h": [
      "divide_by_ten_1dp_if_required",
      "1"
@@ -140235,7 +140362,7 @@
      "#",
      "gem_quality"
     ],
-    "t": "{0}% more [Cold] Damage",
+    "t": "เพิ่มความเสียหาย [Cold|น้ำแข็ง] อีก {0}%",
     "h": []
    }
   ],

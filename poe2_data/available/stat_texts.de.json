@@ -5279,6 +5279,20 @@
  },
  {
   "stats": [
+   "consume_freeze_on_hit_to_inflict_corrupted_blood_%_damage_dealt"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Unterstützte Fertigkeiten [Consume|verbrauchen] [Freeze|Einfrieren] bei Gegnern, um [CorruptedBlood|verderbtes Blut] in Höhe von {0}% des verursachten Schadens anzuwenden",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
    "consume_parry_debuff_on_hit_to_gain_X_frenzy_charges"
   ],
   "rows": [
@@ -12648,6 +12662,30 @@
  },
  {
   "stats": [
+   "support_fire_inhibitor_cold_and_lightning_damage_+%_final_if_you_have_a_fire_infusion"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "Unterstützte Fertigkeiten verursachen {0}% mehr [Cold|Kälte]- und [Lightning|Blitz]schaden, wenn Ihr eine [ElementalInfusion|Feuerinfusion] habt",
+    "h": []
+   },
+   {
+    "c": [
+     "#|-1"
+    ],
+    "t": "Unterstützte Fertigkeiten verursachen {0}% weniger [Cold|Kälte]- und [Lightning|Blitz]schaden, wenn Ihr eine [ElementalInfusion|Feuerinfusion] habt",
+    "h": [
+     "negate",
+     "1"
+    ]
+   }
+  ]
+ },
+ {
+  "stats": [
    "support_freeze_protection_spirit_cost_freeze_duration_on_self_+%_final"
   ],
   "rows": [
@@ -13564,6 +13602,30 @@
  },
  {
   "stats": [
+   "support_lightning_inhibitor_fire_and_cold_damage_+%_final_if_you_have_a_lightning_infusion"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "Unterstützte Fertigkeiten verursachen {0}% mehr [Fire|Feuer]- und [Cold|Kälte]schaden, wenn Ihr eine [ElementalInfusion|Blitzinfusion] habt",
+    "h": []
+   },
+   {
+    "c": [
+     "#|-1"
+    ],
+    "t": "Unterstützte Fertigkeiten verursachen {0}% weniger [Fire|Feuer]- und [Cold|Kälte]schaden, wenn Ihr eine [ElementalInfusion|Blitzinfusion] habt",
+    "h": [
+     "negate",
+     "1"
+    ]
+   }
+  ]
+ },
+ {
+  "stats": [
    "support_limit_skill_effect_duration_+%_final"
   ],
   "rows": [
@@ -13649,6 +13711,33 @@
     ],
     "t": "Ihr [Recoup|gewinnt] {0}% des Schadens als Leben wieder, der vom Leben unterstützter [Minion|Kreaturen] auf diese Weise erlitten wurde",
     "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
+   "support_lundaras_gale_base_repeat_interval_ms"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1000"
+    ],
+    "t": "Unterstützte [Storm|Sturm]-Fertigkeiten [Trigger|lösen] jede {0} Sekunde Starkwind aus",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Unterstützte [Storm|Sturm]-Fertigkeiten [Trigger|lösen] alle {0} Sekunden Starkwind aus",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
    }
   ]
  },
@@ -14163,6 +14252,30 @@
  },
  {
   "stats": [
+   "support_multiple_arrows_projectile_speed_+%_final"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "Unterstützte Fertigkeiten haben {0}% mehr [Projectile|Projektil]geschwindigkeit",
+    "h": []
+   },
+   {
+    "c": [
+     "#|-1"
+    ],
+    "t": "Unterstützte Fertigkeiten haben {0}% weniger [Projectile|Projektil]geschwindigkeit",
+    "h": [
+     "negate",
+     "1"
+    ]
+   }
+  ]
+ },
+ {
+  "stats": [
    "support_next_skill_used_from_readied_gains_area_of_effect_+%"
   ],
   "rows": [
@@ -14264,6 +14377,20 @@
  },
  {
   "stats": [
+   "support_on_endurance_charge_gain_next_X_attacks_trigger_seviras_wrath_beam_on_use"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Gewährt eine [Buff|Stärkung], durch die Eure nächsten {0} [Attack|Angriffe] Blutmondstrahlen auslösen, wenn Ihr mit unterstützten Fertigkeiten eine [Charges|Widerstands-Ladung] generiert",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
    "support_on_frenzy_charge_gain_next_X_attacks_trigger_empowered_moonbeam_on_use"
   ],
   "rows": [
@@ -14285,7 +14412,7 @@
     "c": [
      "#"
     ],
-    "t": "Generate a [Charges|Power Charge] with Supported Skills provides a [Buff] that causes your next {0} [Spell] casts to [Trigger] Spark",
+    "t": "Das Generieren einer [Charges|Energie-Ladung] mit unterstützten Fertigkeiten gewährt eine [Buff|Stärkung], durch die Eure nächsten {0} [Spell|Zauber] Funken [Trigger|auslösen]",
     "h": []
    }
   ]
@@ -120714,7 +120841,7 @@
     "c": [
      "1"
     ],
-    "t": "Conduit of the Stormy Seas creates two Conduits",
+    "t": "Leitung der Stürmischen See erzeugt zwei Leitungen",
     "h": []
    }
   ]
@@ -140236,7 +140363,7 @@
      "#",
      "gem_quality"
     ],
-    "t": "{0}% more [Cold] Damage",
+    "t": "{0}% mehr [Cold|Kälte]schaden",
     "h": []
    }
   ],

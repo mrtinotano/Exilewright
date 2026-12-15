@@ -21683,7 +21683,7 @@
    "name_de": "Runengeschmiedete mehrschichtige Rüstung",
    "name_ru": "Руннокованый доспех рубаки",
    "name_ja": "ルーンフォージの重装のアーマー",
-   "name_ko": "룬벼림 처형자 방어구",
+   "name_ko": "룬벼림 과중한 방어구",
    "name_th": "Runeforged Overclad Armour",
    "name_zh": "符鍛超載護甲",
    "name_tr": "Ründövümlü Katil Zırhlı Ceketi",
@@ -22019,7 +22019,7 @@
    "name_de": "Runengeschmiedeter Kalkulatorrock",
    "name_ru": "Руннокованый плащ мучителя",
    "name_ja": "ルーンフォージの審判者のジャケット",
-   "name_ko": "룬벼림 고통 재킷",
+   "name_ko": "룬벼림 청산인 재킷",
    "name_th": "Runeforged Reckoner Jacket",
    "name_zh": "符鍛制裁者外衣",
    "name_tr": "Ründövümlü İşkence Ceketi",
@@ -22033,7 +22033,7 @@
    "name_de": "Runengeschmiedete Schattengewandung",
    "name_ru": "Руннокованое одеяние праведника",
    "name_ja": "ルーンフォージの影の服",
-   "name_ko": "룬벼림 헌신자 의복",
+   "name_ko": "룬벼림 그늘진 의복",
    "name_th": "Runeforged Umbral Garb",
    "name_zh": "符鍛虔誠裝束",
    "name_tr": "Ründövümlü Dindar Kıyafeti",
@@ -25022,6 +25022,20 @@
    "class": "Targes"
   },
   {
+   "name": "Runeforged Grand Targe",
+   "name_es": "Targe grandioso forjado con runas",
+   "name_pt": "Tarja Imponente Runiforjado",
+   "name_fr": "Targe majestueuse runeforgée",
+   "name_de": "Runengeschmiedete Große Tartsche",
+   "name_ru": "Руннокованый великолепный тарджет",
+   "name_ja": "ルーンフォージの大いなるタージ",
+   "name_ko": "룬벼림 우수한 타지",
+   "name_th": "Runeforged Grand Targe",
+   "name_zh": "符鍛宏偉圓盾",
+   "name_tr": "<if:possessive>{Ründövümlü Büyük Targesi}<else>{Ründövümlü Büyük Targe}",
+   "class": "Targes"
+  },
+  {
    "name": "Runeforged Blazon Crest Shield",
    "name_es": "Escudo heráldico con blasón forjado con runas",
    "name_pt": "Escudo-brasão Heráldico Runiforjado",
@@ -25327,6 +25341,20 @@
    "name_th": "Runeforged Ornate Buckler",
    "name_zh": "符鍛華麗輕盾",
    "name_tr": "<if:possessive>{Ründövümlü İşlemeli Küçük Kalkanı}<else>{Ründövümlü İşlemeli Küçük Kalkan}",
+   "class": "Bucklers"
+  },
+  {
+   "name": "Runeforged Aegis Buckler",
+   "name_es": "Broquel de égida forjado con runas",
+   "name_pt": "Broquel-égide Runiforjado",
+   "name_fr": "Bocle égide runeforgé",
+   "name_de": "Runengeschmiedeter Ägis-Faustschild",
+   "name_ru": "Руннокованый баклер эгиды",
+   "name_ja": "ルーンフォージのイージスバックラー",
+   "name_ko": "룬벼림 비호 버클러",
+   "name_th": "Runeforged Aegis Buckler",
+   "name_zh": "符鍛神禦輕盾",
+   "name_tr": "<if:possessive>{Ründövümlü Koruyucu Küçük Kalkanı}<else>{Ründövümlü Koruyucu Küçük Kalkan}",
    "class": "Bucklers"
   },
   {
@@ -31057,15 +31085,15 @@
   },
   {
    "name": "Compound Fracture",
-   "name_es": "Ruptura",
-   "name_pt": "Ruptura",
-   "name_fr": "Rupture",
-   "name_de": "Aufreißen",
+   "name_es": "Fractura compuesta",
+   "name_pt": "Fratura Exposta",
+   "name_fr": "Fracture ouverte",
+   "name_de": "Offene Fraktur",
    "name_ru": "Разрывание",
-   "name_ja": "裂傷",
-   "name_ko": "파열",
-   "name_th": "Rupture",
-   "name_zh": "殘破",
+   "name_ja": "複雑骨折",
+   "name_ko": "복합 분열",
+   "name_th": "Compound Fracture",
+   "name_zh": "破裂累積",
    "name_tr": "Yırtılma",
    "class": "Support Gems"
   },
@@ -31119,7 +31147,7 @@
    "name_de": "Zusammenfluss der Elemente",
    "name_ru": "Слияние стихий",
    "name_ja": "元素コンフルエンス",
-   "name_ko": "원소 융합",
+   "name_ko": "원소 합일",
    "name_th": "Elemental Confluence",
    "name_zh": "元素匯流",
    "name_tr": "Elemental Kavuşum",
@@ -38658,6 +38686,20 @@
    "class": "Support Gems"
   },
   {
+   "name": "Fire Inhibitor",
+   "name_es": "Inhibidor de fuego",
+   "name_pt": "Inibidora de Fogo",
+   "name_fr": "Inhibiteur de feu",
+   "name_de": "Feuerinhibitor",
+   "name_ru": "Ингибитор огня",
+   "name_ja": "ファイヤー消費抑制",
+   "name_ko": "화염 억제자",
+   "name_th": "Fire Inhibitor",
+   "name_zh": "火焰抑制",
+   "name_tr": "Ateş Engelleyici",
+   "class": "Support Gems"
+  },
+  {
    "name": "Cold Inhibitor",
    "name_es": "Inhibidor de hielo",
    "name_pt": "Inibidora de Frio",
@@ -38669,6 +38711,20 @@
    "name_th": "Cold Inhibitor",
    "name_zh": "冰冷抑制",
    "name_tr": "Soğuk Engelleyici",
+   "class": "Support Gems"
+  },
+  {
+   "name": "Lightning Inhibitor",
+   "name_es": "Inhibidor de rayo",
+   "name_pt": "Inibidora Elétrica",
+   "name_fr": "Inhibiteur de foudre",
+   "name_de": "Blitzinhibitor",
+   "name_ru": "Ингибитор молнии",
+   "name_ja": "ライトニング消費抑制",
+   "name_ko": "번개 억제자",
+   "name_th": "Lightning Inhibitor",
+   "name_zh": "閃電抑制",
+   "name_tr": "Yıldırım Engelleyici",
    "class": "Support Gems"
   },
   {
@@ -44034,6 +44090,34 @@
    "class": "Augment"
   },
   {
+   "name": "Legacy of Greentusk",
+   "name_es": "Legado de Colmillo verde",
+   "name_pt": "Legado de Presa Verde",
+   "name_fr": "Legacy of Greentusk",
+   "name_de": "Vermächtnis: Grüner Stoßzahn",
+   "name_ru": "Наследие Зелёного бивня",
+   "name_ja": "グリーンタスクの遺産",
+   "name_ko": "초록엄니의 유산",
+   "name_th": "มรดกแห่ง Greentusk",
+   "name_zh": "傳承．綠獠牙",
+   "name_tr": "Yeşildiş Mirası",
+   "class": "Augment"
+  },
+  {
+   "name": "Legacy of Bluetongue",
+   "name_es": "Legado de Lengua azul",
+   "name_pt": "Legado de Língua Azul",
+   "name_fr": "Legacy of Bluetongue",
+   "name_de": "Vermächtnis: Blauzunge",
+   "name_ru": "Наследие Синего языка",
+   "name_ja": "青い舌の遺産",
+   "name_ko": "푸른혀의 유산",
+   "name_th": "มรดกแห่ง Bluetongue",
+   "name_zh": "傳承．藍舌",
+   "name_tr": "Mavidil Mirası",
+   "class": "Augment"
+  },
+  {
    "name": "Legacy of Redbeak",
    "name_es": "Legado de Pico rojo",
    "name_pt": "Legado de Ponta Vermelha",
@@ -45403,6 +45487,20 @@
    "name_th": "Runemastered Scalper's Jacket",
    "name_zh": "符煉投機者外衣",
    "name_tr": "Rün Ustalığı Karaborsacı Ceketi",
+   "class": "Body Armours"
+  },
+  {
+   "name": "Runemastered Torment Jacket",
+   "name_es": "Chaqueta de tormento perfeccionada con runas",
+   "name_pt": "Jaqueta do Tormento Runimor",
+   "name_fr": "Runemastered Torment Jacket",
+   "name_de": "Runenveredelter Folterrock",
+   "name_ru": "Рунномастерский плащ мучителя",
+   "name_ja": "ルーンマスターの苦痛のジャケット",
+   "name_ko": "룬숙련 고통 재킷",
+   "name_th": "Runemastered Torment Jacket",
+   "name_zh": "符煉苦難外衣",
+   "name_tr": "Rün Ustalığı İşkence Ceketi",
    "class": "Body Armours"
   },
   {
@@ -47912,6 +48010,20 @@
    "class": "Support Gems"
   },
   {
+   "name": "Hyrri's Draw",
+   "name_es": "Tensión de Hyrri",
+   "name_pt": "Disparo de Hyrri",
+   "name_fr": "Volée d'Hyrri",
+   "name_de": "Hyrris Schuss",
+   "name_ru": "Натяг Хайрри",
+   "name_ja": "ハイリの引き",
+   "name_ko": "하이리의 당기기",
+   "name_th": "Hyrri's Draw",
+   "name_zh": "西里的牽引",
+   "name_tr": "Hyrri'nin Çekişi",
+   "class": "Support Gems"
+  },
+  {
    "name": "Pinned",
    "name_es": "Retenido",
    "name_pt": "Aprisionamento",
@@ -48332,6 +48444,20 @@
    "class": "Skill Gems"
   },
   {
+   "name": "Lundara's Gale",
+   "name_es": "Vendaval de Lundara",
+   "name_pt": "Ventania de Lundara",
+   "name_fr": "Vent violent de Lundara",
+   "name_de": "Lundaras Starkwind",
+   "name_ru": "Порыв Лундары",
+   "name_ja": "ルンダラの失踪",
+   "name_ko": "룬다라의 강풍",
+   "name_th": "Lundara's Gale",
+   "name_zh": "倫達之風",
+   "name_tr": "Lundara'nın Rüzgârı",
+   "class": "Support Gems"
+  },
+  {
    "name": "Impaling Blade II",
    "name_es": "Filo empalador II",
    "name_pt": "Lâmina Empaladora II",
@@ -48508,7 +48634,7 @@
    "name_ru": "Шёпот проклятых",
    "name_ja": "ウィスパーオブダムド",
    "name_ko": "저주받은 자의 속삭임",
-   "name_th": "<size:37>{เสียงกระซิบของผู้ต้องสาป}",
+   "name_th": "<size:37>{เสียงกระซิบผู้ต้องสาป}",
    "name_zh": "詛亡低語",
    "name_tr": "Lanetlilerin Fısıltıları",
    "class": "Skill Gems"
@@ -48962,6 +49088,34 @@
    "class": "Stackable Currency"
   },
   {
+   "name": "Sevira's First Signet",
+   "name_es": "Primer sello de Sevira",
+   "name_pt": "Primeiro Sinete de Sevira",
+   "name_fr": "Première chevalière de Sévira",
+   "name_de": "Seviras erstes Siegel",
+   "name_ru": "Первая печатка Севиры",
+   "name_ja": "セヴィラの第一の印章",
+   "name_ko": "세비라의 첫 번째 인장",
+   "name_th": "แหวนตราเซวิร่าวงแรก",
+   "name_zh": "瑟薇拉的第一圖印",
+   "name_tr": "Sevira'nın İlk Mührü",
+   "class": "Quest Items"
+  },
+  {
+   "name": "Sevira's Second Signet",
+   "name_es": "Segundo sello de Sevira",
+   "name_pt": "Segundo Sinete de Sevira",
+   "name_fr": "Deuxième chevalière de Sévira",
+   "name_de": "Seviras zweites Siegel",
+   "name_ru": "Вторая печатка Севиры",
+   "name_ja": "セヴィラの第二の印章",
+   "name_ko": "세비라의 두 번째 인장",
+   "name_th": "แหวนตราเซวิร่าวงที่สอง",
+   "name_zh": "瑟薇拉的第二圖印",
+   "name_tr": "Sevira'nın İkinci Mührü",
+   "class": "Quest Items"
+  },
+  {
    "name": "Sevira's Third Signet",
    "name_es": "Tercer sello de Sevira",
    "name_pt": "Terceiro Sinete de Sevira",
@@ -48974,6 +49128,34 @@
    "name_zh": "瑟薇拉的第三圖印",
    "name_tr": "Sevira'nın Üçüncü Mührü",
    "class": "Quest Items"
+  },
+  {
+   "name": "Sevira's First Signet",
+   "name_es": "Primer sello de Sevira",
+   "name_pt": "Primeiro Sinete de Sevira",
+   "name_fr": "Première chevalière de Sévira",
+   "name_de": "Seviras erstes Siegel",
+   "name_ru": "Первая печатка Севиры",
+   "name_ja": "セヴィラの第一の印章",
+   "name_ko": "세비라의 첫 번째 인장",
+   "name_th": "แหวนตราเซวิร่าวงแรก",
+   "name_zh": "瑟薇拉的第一圖印",
+   "name_tr": "Sevira'nın İlk Mührü",
+   "class": "Pinnacle Keys"
+  },
+  {
+   "name": "Sevira's Second Signet",
+   "name_es": "Segundo sello de Sevira",
+   "name_pt": "Segundo Sinete de Sevira",
+   "name_fr": "Deuxième chevalière de Sévira",
+   "name_de": "Seviras zweites Siegel",
+   "name_ru": "Вторая печатка Севиры",
+   "name_ja": "セヴィラの第二の印章",
+   "name_ko": "세비라의 두 번째 인장",
+   "name_th": "แหวนตราเซวิร่าวงที่สอง",
+   "name_zh": "瑟薇拉的第二圖印",
+   "name_tr": "Sevira'nın İkinci Mührü",
+   "class": "Pinnacle Keys"
   },
   {
    "name": "Sevira's Third Signet",
@@ -49032,6 +49214,20 @@
    "class": "Support Gems"
   },
   {
+   "name": "Sevira's Malice",
+   "name_es": "Malicia de Sevira",
+   "name_pt": "Maldade de Sevira",
+   "name_fr": "Malfaisance de Sévira",
+   "name_de": "Seviras Bosheit",
+   "name_ru": "Злоба Севиры",
+   "name_ja": "セヴィラの悪意",
+   "name_ko": "세비라의 적의",
+   "name_th": "Sevira's Malice",
+   "name_zh": "瑟薇拉的怨恨",
+   "name_tr": "Sevira'nın Garazı",
+   "class": "Support Gems"
+  },
+  {
    "name": "Duplicity",
    "name_es": "Duplicidad",
    "name_pt": "Duplicidade",
@@ -49071,6 +49267,20 @@
    "name_th": "Explosive Retreat",
    "name_zh": "炸裂撤離",
    "name_tr": "Patlayıcı Geri Çekilme",
+   "class": "Support Gems"
+  },
+  {
+   "name": "Greatwolf's Bane",
+   "name_es": "Perdición del Gran Lobo",
+   "name_pt": "Perdição do Grande Lobo",
+   "name_fr": "Fléau du Grand loup",
+   "name_de": "Fluch des Großwolfs",
+   "name_ru": "Greatwolf's Bane",
+   "name_ja": "大狼の災厄",
+   "name_ko": "위대한 늑대의 파멸",
+   "name_th": "Greatwolf's Bane",
+   "name_zh": "巨狼之災",
+   "name_tr": "Greatwolf's Bane",
    "class": "Support Gems"
   },
   {
@@ -49127,6 +49337,20 @@
    "name_th": "Calculated Traps",
    "name_zh": "精心設陷",
    "name_tr": "Calculated Traps",
+   "class": "Support Gems"
+  },
+  {
+   "name": "Silas' Hunger",
+   "name_es": "Hambre de Silas",
+   "name_pt": "Fome de Silas",
+   "name_fr": "Voracité de Silas",
+   "name_de": "Silas Hunger",
+   "name_ru": "Голод Сайласа",
+   "name_ja": "サイラスの飢え",
+   "name_ko": "실라스의 굶주림",
+   "name_th": "Silas' Hunger",
+   "name_zh": "賽拉斯的饑渴",
+   "name_tr": "Silas' Hunger",
    "class": "Support Gems"
   },
   {
@@ -49263,7 +49487,7 @@
    "name_de": "Elementarentladung",
    "name_ru": "Elemental Discharge",
    "name_ja": "エレメンタルディスチャージ",
-   "name_ko": "Elemental Discharge",
+   "name_ko": "원소 방출",
    "name_th": "<size:37>{ระเบิดพลังธาตุ}",
    "name_zh": "元素解放",
    "name_tr": "Elemental Discharge",
@@ -49277,7 +49501,7 @@
    "name_de": "Knochensplitter",
    "name_ru": "Bone Shrapnel",
    "name_ja": "ボーンシュラプネル",
-   "name_ko": "Bone Shrapnel",
+   "name_ko": "뼈 파편",
    "name_th": "<size:37>{ระเบิดสะเก็ดกระดูก}",
    "name_zh": "骨片爆炸",
    "name_tr": "Bone Shrapnel",
@@ -49285,15 +49509,15 @@
   },
   {
    "name": "Accelerated Growth",
-   "name_es": "Accelerated Growth",
-   "name_pt": "Accelerated Growth",
+   "name_es": "Crecimiento acelerado ",
+   "name_pt": "Crescimento Acelerado",
    "name_fr": "Accelerated Growth",
    "name_de": "Accelerated Growth",
    "name_ru": "Accelerated Growth",
-   "name_ja": "Accelerated Growth",
-   "name_ko": "Accelerated Growth",
-   "name_th": "Accelerated Growth",
-   "name_zh": "Accelerated Growth",
+   "name_ja": "成長の加速",
+   "name_ko": "가속된 성장",
+   "name_th": "<size:37>{เร่งโต}",
+   "name_zh": "飛速生長",
    "name_tr": "Accelerated Growth",
    "class": "Skill Gems"
   },
@@ -49305,7 +49529,7 @@
    "name_de": "Krater",
    "name_ru": "Crater",
    "name_ja": "クレーター",
-   "name_ko": "Crater",
+   "name_ko": "분화구",
    "name_th": "<size:37>{หลุมอุกกาบาต}",
    "name_zh": "隕坑衝擊",
    "name_tr": "Crater",

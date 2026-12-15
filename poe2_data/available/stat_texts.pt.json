@@ -5283,6 +5283,20 @@
  },
  {
   "stats": [
+   "consume_freeze_on_hit_to_inflict_corrupted_blood_%_damage_dealt"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Habilidades reforçadas [Consume|consomem] [Freeze|congelamentos] nos inimigos para infligir [CorruptedBlood|Sangue Corrompido] equivalente a {0}% do dano causado",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
    "consume_parry_debuff_on_hit_to_gain_X_frenzy_charges"
   ],
   "rows": [
@@ -12652,6 +12666,30 @@
  },
  {
   "stats": [
+   "support_fire_inhibitor_cold_and_lightning_damage_+%_final_if_you_have_a_fire_infusion"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "Habilidades reforçadas causam +{0}% de dano de [Cold|frio] e [Lightning|elétrico] se você tiver uma [ElementalInfusion|Infusão Quente]",
+    "h": []
+   },
+   {
+    "c": [
+     "#|-1"
+    ],
+    "t": "Habilidades reforçadas causam -{0}% de dano de [Cold|frio] e [Lightning|elétrico] se você tiver uma [ElementalInfusion|Infusão Quente]",
+    "h": [
+     "negate",
+     "1"
+    ]
+   }
+  ]
+ },
+ {
+  "stats": [
    "support_freeze_protection_spirit_cost_freeze_duration_on_self_+%_final"
   ],
   "rows": [
@@ -13568,6 +13606,30 @@
  },
  {
   "stats": [
+   "support_lightning_inhibitor_fire_and_cold_damage_+%_final_if_you_have_a_lightning_infusion"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "Habilidades reforçadas causam +{0}% de dano de [Fire|fogo] e [Cold|frio] se você tiver uma [ElementalInfusion|Infusão Elétrica]",
+    "h": []
+   },
+   {
+    "c": [
+     "#|-1"
+    ],
+    "t": "Habilidades reforçadas causam -{0}% de dano de [Fire|fogo] e [Cold|frio] se você tiver uma [ElementalInfusion|Infusão Elétrica]",
+    "h": [
+     "negate",
+     "1"
+    ]
+   }
+  ]
+ },
+ {
+  "stats": [
    "support_limit_skill_effect_duration_+%_final"
   ],
   "rows": [
@@ -13653,6 +13715,33 @@
     ],
     "t": "Você [Recoup|recupera] como vida {0}% do dano causado desta forma à vida dos [Minion|lacaios] reforçados",
     "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
+   "support_lundaras_gale_base_repeat_interval_ms"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1000"
+    ],
+    "t": "Habilidades de [Storm|tempestade] reforçadas [Trigger|ativam] Ventania a cada {0} s",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Habilidades de [Storm|tempestade] reforçadas [Trigger|ativam] Ventania a cada {0} s",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
    }
   ]
  },
@@ -14167,6 +14256,30 @@
  },
  {
   "stats": [
+   "support_multiple_arrows_projectile_speed_+%_final"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "Habilidades reforçadas têm +{0}% de velocidade de [Projectile|projétil]",
+    "h": []
+   },
+   {
+    "c": [
+     "#|-1"
+    ],
+    "t": "Habilidades reforçadas têm -{0}% de velocidade de [Projectile|projétil]",
+    "h": [
+     "negate",
+     "1"
+    ]
+   }
+  ]
+ },
+ {
+  "stats": [
    "support_next_skill_used_from_readied_gains_area_of_effect_+%"
   ],
   "rows": [
@@ -14268,6 +14381,20 @@
  },
  {
   "stats": [
+   "support_on_endurance_charge_gain_next_X_attacks_trigger_seviras_wrath_beam_on_use"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Concede um [Buff|bônus] que faz com que seus próximos {0} [Attack|ataques] ativem Raios da Lua de Sangue ao gerar uma [Charges|carga de tolerância] com habilidades reforçadas",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
    "support_on_frenzy_charge_gain_next_X_attacks_trigger_empowered_moonbeam_on_use"
   ],
   "rows": [
@@ -14289,7 +14416,7 @@
     "c": [
      "#"
     ],
-    "t": "Generate a [Charges|Power Charge] with Supported Skills provides a [Buff] that causes your next {0} [Spell] casts to [Trigger] Spark",
+    "t": "Gerar uma [Charges|carga de poder] com habilidades reforçadas concede um [Buff|bônus] que faz com que suas próximas {0} conjurações de [Spell|magia] [Trigger|ativem] Centelha",
     "h": []
    }
   ]
@@ -15974,18 +16101,46 @@
    {
     "c": [
      "1|99",
+     "1000"
+    ],
+    "t": "Habilidades reforçadas têm {0}% de chance [Trigger|ativar] Lâmina Enterrada ao [Hit|atingir], limitado a uma vez por segundo",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "2"
+    ]
+   },
+   {
+    "c": [
+     "1|99",
      "#"
     ],
-    "t": "Habilidades reforçadas têm {0}% de chance [Trigger|ativar] Lâmina Enterrada ao [Hit|atingir]",
-    "h": []
+    "t": "Habilidades reforçadas têm {0}% de chance [Trigger|ativar] Lâmina Enterrada ao [Hit|atingir], limitado a uma vez a cada {0} s",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "2"
+    ]
+   },
+   {
+    "c": [
+     "100|#",
+     "1000"
+    ],
+    "t": "Habilidades reforçadas [Trigger|ativam] Lâmina Enterrada ao [Hit|atingir], limitado a uma vez por segundo",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "2"
+    ]
    },
    {
     "c": [
      "100|#",
      "#"
     ],
-    "t": "Habilidades reforçadas [Trigger|ativam] Lâmina Enterrada ao [Hit|atingir]",
-    "h": []
+    "t": "Habilidades reforçadas [Trigger|ativam] Lâmina Enterrada ao [Hit|atingir], limitado a uma vez a cada {1} s",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "2"
+    ]
    }
   ]
  },
@@ -120694,7 +120849,7 @@
     "c": [
      "1"
     ],
-    "t": "Conduit of the Stormy Seas creates two Conduits",
+    "t": "Condutor dos Mares Revoltos criam dois condutores",
     "h": []
    }
   ]

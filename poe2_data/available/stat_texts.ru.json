@@ -5282,6 +5282,20 @@
  },
  {
   "stats": [
+   "consume_freeze_on_hit_to_inflict_corrupted_blood_%_damage_dealt"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Усиленные умения [Consume|поглощают] [Freeze|заморозку] на врагах и накладывают [CorruptedBlood|оскверненную кровь] в размере {0}% от нанесенного урона",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
    "consume_parry_debuff_on_hit_to_gain_X_frenzy_charges"
   ],
   "rows": [
@@ -12651,6 +12665,30 @@
  },
  {
   "stats": [
+   "support_fire_inhibitor_cold_and_lightning_damage_+%_final_if_you_have_a_fire_infusion"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "Усиленные умения наносят на {0}% больше урона от [Cold|холода] и [Lightning|молнии], если у вас есть [ElementalInfusion|насыщение огнем]",
+    "h": []
+   },
+   {
+    "c": [
+     "#|-1"
+    ],
+    "t": "Усиленные умения наносят на {0}% меньше урона от [Cold|холода] и [Lightning|молнии], если у вас есть [ElementalInfusion|насыщение огнем]",
+    "h": [
+     "negate",
+     "1"
+    ]
+   }
+  ]
+ },
+ {
+  "stats": [
    "support_freeze_protection_spirit_cost_freeze_duration_on_self_+%_final"
   ],
   "rows": [
@@ -13567,6 +13605,30 @@
  },
  {
   "stats": [
+   "support_lightning_inhibitor_fire_and_cold_damage_+%_final_if_you_have_a_lightning_infusion"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "Усиленные умения наносят на {0}% больше урона от [Cold|холода] и [Fire|огня], если у вас есть [ElementalInfusion|насыщение молнией]",
+    "h": []
+   },
+   {
+    "c": [
+     "#|-1"
+    ],
+    "t": "Усиленные умения наносят на {0}% меньше урона от [Cold|холода] и [Fire|огня], если у вас есть [ElementalInfusion|насыщение молнией]",
+    "h": [
+     "negate",
+     "1"
+    ]
+   }
+  ]
+ },
+ {
+  "stats": [
    "support_limit_skill_effect_duration_+%_final"
   ],
   "rows": [
@@ -13652,6 +13714,33 @@
     ],
     "t": "Вы [Recoup|восполняете] {0}% от урона, нанесенного таким образом здоровью усиленных [Minion|приспешников] в виде здоровья",
     "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
+   "support_lundaras_gale_base_repeat_interval_ms"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1000"
+    ],
+    "t": "Усиленные умения [Storm|бури] [Trigger|вызывают срабатывание] Порыва каждую {0} секунду",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Усиленные умения [Storm|бури] [Trigger|вызывают срабатывание] Порыва каждые {0} секунд(-ы)",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
    }
   ]
  },
@@ -14166,6 +14255,30 @@
  },
  {
   "stats": [
+   "support_multiple_arrows_projectile_speed_+%_final"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "Усиленные умения имеют на {0}% больше скорости [Projectile|снарядов]",
+    "h": []
+   },
+   {
+    "c": [
+     "#|-1"
+    ],
+    "t": "Усиленные умения имеют на {0}% меньше скорости [Projectile|снарядов]",
+    "h": [
+     "negate",
+     "1"
+    ]
+   }
+  ]
+ },
+ {
+  "stats": [
    "support_next_skill_used_from_readied_gains_area_of_effect_+%"
   ],
   "rows": [
@@ -14261,6 +14374,20 @@
      "2|#"
     ],
     "t": "По создаваемым усиленными умениями объектам можно нанести [Hit|удар] {0:+d} раз(-а)",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
+   "support_on_endurance_charge_gain_next_X_attacks_trigger_seviras_wrath_beam_on_use"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Дарует [Buff|положительный эффект], заставлющий {0} ваши следующие [Attack|атаки] вызвать Лучи кровавой луны, когда вы получаете [Charges|заряд выносливости] усиленными умениями",
     "h": []
    }
   ]

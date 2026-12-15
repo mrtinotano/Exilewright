@@ -5279,6 +5279,20 @@
  },
  {
   "stats": [
+   "consume_freeze_on_hit_to_inflict_corrupted_blood_%_damage_dealt"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Les Aptitudes modifiées [Consume|Consomment] le [Freeze|Gel] affectant les ennemis pour infliger une quantité de [CorruptedBlood|Sang corrompu] équivalente à {0}% des Dégâts infligés",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
    "consume_parry_debuff_on_hit_to_gain_X_frenzy_charges"
   ],
   "rows": [
@@ -12648,6 +12662,30 @@
  },
  {
   "stats": [
+   "support_fire_inhibitor_cold_and_lightning_damage_+%_final_if_you_have_a_fire_infusion"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "Les Aptitudes modifiées infligent {0}% Davantage de Dégâts de [Cold|Froid] et de [Lightning|Foudre] si vous avez une [ElementalInfusion|Infusion de Feu]",
+    "h": []
+   },
+   {
+    "c": [
+     "#|-1"
+    ],
+    "t": "Les Aptitudes modifiées ont {0}% de Perte de Dégâts de [Cold|Froid] et de [Lightning|Foudre] si vous avez une [ElementalInfusion|Infusion de Feu]",
+    "h": [
+     "negate",
+     "1"
+    ]
+   }
+  ]
+ },
+ {
+  "stats": [
    "support_freeze_protection_spirit_cost_freeze_duration_on_self_+%_final"
   ],
   "rows": [
@@ -13564,6 +13602,30 @@
  },
  {
   "stats": [
+   "support_lightning_inhibitor_fire_and_cold_damage_+%_final_if_you_have_a_lightning_infusion"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "Les Aptitudes modifiées infligent {0}% Davantage de Dégâts de [Fire|Feu] et de [Cold|Froid] si vous avez une [ElementalInfusion|Infusion de Foudre]",
+    "h": []
+   },
+   {
+    "c": [
+     "#|-1"
+    ],
+    "t": "Les Aptitudes modifiées ont {0}% de Perte de Dégâts de [Fire|Feu] et de [Cold|Froid] si vous avez une [ElementalInfusion|Infusion de Foudre]",
+    "h": [
+     "negate",
+     "1"
+    ]
+   }
+  ]
+ },
+ {
+  "stats": [
    "support_limit_skill_effect_duration_+%_final"
   ],
   "rows": [
@@ -13649,6 +13711,33 @@
     ],
     "t": "Vous [Recoup|Recouvrez] {0}% des Dégâts ainsi subis par la Vie des [Minion|Créatures] sous forme de Vie",
     "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
+   "support_lundaras_gale_base_repeat_interval_ms"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1000"
+    ],
+    "t": "Supported [Storm] Skills [Trigger] Gale every {0} second",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Supported [Storm] Skills [Trigger] Gale every {0} seconds",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
    }
   ]
  },
@@ -14163,6 +14252,30 @@
  },
  {
   "stats": [
+   "support_multiple_arrows_projectile_speed_+%_final"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "Les Aptitudes modifiées ont {0}% Davantage de Vitesse des [Projectile|Projectiles]",
+    "h": []
+   },
+   {
+    "c": [
+     "#|-1"
+    ],
+    "t": "Les Aptitudes modifiées ont {0}% de Perte de Vitesse des [Projectile|Projectiles]",
+    "h": [
+     "negate",
+     "1"
+    ]
+   }
+  ]
+ },
+ {
+  "stats": [
    "support_next_skill_used_from_readied_gains_area_of_effect_+%"
   ],
   "rows": [
@@ -14258,6 +14371,20 @@
      "2|#"
     ],
     "t": "Les Objets créés par les Aptitudes modifiées peuvent être [Hit|Touchés] {0:+d} fois",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
+   "support_on_endurance_charge_gain_next_X_attacks_trigger_seviras_wrath_beam_on_use"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Confère un [Buff|Effet bénéfique] qui permet à vos {0} prochaines [Attack|Attaques] de déclencher des Rayons de la lune de sang lorsque vous générez une [Charges|Charge d'endurance] avec les Aptitudes modifiées",
     "h": []
    }
   ]

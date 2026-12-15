@@ -5279,6 +5279,20 @@
  },
  {
   "stats": [
+   "consume_freeze_on_hit_to_inflict_corrupted_blood_%_damage_dealt"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "サポートされたスキルは敵に付与した[Freeze|凍結]を[Consume|消費]し、与えたダメージの{0}%と同量の[CorruptedBlood|穢れた血]を付与する",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
    "consume_parry_debuff_on_hit_to_gain_X_frenzy_charges"
   ],
   "rows": [
@@ -12648,6 +12662,30 @@
  },
  {
   "stats": [
+   "support_fire_inhibitor_cold_and_lightning_damage_+%_final_if_you_have_a_fire_infusion"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "[ElementalInfusion|ファイヤーインフュージョン]を持っている場合サポートされたスキルは[Cold|冷気]および[Lightning|雷]ダメージが{0}%上昇する",
+    "h": []
+   },
+   {
+    "c": [
+     "#|-1"
+    ],
+    "t": "[ElementalInfusion|ファイヤーインフュージョン]を持っている場合サポートされたスキルは[Cold|冷気]および[Lightning|雷]ダメージが{0}%低下する",
+    "h": [
+     "negate",
+     "1"
+    ]
+   }
+  ]
+ },
+ {
+  "stats": [
    "support_freeze_protection_spirit_cost_freeze_duration_on_self_+%_final"
   ],
   "rows": [
@@ -13564,6 +13602,30 @@
  },
  {
   "stats": [
+   "support_lightning_inhibitor_fire_and_cold_damage_+%_final_if_you_have_a_lightning_infusion"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "[ElementalInfusion|ライトニングインフュージョン]を持っている場合サポートされたスキルは[Fire|ファイヤー]および[Cold|冷気]ダメージが{0}%上昇する",
+    "h": []
+   },
+   {
+    "c": [
+     "#|-1"
+    ],
+    "t": "[ElementalInfusion|ライトニングインフュージョン]を持っている場合サポートされたスキルは[Fire|ファイヤー]および[Cold|冷気]ダメージが{0}%低下する",
+    "h": [
+     "negate",
+     "1"
+    ]
+   }
+  ]
+ },
+ {
+  "stats": [
    "support_limit_skill_effect_duration_+%_final"
   ],
   "rows": [
@@ -13649,6 +13711,33 @@
     ],
     "t": "この方法でサポートされた[Minion|ミニオン]のライフから受けたダメージの{0}%をライフとして[Recoup|回収]する",
     "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
+   "support_lundaras_gale_base_repeat_interval_ms"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1000"
+    ],
+    "t": "サポートされた[Storm|ストーム]スキルは{0}秒ごとにゲイルを[Trigger|トリガー]する",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "サポートされた[Storm|ストーム]スキルは{0}秒ごとにゲイルを[Trigger|トリガー]する",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
    }
   ]
  },
@@ -14163,6 +14252,30 @@
  },
  {
   "stats": [
+   "support_multiple_arrows_projectile_speed_+%_final"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "サポートされたスキルの[Projectile|投射物]スピードが{0}%上昇する",
+    "h": []
+   },
+   {
+    "c": [
+     "#|-1"
+    ],
+    "t": "サポートされたスキルの[Projectile|投射物]スピードが{0}%低下する",
+    "h": [
+     "negate",
+     "1"
+    ]
+   }
+  ]
+ },
+ {
+  "stats": [
    "support_next_skill_used_from_readied_gains_area_of_effect_+%"
   ],
   "rows": [
@@ -14264,6 +14377,20 @@
  },
  {
   "stats": [
+   "support_on_endurance_charge_gain_next_X_attacks_trigger_seviras_wrath_beam_on_use"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "サポートされたスキルで[Charges|エンデュランスチャージ]を生成した時に次回行う[Attack|アタック]{0}回でブラッドムーンビームをトリガーする[Buff|バフ]を付与する",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
    "support_on_frenzy_charge_gain_next_X_attacks_trigger_empowered_moonbeam_on_use"
   ],
   "rows": [
@@ -14285,7 +14412,7 @@
     "c": [
      "#"
     ],
-    "t": "Generate a [Charges|Power Charge] with Supported Skills provides a [Buff] that causes your next {0} [Spell] casts to [Trigger] Spark",
+    "t": "サポートされたスキルで[Charges|パワーチャージ]を生成した時に次回{0}回の[Spell|スペル]でスパークを[Trigger|トリガー]する[Buff|バフ]を付与する",
     "h": []
    }
   ]
@@ -22242,7 +22369,7 @@
     "c": [
      "#"
     ],
-    "t": "この方法で[Trigger|トリガー]される埋もれし刃の[Limit|上限] {0:+d}",
+    "t": "この方法で[Trigger|トリガー]される埋もれた刃の[Limit|上限] {0:+d}",
     "h": []
    }
   ]
@@ -49126,7 +49253,7 @@
     "c": [
      "#"
     ],
-    "t": "[BuriedBlade|埋もれし刃]は[AncestralBoost|先祖の加護]を受ける",
+    "t": "[BuriedBlade|埋もれた刃]は[AncestralBoost|先祖の加護]を受ける",
     "h": []
    }
   ]
@@ -68098,7 +68225,7 @@
     "c": [
      "#"
     ],
-    "t": "[BuriedBlade|埋もれし刃]の[Limit|上限] {0:+d}",
+    "t": "[BuriedBlade|埋もれた刃]の[Limit|上限] {0:+d}",
     "h": []
    }
   ]
@@ -74156,7 +74283,7 @@
     "c": [
      "#"
     ],
-    "t": "プレイヤーの[Presence|存在下]に[BuriedBlade|埋もれし刃]が最低5本ある間ダメージが{0}%増加する",
+    "t": "プレイヤーの[Presence|存在下]に[BuriedBlade|埋もれた刃]が最低5本ある間ダメージが{0}%増加する",
     "h": []
    }
   ]
@@ -74170,7 +74297,7 @@
     "c": [
      "#"
     ],
-    "t": "プレイヤーの[Presence|存在下]に[BuriedBlade|埋もれし刃]が最低5本ある間ダメージが{0}%減少する",
+    "t": "プレイヤーの[Presence|存在下]に[BuriedBlade|埋もれた刃]が最低5本ある間ダメージが{0}%増加する",
     "h": []
    }
   ]
@@ -82108,7 +82235,7 @@
     "c": [
      "#"
     ],
-    "t": "[BuriedBlade|埋もれし刃]がプレイヤーの[Presence|存在下]に存在する間[Melee|近接][Hit|ヒット]時に[Rage|憤怒]を{0}獲得する",
+    "t": "[BuriedBlade|埋もれた刃]がプレイヤーの[Presence|存在下]に存在する間[Melee|近接][Hit|ヒット]時に[Rage|憤怒]を{0}獲得する",
     "h": []
    }
   ]
@@ -82465,14 +82592,14 @@
     "c": [
      "1|#"
     ],
-    "t": "武器の[Attributes|能力値]要求が{0}%増加する",
+    "t": "[MartialWeapon|武器]の[Attributes|能力値]要求が{0}%増加する",
     "h": []
    },
    {
     "c": [
      "#|-1"
     ],
-    "t": "武器の[Attributes|能力値]要求が{0}%減少する",
+    "t": "[MartialWeapon|武器]の[Attributes|能力値]要求が{0}%減少する",
     "h": [
      "negate",
      "1"
@@ -89483,7 +89610,7 @@
     "c": [
      "#"
     ],
-    "t": "プレイヤーの[Presence|存在下]に[BuriedBlade|埋もれし刃]が最低5本ある間[Lightning|雷]ダメージが{0}%増加する",
+    "t": "プレイヤーの[Presence|存在下]に[BuriedBlade|埋もれた刃]が最低5本ある間[Lightning|雷]ダメージが{0}%増加する",
     "h": []
    }
   ]
@@ -109707,7 +109834,7 @@
     "c": [
      "#"
     ],
-    "t": "プレイヤーの[Presence|存在下]にある[BuriedBlade|埋もれし刃]の数ごとに[Rage|憤怒]の効果が{0}%増加する",
+    "t": "プレイヤーの[Presence|存在下]にある[BuriedBlade|埋もれた刃]の数ごとに[Rage|憤怒]の効果が{0}%増加する",
     "h": []
    }
   ]
@@ -111750,7 +111877,7 @@
     "c": [
      "#"
     ],
-    "t": "プレイヤーの[Presence|存在下]にある[BuriedBlade|埋もれし刃]の数ごとにプレイヤーが付与する[Shock|感電]の[BuffMagnitude|強度]が{0}%増加する",
+    "t": "プレイヤーの[Presence|存在下]にある[BuriedBlade|埋もれた刃]の数ごとにプレイヤーが付与する[Shock|感電]の[BuffMagnitude|強度]が{0}%増加する",
     "h": []
    }
   ]
@@ -120715,7 +120842,7 @@
     "c": [
      "1"
     ],
-    "t": "Conduit of the Stormy Seas creates two Conduits",
+    "t": "嵐の海のコンジットはコンジットを2個生成する",
     "h": []
    }
   ]
@@ -125768,7 +125895,7 @@
     "c": [
      "#"
     ],
-    "t": "亀裂の終端の位置で埋もれし刃を[Trigger|トリガー]する",
+    "t": "亀裂の終端の位置で埋もれた刃を[Trigger|トリガー]する",
     "h": []
    }
   ],
@@ -134040,7 +134167,7 @@
     "c": [
      "#"
     ],
-    "t": "亀裂の終端の位置で埋もれし刃を[Trigger|トリガー]する",
+    "t": "亀裂の終端の位置で埋もれた刃を[Trigger|トリガー]する",
     "h": []
    }
   ],
@@ -140237,7 +140364,7 @@
      "#",
      "gem_quality"
     ],
-    "t": "{0}% more [Cold] Damage",
+    "t": "[Cold|冷気]ダメージが{0}%上昇する",
     "h": []
    }
   ],
@@ -151337,7 +151464,7 @@
     "c": [
      "#"
     ],
-    "t": "この方法で[Trigger|トリガー]される埋もれし刃の[Limit|上限] {0:+d}",
+    "t": "この方法で[Trigger|トリガー]される埋もれた刃の[Limit|上限] {0:+d}",
     "h": []
    }
   ],

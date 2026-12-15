@@ -5349,6 +5349,24 @@
    "weapons": null,
    "meta_support": null
   },
+  "Silas' Hunger": {
+   "cast_time_ms": 1000,
+   "constant": {
+    "gain_corrupted_blood_%_maximum_life_on_hit": 10,
+    "_cost_multiplier": 120
+   },
+   "levels": {
+    "1": {}
+   },
+   "radius": null,
+   "projectile": false,
+   "projectile_speed": null,
+   "projectile_range": null,
+   "duration_ms": null,
+   "projectile_collision": null,
+   "weapons": null,
+   "meta_support": null
+  },
   "Curtain Call": {
    "quality": {
     "active_skill_area_of_effect_+%_final": 1000
@@ -6878,6 +6896,33 @@
    "meta_support": null,
    "csd": "data/statdescriptions/specific_skill_stat_descriptions/forge_of_the_redblade.csd"
   },
+  "Greatwolf's Bane": {
+   "cast_time_ms": 0,
+   "constant": {
+    "support_on_endurance_charge_gain_next_X_attacks_trigger_seviras_wrath_beam_on_use": 1,
+    "_cost_multiplier": 120
+   },
+   "levels": {
+    "1": {}
+   },
+   "radius": null,
+   "projectile": false,
+   "projectile_speed": null,
+   "projectile_range": null,
+   "duration_ms": null,
+   "projectile_collision": null,
+   "weapons": null,
+   "triggers": {
+    "TriggeredSevirasWrathBeamPlayer": {
+     "wolf_lunar_blessing_beam_attack_delay_ms": 950,
+     "active_skill_base_area_of_effect_radius": 16,
+     "inflict_%_of_damage_as_corrupted_blood_on_hit": 100,
+     "wolf_lunar_blessing_beam_attack_delay_between_beams_ms": 200,
+     "active_skill_base_secondary_area_of_effect_radius": 60
+    }
+   },
+   "meta_support": null
+  },
   "Darktongue's Reproach": {
    "cast_time_ms": 0,
    "constant": {},
@@ -7401,6 +7446,26 @@
    },
    "meta_support": null,
    "csd": "data/statdescriptions/specific_skill_stat_descriptions/graven_stakes.csd"
+  },
+  "Sevira's Malice": {
+   "cast_time_ms": 1000,
+   "constant": {
+    "consume_freeze_on_hit_to_inflict_corrupted_blood_%_damage_dealt": 60
+   },
+   "levels": {
+    "1": {}
+   },
+   "radius": null,
+   "projectile": false,
+   "projectile_speed": null,
+   "projectile_range": null,
+   "duration_ms": null,
+   "projectile_collision": null,
+   "weapons": null,
+   "flags": [
+    "never_freeze"
+   ],
+   "meta_support": null
   },
   "Dart Traps": {
    "quality": {
@@ -9604,6 +9669,35 @@
    },
    "meta_support": null,
    "csd": "data/statdescriptions/specific_skill_stat_descriptions/summon_spirit_of_ngamahu.csd"
+  },
+  "Lundara's Gale": {
+   "cast_time_ms": 0,
+   "constant": {
+    "support_lundaras_gale_base_repeat_interval_ms": 2500,
+    "_cost_multiplier": 140
+   },
+   "levels": {
+    "1": {}
+   },
+   "radius": null,
+   "projectile": false,
+   "projectile_speed": null,
+   "projectile_range": null,
+   "duration_ms": null,
+   "projectile_collision": null,
+   "weapons": null,
+   "triggers": {
+    "TriggeredLundarasGalePlayer": {
+     "base_skill_effect_duration": 2000,
+     "active_skill_base_area_of_effect_radius": 5,
+     "twister_hit_interval_ms": 660,
+     "twister_gain_%_elemental_damage_of_corresponding_type": 50,
+     "base_number_of_projectiles": 5,
+     "twister_bounce_check_angle": 360,
+     "twister_projectiles_nova_randomly_over_x_ms": 2200
+    }
+   },
+   "meta_support": null
   },
   "Blazing Glare": {
    "quality": {
@@ -13961,6 +14055,26 @@
    },
    "meta_support": null,
    "csd": "data/statdescriptions/specific_skill_stat_descriptions/mounted_charge/statset_0.csd"
+  },
+  "Hyrri's Draw": {
+   "cast_time_ms": 0,
+   "constant": {
+    "number_of_additional_projectiles": 2,
+    "terrain_arrow_attachment_chance_reduction_+%": 200,
+    "support_scattershot_skill_speed_+%_final": -20,
+    "support_multiple_arrows_projectile_speed_+%_final": -20
+   },
+   "levels": {
+    "1": {}
+   },
+   "radius": null,
+   "projectile": false,
+   "projectile_speed": null,
+   "projectile_range": null,
+   "duration_ms": null,
+   "projectile_collision": null,
+   "weapons": null,
+   "meta_support": null
   },
   "Siege of Sands": {
    "quality": {
@@ -77400,7 +77514,7 @@
      "label_ru": "Объятия тьмы",
      "label_ja": "グラスプオブダークネス",
      "label_ko": "어둠의 장악",
-     "label_th": "อาบความมืด",
+     "label_th": "เงื้อมมือมืดมน",
      "label_zh": "黑暗抓握",
      "label_tr": "Karanlıkla Kapla",
      "description": "Inflicts the [EngulfedInDarkness|Engulfed in Darkness] [Debuff]. Targets that are Engulfed in Darkness also explode if they are killed or [Immobilised], or if the [Debuff] is [Consume|Consumed]. The explosion deals [Attack] damage, and leaves behind a [Remnant] that grants 3 [Darkness] when collected.",
@@ -77411,7 +77525,7 @@
      "description_ru": "Накладывает [Debuff|отрицательный эффект] [EngulfedInDarkness|погружённости во тьму]. Взрывается, нанося урон от [Attack|атак], если погружённая во тьму цель умирает или [Immobilised|обездвиживается]. Взрыв оставляет за собой [Remnant|сгусток], дарующий 3 [Darkness|тьмы] при подборе. [Impale|Прокол] погружённого врага также дарует 1 [Darkness|тьмы].",
      "description_ja": "[EngulfedInDarkness|闇の覆い]の[Debuff|デバフ]を付与する。闇に覆われた対象は、倒されるか[Immobilised|移動不能]状態になるか、[Debuff|デバフ]が[Consume|消費]されると爆発する。爆発は[Attack|アタック]ダメージを与え、取得時に3の[Darkness|闇]を付与する[Remnant|レムナント]を残す。",
      "description_ko": "[EngulfedInDarkness|어둠에 휩싸임] [Debuff|디버프]를 유발합니다. 어둠에 휩싸인 대상은 죽거나 [Immobilised|이동 불가] 상태가 되면, 또는 [Debuff|디버프]가 [Consume|소모]되면 폭발합니다. 폭발은 [Attack|공격] 피해를 주고, 수집하면 [Darkness|어둠]을 3 부여하는 [Remnant|잔류물]을 남깁니다.",
-     "description_th": "สร้าง[Debuff|ดีบัฟ] [EngulfedInDarkness|อาบความมืด] ซึ่งจะระเบิดเพื่อสร้างความเสียหาย [Attack|โจมตี] หากเป้าหมายตายหรือถูกทำให้[Immobilised|ขยับไม่ได้]ขณะที่อาบความมืด ระเบิดจะทิ้ง[Remnant|หยาด]ที่ให้[Darkness|ความมืด] 3 เมื่อเก็บ นอกจากนี้การสร้างสถานะ [Impale|ทิ่มแทง] ต่อศัตรูที่อาบความมืดจะให้[Darkness|ความมืด] 1 อีกด้วย",
+     "description_th": "สร้าง[Debuff|ดีบัฟ] [EngulfedInDarkness|อาบความมืด] หากเป้าหมายที่ติดดีบัฟนี้ตาย, ถูกทำให้[Immobilised|ขยับไม่ได้] หรือถูก[Consume|กลืนกิน][Debuff|ดีบัฟ] ระเบิดจะสร้างความเสียหาย [Attack|โจมตี] และทิ้ง[Remnant|หยาด]ที่ให้[Darkness|ความมืด] 3 เมื่อเก็บ",
      "description_zh": "施加[EngulfedInDarkness|沒於影中][Debuff|減益效果]。處於沒於影中狀態的目標在被擊殺、[Immobilised|禁錮]，或該[Debuff|減益效果]被[Consume|消耗]時也會爆炸。該爆炸會造成[Attack|攻擊]傷害，並留下一道[Remnant|痕跡]，拾取時賦予 3 點[Darkness|黑暗]。",
      "description_tr": "[EngulfedInDarkness|Karanlıkla kaplanmış] [Debuff|zayıflatmasını] uygular. Hedef öldüğünde veya kaplanmışken [Immobilised|hareketsiz bırakıldığında] patlayarak [Attack|saldırı] hasarı verir. Patlama, toplandığında 3 [Darkness|karanlık] kazandıran bir [Remnant|kalıntıyı] ardında bırakır. Ayrıca kaplanmış bir düşmanı [Impale|saplamak] 1 [Darkness|karanlık] kazandırır.",
      "types": [
@@ -79169,124 +79283,244 @@
    },
    "levels": {
     "1": {
-     "_base_multiplier": 10000
+     "_base_multiplier": 10000,
+     "_cost": {
+      "Mana": 9
+     }
     },
     "2": {
-     "_base_multiplier": 11000
+     "_base_multiplier": 11000,
+     "_cost": {
+      "Mana": 10
+     }
     },
     "3": {
-     "_base_multiplier": 12100
+     "_base_multiplier": 12100,
+     "_cost": {
+      "Mana": 12
+     }
     },
     "4": {
-     "_base_multiplier": 13200
+     "_base_multiplier": 13200,
+     "_cost": {
+      "Mana": 14
+     }
     },
     "5": {
-     "_base_multiplier": 14200
+     "_base_multiplier": 14200,
+     "_cost": {
+      "Mana": 15
+     }
     },
     "6": {
-     "_base_multiplier": 15300
+     "_base_multiplier": 15300,
+     "_cost": {
+      "Mana": 17
+     }
     },
     "7": {
-     "_base_multiplier": 16400
+     "_base_multiplier": 16400,
+     "_cost": {
+      "Mana": 19
+     }
     },
     "8": {
-     "_base_multiplier": 17400
+     "_base_multiplier": 17400,
+     "_cost": {
+      "Mana": 22
+     }
     },
     "9": {
-     "_base_multiplier": 18200
+     "_base_multiplier": 18200,
+     "_cost": {
+      "Mana": 24
+     }
     },
     "10": {
-     "_base_multiplier": 19100
+     "_base_multiplier": 19100,
+     "_cost": {
+      "Mana": 27
+     }
     },
     "11": {
-     "_base_multiplier": 20100
+     "_base_multiplier": 20100,
+     "_cost": {
+      "Mana": 29
+     }
     },
     "12": {
-     "_base_multiplier": 21100
+     "_base_multiplier": 21100,
+     "_cost": {
+      "Mana": 32
+     }
     },
     "13": {
-     "_base_multiplier": 22200
+     "_base_multiplier": 22200,
+     "_cost": {
+      "Mana": 35
+     }
     },
     "14": {
-     "_base_multiplier": 23300
+     "_base_multiplier": 23300,
+     "_cost": {
+      "Mana": 38
+     }
     },
     "15": {
-     "_base_multiplier": 24400
+     "_base_multiplier": 24400,
+     "_cost": {
+      "Mana": 42
+     }
     },
     "16": {
-     "_base_multiplier": 25700
+     "_base_multiplier": 25700,
+     "_cost": {
+      "Mana": 46
+     }
     },
     "17": {
-     "_base_multiplier": 26900
+     "_base_multiplier": 26900,
+     "_cost": {
+      "Mana": 50
+     }
     },
     "18": {
-     "_base_multiplier": 28300
+     "_base_multiplier": 28300,
+     "_cost": {
+      "Mana": 54
+     }
     },
     "19": {
-     "_base_multiplier": 29700
+     "_base_multiplier": 29700,
+     "_cost": {
+      "Mana": 58
+     }
     },
     "20": {
-     "_base_multiplier": 31200
+     "_base_multiplier": 31200,
+     "_cost": {
+      "Mana": 63
+     }
     },
     "21": {
-     "_base_multiplier": 32700
+     "_base_multiplier": 32700,
+     "_cost": {
+      "Mana": 68
+     }
     },
     "22": {
-     "_base_multiplier": 34400
+     "_base_multiplier": 34400,
+     "_cost": {
+      "Mana": 73
+     }
     },
     "23": {
-     "_base_multiplier": 36100
+     "_base_multiplier": 36100,
+     "_cost": {
+      "Mana": 79
+     }
     },
     "24": {
-     "_base_multiplier": 37900
+     "_base_multiplier": 37900,
+     "_cost": {
+      "Mana": 85
+     }
     },
     "25": {
-     "_base_multiplier": 39800
+     "_base_multiplier": 39800,
+     "_cost": {
+      "Mana": 91
+     }
     },
     "26": {
-     "_base_multiplier": 41800
+     "_base_multiplier": 41800,
+     "_cost": {
+      "Mana": 98
+     }
     },
     "27": {
-     "_base_multiplier": 43900
+     "_base_multiplier": 43900,
+     "_cost": {
+      "Mana": 105
+     }
     },
     "28": {
-     "_base_multiplier": 46100
+     "_base_multiplier": 46100,
+     "_cost": {
+      "Mana": 113
+     }
     },
     "29": {
-     "_base_multiplier": 48400
+     "_base_multiplier": 48400,
+     "_cost": {
+      "Mana": 121
+     }
     },
     "30": {
-     "_base_multiplier": 50800
+     "_base_multiplier": 50800,
+     "_cost": {
+      "Mana": 129
+     }
     },
     "31": {
-     "_base_multiplier": 53300
+     "_base_multiplier": 53300,
+     "_cost": {
+      "Mana": 138
+     }
     },
     "32": {
-     "_base_multiplier": 56000
+     "_base_multiplier": 56000,
+     "_cost": {
+      "Mana": 148
+     }
     },
     "33": {
-     "_base_multiplier": 58800
+     "_base_multiplier": 58800,
+     "_cost": {
+      "Mana": 158
+     }
     },
     "34": {
-     "_base_multiplier": 61800
+     "_base_multiplier": 61800,
+     "_cost": {
+      "Mana": 169
+     }
     },
     "35": {
-     "_base_multiplier": 64800
+     "_base_multiplier": 64800,
+     "_cost": {
+      "Mana": 180
+     }
     },
     "36": {
-     "_base_multiplier": 68100
+     "_base_multiplier": 68100,
+     "_cost": {
+      "Mana": 192
+     }
     },
     "37": {
-     "_base_multiplier": 71500
+     "_base_multiplier": 71500,
+     "_cost": {
+      "Mana": 205
+     }
     },
     "38": {
-     "_base_multiplier": 75100
+     "_base_multiplier": 75100,
+     "_cost": {
+      "Mana": 218
+     }
     },
     "39": {
-     "_base_multiplier": 78800
+     "_base_multiplier": 78800,
+     "_cost": {
+      "Mana": 232
+     }
     },
     "40": {
-     "_base_multiplier": 82800
+     "_base_multiplier": 82800,
+     "_cost": {
+      "Mana": 247
+     }
     }
    },
    "radius": null,
@@ -81408,7 +81642,7 @@
      "label_ru": "Объятия тьмы",
      "label_ja": "グラスプオブダークネス",
      "label_ko": "어둠의 장악",
-     "label_th": "อาบความมืด",
+     "label_th": "เงื้อมมือมืดมน",
      "label_zh": "黑暗抓握",
      "label_tr": "Karanlıkla Kapla",
      "description": "Inflicts the [EngulfedInDarkness|Engulfed in Darkness] [Debuff]. Targets that are Engulfed in Darkness also explode if they are killed or [Immobilised], or if the [Debuff] is [Consume|Consumed]. The explosion deals [Attack] damage, and leaves behind a [Remnant] that grants 3 [Darkness] when collected.",
@@ -81419,7 +81653,7 @@
      "description_ru": "Накладывает [Debuff|отрицательный эффект] [EngulfedInDarkness|погружённости во тьму]. Взрывается, нанося урон от [Attack|атак], если погружённая во тьму цель умирает или [Immobilised|обездвиживается]. Взрыв оставляет за собой [Remnant|сгусток], дарующий 3 [Darkness|тьмы] при подборе. [Impale|Прокол] погружённого врага также дарует 1 [Darkness|тьмы].",
      "description_ja": "[EngulfedInDarkness|闇の覆い]の[Debuff|デバフ]を付与する。闇に覆われた対象は、倒されるか[Immobilised|移動不能]状態になるか、[Debuff|デバフ]が[Consume|消費]されると爆発する。爆発は[Attack|アタック]ダメージを与え、取得時に3の[Darkness|闇]を付与する[Remnant|レムナント]を残す。",
      "description_ko": "[EngulfedInDarkness|어둠에 휩싸임] [Debuff|디버프]를 유발합니다. 어둠에 휩싸인 대상은 죽거나 [Immobilised|이동 불가] 상태가 되면, 또는 [Debuff|디버프]가 [Consume|소모]되면 폭발합니다. 폭발은 [Attack|공격] 피해를 주고, 수집하면 [Darkness|어둠]을 3 부여하는 [Remnant|잔류물]을 남깁니다.",
-     "description_th": "สร้าง[Debuff|ดีบัฟ] [EngulfedInDarkness|อาบความมืด] ซึ่งจะระเบิดเพื่อสร้างความเสียหาย [Attack|โจมตี] หากเป้าหมายตายหรือถูกทำให้[Immobilised|ขยับไม่ได้]ขณะที่อาบความมืด ระเบิดจะทิ้ง[Remnant|หยาด]ที่ให้[Darkness|ความมืด] 3 เมื่อเก็บ นอกจากนี้การสร้างสถานะ [Impale|ทิ่มแทง] ต่อศัตรูที่อาบความมืดจะให้[Darkness|ความมืด] 1 อีกด้วย",
+     "description_th": "สร้าง[Debuff|ดีบัฟ] [EngulfedInDarkness|อาบความมืด] หากเป้าหมายที่ติดดีบัฟนี้ตาย, ถูกทำให้[Immobilised|ขยับไม่ได้] หรือถูก[Consume|กลืนกิน][Debuff|ดีบัฟ] ระเบิดจะสร้างความเสียหาย [Attack|โจมตี] และทิ้ง[Remnant|หยาด]ที่ให้[Darkness|ความมืด] 3 เมื่อเก็บ",
      "description_zh": "施加[EngulfedInDarkness|沒於影中][Debuff|減益效果]。處於沒於影中狀態的目標在被擊殺、[Immobilised|禁錮]，或該[Debuff|減益效果]被[Consume|消耗]時也會爆炸。該爆炸會造成[Attack|攻擊]傷害，並留下一道[Remnant|痕跡]，拾取時賦予 3 點[Darkness|黑暗]。",
      "description_tr": "[EngulfedInDarkness|Karanlıkla kaplanmış] [Debuff|zayıflatmasını] uygular. Hedef öldüğünde veya kaplanmışken [Immobilised|hareketsiz bırakıldığında] patlayarak [Attack|saldırı] hasarı verir. Patlama, toplandığında 3 [Darkness|karanlık] kazandıran bir [Remnant|kalıntıyı] ardında bırakır. Ayrıca kaplanmış bir düşmanı [Impale|saplamak] 1 [Darkness|karanlık] kazandırır.",
      "types": [
@@ -83085,7 +83319,7 @@
      "label_ru": "Объятия тьмы",
      "label_ja": "グラスプオブダークネス",
      "label_ko": "어둠의 장악",
-     "label_th": "อาบความมืด",
+     "label_th": "เงื้อมมือมืดมน",
      "label_zh": "黑暗抓握",
      "label_tr": "Karanlıkla Kapla",
      "description": "Inflicts the [EngulfedInDarkness|Engulfed in Darkness] [Debuff]. Targets that are Engulfed in Darkness also explode if they are killed or [Immobilised], or if the [Debuff] is [Consume|Consumed]. The explosion deals [Attack] damage, and leaves behind a [Remnant] that grants 3 [Darkness] when collected.",
@@ -83096,7 +83330,7 @@
      "description_ru": "Накладывает [Debuff|отрицательный эффект] [EngulfedInDarkness|погружённости во тьму]. Взрывается, нанося урон от [Attack|атак], если погружённая во тьму цель умирает или [Immobilised|обездвиживается]. Взрыв оставляет за собой [Remnant|сгусток], дарующий 3 [Darkness|тьмы] при подборе. [Impale|Прокол] погружённого врага также дарует 1 [Darkness|тьмы].",
      "description_ja": "[EngulfedInDarkness|闇の覆い]の[Debuff|デバフ]を付与する。闇に覆われた対象は、倒されるか[Immobilised|移動不能]状態になるか、[Debuff|デバフ]が[Consume|消費]されると爆発する。爆発は[Attack|アタック]ダメージを与え、取得時に3の[Darkness|闇]を付与する[Remnant|レムナント]を残す。",
      "description_ko": "[EngulfedInDarkness|어둠에 휩싸임] [Debuff|디버프]를 유발합니다. 어둠에 휩싸인 대상은 죽거나 [Immobilised|이동 불가] 상태가 되면, 또는 [Debuff|디버프]가 [Consume|소모]되면 폭발합니다. 폭발은 [Attack|공격] 피해를 주고, 수집하면 [Darkness|어둠]을 3 부여하는 [Remnant|잔류물]을 남깁니다.",
-     "description_th": "สร้าง[Debuff|ดีบัฟ] [EngulfedInDarkness|อาบความมืด] ซึ่งจะระเบิดเพื่อสร้างความเสียหาย [Attack|โจมตี] หากเป้าหมายตายหรือถูกทำให้[Immobilised|ขยับไม่ได้]ขณะที่อาบความมืด ระเบิดจะทิ้ง[Remnant|หยาด]ที่ให้[Darkness|ความมืด] 3 เมื่อเก็บ นอกจากนี้การสร้างสถานะ [Impale|ทิ่มแทง] ต่อศัตรูที่อาบความมืดจะให้[Darkness|ความมืด] 1 อีกด้วย",
+     "description_th": "สร้าง[Debuff|ดีบัฟ] [EngulfedInDarkness|อาบความมืด] หากเป้าหมายที่ติดดีบัฟนี้ตาย, ถูกทำให้[Immobilised|ขยับไม่ได้] หรือถูก[Consume|กลืนกิน][Debuff|ดีบัฟ] ระเบิดจะสร้างความเสียหาย [Attack|โจมตี] และทิ้ง[Remnant|หยาด]ที่ให้[Darkness|ความมืด] 3 เมื่อเก็บ",
      "description_zh": "施加[EngulfedInDarkness|沒於影中][Debuff|減益效果]。處於沒於影中狀態的目標在被擊殺、[Immobilised|禁錮]，或該[Debuff|減益效果]被[Consume|消耗]時也會爆炸。該爆炸會造成[Attack|攻擊]傷害，並留下一道[Remnant|痕跡]，拾取時賦予 3 點[Darkness|黑暗]。",
      "description_tr": "[EngulfedInDarkness|Karanlıkla kaplanmış] [Debuff|zayıflatmasını] uygular. Hedef öldüğünde veya kaplanmışken [Immobilised|hareketsiz bırakıldığında] patlayarak [Attack|saldırı] hasarı verir. Patlama, toplandığında 3 [Darkness|karanlık] kazandıran bir [Remnant|kalıntıyı] ardında bırakır. Ayrıca kaplanmış bir düşmanı [Impale|saplamak] 1 [Darkness|karanlık] kazandırır.",
      "types": [
@@ -115191,6 +115425,26 @@
    },
    "meta_support": null
   },
+  "Lightning Inhibitor": {
+   "cast_time_ms": 0,
+   "constant": {
+    "support_lightning_inhibitor_fire_and_cold_damage_+%_final_if_you_have_a_lightning_infusion": 15
+   },
+   "levels": {
+    "1": {}
+   },
+   "radius": null,
+   "projectile": false,
+   "projectile_speed": null,
+   "projectile_range": null,
+   "duration_ms": null,
+   "projectile_collision": null,
+   "weapons": null,
+   "flags": [
+    "cannot_consume_lightning_infusions"
+   ],
+   "meta_support": null
+  },
   "Cold Inhibitor": {
    "cast_time_ms": 0,
    "constant": {
@@ -115208,6 +115462,26 @@
    "weapons": null,
    "flags": [
     "cannot_consume_cold_infusions"
+   ],
+   "meta_support": null
+  },
+  "Fire Inhibitor": {
+   "cast_time_ms": 0,
+   "constant": {
+    "support_fire_inhibitor_cold_and_lightning_damage_+%_final_if_you_have_a_fire_infusion": 15
+   },
+   "levels": {
+    "1": {}
+   },
+   "radius": null,
+   "projectile": false,
+   "projectile_speed": null,
+   "projectile_range": null,
+   "duration_ms": null,
+   "projectile_collision": null,
+   "weapons": null,
+   "flags": [
+    "cannot_consume_fire_infusions"
    ],
    "meta_support": null
   },
@@ -211228,6 +211502,261 @@
    },
    "flags": null
   },
+  "TriggeredLundarasGalePlayer": {
+   "name": "Gale",
+   "name_es": "Ventisca",
+   "name_pt": "Ventania",
+   "name_fr": "Vent violent",
+   "name_de": "Orkan",
+   "name_ru": "Порыв",
+   "name_ja": "ゲール",
+   "name_ko": "강풍",
+   "name_th": "พายุ",
+   "name_zh": "烈風",
+   "name_tr": "Yel",
+   "triggered_by": "Lundara's Gale",
+   "types": [
+    "Triggerable",
+    "Triggered",
+    "InbuiltTrigger",
+    "Hit",
+    "Area",
+    "SkillGrantedBySupport",
+    "Wind",
+    "InteractsWithElementalGround",
+    "AttackInPlace",
+    "Spell",
+    "Projectile",
+    "ProjectilesNotFromUser",
+    "Duration",
+    "Physical"
+   ],
+   "tags": [
+    "area",
+    "duration",
+    "physical",
+    "projectile",
+    "spell"
+   ],
+   "cast_time_ms": 0,
+   "constant": {
+    "base_skill_effect_duration": 2000,
+    "active_skill_base_area_of_effect_radius": 5,
+    "twister_hit_interval_ms": 660,
+    "twister_gain_%_elemental_damage_of_corresponding_type": 50,
+    "base_number_of_projectiles": 5,
+    "twister_bounce_check_angle": 360,
+    "twister_projectiles_nova_randomly_over_x_ms": 2200,
+    "_spell_crit": 700
+   },
+   "levels": {
+    "1": {
+     "spell_minimum_base_physical_damage": 7,
+     "spell_maximum_base_physical_damage": 10
+    },
+    "2": {
+     "spell_minimum_base_physical_damage": 9,
+     "spell_maximum_base_physical_damage": 14
+    },
+    "3": {
+     "spell_minimum_base_physical_damage": 12,
+     "spell_maximum_base_physical_damage": 19
+    },
+    "4": {
+     "spell_minimum_base_physical_damage": 16,
+     "spell_maximum_base_physical_damage": 24
+    },
+    "5": {
+     "spell_minimum_base_physical_damage": 20,
+     "spell_maximum_base_physical_damage": 30
+    },
+    "6": {
+     "spell_minimum_base_physical_damage": 25,
+     "spell_maximum_base_physical_damage": 37
+    },
+    "7": {
+     "spell_minimum_base_physical_damage": 30,
+     "spell_maximum_base_physical_damage": 45
+    },
+    "8": {
+     "spell_minimum_base_physical_damage": 35,
+     "spell_maximum_base_physical_damage": 53
+    },
+    "9": {
+     "spell_minimum_base_physical_damage": 42,
+     "spell_maximum_base_physical_damage": 63
+    },
+    "10": {
+     "spell_minimum_base_physical_damage": 49,
+     "spell_maximum_base_physical_damage": 73
+    },
+    "11": {
+     "spell_minimum_base_physical_damage": 56,
+     "spell_maximum_base_physical_damage": 85
+    },
+    "12": {
+     "spell_minimum_base_physical_damage": 65,
+     "spell_maximum_base_physical_damage": 98
+    },
+    "13": {
+     "spell_minimum_base_physical_damage": 75,
+     "spell_maximum_base_physical_damage": 112
+    },
+    "14": {
+     "spell_minimum_base_physical_damage": 85,
+     "spell_maximum_base_physical_damage": 128
+    },
+    "15": {
+     "spell_minimum_base_physical_damage": 97,
+     "spell_maximum_base_physical_damage": 146
+    },
+    "16": {
+     "spell_minimum_base_physical_damage": 111,
+     "spell_maximum_base_physical_damage": 166
+    },
+    "17": {
+     "spell_minimum_base_physical_damage": 125,
+     "spell_maximum_base_physical_damage": 188
+    },
+    "18": {
+     "spell_minimum_base_physical_damage": 142,
+     "spell_maximum_base_physical_damage": 213
+    },
+    "19": {
+     "spell_minimum_base_physical_damage": 160,
+     "spell_maximum_base_physical_damage": 240
+    },
+    "20": {
+     "spell_minimum_base_physical_damage": 180,
+     "spell_maximum_base_physical_damage": 271
+    },
+    "21": {
+     "spell_minimum_base_physical_damage": 203,
+     "spell_maximum_base_physical_damage": 305
+    },
+    "22": {
+     "spell_minimum_base_physical_damage": 229,
+     "spell_maximum_base_physical_damage": 343
+    },
+    "23": {
+     "spell_minimum_base_physical_damage": 257,
+     "spell_maximum_base_physical_damage": 386
+    },
+    "24": {
+     "spell_minimum_base_physical_damage": 289,
+     "spell_maximum_base_physical_damage": 434
+    },
+    "25": {
+     "spell_minimum_base_physical_damage": 325,
+     "spell_maximum_base_physical_damage": 487
+    },
+    "26": {
+     "spell_minimum_base_physical_damage": 365,
+     "spell_maximum_base_physical_damage": 547
+    },
+    "27": {
+     "spell_minimum_base_physical_damage": 410,
+     "spell_maximum_base_physical_damage": 615
+    },
+    "28": {
+     "spell_minimum_base_physical_damage": 460,
+     "spell_maximum_base_physical_damage": 690
+    },
+    "29": {
+     "spell_minimum_base_physical_damage": 517,
+     "spell_maximum_base_physical_damage": 775
+    },
+    "30": {
+     "spell_minimum_base_physical_damage": 580,
+     "spell_maximum_base_physical_damage": 870
+    },
+    "31": {
+     "spell_minimum_base_physical_damage": 652,
+     "spell_maximum_base_physical_damage": 978
+    },
+    "32": {
+     "spell_minimum_base_physical_damage": 732,
+     "spell_maximum_base_physical_damage": 1098
+    },
+    "33": {
+     "spell_minimum_base_physical_damage": 823,
+     "spell_maximum_base_physical_damage": 1234
+    },
+    "34": {
+     "spell_minimum_base_physical_damage": 925,
+     "spell_maximum_base_physical_damage": 1388
+    },
+    "35": {
+     "spell_minimum_base_physical_damage": 1041,
+     "spell_maximum_base_physical_damage": 1561
+    },
+    "36": {
+     "spell_minimum_base_physical_damage": 1171,
+     "spell_maximum_base_physical_damage": 1757
+    },
+    "37": {
+     "spell_minimum_base_physical_damage": 1319,
+     "spell_maximum_base_physical_damage": 1979
+    },
+    "38": {
+     "spell_minimum_base_physical_damage": 1486,
+     "spell_maximum_base_physical_damage": 2230
+    },
+    "39": {
+     "spell_minimum_base_physical_damage": 1676,
+     "spell_maximum_base_physical_damage": 2514
+    },
+    "40": {
+     "spell_minimum_base_physical_damage": 1891,
+     "spell_maximum_base_physical_damage": 2836
+    }
+   },
+   "radius": {
+    "1": 5,
+    "2": 5,
+    "3": 5,
+    "4": 5,
+    "5": 5,
+    "6": 5,
+    "7": 5,
+    "8": 5,
+    "9": 5,
+    "10": 5,
+    "11": 5,
+    "12": 5,
+    "13": 5,
+    "14": 5,
+    "15": 5,
+    "16": 5,
+    "17": 5,
+    "18": 5,
+    "19": 5,
+    "20": 5,
+    "21": 5,
+    "22": 5,
+    "23": 5,
+    "24": 5,
+    "25": 5,
+    "26": 5,
+    "27": 5,
+    "28": 5,
+    "29": 5,
+    "30": 5,
+    "31": 5,
+    "32": 5,
+    "33": 5,
+    "34": 5,
+    "35": 5,
+    "36": 5,
+    "37": 5,
+    "38": 5,
+    "39": 5,
+    "40": 5
+   },
+   "flags": [
+    "always_pierce"
+   ]
+  },
   "TriggeredImpalingBladePlayerTwo": {
    "name": "Impaling Blade",
    "name_es": "Filo empalador",
@@ -212766,6 +213295,251 @@
     "38": 15,
     "39": 15,
     "40": 15
+   },
+   "flags": null
+  },
+  "TriggeredSevirasWrathBeamPlayer": {
+   "name": "Bloodmoon Beam",
+   "name_es": "Haz de luna de sangre",
+   "name_pt": "Raio da Lua de Sangue",
+   "name_fr": "Rayon de lune de sang",
+   "name_de": "Blutmondstrahl",
+   "name_ru": "Луч кровавой луны",
+   "name_ja": "ブラッドムーンビーム",
+   "name_ko": "혈월 광선",
+   "name_th": "ลำแสงจันทร์สีเลือด",
+   "name_zh": "血月光束",
+   "name_tr": "Kanlı Ayışını",
+   "triggered_by": "Greatwolf's Bane",
+   "types": [
+    "SkillGrantedBySupport",
+    "Attack",
+    "Triggered",
+    "Triggerable",
+    "InbuiltTrigger",
+    "Area",
+    "Physical",
+    "Cooldown",
+    "Hit"
+   ],
+   "tags": [
+    "area",
+    "attack",
+    "physical"
+   ],
+   "cast_time_ms": 1000,
+   "constant": {
+    "wolf_lunar_blessing_beam_attack_delay_ms": 950,
+    "active_skill_base_area_of_effect_radius": 16,
+    "inflict_%_of_damage_as_corrupted_blood_on_hit": 100,
+    "wolf_lunar_blessing_beam_attack_delay_between_beams_ms": 200,
+    "active_skill_base_secondary_area_of_effect_radius": 60,
+    "_cooldown_ms": 2000,
+    "_stored_uses": 1
+   },
+   "levels": {
+    "1": {
+     "wolf_lunar_blessing_beam_attack_extra_beams_to_trigger": 4,
+     "_base_multiplier": 6000
+    },
+    "2": {
+     "wolf_lunar_blessing_beam_attack_extra_beams_to_trigger": 4,
+     "_base_multiplier": 6600
+    },
+    "3": {
+     "wolf_lunar_blessing_beam_attack_extra_beams_to_trigger": 4,
+     "_base_multiplier": 7300
+    },
+    "4": {
+     "wolf_lunar_blessing_beam_attack_extra_beams_to_trigger": 4,
+     "_base_multiplier": 7900
+    },
+    "5": {
+     "wolf_lunar_blessing_beam_attack_extra_beams_to_trigger": 4,
+     "_base_multiplier": 8600
+    },
+    "6": {
+     "wolf_lunar_blessing_beam_attack_extra_beams_to_trigger": 4,
+     "_base_multiplier": 9300
+    },
+    "7": {
+     "wolf_lunar_blessing_beam_attack_extra_beams_to_trigger": 4,
+     "_base_multiplier": 10000
+    },
+    "8": {
+     "wolf_lunar_blessing_beam_attack_extra_beams_to_trigger": 4,
+     "_base_multiplier": 10600
+    },
+    "9": {
+     "wolf_lunar_blessing_beam_attack_extra_beams_to_trigger": 4,
+     "_base_multiplier": 11200
+    },
+    "10": {
+     "wolf_lunar_blessing_beam_attack_extra_beams_to_trigger": 4,
+     "_base_multiplier": 11900
+    },
+    "11": {
+     "wolf_lunar_blessing_beam_attack_extra_beams_to_trigger": 4,
+     "_base_multiplier": 12500
+    },
+    "12": {
+     "wolf_lunar_blessing_beam_attack_extra_beams_to_trigger": 4,
+     "_base_multiplier": 13300
+    },
+    "13": {
+     "wolf_lunar_blessing_beam_attack_extra_beams_to_trigger": 4,
+     "_base_multiplier": 14100
+    },
+    "14": {
+     "wolf_lunar_blessing_beam_attack_extra_beams_to_trigger": 4,
+     "_base_multiplier": 15000
+    },
+    "15": {
+     "wolf_lunar_blessing_beam_attack_extra_beams_to_trigger": 4,
+     "_base_multiplier": 15900
+    },
+    "16": {
+     "wolf_lunar_blessing_beam_attack_extra_beams_to_trigger": 5,
+     "_base_multiplier": 16900
+    },
+    "17": {
+     "wolf_lunar_blessing_beam_attack_extra_beams_to_trigger": 5,
+     "_base_multiplier": 18000
+    },
+    "18": {
+     "wolf_lunar_blessing_beam_attack_extra_beams_to_trigger": 5,
+     "_base_multiplier": 19100
+    },
+    "19": {
+     "wolf_lunar_blessing_beam_attack_extra_beams_to_trigger": 5,
+     "_base_multiplier": 20400
+    },
+    "20": {
+     "wolf_lunar_blessing_beam_attack_extra_beams_to_trigger": 5,
+     "_base_multiplier": 21700
+    },
+    "21": {
+     "wolf_lunar_blessing_beam_attack_extra_beams_to_trigger": 6,
+     "_base_multiplier": 23200
+    },
+    "22": {
+     "wolf_lunar_blessing_beam_attack_extra_beams_to_trigger": 6,
+     "_base_multiplier": 24700
+    },
+    "23": {
+     "wolf_lunar_blessing_beam_attack_extra_beams_to_trigger": 6,
+     "_base_multiplier": 26400
+    },
+    "24": {
+     "wolf_lunar_blessing_beam_attack_extra_beams_to_trigger": 6,
+     "_base_multiplier": 28100
+    },
+    "25": {
+     "wolf_lunar_blessing_beam_attack_extra_beams_to_trigger": 6,
+     "_base_multiplier": 30000
+    },
+    "26": {
+     "wolf_lunar_blessing_beam_attack_extra_beams_to_trigger": 7,
+     "_base_multiplier": 32000
+    },
+    "27": {
+     "wolf_lunar_blessing_beam_attack_extra_beams_to_trigger": 7,
+     "_base_multiplier": 34100
+    },
+    "28": {
+     "wolf_lunar_blessing_beam_attack_extra_beams_to_trigger": 7,
+     "_base_multiplier": 36400
+    },
+    "29": {
+     "wolf_lunar_blessing_beam_attack_extra_beams_to_trigger": 7,
+     "_base_multiplier": 38800
+    },
+    "30": {
+     "wolf_lunar_blessing_beam_attack_extra_beams_to_trigger": 7,
+     "_base_multiplier": 41400
+    },
+    "31": {
+     "wolf_lunar_blessing_beam_attack_extra_beams_to_trigger": 8,
+     "_base_multiplier": 44200
+    },
+    "32": {
+     "wolf_lunar_blessing_beam_attack_extra_beams_to_trigger": 8,
+     "_base_multiplier": 47100
+    },
+    "33": {
+     "wolf_lunar_blessing_beam_attack_extra_beams_to_trigger": 8,
+     "_base_multiplier": 50300
+    },
+    "34": {
+     "wolf_lunar_blessing_beam_attack_extra_beams_to_trigger": 8,
+     "_base_multiplier": 53600
+    },
+    "35": {
+     "wolf_lunar_blessing_beam_attack_extra_beams_to_trigger": 8,
+     "_base_multiplier": 57200
+    },
+    "36": {
+     "wolf_lunar_blessing_beam_attack_extra_beams_to_trigger": 8,
+     "_base_multiplier": 61000
+    },
+    "37": {
+     "wolf_lunar_blessing_beam_attack_extra_beams_to_trigger": 8,
+     "_base_multiplier": 65100
+    },
+    "38": {
+     "wolf_lunar_blessing_beam_attack_extra_beams_to_trigger": 8,
+     "_base_multiplier": 69400
+    },
+    "39": {
+     "wolf_lunar_blessing_beam_attack_extra_beams_to_trigger": 8,
+     "_base_multiplier": 74000
+    },
+    "40": {
+     "wolf_lunar_blessing_beam_attack_extra_beams_to_trigger": 8,
+     "_base_multiplier": 78900
+    }
+   },
+   "radius": {
+    "1": 16,
+    "2": 16,
+    "3": 16,
+    "4": 16,
+    "5": 16,
+    "6": 16,
+    "7": 16,
+    "8": 16,
+    "9": 16,
+    "10": 16,
+    "11": 16,
+    "12": 16,
+    "13": 16,
+    "14": 16,
+    "15": 16,
+    "16": 16,
+    "17": 16,
+    "18": 16,
+    "19": 16,
+    "20": 16,
+    "21": 16,
+    "22": 16,
+    "23": 16,
+    "24": 16,
+    "25": 16,
+    "26": 16,
+    "27": 16,
+    "28": 16,
+    "29": 16,
+    "30": 16,
+    "31": 16,
+    "32": 16,
+    "33": 16,
+    "34": 16,
+    "35": 16,
+    "36": 16,
+    "37": 16,
+    "38": 16,
+    "39": 16,
+    "40": 16
    },
    "flags": null
   }

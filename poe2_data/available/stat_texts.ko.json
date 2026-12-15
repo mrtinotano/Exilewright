@@ -3635,7 +3635,7 @@
     "c": [
      "1|#"
     ],
-    "t": "{0:+d}% [Surpassing] chance to [Pierce|Pierce] a target",
+    "t": "대상을 [Pierce|관통]할 [Surpassing|초과] 확률 {0:+d}%",
     "h": []
    }
   ]
@@ -5276,6 +5276,20 @@
      "#"
     ],
     "t": "보조 대상 스킬 사용 시 모든 [Charges|인내 충전] 소모\\n보조 대상 스킬 사용 시 이렇게 [Consume|소모]한 [Charges|인내 충전] 하나당 최대 생명력의 {0}% 회복",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
+   "consume_freeze_on_hit_to_inflict_corrupted_blood_%_damage_dealt"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "보조 대상 스킬이 적에게 걸린 [Freeze|동결]을 [Consume|소모]하여 준 피해의 {0}%와 동일한 [CorruptedBlood|타락한 피] 유발",
     "h": []
    }
   ]
@@ -12649,6 +12663,30 @@
  },
  {
   "stats": [
+   "support_fire_inhibitor_cold_and_lightning_damage_+%_final_if_you_have_a_fire_infusion"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "[ElementalInfusion|화염 주입] 보유 시 보조 대상 스킬로 주는 [Cold|냉기] 및 [Lightning|번개] 피해 {0}% 증폭",
+    "h": []
+   },
+   {
+    "c": [
+     "#|-1"
+    ],
+    "t": "[ElementalInfusion|화염 주입] 보유 시 보조 대상 스킬로 주는 [Cold|냉기] 및 [Lightning|번개] 피해 {0}% 감폭",
+    "h": [
+     "negate",
+     "1"
+    ]
+   }
+  ]
+ },
+ {
+  "stats": [
    "support_freeze_protection_spirit_cost_freeze_duration_on_self_+%_final"
   ],
   "rows": [
@@ -13565,6 +13603,30 @@
  },
  {
   "stats": [
+   "support_lightning_inhibitor_fire_and_cold_damage_+%_final_if_you_have_a_lightning_infusion"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "[ElementalInfusion|번개 주입] 보유 시 보조 대상 스킬로 주는 [Fire|화염] 및 [Cold|냉기] 피해 {0}% 증폭",
+    "h": []
+   },
+   {
+    "c": [
+     "#|-1"
+    ],
+    "t": "[ElementalInfusion|번개 주입] 보유 시 보조 대상 스킬로 주는 [Fire|화염] 및 [Cold|냉기] 피해 {0}% 감폭",
+    "h": [
+     "negate",
+     "1"
+    ]
+   }
+  ]
+ },
+ {
+  "stats": [
    "support_limit_skill_effect_duration_+%_final"
   ],
   "rows": [
@@ -13650,6 +13712,33 @@
     ],
     "t": "이 방식으로 보조 대상 [Minion|소환수]의 생명력에 적용된 피해의 {0}%를 생명력으로 [Recoup|회생]",
     "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
+   "support_lundaras_gale_base_repeat_interval_ms"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1000"
+    ],
+    "t": "보조 대상 [Storm|폭풍] 스킬이 {0}초마다 강풍 [Trigger|발동]",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "보조 대상 [Storm|폭풍] 스킬이 {0}초마다 강풍 [Trigger|발동]",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
    }
   ]
  },
@@ -14164,6 +14253,30 @@
  },
  {
   "stats": [
+   "support_multiple_arrows_projectile_speed_+%_final"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "보조 대상 스킬의 [Projectile|투사체] 속도 {0}% 증폭",
+    "h": []
+   },
+   {
+    "c": [
+     "#|-1"
+    ],
+    "t": "보조 대상 스킬의 [Projectile|투사체] 속도 {0}% 감폭",
+    "h": [
+     "negate",
+     "1"
+    ]
+   }
+  ]
+ },
+ {
+  "stats": [
    "support_next_skill_used_from_readied_gains_area_of_effect_+%"
   ],
   "rows": [
@@ -14265,6 +14378,20 @@
  },
  {
   "stats": [
+   "support_on_endurance_charge_gain_next_X_attacks_trigger_seviras_wrath_beam_on_use"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "보조 대상 스킬로 [Charges|인내 충전] 생성 시 다음 {0}회의 [Attack|공격]이 혈월 광선을 발동하게 하는 [Buff|버프] 제공",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
    "support_on_frenzy_charge_gain_next_X_attacks_trigger_empowered_moonbeam_on_use"
   ],
   "rows": [
@@ -14286,7 +14413,7 @@
     "c": [
      "#"
     ],
-    "t": "Generate a [Charges|Power Charge] with Supported Skills provides a [Buff] that causes your next {0} [Spell] casts to [Trigger] Spark",
+    "t": "보조 대상 스킬로 [Charges|권능 충전] 생성 시, 다음 {0}회의 [Spell|주문] 시전 시 전기불꽃을 [Trigger|발동]시키는 [Buff|버프] 획득",
     "h": []
    }
   ]
@@ -15976,7 +16103,7 @@
      "1|99",
      "1000"
     ],
-    "t": "Supported Skills have {0}% chance to [Trigger] Buried Blade on [Hit], no more than once every second",
+    "t": "보조 대상 스킬 [Hit|명중] 시 {0}% 확률로 매장된 칼날 [Trigger|발동], 1초에 한 번씩만 발동",
     "h": [
      "milliseconds_to_seconds_2dp_if_required",
      "2"
@@ -15987,7 +16114,7 @@
      "1|99",
      "#"
     ],
-    "t": "Supported Skills have {0}% chance to [Trigger] Buried Blade on [Hit], no more than once every {1} seconds",
+    "t": "보조 대상 스킬 [Hit|명중] 시 {0}% 확률로 매장된 칼날 [Trigger|발동], {1}초에 한 번씩만 발동",
     "h": [
      "milliseconds_to_seconds_2dp_if_required",
      "2"
@@ -15998,7 +16125,7 @@
      "100|#",
      "1000"
     ],
-    "t": "Supported Skills [Trigger] Buried Blade on [Hit], no more than once every second",
+    "t": "보조 대상 스킬 [Hit|명중] 시 매장된 칼날 [Trigger|발동], 1초에 한 번씩만 발동",
     "h": [
      "milliseconds_to_seconds_2dp_if_required",
      "2"
@@ -16009,7 +16136,7 @@
      "100|#",
      "#"
     ],
-    "t": "Supported Skills [Trigger] Buried Blade on [Hit], no more than once every {1} seconds",
+    "t": "보조 대상 스킬 [Hit|명중] 시 매장된 칼날 [Trigger|발동], {1}초에 한 번씩만 발동",
     "h": [
      "milliseconds_to_seconds_2dp_if_required",
      "2"
@@ -18425,21 +18552,21 @@
      "#",
      "gem_quality"
     ],
-    "t": "[Hit|Hits] up to {0:+d} targets per [Attack] time",
+    "t": "[Attack|공격] 횟수 한 번당 [Hit|명중]하는 대상 수 {0:+d}",
     "h": []
    },
    {
     "c": [
      "1"
     ],
-    "t": "[Hit|Hits] one [Impale|Impaled] target per [Attack] time to create a blade\\nRemoves an [Impale] from a [Corpse] instead if no target was [Hit]",
+    "t": "[Attack|공격] 횟수 한 번당 [Impale|꿰뚫기]에 당한 대상 하나를 [Hit|명중]하여 칼날 생성\\n[Hit|명중]한 대상이 없을 경우 [Corpse|시신]의 [Impale|꿰뚫기]를 제거함",
     "h": []
    },
    {
     "c": [
      "2|#"
     ],
-    "t": "[Hit|Hits] up to {0} targets per [Attack] time\\nRemoves [Impale|Impales] from [Corpse|Corpses] instead if no target was [Hit]",
+    "t": "[Attack|공격] 횟수 한 번당 최대 {0}마리의 대상 [Hit|명중]\\n[Hit|명중]한 대상이 없을 경우 [Corpse|시신]의 [Impale|꿰뚫기]를 제거함",
     "h": []
    }
   ]
@@ -20777,7 +20904,7 @@
     "c": [
      "1|#"
     ],
-    "t": "Conduit can be [Hit] up to {0} times",
+    "t": "도관이 최대 {0}번 [Hit|명중] 가능",
     "h": []
    }
   ]
@@ -25394,7 +25521,7 @@
     "c": [
      "2|#"
     ],
-    "t": "Tempest can be [Hit] up to {0} times",
+    "t": "폭풍이 최대 {0}번 [Hit|명중] 가능",
     "h": []
    }
   ]
@@ -25408,7 +25535,7 @@
     "c": [
      "2|#"
     ],
-    "t": "[Slam|Slamming] the Tempest counts as {0} [Hit|Hits]",
+    "t": "폭풍을 [Slam|강타]하면 [Hit|명중] {0}번으로 간주됨",
     "h": []
    }
   ]
@@ -25694,7 +25821,7 @@
      "#",
      "table_only"
     ],
-    "t": "[Melee] [Attack|Attacks] [Empowered]@{0}",
+    "t": "[Melee|근접] [Attack|공격] [Empowered|강화]@{0}",
     "h": []
    },
    {
@@ -25702,21 +25829,21 @@
      "#",
      "gem_quality"
     ],
-    "t": "[Empowered|Empowers] {0:+d} [Melee] [Attack|Attacks]",
+    "t": "[Empowered|강화]하는 [Melee|근접] [Attack|공격] 수 {0:+d}",
     "h": []
    },
    {
     "c": [
      "1"
     ],
-    "t": "[Ambushing] an enemy [Empowered|Empowers] your next [Melee] [Attack] to [Trigger] Virulent Burst on [Hit]",
+    "t": "적 [Ambushing|매복] 시 다음 [Melee|근접] [Attack|공격]을 [Empowered|강화]하여 [Hit|명중] 시 병독성 격발을 [Trigger|발동]하게 함",
     "h": []
    },
    {
     "c": [
      "#"
     ],
-    "t": "[Ambushing] an enemy [Empowered|Empowers] your next {0} [Melee] [Attack|Attacks] to [Trigger] Virulent Burst on [Hit]",
+    "t": "적 [Ambushing|매복] 시 다음 {0}회의 [Melee|근접] [Attack|공격]을 [Empowered|강화]하여 [Hit|명중] 시 병독성 격발을 [Trigger|발동]하게 함",
     "h": []
    }
   ]
@@ -62173,14 +62300,14 @@
     "c": [
      "1|#"
     ],
-    "t": "[Invoke|Invocated] [Spell|Spells] deal {0}% more Damage",
+    "t": "[Invoke|기원] [Spell|주문]으로 주는 피해 {0}% 증폭",
     "h": []
    },
    {
     "c": [
      "#|-1"
     ],
-    "t": "[Invoke|Invocated] [Spell|Spells] deal {0}% less Damage",
+    "t": "[Invoke|기원] [Spell|주문]으로 주는 피해 {0}% 감폭",
     "h": [
      "negate",
      "1"
@@ -62197,14 +62324,14 @@
     "c": [
      "1|#"
     ],
-    "t": "{0}% more [Spell] Damage while wielding a [Melee] Weapon",
+    "t": "[Melee|근접] 무기 장착 시 [Spell|주문] 피해 {0}% 증폭",
     "h": []
    },
    {
     "c": [
      "#|-1"
     ],
-    "t": "{0}% less [Spell] Damage while wielding a [Melee] Weapon",
+    "t": "[Melee|근접] 무기 장착 시 [Spell|주문] 피해 {0}% 감폭",
     "h": [
      "negate",
      "1"
@@ -62221,14 +62348,14 @@
     "c": [
      "1|#"
     ],
-    "t": "{0}% more [Spell] Damage with [Spell|Spells] that cost Life",
+    "t": "생명력을 소모하는 [Spell|주문]의 [Spell|주문] 피해 {0}% 증폭",
     "h": []
    },
    {
     "c": [
      "#|-1"
     ],
-    "t": "{0}% less [Spell] Damage with [Spell|Spells] that cost Life",
+    "t": "생명력을 소모하는 [Spell|주문]의 [Spell|주문] 피해 {0}% 감폭",
     "h": [
      "negate",
      "1"
@@ -64173,7 +64300,7 @@
     "c": [
      "1000"
     ],
-    "t": "Inflict [Haunted] for {0} second on [Blind|Blinding] an enemy",
+    "t": "적을 [Blind|실명]시키면 {0}초 동안 [Haunted|빙의] 유발",
     "h": [
      "milliseconds_to_seconds_2dp_if_required",
      "1"
@@ -64183,7 +64310,7 @@
     "c": [
      "#"
     ],
-    "t": "Inflict [Haunted] for {0} seconds on [Blind|Blinding] an enemy",
+    "t": "적을 [Blind|실명]시키면 {0}초 동안 [Haunted|빙의] 유발",
     "h": [
      "milliseconds_to_seconds_2dp_if_required",
      "1"
@@ -68713,14 +68840,14 @@
     "c": [
      "1|#"
     ],
-    "t": "1% Increased [Blind|Blind] Effect per [Darkness|Darkness] spent in the last 8 seconds up to 30%",
+    "t": "지난 8초 동안 소모한 [Darkness|어둠] 하나당 [Blind|실명] 효과 1%씩, 최대 30% 증가",
     "h": []
    },
    {
     "c": [
      "#|-1"
     ],
-    "t": "1% Increased [Blind|Blind] Effect per [Darkness|Darkness] spent in the last 8 seconds up to 30%",
+    "t": "지난 8초 동안 소모한 [Darkness|어둠] 하나당 [Blind|실명] 효과 1%씩, 최대 30% 증가",
     "h": [
      "negate",
      "1"
@@ -70838,14 +70965,14 @@
     "c": [
      "1|#"
     ],
-    "t": "1% Increased [Chaos|Chaos] Damage per [Darkness|Darkness] spent in the last 8 seconds up to 30%",
+    "t": "지난 8초 동안 소모한 [Darkness|어둠] 하나당 [Chaos|카오스] 피해 1%씩, 최대 30% 증가",
     "h": []
    },
    {
     "c": [
      "#|-1"
     ],
-    "t": "1% Increased [Chaos|Chaos] Damage per [Darkness|Darkness] spent in the last 8 seconds up to 30%",
+    "t": "지난 8초 동안 소모한 [Darkness|어둠] 하나당 [Chaos|카오스] 피해 1%씩, 최대 30% 증가",
     "h": [
      "negate",
      "1"
@@ -73115,14 +73242,14 @@
     "c": [
      "1|#"
     ],
-    "t": "{0}% increased [CriticalDamageBonus|Critical Damage Bonus] for each Enemy you've [Pinned] in the past 8 seconds, up to 50%",
+    "t": "지난 8초 이내 [Pinned|고정]한 적 하나당 [CriticalDamageBonus|치명타 피해 보너스] {0}%씩, 최대 50% 증가",
     "h": []
    },
    {
     "c": [
      "#|-1"
     ],
-    "t": "{0}% reduced [CriticalDamageBonus|Critical Damage Bonus] for each Enemy you've [Pinned] in the past 8 seconds",
+    "t": "지난 8초 이내 [Pinned|고정]한 적 하나당 [CriticalDamageBonus|치명타 피해 보너스] {0}% 감소",
     "h": [
      "negate",
      "1"
@@ -76687,7 +76814,7 @@
     "c": [
      "1"
     ],
-    "t": "Grants Skill: Decompose",
+    "t": "스킬 부여: 부패",
     "h": []
    }
   ]
@@ -76701,7 +76828,7 @@
     "c": [
      "1"
     ],
-    "t": "Grants Skill: Heart of Ice",
+    "t": "스킬 부여: 얼음의 심장",
     "h": []
    }
   ]
@@ -76715,7 +76842,7 @@
     "c": [
      "1"
     ],
-    "t": "Grants Skill: Impurity",
+    "t": "스킬 부여: 부정함",
     "h": []
    }
   ]
@@ -76729,7 +76856,7 @@
     "c": [
      "1"
     ],
-    "t": "Grants Skill: Purity of Fire",
+    "t": "스킬 부여: 불의 순수함",
     "h": []
    }
   ]
@@ -76743,7 +76870,7 @@
     "c": [
      "1"
     ],
-    "t": "Grants Skill: Purity of Ice",
+    "t": "스킬 부여: 얼음의 순수함",
     "h": []
    }
   ]
@@ -76757,7 +76884,7 @@
     "c": [
      "1"
     ],
-    "t": "Grants Skill: Purity of Lightning",
+    "t": "스킬 부여: 번개의 순수함",
     "h": []
    }
   ]
@@ -76771,7 +76898,7 @@
     "c": [
      "1"
     ],
-    "t": "Grants Skill: Sigil of Power",
+    "t": "스킬 부여: 힘의 부적",
     "h": []
    }
   ]
@@ -76785,7 +76912,7 @@
     "c": [
      "1"
     ],
-    "t": "Grants Skill: Spellslinger",
+    "t": "스킬 부여: 주문투척",
     "h": []
    }
   ]
@@ -76799,7 +76926,7 @@
     "c": [
      "1"
     ],
-    "t": "Grants Skill: Unleash",
+    "t": "스킬 부여: 촉발",
     "h": []
    }
   ]
@@ -76813,7 +76940,7 @@
     "c": [
      "1"
     ],
-    "t": "Grants Skill: Withering Presence",
+    "t": "스킬 부여: 고사시키는 존재",
     "h": []
    }
   ]
@@ -119235,7 +119362,7 @@
     "c": [
      "#"
     ],
-    "t": "You have no [Spirit]\\nBase Maximum Nightguard is 100\\n+10 to Maximum Nightguard per Level\\nIf you would lose [EnergyShield|Energy Shield] or Life from taking Damage, [Reservation|Reserve] that much Nightguard instead if able\\nNightguard [Reservation] lasts for 5 seconds",
+    "t": "[Spirit|정신력] 없음\\n기본 밤의 수호 최대치 100\\n레벨당 밤의 수호 최대치 +10\\n피해를 받아서 [EnergyShield|에너지 보호막] 또는 생명력을 상실하게 될 경우 가능하면 [EnergyShield|에너지 보호막] 또는 생명력을 상실하지 않고 대신 해당 수치만큼 밤의 수호 [Reservation|점유]\\n밤의 수호 [Reservation|점유]가 5초 동안 지속",
     "h": []
    }
   ]
@@ -138689,14 +138816,14 @@
      "#",
      "gem_quality"
     ],
-    "t": "Molten Sphere can be [Slam|Slammed] {0:+d} times",
+    "t": "녹아내린 구체 [Slam|강타] 가능 횟수 {0:+d}",
     "h": []
    },
    {
     "c": [
      "2|#"
     ],
-    "t": "Molten Sphere can be [Slam|Slammed] up to {0} times",
+    "t": "녹아내린 구체를 최대 {0}번까지 [Slam|강타] 가능",
     "h": []
    }
   ],
@@ -160505,7 +160632,7 @@
     "c": [
      "#"
     ],
-    "t": "Modifiers to Cast Speed also apply to per-target vine facing interval",
+    "t": "시전 속도 속성이 각 대상을 바라보는 덩굴 간격에도 적용",
     "h": []
    }
   ],
@@ -163060,14 +163187,14 @@
     "c": [
      "100"
     ],
-    "t": "Grisly Pyres deal unscalable [Fire] damage equal to the highest expected remaining damage of the [Consume|Consumed] [Ignite|Ignites]",
+    "t": "소름 끼치는 장작이 [Consume|소모]한 [Ignite|점화]의 예상되는 남은 피해의 최고치와 동일한 변경이 불가능한 [Fire|화염] 피해를 줌",
     "h": []
    },
    {
     "c": [
      "#"
     ],
-    "t": "Grisly Pyres deal unscalable [Fire] damage equal to {0}% of the highest expected remaining damage of the [Consume|Consumed] [Ignite|Ignites]",
+    "t": "소름 끼치는 장작이 [Consume|소모]한 [Ignite|점화]의 예상되는 남은 피해의 {0}%와 동일한 변경이 불가능한 [Fire|화염] 피해를 줌",
     "h": []
    }
   ],
@@ -163950,7 +164077,7 @@
      "1|99",
      "table_only"
     ],
-    "t": "Additional serpent chance@{0}%",
+    "t": "추가 독사 확률@{0}%",
     "h": []
    },
    {
@@ -163958,21 +164085,21 @@
      "100|#",
      "table_only"
     ],
-    "t": "Additional serpent chance@{100%",
+    "t": "추가 독사 확률@100%",
     "h": []
    },
    {
     "c": [
      "1|99"
     ],
-    "t": "{0}% chance to create an additional serpent to attack a different target at least 2 metres away",
+    "t": "{0}% 확률로 2미터 이상 떨어진 다른 대상을 공격하는 독사 1마리 추가 생성",
     "h": []
    },
    {
     "c": [
      "100|#"
     ],
-    "t": "Creates an additional serpent to attack a different target at least 2 metres away",
+    "t": "2미터 이상 떨어진 다른 대상을 공격하는 독사 1마리 추가 생성",
     "h": []
    }
   ],
@@ -166390,14 +166517,14 @@
      "1|#",
      "table_only"
     ],
-    "t": "Life loss from linked [Chaos] damage@{0}%",
+    "t": "연결된 [Chaos|카오스] 피해로 인한 생명력 상실@{0}%",
     "h": []
    },
    {
     "c": [
      "1|#"
     ],
-    "t": "[Chaos] damage taken by a linked target causes other linked targets to lose Life equal to {0}% of damage taken",
+    "t": "연결된 대상이 [Chaos|카오스] 피해를 받으면 연결된 다른 대상들이 받은 피해량의 {0}%와 동일한 생명력 상실",
     "h": []
    }
   ],
@@ -166417,7 +166544,7 @@
      "#|-1",
      "table_only"
     ],
-    "t": "Less life loss per target (max)@{0}% ({1}%)",
+    "t": "대상 하나당 생명력 상실 감폭 (최대치)@{0}% ({1}%)",
     "h": [
      "negate",
      "1",
@@ -166430,7 +166557,7 @@
      "#|-1",
      "#|-1"
     ],
-    "t": "{0}% less life loss per linked target, up to {1}%",
+    "t": "연결된 대상 하나당 생명력 상실 {0}%씩, 최대 {1}% 감폭",
     "h": [
      "negate",
      "1",
