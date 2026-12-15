@@ -8,7 +8,7 @@ import { OBJECTIVES, score, whyNot, optimizeTree, bestSupports, windowGoals, foe
 import { GEM, colour, supportText, tabName } from './skills.js';
 import { SK } from './skilldata.js';
 import { usedBy, skill, curseLimit, condsIn, subsOf, dealt, character, requiredLevel, spentOf, attributes, typeSets, metaAdds, fitsGem, reservation, recovery, ailUptime, reqRules } from './calc.js';
-import { SLOTS, baseOf, classOf, slotClasses, slotOpen, flaskOf, flaskLabel, wear, priceLines, affixLines, uniqueLines, modsOf, unmet, radiusOf, newItem, uniqueName, pickSkill, itemImg, JEWEL_UNIQUES, basesFor, rollable, statsOf, isShield, offhandFits, needOf, haveFor, uniquesFor } from './items.js';
+import { SLOTS, baseOf, classOf, slotClasses, slotOpen, flaskOf, flaskLabel, wear, priceLines, affixLines, uniqueLines, modsOf, unmet, radiusOf, newItem, uniqueName, pickSkill, itemImg, JEWEL_UNIQUES, basesFor, rollable, statsOf, isShield, offhandFits, needOf, haveFor, uniquesFor, flaskRecovery } from './items.js';
 import { diff, impactHtml, impactList } from './impact.js';
 import { K as MON_K } from './enemies.js';
 import { stored, put, ask } from './settings.js';
@@ -548,7 +548,8 @@ export function initOpt(el, ctx) {
     const r = recovery(c, sum), x = s.leech?.mana, mid = e => s.hits?.[e] ? (s.hits[e][0] + s.hits[e][1]) / 2 : 0;
     const leech = !x || !(s.avg > 0) || !(s.dps > 0) || r.noManaLeech || r.manaRegenOnly ? 0
       : s.dps * (x.of.reduce((n, e) => n + mid(e), 0) * x.phys + s.avg * x.all) / 100 / s.avg * x.more * Math.min(1, MON_K.leech_max_damage / s.perHit);
-    return { spend: (s.cost || 0) * (s.costPerSecond ? 1 : s.speed || 0), regen: r.manaRegen || 0, leech };
+    // regeneration and a mana flask that applies its effect constantly (Lavianga's Spirits: items.js flaskRecovery), none with Indigon's
+    return { spend: (s.cost || 0) * (s.costPerSecond ? 1 : s.speed || 0), regen: (r.manaRegen || 0) + (r.manaRegenOnly ? 0 : flaskRecovery(z.items, sum).mana), leech };
   };
   // Balanced (damage x toughness), the mana left out: the tree, the gear and the supports go for the most damage, as a
   // player would, and what the mana then lacks is made up for at the end (kept)
@@ -960,6 +961,7 @@ export function initOpt(el, ctx) {
     // piece (several skills: what all of them lack, until none does)
     const fk = () => { const r = roomOf(z), l = lack(z); if (r < 0 || l > 0) return -1e12 + r - l;   // never at the cost of the Spirit the buffs taken hold or of the weapons' requirements
       const sum = ctx.sumOf(z), ks = D.map(h => kept(z, sum, h)), neg = ks.filter(v => v < 0); return neg.length ? neg.reduce((s, v) => s + v, 0) : geo(ks); }, short = () => fk() < 0;
+    if (short()) uniqueIn(z, 'flask2', wearable('flask2'), fk);   // first a unique mana flask that keeps it up (Lavianga's Spirits): it costs the build no damage
     for (const s of ['amulet', 'ring1', 'ring2', 'belt', 'helmet', 'gloves', 'boots', 'body']) { if (!short()) break; const Az = attrsOf(ctx.sumOf(z), z.asc); await dress(z, s, ['amulet', 'ring1', 'ring2', 'belt'].includes(s) ? wearable(s) : tops(wearable(s, Az)), fk, Az); if (me.stop) return null; }
     // still short: the supports of the skills that lack it picked again for the mana (Efficiency, a cheaper one)
     for (const h of D) { if (!short()) break; if (kept(z, ctx.sumOf(z), h) < 0) { await supportsFor(z, h, me, x => kept(z, ctx.sumOf(z), x)); if (me.stop) return null; } }
