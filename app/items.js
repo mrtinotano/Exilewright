@@ -442,7 +442,9 @@ export function rowReader(rows) {
 }
 // The game's text is in the language the game is played in, so nothing here goes by a label's wording, only by shape:
 // "Label: value" lines, the "--------" lines between blocks, a one word "(tag)" closing a line.
-const META = /^\p{L}[\p{L}\p{M}' ()]*[:：](\s|$)|^(Corrupted|Mirrored|Unidentified|Sanctified|-+)$/u;
+// a fractured item's closing line, in each of the game's languages (ClientStrings ItemPopupFracturedItem): it changes no number
+const FRACTURED = ['Fractured Item', 'Objet fissuré', 'Brüchiger Gegenstand', 'フラクチャーアイテム', '분열된 아이템', 'Item Rompido', 'Расколотый предмет', 'Objeto fracturado', 'ไอเทมแตกร้าว', '破裂之物', 'Kırılmış Eşya'];
+const META = new RegExp(`^\\p{L}[\\p{L}\\p{M}' ()]*[:：](\\s|$)|^(Corrupted|Mirrored|Unidentified|Sanctified|${FRACTURED.join('|')}|-+)$`, 'u');
 const TAG = /\s*\(([\p{L}\p{M}]+)\)$/u;
 const TAGS = { implicit: 'implicit', rune: 'skip', enchant: 'skip', crafted: 'explicit', fractured: 'explicit', desecrated: 'explicit', augmented: 'explicit' };
 const UNID = /^(Unidentified|Sin identificar|Non identifié|Nicht identifiziert|Não identificado|Неопознано)$/i;   // not English: to be confirmed in the game
