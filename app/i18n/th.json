@@ -1196,5 +1196,13 @@
  "{0}: {1} damage per hit": "{0}: ความเสียหายต่อการโจมตีโดน {1}",
  "All of them": "ทั้งหมด",
  "Applied": "ใช้แล้ว",
- "{0} damage per hit": "ความเสียหายต่อการโจมตีโดน ({0})"
+ "{0} damage per hit": "ความเสียหายต่อการโจมตีโดน ({0})",
+ "{0} chance": "โอกาส{0}",
+ "{0} magnitude": "ความรุนแรงของ{0}",
+ "{0} duration": "ระยะเวลา{0}",
+ "{0} buildup": "การสะสม{0}",
+ "{0} effect": "ผลของ{0}",
+ "{0} penetration": "การเจาะ{0}",
+ "Chance to fire an additional projectile": "โอกาสยิงโปรเจกไทล์เพิ่ม 1 ลูก",
+ "Chance to fire 2 additional projectiles": "โอกาสยิงโปรเจกไทล์เพิ่ม 2 ลูก"
 }

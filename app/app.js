@@ -1142,7 +1142,7 @@ function clickNode(id) {
 }
 // What that click would change in the panel numbers and each skill's DPS. The level stays as it is, so only the
 // passives count (the planner's level follows the points spent). Kept while the same passive is under the mouse.
-const snap = b => snapshot(b, sumOf(b));
+const snap = b => { const sum = sumOf(b); return snapshot(b, sum, g => geo(g, sum, b)); };
 let impKey, impRows;
 function nodeImpact(id) {
   const key = `${id} ${mode} ${rev}`;

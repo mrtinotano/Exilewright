@@ -13,6 +13,10 @@ const ROWS = [
   ['move', 'Base Movement Speed', 0, '%'], ['accuracy', 'Accuracy'],
 ];
 const MAX_SKILLS = 3;   // skills listed per change, biggest difference first
+const MAX_WIN = 6;      // other numbers of the skills' windows listed per change, biggest share first
+// window rows where less is better (a shorter cooldown, use time or delay, less reserved). ponytail: by the row id's
+// words; a row named otherwise shows a fall in red
+const LESS = /Time$|Cooldown$|Cost$|Reservation$|Delay$|Interval$|LifeLoss/;
 
 // one changed number, or null if it would print as no change. pct: share of the old value (null when there was none
 // or the row is a percentage already)
@@ -28,7 +32,15 @@ export function diff(a, z, max = MAX_SKILLS) {
   const skills = a.dps.map(([name, x, hit], i) => { const e = z.dps[i]?.[0] === name ? z.dps[i] : z.dps.find(w => w[0] === name), y = e?.[1];
     return row(t(hit || e?.[2] ? '{0} damage per hit' : '{0} DPS', name), x, y, Math.max(x || 0, y || 0) < 100 ? 1 : 0, '', true); })
     .filter(Boolean).sort((p, q) => Math.abs(q.d) - Math.abs(p.d)).slice(0, max);
-  return [...skills, ...ROWS.map(([k, label, dec, unit]) => row(t(label), a[k], z[k], dec, unit)).filter(Boolean)];
+  // the rest of each skill's window as it prints it, "4 seconds → 4.6 seconds" (a row it gains or loses: —)
+  // the same change in several skills, one line ("Ancestral Cry, Infernal Cry: Ignite chance +0% → +30%")
+  const num = s => parseFloat(String(s ?? '').replace('−', '-').replace(/[^\d.,-]/g, '').replace(',', '.')) || 0, G = new Map();
+  for (const k of Object.keys({ ...a.win, ...z.win })) { const x = a.win?.[k], y = z.win?.[k]; if (x?.[2] === y?.[2]) continue;
+    const p = num(x?.[2]), q = num(y?.[2]), txt = `${x?.[2] ?? '—'} → ${y?.[2] ?? '—'}`, key = (x || y)[1] + '|' + txt;
+    if (!G.has(key)) G.set(key, { names: [], lab: (x || y)[1], txt, d: (q - p || (y ? 1 : -1)) * (LESS.test(k) ? -1 : 1), pct: p ? Math.abs((q - p) / p) * 100 : Infinity });
+    G.get(key).names.push((x || y)[0]); }
+  const win = [...G.values()].sort((p, q) => q.pct - p.pct).slice(0, max === Infinity ? Infinity : MAX_WIN).map(r => ({ label: `${r.names.join(', ')}: ${r.lab}`, txt: r.txt, d: r.d, pct: null }));
+  return [...skills, ...win, ...ROWS.map(([k, label, dec, unit]) => row(t(label), a[k], z[k], dec, unit)).filter(Boolean)];
 }
 // DPS of one skill before and after (support picker)
 export const dpsDiff = (x, y) => [row('DPS', x, y, Math.max(x || 0, y || 0) < 100 ? 1 : 0, '', true)].filter(Boolean);
@@ -37,17 +49,17 @@ const signed = (d, dec, unit = '') => (d > 0 ? '+' : '−') + fmt(Math.abs(d), d
 const share = r => signed(r.pct, Math.abs(r.pct) < 10 ? 1 : 0, '%');
 const cls = r => r.d > 0 ? 'up' : 'down';
 // short form for lists: a skill by how much of its DPS changes, anything else by the amount
-const brief = r => `${r.dps && r.pct != null ? share(r) : signed(r.d, r.dec, r.unit)} ${r.label}`;
+const brief = r => r.txt ? `${r.label}: ${r.txt}` : `${r.dps && r.pct != null ? share(r) : signed(r.d, r.dec, r.unit)} ${r.label}`;
 
 // block for a tooltip or card: a title and one line per changed number (a note when nothing calculated changes)
 export const impactHtml = (title, rows) => `<div class="imp"><div class="imph">${esc(title)}</div>${rows.length
-  ? rows.map(r => `<div class="${cls(r)}"><span>${esc(r.label)}</span><b>${signed(r.d, r.dec, r.unit)}${r.pct != null ? ` <small>${share(r)}</small>` : ''}</b></div>`).join('')
+  ? rows.map(r => `<div class="${cls(r)}"><span>${esc(r.label)}</span><b>${r.txt ? esc(r.txt) : signed(r.d, r.dec, r.unit)}${r.pct != null ? ` <small>${share(r)}</small>` : ''}</b></div>`).join('')
   : `<p>${t('No change in the calculated numbers')}</p>`}</div>`;
 // with its share of the old value too, when there is one ("+394 Energy Shield (+1010%)")
 const both = r => r.pct != null && !r.dps ? `${signed(r.d, r.dec, r.unit)} ${r.label} (${share(r)})` : brief(r);
 // biggest gain first, down to the biggest loss: by the share of the old value, a percentage row by its points, a
 // number that had no old value first among its sign
-const worth = r => r.pct ?? (r.unit ? r.d : Math.sign(r.d) * 1e9);
+const worth = r => r.txt ? Math.sign(r.d) * 1e-6 : r.pct ?? (r.unit ? r.d : Math.sign(r.d) * 1e9);
 export const byGain = rows => [...rows].sort((p, q) => worth(q) - worth(p));
 // every change, one per line, gains first (empty when nothing changes); pct: with the share of each
 export const impactList = (rows, pct = false) => rows.length ? `<div class="impv">${[...rows].sort((p, q) => (q.d > 0) - (p.d > 0)).map(r => `<div class="${cls(r)}">${esc((pct ? both : brief)(r))}</div>`).join('')}</div>` : '';

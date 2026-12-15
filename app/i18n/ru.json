@@ -1196,5 +1196,13 @@
  "{0}: {1} damage per hit": "{0}: {1} урона за попадание",
  "All of them": "Все",
  "Applied": "Применены",
- "{0} damage per hit": "Урон за попадание: {0}"
+ "{0} damage per hit": "Урон за попадание: {0}",
+ "{0} chance": "Шанс: {0}",
+ "{0} magnitude": "Величина: {0}",
+ "{0} duration": "Длительность: {0}",
+ "{0} buildup": "Накопление: {0}",
+ "{0} effect": "Эффект: {0}",
+ "{0} penetration": "Проникание: {0}",
+ "Chance to fire an additional projectile": "Шанс выпустить дополнительный снаряд",
+ "Chance to fire 2 additional projectiles": "Шанс выпустить 2 дополнительных снаряда"
 }

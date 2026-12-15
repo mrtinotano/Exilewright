@@ -1196,5 +1196,13 @@
  "{0}: {1} damage per hit": "{0}：ヒットごとのダメージ {1}",
  "All of them": "すべて",
  "Applied": "適用済み",
- "{0} damage per hit": "{0}のヒットごとのダメージ"
+ "{0} damage per hit": "{0}のヒットごとのダメージ",
+ "{0} chance": "{0}の確率",
+ "{0} magnitude": "{0}の強度",
+ "{0} duration": "{0}の持続時間",
+ "{0} buildup": "{0}の蓄積",
+ "{0} effect": "{0}の効果",
+ "{0} penetration": "{0}貫通",
+ "Chance to fire an additional projectile": "追加の投射物を1個発射する確率",
+ "Chance to fire 2 additional projectiles": "追加の投射物を2個発射する確率"
 }

@@ -1196,5 +1196,13 @@
  "{0}: {1} damage per hit": "{0}: 타격당 피해 {1}",
  "All of them": "모두",
  "Applied": "적용됨",
- "{0} damage per hit": "{0} 타격당 피해"
+ "{0} damage per hit": "{0} 타격당 피해",
+ "{0} chance": "{0} 확률",
+ "{0} magnitude": "{0} 강도",
+ "{0} duration": "{0} 지속시간",
+ "{0} buildup": "{0} 누적",
+ "{0} effect": "{0} 효과",
+ "{0} penetration": "{0} 관통",
+ "Chance to fire an additional projectile": "추가 투사체 1개 발사 확률",
+ "Chance to fire 2 additional projectiles": "추가 투사체 2개 발사 확률"
 }

@@ -1196,5 +1196,13 @@
  "{0}: {1} damage per hit": "{0}: {1} Schaden pro Treffer",
  "All of them": "Alle",
  "Applied": "Übernommen",
- "{0} damage per hit": "Schaden pro Treffer von {0}"
+ "{0} damage per hit": "Schaden pro Treffer von {0}",
+ "{0} chance": "{0}-Chance",
+ "{0} magnitude": "{0}-Stärke",
+ "{0} duration": "{0}-Dauer",
+ "{0} buildup": "{0}-Aufbau",
+ "{0} effect": "{0}-Wirkung",
+ "{0} penetration": "{0}-Durchdringung",
+ "Chance to fire an additional projectile": "Chance, ein zusätzliches Projektil abzufeuern",
+ "Chance to fire 2 additional projectiles": "Chance, 2 zusätzliche Projektile abzufeuern"
 }

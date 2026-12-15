@@ -2,7 +2,7 @@
 // Everything from gems.json / skills.json (game tables): support compatibility (skill types, RPN with OR/AND/NOT),
 // support families, max sockets (Jeweller's Orb actions) and support gem capacity (ClientStrings: 5 attribute = 1).
 import { t, esc, tn, fmt, lang, kwPlain, kwHtml, fold, termOf } from './i18n.js';
-import { attributes, skill, reservation, overOf, totem, usedBy, nthOfName, metasFor, linkMetas, condKey, GEM, gemName, subsOf, subDamage, typeSets, fitsGem, skillWindow, windowStats, offHand } from './calc.js';
+import { attributes, skill, reservation, overOf, totem, usedBy, nthOfName, metasFor, linkMetas, condKey, GEM, gemName, subsOf, subDamage, typeSets, fitsGem, skillWindow, windowStats, offHand, costText } from './calc.js';
 import { BINDABLE, UNDEAD, BEASTS, enemy } from './enemies.js';
 // a bindable monster as the picker lists it: varieties of one name (their skills differ) by the tail of their game id
 const PICK = { 'Soul Crystal: {0}': 'undeadNames', 'Tame Beast': 'beastNames', 'Companion: {0}': 'beastNames' };   // which monsters a gem's picker lists (else Bind Spectre's)
@@ -67,7 +67,7 @@ function details(g, b, sum, geo, view) {
   const sec = (title, rows) => (rows = rows.filter(Boolean)).length
     ? `<h4>${t(title)}</h4>${rows.map(([k, v]) => `<div class="kv"${k === 'Damage per Second' ? ' data-why="dps"' : ''}><span>${t(k)}</span><b>${v}</b></div>`).join('')}` : '';
   const hits = Object.entries(s.hits), lo = hits.reduce((a, [, h]) => a + h[0], 0), hi = hits.reduce((a, [, h]) => a + h[1], 0);
-  const cost = st._cost && Object.entries(st._cost).map(([k, v]) => t(/life/i.test(k) ? '{0} life' : /es|energy/i.test(k) ? '{0} energy shield' : '{0} mana', v)).join(', ');
+  const cost = costText(s);
   const sups = (g.supports || []).filter(n => GEM[n]);
   const lines = P ? shownLines({ ...P.constant, ...P.levels?.[st._level] }, sub.key) : shownLines(ownRadius(!sub && g.name, { ...st, ...st._mods, ...Object.fromEntries(Object.entries({ ...SK.skills[g.name]?.part, ...SK.skills[g.name]?.part_levels?.[st._level] }).filter(([k]) => st[k] ?? st._mods?.[k]).map(([k, v]) => [k, v + (st[k] ?? st._mods[k])])) }), g.name), spirit = reservation(g, sum, b), T = totem(g, sum);   // at the level and quality the character uses it with (calc.js gemStats); the part's stats with what quality adds to them (Vaulting Impact's Broken Stance hits: 10 + 2)
   // the planner's rows for what the game's window has no row of here, after the game's in its section

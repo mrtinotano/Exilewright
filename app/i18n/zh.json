@@ -1196,5 +1196,13 @@
  "{0}: {1} damage per hit": "{0}：每次擊中傷害 {1}",
  "All of them": "全部",
  "Applied": "已套用",
- "{0} damage per hit": "{0} 每次擊中傷害"
+ "{0} damage per hit": "{0} 每次擊中傷害",
+ "{0} chance": "{0}機率",
+ "{0} magnitude": "{0}強度",
+ "{0} duration": "{0}持續時間",
+ "{0} buildup": "{0}累積",
+ "{0} effect": "{0}效果",
+ "{0} penetration": "{0}穿透",
+ "Chance to fire an additional projectile": "額外發射1個投射物的機率",
+ "Chance to fire 2 additional projectiles": "額外發射2個投射物的機率"
 }

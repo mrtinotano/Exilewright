@@ -1196,5 +1196,13 @@
  "{0}: {1} damage per hit": "{0}: {1} de dano por acerto",
  "All of them": "Todas",
  "Applied": "Aplicados",
- "{0} damage per hit": "Dano por acerto de {0}"
+ "{0} damage per hit": "Dano por acerto de {0}",
+ "{0} chance": "Chance de {0}",
+ "{0} magnitude": "Magnitude de {0}",
+ "{0} duration": "Duração de {0}",
+ "{0} buildup": "Acúmulo de {0}",
+ "{0} effect": "Efeito de {0}",
+ "{0} penetration": "Penetração de {0}",
+ "Chance to fire an additional projectile": "Chance de disparar um projétil adicional",
+ "Chance to fire 2 additional projectiles": "Chance de disparar 2 projéteis adicionais"
 }

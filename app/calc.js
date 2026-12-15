@@ -1,7 +1,7 @@
 // Character sheet and skill damage, from the summed tree + gear stats (app.js treeSum) and the game data.
 // The numbers are the game's own (class base life/mana, skill damage per level: skills.json / ascendancies.json,
 // regenerated with poe2_data/_tool after each patch); what the data does not have is null and shown as "—".
-import { t, tn, fmt, cap, lang } from './i18n.js';
+import { t, tn, fmt, cap, lang, termOf } from './i18n.js';
 import { weaponStats, statsOf, classOf, isShield, SLOTS, gearStats, rowReader, flaskRecovery, armourItems, pieceDef, wornItems, newItem, swapSet, grantedSkills } from './items.js';
 import { SK } from './skilldata.js';
 import { statLinesEn, tableLine } from './stats.js';
@@ -2632,7 +2632,19 @@ export const reqRules = sum => ({
   normalBody: !!sum.cannot_use_non_normal_body_armour,   // Smith's Masterwork: only a Normal body armour
   satisfy: [sum.dexterity_can_satisfy_strength_and_intelligence_requirements_of_melee_weapons_and_skills && 'dex', sum.strength_can_satisfy_dexterity_and_intelligence_requirements_of_melee_weapons_and_skills && 'str'].filter(Boolean),   // Jarngreipr: of melee weapons
 });
-export function snapshot(b, sum) {
+// snapshot()'s rows of a skill's ailments: [skill().ail's multiplier, words, the game's keyword] (ailment chance is in
+// each ailment's chance)
+const AIL_ROWS = [['shockChance', '{0} chance', 'Shock'], ['igniteChance', '{0} chance', 'Ignite'],
+  ['shockEffect', '{0} magnitude', 'Shock'], ['chillEffect', '{0} magnitude', 'Chill'], ['igniteEffect', '{0} magnitude', 'Ignite'], ['poisonEffect', '{0} magnitude', 'Poison'], ['bleedEffect', '{0} magnitude', 'Bleeding'], ['impale', '{0} magnitude', 'Impale'],
+  ['shockTime', '{0} duration', 'Shock'], ['chillTime', '{0} duration', 'Chill'], ['freezeTime', '{0} duration', 'Freeze'], ['igniteTime', '{0} duration', 'Ignite'], ['bleedTime', '{0} duration', 'Bleeding'], ['poisonTime', '{0} duration', 'Poison'], ['pinTime', '{0} duration', 'Pinned'],
+  ['electrocuteIf', '{0} buildup', 'Electrocute'], ['stun', '{0} buildup', 'Stun'], ['breakMore', '{0} magnitude', 'ArmourBreak'], ['brokenEff', '{0} effect', 'ArmourBreak'], ['brokenTime', '{0} duration', 'ArmourBreak']];
+// a skill() result's cost as its panel words it: the mana and life it costs with the build's modifiers (s.cost,
+// s.lifeCost), any other the gem's own
+export const costText = s => { const C = s.stats?._cost || {}, L = [];
+  if (s.cost != null) L.push(t('{0} mana', fmt(s.cost, s.costPerSecond ? 1 : 0)));
+  if (s.lifeCost) L.push(t('{0} life', fmt(s.lifeCost, s.costPerSecond ? 1 : 0)));
+  return [...L, ...Object.entries(C).filter(([k]) => !/mana/i.test(k) && !(s.lifeCost && /life/i.test(k))).map(([k, v]) => t(/life/i.test(k) ? '{0} life' : /es|energy/i.test(k) ? '{0} energy shield' : '{0} mana', v))].join(', '); };
+export function snapshot(b, sum, geo) {   // geo: app.js geo(g), the skill's area (its window's area rows)
   const c = character(b, sum), r = recovery(c, sum), R = c.res;
   return { life: c.life, es: c.es, mana: c.mana, spirit: c.spirit, armour: c.armour, evasion: c.evasion, block: c.block,
     fire: R.fire.capped, cold: R.cold.capped, lightning: R.lightning.capped, chaos: R.chaos.capped, ...c.attrs, tribute: tributeOf(sum),
@@ -2640,8 +2652,34 @@ export function snapshot(b, sum) {
     ...reqRules(sum),
     // each skill's DPS, and each of its skills that deal damage besides its own (subsOf: Ancestral Cry's Volcanic Steps,
     // per hit when it has no rate of its own: [name, number, per hit])
-    dps: (b.gems || []).flatMap(g => { const s = skill(g, b, sum), n = tn(GEM[g.name]) || g.name;
-      return [[n, s.dps], ...subsOf(g, s).map(y => [`${n} · ${y.tab?.['label_' + lang] || y.tab?.label || y.key}`, y.s.dps ?? y.s.perHit, y.s.dps == null])]; }) };
+    ...(() => { const dps = [], win = {};
+      // every number of each skill's window (and its sub-skills') but its damage rolls, which its DPS above stands for:
+      // { 'skill|row id': [skill, label, as the window prints it] } (Multitasking: the skills' duration and cooldown)
+      // and the rows its panel adds where the window has none of its own (skills.js MORE: Infernal Cry's cooldown)
+      const rows = (n, W, s, geom = {}, sub) => { for (const [id, , R] of W) for (const [k, x, rid] of R) if (!/_(Total|Physical|Fire|Cold|Lightning|Chaos|Bleeding|Poison)Damage$|DamagePerUse|SkillDPS|DamageEstimate/.test(rid)) win[`${n}|${rid}`] = [n, k, x];
+        for (const [rid, k, x] of [['UsesPerSecond', s.attack ? 'Attacks per second' : 'Uses per second', !s.triggered && s.speed && fmt(s.speed, 2)], ['Cooldown', 'Cooldown time', s.cooldown && fmt(s.cooldown / 1000, 2) + ' s'],
+          ['CooldownCount', 'Cooldown uses', s.uses > 1 && s.uses], ['DurationPrimary', 'Duration', !sub && s.shape?.duration && fmt(s.shape.duration, 2) + ' s'], ['AreaPrimary', 'Radius', geom.radiusFromData && fmt(geom.radius, 1) + ' m']])
+          if (x && !win[`${n}|${rid}`]) win[`${n}|${rid}`] = [n, t(k), String(x)]; };
+      for (const g of b.gems || []) { const s = skill(g, b, sum), n = tn(GEM[g.name]) || g.name;
+        const c = costText(s);   // as its panel's Cost
+        if (c) win[`${n}|Cost`] = [n, t('Cost'), c];
+        const G = geo?.(g) || {}; dps.push([n, s.dps]); rows(n, skillWindow(windowStats(s, b, G, { spirit: reservation(g, sum, b) }), SK.skills[g.name]?.csd), s, G);
+        for (const y of subsOf(g, s)) { const m = `${n} · ${y.tab?.['label_' + lang] || y.tab?.label || y.key}`;
+          const H = geo?.({ ...g, part: y.key }) || {}; dps.push([m, y.s.dps ?? y.s.perHit, y.s.dps == null]); rows(m, skillWindow(windowStats(y.s, b, H), y.tab?.csd), y.s, H, true); }
+        // what its hits do that the window has no row for, in the game's keywords: ailments' chance, magnitude,
+        // duration and buildup (multipliers: +12% Ignite magnitude), penetration, pierce, extra projectiles. Of the
+        // skill or, when it deals no damage itself, its first sub-skill that does (Ancestral Cry's Volcanic Steps)
+        const x = [[n, s], ...subsOf(g, s).map(y => [`${n} · ${y.tab?.['label_' + lang] || y.tab?.label || y.key}`, y.s])].find(([, z]) => z.avg != null && !z.minion);
+        if (x) { const [m, z] = x, A = z.ail || {}, put = (k, tpl, kw, v) => { if (v != null) win[`${m}|${k}`] = [m, t(tpl, termOf(kw)), v]; }, pc = v => typeof v === 'number' ? `${v >= 1 ? '+' : '−'}${fmt(Math.abs(v - 1) * 100, 0)}%` : null;
+          const H = z.hits || {}, can = { Shock: 'lightning', Electrocute: 'lightning', Ignite: 'fire', Chill: 'cold', Freeze: 'cold', ArmourBreak: 'physical' }, may = { Bleeding: A.bleed || A.bleedCrit, Poison: A.poison, Impale: A.impale?.chance, Pinned: A.pin };
+          for (const [k, tpl, kw] of AIL_ROWS) if (kw in can ? H[can[kw]]?.[1] > 0 : kw in may ? may[kw] > 0 : !z.minion) put(k, tpl, kw, pc(k === 'impale' ? A.impale?.mag : A[k]));
+          for (const [e, p] of Object.entries(z.pen || {})) if (H[e]?.[1] > 0) win[`${m}|pen_${e}`] = [m, t('{0} penetration', t(cap(e))), fmt(p, 0) + '%'];
+          if (z.shape?.projectiles) { put('pierce', '{0}', 'Pierce', fmt(z.shape.pierce || 0, 2)); const E = z.shape.extraProj || {};
+            win[`${m}|proj1`] = [m, t('Chance to fire an additional projectile'), fmt(E.chance || 0, 0) + '%']; win[`${m}|proj2`] = [m, t('Chance to fire 2 additional projectiles'), fmt(E.two || 0, 0) + '%']; }
+          if (z.shape?.aftershock != null) put('aftershock', '{0} chance', 'Aftershock', fmt(z.shape.aftershock, 0) + '%'); }
+        // its minions' resistances (Raise Zombie)
+        for (const [e, r] of Object.entries(s.minion?.res || {})) if (e !== 'physical') win[`${n}|minion_${e}`] = [n, t(cap(e) + ' Resistance'), fmt(r, 0) + '%']; }
+      return { dps, win }; })() };
 }
 // "You cannot evade": the evasion stays, its chance does not (after another change to the evasion too)
 if (MON.length) { const b = { asc: 'Warrior', level: 80, nodes: [], gems: [] }, sum = { base_evasion_rating: 5000, 'vivisection_armour_evasion_energy_shield_+%_final': -10 }, a = character(b, sum), z = character(b, { ...sum, base_cannot_evade: 1 });
