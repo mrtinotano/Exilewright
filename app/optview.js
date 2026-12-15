@@ -320,7 +320,7 @@ export function initOpt(el, ctx) {
     else if (U) {
       const r = U.r, one = U.gs.length < 2, inv = one && OBJECTIVES[U.gs[0].key].inv, cur = U.F(b, sum, raw), has = (g.supports || []).some(Boolean);
       // the combination the skill has now (in a meta gem: its sockets', as useSup puts them): marked as applied, no button
-      const heldNow = new Set(((g.meta && b.gems.find(x => x.name === g.meta)) || g).supports || []), onNow = c => c.names.length === heldNow.size && c.names.every(n => heldNow.has(n));
+      const heldNow = new Set((((g.meta && b.gems.find(x => x.name === g.meta)) || g).supports || []).filter(Boolean)), onNow = c => c.names.length === heldNow.size && c.names.every(n => heldNow.has(n));
       // one objective: its number with them; several: each one's, and the change of them together
       const nums = c => one ? `<b>${num(c.value, U.gs[0].key)}</b>` : U.gs.map(x => `${esc(x.text)}: <b>${show(x.key, b, withSub({ ...raw, supports: c.names }, x.sub), sum)}</b>`).join(' · ');
       res = `<div class="optres">${msg.sup ? `<p class="optmsg">${esc(msg.sup)}</p>` : ''}${r.combos.length ? '' : `<p class="note">${t('No support the planner can calculate raises this.')}</p>`}
