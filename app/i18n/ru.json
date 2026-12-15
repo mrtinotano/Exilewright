@@ -1194,5 +1194,6 @@
  "their modifiers that do not affect the weapon alone count twice": "их модификаторы, действующие не только на оружие, считаются дважды",
  "The damage the build is made for": "Урон, под который делается билд",
  "{0}: {1} damage per hit": "{0}: {1} урона за попадание",
- "All of them": "Все"
+ "All of them": "Все",
+ "Applied": "Применены"
 }

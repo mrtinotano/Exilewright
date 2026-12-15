@@ -1194,5 +1194,6 @@
  "their modifiers that do not affect the weapon alone count twice": "leurs modificateurs qui ne concernent pas que l'arme comptent deux fois",
  "The damage the build is made for": "Les dégâts pour lesquels le build est fait",
  "{0}: {1} damage per hit": "{0} : {1} dégâts par coup",
- "All of them": "Toutes"
+ "All of them": "Toutes",
+ "Applied": "Appliqués"
 }

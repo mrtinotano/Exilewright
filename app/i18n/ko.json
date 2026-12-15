@@ -1194,5 +1194,6 @@
  "their modifiers that do not affect the weapon alone count twice": "무기에만 적용되지 않는 속성은 두 번 계산된다",
  "The damage the build is made for": "빌드가 목표로 하는 피해",
  "{0}: {1} damage per hit": "{0}: 타격당 피해 {1}",
- "All of them": "모두"
+ "All of them": "모두",
+ "Applied": "적용됨"
 }

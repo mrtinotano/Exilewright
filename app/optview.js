@@ -319,12 +319,14 @@ export function initOpt(el, ctx) {
     if (U?.r.error) res = `<p class="note">${esc(t(U.r.error))}</p>`;
     else if (U) {
       const r = U.r, one = U.gs.length < 2, inv = one && OBJECTIVES[U.gs[0].key].inv, cur = U.F(b, sum, raw), has = (g.supports || []).some(Boolean);
+      // the combination the skill has now (in a meta gem: its sockets', as useSup puts them): marked as applied, no button
+      const heldNow = new Set(((g.meta && b.gems.find(x => x.name === g.meta)) || g).supports || []), onNow = c => c.names.length === heldNow.size && c.names.every(n => heldNow.has(n));
       // one objective: its number with them; several: each one's, and the change of them together
       const nums = c => one ? `<b>${num(c.value, U.gs[0].key)}</b>` : U.gs.map(x => `${esc(x.text)}: <b>${show(x.key, b, withSub({ ...raw, supports: c.names }, x.sub), sum)}</b>`).join(' · ');
-      res = `<div class="optres">${r.combos.length ? '' : `<p class="note">${t('No support the planner can calculate raises this.')}</p>`}
+      res = `<div class="optres">${msg.sup ? `<p class="optmsg">${esc(msg.sup)}</p>` : ''}${r.combos.length ? '' : `<p class="note">${t('No support the planner can calculate raises this.')}</p>`}
         ${r.combos.map((c, i) => `<div class="optcombo"><div class="optgems">${c.names.map(chip).join('')}</div>
           <div class="optval">${nums(c)} ${pct(r.base, c.value, inv)} <small class="note">${t('against no supports')}</small>${has ? ` ${pct(cur, c.value, inv)} <small class="note">${t('against the ones it has')}</small>` : ''}
-            <button${i ? '' : ' class="optgo"'} data-do="useSup" data-i="${i}">${t('Apply')}</button></div></div>`).join('')}
+            ${onNow(c) ? `<span class="optdone">✓ ${t('Applied')}</span>` : `<button${i ? '' : ' class="optgo"'} data-do="useSup" data-i="${i}">${t('Apply')}</button>`}</div></div>`).join('')}
         ${r.singles.length ? `<div class="optlist"><span class="note">${t('Each one by itself')}:</span> ${r.singles.slice(0, 12).map(x => `<span title="${esc(supportText(GEM[x.name]) || '')}">${gemName(x.name)} ${pct(r.base, x.value, inv)}</span>`).join(' · ')}</div>` : ''}
         <p class="note">${t('{0} supports fit this skill; {1} of them have no data the planner can calculate yet and were left out.', r.compatible, r.unknown)}
           ${r.cap ? t('Support capacity left for this skill: {0} red, {1} green, {2} blue.', r.cap.str, r.cap.dex, r.cap.int) : ''}</p></div>`;

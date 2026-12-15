@@ -1194,5 +1194,6 @@
  "their modifiers that do not affect the weapon alone count twice": "武器自体以外に効く修正値は2回分数える",
  "The damage the build is made for": "ビルドが狙うダメージ",
  "{0}: {1} damage per hit": "{0}：ヒットごとのダメージ {1}",
- "All of them": "すべて"
+ "All of them": "すべて",
+ "Applied": "適用済み"
 }

@@ -1194,5 +1194,6 @@
  "their modifiers that do not affect the weapon alone count twice": "yalnızca silahı etkilemeyen düzenleyicileri iki kez sayılır",
  "The damage the build is made for": "Yapının hedeflediği hasar",
  "{0}: {1} damage per hit": "{0}: isabet başına {1} hasar",
- "All of them": "Hepsi"
+ "All of them": "Hepsi",
+ "Applied": "Uygulandı"
 }

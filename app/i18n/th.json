@@ -1194,5 +1194,6 @@
  "their modifiers that do not affect the weapon alone count twice": "ม็อดที่ไม่ได้มีผลแค่กับตัวอาวุธนับสองครั้ง",
  "The damage the build is made for": "ความเสียหายที่บิลด์สร้างขึ้นมาเพื่อ",
  "{0}: {1} damage per hit": "{0}: ความเสียหายต่อการโจมตีโดน {1}",
- "All of them": "ทั้งหมด"
+ "All of them": "ทั้งหมด",
+ "Applied": "ใช้แล้ว"
 }
