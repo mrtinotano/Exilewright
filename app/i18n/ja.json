@@ -1195,5 +1195,6 @@
  "The damage the build is made for": "ビルドが狙うダメージ",
  "{0}: {1} damage per hit": "{0}：ヒットごとのダメージ {1}",
  "All of them": "すべて",
- "Applied": "適用済み"
+ "Applied": "適用済み",
+ "{0} damage per hit": "{0}のヒットごとのダメージ"
 }

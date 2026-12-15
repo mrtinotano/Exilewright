@@ -1195,5 +1195,6 @@
  "The damage the build is made for": "Yapının hedeflediği hasar",
  "{0}: {1} damage per hit": "{0}: isabet başına {1} hasar",
  "All of them": "Hepsi",
- "Applied": "Uygulandı"
+ "Applied": "Uygulandı",
+ "{0} damage per hit": "{0} isabet başına hasar"
 }

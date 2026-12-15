@@ -1195,5 +1195,6 @@
  "The damage the build is made for": "빌드가 목표로 하는 피해",
  "{0}: {1} damage per hit": "{0}: 타격당 피해 {1}",
  "All of them": "모두",
- "Applied": "적용됨"
+ "Applied": "적용됨",
+ "{0} damage per hit": "{0} 타격당 피해"
 }

@@ -2638,7 +2638,10 @@ export function snapshot(b, sum) {
     fire: R.fire.capped, cold: R.cold.capped, lightning: R.lightning.capped, chaos: R.chaos.capped, ...c.attrs, tribute: tributeOf(sum),
     lifeRegen: r.lifeRegen, esRecharge: r.esRecharge, move: c.move, accuracy: c.accuracy,
     ...reqRules(sum),
-    dps: (b.gems || []).map(g => [tn(GEM[g.name]) || g.name, skill(g, b, sum).dps]) };
+    // each skill's DPS, and each of its skills that deal damage besides its own (subsOf: Ancestral Cry's Volcanic Steps,
+    // per hit when it has no rate of its own: [name, number, per hit])
+    dps: (b.gems || []).flatMap(g => { const s = skill(g, b, sum), n = tn(GEM[g.name]) || g.name;
+      return [[n, s.dps], ...subsOf(g, s).map(y => [`${n} · ${y.tab?.['label_' + lang] || y.tab?.label || y.key}`, y.s.dps ?? y.s.perHit, y.s.dps == null])]; }) };
 }
 // "You cannot evade": the evasion stays, its chance does not (after another change to the evasion too)
 if (MON.length) { const b = { asc: 'Warrior', level: 80, nodes: [], gems: [] }, sum = { base_evasion_rating: 5000, 'vivisection_armour_evasion_energy_shield_+%_final': -10 }, a = character(b, sum), z = character(b, { ...sum, base_cannot_evade: 1 });

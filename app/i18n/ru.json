@@ -1195,5 +1195,6 @@
  "The damage the build is made for": "Урон, под который делается билд",
  "{0}: {1} damage per hit": "{0}: {1} урона за попадание",
  "All of them": "Все",
- "Applied": "Применены"
+ "Applied": "Применены",
+ "{0} damage per hit": "Урон за попадание: {0}"
 }

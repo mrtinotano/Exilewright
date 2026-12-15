@@ -1195,5 +1195,6 @@
  "The damage the build is made for": "構築所針對的傷害",
  "{0}: {1} damage per hit": "{0}：每次擊中傷害 {1}",
  "All of them": "全部",
- "Applied": "已套用"
+ "Applied": "已套用",
+ "{0} damage per hit": "{0} 每次擊中傷害"
 }

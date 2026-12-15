@@ -1195,5 +1195,6 @@
  "The damage the build is made for": "El daño para el que se hace la build",
  "{0}: {1} damage per hit": "{0}: {1} de daño por impacto",
  "All of them": "Todas",
- "Applied": "Aplicados"
+ "Applied": "Aplicados",
+ "{0} damage per hit": "Daño por impacto de {0}"
 }
