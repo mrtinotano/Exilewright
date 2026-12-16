@@ -220,17 +220,20 @@ function sumOf(b) {   // every stat of a build's passives (with the weapon set i
     plusStats(sum, { 'base_reservation_efficiency_+%': idols * (sum['reservation_efficiency_+%_of_skills_per_socketed_idol'] || 0), 'companion_damage_+%': idols * (sum['companion_damage_+%_per_socketed_idol'] || 0),
       'base_resist_all_elements_%': others * (sum['resist_all_elements_%_per_socketed_non_idol_augment'] || 0) }); }
   // Ritualist's Mystic Attunement: increased bonuses from the equipped rings and amulet. note: the whole of what they grant
+  // what an increased effect e adds to a stat of v. note: truncated, the game's stats are whole numbers (a quiver's +1 to
+  // Level of all Projectile Skills stays 1 with 64% more effect); its rounding is not in the data
+  const effectAdds = (v, e) => Math.trunc(v * (1 + e / 100)) - v;
   const JE = sum['equipped_jewellery_effect_of_bonuses_+%'];
-  if (JE) for (const [k, v] of Object.entries(gearStats(Object.fromEntries(['ring1', 'ring2', 'ring3', 'amulet'].filter(s => b.items?.[s] && slotOpen(s, sum)).map(s => [s, b.items[s]]))))) sum[k] = (sum[k] || 0) + v * JE / 100;
+  if (JE) for (const [k, v] of Object.entries(gearStats(Object.fromEntries(['ring1', 'ring2', 'ring3', 'amulet'].filter(s => b.items?.[s] && slotOpen(s, sum)).map(s => [s, b.items[s]]))))) sum[k] = (sum[k] || 0) + effectAdds(v, JE);
   // Ingenuity: increased bonuses from the left / right ring (note: Ingenuity's own count too, as the jewellery above)
-  for (const s of ['ring1', 'ring2']) { const RE = sum[`equipped_${s}_effect_of_bonuses_+%`]; if (RE && b.items?.[s]) for (const [x, v] of Object.entries(gearStats({ [s]: b.items[s] }))) sum[x] = (sum[x] || 0) + v * RE / 100; }
+  for (const s of ['ring1', 'ring2']) { const RE = sum[`equipped_${s}_effect_of_bonuses_+%`]; if (RE && b.items?.[s]) for (const [x, v] of Object.entries(gearStats({ [s]: b.items[s] }))) sum[x] = (sum[x] || 0) + effectAdds(v, RE); }
   // The Adorned: increased effect of the allocated jewel sockets holding a corrupted magic / rare jewel (note: the whole of what the jewel grants)
-  for (const [slot, it] of Object.entries(b.items || {})) { const AD = it?.corrupted && slot.startsWith('jewel:') && sockOn(b).has(slot.slice(6)) && sum[`local_unique_jewel_passive_jewel_socket_mod_effect_+%_with_corrupted_${it.rarity}_jewel_socketed`]; if (AD) for (const [k, v] of Object.entries(gearStats({ [slot]: it }))) sum[k] = (sum[k] || 0) + v * AD / 100; }
+  for (const [slot, it] of Object.entries(b.items || {})) { const AD = it?.corrupted && slot.startsWith('jewel:') && sockOn(b).has(slot.slice(6)) && sum[`local_unique_jewel_passive_jewel_socket_mod_effect_+%_with_corrupted_${it.rarity}_jewel_socketed`]; if (AD) for (const [k, v] of Object.entries(gearStats({ [slot]: it }))) sum[k] = (sum[k] || 0) + effectAdds(v, AD); }
   // Crystalline Phylactery: increased effect of the non-unique jewel in it
-  for (const id of (b.ascNodes || []).filter(isPhyl)) { const it = b.items?.['jewel:' + id]; if (it && !it.unique) for (const [k, v] of Object.entries(gearStats({ ['jewel:' + id]: it }))) sum[k] = (sum[k] || 0) + v * isPhyl(id) / 100; }
+  for (const id of (b.ascNodes || []).filter(isPhyl)) { const it = b.items?.['jewel:' + id]; if (it && !it.unique) for (const [k, v] of Object.entries(gearStats({ ['jewel:' + id]: it }))) sum[k] = (sum[k] || 0) + effectAdds(v, isPhyl(id)); }
   // increased bonuses gained from the equipped Quiver (the whole of what it grants), Instruments of Power's less of a Focus's
   const Q = b.items?.offhand, QE = isQuiver(Q) ? sum['quiver_mod_effect_+%'] : isFocus(Q) ? sum['focus_mod_effect_+%'] : 0;
-  if (QE) for (const [k, v] of Object.entries(gearStats({ offhand: Q }))) sum[k] = (sum[k] || 0) + v * QE / 100;
+  if (QE) for (const [k, v] of Object.entries(gearStats({ offhand: Q }))) sum[k] = (sum[k] || 0) + effectAdds(v, QE);
   // a radius jewel in an allocated socket: its modifiers once for each small / notable passive allocated within its
   // radius (or ring) of the socket. note: attribute passives counted as small ones (they are no notables)
   for (const j of jewelsOf(b)) {
