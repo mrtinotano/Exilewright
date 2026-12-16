@@ -1926,7 +1926,10 @@ export function skill(g, b, treeGear) {
   if (infSpell) out.when.push({ stat: 'spell_damage_+%_if_have_consumed_infusion_recently', cond: [{ type: 'Condition', var: 'ConsumedInfusionRecently' }], val: infSpell, what: 'damage', w: out.incW });
   // the rules of the skill's other parts (its second hit, the explosion...) and the on / off rules of the gem and its
   // supports (never_freeze, always_ignite, base_consume_enemy_shock_on_hit: available.py)
-  const flags = new Set([...(g.part && d.parts?.[g.part]?.flags || d.flags || []), ...sp.flatMap(n => SK.skills[n]?.flags || [])]);   // (a part's own when it has them)
+  // (a part's own when it has them). A support's flag that is its granted skill's, not the supported one's: Bursting
+  // Plague's cannot_poison is its Plague Burst's (its text: "enemies it Poisons")
+  const GRANTED_FLAG = { 'Bursting Plague': 'cannot_poison' };
+  const flags = new Set([...(g.part && d.parts?.[g.part]?.flags || d.flags || []), ...sp.flatMap(n => (SK.skills[n]?.flags || []).filter(f => GRANTED_FLAG[n] !== f))]);
   const part = out.part = { ...(d.part || {}), ...(d.part_levels?.[st._level] || {}) };   // the skill's other part's stats (Supercharged Slam's Aftershocks)
   // (a 0 the main part carries for a stat of the other part does not hide it: Falling Thunder's damage per power charge)
   out.ail = ailments({ ...part, ...Object.fromEntries(Object.entries(st).filter(([k, x]) => x || !(k in part))) }, sum, Object.fromEntries(Object.entries(finals).filter(([k]) => !twice.has(k))), tags, flags);   // a stat with _final inside its name (…_final_vs_frozen_enemies) once, already in sum
@@ -2304,8 +2307,8 @@ export function ailDot(s, b, sum = {}) {
   const avg = els => els.reduce((t, e) => t + (H[e] ? (H[e][0] + H[e][1]) / 2 : 0), 0);
   const keep = (p, dur, most) => p <= 0 || !dur ? 0 : most === 1 ? 1 - Math.pow(1 - p, n * dur) : Math.min(most, p * n * dur);
   if (s.ignite && !A.never?.ignite) { const el = s.ignite.chaos ? 'chaos' : 'fire'; out[el] = (s.ignite.perSecond[0] + s.ignite.perSecond[1]) / 2 * (A.igniteEffect || 1) * ailUptime(s, b, 'ignite'); }
-  const stacks = A.noPoisonLimit ? Infinity : (1 + (sum.number_of_additional_poison_stacks || 0)) * (sum.double_number_of_poison_you_can_inflict ? 2 : 1);
-  for (const [a, el, from, most] of [['poison', 'chaos', ['physical', 'chaos'], stacks], ['bleed', 'physical', ['physical'], 1]]) {
+  const Z = s.sum || sum, stacks = A.noPoisonLimit ? Infinity : (1 + (Z.number_of_additional_poison_stacks || 0)) * (Z.double_number_of_poison_you_can_inflict ? 2 : 1);   // the skill's own (its supports': Escalating Poison), else the build's
+  for (const [a, el, from, most] of [['poison', 'chaos', A.poisonFrom || ['physical', 'chaos'], stacks], ['bleed', 'physical', ['physical'], 1]]) {
     const burst = a === 'poison' && s.part?.burst_poison_duration_ms;   // Poisonburst Arrow: its burst poisons for sure, for its own base duration (scene.js pbaBurst)
     const p = burst ? 1 : Math.min(1, (A[a] || 0) * (A.ailChance || 1) / 100), dps = avg(from) * (MON_K[a + '_per_minute'] || 0) / 6000 * (A[a + 'Effect'] || 1);
     if (dps > 0 && !A.never?.[a]) out[el] = (out[el] || 0) + dps * keep(p, (burst ? burst / 1000 : MON_K[a + '_duration'] || 0) * (A[a + 'Time'] || 1), most);
@@ -2390,7 +2393,9 @@ function ailments(st, sum, finals, tags, flags = new Set()) {
   for (const s of ['freeze', 'shock']) if (F(`base_consume_enemy_${s}_on_hit`)) consume[s] ||= {};
   const sumOf = re => keys.filter(k => re.test(k)).reduce((t, k) => t + all(k), 0);
   const never = a => F('never_' + a) || F('never_freeze_or_chill') && (a === 'freeze' || a === 'chill') || F('active_skill_never_freeze_shock_ignite') && ['freeze', 'shock', 'ignite'].includes(a)   // Excoriate
-    || F('cannot_inflict_elemental_ailments') && ['freeze', 'chill', 'shock', 'ignite', 'electrocute'].includes(a);   // Elemental Focus, Elemental Armament III: all five (KeywordPopups ElementalAilments)
+    || (F('cannot_inflict_elemental_ailments') || all('cannot_inflict_elemental_ailments') > 0) && ['freeze', 'chill', 'shock', 'ignite', 'electrocute'].includes(a);   // Elemental Focus, Elemental Armament III; Plaguefinger: all five (KeywordPopups ElementalAilments)
+  // the hit's damage that makes its Poison (physical and chaos; Plaguefinger's all of it, the tree's fire, cold or lightning too)
+  const poisonFrom = all('all_damage_can_poison') > 0 ? ['physical', 'chaos', 'fire', 'cold', 'lightning'] : ['physical', 'chaos', ...['fire', 'cold', 'lightning'].filter(e => all(`base_${e}_damage_can_poison`) > 0)];
   const skip = /mark_|debuff|_from_ot|from_current_poise|_vs_|against_|_per_|_when_|_while_|_if_|consume/;
   const more = end => keys.filter(k => !(k in sum) || k in st || k in finals).filter(k => (typeof end === 'string' ? k.endsWith(end) : end.test(k)) && !skip.test(k)).reduce((m, k) => m * (1 + all(k) / 100), 1);
   const scale = (incs, end) => (1 + incs.reduce((t, k) => t + all(k), 0) / 100) * more(end);
@@ -2474,7 +2479,7 @@ function ailments(st, sum, finals, tags, flags = new Set()) {
     stunMelee: tags.includes('melee') ? 1 + (CHAR['melee_hit_damage_stun_multiplier_+%_final_from_ot'] || 0) / 100 : 1,
     breakNormal: 1 + (CHAR['object_inherent_armour_break_amount_+%_final_against_normal_monsters'] || 0) / 100,
     breakMagic: 1 + (CHAR['object_inherent_armour_break_amount_+%_final_against_magic_monsters'] || 0) / 100,
-    never: { freeze: never('freeze'), chill: never('chill'), electrocute: never('electrocute'), poison: F('cannot_poison'), shock: never('shock'), ignite: never('ignite'), stun: F('cannot_stun') || all('support_pin_buildup_pin_instead_of_stun') > 0, armour: F('cannot_break_armour'), bleed: F('cannot_cause_bleeding') },
+    poisonFrom, never: { freeze: never('freeze'), chill: never('chill'), electrocute: never('electrocute'), poison: F('cannot_poison'), shock: never('shock'), ignite: never('ignite'), stun: F('cannot_stun') || all('support_pin_buildup_pin_instead_of_stun') > 0, armour: F('cannot_break_armour'), bleed: F('cannot_cause_bleeding') },
     always: { freeze: F('always_freeze'), shock: F('always_shock'), ignite: F('always_ignite'), stun: F('always_stun') },
     alwaysHit: F('global_always_hit'),
     // Impale: its chance on hit (any hit, attacks', spells'), its magnitude more and how many it applies; whether the skill extracts them
@@ -2647,6 +2652,8 @@ function curseOf(st, sum, finals = {}) {
   const x = skill(g, b, s).avg, y = skill(g, { ...b, conds: { Ambushing: 1, '#Darkness': 99, 'enemy:OpeningBlow': 1 } }, s).avg;
   console.assert(Math.abs(y / x - 1.4 * 1.8) < .03 && !skill({ name: 'Spark', level: 20 }, b, { 'ambushing_skill_damage_+%': 50 }).when.some(w => w.cond.some(c => c.var === 'Ambushing')), 'Opening Blows; an Ambushing attack: 2% more per Darkness, 30 + 10 at most; spells never Ambush'); }
 console.assert(skill({ name: 'Mortar Cannon', level: 18, supports: ['Multishot II'] }, { gems: [], items: {} }, {}).speed === 1, 'meta gem supports');
+console.assert(!skill({ name: 'Poisonburst Arrow', level: 20, supports: ['Bursting Plague'] }, { gems: [], items: {} }, {}).ail?.never?.poison, 'Bursting Plague: its Plague Burst cannot poison, the supported skill can');
+console.assert(skill({ name: 'Poisonburst Arrow', level: 20, supports: [] }, { gems: [], items: {} }, { all_damage_can_poison: 1, cannot_inflict_elemental_ailments: 1 }).ail?.poisonFrom?.includes('fire') && skill({ name: 'Poisonburst Arrow', level: 20, supports: [] }, { gems: [], items: {} }, { cannot_inflict_elemental_ailments: 1 }).ail?.never?.ignite, 'Plaguefinger: all of the hit poisons, no elemental ailments');
 // self-check: mana cost. Orb of Storms 20 costs 129 (Efficiency I's 30% less: 91, up; Lifetap: 129 life instead); Shock Conduction II's x1.2 makes it 154 (154.8 down), 10% reduced
 // 139 (138.6 up), 25% cost efficiency 111; Runic Tempering costs per second, not rounded
 { const b = { gems: [], items: {} }, orb = sum => skill({ name: 'Orb of Storms', level: 20, supports: ['Shock Conduction II'] }, b, sum).cost;

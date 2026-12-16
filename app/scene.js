@@ -165,7 +165,7 @@ export function initScene(el, api) {
   let sel = 0, time = 0, shake = 0, facing = 0, castAt = -9, cd = 0, rollCd = 0, orbit = false, placing = false, walk = false, goal = null;   // goal: where a click on the ground sends you
   const rains = {};   // Rain of Arrows: the latest rain of each skill
   let archonAt = -Infinity, dummies = [], objs = [], grounds = [], hazards = [], timers = [], empower = [], buffs = [], logs = [], fissures = [], clog = [], frags = [], byS = {}, hover = null, lastHit = null, topD = null, surges = [];
-  let held = null, charge = null, move = null, toastT = 0, hudT = 0;
+  let held = null, charge = null, move = null, toastT = 0, hudT = 0, bot = null;
 
   // ---------- HUD
   const hud = el.querySelector('#hud') || el.appendChild(Object.assign(document.createElement('div'), { id: 'hud' }));
@@ -394,7 +394,7 @@ export function initScene(el, api) {
     hudT = 0; keepDungeon(); return d;
   }
   // what an enemy carries from the fight: states, ailment bars, curse and mark, damage over time
-  const clean = d => { d.decay = 0; d.impales = []; d.spImp = []; d.engulf = 0; d.gdX = null; d.fester = []; d.burnX = null; d.slows = []; d.gm = d.riven = d.erod = d.spears = d.rfc = d.spectral = null; d.blood = 0; d.dazed = d.smelt = d.attr = d.vile = d.wasting = d.inc = d.halt = d.crushed = d.intim = 0; d.agony = d.destab = null; d.weak = []; d.shards = null; d.pustule = null; d.st = {}; d.burn = {}; d.dots = []; d.curse = d.mark = d.hexes = d.focusMax = d.mag2 = d.burn2 = d.gaps = null; d.frz = d.brk = 0; d.flam = []; d.oil = 0; d.oilSlow = null; d.bar = {}; d.lock = {}; d.imm = {}; d.mag = {}; d.cut = 0; };
+  const clean = d => { d.decay = 0; d.impales = []; d.spImp = []; d.engulf = 0; d.gdX = null; d.fester = []; d.burnX = null; d.slows = []; d.gm = d.riven = d.erod = d.spears = d.rfc = d.spectral = null; d.blood = 0; d.dazed = d.smelt = d.attr = d.vile = d.wasting = d.inc = d.halt = d.crushed = d.intim = 0; d.agony = d.destab = null; d.weak = []; d.shards = null; d.pustule = null; d.st = {}; d.burn = {}; d.dots = []; d.curse = d.mark = d.hexes = d.focusMax = d.mag2 = d.gaps = null; d.frz = d.brk = 0; d.flam = []; d.oil = 0; d.oilSlow = null; d.bar = {}; d.lock = {}; d.imm = {}; d.mag = {}; d.cut = 0; };
   const restore = d => {
     const f = d.fig; d.pos.set(d.home.x, 0, d.home.z); d.aggro = false; d.dead = false; d.life = d.max; d.es = d.maxEs; d.fall = d.corpse = d.back = d.lances = d.ignSec = 0; d.by = null; d.sig = ''; d.wind = null; d.wait = rnd(.6, 1.2);
     clean(d);
@@ -1067,7 +1067,7 @@ export function initScene(el, api) {
   // after the enemy's resistances. Without that hit (grounds, minions, missing damage) they use the scene value, drawn with "~".
   const AIL_DOT = { ignite: ['fire', ['fire']], bleed: ['physical', ['physical']], poison: ['chaos', ['physical', 'chaos']] };
   function ailDps(d, a, raw, S) {   // Blackflame Covenant: a fire spell's Ignite deals chaos
-    const [el0, from] = AIL_DOT[a], el = a === 'ignite' && (S?.dmg?.blackflame || !S?.src && sheet().igniteChaos) ? 'chaos' : a === 'bleed' && !S?.src && sheet().bleedFire ? 'fire' : el0,   /* Blackflame; Blistering Bond */ base = raw ? from.reduce((s, e) => s + (raw[e] || 0), 0) : 0, per = GAME[a + '_per_minute'];
+    const [el0, from] = AIL_DOT[a], el = a === 'ignite' && (S?.dmg?.blackflame || !S?.src && sheet().igniteChaos) ? 'chaos' : a === 'bleed' && !S?.src && sheet().bleedFire ? 'fire' : el0,   /* Blackflame; Blistering Bond */ base = raw ? (a === 'poison' && S?.dmg?.ail?.poisonFrom || from).reduce((s, e) => s + (raw[e] || 0), 0) : 0, per = GAME[a + '_per_minute'];   /* Plaguefinger: all of the hit's */
     return base > 0 && per ? { dps: defence(d, el, base * per / 6000, false), raw: base * per / 6000, sim: false, el } : { dps: (d.max + d.maxEs) * SIM.dot / 8, sim: true, el };
   }
   // o (from afflict): the game's duration, magnitude (shock, chill) and effect (damaging ailments) of this one;
@@ -1271,10 +1271,10 @@ export function initScene(el, api) {
       if (o?.eff) v.dps *= o.eff;
       const FB = S.stage != null && S.dmg?.stats?.['gem_quality_flameblast_damaging_ailment_effect_per_stage_+%_final']; if (FB) v.dps *= 1 + FB * blast(S) / 100;   // Flameblast's quality: more magnitude per stage
       if (critHit === S) v.dps *= S.dmg.ail?.critAil?.[a] || 1;   // inflicted by a critical hit (afflict)
-      // Pathfinder's Overwhelming Toxicity, the tree's "+1 of your Poisons at the same time": two of your poisons at once,
-      // the weaker kept with its own time (burn2). ponytail: a third or more counts as the second
-      if (a === 'poison' && w && !w.sim && !v.sim && S.dmg?.ail?.noPoisonLimit) d.burnX = [...(d.burnX || []).filter(p => p.until > time), { v: v.dps > w.dps ? w : v, until: time + (v.dps > w.dps ? d.st.poison : o?.dur ?? DUR.poison) }];   // Splinter of Lorrata: every one of its Poisons, each with its own time
-      else if (a === 'poison' && w && !w.sim && !v.sim && (S.dmg?.sum?.double_number_of_poison_you_can_inflict || S.dmg?.sum?.number_of_additional_poison_stacks > 0)) { const lo = v.dps > w.dps ? w : v, t = lo === w ? d.st.poison : o?.dur ?? DUR.poison; if (!(d.burn2?.until > time && d.burn2.v.dps >= lo.dps)) d.burn2 = { v: lo, until: time + t }; }
+      // more of your Poisons at once (calc.js ailDot's count: Overwhelming Toxicity's double, the tree's and supports' more,
+      // Splinter of Lorrata's any number): the weaker ones kept as well (burnX), each with its own time, the strongest of them
+      const PN = a === 'poison' && w && !w.sim && !v.sim && (S.dmg?.ail?.noPoisonLimit ? Infinity : (1 + (S.dmg?.sum?.number_of_additional_poison_stacks || 0)) * (S.dmg?.sum?.double_number_of_poison_you_can_inflict ? 2 : 1));
+      if (PN > 1) d.burnX = [...(d.burnX || []).filter(p => p.until > time), { v: v.dps > w.dps ? w : v, until: time + (v.dps > w.dps ? d.st.poison : o?.dur ?? DUR.poison) }].sort((x, y) => y.v.dps - x.v.dps).slice(0, PN - 1);
       if (!w || w.sim && !v.sim || w.sim === v.sim && v.dps > w.dps) d.burn[a] = v;
       const CB = a === 'poison' && !v.sim && d.stat.armour > 0 && !(d.st.armour > 0) && S.dmg?.sum?.['armour_break_for_%_of_poison_damage_over_poison_duration'];   // Corrosion: Armour Break of its % of the poison's damage. note: at once here, not over its duration
       if (CB) { d.cut = (d.cut || 0) + v.dps * (o?.dur ?? DUR.poison) * CB / 100; if (d.cut >= d.stat.armour) { d.cut = 0; inflict(d, 'armour', S, 1, null, { dur: BROKEN.time }); } }
@@ -2838,7 +2838,7 @@ export function initScene(el, api) {
     const KR = S && sheet().killRecover;   // none while the sheet is not there yet
     // Killjoy: on-kill effects twice; Snakebite: its % of maximum life per poison on the enemy; Indigon: no mana
     const TW = sheet().killTwice || has(d, 'bleed') && Math.random() * 100 < (S?.dmg?.sum?.['on_kill_effect_occur_twice_chance_%_vs_bleeding_enemies'] || 0);   // Tear: on a Bleeding enemy
-    if (KR) for (let k = TW ? 2 : 1; k > 0; k--) { me.life = Math.min(me.maxL, Math.random() * 100 < KR.full ? me.maxL : me.life + KR.life + me.maxL * KR.lifePct / 100 + (has(d, 'poison') ? me.maxL * (KR.poisoned + sheet().poisonKill * (d.burn2?.until > time ? 2 : 1)) / 100 : 0)); if (!sheet().manaRegenOnly) me.mana = Math.max(0, Math.min(me.maxM, me.mana + me.maxM * KR.mana / 100 + KR.manaFlat)); }   // Blessed Bonds' flat mana (Bluetongue's a loss)
+    if (KR) for (let k = TW ? 2 : 1; k > 0; k--) { me.life = Math.min(me.maxL, Math.random() * 100 < KR.full ? me.maxL : me.life + KR.life + me.maxL * KR.lifePct / 100 + (has(d, 'poison') ? me.maxL * (KR.poisoned + sheet().poisonKill * (1 + (d.burnX || []).filter(q => q.until > time).length)) / 100 : 0)); if (!sheet().manaRegenOnly) me.mana = Math.max(0, Math.min(me.maxM, me.mana + me.maxM * KR.mana / 100 + KR.manaFlat)); }   // Blessed Bonds' flat mana (Bluetongue's a loss)
     if (S && sheet().onsKill) me.onsUntil = Math.max(me.onsUntil || 0, time + sheet().onsKill);   // Death Rush: Onslaught on kill
     if (S && !dot && !/minion|totem/.test(S.src || '') && d.blood > 0 && sheet().bloodKill) leechIn('life', d.blood * sheet().bloodKill / 100);   // Blood of the Arena: its share of the enemy's Blood Loss leeched as life on your Killing Blow (a hit: keywords.json KillingBlow)
     // heralds: an enemy that dies with the ailment of their element explodes
@@ -3366,8 +3366,8 @@ export function initScene(el, api) {
     if (!pct) return;
     for (const d of dummies) {
       if (d.dead || dist(d.pos, c) > R + SIM.body || !(d.st.poison > 0) || !d.burn.poison) continue;
-      const n = 1 + (d.burn2?.until > time ? 1 : 0) + (d.burnX || []).filter(q => q.until > time).length, lose = d.burn.poison.dps * d.st.poison * pct / 100;
-      d.st.poison = 0; delete d.burn.poison; d.burn2 = null; d.burnX = [];
+      const n = 1 + (d.burnX || []).filter(q => q.until > time).length, lose = d.burn.poison.dps * d.st.poison * pct / 100;
+      d.st.poison = 0; delete d.burn.poison; d.burnX = [];
       const p = { x: d.pos.x, z: d.pos.z }, r = radOf(S) * Math.sqrt(1 + n * (X['poisonous_concoction_area_of_effect_+%_final_per_active_poison_consumed'] || 0) / 100);
       fx.acidBurst(p, r);
       for (const e of inside(p, r)) damage(e, lose, S, false, true);
@@ -4055,7 +4055,7 @@ export function initScene(el, api) {
         // Overgrown, a Pustule grows as though dealing its poison per minute: stored, it detonates faster and harder (as poisoned)
         planted(thing(m, sh(S).detonate || SIM.lifetime, { name: S.name, plant: S, c: q, R: S.A, stored: 0, pd: 0,
           touch(W) {
-            const A = W.dmg?.ail, raw = ['physical', 'chaos'].reduce((n, el) => n + (W.dmg?.hits?.[el] ? (W.dmg.hits[el][0] + W.dmg.hits[el][1]) / 2 : 0), 0) * (W.mult || 1);
+            const A = W.dmg?.ail, raw = (A?.poisonFrom || ['physical', 'chaos']).reduce((n, el) => n + (W.dmg?.hits?.[el] ? (W.dmg.hits[el][0] + W.dmg.hits[el][1]) / 2 : 0), 0) * (W.mult || 1);
             if (!A || !raw || Math.random() * 100 >= A.poison) return;
             this.pd = Math.max(this.pd, raw * GAME.poison_per_minute / 6000 * (A.poisonEffect || 1)); fx.glow({ x: q.x, y: .3, z: q.z }, .8, TGRO.glow, .3, 2);
           },
@@ -11774,7 +11774,7 @@ export function initScene(el, api) {
       const fi = S.infs?.includes('fire'), G0 = stormGeo(S), Z = (G0.Z + (fi ? (st['firestorm_secondary_radius_+_if_consumed_fire_infusion'] || 0) / 10 : 0)) * shrink, R = G0.R * shrink;
       const extra = (S.infs || []).filter(e => e !== 'fire').map(e => { const X = infPart(S, e); return X && { ...X, inf: e }; }).filter(Boolean);   // inf: the Infusion it came of (its look)
       const out = fx.decal(c, Z, 'outline', S.el, { a: .2, rot: 0 }), bolt = S.els.includes('lightning'), FS = S.name === 'Firestorm';
-      const cloud = TS && fx.decal(c, Z * 1.15, 'patch', TSTM.cloud, { dark: true, a: .65 });
+      const cloud = TS ? fx.decal(c, Z * 1.15, 'patch', TSTM.cloud, { dark: true, a: .65 }) : null;   // null, not false: off's cloud?.remove()
       // Thunderstorm drenches the enemies in it: more shock chance and freeze buildup against them while they stay
       const ws = st['thunderstorm_wet_debuff_shock_chance_on_+%_final'], wet = ws != null && { shock: ws, freeze: st['thunderstorm_wet_debuff_hit_damage_freeze_multiplier_+%_final'] || 0 };
       // Icestorm: the chill and freeze of the enemies in front of you are consumed, each improving its bolts (per chill;
@@ -11857,9 +11857,9 @@ export function initScene(el, api) {
             d.slows.push({ until: time + .6, pct: (vs['active_skill_base_slow_debuff_movement_speed_+%_final'] || 0) * slowK(S) });
           }
         },
-        touch(by) {   // a hit of yours that can Poison: its chance, the poison of its average physical and chaos damage
+        touch(by) {   // a hit of yours that can Poison: its chance, the poison of its average physical and chaos damage (all of it: Plaguefinger)
           const A = by.dmg?.ail; if (!VX || by.src || !(Math.random() * 100 < (A?.poison || 0))) return;
-          const H = by.dmg.hits || {}, n = ['physical', 'chaos'].reduce((t, el) => t + (H[el] ? (H[el][0] + H[el][1]) / 2 : 0), 0) * (by.mult ?? 1) * GAME.poison_per_minute / 6000;
+          const H = by.dmg.hits || {}, n = (A.poisonFrom || ['physical', 'chaos']).reduce((t, el) => t + (H[el] ? (H[el][0] + H[el][1]) / 2 : 0), 0) * (by.mult ?? 1) * GAME.poison_per_minute / 6000;
           if (n > (this.poison?.until > time ? this.poison.dps : 0)) { this.poison = { dps: n, until: time + DUR.poison * (A.poisonTime || 1) }; if (VA) vaPoisoned(c); }
         },
         off: () => dec.remove() });
@@ -17835,7 +17835,7 @@ export function initScene(el, api) {
       for (const a in AIL_DOT) if (st[a] > 0 && d.burn[a]) {
         if (a === 'ignite' && d.spectral) d.spectral.n += (d.burn[a].raw ?? d.burn[a].dps) * (d.burn[a].agg ? AGGRAVATED : 1) * .5;   // Spectral Fire: fed instead (before the enemy's resistance: the explosion's targets')
         else add(a === 'bleed' && mov ? { ...d.burn[a], agg: true } : a === 'poison' ? { ...d.burn[a], dps: d.burn[a].dps * festK(d) } : d.burn[a], a !== 'ignite'); }   // (Festering Wounds: festK)
-      if (d.burn2?.until > time) add({ ...d.burn2.v, dps: d.burn2.v.dps * festK(d) }, true); for (const p of d.burnX || []) if (p.until > time) add({ ...p.v, dps: p.v.dps * festK(d) }, true);   // a second poison (Overwhelming Toxicity)
+      for (const p of d.burnX || []) if (p.until > time) add({ ...p.v, dps: p.v.dps * festK(d) }, true);   // your other Poisons at once (burnX)
       if (st.shock > 0 && st.ignite > 0 && d.stormfire && d.burn.ignite?.raw) add({ dps: defence(d, 'lightning', d.burn.ignite.raw * d.stormfire / 100, false), el: 'lightning' });   // Stormfire: its share of the ignite as lightning too
       if (st.poison > 0 && d.burn.poison) plagueStore(d.burn.poison.dps * shocked(d) * .5);
       const HM = d.mark?.hound; if (HM && st.bleed > 0 && d.burn.bleed) build(d, 'stun', d.burn.bleed.dps * .5 * HM.dmg.stats['hunters_mark_%_of_phys_damage_over_time_as_build_up'] / 100, HM, {});
@@ -19349,7 +19349,8 @@ export function initScene(el, api) {
     // camera and cursor
     view(dt);
     pick();
-    if (padOn) {   // with the controller, the cursor is where the right stick points, else on the nearest enemy, else ahead
+    if (bot) cursor.set(bot.pos.x, 0, bot.pos.z);   // the build creator's test (trial): at its enemy
+    else if (padOn) {   // with the controller, the cursor is where the right stick points, else on the nearest enemy, else ahead
       const d = !P?.aim && near(pp, 20), a = P?.aim || { x: Math.sin(facing), z: Math.cos(facing) };
       if (d) cursor.set(d.pos.x, 0, d.pos.z); else cursor.set(pp.x + a.x * 8, 0, pp.z + a.z * 8);
     }
@@ -19451,6 +19452,46 @@ export function initScene(el, api) {
     composer ? composer.render(dt) : renderer.render(scene, cam);
   });
 
+  // The build creator's test (app.js trial): with no one watching and nothing drawn, the build played at the nearest
+  // enemy, walking to it within its reach (a strike's, a slam's, else a spell's cast range), its toggled buffs on: its
+  // skill i over and over, and each of its other skills that leaves something (a plant, Pustules, a cloud, a ground, a
+  // curse: an object of its name in the scene, or its effect's duration) used again once that is gone, as a player keeps
+  // them up; until every enemy is dead or max seconds pass. foes: [[monster, level, rarity, n]], n of each
+  // round a point their aggro range away (a sunflower's seeds, a body apart), coming at you as in the Simulator.
+  // Your dungeon, buffs and place are put back after. Its chances the same every time (a seeded Math.random), so two
+  // builds are told apart by what they do, not by luck. ponytail: the skills that last kept up in the order of the build, no other weaving
+  function trial(i, foes, max) {
+    const R0 = Math.random; let seed = 1; Math.random = () => ((seed = seed * 16807 % 2147483647) - 1) / 2147483646;   // Park-Miller
+    const D = dungeonNow(), at = { x: pp.x, z: pp.z }, on = new Set(Object.keys(tog)), d = 1 / 30;
+    const toggles = () => slots().filter(j => base(j)?.P.toggle);
+    const safe = f => { try { f(); } catch (e) { if (e.message !== lastErr) { lastErr = e.message; console.error('scene:', e); } } };   // as the loop does
+    dungeonOn = false; [...walls].forEach(dropWall); wipe(); cache.clear(); shC.at = -99; safe(reset); pp.x = pp.z = 0; goal = held = null;
+    try {
+    for (const [m, L, r, n] of foes) for (let k = 0; k < n; k++) {
+      const a = k * 2.39996, w = Math.sqrt(k) * SIM.body * 2.5, far = (m.aggro || 60) / 10;
+      const e = place(Math.sin(a) * w, far + Math.cos(a) * w, m, L); if (e) arm(e, L, null, r, []);
+    }
+    for (const j of toggles()) if (!tog[base(j).name]) press(j);
+    const last = {}, lasts = (j, e) => { const B = base(j); return B && (objs.some(o => !o.dead && o.name === B.name) || [e.curse, ...e.hexes || []].some(c => c?.name === B.name && c.s > 0) || time - (last[j] ?? -99) < Math.max(1, durOf(B))); };   // its object, its curse on the enemy, its duration
+    const keep = slots().filter(j => { const B = base(j), tg = B ? api.info(B.g).gem?.tags || [] : []; return j !== i && B && !B.P.toggle && !(B.P.stages && B.P.channel) && ['plant', 'duration', 'curse'].some(x => tg.includes(x)); });
+    let t = 0, j = i;
+    for (; base(i) && t < max && dummies.some(e => !e.dead); t += d) {
+      const e = nearest(pp, 1, () => true)[0] || dummies.find(x => !x.dead);
+      bot = e;
+      const due = cd - d * slowed() <= 0;   // step uses the held skill this frame
+      if (due) j = keep.find(k => !lasts(k, e)) ?? i;
+      const S = base(j), R = S.P.melee || S.kind === 'slam' ? strikeR(S) : SIM.castRange;
+      goal = dist(e.pos, pp) > R ? { x: e.pos.x, z: e.pos.z } : null; held = goal ? null : { i: j, key: null };
+      if (!goal && due && j !== i) last[j] = time;
+      time += d; safe(() => step(d));
+    }
+    return { t, left: dummies.reduce((n, e) => n + (e.dead ? 0 : Math.max(0, e.life) / e.max), 0) / Math.max(1, dummies.length), deaths: stats.deaths };
+    } finally {
+      goal = held = bot = null;
+      for (const j of toggles()) if (tog[base(j).name] && !on.has(base(j).name)) safe(() => press(j));
+      wipe(); cache.clear(); shC.at = -99; safe(reset); pp.x = at.x; pp.z = at.z; loadDungeon(D); logs.length = 0; toastT = Math.min(toastT, .01); Math.random = R0;
+    }
+  }
   lay(); loadDungeon();
   return {
     select: i => select(i, false),
@@ -19479,5 +19520,6 @@ export function initScene(el, api) {
     dungeon: D => D === undefined ? dungeonNow() : setDungeon(D),
     clear: wipe,
     count: () => dummies.length,
+    trial,
   };
 }

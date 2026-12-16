@@ -390,6 +390,63 @@
     ]
    }
   ],
+  "pool": [
+   {
+    "id": "UniqueFlammabilityGemLevel1",
+    "text": "+4 to Level of Elemental Weakness Skills",
+    "stats": [
+     [
+      "elemental_weakness_gem_level_+",
+      4,
+      4
+     ]
+    ]
+   },
+   {
+    "id": "UniqueDespairGemLevel1",
+    "text": "+4 to Level of Despair Skills",
+    "stats": [
+     [
+      "despair_gem_level_+",
+      4,
+      4
+     ]
+    ]
+   },
+   {
+    "id": "UniqueEnfeebleGemLevel1",
+    "text": "+4 to Level of Enfeeble Skills",
+    "stats": [
+     [
+      "enfeeble_gem_level_+",
+      4,
+      4
+     ]
+    ]
+   },
+   {
+    "id": "UniqueTemporalChainsGemLevel1",
+    "text": "+4 to Level of Temporal Chains Skills",
+    "stats": [
+     [
+      "temporal_chains_gem_level_+",
+      4,
+      4
+     ]
+    ]
+   },
+   {
+    "id": "UniqueVulnerabilityGemLevel1",
+    "text": "+4 to Level of Vulnerability Skills",
+    "stats": [
+     [
+      "vulnerability_gem_level_+",
+      4,
+      4
+     ]
+    ]
+   }
+  ],
   "unmatched": []
  },
  {
@@ -2609,7 +2666,19 @@
     ]
    }
   ],
-  "unmatched": []
+  "unmatched": [
+   "(100—160)% increased Chaos DamageEnemies you kill have a (5—10)% chance to explode, dealing a quarter of their maximum Life as Chaos damage",
+   "(100—160)% increased Chaos DamageEnemies you Curse have (-8—-5)% to Chaos Resistance",
+   "(10—20)% increased Duration of Elemental Ailments on Enemies(100—160)% increased Elemental Damage",
+   "Grants Skill: His Foul Emergence",
+   "Grants Skill: His Grave Command",
+   "Grants Skill: His Scattering Calamity",
+   "Grants Skill: His Vile Intrusion",
+   "Grants Skill: His Winnowing Flame",
+   "(100—160)% increased Spell Physical Damage(40—50)% increased Pin Buildup",
+   "+(40—60) to Spirit(6—10)% increased Spirit Reservation Efficiency of Skills",
+   "(28—56)% increased Magnitude of Unholy Might buffs you grantYou have Unholy Might"
+  ]
  },
  {
   "name": "The Raven's Flock",
@@ -16274,7 +16343,105 @@
     ]
    }
   ],
-  "unmatched": []
+  "unmatched": [
+   "Andvarius(50—70)% increased Rarity of Items foundYour other Modifiers to Rarity of Items found do not apply",
+   "Andvarius(-100—100)% reduced Rarity of Items foundYour other Modifiers to Rarity of Items found do not apply",
+   "Andvarius(56—85)% increased Rarity of Items foundYour other Modifiers to Rarity of Items found do not apply",
+   "Berek's GripWind Skills which can be boosted by Elemental Ground Surfaces countas being boosted by Shocked Ground",
+   "Berek's PassWind Skills which can be boosted by Elemental Ground Surfaces countas being boosted by Chilled Ground",
+   "Berek's RespiteWind Skills which can be boosted by Elemental Ground Surfaces countas being boosted by Ignited Ground",
+   "BlackflameIgnite you inflict deals Chaos Damage instead of Fire Damage",
+   "BlackflameWithered you inflict also increases Fire Hit Damage Taken",
+   "BlackflameWithered does not expire on Enemies Ignited by you",
+   "Blackheart25% chance to Intimidate Enemies for 4 seconds on Hit",
+   "BlackheartIntimidate Enemies for 4 seconds on Hit",
+   "Blackheart+(10—20)% of Armour also applies to Chaos Damage",
+   "Blackheart+(0—30)% of Armour also applies to Chaos Damage",
+   "Blistering BondYou take Fire Damage instead of Physical Damage from Bleeding",
+   "Blistering BondBleeding you inflict deals Fire Damage instead of Physical Damage",
+   "Blistering BondFire Damage also Contributes to Bleeding Magnitude",
+   "Bursting DecayAttacks have added Physical damage equal to 3% of maximum Life",
+   "Bursting DecayAttacks have added Physical damage equal to (0—5)% of maximum Life",
+   "Call of the Brotherhood100% of Lightning Damage Converted to Cold Damage",
+   "CracklecreepIgnites you inflict spread to other Enemies thatstay within 1.5 metres for 0.5 seconds",
+   "Death RushYou gain Onslaught for 4 seconds on Kill",
+   "Doedre's DamningYou can apply an additional Curse",
+   "Dream FragmentsYou cannot be Chilled or Frozen",
+   "Eshtera's Path+(5—10)% to Fire and Cold Resistances per Equipped Item with a Lightning Resistance Modifier",
+   "Eshtera's Path(-15—15)% to Fire and Cold Resistances per Equipped Item with a Lightning Resistance Modifier",
+   "Eshtera's PathYou can only Socket 1 Sapphire Jewel in this item",
+   "Evergrasping RingAllies in your Presence Gain (8—15)% of Damage as Extra Chaos Damage",
+   "Evergrasping RingAllies in your Presence Gain (1—25)% of Damage as Extra Chaos Damage",
+   "Gifts from AboveYou have Consecrated Ground around you while stationary",
+   "GlowswarmUsing a Mana Flask grants Guard equal to 100% of Flask's recovery amount for 4 seconds",
+   "GlowswarmUsing a Mana Flask grants Guard equal to (1—200)% of Flask's recovery amount for 4 seconds",
+   "Grip of KulemakInflict Abyssal Wasting on Hit",
+   "Grip of KulemakProjectiles have (10—16)% chance to Chain an additional time from terrain",
+   "Grip of KulemakProjectiles have (0—30)% chance to Chain an additional time from terrain",
+   "Grip of KulemakYou and Allies in your Presence have (10—14)% increased Cooldown Recovery Rate",
+   "Grip of KulemakYou and Allies in your Presence have (0—25)% increased Cooldown Recovery Rate",
+   "Grip of KulemakYou and Allies in your Presence have +(17—23)% to Chaos Resistance",
+   "Grip of KulemakYou and Allies in your Presence have +(1—37)% to Chaos Resistance",
+   "Grip of KulemakYou and Allies in your Presence have (11—16)% increased Cast Speed",
+   "Grip of KulemakYou and Allies in your Presence have (0—25)% increased Cast Speed",
+   "Grip of KulemakYou and Allies in your Presence have (7—12)% increased Attack Speed",
+   "Grip of KulemakYou and Allies in your Presence have (0—20)% increased Attack Speed",
+   "Grip of KulemakYou and Allies in your Presence have (20—28)% increased Accuracy Rating",
+   "Grip of KulemakYou and Allies in your Presence have (0—50)% increased Accuracy Rating",
+   "Grip of KulemakGain Arcane Surge when a Minion Dies",
+   "Grip of KulemakRecover (3—5)% of your maximum Life when an Enemy dies in your Presence",
+   "Grip of KulemakRecover (0—10)% of your maximum Life when an Enemy dies in your Presence",
+   "Grip of KulemakRecover (3—5)% of your maximum Mana when an Enemy dies in your Presence",
+   "Grip of KulemakRecover (0—10)% of your maximum Mana when an Enemy dies in your Presence",
+   "Grip of Kulemak(6—10)% increased Spirit Reservation Efficiency of Skills",
+   "Grip of Kulemak(0—20)% increased Spirit Reservation Efficiency of Skills",
+   "Grip of KulemakGain Onslaught for 4 seconds when a Minion Dies",
+   "Grip of Kulemak+(20—25) to Spirit while you have at least 200 Strength",
+   "Grip of Kulemak+(0—40) to Spirit while you have at least 200 Strength",
+   "Grip of Kulemak+(20—25) to Spirit while you have at least 200 Intelligence",
+   "Grip of Kulemak+(0—40) to Spirit while you have at least 200 Intelligence",
+   "Grip of Kulemak+(20—25) to Spirit while you have at least 200 Dexterity",
+   "Grip of Kulemak+(0—40) to Spirit while you have at least 200 Dexterity",
+   "Heartbound Loop(200—300) Physical Damage taken on Minion Death",
+   "Heartbound Loop(1—1000) Physical Damage taken on Minion Death",
+   "Heartbound LoopMinions Revive (10—15)% faster",
+   "Heartbound LoopMinions Revive (-25—25)% slower",
+   "Icefang OrbitAll Damage from Hits against Poisoned targets Contributes to Chill Magnitude",
+   "Icefang OrbitAll Damage taken from Hits while Poisoned Contributes to Magnitude of Chill on you",
+   "LevinstoneLightning Skills Chain +1 times",
+   "Ming's HeartGain (10—15)% of Damage as Extra Chaos Damage",
+   "Ming's HeartGain (0—25)% of Damage as Extra Chaos Damage",
+   "Original Sin100% of Elemental Damage Converted to Chaos Damage",
+   "Original SinChaos Resistance of Enemies in your Presence is 0",
+   "Perandus Seal(10—15)% increased Quantity of Gold Dropped by Slain Enemies",
+   "Perandus Seal(-30—30)% reduced Quantity of Gold Dropped by Slain Enemies",
+   "PolcirkelnEnemies Chilled by your Hits can be Shattered as though Frozen",
+   "Prized Pain(15—25)% chance to deal your Thorns Damage to Enemies you Hit with Melee Attacks",
+   "Prized Pain(0—50)% chance to deal your Thorns Damage to Enemies you Hit with Melee Attacks",
+   "Safrin's Resolve+(5—10)% to Cold and Lightning Resistances per Equipped Item with a Fire Resistance Modifier",
+   "Safrin's Resolve(-15—15)% to Cold and Lightning Resistances per Equipped Item with a Fire Resistance Modifier",
+   "Safrin's ResolveYou can only Socket 1 Ruby Jewel in this item",
+   "Seed of Cataclysm(15—30)% chance for Spell Damage with Critical Hits to be Lucky",
+   "Seed of Cataclysm(0—60)% chance for Spell Damage with Critical Hits to be Lucky",
+   "SnakepitProjectiles from Spells Fork",
+   "SnakepitProjectiles from Spells Chain +1 times",
+   "SnakepitProjectiles from Spells cannot Pierce",
+   "The BurrowerLightning Damage of Enemies Hitting you is Unlucky",
+   "The TamingWind Skills which can be boosted by Elemental Ground Surfaces have:33% chance to count as being boosted by Ignited Ground,33% chance to count as being boosted by Shocked Ground,33% chance to count as being boosted by Chilled Ground",
+   "Thief's Torment50% reduced Duration of Curses on you",
+   "Thief's Torment(-100—100)% reduced Duration of Curses on you",
+   "VeilpiercerCurses you inflict spread to enemies within 3 metres when Cursed enemy dies",
+   "VeilpiercerGain 1 Dark Whisper every second there is a Cursed Enemy in your Presence",
+   "VeilpiercerCurses you inflict can affect Hexproof Enemies",
+   "VenopunctureAll Damage from Hits against Bleeding targets Contributes to Chill Magnitude",
+   "VenopunctureAll Damage taken from Hits while Bleeding Contributes to Magnitude of Chill on you",
+   "VenopunctureBleeding Enemies you Kill with Hits Shatter",
+   "Vigilant ViewEnemies have an Accuracy Penalty against you based on Distance",
+   "Whisper of the Brotherhood100% of Cold Damage Converted to Lightning Damage",
+   "Zaida's Longevity+(5—10)% to Fire and Lightning Resistances per Equipped Item with a Cold Resistance Modifier",
+   "Zaida's Longevity(-15—15)% to Fire and Lightning Resistances per Equipped Item with a Cold Resistance Modifier",
+   "Zaida's LongevityYou can only Socket 1 Emerald Jewel in this item"
+  ]
  },
  {
   "name": "Widow's Reign",
@@ -17638,6 +17805,118 @@
       "local_armour_and_evasion_and_energy_shield_+%",
       300,
       400
+     ]
+    ]
+   }
+  ],
+  "pool": [
+   {
+    "id": "UniqueAllAttributesPerSocketable1",
+    "text": "+(5—7) to all Attributes per Socket filled",
+    "stats": [
+     [
+      "local_all_attributes_+_per_rune_or_soul_core",
+      5,
+      7
+     ]
+    ]
+   },
+   {
+    "id": "UniqueAllResistancesPerSocketable1",
+    "text": "+(8—10)% to all Elemental Resistances per Socket filled",
+    "stats": [
+     [
+      "local_resist_all_elements_+%_per_rune_or_soul_core",
+      8,
+      10
+     ]
+    ]
+   },
+   {
+    "id": "UniqueBaseLifePerSocketable1",
+    "text": "+(45—60) to maximum Life per Socket filled",
+    "stats": [
+     [
+      "local_base_maximum_life_+_per_rune_or_soul_core",
+      45,
+      60
+     ]
+    ]
+   },
+   {
+    "id": "UniqueBaseManaPerSocketable1",
+    "text": "+(50—60) to maximum Mana per Socket filled",
+    "stats": [
+     [
+      "local_base_maximum_mana_+_per_rune_or_soul_core",
+      50,
+      60
+     ]
+    ]
+   },
+   {
+    "id": "UniqueChaosResistancePerSocketable1",
+    "text": "+(10—13)% to Chaos Resistance per Socket filled",
+    "stats": [
+     [
+      "local_base_chaos_damage_resistance_%_per_rune_or_soul_core",
+      10,
+      13
+     ]
+    ]
+   },
+   {
+    "id": "UniqueGlobalDefencesPerSocketable1",
+    "text": "(9—12)% increased Global Armour, Evasion and Energy Shield per Socket filled",
+    "stats": [
+     [
+      "local_global_armour_evasion_energy_shield_+%_per_rune_or_soul_core",
+      9,
+      12
+     ]
+    ]
+   },
+   {
+    "id": "UniqueLifeRegenerationPerSocketable1",
+    "text": "(8—12) Life Regeneration per second per Socket filled",
+    "stats": [
+     [
+      "local_base_life_regeneration_rate_per_minute_+_per_rune_or_soul_core",
+      480,
+      720
+     ]
+    ]
+   },
+   {
+    "id": "UniqueReducedExtraDamageFromCritsPerSocketable1",
+    "text": "Hits against you have (15—20)% reduced Critical Damage Bonus per Socket filled",
+    "stats": [
+     [
+      "local_base_self_critical_strike_multiplier_-%_per_rune_or_soul_core",
+      15,
+      20
+     ]
+    ]
+   },
+   {
+    "id": "UniqueSpiritPerSocketable1",
+    "text": "+(10—14) to Spirit per Socket filled",
+    "stats": [
+     [
+      "local_spirit_+_per_rune_or_soul_core",
+      10,
+      14
+     ]
+    ]
+   },
+   {
+    "id": "UniqueStunThresholdPerSocketable1",
+    "text": "+(70—90) to Stun Threshold per Socket filled",
+    "stats": [
+     [
+      "local_stun_threshold_+_per_rune_or_soul_core",
+      70,
+      90
      ]
     ]
    }
@@ -20379,6 +20658,96 @@
       "zero_chaos_resistance",
       1,
       1
+     ]
+    ]
+   }
+  ],
+  "pool": [
+   {
+    "id": "SpecialCorruptionAreaOfEffect1",
+    "text": "(15—25)% increased Area of Effect",
+    "stats": [
+     [
+      "base_skill_area_of_effect_+%",
+      15,
+      25
+     ]
+    ]
+   },
+   {
+    "id": "SpecialCorruptionCooldownRecovery1",
+    "text": "(8—12)% increased Cooldown Recovery Rate",
+    "stats": [
+     [
+      "base_cooldown_speed_+%",
+      8,
+      12
+     ]
+    ]
+   },
+   {
+    "id": "SpecialCorruptionCurseEffect1",
+    "text": "(5—10)% increased Curse Magnitudes",
+    "stats": [
+     [
+      "curse_effect_+%",
+      5,
+      10
+     ]
+    ]
+   },
+   {
+    "id": "SpecialCorruptionDamageGainedAsChaos1",
+    "text": "Gain (5—8)% of Damage as Extra Chaos Damage",
+    "stats": [
+     [
+      "non_skill_base_all_damage_%_to_gain_as_chaos",
+      5,
+      8
+     ]
+    ]
+   },
+   {
+    "id": "SpecialCorruptionEnergyGeneration1",
+    "text": "Meta Skills gain (20—30)% increased Energy",
+    "stats": [
+     [
+      "energy_generated_+%",
+      20,
+      30
+     ]
+    ]
+   },
+   {
+    "id": "SpecialCorruptionPresenceRadius1",
+    "text": "(15—25)% increased Presence Area of Effect",
+    "stats": [
+     [
+      "presence_area_+%",
+      15,
+      25
+     ]
+    ]
+   },
+   {
+    "id": "SpecialCorruptionSkillEffectDuration1",
+    "text": "(15—25)% increased Skill Effect Duration",
+    "stats": [
+     [
+      "skill_effect_duration_+%",
+      15,
+      25
+     ]
+    ]
+   },
+   {
+    "id": "SpecialCorruptionWarcrySpeed1",
+    "text": "(15—25)% increased Warcry Speed",
+    "stats": [
+     [
+      "warcry_speed_+%",
+      15,
+      25
      ]
     ]
    }
@@ -26162,7 +26531,100 @@
     ]
    }
   ],
-  "unmatched": []
+  "unmatched": [
+   "Amanamu's FracturingTargets affected by Abyssal Wasting in your Presence have double Power",
+   "Amanamu's FracturingTargets affected by Abyssal Wasting you inflict are Hindered",
+   "Amanamu's Fracturing(60—100)% increased Magnitude of Abyssal Wasting you inflict",
+   "Amanamu's FracturingAbyssal Wasting you inflict has Infinite Duration",
+   "Amanamu's Fracturing(10—20)% chance to gain Onslaught for 3 seconds when you kill an enemy affected by Abyssal Wasting",
+   "Amanamu's FracturingAbyssal Wasting you inflict also prevents targets from dealing Critical Hits",
+   "Amanamu's FracturingGain 1 Rage when you kill an enemy affected by Abyssal Wasting",
+   "Amanamu's FracturingAbyssal Wasting also applies (-15—-10)% to Fire Resistance",
+   "Amanamu's Fracturing+(20—30)% of Armour also applies to Elemental Damage",
+   "Amanamu's FracturingGain (8—12)% of Damage as Extra Fire Damage",
+   "Amanamu's Fracturing(10—20)% faster Curse Activation",
+   "Amanamu's Fracturing+(20—25) to Spirit while you have at least 200 Strength",
+   "Amanamu's Fracturing+(20—30)% of Armour also applies to Elemental Damage(30—40)% increased Armour",
+   "Amanamu's Fracturing(10—20)% reduced Slowing Potency of Debuffs on YouDebuffs you inflict have (12—20)% increased Slow Magnitude",
+   "Amanamu's FracturingGain (8—12)% of Damage as Extra Fire Damage(4—6)% increased Strength",
+   "Amanamu's Fracturing(30—40)% increased Ignite Magnitude",
+   "Amanamu's Fracturing(30—40)% increased Armour",
+   "Amanamu's Fracturing(15—25)% increased Area of Effect of Curses",
+   "Amanamu's FracturingDebuffs you inflict have (12—20)% increased Slow Magnitude",
+   "Amanamu's Fracturing(6—10)% increased Spirit",
+   "Amanamu's Fracturing(4—6)% increased Strength",
+   "Amanamu's Fracturing+1 to Maximum Endurance Charges",
+   "Amanamu's FracturingHits against you have (20—30)% reduced Critical Damage Bonus",
+   "Amanamu's Fracturing(10—20)% reduced Slowing Potency of Debuffs on You",
+   "Amanamu's Fracturing(5—8)% reduced Movement Speed Penalty from using Skills while moving",
+   "Amanamu's Fracturing(10—16)% increased Skill Effect Duration",
+   "Amanamu's Fracturing(6—10)% increased Spirit Reservation Efficiency of Skills",
+   "Amanamu's Fracturing(80—100)% increased Thorns damage if you've consumed an Endurance Charge Recently",
+   "Amanamu's FracturingYou and Allies in your Presence have +(17—23)% to Chaos Resistance",
+   "Amanamu's FracturingYou and Allies in your Presence have (10—14)% increased Cooldown Recovery Rate",
+   "Kurgal's Grip(30—40)% increased Accuracy Rating",
+   "Kurgal's GripTargets affected by Abyssal Wasting you inflict are Debilitated",
+   "Kurgal's Grip(20—30)% of Mana Leeched from targets affected by Abyssal Wasting is Instant",
+   "Kurgal's GripAbyssal Wasting you inflict also gives targets 10% chance to explode on death, dealing a tenth of their life as Physical Damage",
+   "Kurgal's GripAbyssal Wasting you inflict also prevents targets from inflicting Elemental Ailments",
+   "Kurgal's GripAbyssal Wasting also applies (-15—-10)% to Cold Resistance",
+   "Kurgal's Grip10% chance to revive one of your Persistent Minions when you kill an enemy affected by Abyssal Wasting",
+   "Kurgal's GripGain 1 Volatility when you kill an enemy affected by Abyssal Wasting",
+   "Kurgal's Grip(5—10)% chance to inflict Withered with Hits against targets affected by Abyssal Wasting",
+   "Kurgal's Grip(30—40)% increased Magnitude of Chill you inflict",
+   "Kurgal's Grip(25—40)% increased Critical Hit Chance",
+   "Kurgal's GripGain (8—12)% of Damage as Extra Cold Damage",
+   "Kurgal's Grip(10—14)% of Damage is taken from Mana before Life",
+   "Kurgal's GripRecover (3—5)% of your maximum Mana when an Enemy dies in your Presence",
+   "Kurgal's Grip(15—25)% faster start of Energy Shield Recharge",
+   "Kurgal's Grip+(20—25) to Spirit while you have at least 200 Intelligence",
+   "Kurgal's GripGain Arcane Surge when a Minion Dies",
+   "Kurgal's GripGain Arcane Surge when a Minion DiesYou and Allies in your Presence have (11—16)% increased Cast Speed",
+   "Kurgal's Grip(30—40)% increased maximum Energy Shield(15—25)% faster start of Energy Shield Recharge",
+   "Kurgal's GripGain (8—12)% of Damage as Extra Cold Damage(4—6)% increased Intelligence",
+   "Kurgal's Grip(5—10)% increased maximum Mana(10—14)% of Damage is taken from Mana before Life",
+   "Kurgal's Grip(30—40)% increased maximum Energy Shield",
+   "Kurgal's Grip(4—6)% increased Intelligence",
+   "Kurgal's GripSpell Skills have (12—18)% increased Area of Effect",
+   "Kurgal's Grip(40—60)% increased Mana Regeneration Rate while Surrounded",
+   "Kurgal's Grip(5—10)% increased maximum Mana",
+   "Kurgal's Grip+1 to Maximum Power Charges",
+   "Kurgal's GripMeta Skills gain (10—16)% increased Energy",
+   "Kurgal's Grip2% increased Cast Speed per 20 Spirit",
+   "Kurgal's Grip(10—20)% increased Cost Efficiency of Skills if you've consumed a Power Charge Recently",
+   "Kurgal's GripTriggered Spells deal (25—40)% increased Spell Damage",
+   "Kurgal's GripYou and Allies in your Presence have (11—16)% increased Cast Speed",
+   "Ulaman's Storm(40—50)% increased chance to inflict Ailments against Enemies affected by Abyssal Wasting",
+   "Ulaman's StormTargets affected by Abyssal Wasting you inflict are Blinded",
+   "Ulaman's StormEnemies you kill while they are affected by Abyssal Wasting grant 100% increased Flask Charges",
+   "Ulaman's Storm(30—40)% increased Immobilisation buildup against targets affected by Abyssal Wasting",
+   "Ulaman's Storm(20—30)% of Life Leeched from targets affected by Abyssal Wasting is Instant",
+   "Ulaman's StormAbyssal Wasting also applies (-15—-10)% to Lightning Resistance",
+   "Ulaman's StormProjectiles have (40—50)% chance for an additional Projectile when Forking",
+   "Ulaman's Storm(15—25)% increased Critical Damage Bonus",
+   "Ulaman's StormGain (8—12)% of Damage as Extra Lightning Damage",
+   "Ulaman's StormRecover (2—3)% of your maximum Life when an Enemy dies in your Presence",
+   "Ulaman's StormGain Deflection Rating equal to (10—20)% of Evasion Rating",
+   "Ulaman's Storm+(20—25) to Spirit while you have at least 200 Dexterity",
+   "Ulaman's StormGain Onslaught for 4 seconds when a Minion Dies",
+   "Ulaman's StormGain Onslaught for 4 seconds when a Minion DiesYou and Allies in your Presence have (7—12)% increased Attack Speed",
+   "Ulaman's StormProjectiles have (40—50)% chance for an additional Projectile when ForkingProjectiles have (15—20)% chance to Chain an additional time from terrain",
+   "Ulaman's StormGain (8—12)% of Damage as Extra Lightning Damage(4—6)% increased Dexterity",
+   "Ulaman's StormGain Deflection Rating equal to (10—20)% of Evasion Rating(30—40)% increased Evasion Rating",
+   "Ulaman's Storm(5—10)% increased maximum LifeRecover (2—3)% of your maximum Life when an Enemy dies in your Presence",
+   "Ulaman's Storm(12—18)% increased Area of Effect for Attacks",
+   "Ulaman's Storm(4—6)% increased Dexterity",
+   "Ulaman's Storm(30—40)% increased Evasion Rating",
+   "Ulaman's Storm(20—30)% increased amount of Life Leeched if you've consumed a Frenzy Charge Recently",
+   "Ulaman's Storm(30—40)% increased Life Regeneration rate while Surrounded",
+   "Ulaman's Storm+1 to Maximum Frenzy Charges",
+   "Ulaman's Storm(5—10)% increased maximum Life",
+   "Ulaman's Storm1% increased Attack Speed per 20 Spirit",
+   "Ulaman's StormProjectiles have (10—16)% chance to Chain an additional time from terrain",
+   "Ulaman's Storm(30—40)% increased Magnitude of Shock you inflict",
+   "Ulaman's StormYou and Allies in your Presence have (20—28)% increased Accuracy Rating",
+   "Ulaman's StormYou and Allies in your Presence have (7—12)% increased Attack Speed"
+  ]
  },
  {
   "name": "Bursting Decay",
@@ -29213,6 +29675,118 @@
   "name_tr": "Dönüm Noktası",
   "base": "Golden Charm",
   "mods": [],
+  "pool": [
+   {
+    "id": "UniqueCharmBearPossess1",
+    "text": "Possessed by Spirit Of The Bear for (10—20) seconds on use",
+    "stats": [
+     [
+      "charm_possesed_by_bear_spirit_for_x_seconds_when_used",
+      10,
+      20
+     ]
+    ]
+   },
+   {
+    "id": "UniqueCharmBoarPossess1",
+    "text": "Possessed by Spirit Of The Boar for (10—20) seconds on use",
+    "stats": [
+     [
+      "charm_possesed_by_boar_spirit_for_x_seconds_when_used",
+      10,
+      20
+     ]
+    ]
+   },
+   {
+    "id": "UniqueCharmCatPossess1",
+    "text": "Possessed by Spirit Of The Cat for (10—20) seconds on use",
+    "stats": [
+     [
+      "charm_possesed_by_cat_spirit_for_x_seconds_when_used",
+      10,
+      20
+     ]
+    ]
+   },
+   {
+    "id": "UniqueCharmOwlPossess1",
+    "text": "Possessed by Spirit Of The Owl for (10—20) seconds on use",
+    "stats": [
+     [
+      "charm_possesed_by_owl_spirit_for_x_seconds_when_used",
+      10,
+      20
+     ]
+    ]
+   },
+   {
+    "id": "UniqueCharmOxPossess1",
+    "text": "Possessed by Spirit Of The Ox for (10—20) seconds on use",
+    "stats": [
+     [
+      "charm_possesed_by_ox_spirit_for_x_seconds_when_used",
+      10,
+      20
+     ]
+    ]
+   },
+   {
+    "id": "UniqueCharmPrimatePossess1",
+    "text": "Possessed by Spirit Of The Primate for (10—20) seconds on use",
+    "stats": [
+     [
+      "charm_possesed_by_primate_spirit_for_x_seconds_when_used",
+      10,
+      20
+     ]
+    ]
+   },
+   {
+    "id": "UniqueCharmRandomPossess1",
+    "text": "Possessed by a random Spirit for 20 seconds on use",
+    "stats": [
+     [
+      "charm_possesed_by_random_azmerian_spirit_for_x_seconds_when_used",
+      20,
+      20
+     ]
+    ]
+   },
+   {
+    "id": "UniqueCharmSerpentPossess1",
+    "text": "Possessed by Spirit Of The Serpent for (10—20) seconds on use",
+    "stats": [
+     [
+      "charm_possesed_by_serpent_spirit_for_x_seconds_when_used",
+      10,
+      20
+     ]
+    ]
+   },
+   {
+    "id": "UniqueCharmStagPossess1",
+    "text": "Possessed by Spirit Of The Stag for (10—20) seconds on use",
+    "stats": [
+     [
+      "charm_possesed_by_stag_spirit_for_x_seconds_when_used",
+      10,
+      20
+     ]
+    ]
+   },
+   {
+    "id": "UniqueCharmWolfPossess1",
+    "text": "Possessed by Spirit Of The Wolf for (10—20) seconds on use",
+    "stats": [
+     [
+      "charm_possesed_by_wolf_spirit_for_x_seconds_when_used",
+      10,
+      20
+     ]
+    ]
+   }
+  ],
   "unmatched": []
  },
  {
@@ -29436,7 +30010,39 @@
   "name_tr": "Karanlığa Karşı",
   "base": "Time-Lost Diamond",
   "mods": [],
-  "unmatched": []
+  "pool": [
+   {
+    "id": "SpearImplicitDisplaySpearThrow1",
+    "text": "Allocated Small Passive Skills in Radius grant nothing",
+    "stats": []
+   }
+  ],
+  "unmatched": [
+   "Small Passive Skills in Radius also grant +(2—3)% to Chaos Resistance",
+   "Small Passive Skills in Radius also grant +(2—4)% to Cold Resistance",
+   "Notable Passive Skills in Radius also grant Gain (2—4)% of Damage as Extra Chaos Damage",
+   "Notable Passive Skills in Radius also grant Gain (2—4)% of Damage as Extra Cold Damage",
+   "Notable Passive Skills in Radius also grant Gain (2—4)% of Damage as Extra Fire Damage",
+   "Notable Passive Skills in Radius also grant Gain (2—4)% of Damage as Extra Lightning Damage",
+   "Small Passive Skills in Radius also grant +(2—4)% to Fire Resistance",
+   "Small Passive Skills in Radius also grant (4—6)% reduced Freeze Duration on you",
+   "Grants all bonuses of Unallocated Small Passive Skills in Radiuslocal jewel effect base radius [1000]",
+   "Small Passive Skills in Radius also grant (4—6)% reduced Ignite Duration on you",
+   "Small Passive Skills in Radius also grant +8 to maximum Life",
+   "Small Passive Skills in Radius also grant +8 to maximum Mana",
+   "Small Passive Skills in Radius also grant 1% increased maximum Life",
+   "Small Passive Skills in Radius also grant +(2—4)% to Lightning Resistance",
+   "Small Passive Skills in Radius also grant 1% increased maximum Mana",
+   "Notable Passive Skills in Radius also grant +1% to Maximum Chaos Resistance",
+   "Notable Passive Skills in Radius also grant +1% to Maximum Cold Resistance",
+   "Notable Passive Skills in Radius also grant +1% to Maximum Fire Resistance",
+   "Notable Passive Skills in Radius also grant +1% to Maximum Lightning Resistance",
+   "Notable Passive Skills in Radius also grant (2—3)% increased Dexterity",
+   "Notable Passive Skills in Radius also grant (2—3)% increased Intelligence",
+   "Notable Passive Skills in Radius also grant (2—3)% increased Strength",
+   "Small Passive Skills in Radius also grant (4—6)% reduced Shock duration on you",
+   "Notable Passive Skills in Radius also grant +(6—8) to Spirit"
+  ]
  },
  {
   "name": "Undying Hate",
@@ -29494,7 +30100,209 @@
     ]
    }
   ],
-  "unmatched": []
+  "pool": [
+   {
+    "id": "HistoricAbyssJewelAttributesGrantExtraAllAttributes",
+    "text": "Conquered Attribute Passive Skills also grant +(2—3) to all Attributes",
+    "stats": [
+     [
+      "local_historic_abyss_jewel_conquered_attribute_passives_grant_all_attributes",
+      2,
+      3
+     ]
+    ]
+   },
+   {
+    "id": "HistoricAbyssJewelAttributesGrantExtraDexterity",
+    "text": "Conquered Attribute Passive Skills also grant +(4—8) to Dexterity",
+    "stats": [
+     [
+      "local_historic_abyss_jewel_conquered_attribute_passives_grant_dexterity",
+      4,
+      8
+     ]
+    ]
+   },
+   {
+    "id": "HistoricAbyssJewelAttributesGrantExtraIntelligence",
+    "text": "Conquered Attribute Passive Skills also grant +(4—8) to Intelligence",
+    "stats": [
+     [
+      "local_historic_abyss_jewel_conquered_attribute_passives_grant_intelligence",
+      4,
+      8
+     ]
+    ]
+   },
+   {
+    "id": "HistoricAbyssJewelAttributesGrantExtraStrength",
+    "text": "Conquered Attribute Passive Skills also grant +(4—8) to Strength",
+    "stats": [
+     [
+      "local_historic_abyss_jewel_conquered_attribute_passives_grant_strength",
+      4,
+      8
+     ]
+    ]
+   },
+   {
+    "id": "HistoricAbyssJewelAttributesGrantExtraTribute",
+    "text": "Conquered Attribute Passive Skills also grant +(2—5) to Tribute",
+    "stats": [
+     [
+      "local_historic_abyss_jewel_conquered_attribute_passives_grant_tribute",
+      2,
+      5
+     ]
+    ]
+   },
+   {
+    "id": "HistoricAbyssJewelSmallGrantArmourIncrease",
+    "text": "Conquered Small Passive Skills also grant (2—4)% increased Armour",
+    "stats": [
+     [
+      "local_historic_abyss_jewel_conquered_small_passives_grant_armour_rating_+%",
+      2,
+      4
+     ]
+    ]
+   },
+   {
+    "id": "HistoricAbyssJewelSmallGrantAttackDamageIncrease",
+    "text": "Conquered Small Passive Skills also grant (3—5)% increased Attack damage",
+    "stats": [
+     [
+      "local_historic_abyss_jewel_conquered_small_passives_grant_attack_damage_+%",
+      3,
+      5
+     ]
+    ]
+   },
+   {
+    "id": "HistoricAbyssJewelSmallGrantChaosDamageIncrease",
+    "text": "Conquered Small Passive Skills also grant (3—5)% increased Chaos damage",
+    "stats": [
+     [
+      "local_historic_abyss_jewel_conquered_small_passives_grant_chaos_damage_+%",
+      3,
+      5
+     ]
+    ]
+   },
+   {
+    "id": "HistoricAbyssJewelSmallGrantElementalAilmentThresholdIncrease",
+    "text": "Conquered Small Passive Skills also grant (3—6)% increased Elemental Ailment Threshold",
+    "stats": [
+     [
+      "local_historic_abyss_jewel_conquered_small_passives_grant_ailment_threshold_+%",
+      3,
+      6
+     ]
+    ]
+   },
+   {
+    "id": "HistoricAbyssJewelSmallGrantElementalDamageIncrease",
+    "text": "Conquered Small Passive Skills also grant (3—5)% increased Elemental Damage",
+    "stats": [
+     [
+      "local_historic_abyss_jewel_conquered_small_passives_grant_elemental_damage_+%",
+      3,
+      5
+     ]
+    ]
+   },
+   {
+    "id": "HistoricAbyssJewelSmallGrantEnergyShieldIncrease",
+    "text": "Conquered Small Passive Skills also grant (2—4)% increased Energy Shield",
+    "stats": [
+     [
+      "local_historic_abyss_jewel_conquered_small_passives_grant_energy_shield_+%",
+      2,
+      4
+     ]
+    ]
+   },
+   {
+    "id": "HistoricAbyssJewelSmallGrantEvasionRatingIncrease",
+    "text": "Conquered Small Passive Skills also grant (2—4)% increased Evasion Rating",
+    "stats": [
+     [
+      "local_historic_abyss_jewel_conquered_small_passives_grant_evasion_rating_+%",
+      2,
+      4
+     ]
+    ]
+   },
+   {
+    "id": "HistoricAbyssJewelSmallGrantLifeRegenerationRateIncrease",
+    "text": "Conquered Small Passive Skills also grant (2—3)% increased Life Regeneration rate",
+    "stats": [
+     [
+      "local_historic_abyss_jewel_conquered_small_passives_grant_life_regen_rate_+%",
+      2,
+      3
+     ]
+    ]
+   },
+   {
+    "id": "HistoricAbyssJewelSmallGrantManaRegenerationRateIncrease",
+    "text": "Conquered Small Passive Skills also grant (2—3)% increased Mana Regeneration rate",
+    "stats": [
+     [
+      "local_historic_abyss_jewel_conquered_small_passives_grant_mana_regen_rate_+%",
+      2,
+      3
+     ]
+    ]
+   },
+   {
+    "id": "HistoricAbyssJewelSmallGrantMinionDamageIncrease",
+    "text": "Conquered Small Passive Skills also grant Minions deal (3—5)% increased damage",
+    "stats": [
+     [
+      "local_historic_abyss_jewel_conquered_small_passives_grant_minions_deal_increased_damage_+%",
+      3,
+      5
+     ]
+    ]
+   },
+   {
+    "id": "HistoricAbyssJewelSmallGrantPhysicalDamageIncrease",
+    "text": "Conquered Small Passive Skills also grant (3—5)% increased Physical damage",
+    "stats": [
+     [
+      "local_historic_abyss_jewel_conquered_small_passives_grant_physical_damage_+%",
+      3,
+      5
+     ]
+    ]
+   },
+   {
+    "id": "HistoricAbyssJewelSmallGrantSpellDamageIncrease",
+    "text": "Conquered Small Passive Skills also grant (3—5)% increased Spell damage",
+    "stats": [
+     [
+      "local_historic_abyss_jewel_conquered_small_passives_grant_spell_damage_+%",
+      3,
+      5
+     ]
+    ]
+   },
+   {
+    "id": "HistoricAbyssJewelSmallGrantStunThresholdIncrease",
+    "text": "Conquered Small Passive Skills also grant (3—6)% increased Stun Threshold",
+    "stats": [
+     [
+      "local_historic_abyss_jewel_conquered_small_passives_grant_stun_threshold_+%",
+      3,
+      6
+     ]
+    ]
+   }
+  ],
+  "unmatched": [
+   ""
+  ]
  },
  {
   "name": "Heart of the Well",
@@ -29510,7 +30318,763 @@
   "name_tr": "Kuyunun Kalbi",
   "base": "Diamond",
   "mods": [],
-  "unmatched": []
+  "pool": [
+   {
+    "id": "UniqueHeartPrefixAggravateBleedOnAttackHitChance",
+    "text": "(5—10)% chance to Aggravate Bleeding on targets you Hit with Attacks",
+    "stats": [
+     [
+      "base_aggravate_bleeding_on_attack_hit_chance_%",
+      5,
+      10
+     ]
+    ]
+   },
+   {
+    "id": "UniqueHeartPrefixAttackSpeedPercentIfRareOrUniqueEnemyNearby",
+    "text": "(5—8)% increased Attack Speed while a Rare or Unique Enemy is in your Presence",
+    "stats": [
+     [
+      "attack_speed_+%_if_rare_or_unique_enemy_nearby",
+      5,
+      8
+     ]
+    ]
+   },
+   {
+    "id": "UniqueHeartPrefixChanceToPierce",
+    "text": "+(30—50)% Surpassing chance to Pierce a target",
+    "stats": [
+     [
+      "base_chance_to_pierce_%",
+      30,
+      50
+     ]
+    ]
+   },
+   {
+    "id": "UniqueHeartPrefixCharmChanceToUseOtherCharm",
+    "text": "(10—15)% chance when a Charm is used to use another Charm without consuming Charges",
+    "stats": [
+     [
+      "charms_%_chance_on_use_to_use_another_charm_without_consuming_charges",
+      10,
+      15
+     ]
+    ]
+   },
+   {
+    "id": "BodyArmourImplicitCharmEffect1",
+    "text": "Charms applied to you have (15—25)% increased Effect",
+    "stats": [
+     [
+      "charm_effect_+%",
+      15,
+      25
+     ]
+    ]
+   },
+   {
+    "id": "UniqueHeartPrefixCharmRecoverManaOnUse",
+    "text": "Recover (5—10)% of maximum Mana when a Charm is used",
+    "stats": [
+     [
+      "recover_%_maximum_mana_on_charm_use",
+      5,
+      10
+     ]
+    ]
+   },
+   {
+    "id": "UniqueHeartPrefixCullingStrikeThreshold",
+    "text": "(15—25)% increased Culling Strike Threshold",
+    "stats": [
+     [
+      "base_culling_strike_threshold_+%",
+      15,
+      25
+     ]
+    ]
+   },
+   {
+    "id": "UniqueHeartPrefixDamageGainedAsChaos",
+    "text": "Gain (9—15)% of Damage as Extra Lightning Damage",
+    "stats": [
+     [
+      "non_skill_base_all_damage_%_to_gain_as_lightning",
+      9,
+      15
+     ]
+    ]
+   },
+   {
+    "id": "UniqueHeartPrefixDamageGainedAsCold",
+    "text": "Gain (7—13)% of Damage as Extra Chaos Damage",
+    "stats": [
+     [
+      "non_skill_base_all_damage_%_to_gain_as_chaos",
+      7,
+      13
+     ]
+    ]
+   },
+   {
+    "id": "UniqueHeartPrefixDamageGainedAsFire",
+    "text": "Gain (9—15)% of Damage as Extra Fire Damage",
+    "stats": [
+     [
+      "non_skill_base_all_damage_%_to_gain_as_fire",
+      9,
+      15
+     ]
+    ]
+   },
+   {
+    "id": "UniqueHeartPrefixDamageGainedAsLightning",
+    "text": "Gain (9—15)% of Damage as Extra Cold Damage",
+    "stats": [
+     [
+      "non_skill_base_all_damage_%_to_gain_as_cold",
+      9,
+      15
+     ]
+    ]
+   },
+   {
+    "id": "UniqueHeartPrefixDamageWhileInPresenceOfCompanion",
+    "text": "(15—25)% increased Damage while your Companion is in your Presence",
+    "stats": [
+     [
+      "damage_+%_while_in_presence_of_companion",
+      15,
+      25
+     ]
+    ]
+   },
+   {
+    "id": "UniqueHeartPrefixElementalExposureEffect",
+    "text": "(15—25)% increased Exposure Effect",
+    "stats": [
+     [
+      "exposure_effect_+%",
+      15,
+      25
+     ]
+    ]
+   },
+   {
+    "id": "UniqueHeartPrefixGlobalCooldownRecovery",
+    "text": "(10—18)% increased Cooldown Recovery Rate",
+    "stats": [
+     [
+      "base_cooldown_speed_+%",
+      10,
+      18
+     ]
+    ]
+   },
+   {
+    "id": "UniqueHeartPrefixIceCrystalMaximumLife",
+    "text": "(40—60)% increased Ice Crystal Life",
+    "stats": [
+     [
+      "ice_crystal_maximum_life_+%",
+      40,
+      60
+     ]
+    ]
+   },
+   {
+    "id": "UniqueHeartPrefixIncreasedSkillSpeed",
+    "text": "(4—8)% increased Skill Speed",
+    "stats": [
+     [
+      "skill_speed_+%",
+      4,
+      8
+     ]
+    ]
+   },
+   {
+    "id": "UniqueHeartPrefixLuckyLightningDamageChancePercent",
+    "text": "(15—25)% chance for Lightning Damage with Hits to be Lucky",
+    "stats": [
+     [
+      "chance_for_extra_damage_roll_with_lightning_damage_%",
+      15,
+      25
+     ]
+    ]
+   },
+   {
+    "id": "UniqueHeartPrefixManaCostEfficiency",
+    "text": "(8—16)% increased Mana Cost Efficiency",
+    "stats": [
+     [
+      "base_mana_cost_efficiency_+%",
+      8,
+      16
+     ]
+    ]
+   },
+   {
+    "id": "UniqueHeartPrefixManaRegenerationRateWhileMoving",
+    "text": "(20—30)% increased Mana Regeneration Rate while moving",
+    "stats": [
+     [
+      "mana_regeneration_rate_+%_while_moving",
+      20,
+      30
+     ]
+    ]
+   },
+   {
+    "id": "BodyArmourImplicitMaximumElementalResistance1",
+    "text": "+1% to all Maximum Elemental Resistances",
+    "stats": [
+     [
+      "additional_maximum_all_elemental_resistances_%",
+      1,
+      1
+     ]
+    ]
+   },
+   {
+    "id": "UniqueHeartPrefixMaximumEnergyShieldFromBodyArmour",
+    "text": "(40—60)% increased Energy Shield from Equipped Body Armour",
+    "stats": [
+     [
+      "maximum_energy_shield_from_body_armour_+%",
+      40,
+      60
+     ]
+    ]
+   },
+   {
+    "id": "UniqueHeartPrefixMinionLifeGainAsEnergyShield",
+    "text": "Minions gain (10—15)% of their maximum Life as Extra maximum Energy Shield",
+    "stats": [
+     [
+      "minion_maximum_life_%_to_gain_as_maximum_energy_shield",
+      10,
+      15
+     ]
+    ]
+   },
+   {
+    "id": "UniqueHeartPrefixMinionLifeRegeneration",
+    "text": "Minions Regenerate (1—3)% of maximum Life per second",
+    "stats": [
+     [
+      "minion_life_regeneration_rate_per_minute_%",
+      60,
+      180
+     ]
+    ]
+   },
+   {
+    "id": "UniqueHeartPrefixMinionReviveSpeed",
+    "text": "Minions Revive (5—10)% faster",
+    "stats": [
+     [
+      "minion_resummon_speed_+%",
+      5,
+      10
+     ]
+    ]
+   },
+   {
+    "id": "UniqueHeartPrefixPercentOfLeechIsInstant",
+    "text": "(8—15)% of Leech is Instant",
+    "stats": [
+     [
+      "leech_%_is_instant",
+      8,
+      15
+     ]
+    ]
+   },
+   {
+    "id": "UniqueHeartPrefixPhysicalDamagePreventedRecoup",
+    "text": "(5—10)% of Physical Damage prevented Recouped as Life",
+    "stats": [
+     [
+      "physical_damage_prevented_recouped_as_life_%",
+      5,
+      10
+     ]
+    ]
+   },
+   {
+    "id": "UniqueHeartPrefixRecoupSpeed",
+    "text": "(8—14)% increased speed of Recoup Effects",
+    "stats": [
+     [
+      "recoup_speed_+%",
+      8,
+      14
+     ]
+    ]
+   },
+   {
+    "id": "UniqueHeartPrefixRecoverLifeOnKillingPoisonedEnemy",
+    "text": "Recover (2—4)% of maximum Life on Killing a Poisoned Enemy",
+    "stats": [
+     [
+      "recover_%_maximum_life_on_killing_poisoned_enemy",
+      2,
+      4
+     ]
+    ]
+   },
+   {
+    "id": "UniqueSkillEffectDuration2",
+    "text": "(10—15)% increased Skill Effect Duration",
+    "stats": [
+     [
+      "skill_effect_duration_+%",
+      10,
+      15
+     ]
+    ]
+   },
+   {
+    "id": "UniqueHeartPrefixThornsCriticalStrikeChance",
+    "text": "+(2—4)% to Thorns Critical Hit Chance",
+    "stats": [
+     [
+      "base_thorns_critical_strike_chance",
+      200,
+      400
+     ]
+    ]
+   },
+   {
+    "id": "UniqueHeartPrefixThornsFromPercentBodyArmour",
+    "text": "Gain Physical Thorns damage equal to (4—6)% of Item Armour on Equipped Body Armour",
+    "stats": [
+     [
+      "base_body_armour_permyriad_to_gain_as_physical_thorns_damage",
+      400,
+      600
+     ]
+    ]
+   },
+   {
+    "id": "UniqueHeartPrefixTriggersRefundEnergySpent",
+    "text": "(6—12)% chance for Trigger skills to refund half of Energy Spent",
+    "stats": [
+     [
+      "trigger_skills_refund_half_energy_spent_chance_%",
+      6,
+      12
+     ]
+    ]
+   },
+   {
+    "id": "UniqueHeartSuffixAilmentChance",
+    "text": "(4—8)% increased chance to inflict Ailments",
+    "stats": [
+     [
+      "ailment_chance_+%",
+      4,
+      8
+     ]
+    ]
+   },
+   {
+    "id": "UniqueHeartSuffixAilmentThresholdfromEnergyShield",
+    "text": "Add (4—10)% of maximum Energy Shield to your Ailment Threshold",
+    "stats": [
+     [
+      "add_%_maximum_energy_shield_to_ailment_threshold",
+      4,
+      10
+     ]
+    ]
+   },
+   {
+    "id": "UniqueHeartSuffixBaseChanceToBleed",
+    "text": "(5—10)% chance to inflict Bleeding",
+    "stats": [
+     [
+      "base_chance_to_inflict_bleeding_%",
+      5,
+      10
+     ]
+    ]
+   },
+   {
+    "id": "UniqueHeartSuffixBaseChanceToPoison",
+    "text": "(5—10)% chance to Poison on Hit",
+    "stats": [
+     [
+      "base_chance_to_poison_on_hit_%",
+      5,
+      10
+     ]
+    ]
+   },
+   {
+    "id": "UniqueHeartSuffixCritChanceForJewel",
+    "text": "(4—8)% increased Critical Hit Chance",
+    "stats": [
+     [
+      "critical_strike_chance_+%",
+      4,
+      8
+     ]
+    ]
+   },
+   {
+    "id": "UniqueHeartSuffixCritMultiplierForJewel",
+    "text": "(6—12)% increased Critical Damage Bonus",
+    "stats": [
+     [
+      "base_critical_strike_multiplier_+",
+      6,
+      12
+     ]
+    ]
+   },
+   {
+    "id": "UniqueHeartSuffixDamageRemovedFromManaBeforeLife",
+    "text": "(2—3)% of Damage is taken from Mana before Life",
+    "stats": [
+     [
+      "base_damage_removed_from_mana_before_life_%",
+      2,
+      3
+     ]
+    ]
+   },
+   {
+    "id": "UniqueHeartSuffixDebuffTimePassed",
+    "text": "Debuffs on you expire (4—8)% faster",
+    "stats": [
+     [
+      "debuff_time_passed_+%",
+      4,
+      8
+     ]
+    ]
+   },
+   {
+    "id": "UniqueHeartSuffixFasterAilmentDamageForJewel",
+    "text": "Damaging Ailments deal damage (2—4)% faster",
+    "stats": [
+     [
+      "damaging_ailments_deal_damage_+%_faster",
+      2,
+      4
+     ]
+    ]
+   },
+   {
+    "id": "UniqueHeartSuffixFlaskDuration",
+    "text": "(4—8)% increased Flask Effect Duration",
+    "stats": [
+     [
+      "flask_duration_+%",
+      4,
+      8
+     ]
+    ]
+   },
+   {
+    "id": "UniqueHeartSuffixGainRageWhenHit",
+    "text": "Gain (1—2) Rage when Hit by an Enemy",
+    "stats": [
+     [
+      "gain_x_rage_when_hit",
+      1,
+      2
+     ]
+    ]
+   },
+   {
+    "id": "UniqueHeartSuffixGlobalCooldownRecovery",
+    "text": "(2—3)% increased Cooldown Recovery Rate",
+    "stats": [
+     [
+      "base_cooldown_speed_+%",
+      2,
+      3
+     ]
+    ]
+   },
+   {
+    "id": "UniqueHeartSuffixIncreasedAilmentThreshold",
+    "text": "(6—12)% increased Elemental Ailment Threshold",
+    "stats": [
+     [
+      "ailment_threshold_+%",
+      6,
+      12
+     ]
+    ]
+   },
+   {
+    "id": "UniqueHeartSuffixIncreasedAttackSpeed",
+    "text": "(2—3)% increased Attack Speed",
+    "stats": [
+     [
+      "attack_speed_+%",
+      2,
+      3
+     ]
+    ]
+   },
+   {
+    "id": "UniqueHeartSuffixIncreasedCastSpeedForJewel",
+    "text": "(2—3)% increased Cast Speed",
+    "stats": [
+     [
+      "base_cast_speed_+%",
+      2,
+      3
+     ]
+    ]
+   },
+   {
+    "id": "UniqueHeartSuffixIncreasedFlaskChargesGained",
+    "text": "(4—8)% increased Flask Charges gained",
+    "stats": [
+     [
+      "flask_charges_gained_+%",
+      4,
+      8
+     ]
+    ]
+   },
+   {
+    "id": "UniqueHeartSuffixIncreasedStunThreshold",
+    "text": "(5—10)% increased Stun Threshold",
+    "stats": [
+     [
+      "stun_threshold_+%",
+      5,
+      10
+     ]
+    ]
+   },
+   {
+    "id": "UniqueHeartSuffixLifeCost",
+    "text": "(2—3)% of Skill Mana Costs Converted to Life Costs",
+    "stats": [
+     [
+      "base_skill_cost_life_instead_of_mana_%",
+      2,
+      3
+     ]
+    ]
+   },
+   {
+    "id": "UniqueHeartSuffixLifeRecoupForJewel",
+    "text": "(2—3)% of Damage taken Recouped as Life",
+    "stats": [
+     [
+      "damage_taken_goes_to_life_over_4_seconds_%",
+      2,
+      3
+     ]
+    ]
+   },
+   {
+    "id": "UniqueHeartSuffixLifeRegenerationRate",
+    "text": "(6—12)% increased Life Regeneration rate",
+    "stats": [
+     [
+      "life_regeneration_rate_+%",
+      6,
+      12
+     ]
+    ]
+   },
+   {
+    "id": "UniqueHeartSuffixManaRegeneration",
+    "text": "(4—8)% increased Mana Regeneration Rate",
+    "stats": [
+     [
+      "mana_regeneration_rate_+%",
+      4,
+      8
+     ]
+    ]
+   },
+   {
+    "id": "UniqueJewelRadiusMaxColdResistance",
+    "text": "+1% to Maximum Cold Resistance",
+    "stats": [
+     [
+      "base_maximum_cold_damage_resistance_%",
+      1,
+      1
+     ]
+    ]
+   },
+   {
+    "id": "UniqueJewelRadiusMaxFireResistance",
+    "text": "+1% to Maximum Fire Resistance",
+    "stats": [
+     [
+      "base_maximum_fire_damage_resistance_%",
+      1,
+      1
+     ]
+    ]
+   },
+   {
+    "id": "UniqueHeartSuffixMaximumLifeOnKillPercent",
+    "text": "Recover (1—2)% of maximum Life on Kill",
+    "stats": [
+     [
+      "recover_%_maximum_life_on_kill",
+      1,
+      2
+     ]
+    ]
+   },
+   {
+    "id": "UniqueJewelRadiusMaxLightningResistance",
+    "text": "+1% to Maximum Lightning Resistance",
+    "stats": [
+     [
+      "base_maximum_lightning_damage_resistance_%",
+      1,
+      1
+     ]
+    ]
+   },
+   {
+    "id": "UniqueHeartSuffixMinionAttackSpeedAndCastSpeed",
+    "text": "Minions have (2—3)% increased Attack and Cast Speed",
+    "stats": [
+     [
+      "minion_attack_and_cast_speed_+%",
+      2,
+      3
+     ]
+    ]
+   },
+   {
+    "id": "UniqueHeartSuffixMinionCriticalStrikeChanceIncrease",
+    "text": "Minions have (6—12)% increased Critical Hit Chance",
+    "stats": [
+     [
+      "minion_critical_strike_chance_+%",
+      6,
+      12
+     ]
+    ]
+   },
+   {
+    "id": "UniqueHeartSuffixMinionElementalResistance",
+    "text": "Minions have +(3—4)% to all Elemental Resistances",
+    "stats": [
+     [
+      "minion_elemental_resistance_%",
+      3,
+      4
+     ]
+    ]
+   },
+   {
+    "id": "UniqueHeartSuffixMinionPhysicalDamageReduction",
+    "text": "Minions have (3—12)% additional Physical Damage Reduction",
+    "stats": [
+     [
+      "minion_additional_physical_damage_reduction_%",
+      3,
+      12
+     ]
+    ]
+   },
+   {
+    "id": "UniqueHeartSuffixMovementVelocity",
+    "text": "(1—2)% increased Movement Speed",
+    "stats": [
+     [
+      "base_movement_velocity_+%",
+      1,
+      2
+     ]
+    ]
+   },
+   {
+    "id": "UniqueRageOnHit1",
+    "text": "Gain 1 Rage on Melee Hit",
+    "stats": [
+     [
+      "gain_x_rage_on_melee_hit",
+      1,
+      1
+     ]
+    ]
+   },
+   {
+    "id": "UniqueHeartSuffixSkillEffectDuration",
+    "text": "(3—8)% increased Skill Effect Duration",
+    "stats": [
+     [
+      "skill_effect_duration_+%",
+      3,
+      8
+     ]
+    ]
+   },
+   {
+    "id": "UniqueHeartSuffixSpellCriticalStrikeChance",
+    "text": "(4—8)% increased Critical Hit Chance for Spells",
+    "stats": [
+     [
+      "spell_critical_strike_chance_+%",
+      4,
+      8
+     ]
+    ]
+   },
+   {
+    "id": "UniqueHeartSuffixSpellCritMultiplierForJewel",
+    "text": "(6—12)% increased Critical Spell Damage Bonus",
+    "stats": [
+     [
+      "base_spell_critical_strike_multiplier_+",
+      6,
+      12
+     ]
+    ]
+   },
+   {
+    "id": "UniqueHeartSuffixStunDamageIncrease",
+    "text": "(6—12)% increased Stun Buildup",
+    "stats": [
+     [
+      "hit_damage_stun_multiplier_+%",
+      6,
+      12
+     ]
+    ]
+   },
+   {
+    "id": "UniqueHeartSuffixStunThresholdfromEnergyShield",
+    "text": "Add (4—10)% of maximum Energy Shield to your Stun Threshold",
+    "stats": [
+     [
+      "add_%_maximum_energy_shield_to_stun_threshold",
+      4,
+      10
+     ]
+    ]
+   }
+  ],
+  "unmatched": [
+   "(40—60)% increased Armour from Equipped Body Armour",
+   "(40—60)% increased Evasion Rating from Equipped Body Armour",
+   "Regenerate (1—1.5)% of maximum Life per Second if you've used a Life Flask in the past 10 seconds",
+   "Recover (1—2)% of maximum Mana on Kill",
+   "(5—10)% reduced Slowing Potency of Debuffs on You"
+  ]
  },
  {
   "name": "Flesh Crucible",
@@ -29538,7 +31102,14 @@
     ]
    }
   ],
-  "unmatched": []
+  "unmatched": [
+   "(10—20)% less Damage",
+   "(10—20)% less Armour, Evasion and Energy Shield",
+   "(10—20)% less maximum Life",
+   "(10—20)% less maximum Mana",
+   "(10—20)% less Movement Speed",
+   "(10—20)% less Spirit"
+  ]
  },
  {
   "name": "Voices",
@@ -31002,7 +32573,17 @@
     ]
    }
   ],
-  "unmatched": []
+  "unmatched": [
+   "+1 to Level of all Fire Skills+1 to Level of all Cold Skills+2 to Level of all Lightning Skills",
+   "+1 to Level of all Fire Skills+2 to Level of all Cold Skills+1 to Level of all Lightning Skills",
+   "+2 to Level of all Fire Skills+1 to Level of all Cold Skills+1 to Level of all Lightning Skills",
+   "+1% to Maximum Fire Resistance+2% to Maximum Cold Resistance+3% to Maximum Lightning Resistance",
+   "+1% to Maximum Fire Resistance+3% to Maximum Cold Resistance+2% to Maximum Lightning Resistance",
+   "+2% to Maximum Fire Resistance+1% to Maximum Cold Resistance+3% to Maximum Lightning Resistance",
+   "+2% to Maximum Fire Resistance+3% to Maximum Cold Resistance+1% to Maximum Lightning Resistance",
+   "+3% to Maximum Fire Resistance+1% to Maximum Cold Resistance+2% to Maximum Lightning Resistance",
+   "+3% to Maximum Fire Resistance+2% to Maximum Cold Resistance+1% to Maximum Lightning Resistance"
+  ]
  },
  {
   "name": "The Grand Project",

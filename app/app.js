@@ -121,7 +121,8 @@ function select(id) {
   renderSide(); drawTree(); renderItems?.();
   checkStart();
 }
-const B = () => builds[cur];
+let trialB = null;   // the build creator's build while the Simulator tests it (trialOf)
+const B = () => trialB || builds[cur];
 // another window of the app saved: this one goes on from the builds as they are now, instead of writing its older ones over them
 addEventListener('storage', e => {
   const now = e.key === KEY && stored(KEY);
@@ -365,6 +366,19 @@ const skillDmg = g => { let s = dmgCache.get(g); if (!s) dmgCache.set(g, s = ski
 const simCd = new WeakMap(), simDmg = g => { const s = skillDmg(g), k = mapSelf['map_player_cooldown_speed_+%_final']; if (!k || !s?.cooldown) return s;
   let o = simCd.get(s); if (o?.k !== k) simCd.set(s, o = { k, s: { ...s, cooldown: s.cooldown / Math.max(.01, 1 + k / 100) } }); return o.s; };
 let scene3d;
+// The Simulator's test of a build for the build creator (scene.js trial): a map's pack and a map boss (monsters.json
+// map.pack) at the highest waystone's level, the seconds each takes its skill i, a boss not dead in its minute at the
+// rate it lost its life ({ pack, boss, deaths, foes: the monsters and their level }). Synchronous: the open build is back before anything else runs
+function trialOf(b, i) {
+  const P = MAP.pack, L = MAP.tiers.at(-1)?.level || 1, pack = P && enemy(P.monster), boss = P && enemy(P.boss);
+  if (!pack || !boss || !scene3d) return null;
+  trialB = b; dmgCache.clear();
+  try {
+    const p = scene3d.trial(i, [[pack, L, 'normal', Math.round(P.size)]], 30), q = scene3d.trial(i, [[boss, L, 'unique', 1]], 60);
+    const time = r => r.left ? r.t / Math.max(.01, 1 - r.left) : r.t;
+    return { pack: time(p), boss: time(q), deaths: p.deaths + q.deaths, foes: { pack, n: Math.round(P.size), boss, level: L } };
+  } finally { trialB = null; dmgCache.clear(); }
+}
 function renderSceneSkills() {
   const b = B(), sum = treeSum(), on = scene3d?.selected();
   dmgCache.clear();
@@ -1913,7 +1927,7 @@ useExtra((s, g, b, sum) => { const x = extras(s, g, b, sum); if (!x) return null
 const renderOpt = initOpt($('opt'), { build: B, id: () => cur, rev: () => rev, sumOf, snap, tree, N, rootOf: b => classRoot(b.asc), splitRoots, jewels: optJewels, total: TOTAL.tree, sockets: b => [...sockOn(b)].filter(isSock), setNodes, showOnTree,
   change: fn => { fn(B()); save(); renderSide(); drawTree(); },
   // the Build creator's tab and Surprise me!: a new build (the ascendancies with a tree of their own), saved and opened as an imported one is
-  maker: $('maker'), blank, ascs: ascs.filter(a => ascStart(a.name)), add: addBuild, ascBest });
+  maker: $('maker'), blank, trial: trialOf, ascs: ascs.filter(a => ascStart(a.name)), add: addBuild, ascBest });
 const lootEl = document.createElement('section');   // the equipment comparison: a section of Settings
 const renderLoot = initLoot(lootEl, { build: B, id: () => cur, sumOf, snap,
   sockets });

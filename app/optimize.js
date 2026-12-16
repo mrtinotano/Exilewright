@@ -395,7 +395,7 @@ export const limitsUse = name => LIMITS.test(SK.supports?.[name]?.text || '');
 // every compatible support the data can calculate is tried alone, then every combination of the best ones, since
 // their multipliers stack with each other. Game rules kept: supported skill types, one support per family in a
 // skill, and (capacity: true) the support gem capacity the attributes give, minus what the other skills use.
-// Returns { base, combos: [{ names, value }] (best first), singles: [{ name, value }], unknown (compatible supports
+// Returns { base, combos: [{ names, value }] (best first), singles: [{ name, value }], fit (the names of those that fit it), unknown (compatible supports
 // without data to calculate), compatible, cap: {str,dex,int} sockets left per colour or null, stopped }, or { error }.
 // The combinations are rated a stretch at a time, so the page stays alive: tick({ done, of }) is awaited between
 // stretches and stop() ends the search.
@@ -449,5 +449,5 @@ export async function bestSupports({ b, g, sum, rate: by, sockets = g.sockets ??
   walk(0);
   const combos = await rate(list);
   combos.sort((x, y) => y.value - x.value || x.names.length - y.names.length);
-  return { base, combos: combos.slice(0, keep), singles: singles.map(({ name, value }) => ({ name, value })), unknown: fit.length - known.length, compatible: fit.length, cap, stopped: !!stop?.() };
+  return { base, combos: combos.slice(0, keep), singles: singles.map(({ name, value }) => ({ name, value })), fit: fit.map(s => s.name), unknown: fit.length - known.length, compatible: fit.length, cap, stopped: !!stop?.() };
 }

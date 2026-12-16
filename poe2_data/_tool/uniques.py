@@ -34,6 +34,42 @@ for m in mods:
 # local_unique_jewel_break_timeless_jewel_calculators)
 mod_stats = lambda m: {norm(stats[m[f'Stat{k}']]['Id']): tuple(m[f'Stat{k}Value']) for k in range(1, 9) if m[f'Stat{k}'] is not None and tuple(m[f'Stat{k}Value']) != (0, 0)}
 
+# a modifier's text by its stats (stat_texts.json, the game's descriptions): "+# to all attributes per socket filled" ->
+# [(the stats in the order the text shows their values, their mods)]; a list unique's lines are matched by it
+TEMPLATE = lambda t: re.sub(r'\s+', ' ', re.sub(r'\+?\{(\d+)(?::[^}]*)?\}', '#', re.sub(r'\[(?:[^|\]]*\|)?([^\]]*)\]', r'\1', t))).strip().lower()
+by_text, SCALE = {}, {'per_minute_to_per_second': 60, 'divide_by_ten': 10, 'milliseconds_to_seconds': 1000, 'divide_by_one_hundred': 100}
+for e in json.load(open(os.path.join(ROOT, 'available', 'stat_texts.json'), encoding='utf8')):
+    for r in e['rows']:
+        h, k = r['h'] or [], {}   # [handler, its stat's number from 1]...: a value shown per second, in seconds... is the stat's over its scale
+        name = None
+        for x in h:
+            if str(x).isdigit() and name:
+                k[int(x) - 1] = next((v for w, v in SCALE.items() if name.startswith(w)), 1)
+            else:
+                name = x
+        idx = [int(i) for i in re.findall(r'\{(\d+)', r['t']) if int(i) < len(e['stats'])]
+        by_text.setdefault(TEMPLATE(r['t']), []).append(([e['stats'][i] for i in idx], [k.get(i, 1) for i in idx]))
+unique_by_stats = {}
+for m in mods:
+    if m['GenerationType'] == 3:
+        unique_by_stats.setdefault(frozenset(stats[m[f'Stat{k}']]['Id'] for k in range(1, 9) if m[f'Stat{k}'] is not None), []).append(m)
+NUM = r'\((-?\d+)—(-?\d+)\)|(-?\d+)'
+
+
+def pool_mod(line):   # the game's unique modifier a list line is: its text's stats, the line's values -> the Mods row or None
+    vals = [(int(a), int(b)) if a else (int(c), int(c)) for a, b, c in re.findall(NUM, line)]
+    tmpl = re.sub(r'\s+', ' ', re.sub(r'\+?(?:' + NUM + ')', '#', line)).strip().lower()
+    hits = []
+    for order, scale in by_text.get(tmpl, []):
+        if len(order) != len(vals):
+            continue
+        for m in unique_by_stats.get(frozenset(order), []):
+            got = {stats[m[f'Stat{k}']]['Id']: tuple(map(abs, m[f'Stat{k}Value'])) for k in range(1, 9) if m[f'Stat{k}'] is not None}
+            if all(got[st] == tuple(abs(round(x * f)) for x in v) for st, v, f in zip(order, vals, scale)):
+                hits.append(m)
+    return hits[0] if hits and len({json.dumps(mod_stats(h)) for h in hits}) == 1 else None
+
+
 base_types, skill_gems = load('BaseItemTypes'), load('SkillGems')
 # the skill a modifier grants, by the gem's name: a "Grants Skill" modifier has no stats to be told by
 granted = {mods[x['Mod']]['Id']: base_types[skill_gems[x['Skill']]['BaseItemType']]['Name'] for x in load('ModGrantedSkills')}
@@ -95,11 +131,23 @@ for page, name, _ in entries:
             matched += 1
         else:
             unmatched.append(text(header))
+    # a unique whose modifiers are drawn from a list (1.0: Morior Invictus, Heart of the Well...): its page's "Modifiers"
+    # tab lists them by their text alone, each matched to the game's unique modifier of that text and those values (pool)
+    pool, tab = [], re.search(r'id="\w+Modifiers" class="tab-pane[^"]*">(.*?)</table>', doc, re.S)
+    for li in re.findall(r'<tr><td>(.*?)</td></tr>', tab.group(1) if tab else '', re.S):
+        line = re.sub(r'^(Prefix|Suffix)', '', text(re.sub(r'<span class="badge.*', '', li, flags=re.S)))   # Heart of the Well's: its affix first
+        if not line:
+            continue
+        m = pool_mod(line)
+        if m:
+            pool.append({'id': m['Id'], 'text': line, 'stats': [[stats[m[f'Stat{k}']]['Id'], *m[f'Stat{k}Value']] for k in range(1, 9) if m[f'Stat{k}'] is not None]})
+        else:
+            unmatched.append(line)
     # a gloves' page also lists it as Fists of Stone (the Martial Artist's Way of the Stonefist), implicits first: those
     # modifiers apart, without the implicits (the transformed base's own: available.py)
     cut = next((i for i, m in enumerate(found) if m['id'].startswith('HandWraps')), len(found))
     fists = [m for m in found[cut:] if not m['id'].startswith('HandWrapsImplicit')]
-    out.append({**{k: v for k, v in names[name].items() if k.startswith('name')}, 'base': base, 'mods': found[:cut], 'unmatched': unmatched, **({'stonefist': fists} if fists else {})})   # name, name_es...
+    out.append({**{k: v for k, v in names[name].items() if k.startswith('name')}, 'base': base, 'mods': found[:cut], **({'pool': pool} if pool else {}), 'unmatched': unmatched, **({'stonefist': fists} if fists else {})})   # name, name_es...
 
 with open(os.path.join(ROOT, 'available', 'unique_items.json'), 'w', encoding='utf8') as f:
     json.dump(out, f, ensure_ascii=False, indent=1)

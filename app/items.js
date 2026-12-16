@@ -24,7 +24,7 @@ const FORMS = Object.fromEntries((D.mod_forms || []).flatMap(g => g.map(m => [m.
 export const formsOf = id => FORMS[id] || [];
 const AFFIX = Object.fromEntries([...D.affixes.map(a => [a.id, a]),
   ...(D.mod_forms || []).flat().map(m => [m.id, { ...m, affix: 'unique', level: '' }]),
-  ...UNIQUES.flatMap(u => [...u.mods, ...u.mutated || []].map(m => [m.id, { ...m, affix: 'unique', level: '' }]))]);   // and the Vaal modifiers an Architect's Orb can give it
+  ...UNIQUES.flatMap(u => [...u.mods, ...u.mutated || [], ...u.pool || []].map(m => [m.id, { ...m, affix: 'unique', level: '' }]))]);   // and the Vaal modifiers an Architect's Orb can give it, and those of its list (pool: Morior Invictus)
 export const SLOTS = { weapon: 'Weapon', offhand: 'Off Hand', helmet: 'Helmet', body: 'Body Armour', gloves: 'Gloves', boots: 'Boots', amulet: 'Amulet',
   ring1: 'Ring 1', ring2: 'Ring 2', ring3: 'Ring 3', belt: 'Belt', flask1: 'Life Flask', flask2: 'Mana Flask', charm1: 'Charm 1', charm2: 'Charm 2', charm3: 'Charm 3', charm4: 'Charm 4', charm5: 'Charm 5', charm6: 'Charm 6' };   // 1.0: up to 6 charm slots
 // the prefixes or suffixes past what the game lets a rare (3 and 3) or a magic item (1 and 1) have (Rarity.dat):
@@ -125,6 +125,15 @@ function legacies(out) {
   for (const i of leg) for (const [id, v] of Object.entries(D.mages_legacy?.[i - 1]?.stats || {})) out[id] = (out[id] || 0) + Math.trunc(v * x);
   return out;
 }
+// a unique's "per Socket filled" stat -> the one each filled socket gives (its line's own wording). note: Stun
+// Threshold's is left out (no flat one the planner reads)
+const PER_SOCKET = { 'local_all_attributes_+%_per_rune_or_soul_core': 'all_attributes_+%', 'local_all_attributes_+_per_rune_or_soul_core': 'additional_all_attributes',
+  'local_base_chaos_damage_resistance_%_per_rune_or_soul_core': 'base_chaos_damage_resistance_%', 'local_base_maximum_life_+_per_rune_or_soul_core': 'base_maximum_life',
+  'local_base_maximum_mana_+_per_rune_or_soul_core': 'base_maximum_mana', 'local_base_self_critical_strike_multiplier_-%_per_rune_or_soul_core': 'base_self_critical_strike_multiplier_-%',
+  'local_global_armour_evasion_energy_shield_+%_per_rune_or_soul_core': 'global_armour_evasion_energy_shield_+%', 'local_item_found_rarity_+%_per_rune_or_soul_core': 'base_item_found_rarity_+%',
+  'local_maximum_life_+%_per_rune_or_soul_core': 'maximum_life_+%', 'local_maximum_mana_+%_per_rune_or_soul_core': 'maximum_mana_+%',
+  'local_resist_all_elements_+%_per_rune_or_soul_core': 'base_resist_all_elements_%', 'local_spirit_+_per_rune_or_soul_core': 'base_spirit',
+  'local_base_life_regeneration_rate_per_minute_+_per_rune_or_soul_core': 'base_life_regeneration_rate_per_minute' };
 function rolled(item) {   // [{stat: value}] of every mod on the item, with the chosen values
   const base = baseOf(item), out = {};
   const add = (stats, vals) => stats.forEach(([id], k) => { out[id] = (out[id] || 0) + (vals?.[k] ?? 0); });
@@ -135,6 +144,8 @@ function rolled(item) {   // [{stat: value}] of every mod on the item, with the 
   }
   for (const [id, val] of Object.entries(item.extra || {})) out[id] = (out[id] || 0) + val;   // runes, enchantments (parseItem)
   for (const [id, val] of Object.entries(socketStats(item, out).stats)) out[id] = (out[id] || 0) + val;   // what the editor socketed in it
+  const filled = (item.socketed || []).filter(Boolean).length;   // Morior Invictus: its "per Socket filled", as the stat a socket fills once
+  for (const [id, to] of Object.entries(PER_SOCKET)) if (out[id]) out[to] = (out[to] || 0) + out[id] * filled;
   return legacies(out);
 }
 // What is socketed in an item (it.socketed: names of items.json socketables, '' an empty socket) -> { stats, idols, others }:
@@ -574,7 +585,7 @@ export function parseItem(text) {
   // an anointed amulet's enchantment (Distilled Emotions): "Allocates Cooked", the passive by its name (Strugglescream's several: a list). note: English text only
   for (const l of tagged.keys()) { const m = l.match(/^Allocates (.+)$/); if (m) { item.anoint = item.anoint ? [item.anoint, m[1]].flat() : m[1]; tagged.delete(l); } }
   const left = runesOf([...tagged.keys()], base, addExtra);
-  const own = x => matchLines(expl, [...x.mods, ...x.mods.flatMap(m => formsOf(m.id).filter(f => f.id !== m.id)), ...x.mutated || []].flatMap(m => shapes(m.id, m.stats)));
+  const own = x => matchLines(expl, [...x.mods, ...x.mods.flatMap(m => formsOf(m.id).filter(f => f.id !== m.id)), ...x.mutated || [], ...x.pool || []].flatMap(m => shapes(m.id, m.stats)));
   // reminder text "(…)", one word states ("Corrupted" in any language) and sentences closed by a full stop (how to use
   // a flask: no modifier ends in one) are not modifiers
   const noise = l => META.test(l) || UNID.test(l) || /^\(.*\)$/.test(l) || /^[\p{L}\p{M}]+$/u.test(l) || /[.。]$/.test(l);
@@ -597,6 +608,7 @@ export function parseItem(text) {
     // a Vaal modifier (Architect's Orb) in place of the replaceable one whose line the item no longer has
     const mut = ex.found.find(f => u.mutated?.some(m => m.id === f.key)), from = mut && u.replaceable.find(id => !ex.found.some(f => f.key === id)), mi = item.mods.findIndex(m => m.id === from);
     if (mi >= 0) { item.mods[mi] = { id: mut.key, values: [] }; item.mutatedFrom = from; }
+    for (const f of ex.found) if (u.pool?.some(m => m.id === f.key) && !item.mods.some(m => m.id === f.key)) item.mods.push({ id: f.key, values: f.raw });   // those of its list it rolled (Morior Invictus)
     // its numbers as the text has them, as a rare's: a real one can be past its range (Serpent's Egg "+24 to all Attributes", poe.ninja)
     ex.found.forEach(f => { const m = item.mods.find(m => m.id === f.key); if (m) m.values = f.raw; });
     // what desecrating it added (Undying Hate): the lines worded as one, and those naming the notable a conquered one
@@ -643,7 +655,7 @@ export function parseItem(text) {
 function socketsOf(item, names, n) {
   const E = item.extra || {}, own = rolled({ ...item, extra: undefined }), give = ns => socketStats({ ...item, socketed: ns }, own).stats;
   const fits = (st, eq) => Object.entries(st).every(([k, v]) => E[k] && Math.sign(E[k]) === Math.sign(v) && (eq ? v === E[k] : Math.abs(v) <= Math.abs(E[k])));
-  let got = names.length ? names.reduce((a, x) => [...a, SOCKETABLES[x] && fits(give([...a, x])) ? x : ''], []) : null;   // (one its lines do not have: an empty socket)
+  let got = names.length ? names.reduce((a, x) => [...a, SOCKETABLES[x] && (fits(give([...a, x])) || !Object.keys(give([x])).some(k => E[k])) ? x : ''], []) : null;   // (one its lines do not have: an empty socket; one whose line was not read at all, Atziri's Soul Core of Vitality's, still in it)
   if (!got && n) {
     const cands = Object.keys(SOCKETABLES).filter(x => { const st = give([x]); return Object.keys(st).length && fits(st); });
     const go = (from, picked) => {
