@@ -23,7 +23,6 @@ const ACTS = (SK.quest_points || []).reduce((A, q) => { const a = A[q.act] ||= {
 // the passive points the build's ascendancy passives grant (PassiveSkills SkillPointsGranted: the Oracle's Passive Point,
 // the Pathfinder's Path of the Sorceress), on top of the 123
 export const pointsOf = b => (b.ascNodes || []).reduce((s, id) => s + (TREE_NODES[id]?.points || 0), 0);
-console.assert(pointsOf({ ascNodes: ['11335', '47190'] }) === 2, 'pointsOf: the Oracle\'s two Passive Points');
 export const spentOf = b => Math.max(0, (b.nodes || []).filter(id => !TREE_NODES[id]?.id?.startsWith('QuestFlagRewardPassive')).length - 1)
   + Math.max(b.set1?.length || 0, b.set2?.length || 0);
 export function requiredLevel(points) {
@@ -203,6 +202,7 @@ console.assert(GEM.Spark.source === 'gem_cutting' && GEM.Unleash.kind === 'suppo
 const GEM_LVL = [0, 3, 6, 10, 14, 18, 22, 26, 31, 36, 41, 46, 52, 58, 64, 66, 72, 78, 84, 90];
 export const gemReq = g => { const a = GEM[g.name]?.kind === 'support' ? {} : GEM[g.name]?.attr || {}, K = Object.keys(a).filter(k => a[k] > 0), L = GEM_LVL[Math.min(20, Math.max(1, g.level || 1)) - 1];
   return K.length === 1 && a[K[0]] === 100 ? { [K[0]]: Math.round(4 + 1.7 * L) } : K.length === 2 && K.every(k => a[k] === 50) ? Object.fromEntries(K.map(k => [k, Math.round(4 + .91 * L)])) : {}; };
+console.assert(pointsOf({ ascNodes: ['11335', '47190'] }) === 2, 'pointsOf: the Oracle\'s two Passive Points');
 console.assert(gemReq({ name: 'Spark', level: 20 }).int === 157 && gemReq({ name: 'Falling Thunder', level: 20 }).dex === 86 && gemReq({ name: 'Spark', level: 1 }).int === 4, 'gemReq');
 // a name both an active skill's and a support's (Unleash): GEM and SK.skills hold the support's, these the skill's own
 // (skills.json "active"), for a skill in the build
