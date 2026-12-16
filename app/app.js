@@ -1288,9 +1288,9 @@ let found = new Set(), foundAt = -1;
 let bySkill = { key: null, ids: null }, skillJob = null;
 function skillNodes() {
   const b = B(), g = pickedSkill(b), stat = $('treeStat').value, key = g && `${cur} ${rev} ${$('treeSkill').value} ${g.name}`;
-  if (!g) return null;
+  if (!g || !stat) return null;   // no number picked yet: nothing worked out, nothing marked
   if (bySkill.key !== key) { if (skillJob?.key !== key) skillNodesOf(skillJob = { key }, g, b); return 'busy'; }
-  return new Set([...bySkill.ids].filter(([, ch]) => stat ? ch.has(stat) : ch.size).map(([id]) => id));
+  return new Set([...bySkill.ids].filter(([, ch]) => stat === '*' ? ch.size : ch.has(stat)).map(([id]) => id));
 }
 // the skill picked: "gem index|sub-skill key"
 const pickedSkill = b => { const [i, sub] = $('treeSkill').value.split('|'), g = i !== '' && b?.gems?.[+i]; return g && (sub ? { ...g, sub, of: g } : g); };
@@ -1324,12 +1324,12 @@ function skillList() {
   const g = pickedSkill(b);
   st.hidden = !g;
   const dps = g && skillVec(g, b, sum).dps != null;   // the window's own damage per second is that one
-  st.innerHTML = !g ? '' : opt('', t('Any of its numbers')) + (dps ? opt('dps', t(OBJECTIVES.dps.short)) : '') + windowGoals(g, b, sum).filter(x => !dps || x.key !== 'w:SkillDPS').map(x => opt(x.key, x.label)).join('');
+  st.innerHTML = !g ? '' : opt('', t('Pick a number of the skill…')) + opt('*', t('Any of its numbers')) + (dps ? opt('dps', t(OBJECTIVES.dps.short)) : '') + windowGoals(g, b, sum).filter(x => !dps || x.key !== 'w:SkillDPS').map(x => opt(x.key, x.label)).join('');
   st.value = [...st.options].some(o => o.value === stWas) ? stWas : '';
 }
 $('treeFind').oninput = search;
 $('treeSkill').onfocus = $('treeSkill').onpointerdown = $('treeStat').onfocus = $('treeStat').onpointerdown = skillList;
-$('treeSkill').onchange = () => { skillList(); search(); };
+$('treeSkill').onchange = () => { skillList(); $('treeStat').value = ''; search(); };   // the search starts once a number is picked
 $('treeStat').onchange = search;
 // the count clears the marks: the search's, the skill's or the optimizer's (showOnTree, with nothing typed)
 $('treeFindN').onclick = () => { $('treeFind').value = ''; $('treeSkill').value = ''; skillList(); search(); };

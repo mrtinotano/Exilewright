@@ -1212,5 +1212,6 @@
  "Any of its numbers": "어떤 수치든",
  "Only the passives that change this number of the skill": "스킬의 이 수치를 바꾸는 패시브만",
  "If you allocate it (with the path: {0} points)": "할당하면 (경로 포함: {0}포인트)",
- "If you remove it (with what hangs from it: {0} points)": "해제하면 (이어진 것 포함: {0}포인트)"
+ "If you remove it (with what hangs from it: {0} points)": "해제하면 (이어진 것 포함: {0}포인트)",
+ "Pick a number of the skill…": "스킬의 수치를 선택…"
 }

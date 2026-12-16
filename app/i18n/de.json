@@ -1212,5 +1212,6 @@
  "Any of its numbers": "Irgendeiner ihrer Werte",
  "Only the passives that change this number of the skill": "Nur die Passiven, die diesen Wert der Fertigkeit ändern",
  "If you allocate it (with the path: {0} points)": "Wenn du ihn zuweist (mit dem Weg: {0} Punkte)",
- "If you remove it (with what hangs from it: {0} points)": "Wenn du ihn entfernst (mit allem, was daran hängt: {0} Punkte)"
+ "If you remove it (with what hangs from it: {0} points)": "Wenn du ihn entfernst (mit allem, was daran hängt: {0} Punkte)",
+ "Pick a number of the skill…": "Wähle einen Wert der Fertigkeit…"
 }

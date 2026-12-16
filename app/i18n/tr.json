@@ -1212,5 +1212,6 @@
  "Any of its numbers": "Herhangi bir değeri",
  "Only the passives that change this number of the skill": "Yalnızca becerinin bu değerini değiştiren pasifler",
  "If you allocate it (with the path: {0} points)": "Atarsan (yolla birlikte: {0} puan)",
- "If you remove it (with what hangs from it: {0} points)": "Kaldırırsan (ona bağlı olanlarla: {0} puan)"
+ "If you remove it (with what hangs from it: {0} points)": "Kaldırırsan (ona bağlı olanlarla: {0} puan)",
+ "Pick a number of the skill…": "Yeteneğin bir değerini seç…"
 }

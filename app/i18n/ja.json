@@ -1212,5 +1212,6 @@
  "Any of its numbers": "そのいずれかの数値",
  "Only the passives that change this number of the skill": "スキルのこの数値を変えるパッシブのみ",
  "If you allocate it (with the path: {0} points)": "割り振ると（経路込み：{0}ポイント）",
- "If you remove it (with what hangs from it: {0} points)": "外すと（その先も含む：{0}ポイント）"
+ "If you remove it (with what hangs from it: {0} points)": "外すと（その先も含む：{0}ポイント）",
+ "Pick a number of the skill…": "スキルの数値を選択…"
 }
