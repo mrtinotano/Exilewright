@@ -1223,7 +1223,16 @@
  "Unique jewels, each in the socket where it gives the most: {0}.": "Уникальные самоцветы, каждый в гнезде, где он даёт больше всего: {0}.",
  "Changed after that test, to kill faster: {0}.": "Изменено после этой проверки, чтобы убивать быстрее: {0}.",
  "Testing the build on the Simulator's test map…": "Проверка билда на тестовой карте Симулятора…",
- "Simulator test on {0} ({1} monsters, its boss among them, area level {2}): cleared in {3} s.": "Проверка в Симуляторе на {0} ({1} монстров, включая босса, уровень области {2}): зачищено за {3} с.",
+ "Simulator test on {0} ({1} monsters, its boss among them, area level {2}, with every modifier of a tier {3} waystone at its strongest): cleared in {4} s.": "Проверка в Симуляторе: {0} ({1} монстров, включая босса, уровень области {2}, со всеми свойствами путевого камня {3} уровня на максимуме): зачищено за {4} с.",
  "Test map: {0}": "Тестовая карта: {0}",
- "A real map's packs and its boss, at the level of the waystone picked (else the highest): it takes the place of this dungeon": "Группы монстров и босс настоящей карты, на уровне выбранного путевого камня (иначе самого высокого): заменяет это подземелье"
+ "A real map's packs and its boss, at the level of the waystone picked (else the highest): it takes the place of this dungeon": "Группы монстров и босс настоящей карты, на уровне выбранного путевого камня (иначе самого высокого): заменяет это подземелье",
+ "Weapon set II: {0}, for {1}, which the weapon in hand cannot use (the game swaps to it for that skill). The other skills that need a weapon are used with set I.": "Набор оружия II: {0}, для {1}, которое оружие в руках использовать не может (игра переключается на этот набор для этого умения). Остальные умения, которым нужно оружие, используются с набором I.",
+ "Life Flasks": "Флаконы жизни",
+ "Mana Flasks": "Флаконы маны",
+ "Tower Shields": "Ростовые щиты",
+ "Charms": "Обереги",
+ "Traps": "Ловушки",
+ "Targes": "Тарджеты",
+ "Crest Shields": "Гербовые щиты",
+ "It died {0} times in that test: its defences do not hold up on the hardest maps.": "Персонаж погиб {0} раз за эту проверку: его защита не выдерживает на самых сложных картах."
 }

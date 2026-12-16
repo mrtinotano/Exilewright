@@ -768,6 +768,16 @@ export function initOpt(el, ctx) {
     const kindOf = n => ['Attack', 'Spell'].find(k => (GEM[n]?.types || []).includes(k)), alike = n => D.some(h => kindOf(h.name) === kindOf(n));
     // the class: its start among the skills' and the weapon's attributes; then its ascendancy, by what its notables give
     const need = Object.fromEntries(['str', 'dex', 'int'].map(k => [k, D.reduce((s, h) => s + (GEM[h.name].attr?.[k] || 0) / 100, 0) / D.length + (weapon?.req?.[k] ? weapon.req[k] / Object.values(weapon.req).reduce((s, n) => s + n, 0) : 0)]));
+    // a skill the weapons in hand cannot use, from weapon set II, as players do (the game swaps to its set for it): the
+    // weapon there if it can use it, else of the kinds it is used with the one whose requirements are closest to the
+    // skills' attributes (a white base: it gives the skill only). { h: its gem, sw: set II } or null
+    const viaSet = (z, name) => { if (usable(z, name)) return { h: gemOf(name) };
+      const W = SK.skills[name]?.weapons || [], A = !z.swap?.weapon && armsFor(name), c = x => closeness({ attrs: x.req || {} }, need);
+      const sw = z.swap?.weapon ? W.some(k => ['weapon', 'offhand'].some(s => classOf(z.swap[s]) === k)) && z.swap
+        : A?.weapons.length && armed([...A.weapons].sort((p, q) => c(q) - c(p) || q.level - p.level)[0], A.shields);
+      return sw ? { h: { ...gemOf(name), wset: 2 }, sw } : null; };
+    // a partner of set II taken: the skills of the weapons in hand used with set I (the game's "Used with weapon set")
+    const takeSet = (z, P) => { if (!P.sw) return; z.swap = P.sw; for (const h of z.gems) if (!h.wset && SK.skills[h.name]?.weapons?.length) h.wset = 1; };
     const pick = want?.pick || '';
     let cands;
     if (pick) cands = ctx.ascs.filter(a => pick.startsWith('class:') ? a.class === pick.slice(6) : a.name === pick);
@@ -811,9 +821,10 @@ export function initOpt(el, ctx) {
     }
     const best = [...pot].sort((p, q) => q[1] - p[1])[0];
     if (best) {
-      const P = SKILLS.filter(x => !gs.some(h => h.name === x.name) && usable(b, x.name) && alike(x.name)).map(x => [gemOf(x.name), causedBy(b, s0, gemOf(x.name))]).filter(([, K]) => K.includes(best[0]))
-        .map(([h, K]) => [h, K.filter(k => pot.has(k))]).sort((p, q) => q[1].length - p[1].length)[0];
-      if (P) { b.gems = [...b.gems, P[0]]; b.conds = { ...b.conds, ...Object.fromEntries(P[1].map(k => [k, true])) }; why.partners.push([P[0].name, P[1]]); }
+      const P = SKILLS.filter(x => !gs.some(h => h.name === x.name) && alike(x.name)).map(x => viaSet(b, x.name)).filter(Boolean)
+        .map(V => { const y = V.sw ? { ...b, swap: V.sw } : b; return [V, causedBy(y, V.sw ? ctx.sumOf(y) : s0, V.h)]; }).filter(([, K]) => K.includes(best[0]))   // a fresh sum for set II (calc.js keeps its sum by the one given)
+        .map(([V, K]) => [V, K.filter(k => pot.has(k))]).sort((p, q) => q[1].length - p[1].length || !q[0].sw - !p[0].sw)[0];
+      if (P) { const { h } = P[0]; takeSet(b, P[0]); b.gems = [...b.gems, h]; b.conds = { ...b.conds, ...Object.fromEntries(P[1].map(k => [k, true])) }; why.partners.push([h.name, P[1]]); }
     }
     // Ready Stance: with a skill of theirs used from it (its parts), the skill that enters it that raises the build the
     // most, if one does, counted as having used a skill from it recently (the tree's Readied Stance Damage)
@@ -841,13 +852,15 @@ export function initOpt(el, ctx) {
     // the attributes a weapon lacks for its requirements, the other gear's counted (not its own: the game's rule), by attribute
     const lackOf = (z, slot) => { const it = z.items[slot], x = baseOf(it), out = {}; if (!x?.req) return out; const { [slot]: _, ...rest } = z.items, A = attrsOf(ctx.sumOf({ ...z, items: rest }), z.asc);
       for (const [k, n] of Object.entries(x.req)) { const d = needOf(A, k, n, it) - haveFor(A, k, it); if (d > 0) out[k] = d; } return out; };
-    const lack = z => ['weapon', 'offhand'].reduce((t, k) => t + Object.values(lackOf(z, k)).reduce((a, d) => a + d, 0), 0);
+    // what set I's weapons lack, and set II's (in hand, the rest of the gear the same)
+    const lacks = z => [z, ...z.swap?.weapon ? [{ ...z, items: { ...bare(z.items), ...z.swap } }] : []].flatMap(y => ['weapon', 'offhand'].map(k => lackOf(y, k)));
+    const lack = z => lacks(z).reduce((t, o) => t + Object.values(o).reduce((a, d) => a + d, 0), 0);
     const heavy = (z, slot) => Object.keys(lackOf(z, slot)).length > 0;
     // the weapons' requirements made up for by the gear, as a player would: one attribute modifier at a time where it takes
     // the most of what is lacking, and of those where it lowers the build the least (withMod: never on a unique)
     async function meetReqs(z) {
       for (let i = 0; i < 16 && lack(z) > 0; i++) {
-        const need = Object.keys({ ...lackOf(z, 'weapon'), ...lackOf(z, 'offhand') }), keep = z.items; let top = null, tv = [-lack(z), Infinity];
+        const need = Object.keys(Object.assign({}, ...lacks(z))), keep = z.items; let top = null, tv = [-lack(z), Infinity];
         for (const slot of ['amulet', 'ring1', 'ring2', 'belt', 'helmet', 'gloves', 'boots', 'body']) for (const k of need)
           for (const it of withMod(keep[slot], bestMod(z, slot, () => attributes(ctx.sumOf(z), z.asc)[k] || 0, k))) {
             z.items = { ...keep, [slot]: it }; const v = [-lack(z), roomOf(z) >= 0 ? F(z) : -Infinity];
@@ -986,15 +999,17 @@ export function initOpt(el, ctx) {
       if (!want.size) break;
       let top = null, tv = f(), tk = [];
       for (const x of SKILLS) {
-        if (z.gems.some(y => y.name === x.name) || !usable(z, x.name) || !alike(x.name)) continue;
-        const h = gemOf(x.name), gives = causedBy(z, sum, h).filter(k => want.has(k)); if (!gives.length) continue;
-        const was = z.conds; z.gems.push(h); z.conds = { ...was, ...Object.fromEntries(gives.map(k => [k, true])) };
-        const y = f(); z.gems.pop(); z.conds = was;
-        if (above(y, tv)) { tv = y; top = h; tk = gives; }
+        if (z.gems.some(y => y.name === x.name) || !alike(x.name)) continue;
+        const V = viaSet(z, x.name); if (!V) continue;
+        const was = z.conds, ws = z.swap; if (V.sw) z.swap = V.sw;
+        const gives = causedBy(z, V.sw ? ctx.sumOf(z) : sum, V.h).filter(k => want.has(k));   // a fresh sum: calc.js keeps set II's by the sum given
+        if (gives.length) { z.gems.push(V.h); z.conds = { ...was, ...Object.fromEntries(gives.map(k => [k, true])) };
+          const y = f(); z.gems.pop(); if (above(y, tv)) { tv = y; top = V; tk = gives; } }
+        z.conds = was; z.swap = ws;
         await breath();
       }
       if (!top) break;
-      z.gems.push(top); z.conds = { ...z.conds, ...Object.fromEntries(tk.map(k => [k, true])) }; why.partners.push([top.name, tk]);
+      takeSet(z, top); z.gems.push(top.h); z.conds = { ...z.conds, ...Object.fromEntries(tk.map(k => [k, true])) }; why.partners.push([top.h.name, tk]);
     }
     for (const h of D) { await supportsFor(z, h, me); if (me.stop) return null; }   // each skill its own, in the order listed
     // the skills added for the build (the buffs, the partners): their supports by Balanced first; of
@@ -1103,12 +1118,14 @@ export function initOpt(el, ctx) {
       z.gems = z.gems.filter(h => h.name !== n); z.conds = Object.fromEntries(Object.entries(z.conds || {}).filter(([k]) => !K.includes(k)));
       if (above(v0, f())) Object.assign(z, keep); else why.partners = why.partners.filter(x => x[0] !== n);
     }
+    if (z.swap && !z.gems.some(h => h.wset === 2)) { delete z.swap; for (const h of z.gems) delete h.wset; }   // set II's skill left: its weapon too
     // the Simulator's test (ctx.trial, app.js trialOf: the seconds g takes to clear the test map, its packs and its boss): a
     // player makes a build that clears the packs as well as it kills the bosses, and the calculation weighs one enemy. For
     // each skill listed, the support that adds the least in place of the one whose test is the fastest,
     // of the 12 that keep the most of its Balanced (70% at least); then each buff the same way, within the Spirit; kept when
-    // the test is 3% faster and the mana still lasts. ponytail: one support and one buff swapped at a time, the test with g held
-    const trialRun = () => ctx.trial?.(z, z.gems.indexOf(g)) || null, tq = r => r?.map > 0 ? r.map : Infinity;
+    // the test is 3% faster and the mana still lasts, or the build dies fewer times in it (the map's modifiers are the
+    // hardest: app.js trialOf). ponytail: one support and one buff swapped at a time, the test with g held
+    const trialRun = () => ctx.trial?.(z, z.gems.indexOf(g)) || null, better = (r, o) => r?.map > 0 && (r.deaths < o.deaths || r.deaths === o.deaths && r.map < o.map * .97);
     let r0 = null; const swaps = [];
     if (ctx.trial && !me.stop) { veil.say(t('Testing the build on the Simulator\'s test map…')); await breath(); r0 = trialRun(); }
     for (const h of r0 ? D : []) {
@@ -1121,16 +1138,16 @@ export function initOpt(el, ctx) {
       const capOk = c => !B.cap || !c || B.cap[c] - rest.filter(n => colour(GEM[n]) === c).length >= 1, at = n => h.supports.map((x, k) => k === i ? n : x);
       const cands = B.fit.filter(n => n !== h.supports[i] && GEM[n] && !fam.has(n) && !GEM[n].family.some(x => fam.has(x)) && fits([...rest, n]) && capOk(colour(GEM[n])))
         .map(n => [n, balOf(z, sum, { ...h, supports: at(n) })]).filter(([, v]) => v >= .7 * v0).sort((p, q) => q[1] - p[1]).slice(0, 12);
-      const was = h.supports; let top = null, tt = tq(r0) * .97;
-      for (const [n] of cands) { h.supports = at(n); const r = dryOf(z).length <= d0 ? trialRun() : null; h.supports = was; if (tq(r) < tt) { tt = tq(r); top = [n, r]; } await breath(); if (me.stop) return null; }
+      const was = h.supports; let top = null;
+      for (const [n] of cands) { h.supports = at(n); const r = dryOf(z).length <= d0 ? trialRun() : null; h.supports = was; if (better(r, top?.[1] || r0)) top = [n, r]; await breath(); if (me.stop) return null; }
       if (top) { swaps.push([was[i], top[0]]); h.supports = at(top[0]); r0 = top[1]; }
     }
     for (const [n] of r0 ? [...why.buffs] : []) {
       const i = z.gems.findIndex(h => h.name === n), old = z.gems[i], sum = ctx.sumOf(z), v0 = f(), d0 = dryOf(z).length;
       const opts = BUFFS.filter(x => !z.gems.some(y => y.name === x.name) && usable(z, x.name)).map(x => { const h = fitted(z, gemOf(x.name), sum); z.gems[i] = h; const ok = roomOf(z) >= 0 && dryOf(z).length <= d0, v = f(); z.gems[i] = old; return ok && v >= .7 * v0 ? [h, v] : null; })
         .filter(Boolean).sort((p, q) => q[1] - p[1]).slice(0, 8);
-      let top = null, tt = tq(r0) * .97;
-      for (const [h] of opts) { z.gems[i] = h; const r = trialRun(); z.gems[i] = old; if (tq(r) < tt) { tt = tq(r); top = [h, r]; } await breath(); if (me.stop) return null; }
+      let top = null;
+      for (const [h] of opts) { z.gems[i] = h; const r = trialRun(); z.gems[i] = old; if (better(r, top?.[1] || r0)) top = [h, r]; await breath(); if (me.stop) return null; }
       if (top) { z.gems[i] = top[0]; r0 = top[1]; swaps.push([n, top[0].name]); why.buffs = why.buffs.map(x => x[0] === n ? [top[0].name, 'trial'] : x); }
     }
     why.trial = r0 && { r: r0, swaps };
@@ -1179,7 +1196,8 @@ export function initOpt(el, ctx) {
     for (const [n, K] of partners) { const x = lost({ gems: z.gems.filter(h => h.name !== n), conds: Object.fromEntries(Object.entries(z.conds || {}).filter(([k]) => !K.includes(k))) });
       P.push(t('Use {0} too: it causes what the build counts on ({1}){2}. It is ticked in the Conditions of the Skills tab.', name(n), list(stateTerms(K).length ? stateTerms(K) : K.map(k => termOf(k.replace(/^enemy:|^#/, '')))), x > 0 ? ` +${pc(x)}` : '')); }
     if (trial) { const { r, swaps } = trial, sec = x => fmt(x, x < 10 ? 1 : 0);
-      P.push(t('Simulator test on {0} ({1} monsters, its boss among them, area level {2}): cleared in {3} s.', r.foes.name, r.foes.n, r.foes.level, sec(r.map)));
+      P.push(t('Simulator test on {0} ({1} monsters, its boss among them, area level {2}, with every modifier of a tier {3} waystone at its strongest): cleared in {4} s.', r.foes.name, r.foes.n, r.foes.level, r.foes.tier, sec(r.map)));
+      if (r.deaths) P.push(t('It died {0} times in that test: its defences do not hold up on the hardest maps.', r.deaths));
       if (swaps.length) P.push(t('Changed after that test, to kill faster: {0}.', list(swaps.map(([a, b]) => `${name(a)} → ${name(b)}`)))); }
     P.push(t('Character: {0}.', list(['life', 'es', 'armour', 'evasion', 'res', 'move'].map(k => [k, score(k, z, sum)]).filter(([, v]) => v > 0).map(([k, v]) => `${t(OBJECTIVES[k].label)} ${fmt(v, 0)}${OBJECTIVES[k].unit || ''}`))));
     const il = stateTerms(held);
@@ -1189,6 +1207,7 @@ export function initOpt(el, ctx) {
     // why: the weapon, the ascendancy, the passives that give the most, the supports (each by what it adds)
     const same = weapons.length > 1 && !above(weapons[0][1].v, weapons[1][1].v) && weapons[0][1].n === weapons[1][1].n;   // the weapon does not change the skills' damage (spells)
     if (z.items.weapon && weapons.length) W.push(t(same ? 'Weapon: {0} (the skills deal the same with any).' : 'Weapon: {0}, the kind that deals the skills the most damage.', t(classOf(z.items.weapon))));
+    { const II = z.gems.filter(h => h.wset === 2); if (z.swap?.weapon && II.length) W.push(t('Weapon set II: {0}, for {1}, which the weapon in hand cannot use (the game swaps to it for that skill). The other skills that need a weapon are used with set I.', t(classOf(z.swap.weapon)), list(II.map(h => name(h.name))))); }
     if (z.items.weapon && classOf(z.items.offhand) === classOf(z.items.weapon)) W.push(t('One in each hand: the skills use them in turn, and {0}.', sum.keystone_giants_blood ? t('Giant\'s Blood holds a two-handed one in one hand') : t('their modifiers that do not affect the weapon alone count twice')));
     const best = Math.max(...ascs.map(x => x[1]));
     W.push(pick && !pick.startsWith('class:') ? t('{0}, {1}: as you picked.', cls, tn(asc))

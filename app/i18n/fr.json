@@ -1223,7 +1223,16 @@
  "Unique jewels, each in the socket where it gives the most: {0}.": "Joyaux uniques, chacun dans la châsse où il apporte le plus : {0}.",
  "Changed after that test, to kill faster: {0}.": "Changé après ce test, pour tuer plus vite : {0}.",
  "Testing the build on the Simulator's test map…": "Test du build sur la carte de test du Simulateur…",
- "Simulator test on {0} ({1} monsters, its boss among them, area level {2}): cleared in {3} s.": "Test du Simulateur sur {0} ({1} monstres, dont son boss, niveau de zone {2}) : nettoyée en {3} s.",
+ "Simulator test on {0} ({1} monsters, its boss among them, area level {2}, with every modifier of a tier {3} waystone at its strongest): cleared in {4} s.": "Test dans le Simulateur sur {0} ({1} monstres, son boss compris, niveau de zone {2}, avec tous les modificateurs d'une Pierre de téléportation de palier {3} à leur valeur la plus forte) : nettoyé en {4} s.",
  "Test map: {0}": "Carte de test : {0}",
- "A real map's packs and its boss, at the level of the waystone picked (else the highest): it takes the place of this dungeon": "Les groupes et le boss d'une vraie carte, au niveau de la pierre de téléportation choisie (sinon la plus haute) : elle remplace ce donjon"
+ "A real map's packs and its boss, at the level of the waystone picked (else the highest): it takes the place of this dungeon": "Les groupes et le boss d'une vraie carte, au niveau de la pierre de téléportation choisie (sinon la plus haute) : elle remplace ce donjon",
+ "Weapon set II: {0}, for {1}, which the weapon in hand cannot use (the game swaps to it for that skill). The other skills that need a weapon are used with set I.": "Ensemble d'armes II : {0}, pour {1}, que l'arme en main ne peut pas utiliser (le jeu bascule dessus pour cette compétence). Les autres compétences qui demandent une arme s'utilisent avec l'ensemble I.",
+ "Life Flasks": "Flacons de Vie",
+ "Mana Flasks": "Flacons de Mana",
+ "Tower Shields": "Pavois",
+ "Charms": "Charmes",
+ "Traps": "Pièges",
+ "Targes": "Targes",
+ "Crest Shields": "Écus",
+ "It died {0} times in that test: its defences do not hold up on the hardest maps.": "Le personnage est mort {0} fois pendant ce test : ses défenses ne tiennent pas sur les cartes les plus difficiles."
 }

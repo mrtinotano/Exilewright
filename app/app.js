@@ -389,15 +389,18 @@ function testMap(L) {
 const testLevel = () => (sceneCfg.map && MAP.tiers[sceneCfg.map.tier - 1]?.level) || MAP.tiers.at(-1)?.level || 1;
 // The Simulator's test of a build for the build creator (scene.js trial): the test map at the highest waystone's level,
 // the seconds its skill i takes to clear it, one not cleared in 3 minutes at the rate it went ({ map, deaths, foes: the
-// map's name, its monsters, their level }). Synchronous: the open build is back before anything else runs
+// map's name, its monsters, their level }). Synchronous: the open build is back before anything else runs.
+// Its monsters and you have every modifier of a waystone of the tier below the highest, each at its strongest roll (the
+// endgame's hardest maps, asked 2026-12-16; not its ground, laid in the Simulator's room and not on the test map)
 function trialOf(b, i) {
-  const L = MAP.tiers.at(-1)?.level || 1, M = testMap(L);
+  const L = MAP.tiers.at(-1)?.level || 1, M = testMap(L), tier = MAP.tiers.length - 1;
   if (!M || !scene3d) return null;
-  trialB = b; dmgCache.clear();
+  const was = sceneCfg.map, W = { tier, mods: Object.fromEntries(MAP.mods.filter(m => !m.radius && rollOf(m, tier)).map(m => [m.id, topRoll(m, tier)])) };
+  trialB = b; dmgCache.clear(); setMap(W); mapSelf = mapPlayer(W);
   try {
     const r = scene3d.trial(i, 180, M, !!b.conds?.LowLife);
-    return { map: r.left ? r.t / Math.max(.01, 1 - r.left) : r.t, deaths: r.deaths, foes: { name: M.name, n: M.foes.length, level: L } };
-  } finally { trialB = null; dmgCache.clear(); }
+    return { map: r.left ? r.t / Math.max(.01, 1 - r.left) : r.t, deaths: r.deaths, foes: { name: M.name, n: M.foes.length, level: L, tier } };
+  } finally { trialB = null; setMap(was); mapSelf = mapPlayer(was); scene3d.remap(); dmgCache.clear(); }   // remap: your enemies, back before, take your map again
 }
 function renderSceneSkills() {
   const b = B(), sum = treeSum(), on = scene3d?.selected();

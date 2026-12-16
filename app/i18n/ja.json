@@ -1223,7 +1223,16 @@
  "Unique jewels, each in the socket where it gives the most: {0}.": "ユニークジュエル（それぞれ最も効果の大きいソケットに）：{0}。",
  "Changed after that test, to kill faster: {0}.": "このテストの後、より速く倒すために変更：{0}。",
  "Testing the build on the Simulator's test map…": "シミュレーターのテストマップでビルドをテストしています…",
- "Simulator test on {0} ({1} monsters, its boss among them, area level {2}): cleared in {3} s.": "{0}でのシミュレーターテスト（モンスター{1}体、ボスを含む、エリアレベル{2}）：{3}秒でクリア。",
+ "Simulator test on {0} ({1} monsters, its boss among them, area level {2}, with every modifier of a tier {3} waystone at its strongest): cleared in {4} s.": "シミュレーターでのテスト：{0}（モンスター {1} 体、ボスを含む、エリアレベル {2}、ティア {3} のウェイストーンの全モディファイアを最大値で）：{4} 秒で殲滅。",
  "Test map: {0}": "テストマップ：{0}",
- "A real map's packs and its boss, at the level of the waystone picked (else the highest): it takes the place of this dungeon": "実在するマップの群れとボス。選んだウェイストーンのレベル（なければ最高）で、このダンジョンと置き換わります"
+ "A real map's packs and its boss, at the level of the waystone picked (else the highest): it takes the place of this dungeon": "実在するマップの群れとボス。選んだウェイストーンのレベル（なければ最高）で、このダンジョンと置き換わります",
+ "Weapon set II: {0}, for {1}, which the weapon in hand cannot use (the game swaps to it for that skill). The other skills that need a weapon are used with set I.": "武器セット II：{0}、{1} 用（手に持つ武器では使えないため。そのスキルを使うとゲームがこのセットに切り替える）。武器が必要な他のスキルはセット I で使う。",
+ "Life Flasks": "ライフフラスコ",
+ "Mana Flasks": "マナフラスコ",
+ "Tower Shields": "タワーシールド",
+ "Charms": "チャーム",
+ "Traps": "トラップ",
+ "Targes": "タージ",
+ "Crest Shields": "クレストシールド",
+ "It died {0} times in that test: its defences do not hold up on the hardest maps.": "このテストで {0} 回死亡：最難関のマップでは防御が持ちこたえない。"
 }
