@@ -1216,7 +1216,7 @@
  "Click: allocate points to weapon set {0} (the panel stats use this set; each point is one of the tree's and gives a passive in each set)": "點擊：為武器組 {0} 配置點數（面板數值使用此武器組；每點都是天賦樹點數之一，並在每個武器組各給一個天賦）",
  "Its curses and Exposure lower the enemy's resistances: {0}.": "其詛咒與曝露降低敵人的抗性：{0}。",
  "Curse the enemies with {1}: it lowers their resistances.": "以{1}詛咒敵人：降低它們的抗性。",
- "Going over the build again: pass {0} of {1}…": "正在重新檢視配置：第 {0} 輪，共 {1} 輪…",
+ "Going over the build again: pass {0} (it stops once a pass adds little; {1} at most)…": "重新檢視流派：第 {0} 輪（某輪幫助不大時即停止，最多 {1} 輪）…",
  "The gear does not bring the resistances where they have to be (75%, chaos 50%): {0}.": "裝備無法讓抗性達到應有的數值（75%，混沌 50%）：{0}。",
  "Gone over again {0} times once made (the tree's ways shortened and the passives that gave the least, then the gear and the supports): Balanced +{1}.": "完成後再檢視 {0} 次（縮短天賦樹的路徑並移除效益最低的天賦，再重新選擇裝備與輔助寶石）：平衡 +{1}。",
  "{0} in a jewel socket: the tree also grows from another class start, {1} passives fewer on the way.": "{0} 置於珠寶插槽：天賦樹也能從另一個職業起點延伸，途中少 {1} 個天賦。",

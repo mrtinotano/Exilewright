@@ -1216,7 +1216,7 @@
  "Click: allocate points to weapon set {0} (the panel stats use this set; each point is one of the tree's and gives a passive in each set)": "클릭: 무기 세트 {0}에 포인트 할당 (패널 수치는 이 세트 기준, 각 포인트는 트리 포인트 중 하나이며 세트마다 패시브를 하나씩 줌)",
  "Its curses and Exposure lower the enemy's resistances: {0}.": "저주와 노출이 적의 저항을 낮춤: {0}.",
  "Curse the enemies with {1}: it lowers their resistances.": "{1}(으)로 적을 저주: 적의 저항을 낮춤.",
- "Going over the build again: pass {0} of {1}…": "빌드를 다시 검토하는 중: {1}회 중 {0}회차…",
+ "Going over the build again: pass {0} (it stops once a pass adds little; {1} at most)…": "빌드 재검토 중: {0}번째 (효과가 작으면 멈춤, 최대 {1}번)…",
  "The gear does not bring the resistances where they have to be (75%, chaos 50%): {0}.": "장비로 저항이 필요한 수치(75%, 카오스 50%)에 도달하지 않습니다: {0}.",
  "Gone over again {0} times once made (the tree's ways shortened and the passives that gave the least, then the gear and the supports): Balanced +{1}.": "완성 후 {0}회 재검토(트리 경로 단축, 효과가 가장 적은 패시브 제거, 이후 장비와 보조 젬): 균형 +{1}.",
  "{0} in a jewel socket: the tree also grows from another class start, {1} passives fewer on the way.": "주얼 슬롯에 {0}: 트리가 다른 클래스 시작 지점에서도 뻗어 나가며, 경로상 패시브가 {1}개 줄어듭니다.",

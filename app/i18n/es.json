@@ -1216,7 +1216,7 @@
  "Click: allocate points to weapon set {0} (the panel stats use this set; each point is one of the tree's and gives a passive in each set)": "Clic: asignar puntos al set de armas {0} (las estadísticas del panel usan este set; cada punto es uno de los del árbol y da una pasiva en cada set)",
  "Its curses and Exposure lower the enemy's resistances: {0}.": "Sus maldiciones y su Exposición bajan las resistencias del enemigo: {0}.",
  "Curse the enemies with {1}: it lowers their resistances.": "Maldice a los enemigos con {1}: baja sus resistencias.",
- "Going over the build again: pass {0} of {1}…": "Repasando la build: pasada {0} de {1}…",
+ "Going over the build again: pass {0} (it stops once a pass adds little; {1} at most)…": "Repasando la build: pasada {0} (para cuando una pasada aporta poco; {1} como mucho)…",
  "The gear does not bring the resistances where they have to be (75%, chaos 50%): {0}.": "El equipo no lleva las resistencias a donde tienen que estar (75 %, caos 50 %): {0}.",
  "Gone over again {0} times once made (the tree's ways shortened and the passives that gave the least, then the gear and the supports): Balanced +{1}.": "Pasadas de repaso una vez hecha: {0} (los caminos del árbol acortados y las pasivas que menos daban, luego el equipo y los soportes): Equilibrado +{1}.",
  "{0} in a jewel socket: the tree also grows from another class start, {1} passives fewer on the way.": "{0} en un engarce de joya: el árbol crece también desde otro inicio de clase, {1} pasivas menos de camino.",
