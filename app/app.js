@@ -9,7 +9,7 @@ import { SLOTS, SQ_SLOTS, initItems, overAffixes, slotOpen, gearStats, wornItems
 import { initSkills, supportText, useExtra, tabName } from './skills.js';
 import { initOpt } from './optview.js';
 import { initChat } from './chat.js';
-import { toughness, useGeo, useFoe, extras } from './optimize.js';
+import { toughness, useGeo, useFoe, extras, skillSig } from './optimize.js';
 import { initLoot } from './loot.js';
 import { initSettings, watchUpdates, stored, put, ask } from './settings.js';
 import { initFilter } from './filter.js';
@@ -337,7 +337,7 @@ function renderStats() {
   const need = requiredLevel(points);
   b.level = b.lvl || need;
   const sum = treeSum();   // after the level: the campaign rewards counted by default go by it
-  renderPoints(b); if ($("treeFind").value) search();   // ascendancy may have changed what is visible
+  renderPoints(b); skillList(); if ($("treeFind").value || $('treeSkill').value) search();   // ascendancy may have changed what is visible
   if (!builds[vsId] || vsId === cur) vsId = null;
   renderChar($('charPanel'), b, sum, { asc: b.asc, cls: clsOf(b.asc), points, need, pending, picking,
     others: Object.entries(builds).filter(([id]) => id !== cur).map(([id, x]) => [id, x.name]), vsId, vs: vsId && { b: builds[vsId], sum: sumOf(builds[vsId]) },
@@ -1279,14 +1279,49 @@ function drawNode(id, x, y, r, state, tint, pic2, alt) {   // state: on | path |
 const SEARCH_TEXT = {};
 const searchText = id => SEARCH_TEXT[id] ??= fold([N[id].name, tn(N[id]), N[id].grants_skill, ...statLines(nodeStats(id))].filter(Boolean).join('\n'));
 let found = new Set(), foundAt = -1;
+// with a skill picked, only the passives that change it: its damage or a number of its window, taking the passive (or
+// leaving it, when allocated) with nothing else changed. ponytail: one sum + stats per kind of passive, as the optimizer
+// (optimize.js optimizeTree); the path to it is not counted. Some seconds for a whole tree: worked out in steps, the count
+// showing how far it got ('busy' meanwhile)
+let bySkill = { key: null, ids: null }, skillJob = null;
+function skillNodes() {
+  const b = B(), i = $('treeSkill').value, g = i !== '' && b.gems?.[+i], key = g && `${cur} ${rev} ${i} ${g.name}`;
+  if (!g) return null;
+  if (bySkill.key === key) return bySkill.ids;
+  if (skillJob?.key !== key) skillNodesOf(skillJob = { key }, g, b);
+  return 'busy';
+}
+async function skillNodesOf(me, g, b) {
+  const sum = sumOf(b), was = skillSig(g, b, sum), cq = conquest(b), seen = new Map(), ids = new Set(), all = visible().filter(id => !isRoot(id));
+  let at = performance.now();
+  for (const [n, id] of all.entries()) {
+    if (performance.now() - at > 40) { $('treeFindN').textContent = t('Calculating…') + ` ${Math.round(n / all.length * 100)}%`; await new Promise(r => setTimeout(r)); if (skillJob !== me) return; at = performance.now(); }
+    const st = nodeStats(id, b, cq), on = b.nodes.includes(id) || b.ascNodes.includes(id), k = on + JSON.stringify(st);
+    if (!st || !Object.keys(st).length) continue;
+    if (!seen.has(k)) { const z = { ...sum }; for (const s in st) z[s] = (z[s] || 0) + (on ? -st[s] : st[s]); seen.set(k, skillSig(g, b, z) !== was); }
+    if (seen.get(k)) ids.add(id);
+  }
+  bySkill = { key: me.key, ids }; skillJob = null; search();
+}
 function search() {
-  const q = fold($('treeFind').value.trim());
-  found = new Set(q ? visible().filter(id => !isRoot(id) && [id, ...OPTS[id] || []].some(x => searchText(x).includes(q))) : []);
+  const q = fold($('treeFind').value.trim()), only = skillNodes();
+  if (only === 'busy') { found = new Set(); redraw(); return; }
+  found = new Set(q || only ? visible().filter(id => !isRoot(id) && (!only || only.has(id)) && (!q || [id, ...OPTS[id] || []].some(x => searchText(x).includes(q)))) : []);
   foundAt = -1;
-  $('treeFindN').textContent = q ? t(found.size === 1 ? '1 result' : '{0} results', found.size) : '';
+  $('treeFindN').textContent = q || only ? t(found.size === 1 ? '1 result' : '{0} results', found.size) : '';
   redraw();
 }
+// the skills to pick from: the build's, the one picked kept
+function skillList() {
+  const sel = $('treeSkill'), b = B(), was = sel.value;
+  sel.innerHTML = `<option value="">${esc(t('Nodes that change a skill…'))}</option>` + (b?.gems || []).map((g, i) => g.name ? `<option value="${i}">${esc(gemName(g))}</option>` : '').join('');
+  sel.value = b?.gems?.[+was] ? was : '';
+}
 $('treeFind').oninput = search;
+$('treeSkill').onfocus = $('treeSkill').onpointerdown = skillList;
+$('treeSkill').onchange = search;
+// the count clears the marks: the search's, the skill's or the optimizer's (showOnTree, with nothing typed)
+$('treeFindN').onclick = () => { $('treeFind').value = ''; $('treeSkill').value = ''; search(); };
 $('treeFind').onkeydown = e => {   // Enter / Shift+Enter: centre the view on the next / previous match
   if (e.key === 'Escape') { e.target.value = ''; search(); }
   if (e.key !== 'Enter' || !found.size) return;
@@ -1299,7 +1334,7 @@ $('treeFind').onkeydown = e => {   // Enter / Shift+Enter: centre the view on th
 };
 // the passives the optimizer would take, lit like search matches, with the tree moved and zoomed to show them all
 function showOnTree(ids) {
-  $('treeFind').value = ''; ids = [...new Set(ids.map(id => N[id]?.of ? String(N[id].of) : id))]; found = new Set(ids); foundAt = -1;
+  $('treeFind').value = ''; $('treeSkill').value = ''; ids = [...new Set(ids.map(id => N[id]?.of ? String(N[id].of) : id))]; found = new Set(ids); foundAt = -1;
   $('treeFindN').textContent = t(found.size === 1 ? '1 result' : '{0} results', found.size);
   document.querySelector('nav button[data-v="tree"]').click();
   const at = ids.map(id => WP[id]).filter(Boolean); if (!at.length) return;

@@ -1205,5 +1205,8 @@
  "{0} penetration": "{0} delme",
  "Chance to fire an additional projectile": "1 ek mermi atma şansı",
  "Chance to fire 2 additional projectiles": "2 ek mermi atma şansı",
- "If this holds: {0}": "Geçerliyse: {0}"
+ "If this holds: {0}": "Geçerliyse: {0}",
+ "Nodes that change a skill…": "Bir beceriyi değiştiren düğümler…",
+ "Only the passives that change this skill's numbers": "Yalnızca bu becerinin değerlerini değiştiren pasifler",
+ "Click: clear the marks": "Tıkla: işaretleri temizle"
 }

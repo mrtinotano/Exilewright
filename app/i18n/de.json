@@ -1205,5 +1205,8 @@
  "{0} penetration": "{0}-Durchdringung",
  "Chance to fire an additional projectile": "Chance, ein zusätzliches Projektil abzufeuern",
  "Chance to fire 2 additional projectiles": "Chance, 2 zusätzliche Projektile abzufeuern",
- "If this holds: {0}": "Wenn zutreffend: {0}"
+ "If this holds: {0}": "Wenn zutreffend: {0}",
+ "Nodes that change a skill…": "Knoten, die eine Fertigkeit ändern…",
+ "Only the passives that change this skill's numbers": "Nur die Passiven, die die Werte dieser Fertigkeit ändern",
+ "Click: clear the marks": "Klick: Markierungen entfernen"
 }

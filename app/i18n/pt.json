@@ -1205,5 +1205,8 @@
  "{0} penetration": "Penetração de {0}",
  "Chance to fire an additional projectile": "Chance de disparar um projétil adicional",
  "Chance to fire 2 additional projectiles": "Chance de disparar 2 projéteis adicionais",
- "If this holds: {0}": "Se valer: {0}"
+ "If this holds: {0}": "Se valer: {0}",
+ "Nodes that change a skill…": "Nós que mudam uma habilidade…",
+ "Only the passives that change this skill's numbers": "Só as passivas que mudam os números desta habilidade",
+ "Click: clear the marks": "Clique: limpar as marcas"
 }

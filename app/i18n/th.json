@@ -1205,5 +1205,8 @@
  "{0} penetration": "การเจาะ{0}",
  "Chance to fire an additional projectile": "โอกาสยิงโปรเจกไทล์เพิ่ม 1 ลูก",
  "Chance to fire 2 additional projectiles": "โอกาสยิงโปรเจกไทล์เพิ่ม 2 ลูก",
- "If this holds: {0}": "เมื่อเป็นจริง: {0}"
+ "If this holds: {0}": "เมื่อเป็นจริง: {0}",
+ "Nodes that change a skill…": "โหนดที่เปลี่ยนสกิล…",
+ "Only the passives that change this skill's numbers": "เฉพาะพาสซีฟที่เปลี่ยนค่าของสกิลนี้",
+ "Click: clear the marks": "คลิก: ล้างเครื่องหมาย"
 }

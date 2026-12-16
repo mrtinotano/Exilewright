@@ -1205,5 +1205,8 @@
  "{0} penetration": "{0} 관통",
  "Chance to fire an additional projectile": "추가 투사체 1개 발사 확률",
  "Chance to fire 2 additional projectiles": "추가 투사체 2개 발사 확률",
- "If this holds: {0}": "조건 충족 시: {0}"
+ "If this holds: {0}": "조건 충족 시: {0}",
+ "Nodes that change a skill…": "스킬을 바꾸는 노드…",
+ "Only the passives that change this skill's numbers": "이 스킬의 수치를 바꾸는 패시브만",
+ "Click: clear the marks": "클릭: 표시 지우기"
 }

@@ -1205,5 +1205,8 @@
  "{0} penetration": "Проникание: {0}",
  "Chance to fire an additional projectile": "Шанс выпустить дополнительный снаряд",
  "Chance to fire 2 additional projectiles": "Шанс выпустить 2 дополнительных снаряда",
- "If this holds: {0}": "Если выполняется: {0}"
+ "If this holds: {0}": "Если выполняется: {0}",
+ "Nodes that change a skill…": "Узлы, меняющие умение…",
+ "Only the passives that change this skill's numbers": "Только пассивные умения, меняющие числа этого умения",
+ "Click: clear the marks": "Щелчок: снять отметки"
 }

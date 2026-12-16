@@ -1205,5 +1205,8 @@
  "{0} penetration": "{0}貫通",
  "Chance to fire an additional projectile": "追加の投射物を1個発射する確率",
  "Chance to fire 2 additional projectiles": "追加の投射物を2個発射する確率",
- "If this holds: {0}": "条件を満たすとき：{0}"
+ "If this holds: {0}": "条件を満たすとき：{0}",
+ "Nodes that change a skill…": "スキルを変えるノード…",
+ "Only the passives that change this skill's numbers": "このスキルの数値を変えるパッシブのみ",
+ "Click: clear the marks": "クリック：マークを消す"
 }
