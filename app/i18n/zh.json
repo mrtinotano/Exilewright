@@ -1213,5 +1213,7 @@
  "If you remove it (with what hangs from it: {0} points)": "若移除（含其後的節點：{0} 點）",
  "Pick a number of the skill…": "選擇技能的一個數值…",
  "Click: allocate normal points (99 from levels + 24 from quests; weapon set points are some of them)": "點擊：配置一般點數（等級 99 點＋任務 24 點；武器組點數也從中而來）",
- "Click: allocate points to weapon set {0} (the panel stats use this set; each point is one of the tree's and gives a passive in each set)": "點擊：為武器組 {0} 配置點數（面板數值使用此武器組；每點都是天賦樹點數之一，並在每個武器組各給一個天賦）"
+ "Click: allocate points to weapon set {0} (the panel stats use this set; each point is one of the tree's and gives a passive in each set)": "點擊：為武器組 {0} 配置點數（面板數值使用此武器組；每點都是天賦樹點數之一，並在每個武器組各給一個天賦）",
+ "Its curses and Exposure lower the enemy's resistances: {0}.": "其詛咒與曝露降低敵人的抗性：{0}。",
+ "Curse the enemies with {1}: it lowers their resistances.": "以{1}詛咒敵人：降低它們的抗性。"
 }

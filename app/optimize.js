@@ -43,8 +43,9 @@ export function toughness(c) {
 // damage of its own, what the skills it sets off deal (calc.js subDamage: Ancestral Cry's Volcanic Steps and Eruption).
 // g.sub: only that one of them (the Optimizer's choice: a build for Volcanic Steps), per hit if it has no rate of its own;
 // g.all: the gem's own and each of them at once, by their geometric mean (the build creator's "All of them": none left at nothing)
-// The enemy the planner's damage is against: null, as the game's skill window (no resistances, no armour), or the
-// Simulator's enemy when the player ticks it (app.js useFoe: { name, st: enemies.js enemyStats })
+// The enemy the planner's damage is against: null, as the game's skill window (no resistances, no armour) less what the
+// build's curses and Exposure take from them (NO_FOE), or the Simulator's enemy when the player ticks it (app.js useFoe:
+// { name, st: enemies.js enemyStats })
 let FOE = () => null;
 export const useFoe = f => { FOE = f; };
 export const foe = () => FOE();
@@ -53,7 +54,7 @@ export const foe = () => FOE();
 export function versus(z, st) {
   const H = Object.entries(z.hits || {}), raw = H.reduce((t, [, [lo, hi]]) => t + lo + hi, 0);
   const k = raw ? H.reduce((t, [el, [lo, hi]]) => t + enemyTakes(st, el, lo, true, z.pen?.[el]) + enemyTakes(st, el, hi, true, z.pen?.[el]), 0) / raw : 1;
-  const hit = z.hitAt?.[0][1] > 0 ? playerHitChance(z.accuracy, st.evasion) / z.hitAt[0][1] : 1;
+  const hit = st.evasion != null && z.hitAt?.[0][1] > 0 ? playerHitChance(z.accuracy, st.evasion) / z.hitAt[0][1] : 1;   // no evasion given (NO_FOE): the window's chance
   return (z.dps || 0) * k * hit + Object.entries(z.dot || {}).reduce((t, [el, x]) => t + enemyTakes(st, el, x, false), 0);
 }
 console.assert(versus({ dps: 1000, hits: { lightning: [10, 30] }, pen: { lightning: 20 }, dot: { fire: 100 } }, { res: { lightning: 75, fire: 0 }, armour: 0 }) === 550, 'versus: resistances, penetration and damage over time');
@@ -63,7 +64,9 @@ console.assert(versus({ dps: 1000, hits: { lightning: [10, 30] }, pen: { lightni
 // element the highest of its skills' and supports', else the game's 30%, plus the tree's extra, by the enemy's
 // expoEffect), and Frozen or Ignited, by the tree's resistance those states apply (Deep Freeze). ponytail: marks, consumed
 // by the hit they help, are the scene's alone
-const ELEM = ['fire', 'cold', 'lightning'], EXPO_RES = 30;   // keywords.json Exposure: -30% by default, as scene.js EXPO
+const ELEM = ['fire', 'cold', 'lightning'], EXPO_RES = 30, NO_FOE = { res: { fire: 0, cold: 0, lightning: 0, chaos: 0 }, armour: 0 };   // keywords.json Exposure: -30% by default, as scene.js EXPO
+// with no Simulator's enemy: the window's, of no resistances or armour, as the build's curses and Exposure leave it (null: untouched)
+function lowered(b, sum) { const st = cursedFoe(NO_FOE, b, sum); return st === NO_FOE ? null : st; }
 function cursedFoe(st, b, sum) {
   const C = b ? b.gems.filter(h => GEM[h.name]?.types?.includes('AppliesCurse')).map(h => skill(h, b, sum).curse).filter(c => c && !(c.maxLevel && st.level > c.maxLevel)).slice(0, curseLimit(sum)) : [];
   const on = k => !!b?.conds?.['enemy:' + k], X = {};
@@ -154,8 +157,9 @@ export function stateMore(s, b, F) {
 export function extras(s, g, b, sum) {
   if (s.dps == null || s.triggered) return null;
   const F = FOE(), I = infused(s, g, b, sum, F), k = stateMore(s, b, F), T = F ? triggeredBy(s, g, b, sum, F) : [], P = perUse(g, s, b).map(y => ({ ...y, k: stateMore(y.s, b, F) }));
-  if (!I.length && k === 1 && !T.length && !P.length && !F) return null;
-  return { v: damage(s, g, b, sum), I, k, T, P, F };
+  const L = !F && lowered(b, sum);
+  if (!I.length && k === 1 && !T.length && !P.length && !F && !L) return null;
+  return { v: damage(s, g, b, sum), I, k, T, P, F, L };
 }
 // the parts every use of the skill deals to its target besides its own hit, as the scene fires them: Glacial Cascade's
 // final spike, Rolling Slam's second slam, Siege Cascade's bolts' explosion, Shield Charge's hit on the enemy it crashes
@@ -177,7 +181,7 @@ export const damage = (s, g, b, sum) => { if (g?.all) { const v = [null, ...subs
   const x = g?.sub && subsOf(g, s).find(y => y.key === g.sub)?.s, z = x || s, dot = dotSum(z), F = FOE();
   if (z.noUse) return null;
   if (z.dps == null && !dot) return x ? x.perHit ?? null : subDamage(s)?.v ?? null;
-  const vs = y => F ? versus(y, cursedFoe(F.st, b, sum)) : (y.dps || 0) + dotSum(y), own = vs({ ...z, dps: (z.dps || 0) * stateMore(z, b, F) });
+  const L = !F && lowered(b, sum), vs = y => F ? versus(y, cursedFoe(F.st, b, sum)) : L ? versus(y, L) : (y.dps || 0) + dotSum(y), own = vs({ ...z, dps: (z.dps || 0) * stateMore(z, b, F) });
   if (x) return own;
   // per use: the skill's damage and its parts', the share infused using its part (in place of it or besides it); the spells it triggers
   return own + perUse(g, s, b).reduce((t, y) => t + y.w * vs({ ...y.s, dps: y.s.dps * stateMore(y.s, b, F) }), 0) + infused(s, g, b, sum, F).reduce((t, y) => t + y.p * (vs({ ...y.s, dps: (y.s.perHit || 0) * s.speed }) - (y.instead ? own : 0)), 0) + (F ? triggeredBy(s, g, b, sum, F).reduce((t, y) => t + y.dps, 0) : 0); };

@@ -1213,5 +1213,7 @@
  "If you remove it (with what hangs from it: {0} points)": "ถ้าเอาออก (รวมที่ต่อจากมัน: {0} แต้ม)",
  "Pick a number of the skill…": "เลือกค่าของสกิล…",
  "Click: allocate normal points (99 from levels + 24 from quests; weapon set points are some of them)": "คลิก: ลงแต้มปกติ (99 จากเลเวล + 24 จากเควสต์ แต้มชุดอาวุธก็มาจากแต้มเหล่านี้)",
- "Click: allocate points to weapon set {0} (the panel stats use this set; each point is one of the tree's and gives a passive in each set)": "คลิก: ลงแต้มให้ชุดอาวุธ {0} (ค่าในแผงใช้ชุดนี้ แต่ละแต้มเป็นแต้มของต้นไม้และให้พาสซีฟหนึ่งอันในแต่ละชุด)"
+ "Click: allocate points to weapon set {0} (the panel stats use this set; each point is one of the tree's and gives a passive in each set)": "คลิก: ลงแต้มให้ชุดอาวุธ {0} (ค่าในแผงใช้ชุดนี้ แต่ละแต้มเป็นแต้มของต้นไม้และให้พาสซีฟหนึ่งอันในแต่ละชุด)",
+ "Its curses and Exposure lower the enemy's resistances: {0}.": "คำสาปและการเปิดช่องของมันลดค่าต้านทานของศัตรู: {0}",
+ "Curse the enemies with {1}: it lowers their resistances.": "สาปศัตรูด้วย {1}: ลดค่าต้านทานของพวกมัน"
 }

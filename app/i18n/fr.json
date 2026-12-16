@@ -1213,5 +1213,7 @@
  "If you remove it (with what hangs from it: {0} points)": "Si vous le retirez (avec ce qui en dépend : {0} points)",
  "Pick a number of the skill…": "Choisissez une valeur de la compétence…",
  "Click: allocate normal points (99 from levels + 24 from quests; weapon set points are some of them)": "Clic : attribuer des points normaux (99 par niveaux + 24 par quêtes ; les points de set d’armes en font partie)",
- "Click: allocate points to weapon set {0} (the panel stats use this set; each point is one of the tree's and gives a passive in each set)": "Clic : attribuer des points au set d’armes {0} (les statistiques du panneau utilisent ce set ; chaque point est un de ceux de l’arbre et donne un passif dans chaque set)"
+ "Click: allocate points to weapon set {0} (the panel stats use this set; each point is one of the tree's and gives a passive in each set)": "Clic : attribuer des points au set d’armes {0} (les statistiques du panneau utilisent ce set ; chaque point est un de ceux de l’arbre et donne un passif dans chaque set)",
+ "Its curses and Exposure lower the enemy's resistances: {0}.": "Ses malédictions et son Exposition réduisent les résistances de l’ennemi : {0}.",
+ "Curse the enemies with {1}: it lowers their resistances.": "Maudissez les ennemis avec {1} : cela réduit leurs résistances."
 }

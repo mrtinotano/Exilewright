@@ -916,9 +916,9 @@ export function initOpt(el, ctx) {
       if (!top) break;
       z.gems.push(top[0]); z.items = top[1]; why.buffs.push([top[0].name, 'spirit']);
     }
-    // against the Simulator's enemy (foe()): curses, one at a time while the curse limit has room, the one that raises
-    // Balanced the most (optimize.js cursedFoe: they lower its resistances and armour); with no enemy they lower nothing
-    if (foe()) for (;;) {
+    // curses, one at a time while the curse limit has room, the one that raises Balanced the most (optimize.js cursedFoe:
+    // they lower the Simulator's enemy's resistances and armour; with none, the resistances of the skill window's enemy)
+    for (;;) {
       const now = f(); if (z.gems.filter(h => CURSES.some(x => x.name === h.name)).length >= curseLimit(ctx.sumOf(z))) break;
       let top = null, tv = now;
       for (const x of CURSES) {
@@ -951,7 +951,7 @@ export function initOpt(el, ctx) {
     // themselves, counted as held with it; the one that raises Balanced the most, one at a time (a second for another
     // state; against the Simulator's enemy, Exposure, which lowers its resistances: optimize.js cursedFoe). ponytail: before the supports, so a support's consumed state (Biting Frost) waits for one the build has
     for (let n = 0; n < 2 && !me.stop; n++) {
-      const sum = ctx.sumOf(z), have = new Set(z.gems.flatMap(h => causedBy(z, sum, h))), want = new Set([...condsIn(z, sum).keys(), ...foe() ? ['enemy:Exposed'] : [], ...D.flatMap(h => { const s = skill(h, z, sum); return [s, ...perUse(h, s).map(y => y.s)].flatMap(({ ail: A = {} }) => [...Object.keys(A.consume || {}), ...(A.vs || []).map(x => x[0])]).concat(subsOf(h, s).flatMap(y => PART_STATE[y.key] || [])).map(k => 'enemy:' + STATE_COND[k]); })].filter(k => !have.has(k)));
+      const sum = ctx.sumOf(z), have = new Set(z.gems.flatMap(h => causedBy(z, sum, h))), want = new Set([...condsIn(z, sum).keys(), 'enemy:Exposed', ...D.flatMap(h => { const s = skill(h, z, sum); return [s, ...perUse(h, s).map(y => y.s)].flatMap(({ ail: A = {} }) => [...Object.keys(A.consume || {}), ...(A.vs || []).map(x => x[0])]).concat(subsOf(h, s).flatMap(y => PART_STATE[y.key] || [])).map(k => 'enemy:' + STATE_COND[k]); })].filter(k => !have.has(k)));
       if (!want.size) break;
       let top = null, tv = f(), tk = [];
       for (const x of SKILLS) {
@@ -1029,7 +1029,7 @@ export function initOpt(el, ctx) {
     if (buffs.length) P.push(t('Kept on by your Spirit: {0}.', list(buffs.map(([n]) => name(n) + (bv.get(n) > 0 ? ` +${pc(bv.get(n))}` : '')))));
     const more = buffs.filter(x => x[1] === 'spirit').map(([n]) => name(n)), sp = character(z, sum).spirit || 0;
     if (more.length) P.push(t('{0} fits with the Spirit of the gear (amulet, body armour): {1} Spirit in all.', list(more), fmt(sp, 0)));
-    if (curses.length) P.push(t('Curse {0}, the Simulator\'s enemy, with {1}: it lowers its resistances.', foe()?.name || '', list(curses.map(n => { const x = lost({ gems: z.gems.filter(h => h.name !== n) }); return name(n) + (x > 0 ? ` +${pc(x)}` : ''); }))));
+    if (curses.length) P.push(t(foe() ? 'Curse {0}, the Simulator\'s enemy, with {1}: it lowers its resistances.' : 'Curse the enemies with {1}: it lowers their resistances.', foe()?.name || '', list(curses.map(n => { const x = lost({ gems: z.gems.filter(h => h.name !== n) }); return name(n) + (x > 0 ? ` +${pc(x)}` : ''); }))));
     for (const [m, n] of metas) { const x = lost({ gems: z.gems.filter(h => h.name !== m && h.name !== n) });
       P.push(t('Put {0} in {1}: what your skills do against {2} fills its Energy and it triggers it{3}.', name(n), name(m), foe()?.name || '', x > 0 ? ` +${pc(x)}` : '')); }
     for (const [n, K] of partners) { const x = lost({ gems: z.gems.filter(h => h.name !== n), conds: Object.fromEntries(Object.entries(z.conds || {}).filter(([k]) => !K.includes(k))) });
