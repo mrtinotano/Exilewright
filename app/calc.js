@@ -191,6 +191,15 @@ const [ASCS, GEMS, { nodes: TREE_NODES }] = await Promise.all([load('ascendancie
 export const gemName = g => { const n = tn(GEM[g.name]) || g.name; return g.spectre ? n.replace('{0}', enemy(g.spectre)?.name || '?') : n; };
 export const GEM = Object.fromEntries([...GEMS].reverse().sort((a, b) => (a.source === 'gem_cutting') - (b.source === 'gem_cutting')).map(g => [g.name, g]));
 console.assert(GEM.Spark.source === 'gem_cutting' && GEM.Unleash.kind === 'support', 'GEM: the gem you can cut');
+// a skill gem's attribute requirements at its level. No table in the extracted data: the character level a gem level needs is
+// ItemExperiencePerLevel's (gem levels 1-20), and the requirement is fitted to poe2db's per-level tables (Spark, Explosive
+// Spear, Herald of Ash, Falling Thunder: 4 + 1.7 x that level for a gem of one attribute, 4 + 0.91 x it for each of two at
+// 50%). ponytail: the one gem split 25/75 and the supports' own requirements are left out (nothing to fit them to);
+// a gem past level 20 as at 20
+const GEM_LVL = [0, 3, 6, 10, 14, 18, 22, 26, 31, 36, 41, 46, 52, 58, 64, 66, 72, 78, 84, 90];
+export const gemReq = g => { const a = GEM[g.name]?.kind === 'support' ? {} : GEM[g.name]?.attr || {}, K = Object.keys(a).filter(k => a[k] > 0), L = GEM_LVL[Math.min(20, Math.max(1, g.level || 1)) - 1];
+  return K.length === 1 && a[K[0]] === 100 ? { [K[0]]: Math.round(4 + 1.7 * L) } : K.length === 2 && K.every(k => a[k] === 50) ? Object.fromEntries(K.map(k => [k, Math.round(4 + .91 * L)])) : {}; };
+console.assert(gemReq({ name: 'Spark', level: 20 }).int === 157 && gemReq({ name: 'Falling Thunder', level: 20 }).dex === 86 && gemReq({ name: 'Spark', level: 1 }).int === 4, 'gemReq');
 // a name both an active skill's and a support's (Unleash): GEM and SK.skills hold the support's, these the skill's own
 // (skills.json "active"), for a skill in the build
 const ACT = Object.fromEntries(GEMS.filter(g => g.kind !== 'support' && GEM[g.name]?.kind === 'support').map(g => [g.name, g]));

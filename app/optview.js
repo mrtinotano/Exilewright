@@ -7,7 +7,7 @@ import { t, esc, tn, fmt, termOf } from './i18n.js';
 import { OBJECTIVES, score, whyNot, optimizeTree, bestSupports, windowGoals, foe, infused, perUse, PART_STATE, STATE_COND } from './optimize.js';
 import { GEM, colour, supportText, tabName } from './skills.js';
 import { SK } from './skilldata.js';
-import { usedBy, skill, curseLimit, condsIn, subsOf, dealt, character, requiredLevel, spentOf, attributes, typeSets, metaAdds, fitsGem, reservation, recovery, ailUptime, reqRules } from './calc.js';
+import { gemReq, usedBy, skill, curseLimit, condsIn, subsOf, dealt, character, requiredLevel, spentOf, attributes, typeSets, metaAdds, fitsGem, reservation, recovery, ailUptime, reqRules } from './calc.js';
 import { SLOTS, baseOf, classOf, slotClasses, slotOpen, flaskOf, flaskLabel, wear, priceLines, affixLines, uniqueLines, modsOf, unmet, radiusOf, newItem, uniqueName, pickSkill, itemImg, JEWEL_UNIQUES, basesFor, rollable, statsOf, isShield, offhandFits, needOf, haveFor, uniquesFor, flaskRecovery } from './items.js';
 import { diff, impactHtml, impactList } from './impact.js';
 import { K as MON_K } from './enemies.js';
@@ -611,6 +611,10 @@ export function initOpt(el, ctx) {
     const R = fromStance(z, sum, h, s), eff = R ? (R[1] == null ? R[0] : Math.sqrt(R[0] * R[1])) : PK ? d * Math.sqrt(hitsIn(PK, z, sum, h, s)) : d;
     return b0 * eff / d; };
   const above = (y, x) => y > x + 1e-9 * Math.max(1, Math.abs(x));
+  // the share of its skill gems' attribute requirements a build meets (calc.js gemReq): the game does not let a gem be used
+  // without them, so what the creator weighs goes down with what is lacking, and its tree, gear and buffs make up for it
+  const metOf = (z, sum) => { const A = attributes(sum, z.asc), N = {}; for (const h of z.gems) for (const [k, n] of Object.entries(gemReq(h))) N[k] = Math.max(N[k] || 0, n);
+    const need = Object.values(N).reduce((s, n) => s + n, 0); return need ? 1 - Object.entries(N).reduce((s, [k, n]) => s + Math.max(0, n - (A[k] || 0)), 0) / need : 1; };
   // the class's own attributes (Characters) against those of the skill gem and its weapon: how close its start is (cosine)
   const closeness = (a, want) => { const K = ['str', 'dex', 'int'], x = K.map(k => a.attrs?.[k] || 0), y = K.map(k => want[k] || 0);
     return K.reduce((s, _, i) => s + x[i] * y[i], 0) / (Math.hypot(...x) || 1) / (Math.hypot(...y) || 1); };
@@ -735,7 +739,7 @@ export function initOpt(el, ctx) {
     }
     if (!gs) return null;
     PK = room();
-    const g = D[0], all = (z, sum = ctx.sumOf(z)) => geo(D.map(h => worth(z, sum, h))), F = z => all(z);
+    const g = D[0], all = (z, sum = ctx.sumOf(z)) => geo(D.map(h => worth(z, sum, h))) * metOf(z, sum), F = z => all(z);
     // a partner is used as the skills are, between their uses: an attack for attacks, a spell for spells (no Comet cast
     // between the sword's slashes)
     const kindOf = n => ['Attack', 'Spell'].find(k => (GEM[n]?.types || []).includes(k)), alike = n => D.some(h => kindOf(h.name) === kindOf(n));
