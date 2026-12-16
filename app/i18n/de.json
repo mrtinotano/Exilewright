@@ -1215,5 +1215,10 @@
  "Click: allocate normal points (99 from levels + 24 from quests; weapon set points are some of them)": "Klick: normale Punkte zuweisen (99 durch Stufen + 24 durch Quests; Waffenset-Punkte gehören dazu)",
  "Click: allocate points to weapon set {0} (the panel stats use this set; each point is one of the tree's and gives a passive in each set)": "Klick: Punkte Waffenset {0} zuweisen (die Werte des Panels nutzen dieses Set; jeder Punkt ist einer des Baums und gibt eine Passive in jedem Set)",
  "Its curses and Exposure lower the enemy's resistances: {0}.": "Ihre Flüche und ihre Exposition senken die Widerstände des Gegners: {0}.",
- "Curse the enemies with {1}: it lowers their resistances.": "Verfluche die Gegner mit {1}: es senkt ihre Widerstände."
+ "Curse the enemies with {1}: it lowers their resistances.": "Verfluche die Gegner mit {1}: es senkt ihre Widerstände.",
+ "Going over the build again: pass {0} of {1}…": "Build wird erneut durchgegangen: Durchgang {0} von {1}…",
+ "The gear does not bring the resistances where they have to be (75%, chaos 50%): {0}.": "Die Ausrüstung bringt die Widerstände nicht dorthin, wo sie sein müssen (75 %, Chaos 50 %): {0}.",
+ "Gone over again {0} times once made (the tree's ways shortened and the passives that gave the least, then the gear and the supports): Balanced +{1}.": "{0}-mal nachbearbeitet (die Wege im Baum verkürzt und die Passiven, die am wenigsten brachten, dann Ausrüstung und Unterstützungen): Ausgewogen +{1}.",
+ "{0} in a jewel socket: the tree also grows from another class start, {1} passives fewer on the way.": "{0} in einem Juwelensockel: Der Baum wächst auch von einem anderen Klassenstart aus, {1} Passive weniger auf dem Weg.",
+ "Unique jewels, each in the socket where it gives the most: {0}.": "Einzigartige Juwelen, jedes im Sockel, in dem es am meisten bringt: {0}."
 }
