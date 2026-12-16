@@ -1083,7 +1083,7 @@ export function initOpt(el, ctx) {
     const dryOf = y => { const s = ctx.sumOf(y); return D.filter(h => { const m = manaOf(y, s, h); return above(m.spend, m.regen + m.leech); }); };
     why.passes = [0, F(z)];
     for (let pass = 1; pass <= 3 && !me.stop; pass++) {
-      veil.say(t('Going over the build again: pass {0} (it stops once a pass adds little; {1} at most)…', pass, 3));
+      veil.say(t('Going over the build again: pass {0} (max. {1})…', pass, 3));
       const v0 = f(), d0 = dryOf(z).length, e0 = resLack(z), snapOf = { nodes: [...z.nodes], attrs: { ...z.attrs }, set1: [...z.set1 || []], set2: [...z.set2 || []], items: structuredClone(z.items), gems: z.gems.map(h => [h.supports, h.sockets]) };
       const undo = () => { Object.assign(z, { nodes: snapOf.nodes, attrs: snapOf.attrs, set1: snapOf.set1, set2: snapOf.set2, items: snapOf.items }); z.gems.forEach((h, i) => { [h.supports, h.sockets] = snapOf.gems[i]; }); };
       if (split) z.items = { ...z.items, [split.slot]: split.it };

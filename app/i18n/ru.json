@@ -1216,7 +1216,7 @@
  "Click: allocate points to weapon set {0} (the panel stats use this set; each point is one of the tree's and gives a passive in each set)": "Щелчок: распределить очки комплекта оружия {0} (характеристики панели берутся для него; каждое очко — одно из очков древа и даёт пассивное умение в каждом комплекте)",
  "Its curses and Exposure lower the enemy's resistances: {0}.": "Её проклятия и уязвимость снижают сопротивления врага: {0}.",
  "Curse the enemies with {1}: it lowers their resistances.": "Проклинайте врагов с помощью {1}: это снижает их сопротивления.",
- "Going over the build again: pass {0} (it stops once a pass adds little; {1} at most)…": "Повторный проход по билду: проход {0} (останавливается, когда проход почти ничего не даёт; не более {1})…",
+ "Going over the build again: pass {0} (max. {1})…": "Повторный проход по билду: проход {0} (макс. {1})…",
  "The gear does not bring the resistances where they have to be (75%, chaos 50%): {0}.": "Снаряжение не доводит сопротивления до нужного (75%, хаос 50%): {0}.",
  "Gone over again {0} times once made (the tree's ways shortened and the passives that gave the least, then the gear and the supports): Balanced +{1}.": "Пересмотрено {0} раз(а) после создания (пути по дереву сокращены, убраны пассивки с наименьшей пользой, затем снаряжение и поддержки): Баланс +{1}.",
  "{0} in a jewel socket: the tree also grows from another class start, {1} passives fewer on the way.": "{0} в гнезде для самоцвета: дерево растёт и от стартовой точки другого класса, на {1} пассивок меньше по пути.",

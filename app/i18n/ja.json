@@ -1216,7 +1216,7 @@
  "Click: allocate points to weapon set {0} (the panel stats use this set; each point is one of the tree's and gives a passive in each set)": "クリック：武器セット{0}にポイントを割り振る（パネルの数値はこのセットを使用。各ポイントはツリーのポイントの1つで、各セットにパッシブを1つずつ与える）",
  "Its curses and Exposure lower the enemy's resistances: {0}.": "呪いとエクスポージャーが敵の耐性を下げる：{0}。",
  "Curse the enemies with {1}: it lowers their resistances.": "{1}で敵を呪う：敵の耐性を下げる。",
- "Going over the build again: pass {0} (it stops once a pass adds little; {1} at most)…": "ビルドを見直し中：{0} 回目（効果が小さくなったら終了、最大 {1} 回）…",
+ "Going over the build again: pass {0} (max. {1})…": "ビルドを見直し中：{0} 回目（最大 {1} 回）…",
  "The gear does not bring the resistances where they have to be (75%, chaos 50%): {0}.": "装備で耐性が必要な値（75%、混沌50%）に届きません：{0}。",
  "Gone over again {0} times once made (the tree's ways shortened and the passives that gave the least, then the gear and the supports): Balanced +{1}.": "作成後に{0}回見直し（ツリーの経路を短縮し、効果の小さいパッシブを外してから装備とサポートを再選択）：バランス +{1}。",
  "{0} in a jewel socket: the tree also grows from another class start, {1} passives fewer on the way.": "ジュエルソケットに{0}：ツリーは別のクラスの開始地点からも伸び、途中のパッシブが{1}個減ります。",
