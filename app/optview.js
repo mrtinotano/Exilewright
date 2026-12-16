@@ -615,6 +615,10 @@ export function initOpt(el, ctx) {
   // without them, so what the creator weighs goes down with what is lacking, and its tree, gear and buffs make up for it
   const metOf = (z, sum) => { const A = attributes(sum, z.asc), N = {}; for (const h of z.gems) for (const [k, n] of Object.entries(gemReq(h))) N[k] = Math.max(N[k] || 0, n);
     const need = Object.values(N).reduce((s, n) => s + n, 0); return need ? 1 - Object.entries(N).reduce((s, [k, n]) => s + Math.max(0, n - (A[k] || 0)), 0) / need : 1; };
+  // a buff or a curse at the highest level whose attribute requirements the build meets, as a player keeps one of another
+  // attribute at the level they can use (Berserk on a Dexterity archer)
+  const fitted = (z, h, sum = ctx.sumOf(z)) => { const A = attributes(sum, z.asc);
+    for (let L = h.level; L > 1; L--) { const y = { ...h, level: L }; if (Object.entries(gemReq(y)).every(([k, n]) => (A[k] || 0) >= n)) return y; } return { ...h, level: 1 }; };
   // the class's own attributes (Characters) against those of the skill gem and its weapon: how close its start is (cosine)
   const closeness = (a, want) => { const K = ['str', 'dex', 'int'], x = K.map(k => a.attrs?.[k] || 0), y = K.map(k => want[k] || 0);
     return K.reduce((s, _, i) => s + x[i] * y[i], 0) / (Math.hypot(...x) || 1) / (Math.hypot(...y) || 1); };
@@ -761,6 +765,12 @@ export function initOpt(el, ctx) {
       if (me.stop) return null;
     }
     if (!b || !(bv > 0)) return null;
+    // the armour of the skills' attributes, plain, so the tree search weighs the passives that raise its defence (a player
+    // picks it first: energy shield for an Intelligence caster, evasion for a Dexterity archer; with none, only the life of
+    // Strength counted and every build went into Strength armour); the gear is chosen after among all it can wear
+    // (ponytail: the bases closest to the skills' attributes, not each kind of armour tried with a tree of its own)
+    for (const s of ['body', 'helmet', 'gloves', 'boots']) { const L = tops(wearable(s)), c = x => closeness({ attrs: x.req || {} }, need), m = Math.max(...L.map(c));
+      const x = L.filter(x => c(x) >= m - 1e-9).sort((p, q) => q.level - p.level)[0]; if (x) b.items = { ...b.items, [s]: newItem(x.name) }; }
     // a rare jewel for the skills (of the bases without a radius, the one whose modifiers raise Balanced the most, its
     // stats added to the class start's) in every jewel socket of the tree, so the tree search weighs each socket with it
     const s0 = ctx.sumOf(b), J = { v: -Infinity };
@@ -884,7 +894,7 @@ export function initOpt(el, ctx) {
       let top = null, tv = by === 'value' ? now : 0;
       for (const x of BUFFS) {
         if (z.gems.some(y => y.name === x.name) || !usable(z, x.name)) continue;
-        const h = gemOf(x.name); if (reservation(h, sum, z) > room) continue;
+        const h = fitted(z, gemOf(x.name), sum); if (reservation(h, sum, z) > room) continue;
         z.gems.push(h); const y = f(); z.gems.pop();
         const v = by === 'value' ? y : y >= now * (1 - 1e-9) ? synergy(x, GEM[g.name]) : 0;
         if (by === 'value' ? above(v, tv) : v > tv) { tv = v; top = h; }
@@ -899,7 +909,7 @@ export function initOpt(el, ctx) {
       let top = null, tv = f();
       for (const x of BUFFS) {
         if (z.gems.some(y => y.name === x.name) || !usable(z, x.name)) continue;
-        const keep = z.items; z.gems.push(gemOf(x.name));
+        const keep = z.items; z.gems.push(fitted(z, gemOf(x.name)));
         try { for (const items of spiritRoom(z)) { z.items = items; const v = f(); if (above(v, tv)) { tv = v; top = [z.gems.at(-1), items]; } } } finally { z.gems.pop(); z.items = keep; }
         await breath(); if (me.stop) return null;
       }
@@ -913,7 +923,7 @@ export function initOpt(el, ctx) {
       let top = null, tv = now;
       for (const x of CURSES) {
         if (z.gems.some(y => y.name === x.name) || !usable(z, x.name)) continue;
-        const h = gemOf(x.name); z.gems.push(h); const y = f(); z.gems.pop();
+        const h = fitted(z, gemOf(x.name)); z.gems.push(h); const y = f(); z.gems.pop();
         if (above(y, tv)) { tv = y; top = h; }
       }
       if (!top) break;
