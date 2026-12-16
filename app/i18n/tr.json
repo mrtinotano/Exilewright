@@ -1210,5 +1210,7 @@
  "Only the passives that change this skill's numbers": "Yalnızca bu becerinin değerlerini değiştiren pasifler",
  "Click: clear the marks": "Tıkla: işaretleri temizle",
  "Any of its numbers": "Herhangi bir değeri",
- "Only the passives that change this number of the skill": "Yalnızca becerinin bu değerini değiştiren pasifler"
+ "Only the passives that change this number of the skill": "Yalnızca becerinin bu değerini değiştiren pasifler",
+ "If you allocate it (with the path: {0} points)": "Atarsan (yolla birlikte: {0} puan)",
+ "If you remove it (with what hangs from it: {0} points)": "Kaldırırsan (ona bağlı olanlarla: {0} puan)"
 }

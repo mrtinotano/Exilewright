@@ -1210,5 +1210,7 @@
  "Only the passives that change this skill's numbers": "Só as passivas que mudam os números desta habilidade",
  "Click: clear the marks": "Clique: limpar as marcas",
  "Any of its numbers": "Qualquer um dos seus números",
- "Only the passives that change this number of the skill": "Só as passivas que mudam este número da habilidade"
+ "Only the passives that change this number of the skill": "Só as passivas que mudam este número da habilidade",
+ "If you allocate it (with the path: {0} points)": "Se você alocar (com o caminho: {0} pontos)",
+ "If you remove it (with what hangs from it: {0} points)": "Se você remover (com o que depende dele: {0} pontos)"
 }

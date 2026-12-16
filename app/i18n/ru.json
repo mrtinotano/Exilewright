@@ -1210,5 +1210,7 @@
  "Only the passives that change this skill's numbers": "Только пассивные умения, меняющие числа этого умения",
  "Click: clear the marks": "Щелчок: снять отметки",
  "Any of its numbers": "Любое из его чисел",
- "Only the passives that change this number of the skill": "Только пассивные умения, меняющие это число умения"
+ "Only the passives that change this number of the skill": "Только пассивные умения, меняющие это число умения",
+ "If you allocate it (with the path: {0} points)": "Если взять (вместе с путём: {0} очк.)",
+ "If you remove it (with what hangs from it: {0} points)": "Если убрать (вместе с зависящими: {0} очк.)"
 }

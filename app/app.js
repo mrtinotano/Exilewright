@@ -1143,10 +1143,11 @@ function clickNode(id) {
 // What that click would change in the panel numbers and each skill's DPS. The level stays as it is, so only the
 // passives count (the planner's level follows the points spent). Kept while the same passive is under the mouse.
 const snap = b => { const sum = sumOf(b); return snapshot(b, sum, g => geo(g, sum, b)); };
-let impKey, impRows, impCond;
+let impKey, impRows, impCond, impPts;   // impPts: the passives the change takes or leaves (its path, what hangs from it)
 function nodeImpact(id) {
   const key = `${id} ${mode} ${rev}`;
-  if (key !== impKey) { const z = structuredClone(B()); toggle(z, id); impKey = key; impRows = diff(snap(B()), snap(z)); impCond = condImpact(B(), z, impRows); }
+  if (key !== impKey) { const z = structuredClone(B()); toggle(z, id); impKey = key; impRows = diff(snap(B()), snap(z)); impCond = condImpact(B(), z, impRows);
+    const all = x => [...x.nodes, ...x.ascNodes || [], ...x.set1 || [], ...x.set2 || []].length; impPts = Math.abs(all(z) - all(B())); }
   return impRows;
 }
 // what a change does while a state holds that the build does not say holds (b.conds): for each condition whose bonuses
@@ -1550,8 +1551,8 @@ function tipHtml(tip, id, n) {
   tip.innerHTML = `<div class="th">${esc(label(cq?.ks || cq?.over || cq?.named || op || n))}<small>${isRoot(id) ? t('Class start') : t(KIND[n.type])}${n.ascendancy ? ' · ' + esc(n.ascendancy) : ''}${sets.map(k => ' · ' + t('Set {0}', k)).join('')}</small></div>`
     + (lines.length ? `<div class="tb">${lines.map(esc).join('<br>')}</div>` : '')
     + (cq?.seed ? `<div class="disc">${esc(t('{0} changes this passive by its seed, which the game data does not show: it counts as it is.', by))}</div>` : '')
-    + (!lv && (cost || mine) ? (R => (R.length || !impCond.length ? impactHtml(t(mine ? 'If you remove it' : 'If you allocate it'), R) : '')
-      + impCond.map(([k, C]) => impactHtml(t(mine ? 'If you remove it' : 'If you allocate it') + ' · ' + t('If this holds: {0}', k), C)).join(''))(nodeImpact(id)) : '')
+    + (!lv && (cost || mine) ? (R => { const h = impPts > 1 ? t(mine ? 'If you remove it (with what hangs from it: {0} points)' : 'If you allocate it (with the path: {0} points)', impPts) : t(mine ? 'If you remove it' : 'If you allocate it');   // what the numbers count
+      return (R.length || !impCond.length ? impactHtml(h, R) : '') + impCond.map(([k, C]) => impactHtml(h + ' · ' + t('If this holds: {0}', k), C)).join(''); })(nodeImpact(id)) : '')
     + `<div class="tf">${n.type === 'attribute' ? t('Right click: Str / Dex / Int') + '<br>' : ''}${cq?.tell ? t('Right click: what it is in the game') + '<br>' : ''}${lv ? t(lvlNodes(b).includes(id) ? 'Taken by this level' : 'Click: take it at this level') : start ? t('Ascendancy start') : cost ? (forSet ? t(cost > 1 ? 'Click: allocate ({0} points of set {1})' : 'Click: allocate (1 point of set {1})', cost, mode) : t(cost > 1 ? 'Click: allocate ({0} points)' : 'Click: allocate (1 point)', cost)) : preview(id).length ? t('Click: start here')
       : mine ? t(OPTS[id] ? 'Click: pick its option, or remove it' : 'Click: remove') : forSet && !setOK(id) ? t('Cannot be allocated to a weapon set') : t('Cannot be allocated from here')}</div>`;
 }

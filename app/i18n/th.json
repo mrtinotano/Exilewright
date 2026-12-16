@@ -1210,5 +1210,7 @@
  "Only the passives that change this skill's numbers": "เฉพาะพาสซีฟที่เปลี่ยนค่าของสกิลนี้",
  "Click: clear the marks": "คลิก: ล้างเครื่องหมาย",
  "Any of its numbers": "ค่าใดก็ได้ของสกิล",
- "Only the passives that change this number of the skill": "เฉพาะพาสซีฟที่เปลี่ยนค่านี้ของสกิล"
+ "Only the passives that change this number of the skill": "เฉพาะพาสซีฟที่เปลี่ยนค่านี้ของสกิล",
+ "If you allocate it (with the path: {0} points)": "ถ้าเลือก (รวมเส้นทาง: {0} แต้ม)",
+ "If you remove it (with what hangs from it: {0} points)": "ถ้าเอาออก (รวมที่ต่อจากมัน: {0} แต้ม)"
 }
