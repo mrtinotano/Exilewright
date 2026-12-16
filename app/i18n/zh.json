@@ -1208,5 +1208,7 @@
  "If this holds: {0}": "條件成立時：{0}",
  "Nodes that change a skill…": "會改變技能的節點…",
  "Only the passives that change this skill's numbers": "只顯示會改變此技能數值的天賦",
- "Click: clear the marks": "點擊：清除標記"
+ "Click: clear the marks": "點擊：清除標記",
+ "Any of its numbers": "任一數值",
+ "Only the passives that change this number of the skill": "只顯示會改變技能此數值的天賦"
 }

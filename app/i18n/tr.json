@@ -1208,5 +1208,7 @@
  "If this holds: {0}": "Geçerliyse: {0}",
  "Nodes that change a skill…": "Bir beceriyi değiştiren düğümler…",
  "Only the passives that change this skill's numbers": "Yalnızca bu becerinin değerlerini değiştiren pasifler",
- "Click: clear the marks": "Tıkla: işaretleri temizle"
+ "Click: clear the marks": "Tıkla: işaretleri temizle",
+ "Any of its numbers": "Herhangi bir değeri",
+ "Only the passives that change this number of the skill": "Yalnızca becerinin bu değerini değiştiren pasifler"
 }

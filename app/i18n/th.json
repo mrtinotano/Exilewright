@@ -1208,5 +1208,7 @@
  "If this holds: {0}": "เมื่อเป็นจริง: {0}",
  "Nodes that change a skill…": "โหนดที่เปลี่ยนสกิล…",
  "Only the passives that change this skill's numbers": "เฉพาะพาสซีฟที่เปลี่ยนค่าของสกิลนี้",
- "Click: clear the marks": "คลิก: ล้างเครื่องหมาย"
+ "Click: clear the marks": "คลิก: ล้างเครื่องหมาย",
+ "Any of its numbers": "ค่าใดก็ได้ของสกิล",
+ "Only the passives that change this number of the skill": "เฉพาะพาสซีฟที่เปลี่ยนค่านี้ของสกิล"
 }

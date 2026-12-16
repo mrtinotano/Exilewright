@@ -218,9 +218,9 @@ function winRows(g, b, sum, s) {
   const geom = geoOf?.({ ...raw, supports: g.supports ?? raw.supports, ...g.sub && { part: g.sub } }, sum, b) || {};
   return skillWindow(windowStats(sub ? sub.s : s, b, geom, sub ? {} : { oh: offHand(raw, b, sum, s), spirit: reservation(raw, sum, b) }), sub ? sub.tab?.csd : SK.skills[g.name]?.csd).flatMap(w => w[2]);
 }
-// what the planner works out for g (its damage, its skills' included, and every row of its window), to tell whether
-// something changes it
-export const skillSig = (g, b, sum) => { const s = skill(g, b, sum); return JSON.stringify([damage(s, g, b, sum), winRows(g, b, sum, s).map(r => r[1])]); };
+// what the planner works out for g, by objective (score's keys): its damage ('dps', its skills' included) and every row of
+// its window ('w:<row id>', as shown), to tell what something changes
+export const skillVec = (g, b, sum) => { const s = skill(g, b, sum), v = { dps: damage(s, g, b, sum) }; for (const r of winRows(g, b, sum, s)) v['w:' + r[2]] = r[1]; return v; };
 // every row of g's skill window with a number is an objective of its own, "w:<row id>" (registered in OBJECTIVES here):
 // [{ key, label }]. A time, a cost or a reservation is better shorter (inv)
 const LESS = /Time$|Cooldown$|Reservation$|Delay|Interval|LifeLoss|Cost|Consumption|Spend/;

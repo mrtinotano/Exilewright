@@ -1208,5 +1208,7 @@
  "If this holds: {0}": "条件を満たすとき：{0}",
  "Nodes that change a skill…": "スキルを変えるノード…",
  "Only the passives that change this skill's numbers": "このスキルの数値を変えるパッシブのみ",
- "Click: clear the marks": "クリック：マークを消す"
+ "Click: clear the marks": "クリック：マークを消す",
+ "Any of its numbers": "そのいずれかの数値",
+ "Only the passives that change this number of the skill": "スキルのこの数値を変えるパッシブのみ"
 }

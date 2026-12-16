@@ -1208,5 +1208,7 @@
  "If this holds: {0}": "Если выполняется: {0}",
  "Nodes that change a skill…": "Узлы, меняющие умение…",
  "Only the passives that change this skill's numbers": "Только пассивные умения, меняющие числа этого умения",
- "Click: clear the marks": "Щелчок: снять отметки"
+ "Click: clear the marks": "Щелчок: снять отметки",
+ "Any of its numbers": "Любое из его чисел",
+ "Only the passives that change this number of the skill": "Только пассивные умения, меняющие это число умения"
 }

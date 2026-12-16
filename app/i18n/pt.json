@@ -1208,5 +1208,7 @@
  "If this holds: {0}": "Se valer: {0}",
  "Nodes that change a skill…": "Nós que mudam uma habilidade…",
  "Only the passives that change this skill's numbers": "Só as passivas que mudam os números desta habilidade",
- "Click: clear the marks": "Clique: limpar as marcas"
+ "Click: clear the marks": "Clique: limpar as marcas",
+ "Any of its numbers": "Qualquer um dos seus números",
+ "Only the passives that change this number of the skill": "Só as passivas que mudam este número da habilidade"
 }

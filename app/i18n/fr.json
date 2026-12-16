@@ -1208,5 +1208,7 @@
  "If this holds: {0}": "Si cela s’applique : {0}",
  "Nodes that change a skill…": "Nœuds qui modifient une compétence…",
  "Only the passives that change this skill's numbers": "Seuls les passifs qui modifient les valeurs de cette compétence",
- "Click: clear the marks": "Clic : effacer les marques"
+ "Click: clear the marks": "Clic : effacer les marques",
+ "Any of its numbers": "N'importe laquelle de ses valeurs",
+ "Only the passives that change this number of the skill": "Seuls les passifs qui modifient cette valeur de la compétence"
 }
