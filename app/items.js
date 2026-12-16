@@ -999,7 +999,9 @@ const prop = (k, v) => `<div class="prop">${t(k)}: <span>${v}</span></div>`;
 // one (ActiveSkillWeaponRequirement Non-Talisman Melee Weapon), its off hand a shield or such a one-handed weapon
 export const SQ_SLOTS = ['weapon', 'offhand', 'helmet', 'body', 'gloves', 'boots'];
 const SQ_HAND = 'Daggers|Claws|One Hand (Maces|Swords|Axes)|Flails|Spears', SQ_WEAPON = RegExp(`^(${SQ_HAND}|Two Hand (Maces|Swords|Axes)|Quarterstaves)$`), SQ_OFF = RegExp(`^(${SQ_HAND}|Bucklers|Targes|Crest Shields|Tower Shields)$`);
-export function initItems(el, getReal, changed, jewelSockets, snapOf0, tree, trade) {
+// condOf0(plain, [items, squire items], [items, squire items]): what a change of gear does while a state holds (app.js
+// condImpact): [[condition's name, rows]]
+export function initItems(el, getReal, changed, jewelSockets, snapOf0, tree, trade, condOf0) {
   // with the Squire picked, the tab edits its gear (b.squire.items) as if it were the build's own; its gains are those of
   // the build with that gear on the Squire (its skills' damage)
   let squire = false;
@@ -1009,6 +1011,7 @@ export function initItems(el, getReal, changed, jewelSockets, snapOf0, tree, tra
     set: (o, k, x) => { if (k === 'items') (o.squire ||= {}).items = x; else o[k] = x; return true; } })); return views.get(b); };
   const getBuild = () => sqOn() ? view(getReal()) : getReal();
   const snapOf = items => sqOn() ? snapOf0(getReal().items, items) : snapOf0(items);
+  const condOf = (a, z, plain) => condOf0 ? sqOn() ? condOf0(plain, [getReal().items, a], [getReal().items, z]) : condOf0(plain, [a], [z]) : [];
   const giant = () => tree().keystone_giants_blood || Object.values(getBuild().items || {}).some(it => uHas(it, 'can_wield_2h_axe_sword_mace_in_one_hand')), staffFocus = () => tree().can_equip_staff_with_focus;   // Giant's Blood, Instruments of Power
   // Waistgate: a life or mana flask in either flask slot
   const eitherFlask = () => uHas(getBuild().items?.belt, 'life_and_mana_flasks_can_be_equipped_in_either_slot'), FLASKS = ['flask1', 'flask2'];
@@ -1120,7 +1123,7 @@ export function initItems(el, getReal, changed, jewelSockets, snapOf0, tree, tra
         <div class="body"><div class="prop">${esc(base.class)} · ${t('level {0}', base.level)}</div>${reqs}${normal}${props}${impl ? '<hr>' + impl : ''}${expl ? '<hr>' + expl : ''}${fist}${socks}
         ${options.length ? `<hr><select data-slot="${slot}" data-act="add"><option value="">${uniq ? '+ ' + t('Desecrated') : t('+ Affix ({0}/{1} P, {2}/{1} S)', count('prefix'), MAX_AFFIX, count('suffix'))}</option>${options.map(a => {
           return `<option value="${a.id}" data-add>${a.affix === 'prefix' ? 'P' : 'S'} ${t('lv {0}', a.level)}${a.desecrated ? ' · ' + t('Desecrated') : ''} · ${esc(radLines(a, statLines(Object.fromEntries(a.stats.map(([id, lo, hi]) => [id, hi])))).join(' / '))}</option>`; }).join('')}</select>` : ''}
-      </div></div>${impactHtml(t('What this item adds'), diff(without, now))}${!sqOn() && trade?.can(slot) ? `<div class="imp likebuy"><div class="imph">${t('Gear on the trade site')}</div>
+      </div></div>${(R => { const C = condOf(rest, getBuild().items, R); return (R.length || !C.length ? impactHtml(t('What this item adds'), R) : '') + C.map(([k, X]) => impactHtml(t('What this item adds') + ' · ' + t('If this holds: {0}', k), X)).join(''); })(diff(without, now))}${!sqOn() && trade?.can(slot) ? `<div class="imp likebuy"><div class="imph">${t('Gear on the trade site')}</div>
         <div class="likelines"><small>${t('Modifiers it must have, at least as high as yours')}</small>${priceLines(it).filter(l => l.varies && l.text).map(l => { const k = String(l.hash ?? 'd:' + l.en);
           return `<label><input type="checkbox" data-act="likeline" data-k="${esc(k)}"${buy.skip.has(k) ? '' : ' checked'}> ${esc(l.text)}</label>`; }).join('')}</div><div class="likerow"><label>${t('Price up to')} <input type="number" min="0" data-act="likemax" value="${esc(buy.max)}" placeholder="—"></label>
         <select data-act="likecur" title="${esc(t('Currency of the price'))}">${trade.money().map(([c, n]) => `<option value="${esc(c)}"${c === buy.cur ? ' selected' : ''}>${esc(n)}</option>`).join('')}</select>

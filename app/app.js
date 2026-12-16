@@ -1151,16 +1151,20 @@ function nodeImpact(id) {
 }
 // what a change does while a state holds that the build does not say holds (b.conds): for each condition whose bonuses
 // it changes (a skill's conditional ones, calc.js out.when, as the Skills tab's Conditions; the character's, charConds),
-// the change with it ticked, but the rows it has anyway: [[condition key, rows]]. ponytail: a count (#PowerCharge) needs
-// a number, left out; 3 conditions at most
+// the change with it ticked, but the rows it has anyway: [[its name, rows]]. ponytail: a count (#PowerCharge) needs a
+// number, left out; 3 conditions at most
 function condImpact(b, z, plain) {
-  const sig = x => { const sum = sumOf(x), M = new Map(), put = (k, v) => M.set(k, (M.get(k) || '') + v);
-    for (const g of x.gems || []) for (const w of skill(g, x, sum).when || []) if (w.cond.every(c => /^(?:Actor)?Condition$|^Multiplier/.test(c.type))) for (const c of w.cond) put(condKey(c), JSON.stringify([g.name, w.stat, w.val, w.gem]));
-    for (const [k, key, to, n = 1] of charConds(sum)) put(key, JSON.stringify([k, sum[k] * n, to]));
+  const stat = new Map(), sig = x => { const sum = sumOf(x), M = new Map(), put = (k, v, st) => { M.set(k, (M.get(k) || '') + JSON.stringify(v)); if (st && !stat.has(k)) stat.set(k, st); };
+    for (const g of x.gems || []) for (const w of skill(g, x, sum).when || []) if (w.cond.every(c => /^(?:Actor)?Condition$|^Multiplier/.test(c.type))) for (const c of w.cond) put(condKey(c), [g.name, w.stat, w.val, w.gem], w.stat && { [w.stat]: w.val });
+    for (const [k, key, to, n = 1] of charConds(sum)) put(key, [k, sum[k] * n, to], { [k]: sum[k] });
     return M; };
+  // its name: the game's keyword (Bleeding), else the words of a modifier that counts with it ("24% increased Damage against
+  // Enemies with Fully Broken Armour")
+  const name = k => { const n = k.replace(/^enemy:/, ''), L = n.replace(/([a-z])([A-Z0-9])/g, '$1 $2') === termOf(n) && stat.has(k) && shownLines(stat.get(k))[0];
+    return L || condName(k); };
   const A = sig(b), Z = sig(z), same = r => JSON.stringify([r.label, r.txt, r.d]), P = new Set(plain.map(same)), on = (x, k) => ({ ...x, conds: { ...x.conds, [k]: true } });
   return [...new Set([...A.keys(), ...Z.keys()])].filter(k => k[0] !== '#' && !b.conds?.[k] && A.get(k) !== Z.get(k)).slice(0, 3)
-    .map(k => [k, diff(snap(on(b, k)), snap(on(z, k))).filter(r => !P.has(same(r)))]).filter(([, R]) => R.length);
+    .map(k => [name(k), diff(snap(on(b, k)), snap(on(z, k))).filter(r => !P.has(same(r)))]).filter(([, R]) => R.length);
 }
 // a condition key as the Skills tab's Conditions name it ("Enemies: Frozen")
 const condName = k => (k.startsWith('enemy:') ? t('Enemies') + ': ' : '') + termOf(k.replace(/^enemy:/, ''));
@@ -1500,7 +1504,7 @@ function tipHtml(tip, id, n) {
     + (lines.length ? `<div class="tb">${lines.map(esc).join('<br>')}</div>` : '')
     + (cq?.seed ? `<div class="disc">${esc(t('{0} changes this passive by its seed, which the game data does not show: it counts as it is.', by))}</div>` : '')
     + (!lv && (cost || mine) ? (R => (R.length || !impCond.length ? impactHtml(t(mine ? 'If you remove it' : 'If you allocate it'), R) : '')
-      + impCond.map(([k, C]) => impactHtml(t(mine ? 'If you remove it' : 'If you allocate it') + ' · ' + t('If this holds: {0}', condName(k)), C)).join(''))(nodeImpact(id)) : '')
+      + impCond.map(([k, C]) => impactHtml(t(mine ? 'If you remove it' : 'If you allocate it') + ' · ' + t('If this holds: {0}', k), C)).join(''))(nodeImpact(id)) : '')
     + `<div class="tf">${n.type === 'attribute' ? t('Right click: Str / Dex / Int') + '<br>' : ''}${cq?.tell ? t('Right click: what it is in the game') + '<br>' : ''}${lv ? t(lvlNodes(b).includes(id) ? 'Taken by this level' : 'Click: take it at this level') : start ? t('Ascendancy start') : cost ? (forSet ? t(cost > 1 ? 'Click: allocate ({0} points of set {1})' : 'Click: allocate (1 point of set {1})', cost, mode) : t(cost > 1 ? 'Click: allocate ({0} points)' : 'Click: allocate (1 point)', cost)) : preview(id).length ? t('Click: start here')
       : mine ? t(OPTS[id] ? 'Click: pick its option, or remove it' : 'Click: remove') : forSet && !setOK(id) ? t('Cannot be allocated to a weapon set') : t('Cannot be allocated from here')}</div>`;
 }
@@ -1844,7 +1848,9 @@ const sockets = () => [...sockOn(B())].filter(isSock).map((id, i) => ({ id, labe
 const renderItems = initItems($('items'), B, () => { keepSplit(); save(); renderSide(); },
   sockets,
   (items, sq) => snap({ ...B(), items, ...sq && { squire: { ...B().squire, items: sq } } }), treeSum,   // sq: the Squire's gear in its place
-  { can: slot => SEARCH_SLOTS.includes(slot) || slot.startsWith('jewel:'), map: drawSocket, show: id => showOnTree([id]), money: () => renderOpt.money(), tough: items => { const b = { ...B(), items }; return toughness(character(b, sumOf(b))); }, find: (...a) => renderOpt.better(...a), price: p => renderOpt.price(p), site: siteQuery, item: (league, l, state) => siteQuery(league, listingQuery(l, state)) });
+  { can: slot => SEARCH_SLOTS.includes(slot) || slot.startsWith('jewel:'), map: drawSocket, show: id => showOnTree([id]), money: () => renderOpt.money(), tough: items => { const b = { ...B(), items }; return toughness(character(b, sumOf(b))); }, find: (...a) => renderOpt.better(...a), price: p => renderOpt.price(p), site: siteQuery, item: (league, l, state) => siteQuery(league, listingQuery(l, state)) },
+  (plain, A, Z) => { const mk = (items, sq) => ({ ...B(), items, ...sq && { squire: { ...B().squire, items: sq } } });   // the gear's change while a state holds
+    return condImpact(mk(...A), mk(...Z), plain); });
 const renderSkills = initSkills($('skills'), $('skillPanel'), B, () => { save(); renderSide(); }, treeSum, addGem, geo, () => builds[vsId] && vsId !== cur && { b: builds[vsId], sum: sumOf(builds[vsId]) });
 useGeo(geo);
 useExtra((s, g, b, sum) => { const x = extras(s, g, b, sum); if (!x) return null;
