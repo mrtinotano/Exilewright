@@ -644,7 +644,7 @@ export function parseItem(text) {
   if (raw.some(corruptLine)) item.corrupted = true;   // kept with the item (its share text says so; Atziri's Soul Core of Vitality, corrupted jewels and charms count it)
   return { item, slots: base.slots, missed: [...im.missed, ...ex.missed, ...left.map(l => tagged.get(l))].filter(l => !noise(l)),
     name: head[0] && !NAMED.has(strip(head[0])) ? head[0] : '', unidentified: raw.some(l => UNID.test(l)),
-    rarity: rarityWord(raw[ri].split(/[:：]/)[1]), ilvl: itemLevel(text), corrupted: raw.some(corruptLine),
+    rarity: rarityWord(raw[ri].split(/[:：]/)[1]), ilvl: itemLevel(text), corrupted: !!item.corrupted,
     mirrored: raw.includes('Mirrored'), sanctified: raw.includes('Sanctified'),   // note: English text only (META)
     sockets: socketsOf(item, raw.map(l => l.match(/^Rune:\s*(.+)$/)?.[1]).filter(Boolean), raw.map(l => l.match(/^[^:：]+[:：]\s*(S(?:\s+S)*)\s*$/)?.[1].split(/\s+/).length).find(Boolean) || 0) };
 }
