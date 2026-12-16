@@ -405,7 +405,7 @@ export function initScene(el, api) {
   // A wall stops you, the enemies and projectiles. note: its size and look are the scene's; areas, beams, chains, leaps and
   // dashes stop at it too (inSight, wallCut); enemies go round it (roundWalls)
   const WALL = { w: .6, h: 2.4, min: .3, max: 4 }, DKEY = 'poe2scene:dungeon', wallMat = new THREE.MeshStandardMaterial({ color: 0x6b6258, roughness: .95 }), wallBox = new THREE.BoxGeometry(1, 1, 1), wallFade = Object.assign(wallMat.clone(), { transparent: true, opacity: .25, depthWrite: false });   // one between the camera and you: seen through, as the game does
-  let walls = [], drawing = false, drag = null, dungeonOn = false;
+  let walls = [], drawing = false, drag = null, dungeonOn = false, stayDead = false;   // stayDead: a dungeon whose monsters do not come back (the test map, as a map in the game)
   // a wall's box from its line a → b and its width w (m: a mesh, the wall's or the drawing's ghost)
   function shape(m, a, b, w) { const l = Math.hypot(b.x - a.x, b.z - a.z); m.scale.set(w, WALL.h, l + w); m.position.set((a.x + b.x) / 2, WALL.h / 2, (a.z + b.z) / 2); m.rotation.y = Math.atan2(b.x - a.x, b.z - a.z); }
   function addWall(a, b, w = WALL.w) {
@@ -439,9 +439,9 @@ export function initScene(el, api) {
     writeKey(DKEY, dungeonNow());
   }
   const dungeonNow = () => ({ walls: walls.map(w => [w.a.x, w.a.z, w.b.x, w.b.z, w.w].map(round2)),
-      foes: dummies.filter(d => !d.visage).map(d => ({ id: d.mon.id, x: round2(d.home.x), z: round2(d.home.z), level: d.level, attack: d.atk?.key || null, rarity: d.rarity || null, mods: d.modKey ? d.modKey.split(',') : [] })) });
+      foes: dummies.filter(d => !d.visage).map(d => ({ id: d.mon.id, x: round2(d.home.x), z: round2(d.home.z), level: d.level, attack: d.atk?.key || null, rarity: d.rarity || null, mods: d.modKey ? d.modKey.split(',') : [] })), ...stayDead && { once: true } });
   function loadDungeon(D = readKey(DKEY)) {   // what the storage (or a saved dungeon) has is data: numbers within the room, monsters the game has
-    D = D && typeof D === 'object' ? D : {}; const num = v => typeof v === 'number' && isFinite(v) && Math.abs(v) <= ROOM + 5, str = v => typeof v === 'string' ? v : null;
+    D = D && typeof D === 'object' ? D : {}; stayDead = D.once === true; const num = v => typeof v === 'number' && isFinite(v) && Math.abs(v) <= ROOM + 5, str = v => typeof v === 'string' ? v : null;
     for (const w of Array.isArray(D.walls) ? D.walls.slice(0, 200) : []) if (Array.isArray(w) && (w.length === 4 || w.length === 5) && w.every(num)) addWall({ x: w[0], z: w[1] }, { x: w[2], z: w[3] }, clamp(w[4] ?? WALL.w, WALL.min, WALL.max));
     for (const f of Array.isArray(D.foes) ? D.foes.slice(0, MAXE) : []) {
       const m = f && enemy(str(f.id)); if (!m || !num(f.x) || !num(f.z)) continue;
@@ -451,7 +451,8 @@ export function initScene(el, api) {
     dungeonOn = true;
   }
   // another of your dungeons in place of this one
-  function setDungeon(D) { dungeonOn = false; [...walls].forEach(dropWall); wipe(); loadDungeon(D); keepDungeon(); api.onDungeon?.(); }
+  function setDungeon(D) { dungeonOn = false; [...walls].forEach(dropWall); wipe(); loadDungeon(D); keepDungeon(); api.onDungeon?.();
+    const s = Array.isArray(D?.start) && D.start.map(Number); if (s && s.every(v => isFinite(v) && Math.abs(v) <= ROOM)) { pp.x = s[0]; pp.z = s[1]; goal = null; } }   // where you begin it (the test map's)
   function heal() { const c = sheet(); me.maxL = c.life || 0; me.maxE = c.es || 0; me.maxM = c.mana || 0; me.life = me.maxL; me.es = me.maxE; me.mana = me.maxM; me.rage = me.boast = me.rhythm = me.fervour = me.finality = 0; me.hexes = me.prev = me.whisp = me.drain = null; me.manaLog = null; me.armCut = me.armBroken = 0; me.hurt = -9; me.widow = 0; me.esHurt = me.esRech = null; me.ward = me.maxW = c.ward || 0;
     Object.assign(me, { ord: 0, scrap: 0, stance: null, cyc: null, forged: 0, viper: null, wounds: [], slams: 0, owls: 0, owlT: 0, mount: 0, mountUntil: 0, flame: 0, vol: 0, volPower: null, jade: 0, jadeIn: null, jadeOn: null, seeds: 0, locust: 0, pinn: null, iron: 0, heat: 0, heatLock: 0, angAt: time, requiem: 0, fpAt: null, sight: 0, kaom: null, calamity: null, chayula: null, demon: null, rifts: [], incs: [], bark: [], arctic: 0, motes: {}, moteT: 0, wind: 0, travAt: {}, voltAt: {}, st: {}, mag: {}, burn: {}, flam: [], leech: noLeech(), bar: {}, lock: {}, stuns: [], fl: [null, null], drink: [], cc: [null, null, null], cu: [], guard: 0, quill: undefined, runes: [], tplates: 0, mimics: [], fuel: {}, fuelAt: {}, inf: {}, infUsed: -99, glory: {}, gloryAt: {}, aff: { fire: 0, cold: 0, lightning: 0 }, affAt: {}, sealAt: {} }); }
   // Rage (calc.js rageOf): Berserk's part only while it is on; gaining any holds off its loss for the delay
@@ -17796,7 +17797,7 @@ export function initScene(el, api) {
       if (d.corpse > 0) {
         d.fall = Math.min(1, d.fall + dt * 3.5); f.upper.rotation.x = -1.42 * ease(d.fall); f.upper.rotation.z = 0;
         if ((d.corpse -= dt) <= 0) { d.back = 1; f.group.visible = false; fx.emit(10, { p: { x: d.pos.x, y: .2, z: d.pos.z }, r: .5, v: .5, up: 1, life: .7, size: .5, grow: 2, c: 'dust', smoke: true, a: .35 }); }
-      } else if ((d.back -= dt) <= 0) revive(d);
+      } else if (!stayDead && (d.back -= dt) <= 0) revive(d);
       return;
     }
     if (st.pin > 0 && st.pin <= dt && d.unpin) { inflict(d, 'maim', d.unpin.S, 1, null, { dur: d.unpin.s }); d.unpin = null; }
@@ -19460,13 +19461,15 @@ export function initScene(el, api) {
   // round a point their aggro range away (a sunflower's seeds, a body apart), coming at you as in the Simulator.
   // Your dungeon, buffs and place are put back after. Its chances the same every time (a seeded Math.random), so two
   // builds are told apart by what they do, not by luck. ponytail: the skills that last kept up in the order of the build, no other weaving
-  function trial(i, foes, max) {
+  function trial(i, foes, max, map) {   // map: a dungeon to clear (app.js testMap), you at its start
     const R0 = Math.random; let seed = 1; Math.random = () => ((seed = seed * 16807 % 2147483647) - 1) / 2147483646;   // Park-Miller
     const D = dungeonNow(), at = { x: pp.x, z: pp.z }, on = new Set(Object.keys(tog)), d = 1 / 30;
     const toggles = () => slots().filter(j => base(j)?.P.toggle);
     const safe = f => { try { f(); } catch (e) { if (e.message !== lastErr) { lastErr = e.message; console.error('scene:', e); } } };   // as the loop does
     dungeonOn = false; [...walls].forEach(dropWall); wipe(); cache.clear(); shC.at = -99; safe(reset); pp.x = pp.z = 0; goal = held = null;
     try {
+    if (map) { loadDungeon(map); dungeonOn = false; pp.x = map.start?.[0] || 0; pp.z = map.start?.[1] || 0; }   // not kept as yours
+    stayDead = true;   // the dead stay dead (yours back with your dungeon)
     for (const [m, L, r, n] of foes) for (let k = 0; k < n; k++) {
       const a = k * 2.39996, w = Math.sqrt(k) * SIM.body * 2.5, far = (m.aggro || 60) / 10;
       const e = place(Math.sin(a) * w, far + Math.cos(a) * w, m, L); if (e) arm(e, L, null, r, []);
@@ -19474,14 +19477,16 @@ export function initScene(el, api) {
     for (const j of toggles()) if (!tog[base(j).name]) press(j);
     const last = {}, lasts = (j, e) => { const B = base(j); return B && (objs.some(o => !o.dead && o.name === B.name) || [e.curse, ...e.hexes || []].some(c => c?.name === B.name && c.s > 0) || time - (last[j] ?? -99) < Math.max(1, durOf(B))); };   // its object, its curse on the enemy, its duration
     const keep = slots().filter(j => { const B = base(j), tg = B ? api.info(B.g).gem?.tags || [] : []; return j !== i && B && !B.P.toggle && !(B.P.stages && B.P.channel) && ['plant', 'duration', 'curse'].some(x => tg.includes(x)); });
-    let t = 0, j = i;
+    const shot = p => { const n = Math.ceil(dist(pp, p) / .5); for (let k = 1; k < n; k++) if (wallAt({ x: pp.x + (p.x - pp.x) * k / n, z: pp.z + (p.z - pp.z) * k / n }, .3)) return false; return true; };   // no wall's thickness on the way (inSight is its line)
+    let t = 0, j = i, was = null, idle = 0; const skip = new Map();   // idle: the seconds its target has gone unhurt (out of reach at a wall's end): then another for 3 s, which moves you round
     for (; base(i) && t < max && dummies.some(e => !e.dead); t += d) {
-      const e = nearest(pp, 1, () => true)[0] || dummies.find(x => !x.dead);
+      const ok = x => !(skip.get(x) > t), e = nearest(pp, 1, ok)[0] || dummies.filter(x => !x.dead && ok(x)).sort((a, b) => dist(a.pos, pp) - dist(b.pos, pp))[0] || dummies.find(x => !x.dead);   // the nearest in sight, else the nearest
       bot = e;
       const due = cd - d * slowed() <= 0;   // step uses the held skill this frame
       if (due) j = keep.find(k => !lasts(k, e)) ?? i;
+      idle = was && was[0] === e && e.life + e.es >= was[1] ? idle + d : 0; was = [e, e.life + e.es]; if (idle > 3) { skip.set(e, t + 3); idle = 0; }
       const S = base(j), R = S.P.melee || S.kind === 'slam' ? strikeR(S) : SIM.castRange;
-      goal = dist(e.pos, pp) > R ? { x: e.pos.x, z: e.pos.z } : null; held = goal ? null : { i: j, key: null };
+      goal = dist(e.pos, pp) > R || !shot(e.pos) ? { ...roundWalls(pp, { x: e.pos.x, z: e.pos.z }, SIM.body) } : null; held = goal ? null : { i: j, key: null };
       if (!goal && due && j !== i) last[j] = time;
       time += d; safe(() => step(d));
     }

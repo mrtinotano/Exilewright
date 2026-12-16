@@ -1220,5 +1220,10 @@
  "The gear does not bring the resistances where they have to be (75%, chaos 50%): {0}.": "장비로 저항이 필요한 수치(75%, 카오스 50%)에 도달하지 않습니다: {0}.",
  "Gone over again {0} times once made (the tree's ways shortened and the passives that gave the least, then the gear and the supports): Balanced +{1}.": "완성 후 {0}회 재검토(트리 경로 단축, 효과가 가장 적은 패시브 제거, 이후 장비와 보조 젬): 균형 +{1}.",
  "{0} in a jewel socket: the tree also grows from another class start, {1} passives fewer on the way.": "주얼 슬롯에 {0}: 트리가 다른 클래스 시작 지점에서도 뻗어 나가며, 경로상 패시브가 {1}개 줄어듭니다.",
- "Unique jewels, each in the socket where it gives the most: {0}.": "고유 주얼, 각각 가장 효과가 큰 슬롯에: {0}."
+ "Unique jewels, each in the socket where it gives the most: {0}.": "고유 주얼, 각각 가장 효과가 큰 슬롯에: {0}.",
+ "Changed after that test, to kill faster: {0}.": "이 시험 후 더 빨리 처치하도록 변경: {0}.",
+ "Testing the build on the Simulator's test map…": "시뮬레이터의 시험 지도에서 빌드를 시험하는 중…",
+ "Simulator test on {0} ({1} monsters, its boss among them, area level {2}): cleared in {3} s.": "{0}에서 시뮬레이터 시험(몬스터 {1}마리, 우두머리 포함, 지역 레벨 {2}): {3}초에 정리.",
+ "Test map: {0}": "시험 지도: {0}",
+ "A real map's packs and its boss, at the level of the waystone picked (else the highest): it takes the place of this dungeon": "실제 지도의 무리와 우두머리, 고른 경로석의 레벨(없으면 가장 높은 것)로: 이 던전을 대신합니다"
 }

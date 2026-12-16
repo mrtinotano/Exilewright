@@ -1220,5 +1220,10 @@
  "The gear does not bring the resistances where they have to be (75%, chaos 50%): {0}.": "Снаряжение не доводит сопротивления до нужного (75%, хаос 50%): {0}.",
  "Gone over again {0} times once made (the tree's ways shortened and the passives that gave the least, then the gear and the supports): Balanced +{1}.": "Пересмотрено {0} раз(а) после создания (пути по дереву сокращены, убраны пассивки с наименьшей пользой, затем снаряжение и поддержки): Баланс +{1}.",
  "{0} in a jewel socket: the tree also grows from another class start, {1} passives fewer on the way.": "{0} в гнезде для самоцвета: дерево растёт и от стартовой точки другого класса, на {1} пассивок меньше по пути.",
- "Unique jewels, each in the socket where it gives the most: {0}.": "Уникальные самоцветы, каждый в гнезде, где он даёт больше всего: {0}."
+ "Unique jewels, each in the socket where it gives the most: {0}.": "Уникальные самоцветы, каждый в гнезде, где он даёт больше всего: {0}.",
+ "Changed after that test, to kill faster: {0}.": "Изменено после этой проверки, чтобы убивать быстрее: {0}.",
+ "Testing the build on the Simulator's test map…": "Проверка билда на тестовой карте Симулятора…",
+ "Simulator test on {0} ({1} monsters, its boss among them, area level {2}): cleared in {3} s.": "Проверка в Симуляторе на {0} ({1} монстров, включая босса, уровень области {2}): зачищено за {3} с.",
+ "Test map: {0}": "Тестовая карта: {0}",
+ "A real map's packs and its boss, at the level of the waystone picked (else the highest): it takes the place of this dungeon": "Группы монстров и босс настоящей карты, на уровне выбранного путевого камня (иначе самого высокого): заменяет это подземелье"
 }

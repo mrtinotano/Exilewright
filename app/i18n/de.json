@@ -1220,5 +1220,10 @@
  "The gear does not bring the resistances where they have to be (75%, chaos 50%): {0}.": "Die Ausrüstung bringt die Widerstände nicht dorthin, wo sie sein müssen (75 %, Chaos 50 %): {0}.",
  "Gone over again {0} times once made (the tree's ways shortened and the passives that gave the least, then the gear and the supports): Balanced +{1}.": "Überarbeitungsdurchgänge nach der Erstellung: {0} (die Wege im Baum verkürzt und die Passiven, die am wenigsten brachten, dann Ausrüstung und Unterstützungen): Ausgewogen +{1}.",
  "{0} in a jewel socket: the tree also grows from another class start, {1} passives fewer on the way.": "{0} in einem Juwelensockel: Der Baum wächst auch von einem anderen Klassenstart aus, {1} Passive weniger auf dem Weg.",
- "Unique jewels, each in the socket where it gives the most: {0}.": "Einzigartige Juwelen, jedes im Sockel, in dem es am meisten bringt: {0}."
+ "Unique jewels, each in the socket where it gives the most: {0}.": "Einzigartige Juwelen, jedes im Sockel, in dem es am meisten bringt: {0}.",
+ "Changed after that test, to kill faster: {0}.": "Nach diesem Test geändert, um schneller zu töten: {0}.",
+ "Testing the build on the Simulator's test map…": "Der Build wird auf der Testkarte des Simulators getestet …",
+ "Simulator test on {0} ({1} monsters, its boss among them, area level {2}): cleared in {3} s.": "Simulatortest auf {0} ({1} Monster, sein Boss darunter, Gebietsstufe {2}): in {3} s geräumt.",
+ "Test map: {0}": "Testkarte: {0}",
+ "A real map's packs and its boss, at the level of the waystone picked (else the highest): it takes the place of this dungeon": "Die Rudel und der Boss einer echten Karte, auf der Stufe des gewählten Wegsteins (sonst des höchsten): sie ersetzt diesen Dungeon"
 }

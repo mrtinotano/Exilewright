@@ -1406,6 +1406,27 @@ map_bosses = sorted({(life_of[varieties[k]['Id']], varieties[k]['Id']) for x in 
                      for k in world[x['WorldArea']]['Bosses_MonsterVarietiesKeys'] if varieties[k]['Id'] in life_of})
 map_pack = {'size': round(sum((packs[i]['MinCount'] + packs[i]['MaxCount']) / 2 + sum(packs[i]['AdditionalCounts'] or []) for i in map_ids) / len(map_ids), 2),
             'monster': next(k for k, _ in in_maps.most_common() if k in life_of), 'boss': map_bosses[len(map_bosses) // 2][1]}
+# the Simulator's test map: one real map, its packs (EndGameMaps MonsterPacks: the monsters of MonsterPackEntries by their
+# Weight, as many as Min/MaxCount on average, and its AdditionalMonsters by AdditionalCounts) and its boss (WorldAreas
+# Bosses); of the maps whose monsters the app has, the one whose boss has the middle life
+ent_w = {}
+for x in load('MonsterPackEntries'):
+    if x['MonsterVarietiesKey'] is not None:
+        ent_w.setdefault(x['MonsterPacksKey'], []).append([varieties[x['MonsterVarietiesKey']]['Id'], x['Weight']])
+run_maps = []
+for x in load('EndGameMaps'):
+    w = x['WorldArea'] is not None and world[x['WorldArea']]
+    if not w or not named(w) or not x['MonsterPacks']:
+        continue
+    bs = [varieties[k]['Id'] for k in w['Bosses_MonsterVarietiesKeys'] if varieties[k]['Id'] in life_of]
+    ps = [{'monsters': [m for m in ent_w.get(pi, []) if m[0] in life_of and m[1] > 0], 'count': (packs[pi]['MinCount'] + packs[pi]['MaxCount']) / 2,
+           'extra': [[varieties[k]['Id'], n] for k, n in zip(packs[pi]['AdditionalMonsters'], packs[pi]['AdditionalCounts'] or []) if varieties[k]['Id'] in life_of and n]} for pi in x['MonsterPacks']]
+    ps = [q for q in ps if q['monsters'] or q['extra']]
+    if bs and ps:
+        run_maps.append((life_of[bs[0]], w['Id'], x['WorldArea'], ps, bs[0]))
+run_maps.sort(key=lambda r: (r[0], r[1]))
+_r = run_maps[len(run_maps) // 2]
+map_run = {'name': plain(world[_r[2]]['Name']), **tr(load_langs('WorldAreas'), _r[2]), 'packs': _r[3], 'boss': _r[4]}
 with open(os.path.join(OUT, 'monsters.json'), 'w', encoding='utf8') as f:
     json.dump({
         # a monster merged into one of the same numbers: its id -> that one's, for a build that saved it before (a patch that
@@ -1462,7 +1483,8 @@ with open(os.path.join(OUT, 'monsters.json'), 'w', encoding='utf8') as f:
         # the build creator's test in the Simulator: a map's pack, as many monsters as the maps' packs have on average
         # (MonsterPacks Min/MaxCount and AdditionalCounts), of the monster in the most of them (MonsterPackEntries), and
         # the map boss (WorldAreas Bosses of the maps) with the middle life of them all
-        'map': {'tiers': [map_tiers[k] for k in sorted(map_tiers)], 'mods': list(map_mods.values()), 'pack': map_pack},
+        # and the Simulator's test map (map_run)
+        'map': {'tiers': [map_tiers[k] for k in sorted(map_tiers)], 'mods': list(map_mods.values()), 'pack': map_pack, 'run': map_run},
     }, f, ensure_ascii=False, separators=(',', ':'))
 print(f'monsters.json {len(monsters)} monsters ({sum(1 for m in monsters if m.get("boss"))} bosses), {len(mskills)} skills')
 

@@ -25022,6 +25022,20 @@
    "class": "Targes"
   },
   {
+   "name": "Runeforged Aureate Targe",
+   "name_es": "Targe dorado forjado con runas",
+   "name_pt": "Tarja Áureo Runiforjado",
+   "name_fr": "Targe aurifère runeforgée",
+   "name_de": "Runengeschmiedete Goldene Tartsche",
+   "name_ru": "Руннокованый золочёный тарджет",
+   "name_ja": "ルーンフォージの金色のタージ",
+   "name_ko": "룬벼림 금빛 타지",
+   "name_th": "Runeforged Aureate Targe",
+   "name_zh": "符鍛鍍金圓盾",
+   "name_tr": "<if:possessive>{Ründövümlü Yaldızlı Targesi}<else>{Ründövümlü Yaldızlı Targe}",
+   "class": "Targes"
+  },
+  {
    "name": "Runeforged Grand Targe",
    "name_es": "Targe grandioso forjado con runas",
    "name_pt": "Tarja Imponente Runiforjado",

@@ -1085,6 +1085,43 @@ export function initOpt(el, ctx) {
       why.passes[0] = pass; if (split) why.split = split.saved; split = null;
       if (v < v0 * 1.01) break;
     }
+    // a partner the build ends up not needing (what it causes no longer raises Balanced): out
+    for (const [n, K] of [...why.partners]) {
+      const keep = { gems: z.gems, conds: z.conds }, v0 = f();
+      z.gems = z.gems.filter(h => h.name !== n); z.conds = Object.fromEntries(Object.entries(z.conds || {}).filter(([k]) => !K.includes(k)));
+      if (above(v0, f())) Object.assign(z, keep); else why.partners = why.partners.filter(x => x[0] !== n);
+    }
+    // the Simulator's test (ctx.trial, app.js trialOf: the seconds g takes to clear the test map, its packs and its boss): a
+    // player makes a build that clears the packs as well as it kills the bosses, and the calculation weighs one enemy. For
+    // each skill listed, the support that adds the least in place of the one whose test is the fastest,
+    // of the 12 that keep the most of its Balanced (70% at least); then each buff the same way, within the Spirit; kept when
+    // the test is 3% faster and the mana still lasts. ponytail: one support and one buff swapped at a time, the test with g held
+    const trialRun = () => ctx.trial?.(z, z.gems.indexOf(g)) || null, tq = r => r?.map > 0 ? r.map : Infinity;
+    let r0 = null; const swaps = [];
+    if (ctx.trial && !me.stop) { veil.say(t('Testing the build on the Simulator\'s test map…')); await breath(); r0 = trialRun(); }
+    for (const h of r0 ? D : []) {
+      const sum = ctx.sumOf(z), v0 = balOf(z, sum, h), d0 = dryOf(z).length; if (!h.supports.length || !(v0 > 0)) continue;
+      const i = h.supports.map((_, j) => [j, balOf(z, sum, { ...h, supports: h.supports.filter((_, k) => k !== j) })]).sort((p, q) => q[1] - p[1])[0][0];
+      const rest = h.supports.filter((_, k) => k !== i), B = await bestSupports({ b: z, g: h, sum, rate: x => balOf(z, sum, x), sockets: 1, stop: () => me.stop, tick: breath });
+      if (me.stop) return null; if (B.error) continue;
+      const fam = new Set(z.gems.flatMap(o => o === h ? rest : o.supports).flatMap(n => [n, ...GEM[n]?.family || []])), types = typeSets(h.name, metaAdds(z, h));
+      const fits = now => now.every(n => fitsGem(GEM[n], types.map(ts => new Set([...ts, ...now.flatMap(m => m === n ? [] : GEM[m].adds || [])]))));
+      const capOk = c => !B.cap || !c || B.cap[c] - rest.filter(n => colour(GEM[n]) === c).length >= 1, at = n => h.supports.map((x, k) => k === i ? n : x);
+      const cands = B.fit.filter(n => n !== h.supports[i] && GEM[n] && !fam.has(n) && !GEM[n].family.some(x => fam.has(x)) && fits([...rest, n]) && capOk(colour(GEM[n])))
+        .map(n => [n, balOf(z, sum, { ...h, supports: at(n) })]).filter(([, v]) => v >= .7 * v0).sort((p, q) => q[1] - p[1]).slice(0, 12);
+      const was = h.supports; let top = null, tt = tq(r0) * .97;
+      for (const [n] of cands) { h.supports = at(n); const r = dryOf(z).length <= d0 ? trialRun() : null; h.supports = was; if (tq(r) < tt) { tt = tq(r); top = [n, r]; } await breath(); if (me.stop) return null; }
+      if (top) { swaps.push([was[i], top[0]]); h.supports = at(top[0]); r0 = top[1]; }
+    }
+    for (const [n] of r0 ? [...why.buffs] : []) {
+      const i = z.gems.findIndex(h => h.name === n), old = z.gems[i], sum = ctx.sumOf(z), v0 = f(), d0 = dryOf(z).length;
+      const opts = BUFFS.filter(x => !z.gems.some(y => y.name === x.name) && usable(z, x.name)).map(x => { const h = fitted(z, gemOf(x.name), sum); z.gems[i] = h; const ok = roomOf(z) >= 0 && dryOf(z).length <= d0, v = f(); z.gems[i] = old; return ok && v >= .7 * v0 ? [h, v] : null; })
+        .filter(Boolean).sort((p, q) => q[1] - p[1]).slice(0, 8);
+      let top = null, tt = tq(r0) * .97;
+      for (const [h] of opts) { z.gems[i] = h; const r = trialRun(); z.gems[i] = old; if (tq(r) < tt) { tt = tq(r); top = [h, r]; } await breath(); if (me.stop) return null; }
+      if (top) { z.gems[i] = top[0]; r0 = top[1]; swaps.push([n, top[0].name]); why.buffs = why.buffs.map(x => x[0] === n ? [top[0].name, 'trial'] : x); }
+    }
+    why.trial = r0 && { r: r0, swaps };
     // the mana has to last: one whose regeneration and leech still do not cover a skill's cost is not kept by Surprise me!
     // (another skill is tried); the build creator keeps it and says so
     const sum = ctx.sumOf(z), dry = dryOf(z);
@@ -1100,7 +1137,7 @@ export function initOpt(el, ctx) {
   }
   // what the build creator made and why, in the build's notes: how it plays, and each choice with the numbers it was made
   // by (the planner's: damage × toughness, Balanced, as the searches weigh it)
-  function explain(z, { weapons, ascs, buffs, curses = [], partners = [], metas = [], passes, split, gs, D, g, F, pick, dry, held = [] }) {
+  function explain(z, { weapons, ascs, buffs, curses = [], partners = [], metas = [], passes, split, gs, D, g, F, pick, dry, held = [], trial = null }) {
     const sum = ctx.sumOf(z), asc = ctx.ascs.find(a => a.name === z.asc), cls = tn(asc.class_names) || asc.class, name = n => tn(GEM[n]);
     const now = F(z), lost = y => now > 0 ? (now - F({ ...z, ...y })) / now : 0;   // what the build loses without something
     const pc = x => fmt(x * 100, Math.abs(x) < .01 ? 1 : 0) + '%', N = id => tn(ctx.N[id]), list = L => L.join(', ');
@@ -1129,6 +1166,9 @@ export function initOpt(el, ctx) {
       P.push(t('Put {0} in {1}: what your skills do against {2} fills its Energy and it triggers it{3}.', name(n), name(m), foe()?.name || '', x > 0 ? ` +${pc(x)}` : '')); }
     for (const [n, K] of partners) { const x = lost({ gems: z.gems.filter(h => h.name !== n), conds: Object.fromEntries(Object.entries(z.conds || {}).filter(([k]) => !K.includes(k))) });
       P.push(t('Use {0} too: it causes what the build counts on ({1}){2}. It is ticked in the Conditions of the Skills tab.', name(n), list(stateTerms(K).length ? stateTerms(K) : K.map(k => termOf(k.replace(/^enemy:|^#/, '')))), x > 0 ? ` +${pc(x)}` : '')); }
+    if (trial) { const { r, swaps } = trial, sec = x => fmt(x, x < 10 ? 1 : 0);
+      P.push(t('Simulator test on {0} ({1} monsters, its boss among them, area level {2}): cleared in {3} s.', r.foes.name, r.foes.n, r.foes.level, sec(r.map)));
+      if (swaps.length) P.push(t('Changed after that test, to kill faster: {0}.', list(swaps.map(([a, b]) => `${name(a)} → ${name(b)}`)))); }
     P.push(t('Character: {0}.', list(['life', 'es', 'armour', 'evasion', 'res', 'move'].map(k => [k, score(k, z, sum)]).filter(([, v]) => v > 0).map(([k, v]) => `${t(OBJECTIVES[k].label)} ${fmt(v, 0)}${OBJECTIVES[k].unit || ''}`))));
     const il = stateTerms(held);
     if (held.length) P.push(t('Counted as while you fight: the skills just used, and enemies with the ailments their hits inflict{0}. They are ticked in the Conditions of the Skills tab: untick what does not hold.', il.length ? ` (${list(il)})` : ''));

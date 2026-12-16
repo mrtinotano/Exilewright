@@ -1220,5 +1220,10 @@
  "The gear does not bring the resistances where they have to be (75%, chaos 50%): {0}.": "Ekipman dirençleri olması gereken yere getirmiyor (%75, kaos %50): {0}.",
  "Gone over again {0} times once made (the tree's ways shortened and the passives that gave the least, then the gear and the supports): Balanced +{1}.": "Yapıldıktan sonra {0} kez gözden geçirildi (ağaçtaki yollar kısaltıldı ve en az katkı veren pasifler çıkarıldı, sonra ekipman ve destekler): Dengeli +{1}.",
  "{0} in a jewel socket: the tree also grows from another class start, {1} passives fewer on the way.": "Bir mücevher yuvasında {0}: ağaç başka bir sınıfın başlangıç noktasından da büyür, yol üzerinde {1} pasif daha az.",
- "Unique jewels, each in the socket where it gives the most: {0}.": "Eşsiz mücevherler, her biri en çok katkı verdiği yuvada: {0}."
+ "Unique jewels, each in the socket where it gives the most: {0}.": "Eşsiz mücevherler, her biri en çok katkı verdiği yuvada: {0}.",
+ "Changed after that test, to kill faster: {0}.": "Bu testten sonra daha hızlı öldürmek için değiştirildi: {0}.",
+ "Testing the build on the Simulator's test map…": "Yapı Simülatörün test haritasında deneniyor…",
+ "Simulator test on {0} ({1} monsters, its boss among them, area level {2}): cleared in {3} s.": "{0} üzerinde Simülatör testi ({1} canavar, boss'u dahil, bölge seviyesi {2}): {3} sn'de temizlendi.",
+ "Test map: {0}": "Test haritası: {0}",
+ "A real map's packs and its boss, at the level of the waystone picked (else the highest): it takes the place of this dungeon": "Gerçek bir haritanın grupları ve boss'u, seçilen yoltaşının seviyesinde (yoksa en yükseği): bu zindanın yerini alır"
 }

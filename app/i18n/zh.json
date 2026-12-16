@@ -1220,5 +1220,10 @@
  "The gear does not bring the resistances where they have to be (75%, chaos 50%): {0}.": "裝備無法讓抗性達到應有的數值（75%，混沌 50%）：{0}。",
  "Gone over again {0} times once made (the tree's ways shortened and the passives that gave the least, then the gear and the supports): Balanced +{1}.": "完成後再檢視 {0} 次（縮短天賦樹的路徑並移除效益最低的天賦，再重新選擇裝備與輔助寶石）：平衡 +{1}。",
  "{0} in a jewel socket: the tree also grows from another class start, {1} passives fewer on the way.": "{0} 置於珠寶插槽：天賦樹也能從另一個職業起點延伸，途中少 {1} 個天賦。",
- "Unique jewels, each in the socket where it gives the most: {0}.": "傳奇珠寶，各自放在效益最大的插槽：{0}。"
+ "Unique jewels, each in the socket where it gives the most: {0}.": "傳奇珠寶，各自放在效益最大的插槽：{0}。",
+ "Changed after that test, to kill faster: {0}.": "依此測試更換，以更快擊殺：{0}。",
+ "Testing the build on the Simulator's test map…": "正在模擬器的測試地圖上測試此流派…",
+ "Simulator test on {0} ({1} monsters, its boss among them, area level {2}): cleared in {3} s.": "模擬器測試於{0}（{1} 隻怪物，含其首領，區域等級 {2}）：{3} 秒清空。",
+ "Test map: {0}": "測試地圖：{0}",
+ "A real map's packs and its boss, at the level of the waystone picked (else the highest): it takes the place of this dungeon": "真實地圖的怪物群與首領，以所選換界石的等級（否則最高）：取代此地城"
 }

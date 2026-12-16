@@ -1220,5 +1220,10 @@
  "The gear does not bring the resistances where they have to be (75%, chaos 50%): {0}.": "O equipamento não leva as resistências aonde precisam estar (75%, caos 50%): {0}.",
  "Gone over again {0} times once made (the tree's ways shortened and the passives that gave the least, then the gear and the supports): Balanced +{1}.": "Passadas de revisão depois de feita: {0} (os caminhos da árvore encurtados e as passivas que menos davam, depois o equipamento e os suportes): Equilibrado +{1}.",
  "{0} in a jewel socket: the tree also grows from another class start, {1} passives fewer on the way.": "{0} num encaixe de joia: a árvore cresce também a partir de outro início de classe, {1} passivas a menos no caminho.",
- "Unique jewels, each in the socket where it gives the most: {0}.": "Joias únicas, cada uma no encaixe onde mais rende: {0}."
+ "Unique jewels, each in the socket where it gives the most: {0}.": "Joias únicas, cada uma no encaixe onde mais rende: {0}.",
+ "Changed after that test, to kill faster: {0}.": "Alterado após esse teste, para matar mais rápido: {0}.",
+ "Testing the build on the Simulator's test map…": "Testando a build no mapa de teste do Simulador…",
+ "Simulator test on {0} ({1} monsters, its boss among them, area level {2}): cleared in {3} s.": "Teste no Simulador em {0} ({1} monstros, incluindo seu chefe, nível de área {2}): limpo em {3} s.",
+ "Test map: {0}": "Mapa de teste: {0}",
+ "A real map's packs and its boss, at the level of the waystone picked (else the highest): it takes the place of this dungeon": "Os grupos e o chefe de um mapa real, no nível da pedra-guia escolhida (senão a mais alta): ocupa o lugar desta masmorra"
 }

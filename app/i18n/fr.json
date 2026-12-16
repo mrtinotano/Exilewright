@@ -1220,5 +1220,10 @@
  "The gear does not bring the resistances where they have to be (75%, chaos 50%): {0}.": "L'équipement n'amène pas les résistances là où elles doivent être (75 %, chaos 50 %) : {0}.",
  "Gone over again {0} times once made (the tree's ways shortened and the passives that gave the least, then the gear and the supports): Balanced +{1}.": "Passes de révision une fois faite : {0} (les chemins de l'arbre raccourcis et les passifs qui apportaient le moins, puis l'équipement et les soutiens) : Équilibré +{1}.",
  "{0} in a jewel socket: the tree also grows from another class start, {1} passives fewer on the way.": "{0} dans une châsse de joyau : l'arbre part aussi d'un autre départ de classe, {1} passifs de moins en chemin.",
- "Unique jewels, each in the socket where it gives the most: {0}.": "Joyaux uniques, chacun dans la châsse où il apporte le plus : {0}."
+ "Unique jewels, each in the socket where it gives the most: {0}.": "Joyaux uniques, chacun dans la châsse où il apporte le plus : {0}.",
+ "Changed after that test, to kill faster: {0}.": "Changé après ce test, pour tuer plus vite : {0}.",
+ "Testing the build on the Simulator's test map…": "Test du build sur la carte de test du Simulateur…",
+ "Simulator test on {0} ({1} monsters, its boss among them, area level {2}): cleared in {3} s.": "Test du Simulateur sur {0} ({1} monstres, dont son boss, niveau de zone {2}) : nettoyée en {3} s.",
+ "Test map: {0}": "Carte de test : {0}",
+ "A real map's packs and its boss, at the level of the waystone picked (else the highest): it takes the place of this dungeon": "Les groupes et le boss d'une vraie carte, au niveau de la pierre de téléportation choisie (sinon la plus haute) : elle remplace ce donjon"
 }

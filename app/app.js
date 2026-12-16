@@ -366,17 +366,34 @@ const skillDmg = g => { let s = dmgCache.get(g); if (!s) dmgCache.set(g, s = ski
 const simCd = new WeakMap(), simDmg = g => { const s = skillDmg(g), k = mapSelf['map_player_cooldown_speed_+%_final']; if (!k || !s?.cooldown) return s;
   let o = simCd.get(s); if (o?.k !== k) simCd.set(s, o = { k, s: { ...s, cooldown: s.cooldown / Math.max(.01, 1 + k / 100) } }); return o.s; };
 let scene3d;
-// The Simulator's test of a build for the build creator (scene.js trial): a map's pack and a map boss (monsters.json
-// map.pack) at the highest waystone's level, the seconds each takes its skill i, a boss not dead in its minute at the
-// rate it lost its life ({ pack, boss, deaths, foes: the monsters and their level }). Synchronous: the open build is back before anything else runs
+// The Simulator's test map (monsters.json map.run): one real map's packs, as many monsters as its packs have, and its boss,
+// at area level L, as a dungeon of yours ({ walls, foes, start: where you begin, name }). note: the layout (three lanes,
+// eight packs, the boss at the end of the last) and how close a pack's monsters stand are the scene's own: the game's
+// map layouts and how many packs a map has are not in its files
+const TEST_PACKS = [[-14, -20], [0, -20], [14, -20], [14, 0], [0, 0], [-14, 0], [-14, 20], [2, 20]];
+function testMap(L) {
+  const R = MAP.run; if (!R?.packs?.length) return null;
+  const foes = [];
+  TEST_PACKS.forEach(([x, z], k) => {
+    const P = R.packs[k % R.packs.length], n = P.monsters.length ? Math.round(P.count) : 0, tot = P.monsters.reduce((s, m) => s + m[1], 0);
+    const ids = [...Array(n).keys()].map(j => { let w = (j + .5) / n * tot; return (P.monsters.find(m => (w -= m[1]) < 0) || P.monsters.at(-1))[0]; })   // by their weights
+      .concat(P.extra.flatMap(([id, c]) => Array(c).fill(id)));
+    ids.forEach((id, j) => foes.push({ id, x: x + Math.sin(j * 2.39996) * Math.sqrt(j) * 1.6, z: z + Math.cos(j * 2.39996) * Math.sqrt(j) * 1.6, level: L, rarity: 'normal' }));
+  });
+  foes.push({ id: R.boss, x: 22, z: 22, level: L, rarity: 'unique' });
+  return { walls: [[-30, -10, 14, -10, .6], [-14, 10, 30, 10, .6]], foes, start: [-25, -22], once: true, name: tn(R) };   // once: its monsters do not come back
+}
+const testLevel = () => (sceneCfg.map && MAP.tiers[sceneCfg.map.tier - 1]?.level) || MAP.tiers.at(-1)?.level || 1;
+// The Simulator's test of a build for the build creator (scene.js trial): the test map at the highest waystone's level,
+// the seconds its skill i takes to clear it, one not cleared in 3 minutes at the rate it went ({ map, deaths, foes: the
+// map's name, its monsters, their level }). Synchronous: the open build is back before anything else runs
 function trialOf(b, i) {
-  const P = MAP.pack, L = MAP.tiers.at(-1)?.level || 1, pack = P && enemy(P.monster), boss = P && enemy(P.boss);
-  if (!pack || !boss || !scene3d) return null;
+  const L = MAP.tiers.at(-1)?.level || 1, M = testMap(L);
+  if (!M || !scene3d) return null;
   trialB = b; dmgCache.clear();
   try {
-    const p = scene3d.trial(i, [[pack, L, 'normal', Math.round(P.size)]], 30), q = scene3d.trial(i, [[boss, L, 'unique', 1]], 60);
-    const time = r => r.left ? r.t / Math.max(.01, 1 - r.left) : r.t;
-    return { pack: time(p), boss: time(q), deaths: p.deaths + q.deaths, foes: { pack, n: Math.round(P.size), boss, level: L } };
+    const r = scene3d.trial(i, [], 180, M);
+    return { map: r.left ? r.t / Math.max(.01, 1 - r.left) : r.t, deaths: r.deaths, foes: { name: M.name, n: M.foes.length, level: L } };
   } finally { trialB = null; dmgCache.clear(); }
 }
 function renderSceneSkills() {
@@ -537,6 +554,7 @@ $('sceneSkills').onclick = e => {
   if (en === 'walls') return scene3d.drawing(!scene3d.drawing());
   if (en === 'nowalls') return scene3d.clearWalls();
   if (en === 'dsave') return saveDungeon();
+  if (en === 'testmap') { const M = testMap(testLevel()); return M && scene3d.dungeon(M); }
   if (en === 'dload' || en === 'ddel') { const L = dungeons(), x = L[+e.target.dataset.i]; if (!x) return;
     if (en === 'dload') return scene3d.dungeon(x.d);
     L.splice(+e.target.dataset.i, 1); put(DGN_KEY, L); return renderDungeon(); }
@@ -1763,6 +1781,7 @@ enWrap.addEventListener('keydown', e => { if (e.target.id === 'dgName' && e.key 
 function renderDungeon() {
   const on = !!scene3d?.drawing(), n = scene3d?.walls() || 0, L = dungeons();
   $('sceneDungeon').innerHTML = `<h3>${t('Dungeon')} <small class="note">${t('{0} walls', fmt(n))}</small></h3>
+    <div class="en-btns"><button data-en="testmap" title="${esc(t('A real map\'s packs and its boss, at the level of the waystone picked (else the highest): it takes the place of this dungeon'))}">${t('Test map: {0}', esc(tn(MAP.run) || ''))}</button></div>
     <div class="en-btns"><button data-en="walls" class="${on ? 'on' : ''}">${on ? t('Drawing: drag in the scene') : t('Draw walls')}</button>
       ${n ? `<button data-en="nowalls">${t('Remove walls')}</button>` : ''}</div>
     <div class="dg-save"><input id="dgName" type="text" maxlength="40" placeholder="${esc(t('Dungeon name'))}" autocomplete="off" spellcheck="false"><button data-en="dsave">${t('Save this dungeon')}</button></div>

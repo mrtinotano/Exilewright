@@ -1220,5 +1220,10 @@
  "The gear does not bring the resistances where they have to be (75%, chaos 50%): {0}.": "装備で耐性が必要な値（75%、混沌50%）に届きません：{0}。",
  "Gone over again {0} times once made (the tree's ways shortened and the passives that gave the least, then the gear and the supports): Balanced +{1}.": "作成後に{0}回見直し（ツリーの経路を短縮し、効果の小さいパッシブを外してから装備とサポートを再選択）：バランス +{1}。",
  "{0} in a jewel socket: the tree also grows from another class start, {1} passives fewer on the way.": "ジュエルソケットに{0}：ツリーは別のクラスの開始地点からも伸び、途中のパッシブが{1}個減ります。",
- "Unique jewels, each in the socket where it gives the most: {0}.": "ユニークジュエル（それぞれ最も効果の大きいソケットに）：{0}。"
+ "Unique jewels, each in the socket where it gives the most: {0}.": "ユニークジュエル（それぞれ最も効果の大きいソケットに）：{0}。",
+ "Changed after that test, to kill faster: {0}.": "このテストの後、より速く倒すために変更：{0}。",
+ "Testing the build on the Simulator's test map…": "シミュレーターのテストマップでビルドをテストしています…",
+ "Simulator test on {0} ({1} monsters, its boss among them, area level {2}): cleared in {3} s.": "{0}でのシミュレーターテスト（モンスター{1}体、ボスを含む、エリアレベル{2}）：{3}秒でクリア。",
+ "Test map: {0}": "テストマップ：{0}",
+ "A real map's packs and its boss, at the level of the waystone picked (else the highest): it takes the place of this dungeon": "実在するマップの群れとボス。選んだウェイストーンのレベル（なければ最高）で、このダンジョンと置き換わります"
 }

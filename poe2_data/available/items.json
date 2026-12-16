@@ -52853,6 +52853,58 @@
    }
   },
   {
+   "name": "Runeforged Aureate Targe",
+   "name_es": "Targe dorado forjado con runas",
+   "name_pt": "Tarja Áureo Runiforjado",
+   "name_fr": "Targe aurifère runeforgée",
+   "name_de": "Runengeschmiedete Goldene Tartsche",
+   "name_ru": "Руннокованый золочёный тарджет",
+   "name_ja": "ルーンフォージの金色のタージ",
+   "name_ko": "룬벼림 금빛 타지",
+   "name_th": "Runeforged Aureate Targe",
+   "name_zh": "符鍛鍍金圓盾",
+   "name_tr": "<if:possessive>{Ründövümlü Yaldızlı Targesi}<else>{Ründövümlü Yaldızlı Targe}",
+   "class": "Targes",
+   "slots": [
+    "offhand"
+   ],
+   "level": 57,
+   "domain": 1,
+   "tags": [
+    "armour",
+    "default",
+    "karui_basetype",
+    "runeforged",
+    "shield",
+    "str_dex_armour",
+    "str_dex_shield",
+    "targe"
+   ],
+   "implicits": [
+    "BucklerImplicitDisplayParry1"
+   ],
+   "armour": {
+    "armour": 89,
+    "evasion": 81,
+    "energy_shield": 0,
+    "movement_speed_%": -150,
+    "ward": 63
+   },
+   "block": 25,
+   "img": "Art/2DItems/Offhand/Shields/Shield10.dds",
+   "size": [
+    2,
+    3
+   ],
+   "flask": null,
+   "weapon": null,
+   "spirit": null,
+   "req": {
+    "str": 45,
+    "dex": 45
+   }
+  },
+  {
    "name": "Runeforged Empyreal Crest Shield",
    "name_es": "Escudo heráldico empíreo forjado con runas",
    "name_pt": "Escudo-brasão Empíreo Runiforjado",
