@@ -1254,6 +1254,7 @@ export function initScene(el, api) {
     if (d.dead || d.imm[a] > 0 || sheet().noEleAil && !S.src && ['ignite', 'chill', 'freeze', 'shock'].includes(a)) return;   // Plaguefinger: no elemental ailments of yours
     if (sheet().noImmob && !/minion|totem/.test(S?.src || '') && ['freeze', 'stun', 'electrocute', 'pin'].includes(a)) return;   // The Prisoner's Manacles: cannot Immobilise
     if (a === 'poison' && !S.src && sheet().blindPoison && !S.dmg?.sum?.cannot_inflict_blind) d.st.blind = BLIND.time;   // Murkshaft: Blind when you poison
+    if (a === 'poison' && !S.src && !d.pustule) toxicOn(d);
     if (a === 'ignite' && d.oil > time) { d.oil = 0; if (d.oilSlow) d.oilSlow.until = time; later(0, () => { if (d.st.ignite > 0) d.st.expo = Math.max(d.st.expo || 0, d.st.ignite); }); }   // Covered in Oil, Ignited: the Oil gone, its Exposure as long as the Ignite
     if (o) { if (a === 'chill' && d.st.freeze > 0) return; if (a === 'freeze') d.st.chill = 0; }
     else if (a === 'freeze') {   // freeze builds up over several cold hits
@@ -4045,7 +4046,7 @@ export function initScene(el, api) {
   function pustules(S, c, h) {
     const st = S.dmg.stats, n = sh(S).projectiles || 1, spread = (st.active_skill_base_secondary_area_of_effect_radius || 0) / 10, X = partOf(S, Object.keys(S.dmg.parts || {})[0]);
     const v = (st['active_skill_projectile_speed_+%_variation_final'] || 0) / 100, sp = (S.G?.speed || SIM.projSpeed) * (S.dmg?.projSpeed || 1), H = 9;
-    const most = (st['toxic_pustule_max_burst_damage_+%_final_from_stored_poison'] || 0) * (st['toxic_pustule_burst_1%_more_damage_per_x_stored_poison'] || 0);   // what it stores at its most
+    const most = st.toxic_pustule_poison_damage_taken_for_max_damage_and_area_bonus || 0;   // the poison taken for its most
     lob(fx.arrow(TGRO.arrow), h, V(h.x, H, h.z), H / sp, 0, () => {}, { aim: true, trail: TGRO.arrow });
     for (let k = 0; k < n; k++) {
       const a = rnd(TAU), r = Math.sqrt(rnd()) * spread, q = { x: c.x + Math.cos(a) * r, z: c.z + Math.sin(a) * r };
@@ -4062,7 +4063,7 @@ export function initScene(el, api) {
           },
           tick: (dt, e) => {
             presence(e);
-            const pd = e.pd + (e.overgrown ? (st.pustules_grow_as_though_dealing_X_poison_damage_per_minute_when_wet || 0) / 60 : 0);
+            const pd = e.pd + (e.overgrown ? (st.pustules_grow_as_though_taking_X_additional_poison_damage_per_minute_when_overgrown || 0) / 60 : 0);
             if (pd) e.s += stores(st, e, pd, dt);
             mat.emissiveIntensity = .25 + (most ? Math.min(1, e.stored / most) : 0) * 1.2 + Math.sin(e.s * 4) * .05;   // its pulse, brighter as it stores
           },
@@ -4638,9 +4639,9 @@ export function initScene(el, api) {
       for (const d of inside(p, X.A)) if (!seen.has(d)) { seen.add(d); hit(d, X); }
     } });
   }
-  // a Toxic Pustule stores the poison dealt to its enemy; poisoned, its time runs out faster (1% per its amount of the
-  // poison per minute); it bursts for 1% more damage per its amount stored and +0.1 m per its amount, up to their most
-  // (Poison Spores' explosion stats, as their names read)
+  // a Toxic Pustule stores the poison dealt to its enemy: it detonates 1% faster per its amount of poison damage taken, and
+  // bursts for more damage and a larger radius up to their most once the enemy has taken its amount (the skill's stats, as
+  // the game words them: "Pustules have maximum bonus to damage and radius once target has taken {0} total damage from Poison")
   function pustule(d, dt) {
     const U = d.pustule, st = U.st, pd = d.st.poison > 0 && d.burn.poison ? d.burn.poison.dps : 0;
     U.left -= dt + stores(st, U, pd, dt);
@@ -4652,10 +4653,19 @@ export function initScene(el, api) {
     say(t('{0} detonates', U.X.label), 'poison');
     if (TD) { tdBurst(c, U.X.A + B.r); area(c, U.X.A + B.r, X); } else boom(c, U.X.A + B.r, X);
   }
-  // stores the poison per second pd for dt; returns the extra time it runs out
-  function stores(st, U, pd, dt) { U.stored += pd * dt; return dt * pd * 60 / (st['toxic_pustule_duration_expires_1%_faster_per_x_stored_poison_damage_multiplied_by_sixty'] || Infinity) / 100; }
-  const burst = (st, n) => ({ more: 1 + Math.min(st['toxic_pustule_max_burst_damage_+%_final_from_stored_poison'] || 0, n / (st['toxic_pustule_burst_1%_more_damage_per_x_stored_poison'] || Infinity)) / 100,
-    r: Math.min(st['toxic_pustule_max_additional_burst_base_radius_+'] || 0, n / (st['toxic_pustule_burst_base_radius_+1_per_x_stored_poison'] || Infinity)) / 10 });
+  // Toxic Pustules (a Conquerors' modifier: "Trigger Toxic Pustule when you Poison an enemy", the skill it grants): within
+  // its cooldown, your poisoning an enemy with none attaches one to it
+  function toxicOn(d) {
+    const j = byName('Toxic Pustules'), X = j >= 0 && base(j), D = X?.dmg;
+    if (!D || !spend({ id: 'Toxic Pustules', cooldown: D.cooldown, uses: D.uses })) return;
+    d.pustule = { X: { ...X, src: 'trigger', mult: 1, gm: 1, spent: 0 }, st: D.stats, left: X.shape?.detonate ?? D.stats.base_skill_detonation_time / 1000, stored: 0 };
+    say(X.label, 'poison');
+  }
+  // stores the poison per second pd for dt; returns the extra time it runs out (1% faster per its amount taken, the stat in millidamage)
+  function stores(st, U, pd, dt) { U.stored += pd * dt; return dt * U.stored / ((st['toxic_pustule_duration_expires_1%_faster_per_x_poison_millidamage_taken'] || Infinity) / 1000) / 100; }
+  // note: the bonus grows in step with the poison taken up to that amount (the game says only "grants up to")
+  const burst = (st, n) => { const k = Math.min(1, n / (st.toxic_pustule_poison_damage_taken_for_max_damage_and_area_bonus || Infinity));
+    return { more: 1 + (st['toxic_pustule_max_burst_damage_+%_final_from_stored_poison'] || 0) * k / 100, r: (st['toxic_pustule_max_additional_burst_base_radius_+'] || 0) * k / 10 }; };
   // Shockchain Arrow (its text): its hit on an enemy with a lightning ailment (Shock or Electrocution) releases its
   // shockwave (its part, 2.5 m) and Chains its more times towards nearby targets, each Chaining hit releasing a shockwave
   // too; it Consumes the Shock of those it hits (not Electrocution). After the final Chain it lodges in the ground there
