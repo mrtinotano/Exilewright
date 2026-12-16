@@ -3,7 +3,7 @@
 // what the calculation (calc.js) says is best, so they only see what the planner calculates: a passive or support
 // whose effect is conditional or not modelled counts as nothing.
 // No DOM here: optview.js is the screen, app.js owns the build.
-import { skill, ailChanceOf, usedBy, curseLimit, character, attributes, supportKnown, metaAdds, subDamage, subsOf, dotSum, typeSets, fitsGem, skillWindow, windowStats, offHand, reservation } from './calc.js';
+import { skill, ailDot, ailChanceOf, usedBy, curseLimit, character, attributes, supportKnown, metaAdds, subDamage, subsOf, dotSum, typeSets, fitsGem, skillWindow, windowStats, offHand, reservation } from './calc.js';
 import { typical, hitChanceExact, playerTakes, K, TYPES, enemyTakes, playerHitChance } from './enemies.js';
 import { profile } from './skillfx.js';
 import { SK } from './skilldata.js';
@@ -178,7 +178,9 @@ export const perUse = (g, s, b) => subsOf(g, s).filter(y => y.s.dps != null && !
   : PART_STATE[y.key]?.some(k => b?.conds?.['enemy:' + STATE_COND[k]]) ? [{ ...y, w: Math.min(1, 1 / (s.speed || 1)), on: PART_STATE[y.key] }] : []);
 export const damage = (s, g, b, sum) => { if (g?.all) { const v = [null, ...subsOf(g, s).map(y => y.key)].map(k => damage(s, { ...g, all: false, sub: k || undefined }, b, sum)).filter(d => d > 0);
     return v.length ? Math.exp(v.reduce((t, d) => t + Math.log(d), 0) / v.length) : null; }
-  const x = g?.sub && subsOf(g, s).find(y => y.key === g.sub)?.s, z = x || s, dot = dotSum(z), F = FOE();
+  // the skill's damage over time with what its hits' damaging ailments keep on the enemy (calc.js ailDot: Poison, Ignite,
+  // Bleeding), for a skill with uses a second (a part the gem sets off is counted per hit)
+  const x0 = g?.sub && subsOf(g, s).find(y => y.key === g.sub)?.s, z0 = x0 || s, ad = z0.dps != null ? ailDot(z0, b, sum) : {}, withAd = y => ({ ...y, dot: Object.entries(ad).reduce((d, [k, n]) => ({ ...d, [k]: (d[k] || 0) + n }), { ...y.dot }) }), x = x0 && withAd(x0), z = x || withAd(s), dot = dotSum(z), F = FOE();
   if (z.noUse) return null;
   if (z.dps == null && !dot) return x ? x.perHit ?? null : subDamage(s)?.v ?? null;
   const L = !F && lowered(b, sum), vs = y => F ? versus(y, cursedFoe(F.st, b, sum)) : L ? versus(y, L) : (y.dps || 0) + dotSum(y), own = vs({ ...z, dps: (z.dps || 0) * stateMore(z, b, F) });

@@ -2293,6 +2293,27 @@ export function ailUptime(s, b, a) {
   } else { p = ailChanceOf(s, b, a); dur = a === 'shock' ? (G.BaseShockDuration || 0) * (A.shockTime || 1) : (s.ignite?.duration || 0) * (A.igniteTime || 1); }
   return p > 0 ? 1 - Math.pow(1 - p, (s.speed || 0) * dur) : 0;
 }
+// the damaging ailments s's hits keep on one enemy, per second by element (the planner's, as ailUptime: its uses a
+// second, one hit a use, its mean roll, no critical hits): Ignite (its own per second, the strongest stays: by its
+// uptime), Poison (physical and chaos) and Bleeding (physical) at the game's % of the hit a minute (GameConstants), their
+// magnitude, by the chance to inflict them: one at a time by its uptime, or as many as are inflicted within their
+// duration up to their limit (the tree's "+1 Poison", Splinter of Lorrata's any number). As the Simulator's ailDps.
+// ponytail: an average hit's, not the strongest of those inflicted; Aggravated Bleeding's double is not in
+export function ailDot(s, b, sum = {}) {
+  const A = s.ail || {}, H = s.hits || {}, n = s.speed || 0, out = {};
+  const avg = els => els.reduce((t, e) => t + (H[e] ? (H[e][0] + H[e][1]) / 2 : 0), 0);
+  const keep = (p, dur, most) => p <= 0 || !dur ? 0 : most === 1 ? 1 - Math.pow(1 - p, n * dur) : Math.min(most, p * n * dur);
+  if (s.ignite && !A.never?.ignite) { const el = s.ignite.chaos ? 'chaos' : 'fire'; out[el] = (out[el] || 0) + (s.ignite.perSecond[0] + s.ignite.perSecond[1]) / 2 * (A.igniteEffect || 1) * ailUptime(s, b, 'ignite'); }
+  const stacks = A.noPoisonLimit ? Infinity : (1 + (sum.number_of_additional_poison_stacks || 0)) * (sum.double_number_of_poison_you_can_inflict ? 2 : 1);
+  const burst = a => a === 'poison' && s.part?.burst_poison_duration_ms;   // Poisonburst Arrow: its burst poisons for sure, for its own base duration (scene.js pbaBurst)
+  for (const [a, el, from, most] of [['poison', 'chaos', ['physical', 'chaos'], stacks], ['bleed', 'physical', ['physical'], 1]]) {
+    const p = burst(a) ? 1 : Math.min(1, (A[a] || 0) * (A.ailChance || 1) / 100), dps = avg(from) * (MON_K[a + '_per_minute'] || 0) / 6000 * (A[a + 'Effect'] || 1);
+    if (dps > 0 && !A.never?.[a]) out[el] = (out[el] || 0) + dps * keep(p, (burst(a) ? burst(a) / 1000 : MON_K[a + '_duration'] || 0) * (A[a + 'Time'] || 1), most);
+  }
+  return out;
+}
+console.assert((d => Math.abs(d.chaos - 30 * 1.5 * MON_K.poison_per_minute / 6000 * MON_K.poison_duration) < 1e-9)(ailDot({ speed: 1, hits: { physical: [10, 30], chaos: [10, 10] }, ail: { poison: 100, poisonEffect: 1.5, noPoisonLimit: true } }, {})),
+  'ailDot: every poison inflicted within its duration, at its magnitude');
 // one hand's numbers (h: main_hand, off_hand, spell, secondary: the game's prefixes)
 function hand(P, s, b, h) {
   const A = s.ail || {}, G = MON_K.game || {}, H = s.hits || {}, thr = estMonster(b?.level || 1, 'AilmentThreshold') || 1, other = h === 'secondary' ? 'other' : h;
