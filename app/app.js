@@ -3,7 +3,7 @@ import { initScene } from './scene.js';
 import { profile, chips } from './skillfx.js';
 import { statLines, shownLines, NAMES } from './stats.js';
 import { renderChar, skillTip } from './charpanel.js';
-import { condKey, charConds, useSumOf, overSpirit, condsIn, gemName, withConds, skill, withSupports, character, attributes, recovery, snapshot, QUESTS, questPick, questStats, requiredLevel, spentOf, skillStats, auraStats, linkMetas, usedBy, byHand, reservation, rageOf, ailmentDefence, inc, GEM, actGem, actData, tributeOf, subsOf, dealt, gemStats, typeSets, fitsGem } from './calc.js';
+import { condKey, charConds, useSumOf, overSpirit, condsIn, gemName, withConds, skill, withSupports, character, attributes, recovery, snapshot, QUESTS, questPick, questStats, requiredLevel, spentOf, pointsOf, skillStats, auraStats, linkMetas, usedBy, byHand, reservation, rageOf, ailmentDefence, inc, GEM, actGem, actData, tributeOf, subsOf, dealt, gemStats, typeSets, fitsGem } from './calc.js';
 import { PLACED, enemy, search as findEnemies, enemyStats, attacksOf, attackOf, versusPlayer, versusEnemy, RARITIES, rarityOf, MON_MODS, MAP, setMap, mapPlayer } from './enemies.js';
 import { SLOTS, SQ_SLOTS, initItems, overAffixes, slotOpen, gearStats, wornItems, statsOf, radiusOf, itemView, setNames, flaskOf, charmOf, swapSet, pieceDef, isQuiver, isFocus, baseOf, known, parseItem, newItem, wear, keep as stashItem, slotType, itemNames, parseWaystone, formsOf, radiusNamed, socketStats, SOCKETABLES, CHAKRA, rollable, itemParts } from './items.js';
 import { initSkills, supportText, useExtra, tabName } from './skills.js';
@@ -334,7 +334,7 @@ function renderStats() {
   const pending = b.nodes.filter(id => N[id].type === 'attribute' && !(b.attrs || {})[id]).length; // game text always says "+5", so count them
   const points = spentOf(b);
   // Manual: the level typed in the panel or imported with the build; Auto: the one the points need (Path of Building 2)
-  const need = requiredLevel(points);
+  const need = requiredLevel(points - pointsOf(b));   // the ascendancy's granted points need no level
   b.level = b.lvl || need;
   const sum = treeSum();   // after the level: the campaign rewards counted by default go by it
   renderPoints(b); skillList(); if ($("treeFind").value || $('treeSkill').value) search();   // ascendancy may have changed what is visible
@@ -777,7 +777,7 @@ const ascPaid = b => b.ascNodes.filter(id => !N[id]?.option).length;
 function renderPoints(b) {
   const box = (label, used, total, m, tip) => `<${m == null ? 'div' : `button data-mode="${m}"`} class="${m === mode ? 'on' : ''}${used > total ? ' over' : ''}" title="${tip}"${m ? ` style="--set:${SET_COL[m]}"` : ''}>${label}<b>${used} / ${total}</b></${m == null ? 'div' : 'button'}>`;
   $('treePts').innerHTML =
-    box(t('Tree'), spentOf(b), TOTAL.tree, 0, t('Click: allocate normal points (99 from levels + 24 from quests; weapon set points are some of them)'))
+    box(t('Tree'), spentOf(b), TOTAL.tree + pointsOf(b), 0, t('Click: allocate normal points (99 from levels + 24 from quests; weapon set points are some of them)'))
     + box(t('Ascendancy'), ascPaid(b), TOTAL.asc, null, t('Ascendancy points (4 trials × 2)'))
     + box(t('Set 1'), setOf(b, 1).length, TOTAL.set, 1, t('Click: allocate points to weapon set {0} (the panel stats use this set; each point is one of the tree\'s and gives a passive in each set)', 1))
     + box(t('Set 2'), setOf(b, 2).length, TOTAL.set, 2, t('Click: allocate points to weapon set {0} (the panel stats use this set; each point is one of the tree\'s and gives a passive in each set)', 2))
@@ -1077,7 +1077,7 @@ function aiOp(b, o) {
     const best = ids.filter(x => !has.has(x)).map(id => [id, preview(id, b)]).filter(([, p]) => p.length).sort((x, y) => x[1].length - y[1].length)[0];
     if (!best) return `allocate "${name}": not reachable from what is allocated`;
     const [id, p] = best, asc = !!N[id].ascendancy, cost = p.filter(n => !N[n].option && !isRoot(n)).length;
-    const left = asc ? TOTAL.asc - ascPaid(b) : TOTAL.tree - spentOf(b);
+    const left = asc ? TOTAL.asc - ascPaid(b) : TOTAL.tree + pointsOf(b) - spentOf(b);
     if (cost > left) return `allocate "${name}": needs ${cost} points, ${left} left`;
     toggle(b, id); return `allocated "${name}" (${asc ? 'ascendancy' : 'tree'} passive) with ${cost} points (its path: ${p.map(n => N[n].name).join(', ')}); ${left - cost} ${asc ? 'ascendancy ' : ''}points left`;
   }

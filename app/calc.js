@@ -20,6 +20,10 @@ const ACTS = (SK.quest_points || []).reduce((A, q) => { const a = A[q.act] ||= {
 // character has (Gembloom Skull, the Venom Draught...: QuestFlagRewardPassive*, given, not bought). A weapon set point is one of
 // them too: each gives a passive in set 1 and one in set 2, so the larger set counts (ten level 97-98 characters of poe.ninja,
 // 2026-12-16: normal passives + the larger set = their level - 1 + 24, every one)
+// the passive points the build's ascendancy passives grant (PassiveSkills SkillPointsGranted: the Oracle's Passive Point,
+// the Pathfinder's Path of the Sorceress), on top of the 123
+export const pointsOf = b => (b.ascNodes || []).reduce((s, id) => s + (TREE_NODES[id]?.points || 0), 0);
+console.assert(pointsOf({ ascNodes: ['11335', '47190'] }) === 2, 'pointsOf: the Oracle\'s two Passive Points');
 export const spentOf = b => Math.max(0, (b.nodes || []).filter(id => !TREE_NODES[id]?.id?.startsWith('QuestFlagRewardPassive')).length - 1)
   + Math.max(b.set1?.length || 0, b.set2?.length || 0);
 export function requiredLevel(points) {

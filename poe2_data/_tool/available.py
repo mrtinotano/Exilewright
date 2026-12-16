@@ -301,6 +301,7 @@ def passive(p, gid, a):
         **({'only_for': asc[p['VisibleForAscendancy']]['Name']} if p['VisibleForAscendancy'] is not None else {}),
         **({'needs': [str(passives[u]['PassiveSkillGraphId']) for u in p['UnlockedBy']]} if p['UnlockedBy'] else {}),
         **({'granted': True} if p['IsAnointmentOnly'] else {}),
+        **({'points': p['SkillPointsGranted']} if p['SkillPointsGranted'] else {}),   # passive points it grants (the Oracle's Passive Point)
         'stats': {stats[s]['Id']: v for s, v in zip(p['Stats'], vals)},
         'grants_skill': bases[skill_gems[p['GrantedSkill']]['BaseItemType']]['Name'] if p['GrantedSkill'] is not None else None,
         'icon': p.get('Icon_DDSFile') or None,

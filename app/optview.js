@@ -7,7 +7,7 @@ import { t, esc, tn, fmt, termOf } from './i18n.js';
 import { OBJECTIVES, score, whyNot, optimizeTree, bestSupports, windowGoals, foe, infused, perUse, PART_STATE, STATE_COND } from './optimize.js';
 import { GEM, colour, supportText, tabName } from './skills.js';
 import { SK } from './skilldata.js';
-import { gemReq, usedBy, skill, curseLimit, condsIn, subsOf, dealt, character, requiredLevel, spentOf, attributes, typeSets, metaAdds, fitsGem, reservation, recovery, ailUptime, reqRules } from './calc.js';
+import { gemReq, usedBy, skill, curseLimit, condsIn, subsOf, dealt, character, requiredLevel, spentOf, pointsOf, attributes, typeSets, metaAdds, fitsGem, reservation, recovery, ailUptime, reqRules } from './calc.js';
 import { SLOTS, baseOf, classOf, slotClasses, slotOpen, flaskOf, flaskLabel, wear, priceLines, affixLines, uniqueLines, modsOf, unmet, radiusOf, newItem, uniqueName, pickSkill, itemImg, JEWEL_UNIQUES, basesFor, rollable, statsOf, isShield, offhandFits, needOf, haveFor, uniquesFor, flaskRecovery } from './items.js';
 import { diff, impactHtml, impactList } from './impact.js';
 import { K as MON_K } from './enemies.js';
@@ -216,7 +216,7 @@ export function initOpt(el, ctx) {
 
   // ---------- passive tree
   const freshOf = b => ({ ...b, nodes: [], set1: [], set2: [], attrs: {} });
-  const pointsFor = b => Math.max(1, Math.min(ctx.total, typed.points ?? (S.mode === 'new' ? ctx.total : ctx.total - spentOf(b))));
+  const pointsFor = b => { const T = ctx.total + pointsOf(b); return Math.max(1, Math.min(T, typed.points ?? (S.mode === 'new' ? T : T - spentOf(b)))); };
   // the build with a path of the search taken (a passive that was a weapon set point becomes a normal one, as in the tree)
   function withPath(b, r, fresh) {
     const z = structuredClone(fresh ? freshOf(b) : b);
@@ -262,7 +262,7 @@ export function initOpt(el, ctx) {
     return by.size ? `<p class="note">${t('Skills without a damage per second the planner can work out, so not among the changes:')}<br>${[...by].map(([w, L]) => `${esc(L.join(', '))}: ${esc(t(w))}`).join('<br>')}</p>` : '';
   }
   function treeCard(b, g, why) {
-    const auto = g && colour(GEM[g.name]) || 'str', none = S.mode !== 'new' && typed.points == null && spentOf(b) >= ctx.total;
+    const auto = g && colour(GEM[g.name]) || 'str', none = S.mode !== 'new' && typed.points == null && spentOf(b) >= ctx.total + pointsOf(b);
     let res = '';
     if (run) res = `<div class="optrun"><span id="optRun">${runText()}</span> <button data-do="stop">${t('Cancel')}</button></div>`;
     else if (T && !T.r.nodes.length) res = `<p class="note">${t('No passive within reach raises this objective.')}</p>`;
@@ -852,8 +852,8 @@ export function initOpt(el, ctx) {
       return v + (vt - v) * Math.max(0, 1 - miss / (need || 1)); };
     let z; const f = () => F(z);
     for (let pass = 0; ; pass++) {
-    const r = await optimizeTree({ tree: ctx.tree, b, base: T?.base || s0, root: ctx.rootOf(b), jewels: ctx.jewels(b), f: tw, points: POINTS, pref: colour(GEM[g.name]) || 'str', stop: () => me.stop, top: 80,
-      tick: p => { veil.say(t('{0} of {1} points placed…', p.spent, POINTS)); return breath(); } });
+    const r = await optimizeTree({ tree: ctx.tree, b, base: T?.base || s0, root: ctx.rootOf(b), jewels: ctx.jewels(b), f: tw, points: POINTS + pointsOf(b), pref: colour(GEM[g.name]) || 'str', stop: () => me.stop, top: 80,
+      tick: p => { veil.say(t('{0} of {1} points placed…', p.spent, POINTS + pointsOf(b))); return breath(); } });
     if (me.stop) return null;
     z = withPath(b, r, false); z.level = LEVEL; z.gems = [...gs, ...b.gems.filter(h => h.name === b.stance || why.partners.some(([n]) => n === h.name))];
     const taken = new Set(ctx.sockets(z));   // the jewels of the sockets the tree did not take go
@@ -1221,7 +1221,7 @@ export function initOpt(el, ctx) {
       if (fresh && had && await ask(t('Replace the current tree? {0} allocated points will be removed.', had), t('Replace')) !== 0) return;
       if (T?.r !== r) return;   // the build changed while the question was open
       // a level typed or imported (Manual) too low for the points spent goes up to the level they need, with a warning
-      const z = withPath(b, r, fresh), need = requiredLevel(spentOf(z)), up = b.lvl && b.lvl < need ? need : 0;
+      const z = withPath(b, r, fresh), need = requiredLevel(spentOf(z) - pointsOf(z)), up = b.lvl && b.lvl < need ? need : 0;
       msg.tree = t('{0} passives added to the tree.', r.nodes.length);
       if (up) msg.lvl = t('The character level was changed to {0} to fit these points.', up);
       ctx.change(b => { Object.assign(b, { nodes: z.nodes, set1: z.set1, set2: z.set2, attrs: z.attrs }); if (up) b.lvl = up; });

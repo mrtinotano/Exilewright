@@ -8327,6 +8327,7 @@
    "type": "small",
    "ascendancy": "Oracle",
    "ascendancy_start": false,
+   "points": 1,
    "stats": {},
    "grants_skill": null,
    "icon": "Art/2DArt/SkillIcons/passives/Oracle/OracleNode.dds",
@@ -9363,6 +9364,7 @@
    "type": "small",
    "ascendancy": "Oracle",
    "ascendancy_start": false,
+   "points": 1,
    "stats": {},
    "grants_skill": null,
    "icon": "Art/2DArt/SkillIcons/passives/Oracle/OracleNode.dds",
@@ -95587,6 +95589,7 @@
    "type": "small",
    "ascendancy": "Master at Arms",
    "ascendancy_start": false,
+   "points": 1,
    "stats": {},
    "grants_skill": null,
    "icon": "Art/2DArt/SkillIcons/passives/MasterAtArms/WeaponMasterNode.dds",
@@ -159779,6 +159782,7 @@
    "type": "small",
    "ascendancy": "Pathfinder",
    "ascendancy_start": false,
+   "points": 1,
    "stats": {},
    "grants_skill": null,
    "icon": "Art/2DArt/SkillIcons/passives/PathFinder/PathfinderNode.dds",
@@ -159836,6 +159840,7 @@
    "type": "small",
    "ascendancy": "Pathfinder",
    "ascendancy_start": false,
+   "points": 1,
    "stats": {},
    "grants_skill": null,
    "icon": "Art/2DArt/SkillIcons/passives/PathFinder/PathfinderNode.dds",
@@ -163415,6 +163420,7 @@
    "type": "notable",
    "ascendancy": "Pathfinder",
    "ascendancy_start": false,
+   "points": 4,
    "stats": {
     "display_can_take_character_start_point": 3
    },
@@ -163446,6 +163452,7 @@
    "type": "notable",
    "ascendancy": "Pathfinder",
    "ascendancy_start": false,
+   "points": 4,
    "stats": {
     "display_can_take_character_start_point": 1
    },

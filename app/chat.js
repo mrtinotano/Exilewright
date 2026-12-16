@@ -8,7 +8,7 @@
 import { t, esc, tn, fmt, lang, LANGS } from './i18n.js';
 import { GEM } from './skills.js';
 import { SLOTS, itemParts } from './items.js';
-import { character, skill, overOf, condsIn, spentOf } from './calc.js';
+import { character, skill, overOf, condsIn, spentOf, pointsOf } from './calc.js';
 import { OBJECTIVES, score, foe } from './optimize.js';
 import { stored, put } from './settings.js';
 
@@ -62,7 +62,7 @@ function describe(b, ctx) {
   const sum = ctx.sumOf(b), a = ctx.ascs.find(x => x.name === b.asc || x.class === b.asc), L = [];
   L.push(`Class: ${tn(a?.class_names) || a?.class || ''}${a && a.name !== a.class ? `, ascendancy: ${tn(a)}` : ''}; level ${b.level}`);
   const nodes = [...b.nodes, ...b.ascNodes || []].map(id => ctx.N[id]).filter(n => n && (n.type === 'keystone' || n.type === 'notable'));
-  L.push(`Passive tree: ${spentOf(b)} of ${ctx.total.tree} points, ascendancy ${(b.ascNodes || []).filter(id => !ctx.N[id]?.option).length} of ${ctx.total.asc}. Keystones and notables: ${nodes.map(n => tn(n)).join(', ') || 'none'}`);
+  L.push(`Passive tree: ${spentOf(b)} of ${ctx.total.tree + pointsOf(b)} points, ascendancy ${(b.ascNodes || []).filter(id => !ctx.N[id]?.option).length} of ${ctx.total.asc}. Keystones and notables: ${nodes.map(n => tn(n)).join(', ') || 'none'}`);
   L.push('Skills:');
   for (const g of b.gems) if (GEM[g.name] && GEM[g.name].kind !== 'support') {
     const dps = score('dps', b, sum, g), r = dps > 0 && skill(g, b, sum), hit = Object.entries(r?.hits || {}).map(([k, x]) => [k, (x[0] + x[1]) / 2]).filter(x => x[1] > 0), all = hit.reduce((a, x) => a + x[1], 0);
