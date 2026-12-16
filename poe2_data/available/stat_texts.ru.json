@@ -18207,6 +18207,27 @@
  },
  {
   "stats": [
+   "attack_trigger_on_kill_%"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|99"
+    ],
+    "t": "{0}% шанс вызвать срабатывание этой [Attack|атаки] при убийстве",
+    "h": []
+   },
+   {
+    "c": [
+     "100|#"
+    ],
+    "t": "Эта [Attack|атака] срабатывает при убийстве",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
    "cast_when_hit_%"
   ],
   "rows": [
@@ -25682,6 +25703,27 @@
      "100|#"
     ],
     "t": "[Trigger|Срабатывает], когда вы накладываете [HeavyStun|сильное оглушение] на врага",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
+   "trigger_on_hit_vs_frozen_enemy_%"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|99"
+    ],
+    "t": "{0}% шанс вызвать срабатывание этого умения когда вы наносите удар по замороженному врагу",
+    "h": []
+   },
+   {
+    "c": [
+     "100|#"
+    ],
+    "t": "Вызывает срабатывание этого умения когда вы наносите удар по замороженному врагу",
     "h": []
    }
   ]
@@ -125103,6 +125145,36 @@
  },
  {
   "stats": [
+   "active_skill_base_area_of_effect_radius"
+  ],
+  "rows": [
+   {
+    "c": [
+     "10"
+    ],
+    "t": "Радиус взрыва равен {0} м",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Радиус взрыва равен {0} м",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Flesh Chunks"
+  ]
+ },
+ {
+  "stats": [
    "barkskin_armour_to_gain_as_%_of_energy_shield_lost_to_enemy_hits"
   ],
   "rows": [
@@ -135629,6 +135701,7 @@
    }
   ],
   "skill": [
+   "Engulf in Darkness",
    "Duplicity",
    "Null Trap",
    "Blade of Night"
@@ -135672,6 +135745,7 @@
    }
   ],
   "skill": [
+   "Engulf in Darkness",
    "Duplicity",
    "Null Trap",
    "Blade of Night"
@@ -144003,6 +144077,7 @@
    }
   ],
   "skill": [
+   "Ice Fragments",
    "Fragments Of The Past",
    "Fragments Of The Past",
    "Shred",
@@ -150658,6 +150733,176 @@
   ],
   "skill": [
    "Spear Throw"
+  ]
+ },
+ {
+  "stats": [
+   "active_skill_base_area_of_effect_radius"
+  ],
+  "rows": [
+   {
+    "c": [
+     "10"
+    ],
+    "t": "Радиус взрыва равен {0} м",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Радиус взрыва равен {0} м",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Toxic Pustules"
+  ]
+ },
+ {
+  "stats": [
+   "pustules_grow_as_though_taking_X_additional_poison_damage_per_minute_when_overgrown"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "[Plant|Разросшиеся] пустулы получают бонусы как при получении целью {0} дополнительного урона от [Poison|яда] в секунду",
+    "h": [
+     "per_minute_to_per_second_1dp",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Toxic Pustules"
+  ]
+ },
+ {
+  "stats": [
+   "skill_specific_stat_description_mode"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "К каждому врагу может быть прикреплена максимум 1 пустула",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Toxic Pustules"
+  ]
+ },
+ {
+  "stats": [
+   "toxic_pustule_duration_expires_1%_faster_per_x_poison_millidamage_taken"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Пустулы [DetonationTime|детонируют] на 1% быстрее за каждые {0} полученного целью урона от [Poison|отравления]",
+    "h": [
+     "milliseconds_to_seconds_2dp",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Toxic Pustules"
+  ]
+ },
+ {
+  "stats": [
+   "toxic_pustule_max_additional_burst_base_radius_+"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#",
+     "table_only"
+    ],
+    "t": "Максимальный дополнительный радиус взрыва от [Poison|яда]@+{0} м",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "10"
+    ],
+    "t": "Получаемый урон от [Poison|яда] добавляет вплоть до {0} м к радиусу взрыва",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "Получаемый урон от [Poison|яда] добавляет вплоть до {0} м к радиусу взрыва",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Toxic Pustules"
+  ]
+ },
+ {
+  "stats": [
+   "toxic_pustule_max_burst_damage_+%_final_from_stored_poison"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#",
+     "table_only"
+    ],
+    "t": "Максимальный множитель урона от взрыва от [Poison|яда]@{0}%",
+    "h": []
+   },
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "Получаемый урон от [Poison|яда] дарует вплоть до на {0}% больше урона",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Toxic Pustules"
+  ]
+ },
+ {
+  "stats": [
+   "toxic_pustule_poison_damage_taken_for_max_damage_and_area_bonus"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Пустулы получают максимальный бонус к урону и радиусу после получения целью {0} суммарного урона от [Poison|яда]",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Toxic Pustules"
   ]
  },
  {
@@ -162765,6 +163010,83 @@
   "rows": [
    {
     "c": [
+     "#"
+    ],
+    "t": "Радиус кольца - {0} м",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Blood Nova"
+  ]
+ },
+ {
+  "stats": [
+   "support_blood_nova_%_of_current_life_consumed"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Поглощает {0}% текущего здоровья и наносит такое же количество базового [Physical|физического] урона [Attack|атакой]",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Blood Nova"
+  ]
+ },
+ {
+  "stats": [
+   "active_skill_base_area_of_effect_radius"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Радиус кровавой земли - {0} м",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Blood Nova"
+  ]
+ },
+ {
+  "stats": [
+   "base_skill_effect_duration"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Длительность кровавой земли - {0} секунд(-ы)",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Blood Nova"
+  ]
+ },
+ {
+  "stats": [
+   "active_skill_base_area_of_effect_radius"
+  ],
+  "rows": [
+   {
+    "c": [
      "10"
     ],
     "t": "Радиус взрыва равен {0} м",
@@ -162814,6 +163136,100 @@
     "c": [
      "10"
     ],
+    "t": "Радиус воздействия - {0} м",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Радиус воздействия - {0} м",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Moonbeams"
+  ]
+ },
+ {
+  "stats": [
+   "wolf_lunar_blessing_beam_attack_extra_beams_to_trigger",
+   "active_skill_base_secondary_area_of_effect_radius"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#",
+     "#",
+     "table_only"
+    ],
+    "t": "Количество дополнительных целей для Лунного луча@{0}",
+    "h": []
+   },
+   {
+    "c": [
+     "1",
+     "10"
+    ],
+    "t": "Призывает Лунный луч на цели и еще максимум на {0} другую цель в радиусе {1} м от вас",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "2"
+    ]
+   },
+   {
+    "c": [
+     "1",
+     "#"
+    ],
+    "t": "Призывает Лунный луч на цели и еще максимум на {0} другую цель в радиусе {1} м от вас",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "2"
+    ]
+   },
+   {
+    "c": [
+     "2|#",
+     "10"
+    ],
+    "t": "Призывает Лунный луч на цели и еще максимум на {0} другие цели в радиусе {1} м от вас",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "2"
+    ]
+   },
+   {
+    "c": [
+     "2|#",
+     "#"
+    ],
+    "t": "Призывает Лунный луч на цели и еще максимум на {0} другие цели в радиусе {1} м от вас",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "2"
+    ]
+   }
+  ],
+  "skill": [
+   "Moonbeams"
+  ]
+ },
+ {
+  "stats": [
+   "active_skill_base_area_of_effect_radius"
+  ],
+  "rows": [
+   {
+    "c": [
+     "10"
+    ],
     "t": "Радиус взрыва равен {0} м",
     "h": [
      "divide_by_ten_1dp_if_required",
@@ -162833,6 +163249,114 @@
   ],
   "skill": [
    "Shattering Palm"
+  ]
+ },
+ {
+  "stats": [
+   "support_hatching_elementals_number_of_elementals_per_hatch"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1"
+    ],
+    "t": "Создает Бродячих камней: {0}",
+    "h": []
+   },
+   {
+    "c": [
+     "2|#"
+    ],
+    "t": "Создает Бродячих камней: {0}",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Skittering Stone"
+  ]
+ },
+ {
+  "stats": [
+   "base_skill_effect_duration"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1000"
+    ],
+    "t": "Длительность [Minion|приспешника] - {0} секунда",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Длительность [Minion|приспешника] - {0} секунд(-ы)",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Skittering Stone"
+  ]
+ },
+ {
+  "stats": [
+   "maximum_hatching_elementals_allowed"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1"
+    ],
+    "t": "[Limit|Лимит] Ходячих камней: {0}",
+    "h": []
+   },
+   {
+    "c": [
+     "2|#"
+    ],
+    "t": "[Limit|Лимит] Ходячих камней: {0}",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Skittering Stone"
+  ]
+ },
+ {
+  "stats": [
+   "active_skill_base_area_of_effect_radius"
+  ],
+  "rows": [
+   {
+    "c": [
+     "10"
+    ],
+    "t": "Длина клинка - {0} м",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Длина клинка - {0} м",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Impaling Blade"
   ]
  },
  {

@@ -18205,6 +18205,27 @@
  },
  {
   "stats": [
+   "attack_trigger_on_kill_%"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|99"
+    ],
+    "t": "{0}% Chance, diesen [Attack|Angriff] bei Tötung [Trigger|auszulösen]",
+    "h": []
+   },
+   {
+    "c": [
+     "100|#"
+    ],
+    "t": "[Trigger|Löst] diesen [Attack|Angriff] bei Tötung aus",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
    "cast_when_hit_%"
   ],
   "rows": [
@@ -25680,6 +25701,27 @@
      "100|#"
     ],
     "t": "[Trigger|Löst aus], wenn Ihr einen Gegner [HeavyStun|schwer betäubt]",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
+   "trigger_on_hit_vs_frozen_enemy_%"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|99"
+    ],
+    "t": "{0}% Chance, diese Fertigkeit auszulösen, wenn Ihr einen eingefrorenen Gegner trefft",
+    "h": []
+   },
+   {
+    "c": [
+     "100|#"
+    ],
+    "t": "Löst diese Fertigkeit aus, wenn Ihr einen eingefrorenen Gegner trefft",
     "h": []
    }
   ]
@@ -125107,6 +125149,36 @@
  },
  {
   "stats": [
+   "active_skill_base_area_of_effect_radius"
+  ],
+  "rows": [
+   {
+    "c": [
+     "10"
+    ],
+    "t": "Explosionsradius beträgt {0} Meter",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Explosionsradius beträgt {0} Meter",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Flesh Chunks"
+  ]
+ },
+ {
+  "stats": [
    "barkskin_armour_to_gain_as_%_of_energy_shield_lost_to_enemy_hits"
   ],
   "rows": [
@@ -135633,6 +135705,7 @@
    }
   ],
   "skill": [
+   "Engulf in Darkness",
    "Duplicity",
    "Null Trap",
    "Blade of Night"
@@ -135676,6 +135749,7 @@
    }
   ],
   "skill": [
+   "Engulf in Darkness",
    "Duplicity",
    "Null Trap",
    "Blade of Night"
@@ -144011,6 +144085,7 @@
    }
   ],
   "skill": [
+   "Ice Fragments",
    "Fragments Of The Past",
    "Fragments Of The Past",
    "Shred",
@@ -150667,6 +150742,176 @@
   ],
   "skill": [
    "Spear Throw"
+  ]
+ },
+ {
+  "stats": [
+   "active_skill_base_area_of_effect_radius"
+  ],
+  "rows": [
+   {
+    "c": [
+     "10"
+    ],
+    "t": "Explosionsradius beträgt {0} Meter",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Explosionsradius beträgt {0} Meter",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Toxic Pustules"
+  ]
+ },
+ {
+  "stats": [
+   "pustules_grow_as_though_taking_X_additional_poison_damage_per_minute_when_overgrown"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "[Plant|Überwachsene] Pusteln erhalten Boni, als ob das Ziel {0} zusätzlichen [Poison|Gift]schaden pro Sekunde erleiden würde",
+    "h": [
+     "per_minute_to_per_second_1dp",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Toxic Pustules"
+  ]
+ },
+ {
+  "stats": [
+   "skill_specific_stat_description_mode"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Jeder Gegner kann bis zu 1 angeheftete Pustel haben",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Toxic Pustules"
+  ]
+ },
+ {
+  "stats": [
+   "toxic_pustule_duration_expires_1%_faster_per_x_poison_millidamage_taken"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Pusteln [DetonationTime|detonieren] pro {0} Schaden, den das Ziel durch [Poison|Gift] erlitten hat, 1% schneller",
+    "h": [
+     "milliseconds_to_seconds_2dp",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Toxic Pustules"
+  ]
+ },
+ {
+  "stats": [
+   "toxic_pustule_max_additional_burst_base_radius_+"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#",
+     "table_only"
+    ],
+    "t": "Maximal zusätzlicher Explosionsradius von [Poison|Gift]@+{0}m",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "10"
+    ],
+    "t": "Erlittener [Poison|Gift]schaden fügt bis zu {0} Meter zum Explosionsradius hinzu",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "Erlittener [Poison|Gift]schaden fügt bis zu {0} Meter zum Explosionsradius hinzu",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Toxic Pustules"
+  ]
+ },
+ {
+  "stats": [
+   "toxic_pustule_max_burst_damage_+%_final_from_stored_poison"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#",
+     "table_only"
+    ],
+    "t": "Maximal mehr Explosionsschaden von [Poison|Gift]@{0}%",
+    "h": []
+   },
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "Erlittener [Poison|Gift]schaden gewährt bis zu {0}% mehr Schaden",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Toxic Pustules"
+  ]
+ },
+ {
+  "stats": [
+   "toxic_pustule_poison_damage_taken_for_max_damage_and_area_bonus"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Pusteln haben maximalen Bonus auf Schaden und Radius, sobald das Ziel insgesamt {0} Schaden durch [Poison|Gift] erlitten hat",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Toxic Pustules"
   ]
  },
  {
@@ -162780,6 +163025,83 @@
   "rows": [
    {
     "c": [
+     "#"
+    ],
+    "t": "Nova-Radius beträgt {0} Meter",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Blood Nova"
+  ]
+ },
+ {
+  "stats": [
+   "support_blood_nova_%_of_current_life_consumed"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Verbraucht {0}% des aktuellen Lebens, um dieselbe Menge an [Physical|physischem] Basis-[Attack|Angriffs]schaden zu verursachen",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Blood Nova"
+  ]
+ },
+ {
+  "stats": [
+   "active_skill_base_area_of_effect_radius"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Radius von blutigem Boden beträgt {0} Meter",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Blood Nova"
+  ]
+ },
+ {
+  "stats": [
+   "base_skill_effect_duration"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Dauer von blutigem Boden beträgt {0} Sekunden",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Blood Nova"
+  ]
+ },
+ {
+  "stats": [
+   "active_skill_base_area_of_effect_radius"
+  ],
+  "rows": [
+   {
+    "c": [
      "10"
     ],
     "t": "Explosionsradius beträgt {0} Meter",
@@ -162829,6 +163151,100 @@
     "c": [
      "10"
     ],
+    "t": "Wirkungsradius beträgt {0} Meter",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Wirkungsradius beträgt {0} Meter",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Moonbeams"
+  ]
+ },
+ {
+  "stats": [
+   "wolf_lunar_blessing_beam_attack_extra_beams_to_trigger",
+   "active_skill_base_secondary_area_of_effect_radius"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#",
+     "#",
+     "table_only"
+    ],
+    "t": "Anzahl von zusätzlichen Mondstrahl-Zielen@{0}",
+    "h": []
+   },
+   {
+    "c": [
+     "1",
+     "10"
+    ],
+    "t": "Beschwört einen Mondstrahl auf ein Ziel und auf bis zu {0} weiteres Ziel innerhalb von {1} Meter von Euch",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "2"
+    ]
+   },
+   {
+    "c": [
+     "1",
+     "#"
+    ],
+    "t": "Beschwört einen Mondstrahl auf ein Ziel und auf bis zu {0} weiteres Ziel innerhalb von {1} Metern von Euch",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "2"
+    ]
+   },
+   {
+    "c": [
+     "2|#",
+     "10"
+    ],
+    "t": "Beschwört einen Mondstrahl auf ein Ziel und auf bis zu {0} weitere Ziele innerhalb von {1} Meter von Euch",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "2"
+    ]
+   },
+   {
+    "c": [
+     "2|#",
+     "#"
+    ],
+    "t": "Beschwört einen Mondstrahl auf ein Ziel und auf bis zu {0} weitere Ziele innerhalb von {1} Metern von Euch",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "2"
+    ]
+   }
+  ],
+  "skill": [
+   "Moonbeams"
+  ]
+ },
+ {
+  "stats": [
+   "active_skill_base_area_of_effect_radius"
+  ],
+  "rows": [
+   {
+    "c": [
+     "10"
+    ],
     "t": "Explosionsradius beträgt {0} Meter",
     "h": [
      "divide_by_ten_1dp_if_required",
@@ -162848,6 +163264,114 @@
   ],
   "skill": [
    "Shattering Palm"
+  ]
+ },
+ {
+  "stats": [
+   "support_hatching_elementals_number_of_elementals_per_hatch"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1"
+    ],
+    "t": "Erzeugt {0} Huschenden Stein",
+    "h": []
+   },
+   {
+    "c": [
+     "2|#"
+    ],
+    "t": "Erzeugt {0} Huschende Steine",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Skittering Stone"
+  ]
+ },
+ {
+  "stats": [
+   "base_skill_effect_duration"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1000"
+    ],
+    "t": "[Minion|Kreaturen]dauer beträgt {0} Sekunde",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "[Minion|Kreaturen]dauer beträgt {0} Sekunden",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Skittering Stone"
+  ]
+ },
+ {
+  "stats": [
+   "maximum_hatching_elementals_allowed"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1"
+    ],
+    "t": "[Limit|Maximal] {0} Huschender Stein",
+    "h": []
+   },
+   {
+    "c": [
+     "2|#"
+    ],
+    "t": "[Limit|Maximal] {0} Huschende Steine",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Skittering Stone"
+  ]
+ },
+ {
+  "stats": [
+   "active_skill_base_area_of_effect_radius"
+  ],
+  "rows": [
+   {
+    "c": [
+     "10"
+    ],
+    "t": "Klingenlänge beträgt {0} Meter",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Klingenlänge beträgt {0} Meter",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Impaling Blade"
   ]
  },
  {

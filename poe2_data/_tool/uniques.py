@@ -22,6 +22,21 @@ def get(page):
 
 
 text = lambda s: html.unescape(re.sub(r'<[^>]+>', '', s)).strip()
+
+
+def picks_of(doc):   # how many of its list a unique has, by affix ('any' when not told): the item's lines in [] (its first box)
+    # "[3 Random Socket Modifiers]": 3; "[Random Curse]", "[Azmeri Spirit]": 1; "[Custom Desecrated prefix]": 1 prefix
+    out, seen = {}, set()
+    for li in re.findall(r'class="explicitMod">(.*?)</div>', doc, re.S):
+        line = text(li)
+        if line in seen and not line.startswith('[Custom'):   # the page's second box (its Runeforged one) says the same
+            break
+        seen.add(line)
+        b = re.search(r'\[([^\]]*[A-Za-z][^\]]*)\]', line)   # (not a number: Against the Darkness's radius [1000])
+        if b:
+            n, k = re.match(r'(\d+) Random', b.group(1)), re.search(r'(prefix|suffix)$', b.group(1))
+            out[k.group(1) if k else 'any'] = out.get(k.group(1) if k else 'any', 0) + (int(n.group(1)) if n else 1)
+    return out
 norm = lambda s: re.sub(r'\s+', ' ', s.replace('_', ' ')).strip().lower()
 
 stats, fams, mods = load('Stats'), load('ModFamily'), load('Mods')
@@ -135,19 +150,20 @@ for page, name, _ in entries:
     # tab lists them by their text alone, each matched to the game's unique modifier of that text and those values (pool)
     pool, tab = [], re.search(r'id="\w+Modifiers" class="tab-pane[^"]*">(.*?)</table>', doc, re.S)
     for li in re.findall(r'<tr><td>(.*?)</td></tr>', tab.group(1) if tab else '', re.S):
-        line = re.sub(r'^(Prefix|Suffix)', '', text(re.sub(r'<span class="badge.*', '', li, flags=re.S)))   # Heart of the Well's: its affix first
+        line = text(re.sub(r'<span class="badge.*', '', li, flags=re.S)); af = re.match(r'(Prefix|Suffix)', line); line = line[af.end():] if af else line   # Heart of the Well's: its affix first
         if not line:
             continue
         m = pool_mod(line)
         if m:
-            pool.append({'id': m['Id'], 'text': line, 'stats': [[stats[m[f'Stat{k}']]['Id'], *m[f'Stat{k}Value']] for k in range(1, 9) if m[f'Stat{k}'] is not None]})
+            pool.append({'id': m['Id'], 'text': line, 'stats': [[stats[m[f'Stat{k}']]['Id'], *m[f'Stat{k}Value']] for k in range(1, 9) if m[f'Stat{k}'] is not None], **({'affix': af.group(1).lower()} if af else {})})
         else:
             unmatched.append(line)
+    picks = picks_of(doc) if pool else {}
     # a gloves' page also lists it as Fists of Stone (the Martial Artist's Way of the Stonefist), implicits first: those
     # modifiers apart, without the implicits (the transformed base's own: available.py)
     cut = next((i for i, m in enumerate(found) if m['id'].startswith('HandWraps')), len(found))
     fists = [m for m in found[cut:] if not m['id'].startswith('HandWrapsImplicit')]
-    out.append({**{k: v for k, v in names[name].items() if k.startswith('name')}, 'base': base, 'mods': found[:cut], **({'pool': pool} if pool else {}), 'unmatched': unmatched, **({'stonefist': fists} if fists else {})})   # name, name_es...
+    out.append({**{k: v for k, v in names[name].items() if k.startswith('name')}, 'base': base, 'mods': found[:cut], **({'pool': pool} if pool else {}), **({'picks': picks} if picks else {}), 'unmatched': unmatched, **({'stonefist': fists} if fists else {})})   # name, name_es...
 
 with open(os.path.join(ROOT, 'available', 'unique_items.json'), 'w', encoding='utf8') as f:
     json.dump(out, f, ensure_ascii=False, indent=1)

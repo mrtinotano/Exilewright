@@ -8,7 +8,7 @@ import { OBJECTIVES, score, whyNot, optimizeTree, bestSupports, windowGoals, foe
 import { GEM, colour, supportText, tabName } from './skills.js';
 import { SK } from './skilldata.js';
 import { gemReq, usedBy, skill, curseLimit, condsIn, subsOf, dealt, character, requiredLevel, spentOf, pointsOf, attributes, typeSets, metaAdds, fitsGem, reservation, recovery, ailUptime, ailDot, reqRules } from './calc.js';
-import { SLOTS, baseOf, classOf, slotClasses, slotOpen, flaskOf, flaskLabel, wear, priceLines, affixLines, uniqueLines, modsOf, unmet, radiusOf, newItem, uniqueName, pickSkill, itemImg, JEWEL_UNIQUES, formsOf, basesFor, rollable, statsOf, isShield, offhandFits, needOf, haveFor, uniquesFor, flaskRecovery } from './items.js';
+import { SLOTS, baseOf, classOf, slotClasses, slotOpen, flaskOf, flaskLabel, wear, priceLines, affixLines, uniqueLines, modsOf, unmet, radiusOf, newItem, drawnMods, uniqueName, pickSkill, itemImg, JEWEL_UNIQUES, formsOf, basesFor, rollable, statsOf, isShield, offhandFits, needOf, haveFor, uniquesFor, flaskRecovery } from './items.js';
 import { diff, impactHtml, impactList } from './impact.js';
 import { K as MON_K } from './enemies.js';
 import { stored, put, ask } from './settings.js';
@@ -687,9 +687,21 @@ export function initOpt(el, ctx) {
   function uniqueIn(z, slot, bases, f, A) {
     const kinds = new Set(bases.map(x => x.class)), sp = character(z, ctx.sumOf(z)).spirit || 0; let bv = f(), best = z.items[slot];
     for (const n of uniquesFor(slot)) { const it = newItem(n), x = baseOf(it); if (!x || !kinds.has(x.class) || x.level > LEVEL || !canWear(x, A)) continue;
-      z.items = { ...z.items, [slot]: it }; if ((character(z, ctx.sumOf(z)).spirit || 0) < sp) continue;
-      const y = f(); if (above(y, bv)) { bv = y; best = it; } }
+      z.items = { ...z.items, [slot]: it }; fillDrawn(z, slot, f); if ((character(z, ctx.sumOf(z)).spirit || 0) < sp) continue;
+      const y = f(); if (above(y, bv)) { bv = y; best = z.items[slot]; } }
     z.items = { ...z.items, [slot]: best };
+  }
+  // a unique in slot whose modifiers are drawn from a list (items.js drawnMods): those of it that raise f the most, one at
+  // a time, as many of each affix as it has. ponytail: one at a time, not every combination of them
+  function fillDrawn(z, slot, f) {
+    const L = drawnMods(z.items[slot]?.unique), left = { ...L?.picks };
+    while (L && Object.values(left).some(n => n > 0)) {
+      const cur = z.items[slot]; let bv = -Infinity, best = null;
+      for (const [k, m] of L.mods) { if (!(left[k] > 0) || cur.mods.some(x => x.id === m.id)) continue;
+        z.items = { ...z.items, [slot]: { ...cur, mods: [...cur.mods, m] } }; const y = f(); if (y > bv) { bv = y; best = [k, m]; } }
+      z.items = { ...z.items, [slot]: best ? { ...cur, mods: [...cur.mods, best[1]] } : cur };
+      if (!best) break; left[best[0]]--;
+    }
   }
   // the supports of g, one at a time: the one that raises its damage the most with those taken, of those that fit it
   // (with the types the others add), one of each family, each support in one skill only, within the support capacity
@@ -1015,7 +1027,7 @@ export function initOpt(el, ctx) {
     // for the skill; one of each). Split Personality apart: what it is worth is the passives it saves (splitFor)
     for (const id of ctx.sockets(z)) { const slot = 'jewel:' + id; let top = null, tv = f();
       for (const name of JEWEL_UNIQUES) { if (name === 'Split Personality' || !allowed(name) || Object.values(z.items).some(it => it?.unique === name)) continue;
-        const it = pickSkill(newItem(name), GEM[g.name]?.specific || 0), keep = z.items; z.items = { ...keep, [slot]: it }; const v = f(); z.items = keep; if (above(v, tv)) { tv = v; top = it; } }
+        const keep = z.items; z.items = { ...keep, [slot]: pickSkill(newItem(name), GEM[g.name]?.specific || 0) }; fillDrawn(z, slot, f); const it = z.items[slot], v = f(); z.items = keep; if (above(v, tv)) { tv = v; top = it; } }
       if (top) z.items = { ...z.items, [slot]: top }; await breath(); if (me.stop) return null; }
     // the tree's ways again, as a player tidies one: its notables, keystones and jewel sockets kept and joined again by the
     // shortest ways from the class start (and the starts Split Personality opens), each time the one nearest to what is

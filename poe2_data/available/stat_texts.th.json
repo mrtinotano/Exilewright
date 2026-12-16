@@ -18204,6 +18204,27 @@
  },
  {
   "stats": [
+   "attack_trigger_on_kill_%"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|99"
+    ],
+    "t": "มีโอกาส[Trigger|ทริกเกอร์] การ[Attack|โจมตี]นี้ {0}% เมื่อสังหาร",
+    "h": []
+   },
+   {
+    "c": [
+     "100|#"
+    ],
+    "t": "[Trigger|ทริกเกอร์] การ[Attack|โจมตี]นี้ เมื่อสังหาร",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
    "cast_when_hit_%"
   ],
   "rows": [
@@ -25679,6 +25700,27 @@
      "100|#"
     ],
     "t": "[Trigger|ทริกเกอร์] เมื่อคุณสร้างสถานะ [HeavyStun|สตันหนัก] ต่อศัตรู",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
+   "trigger_on_hit_vs_frozen_enemy_%"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|99"
+    ],
+    "t": "มีโอกาสทริกเกอร์ สกิลนี้ {0}% เมื่อคุณปะทะศัตรูที่ติดสถานะ แช่แข็ง",
+    "h": []
+   },
+   {
+    "c": [
+     "100|#"
+    ],
+    "t": "ทริกเกอร์ สกิลนี้ เมื่อคุณปะทะศัตรูที่ติดสถานะ แช่แข็ง",
     "h": []
    }
   ]
@@ -125106,6 +125148,36 @@
  },
  {
   "stats": [
+   "active_skill_base_area_of_effect_radius"
+  ],
+  "rows": [
+   {
+    "c": [
+     "10"
+    ],
+    "t": "ระเบิด มีรัศมี {0} เมตร",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "ระเบิด มีรัศมี {0} เมตร",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Flesh Chunks"
+  ]
+ },
+ {
+  "stats": [
    "barkskin_armour_to_gain_as_%_of_energy_shield_lost_to_enemy_hits"
   ],
   "rows": [
@@ -135632,6 +135704,7 @@
    }
   ],
   "skill": [
+   "Engulf in Darkness",
    "Duplicity",
    "Null Trap",
    "Blade of Night"
@@ -135675,6 +135748,7 @@
    }
   ],
   "skill": [
+   "Engulf in Darkness",
    "Duplicity",
    "Null Trap",
    "Blade of Night"
@@ -144010,6 +144084,7 @@
    }
   ],
   "skill": [
+   "Ice Fragments",
    "Fragments Of The Past",
    "Fragments Of The Past",
    "Shred",
@@ -150666,6 +150741,176 @@
   ],
   "skill": [
    "Spear Throw"
+  ]
+ },
+ {
+  "stats": [
+   "active_skill_base_area_of_effect_radius"
+  ],
+  "rows": [
+   {
+    "c": [
+     "10"
+    ],
+    "t": "ระเบิด มีรัศมี {0} เมตร",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "ระเบิด มีรัศมี {0} เมตร",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Toxic Pustules"
+  ]
+ },
+ {
+  "stats": [
+   "pustules_grow_as_though_taking_X_additional_poison_damage_per_minute_when_overgrown"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "ตุ่มพิษที่[Plant|งอกเงย] ได้รับโบนัสราวกับเป้าหมายได้รับความเสียหายจากสถานะ [Poison|พิษ] เพิ่มเติม {0} ต่อวินาที",
+    "h": [
+     "per_minute_to_per_second_1dp",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Toxic Pustules"
+  ]
+ },
+ {
+  "stats": [
+   "skill_specific_stat_description_mode"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "ศัตรูแต่ละตัวติดตุ่มพิษได้สูงสุด 1 ตุ่ม",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Toxic Pustules"
+  ]
+ },
+ {
+  "stats": [
+   "toxic_pustule_duration_expires_1%_faster_per_x_poison_millidamage_taken"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "ตุ่มพิษ [DetonationTime|จุดระเบิด] เร็วขึ้น 1% ต่อความเสียหาย {0} ที่เป้าหมายได้รับจากสถานะ [Poison|พิษ]",
+    "h": [
+     "milliseconds_to_seconds_2dp",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Toxic Pustules"
+  ]
+ },
+ {
+  "stats": [
+   "toxic_pustule_max_additional_burst_base_radius_+"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#",
+     "table_only"
+    ],
+    "t": "รัศมีเพิ่มเติม สูงสุด จากสถานะ [Poison|พิษ]@+{0} ม.",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "10"
+    ],
+    "t": "การรับความเสียหายจากสถานะ [Poison|พิษ] ทำให้ระเบิด มีรัศมี เพิ่มเติมสูงสุด {0} เมตร",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "การรับความเสียหายจากสถานะ [Poison|พิษ] ทำให้ระเบิด มีรัศมี เพิ่มเติมสูงสุด {0} เมตร",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Toxic Pustules"
+  ]
+ },
+ {
+  "stats": [
+   "toxic_pustule_max_burst_damage_+%_final_from_stored_poison"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#",
+     "table_only"
+    ],
+    "t": "ความเสียหายที่เพิ่มขึ้น อีก สูงสุด จากสถานะ [Poison|พิษ]@{0}%",
+    "h": []
+   },
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "การรับความเสียหายจากสถานะ [Poison|พิษ] ทำให้มีความเสียหาย เพิ่มขึ้น อีก สูงสุด {0}%",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Toxic Pustules"
+  ]
+ },
+ {
+  "stats": [
+   "toxic_pustule_poison_damage_taken_for_max_damage_and_area_bonus"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "ตุ่มพิษ มีโบนัสความเสียหายและรัศมีสูงสุด เมื่อเป้าหมายได้รับความเสียหายจากสถานะ [Poison|พิษ] ครบ {0}",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Toxic Pustules"
   ]
  },
  {
@@ -162779,6 +163024,83 @@
   "rows": [
    {
     "c": [
+     "#"
+    ],
+    "t": "พลังกระจาย มีรัศมี {0} เมตร",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Blood Nova"
+  ]
+ },
+ {
+  "stats": [
+   "support_blood_nova_%_of_current_life_consumed"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "กลืนกินพลังชีวิตปัจจุบัน {0}% เพื่อสร้างความเสียหาย [Attack|โจมตี] [Physical|กายภาพ] จำนวนเท่ากัน",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Blood Nova"
+  ]
+ },
+ {
+  "stats": [
+   "active_skill_base_area_of_effect_radius"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "พื้นโลหิต มีรัศมี {0} เมตร",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Blood Nova"
+  ]
+ },
+ {
+  "stats": [
+   "base_skill_effect_duration"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "พื้นโลหิต มีระยะเวลา {0} วินาที",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Blood Nova"
+  ]
+ },
+ {
+  "stats": [
+   "active_skill_base_area_of_effect_radius"
+  ],
+  "rows": [
+   {
+    "c": [
      "10"
     ],
     "t": "ระเบิด มีรัศมี {0} เมตร",
@@ -162828,6 +163150,100 @@
     "c": [
      "10"
     ],
+    "t": "จุดกระทบ มีรัศมี {0} เมตร",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "จุดกระทบ มีรัศมี {0} เมตร",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Moonbeams"
+  ]
+ },
+ {
+  "stats": [
+   "wolf_lunar_blessing_beam_attack_extra_beams_to_trigger",
+   "active_skill_base_secondary_area_of_effect_radius"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#",
+     "#",
+     "table_only"
+    ],
+    "t": "จำนวนเป้าหมายเพิ่มเติมของ ลำแสงจันทรา@{0}",
+    "h": []
+   },
+   {
+    "c": [
+     "1",
+     "10"
+    ],
+    "t": "เรียกลำแสงจันทราลงมายังเป้าหมายและเป้าหมายอื่น เพิ่มเติมสูงสุด {0} เป้าหมาย ในระยะ {1} เมตรรอบตัวคุณ",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "2"
+    ]
+   },
+   {
+    "c": [
+     "1",
+     "#"
+    ],
+    "t": "เรียกลำแสงจันทราลงมายังเป้าหมายและเป้าหมายอื่น เพิ่มเติมสูงสุด {0} เป้าหมาย ในระยะ {1} เมตรรอบตัวคุณ",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "2"
+    ]
+   },
+   {
+    "c": [
+     "2|#",
+     "10"
+    ],
+    "t": "เรียกลำแสงจันทราลงมายังเป้าหมายและเป้าหมายอื่น เพิ่มเติมสูงสุด {0} เป้าหมาย ในระยะ {1} เมตรรอบตัวคุณ",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "2"
+    ]
+   },
+   {
+    "c": [
+     "2|#",
+     "#"
+    ],
+    "t": "เรียกลำแสงจันทราลงมายังเป้าหมายและเป้าหมายอื่น เพิ่มเติมสูงสุด {0} เป้าหมาย ในระยะ {1} เมตรรอบตัวคุณ",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "2"
+    ]
+   }
+  ],
+  "skill": [
+   "Moonbeams"
+  ]
+ },
+ {
+  "stats": [
+   "active_skill_base_area_of_effect_radius"
+  ],
+  "rows": [
+   {
+    "c": [
+     "10"
+    ],
     "t": "ระเบิด มีรัศมี {0} เมตร",
     "h": [
      "divide_by_ten_1dp_if_required",
@@ -162847,6 +163263,114 @@
   ],
   "skill": [
    "Shattering Palm"
+  ]
+ },
+ {
+  "stats": [
+   "support_hatching_elementals_number_of_elementals_per_hatch"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1"
+    ],
+    "t": "สร้างหินกระดอน {0} ตัว",
+    "h": []
+   },
+   {
+    "c": [
+     "2|#"
+    ],
+    "t": "สร้างหินกระดอน {0} ตัว",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Skittering Stone"
+  ]
+ },
+ {
+  "stats": [
+   "base_skill_effect_duration"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1000"
+    ],
+    "t": "[Minion|มิเนียน] มีระยะเวลา {0} วินาที",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "[Minion|มิเนียน] มีระยะเวลา {0} วินาที",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Skittering Stone"
+  ]
+ },
+ {
+  "stats": [
+   "maximum_hatching_elementals_allowed"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1"
+    ],
+    "t": "แมลงศิลา มี[Limit|จำนวนจำกัด] {0} ตัว",
+    "h": []
+   },
+   {
+    "c": [
+     "2|#"
+    ],
+    "t": "แมลงศิลา มี[Limit|จำนวนจำกัด] {0} ตัว",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Skittering Stone"
+  ]
+ },
+ {
+  "stats": [
+   "active_skill_base_area_of_effect_radius"
+  ],
+  "rows": [
+   {
+    "c": [
+     "10"
+    ],
+    "t": "คมดาบ มีความยาว {0} เมตร",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "คมดาบ มีความยาว {0} เมตร",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Impaling Blade"
   ]
  },
  {

@@ -18207,6 +18207,27 @@
  },
  {
   "stats": [
+   "attack_trigger_on_kill_%"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|99"
+    ],
+    "t": "{0}% de probabilidad de que se active este [Attack|ataque] al matar",
+    "h": []
+   },
+   {
+    "c": [
+     "100|#"
+    ],
+    "t": "Este [Attack|ataque] se activa al matar",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
    "cast_when_hit_%"
   ],
   "rows": [
@@ -25678,6 +25699,27 @@
      "100|#"
     ],
     "t": "Se [Trigger|activa] cuando [HeavyStun|aturdes totalmente] a un enemigo",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
+   "trigger_on_hit_vs_frozen_enemy_%"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|99"
+    ],
+    "t": "{0}% de probabilidad de que se active esta habilidad cuando impactas a un enemigo congelado",
+    "h": []
+   },
+   {
+    "c": [
+     "100|#"
+    ],
+    "t": "Esta habilidad se activa cuando impactas a un enemigo congelado",
     "h": []
    }
   ]
@@ -125105,6 +125147,36 @@
  },
  {
   "stats": [
+   "active_skill_base_area_of_effect_radius"
+  ],
+  "rows": [
+   {
+    "c": [
+     "10"
+    ],
+    "t": "El radio de la explosión es de {0} metro",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "El radio de la explosión es de {0} metros",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Flesh Chunks"
+  ]
+ },
+ {
+  "stats": [
    "barkskin_armour_to_gain_as_%_of_energy_shield_lost_to_enemy_hits"
   ],
   "rows": [
@@ -135631,6 +135703,7 @@
    }
   ],
   "skill": [
+   "Engulf in Darkness",
    "Duplicity",
    "Null Trap",
    "Blade of Night"
@@ -135674,6 +135747,7 @@
    }
   ],
   "skill": [
+   "Engulf in Darkness",
    "Duplicity",
    "Null Trap",
    "Blade of Night"
@@ -144009,6 +144083,7 @@
    }
   ],
   "skill": [
+   "Ice Fragments",
    "Fragments Of The Past",
    "Fragments Of The Past",
    "Shred",
@@ -150665,6 +150740,176 @@
   ],
   "skill": [
    "Spear Throw"
+  ]
+ },
+ {
+  "stats": [
+   "active_skill_base_area_of_effect_radius"
+  ],
+  "rows": [
+   {
+    "c": [
+     "10"
+    ],
+    "t": "El radio de la explosión es de {0} metro",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "El radio de la explosión es de {0} metros",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Toxic Pustules"
+  ]
+ },
+ {
+  "stats": [
+   "pustules_grow_as_though_taking_X_additional_poison_damage_per_minute_when_overgrown"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Las pústulas [Plant|frondosas] ganan bonificaciones como si el objetivo recibiera {0} de daño de [Poison|veneno] adicional por segundo",
+    "h": [
+     "per_minute_to_per_second_1dp",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Toxic Pustules"
+  ]
+ },
+ {
+  "stats": [
+   "skill_specific_stat_description_mode"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Cada enemigo puede tener hasta 1 pústula adherida",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Toxic Pustules"
+  ]
+ },
+ {
+  "stats": [
+   "toxic_pustule_duration_expires_1%_faster_per_x_poison_millidamage_taken"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Las pústulas [DetonationTime|detonan] un 1% más rápido por cada {0} de daño que el objetivo haya recibido del [Poison|veneno]",
+    "h": [
+     "milliseconds_to_seconds_2dp",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Toxic Pustules"
+  ]
+ },
+ {
+  "stats": [
+   "toxic_pustule_max_additional_burst_base_radius_+"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#",
+     "table_only"
+    ],
+    "t": "Radio adicional máximo de las explosiones del [Poison|veneno]@+{0} m",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "10"
+    ],
+    "t": "El daño de [Poison|veneno] recibido agrega hasta {0} metro al radio de la explosión",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "El daño de [Poison|veneno] recibido agrega hasta {0} metros al radio de la explosión",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Toxic Pustules"
+  ]
+ },
+ {
+  "stats": [
+   "toxic_pustule_max_burst_damage_+%_final_from_stored_poison"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#",
+     "table_only"
+    ],
+    "t": "Máximo de más daño de la explosión del [Poison|veneno]@{0}%",
+    "h": []
+   },
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "El daño de [Poison|veneno] recibido otorga hasta un {0}% más de daño",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Toxic Pustules"
+  ]
+ },
+ {
+  "stats": [
+   "toxic_pustule_poison_damage_taken_for_max_damage_and_area_bonus"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Las pústulas tienen la bonificación máxima al daño y al radio una vez que el objetivo ha recibido {0} de daño total del [Poison|veneno]",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Toxic Pustules"
   ]
  },
  {
@@ -162796,6 +163041,83 @@
   "rows": [
    {
     "c": [
+     "#"
+    ],
+    "t": "El radio de la nova es de {0} metros",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Blood Nova"
+  ]
+ },
+ {
+  "stats": [
+   "support_blood_nova_%_of_current_life_consumed"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Consume el {0}% de tu vida actual para infligir esa misma cantidad de daño [Physical|físico] base de [Attack|ataques]",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Blood Nova"
+  ]
+ },
+ {
+  "stats": [
+   "active_skill_base_area_of_effect_radius"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "El radio del suelo sangriento es de {0} metros",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Blood Nova"
+  ]
+ },
+ {
+  "stats": [
+   "base_skill_effect_duration"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "La duración del suelo sangriento es de {0} segundos",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Blood Nova"
+  ]
+ },
+ {
+  "stats": [
+   "active_skill_base_area_of_effect_radius"
+  ],
+  "rows": [
+   {
+    "c": [
      "10"
     ],
     "t": "El radio de la explosión es de {0} metro",
@@ -162845,6 +163167,100 @@
     "c": [
      "10"
     ],
+    "t": "El radio del choque es de {0} metro",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "El radio del choque es de {0} metros",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Moonbeams"
+  ]
+ },
+ {
+  "stats": [
+   "wolf_lunar_blessing_beam_attack_extra_beams_to_trigger",
+   "active_skill_base_secondary_area_of_effect_radius"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#",
+     "#",
+     "table_only"
+    ],
+    "t": "Cantidad de haces de luna adicionales@{0}",
+    "h": []
+   },
+   {
+    "c": [
+     "1",
+     "10"
+    ],
+    "t": "Invoca un haz de luna sobre un objetivo y sobre hasta {0} otro objetivo, que estén todos a menos de {1} metro de ti",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "2"
+    ]
+   },
+   {
+    "c": [
+     "1",
+     "#"
+    ],
+    "t": "Invoca un haz de luna sobre un objetivo y sobre hasta {0} otro objetivo, que estén todos a menos de {1} metros de ti",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "2"
+    ]
+   },
+   {
+    "c": [
+     "2|#",
+     "10"
+    ],
+    "t": "Invoca un haz de luna sobre un objetivo y sobre hasta otros {0} objetivos, que estén todos a menos de {1} metro de ti",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "2"
+    ]
+   },
+   {
+    "c": [
+     "2|#",
+     "#"
+    ],
+    "t": "Invoca un haz de luna sobre un objetivo y sobre hasta otros {0} objetivos, que estén todos a menos de {1} metros de ti",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "2"
+    ]
+   }
+  ],
+  "skill": [
+   "Moonbeams"
+  ]
+ },
+ {
+  "stats": [
+   "active_skill_base_area_of_effect_radius"
+  ],
+  "rows": [
+   {
+    "c": [
+     "10"
+    ],
     "t": "El radio de la explosión es de {0} metro",
     "h": [
      "divide_by_ten_1dp_if_required",
@@ -162864,6 +163280,114 @@
   ],
   "skill": [
    "Shattering Palm"
+  ]
+ },
+ {
+  "stats": [
+   "support_hatching_elementals_number_of_elementals_per_hatch"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1"
+    ],
+    "t": "Crea {0} roca escurridiza",
+    "h": []
+   },
+   {
+    "c": [
+     "2|#"
+    ],
+    "t": "Crea {0} rocas escurridizas",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Skittering Stone"
+  ]
+ },
+ {
+  "stats": [
+   "base_skill_effect_duration"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1000"
+    ],
+    "t": "La duración del [Minion|esbirro] es de {0} segundo",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "La duración del [Minion|esbirro] es de {0} segundos",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Skittering Stone"
+  ]
+ },
+ {
+  "stats": [
+   "maximum_hatching_elementals_allowed"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1"
+    ],
+    "t": "[Limit|Límite de] {0} roca escurridiza",
+    "h": []
+   },
+   {
+    "c": [
+     "2|#"
+    ],
+    "t": "[Limit|Límite de] {0} rocas escurridizas",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Skittering Stone"
+  ]
+ },
+ {
+  "stats": [
+   "active_skill_base_area_of_effect_radius"
+  ],
+  "rows": [
+   {
+    "c": [
+     "10"
+    ],
+    "t": "La longitud de los filos es de {0} metro",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "La longitud de los filos es de {0} metros",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Impaling Blade"
   ]
  },
  {

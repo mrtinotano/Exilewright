@@ -240,6 +240,7 @@ _mod_id = [m['Id'] for m in load('Mods')]
 _grant_mods = {}
 for x in load('ModGrantedSkills'):
     _grant_mods.setdefault(x['Skill'], set()).add(_mod_id[x['Mod']])
+_conq_mods = {m['Id'] for m in load('Mods') if m['Domain'] == 30 and m['Id'].startswith('Conquerors') and m['GenerationType'] in (1, 2) and any(m['SpawnWeight_Values'])}   # or a Conquerors' affix (1.0: read on an item, the affixes below)
 _uq_mods = {m['id'] for u in json.load(open(os.path.join(OUT, 'unique_items.json'), encoding='utf8')) for m in u['mods'] + u.get('stonefist', [])}
 _uq_pages, _uq_titles = [], set(trade_uniques) | {f'{u} {b}' for u, b in trade_uniques.items()}
 for f in os.listdir(os.path.join(ROOT, 'poe2db_cache')):
@@ -251,7 +252,7 @@ for f in os.listdir(os.path.join(ROOT, 'poe2db_cache')):
 _uq_text = ' '.join(_uq_pages)
 # (a skill a live base grants stays, though a modifier grants it too: 1.0's Purity of Fire on the Shrine Sceptre)
 gems = [g for g in gems if not any(b in (g.get('description') or '') for b in BAD) and (g['source'] != 'item_mod' or g['skill_gems_index'] in granted_by_base
-        or _grant_mods.get(g['skill_gems_index'], set()) & _uq_mods or re.search(r'Grants Skill:\s*(?:Level \d+ )?' + re.escape(g['name']), _uq_text))]
+        or _grant_mods.get(g['skill_gems_index'], set()) & (_uq_mods | _conq_mods) or re.search(r'Grants Skill:\s*(?:Level \d+ )?' + re.escape(g['name']), _uq_text))]
 gems = [g for g in gems if g['source'] != 'captured' or made_by[g['id']] in {x['id'] for x in gems}]
 # a gem a patch renamed (1.0's "Pin I" is "Pin"): its old name -> its new one, by its id in the gems.json this run replaces,
 # with the ones already known (skills.json renamed_gems), so a build saved before the patch keeps it (app.js clean)
@@ -1137,13 +1138,14 @@ save('items.json', {
                  'level': m['Level'], 'domain': m['Domain'], 'family': m['Families'][0] if m['Families'] else None, 'stats': mod_stats(m),
                  'spawn': [[tags_tab[t]['Id'], v] for t, v in zip(m['SpawnWeight_Tags'], m['SpawnWeight_Values'])],
                  **({'tags': [tags_tab[t]['Id'] for t in m['ImplicitTags']]} if m['ImplicitTags'] else {}),
-                 **({'desecrated': True} if m['Domain'] == 28 else {}),
+                 **({'desecrated': True} if m['Domain'] == 28 else {}), **({'conqueror': True} if m['Domain'] == 30 else {}),
                 **({'historic': True} if m['Id'].startswith('HistoricAbyssJewel') else {}),
                  # a radius jewel's modifier is given by the passives in its radius (Mods.RadiusJewelType: 1 small ones,
                  # 2 notable ones; "Small Passive Skills in Radius also grant ...")
                  **({'radius': {1: 'small', 2: 'notable'}[m['RadiusJewelType']]} if m.get('RadiusJewelType') in (1, 2) else {})}
                 # desecrated modifiers (Abyss: "Ulaman's", "of Kurgal"...) are AbyssMod* of domain 28, for any item their tags fit
-                for i, m in enumerate(mods) if (m['Domain'] in (1, 2, 11) or m['Domain'] == 28 and m['Id'].startswith('AbyssMod'))
+                # and 1.0's Conquerors' (Mods.Domain 30: "Trigger Toxic Pustule when you Poison an enemy"), only read on an item
+                for i, m in enumerate(mods) if (m['Domain'] in (1, 2, 11) or m['Domain'] == 28 and m['Id'].startswith('AbyssMod') or m['Domain'] == 30 and m['Id'].startswith('Conquerors'))
                 # an essence's modifiers ("Essences", "of the Essence") never roll (no spawn weight): only read on an item
                 and m['GenerationType'] in (1, 2) and (any(m['SpawnWeight_Values']) or m['Domain'] == 1 and m['Name'] in ('Essences', 'of the Essence'))
                 # what desecrating an Undying Hate adds (HistoricAbyssJewel*: its conquered passives' bonuses, a notable they become)

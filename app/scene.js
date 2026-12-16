@@ -19458,9 +19458,10 @@ export function initScene(el, api) {
   // skill i over and over, and each of its other skills that leaves something (a plant, Pustules, a cloud, a ground, a
   // curse: an object of its name in the scene, or its effect's duration) used again once that is gone, as a player keeps
   // them up; until every enemy of the map (app.js testMap) is dead or max seconds pass, you at its start.
+  // low: the player plays it on Low Life (its condition marked, as Path of Building's): its life no higher than that.
   // Your dungeon, buffs and place are put back after. Its chances the same every time (a seeded Math.random), so two
   // builds are told apart by what they do, not by luck. ponytail: the skills that last kept up in the order of the build, no other weaving
-  function trial(i, max, map) {
+  function trial(i, max, map, low) {
     const R0 = Math.random; let seed = 1; Math.random = () => ((seed = seed * 16807 % 2147483647) - 1) / 2147483646;   // Park-Miller
     const D = dungeonNow(), at = { x: pp.x, z: pp.z }, on = new Set(Object.keys(tog)), d = 1 / 30;
     const toggles = () => slots().filter(j => base(j)?.P.toggle);
@@ -19483,7 +19484,7 @@ export function initScene(el, api) {
       const S = base(j), R = S.P.melee || S.kind === 'slam' ? strikeR(S) : SIM.castRange;
       goal = dist(e.pos, pp) > R || !shot(e.pos) ? roundWalls(pp, { x: e.pos.x, z: e.pos.z }, SIM.body) : null; held = goal ? null : { i: j, key: null };
       if (!goal && due && j !== i) last[j] = time;
-      time += d; safe(() => step(d));
+      time += d; safe(() => step(d)); if (low) me.life = Math.min(me.life, me.maxL * (TH().lowLife / 100 || LOW));
     }
     return { t, left: dummies.reduce((n, e) => n + (e.dead ? 0 : Math.max(0, e.life) / e.max), 0) / Math.max(1, dummies.length), deaths: stats.deaths };
     } finally {

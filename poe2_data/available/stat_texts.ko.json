@@ -18206,6 +18206,27 @@
  },
  {
   "stats": [
+   "attack_trigger_on_kill_%"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|99"
+    ],
+    "t": "처치 시 {0}%의 확률로 이 [Attack|공격] 발동",
+    "h": []
+   },
+   {
+    "c": [
+     "100|#"
+    ],
+    "t": "처치 시 이 [Attack|공격] 발동",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
    "cast_when_hit_%"
   ],
   "rows": [
@@ -25675,6 +25696,27 @@
      "100|#"
     ],
     "t": "적 [HeavyStun|강력 기절] 시 [Trigger|발동]",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
+   "trigger_on_hit_vs_frozen_enemy_%"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|99"
+    ],
+    "t": "동결된 적 적중 시 {0}%의 확률로 이 스킬 발동",
+    "h": []
+   },
+   {
+    "c": [
+     "100|#"
+    ],
+    "t": "동결된 적 적중 시 이 스킬 발동",
     "h": []
    }
   ]
@@ -125096,6 +125138,36 @@
  },
  {
   "stats": [
+   "active_skill_base_area_of_effect_radius"
+  ],
+  "rows": [
+   {
+    "c": [
+     "10"
+    ],
+    "t": "폭발 반경 {0}미터",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "폭발 반경 {0}미터",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Flesh Chunks"
+  ]
+ },
+ {
+  "stats": [
    "barkskin_armour_to_gain_as_%_of_energy_shield_lost_to_enemy_hits"
   ],
   "rows": [
@@ -135634,6 +135706,7 @@
    }
   ],
   "skill": [
+   "Engulf in Darkness",
    "Duplicity",
    "Null Trap",
    "Blade of Night"
@@ -135676,6 +135749,7 @@
    }
   ],
   "skill": [
+   "Engulf in Darkness",
    "Duplicity",
    "Null Trap",
    "Blade of Night"
@@ -143990,6 +144064,7 @@
    }
   ],
   "skill": [
+   "Ice Fragments",
    "Fragments Of The Past",
    "Fragments Of The Past",
    "Shred",
@@ -150641,6 +150716,176 @@
   ],
   "skill": [
    "Spear Throw"
+  ]
+ },
+ {
+  "stats": [
+   "active_skill_base_area_of_effect_radius"
+  ],
+  "rows": [
+   {
+    "c": [
+     "10"
+    ],
+    "t": "폭발 반경 {0}미터",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "폭발 반경 {0}미터",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Toxic Pustules"
+  ]
+ },
+ {
+  "stats": [
+   "pustules_grow_as_though_taking_X_additional_poison_damage_per_minute_when_overgrown"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "[Plant|과성장]한 농포가 대상이 1초마다 {0}의 추가 [Poison|중독] 피해를 받는 것처럼 보너스 획득",
+    "h": [
+     "per_minute_to_per_second_1dp",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Toxic Pustules"
+  ]
+ },
+ {
+  "stats": [
+   "skill_specific_stat_description_mode"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "각각의 적에게 최대 1개의 농포가 부착될 수 있음",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Toxic Pustules"
+  ]
+ },
+ {
+  "stats": [
+   "toxic_pustule_duration_expires_1%_faster_per_x_poison_millidamage_taken"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "농포 [DetonationTime|폭파]가 대상이 [Poison|중독]으로 받은 피해 {0}당 1% 가속",
+    "h": [
+     "milliseconds_to_seconds_2dp",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Toxic Pustules"
+  ]
+ },
+ {
+  "stats": [
+   "toxic_pustule_max_additional_burst_base_radius_+"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#",
+     "table_only"
+    ],
+    "t": "[Poison|중독]으로 인한 최대 추가 폭발 반경@+{0}미터",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "10"
+    ],
+    "t": "받는 [Poison|중독] 피해가 폭발 반경에 최대 {0}미터 추가",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "받는 [Poison|중독] 피해가 폭발 반경에 최대 {0}미터 추가",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Toxic Pustules"
+  ]
+ },
+ {
+  "stats": [
+   "toxic_pustule_max_burst_damage_+%_final_from_stored_poison"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#",
+     "table_only"
+    ],
+    "t": "[Poison|중독]의 폭발 피해 최대 증폭@{0}%",
+    "h": []
+   },
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "받는 [Poison|중독] 피해가 피해 최대 {0}% 증폭 효과 부여",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Toxic Pustules"
+  ]
+ },
+ {
+  "stats": [
+   "toxic_pustule_poison_damage_taken_for_max_damage_and_area_bonus"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "대상이 [Poison|중독]으로 총 {0}의 피해를 받으면 농포의 피해와 반경에 최대 보너스 적용",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Toxic Pustules"
   ]
  },
  {
@@ -162748,6 +162993,83 @@
   "rows": [
    {
     "c": [
+     "#"
+    ],
+    "t": "폭발 반경 {0}미터",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Blood Nova"
+  ]
+ },
+ {
+  "stats": [
+   "support_blood_nova_%_of_current_life_consumed"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "현재 생명력의 {0}%를 소모하여 그와 동일한 수치의 기본 [Physical|물리] [Attack|공격] 피해를 줌",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Blood Nova"
+  ]
+ },
+ {
+  "stats": [
+   "active_skill_base_area_of_effect_radius"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "피의 지대 반경 {0}미터",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Blood Nova"
+  ]
+ },
+ {
+  "stats": [
+   "base_skill_effect_duration"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "피의 지대 지속시간 {0}초",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Blood Nova"
+  ]
+ },
+ {
+  "stats": [
+   "active_skill_base_area_of_effect_radius"
+  ],
+  "rows": [
+   {
+    "c": [
      "10"
     ],
     "t": "폭발 반경 {0}미터",
@@ -162797,6 +163119,100 @@
     "c": [
      "10"
     ],
+    "t": "충격 반경 {0}미터",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "충격 반경 {0}미터",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Moonbeams"
+  ]
+ },
+ {
+  "stats": [
+   "wolf_lunar_blessing_beam_attack_extra_beams_to_trigger",
+   "active_skill_base_secondary_area_of_effect_radius"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#",
+     "#",
+     "table_only"
+    ],
+    "t": "달의 광선 추가 대상 수@{0}",
+    "h": []
+   },
+   {
+    "c": [
+     "1",
+     "10"
+    ],
+    "t": "플레이어로부터 {1}미터 내에 있는 대상 하나, 그리고 같은 범위 내 다른 대상 최대 {0}마리에게 달의 광선을 불러내림",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "2"
+    ]
+   },
+   {
+    "c": [
+     "1",
+     "#"
+    ],
+    "t": "플레이어로부터 {1}미터 내에 있는 대상 하나, 그리고 같은 범위 내 다른 대상 최대 {0}마리에게 달의 광선을 불러내림",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "2"
+    ]
+   },
+   {
+    "c": [
+     "2|#",
+     "10"
+    ],
+    "t": "플레이어로부터 {1}미터 내에 있는 대상 하나, 그리고 같은 범위 내 다른 대상 최대 {0}마리에게 달의 광선을 불러내림",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "2"
+    ]
+   },
+   {
+    "c": [
+     "2|#",
+     "#"
+    ],
+    "t": "플레이어로부터 {1}미터 내에 있는 대상 하나, 그리고 같은 범위 내 다른 대상 최대 {0}마리에게 달의 광선을 불러내림",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "2"
+    ]
+   }
+  ],
+  "skill": [
+   "Moonbeams"
+  ]
+ },
+ {
+  "stats": [
+   "active_skill_base_area_of_effect_radius"
+  ],
+  "rows": [
+   {
+    "c": [
+     "10"
+    ],
     "t": "폭발 반경 {0}미터",
     "h": [
      "divide_by_ten_1dp_if_required",
@@ -162816,6 +163232,114 @@
   ],
   "skill": [
    "Shattering Palm"
+  ]
+ },
+ {
+  "stats": [
+   "support_hatching_elementals_number_of_elementals_per_hatch"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1"
+    ],
+    "t": "달리는 돌 {0}개 생성",
+    "h": []
+   },
+   {
+    "c": [
+     "2|#"
+    ],
+    "t": "달리는 돌 {0}개 생성",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Skittering Stone"
+  ]
+ },
+ {
+  "stats": [
+   "base_skill_effect_duration"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1000"
+    ],
+    "t": "[Minion|소환수] 지속시간 {0}초",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "[Minion|소환수] 지속시간 {0}초",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Skittering Stone"
+  ]
+ },
+ {
+  "stats": [
+   "maximum_hatching_elementals_allowed"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1"
+    ],
+    "t": "달리는 돌 {0}개 [Limit|제한]",
+    "h": []
+   },
+   {
+    "c": [
+     "2|#"
+    ],
+    "t": "달리는 돌 {0}개 [Limit|제한]",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Skittering Stone"
+  ]
+ },
+ {
+  "stats": [
+   "active_skill_base_area_of_effect_radius"
+  ],
+  "rows": [
+   {
+    "c": [
+     "10"
+    ],
+    "t": "칼날 길이 {0}미터",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "칼날 길이 {0}미터",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Impaling Blade"
   ]
  },
  {

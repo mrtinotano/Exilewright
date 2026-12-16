@@ -225969,6 +225969,2822 @@
      0
     ]
    ]
+  },
+  {
+   "id": "ConquerorsTrapExtractAdditionalImpale1",
+   "name": "of Blood",
+   "name_es": "de sangre",
+   "name_pt": "de Sangue",
+   "name_fr": "of Blood",
+   "name_de": "des Bluts",
+   "name_ru": "of Blood",
+   "name_ja": "血の",
+   "name_ko": "- 피",
+   "name_th": "of Blood",
+   "name_zh": "鮮血之",
+   "name_tr": "of Blood",
+   "affix": "suffix",
+   "level": 65,
+   "domain": 30,
+   "family": 6412,
+   "stats": [
+    [
+     "surpassing_chance_%_to_extract_up_to_an_additional_impale_stack",
+     25,
+     40
+    ]
+   ],
+   "spawn": [
+    [
+     "trap",
+     1
+    ],
+    [
+     "default",
+     0
+    ]
+   ],
+   "tags": [
+    "physical_damage",
+    "conquerors_karui_mod",
+    "damage",
+    "physical"
+   ],
+   "conqueror": true
+  },
+  {
+   "id": "ConquerorsMarakethRingWindSkillLevel1",
+   "name": "of Blood",
+   "name_es": "de sangre",
+   "name_pt": "de Sangue",
+   "name_fr": "of Blood",
+   "name_de": "des Bluts",
+   "name_ru": "пустыни",
+   "name_ja": "血の",
+   "name_ko": "- 피",
+   "name_th": "of Blood",
+   "name_zh": "鮮血之",
+   "name_tr": "Çöl",
+   "affix": "suffix",
+   "level": 65,
+   "domain": 30,
+   "family": 153,
+   "stats": [
+    [
+     "wind_skill_gem_level_+",
+     1,
+     1
+    ]
+   ],
+   "spawn": [
+    [
+     "ring",
+     1
+    ],
+    [
+     "default",
+     0
+    ]
+   ],
+   "tags": [
+    "conquerors_maraketh_mod",
+    "gem"
+   ],
+   "conqueror": true
+  },
+  {
+   "id": "ConquerorsMarakethRingEnemyStormElementalResistance1",
+   "name": "of Blood",
+   "name_es": "de sangre",
+   "name_pt": "de Sangue",
+   "name_fr": "of Blood",
+   "name_de": "des Bluts",
+   "name_ru": "пустыни",
+   "name_ja": "血の",
+   "name_ko": "- 피",
+   "name_th": "of Blood",
+   "name_zh": "鮮血之",
+   "name_tr": "Çöl",
+   "affix": "suffix",
+   "level": 65,
+   "domain": 30,
+   "family": 5718,
+   "stats": [
+    [
+     "enemies_in_your_storms_have_resist_all_elements_%",
+     -25,
+     -15
+    ]
+   ],
+   "spawn": [
+    [
+     "ring",
+     1
+    ],
+    [
+     "default",
+     0
+    ]
+   ],
+   "tags": [
+    "conquerors_maraketh_mod"
+   ],
+   "conqueror": true
+  },
+  {
+   "id": "ConquerorsMarakethRingSkillSpeedInStorm1",
+   "name": "of Blood",
+   "name_es": "de sangre",
+   "name_pt": "de Sangue",
+   "name_fr": "of Blood",
+   "name_de": "des Bluts",
+   "name_ru": "пустыни",
+   "name_ja": "血の",
+   "name_ko": "- 피",
+   "name_th": "of Blood",
+   "name_zh": "鮮血之",
+   "name_tr": "Çöl",
+   "affix": "suffix",
+   "level": 65,
+   "domain": 30,
+   "family": 39,
+   "stats": [
+    [
+     "skill_speed_+%_while_in_storm_skills_you_use_yourself",
+     10,
+     12
+    ]
+   ],
+   "spawn": [
+    [
+     "ring",
+     1
+    ],
+    [
+     "default",
+     0
+    ]
+   ],
+   "tags": [
+    "conquerors_maraketh_mod"
+   ],
+   "conqueror": true
+  },
+  {
+   "id": "ConquerorsMarakethRingBreakArmourOnStun1",
+   "name": "of Blood",
+   "name_es": "de sangre",
+   "name_pt": "de Sangue",
+   "name_fr": "of Blood",
+   "name_de": "des Bluts",
+   "name_ru": "of Blood",
+   "name_ja": "血の",
+   "name_ko": "- 피",
+   "name_th": "of Blood",
+   "name_zh": "鮮血之",
+   "name_tr": "Çöl",
+   "affix": "suffix",
+   "level": 65,
+   "domain": 30,
+   "family": 5664,
+   "stats": [
+    [
+     "armour_break_%_of_armour_on_heavy_stunning",
+     10,
+     25
+    ]
+   ],
+   "spawn": [
+    [
+     "ring",
+     1
+    ],
+    [
+     "default",
+     0
+    ]
+   ],
+   "tags": [
+    "conquerors_maraketh_mod"
+   ],
+   "conqueror": true
+  },
+  {
+   "id": "ConquerorsMarakethRingReservationEfficiency1",
+   "name": "of Blood",
+   "name_es": "de sangre",
+   "name_pt": "de Sangue",
+   "name_fr": "of Blood",
+   "name_de": "des Bluts",
+   "name_ru": "of Blood",
+   "name_ja": "血の",
+   "name_ko": "- 피",
+   "name_th": "of Blood",
+   "name_zh": "鮮血之",
+   "name_tr": "Çöl",
+   "affix": "suffix",
+   "level": 65,
+   "domain": 30,
+   "family": 588,
+   "stats": [
+    [
+     "base_reservation_efficiency_+%",
+     5,
+     10
+    ]
+   ],
+   "spawn": [
+    [
+     "ring",
+     1
+    ],
+    [
+     "default",
+     0
+    ]
+   ],
+   "tags": [
+    "conquerors_maraketh_mod"
+   ],
+   "conqueror": true
+  },
+  {
+   "id": "ConquerorsAmuletUnleash1",
+   "name": "of Blood",
+   "name_es": "de sangre",
+   "name_pt": "de Sangue",
+   "name_fr": "of Blood",
+   "name_de": "des Bluts",
+   "name_ru": "of Blood",
+   "name_ja": "血の",
+   "name_ko": "- 피",
+   "name_th": "of Blood",
+   "name_zh": "鮮血之",
+   "name_tr": "Çöl",
+   "affix": "suffix",
+   "level": 65,
+   "domain": 30,
+   "family": null,
+   "stats": [
+    [
+     "dummy_display_conquerors_unleash",
+     1,
+     1
+    ]
+   ],
+   "spawn": [
+    [
+     "amulet",
+     1
+    ],
+    [
+     "default",
+     0
+    ]
+   ],
+   "tags": [
+    "conquerors_maraketh_mod",
+    "conquerors_vampire_mod"
+   ],
+   "conqueror": true
+  },
+  {
+   "id": "ConquerorsAmuletImpurty1",
+   "name": "of Blood",
+   "name_es": "de sangre",
+   "name_pt": "de Sangue",
+   "name_fr": "of Blood",
+   "name_de": "des Bluts",
+   "name_ru": "of Blood",
+   "name_ja": "血の",
+   "name_ko": "- 피",
+   "name_th": "of Blood",
+   "name_zh": "鮮血之",
+   "name_tr": "Çöl",
+   "affix": "suffix",
+   "level": 65,
+   "domain": 30,
+   "family": null,
+   "stats": [
+    [
+     "dummy_display_conquerors_impurity",
+     1,
+     1
+    ]
+   ],
+   "spawn": [
+    [
+     "amulet",
+     1
+    ],
+    [
+     "default",
+     0
+    ]
+   ],
+   "tags": [
+    "conquerors_maraketh_mod",
+    "conquerors_vampire_mod"
+   ],
+   "conqueror": true
+  },
+  {
+   "id": "ConquerorsAmuletSpellslinger1",
+   "name": "of Blood",
+   "name_es": "de sangre",
+   "name_pt": "de Sangue",
+   "name_fr": "of Blood",
+   "name_de": "des Bluts",
+   "name_ru": "of Blood",
+   "name_ja": "血の",
+   "name_ko": "- 피",
+   "name_th": "of Blood",
+   "name_zh": "鮮血之",
+   "name_tr": "Çöl",
+   "affix": "suffix",
+   "level": 65,
+   "domain": 30,
+   "family": null,
+   "stats": [
+    [
+     "dummy_display_conquerors_spellslinger",
+     1,
+     1
+    ]
+   ],
+   "spawn": [
+    [
+     "amulet",
+     1
+    ],
+    [
+     "default",
+     0
+    ]
+   ],
+   "tags": [
+    "conquerors_maraketh_mod"
+   ],
+   "conqueror": true
+  },
+  {
+   "id": "ConquerorsAmuletSigilOfPower1",
+   "name": "of Blood",
+   "name_es": "de sangre",
+   "name_pt": "de Sangue",
+   "name_fr": "of Blood",
+   "name_de": "des Bluts",
+   "name_ru": "of Blood",
+   "name_ja": "血の",
+   "name_ko": "- 피",
+   "name_th": "of Blood",
+   "name_zh": "鮮血之",
+   "name_tr": "Çöl",
+   "affix": "suffix",
+   "level": 65,
+   "domain": 30,
+   "family": null,
+   "stats": [
+    [
+     "dummy_display_conquerors_sigil_of_power",
+     1,
+     1
+    ]
+   ],
+   "spawn": [
+    [
+     "amulet",
+     1
+    ],
+    [
+     "default",
+     0
+    ]
+   ],
+   "tags": [
+    "conquerors_maraketh_mod"
+   ],
+   "conqueror": true
+  },
+  {
+   "id": "ConquerorsAmuletBloodGroundBoost1",
+   "name": "of Blood",
+   "name_es": "de sangre",
+   "name_pt": "de Sangue",
+   "name_fr": "of Blood",
+   "name_de": "des Bluts",
+   "name_ru": "of Blood",
+   "name_ja": "血の",
+   "name_ko": "- 피",
+   "name_th": "of Blood",
+   "name_zh": "鮮血之",
+   "name_tr": "Çöl",
+   "affix": "suffix",
+   "level": 65,
+   "domain": 30,
+   "family": 5716,
+   "stats": [
+    [
+     "skills_boosted_by_elemental_ground_effects_can_also_be_boosted_by_blood_ground",
+     1,
+     1
+    ]
+   ],
+   "spawn": [
+    [
+     "amulet",
+     1
+    ],
+    [
+     "default",
+     0
+    ]
+   ],
+   "tags": [
+    "conquerors_vampire_mod"
+   ],
+   "conqueror": true
+  },
+  {
+   "id": "ConquerorsAmuletOpeningStrikeLeech1",
+   "name": "of Blood",
+   "name_es": "de sangre",
+   "name_pt": "de Sangue",
+   "name_fr": "of Blood",
+   "name_de": "des Bluts",
+   "name_ru": "of Blood",
+   "name_ja": "血の",
+   "name_ko": "- 피",
+   "name_th": "of Blood",
+   "name_zh": "鮮血之",
+   "name_tr": "Çöl",
+   "affix": "suffix",
+   "level": 65,
+   "domain": 30,
+   "family": 7,
+   "stats": [
+    [
+     "base_life_leech_from_physical_attack_damage_permyriad_on_opening_strike",
+     100,
+     100
+    ]
+   ],
+   "spawn": [
+    [
+     "amulet",
+     1
+    ],
+    [
+     "default",
+     0
+    ]
+   ],
+   "tags": [
+    "conquerors_vampire_mod"
+   ],
+   "conqueror": true
+  },
+  {
+   "id": "ConquerorsAmuletBlindOnWarcry1",
+   "name": "of Blood",
+   "name_es": "de sangre",
+   "name_pt": "de Sangue",
+   "name_fr": "of Blood",
+   "name_de": "des Bluts",
+   "name_ru": "of Blood",
+   "name_ja": "血の",
+   "name_ko": "- 피",
+   "name_th": "of Blood",
+   "name_zh": "鮮血之",
+   "name_tr": "Çöl",
+   "affix": "suffix",
+   "level": 65,
+   "domain": 30,
+   "family": 1235,
+   "stats": [
+    [
+     "warcries_inflict_blind",
+     1,
+     1
+    ]
+   ],
+   "spawn": [
+    [
+     "amulet",
+     1
+    ],
+    [
+     "default",
+     0
+    ]
+   ],
+   "tags": [
+    "conquerors_maraketh_mod"
+   ],
+   "conqueror": true
+  },
+  {
+   "id": "ConquerorsAmuletGainDarknessChaosSkills1",
+   "name": "of Blood",
+   "name_es": "de sangre",
+   "name_pt": "de Sangue",
+   "name_fr": "of Blood",
+   "name_de": "des Bluts",
+   "name_ru": "of Blood",
+   "name_ja": "血の",
+   "name_ko": "- 피",
+   "name_th": "of Blood",
+   "name_zh": "鮮血之",
+   "name_tr": "Çöl",
+   "affix": "suffix",
+   "level": 65,
+   "domain": 30,
+   "family": 5731,
+   "stats": [
+    [
+     "gain_X_darkness_on_hit_with_chaos_skills",
+     1,
+     1
+    ]
+   ],
+   "spawn": [
+    [
+     "amulet",
+     1
+    ],
+    [
+     "default",
+     0
+    ]
+   ],
+   "tags": [
+    "conquerors_vampire_mod"
+   ],
+   "conqueror": true
+  },
+  {
+   "id": "ConquerorsAmuletWarcrySkillLevels1",
+   "name": "of Blood",
+   "name_es": "de sangre",
+   "name_pt": "de Sangue",
+   "name_fr": "of Blood",
+   "name_de": "des Bluts",
+   "name_ru": "of Blood",
+   "name_ja": "血の",
+   "name_ko": "- 피",
+   "name_th": "of Blood",
+   "name_zh": "鮮血之",
+   "name_tr": "Çöl",
+   "affix": "suffix",
+   "level": 65,
+   "domain": 30,
+   "family": 153,
+   "stats": [
+    [
+     "warcry_skill_gem_level_+",
+     2,
+     3
+    ]
+   ],
+   "spawn": [
+    [
+     "amulet",
+     1
+    ],
+    [
+     "default",
+     0
+    ]
+   ],
+   "tags": [
+    "conquerors_maraketh_mod",
+    "gem"
+   ],
+   "conqueror": true
+  },
+  {
+   "id": "ConquerorsHelmetVampireShrines1",
+   "name": "of Blood",
+   "name_es": "de sangre",
+   "name_pt": "de Sangue",
+   "name_fr": "of Blood",
+   "name_de": "des Bluts",
+   "name_ru": "of Blood",
+   "name_ja": "血の",
+   "name_ko": "- 피",
+   "name_th": "of Blood",
+   "name_zh": "鮮血之",
+   "name_tr": "Sevira",
+   "affix": "suffix",
+   "level": 65,
+   "domain": 30,
+   "family": 5719,
+   "stats": [
+    [
+     "shrine_buffs_on_self_are_replaced_with_vampiric_shrine_buffs",
+     1,
+     1
+    ]
+   ],
+   "spawn": [
+    [
+     "helmet",
+     1
+    ],
+    [
+     "default",
+     0
+    ]
+   ],
+   "tags": [
+    "conquerors_ezomyte_mod"
+   ],
+   "conqueror": true
+  },
+  {
+   "id": "ConquerorsHelmetReducedCurseDuration1",
+   "name": "of Blood",
+   "name_es": "de sangre",
+   "name_pt": "de Sangue",
+   "name_fr": "of Blood",
+   "name_de": "des Bluts",
+   "name_ru": "of Blood",
+   "name_ja": "血の",
+   "name_ko": "- 피",
+   "name_th": "of Blood",
+   "name_zh": "鮮血之",
+   "name_tr": "Çöl",
+   "affix": "suffix",
+   "level": 65,
+   "domain": 30,
+   "family": 1003,
+   "stats": [
+    [
+     "curse_skill_effect_duration_+%",
+     -30,
+     50
+    ]
+   ],
+   "spawn": [
+    [
+     "helmet",
+     1
+    ],
+    [
+     "default",
+     0
+    ]
+   ],
+   "tags": [
+    "conquerors_ezomyte_mod",
+    "caster",
+    "curse"
+   ],
+   "conqueror": true
+  },
+  {
+   "id": "ConquerorsHelmetGainGloryOnWarcry1",
+   "name": "of Blood",
+   "name_es": "de sangre",
+   "name_pt": "de Sangue",
+   "name_fr": "of Blood",
+   "name_de": "des Bluts",
+   "name_ru": "of Blood",
+   "name_ja": "血の",
+   "name_ko": "- 피",
+   "name_th": "of Blood",
+   "name_zh": "鮮血之",
+   "name_tr": "Çöl",
+   "affix": "suffix",
+   "level": 65,
+   "domain": 30,
+   "family": 6167,
+   "stats": [
+    [
+     "glory_skills_generate_X_glory_when_you_warcry",
+     3,
+     5
+    ]
+   ],
+   "spawn": [
+    [
+     "helmet",
+     1
+    ],
+    [
+     "default",
+     0
+    ]
+   ],
+   "tags": [
+    "conquerors_ezomyte_mod"
+   ],
+   "conqueror": true
+  },
+  {
+   "id": "ConquerorsDaggerEngulfInDarknessChaosSkills1",
+   "name": "of Blood",
+   "name_es": "de sangre",
+   "name_pt": "de Sangue",
+   "name_fr": "of Blood",
+   "name_de": "des Bluts",
+   "name_ru": "крови",
+   "name_ja": "血の",
+   "name_ko": "- 피",
+   "name_th": "of Blood",
+   "name_zh": "鮮血之",
+   "name_tr": "Çöl",
+   "affix": "suffix",
+   "level": 65,
+   "domain": 30,
+   "family": 5731,
+   "stats": [
+    [
+     "trigger_engulfed_in_darkness_on_hit_with_chaos_skills",
+     1,
+     1
+    ]
+   ],
+   "spawn": [
+    [
+     "dagger",
+     1
+    ],
+    [
+     "default",
+     0
+    ]
+   ],
+   "tags": [
+    "conquerors_karui_mod"
+   ],
+   "conqueror": true
+  },
+  {
+   "id": "ConquerorsDaggerAmbushingCorruptedBlood1",
+   "name": "of Blood",
+   "name_es": "de sangre",
+   "name_pt": "de Sangue",
+   "name_fr": "of Blood",
+   "name_de": "des Bluts",
+   "name_ru": "крови",
+   "name_ja": "血の",
+   "name_ko": "- 피",
+   "name_th": "of Blood",
+   "name_zh": "鮮血之",
+   "name_tr": "Çöl",
+   "affix": "suffix",
+   "level": 65,
+   "domain": 30,
+   "family": 5690,
+   "stats": [
+    [
+     "ambushing_strikes_inflict_corrupted_blood_%_damage_dealt",
+     30,
+     50
+    ]
+   ],
+   "spawn": [
+    [
+     "dagger",
+     1
+    ],
+    [
+     "default",
+     0
+    ]
+   ],
+   "tags": [
+    "conquerors_karui_mod"
+   ],
+   "conqueror": true
+  },
+  {
+   "id": "ConquerorsSwordVampiricSandDisks1",
+   "name": "of Blood",
+   "name_es": "de sangre",
+   "name_pt": "de Sangue",
+   "name_fr": "of Blood",
+   "name_de": "des Bluts",
+   "name_ru": "крови",
+   "name_ja": "血の",
+   "name_ko": "- 피",
+   "name_th": "of Blood",
+   "name_zh": "鮮血之",
+   "name_tr": "Deniz",
+   "affix": "suffix",
+   "level": 65,
+   "domain": 30,
+   "family": 5720,
+   "stats": [
+    [
+     "sand_disks_are_vampiric",
+     1,
+     1
+    ],
+    [
+     "sand_disk_trigger_blood_ground_on_end",
+     1,
+     1
+    ]
+   ],
+   "spawn": [
+    [
+     "one_hand_weapon",
+     0
+    ],
+    [
+     "sword",
+     1
+    ],
+    [
+     "default",
+     0
+    ]
+   ],
+   "tags": [
+    "conquerors_karui_mod"
+   ],
+   "conqueror": true
+  },
+  {
+   "id": "ConquerorsSpearCorruptedBlood1",
+   "name": "of Blood",
+   "name_es": "de sangre",
+   "name_pt": "de Sangue",
+   "name_fr": "of Blood",
+   "name_de": "des Bluts",
+   "name_ru": "крови",
+   "name_ja": "血の",
+   "name_ko": "- 피",
+   "name_th": "of Blood",
+   "name_zh": "鮮血之",
+   "name_tr": "Çöl",
+   "affix": "suffix",
+   "level": 65,
+   "domain": 30,
+   "family": 5721,
+   "stats": [
+    [
+     "local_inflict_%_of_physical_damage_as_corrupted_blood_on_hit",
+     25,
+     35
+    ]
+   ],
+   "spawn": [
+    [
+     "spear",
+     1
+    ],
+    [
+     "default",
+     0
+    ]
+   ],
+   "tags": [
+    "conquerors_karui_mod"
+   ],
+   "conqueror": true
+  },
+  {
+   "id": "ConquerorsCasterPhysicalSpellsInflictBleed1",
+   "name": "of Blood",
+   "name_es": "de sangre",
+   "name_pt": "de Sangue",
+   "name_fr": "of Blood",
+   "name_de": "des Bluts",
+   "name_ru": "крови",
+   "name_ja": "血の",
+   "name_ko": "- 피",
+   "name_th": "of Blood",
+   "name_zh": "鮮血之",
+   "name_tr": "Çöl",
+   "affix": "suffix",
+   "level": 65,
+   "domain": 30,
+   "family": 5722,
+   "stats": [
+    [
+     "physical_spells_inflict_bleed",
+     1,
+     1
+    ]
+   ],
+   "spawn": [
+    [
+     "wand",
+     1
+    ],
+    [
+     "staff",
+     1
+    ],
+    [
+     "default",
+     0
+    ]
+   ],
+   "tags": [
+    "conquerors_karui_mod"
+   ],
+   "conqueror": true
+  },
+  {
+   "id": "ConquerorsTalismanAllFormsLunarBlessing1",
+   "name": "of Blood",
+   "name_es": "de sangre",
+   "name_pt": "de Sangue",
+   "name_fr": "of Blood",
+   "name_de": "des Bluts",
+   "name_ru": "крови",
+   "name_ja": "血の",
+   "name_ko": "- 피",
+   "name_th": "of Blood",
+   "name_zh": "鮮血之",
+   "name_tr": "Çöl",
+   "affix": "suffix",
+   "level": 65,
+   "domain": 30,
+   "family": 5723,
+   "stats": [
+    [
+     "lunar_blessing_is_allowed_in_wyvern_and_bear_form",
+     1,
+     1
+    ]
+   ],
+   "spawn": [
+    [
+     "talisman",
+     1
+    ],
+    [
+     "default",
+     0
+    ]
+   ],
+   "tags": [
+    "conquerors_karui_mod"
+   ],
+   "conqueror": true
+  },
+  {
+   "id": "ConquerorsTalismanAllFormsWalkingCalamity1",
+   "name": "of Blood",
+   "name_es": "de sangre",
+   "name_pt": "de Sangue",
+   "name_fr": "of Blood",
+   "name_de": "des Bluts",
+   "name_ru": "крови",
+   "name_ja": "血の",
+   "name_ko": "- 피",
+   "name_th": "of Blood",
+   "name_zh": "鮮血之",
+   "name_tr": "Çöl",
+   "affix": "suffix",
+   "level": 65,
+   "domain": 30,
+   "family": 5724,
+   "stats": [
+    [
+     "walking_calamity_is_allowed_in_wolf_and_wyvern_form",
+     1,
+     1
+    ]
+   ],
+   "spawn": [
+    [
+     "talisman",
+     1
+    ],
+    [
+     "default",
+     0
+    ]
+   ],
+   "tags": [
+    "conquerors_karui_mod"
+   ],
+   "conqueror": true
+  },
+  {
+   "id": "ConquerorsMeleeStrikesSplash1",
+   "name": "of Blood",
+   "name_es": "de sangre",
+   "name_pt": "de Sangue",
+   "name_fr": "of Blood",
+   "name_de": "des Bluts",
+   "name_ru": "of Blood",
+   "name_ja": "血の",
+   "name_ko": "- 피",
+   "name_th": "of Blood",
+   "name_zh": "鮮血之",
+   "name_tr": "Çöl",
+   "affix": "suffix",
+   "level": 65,
+   "domain": 30,
+   "family": 829,
+   "stats": [
+    [
+     "melee_splash",
+     1,
+     1
+    ]
+   ],
+   "spawn": [
+    [
+     "mace",
+     1
+    ],
+    [
+     "talisman",
+     1
+    ],
+    [
+     "sword",
+     1
+    ],
+    [
+     "spear",
+     1
+    ],
+    [
+     "warstaff",
+     1
+    ],
+    [
+     "dagger",
+     0
+    ]
+   ],
+   "tags": [
+    "conquerors_karui_mod",
+    "attack"
+   ],
+   "conqueror": true
+  },
+  {
+   "id": "ConquerorsMaceSlamsInflictImpales1",
+   "name": "of Blood",
+   "name_es": "de sangre",
+   "name_pt": "de Sangue",
+   "name_fr": "of Blood",
+   "name_de": "des Bluts",
+   "name_ru": "крови",
+   "name_ja": "血の",
+   "name_ko": "- 피",
+   "name_th": "of Blood",
+   "name_zh": "鮮血之",
+   "name_tr": "Çöl",
+   "affix": "suffix",
+   "level": 65,
+   "domain": 30,
+   "family": 5725,
+   "stats": [
+    [
+     "local_slams_inflict_X_impales",
+     1,
+     2
+    ]
+   ],
+   "spawn": [
+    [
+     "mace",
+     1
+    ],
+    [
+     "default",
+     0
+    ]
+   ],
+   "tags": [
+    "conquerors_karui_mod"
+   ],
+   "conqueror": true
+  },
+  {
+   "id": "ConquerorsCrossbowMergingProjectiles1",
+   "name": "of Blood",
+   "name_es": "de sangre",
+   "name_pt": "de Sangue",
+   "name_fr": "of Blood",
+   "name_de": "des Bluts",
+   "name_ru": "of Blood",
+   "name_ja": "血の",
+   "name_ko": "- 피",
+   "name_th": "of Blood",
+   "name_zh": "鮮血之",
+   "name_tr": "of Blood",
+   "affix": "suffix",
+   "level": 65,
+   "domain": 30,
+   "family": 2055,
+   "stats": [
+    [
+     "merging_skills_%_chance_to_fire_doubled_amount_of_projectiles",
+     15,
+     25
+    ]
+   ],
+   "spawn": [
+    [
+     "crossbow",
+     1
+    ],
+    [
+     "default",
+     0
+    ]
+   ],
+   "tags": [
+    "conquerors_karui_mod"
+   ],
+   "conqueror": true
+  },
+  {
+   "id": "ConquerorsCrossbowLastBoltBleeds1",
+   "name": "of Blood",
+   "name_es": "de sangre",
+   "name_pt": "de Sangue",
+   "name_fr": "of Blood",
+   "name_de": "des Bluts",
+   "name_ru": "крови",
+   "name_ja": "血の",
+   "name_ko": "- 피",
+   "name_th": "of Blood",
+   "name_zh": "鮮血之",
+   "name_tr": "Çöl",
+   "affix": "suffix",
+   "level": 65,
+   "domain": 30,
+   "family": 5726,
+   "stats": [
+    [
+     "crossbow_final_bolt_inflicts_bleed",
+     1,
+     1
+    ]
+   ],
+   "spawn": [
+    [
+     "crossbow",
+     1
+    ],
+    [
+     "default",
+     0
+    ]
+   ],
+   "tags": [
+    "conquerors_karui_mod"
+   ],
+   "conqueror": true
+  },
+  {
+   "id": "ConquerorsBowPoisonOnHit1",
+   "name": "of Blood",
+   "name_es": "de sangre",
+   "name_pt": "de Sangue",
+   "name_fr": "of Blood",
+   "name_de": "des Bluts",
+   "name_ru": "крови",
+   "name_ja": "血の",
+   "name_ko": "- 피",
+   "name_th": "of Blood",
+   "name_zh": "鮮血之",
+   "name_tr": "Çöl",
+   "affix": "suffix",
+   "level": 65,
+   "domain": 30,
+   "family": 1912,
+   "stats": [
+    [
+     "chance_to_poison_on_hit_with_attacks_%",
+     100,
+     100
+    ]
+   ],
+   "spawn": [
+    [
+     "bow",
+     1
+    ],
+    [
+     "default",
+     0
+    ]
+   ],
+   "tags": [
+    "poison",
+    "conquerors_karui_mod",
+    "chaos",
+    "attack",
+    "ailment"
+   ],
+   "conqueror": true
+  },
+  {
+   "id": "ConquerorsBowNaturesArchonOnOvergrow1",
+   "name": "of Blood",
+   "name_es": "de sangre",
+   "name_pt": "de Sangue",
+   "name_fr": "of Blood",
+   "name_de": "des Bluts",
+   "name_ru": "of Blood",
+   "name_ja": "血の",
+   "name_ko": "- 피",
+   "name_th": "of Blood",
+   "name_zh": "鮮血之",
+   "name_tr": "Çöl",
+   "affix": "suffix",
+   "level": 65,
+   "domain": 30,
+   "family": 6217,
+   "stats": [
+    [
+     "chance_%_to_gain_archon_of_nature_on_overgrowing_plant",
+     20,
+     30
+    ]
+   ],
+   "spawn": [
+    [
+     "bow",
+     1
+    ],
+    [
+     "default",
+     0
+    ]
+   ],
+   "tags": [
+    "conquerors_karui_mod"
+   ],
+   "conqueror": true
+  },
+  {
+   "id": "ConquerorsBowAttacksRepeat1",
+   "name": "of Blood",
+   "name_es": "de sangre",
+   "name_pt": "de Sangue",
+   "name_fr": "of Blood",
+   "name_de": "des Bluts",
+   "name_ru": "of Blood",
+   "name_ja": "血の",
+   "name_ko": "- 피",
+   "name_th": "of Blood",
+   "name_zh": "鮮血之",
+   "name_tr": "of Blood",
+   "affix": "suffix",
+   "level": 65,
+   "domain": 30,
+   "family": 44,
+   "stats": [
+    [
+     "repeatable_attacks_repeat_chance_%",
+     15,
+     25
+    ]
+   ],
+   "spawn": [
+    [
+     "bow",
+     1
+    ],
+    [
+     "default",
+     0
+    ]
+   ],
+   "tags": [
+    "conquerors_karui_mod"
+   ],
+   "conqueror": true
+  },
+  {
+   "id": "ConquerorsQuarterstaffFreezeConsumption1",
+   "name": "of Blood",
+   "name_es": "de sangre",
+   "name_pt": "de Sangue",
+   "name_fr": "of Blood",
+   "name_de": "des Bluts",
+   "name_ru": "of Blood",
+   "name_ja": "血の",
+   "name_ko": "- 피",
+   "name_th": "of Blood",
+   "name_zh": "鮮血之",
+   "name_tr": "Çöl",
+   "affix": "suffix",
+   "level": 65,
+   "domain": 30,
+   "family": 6422,
+   "stats": [
+    [
+     "freeze_consumptions_+",
+     1,
+     1
+    ]
+   ],
+   "spawn": [
+    [
+     "warstaff",
+     1
+    ],
+    [
+     "trap",
+     1
+    ],
+    [
+     "default",
+     0
+    ]
+   ],
+   "tags": [
+    "conquerors_karui_mod"
+   ],
+   "conqueror": true
+  },
+  {
+   "id": "ConquerorsQuarterstaffDazeOnHitChance1",
+   "name": "of Blood",
+   "name_es": "de sangre",
+   "name_pt": "de Sangue",
+   "name_fr": "of Blood",
+   "name_de": "des Bluts",
+   "name_ru": "of Blood",
+   "name_ja": "血の",
+   "name_ko": "- 피",
+   "name_th": "of Blood",
+   "name_zh": "鮮血之",
+   "name_tr": "Çöl",
+   "affix": "suffix",
+   "level": 65,
+   "domain": 30,
+   "family": 5681,
+   "stats": [
+    [
+     "base_chance_to_daze_%",
+     10,
+     20
+    ]
+   ],
+   "spawn": [
+    [
+     "warstaff",
+     1
+    ],
+    [
+     "default",
+     0
+    ]
+   ],
+   "tags": [
+    "conquerors_karui_mod"
+   ],
+   "conqueror": true
+  },
+  {
+   "id": "ConquerorsBodyArmourWitheringPresence1",
+   "name": "of Blood",
+   "name_es": "de sangre",
+   "name_pt": "de Sangue",
+   "name_fr": "of Blood",
+   "name_de": "des Bluts",
+   "name_ru": "of Blood",
+   "name_ja": "血の",
+   "name_ko": "- 피",
+   "name_th": "of Blood",
+   "name_zh": "鮮血之",
+   "name_tr": "Çöl",
+   "affix": "suffix",
+   "level": 65,
+   "domain": 30,
+   "family": null,
+   "stats": [
+    [
+     "dummy_display_conquerors_withering_presence",
+     1,
+     1
+    ]
+   ],
+   "spawn": [
+    [
+     "body_armour",
+     1
+    ],
+    [
+     "default",
+     0
+    ]
+   ],
+   "tags": [
+    "conquerors_ezomyte_mod"
+   ],
+   "conqueror": true
+  },
+  {
+   "id": "ConquerorsBodyArmourHeartOfIce1",
+   "name": "of Blood",
+   "name_es": "de sangre",
+   "name_pt": "de Sangue",
+   "name_fr": "of Blood",
+   "name_de": "des Bluts",
+   "name_ru": "of Blood",
+   "name_ja": "血の",
+   "name_ko": "- 피",
+   "name_th": "of Blood",
+   "name_zh": "鮮血之",
+   "name_tr": "Çöl",
+   "affix": "suffix",
+   "level": 65,
+   "domain": 30,
+   "family": null,
+   "stats": [
+    [
+     "dummy_display_conquerors_heart_of_ice",
+     1,
+     1
+    ]
+   ],
+   "spawn": [
+    [
+     "body_armour",
+     1
+    ],
+    [
+     "default",
+     0
+    ]
+   ],
+   "tags": [
+    "conquerors_ezomyte_mod"
+   ],
+   "conqueror": true
+  },
+  {
+   "id": "ConquerorsBodyArmourImmuneToCorruptedBlood1",
+   "name": "of Blood",
+   "name_es": "de sangre",
+   "name_pt": "de Sangue",
+   "name_fr": "of Blood",
+   "name_de": "des Bluts",
+   "name_ru": "of Blood",
+   "name_ja": "血の",
+   "name_ko": "- 피",
+   "name_th": "of Blood",
+   "name_zh": "鮮血之",
+   "name_tr": "Çöl",
+   "affix": "suffix",
+   "level": 65,
+   "domain": 30,
+   "family": 3218,
+   "stats": [
+    [
+     "cannot_be_inflicted_by_corrupted_blood",
+     1,
+     1
+    ]
+   ],
+   "spawn": [
+    [
+     "body_armour",
+     1
+    ],
+    [
+     "default",
+     0
+    ]
+   ],
+   "tags": [
+    "bleed",
+    "conquerors_ezomyte_mod",
+    "physical",
+    "ailment"
+   ],
+   "conqueror": true
+  },
+  {
+   "id": "ConquerorsBodyArmourAvoidArmourBreak1",
+   "name": "of Blood",
+   "name_es": "de sangre",
+   "name_pt": "de Sangue",
+   "name_fr": "of Blood",
+   "name_de": "des Bluts",
+   "name_ru": "of Blood",
+   "name_ja": "血の",
+   "name_ko": "- 피",
+   "name_th": "of Blood",
+   "name_zh": "鮮血之",
+   "name_tr": "Çöl",
+   "affix": "suffix",
+   "level": 65,
+   "domain": 30,
+   "family": 5729,
+   "stats": [
+    [
+     "armour_break_taken_+%",
+     -100,
+     -100
+    ]
+   ],
+   "spawn": [
+    [
+     "shield",
+     0
+    ],
+    [
+     "focus",
+     0
+    ],
+    [
+     "helmet",
+     0
+    ],
+    [
+     "gloves",
+     0
+    ],
+    [
+     "boots",
+     0
+    ],
+    [
+     "str_dex_int_armour",
+     1
+    ],
+    [
+     "str_int_armour",
+     1
+    ],
+    [
+     "str_dex_armour",
+     1
+    ],
+    [
+     "str_armour",
+     1
+    ],
+    [
+     "default",
+     0
+    ]
+   ],
+   "tags": [
+    "conquerors_ezomyte_mod"
+   ],
+   "conqueror": true
+  },
+  {
+   "id": "ConquerorsBodyArmourDexAppliesToEle1",
+   "name": "of Blood",
+   "name_es": "de sangre",
+   "name_pt": "de Sangue",
+   "name_fr": "of Blood",
+   "name_de": "des Bluts",
+   "name_ru": "of Blood",
+   "name_ja": "血の",
+   "name_ko": "- 피",
+   "name_th": "of Blood",
+   "name_zh": "鮮血之",
+   "name_tr": "Çöl",
+   "affix": "suffix",
+   "level": 65,
+   "domain": 30,
+   "family": null,
+   "stats": [
+    [
+     "elemental_damage_reduction_%_from_evasion_rating",
+     10,
+     15
+    ]
+   ],
+   "spawn": [
+    [
+     "shield",
+     0
+    ],
+    [
+     "focus",
+     0
+    ],
+    [
+     "helmet",
+     0
+    ],
+    [
+     "gloves",
+     0
+    ],
+    [
+     "boots",
+     0
+    ],
+    [
+     "str_dex_int_armour",
+     1
+    ],
+    [
+     "dex_int_armour",
+     1
+    ],
+    [
+     "str_dex_armour",
+     1
+    ],
+    [
+     "dex_armour",
+     1
+    ],
+    [
+     "default",
+     0
+    ]
+   ],
+   "tags": [
+    "conquerors_ezomyte_mod"
+   ],
+   "conqueror": true
+  },
+  {
+   "id": "ConquerorsBodyArmourManaRecoupFromEle1",
+   "name": "of Blood",
+   "name_es": "de sangre",
+   "name_pt": "de Sangue",
+   "name_fr": "of Blood",
+   "name_de": "des Bluts",
+   "name_ru": "of Blood",
+   "name_ja": "血の",
+   "name_ko": "- 피",
+   "name_th": "of Blood",
+   "name_zh": "鮮血之",
+   "name_tr": "Çöl",
+   "affix": "suffix",
+   "level": 65,
+   "domain": 30,
+   "family": null,
+   "stats": [
+    [
+     "elemental_damage_taken_%_recouped_as_life",
+     15,
+     20
+    ]
+   ],
+   "spawn": [
+    [
+     "shield",
+     0
+    ],
+    [
+     "focus",
+     0
+    ],
+    [
+     "helmet",
+     0
+    ],
+    [
+     "gloves",
+     0
+    ],
+    [
+     "boots",
+     0
+    ],
+    [
+     "str_dex_int_armour",
+     1
+    ],
+    [
+     "dex_int_armour",
+     1
+    ],
+    [
+     "str_int_armour",
+     1
+    ],
+    [
+     "int_armour",
+     1
+    ],
+    [
+     "default",
+     0
+    ]
+   ],
+   "tags": [
+    "conquerors_ezomyte_mod"
+   ],
+   "conqueror": true
+  },
+  {
+   "id": "ConquerorsBodyArmourGainLifeAsEnergyShield1",
+   "name": "of Blood",
+   "name_es": "de sangre",
+   "name_pt": "de Sangue",
+   "name_fr": "of Blood",
+   "name_de": "des Bluts",
+   "name_ru": "of Blood",
+   "name_ja": "血の",
+   "name_ko": "- 피",
+   "name_th": "of Blood",
+   "name_zh": "鮮血之",
+   "name_tr": "Çöl",
+   "affix": "suffix",
+   "level": 65,
+   "domain": 30,
+   "family": 1976,
+   "stats": [
+    [
+     "maximum_life_%_to_gain_as_maximum_energy_shield",
+     5,
+     10
+    ]
+   ],
+   "spawn": [
+    [
+     "body_armour",
+     1
+    ],
+    [
+     "default",
+     0
+    ]
+   ],
+   "tags": [
+    "defences",
+    "conquerors_ezomyte_mod",
+    "energy_shield"
+   ],
+   "conqueror": true
+  },
+  {
+   "id": "ConquerorsGlovesPinConsumption1",
+   "name": "of Blood",
+   "name_es": "de sangre",
+   "name_pt": "de Sangue",
+   "name_fr": "of Blood",
+   "name_de": "des Bluts",
+   "name_ru": "of Blood",
+   "name_ja": "血の",
+   "name_ko": "- 피",
+   "name_th": "of Blood",
+   "name_zh": "鮮血之",
+   "name_tr": "Çöl",
+   "affix": "suffix",
+   "level": 65,
+   "domain": 30,
+   "family": 5736,
+   "stats": [
+    [
+     "pinned_consumptions_+_vs_rare_or_unique_enemies",
+     1,
+     1
+    ]
+   ],
+   "spawn": [
+    [
+     "gloves",
+     1
+    ],
+    [
+     "default",
+     0
+    ]
+   ],
+   "tags": [
+    "conquerors_ezomyte_mod"
+   ],
+   "conqueror": true
+  },
+  {
+   "id": "ConquerorsGlovesCriticalCullingStrike1",
+   "name": "of Blood",
+   "name_es": "de sangre",
+   "name_pt": "de Sangue",
+   "name_fr": "of Blood",
+   "name_de": "des Bluts",
+   "name_ru": "of Blood",
+   "name_ja": "血の",
+   "name_ko": "- 피",
+   "name_th": "of Blood",
+   "name_zh": "鮮血之",
+   "name_tr": "Çöl",
+   "affix": "suffix",
+   "level": 65,
+   "domain": 30,
+   "family": 5728,
+   "stats": [
+    [
+     "crits_have_culling_strike",
+     1,
+     1
+    ]
+   ],
+   "spawn": [
+    [
+     "gloves",
+     1
+    ],
+    [
+     "default",
+     0
+    ]
+   ],
+   "tags": [
+    "conquerors_ezomyte_mod"
+   ],
+   "conqueror": true
+  },
+  {
+   "id": "ConquerorsGlovesApplyHauntedOnBlind1",
+   "name": "of Blood",
+   "name_es": "de sangre",
+   "name_pt": "de Sangue",
+   "name_fr": "of Blood",
+   "name_de": "des Bluts",
+   "name_ru": "of Blood",
+   "name_ja": "血の",
+   "name_ko": "- 피",
+   "name_th": "of Blood",
+   "name_zh": "鮮血之",
+   "name_tr": "Çöl",
+   "affix": "suffix",
+   "level": 65,
+   "domain": 30,
+   "family": 5727,
+   "stats": [
+    [
+     "apply_haunted_for_x_ms_on_blind",
+     6000,
+     6000
+    ]
+   ],
+   "spawn": [
+    [
+     "gloves",
+     1
+    ],
+    [
+     "default",
+     0
+    ]
+   ],
+   "tags": [
+    "conquerors_ezomyte_mod"
+   ],
+   "conqueror": true
+  },
+  {
+   "id": "ConquerorsGlovesBlindEffect1",
+   "name": "of Blood",
+   "name_es": "de sangre",
+   "name_pt": "de Sangue",
+   "name_fr": "of Blood",
+   "name_de": "des Bluts",
+   "name_ru": "of Blood",
+   "name_ja": "血の",
+   "name_ko": "- 피",
+   "name_th": "of Blood",
+   "name_zh": "鮮血之",
+   "name_tr": "Çöl",
+   "affix": "suffix",
+   "level": 65,
+   "domain": 30,
+   "family": 4804,
+   "stats": [
+    [
+     "blind_effect_+%",
+     40,
+     50
+    ]
+   ],
+   "spawn": [
+    [
+     "gloves",
+     1
+    ],
+    [
+     "default",
+     0
+    ]
+   ],
+   "tags": [
+    "conquerors_ezomyte_mod"
+   ],
+   "conqueror": true
+  },
+  {
+   "id": "ConquerorsBootsDecompose1",
+   "name": "of Blood",
+   "name_es": "de sangre",
+   "name_pt": "de Sangue",
+   "name_fr": "of Blood",
+   "name_de": "des Bluts",
+   "name_ru": "of Blood",
+   "name_ja": "血の",
+   "name_ko": "- 피",
+   "name_th": "of Blood",
+   "name_zh": "鮮血之",
+   "name_tr": "Çöl",
+   "affix": "suffix",
+   "level": 65,
+   "domain": 30,
+   "family": null,
+   "stats": [
+    [
+     "dummy_display_conquerors_decompose",
+     1,
+     1
+    ]
+   ],
+   "spawn": [
+    [
+     "boots",
+     1
+    ],
+    [
+     "default",
+     0
+    ]
+   ],
+   "tags": [
+    "conquerors_ezomyte_mod"
+   ],
+   "conqueror": true
+  },
+  {
+   "id": "ConquerorsBootsImmuneToChill1",
+   "name": "of Blood",
+   "name_es": "de sangre",
+   "name_pt": "de Sangue",
+   "name_fr": "of Blood",
+   "name_de": "des Bluts",
+   "name_ru": "of Blood",
+   "name_ja": "血の",
+   "name_ko": "- 피",
+   "name_th": "of Blood",
+   "name_zh": "鮮血之",
+   "name_tr": "Çöl",
+   "affix": "suffix",
+   "level": 65,
+   "domain": 30,
+   "family": 4100,
+   "stats": [
+    [
+     "base_immune_to_chill",
+     1,
+     1
+    ]
+   ],
+   "spawn": [
+    [
+     "boots",
+     1
+    ],
+    [
+     "default",
+     0
+    ]
+   ],
+   "tags": [
+    "conquerors_ezomyte_mod",
+    "elemental",
+    "cold",
+    "ailment"
+   ],
+   "conqueror": true
+  },
+  {
+   "id": "ConquerorsBootsImmuneToFreeze1",
+   "name": "of Blood",
+   "name_es": "de sangre",
+   "name_pt": "de Sangue",
+   "name_fr": "of Blood",
+   "name_de": "des Bluts",
+   "name_ru": "of Blood",
+   "name_ja": "血の",
+   "name_ko": "- 피",
+   "name_th": "of Blood",
+   "name_zh": "鮮血之",
+   "name_tr": "Çöl",
+   "affix": "suffix",
+   "level": 65,
+   "domain": 30,
+   "family": 17,
+   "stats": [
+    [
+     "base_cannot_be_frozen",
+     1,
+     1
+    ]
+   ],
+   "spawn": [
+    [
+     "boots",
+     1
+    ],
+    [
+     "default",
+     0
+    ]
+   ],
+   "tags": [
+    "conquerors_ezomyte_mod",
+    "elemental",
+    "cold",
+    "ailment"
+   ],
+   "conqueror": true
+  },
+  {
+   "id": "ConquerorsSceptrePuppetMasterEffect1",
+   "name": "of Blood",
+   "name_es": "de sangre",
+   "name_pt": "de Sangue",
+   "name_fr": "of Blood",
+   "name_de": "des Bluts",
+   "name_ru": "of Blood",
+   "name_ja": "血の",
+   "name_ko": "- 피",
+   "name_th": "of Blood",
+   "name_zh": "鮮血之",
+   "name_tr": "Çöl",
+   "affix": "suffix",
+   "level": 65,
+   "domain": 30,
+   "family": 6215,
+   "stats": [
+    [
+     "puppet_master_effect_+%",
+     20,
+     30
+    ]
+   ],
+   "spawn": [
+    [
+     "scepter",
+     1
+    ],
+    [
+     "default",
+     0
+    ]
+   ],
+   "tags": [
+    "conquerors_karui_mod"
+   ],
+   "conqueror": true
+  },
+  {
+   "id": "ConquerorsSceptreAlliesGainRage1",
+   "name": "of Blood",
+   "name_es": "de sangre",
+   "name_pt": "de Sangue",
+   "name_fr": "of Blood",
+   "name_de": "des Bluts",
+   "name_ru": "of Blood",
+   "name_ja": "血の",
+   "name_ko": "- 피",
+   "name_th": "of Blood",
+   "name_zh": "鮮血之",
+   "name_tr": "Çöl",
+   "affix": "suffix",
+   "level": 65,
+   "domain": 30,
+   "family": 4782,
+   "stats": [
+    [
+     "allies_in_presence_regenerate_X_rage_per_minute_if_you_gained_rage_recently",
+     0,
+     0
+    ]
+   ],
+   "spawn": [
+    [
+     "scepter",
+     1
+    ],
+    [
+     "default",
+     0
+    ]
+   ],
+   "tags": [
+    "conquerors_karui_mod"
+   ],
+   "conqueror": true
+  },
+  {
+   "id": "ConquerorsBeltPurityOfFire1",
+   "name": "of Blood",
+   "name_es": "de sangre",
+   "name_pt": "de Sangue",
+   "name_fr": "of Blood",
+   "name_de": "des Bluts",
+   "name_ru": "of Blood",
+   "name_ja": "血の",
+   "name_ko": "- 피",
+   "name_th": "of Blood",
+   "name_zh": "鮮血之",
+   "name_tr": "Çöl",
+   "affix": "suffix",
+   "level": 65,
+   "domain": 30,
+   "family": null,
+   "stats": [
+    [
+     "dummy_display_conquerors_purity_of_fire",
+     1,
+     1
+    ]
+   ],
+   "spawn": [
+    [
+     "belt",
+     1
+    ],
+    [
+     "default",
+     0
+    ]
+   ],
+   "tags": [
+    "conquerors_vampire_mod"
+   ],
+   "conqueror": true
+  },
+  {
+   "id": "ConquerorsBeltPurityOfIce1",
+   "name": "of Blood",
+   "name_es": "de sangre",
+   "name_pt": "de Sangue",
+   "name_fr": "of Blood",
+   "name_de": "des Bluts",
+   "name_ru": "of Blood",
+   "name_ja": "血の",
+   "name_ko": "- 피",
+   "name_th": "of Blood",
+   "name_zh": "鮮血之",
+   "name_tr": "Çöl",
+   "affix": "suffix",
+   "level": 65,
+   "domain": 30,
+   "family": null,
+   "stats": [
+    [
+     "dummy_display_conquerors_purity_of_ice",
+     1,
+     1
+    ]
+   ],
+   "spawn": [
+    [
+     "belt",
+     1
+    ],
+    [
+     "default",
+     0
+    ]
+   ],
+   "tags": [
+    "conquerors_vampire_mod"
+   ],
+   "conqueror": true
+  },
+  {
+   "id": "ConquerorsBeltPurityOfLightning1",
+   "name": "of Blood",
+   "name_es": "de sangre",
+   "name_pt": "de Sangue",
+   "name_fr": "of Blood",
+   "name_de": "des Bluts",
+   "name_ru": "of Blood",
+   "name_ja": "血の",
+   "name_ko": "- 피",
+   "name_th": "of Blood",
+   "name_zh": "鮮血之",
+   "name_tr": "Çöl",
+   "affix": "suffix",
+   "level": 65,
+   "domain": 30,
+   "family": null,
+   "stats": [
+    [
+     "dummy_display_conquerors_purity_of_lightning",
+     1,
+     1
+    ]
+   ],
+   "spawn": [
+    [
+     "belt",
+     1
+    ],
+    [
+     "default",
+     0
+    ]
+   ],
+   "tags": [
+    "conquerors_vampire_mod"
+   ],
+   "conqueror": true
+  },
+  {
+   "id": "ConquerorsBeltLeftRingEffect1",
+   "name": "of Blood",
+   "name_es": "de sangre",
+   "name_pt": "de Sangue",
+   "name_fr": "of Blood",
+   "name_de": "des Bluts",
+   "name_ru": "of Blood",
+   "name_ja": "血の",
+   "name_ko": "- 피",
+   "name_th": "of Blood",
+   "name_zh": "鮮血之",
+   "name_tr": "Çöl",
+   "affix": "suffix",
+   "level": 65,
+   "domain": 30,
+   "family": 3983,
+   "stats": [
+    [
+     "equipped_ring1_effect_of_bonuses_+%",
+     15,
+     20
+    ]
+   ],
+   "spawn": [
+    [
+     "belt",
+     1
+    ],
+    [
+     "default",
+     0
+    ]
+   ],
+   "tags": [
+    "conquerors_vampire_mod"
+   ],
+   "conqueror": true
+  },
+  {
+   "id": "ConquerorsBeltRightRingEffect1",
+   "name": "of Blood",
+   "name_es": "de sangre",
+   "name_pt": "de Sangue",
+   "name_fr": "of Blood",
+   "name_de": "des Bluts",
+   "name_ru": "of Blood",
+   "name_ja": "血の",
+   "name_ko": "- 피",
+   "name_th": "of Blood",
+   "name_zh": "鮮血之",
+   "name_tr": "Çöl",
+   "affix": "suffix",
+   "level": 65,
+   "domain": 30,
+   "family": 3983,
+   "stats": [
+    [
+     "equipped_ring2_effect_of_bonuses_+%",
+     15,
+     20
+    ]
+   ],
+   "spawn": [
+    [
+     "belt",
+     1
+    ],
+    [
+     "default",
+     0
+    ]
+   ],
+   "tags": [
+    "conquerors_vampire_mod"
+   ],
+   "conqueror": true
+  },
+  {
+   "id": "ConquerorsBeltMagebloodLegacy1",
+   "name": "of Blood",
+   "name_es": "de sangre",
+   "name_pt": "de Sangue",
+   "name_fr": "of Blood",
+   "name_de": "des Bluts",
+   "name_ru": "of Blood",
+   "name_ja": "血の",
+   "name_ko": "- 피",
+   "name_th": "of Blood",
+   "name_zh": "鮮血之",
+   "name_tr": "Çöl",
+   "affix": "suffix",
+   "level": 65,
+   "domain": 30,
+   "family": 6042,
+   "stats": [
+    [
+     "local_unique_mages_legacy_1",
+     1,
+     14
+    ]
+   ],
+   "spawn": [
+    [
+     "belt",
+     1
+    ],
+    [
+     "default",
+     0
+    ]
+   ],
+   "tags": [
+    "conquerors_vampire_mod"
+   ],
+   "conqueror": true
+  },
+  {
+   "id": "ConquerorsBeltGrantsTriggerBloodNovaOnUsingLifeFlask1",
+   "name": "of Blood",
+   "name_es": "de sangre",
+   "name_pt": "de Sangue",
+   "name_fr": "of Blood",
+   "name_de": "des Bluts",
+   "name_ru": "of Blood",
+   "name_ja": "血の",
+   "name_ko": "- 피",
+   "name_th": "of Blood",
+   "name_zh": "鮮血之",
+   "name_tr": "Çöl",
+   "affix": "suffix",
+   "level": 65,
+   "domain": 30,
+   "family": 1139,
+   "stats": [
+    [
+     "display_trigger_blood_nova_on_using_life_flask",
+     1,
+     1
+    ]
+   ],
+   "spawn": [
+    [
+     "belt",
+     1
+    ],
+    [
+     "default",
+     0
+    ]
+   ],
+   "tags": [
+    "conquerors_vampire_mod"
+   ],
+   "conqueror": true
+  },
+  {
+   "id": "ConquerorsBeltAdditionalCharmSlot1",
+   "name": "of Blood",
+   "name_es": "de sangre",
+   "name_pt": "de Sangue",
+   "name_fr": "of Blood",
+   "name_de": "des Bluts",
+   "name_ru": "of Blood",
+   "name_ja": "血の",
+   "name_ko": "- 피",
+   "name_th": "of Blood",
+   "name_zh": "鮮血之",
+   "name_tr": "Çöl",
+   "affix": "suffix",
+   "level": 65,
+   "domain": 30,
+   "family": 5699,
+   "stats": [
+    [
+     "num_charm_slots",
+     1,
+     1
+    ]
+   ],
+   "spawn": [
+    [
+     "belt",
+     1
+    ],
+    [
+     "default",
+     0
+    ]
+   ],
+   "tags": [
+    "charm",
+    "conquerors_vampire_mod"
+   ],
+   "conqueror": true
+  },
+  {
+   "id": "ConquerorsGrantsTriggerToxicPustuleOnPoison1",
+   "name": "of Blood",
+   "name_es": "de sangre",
+   "name_pt": "de Sangue",
+   "name_fr": "of Blood",
+   "name_de": "des Bluts",
+   "name_ru": "крови",
+   "name_ja": "血の",
+   "name_ko": "- 피",
+   "name_th": "of Blood",
+   "name_zh": "鮮血之",
+   "name_tr": "Çöl",
+   "affix": "suffix",
+   "level": 65,
+   "domain": 30,
+   "family": 1139,
+   "stats": [
+    [
+     "display_trigger_toxic_pustule_on_poison",
+     1,
+     1
+    ]
+   ],
+   "spawn": [
+    [
+     "dagger",
+     1
+    ],
+    [
+     "bow",
+     1
+    ],
+    [
+     "default",
+     0
+    ]
+   ],
+   "tags": [
+    "conquerors_karui_mod"
+   ],
+   "conqueror": true
+  },
+  {
+   "id": "ConquerorsGrantsTriggerFleshChunksOnKill1",
+   "name": "of Blood",
+   "name_es": "de sangre",
+   "name_pt": "de Sangue",
+   "name_fr": "of Blood",
+   "name_de": "des Bluts",
+   "name_ru": "крови",
+   "name_ja": "血の",
+   "name_ko": "- 피",
+   "name_th": "of Blood",
+   "name_zh": "鮮血之",
+   "name_tr": "Çöl",
+   "affix": "suffix",
+   "level": 65,
+   "domain": 30,
+   "family": 1139,
+   "stats": [
+    [
+     "display_trigger_flesh_chunks_on_kill",
+     1,
+     1
+    ]
+   ],
+   "spawn": [
+    [
+     "sword",
+     1
+    ],
+    [
+     "talisman",
+     1
+    ],
+    [
+     "default",
+     0
+    ]
+   ],
+   "tags": [
+    "conquerors_karui_mod"
+   ],
+   "conqueror": true
+  },
+  {
+   "id": "ConquerorsGrantsTriggerImpalingBladeOnHeavyStun1",
+   "name": "of Blood",
+   "name_es": "de sangre",
+   "name_pt": "de Sangue",
+   "name_fr": "of Blood",
+   "name_de": "des Bluts",
+   "name_ru": "крови",
+   "name_ja": "血の",
+   "name_ko": "- 피",
+   "name_th": "of Blood",
+   "name_zh": "鮮血之",
+   "name_tr": "Kan",
+   "affix": "suffix",
+   "level": 65,
+   "domain": 30,
+   "family": 1139,
+   "stats": [
+    [
+     "display_trigger_impaling_blade_on_heavy_stun",
+     1,
+     1
+    ]
+   ],
+   "spawn": [
+    [
+     "dagger",
+     1
+    ],
+    [
+     "sword",
+     1
+    ],
+    [
+     "default",
+     0
+    ]
+   ],
+   "tags": [
+    "conquerors_karui_mod"
+   ],
+   "conqueror": true
+  },
+  {
+   "id": "ConquerorsGrantsTriggerIceFragmentsOnHitVsFrozenEnemy1",
+   "name": "of Blood",
+   "name_es": "de sangre",
+   "name_pt": "de Sangue",
+   "name_fr": "of Blood",
+   "name_de": "des Bluts",
+   "name_ru": "крови",
+   "name_ja": "血の",
+   "name_ko": "- 피",
+   "name_th": "of Blood",
+   "name_zh": "鮮血之",
+   "name_tr": "Çöl",
+   "affix": "suffix",
+   "level": 65,
+   "domain": 30,
+   "family": 1139,
+   "stats": [
+    [
+     "display_trigger_ice_fragments_on_hit_vs_frozen_enemy",
+     1,
+     1
+    ]
+   ],
+   "spawn": [
+    [
+     "spear",
+     1
+    ],
+    [
+     "crossbow",
+     1
+    ],
+    [
+     "warstaff",
+     1
+    ],
+    [
+     "default",
+     0
+    ]
+   ],
+   "tags": [
+    "conquerors_karui_mod"
+   ],
+   "conqueror": true
+  },
+  {
+   "id": "ConquerorsGrantsTriggerElementalDischargeOnConsumeIgnite1",
+   "name": "of Blood",
+   "name_es": "de sangre",
+   "name_pt": "de Sangue",
+   "name_fr": "of Blood",
+   "name_de": "des Bluts",
+   "name_ru": "крови",
+   "name_ja": "血の",
+   "name_ko": "- 피",
+   "name_th": "of Blood",
+   "name_zh": "鮮血之",
+   "name_tr": "Çöl",
+   "affix": "suffix",
+   "level": 65,
+   "domain": 30,
+   "family": 1139,
+   "stats": [
+    [
+     "trigger_elemental_discharge_on_consume_ignite",
+     1,
+     1
+    ]
+   ],
+   "spawn": [
+    [
+     "wand",
+     1
+    ],
+    [
+     "staff",
+     1
+    ],
+    [
+     "default",
+     0
+    ]
+   ],
+   "tags": [
+    "conquerors_karui_mod"
+   ],
+   "conqueror": true
+  },
+  {
+   "id": "ConquerorsGrantsTriggerAcceleratedGrowthOnDrench1",
+   "name": "of Blood",
+   "name_es": "de sangre",
+   "name_pt": "de Sangue",
+   "name_fr": "of Blood",
+   "name_de": "des Bluts",
+   "name_ru": "крови",
+   "name_ja": "血の",
+   "name_ko": "- 피",
+   "name_th": "of Blood",
+   "name_zh": "鮮血之",
+   "name_tr": "Çöl",
+   "affix": "suffix",
+   "level": 65,
+   "domain": 30,
+   "family": 1139,
+   "stats": [
+    [
+     "display_trigger_accelerated_growth_on_drench",
+     1,
+     1
+    ]
+   ],
+   "spawn": [
+    [
+     "staff",
+     1
+    ],
+    [
+     "wand",
+     1
+    ],
+    [
+     "default",
+     0
+    ]
+   ],
+   "tags": [
+    "conquerors_karui_mod"
+   ],
+   "conqueror": true
+  },
+  {
+   "id": "ConquerorsGrantsSpendPowerChargeToTriggerMoonbeamOnHit1",
+   "name": "of Blood",
+   "name_es": "de sangre",
+   "name_pt": "de Sangue",
+   "name_fr": "of Blood",
+   "name_de": "des Bluts",
+   "name_ru": "крови",
+   "name_ja": "血の",
+   "name_ko": "- 피",
+   "name_th": "of Blood",
+   "name_zh": "鮮血之",
+   "name_tr": "Çöl",
+   "affix": "suffix",
+   "level": 65,
+   "domain": 30,
+   "family": 1139,
+   "stats": [
+    [
+     "spend_power_charge_to_trigger_moonbeam_on_hit",
+     1,
+     1
+    ]
+   ],
+   "spawn": [
+    [
+     "warstaff",
+     1
+    ],
+    [
+     "spear",
+     1
+    ],
+    [
+     "talisman",
+     1
+    ],
+    [
+     "default",
+     0
+    ]
+   ],
+   "tags": [
+    "conquerors_karui_mod"
+   ],
+   "conqueror": true
+  },
+  {
+   "id": "ConquerorsGrantsSpendEnduranceChargeToTriggerCraterOnSlamLanding1",
+   "name": "of Blood",
+   "name_es": "de sangre",
+   "name_pt": "de Sangue",
+   "name_fr": "of Blood",
+   "name_de": "des Bluts",
+   "name_ru": "крови",
+   "name_ja": "血の",
+   "name_ko": "- 피",
+   "name_th": "of Blood",
+   "name_zh": "鮮血之",
+   "name_tr": "Çöl",
+   "affix": "suffix",
+   "level": 65,
+   "domain": 30,
+   "family": 1139,
+   "stats": [
+    [
+     "spend_endurance_charge_to_trigger_crater_on_slam_landing",
+     1,
+     1
+    ]
+   ],
+   "spawn": [
+    [
+     "mace",
+     1
+    ],
+    [
+     "talisman",
+     1
+    ],
+    [
+     "default",
+     0
+    ]
+   ],
+   "tags": [
+    "conquerors_karui_mod"
+   ],
+   "conqueror": true
+  },
+  {
+   "id": "ConquerorsGrantsTriggerSkitteringStoneOnSlam1",
+   "name": "of Blood",
+   "name_es": "de sangre",
+   "name_pt": "de Sangue",
+   "name_fr": "of Blood",
+   "name_de": "des Bluts",
+   "name_ru": "крови",
+   "name_ja": "血の",
+   "name_ko": "- 피",
+   "name_th": "of Blood",
+   "name_zh": "鮮血之",
+   "name_tr": "Çöl",
+   "affix": "suffix",
+   "level": 65,
+   "domain": 30,
+   "family": 1139,
+   "stats": [
+    [
+     "display_trigger_skittering_stone_on_slam",
+     1,
+     1
+    ]
+   ],
+   "spawn": [
+    [
+     "mace",
+     1
+    ],
+    [
+     "talisman",
+     1
+    ],
+    [
+     "warstaff",
+     1
+    ],
+    [
+     "default",
+     0
+    ]
+   ],
+   "tags": [
+    "conquerors_karui_mod"
+   ],
+   "conqueror": true
   }
  ]
 }

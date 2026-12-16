@@ -68,8 +68,9 @@ const namePick = (id, v, path, k) => `<select data-path="${path}" data-k="${k}">
 const MAX_AFFIX = 3; // rare item: up to 3 prefixes and 3 suffixes
 
 // first spawn tag the base has decides the weight (game rule); weight 0 = cannot roll
-// desecrated: also the desecrated modifiers (Abyss) its tags allow (reading an item, the item maker, the gear search)
-const canRoll = (a, base, desecrated) => { if (a.desecrated ? !desecrated : a.domain !== base.domain) return false; const t = a.spawn.find(([tag]) => base.tags.includes(tag)); return !!t && t[1] > 0; };
+// desecrated: also the desecrated modifiers (Abyss) its tags allow (reading an item, the item maker, the gear search). A
+// Conquerors' one (1.0) only reading an item (desecrated 'read'): none of them is made
+const canRoll = (a, base, desecrated) => { if (a.conqueror ? desecrated !== 'read' : a.desecrated ? !desecrated : a.domain !== base.domain) return false; const t = a.spawn.find(([tag]) => base.tags.includes(tag)); return !!t && t[1] > 0; };
 
 // catalyst quality ("Quality (Lightning Modifiers): +10%", rings, amulets, jewels): the modifiers with its tag
 // (Mods.ImplicitTags) are that much stronger, rounded down as the game shows them (28 -> 30). The copied text has them
@@ -593,7 +594,7 @@ export function parseItem(text) {
     return matchLines([line], D.affixes.filter(a => a.radius === kind && canRoll(a, base, true)).flatMap(a => shapes(a.id, a.stats))).found[0] || l; });
   expl = expl.filter(l => !radLine(l));
   let ex = u ? null : matchLines(expl, F ? once('fists', () => Object.entries(D.fists.mods).filter(([id]) => AFFIX[id]).flatMap(([id, st]) => shapes(id, st)))
-    : D.affixes.filter(a => canRoll(a, base, true)).flatMap(a => shapes(a.id, a.stats)), id => AFFIX[id].family);
+    : D.affixes.filter(a => canRoll(a, base, 'read')).flatMap(a => shapes(a.id, a.stats)), id => AFFIX[id].family);
   if (ex) { ex.found.push(...rad.filter(f => typeof f !== 'string')); ex.missed.push(...rad.filter(f => typeof f === 'string')); }
   // a unique the data has no name for in this language: lines no rare item has, and every modifier of one unique of
   // this base (two at least) among them
@@ -682,6 +683,9 @@ const TRADE = await fetch('poe2_data/available/trade_mods.json').then(r => r.ok 
 // a base or unique as it is when first equipped: every roll at its best
 export const itemNames = () => [...Object.keys(UNIQ), ...D.bases.map(b => b.name)];   // what newItem makes (the AI chat's find)
 export const newItem = name => make(name);   // a base or unique as first equipped, for the optimizer's suggestions
+// a unique whose modifiers are drawn from a list (Morior Invictus, Heart of the Well...): how many it has of each affix
+// (picks: { any: 3 }) and the list, [affix, modifier] each at its best roll; null for the others
+export const drawnMods = name => { const u = UNIQ[name]; return u?.picks ? { picks: u.picks, mods: u.pool.map(m => [m.affix || 'any', { id: m.id, values: fixVals(m.stats) }]) } : null; };
 const make = name => { const [n, variant] = name.split('#'), u = UNIQ[n], b = baseOf({ base: u ? u.base : n, variant });
   return b && { ...(u && { unique: u.name }), base: b.name, ...(b.variant && { variant: b.variant }), implicits: b.implicits.map(id => fixVals(D.implicits[id])), mods: u ? u.mods.map(m => ({ id: m.id, values: fixVals(m.stats) })) : [] }; };
 export const classOf = it => baseOf(it)?.class;
@@ -1379,6 +1383,8 @@ console.assert(parseItem('Rarity: Rare\nWoe Mantle\nGold Gloves\n--------\nItem 
   const two = parseItem('Rarity: RARE\nGrim Loop\nTwo-Stone Ring\nImplicits: 1\n+14% to Fire and Cold Resistances')?.item, ts = two && rolled(two);   // bases of one name: the one the text is
   console.assert(two?.variant && ts['fire_and_cold_damage_resistance_%'] === 14 && Object.keys(ts).length === 1 && !rolled(make('Two-Stone Ring'))['fire_and_cold_damage_resistance_%']
     && rolled(make('Two-Stone Ring#' + two.variant))['fire_and_cold_damage_resistance_%'] > 0 && String(g('Grants Skill: Level 11 Purity of Fire')) === 'Purity of Fire,weapon,11', 'bases of one name', two, ts);
+  { const M = drawnMods('Morior Invictus'), H = drawnMods('Heart of the Well');   // how many of its list a unique has, each of its list at its best
+    console.assert(M?.picks.any === 3 && M.mods.length === 10 && M.mods.every(([k, m]) => k === 'any' && m.values.length) && H?.picks.prefix === 2 && H.mods.some(([k]) => k === 'suffix') && !drawnMods('Kaom\'s Heart'), 'drawnMods', M, H); }
   console.assert(String(g('Grants Skill: Level 11 Impurity')) === 'Impurity,weapon,11' && g('Otorga la habilidad: Impureza nivel 9')?.[2] === 9, 'grantedSkills', g('Grants Skill: Level 11 Impurity')); }
 { // catalyst quality: the game's own ring (checked in game: lightning resistance +50, not the copied 28 + 19)
   const r = parseItem('Item Class: Rings\nRarity: Rare\nRapture Gyre\nTopaz Ring\n--------\nQuality (Lightning Modifiers): +10% (augmented)\n--------\nItem Level: 49\n--------\n{ Implicit Modifier — Elemental, Lightning, Resistance — 10% Increased }\n+28(20-30)% to Lightning Resistance\n--------\n{ Prefix Modifier "Healthy" (Tier: 7) — Life }\n+21(20-29) to maximum Life\n{ Prefix Modifier "Coursing" (Tier: 3) — Damage, Elemental, Lightning — 10% Increased }\n19(18-22)% increased Lightning Damage\n{ Suffix Modifier "of the Storm" (Tier: 6) — Elemental, Lightning, Resistance — 10% Increased }\n+19(16-20)% to Lightning Resistance'), s = r && rolled(r.item);

@@ -392,7 +392,7 @@ function trialOf(b, i) {
   if (!M || !scene3d) return null;
   trialB = b; dmgCache.clear();
   try {
-    const r = scene3d.trial(i, 180, M);
+    const r = scene3d.trial(i, 180, M, !!b.conds?.LowLife);
     return { map: r.left ? r.t / Math.max(.01, 1 - r.left) : r.t, deaths: r.deaths, foes: { name: M.name, n: M.foes.length, level: L } };
   } finally { trialB = null; dmgCache.clear(); }
 }
