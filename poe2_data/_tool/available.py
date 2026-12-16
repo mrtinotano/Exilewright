@@ -1399,13 +1399,7 @@ for m in mods:
     for j in range(1, 9):
         if m.get(f'Stat{j}') is not None and sid(m[f'Stat{j}']) == 'map_ground_effect_radius':
             assert e.setdefault('radius', m[f'Stat{j}Value'][0]) == m[f'Stat{j}Value'][0], ('a patch of ground whose radius changes with the tier', m['Id'])
-map_ids = sorted({pi for x in load('EndGameMaps') if x['WorldArea'] is not None and named(world[x['WorldArea']]) for pi in x['MonsterPacks']})
-in_maps = collections.Counter(varieties[k]['Id'] for pi in map_ids for k in set(in_pack.get(pi, [])))
 life_of = {m['id']: m['life'] for m in monsters if 'life' in m}
-map_bosses = sorted({(life_of[varieties[k]['Id']], varieties[k]['Id']) for x in load('EndGameMaps') if x['WorldArea'] is not None
-                     for k in world[x['WorldArea']]['Bosses_MonsterVarietiesKeys'] if varieties[k]['Id'] in life_of})
-map_pack = {'size': round(sum((packs[i]['MinCount'] + packs[i]['MaxCount']) / 2 + sum(packs[i]['AdditionalCounts'] or []) for i in map_ids) / len(map_ids), 2),
-            'monster': next(k for k, _ in in_maps.most_common() if k in life_of), 'boss': map_bosses[len(map_bosses) // 2][1]}
 # the Simulator's test map: one real map, its packs (EndGameMaps MonsterPacks: the monsters of MonsterPackEntries by their
 # Weight, as many as Min/MaxCount on average, and its AdditionalMonsters by AdditionalCounts) and its boss (WorldAreas
 # Bosses); of the maps whose monsters the app has, the one whose boss has the middle life
@@ -1480,11 +1474,8 @@ with open(os.path.join(OUT, 'monsters.json'), 'w', encoding='utf8') as f:
                      if (t := m['BuffTemplate'] is not None and _tmpl[m['BuffTemplate']]) and t['AuraRadius'] else {})}
                  for i, m in enumerate(mods) if m['Domain'] == 3 and m['GenerationType'] in (1, 2) and any(m['SpawnWeight_Values']) and mod_stats([i])],
         'skills': {k: monster_skill(ge_tab[g]) for k, g in sorted(mskills.items())},
-        # the build creator's test in the Simulator: a map's pack, as many monsters as the maps' packs have on average
-        # (MonsterPacks Min/MaxCount and AdditionalCounts), of the monster in the most of them (MonsterPackEntries), and
-        # the map boss (WorldAreas Bosses of the maps) with the middle life of them all
-        # and the Simulator's test map (map_run)
-        'map': {'tiers': [map_tiers[k] for k in sorted(map_tiers)], 'mods': list(map_mods.values()), 'pack': map_pack, 'run': map_run},
+        # the Simulator's test map (map_run)
+        'map': {'tiers': [map_tiers[k] for k in sorted(map_tiers)], 'mods': list(map_mods.values()), 'run': map_run},
     }, f, ensure_ascii=False, separators=(',', ':'))
 print(f'monsters.json {len(monsters)} monsters ({sum(1 for m in monsters if m.get("boss"))} bosses), {len(mskills)} skills')
 

@@ -19457,23 +19457,18 @@ export function initScene(el, api) {
   // enemy, walking to it within its reach (a strike's, a slam's, else a spell's cast range), its toggled buffs on: its
   // skill i over and over, and each of its other skills that leaves something (a plant, Pustules, a cloud, a ground, a
   // curse: an object of its name in the scene, or its effect's duration) used again once that is gone, as a player keeps
-  // them up; until every enemy is dead or max seconds pass. foes: [[monster, level, rarity, n]], n of each
-  // round a point their aggro range away (a sunflower's seeds, a body apart), coming at you as in the Simulator.
+  // them up; until every enemy of the map (app.js testMap) is dead or max seconds pass, you at its start.
   // Your dungeon, buffs and place are put back after. Its chances the same every time (a seeded Math.random), so two
   // builds are told apart by what they do, not by luck. ponytail: the skills that last kept up in the order of the build, no other weaving
-  function trial(i, foes, max, map) {   // map: a dungeon to clear (app.js testMap), you at its start
+  function trial(i, max, map) {
     const R0 = Math.random; let seed = 1; Math.random = () => ((seed = seed * 16807 % 2147483647) - 1) / 2147483646;   // Park-Miller
     const D = dungeonNow(), at = { x: pp.x, z: pp.z }, on = new Set(Object.keys(tog)), d = 1 / 30;
     const toggles = () => slots().filter(j => base(j)?.P.toggle);
     const safe = f => { try { f(); } catch (e) { if (e.message !== lastErr) { lastErr = e.message; console.error('scene:', e); } } };   // as the loop does
     dungeonOn = false; [...walls].forEach(dropWall); wipe(); cache.clear(); shC.at = -99; safe(reset); pp.x = pp.z = 0; goal = held = null;
     try {
-    if (map) { loadDungeon(map); dungeonOn = false; pp.x = map.start?.[0] || 0; pp.z = map.start?.[1] || 0; }   // not kept as yours
+    loadDungeon(map); dungeonOn = false; [pp.x, pp.z] = map.start || [0, 0];   // not kept as yours
     stayDead = true;   // the dead stay dead (yours back with your dungeon)
-    for (const [m, L, r, n] of foes) for (let k = 0; k < n; k++) {
-      const a = k * 2.39996, w = Math.sqrt(k) * SIM.body * 2.5, far = (m.aggro || 60) / 10;
-      const e = place(Math.sin(a) * w, far + Math.cos(a) * w, m, L); if (e) arm(e, L, null, r, []);
-    }
     for (const j of toggles()) if (!tog[base(j).name]) press(j);
     const last = {}, lasts = (j, e) => { const B = base(j); return B && (objs.some(o => !o.dead && o.name === B.name) || [e.curse, ...e.hexes || []].some(c => c?.name === B.name && c.s > 0) || time - (last[j] ?? -99) < Math.max(1, durOf(B))); };   // its object, its curse on the enemy, its duration
     const keep = slots().filter(j => { const B = base(j), tg = B ? api.info(B.g).gem?.tags || [] : []; return j !== i && B && !B.P.toggle && !(B.P.stages && B.P.channel) && ['plant', 'duration', 'curse'].some(x => tg.includes(x)); });
@@ -19486,7 +19481,7 @@ export function initScene(el, api) {
       if (due) j = keep.find(k => !lasts(k, e)) ?? i;
       idle = was && was[0] === e && e.life + e.es >= was[1] ? idle + d : 0; was = [e, e.life + e.es]; if (idle > 3) { skip.set(e, t + 3); idle = 0; }
       const S = base(j), R = S.P.melee || S.kind === 'slam' ? strikeR(S) : SIM.castRange;
-      goal = dist(e.pos, pp) > R || !shot(e.pos) ? { ...roundWalls(pp, { x: e.pos.x, z: e.pos.z }, SIM.body) } : null; held = goal ? null : { i: j, key: null };
+      goal = dist(e.pos, pp) > R || !shot(e.pos) ? roundWalls(pp, { x: e.pos.x, z: e.pos.z }, SIM.body) : null; held = goal ? null : { i: j, key: null };
       if (!goal && due && j !== i) last[j] = time;
       time += d; safe(() => step(d));
     }
