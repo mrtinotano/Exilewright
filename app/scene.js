@@ -1273,7 +1273,7 @@ export function initScene(el, api) {
       if (critHit === S) v.dps *= S.dmg.ail?.critAil?.[a] || 1;   // inflicted by a critical hit (afflict)
       // more of your Poisons at once (calc.js ailDot's count: Overwhelming Toxicity's double, the tree's and supports' more,
       // Splinter of Lorrata's any number): the weaker ones kept as well (burnX), each with its own time, the strongest of them
-      const PN = a === 'poison' && w && !w.sim && !v.sim && (S.dmg?.ail?.noPoisonLimit ? Infinity : (1 + (S.dmg?.sum?.number_of_additional_poison_stacks || 0)) * (S.dmg?.sum?.double_number_of_poison_you_can_inflict ? 2 : 1));
+      const PN = a === 'poison' && w && !w.sim && !v.sim && (S.dmg?.ail?.poisonStacks || 1);
       if (PN > 1) d.burnX = [...(d.burnX || []).filter(p => p.until > time), { v: v.dps > w.dps ? w : v, until: time + (v.dps > w.dps ? d.st.poison : o?.dur ?? DUR.poison) }].sort((x, y) => y.v.dps - x.v.dps).slice(0, PN - 1);
       if (!w || w.sim && !v.sim || w.sim === v.sim && v.dps > w.dps) d.burn[a] = v;
       const CB = a === 'poison' && !v.sim && d.stat.armour > 0 && !(d.st.armour > 0) && S.dmg?.sum?.['armour_break_for_%_of_poison_damage_over_poison_duration'];   // Corrosion: Armour Break of its % of the poison's damage. note: at once here, not over its duration
@@ -4055,7 +4055,7 @@ export function initScene(el, api) {
         // Overgrown, a Pustule grows as though dealing its poison per minute: stored, it detonates faster and harder (as poisoned)
         planted(thing(m, sh(S).detonate || SIM.lifetime, { name: S.name, plant: S, c: q, R: S.A, stored: 0, pd: 0,
           touch(W) {
-            const A = W.dmg?.ail, raw = (A?.poisonFrom || ['physical', 'chaos']).reduce((n, el) => n + (W.dmg?.hits?.[el] ? (W.dmg.hits[el][0] + W.dmg.hits[el][1]) / 2 : 0), 0) * (W.mult || 1);
+            const A = W.dmg?.ail, raw = (A?.poisonFrom || []).reduce((n, el) => n + (W.dmg?.hits?.[el] ? (W.dmg.hits[el][0] + W.dmg.hits[el][1]) / 2 : 0), 0) * (W.mult || 1);
             if (!A || !raw || Math.random() * 100 >= A.poison) return;
             this.pd = Math.max(this.pd, raw * GAME.poison_per_minute / 6000 * (A.poisonEffect || 1)); fx.glow({ x: q.x, y: .3, z: q.z }, .8, TGRO.glow, .3, 2);
           },
@@ -11859,7 +11859,7 @@ export function initScene(el, api) {
         },
         touch(by) {   // a hit of yours that can Poison: its chance, the poison of its average physical and chaos damage (all of it: Plaguefinger)
           const A = by.dmg?.ail; if (!VX || by.src || !(Math.random() * 100 < (A?.poison || 0))) return;
-          const H = by.dmg.hits || {}, n = (A.poisonFrom || ['physical', 'chaos']).reduce((t, el) => t + (H[el] ? (H[el][0] + H[el][1]) / 2 : 0), 0) * (by.mult ?? 1) * GAME.poison_per_minute / 6000;
+          const H = by.dmg.hits || {}, n = A.poisonFrom.reduce((t, el) => t + (H[el] ? (H[el][0] + H[el][1]) / 2 : 0), 0) * (by.mult ?? 1) * GAME.poison_per_minute / 6000;
           if (n > (this.poison?.until > time ? this.poison.dps : 0)) { this.poison = { dps: n, until: time + DUR.poison * (A.poisonTime || 1) }; if (VA) vaPoisoned(c); }
         },
         off: () => dec.remove() });

@@ -1926,17 +1926,15 @@ export function skill(g, b, treeGear) {
   if (infSpell) out.when.push({ stat: 'spell_damage_+%_if_have_consumed_infusion_recently', cond: [{ type: 'Condition', var: 'ConsumedInfusionRecently' }], val: infSpell, what: 'damage', w: out.incW });
   // the rules of the skill's other parts (its second hit, the explosion...) and the on / off rules of the gem and its
   // supports (never_freeze, always_ignite, base_consume_enemy_shock_on_hit: available.py)
-  // (a part's own when it has them). A support's flag that is its granted skill's, not the supported one's: Bursting
-  // Plague's cannot_poison is its Plague Burst's (its text: "enemies it Poisons")
-  const GRANTED_FLAG = { 'Bursting Plague': 'cannot_poison' };
-  const flags = new Set([...(g.part && d.parts?.[g.part]?.flags || d.flags || []), ...sp.flatMap(n => (SK.skills[n]?.flags || []).filter(f => GRANTED_FLAG[n] !== f))]);
+  // (a part's own when it has them). Bursting Plague's cannot_poison is its Plague Burst's, not the supported skill's (its text: "enemies it Poisons")
+  const flags = new Set([...(g.part && d.parts?.[g.part]?.flags || d.flags || []), ...sp.flatMap(n => (SK.skills[n]?.flags || []).filter(f => !(n === 'Bursting Plague' && f === 'cannot_poison')))]);
   const part = out.part = { ...(d.part || {}), ...(d.part_levels?.[st._level] || {}) };   // the skill's other part's stats (Supercharged Slam's Aftershocks)
   // (a 0 the main part carries for a stat of the other part does not hide it: Falling Thunder's damage per power charge)
   out.ail = ailments({ ...part, ...Object.fromEntries(Object.entries(st).filter(([k, x]) => x || !(k in part))) }, sum, Object.fromEntries(Object.entries(finals).filter(([k]) => !twice.has(k))), tags, flags);   // a stat with _final inside its name (…_final_vs_frozen_enemies) once, already in sum
   if (shield) out.offhand = true;   // a shield skill's Hits are off-hand ones (Eyes of the Runefather)
   // Kaltenhalt: for Parry, what modifies its Stun buildup (the gem's more, the tree's increases) goes to its Freeze buildup instead
   if (tags.includes('parry') && sum.parry_modifiers_to_stun_buildup_instead_apply_to_freeze) out.ail = { ...out.ail, freeze: out.ail.freeze * out.ail.stun, stun: 1 };
-  if (attack && w?.noPoisonLimit) out.ail.noPoisonLimit = true;   // any number of its Poisons at once (Splinter of Lorrata)
+  if (attack && w?.noPoisonLimit) out.ail.poisonStacks = Infinity;   // any number of its Poisons at once (Splinter of Lorrata)
   if (attack && w?.alwaysHit) out.ail.alwaysHit = true;   // a weapon that Always Hits (Shyaba)
   if (attack && w?.stunX > 1) out.ail.stun *= w.stunX;   // a weapon that Causes Double Stun Buildup (Brynhand's Mark)
   if (attack && w?.onHit) { const H = w.onHit; out.ail.bleed += H.bleed; out.ail.maim += H.maim; out.ail.breakFlat += H.brk; out.ail.maimCrit = H.maimCrit; out.wHit = H; }   // the weapon's own chances (wHit: the scene's Daze and Aggravate)
@@ -2307,15 +2305,15 @@ export function ailDot(s, b, sum = {}) {
   const avg = els => els.reduce((t, e) => t + (H[e] ? (H[e][0] + H[e][1]) / 2 : 0), 0);
   const keep = (p, dur, most) => p <= 0 || !dur ? 0 : most === 1 ? 1 - Math.pow(1 - p, n * dur) : Math.min(most, p * n * dur);
   if (s.ignite && !A.never?.ignite) { const el = s.ignite.chaos ? 'chaos' : 'fire'; out[el] = (s.ignite.perSecond[0] + s.ignite.perSecond[1]) / 2 * (A.igniteEffect || 1) * ailUptime(s, b, 'ignite'); }
-  const Z = s.sum || sum, stacks = A.noPoisonLimit ? Infinity : (1 + (Z.number_of_additional_poison_stacks || 0)) * (Z.double_number_of_poison_you_can_inflict ? 2 : 1);   // the skill's own (its supports': Escalating Poison), else the build's
-  for (const [a, el, from, most] of [['poison', 'chaos', A.poisonFrom || ['physical', 'chaos'], stacks], ['bleed', 'physical', ['physical'], 1]]) {
+  const stacks = A.poisonStacks || 1;
+  for (const [a, el, from, most] of [['poison', 'chaos', A.poisonFrom, stacks], ['bleed', 'physical', ['physical'], 1]]) {
     const burst = a === 'poison' && s.part?.burst_poison_duration_ms;   // Poisonburst Arrow: its burst poisons for sure, for its own base duration (scene.js pbaBurst)
     const p = burst ? 1 : Math.min(1, (A[a] || 0) * (A.ailChance || 1) / 100), dps = avg(from) * (MON_K[a + '_per_minute'] || 0) / 6000 * (A[a + 'Effect'] || 1);
     if (dps > 0 && !A.never?.[a]) out[el] = (out[el] || 0) + dps * keep(p, (burst ? burst / 1000 : MON_K[a + '_duration'] || 0) * (A[a + 'Time'] || 1), most);
   }
   return out;
 }
-console.assert((d => Math.abs(d.chaos - 30 * 1.5 * MON_K.poison_per_minute / 6000 * MON_K.poison_duration) < 1e-9)(ailDot({ speed: 1, hits: { physical: [10, 30], chaos: [10, 10] }, ail: { poison: 100, poisonEffect: 1.5, noPoisonLimit: true } }, {})),
+console.assert((d => Math.abs(d.chaos - 30 * 1.5 * MON_K.poison_per_minute / 6000 * MON_K.poison_duration) < 1e-9)(ailDot({ speed: 1, hits: { physical: [10, 30], chaos: [10, 10] }, ail: { poison: 100, poisonEffect: 1.5, poisonFrom: ['physical', 'chaos'], poisonStacks: Infinity } }, {})),
   'ailDot: every poison inflicted within its duration, at its magnitude');
 // one hand's numbers (h: main_hand, off_hand, spell, secondary: the game's prefixes)
 function hand(P, s, b, h) {
@@ -2479,7 +2477,8 @@ function ailments(st, sum, finals, tags, flags = new Set()) {
     stunMelee: tags.includes('melee') ? 1 + (CHAR['melee_hit_damage_stun_multiplier_+%_final_from_ot'] || 0) / 100 : 1,
     breakNormal: 1 + (CHAR['object_inherent_armour_break_amount_+%_final_against_normal_monsters'] || 0) / 100,
     breakMagic: 1 + (CHAR['object_inherent_armour_break_amount_+%_final_against_magic_monsters'] || 0) / 100,
-    poisonFrom, never: { freeze: never('freeze'), chill: never('chill'), electrocute: never('electrocute'), poison: F('cannot_poison'), shock: never('shock'), ignite: never('ignite'), stun: F('cannot_stun') || all('support_pin_buildup_pin_instead_of_stun') > 0, armour: F('cannot_break_armour'), bleed: F('cannot_cause_bleeding') },
+    poisonFrom, poisonStacks: (1 + all('number_of_additional_poison_stacks')) * (all('double_number_of_poison_you_can_inflict') > 0 ? 2 : 1),   // your Poisons on an enemy at once (the tree's, Escalating Poison's; Overwhelming Toxicity's double)
+    never: { freeze: never('freeze'), chill: never('chill'), electrocute: never('electrocute'), poison: F('cannot_poison'), shock: never('shock'), ignite: never('ignite'), stun: F('cannot_stun') || all('support_pin_buildup_pin_instead_of_stun') > 0, armour: F('cannot_break_armour'), bleed: F('cannot_cause_bleeding') },
     always: { freeze: F('always_freeze'), shock: F('always_shock'), ignite: F('always_ignite'), stun: F('always_stun') },
     alwaysHit: F('global_always_hit'),
     // Impale: its chance on hit (any hit, attacks', spells'), its magnitude more and how many it applies; whether the skill extracts them
