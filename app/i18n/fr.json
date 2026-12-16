@@ -1218,7 +1218,7 @@
  "Curse the enemies with {1}: it lowers their resistances.": "Maudissez les ennemis avec {1} : cela réduit leurs résistances.",
  "Going over the build again: pass {0} of {1}…": "Nouvelle passe sur le build : passe {0} sur {1}…",
  "The gear does not bring the resistances where they have to be (75%, chaos 50%): {0}.": "L'équipement n'amène pas les résistances là où elles doivent être (75 %, chaos 50 %) : {0}.",
- "Gone over again {0} times once made (the tree's ways shortened and the passives that gave the least, then the gear and the supports): Balanced +{1}.": "Revue {0} fois une fois faite (les chemins de l'arbre raccourcis et les passifs qui apportaient le moins, puis l'équipement et les soutiens) : Équilibré +{1}.",
+ "Gone over again {0} times once made (the tree's ways shortened and the passives that gave the least, then the gear and the supports): Balanced +{1}.": "Passes de révision une fois faite : {0} (les chemins de l'arbre raccourcis et les passifs qui apportaient le moins, puis l'équipement et les soutiens) : Équilibré +{1}.",
  "{0} in a jewel socket: the tree also grows from another class start, {1} passives fewer on the way.": "{0} dans une châsse de joyau : l'arbre part aussi d'un autre départ de classe, {1} passifs de moins en chemin.",
  "Unique jewels, each in the socket where it gives the most: {0}.": "Joyaux uniques, chacun dans la châsse où il apporte le plus : {0}."
 }

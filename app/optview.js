@@ -7,7 +7,7 @@ import { t, esc, tn, fmt, termOf } from './i18n.js';
 import { OBJECTIVES, score, whyNot, optimizeTree, bestSupports, windowGoals, foe, infused, perUse, PART_STATE, STATE_COND } from './optimize.js';
 import { GEM, colour, supportText, tabName } from './skills.js';
 import { SK } from './skilldata.js';
-import { gemReq, usedBy, skill, curseLimit, condsIn, subsOf, dealt, character, requiredLevel, spentOf, pointsOf, attributes, typeSets, metaAdds, fitsGem, reservation, recovery, ailUptime, reqRules } from './calc.js';
+import { gemReq, usedBy, skill, curseLimit, condsIn, subsOf, dealt, character, requiredLevel, spentOf, pointsOf, attributes, typeSets, metaAdds, fitsGem, reservation, recovery, ailUptime, ailDot, reqRules } from './calc.js';
 import { SLOTS, baseOf, classOf, slotClasses, slotOpen, flaskOf, flaskLabel, wear, priceLines, affixLines, uniqueLines, modsOf, unmet, radiusOf, newItem, uniqueName, pickSkill, itemImg, JEWEL_UNIQUES, formsOf, basesFor, rollable, statsOf, isShield, offhandFits, needOf, haveFor, uniquesFor, flaskRecovery } from './items.js';
 import { diff, impactHtml, impactList } from './impact.js';
 import { K as MON_K } from './enemies.js';
@@ -1013,11 +1013,10 @@ export function initOpt(el, ctx) {
     for (const [n] of [...why.buffs].reverse()) { if (roomOf(z) >= 0) break; z.gems = z.gems.filter(h => h.name !== n); why.buffs = why.buffs.filter(x => x[0] !== n); }
     // the unique jewels, each in the socket where it raises Balanced the most over the rare jewel there (Prism of Belief
     // for the skill; one of each). Split Personality apart: what it is worth is the passives it saves (splitFor)
-    why.uniqJ = [];
     for (const id of ctx.sockets(z)) { const slot = 'jewel:' + id; let top = null, tv = f();
       for (const name of JEWEL_UNIQUES) { if (name === 'Split Personality' || !allowed(name) || Object.values(z.items).some(it => it?.unique === name)) continue;
         const it = pickSkill(newItem(name), GEM[g.name]?.specific || 0), keep = z.items; z.items = { ...keep, [slot]: it }; const v = f(); z.items = keep; if (above(v, tv)) { tv = v; top = it; } }
-      if (top) { z.items = { ...z.items, [slot]: top }; why.uniqJ.push(top.unique); } await breath(); if (me.stop) return null; }
+      if (top) z.items = { ...z.items, [slot]: top }; await breath(); if (me.stop) return null; }
     // the tree's ways again, as a player tidies one: its notables, keystones and jewel sockets kept and joined again by the
     // shortest ways from the class start (and the starts Split Personality opens), each time the one nearest to what is
     // joined already; null when that is not shorter. ponytail: the shortest-path heuristic, not a proven shortest tree
@@ -1054,11 +1053,11 @@ export function initOpt(el, ctx) {
     // tree. A pass is kept when it raises Balanced without lacking Spirit, the weapons' attributes, resistances or mana
     // the pass before had; they stop at 3, or at a pass that gains less than 1%. ponytail: 8 leaves a pass
     let split = splitFor(z);
-    const dryN = y => { const s = ctx.sumOf(y); return D.filter(h => { const m = manaOf(y, s, h); return above(m.spend, m.regen + m.leech); }).length; };
+    const dryOf = y => { const s = ctx.sumOf(y); return D.filter(h => { const m = manaOf(y, s, h); return above(m.spend, m.regen + m.leech); }); };
     why.passes = [0, F(z)];
     for (let pass = 1; pass <= 3 && !me.stop; pass++) {
       veil.say(t('Going over the build again: pass {0} of {1}…', pass, 3));
-      const v0 = f(), d0 = dryN(z), e0 = resLack(z), snapOf = { nodes: [...z.nodes], attrs: { ...z.attrs }, set1: [...z.set1 || []], set2: [...z.set2 || []], items: structuredClone(z.items), gems: z.gems.map(h => [h.supports, h.sockets]) };
+      const v0 = f(), d0 = dryOf(z).length, e0 = resLack(z), snapOf = { nodes: [...z.nodes], attrs: { ...z.attrs }, set1: [...z.set1 || []], set2: [...z.set2 || []], items: structuredClone(z.items), gems: z.gems.map(h => [h.supports, h.sockets]) };
       const undo = () => { Object.assign(z, { nodes: snapOf.nodes, attrs: snapOf.attrs, set1: snapOf.set1, set2: snapOf.set2, items: snapOf.items }); z.gems.forEach((h, i) => { [h.supports, h.sockets] = snapOf.gems[i]; }); };
       if (split) z.items = { ...z.items, [split.slot]: split.it };
       const pref = colour(GEM[g.name]) || 'str', rr = reroute(z);
@@ -1076,17 +1075,19 @@ export function initOpt(el, ctx) {
       const Az = attrsOf(ctx.sumOf({ ...z, items: bare(z.items) }), z.asc);
       for (const s of ['body', 'helmet', 'gloves', 'boots']) { await dress(z, s, tops(wearable(s, Az)), f, Az); if (me.stop) return null; }
       for (const s of ['amulet', 'ring1', 'ring2', 'belt']) { await dress(z, s, wearable(s), f); if (me.stop) return null; }
+      // a piece whose new one leaves the buffs without their Spirit or a skill without its mana: the one it had back
+      for (const s of ['amulet', 'body', 'helmet', 'gloves', 'boots', 'ring1', 'ring2', 'belt']) { if (roomOf(z) >= 0 && dryOf(z).length <= d0) break; z.items = { ...z.items, [s]: snapOf.items[s] }; }
       for (const h of D) { await supportsFor(z, h, me); if (me.stop) return null; }
       await meetReqs(z); if (me.stop) return null;
       await meetRes(z); if (me.stop) return null;
       const v = f();
-      if (!(roomOf(z) >= 0 && lack(z) <= 0 && resLack(z) <= e0 && dryN(z) <= d0 && above(v, v0))) { undo(); if (split) { split = null; pass--; continue; } break; }
+      if (!(roomOf(z) >= 0 && lack(z) <= 0 && resLack(z) <= e0 && dryOf(z).length <= d0 && above(v, v0))) { undo(); if (split) { split = null; pass--; continue; } break; }
       why.passes[0] = pass; if (split) why.split = split.saved; split = null;
       if (v < v0 * 1.01) break;
     }
     // the mana has to last: one whose regeneration and leech still do not cover a skill's cost is not kept by Surprise me!
     // (another skill is tried); the build creator keeps it and says so
-    const sum = ctx.sumOf(z), dry = D.filter(h => { const m = manaOf(z, sum, h); return above(m.spend, m.regen + m.leech); });
+    const sum = ctx.sumOf(z), dry = dryOf(z);
     if (dry.length && !want) return null;
     const asc = ctx.ascs.find(a => a.name === z.asc), names = gs.map(h => tn(GEM[h.name]));
     z.name = `${names.join(' + ')} · ${tn(asc)}`;
@@ -1099,7 +1100,7 @@ export function initOpt(el, ctx) {
   }
   // what the build creator made and why, in the build's notes: how it plays, and each choice with the numbers it was made
   // by (the planner's: damage × toughness, Balanced, as the searches weigh it)
-  function explain(z, { weapons, ascs, buffs, curses = [], partners = [], metas = [], passes, split, uniqJ = [], gs, D, g, F, pick, dry, held = [] }) {
+  function explain(z, { weapons, ascs, buffs, curses = [], partners = [], metas = [], passes, split, gs, D, g, F, pick, dry, held = [] }) {
     const sum = ctx.sumOf(z), asc = ctx.ascs.find(a => a.name === z.asc), cls = tn(asc.class_names) || asc.class, name = n => tn(GEM[n]);
     const now = F(z), lost = y => now > 0 ? (now - F({ ...z, ...y })) / now : 0;   // what the build loses without something
     const pc = x => fmt(x * 100, Math.abs(x) < .01 ? 1 : 0) + '%', N = id => tn(ctx.N[id]), list = L => L.join(', ');
@@ -1108,7 +1109,8 @@ export function initOpt(el, ctx) {
     for (const h of D) {
       const r0 = skill(h, z, sum);
       for (const key of h.all ? [null, ...subsOf(h, r0).map(y => y.key)] : [h.sub || null]) {   // made for all of them: each one's line
-        const X = key && subsOf(h, r0).find(y => y.key === key), r = X?.s || r0, mid = Object.entries(r.hits || {}).map(([k, x]) => [k, (x[0] + x[1]) / 2]).filter(x => x[1] > 0), all = mid.reduce((a, x) => a + x[1], 0), shown = mid.filter(x => x[1] >= all / 100);
+        // its kinds of damage a second: its hits', its damage over time's and its ailments' (Poison's chaos); a part dealt per hit, its hit's
+        const X = key && subsOf(h, r0).find(y => y.key === key), r = X?.s || r0, per = r.dps == null ? 1 : r.speed || 0, D2 = r.dps == null ? {} : ailDot(r, z, sum), mid = ['physical', 'fire', 'cold', 'lightning', 'chaos'].map(k => [k, (r.hits?.[k] ? (r.hits[k][0] + r.hits[k][1]) / 2 * per : 0) + (r.dot?.[k] || 0) + (D2[k] || 0)]).filter(x => x[1] > 0), all = mid.reduce((a, x) => a + x[1], 0), shown = mid.filter(x => x[1] >= all / 100);
         const nm = X ? `${name(h.name)} · ${tabName(X.tab, GEM[h.name])}` : name(h.name);
         P.push(t(X && r.dps == null ? '{0}: {1} damage per hit' : '{0}: {1} damage per second', nm, fmt(dps(z, { ...h, all: false, sub: key || undefined }), 0)) + (all ? ' (' + shown.sort((p, q) => q[1] - p[1]).map(([k, v]) => `${fmt(v / all * 100, 0)}% ${t(k[0].toUpperCase() + k.slice(1))}`).join(', ') + ')' : ''));
       }
@@ -1145,6 +1147,7 @@ export function initOpt(el, ctx) {
     if (big.length) W.push(t('Key passives (what the build loses without each): {0}.', list(big.map(([id, x]) => `${N(id)} −${pc(x)}`))));
     if (passes?.[0]) W.push(t('Gone over again {0} times once made (the tree\'s ways shortened and the passives that gave the least, then the gear and the supports): Balanced +{1}.', passes[0], pc(now / passes[1] - 1)));
     if (split) W.push(t('{0} in a jewel socket: the tree also grows from another class start, {1} passives fewer on the way.', uniqueName('Split Personality'), split));
+    const uniqJ = Object.entries(z.items).filter(([k, it]) => k.startsWith('jewel:') && it?.unique && it.unique !== 'Split Personality').map(([, it]) => it.unique);   // those it has in the end (Split Personality may have taken one's socket)
     if (uniqJ.length) W.push(t('Unique jewels, each in the socket where it gives the most: {0}.', list(uniqJ.map(uniqueName))));
     const none = gs.filter(h => !D.includes(h)); if (none.length) W.push(t('{0}: no damage the planner can work out, so the choices do not weigh it.', list(none.map(h => name(h.name)))));
     for (const h of D) if (h.supports.length) {   // each support by what it added to those picked before it

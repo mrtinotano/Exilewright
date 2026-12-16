@@ -2303,12 +2303,12 @@ export function ailDot(s, b, sum = {}) {
   const A = s.ail || {}, H = s.hits || {}, n = s.speed || 0, out = {};
   const avg = els => els.reduce((t, e) => t + (H[e] ? (H[e][0] + H[e][1]) / 2 : 0), 0);
   const keep = (p, dur, most) => p <= 0 || !dur ? 0 : most === 1 ? 1 - Math.pow(1 - p, n * dur) : Math.min(most, p * n * dur);
-  if (s.ignite && !A.never?.ignite) { const el = s.ignite.chaos ? 'chaos' : 'fire'; out[el] = (out[el] || 0) + (s.ignite.perSecond[0] + s.ignite.perSecond[1]) / 2 * (A.igniteEffect || 1) * ailUptime(s, b, 'ignite'); }
+  if (s.ignite && !A.never?.ignite) { const el = s.ignite.chaos ? 'chaos' : 'fire'; out[el] = (s.ignite.perSecond[0] + s.ignite.perSecond[1]) / 2 * (A.igniteEffect || 1) * ailUptime(s, b, 'ignite'); }
   const stacks = A.noPoisonLimit ? Infinity : (1 + (sum.number_of_additional_poison_stacks || 0)) * (sum.double_number_of_poison_you_can_inflict ? 2 : 1);
-  const burst = a => a === 'poison' && s.part?.burst_poison_duration_ms;   // Poisonburst Arrow: its burst poisons for sure, for its own base duration (scene.js pbaBurst)
   for (const [a, el, from, most] of [['poison', 'chaos', ['physical', 'chaos'], stacks], ['bleed', 'physical', ['physical'], 1]]) {
-    const p = burst(a) ? 1 : Math.min(1, (A[a] || 0) * (A.ailChance || 1) / 100), dps = avg(from) * (MON_K[a + '_per_minute'] || 0) / 6000 * (A[a + 'Effect'] || 1);
-    if (dps > 0 && !A.never?.[a]) out[el] = (out[el] || 0) + dps * keep(p, (burst(a) ? burst(a) / 1000 : MON_K[a + '_duration'] || 0) * (A[a + 'Time'] || 1), most);
+    const burst = a === 'poison' && s.part?.burst_poison_duration_ms;   // Poisonburst Arrow: its burst poisons for sure, for its own base duration (scene.js pbaBurst)
+    const p = burst ? 1 : Math.min(1, (A[a] || 0) * (A.ailChance || 1) / 100), dps = avg(from) * (MON_K[a + '_per_minute'] || 0) / 6000 * (A[a + 'Effect'] || 1);
+    if (dps > 0 && !A.never?.[a]) out[el] = (out[el] || 0) + dps * keep(p, (burst ? burst / 1000 : MON_K[a + '_duration'] || 0) * (A[a + 'Time'] || 1), most);
   }
   return out;
 }
