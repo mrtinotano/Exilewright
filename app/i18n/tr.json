@@ -1204,5 +1204,6 @@
  "{0} effect": "{0} etkisi",
  "{0} penetration": "{0} delme",
  "Chance to fire an additional projectile": "1 ek mermi atma şansı",
- "Chance to fire 2 additional projectiles": "2 ek mermi atma şansı"
+ "Chance to fire 2 additional projectiles": "2 ek mermi atma şansı",
+ "If this holds: {0}": "Geçerliyse: {0}"
 }

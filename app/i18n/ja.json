@@ -1204,5 +1204,6 @@
  "{0} effect": "{0}の効果",
  "{0} penetration": "{0}貫通",
  "Chance to fire an additional projectile": "追加の投射物を1個発射する確率",
- "Chance to fire 2 additional projectiles": "追加の投射物を2個発射する確率"
+ "Chance to fire 2 additional projectiles": "追加の投射物を2個発射する確率",
+ "If this holds: {0}": "条件を満たすとき：{0}"
 }

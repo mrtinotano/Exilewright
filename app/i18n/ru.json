@@ -1204,5 +1204,6 @@
  "{0} effect": "Эффект: {0}",
  "{0} penetration": "Проникание: {0}",
  "Chance to fire an additional projectile": "Шанс выпустить дополнительный снаряд",
- "Chance to fire 2 additional projectiles": "Шанс выпустить 2 дополнительных снаряда"
+ "Chance to fire 2 additional projectiles": "Шанс выпустить 2 дополнительных снаряда",
+ "If this holds: {0}": "Если выполняется: {0}"
 }

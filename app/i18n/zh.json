@@ -1204,5 +1204,6 @@
  "{0} effect": "{0}效果",
  "{0} penetration": "{0}穿透",
  "Chance to fire an additional projectile": "額外發射1個投射物的機率",
- "Chance to fire 2 additional projectiles": "額外發射2個投射物的機率"
+ "Chance to fire 2 additional projectiles": "額外發射2個投射物的機率",
+ "If this holds: {0}": "條件成立時：{0}"
 }

@@ -1204,5 +1204,6 @@
  "{0} effect": "ผลของ{0}",
  "{0} penetration": "การเจาะ{0}",
  "Chance to fire an additional projectile": "โอกาสยิงโปรเจกไทล์เพิ่ม 1 ลูก",
- "Chance to fire 2 additional projectiles": "โอกาสยิงโปรเจกไทล์เพิ่ม 2 ลูก"
+ "Chance to fire 2 additional projectiles": "โอกาสยิงโปรเจกไทล์เพิ่ม 2 ลูก",
+ "If this holds: {0}": "เมื่อเป็นจริง: {0}"
 }

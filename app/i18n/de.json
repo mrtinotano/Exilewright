@@ -1204,5 +1204,6 @@
  "{0} effect": "{0}-Wirkung",
  "{0} penetration": "{0}-Durchdringung",
  "Chance to fire an additional projectile": "Chance, ein zusätzliches Projektil abzufeuern",
- "Chance to fire 2 additional projectiles": "Chance, 2 zusätzliche Projektile abzufeuern"
+ "Chance to fire 2 additional projectiles": "Chance, 2 zusätzliche Projektile abzufeuern",
+ "If this holds: {0}": "Wenn zutreffend: {0}"
 }

@@ -3,7 +3,7 @@ import { initScene } from './scene.js';
 import { profile, chips } from './skillfx.js';
 import { statLines, shownLines, NAMES } from './stats.js';
 import { renderChar, skillTip } from './charpanel.js';
-import { useSumOf, overSpirit, condsIn, gemName, withConds, skill, withSupports, character, attributes, recovery, snapshot, QUESTS, questPick, questStats, requiredLevel, spentOf, skillStats, auraStats, linkMetas, usedBy, byHand, reservation, rageOf, ailmentDefence, inc, GEM, actGem, actData, tributeOf, subsOf, dealt, gemStats, typeSets, fitsGem } from './calc.js';
+import { condKey, charConds, useSumOf, overSpirit, condsIn, gemName, withConds, skill, withSupports, character, attributes, recovery, snapshot, QUESTS, questPick, questStats, requiredLevel, spentOf, skillStats, auraStats, linkMetas, usedBy, byHand, reservation, rageOf, ailmentDefence, inc, GEM, actGem, actData, tributeOf, subsOf, dealt, gemStats, typeSets, fitsGem } from './calc.js';
 import { PLACED, enemy, search as findEnemies, enemyStats, attacksOf, attackOf, versusPlayer, versusEnemy, RARITIES, rarityOf, MON_MODS, MAP, setMap, mapPlayer } from './enemies.js';
 import { SLOTS, SQ_SLOTS, initItems, overAffixes, slotOpen, gearStats, wornItems, statsOf, radiusOf, itemView, setNames, flaskOf, charmOf, swapSet, pieceDef, isQuiver, isFocus, baseOf, known, parseItem, newItem, wear, keep as stashItem, slotType, itemNames, parseWaystone, formsOf, radiusNamed, socketStats, SOCKETABLES, CHAKRA, rollable, itemParts } from './items.js';
 import { initSkills, supportText, useExtra, tabName } from './skills.js';
@@ -1143,12 +1143,27 @@ function clickNode(id) {
 // What that click would change in the panel numbers and each skill's DPS. The level stays as it is, so only the
 // passives count (the planner's level follows the points spent). Kept while the same passive is under the mouse.
 const snap = b => { const sum = sumOf(b); return snapshot(b, sum, g => geo(g, sum, b)); };
-let impKey, impRows;
+let impKey, impRows, impCond;
 function nodeImpact(id) {
   const key = `${id} ${mode} ${rev}`;
-  if (key !== impKey) { const z = structuredClone(B()); toggle(z, id); impKey = key; impRows = diff(snap(B()), snap(z)); }
+  if (key !== impKey) { const z = structuredClone(B()); toggle(z, id); impKey = key; impRows = diff(snap(B()), snap(z)); impCond = condImpact(B(), z, impRows); }
   return impRows;
 }
+// what a change does while a state holds that the build does not say holds (b.conds): for each condition whose bonuses
+// it changes (a skill's conditional ones, calc.js out.when, as the Skills tab's Conditions; the character's, charConds),
+// the change with it ticked, but the rows it has anyway: [[condition key, rows]]. ponytail: a count (#PowerCharge) needs
+// a number, left out; 3 conditions at most
+function condImpact(b, z, plain) {
+  const sig = x => { const sum = sumOf(x), M = new Map(), put = (k, v) => M.set(k, (M.get(k) || '') + v);
+    for (const g of x.gems || []) for (const w of skill(g, x, sum).when || []) if (w.cond.every(c => /^(?:Actor)?Condition$|^Multiplier/.test(c.type))) for (const c of w.cond) put(condKey(c), JSON.stringify([g.name, w.stat, w.val, w.gem]));
+    for (const [k, key, to, n = 1] of charConds(sum)) put(key, JSON.stringify([k, sum[k] * n, to]));
+    return M; };
+  const A = sig(b), Z = sig(z), same = r => JSON.stringify([r.label, r.txt, r.d]), P = new Set(plain.map(same)), on = (x, k) => ({ ...x, conds: { ...x.conds, [k]: true } });
+  return [...new Set([...A.keys(), ...Z.keys()])].filter(k => k[0] !== '#' && !b.conds?.[k] && A.get(k) !== Z.get(k)).slice(0, 3)
+    .map(k => [k, diff(snap(on(b, k)), snap(on(z, k))).filter(r => !P.has(same(r)))]).filter(([, R]) => R.length);
+}
+// a condition key as the Skills tab's Conditions name it ("Enemies: Frozen")
+const condName = k => (k.startsWith('enemy:') ? t('Enemies') + ': ' : '') + termOf(k.replace(/^enemy:/, ''));
 
 // link geometry in world units: same group + same orbit = arc around the group centre, like the game
 function linkPath(p, a, b) {
@@ -1484,7 +1499,8 @@ function tipHtml(tip, id, n) {
   tip.innerHTML = `<div class="th">${esc(label(cq?.ks || cq?.over || cq?.named || op || n))}<small>${isRoot(id) ? t('Class start') : t(KIND[n.type])}${n.ascendancy ? ' · ' + esc(n.ascendancy) : ''}${sets.map(k => ' · ' + t('Set {0}', k)).join('')}</small></div>`
     + (lines.length ? `<div class="tb">${lines.map(esc).join('<br>')}</div>` : '')
     + (cq?.seed ? `<div class="disc">${esc(t('{0} changes this passive by its seed, which the game data does not show: it counts as it is.', by))}</div>` : '')
-    + (!lv && (cost || mine) ? impactHtml(t(mine ? 'If you remove it' : 'If you allocate it'), nodeImpact(id)) : '')
+    + (!lv && (cost || mine) ? (R => (R.length || !impCond.length ? impactHtml(t(mine ? 'If you remove it' : 'If you allocate it'), R) : '')
+      + impCond.map(([k, C]) => impactHtml(t(mine ? 'If you remove it' : 'If you allocate it') + ' · ' + t('If this holds: {0}', condName(k)), C)).join(''))(nodeImpact(id)) : '')
     + `<div class="tf">${n.type === 'attribute' ? t('Right click: Str / Dex / Int') + '<br>' : ''}${cq?.tell ? t('Right click: what it is in the game') + '<br>' : ''}${lv ? t(lvlNodes(b).includes(id) ? 'Taken by this level' : 'Click: take it at this level') : start ? t('Ascendancy start') : cost ? (forSet ? t(cost > 1 ? 'Click: allocate ({0} points of set {1})' : 'Click: allocate (1 point of set {1})', cost, mode) : t(cost > 1 ? 'Click: allocate ({0} points)' : 'Click: allocate (1 point)', cost)) : preview(id).length ? t('Click: start here')
       : mine ? t(OPTS[id] ? 'Click: pick its option, or remove it' : 'Click: remove') : forSet && !setOK(id) ? t('Cannot be allocated to a weapon set') : t('Cannot be allocated from here')}</div>`;
 }
