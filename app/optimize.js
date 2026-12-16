@@ -30,12 +30,12 @@ const clamp = (x, a, b) => Math.max(a, Math.min(b, x));
 // Toughness: how many hits of a normal monster of the character's level it takes to bring the character down.
 // 40% of the hits are physical and 15% each fire, cold, lightning and chaos (monsters differ: a fixed mix that makes
 // every defence count). Evasion (hits that miss), block, armour and resistances are in; recovery, ailments and
-// critical hits are not. Chaos damage removes twice as much energy shield.
+// critical hits are not. Chaos damage removes twice as much energy shield. With Mind Over Matter the mana takes damage too.
 const MIX = { physical: .4, fire: .15, cold: .15, lightning: .15, chaos: .15 };
 export function toughness(c) {
   const m = typical(c.level), life = c.life || 0;
   if (!m.damage) return life + c.es;
-  const lost = TYPES.reduce((s, type) => s + MIX[type] * playerTakes(c, type, m.damage) / ((life + c.es / (type === 'chaos' ? 2 : 1)) || 1), 0);   // share of the pool an average hit removes
+  const lost = TYPES.reduce((s, type) => s + MIX[type] * playerTakes(c, type, m.damage) / ((life + (c.mom ? c.mana || 0 : 0) + c.es / (type === 'chaos' ? 2 : 1)) || 1), 0);   // share of the pool an average hit removes
   const lands = hitChanceExact(m.accuracy, c.evasion, c.evadeMax) / 100 * (1 - clamp(c.block || 0, 0, c.blockMax ?? K.player_max_block ?? 50) / 100 * (1 - (c.blockTaken || 0) / 100));
   return lost > 0 && lands > 0 ? 1 / (lost * lands) : 0;
 }
@@ -284,8 +284,11 @@ const plus = (to, stats) => { for (const id in stats) to[id] = (to[id] || 0) + s
 //   first; all of them if not given (the Optimizer's search). Fewer is faster, and may miss a group worth more together
 // Returns { nodes (new ids, in order), attrs ({id: str|dex|int}), from, to (objective before / after), steps }.
 // the keystones the objectives weigh whole, by their stat: Resolute Technique, Iron Reflexes, Chaos Inoculation, Avatar
-// of Fire, Blackflame Covenant, Crimson Assault, Giant's Blood (its two-handed weapon in each hand: the build creator's)
-const KEYSTONES = new Set(['resolute_technique', 'keystone_iron_reflexes', 'keystone_chaos_inoculation', 'keystone_avatar_of_fire', 'keystone_fire_spells_become_chaos_spells', 'keystone_crimson_assault', 'keystone_giants_blood']);
+// of Fire, Blackflame Covenant, Crimson Assault, Giant's Blood (its two-handed weapon in each hand: the build creator's),
+// Mind Over Matter and Eldritch Battery (their mana costs and recovery: the build creator's mana at the end), Whispers of
+// Doom (ponytail: the curses' doubled activation delay is not in the objectives, only the Simulator's)
+const KEYSTONES = new Set(['resolute_technique', 'keystone_iron_reflexes', 'keystone_chaos_inoculation', 'keystone_avatar_of_fire', 'keystone_fire_spells_become_chaos_spells', 'keystone_crimson_assault', 'keystone_giants_blood',
+  'keystone_mana_shield', 'keystone_eldritch_battery', 'keystone_hex_master']);
 export async function optimizeTree({ tree, b, base, root, extra = [], jewels = [], f, points, pref = 'str', tick, stop, top = Infinity }) {
   const N = tree.nodes, roots = new Set(tree.class_roots.map(String));
   // nor a passive that is only ever granted, or that others unlock (the Oracle's own) until the build has those
