@@ -1203,7 +1203,7 @@ export function initOpt(el, ctx) {
       return ctx.change(b => { (b.items ||= {})['jewel:' + x.id] = structuredClone(x.it); });
     }
     if (what === 'applyTree' && T) {
-      const { r, fresh } = T, had = spentOf(b) + (b.set1?.length || 0) + (b.set2?.length || 0);
+      const { r, fresh } = T, had = spentOf(b);
       if (fresh && had && await ask(t('Replace the current tree? {0} allocated points will be removed.', had), t('Replace')) !== 0) return;
       if (T?.r !== r) return;   // the build changed while the question was open
       // a level typed or imported (Manual) too low for the points spent goes up to the level they need, with a warning

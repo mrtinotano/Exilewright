@@ -759,7 +759,8 @@ let view = { x: 0, y: 0, s: 0 }, hover = null;
 
 // ---------- weapon sets: passives that only apply while that weapon set is in use
 // game rules (no table in the extracted data): 99 points from levels + 24 from quests, 8 ascendancy points
-// (4 trials x 2), up to 24 weapon set points for each set; keystones and jewel sockets can't go in a set
+// (4 trials x 2), up to 24 of those points used as weapon set points, each a passive in set 1 and one in set 2 (calc.js
+// spentOf); keystones and jewel sockets can't go in a set
 const TOTAL = { tree: 123, asc: 8, set: 24 };
 const SET_COL = { 1: '#e0704a', 2: '#62b0e8' };
 let mode = 0;   // what a click on the tree allocates: 0 = normal points, 1 / 2 = weapon set points
@@ -776,10 +777,10 @@ const ascPaid = b => b.ascNodes.filter(id => !N[id]?.option).length;
 function renderPoints(b) {
   const box = (label, used, total, m, tip) => `<${m == null ? 'div' : `button data-mode="${m}"`} class="${m === mode ? 'on' : ''}${used > total ? ' over' : ''}" title="${tip}"${m ? ` style="--set:${SET_COL[m]}"` : ''}>${label}<b>${used} / ${total}</b></${m == null ? 'div' : 'button'}>`;
   $('treePts').innerHTML =
-    box(t('Tree'), spentOf(b), TOTAL.tree, 0, t('Click: allocate normal points (99 from levels + 24 from quests)'))
+    box(t('Tree'), spentOf(b), TOTAL.tree, 0, t('Click: allocate normal points (99 from levels + 24 from quests; weapon set points are some of them)'))
     + box(t('Ascendancy'), ascPaid(b), TOTAL.asc, null, t('Ascendancy points (4 trials × 2)'))
-    + box(t('Set 1'), setOf(b, 1).length, TOTAL.set, 1, t('Click: allocate points to weapon set {0} (the panel stats use this set)', 1))
-    + box(t('Set 2'), setOf(b, 2).length, TOTAL.set, 2, t('Click: allocate points to weapon set {0} (the panel stats use this set)', 2))
+    + box(t('Set 1'), setOf(b, 1).length, TOTAL.set, 1, t('Click: allocate points to weapon set {0} (the panel stats use this set; each point is one of the tree\'s and gives a passive in each set)', 1))
+    + box(t('Set 2'), setOf(b, 2).length, TOTAL.set, 2, t('Click: allocate points to weapon set {0} (the panel stats use this set; each point is one of the tree\'s and gives a passive in each set)', 2))
     + `<button data-lvl class="${lvlAt != null ? 'on' : ''}" title="${t('Levelling order: the passives you have by a level, numbered in the order to take them. Click a later passive to take it sooner.')}">${t('Levelling')}<b>${lvlAt != null ? t('Level {0}', lvlAt) : '—'}</b></button>`
     + (lvlAt != null ? `<label class="lvlbar">${t('{0} points', lvlPoints(lvlAt))}<input type="range" min="1" max="100" value="${lvlAt}" data-lvlat></label>` : '')
     + `<button id="treeReset" title="${t('Remove every allocated passive, ascendancy and weapon set point')}">${t('Reset')}<b>⟲</b></button>`;
@@ -789,7 +790,7 @@ $('treePts').oninput = e => { if (e.target.dataset.lvlat == null) return; lvlAt 
 $('treePts').onclick = async e => {
   if (e.target.closest('[data-lvl]')) { lvlAt = lvlAt == null ? B().level || 1 : null; renderPoints(B()); drawTree(); return; }
   if (e.target.closest('#treeReset')) {
-    const b = B(), n = spentOf(b) + ascPaid(b) + setOf(b, 1).length + setOf(b, 2).length;
+    const b = B(), n = spentOf(b) + ascPaid(b);
     if (!n || await ask(t('Reset the whole tree? {0} allocated points will be removed.', n), t('Reset')) !== 0) return;
     return edit((_, b) => { b.ascNodes = []; setNodes(b, []); })(e);
   }

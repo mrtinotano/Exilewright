@@ -17,11 +17,9 @@
  "Connect it to the {0} start": "Соединить со стартом {0}",
  "This build's tree begins at another class's start, and {0} can only start at its own.": "Дерево этого билда начинается со старта другого класса, а {0} может начинать только со своего.",
  "Tree": "Дерево",
- "Click: allocate normal points (99 from levels + 24 from quests)": "Клик: распределить обычные очки (99 за уровни + 24 за задания)",
  "Ascendancy": "Восхождение",
  "Ascendancy points (4 trials × 2)": "Очки Восхождения (4 испытания × 2)",
  "Set 1": "Набор 1",
- "Click: allocate points to weapon set {0} (the panel stats use this set)": "Клик: распределить очки в набор оружия {0} (характеристики панели используют этот набор)",
  "Set 2": "Набор 2",
  "1 result": "1 результат",
  "{0} results": "Результатов: {0}",
@@ -1213,5 +1211,7 @@
  "Only the passives that change this number of the skill": "Только пассивные умения, меняющие это число умения",
  "If you allocate it (with the path: {0} points)": "Если взять (вместе с путём: {0} очк.)",
  "If you remove it (with what hangs from it: {0} points)": "Если убрать (вместе с зависящими: {0} очк.)",
- "Pick a number of the skill…": "Выберите показатель умения…"
+ "Pick a number of the skill…": "Выберите показатель умения…",
+ "Click: allocate normal points (99 from levels + 24 from quests; weapon set points are some of them)": "Щелчок: распределить обычные очки (99 за уровни + 24 за задания; очки комплектов оружия берутся из них)",
+ "Click: allocate points to weapon set {0} (the panel stats use this set; each point is one of the tree's and gives a passive in each set)": "Щелчок: распределить очки комплекта оружия {0} (характеристики панели берутся для него; каждое очко — одно из очков древа и даёт пассивное умение в каждом комплекте)"
 }

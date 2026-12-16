@@ -17,11 +17,9 @@
  "Connect it to the {0} start": "Mit dem Start von {0} verbinden",
  "This build's tree begins at another class's start, and {0} can only start at its own.": "Der Baum dieses Builds beginnt am Start einer anderen Klasse, und {0} kann nur an seinem eigenen beginnen.",
  "Tree": "Baum",
- "Click: allocate normal points (99 from levels + 24 from quests)": "Klick: normale Punkte verteilen (99 aus Stufen + 24 aus Quests)",
  "Ascendancy": "Aszendenz",
  "Ascendancy points (4 trials × 2)": "Aszendenzpunkte (4 Prüfungen × 2)",
  "Set 1": "Set 1",
- "Click: allocate points to weapon set {0} (the panel stats use this set)": "Klick: Punkte auf Waffenset {0} verteilen (die Panelwerte nutzen dieses Set)",
  "Set 2": "Set 2",
  "1 result": "1 Ergebnis",
  "{0} results": "{0} Ergebnisse",
@@ -1213,5 +1211,7 @@
  "Only the passives that change this number of the skill": "Nur die Passiven, die diesen Wert der Fertigkeit ändern",
  "If you allocate it (with the path: {0} points)": "Wenn du ihn zuweist (mit dem Weg: {0} Punkte)",
  "If you remove it (with what hangs from it: {0} points)": "Wenn du ihn entfernst (mit allem, was daran hängt: {0} Punkte)",
- "Pick a number of the skill…": "Wähle einen Wert der Fertigkeit…"
+ "Pick a number of the skill…": "Wähle einen Wert der Fertigkeit…",
+ "Click: allocate normal points (99 from levels + 24 from quests; weapon set points are some of them)": "Klick: normale Punkte zuweisen (99 durch Stufen + 24 durch Quests; Waffenset-Punkte gehören dazu)",
+ "Click: allocate points to weapon set {0} (the panel stats use this set; each point is one of the tree's and gives a passive in each set)": "Klick: Punkte Waffenset {0} zuweisen (die Werte des Panels nutzen dieses Set; jeder Punkt ist einer des Baums und gibt eine Passive in jedem Set)"
 }

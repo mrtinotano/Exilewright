@@ -17,8 +17,11 @@ export const QUESTS = (SK.quests || []).map(q => ({ ...q, options: q.options.map
 // a point per level after the first, less the passive points the quests of each act give, the act taken as reached
 const ACTS = (SK.quest_points || []).reduce((A, q) => { const a = A[q.act] ||= { level: q.level, qp: A[q.act - 1].qp }; a.qp += q.points; a.level = Math.max(a.level, q.level); return A; }, [{ level: 1, qp: 0 }]);
 // the passive points a build's tree spends: not the class start node, nor the campaign's reward passives an imported
-// character has (Gembloom Skull, the Venom Draught...: QuestFlagRewardPassive*, given, not bought)
-export const spentOf = b => Math.max(0, (b.nodes || []).filter(id => !TREE_NODES[id]?.id?.startsWith('QuestFlagRewardPassive')).length - 1);
+// character has (Gembloom Skull, the Venom Draught...: QuestFlagRewardPassive*, given, not bought). A weapon set point is one of
+// them too: each gives a passive in set 1 and one in set 2, so the larger set counts (ten level 97-98 characters of poe.ninja,
+// 2026-12-16: normal passives + the larger set = their level - 1 + 24, every one)
+export const spentOf = b => Math.max(0, (b.nodes || []).filter(id => !TREE_NODES[id]?.id?.startsWith('QuestFlagRewardPassive')).length - 1)
+  + Math.max(b.set1?.length || 0, b.set2?.length || 0);
 export function requiredLevel(points) {
   let level = 1;
   for (let i = 0; i < ACTS.length; i++) {
