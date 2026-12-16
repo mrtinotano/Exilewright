@@ -694,13 +694,13 @@ export function initOpt(el, ctx) {
   // a unique in slot whose modifiers are drawn from a list (items.js drawnMods): those of it that raise f the most, one at
   // a time, as many of each affix as it has. ponytail: one at a time, not every combination of them
   function fillDrawn(z, slot, f) {
-    const L = drawnMods(z.items[slot]?.unique), left = { ...L?.picks };
-    while (L && Object.values(left).some(n => n > 0)) {
+    const L = drawnMods(z.items[slot]?.unique); if (!L) return; const left = { ...L.picks };
+    while (Object.values(left).some(n => n > 0)) {
       const cur = z.items[slot]; let bv = -Infinity, best = null;
       for (const [k, m] of L.mods) { if (!(left[k] > 0) || cur.mods.some(x => x.id === m.id)) continue;
         z.items = { ...z.items, [slot]: { ...cur, mods: [...cur.mods, m] } }; const y = f(); if (y > bv) { bv = y; best = [k, m]; } }
-      z.items = { ...z.items, [slot]: best ? { ...cur, mods: [...cur.mods, best[1]] } : cur };
-      if (!best) break; left[best[0]]--;
+      if (!best) { z.items = { ...z.items, [slot]: cur }; break; }
+      z.items = { ...z.items, [slot]: { ...cur, mods: [...cur.mods, best[1]] } }; left[best[0]]--;
     }
   }
   // the supports of g, one at a time: the one that raises its damage the most with those taken, of those that fit it

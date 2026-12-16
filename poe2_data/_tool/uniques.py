@@ -35,7 +35,8 @@ def picks_of(doc):   # how many of its list a unique has, by affix ('any' when n
         b = re.search(r'\[([^\]]*[A-Za-z][^\]]*)\]', line)   # (not a number: Against the Darkness's radius [1000])
         if b:
             n, k = re.match(r'(\d+) Random', b.group(1)), re.search(r'(prefix|suffix)$', b.group(1))
-            out[k.group(1) if k else 'any'] = out.get(k.group(1) if k else 'any', 0) + (int(n.group(1)) if n else 1)
+            key = k.group(1) if k else 'any'
+            out[key] = out.get(key, 0) + (int(n.group(1)) if n else 1)
     return out
 norm = lambda s: re.sub(r'\s+', ' ', s.replace('_', ' ')).strip().lower()
 

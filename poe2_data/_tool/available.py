@@ -1145,7 +1145,7 @@ save('items.json', {
                  **({'radius': {1: 'small', 2: 'notable'}[m['RadiusJewelType']]} if m.get('RadiusJewelType') in (1, 2) else {})}
                 # desecrated modifiers (Abyss: "Ulaman's", "of Kurgal"...) are AbyssMod* of domain 28, for any item their tags fit
                 # and 1.0's Conquerors' (Mods.Domain 30: "Trigger Toxic Pustule when you Poison an enemy"), only read on an item
-                for i, m in enumerate(mods) if (m['Domain'] in (1, 2, 11) or m['Domain'] == 28 and m['Id'].startswith('AbyssMod') or m['Domain'] == 30 and m['Id'].startswith('Conquerors'))
+                for i, m in enumerate(mods) if (m['Domain'] in (1, 2, 11) or m['Domain'] == 28 and m['Id'].startswith('AbyssMod') or m['Id'] in _conq_mods)
                 # an essence's modifiers ("Essences", "of the Essence") never roll (no spawn weight): only read on an item
                 and m['GenerationType'] in (1, 2) and (any(m['SpawnWeight_Values']) or m['Domain'] == 1 and m['Name'] in ('Essences', 'of the Essence'))
                 # what desecrating an Undying Hate adds (HistoricAbyssJewel*: its conquered passives' bonuses, a notable they become)
