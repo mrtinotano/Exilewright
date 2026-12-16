@@ -145,7 +145,7 @@ export function fromXML(xml, ctx, blank, at) {
     if (slot.startsWith('swap:')) (b.swap ||= {})[slot.slice(5)] = it; else b.items[slot] = it;
     warn.push(...r.missed);
   }
-  b.wset = 1; if (iset?.getAttribute('useSecondWeaponSet') === 'true') swapSet(b, 2);
+  b.wset = 1; if (iset?.getAttribute('useSecondWeaponSet') === 'true' || iset?.getAttribute('weaponSet') === '2') swapSet(b, 2);   // (newer Path of Building: weaponSet)
   b.notes = kids(root, 'Notes')[0]?.textContent.trim() || '';
   // the level is the build's own, and so are its campaign rewards (the active <ConfigSet>, written as in toXML)
   b.lvl = b.level;
