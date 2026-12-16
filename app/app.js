@@ -1486,10 +1486,12 @@ function showTip(id, mx, my) {
   if (!pick.hidden) id = null;
   tip.hidden = !id;
   if (!id) return;
-  if (tipKey !== (tipKey = `${id} ${mode} ${rev}`)) tipHtml(tip, id, n);
-  const box = cv.getBoundingClientRect(), w = tip.offsetWidth, h = tip.offsetHeight;
+  const box = cv.getBoundingClientRect();
+  const lo = 4 - box.top, hi = innerHeight - box.top - 4;   // it may stand out of the tree (#tree shows overflow), not out of the window
+  if (tipKey !== (tipKey = `${id} ${mode} ${rev}`)) { tipHtml(tip, id, n); tip.style.maxWidth = ''; if (tip.offsetHeight > hi - lo) tip.style.maxWidth = Math.min(640, box.width - 8) + 'px'; }   // too tall for the window: wider, fewer wrapped lines
+  const w = tip.offsetWidth, h = tip.offsetHeight;
   tip.style.left = Math.min(mx + 16, box.width - w - 4) + 'px';
-  tip.style.top = (my + 16 + h > box.height ? my - h - 10 : my + 16) + 'px';
+  tip.style.top = (my + 16 + h <= hi ? my + 16 : my - h - 10 >= lo ? my - h - 10 : Math.max(lo, hi - h)) + 'px';   // below, above, else as high as fits
 }
 function tipHtml(tip, id, n) {
   const b = B(), jv = n.type === 'jewel' && itemView(b.items?.['jewel:' + id]), cq = conquest(b).get(id);   // a socket: the jewel in it; a timeless jewel's conquest
