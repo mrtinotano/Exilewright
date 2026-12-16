@@ -389,6 +389,7 @@ export function character(b, sum) {
   for (const [k, n, to] of [['maximum_life_+%_if_10_red_supports_socketed', SN.str >= 10, 'maximum_life_+%'], ['maximum_mana_+%_if_10_blue_supports_socketed', SN.int >= 10, 'maximum_mana_+%'],
     ['maximum_fire_resistance_+%_if_at_least_5_red_supports_socketed', SN.str >= 5, 'base_maximum_fire_damage_resistance_%'], ['maximum_cold_resistance_+%_if_at_least_5_blue_supports_socketed', SN.int >= 5, 'base_maximum_cold_damage_resistance_%'],
     ['maximum_lightning_resistance_+%_if_at_least_5_green_supports_socketed', SN.dex >= 5, 'base_maximum_lightning_damage_resistance_%'],
+    ['maximum_life_+%_per_equipped_corrupted_item', Object.values(b.items || {}).filter(it => it?.corrupted).length, 'maximum_life_+%'],   // Atziri's Soul Core of Vitality
     ['armour_evasion_energy_shield_+%_while_wielding_quarterstaff', classOf(b.items?.weapon) === 'Quarterstaves', 'global_armour_evasion_energy_shield_+%'], ['evasion_+%_per_10_intelligence', Math.floor((at.int || 0) / 10), 'evasion_rating_+%']])
     if (sum[k] && n) sum = { ...sum, [to]: (sum[to] || 0) + sum[k] * n };
   // the game lowers elemental resistances by the level of the area (ResistancePenaltyPerAreaLevel: none at first,
@@ -2397,7 +2398,7 @@ function ailments(st, sum, finals, tags, flags = new Set()) {
   const skip = /mark_|debuff|_from_ot|from_current_poise|_vs_|against_|_per_|_when_|_while_|_if_|consume/;
   const more = end => keys.filter(k => !(k in sum) || k in st || k in finals).filter(k => (typeof end === 'string' ? k.endsWith(end) : end.test(k)) && !skip.test(k)).reduce((m, k) => m * (1 + all(k) / 100), 1);
   const scale = (incs, end) => (1 + incs.reduce((t, k) => t + all(k), 0) / 100) * more(end);
-  const FA = 1 + all('damaging_ailments_deal_damage_+%_faster') / 100, FB = FA + all('faster_burn_%') / 100, FBl = FA + all('faster_bleed_%') / 100;   // Fast Acting Toxins (all three), Burnout, Searing Heat (ignites): damaging ailments deal their damage faster (more a second, over a shorter time)
+  const FA = 1 + all('damaging_ailments_deal_damage_+%_faster') / 100, FB = FA + all('faster_burn_%') / 100, FBl = FA + all('faster_bleed_%') / 100, FP = FA + all('faster_poison_%') / 100;   // Fast Acting Toxins (all three), Burnout, Searing Heat (ignites), the tree's faster Poison: damaging ailments deal their damage faster (more a second, over a shorter time)
   // Tactician's Suppressing Fire: more Immobilisation buildup (freeze, electrocute, pin)
   const SF = 1 + all('ascendancy_tactician_suppressing_fire_hit_damage_immobilisation_multiplier_+%_final') / 100;
   // buildup of the skill's tags or weapon (melee_, projectile_, quarterstaff_, mace_, ballista_, hazard_, parry_...)
@@ -2456,7 +2457,7 @@ function ailments(st, sum, finals, tags, flags = new Set()) {
     ailShift: (1 + (ailInc + all('elemental_ailment_chance_+%_if_youve_shapeshifted_to_animal_recently')) / 100) / (1 + ailInc / 100),
     // "increased Magnitude of Ailments you inflict" counts for each, of Damaging Ailments for ignite, poison and bleeding, of Non-Damaging ones for shock and chill
     shockEffect: scale(effI.shock, 'shock_effect_+%_final') * (1 + all('stormweaver_shock_effect_+%_final') / 100), chillEffect: scale(effI.chill, 'chill_effect_+%_final') * (1 + all('stormweaver_chill_effect_+%_final') / 100),   // Stormweaver: less
-    igniteEffect: scale(effI.ignite, /(?:ignite|(?<!non_)damaging_ailment)_effect_\+%_final$/) * FB, poisonEffect: scale(effI.poison, /(?:poison|(?<!non_)damaging_ailment)_effect_\+%_final$/) * FA,   // Shattering Spite: all three
+    igniteEffect: scale(effI.ignite, /(?:ignite|(?<!non_)damaging_ailment)_effect_\+%_final$/) * FB, poisonEffect: scale(effI.poison, /(?:poison|(?<!non_)damaging_ailment)_effect_\+%_final$/) * FP,   // Shattering Spite: all three
     bleedEffect: scale(effI.bleed, /(?:bleeding|(?<!non_)damaging_ailment)_effect_\+%_final$/) * FBl * (sum.keystone_crimson_assault ? 1.5 : 1),
     bleedBase: sum.keystone_crimson_assault ? 1 : null, bleedAgg: !!(sum.keystone_crimson_assault || sum.aggravate_inflicted_bleeding),   // Crimson Assault: 50% more, a 1 second base duration, always Aggravated (Apron of Emiran: Aggravated)
     shockTime: scale(durI.shock, 'shock_duration_+%_final'),
@@ -2464,7 +2465,7 @@ function ailments(st, sum, finals, tags, flags = new Set()) {
     freezeTime: scale(durI.freeze, 'freeze_duration_+%_final'), pinTime: (1 + all('pin_duration_+%') / 100) * (1 + all('support_pin_pin_duration_+%_final') / 100),
     igniteTime: scale(durI.ignite, /(?:damaging_ailment|active_skill_ignite)_duration_\+%_final$/) / FB,   // Molten Blast's own more
     bleedTime: scale(durI.bleed, 'damaging_ailment_duration_+%_final') / FBl,   // and Bleeding's own faster
-    poisonTime: scale(durI.poison, /(?:damaging_ailment|_poison)_duration_\+%_final$/) / FA * (1 + all('pathfinder_poison_duration_+%_final') / 100),   // Overwhelming Toxicity's less (the tree's)   // Escalating Poison's less
+    poisonTime: scale(durI.poison, /(?:damaging_ailment|_poison)_duration_\+%_final$/) / FP * (1 + all('pathfinder_poison_duration_+%_final') / 100),   // Overwhelming Toxicity's less (the tree's)   // Escalating Poison's less
     // Armour Break: a flat amount per hit and / or a share of the physical damage dealt
     breakFlat: all('apply_X_armour_break_on_hit'), breakPct: all('armour_break_physical_damage_%_dealt_as_armour_break'),
     breakMore: scale(['armour_break_amount_+%'], 'armour_break_amount_+%_final'),

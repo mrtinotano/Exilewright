@@ -641,6 +641,7 @@ export function parseItem(text) {
   const own1 = matchLines(im.missed, [...anyOf(base.domain), ...anyImplicit(), ...CHARM_SLOTS]);
   own1.found.forEach(toExtra);
   im.missed = own1.missed;
+  if (raw.some(corruptLine)) item.corrupted = true;   // kept with the item (its share text says so; Atziri's Soul Core of Vitality, corrupted jewels and charms count it)
   return { item, slots: base.slots, missed: [...im.missed, ...ex.missed, ...left.map(l => tagged.get(l))].filter(l => !noise(l)),
     name: head[0] && !NAMED.has(strip(head[0])) ? head[0] : '', unidentified: raw.some(l => UNID.test(l)),
     rarity: rarityWord(raw[ri].split(/[:：]/)[1]), ilvl: itemLevel(text), corrupted: raw.some(corruptLine),
@@ -655,7 +656,8 @@ export function parseItem(text) {
 function socketsOf(item, names, n) {
   const E = item.extra || {}, own = rolled({ ...item, extra: undefined }), give = ns => socketStats({ ...item, socketed: ns }, own).stats;
   const fits = (st, eq) => Object.entries(st).every(([k, v]) => E[k] && Math.sign(E[k]) === Math.sign(v) && (eq ? v === E[k] : Math.abs(v) <= Math.abs(E[k])));
-  let got = names.length ? names.reduce((a, x) => [...a, SOCKETABLES[x] && (fits(give([...a, x])) || !Object.keys(give([x])).some(k => E[k])) ? x : ''], []) : null;   // (one its lines do not have: an empty socket; one whose line was not read at all, Atziri's Soul Core of Vitality's, still in it)
+  const read = ns => Object.fromEntries(Object.entries(give(ns)).filter(([k]) => k in E));   // what its lines say (one whose line was not read at all, Atziri's Soul Core of Vitality's, adds nothing)
+  let got = names.length ? names.reduce((a, x) => [...a, SOCKETABLES[x] && fits(read([...a, x])) ? x : ''], []) : null;   // (one its lines do not have: an empty socket)
   if (!got && n) {
     const cands = Object.keys(SOCKETABLES).filter(x => { const st = give([x]); return Object.keys(st).length && fits(st); });
     const go = (from, picked) => {
@@ -665,8 +667,8 @@ function socketsOf(item, names, n) {
     };
     go(0, []);
   }
-  if (!got?.some(Boolean) || !fits(give(got))) return n;
-  for (const [k, v] of Object.entries(give(got))) { E[k] -= v; if (!E[k]) delete E[k]; }
+  if (!got?.some(Boolean) || !fits(read(got))) return n;
+  for (const [k, v] of Object.entries(read(got))) { E[k] -= v; if (!E[k]) delete E[k]; }
   if (!Object.keys(E).length) delete item.extra;
   item.socketed = [...got, ...Array(Math.max(0, n - got.length)).fill('')];
   return n;
@@ -1345,6 +1347,9 @@ console.assert(parseItem('Rarity: Magic\nVitiating Ultimate Life Flask of the Pe
 console.assert(parseItem('Rarity: RARE\nBrood Vise\nGold Gloves\nQuality: 0\nSockets: S\nRune: Greater Desert Rune\nLevelReq: 59\nImplicits: 3\n{enchant}{rune}Bonded: +20 to maximum Life\n{enchant}{rune}Bonded: +20 to maximum Mana\n{enchant}{rune}+18% to Fire Resistance\n+40 to maximum Energy Shield')
   ?.item.socketed + '' === 'Greater Desert Rune', 'parseItem: a rune in Path of Building text');
 // ...and the game's own text: a line two of the same rune add up to, found among its sockets
+// a named rune whose line is not read (Atziri's Soul Core of Vitality) still fills its socket; Corrupted is kept
+{ const r = parseItem("Rarity: UNIQUE\nMorior Invictus\nGrand Regalia\nSockets: S S\nRune: Atziri's Soul Core of Vitality\nRune: Greater Desert Rune\nImplicits: 2\n{enchant}{rune}1% increased Maximum Life for each Corrupted Item Equipped\n{enchant}{rune}+18% to Fire Resistance\n+7 to all Attributes per Socket filled\nCorrupted")?.item;
+  console.assert(r?.socketed?.length === 2 && r.corrupted && rolled(r).additional_all_attributes === 14, 'Morior Invictus: sockets filled', r); }
 { const r = parseItem('Item Class: Gloves\nRarity: Rare\nBrood Vise\nGold Gloves\n--------\nSockets: S S \n--------\nItem Level: 80\n--------\n+36% to Fire Resistance (rune)\n--------\n+40 to maximum Energy Shield');
   console.assert(!SOCKETABLES['Greater Desert Rune'] || r?.item.socketed + '' === 'Greater Desert Rune,Greater Desert Rune' && !r.item.extra && statsOf(r.item)['base_fire_damage_resistance_%'] === 36 && /^Rune: Greater Desert Rune$/m.test(itemText(r.item)), 'parseItem: the runes of the game\'s text', r); }
 // ...and written back the same way (a build exported to Path of Building keeps its runes)

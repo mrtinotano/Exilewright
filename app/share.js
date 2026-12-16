@@ -154,6 +154,10 @@ export function fromXML(xml, ctx, blank, at) {
   b.quests = {};
   for (const q of ctx.quests || []) b.quests[q.key] = q.pick ? q.options.findIndex(o => flat(o.text) === flat(input[q.key]?.getAttribute('string'))) + 1
     : +(input[q.key]?.getAttribute('boolean') !== 'false');
+  // the states its player says hold (Path of Building's conditionLowLife, conditionEnemyChilled, multiplierNearbyEnemies):
+  // the planner's conditions (b.conds, by condKey); names of letters and digits only, a number or true
+  for (const [k, e] of Object.entries(input)) { const m = k.match(/^(condition|multiplier)(Enemy)?([A-Z][A-Za-z0-9]*)$/), n = +e.getAttribute('number');
+    if (m && (e.getAttribute('boolean') === 'true' || m[1] === 'multiplier' && Number.isFinite(n) && n > 0)) (b.conds ||= {})[m[1] === 'multiplier' ? '#' + (m[2] || '') + m[3] : (m[2] ? 'enemy:' : '') + m[3]] = m[1] === 'multiplier' ? n : true; }   // (calc.js condKey)
   return { build: b, warn, specs: specs.map(s => s.getAttribute('title') || ''), active: openSpec,
     granted: [...doc.querySelectorAll('Skill[source]')].map(s => s.querySelector('Gem')?.getAttribute('nameSpec')) };   // the tree's and items' skills, in Path of Building's order
 }
