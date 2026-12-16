@@ -1,7 +1,7 @@
 import re
 """Filter the raw dump down to what a player can actually obtain. Writes ../available/*.json.
 Usage: python -I available.py   (run after extract.mjs)"""
-import collections, html, json, math, os, struct
+import html, json, math, os, struct
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
 OUT = os.path.join(ROOT, 'available')
