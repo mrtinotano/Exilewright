@@ -776,6 +776,8 @@ export function initOpt(el, ctx) {
       const sw = z.swap?.weapon ? W.some(k => ['weapon', 'offhand'].some(s => classOf(z.swap[s]) === k)) && z.swap
         : A?.weapons.length && armed([...A.weapons].sort((p, q) => c(q) - c(p) || q.level - p.level)[0], A.shields);
       return sw ? { h: { ...gemOf(name), wset: 2 }, sw } : null; };
+    // what a partner (viaSet) causes; with set II, a fresh sum (calc.js keeps set II's sum by the one given)
+    const causedVia = (z, sum, V) => { const y = V.sw ? { ...z, swap: V.sw } : z; return causedBy(y, V.sw ? ctx.sumOf(y) : sum, V.h); };
     // a partner of set II taken: the skills of the weapons in hand used with set I (the game's "Used with weapon set")
     const takeSet = (z, P) => { if (!P.sw) return; z.swap = P.sw; for (const h of z.gems) if (!h.wset && SK.skills[h.name]?.weapons?.length) h.wset = 1; };
     const pick = want?.pick || '';
@@ -822,7 +824,7 @@ export function initOpt(el, ctx) {
     const best = [...pot].sort((p, q) => q[1] - p[1])[0];
     if (best) {
       const P = SKILLS.filter(x => !gs.some(h => h.name === x.name) && alike(x.name)).map(x => viaSet(b, x.name)).filter(Boolean)
-        .map(V => { const y = V.sw ? { ...b, swap: V.sw } : b; return [V, causedBy(y, V.sw ? ctx.sumOf(y) : s0, V.h)]; }).filter(([, K]) => K.includes(best[0]))   // a fresh sum for set II (calc.js keeps its sum by the one given)
+        .map(V => [V, causedVia(b, s0, V)]).filter(([, K]) => K.includes(best[0]))
         .map(([V, K]) => [V, K.filter(k => pot.has(k))]).sort((p, q) => q[1].length - p[1].length || !q[0].sw - !p[0].sw)[0];
       if (P) { const { h } = P[0]; takeSet(b, P[0]); b.gems = [...b.gems, h]; b.conds = { ...b.conds, ...Object.fromEntries(P[1].map(k => [k, true])) }; why.partners.push([h.name, P[1]]); }
     }
@@ -1001,11 +1003,9 @@ export function initOpt(el, ctx) {
       for (const x of SKILLS) {
         if (z.gems.some(y => y.name === x.name) || !alike(x.name)) continue;
         const V = viaSet(z, x.name); if (!V) continue;
-        const was = z.conds, ws = z.swap; if (V.sw) z.swap = V.sw;
-        const gives = causedBy(z, V.sw ? ctx.sumOf(z) : sum, V.h).filter(k => want.has(k));   // a fresh sum: calc.js keeps set II's by the sum given
-        if (gives.length) { z.gems.push(V.h); z.conds = { ...was, ...Object.fromEntries(gives.map(k => [k, true])) };
-          const y = f(); z.gems.pop(); if (above(y, tv)) { tv = y; top = V; tk = gives; } }
-        z.conds = was; z.swap = ws;
+        const gives = causedVia(z, sum, V).filter(k => want.has(k));
+        if (gives.length) { const was = z.conds, ws = z.swap; z.swap = V.sw || ws; z.gems.push(V.h); z.conds = { ...was, ...Object.fromEntries(gives.map(k => [k, true])) };
+          const y = f(); z.gems.pop(); z.conds = was; z.swap = ws; if (above(y, tv)) { tv = y; top = V; tk = gives; } }
         await breath();
       }
       if (!top) break;

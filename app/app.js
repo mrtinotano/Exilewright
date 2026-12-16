@@ -359,8 +359,9 @@ const SCENE_KEY = 'poe2scene';
 const sceneCfg = (({ enemy = null, level = 0, attack = null, rarity = null, still = false, fight = false, areas = false, map = null, planner = false }) => ({ enemy, level, attack, rarity, still, fight, areas, planner: !!planner,
   map: MAP.tiers[map?.tier - 1] && map.mods && typeof map.mods === 'object' ? { tier: map.tier, mods: Object.fromEntries(Object.entries(map.mods).filter(([id, v]) => Array.isArray(v) && MAP.mods.some(m => m.id === id))) } : null }))(stored(SCENE_KEY));
 // the map's modifiers on players, added to the build's stats in the simulator alone (the monsters' are enemies.js's)
-setMap(sceneCfg.map);
-let mapSelf = mapPlayer(sceneCfg.map);
+let mapSelf;
+const useMap = m => { setMap(m); mapSelf = mapPlayer(m); };
+useMap(sceneCfg.map);
 const simSum = () => { const s = rawSum(); for (const k in mapSelf) s[k] = (s[k] || 0) + mapSelf[k]; return s; };
 // damage of each skill of the build (calc.js), shared by the cards, the enemy panel and the scene until the build changes
 const dmgCache = new Map();
@@ -396,11 +397,11 @@ function trialOf(b, i) {
   const L = MAP.tiers.at(-1)?.level || 1, M = testMap(L), tier = MAP.tiers.length - 1;
   if (!M || !scene3d) return null;
   const was = sceneCfg.map, W = { tier, mods: Object.fromEntries(MAP.mods.filter(m => !m.radius && rollOf(m, tier)).map(m => [m.id, topRoll(m, tier)])) };
-  trialB = b; dmgCache.clear(); setMap(W); mapSelf = mapPlayer(W);
+  trialB = b; dmgCache.clear(); useMap(W);
   try {
     const r = scene3d.trial(i, 180, M, !!b.conds?.LowLife);
     return { map: r.left ? r.t / Math.max(.01, 1 - r.left) : r.t, deaths: r.deaths, foes: { name: M.name, n: M.foes.length, level: L, tier } };
-  } finally { trialB = null; setMap(was); mapSelf = mapPlayer(was); scene3d.remap(); dmgCache.clear(); }   // remap: your enemies, back before, take your map again
+  } finally { trialB = null; useMap(was); scene3d.remap(); dmgCache.clear(); }   // remap: your enemies, back before, take your map again
 }
 function renderSceneSkills() {
   const b = B(), sum = treeSum(), on = scene3d?.selected();
@@ -1705,7 +1706,7 @@ const topRoll = (m, tier) => rollOf(m, tier).map(([lo, hi]) => Math.abs(lo) > Ma
 const mapLines = (m, vals) => shownLines(Object.fromEntries(m.stats.map((s, k) => [s, vals[k]]))).join(' · ');
 function setSceneMap(map, note = '') {
   sceneCfg.map = map; mapNote = note;
-  setMap(map); mapSelf = mapPlayer(map);
+  useMap(map);
   saveScene(); scene3d?.remap(); renderMap(); renderEnemy();
 }
 // a tier: its area level for the enemies, and each modifier's values brought within its rolls at that tier, without
