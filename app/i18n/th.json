@@ -288,7 +288,7 @@
  "JSON file": "ไฟล์ JSON",
  "{0} could not be reached from here ({1}). The code is copied: paste it on": "ติดต่อ {0} จากที่นี่ไม่ได้ ({1}) คัดลอกโค้ดแล้ว: วางที่",
  "Item added.": "เพิ่มไอเทมแล้ว",
- "Paste an item here: Ctrl+C on it in the game, or copied from Path of Building": "วางไอเทมที่นี่: กด Ctrl+C ที่ไอเทมในเกม หรือคัดลอกจาก Path of Building",
+ "Paste an item here: Ctrl+C on it in the game, or copied from the trade site or Path of Building": "วางไอเทมที่นี่: กด Ctrl+C ที่ไอเทมในเกม หรือคัดลอกจากเว็บเทรดหรือ Path of Building",
  "Uploading to {0}…": "กำลังอัปโหลดไปที่ {0}…",
  "Not understood ({0}): {1}": "ไม่เข้าใจ ({0}): {1}",
  "The game": "ตัวเกม",

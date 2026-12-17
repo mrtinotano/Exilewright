@@ -288,7 +288,7 @@
  "JSON file": "JSON 檔案",
  "{0} could not be reached from here ({1}). The code is copied: paste it on": "無法從這裡連線至 {0}（{1}）。代碼已複製：請貼到",
  "Item added.": "物品已新增。",
- "Paste an item here: Ctrl+C on it in the game, or copied from Path of Building": "在此貼上物品：在遊戲中對其按 Ctrl+C，或從 Path of Building 複製",
+ "Paste an item here: Ctrl+C on it in the game, or copied from the trade site or Path of Building": "在此貼上物品：在遊戲中對其按 Ctrl+C，或從交易網站或 Path of Building 複製",
  "Uploading to {0}…": "正在上傳至 {0}…",
  "Not understood ({0}): {1}": "無法解析（{0}）：{1}",
  "The game": "遊戲",

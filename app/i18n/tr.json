@@ -288,7 +288,7 @@
  "JSON file": "JSON dosyası",
  "{0} could not be reached from here ({1}). The code is copied: paste it on": "{0} sitesine buradan ulaşılamadı ({1}). Kod kopyalandı: şuraya yapıştır",
  "Item added.": "Eşya eklendi.",
- "Paste an item here: Ctrl+C on it in the game, or copied from Path of Building": "Buraya bir eşya yapıştır: oyunda üzerindeyken Ctrl+C ya da Path of Building'den kopyalanmış",
+ "Paste an item here: Ctrl+C on it in the game, or copied from the trade site or Path of Building": "Buraya bir eşya yapıştır: oyunda üzerindeyken Ctrl+C ya da ticaret sitesinden veya Path of Building'den kopyalanmış",
  "Uploading to {0}…": "{0} sitesine yükleniyor…",
  "Not understood ({0}): {1}": "Anlaşılmadı ({0}): {1}",
  "The game": "Oyun",

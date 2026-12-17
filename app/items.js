@@ -501,6 +501,7 @@ console.assert((w => w?.tier === 15 && w.mods.Fire?.[0] === 22 && w.mods.Cd?.[0]
   { tiers: Array.from({ length: 16 }, (_, i) => ({ name: `Waystone (Tier ${i + 1})`, tag: 'high' })), mods: [{ id: 'Fire', stats: ['map_monsters_%_all_damage_to_gain_as_fire'], rolls: { high: [[15, 19]] } },
     { id: 'Cd', stats: ['map_player_cooldown_speed_+%_final'], rolls: { high: [[-30, -25]] } }, { id: 'Crit', stats: ['map_monsters_critical_strike_chance_+%', 'map_monsters_critical_strike_multiplier_+'], rolls: { high: [[200, 240], [21, 25]] } }] })), 'parseWaystone');
 export function parseItem(text) {
+  if (!/^(Rarity:|-{4,}$)/m.test(text)) text = fromTrade(text);
   const raw = text.replace(/\r/g, '').split('\n').map(l => l.trim()).filter(Boolean);
   let ri = raw.findIndex(l => /^Rarity:/i.test(l));
   if (ri < 0) {   // another language: the names follow the last label of the first block
@@ -649,6 +650,17 @@ export function parseItem(text) {
     mirrored: raw.includes('Mirrored'), sanctified: raw.includes('Sanctified'),   // note: English text only (META)
     sockets: socketsOf(item, raw.map(l => l.match(/^Rune:\s*(.+)$/)?.[1]).filter(Boolean), raw.map(l => l.match(/^[^:：]+[:：]\s*(S(?:\s+S)*)\s*$/)?.[1].split(/\s+/).length).find(Boolean) || 0) };
 }
+// the trade site's copied item: its names, item class, properties and modifiers, with no "Rarity:" and no separator
+// lines. Given the game's shape: a unique's or a rare's two names (a magic or normal item's one, with the base's in it),
+// then the class line and the "Label: value" lines, then its modifiers
+function fromTrade(text) {
+  const L = text.replace(/\r/g, '').split('\n').map(l => l.trim()).filter(Boolean), base = l => NAMED.has(l?.replace(/^Superior /, '').toLowerCase());
+  const R = UNIQ[L[0]] ? 'Unique' : base(L[1]) ? 'Rare' : base(L[0]) ? 'Normal' : 'Magic', h = R === 'Unique' || R === 'Rare' ? 2 : 1;
+  let i = h + (L[h] && !L[h].includes(':') ? 1 : 0); while (i < L.length && L[i].includes(':')) i++;
+  return [`Rarity: ${R}`, ...L.slice(0, h), '--------', ...L.slice(h, i), '--------', ...L.slice(i)].join('\n');
+}
+console.assert((r => r?.item.base === 'Parrying Dagger' && r.rarity === 'rare' && r.name === 'Woe Impaler' && !r.missed.length && r.ilvl === 67 && r.item.mods.length >= 4)(parseItem(
+  'Woe Impaler\nParrying Dagger\nDagger\nPhysical Damage: 14-49\nCritical Hit Chance: 19.80%\nAttacks per Second: 1.80\nItem Level: 67\nRequires: Level 54, 46 Dex, 33 Int\n+32 to Accuracy Rating\n58% increased Elemental Damage with Attacks\n25% reduced Attribute Requirements\n+2 to Level of all Melee Skills\n32% increased Critical Hit Chance')), 'item copied from the trade site');
 // What an imported item has socketed (-> n, its sockets), out of its rune lines (item.extra): by name when Path of Building
 // names them ("Rune: Greater Iron Rune", "None" an empty socket), else the runes, soul cores, idols... whose stats add up
 // to them, as many as its sockets (the most of them: the game's text sums the same ones in one line; then the fewest
@@ -1237,7 +1249,7 @@ export function initItems(el, getReal, changed, jewelSockets, snapOf0, tree, tra
       ${SQ ? '' : `<h3>${t('Jewels ({0} sockets allocated on the tree)', sockets.length)}</h3>
       <div class="jewels">${sockets.map(j => cell('jewel:' + j.id, 'auto')).join('') || `<p class="note">${t('Allocate jewel sockets on the tree to add jewels.')}</p>`}</div>
       <p class="note">${t('Charm slots from your gear mods: {0}. The belt base slot is not in the game data.', charms)}</p>`}
-      <textarea class="pasteItem" data-act="paste" rows="2" placeholder="${t('Paste an item here: Ctrl+C on it in the game, or copied from Path of Building')}"></textarea>
+      <textarea class="pasteItem" data-act="paste" rows="2" placeholder="${t('Paste an item here: Ctrl+C on it in the game, or copied from the trade site or Path of Building')}"></textarea>
       <p class="note" data-msg>${msg}</p>${stashHtml()}</div>
       <div class="editor">${slotType(sel) === 'jewel' ? `<canvas class="jmap" data-act="jmap" title="${esc(t('Show on the tree'))}"></canvas>` : ''}${card(sel, names[sel], items[sel])}</div></div>`;
     const map = el.querySelector('.jmap'); if (map) trade?.map(map, sel.slice(6));   // where the socket is on the tree

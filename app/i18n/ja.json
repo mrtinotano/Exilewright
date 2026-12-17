@@ -288,7 +288,7 @@
  "JSON file": "JSON ファイル",
  "{0} could not be reached from here ({1}). The code is copied: paste it on": "ここから {0} に接続できませんでした ({1})。コードはコピー済みです。次に貼り付けてください:",
  "Item added.": "アイテムを追加しました。",
- "Paste an item here: Ctrl+C on it in the game, or copied from Path of Building": "ここにアイテムを貼り付け: ゲーム内で Ctrl+C、または Path of Building からコピー",
+ "Paste an item here: Ctrl+C on it in the game, or copied from the trade site or Path of Building": "ここにアイテムを貼り付け: ゲーム内で Ctrl+C、またはトレードサイトか Path of Building からコピー",
  "Uploading to {0}…": "{0} にアップロード中…",
  "Not understood ({0}): {1}": "解析できない行 ({0}): {1}",
  "The game": "ゲーム",

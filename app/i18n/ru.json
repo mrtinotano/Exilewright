@@ -288,7 +288,7 @@
  "JSON file": "Файл JSON",
  "{0} could not be reached from here ({1}). The code is copied: paste it on": "Не удалось связаться с {0} отсюда ({1}). Код скопирован: вставьте его на",
  "Item added.": "Предмет добавлен.",
- "Paste an item here: Ctrl+C on it in the game, or copied from Path of Building": "Вставьте предмет сюда: Ctrl+C на нём в игре или из Path of Building",
+ "Paste an item here: Ctrl+C on it in the game, or copied from the trade site or Path of Building": "Вставьте предмет сюда: Ctrl+C на нём в игре или скопированный с сайта торговли или из Path of Building",
  "Uploading to {0}…": "Загрузка на {0}…",
  "Not understood ({0}): {1}": "Не распознано ({0}): {1}",
  "The game": "Игра",

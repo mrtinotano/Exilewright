@@ -288,7 +288,7 @@
  "JSON file": "JSON 파일",
  "{0} could not be reached from here ({1}). The code is copied: paste it on": "여기서 {0}에 연결할 수 없습니다 ({1}). 코드가 복사되었습니다. 다음에 붙여넣으세요:",
  "Item added.": "아이템 추가됨.",
- "Paste an item here: Ctrl+C on it in the game, or copied from Path of Building": "여기에 아이템 붙여넣기: 게임에서 Ctrl+C, 또는 Path of Building에서 복사",
+ "Paste an item here: Ctrl+C on it in the game, or copied from the trade site or Path of Building": "여기에 아이템 붙여넣기: 게임에서 Ctrl+C, 또는 거래 사이트나 Path of Building에서 복사",
  "Uploading to {0}…": "{0}에 업로드 중…",
  "Not understood ({0}): {1}": "이해하지 못함 ({0}): {1}",
  "The game": "게임",

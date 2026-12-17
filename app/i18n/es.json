@@ -288,7 +288,7 @@
  "JSON file": "Archivo JSON",
  "{0} could not be reached from here ({1}). The code is copied: paste it on": "No se pudo contactar con {0} desde aquí ({1}). El código está copiado: pégalo en",
  "Item added.": "Objeto añadido.",
- "Paste an item here: Ctrl+C on it in the game, or copied from Path of Building": "Pega aquí un objeto: Ctrl+C sobre él en el juego, o copiado de Path of Building",
+ "Paste an item here: Ctrl+C on it in the game, or copied from the trade site or Path of Building": "Pega aquí un objeto: Ctrl+C sobre él en el juego, o copiado de la web del trade o de Path of Building",
  "Uploading to {0}…": "Subiendo a {0}…",
  "Not understood ({0}): {1}": "No entendido ({0}): {1}",
  "The game": "El juego",
