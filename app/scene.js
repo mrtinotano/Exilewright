@@ -17183,6 +17183,7 @@ export function initScene(el, api) {
   addEventListener('keydown', e => {
     if (el.hidden || typing(e) || e.ctrlKey || e.metaKey || e.altKey) return;
     const c = e.code; inputOf(false);
+    if (!/^(Tab|Escape|F\d+)$/.test(c)) e.preventDefault();   // the key is the simulator's: on a Mac the window beeps at a key nothing took
     if ((placing || drawing) && c !== 'Escape') return;   // planning mode: nothing but walls and enemies until you leave it
     const K = settings().keys;
     if (c === K.roll) e.preventDefault();
