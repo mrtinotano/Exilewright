@@ -159,6 +159,7 @@ export function initScene(el, api) {
   let divine = [];   // Fragments of Divinity lying in your Presence: { p, until, dec }
   const me = { thrown: [], rbf: 0, angAt: 0, requiem: 0, life: 0, es: 0, maxL: 0, maxE: 0, widow: 0, hurt: -9, safe: 0, recoup: [], known: false, mana: 0, maxM: 0, rage: 0, raged: -99, heat: 0,
     st: {}, mag: {}, burn: {}, flam: [], leech: noLeech(), bar: {}, lock: {}, stuns: [], calm: 0, tick: .5, by: null, fl: [null, null], drink: [], cc: [null, null, null], cu: [], guard: 0, ward: 0, jade: 0, maxW: 0, runes: [], tplates: 0, mimics: [], fuel: {}, fuelAt: {}, inf: {}, infUsed: -99, glory: {}, gloryAt: {}, aff: { fire: 0, cold: 0, lightning: 0 }, affAt: {}, arctic: 0, motes: {}, moteT: 0, travAt: {}, voltAt: {}, rifts: [], incs: [], bark: [], trav: 0, wind: 0, sealAt: {}, fallen: [], grim: 0 };   // your pools: life and energy shield against their attacks, mana for your skills, Rage; the ailments their hits put on you
+  const ME0 = JSON.stringify(me);   // you as you begin (the build creator's test starts each run from it: trial)
   const camS = { yaw: 0, pitch: .93, dist: 16 }, camT = V(), cursor = V(0, 0, 6);
   const keys = {}, mouse = new THREE.Vector2(), ray = new THREE.Raycaster(), plane = new THREE.Plane(V(0, 1, 0), 0);
   const stats = { kills: 0, dealt: 0, taken: 0, deaths: 0 }, charges = { frenzy: 0, power: 0, endurance: 0 }, chargeAt = {}, tog = {};
@@ -16810,7 +16811,7 @@ export function initScene(el, api) {
       const CH = S.dmg?.sum?.support_charged_shots_applies_every_X_shots;
       const shot = CH && ((me.shots ||= {})[S.name] = (me.shots[S.name] || 0) + 1) % CH === 0;
       S.charged = shot && S.dmg.sum['support_charged_shots_%_damage_to_gain_as_lightning'];
-      payMana(cost * (shot ? 1 - S.dmg.sum['support_charged_shots_recover_%_mana_cost_on_use'] / 100 : 1)); me.life -= life + (sheet().skillLife || 0); if (life > 0 && sheet().tecrod) (me.spent ||= []).push({ t: time, n: life }); if (me.life <= 0) died(S.label); if (RC) spendRage(RC); if (RPS) spendRage(RPS); if (cost > 0) for (const o of objs) if (o.spend && !o.dead && dist(o.c, pp) <= o.R) o.spend(cost); gainRage(sheet().rage?.gain.use); if (life > 0) { gloryPaid('life', life, S.name); if (sheet().tides && me.maxL > 0) flaskGain(0, sheet().tides.gain * life / (me.maxL * .02)); }   // Sanguine Tides: charges per 2% of life spent
+      payMana(cost * (shot ? 1 - (S.dmg.sum['support_charged_shots_recover_%_mana_cost_on_use'] || 0) / 100 : 1)); me.life -= life + (sheet().skillLife || 0); if (life > 0 && sheet().tecrod) (me.spent ||= []).push({ t: time, n: life }); if (me.life <= 0) died(S.label); if (RC) spendRage(RC); if (RPS) spendRage(RPS); if (cost > 0) for (const o of objs) if (o.spend && !o.dead && dist(o.c, pp) <= o.R) o.spend(cost); gainRage(sheet().rage?.gain.use); if (life > 0) { gloryPaid('life', life, S.name); if (sheet().tides && me.maxL > 0) flaskGain(0, sheet().tides.gain * life / (me.maxL * .02)); }   // Sanguine Tides: charges per 2% of life spent
       // Arcane Surge (support): once its skills have spent its share of your maximum mana, Arcane Surge for its duration
       const AS = S.dmg?.sum?.['support_arcane_surge_gain_buff_on_%_of_maximum_mana_use_threshold'];
       if (AS && cost > 0 && (me.surgeMana = (me.surgeMana || 0) + cost) >= me.maxM * AS / 100) { me.surgeMana = 0; arcaneSurge(S.dmg.sum.support_arcane_surge_base_duration_ms / 1000); }
@@ -19471,17 +19472,26 @@ export function initScene(el, api) {
   // them up; until every enemy of the map (app.js testMap) is dead or max seconds pass, you at its start.
   // low: the player plays it on Low Life (its condition marked, as Path of Building's): its life no higher than that.
   // Your dungeon, buffs and place are put back after. Its chances the same every time (a seeded Math.random), so two
-  // builds are told apart by what they do, not by luck. ponytail: the skills that last kept up in the order of the build, no other weaving
+  // builds are told apart by what they do, not by luck. Each run starts the same: you as you begin (ME0), the clock at 0, no
+  // cooldown, particle or buff left from the one before, its buffs on before its monsters are there (a player turns them on
+  // before entering the map; a buff takes its use time to come on). ponytail: the skills that last kept up in the order of the build, no other weaving
   function trial(i, max, map, low) {
-    const R0 = Math.random; let seed = 1; Math.random = () => ((seed = seed * 16807 % 2147483647) - 1) / 2147483646;   // Park-Miller
-    const D = dungeonNow(), at = { x: pp.x, z: pp.z }, on = new Set(Object.keys(tog)), d = 1 / 30;
+    fx.update(1e3);   // the particles left: those the run draws come from the same empty pool (its random numbers with them)
+    const R0 = Math.random; let seed = 1, frame = 0; Math.random = () => ((seed = seed * 16807 % 2147483647) - 1) / 2147483646;   // Park-Miller
+    // each frame its own seed (its number, hashed): what else draws from Math.random (three.js names each object it makes
+    // with it, the first time a look is made) shifts that frame's numbers only, not the rest of the run
+    const tick = () => { let h = Math.imul(++frame ^ 0x9e3779b9, 0x85ebca6b); h ^= h >>> 13; h = Math.imul(h, 0xc2b2ae35); h ^= h >>> 16; seed = (h >>> 0) % 2147483646 + 1; time += d; safe(() => step(d)); };
+    const D = dungeonNow(), at = { x: pp.x, z: pp.z }, on = new Set(Object.keys(tog)), d = 1 / 30, T0 = time;
     const toggles = () => slots().filter(j => base(j)?.P.toggle);
     const safe = f => { try { f(); } catch (e) { if (e.message !== lastErr) { lastErr = e.message; console.error('scene:', e); } } };   // as the loop does
-    dungeonOn = false; [...walls].forEach(dropWall); wipe(); cache.clear(); shC.at = -99; safe(reset); pp.x = pp.z = 0; goal = held = null;
+    const fresh = () => { for (const k in me) delete me[k]; Object.assign(me, JSON.parse(ME0)); Object.keys(tog).forEach(untoggle);
+      for (const k in trigReady) delete trigReady[k]; fields.static.length = fields.rift.length = crystals.length = used.length = reloads.length = 0; cd = rollCd = facing = 0; castAt = -9; spdC = { at: -99, v: 0 }; cullHL = { at: -99, S: null };   // and the caches kept by the clock
+      for (const o of [rains, auraD, chanAt, chan0, chanInf, fus, clips, cdReady, castK]) for (const k in o) delete o[k]; merging.clear(); wolfSlots.clear(); ffs.clear(); };   // cooldowns, cast times, bolts, channels
+    dungeonOn = false; [...walls].forEach(dropWall); wipe(); cache.clear(); shC.at = -99; fresh(); time = 0; safe(reset); pp.x = pp.z = 0; goal = held = null;
     try {
+    for (const j of toggles()) { press(j); for (let k = 0; k < 150 && !tog[base(j).name]; k++) tick(); }   // on before the map: at most 5 s each
     loadDungeon(map); dungeonOn = false; [pp.x, pp.z] = map.start || [0, 0];   // not kept as yours
     stayDead = true;   // the dead stay dead (yours back with your dungeon)
-    for (const j of toggles()) if (!tog[base(j).name]) press(j);
     const last = {}, lasts = (j, e) => { const B = base(j); return B && (objs.some(o => !o.dead && o.name === B.name) || [e.curse, ...e.hexes || []].some(c => c?.name === B.name && c.s > 0) || time - (last[j] ?? -99) < Math.max(1, durOf(B))); };   // its object, its curse on the enemy, its duration
     const keep = slots().filter(j => { const B = base(j), tg = B ? api.info(B.g).gem?.tags || [] : []; return j !== i && B && !B.P.toggle && !(B.P.stages && B.P.channel) && ['plant', 'duration', 'curse'].some(x => tg.includes(x)); });
     const shot = p => { const n = Math.ceil(dist(pp, p) / .5); for (let k = 1; k < n; k++) if (wallAt({ x: pp.x + (p.x - pp.x) * k / n, z: pp.z + (p.z - pp.z) * k / n }, .3)) return false; return true; };   // no wall's thickness on the way (inSight is its line)
@@ -19495,14 +19505,14 @@ export function initScene(el, api) {
       const S = base(j), R = S.P.melee || S.kind === 'slam' ? strikeR(S) : SIM.castRange;
       goal = dist(e.pos, pp) > R || !shot(e.pos) ? roundWalls(pp, { x: e.pos.x, z: e.pos.z }, SIM.body) : null; held = goal ? null : { i: j, key: null };
       if (!goal && due && j !== i) last[j] = time;
-      time += d; safe(() => step(d)); if (low) me.life = Math.min(me.life, me.maxL * (TH().lowLife / 100 || LOW));
+      tick(); if (low) me.life = Math.min(me.life, me.maxL * (TH().lowLife / 100 || LOW));
       if (packs == null && dummies.every(e => e.dead || e.rarity === 'unique')) packs = t + d;
     }
     return { t, packs, left: dummies.reduce((n, e) => n + (e.dead ? 0 : Math.max(0, e.life) / e.max), 0) / Math.max(1, dummies.length), deaths: stats.deaths };
     } finally {
       goal = held = bot = null;
-      for (const j of toggles()) if (tog[base(j).name] && !on.has(base(j).name)) safe(() => press(j));
-      wipe(); cache.clear(); shC.at = -99; safe(reset); pp.x = at.x; pp.z = at.z; loadDungeon(D); logs.length = 0; toastT = Math.min(toastT, .01); Math.random = R0;
+      wipe(); cache.clear(); shC.at = -99; fresh(); time = T0; safe(reset); pp.x = at.x; pp.z = at.z; loadDungeon(D); logs.length = 0; toastT = Math.min(toastT, .01); Math.random = R0;
+      for (const j of toggles()) if (on.has(base(j).name)) safe(() => press(j));   // yours on again
     }
   }
   lay(); loadDungeon();

@@ -1150,6 +1150,23 @@ export function initOpt(el, ctx) {
     const trialRun = () => ctx.trial?.(z, z.gems.indexOf(g)) || null, better = (r, o) => r?.map > 0 && (r.deaths < o.deaths || r.deaths === o.deaths && pace(r) < pace(o) * .97);
     let r0 = null; const swaps = [];
     if (ctx.trial && !me.stop) { veil.say(t('Testing the build on the Simulator\'s test map…')); await breath(); r0 = trialRun(); }
+    // a player's element focus (poe.ninja: Ice Shot with Herald of Ice 99%, Freezing Mark 88%): for each element g hits with,
+    // its Herald (a payoff: what that element's ailment kills set off) and its Mark (more buildup of that ailment) tried
+    // together, the Herald in the Spirit of the buff whose loss costs the least Balanced, kept by the same test. Before the
+    // supports, so theirs are tried with it (Ice Bite). ponytail: the Mark with no supports of its own; the gear is not redone
+    for (const el of r0 ? ['cold', 'lightning', 'fire'].filter(e => skill(g, z, ctx.sumOf(z)).hits?.[e]?.[1] > 0) : []) {
+      const of = k => x => (x.tags || []).includes(k) && x.tags.includes(el) && !z.gems.some(y => y.name === x.name) && usable(z, x.name);
+      const H = BUFFS.find(of('herald')), M = Object.values(GEM).find(x => x.source === 'gem_cutting' && x.kind === 'active' && of('mark')(x));
+      if (!H) continue;
+      const was = z.gems, sum = ctx.sumOf(z), add = [H, M].filter(Boolean).map(x => fitted(z, gemOf(x.name), sum)), d0 = dryOf(z).length;
+      let out = ''; z.gems = [...was, ...add];
+      if (roomOf(z) < 0) { let tv = -1; for (const [n] of why.buffs) { z.gems = [...was.filter(y => y.name !== n), ...add]; const v = roomOf(z) >= 0 ? f() : -1; if (v > tv) { tv = v; out = n; } }
+        z.gems = [...was.filter(y => y.name !== out), ...add]; }
+      const r = roomOf(z) >= 0 && dryOf(z).length <= d0 ? trialRun() : null;
+      if (better(r, r0)) { r0 = r; swaps.push([out, add.map(h => h.name)]); why.buffs = [...why.buffs.filter(x => x[0] !== out), [H.name, 'trial']]; }
+      else z.gems = was;
+      await breath(); if (me.stop) return null;
+    }
     for (const h of r0 ? D : []) {
       const sum = ctx.sumOf(z), v0 = balOf(z, sum, h), d0 = dryOf(z).length; if (!h.supports.length || !(v0 > 0)) continue;
       const i = h.supports.map((_, j) => [j, balOf(z, sum, { ...h, supports: h.supports.filter((_, k) => k !== j) })]).sort((p, q) => q[1] - p[1])[0][0];
@@ -1227,7 +1244,7 @@ export function initOpt(el, ctx) {
       P.push(t('Simulator test on {0} ({1} monsters, its boss among them, area level {2}, with every modifier of a tier {3} waystone at its strongest): cleared in {4} s.', r.foes.name, r.foes.n, r.foes.level, r.foes.tier, sec(r.map)));
       if (r.packs < r.map) P.push(t('Its packs in {0} s, its boss in {1} s.', sec(r.packs), sec(r.map - r.packs)));
       if (r.deaths) P.push(t('It died {0} times in that test: its defences do not hold up on the hardest maps.', r.deaths));
-      if (swaps.length) P.push(t('Changed after that test (it clears faster or dies less): {0}.', list(swaps.map(([a, b]) => `${name(a)} → ${[b].flat().map(name).join(' + ')}`)))); }
+      if (swaps.length) P.push(t('Changed after that test (it clears faster or dies less): {0}.', list(swaps.map(([a, b]) => `${a ? name(a) + ' → ' : '+ '}${[b].flat().map(name).join(' + ')}`)))); }
     P.push(t('Character: {0}.', list(['life', 'es', 'armour', 'evasion', 'res', 'move'].map(k => [k, score(k, z, sum)]).filter(([, v]) => v > 0).map(([k, v]) => `${t(OBJECTIVES[k].label)} ${fmt(v, 0)}${OBJECTIVES[k].unit || ''}`))));
     const il = stateTerms(held);
     if (held.length) P.push(t('Counted as while you fight: the skills just used, and enemies with the ailments their hits inflict{0}. They are ticked in the Conditions of the Skills tab: untick what does not hold.', il.length ? ` (${list(il)})` : ''));
