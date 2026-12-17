@@ -8,7 +8,7 @@ import { OBJECTIVES, score, whyNot, optimizeTree, bestSupports, windowGoals, foe
 import { GEM, colour, supportText, tabName } from './skills.js';
 import { SK } from './skilldata.js';
 import { gemReq, usedBy, skill, curseLimit, condsIn, subsOf, dealt, character, requiredLevel, spentOf, pointsOf, attributes, typeSets, metaAdds, fitsGem, reservation, recovery, ailUptime, ailDot, reqRules } from './calc.js';
-import { SLOTS, baseOf, classOf, slotClasses, slotOpen, flaskOf, flaskLabel, wear, priceLines, affixLines, uniqueLines, modsOf, unmet, radiusOf, newItem, drawnMods, uniqueName, pickSkill, itemImg, JEWEL_UNIQUES, formsOf, basesFor, rollable, statsOf, isShield, offhandFits, needOf, haveFor, uniquesFor, flaskRecovery } from './items.js';
+import { SLOTS, baseOf, classOf, slotClasses, slotOpen, flaskOf, flaskLabel, wear, priceLines, affixLines, uniqueLines, modsOf, unmet, radiusOf, newItem, drawnMods, uniqueName, pickSkill, itemImg, JEWEL_UNIQUES, formsOf, basesFor, rollable, statsOf, isShield, offhandFits, needOf, haveFor, uniquesFor, flaskRecovery, SOCKETABLES } from './items.js';
 import { diff, impactHtml, impactList } from './impact.js';
 import { K as MON_K } from './enemies.js';
 import { stored, put, ask } from './settings.js';
@@ -919,6 +919,24 @@ export function initOpt(el, ctx) {
     for (const s of ['flask1', 'flask2']) { const L = wearable(s), m = Math.max(...L.map(x => x.level)); z.items = { ...z.items, [s]: newItem(L.find(x => x.level === m).name) };
       await mods(z, s, () => { const x = flaskOf(z.items[s], ctx.sumOf(z)); return x ? x.amount * Math.floor(x.max / x.per) * (1 - x.cost / 100) : 0; }, 1);
       uniqueIn(z, s, L, f); if (me.stop) return null; }
+    // as a player finishes the gear: each armour piece, martial weapon and flask at 20% quality (Armourer's Scrap,
+    // Whetstone, Glassblower's Bauble; note: the game's normal most, as the gems'), and the Augment sockets an Artificer's Orb
+    // gives (2 in a body armour or a two-handed weapon, else 1; note: poe2wiki, no table has the number; corruption's
+    // and Exceptional bases' extra ones left out), each with the rune, soul core or idol of its class and level that
+    // raises Balanced the most, a limited one ("Limited to: 1") only while it is under its limit
+    const socketed = () => Object.entries(z.items).filter(([k]) => !k.startsWith('jewel:')).flatMap(([, i]) => i?.socketed || []);
+    const underLimit = x => { const [n, gr] = x.limit || []; return !n || socketed().filter(m => gr ? SOCKETABLES[m]?.limit?.[1] === gr : m === x.name).length < n; };
+    for (const [k, it0] of Object.entries(z.items)) {
+      const x = !k.startsWith('jewel:') && it0 && baseOf(it0); if (!x) continue;
+      const it = { ...it0 }; if (x.armour || x.weapon || /Flask/.test(x.class)) it.quality = Math.max(it.quality || 0, 20);
+      const C = Object.values(SOCKETABLES).filter(y => y.level <= LEVEL && y.by.some(r => r[0].includes(x.class)));
+      const n = C.length ? Math.max(it.socketed?.length || 0, x.class === 'Body Armours' || x.tags.includes('twohand') ? 2 : 1) : 0;
+      if (n) it.socketed = [...it.socketed || [], ...Array(n - (it.socketed?.length || 0)).fill('')];
+      z.items = { ...z.items, [k]: it };
+      for (let i = 0; i < n; i++) { if (it.socketed[i]) continue; let top = '', tv = f();
+        for (const y of C) { if (!underLimit(y)) continue; it.socketed[i] = y.name; const v = f(); if (above(v, tv)) { tv = v; top = y.name; } }
+        it.socketed[i] = top; await breath(); if (me.stop) return null; }
+    }
     // each jewel's modifiers again in its own socket, for the build as it is now (what the gear gives already counts less)
     for (const k of Object.keys(z.items).filter(k => k.startsWith('jewel:'))) { z.items = { ...z.items, [k]: newItem(z.items[k].base) }; await mods(z, k, f, 2); if (me.stop) return null; }
     if (!(dps(z, g) > 0)) return null;
