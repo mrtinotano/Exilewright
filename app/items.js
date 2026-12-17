@@ -972,7 +972,7 @@ const text = (stats, vals) => modLines(Object.fromEntries(stats.map(([id], k) =>
 // a modifier's lines, its jewel radius as the game shows it ("Radius: Small"), not as a stat of its own
 function modLines(o) {
   const { local_jewel_effect_base_radius: r, ...rest } = o;
-  return (r == null ? statLines(o) : !(D.jewel_radii || {})[r] ? statLines(rest) : [...statLines(rest), t('Radius: {0}', t(D.jewel_radii[r]))]).filter(l => !/^[a-z0-9_%+\-]+: 0$/.test(l));   // a hidden stat at 0 (local_unique_jewel_break_timeless_jewel_calculators) says nothing
+  return (r == null ? statLines(o) : !(D.jewel_radii || {})[r] ? statLines(rest) : [...statLines(rest), t('Radius: {0}', t(D.jewel_radii[r]))]).filter(l => !/^[a-z0-9_%+\-]+: -?[\d.]+$/.test(l));   // a stat the game has no text for (hidden ones: a weapon's "base damage is fire", Parrying Dagger's Parry, local_unique_jewel_break_timeless...): no line, as in the game
 }
 const rarityOf = it => { const mods = it.mods || [], c = a => mods.filter(m => AFFIX[m.id].affix === a).length;
   return it.unique ? 'unique' : !mods.length ? 'normal' : c('prefix') <= 1 && c('suffix') <= 1 ? 'magic' : 'rare'; };
@@ -1111,7 +1111,7 @@ export function initItems(el, getReal, changed, jewelSockets, snapOf0, tree, tra
     // Way of the Stonefist: the gloves as worn, Fists of Stone: its numbers, and under their own modifiers those of that form
     // with their rolls (the lines the game has a wording for)
     const worn = base.class === 'Gloves' && (base.fist || snapOf(rest)?.fists) ? { ...it, fists: getBuild().level || 1 } : it, l = local(worn);
-    const said = (stats, vals) => modLines(Object.fromEntries(stats.map(([id], k) => [id, vals[k]]))).filter(x => !/^[a-z0-9_%+\-]+: /.test(x)).map(esc).join('<br>');
+    const said = (stats, vals) => modLines(Object.fromEntries(stats.map(([id], k) => [id, vals[k]]))).map(esc).join('<br>');
     const fist = worn.fists ? `<hr><div class="mod"><b>${esc(tn(fistOf(worn)))}</b></div>` + [...Object.values(fistOf(worn).fist).map(st => [said(st, st.map(x => x[1])), '']),
       ...fistMods(worn).map(m => [said(m.stats, m.values), range(m.stats, m.values, `${slot}.f.${m.id}`)])].filter(([x]) => x).map(([x, r]) => `<div class="mod">${x} ${r}</div>`).join('') : '';
     const socks = sockRows(slot, it, base);
@@ -1135,7 +1135,7 @@ export function initItems(el, getReal, changed, jewelSockets, snapOf0, tree, tra
     const short = free ? [] : Object.entries(reqOf(it)).filter(([, x]) => x).map(([k, x]) => [k, needOf(without, k, x, it, rp)]).filter(([k, x]) => haveFor(without, k, it) < x);
     const reqs = short.length ? `<div class="ddn">${esc(short.map(([k, x]) => t('Requires {0} {1} (you have {2})', x, t(ATTR[k]), haveFor(without, k, it))).join(' · '))}</div>` : '';
     const normal = slot === 'body' && without?.normalBody && rarity !== 'normal' ? `<div class="ddn">${esc(statLines({ cannot_use_non_normal_body_armour: 1 }).join(' '))}</div>` : '';   // Smith's Masterwork
-    const impl = base.implicits.map((id, i) => `<div class="mod">${radiusOnly(D.implicits[id]) ? esc(t('Radius: {0}', t(radiusName(D.implicits[id])))) : text(D.implicits[id], fixVals(D.implicits[id], it.implicits?.[i]))} ${range(D.implicits[id], it.implicits?.[i], `${slot}.i.${i}`)}</div>`).join('');
+    const impl = base.implicits.map((id, i) => !radiusOnly(D.implicits[id]) && !text(D.implicits[id], fixVals(D.implicits[id])) ? '' : `<div class="mod">${radiusOnly(D.implicits[id]) ? esc(t('Radius: {0}', t(radiusName(D.implicits[id])))) : text(D.implicits[id], fixVals(D.implicits[id], it.implicits?.[i]))} ${range(D.implicits[id], it.implicits?.[i], `${slot}.i.${i}`)}</div>`).join('');
     const expl = mods.map((m, i) => { const a = AFFIX[m.id], forms = uniq ? formsOf(m.id) : [];   // a modifier of several forms: a list to pick its form from
       return `<div class="mod">${forms.length ? `<select data-slot="${slot}" data-i="${i}" data-act="form">${forms.map(f => `<option value="${f.id}"${f.id === m.id ? ' selected' : ''}>${text(f.stats, fixVals(f.stats))}</option>`).join('')}</select>` : radLines(a, [text(a.stats, fixVals(a.stats, m.values))]).join('')} ${range(a.stats, m.values, `${slot}.m.${i}`)}${uniq ? a.historic ? `<button data-slot="${slot}" data-i="${i}" data-act="del">✕</button>` : '' : `<small title="${t(a.affix === 'prefix' ? 'Prefix level {0}' : 'Suffix level {0}', a.level)}">${a.affix === 'prefix' ? 'P' : 'S'}${a.level}</small><button data-slot="${slot}" data-i="${i}" data-act="del">✕</button>`}</div>`; }).join('')
       // an Architect's Orb's Vaal modifier (poe2db's per unique: mutated.py) in place of one of its replaceable ones
