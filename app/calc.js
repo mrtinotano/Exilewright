@@ -457,6 +457,9 @@ export function character(b, sum) {
     es: Math.round((v(sum, 'base_maximum_energy_shield') + offX('energy_shield') + pieceS + P('body', 'energy_shield') * v(sum, 'maximum_energy_shield_from_body_armour_+%') / 100) * esInc + v(sum, 'total_maximum_energy_shield_+')),
     armour, evasion, armourPct: armourReduction(armour, lvl), evadePct: evadeChance(evasion, lvl),
     evaDouble: !!sum.double_evasion_rating_if_you_havent_been_hit_recently,   // Hyrri's Ire: doubled while not hit recently (the scene checks it)
+    // Wind Dancer on: its more evasion a stage times its most stages, for the planner's toughness (the scene gains them one
+    // at a time and a hit you take consumes them). note: counted at its most, as while you are not hit
+    windEva: (g => g ? (st => st['wind_dancer_evasion_rating_+%_final_per_stage'] * st.wind_dancer_maximum_number_of_stages || 0)(gemStats(g, sum)) : 0)((b.gems || []).find(g => g.name === 'Wind Dancer' && live(b, g))),
     // the increases they have, and the tree's increased armour / evasion while you are in a state (the scene checks it)
     armourInc: pct('physical_damage_reduction_rating_+%', 'evasion_and_physical_damage_reduction_rating_+%', defInc), evasionInc: pct('evasion_rating_+%', 'evasion_and_physical_damage_reduction_rating_+%', defInc), esInc,
     defWhile: DEF_WHILE.filter(([k]) => sum[k]).map(([k, to, cv]) => ({ to, cv, val: sum[k] })),

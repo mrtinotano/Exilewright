@@ -951,17 +951,18 @@ export function initOpt(el, ctx) {
     if (now.size !== was.size) { ailKeep = now; stateMemo.clear(); }
     }
     // no movement skill: the character walks and dodge rolls, and its skills move it as they do
-    // the persistent buffs the Spirit holds: one at a time, the one that raises Balanced the most; then, for what the
-    // calculation cannot weigh, the one that shares the most with the skill (synergy), if it does not lower Balanced
+    // the persistent buffs the Spirit holds: one at a time, the one that raises Balanced the most for the Spirit it takes
+    // (players spread it over several: Eternal Rage's 100 for 30% more attack damage loses to three of 30); then, for what
+    // the calculation cannot weigh, the one that shares the most with the skill (synergy), if it does not lower Balanced
     for (const by of ['value', 'synergy']) for (;;) {
       const sum = ctx.sumOf(z), room = roomOf(z), now = f();
-      let top = null, tv = by === 'value' ? now : 0;
+      let top = null, tv = 0;
       for (const x of BUFFS) {
         if (z.gems.some(y => y.name === x.name) || !usable(z, x.name)) continue;
-        const h = fitted(z, gemOf(x.name), sum); if (reservation(h, sum, z) > room) continue;
+        const h = fitted(z, gemOf(x.name), sum), res = reservation(h, sum, z); if (res > room) continue;
         z.gems.push(h); const y = f(); z.gems.pop();
-        const v = by === 'value' ? y : y >= now * (1 - 1e-9) ? synergy(x, GEM[g.name]) : 0;
-        if (by === 'value' ? above(v, tv) : v > tv) { tv = v; top = h; }
+        const v = by === 'value' ? above(y, now) ? Math.log(y / now) / Math.max(1, res) : 0 : y >= now * (1 - 1e-9) ? synergy(x, GEM[g.name]) : 0;
+        if (v > tv) { tv = v; top = h; }
       }
       if (!top) break;
       z.gems.push(top); why.buffs.push([top.name, by]); await breath();
@@ -1164,9 +1165,15 @@ export function initOpt(el, ctx) {
       const i = z.gems.findIndex(h => h.name === n), old = z.gems[i], sum = ctx.sumOf(z), v0 = f(), d0 = dryOf(z).length;
       const opts = BUFFS.filter(x => !z.gems.some(y => y.name === x.name) && usable(z, x.name)).map(x => { const h = fitted(z, gemOf(x.name), sum); z.gems[i] = h; const ok = roomOf(z) >= 0 && dryOf(z).length <= d0, v = f(); z.gems[i] = old; return ok && v >= .7 * v0 ? [h, v] : null; })
         .filter(Boolean).sort((p, q) => q[1] - p[1]).slice(0, 8);
+      // and the Spirit it frees filled with as many of them as fit (a costly buff for several cheap ones)
+      const set = []; z.gems.splice(i, 1);
+      for (const [h] of opts) { z.gems.push(h); if (roomOf(z) >= 0 && dryOf(z).length <= d0) set.push(h); else z.gems.pop(); }
+      const vs = f(); z.gems = z.gems.filter(h => !set.includes(h)); z.gems.splice(i, 0, old);
       let top = null;
-      for (const [h] of opts) { z.gems[i] = h; const r = trialRun(); z.gems[i] = old; if (better(r, top?.[1] || r0)) top = [h, r]; await breath(); if (me.stop) return null; }
-      if (top) { z.gems[i] = top[0]; r0 = top[1]; swaps.push([n, top[0].name]); why.buffs = why.buffs.map(x => x[0] === n ? [top[0].name, 'trial'] : x); }
+      for (const H of [...opts.map(([h]) => [h]), ...set.length > 1 && vs >= .7 * v0 ? [set] : []]) {
+        z.gems.splice(i, 1, ...H); const r = trialRun(); z.gems.splice(i, H.length, old); if (better(r, top?.[1] || r0)) top = [H, r]; await breath(); if (me.stop) return null; }
+      if (top) { const [H] = top; z.gems.splice(i, 1, ...H); r0 = top[1]; swaps.push([n, H.map(h => h.name)]);
+        why.buffs = why.buffs.flatMap(x => x[0] === n ? H.map(h => [h.name, 'trial']) : [x]); }
     }
     why.trial = r0 && { r: r0, swaps };
     // the mana has to last: one whose regeneration and leech still do not cover a skill's cost is not kept by Surprise me!
@@ -1216,7 +1223,7 @@ export function initOpt(el, ctx) {
     if (trial) { const { r, swaps } = trial, sec = x => fmt(x, x < 10 ? 1 : 0);
       P.push(t('Simulator test on {0} ({1} monsters, its boss among them, area level {2}, with every modifier of a tier {3} waystone at its strongest): cleared in {4} s.', r.foes.name, r.foes.n, r.foes.level, r.foes.tier, sec(r.map)));
       if (r.deaths) P.push(t('It died {0} times in that test: its defences do not hold up on the hardest maps.', r.deaths));
-      if (swaps.length) P.push(t('Changed after that test, to kill faster: {0}.', list(swaps.map(([a, b]) => `${name(a)} → ${name(b)}`)))); }
+      if (swaps.length) P.push(t('Changed after that test (it clears faster or dies less): {0}.', list(swaps.map(([a, b]) => `${name(a)} → ${[b].flat().map(name).join(' + ')}`)))); }
     P.push(t('Character: {0}.', list(['life', 'es', 'armour', 'evasion', 'res', 'move'].map(k => [k, score(k, z, sum)]).filter(([, v]) => v > 0).map(([k, v]) => `${t(OBJECTIVES[k].label)} ${fmt(v, 0)}${OBJECTIVES[k].unit || ''}`))));
     const il = stateTerms(held);
     if (held.length) P.push(t('Counted as while you fight: the skills just used, and enemies with the ailments their hits inflict{0}. They are ticked in the Conditions of the Skills tab: untick what does not hold.', il.length ? ` (${list(il)})` : ''));

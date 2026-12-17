@@ -1221,7 +1221,6 @@
  "Gone over again {0} times once made (the tree's ways shortened and the passives that gave the least, then the gear and the supports): Balanced +{1}.": "ทบทวนอีก {0} ครั้งหลังสร้างเสร็จ (ย่อเส้นทางในแผนผัง ตัดพาสซีฟที่ให้ผลน้อยที่สุด แล้วเลือกอุปกรณ์และเจมเสริมใหม่): สมดุล +{1}",
  "{0} in a jewel socket: the tree also grows from another class start, {1} passives fewer on the way.": "{0} ในช่องจิวเวล: แผนผังเติบโตจากจุดเริ่มต้นของอีกคลาสได้ด้วย พาสซีฟระหว่างทางน้อยลง {1} จุด",
  "Unique jewels, each in the socket where it gives the most: {0}.": "จิวเวลยูนีค แต่ละอันอยู่ในช่องที่ให้ผลมากที่สุด: {0}",
- "Changed after that test, to kill faster: {0}.": "เปลี่ยนหลังการทดสอบนั้น เพื่อฆ่าให้เร็วขึ้น: {0}",
  "Testing the build on the Simulator's test map…": "กำลังทดสอบบิลด์บนแผนที่ทดสอบของตัวจำลอง…",
  "Simulator test on {0} ({1} monsters, its boss among them, area level {2}, with every modifier of a tier {3} waystone at its strongest): cleared in {4} s.": "ทดสอบในตัวจำลองที่ {0} (มอนสเตอร์ {1} ตัว รวมบอส เลเวลพื้นที่ {2} พร้อมม็อดทั้งหมดของศิลานำทางระดับ {3} ที่ค่าสูงสุด): เคลียร์ใน {4} วินาที",
  "Test map: {0}": "แผนที่ทดสอบ: {0}",
@@ -1235,5 +1234,6 @@
  "Targes": "ทาร์จ",
  "Crest Shields": "โล่สลักตรา",
  "It died {0} times in that test: its defences do not hold up on the hardest maps.": "ตาย {0} ครั้งในการทดสอบนั้น: การป้องกันไม่พอสำหรับแผนที่ที่ยากที่สุด",
- "Search modifier…": "ค้นหาม็อด…"
+ "Search modifier…": "ค้นหาม็อด…",
+ "Changed after that test (it clears faster or dies less): {0}.": "เปลี่ยนหลังการทดสอบนั้น (เคลียร์เร็วขึ้นหรือตายน้อยลง): {0}"
 }

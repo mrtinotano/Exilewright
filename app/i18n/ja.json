@@ -1221,7 +1221,6 @@
  "Gone over again {0} times once made (the tree's ways shortened and the passives that gave the least, then the gear and the supports): Balanced +{1}.": "作成後に{0}回見直し（ツリーの経路を短縮し、効果の小さいパッシブを外してから装備とサポートを再選択）：バランス +{1}。",
  "{0} in a jewel socket: the tree also grows from another class start, {1} passives fewer on the way.": "ジュエルソケットに{0}：ツリーは別のクラスの開始地点からも伸び、途中のパッシブが{1}個減ります。",
  "Unique jewels, each in the socket where it gives the most: {0}.": "ユニークジュエル（それぞれ最も効果の大きいソケットに）：{0}。",
- "Changed after that test, to kill faster: {0}.": "このテストの後、より速く倒すために変更：{0}。",
  "Testing the build on the Simulator's test map…": "シミュレーターのテストマップでビルドをテストしています…",
  "Simulator test on {0} ({1} monsters, its boss among them, area level {2}, with every modifier of a tier {3} waystone at its strongest): cleared in {4} s.": "シミュレーターでのテスト：{0}（モンスター {1} 体、ボスを含む、エリアレベル {2}、ティア {3} のウェイストーンの全モディファイアを最大値で）：{4} 秒で殲滅。",
  "Test map: {0}": "テストマップ：{0}",
@@ -1235,5 +1234,6 @@
  "Targes": "タージ",
  "Crest Shields": "クレストシールド",
  "It died {0} times in that test: its defences do not hold up on the hardest maps.": "このテストで {0} 回死亡：最難関のマップでは防御が持ちこたえない。",
- "Search modifier…": "モディファイアを検索…"
+ "Search modifier…": "モディファイアを検索…",
+ "Changed after that test (it clears faster or dies less): {0}.": "そのテスト後に変更（より速く殲滅、または死亡が減少）: {0}。"
 }

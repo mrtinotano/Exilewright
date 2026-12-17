@@ -1221,7 +1221,6 @@
  "Gone over again {0} times once made (the tree's ways shortened and the passives that gave the least, then the gear and the supports): Balanced +{1}.": "完成後再檢視 {0} 次（縮短天賦樹的路徑並移除效益最低的天賦，再重新選擇裝備與輔助寶石）：平衡 +{1}。",
  "{0} in a jewel socket: the tree also grows from another class start, {1} passives fewer on the way.": "{0} 置於珠寶插槽：天賦樹也能從另一個職業起點延伸，途中少 {1} 個天賦。",
  "Unique jewels, each in the socket where it gives the most: {0}.": "傳奇珠寶，各自放在效益最大的插槽：{0}。",
- "Changed after that test, to kill faster: {0}.": "依此測試更換，以更快擊殺：{0}。",
  "Testing the build on the Simulator's test map…": "正在模擬器的測試地圖上測試此流派…",
  "Simulator test on {0} ({1} monsters, its boss among them, area level {2}, with every modifier of a tier {3} waystone at its strongest): cleared in {4} s.": "模擬器測試：{0}（{1} 隻怪物，包含其首領，區域等級 {2}，{3} 階級換界石的所有詞綴皆為最強數值）：{4} 秒清完。",
  "Test map: {0}": "測試地圖：{0}",
@@ -1235,5 +1234,6 @@
  "Targes": "圓盾",
  "Crest Shields": "紋章盾",
  "It died {0} times in that test: its defences do not hold up on the hardest maps.": "在該測試中死亡 {0} 次：其防禦在最困難的地圖上撐不住。",
- "Search modifier…": "搜尋詞綴…"
+ "Search modifier…": "搜尋詞綴…",
+ "Changed after that test (it clears faster or dies less): {0}.": "該測試後變更（清怪更快或死亡更少）：{0}。"
 }

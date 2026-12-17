@@ -1221,7 +1221,6 @@
  "Gone over again {0} times once made (the tree's ways shortened and the passives that gave the least, then the gear and the supports): Balanced +{1}.": "Passadas de revisão depois de feita: {0} (os caminhos da árvore encurtados e as passivas que menos davam, depois o equipamento e os suportes): Equilibrado +{1}.",
  "{0} in a jewel socket: the tree also grows from another class start, {1} passives fewer on the way.": "{0} num encaixe de joia: a árvore cresce também a partir de outro início de classe, {1} passivas a menos no caminho.",
  "Unique jewels, each in the socket where it gives the most: {0}.": "Joias únicas, cada uma no encaixe onde mais rende: {0}.",
- "Changed after that test, to kill faster: {0}.": "Alterado após esse teste, para matar mais rápido: {0}.",
  "Testing the build on the Simulator's test map…": "Testando a build no mapa de teste do Simulador…",
  "Simulator test on {0} ({1} monsters, its boss among them, area level {2}, with every modifier of a tier {3} waystone at its strongest): cleared in {4} s.": "Teste no Simulador em {0} ({1} monstros, o chefe incluído, nível de área {2}, com todos os modificadores de uma Pedra-guia de nível {3} no valor mais forte): limpo em {4} s.",
  "Test map: {0}": "Mapa de teste: {0}",
@@ -1235,5 +1234,6 @@
  "Targes": "Tarjas",
  "Crest Shields": "Escudos-brasão",
  "It died {0} times in that test: its defences do not hold up on the hardest maps.": "Morreu {0} vezes nesse teste: as defesas não aguentam nos mapas mais difíceis.",
- "Search modifier…": "Buscar modificador…"
+ "Search modifier…": "Buscar modificador…",
+ "Changed after that test (it clears faster or dies less): {0}.": "Alterado após esse teste (limpa mais rápido ou morre menos): {0}."
 }
