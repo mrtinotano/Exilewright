@@ -1168,12 +1168,13 @@ export function initOpt(el, ctx) {
     // a skill that needs charges to be used (Eviscerate: Frenzy Charges) with none of the build's skills gaining them: of
     // the skills the weapon in hand can use that gain them, the 3 that deal the most, each with its supports, tried in the
     // test (scene.js trial uses it when the charges run out) and the fastest kept, as players take Engage for Eviscerate.
-    // One that gains them from Parried enemies only (Engage) comes with Parry, which the test uses on the enemy first
+    // One that gains them from Parried enemies only (Engage) comes with Parry (the weapon's own skill, not a gem: GEM
+    // source weapon_default), which the test uses on the enemy first
     const P0 = profile(GEM[g.name]);
     if (r0 && P0.needsCharges && P0.spend.length && !z.gems.some(h => P0.spend.includes(profile(GEM[h.name]).gain))) {
       const sum = ctx.sumOf(z), C = SKILLS.filter(x => P0.spend.includes(profile(x).gain) && !z.gems.some(y => y.name === x.name) && usable(z, x.name))
         .map(x => { const h = fitted(z, gemOf(x.name), sum); return [h, dps(z, h)]; }).sort((p, q) => q[1] - p[1]).slice(0, 3);
-      let top = null; const PA = SKILLS.find(x => profile(x).kind === 'parry' && usable(z, x.name));
+      let top = null; const PA = Object.values(GEM).find(x => x.types?.includes('ActiveBlock') && profile(x).kind === 'parry' && usable(z, x.name));
       for (const [h] of C) {
         const pa = PA && skill(h, z, sum).stats?.consume_parry_debuff_on_hit_to_gain_X_frenzy_charges && !z.gems.some(y => profile(GEM[y.name]).kind === 'parry') ? [gemOf(PA.name)] : [];
         z.gems.push(h, ...pa); await supportsFor(z, h, me); if (me.stop) return null;
