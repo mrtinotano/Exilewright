@@ -135,7 +135,11 @@ const PER_SOCKET = { 'local_all_attributes_+%_per_rune_or_soul_core': 'all_attri
   'local_maximum_life_+%_per_rune_or_soul_core': 'maximum_life_+%', 'local_maximum_mana_+%_per_rune_or_soul_core': 'maximum_mana_+%',
   'local_resist_all_elements_+%_per_rune_or_soul_core': 'base_resist_all_elements_%', 'local_spirit_+_per_rune_or_soul_core': 'base_spirit',
   'local_base_life_regeneration_rate_per_minute_+_per_rune_or_soul_core': 'base_life_regeneration_rate_per_minute' };
-function rolled(item) {   // [{stat: value}] of every mod on the item, with the chosen values
+// worked out once per item as it is (its text as key: an item is edited in place), a copy each time (callers add to it).
+// The build creator asks for the same pieces thousands of times
+const ROLLED = new Map();
+function rolled(item) { const k = JSON.stringify(item); let r = ROLLED.get(k); if (!r) { if (ROLLED.size > 4000) ROLLED.clear(); ROLLED.set(k, r = rolledNow(item)); } return { ...r }; }
+function rolledNow(item) {   // [{stat: value}] of every mod on the item, with the chosen values
   const base = baseOf(item), out = {};
   const add = (stats, vals) => stats.forEach(([id], k) => { out[id] = (out[id] || 0) + (vals?.[k] ?? 0); });
   if (item.fists) { for (const st of Object.values(fistOf(item).fist)) add(st, st.map(x => x[1])); for (const m of fistMods(item)) add(m.stats, m.values); }
@@ -201,7 +205,9 @@ const radLines = (a, lines, code = lang) => !a.radius ? lines : lines.map(l => (
 
 // item's own numbers after its local mods: (base + flat) × (1 + increased%) × (1 + quality%), quality on its own as
 // Path of Building 2 has it (Item.lua: armour, evasion, energy shield and a weapon's physical damage)
-function local(item) {
+const LOCAL = new Map();   // as ROLLED: once per item as it is, a copy each time
+function local(item) { const k = JSON.stringify(item); let r = LOCAL.get(k); if (!r) { if (LOCAL.size > 4000) LOCAL.clear(); LOCAL.set(k, r = localNow(item)); } return { ...r }; }
+function localNow(item) {
   const base = baseOf(item), s = rolled(item), r = {}, F = item.fists, q = F ? 1 : 1 + (item.quality || 0) / 100;
   // Fists of Stone: evasion and energy shield per 2 character levels (1.0; per level before), of its implicits and what its modifiers add to them
   const A = F ? { armour: 0, evasion: (s.local_hand_wraps_evasion_rating_per_2_levels || 0) * Math.floor(F / 2), energy_shield: (s.local_hand_wraps_energy_shield_per_2_levels || 0) * Math.floor(F / 2), 'movement_speed_%': 0 } : base.armour;

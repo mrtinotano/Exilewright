@@ -213,7 +213,7 @@ console.assert(actGem('Unleash').kind === 'active' && actData('Unleash').constan
 // the Cluster Grenade it uses (a skill gem of its own, as PoB2 counts it), at 2% life each
 console.assert(skillStats({ gems: [{ name: 'Virtuous Barrier' }, { name: 'Berserk' }, { name: 'Mortar Cannon' }, { name: 'Cluster Grenade' }] })['maximum_life_+%'] === 14 && skillStats({ gems: [{ name: 'Virtuous Barrier' }, { name: 'Ancestral Warrior Totem' }, { name: 'Orb of Storms' }] })['life_regeneration_rate_+%'] === 25 && !Object.keys(skillStats({ gems: [{ name: 'Berserk' }] })).length, 'Virtuous Barrier Motes');
 const CHAR = SK.character_stats || {};
-const v = (sum, ...ids) => ids.reduce((t, id) => t + (sum[id] || 0), 0);
+const v = (sum, ...ids) => { let t = 0; for (const id of ids) t += sum[id] || 0; return t; };   // a loop: it is asked very often
 const first = (...xs) => xs.find(x => x != null) ?? null;
 
 // A gem as the character uses it: its level with what passives and gear add ("+2 to Level of all Skills with a
@@ -419,7 +419,7 @@ export function character(b, sum) {
   // what the tree gives from one equipped piece's own defences: increased ("from Equipped Helmet / Body Armour"), or
   // another defence per point of it ("+1 to Evasion Rating per 1 Item Armour on Equipped Gloves"), and Armour from the
   // Strength requirements of the boots, gloves and helmet
-  const P = (s, k) => pieceDef(wornItems(b, sum), s, k);   // (the gloves as Fists of Stone with Way of the Stonefist)
+  let WI = null; const P = (s, k) => pieceDef(WI ||= wornItems(b, sum), s, k);   // (the gloves as Fists of Stone with Way of the Stonefist; worked out once)
   const pieceA = P('body', 'armour') * v(sum, 'body_armour_+%') / 100 + P('boots', 'energy_shield') * v(sum, 'armour_+_per_1_boots_energy_shield') + Math.floor(['boots', 'gloves', 'helmet'].reduce((t, s) => t + P(s, 'str'), 0) * v(sum, 'armour_+_from_%_strength_requirements_from_boots_gloves_helmets') / 100);
   const pieceE = P('body', 'evasion') * v(sum, 'body_armour_evasion_rating_+%') / 100 + P('gloves', 'armour') * v(sum, 'evasion_rating_+_per_1_armour_on_gloves') + P('helmet', 'energy_shield') * v(sum, 'evasion_rating_+_per_1_helmet_energy_shield');
   const perEva = v(sum, 'maximum_energy_shield_+1_per_x_body_armour_evasion_rating');
@@ -443,7 +443,7 @@ export function character(b, sum) {
   // accuracy: the increased with the main hand's kind of weapon (one_handed_melee_, bow_, spear_...) and while dual wielding
   const mw = weaponStats(b.items), mwTags = mw ? [...weaponTags(mw), ...(mw.tags || []).includes('ranged') ? [] : ['melee']] : [];
   const accInc = 1 + (inc(sum, 'accuracy_rating_+%', mwTags) + (mw && weaponStats({ weapon: b.items?.offhand }) ? v(sum, 'accuracy_rating_while_dual_wielding_+%') : 0)) / 100;
-  const worn = armourItems(wornItems(b, sum)), blockInc = 1 + (v(sum, 'block_chance_+%') + Math.floor(worn.armour / 100) * v(sum, 'block_chance_+X%_per_100_base_armour_on_armours')) / 100;
+  const worn = armourItems((WI ||= wornItems(b, sum))), blockInc = 1 + (v(sum, 'block_chance_+%') + Math.floor(worn.armour / 100) * v(sum, 'block_chance_+X%_per_100_base_armour_on_armours')) / 100;
   const c = {
     level: lvl, attrs: at, armourEl, deflect,
     // stun / ailment threshold from the gear: the lowest of the helmet's (boots') evasion and armour, a share of the armour
@@ -599,12 +599,12 @@ export function character(b, sum) {
     regrow: sum.base_maximum_fragile_regrowth ? { max: sum.base_maximum_fragile_regrowth, gain: v(sum, 'gain_x_fragile_regrowth_per_second'), life: v(sum, 'life_regeneration_rate_per_minute_%_per_fragile_regrowth'), mana: v(sum, 'mana_regeneration_rate_+%_per_fragile_regrowth'), lose: !!v(sum, 'lose_all_fragile_regrowth_when_hit') } : null,   // Dustbloom
     prowess: v(sum, 'gain_druidic_prowess_per_X_rage_spent'),   // Amor Mandragora
     volCold: v(sum, 'volatility_physical_damage_taken_%_as_cold'),   // Dream Fragments
-    molten: Math.max(0, ...['weapon', 'offhand'].map(k => statsOf(wornItems(b, sum)?.[k])['local_%_chance_to_trigger_molten_shower_on_hit_with_this_weapon_per_25_strength'] || 0)) * Math.floor((at.str || 0) / 25),   // Brutus' Lead Sprinkler: its chance per 25 Strength (a local stat: the weapon's own, not in sum). note: either hand's, whichever hits
+    molten: Math.max(0, ...['weapon', 'offhand'].map(k => statsOf((WI ||= wornItems(b, sum))?.[k])['local_%_chance_to_trigger_molten_shower_on_hit_with_this_weapon_per_25_strength'] || 0)) * Math.floor((at.str || 0) / 25),   // Brutus' Lead Sprinkler: its chance per 25 Strength (a local stat: the weapon's own, not in sum). note: either hand's, whichever hits
     furyGround: v(sum, 'unique_boots_secondary_ground_ignite_while_moving_base_fire_damage_%_of_life'),   // Birth of Fury
     shockTrail: !!sum.unique_boots_secondary_ground_shock_while_moving, holyStill: !!sum.gifts_from_above_consecrated_ground_while_stationary,   // Wake of Destruction, Gifts from Above
     presAggr: !!sum.aggravate_bleeding_on_enemies_when_they_enter_your_presence, killDestroys: !!sum.enemies_explode_on_kill,   // Beetlebite; hand wraps: "Enemies killed by your Hits are destroyed"
-    sparkKill: Object.values(wornItems(b, sum) || {}).some(it => statsOf(it).local_display_triggers_level_x_spark_on_killing_shocked_enemy_with_enemy_location_as_origin), duskVigil: Object.values(wornItems(b, sum) || {}).some(it => statsOf(it).local_display_triggers_level_x_ember_fusillade_on_spell_cast), widowFor: v(sum, 'reserve_life_instead_of_loss_from_damage_for_x_ms') / 1000,   // Earthbound, Widow's Reign
-    corpsewade: Object.values(wornItems(b, sum) || {}).some(it => statsOf(it).local_display_triggers_corpse_cloud_on_12_units_travelled),   // Corpsewade: Trigger Decompose every 1.2 metres travelled
+    sparkKill: Object.values((WI ||= wornItems(b, sum)) || {}).some(it => statsOf(it).local_display_triggers_level_x_spark_on_killing_shocked_enemy_with_enemy_location_as_origin), duskVigil: Object.values((WI ||= wornItems(b, sum)) || {}).some(it => statsOf(it).local_display_triggers_level_x_ember_fusillade_on_spell_cast), widowFor: v(sum, 'reserve_life_instead_of_loss_from_damage_for_x_ms') / 1000,   // Earthbound, Widow's Reign
+    corpsewade: Object.values((WI ||= wornItems(b, sum)) || {}).some(it => statsOf(it).local_display_triggers_corpse_cloud_on_12_units_travelled),   // Corpsewade: Trigger Decompose every 1.2 metres travelled
     totemOnShot: !!sum.totem_only_uses_skill_when_owner_attacks, wardAll: !!sum.sorcery_ward_applies_to_physical_chaos,   // Tactician's Cannons, Ready!; Witchhunter's Ceremonial Ablution
     lastTremor: v(sum, 'last_tremor_duration_ms') / 1000,   // Oracle's Unnamed Heartwood
     lethal: { pct: v(sum, 'consume_%_of_maximum_life_flask_charges_on_bow_attack'), add: v(sum, 'bow_attacks_deal_added_physical_damage_equal_to_x%_of_life_flask_recovery_amount') },   // The Lethal Draw
@@ -660,7 +660,7 @@ export function character(b, sum) {
   // note: a modifier to all elemental resistances is not counted as one to each
   for (const [k, of, to] of [['cold_and_lightning_resist_+_per_equipped_item_with_a_fire_resistance_mod', 'fire', ['cold', 'lightning']], ['fire_and_cold_resist_+_per_equipped_item_with_a_lightning_resistance_mod', 'lightning', ['fire', 'cold']], ['fire_and_lightning_resist_+_per_equipped_item_with_a_cold_resistance_mod', 'cold', ['fire', 'lightning']]]) {
     if (!sum[k]) continue;
-    const n = Object.values(wornItems(b, sum) || {}).filter(it => Object.keys(statsOf(it)).some(id => id.includes(of) && /_resistance_%$/.test(id) && !id.includes('maximum'))).length;
+    const n = Object.values((WI ||= wornItems(b, sum)) || {}).filter(it => Object.keys(statsOf(it)).some(id => id.includes(of) && /_resistance_%$/.test(id) && !id.includes('maximum'))).length;
     for (const e of to) { const r = c.res[e]; r.value += n * sum[k]; r.capped = Math.min(r.value, r.max); }
   }
   // uniques' more Global Evasion Rating and Energy Shield
@@ -2399,7 +2399,8 @@ function ailments(st, sum, finals, tags, flags = new Set()) {
   // the hit's damage that makes its Poison (physical and chaos; Plaguefinger's all of it, the tree's fire, cold or lightning too)
   const poisonFrom = all('all_damage_can_poison') > 0 ? ['physical', 'chaos', 'fire', 'cold', 'lightning'] : ['physical', 'chaos', ...['fire', 'cold', 'lightning'].filter(e => all(`base_${e}_damage_can_poison`) > 0)];
   const skip = /mark_|debuff|_from_ot|from_current_poise|_vs_|against_|_per_|_when_|_while_|_if_|consume/;
-  const more = end => keys.filter(k => !(k in sum) || k in st || k in finals).filter(k => (typeof end === 'string' ? k.endsWith(end) : end.test(k)) && !skip.test(k)).reduce((m, k) => m * (1 + all(k) / 100), 1);
+  const own = keys.filter(k => (!(k in sum) || k in st || k in finals) && !skip.test(k));   // the skill's own stats, filtered once (more is asked often)
+  const more = end => own.filter(k => typeof end === 'string' ? k.endsWith(end) : end.test(k)).reduce((m, k) => m * (1 + all(k) / 100), 1);
   const scale = (incs, end) => (1 + incs.reduce((t, k) => t + all(k), 0) / 100) * more(end);
   const FA = 1 + all('damaging_ailments_deal_damage_+%_faster') / 100, FB = FA + all('faster_burn_%') / 100, FBl = FA + all('faster_bleed_%') / 100, FP = FA + all('faster_poison_%') / 100;   // Fast Acting Toxins (all three), Burnout, Searing Heat (ignites), the tree's faster Poison: damaging ailments deal their damage faster (more a second, over a shorter time)
   // Tactician's Suppressing Fire: more Immobilisation buildup (freeze, electrocute, pin)
