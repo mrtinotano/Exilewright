@@ -1131,6 +1131,7 @@ export function initOpt(el, ctx) {
       why.passes[0] = pass; if (split) why.split = split.saved; split = null;
       if (v < v0 * 1.01) break;
     }
+    why.passes[2] = F(z);   // what they gained, before the Simulator's test trades Balanced for a faster clear
     // a partner the build ends up not needing (what it causes no longer raises Balanced): out
     for (const [n, K] of [...why.partners]) {
       const keep = { gems: z.gems, conds: z.conds }, v0 = f();
@@ -1262,7 +1263,7 @@ export function initOpt(el, ctx) {
     const big = [...z.nodes.filter(id => ['notable', 'keystone'].includes(ctx.N[id]?.type)).map(id => [id, lost({ nodes: z.nodes.filter(n => n !== id) })]),
       ...an.map(id => [id, lost({ ascNodes: z.ascNodes.filter(n => n !== id) })])].filter(x => x[1] > 0).sort((p, q) => q[1] - p[1]).slice(0, 5);
     if (big.length) W.push(t('Key passives (what the build loses without each): {0}.', list(big.map(([id, x]) => `${N(id)} −${pc(x)}`))));
-    if (passes?.[0]) W.push(t('Gone over again {0} times once made (the tree\'s ways shortened and the passives that gave the least, then the gear and the supports): Balanced +{1}.', passes[0], pc(now / passes[1] - 1)));
+    if (passes?.[0]) W.push(t('Gone over again {0} times once made (the tree\'s ways shortened and the passives that gave the least, then the gear and the supports): Balanced +{1}.', passes[0], pc(passes[2] / passes[1] - 1)));
     if (split) W.push(t('{0} in a jewel socket: the tree also grows from another class start, {1} passives fewer on the way.', uniqueName('Split Personality'), split));
     const uniqJ = Object.entries(z.items).filter(([k, it]) => k.startsWith('jewel:') && it?.unique && it.unique !== 'Split Personality').map(([, it]) => it.unique);   // those it has in the end (Split Personality may have taken one's socket)
     if (uniqJ.length) W.push(t('Unique jewels, each in the socket where it gives the most: {0}.', list(uniqJ.map(uniqueName))));
