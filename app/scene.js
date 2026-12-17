@@ -2807,7 +2807,7 @@ export function initScene(el, api) {
     const BY = !S?.src && S?.dmg?.sum || {}, bk = k => 1 + (BY[`support_${k}_charges_gained_+%_final_from_killing_blow`] || 0) / 100;
     killCharges(d, bk);
     if (r === 'rare' || r === 'unique') charmUse('killing_rare_or_unique_enemy');
-    const st = d.st, p = { x: d.pos.x, z: d.pos.z }, frozen = st.freeze > 0 || st.chill > 0 && sheet().chillShatter || S && st.armour > 0 && sheet().brokeShatter, M = d.mark, f = d.fig;
+    const st = d.st, p = { x: d.pos.x, z: d.pos.z }, frozen = !(d.mon.boss && d.stat.rarity === 'unique') && (st.freeze > 0 || st.chill > 0 && sheet().chillShatter || S && st.armour > 0 && sheet().brokeShatter), M = d.mark, f = d.fig;   // Shatter: unique bosses cannot (poe2wiki)
     // Crushing Fear: an enemy it kills is crushed into its shockwave (its part, its secondary radius), more damage and area
     // per the enemy's power (note: the stats say per power of a culled enemy; here of any it kills)
     const CF = S && !S.src && partOf(S, 'CrushingFearNovaPlayer');
