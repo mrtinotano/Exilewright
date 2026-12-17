@@ -11719,7 +11719,7 @@ export function initScene(el, api) {
       if (S.name === 'Resonating Shield') return rshDrum(S);
       const half = coneHalf(S), R = S.R || meleeR(S), c = S.from, a0 = Math.atan2(S.dz, S.dx), ch = S.P.channel;
       if (S.name === 'Engage') return engage(S, R, half);
-      if (S.name === 'Haemorrhage' && !S.stepped) return meleeStep(S, (dx, dz) => K.sweep({ ...S, stepped: true, from: { x: pp.x, z: pp.z }, dx, dz }));   // its step (meleeStep)
+      if (stepR(S) > 0 && !S.stepped && !S.src && !ch) return meleeStep(S, (dx, dz) => K.sweep({ ...S, stepped: true, from: { x: pp.x, z: pp.z }, dx, dz }));   // its step to an enemy past its reach (meleeStep: Haemorrhage, Boneshatter)
       if (S.dmg?.stats?.incinerate_maximum_fuel) incLook(S, R, half);
       else if (S.name === 'Wind Blast') wbGust(c, S.dx, S.dz, R);
       else if (S.name === 'Wing Blast') wgbGust(c, S.dx, S.dz, R, half);
@@ -19469,13 +19469,14 @@ export function initScene(el, api) {
   // enemy, walking to it within its reach (a strike's, a slam's, else a spell's cast range), its toggled buffs on: its
   // skill i over and over, and each of its other skills that leaves something (a plant, Pustules, a cloud, a ground, a
   // curse: an object of its name in the scene, or its effect's duration) used again once that is gone, as a player keeps
-  // them up; until every enemy of the map (app.js testMap) is dead or max seconds pass, you at its start.
+  // them up; until every enemy of the map (app.js testMap) is dead or max seconds pass, you at its start. c: a skill for
+  // its packs (Earthshatter's), skill i on its boss only (-1: i on all)
   // low: the player plays it on Low Life (its condition marked, as Path of Building's): its life no higher than that.
   // Your dungeon, buffs and place are put back after. Its chances the same every time (a seeded Math.random), so two
   // builds are told apart by what they do, not by luck. Each run starts the same: you as you begin (ME0), the clock at 0, no
   // cooldown, particle or buff left from the one before, its buffs on before its monsters are there (a player turns them on
   // before entering the map; a buff takes its use time to come on). ponytail: the skills that last kept up in the order of the build, no other weaving
-  function trial(i, max, map, low) {
+  function trial(i, max, map, low, c = -1) {
     fx.update(1e3);   // the particles left: those the run draws come from the same empty pool (its random numbers with them)
     const R0 = Math.random; let seed = 1, frame = 0; Math.random = () => ((seed = seed * 16807 % 2147483647) - 1) / 2147483646;   // Park-Miller
     // each frame its own seed (its number, hashed): what else draws from Math.random (three.js names each object it makes
@@ -19493,14 +19494,14 @@ export function initScene(el, api) {
     loadDungeon(map); dungeonOn = false; [pp.x, pp.z] = map.start || [0, 0];   // not kept as yours
     stayDead = true;   // the dead stay dead (yours back with your dungeon)
     const last = {}, lasts = (j, e) => { const B = base(j); return B && (objs.some(o => !o.dead && o.name === B.name) || [e.curse, ...e.hexes || []].some(c => c?.name === B.name && c.s > 0) || time - (last[j] ?? -99) < Math.max(1, durOf(B))); };   // its object, its curse on the enemy, its duration
-    const keep = slots().filter(j => { const B = base(j), tg = B ? api.info(B.g).gem?.tags || [] : []; return j !== i && B && !B.P.toggle && !(B.P.stages && B.P.channel) && ['plant', 'duration', 'curse'].some(x => tg.includes(x)); });
+    const keep = slots().filter(j => { const B = base(j), tg = B ? api.info(B.g).gem?.tags || [] : []; return j !== i && j !== c && B && !B.P.toggle && !(B.P.stages && B.P.channel) && ['plant', 'duration', 'curse'].some(x => tg.includes(x)); });
     const shot = p => { const n = Math.ceil(dist(pp, p) / .5); for (let k = 1; k < n; k++) if (wallAt({ x: pp.x + (p.x - pp.x) * k / n, z: pp.z + (p.z - pp.z) * k / n }, .3)) return false; return true; };   // no wall's thickness on the way (inSight is its line)
     let t = 0, j = i, was = null, idle = 0, packs = null; const skip = new Map();   // packs: when the last monster that is not its boss fell   // idle: the seconds its target has gone unhurt (out of reach at a wall's end): then another for 3 s, which moves you round
     for (; base(i) && t < max && dummies.some(e => !e.dead); t += d) {
       const ok = x => !(skip.get(x) > t), e = nearest(pp, 1, ok)[0] || dummies.filter(x => !x.dead && ok(x)).sort((a, b) => dist(a.pos, pp) - dist(b.pos, pp))[0] || dummies.find(x => !x.dead);   // the nearest in sight, else the nearest
       bot = e;
       const due = cd - d * slowed() <= 0;   // step uses the held skill this frame
-      if (due) j = keep.find(k => !lasts(k, e)) ?? i;
+      if (due) j = keep.find(k => !lasts(k, e)) ?? (c >= 0 && base(c) && e.rarity !== 'unique' ? c : i);
       idle = was && was[0] === e && e.life + e.es >= was[1] ? idle + d : 0; was = [e, e.life + e.es]; if (idle > 3) { skip.set(e, t + 3); idle = 0; }
       const S = base(j), R = S.P.melee || S.kind === 'slam' ? strikeR(S) : SIM.castRange;
       goal = dist(e.pos, pp) > R || !shot(e.pos) ? roundWalls(pp, { x: e.pos.x, z: e.pos.z }, SIM.body) : null; held = goal ? null : { i: j, key: null };

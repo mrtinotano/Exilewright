@@ -709,8 +709,8 @@ export function initOpt(el, ctx) {
   // by: what a support is worth to a skill that deals no damage of its own (a Spirit buff, the movement skill)
   // Never one that stops an elemental ailment of g's hits the build counts on (ailKeep: the tree and the gear were made
   // for it; Elemental Focus and Shock); one that would have been taken leaves the ailment in blockedAil, and the build
-  // creator makes the build again without counting it, keeping the one that deals more (runSurprise)
-  let blockedAil = new Set(), lastRun = null;
+  // creator goes over its build again without counting it, keeping the one that deals more (surprise)
+  let blockedAil = new Set();
   async function supportsFor(z, g, me, by) {
     const s0 = skill({ ...g, supports: [] }, z, ctx.sumOf(z)), keepAil = Object.entries(AIL_STATE).filter(([a, [el]]) => s0.hits?.[el]?.[1] > 0 && !s0.ail?.never?.[a] && (!ailKeep || ailKeep.has(a))).map(([a]) => a);
     const stopsAil = L => { const N = keepAil.length ? skill({ ...g, supports: L }, z, ctx.sumOf(z)).ail?.never || {} : {}; return keepAil.filter(a => N[a]); };
@@ -742,7 +742,7 @@ export function initOpt(el, ctx) {
     veil.say(want ? t('Picking a weapon and a class…') : t('Picking a class, a skill and a weapon…'));
     // the skills, and the weapon of their kinds that deals damage to the most of them, the most (on a class start: no tree yet)
     let gs = null, shields = null, weapon = null, D = [];
-    ailKeep = want?.drop ? new Set(Object.keys(AIL_STATE).filter(a => !want.drop.includes(a))) : null; stateMemo.clear(); blockedAil = new Set(); lastRun = null;   // drop: the ailments not counted (runSurprise)
+    ailKeep = null; stateMemo.clear(); blockedAil = new Set();
     const why = { weapons: [], ascs: [], buffs: [], curses: [], partners: [], metas: [] };   // what each choice was made from, for explain()
     const tries = want ? [want.names] : SKILLS.map(x => [Math.random(), x]).sort((p, q) => p[0] - q[0]).map(x => [x[1].name]);
     for (const names of tries) {
@@ -1098,9 +1098,9 @@ export function initOpt(el, ctx) {
     // search spends the points with all of it counted, then the armour, the jewellery and the supports again for the new
     // tree. A pass is kept when it raises Balanced without lacking Spirit, the weapons' attributes, resistances or mana
     // the pass before had; they stop at 3, or at a pass that gains less than 1%. ponytail: 8 leaves a pass
-    let split = splitFor(z);
+    let split = null;
     const dryOf = y => { const s = ctx.sumOf(y); return D.filter(h => { const m = manaOf(y, s, h); return above(m.spend, m.regen + m.leech); }); };
-    why.passes = [0, F(z)];
+    const tune = async () => { split = splitFor(z); why.passes = [0, F(z)];
     for (let pass = 1; pass <= 3 && !me.stop; pass++) {
       veil.say(t('Going over the build again: pass {0} (max. {1})…', pass, 3));
       const v0 = f(), d0 = dryOf(z).length, e0 = resLack(z), snapOf = { nodes: [...z.nodes], attrs: { ...z.attrs }, set1: [...z.set1 || []], set2: [...z.set2 || []], items: structuredClone(z.items), gems: z.gems.map(h => [h.supports, h.sockets]) };
@@ -1131,7 +1131,18 @@ export function initOpt(el, ctx) {
       why.passes[0] = pass; if (split) why.split = split.saved; split = null;
       if (v < v0 * 1.01) break;
     }
-    why.passes[2] = F(z);   // what they gained, before the Simulator's test trades Balanced for a faster clear
+    why.passes[2] = F(z); };   // what they gained, before the Simulator's test trades Balanced for a faster clear
+    await tune(); if (me.stop) return null;
+    // a support left out because it stops an ailment the build counts on (blockedAil): the build gone over again from here
+    // without counting that ailment, its skills' supports picked again (that one free to take) and the passes again; kept
+    // when it deals more (the tree and the gear made for the ailment are what the passes redo)
+    if (blockedAil.size) {
+      const k0 = ailKeep, v0 = F(z), was = { ...z, items: structuredClone(z.items), gems: [...z.gems] }, sup = z.gems.map(h => [h.supports, h.sockets]), w0 = { ...why };
+      ailKeep = new Set(Object.keys(AIL_STATE).filter(a => !blockedAil.has(a) && (!k0 || k0.has(a)))); stateMemo.clear();
+      for (const h of D) { await supportsFor(z, h, me); if (me.stop) return null; }
+      await tune(); if (me.stop) return null;
+      if (!above(F(z), v0)) { for (const k of Object.keys(z)) if (!(k in was)) delete z[k]; Object.assign(z, was); z.gems.forEach((h, i) => { [h.supports, h.sockets] = sup[i]; }); Object.assign(why, w0); ailKeep = k0; stateMemo.clear(); }
+    }
     // a partner the build ends up not needing (what it causes no longer raises Balanced): out
     for (const [n, K] of [...why.partners]) {
       const keep = { gems: z.gems, conds: z.conds }, v0 = f();
@@ -1142,32 +1153,38 @@ export function initOpt(el, ctx) {
     // the Simulator's test (ctx.trial, app.js trialOf: the seconds g takes to clear the test map, its packs and its boss): a
     // player makes a build that clears the packs as well as it kills the bosses, and the calculation weighs one enemy. For
     // each skill listed, the support that adds the least in place of the one whose test is the fastest,
-    // of the 12 that keep the most of its Balanced (70% at least); then each buff the same way, within the Spirit; kept when
+    // of the 3 that keep the most of its Balanced (70% at least); then each buff the same way, within the Spirit; kept when
     // the test is 3% faster and the mana still lasts, or the build dies fewer times in it (the map's modifiers are the
     // hardest: app.js trialOf). Faster: its packs and its boss each count, by the geometric mean of their seconds (10%
     // faster at clearing is worth 10% faster at the boss; on the total the boss's seconds outweighed what clears, a
-    // Herald's). ponytail: one support and one buff swapped at a time, the test with g held
+    // Herald's). A test stops at half as long again as the best one (what is slower than that cannot win; one that cannot
+    // use its skill ran the whole 3 minutes). ponytail: one support and one buff swapped at a time, the test with g held
     const pace = r => Math.sqrt(r.packs * Math.max(r.boss, 1 / 30));   // the boss: at least a frame. A run that cleared nothing (a skill it cannot pay: Scouring Flame with no Runic Ward) is all of its seconds, not a boss of none
-    const trialRun = () => ctx.trial?.(z, z.gems.indexOf(g)) || null, better = (r, o) => r?.map > 0 && (r.deaths < o.deaths || r.deaths === o.deaths && pace(r) < pace(o) * .97);
+    const els = ['cold', 'lightning', 'fire'].filter(e => skill(g, z, ctx.sumOf(z)).hits?.[e]?.[1] > 0);
+    let n = 0, packer = null; const N = 1 + els.length + D.filter(h => h.supports.length).length * 3 + 3 + why.buffs.length * 4;   // the most tests it runs, shown as it goes
+    const trialRun = () => { const r = ctx.trial?.(z, z.gems.indexOf(g), r0 && !r0.deaths ? Math.min(180, r0.map * 1.5) : 180, z.gems.indexOf(packer)) || null; veil.say(`${t('Testing the build on the Simulator\'s test map…')} ${++n}/${Math.max(n, N)}`); return r; }, better = (r, o) => r?.map > 0 && (r.deaths < o.deaths || r.deaths === o.deaths && pace(r) < pace(o) * .97);
     let r0 = null; const swaps = [];
     if (ctx.trial && !me.stop) { veil.say(t('Testing the build on the Simulator\'s test map…')); await breath(); r0 = trialRun(); }
     // a player's element focus (poe.ninja: Ice Shot with Herald of Ice 99%, Freezing Mark 88%): for each element g hits with,
     // its Herald (a payoff: what that element's ailment kills set off) and its Mark (more buildup of that ailment) tried
     // together, the Herald in the Spirit of the buff whose loss costs the least Balanced, kept by the same test. Before the
     // supports, so theirs are tried with it (Ice Bite). ponytail: the Mark with no supports of its own; the gear is not redone
-    for (const el of r0 ? ['cold', 'lightning', 'fire'].filter(e => skill(g, z, ctx.sumOf(z)).hits?.[e]?.[1] > 0) : []) {
+    const gems0 = z.gems, why0 = why.buffs;   // each element tried from the same build: one focus, not a Herald and a Mark of each
+    let focus = null;
+    for (const el of r0 ? els : []) {
       const of = k => x => (x.tags || []).includes(k) && x.tags.includes(el) && !z.gems.some(y => y.name === x.name) && usable(z, x.name);
       const H = BUFFS.find(of('herald')), M = Object.values(GEM).find(x => x.source === 'gem_cutting' && x.kind === 'active' && of('mark')(x));
       if (!H) continue;
-      const was = z.gems, sum = ctx.sumOf(z), add = [H, M].filter(Boolean).map(x => fitted(z, gemOf(x.name), sum)), d0 = dryOf(z).length;
+      const was = z.gems = gems0, sum = ctx.sumOf(z), add = [H, M].filter(Boolean).map(x => fitted(z, gemOf(x.name), sum)), d0 = dryOf(z).length;
       let out = ''; z.gems = [...was, ...add];
       if (roomOf(z) < 0) { let tv = -1; for (const [n] of why.buffs) { z.gems = [...was.filter(y => y.name !== n), ...add]; const v = roomOf(z) >= 0 ? f() : -1; if (v > tv) { tv = v; out = n; } }
         z.gems = [...was.filter(y => y.name !== out), ...add]; }
       const r = roomOf(z) >= 0 && dryOf(z).length <= d0 ? trialRun() : null;
-      if (better(r, r0)) { r0 = r; swaps.push([out, add.map(h => h.name)]); why.buffs = [...why.buffs.filter(x => x[0] !== out), [H.name, 'trial']]; }
-      else z.gems = was;
+      if (better(r, focus?.r || r0)) focus = { r, gems: z.gems, swap: [out, add.map(h => h.name)], buffs: [...why0.filter(x => x[0] !== out), [H.name, 'trial']] };
+      z.gems = was;
       await breath(); if (me.stop) return null;
     }
+    if (focus) { z.gems = focus.gems; r0 = focus.r; swaps.push(focus.swap); why.buffs = focus.buffs; }
     for (const h of r0 ? D : []) {
       const sum = ctx.sumOf(z), v0 = balOf(z, sum, h), d0 = dryOf(z).length; if (!h.supports.length || !(v0 > 0)) continue;
       const i = h.supports.map((_, j) => [j, balOf(z, sum, { ...h, supports: h.supports.filter((_, k) => k !== j) })]).sort((p, q) => q[1] - p[1])[0][0];
@@ -1177,10 +1194,24 @@ export function initOpt(el, ctx) {
       const fits = now => now.every(n => fitsGem(GEM[n], types.map(ts => new Set([...ts, ...now.flatMap(m => m === n ? [] : GEM[m].adds || [])]))));
       const capOk = c => !B.cap || !c || B.cap[c] - rest.filter(n => colour(GEM[n]) === c).length >= 1, at = n => h.supports.map((x, k) => k === i ? n : x);
       const cands = B.fit.filter(n => n !== h.supports[i] && GEM[n] && !fam.has(n) && !GEM[n].family.some(x => fam.has(x)) && fits([...rest, n]) && capOk(colour(GEM[n])))
-        .map(n => [n, balOf(z, sum, { ...h, supports: at(n) })]).filter(([, v]) => v >= .7 * v0).sort((p, q) => q[1] - p[1]).slice(0, 12);
+        .map(n => [n, balOf(z, sum, { ...h, supports: at(n) })]).filter(([, v]) => v >= .7 * v0).sort((p, q) => q[1] - p[1]).slice(0, 3);
       const was = h.supports; let top = null;
       for (const [n] of cands) { h.supports = at(n); const r = dryOf(z).length <= d0 ? trialRun() : null; h.supports = was; if (better(r, top?.[1] || r0)) top = [n, r]; await breath(); if (me.stop) return null; }
       if (top) { swaps.push([was[i], top[0]]); h.supports = at(top[0]); r0 = top[1]; }
+    }
+    // a skill for the packs, as players pair one with the skill for the bosses (poe.ninja: Earthshatter with Boneshatter):
+    // of the area skills the weapon in hand can use, the 3 that deal the most, each with its supports, used in the test on
+    // the packs (g on the boss), kept the same way. ponytail: set I's weapon only; its mana is the test's to run out of
+    if (r0 && !me.stop) {
+      const sum = ctx.sumOf(z), C = SKILLS.filter(x => (x.tags || []).includes('area') && !z.gems.some(y => y.name === x.name) && usable(z, x.name))
+        .map(x => { const h = fitted(z, gemOf(x.name), sum); return [h, dps(z, h)]; }).filter(([, v]) => v > 0).sort((p, q) => q[1] - p[1]).slice(0, 3);
+      let top = null;
+      for (const [h] of C) {
+        z.gems.push(h); await supportsFor(z, h, me); if (me.stop) return null;
+        packer = h; const r = trialRun(); packer = null; z.gems.pop(); if (better(r, top?.r || r0)) top = { h, r };
+        await breath(); if (me.stop) return null;
+      }
+      if (top) { z.gems.push(top.h); packer = top.h; r0 = top.r; why.clear = top.h.name; }
     }
     for (const [n] of r0 ? [...why.buffs] : []) {
       const i = z.gems.findIndex(h => h.name === n), old = z.gems[i], sum = ctx.sumOf(z), v0 = f(), d0 = dryOf(z).length;
@@ -1191,7 +1222,7 @@ export function initOpt(el, ctx) {
       for (const [h] of opts) { z.gems.push(h); if (roomOf(z) >= 0 && dryOf(z).length <= d0) set.push(h); else z.gems.pop(); }
       const vs = f(); z.gems = z.gems.filter(h => !set.includes(h)); z.gems.splice(i, 0, old);
       let top = null;
-      for (const H of [...opts.map(([h]) => [h]), ...set.length > 1 && vs >= .7 * v0 ? [set] : []]) {
+      for (const H of [...opts.slice(0, 3).map(([h]) => [h]), ...set.length > 1 && vs >= .7 * v0 ? [set] : []]) {   // the 3 that keep the most, and the set
         z.gems.splice(i, 1, ...H); const r = trialRun(); z.gems.splice(i, H.length, old); if (better(r, top?.[1] || r0)) top = [H, r]; await breath(); if (me.stop) return null; }
       if (top) { const [H] = top; z.gems.splice(i, 1, ...H); r0 = top[1]; swaps.push([n, H.map(h => h.name)]);
         why.buffs = why.buffs.flatMap(x => x[0] === n ? H.map(h => [h.name, 'trial']) : [x]); }
@@ -1206,13 +1237,12 @@ export function initOpt(el, ctx) {
     const held = [...new Set(D.flatMap(h => statesOf(z, sum, h)))];
     z.conds = { ...Object.fromEntries(held.map(k => [k, true])), ...z.conds };
     z.notes = explain(z, { ...why, gs, D, g, F, pick, dry, held });
-    lastRun = { blocked: [...blockedAil], score: F(z), names: gs.map(h => h.name) };
     for (const h of z.gems) { delete h.sub; delete h.all; }
     return z;
   }
   // what the build creator made and why, in the build's notes: how it plays, and each choice with the numbers it was made
   // by (the planner's: damage × toughness, Balanced, as the searches weigh it)
-  function explain(z, { weapons, ascs, buffs, curses = [], partners = [], metas = [], passes, split, gs, D, g, F, pick, dry, held = [], trial = null }) {
+  function explain(z, { weapons, ascs, buffs, curses = [], partners = [], metas = [], passes, split, gs, D, g, F, pick, dry, held = [], trial = null, clear = null }) {
     const sum = ctx.sumOf(z), asc = ctx.ascs.find(a => a.name === z.asc), cls = tn(asc.class_names) || asc.class, name = n => tn(GEM[n]);
     const now = F(z), lost = y => now > 0 ? (now - F({ ...z, ...y })) / now : 0;   // what the build loses without something
     const pc = x => fmt(x * 100, Math.abs(x) < .01 ? 1 : 0) + '%', N = id => tn(ctx.N[id]), list = L => L.join(', ');
@@ -1244,6 +1274,7 @@ export function initOpt(el, ctx) {
     if (trial) { const { r, swaps } = trial, sec = x => fmt(x, x < 10 ? 1 : 0);
       P.push(t('Simulator test on {0} ({1} monsters, its boss among them, area level {2}, with every modifier of a tier {3} waystone at its strongest): cleared in {4} s.', r.foes.name, r.foes.n, r.foes.level, r.foes.tier, sec(r.map)));
       if (r.packs < r.map) P.push(t('Its packs in {0} s, its boss in {1} s.', sec(r.packs), sec(r.map - r.packs)));
+      if (clear) P.push(t('Use {0} on the packs and {1} on the bosses: the build clears the test map faster.', name(clear), name(g.name)));
       if (r.deaths) P.push(t('It died {0} times in that test: its defences do not hold up on the hardest maps.', r.deaths));
       if (swaps.length) P.push(t('Changed after that test (it clears faster or dies less): {0}.', list(swaps.map(([a, b]) => `${a ? name(a) + ' → ' : '+ '}${[b].flat().map(name).join(' + ')}`)))); }
     P.push(t('Character: {0}.', list(['life', 'es', 'armour', 'evasion', 'res', 'move'].map(k => [k, score(k, z, sum)]).filter(([, v]) => v > 0).map(([k, v]) => `${t(OBJECTIVES[k].label)} ${fmt(v, 0)}${OBJECTIVES[k].unit || ''}`))));
@@ -1288,9 +1319,6 @@ export function initOpt(el, ctx) {
     try {
       await new Promise(r => setTimeout(r, 30));   // the veil gets on screen first
       for (let i = 0; i < (want ? 1 : 5) && !z && !me.stop; i++) z = await surprise(me, veil, want);
-      // a support it left out because it stops an ailment the tree and the gear count on: the build made again without
-      // counting that ailment (the support free to take), the one that deals more kept
-      const R = lastRun; if (z && R.blocked.length && !me.stop) { const y = await surprise(me, veil, { names: R.names, pick: want ? want.pick : z.asc, subs: want?.subs, drop: R.blocked }); if (y && lastRun.score > R.score) z = y; }
     } finally { veil.remove(); }
     if (me.stop) return;
     if (z) ctx.add(z);   // the new build saved and open

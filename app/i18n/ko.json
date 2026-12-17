@@ -1236,5 +1236,6 @@
  "It died {0} times in that test: its defences do not hold up on the hardest maps.": "이 테스트에서 {0}번 사망: 가장 어려운 지도에서는 방어가 버티지 못합니다.",
  "Search modifier…": "속성 검색…",
  "Changed after that test (it clears faster or dies less): {0}.": "그 테스트 후 변경 (더 빨리 처치하거나 덜 사망): {0}.",
- "Its packs in {0} s, its boss in {1} s.": "무리는 {0}초, 보스는 {1}초."
+ "Its packs in {0} s, its boss in {1} s.": "무리는 {0}초, 보스는 {1}초.",
+ "Use {0} on the packs and {1} on the bosses: the build clears the test map faster.": "무리에는 {0}, 보스에는 {1}을(를) 사용하세요: 빌드가 테스트 지도를 더 빨리 정리합니다."
 }

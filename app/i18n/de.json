@@ -1236,5 +1236,6 @@
  "It died {0} times in that test: its defences do not hold up on the hardest maps.": "Bei diesem Test ist der Charakter {0}-mal gestorben: Seine Verteidigung hält auf den schwersten Karten nicht stand.",
  "Search modifier…": "Modifikator suchen…",
  "Changed after that test (it clears faster or dies less): {0}.": "Nach diesem Test geändert (räumt schneller oder stirbt seltener): {0}.",
- "Its packs in {0} s, its boss in {1} s.": "Die Gruppen in {0} s, der Boss in {1} s."
+ "Its packs in {0} s, its boss in {1} s.": "Die Gruppen in {0} s, der Boss in {1} s.",
+ "Use {0} on the packs and {1} on the bosses: the build clears the test map faster.": "Setzt {0} gegen die Gruppen und {1} gegen die Bosse ein: Der Build räumt die Testkarte schneller."
 }
