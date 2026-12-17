@@ -347,7 +347,7 @@ export function initOpt(el, ctx) {
   const slotName = (b, s) => s.startsWith('jewel:') ? `${t('Jewel')} · ${t('socket {0}', ctx.sockets(b).map(String).indexOf(s.slice(6)) + 1)}` : t(SLOTS[s]);
   const likeNow = sel => S.how === 'like' || OWN.test(sel.slot);
   function gearSel(b) {
-    const slot = gearSlots(b).includes(S.slot) ? S.slot : 'weapon', classes = slotClasses(slot).filter(c => CATEGORY[c]), mine = classOf(b.items?.[slot]);
+    const slot = gearSlots(b).includes(S.slot) ? S.slot : 'weapon', classes = slotClasses(slot, ctx.sumOf(b).keystone_giants_blood).filter(c => CATEGORY[c]), mine = classOf(b.items?.[slot]);
     return { slot, classes, cls: classes.includes(S.cls[slot]) ? S.cls[slot] : classes.includes(mine) ? mine : classes[0] };
   }
   const valueOf = (b, g, key) => items => { const z = { ...b, items }; return g || !OBJECTIVES[key].skill ? score(key, z, ctx.sumOf(z), g) : null; };

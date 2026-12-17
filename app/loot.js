@@ -10,7 +10,7 @@ import { t, esc, fmt, tn, lang, locale, cap } from './i18n.js';
 import { OBJECTIVES, score, whyNot } from './optimize.js';
 import { GEM } from './skills.js';
 import { gemName } from './calc.js';
-import { SLOTS, slotOpen, parseItem, itemView, gearStats, offhandFits, classOf, propText, modDiff } from './items.js';
+import { SLOTS, slotOpen, parseItem, itemView, gearStats, offhandFits, classOf, propText, modDiff, GIANT_ONE_HAND } from './items.js';
 import { shownLines } from './stats.js';
 import { diff, impactText } from './impact.js';
 import { priceOf, priceUnid, priceBulk, exchangeOf, priceGem, priceWay, gemOf, wayOf, bulkOf, leagues, siteLink, TradeError } from './trade.js';
@@ -55,7 +55,7 @@ export function initLoot(el, ctx) {
     const old = gear[slot] || null;
     if (old && JSON.stringify({ ...old, name: undefined }) === JSON.stringify(item)) return { slot, old, kind: 'on', nums: [], rows: [], gain: 0 };
     const a = { ...b, items: gear }, sa = ctx.sumOf(a), next = { ...gear, [slot]: item };
-    if (slot === 'weapon' && next.offhand && !offhandFits(item, next.offhand, sa.keystone_giants_blood)) delete next.offhand;   // it takes both hands
+    if (slot === 'weapon' && next.offhand && !offhandFits(item, next.offhand, sa.keystone_giants_blood, sa.can_equip_staff_with_focus)) delete next.offhand;   // it takes both hands
     const z = { ...b, items: next }, sz = ctx.sumOf(z);
     const two = key => [[a, sa], [z, sz]].map(([x, s]) => whyNot(key, x, s, g) ? null : score(key, x, s, g));
     const nums = [], named = (key, label) => OBJECTIVES[key]?.skill && g ? `${t(label)} (${gemName(g)})` : label;   // a skill's number says which skill
@@ -92,8 +92,9 @@ export function initLoot(el, ctx) {
   function verdict(e) {
     const b = ctx.build(), g = skillOf(b), gear = gearOf(b), sum = ctx.sumOf(b), giant = sum.keystone_giants_blood;
     // with no skill to say which weapons the build uses, a weapon is only compared with one of its own kind
-    const fits = s => s === 'offhand' ? offhandFits(gear.weapon, e.r.item, giant) : s !== 'weapon' || g || !gear.weapon || classOf(gear.weapon) === classOf(e.r.item);
-    const slots = e.r.slots.includes('jewel') ? ctx.sockets().map(j => 'jewel:' + j.id) : e.r.slots.filter(s => SLOTS[s] && slotOpen(s, sum) && fits(s));
+    const fits = s => s === 'offhand' ? offhandFits(gear.weapon, e.r.item, giant, sum.can_equip_staff_with_focus) : s !== 'weapon' || g || !gear.weapon || classOf(gear.weapon) === classOf(e.r.item);
+    const own = giant && GIANT_ONE_HAND.test(classOf(e.r.item)) ? [...e.r.slots, 'offhand'] : e.r.slots;   // Giant's Blood: a two-handed axe, mace or sword in the off hand too
+    const slots = own.includes('jewel') ? ctx.sockets().map(j => 'jewel:' + j.id) : own.filter(s => SLOTS[s] && slotOpen(s, sum) && fits(s));
     return slots.map(slot => rate(b, g, gear, slot, e.r.item)).sort((p, q) => RANK[q.kind] - RANK[p.kind] || q.gain - p.gain);
   }
 
@@ -129,7 +130,7 @@ export function initLoot(el, ctx) {
     const r = parseItem(text);
     const msg = !r ? t('That is not item text, or the planner does not have its base.') : r.unidentified ? t('That item is not identified yet: identify it and copy it again.')
       // modifiers are read in English and in the page's language only
-      : lang === 'en' && !/^Rarity:/m.test(text) ? t('The game is in another language: set the planner to the same one (Settings) to read its modifiers.') : '';
+      : lang === 'en' && !/^Rarity:/m.test(text) && /^-{4,}$/m.test(text) ? t('The game is in another language: set the planner to the same one (Settings) to read its modifiers.') : '';
     if (msg) return say({ kind: 'none', title: 'Exilewright', lines: [msg] });
     const e = { r }; last = e;
     // nothing marked as worn yet: start from the build's equipment (an imported character's), not from this item

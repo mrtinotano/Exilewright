@@ -792,7 +792,7 @@ export function rollable(name) {
 }
 export const basesFor = slot => D.bases.filter(b => b.slots.includes(slotType(slot)));   // every base a slot can hold (the Optimizer's Surprise me!)
 export const uniquesFor = slot => UNIQUES.filter(u => baseOf(u)?.slots.includes(slotType(slot))).map(u => u.name);   // every unique a slot can hold (the build creator's)
-export const slotClasses = slot => [...new Set(D.bases.filter(b => b.slots.includes(slotType(slot))).map(b => b.class))];
+export const slotClasses = (slot, giant) => [...new Set(D.bases.filter(b => b.slots.includes(slotType(slot)) || giant && slot === 'offhand' && GIANT_ONE_HAND.test(b.class)).map(b => b.class))];   // giant: Giant's Blood's two-handed ones in the off hand too
 // Which stat each number of a modifier's lines is: the one with that range, as shown (reduced: negated; per second:
 // stored per minute...). -> [{ hash, at: [{ k (index in stats), scale (shown / stored) } | null per number shown] }]
 const SHOWN_AS = [1, -1, 1 / 60, -1 / 60, 1 / 100, -1 / 100, 1 / 10, 1 / 1000], partsOf = new Map();
