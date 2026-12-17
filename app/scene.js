@@ -19486,7 +19486,7 @@ export function initScene(el, api) {
     const safe = f => { try { f(); } catch (e) { if (e.message !== lastErr) { lastErr = e.message; console.error('scene:', e); } } };   // as the loop does
     const fresh = () => { for (const k in me) delete me[k]; Object.assign(me, JSON.parse(ME0)); Object.keys(tog).forEach(untoggle);
       for (const k in trigReady) delete trigReady[k]; fields.static.length = fields.rift.length = crystals.length = used.length = reloads.length = 0; cd = rollCd = facing = 0; castAt = -9; spdC = { at: -99, v: 0 }; cullHL = { at: -99, S: null };   // and the caches kept by the clock
-      for (const o of [rains, auraD, chanAt, chan0, chanInf, fus, clips, cdReady, castK]) for (const k in o) delete o[k]; merging.clear(); wolfSlots.clear(); ffs.clear(); };   // cooldowns, cast times, bolts, channels
+      for (const o of [rains, auraD, chanAt, chan0, chanInf, fus, clips, cdReady, castK]) for (const k in o) delete o[k]; merging.clear(); wolfSlots.clear(); ffs.clear(); };   // cooldowns, cast times, bolts, channels. ponytail: by name; a new table of the scene's that outlives a run goes here too, or runs differ again
     dungeonOn = false; [...walls].forEach(dropWall); wipe(); cache.clear(); shC.at = -99; fresh(); time = 0; safe(reset); pp.x = pp.z = 0; goal = held = null;
     try {
     for (const j of toggles()) { press(j); for (let k = 0; k < 150 && !tog[base(j).name]; k++) tick(); }   // on before the map: at most 5 s each

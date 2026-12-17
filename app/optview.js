@@ -1146,7 +1146,7 @@ export function initOpt(el, ctx) {
     // hardest: app.js trialOf). Faster: its packs and its boss each count, by the geometric mean of their seconds (10%
     // faster at clearing is worth 10% faster at the boss; on the total the boss's seconds outweighed what clears, a
     // Herald's). ponytail: one support and one buff swapped at a time, the test with g held
-    const pace = r => Math.sqrt(r.packs * Math.max(r.map - r.packs, 1 / 30));   // the boss: at least a frame
+    const pace = r => Math.sqrt(r.packs * Math.max(r.boss, 1 / 30));   // the boss: at least a frame. A run that cleared nothing (a skill it cannot pay: Scouring Flame with no Runic Ward) is all of its seconds, not a boss of none
     const trialRun = () => ctx.trial?.(z, z.gems.indexOf(g)) || null, better = (r, o) => r?.map > 0 && (r.deaths < o.deaths || r.deaths === o.deaths && pace(r) < pace(o) * .97);
     let r0 = null; const swaps = [];
     if (ctx.trial && !me.stop) { veil.say(t('Testing the build on the Simulator\'s test map…')); await breath(); r0 = trialRun(); }
