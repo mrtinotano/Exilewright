@@ -1161,10 +1161,21 @@ export function initOpt(el, ctx) {
     // use its skill ran the whole 3 minutes). ponytail: one support and one buff swapped at a time, the test with g held
     const pace = r => Math.sqrt(r.packs * Math.max(r.boss, 1 / 30));   // the boss: at least a frame. A run that cleared nothing (a skill it cannot pay: Scouring Flame with no Runic Ward) is all of its seconds, not a boss of none
     const els = ['cold', 'lightning', 'fire'].filter(e => skill(g, z, ctx.sumOf(z)).hits?.[e]?.[1] > 0);
-    let n = 0, packer = null; const N = 1 + els.length + D.filter(h => h.supports.length).length * 3 + 3 + why.buffs.length * 4;   // the most tests it runs, shown as it goes
+    let n = 0, packer = null; const N = 1 + els.length + D.filter(h => h.supports.length).length * 3 + 3 + why.buffs.length * 4 + why.partners.length;   // the most tests it runs, shown as it goes
     const trialRun = () => { const r = ctx.trial?.(z, z.gems.indexOf(g), r0 && !r0.deaths ? Math.min(180, r0.map * 1.5) : 180, z.gems.indexOf(packer)) || null; veil.say(`${t('Testing the build on the Simulator\'s test map…')} ${++n}/${Math.max(n, N)}`); return r; }, better = (r, o) => r?.map > 0 && (r.deaths < o.deaths || r.deaths === o.deaths && pace(r) < pace(o) * .97);
     let r0 = null; const swaps = [];
     if (ctx.trial && !me.stop) { veil.say(t('Testing the build on the Simulator\'s test map…')); await breath(); r0 = trialRun(); }
+    // a partner the test clears as fast without (and dies no more): out, as players keep their buttons few (no trap from
+    // weapon set II for a Boneshatter's Freeze when it does not clear faster for it). ponytail: one the test does not use
+    // (scene.js trial keeps up plants, durations and curses) always goes
+    for (const [p, K] of r0 ? [...why.partners] : []) {
+      const keep = { gems: z.gems, conds: z.conds };
+      z.gems = z.gems.filter(h => h.name !== p); z.conds = Object.fromEntries(Object.entries(z.conds || {}).filter(([k]) => !K.includes(k)));
+      const r = trialRun();
+      if (r && r.deaths <= r0.deaths && !better(r0, r)) { r0 = r; why.partners = why.partners.filter(x => x[0] !== p); why.dropped = [...why.dropped || [], p]; } else Object.assign(z, keep);
+      await breath(); if (me.stop) return null;
+    }
+    if (z.swap && !z.gems.some(h => h.wset === 2)) { delete z.swap; for (const h of z.gems) delete h.wset; }   // set II's skill left: its weapon too
     // a player's element focus (poe.ninja: Ice Shot with Herald of Ice 99%, Freezing Mark 88%): for each element g hits with,
     // its Herald (a payoff: what that element's ailment kills set off) and its Mark (more buildup of that ailment) tried
     // together, the Herald in the Spirit of the buff whose loss costs the least Balanced, kept by the same test. Before the
@@ -1242,7 +1253,7 @@ export function initOpt(el, ctx) {
   }
   // what the build creator made and why, in the build's notes: how it plays, and each choice with the numbers it was made
   // by (the planner's: damage × toughness, Balanced, as the searches weigh it)
-  function explain(z, { weapons, ascs, buffs, curses = [], partners = [], metas = [], passes, split, gs, D, g, F, pick, dry, held = [], trial = null, clear = null }) {
+  function explain(z, { weapons, ascs, buffs, curses = [], partners = [], metas = [], passes, split, gs, D, g, F, pick, dry, held = [], trial = null, clear = null, dropped = [] }) {
     const sum = ctx.sumOf(z), asc = ctx.ascs.find(a => a.name === z.asc), cls = tn(asc.class_names) || asc.class, name = n => tn(GEM[n]);
     const now = F(z), lost = y => now > 0 ? (now - F({ ...z, ...y })) / now : 0;   // what the build loses without something
     const pc = x => fmt(x * 100, Math.abs(x) < .01 ? 1 : 0) + '%', N = id => tn(ctx.N[id]), list = L => L.join(', ');
@@ -1275,6 +1286,7 @@ export function initOpt(el, ctx) {
       P.push(t('Simulator test on {0} ({1} monsters, its boss among them, area level {2}, with every modifier of a tier {3} waystone at its strongest): cleared in {4} s.', r.foes.name, r.foes.n, r.foes.level, r.foes.tier, sec(r.map)));
       if (r.packs < r.map) P.push(t('Its packs in {0} s, its boss in {1} s.', sec(r.packs), sec(r.map - r.packs)));
       if (clear) P.push(t('Use {0} on the packs and {1} on the bosses: the build clears the test map faster.', name(clear), name(g.name)));
+      if (dropped.length) P.push(t('Left out after that test (it clears as fast without, with fewer buttons): {0}.', list(dropped.map(name))));
       if (r.deaths) P.push(t('It died {0} times in that test: its defences do not hold up on the hardest maps.', r.deaths));
       if (swaps.length) P.push(t('Changed after that test (it clears faster or dies less): {0}.', list(swaps.map(([a, b]) => `${a ? name(a) + ' → ' : '+ '}${[b].flat().map(name).join(' + ')}`)))); }
     P.push(t('Character: {0}.', list(['life', 'es', 'armour', 'evasion', 'res', 'move'].map(k => [k, score(k, z, sum)]).filter(([, v]) => v > 0).map(([k, v]) => `${t(OBJECTIVES[k].label)} ${fmt(v, 0)}${OBJECTIVES[k].unit || ''}`))));
