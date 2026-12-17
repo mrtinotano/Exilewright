@@ -19470,7 +19470,8 @@ export function initScene(el, api) {
   // skill i over and over, and each of its other skills that leaves something (a plant, Pustules, a cloud, a ground, a
   // curse: an object of its name in the scene, or its effect's duration) used again once that is gone, as a player keeps
   // them up; until every enemy of the map (app.js testMap) is dead or max seconds pass, you at its start. c: a skill for
-  // its packs (Earthshatter's), skill i on its boss only (-1: i on all)
+  // its packs (Earthshatter's), skill i on its boss only (-1: i on all). A skill out of the charges it needs (Eviscerate's
+  // Frenzy) gives way to the build's skill that gains them (Engage), as a player builds them up
   // low: the player plays it on Low Life (its condition marked, as Path of Building's): its life no higher than that.
   // Your dungeon, buffs and place are put back after. Its chances the same every time (a seeded Math.random), so two
   // builds are told apart by what they do, not by luck. Each run starts the same: you as you begin (ME0), the clock at 0, no
@@ -19501,7 +19502,10 @@ export function initScene(el, api) {
       const ok = x => !(skip.get(x) > t), e = nearest(pp, 1, ok)[0] || dummies.filter(x => !x.dead && ok(x)).sort((a, b) => dist(a.pos, pp) - dist(b.pos, pp))[0] || dummies.find(x => !x.dead);   // the nearest in sight, else the nearest
       bot = e;
       const due = cd - d * slowed() <= 0;   // step uses the held skill this frame
-      if (due) j = keep.find(k => !lasts(k, e)) ?? (c >= 0 && base(c) && e.rarity !== 'unique' ? c : i);
+      if (due) { j = keep.find(k => !lasts(k, e)) ?? (c >= 0 && base(c) && e.rarity !== 'unique' ? c : i); const P = base(j).P;
+        if (P.needsCharges && P.spend.length && !P.spend.some(k => charges[k] > 0)) { j = slots().find(k => P.spend.includes(base(k)?.P.gain)) ?? j;
+          const pa = base(j).dmg?.stats?.consume_parry_debuff_on_hit_to_gain_X_frenzy_charges && slots().find(k => base(k)?.P.kind === 'parry');   // Engage's: from a Parried enemy only, so Parry it first
+          if (pa != null && !(time < (e.parried?.until ?? -1))) j = pa; } }
       idle = was && was[0] === e && e.life + e.es >= was[1] ? idle + d : 0; was = [e, e.life + e.es]; if (idle > 3) { skip.set(e, t + 3); idle = 0; }
       const S = base(j), R = S.P.melee || S.kind === 'slam' ? strikeR(S) : SIM.castRange;
       goal = dist(e.pos, pp) > R || !shot(e.pos) ? roundWalls(pp, { x: e.pos.x, z: e.pos.z }, SIM.body) : null; held = goal ? null : { i: j, key: null };

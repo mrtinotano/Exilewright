@@ -1238,5 +1238,7 @@
  "Changed after that test (it clears faster or dies less): {0}.": "Cambiado tras esa prueba (limpia más rápido o muere menos): {0}.",
  "Its packs in {0} s, its boss in {1} s.": "Los grupos en {0} s, el jefe en {1} s.",
  "Use {0} on the packs and {1} on the bosses: the build clears the test map faster.": "Usa {0} contra los grupos y {1} contra los jefes: la build despeja antes el mapa de prueba.",
- "Left out after that test (it clears as fast without, with fewer buttons): {0}.": "Quitado tras esa prueba (despeja igual de rápido sin él, con menos botones): {0}."
+ "Left out after that test (it clears as fast without, with fewer buttons): {0}.": "Quitado tras esa prueba (despeja igual de rápido sin él, con menos botones): {0}.",
+ "Use {0} to gain the {1} {2} needs.": "Usa {0} para ganar las {1} que necesita {2}.",
+ "Use {0} on an enemy, then {1} on it, to gain the {2} {3} needs.": "Usa {0} contra un enemigo y luego {1} contra él para ganar las {2} que necesita {3}."
 }

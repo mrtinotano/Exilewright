@@ -392,19 +392,21 @@ const testLevel = () => (sceneCfg.map && MAP.tiers[sceneCfg.map.tier - 1]?.level
 // the seconds its skill i takes to clear it, one not cleared in 3 minutes at the rate it went ({ map, packs: when its
 // packs had fallen (all of it if they did not), boss: the seconds after (all of it too if its packs did not fall), deaths, foes: the map's name, its monsters, their level }). Synchronous: the open build is back before anything else runs.
 // Its monsters and you have every modifier of a waystone of the tier below the highest, each at its strongest roll (the
-// endgame's hardest maps, asked 2026-12-16; not its ground, laid in the Simulator's room and not on the test map)
+// endgame's hardest maps, asked 2026-12-16; not its ground, laid in the Simulator's room and not on the test map). They
+// attack, as in a map, whatever the Simulator's Enemies attack is set to (its deaths count, and Parry needs their hits)
 function trialOf(b, i, max = 180, c = -1) {   // c: a skill for its packs (scene.js trial)
   const L = MAP.tiers.at(-1)?.level || 1, M = testMap(L), tier = MAP.tiers.length - 1;
   if (!M || !scene3d) return null;
   const was = sceneCfg.map, W = { tier, mods: Object.fromEntries(MAP.mods.filter(m => !m.radius && rollOf(m, tier)).map(m => [m.id, topRoll(m, tier)])) };
   trialB = b; dmgCache.clear(); useMap(W);
-  const set = { items: { ...b.items }, swap: b.swap && { ...b.swap }, wset: b.wset };   // the scene swaps weapon sets as it uses a skill of the other
+  const set = { items: { ...b.items }, swap: b.swap && { ...b.swap }, wset: b.wset }, fight = sceneCfg.fight;   // the scene swaps weapon sets as it uses a skill of the other
+  sceneCfg.fight = true;
   try {
     const r = scene3d.trial(i, max, M, !!b.conds?.LowLife, c);
     const map = r.left ? r.t / Math.max(.01, 1 - r.left) : r.t;
     return { map, packs: r.packs ?? map, boss: r.packs == null ? map : map - r.packs, deaths: r.deaths, foes: { name: M.name, n: M.foes.length, level: L, tier } };
   } finally { Object.assign(b, set); if (set.swap === undefined) delete b.swap; if (set.wset === undefined) delete b.wset;   // the build as it came: its set in hand
-    trialB = null; useMap(was); scene3d.remap(); dmgCache.clear(); }   // remap: your enemies, back before, take your map again
+    sceneCfg.fight = fight; trialB = null; useMap(was); scene3d.remap(); dmgCache.clear(); }   // remap: your enemies, back before, take your map again
 }
 function renderSceneSkills() {
   const b = B(), sum = treeSum(), on = scene3d?.selected();

@@ -12,7 +12,7 @@ import { SLOTS, baseOf, classOf, slotClasses, slotOpen, flaskOf, flaskLabel, wea
 import { diff, impactHtml, impactList } from './impact.js';
 import { K as MON_K } from './enemies.js';
 import { stored, put, ask } from './settings.js';
-import { SIM } from './skillfx.js';
+import { SIM, profile } from './skillfx.js';
 import { CATEGORY, SEARCH_SLOTS, STATUS, CURRENCY, MONEY, wanted, withIds, findGear, findLike, findBetter, leagues, weighted, siteQuery, listingQuery } from './trade.js';
 
 const KEY = 'poe2opt';
@@ -1165,6 +1165,23 @@ export function initOpt(el, ctx) {
     const trialRun = () => { const r = ctx.trial?.(z, z.gems.indexOf(g), r0 && !r0.deaths ? Math.min(180, r0.map * 1.5) : 180, z.gems.indexOf(packer)) || null; veil.say(`${t('Testing the build on the Simulator\'s test map…')} ${++n}/${Math.max(n, N)}`); return r; }, better = (r, o) => r?.map > 0 && (r.deaths < o.deaths || r.deaths === o.deaths && pace(r) < pace(o) * .97);
     let r0 = null; const swaps = [];
     if (ctx.trial && !me.stop) { veil.say(t('Testing the build on the Simulator\'s test map…')); await breath(); r0 = trialRun(); }
+    // a skill that needs charges to be used (Eviscerate: Frenzy Charges) with none of the build's skills gaining them: of
+    // the skills the weapon in hand can use that gain them, the 3 that deal the most, each with its supports, tried in the
+    // test (scene.js trial uses it when the charges run out) and the fastest kept, as players take Engage for Eviscerate.
+    // One that gains them from Parried enemies only (Engage) comes with Parry, which the test uses on the enemy first
+    const P0 = profile(GEM[g.name]);
+    if (r0 && P0.needsCharges && P0.spend.length && !z.gems.some(h => P0.spend.includes(profile(GEM[h.name]).gain))) {
+      const sum = ctx.sumOf(z), C = SKILLS.filter(x => P0.spend.includes(profile(x).gain) && !z.gems.some(y => y.name === x.name) && usable(z, x.name))
+        .map(x => { const h = fitted(z, gemOf(x.name), sum); return [h, dps(z, h)]; }).sort((p, q) => q[1] - p[1]).slice(0, 3);
+      let top = null; const PA = SKILLS.find(x => profile(x).kind === 'parry' && usable(z, x.name));
+      for (const [h] of C) {
+        const pa = PA && skill(h, z, sum).stats?.consume_parry_debuff_on_hit_to_gain_X_frenzy_charges && !z.gems.some(y => profile(GEM[y.name]).kind === 'parry') ? [gemOf(PA.name)] : [];
+        z.gems.push(h, ...pa); await supportsFor(z, h, me); if (me.stop) return null;
+        const r = trialRun(); z.gems.splice(-1 - pa.length); if (better(r, top?.r || r0)) top = { h, pa, r };
+        await breath(); if (me.stop) return null;
+      }
+      if (top) { z.gems.push(top.h, ...top.pa); r0 = top.r; why.gains = [top.h.name, top.pa[0]?.name]; }
+    }
     // a partner the test clears as fast without (and dies no more): out, as players keep their buttons few (no trap from
     // weapon set II for a Boneshatter's Freeze when it does not clear faster for it). ponytail: one the test does not use
     // (scene.js trial keeps up plants, durations and curses) always goes
@@ -1253,7 +1270,7 @@ export function initOpt(el, ctx) {
   }
   // what the build creator made and why, in the build's notes: how it plays, and each choice with the numbers it was made
   // by (the planner's: damage × toughness, Balanced, as the searches weigh it)
-  function explain(z, { weapons, ascs, buffs, curses = [], partners = [], metas = [], passes, split, gs, D, g, F, pick, dry, held = [], trial = null, clear = null, dropped = [] }) {
+  function explain(z, { weapons, ascs, buffs, curses = [], partners = [], metas = [], passes, split, gs, D, g, F, pick, dry, held = [], trial = null, clear = null, dropped = [], gains = null }) {
     const sum = ctx.sumOf(z), asc = ctx.ascs.find(a => a.name === z.asc), cls = tn(asc.class_names) || asc.class, name = n => tn(GEM[n]);
     const now = F(z), lost = y => now > 0 ? (now - F({ ...z, ...y })) / now : 0;   // what the build loses without something
     const pc = x => fmt(x * 100, Math.abs(x) < .01 ? 1 : 0) + '%', N = id => tn(ctx.N[id]), list = L => L.join(', ');
@@ -1285,6 +1302,8 @@ export function initOpt(el, ctx) {
     if (trial) { const { r, swaps } = trial, sec = x => fmt(x, x < 10 ? 1 : 0);
       P.push(t('Simulator test on {0} ({1} monsters, its boss among them, area level {2}, with every modifier of a tier {3} waystone at its strongest): cleared in {4} s.', r.foes.name, r.foes.n, r.foes.level, r.foes.tier, sec(r.map)));
       if (r.packs < r.map) P.push(t('Its packs in {0} s, its boss in {1} s.', sec(r.packs), sec(r.map - r.packs)));
+      if (gains) { const k = profile(GEM[gains[0]]).gain, c = chargeName(k[0].toUpperCase() + k.slice(1));
+        P.push(gains[1] ? t('Use {0} on an enemy, then {1} on it, to gain the {2} {3} needs.', name(gains[1]), name(gains[0]), c, name(g.name)) : t('Use {0} to gain the {1} {2} needs.', name(gains[0]), c, name(g.name))); }
       if (clear) P.push(t('Use {0} on the packs and {1} on the bosses: the build clears the test map faster.', name(clear), name(g.name)));
       if (dropped.length) P.push(t('Left out after that test (it clears as fast without, with fewer buttons): {0}.', list(dropped.map(name))));
       if (r.deaths) P.push(t('It died {0} times in that test: its defences do not hold up on the hardest maps.', r.deaths));
