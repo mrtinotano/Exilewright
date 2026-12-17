@@ -1235,5 +1235,6 @@
  "Crest Shields": "紋章盾",
  "It died {0} times in that test: its defences do not hold up on the hardest maps.": "在該測試中死亡 {0} 次：其防禦在最困難的地圖上撐不住。",
  "Search modifier…": "搜尋詞綴…",
- "Changed after that test (it clears faster or dies less): {0}.": "該測試後變更（清怪更快或死亡更少）：{0}。"
+ "Changed after that test (it clears faster or dies less): {0}.": "該測試後變更（清怪更快或死亡更少）：{0}。",
+ "Its packs in {0} s, its boss in {1} s.": "怪物群 {0} 秒，首領 {1} 秒。"
 }

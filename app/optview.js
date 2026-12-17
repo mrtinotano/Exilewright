@@ -1143,8 +1143,11 @@ export function initOpt(el, ctx) {
     // each skill listed, the support that adds the least in place of the one whose test is the fastest,
     // of the 12 that keep the most of its Balanced (70% at least); then each buff the same way, within the Spirit; kept when
     // the test is 3% faster and the mana still lasts, or the build dies fewer times in it (the map's modifiers are the
-    // hardest: app.js trialOf). ponytail: one support and one buff swapped at a time, the test with g held
-    const trialRun = () => ctx.trial?.(z, z.gems.indexOf(g)) || null, better = (r, o) => r?.map > 0 && (r.deaths < o.deaths || r.deaths === o.deaths && r.map < o.map * .97);
+    // hardest: app.js trialOf). Faster: its packs and its boss each count, by the geometric mean of their seconds (10%
+    // faster at clearing is worth 10% faster at the boss; on the total the boss's seconds outweighed what clears, a
+    // Herald's). ponytail: one support and one buff swapped at a time, the test with g held
+    const pace = r => Math.sqrt(r.packs * Math.max(r.map - r.packs, 1 / 30));   // the boss: at least a frame
+    const trialRun = () => ctx.trial?.(z, z.gems.indexOf(g)) || null, better = (r, o) => r?.map > 0 && (r.deaths < o.deaths || r.deaths === o.deaths && pace(r) < pace(o) * .97);
     let r0 = null; const swaps = [];
     if (ctx.trial && !me.stop) { veil.say(t('Testing the build on the Simulator\'s test map…')); await breath(); r0 = trialRun(); }
     for (const h of r0 ? D : []) {
@@ -1222,6 +1225,7 @@ export function initOpt(el, ctx) {
       P.push(t('Use {0} too: it causes what the build counts on ({1}){2}. It is ticked in the Conditions of the Skills tab.', name(n), list(stateTerms(K).length ? stateTerms(K) : K.map(k => termOf(k.replace(/^enemy:|^#/, '')))), x > 0 ? ` +${pc(x)}` : '')); }
     if (trial) { const { r, swaps } = trial, sec = x => fmt(x, x < 10 ? 1 : 0);
       P.push(t('Simulator test on {0} ({1} monsters, its boss among them, area level {2}, with every modifier of a tier {3} waystone at its strongest): cleared in {4} s.', r.foes.name, r.foes.n, r.foes.level, r.foes.tier, sec(r.map)));
+      if (r.packs < r.map) P.push(t('Its packs in {0} s, its boss in {1} s.', sec(r.packs), sec(r.map - r.packs)));
       if (r.deaths) P.push(t('It died {0} times in that test: its defences do not hold up on the hardest maps.', r.deaths));
       if (swaps.length) P.push(t('Changed after that test (it clears faster or dies less): {0}.', list(swaps.map(([a, b]) => `${name(a)} → ${[b].flat().map(name).join(' + ')}`)))); }
     P.push(t('Character: {0}.', list(['life', 'es', 'armour', 'evasion', 'res', 'move'].map(k => [k, score(k, z, sum)]).filter(([, v]) => v > 0).map(([k, v]) => `${t(OBJECTIVES[k].label)} ${fmt(v, 0)}${OBJECTIVES[k].unit || ''}`))));
