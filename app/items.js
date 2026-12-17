@@ -718,13 +718,15 @@ export function offhandFits(weapon, off, giant, staffFocus) {
   if (!w) return true;
   if (staffTakesFocus(weapon, staffFocus) && isFocus(off)) return true;
   if (quiver || w.tags.includes('bow')) return quiver && w.tags.includes('bow');
-  return !bothHands(weapon, giant);
+  return !bothHands(weapon, giant) && !bothHands(off, giant);
 }
 // a weapon that takes both hands (the game shows it in the off hand too): two-handed, not a bow (it holds a quiver), and
 // not one Giant's Blood holds in one hand
 const staffTakesFocus = (weapon, staffFocus) => !!staffFocus && classOf(weapon) === 'Staves';
+export const GIANT_ONE_HAND = /^Two Hand (Axes|Maces|Swords)$/;   // the two-handed weapons Giant's Blood holds in one hand, either hand
 export const bothHands = (weapon, giant) => { const w = baseOf(weapon);
-  return !!w?.tags.includes('twohand') && !w.tags.includes('bow') && !(giant && /^Two Hand (Axes|Maces|Swords)$/.test(w.class)); };
+  return !!w?.tags.includes('twohand') && !w.tags.includes('bow') && !(giant && GIANT_ONE_HAND.test(w.class)); };
+console.assert((G => offhandFits(G, G, true) && !offhandFits(G, G, false) && !offhandFits({ base: 'Simple Dagger' }, G, false) && offhandFits({ base: 'Simple Dagger' }, G, true))({ base: 'Felled Greatclub' }), "Giant's Blood: a two-handed mace in either hand");
 // Weapon sets (the game's I and II): the set not in use waits in b.swap (its weapon and off hand) and b.wset is the one
 // in use; switching trades them, so everything else only ever sees the set in hand
 export const isQuiver = it => baseOf(it)?.class === 'Quivers', isFocus = it => baseOf(it)?.class === 'Foci';
@@ -1045,8 +1047,8 @@ export function initItems(el, getReal, changed, jewelSockets, snapOf0, tree, tra
   const giant = () => tree().keystone_giants_blood || Object.values(getBuild().items || {}).some(it => uHas(it, 'can_wield_2h_axe_sword_mace_in_one_hand')), staffFocus = () => tree().can_equip_staff_with_focus;   // Giant's Blood, Instruments of Power
   // Waistgate: a life or mana flask in either flask slot
   const eitherFlask = () => uHas(getBuild().items?.belt, 'life_and_mana_flasks_can_be_equipped_in_either_slot'), FLASKS = ['flask1', 'flask2'];
-  const slotsOf = b => eitherFlask() && FLASKS.includes(b?.slots?.[0]) ? FLASKS : b?.slots || [];
-  const listOf = slot => sqOn() && (slot === 'weapon' || slot === 'offhand') ? lists[slot].filter(o => (slot === 'weapon' ? SQ_WEAPON : SQ_OFF).test(o.c)) : eitherFlask() && FLASKS.includes(slot) ? [...lists.flask1, ...lists.flask2] : lists[slotType(slot)];
+  const slotsOf = b => eitherFlask() && FLASKS.includes(b?.slots?.[0]) ? FLASKS : giant() && GIANT_ONE_HAND.test(b?.class) ? [...b.slots, 'offhand'] : b?.slots || [];
+  const listOf = slot => sqOn() && (slot === 'weapon' || slot === 'offhand') ? lists[slot].filter(o => (slot === 'weapon' ? SQ_WEAPON : SQ_OFF).test(o.c)) : eitherFlask() && FLASKS.includes(slot) ? [...lists.flask1, ...lists.flask2] : slotType(slot) === 'offhand' && giant() ? [...lists.offhand, ...lists.weapon.filter(o => GIANT_ONE_HAND.test(o.c))] : lists[slotType(slot)];
   const open = s => sqOn() ? SQ_SLOTS.includes(s) : slotOpen(s, s === 'ring3' && tree());   // the build's stats only asked for the slot that needs them
   const types = [...Object.keys(SLOTS), 'jewel'];
   // base / unique picker per slot type: uniques first, in the game's unique colour, each with its art. tell: what tells a
