@@ -16,8 +16,9 @@ const TAU = Math.PI * 2, ease = k => 1 - (1 - k) ** 3;
 const keys = (P, k) => { let i = 1; while (i < P.length - 1 && P[i][0] < k) i++; const [t0, v0] = P[i - 1], [t1, v1] = P[i]; return v0 + (v1 - v0) * Math.min(1, Math.max(0, (k - t0) / (t1 - t0 || 1))); };
 
 // ---------- textures (drawn once on canvases: white shapes with alpha, tinted by the materials)
+// drawn on the CPU (willReadFrequently): a GPU reset (a driver update) wipes a canvas the GPU holds, and the floor went black
 function tex(w, h, draw, repeat) {
-  const c = document.createElement('canvas'); c.width = w; c.height = h; draw(c.getContext('2d'), w, h);
+  const c = document.createElement('canvas'); c.width = w; c.height = h; draw(c.getContext('2d', { willReadFrequently: true }), w, h);
   const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4;
   if (repeat) { t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(repeat, repeat); }
   return t;
@@ -294,7 +295,7 @@ export function createFx(scene) {
     text(p, str, c = '#ffffff', size = .42) {
       const key = str + c; let e = fx.texts.get(key);
       if (!e) {
-        const cv = document.createElement('canvas'), g = cv.getContext('2d'), font = 'bold 40px Georgia, serif';
+        const cv = document.createElement('canvas'), g = cv.getContext('2d', { willReadFrequently: true }), font = 'bold 40px Georgia, serif';
         g.font = font; cv.width = Math.ceil(g.measureText(str).width) + 20; cv.height = 54;
         g.font = font; g.textBaseline = 'middle'; g.lineWidth = 7; g.strokeStyle = '#000'; g.lineJoin = 'round'; g.strokeText(str, 10, 28); g.fillStyle = c; g.fillText(str, 10, 28);
         const tx = new THREE.CanvasTexture(cv); tx.colorSpace = THREE.SRGBColorSpace;
@@ -610,7 +611,7 @@ function lifePlate(g, y, w) {
     plate,
     // life / es = fractions left (null hides the bar); loss = its Blood Loss, a fraction of its life
     draw({ life = null, es = null, loss = 0 }) {
-      const c = cv.getContext('2d'); c.clearRect(0, 0, W, H);
+      const c = cv.getContext('2d', { willReadFrequently: true }); c.clearRect(0, 0, W, H);
       const bar = (y, h, k, col) => {
         c.fillStyle = 'rgba(0,0,0,.78)'; c.fillRect(68, y, 120, h); c.fillStyle = col; c.fillRect(69, y + 1, 118 * Math.max(0, Math.min(1, k)), h - 2);
         c.strokeStyle = '#3a3020'; c.lineWidth = 1; c.strokeRect(68.5, y + .5, 120, h);

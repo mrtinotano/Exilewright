@@ -3111,7 +3111,7 @@ export function initScene(el, api) {
     const N = 256, cv = Object.assign(document.createElement('canvas'), { width: N, height: N }), img = new Image();
     fx.T[key] = new THREE.CanvasTexture(cv);
     img.onload = () => {
-      const g = cv.getContext('2d'); g.drawImage(img, 0, 0, N, N); const d = g.getImageData(0, 0, N, N), D = d.data;
+      const g = cv.getContext('2d', { willReadFrequently: true }); g.drawImage(img, 0, 0, N, N); const d = g.getImageData(0, 0, N, N), D = d.data;
       for (let i = 0; i < N * N; i++) {
         const u = (Math.hypot((i % N) / N * 2 - 1, (i / N | 0) / N * 2 - 1) - 1 + w) / w, m = u < 0 || u > 1 ? 0 : u < .35 ? u / .35 : (1 - u) / .65;
         D[i * 4] = D[i * 4 + 2] = D[i * 4 + 3] = D[i * 4 + 1] = D[i * 4 + 1] * m;   // its noise (green) through the band
@@ -3125,7 +3125,7 @@ export function initScene(el, api) {
   // the share i of n of a circle, white in black: a Purity's part of the ring (its alpha map)
   function sectorTex(n, i) {
     const key = `sector${n}_${i}`; if (fx.T[key]) return fx.T[key];
-    const N = 64, cv = Object.assign(document.createElement('canvas'), { width: N, height: N }), g = cv.getContext('2d');
+    const N = 64, cv = Object.assign(document.createElement('canvas'), { width: N, height: N }), g = cv.getContext('2d', { willReadFrequently: true });
     g.fillStyle = '#000'; g.fillRect(0, 0, N, N); g.fillStyle = '#fff'; g.beginPath(); g.moveTo(N / 2, N / 2); g.arc(N / 2, N / 2, N, i * TAU / n, (i + 1) * TAU / n); g.fill();
     return fx.T[key] = new THREE.CanvasTexture(cv);
   }
@@ -9536,7 +9536,7 @@ export function initScene(el, api) {
   let twistTex = null;
   function twistWisps() {
     if (twistTex) return twistTex;
-    const cv = document.createElement('canvas'); cv.width = 128; cv.height = 256; const g = cv.getContext('2d');
+    const cv = document.createElement('canvas'); cv.width = 128; cv.height = 256; const g = cv.getContext('2d', { willReadFrequently: true });
     g.filter = 'blur(4px)';
     for (let i = 0; i < 16; i++) {
       const x = rnd(128), y = rnd(256), l = rnd(60, 140), gr = g.createLinearGradient(x, y, x + l, y - l * .35);
@@ -12595,7 +12595,7 @@ export function initScene(el, api) {
   let whirlTex = null;
   function whirlSwirl() {   // streaks of wind curving round a centre, more of them towards the rim
     if (whirlTex) return whirlTex;
-    const cv = document.createElement('canvas'); cv.width = cv.height = 256; const g = cv.getContext('2d');
+    const cv = document.createElement('canvas'); cv.width = cv.height = 256; const g = cv.getContext('2d', { willReadFrequently: true });
     g.filter = 'blur(1.5px)'; g.lineCap = 'round';
     for (let i = 0; i < 22; i++) {
       const r = 128 * Math.sqrt(rnd(.08, .95)), a = rnd(TAU);
@@ -15392,7 +15392,7 @@ export function initScene(el, api) {
       boom(); shake = Math.max(shake, .25);
       fx.ring(p, R * .2, R, HWF.glow, 1, { a: .4 });
       // its column: two open cylinders of upright flame streaks (the scene's texture), up from the ground in 0.15 s, turning
-      HWF.tex ||= (() => { const cv = document.createElement('canvas'); cv.width = 128; cv.height = 256; const g2 = cv.getContext('2d');
+      HWF.tex ||= (() => { const cv = document.createElement('canvas'); cv.width = 128; cv.height = 256; const g2 = cv.getContext('2d', { willReadFrequently: true });
         for (let i = 0; i < 70; i++) { const x = rnd(128), h = rnd(80, 256), gr = g2.createLinearGradient(0, 256, 0, 256 - h); gr.addColorStop(0, 'rgba(255,255,255,.9)'); gr.addColorStop(1, 'rgba(255,255,255,0)'); g2.fillStyle = gr; g2.fillRect(x, 256 - h, rnd(2, 9), h); }
         const tx = new THREE.CanvasTexture(cv); tx.wrapS = THREE.RepeatWrapping; return tx; })();
       HWF.tube ||= new THREE.CylinderGeometry(.7, 1, 1, 20, 1, true).translate(0, .5, 0);
