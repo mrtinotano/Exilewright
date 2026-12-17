@@ -1,8 +1,8 @@
 // Equipment: bases, implicits and affixes from poe2_data/available/items.json (game tables + .it tag inheritance).
 // Local stats (local_*) only change the item they are on; everything else is summed into the character.
-import { t, esc, tn, lang, fmt, KW } from './i18n.js';
+import { t, esc, tn, lang, fmt, KW, fold } from './i18n.js';
 import { statLines, statLinesEn, nameLines, NAMES, ITEM } from './stats.js';
-import { diff, byGain, impactHtml, impactLine, impactList, impactText } from './impact.js';
+import { diff, byGain, impactHtml, impactLine, impactList } from './impact.js';
 
 const D = await fetch('poe2_data/available/items.json').then(r => r.json());
 const BASE = Object.fromEntries(D.bases.map(b => [b.name, b]));
@@ -1057,22 +1057,17 @@ export function initItems(el, getReal, changed, jewelSockets, snapOf0, tree, tra
   const pickList = (slot, q = '') => { q = q.trim().toLowerCase();
     return listOf(slot).filter(o => !q || o.key.includes(q)).map(o => o.html + '</span></li>').join('') || `<li class="note">${t('No results')}</li>`; };
   // a candidate's gains are a whole calculation of the build: worked out only for what is looked at, one at a time (the
-  // page answers between two of them): a saved item while it is in sight, what each affix to add would change once the
-  // pointer or the focus is on their list. The bases and uniques to pick show none: they are several hundred a slot
+  // page answers between two of them): a saved item while it is in sight. The affixes to add, the bases and uniques to
+  // pick show none: hundreds of them, and the skills each one changes made the list too wide to read
   const todo = new Set(); let timer = 0;
   const fillOne = s => {
-    if (s.dataset.stash != null) { const i = +s.dataset.stash, it = (getBuild().stash || [])[i], to = it && whereTo(it); s.outerHTML = to ? impactLine(gain(to, it, 'stash' + i), 3) : ''; }
-    else { const slot = s.parentElement.dataset.slot, it = getBuild().items?.[slot], a = AFFIX[s.value]; delete s.dataset.add; if (!it || !a) return;
-      const does = impactText(gain(slot, { ...it, mods: [...it.mods || [], { id: a.id, values: fixVals(a.stats) }] }, '+' + a.id)); if (does) s.textContent += ' → ' + does; }
+    const i = +s.dataset.stash, it = (getBuild().stash || [])[i], to = it && whereTo(it); s.outerHTML = to ? impactLine(gain(to, it, 'stash' + i), 3) : '';
   };
   const next = () => { timer = 0; const [s] = todo; if (!s || el.hidden) return todo.clear();
     todo.delete(s); if (s.isConnected) fillOne(s);
     timer = setTimeout(next); };
   const inSight = new IntersectionObserver(es => { for (const e of es) e.isIntersecting ? todo.add(e.target) : todo.delete(e.target); timer ||= setTimeout(next); });
   function fillGains() { todo.clear(); inSight.disconnect(); for (const s of el.querySelectorAll('[data-stash]')) inSight.observe(s); }
-  for (const k of ['pointerover', 'focusin']) el.addEventListener(k, e => { if (e.target.dataset.act !== 'add') return;
-    for (const o of e.target.querySelectorAll('[data-add]')) todo.add(o);
-    timer ||= setTimeout(next); });
 
   // the sockets of an item (it.socketed): a list of what goes in its class (runes, soul cores, idols... by kind) for each,
   // with what it gives there; and with Runic Meridians the rune tattoos for its slot (b.chakra)
@@ -1139,8 +1134,8 @@ export function initItems(el, getReal, changed, jewelSockets, snapOf0, tree, tra
     return `<section class="item"><h3>${title} <button data-slot="${slot}" data-act="copy" title="${t('Copy the item as text (Path of Building, trade sites)')}">⧉</button> <button data-slot="${slot}" data-act="clear">✕</button></h3>
       <div class="tip ${rarity}"><div class="head">${uniq ? `${esc(tn(uniq))}<br>${esc(tn(base))}` : esc(tn(base))}</div>
         <div class="body"><div class="prop">${esc(base.class)} · ${t('level {0}', base.level)}</div>${reqs}${normal}${props}${impl ? '<hr>' + impl : ''}${expl ? '<hr>' + expl : ''}${fist}${socks}
-        ${options.length ? `<hr><select data-slot="${slot}" data-act="add"><option value="">${uniq ? '+ ' + t('Desecrated') : t('+ Affix ({0}/{1} P, {2}/{1} S)', count('prefix'), MAX_AFFIX, count('suffix'))}</option>${options.map(a => {
-          return `<option value="${a.id}" data-add>${a.affix === 'prefix' ? 'P' : 'S'} ${t('lv {0}', a.level)}${a.desecrated ? ' · ' + t('Desecrated') : ''} · ${esc(radLines(a, statLines(Object.fromEntries(a.stats.map(([id, lo, hi]) => [id, hi])))).join(' / '))}</option>`; }).join('')}</select>` : ''}
+        ${options.length ? `<hr><input type="search" class="affind" data-slot="${slot}" data-act="affind" placeholder="${t('Search modifier…')}" autocomplete="off"><select data-slot="${slot}" data-act="add"><option value="">${uniq ? '+ ' + t('Desecrated') : t('+ Affix ({0}/{1} P, {2}/{1} S)', count('prefix'), MAX_AFFIX, count('suffix'))}</option>${options.map(a => {
+          return `<option value="${a.id}">${a.affix === 'prefix' ? 'P' : 'S'} ${t('lv {0}', a.level)}${a.desecrated ? ' · ' + t('Desecrated') : ''} · ${esc(radLines(a, statLines(Object.fromEntries(a.stats.map(([id, lo, hi]) => [id, hi])))).join(' / '))}</option>`; }).join('')}</select>` : ''}
       </div></div>${(R => { const C = condOf(rest, getBuild().items, R); return (R.length || !C.length ? impactHtml(t('What this item adds'), R) : '') + C.map(([k, X]) => impactHtml(t('What this item adds') + ' · ' + t('If this holds: {0}', k), X)).join(''); })(diff(without, now))}${!sqOn() && trade?.can(slot) ? `<div class="imp likebuy"><div class="imph">${t('Gear on the trade site')}</div>
         <div class="likelines"><small>${t('Modifiers it must have, at least as high as yours')}</small>${priceLines(it).filter(l => l.varies && l.text).map(l => { const k = String(l.hash ?? 'd:' + l.en);
           return `<label><input type="checkbox" data-act="likeline" data-k="${esc(k)}"${buy.skip.has(k) ? '' : ' checked'}> ${esc(l.text)}</label>`; }).join('')}</div><div class="likerow"><label>${t('Price up to')} <input type="number" min="0" data-act="likemax" value="${esc(buy.max)}" placeholder="—"></label>
@@ -1252,6 +1247,9 @@ export function initItems(el, getReal, changed, jewelSockets, snapOf0, tree, tra
   el.addEventListener('input', e => {
     const t = e.target;
     if (t.dataset.act === 'filter') el.querySelector(`.picklist[data-slot="${t.dataset.slot}"]`).innerHTML = pickList(t.dataset.slot, t.value);
+    if (t.dataset.act === 'affind') { const q = fold(t.value.trim()), S = t.nextElementSibling;   // the affixes to add: those with what is typed, as an open list
+      for (const o of [...S.options].slice(1)) o.hidden = q && !fold(o.text).includes(q);
+      S.size = q ? Math.max(2, Math.min(12, [...S.options].filter(o => !o.hidden).length)) : 0; }
     if (t.dataset.act === 'paste' && t.value.trim()) paste(t.value);
   });
   const put = (slot, it) => wear(getBuild(), slot, it, giant(), staffFocus());
@@ -1275,6 +1273,7 @@ export function initItems(el, getReal, changed, jewelSockets, snapOf0, tree, tra
   }
   el.addEventListener('change', e => {
     const t = e.target, items = getBuild().items ||= {}, slot = t.dataset.slot;
+    if (t.dataset.act === 'affind') return;
     if (t.dataset.act === 'likemax') { buy.max = t.value; return; }
     if (t.dataset.act === 'likecur') { buy.cur = t.value; return; }
     if (['likebase', 'likelvl', 'likeattr'].includes(t.dataset.act)) { buy[t.dataset.act.slice(4)] = t.checked; return; }

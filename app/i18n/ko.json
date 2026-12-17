@@ -1234,5 +1234,6 @@
  "Traps": "덫",
  "Targes": "타지",
  "Crest Shields": "문양 방패",
- "It died {0} times in that test: its defences do not hold up on the hardest maps.": "이 테스트에서 {0}번 사망: 가장 어려운 지도에서는 방어가 버티지 못합니다."
+ "It died {0} times in that test: its defences do not hold up on the hardest maps.": "이 테스트에서 {0}번 사망: 가장 어려운 지도에서는 방어가 버티지 못합니다.",
+ "Search modifier…": "속성 검색…"
 }

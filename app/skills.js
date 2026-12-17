@@ -34,6 +34,11 @@ function gemLines(name, level) {
 const descOf = G => G['description_' + lang] || G.description || '';
 // what a support does in words: the game's description, else Path of Building's reading of its stats (English)
 export const supportText = S => kwPlain(descOf(S)) || SK.supports?.[S.name]?.text || '';
+// a gem's tags, in the gem's order, as it shows them
+const tagsOf = G => (G.shown_tags || []).map(k => GTAGS[k]).filter(Boolean).map(x => kwHtml(x['name_' + lang] || x.name)).join(', ');
+// a support's info window (app.js gemTip: data-stip), as the game's support gem tooltip: name, tags, what it does, its stat lines
+export const supportTip = S => { const d = descOf(S), L = gemLines(S.name, 1), pob = !d && SK.supports?.[S.name]?.text;
+  return `<div class="th">${esc(tn(S))}<small>${tagsOf(S)}</small></div>${d || pob ? `<div class="gd">${d ? kwHtml(d) : esc(pob)}</div>` : ''}${L.length ? `<div class="tb">${L.map(esc).join('<br>')}</div>` : ''}`; };
 const DTYPE = { physical: 'Physical Damage', fire: 'Fire Damage', cold: 'Cold Damage', lightning: 'Lightning Damage', chaos: 'Chaos Damage' };
 
 // the conditions of the skill's bonuses (calc.js out.when) the player can say hold, one row each with the lines that need
@@ -102,7 +107,7 @@ function details(g, b, sum, geo, view) {
       ['Elemental Resistances', T.res.fire + '%'], ['Chaos Resistance', T.res.chaos + '%'],
     ] : [],
   };
-  const tags = (G.shown_tags || []).map(k => GTAGS[k]).filter(Boolean).map(x => kwHtml(x['name_' + lang] || x.name)).join(', ');   // its tags, in the gem's order
+  const tags = tagsOf(G);
   return `<div class="dhead"><img src="${img(G.icon)}" alt=""><div><b>${esc(gemName(g))}</b><small>${t('Level')} ${st._level}${st._quality ? ` · ${t('Quality')} ${st._quality}%` : ''}</small></div></div>
     ${tags ? `<p class="dtags">${tags}</p>` : ''}
     ${tabs}${desc ? `<p class="ddesc">${kwHtml(desc)}</p>` : ''}
@@ -147,7 +152,7 @@ export function initSkills(el, side, getBuild, changed, getSum, addGem, geo, get
       const heldHtml = held.map(x => `<span class="sockw"><button class="sock held" data-pick="${b.gems.indexOf(x)}" title="${esc(tn(GEM[x.name]))}"><img src="${img(GEM[x.name].icon)}" alt=""></button></span>`).join('');
       const sockets = holder ? `<small class="note">${t('Uses the supports of {0}', esc(tn(GEM[holder.name])))}</small>` : G.cannot_be_supported ? `<small class="note">${t('Cannot be supported')}</small>` : heldHtml + Array.from({ length: room }, (_, si) => {
         const s = sups[si];
-        return `<span class="sockw"><button class="sock${open?.[0] === gi && open[1] === si ? ' on' : ''}" data-gi="${gi}" data-si="${si}" title="${s ? esc(tn(s)) + ' — ' + t('right click to remove') : t('Empty support socket')}" ${s && colour(s) ? `style="border-color:${ATTRS[colour(s)][2]}"` : ''}>${s ? `<img src="${img(s.icon)}" alt="">` : ''}</button>${s ? `<button class="sockx" data-unsup="${gi}:${si}" title="${t('Remove support')}">✕</button>` : ''}</span>`;
+        return `<span class="sockw"><button class="sock${open?.[0] === gi && open[1] === si ? ' on' : ''}" data-gi="${gi}" data-si="${si}"${s ? ` data-stip="${esc(s.name)}"` : ` title="${t('Empty support socket')}"`} ${s && colour(s) ? `style="border-color:${ATTRS[colour(s)][2]}"` : ''}>${s ? `<img src="${img(s.icon)}" alt="">` : ''}</button>${s ? `<button class="sockx" data-unsup="${gi}:${si}" title="${t('Remove support')}">✕</button>` : ''}</span>`;
       }).join('');
       const d = skill(g, b, sum), sd = d.dps == null && subDamage(d), vs = getVs(), vg = vs && d.dps != null && vs.b.gems.find(x => x.name === g.name), vd = vg && skill(vg, vs.b, vs.sum).dps, dd = vd != null && Math.round(d.dps - vd);   // the same skill in the compared build
       let picker = '';
@@ -166,12 +171,12 @@ export function initSkills(el, side, getBuild, changed, getSum, addGem, geo, get
           <div class="suplist">${g.supports[open[1]] ? `<button class="supopt" data-sup=""><span><b>${t('— empty —')}</b><small>${t('Remove support')}</small>${gain(null)}</span></button>` : ''}${opts.map(item).join('')}</div></div>`;
       }
       return `<div class="skill${gi === sel ? ' sel' : ''}${holder ? ' inmeta' : ''}" data-sel="${gi}"><img class="sicon" src="${img(G.icon)}" alt="">
-        <div class="sbody"><div class="shead">${t('LV')}: <input type="number" min="1" max="40" value="${g.level}" data-gi="${gi}" data-k="level">${d.stats?._level > g.level ? ` <b class="slv" title="${t('With the levels your passives and gear add')}">${d.stats._level}</b>` : ''} <span title="${t('Quality')}">Q:</span> <input type="number" min="0" max="40" value="${g.quality || 0}" data-gi="${gi}" data-k="quality" title="${t('Quality')}"> <label class="scor"><input type="checkbox"${g.corrupted ? ' checked' : ''} data-gi="${gi}" data-k="corrupted">${t('Corrupted')}</label> <b>${esc(gemName(g))}${G.holds && b.gems.filter(x => x.name === g.name).length > 1 ? ' ' + (nthOfName(b, g) + 1) : ''}</b>
+        <div class="sbody"><div class="shead">${t('LV')}: <input type="number" min="1" max="40" value="${g.level}" data-gi="${gi}" data-k="level">${d.stats?._level > g.level ? `<b class="slv" title="${t('With the levels your passives and gear add')}">${d.stats._level}</b>` : ''} <span class="sq" title="${t('Quality')}">Q:</span> <input type="number" min="0" max="40" value="${g.quality || 0}" data-gi="${gi}" data-k="quality" title="${t('Quality')}"> <label class="scor"><input type="checkbox"${g.corrupted ? ' checked' : ''} data-gi="${gi}" data-k="corrupted">${t('Corrupted')}</label> <b>${esc(gemName(g))}${G.holds && b.gems.filter(x => x.name === g.name).length > 1 ? ' ' + (nthOfName(b, g) + 1) : ''}</b>
           ${spec}${inMeta}<span class="sockn"${holder ? ' hidden' : ''}>${t('sockets')} <select data-gi="${gi}" data-k="sockets">${Array.from({ length: SK.max_support_sockets }, (_, i) => i + 1).map(n => `<option ${n === g.sockets ? 'selected' : ''}>${n}</option>`).join('')}</select></span>
           ${GEM[g.name]?.types?.includes('Persistent') ? `<label class="scor"><input type="checkbox"${g.enabled !== false ? ' checked' : ''} data-gi="${gi}" data-k="enabled">${t('Enabled')}</label>` : ''}
           ${overOf(b).has(g) ? `<b class="sover" title="${esc(t('Your Spirit runs out before this skill: in the game it cannot be on, and the planner counts nothing of it. Free Spirit, or untick Enabled on a skill you need less.'))}">${t('Not enough Spirit')}</b>` : ''}
           <label class="smeta"${holder ? ' hidden' : ''}>${t('Used with weapon set:')} <select data-gi="${gi}" data-k="wset">${[['', 'I + II'], [1, 'I'], [2, 'II']].map(([v, l]) => `<option value="${v}"${(g.wset || '') == v ? ' selected' : ''}>${l}</option>`).join('')}</select></label>
-          <b class="sdps" title="${esc(t(sd ? 'Damage of the skills it sets off' : d.reason || 'DPS with your tree and gear'))}">${d.dps != null ? fmt(Math.floor(d.dps)) + ' <small>DPS</small>' + (dd ? `<i class="vs ${dd > 0 ? 'up' : 'dn'}" title="${esc(t('Compared with {0}', vs.b.name))}">${dd > 0 ? '+' : ''}${fmt(dd)}</i>` : '') + (x => x ? ` <small title="${esc(x.why)}">≈ ${fmt(Math.floor(x.v))}</small>` : '')(EXTRA(d, g, b, sum)) : sd ? `${fmt(Math.round(sd.v))} <small>${sd.perHit ? t('per hit') : 'DPS'}</small>` : /weapon/.test(d.reason) ? `<small class="swhy">${esc(t(d.reason))}</small>` : '— <small>DPS</small>'}</b><button class="sdel" data-del="${gi}" title="${t('Remove skill')}">✕</button></div>
+          <b class="sdps" title="${esc(t(sd ? 'Damage of the skills it sets off' : d.reason || 'DPS with your tree and gear'))}">${d.dps != null ? fmt(Math.floor(d.dps)) + ' <small>DPS</small>' + (dd ? `<i class="vs ${dd > 0 ? 'up' : 'dn'}" title="${esc(t('Compared with {0}', vs.b.name))}">${dd > 0 ? '+' : ''}${fmt(dd)}</i>` : '') + (x => x ? ` <small title="${esc(x.why)}">≈ ${fmt(Math.floor(x.v))}</small>` : '')(EXTRA(d, g, b, sum)) : sd ? `<small class="ssub">${subsOf(g, d).filter(x => !x.s.noUse && (x.s.dps ?? x.s.perHit) != null).map(x => esc(t(x.s.dps != null ? '{0}: {1} damage per second' : '{0}: {1} damage per hit', tabName(x.tab, G), fmt(Math.round(x.s.dps ?? x.s.perHit))))).join('<br>')}</small>` : /weapon/.test(d.reason) ? `<small class="swhy">${esc(t(d.reason))}</small>` : '— <small>DPS</small>'}</b><button class="sdel" data-del="${gi}" title="${t('Remove skill')}">✕</button></div>
         <div class="socks">${sockets}</div>${picker}</div></div>`;
     });
     // a skill in a meta gem (Mortar Cannon's Cluster Grenade) right under it, the two in one frame and joined by a line

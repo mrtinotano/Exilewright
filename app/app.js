@@ -6,7 +6,7 @@ import { renderChar, skillTip } from './charpanel.js';
 import { condKey, charConds, useSumOf, overSpirit, condsIn, gemName, withConds, skill, withSupports, character, attributes, recovery, snapshot, QUESTS, questPick, questStats, requiredLevel, spentOf, pointsOf, skillStats, auraStats, linkMetas, usedBy, byHand, reservation, rageOf, ailmentDefence, inc, GEM, actGem, actData, tributeOf, subsOf, dealt, gemStats, typeSets, fitsGem } from './calc.js';
 import { PLACED, enemy, search as findEnemies, enemyStats, attacksOf, attackOf, versusPlayer, versusEnemy, RARITIES, rarityOf, MON_MODS, MAP, setMap, mapPlayer } from './enemies.js';
 import { SLOTS, SQ_SLOTS, initItems, overAffixes, slotOpen, gearStats, wornItems, statsOf, radiusOf, itemView, setNames, flaskOf, charmOf, swapSet, pieceDef, isQuiver, isFocus, baseOf, known, parseItem, newItem, wear, keep as stashItem, slotType, itemNames, parseWaystone, formsOf, radiusNamed, socketStats, SOCKETABLES, CHAKRA, rollable, itemParts } from './items.js';
-import { initSkills, supportText, useExtra, tabName } from './skills.js';
+import { initSkills, supportText, useExtra, tabName, supportTip } from './skills.js';
 import { initOpt } from './optview.js';
 import { initChat } from './chat.js';
 import { toughness, useGeo, useFoe, extras, skillVec, windowGoals, OBJECTIVES } from './optimize.js';
@@ -431,17 +431,17 @@ function renderSceneSkills() {
     ${cards || `<p class="note">${t(list.length ? 'None of your skills deals damage.' : 'Add skills in the Skills tab.')}</p>`}</div>`;
   syncEnemy(); renderEnemy();
 }
-// skill info window: anything with data-tip="<gem index>"
+// skill info window: anything with data-tip="<gem index>"; a support's: data-stip="<its name>"
 function gemTip(t) {
-  const tip = $('gtip'), g = t && B().gems[t.dataset.tip];
-  if (!g) { tip.hidden = true; return; }
-  tip.innerHTML = skillTip(GEM[g.name] || {}, g, B(), treeSum(), geo);
+  const tip = $('gtip'), g = t && B().gems[t.dataset.tip], S = t && GEM[t.dataset.stip];
+  if (!g && !S) { tip.hidden = true; return; }
+  tip.innerHTML = S ? supportTip(S) : skillTip(GEM[g.name] || {}, g, B(), treeSum(), geo);
   tip.hidden = false;
   const r = t.getBoundingClientRect(), w = tip.offsetWidth, h = tip.offsetHeight;
   tip.style.left = Math.max(4, r.right + 10 + w > innerWidth ? r.left - w - 10 : r.right + 10) + 'px';
   tip.style.top = Math.max(4, Math.min(innerHeight - h - 4, r.top)) + 'px';
 }
-document.addEventListener('mouseover', e => gemTip(e.target.closest?.('[data-tip]')));
+document.addEventListener('mouseover', e => gemTip(e.target.closest?.('[data-tip], [data-stip]')));
 function addGem(name, level = 20) {   // level: the one an item that grants it says
   const g = gems.find(g => g.name === name || tn(g) === name || g.name_es === name);
   if (!g || g.nodes) return false;   // one a passive grants comes with that passive (treeGems)
