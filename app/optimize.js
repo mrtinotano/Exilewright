@@ -203,6 +203,23 @@ export const perUse = (g, s, b) => subsOf(g, s).filter(y => y.s.dps != null && !
 // by the build's shock effect, for the time the skill's own hits keep it Shocked (calc.js ailUptime), all the time when
 // the Conditions say the enemy is Shocked (another skill of the build shocks it)
 const shockTaken = (z, b) => 1 + (K.game?.BaseShockMagnitude || 0) * (z.ail?.shockEffect || 1) / 100 * (b?.conds?.['enemy:Shocked'] ? 1 : ailUptime(z, b, 'shock'));
+// a Banner of the build (War Banner): its buff to your attacks (its base_skill_buff_<stat>_to_apply, as the scene's
+// K.banner: more attack damage, increased attack speed) for the share of the time it stands: its duration, while its Glory
+// builds again from your hits (its % of the enemy's Power, once every 0.5 s per enemy, as the scene's glory(), which a
+// Banner builds while placed too). The enemy: the Simulator's, else a unique (the test map's boss; players place it for
+// bosses). ponytail: one enemy hit; its accuracy not counted
+const bannerMore = (s, b, sum, F) => {
+  let m = 1; if (!s.attack || !(s.speed > 0)) return m;
+  for (const h of b?.gems || []) {
+    const d = GEM[h.name]?.types?.includes('Banner') && SK.skills[h.name], st = d && { ...d.constant, ...d.levels?.[h.level || 1] }, rar = F?.rarity || 'unique';
+    if (!st?.active_skill_requires_X_glory) continue;
+    const pw = POWER[rar] * (1 + (rar === 'unique' ? st['glory_generated_from_unique_monsters_+%_final'] || 0 : 0) / 100) * (1 + ((sum?.['glory_generation_+%'] || 0) + (sum?.['glory_generation_+%_for_banners'] || 0)) / 100);
+    const rate = (st['active_skill_generates_mp_%_glory_per_attack_hit'] || 0) / 100 * pw * Math.min(s.speed, 2), D = (st.base_skill_effect_duration || 0) / 1000 * (1 + ((sum?.['banner_duration_+%'] || 0) + (sum?.['skill_effect_duration_+%'] || 0)) / 100);
+    const u = Math.min(1, D * rate / st.active_skill_requires_X_glory), AE = 1 + ((sum?.['aura_effect_+%'] || 0) + (sum?.['banner_aura_effect_+%'] || 0)) / 100;
+    m *= (1 + u * AE * (st['base_skill_buff_attack_damage_+%_final_to_apply'] || 0) / 100) * (1 + u * AE * (st['base_skill_buff_banner_attack_speed_+%_to_apply'] || 0) / 100 / (1 + (sum?.['attack_speed_+%'] || 0) / 100));
+  }
+  return m;
+};
 export const damage = (s, g, b, sum) => { if (g?.all) { const v = [null, ...subsOf(g, s).map(y => y.key)].map(k => damage(s, { ...g, all: false, sub: k || undefined }, b, sum)).filter(d => d > 0);
     return v.length ? Math.exp(v.reduce((t, d) => t + Math.log(d), 0) / v.length) : null; }
   // the skill's damage over time with what its hits' damaging ailments keep on the enemy (calc.js ailDot: Poison, Ignite,
@@ -213,9 +230,9 @@ export const damage = (s, g, b, sum) => { if (g?.all) { const v = [null, ...subs
   if (z.noUse) return null;
   if (z.dps == null && !dot) return x ? x.perHit ?? null : subDamage(s)?.v ?? null;
   const L = !F && lowered(b, sum), tk = shockTaken(z0, b), vs = y => tk * (F ? versus(y, cursedFoe(F.st, b, sum)) : L ? versus(y, L) : (y.dps || 0) + dotSum(y)), own = vs({ ...z, dps: (z.dps || 0) * stateMore(z, b, F) });
-  if (x) return own;
+  const BM = bannerMore(s, b, sum, F); if (x) return own * BM;
   // per use: the skill's damage and its parts', the share infused using its part (in place of it or besides it); the spells it triggers
-  return own + perUse(g, s, b).reduce((t, y) => t + y.w * vs({ ...y.s, dps: y.s.dps * stateMore(y.s, b, F) }), 0) + infused(s, g, b, sum, F).reduce((t, y) => t + y.p * (vs({ ...y.s, dps: (y.s.perHit || 0) * s.speed }) - (y.instead ? own : 0)), 0) + (F ? triggeredBy(s, g, b, sum, F).reduce((t, y) => t + y.dps, 0) : 0); };
+  return (own + perUse(g, s, b).reduce((t, y) => t + y.w * vs({ ...y.s, dps: y.s.dps * stateMore(y.s, b, F) }), 0) + infused(s, g, b, sum, F).reduce((t, y) => t + y.p * (vs({ ...y.s, dps: (y.s.perHit || 0) * s.speed }) - (y.instead ? own : 0)), 0)) * BM + (F ? triggeredBy(s, g, b, sum, F).reduce((t, y) => t + y.dps, 0) : 0); };
 // the number an objective looks at, for build b with summed stats `sum` (g: the gem of b the skill objectives rate)
 // The radius is app.js geo(g, sum, b) (the scene's): it sets it here
 let geoOf = null;

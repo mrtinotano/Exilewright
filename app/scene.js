@@ -568,13 +568,13 @@ export function initScene(el, api) {
     if (d.life <= 0) { ash(d, -d.life, S); const TO = S?.src !== 'trample' && sheet().uEv?.overkill; if (TO) for (const e of inside(d.pos, 2)) if (e !== d) damage(e, takes(e, 'physical', -d.life * TO / 100), { ...S, src: 'trample' }); kill(d, S, quiet); }   // Trampletoe: its share of the overkill as physical within 2 m
   }
   // Herald of Ash: an attack (not a herald's) that overkills an enemy by its share of its maximum life explodes there,
-  // its area Igniting the other enemies in it for its share of the overkill per minute as the Ignite's base, for its
-  // duration (herald_of_ash.csd)
+  // its area Igniting the other enemies in it as though dealing its share of the overkill as unscalable fire damage (1.0's
+  // herald_of_ash_%_overkill_damage_as_fire_attack_damage, herald_of_ash.csd), for its duration
   function ash(d, over, S) {
     const H = S?.P?.attack && !HERALD.test(S.src) && onS('Herald of Ash'), st = H && H.dmg.stats;
     if (!st || over < d.max * st['herald_of_ash_overkill_threshold_%'] / 100) return;
     const p = { x: d.pos.x, z: d.pos.z }; hoaBurst(p, H.A); say(t('{0} explodes on the kill', H.label), 'fire');
-    const fire = over * st['herald_of_ash_burning_%_overkill_damage_per_minute'] / GAME.ignite_per_minute;   // as a hit's fire damage, so that ailDps gives its share
+    const fire = over * st['herald_of_ash_%_overkill_damage_as_fire_attack_damage'] / 100;   // as a hit's fire damage, so that ailDps gives its share
     for (const e of inside(p, H.A)) if (e !== d) inflict(e, 'ignite', H, 1, { fire }, { dur: durOf(H), eff: H.dmg.ail?.igniteEffect || 1 });
   }
   // its look (fire_heraldofash, herald_of_fire): while on, your weapon sheds embers (ash_blade_flames.pet: its hue
@@ -17081,7 +17081,7 @@ export function initScene(el, api) {
       // its % of the enemy's Power, or a hundredth of its number whatever the enemy (Spear of Solaris' Ignite and Shock)
       const st = gst(S), mp = st[`active_skill_generates_mp_%_glory_per_${ev}`] || 0, flat = st[`active_skill_hundred_times_generates_glory_per_${ev}`] || 0;
       const seen = d.gloryAt ||= {}; if (!mp && !flat || time - (seen[S.name] ?? -9) < GLORY_EVERY) continue;
-      seen[S.name] = time; gloryAdd(S, (mp * pow(d) + flat) / 100);
+      seen[S.name] = time; gloryAdd(S, (mp * pow(d) * uniqueMore(d, st['glory_generated_from_unique_monsters_+%_final']) + flat) / 100);   // War Banner's less from unique monsters
     }
   }
   // the Ward or life spent: Skyfall's % of the Ward, Zerphi's Infamy's of the life spent on other skills
@@ -19524,7 +19524,7 @@ export function initScene(el, api) {
       const ok = x => !(skip.get(x) > t), e = nearest(pp, 1, ok)[0] || dummies.filter(x => !x.dead && ok(x)).sort((a, b) => dist(a.pos, pp) - dist(b.pos, pp))[0] || dummies.find(x => !x.dead);   // the nearest in sight, else the nearest
       bot = e;
       const due = cd - d * slowed() <= 0;   // step uses the held skill this frame
-      if (due) { near = 0; spot = null; j = keep.find(k => !lasts(k, e)) ?? (c >= 0 && base(c) && e.rarity !== 'unique' ? c : i); const P = base(j).P;
+      if (due) { near = 0; spot = null; j = keep.find(k => !lasts(k, e) && !((me.glory[base(k).name] || 0) < gloryNeed(base(k)))) ?? (c >= 0 && base(c) && e.rarity !== 'unique' ? c : i); const P = base(j).P;
         if (P.needsCharges && P.spend.length && !P.spend.some(k => charges[k] > 0)) { j = slots().find(k => P.spend.includes(base(k)?.P.gain)) ?? j;
           const pa = base(j).dmg?.stats?.consume_parry_debuff_on_hit_to_gain_X_frenzy_charges && slots().find(k => base(k)?.P.kind === 'parry');   // Engage's: from a Parried enemy only, so Parry it first
           const PS = pa != null && base(pa).dmg.stats, far = x => (x.atk?.shape === 'projectile' ? PS.base_maximum_active_block_distance_for_projectiles : PS.base_maximum_active_block_distance_for_non_projectiles) / 10 + SIM.body * (1 + x.sc);
