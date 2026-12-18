@@ -19495,19 +19495,21 @@ export function initScene(el, api) {
     loadDungeon(map); dungeonOn = false; [pp.x, pp.z] = map.start || [0, 0];   // not kept as yours
     stayDead = true;   // the dead stay dead (yours back with your dungeon)
     const last = {}, lasts = (j, e) => { const B = base(j); return B && (objs.some(o => !o.dead && o.name === B.name) || [e.curse, ...e.hexes || []].some(c => c?.name === B.name && c.s > 0) || time - (last[j] ?? -99) < Math.max(1, durOf(B))); };   // its object, its curse on the enemy, its duration
-    const keep = slots().filter(j => { const B = base(j), tg = B ? api.info(B.g).gem?.tags || [] : []; return j !== i && j !== c && B && !B.P.toggle && !(B.P.stages && B.P.channel) && ['plant', 'duration', 'curse'].some(x => tg.includes(x)); });
+    const keep = slots().filter(j => { const B = base(j), tg = B ? api.info(B.g).gem?.tags || [] : []; return j !== i && j !== c && B && !B.P.toggle && !(B.P.stages && B.P.channel) && B.P.kind !== 'parry' && ['plant', 'duration', 'curse'].some(x => tg.includes(x)); });   // Parry (its duration is its stance): before a skill that gains from it only
     const shot = p => { const n = Math.ceil(dist(pp, p) / .5); for (let k = 1; k < n; k++) if (wallAt({ x: pp.x + (p.x - pp.x) * k / n, z: pp.z + (p.z - pp.z) * k / n }, .3)) return false; return true; };   // no wall's thickness on the way (inSight is its line)
-    let t = 0, j = i, was = null, idle = 0, packs = null; const skip = new Map();   // packs: when the last monster that is not its boss fell   // idle: the seconds its target has gone unhurt (out of reach at a wall's end): then another for 3 s, which moves you round
+    let t = 0, j = i, was = null, idle = 0, packs = null, near = 0, nearOff = 0; const skip = new Map();   // near: Parry's block distance from the target, to stand within (not till nearOff once that could not be done)   // packs: when the last monster that is not its boss fell   // idle: the seconds its target has gone unhurt (out of reach at a wall's end): then another for 3 s, which moves you round
     for (; base(i) && t < max && dummies.some(e => !e.dead); t += d) {
       const ok = x => !(skip.get(x) > t), e = nearest(pp, 1, ok)[0] || dummies.filter(x => !x.dead && ok(x)).sort((a, b) => dist(a.pos, pp) - dist(b.pos, pp))[0] || dummies.find(x => !x.dead);   // the nearest in sight, else the nearest
       bot = e;
       const due = cd - d * slowed() <= 0;   // step uses the held skill this frame
-      if (due) { j = keep.find(k => !lasts(k, e)) ?? (c >= 0 && base(c) && e.rarity !== 'unique' ? c : i); const P = base(j).P;
+      if (due) { near = 0; j = keep.find(k => !lasts(k, e)) ?? (c >= 0 && base(c) && e.rarity !== 'unique' ? c : i); const P = base(j).P;
         if (P.needsCharges && P.spend.length && !P.spend.some(k => charges[k] > 0)) { j = slots().find(k => P.spend.includes(base(k)?.P.gain)) ?? j;
           const pa = base(j).dmg?.stats?.consume_parry_debuff_on_hit_to_gain_X_frenzy_charges && slots().find(k => base(k)?.P.kind === 'parry');   // Engage's: from a Parried enemy only, so Parry it first
-          if (pa != null && !(time < (e.parried?.until ?? -1))) j = pa; } }
-      idle = was && was[0] === e && e.life + e.es >= was[1] ? idle + d : 0; was = [e, e.life + e.es]; if (idle > 3) { skip.set(e, t + 3); idle = 0; }
-      const S = base(j), R = S.P.melee || S.kind === 'slam' ? strikeR(S) : SIM.castRange;
+          const PS = pa != null && base(pa).dmg.stats, far = x => (x.atk?.shape === 'projectile' ? PS.base_maximum_active_block_distance_for_projectiles : PS.base_maximum_active_block_distance_for_non_projectiles) / 10 + SIM.body * (1 + x.sc);
+          if (PS && !(time < (e.parried?.until ?? -1))) near = far(e);
+          if (near && dummies.some(x => !x.dead && x.wind && dist(x.pos, pp) <= far(x))) j = pa; } }   // when an enemy within its reach winds up an attack, as a player times it; else Engage, which hits all the same
+      idle = was && was[0] === e && e.life + e.es >= was[1] ? idle + d : 0; was = [e, e.life + e.es]; if (idle > 3) { skip.set(e, t + 3); idle = 0; } if (near && idle > 1.5) nearOff = t + 3;
+      const S = base(j), R = S.P.kind === 'parry' ? Infinity : Math.min((S.P.melee || S.kind === 'slam' ? strikeR(S) : SIM.castRange) + SIM.body * e.sc, t >= nearOff && near || Infinity);   // to its body's edge, as hits reach (inside); Parry: readied where you stand, within its block distance of the enemy
       goal = dist(e.pos, pp) > R || !shot(e.pos) ? roundWalls(pp, { x: e.pos.x, z: e.pos.z }, SIM.body) : null; held = goal ? null : { i: j, key: null };
       if (!goal && due && j !== i) last[j] = time;
       tick(); if (low) me.life = Math.min(me.life, me.maxL * (TH().lowLife / 100 || LOW));
