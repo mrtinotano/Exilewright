@@ -11719,6 +11719,7 @@ export function initScene(el, api) {
       if (S.name === 'Resonating Shield') return rshDrum(S);
       const half = coneHalf(S), R = S.R || meleeR(S), c = S.from, a0 = Math.atan2(S.dz, S.dx), ch = S.P.channel;
       if (S.name === 'Engage') return engage(S, R, half);
+      if (!S.flick && S.dmg?.stats?.eviscerate_number_of_flickers_per_frenzy_charges_consumed) return evisFlicks(S);
       if (stepR(S) > 0 && !S.stepped && !S.src && !ch) return meleeStep(S, (dx, dz) => K.sweep({ ...S, stepped: true, from: { x: pp.x, z: pp.z }, dx, dz }));   // its step to an enemy past its reach (meleeStep: Haemorrhage, Boneshatter)
       if (S.dmg?.stats?.incinerate_maximum_fuel) incLook(S, R, half);
       else if (S.name === 'Wind Blast') wbGust(c, S.dx, S.dz, R);
@@ -13940,6 +13941,26 @@ export function initScene(el, api) {
     facing = Math.atan2(dx, dz);
     if (past > 0) { move = { from: { x: pp.x, z: pp.z }, to: { x: pp.x + dx * past, z: pp.z + dz * past }, k: 0, dur: MELEE_STEP, h: 0, seen: new Set() }; later(MELEE_STEP, () => then(dx, dz)); }
     else then(dx, dz);
+  }
+  // Eviscerate (its stats): its flickers per Frenzy Charge consumed, each its sweep at an enemy in its kill zone (else the
+  // one before), you beside it; each kill adds its flickers by the rarity killed and widens the zone by its % up to its
+  // most; the next one its attack time less by its more attack speed while flickering, each its more damage per flicker
+  // before it. ponytail: the zone round where it began; you are put beside each enemy (the look of the flicker not drawn)
+  function evisFlicks(S) {
+    const st = S.dmg.stats, EC = { x: pp.x + S.dx * meleeR(S), z: pp.z + S.dz * meleeR(S) }, rar = d => d.stat.rarity === 'normal' || d.stat.rarity === 'magic' ? d.stat.rarity : 'rare_and_unique';
+    let n = Math.max(1, (S.spent || 0) * st.eviscerate_number_of_flickers_per_frenzy_charges_consumed), kills = 0, k = 0;
+    const one = () => {
+      const ZR = (st.eviscerate_base_zone_radius || 0) / 10 * (1 + Math.min(kills * (st['eviscerate_radius_+%_per_kill'] || 0), st['eviscerate_radius_+%_per_kill_maximum'] || 0) / 100);
+      const e = near(EC, ZR); let dx = S.dx, dz = S.dz;
+      if (e) { const l = dist(e.pos, pp) || 1; dx = (e.pos.x - pp.x) / l; dz = (e.pos.z - pp.z) / l; const r = Math.min(l, meleeR(S) * .5 + SIM.body * (1 + e.sc)); pp.x = e.pos.x - dx * r; pp.z = e.pos.z - dz * r; facing = Math.atan2(dx, dz); }
+      else if (k) return;
+      const alive = dummies.filter(d => !d.dead);
+      K.sweep({ ...S, flick: true, stepped: true, from: { x: pp.x, z: pp.z }, dx, dz, mult: S.mult * (1 + (st['skill_kill_zone_damage_+%_final_per_flicker'] || 0) * k / 100) });
+      for (const d of alive) if (d.dead) { kills++; n += st[`eviscerate_additional_flickers_from_${rar(d)}_kills`] || 0; }
+      const gap = useTime(S) / (1 + (st['eviscerate_attack_speed_+%_final_while_flickering'] || 0) / 100);
+      if (++k < n) { cd = Math.max(cd, gap); later(gap, one); }   // no other skill while it flickers
+    };
+    one();
   }
   // Engage steps (meleeStep), then stabs; its hit Knocks Back the enemies away from you (KNOCK), its more distance, less
   // while dual wielding (its stats)
