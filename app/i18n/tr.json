@@ -1240,5 +1240,6 @@
  "Use {0} on the packs and {1} on the bosses: the build clears the test map faster.": "Gruplara karşı {0}, bosslara karşı {1} kullan: yapı test haritasını daha hızlı temizler.",
  "Left out after that test (it clears as fast without, with fewer buttons): {0}.": "O testten sonra çıkarıldı (onsuz da aynı hızda temizler, daha az tuşla): {0}.",
  "Use {0} to gain the {1} {2} needs.": "{2} için gereken {1} kazanmak üzere {0} kullan.",
- "Use {0} on an enemy, then {1} on it, to gain the {2} {3} needs.": "{3} için gereken {2} kazanmak üzere bir düşmana {0}, ardından ona {1} kullan."
+ "Use {0} on an enemy, then {1} on it, to gain the {2} {3} needs.": "{3} için gereken {2} kazanmak üzere bir düşmana {0}, ardından ona {1} kullan.",
+ "Use {0} near the earthen pillars of {1} to shatter them.": "{1} toprak sütunlarının yakınında {0} kullanarak onları parçala."
 }

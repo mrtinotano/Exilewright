@@ -1227,17 +1227,23 @@ export function initOpt(el, ctx) {
     }
     // a skill for the packs, as players pair one with the skill for the bosses (poe.ninja: Earthshatter with Boneshatter):
     // of the area skills the weapon in hand can use, the 3 that deal the most, each with its supports, used in the test on
-    // the packs (g on the boss), kept the same way. ponytail: set I's weapon only; its mana is the test's to run out of
+    // the packs (g on the boss), kept the same way. One whose spikes a Warcry shatters (Earthshatter, its gem text) with
+    // the Warcry that has it deal the most, when the build has none (poe.ninja: Infernal or Seismic Cry with it).
+    // ponytail: set I's weapon only; its mana is the test's to run out of; the Warcry with no supports
     if (r0 && !me.stop) {
-      const sum = ctx.sumOf(z), C = SKILLS.filter(x => (x.tags || []).includes('area') && !z.gems.some(y => y.name === x.name) && usable(z, x.name))
-        .map(x => { const h = fitted(z, gemOf(x.name), sum); return [h, dps(z, h)]; }).filter(([, v]) => v > 0).sort((p, q) => q[1] - p[1]).slice(0, 3);
+      const sum = ctx.sumOf(z), hasCry = z.gems.some(y => GEM[y.name]?.types?.includes('Warcry'));
+      const cryFor = h => hasCry || !SK.skills[h.name]?.parts?.EarthshatterSpikePlayer ? [] : [SKILLS.filter(x => x.types?.includes('Warcry') && usable(z, x.name))
+        .map(x => { const c = fitted(z, gemOf(x.name), sum); z.gems.push(c); const v = dps(z, h); z.gems.pop(); return [c, v]; }).sort((p, q) => q[1] - p[1])[0]?.[0]].filter(Boolean);
+      const C = SKILLS.filter(x => (x.tags || []).includes('area') && !z.gems.some(y => y.name === x.name) && usable(z, x.name))
+        .map(x => { const h = fitted(z, gemOf(x.name), sum), w = cryFor(h); z.gems.push(...w); const v = dps(z, h); z.gems.splice(z.gems.length - w.length); return [h, v, w]; })
+        .filter(([, v]) => v > 0).sort((p, q) => q[1] - p[1]).slice(0, 3);
       let top = null;
-      for (const [h] of C) {
-        z.gems.push(h); await supportsFor(z, h, me); if (me.stop) return null;
-        packer = h; const r = trialRun(); packer = null; z.gems.pop(); if (better(r, top?.r || r0)) top = { h, r };
+      for (const [h, , w] of C) {
+        z.gems.push(...w, h); await supportsFor(z, h, me); if (me.stop) return null;
+        packer = h; const r = trialRun(); packer = null; z.gems.splice(z.gems.length - 1 - w.length); if (better(r, top?.r || r0)) top = { h, r, w };
         await breath(); if (me.stop) return null;
       }
-      if (top) { z.gems.push(top.h); packer = top.h; r0 = top.r; why.clear = top.h.name; }
+      if (top) { z.gems.push(...top.w, top.h); packer = top.h; r0 = top.r; why.clear = top.h.name; why.cry = top.w[0]?.name; }
     }
     for (const [n] of r0 ? [...why.buffs] : []) {
       const i = z.gems.findIndex(h => h.name === n), old = z.gems[i], sum = ctx.sumOf(z), v0 = f(), d0 = dryOf(z).length;
@@ -1268,7 +1274,7 @@ export function initOpt(el, ctx) {
   }
   // what the build creator made and why, in the build's notes: how it plays, and each choice with the numbers it was made
   // by (the planner's: damage × toughness, Balanced, as the searches weigh it)
-  function explain(z, { weapons, ascs, buffs, curses = [], partners = [], metas = [], passes, split, gs, D, g, F, pick, dry, held = [], trial = null, clear = null, dropped = [], gains = null }) {
+  function explain(z, { weapons, ascs, buffs, curses = [], partners = [], metas = [], passes, split, gs, D, g, F, pick, dry, held = [], trial = null, clear = null, cry = null, dropped = [], gains = null }) {
     const sum = ctx.sumOf(z), asc = ctx.ascs.find(a => a.name === z.asc), cls = tn(asc.class_names) || asc.class, name = n => tn(GEM[n]);
     const now = F(z), lost = y => now > 0 ? (now - F({ ...z, ...y })) / now : 0;   // what the build loses without something
     const pc = x => fmt(x * 100, Math.abs(x) < .01 ? 1 : 0) + '%', N = id => tn(ctx.N[id]), list = L => L.join(', ');
@@ -1303,6 +1309,7 @@ export function initOpt(el, ctx) {
       if (gains) { const k = profile(GEM[gains[0]]).gain, c = chargeName(k[0].toUpperCase() + k.slice(1));
         P.push(gains[1] ? t('Use {0} on an enemy, then {1} on it, to gain the {2} {3} needs.', name(gains[1]), name(gains[0]), c, name(g.name)) : t('Use {0} to gain the {1} {2} needs.', name(gains[0]), c, name(g.name))); }
       if (clear) P.push(t('Use {0} on the packs and {1} on the bosses: the build clears the test map faster.', name(clear), name(g.name)));
+      if (cry) P.push(t('Use {0} near the earthen pillars of {1} to shatter them.', name(cry), name(clear)));
       if (dropped.length) P.push(t('Left out after that test (it clears as fast without, with fewer buttons): {0}.', list(dropped.map(name))));
       if (r.deaths) P.push(t('It died {0} times in that test: its defences do not hold up on the hardest maps.', r.deaths));
       if (swaps.length) P.push(t('Changed after that test (it clears faster or dies less): {0}.', list(swaps.map(([a, b]) => `${a ? name(a) + ' → ' : '+ '}${[b].flat().map(name).join(' + ')}`)))); }

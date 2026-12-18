@@ -4613,7 +4613,8 @@ export function initScene(el, api) {
     const m = spike ? esSpikes() : fhModel(1.2);
     m.position.set(c.x, spike ? 0 : 1.05, c.z); m.rotation.set(spike ? 0 : .25, rnd(TAU), spike ? 0 : rnd(-.2, .2)); m.castShadow = true;
     if (spike) esRise(c); else fx.disc(c, .9, FHM.crater, S.P.dur || SIM.lifetime, { dark: true, tex: 'cracks', a: .85, hold: .9, y: .033 });
-    const e = thing(m, S.P.dur || SIM.lifetime, { r: .4, name: S.name, earth: S, near: p => dist(p, c), off: () => { if (spike && !e.gone) esStep(c); },   // its spike sinks
+    const e = thing(m, S.P.dur || SIM.lifetime, { r: .4, name: S.name, earth: S, near: p => dist(p, c), reach: spike ? partOf(S, 'EarthshatterSpikePlayer')?.A || 0 : 5,   // reach: what its shattering hits round it (the spike's area, the hammer's 5 m fissures)
+      off: () => { if (spike && !e.gone) esStep(c); },   // its spike sinks
       tick(dt, e) { if (spike) return; m.userData.metal.emissiveIntensity = .35 + .85 * Math.max(0, 1 - e.s / 2); if (Math.random() < dt * 3) fx.emit(1, { p: { x: c.x, y: .2, z: c.z }, r: .3, v: .2, up: .6, life: rnd(1, 4), size: .05, c: FHM.ember, c2: 'white', k: 2.4, drag: 1 }); },
       // a warcry near it shatters it: the spike's explosion, or the hammer's Molten Fissures in a spiral (calc.js parts)
       shatter() {
@@ -11631,14 +11632,14 @@ export function initScene(el, api) {
         else if (P.fissure && !FH && !SW) for (let j = -1; j <= 1; j++) fissure(S, c, Math.atan2(S.dx, S.dz) + j * .5, 5);   // Forge Hammer's only as it shatters; Sunder's wave is its fissure
         // the earthen object it leaves: Earthshatter's spike where its fissure ends, Forge Hammer's hammer where it lands
         if (P.earthen) { const spike = !!st.spike_slam_max_spikes; later(spike ? .3 : 0, () => earth(S, spike ? { x: c.x + S.dx * 5, z: c.z + S.dz * 5 } : c, spike ? st.spike_slam_max_spikes : st.forge_hammer_maximum_hammers, spike)); }   // the spike as its fissure ends
-        // Earthquake: its Jagged Ground (its tertiary radius and duration, up to its most patches, never on one of its own)
-        // erupts at its end in its Aftershock part, its radius its own per level added to the slam's (2.4-3 m at gem levels
+        // Earthquake: its Jagged Ground (its tertiary radius, up to its most patches; on one of its own too since 1.0.0, as
+        // its notes say) erupts after its Detonation Time (calc.js shape.detonate) in its Aftershock part, its radius its own per level added to the slam's (2.4-3 m at gem levels
         // 1-20 in the game's 0.3.0 notes; Path of Building's too), grown as the slam's by its increased area
         if (P.aftershock) {
-          const r = st.active_skill_base_tertiary_area_of_effect_radius / 10 || R, dur = st.skill_jagged_ground_base_duration_ms / 1000, X = partOf(S, 'EarthquakeAftershockPlayer') || S, QR = X === S ? r : S.A * (1 + X.dmg.stats.active_skill_base_area_of_effect_radius / st.active_skill_base_area_of_effect_radius), mine = grounds.filter(g => !g.dead && g.quake === S.name);
-          if (mine.length < (st.base_number_of_earthquakes_allowed || 1) && !mine.some(g => dist(g, c) < g.r + r)) {
-            ground('jagged', c, r, dur, S).quake = S.name; for (let k = 1; k < dur; k++) later(k, () => eqMark(c, r));
-            later(dur, () => { say(t('Aftershock of {0}', S.label), S.el); eqAfter(c, QR); area(c, QR, { ...X, mult: S.mult }); });
+          const r = st.active_skill_base_tertiary_area_of_effect_radius / 10 || R, dur = sh(S).detonate || st.base_skill_detonation_time / 1000, X = partOf(S, 'EarthquakeAftershockPlayer') || S, QR = X === S ? r : S.A * (1 + X.dmg.stats.active_skill_base_area_of_effect_radius / st.active_skill_base_area_of_effect_radius), mine = grounds.filter(g => !g.dead && g.quake === S.name);
+          if (mine.length < (st.base_number_of_earthquakes_allowed || 1)) {
+            const g = ground('jagged', c, r, dur, S); g.quake = S.name; for (let k = 1; k < dur; k++) later(k, () => eqMark(c, r));
+            later(dur, () => { g.dead = true; say(t('Aftershock of {0}', S.label), S.el); eqAfter(c, QR); area(c, QR, { ...X, mult: S.mult }); });   // the patch erupts: no longer one of its most
           }
         } else if (P.ground) ground(P.ground, c, R * 1.15, P.dur, S);
         if (P.fan && S.spent) { const a0 = Math.atan2(S.dx, S.dz), n = 1 + S.spent * 2; for (let i = 0; i < n; i++) { const a = a0 + (i - (n - 1) / 2) * .22; shoot({ ...S, aoe: false, P: { ...P, explodes: false } }, c, Math.sin(a), Math.cos(a), { speed: 20, range: 11 }); } }
@@ -19518,20 +19519,24 @@ export function initScene(el, api) {
     const last = {}, lasts = (j, e) => { const B = base(j); return B && (objs.some(o => !o.dead && o.name === B.name) || [e.curse, ...e.hexes || []].some(c => c?.name === B.name && c.s > 0) || time - (last[j] ?? -99) < Math.max(1, durOf(B))); };   // its object, its curse on the enemy, its duration
     const keep = slots().filter(j => { const B = base(j), tg = B ? api.info(B.g).gem?.tags || [] : []; return j !== i && j !== c && B && !B.P.toggle && !(B.P.stages && B.P.channel) && B.P.kind !== 'parry' && ['plant', 'duration', 'curse'].some(x => tg.includes(x)); });   // Parry (its duration is its stance): before a skill that gains from it only
     const shot = p => { const n = Math.ceil(dist(pp, p) / .5); for (let k = 1; k < n; k++) if (wallAt({ x: pp.x + (p.x - pp.x) * k / n, z: pp.z + (p.z - pp.z) * k / n }, .3)) return false; return true; };   // no wall's thickness on the way (inSight is its line)
-    let t = 0, j = i, was = null, idle = 0, packs = null, near = 0, nearOff = 0; const skip = new Map();   // near: Parry's block distance from the target, to stand within (not till nearOff once that could not be done)   // packs: when the last monster that is not its boss fell   // idle: the seconds its target has gone unhurt (out of reach at a wall's end): then another for 3 s, which moves you round
+    let t = 0, j = i, was = null, idle = 0, packs = null, near = 0, nearOff = 0, spot = null; const skip = new Map();   // spot: the earthen object a Warcry goes to shatter   // near: Parry's block distance from the target, to stand within (not till nearOff once that could not be done)   // packs: when the last monster that is not its boss fell   // idle: the seconds its target has gone unhurt (out of reach at a wall's end): then another for 3 s, which moves you round
     for (; base(i) && t < max && dummies.some(e => !e.dead); t += d) {
       const ok = x => !(skip.get(x) > t), e = nearest(pp, 1, ok)[0] || dummies.filter(x => !x.dead && ok(x)).sort((a, b) => dist(a.pos, pp) - dist(b.pos, pp))[0] || dummies.find(x => !x.dead);   // the nearest in sight, else the nearest
       bot = e;
       const due = cd - d * slowed() <= 0;   // step uses the held skill this frame
-      if (due) { near = 0; j = keep.find(k => !lasts(k, e)) ?? (c >= 0 && base(c) && e.rarity !== 'unique' ? c : i); const P = base(j).P;
+      if (due) { near = 0; spot = null; j = keep.find(k => !lasts(k, e)) ?? (c >= 0 && base(c) && e.rarity !== 'unique' ? c : i); const P = base(j).P;
         if (P.needsCharges && P.spend.length && !P.spend.some(k => charges[k] > 0)) { j = slots().find(k => P.spend.includes(base(k)?.P.gain)) ?? j;
           const pa = base(j).dmg?.stats?.consume_parry_debuff_on_hit_to_gain_X_frenzy_charges && slots().find(k => base(k)?.P.kind === 'parry');   // Engage's: from a Parried enemy only, so Parry it first
           const PS = pa != null && base(pa).dmg.stats, far = x => (x.atk?.shape === 'projectile' ? PS.base_maximum_active_block_distance_for_projectiles : PS.base_maximum_active_block_distance_for_non_projectiles) / 10 + SIM.body * (1 + x.sc);
           if (PS && !(time < (e.parried?.until ?? -1))) near = far(e);
-          if (near && dummies.some(x => !x.dead && x.wind && dist(x.pos, pp) <= far(x))) j = pa; } }   // when an enemy within its reach winds up an attack, as a player times it; else Engage, which hits all the same
+          if (near && dummies.some(x => !x.dead && x.wind && dist(x.pos, pp) <= far(x))) j = pa; }   // when an enemy within its reach winds up an attack, as a player times it; else Engage, which hits all the same
+        // a Warcry once one of the build's earthen objects (Earthshatter's spikes) has an enemy in what its shattering hits,
+        // gone to within its area of it, as a player shatters them; ready: off its cooldown, or an Endurance Charge to bypass it
+        const wc = slots().find(k => { const B = base(k); return B?.kind === 'warcry' && (!B.dmg?.cooldown || (cdReady[B.name] || []).filter(at => at > time).length < (B.dmg.uses || 1) || charges.endurance > 0); });
+        spot = wc != null && objs.filter(o => o.earth && o.shatter && !o.dead && !o.segs && dummies.some(x => !x.dead && o.near(x.pos) <= o.reach + SIM.body * x.sc)).sort((a, b) => a.near(pp) - b.near(pp))[0] || null; if (spot) j = wc; }
       idle = was && was[0] === e && e.life + e.es >= was[1] ? idle + d : 0; was = [e, e.life + e.es]; if (idle > 3) { skip.set(e, t + 3); idle = 0; } if (near && idle > 1.5) nearOff = t + 3;
-      const S = base(j), R = S.P.kind === 'parry' ? Infinity : Math.min((S.P.melee || S.kind === 'slam' ? strikeR(S) : SIM.castRange) + SIM.body * e.sc, t >= nearOff && near || Infinity);   // to its body's edge, as hits reach (inside); Parry: readied where you stand, within its block distance of the enemy
-      goal = dist(e.pos, pp) > R || !shot(e.pos) ? roundWalls(pp, { x: e.pos.x, z: e.pos.z }, SIM.body) : null; held = goal ? null : { i: j, key: null };
+      const S = base(j), to = spot && j !== i ? spot.pos : e.pos, R = to !== e.pos ? S.A * .9 : S.P.kind === 'parry' ? Infinity : Math.min((S.P.melee || S.kind === 'slam' ? strikeR(S) : SIM.castRange) + SIM.body * e.sc, t >= nearOff && near || Infinity);   // to its body's edge, as hits reach (inside); Parry: readied where you stand, within its block distance of the enemy
+      goal = dist(to, pp) > R || !shot(to) ? roundWalls(pp, { x: to.x, z: to.z }, SIM.body) : null; held = goal ? null : { i: j, key: null };
       if (!goal && due && j !== i) last[j] = time;
       tick(); if (low) me.life = Math.min(me.life, me.maxL * (TH().lowLife / 100 || LOW));
       if (packs == null && dummies.every(e => e.dead || e.rarity === 'unique')) packs = t + d;

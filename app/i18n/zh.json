@@ -1240,5 +1240,6 @@
  "Use {0} on the packs and {1} on the bosses: the build clears the test map faster.": "對怪物群使用 {0}，對首領使用 {1}：此配置清完測試地圖更快。",
  "Left out after that test (it clears as fast without, with fewer buttons): {0}.": "該測試後移除（沒有它清怪一樣快，按鍵更少）：{0}。",
  "Use {0} to gain the {1} {2} needs.": "使用 {0} 來獲得 {2} 所需的{1}。",
- "Use {0} on an enemy, then {1} on it, to gain the {2} {3} needs.": "對敵人使用 {0}，再對它使用 {1}，來獲得 {3} 所需的{2}。"
+ "Use {0} on an enemy, then {1} on it, to gain the {2} {3} needs.": "對敵人使用 {0}，再對它使用 {1}，來獲得 {3} 所需的{2}。",
+ "Use {0} near the earthen pillars of {1} to shatter them.": "在{1}的大地尖刺附近使用{0}，使其粉碎。"
 }

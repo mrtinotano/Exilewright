@@ -178,7 +178,8 @@ export function extras(s, g, b, sum) {
 }
 // the parts every use of the skill deals to its target besides its own hit, as the scene fires them: Glacial Cascade's
 // final spike, Rolling Slam's second slam, Siege Cascade's bolts' explosion, Shield Charge's hit on the enemy it crashes
-// into, Explosive Spear's lodged spear exploding; each with its own more damage against a state. The scene's others are
+// into, Explosive Spear's lodged spear exploding, Earthquake's Jagged Ground erupting (at most its patches each Detonation
+// Time, as the scene), Earthshatter's spike shattered by the build's Warcry (spikeShare); each with its own more damage against a state. The scene's others are
 // not: under a condition (a Shock consumed, Perfect Timing, a Frenzy Charge spent...), over time (grounds, orbs), on
 // other enemies (Lightning Spear's bolts), past the target (Stampede's slam) or in place of a hit (Rapid Assault's
 // last stab). ponytail: Explosive Spear's Frenzy-charged cross (in place of its explosion) is not counted
@@ -188,8 +189,15 @@ const PER_USE = new Set(['GlacialCascadeLastSpikePlayer', 'RollingSlamSecondSlam
 // use a second (keywords.json Consume: it cannot be inflicted again for 1 s), as stateMore
 export const PART_STATE = { SiphoningStrikePulsePlayer: ['shock'], FragmentationRoundsFreezeShatterPlayer: ['freeze'], ShockchainArrowExplosionPlayer: ['shock', 'electrocute'],
   ElementalSunderingFirePlayer: ['ignite'], ElementalSunderingLightningPlayer: ['shock'] };
+// Earthshatter: a Warcry shatters the spikes left since the one before (the scene's trial cries once one has an enemy
+// by it): each cooldown of the build's quickest Warcry, those of its uses then, up to its most spikes and those still
+// standing (its duration). ponytail: the Warcry's base cooldown, no cooldown recovery nor Endurance Charges to bypass it
+const spikeShare = (s, b) => { const cd = Math.min(...b.gems.filter(h => GEM[h.name]?.types?.includes('Warcry')).map(h => (SK.skills[h.name]?.constant?._cooldown_ms || 1000) / 1000)), u = s.speed || 1;
+  return Math.min(1, Math.min(s.stats.spike_slam_max_spikes || 1, u * Math.min(cd, s.shape?.duration || s.stats.base_skill_effect_duration / 1000 || cd)) / (u * cd)); };
 // [{ key, tab, s, w (its share of the uses), on (the states it needs, if any) }]
 export const perUse = (g, s, b) => subsOf(g, s).filter(y => y.s.dps != null && !y.s.noUse).flatMap(y => PER_USE.has(y.key) ? [{ ...y, w: 1 }]
+  : y.key === 'EarthshatterSpikePlayer' ? (b?.gems || []).some(h => GEM[h.name]?.types?.includes('Warcry')) ? [{ ...y, w: spikeShare(s, b) }] : []
+  : y.key === 'EarthquakeAftershockPlayer' ? [{ ...y, w: Math.min(1, (s.stats.base_number_of_earthquakes_allowed || 1) / ((s.shape?.detonate || s.stats.base_skill_detonation_time / 1000) * (s.speed || 1))) }]
   : PART_STATE[y.key]?.some(k => b?.conds?.['enemy:' + STATE_COND[k]]) ? [{ ...y, w: Math.min(1, 1 / (s.speed || 1)), on: PART_STATE[y.key] }] : []);
 // what the enemy takes more from the Shock the build keeps on it, as the Simulator's takes(): the game's base magnitude
 // by the build's shock effect, for the time the skill's own hits keep it Shocked (calc.js ailUptime), all the time when

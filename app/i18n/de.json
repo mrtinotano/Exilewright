@@ -1240,5 +1240,6 @@
  "Use {0} on the packs and {1} on the bosses: the build clears the test map faster.": "Setzt {0} gegen die Gruppen und {1} gegen die Bosse ein: Der Build räumt die Testkarte schneller.",
  "Left out after that test (it clears as fast without, with fewer buttons): {0}.": "Nach diesem Test entfernt (räumt ohne genauso schnell, mit weniger Tasten): {0}.",
  "Use {0} to gain the {1} {2} needs.": "Setzt {0} ein, um die {1} zu erhalten, die {2} braucht.",
- "Use {0} on an enemy, then {1} on it, to gain the {2} {3} needs.": "Setzt {0} gegen einen Gegner ein, dann {1} gegen ihn, um die {2} zu erhalten, die {3} braucht."
+ "Use {0} on an enemy, then {1} on it, to gain the {2} {3} needs.": "Setzt {0} gegen einen Gegner ein, dann {1} gegen ihn, um die {2} zu erhalten, die {3} braucht.",
+ "Use {0} near the earthen pillars of {1} to shatter them.": "Setzt {0} in der Nähe der Erdsäulen von {1} ein, um sie explodieren zu lassen."
 }

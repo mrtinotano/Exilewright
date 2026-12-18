@@ -1240,5 +1240,6 @@
  "Use {0} on the packs and {1} on the bosses: the build clears the test map faster.": "ใช้ {0} กับกลุ่มมอนสเตอร์และ {1} กับบอส: บิลด์เคลียร์แผนที่ทดสอบได้เร็วขึ้น",
  "Left out after that test (it clears as fast without, with fewer buttons): {0}.": "เอาออกหลังการทดสอบนั้น (เคลียร์ได้เร็วเท่าเดิมโดยไม่มี และใช้ปุ่มน้อยลง): {0}",
  "Use {0} to gain the {1} {2} needs.": "ใช้ {0} เพื่อรับ {1} ที่ {2} ต้องใช้",
- "Use {0} on an enemy, then {1} on it, to gain the {2} {3} needs.": "ใช้ {0} กับศัตรู แล้วใช้ {1} กับศัตรูตัวนั้น เพื่อรับ {2} ที่ {3} ต้องใช้"
+ "Use {0} on an enemy, then {1} on it, to gain the {2} {3} needs.": "ใช้ {0} กับศัตรู แล้วใช้ {1} กับศัตรูตัวนั้น เพื่อรับ {2} ที่ {3} ต้องใช้",
+ "Use {0} near the earthen pillars of {1} to shatter them.": "ใช้ {0} ใกล้แท่นดินของ {1} เพื่อทำให้แตกสลาย"
 }

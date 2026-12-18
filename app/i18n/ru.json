@@ -1240,5 +1240,6 @@
  "Use {0} on the packs and {1} on the bosses: the build clears the test map faster.": "Используйте {0} против групп и {1} против боссов: билд быстрее зачищает тестовую карту.",
  "Left out after that test (it clears as fast without, with fewer buttons): {0}.": "Убрано после этого теста (без него зачистка так же быстра, а кнопок меньше): {0}.",
  "Use {0} to gain the {1} {2} needs.": "Используйте {0}, чтобы получать {1}, нужные для {2}.",
- "Use {0} on an enemy, then {1} on it, to gain the {2} {3} needs.": "Используйте {0} на враге, затем {1} на нём, чтобы получать {2}, нужные для {3}."
+ "Use {0} on an enemy, then {1} on it, to gain the {2} {3} needs.": "Используйте {0} на враге, затем {1} на нём, чтобы получать {2}, нужные для {3}.",
+ "Use {0} near the earthen pillars of {1} to shatter them.": "Используйте {0} рядом с земляными столбами {1}, чтобы они рассыпались."
 }
