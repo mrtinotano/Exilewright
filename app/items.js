@@ -507,7 +507,7 @@ console.assert((w => w?.tier === 15 && w.mods.Fire?.[0] === 22 && w.mods.Cd?.[0]
   { tiers: Array.from({ length: 16 }, (_, i) => ({ name: `Waystone (Tier ${i + 1})`, tag: 'high' })), mods: [{ id: 'Fire', stats: ['map_monsters_%_all_damage_to_gain_as_fire'], rolls: { high: [[15, 19]] } },
     { id: 'Cd', stats: ['map_player_cooldown_speed_+%_final'], rolls: { high: [[-30, -25]] } }, { id: 'Crit', stats: ['map_monsters_critical_strike_chance_+%', 'map_monsters_critical_strike_multiplier_+'], rolls: { high: [[200, 240], [21, 25]] } }] })), 'parseWaystone');
 export function parseItem(text) {
-  if (!/^(Rarity:|-{4,}$)/m.test(text)) text = fromTrade(text);
+  if (!/^\s*(Rarity:|-{4,}$)/m.test(text)) text = fromTrade(text);   // a line may be indented (poe2db's Path of Building codes)
   const raw = text.replace(/\r/g, '').split('\n').map(l => l.trim()).filter(Boolean);
   let ri = raw.findIndex(l => /^Rarity:/i.test(l));
   if (ri < 0) {   // another language: the names follow the last label of the first block
@@ -1361,6 +1361,7 @@ export function initItems(el, getReal, changed, jewelSockets, snapOf0, tree, tra
 }
 
 // self-check, a rare as the game copies it (detailed text): two plain modifiers, not the two-line one of another tier
+console.assert(parseItem('\n\t\t\tRarity: RARE\nNew Item\nDeath Mail\nImplicits: 0\n')?.item.base === 'Death Mail', 'indented Path of Building item (poe2db)');
 console.assert(parseItem('Rarity: Rare\nWoe Crusher\nOmen Sceptre\n--------\nSpirit: 134 (augmented)\n--------\nItem Level: 80\n--------\n{ Prefix Modifier "Viscount\'s" (Tier: 6) }\n34(33-38)% increased Spirit\n{ Prefix Modifier "Blue" (Tier: 1) — Mana }\n+159(150-164) to maximum Mana')
   ?.item.mods.map(m => m.values).join() === '34,159', 'parseItem: detailed item text');
 // ...and a flask: what it is by itself and how to use it are not modifiers nobody understood
