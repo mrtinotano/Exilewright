@@ -472,7 +472,7 @@
  "Resistances (sum, up to their maximum)": "耐性 (合計、最大値まで)",
  "Movement speed": "移動スピード",
  "Balanced: damage per second × toughness, so neither is given up for the other.": "バランス: 秒間ダメージ × 耐久力。どちらかを犠牲にしません。",
- "Toughness: how many hits of a normal monster of your level it takes to bring the character down. Evasion, block, armour and resistances count; recovery does not.": "耐久力: 自分のレベルのノーマルモンスターが何回ヒットすればキャラクターが倒れるか。回避力、ブロック、アーマー、耐性を計算し、回復は含みません。",
+ "Toughness: how many hits of a normal monster of your level it takes to bring the character down. Evasion, block, armour and resistances count, and the life regeneration and leech recovered while the life lasts.": "耐久力: 自分のレベルのノーマルモンスターが何回ヒットすればキャラクターが倒れるか。回避力、ブロック、アーマー、耐性と、ライフが持つ間に回復するライフ再生とライフ吸収を計算します。",
  "Passive tree": "パッシブツリー",
  "Spends the points on the passives that raise the objective the most, one step at a time: good paths, not a proven best one. Keystones and effects the planner does not calculate are never a reason to walk somewhere.": "目標を最も上げるパッシブに1歩ずつポイントを振ります: 良いルートを出しますが、最適が保証されるわけではありません。キーストーンやプランナーが計算しない効果を理由にルートを選ぶことはありません。",
  "Points to spend": "振るポイント",

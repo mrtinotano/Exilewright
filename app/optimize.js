@@ -3,7 +3,7 @@
 // what the calculation (calc.js) says is best, so they only see what the planner calculates: a passive or support
 // whose effect is conditional or not modelled counts as nothing.
 // No DOM here: optview.js is the screen, app.js owns the build.
-import { skill, ailDot, ailUptime, ailChanceOf, usedBy, curseLimit, character, attributes, supportKnown, metaAdds, subDamage, subsOf, dotSum, typeSets, fitsGem, skillWindow, windowStats, offHand, reservation } from './calc.js';
+import { skill, ailDot, ailUptime, ailChanceOf, usedBy, curseLimit, character, recovery, attributes, supportKnown, metaAdds, subDamage, subsOf, dotSum, typeSets, fitsGem, skillWindow, windowStats, offHand, reservation } from './calc.js';
 import { typical, hitChanceExact, playerTakes, K, TYPES, enemyTakes, playerHitChance } from './enemies.js';
 import { profile } from './skillfx.js';
 import { SK } from './skilldata.js';
@@ -29,16 +29,28 @@ export const OBJECTIVES = {
 const clamp = (x, a, b) => Math.max(a, Math.min(b, x));
 // Toughness: how many hits of a normal monster of the character's level it takes to bring the character down.
 // 40% of the hits are physical and 15% each fire, cold, lightning and chaos (monsters differ: a fixed mix that makes
-// every defence count). Evasion (hits that miss), block, armour and resistances are in; recovery, ailments and
-// critical hits are not (Wind Dancer's more evasion at its most stages is: calc.js windEva). Chaos damage removes twice as much energy shield. With Mind Over Matter the mana takes damage too.
+// every defence count). Evasion (hits that miss), block, armour and resistances are in; ailments and critical hits are
+// not (Wind Dancer's more evasion at its most stages is: calc.js windEva). Chaos damage removes twice as much energy shield. With Mind Over Matter the mana takes damage too.
+// Recovery (sum given): the life regenerated and leeched a second (s: the skill whose hits leech) over the seconds the
+// pool lasts without it. The yardstick monster deals its damage a second (enemies.js enemyStats scales a hit by its
+// attack time), so a hit is a second. ponytail: only what comes back while the pool would last; counting what comes back
+// in the time that buys too has no end when the recovery outdoes the hits (a skill's dps as calc.js gives it: one that
+// needs charges, Eviscerate, leeches as if used at its attack speed)
 const MIX = { physical: .4, fire: .15, cold: .15, lightning: .15, chaos: .15 };
-export function toughness(c) {
+export function toughness(c, sum, s) {
   const m = typical(c.level), life = c.life || 0;
   if (!m.damage) return life + c.es;
   const lost = TYPES.reduce((s, type) => s + MIX[type] * playerTakes(c, type, m.damage) / ((life + (c.mom ? c.mana || 0 : 0) + c.es / (type === 'chaos' ? 2 : 1)) || 1), 0);   // share of the pool an average hit removes
   const lands = hitChanceExact(m.accuracy, c.evasion * (1 + (c.windEva || 0) / 100), c.evadeMax) / 100 * (1 - clamp(c.block || 0, 0, c.blockMax ?? K.player_max_block ?? 50) / 100 * (1 - (c.blockTaken || 0) / 100));
-  return lost > 0 && lands > 0 ? 1 / (lost * lands) : 0;
+  const k = lost * lands; if (!(k > 0)) return 0;
+  const r = sum && recovery(c, sum), rec = r ? (r.lifeRegen || 0) + leeched(s, 'life') * (r.recMore ?? 1) : 0;
+  return (1 + rec / (k * (life + (c.mom ? c.mana || 0 : 0) + c.es) || 1)) / k;
 }
+// life or mana (r) a skill's hits leech a second, as the simulator (scene.js leech): of the damage of the types it leeches
+// (and a spell's whole), its increase, each hit counted up to leech_max_damage
+export const leeched = (s, r) => { const x = s?.leech?.[r], mid = e => s.hits?.[e] ? (s.hits[e][0] + s.hits[e][1]) / 2 : 0;
+  return !x || !(s.avg > 0) || !(s.dps > 0) ? 0 : s.dps * (x.of.reduce((n, e) => n + mid(e), 0) * x.phys + s.avg * x.all) / 100 / s.avg * x.more * Math.min(1, K.leech_max_damage / s.perHit); };
+console.assert(leeched({ leech: { life: { of: ['physical'], phys: 10, all: 0, more: 1 } }, hits: { physical: [50, 150] }, avg: 100, dps: 1000, perHit: 100 }, 'life') === 100, 'leeched: 10% of the physical damage a second');
 // hits and damage over time of a skill, per second (null: the skill deals no damage the app can work out); a gem with no
 // damage of its own, what the skills it sets off deal (calc.js subDamage: Ancestral Cry's Volcanic Steps and Eruption).
 // g.sub: only that one of them (the Optimizer's choice: a build for Volcanic Steps), per hit if it has no rate of its own;
@@ -216,8 +228,8 @@ export function score(key, b, sum, g, box = {}) {
     const G = geoOf?.({ ...raw, supports: g.supports ?? raw.supports, ...P && { part: g.sub } }, sum, b); return G?.radiusFromData && G.radius > 0 ? G.radius : null; }
   const c = box.c ||= character(b, sum);
   switch (key) {
-    case 'mix': { const d = damage(sk(), g, b, sum); return d == null ? null : d * toughness(c); }
-    case 'tough': return toughness(c);
+    case 'mix': { const d = damage(sk(), g, b, sum); return d == null ? null : d * toughness(c, sum, sk()); }
+    case 'tough': return toughness(c, sum, g && sk());
     case 'pool': return (c.life || 0) + c.es;
     case 'res': return Object.values(c.res).reduce((s, r) => s + r.capped, 0);
     default: return c[key] ?? 0;

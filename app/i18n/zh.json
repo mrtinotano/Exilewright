@@ -472,7 +472,7 @@
  "Resistances (sum, up to their maximum)": "抗性（總和，以上限為準）",
  "Movement speed": "移動速度",
  "Balanced: damage per second × toughness, so neither is given up for the other.": "平衡：每秒傷害 × 坦度，不會為了其中一項而犧牲另一項。",
- "Toughness: how many hits of a normal monster of your level it takes to bring the character down. Evasion, block, armour and resistances count; recovery does not.": "坦度：需要多少次你等級的普通怪物擊中才能擊倒角色。計入閃避、格擋、護甲與抗性；不計入恢復。",
+ "Toughness: how many hits of a normal monster of your level it takes to bring the character down. Evasion, block, armour and resistances count, and the life regeneration and leech recovered while the life lasts.": "坦度：需要多少次你等級的普通怪物擊中才能擊倒角色。計入閃避、格擋、護甲與抗性，以及生命撐住期間恢復的生命再生與生命偷取。",
  "Passive tree": "天賦樹",
  "Spends the points on the passives that raise the objective the most, one step at a time: good paths, not a proven best one. Keystones and effects the planner does not calculate are never a reason to walk somewhere.": "將點數逐步投入最能提升目標的天賦：能得到不錯的路徑，但不保證是最佳解。規劃器無法計算的核心天賦與效果，絕不會成為前往某處的理由。",
  "Points to spend": "可用點數",

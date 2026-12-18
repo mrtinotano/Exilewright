@@ -472,7 +472,7 @@
  "Resistances (sum, up to their maximum)": "저항 (합계, 최대치까지)",
  "Movement speed": "이동 속도",
  "Balanced: damage per second × toughness, so neither is given up for the other.": "균형: 초당 피해 × 생존력. 어느 한쪽을 희생하지 않습니다.",
- "Toughness: how many hits of a normal monster of your level it takes to bring the character down. Evasion, block, armour and resistances count; recovery does not.": "생존력: 같은 레벨 일반 몬스터의 적중 몇 번에 캐릭터가 쓰러지는지. 회피, 막기, 방어도, 저항은 계산하며 회복은 계산하지 않습니다.",
+ "Toughness: how many hits of a normal monster of your level it takes to bring the character down. Evasion, block, armour and resistances count, and the life regeneration and leech recovered while the life lasts.": "생존력: 같은 레벨 일반 몬스터의 적중 몇 번에 캐릭터가 쓰러지는지. 회피, 막기, 방어도, 저항과 함께 생명력이 버티는 동안 회복하는 생명력 재생과 흡수를 계산합니다.",
  "Passive tree": "패시브 트리",
  "Spends the points on the passives that raise the objective the most, one step at a time: good paths, not a proven best one. Keystones and effects the planner does not calculate are never a reason to walk somewhere.": "목표를 가장 크게 올리는 패시브에 한 단계씩 포인트를 사용합니다: 좋은 경로이지 증명된 최적 경로는 아닙니다. 플래너가 계산하지 않는 핵심 패시브와 효과 때문에 경로를 정하지는 않습니다.",
  "Points to spend": "사용할 포인트",

@@ -472,7 +472,7 @@
  "Resistances (sum, up to their maximum)": "Сопротивления (сумма, до их максимума)",
  "Movement speed": "Скорость передвижения",
  "Balanced: damage per second × toughness, so neither is given up for the other.": "Баланс: урон в секунду × живучесть, чтобы ничем не жертвовать ради другого.",
- "Toughness: how many hits of a normal monster of your level it takes to bring the character down. Evasion, block, armour and resistances count; recovery does not.": "Живучесть: сколько ударов обычного монстра вашего уровня нужно, чтобы убить персонажа. Учитываются уклонение, блок, броня и сопротивления; восстановление — нет.",
+ "Toughness: how many hits of a normal monster of your level it takes to bring the character down. Evasion, block, armour and resistances count, and the life regeneration and leech recovered while the life lasts.": "Живучесть: сколько ударов обычного монстра вашего уровня нужно, чтобы убить персонажа. Учитываются уклонение, блок, броня и сопротивления, а также регенерация и похищение здоровья, восстановленные, пока держится здоровье.",
  "Passive tree": "Дерево пассивных умений",
  "Spends the points on the passives that raise the objective the most, one step at a time: good paths, not a proven best one. Keystones and effects the planner does not calculate are never a reason to walk somewhere.": "Тратит очки на пассивные умения, сильнее всего повышающие цель, шаг за шагом: хорошие пути, а не доказанно лучший. Ключевые умения и эффекты, которые планировщик не рассчитывает, никогда не становятся причиной куда-то идти.",
  "Points to spend": "Очков потратить",

@@ -1942,7 +1942,7 @@ const sockets = () => [...sockOn(B())].filter(isSock).map((id, i) => ({ id, labe
 const renderItems = initItems($('items'), B, () => { keepSplit(); save(); renderSide(); },
   sockets,
   (items, sq) => snap({ ...B(), items, ...sq && { squire: { ...B().squire, items: sq } } }), treeSum,   // sq: the Squire's gear in its place
-  { can: slot => SEARCH_SLOTS.includes(slot) || slot.startsWith('jewel:'), map: drawSocket, show: id => showOnTree([id]), money: () => renderOpt.money(), tough: items => { const b = { ...B(), items }; return toughness(character(b, sumOf(b))); }, find: (...a) => renderOpt.better(...a), price: p => renderOpt.price(p), site: siteQuery, item: (league, l, state) => siteQuery(league, listingQuery(l, state)) },
+  { can: slot => SEARCH_SLOTS.includes(slot) || slot.startsWith('jewel:'), map: drawSocket, show: id => showOnTree([id]), money: () => renderOpt.money(), tough: items => { const b = { ...B(), items }, s = sumOf(b); return toughness(character(b, s), s); }, find: (...a) => renderOpt.better(...a), price: p => renderOpt.price(p), site: siteQuery, item: (league, l, state) => siteQuery(league, listingQuery(l, state)) },
   (plain, A, Z) => { const mk = (items, sq) => ({ ...B(), items, ...sq && { squire: { ...B().squire, items: sq } } });   // the gear's change while a state holds
     return condImpact(mk(...A), mk(...Z), plain); });
 const renderSkills = initSkills($('skills'), $('skillPanel'), B, () => { save(); renderSide(); }, treeSum, addGem, geo, () => builds[vsId] && vsId !== cur && { b: builds[vsId], sum: sumOf(builds[vsId]) });

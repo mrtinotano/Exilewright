@@ -472,7 +472,7 @@
  "Resistances (sum, up to their maximum)": "ค่าต้านทาน (ผลรวม ไม่เกินค่าสูงสุด)",
  "Movement speed": "ความเร็วเคลื่อนที่",
  "Balanced: damage per second × toughness, so neither is given up for the other.": "สมดุล: ความเสียหายต่อวินาที × ความทนทาน เพื่อไม่ให้เสียด้านใดด้านหนึ่ง",
- "Toughness: how many hits of a normal monster of your level it takes to bring the character down. Evasion, block, armour and resistances count; recovery does not.": "ความทนทาน: จำนวนครั้งที่มอนสเตอร์ธรรมดาเลเวลเดียวกับคุณต้องปะทะเพื่อล้มตัวละคร นับการหลบหลีก บล็อค ค่าเกราะ และค่าต้านทาน แต่ไม่นับการฟื้นฟู",
+ "Toughness: how many hits of a normal monster of your level it takes to bring the character down. Evasion, block, armour and resistances count, and the life regeneration and leech recovered while the life lasts.": "ความทนทาน: จำนวนครั้งที่มอนสเตอร์ธรรมดาเลเวลเดียวกับคุณต้องปะทะเพื่อล้มตัวละคร นับการหลบหลีก บล็อค ค่าเกราะ และค่าต้านทาน รวมถึงการฟื้นฟูและการดูดพลังชีวิตที่ได้คืนระหว่างที่พลังชีวิตยังเหลือ",
  "Passive tree": "ทรีพาสซีฟ",
  "Spends the points on the passives that raise the objective the most, one step at a time: good paths, not a proven best one. Keystones and effects the planner does not calculate are never a reason to walk somewhere.": "ใช้แต้มกับพาสซีฟที่เพิ่มเป้าหมายมากที่สุดทีละขั้น: ได้เส้นทางที่ดี ไม่ใช่เส้นทางที่ดีที่สุดที่พิสูจน์แล้ว คีย์สโตนและผลที่ตัววางแผนไม่คำนวณจะไม่เป็นเหตุผลให้เดินไปทางนั้น",
  "Points to spend": "แต้มที่จะใช้",

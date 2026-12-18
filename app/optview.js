@@ -4,13 +4,12 @@
 //   ctx: { build(), id(), rev(), sumOf(b), snap(b), tree, N, rootOf(b), total (tree points), setNodes(b, nodes), sockets(b) (its allocated jewel sockets),
 //          change(fn(b)) (edits the build, saves, redraws), showOnTree(ids) }
 import { t, esc, tn, fmt, termOf } from './i18n.js';
-import { OBJECTIVES, score, whyNot, optimizeTree, bestSupports, windowGoals, foe, infused, perUse, PART_STATE, STATE_COND } from './optimize.js';
+import { OBJECTIVES, score, leeched, whyNot, optimizeTree, bestSupports, windowGoals, foe, infused, perUse, PART_STATE, STATE_COND } from './optimize.js';
 import { GEM, colour, supportText, tabName } from './skills.js';
 import { SK } from './skilldata.js';
 import { gemReq, usedBy, skill, curseLimit, condsIn, subsOf, dealt, character, requiredLevel, spentOf, pointsOf, attributes, typeSets, metaAdds, fitsGem, reservation, recovery, ailUptime, ailDot, reqRules } from './calc.js';
 import { SLOTS, baseOf, classOf, slotClasses, slotOpen, flaskOf, flaskLabel, wear, priceLines, affixLines, uniqueLines, modsOf, unmet, radiusOf, newItem, drawnMods, uniqueName, pickSkill, itemImg, JEWEL_UNIQUES, formsOf, basesFor, rollable, statsOf, isShield, offhandFits, needOf, haveFor, uniquesFor, flaskRecovery, SOCKETABLES } from './items.js';
 import { diff, impactHtml, impactList } from './impact.js';
-import { K as MON_K } from './enemies.js';
 import { stored, put, ask } from './settings.js';
 import { SIM, profile } from './skillfx.js';
 import { CATEGORY, SEARCH_SLOTS, STATUS, CURRENCY, MONEY, wanted, withIds, findGear, findLike, findBetter, leagues, weighted, siteQuery, listingQuery } from './trade.js';
@@ -20,7 +19,7 @@ const img = p => p ? 'poe2_data/available/img/' + p.toLowerCase().replace(/\.dds
 const ATTR = { str: ['Strength', '#c44'], dex: ['Dexterity', '#4a4'], int: ['Intelligence', '#48c'] };
 const NOTES = {
   mix: 'Balanced: damage per second × toughness, so neither is given up for the other.',
-  tough: 'Toughness: how many hits of a normal monster of your level it takes to bring the character down. Evasion, block, armour and resistances count; recovery does not.',
+  tough: 'Toughness: how many hits of a normal monster of your level it takes to bring the character down. Evasion, block, armour and resistances count, and the life regeneration and leech recovered while the life lasts.',
 };
 const SHOWN = 20;   // items of a gear search on screen
 const OWN = /^(flask|charm)/;   // slots whose items change none of the objectives (a flask, a charm): searched by the modifiers picked alone
@@ -547,9 +546,7 @@ export function initOpt(el, ctx) {
   // (scene.js leech: of each hit's damage of the types it leeches and of a spell's whole, its increase, the damage of a hit
   // counted up to leech_max_damage; none with Lochtonial Caress or Indigon). s, c: its skill() and character() if worked out
   const manaOf = (z, sum, g, s = skill(g, z, sum), c = character(z, sum)) => {
-    const r = recovery(c, sum), x = s.leech?.mana, mid = e => s.hits?.[e] ? (s.hits[e][0] + s.hits[e][1]) / 2 : 0;
-    const leech = !x || !(s.avg > 0) || !(s.dps > 0) || r.noManaLeech || r.manaRegenOnly ? 0
-      : s.dps * (x.of.reduce((n, e) => n + mid(e), 0) * x.phys + s.avg * x.all) / 100 / s.avg * x.more * Math.min(1, MON_K.leech_max_damage / s.perHit);
+    const r = recovery(c, sum), leech = r.noManaLeech || r.manaRegenOnly ? 0 : leeched(s, 'mana');
     // regeneration and a mana flask that applies its effect constantly (Lavianga's Spirits: items.js flaskRecovery), none with Indigon's
     return { spend: (s.cost || 0) * (s.costPerSecond ? 1 : s.speed || 0), regen: (r.manaRegen || 0) + (r.manaRegenOnly ? 0 : flaskRecovery(z.items, sum).mana), leech };
   };

@@ -472,7 +472,7 @@
  "Resistances (sum, up to their maximum)": "Resistências (soma, até o máximo delas)",
  "Movement speed": "Velocidade de movimento",
  "Balanced: damage per second × toughness, so neither is given up for the other.": "Equilibrado: dano por segundo × robustez, para não abrir mão de um pelo outro.",
- "Toughness: how many hits of a normal monster of your level it takes to bring the character down. Evasion, block, armour and resistances count; recovery does not.": "Robustez: quantos acertos de um monstro normal do seu nível são necessários para derrubar o personagem. Evasão, bloqueio, armadura e resistências contam; a recuperação não.",
+ "Toughness: how many hits of a normal monster of your level it takes to bring the character down. Evasion, block, armour and resistances count, and the life regeneration and leech recovered while the life lasts.": "Robustez: quantos acertos de um monstro normal do seu nível são necessários para derrubar o personagem. Evasão, bloqueio, armadura e resistências contam, e a regeneração e o roubo de vida recuperados enquanto a vida dura.",
  "Passive tree": "Árvore passiva",
  "Spends the points on the passives that raise the objective the most, one step at a time: good paths, not a proven best one. Keystones and effects the planner does not calculate are never a reason to walk somewhere.": "Gasta os pontos nas passivas que mais aumentam o objetivo, um passo de cada vez: bons caminhos, não o melhor comprovado. Pedras angulares e efeitos que o planejador não calcula nunca são motivo para ir a algum lugar.",
  "Points to spend": "Pontos a gastar",

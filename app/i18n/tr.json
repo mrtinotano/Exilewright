@@ -472,7 +472,7 @@
  "Resistances (sum, up to their maximum)": "Dirençler (toplam, maksimumlarına kadar)",
  "Movement speed": "Hareket hızı",
  "Balanced: damage per second × toughness, so neither is given up for the other.": "Dengeli: saniye başına hasar × sağlamlık, böylece biri diğeri için feda edilmez.",
- "Toughness: how many hits of a normal monster of your level it takes to bring the character down. Evasion, block, armour and resistances count; recovery does not.": "Sağlamlık: senin seviyendeki normal bir canavarın karakteri yere sermesi için kaç vuruş gerektiği. Kaçınma, engelleme, zırh ve dirençler sayılır; kazanım sayılmaz.",
+ "Toughness: how many hits of a normal monster of your level it takes to bring the character down. Evasion, block, armour and resistances count, and the life regeneration and leech recovered while the life lasts.": "Sağlamlık: senin seviyendeki normal bir canavarın karakteri yere sermesi için kaç vuruş gerektiği. Kaçınma, engelleme, zırh ve dirençler ile can dayandığı sürece geri kazanılan can yenilenmesi ve can emilimi sayılır.",
  "Passive tree": "Pasif ağacı",
  "Spends the points on the passives that raise the objective the most, one step at a time: good paths, not a proven best one. Keystones and effects the planner does not calculate are never a reason to walk somewhere.": "Puanları, hedefi en çok yükselten pasiflere adım adım harcar: iyi yollar bulur, kanıtlanmış en iyisini değil. Kilit taşları ve planlayıcının hesaplamadığı etkiler hiçbir zaman bir yöne gitme nedeni olmaz.",
  "Points to spend": "Harcanacak puan",
