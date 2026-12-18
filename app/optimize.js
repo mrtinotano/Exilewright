@@ -4,7 +4,7 @@
 // whose effect is conditional or not modelled counts as nothing.
 // No DOM here: optview.js is the screen, app.js owns the build.
 import { skill, ailDot, ailUptime, ailChanceOf, usedBy, curseLimit, character, recovery, attributes, supportKnown, metaAdds, subDamage, subsOf, dotSum, typeSets, fitsGem, skillWindow, windowStats, offHand, reservation } from './calc.js';
-import { typical, hitChanceExact, playerTakes, K, TYPES, enemyTakes, playerHitChance } from './enemies.js';
+import { typical, hitChanceExact, playerTakes, K, TYPES, enemyTakes, playerHitChance, MAP } from './enemies.js';
 import { profile } from './skillfx.js';
 import { SK } from './skilldata.js';
 import { newItem } from './items.js';
@@ -31,11 +31,14 @@ const clamp = (x, a, b) => Math.max(a, Math.min(b, x));
 // 40% of the hits are physical and 15% each fire, cold, lightning and chaos (monsters differ: a fixed mix that makes
 // every defence count). Evasion (hits that miss), block, armour and resistances are in; ailments and critical hits are
 // not (Wind Dancer's more evasion at its most stages is: calc.js windEva). Chaos damage removes twice as much energy shield. With Mind Over Matter the mana takes damage too.
-// Recovery (sum given): the life regenerated and leeched a second (s: the skill whose hits leech) over the seconds the
-// pool lasts without it. The yardstick monster deals its damage a second (enemies.js enemyStats scales a hit by its
-// attack time), so a hit is a second. ponytail: only what comes back while the pool would last; counting what comes back
-// in the time that buys too has no end when the recovery outdoes the hits (a skill's dps as calc.js gives it: one that
-// needs charges, Eviscerate, leeches as if used at its attack speed)
+// Recovery (sum given): the life regenerated and leeched a second (s: the skill whose hits leech) against what a pack of
+// the Simulator's test map deals a second (monsters.json map.run: its monsters, each the yardstick one, whose hit
+// enemies.js enemyStats scales by its attack time, so a hit is a second): the hits count 1 + rec / (rec + damage) times,
+// twice at most. ponytail: a burst bigger than the pool kills whatever comes back (Ice Shot leeching 80,000 a second, its
+// toughness counted without that bound, gave up its damage and evasion for it and died 7 times in the test), so recovery
+// is worth up to one more pool (a skill's dps as calc.js gives it: one that needs charges, Eviscerate, leeches as if used
+// at its attack speed)
+const PACK = (P => P.length ? P.reduce((n, p) => n + p.count + (p.extra || []).reduce((m, e) => m + e[1], 0), 0) / P.length : 1)(MAP.run?.packs || []);
 const MIX = { physical: .4, fire: .15, cold: .15, lightning: .15, chaos: .15 };
 export function toughness(c, sum, s) {
   const m = typical(c.level), life = c.life || 0;
@@ -44,7 +47,7 @@ export function toughness(c, sum, s) {
   const lands = hitChanceExact(m.accuracy, c.evasion * (1 + (c.windEva || 0) / 100), c.evadeMax) / 100 * (1 - clamp(c.block || 0, 0, c.blockMax ?? K.player_max_block ?? 50) / 100 * (1 - (c.blockTaken || 0) / 100));
   const k = lost * lands; if (!(k > 0)) return 0;
   const r = sum && recovery(c, sum), rec = r ? (r.lifeRegen || 0) + leeched(s, 'life') * (r.recMore ?? 1) : 0;
-  return (1 + rec / (k * (life + (c.mom ? c.mana || 0 : 0) + c.es) || 1)) / k;
+  return (1 + rec / (rec + PACK * k * (life + (c.mom ? c.mana || 0 : 0) + c.es) || 1)) / k;
 }
 // life or mana (r) a skill's hits leech a second, as the simulator (scene.js leech): of the damage of the types it leeches
 // (and a spell's whole), its increase, each hit counted up to leech_max_damage
