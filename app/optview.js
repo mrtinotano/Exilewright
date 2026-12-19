@@ -1240,17 +1240,20 @@ export function initOpt(el, ctx) {
       const fam = new Set(z.gems.flatMap(o => o === h ? rest : o.supports).flatMap(n => [n, ...GEM[n]?.family || []])), types = typeSets(h.name, metaAdds(z, h));
       const fits = now => now.every(n => fitsGem(GEM[n], types.map(ts => new Set([...ts, ...now.flatMap(m => m === n ? [] : GEM[m].adds || [])]))));
       const capOk = c => !B.cap || !c || B.cap[c] - rest.filter(n => colour(GEM[n]) === c).length >= 1, at = n => h.supports.map((x, k) => k === i ? n : x);
-      const cands = B.fit.filter(n => n !== h.supports[i] && GEM[n] && !fam.has(n) && !GEM[n].family.some(x => fam.has(x)) && fits([...rest, n]) && capOk(colour(GEM[n])))
+      const ok = n => n !== h.supports[i] && GEM[n] && !fam.has(n) && !GEM[n].family.some(x => fam.has(x)) && fits([...rest, n]) && capOk(colour(GEM[n]));
+      const cands = B.fit.filter(ok)
         .map(n => [n, balOf(z, sum, { ...h, supports: at(n) })]).filter(([, v]) => v >= .7 * v0).sort((p, q) => q[1] - p[1]).slice(0, 3);
-      // the test ran out of mana for it: a support that pays its cost with life tried too, as poe.ninja's Sunder Titans (Atalui's Bloodletting, Lifetap)
       // a support whose more holds under a condition (Momentum: moved 2 m; Rageforged: 10 Rage), which the numbers count only
       // once the Conditions say so: the 3 worth the most with it met tried too, as poe.ninja's Eviscerate characters carry
       // them (16,000 and 15,000 of 26,300); the test plays each hit's condition
       const met = n => Object.fromEntries((SK.supports?.[n]?.mods || []).flatMap(m => m[4] || []).map(c => /Condition$/.test(c.type) ? [condKey(c), true] : c.type === 'MultiplierThreshold' ? [condKey(c), c.threshold] : null).filter(Boolean));
       const ifMet = n => { const was = z.conds; z.conds = { ...was, ...met(n) }; const v = balOf(z, sum, { ...h, supports: at(n) }); z.conds = was; return v; };
-      cands.push(...B.fit.filter(n => !cands.some(c => c[0] === n) && n !== h.supports[i] && GEM[n] && !fam.has(n) && !GEM[n].family.some(x => fam.has(x)) && fits([...rest, n]) && capOk(colour(GEM[n])) && Object.keys(met(n)).length)
-        .map(n => [n, ifMet(n)]).filter(([, v]) => v > v0).sort((p, q) => q[1] - p[1]).filter(([n], k, L) => !L.slice(0, k).some(([m]) => GEM[m].family.some(x => GEM[n].family.includes(x)))).slice(0, 3));   // one of a family (Execute II, III)
-      if (r0.dry && skill(h, z, sum).cost > 0) cands.push(...B.fit.filter(n => !cands.some(c => c[0] === n) && n !== h.supports[i] && !fam.has(n) && fits([...rest, n]) && capOk(colour(GEM[n])) && SK.skills[n]?.constant?.['base_skill_cost_life_instead_of_mana_%'] >= 100).map(n => [n]));
+      // one of a family (Execute II, III)
+      const one = ([n], k, A) => !A.slice(0, k).some(([m]) => GEM[m].family.some(x => GEM[n].family.includes(x)));
+      cands.push(...B.fit.filter(n => ok(n) && !cands.some(c => c[0] === n) && Object.keys(met(n)).length)
+        .map(n => [n, ifMet(n)]).filter(([, v]) => v > v0).sort((p, q) => q[1] - p[1]).filter(one).slice(0, 3));
+      // the test ran out of mana for it: a support that pays its cost with life tried too, as poe.ninja's Sunder Titans (Atalui's Bloodletting, Lifetap)
+      if (r0.dry && skill(h, z, sum).cost > 0) cands.push(...B.fit.filter(n => ok(n) && !cands.some(c => c[0] === n) && SK.skills[n]?.constant?.['base_skill_cost_life_instead_of_mana_%'] >= 100).map(n => [n]));
       const was = h.supports; let top = null;
       for (const [n] of cands) { h.supports = at(n); const r = dryOf(z).length <= d0 ? twice(trialRun(), x => better(x, top?.[1] || r0)) : null; h.supports = was; if (better(r, top?.[1] || r0)) top = [n, r]; await breath(); if (me.stop) return null; }
       if (top) { swaps.push([was[i], top[0]]); h.supports = at(top[0]); r0 = top[1]; z.conds = { ...met(top[0]), ...z.conds }; }   // its condition ticked, as the test showed it holds (the player's own stays)
