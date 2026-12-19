@@ -1243,5 +1243,6 @@
  "Use {0} on an enemy, then {1} on it, to gain the {2} {3} needs.": "{3} için gereken {2} kazanmak üzere bir düşmana {0}, ardından ona {1} kullan.",
  "Use {0} near the earthen pillars of {1} to shatter them.": "{1} toprak sütunlarının yakınında {0} kullanarak onları parçala.",
  "Its seconds: the mean of {0} tests on other random numbers.": "Saniyeleri: farklı rastgelelikle yapılan {0} testin ortalaması.",
- "It died {0} times in those {1} tests: its defences do not hold up on the hardest maps.": "Bu {1} testte {0} kez öldü: savunması en zor haritalarda dayanmıyor."
+ "It died {0} times in those {1} tests: its defences do not hold up on the hardest maps.": "Bu {1} testte {0} kez öldü: savunması en zor haritalarda dayanmıyor.",
+ "Charms: {0}, against what cost it the most life in that test.": "Tılsım: {0}; o testte en çok cana mal olan şeye karşı."
 }

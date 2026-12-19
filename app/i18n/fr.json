@@ -1243,5 +1243,6 @@
  "Use {0} on an enemy, then {1} on it, to gain the {2} {3} needs.": "Utilisez {0} sur un ennemi, puis {1} sur lui, pour gagner les {2} dont {3} a besoin.",
  "Use {0} near the earthen pillars of {1} to shatter them.": "Utilisez {0} près des piliers de Terre de {1} pour les faire éclater.",
  "Its seconds: the mean of {0} tests on other random numbers.": "Ses secondes : la moyenne de {0} tests avec un autre hasard.",
- "It died {0} times in those {1} tests: its defences do not hold up on the hardest maps.": "Il est mort {0} fois dans ces {1} tests : ses défenses ne tiennent pas sur les cartes les plus difficiles."
+ "It died {0} times in those {1} tests: its defences do not hold up on the hardest maps.": "Il est mort {0} fois dans ces {1} tests : ses défenses ne tiennent pas sur les cartes les plus difficiles.",
+ "Charms: {0}, against what cost it the most life in that test.": "Charmes : {0}, contre ce qui lui a coûté le plus de vie lors de ce test."
 }

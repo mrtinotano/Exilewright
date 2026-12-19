@@ -162,7 +162,7 @@ export function initScene(el, api) {
   const ME0 = JSON.stringify(me);   // you as you begin (the build creator's test starts each run from it: trial)
   const camS = { yaw: 0, pitch: .93, dist: 16 }, camT = V(), cursor = V(0, 0, 6);
   const keys = {}, mouse = new THREE.Vector2(), ray = new THREE.Raycaster(), plane = new THREE.Plane(V(0, 1, 0), 0);
-  const stats = { kills: 0, dealt: 0, taken: 0, deaths: 0 }, charges = { frenzy: 0, power: 0, endurance: 0 }, chargeAt = {}, tog = {};
+  const stats = { kills: 0, dealt: 0, taken: 0, deaths: 0, ail: {} }, charges = { frenzy: 0, power: 0, endurance: 0 }, chargeAt = {}, tog = {};
   let sel = 0, time = 0, shake = 0, facing = 0, castAt = -9, cd = 0, rollCd = 0, orbit = false, placing = false, walk = false, goal = null;   // goal: where a click on the ground sends you
   const rains = {};   // Rain of Arrows: the latest rain of each skill
   let archonAt = -Infinity, dummies = [], objs = [], grounds = [], hazards = [], timers = [], empower = [], buffs = [], logs = [], fissures = [], clog = [], frags = [], byS = {}, hover = null, lastHit = null, topD = null, surges = [];
@@ -475,7 +475,7 @@ export function initScene(el, api) {
     timers = []; empower = []; buffs = []; fissures = []; surges = []; archonAt = -Infinity; charge = held = move = null; for (const m of bst) fx.drop(m); bst = []; pp.y = 0; me.pup = []; me.uarch = me.uarchOff = -9; me.thrown = []; me.rbf = 0;
     for (const k in charges) charges[k] = 0;
     me.stealth = me.stalk = null; me.dkn = 0; me.dknLog = [];
-    stats.kills = stats.dealt = stats.taken = stats.deaths = 0; clog = []; byS = {}; lastHit = null; dummies.forEach(restore); heal(); hudT = 0;
+    stats.kills = stats.dealt = stats.taken = stats.deaths = 0; stats.ail = {}; clog = []; byS = {}; lastHit = null; dummies.forEach(restore); heal(); hudT = 0;
   }
   const nearest = (p, n, ok) => dummies.filter(e => !e.dead && ok(e) && inSight(p, e.pos)).sort((a, b) => dist(a.pos, p) - dist(b.pos, p)).slice(0, n);   // the n living enemies nearest p
   function near(p, r, ok) {
@@ -17986,7 +17986,8 @@ export function initScene(el, api) {
     if (time < me.use?.until) { const A = me.use.S, U = A.dmg?.sum || {}, RT = sheet().recoup?.time || 8;
       for (const [r, w, ok] of [['life', 'damage_taken_%_recouped_as_life_while_performing_attack_per_250_ms_attack_time', A.P?.attack], ['mana', 'damage_taken_%_recouped_as_mana_while_performing_spell_per_250_ms_cast_time', A.P?.spell]])
         if (ok && U[w]) { const x = n * U[w] * me.use.k / 100; me.recoup.push({ k: r, left: x, rate: x / RT }); } }
-    if (me.st.shock > 0) { const k = 1 + me.mag.shock / 100; n *= k; chaos *= k; }   // shocked, you take more damage
+    if (me.st.shock > 0) { const k = 1 + me.mag.shock / 100; stats.ail.shock = (stats.ail.shock || 0) + n * (k - 1); n *= k; chaos *= k; }   // shocked, you take more damage
+    if (hit) for (const a of ['freeze', 'stun', 'electrocute']) if (me.st[a] > 0) stats.ail[a] = (stats.ail[a] || 0) + n;   // what each ailment cost you: the hits taken unable to act (the test's charms)
     if (hit) vbLose(d);   // Virtuous Barrier: a random Mote lost
     if (hit) { stealthOut(); const j = byName('Into The Shadows'), IS = j >= 0 && base(j); if (IS?.dmg && spend({ id: IS.name, cooldown: IS.dmg.cooldown, uses: IS.dmg.uses })) shadows(IS); }   // a hit breaks Stealth; Into The Shadows
     if (hit && sheet().regrow?.lose) me.regrow = 0;   // Dustbloom: all Fragile Regrowth lost when hit
@@ -19189,6 +19190,7 @@ export function initScene(el, api) {
       // bleeding: its extra damage while you move, and it bypasses energy shield (keywords.json Bleeding)
       for (const a in me.burn) if (me.st[a] > 0) {
         const B = me.burn[a], got = playerTakes(withCharms(c), B.el, B.dps, false) * .5 * (a === 'bleed' && time - (me.movedAt ?? -9) < .5 && !sheet().uDef?.noBleedMove ? AGGRAVATED : 1);
+        stats.ail[a] = (stats.ail[a] || 0) + got;
         if (a === 'bleed') { bled += got; bEl = B.el; continue; }
         n += got; if (B.el === 'chaos') chaos += got; if (got > best) { best = got; worst = B.el; }
       }
@@ -19540,10 +19542,12 @@ export function initScene(el, api) {
       const S = base(j), to = spot && j !== i ? spot.pos : e.pos, R = to !== e.pos ? S.A * .9 : S.P.kind === 'parry' ? Infinity : Math.min((S.P.melee || S.kind === 'slam' ? strikeR(S) : SIM.castRange) + SIM.body * e.sc, t >= nearOff && near || Infinity);   // to its body's edge, as hits reach (inside); Parry: readied where you stand, within its block distance of the enemy
       goal = dist(to, pp) > R || !shot(to) ? roundWalls(pp, { x: to.x, z: to.z }, SIM.body) : null; held = goal ? null : { i: j, key: null };
       if (!goal && due && j !== i) last[j] = time;
+      // its flasks drunk as a player does (poe.ninja: every character carries a life flask), once what it lacks is what one recovers
+      flasks().forEach((f, n) => { if (f && !f.always && !f.noManual && !me.drink[n] && (n ? me.maxM - me.mana : me.maxL - me.life) >= f.amount) drink(n, true); });
       tick(); if (low) me.life = Math.min(me.life, me.maxL * (TH().lowLife / 100 || LOW));
       if (packs == null && dummies.every(e => e.dead || e.rarity === 'unique')) packs = t + d;
     }
-    return { t, packs, left: dummies.reduce((n, e) => n + (e.dead ? 0 : Math.max(0, e.life) / e.max), 0) / Math.max(1, dummies.length), deaths: stats.deaths };
+    return { t, packs, left: dummies.reduce((n, e) => n + (e.dead ? 0 : Math.max(0, e.life) / e.max), 0) / Math.max(1, dummies.length), deaths: stats.deaths, ail: stats.ail };
     } finally {
       goal = held = bot = null;
       wipe(); cache.clear(); shC.at = -99; fresh(); time = T0; safe(reset); pp.x = at.x; pp.z = at.z; loadDungeon(D); logs.length = 0; toastT = Math.min(toastT, .01); Math.random = R0;

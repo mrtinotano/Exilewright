@@ -8,7 +8,7 @@ import { OBJECTIVES, score, leeched, whyNot, optimizeTree, bestSupports, windowG
 import { GEM, colour, supportText, tabName } from './skills.js';
 import { SK } from './skilldata.js';
 import { gemReq, usedBy, skill, curseLimit, condsIn, subsOf, dealt, character, requiredLevel, spentOf, pointsOf, attributes, typeSets, metaAdds, fitsGem, reservation, recovery, ailUptime, ailDot, reqRules } from './calc.js';
-import { SLOTS, baseOf, classOf, slotClasses, slotOpen, flaskOf, flaskLabel, wear, priceLines, affixLines, uniqueLines, modsOf, unmet, radiusOf, newItem, drawnMods, uniqueName, pickSkill, itemImg, JEWEL_UNIQUES, formsOf, basesFor, rollable, statsOf, isShield, offhandFits, needOf, haveFor, uniquesFor, flaskRecovery, SOCKETABLES } from './items.js';
+import { SLOTS, baseOf, classOf, slotClasses, slotOpen, flaskOf, flaskLabel, wear, priceLines, affixLines, uniqueLines, modsOf, unmet, radiusOf, newItem, drawnMods, uniqueName, pickSkill, itemImg, JEWEL_UNIQUES, formsOf, basesFor, rollable, statsOf, isShield, offhandFits, needOf, haveFor, uniquesFor, flaskRecovery, SOCKETABLES, gearStats } from './items.js';
 import { diff, impactHtml, impactList } from './impact.js';
 import { stored, put, ask } from './settings.js';
 import { SIM, profile } from './skillfx.js';
@@ -1166,6 +1166,17 @@ export function initOpt(el, ctx) {
     const twice = (r, ok) => { if (!ok(r)) return r; const s = trialRun(1), m = k => (r[k] + s[k]) / 2; return s ? { ...r, map: m('map'), packs: m('packs'), boss: m('boss'), deaths: m('deaths'), runs: 2 } : r; };
     let r0 = null; const swaps = [];
     if (ctx.trial && !me.stop) { veil.say(t('Testing the build on the Simulator\'s test map…')); await breath(); r0 = twice(trialRun(), x => x); }
+    // charms in the belt's slots, as players carry them (poe.ninja, 12 Earthshatter Titans: every one, Thawing Charm with
+    // most): the ones that make it immune to what cost it the most life in that test (scene.js trial ail: a damaging
+    // ailment's damage, the hits taken frozen, stunned or electrocuted, a shock's extra damage), then the test again.
+    // ponytail: white charms of the highest level the character can use; the slots its belt has, none bought for them
+    if (r0 && !me.stop) {
+      const G = gearStats(z.items), slots = (G.local_charm_slots || 0) + (G.local_additional_charm_slots || 0) + (G.num_charm_slots || 0);
+      const of = x => { const a = x.charm?.buff?.match(/^utility_charm_(\w+)_immunity$/)?.[1]; return { bleeding: 'bleed', slow: 'maim' }[a] || a; };
+      const C = Object.entries(r0.ail || {}).filter(([, v]) => v > 0).sort((p, q) => q[1] - p[1])
+        .map(([a]) => wearable('charm1').filter(x => of(x) === a).sort((p, q) => q.level - p.level)[0]).filter(Boolean).slice(0, slots);
+      if (C.length) { C.forEach((x, k) => z.items = { ...z.items, [`charm${k + 1}`]: newItem(x.name) }); why.charms = C.map(x => tn(x)); r0 = twice(trialRun(), x => x); }
+    }
     // a skill that needs charges to be used (Eviscerate: Frenzy Charges) with none of the build's skills gaining them: of
     // the skills the weapon in hand can use that gain them, the 3 that deal the most, each with its supports, tried in the
     // test (scene.js trial uses it when the charges run out) and the fastest kept, as players take Engage for Eviscerate.
@@ -1290,7 +1301,7 @@ export function initOpt(el, ctx) {
   }
   // what the build creator made and why, in the build's notes: how it plays, and each choice with the numbers it was made
   // by (the planner's: damage × toughness, Balanced, as the searches weigh it)
-  function explain(z, { weapons, ascs, buffs, curses = [], partners = [], metas = [], passes, split, gs, D, g, F, pick, dry, held = [], trial = null, clear = null, cry = null, dropped = [], gains = null }) {
+  function explain(z, { weapons, ascs, buffs, curses = [], partners = [], metas = [], passes, split, gs, D, g, F, pick, dry, held = [], trial = null, clear = null, cry = null, dropped = [], gains = null, charms = [] }) {
     const sum = ctx.sumOf(z), asc = ctx.ascs.find(a => a.name === z.asc), cls = tn(asc.class_names) || asc.class, name = n => tn(GEM[n]);
     const now = F(z), lost = y => now > 0 ? (now - F({ ...z, ...y })) / now : 0;   // what the build loses without something
     const pc = x => fmt(x * 100, Math.abs(x) < .01 ? 1 : 0) + '%', N = id => tn(ctx.N[id]), list = L => L.join(', ');
@@ -1326,6 +1337,7 @@ export function initOpt(el, ctx) {
         P.push(gains[1] ? t('Use {0} on an enemy, then {1} on it, to gain the {2} {3} needs.', name(gains[1]), name(gains[0]), c, name(g.name)) : t('Use {0} to gain the {1} {2} needs.', name(gains[0]), c, name(g.name))); }
       if (clear) P.push(t('Use {0} on the packs and {1} on the bosses: the build clears the test map faster.', name(clear), name(g.name)));
       if (cry) P.push(t('Use {0} near the earthen pillars of {1} to shatter them.', name(cry), name(clear)));
+      if (charms.length) P.push(t('Charms: {0}, against what cost it the most life in that test.', list(charms)));
       if (dropped.length) P.push(t('Left out after that test (it clears as fast without, with fewer buttons): {0}.', list(dropped.map(name))));
       if (r.runs > 1) P.push(t('Its seconds: the mean of {0} tests on other random numbers.', r.runs));
       if (r.deaths) P.push(r.runs > 1 ? t('It died {0} times in those {1} tests: its defences do not hold up on the hardest maps.', r.deaths * r.runs, r.runs) : t('It died {0} times in that test: its defences do not hold up on the hardest maps.', r.deaths));

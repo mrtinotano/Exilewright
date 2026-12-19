@@ -1243,5 +1243,6 @@
  "Use {0} on an enemy, then {1} on it, to gain the {2} {3} needs.": "對敵人使用 {0}，再對它使用 {1}，來獲得 {3} 所需的{2}。",
  "Use {0} near the earthen pillars of {1} to shatter them.": "在{1}的大地尖刺附近使用{0}，使其粉碎。",
  "Its seconds: the mean of {0} tests on other random numbers.": "秒數：以不同亂數進行 {0} 次測試的平均。",
- "It died {0} times in those {1} tests: its defences do not hold up on the hardest maps.": "在這 {1} 次測試中死亡 {0} 次：防禦撐不住最困難的地圖。"
+ "It died {0} times in those {1} tests: its defences do not hold up on the hardest maps.": "在這 {1} 次測試中死亡 {0} 次：防禦撐不住最困難的地圖。",
+ "Charms: {0}, against what cost it the most life in that test.": "護符：{0}，對付該測試中使其損失最多生命的狀態。"
 }

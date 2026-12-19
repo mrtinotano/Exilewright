@@ -4,7 +4,7 @@
 // whose effect is conditional or not modelled counts as nothing.
 // No DOM here: optview.js is the screen, app.js owns the build.
 import { skill, ailDot, ailUptime, ailChanceOf, usedBy, curseLimit, character, recovery, attributes, supportKnown, metaAdds, subDamage, subsOf, dotSum, typeSets, fitsGem, skillWindow, windowStats, offHand, reservation } from './calc.js';
-import { typical, hitChanceExact, playerTakes, K, TYPES, enemyTakes, playerHitChance, MAP } from './enemies.js';
+import { typical, hitChanceExact, playerTakes, K, TYPES, enemyTakes, playerHitChance, MAP, leechRes } from './enemies.js';
 import { profile } from './skillfx.js';
 import { SK } from './skilldata.js';
 import { newItem } from './items.js';
@@ -51,9 +51,11 @@ export function toughness(c, sum, s) {
 }
 // life or mana (r) a skill's hits leech a second, as the simulator (scene.js leech): of the damage of the types it leeches
 // (and a spell's whole), its increase, each hit counted up to leech_max_damage
-export const leeched = (s, r) => { const x = s?.leech?.[r], mid = e => s.hits?.[e] ? (s.hits[e][0] + s.hits[e][1]) / 2 : 0;
-  return !x || !(s.avg > 0) || !(s.dps > 0) ? 0 : s.dps * (x.of.reduce((n, e) => n + mid(e), 0) * x.phys + s.avg * x.all) / 100 / s.avg * x.more * Math.min(1, K.leech_max_damage / s.perHit); };
-console.assert(leeched({ leech: { life: { of: ['physical'], phys: 10, all: 0, more: 1 } }, hits: { physical: [50, 150] }, avg: 100, dps: 1000, perHit: 100 }, 'life') === 100, 'leeched: 10% of the physical damage a second');
+// less the leech resistance of the Simulator's test map's monsters (92% at area level 80: the scene's d.stat.leechRes); the
+// build creator counted it out and kept Sunder's mana to its leech, then ran out of mana in the test
+export const leeched = (s, r, res = leechRes(MAP.tiers.at(-1)?.level || 1)) => { const x = s?.leech?.[r], mid = e => s.hits?.[e] ? (s.hits[e][0] + s.hits[e][1]) / 2 : 0;
+  return !x || !(s.avg > 0) || !(s.dps > 0) ? 0 : s.dps * (x.of.reduce((n, e) => n + mid(e), 0) * x.phys + s.avg * x.all) / 100 / s.avg * x.more * Math.min(1, K.leech_max_damage / s.perHit) * (1 - res); };
+console.assert(leeched({ leech: { life: { of: ['physical'], phys: 10, all: 0, more: 1 } }, hits: { physical: [50, 150] }, avg: 100, dps: 1000, perHit: 100 }, 'life', 0) === 100, 'leeched: 10% of the physical damage a second');
 // hits and damage over time of a skill, per second (null: the skill deals no damage the app can work out); a gem with no
 // damage of its own, what the skills it sets off deal (calc.js subDamage: Ancestral Cry's Volcanic Steps and Eruption).
 // g.sub: only that one of them (the Optimizer's choice: a build for Volcanic Steps), per hit if it has no rate of its own;

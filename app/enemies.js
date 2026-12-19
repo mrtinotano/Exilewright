@@ -12,6 +12,7 @@ const clamp = (x, a, b) => Math.max(a, Math.min(b, x));
 const row = (tab, level) => MON.tables[tab]?.[clamp(Math.round(level) || 1, 1, 100) - 1] ?? 0;
 
 // what a normal monster of a level hits with (DefaultMonsterStats row, no monster multiplier): the yardstick for defences
+export const leechRes = level => row('leech_rare', level) / 1e4;   // how much less a monster of that level lets you leech (DefaultMonsterStats LeechResistance; its rares' and uniques' column)
 export const typical = level => ({ damage: Math.floor(row('damage', level)), accuracy: Math.round(row('accuracy', level)) });
 
 // ---------- list and search
