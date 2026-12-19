@@ -162,7 +162,7 @@ export function initScene(el, api) {
   const ME0 = JSON.stringify(me);   // you as you begin (the build creator's test starts each run from it: trial)
   const camS = { yaw: 0, pitch: .93, dist: 16 }, camT = V(), cursor = V(0, 0, 6);
   const keys = {}, mouse = new THREE.Vector2(), ray = new THREE.Raycaster(), plane = new THREE.Plane(V(0, 1, 0), 0);
-  const stats = { kills: 0, dealt: 0, taken: 0, deaths: 0, ail: {} }, charges = { frenzy: 0, power: 0, endurance: 0 }, chargeAt = {}, tog = {};
+  const stats = { kills: 0, dealt: 0, taken: 0, deaths: 0, ail: {}, dry: 0 }, charges = { frenzy: 0, power: 0, endurance: 0 }, chargeAt = {}, tog = {};
   let sel = 0, time = 0, shake = 0, facing = 0, castAt = -9, cd = 0, rollCd = 0, orbit = false, placing = false, walk = false, goal = null;   // goal: where a click on the ground sends you
   const rains = {};   // Rain of Arrows: the latest rain of each skill
   let archonAt = -Infinity, dummies = [], objs = [], grounds = [], hazards = [], timers = [], empower = [], buffs = [], logs = [], fissures = [], clog = [], frags = [], byS = {}, hover = null, lastHit = null, topD = null, surges = [];
@@ -475,7 +475,7 @@ export function initScene(el, api) {
     timers = []; empower = []; buffs = []; fissures = []; surges = []; archonAt = -Infinity; charge = held = move = null; for (const m of bst) fx.drop(m); bst = []; pp.y = 0; me.pup = []; me.uarch = me.uarchOff = -9; me.thrown = []; me.rbf = 0;
     for (const k in charges) charges[k] = 0;
     me.stealth = me.stalk = null; me.dkn = 0; me.dknLog = [];
-    stats.kills = stats.dealt = stats.taken = stats.deaths = 0; stats.ail = {}; clog = []; byS = {}; lastHit = null; dummies.forEach(restore); heal(); hudT = 0;
+    stats.kills = stats.dealt = stats.taken = stats.deaths = stats.dry = 0; stats.ail = {}; clog = []; byS = {}; lastHit = null; dummies.forEach(restore); heal(); hudT = 0;
   }
   const nearest = (p, n, ok) => dummies.filter(e => !e.dead && ok(e) && inSight(p, e.pos)).sort((a, b) => dist(a.pos, p) - dist(b.pos, p)).slice(0, n);   // the n living enemies nearest p
   function near(p, r, ok) {
@@ -16799,7 +16799,7 @@ export function initScene(el, api) {
       let { cost, life } = costOf(S, o.held);
       if (P.channel && !S.dmg?.costPerSecond && chan0[S.name]?.t < time) cost = life = 0;   // an upfront cost (Flame Breath, Rampage: Mana, then Rage a second) paid as the channelling starts only
       if (sheet().divCost) { me.div ??= sheet().divinity || 0; if (cost + life > me.div) { toast(t('Not enough Divinity for {0}', S.label) + ` (${Math.ceil(cost + life)})`); return false; } me.div -= cost + life; cost = life = 0; }   // Immaculate Adherence: skills cost Divinity instead of mana or life
-      if (cost > me.mana && !sheet().flame) { toast(t('Not enough mana for {0}', S.label) + ` (${Math.ceil(cost)})`); return false; }
+      if (cost > me.mana && !sheet().flame) { stats.dry++; toast(t('Not enough mana for {0}', S.label) + ` (${Math.ceil(cost)})`); return false; }
       // a Runic Ward cost (Conductive Runes); Scouring Flame, Runic Extraction, Olroth's Conviction: its share of the life
       // and mana cost as Runic Ward too; Olroth's Hubris: its share of your maximum Ward more, added physical and
       // cold damage of their shares of it (its physical counts for freeze: afflict). note: added as they are, not scaled by the skill's modifiers
@@ -19547,7 +19547,7 @@ export function initScene(el, api) {
       tick(); if (low) me.life = Math.min(me.life, me.maxL * (TH().lowLife / 100 || LOW));
       if (packs == null && dummies.every(e => e.dead || e.rarity === 'unique')) packs = t + d;
     }
-    return { t, packs, left: dummies.reduce((n, e) => n + (e.dead ? 0 : Math.max(0, e.life) / e.max), 0) / Math.max(1, dummies.length), deaths: stats.deaths, ail: stats.ail };
+    return { t, packs, left: dummies.reduce((n, e) => n + (e.dead ? 0 : Math.max(0, e.life) / e.max), 0) / Math.max(1, dummies.length), deaths: stats.deaths, ail: stats.ail, dry: stats.dry };   // dry: the uses the mana did not reach
     } finally {
       goal = held = bot = null;
       wipe(); cache.clear(); shC.at = -99; fresh(); time = T0; safe(reset); pp.x = at.x; pp.z = at.z; loadDungeon(D); logs.length = 0; toastT = Math.min(toastT, .01); Math.random = R0;

@@ -4,7 +4,7 @@
 //   ctx: { build(), id(), rev(), sumOf(b), snap(b), tree, N, rootOf(b), total (tree points), setNodes(b, nodes), sockets(b) (its allocated jewel sockets),
 //          change(fn(b)) (edits the build, saves, redraws), showOnTree(ids) }
 import { t, esc, tn, fmt, termOf } from './i18n.js';
-import { OBJECTIVES, score, leeched, whyNot, optimizeTree, bestSupports, windowGoals, foe, infused, perUse, PART_STATE, STATE_COND } from './optimize.js';
+import { OBJECTIVES, score, leeched, PACK, whyNot, optimizeTree, bestSupports, windowGoals, foe, infused, perUse, PART_STATE, STATE_COND } from './optimize.js';
 import { GEM, colour, supportText, tabName } from './skills.js';
 import { SK } from './skilldata.js';
 import { gemReq, usedBy, skill, curseLimit, condsIn, subsOf, dealt, character, requiredLevel, spentOf, pointsOf, attributes, typeSets, metaAdds, fitsGem, reservation, recovery, ailUptime, ailDot, reqRules } from './calc.js';
@@ -546,12 +546,13 @@ export function initOpt(el, ctx) {
   // (scene.js leech: of each hit's damage of the types it leeches and of a spell's whole, its increase, the damage of a hit
   // counted up to leech_max_damage; none with Lochtonial Caress or Indigon). s, c: its skill() and character() if worked out
   const manaOf = (z, sum, g, s = skill(g, z, sum), c = character(z, sum)) => {
-    const r = recovery(c, sum), leech = r.noManaLeech || r.manaRegenOnly ? 0 : leeched(s, 'mana');
+    // an area skill leeches from each monster of a pack of the test map it hits (the Simulator's leech is per hit); ponytail: the whole pack, the boss alone leeches less
+    const n = GEM[g.name]?.tags?.includes('area') ? PACK : 1, r = recovery(c, sum), leech = r.noManaLeech || r.manaRegenOnly ? 0 : leeched(s, 'mana') * n;
     // regeneration and a mana flask that applies its effect constantly (Lavianga's Spirits: items.js flaskRecovery), none with Indigon's;
     // and a life cost the same (Atalui's Bloodletting, Blood Magic: as poe.ninja's Sunder Titans pay it), by the life regenerated and leeched
     const per = s.costPerSecond ? 1 : s.speed || 0;
     return { spend: (s.cost || 0) * per, regen: (r.manaRegen || 0) + (r.manaRegenOnly ? 0 : flaskRecovery(z.items, sum).mana), leech,
-      life: { spend: (s.lifeCost || 0) * per, regen: (r.lifeRegen || 0) * (r.recMore ?? 1), leech: leeched(s, 'life') * (r.recMore ?? 1) } };
+      life: { spend: (s.lifeCost || 0) * per, regen: (r.lifeRegen || 0) * (r.recMore ?? 1), leech: leeched(s, 'life') * n * (r.recMore ?? 1) } };
   };
   // what a skill's cost lacks a second, of mana or of life, whichever lacks more
   const gapOf = m => Math.max(m.spend - m.regen - m.leech, m.life.spend - m.life.regen - m.life.leech);
@@ -1241,6 +1242,8 @@ export function initOpt(el, ctx) {
       const capOk = c => !B.cap || !c || B.cap[c] - rest.filter(n => colour(GEM[n]) === c).length >= 1, at = n => h.supports.map((x, k) => k === i ? n : x);
       const cands = B.fit.filter(n => n !== h.supports[i] && GEM[n] && !fam.has(n) && !GEM[n].family.some(x => fam.has(x)) && fits([...rest, n]) && capOk(colour(GEM[n])))
         .map(n => [n, balOf(z, sum, { ...h, supports: at(n) })]).filter(([, v]) => v >= .7 * v0).sort((p, q) => q[1] - p[1]).slice(0, 3);
+      // the test ran out of mana for it: a support that pays its cost with life tried too, as poe.ninja's Sunder Titans (Atalui's Bloodletting, Lifetap)
+      if (r0.dry && skill(h, z, sum).cost > 0) cands.push(...B.fit.filter(n => !cands.some(c => c[0] === n) && n !== h.supports[i] && !fam.has(n) && fits([...rest, n]) && capOk(colour(GEM[n])) && SK.skills[n]?.constant?.['base_skill_cost_life_instead_of_mana_%'] >= 100).map(n => [n]));
       const was = h.supports; let top = null;
       for (const [n] of cands) { h.supports = at(n); const r = dryOf(z).length <= d0 ? twice(trialRun(), x => better(x, top?.[1] || r0)) : null; h.supports = was; if (better(r, top?.[1] || r0)) top = [n, r]; await breath(); if (me.stop) return null; }
       if (top) { swaps.push([was[i], top[0]]); h.supports = at(top[0]); r0 = top[1]; }

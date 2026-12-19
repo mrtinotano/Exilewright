@@ -38,7 +38,7 @@ const clamp = (x, a, b) => Math.max(a, Math.min(b, x));
 // toughness counted without that bound, gave up its damage and evasion for it and died 7 times in the test), so recovery
 // is worth up to one more pool (a skill's dps as calc.js gives it: one that needs charges, Eviscerate, leeches as if used
 // at its attack speed)
-const PACK = (P => P.length ? P.reduce((n, p) => n + p.count + (p.extra || []).reduce((m, e) => m + e[1], 0), 0) / P.length : 1)(MAP.run?.packs || []);
+export const PACK = (P => P.length ? P.reduce((n, p) => n + p.count + (p.extra || []).reduce((m, e) => m + e[1], 0), 0) / P.length : 1)(MAP.run?.packs || []);
 const MIX = { physical: .4, fire: .15, cold: .15, lightning: .15, chaos: .15 };
 export function toughness(c, sum, s) {
   const m = typical(c.level), life = c.life || 0;
