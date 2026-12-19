@@ -19517,14 +19517,16 @@ export function initScene(el, api) {
     loadDungeon(map); dungeonOn = false; [pp.x, pp.z] = map.start || [0, 0];   // not kept as yours
     stayDead = true;   // the dead stay dead (yours back with your dungeon)
     const last = {}, lasts = (j, e) => { const B = base(j); return B && (objs.some(o => !o.dead && o.name === B.name) || [e.curse, ...e.hexes || []].some(c => c?.name === B.name && c.s > 0) || time - (last[j] ?? -99) < Math.max(1, durOf(B))); };   // its object, its curse on the enemy, its duration
-    const keep = slots().filter(j => { const B = base(j), tg = B ? api.info(B.g).gem?.tags || [] : []; return j !== i && j !== c && B && !B.P.toggle && !(B.P.stages && B.P.channel) && B.P.kind !== 'parry' && ['plant', 'duration', 'curse'].some(x => tg.includes(x)); });   // Parry (its duration is its stance): before a skill that gains from it only
+    const keep = slots().filter(j => { const B = base(j), tg = B ? api.info(B.g).gem?.tags || [] : []; return j !== i && j !== c && B && !B.P.toggle && !(B.P.stages && B.P.channel) && B.P.kind !== 'parry' && ['plant', 'duration', 'curse', 'warcry'].some(x => tg.includes(x)); });   // a Warcry too, cried once it is ready   // Parry (its duration is its stance): before a skill that gains from it only
+    // off its cooldown (its uses), or an Endurance Charge to bypass a Warcry's
+    const ready = k => { const B = base(k); return !B?.dmg?.cooldown || (cdReady[B.name] || []).filter(at => at > time).length < (B.dmg.uses || 1) || B.kind === 'warcry' && charges.endurance > 0; };
     const shot = p => { const n = Math.ceil(dist(pp, p) / .5); for (let k = 1; k < n; k++) if (wallAt({ x: pp.x + (p.x - pp.x) * k / n, z: pp.z + (p.z - pp.z) * k / n }, .3)) return false; return true; };   // no wall's thickness on the way (inSight is its line)
     let t = 0, j = i, was = null, idle = 0, packs = null, near = 0, nearOff = 0, spot = null; const skip = new Map();   // spot: the earthen object a Warcry goes to shatter   // near: Parry's block distance from the target, to stand within (not till nearOff once that could not be done)   // packs: when the last monster that is not its boss fell   // idle: the seconds its target has gone unhurt (out of reach at a wall's end): then another for 3 s, which moves you round
     for (; base(i) && t < max && dummies.some(e => !e.dead); t += d) {
       const ok = x => !(skip.get(x) > t), e = nearest(pp, 1, ok)[0] || dummies.filter(x => !x.dead && ok(x)).sort((a, b) => dist(a.pos, pp) - dist(b.pos, pp))[0] || dummies.find(x => !x.dead);   // the nearest in sight, else the nearest
       bot = e;
       const due = cd - d * slowed() <= 0;   // step uses the held skill this frame
-      if (due) { near = 0; spot = null; j = keep.find(k => !lasts(k, e) && !((me.glory[base(k).name] || 0) < gloryNeed(base(k)))) ?? (c >= 0 && base(c) && e.rarity !== 'unique' ? c : i); const P = base(j).P;
+      if (due) { near = 0; spot = null; j = keep.find(k => !lasts(k, e) && ready(k) && !((me.glory[base(k).name] || 0) < gloryNeed(base(k)))) ?? (c >= 0 && base(c) && e.rarity !== 'unique' ? c : i); const P = base(j).P;
         if (P.needsCharges && P.spend.length && !P.spend.some(k => charges[k] > 0)) { j = slots().find(k => P.spend.includes(base(k)?.P.gain)) ?? j;
           const pa = base(j).dmg?.stats?.consume_parry_debuff_on_hit_to_gain_X_frenzy_charges && slots().find(k => base(k)?.P.kind === 'parry');   // Engage's: from a Parried enemy only, so Parry it first
           const PS = pa != null && base(pa).dmg.stats, far = x => (x.atk?.shape === 'projectile' ? PS.base_maximum_active_block_distance_for_projectiles : PS.base_maximum_active_block_distance_for_non_projectiles) / 10 + SIM.body * (1 + x.sc);
@@ -19532,7 +19534,7 @@ export function initScene(el, api) {
           if (near && dummies.some(x => !x.dead && x.wind && dist(x.pos, pp) <= far(x))) j = pa; }   // when an enemy within its reach winds up an attack, as a player times it; else Engage, which hits all the same
         // a Warcry once one of the build's earthen objects (Earthshatter's spikes) has an enemy in what its shattering hits,
         // gone to within its area of it, as a player shatters them; ready: off its cooldown, or an Endurance Charge to bypass it
-        const wc = slots().find(k => { const B = base(k); return B?.kind === 'warcry' && (!B.dmg?.cooldown || (cdReady[B.name] || []).filter(at => at > time).length < (B.dmg.uses || 1) || charges.endurance > 0); });
+        const wc = slots().find(k => base(k)?.kind === 'warcry' && ready(k));
         spot = wc != null && objs.filter(o => o.earth && o.shatter && !o.dead && !o.segs && dummies.some(x => !x.dead && o.near(x.pos) <= o.reach + SIM.body * x.sc)).sort((a, b) => a.near(pp) - b.near(pp))[0] || null; if (spot) j = wc; }
       idle = was && was[0] === e && e.life + e.es >= was[1] ? idle + d : 0; was = [e, e.life + e.es]; if (idle > 3) { skip.set(e, t + 3); idle = 0; } if (near && idle > 1.5) nearOff = t + 3;
       const S = base(j), to = spot && j !== i ? spot.pos : e.pos, R = to !== e.pos ? S.A * .9 : S.P.kind === 'parry' ? Infinity : Math.min((S.P.melee || S.kind === 'slam' ? strikeR(S) : SIM.castRange) + SIM.body * e.sc, t >= nearOff && near || Infinity);   // to its body's edge, as hits reach (inside); Parry: readied where you stand, within its block distance of the enemy

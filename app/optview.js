@@ -1229,6 +1229,18 @@ export function initOpt(el, ctx) {
       for (const [n] of cands) { h.supports = at(n); const r = dryOf(z).length <= d0 ? twice(trialRun(), x => better(x, top?.[1] || r0)) : null; h.supports = was; if (better(r, top?.[1] || r0)) top = [n, r]; await breath(); if (me.stop) return null; }
       if (top) { swaps.push([was[i], top[0]]); h.supports = at(top[0]); r0 = top[1]; }
     }
+    // a Warcry, as players add one to a melee attack's build (poe.ninja, 50 Boneshatter Titans: Infernal Cry with half of
+    // them, Seismic and Ancestral Cry): each the weapon in hand can use, cried in the test once it is ready (scene.js
+    // trial), the fastest kept the same way; before the skill for the packs, so Earthshatter's spikes count with it.
+    // ponytail: the Warcry with no supports; not the wolf's (a shapeshift)
+    if (r0 && !me.stop && GEM[g.name]?.types?.includes('Melee')) {
+      const sum = ctx.sumOf(z); let top = null;
+      for (const x of SKILLS.filter(x => x.types?.includes('Warcry') && !x.tags?.includes('shapeshift') && !z.gems.some(y => y.name === x.name) && usable(z, x.name))) {
+        const c = fitted(z, gemOf(x.name), sum); z.gems.push(c); const r = twice(trialRun(), y => better(y, top?.r || r0)); z.gems.pop();
+        if (better(r, top?.r || r0)) top = { c, r }; await breath(); if (me.stop) return null;
+      }
+      if (top) { z.gems.push(top.c); r0 = top.r; swaps.push(['', top.c.name]); }
+    }
     // a skill for the packs, as players pair one with the skill for the bosses (poe.ninja: Earthshatter with Boneshatter):
     // of the area skills the weapon in hand can use, the 3 that deal the most, each with its supports, used in the test on
     // the packs (g on the boss), kept the same way. One whose spikes a Warcry shatters (Earthshatter, its gem text) with
