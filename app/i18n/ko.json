@@ -1241,5 +1241,7 @@
  "Left out after that test (it clears as fast without, with fewer buttons): {0}.": "그 테스트 후 뺀 것(없어도 똑같이 빠르게 정리하고 버튼이 줄어듭니다): {0}.",
  "Use {0} to gain the {1} {2} needs.": "{2}에 필요한 {1}을(를) 얻으려면 {0}을(를) 사용하세요.",
  "Use {0} on an enemy, then {1} on it, to gain the {2} {3} needs.": "적에게 {0}을(를) 사용한 뒤 그 적에게 {1}을(를) 사용해 {3}에 필요한 {2}을(를) 얻으세요.",
- "Use {0} near the earthen pillars of {1} to shatter them.": "{1}의 흙 기둥 근처에서 {0}을(를) 사용해 기둥을 산산조각 내세요."
+ "Use {0} near the earthen pillars of {1} to shatter them.": "{1}의 흙 기둥 근처에서 {0}을(를) 사용해 기둥을 산산조각 내세요.",
+ "Its seconds: the mean of {0} tests on other random numbers.": "초: 다른 난수로 한 테스트 {0}회의 평균.",
+ "It died {0} times in those {1} tests: its defences do not hold up on the hardest maps.": "그 테스트 {1}회에서 {0}번 사망했습니다: 가장 어려운 지도에서는 방어가 버티지 못합니다."
 }

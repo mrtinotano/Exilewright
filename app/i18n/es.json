@@ -1241,5 +1241,7 @@
  "Left out after that test (it clears as fast without, with fewer buttons): {0}.": "Quitado tras esa prueba (despeja igual de rápido sin él, con menos botones): {0}.",
  "Use {0} to gain the {1} {2} needs.": "Usa {0} para ganar las {1} que necesita {2}.",
  "Use {0} on an enemy, then {1} on it, to gain the {2} {3} needs.": "Usa {0} contra un enemigo y luego {1} contra él para ganar las {2} que necesita {3}.",
- "Use {0} near the earthen pillars of {1} to shatter them.": "Usa {0} cerca de los pilares de tierra de {1} para hacerlos añicos."
+ "Use {0} near the earthen pillars of {1} to shatter them.": "Usa {0} cerca de los pilares de tierra de {1} para hacerlos añicos.",
+ "Its seconds: the mean of {0} tests on other random numbers.": "Sus segundos: la media de {0} pruebas con otro azar.",
+ "It died {0} times in those {1} tests: its defences do not hold up on the hardest maps.": "Murió {0} veces en esas {1} pruebas: sus defensas no aguantan los mapas más duros."
 }

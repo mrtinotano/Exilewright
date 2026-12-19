@@ -19499,12 +19499,12 @@ export function initScene(el, api) {
   // builds are told apart by what they do, not by luck. Each run starts the same: you as you begin (ME0), the clock at 0, no
   // cooldown, particle or buff left from the one before, its buffs on before its monsters are there (a player turns them on
   // before entering the map; a buff takes its use time to come on). ponytail: the skills that last kept up in the order of the build, no other weaving
-  function trial(i, max, map, low, c = -1) {
+  function trial(i, max, map, low, c = -1, alt = 0) {   // alt: another set of its random numbers (optview.js twice)
     fx.update(1e3);   // the particles left: those the run draws come from the same empty pool (its random numbers with them)
     const R0 = Math.random; let seed = 1, frame = 0; Math.random = () => ((seed = seed * 16807 % 2147483647) - 1) / 2147483646;   // Park-Miller
     // each frame its own seed (its number, hashed): what else draws from Math.random (three.js names each object it makes
     // with it, the first time a look is made) shifts that frame's numbers only, not the rest of the run
-    const tick = () => { let h = Math.imul(++frame ^ 0x9e3779b9, 0x85ebca6b); h ^= h >>> 13; h = Math.imul(h, 0xc2b2ae35); h ^= h >>> 16; seed = (h >>> 0) % 2147483646 + 1; time += d; safe(() => step(d)); };
+    const tick = () => { let h = Math.imul((++frame + alt * 7919) ^ 0x9e3779b9, 0x85ebca6b); h ^= h >>> 13; h = Math.imul(h, 0xc2b2ae35); h ^= h >>> 16; seed = (h >>> 0) % 2147483646 + 1; time += d; safe(() => step(d)); };
     const D = dungeonNow(), at = { x: pp.x, z: pp.z }, on = new Set(Object.keys(tog)), d = 1 / 30, T0 = time;
     const toggles = () => slots().filter(j => base(j)?.P.toggle);
     const safe = f => { try { f(); } catch (e) { if (e.message !== lastErr) { lastErr = e.message; console.error('scene:', e); } } };   // as the loop does

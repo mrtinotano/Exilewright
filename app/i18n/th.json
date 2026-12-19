@@ -1241,5 +1241,7 @@
  "Left out after that test (it clears as fast without, with fewer buttons): {0}.": "เอาออกหลังการทดสอบนั้น (เคลียร์ได้เร็วเท่าเดิมโดยไม่มี และใช้ปุ่มน้อยลง): {0}",
  "Use {0} to gain the {1} {2} needs.": "ใช้ {0} เพื่อรับ {1} ที่ {2} ต้องใช้",
  "Use {0} on an enemy, then {1} on it, to gain the {2} {3} needs.": "ใช้ {0} กับศัตรู แล้วใช้ {1} กับศัตรูตัวนั้น เพื่อรับ {2} ที่ {3} ต้องใช้",
- "Use {0} near the earthen pillars of {1} to shatter them.": "ใช้ {0} ใกล้แท่นดินของ {1} เพื่อทำให้แตกสลาย"
+ "Use {0} near the earthen pillars of {1} to shatter them.": "ใช้ {0} ใกล้แท่นดินของ {1} เพื่อทำให้แตกสลาย",
+ "Its seconds: the mean of {0} tests on other random numbers.": "วินาที: ค่าเฉลี่ยของการทดสอบ {0} ครั้งด้วยการสุ่มอื่น",
+ "It died {0} times in those {1} tests: its defences do not hold up on the hardest maps.": "ตาย {0} ครั้งในการทดสอบ {1} ครั้งนั้น: การป้องกันทนแผนที่ที่ยากที่สุดไม่ไหว"
 }

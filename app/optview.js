@@ -1159,9 +1159,13 @@ export function initOpt(el, ctx) {
     const pace = r => Math.sqrt(r.packs * Math.max(r.boss, 1 / 30));   // the boss: at least a frame. A run that cleared nothing (a skill it cannot pay: Scouring Flame with no Runic Ward) is all of its seconds, not a boss of none
     const els = ['cold', 'lightning', 'fire'].filter(e => skill(g, z, ctx.sumOf(z)).hits?.[e]?.[1] > 0);
     let n = 0, packer = null; const N = 1 + els.length + D.filter(h => h.supports.length).length * 3 + 3 + why.buffs.length * 4 + why.partners.length;   // the most tests it runs, shown as it goes
-    const trialRun = () => { const r = ctx.trial?.(z, z.gems.indexOf(g), r0 && !r0.deaths ? Math.min(180, r0.map * 1.5) : 180, z.gems.indexOf(packer)) || null; veil.say(`${t('Testing the build on the Simulator\'s test map…')} ${++n}/${Math.max(n, N)}`); return r; }, better = (r, o) => r?.map > 0 && (r.deaths < o.deaths || r.deaths === o.deaths && pace(r) < pace(o) * .97);
+    const trialRun = (alt = 0) => { const r = ctx.trial?.(z, z.gems.indexOf(g), r0 && !r0.deaths ? Math.min(180, r0.map * 1.5) : 180, z.gems.indexOf(packer), alt) || null; veil.say(`${t('Testing the build on the Simulator\'s test map…')} ${++n}/${Math.max(n, N)}`); return r; }, better = (r, o) => r?.map > 0 && (r.deaths < o.deaths || r.deaths === o.deaths && pace(r) < pace(o) * .97);
+    // a test that would change the build is run again on other random numbers, and counts by the mean of both: one run is
+    // no proof (the same build cleared the test map in 79 to 109 s by them, a death or two the most of it). The build as it
+    // is gets both from the start; a test that loses at once costs no second run
+    const twice = (r, ok) => { if (!ok(r)) return r; const s = trialRun(1), m = k => (r[k] + s[k]) / 2; return s ? { ...r, map: m('map'), packs: m('packs'), boss: m('boss'), deaths: m('deaths'), runs: 2 } : r; };
     let r0 = null; const swaps = [];
-    if (ctx.trial && !me.stop) { veil.say(t('Testing the build on the Simulator\'s test map…')); await breath(); r0 = trialRun(); }
+    if (ctx.trial && !me.stop) { veil.say(t('Testing the build on the Simulator\'s test map…')); await breath(); r0 = twice(trialRun(), x => x); }
     // a skill that needs charges to be used (Eviscerate: Frenzy Charges) with none of the build's skills gaining them: of
     // the skills the weapon in hand can use that gain them, the 3 that deal the most, each with its supports, tried in the
     // test (scene.js trial uses it when the charges run out) and the fastest kept, as players take Engage for Eviscerate.
@@ -1175,7 +1179,7 @@ export function initOpt(el, ctx) {
       for (const [h] of C) {
         const pa = PA && skill(h, z, sum).stats?.consume_parry_debuff_on_hit_to_gain_X_frenzy_charges && !z.gems.some(y => profile(GEM[y.name]).kind === 'parry') ? [gemOf(PA.name)] : [];
         z.gems.push(h, ...pa); await supportsFor(z, h, me); if (me.stop) return null;
-        const r = trialRun(); z.gems.splice(-1 - pa.length); if (better(r, top?.r || r0)) top = { h, pa, r };
+        const r = twice(trialRun(), x => better(x, top?.r || r0)); z.gems.splice(-1 - pa.length); if (better(r, top?.r || r0)) top = { h, pa, r };
         await breath(); if (me.stop) return null;
       }
       if (top) { z.gems.push(top.h, ...top.pa); r0 = top.r; why.gains = [top.h.name, top.pa[0]?.name]; }
@@ -1186,7 +1190,7 @@ export function initOpt(el, ctx) {
     for (const [p, K] of r0 ? [...why.partners] : []) {
       const keep = { gems: z.gems, conds: z.conds };
       z.gems = z.gems.filter(h => h.name !== p); z.conds = Object.fromEntries(Object.entries(z.conds || {}).filter(([k]) => !K.includes(k)));
-      const r = trialRun();
+      const r = twice(trialRun(), x => x && x.deaths <= r0.deaths && !better(r0, x));
       if (r && r.deaths <= r0.deaths && !better(r0, r)) { r0 = r; why.partners = why.partners.filter(x => x[0] !== p); why.dropped = [...why.dropped || [], p]; } else Object.assign(z, keep);
       await breath(); if (me.stop) return null;
     }
@@ -1205,7 +1209,7 @@ export function initOpt(el, ctx) {
       let out = ''; z.gems = [...was, ...add];
       if (roomOf(z) < 0) { let tv = -1; for (const [n] of why.buffs) { z.gems = [...was.filter(y => y.name !== n), ...add]; const v = roomOf(z) >= 0 ? f() : -1; if (v > tv) { tv = v; out = n; } }
         z.gems = [...was.filter(y => y.name !== out), ...add]; }
-      const r = roomOf(z) >= 0 && dryOf(z).length <= d0 ? trialRun() : null;
+      const r = roomOf(z) >= 0 && dryOf(z).length <= d0 ? twice(trialRun(), x => better(x, focus?.r || r0)) : null;
       if (better(r, focus?.r || r0)) focus = { r, gems: z.gems, swap: [out, add.map(h => h.name)], buffs: [...why0.filter(x => x[0] !== out), [H.name, 'trial']] };
       z.gems = was;
       await breath(); if (me.stop) return null;
@@ -1222,7 +1226,7 @@ export function initOpt(el, ctx) {
       const cands = B.fit.filter(n => n !== h.supports[i] && GEM[n] && !fam.has(n) && !GEM[n].family.some(x => fam.has(x)) && fits([...rest, n]) && capOk(colour(GEM[n])))
         .map(n => [n, balOf(z, sum, { ...h, supports: at(n) })]).filter(([, v]) => v >= .7 * v0).sort((p, q) => q[1] - p[1]).slice(0, 3);
       const was = h.supports; let top = null;
-      for (const [n] of cands) { h.supports = at(n); const r = dryOf(z).length <= d0 ? trialRun() : null; h.supports = was; if (better(r, top?.[1] || r0)) top = [n, r]; await breath(); if (me.stop) return null; }
+      for (const [n] of cands) { h.supports = at(n); const r = dryOf(z).length <= d0 ? twice(trialRun(), x => better(x, top?.[1] || r0)) : null; h.supports = was; if (better(r, top?.[1] || r0)) top = [n, r]; await breath(); if (me.stop) return null; }
       if (top) { swaps.push([was[i], top[0]]); h.supports = at(top[0]); r0 = top[1]; }
     }
     // a skill for the packs, as players pair one with the skill for the bosses (poe.ninja: Earthshatter with Boneshatter):
@@ -1240,7 +1244,7 @@ export function initOpt(el, ctx) {
       let top = null;
       for (const [h, , w] of C) {
         z.gems.push(...w, h); await supportsFor(z, h, me); if (me.stop) return null;
-        packer = h; const r = trialRun(); packer = null; z.gems.splice(z.gems.length - 1 - w.length); if (better(r, top?.r || r0)) top = { h, r, w };
+        packer = h; const r = twice(trialRun(), x => better(x, top?.r || r0)); packer = null; z.gems.splice(z.gems.length - 1 - w.length); if (better(r, top?.r || r0)) top = { h, r, w };
         await breath(); if (me.stop) return null;
       }
       if (top) { z.gems.push(...top.w, top.h); packer = top.h; r0 = top.r; why.clear = top.h.name; why.cry = top.w[0]?.name; }
@@ -1255,7 +1259,7 @@ export function initOpt(el, ctx) {
       const vs = f(); z.gems = z.gems.filter(h => !set.includes(h)); z.gems.splice(i, 0, old);
       let top = null;
       for (const H of [...opts.slice(0, 3).map(([h]) => [h]), ...set.length > 1 && vs >= .7 * v0 ? [set] : []]) {   // the 3 that keep the most, and the set
-        z.gems.splice(i, 1, ...H); const r = trialRun(); z.gems.splice(i, H.length, old); if (better(r, top?.[1] || r0)) top = [H, r]; await breath(); if (me.stop) return null; }
+        z.gems.splice(i, 1, ...H); const r = twice(trialRun(), x => better(x, top?.[1] || r0)); z.gems.splice(i, H.length, old); if (better(r, top?.[1] || r0)) top = [H, r]; await breath(); if (me.stop) return null; }
       if (top) { const [H] = top; z.gems.splice(i, 1, ...H); r0 = top[1]; swaps.push([n, H.map(h => h.name)]);
         why.buffs = why.buffs.flatMap(x => x[0] === n ? H.map(h => [h.name, 'trial']) : [x]); }
     }
@@ -1311,7 +1315,8 @@ export function initOpt(el, ctx) {
       if (clear) P.push(t('Use {0} on the packs and {1} on the bosses: the build clears the test map faster.', name(clear), name(g.name)));
       if (cry) P.push(t('Use {0} near the earthen pillars of {1} to shatter them.', name(cry), name(clear)));
       if (dropped.length) P.push(t('Left out after that test (it clears as fast without, with fewer buttons): {0}.', list(dropped.map(name))));
-      if (r.deaths) P.push(t('It died {0} times in that test: its defences do not hold up on the hardest maps.', r.deaths));
+      if (r.runs > 1) P.push(t('Its seconds: the mean of {0} tests on other random numbers.', r.runs));
+      if (r.deaths) P.push(r.runs > 1 ? t('It died {0} times in those {1} tests: its defences do not hold up on the hardest maps.', r.deaths * r.runs, r.runs) : t('It died {0} times in that test: its defences do not hold up on the hardest maps.', r.deaths));
       if (swaps.length) P.push(t('Changed after that test (it clears faster or dies less): {0}.', list(swaps.map(([a, b]) => `${a ? name(a) + ' → ' : '+ '}${[b].flat().map(name).join(' + ')}`)))); }
     P.push(t('Character: {0}.', list(['life', 'es', 'armour', 'evasion', 'res', 'move'].map(k => [k, score(k, z, sum)]).filter(([, v]) => v > 0).map(([k, v]) => `${t(OBJECTIVES[k].label)} ${fmt(v, 0)}${OBJECTIVES[k].unit || ''}`))));
     const il = stateTerms(held);
