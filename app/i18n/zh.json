@@ -1245,5 +1245,6 @@
  "Its seconds: the mean of {0} tests on other random numbers.": "秒數：以不同亂數進行 {0} 次測試的平均。",
  "It died {0} times in those {1} tests: its defences do not hold up on the hardest maps.": "在這 {1} 次測試中死亡 {0} 次：防禦撐不住最困難的地圖。",
  "Charms: {0}, against what cost it the most life in that test.": "護符：{0}，對付該測試中使其損失最多生命的狀態。",
- "The life does not last for {0}: its regeneration and leech do not cover its life cost.": "{0}的生命不夠：其再生與竊取無法支付生命消耗。"
+ "The life does not last for {0}: its regeneration and leech do not cover its life cost.": "{0}的生命不夠：其再生與竊取無法支付生命消耗。",
+ "Taken as well, free and no slower in that test: {0}.": "一併採用，免費且在該測試中不會更慢：{0}。"
 }

@@ -1245,5 +1245,6 @@
  "Its seconds: the mean of {0} tests on other random numbers.": "Ihre Sekunden: der Mittelwert aus {0} Tests mit anderem Zufall.",
  "It died {0} times in those {1} tests: its defences do not hold up on the hardest maps.": "Sie starb {0}-mal in diesen {1} Tests: Ihre Verteidigung hält den schwersten Karten nicht stand.",
  "Charms: {0}, against what cost it the most life in that test.": "Phiolen: {0}, gegen das, was in diesem Test am meisten Leben gekostet hat.",
- "The life does not last for {0}: its regeneration and leech do not cover its life cost.": "Das Leben reicht nicht für {0}: Regeneration und Raub decken die Lebenskosten nicht."
+ "The life does not last for {0}: its regeneration and leech do not cover its life cost.": "Das Leben reicht nicht für {0}: Regeneration und Raub decken die Lebenskosten nicht.",
+ "Taken as well, free and no slower in that test: {0}.": "Ebenfalls genommen, kostenlos und in diesem Test nicht langsamer: {0}."
 }

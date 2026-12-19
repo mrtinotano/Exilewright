@@ -1245,5 +1245,6 @@
  "Its seconds: the mean of {0} tests on other random numbers.": "秒数：別の乱数による{0}回のテストの平均。",
  "It died {0} times in those {1} tests: its defences do not hold up on the hardest maps.": "その{1}回のテストで{0}回死亡しました：最も難しいマップでは防御が持ちこたえません。",
  "Charms: {0}, against what cost it the most life in that test.": "チャーム：{0}。そのテストで最もライフを失った原因への対策です。",
- "The life does not last for {0}: its regeneration and leech do not cover its life cost.": "{0}のライフが足りません：再生とリーチでライフコストをまかなえません。"
+ "The life does not last for {0}: its regeneration and leech do not cover its life cost.": "{0}のライフが足りません：再生とリーチでライフコストをまかなえません。",
+ "Taken as well, free and no slower in that test: {0}.": "あわせて採用（無料で、そのテストでも遅くならない）：{0}。"
 }

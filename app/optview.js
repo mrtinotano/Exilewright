@@ -1170,7 +1170,7 @@ export function initOpt(el, ctx) {
     // no proof (the same build cleared the test map in 79 to 109 s by them, a death or two the most of it). The build as it
     // is gets both from the start; a test that loses at once costs no second run
     const twice = (r, ok) => { if (!ok(r)) return r; const s = trialRun(1), m = k => (r[k] + s[k]) / 2; return s ? { ...r, map: m('map'), packs: m('packs'), boss: m('boss'), deaths: m('deaths'), runs: 2 } : r; };
-    let r0 = null; const swaps = [];
+    let r0 = null; const swaps = [], free = [];
     if (ctx.trial && !me.stop) { veil.say(t('Testing the build on the Simulator\'s test map…')); await breath(); r0 = twice(trialRun(), x => x); }
     // charms in the belt's slots, as players carry them (poe.ninja, 12 Earthshatter Titans: every one, Thawing Charm with
     // most): the ones that make it immune to what cost it the most life in that test (scene.js trial ail: a damaging
@@ -1182,6 +1182,24 @@ export function initOpt(el, ctx) {
       const C = Object.entries(r0.ail || {}).filter(([, v]) => v > 0).sort((p, q) => q[1] - p[1])
         .map(([a]) => wearable('charm1').filter(x => of(x) === a).sort((p, q) => q.level - p.level)[0]).filter(Boolean).slice(0, slots);
       if (C.length) { C.forEach((x, k) => z.items = { ...z.items, [`charm${k + 1}`]: newItem(x.name) }); why.charms = C.map(x => tn(x)); r0 = twice(trialRun(), x => x); }
+    }
+    // an ascendancy notable with a choice (Formative Years: Pit Fighter, Blackguard Training, Slumborn Cunning), which costs
+    // no point and was left unpicked: each option tried in the test with the skill it grants (as app.js treeGems), the
+    // fastest kept, as players pick one (poe.ninja: 15,500 of 22,400 Sandblast characters take Pit Fighter's Blood of the Arena).
+    // None faster: the one whose skill is always on (a Persistent buff) if it is no slower, being free; one set off by a hit
+    // the build may not deal (Blackguard Training: slams; Slumborn Cunning: Heavy Stuns) is not taken on a tie
+    for (const p of r0 ? z.ascNodes : []) {
+      const O = Object.keys(ctx.N).filter(id => String(ctx.N[id].of) === p); if (!O.length || O.some(o => z.ascNodes.includes(o))) continue;
+      const keep = { asc: z.ascNodes, gems: z.gems }; let top = null, even = null;
+      for (const o of O) {
+        const G = Object.values(GEM).find(x => x.nodes?.includes(o)); z.ascNodes = [...keep.asc, o];
+        z.gems = G && !keep.gems.some(x => x.name === G.name) ? [...keep.gems, gemOf(G.name)] : keep.gems;
+        const r = roomOf(z) >= 0 ? twice(trialRun(), x => better(x, top?.r || r0)) : null;
+        if (better(r, top?.r || r0)) top = { r, asc: z.ascNodes, gems: z.gems, G };
+        else if (!even && G?.types?.includes('Persistent') && r && r.deaths <= r0.deaths && pace(r) <= pace(r0) * 1.03) even = { r, asc: z.ascNodes, gems: z.gems, G };
+        z.ascNodes = keep.asc; z.gems = keep.gems; await breath(); if (me.stop) return null;
+      }
+      if (top ||= even) { z.ascNodes = top.asc; z.gems = top.gems; r0 = top.r; if (top.G) (top === even ? free.push(top.G.name) : swaps.push(['', top.G.name])); }
     }
     // a skill that needs charges to be used (Eviscerate: Frenzy Charges) with none of the build's skills gaining them: of
     // the skills the weapon in hand can use that gain them, the 3 that deal the most, each with its supports, tried in the
@@ -1304,7 +1322,7 @@ export function initOpt(el, ctx) {
       if (top) { const [H] = top; z.gems.splice(i, 1, ...H); r0 = top[1]; swaps.push([n, H.map(h => h.name)]);
         why.buffs = why.buffs.flatMap(x => x[0] === n ? H.map(h => [h.name, 'trial']) : [x]); }
     }
-    why.trial = r0 && { r: r0, swaps };
+    why.trial = r0 && { r: r0, swaps, free };
     // the mana has to last: one whose regeneration and leech still do not cover a skill's cost is not kept by Surprise me!
     // (another skill is tried); the build creator keeps it and says so
     const sum = ctx.sumOf(z), dry = dryOf(z);
@@ -1348,7 +1366,7 @@ export function initOpt(el, ctx) {
       P.push(t('Put {0} in {1}: what your skills do against {2} fills its Energy and it triggers it{3}.', name(n), name(m), foe()?.name || '', x > 0 ? ` +${pc(x)}` : '')); }
     for (const [n, K] of partners) { const x = lost({ gems: z.gems.filter(h => h.name !== n), conds: Object.fromEntries(Object.entries(z.conds || {}).filter(([k]) => !K.includes(k))) });
       P.push(t('Use {0} too: it causes what the build counts on ({1}){2}. It is ticked in the Conditions of the Skills tab.', name(n), list(stateTerms(K).length ? stateTerms(K) : K.map(k => termOf(k.replace(/^enemy:|^#/, '')))), x > 0 ? ` +${pc(x)}` : '')); }
-    if (trial) { const { r, swaps } = trial, sec = x => fmt(x, x < 10 ? 1 : 0);
+    if (trial) { const { r, swaps, free = [] } = trial, sec = x => fmt(x, x < 10 ? 1 : 0);
       P.push(t('Simulator test on {0} ({1} monsters, its boss among them, area level {2}, with every modifier of a tier {3} waystone at its strongest): cleared in {4} s.', r.foes.name, r.foes.n, r.foes.level, r.foes.tier, sec(r.map)));
       if (r.packs < r.map) P.push(t('Its packs in {0} s, its boss in {1} s.', sec(r.packs), sec(r.map - r.packs)));
       if (gains) { const k = profile(GEM[gains[0]]).gain, c = chargeName(k[0].toUpperCase() + k.slice(1));
@@ -1359,7 +1377,8 @@ export function initOpt(el, ctx) {
       if (dropped.length) P.push(t('Left out after that test (it clears as fast without, with fewer buttons): {0}.', list(dropped.map(name))));
       if (r.runs > 1) P.push(t('Its seconds: the mean of {0} tests on other random numbers.', r.runs));
       if (r.deaths) P.push(r.runs > 1 ? t('It died {0} times in those {1} tests: its defences do not hold up on the hardest maps.', r.deaths * r.runs, r.runs) : t('It died {0} times in that test: its defences do not hold up on the hardest maps.', r.deaths));
-      if (swaps.length) P.push(t('Changed after that test (it clears faster or dies less): {0}.', list(swaps.map(([a, b]) => `${a ? name(a) + ' → ' : '+ '}${[b].flat().map(name).join(' + ')}`)))); }
+      if (swaps.length) P.push(t('Changed after that test (it clears faster or dies less): {0}.', list(swaps.map(([a, b]) => `${a ? name(a) + ' → ' : '+ '}${[b].flat().map(name).join(' + ')}`))));
+      if (free.length) P.push(t('Taken as well, free and no slower in that test: {0}.', list(free.map(name)))); }
     P.push(t('Character: {0}.', list(['life', 'es', 'armour', 'evasion', 'res', 'move'].map(k => [k, score(k, z, sum)]).filter(([, v]) => v > 0).map(([k, v]) => `${t(OBJECTIVES[k].label)} ${fmt(v, 0)}${OBJECTIVES[k].unit || ''}`))));
     const il = stateTerms(held);
     if (held.length) P.push(t('Counted as while you fight: the skills just used, and enemies with the ailments their hits inflict{0}. They are ticked in the Conditions of the Skills tab: untick what does not hold.', il.length ? ` (${list(il)})` : ''));
