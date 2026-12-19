@@ -2163,8 +2163,11 @@ export function skill(g, b, treeGear) {
   if (PP && DMG.some(t => EL[t] && out.hits?.[t])) perCharge('elemental_power_elemental_damage_+%_final_per_power_charge', 'Power', 'damage', 0, gemStats(PP), PP, EL);
   // the planner's conditions (b.conds: the states the player says hold, a count for a "per" one): the bonuses of out.when
   // they meet count in the numbers, as the scene's when() does on each hit. One not set counts as not met
+  // A support's more by the enemy's distance (PoB2's DistanceRamp: Close Combat, Longshot) at the distance the game's window
+  // reckons an attack's chance to hit (below): a melee strike's 0 m, another's 2 m (the scene, conds: null, by each hit's)
+  const near = out.shape?.reach ? 0 : 20, ramp = R => near <= R[0][0] ? R[0][1] : near >= R.at(-1)[0] ? R.at(-1)[1] : R[0][1] + (R[1][1] - R[0][1]) * (near - R[0][0]) / (R[1][0] - R[0][0]);
   if (b?.conds && out.when.length) {
-    const met = c => { const x = b.conds[condKey(c)]; if (x == null) return 0;
+    const met = c => { if (c.type === 'DistanceRamp') return ramp(c.ramp); const x = b.conds[condKey(c)]; if (x == null) return 0;
       const n = c.type === 'Multiplier' ? Math.floor(+x / (c.div || 1)) : c.type === 'MultiplierThreshold' ? +(+x >= (c.threshold || 0)) : /Condition$/.test(c.type) ? +!!x : 0;
       return c.neg ? +!n : n; };
     const H = out.hits = Object.fromEntries(Object.entries(out.hits).map(([t, h]) => [t, [...h]])), ex = [];
@@ -2656,6 +2659,9 @@ function curseOf(st, sum, finals = {}) {
 { const g = { name: 'Mace Strike', level: 20 }, b = { gems: [], items: { weapon: newItem('Wooden Club') }, level: 50 }, s = { 'opening_strike_damage_+%': 40, maximum_darkness: 10 };
   const x = skill(g, b, s).avg, y = skill(g, { ...b, conds: { Ambushing: 1, '#Darkness': 99, 'enemy:OpeningBlow': 1 } }, s).avg;
   console.assert(Math.abs(y / x - 1.4 * 1.8) < .03 && !skill({ name: 'Spark', level: 20 }, b, { 'ambushing_skill_damage_+%': 50 }).when.some(w => w.cond.some(c => c.var === 'Ambushing')), 'Opening Blows; an Ambushing attack: 2% more per Darkness, 30 + 10 at most; spells never Ambush'); }
+// Close Combat II: its 30% more at a melee strike's distance (0 m), in the planner's numbers only (the scene's by each hit)
+{ const b = { gems: [], items: { weapon: newItem('Wooden Club') }, level: 50 }, A = c => skill({ name: 'Mace Strike', level: 20, supports: c ? ['Close Combat II'] : [] }, { ...b, conds: {} }, {}).avg;
+  console.assert(Math.abs(A(1) / A(0) - 1.3) < .01 && skill({ name: 'Mace Strike', level: 20, supports: ['Close Combat II'] }, b, {}).avg === A(0), 'Close Combat', A(1), A(0)); }
 console.assert(skill({ name: 'Mortar Cannon', level: 18, supports: ['Multishot II'] }, { gems: [], items: {} }, {}).speed === 1, 'meta gem supports');
 console.assert(!skill({ name: 'Poisonburst Arrow', level: 20, supports: ['Bursting Plague'] }, { gems: [], items: {} }, {}).ail?.never?.poison, 'Bursting Plague: its Plague Burst cannot poison, the supported skill can');
 console.assert(skill({ name: 'Poisonburst Arrow', level: 20, supports: [] }, { gems: [], items: {} }, { all_damage_can_poison: 1, cannot_inflict_elemental_ailments: 1 }).ail?.poisonFrom?.includes('fire') && skill({ name: 'Poisonburst Arrow', level: 20, supports: [] }, { gems: [], items: {} }, { cannot_inflict_elemental_ailments: 1 }).ail?.never?.ignite, 'Plaguefinger: all of the hit poisons, no elemental ailments');
