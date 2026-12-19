@@ -1272,6 +1272,9 @@ export function initOpt(el, ctx) {
         .map(n => [n, ifMet(n)]).filter(([, v]) => v > v0).sort((p, q) => q[1] - p[1]).filter(one).slice(0, 3));
       // the test ran out of mana for it: a support that pays its cost with life tried too, as poe.ninja's Sunder Titans (Atalui's Bloodletting, Lifetap)
       if (r0.dry && skill(h, z, sum).cost > 0) cands.push(...B.fit.filter(n => ok(n) && !cands.some(c => c[0] === n) && SK.skills[n]?.constant?.['base_skill_cost_life_instead_of_mana_%'] >= 100).map(n => [n]));
+      // it spends charges as it is used: a support that doubles their effect or keeps them (Heightened Charges, 14,000 of
+      // poe.ninja's 26,300 Eviscerate characters), which only the test plays, tried too
+      if (profile(GEM[h.name]).spend?.length) cands.push(...B.fit.filter(n => ok(n) && !cands.some(c => c[0] === n) && ['chance_%_to_double_effect_of_removing_charges', 'charge_skip_consume_chance_%'].some(k => SK.skills[n]?.constant?.[k])).map(n => [n]));
       const was = h.supports; let top = null;
       for (const [n] of cands) { h.supports = at(n); const r = dryOf(z).length <= d0 ? twice(trialRun(), x => better(x, top?.[1] || r0)) : null; h.supports = was; if (better(r, top?.[1] || r0)) top = [n, r]; await breath(); if (me.stop) return null; }
       if (top) { swaps.push([was[i], top[0]]); h.supports = at(top[0]); r0 = top[1]; z.conds = { ...met(top[0]), ...z.conds }; }   // its condition ticked, as the test showed it holds (the player's own stays)
