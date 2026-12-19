@@ -1287,6 +1287,10 @@ const plainText = k => /(?:damage|damage_over_time|attack_speed|cast_speed)_\+%_
   PLAIN_TEXT.test(statLinesEn({ [k]: 10 })[0] || '');
 const plainMore = (k, name) => { const own = name.toLowerCase().replace(/[^a-z ]/g, '').split(' '); return k.split('_').every(w => PLAIN.has(w) || own.some(o => o === w || o === w + 's' || o + 's' === w)); };
 // wset: the weapon set in hand, for the mods only there (Rigwald's Ferocity)
+// a share by distance x (tenths of a metre) on PoB2's DistanceRamp points [[x, share], ...], straight between them
+export const rampAt = (R, x) => { let n = x <= R[0][0] ? R[0][1] : R.at(-1)[1];
+  for (let i = 1; i < R.length; i++) if (x > R[i - 1][0] && x <= R[i][0]) n = R[i - 1][1] + (R[i][1] - R[i - 1][1]) * (x - R[i - 1][0]) / (R[i][0] - R[i - 1][0]);
+  return n; };
 export function withSupports(g, sum, wset) {
   const all = { ...sum }, fin = {}, mods = [], finals = {}, twice = new Set(), own = {};
   for (const n of g.supports || []) {
@@ -2165,9 +2169,9 @@ export function skill(g, b, treeGear) {
   // they meet count in the numbers, as the scene's when() does on each hit. One not set counts as not met
   // A support's more by the enemy's distance (PoB2's DistanceRamp: Close Combat, Longshot) at the distance the game's window
   // reckons an attack's chance to hit (below): a melee strike's 0 m, another's 2 m (the scene, conds: null, by each hit's)
-  const near = out.shape?.reach ? 0 : 20, ramp = R => near <= R[0][0] ? R[0][1] : near >= R.at(-1)[0] ? R.at(-1)[1] : R[0][1] + (R[1][1] - R[0][1]) * (near - R[0][0]) / (R[1][0] - R[0][0]);
+  const near = out.shape?.reach ? 0 : 20;
   if (b?.conds && out.when.length) {
-    const met = c => { if (c.type === 'DistanceRamp') return ramp(c.ramp); const x = b.conds[condKey(c)]; if (x == null) return 0;
+    const met = c => { if (c.type === 'DistanceRamp') return rampAt(c.ramp, near); const x = b.conds[condKey(c)]; if (x == null) return 0;
       const n = c.type === 'Multiplier' ? Math.floor(+x / (c.div || 1)) : c.type === 'MultiplierThreshold' ? +(+x >= (c.threshold || 0)) : /Condition$/.test(c.type) ? +!!x : 0;
       return c.neg ? +!n : n; };
     const H = out.hits = Object.fromEntries(Object.entries(out.hits).map(([t, h]) => [t, [...h]])), ex = [];

@@ -21,7 +21,7 @@ import { settings, keyName, slotKeys, slotName, stored as readKey, put as writeK
 import { armourItems, weaponStats } from './items.js';
 import { statLines } from './stats.js';
 import { SK } from './skilldata.js';
-import { onSet, accLoss, moteMax, moteStats, ATTRS } from './calc.js';
+import { onSet, accLoss, moteMax, moteStats, ATTRS, rampAt } from './calc.js';
 
 const TAU = Math.PI * 2, rnd = (a = 1, b) => b === undefined ? Math.random() * a : a + Math.random() * (b - a);
 const V = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z), dist = (a, b) => Math.hypot(a.x - b.x, a.z - b.z);
@@ -1031,8 +1031,7 @@ export function initScene(el, api) {
     else if (c.type === 'MultiplierThreshold') n = v === 'Rage' && S.enraged || v in count && count[v] >= (c.threshold || 0) ? 1 : 0;
     else if (c.type === 'Multiplier') n = v in count ? Math.floor(count[v] / (c.div || 1)) : 0;
     else if (c.type === 'DistanceRamp') {   // [distance in tenths of a metre, share] points, as PoB2 has them (Longshot: "7m+")
-      const x = dist(pp, d.pos) * 10, R = c.ramp; n = x <= R[0][0] ? R[0][1] : R[R.length - 1][1];
-      for (let i = 1; i < R.length; i++) if (x > R[i - 1][0] && x <= R[i][0]) n = R[i - 1][1] + (R[i][1] - R[i - 1][1]) * (x - R[i - 1][0]) / (R[i][0] - R[i - 1][0]);
+      n = rampAt(c.ramp, dist(pp, d.pos) * 10);
     } else return 0;
     return c.neg ? +!n : n;
   }
