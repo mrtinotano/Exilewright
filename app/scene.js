@@ -16497,6 +16497,10 @@ export function initScene(el, api) {
   }
   // the game's weapon swap: Combo is lost (KeywordPopups Combo), not with Martial Master
   function swap() { const n = api.swapSet(); if (!sheet().comboKeep) me.combo = 0; fx.ring(pp, 1.2, .3, 'gold', .3); say(t('Weapon set {0}', n), 'gold'); }
+  // charges a skill consumes (c: frenzy, power, endurance; n of them): what they count for, doubled by its chance (Heightened
+  // Charges; Thrilling Chase for Frenzy Charges), and whether its chance not to consume them (charge_skip_consume) keeps them
+  const chargeRoll = (S, c, n) => { const U = S.dmg?.onUse || {};
+    return [(n + (c === 'power' && S.dmg?.staffPower || 0)) * (Math.random() * 100 < (U.double || 0) + (c === 'frenzy' ? sheet().frenzyX || 0 : 0) ? 2 : 1), Math.random() * 100 < (U.keep || 0) + (c === 'power' ? U.keepPower || 0 : 0)]; };
   function use(i, o = {}) {
     if (o.src && !o.kept) { const was = [facing, castAt, me.act], r = use(i, { ...o, kept: true }); [facing, castAt, me.act] = was; return r; }   // a triggered use neither turns nor holds you (a strike's own turn: Mace Strike, Rolling Slam...)
     const b = api.build(); if (!o.src && api.swapSet && !onSet(b, b.gems[i])) swap();   // a skill of the other weapon set (Used with weapon set) swaps to it, as the game's
@@ -16599,7 +16603,7 @@ export function initScene(el, api) {
       // gained as lightning, its less Rage a second; Oil Barrage spends its own, one every its interval (K.oil); Spell Totem
       // its number of them (below). Its more damage per charge and when consuming them are both final: one times the other
       const FE = st['wyvern_devour_empowered_flame_breath_base_all_damage_%_to_gain_as_lightning'];
-      if (!inhib && !byCharge && !(FE && going) && S.kind !== 'oil' && !st.active_skill_requires_X_power_or_endurance_charges) for (const c of P.spend) if (charges[c]) { const chU = S.dmg?.onUse || {}, n = P.spendOne ? 1 : charges[c], as = (n + (c === 'power' && S.dmg?.staffPower || 0)) * (Math.random() * 100 < (chU.double || 0) + (c === 'frenzy' ? sheet().frenzyX || 0 : 0) ? 2 : 1); S.gm *= (1 + (ch[c]?.per || 0) * as / 100) * (1 + (ch[c]?.when || 0) / 100); S.spent += as; chargesSpent(n, c); if (!(Math.random() * 100 < (chU.keep || 0) + (c === 'power' ? chU.keepPower || 0 : 0))) charges[c] -= n; }   // as: One with the Storm, a Quarterstaff skill's power charges count as one more; doubled by its chance (Heightened Charges, Thrilling Chase), kept by its chance not to consume them, as take() below
+      if (!inhib && !byCharge && !(FE && going) && S.kind !== 'oil' && !st.active_skill_requires_X_power_or_endurance_charges) for (const c of P.spend) if (charges[c]) { const n = P.spendOne ? 1 : charges[c], [as, keep] = chargeRoll(S, c, n); S.gm *= (1 + (ch[c]?.per || 0) * as / 100) * (1 + (ch[c]?.when || 0) / 100); S.spent += as; chargesSpent(n, c); if (!keep) charges[c] -= n; }   // as: One with the Storm, a Quarterstaff skill's power charges count as one more
       if (S.spent) { say(t('{0} spends {1} charges', S.label, S.spent), 'gold'); }
       if (S.spent && st.spiral_volley_X_chains_per_frenzy_charge_consumed) S.addChains += S.spent * st.spiral_volley_X_chains_per_frenzy_charge_consumed;   // Spiral Volley: its chains per frenzy charge consumed (its more damage: ch's)
       if (FE) { if (!going) chan0[S.name].emp = S.spent > 0; if (chan0[S.name]?.emp) S.breath = FE; }
@@ -16863,7 +16867,7 @@ export function initScene(el, api) {
     // them, Heightened Charges may double what they give; Medved's Felling costs life per 5 Rage
     const U = !auto && S.dmg?.onUse; nextCdX = 1;
     if (U) {
-      const take = (c, every) => { const n = every ? charges[c] : Math.min(1, charges[c]); if (!n) return 0; if (!(Math.random() * 100 < U.keep + (c === 'power' ? U.keepPower || 0 : 0))) charges[c] -= n; chargesSpent(n, c); return (n + (c === 'power' && S.dmg?.staffPower || 0)) * (Math.random() * 100 < U.double + (c === 'frenzy' ? sheet().frenzyX || 0 : 0) ? 2 : 1); };   // Deadeye's Thrilling Chase: frenzy charges' too
+      const take = (c, every) => { const n = every ? charges[c] : Math.min(1, charges[c]); if (!n) return 0; const [as, keep] = chargeRoll(S, c, n); if (!keep) charges[c] -= n; chargesSpent(n, c); return as; };
       let n;
       if (U.speed && (n = take('frenzy'))) nextCdX = 1 + U.speed * n / 100;
       if (U.breakPct && (n = take('frenzy'))) S.breakPct = U.breakPct * n;
