@@ -1194,8 +1194,8 @@ export function initOpt(el, ctx) {
       for (const o of O) {
         const G = Object.values(GEM).find(x => x.nodes?.includes(o)); z.ascNodes = [...keep.asc, o];
         z.gems = G && !keep.gems.some(x => x.name === G.name) ? [...keep.gems, gemOf(G.name)] : keep.gems;
-        const r = roomOf(z) >= 0 ? twice(trialRun(), x => better(x, top?.r || r0)) : null;
-        if (better(r, top?.r || r0)) top = { r, asc: z.ascNodes, gems: z.gems, G };
+        const now = top?.r || r0, r = roomOf(z) >= 0 ? twice(trialRun(), x => better(x, now)) : null;
+        if (better(r, now)) top = { r, asc: z.ascNodes, gems: z.gems, G };
         else if (!even && G?.types?.includes('Persistent') && r && r.deaths <= r0.deaths && pace(r) <= pace(r0) * 1.03) even = { r, asc: z.ascNodes, gems: z.gems, G };
         z.ascNodes = keep.asc; z.gems = keep.gems; await breath(); if (me.stop) return null;
       }
@@ -1366,7 +1366,7 @@ export function initOpt(el, ctx) {
       P.push(t('Put {0} in {1}: what your skills do against {2} fills its Energy and it triggers it{3}.', name(n), name(m), foe()?.name || '', x > 0 ? ` +${pc(x)}` : '')); }
     for (const [n, K] of partners) { const x = lost({ gems: z.gems.filter(h => h.name !== n), conds: Object.fromEntries(Object.entries(z.conds || {}).filter(([k]) => !K.includes(k))) });
       P.push(t('Use {0} too: it causes what the build counts on ({1}){2}. It is ticked in the Conditions of the Skills tab.', name(n), list(stateTerms(K).length ? stateTerms(K) : K.map(k => termOf(k.replace(/^enemy:|^#/, '')))), x > 0 ? ` +${pc(x)}` : '')); }
-    if (trial) { const { r, swaps, free = [] } = trial, sec = x => fmt(x, x < 10 ? 1 : 0);
+    if (trial) { const { r, swaps, free } = trial, sec = x => fmt(x, x < 10 ? 1 : 0);
       P.push(t('Simulator test on {0} ({1} monsters, its boss among them, area level {2}, with every modifier of a tier {3} waystone at its strongest): cleared in {4} s.', r.foes.name, r.foes.n, r.foes.level, r.foes.tier, sec(r.map)));
       if (r.packs < r.map) P.push(t('Its packs in {0} s, its boss in {1} s.', sec(r.packs), sec(r.map - r.packs)));
       if (gains) { const k = profile(GEM[gains[0]]).gain, c = chargeName(k[0].toUpperCase() + k.slice(1));
