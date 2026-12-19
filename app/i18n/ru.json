@@ -1244,5 +1244,6 @@
  "Use {0} near the earthen pillars of {1} to shatter them.": "Используйте {0} рядом с земляными столбами {1}, чтобы они рассыпались.",
  "Its seconds: the mean of {0} tests on other random numbers.": "Её секунды: среднее {0} тестов с другой случайностью.",
  "It died {0} times in those {1} tests: its defences do not hold up on the hardest maps.": "Погиб {0} раз за эти {1} теста: его защита не выдерживает самых сложных карт.",
- "Charms: {0}, against what cost it the most life in that test.": "Обереги: {0} — против того, что отняло больше всего здоровья в этом испытании."
+ "Charms: {0}, against what cost it the most life in that test.": "Обереги: {0} — против того, что отняло больше всего здоровья в этом испытании.",
+ "The life does not last for {0}: its regeneration and leech do not cover its life cost.": "Здоровья не хватает для {0}: регенерация и похищение не покрывают стоимость в здоровье."
 }

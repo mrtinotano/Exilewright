@@ -1244,5 +1244,6 @@
  "Use {0} near the earthen pillars of {1} to shatter them.": "ใช้ {0} ใกล้แท่นดินของ {1} เพื่อทำให้แตกสลาย",
  "Its seconds: the mean of {0} tests on other random numbers.": "วินาที: ค่าเฉลี่ยของการทดสอบ {0} ครั้งด้วยการสุ่มอื่น",
  "It died {0} times in those {1} tests: its defences do not hold up on the hardest maps.": "ตาย {0} ครั้งในการทดสอบ {1} ครั้งนั้น: การป้องกันทนแผนที่ที่ยากที่สุดไม่ไหว",
- "Charms: {0}, against what cost it the most life in that test.": "ของขลัง: {0} ป้องกันสิ่งที่ทำให้เสียพลังชีวิตมากที่สุดในการทดสอบนั้น"
+ "Charms: {0}, against what cost it the most life in that test.": "ของขลัง: {0} ป้องกันสิ่งที่ทำให้เสียพลังชีวิตมากที่สุดในการทดสอบนั้น",
+ "The life does not last for {0}: its regeneration and leech do not cover its life cost.": "พลังชีวิตไม่พอสำหรับ {0}: การฟื้นฟูและการดูดไม่ครอบคลุมค่าใช้จ่ายพลังชีวิต"
 }

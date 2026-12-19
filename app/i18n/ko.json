@@ -1244,5 +1244,6 @@
  "Use {0} near the earthen pillars of {1} to shatter them.": "{1}의 흙 기둥 근처에서 {0}을(를) 사용해 기둥을 산산조각 내세요.",
  "Its seconds: the mean of {0} tests on other random numbers.": "초: 다른 난수로 한 테스트 {0}회의 평균.",
  "It died {0} times in those {1} tests: its defences do not hold up on the hardest maps.": "그 테스트 {1}회에서 {0}번 사망했습니다: 가장 어려운 지도에서는 방어가 버티지 못합니다.",
- "Charms: {0}, against what cost it the most life in that test.": "호신부: {0}. 그 테스트에서 생명력을 가장 많이 잃게 한 것에 대비합니다."
+ "Charms: {0}, against what cost it the most life in that test.": "호신부: {0}. 그 테스트에서 생명력을 가장 많이 잃게 한 것에 대비합니다.",
+ "The life does not last for {0}: its regeneration and leech do not cover its life cost.": "{0}의 생명력이 부족합니다: 재생과 흡수로 생명력 비용을 감당하지 못합니다."
 }

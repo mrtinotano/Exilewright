@@ -547,16 +547,21 @@ export function initOpt(el, ctx) {
   // counted up to leech_max_damage; none with Lochtonial Caress or Indigon). s, c: its skill() and character() if worked out
   const manaOf = (z, sum, g, s = skill(g, z, sum), c = character(z, sum)) => {
     const r = recovery(c, sum), leech = r.noManaLeech || r.manaRegenOnly ? 0 : leeched(s, 'mana');
-    // regeneration and a mana flask that applies its effect constantly (Lavianga's Spirits: items.js flaskRecovery), none with Indigon's
-    return { spend: (s.cost || 0) * (s.costPerSecond ? 1 : s.speed || 0), regen: (r.manaRegen || 0) + (r.manaRegenOnly ? 0 : flaskRecovery(z.items, sum).mana), leech };
+    // regeneration and a mana flask that applies its effect constantly (Lavianga's Spirits: items.js flaskRecovery), none with Indigon's;
+    // and a life cost the same (Atalui's Bloodletting, Blood Magic: as poe.ninja's Sunder Titans pay it), by the life regenerated and leeched
+    const per = s.costPerSecond ? 1 : s.speed || 0;
+    return { spend: (s.cost || 0) * per, regen: (r.manaRegen || 0) + (r.manaRegenOnly ? 0 : flaskRecovery(z.items, sum).mana), leech,
+      life: { spend: (s.lifeCost || 0) * per, regen: (r.lifeRegen || 0) * (r.recMore ?? 1), leech: leeched(s, 'life') * (r.recMore ?? 1) } };
   };
+  // what a skill's cost lacks a second, of mana or of life, whichever lacks more
+  const gapOf = m => Math.max(m.spend - m.regen - m.leech, m.life.spend - m.life.regen - m.life.leech);
   // Balanced (damage x toughness), the mana left out: the tree, the gear and the supports go for the most damage, as a
   // player would, and what the mana then lacks is made up for at the end (kept)
   const balOf = (z, sum, g, box = {}) => val(BAL, z, sum, g, box) || 0;
   // Balanced if the mana lasts; else below every build it lasts for, higher the less mana a second it lacks: the supports
   // and a gear made up again pick by it, so the build ends with a skill it can keep using
-  const kept = (z, sum, g) => { const box = {}, v = val(BAL, z, sum, g, box) || 0, m = manaOf(z, sum, g, box.s, box.c), gap = m.spend - m.regen - m.leech;
-    return gap > 1e-9 * Math.max(1, m.spend) ? -gap : v; };
+  const kept = (z, sum, g) => { const box = {}, v = val(BAL, z, sum, g, box) || 0, m = manaOf(z, sum, g, box.s, box.c), gap = gapOf(m);
+    return gap > 1e-9 * Math.max(1, m.spend + m.life.spend) ? -gap : v; };
   const dps = (z, g) => rate('dps', z, g) || 0;
   // ---------- the Simulator's enemies (its room, poe2scene:dungeon), two or more placed: the build creator counts each
   // skill's damage against them besides against one enemy (the geometric mean of the two). You at the room's start
@@ -1096,7 +1101,7 @@ export function initOpt(el, ctx) {
     // tree. A pass is kept when it raises Balanced without lacking Spirit, the weapons' attributes, resistances or mana
     // the pass before had; they stop at 3, or at a pass that gains less than 1%. ponytail: 8 leaves a pass
     let split = null;
-    const dryOf = y => { const s = ctx.sumOf(y); return D.filter(h => { const m = manaOf(y, s, h); return above(m.spend, m.regen + m.leech); }); };
+    const dryOf = y => { const s = ctx.sumOf(y); return D.filter(h => { const m = manaOf(y, s, h); return above(m.spend, m.regen + m.leech) || above(m.life.spend, m.life.regen + m.life.leech); }); };
     const tune = async () => { split = splitFor(z); why.passes = [0, F(z)];
     for (let pass = 1; pass <= 3 && !me.stop; pass++) {
       veil.say(t('Going over the build again: pass {0} (max. {1})…', pass, 3));
@@ -1346,7 +1351,8 @@ export function initOpt(el, ctx) {
     const il = stateTerms(held);
     if (held.length) P.push(t('Counted as while you fight: the skills just used, and enemies with the ailments their hits inflict{0}. They are ticked in the Conditions of the Skills tab: untick what does not hold.', il.length ? ` (${list(il)})` : ''));
     { const R = Object.entries(resShort(z)); if (R.length) P.push(t('The gear does not bring the resistances where they have to be (75%, chaos 50%): {0}.', list(R.map(([k, d]) => t(k[0].toUpperCase() + k.slice(1)) + ' −' + fmt(d, 0) + '%')))); }
-    if (dry.length) P.push(t('The mana does not last for {0}: its regeneration and leech do not cover the cost.', list(dry.map(h => name(h.name)))));
+    for (const [k, L] of [['mana', dry.filter(h => !(skill(h, z, sum).lifeCost > 0))], ['life', dry.filter(h => skill(h, z, sum).lifeCost > 0)]]) if (L.length)
+      P.push(k === 'mana' ? t('The mana does not last for {0}: its regeneration and leech do not cover the cost.', list(L.map(h => name(h.name)))) : t('The life does not last for {0}: its regeneration and leech do not cover its life cost.', list(L.map(h => name(h.name)))));
     // why: the weapon, the ascendancy, the passives that give the most, the supports (each by what it adds)
     const same = weapons.length > 1 && !above(weapons[0][1].v, weapons[1][1].v) && weapons[0][1].n === weapons[1][1].n;   // the weapon does not change the skills' damage (spells)
     if (z.items.weapon && weapons.length) W.push(t(same ? 'Weapon: {0} (the skills deal the same with any).' : 'Weapon: {0}, the kind that deals the skills the most damage.', t(classOf(z.items.weapon))));

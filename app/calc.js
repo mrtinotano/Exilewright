@@ -1688,6 +1688,7 @@ export function skill(g, b, treeGear) {
     + (src === 'all' && t !== 'physical' && t !== 'chaos' ? v(sum, 'non_skill_base_all_damage_%_to_gain_as_random_element') / 3 : 0)   // Shaman: a random element, a third each on average
     + (src === 'physical' && ELE.includes(t) && attack && w && weaponTags(w).includes('twohand') ? v(sum, 'local_non_skill_physical_damage_%_to_gain_as_each_element_with_attacks_while_have_this_two_handed_hand_weapon') : 0)   // Doomfletch
     + (src !== 'all' ? 0 : t === 'physical' ? (spell && out.lifeCost > 0 ? v(sum, 'spells_gain_%_physical_damage_if_they_cost_life') : 0)   // Atziri's Rule: spells that cost life
+      + Math.min(40, v(supOwn, 'gain_%_of_damage_as_physical_per_20_life_cost_up_to_40_%') * Math.floor((out.lifeCost || 0) / 20))   // Atalui's Bloodletting: per 20 of its life cost, up to 40% (the scene's; PoB2's PerStat mod, which withSupports leaves out)
       : t === 'chaos' ? Math.floor((out.lifeCost || 0) / 3) * v(sum, 'non_skill_all_damage_%_to_gain_as_chaos_per_3_life_cost')   // The Burden of Shadows
       : t === 'fire' ? perX('int', 'non_skill_unarmed_damage_to_gain_as_fire_1%_per_X_intelligence') + (sum['non_skill_all_damage_%_to_gain_as_fire_+_per_1%_attack_block_chance'] ? (character(b, sum).block || 0) * sum['non_skill_all_damage_%_to_gain_as_fire_+_per_1%_attack_block_chance'] : 0) : 0);   // Chernobog's Pillar
   for (const t of DMG) {
