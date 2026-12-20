@@ -35925,6 +35925,54 @@
  },
  {
   "stats": [
+   "damage_+%_if_extracted_impale_past_8_seconds"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "Dano aumentado em {0}%, se os seus [Hit|ataques] tiverem [Impale|extraído empalamento] nos últimos 8 segundos",
+    "h": []
+   },
+   {
+    "c": [
+     "#|-1"
+    ],
+    "t": "Dano reduzido em {0}%, se os seus [Hit|ataques] tiverem [Impale|extraído empalamento] nos últimos 8 segundos",
+    "h": [
+     "negate",
+     "1"
+    ]
+   }
+  ]
+ },
+ {
+  "stats": [
+   "damage_+%_if_applied_damage_ailment_past_8_seconds"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "Dano aumentado em {0}%, se você infligiu uma [DamagingAilments|afecção danosa] nos últimos 8 segundos",
+    "h": []
+   },
+   {
+    "c": [
+     "#|-1"
+    ],
+    "t": "Dano reduzido em {0}%, se você infligiu uma [DamagingAilments|afecção danosa] nos últimos 8 segundos",
+    "h": [
+     "negate",
+     "1"
+    ]
+   }
+  ]
+ },
+ {
+  "stats": [
    "base_evasion_rating"
   ],
   "rows": [
@@ -37498,6 +37546,30 @@
     ],
     "t": "{0:+d}% à [Quality|qualidade] de todas as habilidades",
     "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
+   "critical_strike_chance_+%_against_low_life_monsters"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "Chance de [Critical|golpe crítico] contra alvos em [LowLife|vida baixa] aumentada em {0}%",
+    "h": []
+   },
+   {
+    "c": [
+     "#|-1"
+    ],
+    "t": "Chance de [Critical|golpe crítico] contra alvos em [LowLife|vida baixa] reduzida em {0}%",
+    "h": [
+     "negate",
+     "1"
+    ]
    }
   ]
  },
@@ -79497,6 +79569,30 @@
  },
  {
   "stats": [
+   "evasion_rating_+%_when_recently_broken_stealth"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "[Evasion|Evasão] aumentada em {0}%, caso a [Stealth|Furtividade] tenha sido interrompida [Recently|recentemente]",
+    "h": []
+   },
+   {
+    "c": [
+     "#|-1"
+    ],
+    "t": "[Evasion|Evasão] reduzida em {0}%, caso a [Stealth|Furtividade] tenha sido interrompida [Recently|recentemente]",
+    "h": [
+     "negate",
+     "1"
+    ]
+   }
+  ]
+ },
+ {
+  "stats": [
    "evasion_rating_+%_while_surrounded"
   ],
   "rows": [
@@ -110750,6 +110846,30 @@
     ],
     "t": "Recupera {0}% de [Ward|Salvaguarda Rúnica] máxima quando um dos seus [Minion|lacaios] [Reviving|reviventes] é [MinionDeath|morto]",
     "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
+   "recover_x_life_on_hit_with_opening_strike_against_target"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "Ganha {0} de vida ao causar uma [OpeningBlow|Agressão Inicial]",
+    "h": []
+   },
+   {
+    "c": [
+     "#|-1"
+    ],
+    "t": "Perde {0} de vida ao causar uma [OpeningBlow|Agressão Inicial]",
+    "h": [
+     "negate",
+     "1"
+    ]
    }
   ]
  },

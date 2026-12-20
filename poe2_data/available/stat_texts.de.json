@@ -35920,6 +35920,54 @@
  },
  {
   "stats": [
+   "damage_+%_if_extracted_impale_past_8_seconds"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "{0}% erhöhter Schaden, wenn Eure [Hit|Treffer] in den letzten 8 Sekunden [Impale|Aufspießen extrahiert] haben",
+    "h": []
+   },
+   {
+    "c": [
+     "#|-1"
+    ],
+    "t": "{0}% verringerter Schaden, wenn Eure [Hit|Treffer] in den letzten 8 Sekunden [Impale|Aufspießen extrahiert] haben",
+    "h": [
+     "negate",
+     "1"
+    ]
+   }
+  ]
+ },
+ {
+  "stats": [
+   "damage_+%_if_applied_damage_ailment_past_8_seconds"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "{0}% erhöhter Schaden, wenn Ihr in den letzten 8 Sekunden eine [DamagingAilments|schädigende Beeinträchtigung] verursacht habt",
+    "h": []
+   },
+   {
+    "c": [
+     "#|-1"
+    ],
+    "t": "{0}% verringerter Schaden, wenn Ihr in den letzten 8 Sekunden eine [DamagingAilments|schädigende Beeinträchtigung] verursacht habt",
+    "h": [
+     "negate",
+     "1"
+    ]
+   }
+  ]
+ },
+ {
+  "stats": [
    "base_evasion_rating"
   ],
   "rows": [
@@ -37493,6 +37541,30 @@
     ],
     "t": "{0:+d}% zur [Quality|Qualität] aller Fertigkeiten",
     "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
+   "critical_strike_chance_+%_against_low_life_monsters"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "{0}% erhöhte [Critical|kritische Treffer]chance gegen Ziele mit [LowLife|niedrigem Leben]",
+    "h": []
+   },
+   {
+    "c": [
+     "#|-1"
+    ],
+    "t": "{0}% verringerte [Critical|kritische Treffer]chance gegen Ziele mit [LowLife|niedrigem Leben]",
+    "h": [
+     "negate",
+     "1"
+    ]
    }
   ]
  },
@@ -79489,6 +79561,30 @@
  },
  {
   "stats": [
+   "evasion_rating_+%_when_recently_broken_stealth"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "{0}% erhöhter [Evasion|Ausweich]wert, wenn die [Stealth|Verstohlenheit] [Recently|kürzlich] unterbrochen wurde",
+    "h": []
+   },
+   {
+    "c": [
+     "#|-1"
+    ],
+    "t": "{0}% verringerter [Evasion|Ausweich]wert, wenn die [Stealth|Verstohlenheit] [Recently|kürzlich] unterbrochen wurde",
+    "h": [
+     "negate",
+     "1"
+    ]
+   }
+  ]
+ },
+ {
+  "stats": [
    "evasion_rating_+%_while_surrounded"
   ],
   "rows": [
@@ -110742,6 +110838,30 @@
     ],
     "t": "Stellt {0}% des maximalen [Ward|Runenschutzes] wieder her, wenn eine Eurer [Reviving|wiederbelebenden] [Minion|Kreaturen] [MinionDeath|getötet] wird",
     "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
+   "recover_x_life_on_hit_with_opening_strike_against_target"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "Erhaltet {0} Leben, wenn Ihr einen [OpeningBlow|Erstschlag] verursacht",
+    "h": []
+   },
+   {
+    "c": [
+     "#|-1"
+    ],
+    "t": "Verliert {0} Leben, wenn Ihr einen [OpeningBlow|Erstschlag] verursacht",
+    "h": [
+     "negate",
+     "1"
+    ]
    }
   ]
  },

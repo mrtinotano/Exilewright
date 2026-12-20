@@ -35920,6 +35920,54 @@
  },
  {
   "stats": [
+   "damage_+%_if_extracted_impale_past_8_seconds"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "{0}% increased Damage if your [Hit|Hits] have [Impale|Extracted Impale] in the past 8 seconds",
+    "h": []
+   },
+   {
+    "c": [
+     "#|-1"
+    ],
+    "t": "{0}% reduced Damage if your [Hit|Hits] have [Impale|Extracted Impale] in the past 8 seconds",
+    "h": [
+     "negate",
+     "1"
+    ]
+   }
+  ]
+ },
+ {
+  "stats": [
+   "damage_+%_if_applied_damage_ailment_past_8_seconds"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "{0}% increased Damage if you've inflicted a [DamagingAilments|Damaging Ailment] in the past 8 seconds",
+    "h": []
+   },
+   {
+    "c": [
+     "#|-1"
+    ],
+    "t": "{0}% reduced Damage if you've inflicted a [DamagingAilments|Damaging Ailment] in the past 8 seconds",
+    "h": [
+     "negate",
+     "1"
+    ]
+   }
+  ]
+ },
+ {
+  "stats": [
    "base_evasion_rating"
   ],
   "rows": [
@@ -37493,6 +37541,30 @@
     ],
     "t": "{0:+d}% to [Quality] of all Skills",
     "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
+   "critical_strike_chance_+%_against_low_life_monsters"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "{0}% increased [Critical|Critical Hit] Chance against targets that are on [LowLife|Low Life]",
+    "h": []
+   },
+   {
+    "c": [
+     "#|-1"
+    ],
+    "t": "{0}% reduced [Critical|Critical Hit] Chance against targets that are on [LowLife|Low Life]",
+    "h": [
+     "negate",
+     "1"
+    ]
    }
   ]
  },
@@ -79489,6 +79561,30 @@
  },
  {
   "stats": [
+   "evasion_rating_+%_when_recently_broken_stealth"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "{0}% increased [Evasion] Rating if [Stealth] has broken [Recently]",
+    "h": []
+   },
+   {
+    "c": [
+     "#|-1"
+    ],
+    "t": "{0}% reduced [Evasion] Rating if [Stealth] has broken [Recently]",
+    "h": [
+     "negate",
+     "1"
+    ]
+   }
+  ]
+ },
+ {
+  "stats": [
    "evasion_rating_+%_while_surrounded"
   ],
   "rows": [
@@ -110742,6 +110838,30 @@
     ],
     "t": "Recover {0}% of maximum [Ward|Runic Ward] when one of your [Reviving] [Minion|Minions] is [MinionDeath|Killed]",
     "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
+   "recover_x_life_on_hit_with_opening_strike_against_target"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "Gain {0} Life on dealing an [OpeningBlow|Opening Blow]",
+    "h": []
+   },
+   {
+    "c": [
+     "#|-1"
+    ],
+    "t": "Lose {0} Life on dealing an [OpeningBlow|Opening Blow]",
+    "h": [
+     "negate",
+     "1"
+    ]
    }
   ]
  },

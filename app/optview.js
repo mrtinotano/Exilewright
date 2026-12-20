@@ -244,7 +244,7 @@ export function initOpt(el, ctx) {
     T = null; render();
     const veil = veilOf(me, t('This can take several minutes.')); veil.say(runText());
     await new Promise(r => setTimeout(r, 30));   // the progress line gets on screen first
-    const r = await optimizeTree({ tree: ctx.tree, b: b0, base: s0, root: ctx.rootOf(b), extra: ctx.splitRoots(b0), jewels: ctx.jewels(b0), f: s => F(bL, s, g), points: pts,
+    const r = await optimizeTree({ tree: ctx.tree, b: b0, cls: ctx.clsOf(b0.asc), base: s0, root: ctx.rootOf(b), extra: ctx.splitRoots(b0), jewels: ctx.jewels(b0), f: s => F(bL, s, g), points: pts,
       pref: S.pref || g && colour(GEM[g.name]) || 'str', stop: () => me.stop || ctx.rev() !== rev,
       tick: p => { me.spent = p.spent; veil.say(runText()); const o = el.querySelector('#optRun'); if (o) o.textContent = runText(); return breath(); } }).catch(e => { veil.remove(); throw e; });
     let buy = [];
@@ -901,7 +901,7 @@ export function initOpt(el, ctx) {
       return v + (vt - v) * Math.max(0, 1 - miss / (need || 1)); };
     let z; const f = () => F(z);
     for (let pass = 0; ; pass++) {
-    const r = await optimizeTree({ tree: ctx.tree, b, base: T?.base || s0, root: ctx.rootOf(b), jewels: ctx.jewels(b), f: tw, points: POINTS + pointsOf(b), pref: colour(GEM[g.name]) || 'str', stop: () => me.stop, top: 80,
+    const r = await optimizeTree({ tree: ctx.tree, b, cls: ctx.clsOf(b.asc), base: T?.base || s0, root: ctx.rootOf(b), jewels: ctx.jewels(b), f: tw, points: POINTS + pointsOf(b), pref: colour(GEM[g.name]) || 'str', stop: () => me.stop, top: 80,
       tick: p => { veil.say(t('{0} of {1} points placed…', p.spent, POINTS + pointsOf(b))); return breath(); } });
     if (me.stop) return null;
     z = withPath(b, r, false); z.level = LEVEL; z.gems = [...gs, ...b.gems.filter(h => h.name === b.stance || why.partners.some(([n]) => n === h.name))];
@@ -1118,7 +1118,7 @@ export function initOpt(el, ctx) {
         const had = z.nodes; for (const id of leaves) { z.nodes = had.filter(x => x !== id); const y = f(); if (v0 - y < lv) { lv = v0 - y; low = id; } } z.nodes = had;
         if (!low) break; ctx.setNodes(z, z.nodes.filter(x => x !== low));
       }
-      const r = await optimizeTree({ tree: ctx.tree, b: z, base: ctx.sumOf(z), root, extra: ctx.splitRoots(z), jewels: ctx.jewels(z), f: x => all(z, x), points: POINTS + pointsOf(z) - spentOf(z), pref, stop: () => me.stop, top: 80, tick: () => breath() });
+      const r = await optimizeTree({ tree: ctx.tree, b: z, cls: ctx.clsOf(z.asc), base: ctx.sumOf(z), root, extra: ctx.splitRoots(z), jewels: ctx.jewels(z), f: x => all(z, x), points: POINTS + pointsOf(z) - spentOf(z), pref, stop: () => me.stop, top: 80, tick: () => breath() });
       if (me.stop) return null;
       ctx.setNodes(z, [...z.nodes, ...r.nodes]); z.attrs = { ...z.attrs, ...r.attrs };
       const Az = attrsOf(ctx.sumOf({ ...z, items: bare(z.items) }), z.asc);

@@ -336,6 +336,15 @@ for gid, n in list(nodes.items()):
         nodes[g] = {**passive(o, g, n['ascendancy']), 'option': True, 'of': gid, 'links': [gid],
                     'x': round(n['x'] + 126 * math.cos(ang)), 'y': round(n['y'] + 126 * math.sin(ang)), 'group': None, 'orbit': 0}
         n['links'].append(g)
+# 1.0: a passive two classes' starts share is another for some classes (ClassPassiveSkillOverrides: the Monk's Flow Like
+# Water is the Shadow's Nimble Hands, Life from Death its Reaping): each class's own, by the class's English name
+_chars = load('Characters')
+for r in load('ClassPassiveSkillOverrides'):
+    b, o = passives[r['SkillToOverride']], passives[r['Override']]
+    n = nodes.get(b['PassiveSkillGraphId'])
+    if n and ok(o['Name']):
+        x = passive(o, o['PassiveSkillGraphId'], n['ascendancy'])
+        n.setdefault('classes', {})[_chars[r['CharacterToOverrideFor']]['Name']] = {k: v for k, v in x.items() if k in ('name', 'id', 'stats', 'icon', 'grants_skill') or k.startswith('name_')}
 # what an "Attribute" node turns into when you pick one (hidden passives the game swaps in)
 attr_opts = {k: {stats[st]['Id']: p[f'Stat{i + 1}Value'] for i, st in enumerate(p['Stats'])}
              for p in passives for k in ('strength', 'dexterity', 'intelligence') if p['Id'].startswith('generic_attribute_' + k)}
@@ -866,7 +875,7 @@ for f in ('gem_stat_descriptions.csd', 'skill_stat_descriptions.csd', 'active_sk
         parse_csd(os.path.join(sd, f), descs)
 skill_keys = lambda sk: (set(sk['constant']) | {k for lv in (sk['levels'] or {}).values() for k in lv} | set(sk.get('quality') or {}) | set(sk.get('alt_quality') or {})   # its quality's too (Arctic Armour's armour per stage)
                          | set(sk.get('part') or {}) | {k for lv in (sk.get('part_levels') or {}).values() for k in lv} | {k for P in (sk.get('parts') or {}).values() for k in skill_keys(P)})   # and its other parts' (Broken Stance's hits)
-used = {s for n in nodes.values() for s in n['stats']} | {s for m in mods for k in range(1, 9) if m[f'Stat{k}'] is not None for s in [stats[m[f'Stat{k}']]['Id']]}
+used = {s for n in nodes.values() for x in [n, *n.get('classes', {}).values()] for s in x['stats']} | {s for m in mods for k in range(1, 9) if m[f'Stat{k}'] is not None for s in [stats[m[f'Stat{k}']]['Id']]}
 used |= {k for sk in skills.values() for k in skill_keys(sk)}
 used |= {stats[x]['Id'] for r in load('SoulCoreStats') for x in [*r['Stats'], *r['BondedStats']]}   # runes, soul cores, idols (the item editor's sockets)
 used |= {s for k in [*conquerors, *alt_over.values(), *alt_notables.values()] for s in k['stats']}   # the keystones timeless jewels put in place of the tree's, the notables Undying Hate's modifiers name

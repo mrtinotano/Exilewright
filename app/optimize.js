@@ -346,8 +346,8 @@ const plus = (to, stats) => { for (const id in stats) to[id] = (to[id] || 0) + s
 // Doom (ponytail: the curses' doubled activation delay is not in the objectives, only the Simulator's)
 const KEYSTONES = new Set(['resolute_technique', 'keystone_iron_reflexes', 'keystone_chaos_inoculation', 'keystone_avatar_of_fire', 'keystone_fire_spells_become_chaos_spells', 'keystone_crimson_assault', 'keystone_giants_blood',
   'keystone_mana_shield', 'keystone_eldritch_battery', 'keystone_hex_master']);
-export async function optimizeTree({ tree, b, base, root, extra = [], jewels = [], f, points, pref = 'str', tick, stop, top = Infinity }) {
-  const N = tree.nodes, roots = new Set(tree.class_roots.map(String));
+export async function optimizeTree({ tree, b, cls, base, root, extra = [], jewels = [], f, points, pref = 'str', tick, stop, top = Infinity }) {
+  const N = tree.nodes, roots = new Set(tree.class_roots.map(String)), mine = id => (N[id].classes?.[cls] || N[id]).stats;   // cls: the build's class, its own passives (passive_tree.json classes)
   // nor a passive that is only ever granted, or that others unlock (the Oracle's own) until the build has those
   const got = new Set([...b.nodes, ...b.ascNodes || []]);
   const ok = id => { const n = N[id]; return n && !n.ascendancy && (n.type !== 'keystone' || Object.keys(n.stats || {}).some(k => KEYSTONES.has(k))) && (!roots.has(id) || id === root) && !n.granted && (n.needs || []).every(x => got.has(x)); };
@@ -358,7 +358,7 @@ export async function optimizeTree({ tree, b, base, root, extra = [], jewels = [
   // what a passive gives: its own stats, what the jewels with their socket allocated add to it in their radius, and for
   // a socket with a jewel, the jewel and what its radius adds to the passives allocated already
   const statsOf = (id, a) => {
-    const own = counted.has(id) ? NONE : N[id].type === 'attribute' ? plain[b.attrs?.[id] || a] : N[id].stats, k = kind(id), add = [];
+    const own = counted.has(id) ? NONE : N[id].type === 'attribute' ? plain[b.attrs?.[id] || a] : mine(id), k = kind(id), add = [];
     if (k && own !== NONE) for (const j of jewels) if (j.R && have.has(j.id) && j.in(id)) add.push(j.R[k]);
     if (own !== NONE) for (const j of jewels) if (have.has(j.id) && j.swap?.has(id)) add.push(j.swap.get(id));
     const j = bySocket.get(id);
@@ -366,7 +366,7 @@ export async function optimizeTree({ tree, b, base, root, extra = [], jewels = [
     return add.length ? add.reduce(plus, plus({}, own)) : own;
   };
   const plain = Object.fromEntries(Object.entries(ATTR).map(([k, id]) => [k, tree.attribute_options[id]]));
-  const sig = new Map(), sigOf = id => sig.get(id) ?? (sig.set(id, JSON.stringify(N[id].stats)), sig.get(id));
+  const sig = new Map(), sigOf = id => sig.get(id) ?? (sig.set(id, JSON.stringify(mine(id))), sig.get(id));
   let sum = { ...base }, left = points, cur = f(sum) || 0, at = performance.now();
   const from = cur, nodes = [], attrs = {}, steps = [];
   const due = () => tick && performance.now() - at > 40, pause = async () => { await tick({ spent: points - left, left, value: cur }); at = performance.now(); };
@@ -387,7 +387,7 @@ export async function optimizeTree({ tree, b, base, root, extra = [], jewels = [
     const memo = new Map(), own = new Map();
     for (const id of q) {
       if (!dist.get(id)) continue;
-      const st = statsOf(id, attr), k = st === N[id].stats ? sigOf(id) : st === NONE ? '' : JSON.stringify(st);
+      const st = statsOf(id, attr), k = st === mine(id) ? sigOf(id) : st === NONE ? '' : JSON.stringify(st);
       if (!memo.has(k)) memo.set(k, k === '' || k === '{}' ? 0 : gain(st));
       if (memo.get(k) > eps) own.set(id, memo.get(k));
       if (due()) await pause();

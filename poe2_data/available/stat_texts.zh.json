@@ -35920,6 +35920,54 @@
  },
  {
   "stats": [
+   "damage_+%_if_extracted_impale_past_8_seconds"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "若在過去8秒內你的[Hit|擊中][Impale|抽取過穿刺]，增加{0}%傷害",
+    "h": []
+   },
+   {
+    "c": [
+     "#|-1"
+    ],
+    "t": "若在過去8秒內你的[Hit|擊中][Impale|抽取過穿刺]，減少{0}%傷害",
+    "h": [
+     "negate",
+     "1"
+    ]
+   }
+  ]
+ },
+ {
+  "stats": [
+   "damage_+%_if_applied_damage_ailment_past_8_seconds"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "若你在過去8秒內施加過[DamagingAilments|傷害型異常狀態]，增加{0}%傷害",
+    "h": []
+   },
+   {
+    "c": [
+     "#|-1"
+    ],
+    "t": "若你在過去8秒內施加過[DamagingAilments|傷害型異常狀態]，減少{0}%傷害",
+    "h": [
+     "negate",
+     "1"
+    ]
+   }
+  ]
+ },
+ {
+  "stats": [
    "base_evasion_rating"
   ],
   "rows": [
@@ -37493,6 +37541,30 @@
     ],
     "t": "{0:+d}%至全部技能的[Quality|品質]",
     "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
+   "critical_strike_chance_+%_against_low_life_monsters"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "增加{0}%對[LowLife|貧血]目標的[Critical|暴擊]率",
+    "h": []
+   },
+   {
+    "c": [
+     "#|-1"
+    ],
+    "t": "減少{0}%對[LowLife|貧血]目標的[Critical|暴擊]率",
+    "h": [
+     "negate",
+     "1"
+    ]
    }
   ]
  },
@@ -79499,6 +79571,30 @@
  },
  {
   "stats": [
+   "evasion_rating_+%_when_recently_broken_stealth"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "若你[Recently|近期]脫離了[Stealth|潛行]，增加{0}%[Evasion|閃避]值",
+    "h": []
+   },
+   {
+    "c": [
+     "#|-1"
+    ],
+    "t": "若你[Recently|近期]脫離了[Stealth|潛行]，減少{0}%[Evasion|閃避]值",
+    "h": [
+     "negate",
+     "1"
+    ]
+   }
+  ]
+ },
+ {
+  "stats": [
    "evasion_rating_+%_while_surrounded"
   ],
   "rows": [
@@ -110749,6 +110845,30 @@
     ],
     "t": "當你的[Reviving|復甦][Minion|召喚物]被[MinionDeath|擊殺]時，恢復{0}%最大[Ward|符文保護]",
     "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
+   "recover_x_life_on_hit_with_opening_strike_against_target"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "造成[OpeningBlow|起手打擊]時獲得{0}生命",
+    "h": []
+   },
+   {
+    "c": [
+     "#|-1"
+    ],
+    "t": "造成[OpeningBlow|起手打擊]時失去{0}生命",
+    "h": [
+     "negate",
+     "1"
+    ]
    }
   ]
  },

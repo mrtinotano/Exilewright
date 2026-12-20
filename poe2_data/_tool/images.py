@@ -25,6 +25,7 @@ paths |= {c['img'] for c in json.load(open(os.path.join(ROOT, 'available', 'curr
 tree = json.load(open(os.path.join(ROOT, 'available', 'passive_tree.json'), encoding='utf8'))
 ascs = json.load(open(os.path.join(ROOT, 'available', 'ascendancies.json'), encoding='utf8'))
 paths |= {n['icon'] for n in tree['nodes'].values() if n.get('icon')}  # passive node icons
+paths |= {v['icon'] for n in tree['nodes'].values() for v in n.get('classes', {}).values() if v.get('icon')}  # a class's own passive in its place
 paths |= {x['icon'] for v in tree['timeless']['versions'] for x in v.get('named', {}).values() if x.get('icon')}  # what a timeless jewel's conquered passives become (Tribute)
 paths |= set(tree['attribute_icons'].values())   # an attribute passive with its attribute picked
 paths |= {a[k] for a in ascs for k in ('tree_image', 'class_tree_image') if a.get(k)}  # central circle art

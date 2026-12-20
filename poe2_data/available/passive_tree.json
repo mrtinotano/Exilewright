@@ -59274,7 +59274,47 @@
    "x": -3434,
    "y": 1558,
    "group": 685,
-   "orbit": 3
+   "orbit": 3,
+   "classes": {
+    "Warrior": {
+     "name": "Area Damage",
+     "name_es": "Daño en área",
+     "name_pt": "Dano de Área",
+     "name_fr": "Dégâts de zone",
+     "name_de": "Flächenschaden ",
+     "name_ru": "Урон по области",
+     "name_ja": "範囲ダメージ",
+     "name_ko": "범위 피해",
+     "name_th": "ความเสียหายพื้นที่",
+     "name_zh": "範圍傷害",
+     "name_tr": "Alan Hasarı",
+     "id": "warrior_class_start28",
+     "stats": {
+      "attack_area_damage_+%": 10
+     },
+     "grants_skill": null,
+     "icon": "Art/2DArt/SkillIcons/passives/AreaDmgNode.dds"
+    },
+    "Marauder": {
+     "name": "Area Damage",
+     "name_es": "Daño en área",
+     "name_pt": "Dano de Área",
+     "name_fr": "Area Damage",
+     "name_de": "Flächenschaden ",
+     "name_ru": "Урон по области",
+     "name_ja": "範囲ダメージ",
+     "name_ko": "범위 피해",
+     "name_th": "ความเสียหายพื้นที่",
+     "name_zh": "範圍傷害",
+     "name_tr": "Alan Hasarı",
+     "id": "marauder_class_start28_",
+     "stats": {
+      "attack_area_damage_+%": 10
+     },
+     "grants_skill": null,
+     "icon": "Art/2DArt/SkillIcons/passives/AreaDmgNode.dds"
+    }
+   }
   },
   "20645": {
    "name": "Area Damage",
@@ -59304,7 +59344,47 @@
    "x": -3892,
    "y": 1681,
    "group": 685,
-   "orbit": 3
+   "orbit": 3,
+   "classes": {
+    "Warrior": {
+     "name": "Area Damage",
+     "name_es": "Daño en área",
+     "name_pt": "Dano de Área",
+     "name_fr": "Dégâts de zone",
+     "name_de": "Flächenschaden ",
+     "name_ru": "Урон по области",
+     "name_ja": "範囲ダメージ",
+     "name_ko": "범위 피해",
+     "name_th": "ความเสียหายพื้นที่",
+     "name_zh": "範圍傷害",
+     "name_tr": "Alan Hasarı",
+     "id": "warrior_class_start29",
+     "stats": {
+      "attack_area_damage_+%": 10
+     },
+     "grants_skill": null,
+     "icon": "Art/2DArt/SkillIcons/passives/AreaDmgNode.dds"
+    },
+    "Marauder": {
+     "name": "Area Damage",
+     "name_es": "Daño en área",
+     "name_pt": "Dano de Área",
+     "name_fr": "Area Damage",
+     "name_de": "Flächenschaden ",
+     "name_ru": "Урон по области",
+     "name_ja": "範囲ダメージ",
+     "name_ko": "범위 피해",
+     "name_th": "ความเสียหายพื้นที่",
+     "name_zh": "範圍傷害",
+     "name_tr": "Alan Hasarı",
+     "id": "marauder_class_start29",
+     "stats": {
+      "attack_area_damage_+%": 10
+     },
+     "grants_skill": null,
+     "icon": "Art/2DArt/SkillIcons/passives/AreaDmgNode.dds"
+    }
+   }
   },
   "59767": {
    "name": "Reverberating Impact",
@@ -59335,7 +59415,49 @@
    "x": -3638,
    "y": 1714,
    "group": 685,
-   "orbit": 3
+   "orbit": 3,
+   "classes": {
+    "Warrior": {
+     "name": "Reverberating Impact",
+     "name_es": "Impacto reverberante",
+     "name_pt": "Impacto Reverberante",
+     "name_fr": "Impact réverbérant",
+     "name_de": "Nachhallende Wirkung",
+     "name_ru": "Распространяющееся влияние",
+     "name_ja": "反響する衝撃",
+     "name_ko": "반향하는 충격",
+     "name_th": "Reverberating Impact",
+     "name_zh": "迴響衝擊",
+     "name_tr": "Yankılanan Darbe",
+     "id": "warrior_class_start30",
+     "stats": {
+      "attack_area_of_effect_+%": 12,
+      "armour_break_amount_+%": 25
+     },
+     "grants_skill": null,
+     "icon": "Art/2DArt/SkillIcons/passives/AreaDmgNode.dds"
+    },
+    "Marauder": {
+     "name": "Reverberating Impact",
+     "name_es": "Impacto reverberante",
+     "name_pt": "Impacto Reverberante",
+     "name_fr": "Reverberating Impact",
+     "name_de": "Nachhallende Wirkung",
+     "name_ru": "Распространяющееся влияние",
+     "name_ja": "反響する衝撃",
+     "name_ko": "반향하는 충격",
+     "name_th": "Reverberating Impact",
+     "name_zh": "迴響衝擊",
+     "name_tr": "Yankılanan Darbe",
+     "id": "marauder_class_start30",
+     "stats": {
+      "attack_area_of_effect_+%": 12,
+      "armour_break_amount_+%": 25
+     },
+     "grants_skill": null,
+     "icon": "Art/2DArt/SkillIcons/passives/AreaDmgNode.dds"
+    }
+   }
   },
   "64284": {
    "name": "Melee Damage",
@@ -59366,7 +59488,47 @@
    "x": -4200,
    "y": 1518,
    "group": 685,
-   "orbit": 4
+   "orbit": 4,
+   "classes": {
+    "Warrior": {
+     "name": "Melee Damage",
+     "name_es": "Daño cuerpo a cuerpo",
+     "name_pt": "Dano Corpo a Corpo",
+     "name_fr": "Dégâts de mêlée",
+     "name_de": "Nahkampfschaden",
+     "name_ru": "Урон в ближнем бою",
+     "name_ja": "近接ダメージ",
+     "name_ko": "근접 피해",
+     "name_th": "ประชิด - ความเสียหาย",
+     "name_zh": "近戰傷害",
+     "name_tr": "Yakın Dövüş Hasarı",
+     "id": "warrior_class_start21_",
+     "stats": {
+      "melee_damage_+%": 8
+     },
+     "grants_skill": null,
+     "icon": "Art/2DArt/SkillIcons/passives/MeleeAoENode.dds"
+    },
+    "Marauder": {
+     "name": "Melee Damage",
+     "name_es": "Daño cuerpo a cuerpo",
+     "name_pt": "Dano Corpo a Corpo",
+     "name_fr": "Melee Damage",
+     "name_de": "Nahkampfschaden",
+     "name_ru": "Урон в ближнем бою",
+     "name_ja": "近接ダメージ",
+     "name_ko": "근접 피해",
+     "name_th": "ประชิด - ความเสียหาย",
+     "name_zh": "近戰傷害",
+     "name_tr": "Yakın Dövüş Hasarı",
+     "id": "marauder_class_start21",
+     "stats": {
+      "melee_damage_+%": 8
+     },
+     "grants_skill": null,
+     "icon": "Art/2DArt/SkillIcons/passives/MeleeAoENode.dds"
+    }
+   }
   },
   "58528": {
    "name": "Melee Damage",
@@ -59396,7 +59558,47 @@
    "x": -3557,
    "y": 1100,
    "group": 685,
-   "orbit": 3
+   "orbit": 3,
+   "classes": {
+    "Warrior": {
+     "name": "Melee Damage",
+     "name_es": "Daño cuerpo a cuerpo",
+     "name_pt": "Dano Corpo a Corpo",
+     "name_fr": "Dégâts de mêlée",
+     "name_de": "Nahkampfschaden",
+     "name_ru": "Урон в ближнем бою",
+     "name_ja": "近接ダメージ",
+     "name_ko": "근접 피해",
+     "name_th": "ประชิด - ความเสียหาย",
+     "name_zh": "近戰傷害",
+     "name_tr": "Yakın Dövüş Hasarı",
+     "id": "warrior_class_start25",
+     "stats": {
+      "melee_damage_+%": 10
+     },
+     "grants_skill": null,
+     "icon": "Art/2DArt/SkillIcons/passives/MeleeAoENode.dds"
+    },
+    "Marauder": {
+     "name": "Melee Damage",
+     "name_es": "Daño cuerpo a cuerpo",
+     "name_pt": "Dano Corpo a Corpo",
+     "name_fr": "Melee Damage",
+     "name_de": "Nahkampfschaden",
+     "name_ru": "Урон в ближнем бою",
+     "name_ja": "近接ダメージ",
+     "name_ko": "근접 피해",
+     "name_th": "ประชิด - ความเสียหาย",
+     "name_zh": "近戰傷害",
+     "name_tr": "Yakın Dövüş Hasarı",
+     "id": "marauder_class_start25",
+     "stats": {
+      "melee_damage_+%": 10
+     },
+     "grants_skill": null,
+     "icon": "Art/2DArt/SkillIcons/passives/MeleeAoENode.dds"
+    }
+   }
   },
   "45363": {
    "name": "Smash",
@@ -59427,7 +59629,49 @@
    "x": -3811,
    "y": 1067,
    "group": 685,
-   "orbit": 3
+   "orbit": 3,
+   "classes": {
+    "Warrior": {
+     "name": "Smash",
+     "name_es": "Destrozo",
+     "name_pt": "Macetada",
+     "name_fr": "Pulvérisation",
+     "name_de": "Zertrümmern",
+     "name_ru": "Разгром",
+     "name_ja": "打ち砕き",
+     "name_ko": "박살",
+     "name_th": "Smash",
+     "name_zh": "砸碎",
+     "name_tr": "Ezme",
+     "id": "warrior_class_start26",
+     "stats": {
+      "melee_damage_+%": 20,
+      "melee_damage_+%_vs_heavy_stunned_enemies": 40
+     },
+     "grants_skill": null,
+     "icon": "Art/2DArt/SkillIcons/passives/PhysicalDamageOverTimeNotable.dds"
+    },
+    "Marauder": {
+     "name": "Smash",
+     "name_es": "Destrozo",
+     "name_pt": "Macetada",
+     "name_fr": "Smash",
+     "name_de": "Zertrümmern",
+     "name_ru": "Разгром",
+     "name_ja": "打ち砕き",
+     "name_ko": "박살",
+     "name_th": "Smash",
+     "name_zh": "砸碎",
+     "name_tr": "Ezme",
+     "id": "marauder_class_start26",
+     "stats": {
+      "melee_damage_+%": 20,
+      "melee_damage_+%_vs_heavy_stunned_enemies": 40
+     },
+     "grants_skill": null,
+     "icon": "Art/2DArt/SkillIcons/passives/PhysicalDamageOverTimeNotable.dds"
+    }
+   }
   },
   "19011": {
    "name": "Melee Damage",
@@ -59457,7 +59701,47 @@
    "x": -4014,
    "y": 1223,
    "group": 685,
-   "orbit": 3
+   "orbit": 3,
+   "classes": {
+    "Warrior": {
+     "name": "Melee Damage",
+     "name_es": "Daño cuerpo a cuerpo",
+     "name_pt": "Dano Corpo a Corpo",
+     "name_fr": "Dégâts de mêlée",
+     "name_de": "Nahkampfschaden",
+     "name_ru": "Урон в ближнем бою",
+     "name_ja": "近接ダメージ",
+     "name_ko": "근접 피해",
+     "name_th": "ประชิด - ความเสียหาย",
+     "name_zh": "近戰傷害",
+     "name_tr": "Yakın Dövüş Hasarı",
+     "id": "warrior_class_start27",
+     "stats": {
+      "melee_damage_+%": 10
+     },
+     "grants_skill": null,
+     "icon": "Art/2DArt/SkillIcons/passives/MeleeAoENode.dds"
+    },
+    "Marauder": {
+     "name": "Melee Damage",
+     "name_es": "Daño cuerpo a cuerpo",
+     "name_pt": "Dano Corpo a Corpo",
+     "name_fr": "Melee Damage",
+     "name_de": "Nahkampfschaden",
+     "name_ru": "Урон в ближнем бою",
+     "name_ja": "近接ダメージ",
+     "name_ko": "근접 피해",
+     "name_th": "ประชิด - ความเสียหาย",
+     "name_zh": "近戰傷害",
+     "name_tr": "Yakın Dövüş Hasarı",
+     "id": "marauder_class_start27",
+     "stats": {
+      "melee_damage_+%": 10
+     },
+     "grants_skill": null,
+     "icon": "Art/2DArt/SkillIcons/passives/MeleeAoENode.dds"
+    }
+   }
   },
   "27373": {
    "name": "Attribute",
@@ -63213,7 +63497,28 @@
    "x": -3141,
    "y": -1814,
    "group": 753,
-   "orbit": 2
+   "orbit": 2,
+   "classes": {
+    "Druid": {
+     "name": "Damage",
+     "name_es": "Daño",
+     "name_pt": "Dano",
+     "name_fr": "Dégâts",
+     "name_de": "Schaden",
+     "name_ru": "Урон",
+     "name_ja": "ダメージ",
+     "name_ko": "피해",
+     "name_th": "ความเสียหาย",
+     "name_zh": "傷害",
+     "name_tr": "Hasar",
+     "id": "druid_class_start16",
+     "stats": {
+      "damage_+%": 8
+     },
+     "grants_skill": null,
+     "icon": "Art/2DArt/SkillIcons/passives/BattleRouse.dds"
+    }
+   }
   },
   "64299": {
    "name": "Bolstering Presence",
@@ -63243,7 +63548,30 @@
    "x": -3422,
    "y": -1976,
    "group": 753,
-   "orbit": 2
+   "orbit": 2,
+   "classes": {
+    "Druid": {
+     "name": "Harbinger of Disaster",
+     "name_es": "Heraldo del desastre",
+     "name_pt": "Arauto do Desastre",
+     "name_fr": "Précurseur du désastre",
+     "name_de": "Vorbote des Unglücks",
+     "name_ru": "Предвестник катастрофы",
+     "name_ja": "災害のハービンジャー",
+     "name_ko": "재난의 선구자",
+     "name_th": "Harbinger of Disaster",
+     "name_zh": "災厄先驅",
+     "name_tr": "Felaket Habercisi",
+     "id": "druid_class_start19",
+     "stats": {
+      "damage_+%": 10,
+      "area_damage_+%": 10,
+      "base_critical_strike_multiplier_+": 0
+     },
+     "grants_skill": null,
+     "icon": "Art/2DArt/SkillIcons/passives/BattleRouse.dds"
+    }
+   }
   },
   "50558": {
    "name": "Aura Effect",
@@ -63275,7 +63603,28 @@
    "x": -3708,
    "y": -2141,
    "group": 753,
-   "orbit": 4
+   "orbit": 4,
+   "classes": {
+    "Druid": {
+     "name": "Damage",
+     "name_es": "Daño",
+     "name_pt": "Dano",
+     "name_fr": "Dégâts",
+     "name_de": "Schaden",
+     "name_ru": "Урон",
+     "name_ja": "ダメージ",
+     "name_ko": "피해",
+     "name_th": "ความเสียหาย",
+     "name_zh": "傷害",
+     "name_tr": "Hasar",
+     "id": "druid_class_start17",
+     "stats": {
+      "damage_+%": 8
+     },
+     "grants_skill": null,
+     "icon": "Art/2DArt/SkillIcons/passives/BattleRouse.dds"
+    }
+   }
   },
   "12462": {
    "name": "Aura Effect",
@@ -63305,7 +63654,28 @@
    "x": -3572,
    "y": -2062,
    "group": 753,
-   "orbit": 3
+   "orbit": 3,
+   "classes": {
+    "Druid": {
+     "name": "Damage",
+     "name_es": "Daño",
+     "name_pt": "Dano",
+     "name_fr": "Dégâts",
+     "name_de": "Schaden",
+     "name_ru": "Урон",
+     "name_ja": "ダメージ",
+     "name_ko": "피해",
+     "name_th": "ความเสียหาย",
+     "name_zh": "傷害",
+     "name_tr": "Hasar",
+     "id": "druid_class_start18",
+     "stats": {
+      "damage_+%": 8
+     },
+     "grants_skill": null,
+     "icon": "Art/2DArt/SkillIcons/passives/BattleRouse.dds"
+    }
+   }
   },
   "18465": {
    "name": "Cruel Fate",
@@ -63336,7 +63706,29 @@
    "x": -3598,
    "y": -1517,
    "group": 753,
-   "orbit": 4
+   "orbit": 4,
+   "classes": {
+    "Druid": {
+     "name": "Primal Spirit",
+     "name_es": "Espíritu primitivo",
+     "name_pt": "Espírito Primal",
+     "name_fr": "Esprit primitif",
+     "name_de": "Urzeitlicher Geist",
+     "name_ru": "Первобытный дух",
+     "name_ja": "原始の精霊",
+     "name_ko": "원시 혼백",
+     "name_th": "Primal Spirit",
+     "name_zh": "原始精神",
+     "name_tr": "İlkel Ruh",
+     "id": "druid_class_start15",
+     "stats": {
+      "skill_speed_+%_while_shapeshifted": 8,
+      "physical_damage_+%_while_shapeshifted": 15
+     },
+     "grants_skill": null,
+     "icon": "Art/2DArt/SkillIcons/passives/AzmeriWildBearNotable.dds"
+    }
+   }
   },
   "39540": {
    "name": "Critical Damage",
@@ -63367,7 +63759,28 @@
    "x": -3728,
    "y": -1686,
    "group": 753,
-   "orbit": 4
+   "orbit": 4,
+   "classes": {
+    "Druid": {
+     "name": "Skill Speed while Shapeshifted",
+     "name_es": "Velocidad de habilidades mientras estás transformado",
+     "name_pt": "Velocidade de Habilidade Durante Transformação",
+     "name_fr": "Vitesse des Aptitudes tant que Métamorphosé",
+     "name_de": "Fertigkeitengeschwindigkeit während verwandelt",
+     "name_ru": "Скорость умений при превращении",
+     "name_ja": "シェープシフト中のスキルスピード",
+     "name_ko": "형태 변환 상태일 때 스킬 속도",
+     "name_th": "ความเร็วในการใช้สกิลขณะกลายร่าง",
+     "name_zh": "變身狀態下的技能速度",
+     "name_tr": "Şekil Değiştirmişken Yetenek Hızı",
+     "id": "druid_class_start13",
+     "stats": {
+      "skill_speed_+%_while_shapeshifted": 3
+     },
+     "grants_skill": null,
+     "icon": "Art/2DArt/SkillIcons/passives/AzmeriWildBear.dds"
+    }
+   }
   },
   "36602": {
    "name": "Critical Damage",
@@ -63397,7 +63810,28 @@
    "x": -3409,
    "y": -1418,
    "group": 753,
-   "orbit": 4
+   "orbit": 4,
+   "classes": {
+    "Druid": {
+     "name": "Skill Speed while Shapeshifted",
+     "name_es": "Velocidad de habilidades mientras estás transformado",
+     "name_pt": "Velocidade de Habilidade Durante Transformação",
+     "name_fr": "Vitesse des Aptitudes tant que Métamorphosé",
+     "name_de": "Fertigkeitengeschwindigkeit während verwandelt",
+     "name_ru": "Скорость умений при превращении",
+     "name_ja": "シェープシフト中のスキルスピード",
+     "name_ko": "형태 변환 상태일 때 스킬 속도",
+     "name_th": "ความเร็วในการใช้สกิลขณะกลายร่าง",
+     "name_zh": "變身狀態下的技能速度",
+     "name_tr": "Şekil Değiştirmişken Yetenek Hızı",
+     "id": "druid_class_start14",
+     "stats": {
+      "skill_speed_+%_while_shapeshifted": 3
+     },
+     "grants_skill": null,
+     "icon": "Art/2DArt/SkillIcons/passives/AzmeriWildBear.dds"
+    }
+   }
   },
   "6744": {
    "name": "Attribute",
@@ -63526,7 +63960,29 @@
    "x": -3324,
    "y": -2386,
    "group": 753,
-   "orbit": 4
+   "orbit": 4,
+   "classes": {
+    "Druid": {
+     "name": "Armour and Energy Shield",
+     "name_es": "Armadura y escudo de energía",
+     "name_pt": "Armadura e Escudo de Energia",
+     "name_fr": "Armure et Bouclier d'énergie",
+     "name_de": "Rüstung und Energieschild",
+     "name_ru": "Броня и энергетический щит",
+     "name_ja": "アーマーおよびエナジーシールド",
+     "name_ko": "방어도 및 에너지 보호막",
+     "name_th": "ค่าเกราะและโล่พลังงาน",
+     "name_zh": "護甲和能量護盾",
+     "name_tr": "Zırh ve Enerji Kalkanı",
+     "id": "druid_class_start9",
+     "stats": {
+      "physical_damage_reduction_rating_+%": 12,
+      "maximum_energy_shield_+%": 12
+     },
+     "grants_skill": null,
+     "icon": "Art/2DArt/SkillIcons/passives/ArmourAndEnergyShieldNode.dds"
+    }
+   }
   },
   "5777": {
    "name": "Deadly Swarm",
@@ -63557,7 +64013,30 @@
    "x": -3113,
    "y": -2358,
    "group": 753,
-   "orbit": 4
+   "orbit": 4,
+   "classes": {
+    "Druid": {
+     "name": "Natural Essence",
+     "name_es": "Esencia natural",
+     "name_pt": "Essência Natural",
+     "name_fr": "Essence naturelle",
+     "name_de": "Natürliche Essenz",
+     "name_ru": "Природная сущность",
+     "name_ja": "自然のエッセンス",
+     "name_ko": "자연의 정수",
+     "name_th": "Natural Essence",
+     "name_zh": "自然精華",
+     "name_tr": "Doğal Öz",
+     "id": "druid_class_start11",
+     "stats": {
+      "physical_damage_reduction_rating_+%": 16,
+      "maximum_energy_shield_+%": 16,
+      "ailment_threshold_+%": 20
+     },
+     "grants_skill": null,
+     "icon": "Art/2DArt/SkillIcons/passives/ArmourAndEnergyShieldNode.dds"
+    }
+   }
   },
   "44951": {
    "name": "Minion Damage",
@@ -63587,7 +64066,29 @@
    "x": -2933,
    "y": -2243,
    "group": 753,
-   "orbit": 4
+   "orbit": 4,
+   "classes": {
+    "Druid": {
+     "name": "Armour and Energy Shield",
+     "name_es": "Armadura y escudo de energía",
+     "name_pt": "Armadura e Escudo de Energia",
+     "name_fr": "Armure et Bouclier d'énergie",
+     "name_de": "Rüstung und Energieschild",
+     "name_ru": "Броня и энергетический щит",
+     "name_ja": "アーマーおよびエナジーシールド",
+     "name_ko": "방어도 및 에너지 보호막",
+     "name_th": "ค่าเกราะและโล่พลังงาน",
+     "name_zh": "護甲和能量護盾",
+     "name_tr": "Zırh ve Enerji Kalkanı",
+     "id": "druid_class_start8",
+     "stats": {
+      "physical_damage_reduction_rating_+%": 12,
+      "maximum_energy_shield_+%": 12
+     },
+     "grants_skill": null,
+     "icon": "Art/2DArt/SkillIcons/passives/ArmourAndEnergyShieldNode.dds"
+    }
+   }
   },
   "37629": {
    "name": "Attribute",
@@ -64560,7 +65061,49 @@
    "x": -3304,
    "y": 2292,
    "group": 771,
-   "orbit": 3
+   "orbit": 3,
+   "classes": {
+    "Warrior": {
+     "name": "Defender's Resolve",
+     "name_es": "Resolución del defensor",
+     "name_pt": "Determinação do Defensor",
+     "name_fr": "Détermination du défenseur",
+     "name_de": "Entschlossenheit des Verteidigers",
+     "name_ru": "Решимость защитника",
+     "name_ja": "防御者の覚悟",
+     "name_ko": "방어자의 투지",
+     "name_th": "Defender's Resolve",
+     "name_zh": "防衛者決意",
+     "name_tr": "Savunucunun Azmi",
+     "id": "warrior_class_start8_",
+     "stats": {
+      "block_chance_+%": 12,
+      "heavy_stun_poise_decay_rate_+%": 50
+     },
+     "grants_skill": null,
+     "icon": "Art/2DArt/SkillIcons/passives/steelspan.dds"
+    },
+    "Marauder": {
+     "name": "Defender's Resolve",
+     "name_es": "Resolución del defensor",
+     "name_pt": "Determinação do Defensor",
+     "name_fr": "Defender's Resolve",
+     "name_de": "Entschlossenheit des Verteidigers",
+     "name_ru": "Решимость защитника",
+     "name_ja": "防御者の覚悟",
+     "name_ko": "방어자의 투지",
+     "name_th": "Defender's Resolve",
+     "name_zh": "防衛者決意",
+     "name_tr": "Savunucunun Azmi",
+     "id": "marauder_class_start8",
+     "stats": {
+      "block_chance_+%": 12,
+      "heavy_stun_poise_decay_rate_+%": 50
+     },
+     "grants_skill": null,
+     "icon": "Art/2DArt/SkillIcons/passives/steelspan.dds"
+    }
+   }
   },
   "18629": {
    "name": "Block",
@@ -64590,7 +65133,47 @@
    "x": -3067,
    "y": 2194,
    "group": 771,
-   "orbit": 3
+   "orbit": 3,
+   "classes": {
+    "Warrior": {
+     "name": "Block",
+     "name_es": "Bloqueo",
+     "name_pt": "Bloqueio",
+     "name_fr": "Blocage",
+     "name_de": "Blocken",
+     "name_ru": "Блок",
+     "name_ja": "ブロック",
+     "name_ko": "막기",
+     "name_th": "การบล็อค",
+     "name_zh": "格擋",
+     "name_tr": "Engelleme",
+     "id": "warrior_class_start6",
+     "stats": {
+      "block_chance_+%": 5
+     },
+     "grants_skill": null,
+     "icon": "Art/2DArt/SkillIcons/passives/blockstr.dds"
+    },
+    "Marauder": {
+     "name": "Block",
+     "name_es": "Bloqueo",
+     "name_pt": "Bloqueio",
+     "name_fr": "Block",
+     "name_de": "Blocken",
+     "name_ru": "Блок",
+     "name_ja": "ブロック",
+     "name_ko": "막기",
+     "name_th": "การบล็อค",
+     "name_zh": "格擋",
+     "name_tr": "Engelleme",
+     "id": "marauder_class_start6",
+     "stats": {
+      "block_chance_+%": 5
+     },
+     "grants_skill": null,
+     "icon": "Art/2DArt/SkillIcons/passives/blockstr.dds"
+    }
+   }
   },
   "39517": {
    "name": "Block",
@@ -64620,7 +65203,47 @@
    "x": -3402,
    "y": 2529,
    "group": 771,
-   "orbit": 3
+   "orbit": 3,
+   "classes": {
+    "Warrior": {
+     "name": "Block",
+     "name_es": "Bloqueo",
+     "name_pt": "Bloqueio",
+     "name_fr": "Blocage",
+     "name_de": "Blocken",
+     "name_ru": "Блок",
+     "name_ja": "ブロック",
+     "name_ko": "막기",
+     "name_th": "การบล็อค",
+     "name_zh": "格擋",
+     "name_tr": "Engelleme",
+     "id": "warrior_class_start7",
+     "stats": {
+      "block_chance_+%": 5
+     },
+     "grants_skill": null,
+     "icon": "Art/2DArt/SkillIcons/passives/blockstr.dds"
+    },
+    "Marauder": {
+     "name": "Block",
+     "name_es": "Bloqueo",
+     "name_pt": "Bloqueio",
+     "name_fr": "Block",
+     "name_de": "Blocken",
+     "name_ru": "Блок",
+     "name_ja": "ブロック",
+     "name_ko": "막기",
+     "name_th": "การบล็อค",
+     "name_zh": "格擋",
+     "name_tr": "Engelleme",
+     "id": "marauder_class_start7_",
+     "stats": {
+      "block_chance_+%": 5
+     },
+     "grants_skill": null,
+     "icon": "Art/2DArt/SkillIcons/passives/blockstr.dds"
+    }
+   }
   },
   "36629": {
    "name": "Attribute",
@@ -64714,7 +65337,49 @@
    "x": -2830,
    "y": 2766,
    "group": 771,
-   "orbit": 3
+   "orbit": 3,
+   "classes": {
+    "Warrior": {
+     "name": "Titan's Determination",
+     "name_es": "Determinación del titán",
+     "name_pt": "Determinação de Titã",
+     "name_fr": "Détermination du Titan",
+     "name_de": "Entschlossenheit des Titanen",
+     "name_ru": "Решимость титана",
+     "name_ja": "タイタンの決意",
+     "name_ko": "거신의 결의",
+     "name_th": "Titan's Determination",
+     "name_zh": "泰坦決意",
+     "name_tr": "Titanın Azmi",
+     "id": "warrior_class_start10",
+     "stats": {
+      "stun_threshold_+%": 25,
+      "life_regeneration_rate_+%_while_moving": 20
+     },
+     "grants_skill": null,
+     "icon": "Art/2DArt/SkillIcons/passives/Hearty.dds"
+    },
+    "Marauder": {
+     "name": "Titan's Determination",
+     "name_es": "Determinación del titán",
+     "name_pt": "Determinação de Titã",
+     "name_fr": "Titan's Determination",
+     "name_de": "Entschlossenheit des Titanen",
+     "name_ru": "Решимость титана",
+     "name_ja": "タイタンの決意",
+     "name_ko": "거신의 결의",
+     "name_th": "Titan's Determination",
+     "name_zh": "泰坦決意",
+     "name_tr": "Titanın Azmi",
+     "id": "marauder_class_start10",
+     "stats": {
+      "stun_threshold_+%": 25,
+      "life_regeneration_rate_+%_while_moving": 20
+     },
+     "grants_skill": null,
+     "icon": "Art/2DArt/SkillIcons/passives/Hearty.dds"
+    }
+   }
   },
   "53373": {
    "name": "Stun Threshold",
@@ -64745,7 +65410,47 @@
    "x": -3416,
    "y": 2878,
    "group": 771,
-   "orbit": 4
+   "orbit": 4,
+   "classes": {
+    "Warrior": {
+     "name": "Stun Threshold",
+     "name_es": "Umbral de aturdimiento",
+     "name_pt": "Resistência-limite a Atordoamento",
+     "name_fr": "Seuil d'Étourdissement",
+     "name_de": "Betäubungsschwelle",
+     "name_ru": "Порог оглушения",
+     "name_ja": "スタン閾値",
+     "name_ko": "기절 한계치",
+     "name_th": "ความยากในการติดสตัน",
+     "name_zh": "暈眩門檻",
+     "name_tr": "Sersemletme Eşiği",
+     "id": "warrior_class_start13",
+     "stats": {
+      "stun_threshold_+%": 12
+     },
+     "grants_skill": null,
+     "icon": "Art/2DArt/SkillIcons/passives/life1.dds"
+    },
+    "Marauder": {
+     "name": "Stun Threshold",
+     "name_es": "Umbral de aturdimiento",
+     "name_pt": "Resistência-limite a Atordoamento",
+     "name_fr": "Stun Threshold",
+     "name_de": "Betäubungsschwelle",
+     "name_ru": "Порог оглушения",
+     "name_ja": "スタン閾値",
+     "name_ko": "기절 한계치",
+     "name_th": "ความยากในการติดสตัน",
+     "name_zh": "暈眩門檻",
+     "name_tr": "Sersemletme Eşiği",
+     "id": "marauder_class_start13",
+     "stats": {
+      "stun_threshold_+%": 12
+     },
+     "grants_skill": null,
+     "icon": "Art/2DArt/SkillIcons/passives/life1.dds"
+    }
+   }
   },
   "64192": {
    "name": "Stun Threshold",
@@ -64775,7 +65480,47 @@
    "x": -3067,
    "y": 2864,
    "group": 771,
-   "orbit": 3
+   "orbit": 3,
+   "classes": {
+    "Warrior": {
+     "name": "Stun Threshold",
+     "name_es": "Umbral de aturdimiento",
+     "name_pt": "Resistência-limite a Atordoamento",
+     "name_fr": "Seuil d'Étourdissement",
+     "name_de": "Betäubungsschwelle",
+     "name_ru": "Порог оглушения",
+     "name_ja": "スタン閾値",
+     "name_ko": "기절 한계치",
+     "name_th": "ความยากในการติดสตัน",
+     "name_zh": "暈眩門檻",
+     "name_tr": "Sersemletme Eşiği",
+     "id": "warrior_class_start14",
+     "stats": {
+      "stun_threshold_+%": 12
+     },
+     "grants_skill": null,
+     "icon": "Art/2DArt/SkillIcons/passives/life1.dds"
+    },
+    "Marauder": {
+     "name": "Stun Threshold",
+     "name_es": "Umbral de aturdimiento",
+     "name_pt": "Resistência-limite a Atordoamento",
+     "name_fr": "Stun Threshold",
+     "name_de": "Betäubungsschwelle",
+     "name_ru": "Порог оглушения",
+     "name_ja": "スタン閾値",
+     "name_ko": "기절 한계치",
+     "name_th": "ความยากในการติดสตัน",
+     "name_zh": "暈眩門檻",
+     "name_tr": "Sersemletme Eşiği",
+     "id": "marauder_class_start14_",
+     "stats": {
+      "stun_threshold_+%": 12
+     },
+     "grants_skill": null,
+     "icon": "Art/2DArt/SkillIcons/passives/life1.dds"
+    }
+   }
   },
   "18742": {
    "name": "Stun Threshold",
@@ -64805,7 +65550,47 @@
    "x": -2732,
    "y": 2529,
    "group": 771,
-   "orbit": 3
+   "orbit": 3,
+   "classes": {
+    "Warrior": {
+     "name": "Stun Threshold",
+     "name_es": "Umbral de aturdimiento",
+     "name_pt": "Resistência-limite a Atordoamento",
+     "name_fr": "Seuil d'Étourdissement",
+     "name_de": "Betäubungsschwelle",
+     "name_ru": "Порог оглушения",
+     "name_ja": "スタン閾値",
+     "name_ko": "기절 한계치",
+     "name_th": "ความยากในการติดสตัน",
+     "name_zh": "暈眩門檻",
+     "name_tr": "Sersemletme Eşiği",
+     "id": "warrior_class_start9_",
+     "stats": {
+      "stun_threshold_+%": 12
+     },
+     "grants_skill": null,
+     "icon": "Art/2DArt/SkillIcons/passives/life1.dds"
+    },
+    "Marauder": {
+     "name": "Stun Threshold",
+     "name_es": "Umbral de aturdimiento",
+     "name_pt": "Resistência-limite a Atordoamento",
+     "name_fr": "Stun Threshold",
+     "name_de": "Betäubungsschwelle",
+     "name_ru": "Порог оглушения",
+     "name_ja": "スタン閾値",
+     "name_ko": "기절 한계치",
+     "name_th": "ความยากในการติดสตัน",
+     "name_zh": "暈眩門檻",
+     "name_tr": "Sersemletme Eşiği",
+     "id": "marauder_class_start9",
+     "stats": {
+      "stun_threshold_+%": 12
+     },
+     "grants_skill": null,
+     "icon": "Art/2DArt/SkillIcons/passives/life1.dds"
+    }
+   }
   },
   "43366": {
    "name": "Minion Physical Damage Reduction",
@@ -65887,7 +66672,47 @@
    "x": -2711,
    "y": 1726,
    "group": 784,
-   "orbit": 2
+   "orbit": 2,
+   "classes": {
+    "Warrior": {
+     "name": "Armour",
+     "name_es": "Armadura",
+     "name_pt": "Armadura",
+     "name_fr": "Armure",
+     "name_de": "Rüstung",
+     "name_ru": "Броня",
+     "name_ja": "アーマー",
+     "name_ko": "방어도",
+     "name_th": "ค่าเกราะ",
+     "name_zh": "護甲",
+     "name_tr": "Zırh",
+     "id": "warrior_class_start4",
+     "stats": {
+      "physical_damage_reduction_rating_+%": 15
+     },
+     "grants_skill": null,
+     "icon": "Art/2DArt/SkillIcons/passives/dmgreduction.dds"
+    },
+    "Marauder": {
+     "name": "Armour",
+     "name_es": "Armadura",
+     "name_pt": "Armadura",
+     "name_fr": "Armour",
+     "name_de": "Rüstung",
+     "name_ru": "Броня",
+     "name_ja": "アーマー",
+     "name_ko": "방어도",
+     "name_th": "ค่าเกราะ",
+     "name_zh": "護甲",
+     "name_tr": "Zırh",
+     "id": "marauder_class_start4",
+     "stats": {
+      "physical_damage_reduction_rating_+%": 15
+     },
+     "grants_skill": null,
+     "icon": "Art/2DArt/SkillIcons/passives/dmgreduction.dds"
+    }
+   }
   },
   "32416": {
    "name": "Sturdy Metal",
@@ -65917,7 +66742,47 @@
    "x": -2991,
    "y": 1726,
    "group": 784,
-   "orbit": 2
+   "orbit": 2,
+   "classes": {
+    "Warrior": {
+     "name": "Sturdy Metal",
+     "name_es": "Metal resistente",
+     "name_pt": "Metal Firme",
+     "name_fr": "Métal robuste",
+     "name_de": "Robustes Metall",
+     "name_ru": "Прочный металл",
+     "name_ja": "頑丈な金属",
+     "name_ko": "튼튼한 금속",
+     "name_th": "Sturdy Metal",
+     "name_zh": "堅固金屬",
+     "name_tr": "Dayanıklı Metal",
+     "id": "warrior_class_start5",
+     "stats": {
+      "body_armour_+%": 80
+     },
+     "grants_skill": null,
+     "icon": "Art/2DArt/SkillIcons/passives/dmgreduction.dds"
+    },
+    "Marauder": {
+     "name": "Sturdy Metal",
+     "name_es": "Metal resistente",
+     "name_pt": "Metal Firme",
+     "name_fr": "Sturdy Metal",
+     "name_de": "Robustes Metall",
+     "name_ru": "Прочный металл",
+     "name_ja": "頑丈な金属",
+     "name_ko": "튼튼한 금속",
+     "name_th": "Sturdy Metal",
+     "name_zh": "堅固金屬",
+     "name_tr": "Dayanıklı Metal",
+     "id": "marauder_class_start5",
+     "stats": {
+      "body_armour_+%": 80
+     },
+     "grants_skill": null,
+     "icon": "Art/2DArt/SkillIcons/passives/dmgreduction.dds"
+    }
+   }
   },
   "6529": {
    "name": "Armour",
@@ -65947,7 +66812,47 @@
    "x": -2851,
    "y": 1483,
    "group": 784,
-   "orbit": 2
+   "orbit": 2,
+   "classes": {
+    "Warrior": {
+     "name": "Armour",
+     "name_es": "Armadura",
+     "name_pt": "Armadura",
+     "name_fr": "Armure",
+     "name_de": "Rüstung",
+     "name_ru": "Броня",
+     "name_ja": "アーマー",
+     "name_ko": "방어도",
+     "name_th": "ค่าเกราะ",
+     "name_zh": "護甲",
+     "name_tr": "Zırh",
+     "id": "warrior_class_start1",
+     "stats": {
+      "physical_damage_reduction_rating_+%": 15
+     },
+     "grants_skill": null,
+     "icon": "Art/2DArt/SkillIcons/passives/dmgreduction.dds"
+    },
+    "Marauder": {
+     "name": "Armour",
+     "name_es": "Armadura",
+     "name_pt": "Armadura",
+     "name_fr": "Armour",
+     "name_de": "Rüstung",
+     "name_ru": "Броня",
+     "name_ja": "アーマー",
+     "name_ko": "방어도",
+     "name_th": "ค่าเกราะ",
+     "name_zh": "護甲",
+     "name_tr": "Zırh",
+     "id": "marauder_class_start1_",
+     "stats": {
+      "physical_damage_reduction_rating_+%": 15
+     },
+     "grants_skill": null,
+     "icon": "Art/2DArt/SkillIcons/passives/dmgreduction.dds"
+    }
+   }
   },
   "8406": {
    "name": "Attribute",
@@ -66383,7 +67288,30 @@
    "x": -2774,
    "y": -1071,
    "group": 791,
-   "orbit": 0
+   "orbit": 0,
+   "classes": {
+    "Druid": {
+     "name": "Guardian of the Wilds",
+     "name_es": "Guardián de la naturaleza",
+     "name_pt": "Guardião dos Ermos",
+     "name_fr": "Gardien de la nature sauvage",
+     "name_de": "Wächter der Wildnis",
+     "name_ru": "Хранитель природы",
+     "name_ja": "風の守護者",
+     "name_ko": "야생의 수호자",
+     "name_th": "Guardian of the Wilds",
+     "name_zh": "荒野守護者",
+     "name_tr": "Yaban Muhafızı",
+     "id": "druid_class_start7",
+     "stats": {
+      "damage_+%": 10,
+      "non_skill_base_all_damage_%_to_gain_as_random_element": 5,
+      "base_strength_and_intelligence": 5
+     },
+     "grants_skill": null,
+     "icon": "Art/2DArt/SkillIcons/passives/stormborn.dds"
+    }
+   }
   },
   "46358": {
    "name": "Attribute",
@@ -70247,7 +71175,51 @@
    "x": -2869,
    "y": 1161,
    "group": 831,
-   "orbit": 4
+   "orbit": 4,
+   "classes": {
+    "Warrior": {
+     "name": "Brutal",
+     "name_es": "Brutal",
+     "name_pt": "Brutal",
+     "name_fr": "Brutal",
+     "name_de": "Brutal",
+     "name_ru": "Бессердечный",
+     "name_ja": "残虐",
+     "name_ko": "잔인",
+     "name_th": "Brutal",
+     "name_zh": "殘忍",
+     "name_tr": "Gaddar",
+     "id": "warrior_class_start31",
+     "stats": {
+      "melee_damage_+%": 16,
+      "hit_damage_stun_multiplier_+%": 10,
+      "base_strength": 10
+     },
+     "grants_skill": null,
+     "icon": "Art/2DArt/SkillIcons/passives/strongarm.dds"
+    },
+    "Marauder": {
+     "name": "Brutal",
+     "name_es": "Brutal",
+     "name_pt": "Brutal",
+     "name_fr": "Brutal",
+     "name_de": "Brutal",
+     "name_ru": "Бессердечный",
+     "name_ja": "残虐",
+     "name_ko": "잔인",
+     "name_th": "Brutal",
+     "name_zh": "殘忍",
+     "name_tr": "Gaddar",
+     "id": "marauder_class_start31",
+     "stats": {
+      "melee_damage_+%": 16,
+      "hit_damage_stun_multiplier_+%": 10,
+      "base_strength": 10
+     },
+     "grants_skill": null,
+     "icon": "Art/2DArt/SkillIcons/passives/strongarm.dds"
+    }
+   }
   },
   "46325": {
    "name": "Melee Damage",
@@ -70278,7 +71250,47 @@
    "x": -2151,
    "y": 969,
    "group": 831,
-   "orbit": 7
+   "orbit": 7,
+   "classes": {
+    "Warrior": {
+     "name": "Melee Damage",
+     "name_es": "Daño cuerpo a cuerpo",
+     "name_pt": "Dano Corpo a Corpo",
+     "name_fr": "Dégâts de mêlée",
+     "name_de": "Nahkampfschaden",
+     "name_ru": "Урон в ближнем бою",
+     "name_ja": "近接ダメージ",
+     "name_ko": "근접 피해",
+     "name_th": "ประชิด - ความเสียหาย",
+     "name_zh": "近戰傷害",
+     "name_tr": "Yakın Dövüş Hasarı",
+     "id": "warrior_class_start20",
+     "stats": {
+      "melee_damage_+%": 10
+     },
+     "grants_skill": null,
+     "icon": "Art/2DArt/SkillIcons/passives/MeleeAoENode.dds"
+    },
+    "Marauder": {
+     "name": "Melee Damage",
+     "name_es": "Daño cuerpo a cuerpo",
+     "name_pt": "Dano Corpo a Corpo",
+     "name_fr": "Melee Damage",
+     "name_de": "Nahkampfschaden",
+     "name_ru": "Урон в ближнем бою",
+     "name_ja": "近接ダメージ",
+     "name_ko": "근접 피해",
+     "name_th": "ประชิด - ความเสียหาย",
+     "name_zh": "近戰傷害",
+     "name_tr": "Yakın Dövüş Hasarı",
+     "id": "marauder_class_start20",
+     "stats": {
+      "melee_damage_+%": 10
+     },
+     "grants_skill": null,
+     "icon": "Art/2DArt/SkillIcons/passives/MeleeAoENode.dds"
+    }
+   }
   },
   "33556": {
    "name": "Melee Damage",
@@ -70308,7 +71320,47 @@
    "x": -2268,
    "y": 816,
    "group": 831,
-   "orbit": 7
+   "orbit": 7,
+   "classes": {
+    "Warrior": {
+     "name": "Melee Damage",
+     "name_es": "Daño cuerpo a cuerpo",
+     "name_pt": "Dano Corpo a Corpo",
+     "name_fr": "Dégâts de mêlée",
+     "name_de": "Nahkampfschaden",
+     "name_ru": "Урон в ближнем бою",
+     "name_ja": "近接ダメージ",
+     "name_ko": "근접 피해",
+     "name_th": "ประชิด - ความเสียหาย",
+     "name_zh": "近戰傷害",
+     "name_tr": "Yakın Dövüş Hasarı",
+     "id": "warrior_class_start22",
+     "stats": {
+      "melee_damage_+%": 8
+     },
+     "grants_skill": null,
+     "icon": "Art/2DArt/SkillIcons/passives/MeleeAoENode.dds"
+    },
+    "Marauder": {
+     "name": "Melee Damage",
+     "name_es": "Daño cuerpo a cuerpo",
+     "name_pt": "Dano Corpo a Corpo",
+     "name_fr": "Melee Damage",
+     "name_de": "Nahkampfschaden",
+     "name_ru": "Урон в ближнем бою",
+     "name_ja": "近接ダメージ",
+     "name_ko": "근접 피해",
+     "name_th": "ประชิด - ความเสียหาย",
+     "name_zh": "近戰傷害",
+     "name_tr": "Yakın Dövüş Hasarı",
+     "id": "marauder_class_start22",
+     "stats": {
+      "melee_damage_+%": 8
+     },
+     "grants_skill": null,
+     "icon": "Art/2DArt/SkillIcons/passives/MeleeAoENode.dds"
+    }
+   }
   },
   "55473": {
    "name": "Melee Damage",
@@ -70338,7 +71390,47 @@
    "x": -2458,
    "y": 791,
    "group": 831,
-   "orbit": 7
+   "orbit": 7,
+   "classes": {
+    "Warrior": {
+     "name": "Melee Damage",
+     "name_es": "Daño cuerpo a cuerpo",
+     "name_pt": "Dano Corpo a Corpo",
+     "name_fr": "Dégâts de mêlée",
+     "name_de": "Nahkampfschaden",
+     "name_ru": "Урон в ближнем бою",
+     "name_ja": "近接ダメージ",
+     "name_ko": "근접 피해",
+     "name_th": "ประชิด - ความเสียหาย",
+     "name_zh": "近戰傷害",
+     "name_tr": "Yakın Dövüş Hasarı",
+     "id": "warrior_class_start23",
+     "stats": {
+      "melee_damage_+%": 8
+     },
+     "grants_skill": null,
+     "icon": "Art/2DArt/SkillIcons/passives/MeleeAoENode.dds"
+    },
+    "Marauder": {
+     "name": "Melee Damage",
+     "name_es": "Daño cuerpo a cuerpo",
+     "name_pt": "Dano Corpo a Corpo",
+     "name_fr": "Melee Damage",
+     "name_de": "Nahkampfschaden",
+     "name_ru": "Урон в ближнем бою",
+     "name_ja": "近接ダメージ",
+     "name_ko": "근접 피해",
+     "name_th": "ประชิด - ความเสียหาย",
+     "name_zh": "近戰傷害",
+     "name_tr": "Yakın Dövüş Hasarı",
+     "id": "marauder_class_start23_",
+     "stats": {
+      "melee_damage_+%": 8
+     },
+     "grants_skill": null,
+     "icon": "Art/2DArt/SkillIcons/passives/MeleeAoENode.dds"
+    }
+   }
   },
   "43164": {
    "name": "Melee Damage",
@@ -70368,7 +71460,47 @@
    "x": -2610,
    "y": 908,
    "group": 831,
-   "orbit": 7
+   "orbit": 7,
+   "classes": {
+    "Warrior": {
+     "name": "Melee Damage",
+     "name_es": "Daño cuerpo a cuerpo",
+     "name_pt": "Dano Corpo a Corpo",
+     "name_fr": "Dégâts de mêlée",
+     "name_de": "Nahkampfschaden",
+     "name_ru": "Урон в ближнем бою",
+     "name_ja": "近接ダメージ",
+     "name_ko": "근접 피해",
+     "name_th": "ประชิด - ความเสียหาย",
+     "name_zh": "近戰傷害",
+     "name_tr": "Yakın Dövüş Hasarı",
+     "id": "warrior_class_start24",
+     "stats": {
+      "melee_damage_+%": 8
+     },
+     "grants_skill": null,
+     "icon": "Art/2DArt/SkillIcons/passives/MeleeAoENode.dds"
+    },
+    "Marauder": {
+     "name": "Melee Damage",
+     "name_es": "Daño cuerpo a cuerpo",
+     "name_pt": "Dano Corpo a Corpo",
+     "name_fr": "Melee Damage",
+     "name_de": "Nahkampfschaden",
+     "name_ru": "Урон в ближнем бою",
+     "name_ja": "近接ダメージ",
+     "name_ko": "근접 피해",
+     "name_th": "ประชิด - ความเสียหาย",
+     "name_zh": "近戰傷害",
+     "name_tr": "Yakın Dövüş Hasarı",
+     "id": "marauder_class_start24",
+     "stats": {
+      "melee_damage_+%": 8
+     },
+     "grants_skill": null,
+     "icon": "Art/2DArt/SkillIcons/passives/MeleeAoENode.dds"
+    }
+   }
   },
   "1207": {
    "name": "Attribute",
@@ -70458,7 +71590,47 @@
    "x": -2176,
    "y": 1159,
    "group": 831,
-   "orbit": 7
+   "orbit": 7,
+   "classes": {
+    "Warrior": {
+     "name": "Stun Buildup",
+     "name_es": "Acumulación de aturdimiento",
+     "name_pt": "Acúmulo de Atordoamento",
+     "name_fr": "Seuil d'Étourdissement",
+     "name_de": "Betäubungsaufbau",
+     "name_ru": "Накопление оглушения",
+     "name_ja": "スタン蓄積",
+     "name_ko": "기절 축적",
+     "name_th": "สตัน - การสะสมค่า",
+     "name_zh": "暈眩累積",
+     "name_tr": "Sersemletme Birikimi",
+     "id": "warrior_class_start17",
+     "stats": {
+      "hit_damage_stun_multiplier_+%": 15
+     },
+     "grants_skill": null,
+     "icon": "Art/2DArt/SkillIcons/passives/stunstr.dds"
+    },
+    "Marauder": {
+     "name": "Stun Buildup",
+     "name_es": "Acumulación de aturdimiento",
+     "name_pt": "Acúmulo de Atordoamento",
+     "name_fr": "Stun Buildup",
+     "name_de": "Betäubungsaufbau",
+     "name_ru": "Накопление оглушения",
+     "name_ja": "スタン蓄積",
+     "name_ko": "기절 축적",
+     "name_th": "สตัน - การสะสมค่า",
+     "name_zh": "暈眩累積",
+     "name_tr": "Sersemletme Birikimi",
+     "id": "marauder_class_start17",
+     "stats": {
+      "hit_damage_stun_multiplier_+%": 15
+     },
+     "grants_skill": null,
+     "icon": "Art/2DArt/SkillIcons/passives/stunstr.dds"
+    }
+   }
   },
   "6839": {
    "name": "Stun Buildup",
@@ -70488,7 +71660,47 @@
    "x": -2519,
    "y": 1251,
    "group": 831,
-   "orbit": 7
+   "orbit": 7,
+   "classes": {
+    "Warrior": {
+     "name": "Stun Buildup",
+     "name_es": "Acumulación de aturdimiento",
+     "name_pt": "Acúmulo de Atordoamento",
+     "name_fr": "Seuil d'Étourdissement",
+     "name_de": "Betäubungsaufbau",
+     "name_ru": "Накопление оглушения",
+     "name_ja": "スタン蓄積",
+     "name_ko": "기절 축적",
+     "name_th": "สตัน - การสะสมค่า",
+     "name_zh": "暈眩累積",
+     "name_tr": "Sersemletme Birikimi",
+     "id": "warrior_class_start18",
+     "stats": {
+      "hit_damage_stun_multiplier_+%": 15
+     },
+     "grants_skill": null,
+     "icon": "Art/2DArt/SkillIcons/passives/stunstr.dds"
+    },
+    "Marauder": {
+     "name": "Stun Buildup",
+     "name_es": "Acumulación de aturdimiento",
+     "name_pt": "Acúmulo de Atordoamento",
+     "name_fr": "Stun Buildup",
+     "name_de": "Betäubungsaufbau",
+     "name_ru": "Накопление оглушения",
+     "name_ja": "スタン蓄積",
+     "name_ko": "기절 축적",
+     "name_th": "สตัน - การสะสมค่า",
+     "name_zh": "暈眩累積",
+     "name_tr": "Sersemletme Birikimi",
+     "id": "marauder_class_start18_",
+     "stats": {
+      "hit_damage_stun_multiplier_+%": 15
+     },
+     "grants_skill": null,
+     "icon": "Art/2DArt/SkillIcons/passives/stunstr.dds"
+    }
+   }
   },
   "23373": {
    "name": "Grenade Damage",
@@ -70993,7 +72205,31 @@
    "x": -2308,
    "y": -1863,
    "group": 838,
-   "orbit": 0
+   "orbit": 0,
+   "classes": {
+    "Druid": {
+     "name": "Bastion of the Forest",
+     "name_es": "Bastión del bosque",
+     "name_pt": "Bastião da Floresta",
+     "name_fr": "Bastion de la forêt",
+     "name_de": "Bastion des Waldes",
+     "name_ru": "Твердыня леса",
+     "name_ja": "森の要塞",
+     "name_ko": "숲의 보루",
+     "name_th": "Bastion of the Forest",
+     "name_zh": "森林壁壘",
+     "name_tr": "Orman Tabyası",
+     "id": "druid_class_start20",
+     "stats": {
+      "energy_shield_delay_-%": 10,
+      "physical_damage_reduction_rating_+%": 15,
+      "armour_%_applies_to_fire_cold_lightning_damage": 15,
+      "base_strength_and_intelligence": 5
+     },
+     "grants_skill": null,
+     "icon": "Art/2DArt/SkillIcons/passives/ArmourAndEnergyShieldNode.dds"
+    }
+   }
   },
   "50423": {
    "name": "Attribute",
@@ -71333,7 +72569,29 @@
    "x": -2345,
    "y": -927,
    "group": 849,
-   "orbit": 2
+   "orbit": 2,
+   "classes": {
+    "Druid": {
+     "name": "Spell and Attack Damage",
+     "name_es": "Daño de hechizos y ataques",
+     "name_pt": "Dano de ataque e dano de feitiço",
+     "name_fr": "Dégâts des Sorts et des Attaques",
+     "name_de": "Zauber- und Angriffsschaden",
+     "name_ru": "Урон от атак и чар",
+     "name_ja": "スペルおよびアタックダメージ",
+     "name_ko": "주문 및 공격 피해",
+     "name_th": "เวทและโจมตี - ความเสียหาย",
+     "name_zh": "法術和攻擊傷害",
+     "name_tr": "Büyü ve Saldırı Hasarı",
+     "id": "druid_class_start1",
+     "stats": {
+      "attack_damage_+%": 8,
+      "spell_damage_+%": 8
+     },
+     "grants_skill": null,
+     "icon": "Art/2DArt/SkillIcons/passives/Inquistitor/IncreasedElementalDamageAttackCasteSpeed.dds"
+    }
+   }
   },
   "28446": {
    "name": "Attack Area",
@@ -71363,7 +72621,29 @@
    "x": -2074,
    "y": -854,
    "group": 849,
-   "orbit": 2
+   "orbit": 2,
+   "classes": {
+    "Druid": {
+     "name": "Spell and Attack Damage",
+     "name_es": "Daño de hechizos y ataques",
+     "name_pt": "Dano de ataque e dano de feitiço",
+     "name_fr": "Dégâts des Sorts et des Attaques",
+     "name_de": "Zauber- und Angriffsschaden",
+     "name_ru": "Урон от атак и чар",
+     "name_ja": "スペルおよびアタックダメージ",
+     "name_ko": "주문 및 공격 피해",
+     "name_th": "เวทและโจมตี - ความเสียหาย",
+     "name_zh": "法術和攻擊傷害",
+     "name_tr": "Büyü ve Saldırı Hasarı",
+     "id": "druid_class_start2",
+     "stats": {
+      "attack_damage_+%": 10,
+      "spell_damage_+%": 10
+     },
+     "grants_skill": null,
+     "icon": "Art/2DArt/SkillIcons/passives/Inquistitor/IncreasedElementalDamageAttackCasteSpeed.dds"
+    }
+   }
   },
   "12430": {
    "name": "Melee Damage",
@@ -71393,7 +72673,29 @@
    "x": -2231,
    "y": -812,
    "group": 849,
-   "orbit": 2
+   "orbit": 2,
+   "classes": {
+    "Druid": {
+     "name": "Spell and Attack Damage",
+     "name_es": "Daño de hechizos y ataques",
+     "name_pt": "Dano de ataque e dano de feitiço",
+     "name_fr": "Dégâts des Sorts et des Attaques",
+     "name_de": "Zauber- und Angriffsschaden",
+     "name_ru": "Урон от атак и чар",
+     "name_ja": "スペルおよびアタックダメージ",
+     "name_ko": "주문 및 공격 피해",
+     "name_th": "เวทและโจมตี - ความเสียหาย",
+     "name_zh": "法術和攻擊傷害",
+     "name_tr": "Büyü ve Saldırı Hasarı",
+     "id": "druid_class_start3_",
+     "stats": {
+      "attack_damage_+%": 8,
+      "spell_damage_+%": 8
+     },
+     "grants_skill": null,
+     "icon": "Art/2DArt/SkillIcons/passives/Inquistitor/IncreasedElementalDamageAttackCasteSpeed.dds"
+    }
+   }
   },
   "61067": {
    "name": "Spell Critical Damage",
@@ -71423,7 +72725,28 @@
    "x": -2303,
    "y": -1083,
    "group": 849,
-   "orbit": 2
+   "orbit": 2,
+   "classes": {
+    "Druid": {
+     "name": "Life Regeneration",
+     "name_es": "Regeneración de vida",
+     "name_pt": "Regeneração de Vida",
+     "name_fr": "Régénération de Vie",
+     "name_de": "Lebensregeneration",
+     "name_ru": "Регенерация здоровья",
+     "name_ja": "ライフ自動回復",
+     "name_ko": "생명력 재생",
+     "name_th": "การฟื้นฟูพลังชีวิต",
+     "name_zh": "生命回復",
+     "name_tr": "Can Yenilenmesi",
+     "id": "druid_class_start21",
+     "stats": {
+      "life_regeneration_rate_per_minute_%": 12
+     },
+     "grants_skill": null,
+     "icon": "Art/2DArt/SkillIcons/passives/lifepercentage.dds"
+    }
+   }
   },
   "1143": {
    "name": "Spell Critical Damage",
@@ -71453,7 +72776,28 @@
    "x": -2032,
    "y": -1011,
    "group": 849,
-   "orbit": 2
+   "orbit": 2,
+   "classes": {
+    "Druid": {
+     "name": "Life Regeneration",
+     "name_es": "Regeneración de vida",
+     "name_pt": "Regeneração de Vida",
+     "name_fr": "Régénération de Vie",
+     "name_de": "Lebensregeneration",
+     "name_ru": "Регенерация здоровья",
+     "name_ja": "ライフ自動回復",
+     "name_ko": "생명력 재생",
+     "name_th": "การฟื้นฟูพลังชีวิต",
+     "name_zh": "生命回復",
+     "name_tr": "Can Yenilenmesi",
+     "id": "druid_class_start22",
+     "stats": {
+      "life_regeneration_rate_per_minute_%": 12
+     },
+     "grants_skill": null,
+     "icon": "Art/2DArt/SkillIcons/passives/lifepercentage.dds"
+    }
+   }
   },
   "58170": {
    "name": "Spell Damage",
@@ -71483,7 +72827,28 @@
    "x": -2147,
    "y": -1125,
    "group": 849,
-   "orbit": 2
+   "orbit": 2,
+   "classes": {
+    "Druid": {
+     "name": "Life Regeneration",
+     "name_es": "Regeneración de vida",
+     "name_pt": "Regeneração de Vida",
+     "name_fr": "Régénération de Vie",
+     "name_de": "Lebensregeneration",
+     "name_ru": "Регенерация здоровья",
+     "name_ja": "ライフ自動回復",
+     "name_ko": "생명력 재생",
+     "name_th": "การฟื้นฟูพลังชีวิต",
+     "name_zh": "生命回復",
+     "name_tr": "Can Yenilenmesi",
+     "id": "druid_class_start23",
+     "stats": {
+      "life_regeneration_rate_per_minute_%": 12
+     },
+     "grants_skill": null,
+     "icon": "Art/2DArt/SkillIcons/passives/lifepercentage.dds"
+    }
+   }
   },
   "64995": {
    "name": "Damage against Enemies on Low Life",
@@ -71703,7 +73068,47 @@
    "x": -1915,
    "y": 1377,
    "group": 856,
-   "orbit": 7
+   "orbit": 7,
+   "classes": {
+    "Warrior": {
+     "name": "Armour",
+     "name_es": "Armadura",
+     "name_pt": "Armadura",
+     "name_fr": "Armure",
+     "name_de": "Rüstung",
+     "name_ru": "Броня",
+     "name_ja": "アーマー",
+     "name_ko": "방어도",
+     "name_th": "ค่าเกราะ",
+     "name_zh": "護甲",
+     "name_tr": "Zırh",
+     "id": "warrior_class_start3",
+     "stats": {
+      "base_physical_damage_reduction_rating": 20
+     },
+     "grants_skill": null,
+     "icon": "Art/2DArt/SkillIcons/passives/dmgreduction.dds"
+    },
+    "Marauder": {
+     "name": "Armour",
+     "name_es": "Armadura",
+     "name_pt": "Armadura",
+     "name_fr": "Armour",
+     "name_de": "Rüstung",
+     "name_ru": "Броня",
+     "name_ja": "アーマー",
+     "name_ko": "방어도",
+     "name_th": "ค่าเกราะ",
+     "name_zh": "護甲",
+     "name_tr": "Zırh",
+     "id": "marauder_class_start3",
+     "stats": {
+      "base_physical_damage_reduction_rating": 20
+     },
+     "grants_skill": null,
+     "icon": "Art/2DArt/SkillIcons/passives/dmgreduction.dds"
+    }
+   }
   },
   "4665": {
    "name": "Life Regeneration",
@@ -71733,7 +73138,47 @@
    "x": -2093,
    "y": 1304,
    "group": 856,
-   "orbit": 7
+   "orbit": 7,
+   "classes": {
+    "Warrior": {
+     "name": "Life Regeneration",
+     "name_es": "Regeneración de vida",
+     "name_pt": "Regeneração de Vida",
+     "name_fr": "Régénération de Vie",
+     "name_de": "Lebensregeneration",
+     "name_ru": "Регенерация здоровья",
+     "name_ja": "ライフ自動回復",
+     "name_ko": "생명력 재생",
+     "name_th": "การฟื้นฟูพลังชีวิต",
+     "name_zh": "生命回復",
+     "name_tr": "Can Yenilenmesi",
+     "id": "warrior_class_start15",
+     "stats": {
+      "life_regeneration_rate_per_minute_%": 12
+     },
+     "grants_skill": null,
+     "icon": "Art/2DArt/SkillIcons/passives/lifepercentage.dds"
+    },
+    "Marauder": {
+     "name": "Life Regeneration",
+     "name_es": "Regeneración de vida",
+     "name_pt": "Regeneração de Vida",
+     "name_fr": "Life Regeneration",
+     "name_de": "Lebensregeneration",
+     "name_ru": "Регенерация здоровья",
+     "name_ja": "ライフ自動回復",
+     "name_ko": "생명력 재생",
+     "name_th": "การฟื้นฟูพลังชีวิต",
+     "name_zh": "生命回復",
+     "name_tr": "Can Yenilenmesi",
+     "id": "marauder_class_start15",
+     "stats": {
+      "life_regeneration_rate_per_minute_%": 12
+     },
+     "grants_skill": null,
+     "icon": "Art/2DArt/SkillIcons/passives/lifepercentage.dds"
+    }
+   }
   },
   "61534": {
    "name": "Life Regeneration",
@@ -71763,7 +73208,47 @@
    "x": -2344,
    "y": 1555,
    "group": 856,
-   "orbit": 7
+   "orbit": 7,
+   "classes": {
+    "Warrior": {
+     "name": "Life Regeneration",
+     "name_es": "Regeneración de vida",
+     "name_pt": "Regeneração de Vida",
+     "name_fr": "Régénération de Vie",
+     "name_de": "Lebensregeneration",
+     "name_ru": "Регенерация здоровья",
+     "name_ja": "ライフ自動回復",
+     "name_ko": "생명력 재생",
+     "name_th": "การฟื้นฟูพลังชีวิต",
+     "name_zh": "生命回復",
+     "name_tr": "Can Yenilenmesi",
+     "id": "warrior_class_start16",
+     "stats": {
+      "life_regeneration_rate_per_minute_%": 12
+     },
+     "grants_skill": null,
+     "icon": "Art/2DArt/SkillIcons/passives/lifepercentage.dds"
+    },
+    "Marauder": {
+     "name": "Life Regeneration",
+     "name_es": "Regeneración de vida",
+     "name_pt": "Regeneração de Vida",
+     "name_fr": "Life Regeneration",
+     "name_de": "Lebensregeneration",
+     "name_ru": "Регенерация здоровья",
+     "name_ja": "ライフ自動回復",
+     "name_ko": "생명력 재생",
+     "name_th": "การฟื้นฟูพลังชีวิต",
+     "name_zh": "生命回復",
+     "name_tr": "Can Yenilenmesi",
+     "id": "marauder_class_start16",
+     "stats": {
+      "life_regeneration_rate_per_minute_%": 12
+     },
+     "grants_skill": null,
+     "icon": "Art/2DArt/SkillIcons/passives/lifepercentage.dds"
+    }
+   }
   },
   "7721": {
    "name": "Relentless",
@@ -71799,7 +73284,51 @@
    "x": -2441,
    "y": 1903,
    "group": 856,
-   "orbit": 4
+   "orbit": 4,
+   "classes": {
+    "Warrior": {
+     "name": "Relentless",
+     "name_es": "Implacable",
+     "name_pt": "Implacável",
+     "name_fr": "Persévérance",
+     "name_de": "Gnadenlos",
+     "name_ru": "Неумолимый",
+     "name_ja": "無慈悲",
+     "name_ko": "집요",
+     "name_th": "Relentless",
+     "name_zh": "冷酷無情",
+     "name_tr": "Amansız",
+     "id": "warrior_class_start32",
+     "stats": {
+      "physical_damage_reduction_rating_+%": 15,
+      "life_regeneration_rate_per_minute_%": 30,
+      "base_strength": 10
+     },
+     "grants_skill": null,
+     "icon": "Art/2DArt/SkillIcons/passives/Warrior.dds"
+    },
+    "Marauder": {
+     "name": "Relentless",
+     "name_es": "Implacable",
+     "name_pt": "Implacável",
+     "name_fr": "Relentless",
+     "name_de": "Gnadenlos",
+     "name_ru": "Неумолимый",
+     "name_ja": "無慈悲",
+     "name_ko": "집요",
+     "name_th": "Relentless",
+     "name_zh": "冷酷無情",
+     "name_tr": "Amansız",
+     "id": "marauder_class_start32",
+     "stats": {
+      "physical_damage_reduction_rating_+%": 15,
+      "life_regeneration_rate_per_minute_%": 30,
+      "base_strength": 10
+     },
+     "grants_skill": null,
+     "icon": "Art/2DArt/SkillIcons/passives/Warrior.dds"
+    }
+   }
   },
   "41031": {
    "name": "Attribute",
@@ -71889,7 +73418,47 @@
    "x": -1842,
    "y": 1555,
    "group": 856,
-   "orbit": 7
+   "orbit": 7,
+   "classes": {
+    "Warrior": {
+     "name": "Stun Threshold",
+     "name_es": "Umbral de aturdimiento",
+     "name_pt": "Resistência-limite a Atordoamento",
+     "name_fr": "Seuil d'Étourdissement",
+     "name_de": "Betäubungsschwelle",
+     "name_ru": "Порог оглушения",
+     "name_ja": "スタン閾値",
+     "name_ko": "기절 한계치",
+     "name_th": "ความยากในการติดสตัน",
+     "name_zh": "暈眩門檻",
+     "name_tr": "Sersemletme Eşiği",
+     "id": "warrior_class_start11_",
+     "stats": {
+      "stun_threshold_+%": 12
+     },
+     "grants_skill": null,
+     "icon": "Art/2DArt/SkillIcons/passives/life1.dds"
+    },
+    "Marauder": {
+     "name": "Stun Threshold",
+     "name_es": "Umbral de aturdimiento",
+     "name_pt": "Resistência-limite a Atordoamento",
+     "name_fr": "Stun Threshold",
+     "name_de": "Betäubungsschwelle",
+     "name_ru": "Порог оглушения",
+     "name_ja": "スタン閾値",
+     "name_ko": "기절 한계치",
+     "name_th": "ความยากในการติดสตัน",
+     "name_zh": "暈眩門檻",
+     "name_tr": "Sersemletme Eşiği",
+     "id": "marauder_class_start11",
+     "stats": {
+      "stun_threshold_+%": 12
+     },
+     "grants_skill": null,
+     "icon": "Art/2DArt/SkillIcons/passives/life1.dds"
+    }
+   }
   },
   "63393": {
    "name": "Stun Threshold",
@@ -71919,7 +73488,47 @@
    "x": -2093,
    "y": 1806,
    "group": 856,
-   "orbit": 7
+   "orbit": 7,
+   "classes": {
+    "Warrior": {
+     "name": "Stun Threshold",
+     "name_es": "Umbral de aturdimiento",
+     "name_pt": "Resistência-limite a Atordoamento",
+     "name_fr": "Seuil d'Étourdissement",
+     "name_de": "Betäubungsschwelle",
+     "name_ru": "Порог оглушения",
+     "name_ja": "スタン閾値",
+     "name_ko": "기절 한계치",
+     "name_th": "ความยากในการติดสตัน",
+     "name_zh": "暈眩門檻",
+     "name_tr": "Sersemletme Eşiği",
+     "id": "warrior_class_start12",
+     "stats": {
+      "stun_threshold_+%": 12
+     },
+     "grants_skill": null,
+     "icon": "Art/2DArt/SkillIcons/passives/life1.dds"
+    },
+    "Marauder": {
+     "name": "Stun Threshold",
+     "name_es": "Umbral de aturdimiento",
+     "name_pt": "Resistência-limite a Atordoamento",
+     "name_fr": "Stun Threshold",
+     "name_de": "Betäubungsschwelle",
+     "name_ru": "Порог оглушения",
+     "name_ja": "スタン閾値",
+     "name_ko": "기절 한계치",
+     "name_th": "ความยากในการติดสตัน",
+     "name_zh": "暈眩門檻",
+     "name_tr": "Sersemletme Eşiği",
+     "id": "marauder_class_start12",
+     "stats": {
+      "stun_threshold_+%": 12
+     },
+     "grants_skill": null,
+     "icon": "Art/2DArt/SkillIcons/passives/life1.dds"
+    }
+   }
   },
   "54818": {
    "name": "Attribute",
@@ -76172,7 +77781,47 @@
    "x": -1526,
    "y": 733,
    "group": 901,
-   "orbit": 0
+   "orbit": 0,
+   "classes": {
+    "Warrior": {
+     "name": "Melee Damage",
+     "name_es": "Daño cuerpo a cuerpo",
+     "name_pt": "Dano Corpo a Corpo",
+     "name_fr": "Dégâts de mêlée",
+     "name_de": "Nahkampfschaden",
+     "name_ru": "Урон в ближнем бою",
+     "name_ja": "近接ダメージ",
+     "name_ko": "근접 피해",
+     "name_th": "ประชิด - ความเสียหาย",
+     "name_zh": "近戰傷害",
+     "name_tr": "Yakın Dövüş Hasarı",
+     "id": "warrior_class_start19",
+     "stats": {
+      "melee_damage_+%": 10
+     },
+     "grants_skill": null,
+     "icon": "Art/2DArt/SkillIcons/passives/MeleeAoENode.dds"
+    },
+    "Marauder": {
+     "name": "Melee Damage",
+     "name_es": "Daño cuerpo a cuerpo",
+     "name_pt": "Dano Corpo a Corpo",
+     "name_fr": "Melee Damage",
+     "name_de": "Nahkampfschaden",
+     "name_ru": "Урон в ближнем бою",
+     "name_ja": "近接ダメージ",
+     "name_ko": "근접 피해",
+     "name_th": "ประชิด - ความเสียหาย",
+     "name_zh": "近戰傷害",
+     "name_tr": "Yakın Dövüş Hasarı",
+     "id": "marauder_class_start19",
+     "stats": {
+      "melee_damage_+%": 10
+     },
+     "grants_skill": null,
+     "icon": "Art/2DArt/SkillIcons/passives/MeleeAoENode.dds"
+    }
+   }
   },
   "36358": {
    "name": "Chaos Damage",
@@ -77256,7 +78905,47 @@
    "x": -1398,
    "y": 957,
    "group": 912,
-   "orbit": 0
+   "orbit": 0,
+   "classes": {
+    "Warrior": {
+     "name": "Armour",
+     "name_es": "Armadura",
+     "name_pt": "Armadura",
+     "name_fr": "Armure",
+     "name_de": "Rüstung",
+     "name_ru": "Броня",
+     "name_ja": "アーマー",
+     "name_ko": "방어도",
+     "name_th": "ค่าเกราะ",
+     "name_zh": "護甲",
+     "name_tr": "Zırh",
+     "id": "warrior_class_start2",
+     "stats": {
+      "base_physical_damage_reduction_rating": 20
+     },
+     "grants_skill": null,
+     "icon": "Art/2DArt/SkillIcons/passives/dmgreduction.dds"
+    },
+    "Marauder": {
+     "name": "Armour",
+     "name_es": "Armadura",
+     "name_pt": "Armadura",
+     "name_fr": "Armour",
+     "name_de": "Rüstung",
+     "name_ru": "Броня",
+     "name_ja": "アーマー",
+     "name_ko": "방어도",
+     "name_th": "ค่าเกราะ",
+     "name_zh": "護甲",
+     "name_tr": "Zırh",
+     "id": "marauder_class_start2",
+     "stats": {
+      "base_physical_damage_reduction_rating": 20
+     },
+     "grants_skill": null,
+     "icon": "Art/2DArt/SkillIcons/passives/dmgreduction.dds"
+    }
+   }
   },
   "13855": {
    "name": "Armour and Energy Shield",
@@ -82005,7 +83694,28 @@
    "x": -478,
    "y": -3567,
    "group": 981,
-   "orbit": 7
+   "orbit": 7,
+   "classes": {
+    "Witch": {
+     "name": "Minion Damage",
+     "name_es": "Daño de esbirros",
+     "name_pt": "Dano dos Lacaios",
+     "name_fr": "Dégâts des Créatures",
+     "name_de": "Kreaturenschaden",
+     "name_ru": "Урон приспешников",
+     "name_ja": "ミニオンダメージ",
+     "name_ko": "소환수 피해",
+     "name_th": "มิเนียน - ความเสียหาย",
+     "name_zh": "召喚物傷害",
+     "name_tr": "Minyon Hasarı",
+     "id": "minion_offence_witch1",
+     "stats": {
+      "minion_damage_+%": 10
+     },
+     "grants_skill": null,
+     "icon": "Art/2DArt/SkillIcons/passives/miniondamageBlue.dds"
+    }
+   }
   },
   "22314": {
    "name": "Elemental Damage",
@@ -82037,7 +83747,29 @@
    "x": -478,
    "y": -3316,
    "group": 981,
-   "orbit": 0
+   "orbit": 0,
+   "classes": {
+    "Witch": {
+     "name": "Spell and Minion Damage",
+     "name_es": "Daño de hechizos y esbirros",
+     "name_pt": "Dano Mágico e dos Lacaios",
+     "name_fr": "Dégâts des Sorts et des Créatures",
+     "name_de": "Zauber- und Kreaturenschaden",
+     "name_ru": "Урон от чар и приспешников",
+     "name_ja": "スペルダメージおよびミニオンダメージ",
+     "name_ko": "주문 및 소환수 피해",
+     "name_th": "ความเสียหายเวทและมิเนียน",
+     "name_zh": "法術和召喚物傷害",
+     "name_tr": "Büyü ve Minyon Hasarı",
+     "id": "spell_and_minion_damage5",
+     "stats": {
+      "spell_damage_+%": 8,
+      "minion_damage_+%": 8
+     },
+     "grants_skill": null,
+     "icon": "Art/2DArt/SkillIcons/passives/miniondamageBlue.dds"
+    }
+   }
   },
   "51184": {
    "name": "Raw Power",
@@ -82072,7 +83804,30 @@
    "x": -478,
    "y": -3030,
    "group": 982,
-   "orbit": 0
+   "orbit": 0,
+   "classes": {
+    "Witch": {
+     "name": "Raw Destruction",
+     "name_es": "Destrucción pura",
+     "name_pt": "Destruição Pura",
+     "name_fr": "Destruction brutale",
+     "name_de": "Rohe Zerstörung",
+     "name_ru": "Массовое разрушение",
+     "name_ja": "純粋な破壊",
+     "name_ko": "미가공된 파괴",
+     "name_th": "Raw Destruction",
+     "name_zh": "原始毀滅",
+     "name_tr": "Saf Yıkım",
+     "id": "witch_notable1",
+     "stats": {
+      "spell_damage_+%": 16,
+      "minion_damage_+%": 16,
+      "base_intelligence": 10
+     },
+     "grants_skill": null,
+     "icon": "Art/2DArt/SkillIcons/passives/IncreasedManaCostNotable.dds"
+    }
+   }
   },
   "3823": {
    "name": "Elemental Force",
@@ -82103,7 +83858,29 @@
    "x": -478,
    "y": -3834,
    "group": 983,
-   "orbit": 1
+   "orbit": 1,
+   "classes": {
+    "Witch": {
+     "name": "Power of the Dead",
+     "name_es": "Poder de los muertos",
+     "name_pt": "Poder dos Mortos",
+     "name_fr": "Le pouvoir des morts",
+     "name_de": "Macht der Toten",
+     "name_ru": "Власть мёртвых",
+     "name_ja": "死者の力",
+     "name_ko": "망자의 힘",
+     "name_th": "Power of the Dead",
+     "name_zh": "死者之力",
+     "name_tr": "Ölülerin Gücü",
+     "id": "minion_offence_witch4",
+     "stats": {
+      "minion_damage_+%": 20,
+      "minion_attack_and_cast_speed_+%": 4
+     },
+     "grants_skill": null,
+     "icon": "Art/2DArt/SkillIcons/passives/miniondamageBlue.dds"
+    }
+   }
   },
   "60230": {
    "name": "Elemental Damage",
@@ -82135,7 +83912,29 @@
    "x": -478,
    "y": -4414,
    "group": 983,
-   "orbit": 5
+   "orbit": 5,
+   "classes": {
+    "Witch": {
+     "name": "Spell and Minion Damage",
+     "name_es": "Daño de hechizos y esbirros",
+     "name_pt": "Dano Mágico e dos Lacaios",
+     "name_fr": "Dégâts des Sorts et des Créatures",
+     "name_de": "Zauber- und Kreaturenschaden",
+     "name_ru": "Урон от чар и приспешников",
+     "name_ja": "スペルダメージおよびミニオンダメージ",
+     "name_ko": "주문 및 소환수 피해",
+     "name_th": "ความเสียหายเวทและมิเนียน",
+     "name_zh": "法術和召喚物傷害",
+     "name_tr": "Büyü ve Minyon Hasarı",
+     "id": "spell_and_minion_damage6",
+     "stats": {
+      "spell_damage_+%": 8,
+      "minion_damage_+%": 8
+     },
+     "grants_skill": null,
+     "icon": "Art/2DArt/SkillIcons/passives/miniondamageBlue.dds"
+    }
+   }
   },
   "51968": {
    "name": "Elemental Ailment Chance",
@@ -82167,7 +83966,28 @@
    "x": -813,
    "y": -3752,
    "group": 983,
-   "orbit": 3
+   "orbit": 3,
+   "classes": {
+    "Witch": {
+     "name": "Physical Damage",
+     "name_es": "Daño físico",
+     "name_pt": "Dano Físico",
+     "name_fr": "Dégâts physiques",
+     "name_de": "Physischer Schaden",
+     "name_ru": "Физический урон",
+     "name_ja": "物理ダメージ",
+     "name_ko": "물리 피해",
+     "name_th": "กายภาพ - ความเสียหาย",
+     "name_zh": "物理傷害",
+     "name_tr": "Fiziksel Hasar",
+     "id": "physical_witch1",
+     "stats": {
+      "physical_damage_+%": 12
+     },
+     "grants_skill": null,
+     "icon": "Art/2DArt/SkillIcons/WitchBoneStorm.dds"
+    }
+   }
   },
   "51335": {
    "name": "Affliction Enforcer",
@@ -82199,7 +84019,29 @@
    "x": -656,
    "y": -3930,
    "group": 983,
-   "orbit": 7
+   "orbit": 7,
+   "classes": {
+    "Witch": {
+     "name": "Jagged Shards",
+     "name_es": "Esquirlas irregulares",
+     "name_pt": "Estilhaços Pontiagudos",
+     "name_fr": "Éclats tranchants",
+     "name_de": "Gezackte Scherben",
+     "name_ru": "Зазубренные осколки",
+     "name_ja": "ギザギザの破片",
+     "name_ko": "삐죽삐죽한 파편",
+     "name_th": "Jagged Shards",
+     "name_zh": "鋸齒碎片",
+     "name_tr": "Sivri Parçalar",
+     "id": "physical_witch4_",
+     "stats": {
+      "physical_damage_+%": 20,
+      "non_skill_base_all_damage_%_to_gain_as_physical": 5
+     },
+     "grants_skill": null,
+     "icon": "Art/2DArt/SkillIcons/WitchBoneStorm.dds"
+    }
+   }
   },
   "64046": {
    "name": "Principal Infusion",
@@ -82230,7 +84072,29 @@
    "x": -301,
    "y": -3930,
    "group": 983,
-   "orbit": 7
+   "orbit": 7,
+   "classes": {
+    "Witch": {
+     "name": "Entropy",
+     "name_es": "Entropía",
+     "name_pt": "Entropia",
+     "name_fr": "Désordre",
+     "name_de": "Entropie",
+     "name_ru": "Энтропия",
+     "name_ja": "エントロピー",
+     "name_ko": "엔트로피",
+     "name_th": "Entropy",
+     "name_zh": "亂世",
+     "name_tr": "Entropi",
+     "id": "chaos_witch4",
+     "stats": {
+      "chaos_damage_+%": 20,
+      "skill_effect_duration_+%": 18
+     },
+     "grants_skill": null,
+     "icon": "Art/2DArt/SkillIcons/passives/ChaosDamagenode.dds"
+    }
+   }
   },
   "45522": {
    "name": "Infused Spell Damage",
@@ -82260,7 +84124,28 @@
    "x": -143,
    "y": -3752,
    "group": 983,
-   "orbit": 3
+   "orbit": 3,
+   "classes": {
+    "Witch": {
+     "name": "Chaos Damage",
+     "name_es": "Daño de caos",
+     "name_pt": "Dano de Caos",
+     "name_fr": "Dégâts de chaos",
+     "name_de": "Chaosschaden",
+     "name_ru": "Урон хаосом",
+     "name_ja": "混沌ダメージ",
+     "name_ko": "카오스 피해",
+     "name_th": "เคออส - ความเสียหาย",
+     "name_zh": "混沌傷害",
+     "name_tr": "Kaos Hasarı",
+     "id": "chaos_witch1",
+     "stats": {
+      "chaos_damage_+%": 10
+     },
+     "grants_skill": null,
+     "icon": "Art/2DArt/SkillIcons/passives/ChaosDamagenode.dds"
+    }
+   }
   },
   "58362": {
    "name": "Elemental Ailment Chance",
@@ -82292,7 +84177,28 @@
    "x": -606,
    "y": -4228,
    "group": 983,
-   "orbit": 4
+   "orbit": 4,
+   "classes": {
+    "Witch": {
+     "name": "Physical Damage",
+     "name_es": "Daño físico",
+     "name_pt": "Dano Físico",
+     "name_fr": "Dégâts physiques",
+     "name_de": "Physischer Schaden",
+     "name_ru": "Физический урон",
+     "name_ja": "物理ダメージ",
+     "name_ko": "물리 피해",
+     "name_th": "กายภาพ - ความเสียหาย",
+     "name_zh": "物理傷害",
+     "name_tr": "Fiziksel Hasar",
+     "id": "witch_start1",
+     "stats": {
+      "physical_damage_+%": 10
+     },
+     "grants_skill": null,
+     "icon": "Art/2DArt/SkillIcons/WitchBoneStorm.dds"
+    }
+   }
   },
   "10192": {
    "name": "Elemental Damage",
@@ -82322,7 +84228,28 @@
    "x": -478,
    "y": -4087,
    "group": 983,
-   "orbit": 3
+   "orbit": 3,
+   "classes": {
+    "Witch": {
+     "name": "Minion Damage",
+     "name_es": "Daño de esbirros",
+     "name_pt": "Dano dos Lacaios",
+     "name_fr": "Dégâts des Créatures",
+     "name_de": "Kreaturenschaden",
+     "name_ru": "Урон приспешников",
+     "name_ja": "ミニオンダメージ",
+     "name_ko": "소환수 피해",
+     "name_th": "มิเนียน - ความเสียหาย",
+     "name_zh": "召喚物傷害",
+     "name_tr": "Minyon Hasarı",
+     "id": "witch_start2",
+     "stats": {
+      "minion_damage_+%": 10
+     },
+     "grants_skill": null,
+     "icon": "Art/2DArt/SkillIcons/passives/miniondamageBlue.dds"
+    }
+   }
   },
   "55909": {
    "name": "Infused Spell Damage",
@@ -82352,7 +84279,28 @@
    "x": -351,
    "y": -4228,
    "group": 983,
-   "orbit": 4
+   "orbit": 4,
+   "classes": {
+    "Witch": {
+     "name": "Chaos Damage",
+     "name_es": "Daño de caos",
+     "name_pt": "Dano de Caos",
+     "name_fr": "Dégâts de chaos",
+     "name_de": "Chaosschaden",
+     "name_ru": "Урон хаосом",
+     "name_ja": "混沌ダメージ",
+     "name_ko": "카오스 피해",
+     "name_th": "เคออส - ความเสียหาย",
+     "name_zh": "混沌傷害",
+     "name_tr": "Kaos Hasarı",
+     "id": "witch_start3",
+     "stats": {
+      "chaos_damage_+%": 10
+     },
+     "grants_skill": null,
+     "icon": "Art/2DArt/SkillIcons/passives/ChaosDamagenode.dds"
+    }
+   }
   },
   "56935": {
    "name": "Attribute",
@@ -83023,7 +84971,28 @@
    "x": -218,
    "y": -2616,
    "group": 994,
-   "orbit": 2
+   "orbit": 2,
+   "classes": {
+    "Witch": {
+     "name": "Minion Life",
+     "name_es": "Vida de esbirros",
+     "name_pt": "Vida de Lacaios",
+     "name_fr": "Vie des Créatures",
+     "name_de": "Kreaturenleben",
+     "name_ru": "Здоровье приспешников",
+     "name_ja": "ミニオンライフ",
+     "name_ko": "소환수 생명력",
+     "name_th": "มิเนียน - พลังชีวิต",
+     "name_zh": "召喚物生命",
+     "name_tr": "Minyon Canı",
+     "id": "minion_defence_witch1",
+     "stats": {
+      "minion_maximum_life_+%": 10
+     },
+     "grants_skill": null,
+     "icon": "Art/2DArt/SkillIcons/passives/minionlife.dds"
+    }
+   }
   },
   "6686": {
    "name": "Mana Regeneration",
@@ -83053,7 +85022,28 @@
    "x": -332,
    "y": -2731,
    "group": 994,
-   "orbit": 2
+   "orbit": 2,
+   "classes": {
+    "Witch": {
+     "name": "Minion Life",
+     "name_es": "Vida de esbirros",
+     "name_pt": "Vida de Lacaios",
+     "name_fr": "Vie des Créatures",
+     "name_de": "Kreaturenleben",
+     "name_ru": "Здоровье приспешников",
+     "name_ja": "ミニオンライフ",
+     "name_ko": "소환수 생명력",
+     "name_th": "มิเนียน - พลังชีวิต",
+     "name_zh": "召喚物生命",
+     "name_tr": "Minyon Canı",
+     "id": "minion_defence_witch2__",
+     "stats": {
+      "minion_maximum_life_+%": 10
+     },
+     "grants_skill": null,
+     "icon": "Art/2DArt/SkillIcons/passives/minionlife.dds"
+    }
+   }
   },
   "41965": {
    "name": "Spell Damage",
@@ -83083,7 +85073,29 @@
    "x": -489,
    "y": -2689,
    "group": 994,
-   "orbit": 2
+   "orbit": 2,
+   "classes": {
+    "Witch": {
+     "name": "Spell and Minion Damage",
+     "name_es": "Daño de hechizos y esbirros",
+     "name_pt": "Dano Mágico e dos Lacaios",
+     "name_fr": "Dégâts des Sorts et des Créatures",
+     "name_de": "Zauber- und Kreaturenschaden",
+     "name_ru": "Урон от чар и приспешников",
+     "name_ja": "スペルダメージおよびミニオンダメージ",
+     "name_ko": "주문 및 소환수 피해",
+     "name_th": "ความเสียหายเวทและมิเนียน",
+     "name_zh": "法術和召喚物傷害",
+     "name_tr": "Büyü ve Minyon Hasarı",
+     "id": "spell_and_minion_damage4",
+     "stats": {
+      "spell_damage_+%": 8,
+      "minion_damage_+%": 8
+     },
+     "grants_skill": null,
+     "icon": "Art/2DArt/SkillIcons/passives/miniondamageBlue.dds"
+    }
+   }
   },
   "1755": {
    "name": "Spell Damage",
@@ -83113,7 +85125,29 @@
    "x": -531,
    "y": -2532,
    "group": 994,
-   "orbit": 2
+   "orbit": 2,
+   "classes": {
+    "Witch": {
+     "name": "Spell and Minion Damage",
+     "name_es": "Daño de hechizos y esbirros",
+     "name_pt": "Dano Mágico e dos Lacaios",
+     "name_fr": "Dégâts des Sorts et des Créatures",
+     "name_de": "Zauber- und Kreaturenschaden",
+     "name_ru": "Урон от чар и приспешников",
+     "name_ja": "スペルダメージおよびミニオンダメージ",
+     "name_ko": "주문 및 소환수 피해",
+     "name_th": "ความเสียหายเวทและมิเนียน",
+     "name_zh": "法術和召喚物傷害",
+     "name_tr": "Büyü ve Minyon Hasarı",
+     "id": "spell_and_minion_damage3",
+     "stats": {
+      "spell_damage_+%": 8,
+      "minion_damage_+%": 8
+     },
+     "grants_skill": null,
+     "icon": "Art/2DArt/SkillIcons/passives/miniondamageBlue.dds"
+    }
+   }
   },
   "18845": {
    "name": "Spell Damage",
@@ -83144,7 +85178,29 @@
    "x": -309,
    "y": -2332,
    "group": 994,
-   "orbit": 7
+   "orbit": 7,
+   "classes": {
+    "Witch": {
+     "name": "Spell and Minion Damage",
+     "name_es": "Daño de hechizos y esbirros",
+     "name_pt": "Dano Mágico e dos Lacaios",
+     "name_fr": "Dégâts des Sorts et des Créatures",
+     "name_de": "Zauber- und Kreaturenschaden",
+     "name_ru": "Урон от чар и приспешников",
+     "name_ja": "スペルダメージおよびミニオンダメージ",
+     "name_ko": "주문 및 소환수 피해",
+     "name_th": "ความเสียหายเวทและมิเนียน",
+     "name_zh": "法術和召喚物傷害",
+     "name_tr": "Büyü ve Minyon Hasarı",
+     "id": "spell_and_minion_damage2",
+     "stats": {
+      "spell_damage_+%": 10,
+      "minion_damage_+%": 10
+     },
+     "grants_skill": null,
+     "icon": "Art/2DArt/SkillIcons/passives/miniondamageBlue.dds"
+    }
+   }
   },
   "64768": {
    "name": "Goddess of Justice",
@@ -84420,7 +86476,51 @@
    "x": 436,
    "y": 2764,
    "group": 1007,
-   "orbit": 5
+   "orbit": 5,
+   "classes": {
+    "Duelist": {
+     "name": "Guts and Glory",
+     "name_es": "Agallas y gloria",
+     "name_pt": "Tripas e Glória",
+     "name_fr": "Cran et Gloire",
+     "name_de": "Tapferkeit und Ruhm",
+     "name_ru": "Кишки и слава",
+     "name_ja": "根性と栄光",
+     "name_ko": "배짱과 영광",
+     "name_th": "Guts and Glory",
+     "name_zh": "勇氣和榮耀",
+     "name_tr": "Yüreklilik ve Görkem",
+     "id": "duelist_class_start5",
+     "stats": {
+      "attack_damage_+%": 15,
+      "damage_+%_if_enemy_killed_recently": 10,
+      "base_strength_and_dexterity": 5
+     },
+     "grants_skill": null,
+     "icon": "Art/2DArt/SkillIcons/passives/recklessabandon.dds"
+    },
+    "Mercenary": {
+     "name": "Remorseless",
+     "name_es": "Sin remordimientos",
+     "name_pt": "Sem Piedade",
+     "name_fr": "Sans remords",
+     "name_de": "Reuelos",
+     "name_ru": "Беспощадный",
+     "name_ja": "一片の悔いなし",
+     "name_ko": "무정",
+     "name_th": "Remorseless",
+     "name_zh": "殘酷無情",
+     "name_tr": "Merhametsiz",
+     "id": "mercenary_class_start23_",
+     "stats": {
+      "projectile_damage_+%": 15,
+      "hit_damage_stun_multiplier_+%_vs_enemies_at_close_range": 30,
+      "base_strength_and_dexterity": 5
+     },
+     "grants_skill": null,
+     "icon": "Art/2DArt/SkillIcons/passives/newnewattackspeed.dds"
+    }
+   }
   },
   "2455": {
    "name": "Projectile Damage",
@@ -84450,7 +86550,47 @@
    "x": 339,
    "y": 2213,
    "group": 1007,
-   "orbit": 5
+   "orbit": 5,
+   "classes": {
+    "Duelist": {
+     "name": "Attack Damage",
+     "name_es": "Daño de ataques",
+     "name_pt": "Dano de Ataque",
+     "name_fr": "Dégâts d'attaque",
+     "name_de": "Angriffsschaden",
+     "name_ru": "Урон от атак",
+     "name_ja": "アタックダメージ",
+     "name_ko": "공격 피해",
+     "name_th": "โจมตี - ความเสียหาย",
+     "name_zh": "攻擊傷害",
+     "name_tr": "Saldırı Hasarı",
+     "id": "duelist_class_start2",
+     "stats": {
+      "attack_damage_+%": 8
+     },
+     "grants_skill": null,
+     "icon": "Art/2DArt/SkillIcons/passives/DexterityAttackDamageNode.dds"
+    },
+    "Mercenary": {
+     "name": "Projectile Damage",
+     "name_es": "Daño de proyectiles",
+     "name_pt": "Dano de Projétil",
+     "name_fr": "Dégâts des projectiles",
+     "name_de": "Projektilschaden",
+     "name_ru": "Урон снарядами",
+     "name_ja": "投射物ダメージ",
+     "name_ko": "투사체 피해",
+     "name_th": "โพรเจกไทล์ - ความเสียหาย",
+     "name_zh": "投射物傷害",
+     "name_tr": "Atış Hasarı",
+     "id": "mercenary_class_start18",
+     "stats": {
+      "projectile_damage_+%": 8
+     },
+     "grants_skill": null,
+     "icon": "Art/2DArt/SkillIcons/passives/projectilespeed.dds"
+    }
+   }
   },
   "48588": {
    "name": "Projectile Damage",
@@ -84480,7 +86620,47 @@
    "x": 419,
    "y": 2366,
    "group": 1007,
-   "orbit": 5
+   "orbit": 5,
+   "classes": {
+    "Duelist": {
+     "name": "Attack Damage",
+     "name_es": "Daño de ataques",
+     "name_pt": "Dano de Ataque",
+     "name_fr": "Dégâts d'attaque",
+     "name_de": "Angriffsschaden",
+     "name_ru": "Урон от атак",
+     "name_ja": "アタックダメージ",
+     "name_ko": "공격 피해",
+     "name_th": "โจมตี - ความเสียหาย",
+     "name_zh": "攻擊傷害",
+     "name_tr": "Saldırı Hasarı",
+     "id": "duelist_class_start3",
+     "stats": {
+      "attack_damage_+%": 8
+     },
+     "grants_skill": null,
+     "icon": "Art/2DArt/SkillIcons/passives/DexterityAttackDamageNode.dds"
+    },
+    "Mercenary": {
+     "name": "Projectile Damage",
+     "name_es": "Daño de proyectiles",
+     "name_pt": "Dano de Projétil",
+     "name_fr": "Dégâts des projectiles",
+     "name_de": "Projektilschaden",
+     "name_ru": "Урон снарядами",
+     "name_ja": "投射物ダメージ",
+     "name_ko": "투사체 피해",
+     "name_th": "โพรเจกไทล์ - ความเสียหาย",
+     "name_zh": "投射物傷害",
+     "name_tr": "Atış Hasarı",
+     "id": "mercenary_class_start19",
+     "stats": {
+      "projectile_damage_+%": 8
+     },
+     "grants_skill": null,
+     "icon": "Art/2DArt/SkillIcons/passives/projectilespeed.dds"
+    }
+   }
   },
   "13081": {
    "name": "Projectile Damage",
@@ -84511,7 +86691,47 @@
    "x": 456,
    "y": 2535,
    "group": 1007,
-   "orbit": 5
+   "orbit": 5,
+   "classes": {
+    "Duelist": {
+     "name": "Attack Damage",
+     "name_es": "Daño de ataques",
+     "name_pt": "Dano de Ataque",
+     "name_fr": "Dégâts d'attaque",
+     "name_de": "Angriffsschaden",
+     "name_ru": "Урон от атак",
+     "name_ja": "アタックダメージ",
+     "name_ko": "공격 피해",
+     "name_th": "โจมตี - ความเสียหาย",
+     "name_zh": "攻擊傷害",
+     "name_tr": "Saldırı Hasarı",
+     "id": "duelist_class_start4",
+     "stats": {
+      "attack_damage_+%": 10
+     },
+     "grants_skill": null,
+     "icon": "Art/2DArt/SkillIcons/passives/DexterityAttackDamageNode.dds"
+    },
+    "Mercenary": {
+     "name": "Projectile Damage",
+     "name_es": "Daño de proyectiles",
+     "name_pt": "Dano de Projétil",
+     "name_fr": "Dégâts des projectiles",
+     "name_de": "Projektilschaden",
+     "name_ru": "Урон снарядами",
+     "name_ja": "投射物ダメージ",
+     "name_ko": "투사체 피해",
+     "name_th": "โพรเจกไทล์ - ความเสียหาย",
+     "name_zh": "投射物傷害",
+     "name_tr": "Atış Hasarı",
+     "id": "mercenary_class_start20",
+     "stats": {
+      "projectile_damage_+%": 10
+     },
+     "grants_skill": null,
+     "icon": "Art/2DArt/SkillIcons/passives/projectilespeed.dds"
+    }
+   }
   },
   "38270": {
    "name": "Lightning Damage",
@@ -84572,7 +86792,48 @@
    "x": 137,
    "y": 3533,
    "group": 1009,
-   "orbit": 3
+   "orbit": 3,
+   "classes": {
+    "Duelist": {
+     "name": "Block and Parry Debuff Magnitude",
+     "name_es": "Bloqueo y magnitud del efecto nocivo parado",
+     "name_pt": "Bloqueio e Intensidade de Penalidade de Aparo",
+     "name_fr": "Blocage",
+     "name_de": "Block- und Parier-Schwächungsmagnitude",
+     "name_ru": "Блок сила эффекта парирования",
+     "name_ja": "ブロックおよびパリィのデバフ強度",
+     "name_ko": "막기 및 흘려보내기 디버프 강도",
+     "name_th": "บล็อคและจำนวนค่าดีบัฟแพรี่",
+     "name_zh": "格擋和招架減益效果幅度",
+     "name_tr": "Engelleme ve Savuşturma Zayıflatma Etki Gücü",
+     "id": "duelist_class_start10",
+     "stats": {
+      "block_chance_+%": 3,
+      "parried_magnitude_+%": 5
+     },
+     "grants_skill": null,
+     "icon": "Art/2DArt/SkillIcons/passives/SwordparryNode.dds"
+    },
+    "Mercenary": {
+     "name": "Cooldown Recovery Rate",
+     "name_es": "Velocidad de recuperación del enfriamiento",
+     "name_pt": "Velocidade de Recarga",
+     "name_fr": "Vitesse de recharge",
+     "name_de": "Abklingzeit-Rate",
+     "name_ru": "Ускорение перезарядки",
+     "name_ja": "クールダウン解消レート",
+     "name_ko": "재사용 대기시간 회복 속도",
+     "name_th": "คูลดาวน์ - ความเร็วในการฟื้นฟู",
+     "name_zh": "冷卻時間恢復率",
+     "name_tr": "Bekleme Süresi Yenilenme Hızı",
+     "id": "mercenary_class_start24",
+     "stats": {
+      "base_cooldown_speed_+%": 5
+     },
+     "grants_skill": null,
+     "icon": "Art/2DArt/SkillIcons/passives/GreenAttackSmallPassive.dds"
+    }
+   }
   },
   "14572": {
    "name": "Cooldown Recovery Rate",
@@ -84602,7 +86863,48 @@
    "x": 137,
    "y": 3868,
    "group": 1009,
-   "orbit": 3
+   "orbit": 3,
+   "classes": {
+    "Duelist": {
+     "name": "Block and Parry Debuff Magnitude",
+     "name_es": "Bloqueo y magnitud del efecto nocivo parado",
+     "name_pt": "Bloqueio e Intensidade de Penalidade de Aparo",
+     "name_fr": "Blocage",
+     "name_de": "Block- und Parier-Schwächungsmagnitude",
+     "name_ru": "Блок сила эффекта парирования",
+     "name_ja": "ブロックおよびパリィのデバフ強度",
+     "name_ko": "막기 및 흘려보내기 디버프 강도",
+     "name_th": "บล็อคและจำนวนค่าดีบัฟแพรี่",
+     "name_zh": "格擋和招架減益效果幅度",
+     "name_tr": "Engelleme ve Savuşturma Zayıflatma Etki Gücü",
+     "id": "duelist_class_start11",
+     "stats": {
+      "block_chance_+%": 3,
+      "parried_magnitude_+%": 5
+     },
+     "grants_skill": null,
+     "icon": "Art/2DArt/SkillIcons/passives/SwordparryNode.dds"
+    },
+    "Mercenary": {
+     "name": "Cooldown Recovery Rate",
+     "name_es": "Velocidad de recuperación del enfriamiento",
+     "name_pt": "Velocidade de Recarga",
+     "name_fr": "Vitesse de recharge",
+     "name_de": "Abklingzeit-Rate",
+     "name_ru": "Ускорение перезарядки",
+     "name_ja": "クールダウン解消レート",
+     "name_ko": "재사용 대기시간 회복 속도",
+     "name_th": "คูลดาวน์ - ความเร็วในการฟื้นฟู",
+     "name_zh": "冷卻時間恢復率",
+     "name_tr": "Bekleme Süresi Yenilenme Hızı",
+     "id": "mercenary_class_start25",
+     "stats": {
+      "base_cooldown_speed_+%": 5
+     },
+     "grants_skill": null,
+     "icon": "Art/2DArt/SkillIcons/passives/GreenAttackSmallPassive.dds"
+    }
+   }
   },
   "11037": {
    "name": "Volatile Catalyst",
@@ -84633,7 +86935,50 @@
    "x": 182,
    "y": 3700,
    "group": 1009,
-   "orbit": 3
+   "orbit": 3,
+   "classes": {
+    "Duelist": {
+     "name": "Combatant",
+     "name_es": "Combatiente",
+     "name_pt": "Combatente",
+     "name_fr": "Combattant",
+     "name_de": "Kämpfer",
+     "name_ru": "Боец",
+     "name_ja": "戦闘員",
+     "name_ko": "전투원",
+     "name_th": "Combatant",
+     "name_zh": "戰鬥者",
+     "name_tr": "Cengaver",
+     "id": "duelist_class_start12",
+     "stats": {
+      "attack_skills_damage_+%_while_holding_shield": 20,
+      "parried_magnitude_+%": 15,
+      "parry_skill_effect_duration_+%": 15
+     },
+     "grants_skill": null,
+     "icon": "Art/2DArt/SkillIcons/passives/bulwark.dds"
+    },
+    "Mercenary": {
+     "name": "Volatile Catalyst",
+     "name_es": "Catalizador volátil",
+     "name_pt": "Catalisador Volátil",
+     "name_fr": "Catalyseur instable",
+     "name_de": "Explosiver Katalysator",
+     "name_ru": "Нестабильный катализатор",
+     "name_ja": "爆発性の触媒",
+     "name_ko": "폭발성 기폭제",
+     "name_th": "Volatile Catalyst",
+     "name_zh": "易爆催化劑",
+     "name_tr": "Dengesiz Katalizör",
+     "id": "mercenary_class_start26",
+     "stats": {
+      "base_cooldown_speed_+%": 10,
+      "base_skill_area_of_effect_+%": 8
+     },
+     "grants_skill": null,
+     "icon": "Art/2DArt/SkillIcons/ExplosiveGrenade.dds"
+    }
+   }
   },
   "29328": {
    "name": "Ailment Chance",
@@ -84663,7 +87008,47 @@
    "x": -554,
    "y": 3290,
    "group": 1010,
-   "orbit": 4
+   "orbit": 4,
+   "classes": {
+    "Duelist": {
+     "name": "Ailment Chance",
+     "name_es": "Probabilidad de estados alterados",
+     "name_pt": "Chance de Afecções",
+     "name_fr": "Chances d'Altérations",
+     "name_de": "Chance auf Beeinträchtigungen",
+     "name_ru": "Шанс наложения состояний",
+     "name_ja": "状態異常確率",
+     "name_ko": "상태 이상 확률",
+     "name_th": "เจ็บป่วย - โอกาส",
+     "name_zh": "異常狀態機率",
+     "name_tr": "Durum Etkisi Şansı",
+     "id": "duelist_class_start27",
+     "stats": {
+      "ailment_chance_+%": 10
+     },
+     "grants_skill": null,
+     "icon": "Art/2DArt/SkillIcons/passives/PhysicalDamageChaosNode.dds"
+    },
+    "Mercenary": {
+     "name": "Ailment Chance",
+     "name_es": "Probabilidad de estados alterados",
+     "name_pt": "Chance de Afecções",
+     "name_fr": "Chances d'Altérations",
+     "name_de": "Chance auf Beeinträchtigungen",
+     "name_ru": "Шанс наложения состояний",
+     "name_ja": "状態異常確率",
+     "name_ko": "상태 이상 확률",
+     "name_th": "เจ็บป่วย - โอกาส",
+     "name_zh": "異常狀態機率",
+     "name_tr": "Durum Etkisi Şansı",
+     "id": "mercenary_class_start27",
+     "stats": {
+      "ailment_chance_+%": 10
+     },
+     "grants_skill": null,
+     "icon": "Art/2DArt/SkillIcons/passives/PhysicalDamageChaosNode.dds"
+    }
+   }
   },
   "43201": {
    "name": "Ailment Chance",
@@ -84693,7 +87078,47 @@
    "x": -636,
    "y": 3487,
    "group": 1010,
-   "orbit": 4
+   "orbit": 4,
+   "classes": {
+    "Duelist": {
+     "name": "Ailment Chance",
+     "name_es": "Probabilidad de estados alterados",
+     "name_pt": "Chance de Afecções",
+     "name_fr": "Chances d'Altérations",
+     "name_de": "Chance auf Beeinträchtigungen",
+     "name_ru": "Шанс наложения состояний",
+     "name_ja": "状態異常確率",
+     "name_ko": "상태 이상 확률",
+     "name_th": "เจ็บป่วย - โอกาส",
+     "name_zh": "異常狀態機率",
+     "name_tr": "Durum Etkisi Şansı",
+     "id": "duelist_class_start28",
+     "stats": {
+      "ailment_chance_+%": 10
+     },
+     "grants_skill": null,
+     "icon": "Art/2DArt/SkillIcons/passives/PhysicalDamageChaosNode.dds"
+    },
+    "Mercenary": {
+     "name": "Ailment Chance",
+     "name_es": "Probabilidad de estados alterados",
+     "name_pt": "Chance de Afecções",
+     "name_fr": "Chances d'Altérations",
+     "name_de": "Chance auf Beeinträchtigungen",
+     "name_ru": "Шанс наложения состояний",
+     "name_ja": "状態異常確率",
+     "name_ko": "상태 이상 확률",
+     "name_th": "เจ็บป่วย - โอกาส",
+     "name_zh": "異常狀態機率",
+     "name_tr": "Durum Etkisi Şansı",
+     "id": "mercenary_class_start28",
+     "stats": {
+      "ailment_chance_+%": 10
+     },
+     "grants_skill": null,
+     "icon": "Art/2DArt/SkillIcons/passives/PhysicalDamageChaosNode.dds"
+    }
+   }
   },
   "43383": {
    "name": "Exposed Wounds",
@@ -84724,7 +87149,49 @@
    "x": -627,
    "y": 3700,
    "group": 1010,
-   "orbit": 4
+   "orbit": 4,
+   "classes": {
+    "Duelist": {
+     "name": "Exposed Wounds",
+     "name_es": "Heridas expuestas",
+     "name_pt": "Feridas Expostas",
+     "name_fr": "Plaies exposées",
+     "name_de": "Offene Wunden",
+     "name_ru": "Открытые раны",
+     "name_ja": "開いた傷口",
+     "name_ko": "노출된 상처",
+     "name_th": "Exposed Wounds",
+     "name_zh": "暴露傷口",
+     "name_tr": "Açık Yaralar",
+     "id": "duelist_class_start30_",
+     "stats": {
+      "ailment_chance_+%": 15,
+      "armour_break_amount_+%_vs_enemies_affected_by_ailments": 30
+     },
+     "grants_skill": null,
+     "icon": "Art/2DArt/SkillIcons/passives/PhysicalDamageChaosNode.dds"
+    },
+    "Mercenary": {
+     "name": "Exposed Wounds",
+     "name_es": "Heridas expuestas",
+     "name_pt": "Feridas Expostas",
+     "name_fr": "Plaies exposées",
+     "name_de": "Offene Wunden",
+     "name_ru": "Открытые раны",
+     "name_ja": "開いた傷口",
+     "name_ko": "노출된 상처",
+     "name_th": "Exposed Wounds",
+     "name_zh": "暴露傷口",
+     "name_tr": "Açık Yaralar",
+     "id": "mercenary_class_start30",
+     "stats": {
+      "ailment_chance_+%": 15,
+      "armour_break_amount_+%_vs_enemies_affected_by_ailments": 30
+     },
+     "grants_skill": null,
+     "icon": "Art/2DArt/SkillIcons/passives/PhysicalDamageChaosNode.dds"
+    }
+   }
   },
   "37450": {
    "name": "Ailment Chance",
@@ -84754,7 +87221,47 @@
    "x": -528,
    "y": 3890,
    "group": 1010,
-   "orbit": 4
+   "orbit": 4,
+   "classes": {
+    "Duelist": {
+     "name": "Ailment Chance",
+     "name_es": "Probabilidad de estados alterados",
+     "name_pt": "Chance de Afecções",
+     "name_fr": "Chances d'Altérations",
+     "name_de": "Chance auf Beeinträchtigungen",
+     "name_ru": "Шанс наложения состояний",
+     "name_ja": "状態異常確率",
+     "name_ko": "상태 이상 확률",
+     "name_th": "เจ็บป่วย - โอกาส",
+     "name_zh": "異常狀態機率",
+     "name_tr": "Durum Etkisi Şansı",
+     "id": "duelist_class_start29",
+     "stats": {
+      "ailment_chance_+%": 10
+     },
+     "grants_skill": null,
+     "icon": "Art/2DArt/SkillIcons/passives/PhysicalDamageChaosNode.dds"
+    },
+    "Mercenary": {
+     "name": "Ailment Chance",
+     "name_es": "Probabilidad de estados alterados",
+     "name_pt": "Chance de Afecções",
+     "name_fr": "Chances d'Altérations",
+     "name_de": "Chance auf Beeinträchtigungen",
+     "name_ru": "Шанс наложения состояний",
+     "name_ja": "状態異常確率",
+     "name_ko": "상태 이상 확률",
+     "name_th": "เจ็บป่วย - โอกาส",
+     "name_zh": "異常狀態機率",
+     "name_tr": "Durum Etkisi Şansı",
+     "id": "mercenary_class_start29",
+     "stats": {
+      "ailment_chance_+%": 10
+     },
+     "grants_skill": null,
+     "icon": "Art/2DArt/SkillIcons/passives/PhysicalDamageChaosNode.dds"
+    }
+   }
   },
   "59779": {
    "name": "Armour and Evasion",
@@ -84787,7 +87294,49 @@
    "x": -133,
    "y": 1690,
    "group": 1011,
-   "orbit": 0
+   "orbit": 0,
+   "classes": {
+    "Duelist": {
+     "name": "Armour and Evasion",
+     "name_es": "Armadura y evasión",
+     "name_pt": "Armadura e Evasão",
+     "name_fr": "Armure et Évasion",
+     "name_de": "Rüstung und Ausweichen",
+     "name_ru": "Броня и уклонение",
+     "name_ja": "アーマーおよび回避力",
+     "name_ko": "방어도 및 회피",
+     "name_th": "ค่าเกราะและการหลบหลีก",
+     "name_zh": "護甲和閃避",
+     "name_tr": "Zırh ve Kaçınma",
+     "id": "duelist_class_start21_",
+     "stats": {
+      "base_physical_damage_reduction_rating": 10,
+      "base_evasion_rating": 8
+     },
+     "grants_skill": null,
+     "icon": "Art/2DArt/SkillIcons/passives/ArmourAndEvasionNode.dds"
+    },
+    "Mercenary": {
+     "name": "Armour and Evasion",
+     "name_es": "Armadura y evasión",
+     "name_pt": "Armadura e Evasão",
+     "name_fr": "Armure et Évasion",
+     "name_de": "Rüstung und Ausweichen",
+     "name_ru": "Броня и уклонение",
+     "name_ja": "アーマーおよび回避力",
+     "name_ko": "방어도 및 회피",
+     "name_th": "ค่าเกราะและการหลบหลีก",
+     "name_zh": "護甲和閃避",
+     "name_tr": "Zırh ve Kaçınma",
+     "id": "mercenary_class_start2",
+     "stats": {
+      "base_physical_damage_reduction_rating": 10,
+      "base_evasion_rating": 8
+     },
+     "grants_skill": null,
+     "icon": "Art/2DArt/SkillIcons/passives/ArmourAndEvasionNode.dds"
+    }
+   }
   },
   "52006": {
    "name": "Esteemed Mentor",
@@ -87204,7 +89753,47 @@
    "x": -138,
    "y": 2337,
    "group": 1039,
-   "orbit": 2
+   "orbit": 2,
+   "classes": {
+    "Duelist": {
+     "name": "Attack Speed",
+     "name_es": "Velocidad de ataque",
+     "name_pt": "Velocidade de Ataque",
+     "name_fr": "Vitesse d'attaque",
+     "name_de": "Angriffsgeschwindigkeit",
+     "name_ru": "Скорость атаки",
+     "name_ja": "アタックスピード",
+     "name_ko": "공격 속도",
+     "name_th": "โจมตี  - ความเร็ว",
+     "name_zh": "攻擊速度",
+     "name_tr": "Saldırı Hızı",
+     "id": "duelist_class_start17",
+     "stats": {
+      "attack_speed_+%": 3
+     },
+     "grants_skill": null,
+     "icon": "Art/2DArt/SkillIcons/passives/attackspeed.dds"
+    },
+    "Mercenary": {
+     "name": "Attack Speed",
+     "name_es": "Velocidad de ataque",
+     "name_pt": "Velocidade de Ataque",
+     "name_fr": "Vitesse d'attaque",
+     "name_de": "Angriffsgeschwindigkeit",
+     "name_ru": "Скорость атаки",
+     "name_ja": "アタックスピード",
+     "name_ko": "공격 속도",
+     "name_th": "โจมตี  - ความเร็ว",
+     "name_zh": "攻擊速度",
+     "name_tr": "Saldırı Hızı",
+     "id": "mercenary_class_start11_",
+     "stats": {
+      "attack_speed_+%": 3
+     },
+     "grants_skill": null,
+     "icon": "Art/2DArt/SkillIcons/passives/attackspeed.dds"
+    }
+   }
   },
   "14254": {
    "name": "Attack Speed",
@@ -87234,7 +89823,47 @@
    "x": 142,
    "y": 2337,
    "group": 1039,
-   "orbit": 2
+   "orbit": 2,
+   "classes": {
+    "Duelist": {
+     "name": "Attack Speed",
+     "name_es": "Velocidad de ataque",
+     "name_pt": "Velocidade de Ataque",
+     "name_fr": "Vitesse d'attaque",
+     "name_de": "Angriffsgeschwindigkeit",
+     "name_ru": "Скорость атаки",
+     "name_ja": "アタックスピード",
+     "name_ko": "공격 속도",
+     "name_th": "โจมตี  - ความเร็ว",
+     "name_zh": "攻擊速度",
+     "name_tr": "Saldırı Hızı",
+     "id": "duelist_class_start19",
+     "stats": {
+      "attack_speed_+%": 3
+     },
+     "grants_skill": null,
+     "icon": "Art/2DArt/SkillIcons/passives/attackspeed.dds"
+    },
+    "Mercenary": {
+     "name": "Attack Speed",
+     "name_es": "Velocidad de ataque",
+     "name_pt": "Velocidade de Ataque",
+     "name_fr": "Vitesse d'attaque",
+     "name_de": "Angriffsgeschwindigkeit",
+     "name_ru": "Скорость атаки",
+     "name_ja": "アタックスピード",
+     "name_ko": "공격 속도",
+     "name_th": "โจมตี  - ความเร็ว",
+     "name_zh": "攻擊速度",
+     "name_tr": "Saldırı Hızı",
+     "id": "mercenary_class_start13",
+     "stats": {
+      "attack_speed_+%": 3
+     },
+     "grants_skill": null,
+     "icon": "Art/2DArt/SkillIcons/passives/attackspeed.dds"
+    }
+   }
   },
   "97": {
    "name": "Attack Speed",
@@ -87266,7 +89895,47 @@
    "x": 2,
    "y": 2256,
    "group": 1039,
-   "orbit": 2
+   "orbit": 2,
+   "classes": {
+    "Duelist": {
+     "name": "Attack Speed",
+     "name_es": "Velocidad de ataque",
+     "name_pt": "Velocidade de Ataque",
+     "name_fr": "Vitesse d'attaque",
+     "name_de": "Angriffsgeschwindigkeit",
+     "name_ru": "Скорость атаки",
+     "name_ja": "アタックスピード",
+     "name_ko": "공격 속도",
+     "name_th": "โจมตี  - ความเร็ว",
+     "name_zh": "攻擊速度",
+     "name_tr": "Saldırı Hızı",
+     "id": "duelist_class_start18",
+     "stats": {
+      "attack_speed_+%": 3
+     },
+     "grants_skill": null,
+     "icon": "Art/2DArt/SkillIcons/passives/attackspeed.dds"
+    },
+    "Mercenary": {
+     "name": "Attack Speed",
+     "name_es": "Velocidad de ataque",
+     "name_pt": "Velocidade de Ataque",
+     "name_fr": "Vitesse d'attaque",
+     "name_de": "Angriffsgeschwindigkeit",
+     "name_ru": "Скорость атаки",
+     "name_ja": "アタックスピード",
+     "name_ko": "공격 속도",
+     "name_th": "โจมตี  - ความเร็ว",
+     "name_zh": "攻擊速度",
+     "name_tr": "Saldırı Hızı",
+     "id": "mercenary_class_start12",
+     "stats": {
+      "attack_speed_+%": 3
+     },
+     "grants_skill": null,
+     "icon": "Art/2DArt/SkillIcons/passives/attackspeed.dds"
+    }
+   }
   },
   "47150": {
    "name": "Armour and Evasion",
@@ -87296,7 +89965,47 @@
    "x": -138,
    "y": 2911,
    "group": 1040,
-   "orbit": 2
+   "orbit": 2,
+   "classes": {
+    "Duelist": {
+     "name": "Stun Threshold",
+     "name_es": "Umbral de aturdimiento",
+     "name_pt": "Resistência-limite a Atordoamento",
+     "name_fr": "Seuil d'Étourdissement",
+     "name_de": "Betäubungsschwelle",
+     "name_ru": "Порог оглушения",
+     "name_ja": "スタン閾値",
+     "name_ko": "기절 한계치",
+     "name_th": "ความยากในการติดสตัน",
+     "name_zh": "暈眩門檻",
+     "name_tr": "Sersemletme Eşiği",
+     "id": "duelist_class_start7",
+     "stats": {
+      "stun_threshold_+%": 12
+     },
+     "grants_skill": null,
+     "icon": "Art/2DArt/SkillIcons/passives/life1.dds"
+    },
+    "Mercenary": {
+     "name": "Armour and Evasion",
+     "name_es": "Armadura y evasión",
+     "name_pt": "Armadura e Evasão",
+     "name_fr": "Armure et Évasion",
+     "name_de": "Rüstung und Ausweichen",
+     "name_ru": "Броня и уклонение",
+     "name_ja": "アーマーおよび回避力",
+     "name_ko": "방어도 및 회피",
+     "name_th": "ค่าเกราะและการหลบหลีก",
+     "name_zh": "護甲和閃避",
+     "name_tr": "Zırh ve Kaçınma",
+     "id": "mercenary_class_start5",
+     "stats": {
+      "evasion_and_physical_damage_reduction_rating_+%": 12
+     },
+     "grants_skill": null,
+     "icon": "Art/2DArt/SkillIcons/passives/ArmourAndEvasionNode.dds"
+    }
+   }
   },
   "38779": {
    "name": "Armour and Evasion",
@@ -87326,7 +90035,47 @@
    "x": 142,
    "y": 2911,
    "group": 1040,
-   "orbit": 2
+   "orbit": 2,
+   "classes": {
+    "Duelist": {
+     "name": "Stun Threshold",
+     "name_es": "Umbral de aturdimiento",
+     "name_pt": "Resistência-limite a Atordoamento",
+     "name_fr": "Seuil d'Étourdissement",
+     "name_de": "Betäubungsschwelle",
+     "name_ru": "Порог оглушения",
+     "name_ja": "スタン閾値",
+     "name_ko": "기절 한계치",
+     "name_th": "ความยากในการติดสตัน",
+     "name_zh": "暈眩門檻",
+     "name_tr": "Sersemletme Eşiği",
+     "id": "duelist_class_start8",
+     "stats": {
+      "stun_threshold_+%": 12
+     },
+     "grants_skill": null,
+     "icon": "Art/2DArt/SkillIcons/passives/life1.dds"
+    },
+    "Mercenary": {
+     "name": "Armour and Evasion",
+     "name_es": "Armadura y evasión",
+     "name_pt": "Armadura e Evasão",
+     "name_fr": "Armure et Évasion",
+     "name_de": "Rüstung und Ausweichen",
+     "name_ru": "Броня и уклонение",
+     "name_ja": "アーマーおよび回避力",
+     "name_ko": "방어도 및 회피",
+     "name_th": "ค่าเกราะและการหลบหลีก",
+     "name_zh": "護甲和閃避",
+     "name_tr": "Zırh ve Kaçınma",
+     "id": "mercenary_class_start6_",
+     "stats": {
+      "evasion_and_physical_damage_reduction_rating_+%": 12
+     },
+     "grants_skill": null,
+     "icon": "Art/2DArt/SkillIcons/passives/ArmourAndEvasionNode.dds"
+    }
+   }
   },
   "44836": {
    "name": "Feel no Pain",
@@ -87358,6 +90107,49 @@
    "y": 2992,
    "group": 1040,
    "orbit": 2,
+   "classes": {
+    "Duelist": {
+     "name": "Effortless Grace",
+     "name_es": "Gracia sin esfuerzo",
+     "name_pt": "Graça Natural",
+     "name_fr": "Grâce naturelle",
+     "name_de": "Mühelose Anmut",
+     "name_ru": "Непринуждённая грация",
+     "name_ja": "自然体の優美",
+     "name_ko": "수월한 은총",
+     "name_th": "Effortless Grace",
+     "name_zh": "從容優雅",
+     "name_tr": "Zahmetsiz Zarafet",
+     "id": "duelist_class_start9",
+     "stats": {
+      "evasion_rating_+%_if_you_have_hit_an_enemy_recently": 20,
+      "stun_threshold_+%": 20,
+      "base_attack_skill_cost_efficiency_+%": 10
+     },
+     "grants_skill": null,
+     "icon": "Art/2DArt/SkillIcons/passives/newnewattackspeed.dds"
+    },
+    "Mercenary": {
+     "name": "Feel no Pain",
+     "name_es": "No sientes dolor",
+     "name_pt": "Sem Dor",
+     "name_fr": "Insensible à la douleur",
+     "name_de": "Schmerzbefreit",
+     "name_ru": "Не чувствовать боли",
+     "name_ja": "無痛",
+     "name_ko": "고통 무감",
+     "name_th": "Feel no Pain",
+     "name_zh": "不痛不癢",
+     "name_tr": "Acıya Hissiz",
+     "id": "mercenary_class_start7",
+     "stats": {
+      "evasion_and_physical_damage_reduction_rating_+%": 20,
+      "stun_threshold_+%": 20
+     },
+     "grants_skill": null,
+     "icon": "Art/2DArt/SkillIcons/passives/ArmourAndEvasionNode.dds"
+    }
+   },
    "mastery_art": "ArmourEvasion"
   },
   "60191": {
@@ -87629,7 +90421,29 @@
    "x": -139,
    "y": -1695,
    "group": 1044,
-   "orbit": 3
+   "orbit": 3,
+   "classes": {
+    "Witch": {
+     "name": "Spell and Minion Damage",
+     "name_es": "Daño de hechizos y esbirros",
+     "name_pt": "Dano Mágico e dos Lacaios",
+     "name_fr": "Dégâts des Sorts et des Créatures",
+     "name_de": "Zauber- und Kreaturenschaden",
+     "name_ru": "Урон от чар и приспешников",
+     "name_ja": "スペルダメージおよびミニオンダメージ",
+     "name_ko": "주문 및 소환수 피해",
+     "name_th": "ความเสียหายเวทและมิเนียน",
+     "name_zh": "法術和召喚物傷害",
+     "name_tr": "Büyü ve Minyon Hasarı",
+     "id": "spell_and_minion_damage1",
+     "stats": {
+      "spell_damage_+%": 10,
+      "minion_damage_+%": 10
+     },
+     "grants_skill": null,
+     "icon": "Art/2DArt/SkillIcons/passives/miniondamageBlue.dds"
+    }
+   }
   },
   "14460": {
    "name": "Oathsworn",
@@ -87690,7 +90504,47 @@
    "x": 137,
    "y": 1689,
    "group": 1046,
-   "orbit": 0
+   "orbit": 0,
+   "classes": {
+    "Duelist": {
+     "name": "Attack Damage",
+     "name_es": "Daño de ataques",
+     "name_pt": "Dano de Ataque",
+     "name_fr": "Dégâts d'attaque",
+     "name_de": "Angriffsschaden",
+     "name_ru": "Урон от атак",
+     "name_ja": "アタックダメージ",
+     "name_ko": "공격 피해",
+     "name_th": "โจมตี - ความเสียหาย",
+     "name_zh": "攻擊傷害",
+     "name_tr": "Saldırı Hasarı",
+     "id": "duelist_class_start1",
+     "stats": {
+      "attack_damage_+%": 10
+     },
+     "grants_skill": null,
+     "icon": "Art/2DArt/SkillIcons/passives/DexterityAttackDamageNode.dds"
+    },
+    "Mercenary": {
+     "name": "Projectile Damage",
+     "name_es": "Daño de proyectiles",
+     "name_pt": "Dano de Projétil",
+     "name_fr": "Dégâts des projectiles",
+     "name_de": "Projektilschaden",
+     "name_ru": "Урон снарядами",
+     "name_ja": "投射物ダメージ",
+     "name_ko": "투사체 피해",
+     "name_th": "โพรเจกไทล์ - ความเสียหาย",
+     "name_zh": "投射物傷害",
+     "name_tr": "Atış Hasarı",
+     "id": "mercenary_class_start17",
+     "stats": {
+      "projectile_damage_+%": 10
+     },
+     "grants_skill": null,
+     "icon": "Art/2DArt/SkillIcons/passives/projectilespeed.dds"
+    }
+   }
   },
   "41210": {
    "name": "Ricochet",
@@ -87721,7 +90575,50 @@
    "x": 626,
    "y": 3700,
    "group": 1047,
-   "orbit": 4
+   "orbit": 4,
+   "classes": {
+    "Duelist": {
+     "name": "Armed to the Teeth",
+     "name_es": "Armado hasta los dientes",
+     "name_pt": "Armado até os Dentes",
+     "name_fr": "Armé jusqu'aux dents",
+     "name_de": "Bis auf die Zähne bewaffnet",
+     "name_ru": "Вооружён до зубов",
+     "name_ja": "完全武装",
+     "name_ko": "완전 무장",
+     "name_th": "Armed to the Teeth",
+     "name_zh": "攻擊傷害和速度",
+     "name_tr": "Tepeden Tırnağa Silahlanmış",
+     "id": "duelist_class_start16",
+     "stats": {
+      "melee_damage_+%": 15,
+      "one_handed_melee_critical_strike_chance_+%": 15,
+      "two_handed_melee_area_of_effect_+%": 15
+     },
+     "grants_skill": null,
+     "icon": "Art/2DArt/SkillIcons/passives/bravado.dds"
+    },
+    "Mercenary": {
+     "name": "Ricochet",
+     "name_es": "Rebote",
+     "name_pt": "Ricochete",
+     "name_fr": "Ricochet",
+     "name_de": "Querschläger",
+     "name_ru": "Рикошет",
+     "name_ja": "跳弾",
+     "name_ko": "튕겨 쏘기",
+     "name_th": "Ricochet",
+     "name_zh": "彈射",
+     "name_tr": "Sekme",
+     "id": "mercenary_class_start21",
+     "stats": {
+      "projectile_damage_+%": 15,
+      "projectile_chance_to_chain_1_extra_time_from_terrain_%": 10
+     },
+     "grants_skill": null,
+     "icon": "Art/2DArt/SkillIcons/passives/ChainingProjectiles.dds"
+    }
+   }
   },
   "43578": {
    "name": "Projectile Damage",
@@ -87751,7 +90648,47 @@
    "x": 528,
    "y": 3890,
    "group": 1047,
-   "orbit": 4
+   "orbit": 4,
+   "classes": {
+    "Duelist": {
+     "name": "Melee Damage",
+     "name_es": "Daño cuerpo a cuerpo",
+     "name_pt": "Dano Corpo a Corpo",
+     "name_fr": "Dégâts de mêlée",
+     "name_de": "Nahkampfschaden",
+     "name_ru": "Урон в ближнем бою",
+     "name_ja": "近接ダメージ",
+     "name_ko": "근접 피해",
+     "name_th": "ประชิด - ความเสียหาย",
+     "name_zh": "近戰傷害",
+     "name_tr": "Yakın Dövüş Hasarı",
+     "id": "duelist_class_start13",
+     "stats": {
+      "melee_damage_+%": 10
+     },
+     "grants_skill": null,
+     "icon": "Art/2DArt/SkillIcons/passives/MeleeAoENode.dds"
+    },
+    "Mercenary": {
+     "name": "Projectile Damage",
+     "name_es": "Daño de proyectiles",
+     "name_pt": "Dano de Projétil",
+     "name_fr": "Dégâts des projectiles",
+     "name_de": "Projektilschaden",
+     "name_ru": "Урон снарядами",
+     "name_ja": "投射物ダメージ",
+     "name_ko": "투사체 피해",
+     "name_th": "โพรเจกไทล์ - ความเสียหาย",
+     "name_zh": "投射物傷害",
+     "name_tr": "Atış Hasarı",
+     "id": "mercenary_class_start14",
+     "stats": {
+      "projectile_damage_+%": 10
+     },
+     "grants_skill": null,
+     "icon": "Art/2DArt/SkillIcons/passives/projectilespeed.dds"
+    }
+   }
   },
   "59028": {
    "name": "Projectile Damage",
@@ -87781,7 +90718,47 @@
    "x": 636,
    "y": 3487,
    "group": 1047,
-   "orbit": 4
+   "orbit": 4,
+   "classes": {
+    "Duelist": {
+     "name": "Melee Damage",
+     "name_es": "Daño cuerpo a cuerpo",
+     "name_pt": "Dano Corpo a Corpo",
+     "name_fr": "Dégâts de mêlée",
+     "name_de": "Nahkampfschaden",
+     "name_ru": "Урон в ближнем бою",
+     "name_ja": "近接ダメージ",
+     "name_ko": "근접 피해",
+     "name_th": "ประชิด - ความเสียหาย",
+     "name_zh": "近戰傷害",
+     "name_tr": "Yakın Dövüş Hasarı",
+     "id": "duelist_class_start14_",
+     "stats": {
+      "melee_damage_+%": 10
+     },
+     "grants_skill": null,
+     "icon": "Art/2DArt/SkillIcons/passives/MeleeAoENode.dds"
+    },
+    "Mercenary": {
+     "name": "Projectile Damage",
+     "name_es": "Daño de proyectiles",
+     "name_pt": "Dano de Projétil",
+     "name_fr": "Dégâts des projectiles",
+     "name_de": "Projektilschaden",
+     "name_ru": "Урон снарядами",
+     "name_ja": "投射物ダメージ",
+     "name_ko": "투사체 피해",
+     "name_th": "โพรเจกไทล์ - ความเสียหาย",
+     "name_zh": "投射物傷害",
+     "name_tr": "Atış Hasarı",
+     "id": "mercenary_class_start15",
+     "stats": {
+      "projectile_damage_+%": 10
+     },
+     "grants_skill": null,
+     "icon": "Art/2DArt/SkillIcons/passives/projectilespeed.dds"
+    }
+   }
   },
   "8092": {
    "name": "Projectile Damage",
@@ -87811,7 +90788,47 @@
    "x": 554,
    "y": 3290,
    "group": 1047,
-   "orbit": 4
+   "orbit": 4,
+   "classes": {
+    "Duelist": {
+     "name": "Melee Damage",
+     "name_es": "Daño cuerpo a cuerpo",
+     "name_pt": "Dano Corpo a Corpo",
+     "name_fr": "Dégâts de mêlée",
+     "name_de": "Nahkampfschaden",
+     "name_ru": "Урон в ближнем бою",
+     "name_ja": "近接ダメージ",
+     "name_ko": "근접 피해",
+     "name_th": "ประชิด - ความเสียหาย",
+     "name_zh": "近戰傷害",
+     "name_tr": "Yakın Dövüş Hasarı",
+     "id": "duelist_class_start15",
+     "stats": {
+      "melee_damage_+%": 10
+     },
+     "grants_skill": null,
+     "icon": "Art/2DArt/SkillIcons/passives/MeleeAoENode.dds"
+    },
+    "Mercenary": {
+     "name": "Projectile Damage",
+     "name_es": "Daño de proyectiles",
+     "name_pt": "Dano de Projétil",
+     "name_fr": "Dégâts des projectiles",
+     "name_de": "Projektilschaden",
+     "name_ru": "Урон снарядами",
+     "name_ja": "投射物ダメージ",
+     "name_ko": "투사체 피해",
+     "name_th": "โพรเจกไทล์ - ความเสียหาย",
+     "name_zh": "投射物傷害",
+     "name_tr": "Atış Hasarı",
+     "id": "mercenary_class_start16",
+     "stats": {
+      "projectile_damage_+%": 10
+     },
+     "grants_skill": null,
+     "icon": "Art/2DArt/SkillIcons/passives/projectilespeed.dds"
+    }
+   }
   },
   "50609": {
    "name": "Hard to Kill",
@@ -87842,7 +90859,49 @@
    "x": -184,
    "y": 3700,
    "group": 1048,
-   "orbit": 3
+   "orbit": 3,
+   "classes": {
+    "Duelist": {
+     "name": "Hard to Kill",
+     "name_es": "Duro de matar",
+     "name_pt": "Duro de Matar",
+     "name_fr": "Difficile à tuer",
+     "name_de": "Schwer zu erledigen",
+     "name_ru": "Неубиваемый",
+     "name_ja": "不死身",
+     "name_ko": "처치 곤란",
+     "name_th": "Hard to Kill",
+     "name_zh": "不易死亡",
+     "name_tr": "Öldürmesi Güç",
+     "id": "duelist_class_start25",
+     "stats": {
+      "life_regeneration_rate_per_minute_%": 45,
+      "flask_life_recovery_rate_+%": 40
+     },
+     "grants_skill": null,
+     "icon": "Art/2DArt/SkillIcons/passives/IncreasedMaximumLifeNotable.dds"
+    },
+    "Mercenary": {
+     "name": "Hard to Kill",
+     "name_es": "Duro de matar",
+     "name_pt": "Duro de Matar",
+     "name_fr": "Difficile à tuer",
+     "name_de": "Schwer zu erledigen",
+     "name_ru": "Неубиваемый",
+     "name_ja": "不死身",
+     "name_ko": "처치 곤란",
+     "name_th": "Hard to Kill",
+     "name_zh": "不易死亡",
+     "name_tr": "Öldürmesi Güç",
+     "id": "mercenary_class_start8",
+     "stats": {
+      "life_regeneration_rate_per_minute_%": 45,
+      "flask_life_recovery_rate_+%": 40
+     },
+     "grants_skill": null,
+     "icon": "Art/2DArt/SkillIcons/passives/IncreasedMaximumLifeNotable.dds"
+    }
+   }
   },
   "14926": {
    "name": "Life Regeneration",
@@ -87872,7 +90931,47 @@
    "x": -139,
    "y": 3533,
    "group": 1048,
-   "orbit": 3
+   "orbit": 3,
+   "classes": {
+    "Duelist": {
+     "name": "Life Regeneration",
+     "name_es": "Regeneración de vida",
+     "name_pt": "Regeneração de Vida",
+     "name_fr": "Régénération de Vie",
+     "name_de": "Lebensregeneration",
+     "name_ru": "Регенерация здоровья",
+     "name_ja": "ライフ自動回復",
+     "name_ko": "생명력 재생",
+     "name_th": "การฟื้นฟูพลังชีวิต",
+     "name_zh": "生命回復",
+     "name_tr": "Can Yenilenmesi",
+     "id": "duelist_class_start24_",
+     "stats": {
+      "life_regeneration_rate_per_minute_%": 12
+     },
+     "grants_skill": null,
+     "icon": "Art/2DArt/SkillIcons/passives/lifepercentage.dds"
+    },
+    "Mercenary": {
+     "name": "Life Regeneration",
+     "name_es": "Regeneración de vida",
+     "name_pt": "Regeneração de Vida",
+     "name_fr": "Régénération de Vie",
+     "name_de": "Lebensregeneration",
+     "name_ru": "Регенерация здоровья",
+     "name_ja": "ライフ自動回復",
+     "name_ko": "생명력 재생",
+     "name_th": "การฟื้นฟูพลังชีวิต",
+     "name_zh": "生命回復",
+     "name_tr": "Can Yenilenmesi",
+     "id": "mercenary_class_start9",
+     "stats": {
+      "life_regeneration_rate_per_minute_%": 12
+     },
+     "grants_skill": null,
+     "icon": "Art/2DArt/SkillIcons/passives/lifepercentage.dds"
+    }
+   }
   },
   "11916": {
    "name": "Life Regeneration",
@@ -87902,7 +91001,47 @@
    "x": -139,
    "y": 3868,
    "group": 1048,
-   "orbit": 3
+   "orbit": 3,
+   "classes": {
+    "Duelist": {
+     "name": "Life Regeneration",
+     "name_es": "Regeneración de vida",
+     "name_pt": "Regeneração de Vida",
+     "name_fr": "Régénération de Vie",
+     "name_de": "Lebensregeneration",
+     "name_ru": "Регенерация здоровья",
+     "name_ja": "ライフ自動回復",
+     "name_ko": "생명력 재생",
+     "name_th": "การฟื้นฟูพลังชีวิต",
+     "name_zh": "生命回復",
+     "name_tr": "Can Yenilenmesi",
+     "id": "duelist_class_start26",
+     "stats": {
+      "life_regeneration_rate_per_minute_%": 12
+     },
+     "grants_skill": null,
+     "icon": "Art/2DArt/SkillIcons/passives/lifepercentage.dds"
+    },
+    "Mercenary": {
+     "name": "Life Regeneration",
+     "name_es": "Regeneración de vida",
+     "name_pt": "Regeneração de Vida",
+     "name_fr": "Régénération de Vie",
+     "name_de": "Lebensregeneration",
+     "name_ru": "Регенерация здоровья",
+     "name_ja": "ライフ自動回復",
+     "name_ko": "생명력 재생",
+     "name_th": "การฟื้นฟูพลังชีวิต",
+     "name_zh": "生命回復",
+     "name_tr": "Can Yenilenmesi",
+     "id": "mercenary_class_start10",
+     "stats": {
+      "life_regeneration_rate_per_minute_%": 12
+     },
+     "grants_skill": null,
+     "icon": "Art/2DArt/SkillIcons/passives/lifepercentage.dds"
+    }
+   }
   },
   "16538": {
    "name": "One Handed Damage",
@@ -88114,7 +91253,49 @@
    "x": -317,
    "y": 2216,
    "group": 1050,
-   "orbit": 5
+   "orbit": 5,
+   "classes": {
+    "Duelist": {
+     "name": "Armour and Evasion",
+     "name_es": "Armadura y evasión",
+     "name_pt": "Armadura e Evasão",
+     "name_fr": "Armure et Évasion",
+     "name_de": "Rüstung und Ausweichen",
+     "name_ru": "Броня и уклонение",
+     "name_ja": "アーマーおよび回避力",
+     "name_ko": "방어도 및 회피",
+     "name_th": "ค่าเกราะและการหลบหลีก",
+     "name_zh": "護甲和閃避",
+     "name_tr": "Zırh ve Kaçınma",
+     "id": "duelist_class_start20",
+     "stats": {
+      "base_physical_damage_reduction_rating": 10,
+      "base_evasion_rating": 8
+     },
+     "grants_skill": null,
+     "icon": "Art/2DArt/SkillIcons/passives/ArmourAndEvasionNode.dds"
+    },
+    "Mercenary": {
+     "name": "Armour and Evasion",
+     "name_es": "Armadura y evasión",
+     "name_pt": "Armadura e Evasão",
+     "name_fr": "Armure et Évasion",
+     "name_de": "Rüstung und Ausweichen",
+     "name_ru": "Броня и уклонение",
+     "name_ja": "アーマーおよび回避力",
+     "name_ko": "방어도 및 회피",
+     "name_th": "ค่าเกราะและการหลบหลีก",
+     "name_zh": "護甲和閃避",
+     "name_tr": "Zırh ve Kaçınma",
+     "id": "mercenary_class_start1",
+     "stats": {
+      "base_physical_damage_reduction_rating": 10,
+      "base_evasion_rating": 8
+     },
+     "grants_skill": null,
+     "icon": "Art/2DArt/SkillIcons/passives/ArmourAndEvasionNode.dds"
+    }
+   }
   },
   "38057": {
    "name": "Armour and Evasion",
@@ -88144,7 +91325,47 @@
    "x": -397,
    "y": 2370,
    "group": 1050,
-   "orbit": 5
+   "orbit": 5,
+   "classes": {
+    "Duelist": {
+     "name": "Armour and Evasion",
+     "name_es": "Armadura y evasión",
+     "name_pt": "Armadura e Evasão",
+     "name_fr": "Armure et Évasion",
+     "name_de": "Rüstung und Ausweichen",
+     "name_ru": "Броня и уклонение",
+     "name_ja": "アーマーおよび回避力",
+     "name_ko": "방어도 및 회피",
+     "name_th": "ค่าเกราะและการหลบหลีก",
+     "name_zh": "護甲和閃避",
+     "name_tr": "Zırh ve Kaçınma",
+     "id": "duelist_class_start23_",
+     "stats": {
+      "evasion_and_physical_damage_reduction_rating_+%": 12
+     },
+     "grants_skill": null,
+     "icon": "Art/2DArt/SkillIcons/passives/ArmourAndEvasionNode.dds"
+    },
+    "Mercenary": {
+     "name": "Armour and Evasion",
+     "name_es": "Armadura y evasión",
+     "name_pt": "Armadura e Evasão",
+     "name_fr": "Armure et Évasion",
+     "name_de": "Rüstung und Ausweichen",
+     "name_ru": "Броня и уклонение",
+     "name_ja": "アーマーおよび回避力",
+     "name_ko": "방어도 및 회피",
+     "name_th": "ค่าเกราะและการหลบหลีก",
+     "name_zh": "護甲和閃避",
+     "name_tr": "Zırh ve Kaçınma",
+     "id": "mercenary_class_start4",
+     "stats": {
+      "evasion_and_physical_damage_reduction_rating_+%": 12
+     },
+     "grants_skill": null,
+     "icon": "Art/2DArt/SkillIcons/passives/ArmourAndEvasionNode.dds"
+    }
+   }
   },
   "34061": {
    "name": "Armour and Evasion",
@@ -88175,7 +91396,47 @@
    "x": -434,
    "y": 2538,
    "group": 1050,
-   "orbit": 5
+   "orbit": 5,
+   "classes": {
+    "Duelist": {
+     "name": "Armour and Evasion",
+     "name_es": "Armadura y evasión",
+     "name_pt": "Armadura e Evasão",
+     "name_fr": "Armure et Évasion",
+     "name_de": "Rüstung und Ausweichen",
+     "name_ru": "Броня и уклонение",
+     "name_ja": "アーマーおよび回避力",
+     "name_ko": "방어도 및 회피",
+     "name_th": "ค่าเกราะและการหลบหลีก",
+     "name_zh": "護甲和閃避",
+     "name_tr": "Zırh ve Kaçınma",
+     "id": "duelist_class_start22",
+     "stats": {
+      "evasion_and_physical_damage_reduction_rating_+%": 12
+     },
+     "grants_skill": null,
+     "icon": "Art/2DArt/SkillIcons/passives/ArmourAndEvasionNode.dds"
+    },
+    "Mercenary": {
+     "name": "Armour and Evasion",
+     "name_es": "Armadura y evasión",
+     "name_pt": "Armadura e Evasão",
+     "name_fr": "Armure et Évasion",
+     "name_de": "Rüstung und Ausweichen",
+     "name_ru": "Броня и уклонение",
+     "name_ja": "アーマーおよび回避力",
+     "name_ko": "방어도 및 회피",
+     "name_th": "ค่าเกราะและการหลบหลีก",
+     "name_zh": "護甲和閃避",
+     "name_tr": "Zırh ve Kaçınma",
+     "id": "mercenary_class_start3",
+     "stats": {
+      "evasion_and_physical_damage_reduction_rating_+%": 12
+     },
+     "grants_skill": null,
+     "icon": "Art/2DArt/SkillIcons/passives/ArmourAndEvasionNode.dds"
+    }
+   }
   },
   "56910": {
    "name": "Battle-hardened",
@@ -88210,7 +91471,51 @@
    "x": -414,
    "y": 2767,
    "group": 1050,
-   "orbit": 5
+   "orbit": 5,
+   "classes": {
+    "Duelist": {
+     "name": "Untouchable",
+     "name_es": "Intocable",
+     "name_pt": "Intocável",
+     "name_fr": "Intouchable",
+     "name_de": "Unantastbar",
+     "name_ru": "Неприкасаемый",
+     "name_ja": "不可侵",
+     "name_ko": "무적의",
+     "name_th": "Untouchable",
+     "name_zh": "無法觸及",
+     "name_tr": "Dokunulmaz",
+     "id": "duelist_class_start6",
+     "stats": {
+      "physical_damage_reduction_rating_+%": 15,
+      "block_chance_+%": 10,
+      "base_strength_and_dexterity": 5
+     },
+     "grants_skill": null,
+     "icon": "Art/2DArt/SkillIcons/passives/fending.dds"
+    },
+    "Mercenary": {
+     "name": "Battle-hardened",
+     "name_es": "Curtido en la batalla",
+     "name_pt": "Calejado pela Batalha",
+     "name_fr": "Aguerri",
+     "name_de": "Kampfgestählt",
+     "name_ru": "Закалённый в боях",
+     "name_ja": "戦闘経験豊富",
+     "name_ko": "전투 단련",
+     "name_th": "Battle-hardened",
+     "name_zh": "固守戰場",
+     "name_tr": "Savaşta Pişmiş",
+     "id": "mercenary_class_start22",
+     "stats": {
+      "evasion_and_physical_damage_reduction_rating_+%": 20,
+      "base_self_critical_strike_multiplier_-%": 20,
+      "base_strength_and_dexterity": 5
+     },
+     "grants_skill": null,
+     "icon": "Art/2DArt/SkillIcons/passives/Meleerange.dds"
+    }
+   }
   },
   "27779": {
    "name": "Lord of the Squall",
@@ -88855,7 +92160,28 @@
    "x": 528,
    "y": -2532,
    "group": 1060,
-   "orbit": 2
+   "orbit": 2,
+   "classes": {
+    "Witch": {
+     "name": "Mana Regeneration",
+     "name_es": "Regeneración de maná",
+     "name_pt": "Regeneração de Mana",
+     "name_fr": "Régénération de Mana",
+     "name_de": "Manaregeneration",
+     "name_ru": "Регенерация маны",
+     "name_ja": "マナ自動回復",
+     "name_ko": "마나 재생",
+     "name_th": "การฟื้นฟูมานา",
+     "name_zh": "魔力回復",
+     "name_tr": "Mana Yenilenmesi",
+     "id": "mana_witch2_",
+     "stats": {
+      "mana_regeneration_rate_+%": 10
+     },
+     "grants_skill": null,
+     "icon": "Art/2DArt/SkillIcons/passives/manaregeneration.dds"
+    }
+   }
   },
   "43736": {
    "name": "Energy Shield Delay",
@@ -88885,7 +92211,28 @@
    "x": 486,
    "y": -2689,
    "group": 1060,
-   "orbit": 2
+   "orbit": 2,
+   "classes": {
+    "Witch": {
+     "name": "Mana Regeneration",
+     "name_es": "Regeneración de maná",
+     "name_pt": "Regeneração de Mana",
+     "name_fr": "Régénération de Mana",
+     "name_de": "Manaregeneration",
+     "name_ru": "Регенерация маны",
+     "name_ja": "マナ自動回復",
+     "name_ko": "마나 재생",
+     "name_th": "การฟื้นฟูมานา",
+     "name_zh": "魔力回復",
+     "name_tr": "Mana Yenilenmesi",
+     "id": "mana_witch1",
+     "stats": {
+      "mana_regeneration_rate_+%": 10
+     },
+     "grants_skill": null,
+     "icon": "Art/2DArt/SkillIcons/passives/manaregeneration.dds"
+    }
+   }
   },
   "52746": {
    "name": "Fire Damage",
@@ -89614,7 +92961,29 @@
    "x": 658,
    "y": -3930,
    "group": 1072,
-   "orbit": 7
+   "orbit": 7,
+   "classes": {
+    "Witch": {
+     "name": "Living Death",
+     "name_es": "Muertos vivientes",
+     "name_pt": "Morte em Vida",
+     "name_fr": "Mort ambulante",
+     "name_de": "Lebendiger Tod",
+     "name_ru": "Живая смерть",
+     "name_ja": "生ける死",
+     "name_ko": "살아있는 죽음",
+     "name_th": "Living Death",
+     "name_zh": "行屍走肉",
+     "name_tr": "Yaşayan Ölüm",
+     "id": "minion_defence_witch8",
+     "stats": {
+      "minion_maximum_life_+%": 15,
+      "minion_resummon_speed_+%": 15
+     },
+     "grants_skill": null,
+     "icon": "Art/2DArt/SkillIcons/passives/minionlife.dds"
+    }
+   }
   },
   "4748": {
    "name": "Energy Shield Delay",
@@ -89644,7 +93013,28 @@
    "x": 815,
    "y": -3752,
    "group": 1072,
-   "orbit": 3
+   "orbit": 3,
+   "classes": {
+    "Witch": {
+     "name": "Minion Life",
+     "name_es": "Vida de esbirros",
+     "name_pt": "Vida de Lacaios",
+     "name_fr": "Vie des Créatures",
+     "name_de": "Kreaturenleben",
+     "name_ru": "Здоровье приспешников",
+     "name_ja": "ミニオンライフ",
+     "name_ko": "소환수 생명력",
+     "name_th": "มิเนียน - พลังชีวิต",
+     "name_zh": "召喚物生命",
+     "name_tr": "Minyon Canı",
+     "id": "minion_defence_witch4",
+     "stats": {
+      "minion_maximum_life_+%": 10
+     },
+     "grants_skill": null,
+     "icon": "Art/2DArt/SkillIcons/passives/minionlife.dds"
+    }
+   }
   },
   "61027": {
    "name": "Mana Blessing",
@@ -90264,7 +93654,28 @@
    "x": 552,
    "y": -4284,
    "group": 1081,
-   "orbit": 0
+   "orbit": 0,
+   "classes": {
+    "Witch": {
+     "name": "Minion Life",
+     "name_es": "Vida de esbirros",
+     "name_pt": "Vida de Lacaios",
+     "name_fr": "Vie des Créatures",
+     "name_de": "Kreaturenleben",
+     "name_ru": "Здоровье приспешников",
+     "name_ja": "ミニオンライフ",
+     "name_ko": "소환수 생명력",
+     "name_th": "มิเนียน - พลังชีวิต",
+     "name_zh": "召喚物生命",
+     "name_tr": "Minyon Canı",
+     "id": "minion_defence_witch5",
+     "stats": {
+      "minion_maximum_life_+%": 10
+     },
+     "grants_skill": null,
+     "icon": "Art/2DArt/SkillIcons/passives/minionlife.dds"
+    }
+   }
   },
   "52449": {
    "name": "Forged in Pain",
@@ -96115,7 +99526,28 @@
    "x": 1536,
    "y": 728,
    "group": 1163,
-   "orbit": 0
+   "orbit": 0,
+   "classes": {
+    "Huntress": {
+     "name": "Attack Damage",
+     "name_es": "Daño de ataques",
+     "name_pt": "Dano de Ataque",
+     "name_fr": "Dégâts d'attaque",
+     "name_de": "Angriffsschaden",
+     "name_ru": "Урон от атак",
+     "name_ja": "アタックダメージ",
+     "name_ko": "공격 피해",
+     "name_th": "โจมตี - ความเสียหาย",
+     "name_zh": "攻擊傷害",
+     "name_tr": "Saldırı Hasarı",
+     "id": "huntress_class_start1",
+     "stats": {
+      "attack_damage_+%": 10
+     },
+     "grants_skill": null,
+     "icon": "Art/2DArt/SkillIcons/passives/GreenAttackSmallPassive.dds"
+    }
+   }
   },
   "3282": {
    "name": "Ballista Immobilisation Buildup",
@@ -98658,7 +102090,47 @@
    "x": 1821,
    "y": -1203,
    "group": 1200,
-   "orbit": 0
+   "orbit": 0,
+   "classes": {
+    "Shadow": {
+     "name": "Attack Damage",
+     "name_es": "Daño de ataques",
+     "name_pt": "Dano de Ataque",
+     "name_fr": "Dégâts d'attaque",
+     "name_de": "Angriffsschaden",
+     "name_ru": "Урон от атак",
+     "name_ja": "アタックダメージ",
+     "name_ko": "공격 피해",
+     "name_th": "โจมตี - ความเสียหาย",
+     "name_zh": "攻擊傷害",
+     "name_tr": "Saldırı Hasarı",
+     "id": "shadow_class_start3",
+     "stats": {
+      "attack_damage_+%": 8
+     },
+     "grants_skill": null,
+     "icon": "Art/2DArt/SkillIcons/passives/DexterityAttackDamageNode.dds"
+    },
+    "Monk": {
+     "name": "Attack Damage",
+     "name_es": "Daño de ataques",
+     "name_pt": "Dano de Ataque",
+     "name_fr": "Dégâts d'attaque",
+     "name_de": "Angriffsschaden",
+     "name_ru": "Урон от атак",
+     "name_ja": "アタックダメージ",
+     "name_ko": "공격 피해",
+     "name_th": "โจมตี - ความเสียหาย",
+     "name_zh": "攻擊傷害",
+     "name_tr": "Saldırı Hasarı",
+     "id": "monk_class_start32",
+     "stats": {
+      "attack_damage_+%": 8
+     },
+     "grants_skill": null,
+     "icon": "Art/2DArt/SkillIcons/passives/damage.dds"
+    }
+   }
   },
   "33866": {
    "name": "Attack Damage",
@@ -98688,7 +102160,47 @@
    "x": 1962,
    "y": -1284,
    "group": 1200,
-   "orbit": 2
+   "orbit": 2,
+   "classes": {
+    "Shadow": {
+     "name": "Attack Damage",
+     "name_es": "Daño de ataques",
+     "name_pt": "Dano de Ataque",
+     "name_fr": "Dégâts d'attaque",
+     "name_de": "Angriffsschaden",
+     "name_ru": "Урон от атак",
+     "name_ja": "アタックダメージ",
+     "name_ko": "공격 피해",
+     "name_th": "โจมตี - ความเสียหาย",
+     "name_zh": "攻擊傷害",
+     "name_tr": "Saldırı Hasarı",
+     "id": "shadow_class_start4",
+     "stats": {
+      "attack_damage_+%": 8
+     },
+     "grants_skill": null,
+     "icon": "Art/2DArt/SkillIcons/passives/DexterityAttackDamageNode.dds"
+    },
+    "Monk": {
+     "name": "Attack Damage",
+     "name_es": "Daño de ataques",
+     "name_pt": "Dano de Ataque",
+     "name_fr": "Dégâts d'attaque",
+     "name_de": "Angriffsschaden",
+     "name_ru": "Урон от атак",
+     "name_ja": "アタックダメージ",
+     "name_ko": "공격 피해",
+     "name_th": "โจมตี - ความเสียหาย",
+     "name_zh": "攻擊傷害",
+     "name_tr": "Saldırı Hasarı",
+     "id": "monk_class_start33",
+     "stats": {
+      "attack_damage_+%": 8
+     },
+     "grants_skill": null,
+     "icon": "Art/2DArt/SkillIcons/passives/damage.dds"
+    }
+   }
   },
   "10364": {
    "name": "Attack Damage",
@@ -98719,7 +102231,47 @@
    "x": 1394,
    "y": -956,
    "group": 1200,
-   "orbit": 4
+   "orbit": 4,
+   "classes": {
+    "Shadow": {
+     "name": "Attack Damage",
+     "name_es": "Daño de ataques",
+     "name_pt": "Dano de Ataque",
+     "name_fr": "Dégâts d'attaque",
+     "name_de": "Angriffsschaden",
+     "name_ru": "Урон от атак",
+     "name_ja": "アタックダメージ",
+     "name_ko": "공격 피해",
+     "name_th": "โจมตี - ความเสียหาย",
+     "name_zh": "攻擊傷害",
+     "name_tr": "Saldırı Hasarı",
+     "id": "shadow_class_start1",
+     "stats": {
+      "attack_damage_+%": 10
+     },
+     "grants_skill": null,
+     "icon": "Art/2DArt/SkillIcons/passives/DexterityAttackDamageNode.dds"
+    },
+    "Monk": {
+     "name": "Attack Damage",
+     "name_es": "Daño de ataques",
+     "name_pt": "Dano de Ataque",
+     "name_fr": "Dégâts d'attaque",
+     "name_de": "Angriffsschaden",
+     "name_ru": "Урон от атак",
+     "name_ja": "アタックダメージ",
+     "name_ko": "공격 피해",
+     "name_th": "โจมตี - ความเสียหาย",
+     "name_zh": "攻擊傷害",
+     "name_tr": "Saldırı Hasarı",
+     "id": "monk_class_start19",
+     "stats": {
+      "attack_damage_+%": 10
+     },
+     "grants_skill": null,
+     "icon": "Art/2DArt/SkillIcons/passives/damage.dds"
+    }
+   }
   },
   "42857": {
    "name": "Attack Damage",
@@ -98750,7 +102302,47 @@
    "x": 1604,
    "y": -1077,
    "group": 1200,
-   "orbit": 7
+   "orbit": 7,
+   "classes": {
+    "Shadow": {
+     "name": "Attack Damage",
+     "name_es": "Daño de ataques",
+     "name_pt": "Dano de Ataque",
+     "name_fr": "Dégâts d'attaque",
+     "name_de": "Angriffsschaden",
+     "name_ru": "Урон от атак",
+     "name_ja": "アタックダメージ",
+     "name_ko": "공격 피해",
+     "name_th": "โจมตี - ความเสียหาย",
+     "name_zh": "攻擊傷害",
+     "name_tr": "Saldırı Hasarı",
+     "id": "shadow_class_start2_",
+     "stats": {
+      "attack_damage_+%": 10
+     },
+     "grants_skill": null,
+     "icon": "Art/2DArt/SkillIcons/passives/DexterityAttackDamageNode.dds"
+    },
+    "Monk": {
+     "name": "Attack Damage",
+     "name_es": "Daño de ataques",
+     "name_pt": "Dano de Ataque",
+     "name_fr": "Dégâts d'attaque",
+     "name_de": "Angriffsschaden",
+     "name_ru": "Урон от атак",
+     "name_ja": "アタックダメージ",
+     "name_ko": "공격 피해",
+     "name_th": "โจมตี - ความเสียหาย",
+     "name_zh": "攻擊傷害",
+     "name_tr": "Saldırı Hasarı",
+     "id": "monk_class_start20",
+     "stats": {
+      "attack_damage_+%": 10
+     },
+     "grants_skill": null,
+     "icon": "Art/2DArt/SkillIcons/passives/damage.dds"
+    }
+   }
   },
   "20024": {
    "name": "Critical Damage",
@@ -98780,7 +102372,47 @@
    "x": 1696,
    "y": -1420,
    "group": 1200,
-   "orbit": 7
+   "orbit": 7,
+   "classes": {
+    "Shadow": {
+     "name": "Critical Damage",
+     "name_es": "Daño crítico",
+     "name_pt": "Dano Crítico",
+     "name_fr": "Dégâts critiques",
+     "name_de": "Kritischer Schaden",
+     "name_ru": "Критический урон",
+     "name_ja": "クリティカルダメージ",
+     "name_ko": "치명타 피해",
+     "name_th": "คริติคอล - ความเสียหาย",
+     "name_zh": "暴擊傷害",
+     "name_tr": "Kritik Hasar",
+     "id": "shadow_class_start5",
+     "stats": {
+      "base_critical_strike_multiplier_+": 15
+     },
+     "grants_skill": null,
+     "icon": "Art/2DArt/SkillIcons/passives/criticalstrikechance.dds"
+    },
+    "Monk": {
+     "name": "Critical Damage",
+     "name_es": "Daño crítico",
+     "name_pt": "Dano Crítico",
+     "name_fr": "Dégâts critiques",
+     "name_de": "Kritischer Schaden",
+     "name_ru": "Критический урон",
+     "name_ja": "クリティカルダメージ",
+     "name_ko": "치명타 피해",
+     "name_th": "คริติคอล - ความเสียหาย",
+     "name_zh": "暴擊傷害",
+     "name_tr": "Kritik Hasar",
+     "id": "monk_class_start17",
+     "stats": {
+      "base_critical_strike_multiplier_+": 15
+     },
+     "grants_skill": null,
+     "icon": "Art/2DArt/SkillIcons/passives/criticalstrikechance.dds"
+    }
+   }
   },
   "44223": {
    "name": "Critical Damage",
@@ -98810,7 +102442,47 @@
    "x": 1886,
    "y": -1445,
    "group": 1200,
-   "orbit": 7
+   "orbit": 7,
+   "classes": {
+    "Shadow": {
+     "name": "Critical Damage",
+     "name_es": "Daño crítico",
+     "name_pt": "Dano Crítico",
+     "name_fr": "Dégâts critiques",
+     "name_de": "Kritischer Schaden",
+     "name_ru": "Критический урон",
+     "name_ja": "クリティカルダメージ",
+     "name_ko": "치명타 피해",
+     "name_th": "คริติคอล - ความเสียหาย",
+     "name_zh": "暴擊傷害",
+     "name_tr": "Kritik Hasar",
+     "id": "shadow_class_start6",
+     "stats": {
+      "base_critical_strike_multiplier_+": 15
+     },
+     "grants_skill": null,
+     "icon": "Art/2DArt/SkillIcons/passives/criticalstrikechance.dds"
+    },
+    "Monk": {
+     "name": "Critical Damage",
+     "name_es": "Daño crítico",
+     "name_pt": "Dano Crítico",
+     "name_fr": "Dégâts critiques",
+     "name_de": "Kritischer Schaden",
+     "name_ru": "Критический урон",
+     "name_ja": "クリティカルダメージ",
+     "name_ko": "치명타 피해",
+     "name_th": "คริติคอล - ความเสียหาย",
+     "name_zh": "暴擊傷害",
+     "name_tr": "Kritik Hasar",
+     "id": "monk_class_start18",
+     "stats": {
+      "base_critical_strike_multiplier_+": 15
+     },
+     "grants_skill": null,
+     "icon": "Art/2DArt/SkillIcons/passives/criticalstrikechance.dds"
+    }
+   }
   },
   "55342": {
    "name": "Attribute",
@@ -98907,7 +102579,49 @@
    "x": 2248,
    "y": -1449,
    "group": 1200,
-   "orbit": 4
+   "orbit": 4,
+   "classes": {
+    "Shadow": {
+     "name": "Nimble Hands",
+     "name_es": "Manos ágiles",
+     "name_pt": "Mãos Ágeis",
+     "name_fr": "Mains agiles",
+     "name_de": "Flinke Hände",
+     "name_ru": "Проворные руки",
+     "name_ja": "器用な手先",
+     "name_ko": "재빠른 손",
+     "name_th": "Nimble Hands",
+     "name_zh": "靈巧雙手",
+     "name_tr": "Atik Eller",
+     "id": "shadow_class_start7",
+     "stats": {
+      "skill_speed_+%": 8,
+      "base_dexterity_and_intelligence": 5
+     },
+     "grants_skill": null,
+     "icon": "Art/2DArt/SkillIcons/passives/Harrier.dds"
+    },
+    "Monk": {
+     "name": "Flow Like Water",
+     "name_es": "Fluye como el agua",
+     "name_pt": "Flua como a Água",
+     "name_fr": "Coule tel l'eau",
+     "name_de": "Fließe wie Wasser",
+     "name_ru": "Течь как вода",
+     "name_ja": "水の如き流れ",
+     "name_ko": "물 같은 흐름",
+     "name_th": "Flow Like Water",
+     "name_zh": "行雲流水",
+     "name_tr": "Su Gibi Ol",
+     "id": "monk_class_start34_",
+     "stats": {
+      "skill_speed_+%": 8,
+      "base_dexterity_and_intelligence": 5
+     },
+     "grants_skill": null,
+     "icon": "Art/2DArt/SkillIcons/passives/Harrier.dds"
+    }
+   }
   },
   "21274": {
    "name": "Attribute",
@@ -100094,7 +103808,49 @@
    "x": 1532,
    "y": -732,
    "group": 1214,
-   "orbit": 4
+   "orbit": 4,
+   "classes": {
+    "Shadow": {
+     "name": "Evasion and Energy Shield",
+     "name_es": "Evasión y escudo de energía",
+     "name_pt": "Evasão e Escudo de Energia",
+     "name_fr": "Évasion et Bouclier d'énergie",
+     "name_de": "Ausweichen und Energieschild",
+     "name_ru": "Уклонение и энергетический щит",
+     "name_ja": "回避およびエナジーシールド",
+     "name_ko": "회피 및 에너지 보호막",
+     "name_th": "การหลบหลีกและโล่พลังงาน",
+     "name_zh": "閃避和能量護盾",
+     "name_tr": "Kaçınma ve Enerji Kalkanı",
+     "id": "shadow_class_start8",
+     "stats": {
+      "base_evasion_rating": 8,
+      "base_maximum_energy_shield": 5
+     },
+     "grants_skill": null,
+     "icon": "Art/2DArt/SkillIcons/passives/EvasionandEnergyShieldNode.dds"
+    },
+    "Monk": {
+     "name": "Evasion and Energy Shield",
+     "name_es": "Evasión y escudo de energía",
+     "name_pt": "Evasão e Escudo de Energia",
+     "name_fr": "Évasion et Bouclier d'énergie",
+     "name_de": "Ausweichen und Energieschild",
+     "name_ru": "Уклонение и энергетический щит",
+     "name_ja": "回避およびエナジーシールド",
+     "name_ko": "회피 및 에너지 보호막",
+     "name_th": "การหลบหลีกและโล่พลังงาน",
+     "name_zh": "閃避和能量護盾",
+     "name_tr": "Kaçınma ve Enerji Kalkanı",
+     "id": "monk_class_start1",
+     "stats": {
+      "base_evasion_rating": 8,
+      "base_maximum_energy_shield": 5
+     },
+     "grants_skill": null,
+     "icon": "Art/2DArt/SkillIcons/passives/EvasionandEnergyShieldNode.dds"
+    }
+   }
   },
   "17366": {
    "name": "Evasion and Energy Shield",
@@ -100125,7 +103881,49 @@
    "x": 2084,
    "y": -761,
    "group": 1214,
-   "orbit": 7
+   "orbit": 7,
+   "classes": {
+    "Shadow": {
+     "name": "Evasion and Energy Shield",
+     "name_es": "Evasión y escudo de energía",
+     "name_pt": "Evasão e Escudo de Energia",
+     "name_fr": "Évasion et Bouclier d'énergie",
+     "name_de": "Ausweichen und Energieschild",
+     "name_ru": "Уклонение и энергетический щит",
+     "name_ja": "回避およびエナジーシールド",
+     "name_ko": "회피 및 에너지 보호막",
+     "name_th": "การหลบหลีกและโล่พลังงาน",
+     "name_zh": "閃避和能量護盾",
+     "name_tr": "Kaçınma ve Enerji Kalkanı",
+     "id": "shadow_class_start10",
+     "stats": {
+      "evasion_rating_+%": 12,
+      "maximum_energy_shield_+%": 12
+     },
+     "grants_skill": null,
+     "icon": "Art/2DArt/SkillIcons/passives/EvasionandEnergyShieldNode.dds"
+    },
+    "Monk": {
+     "name": "Evasion and Energy Shield",
+     "name_es": "Evasión y escudo de energía",
+     "name_pt": "Evasão e Escudo de Energia",
+     "name_fr": "Évasion et Bouclier d'énergie",
+     "name_de": "Ausweichen und Energieschild",
+     "name_ru": "Уклонение и энергетический щит",
+     "name_ja": "回避およびエナジーシールド",
+     "name_ko": "회피 및 에너지 보호막",
+     "name_th": "การหลบหลีกและโล่พลังงาน",
+     "name_zh": "閃避和能量護盾",
+     "name_tr": "Kaçınma ve Enerji Kalkanı",
+     "id": "monk_class_start2",
+     "stats": {
+      "evasion_rating_+%": 12,
+      "maximum_energy_shield_+%": 12
+     },
+     "grants_skill": null,
+     "icon": "Art/2DArt/SkillIcons/passives/EvasionandEnergyShieldNode.dds"
+    }
+   }
   },
   "18970": {
    "name": "Evasion and Energy Shield",
@@ -100157,7 +103955,49 @@
    "x": 1741,
    "y": -853,
    "group": 1214,
-   "orbit": 7
+   "orbit": 7,
+   "classes": {
+    "Shadow": {
+     "name": "Evasion and Energy Shield",
+     "name_es": "Evasión y escudo de energía",
+     "name_pt": "Evasão e Escudo de Energia",
+     "name_fr": "Évasion et Bouclier d'énergie",
+     "name_de": "Ausweichen und Energieschild",
+     "name_ru": "Уклонение и энергетический щит",
+     "name_ja": "回避およびエナジーシールド",
+     "name_ko": "회피 및 에너지 보호막",
+     "name_th": "การหลบหลีกและโล่พลังงาน",
+     "name_zh": "閃避和能量護盾",
+     "name_tr": "Kaçınma ve Enerji Kalkanı",
+     "id": "shadow_class_start9",
+     "stats": {
+      "base_evasion_rating": 8,
+      "base_maximum_energy_shield": 5
+     },
+     "grants_skill": null,
+     "icon": "Art/2DArt/SkillIcons/passives/EvasionandEnergyShieldNode.dds"
+    },
+    "Monk": {
+     "name": "Evasion and Energy Shield",
+     "name_es": "Evasión y escudo de energía",
+     "name_pt": "Evasão e Escudo de Energia",
+     "name_fr": "Évasion et Bouclier d'énergie",
+     "name_de": "Ausweichen und Energieschild",
+     "name_ru": "Уклонение и энергетический щит",
+     "name_ja": "回避およびエナジーシールド",
+     "name_ko": "회피 및 에너지 보호막",
+     "name_th": "การหลบหลีกและโล่พลังงาน",
+     "name_zh": "閃避和能量護盾",
+     "name_tr": "Kaçınma ve Enerji Kalkanı",
+     "id": "monk_class_start3",
+     "stats": {
+      "base_evasion_rating": 8,
+      "base_maximum_energy_shield": 5
+     },
+     "grants_skill": null,
+     "icon": "Art/2DArt/SkillIcons/passives/EvasionandEnergyShieldNode.dds"
+    }
+   }
   },
   "29361": {
    "name": "Evasion and Energy Shield",
@@ -100188,7 +104028,49 @@
    "x": 2201,
    "y": -913,
    "group": 1214,
-   "orbit": 7
+   "orbit": 7,
+   "classes": {
+    "Shadow": {
+     "name": "Evasion and Energy Shield",
+     "name_es": "Evasión y escudo de energía",
+     "name_pt": "Evasão e Escudo de Energia",
+     "name_fr": "Évasion et Bouclier d'énergie",
+     "name_de": "Ausweichen und Energieschild",
+     "name_ru": "Уклонение и энергетический щит",
+     "name_ja": "回避およびエナジーシールド",
+     "name_ko": "회피 및 에너지 보호막",
+     "name_th": "การหลบหลีกและโล่พลังงาน",
+     "name_zh": "閃避和能量護盾",
+     "name_tr": "Kaçınma ve Enerji Kalkanı",
+     "id": "shadow_class_start11",
+     "stats": {
+      "evasion_rating_+%": 12,
+      "maximum_energy_shield_+%": 12
+     },
+     "grants_skill": null,
+     "icon": "Art/2DArt/SkillIcons/passives/EvasionandEnergyShieldNode.dds"
+    },
+    "Monk": {
+     "name": "Evasion and Energy Shield",
+     "name_es": "Evasión y escudo de energía",
+     "name_pt": "Evasão e Escudo de Energia",
+     "name_fr": "Évasion et Bouclier d'énergie",
+     "name_de": "Ausweichen und Energieschild",
+     "name_ru": "Уклонение и энергетический щит",
+     "name_ja": "回避およびエナジーシールド",
+     "name_ko": "회피 및 에너지 보호막",
+     "name_th": "การหลบหลีกและโล่พลังงาน",
+     "name_zh": "閃避和能量護盾",
+     "name_tr": "Kaçınma ve Enerji Kalkanı",
+     "id": "monk_class_start4",
+     "stats": {
+      "evasion_rating_+%": 12,
+      "maximum_energy_shield_+%": 12
+     },
+     "grants_skill": null,
+     "icon": "Art/2DArt/SkillIcons/passives/EvasionandEnergyShieldNode.dds"
+    }
+   }
   },
   "11938": {
    "name": "Mana Regeneration",
@@ -100218,7 +104100,47 @@
    "x": 1959,
    "y": -978,
    "group": 1214,
-   "orbit": 0
+   "orbit": 0,
+   "classes": {
+    "Shadow": {
+     "name": "Mana Regeneration",
+     "name_es": "Regeneración de maná",
+     "name_pt": "Regeneração de Mana",
+     "name_fr": "Régénération de Mana",
+     "name_de": "Manaregeneration",
+     "name_ru": "Регенерация маны",
+     "name_ja": "マナ自動回復",
+     "name_ko": "마나 재생",
+     "name_th": "การฟื้นฟูมานา",
+     "name_zh": "魔力回復",
+     "name_tr": "Mana Yenilenmesi",
+     "id": "shadow_class_start12_",
+     "stats": {
+      "mana_regeneration_rate_+%": 10
+     },
+     "grants_skill": null,
+     "icon": "Art/2DArt/SkillIcons/passives/manaregeneration.dds"
+    },
+    "Monk": {
+     "name": "Mana Regeneration",
+     "name_es": "Regeneración de maná",
+     "name_pt": "Regeneração de Mana",
+     "name_fr": "Régénération de Mana",
+     "name_de": "Manaregeneration",
+     "name_ru": "Регенерация маны",
+     "name_ja": "マナ自動回復",
+     "name_ko": "마나 재생",
+     "name_th": "การฟื้นฟูมานา",
+     "name_zh": "魔力回復",
+     "name_tr": "Mana Yenilenmesi",
+     "id": "monk_class_start30",
+     "stats": {
+      "mana_regeneration_rate_+%": 10
+     },
+     "grants_skill": null,
+     "icon": "Art/2DArt/SkillIcons/passives/manaregeneration.dds"
+    }
+   }
   },
   "39964": {
    "name": "Mana Regeneration",
@@ -100248,7 +104170,47 @@
    "x": 2099,
    "y": -1059,
    "group": 1214,
-   "orbit": 2
+   "orbit": 2,
+   "classes": {
+    "Shadow": {
+     "name": "Mana Regeneration",
+     "name_es": "Regeneración de maná",
+     "name_pt": "Regeneração de Mana",
+     "name_fr": "Régénération de Mana",
+     "name_de": "Manaregeneration",
+     "name_ru": "Регенерация маны",
+     "name_ja": "マナ自動回復",
+     "name_ko": "마나 재생",
+     "name_th": "การฟื้นฟูมานา",
+     "name_zh": "魔力回復",
+     "name_tr": "Mana Yenilenmesi",
+     "id": "shadow_class_start13",
+     "stats": {
+      "mana_regeneration_rate_+%": 10
+     },
+     "grants_skill": null,
+     "icon": "Art/2DArt/SkillIcons/passives/manaregeneration.dds"
+    },
+    "Monk": {
+     "name": "Mana Regeneration",
+     "name_es": "Regeneración de maná",
+     "name_pt": "Regeneração de Mana",
+     "name_fr": "Régénération de Mana",
+     "name_de": "Manaregeneration",
+     "name_ru": "Регенерация маны",
+     "name_ja": "マナ自動回復",
+     "name_ko": "마나 재생",
+     "name_th": "การฟื้นฟูมานา",
+     "name_zh": "魔力回復",
+     "name_tr": "Mana Yenilenmesi",
+     "id": "monk_class_start31",
+     "stats": {
+      "mana_regeneration_rate_+%": 10
+     },
+     "grants_skill": null,
+     "icon": "Art/2DArt/SkillIcons/passives/manaregeneration.dds"
+    }
+   }
   },
   "48198": {
    "name": "Step Like Mist",
@@ -100285,7 +104247,51 @@
    "x": 2386,
    "y": -1225,
    "group": 1214,
-   "orbit": 4
+   "orbit": 4,
+   "classes": {
+    "Shadow": {
+     "name": "Shadewalk",
+     "name_es": "Paso de sombras",
+     "name_pt": "Passagem Sombria",
+     "name_fr": "Marche des ombres",
+     "name_de": "Schattenwanderung",
+     "name_ru": "Тенехождение",
+     "name_ja": "シェードウォーク",
+     "name_ko": "그늘걸음",
+     "name_th": "Shadewalk",
+     "name_zh": "影行",
+     "name_tr": "Gölge Yürüyüşü",
+     "id": "shadow_class_start14",
+     "stats": {
+      "mana_regeneration_rate_+%": 15,
+      "base_movement_velocity_+%": 4,
+      "base_dexterity_and_intelligence": 5
+     },
+     "grants_skill": null,
+     "icon": "Art/2DArt/SkillIcons/passives/MineManaReservationNotable.dds"
+    },
+    "Monk": {
+     "name": "Step Like Mist",
+     "name_es": "Pisa como la niebla",
+     "name_pt": "Ande como a Névoa",
+     "name_fr": "Marche telle la brume",
+     "name_de": "Schreite wie Nebel",
+     "name_ru": "Ступать как туман",
+     "name_ja": "霧の如き歩み",
+     "name_ko": "안개 같은 걸음",
+     "name_th": "Step Like Mist",
+     "name_zh": "騰雲踏霧",
+     "name_tr": "Sis Gibi Adımla",
+     "id": "monk_class_start35",
+     "stats": {
+      "mana_regeneration_rate_+%": 15,
+      "base_movement_velocity_+%": 4,
+      "base_dexterity_and_intelligence": 5
+     },
+     "grants_skill": null,
+     "icon": "Art/2DArt/SkillIcons/passives/MineManaReservationNotable.dds"
+    }
+   }
   },
   "36578": {
    "name": "[Jewel] Socket",
@@ -100432,7 +104438,28 @@
    "x": 2264,
    "y": 865,
    "group": 1217,
-   "orbit": 7
+   "orbit": 7,
+   "classes": {
+    "Huntress": {
+     "name": "Attack Damage",
+     "name_es": "Daño de ataques",
+     "name_pt": "Dano de Ataque",
+     "name_fr": "Dégâts d'attaque",
+     "name_de": "Angriffsschaden",
+     "name_ru": "Урон от атак",
+     "name_ja": "アタックダメージ",
+     "name_ko": "공격 피해",
+     "name_th": "โจมตี - ความเสียหาย",
+     "name_zh": "攻擊傷害",
+     "name_tr": "Saldırı Hasarı",
+     "id": "huntress_class_start4",
+     "stats": {
+      "attack_damage_+%": 8
+     },
+     "grants_skill": null,
+     "icon": "Art/2DArt/SkillIcons/passives/GreenAttackSmallPassive.dds"
+    }
+   }
   },
   "35234": {
    "name": "Projectile Damage",
@@ -100463,7 +104490,28 @@
    "x": 1770,
    "y": 800,
    "group": 1217,
-   "orbit": 7
+   "orbit": 7,
+   "classes": {
+    "Huntress": {
+     "name": "Attack Damage",
+     "name_es": "Daño de ataques",
+     "name_pt": "Dano de Ataque",
+     "name_fr": "Dégâts d'attaque",
+     "name_de": "Angriffsschaden",
+     "name_ru": "Урон от атак",
+     "name_ja": "アタックダメージ",
+     "name_ko": "공격 피해",
+     "name_th": "โจมตี - ความเสียหาย",
+     "name_zh": "攻擊傷害",
+     "name_tr": "Saldırı Hasarı",
+     "id": "huntress_class_start2",
+     "stats": {
+      "attack_damage_+%": 10
+     },
+     "grants_skill": null,
+     "icon": "Art/2DArt/SkillIcons/passives/GreenAttackSmallPassive.dds"
+    }
+   }
   },
   "6789": {
    "name": "Projectile Damage",
@@ -100493,7 +104541,28 @@
    "x": 2055,
    "y": 709,
    "group": 1217,
-   "orbit": 2
+   "orbit": 2,
+   "classes": {
+    "Huntress": {
+     "name": "Attack Damage",
+     "name_es": "Daño de ataques",
+     "name_pt": "Dano de Ataque",
+     "name_fr": "Dégâts d'attaque",
+     "name_de": "Angriffsschaden",
+     "name_ru": "Урон от атак",
+     "name_ja": "アタックダメージ",
+     "name_ko": "공격 피해",
+     "name_th": "โจมตี - ความเสียหาย",
+     "name_zh": "攻擊傷害",
+     "name_tr": "Saldırı Hasarı",
+     "id": "huntress_class_start3",
+     "stats": {
+      "attack_damage_+%": 8
+     },
+     "grants_skill": null,
+     "icon": "Art/2DArt/SkillIcons/passives/GreenAttackSmallPassive.dds"
+    }
+   }
   },
   "28992": {
    "name": "Honed Instincts",
@@ -100530,7 +104599,30 @@
    "x": 2489,
    "y": 993,
    "group": 1217,
-   "orbit": 4
+   "orbit": 4,
+   "classes": {
+    "Huntress": {
+     "name": "Primal Instinct",
+     "name_es": "Instinto primitivo",
+     "name_pt": "Instinto Primal",
+     "name_fr": "Instinct primal",
+     "name_de": "Urinstinkt",
+     "name_ru": "Первобытный инстинкт",
+     "name_ja": "原始の本能",
+     "name_ko": "원초적 본능",
+     "name_th": "Primal Instinct",
+     "name_zh": "野性直覺",
+     "name_tr": "İlkel İçgüdü",
+     "id": "huntress_class_start7",
+     "stats": {
+      "base_dexterity": 10,
+      "attack_speed_+%": 8,
+      "base_skill_area_of_effect_+%": 6
+     },
+     "grants_skill": null,
+     "icon": "Art/2DArt/SkillIcons/passives/LethalAssault.dds"
+    }
+   }
   },
   "17726": {
    "name": "Stun Buildup",
@@ -103718,7 +107810,28 @@
    "x": 2492,
    "y": 1626,
    "group": 1263,
-   "orbit": 2
+   "orbit": 2,
+   "classes": {
+    "Huntress": {
+     "name": "Stun Threshold during Parry",
+     "name_es": "Umbral de aturdimiento durante la parada",
+     "name_pt": "Resistência-limite a Atordoamento durante o Aparo",
+     "name_fr": "Seuil d'Étourdissement durant la Parade",
+     "name_de": "Betäubungsschwelle beim Parieren",
+     "name_ru": "Порог оглушения во время парирования",
+     "name_ja": "パリィ中にスタン閾値",
+     "name_ko": "흘려보내기 중 기절 한계치",
+     "name_th": "ความยากในการติดสตันขณะแพรี่",
+     "name_zh": "招架期間的暈眩門檻",
+     "name_tr": "Savuşturma Sırasında Sersemletme Eşiği",
+     "id": "huntress_class_start14",
+     "stats": {
+      "parry_stun_threshold_+%_during_parry": 20
+     },
+     "grants_skill": null,
+     "icon": "Art/2DArt/SkillIcons/passives/BucklerNode1.dds"
+    }
+   }
   },
   "43923": {
    "name": "Accuracy",
@@ -103748,7 +107861,28 @@
    "x": 2654,
    "y": 1345,
    "group": 1263,
-   "orbit": 2
+   "orbit": 2,
+   "classes": {
+    "Huntress": {
+     "name": "Stun Threshold during Parry",
+     "name_es": "Umbral de aturdimiento durante la parada",
+     "name_pt": "Resistência-limite a Atordoamento durante o Aparo",
+     "name_fr": "Seuil d'Étourdissement durant la Parade",
+     "name_de": "Betäubungsschwelle beim Parieren",
+     "name_ru": "Порог оглушения во время парирования",
+     "name_ja": "パリィ中にスタン閾値",
+     "name_ko": "흘려보내기 중 기절 한계치",
+     "name_th": "ความยากในการติดสตันขณะแพรี่",
+     "name_zh": "招架期間的暈眩門檻",
+     "name_tr": "Savuşturma Sırasında Sersemletme Eşiği",
+     "id": "huntress_class_start15",
+     "stats": {
+      "parry_stun_threshold_+%_during_parry": 20
+     },
+     "grants_skill": null,
+     "icon": "Art/2DArt/SkillIcons/passives/BucklerNode1.dds"
+    }
+   }
   },
   "19470": {
    "name": "Life and Mana Flask Recovery",
@@ -104550,7 +108684,47 @@
    "x": 2444,
    "y": -2104,
    "group": 1273,
-   "orbit": 7
+   "orbit": 7,
+   "classes": {
+    "Shadow": {
+     "name": "Critical Damage",
+     "name_es": "Daño crítico",
+     "name_pt": "Dano Crítico",
+     "name_fr": "Dégâts critiques",
+     "name_de": "Kritischer Schaden",
+     "name_ru": "Критический урон",
+     "name_ja": "クリティカルダメージ",
+     "name_ko": "치명타 피해",
+     "name_th": "คริติคอล - ความเสียหาย",
+     "name_zh": "暴擊傷害",
+     "name_tr": "Kritik Hasar",
+     "id": "shadow_class_start18",
+     "stats": {
+      "base_critical_strike_multiplier_+": 15
+     },
+     "grants_skill": null,
+     "icon": "Art/2DArt/SkillIcons/passives/DexterityCriticalchanceNode.dds"
+    },
+    "Monk": {
+     "name": "Critical Damage",
+     "name_es": "Daño crítico",
+     "name_pt": "Dano Crítico",
+     "name_fr": "Dégâts critiques",
+     "name_de": "Kritischer Schaden",
+     "name_ru": "Критический урон",
+     "name_ja": "クリティカルダメージ",
+     "name_ko": "치명타 피해",
+     "name_th": "คริติคอล - ความเสียหาย",
+     "name_zh": "暴擊傷害",
+     "name_tr": "Kritik Hasar",
+     "id": "monk_class_start15",
+     "stats": {
+      "base_critical_strike_multiplier_+": 15
+     },
+     "grants_skill": null,
+     "icon": "Art/2DArt/SkillIcons/passives/criticalstrikechance2.dds"
+    }
+   }
   },
   "55088": {
    "name": "Critical Damage",
@@ -104580,7 +108754,47 @@
    "x": 2820,
    "y": -2321,
    "group": 1273,
-   "orbit": 7
+   "orbit": 7,
+   "classes": {
+    "Shadow": {
+     "name": "Critical Damage",
+     "name_es": "Daño crítico",
+     "name_pt": "Dano Crítico",
+     "name_fr": "Dégâts critiques",
+     "name_de": "Kritischer Schaden",
+     "name_ru": "Критический урон",
+     "name_ja": "クリティカルダメージ",
+     "name_ko": "치명타 피해",
+     "name_th": "คริติคอล - ความเสียหาย",
+     "name_zh": "暴擊傷害",
+     "name_tr": "Kritik Hasar",
+     "id": "shadow_class_start20",
+     "stats": {
+      "base_critical_strike_multiplier_+": 15
+     },
+     "grants_skill": null,
+     "icon": "Art/2DArt/SkillIcons/passives/DexterityCriticalchanceNode.dds"
+    },
+    "Monk": {
+     "name": "Critical Damage",
+     "name_es": "Daño crítico",
+     "name_pt": "Dano Crítico",
+     "name_fr": "Dégâts critiques",
+     "name_de": "Kritischer Schaden",
+     "name_ru": "Критический урон",
+     "name_ja": "クリティカルダメージ",
+     "name_ko": "치명타 피해",
+     "name_th": "คริติคอล - ความเสียหาย",
+     "name_zh": "暴擊傷害",
+     "name_tr": "Kritik Hasar",
+     "id": "monk_class_start16",
+     "stats": {
+      "base_critical_strike_multiplier_+": 15
+     },
+     "grants_skill": null,
+     "icon": "Art/2DArt/SkillIcons/passives/criticalstrikechance2.dds"
+    }
+   }
   },
   "34168": {
    "name": "Crashing Wave",
@@ -104610,7 +108824,49 @@
    "x": 2569,
    "y": -2321,
    "group": 1273,
-   "orbit": 7
+   "orbit": 7,
+   "classes": {
+    "Shadow": {
+     "name": "Assassinate",
+     "name_es": "Asesinar",
+     "name_pt": "Assassinar",
+     "name_fr": "Assassinat",
+     "name_de": "Ermorden",
+     "name_ru": "Убийство",
+     "name_ja": "暗殺",
+     "name_ko": "암살",
+     "name_th": "Assassinate",
+     "name_zh": "暗殺",
+     "name_tr": "Suikast",
+     "id": "shadow_class_start19",
+     "stats": {
+      "base_critical_strike_multiplier_+": 20,
+      "critical_strike_chance_+%_against_low_life_monsters": 10,
+      "recover_X_mana_on_killing_blows_which_are_critical_hits": 10
+     },
+     "grants_skill": null,
+     "icon": "Art/2DArt/SkillIcons/passives/DexterityCriticalchanceNode.dds"
+    },
+    "Monk": {
+     "name": "Crashing Wave",
+     "name_es": "Ola aplastante",
+     "name_pt": "Onda Violenta",
+     "name_fr": "Vague écrasante",
+     "name_de": "Zertrümmernde Welle",
+     "name_ru": "Разбивающая волна",
+     "name_ja": "押し潰す波",
+     "name_ko": "요란한 파도",
+     "name_th": "Crashing Wave",
+     "name_zh": "震波",
+     "name_tr": "Yıkıcı Dalga",
+     "id": "monk_class_start14",
+     "stats": {
+      "damage_+%_if_have_crit_in_past_8_seconds": 35
+     },
+     "grants_skill": null,
+     "icon": "Art/2DArt/SkillIcons/passives/CriticalStrikesNotable.dds"
+    }
+   }
   },
   "53960": {
    "name": "Attribute",
@@ -104702,7 +108958,50 @@
    "x": 2478,
    "y": -2485,
    "group": 1276,
-   "orbit": 4
+   "orbit": 4,
+   "classes": {
+    "Shadow": {
+     "name": "Weak Points",
+     "name_es": "Puntos débiles",
+     "name_pt": "Pontos Fracos",
+     "name_fr": "Points faibles",
+     "name_de": "Schwachpunkte",
+     "name_ru": "Слабые точки",
+     "name_ja": "弱点",
+     "name_ko": "약점",
+     "name_th": "Weak Points",
+     "name_zh": "弱點",
+     "name_tr": "Zayıf Nokta",
+     "id": "shadow_class_start16",
+     "stats": {
+      "damaging_ailment_duration_+%": 10,
+      "damage_+%_if_applied_damage_ailment_past_8_seconds": 16,
+      "damage_+%_if_extracted_impale_past_8_seconds": 16
+     },
+     "grants_skill": null,
+     "icon": "Art/2DArt/SkillIcons/passives/DexterityImpaleNotable.dds"
+    },
+    "Monk": {
+     "name": "Essence of the Storm",
+     "name_es": "Esencia de la tormenta",
+     "name_pt": "Essência da Tempestade",
+     "name_fr": "Essence de l'orage",
+     "name_de": "Essenz des Sturms",
+     "name_ru": "Сущность бури",
+     "name_ja": "嵐の精髄",
+     "name_ko": "태풍의 정수",
+     "name_th": "Essence of the Storm",
+     "name_zh": "暴風精髓",
+     "name_tr": "Fırtınanın Özü",
+     "id": "monk_class_start27",
+     "stats": {
+      "non_skill_base_all_damage_%_to_gain_as_lightning": 5,
+      "shock_chance_+%": 30
+     },
+     "grants_skill": null,
+     "icon": "Art/2DArt/SkillIcons/passives/Storm Weaver.dds"
+    }
+   }
   },
   "36778": {
    "name": "Shock Chance",
@@ -104732,7 +109031,47 @@
    "x": 2261,
    "y": -2227,
    "group": 1276,
-   "orbit": 4
+   "orbit": 4,
+   "classes": {
+    "Shadow": {
+     "name": "Attack Damage",
+     "name_es": "Daño de ataques",
+     "name_pt": "Dano de Ataque",
+     "name_fr": "Dégâts d'attaque",
+     "name_de": "Angriffsschaden",
+     "name_ru": "Урон от атак",
+     "name_ja": "アタックダメージ",
+     "name_ko": "공격 피해",
+     "name_th": "โจมตี - ความเสียหาย",
+     "name_zh": "攻擊傷害",
+     "name_tr": "Saldırı Hasarı",
+     "id": "shadow_class_start15__",
+     "stats": {
+      "attack_damage_+%": 10
+     },
+     "grants_skill": null,
+     "icon": "Art/2DArt/SkillIcons/passives/DexterityImpaleNode2.dds"
+    },
+    "Monk": {
+     "name": "Shock Chance",
+     "name_es": "Probabilidad de electrocutar",
+     "name_pt": "Chance de Eletrificar",
+     "name_fr": "Chances d'Électrocution",
+     "name_de": "Chance auf Schocken",
+     "name_ru": "Шанс наложить шок",
+     "name_ja": "感電確率",
+     "name_ko": "감전 확률",
+     "name_th": "ช็อค - โอกาส",
+     "name_zh": "感電機率",
+     "name_tr": "Şok Şansı",
+     "id": "monk_class_start28_",
+     "stats": {
+      "shock_chance_+%": 15
+     },
+     "grants_skill": null,
+     "icon": "Art/2DArt/SkillIcons/passives/LightningDamagenode.dds"
+    }
+   }
   },
   "12925": {
    "name": "Shock Chance",
@@ -104762,7 +109101,47 @@
    "x": 2810,
    "y": -2544,
    "group": 1276,
-   "orbit": 4
+   "orbit": 4,
+   "classes": {
+    "Shadow": {
+     "name": "Attack Damage",
+     "name_es": "Daño de ataques",
+     "name_pt": "Dano de Ataque",
+     "name_fr": "Dégâts d'attaque",
+     "name_de": "Angriffsschaden",
+     "name_ru": "Урон от атак",
+     "name_ja": "アタックダメージ",
+     "name_ko": "공격 피해",
+     "name_th": "โจมตี - ความเสียหาย",
+     "name_zh": "攻擊傷害",
+     "name_tr": "Saldırı Hasarı",
+     "id": "shadow_class_start17",
+     "stats": {
+      "attack_damage_+%": 10
+     },
+     "grants_skill": null,
+     "icon": "Art/2DArt/SkillIcons/passives/DexterityImpaleNode2.dds"
+    },
+    "Monk": {
+     "name": "Shock Chance",
+     "name_es": "Probabilidad de electrocutar",
+     "name_pt": "Chance de Eletrificar",
+     "name_fr": "Chances d'Électrocution",
+     "name_de": "Chance auf Schocken",
+     "name_ru": "Шанс наложить шок",
+     "name_ja": "感電確率",
+     "name_ko": "감전 확률",
+     "name_th": "ช็อค - โอกาส",
+     "name_zh": "感電機率",
+     "name_tr": "Şok Şansı",
+     "id": "monk_class_start29",
+     "stats": {
+      "shock_chance_+%": 15
+     },
+     "grants_skill": null,
+     "icon": "Art/2DArt/SkillIcons/passives/LightningDamagenode.dds"
+    }
+   }
   },
   "61312": {
    "name": "Attribute",
@@ -104886,7 +109265,28 @@
    "x": 2550,
    "y": 1847,
    "group": 1277,
-   "orbit": 7
+   "orbit": 7,
+   "classes": {
+    "Huntress": {
+     "name": "Ailment Threshold",
+     "name_es": "Umbral de estados alterados",
+     "name_pt": "Resistência-limite a Afecções",
+     "name_fr": "Seuil d'Altération",
+     "name_de": "Schwelle für Beeinträchtigungen",
+     "name_ru": "Порог наложения состояний",
+     "name_ja": "状態異常閾値",
+     "name_ko": "상태 이상 한계치",
+     "name_th": "ความยากในการติดเจ็บป่วย",
+     "name_zh": "異常狀態門檻",
+     "name_tr": "Durum Etkisi Eşiği",
+     "id": "huntress_class_start10",
+     "stats": {
+      "ailment_threshold_+%": 15
+     },
+     "grants_skill": null,
+     "icon": "Art/2DArt/SkillIcons/passives/SpellSuppresionNode.dds"
+    }
+   }
   },
   "44527": {
    "name": "Cautious Concoctions",
@@ -104917,7 +109317,29 @@
    "x": 2808,
    "y": 1884,
    "group": 1277,
-   "orbit": 2
+   "orbit": 2,
+   "classes": {
+    "Huntress": {
+     "name": "Attuned with Nature",
+     "name_es": "En sintonía con la naturaleza",
+     "name_pt": "Em Sintonia com a Natureza",
+     "name_fr": "En harmonie avec la nature",
+     "name_de": "Eins mit der Natur",
+     "name_ru": "Близость к природе",
+     "name_ja": "自然との調和",
+     "name_ko": "자연과의 조율",
+     "name_th": "Attuned with Nature",
+     "name_zh": "自然調和",
+     "name_tr": "Doğayla Uyumlu",
+     "id": "huntress_class_start12_",
+     "stats": {
+      "ailment_threshold_+%": 25,
+      "stun_threshold_+%_when_on_full_life": 25
+     },
+     "grants_skill": null,
+     "icon": "Art/2DArt/SkillIcons/passives/StunAvoidNotable.dds"
+    }
+   }
   },
   "38814": {
    "name": "Attribute",
@@ -104981,7 +109403,49 @@
    "x": 2672,
    "y": -2142,
    "group": 1279,
-   "orbit": 2
+   "orbit": 2,
+   "classes": {
+    "Shadow": {
+     "name": "Careful Planning",
+     "name_es": "Planificación cuidadosa",
+     "name_pt": "Planejamento Cuidadoso",
+     "name_fr": "Planification méticuleuse",
+     "name_de": "Sorgfältige Planung",
+     "name_ru": "Тщательное планирование",
+     "name_ja": "綿密な計画",
+     "name_ko": "철저한 계획",
+     "name_th": "Careful Planning",
+     "name_zh": "審慎計畫",
+     "name_tr": "Titiz Planlama",
+     "id": "shadow_class_start23",
+     "stats": {
+      "skill_speed_+%": 5,
+      "base_cooldown_speed_+%": 15
+     },
+     "grants_skill": null,
+     "icon": "Art/2DArt/SkillIcons/passives/Harrier.dds"
+    },
+    "Monk": {
+     "name": "Flow State",
+     "name_es": "Estado de fluidez",
+     "name_pt": "Voando Baixo",
+     "name_fr": "État d'affluence",
+     "name_de": "Fließender Zustand",
+     "name_ru": "Состояние потока",
+     "name_ja": "フロー状態",
+     "name_ko": "몰입 상태",
+     "name_th": "Flow State",
+     "name_zh": "戰鬥節奏",
+     "name_tr": "Akış Hâli",
+     "id": "monk_class_start21_",
+     "stats": {
+      "skill_speed_+%": 5,
+      "mana_regeneration_rate_+%": 15
+     },
+     "grants_skill": null,
+     "icon": "Art/2DArt/SkillIcons/passives/Harrier.dds"
+    }
+   }
   },
   "14725": {
    "name": "Skill Speed",
@@ -105011,7 +109475,47 @@
    "x": 2591,
    "y": -2002,
    "group": 1279,
-   "orbit": 2
+   "orbit": 2,
+   "classes": {
+    "Shadow": {
+     "name": "Skill Speed",
+     "name_es": "Velocidad de habilidades",
+     "name_pt": "Velocidade de Habilidade",
+     "name_fr": "Vitesse des Aptitudes",
+     "name_de": "Fertigkeitengeschwindigkeit",
+     "name_ru": "Скорость умений",
+     "name_ja": "スキルスピード",
+     "name_ko": "스킬 속도",
+     "name_th": "สกิล - ความเร็ว",
+     "name_zh": "技能速度",
+     "name_tr": "Yetenek Hızı",
+     "id": "shadow_class_start21",
+     "stats": {
+      "skill_speed_+%": 3
+     },
+     "grants_skill": null,
+     "icon": "Art/2DArt/SkillIcons/passives/Harrier.dds"
+    },
+    "Monk": {
+     "name": "Skill Speed",
+     "name_es": "Velocidad de habilidades",
+     "name_pt": "Velocidade de Habilidade",
+     "name_fr": "Vitesse des Aptitudes",
+     "name_de": "Fertigkeitengeschwindigkeit",
+     "name_ru": "Скорость умений",
+     "name_ja": "スキルスピード",
+     "name_ko": "스킬 속도",
+     "name_th": "สกิล - ความเร็ว",
+     "name_zh": "技能速度",
+     "name_tr": "Yetenek Hızı",
+     "id": "monk_class_start22",
+     "stats": {
+      "skill_speed_+%": 3
+     },
+     "grants_skill": null,
+     "icon": "Art/2DArt/SkillIcons/passives/Harrier.dds"
+    }
+   }
   },
   "32545": {
    "name": "Skill Speed",
@@ -105041,7 +109545,47 @@
    "x": 2834,
    "y": -2142,
    "group": 1279,
-   "orbit": 2
+   "orbit": 2,
+   "classes": {
+    "Shadow": {
+     "name": "Skill Speed",
+     "name_es": "Velocidad de habilidades",
+     "name_pt": "Velocidade de Habilidade",
+     "name_fr": "Vitesse des Aptitudes",
+     "name_de": "Fertigkeitengeschwindigkeit",
+     "name_ru": "Скорость умений",
+     "name_ja": "スキルスピード",
+     "name_ko": "스킬 속도",
+     "name_th": "สกิล - ความเร็ว",
+     "name_zh": "技能速度",
+     "name_tr": "Yetenek Hızı",
+     "id": "shadow_class_start22",
+     "stats": {
+      "skill_speed_+%": 3
+     },
+     "grants_skill": null,
+     "icon": "Art/2DArt/SkillIcons/passives/Harrier.dds"
+    },
+    "Monk": {
+     "name": "Skill Speed",
+     "name_es": "Velocidad de habilidades",
+     "name_pt": "Velocidade de Habilidade",
+     "name_fr": "Vitesse des Aptitudes",
+     "name_de": "Fertigkeitengeschwindigkeit",
+     "name_ru": "Скорость умений",
+     "name_ja": "スキルスピード",
+     "name_ko": "스킬 속도",
+     "name_th": "สกิล - ความเร็ว",
+     "name_zh": "技能速度",
+     "name_tr": "Yetenek Hızı",
+     "id": "monk_class_start23",
+     "stats": {
+      "skill_speed_+%": 3
+     },
+     "grants_skill": null,
+     "icon": "Art/2DArt/SkillIcons/passives/Harrier.dds"
+    }
+   }
   },
   "19104": {
    "name": "Eagle Eye",
@@ -105072,7 +109616,29 @@
    "x": 2771,
    "y": 1600,
    "group": 1281,
-   "orbit": 0
+   "orbit": 0,
+   "classes": {
+    "Huntress": {
+     "name": "Reflex Action",
+     "name_es": "Acción refleja",
+     "name_pt": "Ação Reflexa",
+     "name_fr": "Action réflexe",
+     "name_de": "Reflexhandlung",
+     "name_ru": "Рефлекторное действие",
+     "name_ja": "反射行動",
+     "name_ko": "반사 작용",
+     "name_th": "Reflex Action",
+     "name_zh": "反射行為",
+     "name_tr": "Refleks Hareketi",
+     "id": "huntress_class_start16",
+     "stats": {
+      "parry_damage_+%": 30,
+      "parry_evasion_rating_+%_during_parry": 30
+     },
+     "grants_skill": null,
+     "icon": "Art/2DArt/SkillIcons/passives/BucklersNotable1.dds"
+    }
+   }
   },
   "53560": {
    "name": "Lightning Skill Chain Chance",
@@ -107171,7 +111737,49 @@
    "x": 2779,
    "y": -1737,
    "group": 1300,
-   "orbit": 2
+   "orbit": 2,
+   "classes": {
+    "Shadow": {
+     "name": "Evasion and Energy Shield",
+     "name_es": "Evasión y escudo de energía",
+     "name_pt": "Evasão e Escudo de Energia",
+     "name_fr": "Évasion et Bouclier d'énergie",
+     "name_de": "Ausweichen und Energieschild",
+     "name_ru": "Уклонение и энергетический щит",
+     "name_ja": "回避およびエナジーシールド",
+     "name_ko": "회피 및 에너지 보호막",
+     "name_th": "การหลบหลีกและโล่พลังงาน",
+     "name_zh": "閃避和能量護盾",
+     "name_tr": "Kaçınma ve Enerji Kalkanı",
+     "id": "shadow_class_start27",
+     "stats": {
+      "evasion_rating_+%": 12,
+      "maximum_energy_shield_+%": 12
+     },
+     "grants_skill": null,
+     "icon": "Art/2DArt/SkillIcons/passives/EvasionandEnergyShieldNode.dds"
+    },
+    "Monk": {
+     "name": "Evasion and Energy Shield",
+     "name_es": "Evasión y escudo de energía",
+     "name_pt": "Evasão e Escudo de Energia",
+     "name_fr": "Évasion et Bouclier d'énergie",
+     "name_de": "Ausweichen und Energieschild",
+     "name_ru": "Уклонение и энергетический щит",
+     "name_ja": "回避およびエナジーシールド",
+     "name_ko": "회피 및 에너지 보호막",
+     "name_th": "การหลบหลีกและโล่พลังงาน",
+     "name_zh": "閃避和能量護盾",
+     "name_tr": "Kaçınma ve Enerji Kalkanı",
+     "id": "monk_class_start5",
+     "stats": {
+      "evasion_rating_+%": 12,
+      "maximum_energy_shield_+%": 12
+     },
+     "grants_skill": null,
+     "icon": "Art/2DArt/SkillIcons/passives/EvasionandEnergyShieldNode.dds"
+    }
+   }
   },
   "15975": {
    "name": "Evasion and Energy Shield",
@@ -107202,7 +111810,49 @@
    "x": 2894,
    "y": -1538,
    "group": 1300,
-   "orbit": 2
+   "orbit": 2,
+   "classes": {
+    "Shadow": {
+     "name": "Evasion and Energy Shield",
+     "name_es": "Evasión y escudo de energía",
+     "name_pt": "Evasão e Escudo de Energia",
+     "name_fr": "Évasion et Bouclier d'énergie",
+     "name_de": "Ausweichen und Energieschild",
+     "name_ru": "Уклонение и энергетический щит",
+     "name_ja": "回避およびエナジーシールド",
+     "name_ko": "회피 및 에너지 보호막",
+     "name_th": "การหลบหลีกและโล่พลังงาน",
+     "name_zh": "閃避和能量護盾",
+     "name_tr": "Kaçınma ve Enerji Kalkanı",
+     "id": "shadow_class_start28",
+     "stats": {
+      "evasion_rating_+%": 12,
+      "maximum_energy_shield_+%": 12
+     },
+     "grants_skill": null,
+     "icon": "Art/2DArt/SkillIcons/passives/EvasionandEnergyShieldNode.dds"
+    },
+    "Monk": {
+     "name": "Evasion and Energy Shield",
+     "name_es": "Evasión y escudo de energía",
+     "name_pt": "Evasão e Escudo de Energia",
+     "name_fr": "Évasion et Bouclier d'énergie",
+     "name_de": "Ausweichen und Energieschild",
+     "name_ru": "Уклонение и энергетический щит",
+     "name_ja": "回避およびエナジーシールド",
+     "name_ko": "회피 및 에너지 보호막",
+     "name_th": "การหลบหลีกและโล่พลังงาน",
+     "name_zh": "閃避和能量護盾",
+     "name_tr": "Kaçınma ve Enerji Kalkanı",
+     "id": "monk_class_start6_",
+     "stats": {
+      "evasion_rating_+%": 12,
+      "maximum_energy_shield_+%": 12
+     },
+     "grants_skill": null,
+     "icon": "Art/2DArt/SkillIcons/passives/EvasionandEnergyShieldNode.dds"
+    }
+   }
   },
   "62984": {
    "name": "Mindful Awareness",
@@ -107234,6 +111884,48 @@
    "y": -1776,
    "group": 1300,
    "orbit": 2,
+   "classes": {
+    "Shadow": {
+     "name": "Mindful Awareness",
+     "name_es": "Conciencia consciente",
+     "name_pt": "Consciência Alerta",
+     "name_fr": "Présence d'esprit",
+     "name_de": "Gedankenbewusstsein",
+     "name_ru": "Осознанность",
+     "name_ja": "研ぎ澄まされた意識",
+     "name_ko": "열린 사고의 마음가짐",
+     "name_th": "Mindful Awareness",
+     "name_zh": "正念覺察",
+     "name_tr": "Bilinçli Farkındalık",
+     "id": "shadow_class_start29",
+     "stats": {
+      "evasion_rating_+%": 24,
+      "maximum_energy_shield_+%": 24
+     },
+     "grants_skill": null,
+     "icon": "Art/2DArt/SkillIcons/passives/EvasionandEnergyShieldNode.dds"
+    },
+    "Monk": {
+     "name": "Mindful Awareness",
+     "name_es": "Conciencia consciente",
+     "name_pt": "Consciência Alerta",
+     "name_fr": "Présence d'esprit",
+     "name_de": "Gedankenbewusstsein",
+     "name_ru": "Осознанность",
+     "name_ja": "研ぎ澄まされた意識",
+     "name_ko": "열린 사고의 마음가짐",
+     "name_th": "Mindful Awareness",
+     "name_zh": "正念覺察",
+     "name_tr": "Bilinçli Farkındalık",
+     "id": "monk_class_start7",
+     "stats": {
+      "evasion_rating_+%": 24,
+      "maximum_energy_shield_+%": 24
+     },
+     "grants_skill": null,
+     "icon": "Art/2DArt/SkillIcons/passives/EvasionandEnergyShieldNode.dds"
+    }
+   },
    "mastery_art": "EvasionEnergyShield"
   },
   "58182": {
@@ -107264,7 +111956,47 @@
    "x": 2768,
    "y": -1985,
    "group": 1300,
-   "orbit": 3
+   "orbit": 3,
+   "classes": {
+    "Shadow": {
+     "name": "Life on Kill",
+     "name_es": "Vida al matar",
+     "name_pt": "Vida ao Matar",
+     "name_fr": "Vie en Tuant",
+     "name_de": "Leben bei Tötung",
+     "name_ru": "Здоровье при убийстве",
+     "name_ja": "キル時ライフ",
+     "name_ko": "처치 시 생명력",
+     "name_th": "พลังชีวิตเมื่อสังหาร",
+     "name_zh": "擊殺時回復生命",
+     "name_tr": "Öldürmede Can",
+     "id": "shadow_class_start24",
+     "stats": {
+      "base_life_gained_on_enemy_death": 3
+     },
+     "grants_skill": null,
+     "icon": "Art/2DArt/SkillIcons/passives/LifeRegenerationLowlifeBonusNotable.dds"
+    },
+    "Monk": {
+     "name": "Life on Kill",
+     "name_es": "Vida al matar",
+     "name_pt": "Vida ao Matar",
+     "name_fr": "Vie en Tuant",
+     "name_de": "Leben bei Tötung",
+     "name_ru": "Здоровье при убийстве",
+     "name_ja": "キル時ライフ",
+     "name_ko": "처치 시 생명력",
+     "name_th": "พลังชีวิตเมื่อสังหาร",
+     "name_zh": "擊殺時回復生命",
+     "name_tr": "Öldürmede Can",
+     "id": "monk_class_start11_",
+     "stats": {
+      "base_life_gained_on_enemy_death": 3
+     },
+     "grants_skill": null,
+     "icon": "Art/2DArt/SkillIcons/passives/HiredKiller2.dds"
+    }
+   }
   },
   "7344": {
    "name": "Life from Death",
@@ -107294,7 +112026,48 @@
    "x": 3226,
    "y": -1862,
    "group": 1300,
-   "orbit": 3
+   "orbit": 3,
+   "classes": {
+    "Shadow": {
+     "name": "Reaping",
+     "name_es": "Cosechar",
+     "name_pt": "Ceifa",
+     "name_fr": "Fauchage",
+     "name_de": "Ernte",
+     "name_ru": "Пожинание",
+     "name_ja": "刈り取り",
+     "name_ko": "낫질",
+     "name_th": "Reaping",
+     "name_zh": "收割",
+     "name_tr": "Biçme",
+     "id": "shadow_class_start25",
+     "stats": {
+      "recover_%_maximum_life_on_kill": 1,
+      "recover_x_life_on_hit_with_opening_strike_against_target": 10
+     },
+     "grants_skill": null,
+     "icon": "Art/2DArt/SkillIcons/passives/LifeGainOnHitNotable.dds"
+    },
+    "Monk": {
+     "name": "Life from Death",
+     "name_es": "Vida desde la muerte",
+     "name_pt": "Vida da Morte",
+     "name_fr": "De la mort jaillit la vie",
+     "name_de": "Leben aus dem Tod",
+     "name_ru": "Жизнь из смерти",
+     "name_ja": "死から生まれる命",
+     "name_ko": "죽음에서 피어난 삶",
+     "name_th": "Life from Death",
+     "name_zh": "死而復生",
+     "name_tr": "Ölümden Gelen Hayat",
+     "id": "monk_class_start13_",
+     "stats": {
+      "recover_%_maximum_life_on_kill": 3
+     },
+     "grants_skill": null,
+     "icon": "Art/2DArt/SkillIcons/passives/HiredKiller2.dds"
+    }
+   }
   },
   "26931": {
    "name": "Life on Kill",
@@ -107324,7 +112097,47 @@
    "x": 3103,
    "y": -1405,
    "group": 1300,
-   "orbit": 3
+   "orbit": 3,
+   "classes": {
+    "Shadow": {
+     "name": "Life on Kill",
+     "name_es": "Vida al matar",
+     "name_pt": "Vida ao Matar",
+     "name_fr": "Vie en Tuant",
+     "name_de": "Leben bei Tötung",
+     "name_ru": "Здоровье при убийстве",
+     "name_ja": "キル時ライフ",
+     "name_ko": "처치 시 생명력",
+     "name_th": "พลังชีวิตเมื่อสังหาร",
+     "name_zh": "擊殺時回復生命",
+     "name_tr": "Öldürmede Can",
+     "id": "shadow_class_start26",
+     "stats": {
+      "base_life_gained_on_enemy_death": 3
+     },
+     "grants_skill": null,
+     "icon": "Art/2DArt/SkillIcons/passives/LifeRegenerationLowlifeBonusNotable.dds"
+    },
+    "Monk": {
+     "name": "Life on Kill",
+     "name_es": "Vida al matar",
+     "name_pt": "Vida ao Matar",
+     "name_fr": "Vie en Tuant",
+     "name_de": "Leben bei Tötung",
+     "name_ru": "Здоровье при убийстве",
+     "name_ja": "キル時ライフ",
+     "name_ko": "처치 시 생명력",
+     "name_th": "พลังชีวิตเมื่อสังหาร",
+     "name_zh": "擊殺時回復生命",
+     "name_tr": "Öldürmede Can",
+     "id": "monk_class_start12",
+     "stats": {
+      "base_life_gained_on_enemy_death": 3
+     },
+     "grants_skill": null,
+     "icon": "Art/2DArt/SkillIcons/passives/HiredKiller2.dds"
+    }
+   }
   },
   "12337": {
    "name": "Flash Storm",
@@ -108056,7 +112869,28 @@
    "x": 3105,
    "y": 2128,
    "group": 1312,
-   "orbit": 0
+   "orbit": 0,
+   "classes": {
+    "Huntress": {
+     "name": "Ailment Threshold",
+     "name_es": "Umbral de estados alterados",
+     "name_pt": "Resistência-limite a Afecções",
+     "name_fr": "Seuil d'Altération",
+     "name_de": "Schwelle für Beeinträchtigungen",
+     "name_ru": "Порог наложения состояний",
+     "name_ja": "状態異常閾値",
+     "name_ko": "상태 이상 한계치",
+     "name_th": "ความยากในการติดเจ็บป่วย",
+     "name_zh": "異常狀態門檻",
+     "name_tr": "Durum Etkisi Eşiği",
+     "id": "huntress_class_start11",
+     "stats": {
+      "ailment_threshold_+%": 15
+     },
+     "grants_skill": null,
+     "icon": "Art/2DArt/SkillIcons/passives/SpellSuppresionNode.dds"
+    }
+   }
   },
   "6772": {
    "name": "Attribute",
@@ -108116,7 +112950,29 @@
    "x": 3028,
    "y": 1477,
    "group": 1313,
-   "orbit": 2
+   "orbit": 2,
+   "classes": {
+    "Huntress": {
+     "name": "Eagle Eye",
+     "name_es": "Ojo de águila",
+     "name_pt": "Olho de Águia",
+     "name_fr": "Œil d'aigle",
+     "name_de": "Adlerauge",
+     "name_ru": "Орлиный глаз",
+     "name_ja": "鷲の目",
+     "name_ko": "독수리의 눈",
+     "name_th": "Eagle Eye",
+     "name_zh": "鷹眼",
+     "name_tr": "Kartal Gözü",
+     "id": "huntress_class_start9",
+     "stats": {
+      "accuracy_rating_+%": 10,
+      "accuracy_rating": 30
+     },
+     "grants_skill": null,
+     "icon": "Art/2DArt/SkillIcons/passives/eagleeye.dds"
+    }
+   }
   },
   "13783": {
    "name": "Ailment Chance",
@@ -108146,7 +113002,28 @@
    "x": 2867,
    "y": 1272,
    "group": 1313,
-   "orbit": 7
+   "orbit": 7,
+   "classes": {
+    "Huntress": {
+     "name": "Accuracy",
+     "name_es": "Precisión",
+     "name_pt": "Precisão",
+     "name_fr": "Précision",
+     "name_de": "Genauigkeit",
+     "name_ru": "Меткость",
+     "name_ja": "命中力",
+     "name_ko": "정확도",
+     "name_th": "ความแม่นยำ",
+     "name_zh": "命中",
+     "name_tr": "İsabet",
+     "id": "huntress_class_start17",
+     "stats": {
+      "accuracy_rating_+%": 8
+     },
+     "grants_skill": null,
+     "icon": "Art/2DArt/SkillIcons/passives/accuracydex.dds"
+    }
+   }
   },
   "22795": {
    "name": "Projectile Damage",
@@ -108176,7 +113053,29 @@
    "x": 2932,
    "y": 1159,
    "group": 1313,
-   "orbit": 7
+   "orbit": 7,
+   "classes": {
+    "Huntress": {
+     "name": "Melee and Projectile Damage",
+     "name_es": "Daño cuerpo a cuerpo y de proyectiles",
+     "name_pt": "Dano Corpo a Corpo e de Projétil",
+     "name_fr": "Dégâts de Mêlée et des Projectiles",
+     "name_de": "Nahkampf- und Projektilschaden",
+     "name_ru": "Урон в ближнем бою и урон снарядами",
+     "name_ja": "近接および投射物ダメージ",
+     "name_ko": "근접 및 투사체 피해",
+     "name_th": "ความเสียหายประชิดและโพรเจกไทล์",
+     "name_zh": "近戰和投射物傷害",
+     "name_tr": "Yakın Dövüş ve Atış Hasarı",
+     "id": "huntress_class_start5",
+     "stats": {
+      "melee_damage_+%": 10,
+      "projectile_damage_+%": 10
+     },
+     "grants_skill": null,
+     "icon": "Art/2DArt/SkillIcons/passives/ChannellingAttacksNode.dds"
+    }
+   }
   },
   "42781": {
    "name": "Clean Shot",
@@ -108207,7 +113106,29 @@
    "x": 3190,
    "y": 1197,
    "group": 1313,
-   "orbit": 2
+   "orbit": 2,
+   "classes": {
+    "Huntress": {
+     "name": "Stalk and Leap",
+     "name_es": "Acechar y saltar",
+     "name_pt": "Perseguir e Saltar",
+     "name_fr": "Traquer et Bondir",
+     "name_de": "Pirschen und Anspringen",
+     "name_ru": "Выслеживание и бросок",
+     "name_ja": "忍び寄り飛び掛かる",
+     "name_ko": "추적과 도약",
+     "name_th": "Stalk and Leap",
+     "name_zh": "潛獵躍擊",
+     "name_tr": "Takip ve Sıçrama",
+     "id": "huntress_class_start8",
+     "stats": {
+      "projectile_damage_+%_if_youve_dealt_melee_hit_recently": 30,
+      "melee_damage_+%_if_youve_dealt_projectile_attack_hit_recently": 30
+     },
+     "grants_skill": null,
+     "icon": "Art/2DArt/SkillIcons/passives/GreenAttackSmallPassive.dds"
+    }
+   }
   },
   "50192": {
    "name": "Life",
@@ -108268,7 +113189,50 @@
    "x": 3197,
    "y": -1249,
    "group": 1315,
-   "orbit": 2
+   "orbit": 2,
+   "classes": {
+    "Shadow": {
+     "name": "From the Shadows",
+     "name_es": "Desde las sombras",
+     "name_pt": "Vindo das Sombras",
+     "name_fr": "Depuis les Ombres",
+     "name_de": "Aus den Schatten",
+     "name_ru": "Из теней",
+     "name_ja": "影から",
+     "name_ko": "어둠 속에서",
+     "name_th": "From the Shadows",
+     "name_zh": "來自暗影",
+     "name_tr": "Gölgelerden",
+     "id": "shadow_class_start31",
+     "stats": {
+      "ambushing_skill_damage_+%": 30,
+      "evasion_rating_+%_when_recently_broken_stealth": 30,
+      "movement_speed_+%_while_in_stealth": 6
+     },
+     "grants_skill": null,
+     "icon": "Art/2DArt/SkillIcons/passives/DexterityStealthNotable.dds"
+    },
+    "Monk": {
+     "name": "Mystic Stance",
+     "name_es": "Postura mística",
+     "name_pt": "Postura Mística",
+     "name_fr": "Posture mystique",
+     "name_de": "Mystische Haltung",
+     "name_ru": "Мистическая стойка",
+     "name_ja": "神秘のスタンス",
+     "name_ko": "신비한 태세",
+     "name_th": "Mystic Stance",
+     "name_zh": "秘術姿態",
+     "name_tr": "Mistik Duruş",
+     "id": "monk_class_start10",
+     "stats": {
+      "energy_shield_delay_-%": 12,
+      "stun_threshold_+%_when_on_full_life": 30
+     },
+     "grants_skill": null,
+     "icon": "Art/2DArt/SkillIcons/passives/MineManaReservationNotable.dds"
+    }
+   }
   },
   "65437": {
    "name": "Energy Shield Delay",
@@ -108298,7 +113262,47 @@
    "x": 3035,
    "y": -1249,
    "group": 1315,
-   "orbit": 2
+   "orbit": 2,
+   "classes": {
+    "Shadow": {
+     "name": "Evasion",
+     "name_es": "Evasión",
+     "name_pt": "Evasão",
+     "name_fr": "Évasion",
+     "name_de": "Ausweichen",
+     "name_ru": "Уклонение",
+     "name_ja": "回避力",
+     "name_ko": "회피",
+     "name_th": "การหลบหลีก",
+     "name_zh": "閃避",
+     "name_tr": "Kaçınma",
+     "id": "shadow_class_start30",
+     "stats": {
+      "evasion_rating_+%": 15
+     },
+     "grants_skill": null,
+     "icon": "Art/2DArt/SkillIcons/passives/DexterityStealthNode.dds"
+    },
+    "Monk": {
+     "name": "Energy Shield Delay",
+     "name_es": "Demora del escudo de energía",
+     "name_pt": "Adiamento de Escudo de Energia",
+     "name_fr": "Délai du Bouclier d'énergie",
+     "name_de": "Energieschild-Verzögerung",
+     "name_ru": "Задержка энергетического щита",
+     "name_ja": "エナジーシールド遅延",
+     "name_ko": "에너지 보호막 지연시간",
+     "name_th": "โล่พลังงาน - ระยะเวลารอ",
+     "name_zh": "能量護盾延遲",
+     "name_tr": "Enerji Kalkanı Gecikmesi",
+     "id": "monk_class_start8",
+     "stats": {
+      "energy_shield_delay_-%": 6
+     },
+     "grants_skill": null,
+     "icon": "Art/2DArt/SkillIcons/passives/EnergyShieldNode.dds"
+    }
+   }
   },
   "30634": {
    "name": "Energy Shield Delay",
@@ -108328,7 +113332,47 @@
    "x": 3278,
    "y": -1389,
    "group": 1315,
-   "orbit": 2
+   "orbit": 2,
+   "classes": {
+    "Shadow": {
+     "name": "Evasion",
+     "name_es": "Evasión",
+     "name_pt": "Evasão",
+     "name_fr": "Évasion",
+     "name_de": "Ausweichen",
+     "name_ru": "Уклонение",
+     "name_ja": "回避力",
+     "name_ko": "회피",
+     "name_th": "การหลบหลีก",
+     "name_zh": "閃避",
+     "name_tr": "Kaçınma",
+     "id": "shadow_class_start32_",
+     "stats": {
+      "evasion_rating_+%": 15
+     },
+     "grants_skill": null,
+     "icon": "Art/2DArt/SkillIcons/passives/DexterityStealthNode.dds"
+    },
+    "Monk": {
+     "name": "Energy Shield Delay",
+     "name_es": "Demora del escudo de energía",
+     "name_pt": "Adiamento de Escudo de Energia",
+     "name_fr": "Délai du Bouclier d'énergie",
+     "name_de": "Energieschild-Verzögerung",
+     "name_ru": "Задержка энергетического щита",
+     "name_ja": "エナジーシールド遅延",
+     "name_ko": "에너지 보호막 지연시간",
+     "name_th": "โล่พลังงาน - ระยะเวลารอ",
+     "name_zh": "能量護盾延遲",
+     "name_tr": "Enerji Kalkanı Gecikmesi",
+     "id": "monk_class_start9",
+     "stats": {
+      "energy_shield_delay_-%": 6
+     },
+     "grants_skill": null,
+     "icon": "Art/2DArt/SkillIcons/passives/EnergyShieldNode.dds"
+    }
+   }
   },
   "50516": {
    "name": "Attack Area and Flammability Magnitude",
@@ -108638,7 +113682,47 @@
    "x": 3060,
    "y": -846,
    "group": 1318,
-   "orbit": 4
+   "orbit": 4,
+   "classes": {
+    "Shadow": {
+     "name": "Immobilisation Buildup",
+     "name_es": "Acumulación de inmovilización",
+     "name_pt": "Acúmulo de Imobilização",
+     "name_fr": "Accumulation d'Immobilisation",
+     "name_de": "Immobilisierungsaufbau",
+     "name_ru": "Накопление обездвиживания",
+     "name_ja": "移動不可蓄積",
+     "name_ko": "이동 불가 축적",
+     "name_th": "การสะสมค่าขยับไม่ได้",
+     "name_zh": "禁錮累積",
+     "name_tr": "Hareketsizlik Birikimi",
+     "id": "shadow_class_start33",
+     "stats": {
+      "hit_damage_immobilisation_multiplier_+%": 15
+     },
+     "grants_skill": null,
+     "icon": "Art/2DArt/SkillIcons/passives/DexteritySpeedrecoveryNode.dds"
+    },
+    "Monk": {
+     "name": "Freeze Buildup",
+     "name_es": "Acumulación del congelamiento",
+     "name_pt": "Acúmulo de Congelamento",
+     "name_fr": "Accumulation de Gel",
+     "name_de": "Einfrierungsaufbau",
+     "name_ru": "Накопление заморозки",
+     "name_ja": "凍結蓄積",
+     "name_ko": "동결 축적",
+     "name_th": "แช่แข็ง - การสะสมค่า",
+     "name_zh": "冰凍累積",
+     "name_tr": "Donma Birikimi",
+     "id": "monk_class_start24_",
+     "stats": {
+      "hit_damage_freeze_multiplier_+%": 15
+     },
+     "grants_skill": null,
+     "icon": "Art/2DArt/SkillIcons/passives/colddamage.dds"
+    }
+   }
   },
   "53149": {
    "name": "Freeze Buildup",
@@ -108668,7 +113752,47 @@
    "x": 3609,
    "y": -1162,
    "group": 1318,
-   "orbit": 4
+   "orbit": 4,
+   "classes": {
+    "Shadow": {
+     "name": "Immobilisation Buildup",
+     "name_es": "Acumulación de inmovilización",
+     "name_pt": "Acúmulo de Imobilização",
+     "name_fr": "Accumulation d'Immobilisation",
+     "name_de": "Immobilisierungsaufbau",
+     "name_ru": "Накопление обездвиживания",
+     "name_ja": "移動不可蓄積",
+     "name_ko": "이동 불가 축적",
+     "name_th": "การสะสมค่าขยับไม่ได้",
+     "name_zh": "禁錮累積",
+     "name_tr": "Hareketsizlik Birikimi",
+     "id": "shadow_class_start35",
+     "stats": {
+      "hit_damage_immobilisation_multiplier_+%": 15
+     },
+     "grants_skill": null,
+     "icon": "Art/2DArt/SkillIcons/passives/DexteritySpeedrecoveryNode.dds"
+    },
+    "Monk": {
+     "name": "Freeze Buildup",
+     "name_es": "Acumulación del congelamiento",
+     "name_pt": "Acúmulo de Congelamento",
+     "name_fr": "Accumulation de Gel",
+     "name_de": "Einfrierungsaufbau",
+     "name_ru": "Накопление заморозки",
+     "name_ja": "凍結蓄積",
+     "name_ko": "동결 축적",
+     "name_th": "แช่แข็ง - การสะสมค่า",
+     "name_zh": "冰凍累積",
+     "name_tr": "Donma Birikimi",
+     "id": "monk_class_start25",
+     "stats": {
+      "hit_damage_freeze_multiplier_+%": 15
+     },
+     "grants_skill": null,
+     "icon": "Art/2DArt/SkillIcons/passives/colddamage.dds"
+    }
+   }
   },
   "32683": {
    "name": "Essence of the Mountain",
@@ -108699,7 +113823,50 @@
    "x": 3392,
    "y": -904,
    "group": 1318,
-   "orbit": 4
+   "orbit": 4,
+   "classes": {
+    "Shadow": {
+     "name": "Paralysed in Fear",
+     "name_es": "Paralizado por el miedo",
+     "name_pt": "Paralisado de Medo",
+     "name_fr": "Paralysé par la peur",
+     "name_de": "Vor Angst gelähmt",
+     "name_ru": "Парализованный страхом",
+     "name_ja": "恐怖による硬直",
+     "name_ko": "공포로 마비됨",
+     "name_th": "Paralysed in Fear",
+     "name_zh": "恐懼癱瘓",
+     "name_tr": "Korkudan Kaskatı",
+     "id": "shadow_class_start34_",
+     "stats": {
+      "hit_damage_immobilisation_multiplier_+%": 20,
+      "blind_duration_+%": 20,
+      "enemies_intimidated_x_seconds_when_immobilised": 4
+     },
+     "grants_skill": null,
+     "icon": "Art/2DArt/SkillIcons/passives/DexteritySpeedrecoveryNotable.dds"
+    },
+    "Monk": {
+     "name": "Essence of the Mountain",
+     "name_es": "Esencia de la montaña",
+     "name_pt": "Essência da Montanha",
+     "name_fr": "Essence de la montagne",
+     "name_de": "Essenz des Berges",
+     "name_ru": "Сущность горы",
+     "name_ja": "山の精髄",
+     "name_ko": "산의 정수",
+     "name_th": "Essence of the Mountain",
+     "name_zh": "山地精華",
+     "name_tr": "Dağın Özü",
+     "id": "monk_class_start26",
+     "stats": {
+      "non_skill_base_all_damage_%_to_gain_as_cold": 5,
+      "hit_damage_freeze_multiplier_+%": 20
+     },
+     "grants_skill": null,
+     "icon": "Art/2DArt/SkillIcons/passives/ColdDamagenode.dds"
+    }
+   }
   },
   "58329": {
    "name": "Attribute",
@@ -110057,7 +115224,29 @@
    "x": 3399,
    "y": 1369,
    "group": 1343,
-   "orbit": 0
+   "orbit": 0,
+   "classes": {
+    "Huntress": {
+     "name": "Melee and Projectile Damage",
+     "name_es": "Daño cuerpo a cuerpo y de proyectiles",
+     "name_pt": "Dano Corpo a Corpo e de Projétil",
+     "name_fr": "Dégâts de Mêlée et des Projectiles",
+     "name_de": "Nahkampf- und Projektilschaden",
+     "name_ru": "Урон в ближнем бою и урон снарядами",
+     "name_ja": "近接および投射物ダメージ",
+     "name_ko": "근접 및 투사체 피해",
+     "name_th": "ความเสียหายประชิดและโพรเจกไทล์",
+     "name_zh": "近戰和投射物傷害",
+     "name_tr": "Yakın Dövüş ve Atış Hasarı",
+     "id": "huntress_class_start6",
+     "stats": {
+      "melee_damage_+%": 10,
+      "projectile_damage_+%": 10
+     },
+     "grants_skill": null,
+     "icon": "Art/2DArt/SkillIcons/passives/ChannellingAttacksNode.dds"
+    }
+   }
   },
   "57513": {
    "name": "Eldritch Battery",
@@ -110241,7 +115430,28 @@
    "x": 3434,
    "y": 1627,
    "group": 1346,
-   "orbit": 0
+   "orbit": 0,
+   "classes": {
+    "Huntress": {
+     "name": "Accuracy",
+     "name_es": "Precisión",
+     "name_pt": "Precisão",
+     "name_fr": "Précision",
+     "name_de": "Genauigkeit",
+     "name_ru": "Меткость",
+     "name_ja": "命中力",
+     "name_ko": "정확도",
+     "name_th": "ความแม่นยำ",
+     "name_zh": "命中",
+     "name_tr": "İsabet",
+     "id": "huntress_class_start18",
+     "stats": {
+      "accuracy_rating_+%": 8
+     },
+     "grants_skill": null,
+     "icon": "Art/2DArt/SkillIcons/passives/accuracydex.dds"
+    }
+   }
   },
   "25557": {
    "name": "Attribute",
@@ -111664,7 +116874,29 @@
    "x": 3639,
    "y": 1581,
    "group": 1367,
-   "orbit": 0
+   "orbit": 0,
+   "classes": {
+    "Huntress": {
+     "name": "Melee and Projectile Damage",
+     "name_es": "Daño cuerpo a cuerpo y de proyectiles",
+     "name_pt": "Dano Corpo a Corpo e de Projétil",
+     "name_fr": "Dégâts de Mêlée et des Projectiles",
+     "name_de": "Nahkampf- und Projektilschaden",
+     "name_ru": "Урон в ближнем бою и урон снарядами",
+     "name_ja": "近接および投射物ダメージ",
+     "name_ko": "근접 및 투사체 피해",
+     "name_th": "ความเสียหายประชิดและโพรเจกไทล์",
+     "name_zh": "近戰和投射物傷害",
+     "name_tr": "Yakın Dövüş ve Atış Hasarı",
+     "id": "huntress_class_start13",
+     "stats": {
+      "melee_damage_+%": 10,
+      "projectile_damage_+%": 10
+     },
+     "grants_skill": null,
+     "icon": "Art/2DArt/SkillIcons/passives/ChannellingAttacksNode.dds"
+    }
+   }
   },
   "24239": {
    "name": "Life on Kill",

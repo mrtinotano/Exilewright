@@ -35914,6 +35914,54 @@
  },
  {
   "stats": [
+   "damage_+%_if_extracted_impale_past_8_seconds"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "지난 8초 이내 [Hit|명중]으로 [Impale|꿰뚫기를 추출]한 경우 피해 {0}% 증가",
+    "h": []
+   },
+   {
+    "c": [
+     "#|-1"
+    ],
+    "t": "지난 8초 이내 [Hit|명중]으로 [Impale|꿰뚫기를 추출]한 경우 피해 {0}% 감소",
+    "h": [
+     "negate",
+     "1"
+    ]
+   }
+  ]
+ },
+ {
+  "stats": [
+   "damage_+%_if_applied_damage_ailment_past_8_seconds"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "지난 8초 이내 [DamagingAilments|피해를 주는 상태 이상]을 유발한 경우 피해 {0}% 증가",
+    "h": []
+   },
+   {
+    "c": [
+     "#|-1"
+    ],
+    "t": "지난 8초 이내 [DamagingAilments|피해를 주는 상태 이상]을 유발한 경우 피해 {0}% 감소",
+    "h": [
+     "negate",
+     "1"
+    ]
+   }
+  ]
+ },
+ {
+  "stats": [
    "base_evasion_rating"
   ],
   "rows": [
@@ -37487,6 +37535,30 @@
     ],
     "t": "모든 스킬의 [Quality|퀄리티] {0:+d}%",
     "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
+   "critical_strike_chance_+%_against_low_life_monsters"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "[LowLife|낮은 생명력] 상태인 대상에 대한 [Critical|치명타 명중] 확률 {0}% 증가",
+    "h": []
+   },
+   {
+    "c": [
+     "#|-1"
+    ],
+    "t": "[LowLife|낮은 생명력] 상태인 대상에 대한 [Critical|치명타 명중] 확률 {0}% 감소",
+    "h": [
+     "negate",
+     "1"
+    ]
    }
   ]
  },
@@ -79483,6 +79555,30 @@
  },
  {
   "stats": [
+   "evasion_rating_+%_when_recently_broken_stealth"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "[Recently|최근 4초 이내] [Stealth|은신]이 풀렸을 경우 [Evasion|회피] {0}% 증가",
+    "h": []
+   },
+   {
+    "c": [
+     "#|-1"
+    ],
+    "t": "[Recently|최근 4초 이내] [Stealth|은신]이 풀렸을 경우 [Evasion|회피] {0}% 감소",
+    "h": [
+     "negate",
+     "1"
+    ]
+   }
+  ]
+ },
+ {
+  "stats": [
    "evasion_rating_+%_while_surrounded"
   ],
   "rows": [
@@ -110736,6 +110832,30 @@
     ],
     "t": "플레이어의 [Reviving|부활] [Minion|소환수]가 [MinionDeath|사망]하면 플레이어가 [Ward|룬 수호] 최대치의 {0}% 회복",
     "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
+   "recover_x_life_on_hit_with_opening_strike_against_target"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "[OpeningBlow|최초 일격] 시 생명력 {0} 획득",
+    "h": []
+   },
+   {
+    "c": [
+     "#|-1"
+    ],
+    "t": "[OpeningBlow|최초 일격] 시 생명력 {0} 상실",
+    "h": [
+     "negate",
+     "1"
+    ]
    }
   ]
  },

@@ -35918,6 +35918,54 @@
  },
  {
   "stats": [
+   "damage_+%_if_extracted_impale_past_8_seconds"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "Daño aumentado un {0}% si tus [Hit|impactos] han [Impale|extraído empalamientos] en los últimos 8 segundos",
+    "h": []
+   },
+   {
+    "c": [
+     "#|-1"
+    ],
+    "t": "Daño reducido un {0}% si tus [Hit|impactos] han [Impale|extraído empalamientos] en los últimos 8 segundos",
+    "h": [
+     "negate",
+     "1"
+    ]
+   }
+  ]
+ },
+ {
+  "stats": [
+   "damage_+%_if_applied_damage_ailment_past_8_seconds"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "Daño aumentado un {0}% si has aplicado un [DamagingAilments|estado alterado dañino] en los últimos 8 segundos",
+    "h": []
+   },
+   {
+    "c": [
+     "#|-1"
+    ],
+    "t": "Daño reducido un {0}% si has aplicado un [DamagingAilments|estado alterado dañino] en los últimos 8 segundos",
+    "h": [
+     "negate",
+     "1"
+    ]
+   }
+  ]
+ },
+ {
+  "stats": [
    "base_evasion_rating"
   ],
   "rows": [
@@ -37491,6 +37539,30 @@
     ],
     "t": "{0:+d}% a la [Quality|calidad] de todas las habilidades",
     "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
+   "critical_strike_chance_+%_against_low_life_monsters"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "Probabilidad de [Critical|impacto crítico] aumentada un {0}% contra los objetivos que tienen la [LowLife|vida baja]",
+    "h": []
+   },
+   {
+    "c": [
+     "#|-1"
+    ],
+    "t": "Probabilidad de [Critical|impacto crítico] reducida un {0}% contra los objetivos que tienen la [LowLife|vida baja]",
+    "h": [
+     "negate",
+     "1"
+    ]
    }
   ]
  },
@@ -79487,6 +79559,30 @@
  },
  {
   "stats": [
+   "evasion_rating_+%_when_recently_broken_stealth"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "[Evasion|Evasión] aumentada un {0}% si has roto el [Stealth|sigilo] [Recently|recientemente]",
+    "h": []
+   },
+   {
+    "c": [
+     "#|-1"
+    ],
+    "t": "[Evasion|Evasión] reducida un {0}% si has roto el [Stealth|sigilo] [Recently|recientemente]",
+    "h": [
+     "negate",
+     "1"
+    ]
+   }
+  ]
+ },
+ {
+  "stats": [
    "evasion_rating_+%_while_surrounded"
   ],
   "rows": [
@@ -110740,6 +110836,30 @@
     ],
     "t": "Recuperas un {0}% de tu [Ward|barrera rúnica] máxima cuando [MinionDeath|matan] a uno de tus [Minion|esbirros] que [Reviving|revive]",
     "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
+   "recover_x_life_on_hit_with_opening_strike_against_target"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "Ganas {0} de vida al infligir un [OpeningBlow|golpe inicial]",
+    "h": []
+   },
+   {
+    "c": [
+     "#|-1"
+    ],
+    "t": "Pierdes {0} de vida al infligir un [OpeningBlow|golpe inicial]",
+    "h": [
+     "negate",
+     "1"
+    ]
    }
   ]
  },

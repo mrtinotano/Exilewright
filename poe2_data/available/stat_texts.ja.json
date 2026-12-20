@@ -35921,6 +35921,54 @@
  },
  {
   "stats": [
+   "damage_+%_if_extracted_impale_past_8_seconds"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "過去8秒間に[Hit|ヒット]で[Impale|串刺しを抽出]していればダメージが{0}%増加する",
+    "h": []
+   },
+   {
+    "c": [
+     "#|-1"
+    ],
+    "t": "過去8秒間に[Hit|ヒット]で[Impale|串刺しを抽出]していればダメージが{0}%減少する",
+    "h": [
+     "negate",
+     "1"
+    ]
+   }
+  ]
+ },
+ {
+  "stats": [
+   "damage_+%_if_applied_damage_ailment_past_8_seconds"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "過去8秒間に[DamagingAilments|ダメージ性状態異常]を付与していればダメージが{0}%増加する",
+    "h": []
+   },
+   {
+    "c": [
+     "#|-1"
+    ],
+    "t": "過去8秒間に[DamagingAilments|ダメージ性状態異常]を付与していればダメージが{0}%減少する",
+    "h": [
+     "negate",
+     "1"
+    ]
+   }
+  ]
+ },
+ {
+  "stats": [
    "base_evasion_rating"
   ],
   "rows": [
@@ -37494,6 +37542,30 @@
     ],
     "t": "全てのスキルの[Quality|品質] {0:+d}%",
     "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
+   "critical_strike_chance_+%_against_low_life_monsters"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "[LowLife|低ライフ状態]の対象に対する[Critical|クリティカルヒット]率が{0}%増加する",
+    "h": []
+   },
+   {
+    "c": [
+     "#|-1"
+    ],
+    "t": "[LowLife|低ライフ状態]の対象に対する[Critical|クリティカルヒット]率が{0}%減少する",
+    "h": [
+     "negate",
+     "1"
+    ]
    }
   ]
  },
@@ -79490,6 +79562,30 @@
  },
  {
   "stats": [
+   "evasion_rating_+%_when_recently_broken_stealth"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "[Recently|直近][Stealth|ステルス]が破られていれば[Evasion|回避力]が{0}%増加する",
+    "h": []
+   },
+   {
+    "c": [
+     "#|-1"
+    ],
+    "t": "[Recently|直近][Stealth|ステルス]が破られていれば[Evasion|回避力]が{0}%減少する",
+    "h": [
+     "negate",
+     "1"
+    ]
+   }
+  ]
+ },
+ {
+  "stats": [
    "evasion_rating_+%_while_surrounded"
   ],
   "rows": [
@@ -110743,6 +110839,30 @@
     ],
     "t": "[Reviving|復活する][Minion|ミニオン]のうち1体が[MinionDeath|倒された]時に最大[Ward|ルーンワード]の{0}%を回復する",
     "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
+   "recover_x_life_on_hit_with_opening_strike_against_target"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "[OpeningBlow|オープニングブロー]時に{0}のライフを獲得する",
+    "h": []
+   },
+   {
+    "c": [
+     "#|-1"
+    ],
+    "t": "[OpeningBlow|オープニングブロー]時に{0}のライフを失う",
+    "h": [
+     "negate",
+     "1"
+    ]
    }
   ]
  },

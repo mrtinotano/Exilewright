@@ -23,7 +23,7 @@ import { load } from './data.js';
 // a number box keeps to its own min and max (typing lets anything in), before any module reads it on its change
 document.addEventListener('change', ({ target: x }) => { if (x.validity?.rangeUnderflow) x.value = x.min; else if (x.validity?.rangeOverflow) x.value = x.max; }, true);
 const [tree, gems, ascs, SKD] = await Promise.all([load('passive_tree.json'), load('gems.json'), load('ascendancies.json'), load('skills.json')]);
-const N = tree.nodes, NODE_BY_NAME = new Map(Object.entries(N).filter(([, n]) => !n.ascendancy).map(([id, n]) => [n.name, id]));
+const N = tree.nodes, CLASSED = Object.keys(N).filter(id => N[id].classes), NODE_BY_NAME = new Map(Object.entries(N).filter(([, n]) => !n.ascendancy).map(([id, n]) => [n.name, id]));
 // the passives an anointed amulet allocates ("Allocates Cooked", items.js parseItem; a Distilled Emotion's "Zarokh's Gift" jewel socket)
 const anointed = b => Object.values(b.items || {}).flatMap(it => [it.anoint || []].flat().map(n => NODE_BY_NAME.get(n))).filter(Boolean);
 const ROOTS = new Set(tree.class_roots.map(String));
@@ -164,7 +164,7 @@ const NEXT = { undefined: 'str', str: 'dex', dex: 'int', int: 'str' };
 function nodeStats(id, b = B(), cq = conquest(b)) {
   const c = cq.get(id), n = N[id], a = (b.attrs || {})[id];
   if (c?.ks || c?.stats) return (c.ks || c).stats;   // what a timeless jewel turned it into: its conqueror's keystone, a passive
-  const own = n.type === 'attribute' && a ? tree.attribute_options[ATTR[a][0]] : n.stats;  // game's hidden generic_attribute_* passives
+  const own = n.type === 'attribute' && a ? tree.attribute_options[ATTR[a][0]] : (n.classes?.[clsOf(b.asc)] || n).stats;  // game's hidden generic_attribute_* passives; a class's own (passive_tree.json classes)
   return c?.add ? plusStats({ ...own }, c.add) : own;   // ...or what it adds to it
 }
 const plusStats = (to, x) => { for (const k in x) to[k] = (to[k] || 0) + x[k]; return to; };
@@ -940,8 +940,11 @@ function sockOn(b) {
 // seed and the passive, so the same jewel says the same in any socket; tellConquest)
 // -> Map id -> { ks, by (the jewel) } | { stats, named (the passive it became: its name and art), by } | { add, by } | { over (the notable it became), told (by the player), tell, by } | { seed: true, tell, by }
 const TL = tree.timeless || { versions: [], keystones: [], overrides: {} };
-function conquest(b, js = jewelsOf(b)) {
+// first what the build's class has in place of a passive two classes' starts share (passive_tree.json classes: the Monk's
+// Life from Death is the Shadow's Reaping), shown and counted as that; own false: a jewel's alone
+function conquest(b, js = jewelsOf(b), own = true) {
   const out = new Map();
+  if (own) for (const id of CLASSED) { const v = N[id].classes[clsOf(b.asc)]; if (v) out.set(id, { over: v, stats: v.stats }); }
   for (const j of js) {
     const st = statsOf(j.it), ver = st.local_unique_jewel_alternate_tree_version, v = TL.versions[ver];
     if (!v || !j.R) continue;
@@ -1328,7 +1331,7 @@ function drawNode(id, x, y, r, state, tint, pic2, alt) {   // state: on | path |
 
 // ---------- node search: highlights nodes whose name or description contains the text (case and accent insensitive)
 const SEARCH_TEXT = {};
-const searchText = id => SEARCH_TEXT[id] ??= fold([N[id].name, tn(N[id]), N[id].grants_skill, ...statLines(nodeStats(id))].filter(Boolean).join('\n'));
+const searchText = id => { const c = clsOf(B().asc), n = N[id].classes?.[c] || N[id]; return SEARCH_TEXT[c + id] ??= fold([n.name, tn(n), n.grants_skill, ...statLines(nodeStats(id))].filter(Boolean).join('\n')); };
 let found = new Set(), foundAt = -1;
 // with a skill picked (one of a gem's own, calc.js subsOf: Ancestral Cry's Volcanic Steps), only the passives that change
 // it: its damage or a number of its window, or the one of them picked (the optimizer's objectives, optimize.js score),
@@ -1591,9 +1594,9 @@ function showTip(id, mx, my) {
 }
 function tipHtml(tip, id, n) {
   const b = B(), jv = n.type === 'jewel' && itemView(b.items?.['jewel:' + id]), cq = conquest(b).get(id);   // a socket: the jewel in it; a timeless jewel's conquest
-  const by = cq && itemView(cq.by)?.name, op = N[picked(b, id)];   // op: the option picked of a choice
+  const by = cq?.by && itemView(cq.by)?.name, op = N[picked(b, id)];   // op: the option picked of a choice
   const lines = statLines(nodeStats(id)).concat(n.grants_skill ? [t('Grants: {0}', n.grants_skill)] : [], op ? statLines(op.stats) : [], op?.grants_skill ? [t('Grants: {0}', op.grants_skill)] : [], lacks(id, b).length ? [t('Requires {0}', lacks(id, b).map(x => label(N[x])).join(', '))] : [], jv ? [jv.name || jv.base, ...jv.mods] : [],
-    cq && !cq.seed ? [t('Conquered by {0}', by)] : []);
+    by && !cq.seed ? [t('Conquered by {0}', by)] : []);
   const cost = preview(id).filter(x => !isRoot(x)).length, start = n.ascendancy_start;
   const sets = [1, 2].filter(k => setOf(b, k).includes(id)), forSet = mode && !n.ascendancy;
   const mine = b.nodes.includes(id) || b.ascNodes.includes(id) || forSet && sets.includes(mode), lv = lvlAt != null && b.nodes.includes(id);   // lv: the levelling view's, a click moves it
@@ -1939,7 +1942,7 @@ const optJewels = b => jewelsOf(b, new Set(Object.keys(b.items || {}).map(s => s
   stats: [gearStats({ ['jewel:' + j.id]: j.it }), ...granted(b, new Set([j.id])).filter(x => !b.nodes.includes(x)).map(x => N[x].stats)].reduce(plusStats, {}),
   free: j.R?.free ? main.filter(id => j.in(id) && mayTake(id, b)) : [],
   // what a timeless jewel changes in its radius once its socket is allocated: per passive, the stats added (removed below 0)
-  swap: new Map([...conquest(b, [j])].filter(([id, c]) => !c.ks && !c.seed && (!c.over || c.told)).map(([id, c]) => {
+  swap: new Map([...conquest(b, [j], false)].filter(([id, c]) => !c.ks && !c.seed && (!c.over || c.told)).map(([id, c]) => {
     const was = nodeStats(id, b, new Map()), now = nodeStats(id, b, new Map([[id, c]])), d = {};
     for (const k of new Set([...Object.keys(was), ...Object.keys(now)])) if ((now[k] || 0) !== (was[k] || 0)) d[k] = (now[k] || 0) - (was[k] || 0);
     return [id, d]; })) }));
@@ -1960,7 +1963,7 @@ useExtra((s, g, b, sum) => { const x = extras(s, g, b, sum); if (!x) return null
   for (const y of x.P) L.push(y.on ? t('{0} on an enemy with {1} (ticked in the Conditions), which it consumes: {2} DPS, at most one use a second.', tabName(y.tab, GEM[g.name]), y.on.map(k => termOf({ shock: 'Shock', freeze: 'Freeze', ignite: 'Ignite', electrocute: 'Electrocute' }[k])).join(' / '), fmt(Math.floor(y.s.dps * y.k * y.w))) : y.k === 1 ? t('{0} in each use: {1} DPS.', tabName(y.tab, GEM[g.name]), fmt(Math.floor(y.s.dps))) : t('{0} in each use: {1} DPS, with {2} more damage against the enemy states ticked in the Conditions.', tabName(y.tab, GEM[g.name]), fmt(Math.floor(y.s.dps * y.k)), fmt((y.k - 1) * 100, 0) + '%'));
   for (const y of x.T) L.push(t('{0} triggers {1}: {2} DPS.', tn(GEM[y.meta]) || y.meta, tn(GEM[y.name]) || y.name, fmt(Math.floor(y.dps))));
   return { v: x.v, why: L.join('\n') }; });
-const renderOpt = initOpt($('opt'), { build: B, id: () => cur, rev: () => rev, sumOf, snap, tree, N, rootOf: b => classRoot(b.asc), splitRoots, jewels: optJewels, total: TOTAL.tree, sockets: b => [...sockOn(b)].filter(isSock), setNodes, showOnTree,
+const renderOpt = initOpt($('opt'), { build: B, id: () => cur, rev: () => rev, sumOf, snap, tree, N, rootOf: b => classRoot(b.asc), clsOf, splitRoots, jewels: optJewels, total: TOTAL.tree, sockets: b => [...sockOn(b)].filter(isSock), setNodes, showOnTree,
   change: fn => { fn(B()); save(); renderSide(); drawTree(); },
   // the Build creator's tab and Surprise me!: a new build (the ascendancies with a tree of their own), saved and opened as an imported one is
   maker: $('maker'), blank, trial: trialOf, ascs: ascs.filter(a => ascStart(a.name)), add: addBuild, ascBest });
