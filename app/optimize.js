@@ -27,7 +27,9 @@ export const OBJECTIVES = {
   res: { label: 'Resistances (sum, up to their maximum)', unit: '%' }, move: { label: 'Movement speed', unit: '%' },
 };
 const clamp = (x, a, b) => Math.max(a, Math.min(b, x));
-// Toughness: how many hits of a normal monster of the character's level it takes to bring the character down.
+// Toughness: how many hits of a normal monster of the character's level it takes to bring the character down; above
+// the highest map's area level (MAP.tiers), of that level, as no monster it meets is higher (a level 100 Gas Arrow
+// Infiltrator's 541 evasion counted against an accuracy of 4011, not the 1964 of its test map, and its boss hit it 15 times).
 // 40% of the hits are physical and 15% each fire, cold, lightning and chaos (monsters differ: a fixed mix that makes
 // every defence count). Evasion (hits that miss), block, armour and resistances are in; ailments and critical hits are
 // not (Wind Dancer's more evasion at its most stages is: calc.js windEva). Chaos damage removes twice as much energy shield. With Mind Over Matter the mana takes damage too.
@@ -41,7 +43,7 @@ const clamp = (x, a, b) => Math.max(a, Math.min(b, x));
 export const PACK = (P => P.length ? P.reduce((n, p) => n + p.count + (p.extra || []).reduce((m, e) => m + e[1], 0), 0) / P.length : 1)(MAP.run?.packs || []);
 const MIX = { physical: .4, fire: .15, cold: .15, lightning: .15, chaos: .15 };
 export function toughness(c, sum, s) {
-  const m = typical(c.level), life = c.life || 0;
+  const m = typical(Math.min(c.level, MAP.tiers.at(-1)?.level ?? c.level)), life = c.life || 0;
   if (!m.damage) return life + c.es;
   const lost = TYPES.reduce((s, type) => s + MIX[type] * playerTakes(c, type, m.damage) / ((life + (c.mom ? c.mana || 0 : 0) + c.es / (type === 'chaos' ? 2 : 1)) || 1), 0);   // share of the pool an average hit removes
   const lands = hitChanceExact(m.accuracy, c.evasion * (1 + (c.windEva || 0) / 100), c.evadeMax) / 100 * (1 - clamp(c.block || 0, 0, c.blockMax ?? K.player_max_block ?? 50) / 100 * (1 - (c.blockTaken || 0) / 100));
