@@ -1183,10 +1183,10 @@ export function initOpt(el, ctx) {
         const sum = ctx.sumOf(z), v0 = balOf(z, sum, h), d0 = dryOf(z).length; if (!h.supports.length || !(v0 > 0)) continue;
         // not one that pays or lowers its cost (Lifetap, the least of the Ice Shot Deadeye's by Balanced: each support tried in
         // its place ran dry and lost)
-        const less = j => ({ ...h, supports: h.supports.filter((_, k) => k !== j) }), c0 = skill(h, z, sum).cost, J = h.supports.map((_, j) => j), keep = J.filter(j => !(skill(less(j), z, sum).cost > c0));
+        const less = j => ({ ...h, supports: h.supports.filter((_, k) => k !== j) }), c0 = skill(h, z, sum).cost, J = [...h.supports.keys()], keep = J.filter(j => !(skill(less(j), z, sum).cost > c0));
         const i = (keep.length ? keep : J).map(j => [j, balOf(z, sum, less(j))]).sort((p, q) => q[1] - p[1])[0][0];
         const rest = h.supports.filter((_, k) => k !== i), B = await bestSupports({ b: z, g: h, sum, rate: x => balOf(z, sum, x), sockets: 1, stop: () => me.stop, tick: breath });
-        if (me.stop) return null; if (B.error) continue;
+        if (me.stop) return; if (B.error) continue;
         const fam = new Set(z.gems.flatMap(o => o === h ? rest : o.supports).flatMap(n => [n, ...GEM[n]?.family || []])), types = typeSets(h.name, metaAdds(z, h));
         const fits = now => now.every(n => fitsGem(GEM[n], types.map(ts => new Set([...ts, ...now.flatMap(m => m === n ? [] : GEM[m].adds || [])]))));
         const capOk = c => !B.cap || !c || B.cap[c] - rest.filter(n => colour(GEM[n]) === c).length >= 1, at = n => h.supports.map((x, k) => k === i ? n : x);
@@ -1212,7 +1212,7 @@ export function initOpt(el, ctx) {
         // the estimate of what runs dry skips a support before its test, unless the test already ran dry: then the test says
         // (Lifetap: its life cost, which the estimate saw unpaid, the Gas Arrow Infiltrator's test paid by its leech)
         const was = h.supports; let top = null;
-        for (const [n] of cands) { h.supports = at(n); const r = r0.dry || dryOf(z).length <= d0 ? twice(trialRun(), x => better(x, top?.[1] || r0)) : null; h.supports = was; if (better(r, top?.[1] || r0)) top = [n, r]; await breath(); if (me.stop) return null; }
+        for (const [n] of cands) { h.supports = at(n); const r = r0.dry || dryOf(z).length <= d0 ? twice(trialRun(), x => better(x, top?.[1] || r0)) : null; h.supports = was; if (better(r, top?.[1] || r0)) top = [n, r]; await breath(); if (me.stop) return; }
         if (top) { swaps.push([was[i], top[0]]); h.supports = at(top[0]); r0 = top[1]; z.conds = { ...met(top[0]), ...z.conds }; }   // its condition ticked, as the test showed it holds (the player's own stays)
       }
     };
