@@ -19550,7 +19550,8 @@ export function initScene(el, api) {
       tick(); if (low) me.life = Math.min(me.life, me.maxL * (TH().lowLife / 100 || LOW));
       if (packs == null && dummies.every(e => e.dead || e.rarity === 'unique')) packs = t + d;
     }
-    return { t, packs, left: dummies.reduce((n, e) => n + (e.dead ? 0 : Math.max(0, e.life) / e.max), 0) / Math.max(1, dummies.length), deaths: stats.deaths, ail: stats.ail, dry: stats.dry };   // dry: the uses the mana did not reach
+    const leftOf = D => D.reduce((n, e) => n + (e.dead ? 0 : Math.max(0, e.life) / e.max), 0) / Math.max(1, D.length);   // the share of their life left
+    return { t, packs, left: leftOf(dummies), bossLeft: leftOf(dummies.filter(e => e.rarity === 'unique')), deaths: stats.deaths, ail: stats.ail, dry: stats.dry };   // dry: the uses the mana did not reach
     } finally {
       goal = held = bot = null;
       wipe(); cache.clear(); shC.at = -99; fresh(); time = T0; safe(reset); pp.x = at.x; pp.z = at.z; loadDungeon(D); logs.length = 0; toastT = Math.min(toastT, .01); Math.random = R0;

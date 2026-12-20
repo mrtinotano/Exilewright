@@ -1165,7 +1165,10 @@ export function initOpt(el, ctx) {
     const pace = r => Math.sqrt(r.packs * Math.max(r.boss, 1 / 30));   // the boss: at least a frame. A run that cleared nothing (a skill it cannot pay: Scouring Flame with no Runic Ward) is all of its seconds, not a boss of none
     const els = ['cold', 'lightning', 'fire'].filter(e => skill(g, z, ctx.sumOf(z)).hits?.[e]?.[1] > 0);
     let n = 0, packer = null; const N = 1 + els.length + D.filter(h => h.supports.length).length * 3 + 3 + why.buffs.length * 4 + why.partners.length;   // the most tests it runs, shown as it goes
-    const trialRun = (alt = 0) => { const r = ctx.trial?.(z, z.gems.indexOf(g), r0 && !r0.deaths ? Math.min(180, r0.map * 1.5) : 180, z.gems.indexOf(packer), alt) || null; veil.say(`${t('Testing the build on the Simulator\'s test map…')} ${++n}/${Math.max(n, N)}`); return r; }, better = (r, o) => r?.map > 0 && (r.deaths < o.deaths || r.deaths === o.deaths && pace(r) < pace(o) * .97);
+    // fewer deaths first, then the faster; but less than a death a run more does not outweigh a clear a quarter faster: the
+    // deaths are noise at that size (the Gas Arrow Infiltrator died 2 to 7 times in the same test, and Lifetap, which halved
+    // its time, lost to it by half a death)
+    const trialRun = (alt = 0) => { const r = ctx.trial?.(z, z.gems.indexOf(g), r0 && !r0.deaths ? Math.min(180, r0.map * 1.5) : 180, z.gems.indexOf(packer), alt) || null; veil.say(`${t('Testing the build on the Simulator\'s test map…')} ${++n}/${Math.max(n, N)}`); return r; }, better = (r, o) => r?.map > 0 && (r.deaths < o.deaths || r.deaths === o.deaths && pace(r) < pace(o) * .97 || r.deaths < o.deaths + 1 && pace(r) < pace(o) * .75);
     // a test that would change the build is run again on other random numbers, and counts by the mean of both: one run is
     // no proof (the same build cleared the test map in 79 to 109 s by them, a death or two the most of it). The build as it
     // is gets both from the start; a test that loses at once costs no second run
@@ -1259,24 +1262,28 @@ export function initOpt(el, ctx) {
       const fits = now => now.every(n => fitsGem(GEM[n], types.map(ts => new Set([...ts, ...now.flatMap(m => m === n ? [] : GEM[m].adds || [])]))));
       const capOk = c => !B.cap || !c || B.cap[c] - rest.filter(n => colour(GEM[n]) === c).length >= 1, at = n => h.supports.map((x, k) => k === i ? n : x);
       const ok = n => n !== h.supports[i] && GEM[n] && !fam.has(n) && !GEM[n].family.some(x => fam.has(x)) && fits([...rest, n]) && capOk(colour(GEM[n]));
+      // one of a family (Bleed I, II, III; Execute II, III): each list below the best of each
+      const one = ([n], k, A) => !A.slice(0, k).some(([m]) => GEM[m].family.some(x => GEM[n].family.includes(x)));
       const cands = B.fit.filter(ok)
-        .map(n => [n, balOf(z, sum, { ...h, supports: at(n) })]).filter(([, v]) => v >= .7 * v0).sort((p, q) => q[1] - p[1]).slice(0, 3);
+        .map(n => [n, balOf(z, sum, { ...h, supports: at(n) })]).filter(([, v]) => v >= .7 * v0).sort((p, q) => q[1] - p[1]).filter(one).slice(0, 3);
       // a support whose more holds under a condition (Momentum: moved 2 m; Rageforged: 10 Rage), which the numbers count only
       // once the Conditions say so: the 3 worth the most with it met tried too, as poe.ninja's Eviscerate characters carry
       // them (16,000 and 15,000 of 26,300); the test plays each hit's condition
       const met = n => Object.fromEntries((SK.supports?.[n]?.mods || []).flatMap(m => m[4] || []).map(c => /Condition$/.test(c.type) ? [condKey(c), true] : c.type === 'MultiplierThreshold' ? [condKey(c), c.threshold] : null).filter(Boolean));
       const ifMet = n => { const was = z.conds; z.conds = { ...was, ...met(n) }; const v = balOf(z, sum, { ...h, supports: at(n) }); z.conds = was; return v; };
-      // one of a family (Execute II, III)
-      const one = ([n], k, A) => !A.slice(0, k).some(([m]) => GEM[m].family.some(x => GEM[n].family.includes(x)));
       cands.push(...B.fit.filter(n => ok(n) && !cands.some(c => c[0] === n) && Object.keys(met(n)).length)
         .map(n => [n, ifMet(n)]).filter(([, v]) => v > v0).sort((p, q) => q[1] - p[1]).filter(one).slice(0, 3));
-      // the test ran out of mana for it: a support that pays its cost with life tried too, as poe.ninja's Sunder Titans (Atalui's Bloodletting, Lifetap)
-      if (r0.dry && skill(h, z, sum).cost > 0) cands.push(...B.fit.filter(n => ok(n) && !cands.some(c => c[0] === n) && SK.skills[n]?.constant?.['base_skill_cost_life_instead_of_mana_%'] >= 100).map(n => [n]));
+      // the test ran out of mana for it: a support that pays its cost with life (Lifetap, as poe.ninja's Sunder Titans) or
+      // lowers it (Efficiency, as their Frost Bombs: 1,800 of 12,400) tried too, the cheapest first, one of a family
+      const cost = n => skill({ ...h, supports: n ? at(n) : rest }, z, sum).cost, bare = cost();
+      if (r0.dry && bare > 0) cands.push(...B.fit.filter(n => ok(n) && !cands.some(c => c[0] === n) && cost(n) < bare).map(n => [n, cost(n)]).sort((p, q) => p[1] - q[1]).filter(one));
       // it spends charges as it is used: a support that doubles their effect or keeps them (Heightened Charges, 14,000 of
       // poe.ninja's 26,300 Eviscerate characters), which only the test plays, tried too
       if (profile(GEM[h.name]).spend?.length) cands.push(...B.fit.filter(n => ok(n) && !cands.some(c => c[0] === n) && ['chance_%_to_double_effect_of_removing_charges', 'charge_skip_consume_chance_%'].some(k => SK.skills[n]?.constant?.[k])).map(n => [n]));
+      // the estimate of what runs dry skips a support before its test, unless the test already ran dry: then the test says
+      // (Lifetap: its life cost, which the estimate saw unpaid, the Gas Arrow Infiltrator's test paid by its leech)
       const was = h.supports; let top = null;
-      for (const [n] of cands) { h.supports = at(n); const r = dryOf(z).length <= d0 ? twice(trialRun(), x => better(x, top?.[1] || r0)) : null; h.supports = was; if (better(r, top?.[1] || r0)) top = [n, r]; await breath(); if (me.stop) return null; }
+      for (const [n] of cands) { h.supports = at(n); const r = r0.dry || dryOf(z).length <= d0 ? twice(trialRun(), x => better(x, top?.[1] || r0)) : null; h.supports = was; if (better(r, top?.[1] || r0)) top = [n, r]; await breath(); if (me.stop) return null; }
       if (top) { swaps.push([was[i], top[0]]); h.supports = at(top[0]); r0 = top[1]; z.conds = { ...met(top[0]), ...z.conds }; }   // its condition ticked, as the test showed it holds (the player's own stays)
     }
     // a Warcry, as players add one to a melee attack's build (poe.ninja, 50 Boneshatter Titans: Infernal Cry with half of
