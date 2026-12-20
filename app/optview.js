@@ -1276,7 +1276,7 @@ export function initOpt(el, ctx) {
       // the test ran out of mana for it: a support that pays its cost with life (Lifetap, as poe.ninja's Sunder Titans) or
       // lowers it (Efficiency, as their Frost Bombs: 1,800 of 12,400) tried too, the cheapest first, one of a family
       const cost = n => skill({ ...h, supports: n ? at(n) : rest }, z, sum).cost, bare = cost();
-      if (r0.dry && bare > 0) cands.push(...B.fit.filter(n => ok(n) && !cands.some(c => c[0] === n) && cost(n) < bare).map(n => [n, cost(n)]).sort((p, q) => p[1] - q[1]).filter(one));
+      if (r0.dry && bare > 0) cands.push(...B.fit.filter(n => ok(n) && !cands.some(c => c[0] === n)).map(n => [n, cost(n)]).filter(([, c]) => c < bare).sort((p, q) => p[1] - q[1]).filter(one));
       // it spends charges as it is used: a support that doubles their effect or keeps them (Heightened Charges, 14,000 of
       // poe.ninja's 26,300 Eviscerate characters), which only the test plays, tried too
       if (profile(GEM[h.name]).spend?.length) cands.push(...B.fit.filter(n => ok(n) && !cands.some(c => c[0] === n) && ['chance_%_to_double_effect_of_removing_charges', 'charge_skip_consume_chance_%'].some(k => SK.skills[n]?.constant?.[k])).map(n => [n]));

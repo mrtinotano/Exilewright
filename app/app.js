@@ -407,7 +407,7 @@ function trialOf(b, i, max = 180, c = -1, alt = 0) {   // c: a skill for its pac
     // its own (by all of them its life weighed a 41st: the Gas Arrow Infiltrator's boss came to 5 s, not its 23)
     const boss = r.packs != null && r.bossLeft > 0 ? (r.t - r.packs) / Math.max(.01, 1 - r.bossLeft) : null;
     const map = boss != null ? r.packs + boss : r.left ? r.t / Math.max(.01, 1 - r.left) : r.t;
-    return { map, packs: r.packs ?? map, boss: boss ?? (r.packs == null ? map : map - r.packs), deaths: r.deaths, ail: r.ail, dry: r.dry, foes: { name: M.name, n: M.foes.length, level: L, tier } };
+    return { map, packs: r.packs ?? map, boss: r.packs == null ? map : map - r.packs, deaths: r.deaths, ail: r.ail, dry: r.dry, foes: { name: M.name, n: M.foes.length, level: L, tier } };
   } finally { Object.assign(b, set); if (set.swap === undefined) delete b.swap; if (set.wset === undefined) delete b.wset;   // the build as it came: its set in hand
     sceneCfg.fight = fight; trialB = null; useMap(was); scene3d.remap(); dmgCache.clear(); }   // remap: your enemies, back before, take your map again
 }
