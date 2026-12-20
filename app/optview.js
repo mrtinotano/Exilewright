@@ -1165,14 +1165,15 @@ export function initOpt(el, ctx) {
     const pace = r => Math.sqrt(r.packs * Math.max(r.boss, 1 / 30));   // the boss: at least a frame. A run that cleared nothing (a skill it cannot pay: Scouring Flame with no Runic Ward) is all of its seconds, not a boss of none
     const els = ['cold', 'lightning', 'fire'].filter(e => skill(g, z, ctx.sumOf(z)).hits?.[e]?.[1] > 0);
     let n = 0, packer = null; const N = 1 + els.length + D.filter(h => h.supports.length).length * 3 + 3 + why.buffs.length * 4 + why.partners.length;   // the most tests it runs, shown as it goes
-    // fewer deaths first, then the faster; but less than a death a run more does not outweigh a clear a quarter faster: the
+    // a run that did not clear the test map in its time loses to one that did (Escape Shot for the Gas Arrow Infiltrator's
+    // packs: an eighth of it cleared, so no death); then fewer deaths, then the faster; but less than a death a run more does not outweigh a clear a quarter faster: the
     // deaths are noise at that size (the Gas Arrow Infiltrator died 2 to 7 times in the same test, and Lifetap, which halved
     // its time, lost to it by half a death)
-    const trialRun = (alt = 0) => { const r = ctx.trial?.(z, z.gems.indexOf(g), r0 && !r0.deaths ? Math.min(180, r0.map * 1.5) : 180, z.gems.indexOf(packer), alt) || null; veil.say(`${t('Testing the build on the Simulator\'s test map…')} ${++n}/${Math.max(n, N)}`); return r; }, better = (r, o) => r?.map > 0 && (r.deaths < o.deaths || r.deaths === o.deaths && pace(r) < pace(o) * .97 || r.deaths < o.deaths + 1 && pace(r) < pace(o) * .75);
+    const trialRun = (alt = 0) => { const r = ctx.trial?.(z, z.gems.indexOf(g), r0 && !r0.deaths ? Math.min(180, r0.map * 1.5) : 180, z.gems.indexOf(packer), alt) || null; veil.say(`${t('Testing the build on the Simulator\'s test map…')} ${++n}/${Math.max(n, N)}`); return r; }, better = (r, o) => r?.map > 0 && !(o.cleared && !r.cleared) && (r.deaths < o.deaths || r.deaths === o.deaths && pace(r) < pace(o) * .97 || r.deaths < o.deaths + 1 && pace(r) < pace(o) * .75);
     // a test that would change the build is run again on other random numbers, and counts by the mean of both: one run is
     // no proof (the same build cleared the test map in 79 to 109 s by them, a death or two the most of it). The build as it
     // is gets both from the start; a test that loses at once costs no second run
-    const twice = (r, ok) => { if (!ok(r)) return r; const s = trialRun(1), m = k => (r[k] + s[k]) / 2; return s ? { ...r, map: m('map'), packs: m('packs'), boss: m('boss'), deaths: m('deaths'), runs: 2 } : r; };
+    const twice = (r, ok) => { if (!ok(r)) return r; const s = trialRun(1), m = k => (r[k] + s[k]) / 2; return s ? { ...r, map: m('map'), packs: m('packs'), boss: m('boss'), deaths: m('deaths'), died: m('died'), cleared: r.cleared && s.cleared, runs: 2 } : r; };
     let r0 = null; const swaps = [], free = [];
     if (ctx.trial && !me.stop) { veil.say(t('Testing the build on the Simulator\'s test map…')); await breath(); r0 = twice(trialRun(), x => x); }
     // charms in the belt's slots, as players carry them (poe.ninja, 12 Earthshatter Titans: every one, Thawing Charm with
@@ -1386,7 +1387,7 @@ export function initOpt(el, ctx) {
       if (charms.length) P.push(t('Charms: {0}, against what cost it the most life in that test.', list(charms)));
       if (dropped.length) P.push(t('Left out after that test (it clears as fast without, with fewer buttons): {0}.', list(dropped.map(name))));
       if (r.runs > 1) P.push(t('Its seconds: the mean of {0} tests on other random numbers.', r.runs));
-      if (r.deaths) P.push(r.runs > 1 ? t('It died {0} times in those {1} tests: its defences do not hold up on the hardest maps.', r.deaths * r.runs, r.runs) : t('It died {0} times in that test: its defences do not hold up on the hardest maps.', r.deaths));
+      if (r.died) P.push(r.runs > 1 ? t('It died {0} times in those {1} tests: its defences do not hold up on the hardest maps.', r.died * r.runs, r.runs) : t('It died {0} times in that test: its defences do not hold up on the hardest maps.', r.died));
       if (swaps.length) P.push(t('Changed after that test (it clears faster or dies less): {0}.', list(swaps.map(([a, b]) => `${a ? name(a) + ' → ' : '+ '}${[b].flat().map(name).join(' + ')}`))));
       if (free.length) P.push(t('Taken as well, free and no slower in that test: {0}.', list(free.map(name)))); }
     P.push(t('Character: {0}.', list(['life', 'es', 'armour', 'evasion', 'res', 'move'].map(k => [k, score(k, z, sum)]).filter(([, v]) => v > 0).map(([k, v]) => `${t(OBJECTIVES[k].label)} ${fmt(v, 0)}${OBJECTIVES[k].unit || ''}`))));
