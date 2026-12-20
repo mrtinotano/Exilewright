@@ -1281,8 +1281,9 @@ const USED = /^(?:(?:Physical|Fire|Cold|Lightning|Chaos|Elemental)?Damage|Speed|
 // support_unstable_earth_damage_+%_final), "Supported Grenade Skills deal...", "Hazards created by Supported Skills deal..."
 // (or of a damage type: Brutality II's "Supported Skills deal 50% less Elemental Damage"; or the skill's own damage over
 // time: Acrimony's "Supported Skills deal 20% more non-Ailment Damage over Time")
-// (or speed: Tectonic Slams' "Supported Skills have 15% less Attack Speed")
-const PLAIN_TEXT = /^(?:Supported (?:\w+ )?Skills|Hazards created by Supported Skills) (?:deal|have) \d+% (?:more|less) (?:(?:physical |fire |cold |lightning |chaos |elemental )?damage|non-ailment damage over time|attack speed|cast speed)$/i;
+// (or speed: Tectonic Slams' "Supported Skills have 15% less Attack Speed"; or their projectiles': Heavy Projectiles II's
+// "Projectiles from Supported Skills deal 15% more Damage", which neither the planner nor the Simulator counted)
+const PLAIN_TEXT = /^(?:(?:Projectiles from )?Supported (?:\w+ )?Skills|Hazards created by Supported Skills) (?:deal|have) \d+% (?:more|less) (?:(?:physical |fire |cold |lightning |chaos |elemental )?damage|non-ailment damage over time|attack speed|cast speed)$/i;
 const plainText = k => /(?:damage|damage_over_time|attack_speed|cast_speed)_\+%_final$/.test(k) &&   // only the endings more() reads
   PLAIN_TEXT.test(statLinesEn({ [k]: 10 })[0] || '');
 const plainMore = (k, name) => { const own = name.toLowerCase().replace(/[^a-z ]/g, '').split(' '); return k.split('_').every(w => PLAIN.has(w) || own.some(o => o === w || o === w + 's' || o + 's' === w)); };
@@ -1321,7 +1322,7 @@ export function withSupports(g, sum, wset) {
 // true when the data says what this support does to the numbers the app calculates
 export const supportKnown = name => !!SK.supports?.[name] || !!SK.skills[name]?.levels;
 console.assert(totem({ name: 'Shockwave Totem', level: 15, supports: ["Tawhoa's Tending"] }).life === Math.round(totem({ name: 'Shockwave Totem', level: 15 }).life * 1.25)
-  && withSupports({ supports: ['Pin'] }, {}).sum.support_pin_physical_damage_can_pin === 1 && !('branching_fissure_damage_+%_final' in withSupports({ supports: ['Branching Fissures I'] }, {}).fin), 'a support\'s more totem life, PoB2-only flags, branch-only less');
+  && withSupports({ supports: ['Pin'] }, {}).sum.support_pin_physical_damage_can_pin === 1 && !('branching_fissure_damage_+%_final' in withSupports({ supports: ['Branching Fissures I'] }, {}).fin) && withSupports({ supports: ['Heavy Projectiles II'] }, {}).fin['support_deceleration_projectile_damage_+%_final'] === 15, 'a support\'s more totem life, PoB2-only flags, branch-only less, projectiles\' more');
 // support mods called one of <names> whose flags this use of the skill meets (has): product of the MORE ones, sum of the others
 function mod(mods, kind, names, has) {
   let m = kind === 'MORE' ? 1 : 0;
