@@ -941,10 +941,10 @@ function sockOn(b) {
 // -> Map id -> { ks, by (the jewel) } | { stats, named (the passive it became: its name and art), by } | { add, by } | { over (the notable it became), told (by the player), tell, by } | { seed: true, tell, by }
 const TL = tree.timeless || { versions: [], keystones: [], overrides: {} };
 // first what the build's class has in place of a passive two classes' starts share (passive_tree.json classes: the Monk's
-// Life from Death is the Shadow's Reaping), shown and counted as that; own false: a jewel's alone
-function conquest(b, js = jewelsOf(b), own = true) {
+// Life from Death is the Shadow's Reaping), shown and counted as that (nodeStats)
+function conquest(b, js = jewelsOf(b)) {
   const out = new Map();
-  if (own) for (const id of CLASSED) { const v = N[id].classes[clsOf(b.asc)]; if (v) out.set(id, { over: v, stats: v.stats }); }
+  for (const id of CLASSED) { const v = N[id].classes[clsOf(b.asc)]; if (v) out.set(id, { over: v }); }
   for (const j of js) {
     const st = statsOf(j.it), ver = st.local_unique_jewel_alternate_tree_version, v = TL.versions[ver];
     if (!v || !j.R) continue;
@@ -1942,7 +1942,7 @@ const optJewels = b => jewelsOf(b, new Set(Object.keys(b.items || {}).map(s => s
   stats: [gearStats({ ['jewel:' + j.id]: j.it }), ...granted(b, new Set([j.id])).filter(x => !b.nodes.includes(x)).map(x => N[x].stats)].reduce(plusStats, {}),
   free: j.R?.free ? main.filter(id => j.in(id) && mayTake(id, b)) : [],
   // what a timeless jewel changes in its radius once its socket is allocated: per passive, the stats added (removed below 0)
-  swap: new Map([...conquest(b, [j], false)].filter(([id, c]) => !c.ks && !c.seed && (!c.over || c.told)).map(([id, c]) => {
+  swap: new Map([...conquest(b, [j])].filter(([id, c]) => !c.ks && !c.seed && (!c.over || c.told)).map(([id, c]) => {
     const was = nodeStats(id, b, new Map()), now = nodeStats(id, b, new Map([[id, c]])), d = {};
     for (const k of new Set([...Object.keys(was), ...Object.keys(now)])) if ((now[k] || 0) !== (was[k] || 0)) d[k] = (now[k] || 0) - (was[k] || 0);
     return [id, d]; })) }));
