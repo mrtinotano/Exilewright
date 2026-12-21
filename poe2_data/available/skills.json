@@ -3375,6 +3375,32 @@
  "player_base_speed": 37,
  "support_capacity_per_attribute": 5,
  "max_support_sockets": 5,
+ "support_copies": [
+  [
+   1,
+   1
+  ],
+  [
+   17,
+   2
+  ],
+  [
+   33,
+   3
+  ],
+  [
+   45,
+   4
+  ],
+  [
+   65,
+   5
+  ],
+  [
+   80,
+   6
+  ]
+ ],
  "lesser_shrines": [
   {
    "id": "AccelerationLesser",

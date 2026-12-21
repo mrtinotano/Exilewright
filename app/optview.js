@@ -719,14 +719,18 @@ export function initOpt(el, ctx) {
     const stopsAil = L => { const N = keepAil.length ? skill({ ...g, supports: L }, z, ctx.sumOf(z)).ail?.never || {} : {}; return keepAil.filter(a => N[a]); };
     const sum = ctx.sumOf(z), r = await bestSupports({ b: z, g, sum, rate: by || (x => balOf(z, sum, x)), sockets: 1, stop: () => me.stop, tick: breath });
     if (r.error) return;
-    const types = typeSets(g.name, metaAdds(z, g)), names = [], fam = new Set(z.gems.flatMap(o => o === g ? [] : o.supports.flatMap(n => [n, ...GEM[n]?.family || []])));
+    // a support's family once per skill (ClientStrings ItemDescriptionSupportGem), and as many copies of it on the build's
+    // skills as its level allows (KalguuranSupportGemLimitPerLevel: 6 from level 80; poe.ninja, Ice Shot Deadeyes: Elemental
+    // Armament II on 5 of their skills)
+    const types = typeSets(g.name, metaAdds(z, g)), names = [], fam = new Set(), other = z.gems.flatMap(o => o === g ? [] : o.supports);
+    const copies = (SK.support_copies || []).filter(([l]) => l <= (z.level || 1)).at(-1)?.[1] ?? 1, fullUp = n => other.filter(x => x === n).length >= copies;
     const fits = now => now.every(n => fitsGem(GEM[n], types.map(ts => new Set([...ts, ...now.flatMap(m => m === n ? [] : GEM[m].adds || [])]))));
     while (names.length < g.sockets) {
       const val = by || (x => balOf(z, sum, x));
       let now = val({ ...g, supports: names }), top = null, off = null;
       for (const { name } of r.singles) {
         const s = GEM[name], c = colour(s);
-        if (fam.has(name) || s.family.some(f => fam.has(f)) || r.cap && c && r.cap[c] < 1 || !fits([...names, name])) continue;
+        if (fullUp(name) || fam.has(name) || s.family.some(f => fam.has(f)) || r.cap && c && r.cap[c] < 1 || !fits([...names, name])) continue;
         const y = val({ ...g, supports: [...names, name] }); if (!above(y, now)) continue;
         const x = stopsAil([...names, name]); if (x.length) { if (!off || above(y, off.y)) off = { y, x }; } else { now = y; top = name; }
       }
