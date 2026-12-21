@@ -191,7 +191,7 @@ const PER_USE = new Set(['GlacialCascadeLastSpikePlayer', 'RollingSlamSecondSlam
 // ...and those the scene fires when the target is in a state, which they consume (Siphoning Strike's shockwave on a
 // Shocked enemy, Fragmentation Rounds' shrapnel on a Frozen one...): while the build's Conditions hold it, at most one
 // use a second (keywords.json Consume: it cannot be inflicted again for 1 s), as stateMore
-export const PART_STATE = { SiphoningStrikePulsePlayer: ['shock'], FragmentationRoundsFreezeShatterPlayer: ['freeze'], ShockchainArrowExplosionPlayer: ['shock', 'electrocute'],
+export const PART_STATE = { SiphoningStrikePulsePlayer: ['shock'], FragmentationRoundsFreezeShatterPlayer: ['freeze'], SnipeFrozenExplosionPlayer: ['freeze'], ShockchainArrowExplosionPlayer: ['shock', 'electrocute'],
   ElementalSunderingFirePlayer: ['ignite'], ElementalSunderingLightningPlayer: ['shock'] };
 // Earthshatter: a Warcry shatters the spikes left since the one before (the scene's trial cries once one has an enemy
 // by it): each cooldown of the build's quickest Warcry, those of its uses then, up to its most spikes and those still
@@ -201,6 +201,7 @@ const spikeShare = (s, b) => { const cd = Math.min(...b.gems.filter(h => GEM[h.n
 // [{ key, tab, s, w (its share of the uses), on (the states it needs, if any) }]
 export const perUse = (g, s, b) => subsOf(g, s).filter(y => y.s.dps != null && !y.s.noUse).flatMap(y => PER_USE.has(y.key) ? [{ ...y, w: 1 }]
   : y.key === 'EarthshatterSpikePlayer' ? (b?.gems || []).some(h => GEM[h.name]?.types?.includes('Warcry')) ? [{ ...y, w: spikeShare(s, b) }] : []
+  : y.key === 'SnipeExplosionPlayer' ? [{ ...y, w: 1 - (b?.conds?.['enemy:Frozen'] ? Math.min(1, 1 / (s.speed || 1)) : 0) }]   // Snipe's on Perfect Timing, each use (players time it, as the scene's); its Icy Blast in its place on a Frozen enemy (PART_STATE)
   : y.key === 'EarthquakeAftershockPlayer' ? [{ ...y, w: Math.min(1, (s.stats.base_number_of_earthquakes_allowed || 1) / ((s.shape?.detonate || s.stats.base_skill_detonation_time / 1000) * (s.speed || 1))) }]
   : PART_STATE[y.key]?.some(k => b?.conds?.['enemy:' + STATE_COND[k]]) ? [{ ...y, w: Math.min(1, 1 / (s.speed || 1)), on: PART_STATE[y.key] }] : []);
 // what the enemy takes more from the Shock the build keeps on it, as the Simulator's takes(): the game's base magnitude

@@ -1164,12 +1164,12 @@ export function initOpt(el, ctx) {
     // use its skill ran the whole 3 minutes). ponytail: one support and one buff swapped at a time, the test with g held
     const pace = r => Math.sqrt(r.packs * Math.max(r.boss, 1 / 30));   // the boss: at least a frame. A run that cleared nothing (a skill it cannot pay: Scouring Flame with no Runic Ward) is all of its seconds, not a boss of none
     const els = ['cold', 'lightning', 'fire'].filter(e => skill(g, z, ctx.sumOf(z)).hits?.[e]?.[1] > 0);
-    let n = 0, packer = null; const N = 1 + els.length + D.filter(h => h.supports.length).length * 3 + 3 + why.buffs.length * 4 + why.partners.length;   // the most tests it runs, shown as it goes
+    let n = 0, packer = null, slayer = null; const N = 1 + els.length + D.filter(h => h.supports.length).length * 3 + 6 + why.buffs.length * 4 + why.partners.length;   // the most tests it runs, shown as it goes
     // a run that did not clear the test map in its time loses to one that did (Escape Shot for the Gas Arrow Infiltrator's
     // packs: an eighth of it cleared, so no death); then fewer deaths, then the faster; but less than a death a run more does not outweigh a clear a quarter faster: the
     // deaths are noise at that size (the Gas Arrow Infiltrator died 2 to 7 times in the same test, and Lifetap, which halved
     // its time, lost to it by half a death)
-    const trialRun = (alt = 0) => { const r = ctx.trial?.(z, z.gems.indexOf(g), r0 && !r0.deaths ? Math.min(180, r0.map * 1.5) : 180, z.gems.indexOf(packer), alt) || null; veil.say(`${t('Testing the build on the Simulator\'s test map…')} ${++n}/${Math.max(n, N)}`); return r; }, better = (r, o) => r?.map > 0 && !(o.cleared && !r.cleared) && (r.deaths < o.deaths || r.deaths === o.deaths && pace(r) < pace(o) * .97 || r.deaths < o.deaths + 1 && pace(r) < pace(o) * .75);
+    const trialRun = (alt = 0) => { const r = ctx.trial?.(z, z.gems.indexOf(slayer || g), r0 && !r0.deaths ? Math.min(180, r0.map * 1.5) : 180, z.gems.indexOf(slayer ? packer || g : packer), alt) || null; veil.say(`${t('Testing the build on the Simulator\'s test map…')} ${++n}/${Math.max(n, N)}`); return r; }, better = (r, o) => r?.map > 0 && !(o.cleared && !r.cleared) && (r.deaths < o.deaths || r.deaths === o.deaths && pace(r) < pace(o) * .97 || r.deaths < o.deaths + 1 && pace(r) < pace(o) * .75);
     // a test that would change the build is run again on other random numbers, and counts by the mean of both: one run is
     // no proof (the same build cleared the test map in 79 to 109 s by them, a death or two the most of it). The build as it
     // is gets both from the start; a test that loses at once costs no second run
@@ -1331,6 +1331,22 @@ export function initOpt(el, ctx) {
       }
       if (top) { z.gems.push(...top.w, top.h); packer = top.h; r0 = top.r; why.clear = top.h.name; why.cry = top.w[0]?.name; }
     }
+    // a skill for the bosses, as players pair one with the skill for the packs (poe.ninja, 10,263 Ice Shot characters: 90%
+    // with Snipe): of the skills the weapon in hand can use that deal more to one enemy than g with no supports, the 3 that
+    // deal the most, each with its supports, used in the test on the boss (g, or the skill for the packs, on the rest), kept
+    // the same way. ponytail: set I's weapon only; its mana is the test's to run out of
+    if (r0 && !me.stop) {
+      const sum = ctx.sumOf(z), v0 = dps(z, { ...g, supports: [] });
+      const C = SKILLS.filter(x => !x.types?.includes('Warcry') && !x.tags?.includes('shapeshift') && !z.gems.some(y => y.name === x.name) && usable(z, x.name))
+        .map(x => { const h = fitted(z, gemOf(x.name), sum); return [h, dps(z, h)]; }).filter(([, v]) => v > v0).sort((p, q) => q[1] - p[1]).slice(0, 3);
+      let top = null;
+      for (const [h] of C) {
+        z.gems.push(h); await supportsFor(z, h, me); if (me.stop) return null;
+        slayer = h; const r = twice(trialRun(), x => better(x, top?.r || r0)); slayer = null; z.gems.pop(); if (better(r, top?.r || r0)) top = { h, r };
+        await breath(); if (me.stop) return null;
+      }
+      if (top) { z.gems.push(top.h); slayer = top.h; r0 = top.r; why.slayer = top.h.name; }
+    }
     for (const [n] of r0 ? [...why.buffs] : []) {
       const i = z.gems.findIndex(h => h.name === n), old = z.gems[i], sum = ctx.sumOf(z), v0 = f(), d0 = dryOf(z).length;
       const opts = BUFFS.filter(x => !z.gems.some(y => y.name === x.name) && usable(z, x.name)).map(x => { const h = fitted(z, gemOf(x.name), sum); z.gems[i] = h; const ok = roomOf(z) >= 0 && dryOf(z).length <= d0, v = f(); z.gems[i] = old; return ok && v >= .7 * v0 ? [h, v] : null; })
@@ -1360,7 +1376,7 @@ export function initOpt(el, ctx) {
   }
   // what the build creator made and why, in the build's notes: how it plays, and each choice with the numbers it was made
   // by (the planner's: damage × toughness, Balanced, as the searches weigh it)
-  function explain(z, { weapons, ascs, buffs, curses = [], partners = [], metas = [], passes, split, gs, D, g, F, pick, dry, held = [], trial = null, clear = null, cry = null, dropped = [], gains = null, charms = [] }) {
+  function explain(z, { weapons, ascs, buffs, curses = [], partners = [], metas = [], passes, split, gs, D, g, F, pick, dry, held = [], trial = null, clear = null, cry = null, slayer = null, dropped = [], gains = null, charms = [] }) {
     const sum = ctx.sumOf(z), asc = ctx.ascs.find(a => a.name === z.asc), cls = tn(asc.class_names) || asc.class, name = n => tn(GEM[n]);
     const now = F(z), lost = y => now > 0 ? (now - F({ ...z, ...y })) / now : 0;   // what the build loses without something
     const pc = x => fmt(x * 100, Math.abs(x) < .01 ? 1 : 0) + '%', N = id => tn(ctx.N[id]), list = L => L.join(', ');
@@ -1394,7 +1410,7 @@ export function initOpt(el, ctx) {
       if (r.packs < r.map) P.push(t('Its packs in {0} s, its boss in {1} s.', sec(r.packs), sec(r.map - r.packs)));
       if (gains) { const k = profile(GEM[gains[0]]).gain, c = chargeName(k[0].toUpperCase() + k.slice(1));
         P.push(gains[1] ? t('Use {0} on an enemy, then {1} on it, to gain the {2} {3} needs.', name(gains[1]), name(gains[0]), c, name(g.name)) : t('Use {0} to gain the {1} {2} needs.', name(gains[0]), c, name(g.name))); }
-      if (clear) P.push(t('Use {0} on the packs and {1} on the bosses: the build clears the test map faster.', name(clear), name(g.name)));
+      if (clear || slayer) P.push(t('Use {0} on the packs and {1} on the bosses: the build clears the test map faster.', name(clear || g.name), name(slayer || g.name)));
       if (cry) P.push(t('Use {0} near the earthen pillars of {1} to shatter them.', name(cry), name(clear)));
       if (charms.length) P.push(t('Charms: {0}, against what cost it the most life in that test.', list(charms)));
       if (dropped.length) P.push(t('Left out after that test (it clears as fast without, with fewer buttons): {0}.', list(dropped.map(name))));

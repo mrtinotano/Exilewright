@@ -19524,6 +19524,9 @@ export function initScene(el, api) {
     const last = {}, lasts = (j, e) => { const B = base(j); return B && (objs.some(o => !o.dead && o.name === B.name) || [e.curse, ...e.hexes || []].some(c => c?.name === B.name && c.s > 0) || time - (last[j] ?? -99) < Math.max(1, durOf(B))); };   // its object, its curse on the enemy, its duration
     const keep = slots().filter(j => { const B = base(j), tg = B ? api.info(B.g).gem?.tags || [] : []; return j !== i && j !== c && B && !B.P.toggle && !(B.P.stages && B.P.channel) && B.P.kind !== 'parry' && ['plant', 'duration', 'curse', 'warcry'].some(x => tg.includes(x)); });   // a Warcry too, cried once it is ready   // Parry (its duration is its stance): before a skill that gains from it only
     // off its cooldown (its uses), or an Endurance Charge to bypass a Warcry's
+    // a skill that consumes a state (Snipe's Icy Blast a Freeze) on a boss without it gives way to the build's other skill,
+    // which inflicts it, as players freeze the boss with Ice Shot before they Snipe it
+    const lacks = (k, e) => (api.info(base(k).g).gem?.types || []).some(x => { const s = { SkillConsumesFreeze: 'freeze', SkillConsumesShock: 'shock', SkillConsumesIgnite: 'ignite', SkillConsumesBleeding: 'bleed' }[x]; return s && !has(e, s); });
     const ready = k => { const B = base(k); return !B?.dmg?.cooldown || (cdReady[B.name] || []).filter(at => at > time).length < (B.dmg.uses || 1) || B.kind === 'warcry' && charges.endurance > 0; };
     const shot = p => { const n = Math.ceil(dist(pp, p) / .5); for (let k = 1; k < n; k++) if (wallAt({ x: pp.x + (p.x - pp.x) * k / n, z: pp.z + (p.z - pp.z) * k / n }, .3)) return false; return true; };   // no wall's thickness on the way (inSight is its line)
     let t = 0, j = i, was = null, idle = 0, packs = null, near = 0, nearOff = 0, spot = null; const skip = new Map();   // spot: the earthen object a Warcry goes to shatter   // near: Parry's block distance from the target, to stand within (not till nearOff once that could not be done)   // packs: when the last monster that is not its boss fell   // idle: the seconds its target has gone unhurt (out of reach at a wall's end): then another for 3 s, which moves you round
@@ -19531,7 +19534,7 @@ export function initScene(el, api) {
       const ok = x => !(skip.get(x) > t), e = nearest(pp, 1, ok)[0] || dummies.filter(x => !x.dead && ok(x)).sort((a, b) => dist(a.pos, pp) - dist(b.pos, pp))[0] || dummies.find(x => !x.dead);   // the nearest in sight, else the nearest
       bot = e;
       const due = cd - d * slowed() <= 0;   // step uses the held skill this frame
-      if (due) { near = 0; spot = null; j = keep.find(k => !lasts(k, e) && ready(k) && !((me.glory[base(k).name] || 0) < gloryNeed(base(k)))) ?? (c >= 0 && base(c) && e.rarity !== 'unique' ? c : i); const P = base(j).P;
+      if (due) { near = 0; spot = null; j = keep.find(k => !lasts(k, e) && ready(k) && !((me.glory[base(k).name] || 0) < gloryNeed(base(k)))) ?? (c >= 0 && base(c) && (e.rarity !== 'unique' || lacks(i, e)) ? c : i); const P = base(j).P;
         if (P.needsCharges && P.spend.length && !P.spend.some(k => charges[k] > 0)) { j = slots().find(k => P.spend.includes(base(k)?.P.gain)) ?? j;
           const pa = base(j).dmg?.stats?.consume_parry_debuff_on_hit_to_gain_X_frenzy_charges && slots().find(k => base(k)?.P.kind === 'parry');   // Engage's: from a Parried enemy only, so Parry it first
           const PS = pa != null && base(pa).dmg.stats, far = x => (x.atk?.shape === 'projectile' ? PS.base_maximum_active_block_distance_for_projectiles : PS.base_maximum_active_block_distance_for_non_projectiles) / 10 + SIM.body * (1 + x.sc);
@@ -19545,6 +19548,10 @@ export function initScene(el, api) {
       const S = base(j), to = spot && j !== i ? spot.pos : e.pos, R = to !== e.pos ? S.A * .9 : S.P.kind === 'parry' ? Infinity : Math.min((S.P.melee || S.kind === 'slam' ? strikeR(S) : SIM.castRange) + SIM.body * e.sc, t >= nearOff && near || Infinity);   // to its body's edge, as hits reach (inside); Parry: readied where you stand, within its block distance of the enemy
       goal = dist(to, pp) > R || !shot(to) ? roundWalls(pp, { x: to.x, z: to.z }, SIM.body) : null; held = goal ? null : { i: j, key: null };
       if (!goal && due && j !== i) last[j] = time;
+      // a skill charged while held (Snipe, Flameblast): pressed, charged where it stands and released once full (at its
+      // Perfect Timing: fill), as a player does; not used at once with no charge (fire). Plasma Blast once it can fire
+      if (charge) { goal = null; held = { i: charge.i, key: null }; const C = base(charge.i); if (fill(C, charge.s) >= 1 && !(C.name === 'Plasma Blast' && charge.s < plbAt(C))) release(); }
+      else if (!goal && due && S.P.stages && S.P.channel) { charge = { i: j, s: 0 }; held = { i: j, key: null }; }   // as press(), which takes a skill with a slot only (fire() any)
       // its flasks drunk as a player does (poe.ninja: every character carries a life flask), once what it lacks is what one recovers
       flasks().forEach((f, n) => { if (f && !f.always && !f.noManual && !me.drink[n] && (n ? me.maxM - me.mana : me.maxL - me.life) >= f.amount) drink(n, true); });
       tick(); if (low) me.life = Math.min(me.life, me.maxL * (TH().lowLife / 100 || LOW));
@@ -19553,7 +19560,7 @@ export function initScene(el, api) {
     const leftOf = D => D.reduce((n, e) => n + (e.dead ? 0 : Math.max(0, e.life) / e.max), 0) / Math.max(1, D.length);   // the share of their life left
     return { t, packs, left: leftOf(dummies), bossLeft: leftOf(dummies.filter(e => e.rarity === 'unique')), deaths: stats.deaths, ail: stats.ail, dry: stats.dry };   // dry: the uses the mana did not reach
     } finally {
-      goal = held = bot = null;
+      goal = held = bot = charge = null;   // charge: one the run ended in
       wipe(); cache.clear(); shC.at = -99; fresh(); time = T0; safe(reset); pp.x = at.x; pp.z = at.z; loadDungeon(D); logs.length = 0; toastT = Math.min(toastT, .01); Math.random = R0;
       for (const j of toggles()) if (on.has(base(j).name)) safe(() => press(j));   // yours on again
     }
