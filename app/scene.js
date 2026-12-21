@@ -19526,7 +19526,8 @@ export function initScene(el, api) {
     // off its cooldown (its uses), or an Endurance Charge to bypass a Warcry's
     // a skill that consumes a state (Snipe's Icy Blast a Freeze) on a boss without it gives way to the build's other skill,
     // which inflicts it, as players freeze the boss with Ice Shot before they Snipe it
-    const lacks = (k, e) => (api.info(base(k).g).gem?.types || []).some(x => { const s = { SkillConsumesFreeze: 'freeze', SkillConsumesShock: 'shock', SkillConsumesIgnite: 'ignite', SkillConsumesBleeding: 'bleed' }[x]; return s && !has(e, s); });
+    const CONSUMES = { SkillConsumesFreeze: 'freeze', SkillConsumesShock: 'shock', SkillConsumesIgnite: 'ignite', SkillConsumesBleeding: 'bleed' };
+    const lacks = (k, e) => (api.info(base(k).g).gem?.types || []).some(x => CONSUMES[x] && !has(e, CONSUMES[x]));
     const ready = k => { const B = base(k); return !B?.dmg?.cooldown || (cdReady[B.name] || []).filter(at => at > time).length < (B.dmg.uses || 1) || B.kind === 'warcry' && charges.endurance > 0; };
     const shot = p => { const n = Math.ceil(dist(pp, p) / .5); for (let k = 1; k < n; k++) if (wallAt({ x: pp.x + (p.x - pp.x) * k / n, z: pp.z + (p.z - pp.z) * k / n }, .3)) return false; return true; };   // no wall's thickness on the way (inSight is its line)
     let t = 0, j = i, was = null, idle = 0, packs = null, near = 0, nearOff = 0, spot = null; const skip = new Map();   // spot: the earthen object a Warcry goes to shatter   // near: Parry's block distance from the target, to stand within (not till nearOff once that could not be done)   // packs: when the last monster that is not its boss fell   // idle: the seconds its target has gone unhurt (out of reach at a wall's end): then another for 3 s, which moves you round
