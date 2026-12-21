@@ -19521,7 +19521,10 @@ export function initScene(el, api) {
     for (const j of toggles()) { press(j); for (let k = 0; k < 150 && !tog[base(j).name]; k++) tick(); }   // on before the map: at most 5 s each
     loadDungeon(map); dungeonOn = false; [pp.x, pp.z] = map.start || [0, 0];   // not kept as yours
     stayDead = true;   // the dead stay dead (yours back with your dungeon)
-    const last = {}, lasts = (j, e) => { const B = base(j); return B && (objs.some(o => !o.dead && o.name === B.name) || [e.curse, ...e.hexes || []].some(c => c?.name === B.name && c.s > 0) || time - (last[j] ?? -99) < Math.max(1, durOf(B))); };   // its object, its curse on the enemy, its duration
+    // a Mark: on a rare or unique enemy, again once none has it (consumed, or its enemy dead), as players mark the ones that
+    // take long to kill (Freezing Mark's Freeze, its text: what one hit kills is never Frozen)
+    const marks = j => (api.info(base(j).g).gem?.tags || []).includes('mark'), tough = e => ['rare', 'unique'].includes(e.stat.rarity);
+    const last = {}, lasts = (j, e) => { const B = base(j); if (B && marks(j)) return dummies.some(x => !x.dead && x.mark?.name === B.name) || !tough(e); return B && (objs.some(o => !o.dead && o.name === B.name) || [e.curse, ...e.hexes || []].some(c => c?.name === B.name && c.s > 0) || time - (last[j] ?? -99) < Math.max(1, durOf(B))); };   // its object, its curse on the enemy, its duration
     const keep = slots().filter(j => { const B = base(j), tg = B ? api.info(B.g).gem?.tags || [] : []; return j !== i && j !== c && B && !B.P.toggle && !(B.P.stages && B.P.channel) && B.P.kind !== 'parry' && ['plant', 'duration', 'curse', 'warcry'].some(x => tg.includes(x)); });   // a Warcry too, cried once it is ready   // Parry (its duration is its stance): before a skill that gains from it only
     // off its cooldown (its uses), or an Endurance Charge to bypass a Warcry's
     // a skill that consumes a state (Snipe's Icy Blast a Freeze) on a boss without it gives way to the build's other skill,
