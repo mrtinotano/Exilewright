@@ -714,23 +714,23 @@ export function initOpt(el, ctx) {
   // for it; Elemental Focus and Shock); one that would have been taken leaves the ailment in blockedAil, and the build
   // creator goes over its build again without counting it, keeping the one that deals more (surprise)
   let blockedAil = new Set();
+  // a support's family once per skill (ClientStrings ItemDescriptionSupportGem), and as many copies of it on the build's
+  // skills as its level allows (KalguuranSupportGemLimitPerLevel: 6 from level 80; poe.ninja, Ice Shot Deadeyes: Elemental
+  // Armament II on 5 of their skills): n on the build's skills but g's
+  const fullUp = (z, g, n) => z.gems.reduce((k, o) => k + (o === g ? 0 : o.supports.filter(x => x === n).length), 0) >= ((SK.support_copies || []).filter(([l]) => l <= (z.level || 1)).at(-1)?.[1] ?? 1);
   async function supportsFor(z, g, me, by) {
     const s0 = skill({ ...g, supports: [] }, z, ctx.sumOf(z)), keepAil = Object.entries(AIL_STATE).filter(([a, [el]]) => s0.hits?.[el]?.[1] > 0 && !s0.ail?.never?.[a] && (!ailKeep || ailKeep.has(a))).map(([a]) => a);
     const stopsAil = L => { const N = keepAil.length ? skill({ ...g, supports: L }, z, ctx.sumOf(z)).ail?.never || {} : {}; return keepAil.filter(a => N[a]); };
     const sum = ctx.sumOf(z), r = await bestSupports({ b: z, g, sum, rate: by || (x => balOf(z, sum, x)), sockets: 1, stop: () => me.stop, tick: breath });
     if (r.error) return;
-    // a support's family once per skill (ClientStrings ItemDescriptionSupportGem), and as many copies of it on the build's
-    // skills as its level allows (KalguuranSupportGemLimitPerLevel: 6 from level 80; poe.ninja, Ice Shot Deadeyes: Elemental
-    // Armament II on 5 of their skills)
-    const types = typeSets(g.name, metaAdds(z, g)), names = [], fam = new Set(), other = z.gems.flatMap(o => o === g ? [] : o.supports);
-    const copies = (SK.support_copies || []).filter(([l]) => l <= (z.level || 1)).at(-1)?.[1] ?? 1, fullUp = n => other.filter(x => x === n).length >= copies;
+    const types = typeSets(g.name, metaAdds(z, g)), names = [], fam = new Set();
     const fits = now => now.every(n => fitsGem(GEM[n], types.map(ts => new Set([...ts, ...now.flatMap(m => m === n ? [] : GEM[m].adds || [])]))));
     while (names.length < g.sockets) {
       const val = by || (x => balOf(z, sum, x));
       let now = val({ ...g, supports: names }), top = null, off = null;
       for (const { name } of r.singles) {
         const s = GEM[name], c = colour(s);
-        if (fullUp(name) || fam.has(name) || s.family.some(f => fam.has(f)) || r.cap && c && r.cap[c] < 1 || !fits([...names, name])) continue;
+        if (fullUp(z, g, name) || fam.has(name) || s.family.some(f => fam.has(f)) || r.cap && c && r.cap[c] < 1 || !fits([...names, name])) continue;
         const y = val({ ...g, supports: [...names, name] }); if (!above(y, now)) continue;
         const x = stopsAil([...names, name]); if (x.length) { if (!off || above(y, off.y)) off = { y, x }; } else { now = y; top = name; }
       }
@@ -1191,10 +1191,10 @@ export function initOpt(el, ctx) {
         const i = (keep.length ? keep : J).map(j => [j, balOf(z, sum, less(j))]).sort((p, q) => q[1] - p[1])[0][0];
         const rest = h.supports.filter((_, k) => k !== i), B = await bestSupports({ b: z, g: h, sum, rate: x => balOf(z, sum, x), sockets: 1, stop: () => me.stop, tick: breath });
         if (me.stop) return; if (B.error) continue;
-        const fam = new Set(z.gems.flatMap(o => o === h ? rest : o.supports).flatMap(n => [n, ...GEM[n]?.family || []])), types = typeSets(h.name, metaAdds(z, h));
+        const fam = new Set(rest.flatMap(n => [n, ...GEM[n]?.family || []])), types = typeSets(h.name, metaAdds(z, h));
         const fits = now => now.every(n => fitsGem(GEM[n], types.map(ts => new Set([...ts, ...now.flatMap(m => m === n ? [] : GEM[m].adds || [])]))));
         const capOk = c => !B.cap || !c || B.cap[c] - rest.filter(n => colour(GEM[n]) === c).length >= 1, at = n => h.supports.map((x, k) => k === i ? n : x);
-        const ok = n => n !== h.supports[i] && GEM[n] && !fam.has(n) && !GEM[n].family.some(x => fam.has(x)) && fits([...rest, n]) && capOk(colour(GEM[n]));
+        const ok = n => n !== h.supports[i] && GEM[n] && !fullUp(z, h, n) && !fam.has(n) && !GEM[n].family.some(x => fam.has(x)) && fits([...rest, n]) && capOk(colour(GEM[n]));
         // one of a family (Bleed I, II, III; Execute II, III): each list below the best of each
         const one = ([n], k, A) => !A.slice(0, k).some(([m]) => GEM[m].family.some(x => GEM[n].family.includes(x)));
         const cands = dryOnly ? [] : B.fit.filter(ok)
@@ -1206,6 +1206,10 @@ export function initOpt(el, ctx) {
         const ifMet = n => { const was = z.conds; z.conds = { ...was, ...met(n) }; const v = balOf(z, sum, { ...h, supports: at(n) }); z.conds = was; return v; };
         if (!dryOnly) cands.push(...B.fit.filter(n => ok(n) && !cands.some(c => c[0] === n) && Object.keys(met(n)).length)
           .map(n => [n, ifMet(n)]).filter(([, v]) => v > v0).sort((p, q) => q[1] - p[1]).filter(one).slice(0, 3));
+        // an area skill: the support that adds the most area (Magnified Area II), which the numbers of one enemy do not weigh
+        // and the test's packs do
+        const area = n => SK.skills[n]?.constant?.['base_skill_area_of_effect_+%'] || 0;
+        if (!dryOnly && GEM[h.name]?.tags?.includes('area')) cands.push(...B.fit.filter(n => ok(n) && !cands.some(c => c[0] === n) && area(n) > 0).sort((p, q) => area(q) - area(p)).map(n => [n]).filter(one).slice(0, 1));
         // the test ran out of mana for it: a support that pays its cost with life (Lifetap, as poe.ninja's Sunder Titans) or
         // lowers it (Efficiency, as their Frost Bombs: 1,800 of 12,400) tried too, the cheapest first, one of a family
         const cost = n => skill({ ...h, supports: n ? at(n) : rest }, z, sum).cost, bare = cost();
