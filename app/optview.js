@@ -1209,7 +1209,7 @@ export function initOpt(el, ctx) {
         // an area skill: the support that adds the most area (Magnified Area II), which the numbers of one enemy do not weigh
         // and the test's packs do
         const area = n => SK.skills[n]?.constant?.['base_skill_area_of_effect_+%'] || 0;
-        if (!dryOnly && GEM[h.name]?.tags?.includes('area')) cands.push(...B.fit.filter(n => ok(n) && !cands.some(c => c[0] === n) && area(n) > 0).sort((p, q) => area(q) - area(p)).map(n => [n]).filter(one).slice(0, 1));
+        if (!dryOnly && GEM[h.name]?.tags?.includes('area')) cands.push(...B.fit.filter(n => ok(n) && !cands.some(c => c[0] === n) && area(n) > 0).sort((p, q) => area(q) - area(p)).slice(0, 1).map(n => [n]));
         // the test ran out of mana for it: a support that pays its cost with life (Lifetap, as poe.ninja's Sunder Titans) or
         // lowers it (Efficiency, as their Frost Bombs: 1,800 of 12,400) tried too, the cheapest first, one of a family
         const cost = n => skill({ ...h, supports: n ? at(n) : rest }, z, sum).cost, bare = cost();
