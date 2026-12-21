@@ -656,9 +656,10 @@ export function initOpt(el, ctx) {
           rest.forEach(x => c[x.affix]++);
           for (const m of ins) { if (got.includes(m) || F.has(m.family) || c[m.affix] >= most) return; F.add(m.family); c[m.affix]++; }
           use([...rest, ...ins]); const y = f(); if (above(y, now)) { now = y; alt = [...rest, ...ins]; } };
-        for (const i of got.keys()) if (got[i] !== mv) for (const m of L) swap([i], [m]);
-        for (const i of got.keys()) for (const j of got.keys()) if (i < j && got[i] !== mv && got[j] !== mv && got[i].affix === got[j].affix)
-          for (const [k, m] of L.entries()) for (const q of L.slice(k + 1)) if (m.affix === got[i].affix && q.affix === m.affix) swap([i, j], [m, q]);
+        const K = [...got.keys()].filter(i => got[i] !== mv);
+        for (const i of K) for (const m of L) swap([i], [m]);
+        for (const i of K) for (const j of K) if (i < j && got[i].affix === got[j].affix) {
+          const A = L.filter(m => m.affix === got[i].affix); A.forEach((m, k) => A.slice(k + 1).forEach(q => swap([i, j], [m, q]))); }
         use(got);
         if (alt) { got.splice(0, got.length, ...alt); fam.clear(); alt.forEach(x => fam.add(x.family)); for (const a in n) n[a] = alt.filter(x => x.affix === a).length; await breath(); continue; } }
       if (!top) { let bv = -Infinity;
