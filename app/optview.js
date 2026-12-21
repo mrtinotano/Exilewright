@@ -7,7 +7,7 @@ import { t, esc, tn, fmt, termOf } from './i18n.js';
 import { OBJECTIVES, score, leeched, PACK, whyNot, optimizeTree, bestSupports, windowGoals, foe, infused, perUse, PART_STATE, STATE_COND } from './optimize.js';
 import { GEM, colour, supportText, tabName } from './skills.js';
 import { SK } from './skilldata.js';
-import { gemReq, usedBy, skill, curseLimit, condsIn, subsOf, dealt, character, requiredLevel, spentOf, pointsOf, attributes, typeSets, metaAdds, fitsGem, reservation, recovery, ailUptime, ailDot, reqRules, condKey } from './calc.js';
+import { gemReq, usedBy, skill, curseLimit, condsIn, subsOf, dealt, character, requiredLevel, spentOf, pointsOf, attributes, typeSets, metaAdds, fitsGem, reservation, recovery, ailUptime, ailDot, reqRules, condKey, rageOf } from './calc.js';
 import { SLOTS, baseOf, classOf, slotClasses, slotOpen, flaskOf, flaskLabel, wear, priceLines, affixLines, uniqueLines, modsOf, unmet, radiusOf, newItem, drawnMods, uniqueName, pickSkill, itemImg, JEWEL_UNIQUES, formsOf, basesFor, rollable, statsOf, isShield, offhandFits, needOf, haveFor, uniquesFor, flaskRecovery, SOCKETABLES, gearStats } from './items.js';
 import { diff, impactHtml, impactList } from './impact.js';
 import { stored, put, ask } from './settings.js';
@@ -550,9 +550,10 @@ export function initOpt(el, ctx) {
     const n = GEM[g.name]?.tags?.includes('area') ? PACK : 1, r = recovery(c, sum), leech = r.noManaLeech || r.manaRegenOnly ? 0 : leeched(s, 'mana') * n;
     // regeneration and a mana flask that applies its effect constantly (Lavianga's Spirits: items.js flaskRecovery), none with Indigon's;
     // and a life cost the same (Atalui's Bloodletting, Blood Magic: as poe.ninja's Sunder Titans pay it), by the life regenerated and leeched
-    const per = s.costPerSecond ? 1 : s.speed || 0;
+    // and Berserk's life lost a second at full Rage (calc.js rageOf: of maximum life per Rage, as the Simulator's while it is on)
+    const per = s.costPerSecond ? 1 : s.speed || 0, R = rageOf(z, sum), bz = R.base && R.berserk, rage = bz ? (c.life || 0) * bz.lifePerRage / 100 * (R.base + bz.max) : 0;
     return { spend: (s.cost || 0) * per, regen: (r.manaRegen || 0) + (r.manaRegenOnly ? 0 : flaskRecovery(z.items, sum).mana), leech,
-      life: { spend: (s.lifeCost || 0) * per, regen: (r.lifeRegen || 0) * (r.recMore ?? 1), leech: leeched(s, 'life') * n * (r.recMore ?? 1) } };
+      life: { spend: (s.lifeCost || 0) * per + rage, regen: (r.lifeRegen || 0) * (r.recMore ?? 1), leech: leeched(s, 'life') * n * (r.recMore ?? 1) } };
   };
   // what a skill's cost lacks a second, of mana or of life, whichever lacks more
   const gapOf = m => Math.max(m.spend - m.regen - m.leech, m.life.spend - m.life.regen - m.life.leech);
@@ -640,10 +641,26 @@ export function initOpt(el, ctx) {
     const v0 = f(), alone = [];
     for (const m of rollable(it.base)) { use([m]); const y = f(); if (above(y, v0)) alone.push([y, m]); }
     const L = alone.sort((p, q) => q[0] - p[0]).slice(0, 16).map(x => x[1]), got = [], fam = new Set(), n = { prefix: 0, suffix: 0 };
+    // boots: movement speed first and kept, as players take it on every pair (24 of 25 Ice Shot Deadeyes on poe.ninja, 30-35%):
+    // the maps are walked, and Balanced does not weigh it
+    const mv = slot === 'boots' && rollable(it.base).find(m => /^MovementVelocity/.test(m.id));
+    if (mv) { got.push(mv); fam.add(mv.family); n[mv.affix]++; }
     for (;;) {
       use(got); let now = f(), top = null;
       for (const m of L) { if (fam.has(m.family) || n[m.affix] >= most) continue; use([...got, m]); const y = f(); if (above(y, now)) { now = y; top = m; } }
       use(got);
+      // none to add: one or two taken swapped for others, the swap that raises it the most, as one at a time misses two that
+      // raise it together (a bow's added and increased Physical Damage: Ice Shot Deadeyes on poe.ninja)
+      if (!top) { let alt = null;
+        const swap = (out, ins) => { const rest = got.filter((_, j) => !out.includes(j)), F = new Set(rest.map(x => x.family)), c = { prefix: 0, suffix: 0 };
+          rest.forEach(x => c[x.affix]++);
+          for (const m of ins) { if (got.includes(m) || F.has(m.family) || c[m.affix] >= most) return; F.add(m.family); c[m.affix]++; }
+          use([...rest, ...ins]); const y = f(); if (above(y, now)) { now = y; alt = [...rest, ...ins]; } };
+        for (const i of got.keys()) if (got[i] !== mv) for (const m of L) swap([i], [m]);
+        for (const i of got.keys()) for (const j of got.keys()) if (i < j && got[i] !== mv && got[j] !== mv && got[i].affix === got[j].affix)
+          for (const [k, m] of L.entries()) for (const q of L.slice(k + 1)) if (m.affix === got[i].affix && q.affix === m.affix) swap([i, j], [m, q]);
+        use(got);
+        if (alt) { got.splice(0, got.length, ...alt); fam.clear(); alt.forEach(x => fam.add(x.family)); for (const a in n) n[a] = alt.filter(x => x.affix === a).length; await breath(); continue; } }
       if (!top) { let bv = -Infinity;
         for (const m of rollable(it.base)) { if (fam.has(m.family) || n[m.affix] >= most) continue; use([...got, m]); const y = f(); if (y > bv) { bv = y; top = m; } }
         use(got); if (!top) return; }
@@ -961,13 +978,16 @@ export function initOpt(el, ctx) {
     // the persistent buffs the Spirit holds: one at a time, the one that raises Balanced the most for the Spirit it takes
     // (players spread it over several: Eternal Rage's 100 for 30% more attack damage loses to three of 30); then, for what
     // the calculation cannot weigh, the one that shares the most with the skill (synergy), if it does not lower Balanced
+    // Berserk (its life lost a second by Rage) only while the life recovered still pays for it and the skills' life costs (bleeds):
+    // Berserk on an Ice Shot Deadeye paying Ice Shot with life (Lifetap) was most of its deaths on the test map
+    const bleeds = z => { const sum = ctx.sumOf(z), R = rageOf(z, sum); return !!(R.base && R.berserk) && D.some(h => { const m = manaOf(z, sum, h).life; return m.spend > m.regen + m.leech; }); };
     for (const by of ['value', 'synergy']) for (;;) {
       const sum = ctx.sumOf(z), room = roomOf(z), now = f();
       let top = null, tv = 0;
       for (const x of BUFFS) {
         if (z.gems.some(y => y.name === x.name) || !usable(z, x.name)) continue;
         const h = fitted(z, gemOf(x.name), sum), res = reservation(h, sum, z); if (res > room) continue;
-        z.gems.push(h); const y = f(); z.gems.pop();
+        z.gems.push(h); const y = f(), dry = bleeds(z); z.gems.pop(); if (dry) continue;
         const v = by === 'value' ? above(y, now) ? Math.log(y / now) / Math.max(1, res) : 0 : y >= now * (1 - 1e-9) ? synergy(x, GEM[g.name]) : 0;
         if (v > tv) { tv = v; top = h; }
       }
@@ -982,7 +1002,7 @@ export function initOpt(el, ctx) {
       for (const x of BUFFS) {
         if (z.gems.some(y => y.name === x.name) || !usable(z, x.name)) continue;
         const keep = z.items; z.gems.push(fitted(z, gemOf(x.name)));
-        try { for (const items of spiritRoom(z)) { z.items = items; const v = f(); if (above(v, tv)) { tv = v; top = [z.gems.at(-1), items]; } } } finally { z.gems.pop(); z.items = keep; }
+        try { for (const items of spiritRoom(z)) { z.items = items; const v = f(); if (above(v, tv) && !bleeds(z)) { tv = v; top = [z.gems.at(-1), items]; } } } finally { z.gems.pop(); z.items = keep; }
         await breath(); if (me.stop) return null;
       }
       if (!top) break;
@@ -1357,11 +1377,11 @@ export function initOpt(el, ctx) {
     }
     for (const [n] of r0 ? [...why.buffs] : []) {
       const i = z.gems.findIndex(h => h.name === n), old = z.gems[i], sum = ctx.sumOf(z), v0 = f(), d0 = dryOf(z).length;
-      const opts = BUFFS.filter(x => !z.gems.some(y => y.name === x.name) && usable(z, x.name)).map(x => { const h = fitted(z, gemOf(x.name), sum); z.gems[i] = h; const ok = roomOf(z) >= 0 && dryOf(z).length <= d0, v = f(); z.gems[i] = old; return ok && v >= .7 * v0 ? [h, v] : null; })
+      const opts = BUFFS.filter(x => !z.gems.some(y => y.name === x.name) && usable(z, x.name)).map(x => { const h = fitted(z, gemOf(x.name), sum); z.gems[i] = h; const ok = roomOf(z) >= 0 && dryOf(z).length <= d0 && !bleeds(z), v = f(); z.gems[i] = old; return ok && v >= .7 * v0 ? [h, v] : null; })
         .filter(Boolean).sort((p, q) => q[1] - p[1]).slice(0, 8);
       // and the Spirit it frees filled with as many of them as fit (a costly buff for several cheap ones)
       const set = []; z.gems.splice(i, 1);
-      for (const [h] of opts) { z.gems.push(h); if (roomOf(z) >= 0 && dryOf(z).length <= d0) set.push(h); else z.gems.pop(); }
+      for (const [h] of opts) { z.gems.push(h); if (roomOf(z) >= 0 && dryOf(z).length <= d0 && !bleeds(z)) set.push(h); else z.gems.pop(); }
       const vs = f(); z.gems = z.gems.filter(h => !set.includes(h)); z.gems.splice(i, 0, old);
       let top = null;
       for (const H of [...opts.slice(0, 3).map(([h]) => [h]), ...set.length > 1 && vs >= .7 * v0 ? [set] : []]) {   // the 3 that keep the most, and the set
