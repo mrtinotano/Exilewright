@@ -375,6 +375,9 @@ let scene3d;
 // eight packs, the boss at the end of the last) and how close a pack's monsters stand are the scene's own: the game's
 // map layouts and how many packs a map has are not in its files
 const TEST_PACKS = [[-14, -20], [0, -20], [14, -20], [14, 0], [0, 0], [-14, 0], [-14, 20], [2, 20]];
+// a T15 map's rares and magic packs, which its files do not hold (the server's): 6 rares at least and many magic (the user,
+// 2026-12-21), a rare leading each pack (poe2wiki: the pack leader) but these, whole packs Magic
+const TEST_MAGIC = [2, 5];
 function testMap(L) {
   const R = MAP.run; if (!R?.packs?.length) return null;
   const foes = [];
@@ -382,7 +385,7 @@ function testMap(L) {
     const P = R.packs[k % R.packs.length], n = P.monsters.length ? Math.round(P.count) : 0, tot = P.monsters.reduce((s, m) => s + m[1], 0);
     const ids = [...Array(n).keys()].map(j => { let w = (j + .5) / n * tot; return (P.monsters.find(m => (w -= m[1]) < 0) || P.monsters.at(-1))[0]; })   // by their weights
       .concat(P.extra.flatMap(([id, c]) => Array(c).fill(id)));
-    ids.forEach((id, j) => foes.push({ id, x: x + Math.sin(j * 2.39996) * Math.sqrt(j) * 1.6, z: z + Math.cos(j * 2.39996) * Math.sqrt(j) * 1.6, level: L, rarity: 'normal' }));
+    ids.forEach((id, j) => foes.push({ id, x: x + Math.sin(j * 2.39996) * Math.sqrt(j) * 1.6, z: z + Math.cos(j * 2.39996) * Math.sqrt(j) * 1.6, level: L, rarity: TEST_MAGIC.includes(k) ? 'magic' : j ? 'normal' : 'rare' }));
   });
   foes.push({ id: R.boss, x: 22, z: 22, level: L, rarity: 'unique' });
   return { walls: [[-30, -10, 14, -10, .6], [-14, 10, 30, 10, .6]], foes, start: [-25, -22], once: true, name: tn(R) };   // once: its monsters do not come back
