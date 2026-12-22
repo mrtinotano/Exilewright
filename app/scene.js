@@ -10840,7 +10840,8 @@ export function initScene(el, api) {
     if (S.charged) for (let k = 0; k < 7; k++) later(dur * k / 6, () => { const a = Math.atan2(dz, dx) + side * (k / 6 - .5) * half * 2, at = r => V(c.x + Math.cos(a) * r, rnd(.4, 1.3), c.z + Math.sin(a) * r); fx.bolt(at(R * .35), at(R), CLW.blue, rnd(.08, .18), .03, .4); });
     if (!half || S.name === 'Maul') return;   // Maul and Shred's last draw no crescent
     const a0 = Math.atan2(dz, dx), m = 12, at = k => { const a = a0 + side * (k / m - .5) * half * 2; return V(c.x + Math.cos(a) * R, 1 + .35 * Math.sin(k / m * Math.PI), c.z + Math.sin(a) * R); };
-    for (let k = 0; k < m; k++) later(dur * k / m, () => fx.bolt(at(k), at(k + 1), S.name === 'Rend' ? CLW.orange : CLW.gold, S.name === 'Rend' ? .1 : .14, S.name === 'Rend' ? .02 : .035, 0));
+    const L = S.name === 'Rend' ? [CLW.orange, .1, .02] : [CLW.gold, .14, .035];
+    for (let k = 0; k < m; k++) later(dur * k / m, () => fx.bolt(at(k), at(k + 1), ...L, 0));
   }
   // Its look (its tutorial video; werewolf_frozenclaws: lunarAssault_ChargeUp.ao, onACT_clawGlow, frozenclaw_01.ao and its
   // trails, slash_crystals_l / _r). Till the sweep your claws glow (clawGlow 0.59 / 0.95 / 1.25), light drawn in to them

@@ -269,8 +269,6 @@ WYVERN = dict(
         # Rend: rises on its legs and rakes across with the claws of one wing's tip, then the other's
         'swipe': (.7, False, [(0, FOLD), (.38, fold({'armL': (28, 0, 34), 'forearmL': (-20, 0, 10), 'handL': (6, 0, 30), 'hips@': (0, 0, -.25), 'chest': (-12, 0, 16), 'neck': (-14, 0, -10)})),
             (.56, fold({'armL': (8, 0, -62), 'forearmL': (-12, 0, -34), 'handL': (0, 0, -12), 'hips@': (0, -.1, -.3), 'chest': (4, 0, -18), 'neck': (-4, 0, 8)})), (1, FOLD)]),
-        'swipe2': (.7, False, [(0, FOLD), (.38, fold({'armR': (28, 0, -34), 'forearmR': (-20, 0, -10), 'handR': (6, 0, -30), 'hips@': (0, 0, -.25), 'chest': (-12, 0, -16), 'neck': (-14, 0, 10)})),
-            (.56, fold({'armR': (8, 0, 62), 'forearmR': (-12, 0, 34), 'handR': (0, 0, 12), 'hips@': (0, -.1, -.3), 'chest': (4, 0, 18), 'neck': (-4, 0, -8)})), (1, FOLD)]),
         # Wing Blast: wings flung open, a beat down, folded again
         'blast': (.9, False, [(0, FOLD), (.35, fold({**wings({'arm': (30, 0, -10), 'forearm': (0, 0, 0), 'hand': (10, 0, 0)}), 'chest': (-10, 0, 0), 'neck': (-20, 0, 0)})),
             (.6, fold({**wings({'arm': (-30, 0, 5), 'forearm': (-15, 0, 0), 'hand': (0, 0, 0)}), 'chest': (8, 0, 0), 'neck': (5, 0, 0)})), (1, FOLD)]),
@@ -286,6 +284,8 @@ WYVERN = dict(
             (.8, fold({'chest': (-6, 0, 0), 'neck': (28, 0, 0), 'head': (-22, 0, 0)})), (1, FOLD)]),
     },
 )
+
+WYVERN['moves']['swipe2'] = (*WYVERN['moves']['swipe'][:2], [(t, {{'L': b[:-1] + 'R', 'R': b[:-1] + 'L'}.get(b[-1], b): r if '@' in b else (r[0], -r[1], -r[2]) for b, r in k.items()}) for t, k in WYVERN['moves']['swipe'][2]])   # with the other wing
 
 def P(spec, k):   # a point in metres at the game's size
     v = (spec['pts'].get(k) or spec['anchors'][k]) if isinstance(k, str) else k
