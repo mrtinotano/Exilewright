@@ -33,7 +33,7 @@
 
 <p align="center">
   <a href="https://mrtinotano.github.io/Exilewright/"><b>Website</b></a> ·
-  <a href="https://github.com/mrtinotano/Exilewright/releases/latest"><b>Download</b></a> ·
+  <a href="https://github.com/mrtinotano/Exilewright/releases"><b>Download</b></a> ·
   <a href="https://github.com/mrtinotano/Exilewright/issues/new/choose">Report a bug</a> ·
   <a href="https://ko-fi.com/adriamartin">Donate</a>
 </p>
@@ -79,7 +79,7 @@ Grinding Gear Games; support stat readings come from Path of Building Community 
 ## Install
 | Windows | macOS |
 |---|---|
-| [**Download Exilewright-setup.exe**](https://github.com/mrtinotano/Exilewright/releases/latest/download/Exilewright-setup.exe) | [**Download Exilewright.dmg**](https://github.com/mrtinotano/Exilewright/releases/download/v0.136/Exilewright.dmg) |
+| [**Download Exilewright-setup.exe**](https://github.com/mrtinotano/Exilewright/releases) | [**Download Exilewright.dmg**](https://github.com/mrtinotano/Exilewright/releases) |
 
 **Windows**
 1. Download **Exilewright-setup.exe** from [Releases](https://github.com/mrtinotano/Exilewright/releases/latest).

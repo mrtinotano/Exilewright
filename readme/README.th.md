@@ -33,7 +33,7 @@
 
 <p align="center">
   <a href="https://mrtinotano.github.io/Exilewright/"><b>เว็บไซต์</b></a> ·
-  <a href="https://github.com/mrtinotano/Exilewright/releases/latest"><b>ดาวน์โหลด</b></a> ·
+  <a href="https://github.com/mrtinotano/Exilewright/releases"><b>ดาวน์โหลด</b></a> ·
   <a href="https://github.com/mrtinotano/Exilewright/issues/new/choose">แจ้งบั๊ก</a> ·
   <a href="https://ko-fi.com/adriamartin">บริจาค</a>
 </p>
@@ -79,7 +79,7 @@
 ## ติดตั้ง
 | Windows | macOS |
 |---|---|
-| [**ดาวน์โหลด Exilewright-setup.exe**](https://github.com/mrtinotano/Exilewright/releases/latest/download/Exilewright-setup.exe) | [**ดาวน์โหลด Exilewright.dmg**](https://github.com/mrtinotano/Exilewright/releases/download/v0.136/Exilewright.dmg) |
+| [**ดาวน์โหลด Exilewright-setup.exe**](https://github.com/mrtinotano/Exilewright/releases) | [**ดาวน์โหลด Exilewright.dmg**](https://github.com/mrtinotano/Exilewright/releases) |
 
 **Windows**
 1. ดาวน์โหลด **Exilewright-setup.exe** จาก [Releases](https://github.com/mrtinotano/Exilewright/releases/latest)

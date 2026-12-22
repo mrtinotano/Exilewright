@@ -33,7 +33,7 @@
 
 <p align="center">
   <a href="https://mrtinotano.github.io/Exilewright/"><b>Web sitesi</b></a> ·
-  <a href="https://github.com/mrtinotano/Exilewright/releases/latest"><b>İndir</b></a> ·
+  <a href="https://github.com/mrtinotano/Exilewright/releases"><b>İndir</b></a> ·
   <a href="https://github.com/mrtinotano/Exilewright/issues/new/choose">Hata bildir</a> ·
   <a href="https://ko-fi.com/adriamartin">Bağış yap</a>
 </p>
@@ -79,7 +79,7 @@ Grinding Gear Games'e aittir; destek özelliklerinin yorumlanması Path of Build
 ## Kurulum
 | Windows | macOS |
 |---|---|
-| [**Exilewright-setup.exe'yi indir**](https://github.com/mrtinotano/Exilewright/releases/latest/download/Exilewright-setup.exe) | [**Exilewright.dmg'yi indir**](https://github.com/mrtinotano/Exilewright/releases/download/v0.136/Exilewright.dmg) |
+| [**Exilewright-setup.exe'yi indir**](https://github.com/mrtinotano/Exilewright/releases) | [**Exilewright.dmg'yi indir**](https://github.com/mrtinotano/Exilewright/releases) |
 
 **Windows**
 1. **Exilewright-setup.exe** dosyasını [Releases](https://github.com/mrtinotano/Exilewright/releases/latest) sayfasından indir.

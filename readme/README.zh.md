@@ -33,7 +33,7 @@
 
 <p align="center">
   <a href="https://mrtinotano.github.io/Exilewright/"><b>網站</b></a> ·
-  <a href="https://github.com/mrtinotano/Exilewright/releases/latest"><b>下載</b></a> ·
+  <a href="https://github.com/mrtinotano/Exilewright/releases"><b>下載</b></a> ·
   <a href="https://github.com/mrtinotano/Exilewright/issues/new/choose">回報錯誤</a> ·
   <a href="https://ko-fi.com/adriamartin">贊助</a>
 </p>
@@ -79,7 +79,7 @@ Grinding Gear Games 所有；輔助寶石數值的解讀來自 Path of Building 
 ## 安裝
 | Windows | macOS |
 |---|---|
-| [**下載 Exilewright-setup.exe**](https://github.com/mrtinotano/Exilewright/releases/latest/download/Exilewright-setup.exe) | [**下載 Exilewright.dmg**](https://github.com/mrtinotano/Exilewright/releases/download/v0.136/Exilewright.dmg) |
+| [**下載 Exilewright-setup.exe**](https://github.com/mrtinotano/Exilewright/releases) | [**下載 Exilewright.dmg**](https://github.com/mrtinotano/Exilewright/releases) |
 
 **Windows**
 1. 從 [Releases](https://github.com/mrtinotano/Exilewright/releases/latest) 下載 **Exilewright-setup.exe**。

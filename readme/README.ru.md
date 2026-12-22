@@ -33,7 +33,7 @@
 
 <p align="center">
   <a href="https://mrtinotano.github.io/Exilewright/"><b>Сайт</b></a> ·
-  <a href="https://github.com/mrtinotano/Exilewright/releases/latest"><b>Скачать</b></a> ·
+  <a href="https://github.com/mrtinotano/Exilewright/releases"><b>Скачать</b></a> ·
   <a href="https://github.com/mrtinotano/Exilewright/issues/new/choose">Сообщить об ошибке</a> ·
   <a href="https://ko-fi.com/adriamartin">Пожертвовать</a>
 </p>
@@ -79,7 +79,7 @@ Grinding Gear Games; чтение характеристик поддержек 
 ## Установка
 | Windows | macOS |
 |---|---|
-| [**Скачать Exilewright-setup.exe**](https://github.com/mrtinotano/Exilewright/releases/latest/download/Exilewright-setup.exe) | [**Скачать Exilewright.dmg**](https://github.com/mrtinotano/Exilewright/releases/download/v0.136/Exilewright.dmg) |
+| [**Скачать Exilewright-setup.exe**](https://github.com/mrtinotano/Exilewright/releases) | [**Скачать Exilewright.dmg**](https://github.com/mrtinotano/Exilewright/releases) |
 
 **Windows**
 1. Скачайте **Exilewright-setup.exe** со страницы [Releases](https://github.com/mrtinotano/Exilewright/releases/latest).

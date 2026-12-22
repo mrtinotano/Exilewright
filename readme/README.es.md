@@ -33,7 +33,7 @@
 
 <p align="center">
   <a href="https://mrtinotano.github.io/Exilewright/"><b>Sitio web</b></a> ·
-  <a href="https://github.com/mrtinotano/Exilewright/releases/latest"><b>Descargar</b></a> ·
+  <a href="https://github.com/mrtinotano/Exilewright/releases"><b>Descargar</b></a> ·
   <a href="https://github.com/mrtinotano/Exilewright/issues/new/choose">Informar de un error</a> ·
   <a href="https://ko-fi.com/adriamartin">Donar</a>
 </p>
@@ -79,7 +79,7 @@ Grinding Gear Games; la lectura de los atributos de los soportes procede de Path
 ## Instalación
 | Windows | macOS |
 |---|---|
-| [**Descargar Exilewright-setup.exe**](https://github.com/mrtinotano/Exilewright/releases/latest/download/Exilewright-setup.exe) | [**Descargar Exilewright.dmg**](https://github.com/mrtinotano/Exilewright/releases/download/v0.136/Exilewright.dmg) |
+| [**Descargar Exilewright-setup.exe**](https://github.com/mrtinotano/Exilewright/releases) | [**Descargar Exilewright.dmg**](https://github.com/mrtinotano/Exilewright/releases) |
 
 **Windows**
 1. Descarga **Exilewright-setup.exe** desde [Releases](https://github.com/mrtinotano/Exilewright/releases/latest).

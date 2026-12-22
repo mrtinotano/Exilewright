@@ -33,7 +33,7 @@
 
 <p align="center">
   <a href="https://mrtinotano.github.io/Exilewright/"><b>Site</b></a> ·
-  <a href="https://github.com/mrtinotano/Exilewright/releases/latest"><b>Baixar</b></a> ·
+  <a href="https://github.com/mrtinotano/Exilewright/releases"><b>Baixar</b></a> ·
   <a href="https://github.com/mrtinotano/Exilewright/issues/new/choose">Relatar um erro</a> ·
   <a href="https://ko-fi.com/adriamartin">Doar</a>
 </p>
@@ -79,7 +79,7 @@ Grinding Gear Games; a leitura dos atributos dos reforços vem do Path of Buildi
 ## Instalação
 | Windows | macOS |
 |---|---|
-| [**Baixar Exilewright-setup.exe**](https://github.com/mrtinotano/Exilewright/releases/latest/download/Exilewright-setup.exe) | [**Baixar Exilewright.dmg**](https://github.com/mrtinotano/Exilewright/releases/download/v0.136/Exilewright.dmg) |
+| [**Baixar Exilewright-setup.exe**](https://github.com/mrtinotano/Exilewright/releases) | [**Baixar Exilewright.dmg**](https://github.com/mrtinotano/Exilewright/releases) |
 
 **Windows**
 1. Baixe o **Exilewright-setup.exe** em [Releases](https://github.com/mrtinotano/Exilewright/releases/latest).

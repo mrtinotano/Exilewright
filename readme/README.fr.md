@@ -33,7 +33,7 @@
 
 <p align="center">
   <a href="https://mrtinotano.github.io/Exilewright/"><b>Site web</b></a> ·
-  <a href="https://github.com/mrtinotano/Exilewright/releases/latest"><b>Télécharger</b></a> ·
+  <a href="https://github.com/mrtinotano/Exilewright/releases"><b>Télécharger</b></a> ·
   <a href="https://github.com/mrtinotano/Exilewright/issues/new/choose">Signaler un bug</a> ·
   <a href="https://ko-fi.com/adriamartin">Faire un don</a>
 </p>
@@ -78,7 +78,7 @@ Projet de fan, sans lien avec Grinding Gear Games et non approuvé par celle-ci.
 ## Installation
 | Windows | macOS |
 |---|---|
-| [**Télécharger Exilewright-setup.exe**](https://github.com/mrtinotano/Exilewright/releases/latest/download/Exilewright-setup.exe) | [**Télécharger Exilewright.dmg**](https://github.com/mrtinotano/Exilewright/releases/download/v0.136/Exilewright.dmg) |
+| [**Télécharger Exilewright-setup.exe**](https://github.com/mrtinotano/Exilewright/releases) | [**Télécharger Exilewright.dmg**](https://github.com/mrtinotano/Exilewright/releases) |
 
 **Windows**
 1. Téléchargez **Exilewright-setup.exe** depuis les [Releases](https://github.com/mrtinotano/Exilewright/releases/latest).
