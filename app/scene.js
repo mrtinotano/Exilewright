@@ -17735,16 +17735,17 @@ export function initScene(el, api) {
   function drawHud() {
     const gems = api.build().gems, names = gems.map(g => g.name);
     for (const k in tog) if (!names.includes(k)) untoggle(k);
-    let free = sheet().spirit ?? Infinity;
+    let free = sheet().spirit ?? Infinity, sum = null;
     gems.forEach((g, i) => {
       if (!always(g)) return;
       if (g.enabled === false || !onSet(api.build(), g)) { untoggle(g.name); return; }   // turned off in the Skills tab, or of the other weapon set
-      const r = api.reserve(g), fits = r <= free;
+      const r = api.reserve(g, sum ||= api.sum()), fits = r <= free;
       if (fits) { free -= r; unpaid.delete(g.name); if (!tog[g.name]) { const S = mk(i); if (S?.dmg?.noUse) { if (!unpaid.has(g.name + '#weapon')) { unpaid.add(g.name + '#weapon'); say(`${S.label}: ${t(S.dmg.reason)}`, 'dust'); } } else if (S) { unpaid.delete(g.name + '#weapon'); K.toggle(S); } } }   // one the weapon in hand cannot use stays off (a Soul Crystal without His Grave Command), as use(); said once
       else if (!unpaid.has(g.name)) { unpaid.add(g.name); untoggle(g.name); say(t('{0} stays off: it reserves {1} Spirit and {2} is left', api.info(g).label, r, free), 'dust'); }
     });
     const list = slots(), at = barNow();
     if (!list.includes(sel)) sel = at.find(i => i >= 0) ?? list[0] ?? 0;
+    if (bot) return;   // the build creator's test: nobody looks
     put(bar, `<span class="s-belt">${flaskHtml(0)}${flaskHtml(1)}${[0, 1, 2].map(charmHtml).join('')}</span>` + (list.length ? at.map((i, k) => {
       if (i == null) return `<button class="s-slot none" data-k="${k}"><b>${keyLabel(k)}</b></button>`;
       if (i === MOVED) return `<button class="s-slot" data-k="${k}" title="${esc(t('Move'))}">${moveImg}<b>${keyLabel(k)}</b></button>`;
@@ -19472,7 +19473,7 @@ export function initScene(el, api) {
       roll: move?.roll && !move.powder && !move.blink ? move.k : null, leap: move && !move.own && (move.powder || !move.roll && move.h) ? move.k : null, dash: move && !move.own && !move.roll && !move.h && !move.feet ? move.k : null, slam: !!(move?.land && move.S) });   /* slam: a leap that lands an attack */
     fx.areas = !!api.areas?.(); reticle(); arena.update(dt, pp); fx.update(dt);
     if (toastT > 0 && (toastT -= dt) <= 0) toastEl.classList.remove('on');
-    if ((hudT -= dt) <= 0) { hudT = .12; drawHud(); api.onLive?.(live()); player.setLook(api.look?.()); }   // the build's weapon in the figure's hands
+    if ((hudT -= dt) <= 0) { hudT = .12; drawHud(); if (!bot) api.onLive?.(live()); player.setLook(api.look?.()); }   // the build's weapon in the figure's hands
   }
   const clock = new THREE.Clock(); let lastErr = '';
   renderer.setAnimationLoop(() => {

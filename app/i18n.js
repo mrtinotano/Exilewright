@@ -14,7 +14,8 @@ const dict = lang === 'en' ? {} : await fetch(`i18n/${lang}.json`).then(r => r.o
 export const t = (s, ...a) => (dict[s] || s).replace(/\{(\d)\}/g, (m, i) => a[i] ?? m);
 // game name of a data object (node, gem, base item…) in the current language, English if the data lacks it
 export const tn = o => o?.['name_' + lang] || o?.name;
-export const fmt = (x, d = 0) => x == null ? '—' : x.toLocaleString(locale, { minimumFractionDigits: d, maximumFractionDigits: d });
+const numF = [];   // a formatter per number of decimals: toLocaleString makes one each time
+export const fmt = (x, d = 0) => x == null ? '—' : (numF[d] ||= new Intl.NumberFormat(locale, { minimumFractionDigits: d, maximumFractionDigits: d })).format(x);
 export function setLang(l) { try { localStorage.setItem(KEY, l); } catch {} location.reload(); }
 
 // static page text: elements marked data-t get their text, title and placeholder translated

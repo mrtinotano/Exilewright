@@ -268,7 +268,13 @@ function sumOf(b) {   // every stat of a build's passives (with the weapon set i
     if (m) sum[m[1]] = (sum[m[1]] || 0) + v * (m[2] === 'per' ? Math.floor(trib / m[3]) : trib >= m[3] ? 1 : 0); }
   return withConds(sum, b.conds);   // the states the player says hold (the conditions panels): not in the simulator, which checks them itself
 }
-const treeSum = () => sumOf(B()), rawSum = () => sumOf({ ...B(), conds: null });
+// while the test map runs (trialOf), worked out once per weapon set: nothing else of its build changes meanwhile, and the
+// scene asks for them many times a frame. A copy each time: some callers add to it
+let trialSum = {};
+const onceInTrial = (k, f) => { const b = B(), M = trialSum; if (b !== trialB) return f(b);
+  if (M.b !== b || M.items !== b.items || M.wset !== b.wset) trialSum = { b, items: b.items, wset: b.wset };
+  return { ...trialSum[k] ||= f(b) }; };
+const treeSum = () => onceInTrial('tree', sumOf), rawSum = () => onceInTrial('raw', b => sumOf({ ...b, conds: null }));
 useSumOf(sumOf);
 // where a build's stats come from, for the panels' breakdowns: the campaign, the skills' buffs, the tree, the ascendancy,
 // each worn item (with its own armour, evasion, energy shield); Other: what sumOf adds on top (effects of other bonuses,
@@ -414,7 +420,7 @@ function trialOf(b, i, max = 180, c = -1, alt = 0) {   // c: a skill for its pac
     // the Gas Arrow Infiltrator's packs); died: those of the run
     return { map, packs: r.packs ?? map, boss: r.packs == null ? map : map - r.packs, deaths: r.deaths * map / Math.max(r.t, 1e-9), died: r.deaths, cleared: !r.left, ail: r.ail, dry: r.dry, foes: { name: M.name, n: M.foes.length, level: L, tier } };
   } finally { Object.assign(b, set); if (set.swap === undefined) delete b.swap; if (set.wset === undefined) delete b.wset;   // the build as it came: its set in hand
-    sceneCfg.fight = fight; trialB = null; useMap(was); scene3d.remap(); dmgCache.clear(); }   // remap: your enemies, back before, take your map again
+    sceneCfg.fight = fight; trialB = null; trialSum = {}; useMap(was); scene3d.remap(); dmgCache.clear(); }   // remap: your enemies, back before, take your map again
 }
 function renderSceneSkills() {
   const b = B(), sum = treeSum(), on = scene3d?.selected();
@@ -1889,7 +1895,7 @@ function onLive(L) {
     if (el.dataset.v !== v) { el.dataset.v = v; el.innerHTML = v; el.className = 'sdps' + (k > 1.001 ? ' up' : k < .999 ? ' down' : ''); }
   });
 }
-scene3d = initScene($('scene'), { build: B, geo, playerSpeed, still: () => sceneCfg.still, fight: () => sceneCfg.fight, areas: () => sceneCfg.areas, onLive, info: gemInfo, onSelect: markCard, onPlacing: () => renderEnemy(), onDungeon: () => renderDungeon(), damage: simDmg, usedBy: j => usedBy(B(), j), byHand: j => byHand(B(), j), reserve: g => reservation(g, treeSum(), B()),
+scene3d = initScene($('scene'), { build: B, geo, playerSpeed, still: () => sceneCfg.still, fight: () => sceneCfg.fight, areas: () => sceneCfg.areas, onLive, info: gemInfo, onSelect: markCard, onPlacing: () => renderEnemy(), onDungeon: () => renderDungeon(), damage: simDmg, usedBy: j => usedBy(B(), j), byHand: j => byHand(B(), j), sum: treeSum, reserve: (g, sum) => reservation(g, sum, B()),
   // x: a buff the scene has on (The Hammer of Faith's Shrine), its stats added to the tree's and gear's
   sheet: x => { const sum = simSum(); for (const [k, n] of Object.entries(x || {})) sum[k] = (sum[k] || 0) + n; const c = character(B(), sum); return { ...c, ...recovery(c, sum), rage: rageOf(B(), sum), sprint: { speed: (SK.character_stats?.['sprint_movement_speed_+%'] || 0) + (sum['sprint_movement_speed_+%'] || 0), min: SK.character_stats?.dodge_roll_sprint_minimum_time_ms, turn: SK.character_stats?.dodge_roll_sprint_turn_rate }, noFall: !!sum.cannot_be_heavy_stunned_while_sprinting, owl: sum.owl_feather_max_bonus_to_stack ? { stack: sum.owl_feather_max_bonus_to_stack, faster: sum['owl_feather_gain_frequency_+%'] || 0 } : null, jade: sum.buildup_jade_every_x_ms && { every: sum.buildup_jade_every_x_ms, max: sum.max_jade_stacks, dr: sum['additional_physical_damage_reduction_%_per_jade'] }, ailments: ailmentDefence(c, sum),
     flasks: ['flask1', 'flask2'].map(k => { const f = flaskOf(B().items?.[k], sum); return f && { ...f, img: gemImg(f.img) }; }),
