@@ -157,7 +157,7 @@ energy shield, armour, evasion, resistances...
 
 - **Passive tree:** spends the points on the passives that raise the objective most, from the current tree or from
   the class start. It finds good paths, not a proven best one, and only counts what the planner calculates
-  (keystones and conditional effects do not count).
+  (the ten keystones it can work out whole, and conditional effects while their Conditions are ticked in the Skills tab).
 - **Support gems:** tries every support the skill can take, alone and together, within the game's rules.
 - **Gear on the trade site:** works out what each modifier of a slot is worth, searches the official trade site and
   ranks the items found by what they change on the build.
@@ -177,8 +177,11 @@ Its own tab. It makes a whole new character around the skills you list:
 - **Class and ascendancy:** pick one, only a class (it tries each of its ascendancies and keeps the best), or leave it
   to the skills.
 - **The rest is calculated:** the weapon all the skills can be used with that deals them the most damage, the passive
-  tree and ascendancy points, gear, jewels, Spirit buffs and a movement skill. If a skill's mana does not last, the
+  tree and ascendancy points, gear, jewels and Spirit buffs. If a skill's mana does not last, the
   build says so.
+- **Tested in the Simulator:** the build clears a map of monsters and its boss there. What the test shows (how much of it is
+  walking, which ailments its hits really keep up) goes back into its tree and gear, and a support, a buff or a second
+  skill that clears it faster without dying more is swapped in.
 - **Surprise me!** does the same around one random skill, with the class that suits it.
 - **It explains the build:** how it plays (the skills, the buffs, moving, its damage and its numbers) and why each
   choice: the weapons compared, each ascendancy tried, the passives that give the most, each support by what it adds.
@@ -394,6 +397,7 @@ npm i
 node extract.mjs "C:/Program Files (x86)/Steam/steamapps/common/Path of Exile 2" ..
 python -I available.py
 python -I uniques.py
+python -I mutated.py
 python images.py "C:/Program Files (x86)/Steam/steamapps/common/Path of Exile 2"   # needs Pillow
 python -I pob2.py
 ```

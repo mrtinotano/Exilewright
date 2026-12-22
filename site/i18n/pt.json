@@ -66,7 +66,7 @@
  "alt.sim2": "Habilidades atingindo monstros no simulador",
  "alt.filter": "Criando uma regra de filtro de itens",
  "maker.title": "Um criador de builds",
- "maker.text": "Liste as habilidades que você quer jogar e escolha uma classe: ele cria o personagem inteiro em torno delas, da arma e da árvore de passivas ao equipamento, aos suportes e a uma habilidade de movimento. Ou aperte Surpreenda-me!",
+ "maker.text": "Liste as habilidades que você quer jogar e escolha uma classe: ele cria o personagem inteiro em torno delas, da arma e da árvore de passivas ao equipamento, aos suportes e aos bônus de Espírito. Ou aperte Surpreenda-me!",
  "chat.title": "Uma IA que trabalha na sua build",
  "chat.text": "Converse sobre a sua build com a IA que você escolher (uma no seu computador, a API de um provedor com a sua própria chave ou a sua assinatura do Claude ou do ChatGPT) e peça para ela mudá-la: passivas, habilidades e suportes, equipamento. Mostra o que cada resposta gasta, e você pode pará-la a qualquer momento.",
  "alt.maker": "O criador de builds fazendo um Duelista em torno de Hemorragia e Corte Energizado",

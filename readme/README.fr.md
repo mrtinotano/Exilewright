@@ -156,7 +156,8 @@ bouclier d'énergie, armure, évasion, résistances...
 
 - **Arbre des talents passifs :** dépense les points sur les talents qui améliorent le plus l'objectif, à partir de l'arbre actuel ou du
   départ de la classe. Il trouve de bons chemins, pas un meilleur chemin prouvé, et ne compte que ce que calcule le planificateur
-  (les talents charnières et les effets conditionnels ne comptent pas).
+  (les dix talents charnières qu'il sait calculer en entier, et les effets conditionnels tant que leurs Conditions sont
+  cochées dans l'onglet Aptitudes).
 - **Gemmes de soutien :** essaie tous les soutiens que l'aptitude peut recevoir, seuls et combinés, dans le respect des règles du jeu.
 - **Équipement sur le site d'échange :** détermine ce que vaut chaque modificateur d'un emplacement, interroge le site d'échange officiel et
   classe les objets trouvés d'après ce qu'ils changent au build.
@@ -177,8 +178,11 @@ Un onglet à part. Il crée un personnage entièrement nouveau autour des aptitu
 - **Classe et ascension :** choisissez-en une, seulement une classe (il essaie chacune de ses ascensions et garde la
   meilleure), ou laissez les aptitudes décider.
 - **Le reste est calculé :** l'arme avec laquelle toutes les aptitudes peuvent être utilisées et qui leur inflige le plus
-  de dégâts, l'arbre passif et les points d'ascension, l'équipement, les joyaux, les bonus d'Esprit et une aptitude de
-  déplacement. Si le mana d'une aptitude ne tient pas, le build le dit.
+  de dégâts, l'arbre passif et les points d'ascension, l'équipement, les joyaux et les bonus d'Esprit.
+  Si le mana d'une aptitude ne tient pas, le build le dit.
+- **Testé dans le Simulateur :** le build y nettoie une carte de monstres et son boss. Ce que le test montre (la part passée à
+  marcher, les altérations que ses coups maintiennent vraiment) revient dans son arbre et son équipement, et un soutien, un
+  bonus ou une deuxième aptitude qui la nettoie plus vite sans mourir davantage est adopté.
 - **Surprenez-moi !** fait de même autour d'une aptitude au hasard, avec la classe qui lui convient.
 - **Il explique le build :** comment le jouer (les aptitudes, les effets persistants, le déplacement, ses dégâts et
   ses chiffres) et le pourquoi de chaque choix : les armes comparées, chaque ascendance essayée, les talents qui
@@ -397,6 +401,7 @@ npm i
 node extract.mjs "C:/Program Files (x86)/Steam/steamapps/common/Path of Exile 2" ..
 python -I available.py
 python -I uniques.py
+python -I mutated.py
 python images.py "C:/Program Files (x86)/Steam/steamapps/common/Path of Exile 2"   # needs Pillow
 python -I pob2.py
 ```

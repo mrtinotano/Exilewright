@@ -157,7 +157,8 @@ Energieschild, Rüstung, Ausweichen, Widerstände ...
 
 - **Passivbaum:** gibt die Punkte für die Passive aus, die das Ziel am stärksten verbessern, ausgehend vom aktuellen Baum oder vom
   Start der Klasse. Er findet gute Wege, keinen bewiesen besten, und zählt nur, was der Planer berechnet
-  (Schlüsselsteine und bedingte Effekte zählen nicht).
+  (die zehn Schlüsselsteine, die er ganz berechnen kann, und bedingte Effekte, solange ihre Bedingungen im Reiter
+  Fertigkeiten angehakt sind).
 - **Unterstützungsgemmen:** probiert jede Unterstützung durch, die die Fertigkeit aufnehmen kann, einzeln und zusammen, im Rahmen der Regeln des Spiels.
 - **Ausrüstung auf der Handelsseite:** ermittelt, was jeder Modifikator eines Platzes wert ist, durchsucht die offizielle Handelsseite und
   sortiert die gefundenen Gegenstände danach, was sie am Build ändern.
@@ -178,8 +179,11 @@ Ein eigener Reiter. Er erstellt einen ganz neuen Charakter um die Fertigkeiten, 
 - **Klasse und Aszendenz:** wähle eine, nur eine Klasse (er probiert jede ihrer Aszendenzen und behält die beste) oder
   überlass es den Fertigkeiten.
 - **Der Rest wird berechnet:** die Waffe, mit der alle Fertigkeiten nutzbar sind und die ihnen den meisten Schaden
-  bringt, der Passivbaum und die Aszendenzpunkte, Ausrüstung, Juwelen, Geist-Buffs und eine Bewegungsfertigkeit. Reicht
+  bringt, der Passivbaum und die Aszendenzpunkte, Ausrüstung, Juwelen und Geist-Buffs. Reicht
   das Mana einer Fertigkeit nicht, sagt der Build es.
+- **Im Simulator getestet:** der Build räumt dort eine Karte voller Monster samt Boss. Was der Test zeigt (wie viel davon
+  Laufen ist, welche Beeinträchtigungen seine Treffer wirklich halten), fließt in Baum und Ausrüstung ein, und eine
+  Unterstützung, ein Buff oder eine zweite Fertigkeit, mit der er schneller räumt, ohne öfter zu sterben, wird übernommen.
 - **Überrasch mich!** macht dasselbe um eine zufällige Fertigkeit, mit der Klasse, die zu ihr passt.
 - **Er erklärt den Build:** wie man ihn spielt (die Fertigkeiten, die Dauereffekte, die Bewegung, sein Schaden und
   seine Zahlen) und warum jede Entscheidung: die verglichenen Waffen, jede ausprobierte Aszendenz, die Passiven, die
@@ -400,6 +404,7 @@ npm i
 node extract.mjs "C:/Program Files (x86)/Steam/steamapps/common/Path of Exile 2" ..
 python -I available.py
 python -I uniques.py
+python -I mutated.py
 python images.py "C:/Program Files (x86)/Steam/steamapps/common/Path of Exile 2"   # needs Pillow
 python -I pob2.py
 ```

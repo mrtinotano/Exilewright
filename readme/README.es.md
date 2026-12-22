@@ -157,7 +157,8 @@ escudo de energía, armadura, evasión, resistencias...
 
 - **Árbol de pasivas:** reparte los puntos en las pasivas que más suben el objetivo, a partir del árbol actual o desde
   el inicio de la clase. Encuentra buenos caminos, no uno demostrablemente óptimo, y solo cuenta lo que calcula el planificador
-  (las piedras angulares y los efectos condicionales no cuentan).
+  (las diez piedras angulares que puede calcular enteras, y los efectos condicionales mientras sus Condiciones estén marcadas
+  en la pestaña Habilidades).
 - **Gemas de soporte:** prueba todos los soportes que admite la habilidad, solos y juntos, dentro de las reglas del juego.
 - **Equipo en la web de comercio:** calcula cuánto vale cada modificador de un hueco, busca en la web de comercio oficial y
   ordena los objetos encontrados según lo que cambian en la build.
@@ -177,8 +178,11 @@ Tiene su propia pestaña. Crea un personaje entero nuevo en torno a las habilida
 - **Clase y ascendencia:** elige una, solo una clase (prueba cada una de sus ascendencias y se queda con la mejor) o deja
   que la escojan las habilidades.
 - **El resto se calcula:** el arma con la que se pueden usar todas las habilidades y que más daño les da, el árbol de
-  pasivas y los puntos de ascendencia, el equipo, las joyas, los beneficios de espíritu y una habilidad de movimiento.
+  pasivas y los puntos de ascendencia, el equipo, las joyas y los beneficios de espíritu.
   Si el maná de una habilidad no aguanta, la build lo dice.
+- **Probada en el Simulador:** la build limpia allí un mapa de monstruos con su jefe. Lo que la prueba enseña (cuánto tiempo
+  se va en andar, qué dolencias mantienen de verdad sus golpes) vuelve a su árbol y su equipo, y se queda con el soporte, el
+  beneficio o la segunda habilidad que lo limpie más rápido sin morir más.
 - **¡Sorpréndeme!** hace lo mismo en torno a una habilidad al azar, con la clase que mejor le va.
 - **Explica la build:** cómo se juega (las habilidades, los efectos persistentes, cómo moverse, su daño y sus números)
   y el porqué de cada decisión: las armas comparadas, cada ascendencia probada, las pasivas que más aportan, cada
@@ -395,6 +399,7 @@ npm i
 node extract.mjs "C:/Program Files (x86)/Steam/steamapps/common/Path of Exile 2" ..
 python -I available.py
 python -I uniques.py
+python -I mutated.py
 python images.py "C:/Program Files (x86)/Steam/steamapps/common/Path of Exile 2"   # needs Pillow
 python -I pob2.py
 ```

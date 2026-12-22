@@ -66,7 +66,7 @@
  "alt.sim2": "Fertigkeiten treffen Monster im Simulator",
  "alt.filter": "Eine Regel für den Gegenstandsfilter erstellen",
  "maker.title": "Ein Build-Ersteller",
- "maker.text": "Gib die Fertigkeiten an, die du spielen willst, und wähle eine Klasse: Er baut den ganzen Charakter um sie herum, von der Waffe und dem Passivbaum bis zur Ausrüstung, den Unterstützungen und einer Bewegungsfertigkeit. Oder drück auf Überrasch mich!",
+ "maker.text": "Gib die Fertigkeiten an, die du spielen willst, und wähle eine Klasse: Er baut den ganzen Charakter um sie herum, von der Waffe und dem Passivbaum bis zur Ausrüstung, den Unterstützungen und Geist-Buffs. Oder drück auf Überrasch mich!",
  "chat.title": "Eine KI, die an deinem Build arbeitet",
  "chat.text": "Sprich mit einer KI deiner Wahl über deinen Build (eine auf deinem Computer, die API eines Anbieters mit deinem eigenen Schlüssel oder dein Claude- oder ChatGPT-Abo) und lass sie ihn ändern: Passive, Fertigkeiten und Unterstützungen, Ausrüstung. Sie zeigt, was jede Antwort verbraucht, und du kannst sie jederzeit stoppen.",
  "alt.maker": "Der Build-Ersteller baut einen Duellanten um Verbluten und Geladener Schlag",

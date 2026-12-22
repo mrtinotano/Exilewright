@@ -16821,7 +16821,7 @@ export function initScene(el, api) {
       if (FT && flaskLeft(1) < FT) { toast(t('Not enough Flask charges for {0}', S.label)); return false; }
       if (FT) me.fl[1] -= FT;
       if (OH?.['added_physical_damage_%_ward_cost']) { const H = { ...S.dmg.hits }; for (const [el, k] of [['physical', 'added_physical_damage_%_ward_cost'], ['cold', 'added_cold_damage_%_ward_cost']]) H[el] = (H[el] || [0, 0]).map(v => v + WC * OH[k] / 100); S.dmg = { ...S.dmg, hits: H }; }
-      if (life && life >= me.life) { toast(t('Not enough life for {0}', S.label)); return false; }   // a life cost cannot kill you
+      if (life && life >= me.life) { stats.dry++; toast(t('Not enough life for {0}', S.label)); return false; }   // a life cost cannot kill you
       const RC = sheet().rage?.cost; if (RC && me.rage < RC) { toast(t('Not enough Rage for {0}', S.label)); return false; }   // Furious Wellspring: Rage cost on every skill
       // Rampage, Flame Breath: its Rage a second while it channels, none for its first seconds; an Empowered Flame Breath's less
       const RT = S.dmg?.stats || {}, C0 = P.channel && chan0[S.name], RPS = C0 && time - C0.t >= (RT.channelled_skill_suppress_ongoing_rage_cost_for_first_X_ms || 0) / 1000 ? (RT._cost?.RagePerSecond || 0) * (o.held ?? SIM.channelTick) * (C0.emp ? 1 + RT['wyvern_devour_empowered_flame_breath_rage_consumption_+%'] / 100 : 1) : 0;
@@ -19555,7 +19555,9 @@ export function initScene(el, api) {
         const wc = slots().find(k => base(k)?.kind === 'warcry' && ready(k));
         spot = wc != null && objs.filter(o => o.earth && o.shatter && !o.dead && !o.segs && dummies.some(x => !x.dead && o.near(x.pos) <= o.reach + SIM.body * x.sc)).sort((a, b) => a.near(pp) - b.near(pp))[0] || null; if (spot) j = wc; }
       idle = was && was[0] === e && e.life + e.es >= was[1] ? idle + d : 0; was = [e, e.life + e.es]; if (idle > 3) { skip.set(e, t + 3); idle = 0; } if (near && idle > 1.5) nearOff = t + 3;
-      const S = base(j), to = spot && j !== i ? spot.pos : e.pos, R = to !== e.pos ? S.A * .9 : S.P.kind === 'parry' ? Infinity : Math.min((S.P.melee || S.kind === 'slam' ? strikeR(S) : SIM.castRange) + SIM.body * e.sc, t >= nearOff && near || Infinity);   // to its body's edge, as hits reach (inside); Parry: readied where you stand, within its block distance of the enemy
+      const S = base(j), to = spot && j !== i ? spot.pos : e.pos, R = to !== e.pos ? S.A * .9 : S.P.kind === 'parry' ? Infinity : Math.min((S.P.melee || S.kind === 'slam' ? strikeR(S) : S.P.wander ? SIM.castRange / 2 : SIM.castRange) + SIM.body * e.sc, t >= nearOff && near || Infinity);   // to its body's edge, as hits reach (inside); Parry: readied where you stand, within its block distance of the enemy
+      // (Spark from half the range: its sparks fan out nearly all round and wander; from 14 m they cleared the packs in 119 s,
+      // from 5 to 8 in 83 to 86)
       goal = dist(to, pp) > R || !shot(to) ? roundWalls(pp, { x: to.x, z: to.z }, SIM.body) : null; held = goal ? null : { i: j, key: null };
       if (!goal && due && j !== i) last[j] = time;
       // a skill charged while held (Snipe, Flameblast): pressed, charged where it stands and released once full (at its
@@ -19568,7 +19570,7 @@ export function initScene(el, api) {
       if (packs == null && dummies.every(e => e.dead || e.rarity === 'unique')) packs = t + d;
     }
     const leftOf = D => D.reduce((n, e) => n + (e.dead ? 0 : Math.max(0, e.life) / e.max), 0) / Math.max(1, D.length);   // the share of their life left
-    return { t, packs, left: leftOf(dummies), bossLeft: leftOf(dummies.filter(e => e.rarity === 'unique')), deaths: stats.deaths, ail: stats.ail, dry: stats.dry, walk, on: stats.on };   // dry: the uses the mana did not reach
+    return { t, packs, left: leftOf(dummies), bossLeft: leftOf(dummies.filter(e => e.rarity === 'unique')), deaths: stats.deaths, ail: stats.ail, dry: stats.dry, walk, on: stats.on };   // dry: the uses the mana or the life did not reach
     } finally {
       goal = held = bot = charge = null;   // charge: one the run ended in
       wipe(); cache.clear(); shC.at = -99; fresh(); time = T0; safe(reset); pp.x = at.x; pp.z = at.z; loadDungeon(D); logs.length = 0; toastT = Math.min(toastT, .01); Math.random = R0;

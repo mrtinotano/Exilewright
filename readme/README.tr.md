@@ -157,7 +157,7 @@ enerji kalkanı, zırh, kaçınma, dirençler...
 
 - **Pasif ağacı:** puanları hedefi en çok yükselten pasiflere dağıtır; mevcut ağaçtan ya da
   sınıfın başlangıcından başlayarak. İyi yollar bulur, kanıtlanmış en iyisini değil; yalnızca planlayıcının hesapladıklarını sayar
-  (kilit taşları ve koşullu etkiler sayılmaz).
+  (tümüyle hesaplayabildiği on kilit taşı ve Koşulları Yetenekler sekmesinde işaretliyken koşullu etkiler).
 - **Destek taşları:** yeteneğin alabileceği her desteği, tek başına ve birlikte, oyunun kuralları içinde dener.
 - **Takas sitesinde ekipman:** bir yerin her değiştiricisinin ne kadar değerli olduğunu hesaplar, resmî takas sitesinde arar ve
   bulunan eşyaları yapılandırmada değiştirdiklerine göre sıralar.
@@ -177,8 +177,11 @@ Kendi sekmesi var. Listelediğin yeteneklerin etrafında baştan yeni bir karakt
 - **Sınıf ve yükseliş:** birini seç, yalnızca bir sınıf seç (her yükselişini dener ve en iyisini tutar) ya da seçimi
   yeteneklere bırak.
 - **Gerisi hesaplanır:** tüm yeteneklerin kullanılabildiği ve onlara en çok hasarı veren silah, pasif ağaç ve yükseliş
-  puanları, ekipman, mücevherler, Ruh güçlendirmeleri ve bir hareket yeteneği. Bir yeteneğin manası yetmiyorsa
+  puanları, ekipman, mücevherler ve Ruh güçlendirmeleri. Bir yeteneğin manası yetmiyorsa
   yapılandırma bunu söyler.
+- **Simülatörde denenir:** yapılandırma orada canavarlarla dolu bir haritayı ve patronunu temizler. Denemenin gösterdiği (ne
+  kadarının yürümekle geçtiği, vuruşlarının hangi rahatsızlıkları gerçekten sürdürdüğü) ağacına ve ekipmanına geri döner;
+  daha çok ölmeden daha hızlı temizleyen destek, güçlendirme ya da ikinci yetenek alınır.
 - **Beni şaşırt!** aynısını rastgele bir yetenek etrafında, ona uyan sınıfla yapar.
 - **Yapılandırmayı açıklar:** nasıl oynandığını (yetenekler, kalıcı etkiler, hareket, hasarı ve sayıları) ve her
   seçimin nedenini: karşılaştırılan silahlar, denenen her yükseliş, en çok katkı veren pasifler, her desteğin kattığı.
@@ -394,6 +397,7 @@ npm i
 node extract.mjs "C:/Program Files (x86)/Steam/steamapps/common/Path of Exile 2" ..
 python -I available.py
 python -I uniques.py
+python -I mutated.py
 python images.py "C:/Program Files (x86)/Steam/steamapps/common/Path of Exile 2"   # needs Pillow
 python -I pob2.py
 ```
