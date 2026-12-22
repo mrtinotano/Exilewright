@@ -263,7 +263,7 @@ export function gemStats(g, sum = {}, split = false) {
 // Blasphemy's: its amount per curse socketed in it (the build b's gems in it). note: rounded to the nearest, as Path of Building 2 does
 // Atziri's Communion: no Spirit, its % of maximum life per base Spirit instead (life: that %)
 // Target: Cadigan's Forge's skill to choose: no Reservation, cheaper Runic Ward cost (in skill())
-const STOLEN = new Set(['Leylines', 'Remnants of Kalguur', 'Conductive Runes', 'Fragments Of The Past']);
+export const STOLEN = new Set(['Leylines', 'Remnants of Kalguur', 'Conductive Runes', 'Fragments Of The Past']);
 export function reservation(g, sum = {}, b, life = false, maxLife) {
   const st = gemStats(g, sum), id = 'base_spirit_reservation_efficiency_+%';   // with its quality's (Bind Spectre's, Mirage Archer's)
   // Prism Guardian: Buff skills' own per 100 maximum life (maxLife: character() gives it, which asks for this itself)

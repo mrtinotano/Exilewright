@@ -21,7 +21,7 @@ import { settings, keyName, slotKeys, slotName, stored as readKey, put as writeK
 import { armourItems, weaponStats } from './items.js';
 import { statLines } from './stats.js';
 import { SK } from './skilldata.js';
-import { onSet, accLoss, moteMax, moteStats, ATTRS, rampAt } from './calc.js';
+import { onSet, accLoss, moteMax, moteStats, ATTRS, rampAt, STOLEN } from './calc.js';
 
 const TAU = Math.PI * 2, rnd = (a = 1, b) => b === undefined ? Math.random() * a : a + Math.random() * (b - a);
 const V = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z), dist = (a, b) => Math.hypot(a.x - b.x, a.z - b.z);
@@ -17020,7 +17020,7 @@ export function initScene(el, api) {
       // a Runic Ward cost (Conductive Runes); Scouring Flame, Runic Extraction, Olroth's Conviction: its share of the life
       // and mana cost as Runic Ward too; Olroth's Hubris: its share of your maximum Ward more, added physical and
       // cold damage of their shares of it (its physical counts for freeze: afflict). note: added as they are, not scaled by the skill's modifiers
-      const OH = S.dmg?.sum, WC = ((S.dmg?.stats?._cost?.Ward || 0) + me.maxW * (OH?.['base_ward_cost_+_%_of_maximum_ward'] || 0) / 100 + (cost + life) * (OH?.['base_skill_ward_cost_as_%_of_life_and_mana_cost'] || 0) / 100 + (S.kind === 'splinters' ? splinterCost(S) : 0)) / (1 + ((OH?.['base_ward_cost_efficiency_+%'] || 0) + (/^(Leylines|Remnants of Kalguur|Conductive Runes|Fragments Of The Past)$/.test(S.name) && OH?.['infilitrator_stolen_kalguuran_skill_ward_cost_efficiency_+%'] || 0)) / 100);   // Runic Ward cost efficiency (Explosive Transmutation's Gemling quality)
+      const OH = S.dmg?.sum, WC = ((S.dmg?.stats?._cost?.Ward || 0) + me.maxW * (OH?.['base_ward_cost_+_%_of_maximum_ward'] || 0) / 100 + (cost + life) * (OH?.['base_skill_ward_cost_as_%_of_life_and_mana_cost'] || 0) / 100 + (S.kind === 'splinters' ? splinterCost(S) : 0)) / (1 + ((OH?.['base_ward_cost_efficiency_+%'] || 0) + (STOLEN.has(S.name) && OH?.['infilitrator_stolen_kalguuran_skill_ward_cost_efficiency_+%'] || 0)) / 100);   // Runic Ward cost efficiency (Explosive Transmutation's Gemling quality)
       if (WC > me.ward) { toast(t('Not enough Runic Ward for {0}', S.label)); return false; }
       if (WC) { spendWard(WC); S.wardPaid = WC; }
       // Derange: an Energy Shield cost equal to its Mana cost
