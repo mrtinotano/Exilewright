@@ -79,7 +79,7 @@ Grinding Gear Games 所有；輔助寶石數值的解讀來自 Path of Building 
 ## 安裝
 | Windows | macOS |
 |---|---|
-| [**下載 Exilewright-setup.exe**](https://github.com/mrtinotano/Exilewright/releases/latest/download/Exilewright-setup.exe) | [**下載 Exilewright.dmg**](https://github.com/mrtinotano/Exilewright/releases/latest/download/Exilewright.dmg) |
+| [**下載 Exilewright-setup.exe**](https://github.com/mrtinotano/Exilewright/releases/latest/download/Exilewright-setup.exe) | [**下載 Exilewright.dmg**](https://github.com/mrtinotano/Exilewright/releases/download/v0.136/Exilewright.dmg) |
 
 **Windows**
 1. 從 [Releases](https://github.com/mrtinotano/Exilewright/releases/latest) 下載 **Exilewright-setup.exe**。

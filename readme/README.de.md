@@ -79,7 +79,7 @@ Grinding Gear Games; die Werte der Unterstützungen stammen aus Path of Building
 ## Installation
 | Windows | macOS |
 |---|---|
-| [**Exilewright-setup.exe herunterladen**](https://github.com/mrtinotano/Exilewright/releases/latest/download/Exilewright-setup.exe) | [**Exilewright.dmg herunterladen**](https://github.com/mrtinotano/Exilewright/releases/latest/download/Exilewright.dmg) |
+| [**Exilewright-setup.exe herunterladen**](https://github.com/mrtinotano/Exilewright/releases/latest/download/Exilewright-setup.exe) | [**Exilewright.dmg herunterladen**](https://github.com/mrtinotano/Exilewright/releases/download/v0.136/Exilewright.dmg) |
 
 **Windows**
 1. Lade **Exilewright-setup.exe** von den [Releases](https://github.com/mrtinotano/Exilewright/releases/latest) herunter.

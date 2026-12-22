@@ -80,7 +80,7 @@
 ## インストール
 | Windows | macOS |
 |---|---|
-| [**Exilewright-setup.exe をダウンロード**](https://github.com/mrtinotano/Exilewright/releases/latest/download/Exilewright-setup.exe) | [**Exilewright.dmg をダウンロード**](https://github.com/mrtinotano/Exilewright/releases/latest/download/Exilewright.dmg) |
+| [**Exilewright-setup.exe をダウンロード**](https://github.com/mrtinotano/Exilewright/releases/latest/download/Exilewright-setup.exe) | [**Exilewright.dmg をダウンロード**](https://github.com/mrtinotano/Exilewright/releases/download/v0.136/Exilewright.dmg) |
 
 **Windows**
 1. [Releases](https://github.com/mrtinotano/Exilewright/releases/latest) から **Exilewright-setup.exe** をダウンロードします。

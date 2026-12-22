@@ -79,7 +79,7 @@ Grinding Gear Games; чтение характеристик поддержек 
 ## Установка
 | Windows | macOS |
 |---|---|
-| [**Скачать Exilewright-setup.exe**](https://github.com/mrtinotano/Exilewright/releases/latest/download/Exilewright-setup.exe) | [**Скачать Exilewright.dmg**](https://github.com/mrtinotano/Exilewright/releases/latest/download/Exilewright.dmg) |
+| [**Скачать Exilewright-setup.exe**](https://github.com/mrtinotano/Exilewright/releases/latest/download/Exilewright-setup.exe) | [**Скачать Exilewright.dmg**](https://github.com/mrtinotano/Exilewright/releases/download/v0.136/Exilewright.dmg) |
 
 **Windows**
 1. Скачайте **Exilewright-setup.exe** со страницы [Releases](https://github.com/mrtinotano/Exilewright/releases/latest).

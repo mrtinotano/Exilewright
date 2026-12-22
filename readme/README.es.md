@@ -79,7 +79,7 @@ Grinding Gear Games; la lectura de los atributos de los soportes procede de Path
 ## Instalación
 | Windows | macOS |
 |---|---|
-| [**Descargar Exilewright-setup.exe**](https://github.com/mrtinotano/Exilewright/releases/latest/download/Exilewright-setup.exe) | [**Descargar Exilewright.dmg**](https://github.com/mrtinotano/Exilewright/releases/latest/download/Exilewright.dmg) |
+| [**Descargar Exilewright-setup.exe**](https://github.com/mrtinotano/Exilewright/releases/latest/download/Exilewright-setup.exe) | [**Descargar Exilewright.dmg**](https://github.com/mrtinotano/Exilewright/releases/download/v0.136/Exilewright.dmg) |
 
 **Windows**
 1. Descarga **Exilewright-setup.exe** desde [Releases](https://github.com/mrtinotano/Exilewright/releases/latest).

@@ -79,7 +79,7 @@ Grinding Gear Games에 있으며, 보조 젬 능력치 해석은 Path of Buildin
 ## 설치
 | Windows | macOS |
 |---|---|
-| [**Exilewright-setup.exe 다운로드**](https://github.com/mrtinotano/Exilewright/releases/latest/download/Exilewright-setup.exe) | [**Exilewright.dmg 다운로드**](https://github.com/mrtinotano/Exilewright/releases/latest/download/Exilewright.dmg) |
+| [**Exilewright-setup.exe 다운로드**](https://github.com/mrtinotano/Exilewright/releases/latest/download/Exilewright-setup.exe) | [**Exilewright.dmg 다운로드**](https://github.com/mrtinotano/Exilewright/releases/download/v0.136/Exilewright.dmg) |
 
 **Windows**
 1. [Releases](https://github.com/mrtinotano/Exilewright/releases/latest)에서 **Exilewright-setup.exe**를 다운로드합니다.

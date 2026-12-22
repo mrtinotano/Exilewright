@@ -79,7 +79,7 @@ Grinding Gear Games'e aittir; destek özelliklerinin yorumlanması Path of Build
 ## Kurulum
 | Windows | macOS |
 |---|---|
-| [**Exilewright-setup.exe'yi indir**](https://github.com/mrtinotano/Exilewright/releases/latest/download/Exilewright-setup.exe) | [**Exilewright.dmg'yi indir**](https://github.com/mrtinotano/Exilewright/releases/latest/download/Exilewright.dmg) |
+| [**Exilewright-setup.exe'yi indir**](https://github.com/mrtinotano/Exilewright/releases/latest/download/Exilewright-setup.exe) | [**Exilewright.dmg'yi indir**](https://github.com/mrtinotano/Exilewright/releases/download/v0.136/Exilewright.dmg) |
 
 **Windows**
 1. **Exilewright-setup.exe** dosyasını [Releases](https://github.com/mrtinotano/Exilewright/releases/latest) sayfasından indir.
