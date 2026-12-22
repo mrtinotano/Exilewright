@@ -13,7 +13,7 @@ body:
     id: area
     attributes:
       label: Where
-      options: [Passive tree, Equipment, Skills, Optimizer, Simulator, Character panel, Price check, Equipment comparison, Loot filter, Import / Export, Settings / updates, Other]
+      options: [Passive tree, Equipment, Skills, Optimizer, Build creator, Simulator, AI chat, Character panel, Price check, Equipment comparison, Loot filter, Import / Export, Settings / updates, Other]
     validations:
       required: true
   - type: textarea

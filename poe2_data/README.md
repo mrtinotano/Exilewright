@@ -16,7 +16,7 @@ Update after a patch:
     cd _tool && npm i && node extract.mjs "C:/Program Files (x86)/Steam/steamapps/common/Path of Exile 2" ..
     python -I available.py && python -I uniques.py && python -I mutated.py && python images.py "<game dir>" && python -I pob2.py
 
-The extraction takes a while (ten languages).
+The extraction takes a while (eleven languages).
 
 ## Only what can be obtained: `available/` (made by `python -I _tool/available.py`)
 - `gems.json` — gems without [DNT]/[UNUSED]/"Coming Soon", with a `source`:

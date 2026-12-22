@@ -30,7 +30,7 @@ The MIT license in `LICENSE` covers the code of Exilewright only. Not covered:
 - Which modifiers each unique item has, in poe2_data/available/unique_items.json,
   is read from poe2db (https://poe2db.tw); the modifiers are the game's.
 
-- installer/ChineseTraditional.isl is the Traditional Chinese translation of
+- packaging/ChineseTraditional.isl is the Traditional Chinese translation of
   Inno Setup's messages, from its repository (https://github.com/jrsoftware/issrc),
   under the Inno Setup license (https://jrsoftware.org/files/is/license.txt).
 

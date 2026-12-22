@@ -1,6 +1,6 @@
 # Working on Exilewright (for AI coding assistants)
 
-A Path of Exile 2 build planner for Windows: plain JavaScript modules in the browser (no framework, no bundler, no
+A Path of Exile 2 build planner for Windows and macOS: plain JavaScript modules in the browser (no framework, no bundler, no
 npm for the app) served by one Python file, `serve.py`, from `app/`. Read `README.md` first for what each part does.
 
 ## Run it
@@ -8,21 +8,26 @@ npm for the app) served by one Python file, `serve.py`, from `app/`. Read `READM
   file in `app/` and reload the page.
 - `python serve.py app` opens it in its own window (needs `pip install pywebview`).
 - Checks: several modules have `console.assert` self-checks that run when the page loads, so open the browser console
-  after a change and look for `Assertion failed`. Check a file's syntax with `node --check app/<file>.js`.
+  after a change and look for `Assertion failed`. `node tools/selfcheck.mjs` runs them without a browser (CI runs it on
+  every push) and finds a module that does not load; `node --check` says nothing of an ES module's errors.
+- `import serve` starts the server (it has no main guard): its own `checks()` run at every start.
 
 ## Where things are
 | File (in `app/` unless named) | What it does |
 |---|---|
 | `index.html`, `app.js` | page, tabs, passive tree drawing, build storage |
-| `calc.js` | character sheet and skill damage |
+| `data.js` | loads the game's data files |
+| `calc.js`, `stats.js` | character sheet and skill damage; the stats' text as the game words it |
+| `impact.js` | what a change does to the panel's numbers |
 | `charpanel.js` | character panel and skill tooltip |
 | `items.js` | item bases, modifiers, parsing an item copied in the game (Ctrl+C) |
 | `skills.js`, `skilldata.js` | skills tab, gem and support data |
-| `optimize.js`, `optview.js`, `trade.js` | optimizer and gear search on the official trade site |
+| `optimize.js`, `optview.js`, `trade.js` | optimizer, Build creator and gear search on the official trade site |
+| `chat.js` | AI chat (`aiAct` in `app.js` does what the model asks) |
 | `loot.js`, `settings.js` | equipment comparison and price check over the game, settings |
 | `filter.js` | loot filter creator |
-| `scene.js`, `scenefx.js`, `skillfx.js`, `enemies.js`, `models/wolf.glb` | 3D simulator |
-| `humanoid.js`, `models/mannequin.glb`, `models/moves.json` | the simulator's player figure: the mannequin with its run, roll and fall (Quaternius' Universal Animation Library, CC0), its blows, shots, throws and casts (moves of KayKit's Adventurers, CC0, as turns of the figure's joints), and the app's own poses for the rest |
+| `scene.js`, `scenefx.js`, `skillfx.js`, `enemies.js`, `models/wolf.glb` | 3D simulator, and the test map the Build creator plays its builds on (`trial` in `scene.js`) |
+| `humanoid.js`, `models/mannequin.glb`, `models/moves.json` | the simulator's player figure: the mannequin with its run, roll and fall (Quaternius' Universal Animation Library, CC0), its blows, shots, throws and casts (moves of KayKit's Adventurers, CC0, as turns of the figure's joints), and the app's own poses for the rest; `models/skeleton.glb`, the skeleton minions' body on the same rig |
 | `share.js` | Path of Building 2 codes and links |
 | `i18n.js`, `i18n/*.json` | UI translations |
 | `three/` | three.js r160 (MIT) as the simulator uses it: the minified module and the addons it imports, as published on npm |
@@ -30,9 +35,9 @@ npm for the app) served by one Python file, `serve.py`, from `app/`. Read `READM
 | `poe2_data/available/` (root) | the game data the app reads (generated, in the repo) |
 | `poe2_data/_tool/` (root) | the scripts that generate it from the installed game (see `poe2_data/README.md`) |
 | `packaging/` (root) | `build_app.py` and `installer.iss`: the exe, the portable zip and the installer |
-| `tools/moves.py` (root) | makes `models/moves.json` from KayKit's files |
+| `tools/` (root) | `selfcheck.mjs`: the self-checks without a browser; `moves.py`: makes `models/moves.json` from KayKit's files; `beasts.py`, `skeleton.py`: the simulator's own Blender models; `site_pages.py`: the website's page in each language |
 | `site/` (root) | the website on GitHub Pages (`.github/workflows/pages.yml` publishes it on every push that changes it): one page, its text in `site/i18n/*.json`, its clips in `site/media/` (also shown in the README) |
-| `readme/` (root) | the README in the other nine languages |
+| `readme/` (root) | the README in the other ten languages |
 
 ## Rules
 - **Numbers come from the game.** Every value (stats, formulas, ranges, colours, sizes) comes from the game's own
