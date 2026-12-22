@@ -262,6 +262,8 @@ export function gemStats(g, sum = {}, split = false) {
 // and gear give every skill or those of one of its tags (reservation_efficiency_+%_of_herald_skills).
 // Blasphemy's: its amount per curse socketed in it (the build b's gems in it). note: rounded to the nearest, as Path of Building 2 does
 // Atziri's Communion: no Spirit, its % of maximum life per base Spirit instead (life: that %)
+// Target: Cadigan's Forge's skill to choose: no Reservation, cheaper Runic Ward cost (in skill())
+const STOLEN = new Set(['Leylines', 'Remnants of Kalguur', 'Conductive Runes', 'Fragments Of The Past']);
 export function reservation(g, sum = {}, b, life = false, maxLife) {
   const st = gemStats(g, sum), id = 'base_spirit_reservation_efficiency_+%';   // with its quality's (Bind Spectre's, Mirage Archer's)
   // Prism Guardian: Buff skills' own per 100 maximum life (maxLife: character() gives it, which asks for this itself)
@@ -273,6 +275,7 @@ export function reservation(g, sum = {}, b, life = false, maxLife) {
     + (g.supports || []).reduce((t, n) => t + (SK.skills[n]?.constant?._spirit || 0), 0);   // the Spirit its supports cost on top (Vitality II: 40, Clarity II: 20)
   const AC = (g.supports || []).includes("Atziri's Communion") && SK.skills["Atziri's Communion"].constant.skill_reserves_X_life_permyriad_per_spirit_instead_of_spirit;
   if (life || AC) return life && AC ? own * AC / 100 : 0;
+  if (sum.infilitrator_stolen_kalguuran_skill_no_reservation && STOLEN.has(g.name)) return 0;
   // Lord of the Wilds: non-minion skills 50% less efficiency; Trusted Kinship: companions 30% more, the rest 20% less
   const T = GEM[g.name]?.tags || [], more = (sum.keystone_lord_of_the_wilds && !T.includes('minion') ? .5 : 1) * (sum.keystone_2_companions ? T.includes('companion') ? 1.3 : .8 : 1);
   const solid = T.includes('persistent') && T.includes('buff') ? 1 + v(sum, 'tactician_spirit_reservation_+%_final_for_permanent_buffs') / 100 : 1;   // A Solid Plan: Persistent Buffs' less Reservation
@@ -650,7 +653,8 @@ export function character(b, sum) {
     remnantPick: { life: v(sum, 'remnant_recover_%_life_on_pickup'), mana: v(sum, 'remnant_recover_%_mana_on_pickup') }, cryHeal: v(sum, 'restore_life_and_mana_on_warcry_%'), totemSpeed: v(sum, 'attack_and_cast_speed_+%_on_placing_totem'), firstPoison: v(sum, 'poison_effect_+%_vs_non_poisoned_enemies'),
     brew: !!sum.life_mana_flasks_restore_mana_life,   // Amazon's Azmeri Brew: life flasks also recover mana, mana flasks life
     storm: v(sum, 'trigger_elemental_storm_on_crit') > 0,   // the Stormweaver's Elemental Storm on spell critical hits
-    get ward() { return (v(sum, 'base_maximum_ward') + (this.life || 0) * v(sum, 'maximum_life_%_to_gain_as_total_ward') / 100) * pct('maximum_ward_+%'); },
+    // Target: Cadigan's Forge: flat ward per 5 of the body armour's defences (its text's 5)
+    get ward() { return (v(sum, 'base_maximum_ward') + v(sum, 'ward_+_per_armour_and_evasion_rating_on_body_armour') * Math.floor((P('body', 'armour') + P('body', 'evasion')) / 5) + v(sum, 'ward_+_per_maximum_energy_shield_on_body_armour') * Math.floor(P('body', 'energy_shield') / 5) + (this.life || 0) * v(sum, 'maximum_life_%_to_gain_as_total_ward') / 100) * pct('maximum_ward_+%'); },
     thorns: { hits: { physical: [v(sum, 'thorns_minimum_base_physical_damage'), v(sum, 'thorns_maximum_base_physical_damage')].map(x => Math.round((x + P('body', 'armour') * v(sum, 'base_body_armour_permyriad_to_gain_as_physical_thorns_damage') / 1e4) * thornsX)), fire: [v(sum, 'thorns_minimum_base_fire_damage'), v(sum, 'thorns_maximum_base_fire_damage')].map(x => Math.round(x * thornsX)), cold: [v(sum, 'thorns_minimum_base_cold_damage'), v(sum, 'thorns_maximum_base_cold_damage')].map(x => Math.round(x * thornsX)) },
       crit: v(sum, 'base_thorns_critical_strike_chance'), critBonus: 100 + v(sum, 'base_critical_strike_multiplier_+', 'base_thorns_critical_strike_multiplier_+'), ignoreArmour: v(sum, 'thorns_damage_has_%_chance_to_ignore_armour'), lifeShift: v(sum, 'gain_physical_thorns_damage_equal_to_x%_of_maximum_life_while_shapeshifted'),
       perRune: [v(sum, 'gain_min_physical_thorns_damage_equal_to_x_times_your_runic_tempering_stacks'), v(sum, 'gain_max_physical_thorns_damage_equal_to_x_times_your_runic_tempering_stacks')],   // Serle's Grit: per Runic Plate (the scene's)
@@ -867,7 +871,9 @@ export function recovery(c, sum) {
     // Low Life, Low Mana and Full Mana at other shares (Coward's Legacy, Idle Hands), and on Low Life by your mana / Low Mana by your life (Serpent's Lesson)
     thresh: { lowLife: v(sum, 'low_life_threshold_%_override'), lowMana: v(sum, 'low_mana_threshold_%_override'), fullMana: v(sum, 'full_mana_threshold_%_override'),
       lifeByMana: v(sum, 'unique_you_count_as_on_low_life_while_at_%_of_maximum_mana_or_below'), manaByLife: v(sum, 'unique_you_count_as_on_low_mana_while_at_%_of_maximum_health_or_below') }, buffTime: v(sum, 'buff_time_passed_+%_only_buff_category'),
-    upwell: v(sum, 'minion_damage_+%_while_missing_mana'), motherWard: v(sum, 'mothers_ward_ms'),   // Upwelling; Arbiter's Reach
+    upwell: v(sum, 'minion_damage_+%_while_missing_mana'), twoOffers: v(sum, 'minion_damage_+%_while_you_have_at_least_two_different_active_offerings'),
+    shadeWall: v(sum, 'shade_takes_%_damage_before_you'), cataclysm: !!sum.molten_fissures_aftershock_every_4_seconds,   // Perfect Crime; Cataclysm
+    motherWard: v(sum, 'mothers_ward_ms'),   // Upwelling; Arbiter's Reach
     volatility: v(sum, 'gain_X_volatility_on_inflicting_elemental_ailment'), volOnKill: v(sum, 'volatility_on_kill_%_chance'), volOnStun: v(sum, 'volatility_when_stunned_%_chance'), charmAnother: v(sum, 'charms_%_chance_on_use_to_use_another_charm_without_consuming_charges'), volImmune: !!sum.immune_to_volatility_damage, volMax: v(sum, 'maximum_volatility_allowed'), flaskRage: v(sum, 'rage_gained_on_life_flask_use'), pierceBroken: !!sum.projectiles_pierce_enemies_with_fully_broken_armour, minionWither: v(sum, 'minions_have_%_chance_to_inflict_wither_on_hit'), ancStun: v(sum, 'next_attack_is_ancestrally_boosted_for_x_seconds_on_heavy_stunning_unique_or_rare_enemy'), immIntim: v(sum, 'enemies_intimidated_x_seconds_when_pinned_heavy_stunned_frozen_or_electrocuted'), aggOld: v(sum, 'aggravate_bleeding_older_than_ms_on_hit') / 1000, stunBlind: !!sum.blind_enemies_when_they_stun_you, volDot: v(sum, 'chaos_damage_over_time_+%_per_volatility'), volCrit: v(sum, 'volatility_critical_strike_chance_+%_to_grant'), volFuse: Math.max(0, 1 + v(sum, 'volatility_detonation_delay_+%') / 100),   // Acolyte of Chayula
     hinderTime: 1 + v(sum, 'hinder_duration_+%') / 100, dazeMag: 1 + v(sum, 'daze_magnitude_+%') / 100,   // the Hinder and Daze you inflict
     unluckyDmg: sum.damage_taken_from_hits_is_unlucky ? 100 : v(sum, 'enemy_extra_damage_rolls_chance_%'),   // chance for hits' damage against you to be Unlucky (Oracle: always)
@@ -1556,6 +1562,7 @@ export function skill(g, b, treeGear, foeOnly = false) {
     crit: (CHAR.unarmed_base_critical_strike_chance || 0) / 100 + Math.floor(pw.energy_shield / 10) * .1, range: cb.MaxAttackDistance }
     : fbG ? { physical: fbG.local_unique_facebreaker_damage_is_fire ? [0, 0] : fbD, ...(fbG.local_unique_facebreaker_damage_is_fire && { fire: fbD }), attacks_per_second: 1000 / cb.WeaponSpeed, crit: (CHAR.unarmed_base_critical_strike_chance || 0) / 100, range: cb.MaxAttackDistance, tags: ['mace', 'onehand'] }
     : attack ? weaponStats(b.items) || (bare ? { physical: [cb.MinDamage, cb.MaxDamage], attacks_per_second: 1000 / cb.WeaponSpeed, crit: (CHAR.unarmed_base_critical_strike_chance || 0) / 100, range: cb.MaxAttackDistance } : null) : null;
+  out.weapon = w ? weaponTags(w) : [];   // the kinds of the weapon it uses (scene.js: Sword attacks, Bladed weapons)
   // unarmed (no weapon in the main hand): the uniques' unarmed critical chance, strike range, more damage per Strength
   // and fire damage gained per Intelligence (Northpaw, Thunderfist, Facebreaker)
   const unarmed = attack && !!w && !b.items?.weapon, FB = unarmed && (sum['unique_facebreaker_unarmed_attack_damage_+1%_final_per_X_strength'] || sum['non_skill_unarmed_damage_to_gain_as_fire_1%_per_X_intelligence']) && character(b, sum).attrs;
@@ -1568,7 +1575,8 @@ export function skill(g, b, treeGear, foeOnly = false) {
   if (accPhys) w.physical = w.physical.map(x => x + accPhys);
   // the weapons the skill is used with (ActiveSkills.WeaponRequirements; a shield skill names what the off hand holds)
   if (w?.noThrow && gt.includes('Projectile')) return { ...out, reason: 'This skill cannot be used with the weapon in hand' };   // a weapon that Cannot use Projectile Attacks (Tyranny's Grip)
-  const noUse = w && !bare && !palm && !fbG && d.weapons && !['weapon', 'offhand'].some(s => d.weapons.includes(classOf(b.items[s])))
+  // (a buff or spell that needs a weapon the same: Slicing Winds, Charged Staff, Barrage; Eclipse also with none, '')
+  const noUse = (w || !attack && b?.items) && !bare && !palm && !fbG && d.weapons && !['weapon', 'offhand'].some(s => d.weapons.includes(b.items[s] ? classOf(b.items[s]) : ''))
     || g.name === 'Parry' && !g.pw && !isShield(classOf(b.items?.offhand))   // Parry: a Buckler or Targe, else a weapon's own (parryWeapon)
     || g.name === 'Soul Crystal: {0}' && !grantedSkills(wornItems(b, sum)).some(([n]) => n === 'His Grave Command');   // a Soul Crystal: disabled without His Grave Command (skill_is_disabled_without_grave_command), the skill The Unborn Lich grants
   // the skill a meta totem uses (Mortar Cannon's Cluster Grenade: the gem right after it, with the same supports, as a
@@ -1581,7 +1589,7 @@ export function skill(g, b, treeGear, foeOnly = false) {
   // a part or the hit has the gem's tags its own types have: Ancestral Cry's Volcanic Steps is no projectile, its
   // Eruption no melee attack (Pursuit's "cannot deal projectile damage" is not for the steps)
   const KT = { projectile: 'Projectile', melee: 'Melee', attack: 'Attack', spell: 'Spell' }, mine = PT?.types?.length ? own.filter(x => !KT[x] || PT.types.includes(KT[x])) : own;
-  const tags = [...(w ? [...mine, ...weaponTags(w)] : mine), ...(byTotem?.ballista ? ['ballista'] : []), ...(g.name === 'Parry' ? ['parry'] : []),
+  const tags = [...(w ? [...mine, ...weaponTags(w)] : mine), ...(byTotem?.ballista ? ['ballista'] : []), ...(g.name === 'Parry' ? ['parry'] : []), ...(G.types?.includes('CreatesFissure') ? ['fissure'] : []),
     ...(GEM[meta?.name]?.tags?.includes('invocation') ? ['invocation'] : [])];   // passives for a weapon type count for attacks made with it; the ones for Invocated spells, for the spell an Invocation holds
   // "per active Totem" counts each one: all the build may place (the game's windows, 16/11: one Mortar Cannon x1.0183
   // damage, two x1.0366)
@@ -1613,10 +1621,10 @@ export function skill(g, b, treeGear, foeOnly = false) {
   const perSec = st._cost?.ManaPerSecond != null, baseCost = (perSec ? st._cost.ManaPerSecond : st._cost?.Mana) || 0;
   if (baseCost && !sum.no_mana_cost) {
     // cost efficiency, of every cost (Deep Trance) and of attacks (Price of Freedom): with the mana cost's own, and the life cost's
-    const effAll = v(sum, 'base_skill_cost_efficiency_+%') + (own.includes('attack') ? v(sum, 'base_attack_skill_cost_efficiency_+%') : 0);
+    const effAll = v(sum, 'base_skill_cost_efficiency_+%') + (own.includes('attack') ? v(sum, 'base_attack_skill_cost_efficiency_+%') : 0) + (byTotem ? v(sum, 'skills_used_by_totem_cost_efficiency_+%') : 0);
     const step = (x, f) => f < 1 ? Math.ceil(x * f) : Math.floor(x * f), raw = baseCost * supMult + v(sum, 'base_mana_cost_+');
     const inc1 = 1 + (inc(sum, 'mana_cost_+%', tags) - v(sum, 'base_mana_cost_-%') + v(sum, 'base_cost_+%')) / 100;
-    const more1 = (1 + (v(sum, 'mana_cost_+%_final') + (finals['mana_cost_+%_final'] || 0)) / 100) * (1 + v(sum, 'gemling_skill_cost_+%_final') / 100) * (sum.keystone_eldritch_battery ? 2 : 1), eff = 1 + (v(sum, 'base_mana_cost_efficiency_+%') + effAll + (own.includes('spell') ? v(sum, 'base_spell_mana_cost_efficiency_+%') : 0)
+    const more1 = (1 + (v(sum, 'mana_cost_+%_final') + (finals['mana_cost_+%_final'] || 0)) / 100) * (1 + v(sum, 'gemling_skill_cost_+%_final') / 100) * (sum.keystone_eldritch_battery ? 2 : 1) * metaFinal('mana_cost_+%_final'), eff = 1 + (v(sum, 'base_mana_cost_efficiency_+%') + effAll + (byTotem ? v(sum, 'skills_used_by_totem_mana_cost_efficiency_+%') : 0) + (own.includes('spell') ? v(sum, 'base_spell_mana_cost_efficiency_+%') : 0)
       + (own.includes('mark') ? v(sum, 'base_mana_cost_efficiency_+%_of_mark_skills') : 0) + (own.includes('command') ? v(sum, 'base_mana_cost_efficiency_+%_of_command_skills') : 0)) / 100;
     const moreCost = (1 + (finals['support_inspiration_cost_+%_final'] || 0) / 100) * (wild ? .5 : 1);   // Wildsurge Incantation: 50% less   // Efficiency: "more Cost", every resource
     // Lifetap: part of the mana cost converted to a life cost (PoB2 CalcOffence: that part of the cost before modifiers,
@@ -1997,7 +2005,7 @@ export function skill(g, b, treeGear, foeOnly = false) {
   const sec = (k, m = 1) => st[k] ? st[k] / 1000 * m : null, both = (...k) => v(st, ...k) + v(sum, ...k);
   const durMore = Math.max(0, 1 + (both('skill_effect_duration_+%') + (curse ? v(sum, 'base_curse_duration_+%', 'curse_skill_effect_duration_+%') : 0)
     + (mark ? v(sum, 'mark_skill_duration_+%') : 0) + ['banner', 'hazard', 'grenade', 'warcry'].reduce((t, x) => t + (own.includes(x) ? v(sum, `${x}_duration_+%`, `${x}_skill_duration_+%`) : 0), 0)
-    + (own.includes('chaos') ? v(sum, 'chaos_skill_effect_duration_+%') : 0) + (own.includes('shapeshift') ? v(sum, 'skill_effect_duration_+%_when_using_shapeshift_skills') : 0) + (own.includes('minion') ? v(sum, 'base_minion_duration_+%') : 0) + (GEM[g.name]?.types?.includes('Offering') ? v(sum, 'offering_duration_+%') : 0)) / 100) * (1 + (own.includes('plant') ? v(sum, 'plant_skill_effect_duration_+%_final_from_archon_of_nature') : 0) / 100) * (wild ? .25 : 1) * (1 + v(st, 'active_skill_quality_duration_+%_final') / 100) * Object.entries(finals).reduce((m, [k, x]) => /skill_effect(?:_and_damaging_ailment)?_duration_\+%_final$/.test(k) ? m * (1 + x / 100) : m, 1);
+    + (own.includes('chaos') ? v(sum, 'chaos_skill_effect_duration_+%') : 0) + (own.includes('shapeshift') ? v(sum, 'skill_effect_duration_+%_when_using_shapeshift_skills') : 0) + (own.includes('minion') ? v(sum, 'base_minion_duration_+%') : 0) + (GEM[g.name]?.types?.includes('Offering') ? v(sum, 'offering_duration_+%') : 0) + (tags.includes('fissure') ? v(sum, 'fissure_skill_duration_+%') : 0)) / 100) * (1 + (own.includes('plant') ? v(sum, 'plant_skill_effect_duration_+%_final_from_archon_of_nature') : 0) / 100) * (wild ? .25 : 1) * (1 + v(st, 'active_skill_quality_duration_+%_final') / 100) * Object.entries(finals).reduce((m, [k, x]) => /skill_effect(?:_and_damaging_ailment)?_duration_\+%_final$/.test(k) ? m * (1 + x / 100) : m, 1);
   const spProj = spell && gt.includes('Projectile');   // Snakepit: Projectiles from Spells chain once more or cannot, Fork or cannot
   out.shape = { chains: (spProj && sum.projectiles_from_spells_cannot_chain ? 0 : 1) * (both('number_of_chains') + (spProj ? v(sum, 'number_of_additional_chains_for_spell_projectiles') : 0) + (attack ? v(sum, 'attacks_num_of_additional_chains') : 0) + (own.includes('lightning') ? v(sum, 'lightning_skill_additional_chains') : 0)) * (1 + (finals['support_dominus_grasp_chain_count_+%_final'] || 0) / 100),   // Dominus' Grasp: 100% more times
     ground: 1 + v(sum, 'ground_effect_duration_+%') / 100,   // Persistent / Lasting Ground
@@ -2176,6 +2184,8 @@ export function skill(g, b, treeGear, foeOnly = false) {
     // each part's ailments with that part's own stats (its more Stun or Freeze buildup, its Maim, its more chance to Ignite)
     out.cmd.ail = k.sets.map(s => { const a = ailments({ ...mst, ...s.const }, sum, finals, tags, flags); return { ...a, stun: a.stun * (1 + (mn?.stun || 0) / 100), breakPct: a.breakPct + (mn?.breakPct || 0) }; });
   }
+  // an Offering is a minion enemies can kill: its spike's life and resistances
+  if (OFFERING[g.name]) { const id = 'Metadata/Monsters/OfferingSpike/' + OFFERING[g.name]; out.offer = { life: minionLife(st, { ...sum, 'minion_maximum_life_+%': v(sum, 'minion_maximum_life_+%', 'offering_life_+%') }, id, finals), res: minionRes(enemy(id)?.res, minionStats(st, sum, {})) }; }
   out.minionLife = mid && !DJ ? minionLife(st, gsum, mid, finals) : null;   // a djinn cannot be damaged
   if (g.name === 'Summon Squire') Object.assign(out, squireLife(b, g, sum, finals));
   // Pounce's Summon Wolf (Predator's Mark Activating as the marked enemy dies): its Wolf Minion, Wolf Pack's monster
@@ -2580,10 +2590,13 @@ function minionLife(st, sum, id, finals = {}) {
     * moreLife(ms)
     * (sum.keystone_kulemaks_sovereignty && m.category === 'Undead' ? .75 : 1) * (ms.is_gigantic ? 1 + GIGANTIC / 100 : 1));   // Kulemak's Sovereignty: Undead minions 25% less
 }
+const OFFERING = { 'Pain Offering': 'PainOfferingSpike', 'Soul Offering': 'PowerOfferingSpike', 'Bone Offering': 'BoneOfferingSpike' };
 const GIGANTIC = 20;   // note: keywords.json Gigantic: 20% more maximum life, 20% more damage (and size: the scene's)
 // "Companions gain X% of Damage as extra Chaos / Cold" have no "Minions" twin: the companion's own stat ("minion:")
-const OWN = { 'companion_%_damage_as_chaos': 'minion:non_skill_base_all_damage_%_to_gain_as_chaos', 'companion_%_damage_as_cold': 'minion:non_skill_base_all_damage_%_to_gain_as_cold' };
-const companion = sum => { const out = { ...sum }; for (const [k, x] of Object.entries(sum)) if (k.startsWith('companion_')) { const m = OWN[k] || 'minion_' + k.slice(10); out[m] = (out[m] || 0) + x; } return out; };
+const OWN = { 'companion_%_damage_as_chaos': 'minion:non_skill_base_all_damage_%_to_gain_as_chaos', 'companion_%_damage_as_cold': 'minion:non_skill_base_all_damage_%_to_gain_as_cold',
+  // and their resistances (those "in your Presence": counted always, as your allies' there)
+  'companion_elemental_resistance_%': 'minion:base_resist_all_elements_%', 'companion_chaos_resistance_%': 'minion:base_chaos_damage_resistance_%', 'companions_in_presence_base_resist_all_elements_%': 'minion:base_resist_all_elements_%', 'companions_in_presence_base_chaos_damage_resistance_%': 'minion:base_chaos_damage_resistance_%' };
+const companion = sum => { const out = { ...sum }; for (const [k, x] of Object.entries(sum)) if (k.startsWith('companion_') || OWN[k]) { const m = OWN[k] || 'minion_' + k.slice(10); out[m] = (out[m] || 0) + x; } return out; };
 // the tree's minion stats the game's table does not list, as their minion_area_of_effect_+% twin
 const MS_ALSO = { 'minion_skill_area_of_effect_+%': 'base_skill_area_of_effect_+%', ...Object.fromEntries(['fire', 'cold', 'lightning'].map(e => [`minion_${e}_damage_resistance_%`, `base_${e}_damage_resistance_%`])) };
 // the build's and the gem's stats that are the minion's (SK.minion_stats: "minion_x" -> its "x"), added to `ms`

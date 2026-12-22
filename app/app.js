@@ -203,8 +203,8 @@ function sumOf(b) {   // every stat of a build's passives (with the weapon set i
   // Titan's Hulking Form: increased effect of the small passives (attribute ones included)
   // with an anointed amulet's passive ("Allocates Cooked", items.js parseItem), unless the tree has it already
   const all = [...new Set([...b.nodes, ...b.ascNodes, ...setOf(b, b.wset || 1), ...anointed(b), ...granted(b)])], small = 1 + all.reduce((t, id) => t + (N[id]?.stats?.['small_passives_effect_+%'] || 0), 0) / 100;
-  const cq = conquest(b);
-  for (const id of all) { const k = ['small', 'attribute'].includes(N[id]?.type) && !N[id].ascendancy ? small : 1; for (const [s, v] of Object.entries(nodeStats(id, b, cq))) sum[s] = (sum[s] || 0) + v * k; }
+  const cq = conquest(b), chosen = new Set(all.map(id => String(N[id]?.of)));   // a passive whose option is picked: the option's stats, its own over again (Lucid Dreaming, Lead the Crusade, Cadigan's Forge)
+  for (const id of all) if (!chosen.has(id)) { const k = ['small', 'attribute'].includes(N[id]?.type) && !N[id].ascendancy ? small : 1; for (const [s, v] of Object.entries(nodeStats(id, b, cq))) sum[s] = (sum[s] || 0) + v * k; }
   // Necromantic Talisman: the amulet's bonuses are the minions' ("minion:<stat>", calc.js minionStats), not yours
   const NT = sum.minions_get_amulet_stats_instead_of_you && b.items?.amulet;
   for (const [k, v] of Object.entries(gearStats(Object.fromEntries(Object.entries(wornItems(b, sum) || {}).filter(([slot, it]) => (!slot.startsWith('jewel:') || sockOn(b).has(slot.slice(6)) && !(isPhyl(slot.slice(6)) && it.unique)) && slotOpen(slot, sum) && !(NT && slot === 'amulet')))))) sum[k] = (sum[k] || 0) + v;
@@ -303,6 +303,21 @@ const whyOf = what => sourcesOf(B()).map(([label, st]) => [label, shownLines(Obj
 // worked out on hovering (not at every drawing): after the title the number had
 document.addEventListener('mouseover', e => { const x = e.target.closest?.('[data-why]'); if (!x || x.dataset.whyAt) return;
   const W = WHY[x.dataset.why] && whyOf(x.dataset.why); x.dataset.whyAt = 1; if (W) x.title = (x.title ? x.title + '\n\n' : '') + t('Where it comes from') + ':\n' + W; });
+// A field changed with the keyboard whose pane is drawn again (its innerHTML) is gone, and the focus with it: Tab began at
+// the top of the page. The field that takes its place, or the one Tab was going to, gets it
+{ let key = null; const like = e => e.tagName + e.className + JSON.stringify(e.dataset) + (e.name || '');
+  const all = () => [...document.querySelectorAll('input, select, textarea, button, a[href], [tabindex]')].filter(e => e.tabIndex >= 0 && !e.disabled && e.offsetParent);
+  document.addEventListener('keydown', e => { key = e; }, true);
+  document.addEventListener('pointerdown', () => { key = null; }, true);
+  document.addEventListener('change', e => {
+    if (!key) return;
+    const was = e.target, step = key.key !== 'Tab' ? 0 : key.shiftKey ? -1 : 1, A = all(), at = A.indexOf(was), n = A.slice(0, at).filter(x => like(x) === like(was)).length;
+    setTimeout(() => {
+      if (was.isConnected || document.activeElement && document.activeElement !== document.body) return;
+      const B = all(), same = B.filter(x => like(x) === like(was))[n], to = B[(same ? B.indexOf(same) : at) + step];
+      to?.focus({ preventScroll: true }); if (step && to?.matches('input')) to.select?.();
+    });
+  }, true); }
 // Scene geometry in metres (game units / 10). Everything comes from skills.json + the tree, except values the game data lacks.
 // sum, b: another build's (the Optimizer's tries), else this one's
 function geo(g, sum0 = treeSum(), b0 = B()) {
